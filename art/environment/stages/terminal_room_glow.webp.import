@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://76njbdg4v8gc"
-path="res://.godot/imported/shutter_block_g1_glow.png-023b1bfa46292a76ded3a0a695dfc396.ctex"
+uid="uid://bc836f5k37x4"
+path="res://.godot/imported/terminal_room_glow.webp-c125b0d1defafce47e8657da9d822e90.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/facades/shutter_block_g1_glow.png"
-dest_files=["res://.godot/imported/shutter_block_g1_glow.png-023b1bfa46292a76ded3a0a695dfc396.ctex"]
+source_file="res://art/environment/stages/terminal_room_glow.webp"
+dest_files=["res://.godot/imported/terminal_room_glow.webp-c125b0d1defafce47e8657da9d822e90.ctex"]
 
 [params]
 
