@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ce44xwhu54nxf"
-path="res://.godot/imported/radio_set_glow.png-8e47d8545501e4c94dbedce8972c0e19.ctex"
+uid="uid://dm0lp3vyubtar"
+path="res://.godot/imported/fg_top.webp-0a10cbf7358d54ace18e08dab759672a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/props/radio_set_glow.png"
-dest_files=["res://.godot/imported/radio_set_glow.png-8e47d8545501e4c94dbedce8972c0e19.ctex"]
+source_file="res://art/environment/backdrop/fg_top.webp"
+dest_files=["res://.godot/imported/fg_top.webp-0a10cbf7358d54ace18e08dab759672a.ctex"]
 
 [params]
 

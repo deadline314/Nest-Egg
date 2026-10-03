@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmxx7k1hqp6u8"
-path="res://.godot/imported/server_rack_glow.png-f4d4113c4b9495799920059b79a2da3f.ctex"
+uid="uid://b1ttcy7yly0bv"
+path="res://.godot/imported/fg_bottom.webp-849182c3d90b16727fd47d941ca15dd8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/props/server_rack_glow.png"
-dest_files=["res://.godot/imported/server_rack_glow.png-f4d4113c4b9495799920059b79a2da3f.ctex"]
+source_file="res://art/environment/backdrop/fg_bottom.webp"
+dest_files=["res://.godot/imported/fg_bottom.webp-849182c3d90b16727fd47d941ca15dd8.ctex"]
 
 [params]
 

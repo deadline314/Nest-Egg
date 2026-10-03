@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bn2mo4khuvs4m"
-path="res://.godot/imported/shutter_block_cap0_glow.png-c111184c5e6ac5f976f5a1fcf67efa33.ctex"
+uid="uid://wg1qvfd32bmp"
+path="res://.godot/imported/old_k_shop_dawn.webp-a593636649f82f2369f10ca078a18743.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/facades/shutter_block_cap0_glow.png"
-dest_files=["res://.godot/imported/shutter_block_cap0_glow.png-c111184c5e6ac5f976f5a1fcf67efa33.ctex"]
+source_file="res://art/environment/stages/old_k_shop_dawn.webp"
+dest_files=["res://.godot/imported/old_k_shop_dawn.webp-a593636649f82f2369f10ca078a18743.ctex"]
 
 [params]
 

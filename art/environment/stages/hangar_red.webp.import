@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://u4orx88haj0g"
-path="res://.godot/imported/warehouse_cap0_glow.png-1c07a2a62efa1499fd779c222ef77d61.ctex"
+uid="uid://dapcd8vleyx03"
+path="res://.godot/imported/hangar_red.webp-38dece19c79e37363d18df0a9941a389.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/facades/warehouse_cap0_glow.png"
-dest_files=["res://.godot/imported/warehouse_cap0_glow.png-1c07a2a62efa1499fd779c222ef77d61.ctex"]
+source_file="res://art/environment/stages/hangar_red.webp"
+dest_files=["res://.godot/imported/hangar_red.webp-38dece19c79e37363d18df0a9941a389.ctex"]
 
 [params]
 

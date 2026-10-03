@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dffn12ldjgsjl"
-path="res://.godot/imported/brick_block_g0_glow.png-fa445c6b9278232816bb77e8084510f3.ctex"
+uid="uid://bv6ft3rydj8xp"
+path="res://.godot/imported/transfer_corridor_glow.webp-138759d11ddb93f22f130a32ebfda052.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/facades/brick_block_g0_glow.png"
-dest_files=["res://.godot/imported/brick_block_g0_glow.png-fa445c6b9278232816bb77e8084510f3.ctex"]
+source_file="res://art/environment/stages/transfer_corridor_glow.webp"
+dest_files=["res://.godot/imported/transfer_corridor_glow.webp-138759d11ddb93f22f130a32ebfda052.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3fvj6d8hegme"
-path="res://.godot/imported/apartment_g1_glow.png-05a53a6c6dff065ba83b33f78ee00db0.ctex"
+uid="uid://bml7t63wjdrln"
+path="res://.godot/imported/old_k_shop.webp-b7311832d5a217f6af96b162462b7504.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/facades/apartment_g1_glow.png"
-dest_files=["res://.godot/imported/apartment_g1_glow.png-05a53a6c6dff065ba83b33f78ee00db0.ctex"]
+source_file="res://art/environment/stages/old_k_shop.webp"
+dest_files=["res://.godot/imported/old_k_shop.webp-b7311832d5a217f6af96b162462b7504.ctex"]
 
 [params]
 

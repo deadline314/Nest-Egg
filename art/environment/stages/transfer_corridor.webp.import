@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://daypow5to6k5"
-path="res://.godot/imported/camera_wall_glow.png-845df17b3bd907be2ee17d839d09f662.ctex"
+uid="uid://rjlngwhh4div"
+path="res://.godot/imported/transfer_corridor.webp-6eb164e0f4ab7b1eade9f0ac38c2e2b5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/props/camera_wall_glow.png"
-dest_files=["res://.godot/imported/camera_wall_glow.png-845df17b3bd907be2ee17d839d09f662.ctex"]
+source_file="res://art/environment/stages/transfer_corridor.webp"
+dest_files=["res://.godot/imported/transfer_corridor.webp-6eb164e0f4ab7b1eade9f0ac38c2e2b5.ctex"]
 
 [params]
 
