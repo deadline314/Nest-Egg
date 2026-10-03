@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://daidniybsdda7"
-path="res://.godot/imported/facility_wall_cap0_glow.png-210664a091fd2f8ba6633c68a017ee17.ctex"
+uid="uid://dh1ecu77egpu8"
+path="res://.godot/imported/brick_block_g0_glow.png-fa445c6b9278232816bb77e8084510f3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/facades/facility_wall_cap0_glow.png"
-dest_files=["res://.godot/imported/facility_wall_cap0_glow.png-210664a091fd2f8ba6633c68a017ee17.ctex"]
+source_file="res://art/environment/facades/brick_block_g0_glow.png"
+dest_files=["res://.godot/imported/brick_block_g0_glow.png-fa445c6b9278232816bb77e8084510f3.ctex"]
 
 [params]
 
