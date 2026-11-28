@@ -86,9 +86,11 @@ func _write() -> void:
 func _continue() -> void:
 	var saved := _read_slot()
 	_check(saved.get("level") == ARENA, "the previous process exited in the unfinished arena")
-	_main.call("_on_continue_requested")
+	await _route_main.request_continue()
 	if not await _wait_level(SAFETY):
-		_check(false, "cold continue recovers at the safe platform")
+		var landed := _main_level()
+		_check(false, "cold continue recovers at the safe platform (landed in %s, screen %s)" % [
+			landed.data.resource_path if landed != null else "nothing", _main.get("_screen")])
 		return
 	_level = _main_level()
 	_check(await _wait_for_route_input(), "safe continue finishes loading")
