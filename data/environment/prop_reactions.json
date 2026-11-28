@@ -419,5 +419,15 @@
         }
       ]
     }
+  },
+ "soup_flask_delivered": {
+  "presence": {
+   "show_flag": "sq8_soup_delivered"
   }
+ },
+ "staff_badge_found": {
+  "presence": {
+   "hide_flag": "sq9_badge_found"
+  }
+ }
 }

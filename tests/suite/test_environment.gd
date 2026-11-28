@@ -2576,6 +2576,24 @@ func _test_common_props() -> void:
 	var theme := load("res://data/environment/themes/ch4_pawnshop.tres") as EnvironmentTheme
 	check(not theme.extra_prop_dirs.has(EnvironmentTheme.COMMON_PROP_DIR), "ch4_pawnshop does not list the shared pack itself")
 	check(PropLibrary.find_in(&"common__register_note", theme.prop_dirs()) != null, "an area finds a shared-pack prop without listing the pack")
+	# BG-81：presence 反應（識別證撿起就不見）；白天的招牌與會發光的擺設降到一半以下，夜裡不變。
+	var found := &"sq9_badge_found"
+	var had_found := GameState.has_flag(found)
+	GameState.set_flag(found, false, false)
+	var badge := Node2D.new()
+	runner.add_child(badge)
+	check(PropReaction.attach(badge, "staff_badge_found", Vector2(3.4, 8.1)) != null, "the dropped badge has a presence reaction")
+	check(badge.visible, "the dropped badge shows before it is picked up")
+	GameState.set_flag(found, true, false)
+	check(not badge.visible, "the badge disappears once it is picked up")
+	GameState.set_flag(found, had_found, false)
+	badge.queue_free()
+	var day := LightingProfile.new()
+	ColorScript.apply_time(day, ColorScript.time_preset("day"))
+	check(day.emissive_scale <= 0.5 and day.neon_energy <= 0.5, "daytime neon signs and glowing props are at half strength or less (%.2f, %.2f)" % [day.emissive_scale, day.neon_energy])
+	var night := LightingProfile.new()
+	ColorScript.apply_time(night, ColorScript.time_preset("night"))
+	check(is_equal_approx(night.emissive_scale, 1.0), "night keeps glowing props at full strength")
 
 
 func _test_story_times() -> void:

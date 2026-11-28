@@ -2,10 +2,16 @@ class_name StoryPropsScenario
 extends ScenarioBase
 ## 可讀物件的小擺設（BG-80）：把共用小物件包的擺設加進該區的地圖（只改記憶體裡的地圖 JSON，不寫檔），
 ## 走和正式擺設同一套放置、支撐檢查、接地陰影與色調；主角站到可讀物件前等互動提示出現，
-## 拍一張遊戲比例、一張放大。擺不上去（找不到、支撐無效）算失敗。PLACEMENTS 就是交給地圖線寫進產生器的項目。
-## 用法（原生 Forward+）：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=story_props [--areas=a,b]
+## 拍一張遊戲比例、一張放大。擺不上去（找不到、支撐無效）算失敗。PLACEMENTS 就是交給地圖線寫進產生器的項目
+## （鍵是這一組鏡頭的名字；area 省略時就是鍵；flags 是拍之前先成立的劇情旗標，看狀態改變後的樣子）。
+## 用法（原生 Forward+）：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=story_props [--shots=a,b]
 
 const ZOOM := 3.0
+const CUBBY := {"id": "common__name_cubby_shelf", "x": 23, "dx": 8, "ground": true}
+## 湯壺放在寄放架上排第二格（架子圖上那一格的底板在頂端往下 9 像素）。
+const SOUP_FLASK := {"id": "common__soup_flask_note", "x": 23, "dx": 18.5, "dy": -18, "ground": true, "support": "prop", "support_id": "common__name_cubby_shelf", "support_x": 23, "support_dy": 9, "react": "soup_flask_delivered"}
+## 識別證掉在上橋欄杆邊的橋面上，靠著背牆（撿起後由 staff_badge_found 藏起來）。
+const BADGE := {"id": "common__staff_badge", "x": 50, "y": 28, "dx": 4, "dy": 0, "support": "wall", "react": "staff_badge_found"}
 const PLACEMENTS := {
 	"ch3_clinic": {"station": "ch3_clinic_cups", "props": [
 		{"id": "common__numbered_thermos_cups", "x": 99, "dx": 5.5, "dy": -23, "ground": true, "support": "prop", "support_id": "nursing_ward__bedside_locker", "support_x": 99, "support_dy": 10}]},
@@ -21,6 +27,11 @@ const PLACEMENTS := {
 		{"id": "common__unsent_dunning_letters", "x": 60, "dx": 2, "ground": true}]},
 	"ch3_pump": {"station": "ch3_pump_locker", "props": [
 		{"id": "common__taped_duty_roster", "x": 74, "y": 35, "dx": 2, "dy": -40, "support": "prop", "support_id": "sluice_hall__maintenance_locker", "support_x": 74, "support_dy": 17}]},
+	# BG-81：寄放架（湯送到之前與之後）與卡在泵室上橋欄杆邊的識別證（撿起就不見）。
+	"ch2_soup_cubby": {"area": "ch2_lounge_front", "station": "ch2_soup_cubby", "hidden": ["common__soup_flask_note"], "props": [CUBBY, SOUP_FLASK]},
+	"ch2_soup_cubby_delivered": {"area": "ch2_lounge_front", "station": "ch2_soup_cubby", "flags": ["sq8_soup_delivered"], "props": [CUBBY, SOUP_FLASK]},
+	"ch3_lost_badge": {"area": "ch3_pump", "station": "ch3_lost_badge", "flags": ["sq9_badge_asked"], "props": [BADGE]},
+	"ch3_lost_badge_found": {"area": "ch3_pump", "at": [808, 464], "hidden": ["common__staff_badge"], "flags": ["sq9_badge_asked", "sq9_badge_found"], "props": [BADGE]},
 }
 
 
@@ -31,18 +42,19 @@ func run() -> void:
 	Story.auto_skip = true
 	for id: String in Story.scene_ids():
 		Story._seen[StringName(id)] = true
-	var areas: Array = PLACEMENTS.keys()
+	var shots: Array = PLACEMENTS.keys()
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--areas="):
-			areas = Array(arg.trim_prefix("--areas=").split(",", false))
-	for area: String in areas:
-		await _shoot(area)
-	print("STORY_PROPS areas=%d failures=%d" % [areas.size(), failures])
+		if arg.begins_with("--shots="):
+			shots = Array(arg.trim_prefix("--shots=").split(",", false))
+	for shot: String in shots:
+		await _shoot(shot)
+	print("STORY_PROPS shots=%d failures=%d" % [shots.size(), failures])
 	await finish()
 
 
-func _shoot(area: String) -> void:
-	var spec: Dictionary = PLACEMENTS[area]
+func _shoot(shot: String) -> void:
+	var spec: Dictionary = PLACEMENTS[shot]
+	var area := str(spec.get("area", shot))
 	var data := load("res://data/levels/%s.tres" % area) as LevelData
 	# 地圖 JSON 是快取的資源：在記憶體裡換成加過擺設的內容（JSON.data 取出來是複本，要寫回去），Level 讀到的就是加過的清單；拍完還原。
 	var json := load(data.layout_path) as JSON
@@ -52,6 +64,8 @@ func _shoot(area: String) -> void:
 	(doc["props"] as Array).append_array(added)
 	json.data = doc
 	GameState.start_new_run(GameState.difficulties[1])
+	for flag: String in spec.get("flags", []):
+		GameState.set_flag(StringName(flag), true, false)
 	level = Level.new()
 	level.configure(data)
 	add_child(level)
@@ -82,20 +96,25 @@ func _shoot(area: String) -> void:
 	var spawned := {}
 	for node in level.find_children("*", "", true, false):
 		if node is PropNode:
-			spawned[str((node as PropNode).data.id)] = true
+			spawned[str((node as PropNode).data.id)] = (node as PropNode).visible
+	var hidden: Array = spec.get("hidden", [])
 	for entry: Dictionary in added:
-		if not spawned.has(str(entry["id"])):
+		var id := str(entry["id"])
+		if not spawned.has(id):
 			failures += 1
-			push_error("[StoryPropsScenario] %s 的 %s 沒有出現在關卡裡" % [area, entry["id"]])
+			push_error("[StoryPropsScenario] %s 的 %s 沒有出現在關卡裡" % [shot, id])
+		elif bool(spawned[id]) == hidden.has(id):
+			failures += 1
+			push_error("[StoryPropsScenario] %s 的 %s 應該%s，實際%s（劇情旗標 %s）" % [shot, id, "藏起來" if hidden.has(id) else "看得到", "看得到" if spawned[id] else "藏起來", spec.get("flags", [])])
 	# 主角站在可讀物件（NpcData 站點）左邊 22 像素：還在互動範圍裡、又不會擋到擺設。
-	var station := Vector2.ZERO
-	for spawn in layout.spawns:
-		if spawn["resource"] is NpcData and str((spawn["resource"] as NpcData).id) == str(spec["station"]):
+	var station := Vector2(spec["at"][0], spec["at"][1]) if spec.has("at") else Vector2.ZERO
+	for spawn in layout.spawns if not spec.has("at") else []:
+		if spawn["resource"] is NpcData and str((spawn["resource"] as NpcData).id) == str(spec.get("station", "")):
 			station = spawn["position"]
 	if station == Vector2.ZERO:
 		failures += 1
-		push_error("[StoryPropsScenario] %s 找不到可讀物件 %s" % [area, spec["station"]])
-	print("STORY_PROPS %s station %s at %s (col %d, row %d)" % [area, spec["station"], station, int(station.x / layout.tile_size), int(station.y / layout.tile_size)])
+		push_error("[StoryPropsScenario] %s 找不到可讀物件 %s" % [area, spec.get("station", "")])
+	print("STORY_PROPS %s station %s at %s (col %d, row %d)" % [area, spec.get("station", ""), station, int(station.x / layout.tile_size), int(station.y / layout.tile_size)])
 	player.global_position = station + Vector2(-22.0, -2.0)
 	player.velocity = Vector2.ZERO
 	snap_camera()
@@ -112,7 +131,7 @@ func _shoot(area: String) -> void:
 	camera.global_position = (focus if focus != Vector2.ZERO else station).lerp(station + Vector2(0, -40), 0.4)
 	camera.reset_smoothing()
 	await settle(6)
-	capture("%s-game" % area)
+	capture("%s-game" % shot)
 	level.hud.visible = false
 	# 遊戲倍率那張照鏡頭的邊界（和實際遊玩一樣）；拉近那張放掉邊界，才能對準擺設。
 	camera.limit_left = -100000
@@ -121,7 +140,7 @@ func _shoot(area: String) -> void:
 	camera.limit_bottom = 100000
 	camera.zoom *= ZOOM
 	await settle(6)
-	capture("%s-zoom" % area)
+	capture("%s-zoom" % shot)
 	level.queue_free()
 	await settle(4)
 	json.data = original

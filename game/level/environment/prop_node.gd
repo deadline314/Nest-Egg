@@ -212,7 +212,7 @@ func _process(delta: float) -> void:
 		if _steam_timer <= 0.0:
 			_steam_timer = STEAM_INTERVAL * randf_range(0.7, 1.4)
 			Fx.steam(steam_world_position(Vector2(randf_range(-_steam_spread, _steam_spread), 0.0)))
-	var gate := LightKit.power_gate(LightKit.lamp_power, _power_threshold) if data.light_radius > 0.0 else 1.0
+	var gate := LightKit.power_gate(LightKit.lamp_power, _power_threshold) * LightKit.emissive_scale if data.light_radius > 0.0 else 1.0
 	var flick := 1.0
 	if data.flicker > 0.0:
 		flick = 1.0 - data.flicker * (0.5 + 0.5 * sin(_time * 29.0) * sin(_time * 6.7))

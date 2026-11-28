@@ -185,6 +185,8 @@ StoryLint 全部通過；以下是掃描工具列出、讀起來仍然卡的地�
 | ST-63 | ch4_pawnshop，第 52 欄 | 櫃台收銀機上的便條 | 約 8×10 | 櫃台（`pawnshop_front__counter_register` 頂面，高 36） | 不變 | 有：`common__register_note`（BG-80，收銀機右邊立著的黃便條；擺放項目在 `tools/scenarios/story_props_scenario.gd` 的 PLACEMENTS） |
 | ST-63 | ch4_revival_lounge，第 50 欄 | 衣帽架旁的失物招領紙箱（手套、耳機、票根） | 約 24×16 | 地面 | 不變 | 有：`common__lost_and_found_box`（BG-80，箱面寫「失物招領」，露出手套、耳機、票根；擺放項目在 `tools/scenarios/story_props_scenario.gd` 的 PLACEMENTS） |
 | ST-64 | ch2_ledger_front 北棟前室裂縫牆後的暗櫃，第 59 欄 | 一疊沒寄出去的催收單（最上面一張有鉛筆字） | 約 16×6 | 暗櫃地面 | 不變 | 有：`common__unsent_dunning_letters`（BG-80，綁紅色橡皮筋的一疊；擺放項目在 `tools/scenarios/story_props_scenario.gd` 的 PLACEMENTS） |
+| ST-65 | ch2_lounge_front 復原館外，第 24 欄 | 醒來的人的寄放架（一格一格貼名字；湯送到後空格裡有湯壺與字條） | 架子約 32×27 | 地面 | 湯送到後多湯壺與字條 | 有：`common__name_cubby_shelf` 加 `common__soup_flask_note`（BG-81，湯壺用 `soup_flask_delivered` 反應，送到才出現；擺放項目在 `tools/scenarios/story_props_scenario.gd` 的 PLACEMENTS） |
+| ST-65 | ch3_pump 上橋，第 50 欄 | 卡在欄杆邊的護理員識別證 | 約 3×8 | 橋面（靠背牆） | 撿起後不見 | 有：`common__staff_badge`（BG-81，`staff_badge_found` 反應，撿起就藏起來；擺放項目在 `tools/scenarios/story_props_scenario.gd` 的 PLACEMENTS） |
 | ST-63 | ch4_nursing_ward 備品頂架，第 52 欄、第 11 列 | 收藏文件「病房的交班便條」 | — | 架上 | 撿起後消失 | 有：收藏文件的拾取圖示 |
 | ST-63 | ch4_factory_roof 維修平台，第 44 欄 | 收藏文件「冷氣主機的保養卡」 | — | 平台上 | 撿起後消失 | 有：收藏文件的拾取圖示；平台旁若有冷氣主機會更對得上（可選） |
 
