@@ -431,10 +431,6 @@
   "ja": "さっきまた倒れた。",
   "en": "Just went down again."
  },
- "從旁邊那扇門回店裡，先洗手吃飯。飯還熱著喔。": {
-  "ja": "横の扉から店に戻って、手を洗って食べな。まだ温かいよ。",
-  "en": "Take the side door back into the shop. Wash your hands and eat. Dinner's still warm."
- },
  "剛才錄音裡那個聲音跟你很像，你也替他們錄過？": {
   "ja": "さっきの録音の声、お前によく似てた。お前も誰かの代わりに録ったことがあるのか？",
   "en": "That voice in the recording just now sounded just like you. Did you record for them too?"
@@ -925,9 +921,9 @@
   "ja": "聞こえてたよ。明日はまずちゃんと飯を食べなさい。それから帳面を見よう。",
   "en": "I heard you. Eat a proper meal tomorrow first, then we'll go over the accounts."
  },
- "我看到你關燈，也看到貨單上寫的毛病了。試貨的事我來收尾。": {
-  "ja": "作業灯を消したのも見たし、伝票の不具合も読んだよ。試しの残りはこっちでやっとく。",
-  "en": "I saw you switch off the work light, and I read the faults you marked on the list. I'll finish up here."
+ "我看到你關燈，也看到貨單上的毛病了。試貨我來收尾，飯還熱著喔。": {
+  "ja": "作業灯を消したのも、伝票の不具合も見たよ。残りはこっちでやっとく。飯はまだ温かいよ。",
+  "en": "I saw you switch off the work light and read the faults on the list. I'll finish up. Dinner's still warm."
  },
  "我現在不夠兩百，不拿明天的錢當今天已經付了。": {
   "ja": "今は二百に足りない。明日の金を今日払ったことにはしない。",
@@ -1788,10 +1784,6 @@
  "電話亭的確認紀錄用來查找最近的備份與接應位置；地圖上的標記不代表已經辦妥登記。": {
   "ja": "電話ボックスの確認記録は、最寄りのバックアップとお迎えの場所を探すために使われます。地図上のマークは、登録が完了したことを意味しません。",
   "en": "Phone booth confirmation records are used to locate the nearest backups and pickup points. A marker on the map does not mean registration has been completed."
- },
- "後面有剛收的靶和訓練器。先去工作桌看貨單。": {
-  "ja": "奥に入荷したばかりの的と訓練機がある。まず作業台の伝票を見な。",
-  "en": "The new targets and trainer are out back. Check the delivery slip on the workbench."
  },
  "靶跟訓練器都是今天剛收的，你用自己的槍幫我試準不準。": {
   "ja": "的も訓練機も今日入ったばかりだ。自分の銃で試して、狙いが正確か教えてくれ。",

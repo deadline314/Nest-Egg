@@ -45,10 +45,10 @@ def _p01():
         legacy.actor("rin", "rin", 385, y, -1, scale=legacy.actor_scale(st, "rin"), pose="idle"),
         legacy.actor("k", "old_k", 175, y, 1, scale=legacy.actor_scale(st, "old_k"), speaker="old_k", loop="wipe_hands"),
         legacy.sfx("pickup", -16),
-        say("voice", "沉港市復原服務提醒您，出門前請確認自己的登記與接應地點。"),
+        # 開場只留認識老 K 與門扣伏筆的兩句（ST-16 鎖定壓縮）：公共錄音改成凜在門外雨裡走時聽到的街頭廣播
+        # （ch1_p01_announce），「先去工作桌看貨單」由工作桌的提示、任務目標與試靶時老 K 的話接手。
         say("old_k", "帶上門，順手把鞋擦乾。巢蛋當舖可不收雨水喔。"),
         say("rin", "外面那個門扣又鬆了，我等一下看。"),
-        say("old_k", "後面有剛收的靶和訓練器。先去工作桌看貨單。"),
         legacy.fade(1.0, 0.8),
     ]
     return {"mode": "animated", "pose_policy": "supported", "budget": 26.0, "steps": legacy.spaced(steps)}
@@ -58,6 +58,8 @@ def build():
     """回傳 (scenes, quests, dispatch)；場景 id 都以 ch1_p 開頭。"""
     s = {}
     s["ch1_p01_door"] = _p01()
+    # 門外雨裡的街頭廣播：不鎖操作，邊走邊讀（地圖觸發點在 build_ch1.py 的序章）。
+    s["ch1_p01_announce"] = {"mode": "radio", "lines": lines(("voice", "沉港市復原服務提醒您，出門前請確認自己的登記與接應地點。"))}
     # P02：工作桌旁的對話（走到工作桌才算完成移動練習）、自願閱讀的目錄、跳上搬貨台取工具。
     s["ch1_p02_talk"] = {"mode": "dialogue", "map_interaction": True, "lines": lines(
         ("old_k", "又看晴岸啦？上層那裡光是電梯就要換兩趟喔。"),
@@ -118,8 +120,8 @@ def build():
     s["ch1_p06_call"] = {"mode": "dialogue", "completion_policy": "main_terminal_results_v1", "results": done("ch1_prologue_done", "ch1_prologue_exit"), "lines": lines(
         ("egret", "我是鷺，人在你家屋頂。待會兒有份差事給你看，你吃完飯再上來。"),
         ("rin", "你又沒走正門，是怕老 K 留你修門扣吧？我剛扣好了。"),
-        ("old_k", "我看到你關燈，也看到貨單上寫的毛病了。試貨的事我來收尾。"),
-        ("old_k", "從旁邊那扇門回店裡，先洗手吃飯。飯還熱著喔。"))}
+        # 收尾兩句併成一句（ST-16 鎖定壓縮）：走側門由門上的提示與任務目標接手。
+        ("old_k", "我看到你關燈，也看到貨單上的毛病了。試貨我來收尾，飯還熱著喔。"))}
     s["ch1_p_k_wait"] = {"mode": "animated", "overlay": True, "steps": [
         say("old_k", "器材都在後面，一樣一樣試，試完再回來跟我說。")]}
     s["ch1_p_k_backyard"] = {"mode": "animated", "overlay": True, "steps": [

@@ -548,8 +548,8 @@
 		},
 		"res://data/levels/ch1_prologue.tres": {
 			"layout": "res://data/levels/ch1_prologue_map.json",
-			"level_sha256": "f34a42f31a1a53fbb6ca6885f10acff7b5bd41aff5a47fdddea7a66948271c54",
-			"layout_sha256": "2a6acff80eb5f05fe1c3082b8e77b559d09bb835fe6c426cbd41397dd662fd3d",
+			"level_sha256": "143c4f007af12441e3fc6332619cf24bb84f81163638b457b911456c409e334d",
+			"layout_sha256": "65c2a347c6869b5a56e61161af5b62095f5b6fecd094a84ddbcd48778ffdbe1f",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand_n.png": false,
