@@ -45,6 +45,8 @@ func _test_wrapped_bubble_bounds() -> void:
 	stage.add_child(prompt)
 	prompt._process(1.0)
 	await frames(1)
+	# 等一格後，這一格的氣泡排版不一定已經跑過（節點的處理順序）；明確排一次，不花閱讀時間（NE-497）。
+	host._process(0.0)
 	PromptLayout.update()
 	prompt._process(1.0)
 	var bubble: Dictionary = host._active[0]
@@ -65,10 +67,13 @@ func _test_wrapped_bubble_bounds() -> void:
 	check(host._active.size() == 1, "the next speaker waits while the previous bubble fades (%d on screen)" % host._active.size())
 	host._process(MapBubbles.FADE_OUT + 0.05)
 	await frames(1)
+	host._process(0.0)
 	PromptLayout.update()
+	# 提示是滑到新位置（每秒 240 像素），一格不一定滑得完；和上面一樣讓它走完，不靠影格時間。
+	prompt._process(1.0)
 	var next_rect: Rect2 = host._active[0].get("rect", Rect2()) if host._active.size() == 1 else Rect2()
 	check(host._active.size() == 1 and str(host._active[0]["text"]).begins_with("先趁熱吃") and next_rect.has_area()
-		and not next_rect.intersects(Rect2(prompt.base_rect().position + prompt._nudge, prompt.base_rect().size)), "the adjacent speaker's line follows alone and avoids the invitation")
+		and not next_rect.intersects(Rect2(prompt.base_rect().position + prompt._nudge, prompt.base_rect().size)), "the adjacent speaker's line follows alone and avoids the invitation: %s" % [{"active": host._active.size(), "rect": next_rect, "deferred": host._active[0].get("deferred") if host._active.size() == 1 else null, "prompt": Rect2(prompt.base_rect().position + prompt._nudge, prompt.base_rect().size), "target": prompt._nudge_target, "allowed": prompt._layout_allowed, "obstacles": PromptLayout._obstacle_rects}])
 	# Reserve the viewport explicitly. A fixed zoom cannot guarantee saturation
 	# across fonts because both bubbles and the invitation reflow.
 	var obstruction := Node2D.new()
@@ -129,6 +134,7 @@ func _test_in_level() -> void:
 	Story.reset_progress()
 	GameState.start_new_run(GameState.difficulties[1])
 	var level := await spawn_level(load(BOOTH_AREA) as LevelData)
+	await _quiet_level(level)
 	var host: MapBubbles = level._bubbles
 	check(host != null and Story._bubble_host == host, "the level registers its bubble host with the story service")
 	check(host.can_show_all([{"speaker": "rin"}]) and not host.can_show_all([{"speaker": "lamp"}]), "rin is on the map, the lamp voice is not")
@@ -196,6 +202,21 @@ func _test_in_level() -> void:
 	await end_level(level)
 	check(Story._bubble_host == null, "leaving the level clears the bubble host")
 	Story.reset_progress()
+
+
+## 進場後先等畫面安靜（沒有過場、通訊、鎖操作）並讓鏡頭停到主角身上，再量氣泡的位置；
+## 不讓「前面的套件有沒有先播過這一區的進場通訊」影響結果（NE-497）。
+func _quiet_level(level: Level) -> void:
+	for i in 240:
+		if not Story.is_cinematic_active() and not DialogueLayer.radio_visible() and not GameplayLock.is_locked():
+			break
+		await frames(1)
+	if Story.is_cinematic_active() or DialogueLayer.radio_visible():
+		Story.reset_active_presentation(&"test")
+		await frames(2)
+	level.camera.snap_to_target()
+	await frames(2)
+	check(not Story.is_cinematic_active() and not DialogueLayer.radio_visible() and not GameplayLock.is_locked(), "the area is quiet before bubbles are measured")
 
 
 ## 關卡結束時還沒播完的氣泡場景：等待它的流程不會永遠卡住。

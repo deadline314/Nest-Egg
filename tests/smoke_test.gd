@@ -19,6 +19,11 @@ func _ready() -> void:
 
 func _run() -> void:
 	print("== Nest Egg smoke test ==")
+	# 測試不讀寫玩家的設定檔：每次從預設值開始，直接用 godot 執行時也一樣；結果不受這台電腦的文字大小、字體與語言設定影響（NE-497）。
+	var settings_path := "user://smoke-test-settings.cfg"
+	if FileAccess.file_exists(settings_path):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(settings_path))
+	Settings.use_storage(settings_path)
 	# 無頭環境沒有畫面，關閉畫面外休眠以便敵人 AI 運作；過場直接結束（劇情另有專門測試）。
 	Enemy.activation_culling_enabled = false
 	Story.auto_skip = true
