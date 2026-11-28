@@ -1,8 +1,18 @@
 {
- "version": 1,
+ "version": 2,
  "density": "demo; not a production difficulty standard",
+ "rule": "One entry per real chapter (LevelData.chapter). levels: that chapter's areas. enemies: what its maps, encounter reinforcements and summons actually place; reserved: built for the chapter but not placed yet. The legacy dev areas (level_01, level_02) live in demo. A check keeps this file equal to the level data (NE-482).",
  "shared_rule": "Any two chapters may share at most two enemies (NE-97, NE-477). List each shared enemy in shared with both chapters and why it belongs in both; it must not be either chapter's most-placed enemy.",
- "shared": [],
+ "shared": [
+  {
+   "enemy": "sweeper",
+   "chapters": [
+    "ch1_kasa",
+    "ch4_hollow"
+   ],
+   "reason": "清掃兵是天穹清理隊的基層：第一章在港區街道與倉庫巡邏，第四章回到清理隊自己的廠房；同一個組織在兩個地方出現是劇情的一部分。第四章只擺一隻，不是主力。"
+  }
+ ],
  "chapters": {
   "ch1_kasa": {
    "levels": [
@@ -26,52 +36,12 @@
     "watchdog",
     "ch1_inspector"
    ],
-   "demo_levels": [
-    "level_01"
-   ],
-   "demo_enemies": [
-    "grunt",
-    "shield_rusher",
-    "drone",
-    "turret",
-    "bomber",
-    "mortar",
-    "warden",
-    "shock_hound",
-    "mimic"
-   ],
+   "demo_levels": [],
+   "demo_enemies": [],
    "reserved": [
     "salvage_arm",
     "buoy_worm"
    ]
-  },
-  "chapter_02": {
-   "levels": [
-    "level_02"
-   ],
-   "enemies": [
-    "elite_grunt",
-    "slasher",
-    "stalker",
-    "repair_drone",
-    "flamer",
-    "heavy_gunner",
-    "searchlight_drone",
-    "sniper",
-    "shaft_bat",
-    "wall_gecko",
-    "tangle_wire",
-    "rail_cannon",
-    "custodian",
-    "reclaimer",
-    "chainsaw_arm",
-    "hydraulic_claw",
-    "plasma_whip",
-    "chain_hook"
-   ],
-   "demo_levels": [],
-   "demo_enemies": [],
-   "reserved": []
   },
   "ch2_heron": {
    "levels": [
@@ -99,17 +69,6 @@
     "collector_shield"
    ]
   },
-  "chapter_03": {
-   "levels": [],
-   "enemies": [],
-   "demo_levels": [],
-   "demo_enemies": [],
-   "reserved": [
-    "cloud_jelly",
-    "cloud_serpent",
-    "swarm_bee"
-   ]
-  },
   "ch3_clearwater": {
    "levels": [
     "ch3_pawnshop",
@@ -129,6 +88,106 @@
    ],
    "demo_levels": [],
    "demo_enemies": [],
+   "reserved": [
+    "cloud_jelly",
+    "cloud_serpent",
+    "swarm_bee"
+   ]
+  },
+  "ch4_hollow": {
+   "levels": [
+    "ch4_factory_approach",
+    "ch4_factory_cleaning",
+    "ch4_factory_loading",
+    "ch4_factory_office",
+    "ch4_factory_relay",
+    "ch4_factory_roof",
+    "ch4_factory_safety",
+    "ch4_factory_work",
+    "ch4_nursing_ward",
+    "ch4_pawnshop",
+    "ch4_revival_lounge",
+    "ch4_ward_lamp_bay",
+    "ch4_ward_reception"
+   ],
+   "enemies": [
+    "sweeper",
+    "slasher",
+    "searchlight_drone",
+    "heavy_gunner",
+    "sniper",
+    "atropos"
+   ],
+   "demo_levels": [],
+   "demo_enemies": [],
+   "reserved": []
+  },
+  "ch5_paymaster": {
+   "levels": [
+    "ch5_back_alley",
+    "ch5_basement_archive",
+    "ch5_basement_stair",
+    "ch5_gray_path",
+    "ch5_harbor_street",
+    "ch5_pawnshop",
+    "ch5_phone_alley",
+    "ch5_revival_lounge"
+   ],
+   "enemies": [],
+   "demo_levels": [],
+   "demo_enemies": [],
+   "reserved": []
+  },
+  "ch6_unmooring": {
+   "levels": [
+    "ch6_ali_homefront",
+    "ch6_broadcast_outside",
+    "ch6_broadcast_overpass",
+    "ch6_harbor_plaza",
+    "ch6_rain_chase_alley",
+    "ch6_recording_booth"
+   ],
+   "enemies": [],
+   "demo_levels": [],
+   "demo_enemies": [],
+   "reserved": []
+  },
+  "demo": {
+   "levels": [],
+   "enemies": [],
+   "demo_levels": [
+    "level_01",
+    "level_02"
+   ],
+   "demo_enemies": [
+    "grunt",
+    "shield_rusher",
+    "drone",
+    "turret",
+    "bomber",
+    "mortar",
+    "warden",
+    "shock_hound",
+    "mimic",
+    "elite_grunt",
+    "slasher",
+    "stalker",
+    "repair_drone",
+    "flamer",
+    "heavy_gunner",
+    "searchlight_drone",
+    "sniper",
+    "shaft_bat",
+    "wall_gecko",
+    "tangle_wire",
+    "rail_cannon",
+    "custodian",
+    "reclaimer",
+    "chainsaw_arm",
+    "hydraulic_claw",
+    "plasma_whip",
+    "chain_hook"
+   ],
    "reserved": []
   }
  }

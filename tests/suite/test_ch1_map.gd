@@ -1442,32 +1442,78 @@ func _alive_enemies(level: Level) -> int:
 func _test_chapter_exclusivity() -> void:
 	var roster: Dictionary = (load(ROSTER_PATH) as JSON).data
 	var chapters: Dictionary = roster.chapters
+	var levels := {}
+	var counts_by_level := {}
+	for file in DirAccess.get_files_at("res://data/levels"):
+		if not file.ends_with(".tres"):
+			continue
+		var data := load("res://data/levels/" + file) as LevelData
+		var counts := {}
+		var placed: Array[EnemyData] = []
+		for resource in data.legend.values():
+			if resource is MechanismData:
+				placed.append_array((resource as MechanismData).reinforcements)
+			elif resource is EnemyData:
+				placed.append(resource)
+		for spawn in LevelBuilder.parse(data).spawns:
+			if spawn.resource is EnemyData:
+				placed.append(spawn.resource)
+				var id := String((spawn.resource as EnemyData).id)
+				counts[id] = int(counts.get(id, 0)) + 1
+		var ids := {}
+		for enemy in placed:
+			if enemy != null:
+				ids[String(enemy.id)] = true
+				if enemy.summon != null:
+					ids[String(enemy.summon.id)] = true
+		var ident := file.get_basename()
+		levels[ident] = {"chapter": String(data.chapter), "placed": ids.keys(), "enemies": placed}
+		counts_by_level[ident] = counts
 	var placements := {}
 	for chapter: String in chapters:
 		var entry: Dictionary = chapters[chapter]
 		var counts := {}
-		for ident: String in entry.levels + entry.demo_levels:
-			var data := load("res://data/levels/%s.tres" % ident) as LevelData
-			var layout := LevelBuilder.parse(data)
-			var demo: bool = entry.demo_levels.has(ident)
-			var allowed: Array = entry.demo_enemies if demo else entry.enemies
-			for resource in data.legend.values():
-				if resource is MechanismData:
-					for reinforcement in (resource as MechanismData).reinforcements:
-						_check_roster_enemy(reinforcement, allowed, ident)
-			for spawn in layout.spawns:
-				if spawn.resource is EnemyData:
-					_check_roster_enemy(spawn.resource, allowed, ident)
-					if not demo:
-						var id := String((spawn.resource as EnemyData).id)
-						counts[id] = int(counts.get(id, 0)) + 1
-			for resource in data.legend.values():
-				if resource is EnemyData:
-					_check_roster_enemy(resource, allowed, ident)
+		for key: String in ["levels", "demo_levels"]:
+			var allowed: Array = entry.enemies if key == "levels" else entry.demo_enemies
+			for ident: String in entry.get(key, []):
+				if not levels.has(ident):
+					continue
+				for enemy in levels[ident]["enemies"]:
+					_check_roster_enemy(enemy, allowed, ident)
+				if key == "levels":
+					for id: String in counts_by_level[ident]:
+						counts[id] = int(counts.get(id, 0)) + int(counts_by_level[ident][id])
 		placements[chapter] = counts
 	var problems := RosterRules.problems(roster, placements)
 	check(problems.is_empty(), "chapter rosters follow the cross-chapter rules: %s" % "; ".join(problems))
+	var mismatches := RosterRules.placement_problems(roster, levels)
+	check(mismatches.is_empty(), "chapter rosters match what the levels actually place: %s" % "; ".join(mismatches))
 	_test_roster_rules_catch_violations()
+	_test_placement_check_catches_drift()
+
+
+## 反向對照：名單和地圖對不上時，檢查一定要抓得到。
+func _test_placement_check_catches_drift() -> void:
+	var levels := {
+		"a1": {"chapter": "a", "placed": ["grunt", "ace"]},
+		"a2": {"chapter": "b", "placed": ["grunt"]},
+		"stray": {"chapter": "c", "placed": []},
+		"old": {"chapter": "", "placed": ["relic"]},
+	}
+	var roster := {"chapters": {
+		"a": {"levels": ["a1", "a2"], "enemies": ["grunt", "ghost"], "reserved": ["ace"]},
+		"demo": {"demo_levels": ["old"], "demo_enemies": []},
+	}}
+	var found := "; ".join(RosterRules.placement_problems(roster, levels))
+	for expected in ["a2 列在 a", "名單有 ghost", "擺了 ace", "保留名單有 ace", "stray", "舊開發關卡擺了 relic"]:
+		check(found.contains(expected), "roster placement check catches: %s (got %s)" % [expected, found])
+	var clean := {"chapters": {
+		"a": {"levels": ["a1"], "enemies": ["grunt", "ace"]},
+		"b": {"levels": ["a2"], "enemies": ["grunt"]},
+		"c": {"levels": ["stray"], "enemies": []},
+		"demo": {"demo_levels": ["old"], "demo_enemies": ["relic"]},
+	}}
+	check(RosterRules.placement_problems(clean, levels).is_empty(), "roster placement check passes a matching roster: %s" % "; ".join(RosterRules.placement_problems(clean, levels)))
 
 
 func _test_roster_rules_catch_violations() -> void:

@@ -4,7 +4,7 @@ extends Node
 # Load the newest campaign first. Godot 4.7.2 retains a script/resource graph at
 # shutdown when Janus is first loaded after the older campaigns; evidence keeps
 # both orders. This report does not change gameplay resource loading.
-const CHAPTERS := ["ch3_clearwater", "ch2_heron", "ch1_kasa"]
+const CHAPTERS := ["ch1_kasa", "ch2_heron", "ch3_clearwater", "ch4_hollow", "ch5_paymaster", "ch6_unmooring"]
 var _out := ""
 var _roster := "res://data/combat/chapter_rosters.json"
 var _checks := 0
