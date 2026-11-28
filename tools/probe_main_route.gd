@@ -74,10 +74,16 @@ func continue_game() -> Dictionary:
 	var store := _main.get("_run_store") as RunSaveStore
 	var data: Dictionary = store.read() if store != null else {}
 	_probe._check(not data.is_empty(), "the previous process left a readable save")
+	await request_continue()
+	var saved_level := str(data.get("level", ""))
+	_probe._check(await wait_level(saved_level), "continue lands back in the saved area %s" % saved_level.get_file())
+	return data
+
+
+## 像玩家一樣按「繼續遊戲」：先等主選單的進場轉場結束（轉場中 Main 會忽略這個請求）。
+## 無頭模式轉場是瞬間的；原生視窗有垂直同步與淡入，太早按會被丟掉，探針就會白等（NE-431）。
+func request_continue() -> void:
 	var deadline := Time.get_ticks_msec() + LIMIT_MSEC
 	while Time.get_ticks_msec() < deadline and bool(_main.call("_route_pending")):
 		await _probe._settle(10)
 	_main.call("_on_continue_requested")
-	var saved_level := str(data.get("level", ""))
-	_probe._check(await wait_level(saved_level), "continue lands back in the saved area %s" % saved_level.get_file())
-	return data
