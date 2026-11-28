@@ -124,6 +124,9 @@ static func _check_rain_layer(suite: TestSuite) -> void:
 		await suite.frames(2)
 		counts[amount] = rain.shown_drops(0) + rain.shown_drops(1) + rain.shown_drops(2)
 		alphas[amount] = rain.self_modulate.a
+		var built := rain._points.size()
+		await suite.frames(2)
+		suite.check(rain._points.size() == built and built == _expected_vertices(amount), "rain %.2f builds its mesh once for its own peak and drawing never grows it (%d vertices)" % [amount, built])
 		rain.free()
 	var reference := 0
 	for layer: Dictionary in RainLayer.LAYERS:
@@ -162,6 +165,15 @@ static func _check_rain_layer(suite: TestSuite) -> void:
 	suite.check(reduced_count < reference * 0.6, "reduced motion draws fewer drops (%d)" % reduced_count)
 	swinging.free()
 	Settings.set_reduce_ui_motion(reduce)
+
+
+## 雨勢 peak 時網格該有的頂點數：每滴一個四邊形，最近的一層再加一個亮頭。
+static func _expected_vertices(peak: float) -> int:
+	var total := 0
+	for i in RainLayer.LAYERS.size():
+		var drops := ceili(float(RainLayer.LAYERS[i]["count"]) * peak / RainLayer.REFERENCE_RAIN - 0.001)
+		total += drops * (8 if i == RainLayer.LAYERS.size() - 1 else 4)
+	return total
 
 
 static func _check_level(suite: TestSuite) -> void:

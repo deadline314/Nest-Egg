@@ -61,7 +61,7 @@ func _ready() -> void:
 	_on_display_changed()
 
 
-## 套用天氣資料（Weather.settings_for 的結果）。要在加入場景樹之前呼叫。
+## 套用天氣資料（Weather.settings_for 的結果）。要在加入場景樹之前呼叫（網格大小在 _ready 依它決定）。
 func configure(weather: Dictionary) -> void:
 	rain = float(weather.get("rain", REFERENCE_RAIN))
 	swing = float(weather.get("swing", 0.0))
@@ -91,8 +91,10 @@ func _on_display_changed() -> void:
 	_reduce_motion = Settings.get_reduce_ui_motion()
 
 
+## 每層網格的滴數：依這一區最大的雨勢（雨勢＋起伏）在 _ready 建一次，之後只改畫幾滴，不重建也不增長。
+## 中雨不起伏時剛好是 LAYERS 的數量（和天氣資料出現以前一樣大）。
 func _capacity(layer: Dictionary) -> int:
-	return ceili(float(layer["count"]) / REFERENCE_RAIN)
+	return ceili(float(layer["count"]) * clampf(rain + swing, 0.0, 1.0) / REFERENCE_RAIN - 0.001)
 
 
 func _visible_count(layer: Dictionary, amount: float) -> int:
