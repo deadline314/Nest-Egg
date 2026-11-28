@@ -660,6 +660,12 @@ func _test_pickup_yields_to_bubble() -> void:
 	TextTraffic.reset()
 	var holder := Node2D.new()
 	runner.add_child(holder)
+	# 自己的鏡頭：前面的測試留下的鏡頭或畫面變換不影響氣泡的位置（NE-497）。
+	var camera := Camera2D.new()
+	camera.position = Vector2(220, 200)
+	holder.add_child(camera)
+	camera.make_current()
+	await frames(2)
 	var speaker := Node2D.new()
 	speaker.position = Vector2(220, 260)
 	holder.add_child(speaker)
