@@ -1156,6 +1156,8 @@ def build_stall():
     # 鐵皮棚上的貓碗（故事線 ST-62，可以看的物件）；字元只在麵攤用，在這裡登記。
     RES['♥'] = 'res://data/npcs/ch1_stall_cat_bowl.tres'
     a.put(41, 12, '♥')
+    # 故事小擺設（畫面線 BG-80，scene_props/common；位置照 tools/scenarios/story_props_scenario.gd 的 PLACEMENTS）
+    a.prop('common__chipped_bowl', 41, y=12)
     a.prop('dawn_noodle_stall__ali_noodle_cart', 18)
     a.prop('dawn_noodle_stall__noodle_bowls_table', 26, react='noodle_meal')
     a.prop('dawn_noodle_stall__stool_stack', 32, y=19)   # 頭上有雨棚：寫明站在地上

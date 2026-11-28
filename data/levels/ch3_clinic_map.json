@@ -91,6 +91,7 @@
     {"id": "nursing_ward__rain_window_wide", "x": 70, "y": 13, "support": "wall"},
     {"id": "nursing_ward__bedside_locker", "x": 76, "ground": true},
     {"id": "clinic__water_dispenser", "x": 84, "ground": true},
-    {"id": "nursing_ward__bedside_locker", "x": 99, "ground": true}
+    {"id": "nursing_ward__bedside_locker", "x": 99, "ground": true},
+    {"id": "common__numbered_thermos_cups", "x": 99, "dx": 5.5, "dy": -23, "ground": true, "support": "prop", "support_id": "nursing_ward__bedside_locker", "support_x": 99, "support_dy": 10}
   ]
 }
