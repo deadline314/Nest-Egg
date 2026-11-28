@@ -28,6 +28,7 @@ var tile_size := 16
 
 var _static: _Static
 var _curtain: _Curtain
+var _reduce_motion := false
 
 
 func _ready() -> void:
@@ -45,10 +46,12 @@ func _ready() -> void:
 
 func _refresh_visibility() -> void:
 	visible = LightQuality.volumetrics()
+	_reduce_motion = Settings.get_reduce_ui_motion()
 
 
 func _process(_delta: float) -> void:
-	_curtain.visible = rain and not _camera_under_roof()
+	# 「減少介面動態」時不畫快速飄過的雨簾（BG-101，WEATHER.md 第 3.9 節）。
+	_curtain.visible = rain and not _reduce_motion and not _camera_under_roof()
 
 
 func _camera_under_roof() -> bool:

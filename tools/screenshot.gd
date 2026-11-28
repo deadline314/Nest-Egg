@@ -2455,6 +2455,11 @@ const SPOTS := {
 	"ch1_stall": [["a", 20], ["awning", 41], ["cat_bowl", 39, 13, [41, 11]]],
 	"ch1_vault": [["safe", 29, 29, [33, 25]]],
 	"ch1_street": [["wall", 33], ["market", 84], ["mid", 130], ["dock", 196]],
+	# 天氣（BG-101 起）：雨勢、風向與濕地面的同一格對照。
+	"ch1_booth_alley": [["rain", 20]],
+	"ch2_harbor_street": [["rain", 20]],
+	"ch6_harbor_plaza": [["rain", 20]],
+	"ch6_broadcast_outside": [["rain", 20]],
 }
 
 

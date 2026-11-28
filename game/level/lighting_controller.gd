@@ -40,6 +40,8 @@ var _rim_light: PointLight2D
 var key_light: KeyLight
 ## 立面的霧色（BG-69）：顏色跟著區段的霧色。
 var facade_haze: FacadeHaze
+## 天氣決定的閃電頻率（每分鐘，BG-101）；負值＝這一區沒有天氣資料，沿用光影設定的頻率。
+var lightning_rate := -1.0
 
 
 ## zones 會被複製並排序；沒有有效區段時整關使用預設（全亮）光影，霧顏色取 fallback_fog。
@@ -229,10 +231,19 @@ func _advance_flash(delta: float) -> void:
 ## 室外區段隨機打閃電（頻率來自光影設定）。劇情過場期間不打；暫停時控制器不執行，自然也不打。
 func _update_lightning(delta: float) -> void:
 	_lightning_gap = maxf(0.0, _lightning_gap - delta)
-	if current.lightning_rate <= 0.0 or _lightning_gap > 0.0 or Story.is_cinematic_active():
+	var rate := effective_lightning_rate()
+	if rate <= 0.0 or _lightning_gap > 0.0 or Story.is_cinematic_active():
 		return
-	if randf() < current.lightning_rate / 60.0 * delta:
+	if randf() < rate / 60.0 * delta:
 		strike()
+
+
+## 目前每分鐘幾次閃電：有天氣資料時用天氣的頻率，光影設定的頻率只決定這個區段打不打。
+# ponytail: 用光影設定判斷室內外是過渡做法，BG-102 改看頭上有沒有遮蔽。
+func effective_lightning_rate() -> float:
+	if lightning_rate < 0.0:
+		return current.lightning_rate
+	return lightning_rate if current.lightning_rate > 0.0 else 0.0
 
 
 func _evaluate() -> void:

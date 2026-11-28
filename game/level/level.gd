@@ -67,6 +67,8 @@ var _scenery_walls: BackWallGeometry
 ## 站在地上的擺設的接地陰影（BG-63）；擺設擺完後一次畫好。
 var _prop_grounding: PropGrounding
 var _fog: FogLayer
+## 這一關的雨（不下雨時是 null）。
+var _rain: RainLayer
 var _lighting: LightingController
 var _post: PostProcess
 var _light_budget: LightBudget
@@ -312,7 +314,7 @@ func _build_entry() -> void:
 	_spawn_atmosphere()
 	_foreground = ForegroundLayer.new()
 	_foreground.ground_y = _layout.ground_y
-	_foreground.rain = data.rain
+	_foreground.rain = _rain != null
 	_foreground.covered_columns = _layout.covered_columns
 	_foreground.tile_size = _layout.tile_size
 	add_child(_foreground)
@@ -356,6 +358,7 @@ func _build_entry() -> void:
 	add_child(_lighting)
 	_lighting.setup(_scripted_zones(), _layout.tile_size, player, ambient, _background, _fog, data.fog_color, _post)
 	_lighting.facade_haze = _facade_haze
+	_lighting.lightning_rate = Weather.lightning_rate(data.id)
 	_spawn_key_light()
 	_spawn_near_foreground()
 	# 從檢查點重生時若正好在事件範圍內，直接套用，不從區段光影漸變。
@@ -1044,12 +1047,17 @@ func _spawn_atmosphere() -> void:
 	_fog.layout = _layout
 	_fog.color = data.fog_color
 	_world.add_child(_fog)
-	if data.rain:
-		var rain := RainLayer.new()
-		rain.z_index = WorldLayers.RAIN
-		rain.tile_size = _layout.tile_size
-		rain.surface_heights = _layout.surface_heights
-		_world.add_child(rain)
+	# 天氣表有這一區就照天氣（BG-101），沒有就照地圖的 rain 開關。
+	var weather := Weather.settings_for(data.id)
+	if weather.is_empty() and not data.rain or not weather.is_empty() and float(weather["rain"]) <= 0.0:
+		return
+	_rain = RainLayer.new()
+	_rain.z_index = WorldLayers.RAIN
+	_rain.tile_size = _layout.tile_size
+	_rain.surface_heights = _layout.surface_heights
+	if not weather.is_empty():
+		_rain.configure(weather)
+	_world.add_child(_rain)
 
 
 ## 依資源型別建立對應實體；未知型別記錄警告並略過。
