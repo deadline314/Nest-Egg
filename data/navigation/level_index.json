@@ -150,7 +150,7 @@
 			"height": 24.0,
 			"id": "ch2_lounge_front",
 			"layout_path": "res://data/levels/ch2_lounge_front_map.json",
-			"sha256": "da655313e20a88b4e61fe6a19f42c58107790fbf127c6ff9ca1c9d5155e882ea",
+			"sha256": "ed81d08201857c69ad84c1261919007240a511aacd7ed27695a861a49745038e",
 			"tile_size": 16.0
 		},
 		{

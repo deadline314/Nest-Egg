@@ -99,6 +99,7 @@
     {"id": "pawnshop_kitchen__paper_shade_lamp", "x": 88, "y": 11, "support": "ceiling", "ceiling_row": 10},
     {"id": "pawnshop_kitchen__kettle_stove", "x": 98, "ground": true},
     {"id": "pawnshop_kitchen__old_fridge", "x": 102, "ground": true},
-    {"id": "pawnshop_kitchen__tear_off_calendar", "x": 100, "y": 14, "support": "wall"}
+    {"id": "pawnshop_kitchen__tear_off_calendar", "x": 100, "y": 14, "support": "wall"},
+    {"id": "common__register_note", "x": 52, "dx": 63, "dy": -20, "ground": true, "support": "prop", "support_id": "pawnshop_front__counter_register", "support_x": 52, "support_dy": 16}
   ]
 }

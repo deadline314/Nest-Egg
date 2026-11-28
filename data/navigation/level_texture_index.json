@@ -770,8 +770,11 @@
 		"res://data/levels/ch1_stall.tres": {
 			"layout": "res://data/levels/ch1_stall_map.json",
 			"level_sha256": "3ff72998d5b9eb8c25e27c4f0774be3817d531116d0c9c37f3a53d5742a5e218",
-			"layout_sha256": "7b401a3c2db907893e052b1ddb1ff46f57b5ef711ea10d8f875f5b52293af41d",
+			"layout_sha256": "90e3fb65d489ec9aae584b2ae63cbc0fae52fc2e18e36966a17d3157dc7d7d61",
 			"paths": {
+				"res://art/environment/scene_props/common/common__chipped_bowl.png": true,
+				"res://art/environment/scene_props/common/common__chipped_bowl_n.png": false,
+				"res://art/environment/scene_props/common/common__chipped_bowl_glow.png": false,
 				"res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__ali_noodle_cart.png": true,
 				"res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__ali_noodle_cart_n.png": false,
 				"res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__ali_noodle_cart_glow.png": false,
@@ -1532,7 +1535,7 @@
 		"res://data/levels/ch2_ledger_front.tres": {
 			"layout": "res://data/levels/ch2_ledger_front_map.json",
 			"level_sha256": "b26f0487ece6641e62f0684666f688b159f26639b610bbe3936273c895ff1575",
-			"layout_sha256": "1b6ac2a53d16636f5b29e88fdddfd3baad8e6e11f560bdadd68aa85788b87d68",
+			"layout_sha256": "d5bd6f0a7cc5d3f4ad41ad768e588baaf7db120eb91ee3b9a1f9bedfe1345a02",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_n.png": false,
@@ -1546,6 +1549,9 @@
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__money_sacks.png": true,
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__money_sacks_n.png": false,
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__money_sacks_glow.png": false,
+				"res://art/environment/scene_props/common/common__unsent_dunning_letters.png": true,
+				"res://art/environment/scene_props/common/common__unsent_dunning_letters_n.png": false,
+				"res://art/environment/scene_props/common/common__unsent_dunning_letters_glow.png": false,
 				"res://art/environment/materials/concrete_body.png": true,
 				"res://art/environment/materials/concrete_body_n.png": false,
 				"res://art/environment/materials/concrete_body_glow.png": false,
@@ -1843,7 +1849,7 @@
 		},
 		"res://data/levels/ch2_lounge_front.tres": {
 			"layout": "res://data/levels/ch2_lounge_front_map.json",
-			"level_sha256": "da655313e20a88b4e61fe6a19f42c58107790fbf127c6ff9ca1c9d5155e882ea",
+			"level_sha256": "ed81d08201857c69ad84c1261919007240a511aacd7ed27695a861a49745038e",
 			"layout_sha256": "685bf168d69fba7520e0ec59ee4cbc70648f61f637f2625bfa7d419497e43ff8",
 			"paths": {
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__commission_terminal.png": true,
@@ -2427,7 +2433,7 @@
 		"res://data/levels/ch3_clinic.tres": {
 			"layout": "res://data/levels/ch3_clinic_map.json",
 			"level_sha256": "d3a9d0fdf35ba14896ed49d915e3e4e245f4f769926a066802cfe28d1b0c6813",
-			"layout_sha256": "2a6edec72f4fe6c9c851130e984e57d7fa1a8d92483712b520623b2b0ae2de21",
+			"layout_sha256": "f3d29c23c9466b48848424037e087db252b64f92fcd6cc563b277781f83e6aee",
 			"paths": {
 				"res://art/environment/scene_props/clinic/clinic__report_cabinet.png": true,
 				"res://art/environment/scene_props/clinic/clinic__report_cabinet_n.png": false,
@@ -2462,6 +2468,9 @@
 				"res://art/environment/scene_props/clinic/clinic__water_dispenser.png": true,
 				"res://art/environment/scene_props/clinic/clinic__water_dispenser_n.png": false,
 				"res://art/environment/scene_props/clinic/clinic__water_dispenser_glow.png": false,
+				"res://art/environment/scene_props/common/common__numbered_thermos_cups.png": true,
+				"res://art/environment/scene_props/common/common__numbered_thermos_cups_n.png": false,
+				"res://art/environment/scene_props/common/common__numbered_thermos_cups_glow.png": false,
 				"res://art/environment/materials/facility_floor_body.png": true,
 				"res://art/environment/materials/facility_floor_body_n.png": false,
 				"res://art/environment/materials/facility_floor_body_glow.png": false,
@@ -2756,7 +2765,7 @@
 		"res://data/levels/ch3_office_hall.tres": {
 			"layout": "res://data/levels/ch3_office_hall_map.json",
 			"level_sha256": "c1d480af6d5a5411e87b3d9b8bba4407af704d21ce48017f7996f628a49c3336",
-			"layout_sha256": "415831605172198a39c7160c07404b74e9107aebf30fdb5f48972cf826007e78",
+			"layout_sha256": "3eee3908da5e362ad81c9bed2218adc5258cc2a47cc086c18484ea2bb290c95f",
 			"paths": {
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__petition_box.png": true,
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__petition_box_n.png": false,
@@ -2782,6 +2791,9 @@
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__water_cooler.png": true,
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__water_cooler_n.png": false,
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__water_cooler_glow.png": false,
+				"res://art/environment/scene_props/common/common__ac_service_hatch.png": true,
+				"res://art/environment/scene_props/common/common__ac_service_hatch_n.png": false,
+				"res://art/environment/scene_props/common/common__ac_service_hatch_glow.png": false,
 				"res://art/environment/materials/facility_floor_body.png": true,
 				"res://art/environment/materials/facility_floor_body_n.png": false,
 				"res://art/environment/materials/facility_floor_body_glow.png": false,
@@ -3095,7 +3107,7 @@
 		"res://data/levels/ch3_pump.tres": {
 			"layout": "res://data/levels/ch3_pump_map.json",
 			"level_sha256": "f691457e9e07654b420a31ae85916713e50b21cb4b1388a0a01395f3dfb60d25",
-			"layout_sha256": "f9c2689d0171bc66e6166367d0de7874f970e57db90b9e9174106b54c5cf1599",
+			"layout_sha256": "cf68cf4d36c8647d78989843476f50b7a6da32109f07645c5dcd54e3c3d29258",
 			"paths": {
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__drain_wheel.png": true,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__drain_wheel_n.png": false,
@@ -3118,6 +3130,9 @@
 				"res://art/environment/scene_props/mezzanine/mezzanine__drip_basin.png": true,
 				"res://art/environment/scene_props/mezzanine/mezzanine__drip_basin_n.png": false,
 				"res://art/environment/scene_props/mezzanine/mezzanine__drip_basin_glow.png": false,
+				"res://art/environment/scene_props/common/common__taped_duty_roster.png": true,
+				"res://art/environment/scene_props/common/common__taped_duty_roster_n.png": false,
+				"res://art/environment/scene_props/common/common__taped_duty_roster_glow.png": false,
 				"res://art/environment/materials/concrete_body.png": true,
 				"res://art/environment/materials/concrete_body_n.png": false,
 				"res://art/environment/materials/concrete_body_glow.png": false,
@@ -4073,7 +4088,7 @@
 		"res://data/levels/ch4_pawnshop.tres": {
 			"layout": "res://data/levels/ch4_pawnshop_map.json",
 			"level_sha256": "db7d7a2d46ba1292641e420b26a8cf8a53612065b5e5e0e13cc759bd7648cc77",
-			"layout_sha256": "edcf83dbf5c36e4e0d9787ce86ca6f009b58fed91d790c7b434e8e198e631510",
+			"layout_sha256": "5e74bf9f353abf19fc1b5beeb27b84b4b9298b8665f5957a3d791f94b4b27e1c",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_shelf.png": true,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_shelf_n.png": false,
@@ -4135,6 +4150,9 @@
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_glow.png": false,
+				"res://art/environment/scene_props/common/common__register_note.png": true,
+				"res://art/environment/scene_props/common/common__register_note_n.png": false,
+				"res://art/environment/scene_props/common/common__register_note_glow.png": false,
 				"res://art/environment/materials/concrete_body.png": true,
 				"res://art/environment/materials/concrete_body_n.png": false,
 				"res://art/environment/materials/concrete_body_glow.png": false,
@@ -4215,7 +4233,7 @@
 		"res://data/levels/ch4_revival_lounge.tres": {
 			"layout": "res://data/levels/ch4_revival_lounge_map.json",
 			"level_sha256": "925367361f2f22ef11738b83b4df97c05eab309794727730af421d79ac3dc616",
-			"layout_sha256": "897f953c7f0e4d15658bc89ac111deb1c1b6fc8a4a553a0323b70a9e183a0cc9",
+			"layout_sha256": "192720cf5895bf37ab04096582254cfa3774009221d665fb80b61c8b54a8a9c1",
 			"paths": {
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__booth_sofa.png": true,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__booth_sofa_n.png": false,
@@ -4238,6 +4256,9 @@
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__hat_coat_rack.png": true,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__hat_coat_rack_n.png": false,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__hat_coat_rack_glow.png": false,
+				"res://art/environment/scene_props/common/common__lost_and_found_box.png": true,
+				"res://art/environment/scene_props/common/common__lost_and_found_box_n.png": false,
+				"res://art/environment/scene_props/common/common__lost_and_found_box_glow.png": false,
 				"res://art/environment/materials/facility_floor_body.png": true,
 				"res://art/environment/materials/facility_floor_body_n.png": false,
 				"res://art/environment/materials/facility_floor_body_glow.png": false,

@@ -406,6 +406,8 @@ def build_ledger_front():
     # 暗櫃裡沒寄出的公告（故事線 ST-64，可以看的物件）；字元只在這裡用，在這裡登記。
     kit.RES['♤'] = 'res://data/npcs/ch2_unsent_notices.tres'
     a.put(59, 19, '♤')
+    # 故事小擺設（畫面線 BG-80，scene_props/common；位置照 tools/scenarios/story_props_scenario.gd 的 PLACEMENTS）
+    a.prop('common__unsent_dunning_letters', 60, dx=2, ground=True)
     a.stand(61, 'q')
     for x in (12, 30, 46, 59):
         a.lamp(x, 11)

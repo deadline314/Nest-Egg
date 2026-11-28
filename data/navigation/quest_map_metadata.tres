@@ -1476,10 +1476,6 @@ hints = PackedStringArray()
 layout_path = "res://data/levels/ch2_loading_map.json"
 
 [sub_resource type="Resource" id="Resource_tj2mb"]
-script = ExtResource("7_04qia")
-id = &"ch2_soup_cubby"
-
-[sub_resource type="Resource" id="Resource_wdeyc"]
 script = ExtResource("3_sfgi7")
 id = &"lounge_gate"
 target_level = "res://data/levels/ch2_market_gate.tres"
@@ -1492,7 +1488,7 @@ localized_prompts = Dictionary[String, String]({
 width = 28
 style = "road"
 
-[sub_resource type="Resource" id="Resource_18te6"]
+[sub_resource type="Resource" id="Resource_wdeyc"]
 script = ExtResource("3_sfgi7")
 id = &"lounge_service_market"
 target_level = "res://data/levels/ch2_market.tres"
@@ -1511,17 +1507,21 @@ localized_locked_text = Dictionary[String, String]({
 width = 32
 height = 68
 
-[sub_resource type="Resource" id="Resource_s6ww1"]
+[sub_resource type="Resource" id="Resource_18te6"]
 script = ExtResource("7_04qia")
 id = &"ch2_guest_entry"
 
-[sub_resource type="Resource" id="Resource_fqhxq"]
+[sub_resource type="Resource" id="Resource_s6ww1"]
 script = ExtResource("7_04qia")
 id = &"ch2_ali_lounge"
 
-[sub_resource type="Resource" id="Resource_sruuw"]
+[sub_resource type="Resource" id="Resource_fqhxq"]
 script = ExtResource("7_04qia")
 id = &"ch2_terminal"
+
+[sub_resource type="Resource" id="Resource_sruuw"]
+script = ExtResource("7_04qia")
+id = &"ch2_soup_cubby"
 
 [sub_resource type="Resource" id="Resource_2s35h"]
 script = ExtResource("1_fuu4v")
@@ -1533,12 +1533,12 @@ localized_names = Dictionary[String, String]({
 })
 height = 24
 legend = Dictionary[String, Resource]({
-"ⅴ": SubResource("Resource_wdeyc"),
-"↰": SubResource("Resource_18te6"),
-"ⓠ": SubResource("Resource_s6ww1"),
-"ⓢ": SubResource("Resource_fqhxq"),
-"ⓣ": SubResource("Resource_sruuw"),
-"♡": SubResource("Resource_tj2mb")
+"ⅴ": SubResource("Resource_tj2mb"),
+"↰": SubResource("Resource_wdeyc"),
+"ⓠ": SubResource("Resource_18te6"),
+"ⓢ": SubResource("Resource_s6ww1"),
+"ⓣ": SubResource("Resource_fqhxq"),
+"♡": SubResource("Resource_sruuw")
 })
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
@@ -5376,7 +5376,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch2_ledger_front.tres": "b26f0487ece6641e62f0684666f688b159f26639b610bbe3936273c895ff1575",
 "res://data/levels/ch2_ledger_office.tres": "ecea6ab9434a6a13f241128b3179e51299f52480e710140eda7cb75599309894",
 "res://data/levels/ch2_loading.tres": "5d58a05d83869b5c6b21296a627fb195f7804da2c004c55301f31f2aa1cc20dc",
-"res://data/levels/ch2_lounge_front.tres": "da655313e20a88b4e61fe6a19f42c58107790fbf127c6ff9ca1c9d5155e882ea",
+"res://data/levels/ch2_lounge_front.tres": "ed81d08201857c69ad84c1261919007240a511aacd7ed27695a861a49745038e",
 "res://data/levels/ch2_market.tres": "3341dd129b68606373714d535e696e81fb756814a453a2040915720ff8942ac3",
 "res://data/levels/ch2_market_gate.tres": "79f30aed1159882cdc74338db66544b203d30efd3b8c022532ceab422d7c9b89",
 "res://data/levels/ch2_pawnshop.tres": "64e56a242834dba40cea12d7e4f8820c88b970b62e89f7bde6531f65be31c1f2",

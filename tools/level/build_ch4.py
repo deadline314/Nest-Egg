@@ -227,6 +227,9 @@ def _pawnshop():
     area.stand(41, "P")
     area.stand(74, "Ⅰ")
     area.stand(79, "⟹")
+    # 故事小擺設（畫面線 BG-80，scene_props/common；位置照 tools/scenarios/story_props_scenario.gd 的 PLACEMENTS）
+    area.prop("common__register_note", 52, dx=63, dy=-20, ground=True, support="prop",
+              support_id="pawnshop_front__counter_register", support_x=52, support_dy=16)
     return area
 
 
@@ -297,6 +300,8 @@ def _lounge():
     area.prop("revival_lounge__hat_coat_rack", 51)
     for x in (10, 24, 41, 53):
         area.lamp(x, 11)
+    # 故事小擺設（畫面線 BG-80，scene_props/common；位置照 tools/scenarios/story_props_scenario.gd 的 PLACEMENTS）
+    area.prop("common__lost_and_found_box", 50, ground=True)
     return area
 
 

@@ -346,6 +346,9 @@ def build_clinic():
     a.block(96, 96, 10, 16)
     a.put(96, 19, SECRET_WALL)
     a.prop('nursing_ward__bedside_locker', 99)
+    # 故事小擺設（畫面線 BG-80，scene_props/common；位置照 tools/scenarios/story_props_scenario.gd 的 PLACEMENTS）
+    a.prop('common__numbered_thermos_cups', 99, dx=5.5, dy=-23, ground=True, support='prop',
+           support_id='nursing_ward__bedside_locker', support_x=99, support_dy=10)
     a.stand(101, 'q')
     a.stand(99, 'Ⓩ')   # 備品間的舊備品櫃（ST-61）
     for x in (10, 22, 36, 56, 72, 88, 100):
@@ -487,6 +490,8 @@ def build_office_hall():
     a.platform(11, 13, 17)
     a.grid.put(32, 14, '.')
     a.put(32, 19, LATCH_DOOR)
+    # 故事小擺設（畫面線 BG-80，scene_props/common；位置照 tools/scenarios/story_props_scenario.gd 的 PLACEMENTS）
+    a.prop('common__ac_service_hatch', 24, y=12, support='wall')
     a.stand(18, 'q', row=13)
     a.stand(24, 'Ⓥ', row=13)   # 維修廊的空調維修口（ST-61）
     for x in (10, 24, 40, 54):
@@ -513,6 +518,9 @@ def build_pump():
     a = kit._v2_area(_build_pump_v1())
     a.trigger(7, "ch3_b_c02_upper_route")
     a.put(37, 35, DECOY_RADIO)   # 誘餌收音機（NE-406）：引開下槽的巡檢，再從上橋繞過
+    # 故事小擺設（畫面線 BG-80，scene_props/common；位置照 tools/scenarios/story_props_scenario.gd 的 PLACEMENTS）
+    a.prop('common__taped_duty_roster', 74, y=35, dx=2, dy=-40, support='prop',
+           support_id='sluice_hall__maintenance_locker', support_x=74, support_dy=17)
     a.features.update(vertical='下槽、乾燥上橋與天花板上的管線廊三層', reward='管線廊上方第 7 列信用點：空中再躍',
                       shortcut='管線廊左端的維修豎井 ↔ 夾層（貨梯接通後）')
     return a
