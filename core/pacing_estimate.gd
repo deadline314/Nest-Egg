@@ -28,7 +28,7 @@ const PRACTICE_SECONDS := 10.0
 const PROLOGUE_MINUTES := Vector2(3.0, 6.0)
 const PROLOGUE_MAX_LOCKED_SHARE := 0.5
 ## 序章完整路線上依序播出的場景（含一次訓練器失手；自願閱讀與重看不算）。
-const PROLOGUE_PATH: Array[StringName] = [&"ch1_p01_door", &"ch1_p02_talk", &"ch1_p02_tool", &"ch1_p03_range", &"ch1_p03_hit",
+const PROLOGUE_PATH: Array[StringName] = [&"ch1_p01_door", &"ch1_p01_announce", &"ch1_p02_talk", &"ch1_p02_tool", &"ch1_p03_range", &"ch1_p03_hit",
 	&"ch1_p04_intro", &"ch1_p04_melee", &"ch1_p04_fall", &"ch1_p04_guard", &"ch1_p04_dash", &"ch1_p05_service_fall", &"ch1_p06_call"]
 ## 第一次玩：學操作、迷路（比熟練者慢的倍率），加上預期死亡次數與每次重來的秒數（走回去、重打）。
 const FIRST_TIME_FACTOR := 1.5

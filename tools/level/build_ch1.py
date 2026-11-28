@@ -1073,6 +1073,7 @@ def build_prologue():
     a.block(13, 13, 10, 16)       # 店門（高 3 格的門洞）
     a.block(42, 42, 10, 16)       # 店面與後面試貨區之間
     a.stand(3, 'P')
+    a.trigger(5, 'ch1_p01_announce')   # 門外的街頭廣播（ST-16）：開場後一走就聽到，不鎖操作
     a.prop('harbor_street__umbrella_stand', 9)
     # 店面：目錄、工作桌、搬貨台
     a.prop('pawnshop_front__tag_shelf', 19)

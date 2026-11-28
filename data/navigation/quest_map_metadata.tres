@@ -522,7 +522,7 @@ sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
 skip_flags = PackedStringArray()
-story_triggers = PackedStringArray()
+story_triggers = PackedStringArray("ch1_p01_announce")
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch1_prologue_map.json"
 
@@ -5365,7 +5365,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch1_lounge.tres": "cd4ae42c43506296c23cc73ed4bd8a6ed85a6b591843a184414aa3d5c46950b0",
 "res://data/levels/ch1_pawnshop.tres": "1d5b6996ee22998745d678e4fbd740bd00a09be15e5fea47e486a6acb2f48310",
 "res://data/levels/ch1_pawnshop_dawn.tres": "cd07c3fcb1c92f001815ff702754e112783e0156b283528822e5ac6586cd9e12",
-"res://data/levels/ch1_prologue.tres": "f34a42f31a1a53fbb6ca6885f10acff7b5bd41aff5a47fdddea7a66948271c54",
+"res://data/levels/ch1_prologue.tres": "143c4f007af12441e3fc6332619cf24bb84f81163638b457b911456c409e334d",
 "res://data/levels/ch1_rooftop.tres": "8e53029653bd423e9f1644dad3768ef0cf013f4845af4238ce7e7ef4f1d94f47",
 "res://data/levels/ch1_stall.tres": "3ff72998d5b9eb8c25e27c4f0774be3817d531116d0c9c37f3a53d5742a5e218",
 "res://data/levels/ch1_street.tres": "dd2ff11d672ad15ff729ecd2d2c3fed0ddba7b796752821f66ed4424a5e9e574",
