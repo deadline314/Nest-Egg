@@ -267,8 +267,8 @@ func _test_chapter_placement() -> void:
 	var roster: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/combat/chapter_rosters.json"))["chapters"]
 	for id in IDS:
 		for chapter: String in roster:
-			var configured: Array = roster[chapter]["enemies"] + roster[chapter]["demo_enemies"]
-			check(configured.has(id) == (chapter == "chapter_02"), "%s belongs only to chapter two (%s)" % [id, chapter])
+			var configured: Array = roster[chapter].get("enemies", []) + roster[chapter].get("demo_enemies", [])
+			check(configured.has(id) == (chapter == "demo"), "%s belongs only to the legacy demo levels (%s)" % [id, chapter])
 	for path in ["res://data/levels/level_01.tres", "res://data/levels/ch1_street.tres", "res://data/levels/ch1_warehouse.tres"]:
 		var layout := LevelBuilder.parse(load(path) as LevelData)
 		for id in IDS:

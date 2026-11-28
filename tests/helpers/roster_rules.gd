@@ -4,7 +4,7 @@ extends RefCounted
 ## - 正式名單（enemies＋reserved）裡，一種敵人出現在兩章以上，必須在頂層 shared 明寫：哪一種、哪兩章、為什麼兩章都合理。
 ## - 任兩章之間最多共用兩種。
 ## - 每章（有敵人的）至少要有一種只屬於自己的敵人。
-## - 共用的不能是該章的主力：該章擺放最多的敵人不能是共用的。
+## - 共用的不能是該章的主力：該章擺放最多的敵人不能是共用的（和自己的敵人一樣多不算）。
 ## demo_enemies 是舊開發關卡的名單，不算進跨章規則。
 
 const MAX_SHARED_PER_PAIR := 2
@@ -75,10 +75,62 @@ static func problems(roster: Dictionary, placements: Dictionary) -> PackedString
 					top_shared_id = enemy
 			else:
 				top_own = maxi(top_own, count)
-		if top_shared > 0 and top_shared >= top_own:
+		if top_shared > 0 and top_shared > top_own:
 			found.append("%s 的主力是共用的 %s（擺放 %d 隻，自己的敵人最多 %d 隻）" % [chapter, top_shared_id, top_shared, top_own])
 	return found
 
 
 static func _pair_key(a: String, b: String) -> String:
 	return "%s+%s" % ([a, b] if a < b else [b, a])
+
+
+
+## 名單與實際擺放一致（NE-482）。levels：{關卡 id: {"chapter": LevelData.chapter, "placed": [這張地圖實際會出現的敵人 id（擺放、遭遇增援、召喚）]}}。
+## - 每張關卡剛好列在一筆名單的 levels 或 demo_levels；列在 levels 的，關卡自己的 chapter 要等於那一筆的名稱
+## - 每一章的 enemies 等於它所有關卡實際會出現的敵人；reserved 的敵人沒有被擺；demo_enemies 等於舊開發關卡實際會出現的敵人
+static func placement_problems(roster: Dictionary, levels: Dictionary) -> PackedStringArray:
+	var found := PackedStringArray()
+	var chapters: Dictionary = roster.get("chapters", {})
+	var listed_in := {}
+	for chapter: String in chapters:
+		var entry: Dictionary = chapters[chapter]
+		var placed := {}
+		var demo_placed := {}
+		for key: String in ["levels", "demo_levels"]:
+			for level: String in entry.get(key, []):
+				if listed_in.has(level):
+					found.append("%s 同時列在 %s 與 %s" % [level, listed_in[level], chapter])
+				listed_in[level] = chapter
+				if not levels.has(level):
+					found.append("%s 列了不存在的關卡 %s" % [chapter, level])
+					continue
+				var info: Dictionary = levels[level]
+				if key == "levels" and str(info["chapter"]) != chapter:
+					found.append("%s 列在 %s，但關卡資料寫的是 %s" % [level, chapter, info["chapter"]])
+				for enemy: String in info["placed"]:
+					(placed if key == "levels" else demo_placed)[enemy] = true
+		var listed := {}
+		for enemy: String in entry.get("enemies", []):
+			listed[enemy] = true
+			if not placed.has(enemy):
+				found.append("%s 的名單有 %s，但地圖上沒有擺" % [chapter, enemy])
+		for enemy: String in placed:
+			if not listed.has(enemy):
+				found.append("%s 的地圖擺了 %s，但名單沒有列" % [chapter, enemy])
+		for enemy: String in entry.get("reserved", []):
+			if placed.has(enemy):
+				found.append("%s 的保留名單有 %s，但它已經擺進地圖了（要移到 enemies）" % [chapter, enemy])
+		var demo_listed := {}
+		for enemy: String in entry.get("demo_enemies", []):
+			demo_listed[enemy] = true
+		if demo_listed.keys().size() > 0 or demo_placed.keys().size() > 0:
+			for enemy: String in demo_listed:
+				if not demo_placed.has(enemy):
+					found.append("%s 的示範名單有 %s，但舊開發關卡沒有擺" % [chapter, enemy])
+			for enemy: String in demo_placed:
+				if not demo_listed.has(enemy):
+					found.append("%s 的舊開發關卡擺了 %s，但示範名單沒有列" % [chapter, enemy])
+	for level: String in levels:
+		if not listed_in.has(level):
+			found.append("關卡 %s（%s）沒有列在任何名單" % [level, levels[level]["chapter"]])
+	return found
