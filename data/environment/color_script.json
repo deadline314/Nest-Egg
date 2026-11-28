@@ -343,7 +343,7 @@
   },
   "times": {
     "day": {
-      "ambient": 0.42,
+      "ambient": 0.5,
       "sky": 1.5,
       "fog": 0.55,
       "tint": "#c8d2d8",
@@ -351,8 +351,10 @@
       "saturation": 1.0,
       "contrast": 0.98,
       "lamp_power": 0.25,
-      "neon": 0.45,
+      "neon": 0.35,
+      "vignette": 0.5,
       "rim": 1.0,
+      "character_floor": 0.9,
       "lightning": 0.0,
       "sky_tint": "#d4dadc",
       "sky_mix": 0.75,

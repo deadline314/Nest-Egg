@@ -6,7 +6,7 @@ extends Resource
 ## 所有可插值的欄位。新增欄位時加在這裡，插值與驗證會自動涵蓋。
 const BLENDED: Array[StringName] = [
 	&"ambient_color", &"background_tint", &"fog_color", &"fog_density", &"glow_threshold", &"glow_intensity",
-	&"saturation", &"contrast", &"shadow_tint", &"highlight_tint", &"vignette", &"grain", &"aberration", &"character_floor", &"enemy_fill_scale", &"creature_floor", &"lamp_power", &"lightning_rate", &"rim_color", &"rim_energy",
+	&"saturation", &"contrast", &"shadow_tint", &"highlight_tint", &"vignette", &"grain", &"aberration", &"character_floor", &"enemy_fill_scale", &"creature_floor", &"lamp_power", &"emissive_scale", &"lightning_rate", &"rim_color", &"rim_energy",
 ]
 
 ## 角色最低可讀亮度（0~1）：環境光再暗，角色補光後至少要有這個亮度。
@@ -67,6 +67,8 @@ const MAX_SPECIAL_GRAIN := 0.05
 ## 這個區段霓虹招牌的色盤與亮度倍率（生成時套用）。沒有色盤時使用預設霓虹色。
 @export var neon_colors: PackedColorArray = PackedColorArray()
 @export_range(0.0, 3.0, 0.05) var neon_energy: float = 1.0
+## 會發光的擺設（直式霓虹招牌、燈具的光暈與光）亮度倍率：時段的 neon 倍率寫在這裡（白天 < 1），夜裡是 1（BG-81）。
+@export_range(0.0, 1.0, 0.01) var emissive_scale: float = 1.0
 @export_group("Screen")
 ## 暗角強度（0 = 沒有）：畫面邊緣壓暗。
 @export_range(0.0, 1.5, 0.01) var vignette: float = 0.0

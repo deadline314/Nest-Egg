@@ -8774,8 +8774,8 @@
   "common__ac_service_hatch": {
     "spans": [
       [
-        0.0,
-        0.64754
+        0.0038,
+        0.61597
       ]
     ],
     "bottom_margin": 0.0,
@@ -8789,8 +8789,8 @@
   "common__chipped_bowl": {
     "spans": [
       [
-        0.25532,
-        0.74894
+        0.26087,
+        0.74638
       ]
     ],
     "bottom_margin": 0.0,
@@ -8846,8 +8846,8 @@
   "common__register_note": {
     "spans": [
       [
-        0.0,
-        1.0
+        0.02013,
+        0.99329
       ]
     ],
     "bottom_margin": 0.0,
@@ -8861,8 +8861,8 @@
   "common__taped_duty_roster": {
     "spans": [
       [
-        0.05056,
-        0.94382
+        0.01724,
+        0.97126
       ]
     ],
     "bottom_margin": 0.0,
@@ -8877,6 +8877,51 @@
     "spans": [
       [
         0.025,
+        1.0
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "common__name_cubby_shelf": {
+    "spans": [
+      [
+        0.0463,
+        0.96605
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "common__soup_flask_note": {
+    "spans": [
+      [
+        0.02041,
+        1.0
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "common__staff_badge": {
+    "spans": [
+      [
+        0.0,
         1.0
       ]
     ],

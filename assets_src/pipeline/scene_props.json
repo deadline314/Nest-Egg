@@ -12416,11 +12416,11 @@
   {
    "id": "common__ac_service_hatch",
    "scene": "common",
-   "seed": 7342,
+   "seed": 7343,
    "fit": "meters",
    "style": "dark_text",
    "texture_scale": 12,
-   "prompt": "A small indoor air-conditioning service hatch set in a wall seen straight from the front: an off-white painted square metal frame with four corner screws and a louvred grille of horizontal slats, a little dust under the slats, and beside it on the right a sheet of paper work order stuck on with masking tape at the corners, printed header, a few handwritten lines and a column of tick boxes, proportions about two wide to one tall.",
+   "prompt": "A small indoor air-conditioning service hatch set in a wall seen straight from the front: an off-white painted square metal frame with four corner screws and a louvred grille of horizontal slats, a little dust under the slats, and beside it on the right a sheet of paper work order stuck on with masking tape at the corners, a grey header bar, a few lines drawn only as loose wavy pen scribble strokes, not letters, not characters, no readable writing, and a column of empty tick boxes, proportions about two wide to one tall.",
    "anchor": {
     "size": [
      30.0,
@@ -12431,6 +12431,17 @@
    "new": {
     "display_name": "空調維修口與工作單",
     "category": "scene"
+   },
+   "grade": {
+    "brightness": 0.8,
+    "saturation": 1.0,
+    "tint": [
+     0.97,
+     1.0,
+     1.04
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
    }
   },
   {
@@ -12447,10 +12458,21 @@
      7.0
     ]
    },
-   "height_m": 0.23,
+   "height_m": 0.27,
    "new": {
     "display_name": "缺口的碗",
     "category": "scene"
+   },
+   "grade": {
+    "brightness": 1.2,
+    "saturation": 1.0,
+    "tint": [
+     0.98,
+     1.0,
+     1.04
+    ],
+    "contrast": 1.18,
+    "gamma": 1.0
    }
   },
   {
@@ -12460,7 +12482,7 @@
    "fit": "meters",
    "style": "day_text",
    "texture_scale": 16,
-   "prompt": "A yellow sticky note seen straight from the front, three short lines of small Chinese handwriting in blue ballpoint pen, the bottom corner slightly curled up, proportions about four wide to five tall.",
+   "prompt": "A yellow sticky note seen straight from the front, three short lines of blue ballpoint handwriting drawn only as loose wavy pen scribble strokes, not letters, not characters, no readable writing, the bottom corner slightly curled up, proportions about four wide to five tall.",
    "anchor": {
     "size": [
      8.0,
@@ -12471,13 +12493,7 @@
    "new": {
     "display_name": "收銀機上的便條",
     "category": "scene"
-   },
-   "crop": [
-    0.17,
-    0.105,
-    0.855,
-    0.825
-   ]
+   }
   },
   {
    "id": "common__lost_and_found_box",
@@ -12522,11 +12538,11 @@
   {
    "id": "common__taped_duty_roster",
    "scene": "common",
-   "seed": 9215,
+   "seed": 9216,
    "fit": "meters",
    "style": "dark_text",
    "texture_scale": 16,
-   "prompt": "A sheet of paper duty roster seen straight from the front, stuck on with masking tape at the four corners, a hand-drawn grid table with a header row, short names and ticks in the cells, the last row still blank, slightly wrinkled from damp, proportions about five wide to seven tall.",
+   "prompt": "A sheet of paper duty roster seen straight from the front, stuck on with masking tape at the four corners, a hand-drawn grid table, the cells filled with small tick marks and short pen strokes drawn only as loose wavy pen scribble strokes, not letters, not characters, no readable writing, the last row still blank, slightly wrinkled from damp, proportions about five wide to seven tall.",
    "anchor": {
     "size": [
      10.0,
@@ -12536,6 +12552,72 @@
    "height_m": 0.47,
    "new": {
     "display_name": "貼在櫃門上的值班表",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "common__name_cubby_shelf",
+   "scene": "common",
+   "seed": 4471,
+   "fit": "meters",
+   "style": "dark",
+   "texture_scale": 10,
+   "prompt": "A low wooden cubby shelf seen straight from the front with three rows of four square open cubby holes, under each hole a small white paper name tag taped on with a short pen stroke drawn only as loose wavy pen scribble strokes, not letters, not characters, no readable writing, some holes holding a folded towel, a pair of slippers, a paper bag and a knitted scarf, the second hole of the top row left empty, worn edges, proportions about four wide to three tall.",
+   "anchor": {
+    "size": [
+     36.0,
+     27.0
+    ]
+   },
+   "height_m": 0.9,
+   "new": {
+    "display_name": "醒來的人的寄放架",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "common__soup_flask_note",
+   "scene": "common",
+   "seed": 6120,
+   "fit": "meters",
+   "style": "dark",
+   "texture_scale": 16,
+   "prompt": "A small stainless steel soup flask with its lid screwed tight, a folded white paper note leaning against its side with a short line drawn only as loose wavy pen scribble strokes, not letters, not characters, no readable writing, seen from the front, proportions about five wide to six tall.",
+   "anchor": {
+    "size": [
+     6.0,
+     7.2
+    ]
+   },
+   "height_m": 0.2,
+   "new": {
+    "display_name": "寄放架裡的湯壺與字條",
+    "category": "scene"
+   },
+   "crop": [
+    0.0,
+    0.0,
+    0.86,
+    1.0
+   ]
+  },
+  {
+   "id": "common__staff_badge",
+   "scene": "common",
+   "seed": 2290,
+   "fit": "meters",
+   "style": "dark",
+   "texture_scale": 16,
+   "prompt": "A nurse's staff ID badge card in a clear plastic holder hanging from a short teal lanyard loop, the card has a small blank photo square and two short lines drawn only as loose wavy pen scribble strokes, not letters, not characters, no readable writing, a blue stripe along the top, seen straight from the front, proportions about three wide to five tall.",
+   "anchor": {
+    "size": [
+     5.0,
+     8.1
+    ]
+   },
+   "height_m": 0.27,
+   "new": {
+    "display_name": "卡在欄杆邊的識別證",
     "category": "scene"
    }
   }

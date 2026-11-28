@@ -290,6 +290,7 @@ func _apply() -> void:
 	LightKit.creature_fill = clampf(creature_floor / ambient_luma, 1.0, MAX_CHARACTER_FILL) if creature_floor > 0.0 else 0.0
 	LightKit.creature_light_cap = LightKit.character_light_cap_for(ambient_luma, maxf(1.0, LightKit.creature_fill)) * LightKit.ENEMY_LIGHT_GAIN
 	LightKit.lamp_power = current.lamp_power
+	LightKit.emissive_scale = current.emissive_scale
 	var keyed := is_instance_valid(key_light)
 	_rim_light.color = key_light.data.color if keyed else current.rim_color
 	_rim_light.energy = current.rim_energy
@@ -316,6 +317,7 @@ func _on_exiting() -> void:
 	LightKit.creature_fill = 0.0
 	LightKit.creature_light_cap = LightKit.CHARACTER_LIGHT_CAP_MAX * LightKit.ENEMY_LIGHT_GAIN
 	LightKit.lamp_power = 1.0
+	LightKit.emissive_scale = 1.0
 	if EventBus.lighting_override_requested.is_connected(set_override):
 		EventBus.lighting_override_requested.disconnect(set_override)
 	if EventBus.lighting_override_cleared.is_connected(clear_override):

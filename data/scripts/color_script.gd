@@ -18,7 +18,7 @@ extends RefCounted
 ## "outdoor_zones": "all" 或光影設定 id 的陣列：時段只改這些區段（室內的暖燈區段不動，例如當舖店裡）。
 ## 時段的差異寫在頂層 "times"：{時段: {"ambient": 環境光至少多亮, "sky": 天空染色至少多亮, "fog": 霧至少多亮,
 ## "tint": "#rrggbb", "tint_mix": 0~1（環境光往這個色相靠）, "sky_tint"、"sky_mix"（天空往這個顏色靠）, "saturation": 倍率, "contrast": 上限, "lamp_power": 上限,
-## "neon": 倍率, "rim": 倍率, "lightning": 倍率}}。夜晚是基底、不改；亮度只往上調（白天的室外不會比原本暗）。
+## "neon": 倍率, "rim": 倍率, "lightning": 倍率, "vignette": 倍率}}。夜晚是基底、不改；亮度只往上調（白天的室外不會比原本暗）。
 ## 資料寫錯時記錄是哪個區域哪一項，那個區域維持原本的光影；沒寫到的區域也維持原本的。
 
 const DATA_PATH := "res://data/environment/color_script.json"
@@ -32,7 +32,7 @@ static var _areas: Dictionary = {}
 static var _chapters: Dictionary = {}
 static var _times: Dictionary = {}
 const TIMES: Array[String] = ["night", "day", "dawn", "dusk", "undecided"]
-const TIME_KEYS: Array[String] = ["ambient", "sky", "sky_mix", "fog", "tint_mix", "grade_neutral", "saturation", "contrast", "lamp_power", "neon", "rim", "lightning"]
+const TIME_KEYS: Array[String] = ["ambient", "sky", "sky_mix", "fog", "tint_mix", "grade_neutral", "saturation", "contrast", "lamp_power", "neon", "rim", "lightning", "vignette", "character_floor"]
 ## 相鄰兩章的平均色相至少要差幾度（BG-77）；資料沒寫時是 0（不檢查）。
 static var neighbor_gap := 0.0
 static var _loaded := false
@@ -156,8 +156,15 @@ static func apply_time(profile: LightingProfile, preset: Dictionary) -> void:
 	profile.contrast = minf(profile.contrast, float(preset.get("contrast", profile.contrast)))
 	profile.lamp_power = minf(profile.lamp_power, float(preset.get("lamp_power", 1.0)))
 	profile.neon_energy *= float(preset.get("neon", 1.0))
+	# 會發光的擺設（招牌、燈具）也一起降：只開關不調亮度的話，白天它們會是畫面上最亮的東西。
+	profile.emissive_scale = clampf(profile.emissive_scale * float(preset.get("neon", 1.0)), 0.0, 1.0)
 	profile.rim_energy *= float(preset.get("rim", 1.0))
 	profile.lightning_rate *= float(preset.get("lightning", 1.0))
+	# 白天的散射光：畫面四角不壓暗（暗角是夜裡的手法）。
+	profile.vignette *= float(preset.get("vignette", 1.0))
+	# 角色補光是「角色最低亮度 ÷ 環境光」：環境光調亮時角色的相對補光會變少，主角在亮的街上反而變成剪影，跟著拉高（只往上調）。
+	if preset.has("character_floor"):
+		profile.character_floor = maxf(profile.character_floor, float(preset["character_floor"]))
 
 
 ## 把一份腳本套到光影設定上（就地修改；呼叫端要先複製）。

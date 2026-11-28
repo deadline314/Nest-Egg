@@ -9,6 +9,8 @@ extends Node2D
 ##   swap：{flag、prop、pack、align、offset、sound}，flag 成立時整件擺設換成另一件（收起的梯子換成放下的、關著的配電盤換成打開的）。
 ##         prop 是另一件擺設的 id、pack 是它所在的資料夾；align＝"bottom"（預設，兩件都站在同一條底邊）或 "top"（掛在同一個高度往下延伸）。
 ##         sound 可省略，玩家在場時放下才播放。兩件預設靠左對齊；offset＝[x, y] 再位移幾個世界像素（打開的門板往左多出一塊時，把箱體對回原位）。
+##   presence：{show_flag、hide_flag}（至少一個），整件擺設只在 show_flag 成立（沒寫就當成立）且 hide_flag 未成立時看得到
+##         （送到才出現的湯壺、撿起就不見的識別證；BG-81）。這種擺設不要用地面支撐，接地陰影不會跟著藏。
 ##   dial：{at、length、from_deg、to_deg、flag、turn_seconds、color}，一根開度指針；flag 成立時從 from_deg 慢慢轉到 to_deg
 ##         （0 度朝右、90 度朝下），看得出閥門轉過了，不只靠燈的顏色。
 ## 進關卡時旗標已經成立＝直接是結果的樣子，不重播送紙與聲音；玩家在場時旗標才成立，才播一次。
@@ -49,6 +51,7 @@ var _swap_flip := false
 var _swapped := false
 var _swap_sound: StringName
 var _swap_hidden: Array[CanvasItem] = []
+var _presence: Dictionary = {}
 
 
 ## 依 id 建立反應並掛在 prop 底下；id 不存在回傳 null 並記錄。flip＝擺設左右鏡像時位置跟著鏡像。
@@ -107,6 +110,11 @@ func _setup(spec: Dictionary, flip: bool, reaction_id: String) -> void:
 		if str(_dial.get("flag", "")).is_empty():
 			push_error("[PropReaction] %s 的 dial 沒有 flag，略過指針" % reaction_id)
 			_dial = {}
+	if spec.get("presence") is Dictionary:
+		_presence = spec["presence"]
+		if str(_presence.get("show_flag", "")).is_empty() and str(_presence.get("hide_flag", "")).is_empty():
+			push_error("[PropReaction] %s 的 presence 沒有 show_flag 也沒有 hide_flag，擺設一直看得到" % reaction_id)
+			_presence = {}
 	if spec.get("swap") is Dictionary:
 		_swap = spec["swap"]
 		_swap_flip = flip
@@ -201,6 +209,11 @@ func _refresh(live: bool) -> void:
 			_swap_node.visible = on
 			if live and on and _swap_sound != &"":
 				Sfx.play_named(_swap_sound, -12.0)
+	if not _presence.is_empty():
+		var show_flag := str(_presence.get("show_flag", ""))
+		var hide_flag := str(_presence.get("hide_flag", ""))
+		(get_parent() as CanvasItem).visible = (show_flag.is_empty() or GameState.has_flag(StringName(show_flag))) \
+				and (hide_flag.is_empty() or not GameState.has_flag(StringName(hide_flag)))
 	set_process(_needs_process())
 	_sync_paper()
 	queue_redraw()

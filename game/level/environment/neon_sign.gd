@@ -84,7 +84,8 @@ func _draw() -> void:
 		var boost := RESTRIKE_BOOST if _restrike_left > 0.0 else 1.0
 		var glow := Fx.hdr(color, 2.6 * intensity * boost) if on else Color(color.darkened(0.6), 0.6)
 		if on:
-			draw_string_outline(_font, pos, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE, 3, Color(color, 0.35))
+			# 光暈（外框描邊）跟著強度：白天的招牌只是微亮，不是畫面上最亮的東西（BG-81）。
+			draw_string_outline(_font, pos, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE, 3, Color(color, 0.35 * minf(intensity, 1.0)))
 		draw_string(_font, pos, ch, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE, glow)
 	_draw_reflection(lit)
 
@@ -93,4 +94,4 @@ func _draw() -> void:
 func _draw_reflection(lit: bool) -> void:
 	if floor_y == INF or not lit:
 		return
-	LightShaft.draw_floor_sheen(self, 0.0, _size.x, floor_y - global_position.y, LightKit.glow(color, 1.4), 0.35)
+	LightShaft.draw_floor_sheen(self, 0.0, _size.x, floor_y - global_position.y, LightKit.glow(color, 1.4), 0.35 * minf(intensity, 1.0))
