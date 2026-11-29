@@ -1783,6 +1783,7 @@ def build_warehouse_pair():
     front, back = _build_warehouse_pair_v1()
     front, back = _v2_area(front), _v2_area(back)
     front.put(37, 48, '!')   # 吊掛貨箱（NE-397）：開關守衛頭上
+    front.put(54, 48, '!')   # 看門狗地盤裡的吊掛貨箱（NE-483）：牠撲到左邊鍊子盡頭被扯回時正好在底下；中心在鍊子讓牠到得了的範圍左邊，砸下來時一定把牠推回狗屋那一側（不會被關在貨箱與黃黑線之間）；落地後當掩體與高台，第三階段引牠撞上去
     # 蒸汽閥（地圖線 NE-450）：保險箱平台上，槍手與督察之間；射開後蒸汽牆擋住督察那一側的子彈。
     back.put(31, 28, 'σ')
     front.features.update(vertical='保留水位閘門，通過後爬升至貨道頂部')

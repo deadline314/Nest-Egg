@@ -1205,7 +1205,7 @@
 		"res://data/levels/ch1_warehouse.tres": {
 			"layout": "res://data/levels/ch1_warehouse_map.json",
 			"level_sha256": "a090226a716bcf5dc2f08d2ad9213dc2f517a989e1697e3a5b56c77390aeb9f5",
-			"layout_sha256": "35d99e53fd250037eb07ee14d27025f8b3cefe7cbd3cdc8fd17d5fe363219172",
+			"layout_sha256": "f4aaafadfe28c36b29f2f1c361c7154245af326d223628f416dd0e7a0a053a92",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock.png": true,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock_n.png": false,

@@ -11,6 +11,8 @@ const KINDS: Array[StringName] = [&"lunge", &"burst", &"bark", &"missiles", &"po
 const BANDS: Array[String] = ["close", "mid", "far", "after_yank", "marked", "pad"]
 const DEFAULT_SET := "default"
 const MIN_TELEGRAPH := 0.5
+## 階段轉換的預設停頓（秒）；階段資料的 shift_time 可以改。
+const DEFAULT_SHIFT_TIME := 1.2
 const FALLBACK_MOVE := &"burst"
 const EMPTY_TRANSLATIONS: Dictionary[String, String] = {}
 
@@ -21,7 +23,8 @@ var bar_name := ""
 var _bar_names: Dictionary[String, String] = {}
 ## 招式 id → {kind, telegraph, recover, weight, repeat, pose_windup, pose_act, params}
 var moves: Dictionary = {}
-## 依血量排列：{until, moves, speed, armored, leashed, weapon, hide_parts, enter_toast, event, damage_bonus, recover_scale, summon}
+## 依血量排列：{until, moves, speed, armored, leashed, weapon, hide_parts, enter_toast, event, damage_bonus, recover_scale, cooldown_scale,
+## shift_time, shift_pose, shift_blast, summon}
 ## 這是 default 階段組；其他階段組（例如復原後、制伏中）在 phase_sets，由頭目自己的腳本切換。
 var phases: Array[Dictionary] = []
 ## 階段組名稱 → 階段清單（default 就是 phases）。
@@ -40,6 +43,8 @@ var mark_config: Dictionary = {}
 var hooks: Dictionary = {}
 ## 鍊長（像素，從錨點量起）；0 代表沒有鍊子。
 var leash_length := 0.0
+## 身體中心到最前端（例如口鼻）的距離（像素）：拴著時最前端剛好停在黃黑線上；0＝用身體寬度的一半。
+var leash_front := 0.0
 ## 被鍊子扯回後往錨點退幾秒再出招（喘口氣；也拉開與玩家的距離，不會貼著線一直吠）。
 var leash_retreat := 0.0
 ## 部位 id → 何時打開：逗號分隔的條件，任一成立就打開——always、stagger（硬直時）、phase:N（第 N 階段）、move:<招式 id>（該招預兆與出招時）、
@@ -48,6 +53,7 @@ var parts_open: Dictionary = {}
 ## 部位 id → 關著時的樣子：armor（還在畫面上，子彈打到會被擋下彈開）或 hidden（不在畫面上，打不到）。
 var parts_closed: Dictionary = {}
 ## 狀態（yanked、phase_shift、intro…）→ 骨架動作 id；招式自己的預兆／出招動作寫在 moves。
+## 另有兩個硬直的姿勢鍵：crash（衝撞撞到牆）與 environment（被環境機關打中），沒寫時用 yanked 的姿勢。
 var state_poses: Dictionary = {}
 ## 睡著直到玩家進入這個距離（0＝一出場就醒）。
 var wake_range := 0.0
@@ -59,6 +65,14 @@ var _unlock_messages: Dictionary[String, String] = {}
 var parts_close_in_stagger: Dictionary = {}
 ## 部位 id → 從第幾階段起不存在（例如槍臂被打壞後藏起來、打不到）；0＝一直都在。
 var parts_gone_from: Dictionary = {}
+## 環境機關（吊掛貨箱、通電纜線等 DamageInfo.environmental 的傷害）打中時的硬直秒數；0＝不硬直（只受傷）。
+var environment_stagger := 0.0
+## 第一次被環境機關打倒在地時的提示（空白＝不提示）。
+var environment_text := ""
+var _environment_messages: Dictionary[String, String] = {}
+## 第一次衝撞撞上牆或貨箱而暈倒時的提示（空白＝不提示）。
+var crash_text := ""
+var _crash_messages: Dictionary[String, String] = {}
 ## 每次讀檔的錯誤（測試與開發檢查用）；一般讀檔同時推 push_error，parse(quiet) 只記錄。
 var errors: PackedStringArray = []
 var _quiet := false
@@ -134,6 +148,7 @@ func _apply(source: Dictionary, where: String) -> void:
 	var leash: Variant = source.get("leash", {})
 	leash_length = maxf(0.0, float((leash as Dictionary).get("length", 0.0))) if leash is Dictionary else 0.0
 	leash_retreat = clampf(float((leash as Dictionary).get("retreat", 0.0)), 0.0, 3.0) if leash is Dictionary else 0.0
+	leash_front = clampf(float((leash as Dictionary).get("front", 0.0)), 0.0, 200.0) if leash is Dictionary else 0.0
 	var parts: Variant = source.get("parts", {})
 	if parts is Dictionary:
 		for id: Variant in parts:
@@ -160,6 +175,15 @@ func _apply(source: Dictionary, where: String) -> void:
 		for state: Variant in poses:
 			state_poses[StringName(str(state))] = StringName(str(poses[state]))
 	wake_range = maxf(0.0, float(source.get("wake_range", 0.0)))
+	var environment: Variant = source.get("environment", {})
+	if environment is Dictionary:
+		environment_stagger = clampf(float((environment as Dictionary).get("stagger", 0.0)), 0.0, 4.0)
+		environment_text = str((environment as Dictionary).get("toast", ""))
+		_environment_messages = _read_localized_copy(environment, "toast", where + ".environment")
+		crash_text = str((environment as Dictionary).get("crash_toast", ""))
+		_crash_messages = _read_localized_copy(environment, "crash_toast", where + ".environment")
+	else:
+		_error(where, "environment 不是物件，環境機關不會讓頭目硬直")
 	var defeat: Variant = source.get("defeat", {})
 	if defeat is Dictionary:
 		gate_channel = StringName(str((defeat as Dictionary).get("gate_channel", "")))
@@ -227,11 +251,18 @@ func _read_phase_list(source: Variant, where: String, label: String) -> Array[Di
 				# 招式傷害加成（整數，加在招式自己的傷害上）與收招時間倍率（越大硬直越長）。
 				"damage_bonus": clampi(int((entry as Dictionary).get("damage_bonus", 0)), 0, 3),
 				"recover_scale": clampf(float((entry as Dictionary).get("recover_scale", 1.0)), 0.5, 3.0),
+				# 兩招之間的待機倍率（節奏：大於 1 出招之間喘得久、小於 1 連續逼近）。
+				"cooldown_scale": clampf(float((entry as Dictionary).get("cooldown_scale", 1.0)), 0.4, 2.5),
+				# 進入這個階段的轉換：停多久、用什麼姿勢、在哪個零件上爆開（例如打壞的砲塔）。
+				"shift_time": clampf(float((entry as Dictionary).get("shift_time", DEFAULT_SHIFT_TIME)), 0.6, 3.0),
+				"shift_pose": StringName(str((entry as Dictionary).get("shift_pose", ""))),
+				"shift_blast": str((entry as Dictionary).get("shift_blast", "")),
 				"summon": _read_summon((entry as Dictionary).get("summon", {}), where, "%s[%d].summon" % [label, i]),
 			})
 	if list.is_empty():
 		list.append({"until": 0.0, "moves": _all_moves(), "speed": 1.0, "armored": false, "leashed": false, "weapon": null,
-				"hide_parts": PackedStringArray(), "enter_toast": "", "enter_toast_translations": EMPTY_TRANSLATIONS, "event": "", "damage_bonus": 0, "recover_scale": 1.0, "summon": {}})
+				"hide_parts": PackedStringArray(), "enter_toast": "", "enter_toast_translations": EMPTY_TRANSLATIONS, "event": "", "damage_bonus": 0, "recover_scale": 1.0,
+				"cooldown_scale": 1.0, "shift_time": DEFAULT_SHIFT_TIME, "shift_pose": &"", "shift_blast": "", "summon": {}})
 	for i in list.size():
 		if (list[i]["moves"] as Array).is_empty():
 			_error(where, "%s[%d] 沒有可用招式，補上全部招式" % [label, i])
@@ -301,6 +332,14 @@ func phase_for(ratio: float, set_name := DEFAULT_SET) -> int:
 
 func bar_name_for(language: String, fallback: String) -> String:
 	return StoryLocale.optional_text(_bar_names, language, bar_name if not bar_name.is_empty() else fallback)
+
+
+func environment_message_for(language: String) -> String:
+	return StoryLocale.optional_text(_environment_messages, language, environment_text)
+
+
+func crash_message_for(language: String) -> String:
+	return StoryLocale.optional_text(_crash_messages, language, crash_text)
 
 
 func unlock_message_for(language: String) -> String:

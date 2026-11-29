@@ -65,6 +65,7 @@ const SCENARIOS := {
 	"boss_hit_parts": "res://tools/scenarios/boss_hit_parts_scenario.gd",
 	"watchdog_fight": "res://tools/scenarios/watchdog_fight_scenario.gd",
 	"watchdog_moves": "res://tools/scenarios/watchdog_moves_scenario.gd",
+	"watchdog_rhythm": "res://tools/scenarios/watchdog_rhythm_scenario.gd",
 	"watchdog_head_aim": "res://tools/scenarios/watchdog_head_aim_scenario.gd",
 	"yong_moves": "res://tools/scenarios/yong_moves_scenario.gd",
 	"yong_fight": "res://tools/scenarios/yong_fight_scenario.gd",

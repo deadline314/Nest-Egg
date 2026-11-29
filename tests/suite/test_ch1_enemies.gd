@@ -24,6 +24,12 @@ func run() -> void:
 	await _test_watchdog_phases()
 	await _test_watchdog_missiles_dodgeable()
 	await _test_watchdog_melee_windows()
+	await _test_watchdog_rhythm()
+	await _test_watchdog_airborne_shift()
+	await _test_watchdog_chain_snap()
+	await _test_watchdog_rampage_crash()
+	await _test_watchdog_crate()
+	_test_watchdog_paws_grounded()
 	await check_defeatable_on_every_difficulty(ALL)
 
 
@@ -464,3 +470,172 @@ func _test_watchdog_melee_windows() -> void:
 	dog.health.damaged.disconnect(record)
 	dog.hurtbox.hit_blocked.disconnect(on_block)
 	await end_level(level)
+
+
+# ---------------------------------------------------------------------------
+# NE-483：每階段換節奏、轉換不被略過、衝撞撞牆會暈、環境機關讓牠倒地、腳掌貼地
+# ---------------------------------------------------------------------------
+
+const CRATE_PATH := "res://data/props/suspended_crate.tres"
+const ARENA_TILE := 44.0
+
+
+## 每階段的節奏不同：第二階段出招之間喘得比較久、會「飛彈接撲咬」；第三階段逼得緊；轉換的停頓比一般長、階段各自的姿勢。
+func _test_watchdog_rhythm() -> void:
+	await open_level(ARENA_TILE - 20.0)
+	var dog := spawn(WATCHDOG_PATH, ARENA_TILE) as PatternBoss
+	await physics_frames(2)
+	var waits: Array[float] = []
+	for index in dog.pattern.phases.size():
+		dog.call(&"_apply_phase", index, false)
+		waits.append(dog.idle_cooldown())
+	check(waits[1] > waits[0] * 1.1 and waits[2] < waits[0] * 0.75, "each phase changes the gap between attacks: %s" % [waits])
+	var siege: Dictionary = dog.pattern.moves.get(&"siege", {})
+	check(dog.pattern.phases[1]["moves"].has(&"siege") and str(siege.get("params", {}).get("next", "")) == "lunge", "phase two chains missiles into a lunge")
+	check(dog.pattern.phases[2]["moves"].has(&"rampage") and bool(dog.pattern.moves[&"rampage"]["params"].get("until_wall", false)), "phase three charges until it hits something")
+	for index in [1, 2]:
+		var config: Dictionary = dog.pattern.phases[index]
+		check(float(config["shift_time"]) >= 1.5 and config["shift_pose"] != &"", "phase %d has a readable pause (%.1f s) and its own pose" % [index + 1, config["shift_time"]])
+	await end_level(level)
+
+
+## 跳壓在空中跨過門檻：不在半空中定住、也不略過，落地那一格演出轉換，停滿這一階段的秒數。
+func _test_watchdog_airborne_shift() -> void:
+	await open_level(ARENA_TILE - 8.0)
+	var dog := await _spawn_at(ARENA_TILE)
+	await wait_state(dog, &"idle", 120)
+	dog.set("_move_id", &"pounce")
+	dog.fsm.transition(&"windup")
+	await wait_state(dog, &"act", 120)
+	for i in 20:
+		if not dog.is_on_floor():
+			break
+		await physics_frames(1)
+	check(not dog.is_on_floor(), "the pounce is airborne")
+	dog.hurtbox.receive(hit(int(dog.health.max_health * 0.45), true))
+	await physics_frames(1)
+	check(dog.phase == 1 and dog.has_pending_shift() and not dog.fsm.is_in(&"phase_shift"), "crossing the threshold mid-air waits for the landing (%s)" % dog.fsm.current)
+	var shifted := await wait_state(dog, &"phase_shift", 180)
+	check(shifted and dog.is_on_floor() and not dog.has_pending_shift(), "the shift plays as soon as it lands")
+	var frames := 0
+	while dog.fsm.is_in(&"phase_shift") and frames < 240:
+		frames += 1
+		await physics_frames(1)
+	check(absf(frames / 60.0 - dog.shift_seconds()) < 0.1, "the landed shift lasts its full pause (%.2f s of %.2f)" % [frames / 60.0, dog.shift_seconds()])
+	await end_level(level)
+
+
+## 鍊子斷的轉換：先拉直，CHAIN_SNAP_AT 秒時才繃斷；之後地盤消失。
+func _test_watchdog_chain_snap() -> void:
+	await open_level(ARENA_TILE - 8.0)
+	var dog := await _spawn_at(ARENA_TILE)
+	await wait_state(dog, &"idle", 120)
+	dog.call(&"_apply_phase", 1, false)
+	dog.health.current = int(dog.health.max_health * 0.4)
+	dog.hurtbox.receive(hit(int(dog.health.max_health * 0.15), true))
+	await physics_frames(2)
+	check(dog.phase == 2 and dog.fsm.is_in(&"phase_shift") and not bool(dog.get("_chain_snapped")), "the chain strains before it breaks")
+	await physics_frames(int(PatternBoss.CHAIN_SNAP_AT * 60.0) + 4)
+	check(bool(dog.get("_chain_snapped")) and not dog.is_leashed(), "the chain snaps partway through the pause")
+	await end_level(level)
+
+
+## 第三階段的衝撞：一路衝到撞上牆，撞上就暈（背部電源打開），比一般撲咬硬直久。
+func _test_watchdog_rampage_crash() -> void:
+	await open_level(36.0)
+	var dog := await _spawn_at(ARENA_TILE)
+	dog.health.current = int(dog.health.max_health * 0.25)
+	dog.call(&"_apply_phase", 2, false)
+	await wait_state(dog, &"idle", 120)
+	dog.set("_move_id", &"rampage")
+	dog.fsm.transition(&"windup")
+	await physics_frames(1)
+	check(bool(dog.get("_lunge_crashes")), "the rampage path ends at the wall and is marked as a crash")
+	var stunned := await wait_state(dog, &"yanked", 200)
+	await physics_frames(2)
+	check(stunned and dog.get("_stagger_pose") == &"crash" and dog.is_part_open(&"back_power"), "crashing into the wall dazes it with the back open")
+	var wall_face := 32.0 * 16.0
+	var chest := float(dog.pattern.moves[&"rampage"]["params"].get("front", 25.0))
+	check(absf(dog.global_position.x - chest - wall_face) <= 4.0, "it ran all the way to the wall, chest against it (x %.0f, wall %.0f)" % [dog.global_position.x, wall_face])
+	var frames := 0
+	while dog.fsm.is_in(&"yanked") and frames < 300:
+		frames += 1
+		await physics_frames(1)
+	check(frames / 60.0 > 1.6, "the crash stun is longer than a plain lunge stagger (%.2f s)" % (frames / 60.0))
+	await end_level(level)
+
+
+## 吊掛貨箱：砸到牠就倒地（環境硬直、背部打開）；落地的貨箱擋在中間時牠不再撲過去。
+func _test_watchdog_crate() -> void:
+	await open_level(ARENA_TILE - 9.0)
+	var dog := await _spawn_at(ARENA_TILE)
+	await wait_state(dog, &"idle", 120)
+	dog.set_physics_process(false)
+	var crate := _crate_at(ARENA_TILE)
+	await physics_frames(2)
+	var before := dog.health.current
+	crate.release()
+	var landed := false
+	for i in 90:
+		if not crate.is_hanging() and crate.drop_height() <= 0.0:
+			landed = true
+			break
+		await physics_frames(1)
+	dog.set_physics_process(true)
+	await physics_frames(4)
+	check(landed and dog.health.current < before, "the dropped crate hits the watchdog through its armour (%d -> %d)" % [before, dog.health.current])
+	check(dog.fsm.is_in(&"yanked") and dog.get("_stagger_pose") == &"environment" and dog.is_part_open(&"back_power"), "the crate knocks it down with the back open (%s)" % dog.fsm.current)
+	var frames := 0
+	while dog.fsm.is_in(&"yanked") and frames < 300:
+		frames += 1
+		await physics_frames(1)
+	check(absf(frames / 60.0 - dog.pattern.environment_stagger) < 0.15, "the knock-down lasts the environment stagger (%.2f s)" % (frames / 60.0))
+	await end_level(level)
+	# 落地的貨箱擋在中間：一般撲咬不撲向它（不會一直撞貨箱），改用別的招。
+	await open_level(ARENA_TILE - 4.5)
+	var guard := await _spawn_at(ARENA_TILE)
+	guard.set_physics_process(false)
+	guard.set("_last_move", &"")
+	check(guard.choose_move() == &"lunge", "with a clear path the watchdog lunges")
+	var cover := _crate_at(ARENA_TILE - 2.5)
+	cover.restore_state(true)
+	await physics_frames(3)
+	var picks: Array[StringName] = []
+	for i in 12:
+		guard.set("_last_move", &"")
+		picks.append(guard.choose_move())
+	check(not picks.has(&"lunge"), "a landed crate in the way stops the plain lunge: %s" % [picks])
+	await end_level(level)
+
+
+## 每個站著的姿勢四個腳掌都貼地（±1.5 像素，地面是腳底那條線）；跳起的 leap 不算。
+func _test_watchdog_paws_grounded() -> void:
+	const PoseReport := preload("res://tools/creature_pose_report.gd")
+	var definition := RigLibrary.load_json(PartCreature.PATH % "watchdog")
+	for state: String in (definition.get("states", {}) as Dictionary):
+		if state == "leap":
+			continue
+		var result: Dictionary = PoseReport.measure((Engine.get_main_loop() as SceneTree).root, "watchdog", StringName(state))
+		check(not result.is_empty(), "watchdog pose %s builds" % state)
+		if result.is_empty():
+			continue
+		var worst := 0.0
+		for name: String in result["paws"]:
+			var range: Vector2 = result["paws"][name]
+			worst = maxf(worst, maxf(absf(range.x), absf(range.y)))
+		check(worst <= 1.5, "watchdog pose %s keeps every paw on the floor (worst %.1f px)" % [state, worst])
+
+
+func _spawn_at(tile: float) -> PatternBoss:
+	var dog := spawn(WATCHDOG_PATH, tile) as PatternBoss
+	await physics_frames(2)
+	dog.call(&"_wake")
+	return dog
+
+
+func _crate_at(tile: float) -> SuspendedLoad:
+	var crate := SuspendedLoad.new()
+	crate.configure(load(CRATE_PATH) as SuspendedLoadData, Vector2i(int(tile), 19), 16, 160.0)
+	crate.position = Vector2(tile * 16.0, FLOOR_Y)
+	level._entities.add_child(crate)
+	return crate
