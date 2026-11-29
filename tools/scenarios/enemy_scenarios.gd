@@ -44,6 +44,7 @@ const SCENARIOS := {
 	"combat_talk": "res://tools/scenarios/combat_talk_scenario.gd",
 	"decoy_radio": "res://tools/scenarios/decoy_radio_scenario.gd",
 	"mechanic_placements": "res://tools/scenarios/mechanic_placements_scenario.gd",
+	"staged_entrance": "res://tools/scenarios/staged_entrance_scenario.gd",
 	"hazard_avoidance": "res://tools/scenarios/hazard_avoidance_scenario.gd",
 	"crate_cover": "res://tools/scenarios/crate_cover_scenario.gd",
 	"timed_challenge": "res://tools/scenarios/timed_challenge_scenario.gd",

@@ -3521,7 +3521,7 @@
 		"res://data/levels/ch4_factory_loading.tres": {
 			"layout": "res://data/levels/ch4_factory_loading_map.json",
 			"level_sha256": "5e7155202c61ace3e8135448f598e575b7d31b1a0f88ed4383e76daa509426d0",
-			"layout_sha256": "67af473264e469f38bfc12011b0226b7334cc61206309f26f62eb42aea184a99",
+			"layout_sha256": "f70bba1dbbcdb0100e295e6608e4e2864da3025283fa6b3fc1483283265e35cf",
 			"paths": {
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__press_machine.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__press_machine_n.png": false,
