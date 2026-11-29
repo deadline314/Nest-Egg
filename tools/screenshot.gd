@@ -2067,8 +2067,8 @@ func _run_exposure_play() -> void:
 			await _settle(1)
 			frame += 1
 			var image := get_viewport().get_texture().get_image()
-			var feet := get_viewport().get_canvas_transform() * level.player.global_position
-			var zoom := get_viewport().get_canvas_transform().get_scale().x
+			var feet := get_viewport().get_final_transform() * get_viewport().get_canvas_transform() * level.player.global_position
+			var zoom := (get_viewport().get_final_transform() * get_viewport().get_canvas_transform()).get_scale().x
 			var rect := Rect2i(Vector2i(feet) - Vector2i(int(20.0 * zoom), int(80.0 * zoom)), Vector2i(int(40.0 * zoom), int(80.0 * zoom)))
 			var white := 0
 			var total := 0
@@ -2122,8 +2122,8 @@ func _run_exposure_states() -> void:
 				await _settle(2)
 		await _settle(1)
 		var image := get_viewport().get_texture().get_image()
-		var feet := get_viewport().get_canvas_transform() * level.player.global_position
-		var zoom := get_viewport().get_canvas_transform().get_scale().x
+		var feet := get_viewport().get_final_transform() * get_viewport().get_canvas_transform() * level.player.global_position
+		var zoom := (get_viewport().get_final_transform() * get_viewport().get_canvas_transform()).get_scale().x
 		var rect := Rect2i(Vector2i(feet) - Vector2i(int(36.0 * zoom), int(76.0 * zoom)), Vector2i(int(72.0 * zoom), int(84.0 * zoom)))
 		var peak := 0.0
 		var near_white := 0
@@ -2195,8 +2195,8 @@ func _run_exposure_at() -> void:
 ## 拍三張（主角隱藏、主角在、主角在但泛光關閉）並比對，回傳 clipped／halo／luma，同時存下「主角在」的截圖。
 func _measure_exposure(level: Level, shot_name: String) -> Dictionary:
 	await _settle(60)
-	var feet := get_viewport().get_canvas_transform() * level.player.global_position
-	var zoom := get_viewport().get_canvas_transform().get_scale().x
+	var feet := get_viewport().get_final_transform() * get_viewport().get_canvas_transform() * level.player.global_position
+	var zoom := (get_viewport().get_final_transform() * get_viewport().get_canvas_transform()).get_scale().x
 	var rect := Rect2i(Vector2i(feet) - Vector2i(int(36.0 * zoom), int(76.0 * zoom)), Vector2i(int(72.0 * zoom), int(84.0 * zoom)))
 	level.player.visible = false
 	await _settle(4)

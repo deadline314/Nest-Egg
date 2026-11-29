@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxm0fh3pqxlf7"
-path="res://_su_imported/pelvis.png-e3eca665a317ef7c6491385155a8d49c.ctex"
+path="res://.godot/imported/pelvis.png-e3eca665a317ef7c6491385155a8d49c.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://art/characters/su/parts/pelvis.png"
-dest_files=["res://_su_imported/pelvis.png-e3eca665a317ef7c6491385155a8d49c.ctex"]
+dest_files=["res://.godot/imported/pelvis.png-e3eca665a317ef7c6491385155a8d49c.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
