@@ -618,6 +618,7 @@ func _test_combat_blocks_talk() -> void:
 	var credits_before := Progression.credits
 	await _press_interact()
 	check(npc.talk_count == 0 and not get_tree_paused() and not Story.is_cinematic_active(), "pressing interact during combat does not start or pause anything")
+	check(prompt.is_rejecting(), "the refused press gets feedback: the explanation shakes with a short deny sound")
 	# 劇情強制開始的對話不經過玩家的互動鍵，戰鬥中照常播出，獎勵照常給一次。
 	var forced: bool = await npc._talk()
 	check(forced and npc.talk_count == 1 and Progression.credits == credits_before + 5, "a story-forced talk still plays during combat and pays once")
@@ -711,6 +712,7 @@ func _test_combat_keeps_door_interaction() -> void:
 	check(Story.framing.is_interaction_prompt_target(door) and not label._prompt_reach(), "the door keeps its prompt and the label explanation gives way to it")
 	await _press_interact()
 	check(messages.size() == 1 and not Story.is_cinematic_active() and label.talk_count == 0, "during combat the press goes to the door, not the label")
+	check(not label._prompt.is_rejecting(), "the label does not also refuse a press that the door took")
 	EventBus.toast_requested.disconnect(capture)
 	threat.queue_free()
 	Story.reset_active_presentation()

@@ -1,7 +1,7 @@
 class_name CombatTalkScenario
 extends ScenarioBase
 ## 戰鬥中不能開始人物對話（NE-432）：第二章市集入口的巡查員。連拍：平常的交談提示 → 敵人發現主角後提示換成說明 →
-## 按互動鍵沒有開始對話 → 打倒敵人後提示恢復 → 按互動鍵開始對話。任一步不對就記錯誤。
+## 按互動鍵被拒絕（提示轉紅輕晃）→ 打倒敵人後提示恢復 → 按互動鍵開始對話。任一步不對就記錯誤。
 ## 用法（原生 Forward+）：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=combat_talk
 
 const LEVEL := "res://data/levels/ch2_market_gate.tres"
@@ -39,17 +39,23 @@ func run() -> void:
 	level._entities.add_child(threat)
 	threat.raise_alert(player.global_position, 30.0)
 	await wait(1.0)
+	_stand_by(npc)
+	await settle(2)
 	capture("NE-432-talk-1-combat")
 	Input.action_press(&"interact")
-	await settle(3)
+	await settle(2)
 	Input.action_release(&"interact")
+	await settle(1)
+	# 拒絕的回饋只有 0.4 秒：按下後一兩格就拍。
+	capture("NE-432-talk-2-refused")
 	await wait(0.4)
 	var blocked_ok := npc.talk_count == 0 and not get_tree().paused and not Story.is_cinematic_active()
-	capture("NE-432-talk-2-pressed")
 	var lethal := DamageInfo.create(9999, Combat.Team.PLAYER, &"scenario")
 	lethal.ignore_invulnerability = true
 	threat.health.take_damage(lethal)
 	await wait(1.2)
+	_stand_by(npc)
+	await wait(0.6)
 	capture("NE-432-talk-3-recovered")
 	Story.auto_skip = false
 	Input.action_press(&"interact")
@@ -67,3 +73,9 @@ func run() -> void:
 	if framed:
 		camera.release_presentation_focus(self)
 	await finish()
+
+
+## 被打退或位移後放回人物旁邊，確保每一步都在交談範圍內。
+func _stand_by(npc: NpcActor) -> void:
+	player.global_position = npc.global_position + Vector2(-22.0, -2.0)
+	player.velocity = Vector2.ZERO
