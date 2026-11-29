@@ -591,11 +591,13 @@ func _place_booth() -> Checkpoint:
 	return booth
 
 
-## 雨夜閃電與雷聲：過場動畫的閃電效果（疊在舞台畫面上）。
+## 雨夜閃電與雷聲：過場動畫的閃電效果（疊在舞台畫面上）。雷聲依距離延遲（BG-102：過場預設 1 公里，約 3 秒），
+## 所以等到雷聲響過才結束。
 func act_lightning(_params: Dictionary) -> void:
 	var cutscene := CutscenePlayer.new()
 	arena.add_child(cutscene)
-	cutscene.play(&"lab_lightning", {"overlay": true, "steps": [{"do": "fx", "kind": "lightning", "time": 0.6}, {"do": "wait", "time": 1.4}, {"do": "end"}]})
+	var thunder := LightningBolt.SECONDS_PER_KM * CutscenePlayer.LIGHTNING_KM + 0.6
+	cutscene.play(&"lab_lightning", {"overlay": true, "steps": [{"do": "fx", "kind": "lightning", "time": 0.6}, {"do": "wait", "time": thunder}, {"do": "end"}]})
 	var token := _token
 	await cutscene.finished
 	cutscene.queue_free()
