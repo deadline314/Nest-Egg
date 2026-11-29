@@ -1,0 +1,185 @@
+extends ScenarioBase
+## 可破壞物記號的可讀性（BG-83）：在暗（第一章倉庫）、紅光（第四章廠房）、冷白（第三章辦公大廳）三區，
+## 主角旁邊放一面裂縫牆與一個木箱（只放在記憶體裡），遊戲倍率下拍「有記號」與「把記號拿掉」同一格，
+## 量記號佔的像素（覆蓋率）與它們和底下的明暗對比（Weber，|L開 − L關| ÷ (L關 + 0.05)）。對比低於 MIN_CONTRAST 記錯誤。
+## --compare：第一章當舖的場景木箱堆（不可破壞，第 72 欄）左右各放一面裂縫牆與一個可破壞木箱，拍遊戲倍率與放大，給「不看說明指得出哪些能打」的對照圖。
+## --perf：在第一區交替量「碎塊池滿（64 塊一直在飛）」與「沒有碎塊」各 90 格的每影格耗時，印出中位數。
+## 用法（原生 Forward+）：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=breakable_cues [--areas=a,b] [--perf]
+
+const AREAS := ["ch1_warehouse", "ch4_factory_work", "ch3_office_hall"]
+const WALL := "res://data/props/ch1_secret_wall.tres"
+const CRATE := "res://data/props/ch1_crate.tres"
+const MIN_CONTRAST := 0.35
+const DIFF := 0.04
+
+
+func run() -> void:
+	Settings.use_storage("user://screenshot-probe-settings.cfg")
+	Settings.set_reduce_ui_motion(true)
+	Settings.set_reduce_flashes(true)
+	Story.auto_skip = true
+	for id: String in Story.scene_ids():
+		Story._seen[StringName(id)] = true
+	if OS.get_cmdline_user_args().has("--compare"):
+		await _compare()
+		await finish()
+		return
+	var areas: Array = AREAS.duplicate()
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--areas="):
+			areas = Array(arg.trim_prefix("--areas=").split(",", false))
+	for area: String in areas:
+		await _measure(area, area == areas[0] and OS.get_cmdline_user_args().has("--perf"))
+	print("BREAKABLE_CUES areas=%d failures=%d" % [areas.size(), failures])
+	await finish()
+
+
+func _measure(area: String, perf := false) -> void:
+	GameState.start_new_run(GameState.difficulties[1])
+	level = Level.new()
+	level.configure(load("res://data/levels/%s.tres" % area) as LevelData)
+	add_child(level)
+	await settle(30)
+	player = level.player
+	player.health.setup(999, 0.0)
+	level._next_story_trigger = level._layout.story_triggers.size()
+	await clear_enemies()
+	snap_camera()
+	await wait(TITLE_CARD_TIME)
+	while UiLayers.presentation_busy(get_tree()):
+		await get_tree().process_frame
+	var layout: LevelLayout = level._layout
+	var column := int(player.global_position.x / layout.tile_size)
+	var placed: Array[Breakable] = []
+	for spec in [[WALL, 4], [CRATE, 7]]:
+		var col: int = column + int(spec[1])
+		var floor_y := layout.floor_below(col, int(player.global_position.y / layout.tile_size) - 2)
+		var breakable := Breakable.new()
+		breakable.configure(load(spec[0]) as BreakableData, Vector2i(col, int(floor_y / layout.tile_size) - 1), layout.tile_size)
+		breakable.position = Vector2(col * layout.tile_size + layout.tile_size * 0.5, floor_y)
+		level._entities.add_child(breakable)
+		placed.append(breakable)
+	var camera := level.camera
+	camera.set_physics_process(false)
+	camera.position_smoothing_enabled = false
+	camera.offset = Vector2.ZERO
+	camera.global_position = placed[0].world_center().lerp(placed[1].world_center(), 0.5)
+	camera.reset_smoothing()
+	level.hud.visible = false
+	get_tree().paused = true
+	await settle(6)
+	capture(area + "-cues")
+	var shown := preload("res://tools/viewport_capture.gd").image(get_viewport())
+	for b in placed:
+		b._look.cracks.clear()
+		b._look.crumbs.clear()
+		b._look.chips.clear()
+		b._look.holes.clear()
+		b.queue_redraw()
+		b._rim.queue_redraw()
+	await settle(4)
+	capture(area + "-no-cues")
+	var bare := preload("res://tools/viewport_capture.gd").image(get_viewport())
+	get_tree().paused = false
+	var to_screen := get_viewport().get_final_transform() * get_viewport().get_canvas_transform()
+	var ratio := Vector2(shown.get_size()) / (get_viewport().get_final_transform() * get_viewport().get_visible_rect().size)
+	for b in placed:
+		var world := Rect2(b.global_position + Vector2(-b.size_px.x * 0.5 - 6.0, -b.size_px.y - 1.0), b.size_px + Vector2(12.0, 2.0))
+		var a := (to_screen * world.position) * ratio
+		var z := (to_screen * world.end) * ratio
+		var stats := _contrast(shown, bare, Rect2i(Rect2(a, z - a).abs()))
+		print("BREAKABLE_CUE %s %s coverage %.3f contrast %.2f" % [area, b.data.id, stats.x, stats.y])
+		if stats.y < MIN_CONTRAST:
+			failures += 1
+			push_error("[BreakableCuesScenario] %s 的 %s 記號看不清楚（對比 %.2f，覆蓋 %.1f%%）" % [area, b.data.id, stats.y, stats.x * 100.0])
+	if perf:
+		await _debris_frame_time(placed[0])
+	level.queue_free()
+	await settle(4)
+
+
+func _compare() -> void:
+	GameState.start_new_run(GameState.difficulties[1])
+	level = Level.new()
+	level.configure(load("res://data/levels/ch1_pawnshop.tres") as LevelData)
+	add_child(level)
+	await settle(30)
+	player = level.player
+	player.health.setup(999, 0.0)
+	level._next_story_trigger = level._layout.story_triggers.size()
+	await clear_enemies()
+	await wait(TITLE_CARD_TIME)
+	while UiLayers.presentation_busy(get_tree()):
+		await get_tree().process_frame
+	var layout: LevelLayout = level._layout
+	var row := int(player.global_position.y / layout.tile_size) - 2
+	for spec in [[WALL, 69], [CRATE, 76]]:
+		var col: int = spec[1]
+		var floor_y := layout.floor_below(col, row)
+		var breakable := Breakable.new()
+		breakable.configure(load(spec[0]) as BreakableData, Vector2i(col, int(floor_y / layout.tile_size) - 1), layout.tile_size)
+		breakable.position = Vector2(col * layout.tile_size + layout.tile_size * 0.5, floor_y)
+		level._entities.add_child(breakable)
+	player.global_position = Vector2(63 * layout.tile_size, layout.floor_below(63, row) - 2.0)
+	var camera := level.camera
+	camera.set_physics_process(false)
+	camera.position_smoothing_enabled = false
+	camera.offset = Vector2.ZERO
+	camera.global_position = Vector2(72.5 * layout.tile_size, layout.floor_below(72, row) - 40.0)
+	camera.reset_smoothing()
+	await settle(8)
+	capture("compare-game")
+	level.hud.visible = false
+	var base := camera.zoom
+	camera.limit_left = -100000
+	camera.limit_right = 100000
+	camera.limit_top = -100000
+	camera.limit_bottom = 100000
+	camera.zoom = base * 1.8
+	camera.global_position = Vector2(73.0 * layout.tile_size, layout.floor_below(72, row) - 32.0)
+	camera.reset_smoothing()
+	await settle(8)
+	capture("compare-zoom")
+	level.queue_free()
+	await settle(4)
+
+
+## 碎塊池滿與空交替各量 4 輪、每輪 90 格，印出每影格耗時的中位數（毫秒）。
+func _debris_frame_time(near: Breakable) -> void:
+	var pool := DebrisPool.near(near)
+	var full: Array[float] = []
+	var empty: Array[float] = []
+	for round_index in 8:
+		var with_debris := round_index % 2 == 0
+		var samples: Array[float] = full if with_debris else empty
+		await wait(0.6)
+		var last := Time.get_ticks_usec()
+		for frame in 90:
+			if with_debris and frame % 20 == 0:
+				for i in DebrisPool.CAPACITY:
+					pool.spawn(near.world_center(), Vector2(randf_range(-120, 120), randf_range(-160, -40)), near.global_position.y, 2.5, near.data.color)
+			await get_tree().process_frame
+			var now := Time.get_ticks_usec()
+			samples.append((now - last) / 1000.0)
+			last = now
+	full.sort()
+	empty.sort()
+	print("DEBRIS_FRAME_TIME full %.2f ms empty %.2f ms (median of %d frames each, pool %d)" % [full[full.size() / 2], empty[empty.size() / 2], full.size(), DebrisPool.CAPACITY])
+
+
+## x：記號改變的像素佔範圍的比例；y：那些像素的平均 Weber 對比。
+static func _contrast(shown: Image, bare: Image, rect: Rect2i) -> Vector2:
+	var area := rect.intersection(Rect2i(Vector2i.ZERO, shown.get_size()))
+	var changed := 0
+	var total := 0
+	var sum := 0.0
+	for y in range(area.position.y, area.end.y):
+		for x in range(area.position.x, area.end.x):
+			total += 1
+			var on := shown.get_pixel(x, y)
+			var off := bare.get_pixel(x, y)
+			if maxf(maxf(absf(on.r - off.r), absf(on.g - off.g)), absf(on.b - off.b)) <= DIFF:
+				continue
+			changed += 1
+			sum += absf(on.get_luminance() - off.get_luminance()) / (off.get_luminance() + 0.05)
+	return Vector2(float(changed) / maxf(1.0, float(total)), sum / maxf(1.0, float(changed)))

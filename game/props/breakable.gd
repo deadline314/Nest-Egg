@@ -1,7 +1,8 @@
 class_name Breakable
 extends StaticBody2D
 ## 可破壞物件（木箱、油桶、玻璃牆）：擋路也擋敵人的子彈，被玩家的子彈、近戰或爆炸打破。
-## 外觀、血量、爆炸與掉落都由 BreakableData 決定。破壞後節點保留但停用（狀態才能存進檢查點）。
+## 外觀、血量、爆炸與掉落都由 BreakableData 決定。破壞後節點保留但停用（狀態才能存進檢查點），原地畫殘骸。
+## 每一件都有同一組記號（裂縫透光、腳邊的碎屑、缺角的輪廓，見 BreakableLook），損壞分階段（BG-83）。
 ## 原點在底邊中點。
 
 ## 破壞後發出，關卡負責生成掉落物。
@@ -28,8 +29,8 @@ var _flash := 0.0
 var _shape_node: CollisionShape2D
 var _rim: _Rim
 var _prompt: WorldPrompt
-## 可擊碎牆的貼圖（依牆的大小平鋪）；讀不到或不是牆時是 null。
-var _wall_art: Sprite2D
+## 目前的外觀（記號與損壞階段）；破掉後換成殘骸。
+var _look: BreakableLook
 var _body_art: Sprite2D
 var _body_id: StringName
 var _sweep_finished := false
@@ -54,12 +55,12 @@ func _ready() -> void:
 	_shape_node.shape = shape
 	_shape_node.position = Vector2(0, -size_px.y * 0.5)
 	add_child(_shape_node)
-	if data.look == BreakableData.Look.WALL:
-		_wall_art = FixtureArt.attach(self, &"breakable_wall", Vector2(-size_px.x * 0.5, -size_px.y), size_px, true)
-	else:
+	# 牆是臨時砌起來的隔牆，由砌塊畫出來（不用平鋪貼圖），損壞時才能一塊塊缺掉。
+	if data.look != BreakableData.Look.WALL:
 		_body_id = FixtureArt.breakable_body(data.look)
 		if _body_id != &"":
 			_body_art = FixtureArt.attach(self, _body_id, Vector2(-size_px.x * 0.5, -size_px.y), size_px)
+	_look = BreakableLook.build(size_px, _is_wall(), cell, 0)
 
 	health = HealthComponent.new()
 	add_child(health)
@@ -101,8 +102,6 @@ func _on_sweep_committed(id: StringName, value: Variant) -> void:
 	restore_state(true)
 	if _body_art != null:
 		_body_art.hide()
-	if _wall_art != null:
-		_wall_art.hide()
 	_rim.hide()
 	# Keep a faint mark where a solid object used to stand.
 	show()
@@ -142,6 +141,12 @@ func _on_damaged(_info: DamageInfo) -> void:
 	FixtureArt.damage(_body_art, _body_id, health.ratio(), size_px)
 	Fx.impact(world_center(), Vector2.UP, data.color.lightened(0.3), 4)
 	Sfx.play(&"hit", -8.0)
+	# 每一下都掉一點碎屑；跨過損壞階段時裂縫變長、多分岔、快破時缺塊透光。
+	var stage := BreakableLook.stage_for(health.ratio())
+	if _look == null or stage != _look.stage:
+		_look = BreakableLook.build(size_px, _is_wall(), cell, stage)
+		_rim.queue_redraw()
+	_throw_debris(3, 60.0)
 	queue_redraw()
 
 
@@ -164,6 +169,10 @@ func _shatter() -> void:
 	Sfx.play(&"glass_break" if big else &"crate_break", -2.0)
 	EventBus.world_noise.emit(global_position, 0.8)  # 東西碎掉的聲響：附近的人會轉頭看（NE-240）
 	FixtureArt.rubble(self, _body_id, size_px)
+	_throw_debris(14 if _is_wall() else 9, 130.0)
+	if not Settings.get_reduce_ui_motion():
+		# 牆後的空間露出來：揚起一陣慢慢散開的灰。
+		Fx.burst(center, data.color.lightened(0.15), 8, 36.0, 0.9)
 	_disable()
 	broken.emit(self)
 	if data.is_explosive():
@@ -179,7 +188,12 @@ func _explode(center: Vector2) -> void:
 
 
 func _disable() -> void:
-	visible = false
+	# 節點留著畫殘骸（參差的斷面與碎石），不再擋路、不再受傷。
+	_look = BreakableLook.remains(size_px, _is_wall(), cell)
+	if _body_art != null:
+		_body_art.hide()
+	_rim.queue_redraw()
+	queue_redraw()
 	set_process(false)
 	_shape_node.set_deferred(&"disabled", true)
 	hurtbox.enabled = false
@@ -218,6 +232,10 @@ func _draw() -> void:
 	if _sweep_finished:
 		draw_rect(rect, Color(0.68, 0.72, 0.77, 0.24), false, 1.0)
 		return
+	if is_broken:
+		_draw_stub()
+		_draw_crumbs()
+		return
 	match data.look:
 		BreakableData.Look.CRATE:
 			if _body_art == null:
@@ -229,11 +247,97 @@ func _draw() -> void:
 			if _body_art == null:
 				_draw_glass(rect)
 		BreakableData.Look.WALL:
-			if _wall_art == null:
-				_draw_wall(rect)
-	_draw_cracks(rect)
+			draw_rect(rect, data.color.darkened(0.55))
+			_draw_blocks()
+	_draw_marks()
 	if _flash > 0.0:
 		draw_rect(rect, Color(1, 1, 1, 0.55 * _flash / FLASH_TIME))
+
+
+func _is_wall() -> bool:
+	return data != null and data.look == BreakableData.Look.WALL
+
+
+## 記號是否齊全（自動檢查用）：{crack, crumbs, chips}。
+func cue_marks() -> Dictionary:
+	return _look.marks() if _look != null and not is_broken else {"crack": false, "crumbs": false, "chips": false}
+
+
+## 碎塊飛出（共用的碎塊池）；「減少動態」時不飛，結果直接由殘骸表現。
+func _throw_debris(count: int, speed: float) -> void:
+	if Settings.get_reduce_ui_motion() or not is_inside_tree():
+		return
+	var pool := DebrisPool.near(self)
+	if pool == null:
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(cell) + Time.get_ticks_msec()
+	var base := data.color if _is_wall() else data.color.darkened(0.1)
+	for i in count:
+		var at := global_position + Vector2(rng.randf_range(-0.5, 0.5) * size_px.x, -rng.randf_range(0.25, 0.95) * size_px.y)
+		var velocity := Vector2(rng.randf_range(-1.0, 1.0) * speed, -rng.randf_range(0.4, 1.0) * speed)
+		pool.spawn(at, velocity, global_position.y, rng.randf_range(1.5, 3.5) if _is_wall() else rng.randf_range(1.2, 2.6),
+			base.lightened(rng.randf_range(-0.1, 0.2)))
+
+
+## 牆的砌塊（破掉後是殘骸的斷面）：灰縫在底、每塊左上亮邊、右下暗邊。
+func _draw_blocks() -> void:
+	if _look == null:
+		return
+	var base := data.color
+	for block: Dictionary in _look.blocks:
+		if block.get("hole", false):
+			continue
+		var rect: Rect2 = (block["rect"] as Rect2).grow(-0.35)
+		var face := _shade(base, float(block["shade"]))
+		draw_rect(rect, face)
+		draw_line(rect.position, Vector2(rect.end.x, rect.position.y), face.lightened(0.22), 0.6)
+		draw_line(Vector2(rect.end.x, rect.position.y), rect.end, face.darkened(0.35), 0.6)
+		draw_line(Vector2(rect.position.x, rect.end.y), rect.end, face.darkened(0.35), 0.6)
+
+
+## 打破後的牆：參差的斷面，上緣一條較亮的線是新斷開的面，中間一道灰縫。
+func _draw_stub() -> void:
+	if _look == null or _look.stub.size() < 3:
+		return
+	draw_colored_polygon(_look.stub, data.color.darkened(0.12))
+	var edge := PackedVector2Array()
+	for i in range(2, _look.stub.size()):
+		edge.append(_look.stub[i])
+	draw_polyline(edge, data.color.lightened(0.28), 0.7)
+	draw_line(Vector2(-size_px.x * 0.5, -BreakableLook.BLOCK_H), Vector2(size_px.x * 0.5, -BreakableLook.BLOCK_H), Color(data.color.darkened(0.55), 0.8), 0.5)
+
+
+static func _shade(base: Color, amount: float) -> Color:
+	return base.lightened(amount) if amount >= 0.0 else base.darkened(-amount)
+
+
+## 三個記號：缺角、裂縫（暗線；透出的光由自發光的 _Rim 畫）、破洞與腳邊的碎屑。
+func _draw_marks() -> void:
+	if _look == null:
+		return
+	var dark := Color(0.03, 0.03, 0.05, 0.95) if data.look != BreakableData.Look.GLASS else Color(1, 1, 1, 0.7)
+	if not _is_wall():
+		# 箱子的缺角露出裡面的暗處（牆的缺角就是頂端少一塊砌塊）。
+		for chip in _look.chips:
+			draw_colored_polygon(chip, Color(0.02, 0.02, 0.03, 0.85))
+	for line in _look.cracks:
+		draw_polyline(line, dark, 1.0)
+	for hole in _look.holes:
+		draw_rect(hole, Color(0.02, 0.02, 0.03, 0.9))
+	_draw_crumbs()
+
+
+func _draw_crumbs() -> void:
+	if _look == null:
+		return
+	var base := data.color if _is_wall() else data.color.darkened(0.15)
+	for crumb: Dictionary in _look.crumbs:
+		var at: Vector2 = crumb["at"]
+		var s: float = crumb["size"]
+		var face := _shade(base, float(crumb["shade"]))
+		draw_colored_polygon(PackedVector2Array([at + Vector2(-s * 0.5, s * 0.5), at + Vector2(-s * 0.3, -s * 0.5), at + Vector2(s * 0.4, -s * 0.35), at + Vector2(s * 0.5, s * 0.5)]), face)
+		draw_line(at + Vector2(-s * 0.5, s * 0.5), at + Vector2(s * 0.5, s * 0.5), face.darkened(0.5), 0.6)
 
 
 func _draw_crate(rect: Rect2) -> void:
@@ -271,57 +375,35 @@ func _draw_glass(rect: Rect2) -> void:
 		y += 18.0
 
 
-func _draw_wall(rect: Rect2) -> void:
-	draw_rect(rect, Palette.TERRAIN_FILL.lightened(0.04))
-	draw_rect(rect, Palette.TERRAIN_EDGE, false, 1.0)
-	# 本來就有的裂紋（受損後會再多幾條，見 _draw_cracks）。
-	var x := rect.position.x
-	draw_polyline(PackedVector2Array([Vector2(x + 3, rect.position.y + 6), Vector2(x + rect.size.x * 0.5, rect.position.y + 20),
-			Vector2(x + 4, rect.position.y + 32), Vector2(x + rect.size.x - 3, rect.position.y + 46)]), Color(0.03, 0.04, 0.06, 0.9), 1.0)
-
-
-func _draw_cracks(rect: Rect2) -> void:
-	if health == null or data.max_health <= 1:
-		return
-	var ratio := health.ratio()
-	var color := Color(0.03, 0.03, 0.05, 0.9) if data.look != BreakableData.Look.GLASS else Color(1, 1, 1, 0.7)
-	if ratio < 0.7:
-		var p := rect.get_center()
-		draw_polyline(PackedVector2Array([p + Vector2(-5, -rect.size.y * 0.3), p + Vector2(0, -3), p + Vector2(4, 2), p + Vector2(1, rect.size.y * 0.3)]), color, 1.0)
-	if ratio < 0.4:
-		var p2 := rect.get_center()
-		draw_polyline(PackedVector2Array([p2 + Vector2(rect.size.x * 0.3, -6), p2 + Vector2(2, 0), p2 + Vector2(-rect.size.x * 0.3, 7)]), color, 1.0)
-
-
-## 自發光的輪廓：暗處也看得到「這個可以打」。
+## 自發光的部分：裂縫與破洞裡透出的光（暗處也看得到「這個可以打」，不閃動）；玻璃的亮邊、油桶的危險標記。
 class _Rim:
 	extends Node2D
+
+	const SEEP_ENERGY := 0.85
 
 	var owner_breakable: Breakable
 
 	func _ready() -> void:
-		# 只有裂縫牆的標示會閃動，其餘外觀是靜態的，不需要每影格重畫。
-		set_process(owner_breakable != null and owner_breakable.data != null and owner_breakable.data.look == BreakableData.Look.WALL)
-
-	func _process(_delta: float) -> void:
-		queue_redraw()
+		set_process(false)
 
 	func _draw() -> void:
-		if owner_breakable == null or owner_breakable.data == null:
+		if owner_breakable == null or owner_breakable.data == null or owner_breakable.is_broken:
 			return
 		var b := owner_breakable
 		var rect := Rect2(Vector2(-b.size_px.x * 0.5, -b.size_px.y), b.size_px)
+		if b._look != null:
+			# 縫裡隔一段透出一點光（後面的燈或新斷面）：細、不連成一條，像漏出來的光而不是畫上去的線。
+			var seep := Color(LightKit.glow(BreakableLook.SEEP, SEEP_ENERGY), 0.5)
+			for line in b._look.cracks:
+				for i in range(0, line.size() - 1, 2):
+					draw_line(line[i] + Vector2(0.4, 0.0), line[i].lerp(line[i + 1], 0.6) + Vector2(0.4, 0.0), seep, 0.35)
+			# 缺塊的洞是暗的，裡面透一點後面空間的光（很淡，看得出「後面是空的」）。
+			for hole in b._look.holes:
+				draw_rect(hole.grow(-0.8), Color(LightKit.glow(BreakableLook.SEEP, 0.7), 0.2))
 		match b.data.look:
 			BreakableData.Look.GLASS:
 				draw_rect(rect, Color(Palette.CYAN, 0.55), false, 1.0)
 				draw_line(rect.position + Vector2(2, 2), rect.position + Vector2(2, minf(rect.size.y - 2.0, 14.0)), LightKit.glow(Palette.CYAN, 1.6), 1.0)
-			BreakableData.Look.WALL:
-				# 裂縫處微弱的青色閃光：暗處也看得出這面牆不一樣。
-				var pulse := 0.25 + 0.15 * sin(Time.get_ticks_msec() * 0.003)
-				draw_polyline(PackedVector2Array([Vector2(rect.position.x + 3, rect.position.y + 6), Vector2(rect.get_center().x, rect.position.y + 20),
-						Vector2(rect.position.x + 4, rect.position.y + 32), Vector2(rect.end.x - 3, rect.position.y + 46)]), Color(Palette.CYAN, pulse), 1.0)
 			BreakableData.Look.BARREL:
 				draw_line(rect.position, Vector2(rect.end.x, rect.position.y), Color(Palette.WARNING, 0.85), 1.0)
 				draw_rect(Rect2(rect.get_center() + Vector2(-1, -1), Vector2(2, 2)), LightKit.glow(Palette.DANGER, 1.8))
-			_:
-				draw_line(rect.position, Vector2(rect.end.x, rect.position.y), Color(Palette.TERRAIN_TOP, 0.8), 1.0)

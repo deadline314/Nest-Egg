@@ -33,6 +33,7 @@ const LATCH_MAP := "res://tests/fixtures/latch_door_map.json"
 
 func run() -> void:
 	_test_data()
+	_test_breakable_cues()
 	_test_mechanism_translations()
 	await _test_fixture_states()
 	await _test_breakables()
@@ -101,8 +102,8 @@ func _test_fixture_states() -> void:
 	var children_before := restored.get_parent().get_child_count()
 	restored.restore_state(true)
 	await frames(2)
-	check(restored.is_broken and not restored.visible and restored.get_parent().get_child_count() == children_before,
-		"checkpoint restoration does not emit debris or replay rewards")
+	check(restored.is_broken and restored._look.stage == 3 and restored._shape_node.disabled and restored.get_parent().get_child_count() == children_before,
+		"checkpoint restoration shows the remains directly without emitting debris or replaying rewards")
 	var glass_image := FixtureArt.texture(&"breakable_glass").get_image()
 	if glass_image.is_compressed():
 		glass_image.decompress()
@@ -198,6 +199,55 @@ func _hit(target: Breakable, amount: int, source := Combat.Team.PLAYER) -> void:
 	target.hit_by_projectile(info)
 
 
+## BG-83：每一份可破壞物資料（每一種外觀與大小）都帶三個記號；損壞越重裂縫越長、牆快破時缺塊透光；拿掉記號時檢查會失敗。
+func _test_breakable_cues() -> void:
+	var dir := DirAccess.open("res://data/props")
+	var checked := 0
+	for file in dir.get_files():
+		if not file.ends_with(".tres"):
+			continue
+		var item := load("res://data/props/" + file) as BreakableData
+		if item == null:
+			continue
+		checked += 1
+		var size := Vector2(item.size_tiles) * 16.0
+		var wall := item.look == BreakableData.Look.WALL
+		var looks: Array[BreakableLook] = []
+		for stage in 3:
+			looks.append(BreakableLook.build(size, wall, Vector2i(7, 3), stage))
+		var marks := looks[0].marks()
+		check(marks["crack"] and marks["crumbs"] and marks["chips"], "breakable %s carries all three cues: %s" % [file, marks])
+		var reach: Array = looks.map(func(l: BreakableLook) -> float: return l.cracks[0][l.cracks[0].size() - 1].y)
+		check(reach[1] > reach[0] and reach[2] > reach[1] and looks[1].cracks.size() > looks[0].cracks.size(), "breakable %s cracks grow with damage: %s" % [file, reach])
+		if wall:
+			check(looks[0].holes.is_empty() and looks[2].holes.size() == 2, "wall %s only shows light through missing blocks when failing" % file)
+	check(checked >= 5, "every breakable data file is checked (%d)" % checked)
+	# 拿掉任一個記號，檢查就要抓到。
+	var stripped := BreakableLook.build(Vector2(16, 48), true, Vector2i.ZERO, 0)
+	stripped.crumbs.clear()
+	check(not stripped.marks()["crumbs"], "a breakable without crumbs fails the cue check")
+	stripped = BreakableLook.build(Vector2(16, 48), true, Vector2i.ZERO, 0)
+	stripped.chips.clear()
+	check(not stripped.marks()["chips"], "a breakable without a chipped outline fails the cue check")
+	stripped = BreakableLook.build(Vector2(16, 48), true, Vector2i.ZERO, 0)
+	stripped.cracks.clear()
+	check(not stripped.marks()["crack"], "a breakable without a crack fails the cue check")
+	# 反過來：不可破壞的場景擺設不畫這組記號，名字也不暗示打得破（裂、破口、可破壞）。
+	check(FileAccess.get_file_as_string("res://game/level/environment/prop_node.gd").find("BreakableLook") < 0, "scenery props never draw the breakable cues")
+	var misleading: Array[String] = []
+	for pack in DirAccess.get_directories_at("res://data/environment/scene_props"):
+		for file in DirAccess.get_files_at("res://data/environment/scene_props/" + pack):
+			if file.ends_with(".tres") and (file.contains("crack") or file.contains("breakable") or file.contains("breach")):
+				misleading.append(pack + "/" + file)
+	check(misleading.is_empty(), "no scenery prop is named like a breakable: %s" % [misleading])
+	var remains := BreakableLook.remains(Vector2(16, 48), true, Vector2i.ZERO)
+	var tallest := 0.0
+	for point in remains.stub:
+		tallest = maxf(tallest, -point.y)
+	check(remains.stub.size() >= 6 and tallest <= BreakableLook.BLOCK_H * 2.0 + 0.01 and remains.crumbs.size() >= 10,
+		"a broken wall leaves a low ragged stub and a rubble pile")
+
+
 func _test_data() -> void:
 	for path in [CRATE_PATH, BARREL_PATH, GLASS_PATH]:
 		var item := load(path) as BreakableData
@@ -238,12 +288,14 @@ func _test_breakables() -> void:
 	check(crate.health.current == crate.data.max_health, "enemy attacks do not damage crates")
 	_hit(crate, 1)
 	check(crate.health.current == crate.data.max_health - 1 and not crate.is_broken, "player hit damages the crate")
+	check(crate._look.stage == 1 and crate.cue_marks().values().all(func(v: bool) -> bool: return v), "the first hit moves the crate to its damaged stage and it keeps all cues")
 	var broke: Array[Breakable] = []
 	crate.broken.connect(func(b: Breakable) -> void: broke.append(b))
 	_hit(crate, 99)
 	await frames(3)
 	check(crate.is_broken and broke.size() == 1, "crate breaks and reports once")
-	check(crate._shape_node.disabled and not crate.visible, "broken crate stops blocking and hides")
+	check(crate._shape_node.disabled and not crate.hurtbox.enabled and crate._body_art != null and not crate._body_art.visible and crate._look.stub.is_empty() and crate._look.crumbs.size() >= 3,
+		"broken crate stops blocking and leaves only a pile of splinters (BG-83)")
 	_hit(crate, 99)
 	await frames(2)
 	check(broke.size() == 1, "a broken crate cannot break twice")
@@ -421,7 +473,7 @@ func _test_checkpoint_restore() -> void:
 	crate = _find_at(level, Breakable, 10) as Breakable
 	channel_switch = _find_at(level, ChannelSwitch, 36) as ChannelSwitch
 	gate = _find_at(level, Gate, 40) as Gate
-	check(crate.is_broken and not crate.visible, "broken crate stays broken after respawning")
+	check(crate.is_broken and crate._shape_node.disabled and not crate._body_art.visible and crate._look.stage == 3, "broken crate stays broken after respawning and shows its remains")
 	check(channel_switch.active and gate.is_open, "switch and gate state restored after respawning")
 	var barrel := _find_at(level, Breakable, 20) as Breakable
 	check(not barrel.is_broken, "untouched barrel is intact after respawning")
