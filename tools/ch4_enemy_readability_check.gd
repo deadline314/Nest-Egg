@@ -8,6 +8,11 @@ const TARGETS := [
 		[["原位", 36, 20], ["中段", 58, 20], ["東端", 84, 20]]],
 	["res://data/levels/ch4_factory_relay.tres", "res://data/enemies/heavy_gunner.tres",
 		[["原位", 36, 20], ["中段", 58, 20], ["東端", 84, 20]]],
+	# NE-457：外廊西段的鎮暴員（夜裡的室外）、裝卸帶的擲彈兵（量地面上的兩個掩護箱位置）。
+	["res://data/levels/ch4_factory_approach.tres", "res://data/enemies/shield_rusher.tres",
+		[["西段", 18, 20], ["中段", 24, 20]]],
+	["res://data/levels/ch4_factory_loading.tres", "res://data/enemies/mortar.tres",
+		[["左階梯下", 21, 20], ["右掩護", 50, 20]]],
 ]
 
 

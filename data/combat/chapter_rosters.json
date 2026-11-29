@@ -106,6 +106,8 @@
     "searchlight_drone",
     "heavy_gunner",
     "sniper",
+    "shield_rusher",
+    "mortar",
     "atropos"
    ],
    "demo_levels": [],
