@@ -1678,7 +1678,21 @@ func _check_caption_avoids_actor(level: Level) -> void:
 			selected = true
 			break
 	check(selected, "the actual catalog provides a cross-area caption for actor clearance")
+	# 這一項只量「目的地字幕避開主角」（NE-498）。關卡裡其他會讓字幕讓位的東西——互動提示（主角被移到字幕位置時旁邊可能剛好有可互動的東西）、
+	# 敵人與場景人物（AI 的位置取決於影格時間）——量的時候先拿掉，量完還原；三個程序同時跑時結果才不會因為時間而不同。
+	var paused_prompts: Array[WorldPrompt] = []
+	for prompt: WorldPrompt in PromptLayout._prompts:
+		if is_instance_valid(prompt) and prompt.enabled:
+			prompt.enabled = false
+			paused_prompts.append(prompt)
+	var other_obstacles: Dictionary[Node, Callable] = {}
+	for owner: Node in PromptLayout._obstacles.keys():
+		if owner is Enemy or owner is NpcActor:
+			other_obstacles[owner] = PromptLayout._obstacles[owner]
+			PromptLayout._obstacles.erase(owner)
+	PromptLayout.invalidate()
 	if selected:
+		guidance._update_arrow()
 		var inverse := runner.get_viewport().get_canvas_transform().affine_inverse()
 		var original_position := guidance._arrow.position
 		var text := guidance._arrow.text
@@ -1693,6 +1707,13 @@ func _check_caption_avoids_actor(level: Level) -> void:
 		guidance._update_arrow()
 		check(guidance._arrow.visible and guidance._arrow.position.is_equal_approx(original_position), "the caption returns to its original edge position after the player clears it")
 	level.player.global_position = original_player
+	for prompt in paused_prompts:
+		if is_instance_valid(prompt):
+			prompt.enabled = true
+	for owner: Node in other_obstacles:
+		if is_instance_valid(owner) and owner.is_inside_tree():
+			PromptLayout._obstacles[owner] = other_obstacles[owner]
+	PromptLayout.invalidate()
 	guidance._target = original_target
 	guidance._update_arrow()
 
