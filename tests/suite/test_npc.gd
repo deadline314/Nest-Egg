@@ -24,6 +24,9 @@ func run() -> void:
 	_test_placement()
 	await _test_conversation()
 	await _test_interaction_input()
+	await _test_combat_blocks_talk()
+	await _test_combat_keeps_door_interaction()
+	await _test_boss_truce_allows_talk()
 	await _test_pawnshop_door_and_label()
 	await _test_rewards_once()
 	await _test_checkpoint_consistency()
@@ -584,6 +587,135 @@ func _test_interaction_input() -> void:
 	await frames(3)
 	check(npc.talk_count == count_before, "a dead player cannot start a conversation")
 	await end_level(level)
+
+
+func _press_interact() -> void:
+	Input.action_press(&"interact")
+	await frames(3)
+	Input.action_release(&"interact")
+	await frames(3)
+
+
+## 戰鬥中玩家不能主動開始人物對話（NE-432）：提示換成說明、敵人脫離戰鬥立刻恢復、劇情強制的對話照常、獎勵只給一次。
+func _test_combat_blocks_talk() -> void:
+	Story.auto_skip = true
+	var npc_data := _npc(&"test_combat_talk", [_talk(TEST_SCENE_A, 0, &"", 5), _talk(TEST_SCENE_B, 1)])
+	var level := await start_level(_level_data({"A": npc_data}))
+	var npc := _find_npc(level, 14)
+	var prompt := _find_prompt(npc)
+	await _stand_next_to(level, npc)
+	var calm_text := prompt.text
+	check(npc.interaction_available() and prompt.interaction_owner == npc, "calm fixture: the person is available to talk")
+	var threat := level._create_enemy(load("res://data/enemies/grunt.tres") as EnemyData)
+	threat.position = level.player.position + Vector2(96, 0)
+	level._entities.add_child(threat)
+	threat.raise_alert(level.player.global_position, 30.0)
+	await physics_frames(2)
+	check(threat.is_engaged() and Music.engaged_enemies() > 0, "the combat fixture uses a real nearby alerted enemy")
+	check(not npc.interaction_available(), "an engaged enemy nearby makes the person unavailable")
+	check(prompt.text == NpcData.combat_prompt_text(Story.language) and prompt.interaction_owner == null and prompt._player_near(),
+			"the talk prompt becomes the short combat explanation")
+	var credits_before := Progression.credits
+	await _press_interact()
+	check(npc.talk_count == 0 and not get_tree_paused() and not Story.is_cinematic_active(), "pressing interact during combat does not start or pause anything")
+	# 劇情強制開始的對話不經過玩家的互動鍵，戰鬥中照常播出，獎勵照常給一次。
+	var forced: bool = await npc._talk()
+	check(forced and npc.talk_count == 1 and Progression.credits == credits_before + 5, "a story-forced talk still plays during combat and pays once")
+	# 敵人走遠：離開戰鬥範圍立刻恢復。
+	threat.global_position = level.player.global_position + Vector2(Music.COMBAT_RANGE + 40.0, 0)
+	await physics_frames(2)
+	check(prompt.text == calm_text and prompt.interaction_owner == npc, "the talk prompt returns once the engaged enemy is out of range")
+	await frames(40)
+	check(npc.interaction_available(), "the person is available again once the enemy is far away")
+	# 回到附近再被打倒：死掉的敵人不算在戰鬥中。
+	threat.global_position = level.player.global_position + Vector2(96, 0)
+	await physics_frames(2)
+	check(not npc.interaction_available(), "the enemy coming back nearby blocks the talk again")
+	var lethal := DamageInfo.create(9999, Combat.Team.PLAYER, &"test_shot")
+	lethal.ignore_invulnerability = true
+	threat.health.take_damage(lethal)
+	await physics_frames(2)
+	check(npc.interaction_available() and prompt.text == calm_text, "defeating the enemy restores the talk immediately")
+	await _press_interact()
+	check(npc.talk_count == 2 and Progression.credits == credits_before + 5, "the player can talk again after combat and the reward is not paid twice")
+	# 失去目標：警戒結束、回到巡邏的敵人不算在戰鬥中（同一格內檢查，免得它又看到主角）。
+	await frames(40)  # 等剛說完的冷卻
+	var watcher := level._create_enemy(load("res://data/enemies/grunt.tres") as EnemyData)
+	watcher.position = level.player.position + Vector2(120, 0)
+	level._entities.add_child(watcher)
+	watcher.raise_alert(level.player.global_position, 30.0)
+	check(watcher.is_engaged() and not npc.interaction_available(), "an alerted enemy blocks talking")
+	watcher._alert_left = 0.0
+	watcher.fsm.transition(&"patrol")
+	check(not watcher.is_engaged() and npc.interaction_available(), "an enemy that lost the player and went back to patrol does not block talking")
+	watcher.queue_free()
+	await end_level(level)
+
+
+## 還沒醒或停手的頭目不算在戰鬥中（NE-432）：頭目場地裡的人物與調查點仍然談得了，不會卡關。出手中的頭目仍然算。
+func _test_boss_truce_allows_talk() -> void:
+	Story.auto_skip = true
+	var npc_data := _npc(&"test_truce_talk", [_talk(TEST_SCENE_A)])
+	var level := await start_level(_level_data({"A": npc_data}))
+	var npc := _find_npc(level, 14)
+	await _stand_next_to(level, npc)
+	var cases := {
+		"atropos": [&"work_hold"],
+		"janus": [&"halted"],
+		"yong": [&"parley", &"downed", &"subdued"],
+		"watchdog": [],
+	}
+	for id: String in cases:
+		var boss := level._create_enemy(load("res://data/enemies/%s.tres" % id) as EnemyData)
+		boss.position = level.player.position + Vector2(200, 0)
+		level._entities.add_child(boss)
+		# 同一格內檢查：下一個物理影格頭目可能已經看到主角而醒來。
+		check(boss.fsm.current == &"dormant", "%s starts asleep in its arena" % id)
+		var states: Array = [&"dormant"] + cases[id]
+		for state: StringName in states:
+			if boss.fsm.current != state:
+				boss.fsm.transition(state)
+			check(not boss.is_engaged() and npc.interaction_available(), "%s in %s does not count as combat" % [id, state])
+		boss._awake = true
+		for state: StringName in [&"intro", &"idle"]:
+			boss.fsm.transition(state)
+			check(boss.is_engaged() and not npc.interaction_available(), "%s awake in %s still counts as combat" % [id, state])
+		boss.queue_free()
+		await physics_frames(2)
+	await end_level(level)
+
+
+func get_tree_paused() -> bool:
+	return runner.get_tree().paused
+
+
+## 戰鬥中人物不佔用互動鍵：當舖地下室門與票價牌重疊處，按互動鍵交給門（NE-432）。
+func _test_combat_keeps_door_interaction() -> void:
+	Story.auto_skip = false
+	var level := await start_level(load("res://data/levels/ch1_pawnshop.tres") as LevelData)
+	var door := level._portals.get(&"pawn_basement") as Portal
+	var label := _find_npc(level, 45)
+	var messages: Array[String] = []
+	var capture := func(message: String) -> void:
+		if message == door.data.locked_text:
+			messages.append(message)
+	EventBus.toast_requested.connect(capture)
+	level.player.global_position = door.global_position + Vector2(19, 0)
+	await frames(6)
+	var threat := level._create_enemy(load("res://data/enemies/grunt.tres") as EnemyData)
+	threat.position = level.player.position + Vector2(-96, 0)
+	level._entities.add_child(threat)
+	threat.raise_alert(level.player.global_position, 30.0)
+	await physics_frames(2)
+	check(threat.is_engaged() and door.interaction_available() and not label.interaction_available(), "combat removes only the fare label from the shared reach")
+	check(Story.framing.is_interaction_prompt_target(door) and not label._prompt_reach(), "the door keeps its prompt and the label explanation gives way to it")
+	await _press_interact()
+	check(messages.size() == 1 and not Story.is_cinematic_active() and label.talk_count == 0, "during combat the press goes to the door, not the label")
+	EventBus.toast_requested.disconnect(capture)
+	threat.queue_free()
+	Story.reset_active_presentation()
+	await end_level(level)
+	Story.auto_skip = true
 
 
 func _test_pawnshop_door_and_label() -> void:
