@@ -3,7 +3,8 @@ extends Node
 ## 確認每一階都站得上去、獎勵真的被撿到、最後能走回地面（不卡在平台邊緣）。裂縫牆用真的開槍打開。
 ## 用法：godot --headless --fixed-fps 60 --path . res://tools/route_walk_probe.tscn [-- --route=ch3_office_hall]
 ## 每條路線一行 PASS／FAIL，有失敗以代碼 1 結束。新路線加在 ROUTES：
-##   start：起點站立格；steps：[站立格, 要不要跳, 說明]；reward：拿到後信用點要增加；break_wall：先往右打開裂縫牆。
+##   start：起點站立格；steps：[站立格, 要不要跳, 說明]；reward：拿到後信用點要增加；break_wall：先往右打開裂縫牆；
+##   level：同一區第二條路線用另一個鍵時寫關卡 id（省略就是鍵）；latch：走完後在門閂那一側拉開這一欄的門閂門，再走 back 回到起點那一側。
 
 const ROUTES := {
 	"ch2_ledger_front": {"start": Vector2i(50, 19), "reward": true, "break_wall": true, "steps": [
@@ -16,9 +17,14 @@ const ROUTES := {
 		[Vector2i(43, 12), false, "野貓角落的信用點"], [Vector2i(46, 19), false, "從棚子右端落回巷口"]]},
 	"ch3_office_hall": {"start": Vector2i(47, 19), "reward": true, "steps": [
 		[Vector2i(50, 16), true, "右段的矮台"], [Vector2i(44, 13), true, "空調維修廊"],
-		[Vector2i(18, 13), false, "維修廊左端的信用點"], [Vector2i(12, 19), false, "從左端落回取件格旁"]]},
+		[Vector2i(18, 13), false, "維修廊左端的信用點"], [Vector2i(9, 19), false, "從左端落回取件格旁（NE-430 的踏板在 11～13 欄）"]]},
 	"ch3_clinic": {"start": Vector2i(93, 19), "reward": true, "break_wall": true, "steps": [
 		[Vector2i(101, 19), false, "裂縫牆後的備品間"], [Vector2i(90, 19), false, "走回往門禁大廳的門"]]},
+	# NE-456：門閂門擋住的平地（從另一側閂著），先從上層越過、拉開門閂，再從平地走回去。
+	"ch3_clinic_latch": {"level": "ch3_clinic", "start": Vector2i(40, 19), "reward": false, "latch": 47, "back": Vector2i(40, 19), "steps": [
+		[Vector2i(44, 16), true, "閱覽桌右邊的矮台"], [Vector2i(48, 13), true, "窗前維修道"], [Vector2i(56, 19), false, "從門頂越過、落到工作廊"]]},
+	"ch3_showroom_latch": {"level": "ch3_showroom", "start": Vector2i(46, 19), "reward": false, "latch": 53, "back": Vector2i(46, 19), "steps": [
+		[Vector2i(50, 16), true, "靜窗旁的矮台"], [Vector2i(55, 13), true, "遮陽簾維修道"], [Vector2i(60, 19), false, "從門頂越過、落到晚窗前"]]},
 	"ch4_nursing_ward": {"start": Vector2i(33, 19), "reward": true, "steps": [
 		[Vector2i(35, 17), true, "收音座左邊的矮台"], [Vector2i(42, 15), true, "靠窗的收音座"],
 		[Vector2i(50, 11), true, "備品頂架"], [Vector2i(54, 11), false, "頂架盡頭的信用點"], [Vector2i(58, 19), false, "落回內廊門旁"]]},
@@ -52,7 +58,7 @@ func _run() -> void:
 func _walk(level_id: String, route: Dictionary) -> void:
 	GameState.start_new_run(GameState.difficulties[1])
 	var level := Level.new()
-	level.configure(load("res://data/levels/%s.tres" % level_id) as LevelData)
+	level.configure(load("res://data/levels/%s.tres" % str(route.get("level", level_id))) as LevelData)
 	add_child(level)
 	await _frames(30)
 	level._next_story_trigger = level._layout.story_triggers.size()
@@ -76,6 +82,10 @@ func _walk(level_id: String, route: Dictionary) -> void:
 					"站在地上" if player.is_on_floor() else "在空中"])
 			ok = false
 			break
+	if ok and route.has("latch"):
+		ok = await _open_latch(level, int(route["latch"]), route["back"])
+		if not ok:
+			_fail("%s：在第 %d 欄拉不開門閂，或拉開後走不回 %s（主角停在 %s）" % [level_id, route["latch"], route["back"], _cell_of(player, tile)])
 	if ok and route.get("reward", false) and Progression.credits <= credits_before:
 		_fail("%s：走完路線但信用點沒有增加（%d）" % [level_id, Progression.credits])
 		ok = false
@@ -134,6 +144,25 @@ func _drive(level: Level, cell: Vector2i, jump: bool) -> bool:
 	_release_all()
 	await get_tree().physics_frame
 	return reached
+
+
+## 門閂門：先確認從起點那一側是關著的，走到門閂那一側的門邊按真的互動鍵拉開，再沿平地走回 back。
+func _open_latch(level: Level, column: int, back: Vector2i) -> bool:
+	var door: Gate
+	for node in level.find_children("*", "Gate", true, false):
+		if (node as Gate).data.is_latch_door() and (node as Gate).cell.x == column:
+			door = node
+	if door == null or door.is_open:
+		return false
+	if not await _drive(level, Vector2i(column + 1, back.y), false):
+		return false
+	for frame in 30:
+		_set_input(&"interact", frame % 10 < 2)
+		await get_tree().physics_frame
+		if door.is_open:
+			break
+	_set_input(&"interact", false)
+	return door.is_open and await _drive(level, back, false)
 
 
 func _cell_of(player: Player, tile: float) -> Vector2i:

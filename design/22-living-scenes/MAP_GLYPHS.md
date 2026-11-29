@@ -9,13 +9,14 @@
 | 字元 | 資料 | 是什麼 | 出現在 |
 |---|---|---|---|
 | `!` | `data/props/suspended_crate.tres` | 吊掛貨箱（NE-397） | 第一章倉庫、第二章裝卸間 |
+| `¡` | `data/props/suspended_crate_low.tres` | 短鏈的吊掛貨箱：吊在只有 5 格高的走道底下（NE-456） | 第四章接線廊 |
 | `σ` | `data/props/steam_valve.tres` | 蒸汽閥（NE-398） | 第一章街道、倉庫深處 |
 | `φ` | `data/props/live_cable.tres` | 斷電纜與積水（NE-400） | 第二章市集入口、第三章夾層、第四章接線廊 |
 | `Ω` | `data/props/conveyor.tres` | 可反轉的輸送帶（NE-401） | 第四章接線廊 |
 | `ψ` | `data/props/decoy_radio.tres` | 誘餌收音機（NE-404） | 第三章泵室、夾層 |
 | `┅` | `data/props/crumbling_walkway.tres` | 會塌的走道（NE-420） | 第一章屋頂 |
 | `⦀` | `data/props/hiding_spot.tres` | 門簾凹室（NE-426） | 第二章裝卸間 |
-| `⊓` | `data/props/latch_door.tres` | 門閂門：一側拉開門閂後一直開著，另一側打不開（NE-430） | 第三章天穹辦公接待廊 |
+| `⊓` | `data/props/latch_door.tres` | 門閂門：一側拉開門閂後一直開著，另一側打不開（NE-430） | 第三章天穹辦公接待廊、夾層診所的內側回門、樣品房的靜窗與晚窗之間（NE-456） |
 | `X` | `data/props/ch1_secret_wall.tres` | 裂縫牆（打破露出秘密房間） | 第一章街道、倉庫深處；第三章診所；第二章北棟前室 |
 | `x` | `data/props/ch1_crate.tres` | 可打破的貨箱（掩護，掉零錢） | 第一章當舖；第二章市集入口 |
 | `▧` | `data/props/ch4_arena_cover.tres` | 廠房掩護箱 | 第四章清掃工作廊、舊廠外廊 |

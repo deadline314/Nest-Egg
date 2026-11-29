@@ -17,6 +17,7 @@ const PLACEMENTS := {
 	],
 	"ch4": [
 		["NE-407-relay-cable", "res://data/levels/ch4_factory_relay.tres", LiveCable.GROUP, 32, 140.0, 1.2],
+		["NE-456-relay-crate", "res://data/levels/ch4_factory_relay.tres", SuspendedLoad.GROUP, 25, 90.0, 1.4],
 	],
 }
 ## 觸發後算「附近」的敵人範圍（像素）。

@@ -2438,8 +2438,8 @@
 		},
 		"res://data/levels/ch3_clinic.tres": {
 			"layout": "res://data/levels/ch3_clinic_map.json",
-			"level_sha256": "d3a9d0fdf35ba14896ed49d915e3e4e245f4f769926a066802cfe28d1b0c6813",
-			"layout_sha256": "f3d29c23c9466b48848424037e087db252b64f92fcd6cc563b277781f83e6aee",
+			"level_sha256": "e7adb22f627ed368274b43e34ef8b555ea3e115258d0181948722631c6446a48",
+			"layout_sha256": "4db3674f4db66b33934549ded03bef06494355a0e903115abf65f567522d94be",
 			"paths": {
 				"res://art/environment/scene_props/clinic/clinic__report_cabinet.png": true,
 				"res://art/environment/scene_props/clinic/clinic__report_cabinet_n.png": false,
@@ -2459,15 +2459,15 @@
 				"res://art/environment/scene_props/clinic/clinic__fern_pot.png": true,
 				"res://art/environment/scene_props/clinic/clinic__fern_pot_n.png": false,
 				"res://art/environment/scene_props/clinic/clinic__fern_pot_glow.png": false,
+				"res://art/environment/scene_props/nursing_ward/nursing_ward__rain_window_wide.png": true,
+				"res://art/environment/scene_props/nursing_ward/nursing_ward__rain_window_wide_n.png": false,
+				"res://art/environment/scene_props/nursing_ward/nursing_ward__rain_window_wide_glow.png": false,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__nurse_cart.png": true,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__nurse_cart_n.png": false,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__nurse_cart_glow.png": false,
 				"res://art/environment/scene_props/control_room/control_room__whiteboard_notes.png": true,
 				"res://art/environment/scene_props/control_room/control_room__whiteboard_notes_n.png": false,
 				"res://art/environment/scene_props/control_room/control_room__whiteboard_notes_glow.png": false,
-				"res://art/environment/scene_props/nursing_ward/nursing_ward__rain_window_wide.png": true,
-				"res://art/environment/scene_props/nursing_ward/nursing_ward__rain_window_wide_n.png": false,
-				"res://art/environment/scene_props/nursing_ward/nursing_ward__rain_window_wide_glow.png": false,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__bedside_locker.png": true,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__bedside_locker_n.png": false,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__bedside_locker_glow.png": false,
@@ -3197,8 +3197,8 @@
 		},
 		"res://data/levels/ch3_showroom.tres": {
 			"layout": "res://data/levels/ch3_showroom_map.json",
-			"level_sha256": "d0f8fab766ec01863ef82f5c3b533cfd7a55ca563c70f736661196aeaeb04812",
-			"layout_sha256": "d7333c25a9033e3b47ee908173fbba1369bb8afd90ab53049141bb0f9b19cb3f",
+			"level_sha256": "1d909e2d249a5be4656cd0bf0e26b02f3563d3956be6e5ec0598911870e25ce0",
+			"layout_sha256": "4d5a1b328cf13182d59fe453d864db7ae22a4d802a95912594b1776024c1dac7",
 			"paths": {
 				"res://art/environment/scene_props/clearwater/clearwater__brochure_rack.png": true,
 				"res://art/environment/scene_props/clearwater/clearwater__brochure_rack_n.png": false,
@@ -3632,8 +3632,8 @@
 		},
 		"res://data/levels/ch4_factory_relay.tres": {
 			"layout": "res://data/levels/ch4_factory_relay_map.json",
-			"level_sha256": "324c792855a0e6212eb6faa44cf050f40236e1db5ae5d929e170674437cf2aba",
-			"layout_sha256": "56f63200beaf590cd81a014b8351c9a0aa18d6e806e9a66c93e6dcb60da7b8ea",
+			"level_sha256": "b6d2a9a770356ba2cd51d34ee753a11ab40706e3ec478c9555d237f8e8f547ff",
+			"layout_sha256": "b9c202b7e73979fcd4ba37bef10a64ac835864ba5e10d32e40eb77b591985c9f",
 			"paths": {
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__broken_conveyor.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__broken_conveyor_n.png": false,

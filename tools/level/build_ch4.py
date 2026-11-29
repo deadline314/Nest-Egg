@@ -193,7 +193,7 @@ def _configure():
     kit.NPCS["ch4_lamp_bedside"].update(spawn_requires_flag=roof.MIC_REQUESTED)
     kit.RES["Ƶ"] = "res://data/props/ch4_sweep_sample.tres"
     # 玩法線的機關（字元在每一章同義）。
-    kit.RES.update({"Ω": "res://data/props/conveyor.tres", "φ": "res://data/props/live_cable.tres",
+    kit.RES.update({"Ω": "res://data/props/conveyor.tres", "φ": "res://data/props/live_cable.tres", "¡": "res://data/props/suspended_crate_low.tres",
                     "X": "res://data/props/ch1_secret_wall.tres", "q": "res://data/props/credits_large.tres"})
     kit.NPCS["ch4_egret"].update(spawn_unless_flag="ch4_egret_departed")
     kit.NPCS["ch4_shift_nurse"].update(rig="nurse")   # 講者是 shift_nurse，外觀用護理員的骨架
@@ -383,6 +383,10 @@ def _factory_relay():
     area.stand(88, "φ")
     area.stand(13, "Ω")   # 輸送帶（NE-407）：入口段往右帶，射馬達反轉
     area.stand(32, "φ")   # 斷電纜（NE-407）：下層巡查的重裝機槍手站在積水裡
+    # 吊掛貨箱（NE-456）：正面打重裝機槍手的掩護。用短鏈吊在維修架底下（架下只有 5 格高）、積水左邊；
+    # 射斷吊鏈，貨箱落在輸送帶上（帶子只帶得動人，貨箱不會被帶走），之後一直擋在玩家與牠之間：
+    # 牠看不到就不轉管，躲在箱後等牠散熱再上前。
+    area.stand(25, "¡")
     area.challenges = ["res://data/challenges/ch4_factory_relay_timed.tres"]   # 限時抵達（NE-418）
     # 上層換成狙擊手（NE-451）：雷射掃過下層的長路，站到走道底下就斷線。
     area.encounter("高處探頭", 58, 73, [(63, "d", 10), (70, "Ф", 13)])
