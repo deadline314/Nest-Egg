@@ -1,15 +1,16 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=16 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
-[ext_resource type="Resource" path="res://data/npcs/ch3_window_morning.tres" id="3_ch3_window_morning"]
-[ext_resource type="Resource" path="res://data/npcs/ch3_window_quiet.tres" id="4_ch3_window_quiet"]
-[ext_resource type="Resource" path="res://data/npcs/ch3_window_late.tres" id="5_ch3_window_late"]
-[ext_resource type="Resource" path="res://data/npcs/ch3_lin.tres" id="6_ch3_lin"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="7_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/showroom_day.tres" id="8_showroom_day"]
-[ext_resource type="Resource" path="res://data/lighting/showroom_quiet.tres" id="9_showroom_quiet"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch3_showroom.tres" id="10_ch3_showroom"]
+[ext_resource type="Resource" path="res://data/props/latch_door.tres" id="3_latch_door"]
+[ext_resource type="Resource" path="res://data/npcs/ch3_window_morning.tres" id="4_ch3_window_morning"]
+[ext_resource type="Resource" path="res://data/npcs/ch3_window_quiet.tres" id="5_ch3_window_quiet"]
+[ext_resource type="Resource" path="res://data/npcs/ch3_window_late.tres" id="6_ch3_window_late"]
+[ext_resource type="Resource" path="res://data/npcs/ch3_lin.tres" id="7_ch3_lin"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="8_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/showroom_day.tres" id="9_showroom_day"]
+[ext_resource type="Resource" path="res://data/lighting/showroom_quiet.tres" id="10_showroom_quiet"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch3_showroom.tres" id="11_ch3_showroom"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_portal_data")
@@ -33,22 +34,22 @@ localized_prompts = Dictionary[String, String]({"en": "{interact} Pick up the re
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]
-script = ExtResource("7_lighting_zone")
+script = ExtResource("8_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("8_showroom_day")
+profile = ExtResource("9_showroom_day")
 
 [sub_resource type="Resource" id="Resource_3"]
-script = ExtResource("7_lighting_zone")
+script = ExtResource("8_lighting_zone")
 start_tile = 42
 blend_tiles = 6
-profile = ExtResource("9_showroom_quiet")
+profile = ExtResource("10_showroom_quiet")
 
 [sub_resource type="Resource" id="Resource_4"]
-script = ExtResource("7_lighting_zone")
+script = ExtResource("8_lighting_zone")
 start_tile = 55
 blend_tiles = 6
-profile = ExtResource("8_showroom_day")
+profile = ExtResource("9_showroom_day")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -60,18 +61,19 @@ height = 24
 legend = Dictionary[String, Resource]({
 "Ⅹ": SubResource("Resource_0"),
 "ⅶ": SubResource("Resource_1"),
-"Ⓐ": ExtResource("3_ch3_window_morning"),
-"Ⓑ": ExtResource("4_ch3_window_quiet"),
-"Ⓤ": ExtResource("5_ch3_window_late"),
-"ⓛ": ExtResource("6_ch3_lin")
+"⊓": ExtResource("3_latch_door"),
+"Ⓐ": ExtResource("4_ch3_window_morning"),
+"Ⓑ": ExtResource("5_ch3_window_quiet"),
+"Ⓤ": ExtResource("6_ch3_window_late"),
+"ⓛ": ExtResource("7_ch3_lin")
 })
 hints = PackedStringArray()
 chapter = &"ch3_clearwater"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("10_ch3_showroom")
+environment = ExtResource("11_ch3_showroom")
 layout_path = "res://data/levels/ch3_showroom_map.json"
-lighting_zones = Array[ExtResource("7_lighting_zone")]([SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4")])
+lighting_zones = Array[ExtResource("8_lighting_zone")]([SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4")])
 story_triggers = PackedStringArray()
 rain = false
 death_credit_cap = 250

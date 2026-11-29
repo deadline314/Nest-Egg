@@ -332,12 +332,17 @@ def build_clinic():
     a.prop('clinic__reading_desk', 36, dx=2)   # 閱覽桌：桌上攤著公開報表（BG-45），兩個互動點都在桌邊
     a.stand(38, 'ⓔ')
     a.prop('clinic__fern_pot', 42)
-    # 核閱工作廊：內側回門（x=48）之後
-    a.block(47, 47, 10, 16)
+    # 核閱工作廊：內側回門（x=47）是一道門閂門（NE-456），從工作廊那一側閂著。第一次過去要踩矮台上到
+    # 天花板下的窗前維修道、從門頂越過；到了工作廊拉開門閂，之後在閱覽桌和工作廊的資料之間來回就是平地近路。
+    # 維修道正對著雨窗：診所裡只有這裡看得到外面的雨。
+    a.platform(43, 45, 17)
+    a.platform(46, 52, 14)
+    a.grid.put(47, 14, '.')
+    a.put(47, 19, LATCH_DOOR)
+    a.prop('nursing_ward__rain_window_wide', 49, y=13, dy=2, support='wall')   # 窗頂貼著天花板、窗台在維修道後面
     a.prop('nursing_ward__nurse_cart', 54)
     a.stand(60, 'ⓣ')
     a.prop('control_room__whiteboard_notes', 59, y=14, support='wall')
-    a.prop('nursing_ward__rain_window_wide', 70, y=13, support='wall')
     a.stand(76, 'ⓓ')
     a.prop('nursing_ward__bedside_locker', 76)
     a.prop('clinic__water_dispenser', 84)
@@ -354,7 +359,8 @@ def build_clinic():
     for x in (10, 22, 36, 56, 72, 88, 100):
         a.lamp(x, 11)
     a.zone(0, 'clinic_ward')
-    a.features = {'loop': '公開櫃檯與核閱工作廊之間的內側回門（x=47）', 'landmark': '芷姐的公開櫃檯（x=24）',
+    a.features = {'loop': '公開櫃檯與核閱工作廊之間的內側回門（x=47，門閂門）：先從窗前維修道越過，拉開門閂後是平地近路',
+                  'vertical': '地面與窗前維修道（第 14 列）兩層', 'landmark': '芷姐的公開櫃檯（x=24）',
                   'secret': '往門禁大廳的門右邊，裂縫隔牆後的備品間（x=97～102）；寄存櫃第三個抽屜的錄音（x=76，可選）'}
     return a
 
@@ -446,7 +452,13 @@ def build_showroom():
     a.prop('clearwater__sun_chart_notes', 32, y=13, support='wall')
     a.stand(46, 'Ⓑ')
     a.prop('clearwater__white_curtains', 45, y=12, support='wall')
-    a.prop('clearwater__rain_sound_machine', 50)
+    a.prop('clearwater__rain_sound_machine', 50, y=19)   # 頭上有矮台：寫明站在地板上
+    # 靜窗與晚窗之間是樣品屋的內門（門閂門，NE-456），從晚窗那一側閂著；看房只要一扇窗，晚窗是可選的。
+    # 想看晚窗就踩矮台上到遮陽簾的維修道，從門頂越過；看完晚窗拉開門閂，回接待桌是平地。
+    a.platform(49, 51, 17)
+    a.platform(52, 58, 14)
+    a.grid.put(53, 14, '.')
+    a.put(53, 19, LATCH_DOOR)
     a.stand(60, 'Ⓤ')
     a.prop('clearwater__sill_with_coin', 60, react='showroom_late_shade')
     a.prop('clearwater__plain_wall_clock', 57, y=12, support='wall')
@@ -456,7 +468,8 @@ def build_showroom():
     a.zone(0, 'showroom_day')
     a.zone(42, 'showroom_quiet', blend=6)
     a.zone(55, 'showroom_day', blend=6)
-    a.features = {'loop': '三間樣品房圍著接待桌（x=16～62）', 'landmark': '接待桌（x=18）', 'secret': '三扇窗的完整比較（可選）'}
+    a.features = {'loop': '三間樣品房圍著接待桌（x=16～62）；靜窗與晚窗之間的內門（x=53，門閂門）先從遮陽簾維修道越過，拉開後回接待桌是平地',
+                  'vertical': '地面與遮陽簾維修道（第 14 列）兩層', 'landmark': '接待桌（x=18）', 'secret': '三扇窗的完整比較（可選）'}
     return a
 
 

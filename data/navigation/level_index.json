@@ -195,7 +195,7 @@
 			"height": 24.0,
 			"id": "ch3_clinic",
 			"layout_path": "res://data/levels/ch3_clinic_map.json",
-			"sha256": "d3a9d0fdf35ba14896ed49d915e3e4e245f4f769926a066802cfe28d1b0c6813",
+			"sha256": "e7adb22f627ed368274b43e34ef8b555ea3e115258d0181948722631c6446a48",
 			"tile_size": 16.0
 		},
 		{
@@ -267,7 +267,7 @@
 			"height": 24.0,
 			"id": "ch3_showroom",
 			"layout_path": "res://data/levels/ch3_showroom_map.json",
-			"sha256": "d0f8fab766ec01863ef82f5c3b533cfd7a55ca563c70f736661196aeaeb04812",
+			"sha256": "1d909e2d249a5be4656cd0bf0e26b02f3563d3956be6e5ec0598911870e25ce0",
 			"tile_size": 16.0
 		},
 		{
@@ -312,7 +312,7 @@
 			"height": 24.0,
 			"id": "ch4_factory_relay",
 			"layout_path": "res://data/levels/ch4_factory_relay_map.json",
-			"sha256": "324c792855a0e6212eb6faa44cf050f40236e1db5ae5d929e170674437cf2aba",
+			"sha256": "b6d2a9a770356ba2cd51d34ee753a11ab40706e3ec478c9555d237f8e8f547ff",
 			"tile_size": 16.0
 		},
 		{
