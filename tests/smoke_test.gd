@@ -1530,14 +1530,14 @@ func _test_lighting() -> void:
 		await get_tree().create_timer(0.7, true).timeout
 		_check(not teller._telegraph_light.enabled, "the telegraph light goes out afterwards")
 
-	# 閃電：強烈閃光、有最短間隔；只有室外區段會打；「減少閃光」大幅降低強度。
-	_check(zones[0].profile.lightning_rate > 0.0 and zones[3].profile.lightning_rate == 0.0 and zones[4].profile.lightning_rate == 0.0, "only outdoor zones have lightning")
-	lighting._lightning_gap = 0.0  # 隨機打的閃電也會讓最短間隔還沒過，這裡要驗的是「打得出來」
+	# 閃電（BG-102）：只亮天空、不閃整個場景；有最短間隔；「減少閃光」只有一個柔和的峰。頻率由天氣決定，光影設定的舊頻率不再讀。
+	_check(zones[0].profile.lightning_rate > 0.0 and zones[3].profile.lightning_rate == 0.0 and zones[4].profile.lightning_rate == 0.0, "the retired lighting-profile lightning rates are left untouched")
+	lighting._lightning_gap = 0.0
 	var storm_before := lighting.flash_level()
-	_check(lighting.strike() and lighting.flash_level() > storm_before + 0.5, "a lightning strike flashes the whole scene")
+	_check(lighting.strike() and is_equal_approx(lighting.flash_level(), storm_before), "a lightning strike no longer flashes the whole scene")
 	_check(not lighting.strike(), "lightning respects the minimum gap")
-	await get_tree().create_timer(0.8, true).timeout
-	_check(is_zero_approx(lighting.flash_level()), "lightning fades out")
+	await get_tree().create_timer(1.0, true).timeout
+	_check(is_zero_approx(lighting.lightning_level()), "lightning fades out")
 	lighting._lightning_gap = 0.0
 	Settings.use_storage("user://test_flash.cfg")
 	_check(not Settings.get_reduce_flashes() and is_equal_approx(Settings.flash_scale(), 1.0), "flashes are at full strength by default")
@@ -1547,8 +1547,7 @@ func _test_lighting() -> void:
 	await get_tree().create_timer(0.4, true).timeout
 	lighting._lightning_gap = 0.0
 	lighting.strike()
-	await get_tree().create_timer(0.5, true).timeout
-	_check(lighting.flash_level() < 0.1, "reduced flashes make lightning a single soft flash")
+	_check(lighting.current_bolt().reduced and lighting.current_bolt().pulse_count() == 1, "reduced flashes make lightning a single soft flash")
 	Settings.set_value(Settings.DISPLAY_SECTION, "reduce_flashes", "oops")
 	_check(not Settings.get_reduce_flashes(), "corrupt reduce-flashes value falls back to off")
 	Settings.set_reduce_flashes(true)

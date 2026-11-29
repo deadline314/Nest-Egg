@@ -7,10 +7,19 @@ extends Node
 const MIN_FADE := 0.01
 ## 角色補光倍率上限（避免環境光趨近全黑時補到過曝）。
 const MAX_CHARACTER_FILL := LightKit.CHARACTER_FILL_MAX
-## 閃電：兩次閃電之間的最短間隔（秒）、閃光顏色、雷聲延遲範圍（秒，距離感）。
-const LIGHTNING_MIN_GAP := 6.0
+## 閃電（BG-102，WEATHER.md 3.5）：任兩次最少隔幾秒、兩次近閃最少隔幾秒、進區或重生後幾秒內不打、閃光顏色。
+const LIGHTNING_MIN_GAP := 8.0
+const NEAR_LIGHTNING_MIN_GAP := 25.0
+const LIGHTNING_QUIET_AFTER_ENTER := 5.0
 const LIGHTNING_COLOR := Color(0.72, 0.8, 1.0)
-const THUNDER_DELAY := Vector2(0.4, 1.5)
+## 近閃照亮場景的上限：環境光最多是原本的這麼多倍，而且亮度不超過 NEAR_AMBIENT_MAX_LUMA；輪廓光（從天空那一側）多出的能量。
+const NEAR_AMBIENT_GAIN := 1.8
+const NEAR_AMBIENT_MAX_LUMA := 0.35
+const NEAR_RIM_ENERGY := 1.6
+## 雷聲：遠雷小聲、低沉（音高放慢），近雷照原樣。
+const FAR_THUNDER_DB := -16.0
+const FAR_THUNDER_PITCH := 0.72
+const NEAR_THUNDER_DB := -4.0
 ## 輪廓光：光的範圍、高度（0 = 與畫面平行，只照亮傾斜的法線）、相對鏡頭中心的位置（右上方）。
 const RIM_LIGHT_RADIUS := 1500.0
 const RIM_LIGHT_HEIGHT := 0.0
@@ -32,7 +41,12 @@ var _overrides: Array[_Override] = []
 var _flash_color := Color.WHITE
 var _flash_level := 0.0
 var _flash_decay := 0.0
+## 離下一次可以打閃電還有幾秒（工具與測試設成很大的數就不會打）；近閃另有自己的間隔。
 var _lightning_gap := 0.0
+var _near_gap := 0.0
+var _bolt := LightningBolt.new()
+var _bolt_time := -1.0
+var _lightning_rng := RandomNumberGenerator.new()
 ## 最近一次對外宣告的區段 id（環境音與背景音樂靠 EventBus.zone_changed 切換）。
 var _announced_zone: StringName = &""
 var _rim_light: PointLight2D
@@ -40,8 +54,9 @@ var _rim_light: PointLight2D
 var key_light: KeyLight
 ## 立面的霧色（BG-69）：顏色跟著區段的霧色。
 var facade_haze: FacadeHaze
-## 天氣決定的閃電頻率（每分鐘，BG-101）；負值＝這一區沒有天氣資料，沿用光影設定的頻率。
-var lightning_rate := -1.0
+## 天氣決定的遠閃與近閃頻率（每分鐘，Weather）；0＝不打。光影設定的 lightning_rate 不再讀取（BG-102）。
+var lightning_rate := 0.0
+var near_lightning_rate := 0.0
 
 
 ## zones 會被複製並排序；沒有有效區段時整關使用預設（全亮）光影，霧顏色取 fallback_fog。
@@ -72,6 +87,7 @@ func setup(zones: Array[LightingZone], tile_size: int, target: Node2D, canvas_mo
 	EventBus.ambient_flash_requested.connect(flash)
 	_rim_light = _create_rim_light()
 	add_child(_rim_light)
+	_lightning_rng.randomize()
 	Settings.display_changed.connect(_on_display_changed)
 	_on_display_changed()
 	tree_exiting.connect(_on_exiting)
@@ -88,6 +104,7 @@ func _process(delta: float) -> void:
 
 ## 立刻套用目前位置的光影（不插值）。生成關卡與從檢查點重生時使用。
 func snap() -> void:
+	_lightning_gap = maxf(_lightning_gap, LIGHTNING_QUIET_AFTER_ENTER)
 	for override in _overrides:
 		override.weight = override.goal
 	_evaluate()
@@ -165,18 +182,38 @@ func flash_level() -> float:
 	return _flash_level
 
 
-## 打一次閃電：強烈的環境光閃亮與延遲的雷聲。距離上次閃電太近時回傳 false，什麼都不做。
-## 「減少閃光」開啟時只閃一次且較弱，不會連續閃爍。
-func strike() -> bool:
-	if _lightning_gap > 0.0:
+## 打一次閃電（BG-102）：遠閃只亮天空與遠景（背景的 set_lightning），不改走道與角色；近閃再照亮場景
+## （環境光有上限、輪廓光從天空那一側打來）。雷聲依距離延遲，太遠的聽不到。
+## 距離上次閃電太近（或近閃距離上次近閃太近）時回傳 false，什麼都不做。「減少閃光」時一律是單峰、較暗的遠閃。
+## 第六章屋頂的落雷由頭目戰呼叫 strike(LightningBolt.Kind.NEAR)，間隔與上限照樣適用。
+func strike(kind: LightningBolt.Kind = LightningBolt.Kind.FAR) -> bool:
+	if _lightning_gap > 0.0 or (kind == LightningBolt.Kind.NEAR and _near_gap > 0.0):
 		return false
+	_bolt.plan(_lightning_rng, kind, Settings.get_reduce_flashes())
+	_bolt_time = 0.0
 	_lightning_gap = LIGHTNING_MIN_GAP
-	flash(LIGHTNING_COLOR, 1.0, 0.18)
-	if not Settings.get_reduce_flashes():
-		get_tree().create_timer(0.22, false).timeout.connect(flash.bind(LIGHTNING_COLOR, 0.5, 0.4))
-	var delay := randf_range(THUNDER_DELAY.x, THUNDER_DELAY.y)
-	get_tree().create_timer(delay, false).timeout.connect(Sfx.play.bind(&"thunder", -4.0))
+	if _bolt.kind == LightningBolt.Kind.NEAR:
+		_near_gap = NEAR_LIGHTNING_MIN_GAP
+	if _bolt.thunder_delay >= 0.0 and is_inside_tree():
+		var near := _bolt.kind == LightningBolt.Kind.NEAR
+		get_tree().create_timer(_bolt.thunder_delay, false).timeout.connect(Sfx.play.bind(&"thunder",
+				NEAR_THUNDER_DB if near else FAR_THUNDER_DB, 0.04, 0, 1.0 if near else FAR_THUNDER_PITCH))
 	return true
+
+
+## 目前這次閃電的天空亮度（0～1，已乘距離強度）；沒有閃電時是 0。
+func lightning_level() -> float:
+	return _bolt.level_at(_bolt_time) * _bolt.strength if _bolt_time >= 0.0 else 0.0
+
+
+## 目前這次閃電照在場景上的亮度（只有近閃）；遠閃與沒有閃電時是 0。
+func scene_lightning_level() -> float:
+	return lightning_level() if _bolt_time >= 0.0 and _bolt.kind == LightningBolt.Kind.NEAR else 0.0
+
+
+## 目前（或最近一次）的閃電，測試與量測工具用。
+func current_bolt() -> LightningBolt:
+	return _bolt
 
 
 func has_override(id: StringName) -> bool:
@@ -228,22 +265,28 @@ func _advance_flash(delta: float) -> void:
 		_flash_level = maxf(0.0, _flash_level - _flash_decay * delta)
 
 
-## 室外區段隨機打閃電（頻率來自光影設定）。劇情過場期間不打；暫停時控制器不執行，自然也不打。
+## 依天氣的頻率隨機打閃電（間隔是隨機的，沒有規律節奏）。劇情過場期間不打；暫停時控制器不執行，自然也不打。
+## 室內不另外判斷：遠閃只亮背景的天空，室內只有窗外看得到天空的地方會亮。
+## 戰鬥中（有敵人正在交戰）近閃改成遠閃，不在戰鬥中改變敵人與子彈的亮度。
 func _update_lightning(delta: float) -> void:
+	if _bolt_time >= 0.0:
+		_bolt_time += delta
+		if _bolt_time >= _bolt.duration:
+			_bolt_time = -1.0
 	_lightning_gap = maxf(0.0, _lightning_gap - delta)
+	_near_gap = maxf(0.0, _near_gap - delta)
 	var rate := effective_lightning_rate()
 	if rate <= 0.0 or _lightning_gap > 0.0 or Story.is_cinematic_active():
 		return
-	if randf() < rate / 60.0 * delta:
-		strike()
+	if _lightning_rng.randf() < rate / 60.0 * delta:
+		var near := near_lightning_rate > 0.0 and _near_gap <= 0.0 and _lightning_rng.randf() < near_lightning_rate / rate \
+				and Music.engaged_enemies() == 0
+		strike(LightningBolt.Kind.NEAR if near else LightningBolt.Kind.FAR)
 
 
-## 目前每分鐘幾次閃電：有天氣資料時用天氣的頻率，光影設定的頻率只決定這個區段打不打。
-# ponytail: 用光影設定判斷室內外是過渡做法，BG-102 改看頭上有沒有遮蔽。
+## 目前每分鐘平均幾次閃電（遠閃加近閃）。
 func effective_lightning_rate() -> float:
-	if lightning_rate < 0.0:
-		return current.lightning_rate
-	return lightning_rate if current.lightning_rate > 0.0 else 0.0
+	return maxf(0.0, lightning_rate) + maxf(0.0, near_lightning_rate)
 
 
 func _evaluate() -> void:
@@ -261,6 +304,20 @@ func _evaluate() -> void:
 		var lift := _flash_color * _flash_level
 		# 閃光最亮到全亮為止（不超過 1）。
 		current.ambient_color = Color(minf(1.0, current.ambient_color.r + lift.r), minf(1.0, current.ambient_color.g + lift.g), minf(1.0, current.ambient_color.b + lift.b), 1.0)
+	var scene_flash := scene_lightning_level()
+	if scene_flash > 0.0:
+		current.ambient_color = near_flash_ambient(current.ambient_color, scene_flash)
+
+
+## 近閃時的環境光：往閃電色加亮，最多是原本的 NEAR_AMBIENT_GAIN 倍，亮度不超過 NEAR_AMBIENT_MAX_LUMA（原本就更亮的不再加）。
+static func near_flash_ambient(ambient: Color, level: float) -> Color:
+	var base := LightKit.luminance(ambient)
+	var lifted := ambient.lerp(LIGHTNING_COLOR * maxf(base, 0.01) * NEAR_AMBIENT_GAIN, clampf(level, 0.0, 1.0))
+	var cap := maxf(base, minf(base * NEAR_AMBIENT_GAIN, NEAR_AMBIENT_MAX_LUMA))
+	var luma := LightKit.luminance(lifted)
+	if luma > cap and luma > 0.0:
+		lifted = lifted * (cap / luma)
+	return Color(lifted, 1.0)
 
 
 func _apply() -> void:
@@ -271,6 +328,8 @@ func _apply() -> void:
 		if _background.has_method(&"set_window_level"):
 			_background.call(&"set_window_level", current.lamp_power)
 			_background.call(&"set_haze_color", current.fog_color)
+		if _background.has_method(&"set_lightning"):
+			_background.call(&"set_lightning", lightning_level(), _bolt.sky_x)
 	if is_instance_valid(facade_haze):
 		facade_haze.set_tint(current.fog_color)
 	if is_instance_valid(_fog):
@@ -294,12 +353,19 @@ func _apply() -> void:
 	var keyed := is_instance_valid(key_light)
 	_rim_light.color = key_light.data.color if keyed else current.rim_color
 	_rim_light.energy = current.rim_energy
-	_rim_light.enabled = LightQuality.normal_maps() and current.rim_energy > 0.0
+	# 近閃：輪廓光換成閃電色、從天空（正上方偏閃電那一側）打下來，朝天的一面亮起來。
+	var scene_flash := scene_lightning_level()
+	if scene_flash > 0.0:
+		_rim_light.color = _rim_light.color.lerp(LIGHTNING_COLOR, scene_flash)
+		_rim_light.energy += NEAR_RIM_ENERGY * scene_flash
+	_rim_light.enabled = LightQuality.normal_maps() and _rim_light.energy > 0.0
 	var viewport := get_viewport()
 	if viewport != null:
 		var center := viewport.get_canvas_transform().affine_inverse() * (viewport.get_visible_rect().size * 0.5)
 		# 有主光時輪廓光從主光那一側打過來：角色朝主光的一側有同色的亮邊。
 		var toward := (key_light.global_position - center) if keyed else RIM_LIGHT_OFFSET
+		if scene_flash > 0.0:
+			toward = Vector2((_bolt.sky_x - 0.5) * 2.0, -1.0)
 		_rim_light.global_position = center + (toward.normalized() * RIM_LIGHT_OFFSET.length() if toward.length_squared() > 1.0 else RIM_LIGHT_OFFSET)
 
 

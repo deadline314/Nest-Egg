@@ -55,9 +55,8 @@ const MAX_SPECIAL_GRAIN := 0.05
 @export var rim_color: Color = Color(1, 1, 1, 1)
 @export_range(0.0, 3.0, 0.05) var rim_energy: float = 0.0
 @export_group("Weather")
-## 每分鐘平均閃電次數（0 = 沒有閃電）。室外區段才有。
-## 停用（BG-101）：天氣表（data/environment/weather.json）列出的區域，頻率改由天氣決定；這裡只剩「這個區段會不會打閃電」的開關
-## （大於 0 才打），到 BG-102 改用頭上有沒有遮蔽判斷之後完全不讀。天氣表沒有的區域照舊用這個數字。數值不要再調。
+## 停用（BG-102）：遊戲不再讀這個欄位。閃電的頻率與遠近改由天氣決定（data/environment/weather.json 的 lightning、near），
+## 室內外由遠閃只亮天空自然區分。欄位與既有數值保留，只是不再有作用；不要再調。
 @export_range(0.0, 20.0, 0.1) var lightning_rate: float = 0.0
 @export_group("Lamps")
 ## 場景燈與招牌的供電（1 = 全亮，0 = 全滅）：降低時各盞燈依序熄滅，停電事件用。

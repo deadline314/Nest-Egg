@@ -53,6 +53,10 @@ var _fade: ColorRect
 var _initial_cover_pending := false
 var _tint: ColorRect
 var _flash: ColorRect
+## 舞台的閃電（BG-102）：和關卡同一套時間結構，只亮舞台的天空層；-1＝沒有在閃。
+var _bolt := LightningBolt.new()
+var _bolt_time := -1.0
+var _bolt_rng := RandomNumberGenerator.new()
 var _noise: ColorRect
 var _center_text: Label
 var _center_sub: Label
@@ -499,6 +503,13 @@ func _process(delta: float) -> void:
 		if _shake_time <= 0.0:
 			_shake = 0.0
 		_apply_camera()
+	if _bolt_time >= 0.0:
+		_bolt_time += delta * speed
+		var done := _bolt_time >= _bolt.duration or skipping
+		if is_instance_valid(_stage):
+			_stage.set_lightning(0.0 if done else _bolt.level_at(_bolt_time) * _bolt.strength, _bolt.sky_x)
+		if done:
+			_bolt_time = -1.0
 
 
 func _new_tween() -> Tween:
@@ -993,8 +1004,7 @@ func _do_fx(step: Dictionary) -> void:
 		"flash":
 			_pulse(_flash, StageLayers.color_of(step.get("color", "#ffffff")), 0.35 if reduced else 1.0, time)
 		"lightning":
-			_pulse(_flash, Color("cfe0ff"), 0.3 if reduced else 0.9, maxf(time, 0.25))
-			Sfx.play(&"thunder", -6.0, 0.0)
+			_strike(step, reduced)
 		"noise":
 			_pulse_noise(time, reduced)
 		"tint":
@@ -1012,6 +1022,19 @@ func _do_fx(step: Dictionary) -> void:
 			pass
 	if bool(step.get("wait", false)):
 		await _wait_time(time)
+
+
+## 舞台的閃電：預閃、主閃、再閃、餘光，只亮天空層（不用全畫面白色疊層）；雷聲依距離延遲（km，預設 1 公里約 3 秒）。
+## near＝近處的落雷（雷聲緊跟著、比較響）；「減少閃光」時是單峰、較暗的閃。
+func _strike(step: Dictionary, reduced: bool) -> void:
+	var near := bool(step.get("near", false))
+	_bolt.plan(_bolt_rng, LightningBolt.Kind.NEAR if near else LightningBolt.Kind.FAR, reduced)
+	var km: Variant = step.get("km", 0.25 if near else 1.0)
+	_bolt.set_distance(float(km) if km is float or km is int else 1.0)
+	_bolt_time = 0.0
+	if _bolt.thunder_delay >= 0.0:
+		var volume := LightingController.NEAR_THUNDER_DB if near else -10.0
+		get_tree().create_timer(_bolt.thunder_delay / maxf(0.1, speed), false).timeout.connect(Sfx.play.bind(&"thunder", volume, 0.0, 0, 1.0 if near else 0.85))
 
 
 ## 閃光：瞬間升到 amount 再淡出。

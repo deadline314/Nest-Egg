@@ -13,6 +13,9 @@ const HORIZON := 300.0
 const HAZE_HEIGHT := 230.0
 ## 霧色：被城市燈光染亮的水氣，比樓群的剪影亮，近的樓才會從遠的樓前面浮出來。會再乘上光影區段的背景色調。
 const HAZE_COLOR := Color(1.1, 0.6, 1.5)
+## 遠閃（BG-102）：天空最多往閃電色加亮這麼多（WEATHER.md 3.5：45%），閃電色同光影控制器。
+const SKY_FLASH_PEAK := 0.45
+const SKY_FLASH_SHADER := preload("res://game/level/environment/sky_flash.gdshader")
 
 
 ## 環境主題的背景貼圖層（由遠到近）；空陣列時使用程式繪製的天際線。要在加入場景樹之前指定。
@@ -26,14 +29,20 @@ var _hazes: Array[CanvasItem] = []
 var _window_glows: Array[Sprite2D] = []
 var _window_colors: PackedColorArray = PackedColorArray()
 var _window_level := 1.0
+## 遠閃照亮的雲層（平常隱藏）：照片天空的複本，或沒有照片天空時的一片柔光。
+var _sky_flash: Sprite2D
+var _sky_flash_level := 0.0
 static var _haze_texture: GradientTexture2D
+static var _white_texture: ImageTexture
 
 
 func _ready() -> void:
 	z_as_relative = false
 	z_index = BACKGROUND_Z
-	_add_layer(0.0, _Sky.new(), false)
+	var sky_layer := _add_layer(0.0, _Sky.new(), false)
 	_add_photo_sky()
+	if _sky_flash == null:
+		_add_sky_flash_glow(sky_layer)
 	_add_layer(0.03, _Arcology.new(), false)
 	_add_layer(0.05, _Searchlights.new(), false)
 	if backdrop.is_empty():
@@ -98,7 +107,44 @@ func _add_photo_sky() -> void:
 	sprite.light_mask = 0
 	sprite.position = Vector2(0.0, sky.bottom_y - float(texture.get_height()) * factor)
 	parallax.add_child(sprite)
+	# 遠閃：同一張天空再疊一張（加亮、平常隱藏），亮起時看得出雲的形狀。
+	_sky_flash = sprite.duplicate() as Sprite2D
+	_sky_flash.name = "SkyFlash"
+	_sky_flash.modulate = Color.WHITE
+	_sky_flash.material = _sky_flash_material(1.0)
+	_sky_flash.visible = false
+	parallax.add_child(_sky_flash)
 	add_child(parallax)
+
+
+## 沒有照片天空時的遠閃：和程式天空同一層（固定在畫面上），蓋住整個天空的一片柔光。
+func _add_sky_flash_glow(parallax: Parallax2D) -> void:
+	_sky_flash = Sprite2D.new()
+	_sky_flash.name = "SkyFlash"
+	_sky_flash.texture = white_texture()
+	_sky_flash.centered = false
+	_sky_flash.position = Vector2(-400.0, -300.0)
+	_sky_flash.scale = Vector2(1500.0, HORIZON + 500.0)
+	_sky_flash.light_mask = 0
+	_sky_flash.material = _sky_flash_material(0.0)
+	_sky_flash.visible = false
+	parallax.add_child(_sky_flash)
+
+
+## 1×1 的白色貼圖（放大成一整片、交給著色器決定亮度的層用）。
+static func white_texture() -> ImageTexture:
+	if _white_texture == null:
+		var image := Image.create(1, 1, false, Image.FORMAT_RGBA8)
+		image.fill(Color.WHITE)
+		_white_texture = ImageTexture.create_from_image(image)
+	return _white_texture
+
+
+func _sky_flash_material(use_texture: float) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = SKY_FLASH_SHADER
+	material.set_shader_parameter(&"use_texture", use_texture)
+	return material
 
 
 ## 貼圖背景層：左右無縫平鋪的圖（寬 640 邏輯像素）+ 自發光窗光。
@@ -146,7 +192,7 @@ func _add_textured_layer(layer: BackdropLayer) -> void:
 	add_child(parallax)
 
 
-func _add_layer(scale_factor: float, drawer: Node2D, repeat: bool) -> void:
+func _add_layer(scale_factor: float, drawer: Node2D, repeat: bool) -> Parallax2D:
 	var parallax := Parallax2D.new()
 	parallax.scroll_scale = Vector2(scale_factor, scale_factor * 0.4)
 	if repeat:
@@ -154,6 +200,7 @@ func _add_layer(scale_factor: float, drawer: Node2D, repeat: bool) -> void:
 	drawer.light_mask = 0
 	parallax.add_child(drawer)
 	add_child(parallax)
+	return parallax
 
 
 ## 天空：上方深藍紫、地平線被城市光染成洋紅。固定在畫面上。
@@ -384,3 +431,22 @@ func set_haze_color(color: Color) -> void:
 	for haze in _hazes:
 		if is_instance_valid(haze) and not Color(haze.modulate, 1.0).is_equal_approx(Color(target, 1.0)):
 			haze.modulate = Color(target, haze.modulate.a)
+
+
+## 遠閃（BG-102，由光影控制器每影格呼叫）：level 0～1 是這一格閃電的天空亮度，x 是天空上亮起的位置（畫面左到右 0～1）。
+## 只亮天空：遠景樓群畫在它前面，輪廓會從亮起的雲前面浮出來；走道、角色、敵人不受影響。0 時隱藏，不花成本。
+func set_lightning(level: float, x: float) -> void:
+	level = clampf(level, 0.0, 1.0) if is_finite(level) else 0.0
+	if level == _sky_flash_level or _sky_flash == null:
+		return
+	_sky_flash_level = level
+	_sky_flash.visible = level > 0.0
+	if level > 0.0:
+		var material := _sky_flash.material as ShaderMaterial
+		material.set_shader_parameter(&"level", level * SKY_FLASH_PEAK)
+		material.set_shader_parameter(&"center", Vector2(clampf(x, 0.0, 1.0), 0.12))
+
+
+## 目前遠閃的天空亮度（0～1），測試用。
+func sky_flash_level() -> float:
+	return _sky_flash_level
