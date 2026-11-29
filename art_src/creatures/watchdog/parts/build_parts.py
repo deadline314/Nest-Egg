@@ -107,12 +107,20 @@ def states() -> dict:
         "intro": {"root": {"bob_amp": 0.4, "bob_freq": 2.0}, "channels": [ch("head", "rot", -0.18, 0.06, 3.0), ch("tail", "rot", -0.2, 0.3, 4.0), ch("body", "sx", 0.02, 0.01, 3.0)]},
         "burst_windup": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [ch("body", "x", -1.5), ch("head", "rot", 0.14), ch("tail", "rot", -0.4, 0.04, 9.0), ch("front_upper", "rot", -0.1), ch("far_front_upper", "rot", -0.1)]},
         "burst": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [ch("body", "x", -1.0, 0.5, 14.0), ch("head", "rot", 0.12), ch("tail", "rot", -0.4, 0.06, 12.0)]},
-        "leap_windup": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [ch("body", "sy", -0.08), ch("body", "y", 3.0), ch("body", "rot", 0.05), ch("head", "rot", 0.2), ch("tail", "rot", -0.5, 0.05, 10.0)]},
+        "leap_windup": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [ch("body", "sy", -0.08), ch("body", "y", 3.0), ch("head", "rot", 0.2), ch("tail", "rot", -0.5, 0.05, 10.0)]},
         "leap": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [ch("body", "rot", -0.18), ch("body", "sx", 0.05), ch("head", "rot", 0.1), ch("tail", "rot", 0.5),
                                                                        ch("front_upper", "rot", -0.38), ch("far_front_upper", "rot", -0.46), ch("front_lower", "rot", 0.35), ch("far_front_lower", "rot", 0.35),
                                                                        ch("rear_thigh", "rot", 0.4), ch("far_rear_thigh", "rot", 0.32), ch("rear_meta", "rot", 0.3), ch("far_rear_meta", "rot", 0.3)]},
-        "fan_windup": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [ch("head", "rot", -0.32, 0.03, 8.0), ch("tail", "rot", -0.6, 0.05, 10.0), ch("body", "sy", 0.02, 0.012, 8.0)]},
+        "fan_windup": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [ch("head", "rot", -0.32, 0.03, 8.0), ch("tail", "rot", -0.6, 0.05, 10.0), ch("body", "sy", 0.0, 0.012, 8.0)]},
         "phase_shift": {"root": {"bob_amp": 0.3, "bob_freq": 6.0}, "channels": [ch("body", "x", 0.0, 0.8, 16.0), ch("head", "rot", -0.1, 0.2, 6.0), ch("tail", "rot", 0.0, 0.5, 7.0)]},
+        # 撞暈／被貨箱砸中（NE-483）：頭垂下來慢慢晃、尾巴與砲塔垮著、身體左右晃；腿只張開一點，四掌仍貼地。
+        "dazed": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [ch("body", "x", 0.0, 0.7, 1.3), ch("head", "rot", 0.42, 0.12, 1.6), ch("tail", "rot", 0.5, 0.06, 1.1),
+                                                                         ch("turret", "rot", 0.3, 0.04, 1.3), ch("front_upper", "rot", -0.06), ch("far_front_upper", "rot", 0.05),
+                                                                         ch("rear_thigh", "rot", 0.05), ch("far_rear_thigh", "rot", -0.05)]},
+        # 扯斷鍊子前（NE-483）：前腳往前撐、後腳往後蹬、頭往前伸、尾巴繃直，全身細細發抖。
+        "strain": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [ch("body", "x", 0.0, 0.5, 18.0), ch("body", "rot", -0.06), ch("head", "rot", -0.16, 0.03, 9.0), ch("tail", "rot", -0.35, 0.04, 11.0),
+                                                                          ch("front_upper", "rot", -0.22), ch("far_front_upper", "rot", -0.22), ch("front_lower", "rot", 0.12), ch("far_front_lower", "rot", 0.12),
+                                                                          ch("rear_thigh", "rot", 0.2), ch("far_rear_thigh", "rot", 0.2), ch("rear_shank", "rot", -0.1), ch("far_rear_shank", "rot", -0.1)]},
     }
 
 
@@ -185,6 +193,15 @@ def main() -> None:
     print(f"watchdog: {len(textures)} 張貼圖、{len(parts)} 個零件；耳尖離地 {round((ORIGIN[1] - np.nonzero(solid)[0].min()) * SCALE, 1)} 世界像素")
 
 
+def update_states() -> None:
+    """只換掉 art/creatures/watchdog.json 的 states（零件貼圖不重建）：調姿勢時用 --states-only。"""
+    path = ROOT / "art/creatures/watchdog.json"
+    definition = json.loads(path.read_text(encoding="utf8"))
+    definition["states"] = states()
+    path.write_text(json.dumps(definition, ensure_ascii=False, indent=1) + "\n", encoding="utf8", newline="\n")
+    print(f"watchdog: 更新 {len(definition['states'])} 個狀態")
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    main()
+    update_states() if "--states-only" in sys.argv else main()

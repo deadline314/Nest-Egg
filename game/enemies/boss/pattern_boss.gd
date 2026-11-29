@@ -9,7 +9,11 @@ extends Enemy
 ## 設計與格式見 design/15-combat-feel/BOSS_FIGHTS.md。
 
 const INTRO_TIME := 1.0
-const PHASE_SHIFT_TIME := 1.2
+const PHASE_SHIFT_TIME := BossPattern.DEFAULT_SHIFT_TIME
+## 鍊子在轉換開始後幾秒繃斷（之前先拉直發亮，讓玩家看到牠在扯）。
+const CHAIN_SNAP_AT := 0.45
+## 鍊斷之後項圈上垂著的那一截（像素）。
+const CHAIN_STUB := 16.0
 const IDLE_ACCEL := 400.0
 const IDLE_SPEED_SCALE := 0.45
 ## 錨點附近多近算「回到狗屋」。
@@ -88,6 +92,20 @@ var _stagger_override := 0.0
 var _summons: Array[WeakRef] = []
 var _summoned := 0
 var _summon_left := 0.0
+## 衝撞：這一撲的路徑盡頭是牆或落地的貨箱（撞上去會暈）。
+var _lunge_crashes := false
+## 下一次進入硬直時要用的秒數與姿勢鍵（重新進入硬直會先跑離開，所以先排進來再切狀態）。
+var _queued_stagger := 0.0
+var _queued_pose: StringName = &""
+## 這次硬直的姿勢鍵（crash、environment；空白＝yanked 的姿勢）。
+var _stagger_pose: StringName = &""
+## 空中換階段：等落地再演出轉換（不略過、不在半空中定住）。
+var _pending_shift := false
+## 這次轉換要不要演出鍊子繃斷，以及斷了沒。
+var _shift_snaps_chain := false
+var _chain_snapped := false
+var _crash_hinted := false
+var _environment_hinted := false
 
 
 func _uses_activation_culling() -> bool:
@@ -230,9 +248,25 @@ func _wake() -> void:
 
 
 ## 從遠處被打到也會醒（遠程武器不能白打睡著的頭目）。
-func _on_hit(_info: DamageInfo) -> void:
+func _on_hit(info: DamageInfo) -> void:
 	if not _awake and not _dying:
 		_wake()
+	if info != null and info.environmental:
+		_on_environment_hit()
+
+
+## 被環境機關打中（砸下來的貨箱、通電的纜線）：倒地硬直 environment.stagger 秒，背部電源打開。
+## 轉換、登場與死亡中不打斷；資料沒設秒數就只受傷。
+func _on_environment_hit() -> void:
+	if pattern.environment_stagger <= 0.0 or _dying or health.current <= 0 or fsm.current in [&"phase_shift", &"intro", &"dormant"] or _pending_shift:
+		return
+	velocity.x = 0.0
+	if not _environment_hinted:
+		_environment_hinted = true
+		var message := pattern.environment_message_for(Story.language)
+		if not message.is_empty():
+			EventBus.toast_requested.emit(message)
+	_queue_stagger(pattern.environment_stagger, &"environment")
 
 
 func _intro_tick(_delta: float) -> void:
@@ -261,12 +295,17 @@ func _idle_tick(delta: float) -> void:
 	elif target != null and absf(target.global_position.x - global_position.x) > pattern.close_range:
 		desired = facing * speed
 	velocity.x = move_toward(velocity.x, _leash_velocity(desired), IDLE_ACCEL * delta)
-	if target == null or fsm.time_in_state < _scaled_cooldown(data.attack_cooldown) / _speed():
+	if target == null or fsm.time_in_state < idle_cooldown():
 		return
 	var choice := choose_move()
 	if choice != &"":
 		_move_id = choice
 		fsm.transition(&"windup")
+
+
+## 兩招之間在待機等多久：冷卻 × 難度 × 階段的 cooldown_scale ÷ 階段速度。
+func idle_cooldown() -> float:
+	return _scaled_cooldown(data.attack_cooldown) * float(current_phase().get("cooldown_scale", 1.0)) / _speed()
 
 
 ## 依攻擊習慣選招：被鍊子扯過就先換招；否則看距離帶（太近、地盤內、地盤外）。不連續用同一招（招式標 repeat 的例外）。
@@ -323,8 +362,15 @@ func _move_usable(id: StringName) -> bool:
 	if target == null:
 		return false
 	match StringName(pattern.moves[id]["kind"]):
-		&"lunge":  # 同一層地面、而且朝玩家的方向還有鍊子長度可以撲
-			return absf(target.global_position.y - global_position.y) < 48.0 and _leash_room(signi(int(target.global_position.x - global_position.x))) > 24.0
+		&"lunge":  # 同一層地面、朝玩家的方向還有鍊子長度可以撲；一般撲咬不撲向擋在中間的牆或落地的貨箱（衝撞例外，撞上去就是牠的破綻）
+			var dir := signi(int(target.global_position.x - global_position.x))
+			if absf(target.global_position.y - global_position.y) >= 48.0 or _leash_room(dir) <= 24.0:
+				return false
+			var params: Dictionary = pattern.moves[id]["params"]
+			if bool(params.get("until_wall", false)):
+				return true
+			var reach := minf(absf(target.global_position.x - global_position.x), float(params.get("max_distance", 176.0)))
+			return not is_finite(_wall_ahead(dir, reach))
 		&"rush":
 			if str(pattern.moves[id]["params"].get("target", "pad")) == "pad":
 				return mark != null and mark.rush_target_x(global_position) != INF
@@ -513,11 +559,20 @@ func _plan_lunge() -> void:
 		goal = target.global_position.x + dir * _param("overshoot", 20.0)
 		goal = global_position.x + dir * minf(absf(goal - global_position.x), reach)
 	_lunge_hits_leash = false
+	_lunge_crashes = false
+	if bool(_params().get("until_wall", false)):
+		# 衝撞：不看玩家停在哪，一路衝到撞上牆或落地的貨箱（路徑盡頭畫黃色樁，看得出會撞在哪）。
+		var wall := _wall_ahead(int(dir), reach)
+		goal = global_position.x + dir * reach
+		if is_finite(wall):
+			goal = wall - dir * (_param("front", data.body_size.x * 0.5) + 1.0)  # front：撞上去的部位（胸口）離身體中心多遠
+			_lunge_crashes = true
 	if is_leashed():
 		var limit := _leash_limit(int(dir))
 		if (goal - limit) * dir > 0.0:
 			goal = limit
 			_lunge_hits_leash = true
+			_lunge_crashes = false
 	_lunge_end_x = goal
 
 
@@ -527,11 +582,49 @@ func _lunge_tick(delta: float) -> void:
 	var remaining := absf(_lunge_end_x - global_position.x)
 	if is_on_wall() or remaining <= 1.0 or fsm.time_in_state > 2.0:
 		velocity.x = 0.0
+		var crash := _param("crash_stagger", 0.0)
+		if crash > 0.0 and (_lunge_crashes or is_on_wall()):
+			_crash(crash)
+			return
 		# 撞到鍊子盡頭被扯回；或這招本身撲完會失衡（stagger_on_end，例如第三階段的連撲）。
 		fsm.transition(&"yanked" if _lunge_hits_leash or bool(_params().get("stagger_on_end", false)) else &"recover")
 		return
 	var speed := _param("speed", 320.0) * _speed()
 	velocity.x = direction * minf(speed, remaining / maxf(delta, 0.0001))
+
+
+## 衝撞撞上硬東西：震動、火花，暈 seconds 秒、背部電源打開。
+func _crash(seconds: float) -> void:
+	var front := global_position + Vector2(facing * data.body_size.x * 0.5, -data.body_size.y * 0.55)
+	Feel.shake_strength(5.0, 0.3, Vector2(facing, 0), front)
+	Fx.sparks(front, Palette.WARNING, 12, 200.0, 0.35, Vector2(-facing, -0.5), 0.9, 300.0)
+	Fx.dust(global_position, 10, 100.0)
+	Sfx.play(&"crate_break", -4.0)
+	if not _crash_hinted:
+		_crash_hinted = true
+		var message := pattern.crash_message_for(Story.language)
+		if not message.is_empty():
+			EventBus.toast_requested.emit(message)
+	_queue_stagger(seconds, &"crash")
+
+
+## 前方 reach 像素內第一個擋住身體的東西（牆、落地的貨箱）的 x；沒有就是 INF。用和身體碰撞相同的圖層。
+func _wall_ahead(direction: int, reach: float) -> float:
+	if direction == 0 or not is_inside_tree():
+		return INF
+	var from := global_position + Vector2(0.0, -data.body_size.y * 0.4)
+	_floor_ray.from = from
+	_floor_ray.to = from + Vector2(direction * (reach + data.body_size.x * 0.5), 0.0)
+	_floor_ray.collision_mask = collision_mask
+	var hit := get_world_2d().direct_space_state.intersect_ray(_floor_ray)
+	return (hit["position"] as Vector2).x if not hit.is_empty() else INF
+
+
+## 進入硬直並指定秒數與姿勢鍵；已經在硬直中也會重新計時。
+func _queue_stagger(seconds: float, pose: StringName) -> void:
+	_queued_stagger = seconds
+	_queued_pose = pose
+	fsm.transition(&"yanked")
 
 
 func _burst_tick() -> void:
@@ -695,7 +788,14 @@ func _rush_tick(delta: float) -> void:
 ## 被鍊子扯回（或跳壓落地）的硬直：往後退一小段、背部電源打開。
 func _yanked_enter() -> void:
 	_staggered = true
-	_yanked_recently = not _interrupted and _lunge_hits_leash and StringName(_move().get("kind", &"")) == &"lunge"
+	# 撞暈與被環境機關打倒是另一種硬直：不是鍊子扯回（鍊子不繃緊、不再往後彈、之後不退回狗屋）。
+	var queued := _queued_stagger > 0.0
+	if queued:
+		_stagger_override = _queued_stagger
+		_stagger_pose = _queued_pose
+		_queued_stagger = 0.0
+		_queued_pose = &""
+	_yanked_recently = not queued and not _interrupted and _lunge_hits_leash and StringName(_move().get("kind", &"")) == &"lunge"
 	if _yanked_recently:
 		velocity.x = -signf(_lunge_end_x - _anchor.x) * _param("yank_push", 160.0)
 		Sfx.play(&"block", -2.0)
@@ -721,6 +821,7 @@ func _yanked_exit() -> void:
 		_retreat_left = pattern.leash_retreat
 	_interrupted = false
 	_stagger_override = 0.0
+	_stagger_pose = &""
 	_refresh_parts()
 
 
@@ -740,6 +841,7 @@ func _on_health_changed(current: int, maximum: int) -> void:
 
 ## 套用階段：換武器外觀、藏起脫落的零件、更新部位與裝甲；演出時停頓並提示（死後回來時直接套用，不演出）。
 func _apply_phase(index: int, perform: bool) -> void:
+	var was_leashed := pattern.leash_length > 0.0 and phase < pattern.phase_list(phase_set).size() and is_leashed()
 	phase = clampi(index, 0, pattern.phase_list(phase_set).size() - 1)
 	_summon_left = float((current_phase()["summon"] as Dictionary).get("every", 0.0)) * 0.5
 	var config := current_phase()
@@ -762,8 +864,11 @@ func _apply_phase(index: int, perform: bool) -> void:
 			EventBus.toast_requested.emit(message)
 		if not str(config["event"]).is_empty() and _on_phase_event(StringName(str(config["event"]))):
 			return  # 子類別接手（例如劇情暫停），不播一般的階段轉換
-		if fsm.is_in(&"act") and StringName(_move().get("kind", &"")) == &"pounce":
-			return  # 空中不打斷，落地後再演出
+		_shift_snaps_chain = was_leashed and not is_leashed()
+		_chain_snapped = false
+		if not is_on_floor():
+			_pending_shift = true  # 空中不打斷：落地那一格再演出（_physics_process），不會被略過
+			return
 		fsm.transition(&"phase_shift")
 
 
@@ -772,11 +877,46 @@ func _on_phase_event(_event: StringName) -> bool:
 	return false
 
 
+## 這次轉換停多久（階段資料的 shift_time）。
+func shift_seconds() -> float:
+	return float(current_phase().get("shift_time", PHASE_SHIFT_TIME))
+
+
+## 是否有一次等落地才演出的階段轉換。
+func has_pending_shift() -> bool:
+	return _pending_shift
+
+
 func _phase_shift_enter() -> void:
 	velocity.x = 0.0
-	_start_telegraph(PHASE_SHIFT_TIME)
+	_pending_shift = false
+	if _shift_snaps_chain:
+		_face_target()  # 扯斷鍊子：朝玩家的方向往前扯
+	_start_telegraph(shift_seconds())
 	Feel.play(&"boss_phase_shift")
 	Fx.flash_light(_center(), Palette.DANGER, 160.0, _phase_flash_energy(), 0.6)
+	var blast := str(current_phase().get("shift_blast", ""))
+	if not blast.is_empty():
+		_shift_blast(blast)
+
+
+## 轉換時在某個零件上小爆一下（打壞的砲塔在這一刻消失）：只有特效，不造成傷害。
+func _shift_blast(part_name: String) -> void:
+	var joint := creature.joint_of(part_name) if creature != null else anchor_node(StringName(part_name))
+	var at := joint.global_position if joint != null else _center()
+	Fx.explosion(at, 14.0, 0, Combat.Team.PLAYER, &"", Palette.WARNING)
+	Fx.sparks(at, Palette.WARNING, 10, 180.0, 0.4, Vector2(-facing, -1.0), 1.2, 260.0)
+	Sfx.play(&"explosion_small", -4.0)
+
+
+## 鍊子繃斷：項圈與狗屋兩端噴火花、金屬聲；黃黑線跟著消失。
+func _snap_chain() -> void:
+	_chain_snapped = true
+	Fx.sparks(_chain_end(), Palette.WARNING, 7, 200.0, 0.3, Vector2(-facing, -0.6), 1.0, 300.0)
+	Fx.sparks(_anchor + Vector2(0, -10), Palette.WARNING, 4, 140.0, 0.3, Vector2.UP, 1.4, 300.0)
+	Feel.shake_strength(4.0, 0.25)
+	Sfx.play(&"block", -2.0)
+	Sfx.play(&"rattle", -4.0)
 
 
 func _phase_flash_energy() -> float:
@@ -785,7 +925,9 @@ func _phase_flash_energy() -> float:
 
 func _phase_shift_tick(_delta: float) -> void:
 	velocity.x = 0.0
-	if fsm.time_in_state >= PHASE_SHIFT_TIME:
+	if _shift_snaps_chain and not _chain_snapped and fsm.time_in_state >= CHAIN_SNAP_AT:
+		_snap_chain()
+	if fsm.time_in_state >= shift_seconds():
 		fsm.transition(&"idle")
 
 
@@ -817,6 +959,9 @@ func _physics_process(delta: float) -> void:
 	var move := _move_id if fsm.is_in(&"windup") or fsm.is_in(&"act") else &""
 	if _parts_key != _parts_state_key(move):
 		_refresh_parts()
+	# 空中換的階段：落地（跳壓落地也算）那一格演出轉換。
+	if _pending_shift and is_on_floor() and not (fsm.is_in(&"act") and StringName(_move().get("kind", &"")) == &"pounce" and fsm.time_in_state < POUNCE_MIN_AIR):
+		fsm.transition(&"phase_shift")
 	if _awake and fsm.current not in [&"phase_shift", &"intro", &"dormant"]:
 		_tick_summons(delta)
 
@@ -927,9 +1072,10 @@ func _within_leash(x: float) -> bool:
 	return absf(x - _anchor.x) <= pattern.leash_length + pattern.close_range
 
 
-## 拴著時身體中心最遠能到的位置：身體前緣剛好碰到地上的黃黑線（線畫在錨點 ± 鍊長）。
+## 拴著時身體中心最遠能到的位置：最前端（資料 leash.front，例如口鼻；沒寫用身體前緣）剛好碰到地上的黃黑線（線畫在錨點 ± 鍊長）。
 func _leash_limit(direction: int) -> float:
-	return _anchor.x + direction * maxf(0.0, pattern.leash_length - data.body_size.x * 0.5)
+	var front := pattern.leash_front if pattern.leash_front > 0.0 else data.body_size.x * 0.5
+	return _anchor.x + direction * maxf(0.0, pattern.leash_length - front)
 
 
 ## 往 direction 方向還能走多遠（拴著時）。
@@ -1014,6 +1160,10 @@ func _current_pose() -> StringName:
 		pose = _move().get("pose_windup", &"")
 	elif fsm.is_in(&"act"):
 		pose = _move().get("pose_act", &"")
+	elif fsm.is_in(&"phase_shift"):
+		pose = current_phase().get("shift_pose", &"")
+	elif fsm.is_in(&"yanked") and _stagger_pose != &"":
+		pose = pattern.state_poses.get(_stagger_pose, &"")
 	if pose == &"":
 		pose = pattern.state_poses.get(fsm.current, &"")
 	return pose
@@ -1041,6 +1191,10 @@ func _update_rig_action() -> void:
 func _draw_overlay() -> void:
 	if is_leashed():
 		_draw_leash()
+	elif fsm.is_in(&"phase_shift") and _shift_snaps_chain and not _chain_snapped:
+		_draw_leash(true)  # 繃斷前：鍊子拉直發亮
+	elif pattern.leash_length > 0.0:
+		_draw_chain_stub()
 	if fsm.is_in(&"windup"):
 		var t := 1.0 - clampf(_telegraph_left / maxf(0.01, telegraph_seconds(_move_id)), 0.0, 1.0)
 		match StringName(_move()["kind"]):
@@ -1078,12 +1232,12 @@ func _draw_overlay() -> void:
 
 
 ## 鍊子：從錨點（狗屋）到脖子；鬆的時候下垂、拉直時發亮。地上的黃黑警示線標出鍊子的盡頭。
-func _draw_leash() -> void:
+func _draw_leash(straining := false) -> void:
 	var start := to_local(_anchor + Vector2(0, -10))
 	var end := to_local(_chain_end())
 	var span := start.distance_to(end)
-	var slack := clampf(1.0 - span / maxf(1.0, pattern.leash_length + 40.0), 0.0, 1.0)
-	var taut := fsm.is_in(&"yanked") and _yanked_recently
+	var slack := 0.0 if straining else clampf(1.0 - span / maxf(1.0, pattern.leash_length + 40.0), 0.0, 1.0)
+	var taut := straining or (fsm.is_in(&"yanked") and _yanked_recently)
 	var color := LightKit.glow(Palette.WARNING, 2.2) if taut else Color(0.55, 0.55, 0.6, 0.95)
 	var sag := Vector2(0, 46.0 * slack)
 	var previous := start
@@ -1094,6 +1248,19 @@ func _draw_leash() -> void:
 		previous = point
 	for side: float in [-1.0, 1.0]:
 		_draw_leash_mark(to_local(Vector2(_anchor.x + side * pattern.leash_length, global_position.y)), side)
+
+
+## 鍊斷之後：項圈上垂著一小截斷鍊（提醒牠已經不受地盤限制）。
+func _draw_chain_stub() -> void:
+	var start := to_local(_chain_end())
+	var end := start + Vector2(-facing * 4.0, CHAIN_STUB)
+	var color := Color(0.55, 0.55, 0.6, 0.95)
+	const LINKS := 4
+	var previous := start
+	for i in range(1, LINKS + 1):
+		var point := start.lerp(end, float(i) / LINKS)
+		draw_line(previous, point, color, 2.0 if i % 2 == 0 else 1.0)
+		previous = point
 
 
 ## 鍊子盡頭的地面標記：地上一段黃黑相間的警示帶，加一根短樁（往地盤外側延伸，玩家站在帶子外面就安全）。
@@ -1113,8 +1280,9 @@ func _draw_lunge_path(t: float) -> void:
 	var to := Vector2(_lunge_end_x - global_position.x, -2)
 	var color := Color(LightKit.glow(Palette.DANGER, 1.2 + 1.2 * t), 0.25 + 0.5 * t)
 	draw_line(from, from.lerp(to, minf(1.0, t * 1.6)), color, 2.0)
-	if _lunge_hits_leash:
-		draw_line(to + Vector2(0, -12), to + Vector2(0, 2), Color(LightKit.glow(Palette.WARNING, 2.0), 0.4 + 0.5 * t), 2.0)
+	if _lunge_hits_leash or _lunge_crashes:
+		var front := to + Vector2(facing * _param("front", data.body_size.x * 0.5), 0) if _lunge_crashes else to
+		draw_line(front + Vector2(0, -12), front + Vector2(0, 2), Color(LightKit.glow(Palette.WARNING, 2.0), 0.4 + 0.5 * t), 2.0)
 
 
 ## 蓄力重擊的預兆：地上的判定區從腳邊往前填滿，越接近出招越亮（紅＝要打到你）。
