@@ -24,6 +24,8 @@ const SCENARIOS := {
 	"gameplay_colors": "res://tools/scenarios/gameplay_colors_scenario.gd",
 	"key_light_readability": "res://tools/scenarios/key_light_readability_scenario.gd",
 	"story_props": "res://tools/scenarios/story_props_scenario.gd",
+	"fixtures_tour": "res://tools/scenarios/fixtures_tour_scenario.gd",
+	"breakable_cues": "res://tools/scenarios/breakable_cues_scenario.gd",
 	"collage_ui": "res://tools/scenarios/collage_ui_scenario.gd",
 	"backdrop_drift": "res://tools/scenarios/backdrop_drift_scenario.gd",
 	"lightning": "res://tools/scenarios/lightning_scenario.gd",
