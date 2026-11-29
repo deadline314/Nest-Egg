@@ -10,6 +10,8 @@ extends Node
 ## 5 構圖：每個停下來的步驟記錄演員外框佔畫面面積的比例；主體中心不在畫面寬 25%～75%。建立鏡頭（舞台第一個停頓是旁白或標題）標成例外。
 ## 6 節奏：自動前進的台詞與旁白，停留時間比讀完所需短（讀不完）或超過兩倍；連續 3 句以上鏡頭與演員完全不動。
 ## 8 接縫：開頭是硬切（第一個舞台 fade 為 0）、結尾沒有淡出（只記錄，觀感目看）。
+## 4 接觸動作（只列，不判定）：坐、靠、蹲、跪（actor／pose 的姿勢）、伸手（reach）、拿起（prop_hold）、放下（prop_release）、
+##   移動道具（prop_move）、和場景互動（world_action），逐筆記下段落、步數、角色、動作與物件，給截圖目看與 NE-530 使用。
 ## 9 比例：舞台的美術遠近不同，縮放本來就不同，所以比兩種「換算回世界尺寸」的數字（鏡頭倍率不算）：
 ##   同一個舞台在不同過場裡，同一個外觀的縮放相差超過 5%；同一段裡站在同一條地面線上的兩個角色的身高比，和這兩個角色在其他過場的身高比相差超過 5%
 ##   （腳底高度不同＝刻意的前後景深，例如隔著玻璃的室內，不比）。
@@ -109,6 +111,8 @@ func _scan(id: String, scene: Dictionary) -> Dictionary:
 	var heights := {}
 	var stage_id := ""
 	var says := 0
+	var loops := {}
+	var contacts: Array[Dictionary] = []
 	var opening := "hard"
 	var first_stage := true
 	var ends_faded := false
@@ -164,6 +168,10 @@ func _scan(id: String, scene: Dictionary) -> Dictionary:
 				if feet.has(gone) and not covered and _view(scene, index).has_point(feet[gone]) and not _moved_near(moves, gone, index, 2):
 					issues.append({"item": 3, "step": index, "note": "「%s」在畫面內突然消失" % gone})
 				feet.erase(gone)
+		# 正在做事的循環動作（擦手、煮麵、整理）：背對時多半是刻意的「邊做事邊講」，在問題裡註明讓目看分辨。
+		if kind in ["actor", "pose"] and step.has("loop"):
+			loops[str(step.get("id", ""))] = str(step.get("loop", ""))
+		_note_contact(step, index, contacts)
 		# 6 連續不動的台詞。
 		if kind in ["say", "narrate"]:
 			still_run += 1
@@ -182,7 +190,7 @@ func _scan(id: String, scene: Dictionary) -> Dictionary:
 			var establishing := stage_first_settled and kind in ["narrate", "title"]
 			shares.append(_composition(state, index, establishing, issues))
 			if kind == "say":
-				_check_faces(state, index, speaker_of, moves, issues)
+				_check_faces(state, index, speaker_of, moves, issues, loops)
 			stage_first_settled = false
 		if kind in ["say", "narrate", "choice", "title", "wait"]:
 			ends_faded = false
@@ -196,8 +204,43 @@ func _scan(id: String, scene: Dictionary) -> Dictionary:
 			var second: Array = heights[rigs[b]]
 			if float(second[0]) > 0.0 and absf(float(first[1]) - float(second[1])) <= 4.0:
 				ratios["%s/%s" % [rigs[a], rigs[b]]] = snappedf(float(first[0]) / float(second[0]), 0.001)
-	return {"id": id, "chapter": id.get_slice("_", 0), "says": says, "issues": issues, "shares": shares, "scales": scales, "ratios": ratios,
+	return {"id": id, "chapter": id.get_slice("_", 0), "says": says, "issues": issues, "shares": shares, "scales": scales, "ratios": ratios, "contacts": contacts,
 			"opening": opening, "ends_faded": ends_faded, "silence_music": bool(scene.get("silence_music", false))}
+
+
+## 4 接觸動作：和場景或別人接觸的步驟。reach 依綁定方式分：綁在道具或別人身體上（物件動時手跟著）與只指定舞台座標（要目看手是不是真的碰到東西）。
+func _note_contact(step: Dictionary, index: int, contacts: Array[Dictionary]) -> void:
+	var kind := str(step.get("do", ""))
+	var actor := str(step.get("id", ""))
+	var entry := {}
+	match kind:
+		"actor", "pose":
+			var pose := str(step.get("pose", ""))
+			if pose in ["sit", "lean", "squat", "kneel", "crouch"]:
+				entry = {"action": pose, "object": str(step.get("seat", step.get("prop", ""))), "bound": step.has("seat_sag") or step.has("ground")}
+		"reach":
+			var space := str(step.get("space", "stage"))
+			var target := str(step.get("prop", step.get("part", "")))
+			if bool(step.get("release", false)):
+				entry = {"action": "reach_release", "object": target, "bound": true}
+			else:
+				entry = {"action": "reach", "object": target if space != "stage" else "舞台座標 %s" % [step.get("to")], "bound": space != "stage", "hand": str(step.get("hand", ""))}
+		"prop_hold":
+			entry = {"action": "hold", "object": str(step.get("id", "")), "bound": true, "hand": str(step.get("hand", ""))}
+			actor = str(step.get("actor", ""))
+		"prop_release":
+			entry = {"action": "release", "object": str(step.get("id", "")), "bound": true}
+			actor = ""
+		"prop_move":
+			entry = {"action": "prop_move", "object": str(step.get("id", "")), "bound": true}
+			actor = ""
+		"world_action":
+			entry = {"action": "world_action", "object": str(step.get("id", "")), "bound": false}
+	if entry.is_empty():
+		return
+	entry["step"] = index
+	entry["actor"] = actor
+	contacts.append(entry)
 
 
 ## 講者 id → 演員 id（演員的 speaker 欄位，或同名）。
@@ -272,7 +315,7 @@ func _visible_bodies(state: Dictionary) -> Array[Dictionary]:
 
 
 ## 1 面對面與邊緣。
-func _check_faces(state: Dictionary, index: int, speaker_of: Dictionary, moves: Dictionary, issues: Array[Dictionary]) -> void:
+func _check_faces(state: Dictionary, index: int, speaker_of: Dictionary, moves: Dictionary, issues: Array[Dictionary], loops: Dictionary) -> void:
 	var bodies := _visible_bodies(state)
 	var speaker_id := str(speaker_of.get(str(state["step"].get("speaker", "")), state["step"].get("speaker", "")))
 	var speaker: Dictionary = {}
@@ -303,9 +346,14 @@ func _check_faces(state: Dictionary, index: int, speaker_of: Dictionary, moves: 
 		return
 	var toward := 1 if dx > 0.0 else -1
 	if int(speaker["facing"]) != toward:
-		issues.append({"item": 1, "step": index, "note": "講者「%s」背對聽者「%s」" % [speaker_id, listener["id"]]})
+		issues.append({"item": 1, "step": index, "note": "講者「%s」背對聽者「%s」%s" % [speaker_id, listener["id"], _working(loops, speaker_id)], "who": speaker_id, "working": not str(loops.get(speaker_id, "")).is_empty()})
 	if int(listener["facing"]) != -toward:
-		issues.append({"item": 1, "step": index, "note": "聽者「%s」背對講者「%s」" % [listener["id"], speaker_id]})
+		issues.append({"item": 1, "step": index, "note": "聽者「%s」背對講者「%s」%s" % [listener["id"], speaker_id, _working(loops, listener["id"])], "who": listener["id"], "working": not str(loops.get(listener["id"], "")).is_empty()})
+
+
+func _working(loops: Dictionary, actor_id: String) -> String:
+	var loop := str(loops.get(actor_id, ""))
+	return "（正在做事：%s）" % loop if not loop.is_empty() else ""
 
 
 ## 5 構圖：演員外框佔安全範圍面積的比例與主體中心。
