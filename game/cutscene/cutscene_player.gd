@@ -19,6 +19,8 @@ const ChoicePanel := preload("res://game/cutscene/cutscene_choice_panel.gd")
 const ROOM_CAMERA_TIME := 0.35
 ## 效果層（色調、閃光、雜訊、淡入淡出、黑邊、字幕、對話）的 z_index 起點，需高於任何角色零件。
 const EFFECT_Z := 200
+## 過場閃電預設的距離（公里）：雷聲約 3 秒後到。
+const LIGHTNING_KM := 1.0
 
 var _shoot_press := preload("res://ui/analog_press_edge.gd").new()
 
@@ -57,6 +59,10 @@ var _flash: ColorRect
 var _bolt := LightningBolt.new()
 var _bolt_time := -1.0
 var _bolt_rng := RandomNumberGenerator.new()
+## 還沒傳到的雷聲：剩幾秒（過場自己的時鐘，遊戲暫停時照走；-1＝沒有）、音量、音高。
+var _thunder_left := -1.0
+var _thunder_db := 0.0
+var _thunder_pitch := 1.0
 var _noise: ColorRect
 var _center_text: Label
 var _center_sub: Label
@@ -233,6 +239,9 @@ func _finish() -> void:
 			tween.kill()
 	_running = false
 	_root.visible = false
+	# 過場在雷聲傳到之前結束：雷聲照樣響（接在畫面後面），不被吞掉。
+	if _thunder_left >= 0.0 and not skipping:
+		_play_thunder()
 	Ambience.release_layers(self)
 	if is_in_group(Music.SILENCE_GROUP):
 		remove_from_group(Music.SILENCE_GROUP)
@@ -510,6 +519,10 @@ func _process(delta: float) -> void:
 			_stage.set_lightning(0.0 if done else _bolt.level_at(_bolt_time) * _bolt.strength, _bolt.sky_x)
 		if done:
 			_bolt_time = -1.0
+	if _thunder_left >= 0.0:
+		_thunder_left -= delta * speed
+		if _thunder_left < 0.0:
+			_play_thunder()
 
 
 func _new_tween() -> Tween:
@@ -1029,12 +1042,20 @@ func _do_fx(step: Dictionary) -> void:
 func _strike(step: Dictionary, reduced: bool) -> void:
 	var near := bool(step.get("near", false))
 	_bolt.plan(_bolt_rng, LightningBolt.Kind.NEAR if near else LightningBolt.Kind.FAR, reduced)
-	var km: Variant = step.get("km", 0.25 if near else 1.0)
+	var km: Variant = step.get("km", 0.25 if near else LIGHTNING_KM)
 	_bolt.set_distance(float(km) if km is float or km is int else 1.0)
 	_bolt_time = 0.0
+	if _thunder_left >= 0.0:
+		_play_thunder()  # 前一道的雷還沒到就又打一道：先讓前一道響
 	if _bolt.thunder_delay >= 0.0:
-		var volume := LightingController.NEAR_THUNDER_DB if near else -10.0
-		get_tree().create_timer(_bolt.thunder_delay / maxf(0.1, speed), false).timeout.connect(Sfx.play.bind(&"thunder", volume, 0.0, 0, 1.0 if near else 0.85))
+		_thunder_left = _bolt.thunder_delay
+		_thunder_db = LightingController.NEAR_THUNDER_DB if near else -10.0
+		_thunder_pitch = 1.0 if near else 0.85
+
+
+func _play_thunder() -> void:
+	_thunder_left = -1.0
+	Sfx.play(&"thunder", _thunder_db, 0.0, 0, _thunder_pitch)
 
 
 ## 閃光：瞬間升到 amount 再淡出。
