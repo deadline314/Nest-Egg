@@ -58,6 +58,8 @@
     {"id": "revival_lounge__round_table_stools", "x": 30, "ground": true},
     {"id": "guest_book_room__guest_book_table", "x": 43, "ground": true},
     {"id": "guest_book_room__paper_floor_lamp", "x": 47, "ground": true},
-    {"id": "revival_lounge__booth_sofa", "x": 48, "ground": true}
+    {"id": "revival_lounge__booth_sofa", "x": 48, "ground": true},
+    {"id": "common__name_cubby_shelf", "x": 23, "dx": 8, "ground": true},
+    {"id": "common__soup_flask_note", "x": 23, "dx": 18.5, "dy": -18, "ground": true, "support": "prop", "support_id": "common__name_cubby_shelf", "support_x": 23, "support_dy": 9, "react": "soup_flask_delivered"}
   ]
 }

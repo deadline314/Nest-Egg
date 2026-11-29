@@ -202,7 +202,6 @@ def _configure():
     kit.NPCS["ch4_office_release"].update(spawn_requires_flag="ch4_atropos_retreat_ready", spawn_unless_flag="ch4_office_access")
     kit.RES.update({
         "⦿": "res://data/enemies/atropos.tres",
-        "g": "res://data/enemies/sweeper.tres",
         "b": "res://data/enemies/slasher.tres",
         "d": "res://data/enemies/searchlight_drone.tres",
         # 天穹清理隊（NE-470 整理好的舊關卡敵人；字元只在這裡用，舊示範關卡的 v、Z 在第一章另有意思）。
@@ -374,14 +373,16 @@ def _factory_relay():
                       (62, 72, 14), (74, 78, 16), (80, 84, 18)):
         area.platform(x0, x1, y)
     area.combat = True
-    area.encounter("下層巡查", 29, 42, [(33, "g")])
+    # 下層巡查是重裝機槍手（NE-455，原本是第一章的清掃兵）：正面擋子彈、站在積水裡，射斷電纜的電擊穿過正面裝甲；
+    # 也可以從頭上的維修架越過牠、落到背後。
+    area.encounter("下層巡查", 29, 42, [(33, "Щ")])
     # 切割者會從主角頭上翻到背後（NE-424）：只在頭頂沒有走道的地方翻得起來。放在東端出口前的開闊地，
     # 右邊是盡頭的牆，玩家背靠牆就能化解；原本第 40 欄頭上有走道，只會正面撲。
     area.encounter("出口看守", 84, 92, [(85, "b")])
     # 出口前的積水與斷電纜（NE-451）：把切割者引到水裡再射斷電纜，不用和牠硬拚；背後是積水時牠也翻不過來。
     area.stand(88, "φ")
     area.stand(13, "Ω")   # 輸送帶（NE-407）：入口段往右帶，射馬達反轉
-    area.stand(32, "φ")   # 斷電纜（NE-407）：下層巡查站在積水裡
+    area.stand(32, "φ")   # 斷電纜（NE-407）：下層巡查的重裝機槍手站在積水裡
     area.challenges = ["res://data/challenges/ch4_factory_relay_timed.tres"]   # 限時抵達（NE-418）
     # 上層換成狙擊手（NE-451）：雷射掃過下層的長路，站到走道底下就斷線。
     area.encounter("高處探頭", 58, 73, [(63, "d", 10), (70, "Ф", 13)])

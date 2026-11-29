@@ -3,16 +3,7 @@
  "density": "demo; not a production difficulty standard",
  "rule": "One entry per real chapter (LevelData.chapter). levels: that chapter's areas. enemies: what its maps, encounter reinforcements and summons actually place; reserved: built for the chapter but not placed yet. The legacy dev areas (level_01, level_02) live in demo. A check keeps this file equal to the level data (NE-482).",
  "shared_rule": "Any two chapters may share at most two enemies (NE-97, NE-477). List each shared enemy in shared with both chapters and why it belongs in both; it must not be either chapter's most-placed enemy.",
- "shared": [
-  {
-   "enemy": "sweeper",
-   "chapters": [
-    "ch1_kasa",
-    "ch4_hollow"
-   ],
-   "reason": "清掃兵是天穹清理隊的基層：第一章在港區街道與倉庫巡邏，第四章回到清理隊自己的廠房；同一個組織在兩個地方出現是劇情的一部分。第四章只擺一隻，不是主力。"
-  }
- ],
+ "shared": [],
  "chapters": {
   "ch1_kasa": {
    "levels": [
@@ -111,7 +102,6 @@
     "ch4_ward_reception"
    ],
    "enemies": [
-    "sweeper",
     "slasher",
     "searchlight_drone",
     "heavy_gunner",

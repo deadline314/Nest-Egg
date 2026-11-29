@@ -3188,10 +3188,10 @@ height = 24
 legend = Dictionary[String, Resource]({
 "b": SubResource("Resource_r2ppk"),
 "d": SubResource("Resource_r2ppk"),
-"g": SubResource("Resource_r2ppk"),
 "Ω": SubResource("Resource_r2ppk"),
 "φ": SubResource("Resource_r2ppk"),
 "Ф": SubResource("Resource_r2ppk"),
+"Щ": SubResource("Resource_r2ppk"),
 "Ⅿ": SubResource("Resource_bn2dc"),
 "↟": SubResource("Resource_yrrku")
 })
@@ -5394,7 +5394,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch4_factory_cleaning.tres": "30ecb61418fc80b44b5980f21696d77f2be0a035bc650c982584fcd18c7aa57f",
 "res://data/levels/ch4_factory_loading.tres": "b73ac5cac1269868bb3fb92d8fe2813d778db21439b1201838a512a663b9475f",
 "res://data/levels/ch4_factory_office.tres": "d0405e03e6c629a691031171c41fa99e35b9fb55756da3ea3c335777ad6a2534",
-"res://data/levels/ch4_factory_relay.tres": "87689920c9feccf3b32fd1afe1e510ae523c16b099935f3612bbde478cc8b7e7",
+"res://data/levels/ch4_factory_relay.tres": "324c792855a0e6212eb6faa44cf050f40236e1db5ae5d929e170674437cf2aba",
 "res://data/levels/ch4_factory_roof.tres": "a73c66c9a3f2daccb8b0dc4a6dcf85af0a658222a8468b59cf6d7b6780637e6c",
 "res://data/levels/ch4_factory_safety.tres": "907f732bcf170ce04dc2876b744d8eedfa950cd193c17b8c5277bb37639d7f51",
 "res://data/levels/ch4_factory_work.tres": "11ac1dceea1b83966675f077ed13a9686bff03a8a2754d780179a86678aaa6b0",

@@ -93,7 +93,8 @@
     {"id": "control_room__cable_bundle_floor", "x": 60, "ground": false, "y": 15, "dy": 0.0},
     {"id": "sluice_hall__maintenance_locker", "x": 74, "y": 35, "dx": -9},
     {"id": "mezzanine__drip_basin", "x": 70, "ground": false, "y": 35, "dy": 0.0},
-    {"id": "common__taped_duty_roster", "x": 74, "y": 35, "dx": 2, "dy": -40, "support": "prop", "support_id": "sluice_hall__maintenance_locker", "support_x": 74, "support_dy": 17}
+    {"id": "common__taped_duty_roster", "x": 74, "y": 35, "dx": 2, "dy": -40, "support": "prop", "support_id": "sluice_hall__maintenance_locker", "support_x": 74, "support_dy": 17},
+    {"id": "common__staff_badge", "x": 50, "y": 28, "dx": 4, "dy": 0, "support": "wall", "react": "staff_badge_found"}
   ],
   "layout_revision": 2,
   "legacy_layout": {"revision": 1, "cell_offset": [0, 16], "cells": {}},

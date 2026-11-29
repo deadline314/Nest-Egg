@@ -108,9 +108,22 @@ func _check_safe_platform(loading: LevelData, relay: LevelData, safety: LevelDat
 		var enemy := spawn.get("resource") as EnemyData
 		if enemy != null:
 			threats.append(enemy.id)
-	# NE-451：上層走道的兩台探照無人機換一台成狙擊手；下層仍是清掃兵，東端出口是切割者。
-	check(threats.count(&"sweeper") == 1 and threats.count(&"slasher") == 1 and threats.count(&"searchlight_drone") == 1 and threats.count(&"sniper") == 1,
-			"the relay keeps its crew: a sweeper and a slasher below, a searchlight drone and a sniper above")
+	# NE-451：上層走道的兩台探照無人機換一台成狙擊手；東端出口是切割者。
+	# NE-455：下層巡查從第一章的清掃兵換成重裝機槍手，站在斷電纜的積水裡（電擊穿過正面裝甲）。
+	check(threats.count(&"heavy_gunner") == 1 and threats.count(&"slasher") == 1 and threats.count(&"searchlight_drone") == 1 and threats.count(&"sniper") == 1 and not threats.has(&"sweeper"),
+			"the relay keeps its crew: a heavy gunner and a slasher below, a searchlight drone and a sniper above")
+	var cables: Array[int] = []
+	var gunner_x := -1
+	for spawn: Dictionary in hall.spawns:
+		var cell: Vector2i = spawn["cell"]
+		if spawn.get("resource") is EnemyData and (spawn["resource"] as EnemyData).id == &"heavy_gunner":
+			gunner_x = cell.x
+		elif spawn.get("resource") is LiveCableData:
+			cables.append(cell.x)
+	var wet := false
+	for x: int in cables:
+		wet = wet or absi(x - gunner_x) <= 2
+	check(gunner_x >= 0 and wet, "the lower heavy gunner stands in the cut cable's water, so the shock can still take it down (gunner %d, cables %s)" % [gunner_x, cables])
 	# 劇情意圖（CH04_FACTORY_SERVICE_WALK.md）：下層一組、上層一組，玩家可以正面通過或換層——兩組真的分在兩層，而且換得了層。
 	var floor_row := -1
 	for spawn: Dictionary in hall.spawns:
