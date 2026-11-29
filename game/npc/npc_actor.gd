@@ -250,6 +250,8 @@ func _physics_process(delta: float) -> void:
 		if _cooldown <= 0.0 and not _talking and not get_tree().paused and Input.is_action_just_pressed(&"interact") \
 				and Story.framing.is_interaction_target(self):
 			_talk()
+		elif _combat_prompt_shown and not get_tree().paused and Input.is_action_just_pressed(&"interact") and _prompt_reach():
+			_refuse()
 	if _shows_object_marker() or (_shows_first_talk_cue() and not Settings.get_reduce_ui_motion()):
 		queue_redraw()
 
@@ -306,6 +308,12 @@ func _prompt_reach() -> bool:
 	if not _prompt_available():
 		return false
 	return not _combat_prompt_shown or Story.framing.interaction_prompt_target() == null
+
+
+## 戰鬥中按了互動鍵：一聲短的拒絕音，說明輕晃一下，讓玩家不用讀字也知道「現在不行」。
+func _refuse() -> void:
+	Sfx.play(&"ui_error", -6.0)
+	_prompt.reject()
 
 
 func _refresh_combat_prompt() -> void:

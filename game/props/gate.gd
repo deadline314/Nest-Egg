@@ -137,6 +137,11 @@ func _physics_process(_delta: float) -> void:
 		_prompt.interaction_owner = self if latch_side else null
 	if Input.is_action_just_pressed(&"interact") and interaction_available() and Story.framing.is_interaction_target(self):
 		open_latch()
+	elif Input.is_action_just_pressed(&"interact") and not latch_side and not get_tree().paused and _latch_prompt_in_reach() \
+			and Story.framing.interaction_prompt_target() == null:
+		# 另一側按互動鍵：拉不開，給一聲拒絕音並讓說明輕晃（NE-432 的同一套回饋）。
+		Sfx.play(&"ui_error", -6.0)
+		_prompt.reject()
 
 
 ## 拉開門閂：門打開並一直開著。已經開了就不做事；回傳有沒有拉開。

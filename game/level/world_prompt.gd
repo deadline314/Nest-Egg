@@ -34,6 +34,12 @@ const OPEN_PORTION := 0.55
 const TEXT_START := 0.4
 const MIN_OPEN := 0.12
 const TOKEN_PATTERN := "\\{([a-z_0-9]+)\\}"
+## 被拒絕的回饋（NE-432）：按了互動鍵但現在不能做時，文字框左右輕晃、邊線短暫轉成警示色。「減少動態」時只變色。
+const REJECT_TIME := 0.4
+## 警示色維持滿的時間比例，之後才淡回原色（中途混色會變灰，看不出是警示）。
+const REJECT_HOLD := 0.6
+const REJECT_SHAKE := 2.0
+const REJECT_SWINGS := 3.0
 
 @export var text: String = "":
 	set(value):
@@ -82,6 +88,7 @@ var _leader: Node2D
 var _leader_spans: Array[Vector2] = []
 ## keycaps 模式的排版（文字或綁定改變時重算）：每段 {text, x, cap}，x 是相對文字框左緣的起點。
 var _segments: Array[Dictionary] = []
+var _reject_left := 0.0
 static var _token_regex: RegEx
 ## 兩端淡出用的橫向漸層（左透明、右不透明）；所有提示共用一張。
 static var _wing_texture: GradientTexture2D
@@ -216,7 +223,28 @@ func set_nudge_target(value: Vector2, allowed := true) -> void:
 		_leader.queue_redraw()
 
 
+## 玩家按了互動鍵但現在不能做：提示輕晃一下並短暫轉成警示色。聲音由呼叫的一方決定。
+func reject() -> void:
+	_reject_left = REJECT_TIME
+	queue_redraw()
+
+
+func is_rejecting() -> bool:
+	return _reject_left > 0.0
+
+
+## 晃動的水平位移（像素）：由強到弱來回幾次。
+func _reject_offset() -> float:
+	if _reject_left <= 0.0 or Settings.get_reduce_ui_motion():
+		return 0.0
+	var t := 1.0 - _reject_left / REJECT_TIME
+	return sin(t * TAU * REJECT_SWINGS) * REJECT_SHAKE * (1.0 - t)
+
+
 func _process(delta: float) -> void:
+	if _reject_left > 0.0:
+		_reject_left = maxf(0.0, _reject_left - delta)
+		queue_redraw()
 	var unit := WorldText.fit(self)
 	if not is_equal_approx(unit, _unit):
 		_unit = unit
@@ -286,7 +314,7 @@ func _interaction_superseded() -> bool:
 func _draw() -> void:
 	if not _layout_allowed or _alpha <= 0.0 or _display_text.is_empty() or _font == null or _presentation_blocked():
 		return
-	var nudge := _local_nudge()
+	var nudge := _local_nudge() + Vector2(_reject_offset(), 0.0)
 	var rect := Rect2(_box.position + nudge, _box.size)
 	var open := plate_open(_alpha)
 	var ink := text_alpha(_alpha)
@@ -337,13 +365,14 @@ func _draw_plate(rect: Rect2, open: float, alpha: float) -> void:
 		y += SCAN_STEP
 	# 負的寬度＝左右鏡像（右端由不透明淡到透明）。
 	# 剛展開的那一瞬間亮線最亮，像投影機剛打亮。
-	var line := Color(Palette.CYAN, alpha * lerpf(1.0, 0.6, open))
+	var edge := Palette.CYAN.lerp(Palette.DANGER, clampf(_reject_left / (REJECT_TIME * (1.0 - REJECT_HOLD)), 0.0, 1.0))
+	var line := Color(edge, alpha * lerpf(1.0, 0.6, open))
 	for edge_y: float in [body.position.y, body.end.y]:
 		draw_line(Vector2(body.position.x, edge_y), Vector2(body.end.x, edge_y), line, 1.0)
 		draw_texture_rect(wing, Rect2(body.position.x - PLATE_WING, edge_y - 0.5, PLATE_WING, 1.0), false, line)
 		draw_texture_rect(wing, Rect2(body.end.x, edge_y - 0.5, -PLATE_WING, 1.0), false, line)
 	var tick := minf(PLATE_TICK, height * 0.5)
-	var bright := Color(Palette.CYAN.lightened(0.35), alpha)
+	var bright := Color(edge.lightened(0.35), alpha)
 	for corner_x: float in [body.position.x, body.end.x]:
 		draw_line(Vector2(corner_x, body.position.y), Vector2(corner_x, body.position.y + tick), bright, 1.0)
 		draw_line(Vector2(corner_x, body.end.y), Vector2(corner_x, body.end.y - tick), bright, 1.0)

@@ -51,6 +51,8 @@ func run() -> void:
 	await _test_crumbling_walkway()
 	await _test_hiding_spot()
 	await _test_latch_door()
+	await _test_latch_door_persists()
+	await _test_latch_door_main_routes()
 	_test_mechanic_placements()
 	await _test_hazard_avoidance()
 	await _test_steam_blocks_sight()
@@ -1100,6 +1102,165 @@ func _test_hiding_spot() -> void:
 	await end_level(level)
 	GameState.clear_checkpoint()
 
+func _latch_doors(level: Level) -> Array[Gate]:
+	var doors: Array[Gate] = []
+	for node in level._entities.get_children():
+		if node is Gate and (node as Gate).data.is_latch_door():
+			doors.append(node)
+	return doors
+
+
+## 拉開的門閂門在正式區域裡永久開著（NE-430 補修）：離區再回、死亡重來、存檔讀檔都維持。
+func _test_latch_door_persists() -> void:
+	for path in ["res://data/levels/ch3_office_hall.tres", "res://data/levels/ch3_clinic.tres", "res://data/levels/ch3_showroom.tres"]:
+		var data := load(path) as LevelData
+		var level := await start_level(data)
+		var doors := _latch_doors(level)
+		check(not doors.is_empty(), "%s has a latch door" % path)
+		if doors.is_empty():
+			await end_level(level)
+			continue
+		var key := doors[0].state_key()
+		check(doors[0].open_latch(), "%s: the latch slides open" % path)
+		# 離開區域再回來。
+		var portal: Portal = level._portals.values()[0]
+		var portal_id := portal.data.id
+		level._on_portal_used(portal)
+		await end_level(level)
+		GameState.pending_portal = portal_id
+		level = await spawn_level(data)
+		check(_door_open(level, key), "%s: the latch door stays open after leaving and coming back" % path)
+		# 死亡重來（檢查點在拉開之前）。
+		var lethal := DamageInfo.create(9999, Combat.Team.ENEMY, &"test")
+		lethal.ignore_invulnerability = true
+		level.player.health.take_damage(lethal)
+		await frames(6)
+		await end_level(level)
+		GameState.pending_portal = &""
+		level = await spawn_level(data)
+		check(_door_open(level, key), "%s: the latch door stays open after dying and respawning" % path)
+		# 存檔讀檔：整份存檔經過清理再套回。
+		var saved := RunSnapshot.capture(path, level.run_snapshot())
+		await end_level(level)
+		var prepared := RunSnapshot.prepare(saved)
+		check(not prepared.has("error"), "%s: the run save is valid: %s" % [path, prepared.get("error", "")])
+		if not prepared.has("error"):
+			RunSnapshot.apply(prepared["data"], false)
+			level = Level.new()
+			level.configure(data)
+			level.configure_resume(prepared["data"].get("runtime", {}))
+			runner.get_tree().root.add_child(level)
+			await frames(3)
+			check(_door_open(level, key), "%s: the latch door stays open after saving and loading" % path)
+			await end_level(level)
+
+
+const ROUTE_CHECKS := preload("res://tests/helpers/destination_save_checks.gd")
+
+
+## 走真正的 Main 路由與存檔寫入：拉開 → 經出入口離開 → 回來；拉開 → 死亡重來；拉開 → 讀存檔。
+func _test_latch_door_main_routes() -> void:
+	var auto := Story.auto_skip
+	Story.auto_skip = true
+	var path := "res://data/levels/ch3_office_hall.tres"
+	var data := load(path) as LevelData
+	var directory := "user://ne430-latch-route"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(directory))
+	var level := await start_level(data)
+	GameState.story_autosave = false
+	var doors := _latch_doors(level)
+	if doors.is_empty():
+		check(false, "the office hall has its latch door")
+		await end_level(level)
+		return
+	var key := doors[0].state_key()
+	doors[0].open_latch()
+	var main = ROUTE_CHECKS.RouteMain.new()
+	main._active_run = true
+	main._run_store = RunSaveStore.new(directory.path_join("route.json"))
+	main._run_store.validator = RunSnapshot.prepare
+	# 離開：經出入口到下一區，再從那一區的出入口回來。
+	var out: Portal
+	for portal: Portal in level._portals.values():
+		if ResourceLoader.exists(portal.data.target_level) and portal.data.target_level != path:
+			out = portal
+			break
+	main._screen = level
+	main._level_path = path
+	var next_path := out.data.target_level
+	level._on_portal_used(out)
+	await main._on_area_requested(next_path)
+	await frames(2)
+	check(main.loaded == [next_path], "the real area route loads the next area")
+	await end_level(level)
+	var other := await _spawn_from_main(main, load(next_path) as LevelData)
+	var back: Portal
+	for portal: Portal in other._portals.values():
+		if portal.data.target_level == path:
+			back = portal
+	check(back != null, "the next area has a way back to the office hall")
+	if back != null:
+		main._screen = other
+		main._level_path = next_path
+		main.loaded.clear()
+		other._on_portal_used(back)
+		await main._on_area_requested(path)
+		await frames(2)
+		await end_level(other)
+		level = await _spawn_from_main(main, data)
+		check(_door_open(level, key), "real route: the latch door stays open after leaving and coming back")
+		# 死亡重來：走 Main 的重來路由。
+		main._screen = level
+		main._level_path = path
+		main.loaded.clear()
+		level.player.health.kill(null)
+		await frames(8)
+		await main._on_retry_requested(level)
+		await frames(2)
+		await end_level(level)
+		level = await _spawn_from_main(main, data)
+		check(_door_open(level, key), "real route: the latch door stays open after dying and respawning")
+		# 讀存檔：用真正的寫入與讀取，像冷啟動繼續遊戲。
+		main._screen = level
+		main._level_path = path
+		main._save_run(true)
+		await frames(2)
+		var saved: Dictionary = main._run_store.read()
+		await end_level(level)
+		check(not saved.is_empty(), "the real writer produced a readable save")
+		if not saved.is_empty():
+			RunSnapshot.apply(saved, false)
+			main._resume_runtime = saved.get("runtime", {})
+			level = await _spawn_from_main(main, data)
+			check(_door_open(level, key), "real route: the latch door stays open after continuing from the save")
+			await end_level(level)
+	else:
+		await end_level(other)
+	main._screen = null
+	main.free()
+	for file in DirAccess.get_files_at(directory):
+		DirAccess.remove_absolute(directory.path_join(file))
+	Story.auto_skip = auto
+
+
+func _spawn_from_main(main: Node, data: LevelData) -> Level:
+	var level := Level.new()
+	level.configure(data)
+	if not main._resume_runtime.is_empty():
+		level.configure_resume(main._resume_runtime)
+		main._resume_runtime = {}
+	runner.get_tree().root.add_child(level)
+	await frames(3)
+	return level
+
+
+func _door_open(level: Level, key: String) -> bool:
+	for door in _latch_doors(level):
+		if door.state_key() == key:
+			return door.is_open
+	return false
+
+
 func _press_interact() -> void:
 	Input.action_press(&"interact")
 	await physics_frames(2)
@@ -1142,6 +1303,7 @@ func _test_latch_door() -> void:
 	check(not door.interaction_available() and door._prompt.text == door_data.latch_blocked_text_for(Story.language), "from the far side the door only says it is latched from the other side")
 	await _press_interact()
 	check(not door.is_open, "pressing interact on the far side does nothing")
+	check(door._prompt.is_rejecting(), "the far-side press gets the shared refusal feedback")
 	# 門閂那一側（右邊）：拉開。
 	player.global_position = Vector2(door.global_position.x + 24.0, floor_y)
 	await physics_frames(4)
