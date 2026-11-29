@@ -101,14 +101,13 @@ static func _check_lightning(suite: TestSuite) -> void:
 	Weather.use_data({"presets": {"storm": {"rain": 0.9, "lightning": 2.0}}, "areas": {"ch1_stall": {"preset": "storm"}, "ch2_harbor_street": {"preset": "storm"}}}, "test_weather_bad_time")
 	suite.check(Weather.lightning_rate(&"ch1_stall") == 0.0 and Weather.lightning_rate(&"ch2_harbor_street") == 0.0, "dawn and daytime cancel lightning through the colour script's time of day")
 	Weather.reload()
-	suite.check(Weather.lightning_rate(&"ch1_vault") < 0.0, "an area without weather keeps its lighting profile's rate")
+	suite.check(Weather.lightning_rate(&"ch1_vault") == 0.0 and Weather.near_lightning_rate(&"ch1_vault") == 0.0, "an area without weather gets no lightning (lighting profiles no longer decide, BG-102)")
+	suite.check(Weather.near_lightning_rate(&"ch6_harbor_plaza") == 0.0 and Weather.near_lightning_rate(&"ch6_broadcast_overpass") == 0.0, "the open downpour areas only get far flashes, never scene-lighting strikes")
 	var controller := LightingController.new()
 	controller.current.lightning_rate = 3.0
-	suite.check(is_equal_approx(controller.effective_lightning_rate(), 3.0), "without weather the lighting profile still decides")
+	suite.check(controller.effective_lightning_rate() == 0.0, "the lighting profile's old lightning rate is no longer read")
 	controller.lightning_rate = 0.6
-	suite.check(is_equal_approx(controller.effective_lightning_rate(), 0.6), "with weather the weather's rate replaces the profile's")
-	controller.current.lightning_rate = 0.0
-	suite.check(controller.effective_lightning_rate() == 0.0, "a zone whose profile never strikes stays quiet even with weather")
+	suite.check(is_equal_approx(controller.effective_lightning_rate(), 0.6), "the weather's rate decides")
 	controller.free()
 
 
@@ -180,7 +179,7 @@ static func _check_level(suite: TestSuite) -> void:
 	var level := await suite.start_level(load("res://data/levels/ch6_broadcast_outside.tres") as LevelData)
 	var rain := level._rain
 	suite.check(rain != null and rain.wind < 0.0 and rain.rain > 0.6, "the broadcast forecourt's rain uses its slanted-rain weather")
-	suite.check(is_equal_approx(level._lighting.lightning_rate, Weather.lightning_rate(&"ch6_broadcast_outside")), "the level hands the weather's lightning rate to the lighting")
+	suite.check(is_equal_approx(level._lighting.lightning_rate, Weather.lightning_rate(&"ch6_broadcast_outside")) and is_equal_approx(level._lighting.near_lightning_rate, Weather.near_lightning_rate(&"ch6_broadcast_outside")), "the level hands the weather's lightning rates to the lighting")
 	await suite.end_level(level)
 	level = await suite.start_level(load("res://data/levels/ch3_showroom.tres") as LevelData)
 	suite.check(level._rain == null, "a dry area spawns no rain")

@@ -210,6 +210,9 @@ class Stage:
 	var _ambient: CanvasModulate
 	var _local_lights: Array[PointLight2D] = []
 	var _ambient_color := Color.WHITE
+	## 遠閃照亮的天空（BG-102）：第一次打閃電時建立，插在天空層後面、遠景之前；沒有天空層的舞台（室內）不亮。
+	var _sky_flash: Sprite2D
+	var _sky_flash_checked := false
 
 	func _init() -> void:
 		process_mode = Node.PROCESS_MODE_ALWAYS
@@ -432,3 +435,45 @@ class Stage:
 		if not node.has_meta(&"home"):
 			node.set_meta(&"home", node.position)
 		return node.get_meta(&"home")
+
+	## 舞台的閃電（BG-102）：level 0～1、x 是畫面上亮起的位置。只亮天空層（StageLayers 標成 sky 的層），
+	## 遠景與演員畫在它前面，變成背光的剪影；不用全畫面的白色疊層。舞台沒有天空層時什麼都不亮。
+	func set_lightning(level: float, x: float) -> void:
+		if not _sky_flash_checked:
+			_sky_flash_checked = true
+			_sky_flash = _create_sky_flash()
+		if _sky_flash == null:
+			return
+		level = clampf(level, 0.0, 1.0) if is_finite(level) else 0.0
+		_sky_flash.visible = level > 0.0
+		var material := _sky_flash.material as ShaderMaterial
+		material.set_shader_parameter(&"level", level * LevelBackground.SKY_FLASH_PEAK)
+		material.set_shader_parameter(&"center", Vector2(clampf(x, 0.0, 1.0), 0.14))
+
+	## 天空亮起的那一層（測試用；沒有天空層或還沒打過閃電時是 null）。
+	func sky_flash() -> Sprite2D:
+		return _sky_flash
+
+	func _create_sky_flash() -> Sprite2D:
+		var after := -1
+		for i in back.get_child_count():
+			if back.get_child(i).get_meta(&"sky", false):
+				after = i
+		if after < 0:
+			return null
+		var sprite := Sprite2D.new()
+		sprite.name = "SkyFlash"
+		sprite.texture = LevelBackground.white_texture()
+		sprite.centered = false
+		sprite.position = Vector2(-640.0, -540.0)
+		sprite.scale = Vector2(1920.0, 1440.0)
+		var material := ShaderMaterial.new()
+		material.shader = LevelBackground.SKY_FLASH_SHADER
+		material.set_shader_parameter(&"use_texture", 0.0)
+		sprite.material = material
+		sprite.visible = false
+		sprite.set_meta(&"kind", "sky_flash")
+		sprite.set_meta(&"parallax", 0.0)
+		back.add_child(sprite)
+		back.move_child(sprite, after + 1)
+		return sprite

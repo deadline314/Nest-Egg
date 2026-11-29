@@ -7,15 +7,16 @@ extends RefCounted
 ##   swing      雨勢以一兩分鐘的週期在 ±這麼多之間起伏
 ##   wind       基準風（負＝往左吹），決定雨絲傾斜
 ##   gust       陣風：最強時風比基準多出這個比例
-##   lightning  閃電每分鐘平均幾次；實際頻率再乘上色彩腳本時段的 lightning 倍率（白天、清晨是 0）
+##   lightning  遠閃（只亮天空與遠景）每分鐘平均幾次；實際頻率再乘上色彩腳本時段的 lightning 倍率（白天、清晨是 0）
+##   near       近閃（照亮場景）每分鐘平均幾次，只給第六章屋頂；預設都是 0，要用的區域在 areas 裡單獨寫
 ## 時段不在這裡存，一律讀色彩腳本（ColorScript.time_for）。
 ## 表上沒有的區域回傳空字典：呼叫端維持原本的樣子。資料寫錯時記錄是哪一區哪一項，該項退回中雨的值。
 
 const DATA_PATH := "res://data/environment/weather.json"
 ## 每個欄位的 [下限, 上限]。
-const FIELDS := {"rain": [0.0, 1.0], "swing": [0.0, 0.25], "wind": [-1.0, 1.0], "gust": [0.0, 1.0], "lightning": [0.0, 4.0]}
+const FIELDS := {"rain": [0.0, 1.0], "swing": [0.0, 0.25], "wind": [-1.0, 1.0], "gust": [0.0, 1.0], "lightning": [0.0, 4.0], "near": [0.0, 2.0]}
 ## 退回用的安全值（中雨，和天氣資料出現以前的雨一樣）。
-const FALLBACK := {"rain": 0.55, "swing": 0.12, "wind": 0.16, "gust": 0.55, "lightning": 0.0}
+const FALLBACK := {"rain": 0.55, "swing": 0.12, "wind": 0.16, "gust": 0.55, "lightning": 0.0, "near": 0.0}
 
 static var _presets: Dictionary = {}
 static var _areas: Dictionary = {}
@@ -38,13 +39,22 @@ static func preset(name: String) -> Dictionary:
 	return _presets.get(name, {})
 
 
-## 這一區閃電每分鐘幾次（已乘上時段倍率）；表上沒有的區域回傳 -1（沿用光影設定）。
+## 這一區遠閃每分鐘幾次（已乘上時段倍率）；表上沒有的區域是 0（光影設定的閃電頻率不再讀取，BG-102）。
 static func lightning_rate(area_id: StringName) -> float:
+	return _rate(area_id, "lightning")
+
+
+## 這一區近閃每分鐘幾次（已乘上時段倍率）；只有資料單獨寫了 near 的區域大於 0。
+static func near_lightning_rate(area_id: StringName) -> float:
+	return _rate(area_id, "near")
+
+
+static func _rate(area_id: StringName, key: String) -> float:
 	var weather := settings_for(area_id)
 	if weather.is_empty():
-		return -1.0
+		return 0.0
 	var time := ColorScript.time_preset(ColorScript.time_for(area_id))
-	return float(weather["lightning"]) * float(time.get("lightning", 1.0))
+	return float(weather.get(key, 0.0)) * float(time.get("lightning", 1.0))
 
 
 static func reload() -> void:

@@ -359,6 +359,7 @@ func _build_entry() -> void:
 	_lighting.setup(_scripted_zones(), _layout.tile_size, player, ambient, _background, _fog, data.fog_color, _post)
 	_lighting.facade_haze = _facade_haze
 	_lighting.lightning_rate = Weather.lightning_rate(data.id)
+	_lighting.near_lightning_rate = Weather.near_lightning_rate(data.id)
 	_spawn_key_light()
 	_spawn_near_foreground()
 	# 從檢查點重生時若正好在事件範圍內，直接套用，不從區段光影漸變。
