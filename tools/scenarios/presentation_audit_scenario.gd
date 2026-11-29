@@ -69,6 +69,22 @@ func run() -> void:
 			await _world_text_contrast()
 			await finish()
 			return
+		if arg.begins_with("--part=npcs@"):
+			# --part=npcs@<JSON 絕對路徑>：[[關卡路徑, NPC id], ...]，在關卡裡拍會坐、靠、蹲或操作東西的場景人物（NE-530 的清單）。
+			Story.auto_skip = true
+			var spots: Variant = JSON.parse_string(FileAccess.get_file_as_string(arg.trim_prefix("--part=npcs@")))
+			for spot: Variant in spots if spots is Array else []:
+				await _npc_shot(str(spot[0]), StringName(str(spot[1])))
+			await finish()
+			return
+		if arg.begins_with("--part=audit21@"):
+			# --part=audit21@<計畫 JSON 的絕對路徑>：總檢第 21 項第二輪，照計畫逐段播過場，在指定的步驟拍一張。
+			Story.auto_skip = false
+			await _open(STALL)
+			await wait(2.0)
+			await _audit21(arg.trim_prefix("--part=audit21@"))
+			await finish()
+			return
 		if arg.begins_with("--part=scenes@"):
 			# --part=scenes@<id>,<id>@<標籤>：每段過場播到第一句台詞後拍一張（總檢第 21 項與後續修正的修前修後）。
 			Story.auto_skip = false
@@ -436,6 +452,121 @@ func _world_text(tag: String) -> void:
 		capture("world-text-%s-%s" % [tag, area[0]])
 		while host.is_busy():
 			await wait(0.2)
+
+
+## 開關卡、找到這位場景人物，主角站在旁邊一段距離（不打斷工作循環），拍一張並印出姿勢、腳與臀部的高度。
+func _npc_shot(level_path: String, npc_id: StringName) -> void:
+	GameState.pending_portal = &""
+	await _open(level_path)
+	await wait(3.0)
+	var npc: NpcActor = null
+	for node in get_tree().get_nodes_in_group(NpcActor.GROUP):
+		if node is NpcActor and (node as NpcActor).data != null and (node as NpcActor).data.id == npc_id:
+			npc = node
+	if npc == null:
+		print("AUDIT_NPC %s missing in %s" % [npc_id, level_path])
+		return
+	player.health.setup(999, 0.0)
+	player.global_position = npc.global_position + Vector2(-150.0, 0.0)
+	snap_camera()
+	# 主角被牆擋住、或人物在鏡頭邊界外時，鏡頭直接看人物。
+	level.camera.acquire_presentation_focus(self, npc.global_position + Vector2(0.0, -40.0))
+	await wait(2.0)
+	if not npc.is_visible_in_tree() or not npc.is_present():
+		print("AUDIT_NPC %s hidden in %s (spawn flags)" % [npc_id, level_path])
+	var name := "npc-%s" % npc_id
+	capture(name)
+	var actor := npc.get("_actor") as CutsceneActor
+	var info := {"ground": snappedf(npc.global_position.y, 0.1), "screen": npc.get_global_transform_with_canvas().origin.round()}
+	if actor != null and actor.rig != null:
+		info["pose"] = str(actor.pose)
+		if actor.rig.has_bone(&"hip"):
+			info["hip_y"] = snappedf(actor.rig.bone(&"hip").global_position.y, 0.1)
+		var lowest := -INF
+		for bone_name: StringName in actor.rig.bone_order():
+			if String(bone_name).contains("foot"):
+				lowest = maxf(lowest, actor.rig.bone(bone_name).global_position.y)
+		info["foot_y"] = snappedf(lowest, 0.1)
+	print("AUDIT_NPC %s %s %s" % [name, level_path, JSON.stringify(info)])
+	level.camera.release_presentation_focus(self)
+
+
+## 總檢第 21 項第二輪：計畫是 [{id, shots: [{at, when}]}]。when＝during：第 at 步正在顯示（台詞打完字）時拍；
+## after：第 at 步做完時拍（伸手到位、坐下之後）。台詞自動往下、選項選第一個；加速播放，拍照時印出鏡頭與在場演員在畫面上的位置。
+func _audit21(plan_path: String) -> void:
+	var plan: Variant = JSON.parse_string(FileAccess.get_file_as_string(plan_path))
+	if not plan is Array:
+		print("AUDIT21 plan unreadable: %s" % plan_path)
+		return
+	for entry: Variant in plan:
+		if entry is Dictionary and Story._scenes.has(str(entry.get("id", ""))):
+			await _audit21_scene(StringName(str(entry["id"])), entry.get("shots", []))
+
+
+## 每個在場演員：畫面位置（640×360）、姿勢，以及舞台座標裡的站位、地面線、臀部（hip 骨）與最低的腳（含 foot 的骨）高度，給坐姿與腳貼地的量測。
+func _audit21_actors(cutscene: CutscenePlayer) -> Dictionary:
+	var result := {}
+	for id: StringName in cutscene._actors:
+		var actor := cutscene._actors[id] as CutsceneActor
+		if not is_instance_valid(actor):
+			continue
+		var stage := actor.get_parent() as Node2D
+		var info := {"screen": [roundi(actor.get_global_transform_with_canvas().origin.x), roundi(actor.get_global_transform_with_canvas().origin.y)],
+				"pose": str(actor.pose), "pos": [snappedf(actor.position.x, 0.1), snappedf(actor.position.y, 0.1)], "ground": actor.ground_y}
+		if actor.rig != null and stage != null:
+			if actor.rig.has_bone(&"hip"):
+				info["hip_y"] = snappedf(stage.to_local(actor.rig.bone(&"hip").global_position).y, 0.1)
+			var lowest := -INF
+			for bone_name: StringName in actor.rig.bone_order():
+				if String(bone_name).contains("foot"):
+					lowest = maxf(lowest, stage.to_local(actor.rig.bone(bone_name).global_position).y)
+			if lowest > -INF:
+				info["foot_y"] = snappedf(lowest, 0.1)
+		result[str(id)] = info
+	return result
+
+
+func _audit21_scene(scene_id: StringName, shots: Array) -> void:
+	Story.skip_cinematic()
+	await wait(0.3)
+	var cutscene := CutscenePlayer.new()
+	add_child(cutscene)
+	cutscene.play(scene_id, Story._scenes[String(scene_id)])
+	var taken := {}
+	var waiting := {}
+	Engine.time_scale = 2.0
+	for frame in 9000:
+		if not is_instance_valid(cutscene) or not cutscene._running:
+			break
+		var done := cutscene.steps_run
+		var typed: bool = cutscene._dialogue != null and cutscene._dialogue.is_complete()
+		for shot: Variant in shots:
+			var at := int(shot.get("at", 0))
+			if taken.has(at):
+				continue
+			var during := str(shot.get("when", "after")) != "after"
+			if during and done == at - 1 and not waiting.has(at):
+				waiting[at] = frame
+			# 正在顯示的那一步：台詞打完字才拍；不是台詞（等待、標題、旁白）時等一秒半。
+			var ready := done >= at if not during else (done == at - 1 and (typed or frame - int(waiting.get(at, frame)) >= 90))
+			if ready:
+				taken[at] = true
+				Engine.time_scale = 1.0
+				await get_tree().process_frame
+				await get_tree().process_frame
+				var name := "a21-%s-%03d" % [scene_id, at]
+				capture(name)
+				print("AUDIT21 %s cam=%s zoom=%.2f actors=%s" % [name, cutscene.cam_pos, cutscene.cam_zoom, JSON.stringify(_audit21_actors(cutscene))])
+				Engine.time_scale = 2.0
+		if typed:
+			cutscene._advance_requested = true
+		if is_instance_valid(cutscene._choice) and cutscene._chosen < 0:
+			cutscene._chosen = 0
+		await get_tree().process_frame
+	Engine.time_scale = 1.0
+	if is_instance_valid(cutscene):
+		cutscene.skip()
+		await wait(0.3)
 
 
 ## 播一段過場，第 nth 句台詞完整顯示後拍一張，然後跳過。
