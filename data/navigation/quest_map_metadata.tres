@@ -74,10 +74,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 復元館に入る"
 })
 requires_flag = &"ch1_handoff_done"
-locked_text = "先在藍燈櫃交盤、取回執並保留摘要，再進店歇腳。"
+locked_text = "先到藍燈櫃把盤交了，回執跟摘要都拿好，再進店。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Deliver the disc at the blue locker and keep the receipt and summary first.",
-"ja": "先に青いロッカーにディスクを入れ、控えと要約を受け取る。"
+"en": "Drop the disk in the blue locker and take the receipt and summary before going inside.",
+"ja": "先に青いロッカーへディスクを入れて、控えと要約を受け取ってから店に入ろう。"
 })
 width = 28
 height = 72
@@ -126,10 +126,10 @@ id = &"lounge_exit"
 target_level = "res://data/levels/ch1_stall.tres"
 mode = 1
 requires_flag = &"ch1_lounge_evening_done"
-locked_text = "先和阿梨說完今晚的話，再去門外麵攤。"
+locked_text = "阿梨還有話跟你說，聊完再去門外的麵攤。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Finish talking with Pear before going to the noodle stall.",
-"ja": "麺屋に行く前に、梨と今夜の話を済ませる。"
+"en": "Pear still has something to say. Finish talking before going to the noodle stall outside.",
+"ja": "梨がまだ話したがっている。話し終えてから外の屋台へ。"
 })
 width = 20
 style = "road"
@@ -183,10 +183,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 外に出る"
 })
 requires_flag = &"ch1_heard_brief"
-locked_text = "先去屋頂：鷺在等你。"
+locked_text = "鷺在屋頂等你，先上去。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Egret is waiting on the rooftop.",
-"ja": "鷺が屋上で待っている。"
+"en": "Egret is waiting on the rooftop. Go up first.",
+"ja": "鷺が屋上で待っている。先に上がろう。"
 })
 
 [sub_resource type="Resource" id="Resource_fvipl"]
@@ -217,10 +217,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 屋上へ上がる"
 })
 requires_flag = &"ch1_dinner_done"
-locked_text = "先吃晚飯。老 K 在等。"
+locked_text = "老 K 在等你吃晚飯。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Old K is waiting for you to have supper.",
-"ja": "老Kが夕食を用意して待っている。"
+"en": "Old K is waiting for you to eat dinner.",
+"ja": "老Kが夕飯を待っている。"
 })
 width = 20
 height = 152
@@ -308,7 +308,7 @@ billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
 skip_flags = PackedStringArray()
 story_triggers = PackedStringArray("ch1_b_dinner")
-hints = PackedStringArray("按 {inventory} 打開背包，武器改裝、道具與文件都在裡面。", "換彈按 {reload}；從單向平台落下要按住 {move_down} 再按 {jump}。")
+hints = PackedStringArray("按 {inventory} 打開背包，武器改裝、道具與文件都在裡面。", "{reload} 換彈。想從平台往下跳，按住 {move_down} 再按 {jump}。")
 layout_path = "res://data/levels/ch1_pawnshop_map.json"
 
 [sub_resource type="Resource" id="Resource_s30u0"]
@@ -322,10 +322,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 外に出る"
 })
 requires_flag = &"ch1_heard_brief"
-locked_text = "先去屋頂：鷺在等你。"
+locked_text = "鷺在屋頂等你，先上去。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Egret is waiting on the rooftop.",
-"ja": "鷺が屋上で待っている。"
+"en": "Egret is waiting on the rooftop. Go up first.",
+"ja": "鷺が屋上で待っている。先に上がろう。"
 })
 
 [sub_resource type="Resource" id="Resource_nioft"]
@@ -356,10 +356,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 屋上へ上がる"
 })
 requires_flag = &"ch1_dinner_done"
-locked_text = "先吃晚飯。老 K 在等。"
+locked_text = "老 K 在等你吃晚飯。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Old K is waiting for you to have supper.",
-"ja": "老Kが夕食を用意して待っている。"
+"en": "Old K is waiting for you to eat dinner.",
+"ja": "老Kが夕飯を待っている。"
 })
 width = 20
 height = 152
@@ -448,7 +448,7 @@ chapter = &"ch1_kasa"
 next_level = "res://data/levels/ch2_pawnshop.tres"
 skip_flags = PackedStringArray()
 story_triggers = PackedStringArray("ch1_b_dinner")
-hints = PackedStringArray("按 {inventory} 打開背包，武器改裝、道具與文件都在裡面。", "換彈按 {reload}；從單向平台落下要按住 {move_down} 再按 {jump}。")
+hints = PackedStringArray("按 {inventory} 打開背包，武器改裝、道具與文件都在裡面。", "{reload} 換彈。想從平台往下跳，按住 {move_down} 再按 {jump}。")
 layout_path = "res://data/levels/ch1_pawnshop_map.json"
 
 [sub_resource type="Resource" id="Resource_w0hku"]
@@ -462,10 +462,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 店に戻って夕食をとる"
 })
 requires_flag = &"ch1_prologue_exit"
-locked_text = "先試完器材，再跟老 K 收尾。"
+locked_text = "器材還沒試完，試完再找老 K。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Finish testing the equipment, then talk to Old K.",
-"ja": "装備を一通り試してから老Kに話す。"
+"en": "You haven't finished testing the gear. Find Old K when you're done.",
+"ja": "道具の試しがまだ終わっていない。終わったら老Kのところへ。"
 })
 width = 28
 height = 56
@@ -556,10 +556,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 保守通路へ"
 })
 requires_flag = &"ledger_disk_obtained"
-locked_text = "先拿到倉庫的資料盤，維修通道才會開放。"
+locked_text = "維修通道要等你拿到倉庫的資料盤才會開。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Recover the warehouse data disc to open the maintenance passage.",
-"ja": "倉庫のデータディスクを回収すると保守通路が開く。"
+"en": "The service passage opens once you have the warehouse data disk.",
+"ja": "整備通路は、倉庫のデータディスクを手に入れてから開く。"
 })
 height = 56
 
@@ -586,7 +586,7 @@ billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
 skip_flags = PackedStringArray()
 story_triggers = PackedStringArray("ch1_b_roof")
-hints = PackedStringArray("屋頂中間有一條縫，助跑後按 {jump} 跳過去。", "朝左看見對面的屋頂，再跳回去。")
+hints = PackedStringArray("屋頂中間有一條縫，助跑後按 {jump} 跳過去。", "回頭往左看，對面那片屋頂跳得回去。")
 layout_path = "res://data/levels/ch1_rooftop_map.json"
 
 [sub_resource type="Resource" id="Resource_iuc05"]
@@ -605,10 +605,10 @@ localized_prompts = Dictionary[String, String]({
 })
 cinematic_preview_scene = &"ch1_c14_home"
 requires_flag = &"ch1_supper_done"
-locked_text = "先和阿梨說好去留與今晚的帳；不需要先知道地址。"
+locked_text = "先跟阿梨說好要不要留下、今晚的帳怎麼算。地址不問也沒關係。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Settle tonight's bill and talk about staying or leaving with Pear.",
-"ja": "梨と今夜の勘定を済ませ、残るか出るかを話す。"
+"en": "Settle with Pear whether you're staying and how tonight's bill is paid. You don't need her address.",
+"ja": "残るかどうかと今夜の勘定を梨と決めよう。住所は聞かなくてもいい。"
 })
 
 [sub_resource type="Resource" id="Resource_eteqv"]
@@ -714,7 +714,7 @@ localized_prompts = Dictionary[String, String]({
 "en": "{interact} Market",
 "ja": "{interact} 市場"
 })
-locked_text = "收帳人封路。"
+locked_text = "收帳人把路封了。"
 localized_locked_text = Dictionary[String, String]({
 "en": "The debt collectors have blocked the road.",
 "ja": "取り立て屋が道をふさいでいる。"
@@ -754,10 +754,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 保守通路へ"
 })
 requires_flag = &"ledger_disk_obtained"
-locked_text = "先拿到倉庫的資料盤，維修通道才會開放。"
+locked_text = "維修通道要等你拿到倉庫的資料盤才會開。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Recover the warehouse data disc to open the maintenance passage.",
-"ja": "倉庫のデータディスクを回収すると保守通路が開く。"
+"en": "The service passage opens once you have the warehouse data disk.",
+"ja": "整備通路は、倉庫のデータディスクを手に入れてから開く。"
 })
 height = 56
 
@@ -772,10 +772,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 保守通路へ"
 })
 requires_flag = &"ledger_disk_obtained"
-locked_text = "先拿到倉庫的資料盤，維修通道才會開放。"
+locked_text = "維修通道要等你拿到倉庫的資料盤才會開。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Recover the warehouse data disc to open the maintenance passage.",
-"ja": "倉庫のデータディスクを回収すると保守通路が開く。"
+"en": "The service passage opens once you have the warehouse data disk.",
+"ja": "整備通路は、倉庫のデータディスクを手に入れてから開く。"
 })
 height = 56
 
@@ -829,7 +829,7 @@ billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
 skip_flags = PackedStringArray()
 story_triggers = PackedStringArray("ch1_b_street_in", "ch1_b_street_chatter", "ch1_g06_lamp", "ch1_g06_tip_slide", "ch1_g06_tip_blade", "ch1_g06_tip_collector", "ch1_g06_clear")
-hints = PackedStringArray("街上有人發傳單、有人聊天，不是每個人都想打你。", "街角的巷子裡有電話亭，先去備份，死了才有地方醒來。", "前面有清掃兵，靠著箱子瞄準射擊，打完再縮回去。", "子彈到的瞬間才舉盾 {block}，就能把子彈反彈回去。", "敵人頭上出現青色菱形時，按 {melee} 終結他並補回彈藥。", "前面是碼頭倉庫，看門狗睡在大廳深處，走進去再決定要不要叫醒牠。", "往斜下方瞄準，先看清落點。")
+hints = PackedStringArray("街上有人發傳單、有人聊天，不是每個人都想打你。", "街角巷子裡有電話亭，先去備份，不然死了沒地方醒。", "前面有清掃兵。躲在箱子後面，探出來打，打完縮回去。", "等子彈快到了再按 {block} 舉盾，子彈會彈回去。", "敵人頭上亮青色菱形，就按 {melee} 收掉他，還能補子彈。", "前面是碼頭倉庫，看門狗睡在大廳深處，走進去再決定要不要叫醒牠。", "往斜下瞄，看清楚落腳的地方。")
 layout_path = "res://data/levels/ch1_street_map.json"
 
 [sub_resource type="Resource" id="Resource_daerf"]
@@ -843,10 +843,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 上層通路で引き渡しロッカーへ"
 })
 requires_flag = &"ledger_disk_obtained"
-locked_text = "資料盤還在保險箱，取出後再走上層通道。"
+locked_text = "盤還在保險箱裡，拿了再走上層通道。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Take the data disc from the safe before using the upper route.",
-"ja": "先に金庫からデータディスクを取り、上層通路へ進む。"
+"en": "The disk is still in the safe. Take it, then use the upper passage.",
+"ja": "ディスクはまだ金庫の中。取ってから上の通路へ。"
 })
 
 [sub_resource type="Resource" id="Resource_arwtu"]
@@ -907,10 +907,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 保守通路へ"
 })
 requires_flag = &"ledger_disk_obtained"
-locked_text = "先拿到倉庫的資料盤，維修通道才會開放。"
+locked_text = "維修通道要等你拿到倉庫的資料盤才會開。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Recover the warehouse data disc to open the maintenance passage.",
-"ja": "倉庫のデータディスクを回収すると保守通路が開く。"
+"en": "The service passage opens once you have the warehouse data disk.",
+"ja": "整備通路は、倉庫のデータディスクを手に入れてから開く。"
 })
 height = 56
 
@@ -945,7 +945,7 @@ billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
 skip_flags = PackedStringArray()
 story_triggers = PackedStringArray("ch1_g10_disk")
-hints = PackedStringArray("保險箱裡有一片資料盤，拿到後就能從上層通道離開。", "朝左上瞄準，看清踏板再跳。", "取得資料盤後，在空中再按 {jump} 跳上高台；失手會落回這個平台，可再試一次。")
+hints = PackedStringArray("資料盤在保險箱裡，拿到了就從上層通道出去。", "往左上瞄，看清楚踏板在哪再跳。", "拿到盤後，在空中再按一次 {jump} 跳上高台。掉下來也沒關係，這裡可以重跳。")
 layout_path = "res://data/levels/ch1_vault_map.json"
 
 [sub_resource type="Resource" id="Resource_spsgt"]
@@ -1074,7 +1074,7 @@ billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
 skip_flags = PackedStringArray()
 story_triggers = PackedStringArray("ch1_g07_dog", "ch1_g10_pit", "ch1_g10_pit2", "ch1_g10_cross")
-hints = PackedStringArray("留意大廳深處的看門狗，死亡後牠仍會保留部分傷勢。", "打倒看門狗，前方的隔牆才會升起。", "先在電話亭 B2 備份，再往倉庫裡走。", "按 {interact} 操作開關，控制同一頻道的閘門。", "留意牆上的水位刻度，前方水坑會漲水。", "進入前方的倉庫深處，保險箱旁有守衛。", "水梯要折返，先瞄向下一塊踏板。")
+hints = PackedStringArray("大廳深處有看門狗。你死了，牠身上的傷也不會好。", "前面的隔牆要等看門狗倒下才會升起。", "進倉庫前，先在 B2 電話亭備份。", "按 {interact} 扳開關，同一個頻道的閘門會跟著動。", "前面的水坑會漲水，看牆上的刻度。", "倉庫深處的保險箱旁邊有守衛。", "水梯要來回折著爬，每次先瞄好下一塊踏板。")
 layout_path = "res://data/levels/ch1_warehouse_map.json"
 
 [sub_resource type="Resource" id="Resource_wgc5d"]
@@ -5387,16 +5387,16 @@ digests = Dictionary[String, String]({
 "res://data/enemies/watchdog.tres": "87cdaf3a19a2809f388cd46824587c03dbfbb9d35a49a189ee3934a4c4d602cd",
 "res://data/enemies/yong.tres": "154283d88ccef1f3075eeea1d61ba09a1bcc8fbb4e20a8d7eed5bcb3635c4424",
 "res://data/levels/ch1_booth_alley.tres": "15d774f20001087d81e2683fe63beb4473537586a8d8cb1a57d2809dc2c801f9",
-"res://data/levels/ch1_handoff.tres": "3d0c9978522a9f0b0f9c91d794808ed1df7c4938cdebbcee51591d564d42c44c",
-"res://data/levels/ch1_lounge.tres": "cd4ae42c43506296c23cc73ed4bd8a6ed85a6b591843a184414aa3d5c46950b0",
-"res://data/levels/ch1_pawnshop.tres": "1d5b6996ee22998745d678e4fbd740bd00a09be15e5fea47e486a6acb2f48310",
-"res://data/levels/ch1_pawnshop_dawn.tres": "cd07c3fcb1c92f001815ff702754e112783e0156b283528822e5ac6586cd9e12",
-"res://data/levels/ch1_prologue.tres": "143c4f007af12441e3fc6332619cf24bb84f81163638b457b911456c409e334d",
-"res://data/levels/ch1_rooftop.tres": "8e53029653bd423e9f1644dad3768ef0cf013f4845af4238ce7e7ef4f1d94f47",
-"res://data/levels/ch1_stall.tres": "3ff72998d5b9eb8c25e27c4f0774be3817d531116d0c9c37f3a53d5742a5e218",
-"res://data/levels/ch1_street.tres": "dd2ff11d672ad15ff729ecd2d2c3fed0ddba7b796752821f66ed4424a5e9e574",
-"res://data/levels/ch1_vault.tres": "bed3c1eaa6f411ca97c22ef29a42c7f6e00039f449dabd9e72101583a656e2aa",
-"res://data/levels/ch1_warehouse.tres": "a090226a716bcf5dc2f08d2ad9213dc2f517a989e1697e3a5b56c77390aeb9f5",
+"res://data/levels/ch1_handoff.tres": "6e075479593c4624e87b1fd86dcbb7591dda6fa0830b09ff8ec90b4ef54e57c4",
+"res://data/levels/ch1_lounge.tres": "68a487198e300cb3f86443ccf2ad3c587fae059f1e714c6949f2968b7513bbc0",
+"res://data/levels/ch1_pawnshop.tres": "20de6c4fdcc5500f22a6e350967b41d9935eb06b32158230a4e77cad9650c751",
+"res://data/levels/ch1_pawnshop_dawn.tres": "18266c79970714651589dd430cfb0f68bcf60a16ba008da9b9a12701632b9a6d",
+"res://data/levels/ch1_prologue.tres": "1221fab3cac29b7f661ece0e05f5bd5786b98ab794cdc46bab081765d08eb4ca",
+"res://data/levels/ch1_rooftop.tres": "d78e65634a7f49955d80db04182b78a9b615416b228c28e8084a88a38d45b4f5",
+"res://data/levels/ch1_stall.tres": "458af9b5fc600614727577606b70ba9114cf08656202141ee2d785810f604bb2",
+"res://data/levels/ch1_street.tres": "0ac76b39baca0c8b3e4431497864125f3853b2e9da65413ed281736d1bfa8107",
+"res://data/levels/ch1_vault.tres": "4fdb381c694506100692e643983638718902447d43c45e6a3b3fd77178174a34",
+"res://data/levels/ch1_warehouse.tres": "d4a1a767b06c343aebf5bff47f7aadf6008572b0100236b7b4d1ad58270bcd73",
 "res://data/levels/ch2_ali_home.tres": "afcc17be922a00a813d6f0ebc543ff72ce049fbc1e95ce0af67c98d2903cfc28",
 "res://data/levels/ch2_harbor_street.tres": "0bbf6a88779506d22d0c95b7a07cfbc54dc6aa483e2de5c054aae24bbdf83782",
 "res://data/levels/ch2_ledger_front.tres": "b26f0487ece6641e62f0684666f688b159f26639b610bbe3936273c895ff1575",
@@ -5635,7 +5635,7 @@ digests = Dictionary[String, String]({
 "res://data/props/gate_custodian.tres": "a54aca54f187d24a1288424c30cec73745d1611e9b1c111c41c08fe8135950a0",
 "res://data/props/glass_wall.tres": "89b33bec9c9f5c73a133bbddf3eb18947603e4a0cf9ad2a8a3239b36d7cecb5f",
 "res://data/props/hiding_spot.tres": "0064f3f4566d04615cbca984f6c51797b9b856531e70e2cceb8e5ecbcde85c7c",
-"res://data/props/latch_door.tres": "b0b73473ec079ad232e0476e7331401a8b3fcbfa7adc1755bae78e9a40060f9e",
+"res://data/props/latch_door.tres": "c3d9ade59bdcb217786e417454cb48d16a75db8f121d665f8dc8db9552367520",
 "res://data/props/lift.tres": "507685cf61aa02e6391a4a33f501448429ece90bd6aa3974ac970525575576e3",
 "res://data/props/lift_tall.tres": "b6c19c44dd24c43a91fdc6a4c789fc7f1ad91db7ac2b3df5c60ae0e568882113",
 "res://data/props/live_cable.tres": "c31e192cce0fbf92b8d4716f97de549308ca9646609d07e57578d3992abfe18c",

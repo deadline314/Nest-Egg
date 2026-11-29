@@ -24,8 +24,8 @@ id = &"wh_upper"
 target_level = "res://data/levels/ch1_handoff.tres"
 target_portal = &"handoff_arrival"
 requires_flag = &"ledger_disk_obtained"
-locked_text = "資料盤還在保險箱，取出後再走上層通道。"
-localized_locked_text = Dictionary[String, String]({"en": "Take the data disc from the safe before using the upper route.", "ja": "先に金庫からデータディスクを取り、上層通路へ進む。"})
+locked_text = "盤還在保險箱裡，拿了再走上層通道。"
+localized_locked_text = Dictionary[String, String]({"en": "The disk is still in the safe. Take it, then use the upper passage.", "ja": "ディスクはまだ金庫の中。取ってから上の通路へ。"})
 prompt = "{interact} 上層通道：前往館外交接櫃"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Take the upper route to the handover locker", "ja": "{interact} 上層通路で引き渡しロッカーへ"})
 style = "door"
@@ -46,8 +46,8 @@ id = &"vault_street"
 target_level = "res://data/levels/ch1_street.tres"
 target_portal = &"street_vault"
 requires_flag = &"ledger_disk_obtained"
-locked_text = "先拿到倉庫的資料盤，維修通道才會開放。"
-localized_locked_text = Dictionary[String, String]({"en": "Recover the warehouse data disc to open the maintenance passage.", "ja": "倉庫のデータディスクを回収すると保守通路が開く。"})
+locked_text = "維修通道要等你拿到倉庫的資料盤才會開。"
+localized_locked_text = Dictionary[String, String]({"en": "The service passage opens once you have the warehouse data disk.", "ja": "整備通路は、倉庫のデータディスクを手に入れてから開く。"})
 prompt = "{interact} 走維修通道"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Take the maintenance passage", "ja": "{interact} 保守通路へ"})
 width = 24
@@ -84,7 +84,7 @@ legend = Dictionary[String, Resource]({
 "σ": ExtResource("14_steam_valve"),
 "↞": SubResource("Resource_2")
 })
-hints = PackedStringArray("保險箱裡有一片資料盤，拿到後就能從上層通道離開。", "朝左上瞄準，看清踏板再跳。", "取得資料盤後，在空中再按 {jump} 跳上高台；失手會落回這個平台，可再試一次。")
+hints = PackedStringArray("資料盤在保險箱裡，拿到了就從上層通道出去。", "往左上瞄，看清楚踏板在哪再跳。", "拿到盤後，在空中再按一次 {jump} 跳上高台。掉下來也沒關係，這裡可以重跳。")
 chapter = &"ch1_kasa"
 persistent_world = true
 show_chapter_card = false

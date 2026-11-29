@@ -78,16 +78,16 @@ func _load_all() -> void:
 func _test_traversal_hints() -> void:
 	var street: LevelLayout = _layouts["street"]
 	check(street.hints.any(func(hint: Dictionary) -> bool:
-		return hint["position"] == Vector2(1912, 512) and hint["text"] == "往斜下方瞄準，先看清落點。"),
+		return hint["position"] == Vector2(1912, 512) and hint["text"] == "往斜下瞄，看清楚落腳的地方。"),
 			"the street teaches how to see the landing before the first large terrace drop")
 	check(_layouts["rooftop"].hints.any(func(hint: Dictionary) -> bool:
-		return hint["position"] == Vector2(520, 800) and hint["text"] == "朝左看見對面的屋頂，再跳回去。"),
+		return hint["position"] == Vector2(520, 800) and hint["text"] == "回頭往左看，對面那片屋頂跳得回去。"),
 			"the roof return sign is at the right-hand approach")
 	check(_layouts["warehouse"].hints.any(func(hint: Dictionary) -> bool:
-		return hint["position"] == Vector2(2328, 656) and hint["text"] == "水梯要折返，先瞄向下一塊踏板。"),
+		return hint["position"] == Vector2(2328, 656) and hint["text"] == "水梯要來回折著爬，每次先瞄好下一塊踏板。"),
 			"the stair sign is on the first right-hand shelf")
 	check(_layouts["vault"].hints.any(func(hint: Dictionary) -> bool:
-		return hint["position"] == Vector2(264, 656) and hint["text"] == "朝左上瞄準，看清踏板再跳。"),
+		return hint["position"] == Vector2(264, 656) and hint["text"] == "往左上瞄，看清楚踏板在哪再跳。"),
 			"the vault sign is on the right-hand shelf before the first backward jump")
 
 
