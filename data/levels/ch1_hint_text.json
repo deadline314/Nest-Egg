@@ -3,88 +3,88 @@
     "en": "Press {inventory} for weapons, upgrades, items, and documents.",
     "ja": "{inventory} で武器、改造、アイテム、書類を確認できます。"
   },
-  "換彈按 {reload}；從單向平台落下要按住 {move_down} 再按 {jump}。": {
-    "en": "Reload with {reload}. Hold {move_down} and press {jump} to drop through a platform.",
-    "ja": "{reload} でリロード。足場を降りるには {move_down} を押しながら {jump}。"
+  "{reload} 換彈。想從平台往下跳，按住 {move_down} 再按 {jump}。": {
+    "en": "{reload} reloads. To drop through a platform, hold {move_down} and press {jump}.",
+    "ja": "{reload} でリロード。足場から下りたいときは {move_down} を押しながら {jump}。"
   },
   "屋頂中間有一條縫，助跑後按 {jump} 跳過去。": {
     "en": "Take a run-up, then press {jump} to clear the roof gap.",
     "ja": "助走をつけて {jump} で屋上のすき間を跳び越えます。"
   },
-  "朝左看見對面的屋頂，再跳回去。": {
-    "en": "Look left to find the other roof, then jump back.",
-    "ja": "左を向いて向こうの屋上を確認し、跳び戻ります。"
+  "回頭往左看，對面那片屋頂跳得回去。": {
+    "en": "Turn and look left. You can jump back to that roof.",
+    "ja": "左を振り返れば、向こうの屋上に跳んで戻れる。"
   },
   "街上有人發傳單、有人聊天，不是每個人都想打你。": {
     "en": "Some people here hand out flyers or just talk. You can approach them.",
     "ja": "通りにはビラを配る人や話をする人もいます。近づいて大丈夫です。"
   },
-  "街角的巷子裡有電話亭，先去備份，死了才有地方醒來。": {
-    "en": "Back up at the alley phone booth to revive there.",
-    "ja": "路地の電話ボックスでバックアップしておくと、そこで復活できます。"
+  "街角巷子裡有電話亭，先去備份，不然死了沒地方醒。": {
+    "en": "There's a phone booth in the alley on the corner. Back up there first, or you'll have nowhere to wake up.",
+    "ja": "角の路地に電話ボックスがある。先に保存しておかないと、死んだとき目覚める場所がない。"
   },
-  "前面有清掃兵，靠著箱子瞄準射擊，打完再縮回去。": {
-    "en": "Sweepers ahead. Fire from the crates, then duck back into cover.",
-    "ja": "この先に清掃兵。木箱を盾に撃ち、すぐに身を隠しましょう。"
+  "前面有清掃兵。躲在箱子後面，探出來打，打完縮回去。": {
+    "en": "Sweepers ahead. Stay behind the crates, lean out to shoot, then duck back.",
+    "ja": "この先に清掃兵がいる。箱の陰から顔を出して撃ち、撃ったら引っ込む。"
   },
-  "子彈到的瞬間才舉盾 {block}，就能把子彈反彈回去。": {
-    "en": "At impact, {block} reflects shots.",
-    "ja": "着弾直前の {block} で弾を反射。"
+  "等子彈快到了再按 {block} 舉盾，子彈會彈回去。": {
+    "en": "Wait until the bullet's almost on you, then raise your shield with {block}. It bounces back.",
+    "ja": "弾が届く直前に {block} で盾を上げると、弾が跳ね返る。"
   },
-  "敵人頭上出現青色菱形時，按 {melee} 終結他並補回彈藥。": {
-    "en": "Press {melee} when a cyan diamond appears above an enemy to finish them and recover ammo.",
-    "ja": "敵の頭上に水色のひし形が出たら {melee}。とどめを刺して弾薬を補充できます。"
+  "敵人頭上亮青色菱形，就按 {melee} 收掉他，還能補子彈。": {
+    "en": "When a cyan diamond lights up over an enemy, press {melee} to finish them and get ammo back.",
+    "ja": "敵の頭上に青いひし形が出たら {melee} でとどめ。弾も戻ってくる。"
   },
   "前面是碼頭倉庫，看門狗睡在大廳深處，走進去再決定要不要叫醒牠。": {
     "en": "Dock warehouse ahead. The Watchdog is asleep deeper inside.",
     "ja": "この先は埠頭倉庫。番犬はホールの奥で眠っています。"
   },
-  "往斜下方瞄準，先看清落點。": {
-    "en": "Aim down at an angle to see where you will land.",
-    "ja": "斜め下に照準を合わせ、着地点を確認しましょう。"
+  "往斜下瞄，看清楚落腳的地方。": {
+    "en": "Aim down and ahead. See where you'll land.",
+    "ja": "斜め下を狙って、着地する場所をよく見て。"
   },
   "按 {interact} 在電話亭備份，死了會從最近的電話亭醒來。": {
     "en": "Press {interact} at a booth to back up. You revive at your latest booth.",
     "ja": "電話ボックスで {interact} を押してバックアップ。最後に使ったボックスで復活します。"
   },
-  "留意大廳深處的看門狗，死亡後牠仍會保留部分傷勢。": {
-    "en": "The Watchdog waits deeper in the hall. Some of its damage carries over if you die.",
-    "ja": "ホールの奥に番犬がいます。倒されても番犬には一部のダメージが残ります。"
+  "大廳深處有看門狗。你死了，牠身上的傷也不會好。": {
+    "en": "The watchdog is deep in the hall. If you die, its wounds don't heal.",
+    "ja": "ホールの奥に番犬がいる。こっちが死んでも、あいつの傷は治らない。"
   },
-  "打倒看門狗，前方的隔牆才會升起。": {
-    "en": "Defeat the Watchdog to raise the partition.",
-    "ja": "番犬を倒すと、前方の仕切りが上がります。"
+  "前面的隔牆要等看門狗倒下才會升起。": {
+    "en": "The wall ahead only rises once the watchdog goes down.",
+    "ja": "前の隔壁は、番犬を倒すまで上がらない。"
   },
-  "先在電話亭 B2 備份，再往倉庫裡走。": {
-    "en": "Back up at phone booth B2 before going deeper into the warehouse.",
-    "ja": "倉庫の奥へ進む前に、電話ボックス B2 でバックアップしましょう。"
+  "進倉庫前，先在 B2 電話亭備份。": {
+    "en": "Back up at phone booth B2 before you head into the warehouse.",
+    "ja": "倉庫に入る前に、B2 の電話ボックスで保存しておこう。"
   },
-  "按 {interact} 操作開關，控制同一頻道的閘門。": {
-    "en": "Press {interact} at the switch to operate its linked gate.",
-    "ja": "{interact} でスイッチを操作すると、連動するゲートが動きます。"
+  "按 {interact} 扳開關，同一個頻道的閘門會跟著動。": {
+    "en": "Press {interact} to throw the switch. Gates on the same channel move with it.",
+    "ja": "{interact} でスイッチを入れると、同じチャンネルの水門が動く。"
   },
-  "留意牆上的水位刻度，前方水坑會漲水。": {
-    "en": "Watch the marks on the wall. The water ahead will rise.",
-    "ja": "壁の水位目盛りに注目。この先の水位は上がります。"
+  "前面的水坑會漲水，看牆上的刻度。": {
+    "en": "The pit ahead floods. Watch the marks on the wall.",
+    "ja": "この先の穴は水が上がる。壁の目盛りを見て。"
   },
-  "進入前方的倉庫深處，保險箱旁有守衛。": {
-    "en": "A guard watches the safe deeper in the warehouse.",
-    "ja": "倉庫の奥では、守衛が金庫を見張っています。"
+  "倉庫深處的保險箱旁邊有守衛。": {
+    "en": "There are guards by the safe deep in the warehouse.",
+    "ja": "倉庫の奥、金庫のそばに見張りがいる。"
   },
-  "水梯要折返，先瞄向下一塊踏板。": {
-    "en": "The water stairs double back. Aim at the next ledge before jumping.",
-    "ja": "水路の足場は折り返します。次の足場に照準を合わせてから跳びましょう。"
+  "水梯要來回折著爬，每次先瞄好下一塊踏板。": {
+    "en": "The water ladder zigzags. Aim at the next plate each time before you jump.",
+    "ja": "水のはしごは折り返しながら登る。毎回、次の踏み板を狙ってから。"
   },
-  "保險箱裡有一片資料盤，拿到後就能從上層通道離開。": {
-    "en": "Take the data disk from the safe, then leave through the upper passage.",
-    "ja": "金庫からデータディスクを取り、上の通路から出ましょう。"
+  "資料盤在保險箱裡，拿到了就從上層通道出去。": {
+    "en": "The data disk is in the safe. Once you have it, leave by the upper passage.",
+    "ja": "データディスクは金庫の中。取ったら上の通路から出よう。"
   },
-  "朝左上瞄準，看清踏板再跳。": {
-    "en": "Aim up-left to spot the ledge before jumping.",
-    "ja": "左上に照準を合わせ、足場を確認してから跳びましょう。"
+  "往左上瞄，看清楚踏板在哪再跳。": {
+    "en": "Aim up and left. Find the plate before you jump.",
+    "ja": "左上を狙って、踏み板の位置を確かめてから跳ぼう。"
   },
-  "取得資料盤後，在空中再按 {jump} 跳上高台；失手會落回這個平台，可再試一次。": {
-    "en": "With the disk, press {jump} again in midair to reach the ledge. You can retry from here.",
-    "ja": "ディスクを取ったら、空中でもう一度 {jump} で高い足場へ。失敗してもここからやり直せます。"
+  "拿到盤後，在空中再按一次 {jump} 跳上高台。掉下來也沒關係，這裡可以重跳。": {
+    "en": "After you get the disk, press {jump} again in midair to reach the ledge. If you fall, you land back here and can try again.",
+    "ja": "ディスクを取ったら、空中でもう一度 {jump} で高台へ。落ちてもここに戻るから、またやり直せる。"
   }
 }

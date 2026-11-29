@@ -100,7 +100,7 @@
 		},
 		"res://data/levels/ch1_handoff.tres": {
 			"layout": "res://data/levels/ch1_handoff_map.json",
-			"level_sha256": "3d0c9978522a9f0b0f9c91d794808ed1df7c4938cdebbcee51591d564d42c44c",
+			"level_sha256": "6e075479593c4624e87b1fd86dcbb7591dda6fa0830b09ff8ec90b4ef54e57c4",
 			"layout_sha256": "2f1885eb87eff78733d6dc6db6a23e21f1b9e6d4758aaf78c0a033b133e3481c",
 			"paths": {
 				"res://art/environment/scene_props/handoff/handoff__commission_cabinet.png": true,
@@ -185,7 +185,7 @@
 		},
 		"res://data/levels/ch1_lounge.tres": {
 			"layout": "res://data/levels/ch1_lounge_map.json",
-			"level_sha256": "cd4ae42c43506296c23cc73ed4bd8a6ed85a6b591843a184414aa3d5c46950b0",
+			"level_sha256": "68a487198e300cb3f86443ccf2ad3c587fae059f1e714c6949f2968b7513bbc0",
 			"layout_sha256": "ba72bd6fb88967dfedda8f65abee8f75016ed28936c04c460b80cf32a2b7f1ca",
 			"paths": {
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__booth_sofa.png": true,
@@ -264,7 +264,7 @@
 		},
 		"res://data/levels/ch1_pawnshop.tres": {
 			"layout": "res://data/levels/ch1_pawnshop_map.json",
-			"level_sha256": "1d5b6996ee22998745d678e4fbd740bd00a09be15e5fea47e486a6acb2f48310",
+			"level_sha256": "20de6c4fdcc5500f22a6e350967b41d9935eb06b32158230a4e77cad9650c751",
 			"layout_sha256": "e55dad92cb8f2a62af7fcfa380caa76e292b676dcb2da0ce8dcd63b806d0673d",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_shelf.png": true,
@@ -406,7 +406,7 @@
 		},
 		"res://data/levels/ch1_pawnshop_dawn.tres": {
 			"layout": "res://data/levels/ch1_pawnshop_map.json",
-			"level_sha256": "cd07c3fcb1c92f001815ff702754e112783e0156b283528822e5ac6586cd9e12",
+			"level_sha256": "18266c79970714651589dd430cfb0f68bcf60a16ba008da9b9a12701632b9a6d",
 			"layout_sha256": "e55dad92cb8f2a62af7fcfa380caa76e292b676dcb2da0ce8dcd63b806d0673d",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_shelf.png": true,
@@ -548,7 +548,7 @@
 		},
 		"res://data/levels/ch1_prologue.tres": {
 			"layout": "res://data/levels/ch1_prologue_map.json",
-			"level_sha256": "143c4f007af12441e3fc6332619cf24bb84f81163638b457b911456c409e334d",
+			"level_sha256": "1221fab3cac29b7f661ece0e05f5bd5786b98ab794cdc46bab081765d08eb4ca",
 			"layout_sha256": "65c2a347c6869b5a56e61161af5b62095f5b6fecd094a84ddbcd48778ffdbe1f",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand.png": true,
@@ -666,7 +666,7 @@
 		},
 		"res://data/levels/ch1_rooftop.tres": {
 			"layout": "res://data/levels/ch1_rooftop_map.json",
-			"level_sha256": "8e53029653bd423e9f1644dad3768ef0cf013f4845af4238ce7e7ef4f1d94f47",
+			"level_sha256": "d78e65634a7f49955d80db04182b78a9b615416b228c28e8084a88a38d45b4f5",
 			"layout_sha256": "d09f346730fda308c48ef3015a4dbe446caec23103e179f38d0869cec07a22bc",
 			"paths": {
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut.png": true,
@@ -769,7 +769,7 @@
 		},
 		"res://data/levels/ch1_stall.tres": {
 			"layout": "res://data/levels/ch1_stall_map.json",
-			"level_sha256": "3ff72998d5b9eb8c25e27c4f0774be3817d531116d0c9c37f3a53d5742a5e218",
+			"level_sha256": "458af9b5fc600614727577606b70ba9114cf08656202141ee2d785810f604bb2",
 			"layout_sha256": "90e3fb65d489ec9aae584b2ae63cbc0fae52fc2e18e36966a17d3157dc7d7d61",
 			"paths": {
 				"res://art/environment/scene_props/common/common__chipped_bowl.png": true,
@@ -860,7 +860,7 @@
 		},
 		"res://data/levels/ch1_street.tres": {
 			"layout": "res://data/levels/ch1_street_map.json",
-			"level_sha256": "dd2ff11d672ad15ff729ecd2d2c3fed0ddba7b796752821f66ed4424a5e9e574",
+			"level_sha256": "0ac76b39baca0c8b3e4431497864125f3853b2e9da65413ed281736d1bfa8107",
 			"layout_sha256": "c96098f5a1148733809107e3551bbe14e15a7c79f06d78d831cdfdb4a9e75d35",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__fish_cart.png": true,
@@ -1066,7 +1066,7 @@
 		},
 		"res://data/levels/ch1_vault.tres": {
 			"layout": "res://data/levels/ch1_vault_map.json",
-			"level_sha256": "bed3c1eaa6f411ca97c22ef29a42c7f6e00039f449dabd9e72101583a656e2aa",
+			"level_sha256": "4fdb381c694506100692e643983638718902447d43c45e6a3b3fd77178174a34",
 			"layout_sha256": "ae28c1559bec475e0e8cbd06cdcae40fcd748b05bdd25da5dc03106711ed5cc3",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__open_container.png": true,
@@ -1204,7 +1204,7 @@
 		},
 		"res://data/levels/ch1_warehouse.tres": {
 			"layout": "res://data/levels/ch1_warehouse_map.json",
-			"level_sha256": "a090226a716bcf5dc2f08d2ad9213dc2f517a989e1697e3a5b56c77390aeb9f5",
+			"level_sha256": "d4a1a767b06c343aebf5bff47f7aadf6008572b0100236b7b4d1ad58270bcd73",
 			"layout_sha256": "f4aaafadfe28c36b29f2f1c361c7154245af326d223628f416dd0e7a0a053a92",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock.png": true,

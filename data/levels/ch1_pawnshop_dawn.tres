@@ -24,8 +24,8 @@ id = &"pawn_front"
 target_level = "res://data/levels/ch1_street.tres"
 target_portal = &"street_home"
 requires_flag = &"ch1_heard_brief"
-locked_text = "先去屋頂：鷺在等你。"
-localized_locked_text = Dictionary[String, String]({"en": "Egret is waiting on the rooftop.", "ja": "鷺が屋上で待っている。"})
+locked_text = "鷺在屋頂等你，先上去。"
+localized_locked_text = Dictionary[String, String]({"en": "Egret is waiting on the rooftop. Go up first.", "ja": "鷺が屋上で待っている。先に上がろう。"})
 prompt = "{interact} 出門"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Go outside", "ja": "{interact} 外に出る"})
 style = "door"
@@ -47,8 +47,8 @@ id = &"pawn_stairs"
 target_level = "res://data/levels/ch1_rooftop.tres"
 target_portal = &"roof_stairs"
 requires_flag = &"ch1_dinner_done"
-locked_text = "先吃晚飯。老 K 在等。"
-localized_locked_text = Dictionary[String, String]({"en": "Old K is waiting for you to have supper.", "ja": "老Kが夕食を用意して待っている。"})
+locked_text = "老 K 在等你吃晚飯。"
+localized_locked_text = Dictionary[String, String]({"en": "Old K is waiting for you to eat dinner.", "ja": "老Kが夕飯を待っている。"})
 prompt = "{interact} 上屋頂"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Go to the rooftop", "ja": "{interact} 屋上へ上がる"})
 width = 20
@@ -85,7 +85,7 @@ legend = Dictionary[String, Resource]({
 "ⓡ": ExtResource("13_ch1_label_raincoat"),
 "ⓦ": ExtResource("14_ch1_label_watch")
 })
-hints = PackedStringArray("按 {inventory} 打開背包，武器改裝、道具與文件都在裡面。", "換彈按 {reload}；從單向平台落下要按住 {move_down} 再按 {jump}。")
+hints = PackedStringArray("按 {inventory} 打開背包，武器改裝、道具與文件都在裡面。", "{reload} 換彈。想從平台往下跳，按住 {move_down} 再按 {jump}。")
 chapter = &"ch1_kasa"
 persistent_world = true
 show_chapter_card = false

@@ -98,9 +98,9 @@ AREA = lambda name: f'res://data/levels/{PREFIX}_{name}.tres'  # noqa: E731
 PORTALS = {
     # 當舖
     'F': dict(id='pawn_front', to=AREA('street'), target='street_home', mode=0, prompt='{interact} 出門', style='door',
-              requires='ch1_heard_brief', locked='先去屋頂：鷺在等你。'),
+              requires='ch1_heard_brief', locked='鷺在屋頂等你，先上去。'),
     'S': dict(id='pawn_stairs', to=AREA('rooftop'), target='roof_stairs', mode=0, prompt='{interact} 上屋頂', style='ladder', w=20, h=152,
-              requires='ch1_dinner_done', locked='先吃晚飯。老 K 在等。'),
+              requires='ch1_dinner_done', locked='老 K 在等你吃晚飯。'),
     # 鐵門的圖就是擺設 basement_door__locked_iron_door，出入口只留互動範圍，不再疊一個門框。
     'K': dict(id='pawn_basement', to='', target='', mode=0, prompt='{interact} 地下室', locked='地下室正在漏水，請別開門。', style='hidden', w=32, h=48),
     # 屋頂
@@ -108,7 +108,7 @@ PORTALS = {
     # 街道
     'h': dict(id='street_home', to=AREA('pawnshop'), target='pawn_front', mode=0, prompt='{interact} 回當舖', style='door'),
     'j': dict(id='street_booth', to=AREA('booth_alley'), target='booth_street', mode=0, prompt='{interact} 電話亭巷', style='road', w=28, h=44),
-    'm': dict(id='street_market', to='', target='', mode=0, prompt='{interact} 市集', locked='收帳人封路。', style='road', w=28, h=44),
+    'm': dict(id='street_market', to='', target='', mode=0, prompt='{interact} 市集', locked='收帳人把路封了。', style='road', w=28, h=44),
     'N': dict(id='street_warehouse', to=AREA('warehouse'), target='wh_street', mode=0, prompt='{interact} 碼頭倉庫', style='door', w=28, h=48),
     # 電話亭巷
     'J': dict(id='booth_street', to=AREA('street'), target='street_booth', mode=1, prompt='', style='road', w=20, h=44),
@@ -118,21 +118,21 @@ PORTALS = {
     # 倉庫深處（保險庫與上層走道）
     'M': dict(id='vault_prev', to=AREA('warehouse'), target='wh_vault', mode=1, prompt='', style='road', w=20, h=44),
     'L': dict(id='wh_upper', to=AREA('handoff'), target='handoff_arrival', mode=0, prompt='{interact} 上層通道：前往館外交接櫃', style='door',
-              requires='ledger_disk_obtained', locked='資料盤還在保險箱，取出後再走上層通道。'),
+              requires='ledger_disk_obtained', locked='盤還在保險箱裡，拿了再走上層通道。'),
     # 序章：試完器材後從工作桌旁的門回店裡吃晚飯（略過序章也從這裡走）
     '⇥': dict(id='prologue_exit', to=AREA('pawnshop'), target='pawn_front', mode=0, prompt='{interact} 回店裡吃晚飯', style='door', w=28, h=56,
-              requires='ch1_prologue_exit', locked='先試完器材，再跟老 K 收尾。'),
+              requires='ch1_prologue_exit', locked='器材還沒試完，試完再找老 K。'),
     # 復原館外的交接櫃
     '↳': dict(id='handoff_arrival', to=AREA('vault'), target='wh_upper', mode=0, prompt='{interact} 返回倉庫上層', style='road', w=24, h=44),
     '↦': dict(id='handoff_lounge', to=AREA('lounge'), target='lounge_handoff', mode=0, prompt='{interact} 進復原館', style='door', w=28, h=72,
-              requires='ch1_handoff_done', locked='先在藍燈櫃交盤、取回執並保留摘要，再進店歇腳。'),
+              requires='ch1_handoff_done', locked='先到藍燈櫃把盤交了，回執跟摘要都拿好，再進店。'),
     # 復原館
     '↩': dict(id='lounge_handoff', to=AREA('handoff'), target='handoff_lounge', mode=0, prompt='{interact} 回館外交接櫃', style='door', w=24, h=72),
     'G': dict(id='lounge_exit', to=AREA('stall'), target='', mode=1, prompt='', style='road', w=20, h=44,
-              requires='ch1_lounge_evening_done', locked='先和阿梨說完今晚的話，再去門外麵攤。'),
+              requires='ch1_lounge_evening_done', locked='阿梨還有話跟你說，聊完再去門外的麵攤。'),
     # 宵夜麵攤
     'Z': dict(id='stall_home', to=AREA('pawnshop_dawn'), target='pawn_front', mode=0, prompt='{interact} 回當舖', style='door', preview='ch1_c14_home',
-              requires='ch1_supper_done', locked='先和阿梨說好去留與今晚的帳；不需要先知道地址。'),
+              requires='ch1_supper_done', locked='先跟阿梨說好要不要留下、今晚的帳怎麼算。地址不問也沒關係。'),
 }
 
 # 序章訓練站（TrainingData）：字元 -> (檔名, 種類, 提示, 前置旗標, 完成旗標, 完成場景, 範圍, 高度, 額外欄位)
@@ -654,7 +654,7 @@ def build_pawnshop():
     a.stand(79, '⒰')
     # 後空地（教學）x=1～30
     # BG-22：移動、跳、射擊、近戰、格擋、衝刺都在序章練過；後空地只留序章沒教的換彈與落下平台。
-    a.hint(28, '換彈按 {reload}；從單向平台落下要按住 {move_down} 再按 {jump}。')
+    a.hint(28, '{reload} 換彈。想從平台往下跳，按住 {move_down} 再按 {jump}。')
     a.stand(5, 'x')
     a.stand(9, 'x')
     a.put(14, 15, 'u')
@@ -720,11 +720,11 @@ def _build_street_v1():
     a.hint(10, '街上有人發傳單、有人聊天，不是每個人都想打你。')
     a.stand(22, 'f')
     a.stand(34, 'j')
-    a.hint(38, '街角的巷子裡有電話亭，先去備份，死了才有地方醒來。')
+    a.hint(38, '街角巷子裡有電話亭，先去備份，不然死了沒地方醒。')
     # 重要通訊會暫停移動，放在攀跳前的安全平地。
     a.trigger(40, 'ch1_g06_lamp')
     # 掩護教學（x=49～70）
-    a.hint(52, '前面有清掃兵，靠著箱子瞄準射擊，打完再縮回去。')
+    a.hint(52, '前面有清掃兵。躲在箱子後面，探出來打，打完縮回去。')
     a.block(58, 59, 18, 19)
     a.encounter('接觸', 62, 70, [(66, 'g')])
     # 高台（x=72～86）：抬頭瞄準
@@ -733,7 +733,7 @@ def _build_street_v1():
     a.encounter('高台', 76, 86, [(78, 'g', 15), (84, 'g')])
     # 格擋（x=84～90）
     a.trigger(82, 'ch1_g06_tip_slide')
-    a.hint(86, '子彈到的瞬間才舉盾 {block}，就能把子彈反彈回去。')
+    a.hint(86, '等子彈快到了再按 {block} 舉盾，子彈會彈回去。')
     a.block(88, 88, 18, 19)
     a.encounter('格擋', 89, 90, [(90, 'k')])
     # 鎖場「街心」（x=92～118）：兩層平台與一架無人機，增援一名槍手
@@ -745,7 +745,7 @@ def _build_street_v1():
     a.stand(121, 'i')
     # 近戰與高路（x=122～147）
     a.trigger(120, 'ch1_g06_tip_blade')
-    a.hint(123, '敵人頭上出現青色菱形時，按 {melee} 終結他並補回彈藥。')
+    a.hint(123, '敵人頭上亮青色菱形，就按 {melee} 收掉他，還能補子彈。')
     a.block(127, 128, 18, 19)
     a.encounter('近戰', 124, 140, [(133, 'b'), (138, 'g')])
     a.platform(122, 125, 16)
@@ -853,7 +853,7 @@ def build_warehouse_full():
     # 前廳（看門狗廳）x=1～72
     a.stand(3, 'O')
     a.stand(4, 'P')
-    a.hint(7, '留意大廳深處的看門狗，死亡後牠仍會保留部分傷勢。')
+    a.hint(7, '大廳深處有看門狗。你死了，牠身上的傷也不會好。')
     a.trigger(10, 'ch1_g07_dog')
     a.stand(9, 'i')
     a.block(14, 19, 14, 16)       # 貨櫃（掩護與平台）
@@ -871,7 +871,7 @@ def build_warehouse_full():
     a.stand(28, 'c')
     a.stand(66, 'c')
     a.stand(68, 'c')
-    a.hint(70, '打倒看門狗，前方的隔牆才會升起。')
+    a.hint(70, '前面的隔牆要等看門狗倒下才會升起。')
     a.stand(73, 'v')
     a.prop('dock_warehouse__watchdog_dock', 58)
     # 場地投擲物（NE-254）：看門狗地盤兩側各一個油桶（丟進地盤或趁牠撲過來時射爆），閘門廳前有鐵管、箱子與高處的水泥塊。
@@ -887,11 +887,11 @@ def build_warehouse_full():
     a.prop('dock_warehouse__rotating_beacon', 52)
     # 閘門廳 x=74～160
     a.stand(77, 'C')
-    a.hint(80, '先在電話亭 B2 備份，再往倉庫裡走。')
+    a.hint(80, '進倉庫前，先在 B2 電話亭備份。')
     a.stand(83, 'A')
     a.stand(84, 'l')
     a.stand(90, 'a')
-    a.hint(92, '按 {interact} 操作開關，控制同一頻道的閘門。')
+    a.hint(92, '按 {interact} 扳開關，同一個頻道的閘門會跟著動。')
     a.encounter('開關守衛', 93, 96, [(95, 'b')])
     a.stand(108, 'D')   # NE-254：閘門廳的油桶與箱子，給後面兩名清掃兵
     a.stand(110, '%')
@@ -905,7 +905,7 @@ def build_warehouse_full():
     a.stand(112, 'r')
     a.stand(113, 'c')
     a.encounter('坑前', 114, 116, [(114, 'b'), (116, 'k')])
-    a.hint(115, '留意牆上的水位刻度，前方水坑會漲水。')
+    a.hint(115, '前面的水坑會漲水，看牆上的刻度。')
     a.trigger(117, 'ch1_g10_pit')
     a.trigger(119, 'ch1_g10_pit2')
     # 水坑：寬 11（x=118～128）、深 6（列 17～22），坑底在第 23 列
@@ -927,7 +927,7 @@ def build_warehouse_full():
     a.encounter('保險箱守衛', 142, 166, [(157, 'z'), (148, 'k')], reinforcements=['b'], lock=True, slug='vault', gate_h=13,
                 start_text='有人看守保險箱，小心。', clear_text='保險箱安全了', start_scene='ch1_k_vault')
     a.stand(160, 'y')
-    a.hint(156, '保險箱裡有一片資料盤，拿到後就能從上層通道離開。')
+    a.hint(156, '資料盤在保險箱裡，拿到了就從上層通道出去。')
     a.stand(146, 'c')
     a.stand(167, 'i')
     a.trigger(168, 'ch1_g10_disk')
@@ -1025,7 +1025,7 @@ def _build_warehouse_pair_v1():
     front.zone(19, 'warehouse_interior', blend=10)
     back.zone(0, 'warehouse_interior')
     front.stand(front.w - 4, 'U')
-    front.hint(front.w - 9, '進入前方的倉庫深處，保險箱旁有守衛。')
+    front.hint(front.w - 9, '倉庫深處的保險箱旁邊有守衛。')
     back.stand(3, 'M')
     back.stand(4, 'P')
     back.stand(7, 'C')
@@ -1743,7 +1743,7 @@ def _v2_area(old):
         PORTALS[char] = dict(id=portal['id'], to='res://data/levels/' + portal['target_level'] + '.tres',
                             target=portal['target_portal'], requires=portal['requires_flag'], mode=0,
                             prompt=portal.get('prompt', '{interact} 走維修通道'),
-                            locked=portal.get('locked', '先拿到倉庫的資料盤，維修通道才會開放。' if portal['requires_flag'] else ''),
+                            locked=portal.get('locked', '維修通道要等你拿到倉庫的資料盤才會開。' if portal['requires_flag'] else ''),
                             style=portal.get('style', 'door'), w=portal.get('w', 24), h=portal.get('h', 56))
         area.put(*portal['cell'], char)
     return area
@@ -1792,7 +1792,7 @@ def build_warehouse_pair():
                                 ('gate_b',112,48,'flood_b'),('gate_c',133,48,'flood_c')]:
         front.route_gate(name, (x,x,y-9,y), mechanism=channel)
     front.route_platform('flood_raft', (118,128,49,49), mechanism='flood_c')
-    back.hint(46, '取得資料盤後，在空中再按 {jump} 跳上高台；失手會落回這個平台，可再試一次。', row=20)
+    back.hint(46, '拿到盤後，在空中再按一次 {jump} 跳上高台。掉下來也沒關係，這裡可以重跳。', row=20)
     return front, back
 
 
@@ -1914,9 +1914,9 @@ def main():
     by_id = {a.id: a for a in areas}
     write_level(by_id['prologue'], display_name='巢蛋當舖（試貨）', skip_portal='&"prologue_exit"',
                 skip_flags='PackedStringArray("ch1_prologue_skipped", "ch1_prologue_exit")', skip_label='"略過序章"',
-                skip_note='"略過後直接回店裡吃晚飯，第一個目標照樣交給你；已經練過的動作會保留，沒練過的在暫停選單的操作說明裡。"',
+                skip_note='"略過的話會直接回店裡吃晚飯，第一個目標照樣給你。練過的動作都算數，沒練到的可以在暫停選單的操作說明裡看。"',
                 skip_label_i18n='Dictionary[String, String]({"ja": "序章をスキップ", "en": "Skip prologue"})',
-                skip_note_i18n='Dictionary[String, String]({"ja": "店に戻って夕食をとり、最初の目標を受け取ります。練習済みの操作は保持されます。残りはポーズ画面で確認できます。", "en": "Return to the shop for supper and get your first objective. Completed practice is kept. Review the other controls in the pause menu."})')
+                skip_note_i18n='Dictionary[String, String]({"ja": "店に戻って夕食になり、最初の目標もそのまま受け取れる。練習した操作はそのまま残り、まだの分はポーズ画面の操作説明で確認できる。", "en": "Return to the shop for supper. You still get your first objective. Anything you practiced counts, and the rest is under Controls in the pause menu."})')
     write_level(by_id['pawnshop'], show_card=True, display_name='當舖')
     write_level(by_id['rooftop'])
     write_level(by_id['street'])
