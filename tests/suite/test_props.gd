@@ -60,6 +60,7 @@ func run() -> void:
 	await _test_unseen_challenge()
 	await _test_crate_cover()
 	await _test_timed_challenge()
+	await _test_staged_entrance()
 
 
 func _test_mechanism_translations() -> void:
@@ -1746,3 +1747,46 @@ func _test_timed_challenge() -> void:
 			challenge.restore_state({"progress": 0, "done": false, "failed": false})
 			check(not challenge.failed and challenge.time_left < 0.0 and challenge.is_physics_processing(), "an earlier checkpoint resets the timer to not started")
 		await end_level(level)
+
+
+## 劇情旗標成立後才登場的敵人（NE-457）：第四章裝卸帶的擲彈兵在清掃示範完成之前不在；示範在這一趟完成、
+## 主角走近上層貨門時才從門裡走出來站上砲位；之後重進區域（讀檔、死亡重來）直接在砲位上。
+func _test_staged_entrance() -> void:
+	var loading := load("res://data/levels/ch4_factory_loading.tres") as LevelData
+	var flag := &"ch4_demo_cover_cleared"
+	var mortars := func() -> Array[Enemy]:
+		var found: Array[Enemy] = []
+		for node in runner.get_tree().get_nodes_in_group(&"enemies"):
+			if node is Enemy and (node as Enemy).data.id == &"mortar" and not (node as Enemy)._dying:
+				found.append(node)
+		return found
+	var level := await start_level(loading)
+	await frames(30)
+	var player := level.player
+	player.health.setup(999, 0.0)
+	var tile := float(level._layout.tile_size)
+	var y := player.global_position.y
+	check(mortars.call().is_empty() and level.find_children("*", "StagedEntrance", true, false).size() == 1,
+			"before the sweep demonstration the loading bay has no grenadier, only its staged entrance")
+	player.teleport_to(Vector2(71.5 * tile, y))
+	GameState.set_flag(flag, true)
+	await physics_frames(5)
+	check(mortars.call().is_empty(), "finishing the demonstration far from the door does not make the grenadier appear off screen")
+	player.teleport_to(Vector2(30.5 * tile, y))
+	await physics_frames(3)
+	var appeared: Array[Enemy] = mortars.call()
+	check(appeared.size() == 1 and absf(appeared[0].position.x - 44.5 * tile) < 6.0 and appeared[0].modulate.a < 1.0,
+			"walking toward the upper door brings the grenadier out of it (%s)" % [appeared.map(func(e: Enemy) -> Vector2: return e.position)])
+	await physics_frames(int((StagedEntrance.STEP_SECONDS + 0.3) * Engine.physics_ticks_per_second))
+	appeared = mortars.call()
+	check(appeared.size() == 1 and appeared[0].position.x >= 45.5 * tile - 4.0 and is_equal_approx(appeared[0].modulate.a, 1.0),
+			"the grenadier steps from the door onto its post (%s)" % [appeared.map(func(e: Enemy) -> Vector2: return e.position)])
+	await end_level(level)
+	level = await spawn_level(loading)
+	await frames(30)
+	appeared = mortars.call()
+	check(appeared.size() == 1 and absf(appeared[0].position.x - 45.5 * tile) < 6.0 and level.find_children("*", "StagedEntrance", true, false).is_empty(),
+			"after the demonstration a reload puts the grenadier straight on its post")
+	await end_level(level)
+	var broken := StagedEntrance.parse([{"cell": [1, 2]}, "x"], "test_staged_bad")
+	check(broken.is_empty(), "malformed staged entries are skipped so the enemy spawns as usual")

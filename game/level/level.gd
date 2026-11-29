@@ -706,6 +706,7 @@ func _spawn_static_entities() -> void:
 		sign.text = str(hint["text"])
 		sign.position = hint["position"]
 		_entities.add_child(sign)
+	var staged := StagedEntrance.parse(data.load_layout_value("staged_enemies"), "%s（%s）" % [data.id, data.layout_path])
 	for spawn in _layout.spawns:
 		await _entry_checkpoint()
 		var resource: Resource = spawn["resource"]
@@ -713,23 +714,48 @@ func _spawn_static_entities() -> void:
 		var trackable := resource is EnemyData or resource is WeaponData or resource is ConsumableData or resource is StoryItemData or resource is CreditPileData
 		if trackable and _area.get("consumed", {}).has(key):
 			continue  # 本輪已經被消滅或撿走
-		var node := _create_prop(spawn) if _is_prop_resource(resource) else _create_entity(resource)
-		if node != null:
-			node.position = spawn["position"]
-			_entities.add_child(node)
-			if node is NpcActor: npc_sources.append(node)
-			if node is Enemy or node is MechanismSwitch or node is FloodPit or node is EncounterZone:
-				channel_sources.append(node)
-			if node is Vehicle:
-				(node as Vehicle).fall_limit_y = _fall_limit()
-			if node is Portal:
-				_portals[(resource as PortalData).id] = node
-				node.used.connect(_on_portal_used)
-			if trackable:
-				_tracked[key] = node
-				var lost: int = int(_area.get("damage", {}).get(key, 0))
-				if lost > 0 and node is Enemy:
-					(node as Enemy).restore_lost_health(lost)
+		var stage: Dictionary = staged.get(spawn["cell"], {}) if resource is EnemyData else {}
+		if not stage.is_empty() and not GameState.has_flag(stage["flag"]):
+			_stage_entrance(spawn, key, stage)  # 旗標成立後才從門口登場（NE-457）
+			continue
+		_add_spawn(spawn, key, trackable)
+
+
+## 生成地圖上的一個東西並登記（出入口、頻道、追蹤的敵人與拾取）；回傳節點，資料壞掉時是 null。
+func _add_spawn(spawn: Dictionary, key: String, trackable: bool) -> Node2D:
+	var resource: Resource = spawn["resource"]
+	var node := _create_prop(spawn) if _is_prop_resource(resource) else _create_entity(resource)
+	if node != null:
+		node.position = spawn["position"]
+		_entities.add_child(node)
+		if node is NpcActor: npc_sources.append(node)
+		if node is Enemy or node is MechanismSwitch or node is FloodPit or node is EncounterZone:
+			channel_sources.append(node)
+		if node is Vehicle:
+			(node as Vehicle).fall_limit_y = _fall_limit()
+		if node is Portal:
+			_portals[(resource as PortalData).id] = node
+			node.used.connect(_on_portal_used)
+		if trackable:
+			_tracked[key] = node
+			var lost: int = int(_area.get("damage", {}).get(key, 0))
+			if lost > 0 and node is Enemy:
+				(node as Enemy).restore_lost_health(lost)
+	return node
+
+
+## 旗標還沒成立的登場敵人：放一個等待的節點，旗標在這一趟成立、主角走近門口時才生成並從門走出來。
+func _stage_entrance(spawn: Dictionary, key: String, stage: Dictionary) -> void:
+	var entrance := StagedEntrance.new()
+	entrance.name = "StagedEntrance_%s" % key.validate_node_name()
+	entrance.flag = stage["flag"]
+	var door: Vector2i = stage["door"]
+	entrance.door_position = Vector2((door.x + 0.5) * _layout.tile_size, (spawn["position"] as Vector2).y)
+	entrance.entered.connect(func(door_position: Vector2) -> void:
+		var enemy := _add_spawn(spawn, key, true)
+		if enemy != null:
+			StagedEntrance.play_entry(enemy, door_position, self))
+	add_child(entrance)
 
 
 ## 不是角色的實體（看板、檢查點、出入口、開關、拾取物…）排在所有角色零件之下；已經有自己圖層的不動。
