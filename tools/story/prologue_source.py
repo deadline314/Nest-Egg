@@ -65,8 +65,8 @@ def build():
         ("old_k", "又看晴岸啦？上層那裡光是電梯就要換兩趟喔。"),
         ("rin", "那間要四十八萬，下午有太陽。我想讓你搬過去。"),
         ("old_k", "我在這裡住得好好的，飯也煮得熟。"),
-        ("rin", "你那間連晴天也看不出來。"),
-        ("old_k", "先把今天過完。跳上搬貨台拿工具，我替你留飯。"))}
+        ("rin", "你那間連外面有沒有出太陽都看不出來。"),
+        ("old_k", "先把今天過完。工具我放在搬貨台上，自己跳上去拿，飯我留著。"))}
     s["ch1_p02_catalog"] = {"mode": "dialogue", "lines": lines(
         ("note", "晴岸住宅目錄：日照區邊緣住宅，標價四十八萬信用點。看房須預約，目錄不代表已經購屋。"),
         ("note", "凜的手記：以前存下的兩萬七千四百先記在這裡。還沒拿到的差事錢不算，房子的數字也不會自己變小。"),
@@ -76,9 +76,9 @@ def build():
     # P03：射擊線。
     s["ch1_p03_range"] = {"mode": "bubbles", "lines": lines(
         ("old_k", "靶跟訓練器都是今天剛收的，你用自己的槍幫我試準不準。"),
-        ("rin", "彈匣看過了。你站我後面的白線外，別靠近背板。"),
+        ("rin", "彈匣沒問題。你退到白線後面，別靠近背板。"),
         ("old_k", "我就看它有沒有亂跳。先試低處那個靶，再看上面那個。"),
-        ("rin", "這個靶的鉸鏈比外殼新，可能換過裡面的零件。"))}
+        ("rin", "這靶的鉸鏈比外殼新，裡面八成換過零件。"))}
     s["ch1_p03_hit"] = {"mode": "bubbles", "lines": lines(
         ("old_k", "落點沒歪，靶也收得住。你再走兩步試，別替它藏毛病。"),
         ("rin", "我收回剛才那句，它的框有點鬆。"),
@@ -88,29 +88,29 @@ def build():
     s["ch1_p04_intro"] = {"mode": "bubbles", "lines": lines(
         ("old_k", "近戰也試一下。窄巷裡，槍不一定轉得過去。"),
         ("rin", "這個橡膠靶的裂口會刮手，先貼起來再賣。"),
-        ("old_k", "貼的在桌邊。訓練器只會往前打，出手前會亮燈，你站穩再靠近它。"),
+        ("old_k", "膠帶在桌邊。訓練器只往前打，出手前會亮燈，站穩再過去。"),
         ("rin", "我看見燈了。你把它調慢一點，別讓機器把我的手臂折掉。"))}
     s["ch1_p04_melee"] = {"mode": "bubbles", "lines": lines(("rin", "打到軟靶也沒有滑手，握得住。"))}
     s["ch1_p04_fall"] = {"mode": "dialogue", "map_interaction": True, "lines": lines(
         ("old_k", "先站穩，機器停了。別跟一根桿子賭氣喔。"),
         ("rin", "腳沒站穩，墊子邊緣捲起來了。你把它攤平，我再試。"),
-        ("old_k", "墊子我拉平了。要再試就靠近它，燈亮的時候面向它舉盾。"))}
+        ("old_k", "墊子拉平了。要再來就過去，看到燈亮就對著它把盾舉起來。"))}
     s["ch1_p04_guard"] = {"mode": "bubbles", "lines": lines(("rin", "這下擋住了。這台出手前會先亮燈，看得出來。"))}
     # 老 K 已回櫃台，凜可邊走邊讀收尾。
     s["ch1_p04_dash"] = {"mode": "radio", "lines": lines(
-        ("rin", "槍還能用，靶框鬆了、訓練桿太長。我先把器材放回去。"),
-        ("old_k", "我記在貨單上了。來櫃台看復原服務單。"))}
+        ("rin", "槍沒問題，就是靶框有點鬆，訓練桿也太長了。我先把東西收回去。"),
+        ("old_k", "我都記在貨單上了。你過來櫃台，看一下那張復原服務單。"))}
     # P05：服務單與老 K 的說明；依剛才是否真的被訓練器打停而分兩種收尾。
     service = [
         ("rin", "服務單說復原要付錢，還可能磨損記憶。你抽的那一成，我都有算進去。"),
-        ("old_k", "你這邊有保單，先別拿別人的契約套在自己身上。"),
+        ("old_k", "你有保單，別拿別人的契約往自己身上套。"),
         ("rin", "我只想知道，出事了要去哪裡？"),
-        ("old_k", "到電話亭要按確認備份，光走過不算。要補什麼資料，就問服務的人。"),
+        ("old_k", "去電話亭要按確認備份，光走過去不算。要補什麼資料，問服務的人就好。"),
     ]
     s["ch1_p05_service_fall"] = {"mode": "dialogue", "completion_policy": "main_terminal_results_v1", "results": done("ch1_prologue_service_heard"), "lines": lines(*service,
-        ("old_k", "剛才只是在地墊上站不穩，練習停機跟復原無關喔。"))}
+        ("old_k", "剛才那是在墊子上沒站穩，機器停下來而已，跟復原沒關係喔。"))}
     s["ch1_p05_service_clean"] = {"mode": "dialogue", "completion_policy": "main_terminal_results_v1", "results": done("ch1_prologue_service_heard"), "lines": lines(*service,
-        ("old_k", "剛才試貨只是練習，跟真正的復原無關喔。"))}
+        ("old_k", "剛才試貨只是練習，跟真的復原沒關係喔。"))}
     s["ch1_p05_sheet"] = {"mode": "dialogue", "lines": lines(
         ("note", "沉港市公共復原服務說明：復原需要有效登記、備份與接應地點，不保證每次都能執行。"),
         ("note", "首次建檔與一般復原不同，請依服務人員指示辦理。"),
@@ -118,16 +118,16 @@ def build():
         ("note", "電話亭的確認紀錄用來查找最近的備份與接應位置；地圖上的標記不代表已經辦妥登記。"))}
     # P06：收尾與鷺的聯絡，交到第一章的第一個目標。
     s["ch1_p06_call"] = {"mode": "dialogue", "completion_policy": "main_terminal_results_v1", "results": done("ch1_prologue_done", "ch1_prologue_exit"), "lines": lines(
-        ("egret", "我是鷺，人在你家屋頂。待會兒有份差事給你看，你吃完飯再上來。"),
+        ("egret", "小鬼，我是鷺啦，人在你家屋頂上。有份差事給你看，吃飽了再上來。"),
         ("rin", "你又沒走正門，是怕老 K 留你修門扣吧？我剛扣好了。"),
         # 收尾兩句併成一句（ST-16 鎖定壓縮）：走側門由門上的提示與任務目標接手。
-        ("old_k", "我看到你關燈，也看到貨單上的毛病了。試貨我來收尾，飯還熱著喔。"))}
+        ("old_k", "燈你關了，貨單上的毛病我也看到了。剩下的我來收，飯還熱著喔。"))}
     s["ch1_p_k_wait"] = {"mode": "animated", "overlay": True, "steps": [
         say("old_k", "器材都在後面，一樣一樣試，試完再回來跟我說。")]}
     s["ch1_p_k_backyard"] = {"mode": "animated", "overlay": True, "steps": [
         say("old_k", "我在這裡看著，你一樣一樣試，試完回櫃台找我。")]}
     s["ch1_p_k_after"] = {"mode": "animated", "overlay": True, "steps": [
-        say("old_k", "飯在廚房保溫，從旁邊那扇門回店裡，吃完再上屋頂。")]}
+        say("old_k", "飯在廚房熱著，從旁邊那扇門進去，吃完再上屋頂。")]}
     s["ch1_dispatch_prologue_old_k"] = {"mode": "dispatch", "routes": [
         {"when": {"all": [flag("ch1_prologue_exit"), {"not": flag("ch1_dinner_done")}]}, "target": "ch1_p_k_after"},
         {"when": {"all": [flag("ch1_prologue_service_heard"), {"not": flag("ch1_prologue_done")}]}, "target": "ch1_p06_call"},
