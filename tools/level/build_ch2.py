@@ -470,6 +470,11 @@ def build_lounge_front():
     # 醒來的人的寄放架（故事線 ST-65 送湯小委託，可以看的物件）；字元只在這裡用，在這裡登記。
     kit.RES['♡'] = 'res://data/npcs/ch2_soup_cubby.tres'
     a.put(24, 19, '♡')
+    # 寄放架與湯壺（畫面線 BG-81，scene_props/common；位置照 tools/scenarios/story_props_scenario.gd 的 PLACEMENTS）：
+    # 湯壺放在第二格，熱湯送到（sq8_soup_delivered）才出現。
+    a.prop('common__name_cubby_shelf', 23, dx=8, ground=True)
+    a.prop('common__soup_flask_note', 23, dx=18.5, dy=-18, ground=True, support='prop', support_id='common__name_cubby_shelf',
+           support_x=23, support_dy=9, react='soup_flask_delivered')
     a.zone(0, 'lounge_front')
     a.features = {'landmark': '委託終端（x=16）', 'loop': '送出查核資料後，可從東側員工通道回到公眾攤道上層'}
     return a

@@ -6,7 +6,7 @@ extends "res://tools/readability_check.gd"
 const TARGETS := [
 	["res://data/levels/ch4_factory_relay.tres", "res://data/enemies/slasher.tres",
 		[["原位", 36, 20], ["中段", 58, 20], ["東端", 84, 20]]],
-	["res://data/levels/ch4_factory_relay.tres", "res://data/enemies/sweeper.tres",
+	["res://data/levels/ch4_factory_relay.tres", "res://data/enemies/heavy_gunner.tres",
 		[["原位", 36, 20], ["中段", 58, 20], ["東端", 84, 20]]],
 ]
 

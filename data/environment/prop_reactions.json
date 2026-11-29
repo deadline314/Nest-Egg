@@ -427,6 +427,7 @@
  },
  "staff_badge_found": {
   "presence": {
+   "show_flag": "sq9_badge_asked",
    "hide_flag": "sq9_badge_found"
   }
  }

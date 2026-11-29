@@ -61,7 +61,13 @@ func _shoot(shot: String) -> void:
 	var original: Dictionary = json.data
 	var doc: Dictionary = original.duplicate(true)
 	var added: Array = (spec["props"] as Array).duplicate(true)
-	(doc["props"] as Array).append_array(added)
+	# 地圖線寫進產生器之後，同一件（id 與欄相同）已經在地圖裡：不再加一次，下面照樣檢查地圖裡那一件（NE-455）。
+	for entry: Dictionary in added:
+		var placed := false
+		for existing: Dictionary in doc["props"]:
+			placed = placed or (existing.get("id") == entry["id"] and int(existing.get("x", -1)) == int(entry["x"]))
+		if not placed:
+			(doc["props"] as Array).append(entry)
 	json.data = doc
 	GameState.start_new_run(GameState.difficulties[1])
 	for flag: String in spec.get("flags", []):

@@ -3,10 +3,10 @@
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Resource" path="res://data/enemies/slasher.tres" id="2_slasher"]
 [ext_resource type="Resource" path="res://data/enemies/searchlight_drone.tres" id="3_searchlight_drone"]
-[ext_resource type="Resource" path="res://data/enemies/sweeper.tres" id="4_sweeper"]
-[ext_resource type="Resource" path="res://data/props/conveyor.tres" id="5_conveyor"]
-[ext_resource type="Resource" path="res://data/props/live_cable.tres" id="6_live_cable"]
-[ext_resource type="Resource" path="res://data/enemies/sniper.tres" id="7_sniper"]
+[ext_resource type="Resource" path="res://data/props/conveyor.tres" id="4_conveyor"]
+[ext_resource type="Resource" path="res://data/props/live_cable.tres" id="5_live_cable"]
+[ext_resource type="Resource" path="res://data/enemies/sniper.tres" id="6_sniper"]
+[ext_resource type="Resource" path="res://data/enemies/heavy_gunner.tres" id="7_heavy_gunner"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="8_portal_data"]
 [ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="9_lighting_zone"]
 [ext_resource type="Resource" path="res://data/lighting/ch4_loading_bay.tres" id="10_ch4_loading_bay"]
@@ -52,10 +52,10 @@ height = 24
 legend = Dictionary[String, Resource]({
 "b": ExtResource("2_slasher"),
 "d": ExtResource("3_searchlight_drone"),
-"g": ExtResource("4_sweeper"),
-"Ω": ExtResource("5_conveyor"),
-"φ": ExtResource("6_live_cable"),
-"Ф": ExtResource("7_sniper"),
+"Ω": ExtResource("4_conveyor"),
+"φ": ExtResource("5_live_cable"),
+"Ф": ExtResource("6_sniper"),
+"Щ": ExtResource("7_heavy_gunner"),
 "Ⅿ": SubResource("Resource_0"),
 "↟": SubResource("Resource_1")
 })

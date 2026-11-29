@@ -521,6 +521,8 @@ def build_pump():
     # 故事小擺設（畫面線 BG-80，scene_props/common；位置照 tools/scenarios/story_props_scenario.gd 的 PLACEMENTS）
     a.prop('common__taped_duty_roster', 74, y=35, dx=2, dy=-40, support='prop',
            support_id='sluice_hall__maintenance_locker', support_x=74, support_dy=17)
+    # 卡在上橋欄杆邊的識別證（畫面線 BG-81）：問過護理員（sq9_badge_asked）才出現，撿起（sq9_badge_found）就不見。
+    a.prop('common__staff_badge', 50, y=28, dx=4, dy=0, support='wall', react='staff_badge_found')
     a.features.update(vertical='下槽、乾燥上橋與天花板上的管線廊三層', reward='管線廊上方第 7 列信用點：空中再躍',
                       shortcut='管線廊左端的維修豎井 ↔ 夾層（貨梯接通後）')
     return a
