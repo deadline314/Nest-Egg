@@ -47,6 +47,17 @@
       "重裝機槍手"
      ],
      "reinforcements": []
+    },
+    {
+     "name": "外廊巡守",
+     "lock": false,
+     "wave_zone": false,
+     "x0": 16,
+     "x1": 31,
+     "members": [
+      "鎮暴員"
+     ],
+     "reinforcements": []
     }
    ]
   },
@@ -58,7 +69,19 @@
     "loop": "維修棘輪通往外廊上層。",
     "vertical": "固定地板與兩側階梯連成環路。"
    },
-   "encounters": []
+   "encounters": [
+    {
+     "name": "高架砲位",
+     "lock": false,
+     "wave_zone": false,
+     "x0": 18,
+     "x1": 58,
+     "members": [
+      "擲彈兵"
+     ],
+     "reinforcements": []
+    }
+   ]
   },
   "factory_relay": {
    "combat": true,

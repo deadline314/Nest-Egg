@@ -276,7 +276,7 @@
 			"height": 24.0,
 			"id": "ch4_factory_approach",
 			"layout_path": "res://data/levels/ch4_factory_approach_map.json",
-			"sha256": "5ac86e081f92e45cb6c7118c95103551abba81e9e1f7a769248f1dd915c81463",
+			"sha256": "17c1622682cab0a14503798fef93d34480a42e4bdd310c4c53b109a4750d5289",
 			"tile_size": 16.0
 		},
 		{
@@ -294,7 +294,7 @@
 			"height": 24.0,
 			"id": "ch4_factory_loading",
 			"layout_path": "res://data/levels/ch4_factory_loading_map.json",
-			"sha256": "b73ac5cac1269868bb3fb92d8fe2813d778db21439b1201838a512a663b9475f",
+			"sha256": "5e7155202c61ace3e8135448f598e575b7d31b1a0f88ed4383e76daa509426d0",
 			"tile_size": 16.0
 		},
 		{

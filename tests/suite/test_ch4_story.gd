@@ -49,6 +49,7 @@ func run() -> void:
 	check(upper_door != null and upper_door.requires_flag == &"ch4_loader_rail_released", "releasing the internal catch opens a separate return route")
 	_check_safe_platform(loading, areas["factory_relay"], areas["factory_safety"])
 	_check_sweep(loading)
+	_check_factory_crew(approach, loading)
 	_check_work_lane(areas["factory_safety"], areas["factory_work"])
 	_check_boss_arena(areas["factory_safety"], areas["factory_work"], areas["factory_cleaning"], areas["factory_office"])
 	_check_roof_loop(areas)
@@ -76,6 +77,44 @@ func _check_ward_letter(ward: LevelData) -> void:
 		var npc := entry.get("resource") as NpcData
 		return npc != null and npc.id == &"ch4_ward_scarf" and entry.get("cell") == Vector2i(35, 17)),
 		"the scarf has a distinct world interaction on the upper walkway")
+
+## NE-457：鎮暴員第一次出現在外廊西段，和重裝機槍手的區段分開；擲彈兵站在裝卸帶的高架走道上，
+## 射程碰不到入口的電話與清掃試車台，下面有兩個掩護箱。
+func _check_factory_crew(approach: LevelData, loading: LevelData) -> void:
+	var outside := LevelBuilder.parse(approach)
+	var rusher := Vector2i(-1, -1)
+	var gunner := Vector2i(-1, -1)
+	for spawn: Dictionary in outside.spawns:
+		var enemy := spawn.get("resource") as EnemyData
+		if enemy != null and enemy.id == &"shield_rusher":
+			rusher = spawn["cell"]
+		elif enemy != null and enemy.id == &"heavy_gunner":
+			gunner = spawn["cell"]
+	var tile := float(outside.tile_size)
+	var rusher_data := load("res://data/enemies/shield_rusher.tres") as EnemyData
+	check(rusher.x >= 0 and gunner.x >= 0 and (rusher.x - 8) * tile > rusher_data.detect_range and gunner.x - rusher.x >= 20,
+			"the riot guard waits on the open west stretch, out of sight of the entrance and apart from the heavy gunner (%s, %s)" % [rusher, gunner])
+	var bay := LevelBuilder.parse(loading)
+	var mortar := Vector2i(-1, -1)
+	var console := Vector2i(-1, -1)
+	var covers := 0
+	for spawn: Dictionary in bay.spawns:
+		var resource: Resource = spawn.get("resource")
+		if resource is EnemyData and (resource as EnemyData).id == &"mortar":
+			mortar = spawn["cell"]
+		elif resource is NpcData and str((resource as NpcData).id).contains("sweep_console"):
+			console = spawn["cell"]
+		elif resource is BreakableData and resource.resource_path.ends_with("ch4_arena_cover.tres"):
+			covers += 1
+	var reach := (load("res://data/enemies/mortar.tres") as EnemyData).attack_range
+	var at := Vector2((mortar.x + 0.5) * tile, (mortar.y + 1) * tile)
+	var phone_clear := not bay.checkpoints.is_empty()
+	for phone: Vector2 in bay.checkpoints:
+		phone_clear = phone_clear and absf(phone.x - at.x) > reach
+	check(mortar.x >= 0 and mortar.y < 19 and covers == 2, "the grenadier holds the raised walkway over two cover crates (%s, %d covers)" % [mortar, covers])
+	check(phone_clear and console.x >= 0 and absf((console.x + 0.5) * tile - at.x) > reach,
+			"the grenadier's shells cannot reach the entrance phone or the sweep console (%s, console %s)" % [mortar, console])
+
 
 func _check_sweep(loading: LevelData) -> void:
 	var console := &"ch4_dispatch_sweep_console"

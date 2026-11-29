@@ -207,6 +207,9 @@ def _configure():
         # 天穹清理隊（NE-470 整理好的舊關卡敵人；字元只在這裡用，舊示範關卡的 v、Z 在第一章另有意思）。
         "Щ": "res://data/enemies/heavy_gunner.tres",
         "Ф": "res://data/enemies/sniper.tres",
+        # NE-457：鎮暴員（持盾衝鋒）與擲彈兵（拋射榴彈）；第三章劇本限定機房裝置，天穹的人形部隊放在第四章舊廠。
+        "Ѫ": "res://data/enemies/shield_rusher.tres",
+        "Ѧ": "res://data/enemies/mortar.tres",
         "⭙": "res://data/props/ch4_lower_sweep.tres",
         "⭗": "res://data/props/ch4_upper_sweep.tres",
         "⧈": "res://data/props/ch4_work_test_cover.tres",
@@ -214,7 +217,7 @@ def _configure():
         "⏛": "res://data/props/ch4_arena_upper_sweep.tres",
         "▧": "res://data/props/ch4_arena_cover.tres",
     })
-    kit.ENEMY_NAMES.update({"b": "切割者", "d": "探照無人機", "Щ": "重裝機槍手", "Ф": "狙擊手"})
+    kit.ENEMY_NAMES.update({"b": "切割者", "d": "探照無人機", "Щ": "重裝機槍手", "Ф": "狙擊手", "Ѫ": "鎮暴員", "Ѧ": "擲彈兵"})
     kit.THEMES = THEMES
     kit.STORY = {}
     kit.placement_id = lambda ident: "ch1_pawnshop" if ident == "pawnshop" else f"ch4_{ident}"
@@ -326,6 +329,9 @@ def _factory_approach():
     area.stand(36, "▧")
     area.stand(46, "▧")
     area.encounter("外門守衛", 33, 62, [(52, "Щ")])
+    # 外廊巡守（NE-457）：鎮暴員第一次出現在西段的開闊平路。頭頂沒有屋頂可以跳過牠打背後；退回入口那面牆，
+    # 引牠衝鋒撞牆暈眩再打正面。視線約 14 格，從入口看不到牠；和外門守衛的區段分開，兩個擋正面的不同時出現。
+    area.encounter("外廊巡守", 16, 31, [(27, "Ѫ")])
     for x in (12, 37, 61):
         area.lamp(x, 9)
     area.features = {"landmark": "外門班表與沿牆升高的維修架。", "loop": "裝卸帶的上層可返回外廊。"}
@@ -348,6 +354,12 @@ def _factory_loading():
     area.stand(78, "Ⅾ")
     area.platform(51, 53, 16)
     area.platform(55, 58, 18)
+    # 高架砲位（NE-457）：擲彈兵站在走道中段，棘輪（x=37）與上層貨門（x=44）之間，地面兩個掩護箱分在左右階梯底下。
+    # 被看到就躲箱後或換到另一個箱子，或從左右任一端的階梯上去貼近，近身牠只能後退。
+    # 射程約 19 格：碰不到入口的電話（x=12）與東端的清掃試車台（x=71）。
+    area.encounter("高架砲位", 18, 58, [(41, "Ѧ", 13)])
+    area.stand(25, "▧")
+    area.stand(53, "▧")
     area.prop("abandoned_factory__press_machine", 13)
     area.prop("abandoned_factory__cleaner_gear_case", 60)
     area.prop("hazard_sign", 65, y=15, support="wall")
