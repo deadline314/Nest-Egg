@@ -98,6 +98,22 @@ func can_be_finished() -> bool:
 	return false
 
 
+const TRUCE := [&"dormant"]
+
+
+## 不算在戰鬥中的狀態（NE-432）：還沒醒、停手或倒地的頭目不出手，背景音樂、人物對話與畫面收邊都把它當成平靜。
+## 子類別有自己的停手狀態時覆寫，回傳常數陣列（每格都會查，不要每次新建）。
+func truce_states() -> Array:
+	return TRUCE
+
+
+## 醒著的頭目在兩招之間的待機（idle）也算在戰鬥中，玩家不能趁空檔找人說話。
+func is_engaged() -> bool:
+	if truce_states().has(fsm.current):
+		return false
+	return super.is_engaged() or (_awake and health.current > 0 and not is_dying())
+
+
 func _setup_states() -> void:
 	pattern = BossPattern.load_for(data.id)
 	_anchor = global_position

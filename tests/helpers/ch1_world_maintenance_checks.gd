@@ -132,6 +132,10 @@ static func _switch_and_pump_select_one_target(s: TestSuite) -> void:
 		await s.end_level(level)
 		return
 	# The fixture starts behind the completed watchdog approach, before either item is used.
+	# The approach's guards are already dealt with: talking is blocked beside engaged enemies (NE-432).
+	for enemy in level.get_tree().get_nodes_in_group(&"enemies"):
+		enemy.queue_free()
+	await s.physics_frames(1)
 	Story.auto_skip = true
 	level.player.global_position = gate_switch.global_position + Vector2(1.0, 0.0)
 	await s.physics_frames(8)

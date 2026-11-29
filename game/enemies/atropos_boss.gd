@@ -33,6 +33,14 @@ func _setup_states() -> void:
 		fsm.transition(&"work_hold")
 
 
+const HOLD_TRUCE := [&"dormant", &"work_hold"]
+
+
+## 停手交接時受擊、接觸與招式都停了，場地裡的劇情人物要能照常交談（NE-432）。
+func truce_states() -> Array:
+	return HOLD_TRUCE
+
+
 func _phase_boundary() -> int:
 	return clampi(floori(health.max_health * float(pattern.phase_list()[0]["until"])), 1, maxi(1, health.max_health - 1))
 

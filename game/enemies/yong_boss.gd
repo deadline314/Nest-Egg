@@ -134,6 +134,14 @@ func _on_phase_event(event: StringName) -> bool:
 	return true
 
 
+const PARLEY_TRUCE := [&"dormant", &"parley", &"downed", &"subdued"]
+
+
+## 談判、倒地與被制服時不出手，旁邊的人物與帳櫃照常可以互動（NE-432）。
+func truce_states() -> Array:
+	return PARLEY_TRUCE
+
+
 func _parley_enter() -> void:
 	stage = "parley"
 	velocity.x = 0.0

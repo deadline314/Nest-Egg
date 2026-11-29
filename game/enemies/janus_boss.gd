@@ -532,6 +532,14 @@ func interaction_available() -> bool:
 	return pin_reachable()
 
 
+const HALT_TRUCE := [&"dormant", &"halted"]
+
+
+## 停住等玩家拔插銷時不出手，旁邊的掃描閘門照常可以調查（NE-432）。
+func truce_states() -> Array:
+	return HALT_TRUCE
+
+
 ## 玩家在插銷旁邊（工作架背後）而且活著。
 func pin_reachable() -> bool:
 	if not halted or pin_pulled:

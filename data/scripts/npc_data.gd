@@ -8,6 +8,8 @@ enum Kind { PERSON, OBJECT }
 
 const PERSON_PROMPT := {"zh": "{interact} 和%s說話", "ja": "{interact} %sと話す", "en": "{interact} Talk to %s"}
 const OBJECT_PROMPT := {"zh": "{interact} 看一下%s", "ja": "{interact} %sを調べる", "en": "{interact} Inspect %s"}
+## 附近有敵人在戰鬥時取代交談提示的說明（NE-432）：人物與調查點共用。
+const COMBAT_PROMPT := {"zh": "戰鬥中不能交談，先打倒或甩開敵人", "ja": "戦闘中は話せない。敵を倒すか振り切ろう", "en": "No talking mid-fight. Beat or lose the enemies first"}
 
 @export var id: StringName = &"npc"
 @export var kind: Kind = Kind.PERSON
@@ -57,6 +59,10 @@ func prompt_text(language: String = StoryLocale.SOURCE_LANGUAGE) -> String:
 		return StoryLocale.optional_text(localized_prompts, language, prompt)
 	var templates := OBJECT_PROMPT if kind == Kind.OBJECT else PERSON_PROMPT
 	return templates.get(language, templates[StoryLocale.SOURCE_LANGUAGE]) % display_name
+
+
+static func combat_prompt_text(language: String = StoryLocale.SOURCE_LANGUAGE) -> String:
+	return COMBAT_PROMPT.get(language, COMBAT_PROMPT[StoryLocale.SOURCE_LANGUAGE])
 
 
 ## 依已談過的次數與劇情進度挑出這次要說的一段（符合條件的最後一段）。回傳在 talks 中的位置，沒有可用的回傳 -1。

@@ -63,6 +63,8 @@ var _looking := false
 var _present := true
 var _local_available := true
 var _fade: Tween
+## 提示目前是否換成「戰鬥中不能交談」（NE-432）；只用來在切換時改一次提示，互動本身每次都即時判斷。
+var _combat_prompt_shown := false
 
 
 func configure(p_data: NpcData, p_cell: Vector2i) -> void:
@@ -99,7 +101,7 @@ func _ready() -> void:
 	_prompt.text = data.prompt_text(Story.language)
 	_prompt.radius = PROMPT_RADIUS
 	_prompt.offset = PROMPT_OFFSET
-	_prompt.reach_check = _prompt_available
+	_prompt.reach_check = _prompt_reach
 	_prompt.interaction_owner = self
 	add_child(_prompt)
 	PromptLayout.add_obstacle(self, prompt_obstacle_rect)
@@ -224,6 +226,7 @@ func _build_visual() -> void:
 func _physics_process(delta: float) -> void:
 	_time += delta
 	_cooldown = maxf(0.0, _cooldown - delta)
+	_refresh_combat_prompt()
 	if _actor != null and data.kind == NpcData.Kind.PERSON:
 		_actor.set_listening(_player_in_range and not _talking and (awareness == null or not awareness.is_cowering()))
 	if awareness != null:
@@ -286,8 +289,33 @@ func _prompt_available() -> bool:
 			and _prompt_player.state != Player.State.MOUNTED and not _prompt_player.is_on_phone()
 
 
+## 玩家主動按互動鍵能不能開始對話。戰鬥中不行，而且不佔用互動鍵：旁邊的拾取物與門照常可用。
+## 劇情強制開始的對話（_talk、resume_presentation）不經過這裡，不受戰鬥影響。
 func interaction_available() -> bool:
-	return _prompt_available() and _cooldown <= 0.0 and current_talk_index() >= 0
+	return _prompt_available() and _cooldown <= 0.0 and current_talk_index() >= 0 and not in_combat_nearby()
+
+
+## 附近有已經發現主角的敵人（NE-432）：沿用背景音樂切戰鬥曲與靠近人物時畫面收邊用的同一個判斷。
+## 主角不在交談範圍內時不查，免得每個人物每格都掃一次敵人。
+func in_combat_nearby() -> bool:
+	return _player_in_range and Music.engaged_enemies() > 0
+
+
+## 提示的顯示條件：平常就是能不能交談；戰鬥中換成說明，但旁邊有拾取物或門佔用互動鍵時讓給它們。
+func _prompt_reach() -> bool:
+	if not _prompt_available():
+		return false
+	return not _combat_prompt_shown or Story.framing.interaction_prompt_target() == null
+
+
+func _refresh_combat_prompt() -> void:
+	var blocked := not _talking and in_combat_nearby()
+	if blocked == _combat_prompt_shown or not is_instance_valid(_prompt):
+		return
+	_combat_prompt_shown = blocked
+	_prompt.text = NpcData.combat_prompt_text(Story.language) if blocked else data.prompt_text(Story.language)
+	# 說明不是邀請：不綁互動對象，才不會因為「這個人物不能互動」而被收起來。
+	_prompt.interaction_owner = null if blocked else self
 
 
 ## 開始對話：說完記下次數並發放獎勵。可用於測試直接呼叫。
