@@ -1,0 +1,38 @@
+{
+ "ch2_t_s13_fall_01": {
+  "text": "鷺姐，你先別起來，讓我看看傷在哪裡。",
+  "emotion": "tense",
+  "intensity": 2,
+  "volume": "soft",
+  "pace": "fast",
+  "contour": "statement",
+  "note": "壓低聲音，手不知道該放哪"
+ },
+ "ch2_t_s13_fall_02": {
+  "text": "這下茶又要重泡了。",
+  "emotion": "warm",
+  "intensity": 1,
+  "volume": "whisper",
+  "pace": "slow",
+  "contour": "statement",
+  "note": "氣聲、帶一點笑；說完就沒力氣了"
+ },
+ "ch2_t_s13_fall_03": {
+  "text": "她的復原點在市集亭子，先把門口清出來，有人來接。",
+  "emotion": "neutral",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "照流程講，像在報路線；這份平常要讓人不舒服"
+ },
+ "ch2_t_s13_fall_04": {
+  "text": "她的傘也帶上，兩根骨都斷了。",
+  "emotion": "tired",
+  "intensity": 1,
+  "volume": "soft",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "遞傘時說，不看灰衣人的臉"
+ }
+}
