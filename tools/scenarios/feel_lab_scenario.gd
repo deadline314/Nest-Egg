@@ -32,7 +32,7 @@ func run() -> void:
 			lab._event_option.select(i)
 	lab.rebuild_params()
 	Feel.play(&"boss_land")
-	Sfx.play_event(&"hit_enemy")
+	Sfx.play_event(&"impact_bullet")
 	await wait(0.3)
 	capture("lab_shooting")
 	await finish()

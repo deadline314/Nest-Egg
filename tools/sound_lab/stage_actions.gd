@@ -424,13 +424,104 @@ func act_enemy_behave(params: Dictionary) -> void:
 	await _wait(float(params.get("seconds", 6.0)))
 
 
-## 玩家受傷。hits（預設 2）。
+## 玩家受傷。hits（預設 2）、amount（每一下扣幾格血，預設 1；2 以上是重傷）、max_health（可選：先把血量上限設成這個值）。
+## 開始前補滿血，每次執行結果一樣；max_health 6、每下 2 格打兩下會掉進危險區，聽得到低血量的心跳。
 func act_player_hurt(params: Dictionary) -> void:
+	var health := arena.player.health
+	if params.has("max_health"):
+		health.setup(int(params["max_health"]), health.invulnerability_time)
+		health.health_changed.emit(health.current, health.max_health)
+	else:
+		health.heal(health.max_health)
 	for i in int(params.get("hits", 2)):
-		arena.enemy_bullet_hits_player(1)
+		arena.enemy_bullet_hits_player(int(params.get("amount", 1)))
 		if not await _wait(0.6):
 			return
 	await _wait(TAIL_TIME)
+
+
+## 直接依序播幾個聲音（音效或聲音事件的名稱），間隔 gap 秒（預設 0.5）。給沒辦法在場地裡安全重現的時刻用（例如死亡會重建場地）。
+func act_sounds(params: Dictionary) -> void:
+	for name: Variant in params.get("names", []):
+		Sfx.play_named(StringName(str(name)))
+		if not await _wait(float(params.get("gap", 0.5))):
+			return
+	await _wait(TAIL_TIME)
+
+
+const COMPARE_DIR := "res://tools/sound_lab/compare/"
+static var _silence: AudioStreamWAV
+
+
+## 新舊對照（BG-109）：每一組先用舊素材跑一次、再用新素材跑一次，畫面上方標出「舊／新」與組名。
+## folder（compare 底下存舊素材的資料夾，裡面的 index.json 記每個舊音效的檔案與當時的音量）、gap（兩輪之間停幾秒，預設 0.8）、
+## groups：每組 {label, action, params, old: {音效 id: 舊音效 id（空字串＝舊版沒有這一層、舊的那輪靜音），
+## 或 [舊音效 id, 補償分貝]（新版把它放進聲音事件、事件多了音量增減時，用補償讓舊的那輪和當時一樣大聲）}}。
+## 舊的那一輪只是暫時改播舊檔（Sfx 的試聽覆寫），結束就還原；遊戲的資料與檔案都不動。
+func act_compare(params: Dictionary) -> void:
+	var folder := COMPARE_DIR + _text(params, "folder", "hit_old") + "/"
+	var index := _compare_index(folder)
+	var gap := float(params.get("gap", 0.8))
+	for group: Variant in params.get("groups", []):
+		var g := group as Dictionary
+		for old in [true, false]:
+			arena.clear_targets()
+			Sfx.clear_previews()
+			if old:
+				for id: Variant in (g.get("old", {}) as Dictionary).keys():
+					var value: Variant = g["old"][id]
+					var pair: Array = value if typeof(value) == TYPE_ARRAY and (value as Array).size() == 2 else [value, 0.0]
+					_preview_old(StringName(str(id)), str(pair[0]), float(pair[1]), index, folder)
+			var caption := _compare_caption(("舊：" if old else "新：") + str(g.get("label", "")))
+			await call(PREFIX + str(g.get("action", "sounds")), g.get("params", {}) as Dictionary)
+			Sfx.clear_previews()
+			if is_instance_valid(caption):
+				caption.queue_free()
+			if not await _wait(gap):
+				return
+
+
+## 舊素材的資料夾不給引擎匯入（.gdignore），所以用 FileAccess 直接讀。
+func _compare_index(folder: String) -> Dictionary:
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(folder + "index.json"))
+	if typeof(data) != TYPE_DICTIONARY:
+		_fail("讀不了 %sindex.json，舊的那一輪全部靜音" % folder)
+		return {}
+	return data
+
+
+## 讓 id 暫時改播舊音效 old_id 的舊檔（用它當時的音量）；old_id 空字串或找不到檔就靜音（並記錄是哪一個）。
+func _preview_old(id: StringName, old_id: String, extra_db: float, index: Dictionary, folder: String) -> void:
+	var streams: Array = []
+	var entry: Dictionary = index.get(old_id, {})
+	for file: Variant in entry.get("files", []):
+		var stream := AudioStreamOggVorbis.load_from_file(folder + str(file))
+		if stream != null:
+			streams.append(stream)
+		else:
+			_fail("舊素材讀不到：%s%s" % [folder, file])
+	if streams.is_empty():
+		if not old_id.is_empty():
+			_fail("index.json 沒有舊音效「%s」，舊的那一輪改成靜音" % old_id)
+		if _silence == null:
+			_silence = AudioStreamWAV.new()
+			_silence.mix_rate = 22050
+			_silence.data = PackedByteArray([0, 0, 0, 0])
+		streams.append(_silence)
+	Sfx.set_preview(id, streams, float(entry.get("volume_db", 0.0)) + extra_db)
+
+
+func _compare_caption(text: String) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.add_theme_font_size_override("font_size", 14)
+	label.add_theme_color_override("font_color", Palette.WHITE)
+	label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.85))
+	label.add_theme_constant_override("outline_size", 4)
+	label.position = arena.player.global_position + Vector2(-24.0, -96.0)
+	label.z_index = 100
+	arena.level.add_child(label)
+	return arena.adopt(label) as Label
 
 
 ## 玩家死亡（場地之後會自動重建）。

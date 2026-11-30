@@ -55,11 +55,11 @@ func _ready() -> void:
 	row = HBoxContainer.new()
 	box.add_child(row)
 	row.add_child(_button("命中這個材質", func() -> void: play_material(_selected(_material)), "播放這個材質的命中聲"))
-	for entry: Array in [["擊殺", &"kill_enemy"], ["重擊", &"hit_heavy"], ["一般命中", &"hit_enemy"], ["清場", &"clear_out"]]:
+	for entry: Array in [["擊殺", &"kill_enemy"], ["子彈命中", &"impact_bullet"], ["雷射命中", &"impact_laser"], ["軌道砲命中", &"impact_rail"], ["弱點", &"hit_weak"], ["清場", &"clear_out"]]:
 		row.add_child(_button(entry[0], func() -> void: play_named(entry[1]), "播放聲音事件「%s」" % entry[1]))
 	row = HBoxContainer.new()
 	box.add_child(row)
-	for entry: Array in [["格擋", &"block"], ["完美格擋", &"parry"], ["破防", &"guard_break"], ["大爆炸", &"explosion"], ["小爆炸", &"explosion_small"], ["終結技", &"finisher"]]:
+	for entry: Array in [["玩家格擋", &"player_block"], ["完美格擋", &"parry"], ["破防", &"guard_break"], ["大爆炸", &"explosion"], ["小爆炸", &"explosion_small"], ["終結技", &"finisher"]]:
 		row.add_child(_button(entry[0], func() -> void: play_named(entry[1]), "播放「%s」" % entry[1]))
 
 	box.add_child(_heading("腳步與落地（依地面種類）"))

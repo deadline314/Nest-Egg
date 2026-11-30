@@ -55,6 +55,10 @@ func _test_shipped_data() -> void:
 	check(errors.is_empty(), "weapon sounds data has no errors: %s" % ", ".join(errors))
 	errors = CharacterSounds.validate()
 	check(errors.is_empty(), "character sounds data has no errors: %s" % ", ".join(errors))
+	# 玩家受傷分輕重與低血量（BG-109）；敵人沒寫重傷就沿用 hurt（空字串）。
+	check(CharacterSounds.name_for(&"player", &"hurt") != CharacterSounds.name_for(&"player", &"hurt_heavy") and CharacterSounds.name_for(&"player", &"low_health") != &"", "the player has separate light, heavy and low-health hurt sounds")
+	check(CharacterSounds.name_for(&"grunt", &"hurt_heavy") == &"" and CharacterSounds.name_for(&"grunt", &"low_health") == &"", "enemies without a heavy hurt sound keep using their hurt sound")
+	check(HealthComponent.is_low(2, 6) and not HealthComponent.is_low(3, 6) and HealthComponent.is_low(1, 2) and not HealthComponent.is_low(0, 6), "low health is a third of the bar or less, at least one point, and never when dead")
 	var sound_re := RegEx.create_from_string("Sfx\\.play\\(&\"([a-z0-9_]+)\"")
 	for dir in SOURCE_DIRS:
 		for path in _gd_files(dir):
@@ -368,7 +372,7 @@ func _test_character_sounds() -> void:
 		check(CharacterSounds.table().raw_default().has(kind), "character sounds default covers %s" % kind)
 	check(CharacterSounds.name_for(&"test_no_such_enemy", &"death") == &"kill_enemy", "unregistered enemy uses the default death sound")
 	check(CharacterSounds.name_for(&"test_no_such_enemy", &"attack") == &"shot_enemy", "unregistered enemy uses the default attack sound")
-	check(CharacterSounds.name_for(&"player", &"hurt") == &"hurt", "the player has its own hurt sound")
+	check(CharacterSounds.name_for(&"player", &"hurt") == &"player_hurt", "the player has its own hurt sound")
 	for category in ["melee", "ranged", "beam", "charge", "explosive", "support"]:
 		check(CharacterSounds.name_for(&"grunt", &"telegraph", {"attack_category": category}) != &"", "telegraph sound exists for %s attacks" % category)
 	for file in DirAccess.get_files_at("res://data/enemies"):
@@ -442,6 +446,9 @@ func _test_impact_and_character_sounds() -> void:
 	for material in HitFeedback.material_ids():
 		var def: Dictionary = HitFeedback._data["materials"][material]
 		var sound := StringName(str(def["sound"]))
+		if sound == &"":
+			check(material == "player", "only the player's own material is silent (%s)" % material)
+			continue
 		_check_event_from_files(sound, "material %s" % material)
 		for layer: Dictionary in Sfx._events[String(sound)]["layers"]:
 			for name: String in layer["sounds"]:
@@ -450,9 +457,11 @@ func _test_impact_and_character_sounds() -> void:
 					material_files[path] = material
 	for key in ["ricochet", "weak"]:
 		_check_event_from_files(StringName(str(HitFeedback._data[key]["sound"])), key)
-	for event in [&"hit_enemy", &"hit_heavy", &"kill_enemy", &"death_humanoid", &"death_machine", &"death_creature"]:
+	for event in [&"impact_bullet", &"impact_pellet", &"impact_laser", &"impact_rail", &"kill_enemy", &"death_humanoid", &"death_machine", &"death_creature",
+			&"player_hurt", &"player_hurt_heavy", &"player_low_health", &"player_death"]:
 		_check_event_from_files(event, "event %s" % event)
-	for sound in [&"block", &"parry", &"guard_break", &"explosion", &"explosion_small", &"hurt", &"kill", &"hit"]:
+	for sound in [&"block", &"player_block", &"parry", &"guard_break", &"enemy_shield_absorb", &"enemy_shield_break", &"enemy_guard_block", &"explosion", &"explosion_small",
+			&"hurt", &"hurt_heavy", &"player_hit", &"player_hit_heavy", &"low_health", &"kill", &"hit"]:
 		check(Sfx.source_of(sound) == &"file", "%s plays from files" % sound)
 	var death := {}
 	var hurt := {}
@@ -465,7 +474,7 @@ func _test_impact_and_character_sounds() -> void:
 	check(death[&"drone"] == death[&"turret"] and hurt[&"drone"] == hurt[&"warden"], "drones and bosses of the machine family share its voice")
 	check(hurt[&"sniper"] == hurt[&"grunt"], "humanoids share the humanoid hurt voice")
 	check(CharacterSounds.name_for(&"player", &"hurt") != hurt[&"grunt"], "the player's hurt voice differs from the enemies'")
-	check(CharacterSounds.name_for(&"player", &"death") == &"death_player" and Sfx.source_of(&"death_player") == &"file", "the player has a recorded death sound")
+	check(CharacterSounds.name_for(&"player", &"death") == &"player_death" and Sfx.source_of(&"death_player") == &"file", "the player has a recorded death sound")
 	check(CharacterSounds.name_for(&"test_no_such_enemy", &"death") == &"kill_enemy", "an unregistered enemy still dies with a sound")
 	for file in DirAccess.get_files_at("res://data/enemies"):
 		if file.ends_with(".tres"):

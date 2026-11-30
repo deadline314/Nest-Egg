@@ -346,6 +346,54 @@
    "start": 0.07,
    "end": 0.45,
    "note": "NE-198 單步"
+  },
+  {
+   "id": "VOX-0759",
+   "parent": "VOX-0295",
+   "parent_pack": "oga_female-hurt-grunts-groans",
+   "parent_file": "female_hurt_grunts_groans_1.ogg",
+   "start": 2.13,
+   "end": 2.62
+  },
+  {
+   "id": "VOX-0760",
+   "parent": "VOX-0295",
+   "parent_pack": "oga_female-hurt-grunts-groans",
+   "parent_file": "female_hurt_grunts_groans_1.ogg",
+   "start": 3.76,
+   "end": 4.12
+  },
+  {
+   "id": "VOX-0761",
+   "parent": "VOX-0295",
+   "parent_pack": "oga_female-hurt-grunts-groans",
+   "parent_file": "female_hurt_grunts_groans_1.ogg",
+   "start": 4.995,
+   "end": 5.55
+  },
+  {
+   "id": "VOX-0762",
+   "parent": "VOX-0295",
+   "parent_pack": "oga_female-hurt-grunts-groans",
+   "parent_file": "female_hurt_grunts_groans_1.ogg",
+   "start": 0.525,
+   "end": 1.15
+  },
+  {
+   "id": "VOX-0763",
+   "parent": "VOX-0295",
+   "parent_pack": "oga_female-hurt-grunts-groans",
+   "parent_file": "female_hurt_grunts_groans_1.ogg",
+   "start": 7.39,
+   "end": 8.1
+  },
+  {
+   "id": "VOX-0764",
+   "parent": "VOX-0295",
+   "parent_pack": "oga_female-hurt-grunts-groans",
+   "parent_file": "female_hurt_grunts_groans_1.ogg",
+   "start": 11.715,
+   "end": 12.45
   }
  ]
 }

@@ -1,0 +1,117 @@
+{
+ "folder": "hit_old",
+ "rows": [
+  {
+   "label": "玩家輕傷",
+   "old": [
+    [
+     "hurt",
+     -2
+    ]
+   ],
+   "new": [
+    [
+     "player_hit",
+     -2
+    ],
+    [
+     "hurt",
+     -5
+    ]
+   ]
+  },
+  {
+   "label": "玩家重傷",
+   "old": [
+    [
+     "hurt",
+     -2
+    ]
+   ],
+   "new": [
+    [
+     "player_hit_heavy",
+     -2
+    ],
+    [
+     "hurt_heavy",
+     -3
+    ]
+   ]
+  },
+  {
+   "label": "掉進危險區（心跳）",
+   "old": [],
+   "new": [
+    [
+     "low_health",
+     -4
+    ]
+   ]
+  },
+  {
+   "label": "舉盾格擋",
+   "old": [
+    [
+     "block",
+     -4
+    ]
+   ],
+   "new": [
+    [
+     "player_block",
+     -4
+    ]
+   ]
+  },
+  {
+   "label": "完美格擋",
+   "old": [
+    [
+     "parry",
+     -2
+    ]
+   ],
+   "new": [
+    [
+     "parry",
+     -2
+    ]
+   ]
+  },
+  {
+   "label": "破防",
+   "old": [
+    [
+     "guard_break",
+     -3
+    ]
+   ],
+   "new": [
+    [
+     "guard_break",
+     -3
+    ]
+   ]
+  },
+  {
+   "label": "玩家死亡",
+   "old": [
+    [
+     "death_player",
+     -4
+    ]
+   ],
+   "new": [
+    [
+     "player_hit_heavy",
+     -4
+    ],
+    [
+     "death_player",
+     -4
+    ]
+   ]
+  }
+ ]
+}

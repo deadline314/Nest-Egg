@@ -237,7 +237,9 @@ func damage_enemy(enemy: Enemy, amount: int, weak := false) -> void:
 			if (entry["box"] as Hurtbox).damage_scale > 1.0:
 				target = entry["box"]
 				break
-	target.receive(info)
+	# 和真的命中一樣播材質回饋（弱點的叮聲也在這裡），聲音才跟遊戲裡一致。
+	if target.receive(info) == Hurtbox.Result.DAMAGED:
+		HitFeedback.play(target.material_id(), target.center(), Vector2.UP, Palette.WHITE, {"weak": info.weak_hit})
 
 
 ## 把敵人打到剛好進入可終結的血量（會暈眩）。

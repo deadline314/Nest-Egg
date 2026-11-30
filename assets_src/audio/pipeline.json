@@ -1122,39 +1122,6 @@
     }
    ]
   },
-  "hit_a": {
-   "category": "impact",
-   "volume_db": 0.0,
-   "variants": [
-    {
-     "pack": "oga_37-hitspunches",
-     "file": "hits/hit21.mp3.flac",
-     "max_len": 0.35
-    }
-   ]
-  },
-  "hit_b": {
-   "category": "impact",
-   "volume_db": 0.0,
-   "variants": [
-    {
-     "pack": "oga_37-hitspunches",
-     "file": "hits/hit10.mp3.flac",
-     "max_len": 0.35
-    }
-   ]
-  },
-  "hit_c": {
-   "category": "impact",
-   "volume_db": 0.0,
-   "variants": [
-    {
-     "pack": "oga_37-hitspunches",
-     "file": "hits/hit24.mp3.flac",
-     "max_len": 0.35
-    }
-   ]
-  },
   "hit_tail": {
    "category": "impact",
    "volume_db": -4.0,
@@ -1189,53 +1156,326 @@
   "mat_flesh": {
    "category": "impact",
    "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
    "variants": [
     {
-     "pack": "oga_impact",
-     "file": "qubodupImpact/qubodupImpactMeat01.ogg",
-     "max_len": 0.3
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "flesh_thump_01.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-12.flac",
+       "mode": "shot",
+       "max_len": 0.2,
+       "lowpass": 5500,
+       "highpass": 100,
+       "rate": 0.9,
+       "gain_db": -2.0,
+       "fade_out_ms": 40
+      }
+     ],
+     "max_len": 0.26
     },
     {
-     "pack": "oga_impact",
-     "file": "qubodupImpact/qubodupImpactMeat02.ogg",
-     "max_len": 0.3
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "flesh_thump_02.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-24.flac",
+       "mode": "shot",
+       "max_len": 0.2,
+       "lowpass": 5500,
+       "highpass": 100,
+       "rate": 0.9,
+       "gain_db": -2.0,
+       "fade_out_ms": 40
+      }
+     ],
+     "max_len": 0.26
+    },
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "flesh_thump_03.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-29.flac",
+       "mode": "shot",
+       "max_len": 0.2,
+       "lowpass": 5500,
+       "highpass": 100,
+       "rate": 0.9,
+       "gain_db": -2.0,
+       "fade_out_ms": 40
+      }
+     ],
+     "max_len": 0.26
+    },
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "flesh_thump_04.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-37.flac",
+       "mode": "shot",
+       "max_len": 0.2,
+       "lowpass": 5500,
+       "highpass": 100,
+       "rate": 0.9,
+       "gain_db": -2.0,
+       "fade_out_ms": 40
+      }
+     ],
+     "max_len": 0.26
+    },
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "flesh_thump_05.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-39.flac",
+       "mode": "shot",
+       "max_len": 0.2,
+       "lowpass": 5500,
+       "highpass": 100,
+       "rate": 0.9,
+       "gain_db": -2.0,
+       "fade_out_ms": 40
+      }
+     ],
+     "max_len": 0.26
     }
    ]
   },
   "mat_armor": {
    "category": "impact",
    "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
    "variants": [
     {
-     "pack": "oga_100-cc0-metal-and-wood-sfx",
-     "file": "metal_sheet_01.ogg",
-     "max_len": 0.3
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "armor_plate_01.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-13.flac",
+       "mode": "shot",
+       "max_len": 0.15,
+       "lowpass": 2200,
+       "highpass": 80,
+       "rate": 0.85,
+       "gain_db": -6.0,
+       "fade_out_ms": 30
+      }
+     ],
+     "max_len": 0.2
     },
     {
-     "pack": "oga_100-cc0-metal-and-wood-sfx",
-     "file": "metal_hit_03.ogg",
-     "max_len": 0.3
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "armor_plate_02.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-26.flac",
+       "mode": "shot",
+       "max_len": 0.15,
+       "lowpass": 2200,
+       "highpass": 80,
+       "rate": 0.85,
+       "gain_db": -6.0,
+       "fade_out_ms": 30
+      }
+     ],
+     "max_len": 0.2
+    },
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "armor_plate_03.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-01.flac",
+       "mode": "shot",
+       "max_len": 0.15,
+       "lowpass": 2200,
+       "highpass": 80,
+       "rate": 0.85,
+       "gain_db": -6.0,
+       "fade_out_ms": 30
+      }
+     ],
+     "max_len": 0.2
+    },
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "armor_plate_04.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-19.flac",
+       "mode": "shot",
+       "max_len": 0.15,
+       "lowpass": 2200,
+       "highpass": 80,
+       "rate": 0.85,
+       "gain_db": -6.0,
+       "fade_out_ms": 30
+      }
+     ],
+     "max_len": 0.2
+    },
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "armor_plate_05.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-32.flac",
+       "mode": "shot",
+       "max_len": 0.15,
+       "lowpass": 2200,
+       "highpass": 80,
+       "rate": 0.85,
+       "gain_db": -6.0,
+       "fade_out_ms": 30
+      }
+     ],
+     "max_len": 0.2
     }
    ]
   },
   "mat_metal": {
    "category": "impact",
-   "volume_db": 0.0,
+   "volume_db": -3.5,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
    "variants": [
     {
-     "pack": "oga_100-cc0-metal-and-wood-sfx",
-     "file": "metal_hit_04.ogg",
-     "max_len": 0.3
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "metal_ring_01.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_metal-impact-sounds",
+       "file": "clink1_0.wav",
+       "mode": "shot",
+       "max_len": 0.25,
+       "highpass": 300,
+       "gain_db": -2.0,
+       "fade_out_ms": 40
+      }
+     ],
+     "max_len": 0.32
     },
     {
-     "pack": "oga_100-cc0-metal-and-wood-sfx",
-     "file": "metal_hit_05.ogg",
-     "max_len": 0.3
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "metal_ring_02.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_metal-impact-sounds",
+       "file": "clink2.wav",
+       "mode": "shot",
+       "max_len": 0.25,
+       "highpass": 300,
+       "gain_db": -2.0,
+       "fade_out_ms": 40
+      }
+     ],
+     "max_len": 0.32
     },
     {
-     "pack": "oga_100-cc0-metal-and-wood-sfx",
-     "file": "metal_sheet_04.ogg",
-     "max_len": 0.3
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "metal_ring_03.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_metal-impact-sounds",
+       "file": "clink3.wav",
+       "mode": "shot",
+       "max_len": 0.25,
+       "highpass": 300,
+       "gain_db": -2.0,
+       "fade_out_ms": 40
+      }
+     ],
+     "max_len": 0.32
+    },
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "metal_ring_04.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_metal-impact-sounds",
+       "file": "thud2.wav",
+       "mode": "shot",
+       "max_len": 0.25,
+       "highpass": 300,
+       "gain_db": -2.0,
+       "fade_out_ms": 40
+      }
+     ],
+     "max_len": 0.32
+    },
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "metal_ring_05.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_metal-impact-sounds",
+       "file": "thud3.wav",
+       "mode": "shot",
+       "max_len": 0.25,
+       "highpass": 300,
+       "gain_db": -2.0,
+       "fade_out_ms": 40
+      }
+     ],
+     "max_len": 0.32
     }
    ]
   },
@@ -1315,26 +1555,27 @@
   "mat_energy": {
    "category": "impact",
    "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
    "variants": [
     {
-     "pack": "oga_60-cc0-sci-fi-sfx",
-     "file": "sfx_07d.ogg",
-     "max_len": 0.3
+     "pack": "synth_hits",
+     "file": "energy_crackle_01.wav",
+     "mode": "whole"
     },
     {
-     "pack": "oga_60-cc0-sci-fi-sfx",
-     "file": "sfx_07a.ogg",
-     "max_len": 0.3
+     "pack": "synth_hits",
+     "file": "energy_crackle_02.wav",
+     "mode": "whole"
     },
     {
-     "pack": "oga_60-cc0-sci-fi-sfx",
-     "file": "sfx_07b.ogg",
-     "max_len": 0.3
+     "pack": "synth_hits",
+     "file": "energy_crackle_03.wav",
+     "mode": "whole"
     },
     {
-     "pack": "oga_60-cc0-sci-fi-sfx",
-     "file": "sfx_07c.ogg",
-     "max_len": 0.3
+     "pack": "synth_hits",
+     "file": "energy_crackle_04.wav",
+     "mode": "whole"
     }
    ]
   },
@@ -1356,12 +1597,23 @@
   },
   "hit_weak": {
    "category": "impact",
-   "volume_db": -2.0,
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
    "variants": [
     {
-     "pack": "fs_cc0-kill-burst",
-     "file": "825524_16022253-hq.mp3",
-     "max_len": 0.5
+     "pack": "synth_hits",
+     "file": "crit_ping_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "crit_ping_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "crit_ping_03.wav",
+     "mode": "whole"
     }
    ]
   },
@@ -1378,33 +1630,67 @@
   },
   "parry": {
    "category": "impact",
-   "volume_db": 0.0,
+   "volume_db": -3.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
    "variants": [
     {
-     "pack": "oga_20-sword-sound-effects-attacks-and-clashes",
-     "file": "sword_clash.9.ogg",
-     "max_len": 0.6
+     "pack": "synth_hits",
+     "file": "parry_ring_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "parry_ring_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "parry_ring_03.wav",
+     "mode": "whole"
     }
    ]
   },
   "guard_break": {
    "category": "impact",
    "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
    "variants": [
     {
-     "pack": "fs_cc0-glass-break",
-     "file": "199906_3721648-hq.mp3"
+     "pack": "synth_hits",
+     "file": "guard_shatter_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "guard_shatter_02.wav",
+     "mode": "whole"
     }
    ]
   },
   "kill": {
    "category": "impact",
    "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
    "variants": [
     {
-     "pack": "fs_cc0-kill-burst",
-     "file": "495118_2723982-hq.mp3",
-     "max_len": 0.4
+     "pack": "synth_hits",
+     "file": "kill_drop_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "kill_drop_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "kill_drop_03.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "kill_drop_04.wav",
+     "mode": "whole"
     }
    ]
   },
@@ -1443,10 +1729,19 @@
   "hurt": {
    "category": "voice",
    "volume_db": 0.0,
+   "note": "BG-109：女性短痛呼，切掉開頭的空白",
    "variants": [
     {
      "pack": "clips_sfx",
-     "file": "VOX-0757.wav"
+     "file": "VOX-0759.wav"
+    },
+    {
+     "pack": "clips_sfx",
+     "file": "VOX-0760.wav"
+    },
+    {
+     "pack": "clips_sfx",
+     "file": "VOX-0761.wav"
     }
    ]
   },
@@ -1508,11 +1803,28 @@
   },
   "hurt_machine": {
    "category": "impact",
-   "volume_db": -2.0,
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
    "variants": [
     {
-     "pack": "oga_80-cc0-rpg-sfx",
-     "file": "spell_02.ogg"
+     "pack": "synth_hits",
+     "file": "servo_glitch_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "servo_glitch_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "servo_glitch_03.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "servo_glitch_04.wav",
+     "mode": "whole"
     }
    ]
   },
@@ -2613,6 +2925,426 @@
      "target_db": -24.0,
      "lowpass": 500,
      "fade_out_ms": 1500.0
+    }
+   ]
+  },
+  "hit_bullet": {
+   "category": "impact",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
+   "variants": [
+    {
+     "pack": "synth_hits",
+     "file": "bullet_snap_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "bullet_snap_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "bullet_snap_03.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "bullet_snap_04.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "bullet_snap_05.wav",
+     "mode": "whole"
+    }
+   ]
+  },
+  "hit_laser": {
+   "category": "impact",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
+   "variants": [
+    {
+     "pack": "synth_hits",
+     "file": "laser_burn_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "laser_burn_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "laser_burn_03.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "laser_burn_04.wav",
+     "mode": "whole"
+    }
+   ]
+  },
+  "hit_rail": {
+   "category": "impact",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
+   "variants": [
+    {
+     "pack": "synth_hits",
+     "file": "rail_crack_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "rail_crack_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "rail_crack_03.wav",
+     "mode": "whole"
+    }
+   ]
+  },
+  "enemy_shield_absorb": {
+   "category": "impact",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
+   "variants": [
+    {
+     "pack": "synth_hits",
+     "file": "shield_deflect_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "shield_deflect_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "shield_deflect_03.wav",
+     "mode": "whole"
+    }
+   ]
+  },
+  "enemy_shield_break": {
+   "category": "impact",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
+   "variants": [
+    {
+     "pack": "synth_hits",
+     "file": "shield_pop_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "shield_pop_02.wav",
+     "mode": "whole"
+    }
+   ]
+  },
+  "enemy_guard_block": {
+   "category": "impact",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "armor_plate_01.wav",
+       "mode": "whole",
+       "rate": 0.78
+      },
+      {
+       "pack": "oga_metal-impact-sounds",
+       "file": "thud2.wav",
+       "mode": "shot",
+       "max_len": 0.25,
+       "highpass": 200,
+       "gain_db": -2.0,
+       "fade_out_ms": 40
+      }
+     ],
+     "max_len": 0.3
+    },
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "armor_plate_02.wav",
+       "mode": "whole",
+       "rate": 0.78
+      },
+      {
+       "pack": "oga_metal-impact-sounds",
+       "file": "thud3.wav",
+       "mode": "shot",
+       "max_len": 0.25,
+       "highpass": 200,
+       "gain_db": -2.0,
+       "fade_out_ms": 40
+      }
+     ],
+     "max_len": 0.3
+    },
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "armor_plate_03.wav",
+       "mode": "whole",
+       "rate": 0.78
+      },
+      {
+       "pack": "oga_metal-impact-sounds",
+       "file": "clink2.wav",
+       "mode": "shot",
+       "max_len": 0.25,
+       "highpass": 200,
+       "gain_db": -2.0,
+       "fade_out_ms": 40
+      }
+     ],
+     "max_len": 0.3
+    }
+   ]
+  },
+  "player_block": {
+   "category": "impact",
+   "volume_db": -2.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
+   "variants": [
+    {
+     "pack": "synth_hits",
+     "file": "guard_block_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "guard_block_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "guard_block_03.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_hits",
+     "file": "guard_block_04.wav",
+     "mode": "whole"
+    }
+   ]
+  },
+  "player_hit": {
+   "category": "impact",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "player_hit_01.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-04.flac",
+       "mode": "shot",
+       "max_len": 0.18,
+       "lowpass": 1600,
+       "rate": 0.8,
+       "gain_db": -6.0,
+       "fade_out_ms": 40
+      }
+     ],
+     "max_len": 0.24
+    },
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "player_hit_02.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-14.flac",
+       "mode": "shot",
+       "max_len": 0.18,
+       "lowpass": 1600,
+       "rate": 0.8,
+       "gain_db": -6.0,
+       "fade_out_ms": 40
+      }
+     ],
+     "max_len": 0.24
+    },
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "player_hit_03.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-21.flac",
+       "mode": "shot",
+       "max_len": 0.18,
+       "lowpass": 1600,
+       "rate": 0.8,
+       "gain_db": -6.0,
+       "fade_out_ms": 40
+      }
+     ],
+     "max_len": 0.24
+    },
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "player_hit_04.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-25.flac",
+       "mode": "shot",
+       "max_len": 0.18,
+       "lowpass": 1600,
+       "rate": 0.8,
+       "gain_db": -6.0,
+       "fade_out_ms": 40
+      }
+     ],
+     "max_len": 0.24
+    },
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "player_hit_05.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_40-wet-towel-clubpoundhitattack-sounds",
+       "file": "wet_towel_on_body/wet_towel_on_body-33.flac",
+       "mode": "shot",
+       "max_len": 0.18,
+       "lowpass": 1600,
+       "rate": 0.8,
+       "gain_db": -6.0,
+       "fade_out_ms": 40
+      }
+     ],
+     "max_len": 0.24
+    }
+   ]
+  },
+  "player_hit_heavy": {
+   "category": "impact",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "player_hit_heavy_01.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-03.flac",
+       "mode": "shot",
+       "max_len": 0.3,
+       "lowpass": 1400,
+       "rate": 0.85,
+       "gain_db": -4.0,
+       "fade_out_ms": 60
+      }
+     ],
+     "max_len": 0.4
+    },
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "player_hit_heavy_02.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-05.flac",
+       "mode": "shot",
+       "max_len": 0.3,
+       "lowpass": 1400,
+       "rate": 0.85,
+       "gain_db": -4.0,
+       "fade_out_ms": 60
+      }
+     ],
+     "max_len": 0.4
+    },
+    {
+     "layers": [
+      {
+       "pack": "synth_hits",
+       "file": "player_hit_heavy_03.wav",
+       "mode": "whole"
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-07.flac",
+       "mode": "shot",
+       "max_len": 0.3,
+       "lowpass": 1400,
+       "rate": 0.85,
+       "gain_db": -4.0,
+       "fade_out_ms": 60
+      }
+     ],
+     "max_len": 0.4
+    }
+   ]
+  },
+  "low_health": {
+   "category": "impact",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的兩下心跳；見 tools/audio/synth_hits.py",
+   "variants": [
+    {
+     "pack": "synth_hits",
+     "file": "low_health_01.wav",
+     "mode": "whole",
+     "target_db": -18.0
+    }
+   ]
+  },
+  "hurt_heavy": {
+   "category": "voice",
+   "volume_db": 0.0,
+   "note": "BG-109：女性重痛呼，切掉開頭的空白",
+   "variants": [
+    {
+     "pack": "clips_sfx",
+     "file": "VOX-0762.wav"
+    },
+    {
+     "pack": "clips_sfx",
+     "file": "VOX-0763.wav"
+    },
+    {
+     "pack": "clips_sfx",
+     "file": "VOX-0764.wav"
     }
    ]
   }

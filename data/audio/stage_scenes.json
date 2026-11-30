@@ -1327,6 +1327,324 @@
     "seconds": 4
    },
    "tip": "暴雨裡依序站在露天、傘下、室內、再回到露天（每段 4 秒），最後一聲遠雷、一聲近雷"
+  },
+  "hit_laser": {
+   "name": "雷射打在護甲上",
+   "group": "命中",
+   "action": "shoot_target",
+   "params": {
+    "material": "armor",
+    "weapon": "laser",
+    "shots": 3
+   },
+   "tip": "雷射打在護甲靶上，聽燒灼的滋滋聲疊在護甲聲上"
+  },
+  "hit_rail": {
+   "name": "軌道砲打在護甲上",
+   "group": "命中",
+   "action": "shoot_target",
+   "params": {
+    "material": "armor",
+    "weapon": "railgun",
+    "shots": 1
+   },
+   "tip": "軌道砲打一發在護甲靶上，聽重爆裂與次低頻"
+  },
+  "hit_guard_block": {
+   "name": "盾兵用盾擋下子彈",
+   "group": "命中",
+   "action": "shoot_enemy",
+   "params": {
+    "enemy": "shield_rusher",
+    "weapon": "rifle",
+    "height": 24,
+    "shots": 4,
+    "distance": 6,
+    "tough": true
+   },
+   "tip": "步槍打在盾兵的盾上，聽實體盾擋下子彈的厚重撞擊"
+  },
+  "chr_player_hurt_heavy": {
+   "name": "玩家重傷與低血量",
+   "group": "角色",
+   "action": "player_hurt",
+   "params": {
+    "hits": 2,
+    "amount": 2,
+    "max_health": 6
+   },
+   "tip": "血量上限 6 的玩家從滿血連續被重擊兩下（每下兩格），聽重傷聲；第二下掉進危險區，多一聲心跳"
+  },
+  "compare_hit_enemy": {
+   "name": "受擊新舊對照：敵人",
+   "group": "命中",
+   "action": "compare",
+   "params": {
+    "folder": "hit_old",
+    "gap": 0.8,
+    "groups": [
+     {
+      "label": "子彈打在肉身",
+      "action": "shoot_target",
+      "params": {
+       "material": "flesh",
+       "weapon": "rifle",
+       "shots": 3
+      },
+      "old": {
+       "mat_flesh": "mat_flesh",
+       "hit_bullet": ""
+      }
+     },
+     {
+      "label": "子彈打在護甲（人形敵人）",
+      "action": "shoot_target",
+      "params": {
+       "material": "armor",
+       "weapon": "rifle",
+       "shots": 3
+      },
+      "old": {
+       "mat_armor": "mat_armor",
+       "hit_bullet": ""
+      }
+     },
+     {
+      "label": "子彈打在機械外殼",
+      "action": "shoot_target",
+      "params": {
+       "material": "metal",
+       "weapon": "rifle",
+       "shots": 3
+      },
+      "old": {
+       "mat_metal": "mat_metal",
+       "hit_bullet": ""
+      }
+     },
+     {
+      "label": "子彈打在能量護盾",
+      "action": "shoot_target",
+      "params": {
+       "material": "energy",
+       "weapon": "rifle",
+       "shots": 3
+      },
+      "old": {
+       "mat_energy": "mat_energy",
+       "hit_bullet": ""
+      }
+     },
+     {
+      "label": "雷射打在護甲",
+      "action": "shoot_target",
+      "params": {
+       "material": "armor",
+       "weapon": "laser",
+       "shots": 3
+      },
+      "old": {
+       "mat_armor": "mat_armor",
+       "hit_laser": ""
+      }
+     },
+     {
+      "label": "軌道砲打在護甲",
+      "action": "shoot_target",
+      "params": {
+       "material": "armor",
+       "weapon": "railgun",
+       "shots": 1
+      },
+      "old": {
+       "mat_armor": "mat_armor",
+       "hit_rail": ""
+      }
+     },
+     {
+      "label": "衝鋒槍連射清掃兵",
+      "action": "shoot_enemy",
+      "params": {
+       "enemy": "grunt",
+       "weapon": "smg",
+       "height": 24,
+       "shots": 10,
+       "distance": 5,
+       "tough": true
+      },
+      "old": {
+       "mat_armor": "mat_armor",
+       "hit_bullet": ""
+      }
+     },
+     {
+      "label": "打中弱點（頭）",
+      "action": "shoot_enemy",
+      "params": {
+       "enemy": "grunt",
+       "weapon": "rifle",
+       "height": 49,
+       "shots": 4,
+       "distance": 6,
+       "tough": true
+      },
+      "old": {
+       "mat_armor": "mat_armor",
+       "hit_bullet": "",
+       "hit_weak": "hit_weak"
+      }
+     },
+     {
+      "label": "無人機受傷（機械）",
+      "action": "enemy_hurt",
+      "params": {
+       "enemy": "drone",
+       "hits": 3
+      },
+      "old": {
+       "mat_metal": "mat_metal",
+       "hurt_machine": "hurt_machine"
+      }
+     },
+     {
+      "label": "能量護盾擋下再破掉",
+      "action": "shoot_enemy",
+      "params": {
+       "enemy": "grunt",
+       "weapon": "rifle",
+       "height": 24,
+       "shots": 6,
+       "distance": 6,
+       "tough": true,
+       "shield": 3
+      },
+      "old": {
+       "enemy_shield_absorb": "block",
+       "enemy_shield_break": "guard_break",
+       "mat_armor": "mat_armor",
+       "hit_bullet": ""
+      }
+     },
+     {
+      "label": "盾兵用盾擋下子彈",
+      "action": "shoot_enemy",
+      "params": {
+       "enemy": "shield_rusher",
+       "weapon": "rifle",
+       "height": 24,
+       "shots": 4,
+       "distance": 6,
+       "tough": true
+      },
+      "old": {
+       "enemy_guard_block": "block",
+       "mat_armor": "mat_armor",
+       "hit_bullet": ""
+      }
+     },
+     {
+      "label": "擊殺清掃兵",
+      "action": "enemy_die",
+      "params": {
+       "enemy": "grunt"
+      },
+      "old": {
+       "kill": "kill",
+       "mat_armor": "mat_armor"
+      }
+     }
+    ]
+   },
+   "tip": "十二組敵人受擊（肉身、護甲、機械、能量盾、雷射、軌道砲、連射、弱點、無人機、護盾、盾兵、擊殺），每組先放舊的再放新的，畫面上方標出「舊／新」"
+  },
+  "compare_hit_player": {
+   "name": "受擊新舊對照：玩家",
+   "group": "角色",
+   "action": "compare",
+   "params": {
+    "folder": "hit_old",
+    "gap": 0.8,
+    "groups": [
+     {
+      "label": "玩家輕傷（兩下）",
+      "action": "player_hurt",
+      "params": {
+       "hits": 2,
+       "amount": 1
+      },
+      "old": {
+       "player_hit": "",
+       "hurt": [
+        "hurt",
+        3.0
+       ]
+      }
+     },
+     {
+      "label": "玩家重傷兩下、掉進危險區",
+      "action": "player_hurt",
+      "params": {
+       "hits": 2,
+       "amount": 2,
+       "max_health": 6
+      },
+      "old": {
+       "player_hit_heavy": "",
+       "hurt_heavy": [
+        "hurt",
+        1.0
+       ],
+       "low_health": ""
+      }
+     },
+     {
+      "label": "舉盾格擋",
+      "action": "guard",
+      "params": {
+       "mode": "block"
+      },
+      "old": {
+       "player_block": "block"
+      }
+     },
+     {
+      "label": "完美格擋",
+      "action": "guard",
+      "params": {
+       "mode": "parry"
+      },
+      "old": {
+       "parry": "parry"
+      }
+     },
+     {
+      "label": "破防",
+      "action": "guard",
+      "params": {
+       "mode": "break"
+      },
+      "old": {
+       "guard_break": "guard_break",
+       "player_block": "block"
+      }
+     },
+     {
+      "label": "玩家死亡",
+      "action": "sounds",
+      "params": {
+       "names": [
+        "player_death"
+       ],
+       "gap": 0.6
+      },
+      "old": {
+       "player_hit_heavy": "",
+       "death_player": "death_player"
+      }
+     }
+    ]
+   },
+   "tip": "六組玩家受擊（輕傷、重傷與低血量、格擋、完美格擋、破防、死亡），每組先放舊的再放新的，畫面上方標出「舊／新」"
   }
  },
  "slots": {
@@ -1556,17 +1874,8 @@
   "P-HIT-001": [
    "hit_crate"
   ],
-  "P-HIT-002": [
-   "hit_weak_point"
-  ],
-  "P-HIT-003": [
-   "hit_weak_point"
-  ],
-  "P-HIT-004": [
-   "hit_weak_point"
-  ],
   "P-HIT-005": [
-   "hit_weak_point"
+   "wpn_melee_light_hit"
   ],
   "P-HIT-006": [
    "hit_weak_point"
@@ -1598,9 +1907,9 @@
   "P-HIT-015": [
    "hit_energy"
   ],
-  "P-HIT-016": [
-   "guard_block"
-  ],
+  "P-HIT-016": {
+   "none": "格擋（block）現在只在頭目與鉤鍊敵人擋下玩家攻擊時響，要在頭目戰驗證；玩家自己的格擋是 P-HIT-025"
+  },
   "P-HIT-017": [
    "guard_parry"
   ],
@@ -1915,6 +2224,39 @@
   ],
   "P-ENV-031": {
    "none": "門與閘門的聲音由門的外觀資料（door_looks.json）決定，開關門時由門與閘門播放；由 PropsSuite 的門檢查驗證"
-  }
+  },
+  "P-HIT-022": [
+   "hit_flesh"
+  ],
+  "P-HIT-023": [
+   "hit_laser"
+  ],
+  "P-HIT-024": [
+   "hit_rail"
+  ],
+  "P-HIT-025": [
+   "guard_block"
+  ],
+  "P-HIT-026": [
+   "hit_ricochet"
+  ],
+  "P-HIT-027": [
+   "hit_ricochet"
+  ],
+  "P-HIT-028": [
+   "hit_guard_block"
+  ],
+  "P-CHR-021": [
+   "chr_player_hurt_heavy"
+  ],
+  "P-CHR-022": [
+   "chr_player_hurt"
+  ],
+  "P-CHR-023": [
+   "chr_player_hurt_heavy"
+  ],
+  "P-CHR-024": [
+   "chr_player_hurt_heavy"
+  ]
  }
 }

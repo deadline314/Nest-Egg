@@ -1,0 +1,82 @@
+{
+ "_說明": "BG-109／BG-110 換掉之前的受擊音（聲音實驗室「受擊新舊對照」用）：音效 id → 舊檔與當時音效庫的音量。只給實驗室讀，遊戲不用。",
+ "mat_flesh": {
+  "files": [
+   "mat_flesh_01.ogg",
+   "mat_flesh_02.ogg"
+  ],
+  "volume_db": 0.0
+ },
+ "mat_armor": {
+  "files": [
+   "mat_armor_01.ogg",
+   "mat_armor_02.ogg"
+  ],
+  "volume_db": 0.0
+ },
+ "mat_metal": {
+  "files": [
+   "mat_metal_01.ogg",
+   "mat_metal_02.ogg",
+   "mat_metal_03.ogg"
+  ],
+  "volume_db": 0.0
+ },
+ "mat_energy": {
+  "files": [
+   "mat_energy_01.ogg",
+   "mat_energy_02.ogg",
+   "mat_energy_03.ogg",
+   "mat_energy_04.ogg"
+  ],
+  "volume_db": 0.0
+ },
+ "hit_weak": {
+  "files": [
+   "hit_weak_01.ogg"
+  ],
+  "volume_db": -21.0
+ },
+ "kill": {
+  "files": [
+   "kill_01.ogg"
+  ],
+  "volume_db": 0.0
+ },
+ "hurt_machine": {
+  "files": [
+   "hurt_machine_01.ogg"
+  ],
+  "volume_db": -2.0
+ },
+ "block": {
+  "files": [
+   "block_01.ogg"
+  ],
+  "volume_db": -2.0
+ },
+ "guard_break": {
+  "files": [
+   "guard_break_01.ogg"
+  ],
+  "volume_db": 0.0
+ },
+ "parry": {
+  "files": [
+   "parry_01.ogg"
+  ],
+  "volume_db": 0.0
+ },
+ "hurt": {
+  "files": [
+   "hurt_01.ogg"
+  ],
+  "volume_db": 0.0
+ },
+ "death_player": {
+  "files": [
+   "death_player_01.ogg"
+  ],
+  "volume_db": 0.0
+ }
+}

@@ -12781,6 +12781,18 @@
    ],
    "dir": "oga_zomby-sfx-pack",
    "notes": "CC0 confirmed on OGA page (License(s): CC0). 6 audio files, 0.1 min, formats {'mp3': 6}, sample rates ['44100']; all decode OK."
+  },
+  {
+   "id": "synth_hits",
+   "kind": "sfx",
+   "title": "程式合成的受擊音（命中瞬態、金屬與護甲模態、能量盾、玩家受傷）",
+   "author": "Nest Egg（tools/audio/synth_hits.py 產生）",
+   "license": "CC0-1.0",
+   "page": "tools/audio/synth_hits.py",
+   "download": [],
+   "dir": "synth_hits",
+   "local": true,
+   "notes": "本專案用程式合成，無第三方素材；執行 python tools/audio/synth_hits.py --register 重新產生（位元組相同），不下載。"
   }
  ]
 }

@@ -445,7 +445,7 @@ func _guard_with_shield(info: DamageInfo) -> Hurtbox.Guard:
 	if shield > 0:
 		shield -= 1
 		Fx.impact(_center(), Vector2(-signf(info.knockback.x) if info.knockback.x != 0.0 else -facing, -0.3), Palette.CYAN, 6)
-		Sfx.play(&"guard_break" if shield == 0 else &"block", -6.0 if shield == 0 else -4.0)
+		Sfx.play(&"enemy_shield_break" if shield == 0 else &"enemy_shield_absorb", -6.0 if shield == 0 else -4.0)
 		return Hurtbox.Guard.BLOCK
 	return _guard(info)
 
@@ -805,14 +805,13 @@ func _on_damaged(info: DamageInfo) -> void:
 	_on_hit(info)
 
 
-## 打中弱點的回饋：金色火花與較亮的命中聲，克制（少量粒子，不另外震動）。
+## 打中弱點的回饋：金色火花，克制（少量粒子，不另外震動）；弱點的叮聲由命中回饋（HitFeedback 的 weak）播，這裡不重複。
 func _weak_point_feedback(info: DamageInfo) -> void:
 	var at := _center()
 	for entry in _parts:
 		if (entry["box"] as Hurtbox).part_id == info.part:
 			at = global_position + (entry["box"] as Hurtbox).shape_offset()
 	Fx.sparks(at, Palette.WARNING, 6, 150.0, 0.25, -info.knockback.normalized() if info.knockback != Vector2.ZERO else Vector2.UP, 1.6)
-	Sfx.play_event(&"hit_enemy")
 
 
 ## 這一擊是不是從正面來（受力方向與面向相反）；沒有方向資訊時當作正面。

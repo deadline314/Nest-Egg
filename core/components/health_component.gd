@@ -104,5 +104,10 @@ func is_full() -> bool:
 	return current >= max_health
 
 
+## 危險血量（剩三分之一以下，至少 1 點）：血條的心跳閃爍與玩家的低血量提示音共用這個門檻。
+static func is_low(p_current: int, p_maximum: int) -> bool:
+	return p_current > 0 and p_maximum > 0 and p_current <= maxi(1, ceili(p_maximum / 3.0))
+
+
 func ratio() -> float:
 	return float(current) / float(max_health)

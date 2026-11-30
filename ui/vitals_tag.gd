@@ -93,7 +93,7 @@ func _show_activity() -> void:
 
 
 func is_low_health() -> bool:
-	return health > 0 and max_health > 0 and health <= maxi(1, ceili(max_health / 3.0))
+	return HealthComponent.is_low(health, max_health)
 
 
 func _process(delta: float) -> void:
