@@ -55,6 +55,7 @@ static func validate(id: StringName) -> PackedStringArray:
 		problems.append("過場場景 %s 讀不到" % id)
 		return problems
 	problems.append_array(lighting_problems(def))
+	problems.append_array(light_state_problems(id, def))
 	var layers: Variant = def.get("layers", [])
 	if typeof(layers) != TYPE_ARRAY or (layers as Array).is_empty():
 		problems.append("過場場景 %s 沒有任何圖層" % id)
@@ -193,6 +194,48 @@ static func lighting_problems(def: Dictionary) -> PackedStringArray:
 	return problems
 
 
+## 燈光狀態（light_states）的資料檢查：環境光是顏色、lights 是每盞光的亮度倍率（0～2，最多跟舞台光一樣多盞）、
+## layers 只能指到這個舞台有名字的圖層，不透明度 0～1。
+static func light_state_problems(id: StringName, def: Dictionary) -> PackedStringArray:
+	var problems := PackedStringArray()
+	if not def.has("light_states"):
+		return problems
+	var states: Variant = def["light_states"]
+	if not states is Dictionary or (states as Dictionary).is_empty() or (states as Dictionary).size() > 8:
+		problems.append("過場場景 %s 的 light_states 要是 1～8 個具名狀態" % id)
+		return problems
+	var named := {}
+	for layer: Variant in def.get("layers", []):
+		if layer is Dictionary and layer.has("id"):
+			named[str(layer["id"])] = true
+	var light_count := (lighting(id).get("lights", []) as Array).size() if lighting(id).get("lights", []) is Array else 0
+	for state: Variant in states:
+		var entry: Variant = states[state]
+		var where := "過場場景 %s 的燈光狀態「%s」" % [id, state]
+		if not entry is Dictionary:
+			problems.append(where + "不是物件")
+			continue
+		if entry.has("ambient") and (not entry["ambient"] is String or not Color.html_is_valid(entry["ambient"])):
+			problems.append(where + "的 ambient 不是顏色")
+		var lights: Variant = entry.get("lights", [])
+		if not lights is Array or (lights as Array).size() > light_count:
+			problems.append(where + "的 lights 要是陣列，最多 %d 盞" % light_count)
+		else:
+			for value: Variant in lights:
+				if not StageLayers._finite(value) or float(value) < 0.0 or float(value) > 2.0:
+					problems.append(where + "的 lights 倍率要在 0～2")
+		var layer_alpha: Variant = entry.get("layers", {})
+		if not layer_alpha is Dictionary:
+			problems.append(where + "的 layers 要是物件")
+			continue
+		for layer_id: Variant in layer_alpha:
+			if not named.has(str(layer_id)):
+				problems.append(where + "指到不存在的圖層「%s」" % layer_id)
+			elif not StageLayers._finite(layer_alpha[layer_id]) or float(layer_alpha[layer_id]) < 0.0 or float(layer_alpha[layer_id]) > 1.0:
+				problems.append(where + "的圖層「%s」不透明度要在 0～1" % layer_id)
+	return problems
+
+
 static func _parent_problems(id: StringName, layers: Array) -> PackedStringArray:
 	var problems := PackedStringArray()
 	var named := {}
@@ -290,6 +333,8 @@ class Stage:
 	var _ambient: CanvasModulate
 	var _local_lights: Array[PointLight2D] = []
 	var _ambient_color := Color.WHITE
+	var _light_energy: Array[float] = []
+	var _light_tween: Tween
 	## 遠閃照亮的天空（BG-102）：第一次打閃電時建立，插在天空層後面、遠景之前；沒有天空層的舞台（室內）不亮。
 	var _sky_flash: Sprite2D
 	var _sky_flash_checked := false
@@ -333,7 +378,42 @@ class Stage:
 			var light := LightKit.create_point_light(Color(entry["color"]), float(entry["radius"]), float(entry["energy"]), false, false)
 			light.position = StageLayers.vec2_of(entry["pos"])
 			_local_lights.append(light)
+			_light_energy.append(light.energy)
 			add_child(light)
+		for actor: Node in actors.get_children():
+			_apply_actor_lighting(actor)
+
+	## 換燈光狀態（NE-508：拉下斷電桿，吊燈和機器的燈一起熄）：舞台檔 light_states 的一項，time 秒內平順換過去。
+	## 環境光變了演員的受光也跟著變；圖層用不透明度開關。沒有這個狀態時回傳 false，什麼都不改。
+	func set_light_state(state: String, time: float) -> bool:
+		var states: Variant = StageLibrary.definition(stage_id).get("light_states", {})
+		if not states is Dictionary or not (states as Dictionary).get(state) is Dictionary:
+			return false
+		var def: Dictionary = states[state]
+		if _light_tween != null and _light_tween.is_valid():
+			_light_tween.kill()
+		_light_tween = create_tween().set_parallel(true)
+		_light_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		var span := maxf(time, 0.001)
+		if def.has("ambient") and _ambient != null:
+			_light_tween.tween_method(_set_ambient, _ambient_color, Color(def["ambient"]), span)
+		var lights: Array = def.get("lights", [])
+		for i in mini(lights.size(), _local_lights.size()):
+			_light_tween.tween_property(_local_lights[i], "energy", _light_energy[i] * float(lights[i]), span)
+		var layers: Dictionary = def.get("layers", {})
+		for id: Variant in layers:
+			var node := prop_node(str(id))
+			if node == null:
+				continue
+			if float(layers[id]) > 0.0 and not node.visible:
+				node.modulate.a = 0.0
+				set_prop_visible(str(id), true)
+			_light_tween.tween_property(node, "modulate:a", float(layers[id]), span)
+		return true
+
+	func _set_ambient(color: Color) -> void:
+		_ambient_color = color
+		_ambient.color = color
 		for actor: Node in actors.get_children():
 			_apply_actor_lighting(actor)
 

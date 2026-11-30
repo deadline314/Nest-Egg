@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"ch2_medic_transport__breaker_lever"
+display_name = "紅色斷電桿"
+texture = "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__breaker_lever.png"
+size = Vector2(16.9, 5.5)
+category = &"scene"

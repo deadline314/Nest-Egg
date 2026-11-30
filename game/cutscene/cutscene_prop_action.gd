@@ -3,7 +3,7 @@ extends RefCounted
 ## 道具指令的有限資料契約；不接受任意節點路徑、屬性或回呼。
 
 const FIELDS := {
-	"prop_move": ["do", "id", "to", "angle", "time", "wait"],
+	"prop_move": ["do", "id", "to", "angle", "time", "wait", "ease"],
 	"prop_hold": ["do", "id", "actor", "hand", "point", "follow_rotation"],
 	"prop_release": ["do", "id"],
 	"prop_visible": ["do", "id", "visible"],
@@ -33,6 +33,8 @@ static func problem(step: Dictionary) -> String:
 				return "prop_move time must be within 0..5 seconds"
 			if step.has("wait") and not step["wait"] is bool:
 				return "prop_move wait must be boolean"
+			if step.has("ease") and not step["ease"] in ["smooth", "linear"]:
+				return "prop_move ease must be smooth or linear"
 		"prop_hold":
 			if step.has("follow_rotation") and not step["follow_rotation"] is bool:
 				return "prop_hold follow_rotation must be boolean"

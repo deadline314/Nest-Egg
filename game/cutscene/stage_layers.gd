@@ -153,6 +153,8 @@ static func _effect_problem(def: Dictionary) -> String:
 				return "dial %s must be a color" % key
 		if def.has("angle") and (not _finite(def["angle"]) or absf(float(def["angle"])) > TAU * 8.0):
 			return "dial angle must be finite and within eight turns"
+	if def.get("kind") == "sprite" and def.has("angle") and (not _finite(def["angle"]) or absf(float(def["angle"])) > TAU * 8.0):
+		return "sprite angle must be finite and within eight turns"
 	if def.get("kind") != "rain":
 		return ""
 	if def.has("area"):
@@ -388,6 +390,8 @@ class _Sprite:
 		_has_geometry = def.has("region") or def.has("pivot")
 		region_enabled = def.has("region")
 		_world_width = float(def.get("source_width", tex.get_width())) * float(def.get("scale", 1.0))
+		# 開場角度（繞 pivot 轉；例如收著的長臂、拉上的斷電桿，NE-508），之後由 prop_move 轉動。
+		rotation = float(def.get("angle", 0.0)) if StageLayers._finite(def.get("angle", 0.0)) else 0.0
 		_state_textures["default"] = tex
 		_glow_enabled = bool(def.get("glow", true))
 		var state_paths: Dictionary = {"default": path}

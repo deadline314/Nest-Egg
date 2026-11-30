@@ -1,0 +1,71 @@
+{
+ "description": "過場背景的熄燈版（NE-508）：keep 是仍亮著的光源 [x0, y0, x1, y1, 保留比例]（原圖像素；舞台座標 = 像素 ÷ 2 − (64, 36)）。",
+ "images": [
+  {
+   "source": "art/environment/scenes/yong_hideout.webp",
+   "output": "art/environment/scenes/yong_hideout_lights_off.webp",
+   "dim": 0.36,
+   "tint": [
+    0.86,
+    0.92,
+    1.12
+   ],
+   "feather": 14,
+   "keep": [
+    [
+     920,
+     284,
+     1142,
+     524,
+     1.0
+    ],
+    [
+     910,
+     516,
+     1310,
+     600,
+     0.62
+    ],
+    [
+     702,
+     404,
+     776,
+     452,
+     1.0
+    ],
+    [
+     640,
+     448,
+     840,
+     492,
+     0.72
+    ]
+   ]
+  }
+ ],
+ "shafts": [
+  {
+   "output": "art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__vent_shaft.png",
+   "top": [
+    556,
+    577,
+    181
+   ],
+   "bottom": [
+    415,
+    473,
+    294
+   ],
+   "pool": [
+    441,
+    293,
+    38,
+    5
+   ],
+   "color": "#d8e6ff",
+   "beam": 0.24,
+   "fade": 0.5,
+   "pool_alpha": 0.3
+  }
+ ]
+}
