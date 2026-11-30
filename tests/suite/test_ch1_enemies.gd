@@ -874,3 +874,72 @@ func _test_watchdog_motion() -> void:
 	check(float(cost["watchdog"]) < 400.0, "the watchdog's per-frame animation stays cheap (%.0f us)" % cost["watchdog"])
 	timed.free()
 	plain.free()
+	_test_watchdog_neck_jaw_tail()
+
+
+## NE-486：頸、下顎、三節尾巴。
+func _test_watchdog_neck_jaw_tail() -> void:
+	# 吠叫張嘴（下顎轉開 ≥ 0.3 弧度）；跳壓伸頸再在落地收回。
+	var dog := _motion_dog()
+	var peaks := {"jaw": 0.0, "neck_out": 0.0}
+	for step: Array in [["idle", 0.5], ["bark", 0.3], ["leap", 0.4], ["landing", 0.4]]:
+		for i in int(float(step[1]) / MOTION_STEP):
+			dog.animate(MOTION_STEP, StringName(step[0]), Vector2.ZERO, 1)
+			if step[0] == "bark":
+				peaks["jaw"] = maxf(float(peaks["jaw"]), dog.joint_of("jaw").rotation)
+			if step[0] == "leap":
+				peaks["neck_out"] = maxf(float(peaks["neck_out"]), dog.joint_of("neck").position.x - float(dog._parts[dog._by_name["neck"]]["rest_pos"].x))
+	var neck_back := absf(dog.joint_of("neck").position.x - float(dog._parts[dog._by_name["neck"]]["rest_pos"].x))
+	check(float(peaks["jaw"]) >= 0.3, "the watchdog opens its jaw when it barks (%.2f rad)" % peaks["jaw"])
+	check(float(peaks["neck_out"]) >= 2.0 and neck_back < 0.5, "the neck reaches out in the pounce and pulls back on landing (out %.2f, back %.2f px)" % [peaks["neck_out"], neck_back])
+	dog.free()
+	# 走路時頭比肩穩：頭的上下起伏小於肩。
+	dog = _motion_dog()
+	var head_y := Vector2(INF, -INF)
+	var shoulder_y := Vector2(INF, -INF)
+	for frame in 300:
+		dog.position.x += 30.0 * MOTION_STEP
+		dog.animate(MOTION_STEP, &"idle", Vector2(30, 0), 1)
+		if frame >= 120:
+			var h := dog.joint_of("head").global_position.y
+			var s := dog.joint_of("front_upper").global_position.y
+			head_y = Vector2(minf(head_y.x, h), maxf(head_y.y, h))
+			shoulder_y = Vector2(minf(shoulder_y.x, s), maxf(shoulder_y.y, s))
+	check(head_y.y - head_y.x < (shoulder_y.y - shoulder_y.x) * 0.7, "the head bobs less than the shoulder while walking (head %.2f, shoulder %.2f px)" % [head_y.y - head_y.x, shoulder_y.y - shoulder_y.x])
+	dog.free()
+	# 尾板是第三節：急停時從中段彎（網格頂點離開原位）。
+	dog = _motion_dog()
+	var mesh: Polygon2D = null
+	for child in dog.joint_of("tail_tip").get_children():
+		if child is Polygon2D:
+			mesh = child
+	check(mesh != null, "the tail paddle is a bendable mesh (third tail segment)")
+	if mesh != null:
+		var rest := mesh.polygon
+		var bent := 0.0
+		for i in 90:
+			dog.position.x += 330.0 * MOTION_STEP
+			dog.animate(MOTION_STEP, &"run", Vector2(330, 0), 1)
+		for i in 30:
+			dog.animate(MOTION_STEP, &"idle", Vector2.ZERO, 1)
+			bent = maxf(bent, (mesh.polygon[mesh.polygon.size() - 1] - rest[rest.size() - 1]).length())
+		check(bent > 0.3, "the tail paddle bends from its middle when the dog stops hard (%.2f px)" % bent)
+	dog.free()
+	# 轉身：頭先翻過去、身體還沒翻；翻面那一格彈簧歸零（尾巴不被速度變號甩一下）。
+	dog = _motion_dog()
+	for i in 60:
+		dog.position.x += 160.0 * MOTION_STEP
+		dog.animate(MOTION_STEP, &"idle", Vector2(160, 0), 1)
+	dog.animate(MOTION_STEP, &"idle", Vector2(160, 0), -1)
+	var springs := dog.motion().spring_angles()
+	var calm := 0.0
+	for angle in springs:
+		calm = maxf(calm, absf(angle))
+	dog.animate(MOTION_STEP, &"idle", Vector2(160, 0), -1)  # 第二格：頭（兩倍速）已翻、身體還在窄化
+	var head_x := dog.joint_of("head").get_global_transform().x.x
+	check(dog.scale.x > 0.0 and head_x < 0.0, "the head turns before the body (body %.2f, head %.2f)" % [dog.scale.x, head_x])
+	check(calm < 0.05, "springs reset on the flip instead of whipping from the speed sign change (%.3f rad)" % calm)
+	for i in 30:
+		dog.animate(MOTION_STEP, &"idle", Vector2(160, 0), -1)
+	check(dog.scale.x < 0.0 and dog.joint_of("head").get_global_transform().x.x < 0.0, "after the turn the head and body face the same way")
+	dog.free()

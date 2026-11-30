@@ -9,6 +9,8 @@ extends RefCounted
 ## 3. 步態：依速度在走（側對步序）、小跑（對角）、奔跑（有騰空）之間混合；相位用走過的距離累加，踩地的腳鎖在原地不滑，
 ##    肩與臀各自起伏、奔跑時脊椎伸縮。速度很慢時腳慢慢收回站姿。
 ## 4. 次要動態：尾巴、砲塔是跟著軀幹加速度晃的彈簧（有延遲、有餘勢、停下後衰減）；轉身用窄化翻面，不是一格瞬間翻過去。
+##    bends：把一個零件的圖換成網格，從中段彎（彈簧驅動），一片尾板就多一節。
+##    steady：頸抵銷胸的步態起伏，頭比肩穩。turn_lead：轉身時頭先翻過去、身體再跟上；翻面那一格彈簧歸零，不會被速度變號甩一下。
 ## 規則與數字的來源見 design/12-cast-redraw/WATCHDOG_MOTION.md。
 
 const TAU_F := TAU
@@ -36,6 +38,13 @@ var _springs: Array[Dictionary] = []
 var _prev_speed := 0.0
 var _turn_time := 0.0
 var _turn := 1.0
+var _face := 0
+## 轉身時先翻過去的零件（頭）：{part, speed}，以及它自己的翻面進度。
+var _lead := {}
+var _lead_turn := 1.0
+## 抵銷胸部步態起伏的零件（頸）：{part, ratio}。
+var _steady := {}
+var _skip_accel := true
 ## IK 搆不到目標（被夾到最長或最短）的累計格數（量測用）。
 var _clamps := 0
 ## 虛擬零件（chest、hip）目前的通道值：{名稱: {rot, x, y}}；PartCreature 把指向它們的通道寫進來。
@@ -75,11 +84,32 @@ func _setup(config: Dictionary, path: String) -> bool:
 		if leg.is_empty():
 			return false
 		_legs.append(leg)
-	for entry: Variant in config.get("springs", []):
-		if entry is Dictionary and host._by_name.has(str((entry as Dictionary).get("part", ""))):
+	for key: String in ["springs", "bends"]:
+		for entry: Variant in config.get(key, []):
+			if not (entry is Dictionary):
+				continue
 			var s := entry as Dictionary
-			_springs.append({"part": int(host._by_name[str(s["part"])]), "freq": maxf(0.5, float(s.get("freq", 4.0))), "damp": clampf(float(s.get("damp", 0.4)), 0.05, 2.0),
-					"gain": float(s.get("gain", 0.002)), "limit": float(s.get("limit", 0.5)), "kick": float(s.get("kick", 0.0)), "angle": 0.0, "vel": 0.0})
+			if not host._by_name.has(str(s.get("part", ""))):
+				RigLibrary.report_once("creature_motion_%s:%s:%s" % [key, path, s.get("part", "")], "[CreatureMotion] %s 的 motion.%s 指向不存在的零件「%s」" % [path, key, s.get("part", "")])
+				continue
+			var spring := {"part": int(host._by_name[str(s["part"])]), "freq": maxf(0.5, float(s.get("freq", 4.0))), "damp": clampf(float(s.get("damp", 0.4)), 0.05, 2.0),
+					"gain": float(s.get("gain", 0.002)), "limit": float(s.get("limit", 0.5)), "kick": float(s.get("kick", 0.0)), "angle": 0.0, "vel": 0.0}
+			if key == "bends" and not _build_bend(spring, s, path):
+				continue
+			_springs.append(spring)
+	for key: String in ["steady", "turn_lead"]:
+		var entry: Variant = config.get(key, {})
+		if entry is Dictionary and not (entry as Dictionary).is_empty():
+			var part_name := str((entry as Dictionary).get("part", ""))
+			if not host._by_name.has(part_name):
+				RigLibrary.report_once("creature_motion_%s:%s" % [key, path], "[CreatureMotion] %s 的 motion.%s 指向不存在的零件「%s」" % [path, key, part_name])
+				continue
+			var value := {"part": int(host._by_name[part_name]), "ratio": clampf(float((entry as Dictionary).get("ratio", 0.6)), 0.0, 1.0),
+					"speed": clampf(float((entry as Dictionary).get("speed", 2.0)), 1.0, 4.0)}
+			if key == "steady":
+				_steady = value
+			else:
+				_lead = value
 	return true
 
 
@@ -121,6 +151,18 @@ func _build_spine(config: Dictionary, path: String) -> bool:
 
 ## 把身體的 Sprite2D 換成同一張圖的網格（Polygon2D）：頂點依 x 在臀與胸之間平滑分配權重。
 func _build_body_mesh(body: Dictionary, sprite: Sprite2D, chest_at: Vector2, hip_at: Vector2, cols: int, rows: int) -> Polygon2D:
+	var mesh := _mesh_from_sprite(body, sprite, cols, rows)
+	var rest := mesh.polygon
+	var weights := PackedFloat32Array()
+	for p in rest:
+		weights.append(smoothstep(hip_at.x + 4.0, chest_at.x - 4.0, p.x))
+	_spine["rest"] = rest
+	_spine["weights"] = weights
+	return mesh
+
+
+## 零件的 Sprite2D 換成同一張圖的格狀網格（Polygon2D，頂點在零件關節座標），材質、顏色、圖層照舊。
+static func _mesh_from_sprite(part: Dictionary, sprite: Sprite2D, cols: int, rows: int) -> Polygon2D:
 	var size := sprite.texture.get_size()
 	var mesh := Polygon2D.new()
 	mesh.name = sprite.name
@@ -130,16 +172,13 @@ func _build_body_mesh(body: Dictionary, sprite: Sprite2D, chest_at: Vector2, hip
 	mesh.z_index = sprite.z_index
 	var uvs := PackedVector2Array()
 	var rest := PackedVector2Array()
-	var weights := PackedFloat32Array()
 	cols = clampi(cols, 2, 32)
 	rows = clampi(rows, 1, 16)
 	for j in rows + 1:
 		for i in cols + 1:
 			var uv := Vector2(size.x * i / cols, size.y * j / rows)
 			uvs.append(uv)
-			var p := (uv + sprite.offset) * sprite.scale
-			rest.append(p)
-			weights.append(smoothstep(hip_at.x + 4.0, chest_at.x - 4.0, p.x))
+			rest.append((uv + sprite.offset) * sprite.scale)
 	var polygons: Array = []
 	for j in rows:
 		for i in cols:
@@ -149,15 +188,34 @@ func _build_body_mesh(body: Dictionary, sprite: Sprite2D, chest_at: Vector2, hip
 	mesh.uv = uvs
 	mesh.polygon = rest
 	mesh.polygons = polygons
-	var joint: Node2D = body["joint"]
+	var joint: Node2D = part["joint"]
 	joint.add_child(mesh)
 	joint.move_child(mesh, sprite.get_index())
 	sprite.get_parent().remove_child(sprite)
 	sprite.queue_free()
-	body["sprite"] = mesh
-	_spine["rest"] = rest
-	_spine["weights"] = weights
+	part["sprite"] = mesh
 	return mesh
+
+
+## bends：零件的圖換成網格，沿關節到 tip 的方向，from（0～1）之後的部分繞彎點轉彈簧的角度（彎點附近平滑過渡）。
+func _build_bend(spring: Dictionary, config: Dictionary, path: String) -> bool:
+	var part: Dictionary = host._parts[int(spring["part"])]
+	var sprite := part["sprite"] as Sprite2D
+	var tip := RigLibrary.vec2(config.get("tip"), Vector2.ZERO)
+	if sprite == null or sprite.texture == null or tip.length_squared() < 1.0:
+		RigLibrary.report_once("creature_motion_bend:%s:%s" % [path, part["name"]], "[CreatureMotion] %s 的 motion.bends「%s」沒有貼圖或 tip 太短，這節不彎" % [path, part["name"]])
+		return false
+	var mesh := _mesh_from_sprite(part, sprite, 4, 8)
+	var from := clampf(float(config.get("from", 0.4)), 0.05, 0.95)
+	var weights := PackedFloat32Array()
+	for p in mesh.polygon:
+		weights.append(smoothstep(from - 0.12, from + 0.12, p.dot(tip) / tip.length_squared()))
+	spring["mesh"] = mesh
+	spring["rest"] = mesh.polygon
+	spring["weights"] = weights
+	spring["pivot"] = tip * from
+	spring["drawn"] = 0.0
+	return true
 
 
 func _apply_spine(gait_bob: Vector2, flex: float) -> void:
@@ -286,8 +344,15 @@ func apply(delta: float, forward: float, state_def: Dictionary) -> void:
 		_phase = fposmod(_phase + forward * delta / stride, 1.0)
 	# 肩與臀各自起伏（每圈兩次、相差四分之一圈）；奔跑時脊椎在後腳蹬地時伸展、前腳落地後收縮。
 	# 走得越快身體壓得越低（腿多彎一點，步子才跨得開）：crouch 加在胸與臀。
-	var gait_bob := (Vector2(bob * sin(TAU_F * 2.0 * _phase), bob * sin(TAU_F * 2.0 * (_phase + 0.25))) + Vector2.ONE * crouch) * _move * _plant
+	var wave := Vector2(bob * sin(TAU_F * 2.0 * _phase), bob * sin(TAU_F * 2.0 * (_phase + 0.25))) * _move * _plant
+	var gait_bob := wave + Vector2.ONE * crouch * _move * _plant
 	_apply_spine(gait_bob, flex * sin(TAU_F * _phase) * _move * _plant)
+	if not _steady.is_empty():
+		_joint(_steady["part"]).position.y -= wave.x * float(_steady["ratio"])
+	if not _lead.is_empty():
+		# 頭的寬度相對身體：身體還沒翻、頭已經翻過去時是負的（頭朝新方向）。
+		var lead_width := _lead_turn if absf(_lead_turn) > TURN_MIN_WIDTH else TURN_MIN_WIDTH * signf(float(_face))
+		_joint(_lead["part"]).scale.x *= lead_width / host.scale.x
 	if _plant > 0.001:
 		for leg in _legs:
 			_solve_leg(leg)
@@ -378,7 +443,8 @@ func _solve_leg(leg: Dictionary) -> void:
 
 ## 尾巴、砲塔：角度彈簧，目標是軀幹加速度的反方向（加速時往後甩），停下後自己衰減。
 func _apply_springs(delta: float, forward: float) -> void:
-	var accel := (forward - _prev_speed) / maxf(delta, 0.0001)
+	var accel := 0.0 if _skip_accel else (forward - _prev_speed) / maxf(delta, 0.0001)
+	_skip_accel = false
 	_prev_speed = forward
 	for spring in _springs:
 		var w := TAU_F * float(spring["freq"])
@@ -387,8 +453,25 @@ func _apply_springs(delta: float, forward: float) -> void:
 		var angle := float(spring["angle"]) + vel * delta
 		spring["vel"] = vel
 		spring["angle"] = angle
-		var joint := _joint(spring["part"])
-		joint.rotation += angle
+		if spring.has("mesh"):
+			_bend_mesh(spring, angle)
+		else:
+			_joint(spring["part"]).rotation += angle
+
+
+## 彎點之後的頂點繞彎點轉 angle（依權重）；角度沒變（差不到 0.002 弧度）就不重算。
+static func _bend_mesh(spring: Dictionary, angle: float) -> void:
+	if absf(angle - float(spring["drawn"])) < 0.002:
+		return
+	spring["drawn"] = angle
+	var rest: PackedVector2Array = spring["rest"]
+	var weights: PackedFloat32Array = spring["weights"]
+	var pivot: Vector2 = spring["pivot"]
+	var out := PackedVector2Array()
+	out.resize(rest.size())
+	for i in rest.size():
+		out[i] = pivot + (rest[i] - pivot).rotated(angle * weights[i])
+	(spring["mesh"] as Polygon2D).polygon = out
 
 
 ## 受擊：每個彈簧多一個角速度（往受力方向），之後由彈簧自己晃回來。
@@ -399,9 +482,19 @@ func impulse(dir: float, strength := 1.0) -> void:
 
 ## 轉身：scale.x 在 turn_time 內從一邊經過窄化翻到另一邊（turn_time 0＝瞬間翻面）。
 func turn_scale(face: int, delta: float) -> float:
+	if face != _face:
+		# 翻面：面向座標的速度變號，彈簧與加速度從頭算，不然尾巴會被「瞬間反向加速」甩一大下。
+		if _face != 0:
+			for spring in _springs:
+				spring["angle"] = 0.0
+				spring["vel"] = 0.0
+		_skip_accel = true
+		_face = face
 	if _turn_time <= 0.0:
 		_turn = float(face)
+		_lead_turn = _turn
 		return _turn
+	_lead_turn = move_toward(_lead_turn, float(face), 2.0 * float(_lead.get("speed", 1.0)) * delta / _turn_time)
 	_turn = move_toward(_turn, float(face), 2.0 * delta / _turn_time)
 	return _turn if absf(_turn) > TURN_MIN_WIDTH else TURN_MIN_WIDTH * signf(float(face))
 
