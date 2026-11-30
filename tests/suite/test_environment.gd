@@ -39,6 +39,7 @@ func run() -> void:
 	await preload("res://tests/helpers/scene_lighting_checks.gd").run(self)
 	await preload("res://tests/helpers/weather_checks.gd").run(self)
 	await preload("res://tests/helpers/lightning_checks.gd").run(self)
+	await preload("res://tests/helpers/rain_contact_checks.gd").run(self)
 	await _test_training_art()
 	await _test_prop_reaction()
 	await _test_local_drip()

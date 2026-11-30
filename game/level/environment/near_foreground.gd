@@ -258,6 +258,8 @@ func build(placements: Array[Dictionary], fill: Color, rim: Color, rim_strength:
 			strip.fill = fill
 			strip.rim = Color(rim, clampf(rim_strength, 0.0, MAX_RIM))
 			add_child(strip)
+			if strip.shape == &"railing":
+				strip.add_to_group(RainLayer.SPLASH_LINE_GROUP)  # 雨在欄杆頂上濺水花（BG-104）
 			continue
 		var sprite := Sprite2D.new()
 		var texture: Texture2D = entry["texture"]
@@ -370,6 +372,10 @@ class _Strip:
 				_beam(rng)
 			_:
 				draw_rect(Rect2(Vector2(0, size.y - 4.0), Vector2(size.x, 4.0)), fill)
+
+	## 雨落在這條欄杆頂上的範圍（世界座標：左、右、頂 y）。RainLayer 讀它決定水花落點。
+	func splash_line() -> Vector3:
+		return Vector3(global_position.x, global_position.x + size.x, global_position.y + 1.0)
 
 	func _top(from: Vector2, to: Vector2) -> void:
 		if rim.a > 0.0:

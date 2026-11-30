@@ -1,0 +1,22 @@
+{
+ "_說明": "會擋雨的場景擺設（BG-104，設計見 design/22-living-scenes/WEATHER.md 第 3.3 節）。鍵是擺設 id；x 是擋雨面左右端、top 是擋雨面頂邊、drip 是滴水的那條邊（棚子下緣、屋簷），都是相對擺設圖大小的 0～1 比例（左上角是 0,0，圖左右翻轉時自動鏡像）；drip 寫 null 就不滴水（機器、亭子的平頂）。擋雨面以下不落雨、雨停在頂邊上濺起水花。新增擺設時看圖量出比例填進來。",
+ "props": {
+  "awning": {"x": [0.0, 1.0], "top": 0.05, "drip": 0.65},
+  "noodle_stall": {"x": [0.0, 1.0], "top": 0.12, "drip": 0.24},
+  "bus_stop": {"x": [0.0, 1.0], "top": 0.02, "drip": 0.06},
+  "rooftop_hut": {"x": [0.0, 1.0], "top": 0.0, "drip": 0.08},
+  "worker_hut": {"x": [0.04, 0.98], "top": 0.12, "drip": 0.2},
+  "neon_market__dripping_tarp": {"x": [0.04, 0.96], "top": 0.15, "drip": 0.6},
+  "sunlit_district__cafe_awning_set": {"x": [0.0, 1.0], "top": 0.0, "drip": 0.2},
+  "broadcast_roof__storm_shelter": {"x": [0.05, 0.85], "top": 0.1, "drip": 0.5},
+  "harbor_street__fish_cart": {"x": [0.02, 0.95], "top": 0.02, "drip": 0.14},
+  "harbor_street__umbrella_vending": {"x": [0.0, 1.0], "top": 0.0, "drip": null},
+  "anchor_phone_booth__shutter_graffiti": {"x": [0.0, 1.0], "top": 0.0, "drip": 0.08},
+  "anchor_phone_booth__phone_booth": {"x": [0.0, 1.0], "top": 0.0, "drip": 0.03},
+  "harbor_plaza__hot_drink_kiosk": {"x": [0.0, 1.0], "top": 0.02, "drip": 0.08},
+  "neon_market__produce_stall": {"x": [0.0, 1.0], "top": 0.0, "drip": 0.17},
+  "neon_market__tv_stack_stall": {"x": [0.0, 1.0], "top": 0.0, "drip": 0.06},
+  "dawn_noodle_stall__ali_noodle_cart": {"x": [0.0, 1.0], "top": 0.0, "drip": 0.07},
+  "rooftop__stairwell_hut": {"x": [0.0, 0.97], "top": 0.17, "drip": 0.2}
+ }
+}

@@ -11,6 +11,8 @@ extends Node2D
 ## 雨勢、風與陣風由天氣資料決定（Weather）：雨勢決定畫幾滴與淡淡的亮度差並緩慢起伏；陣風是隨機時刻開始、2～5 秒緩起緩落的一陣。
 ## 「減少介面動態」：沒有陣風、雨勢不起伏、數量降到 REDUCED_MOTION_SCALE、不畫薄紗。
 ## 畫質：低＝沒有遠層、雨幕與薄紗，數量一半；中＝數量 70%。
+## 雨和世界的接觸（BG-104）：雨停在地表、擋雨面（RainShelter：棚子、雨棚、傘）與水面上；水花、肩頭水花、棚緣滴水走天氣自己的
+## 水滴池（WeatherDroplets）；水窪的漣漪跟著雨勢（PropNode.set_puddle_rain），離開關卡時歸零。
 
 const DROPS_SHADER := preload("res://game/level/environment/rain_drops.gdshader")
 const SHEET_SHADER := preload("res://game/level/environment/rain_sheet.gdshader")
@@ -55,6 +57,19 @@ const RIPPLE_TIME := 0.12
 const RIPPLE_RADIUS := 5.0
 const RIPPLE_ALPHA := 0.22
 const SPLASHES_PER_SECOND := 40.0
+## 雨和世界的接觸（BG-104）：同時交給著色器的擋雨面與水面上限、欄杆頂分到的水花比例、
+## 肩頭水花每人每秒幾個（小雨～大雨）與位置、棚緣滴水點的間距與週期（秒，中雨時）、傘緣滴水的週期。
+const MAX_STOPS := 16
+const RAILING_SHARE := 0.2
+const SHOULDER_RATE := Vector2(1.0, 3.0)
+const SHOULDER_HALF := 6.0
+const HEAD_HEIGHT := 50.0
+const DRIP_SPACING := 9.0
+const DRIP_PERIOD := Vector2(0.6, 1.8)
+const RIM_PERIOD := Vector2(0.3, 0.55)
+## 欄杆頂（近前景的欄杆條）與水面（玩法線的水體元件：water_span() -> Vector2 左右、surface_y(x) -> float）的群組。
+const SPLASH_LINE_GROUP := &"rain_splash_lines"
+const WATER_GROUP := &"water_level"
 ## 雨幕：中雨時的亮度、流動速度與傾斜（相對風）。
 const SHEET_ALPHA := 0.06
 const SHEET_SLANT := 0.3
@@ -75,6 +90,18 @@ var _time := 0.0
 ## 風的累積飄移量（風速隨時間變化，所以位置要累加而不是用時間乘風速）。
 var _drift := 0.0
 var _splash_budget := 0.0
+var _shoulder_budget := 0.0
+var _drip_clock := 0.0
+var _droplets: WeatherDroplets
+var _stops := PackedVector4Array()
+var _stop_count := 0
+var _sent_stops := PackedVector4Array()
+var _sent_count := -1
+var _actors: Array[Node2D] = []
+var _railings: Array[Node] = []
+var _waters: Array[Node] = []
+var _no_nodes: Array[Node] = []
+var _groups_refresh_at := 0.0
 var _layers: Array[MultiMeshInstance2D] = []
 var _materials: Array[ShaderMaterial] = []
 var _shown := PackedInt32Array()
@@ -91,6 +118,9 @@ func _ready() -> void:
 	_build_surfaces()
 	_build_layers()
 	_build_sheet()
+	_stops.resize(MAX_STOPS)
+	_droplets = WeatherDroplets.new()
+	add_child(_droplets)
 	Settings.display_changed.connect(_on_display_changed)
 	_on_display_changed()
 	_update(0.0)
@@ -153,7 +183,9 @@ func _visible_count(index: int, amount: float) -> int:
 		return 0
 	if bool(layer.get("veil", false)) and (_reduce_motion or not _volumetrics):
 		return 0
-	return mini(_capacity(layer), roundi(float(layer["count"]) * amount / REFERENCE_RAIN * _quality))
+	# 上限是建立時的實例數（之後雨勢資料再變大也不超過，網格不增長）。
+	var capacity := _layers[index].multimesh.instance_count if index < _layers.size() else _capacity(layer)
+	return mini(capacity, roundi(float(layer["count"]) * amount / REFERENCE_RAIN * _quality))
 
 
 ## 地表高度表：一張一列的浮點貼圖，著色器用它決定每一滴停在哪裡。
@@ -169,7 +201,7 @@ func _build_surfaces() -> void:
 
 
 func _build_layers() -> void:
-	var quad := _unit_quad()
+	var quad := unit_quad()
 	for index in LAYERS.size():
 		var layer: Dictionary = LAYERS[index]
 		var multimesh := MultiMesh.new()
@@ -221,7 +253,7 @@ static func drop_variation(index: int, i: int) -> Vector2:
 
 
 ## 一個 0～1 的四邊形：UV.x 橫過雨絲、UV.y 從尾到頭。
-static func _unit_quad() -> ArrayMesh:
+static func unit_quad() -> ArrayMesh:
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)])
@@ -314,13 +346,139 @@ func _update(delta: float) -> void:
 		_sheet_material.set_shader_parameter(&"clock", clock)
 		_sheet_material.set_shader_parameter(&"slant", wind_now * SHEET_SLANT)
 		_sheet_material.set_shader_parameter(&"alpha", SHEET_ALPHA * clampf(amount / REFERENCE_RAIN, 0.0, 1.6))
-	_splash_budget += SPLASHES_PER_SECOND * amount / REFERENCE_RAIN * delta
+	_update_stops(view)
+	# 擋雨面與水面沒變就不重設（大部分時間只有鏡頭在動，棚子不動）。
+	if _stop_count != _sent_count or _stops != _sent_stops:
+		_sent_count = _stop_count
+		_sent_stops = _stops.duplicate()
+		for material in _materials:
+			material.set_shader_parameter(&"stops", _stops)
+			material.set_shader_parameter(&"stop_count", _stop_count)
+	PropNode.set_puddle_rain(amount / REFERENCE_RAIN)
+	_update_contact(delta, amount, view)
+
+
+## 這一影格畫面附近的擋雨面與水面，寫進固定大小的陣列交給著色器（超過 MAX_STOPS 的忽略）。
+func _update_stops(view: Rect2) -> void:
+	_stop_count = 0
+	var reach := view.grow(MARGIN.x)
+	for shelter in RainShelter.active():
+		var s := shelter.span()
+		if s.y < reach.position.x or s.x > reach.end.x or s.z > reach.end.y:
+			continue
+		if _stop_count >= MAX_STOPS:
+			break
+		_stops[_stop_count] = Vector4(s.x, s.y, s.z, 0.0)
+		_stop_count += 1
+	if not is_inside_tree():
+		return
+	for node in _waters:
+		if not is_instance_valid(node) or _stop_count >= MAX_STOPS or not node.has_method(&"water_span") or not node.has_method(&"surface_y"):
+			continue
+		var span: Vector2 = node.call(&"water_span")
+		if span.y < reach.position.x or span.x > reach.end.x:
+			continue
+		var y := float(node.call(&"surface_y", (span.x + span.y) * 0.5))
+		if is_finite(y):
+			_stops[_stop_count] = Vector4(span.x, span.y, y, 1.0)
+			_stop_count += 1
+
+
+## 雨落下來第一個碰到的高度：地表、擋雨面頂、水面（取最高的）。
+func landing_at(x: float) -> float:
+	var y := _surface_at(x)
+	for i in _stop_count:
+		var stop := _stops[i]
+		if x >= stop.x and x <= stop.y and stop.z < y:
+			y = stop.z
+	return y
+
+
+## 水花、肩頭水花、棚緣滴水。全部走天氣自己的水滴池（WeatherDroplets），不用戰鬥特效的粒子。
+func _update_contact(delta: float, amount: float, view: Rect2) -> void:
+	if _droplets == null or amount <= 0.0:
+		return
+	var heavy := amount / REFERENCE_RAIN
+	# 落地水花：地面、棚頂、水面；高畫質再分一部分到欄杆頂上。
+	_splash_budget += SPLASHES_PER_SECOND * heavy * _quality * delta
+	_refresh_groups()
+	var railings := _railings if _quality >= 1.0 else _no_nodes
 	while _splash_budget >= 1.0:
 		_splash_budget -= 1.0
 		var x := randf_range(view.position.x, view.end.x)
-		var surface := _surface_at(x)
-		if surface > view.position.y and surface < view.end.y:
-			Fx.splash(Vector2(x, surface))
+		var y := landing_at(x)
+		if not railings.is_empty() and randf() < RAILING_SHARE:
+			var line: Vector3 = railings[randi() % railings.size()].call(&"splash_line")
+			if line.y > view.position.x and line.x < view.end.x:
+				x = randf_range(maxf(line.x, view.position.x), minf(line.y, view.end.x))
+				y = line.z if line.z < landing_at(x) + 0.5 else landing_at(x)
+		if y > view.position.y and y < view.end.y:
+			_droplets.splash(Vector2(x, y), 1.0)
+	# 角色肩頭（高畫質、沒有減少動態）：站在雨裡的主角與場景人物，每人每秒約 1～3 個。
+	if _quality >= 1.0 and not _reduce_motion:
+		_shoulder_budget += lerpf(SHOULDER_RATE.x, SHOULDER_RATE.y, clampf(heavy - 0.5, 0.0, 1.0)) * delta
+		if _shoulder_budget >= 1.0:
+			_shoulder_budget -= 1.0
+			for actor in _actors_in_rain(view):
+				if randf() < 0.85:
+					var side := randf_range(-1.0, 1.0)
+					_droplets.shoulder(actor.global_position + Vector2(side * SHOULDER_HALF, -HEAD_HEIGHT + absf(side) * 6.0))
+	# 棚緣與傘緣滴水：每個滴水點有自己不規則的週期，雨越大滴得越快（用累積的「滴水時鐘」判斷，不保存每個點的狀態）。
+	var before := _drip_clock
+	_drip_clock += delta * clampf(heavy, 0.25, 1.8)
+	for shelter in RainShelter.active():
+		if shelter.drip_mode == RainShelter.DripMode.NONE:
+			continue
+		var s := shelter.span()
+		if s.y < view.position.x or s.x > view.end.x or s.z > view.end.y or _surface_at((s.x + s.y) * 0.5) < s.z:
+			continue  # 畫面外，或在屋頂底下（室內）
+		var key := shelter.get_instance_id() % 9973
+		var drip_y := s.z + shelter.drip_drop
+		var rim := shelter.drip_mode == RainShelter.DripMode.RIM
+		var points := 2 if rim else maxi(2, int((s.y - s.x) / DRIP_SPACING))
+		for k in points:
+			var u := (float(k) + 0.5 + (_hash01(key * 31 + k * 7) - 0.5) * 0.6) / float(points)
+			var x := (s.x + 1.0 if k == 0 else s.y - 1.0) if rim else lerpf(s.x, s.y, u)
+			var period := lerpf(RIM_PERIOD.x, RIM_PERIOD.y, _hash01(key + k * 13)) if rim else lerpf(DRIP_PERIOD.x, DRIP_PERIOD.y, _hash01(key + k * 13))
+			var phase := _hash01(key * 7 + k * 29)
+			if floorf(_drip_clock / period + phase) != floorf(before / period + phase):
+				_droplets.drip(Vector2(x, drip_y), _ground_below(x, drip_y))
+
+
+## 欄杆與水面每秒重新找一次（它們跟著關卡生成，不每影格查群組）。
+func _refresh_groups() -> void:
+	if _time < _groups_refresh_at or not is_inside_tree():
+		return
+	_groups_refresh_at = _time + 1.0
+	_railings = get_tree().get_nodes_in_group(SPLASH_LINE_GROUP)
+	_waters = get_tree().get_nodes_in_group(WATER_GROUP)
+
+
+## x 這一欄、y 以下第一個落點（地表或水面；不算擋雨面本身）。
+func _ground_below(x: float, y: float) -> float:
+	var ground := _surface_at(x)
+	for i in _stop_count:
+		var stop := _stops[i]
+		if stop.w > 0.5 and x >= stop.x and x <= stop.y and stop.z > y and stop.z < ground:
+			ground = stop.z
+	return ground if ground > y else INF
+
+
+## 站在雨裡（頭上沒有屋頂與擋雨面）、在畫面內的主角與場景人物。
+func _actors_in_rain(view: Rect2) -> Array[Node2D]:
+	_actors.clear()
+	for group: StringName in [&"player", NpcActor.GROUP]:
+		for node in get_tree().get_nodes_in_group(group):
+			var actor := node as Node2D
+			if actor == null or not actor.is_visible_in_tree() or not view.has_point(actor.global_position):
+				continue
+			if actor is NpcActor and ((actor as NpcActor).data == null or (actor as NpcActor).data.kind != NpcData.Kind.PERSON):
+				continue
+			var head := actor.global_position.y - HEAD_HEIGHT
+			if _surface_at(actor.global_position.x) < head or RainShelter.roof_above(actor.global_position.x, head) < INF:
+				continue
+			_actors.append(actor)
+	return _actors
 
 
 func _surface_at(x: float) -> float:
@@ -344,3 +502,12 @@ static func _hash01(n: int) -> float:
 	var h := (n * 374761393 + 668265263) & 0x7fffffff
 	h = (h ^ (h >> 13)) * 1274126177 & 0x7fffffff
 	return float(h % 10007) / 10007.0
+
+
+func _exit_tree() -> void:
+	PropNode.set_puddle_rain(0.0)
+
+
+## 天氣自己的水滴池（測試與量測用）。
+func droplets() -> WeatherDroplets:
+	return _droplets
