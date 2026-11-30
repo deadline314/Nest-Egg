@@ -25,6 +25,12 @@ const SCRIPTS := {
 	# NE-240：聽到槍響縮一下、再兩聲蹲下抱頭、安靜後站起來回去工作（cue:手勢＝在那個時間點做指定手勢）
 	"cower": {"length": 9.0, "step": 0.5, "from": 0.6, "segments": [[0.0, "loop:wipe_hands"], [1.0, "cue:flinch"], [2.4, "squat"], [2.4, "cue:cover_head"], [6.0, "cue:release"], [6.0, "loop:wipe_hands"]]},
 	"greet": {"length": 4.0, "step": 0.15, "from": 0.9, "segments": [[0.0, "loop:wipe_hands"], [1.0, "cue:greet"]]},
+	# NE-507：被打退倒下（站→臥）、被托抱起再放下、托人的半蹲、單膝跪（pose:姿勢＝任何 NPC 姿勢）
+	"fall": {"length": 4.0, "step": 0.12, "from": 0.95, "segments": [[0.0, "idle"], [1.0, "pose:lie"]]},
+	"carry": {"length": 6.5, "step": 0.3, "from": 0.6, "segments": [[0.0, "pose:lie"], [1.0, "pose:carried"], [3.6, "pose:lie"]]},
+	"lift": {"length": 6.5, "step": 0.3, "from": 0.6, "segments": [[0.0, "squat"], [1.0, "pose:half_squat"], [3.6, "squat"]]},
+	"kneel_cycle": {"length": 6.0, "step": 0.25, "from": 0.6, "segments": [[0.0, "idle"], [1.0, "kneel"], [3.5, "idle"]]},
+	"low_kneel_lift": {"length": 8.0, "step": 0.35, "from": 0.6, "segments": [[0.0, "idle"], [1.0, "pose:low_kneel"], [3.0, "pose:half_squat"], [5.2, "pose:low_kneel"], [7.0, "idle"]]},
 }
 const METRIC_BONES: Array[StringName] = [&"head", &"neck", &"chest", &"arm_front_upper", &"arm_front_lower", &"hand_front", &"arm_back_upper", &"arm_back_lower", &"leg_front_upper", &"leg_front_lower", &"leg_back_upper", &"leg_back_lower"]
 const DT := 1.0 / 60.0
@@ -111,6 +117,7 @@ static func apply_state(input: RigInput, script: Dictionary, t: float, facing: i
 	input.talking = false
 	input.listening = false
 	input.waving = false
+	input.crouching = false
 	match state:
 		"talk":
 			input.talking = true
@@ -133,6 +140,11 @@ static func apply_state(input: RigInput, script: Dictionary, t: float, facing: i
 			input.listening = true
 		"squat":
 			input.npc_pose = &"crouch"
+		"kneel":
+			input.crouching = true
+			input.crouch_uses_kneel = true
+	if state.begins_with("pose:"):
+		input.npc_pose = StringName(state.trim_prefix("pose:"))
 	if state.begins_with("loop:"):
 		var spec := state.trim_prefix("loop:").split("@")
 		input.npc_loop = StringName(spec[0])

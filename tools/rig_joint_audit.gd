@@ -11,6 +11,7 @@ var _npc_transitions := false
 ## Independent NPC performance coverage; does not change the combat audit or transition timelines.
 var _npc_performance := false
 const NPC_PERFORMANCES := ["stand", "sit", "sit_talk", "sit_listen", "wave"]
+const EXTRA_NPC_POSES := ["lie", "carried", "half_squat", "low_kneel"]
 ## An explicit source-unchanged failure control for the same rendered joint checker.
 var _displace_part := ""
 var _seat_sag := -1.0
@@ -108,7 +109,8 @@ func _run() -> void:
 		get_tree().quit(1)
 		return
 	if not _only_npc_pose.is_empty():
-		var registered_pose := _only_npc_pose in NPC_PERFORMANCES or _only_npc_pose in ["lean", "crouch"]
+		# NE-507 的過場姿勢（臥、被托抱、半蹲、單膝跪低）也可以單獨稽核
+		var registered_pose := _only_npc_pose in NPC_PERFORMANCES or _only_npc_pose in ["lean", "crouch"] + EXTRA_NPC_POSES
 		var registered_loop := _only_npc_pose.begins_with("loop:") and NpcAnimator.loop_names().has(_only_npc_pose.trim_prefix("loop:"))
 		if not _npc_performance or not (registered_pose or registered_loop):
 			push_error("[rig_joint_audit] --npc-pose requires --npc-performance and an existing pose or loop:<registered name>")
@@ -169,7 +171,7 @@ func _run() -> void:
 	var metadata: Array[Dictionary] = []
 	for zoom: float in _zooms:
 		for pose: String in (["crouch_walk"] if _crouch_walk else ["action:" + _action] if not _action.is_empty() else [_only_npc_pose] if not _only_npc_pose.is_empty() else NPC_PERFORMANCES if _npc_performance else ["sit_down", "stand_up"] if _npc_transitions else POSES):
-			var expected_npc_pose := &"sit" if pose.begins_with("sit") else StringName(pose) if pose in ["lean", "crouch"] else &"stand"
+			var expected_npc_pose := &"sit" if pose.begins_with("sit") else StringName(pose) if pose in ["lean", "crouch"] + EXTRA_NPC_POSES else &"stand"
 			var expected_npc_loop := StringName(pose.trim_prefix("loop:")) if pose.begins_with("loop:") else &""
 			var viewport := SubViewport.new()
 			viewport.size = Vector2i(CELL * joints.size() * 2, CELL * chars.size())

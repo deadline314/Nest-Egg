@@ -78,10 +78,8 @@ func _test_ch1_pose_baseline() -> void:
 		check("\n".join(CutsceneChecker.validate("pose_negative", scene, Story._speakers)).contains("pose_support"), "a reason without a support fails")
 		action["pose_support"] = "舞台地板接觸線 y=348。"
 		var problems := CutsceneChecker.validate("pose_positive", scene, Story._speakers)
-		if action.get("pose", "") == "kneel":
-			check("\n".join(problems).contains("動作「kneel」不存在"), "a reason and support cannot enable an unavailable cutscene pose")
-		else:
-			check(problems.is_empty(), "explicit pose context passes the data check; geometry still needs visual review")
+		# NE-507：空手單膝跪（kneel）是過場可用的姿勢；持槍的戰鬥跪姿 crouch 仍被擋（另有測試）。
+		check(problems.is_empty(), "explicit pose context passes the data check; geometry still needs visual review")
 
 
 func _test_script_consistency() -> void:
