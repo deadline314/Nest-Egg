@@ -1,0 +1,247 @@
+{
+ "description": "S13 傷者搬運重排（NE-508）的新道具：裝卸機（機身、長臂、斷電桿分開生成，由舞台接在一起轉動）、防水油布兩個狀態、擔架床面與腳架（床面單獨是低放與提著的狀態，疊上腳架是架高）、通風窗、鐵柵門的鍊子。",
+ "props": [
+  {
+   "id": "ch2_medic_transport__loader_body",
+   "scene": "ch2_medic_transport",
+   "seed": 4127,
+   "fit": "meters",
+   "texture_scale": 10,
+   "normal": {
+    "profile": "pillow"
+   },
+   "anchor": {
+    "size": [
+     39.0,
+     48.0
+    ]
+   },
+   "height_m": 1.6,
+   "prompt": "A compact industrial cargo loader machine seen straight from the side: a squat boxy steel body painted faded safety yellow with rust streaks and grime, on four small solid rubber wheels, a hydraulic pump housing with hoses, a round amber warning beacon with dark unlit glass in a wire cage on top, an empty narrow vertical lever slot on its left side panel, a round empty axle socket hub on the upper left corner where an arm would attach, the machine has no arm and no boom and no lever at all, proportions about four wide to five tall.",
+   "new": {
+    "display_name": "裝卸機機身",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "ch2_medic_transport__loader_arm",
+   "scene": "ch2_medic_transport",
+   "seed": 5381,
+   "fit": "meters",
+   "texture_scale": 15.61,
+   "normal": {
+    "profile": "cylinder_h"
+   },
+   "anchor": {
+    "size": [
+     37.5,
+     9.6
+    ]
+   },
+   "height_m": 0.205,
+   "prompt": "One single heavy hydraulic loading arm of a cargo loader lying perfectly horizontal: a thick faded safety-yellow steel boom with a hydraulic piston along its top edge, a round pivot ring with a big bolt at the left end and a flat two-pronged steel fork at the right end, scratched paint and rust, proportions about four wide to one tall.",
+   "new": {
+    "display_name": "裝卸機長臂",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "ch2_medic_transport__breaker_lever",
+   "scene": "ch2_medic_transport",
+   "seed": 2290,
+   "fit": "meters",
+   "texture_scale": 6.044,
+   "normal": {
+    "profile": "cylinder_h"
+   },
+   "anchor": {
+    "size": [
+     15.0,
+     3.3
+    ]
+   },
+   "height_m": 0.182,
+   "prompt": "One single red emergency breaker lever lying perfectly horizontal: a short red steel rod with a round grey pivot plate and bolt at the left end and a black rubber ball knob at the right end, a small yellow and black hazard stripe band near the pivot, proportions about five wide to one tall.",
+   "new": {
+    "display_name": "紅色斷電桿",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "ch2_medic_transport__tarp_folded",
+   "scene": "ch2_medic_transport",
+   "seed": 7716,
+   "fit": "meters",
+   "texture_scale": 6.132,
+   "normal": {
+    "profile": "pillow"
+   },
+   "anchor": {
+    "size": [
+     18.6,
+     3.9
+    ]
+   },
+   "height_m": 0.212,
+   "prompt": "A neatly folded olive-green waterproof canvas tarpaulin with brass grommets at the corners, folded into a thick flat rectangle and seen straight from the side, slightly creased and damp, proportions about five wide to one tall.",
+   "new": {
+    "display_name": "摺好的防水油布",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "ch2_medic_transport__tarp_draped",
+   "scene": "ch2_medic_transport",
+   "seed": 3349,
+   "fit": "meters",
+   "texture_scale": 10,
+   "normal": {
+    "profile": "pillow"
+   },
+   "anchor": {
+    "size": [
+     39.0,
+     9.0
+    ]
+   },
+   "height_m": 0.3,
+   "prompt": "An olive-green waterproof canvas tarpaulin with brass grommets draped over a long low lumpy shape lying on the floor, seen straight from the side, the cloth rising over a rounded shoulder at the left end and lower over the knees at the right end, soft folds hanging down at both ends to the floor, proportions about five wide to one tall.",
+   "new": {
+    "display_name": "蓋著人的防水油布",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "ch2_medic_transport__cot_deck",
+   "scene": "ch2_medic_transport",
+   "seed": 6604,
+   "fit": "meters",
+   "texture_scale": 10,
+   "normal": {
+    "profile": "pillow"
+   },
+   "anchor": {
+    "size": [
+     60.0,
+     9.0
+    ]
+   },
+   "height_m": 0.3,
+   "prompt": "An emergency rescue stretcher seen straight from the side with its legs fully folded away so it lies flat and low: a dark navy padded mattress on a thin brushed aluminium frame, a small raised pillow at the left end, low folding aluminium side rails, black rubber carry handles sticking straight out at both ends, two black seat-belt straps with metal buckles hanging loosely over the side, very long and low, proportions about seven wide to one tall.",
+   "new": {
+    "display_name": "擔架床面",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "ch2_medic_transport__cot_legs",
+   "scene": "ch2_medic_transport",
+   "seed": 8852,
+   "fit": "meters",
+   "texture_scale": 6.002,
+   "normal": {
+    "profile": "pillow"
+   },
+   "anchor": {
+    "size": [
+     55.5,
+     18.6
+    ]
+   },
+   "height_m": 1.033,
+   "prompt": "The folding undercarriage of an ambulance stretcher seen straight from the side with nothing on top of it: a brushed aluminium X-shaped scissor leg frame with two cross braces, a flat empty top rail, four small black swivel castor wheels at the bottom, proportions about three wide to one tall.",
+   "new": {
+    "display_name": "擔架腳架",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "ch2_medic_transport__vent_window",
+   "scene": "ch2_medic_transport",
+   "seed": 1458,
+   "fit": "meters",
+   "texture_scale": 10,
+   "normal": {
+    "profile": "pillow"
+   },
+   "anchor": {
+    "size": [
+     18.6,
+     18.6
+    ]
+   },
+   "height_m": 0.62,
+   "prompt": "A small square louvered ventilation window set in a small section of dark red brick wall, seen straight from the front: grimy slanted metal louvers in a rusted steel frame, cold blue-white rainy night light shining through the gaps between the slats, rain streaks and water drops running down the frame and the bricks, proportions about one wide to one tall.",
+   "new": {
+    "display_name": "通風窗",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "ch2_medic_transport__chain_hook",
+   "scene": "ch2_medic_transport",
+   "seed": 9083,
+   "fit": "meters",
+   "texture_scale": 10,
+   "normal": {
+    "profile": "cylinder"
+   },
+   "anchor": {
+    "size": [
+     4.2,
+     16.5
+    ]
+   },
+   "height_m": 0.55,
+   "prompt": "One single short rusty iron chain hanging straight down from a heavy iron wall hook bolted on a small square plate at the top, the chain ends in an open snap hook at the bottom, proportions about one wide to four tall.",
+   "new": {
+    "display_name": "鐵柵門的鍊子與掛鉤",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "ch2_medic_transport__restraint_chair",
+   "scene": "ch2_medic_transport",
+   "seed": 6271,
+   "fit": "meters",
+   "texture_scale": 10,
+   "normal": {
+    "profile": "pillow"
+   },
+   "anchor": {
+    "size": [
+     16.5,
+     28.5
+    ]
+   },
+   "height_m": 0.95,
+   "prompt": "A sturdy old wooden office chair with armrests seen straight from the side, dark scuffed wood, a flat seat, a straight backrest on the left, two black nylon restraint straps with metal buckles hanging loose from the armrest and the front leg, proportions about three wide to five tall.",
+   "new": {
+    "display_name": "綁人的木椅",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "ch2_medic_transport__cot_legs_folded",
+   "scene": "ch2_medic_transport",
+   "seed": 8853,
+   "fit": "meters",
+   "texture_scale": 10,
+   "normal": {
+    "profile": "pillow"
+   },
+   "anchor": {
+    "size": [
+     55.5,
+     7.2
+    ]
+   },
+   "height_m": 0.24,
+   "prompt": "The undercarriage of an ambulance stretcher in its lowest position seen straight from the side, the brushed aluminium scissor legs fully collapsed into a flat low frame lying almost horizontal, a flat empty top rail, four small black swivel castor wheels at the bottom touching the ground, nothing on top of it, very long and very low, proportions about eight wide to one tall.",
+   "new": {
+    "display_name": "收起的擔架腳架",
+    "category": "scene"
+   }
+  }
+ ]
+}

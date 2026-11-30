@@ -623,9 +623,29 @@
      "radius": 200,
      "energy": 0.35,
      "role": "practical"
+    },
+    {
+     "pos": [
+      566,
+      140
+     ],
+     "color": "#d8e6ff",
+     "radius": 230,
+     "energy": 0.22,
+     "role": "practical"
+    },
+    {
+     "pos": [
+      655,
+      236
+     ],
+     "color": "#7aa6e8",
+     "radius": 170,
+     "energy": 0.3,
+     "role": "practical"
     }
    ],
-   "note": "老倉庫改的帳房，紅磚與木架，吊燈暖黃；右邊小房間透出粉紅的光。"
+   "note": "老倉庫改的帳房，紅磚與木架，吊燈暖黃；右邊小房間透出粉紅的光。 S13 斷電後吊燈熄掉（light_states），只剩粉紅小房間、通風窗斜落的冷白光；鐵柵門拉開後門外的冷藍光進來。"
   },
   "ch2_phone_booth": {
    "ambient": "#5a7080",
