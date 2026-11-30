@@ -60,7 +60,7 @@ def furniture() -> tuple[dict, ...]:
 
 def drink_and_set_down() -> list[dict]:
     home = stage_point(*CUP_GRIP)
-    bend = dict(do="pose", id="rin", pose="crouch", pose_reason="彎膝拿放在茶箱上的杯子。",
+    bend = dict(do="pose", id="rin", pose="stoop", pose_reason="彎腰拿放在茶箱上的杯子。",
                 pose_support="雙腳踩在屋頂地面。")
     stand = dict(do="pose", id="rin", pose="idle")
     pause = dict(do="wait", time=0.44)

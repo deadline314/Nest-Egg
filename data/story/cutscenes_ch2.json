@@ -89,7 +89,7 @@
       "mode": "animated",
       "steps": [
         {"do": "scene", "id": "transfer_corridor", "pos": [420, 210], "zoom": 1.3, "fade": 1.0},
-        {"do": "actor", "id": "rin", "kind": "rin", "pos": [470, 276], "weapon": "", "scale": 2.0, "pose": "crouch"},
+        {"do": "actor", "id": "rin", "kind": "rin", "pos": [470, 276], "weapon": "", "scale": 2.0, "pose": "squat"},
         {"do": "wait", "time": 1.6},
         {"do": "say", "speaker": "reclaimer", "text": "這次回收失敗了，又得寫報告。航的轉移進度已經到九成。"},
         {"do": "wait", "time": 1.0},

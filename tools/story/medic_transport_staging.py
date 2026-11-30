@@ -40,9 +40,18 @@ UMBRELLA_GRIP=[177.5,170.0]
 # 貼圖 x 250～361、頂 y≈40；寬與相對握點的位移換成舞台像素。
 UMBRELLA_RAIN_SHELTER={'width':round(111*UMBRELLA_SCALE,1),'offset':[round((305.5-UMBRELLA_GRIP[0])*UMBRELLA_SCALE,1),round((40-UMBRELLA_GRIP[1])*UMBRELLA_SCALE,1)],'drip':'rim'}
 
+# 收起的破傘（NE-501）：鷺的傘收著、傘尖著地斜靠在家屬出口門框左邊的牆；搬運工站著握傘柄拿起，傘尖朝下垂在身側帶走。
+# 開著的傘不能自己立在地上，也不能飄在頭上（UMBRELLA.md）；撐開的那把只留給測試的負面情境。
+CLOSED='egret_umbrella_closed'
+CLOSED_SCALE=27.58*SCALE/331.0
+CLOSED_TIP=[51.0,322.0]
+CLOSED_HANDLE=[54.0,50.0]
+CLOSED_LEAN=0.28
+CLOSED_REST=[521.0,FLOOR]
+
 def point(pos,p,scale):return [pos[i]+p[i]*scale for i in range(2)]
 def sprite(name,prop_id,pos,scale,*,visible=True,front=False,**extra):
-    width={'stretcher':545,'restraint':14,'equipment_bag':76,'broken_umbrella':364,'pause_box':243,'pause_lock':56,'maintenance_key':36,'exit_frame':271,'exit_panel':206,'exit_sill':300}[name]
+    width={'closed_umbrella':109,'stretcher':545,'restraint':14,'equipment_bag':76,'broken_umbrella':364,'pause_box':243,'pause_lock':56,'maintenance_key':36,'exit_frame':271,'exit_panel':206,'exit_sill':300}[name]
     support={'pause_box':'帳房右側實牆支架','pause_lock':'牆上隔離箱暫停閂','maintenance_key':'醫護掌心/制服腰袋','restraint':'搬送床框的固定束帶','equipment_bag':'搬送床側框','exit_panel':'固定門框內滑門導軌'}
     if name in support:extra['support']=support[name]
     return dict(kind='sprite',id=prop_id,path=ART+PREFIX+name+'.png',pos=pos,scale=scale,source_width=width,filter='linear',glow=False,visible=visible,depth='front' if front else 'back',lighting='physical',**extra)
@@ -60,6 +69,7 @@ def layers():
         sprite('restraint','transport_strap_hips',[0,0],.225,visible=False,front=True,parent_prop=BED,anchor=[285.0,0.0],pivot=[0,10*BED_SCALE/.225]),
         sprite('equipment_bag',BAG,[0,0],.2,visible=False,front=True,parent_prop=BED,anchor=[390.0,120.0]),
         sprite('broken_umbrella',UMBRELLA,[550,FLOOR-247.5*UMBRELLA_SCALE],UMBRELLA_SCALE,visible=False,front=True,rain_shelter=UMBRELLA_RAIN_SHELTER),
+        sprite('closed_umbrella',CLOSED,CLOSED_REST,CLOSED_SCALE,visible=False,pivot=CLOSED_TIP,support='傘尖著地、斜靠在家屬出口門框左邊的牆'),
     )
 
 def hand_point(kind):
@@ -129,8 +139,8 @@ def loading_steps():
         move('porter_front',[340,FLOOR],2.5,wait=False),move('porter_rear',[492,FLOOR],2.5),
         dict(do='prop_release',id=BED),reach('porter_front','ch2_greycoat',release=True,wait=False),reach('porter_rear','ch2_medic',release=True),
         move('porter_front',[255.5,FLOOR],1.2,wait=False),move('porter_rear',[329,FLOOR],1.9),
-        dict(do='pose',id='porter_front',pose='crouch',pose_reason='成年搬運者以既有單膝跪接口托住肩背，準備放上擔架。',pose_support='後膝及前腳踩實帳房地板y296。'),
-        dict(do='pose',id='porter_rear',pose='crouch',pose_reason='單膝跪下托住受傷成人雙腿，不把病患留在地上。',pose_support='後膝及前腳踩實帳房地板y296。'),
+        dict(do='pose',id='porter_front',pose='squat',pose_reason='成年搬運者蹲低托住肩背，準備放上擔架。',pose_support='雙腳踩實帳房地板y296。'),
+        dict(do='pose',id='porter_rear',pose='squat',pose_reason='蹲下托住受傷成人雙腿，不把病患留在地上。',pose_support='雙腳踩實帳房地板y296。'),
         dict(do='wait',time=1.0),
         reach('porter_front','ch2_greycoat',target_actor='egret',part='torso',to=[90.5,218.5]),
         reach('porter_rear','ch2_medic',target_actor='egret',part='leg_front_lower',to=[4.5,95.5],angle=-1.5707963267948966),
@@ -148,7 +158,7 @@ def loading_steps():
         dict(do='prop_visible',id='transport_strap_chest',visible=True),dict(do='sfx',id='mat_metal',volume=-18,jitter=0),
         reach('porter_front','ch2_greycoat',release=True),move('porter_front',[430,FLOOR],.5),
         reach('porter_front','ch2_greycoat',prop='transport_strap_hips',to=[7.5,15.5]),dict(do='prop_visible',id='transport_strap_hips',visible=True),reach('porter_front','ch2_greycoat',release=True),
-        move('porter_front',[440,FLOOR],.8),dict(do='pose',id='porter_front',pose='crouch',pose_reason='低身檢查擔架側掛裝備袋。',pose_support='後膝與前腳支撐於地板y296。'),dict(do='wait',time=1.0),
+        move('porter_front',[440,FLOOR],.8),dict(do='pose',id='porter_front',pose='squat',pose_reason='蹲低檢查擔架側掛裝備袋。',pose_support='雙腳踩在地板y296。'),dict(do='wait',time=1.0),
         dict(do='prop_visible',id=BAG,visible=True),reach('porter_front','ch2_greycoat',prop=BAG,to=[38.5,10.5]),reach('porter_front','ch2_greycoat',release=True),dict(do='pose',id='porter_front',pose='idle'),
         move('rin',[565,FLOOR],3.0),reach('rin','rin',prop=PANEL,to=PANEL_GRIP),dict(do='prop_move',id=PANEL,to=PANEL_OPEN,time=.65,wait=False),move('rin',[505,FLOOR],.65),
         dict(do='pose',id='porter_front',pose='listen'),
@@ -158,20 +168,20 @@ def transport_tail():
     return (
         reach('rin','rin',release=True),move('rin',[700,FLOOR],2.8,wait=False),
         dict(do='wait',time=5.5), # 既有listen頭部反應；原生另量點頭，不把指令本身當通過。
-        dict(do='prop_visible',id=UMBRELLA,visible=True),
-        move('porter_rear',[575,FLOOR],1.5),dict(do='pose',id='porter_rear',pose='crouch',pose_reason='取回靠在安全出口門框的破傘。',pose_support='後膝與前腳固定於地板y296。'),dict(do='wait',time=1.0),
-        reach('porter_rear','ch2_medic',hand='back',prop=UMBRELLA,to=UMBRELLA_GRIP),
-        dict(do='prop_hold',id=UMBRELLA,actor='porter_rear',hand='back',point=UMBRELLA_GRIP,follow_rotation=False),
-        reach('porter_rear','ch2_medic',hand='back',target_actor='porter_rear',part='head',to=[77.5,122.5]),dict(do='pose',id='porter_rear',pose='idle'),dict(do='wait',time=.8),
-        reach('porter_rear','ch2_medic',hand='back',target_actor='porter_rear',part='head',to=[77.5,122.5],offset=[0,20]),
+        dict(do='prop_move',id=CLOSED,to=CLOSED_REST,angle=CLOSED_LEAN,time=0),dict(do='prop_visible',id=CLOSED,visible=True),
+        move('porter_rear',[524,FLOOR],1.5),dict(do='face',id='porter_rear',dir=1),
+        dict(do='pose',id='porter_rear',pose='stoop',pose_reason='彎腰拿靠在門框邊的收起的傘。',pose_support='雙腳踩在地板y296。'),dict(do='wait',time=.5),
+        reach('porter_rear','ch2_medic',prop=CLOSED,to=CLOSED_HANDLE),
+        dict(do='prop_hold',id=CLOSED,actor='porter_rear',hand='front',point=CLOSED_HANDLE,follow_rotation=False),
+        dict(do='pose',id='porter_rear',pose='idle'),reach('porter_rear','ch2_medic',release=True,time=.5),dict(do='wait',time=.4),
         move('porter_front',[340,FLOOR],1.8,wait=False),move('porter_rear',[492,FLOOR],1.8),
         dict(do='pose',id='porter_front',pose='idle'),
         reach('porter_front','ch2_greycoat',prop=BED,to=BED_LEFT_GRIP),dict(do='prop_hold',id=BED,actor='porter_front',hand='front',point=BED_LEFT_GRIP,follow_rotation=False),
-        reach('porter_rear','ch2_medic',prop=BED,to=BED_RIGHT_GRIP),
+        reach('porter_rear','ch2_medic',hand='back',prop=BED,to=BED_RIGHT_GRIP),
         move('porter_front',[665,FLOOR],5.0,wait=False),move('porter_rear',[817,FLOOR],5.0,wait=False),
         move('egret',[BED_PATIENT[0]+325,BED_PATIENT[1]],5.0,pose='dead',then='dead'),
-        dict(do='wait',time=.3),dict(do='prop_release',id=BED),dict(do='prop_release',id=UMBRELLA),
+        dict(do='wait',time=.3),dict(do='prop_release',id=BED),dict(do='prop_release',id=CLOSED),
         dict(do='remove',id='egret'),dict(do='remove',id='porter_front'),dict(do='remove',id='porter_rear'),
-        dict(do='prop_visible',id=BED,visible=False),dict(do='prop_visible',id='transport_strap_chest',visible=False),dict(do='prop_visible',id='transport_strap_hips',visible=False),dict(do='prop_visible',id=BAG,visible=False),dict(do='prop_visible',id=UMBRELLA,visible=False),
+        dict(do='prop_visible',id=BED,visible=False),dict(do='prop_visible',id='transport_strap_chest',visible=False),dict(do='prop_visible',id='transport_strap_hips',visible=False),dict(do='prop_visible',id=BAG,visible=False),dict(do='prop_visible',id=CLOSED,visible=False),
         reach('rin','rin',release=True),dict(do='wait',time=.3),
     )
