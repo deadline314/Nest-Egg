@@ -1,0 +1,220 @@
+{
+ "folder": "ui_old",
+ "rows": [
+  {
+   "label": "游標移動",
+   "old": [
+    [
+     "ui_move",
+     -14
+    ]
+   ],
+   "new": [
+    [
+     "ui_move",
+     -8
+    ]
+   ]
+  },
+  {
+   "label": "確認",
+   "old": [
+    [
+     "ui_confirm",
+     -6
+    ]
+   ],
+   "new": [
+    [
+     "ui_confirm",
+     -3
+    ]
+   ]
+  },
+  {
+   "label": "返回",
+   "old": [
+    [
+     "ui_cancel",
+     -8
+    ]
+   ],
+   "new": [
+    [
+     "ui_cancel",
+     -5
+    ]
+   ]
+  },
+  {
+   "label": "不能用",
+   "old": [
+    [
+     "ui_error",
+     -6
+    ]
+   ],
+   "new": [
+    [
+     "ui_error",
+     -5
+    ]
+   ]
+  },
+  {
+   "label": "開面板",
+   "old": [],
+   "new": [
+    [
+     "ui_panel_open",
+     -8
+    ]
+   ]
+  },
+  {
+   "label": "關面板",
+   "old": [],
+   "new": [
+    [
+     "ui_panel_close",
+     -9
+    ]
+   ]
+  },
+  {
+   "label": "切換分頁",
+   "old": [],
+   "new": [
+    [
+     "ui_tab",
+     -6
+    ]
+   ]
+  },
+  {
+   "label": "開關打開",
+   "old": [],
+   "new": [
+    [
+     "ui_toggle_on",
+     -7
+    ]
+   ]
+  },
+  {
+   "label": "開關關掉",
+   "old": [],
+   "new": [
+    [
+     "ui_toggle_off",
+     -7
+    ]
+   ]
+  },
+  {
+   "label": "滑桿一格",
+   "old": [],
+   "new": [
+    [
+     "ui_slider",
+     -10
+    ]
+   ]
+  },
+  {
+   "label": "數值跳動",
+   "old": [],
+   "new": [
+    [
+     "ui_value",
+     -10
+    ]
+   ]
+  },
+  {
+   "label": "一般提示",
+   "old": [],
+   "new": [
+    [
+     "ui_notify_low",
+     -11
+    ]
+   ]
+  },
+  {
+   "label": "通知",
+   "old": [],
+   "new": [
+    [
+     "ui_notify",
+     -9
+    ]
+   ]
+  },
+  {
+   "label": "重要通知",
+   "old": [],
+   "new": [
+    [
+     "ui_notify_high",
+     -7
+    ]
+   ]
+  },
+  {
+   "label": "任務更新",
+   "old": [],
+   "new": [
+    [
+     "ui_quest",
+     -9
+    ]
+   ]
+  },
+  {
+   "label": "拾取",
+   "old": [
+    [
+     "pickup",
+     -4
+    ]
+   ],
+   "new": [
+    [
+     "ui_pickup",
+     -9
+    ]
+   ]
+  },
+  {
+   "label": "換武器（介面）",
+   "old": [],
+   "new": [
+    [
+     "ui_weapon_switch",
+     -9
+    ]
+   ]
+  },
+  {
+   "label": "存檔",
+   "old": [],
+   "new": [
+    [
+     "ui_save",
+     -9
+    ]
+   ]
+  },
+  {
+   "label": "系統文字逐字",
+   "old": [],
+   "new": [
+    [
+     "ui_type",
+     -12
+    ]
+   ]
+  }
+ ]
+}

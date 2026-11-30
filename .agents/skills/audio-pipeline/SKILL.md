@@ -71,3 +71,9 @@ description: 把 CC0 音效與音樂換進 Nest Egg 的完整流程：找來源�
 - 響度對齊看最大瞬時響度（`tools/audio/ab_report.py` 的 LUFS-M），不要只看 RMS：低頻多的聲音 RMS 一樣時聽起來小很多。
 - 新舊對照：舊檔放 `tools/sound_lab/compare/<資料夾>/`（有 `.gdignore`，`index.json` 記檔案與當時音量），情境用 `compare` 動作（每組先舊後新、畫面標「舊／新」）；對照圖 `python tools/audio/ab_report.py <設定.json> --out <圖>`。
 - 用 `clip_tool.py export` 切片段會在 `assets_src/audition/` 留預聽檔；只留幾個時 AudioSuite 的「每個素材都有預聽檔」會被啟動而失敗，交付前刪掉或用 `build_candidates.py` 補齊。
+
+## 介面音效（BG-110）
+
+- 介面元件呼叫 UI 線的 `UiCue.fire(&"ui_…")`（事件表 `data/ui/ui_cues.json`）；`data/audio/ui_sounds.json` 有同名事件就由 `UiSound` 播：走「介面」匯流排（設定裡的「介面」音量）與自己的 8 個發聲位，音量、音高範圍、發聲上限寫在這份資料。`Sfx.play(&"ui_…")` 也會轉到 `UiSound`。
+- 整套由 `python tools/audio/synth_ui.py --register` 合成（同一個主音 880 Hz、純律音程、同一種音色）；改配方後重跑，素材目錄的時長與說明會跟著更新。
+- 進場類的聲音不比介面規範的動態長（0.08、0.12、0.18、0.30 秒）；最響的介面聲比戰鬥命中小一階（約 -30 對 -23 LUFS-M）。

@@ -1,0 +1,40 @@
+{
+ "_說明": "BG-110 換掉之前的介面音（聲音實驗室「介面音效新舊對照」用）：音效 id → 舊檔與當時音效庫的音量。只給實驗室讀，遊戲不用。",
+ "ui_move": {
+  "files": [
+   "ui_move_01.ogg",
+   "ui_move_02.ogg",
+   "ui_move_03.ogg"
+  ],
+  "volume_db": -4.0
+ },
+ "ui_confirm": {
+  "files": [
+   "ui_confirm_01.ogg",
+   "ui_confirm_02.ogg",
+   "ui_confirm_03.ogg"
+  ],
+  "volume_db": -2.0
+ },
+ "ui_cancel": {
+  "files": [
+   "ui_cancel_01.ogg",
+   "ui_cancel_02.ogg",
+   "ui_cancel_03.ogg"
+  ],
+  "volume_db": -2.0
+ },
+ "ui_error": {
+  "files": [
+   "ui_error_01.ogg"
+  ],
+  "volume_db": -4.0
+ },
+ "pickup": {
+  "files": [
+   "pickup_01.ogg",
+   "pickup_02.ogg"
+  ],
+  "volume_db": -2.0
+ }
+}

@@ -5291,13 +5291,13 @@
 | RLD-0085 | 0.3 | clips_sfx／RLD-0085.wav | 擷取自 RLD-0052 的 2.00–2.29 秒：霰彈上膛（ak47 reload sound.mp3（GFL7，3.1 秒）） | P-WPN-024 |
 | RLD-0086 | 0.3 | clips_sfx／RLD-0086.wav | 擷取自 RLD-0043 的 1.28–1.57 秒（Dry Fire（brianhanson2nd，3.1 秒）） | P-CHR-014 |
 
-## UIS 介面（507）
+## UIS 介面（540）
 
 | 編號 | 時長 | 素材包／檔案 | 說明 | 位置 |
 |---|---|---|---|---|
-| UIS-0001 | 0.1 | kenney_interface-sounds／Audio/back_001.ogg |  | P-UIS-003 |
-| UIS-0002 | 0.1 | kenney_interface-sounds／Audio/back_002.ogg |  | P-UIS-003 |
-| UIS-0003 | 0.1 | kenney_interface-sounds／Audio/back_003.ogg |  | P-UIS-003 |
+| UIS-0001 | 0.1 | kenney_interface-sounds／Audio/back_001.ogg |  |  |
+| UIS-0002 | 0.1 | kenney_interface-sounds／Audio/back_002.ogg |  |  |
+| UIS-0003 | 0.1 | kenney_interface-sounds／Audio/back_003.ogg |  |  |
 | UIS-0004 | 0.1 | kenney_interface-sounds／Audio/back_004.ogg |  |  |
 | UIS-0005 | 0.1 | kenney_interface-sounds／Audio/bong_001.ogg |  |  |
 | UIS-0006 | 0.1 | kenney_interface-sounds／Audio/click_001.ogg |  |  |
@@ -5309,9 +5309,9 @@
 | UIS-0012 | 0.3 | kenney_interface-sounds／Audio/close_002.ogg |  |  |
 | UIS-0013 | 0.3 | kenney_interface-sounds／Audio/close_003.ogg |  |  |
 | UIS-0014 | 0.3 | kenney_interface-sounds／Audio/close_004.ogg |  |  |
-| UIS-0015 | 0.3 | kenney_interface-sounds／Audio/confirmation_001.ogg |  | P-UIS-002 |
-| UIS-0016 | 0.5 | kenney_interface-sounds／Audio/confirmation_002.ogg |  | P-UIS-002 |
-| UIS-0017 | 0.3 | kenney_interface-sounds／Audio/confirmation_003.ogg |  | P-UIS-002 |
+| UIS-0015 | 0.3 | kenney_interface-sounds／Audio/confirmation_001.ogg |  |  |
+| UIS-0016 | 0.5 | kenney_interface-sounds／Audio/confirmation_002.ogg |  |  |
+| UIS-0017 | 0.3 | kenney_interface-sounds／Audio/confirmation_003.ogg |  |  |
 | UIS-0018 | 0.5 | kenney_interface-sounds／Audio/confirmation_004.ogg |  |  |
 | UIS-0019 | 0.1 | kenney_interface-sounds／Audio/drop_001.ogg |  |  |
 | UIS-0020 | 0.2 | kenney_interface-sounds／Audio/drop_002.ogg |  |  |
@@ -5402,9 +5402,9 @@
 | UIS-0105 | 0.0 | kenney_ui-audio／Audio/click5.ogg |  |  |
 | UIS-0106 | 0.1 | kenney_ui-audio／Audio/mouseclick1.ogg |  |  |
 | UIS-0107 | 0.1 | kenney_ui-audio／Audio/mouserelease1.ogg |  |  |
-| UIS-0108 | 0.2 | kenney_ui-audio／Audio/rollover1.ogg |  | P-UIS-001 |
-| UIS-0109 | 0.1 | kenney_ui-audio／Audio/rollover2.ogg |  | P-UIS-001 |
-| UIS-0110 | 0.1 | kenney_ui-audio／Audio/rollover3.ogg |  | P-UIS-001 |
+| UIS-0108 | 0.2 | kenney_ui-audio／Audio/rollover1.ogg |  |  |
+| UIS-0109 | 0.1 | kenney_ui-audio／Audio/rollover2.ogg |  |  |
+| UIS-0110 | 0.1 | kenney_ui-audio／Audio/rollover3.ogg |  |  |
 | UIS-0111 | 0.1 | kenney_ui-audio／Audio/rollover4.ogg |  |  |
 | UIS-0112 | 0.1 | kenney_ui-audio／Audio/rollover5.ogg |  |  |
 | UIS-0113 | 0.2 | kenney_ui-audio／Audio/rollover6.ogg |  |  |
@@ -5523,7 +5523,7 @@
 | UIS-0226 | 0.5 | oga_button-sfx-pack-iii-assortment-ot-hi-tech／Tech Button.wav |  |  |
 | UIS-0227 | 0.5 | oga_button-sfx-pack-iii-assortment-ot-hi-tech／Tech Button2.wav |  |  |
 | UIS-0228 | 0.5 | oga_button-sfx-pack-iii-assortment-ot-hi-tech／Tech Button3.wav |  |  |
-| UIS-0229 | 0.5 | oga_button-sfx-pack-iii-assortment-ot-hi-tech／Tech Error.wav |  | P-UIS-004 |
+| UIS-0229 | 0.5 | oga_button-sfx-pack-iii-assortment-ot-hi-tech／Tech Error.wav |  |  |
 | UIS-0230 | 2.4 | oga_button-sfx-pack-iii-assortment-ot-hi-tech／Tech Sound.wav |  |  |
 | UIS-0231 | 8.1 | oga_button-sfx-pack-iii-assortment-ot-hi-tech／Tech Sound2.wav |  |  |
 | UIS-0232 | 1.7 | oga_button-sfx-pack-iii-assortment-ot-hi-tech／Tech menu Appear.wav |  |  |
@@ -5802,6 +5802,39 @@
 | UIS-0505 | 0.4 | oga_ui-click-sounds-sci-fi／sfx_ui_click_6.mp3 |  |  |
 | UIS-0506 | 0.2 | oga_ui-click-sounds-sci-fi／sfx_ui_click_7.mp3 |  |  |
 | UIS-0507 | 0.2 | oga_ui-click-sounds-sci-fi／sfx_ui_click_8.mp3 |  |  |
+| UIS-0508 | 0.0 | synth_ui／ui_focus_01.wav | 程式合成：游標移到另一個選項：25 毫秒的高音短點，最常響、最輕；三個變體只差一點點音高，連續移動不單調也不搶戲。 | P-UIS-001 |
+| UIS-0509 | 0.0 | synth_ui／ui_focus_02.wav | 程式合成：游標移到另一個選項：25 毫秒的高音短點，最常響、最輕；三個變體只差一點點音高，連續移動不單調也不搶戲。 | P-UIS-001 |
+| UIS-0510 | 0.0 | synth_ui／ui_focus_03.wav | 程式合成：游標移到另一個選項：25 毫秒的高音短點，最常響、最輕；三個變體只差一點點音高，連續移動不單調也不搶戲。 | P-UIS-001 |
+| UIS-0511 | 0.1 | synth_ui／ui_confirm_01.wav | 程式合成：確認：主音往上到五度的兩個音（90 毫秒），乾淨、肯定。 | P-UIS-002 |
+| UIS-0512 | 0.1 | synth_ui／ui_back_01.wav | 程式合成：返回／取消：從五度往下到主音（80 毫秒），和確認同音色、方向相反，比確認小一點、暗一點。 | P-UIS-003 |
+| UIS-0513 | 0.2 | synth_ui／ui_deny_01.wav | 程式合成：不能用：低八度的兩下悶響（不刺耳的「嗯嗯」），沒有高頻；讓人知道「這個不行」但不像警報。 | P-UIS-004 |
+| UIS-0514 | 0.2 | synth_ui／ui_panel_open_01.wav | 程式合成：開面板：向上的濾波掃頻（數位的「刷」）加一聲主音，180 毫秒（不超過面板的動態 0.18 秒）。 | P-UIS-005 |
+| UIS-0515 | 0.1 | synth_ui／ui_panel_close_01.wav | 程式合成：關面板：向下的掃頻，比開的短（140 毫秒）、尾端收進主音的低八度。 | P-UIS-006 |
+| UIS-0516 | 0.1 | synth_ui／ui_tab_01.wav | 程式合成：切換分頁：短促的雙點擊加一個三度的短音（60 毫秒），像換了一頁資料。 | P-UIS-007 |
+| UIS-0517 | 0.1 | synth_ui／ui_tab_02.wav | 程式合成：切換分頁：短促的雙點擊加一個三度的短音（60 毫秒），像換了一頁資料。 | P-UIS-007 |
+| UIS-0518 | 0.1 | synth_ui／ui_tab_03.wav | 程式合成：切換分頁：短促的雙點擊加一個三度的短音（60 毫秒），像換了一頁資料。 | P-UIS-007 |
+| UIS-0519 | 0.1 | synth_ui／ui_toggle_on_01.wav | 程式合成：開關打開：兩個上行的短點（主音 → 八度）。 | P-UIS-008 |
+| UIS-0520 | 0.1 | synth_ui／ui_toggle_off_01.wav | 程式合成：開關關掉：兩個下行的短點（八度 → 主音）。 | P-UIS-009 |
+| UIS-0521 | 0.0 | synth_ui／ui_slider_01.wav | 程式合成：滑桿每一格：15 毫秒的細點；四個變體依序略高，拖動時聽得出往上或往下。 | P-UIS-010 |
+| UIS-0522 | 0.0 | synth_ui／ui_slider_02.wav | 程式合成：滑桿每一格：15 毫秒的細點；四個變體依序略高，拖動時聽得出往上或往下。 | P-UIS-010 |
+| UIS-0523 | 0.0 | synth_ui／ui_slider_03.wav | 程式合成：滑桿每一格：15 毫秒的細點；四個變體依序略高，拖動時聽得出往上或往下。 | P-UIS-010 |
+| UIS-0524 | 0.0 | synth_ui／ui_slider_04.wav | 程式合成：滑桿每一格：15 毫秒的細點；四個變體依序略高，拖動時聽得出往上或往下。 | P-UIS-010 |
+| UIS-0525 | 0.0 | synth_ui／ui_value_tick_01.wav | 程式合成：數值跳動（金錢、彈藥、經驗數字滾動）：12 毫秒的極短點，連續觸發由發聲上限擋住；三個變體輪流。 | P-UIS-011 |
+| UIS-0526 | 0.0 | synth_ui／ui_value_tick_02.wav | 程式合成：數值跳動（金錢、彈藥、經驗數字滾動）：12 毫秒的極短點，連續觸發由發聲上限擋住；三個變體輪流。 | P-UIS-011 |
+| UIS-0527 | 0.0 | synth_ui／ui_value_tick_03.wav | 程式合成：數值跳動（金錢、彈藥、經驗數字滾動）：12 毫秒的極短點，連續觸發由發聲上限擋住；三個變體輪流。 | P-UIS-011 |
+| UIS-0528 | 0.3 | synth_ui／ui_notify_low_01.wav | 程式合成：一般提示（低重要性）：一聲柔和的五度鐘音，0.3 秒。 | P-UIS-012 |
+| UIS-0529 | 0.3 | synth_ui／ui_notify_01.wav | 程式合成：通知（一般）：主音、五度兩聲，0.3 秒；比低重要性的多一聲。 | P-UIS-013 |
+| UIS-0530 | 0.3 | synth_ui／ui_notify_high_01.wav | 程式合成：重要通知：主音、三度、五度三聲上行，最後一聲疊一點數位閃爍，0.3 秒；整套裡最醒目，但不比戰鬥聲大。 | P-UIS-014 |
+| UIS-0531 | 0.3 | synth_ui／ui_quest_update_01.wav | 程式合成：任務更新：資料串流的快速琶音（主音、二度、三度、五度、八度）加收尾長音，0.3 秒。 | P-UIS-015 |
+| UIS-0532 | 0.1 | synth_ui／ui_pickup_01.wav | 程式合成：拾取物品：上行的三度加八度短亮音（0.15 秒），比確認亮、比通知短。 | P-UIS-016 |
+| UIS-0533 | 0.1 | synth_ui／ui_pickup_02.wav | 程式合成：拾取物品：上行的三度加八度短亮音（0.15 秒），比確認亮、比通知短。 | P-UIS-016 |
+| UIS-0534 | 0.1 | synth_ui／ui_weapon_switch_01.wav | 程式合成：換武器（介面）：數位的「喀」加很短的伺服滑音，0.12 秒；兩個變體。 | P-UIS-017 |
+| UIS-0535 | 0.1 | synth_ui／ui_weapon_switch_02.wav | 程式合成：換武器（介面）：數位的「喀」加很短的伺服滑音，0.12 秒；兩個變體。 | P-UIS-017 |
+| UIS-0536 | 0.3 | synth_ui／ui_save_01.wav | 程式合成：存檔：一串很快的資料寫入點（8 下、越來越輕），最後一聲主音確認，0.3 秒。 | P-UIS-018 |
+| UIS-0537 | 0.0 | synth_ui／ui_type_char_01.wav | 程式合成：文字逐字出現（不是角色說話，是系統文字、終端機）：8 毫秒的細點，四個變體輪流。 | P-UIS-019 |
+| UIS-0538 | 0.0 | synth_ui／ui_type_char_02.wav | 程式合成：文字逐字出現（不是角色說話，是系統文字、終端機）：8 毫秒的細點，四個變體輪流。 | P-UIS-019 |
+| UIS-0539 | 0.0 | synth_ui／ui_type_char_03.wav | 程式合成：文字逐字出現（不是角色說話，是系統文字、終端機）：8 毫秒的細點，四個變體輪流。 | P-UIS-019 |
+| UIS-0540 | 0.0 | synth_ui／ui_type_char_04.wav | 程式合成：文字逐字出現（不是角色說話，是系統文字、終端機）：8 毫秒的細點，四個變體輪流。 | P-UIS-019 |
 
 ## VOX 人聲與生物（739）
 

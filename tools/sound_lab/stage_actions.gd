@@ -449,6 +449,36 @@ func act_sounds(params: Dictionary) -> void:
 	await _wait(TAIL_TIME)
 
 
+## 介面音效（BG-110）：依序播介面事件（data/audio/ui_sounds.json），畫面上方標出事件名稱。
+## events（預設全部，照資料的順序）、gap（每個之間停幾秒，預設 0.7）、bursts（預設 true：游標、滑桿、數值跳動、逐字各再連按一串，
+## 聽連續觸發時被發聲上限收斂、不疊成噪音）。
+func act_ui_sounds(params: Dictionary) -> void:
+	var events: Array = params.get("events", UiSound.event_ids())
+	var gap := float(params.get("gap", 0.7))
+	for event: Variant in events:
+		var caption := _compare_caption(str(event))
+		UiSound.play(StringName(str(event)))
+		var held := await _wait(gap)
+		if is_instance_valid(caption):
+			caption.queue_free()
+		if not held:
+			return
+	if not bool(params.get("bursts", true)):
+		return
+	for burst: Array in [["ui_cursor", 8, 0.05], ["ui_slider", 12, 0.02], ["ui_value_tick", 20, 0.015], ["ui_type_char", 24, 0.02]]:
+		var caption := _compare_caption("%s × %d" % [burst[0], burst[1]])
+		for i in int(burst[1]):
+			UiSound.play(StringName(str(burst[0])))
+			if not await _wait(float(burst[2])):
+				caption.queue_free()
+				return
+		var held := await _wait(gap)
+		if is_instance_valid(caption):
+			caption.queue_free()
+		if not held:
+			return
+
+
 const COMPARE_DIR := "res://tools/sound_lab/compare/"
 static var _silence: AudioStreamWAV
 

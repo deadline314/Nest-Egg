@@ -581,8 +581,8 @@ func _test_sound_events() -> void:
 	Sfx._limit_times.clear()
 	var limit := {"count": 2, "window": 0.1}
 	var t0 := Time.get_ticks_msec()
-	check(Sfx._limit_allows("test_limit", limit, t0) and Sfx._limit_allows("test_limit", limit, t0 + 10) and not Sfx._limit_allows("test_limit", limit, t0 + 20), "a limit lets count plays through inside the window and drops the rest")
-	check(Sfx._limit_allows("test_limit", limit, t0 + 120), "a limit frees up once the window has passed")
+	check(Sfx.limit_allows("test_limit", limit, t0) and Sfx.limit_allows("test_limit", limit, t0 + 10) and not Sfx.limit_allows("test_limit", limit, t0 + 20), "a limit lets count plays through inside the window and drops the rest")
+	check(Sfx.limit_allows("test_limit", limit, t0 + 120), "a limit frees up once the window has passed")
 	check(not Sfx._limit_errors({"count": 0, "window": 0.1}, "x").is_empty() and not Sfx._limit_errors({"count": 2}, "x").is_empty() and Sfx._limit_errors(limit, "x").is_empty(), "malformed limits are reported")
 	Sfx._limit_times.clear()
 	# 缺漏的事件退回預設音效，不崩潰。

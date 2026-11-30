@@ -467,6 +467,19 @@ func preview_ids() -> Array:
 	return _preview_streams.keys()
 
 
+## 試聽覆寫中的串流（一組時輪流挑一個）；沒有覆寫回傳 null。UiSound 也用它，介面音效才試聽得到。
+func preview_stream(id: StringName) -> AudioStream:
+	var preview: Variant = _preview_streams.get(id)
+	if preview is Array:
+		return (preview as Array)[_pick_variant("preview:" + String(id), (preview as Array).size())]
+	return preview as AudioStream
+
+
+## 試聽覆寫時要加的音量：有指定就用指定的，沒有就用音效庫的音量微調。
+func preview_volume_db(id: StringName) -> float:
+	return float(_preview_db.get(id, _bank.volume_db(id)))
+
+
 ## 停止所有播放中的音效（切換場景或結束遊戲時呼叫，避免播放實例殘留）。
 func stop_all() -> void:
 	for i in _players.size():
@@ -487,7 +500,11 @@ func has_sound(id: StringName) -> bool:
 
 
 ## speed：射速倍率（目前射擊間隔相對基準；超頻時大於 1）。有加速變體的音效（音高不變）會依倍率選最接近的一級，沒有就用原速。
+## 介面音效（ui_ 開頭）轉給 UiSound：走介面匯流排與自己的發聲位（BG-110）。
 func play(id: StringName, volume_db := 0.0, pitch_jitter := 0.06, priority := 0, pitch_scale := 1.0, speed := 1.0) -> void:
+	if UiSound.owns(id):
+		UiSound.play_sound(id, volume_db, pitch_scale * (1.0 + randf_range(-pitch_jitter, pitch_jitter)))
+		return
 	_play_voice(id, volume_db, pitch_scale * (1.0 + randf_range(-pitch_jitter, pitch_jitter)), priority, speed)
 
 
@@ -623,7 +640,7 @@ func load_events() -> void:
 
 ## 發聲上限（limit：{"count": 次數, "window": 秒}）：同一個事件（或事件的某一層）在 window 秒內最多響 count 次，
 ## 超過的直接略過，連續命中與霰彈多顆同時命中才不會疊成爆音。每個鍵一個固定長度的時間環，不每次配置。
-func _limit_allows(key: String, limit: Variant, now: int) -> bool:
+func limit_allows(key: String, limit: Variant, now: int) -> bool:
 	if typeof(limit) != TYPE_DICTIONARY:
 		return true
 	var count := clampi(int((limit as Dictionary).get("count", 0)), 0, MAX_LIMIT_COUNT)
@@ -704,7 +721,7 @@ func play_event(id: StringName, ctx: Dictionary = {}) -> void:
 	var d := def as Dictionary
 	var now := Time.get_ticks_msec()
 	var key := String(id)
-	if not _limit_allows(key, d.get("limit"), now):
+	if not limit_allows(key, d.get("limit"), now):
 		return
 	Feel.record("聲音", key)
 	FeelRecord.capture("sound", key)
@@ -717,7 +734,7 @@ func play_event(id: StringName, ctx: Dictionary = {}) -> void:
 		var layer: Dictionary = (d["layers"] as Array)[n]
 		var variants: Array = layer.get("sounds", [])
 		var layer_key := keys[n] if n < keys.size() else "%s:%d" % [id, n]
-		if variants.is_empty() or not _limit_allows(layer_key, layer.get("limit"), now):
+		if variants.is_empty() or not limit_allows(layer_key, layer.get("limit"), now):
 			continue
 		var pick := _pick_variant(layer_key, variants.size())
 		var pitch_range: Array = layer.get("pitch", [1.0, 1.0])

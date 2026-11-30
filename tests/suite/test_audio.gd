@@ -25,6 +25,7 @@ func run() -> void:
 	_test_loadout_switch_signal()
 	_test_gun_sounds()
 	_test_impact_and_character_sounds()
+	_test_ui_sounds()
 	await _test_hurt_voice_cooldown()
 	_test_world_sounds()
 	_test_footstep_data()
@@ -490,6 +491,32 @@ func _check_event_from_files(event: StringName, label: String) -> void:
 	for layer: Dictionary in Sfx._events.get(String(event), {}).get("layers", []):
 		for name: String in layer["sounds"]:
 			check(Sfx.source_of(StringName(name)) == &"file", "%s layer sound %s plays from files" % [label, name])
+
+
+## 介面音效（BG-110）：資料沒錯、走介面匯流排與自己的發聲位、連續觸發有上限、缺資料安靜略過。
+func _test_ui_sounds() -> void:
+	var errors := UiSound.validate()
+	check(errors.is_empty(), "ui sound data has no errors: %s" % ", ".join(errors))
+	# UI 線的介面事件表（data/ui/ui_cues.json）每一個都有介面音效。
+	for event in UiCue.names():
+		check(UiSound.has_event(StringName(event)), "ui event %s has an interface sound" % event)
+	check(AudioServer.get_bus_index(&"UI") >= 0, "the UI bus exists for its own volume slider")
+	var heard: Array[StringName] = []
+	var listen := func(id: StringName) -> void: heard.append(id)
+	Sfx.sound_played.connect(listen)
+	Sfx.play(&"ui_confirm", -6.0, 0.0)
+	var on_ui := false
+	for player in UiSound._players:
+		on_ui = on_ui or (player.playing and player.bus == &"UI")
+	check(heard.has(&"ui_confirm") and on_ui, "legacy Sfx.play of a ui_ sound plays on the UI bus through UiSound")
+	Sfx._limit_times.clear()
+	var allowed := 0
+	for i in 6:
+		allowed += 1 if UiSound.play(&"ui_cursor") else 0
+	check(allowed == 2, "rapid cursor moves are capped by the data limit (%d of 6 played)" % allowed)
+	check(not UiSound.play(&"test_no_such_ui_event"), "a missing ui event stays silent without failing")
+	Sfx.sound_played.disconnect(listen)
+	Sfx._limit_times.clear()
 
 
 ## 連發打中同一隻敵人，受擊叫聲不會每發都響。

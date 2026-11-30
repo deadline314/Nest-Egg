@@ -10001,8 +10001,8 @@
    "domain": "UIS",
    "kind": "sfx",
    "target": "ui_move",
-   "name": "介面：移動選項",
-   "where": "選單與卡片的游標移動、對話文字出現",
+   "name": "介面：游標移動",
+   "where": "選單、卡片、清單的游標移動（介面事件 focus）；最常響、最輕",
    "category": "UIS",
    "also": [],
    "dur": [
@@ -10013,11 +10013,14 @@
     "ui_menu_move"
    ],
    "current": [
-    "UIS-0108",
-    "UIS-0109",
-    "UIS-0110"
+    "UIS-0508",
+    "UIS-0509",
+    "UIS-0510"
    ],
    "candidates": [
+    "UIS-0508",
+    "UIS-0509",
+    "UIS-0510",
     "UIS-0108",
     "UIS-0109",
     "UIS-0110",
@@ -10056,7 +10059,7 @@
    "kind": "sfx",
    "target": "ui_confirm",
    "name": "介面：確認",
-   "where": "按下按鈕、開啟暫停與背包、電話亭確認",
+   "where": "按下按鈕、確認選擇（介面事件 confirm）",
    "category": "UIS",
    "also": [],
    "dur": [
@@ -10067,11 +10070,10 @@
     "ui_confirm"
    ],
    "current": [
-    "UIS-0015",
-    "UIS-0016",
-    "UIS-0017"
+    "UIS-0511"
    ],
    "candidates": [
+    "UIS-0511",
     "UIS-0015",
     "UIS-0016",
     "UIS-0017",
@@ -10109,8 +10111,8 @@
    "domain": "UIS",
    "kind": "sfx",
    "target": "ui_cancel",
-   "name": "介面：取消",
-   "where": "關閉暫停選單與背包",
+   "name": "介面：返回",
+   "where": "返回、取消、關閉選單（介面事件 back）",
    "category": "UIS",
    "also": [],
    "dur": [
@@ -10121,11 +10123,10 @@
     "ui_cancel"
    ],
    "current": [
-    "UIS-0001",
-    "UIS-0002",
-    "UIS-0003"
+    "UIS-0512"
    ],
    "candidates": [
+    "UIS-0512",
     "UIS-0001",
     "UIS-0002",
     "UIS-0003",
@@ -10163,8 +10164,8 @@
    "domain": "UIS",
    "kind": "sfx",
    "target": "ui_error",
-   "name": "介面：錯誤",
-   "where": "操作不成立時（尚未接上）",
+   "name": "介面：不能用",
+   "where": "錢不夠、條件不足、按了沒作用（介面事件 deny）",
    "category": "UIS",
    "also": [],
    "dur": [
@@ -10175,9 +10176,10 @@
     "ui_error"
    ],
    "current": [
-    "UIS-0229"
+    "UIS-0513"
    ],
    "candidates": [
+    "UIS-0513",
     "UIS-0023",
     "UIS-0024",
     "UIS-0025",
@@ -10208,6 +10210,802 @@
     "UIS-0007",
     "UIS-0008",
     "UIS-0009"
+   ]
+  },
+  {
+   "id": "P-UIS-005",
+   "domain": "UIS",
+   "kind": "sfx",
+   "target": "ui_panel_open",
+   "name": "介面：開面板",
+   "where": "開啟背包、暫停選單與各種面板（介面事件 panel_open）",
+   "category": "UIS",
+   "also": [],
+   "dur": [
+    0.05,
+    1.0
+   ],
+   "hint": [
+    "ui_confirm"
+   ],
+   "current": [
+    "UIS-0514"
+   ],
+   "candidates": [
+    "UIS-0514",
+    "UIS-0015",
+    "UIS-0016",
+    "UIS-0017",
+    "UIS-0018",
+    "UIS-0059",
+    "UIS-0060",
+    "UIS-0061",
+    "UIS-0062",
+    "UIS-0298",
+    "UIS-0299",
+    "UIS-0300",
+    "UIS-0301",
+    "UIS-0342",
+    "UIS-0343",
+    "UIS-0344",
+    "UIS-0345",
+    "UIS-0511",
+    "UIS-0515",
+    "UIS-0001",
+    "UIS-0002",
+    "UIS-0003",
+    "UIS-0004",
+    "UIS-0005",
+    "UIS-0006",
+    "UIS-0011",
+    "UIS-0012",
+    "UIS-0013",
+    "UIS-0014",
+    "UIS-0019"
+   ]
+  },
+  {
+   "id": "P-UIS-006",
+   "domain": "UIS",
+   "kind": "sfx",
+   "target": "ui_panel_close",
+   "name": "介面：關面板",
+   "where": "關閉面板（介面事件 panel_close）",
+   "category": "UIS",
+   "also": [],
+   "dur": [
+    0.05,
+    1.0
+   ],
+   "hint": [
+    "ui_cancel"
+   ],
+   "current": [
+    "UIS-0515"
+   ],
+   "candidates": [
+    "UIS-0515",
+    "UIS-0011",
+    "UIS-0012",
+    "UIS-0001",
+    "UIS-0002",
+    "UIS-0003",
+    "UIS-0004",
+    "UIS-0013",
+    "UIS-0014",
+    "UIS-0294",
+    "UIS-0295",
+    "UIS-0296",
+    "UIS-0297",
+    "UIS-0386",
+    "UIS-0514",
+    "UIS-0005",
+    "UIS-0006",
+    "UIS-0015",
+    "UIS-0016",
+    "UIS-0017",
+    "UIS-0018",
+    "UIS-0019",
+    "UIS-0020",
+    "UIS-0021",
+    "UIS-0022",
+    "UIS-0023",
+    "UIS-0024",
+    "UIS-0025",
+    "UIS-0026",
+    "UIS-0027"
+   ]
+  },
+  {
+   "id": "P-UIS-007",
+   "domain": "UIS",
+   "kind": "sfx",
+   "target": "ui_tab",
+   "name": "介面：切換分頁",
+   "where": "背包、設定、地圖切換分頁（介面事件 tab）",
+   "category": "UIS",
+   "also": [],
+   "dur": [
+    0.02,
+    0.5
+   ],
+   "hint": [
+    "ui_menu_move"
+   ],
+   "current": [
+    "UIS-0516",
+    "UIS-0517",
+    "UIS-0518"
+   ],
+   "candidates": [
+    "UIS-0516",
+    "UIS-0517",
+    "UIS-0518",
+    "UIS-0094",
+    "UIS-0095",
+    "UIS-0096",
+    "UIS-0108",
+    "UIS-0109",
+    "UIS-0110",
+    "UIS-0111",
+    "UIS-0384",
+    "UIS-0385",
+    "UIS-0386",
+    "UIS-0387",
+    "UIS-0001",
+    "UIS-0002",
+    "UIS-0003",
+    "UIS-0004",
+    "UIS-0005",
+    "UIS-0006",
+    "UIS-0011",
+    "UIS-0012",
+    "UIS-0013",
+    "UIS-0014",
+    "UIS-0015",
+    "UIS-0017",
+    "UIS-0018",
+    "UIS-0019",
+    "UIS-0020",
+    "UIS-0021"
+   ]
+  },
+  {
+   "id": "P-UIS-008",
+   "domain": "UIS",
+   "kind": "sfx",
+   "target": "ui_toggle_on",
+   "name": "介面：開關打開",
+   "where": "設定裡的開關打開（介面事件 toggle_on）",
+   "category": "UIS",
+   "also": [],
+   "dur": [
+    0.02,
+    0.5
+   ],
+   "hint": [
+    "ui_confirm"
+   ],
+   "current": [
+    "UIS-0519"
+   ],
+   "candidates": [
+    "UIS-0519",
+    "UIS-0015",
+    "UIS-0017",
+    "UIS-0018",
+    "UIS-0079",
+    "UIS-0080",
+    "UIS-0097",
+    "UIS-0098",
+    "UIS-0099",
+    "UIS-0100",
+    "UIS-0298",
+    "UIS-0300",
+    "UIS-0301",
+    "UIS-0380",
+    "UIS-0381",
+    "UIS-0382",
+    "UIS-0383",
+    "UIS-0511",
+    "UIS-0520",
+    "UIS-0001",
+    "UIS-0002",
+    "UIS-0003",
+    "UIS-0004",
+    "UIS-0005",
+    "UIS-0006",
+    "UIS-0011",
+    "UIS-0012",
+    "UIS-0013",
+    "UIS-0014",
+    "UIS-0019"
+   ]
+  },
+  {
+   "id": "P-UIS-009",
+   "domain": "UIS",
+   "kind": "sfx",
+   "target": "ui_toggle_off",
+   "name": "介面：開關關掉",
+   "where": "設定裡的開關關掉（介面事件 toggle_off）",
+   "category": "UIS",
+   "also": [],
+   "dur": [
+    0.02,
+    0.5
+   ],
+   "hint": [
+    "ui_cancel"
+   ],
+   "current": [
+    "UIS-0520"
+   ],
+   "candidates": [
+    "UIS-0520",
+    "UIS-0001",
+    "UIS-0002",
+    "UIS-0003",
+    "UIS-0004",
+    "UIS-0011",
+    "UIS-0012",
+    "UIS-0097",
+    "UIS-0098",
+    "UIS-0099",
+    "UIS-0100",
+    "UIS-0380",
+    "UIS-0381",
+    "UIS-0382",
+    "UIS-0383",
+    "UIS-0386",
+    "UIS-0519",
+    "UIS-0005",
+    "UIS-0006",
+    "UIS-0013",
+    "UIS-0014",
+    "UIS-0015",
+    "UIS-0017",
+    "UIS-0018",
+    "UIS-0019",
+    "UIS-0020",
+    "UIS-0021",
+    "UIS-0022",
+    "UIS-0023",
+    "UIS-0024"
+   ]
+  },
+  {
+   "id": "P-UIS-010",
+   "domain": "UIS",
+   "kind": "sfx",
+   "target": "ui_slider",
+   "name": "介面：滑桿",
+   "where": "音量等滑桿每移動一格（介面事件 slider）",
+   "category": "UIS",
+   "also": [],
+   "dur": [
+    0.0,
+    0.3
+   ],
+   "hint": [
+    "ui_menu_move"
+   ],
+   "current": [
+    "UIS-0521",
+    "UIS-0522",
+    "UIS-0523",
+    "UIS-0524"
+   ],
+   "candidates": [
+    "UIS-0521",
+    "UIS-0522",
+    "UIS-0523",
+    "UIS-0524",
+    "UIS-0094",
+    "UIS-0095",
+    "UIS-0096",
+    "UIS-0108",
+    "UIS-0109",
+    "UIS-0110",
+    "UIS-0111",
+    "UIS-0384",
+    "UIS-0001",
+    "UIS-0002",
+    "UIS-0003",
+    "UIS-0004",
+    "UIS-0005",
+    "UIS-0006",
+    "UIS-0007",
+    "UIS-0008",
+    "UIS-0009",
+    "UIS-0010",
+    "UIS-0011",
+    "UIS-0015",
+    "UIS-0019",
+    "UIS-0020",
+    "UIS-0021",
+    "UIS-0022",
+    "UIS-0023",
+    "UIS-0024"
+   ]
+  },
+  {
+   "id": "P-UIS-011",
+   "domain": "UIS",
+   "kind": "sfx",
+   "target": "ui_value",
+   "name": "介面：數值跳動",
+   "where": "金錢、彈藥、經驗數字滾動（介面事件 value_tick）",
+   "category": "UIS",
+   "also": [],
+   "dur": [
+    0.0,
+    0.3
+   ],
+   "hint": [
+    "ui_menu_move"
+   ],
+   "current": [
+    "UIS-0525",
+    "UIS-0526",
+    "UIS-0527"
+   ],
+   "candidates": [
+    "UIS-0525",
+    "UIS-0526",
+    "UIS-0527",
+    "UIS-0094",
+    "UIS-0095",
+    "UIS-0096",
+    "UIS-0108",
+    "UIS-0109",
+    "UIS-0110",
+    "UIS-0111",
+    "UIS-0384",
+    "UIS-0001",
+    "UIS-0002",
+    "UIS-0003",
+    "UIS-0004",
+    "UIS-0005",
+    "UIS-0006",
+    "UIS-0007",
+    "UIS-0008",
+    "UIS-0009",
+    "UIS-0010",
+    "UIS-0011",
+    "UIS-0015",
+    "UIS-0019",
+    "UIS-0020",
+    "UIS-0021",
+    "UIS-0022",
+    "UIS-0023",
+    "UIS-0024",
+    "UIS-0026"
+   ]
+  },
+  {
+   "id": "P-UIS-012",
+   "domain": "UIS",
+   "kind": "sfx",
+   "target": "ui_notify_low",
+   "name": "介面：一般提示",
+   "where": "低重要性的提示（介面事件 notify_low）",
+   "category": "UIS",
+   "also": [],
+   "dur": [
+    0.1,
+    1.5
+   ],
+   "hint": [
+    "ui_confirm"
+   ],
+   "current": [
+    "UIS-0528"
+   ],
+   "candidates": [
+    "UIS-0528",
+    "UIS-0015",
+    "UIS-0016",
+    "UIS-0017",
+    "UIS-0018",
+    "UIS-0265",
+    "UIS-0298",
+    "UIS-0299",
+    "UIS-0300",
+    "UIS-0301",
+    "UIS-0511",
+    "UIS-0529",
+    "UIS-0530",
+    "UIS-0005",
+    "UIS-0006",
+    "UIS-0011",
+    "UIS-0012",
+    "UIS-0013",
+    "UIS-0014",
+    "UIS-0019",
+    "UIS-0020",
+    "UIS-0021",
+    "UIS-0022",
+    "UIS-0023",
+    "UIS-0024",
+    "UIS-0025",
+    "UIS-0026",
+    "UIS-0027",
+    "UIS-0028",
+    "UIS-0029"
+   ]
+  },
+  {
+   "id": "P-UIS-013",
+   "domain": "UIS",
+   "kind": "sfx",
+   "target": "ui_notify",
+   "name": "介面：通知",
+   "where": "一般通知（介面事件 notify）",
+   "category": "UIS",
+   "also": [],
+   "dur": [
+    0.1,
+    1.5
+   ],
+   "hint": [
+    "ui_confirm"
+   ],
+   "current": [
+    "UIS-0529"
+   ],
+   "candidates": [
+    "UIS-0529",
+    "UIS-0015",
+    "UIS-0016",
+    "UIS-0017",
+    "UIS-0018",
+    "UIS-0265",
+    "UIS-0298",
+    "UIS-0299",
+    "UIS-0300",
+    "UIS-0301",
+    "UIS-0511",
+    "UIS-0528",
+    "UIS-0530",
+    "UIS-0005",
+    "UIS-0006",
+    "UIS-0011",
+    "UIS-0012",
+    "UIS-0013",
+    "UIS-0014",
+    "UIS-0019",
+    "UIS-0020",
+    "UIS-0021",
+    "UIS-0022",
+    "UIS-0023",
+    "UIS-0024",
+    "UIS-0025",
+    "UIS-0026",
+    "UIS-0027",
+    "UIS-0028",
+    "UIS-0029"
+   ]
+  },
+  {
+   "id": "P-UIS-014",
+   "domain": "UIS",
+   "kind": "sfx",
+   "target": "ui_notify_high",
+   "name": "介面：重要通知",
+   "where": "重要通知（介面事件 notify_high）",
+   "category": "UIS",
+   "also": [],
+   "dur": [
+    0.1,
+    2.0
+   ],
+   "hint": [
+    "ui_confirm"
+   ],
+   "current": [
+    "UIS-0530"
+   ],
+   "candidates": [
+    "UIS-0530",
+    "UIS-0015",
+    "UIS-0016",
+    "UIS-0017",
+    "UIS-0018",
+    "UIS-0265",
+    "UIS-0298",
+    "UIS-0299",
+    "UIS-0300",
+    "UIS-0301",
+    "UIS-0511",
+    "UIS-0528",
+    "UIS-0529",
+    "UIS-0005",
+    "UIS-0006",
+    "UIS-0011",
+    "UIS-0012",
+    "UIS-0013",
+    "UIS-0014",
+    "UIS-0019",
+    "UIS-0020",
+    "UIS-0021",
+    "UIS-0022",
+    "UIS-0023",
+    "UIS-0024",
+    "UIS-0025",
+    "UIS-0026",
+    "UIS-0027",
+    "UIS-0028",
+    "UIS-0029"
+   ]
+  },
+  {
+   "id": "P-UIS-015",
+   "domain": "UIS",
+   "kind": "sfx",
+   "target": "ui_quest",
+   "name": "介面：任務更新",
+   "where": "任務新增、更新、完成（介面事件 quest_update）",
+   "category": "UIS",
+   "also": [],
+   "dur": [
+    0.1,
+    2.0
+   ],
+   "hint": [
+    "ui_confirm"
+   ],
+   "current": [
+    "UIS-0531"
+   ],
+   "candidates": [
+    "UIS-0531",
+    "UIS-0015",
+    "UIS-0016",
+    "UIS-0017",
+    "UIS-0018",
+    "UIS-0065",
+    "UIS-0066",
+    "UIS-0067",
+    "UIS-0068",
+    "UIS-0265",
+    "UIS-0298",
+    "UIS-0299",
+    "UIS-0300",
+    "UIS-0301",
+    "UIS-0348",
+    "UIS-0349",
+    "UIS-0350",
+    "UIS-0351",
+    "UIS-0511",
+    "UIS-0005",
+    "UIS-0006",
+    "UIS-0011",
+    "UIS-0012",
+    "UIS-0013",
+    "UIS-0014",
+    "UIS-0019",
+    "UIS-0020",
+    "UIS-0021",
+    "UIS-0022",
+    "UIS-0023"
+   ]
+  },
+  {
+   "id": "P-UIS-016",
+   "domain": "UIS",
+   "kind": "sfx",
+   "target": "ui_pickup",
+   "name": "介面：拾取提示",
+   "where": "介面上的物品入袋提示（介面事件 pickup）",
+   "category": "UIS",
+   "also": [
+    "ITM"
+   ],
+   "dur": [
+    0.05,
+    1.0
+   ],
+   "hint": [
+    "pickup_coin_item"
+   ],
+   "current": [
+    "UIS-0532",
+    "UIS-0533"
+   ],
+   "candidates": [
+    "UIS-0532",
+    "UIS-0533",
+    "UIS-0001",
+    "UIS-0002",
+    "UIS-0003",
+    "UIS-0004",
+    "UIS-0005",
+    "UIS-0006",
+    "UIS-0011",
+    "UIS-0012",
+    "UIS-0013",
+    "UIS-0014",
+    "UIS-0015",
+    "UIS-0016",
+    "UIS-0017",
+    "UIS-0018",
+    "UIS-0019",
+    "UIS-0020",
+    "UIS-0021",
+    "UIS-0022",
+    "UIS-0023",
+    "UIS-0024",
+    "UIS-0025",
+    "UIS-0026",
+    "UIS-0027",
+    "UIS-0028",
+    "UIS-0029",
+    "UIS-0030",
+    "UIS-0031",
+    "UIS-0032"
+   ]
+  },
+  {
+   "id": "P-UIS-017",
+   "domain": "UIS",
+   "kind": "sfx",
+   "target": "ui_weapon_switch",
+   "name": "介面：武器欄切換",
+   "where": "武器欄切換的介面聲（介面事件 weapon_switch）",
+   "category": "UIS",
+   "also": [
+    "MEC"
+   ],
+   "dur": [
+    0.05,
+    0.8
+   ],
+   "hint": [
+    "ui_menu_move"
+   ],
+   "current": [
+    "UIS-0534",
+    "UIS-0535"
+   ],
+   "candidates": [
+    "UIS-0534",
+    "UIS-0535",
+    "UIS-0096",
+    "UIS-0108",
+    "UIS-0109",
+    "UIS-0110",
+    "UIS-0111",
+    "UIS-0087",
+    "UIS-0088",
+    "UIS-0089",
+    "UIS-0090",
+    "UIS-0091",
+    "UIS-0092",
+    "UIS-0093",
+    "UIS-0114",
+    "UIS-0115",
+    "UIS-0116",
+    "UIS-0117",
+    "UIS-0120",
+    "UIS-0121",
+    "UIS-0122",
+    "UIS-0123",
+    "UIS-0124",
+    "UIS-0125",
+    "UIS-0126",
+    "UIS-0127",
+    "UIS-0128",
+    "UIS-0129",
+    "UIS-0130",
+    "UIS-0131"
+   ]
+  },
+  {
+   "id": "P-UIS-018",
+   "domain": "UIS",
+   "kind": "sfx",
+   "target": "ui_save",
+   "name": "介面：存檔",
+   "where": "存檔中與存檔完成（介面事件 save）",
+   "category": "UIS",
+   "also": [],
+   "dur": [
+    0.1,
+    2.0
+   ],
+   "hint": [
+    "ui_confirm"
+   ],
+   "current": [
+    "UIS-0536"
+   ],
+   "candidates": [
+    "UIS-0536",
+    "UIS-0015",
+    "UIS-0016",
+    "UIS-0017",
+    "UIS-0018",
+    "UIS-0265",
+    "UIS-0269",
+    "UIS-0298",
+    "UIS-0299",
+    "UIS-0300",
+    "UIS-0301",
+    "UIS-0511",
+    "UIS-0005",
+    "UIS-0006",
+    "UIS-0011",
+    "UIS-0012",
+    "UIS-0013",
+    "UIS-0014",
+    "UIS-0019",
+    "UIS-0020",
+    "UIS-0021",
+    "UIS-0022",
+    "UIS-0023",
+    "UIS-0024",
+    "UIS-0025",
+    "UIS-0026",
+    "UIS-0027",
+    "UIS-0028",
+    "UIS-0029",
+    "UIS-0030"
+   ]
+  },
+  {
+   "id": "P-UIS-019",
+   "domain": "UIS",
+   "kind": "sfx",
+   "target": "ui_type",
+   "name": "介面：系統文字逐字",
+   "where": "終端機、系統訊息逐字出現（介面事件 type_char；不是角色說話）",
+   "category": "UIS",
+   "also": [],
+   "dur": [
+    0.0,
+    0.3
+   ],
+   "hint": [
+    "ui_menu_move"
+   ],
+   "current": [
+    "UIS-0537",
+    "UIS-0538",
+    "UIS-0539",
+    "UIS-0540"
+   ],
+   "candidates": [
+    "UIS-0537",
+    "UIS-0538",
+    "UIS-0539",
+    "UIS-0540",
+    "UIS-0094",
+    "UIS-0095",
+    "UIS-0096",
+    "UIS-0108",
+    "UIS-0109",
+    "UIS-0110",
+    "UIS-0111",
+    "UIS-0384",
+    "UIS-0001",
+    "UIS-0002",
+    "UIS-0003",
+    "UIS-0004",
+    "UIS-0005",
+    "UIS-0006",
+    "UIS-0007",
+    "UIS-0008",
+    "UIS-0009",
+    "UIS-0010",
+    "UIS-0011",
+    "UIS-0015",
+    "UIS-0019",
+    "UIS-0020",
+    "UIS-0021",
+    "UIS-0022",
+    "UIS-0023",
+    "UIS-0024"
    ]
   },
   {

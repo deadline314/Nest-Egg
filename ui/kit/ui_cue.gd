@@ -2,7 +2,8 @@ class_name UiCue
 extends RefCounted
 ## 介面事件（NE-511）：共用元件在每個有意義的時刻呼叫 UiCue.fire(事件)，聲音與其他觀察者（測試、紀錄）都從這裡接。
 ## 事件表在 data/ui/ui_cues.json 與 design/22-living-scenes/UI_SYSTEM.md 的「介面事件」。
-## 有同名的聲音事件（Sfx.has_event）就播它，沒有就播表上的 fallback 既有音效，都沒有就安靜；未知的事件名記錄一次錯誤。
+## 介面音效（BG-110，UiSound）有同名事件就由它播（介面匯流排、自己的發聲位與音量）；否則有同名的聲音事件（Sfx.has_event）就播它，
+## 沒有就播表上的 fallback 既有音效，都沒有就安靜；未知的事件名記錄一次錯誤。
 
 const PATH := "res://data/ui/ui_cues.json"
 
@@ -24,6 +25,9 @@ static func fire(cue: StringName, source: Node = null) -> void:
 		return
 	_last[cue] = now
 	_signal().emit(cue, source)
+	if UiSound.has_event(cue):
+		UiSound.play(cue)
+		return
 	var volume := float((entry as Dictionary).get("volume_db", 0.0))
 	if Sfx.has_event(cue):
 		Sfx.play_event(cue, {"volume_db": volume})
