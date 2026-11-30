@@ -16,7 +16,7 @@ const MARKER_FIELDS := {
 	&"NpcData": [&"id"],
 	&"ShopData": [&"id", &"display_name"],
 	&"WeaponData": [&"id", &"display_name"],
-	&"WeaponGrantData": [&"id", &"weapon"],
+	&"WeaponGrantData": [&"id", &"weapon", &"requires_flag"],
 	&"ConsumableData": [&"id", &"display_name"],
 	&"StoryItemData": [&"id", &"display_name"],
 	&"CreditPileData": [&"id"],

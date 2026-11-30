@@ -22,6 +22,9 @@ const MATERIALIZE_TIME := 0.7
 ## 槍口在換彈前段放低，最後一段抬回瞄準線。
 const RELOAD_LOWER_END := 0.22
 const RELOAD_RAISE_START := 0.72
+## 拿到新武器時的檢查動作（NE-433）：槍往身前放低、槍機拉一次再舉起，和換彈同一套曲線但短很多。
+## 不鎖操作：開槍或開始換彈就中止。
+const CHECK_TIME := 0.45
 const LASH_SEGMENTS := 10
 ## 軌跡一開始就已經掃過的比例（0~1，掃出弧度的段落在前 40%）。
 const TRAIL_HEAD_START := 0.3
@@ -41,6 +44,7 @@ const SECOND_HAND_NEAREST := 0.5
 const FirearmMechanism := preload("res://game/rig/firearm_mechanism.gd")
 
 var _weapon_visual_id := ""
+var _check_left := 0.0
 var _weapon_visual_mods := 0
 var _weapon_mechanism: FirearmMechanism
 
@@ -216,6 +220,15 @@ func set_weapon_visual(visual_id: String) -> void:
 			rig._weapon_sprite.texture = mechanism["body"]
 			rig._weapon_glow.texture = mechanism["glow"]
 			rig._weapon_glow.visible = rig._weapon_glow.texture != null
+
+
+## 拿到新武器時的短檢查動作（NE-433）。
+func play_weapon_check() -> void:
+	_check_left = CHECK_TIME
+
+
+func is_checking_weapon() -> bool:
+	return _check_left > 0.0
 
 
 ## 世界暫停後只推進空手呈現，讓跑步／蹲姿平順回到既有站姿；不推進玩家狀態機。
@@ -540,7 +553,14 @@ func _physics_process(delta: float) -> void:
 	_input.velocity = player.velocity
 	var aim := player.aim_dir
 	var progress := player.loadout.reload_progress()
+	if player.is_reloading() or Input.is_action_pressed(&"shoot"):
+		_check_left = 0.0
 	if player.is_reloading():
+		var lower := smoothstep(0.0, RELOAD_LOWER_END, progress) * (1.0 - smoothstep(RELOAD_RAISE_START, 1.0, progress))
+		aim = aim.slerp(Vector2(player.facing * 0.6, 0.8), lower)
+	elif _check_left > 0.0:
+		_check_left = maxf(0.0, _check_left - delta)
+		progress = 1.0 - _check_left / CHECK_TIME
 		var lower := smoothstep(0.0, RELOAD_LOWER_END, progress) * (1.0 - smoothstep(RELOAD_RAISE_START, 1.0, progress))
 		aim = aim.slerp(Vector2(player.facing * 0.6, 0.8), lower)
 	_sync_aim_pose(aim)

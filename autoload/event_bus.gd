@@ -57,6 +57,8 @@ signal camera_kick(offset: Vector2)
 signal toast_requested(text: String)
 ## 獲得物品使用拾取紀錄，分類與顯示語言無關。
 signal pickup_notice_requested(text: String)
+## 拿到一把新武器（NE-433）：HUD 武器欄讓那一格亮起，hint 是那一格旁邊的一句操作提示（可空白）。
+signal weapon_acquired(slot: int, hint: String)
 ## Withdraw only this message; a newer unrelated banner must remain visible.
 signal toast_dismiss_requested(expected_text: String)
 

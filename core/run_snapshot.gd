@@ -377,7 +377,7 @@ static func _legacy_loadout_path(raw: Dictionary) -> String:
 static func _loadout(raw: Dictionary) -> Dictionary:
 	var result := raw.duplicate(true)
 	var paths: Array = raw.get("weapons", []) if raw.get("weapons", []) is Array else []
-	result["weapons"] = paths.slice(0, Loadout.MAX_SLOTS)
+	result["weapons"] = paths.slice(0, Loadout.slot_limit())
 	for i in result["weapons"].size():
 		var path: Variant = result["weapons"][i]
 		if RunSaveCodec.resource(path, "weapon", "res://data/weapons/") == null:
@@ -385,10 +385,10 @@ static func _loadout(raw: Dictionary) -> Dictionary:
 			result["weapons"][i] = ""
 	for key in ["mag", "reserve", "ammo"]:
 		var values: Array = raw.get(key, []) if raw.get(key, []) is Array else []
-		result[key] = values.slice(0, Loadout.MAX_SLOTS)
+		result[key] = values.slice(0, Loadout.slot_limit())
 		for i in result[key].size():
 			result[key][i] = int(RunSaveCodec.number(result[key][i], 0, -1, 1000000))
-	result["active"] = int(RunSaveCodec.number(raw.get("active"), 0, 0, Loadout.MAX_SLOTS - 1))
+	result["active"] = int(RunSaveCodec.number(raw.get("active"), 0, 0, Loadout.slot_limit() - 1))
 	var items: Dictionary = raw.get("consumables", {}) if raw.get("consumables", {}) is Dictionary else {}
 	for id: Variant in items:
 		items[id] = int(RunSaveCodec.number(items[id], 0, 0, 1000))

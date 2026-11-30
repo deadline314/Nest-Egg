@@ -4,6 +4,9 @@ extends CanvasLayer
 ## 滑鼠移到各區塊上會顯示一句重點說明（tooltip）。
 ## 生命、護盾、彈藥改由動態元件顯示（跟著角色與準星），見 design/05-dynamic-hud。
 
+## 武器欄最後一列的底邊、消耗品那一行在武器欄上方多高（畫面座標）。
+const WEAPON_BAR_BOTTOM := 348.0
+const ITEMS_ABOVE_BAR := 16.0
 const TOAST_TIME := 2.2
 const CONTROLS_HINT_TIME := 5.0
 const HUD_TEXT := {
@@ -115,14 +118,15 @@ func _ready() -> void:
 	root.add_child(_lives_label)
 
 	weapon_bar = WeaponBar.new()
-	# 往下貼齊底邊留白（四列到 348）：主角站在地面時腳邊和武器欄之間留出空隙（NE-264）。
-	weapon_bar.position = Vector2(12, 270)
+	# 往下貼齊底邊留白（最後一列到 348）：主角站在地面時腳邊和武器欄之間留出空隙（NE-264）。
+	# 格數來自資料（NE-433），往上長；消耗品那一行跟著排在武器欄上方。
+	weapon_bar.position = Vector2(12, WEAPON_BAR_BOTTOM - WeaponBar.height_for(Loadout.slot_limit()))
 	root.add_child(weapon_bar)
 
 	vitals_tag = VitalsTag.new()
 	root.add_child(vitals_tag)
 	_items_label = UiKit.label("", 10, Palette.UI_MUTED)
-	_items_label.position = Vector2(12, 254)
+	_items_label.position = Vector2(12, weapon_bar.position.y - ITEMS_ABOVE_BAR)
 	_items_label.mouse_filter = Control.MOUSE_FILTER_PASS
 	root.add_child(_items_label)
 	# 拾取紀錄在右上角信用點下方：角色常站的左下與中央都不擋。
@@ -212,6 +216,7 @@ func _ready() -> void:
 	EventBus.boss_bar_closed.connect(boss_bar.close)
 	EventBus.toast_requested.connect(show_toast)
 	EventBus.pickup_notice_requested.connect(_show_pickup_notice)
+	EventBus.weapon_acquired.connect(weapon_bar.announce)
 	EventBus.toast_dismiss_requested.connect(toast_banner.dismiss_text)
 	EventBus.lives_changed.connect(_on_lives_changed)
 	InputBindings.bindings_changed.connect(_refresh_controls)

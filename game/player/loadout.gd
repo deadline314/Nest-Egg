@@ -12,7 +12,10 @@ signal reload_finished
 signal reload_cancelled
 
 const PRIMARY := 0
-const MAX_SLOTS := 4
+## 武器欄的格數來自主角的手感資料（PlayerTuning.weapon_slots），讀不到時用 DEFAULT_SLOTS。
+const TUNING_PATH := "res://data/player/player_tuning.tres"
+const DEFAULT_SLOTS := 6
+static var _slot_limit := 0
 const FALLBACK_PRIMARY := "res://data/weapons/pistol.tres"
 ## 快照格式版本（舊版只有總彈量 "ammo"）。
 const SNAPSHOT_VERSION := 2
@@ -28,6 +31,16 @@ var _mag: Array[int] = []
 var _reserve: Array[int] = []
 var _reload_left := 0.0
 var _reload_total := 0.0
+
+
+## 武器欄的格數（只讀一次資料）。
+static func slot_limit() -> int:
+	if _slot_limit <= 0:
+		var tuning := load(TUNING_PATH) as PlayerTuning if ResourceLoader.exists(TUNING_PATH) else null
+		if tuning == null:
+			push_error("[Loadout] 讀不到 %s，武器欄改用預設 %d 格" % [TUNING_PATH, DEFAULT_SLOTS])
+		_slot_limit = clampi(tuning.weapon_slots, 1, 9) if tuning != null else DEFAULT_SLOTS
+	return _slot_limit
 
 
 func reset(primary: WeaponData) -> void:
@@ -80,7 +93,7 @@ func equip(weapon: WeaponData) -> int:
 		_reserve[slot] = weapon.max_reserve
 		if not weapon.has_magazine():
 			_mag[slot] = 0
-	elif _weapons.size() < MAX_SLOTS:
+	elif _weapons.size() < slot_limit():
 		_append(weapon)
 		slot = _weapons.size() - 1
 	else:
@@ -278,7 +291,7 @@ func restore(data: Dictionary, default_primary: WeaponData) -> void:
 	_bases.clear()
 	_mag.clear()
 	_reserve.clear()
-	for i in mini(MAX_SLOTS, (paths as Array).size()):
+	for i in mini(slot_limit(), (paths as Array).size()):
 		var path := str(paths[i])
 		var weapon: WeaponData = load(path) as WeaponData if not path.is_empty() and ResourceLoader.exists(path) else null
 		if weapon == null:

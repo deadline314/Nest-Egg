@@ -141,7 +141,7 @@
 			"height": 40.0,
 			"id": "ch2_loading",
 			"layout_path": "res://data/levels/ch2_loading_map.json",
-			"sha256": "ca86b5d96e637b89ab85b503df0fbb330b7353e398c1fe5efdccbf5884573a9f",
+			"sha256": "9d7e8bd557e424987ae5f732539609a611a717f4cbe6e3fb12334267d71a6184",
 			"tile_size": 16.0
 		},
 		{

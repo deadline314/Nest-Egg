@@ -3,6 +3,8 @@ extends Resource
 ## 玩家手感參數。動作遊戲的手感全在這裡調，不必改程式。
 
 @export var default_weapon: WeaponData
+## 武器欄的格數（手槍、近戰與每章拿到的槍；NE-433）。HUD 的武器欄依這個數字排列。
+@export_range(1, 9) var weapon_slots: int = 6
 
 @export_group("Run")
 @export var run_speed: float = 130.0

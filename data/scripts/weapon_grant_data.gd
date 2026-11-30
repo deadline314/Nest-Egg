@@ -1,7 +1,8 @@
 class_name WeaponGrantData
 extends Resource
-## 章節武器取得（NE-433）：地圖上一個字元放一處（字元表見 design/22-living-scenes/MAP_GLYPHS.md）。
-## 劇情旗標成立前看不到也撿不到；撿到後切換過去，並且寫進檢查點的裝備，死亡重來、換區域、讀檔都還在。
+## 章節武器取得（NE-433）：地圖上一個字元放一處（字元表見 design/22-living-scenes/MAP_GLYPHS.md），
+## 在那裡擺一個架子（mount），槍放在架上、旁邊一盞小燈，走近按互動鍵拿起（WeaponGrantStation）。
+## 劇情旗標成立前架上沒有槍；拿起後切換過去，並且寫進檢查點的裝備，死亡重來、換區域、讀檔都還在。
 ## 新增一章的槍只要新增一份資料、在地圖放字元，不改程式。
 
 @export var id: StringName = &""
@@ -12,10 +13,35 @@ extends Resource
 ## 暫定字：文字由故事線寫定（2026-11-30 起玩家看得到的文字歸故事線）。
 @export var hint: String = ""
 @export var localized_hints: Dictionary[String, String] = {}
+## 拿起時播的地圖場景（一兩句凜的氣泡，只播一次）；空白或劇本裡沒有這個場景就不播。
+@export var pickup_scene: StringName = &""
+## 互動提示；空白時用「{interact} 拿起<武器簡稱>」。暫定字，文字由故事線寫定。
+@export var prompt: String = ""
+@export var localized_prompts: Dictionary[String, String] = {}
+
+@export_group("Display")
+## 槍放在哪個擺設上（場景道具資料，例如槍架或置物架）；空白時只放槍與燈。
+@export var mount: PropData
+## 槍放在離地多高（像素，槍的中心）。
+@export var rest_height: float = 24.0
+## 照著槍的小燈。
+@export var light_color: Color = Color(1.0, 0.86, 0.62)
+@export var light_radius: float = 56.0
+@export var light_energy: float = 1.3
+
+
+const DEFAULT_PROMPT := {"zh": "{interact} 拿起%s", "ja": "{interact} %sを取る", "en": "{interact} Take the %s"}
 
 
 func hint_for(language: String) -> String:
 	return StoryLocale.optional_text(localized_hints, language, hint)
+
+
+func prompt_for(language: String) -> String:
+	if not prompt.is_empty():
+		return StoryLocale.optional_text(localized_prompts, language, prompt)
+	var name := weapon.short_name_for(language) if weapon != null else ""
+	return DEFAULT_PROMPT.get(language, DEFAULT_PROMPT[StoryLocale.SOURCE_LANGUAGE]) % name
 
 
 ## 資料問題的清單（空＝沒問題）；每一項都指出是哪一筆資料。
@@ -28,4 +54,6 @@ func validate() -> PackedStringArray:
 		problems.append("%s：沒有指定武器" % where)
 	elif weapon.resource_path.is_empty():
 		problems.append("%s：武器不是存檔的資源，讀檔時找不回來" % where)
+	if not is_finite(rest_height) or rest_height < 0.0:
+		problems.append("%s：rest_height 要是不小於 0 的數字" % where)
 	return problems

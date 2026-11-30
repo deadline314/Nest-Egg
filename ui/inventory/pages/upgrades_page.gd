@@ -31,7 +31,7 @@ func _build_entries() -> Array[InventoryEntry]:
 	if context == null or not context.is_valid():
 		return entries
 	var loadout := context.player.loadout
-	for slot in Loadout.MAX_SLOTS:
+	for slot in Loadout.slot_limit():
 		var weapon := loadout.weapon_in(slot)
 		if weapon == null:
 			continue

@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 default_weapon = ExtResource("2_weapon")
+weapon_slots = 6
 run_speed = 150.0
 crouch_speed_multiplier = 0.4
 ground_acceleration = 1600.0

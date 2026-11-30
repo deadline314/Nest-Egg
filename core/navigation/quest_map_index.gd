@@ -214,6 +214,17 @@ func marker_text(marker: Dictionary, flags: Dictionary, language := StoryLocale.
 	return InputBindings.format(str(marker["text"]))
 
 
+## 現在還不該標出來的標記（NE-433）：章節武器取得在劇情旗標成立前（不提前劇透）與拿走之後不標。
+static func hides_marker(marker: Dictionary, flags: Dictionary, world: Dictionary = {}) -> bool:
+	var grant := marker.get("resource") as WeaponGrantData
+	if grant == null:
+		return false
+	if grant.requires_flag != &"" and not bool(flags.get(String(grant.requires_flag), false)):
+		return true
+	var cell: Vector2i = marker["cell"]
+	return world.get("weapon_grant@%d,%d" % [cell.x, cell.y], false) == true
+
+
 static func _marker_copy(copy: Array, language: String) -> String:
 	return copy[1] if language == "ja" else copy[2] if language == "en" else copy[0]
 

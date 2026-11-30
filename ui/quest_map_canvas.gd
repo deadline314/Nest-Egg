@@ -175,7 +175,7 @@ func _region_map() -> void:
 	for index in markers.size():
 		var marker := markers[index]
 		var cell: Vector2i = marker["cell"]
-		if not state.knows(path, cell) or marker["kind"] == "secret_wall":
+		if not state.knows(path, cell) or marker["kind"] == "secret_wall" or QuestMapIndex.hides_marker(marker, flags, world):
 			continue
 		var kind := str(marker["kind"])
 		var point: Vector2 = _map_rect.position + marker["position"] / layout.tile_size * factor

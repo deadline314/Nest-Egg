@@ -24,7 +24,7 @@ func _build_entries() -> Array[InventoryEntry]:
 	if context == null or not context.is_valid():
 		return entries
 	var loadout := context.player.loadout
-	for slot in Loadout.MAX_SLOTS:
+	for slot in Loadout.slot_limit():
 		entries.append(_entry_for_slot(loadout, slot))
 	return entries
 
@@ -40,7 +40,7 @@ func _entry_for_slot(loadout: Loadout, slot: int) -> InventoryEntry:
 		entry.subtitle = Labels.get_text(&"weapon_slot_prompt")
 		entry.accent = Palette.UI_MUTED
 		entry.dimmed = true
-		entry.hint = Labels.get_text(&"weapon_slot_help") % Loadout.MAX_SLOTS
+		entry.hint = Labels.get_text(&"weapon_slot_help") % Loadout.slot_limit()
 		entry.detail_tag = Labels.get_text(&"weapon_slot_number") % (slot + 1)
 		entry.detail_body = entry.hint
 		return entry

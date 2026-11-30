@@ -394,7 +394,7 @@ func _test_tooltips() -> void:
 	check(hud.cyber_gauge.mouse_filter == Control.MOUSE_FILTER_PASS, "義體電量可以顯示說明")
 	for slot in hud.weapon_bar.row_count():
 		check(hud.weapon_bar.get_child(slot).get_tooltip() != "", "武器欄第 %d 列有說明" % (slot + 1))
-	var empty := hud.weapon_bar.get_child(Loadout.MAX_SLOTS - 1) as Control
+	var empty := hud.weapon_bar.get_child(Loadout.slot_limit() - 1) as Control
 	var using_gamepad := InputBindings.using_gamepad
 	var previous_device := InputBindings.active_device
 	var press := InputEventKey.new()

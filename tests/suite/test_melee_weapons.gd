@@ -505,7 +505,7 @@ func _test_ui() -> void:
 	var bar := WeaponBar.new()
 	level.add_child(bar)
 	bar.update_from(player.loadout)
-	check(bar.row_count() == Loadout.MAX_SLOTS and bar.row_state(1) == AmmoIcons.State.FULL, "the weapon bar shows melee weapons")
+	check(bar.row_count() == Loadout.slot_limit() and bar.row_state(1) == AmmoIcons.State.FULL, "the weapon bar shows melee weapons")
 	for id in WEAPONS:
 		var weapon := _weapon(id)
 		check(MeleeArt.item_icon(weapon).get_size() == Vector2(MeleeArt.ITEM_SIZE), "%s has a card icon" % id)
