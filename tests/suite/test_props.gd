@@ -1960,21 +1960,32 @@ func _test_staged_entrance() -> void:
 	GameState.set_flag(flag, true)
 	await physics_frames(5)
 	check(mortars.call().is_empty(), "finishing the demonstration far from the door does not make the grenadier appear off screen")
+	var door := level._portal_at(Vector2i(44, 13))
+	check(door != null and door.door_openness() < 0.01, "the upper door starts closed")
 	player.teleport_to(Vector2(30.5 * tile, y))
 	await physics_frames(3)
-	var appeared: Array[Enemy] = mortars.call()
-	check(appeared.size() == 1 and absf(appeared[0].position.x - 44.5 * tile) < 6.0 and appeared[0].modulate.a < 1.0,
-			"walking toward the upper door brings the grenadier out of it (%s)" % [appeared.map(func(e: Enemy) -> Vector2: return e.position)])
+	check(door != null and door.is_door_open() and mortars.call().is_empty(), "walking toward the upper door opens it before anyone steps out")
+	var appeared: Array[Enemy] = []
+	for i in 120:
+		appeared = mortars.call()
+		if not appeared.is_empty():
+			break
+		await physics_frames(1)
+	check(appeared.size() == 1 and absf(appeared[0].position.x - 44.5 * tile) < 6.0 and appeared[0].modulate.a < 1.0 and door.door_openness() > 0.97,
+			"once the door is open the grenadier comes out of it (%s)" % [appeared.map(func(e: Enemy) -> Vector2: return e.position)])
 	await physics_frames(int((StagedEntrance.STEP_SECONDS + 0.3) * Engine.physics_ticks_per_second))
 	appeared = mortars.call()
 	check(appeared.size() == 1 and appeared[0].position.x >= 45.5 * tile - 4.0 and is_equal_approx(appeared[0].modulate.a, 1.0),
 			"the grenadier steps from the door onto its post (%s)" % [appeared.map(func(e: Enemy) -> Vector2: return e.position)])
+	check(not door.is_door_open(), "the door closes behind the grenadier")
 	await end_level(level)
 	level = await spawn_level(loading)
 	await frames(30)
 	appeared = mortars.call()
-	check(appeared.size() == 1 and absf(appeared[0].position.x - 45.5 * tile) < 6.0 and level.find_children("*", "StagedEntrance", true, false).is_empty(),
-			"after the demonstration a reload puts the grenadier straight on its post")
+	door = level._portal_at(Vector2i(44, 13))
+	check(appeared.size() == 1 and absf(appeared[0].position.x - 45.5 * tile) < 6.0 and level.find_children("*", "StagedEntrance", true, false).is_empty()
+			and door != null and door.door_openness() < 0.01,
+			"after the demonstration a reload puts the grenadier straight on its post behind a closed door")
 	await end_level(level)
 	var broken := StagedEntrance.parse([{"cell": [1, 2]}, "x"], "test_staged_bad")
 	check(broken.is_empty(), "malformed staged entries are skipped so the enemy spawns as usual")

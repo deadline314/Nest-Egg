@@ -49,7 +49,7 @@ static func _cell(value: Variant) -> Vector2i:
 ## 把剛生成的敵人從門口淡入、走到站位（站位就是它現在的 position）。補間掛在 driver（關卡）上：
 ## 敵人在畫面外會自己停用（VisibleOnScreenEnabler2D），而完全透明的東西渲染時會被略過、永遠算「在畫面外」，
 ## 掛在敵人身上的補間就永遠不會開始。
-static func play_entry(enemy: Node2D, door: Vector2, driver: Node) -> void:
+static func play_entry(enemy: Node2D, door: Vector2, driver: Node) -> Tween:
 	var post := enemy.position
 	enemy.position = Vector2(door.x, post.y)
 	enemy.modulate.a = 0.0
@@ -58,7 +58,7 @@ static func play_entry(enemy: Node2D, door: Vector2, driver: Node) -> void:
 	var tween := driver.create_tween().set_parallel(true)
 	tween.tween_property(enemy, ^"modulate:a", 1.0, FADE_SECONDS)
 	tween.tween_property(enemy, ^"position:x", post.x, STEP_SECONDS).set_trans(Tween.TRANS_SINE)
-	Sfx.play(&"gate", -6.0)
+	return tween
 
 
 func _ready() -> void:

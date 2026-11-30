@@ -1,6 +1,6 @@
 extends ScenarioBase
 ## 劇情旗標成立後才登場的敵人（NE-457）：第四章裝卸帶，清掃示範完成後主角走近上層貨門，擲彈兵從門裡走出來。
-## 連拍：示範完成前（沒有擲彈兵）、走出門的幾格、站上砲位之後。
+## 連拍：門打開、從門口走出來、門關上（BG-84 的門），之後站上砲位開砲。
 ## 用法（原生 Forward+）：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=staged_entrance
 
 const LOADING := "res://data/levels/ch4_factory_loading.tres"
@@ -32,7 +32,7 @@ func run() -> void:
 	camera.offset = Vector2.ZERO
 	camera.global_position = Vector2(41.0 * tile, 14.0 * tile)
 	camera.reset_smoothing()
-	for i in 8:
+	for i in 14:   # 門打開、走出來、門關上（約兩秒）
 		await wait(0.15)
 		capture("staged_entrance_%02d" % i)
 	for i in 6:
