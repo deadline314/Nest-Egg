@@ -749,13 +749,21 @@ func _test_gallery_initial_stage_fade() -> void:
 	var started := Story.replay(id)
 	check(started, "gallery starts a completed zero-fade scene")
 	if started:
-		await frames(2)
+		# 播放器在 process 影格推進；frames() 等的是物理影格，負載高時一個 process 影格裡會追好幾個物理影格（NE-506）。
+		# 改成等 process 影格直到條件成立（有上限），停不下來時照樣失敗。
 		var player: CutscenePlayer = Story._replay
+		for i in 120:
+			if not is_instance_valid(player) or is_instance_valid(player._stage):
+				break
+			await runner.get_tree().process_frame
 		check(is_instance_valid(player) and is_instance_valid(player._stage) \
 			and player._stage.stage_id == &"test_room" and player._fade.color.a == 0.0,
 			"gallery reveals the real opening stage with integer zero fade")
 		Story.stop_replay()
-		await frames(2)
+		for i in 120:
+			if not Story.is_replaying():
+				break
+			await runner.get_tree().process_frame
 		check(not Story.is_replaying(), "gallery releases the zero-fade scene on stop")
 	Story._completed.erase(id)
 	Story._scenes.erase(String(id))
