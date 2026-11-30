@@ -1159,7 +1159,7 @@ def build_handoff():
     a.prop('clinic__waiting_chairs', 25)
     a.prop('clinic__quote_plaque', 26, y=14, support='wall')
     a.prop('harbor_street__restore_queue_sign', 39)
-    a.prop('harbor_street__umbrella_stand', 42)
+    # 傘桶拿掉（NE-462）：傘桶是當舖門口禾留下的規矩，到處都放就不特別了；這裡也在暗處看不見。
     a.lamp(36, 14)
     a.zone(0, 'market')
     a.features = {'landmark': '藍燈交接櫃（x=18）：雨棚下唯一亮著的櫃子，旁邊是復原館的門'}

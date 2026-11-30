@@ -101,7 +101,7 @@
 		"res://data/levels/ch1_handoff.tres": {
 			"layout": "res://data/levels/ch1_handoff_map.json",
 			"level_sha256": "6e075479593c4624e87b1fd86dcbb7591dda6fa0830b09ff8ec90b4ef54e57c4",
-			"layout_sha256": "2f1885eb87eff78733d6dc6db6a23e21f1b9e6d4758aaf78c0a033b133e3481c",
+			"layout_sha256": "54f8a9dc1ee9c26f1937b705c37708dd2f8cba0a57e4fd91075b0bb831e6dc5b",
 			"paths": {
 				"res://art/environment/scene_props/handoff/handoff__commission_cabinet.png": true,
 				"res://art/environment/scene_props/handoff/handoff__commission_cabinet_n.png": false,
@@ -115,9 +115,6 @@
 				"res://art/environment/scene_props/harbor_street/harbor_street__restore_queue_sign.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__restore_queue_sign_n.png": false,
 				"res://art/environment/scene_props/harbor_street/harbor_street__restore_queue_sign_glow.png": false,
-				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand.png": true,
-				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand_n.png": false,
-				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand_glow.png": false,
 				"res://art/environment/materials/asphalt_body.png": true,
 				"res://art/environment/materials/asphalt_body_n.png": false,
 				"res://art/environment/materials/asphalt_body_glow.png": false,
