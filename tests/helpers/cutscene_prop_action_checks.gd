@@ -36,8 +36,9 @@ static func run(s: TestSuite) -> void:
 		varied = varied or absf(flow._drops[index].y - flow._drops[0].y) > .01
 	s.check(varied and flow._drops.size() == 8, "low-rate flow retains distinct phases and a fixed allocation")
 	s.check(stage.set_prop_visible("water", false) and flow.process_mode == Node.PROCESS_MODE_DISABLED, "ending fill disables its updates again")
-	var rain := StageLayers.create({"kind": "rain"}, "legacy rain") as StageLayers._Rain
-	s.check(rain._drops.size() == 140 and rain._area == Rect2(-80, -40, 800, 440) and not rain._local_flow, "existing outdoor rain keeps its original defaults and wrap policy")
+	var rain := StageLayers.create({"kind": "rain"}, "legacy rain") as StageRain
+	s.check(rain != null and is_equal_approx(rain.amount, RainLayer.REFERENCE_RAIN) and is_equal_approx(rain.opacity, StageRain.LEGACY_OPACITY) and is_equal_approx(rain.wind, -0.18),
+			"existing outdoor rain keeps its original defaults, now drawn by the shared weather rain (BG-107)")
 	rain.free()
 	stage.free()
 	for edit: Dictionary in [{"area": [0, 0, 0, 5]}, {"area": [0, 0, INF, 5]}, {"speed": [36, 24]}, {"length": [-1, 2]}, {"wind": NAN}]:

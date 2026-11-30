@@ -58,7 +58,8 @@ static func create(def: Dictionary, where: String) -> Node2D:
 		"sprite":
 			node = _Sprite.new(def)
 		"rain":
-			node = _Rain.new(def)
+			# 一般的雨用和關卡同一套（BG-107，StageRain）；帶 area 的是局部水流（水龍頭、漏水），照原本的畫法。
+			node = _Rain.new(def) if def.has("area") else StageRain.new(def)
 		"motes":
 			node = _Motes.new(def)
 		"grain":
