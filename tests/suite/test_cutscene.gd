@@ -13,7 +13,7 @@ const GOOD_SCENE := {
 		{"do": "actor", "id": "k", "portrait": "res://art/portraits/old_k.png", "pos": [260, 290], "facing": -1},
 		{"do": "move", "id": "rin", "to": [200, 290], "time": 0.2, "pose": "walk", "wait": true},
 		{"do": "face", "id": "rin", "dir": -1},
-		{"do": "pose", "id": "rin", "pose": "crouch"},
+		{"do": "pose", "id": "rin", "pose": "squat"},
 		{"do": "say", "speaker": "rin", "text": "多少。", "auto": 0.05},
 		{"do": "say", "speaker": "old_k", "text": "你鞋帶散了。", "style": "whisper", "auto": 0.05},
 		{"do": "fx", "kind": "shake", "strength": 3, "time": 0.1},
@@ -619,6 +619,54 @@ func _test_stages() -> void:
 	check(not StageLibrary.life_covers_stage({"path": scene_art, "source_width": 1280, "scale": 0.1, "life": true}), "小面積的層可以開 life")
 	for stage_id in ["ch1_pawnshop_front", "ch1_dawn_noodle_stall", "ch1_revival_room", "rainy_harbor", "elevator_rise"]:
 		check(StageLibrary.validate(StringName(stage_id)).is_empty(), "舞台 %s 通過檢查：%s" % [stage_id, StageLibrary.validate(StringName(stage_id))])
+	_test_stage_lighting_rules()
+	_test_combat_pose_rule()
+
+
+## NE-503：有演員的舞台要有環境光與主光，主光和畫裡登記的光源同方向、同顏色；故意改壞要抓得到。
+func _test_stage_lighting_rules() -> void:
+	var table := StageLibrary.lighting_table()
+	check(table.size() >= 20, "舞台光照表讀得到（%d 個舞台）" % table.size())
+	for id: String in table:
+		check(StageLibrary.lighting_problems(StageLibrary.lighting(StringName(id))).is_empty(), "舞台 %s 的光照資料有效" % id)
+		check(StageLibrary.lighting_consistency_problem(StringName(id), Vector2(320, 250)).is_empty(), "舞台 %s 的主光和畫裡的光源一致：%s" % [id, StageLibrary.lighting_consistency_problem(StringName(id), Vector2(320, 250))])
+	var stage := StageLibrary.build(&"ch1_rooftop")
+	check(stage._ambient != null and stage._local_lights.size() >= 1, "屋頂舞台套上光照表的環境光與主光")
+	stage.free()
+	# 負面：主光搬到另一側、換成別的顏色、拿掉環境光，各自要被指出。
+	var entry: Dictionary = (table["ch1_pawnshop_front"] as Dictionary).duplicate(true)
+	var saved: Variant = table["ch1_pawnshop_front"]
+	var flipped := entry.duplicate(true)
+	flipped["lights"][0]["pos"] = [-200, 400]
+	table["ch1_pawnshop_front"] = flipped
+	check(StageLibrary.lighting_consistency_problem(&"ch1_pawnshop_front", Vector2(320, 250)).contains("方向"), "主光放到和畫裡燈泡相反的一側會被指出")
+	var recolored := entry.duplicate(true)
+	recolored["lights"][0]["color"] = "#4f8dff"
+	table["ch1_pawnshop_front"] = recolored
+	check(StageLibrary.lighting_consistency_problem(&"ch1_pawnshop_front", Vector2(320, 250)).contains("顏色"), "暖色燈泡的舞台用藍色主光會被指出")
+	var unlit := entry.duplicate(true)
+	unlit.erase("ambient")
+	table["ch1_pawnshop_front"] = unlit
+	check(StageLibrary.lighting_consistency_problem(&"ch1_pawnshop_front", Vector2(320, 250)).contains("環境光"), "有演員的舞台沒有環境光會被指出")
+	var scene := {"steps": [{"do": "scene", "id": "ch1_pawnshop_front"}, {"do": "actor", "id": "rin", "kind": "rin", "pos": [320, 348]}]}
+	check("
+".join(CutsceneChecker.validate("unlit_stage", scene, _speakers())).contains("環境光"), "過場檢查指出有演員的舞台沒有光")
+	table["ch1_pawnshop_front"] = saved
+	check(StageLibrary.lighting_consistency_problem(&"ch1_pawnshop_front", Vector2(320, 250)).is_empty(), "還原後通過")
+
+
+## NE-503：過場不用戰鬥姿勢（凜的 crouch 是持槍單膝跪）。
+func _test_combat_pose_rule() -> void:
+	for pose in ["crouch", "aim_up", "block"]:
+		var scene := {"steps": [{"do": "scene", "id": "test_room"}, {"do": "actor", "id": "rin", "kind": "rin", "pos": [320, 290], "pose": pose}]}
+		check("
+".join(CutsceneChecker.validate("combat_%s" % pose, scene, _speakers())).contains("戰鬥姿勢"), "過場用戰鬥姿勢 %s 會被指出" % pose)
+	var moved := {"steps": [{"do": "scene", "id": "test_room"}, {"do": "actor", "id": "rin", "kind": "rin", "pos": [320, 290]}, {"do": "move", "id": "rin", "to": [300, 290], "then": "crouch"}]}
+	check("
+".join(CutsceneChecker.validate("combat_then", moved, _speakers())).contains("戰鬥姿勢"), "走到定點後換成戰鬥姿勢也會被指出")
+	var stoop := {"steps": [{"do": "scene", "id": "test_room"}, {"do": "actor", "id": "rin", "kind": "rin", "pos": [320, 290], "pose": "stoop"}]}
+	check(not "
+".join(CutsceneChecker.validate("stoop_ok", stoop, _speakers())).contains("戰鬥姿勢"), "過場的彎腰不算戰鬥姿勢")
 
 
 func _play(id: StringName, scene: Dictionary, speed := 40.0) -> CutscenePlayer:
