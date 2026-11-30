@@ -92,7 +92,7 @@ legend = Dictionary[String, Resource]({
 "ⓡ": ExtResource("13_ch1_label_raincoat"),
 "ⓦ": ExtResource("14_ch1_label_watch")
 })
-hints = PackedStringArray("按 {inventory} 打開背包，武器改裝、道具與文件都在裡面。", "{reload} 換彈。想從平台往下跳，按住 {move_down} 再按 {jump}。")
+hints = PackedStringArray()
 chapter = &"ch1_kasa"
 persistent_world = true
 show_chapter_card = true

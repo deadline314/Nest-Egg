@@ -115,6 +115,10 @@ func _run() -> void:
 		await _run_place()
 		get_tree().quit()
 		return
+	if _scenario.begins_with("dressing:"):
+		await _run_dressing()
+		get_tree().quit()
+		return
 	if _scenario.begins_with("respawn:"):
 		await _run_respawn()
 		get_tree().quit()
@@ -2388,6 +2392,93 @@ func _run_place() -> void:
 	_capture("place_%s_%s" % [level_id, tag])
 	level.queue_free()
 	await _settle(4)
+
+
+## 場景擺設總檢（NE-462）：--scenario=dressing:關卡id:標籤——依手擺擺設的位置分成幾個鏡頭（相近的擺設同一格），
+## 主角站在每一格的地上當身高比例尺，清掉敵人、藏起介面，逐格拍 dress_<關卡>_<序號>_<標籤>.png。
+## 鏡頭位置存在 <輸出資料夾>/dress_<關卡>_windows.json：檔案已經在就照它拍（修前修後同一格），沒有才依目前的擺設算。
+func _run_dressing() -> void:
+	var parts := _scenario.split(":")
+	if parts.size() < 3:
+		push_error("[screenshot] dressing 需要 dressing:關卡id:標籤")
+		return
+	var level_id := parts[1]
+	var tag := parts[2]
+	GameState.start_new_run(GameState.difficulties[1])
+	for flag: String in _flags:
+		GameState.set_flag(StringName(flag), true, false)
+	var level := Level.new()
+	level.configure(load("res://data/levels/%s.tres" % level_id))
+	add_child(level)
+	await _settle(25)
+	level.hud.visible = false
+	level.player.health.setup(999, 0.0)
+	for node in get_tree().get_nodes_in_group(&"enemies"):
+		node.queue_free()
+	for id: String in Story.scene_ids():
+		Story._seen[StringName(id)] = true
+	var layout: LevelLayout = level._layout
+	var windows_path := _out_dir.path_join("dress_%s_windows.json" % level_id)
+	var windows: Array = []
+	if FileAccess.file_exists(windows_path):
+		windows = JSON.parse_string(FileAccess.get_file_as_string(windows_path))
+	else:
+		windows = _dressing_windows(level, layout)
+		var file := FileAccess.open(windows_path, FileAccess.WRITE)
+		file.store_string(JSON.stringify(windows, "  "))
+		file.close()
+	var camera := get_viewport().get_camera_2d() as LevelCamera
+	for index in windows.size():
+		var window: Dictionary = windows[index]
+		var center := Vector2(float(window["x"]), float(window["y"]))
+		var tile := clampi(int(center.x / layout.tile_size), 0, layout.width - 1)
+		var floor_y := layout.floor_below(tile, maxi(0, int(center.y / layout.tile_size) - 3))
+		level.player.global_position = Vector2(tile * layout.tile_size + 8.0, (floor_y if floor_y < INF else center.y) - 2.0)
+		level.player.velocity = Vector2.ZERO
+		level_camera_snap()
+		if camera != null:
+			# 修前修後要同一格：鏡頭直接放到這一格的中心，不等它慢慢移過去。
+			camera.release_presentation_focus(self)
+			if not camera.acquire_presentation_focus(self, center):
+				push_warning("[screenshot] %s 第 %d 格拿不到鏡頭，畫面可能偏移" % [level_id, index])
+			camera.global_position = center
+			camera.reset_smoothing()
+		await _settle(40)
+		print("[dressing] %s #%d @%s：%s" % [level_id, index, center, window.get("props", [])])
+		_capture("dress_%s_%02d_%s" % [level_id, index, tag])
+	if camera != null:
+		camera.release_presentation_focus(self)
+	level.queue_free()
+	await _settle(4)
+
+
+## 把手擺擺設分成鏡頭：從最左邊還沒拍到的擺設開始，往右 260、上下 110 像素內的都算同一格（約一個畫面），鏡頭對準它們的範圍中心。
+func _dressing_windows(level: Level, layout: LevelLayout) -> Array:
+	var dirs := level._prop_dirs()
+	var items: Array = []
+	for entry in level.data.load_props():
+		var prop := PropLibrary.find_in(StringName(str(entry["id"])), dirs)
+		var placed := PropPlacement.resolve(entry, prop, layout) if prop != null else {}
+		if not placed.is_empty():
+			items.append({"id": str(entry["id"]), "x": int(entry["x"]), "center": (placed["rect"] as Rect2).get_center()})
+	items.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return (a["center"] as Vector2).x < (b["center"] as Vector2).x)
+	var windows: Array = []
+	var used := {}
+	for i in items.size():
+		if used.has(i):
+			continue
+		var anchor: Vector2 = items[i]["center"]
+		var box := Rect2(anchor, Vector2.ZERO)
+		var names: Array = []
+		for j in range(i, items.size()):
+			var c: Vector2 = items[j]["center"]
+			if used.has(j) or c.x - anchor.x > 260.0 or absf(c.y - anchor.y) > 110.0:
+				continue
+			used[j] = true
+			box = box.expand(c)
+			names.append("%s@%d" % [items[j]["id"], items[j]["x"]])
+		windows.append({"x": box.get_center().x, "y": box.get_center().y + 20.0, "props": names})
+	return windows
 
 
 ## 死後重生的那一格（NE-461）：--scenario=respawn:關卡id:電話亭的欄[:往前走到的欄[:標籤]]——登記那座電話亭、照真的重生流程重建關卡

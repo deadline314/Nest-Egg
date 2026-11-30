@@ -54,7 +54,7 @@ legend = Dictionary[String, Resource]({
 "↧": SubResource("Resource_1"),
 "┅": ExtResource("5_crumbling_walkway")
 })
-hints = PackedStringArray("屋頂中間有一條縫，助跑後按 {jump} 跳過去。", "回頭往左看，對面那片屋頂跳得回去。")
+hints = PackedStringArray()
 chapter = &"ch1_kasa"
 persistent_world = true
 show_chapter_card = false
