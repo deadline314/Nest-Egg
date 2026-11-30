@@ -52,12 +52,16 @@ static func _check_level(suite: TestSuite) -> void:
 	suite.check(float(material.get_shader_parameter(&"reflect_strength")) > 0.0 and float(material.get_shader_parameter(&"break_up")) > 0.0 and wet._copy != null and wet._copy.visible,
 			"high quality mirrors the scene in the wet ground and breaks lamp reflections with ripples")
 	# 燈的倒影與燈下的雨絲：把鏡頭附近的燈交給著色器。
+	# 挑一盞現在亮著的燈（鏡頭外的燈會被光源預算暫時關掉）。會閃的燈先固定在正常亮度（量的時候不會剛好閃到最暗），
+	# 再等光源預算把燈打開（負載高時要多幾格），條件成立才量，不靠固定格數。
+	var saved_hold := Lamp.flicker_hold
+	Lamp.flicker_hold = 1.0
 	var lamp: Lamp = null
-	# 挑一盞現在亮著的燈（鏡頭外的燈會被光源預算暫時關掉）。
-	for candidate in Lamp._all:
-		if is_instance_valid(candidate) and not candidate.dead and candidate._light != null and candidate._light.enabled and candidate._light.is_visible_in_tree():
-			lamp = candidate
+	for attempt in 120:
+		lamp = _lit_lamp()
+		if lamp != null:
 			break
+		await suite.frames(1)
 	suite.check(lamp != null, "the harbour street has a lamp to reflect")
 	if lamp != null:
 		var view := Rect2(lamp.global_position - Vector2(320, 180), Vector2(640, 360))
@@ -78,6 +82,7 @@ static func _check_level(suite: TestSuite) -> void:
 		suite.check(WeatherLights.source_width(lamp._light) == 0.0, "a plain lamp keeps the thin reflection")
 	rain._update(FRAME)
 	suite.check(int((rain._materials[RainLayer.NEAR_LAYER] as ShaderMaterial).get_shader_parameter(&"light_count")) == WeatherLights.count, "the rain shader gets the same lights, so drops in a lamp's cone glow a little")
+	Lamp.flicker_hold = saved_hold
 	# 雨霧：雨讓地面霧變濃，最多 1.5 倍。
 	var boost := rain.fog_boost()
 	level._lighting.snap()
@@ -139,3 +144,11 @@ static func _splashes(rain: RainLayer, seconds: float) -> int:
 	rain.rain = saved[0]
 	rain.swing = saved[1]
 	return int(rain.droplets().spawned[&"splash"]) - before
+
+
+## 一盞亮著（光開著、看得見、亮度不是 0）的燈；沒有回傳 null。
+static func _lit_lamp() -> Lamp:
+	for candidate in Lamp._all:
+		if is_instance_valid(candidate) and not candidate.dead and candidate._light != null and candidate._light.enabled 				and candidate._light.is_visible_in_tree() and candidate._light.energy > 0.01:
+			return candidate
+	return null
