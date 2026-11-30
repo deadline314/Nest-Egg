@@ -1712,7 +1712,7 @@
 		"res://data/levels/ch2_loading.tres": {
 			"layout": "res://data/levels/ch2_loading_map.json",
 			"level_sha256": "9d7e8bd557e424987ae5f732539609a611a717f4cbe6e3fb12334267d71a6184",
-			"layout_sha256": "7a97aa042414675bb5247dc2dca4acd73aa3d117b24e50bdcfd4cd5926285a94",
+			"layout_sha256": "3d714837204e9d31d768140f56a94f6b135b0ff7c241c6400f15923c108c2efb",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__pole_wire_knot.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__pole_wire_knot_n.png": false,
@@ -3112,8 +3112,8 @@
 		},
 		"res://data/levels/ch3_pump.tres": {
 			"layout": "res://data/levels/ch3_pump_map.json",
-			"level_sha256": "8e2674097249cfa6c3909d0d0384f430b7ffde1cb450ddeeeed087b1da62264b",
-			"layout_sha256": "58b2f46a13f9be1048829ac39b4d61f72a7ddafbfbca6190545c5e98af3a16bd",
+			"level_sha256": "130888be55f0b58f255efc07bfc4a7b2b36e514e5968db2cfd187396f03e3c06",
+			"layout_sha256": "902bcbccf3008d70dc9347422f8d212cfc7b566a9f4eab2db7dc9046539c6e63",
 			"paths": {
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__drain_wheel.png": true,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__drain_wheel_n.png": false,

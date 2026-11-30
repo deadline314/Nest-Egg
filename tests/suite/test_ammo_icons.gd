@@ -91,23 +91,23 @@ func _test_weapon_bar() -> void:
 		EventBus.player_loadout_changed.emit(loadout)
 		await frames(2)
 		await runner.get_tree().create_timer(WeaponBar.SELECT_TIME + 0.1).timeout
-		var step := WeaponBar.ROW_SIZE.y + WeaponBar.ROW_GAP
-		check(is_equal_approx(bar.selection_y(), slot * step) and not bar.is_selection_moving(),
-				"選取框停在手上武器那一列（y=%.1f，預期 %.1f，手上第 %d 欄）" % [bar.selection_y(), slot * step, loadout.active_slot])
+		# 只列出有武器的欄、由下往上排（NE-433）：每一列的位置由武器欄算。
+		check(is_equal_approx(bar.selection_y(), bar.row_y(slot)) and not bar.is_selection_moving(),
+				"選取框停在手上武器那一列（y=%.1f，預期 %.1f，手上第 %d 欄）" % [bar.selection_y(), bar.row_y(slot), loadout.active_slot])
 		loadout.select(second_slot)
 		EventBus.player_loadout_changed.emit(loadout)
-		check(bar.is_selection_moving() and not is_equal_approx(bar.selection_y(), second_slot * step), "換武器時選取框用滑的，不是瞬間跳過去")
+		check(bar.is_selection_moving() and not is_equal_approx(bar.selection_y(), bar.row_y(second_slot)), "換武器時選取框用滑的，不是瞬間跳過去")
 		loadout.select(slot)
 		EventBus.player_loadout_changed.emit(loadout)
 		loadout.select(second_slot)
 		EventBus.player_loadout_changed.emit(loadout)
 		await runner.get_tree().create_timer(WeaponBar.SELECT_TIME + 0.1).timeout
-		check(is_equal_approx(bar.selection_y(), second_slot * step) and not bar.is_selection_moving(), "快速連切時選取框停在最後一把")
+		check(is_equal_approx(bar.selection_y(), bar.row_y(second_slot)) and not bar.is_selection_moving(), "快速連切時選取框停在最後一把")
 		check(WeaponBar.SELECT_TIME <= 0.12, "選取框在 120 毫秒內到位")
 		Settings.set_reduce_ui_motion(true)
 		loadout.select(slot)
 		EventBus.player_loadout_changed.emit(loadout)
-		check(is_equal_approx(bar.selection_y(), slot * step) and not bar.is_selection_moving(), "減少動態時選取框直接到位")
+		check(is_equal_approx(bar.selection_y(), bar.row_y(slot)) and not bar.is_selection_moving(), "減少動態時選取框直接到位")
 	Settings.set_reduce_ui_motion(previous_motion)
 	await end_level(level)
 

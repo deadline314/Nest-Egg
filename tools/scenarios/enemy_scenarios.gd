@@ -47,6 +47,7 @@ const SCENARIOS := {
 	"combat_talk": "res://tools/scenarios/combat_talk_scenario.gd",
 	"weapon_grant": "res://tools/scenarios/weapon_grant_scenario.gd",
 	"weapon_grant_ch2": "res://tools/scenarios/weapon_grant_ch2_scenario.gd",
+	"weapon_grant_ch3": "res://tools/scenarios/weapon_grant_ch3_scenario.gd",
 	"decoy_radio": "res://tools/scenarios/decoy_radio_scenario.gd",
 	"mechanic_placements": "res://tools/scenarios/mechanic_placements_scenario.gd",
 	"staged_entrance": "res://tools/scenarios/staged_entrance_scenario.gd",

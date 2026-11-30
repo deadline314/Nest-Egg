@@ -1,12 +1,13 @@
 class_name WeaponGrantScenario
 extends ScenarioBase
 ## 章節武器取得（NE-433）：架上的槍 → 按互動鍵拿起（凜看一眼並上膛、HUD 那一格亮起、旁邊換槍提示）→ 拿新槍對靶連射。
-## 預設是第一章倉庫深處的步槍；--scenario=weapon_grant_ch2 拍第二章裝卸間的霰彈槍。拿不到、沒切換或打不出去就記錯誤。
-## 用法（原生 Forward+）：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=weapon_grant[_ch2]
+## 預設是第一章倉庫深處的步槍；weapon_grant_ch2、weapon_grant_ch3 拍第二章的霰彈槍、第三章的雷射。拿不到、沒切換或打不出去就記錯誤。
+## 用法（原生 Forward+）：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=weapon_grant[_ch2|_ch3]
 
 const CASES := {
 	"ch1": {"level": "res://data/levels/ch1_vault.tres", "flag": &"watchdog_defeated", "weapon": &"rifle", "name": "NE-433-rifle"},
 	"ch2": {"level": "res://data/levels/ch2_loading.tres", "flag": &"", "weapon": &"spread", "name": "NE-433-shotgun"},
+	"ch3": {"level": "res://data/levels/ch3_pump.tres", "flag": &"", "weapon": &"laser", "name": "NE-433-laser"},
 }
 
 var variant := "ch1"
