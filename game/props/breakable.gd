@@ -294,7 +294,8 @@ func _throw_debris(count: int, speed: float) -> void:
 
 
 func _build_look(stage: int) -> BreakableLook:
-	return BreakableLook.build(size_px, _is_wall(), cell, stage, _joins, str(_patch.get("edge", "ragged")), int(_patch.get("fasteners", 0)))
+	return BreakableLook.build(size_px, _is_wall(), cell, stage, _joins, str(_patch.get("edge", "ragged")), int(_patch.get("fasteners", 0)),
+		str(_patch.get("behind", "rebar")), int(_patch.get("smears", 0)))
 
 
 ## 牆的周圍：所在位置的地形材質（沒有地形或材質時退回空心磚）、補法、和天花板與左右的牆接在哪裡。
@@ -417,6 +418,13 @@ func _draw_patch() -> void:
 			draw_polyline(outline, Color(seam.lightened(0.25), 0.8), 0.5)
 		_:
 			draw_polyline(outline, Color(seam, 0.9), 0.6)
+	# 抹痕：同一道弧畫一亮一暗，像抹刀推過的痕跡。
+	for smear in _look.smears:
+		draw_polyline(smear, Color(tint.lightened(0.18), 0.45), 0.6)
+		var shadow := PackedVector2Array()
+		for point in smear:
+			shadow.append(point + Vector2(0.4, 0.45))
+		draw_polyline(shadow, Color(tint.darkened(0.25), 0.3), 0.35)
 	for fastener in _look.fasteners:
 		draw_circle(fastener, 0.75, seam)
 		draw_circle(fastener + Vector2(-0.2, -0.2), 0.35, seam.lightened(0.5))
@@ -489,10 +497,26 @@ func _draw_marks() -> void:
 			var w := lerpf(widths.x, widths.y, t)
 			draw_line(line[k - 1] + Vector2(0.35, 0.35), line[k] + Vector2(0.35, 0.35), bevel, maxf(0.3, w * 0.6))
 			draw_line(line[k - 1], line[k], dark, w)
+	# 掉塊：後面的暗處、穿過洞的結構（鋼筋是鏽色、加強肋與龍骨是鋼灰、木條是淺木色）、邊緣一圈較亮的新斷面。
+	var strut := Color(0.46, 0.27, 0.16) if _look.behind == "rebar" else (Color(0.62, 0.5, 0.34) if _look.behind == "splinter" else Color(0.42, 0.45, 0.5))
 	for hole in _look.holes:
-		draw_colored_polygon(hole, Color(0.02, 0.02, 0.03, 0.95))
-		draw_polyline(hole + PackedVector2Array([hole[0]]), Color(_base_color.lightened(0.3), 0.6), 0.4)
+		_fill_star(hole, Color(0.02, 0.02, 0.03, 0.96))
+	for line in _look.hole_struts:
+		draw_line(line[0], line[1], strut.darkened(0.3), 0.9)
+		draw_line(line[0] + Vector2(0, -0.3), line[1] + Vector2(0, -0.3), strut.lightened(0.25), 0.35)
+	for hole in _look.holes:
+		draw_polyline(hole + PackedVector2Array([hole[0]]), Color(_base_color.lightened(0.4), 0.85), 0.7)
 	_draw_crumbs()
+
+
+## 尖凹相間的掉塊輪廓是以中心為準的星形：從中心畫扇形三角形填滿（一般的多邊形三角化遇到尖角會整塊不畫）。
+func _fill_star(polygon: PackedVector2Array, color: Color) -> void:
+	var center := Vector2.ZERO
+	for point in polygon:
+		center += point
+	center /= maxf(1.0, float(polygon.size()))
+	for i in polygon.size():
+		draw_colored_polygon(PackedVector2Array([center, polygon[i], polygon[(i + 1) % polygon.size()]]), color)
 
 
 func _draw_crumbs() -> void:

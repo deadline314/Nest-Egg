@@ -26,18 +26,20 @@
   "styles": {
     "cement": {
       "tint": [
-        0.46,
-        0.45,
-        0.42
+        0.66,
+        0.65,
+        0.61
       ],
-      "mix": 0.35,
+      "mix": 0.2,
       "seam": [
         0.16,
         0.15,
         0.14
       ],
       "edge": "ragged",
-      "fasteners": 0
+      "fasteners": 0,
+      "behind": "rebar",
+      "smears": 4
     },
     "weld": {
       "tint": [
@@ -52,7 +54,8 @@
         0.12
       ],
       "edge": "bead",
-      "fasteners": 4
+      "fasteners": 4,
+      "behind": "rib"
     },
     "plaster": {
       "tint": [
@@ -67,8 +70,9 @@
         0.53
       ],
       "edge": "tape",
-      "fasteners": 0
+      "fasteners": 0,
+      "behind": "stud"
     }
   },
-  "_note": "tint 是補上去那一塊的底色（比舊牆新、亮），mix 是舊牆的材質透出來多少（0～1），讓補板看得出是同一面牆上補的。"
+  "_note": "tint 是補上去那一塊的底色（比舊牆新、亮），mix 是舊牆的材質透出來多少（0～1）；behind 是快破時掉塊露出的後面結構（rebar 鋼筋、rib 加強肋、stud 龍骨）；smears 是水泥抹痕的條數。"
 }

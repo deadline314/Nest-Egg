@@ -36,8 +36,12 @@ var fasteners := PackedVector2Array()
 ## 裂縫：每條是一串點；crack_widths 是每條起點與尾端的粗細（Vector2）。第一條是主縫。
 var cracks: Array[PackedVector2Array] = []
 var crack_widths: Array[Vector2] = []
-## 快破時掉下來的小塊（不規則多邊形，露出後面的暗處）。
+## 快破時掉下來的小塊：參差的多邊形（順著主縫拉長、邊緣尖），露出後面的暗處與結構（hole_struts：鋼筋、加強肋或龍骨的線段）。
 var holes: Array[PackedVector2Array] = []
+var hole_struts: Array[PackedVector2Array] = []
+var behind := "rebar"
+## 水泥抹補的抹痕（補板上幾道弧形的筆觸）。
+var smears: Array[PackedVector2Array] = []
 ## 腳邊的碎屑：[{at: Vector2, size: float, shade: float}]。
 var crumbs: Array[Dictionary] = []
 ## 缺角：輪廓上的缺口（多邊形，畫成後面的暗處）。
@@ -54,8 +58,9 @@ static func stage_for(ratio: float) -> int:
 
 
 ## 依大小、是不是牆、格位、損壞階段與接到哪裡算出外觀。patch_edge 是補法（ragged 水泥、bead 焊補板、tape 石膏板），見 breakable_patches.json。
-static func build(p_size: Vector2, p_wall: bool, cell: Vector2i, p_stage: int, p_joins: Dictionary = {}, patch_edge := "ragged", fastener_count := 0) -> BreakableLook:
+static func build(p_size: Vector2, p_wall: bool, cell: Vector2i, p_stage: int, p_joins: Dictionary = {}, patch_edge := "ragged", fastener_count := 0, p_behind := "rebar", smear_count := 0) -> BreakableLook:
 	var look := BreakableLook.new()
+	look.behind = p_behind if p_wall else "splinter"
 	look.size = p_size
 	look.wall = p_wall
 	look.stage = clampi(p_stage, 0, 2)
@@ -66,6 +71,7 @@ static func build(p_size: Vector2, p_wall: bool, cell: Vector2i, p_stage: int, p
 	if p_wall:
 		look._build_blocks(rng)
 		look._build_patch(rng, patch_edge, fastener_count)
+		look._build_smears(rng, smear_count)
 		look._build_wall_chip(rng)
 	else:
 		look._build_box_chip(rng)
@@ -267,18 +273,57 @@ static func _wander(a: Vector2, b: Vector2, area: Rect2, rng: RandomNumberGenera
 	return points
 
 
-## 快破時掉了一兩小塊（不規則的四到五邊形），掉在主縫旁邊。
+## 快破時掉了一兩小塊：順著主縫拉長、邊緣一尖一凹的多邊形；後面的結構是穿過洞的一兩根線段
+## （牆：鋼筋斜穿、加強肋橫穿、龍骨直穿；箱子：斷掉的木條）。
 func _build_holes(rng: RandomNumberGenerator) -> void:
 	if stage < 2 or cracks.is_empty():
 		return
 	var main := cracks[0]
 	for n in (2 if wall else 1):
-		var at := main[clampi(main.size() / 3 + n * main.size() / 3, 0, main.size() - 1)]
-		var r := clampf(minf(size.x, size.y) * 0.12, 1.5, 4.0)
+		var index := clampi(main.size() / 3 + n * main.size() / 3, 1, main.size() - 1)
+		var at := main[index]
+		var along := (main[index] - main[index - 1]).normalized()
+		if along == Vector2.ZERO:
+			along = Vector2.DOWN
+		var across := along.orthogonal()
+		var r := clampf(minf(size.x, size.y) * 0.16, 2.2, 5.5)
 		var poly := PackedVector2Array()
-		for k in 5:
-			poly.append(at + Vector2.from_angle(TAU * k / 5.0 + rng.randf_range(-0.3, 0.3)) * r * rng.randf_range(0.6, 1.1))
+		var points := 9
+		for k in points:
+			var angle := TAU * k / points + rng.randf_range(-0.2, 0.2)
+			var spike := 1.15 if k % 2 == 0 else 0.62
+			var radial := Vector2.from_angle(angle)
+			var stretched := along * radial.dot(along) * 1.5 + across * radial.dot(across) * 0.85
+			poly.append(at + stretched * r * spike * rng.randf_range(0.85, 1.1))
 		holes.append(poly)
+		var inner := r * 0.55
+		match behind:
+			"rib":
+				hole_struts.append(PackedVector2Array([at + Vector2(-inner, -0.6), at + Vector2(inner, -0.6)]))
+			"stud":
+				hole_struts.append(PackedVector2Array([at + Vector2(0.4, -inner), at + Vector2(0.4, inner)]))
+			"splinter":
+				hole_struts.append(PackedVector2Array([at + Vector2(-inner, inner * 0.3), at + Vector2(inner * 0.2, -inner * 0.1)]))
+			_:
+				# 兩根幾乎平行的鋼筋（一小片鋼筋網），不交叉成記號。
+				hole_struts.append(PackedVector2Array([at + Vector2(-inner, -inner * 0.35), at + Vector2(inner, -inner * 0.2)]))
+				hole_struts.append(PackedVector2Array([at + Vector2(-inner * 0.9, inner * 0.4), at + Vector2(inner * 0.95, inner * 0.5)]))
+
+
+## 水泥抹補的抹痕：補板上幾道短的弧形筆觸（抹刀的痕跡），讓補板看得出是手抹上去的。
+func _build_smears(rng: RandomNumberGenerator, count: int) -> void:
+	if count <= 0 or patch.is_empty():
+		return
+	var area := patch_rect().grow(-1.0)
+	for i in count:
+		var c := Vector2(rng.randf_range(area.position.x, area.end.x), rng.randf_range(area.position.y, area.end.y))
+		var radius := rng.randf_range(2.5, 5.0)
+		var start := rng.randf_range(-PI, 0.0)
+		var arc := PackedVector2Array()
+		for k in 5:
+			var p := c + Vector2.from_angle(start + k * 0.35) * radius
+			arc.append(p.clamp(area.position, area.end))
+		smears.append(arc)
 
 
 func _build_crumbs(rng: RandomNumberGenerator, count: int, scale: float) -> void:

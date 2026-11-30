@@ -11,7 +11,8 @@ extends ScenarioBase
 ## --perf：在第一區交替量「碎塊池滿（64 塊一直在飛）」與「沒有碎塊」各 90 格的每影格耗時，印出中位數。
 ## 用法（原生 Forward+）：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=breakable_cues [--areas=a,b] [--perf]
 
-const AREAS := ["ch1_warehouse", "ch4_factory_work", "ch3_office_hall"]
+## 第一章港區街道（夜裡室外、深色柏油）是最難的情況：水泥補要在那裡也看得出來（BG-85）。
+const AREAS := ["ch1_warehouse", "ch4_factory_work", "ch3_office_hall", "ch1_street"]
 const WALL := "res://data/props/ch1_secret_wall.tres"
 const CRATE := "res://data/props/ch1_crate.tres"
 const MIN_CONTRAST := 0.35
