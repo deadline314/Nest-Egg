@@ -11,6 +11,8 @@ static var _table: SoundProfileTable
 static var _materials: Dictionary = {}
 static var _default_surface: StringName = &"concrete"
 static var _loaded := false
+## 已經警告過的未登記材質（每種只記一次）。
+static var _unregistered: Dictionary = {}
 ## 診斷：累計播放的腳步與落地聲次數（測試與實驗室讀）。
 static var played_count := 0
 
@@ -33,10 +35,14 @@ static func reload_data(fresh := false) -> void:
 		_ensure_loaded()
 
 
-## 地形材質 id → 地面種類；空字串或沒登記的材質用 default_surface。
+## 地形材質 id → 地面種類；空字串或沒登記的材質用 default_surface（沒登記的記錄一次警告，指出是哪一種材質）。
 static func surface_for_material(material_id: StringName) -> StringName:
 	_ensure_loaded()
-	return StringName(str(_materials.get(String(material_id), _default_surface)))
+	var key := String(material_id)
+	if not key.is_empty() and not _materials.has(key) and not _unregistered.has(key):
+		_unregistered[key] = true
+		push_warning("[Footsteps] %s 沒有登記地形材質「%s」的地面種類，腳步聲先用「%s」" % [PATH, key, _default_surface])
+	return StringName(str(_materials.get(key, _default_surface)))
 
 
 static func name_for(surface: StringName, kind: StringName) -> StringName:
