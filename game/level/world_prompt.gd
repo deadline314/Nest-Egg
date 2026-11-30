@@ -239,6 +239,11 @@ func base_rect() -> Rect2:
 	return get_global_transform() * _box
 
 
+## 底板左右淡出的翼在世界座標有多寬：靠畫面邊時連翼一起留在畫面內，看起來才不像被切掉。
+func edge_reach() -> float:
+	return PLATE_WING * absf(get_global_transform().get_scale().x)
+
+
 ## 世界座標的錯開位移換成本地（畫面像素）。
 func _local_nudge() -> Vector2:
 	return get_global_transform().affine_inverse().basis_xform(_nudge)

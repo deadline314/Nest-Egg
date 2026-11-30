@@ -6,8 +6,8 @@ extends RefCounted
 ## 同樣高時先來的保留發言，不會兩邊搶著閃動。沒拿到的延後（氣泡等著、看板只亮著螢幕不展開文字）。
 ## 加上互動提示，同一格畫面上展開的文字塊最多兩塊；位置不重疊由 PromptLayout 負責。
 
-## 講話的優先順序：數字大的先講。
-enum Voice { NONE = 0, BOARD = 1, AMBIENT = 2, ADDRESSED = 3 }
+## 講話的優先順序：數字大的先講。ANNOUNCE 是畫面上方的公告橫幅（區域挑戰、警告）：公告亮著時其他講話的文字等它收掉。
+enum Voice { NONE = 0, BOARD = 1, AMBIENT = 2, ADDRESSED = 3, ANNOUNCE = 4 }
 ## 一個來源連續幾格沒有提出要求就視為不講了（容許一格的處理順序差）。
 const STALE_FRAMES := 2
 

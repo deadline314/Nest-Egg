@@ -298,10 +298,12 @@ func _test_screen_edge() -> void:
 	for i in 180:
 		await frames(1)
 		shown = Rect2(edge.base_rect().position + edge._nudge, edge.base_rect().size)
-		if shown.position.x >= view.position.x + PromptLayout.SCREEN_MARGIN - 0.5:
+		if shown.position.x - edge.edge_reach() >= view.position.x + PromptLayout.SCREEN_MARGIN - 0.5:
 			break
-	check(edge.base_rect().position.x < view.position.x and shown.position.x >= view.position.x + PromptLayout.SCREEN_MARGIN - 0.5,
-			"a prompt at the screen edge slides fully on screen (box %s, view %s)" % [shown, view])
+	# ST-66：底板左右淡出的翼也要在畫面內，否則看起來像框被切掉。
+	check(edge.base_rect().position.x < view.position.x and edge.edge_reach() > 0.0
+			and shown.position.x - edge.edge_reach() >= view.position.x + PromptLayout.SCREEN_MARGIN - 0.5,
+			"a prompt at the screen edge slides fully on screen, plate wings included (box %s, wing %.1f, view %s)" % [shown, edge.edge_reach(), view])
 	stage.queue_free()
 	await frames(2)
 

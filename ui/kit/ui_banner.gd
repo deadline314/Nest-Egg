@@ -22,6 +22,9 @@ var _home_x: float = 0.0
 var _travel := SLIDE
 var _slide_offset := 0.0
 var _text_template := ""
+var _kind := Kind.INFO
+## 停留結束前（滑入與停留）佔著發言；開始滑出就讓出來，等著的文字可以邊淡入邊接上。
+var _speaking := false
 
 
 func _init() -> void:
@@ -34,6 +37,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	set_process(false)
 	PromptLayout.add_obstacle(self, prompt_obstacle_rect)
 	InputBindings.bindings_changed.connect(_refresh_bound_text)
 
@@ -56,6 +60,9 @@ func show_text(text: String, kind: Kind = Kind.INFO, hold: float = 2.0) -> void:
 	box.margins(14, 4, 14, 4)
 	add_theme_stylebox_override(&"panel", box)
 	_text_template = text
+	_kind = kind
+	_speaking = _announces()
+	set_process(_speaking)
 	_label.text = _display_text()
 	_label.add_theme_color_override(&"font_color", Palette.UI_TEXT if kind == Kind.INFO else accent)
 	if _tween != null and _tween.is_valid():
@@ -71,10 +78,34 @@ func show_text(text: String, kind: Kind = Kind.INFO, hold: float = 2.0) -> void:
 	_tween.tween_method(_set_slide_offset, -_travel, 0.0, SLIDE_TIME).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	_tween.tween_property(self, "modulate:a", 1.0, SLIDE_TIME)
 	_tween.chain().tween_interval(hold)
+	_tween.chain().tween_callback(_stop_speaking)
 	_tween.chain().tween_method(_set_slide_offset, 0.0, _travel, SLIDE_TIME).set_ease(Tween.EASE_IN)
 	_tween.parallel().tween_property(self, "modulate:a", 0.0, SLIDE_TIME)
 	_tween.finished.connect(expired.emit)
 	PromptLayout.invalidate()
+
+
+## 公告與警告是在「講話」的文字（TextTraffic）：亮著的時候，世界裡等著講話的文字（例如戰鬥中不能交談的說明）先讓它。
+## 取得物品的橫幅不是講話，不佔發言。
+func _announces() -> bool:
+	return _kind != Kind.ITEM
+
+
+func _process(_delta: float) -> void:
+	if _speaking and (_tween != null and _tween.is_valid() and _tween.is_running()):
+		TextTraffic.claim(self, TextTraffic.Voice.ANNOUNCE)
+	else:
+		_stop_speaking()
+
+
+func _stop_speaking() -> void:
+	_speaking = false
+	TextTraffic.release(self)
+	set_process(false)
+
+
+func _exit_tree() -> void:
+	TextTraffic.release(self)
 
 
 func _display_text() -> String:
@@ -117,6 +148,7 @@ func dismiss_text(expected_text: String) -> bool:
 	_label.text = ""
 	_set_slide_offset(0.0)
 	modulate.a = 0.0
+	_stop_speaking()
 	PromptLayout.invalidate()
 	return true
 
