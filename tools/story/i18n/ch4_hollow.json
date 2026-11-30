@@ -159,9 +159,9 @@
   "ja": "受取先は旧工場。患者の名前は書かれていない。",
   "en": "The old factory handles collection. There are no patient names here."
  },
- "公用的取件聯我收好了。上層是棠的東西，我不動。": {
-  "ja": "公開用の受取票はしまった。上の段は棠のものだから、触らない。",
-  "en": "I've got the public collection slip. The top drawer is Linden's. I'm leaving it alone."
+ "公用的取件聯我收好了。": {
+  "ja": "公開用の受取票はしまった。",
+  "en": "I've got the public collection slip."
  },
  "內廊門已解鎖，訪客可以從這條路回外櫃檯。": {
   "ja": "内廊下の扉が解錠されました。面会者はここから受付に戻れます。",

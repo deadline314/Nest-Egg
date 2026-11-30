@@ -1064,9 +1064,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "一成照舊，這筆保費我記著。",
-     "ja": "1割は同じか。この保険料、覚えとく。",
-     "en": "Same ten percent. I'll remember this protection fee."
+     "text": "一成照舊，就當是保費。",
+     "ja": "一割はいつもどおり。保険料だと思っておく。",
+     "en": "Ten percent as usual. Call it the premium."
     },
     {
      "do": "say",
@@ -4937,9 +4937,9 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "後樓外梯能找到我，想進來就敲門，不用替我跟別人借鑰匙。",
-     "ja": "裏棟の外階段で私を見つけられるよ。入りたければドアを叩いて。私のために誰かに鍵を借りなくていいからね。",
-     "en": "You can find me on the outside stairs of the back building. If you want to come in, just knock. You don't need to borrow a key from anyone for me."
+     "text": "後樓外梯能找到我，想進來就敲門。",
+     "ja": "裏の建物の外階段から来れば会えるよ。入りたかったらノックして。",
+     "en": "You can find me up the outside stairs of the back building. Knock if you want to come in."
     }
    ],
    "pose_policy": "supported",
@@ -5125,9 +5125,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我先查他為什麼收兩次，攤位的事妳自己簽。",
-     "ja": "まず、あいつがなぜ二回取ったのかを調べる。屋台の件はあんたが自分で署名して。",
-     "en": "I'll find out first why he collected twice. Sign off on the stall matter yourself."
+     "text": "我先查他為什麼收兩次。",
+     "ja": "まず、なんで二回取ったのか調べる。",
+     "en": "I'll find out why he charged twice first."
     }
    ],
    "pose_policy": "supported",
@@ -6561,9 +6561,9 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "碗放左邊就好，今天我先試湯，不收新的攤租。",
-     "ja": "器は左に置いてね。今日はスープを試すだけ。新しい屋台代は取らないよ。",
-     "en": "Put the bowls on the left. Today I'm only testing the soup, and I won't take any new stall rent."
+     "text": "碗放左邊就好，今天我先試湯。",
+     "ja": "お碗は左でいいよ。今日はまずスープを試すだけ。",
+     "en": "Bowls on the left is fine. Today I'm just testing the soup."
     }
    ],
    "when": {
@@ -7072,9 +7072,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我只拿證據去，你的猜測先留著。",
-     "ja": "持っていくのは証拠だけ。推測はしまっておけ。",
-     "en": "I'm only taking evidence. Keep your guesses for now."
+     "text": "我拿證據去就好。",
+     "ja": "証拠を持っていけばいい。",
+     "en": "I'll just take the evidence."
     }
    ],
    "overlay": true,
@@ -10937,9 +10937,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "私人那頁我留副本，不幫她銷掉。",
-     "ja": "個人の頁は写しを取っておく。消してやったりはしない。",
-     "en": "I'm keeping a copy of the personal page. I won't cancel it for her."
+     "text": "私人那頁我留一份副本。",
+     "ja": "個人のページは控えを一部取っておく。",
+     "en": "I'll keep a copy of her private page."
     },
     {
      "do": "say",
@@ -11182,9 +11182,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "妳決定怎麼用，我不再替妳塞進去。",
-     "ja": "使い道はあなたが決めて。もう勝手に帳簿へ入れたりはしない。",
-     "en": "You decide how to use it. I won't slip it into your books for you again."
+     "text": "那四十妳自己決定怎麼用。",
+     "ja": "あの40をどう使うかは、あんたが決めて。",
+     "en": "You decide what to do with that forty."
     }
    ],
    "overlay": true,

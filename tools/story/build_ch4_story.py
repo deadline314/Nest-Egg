@@ -164,7 +164,7 @@ def _ward(source, dispatch):
         ("rin", "取件聯寫的是舊廠代收，沒有病人的名字。"),
     ), when=available, mode="animated", completion=(grant(DOCUMENT), set_flag(COLLECTED)))
     source.add("ch4_t_read_slip_again", "06", (
-        ("rin", "公用的取件聯我收好了。上層是棠的東西，我不動。"),
+        ("rin", "公用的取件聯我收好了。"),
     ), when=flag(COLLECTED), options=(
         Option("ask_letter", "問棠能不能讀上層的信。", "ch4_t_ask_linden_letter", "先徵得棠同意。", when=flag(CONSENT)),
         Option("leave", "先把床頭櫃合上。", None, "回病房時可以再看。"),

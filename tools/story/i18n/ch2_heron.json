@@ -11,9 +11,9 @@
   "ja": "麺を煮られる屋台と、屋台の許可証。足りないのはその二つだけ。あなたのポケットのお金はいらない。",
   "en": "A stall I can cook noodles at, and a rental permit. Those two are all I'm missing. I don't want the money in your pocket."
  },
- "一成照舊，這筆保費我記著。": {
-  "ja": "1割は同じか。この保険料、覚えとく。",
-  "en": "Same ten percent. I'll remember this protection fee."
+ "一成照舊，就當是保費。": {
+  "ja": "一割はいつもどおり。保険料だと思っておく。",
+  "en": "Ten percent as usual. Call it the premium."
  },
  "三張紙攤在桌上。先找出本金還剩多少。": {
   "ja": "紙が三枚、机の上に広げてある。まず元本があといくら残っているかを探せ。",
@@ -771,9 +771,9 @@
   "ja": "あなたが立て替えた四十は、私が同意していない古い借金の相殺には使えない。だから、領収書は横に挟んでおくね。",
   "en": "The forty you advanced can't be used to offset old debts I never agreed to. So I'll keep the receipt tucked aside."
  },
- "妳決定怎麼用，我不再替妳塞進去。": {
-  "ja": "使い道はあなたが決めて。もう勝手に帳簿へ入れたりはしない。",
-  "en": "You decide how to use it. I won't slip it into your books for you again."
+ "那四十妳自己決定怎麼用。": {
+  "ja": "あの40をどう使うかは、あんたが決めて。",
+  "en": "You decide what to do with that forty."
  },
  "妳終於沒替我把空白填滿，今天算妳贏一次。": {
   "ja": "やっと私の空白を埋めずにいてくれたね。今日はお嬢の勝ちにしておくよ。",
@@ -879,9 +879,9 @@
   "ja": "帳櫃は施錠されている。鍵は勇が持っている。",
   "en": "The ledger cabinet is locked. The key is on Rash."
  },
- "後樓外梯能找到我，想進來就敲門，不用替我跟別人借鑰匙。": {
-  "ja": "裏棟の外階段で私を見つけられるよ。入りたければドアを叩いて。私のために誰かに鍵を借りなくていいからね。",
-  "en": "You can find me on the outside stairs of the back building. If you want to come in, just knock. You don't need to borrow a key from anyone for me."
+ "後樓外梯能找到我，想進來就敲門。": {
+  "ja": "裏の建物の外階段から来れば会えるよ。入りたかったらノックして。",
+  "en": "You can find me up the outside stairs of the back building. Knock if you want to come in."
  },
  "後樓外梯能找到我，敲門就好。": {
   "ja": "裏棟の外階段で私を見つけられるよ。ノックすればいいから。",
@@ -987,9 +987,9 @@
   "ja": "まず委託された調査を終わらせる。",
   "en": "Finish the commissioned audit first."
  },
- "我先查他為什麼收兩次，攤位的事妳自己簽。": {
-  "ja": "まず、あいつがなぜ二回取ったのかを調べる。屋台の件はあんたが自分で署名して。",
-  "en": "I'll find out first why he collected twice. Sign off on the stall matter yourself."
+ "我先查他為什麼收兩次。": {
+  "ja": "まず、なんで二回取ったのか調べる。",
+  "en": "I'll find out why he charged twice first."
  },
  "我先看原本，再聽他們怎麼算。": {
   "ja": "まず原本を見る。それから、やつらがどう計算したか聴く。",
@@ -1067,9 +1067,9 @@
   "ja": "受領証を持って領収書を探してくる。盤はもう私の手元にない。",
   "en": "I'll take the receipt and find the payment record. The disc isn't with me anymore."
  },
- "我只拿證據去，你的猜測先留著。": {
-  "ja": "持っていくのは証拠だけ。推測はしまっておけ。",
-  "en": "I'm only taking evidence. Keep your guesses for now."
+ "我拿證據去就好。": {
+  "ja": "証拠を持っていけばいい。",
+  "en": "I'll just take the evidence."
  },
  "我收到暫停催收的回執，攤位許可還要我補，這不是你欠的。": {
   "ja": "取り立て停止の受領証は届いたよ。屋台の許可の書類はまだ私が補わないといけないけど、これはあなたが借りた分じゃない。",
@@ -1607,9 +1607,9 @@
   "ja": "梨の客の記録を見る。",
   "en": "Look over Pear's guest log."
  },
- "碗放左邊就好，今天我先試湯，不收新的攤租。": {
-  "ja": "器は左に置いてね。今日はスープを試すだけ。新しい屋台代は取らないよ。",
-  "en": "Put the bowls on the left. Today I'm only testing the soup, and I won't take any new stall rent."
+ "碗放左邊就好，今天我先試湯。": {
+  "ja": "お碗は左でいいよ。今日はまずスープを試すだけ。",
+  "en": "Bowls on the left is fine. Today I'm just testing the soup."
  },
  "確認代墊四十。": {
   "ja": "四十の立て替えを確定する。",
@@ -1619,9 +1619,9 @@
   "ja": "明日の行き先を確認して、今夜のお茶の話を終える。",
   "en": "Confirm tomorrow's destination, then finish tonight's tea conversation."
  },
- "私人那頁我留副本，不幫她銷掉。": {
-  "ja": "個人の頁は写しを取っておく。消してやったりはしない。",
-  "en": "I'm keeping a copy of the personal page. I won't cancel it for her."
+ "私人那頁我留一份副本。": {
+  "ja": "個人のページは控えを一部取っておく。",
+  "en": "I'll keep a copy of her private page."
  },
  "租攤視窗只開合約。代收簿的批號旁寫著帳送去的地方。": {
   "ja": "屋台の貸出窓口は契約書しか扱わない。代収簿のロット番号の横に、帳簿の送り先が書いてある。",

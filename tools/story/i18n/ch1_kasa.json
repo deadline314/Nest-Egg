@@ -183,9 +183,9 @@
   "ja": "話したくなったら話して。座って。先に報告なんていらないよ。",
   "en": "Tell me if you want to. Come sit down. You don't owe me a report."
  },
- "想講我就聽，不想講就先喝湯，我不會自己亂猜。": {
-  "ja": "話したいなら聞くし、話したくないならスープを飲んで。勝手に想像したりしないから。",
-  "en": "If you want to talk, I'll listen. If not, have your soup. I won't go guessing."
+ "想講我就聽，不想講就先喝湯。": {
+  "ja": "話したいなら聞くし、話したくないならスープを飲んで。",
+  "en": "If you want to talk, I'll listen. If not, have your soup."
  },
  "你想讓老頭子住在那裡喔？": {
   "ja": "あの爺さんを、あそこに住まわせたいって？",
@@ -547,9 +547,9 @@
   "ja": "受領証を乾かしてある棚のところ。飯は鍋の中だよ。明日の朝に計算しよう。",
   "en": "The shelf where the receipts are drying. The food's in the pot. We'll count it tomorrow morning."
  },
- "回執夾委託那頁。妳的名字我寫在後面，不標價錢。": {
-  "ja": "受領証は依頼のページに挟む。あんたの名前は後ろに書いて、値段はつけない。",
-  "en": "The receipt goes on the job page. I'll write your name in the back, no price next to it."
+ "回執夾委託那頁，妳的名字寫在後面。": {
+  "ja": "受領証は依頼のページに挟む。あんたの名前は後ろに書く。",
+  "en": "The receipt goes on the job page. Your name goes in the back."
  },
  "回廚房吃老 K 這次免收的晚飯": {
   "ja": "台所に戻り、老Kのおごりの夕飯を食べる。",
@@ -868,9 +868,9 @@
   "ja": "まず今夜の勘定をはっきりさせたい。明日の分は別だ。",
   "en": "Let's get tonight's tab straight first. Tomorrow's is separate."
  },
- "我記住了，不過今晚先不去。": {
-  "ja": "覚えた。でも今夜は行かない。",
-  "en": "I'll remember. Not going tonight, though."
+ "我記住了。": {
+  "ja": "覚えた。",
+  "en": "I'll remember."
  },
  "名字我記住了，梨我自己吃。": {
   "ja": "名前は覚えた。梨は自分で食べる。",
@@ -925,9 +925,9 @@
   "ja": "明かりは消してくれたな。伝票の不具合も見たぞ。残りは片付けておく。飯はまだ温かいぞ。",
   "en": "You turned the lights off, and I saw the problems on the sheet. I'll wrap up the rest. Dinner's still hot."
  },
- "我身上不夠兩百。明天的錢還沒拿到，不能算數。": {
-  "ja": "手持ちが二百に足りない。明日の金はまだ受け取ってないから、数に入れられない。",
-  "en": "I don't have two hundred on me. Tomorrow's money isn't in my hand yet, so it doesn't count."
+ "我身上不夠兩百，明天的錢還沒拿到。": {
+  "ja": "手持ちが二百に足りない。明日の金はまだ受け取ってない。",
+  "en": "I don't have two hundred on me. Tomorrow's money isn't in my hand yet."
  },
  "那我留下來吃。麵是妳請的，今晚那份也算妳請？": {
   "ja": "残る。麺は梨のおごりだよね。今夜の分も梨のおごりってことでいい？",
@@ -949,9 +949,9 @@
   "ja": "自分で取ってあるんだよ。座らせてくれる人がいるんでね、座ってる途中で毎回電話に出るわけにはいかないのさ。",
   "en": "I reserved it myself. Someone lets me sit down for a while, and I can't pick up the phone halfway through every time."
  },
- "這間店我記住了。下次的事下次再說。": {
-  "ja": "この店は覚えた。次のことは次に考える。",
-  "en": "I'll remember this place. Next time can wait till next time."
+ "這間店我記住了。": {
+  "ja": "この店は覚えた。",
+  "en": "I'll remember this place."
  },
  "我都記在貨單上了。你過來櫃台，看一下那張復原服務單。": {
   "ja": "全部伝票につけといたぞ。帳場に来て、復元サービスの説明書を見ておきな。",
@@ -1077,9 +1077,9 @@
   "ja": "甘いって覚えてたら、また来てくれる。甘すぎたら言ってくれればいい。いつか自分の屋台を出したいの。まずいって言ってくれる人がいないと。",
   "en": "If they remember it's sweet, they'll come back. If it's too sweet, they can tell me. I want my own stall someday, so I need someone willing to say it's bad."
  },
- "本金我認，可是付過的又被算進去。那張單我要自己看，不能他們說多少就付多少。": {
-  "ja": "元金は認める。でも払った分がまた計算に入ってるの。あの明細は自分で確かめる。言われるまま払うわけにはいかない。",
-  "en": "I owe the principal, fine. But what I already paid got counted again. I need to see that bill myself. I can't just pay whatever they say."
+ "本金我認，可是付過的又被算進去。那張單我要自己看。": {
+  "ja": "元金は認める。でも払った分がまた計算に入ってるの。あの明細は自分で確かめる。",
+  "en": "I owe the principal, fine. But what I already paid got counted again. I need to see that bill myself."
  },
  "走到臺邊看托盤上的杯子和布角。": {
   "ja": "台のそばへ行き、盆の上の湯呑みと布の端を見る。",
@@ -1593,9 +1593,9 @@
   "ja": "このやかん、空焚きじゃないか。沸いたうちに入らん。汲み直してくる。今夜は沸くまで待たんよ。",
   "en": "This kettle boiled dry. That's not boiled. I'll fill it again, and I won't wait for it to boil tonight."
  },
- "這張我自己記，跟委託的回執分開。": {
-  "ja": "これは自分でつけておく。依頼の受領証とは別に。",
-  "en": "I'll keep track of this one myself, separate from the job receipt."
+ "這張我自己記。": {
+  "ja": "これは自分でつけておく。",
+  "en": "I'll keep track of this one myself."
  },
  "還真方便。": {
   "ja": "便利なもんだな。",
@@ -1725,9 +1725,9 @@
   "ja": "じゃあ、麺一杯借りだ。次はこっちが出す。",
   "en": "Then I owe you a bowl of noodles. Next time, I'll treat you."
  },
- "好，我只記得聲音很像。答案你自己留著。": {
-  "ja": "分かった。声が似てるってことだけ覚えておく。答えはお前が持ってろ。",
-  "en": "Fine. I'll just remember the voices sound alike. Keep the answer to yourself."
+ "好，那我只記得聲音很像。": {
+  "ja": "分かった。じゃあ声が似てるってことだけ覚えておく。",
+  "en": "Fine. Then all I'll remember is that the voices sound alike."
  },
  "那是記帳用的盤。天穹要對哪一筆，要等交接櫃驗收才知道。": {
   "ja": "帳簿用のディスクです。天穹がどの記録を照合したいのかは、ロッカーの検収まで分かりません。",
@@ -1745,9 +1745,9 @@
   "ja": "あの機甲、どれくらいデカい？",
   "en": "How big is that mech?"
  },
- "那顆喇叭本來就該換，我不收回。": {
-  "ja": "あのスピーカーはもともと替えるべきなんです。撤回しません。",
-  "en": "That speaker needed replacing anyway. I'm not taking it back."
+ "那顆喇叭本來就該換。": {
+  "ja": "あのスピーカーはもともと替えるべきなんです。",
+  "en": "That speaker needed replacing anyway."
  },
  "錄音": {
   "ja": "録音",
@@ -1873,9 +1873,9 @@
   "ja": "巣卵質店",
   "en": "Nest Egg Pawnshop"
  },
-  "封條還完整，我只看看鎖，不拆別人的帳。": {
-    "ja": "封は無傷。錠だけ見て、人の帳簿は開けない。",
-    "en": "The seal is intact. Just checking the lock, not opening someone else’s ledger."
+  "封條還完整。": {
+    "ja": "封は無傷だ。",
+    "en": "The seal is intact."
   },
   "鎖和封條都沒動過，箱子還留在原位。": {
     "ja": "錠も封もそのまま。箱は元の場所にある。",
