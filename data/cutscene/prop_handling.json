@@ -7,6 +7,16 @@
 			"canopy_rim": [177.5, 122.0],
 			"canopy_half_width": 180.0,
 			"max_tilt": 0.35
+		},
+		"closed_umbrella.png": {
+			"kind": "closed_umbrella",
+			"shaft": [20.0, 20.0, 90.0, 325.0],
+			"max_tilt": 0.35
+		},
+		"wet_umbrella_hung.png": {
+			"kind": "closed_umbrella",
+			"shaft": [20.0, 20.0, 90.0, 325.0],
+			"max_tilt": 0.35
 		}
 	}
 }

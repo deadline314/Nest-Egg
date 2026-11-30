@@ -829,7 +829,7 @@ def build_source() -> ProductionSource:
     return source
 
 
-NATIVE_STEPS = frozenset({"scene", "letterbox", "camera", "actor", "pose", "move", "face", "remove", "say", "narrate", "title", "fx", "sfx", "wait", "fade", "transition", "end", "reach", "prop", "prop_move", "prop_hold", "prop_release", "prop_visible", "world_action"})
+NATIVE_STEPS = frozenset({"scene", "letterbox", "camera", "actor", "pose", "gesture", "move", "face", "remove", "say", "narrate", "title", "fx", "sfx", "wait", "fade", "transition", "end", "reach", "prop", "prop_move", "prop_hold", "prop_release", "prop_visible", "world_action"})
 CAPABILITIES = frozenset({
     "scene_preconditions_v1", "explicit_decisions_v1", "whole_scene_atomic_results_v1",
     "canonical_account_predicates_v1", "manual_item_transfer_v1",

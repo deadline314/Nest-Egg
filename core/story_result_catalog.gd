@@ -561,7 +561,7 @@ static func _projection_equal(actual: Variant, expected: Variant) -> bool:
 		return true
 	return actual == null and expected == null
 
-const PURE_STEPS := ["scene","letterbox","camera","actor","pose","move","face","remove","say","narrate","title","fx","sfx","wait","fade"]
+const PURE_STEPS := ["scene","letterbox","camera","actor","pose","gesture","move","face","remove","say","narrate","title","fx","sfx","wait","fade"]
 const EFFECT_FIELDS := ["when","requires_flag","unless_flag","requires_item","requires_held_item","unless_held_item","requires_transferred_item","results","set_flags","transfer_items","then","on_failure","target","default","completion_policy"]
 const CONTAINERS := ["steps","else_steps","options","routes"]
 const STAGING_BRANCH_FIELDS := ["do", "when", "requires_flag", "unless_flag", "requires_item", "steps", "else_steps"]

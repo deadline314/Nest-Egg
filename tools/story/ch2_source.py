@@ -1049,8 +1049,9 @@ def _booth_return_frames(source: ProductionSource):
         steps = (stage, *booth_return_staging.cast(opening=opening))
         if opening:
             cues = ((0, booth_return_staging.opening()), (2, booth_return_staging.rise()),
-                    (4, booth_return_staging.laugh("rin", "resident_side", "worker_side", duration=0.83)
-                     + booth_return_staging.return_equipment()))
+                    (3, booth_return_staging.banyan_retort()),
+                    (4, booth_return_staging.laugh("rin", "banyan", "resident_side", "worker_side", duration=0.83)
+                     + booth_return_staging.return_umbrella()))
             steps += _with_cues(segment.steps, cues, ident)
             steps += booth_return_staging.laugh("egret", duration=1.06)
         else:

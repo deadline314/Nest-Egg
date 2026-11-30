@@ -10176,13 +10176,12 @@
      "zoom": 1.15,
      "fade": 0.8,
      "props": {
-      "egret_broken_umbrella": {
-       "angle": 0.0,
+      "egret_closed_umbrella": {
+       "angle": 0.28,
        "pos": [
-        309.0,
-        197.0
-       ],
-       "visible": true
+        287.0,
+        265.0
+       ]
       }
      }
     },
@@ -10191,7 +10190,7 @@
      "id": "egret",
      "kind": "egret",
      "pos": [
-      241,
+      238,
       292
      ],
      "facing": 1,
@@ -10199,7 +10198,7 @@
      "weapon": "",
      "speaker": "egret",
      "pose": "sit",
-     "pose_reason": "鷺復原後先在亭邊坐穩。",
+     "pose_reason": "鷺在亭邊復原醒來，先坐著。",
      "pose_support": "骨盆落在候位椅座面，雙腳踩地。",
      "seat_sag": 0.498
     },
@@ -10208,7 +10207,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      314,
+      321,
       292
      ],
      "facing": -1,
@@ -10255,39 +10254,26 @@
      "layer": 3
     },
     {
-     "do": "reach",
-     "id": "rin",
-     "hand": "front",
-     "to": [
-      177.5,
-      212.0
-     ],
-     "time": 0.05,
-     "wait": true,
-     "contact": [
-      96.5,
-      37.5
-     ],
-     "angle": 0,
-     "space": "prop",
-     "prop": "egret_broken_umbrella"
-    },
-    {
-     "do": "prop_hold",
-     "id": "egret_broken_umbrella",
-     "actor": "rin",
-     "hand": "front",
-     "point": [
-      177.5,
-      212.0
-     ],
-     "follow_rotation": false
-    },
-    {
      "do": "sfx",
      "id": "beep",
      "volume": -13,
      "jitter": 0
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "back",
+     "to": [
+      221.0,
+      247.0
+     ],
+     "time": 0.4,
+     "wait": true,
+     "contact": [
+      75.5,
+      36.5
+     ],
+     "angle": 0.0
     },
     {
      "do": "say",
@@ -10314,16 +10300,104 @@
     },
     {
      "do": "wait",
-     "time": 0.86
+     "time": 0.9
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "back",
+     "release": true,
+     "time": 0.35,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.2
     },
     {
      "do": "move",
      "id": "egret",
      "to": [
-      280,
+      251,
       292
      ],
-     "time": 0.9,
+     "time": 0.4,
+     "pose": "walk",
+     "then": "idle"
+    },
+    {
+     "do": "pose",
+     "id": "egret",
+     "pose": "stoop",
+     "pose_reason": "鷺彎腰拿起放在候位椅座面上的裝備袋。",
+     "pose_support": "雙腳踩地，上身前傾、膝蓋微彎，手到座面高度。"
+    },
+    {
+     "do": "wait",
+     "time": 0.45
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "to": [
+      38.5,
+      10.5
+     ],
+     "time": 0.45,
+     "wait": true,
+     "contact": [
+      75.5,
+      36.5
+     ],
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "egret_equipment_bag"
+    },
+    {
+     "do": "prop_hold",
+     "id": "egret_equipment_bag",
+     "actor": "egret",
+     "hand": "front",
+     "point": [
+      38.5,
+      10.5
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "pose",
+     "id": "egret",
+     "pose": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "to": [
+      252.0,
+      228.0
+     ],
+     "time": 0.35,
+     "wait": true,
+     "contact": [
+      75.5,
+      36.5
+     ],
+     "angle": 0.0
+    },
+    {
+     "do": "move",
+     "id": "egret",
+     "to": [
+      253,
+      292
+     ],
+     "time": 0.8,
      "pose": "walk",
      "then": "idle"
     },
@@ -10339,6 +10413,11 @@
      "time": 0.35
     },
     {
+     "do": "gesture",
+     "id": "banyan",
+     "name": "point"
+    },
+    {
      "do": "say",
      "speaker": "banyan",
      "text": "喝茶賒帳我也記著，別裝沒聽見。",
@@ -10348,6 +10427,12 @@
     {
      "do": "pose",
      "id": "rin",
+     "pose": "idle",
+     "loop": "booth_laugh"
+    },
+    {
+     "do": "pose",
+     "id": "banyan",
      "pose": "idle",
      "loop": "booth_laugh"
     },
@@ -10375,6 +10460,12 @@
     },
     {
      "do": "pose",
+     "id": "banyan",
+     "pose": "idle",
+     "loop": ""
+    },
+    {
+     "do": "pose",
      "id": "resident_side",
      "pose": "idle",
      "loop": ""
@@ -10386,28 +10477,88 @@
      "loop": ""
     },
     {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      306,
+      292
+     ],
+     "time": 0.5,
+     "pose": "walk",
+     "then": "idle"
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "stoop",
+     "pose_reason": "凜彎腰拿起立在長椅右端的破傘（過場的彎腰，不是戰鬥跪姿）。",
+     "pose_support": "雙腳踩地，上身前傾、膝蓋微彎，手到傘身中段的高度。"
+    },
+    {
+     "do": "wait",
+     "time": 0.45
+    },
+    {
      "do": "reach",
      "id": "rin",
      "hand": "front",
      "to": [
-      302.0,
-      194.0
+      54.0,
+      178.0
      ],
-     "time": 0.5,
+     "time": 0.45,
      "wait": true,
      "contact": [
       96.5,
       37.5
      ],
-     "angle": 0
+     "angle": 3.14159,
+     "space": "prop",
+     "prop": "egret_closed_umbrella"
+    },
+    {
+     "do": "prop_hold",
+     "id": "egret_closed_umbrella",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      54.0,
+      178.0
+     ],
+     "follow_rotation": true
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      282.0,
+      216.0
+     ],
+     "time": 0.7,
+     "wait": true,
+     "contact": [
+      96.5,
+      37.5
+     ],
+     "angle": 2.56159
+    },
+    {
+     "do": "wait",
+     "time": 0.2
     },
     {
      "do": "reach",
      "id": "egret",
      "hand": "back",
      "to": [
-      177.5,
-      236.0
+      54.0,
+      50.0
      ],
      "time": 0.45,
      "wait": true,
@@ -10415,28 +10566,28 @@
       75.5,
       36.5
      ],
-     "angle": 0,
+     "angle": 0.0,
      "space": "prop",
-     "prop": "egret_broken_umbrella"
+     "prop": "egret_closed_umbrella"
     },
     {
      "do": "wait",
-     "time": 0.25
+     "time": 0.3
     },
     {
      "do": "prop_release",
-     "id": "egret_broken_umbrella"
+     "id": "egret_closed_umbrella"
     },
     {
      "do": "prop_hold",
-     "id": "egret_broken_umbrella",
+     "id": "egret_closed_umbrella",
      "actor": "egret",
      "hand": "back",
      "point": [
-      177.5,
-      236.0
+      54.0,
+      50.0
      ],
-     "follow_rotation": false
+     "follow_rotation": true
     },
     {
      "do": "reach",
@@ -10451,8 +10602,8 @@
      "id": "egret",
      "hand": "back",
      "to": [
-      286.0,
-      199.0
+      259.0,
+      232.0
      ],
      "time": 0.5,
      "wait": true,
@@ -10460,56 +10611,26 @@
       75.5,
       36.5
      ],
-     "angle": 0
+     "angle": 0.29999999999999993
     },
     {
-     "do": "reach",
-     "id": "egret",
-     "hand": "front",
-     "to": [
-      38.5,
-      10.5
-     ],
-     "time": 0.45,
-     "wait": true,
-     "contact": [
-      75.5,
-      36.5
-     ],
-     "angle": 0,
-     "space": "prop",
-     "prop": "egret_equipment_bag"
+     "do": "prop_release",
+     "id": "egret_closed_umbrella"
     },
     {
      "do": "prop_hold",
-     "id": "egret_equipment_bag",
+     "id": "egret_closed_umbrella",
      "actor": "egret",
-     "hand": "front",
+     "hand": "back",
      "point": [
-      38.5,
-      10.5
+      54.0,
+      50.0
      ],
      "follow_rotation": false
     },
     {
-     "do": "reach",
-     "id": "egret",
-     "hand": "front",
-     "to": [
-      279.0,
-      229.0
-     ],
-     "time": 0.4,
-     "wait": true,
-     "contact": [
-      75.5,
-      36.5
-     ],
-     "angle": 0
-    },
-    {
      "do": "wait",
-     "time": 0.6
+     "time": 0.5
     },
     {
      "do": "say",
@@ -10567,18 +10688,17 @@
      "zoom": 1.15,
      "fade": 0.25,
      "props": {
-      "egret_broken_umbrella": {
+      "egret_closed_umbrella": {
        "angle": 0.0,
        "pos": [
-        286.0,
-        194.25
-       ],
-       "visible": true
+        258.5,
+        277.33
+       ]
       },
       "egret_equipment_bag": {
        "pos": [
-        270.89473684210526,
-        226.78947368421052
+        243.89,
+        225.79
        ]
       }
      }
@@ -10588,7 +10708,7 @@
      "id": "egret",
      "kind": "egret",
      "pos": [
-      280,
+      253,
       292
      ],
      "facing": 1,
@@ -10602,7 +10722,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      314,
+      321,
       292
      ],
      "facing": -1,
@@ -10653,8 +10773,8 @@
      "id": "egret",
      "hand": "back",
      "to": [
-      177.5,
-      236.0
+      54.0,
+      50.0
      ],
      "time": 0.1,
      "wait": true,
@@ -10662,18 +10782,18 @@
       75.5,
       36.5
      ],
-     "angle": 0,
+     "angle": 0.29999999999999993,
      "space": "prop",
-     "prop": "egret_broken_umbrella"
+     "prop": "egret_closed_umbrella"
     },
     {
      "do": "prop_hold",
-     "id": "egret_broken_umbrella",
+     "id": "egret_closed_umbrella",
      "actor": "egret",
      "hand": "back",
      "point": [
-      177.5,
-      236.0
+      54.0,
+      50.0
      ],
      "follow_rotation": false
     },
@@ -10691,7 +10811,7 @@
       75.5,
       36.5
      ],
-     "angle": 0,
+     "angle": 0.0,
      "space": "prop",
      "prop": "egret_equipment_bag"
     },

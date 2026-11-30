@@ -1,8 +1,17 @@
-"""S14: 鷺在電話亭候位椅起身，從凜手上接回 S13 搬送的破傘，並從長椅拿回裝備袋（NE-531 依劇本重排）。"""
+"""S14 第214次的笑聲（劇本 SCRIPT_CH02 S14；NE-531 依劇本逐步重排，規則見 design/22-living-scenes/UMBRELLA.md）。
+
+每一步在做什麼：
+1. 鷺在市集亭的候位椅上醒來，遠側的手扶著左端扶手；她的裝備袋在身旁的座面上，收起的破傘立在長椅右端、靠著扶手。
+2. 亭機與燈的台詞時她坐著聽；接著借扶手撐起、腳踩穩再站，放開扶手。
+3. 她彎腰從座面提起自己的裝備袋（近鏡頭的手），站直，講第一句。
+4. 榕伯回嘴時指她一下；圍觀者、凜和榕伯一起笑。
+5. 凜走到長椅右端彎腰，握住傘身中段拿起破傘，轉手把傘柄朝鷺遞過去；鷺用另一隻手握住傘柄（兩隻手都在傘上），凜才放手。
+6. 鷺把收著的傘垂在身側，兩人講最後兩句，她大笑。
+"""
 from math import cos, sin
 
 from build_ch1_story import actor
-from medic_transport_staging import BAG, SCALE as TRANSPORT_SCALE, UMBRELLA, sprite
+from medic_transport_staging import BAG, SCALE as TRANSPORT_SCALE, sprite
 
 FLOOR = 292
 SCALE = 2.0
@@ -11,88 +20,116 @@ PALM = [75.5, 36.5]
 RIN_PALM = [96.5, 37.5]
 BAG_GRIP = [38.5, 10.5]
 BAG_SCALE = 0.2 * SCALE / TRANSPORT_SCALE
-# NE-531：傘照真人的比例與拿法重做（設計見 design/22-living-scenes/UMBRELLA.md）。
-# 傘面寬約是身高的 0.62（傘徑約 1 公尺、人約 1.7 公尺）；這張破傘的貼圖寬 364，演員站高約 116。
-UMBRELLA_BOOTH_SCALE = 0.198
-# 握點（貼圖座標）：凜握在傘柄上方的傘桿，交接時鷺握住下面的傘柄。
-RIN_GRIP = [177.5, 212.0]
-EGRET_GRIP = [177.5, 236.0]
-# 傘桿直立：傘面中心就在手的正上方。手在胸口到下巴之間，傘緣在頭頂附近（凜頭頂 y≈175、鷺頭頂 y≈171）。
-UMBRELLA_TILT = 0.0
-RIN_HOLD = [309.0, 197.0]
-# 遞給比較高的鷺時凜把傘舉高，傘緣先越過鷺的頭頂，鷺的手才握得到下面的傘柄。
-RIN_OFFER = [302.0, 194.0]
-EGRET_HOLD = [286.0, 199.0]
-# 裝備袋：凜和破傘一起帶過來，放在候位椅右端的扶手上（扶手頂 y≈245）。
-BAG_ON_ARMREST = [283.0, 245.0 - 99.0 * BAG_SCALE]
-# 鷺用靠鏡頭這側的手提著袋子垂在身側（拿著的道具畫在那隻手下面，所以在腿前面看得到）；
-# 傘用遠側的手撐，傘面畫在頭後面，側面看就是頭在傘下。
-BAG_IN_HAND = [279.0, 229.0]
-# 鷺站到扶手旁、凜的面前：伸手拿得到扶手上的袋子，也接得到凜遞過來的傘。
-EGRET_STAND = 280
-UMBRELLA_ANGLE = UMBRELLA_TILT
-UMBRELLA_IN_HAND = EGRET_HOLD
+
+# 收起的破傘（黑色，和收容所那把撐開的是同一把；兩根斷骨收起來看不出來）。
+UMBRELLA = "egret_closed_umbrella"
+UMBRELLA_ART = "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__closed_umbrella.png"
+# 道具資料的世界高 27.58（約身高的 0.48，收起的長傘約 80 公分）；貼圖高 331。
+UMBRELLA_SCALE = 27.58 * SCALE / 331.0
+UMBRELLA_TIP = [51.0, 322.0]      # 支點：傘尖（貼圖座標）
+UMBRELLA_HANDLE = [54.0, 50.0]    # 傘柄
+UMBRELLA_MIDDLE = [54.0, 178.0]   # 傘身中段
+# 傘尖立在候位椅右端的座面上，上段靠著右端扶手內側（扶手在 x≈294、頂 y≈244）：傘身中段在腰的高度，彎腰就拿得到。
+UMBRELLA_LEAN = 0.28
+UMBRELLA_REST = [287.0, 265.0]
+# 拿著的傘跟著手腕轉：凜轉手把傘柄朝鷺（傘往左斜），鷺垂下時轉回直的。
+RIN_PICK_ANGLE = 3.14159
+RIN_TURN = -0.58
+EGRET_TAKE_ANGLE = 0.0
+# 傘垂在身側時鷺手腕的角度（接過來時的角度再轉回傘的斜度）。
+EGRET_SIDE_ANGLE = EGRET_TAKE_ANGLE - (UMBRELLA_LEAN + RIN_TURN)
+
+# 鷺坐在左端，遠側的手扶左端扶手；袋子在她右手邊的座面上。
+EGRET_SEAT_X = 238
+EGRET_SAG = 0.498
+LEFT_ARMREST = [221.0, 247.0]
+BAG_ON_SEAT = [248.0, 265.0 - 99.0 * BAG_SCALE]
+# 拿袋子時往前一步、彎腰；之後提著袋子走到凜面前。
+EGRET_PICK_X = 251
+EGRET_STAND = 253
+# 近鏡頭的手提袋子（拿著的道具畫在那隻手下面，在腿前看得到）；手肘微彎才在手臂長度內。
+BAG_IN_HAND = [252.0, 228.0]
+# 遠側的手提傘柄，傘垂在身側、傘尖離地一點。
+UMBRELLA_AT_SIDE = [259.0, 232.0]
+
+RIN_START = 321
+# 凜走到長椅右端旁、彎腰拿傘。
+RIN_PICK_X = 306
+# 凜站起來把傘柄朝鷺遞出去：手在胸前，傘柄在上方、朝鷺那側。
+RIN_OFFER = [282.0, 216.0]
+
+
+def _rotated(point, origin, angle):
+    dx = (point[0] - origin[0]) * UMBRELLA_SCALE
+    dy = (point[1] - origin[1]) * UMBRELLA_SCALE
+    return [dx * cos(angle) - dy * sin(angle), dx * sin(angle) + dy * cos(angle)]
+
+
+def _tip_for(point, at, angle):
+    """傘轉 angle、傘上的 point（貼圖座標）要落在舞台座標 at 時，支點（傘尖）在哪裡。"""
+    offset = _rotated(point, UMBRELLA_TIP, angle)
+    return [round(at[0] - offset[0], 2), round(at[1] - offset[1], 2)]
 
 
 def layers():
-    # 放在扶手上時在演員後面（長椅那一層）；拿起來以後跟著手的前後。
-    bag = sprite("equipment_bag", BAG, BAG_ON_ARMREST, BAG_SCALE, front=False)
-    bag["support"] = "市集亭候位椅右端扶手"
-    # 破傘一開始在凜手上（她從收容所一路帶過來，劇本 S14：把傘遞到鷺手邊）。
-    # 傘預設藏起來：只有把傘交到某個人手上的過場才讓它出現，別的過場用這個舞台時不會有一把飄在半空的傘。
-    return (bag, sprite("broken_umbrella", UMBRELLA, RIN_HOLD, UMBRELLA_BOOTH_SCALE, visible=False,
-                        pivot=RIN_GRIP, support="凜的手（握傘桿）"))
+    bag = _sprite_bag(BAG_ON_SEAT, "市集亭候位椅座面")
+    umbrella = dict(kind="sprite", id=UMBRELLA, path=UMBRELLA_ART, source_width=109,
+                    pivot=UMBRELLA_TIP, pos=UMBRELLA_REST, scale=round(UMBRELLA_SCALE, 5), filter="linear",
+                    glow=False, depth="back", lighting="physical",
+                    support="傘尖著地、斜靠在候位椅右端扶手外側")
+    return (bag, umbrella)
+
+
+def _sprite_bag(pos, support):
+    bag = sprite("equipment_bag", BAG, pos, BAG_SCALE, front=False)
+    bag["support"] = support
+    return bag
 
 
 def cast(*, opening):
-    # NE-530：坐在候位長椅上，臀部在座面內（原本坐在左端外緣）。
-    egret = actor("egret", "egret", 241 if opening else EGRET_STAND, FLOOR, facing=1, scale=SCALE,
+    egret = actor("egret", "egret", EGRET_SEAT_X if opening else EGRET_STAND, FLOOR, facing=1, scale=SCALE,
                   speaker="egret", weapon="", pose="sit" if opening else "idle",
-                  pose_reason="鷺復原後先在亭邊坐穩。" if opening else None,
+                  pose_reason="鷺在亭邊復原醒來，先坐著。" if opening else None,
                   pose_support="骨盆落在候位椅座面，雙腳踩地。" if opening else None)
     if opening:
-        egret["seat_sag"] = 0.498
+        egret["seat_sag"] = EGRET_SAG
     others = (
-        actor("rin", "rin", 314, FLOOR, facing=-1, scale=SCALE, speaker="rin", weapon=""),
+        actor("rin", "rin", RIN_START, FLOOR, facing=-1, scale=SCALE, speaker="rin", weapon=""),
         actor("banyan", "banyan", 400, FLOOR, facing=-1, scale=SCALE, speaker="banyan", weapon=""),
         actor("resident_side", "resident", 457, FLOOR, facing=-1, scale=SCALE, weapon=""),
         actor("worker_side", "night_worker", 499, FLOOR, facing=-1, scale=SCALE, weapon=""),
     )
-    # 兩位旁觀者在各自位置旁觀，動作範圍不相交。
     others[-1]["layer"] = 3
     return (egret, *others)
 
 
 def initial(*, opening):
     if opening:
-        return {UMBRELLA: {"angle": UMBRELLA_TILT, "pos": RIN_HOLD, "visible": True}}
-    # quiet 分支：鷺已經撐著傘、提著袋子。傘的支點在鷺的握點。
-    umbrella = {"angle": UMBRELLA_TILT, "pos": _pivot_shift(EGRET_HOLD, EGRET_GRIP), "visible": True}
+        return {UMBRELLA: {"angle": UMBRELLA_LEAN, "pos": UMBRELLA_REST}}
+    # quiet 分支：鷺已經站在凜面前，遠側的手提著收起的傘、近側的手提著袋子。
     bag_pos = [coord - grip * BAG_SCALE for coord, grip in zip(BAG_IN_HAND, BAG_GRIP)]
-    return {UMBRELLA: umbrella, BAG: {"pos": bag_pos}}
+    return {UMBRELLA: {"angle": 0.0, "pos": _tip_for(UMBRELLA_HANDLE, UMBRELLA_AT_SIDE, 0.0)},
+            BAG: {"pos": [round(v, 2) for v in bag_pos]}}
 
 
-def _pivot_shift(hand, grip):
-    """傘的支點在凜的握點；讓另一個握點落在 hand 時，支點應該在哪裡（照傘的傾角旋轉）。"""
-    dy = (RIN_GRIP[1] - grip[1]) * UMBRELLA_BOOTH_SCALE
-    return [round(hand[0] - dy * sin(UMBRELLA_TILT), 2), round(hand[1] + dy * cos(UMBRELLA_TILT), 2)]
-
-
-def _egret_reach(point, *, prop=None, hand="front", time=0.45):
-    step = dict(do="reach", id="egret", hand=hand, to=point, time=time, wait=True,
-                contact=PALM, angle=0)
+def _reach(actor_id, point, *, prop=None, hand="front", time=0.45, angle=0.0):
+    step = dict(do="reach", id=actor_id, hand=hand, to=point, time=time, wait=True,
+                contact=RIN_PALM if actor_id == "rin" else PALM, angle=angle)
     if prop:
         step.update(space="prop", prop=prop)
     return step
 
 
-def _hold(prop, actor_id, point, hand="front"):
-    return dict(do="prop_hold", id=prop, actor=actor_id, hand=hand,
-                point=point, follow_rotation=False)
+def _hold(prop, actor_id, point, hand="front", follow=False):
+    return dict(do="prop_hold", id=prop, actor=actor_id, hand=hand, point=point, follow_rotation=follow)
 
 
-def _release_hand(actor_id, hand="front"):
-    return dict(do="reach", id=actor_id, hand=hand, release=True, time=0.35, wait=True)
+def _release_hand(actor_id, hand="front", time=0.35):
+    return dict(do="reach", id=actor_id, hand=hand, release=True, time=time, wait=True)
+
+
+def _pose(actor_id, pose, **extra):
+    return dict(do="pose", id=actor_id, pose=pose, **extra)
 
 
 def _wait(seconds):
@@ -100,47 +137,59 @@ def _wait(seconds):
 
 
 def opening():
-    # 凜撐著鷺的破傘站在亭邊，鷺的裝備袋放在扶手上；鷺在候位椅上醒來。
-    return (_rin_reach(RIN_GRIP, prop=UMBRELLA, time=0.05), _hold(UMBRELLA, "rin", RIN_GRIP),
-            dict(do="sfx", id="beep", volume=-13, jitter=0))
-
-
-def _rin_reach(point, *, prop=None, time=0.45):
-    step = dict(do="reach", id="rin", hand="front", to=point, time=time, wait=True, contact=RIN_PALM, angle=0)
-    if prop:
-        step.update(space="prop", prop=prop)
-    return step
+    # 醒來時遠側的手已經扶在左端扶手上。
+    return (dict(do="sfx", id="beep", volume=-13, jitter=0),
+            _reach("egret", LEFT_ARMREST, hand="back", time=0.4))
 
 
 def rise():
-    # 腳踩穩再站；站好後走到凜面前。
-    return (_wait(0.2), dict(do="pose", id="egret", pose="idle"), _wait(0.86),
-            dict(do="move", id="egret", to=[EGRET_STAND, FLOOR], time=0.9, pose="walk", then="idle"))
-
-
-def return_equipment():
-    """劇本 S14 第 3 拍：凜把傘遞到鷺手邊，鷺接過來自己撐，再從扶手提起自己的裝備袋。"""
+    """借扶手撐起、腳踩穩再站，放開扶手；再往前一步彎腰提起座面上的袋子。"""
     return (
-        _rin_reach(RIN_OFFER, time=0.5),                                     # 凜把傘舉高遞過去
-        _egret_reach(EGRET_GRIP, prop=UMBRELLA, hand="back"), _wait(0.25),   # 鷺握住傘柄（在凜的手下面）
-        dict(do="prop_release", id=UMBRELLA),
-        _hold(UMBRELLA, "egret", EGRET_GRIP, "back"),
-        _release_hand("rin"),                                                 # 凜放手
-        _egret_reach(EGRET_HOLD, hand="back", time=0.5),                      # 鷺把傘撐到自己頭上
-        _egret_reach(BAG_GRIP, prop=BAG),                                     # 另一隻手提起扶手上的袋子
-        _hold(BAG, "egret", BAG_GRIP),
-        _egret_reach(BAG_IN_HAND, time=0.4), _wait(0.6),
+        _wait(0.2), _pose("egret", "idle"), _wait(0.9),          # 坐→站的轉換本身先前傾、腳著地再起身
+        _release_hand("egret", "back"), _wait(0.2),
+        dict(do="move", id="egret", to=[EGRET_PICK_X, FLOOR], time=0.4, pose="walk", then="idle"),
+        _pose("egret", "stoop", pose_reason="鷺彎腰拿起放在候位椅座面上的裝備袋。",
+              pose_support="雙腳踩地，上身前傾、膝蓋微彎，手到座面高度。"), _wait(0.45),
+        _reach("egret", BAG_GRIP, prop=BAG), _hold(BAG, "egret", BAG_GRIP),
+        _pose("egret", "idle"), _wait(0.4),
+        _reach("egret", BAG_IN_HAND, time=0.35),
+        dict(do="move", id="egret", to=[EGRET_STAND, FLOOR], time=0.8, pose="walk", then="idle"),
+    )
+
+
+def banyan_retort():
+    # 榕伯回嘴時朝鷺指一下。
+    return (dict(do="gesture", id="banyan", name="point"),)
+
+
+def return_umbrella():
+    """劇本 S14 第 3 拍：凜把傘遞到鷺手邊，鷺接過去。"""
+    return (
+        dict(do="move", id="rin", to=[RIN_PICK_X, FLOOR], time=0.5, pose="walk", then="idle"),
+        _pose("rin", "stoop", pose_reason="凜彎腰拿起立在長椅右端的破傘（過場的彎腰，不是戰鬥跪姿）。",
+              pose_support="雙腳踩地，上身前傾、膝蓋微彎，手到傘身中段的高度。"), _wait(0.45),
+        _reach("rin", UMBRELLA_MIDDLE, prop=UMBRELLA, angle=RIN_PICK_ANGLE),
+        _hold(UMBRELLA, "rin", UMBRELLA_MIDDLE, follow=True),
+        # 起身的同時把傘往鷺遞、轉手讓傘柄朝她（手一直在控制角度，傘不會跟著姿勢亂轉）。
+        _pose("rin", "idle"), _reach("rin", RIN_OFFER, time=0.7, angle=RIN_PICK_ANGLE + RIN_TURN), _wait(0.2),
+        _reach("egret", UMBRELLA_HANDLE, prop=UMBRELLA, hand="back", angle=EGRET_TAKE_ANGLE), _wait(0.3),
+        dict(do="prop_release", id=UMBRELLA),                                    # 兩隻手都在傘上的那一刻
+        _hold(UMBRELLA, "egret", UMBRELLA_HANDLE, "back", follow=True),
+        _release_hand("rin"),
+        _reach("egret", UMBRELLA_AT_SIDE, hand="back", time=0.5, angle=EGRET_SIDE_ANGLE),  # 傘垂在身側、轉回直的
+        # 垂直以後改成不跟手腕轉的握法：講話、笑的時候手臂會動，傘仍然直直垂著。
+        dict(do="prop_release", id=UMBRELLA), _hold(UMBRELLA, "egret", UMBRELLA_HANDLE, "back"), _wait(0.5),
     )
 
 
 def resume_equipment():
-    return (_egret_reach(EGRET_GRIP, prop=UMBRELLA, hand="back", time=0.1),
-            _hold(UMBRELLA, "egret", EGRET_GRIP, "back"),
-            _egret_reach(BAG_GRIP, prop=BAG, time=0.1),
+    return (_reach("egret", UMBRELLA_HANDLE, prop=UMBRELLA, hand="back", time=0.1, angle=EGRET_SIDE_ANGLE),
+            _hold(UMBRELLA, "egret", UMBRELLA_HANDLE, "back"),
+            _reach("egret", BAG_GRIP, prop=BAG, time=0.1),
             _hold(BAG, "egret", BAG_GRIP))
 
 
 def laugh(*actors, duration):
-    return (*(dict(do="pose", id=actor_id, pose="idle", loop="booth_laugh") for actor_id in actors),
+    return (*(_pose(actor_id, "idle", loop="booth_laugh") for actor_id in actors),
             _wait(duration),
-            *(dict(do="pose", id=actor_id, pose="idle", loop="") for actor_id in actors))
+            *(_pose(actor_id, "idle", loop="") for actor_id in actors))

@@ -547,6 +547,23 @@ func _accessory_lineups() -> void:
 		Story._scenes.erase(scene_id)
 
 
+## 有拿法規則的道具（傘）：舞台座標的位置、角度與拿著的人（NE-531 調整遞傘的手腕角度用）。
+func _audit21_props(cutscene: CutscenePlayer) -> Dictionary:
+	var result := {}
+	if cutscene._stage == null:
+		return result
+	for layer: Variant in StageLibrary.definition(cutscene._stage.stage_id).get("layers", []):
+		if not layer is Dictionary or PropHandling.rule(layer).is_empty():
+			continue
+		var node := cutscene._stage.prop_node(str(layer.get("id", "")))
+		if node == null or not node.is_visible_in_tree():
+			continue
+		var holder := cutscene._stage.prop_holder(str(layer.get("id", "")))
+		result[str(layer["id"])] = {"pos": [snappedf(node.position.x, 0.1), snappedf(node.position.y, 0.1)],
+				"angle": snappedf(node.global_rotation, 0.01), "held_by": holder.actor_id if holder != null else ""}
+	return result
+
+
 func _audit21_actors(cutscene: CutscenePlayer) -> Dictionary:
 	var result := {}
 	for id: StringName in cutscene._actors:
@@ -607,7 +624,7 @@ func _audit21_scene(scene_id: StringName, shots: Array) -> void:
 				await get_tree().process_frame
 				var name := "a21-%s-%03d" % [scene_id, at]
 				capture(name)
-				print("AUDIT21 %s cam=%s zoom=%.2f actors=%s" % [name, cutscene.cam_pos, cutscene.cam_zoom, JSON.stringify(_audit21_actors(cutscene))])
+				print("AUDIT21 %s cam=%s zoom=%.2f actors=%s props=%s" % [name, cutscene.cam_pos, cutscene.cam_zoom, JSON.stringify(_audit21_actors(cutscene)), JSON.stringify(_audit21_props(cutscene))])
 				Engine.time_scale = 2.0
 		if typed:
 			cutscene._advance_requested = true

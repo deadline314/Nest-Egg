@@ -99,7 +99,7 @@ func _init() -> void:
 	process_priority = 20 # Actor 0 → held prop 10 → 相依接觸 20，各階段只發布一次。
 	_handlers = {
 		"scene": _do_scene, "letterbox": _do_letterbox, "camera": _do_camera, "actor": _do_actor,
-		"pose": _do_pose, "move": _do_move, "face": _do_face, "remove": _do_remove, "say": _do_say,
+		"pose": _do_pose, "gesture": _do_gesture, "move": _do_move, "face": _do_face, "remove": _do_remove, "say": _do_say,
 		"narrate": _do_narrate, "title": _do_title, "fx": _do_fx, "sfx": _do_sfx, "wait": _do_wait,
 		"fade": _do_fade, "transition": _do_transition, "end": _do_end,
 		"choice": _do_choice, "branch": _do_branch,
@@ -830,6 +830,13 @@ func _do_pose(step: Dictionary) -> void:
 		actor.set_pose(StringName(str(step.get("pose", "idle"))))
 		if step.has("loop"):
 			actor.set_loop(StringName(str(step.get("loop", ""))), float(step.get("loop_scale", 1.0)))
+
+
+## 一個手勢或小動作（art/rigs/npc_animations.json 的 gestures）：講話時指一下、聳肩、點頭。不等它做完。
+func _do_gesture(step: Dictionary) -> void:
+	var actor := _need_actor(step)
+	if actor != null and not actor.play_gesture(StringName(str(step.get("name", "")))):
+		push_warning("[Cutscene] %s: %s 做不了手勢 %s（沒有 NPC 動畫器或手勢不存在）" % [_current_where, actor.actor_id, step.get("name", "")])
 
 
 ## 說話中的演員（id 與講者相同）點頭比手勢，其他人安靜聆聽。傳空字串＝大家都不說話。

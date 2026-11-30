@@ -34,15 +34,15 @@ static func rule(layer: Dictionary) -> Dictionary:
 	return {}
 
 
-## 撐開的傘轉了 angle 弧度（舞台座標，0＝傘面朝上）是否太斜。
+## 傘轉了 angle 弧度（舞台座標，0＝直立）是否太斜：撐開的傘面要朝上，收起的傘垂著或斜靠也不能橫躺。
 static func angle_problem(layer: Dictionary, angle: float) -> String:
 	var found := rule(layer)
-	if found.is_empty() or str(found.get("kind", "")) != "open_umbrella":
+	if found.is_empty() or not found.has("max_tilt"):
 		return ""
 	var limit := float(found.get("max_tilt", 0.35))
 	var tilt := absf(wrapf(angle, -PI, PI))
 	if tilt > limit:
-		return "撐開的傘「%s」斜了 %.0f 度（上限 %.0f 度）：傘面要朝上，不能橫躺或斜插" % [layer.get("id", ""), rad_to_deg(tilt), rad_to_deg(limit)]
+		return "%s的傘「%s」斜了 %.0f 度（上限 %.0f 度）：不能橫躺或斜插" % ["撐開" if str(found.get("kind", "")) == "open_umbrella" else "收起", layer.get("id", ""), rad_to_deg(tilt), rad_to_deg(limit)]
 	return ""
 
 
@@ -54,7 +54,7 @@ static func grip_problem(layer: Dictionary, point: Vector2) -> String:
 		return ""
 	var rect := Rect2(float(shaft[0]), float(shaft[1]), float(shaft[2]) - float(shaft[0]), float(shaft[3]) - float(shaft[1]))
 	if not rect.has_point(point):
-		return "「%s」的握點 (%.1f, %.1f) 不在傘桿上（傘桿 x %.0f～%.0f、y %.0f～%.0f）" % [layer.get("id", ""), point.x, point.y, rect.position.x, rect.end.x, rect.position.y, rect.end.y]
+		return "「%s」的握點 (%.1f, %.1f) 不在傘桿或傘身上（傘桿 x %.0f～%.0f、y %.0f～%.0f）" % [layer.get("id", ""), point.x, point.y, rect.position.x, rect.end.x, rect.position.y, rect.end.y]
 	return ""
 
 

@@ -387,14 +387,13 @@
 | ch2_t_s13_fall | 89 | — | 放開道具 | transport_stretcher | 待確認 | 畫面幾乎全黑，看不到放開的動作 |
 | ch2_t_s13_fall | 90 | — | 放開道具 | egret_broken_umbrella | 待確認 | 同上 |
 | ch2_t_s13_fall | 99 | rin | 手收回 | — | 對得上 | 沒有單獨拍；道具交接的另一半 |
-| ch2_t_s14_return | 2 | egret | 坐 | — | 對得上（NE-531 重排）| 鷺坐在候位椅上醒來，臀部在座面、腳踩地 |
-| ch2_t_s14_return | 7–8 | rin | 拿著 | egret_broken_umbrella | 對得上（NE-531 重排）| 凜握著傘桿，傘直立撐在自己頭上 |
-| ch2_t_s14_return | 15–17 | egret | 站起、走 | — | 對得上（NE-531 重排）| 腳踩穩再站，走到凜面前、扶手旁 |
-| ch2_t_s14_return | 26 | rin | 伸手 | 舞台座標 [302, 194] | 對得上（NE-531 重排）| 凜把傘舉高遞過去，傘緣越過比較高的鷺的頭頂 |
-| ch2_t_s14_return | 27–30 | egret | 伸手、拿起 | egret_broken_umbrella | 對得上（NE-531 重排）| 鷺遠側的手握住傘柄（凜的手下面），兩隻手都在傘上那一刻後凜才放手 |
-| ch2_t_s14_return | 31–32 | egret／rin | 撐傘、手收回 | — | 對得上（NE-531 重排）| 鷺把傘撐到自己頭上，傘面在頭後；凜放手 |
-| ch2_t_s14_return | 33–35 | egret | 伸手、拿起 | egret_equipment_bag | 對得上（NE-531 重排）| 鷺靠鏡頭的手從扶手提起裝備袋，垂在身側、在腿前看得到 |
-| ch2_t_s14_quiet | 7–10 | egret | 拿著 | 傘、裝備袋 | 對得上（NE-531 重排）| 另一個分支：一開場鷺就撐著傘、提著袋子 |
+| ch2_t_s14_return | 2、8 | egret | 坐、扶扶手 | 左端扶手 | 對得上（NE-531 第三版）| 鷺在候位椅左端醒來，遠側的手扶左端扶手 |
+| ch2_t_s14_return | 12–14 | egret | 站起、放手 | — | 對得上（NE-531 第三版）| 坐→站先前傾、腳踩穩再起身，放開扶手 |
+| ch2_t_s14_return | 16–23 | egret | 彎腰、拿起 | egret_equipment_bag | 對得上（NE-531 第三版）| 彎腰從座面提起自己的裝備袋，提在近側的手 |
+| ch2_t_s14_return | 27 | banyan | 手勢 | — | 對得上（NE-531 第三版）| 榕伯回嘴時指鷺一下 |
+| ch2_t_s14_return | 38–44 | rin | 彎腰、拿起、遞 | egret_closed_umbrella | 對得上（NE-531 第三版）| 凜彎腰握傘身中段拿起收起的破傘，轉手讓傘柄朝鷺 |
+| ch2_t_s14_return | 46–51 | egret／rin | 接、放手、垂在身側 | egret_closed_umbrella | 對得上（NE-531 第三版）| 鷺握傘柄（兩隻手都在傘上），凜放手，傘尖朝下垂在鷺身側 |
+| ch2_t_s14_quiet | 7–10 | egret | 拿著 | 傘、裝備袋 | 對得上（NE-531 第三版）| 另一個分支：一開場就提著袋子與收起的傘 |
 | ch2_t_s18_ticket | 2 | ali | 坐 | — | 對得上 | 阿梨坐在紅椅上，腳踩地 |
 | ch2_t_s18_ticket | 7 | zheng | 伸手 | 舞台座標 [392.875, 161.09375] | 對得上 | 鄭手上拿著票 |
 | ch2_t_s18_ticket | 9 | zheng | 拿起 | zheng_meal_slip | 對得上 | 同一個動作的另一半，跟著前後伸手的判定 |
