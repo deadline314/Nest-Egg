@@ -55,11 +55,7 @@
       }
     },
     "ch1_rooftop": {},
-    "ch1_street": {
-      "harbor_street__umbrella_vending:170": {
-        "x": 173
-      }
-    },
+    "ch1_street": {},
     "ch1_stall": {
       "dawn_noodle_stall__dawn_string_lights:14": {
         "remove": true

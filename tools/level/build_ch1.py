@@ -793,14 +793,19 @@ def _build_street_v1():
     a.stand(165, 'D')
     # 道具：背景立面
     # 直式霓虹招牌拿掉（NE-462）：這段街的立面只有三、四格高，掛不上六格高的招牌；立在人行道上像柱子，第 178 欄那塊還擋在路障的戰鬥線上。
-    a.prop('harbor_street__fish_cart', 14)
-    a.prop('harbor_street__parked_scooter', 42)
-    a.prop('harbor_street__pole_wire_knot', 54)
+    # 這條街（NE-462 重做）：當舖到碼頭倉庫的主路，白天是市集口、夜裡漲水；住的是碼頭工人、擺攤的、付不起房租的人，收帳人在這裡巡、貼通知單。
+    # 每段一個焦點：一出當舖就是被收帳人鍊住、貼滿通知單的攤子（在街燈下，先讓玩家看到收帳人做了什麼）；中段是聊天的兩位街坊與復原排隊牌，
+    # 往裡是收攤前的魚販推車（自己有燈）；沒有燈的擺設放在街燈下，暗處的東西一眼認不出來。
+    # 戰鬥段一畫面最多兩件：電線桿、重生看板（地標）、冒蒸汽的人孔、排水線的水位尺（每晚漲水），路障上是收帳人的收帳桌；碼頭路倉庫門口一副生鏽的錨與鍊。
+    a.prop('harbor_street__chained_stall', 14)
     a.prop('harbor_street__restore_queue_sign', 28)
+    a.prop('harbor_street__fish_cart', 40)
+    a.prop('harbor_street__pole_wire_knot', 54)
     a.prop('harbor_street__rebirth_billboard', 102, y=8)
     a.prop('harbor_street__steam_manhole', 118)
     a.prop('harbor_street__tide_gauge', 144)
-    a.prop('harbor_street__umbrella_vending', 170)
+    a.prop('neon_market__debt_desk', 172)
+    a.prop('night_harbor__anchor_chain_pile', 199)
     # The first combat tutorial's existing lamp is supported by the pole at 54.
     # Its old row-8 position sat above the pole and barely lit the player's body.
     a.lamp(54, 12)
@@ -1438,7 +1443,7 @@ THEMES = {
     # 區域 -> (地形材質, 立面清單, 室內牆面貼圖, 鏤空機率, 天空, 道具資料夾)
     'pawnshop': ('concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_storm', ['pawnshop_front', 'pawnshop_kitchen', 'basement_door', 'harbor_street', 'radio_workbench']),
     'rooftop': ('rooftop', ['apartment', 'brick_block'], None, 0.22, 'sky_storm', ['rooftop']),
-    'street': ('asphalt', ['shopfront', 'apartment', 'shutter_block'], None, 0.22, 'sky_storm', ['harbor_street']),
+    'street': ('asphalt', ['shopfront', 'apartment', 'shutter_block'], None, 0.22, 'sky_storm', ['harbor_street', 'neon_market', 'night_harbor']),
     'booth_alley': ('asphalt', ['shutter_block', 'apartment'], None, 0.22, 'sky_storm', ['anchor_phone_booth']),
     'warehouse': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['dock_warehouse']),
     'vault': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['dock_warehouse']),
@@ -1781,7 +1786,7 @@ def build_street():
     area.put(32, 51, 'Ⓦ')
     # 近前景（BG-68）：走道外緣的鐵網欄杆（只露出小腿高，戰鬥範圍更矮），上緣的吊纜與燈籠串（戰鬥範圍不放）。
     # 夜裡霧色比天空亮，立面霧只加一點（BG-69）。
-    area.map_extra = {'facade_haze': 0.1, 'midground': {'pieces': ['vending_machine', 'trash_can', 'crates_stack', 'barrels', 'harbor_street__umbrella_stand', 'harbor_street__fish_cart'], 'spacing': [70, 200], 'from': 2, 'to': 206},  # 中景（BG-69）：靠牆的販賣機、垃圾桶、貨箱、油桶、傘架、魚車
+    area.map_extra = {'facade_haze': 0.1, 'midground': {'pieces': ['vending_machine', 'trash_can', 'crates_stack', 'barrels'], 'spacing': [70, 200], 'from': 2, 'to': 206},  # 中景（BG-69）：靠牆的販賣機、垃圾桶、貨箱、油桶（傘架屬於當舖門口、魚車手擺一台，不再隨機重複，NE-462）
                       'near_foreground': [{'anchor': 'bottom', 'base': ['railing'], 'deck_base': ['curb_bollards', 'deck_beam'], 'rise': 13, 'from': 0, 'to': 208}, {'anchor': 'top', 'pieces': ['cables', 'lanterns'], 'above': 175, 'spacing': [140, 320], 'from': 0, 'to': 208}]}
     # 路障高台裡的秘密房（NE-458）：挖空的實心地形畫室內牆，不透出街景（畫面線 BG-85 的 interior_backs）。
     area.map_extra['interior_backs'] = [[176, 181, 49, 51]]

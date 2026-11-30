@@ -2449,6 +2449,10 @@ func _run_dressing() -> void:
 			camera.global_position = center
 			camera.reset_smoothing()
 		await _settle(40)
+		# 走進遭遇範圍會叫出敵人：拍之前再清一次，畫面只看擺設。
+		for node in get_tree().get_nodes_in_group(&"enemies"):
+			node.queue_free()
+		await _settle(6)
 		print("[dressing] %s #%d @%s：%s" % [level_id, index, center, window.get("props", [])])
 		_capture("dress_%s_%02d_%s" % [level_id, index, tag])
 	if camera != null:
