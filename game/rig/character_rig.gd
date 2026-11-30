@@ -1411,6 +1411,11 @@ func _base_part_is_visible(base_part: CanvasItem) -> bool:
 	return base_part.visible
 
 
+## 這個基本零件目前畫面上實際顯示的是哪一個（姿勢專用零件替換時回傳替換的那一個）。
+func shown_part(base_part: CanvasItem) -> CanvasItem:
+	return _active_part_for_base(base_part)
+
+
 func _active_part_for_base(base_part: CanvasItem) -> CanvasItem:
 	var slot_name: StringName = _pose_slot_by_base_id.get(base_part.get_instance_id(), &"")
 	if slot_name == &"" or not _pose_slots.has(slot_name):

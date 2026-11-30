@@ -74,6 +74,8 @@ func run() -> void:
 	_test_result_payload_validation()
 	_test_checker()
 	await _test_seat_contacts()
+	await _test_umbrella_handling()
+	await _test_accessories_stay_on()
 	_test_stages()
 	await _test_initial_stage_fade()
 	await _test_gallery_initial_stage_fade()
@@ -1538,3 +1540,79 @@ func _test_seat_contacts() -> void:
 			item["rect"] = [item["rect"][0], float(item["rect"][1]) - 1.0, item["rect"][2], item["rect"][3]]
 	check(not str((await scan.measure_step(runner, "seat_fixture", 1, "ch2_guest_book_room", raised, zheng, zheng))["problem"]).is_empty(), "座面抬高一像素（臀部陷進座位）被抓到")
 
+
+
+## NE-531：撐開的傘不能橫躺或斜插、要握在傘桿上，被拿著時傘面在拿傘的人頭頂上方。
+func _test_umbrella_handling() -> void:
+	var speakers := _speakers()
+	for id: String in ["ch2_t_s14_return", "ch2_t_s14_quiet"]:
+		var scene: Dictionary = Story.audit_data()["scenes"][id]
+		var problems := "；".join(CutsceneChecker.validate(id, scene, speakers)).split("；")
+		var umbrella := Array(problems).filter(func(line: String) -> bool: return line.contains("傘"))
+		check(umbrella.is_empty(), "%s 的傘角度與握點通過檢查：%s" % [id, "；".join(PackedStringArray(umbrella))])
+		await _sample_umbrellas(StringName(id), scene)
+	# 負面：舊排法（傘斜 -1.03 弧度靠在長椅上）、握在傘面上，都要被抓到。
+	var broken: Dictionary = Story.audit_data()["scenes"]["ch2_t_s14_return"].duplicate(true)
+	broken["steps"][0]["props"] = {"egret_broken_umbrella": {"angle": -1.03}}
+	check("
+".join(CutsceneChecker.validate("tilted", broken, speakers)).contains("斜了"), "傘斜靠在長椅上被抓到")
+	var gripped: Dictionary = Story.audit_data()["scenes"]["ch2_t_s14_return"].duplicate(true)
+	for step: Dictionary in gripped["steps"]:
+		if step.get("do") == "prop_hold" and step.get("id") == "egret_broken_umbrella":
+			step["point"] = [177.5, 60.0]
+	check("
+".join(CutsceneChecker.validate("canopy_grip", gripped, speakers)).contains("不在傘桿上"), "握在傘面上被抓到")
+
+
+## 實際播放：每一格量所有有拿法規則的道具（被拿著時傘面對頭頂）。
+func _sample_umbrellas(id: StringName, scene: Dictionary) -> void:
+	var player := _play(id, scene, 8.0)
+	var worst := ""
+	var sampled := 0
+	for _frame in 900:
+		await frames(1)
+		if _finished_ids.has(id) or not is_instance_valid(player) or player._stage == null:
+			break
+		for layer: Variant in StageLibrary.definition(player._stage.stage_id).get("layers", []):
+			if not layer is Dictionary or PropHandling.rule(layer).is_empty():
+				continue
+			var sprite := player._stage.prop_node(str(layer.get("id", "")))
+			var actor := player._stage.prop_holder(str(layer.get("id", "")))
+			if sprite == null or actor == null:
+				continue
+			sampled += 1
+			var issue := PropHandling.held_problem(layer, sprite, actor, actor.get_parent() as Node2D)
+			if worst.is_empty() and not issue.is_empty():
+				worst = "第 %d 步：%s" % [player.steps_run, issue]
+	check(sampled > 10 and worst.is_empty(), "%s 播放中拿著的傘都撐在頭上（%d 格）%s" % [id, sampled, worst])
+	if is_instance_valid(player) and not _finished_ids.has(id):
+		player.cancel()
+	await frames(1)
+
+
+## NE-531：穿戴配件在所有過場姿勢下都貼在身上（槍套在大腿上、圍裙在腰上）。
+func _test_accessories_stay_on() -> void:
+	var holder := Node2D.new()
+	runner.add_child(holder)
+	var found := PackedStringArray()
+	var measured := 0
+	for kind: String in AccessoryFit.table().get("accessories", {}):
+		for pose in AccessoryFit.poses():
+			var actor := CutsceneActor.new()
+			if not actor.setup(StringName(kind), kind, "", 2.0, "") or actor.rig == null:
+				actor.free()
+				found.append("%s 沒有骨架外觀" % kind)
+				break
+			holder.add_child(actor)
+			actor.position = Vector2(320, 292)
+			actor.ground_y = 292.0
+			actor.set_pose(StringName(pose))
+			for i in 90:
+				actor._process(1.0 / 60.0)
+			await frames(1)
+			measured += 1
+			for issue in AccessoryFit.problems(actor, kind, holder):
+				found.append("%s（%s）" % [issue, pose])
+			actor.queue_free()
+	holder.queue_free()
+	check(measured >= 12 and found.is_empty(), "配件在所有過場姿勢下都貼在身上（量了 %d 個姿勢）：%s" % [measured, "；".join(found)])

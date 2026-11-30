@@ -164,10 +164,13 @@ static func validate(scene_id: String, scene: Dictionary, speakers: Dictionary) 
 				var layer := _prop_definition(current_stage, step["id"])
 				if kind == "prop_hold":
 					problems.append_array(_check_reach_prop(where, current_stage, {"prop": step["id"], "to": step["point"]}))
+					_append_issue(problems, where, PropHandling.grip_problem(layer, StageLayers.vec2_of(step["point"])))
 					if not layer.is_empty() and (layer.get("kind") != "sprite" or layer.has("parent_prop")):
 						problems.append(where + ": only an independent sprite can be held")
 				elif kind == "prop_move" and step.has("to") and layer.has("parent_prop"):
 					problems.append(where + ": anchored part can rotate but cannot leave its hinge")
+				if kind == "prop_move" and step.has("angle"):
+					_append_issue(problems, where, PropHandling.angle_problem(layer, float(step["angle"])))
 	if says > MAX_SAYS:
 		problems.append("動畫場景 %s 有 %d 句台詞，上限 %d 句" % [scene_id, says, MAX_SAYS])
 	if scene.has("budget"):
@@ -218,7 +221,14 @@ static func _check_initial_props(where: String, stage: StringName, props: Varian
 			problems.append(where + ": initial prop cannot move an anchored child: " + id)
 		if props[id].has("state"):
 			problems.append_array(_check_prop(where, stage, id, props[id]["state"]))
+		if props[id].has("angle"):
+			_append_issue(problems, where, PropHandling.angle_problem(_prop_definition(stage, id), float(props[id]["angle"])))
 	return problems
+
+
+static func _append_issue(problems: PackedStringArray, where: String, issue: String) -> void:
+	if not issue.is_empty():
+		problems.append(where + ": " + issue)
 
 
 static func _check_reach_prop(where: String, stage: StringName, step: Dictionary) -> PackedStringArray:

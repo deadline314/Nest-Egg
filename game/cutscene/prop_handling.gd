@@ -1,0 +1,95 @@
+class_name PropHandling
+extends RefCounted
+## 過場道具的拿法（NE-531）：撐開的傘不能橫躺或斜插，要握在傘桿上，傘面在拿傘的人頭頂上方。
+## 規則在 data/cutscene/prop_handling.json，依貼圖檔名比對；新增道具只加資料。
+## 靜態部分（角度、握點）由 CutsceneChecker.validate 檢查；播放中的部分（傘面對頭頂）由 held_problem 量實際畫面。
+
+const PATH := "res://data/cutscene/prop_handling.json"
+## 傘緣最低可以到頭頂往下頭高的這個比例（約到耳朵上緣）：側面看頭在傘下；再低就是傘面蓋住臉。
+const RIM_DROP := 0.3
+
+static var _rules: Dictionary = {}
+static var _loaded := false
+
+
+static func rules() -> Dictionary:
+	if not _loaded:
+		_loaded = true
+		var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH)) if FileAccess.file_exists(PATH) else null
+		if raw is Dictionary and raw.get("rules") is Dictionary:
+			_rules = raw["rules"]
+		else:
+			push_error("[PropHandling] %s 讀不到 rules，道具拿法不檢查" % PATH)
+	return _rules
+
+
+## 舞台圖層的拿法規則（貼圖檔名以規則的鍵結尾，例如 ch2_medic_transport__broken_umbrella.png）；沒有規則回傳空字典。
+static func rule(layer: Dictionary) -> Dictionary:
+	var file := str(layer.get("path", "")).get_file()
+	if file.is_empty():
+		return {}
+	for key: String in rules():
+		if file.ends_with(key) and rules()[key] is Dictionary:
+			return rules()[key]
+	return {}
+
+
+## 撐開的傘轉了 angle 弧度（舞台座標，0＝傘面朝上）是否太斜。
+static func angle_problem(layer: Dictionary, angle: float) -> String:
+	var found := rule(layer)
+	if found.is_empty() or str(found.get("kind", "")) != "open_umbrella":
+		return ""
+	var limit := float(found.get("max_tilt", 0.35))
+	var tilt := absf(wrapf(angle, -PI, PI))
+	if tilt > limit:
+		return "撐開的傘「%s」斜了 %.0f 度（上限 %.0f 度）：傘面要朝上，不能橫躺或斜插" % [layer.get("id", ""), rad_to_deg(tilt), rad_to_deg(limit)]
+	return ""
+
+
+## 拿傘的握點（原始貼圖像素）是否在傘桿上。
+static func grip_problem(layer: Dictionary, point: Vector2) -> String:
+	var found := rule(layer)
+	var shaft: Variant = found.get("shaft")
+	if not shaft is Array or (shaft as Array).size() != 4:
+		return ""
+	var rect := Rect2(float(shaft[0]), float(shaft[1]), float(shaft[2]) - float(shaft[0]), float(shaft[3]) - float(shaft[1]))
+	if not rect.has_point(point):
+		return "「%s」的握點 (%.1f, %.1f) 不在傘桿上（傘桿 x %.0f～%.0f、y %.0f～%.0f）" % [layer.get("id", ""), point.x, point.y, rect.position.x, rect.end.x, rect.position.y, rect.end.y]
+	return ""
+
+
+## 播放中、被演員拿著的傘：傘面要在拿傘的人頭頂上方、蓋住頭，且不能斜。holder 是演員所在的座標系。
+static func held_problem(layer: Dictionary, sprite: Node2D, actor: CutsceneActor, holder: Node2D) -> String:
+	var found := rule(layer)
+	if found.is_empty() or sprite == null or actor == null or actor.rig == null or not sprite.is_visible_in_tree():
+		return ""
+	var issue := angle_problem(layer, sprite.global_rotation)
+	if not issue.is_empty() or str(found.get("kind", "")) != "open_umbrella":
+		return issue
+	var head := head_span(actor, holder)
+	if not head.has_area():
+		return ""
+	var rim_raw: Array = found.get("canopy_rim", [0.0, 0.0])
+	var rim := StagePropBinding.new(sprite, Vector2(float(rim_raw[0]), float(rim_raw[1]))).stage_point(holder)
+	var name := str(layer.get("id", ""))
+	var lowest := head.position.y + head.size.y * RIM_DROP
+	if rim.y > lowest:
+		return "「%s」的傘緣在 y=%.1f，%s 的頭頂在 y=%.1f（傘緣最低到 y=%.1f）：傘面蓋住臉" % [name, rim.y, actor.name, head.position.y, lowest]
+	var half := float(found.get("canopy_half_width", 0.0)) * absf(sprite.global_scale.x) * 0.6
+	var center := head.get_center().x
+	if half > 0.0 and absf(rim.x - center) > half:
+		return "「%s」的傘面中心在 x=%.1f，%s 的頭在 x=%.1f：傘沒有撐在頭上" % [name, rim.x, actor.name, center]
+	return ""
+
+
+## 演員頭部（名稱含 head 的可見零件）在 holder 座標的外框。
+static func head_span(actor: CutsceneActor, holder: Node2D) -> Rect2:
+	var parts: Variant = actor.rig.get("_parts")
+	var box := Rect2()
+	var first := true
+	for part: Variant in parts if parts is Array else []:
+		if part is Node2D and (part as Node2D).is_visible_in_tree() and String((part as Node2D).name).begins_with("head"):
+			for point in CutsceneSeat._points(part as Node2D, holder):
+				box = Rect2(point, Vector2.ZERO) if first else box.expand(point)
+				first = false
+	return box

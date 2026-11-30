@@ -335,6 +335,13 @@ class Stage:
 				set_prop_visible(id, record["visible"])
 		return ""
 
+	## 正拿著這個道具的演員；沒人拿回傳 null。
+	func prop_holder(id: String) -> CutsceneActor:
+		for hold: StagePropHold in _held:
+			if hold.prop_id == id:
+				return hold.holder()
+		return null
+
 	func prop_held(id: String) -> bool:
 		for hold: StagePropHold in _held:
 			if hold.prop_id == id:

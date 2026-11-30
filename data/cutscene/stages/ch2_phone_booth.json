@@ -73,38 +73,38 @@
    "id": "egret_equipment_bag",
    "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__equipment_bag.png",
    "pos": [
-    261,
-    243.5
+    283.0,
+    224.1578947368421
    ],
    "scale": 0.2105263157894737,
    "source_width": 76,
    "filter": "linear",
    "glow": false,
    "visible": true,
-   "depth": "front",
+   "depth": "back",
    "lighting": "physical",
-   "support": "市集亭候位椅"
+   "support": "市集亭候位椅右端扶手"
   },
   {
    "kind": "sprite",
    "id": "egret_broken_umbrella",
    "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__broken_umbrella.png",
    "pos": [
-    293,
-    265
+    309.0,
+    197.0
    ],
-   "scale": 0.31810294968189706,
+   "scale": 0.198,
    "source_width": 364,
    "filter": "linear",
    "glow": false,
-   "visible": true,
+   "visible": false,
    "depth": "back",
    "lighting": "physical",
    "pivot": [
     177.5,
-    240.5
+    212.0
    ],
-   "support": "破傘斜靠候位椅的右緣"
+   "support": "凜的手（握傘桿）"
   }
  ],
  "furniture": [
