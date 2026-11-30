@@ -1179,6 +1179,7 @@ func _create_prop(spawn: Dictionary) -> Node2D:
 	if resource is PortalData:
 		var portal := Portal.new()
 		portal.configure(resource as PortalData, cell)
+		portal.area_id = String(data.id)
 		return portal
 	if resource is BreakableData:
 		for problem in (resource as BreakableData).validate():

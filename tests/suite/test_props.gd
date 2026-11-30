@@ -53,6 +53,7 @@ func run() -> void:
 	await _test_latch_door()
 	await _test_latch_door_persists()
 	await _test_latch_door_main_routes()
+	await _test_doors()
 	_test_mechanic_placements()
 	await _test_hazard_avoidance()
 	await _test_steam_blocks_sight()
@@ -1790,3 +1791,110 @@ func _test_staged_entrance() -> void:
 	await end_level(level)
 	var broken := StagedEntrance.parse([{"cell": [1, 2]}, "x"], "test_staged_bad")
 	check(broken.is_empty(), "malformed staged entries are skipped so the enemy spawns as usual")
+
+
+## BG-84：每一種門的外觀讀得到、每個有門的區域都分得到一種；三種狀態各有一個只有它有的形狀記號；
+## 門板開關給別的系統用（開、關、開度、訊號），「減少動態」時直接到位；閘門與門閂門也一樣。
+func _test_doors() -> void:
+	DoorLooks.reload()
+	for look_id in DoorLooks.ids():
+		var look := DoorLooks.look(look_id)
+		check(not look.is_empty(), "door look %s loads its frame and leaf" % look_id)
+		if look.is_empty():
+			continue
+		var opening: Rect2 = look["opening"]
+		check(opening.position.x > 0.0 and opening.position.y > 0.0 and opening.end.x < 1.0 and opening.end.y <= 1.0 and opening.size.x > 0.3 and opening.size.y > 0.5,
+			"door look %s has its doorway inside the frame: %s" % [look_id, opening])
+	for part_id in ["shutter", "bulkhead"]:
+		check(not DoorLooks.part(part_id).is_empty(), "gate parts %s load" % part_id)
+	for area in ["ch1_pawnshop", "ch3_office_hall", "ch1_warehouse", "ch4_factory_work", "ch6_recording_booth"]:
+		check(not DoorLooks.for_area(area).is_empty(), "area %s gets a door look" % area)
+	check(DoorLooks.for_area("ch1_pawnshop")["id"] == "wood" and DoorLooks.for_area("ch3_office_hall")["id"] == "office" and DoorLooks.for_area("ch1_warehouse")["id"] == "steel",
+		"door looks follow the area")
+	var level := await start_level(level_data())
+	var doors := {}
+	for state: StringName in [Portal.STATE_OPEN, Portal.STATE_LOCKED, Portal.STATE_STORY]:
+		var data := PortalData.new()
+		data.id = StringName("bg84_" + String(state))
+		data.width = 32
+		data.height = 68
+		if state != Portal.STATE_LOCKED:
+			data.target_level = "res://data/levels/ch1_street.tres"
+		if state == Portal.STATE_STORY:
+			data.requires_flag = &"bg84_story_not_yet"
+		var portal := Portal.new()
+		portal.configure(data, Vector2i(10, 10))
+		portal.area_id = "ch4_factory_work"
+		portal.position = Vector2(200 + doors.size() * 60, 300)
+		level.add_child(portal)
+		doors[state] = portal
+	await frames(2)
+	var marks := {}
+	for state: StringName in doors:
+		var portal: Portal = doors[state]
+		check(portal.door_state() == state and portal._leaf != null and portal._art != null, "door %s builds a frame and a leaf and reports its state" % state)
+		marks[state] = portal.state_marks()
+	check(_door_marks_distinct(marks), "each door state has a shape only it carries: %s" % [marks])
+	var stripped := marks.duplicate(true)
+	stripped[Portal.STATE_LOCKED]["bar"] = false
+	check(not _door_marks_distinct(stripped), "a locked door without its bar fails the state check")
+	# 開與關：給別的系統用，有過程；減少動態時直接到位。
+	var door: Portal = doors[Portal.STATE_LOCKED]
+	var moved: Array[bool] = []
+	door.door_moved.connect(func(opening: bool) -> void: moved.append(opening))
+	Settings.set_reduce_ui_motion(false)
+	door.open_door()
+	await runner.get_tree().create_timer(Portal.DOOR_TIME * 0.4).timeout
+	check(door.is_door_open() and door.door_openness() > 0.0 and door.door_openness() < 1.0 and moved == [true], "open_door animates the leaf and reports it: %.2f" % door.door_openness())
+	await runner.get_tree().create_timer(Portal.DOOR_TIME + 0.3).timeout
+	check(is_equal_approx(door.door_openness(), 1.0) and door._leaf.scale.x < (door._opening.size.x / door._leaf.texture.get_size().x) * 0.5, "the leaf swings in towards its hinge")
+	check(not door.state_marks()["bar"], "an opened door no longer shows its bar")
+	Settings.set_reduce_ui_motion(true)
+	door.close_door()
+	check(is_equal_approx(door.door_openness(), 0.0) and not door.is_door_open() and moved == [true, false], "reduce motion closes the door at once")
+	door.open_door(true)
+	check(is_equal_approx(door.door_openness(), 1.0), "an instant open lands fully open")
+	Settings.set_reduce_ui_motion(false)
+	# 閘門：同樣的介面，開了換成黃燈加箭頭。
+	var gate_data := load(GATE_PATH) as MechanismData
+	var gate := Gate.new()
+	gate.configure(gate_data, Vector2i(30, 10), 16)
+	gate.position = Vector2(500, 300)
+	level.add_child(gate)
+	await frames(2)
+	check(gate._housing != null and gate._curtain != null and gate._bar != null, "a gate builds its housing, curtain and bottom bar")
+	check(gate.state_marks()["lamp_red"] and not gate.state_marks()["arrow"], "a closed gate shows a red lamp")
+	gate.open()
+	await runner.get_tree().create_timer(1.0 / Gate.SLIDE_SPEED + 0.3).timeout
+	check(gate.is_open and is_equal_approx(gate.openness(), 1.0) and gate.state_marks()["arrow"] and not gate._curtain.visible, "an opened gate rolls its curtain into the housing and shows the arrow")
+	gate.close(true)
+	check(not gate.is_open and is_equal_approx(gate.openness(), 0.0), "an instant close drops the gate at once")
+	var latch := Gate.new()
+	latch.configure(load(LATCH_PATH) as MechanismData, Vector2i(40, 10), 16)
+	latch.position = Vector2(560, 300)
+	level.add_child(latch)
+	await frames(2)
+	check(latch._slab != null and latch._bolt != null and latch.state_marks()["bolt"], "a latch door shows a slab and its bolt on the latch side")
+	var bolt_left := latch._bolt.position.x
+	var bolt_right := bolt_left + latch._bolt.texture.get_size().x * latch._bolt.scale.x
+	var half := latch._size.x * 0.5
+	check(bolt_right > half + 1.0 if latch.data.latch_side > 0 else bolt_left < -half - 1.0, "the bolt sticks out past the door edge on the latch side: %.1f..%.1f" % [bolt_left, bolt_right])
+	await end_level(level)
+
+
+## 三種狀態各自至少有一個別的狀態沒有的記號，燈的組合也彼此不同。
+static func _door_marks_distinct(marks: Dictionary) -> bool:
+	for state: StringName in marks:
+		var own: Dictionary = marks[state]
+		var unique := false
+		for key: String in own:
+			if not own[key] or key.begins_with("lamp"):
+				continue
+			var shared := false
+			for other: StringName in marks:
+				if other != state and (marks[other] as Dictionary).get(key, false):
+					shared = true
+			unique = unique or not shared
+		if not unique:
+			return false
+	return true

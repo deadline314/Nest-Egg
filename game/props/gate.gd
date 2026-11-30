@@ -2,6 +2,12 @@ class_name Gate
 extends StaticBody2D
 ## 閘門：擋路。同頻道的開關啟動時打開（滑進天花板），關閉時放下。原點在底邊中點。
 ## 門閂門（MechanismData.latch_side，NE-430）：站在門閂那一側按互動鍵拉開，之後一直開著（回頭的捷徑）；另一側只看到一句提示。
+## 外觀（BG-84）：捲門有兩側導軌、上方捲軸箱、門簾（平鋪）與底部橫桿，開時捲進箱子裡；門閂門是厚重的隔艙門板，
+## 閂那一側有托架與閂桿，另一側是平的；開時閂先滑開、門板再升起。開關緩入緩出，「減少動態」時直接到位。
+## 狀態燈在捲軸箱或門楣上：關著是紅燈，開了是黃燈加一個往上的箭頭。別的系統用 open()、close()、openness() 操作。
+
+## 門開始打開（true）或關上（false）。
+signal moved(opening: bool)
 
 const SLIDE_SPEED := 3.0
 ## 門閂門：離門多近（水平，從門邊算起；垂直，從門底算起）可以拉門閂。
@@ -9,6 +15,12 @@ const LATCH_REACH := Vector2(30.0, 48.0)
 const LATCH_PROMPT_RANGE := Vector2(64.0, 64.0)
 const LATCH_STEEL := Color("8796a6")
 const LATCH_DARK := Color("2a3038")
+## 捲軸箱與門檻的高度、捲軸箱比門寬出多少、導軌寬（世界像素）；門閂在開門過程的前幾成先滑開。
+const HOUSING_H := 10.0
+const HOUSING_OVERHANG := 3.0
+const SILL_H := 2.0
+const RAIL_W := 2.0
+const BOLT_PHASE := 0.3
 
 var data: MechanismData
 var cell := Vector2i.ZERO
@@ -24,6 +36,14 @@ var _time := 0.0
 var _art: Sprite2D
 var _player_ref := PlayerRef.new()
 var _on_latch_side := true
+## 生成的外觀零件（DoorLooks.part）：空字典＝舊的平鋪捲門畫法。
+var _parts: Dictionary = {}
+var _curtain: Sprite2D
+var _bar: Sprite2D
+var _housing: Sprite2D
+var _slab: Sprite2D
+var _bolt: Sprite2D
+var _frame: _GateFrame
 
 
 func configure(p_data: MechanismData, p_cell: Vector2i, tile_size: int) -> void:
@@ -45,7 +65,7 @@ func _ready() -> void:
 		set_process(false)
 		return
 	LightKit.mark_emissive(self)
-	_art = FixtureArt.attach(self, &"gate_shutter", Vector2(-_size.x * 0.5, -_size.y), _size, true)
+	_build_look()
 	collision_layer = Layers.WORLD
 	collision_mask = 0
 	var shape := RectangleShape2D.new()
@@ -90,6 +110,7 @@ func _process(delta: float) -> void:
 	var target := 1.0 if is_open else 0.0
 	if not is_equal_approx(_openness, target) or not is_open:
 		_openness = move_toward(_openness, target, SLIDE_SPEED * delta)
+		_place_parts()
 		queue_redraw()
 
 
@@ -170,12 +191,118 @@ func _set_open(open: bool, silent: bool) -> void:
 	# 說明講的是「為什麼關著」，打開後就收起。
 	if _prompt != null:
 		_prompt.enabled = not open
-	if silent:
+	if silent or Settings.get_reduce_ui_motion():
 		_openness = 1.0 if open else 0.0
+		_place_parts()
 		queue_redraw()
-	else:
+	if not silent:
 		Sfx.play(&"gate", -3.0)
 		Feel.play(&"gate_open")
+		moved.emit(open)
+
+
+## 給別的系統用：打開、關上（instant 直接到位、不出聲），與目前開了幾成（0 關、1 全開）。不經過頻道與門閂的規則。
+func open(instant := false) -> void:
+	_set_open(true, instant)
+
+
+func close(instant := false) -> void:
+	_set_open(false, instant)
+
+
+func openness() -> float:
+	return _openness
+
+
+## 狀態的形狀記號（自動檢查用）：關著＝紅燈；開了＝黃燈加往上的箭頭；門閂門另有閂那一側的閂桿。
+func state_marks() -> Dictionary:
+	return {"lamp_red": not is_open, "arrow": is_open, "bolt": data != null and data.is_latch_door() and _openness < BOLT_PHASE,
+		"housing": _housing != null or _slab != null}
+
+
+func _build_look() -> void:
+	_parts = DoorLooks.part("bulkhead" if data.is_latch_door() else "shutter")
+	if _parts.is_empty():
+		_art = FixtureArt.attach(self, &"gate_shutter", Vector2(-_size.x * 0.5, -_size.y), _size, true)
+		return
+	_frame = _GateFrame.new()
+	_frame.owner_gate = self
+	_frame.show_behind_parent = true
+	add_child(_frame)
+	if data.is_latch_door():
+		_slab = _part_sprite(_parts["slab"], "Slab")
+		_bolt = _part_sprite(_parts["bolt"], "Bolt")
+		_bolt.show_behind_parent = false
+		_bolt.flip_h = data.latch_side < 0
+	else:
+		_curtain = _part_sprite(_parts["tile"], "Curtain")
+		_curtain.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+		_curtain.region_enabled = true
+		_bar = _part_sprite(_parts["bar"], "BottomBar")
+	# 捲軸箱蓋在門簾上面（門簾捲進去）。
+	_housing = _part_sprite(_parts["housing"], "Housing")
+	_housing.show_behind_parent = false
+	_place_parts()
+
+
+func _part_sprite(texture: Texture2D, node_name: String) -> Sprite2D:
+	var sprite := Sprite2D.new()
+	sprite.name = node_name
+	sprite.texture = texture
+	sprite.centered = false
+	sprite.show_behind_parent = true
+	add_child(sprite)
+	return sprite
+
+
+func _housing_rect() -> Rect2:
+	return Rect2(-_size.x * 0.5 - HOUSING_OVERHANG, -_size.y, _size.x + HOUSING_OVERHANG * 2.0, HOUSING_H)
+
+
+## 依開度擺零件：捲門的門簾從捲軸箱底往下鋪到底部橫桿；門閂門的閂先滑開，門板再整片升進門楣。
+func _place_parts() -> void:
+	if _parts.is_empty():
+		return
+	var t := smoothstep(0.0, 1.0, _openness)
+	var housing := _housing_rect()
+	_fit(_housing, housing)
+	var top := housing.end.y
+	if _slab != null:
+		var rise := smoothstep(0.0, 1.0, clampf((_openness - BOLT_PHASE) / (1.0 - BOLT_PHASE), 0.0, 1.0))
+		var slab_h := _size.y - HOUSING_H - SILL_H
+		var visible_h := slab_h * (1.0 - rise)
+		_slab.region_enabled = true
+		var tex := _slab.texture.get_size()
+		_slab.region_rect = Rect2(0.0, tex.y * rise, tex.x, maxf(0.01, tex.y * (1.0 - rise)))
+		_slab.visible = visible_h > 0.3
+		_fit(_slab, Rect2(-_size.x * 0.5, top, _size.x, maxf(0.01, visible_h)))
+		# 閂：半個門寬長，插進閂那一側的門框；開門的前三成往門板裡縮。
+		var slide := smoothstep(0.0, 1.0, clampf(_openness / BOLT_PHASE, 0.0, 1.0))
+		var side := float(data.latch_side)
+		var bolt_w := _size.x * 1.25
+		var bolt_h := maxf(3.0, bolt_w * _bolt.texture.get_size().y / _bolt.texture.get_size().x)
+		var reach := bolt_w * 0.55 * (1.0 - slide)
+		var x := (_size.x * 0.5 - bolt_w + reach) if side > 0 else (-_size.x * 0.5 - reach)
+		_fit(_bolt, Rect2(x, -_size.y * 0.5 - bolt_h * 0.5, bolt_w, bolt_h))
+		_bolt.visible = _slab.visible
+	else:
+		var bar_h := _size.x * _bar.texture.get_size().y / _bar.texture.get_size().x
+		var bottom := lerpf(-SILL_H, top + bar_h, t)
+		var curtain_h := maxf(0.0, bottom - bar_h - top)
+		var texel := _curtain.texture.get_size().x / _size.x
+		_curtain.region_rect = Rect2(0.0, -curtain_h * texel, _curtain.texture.get_size().x, maxf(0.01, curtain_h * texel))
+		_curtain.position = Vector2(-_size.x * 0.5, top)
+		_curtain.scale = Vector2.ONE / texel
+		_curtain.visible = curtain_h > 0.3
+		_fit(_bar, Rect2(-_size.x * 0.5, bottom - bar_h, _size.x, bar_h))
+	if _frame != null:
+		_frame.queue_redraw()
+
+
+static func _fit(sprite: Sprite2D, rect: Rect2) -> void:
+	var size := sprite.region_rect.size if sprite.region_enabled else sprite.texture.get_size()
+	sprite.position = rect.position
+	sprite.scale = rect.size / Vector2(maxf(0.01, size.x), maxf(0.01, size.y))
 
 
 func state_key() -> String:
@@ -194,6 +321,9 @@ func restore_state(state: Variant) -> void:
 
 
 func _draw() -> void:
+	if not _parts.is_empty():
+		_draw_state()
+		return
 	# 閘板往上收：打開時只剩頂端一小段。
 	var visible_height := lerpf(_size.y, 6.0, _openness)
 	var rect := Rect2(Vector2(-_size.x * 0.5, -_size.y), Vector2(_size.x, visible_height))
@@ -232,3 +362,46 @@ func _draw_latch(closed: float) -> void:
 	var start := edge - side * 6.0
 	draw_line(Vector2(start, y), Vector2(start + side * (6.0 + reach), y), bolt, 2.0)
 	draw_line(Vector2(start + side * 2.0, y), Vector2(start + side * 2.0, y + 4.0), bolt, 2.0)
+
+
+## 捲軸箱正面的狀態燈（自發光）：關著是紅燈；開了是黃燈加一個往上的小箭頭（慢慢起伏、不閃）。
+## 兩側導軌內緣各一條頻道顏色的細亮線（和開關同色，暗處也找得到門、知道哪個開關管它），開了以後變暗。
+func _draw_state() -> void:
+	var rail_glow := Color(LightKit.glow(data.color, 1.1), lerpf(0.55, 0.15, _openness))
+	var top := -_size.y + HOUSING_H
+	for side in [-1.0, 1.0]:
+		var x: float = side * (_size.x * 0.5 + 0.2)
+		draw_line(Vector2(x, top + 1.0), Vector2(x, -SILL_H - 1.0), rail_glow, 0.6)
+	var housing := _housing_rect()
+	var c := Vector2(0.0, housing.position.y + housing.size.y * 0.5)
+	var r := Vector2(2.6, 1.3)
+	var color := Palette.NEON_YELLOW if is_open else Palette.DANGER.darkened(0.1)
+	draw_rect(Rect2(c - r, r * 2.0), LightKit.glow(color, 1.5))
+	if is_open:
+		var bob := 0.0 if Settings.get_reduce_ui_motion() else 0.6 * sin(_time * 2.2)
+		var y := housing.end.y + 3.5 + bob
+		draw_polyline(PackedVector2Array([Vector2(-2.4, y + 1.6), Vector2(0.0, y - 0.6), Vector2(2.4, y + 1.6)]), Color(LightKit.glow(Palette.NEON_YELLOW, 1.2), 0.8), 0.8)
+
+
+## 門框：兩側導軌與地上的門檻（受光，墊在門簾後面），讓門像嵌在牆與地板裡，而不是一片立著的板子。
+class _GateFrame:
+	extends Node2D
+
+	const STEEL := Color("3a414b")
+	const STEEL_LIGHT := Color("66707c")
+
+	var owner_gate: Gate
+
+	func _draw() -> void:
+		if owner_gate == null:
+			return
+		var size := owner_gate._size
+		var top := -size.y + HOUSING_H
+		for side in [-1.0, 1.0]:
+			var x: float = side * (size.x * 0.5 + RAIL_W * 0.5)
+			var rail := Rect2(x - RAIL_W * 0.5, top, RAIL_W, size.y - HOUSING_H)
+			draw_rect(rail, STEEL)
+			draw_line(Vector2(rail.position.x + 0.3, rail.position.y), Vector2(rail.position.x + 0.3, rail.end.y), STEEL_LIGHT, 0.5)
+		var sill := Rect2(-size.x * 0.5 - RAIL_W - 1.0, -SILL_H, size.x + RAIL_W * 2.0 + 2.0, SILL_H)
+		draw_rect(sill, STEEL.darkened(0.2))
+		draw_line(sill.position, Vector2(sill.end.x, sill.position.y), STEEL_LIGHT, 0.5)

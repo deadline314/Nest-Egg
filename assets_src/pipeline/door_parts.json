@@ -1,0 +1,228 @@
+{
+ "props": [
+  {
+   "id": "door_parts__steel_frame",
+   "scene": "door_parts",
+   "seed": 8401,
+   "fit": "keep",
+   "texture_scale": 10,
+   "alpha_floor": 0.3,
+   "normal": {
+    "profile": "pillow"
+   },
+   "prompt": "An empty heavy steel door frame built into a wall, seen straight from the front: two thick dark grey steel side jambs and a deep steel lintel across the top held by hex bolts, scuffed paint and rust streaks running down from the bolts, a worn ribbed metal threshold plate across the bottom, a small square lamp housing bolted to the middle of the lintel with its lens dark, the doorway inside the frame is a completely empty opening filled with flat pitch black darkness, there is no door leaf at all, proportions about seven wide to fifteen tall.",
+   "anchor": {
+    "size": [
+     32.0,
+     68.0
+    ]
+   },
+   "new": {
+    "display_name": "鋼門框",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "door_parts__steel_leaf",
+   "scene": "door_parts",
+   "seed": 8402,
+   "fit": "keep",
+   "texture_scale": 10,
+   "normal": {
+    "profile": "pillow"
+   },
+   "prompt": "A single closed steel door leaf on its own, seen straight from the front, with no frame and no wall around it: dented dark teal-grey painted sheet steel with two faint horizontal stiffener ridges, a small square wired-glass window near the top, a heavy lever handle and lock plate on the right side, a darker scuffed kick plate along the bottom, a few rivets, rust streaks and chipped paint at the edges, flat rectangular slab, proportions about two wide to five tall.",
+   "anchor": {
+    "size": [
+     22.0,
+     55.0
+    ]
+   },
+   "new": {
+    "display_name": "鋼門板",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "door_parts__wood_frame",
+   "scene": "door_parts",
+   "seed": 8403,
+   "fit": "keep",
+   "texture_scale": 10,
+   "alpha_floor": 0.3,
+   "normal": {
+    "profile": "pillow"
+   },
+   "prompt": "An empty old wooden door frame built into a wall, seen straight from the front: chunky painted wooden jambs and lintel with dark green paint peeling to bare brown wood, a narrow transom bar under the lintel, a small round lamp fitting on the lintel with its bulb dark, one worn concrete step as the threshold, the doorway inside the frame is a completely empty opening filled with flat pitch black darkness, there is no door leaf at all, proportions about seven wide to fifteen tall.",
+   "anchor": {
+    "size": [
+     32.0,
+     68.0
+    ]
+   },
+   "new": {
+    "display_name": "木門框",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "door_parts__wood_leaf",
+   "scene": "door_parts",
+   "seed": 8404,
+   "fit": "keep",
+   "texture_scale": 10,
+   "normal": {
+    "profile": "pillow"
+   },
+   "prompt": "A single closed old wooden door leaf on its own, seen straight from the front, with no frame and no wall around it: four recessed panels, faded teal-green paint peeling at the corners to bare brown wood, a brass round knob and keyhole on the right side, a dented metal kick plate along the bottom, a narrow brass mail slot in the middle, flat rectangular slab, proportions about two wide to five tall.",
+   "anchor": {
+    "size": [
+     22.0,
+     55.0
+    ]
+   },
+   "new": {
+    "display_name": "木門板",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "door_parts__office_frame",
+   "scene": "door_parts",
+   "seed": 8405,
+   "fit": "keep",
+   "texture_scale": 10,
+   "alpha_floor": 0.3,
+   "normal": {
+    "profile": "pillow"
+   },
+   "prompt": "An empty modern brushed aluminium door frame built into an office wall, seen straight from the front: slim silver-grey anodised jambs and a thicker header box across the top that houses a sliding door track, a small dark lamp window in the middle of the header, a small black card reader box mounted on the right jamb, a flat steel threshold strip at the bottom, slightly scuffed, the doorway inside the frame is a completely empty opening filled with flat pitch black darkness, there is no door at all, proportions about seven wide to fifteen tall.",
+   "anchor": {
+    "size": [
+     32.0,
+     68.0
+    ]
+   },
+   "new": {
+    "display_name": "辦公室門框",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "door_parts__office_leaf",
+   "scene": "door_parts",
+   "seed": 8406,
+   "fit": "keep",
+   "texture_scale": 10,
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "A single closed sliding office door leaf on its own, seen straight from the front, with no frame and no wall around it: a slim brushed aluminium frame around a large pane of pale blue-grey frosted glass with a soft diagonal reflection, a horizontal frosted band at eye level, a long vertical steel pull handle on the left edge, a thin dark rubber seal along the bottom, flat rectangular slab, proportions about two wide to five tall.",
+   "anchor": {
+    "size": [
+     22.0,
+     55.0
+    ]
+   },
+   "new": {
+    "display_name": "辦公室門板",
+    "category": "scene"
+   },
+   "grade": {
+    "brightness": 0.74,
+    "saturation": 1.0,
+    "contrast": 1.08,
+    "gamma": 1.0,
+    "tint": [
+     0.95,
+     1.0,
+     1.04
+    ]
+   }
+  },
+  {
+   "id": "door_parts__shutter",
+   "scene": "door_parts",
+   "seed": 8411,
+   "fit": "keep",
+   "texture_scale": 10,
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "A section of a heavy steel roller shutter curtain seen straight from the front, with no frame and no wall around it: many identical evenly spaced horizontal interlocking galvanised steel slats with a row of small vent slots, dull blue-grey metal with grime and a few rust streaks, at the very bottom one thick steel bottom bar painted with diagonal yellow and black hazard stripes and a black rubber seal under it, flat rectangular panel, proportions about one wide to three tall.",
+   "anchor": {
+    "size": [
+     16.0,
+     48.0
+    ]
+   },
+   "new": {
+    "display_name": "捲門門簾",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "door_parts__housing",
+   "scene": "door_parts",
+   "seed": 8412,
+   "fit": "keep",
+   "texture_scale": 10,
+   "normal": {
+    "profile": "pillow"
+   },
+   "prompt": "A steel roller shutter housing box on its own, seen straight from the front, with no wall around it: a long boxy dark grey sheet steel cover with a slightly rounded front, bolted end caps on both short sides, a small square lamp window in the middle with its lens dark, grime and thin rust drips, proportions about two wide to one tall.",
+   "anchor": {
+    "size": [
+     22.0,
+     10.0
+    ]
+   },
+   "new": {
+    "display_name": "捲軸箱",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "door_parts__bulkhead",
+   "scene": "door_parts",
+   "seed": 8413,
+   "fit": "keep",
+   "texture_scale": 10,
+   "normal": {
+    "profile": "pillow"
+   },
+   "prompt": "A tall narrow heavy steel vertical-lift bulkhead door panel on its own, seen straight from the front, with no frame and no wall around it: thick riveted blue-grey steel plate with two vertical reinforcement ribs and rows of rivets along both edges, one worn yellow painted band across the middle, scratches, grime along the bottom edge, flat rectangular slab, proportions about one wide to six tall.",
+   "anchor": {
+    "size": [
+     16.0,
+     84.0
+    ]
+   },
+   "new": {
+    "display_name": "隔艙門板",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "door_parts__bolt",
+   "scene": "door_parts",
+   "seed": 8415,
+   "fit": "width",
+   "texture_scale": 10,
+   "normal": {
+    "profile": "cylinder_h"
+   },
+   "prompt": "Only a heavy steel barrel door bolt and nothing else, seen straight from the front: one long thick round steel rod lying perfectly horizontal, held by two small square steel brackets with screw heads, a short bent drop handle hanging down from the middle of the rod, worn grey metal with oil stains, no backing plate, no wall, no board behind it, long and thin, proportions about three wide to one tall.",
+   "anchor": {
+    "size": [
+     15.0,
+     5.0
+    ]
+   },
+   "new": {
+    "display_name": "門閂",
+    "category": "scene"
+   }
+  }
+ ]
+}
