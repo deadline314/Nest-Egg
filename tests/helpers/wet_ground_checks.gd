@@ -67,6 +67,15 @@ static func _check_level(suite: TestSuite) -> void:
 		for i in count:
 			found = found or WeatherLights.positions[i].distance_to(Vector4(lamp.global_position.x, lamp.global_position.y, WeatherLights.positions[i].z, WeatherLights.positions[i].w)) < 40.0
 		suite.check(count > 0 and found, "lights near the camera are handed to the wet ground and the rain (%d lights)" % count)
+	# 面光源（掛在擺設上的招牌、燈箱）的倒影和發光體一樣寬；一般的燈是細的。
+	var sign_width := 0.0
+	for node in level.get_tree().get_nodes_in_group(LightKit.SCENE_LIGHTS):
+		var light := node as PointLight2D
+		if light != null and light.get_parent() is PropNode:
+			sign_width = maxf(sign_width, WeatherLights.source_width(light))
+	suite.check(sign_width > 8.0, "lights on props (signs, light boxes) report how wide they glow, so their reflection is as wide (%.0f px)" % sign_width)
+	if lamp != null:
+		suite.check(WeatherLights.source_width(lamp._light) == 0.0, "a plain lamp keeps the thin reflection")
 	rain._update(FRAME)
 	suite.check(int((rain._materials[RainLayer.NEAR_LAYER] as ShaderMaterial).get_shader_parameter(&"light_count")) == WeatherLights.count, "the rain shader gets the same lights, so drops in a lamp's cone glow a little")
 	# 雨霧：雨讓地面霧變濃，最多 1.5 倍。

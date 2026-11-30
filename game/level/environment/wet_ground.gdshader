@@ -26,7 +26,7 @@ uniform int columns = 0;
 uniform vec4 stops[16];
 uniform int stop_count = 0;
 uniform vec4 lights[12];        // x、y、半徑、亮度
-uniform vec4 light_colors[12];
+uniform vec4 light_colors[12];  // rgb＝顏色，a＝發光體的寬度（像素，0＝一般的燈）
 uniform int light_count = 0;
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear, repeat_disable;
 
@@ -80,7 +80,8 @@ void fragment() {
 				continue;
 			}
 			float near_floor = 1.0 - clamp(height / (l.z * 1.6), 0.0, 1.0);
-			float half_width = 1.2 + l.z * 0.005;
+			// 面光源（招牌、燈箱）的倒影和它一樣寬（略窄一點，邊緣淡出）；一般的燈是一條細光。
+			float half_width = max(1.2 + l.z * 0.005, light_colors[i].a * 0.42);
 			float dx = x - l.x + wobble * sin(v_world.y * 0.8 + clock * 2.3 + float(i)) * 0.9;
 			float across = 1.0 - smoothstep(half_width * 0.25, half_width, abs(dx));
 			float pieces = mix(1.0, smoothstep(-0.2, 0.4, ripple + sin(v_world.y * 0.45 + float(i) * 1.7)), break_up * 0.7);
