@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=22 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="15_lighting_zone"]
 [ext_resource type="Resource" path="res://data/lighting/warehouse_interior.tres" id="16_warehouse_interior"]
 [ext_resource type="Resource" path="res://data/environment/themes/ch1_vault.tres" id="17_ch1_vault"]
+[ext_resource type="Resource" path="res://data/weapon_grants/ch1_rifle.tres" id="18_ch1_rifle"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_portal_data")
@@ -82,6 +83,7 @@ legend = Dictionary[String, Resource]({
 "ε": ExtResource("12_ch1_enc_warehouse_vault"),
 "η": ExtResource("13_ch1_enc_warehouse_walkway"),
 "σ": ExtResource("14_steam_valve"),
+"⇶": ExtResource("18_ch1_rifle"),
 "↞": SubResource("Resource_2")
 })
 hints = PackedStringArray("資料盤在保險箱裡，拿到了就從上層通道出去。", "往左上瞄，看清楚踏板在哪再跳。", "拿到盤後，在空中再按一次 {jump} 跳上高台。掉下來也沒關係，這裡可以重跳。")

@@ -237,6 +237,24 @@ func set_ammo(slot: int, mag: int, reserve: int) -> void:
 # 存檔
 # ---------------------------------------------------------------------------
 
+## 在一份裝備快照裡加上一把武器（NE-433：撿到的武器寫進檢查點）。快照的其他欄位（例如消耗品）原樣保留；
+## 已經有這把就原樣回傳；加入的規則與實際撿起時相同（有空位就加、滿了取代最後一把非主武器），手上拿的仍是原本那把。
+static func snapshot_with(snapshot: Dictionary, weapon: WeaponData, default_primary: WeaponData) -> Dictionary:
+	var result := snapshot.duplicate(true)
+	if weapon == null:
+		return result
+	var temp := Loadout.new()
+	temp.restore(snapshot, default_primary)
+	if temp.find_slot(weapon.id) >= 0:
+		return result
+	var holding := temp.active_slot
+	temp.active_slot = PRIMARY
+	temp.equip(weapon)
+	temp.active_slot = holding if holding < temp.slot_count() else PRIMARY
+	result.merge(temp.snapshot(), true)
+	return result
+
+
 func snapshot() -> Dictionary:
 	var paths: Array[String] = []
 	for weapon in _bases:

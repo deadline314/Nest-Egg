@@ -146,7 +146,7 @@ static func _area(index: QuestMapIndex, path: String) -> Dictionary:
 			var portal := res as PortalData
 			stops.append((spawn["position"] as Vector2).x)
 			exits.append({"to": portal.target_level, "flag": String(portal.requires_flag), "style": portal.style, "cell": spawn["cell"]})
-		elif res is CreditPileData or res is ConsumableData or res is StoryItemData or res is WeaponData:
+		elif res is CreditPileData or res is ConsumableData or res is StoryItemData or res is WeaponData or res is WeaponGrantData:
 			purpose.append("拾取")
 		elif res is NpcData:
 			purpose.append("人物")

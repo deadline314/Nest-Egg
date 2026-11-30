@@ -129,9 +129,9 @@ func add_area(data: LevelData, path := "") -> void:
 		elif resource is MechanismData and resource.kind == MechanismData.Kind.GATE:
 			marker["kind"] = "gate"
 			marker["text"] = resource.hint if not resource.hint.is_empty() else "查看%s的開啟條件。" % resource.display_name
-		elif resource is WeaponData or resource is ConsumableData or resource is StoryItemData or resource is CreditPileData:
+		elif resource is WeaponData or resource is WeaponGrantData or resource is ConsumableData or resource is StoryItemData or resource is CreditPileData:
 			marker["kind"] = "pickup"
-			marker["text"] = "在這裡拾取%s。" % ("信用點" if resource is CreditPileData else resource.display_name)
+			marker["text"] = "在這裡拾取%s。" % ("信用點" if resource is CreditPileData else (resource.weapon.display_name if resource is WeaponGrantData else resource.display_name))
 		elif resource is BreakableData and resource.look == BreakableData.Look.WALL:
 			marker["kind"] = "secret_wall"
 			marker["text"] = resource.hint
@@ -209,7 +209,7 @@ func marker_text(marker: Dictionary, flags: Dictionary, language := StoryLocale.
 		"pickup":
 			if resource == null:
 				return _marker_copy(["在這裡拾取回復道具。", "ここで回復アイテムを入手できます。", "Pick up a healing item here."], language)
-			var name: String = _marker_copy(["信用點", "クレジット", "credits"], language) if resource is CreditPileData else resource.display_name
+			var name: String = _marker_copy(["信用點", "クレジット", "credits"], language) if resource is CreditPileData else (resource.weapon.display_name_for(language) if resource is WeaponGrantData and resource.weapon != null else resource.display_name)
 			return _marker_copy(["在這裡拾取%s。", "ここで%sを入手できます。", "Pick up %s here."], language) % name
 	return InputBindings.format(str(marker["text"]))
 

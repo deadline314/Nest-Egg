@@ -300,6 +300,15 @@ func set_checkpoint(position: Vector2, loadout_snapshot: Dictionary, world_snaps
 	request_story_save()
 
 
+## 撿到的武器是長久的取得（NE-433）：加進檢查點與本區起點的裝備快照。持久區域裡撿過的道具不會再出現，
+## 死在撿到之前的檢查點、或殘機用盡退回區域起點時，都要帶著這把槍。彈藥照快照當時的數量，電話亭會補滿。
+func keep_weapon(weapon: WeaponData, default_primary: WeaponData) -> void:
+	if weapon == null or weapon.resource_path.is_empty():
+		return
+	checkpoint_loadout = Loadout.snapshot_with(checkpoint_loadout, weapon, default_primary)
+	level_start_loadout = Loadout.snapshot_with(level_start_loadout, weapon, default_primary)
+
+
 func clear_checkpoint() -> void:
 	has_checkpoint = false
 	checkpoint_position = Vector2.ZERO

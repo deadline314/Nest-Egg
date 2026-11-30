@@ -72,7 +72,7 @@ static func area(data: LevelData, layout: LevelLayout, scene_lines: Callable, en
 					result["puzzles"] += FLOOD_PIT_SECONDS
 			if mech.start_scene != &"":
 				result["bubbles"] += float(scene_lines.call(mech.start_scene)) * BUBBLE_LINE_SECONDS
-		elif res is ConsumableData or res is StoryItemData or res is CreditPileData or res is WeaponData:
+		elif res is ConsumableData or res is StoryItemData or res is CreditPileData or res is WeaponData or res is WeaponGrantData:
 			result["pickups"] += PICKUP_SECONDS
 		elif res is ShopData:
 			result["shop"] += SHOP_SECONDS
