@@ -1,7 +1,7 @@
 class_name DialogueLayer
 extends CanvasLayer
 ## 對話介面（由 Story 服務持有）：
-##   過場：暫停遊戲、上下黑邊、頭像＋講者名＋逐字顯示；點擊／Enter／射擊／互動鍵推進（第一下先顯示完整句子），Esc 跳過整段。
+##   過場：暫停遊戲、上下黑邊、頭像＋講者名＋逐字淡入與說話聲（LineSpeech、RevealLabel）；點擊／Enter／射擊／互動鍵推進（第一下先顯示完整句子），Esc 跳過整段。
 ##   通訊：畫面左上角的小面板，不暫停，逐字顯示後依字數停留再自動換下一句；台詞帶 delay 時先收起面板沉默那麼久。
 ##   重要通訊（場景資料 freeze: true，NE-246）：顯示時凍結世界（敵人、子彈、計時都停），不自動消失；
 ##   確認鍵先補齊句子、再前進一句。凍結期間可開暫停選單，關閉選單不會提前解凍；取消、換區、回選單時一併解除。
@@ -9,8 +9,6 @@ extends CanvasLayer
 signal cinematic_finished(scene_id: StringName)
 signal radio_finished(scene_id: StringName)
 
-const CHARS_PER_SECOND := 42.0
-const RADIO_CHARS_PER_SECOND := 60.0
 const RADIO_HOLD_BASE := 1.6
 const RADIO_HOLD_PER_CHAR := 0.055
 const PORTRAIT_SIZE := 56.0
@@ -26,7 +24,10 @@ var _shoot_press := preload("res://ui/analog_press_edge.gd").new()
 var _cinematic_root: Control
 var _portrait: TextureRect
 var _name: Label
-var _text: Label
+## 台詞的文字與說話聲共用 _speech 的時鐘（design/23-dialogue-voice）。
+var _text: RevealLabel
+var _speech: LineSpeech
+var _radio_speech: LineSpeech
 var _continue: Label
 var _skip: Label
 var _dialogue_panel: Panel
@@ -41,7 +42,7 @@ var _radio_name: Label
 var _radio_bar: ColorRect
 var _radio_slide: Tween
 var _radio_fade: Tween
-var _radio_text: Label
+var _radio_text: RevealLabel
 var _radio_queue: Array[Dictionary] = []
 var _radio_continue: Label
 ## 重要通訊凍結世界用的鎖（0＝沒有凍結）；允許在上面開暫停選單。
@@ -67,6 +68,12 @@ var _laying_out := false
 func _ready() -> void:
 	layer = UiLayers.DIALOGUE
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_speech = LineSpeech.new()
+	_speech.name = "Speech"
+	add_child(_speech)
+	_radio_speech = LineSpeech.new()
+	_radio_speech.name = "RadioSpeech"
+	add_child(_radio_speech)
 	_build_cinematic()
 	_build_radio()
 	_radio_layers[get_instance_id()] = weakref(self)
@@ -140,8 +147,10 @@ func is_cinematic_active() -> bool:
 func advance() -> void:
 	if not is_cinematic_active():
 		return
-	if _text.visible_ratio < 1.0:
-		_text.visible_ratio = 1.0
+	if _text.was_forced():
+		_speech.finish()
+	if not _speech.is_text_complete():
+		_complete_line()
 		return
 	_cinematic_index += 1
 	if _cinematic_index >= _cinematic_lines.size():
@@ -156,6 +165,7 @@ func finish_cinematic() -> void:
 		return
 	var id := _cinematic_id
 	_cinematic_id = &""
+	_speech.stop()
 	_cinematic_root.visible = false
 	GameplayLock.release(_lock_token)
 	_lock_token = 0
@@ -163,6 +173,7 @@ func finish_cinematic() -> void:
 
 
 func cancel_cinematic() -> void:
+	_speech.stop()
 	_cinematic_id = &""
 	_cinematic_lines.clear()
 	_cinematic_root.visible = false
@@ -174,6 +185,7 @@ func cancel_radio() -> void:
 	_release_radio_lock()
 	_cancel_radio_fade()
 	_radio_queue.clear()
+	_radio_speech.stop()
 	_radio_active = false
 	_radio_wait = 0.0
 	_radio_hold = 0.0
@@ -186,11 +198,17 @@ func _show_line() -> void:
 	var line := _cinematic_lines[_cinematic_index]
 	_name.text = DialogueMaterial.header(_dialogue_kind, _reading_title if not _reading_title.is_empty() else str(line["name"]))
 	_name.add_theme_color_override(&"font_color", line["color"])
-	_text.text = line["text"]
-	_text.visible_ratio = 0.0
+	_text.show_line(str(line["text"]))
+	_speech.say(line, &"dialogue")
 	_portrait.texture = _portrait_texture(line["portrait"])
 	_portrait.visible = _dialogue_kind != "object" and _portrait.texture != null
 	_layout_cinematic(_safe_rect)
+
+
+## 玩家按鍵：整句立刻出現、說話聲停。
+func _complete_line() -> void:
+	_speech.finish()
+	_text.reveal_all()
 
 
 func _input(event: InputEvent) -> void:
@@ -244,8 +262,8 @@ func _next_radio() -> void:
 	_radio_name.text = DialogueMaterial.header("radio", str(line["name"]))
 	_radio_name.add_theme_color_override(&"font_color", line["color"])
 	_radio_bar.color = line["color"]
-	_radio_text.text = line["text"]
-	_radio_text.visible_ratio = 0.0
+	_radio_text.show_line(str(line["text"]))
+	_radio_speech.stop()
 	_radio_continue.text = _radio_hint()
 	_radio_continue.visible = _front_dismissible()
 	_radio_portrait.texture = _portrait_texture(line["portrait"])
@@ -273,8 +291,12 @@ func _cancel_radio_fade() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	if is_cinematic_active():
-		if _text.visible_ratio < 1.0:
-			_text.visible_ratio = minf(1.0, _text.visible_ratio + delta * CHARS_PER_SECOND / maxf(1.0, _text.text.length()))
+		if _text.was_forced() and not _speech.is_text_complete():
+			# 外面直接讓整句出現（測試、工具）：聲音一起停。
+			_speech.finish()
+		elif not _speech.is_text_complete() or _speech.is_speaking():
+			_speech.tick(delta)
+			_text.follow(_speech)
 		_continue.visible = _text.visible_ratio >= 1.0 and (Settings.get_reduce_ui_motion() or int(_time * 3.0) % 2 == 0)
 		return
 	if not _radio_available():
@@ -293,9 +315,15 @@ func _process(delta: float) -> void:
 	_ensure_radio_freeze()
 	_radio_root.visible = true
 	_position_radio()
-	if _radio_text.visible_ratio < 1.0:
-		_radio_text.visible_ratio = minf(1.0, _radio_text.visible_ratio + delta * RADIO_CHARS_PER_SECOND / maxf(1.0, _radio_text.text.length()))
+	if _radio_text.was_forced() and not _radio_speech.is_text_complete():
+		_radio_speech.finish()
+	# 字出完之前不算停留時間；之後繼續推進，讓最後一個音節與耳機的收尾自然結束。
+	_radio_speech.tick(delta)
+	if not _radio_speech.is_text_complete():
+		_radio_text.follow(_radio_speech)
 		return
+	if not _radio_text.is_revealed():
+		_radio_text.reveal_all()
 	if _radio_lock != 0:
 		# Waiting for input: keep the required control visible, including between blink phases.
 		_radio_continue.visible = true
@@ -371,13 +399,15 @@ func _radio_input(event: InputEvent) -> void:
 func advance_radio() -> void:
 	if not _radio_active or _radio_queue.is_empty() or _radio_wait > 0.0:
 		return
-	if _radio_text.visible_ratio < 1.0:
-		_radio_text.visible_ratio = 1.0
+	if not _radio_text.is_revealed() or not _radio_speech.is_text_complete():
+		_radio_speech.finish()
+		_radio_text.reveal_all()
 		return
 	_finish_radio_entry()
 
 
 func _finish_radio_entry() -> void:
+	_radio_speech.stop()
 	var entry: Dictionary = _radio_queue.pop_front()
 	if _radio_queue.is_empty() or not _front_freezes():
 		_release_radio_lock()
@@ -424,8 +454,7 @@ func _build_cinematic() -> void:
 	_name = UiKit.label("", 12, Palette.CYAN)
 	_place(_name, Control.PRESET_BOTTOM_LEFT, Rect2(92, -88, 300, 16))
 	_cinematic_root.add_child(_name)
-	_text = UiKit.label("", 12, Palette.UI_TEXT)
-	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_text = RevealLabel.make(12, Palette.UI_TEXT)
 	_text.custom_minimum_size = Vector2(500, 0)
 	_place(_text, Control.PRESET_BOTTOM_LEFT, Rect2(92, -70, 500, 50))
 	_cinematic_root.add_child(_text)
@@ -576,8 +605,7 @@ func _build_radio() -> void:
 	_radio_portrait = card.portrait
 	_radio_name = card.name_label
 	var column := card.column
-	_radio_text = UiKit.label("", UiKit.FS_BODY, Palette.UI_TEXT)
-	_radio_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_radio_text = RevealLabel.make(UiKit.FS_BODY, Palette.UI_TEXT)
 	_radio_text.custom_minimum_size = Vector2(240, 0)
 	column.add_child(_radio_text)
 	_radio_continue = UiKit.label("", UiKit.FS_BODY, Palette.UI_MUTED)
@@ -589,6 +617,8 @@ func _build_radio() -> void:
 
 ## 顯示這一句通訊：面板原本隱藏時滑入，否則直接換字；兩者都有提示音。
 func _reveal_radio(slide: bool) -> void:
+	if not _radio_queue.is_empty():
+		_radio_speech.say(_radio_queue.front()["line"], &"radio", true)
 	if slide:
 		_slide_radio_in()
 	else:

@@ -1,8 +1,8 @@
 class_name CutsceneDialogue
 extends Control
-## 過場的對話框：底部切角面板 + 側邊滑入的頭像框 + 逐字顯示。
-## 說話風格：normal、whisper（低語，小聲慢速）、shout（吼叫，抖動）、noise（雜訊，色散與抖動）。
-## 標點會讓逐字顯示停頓，念起來比較像人在說話。
+## 過場的對話框：底部切角面板 + 側邊滑入的頭像框 + 逐字淡入與說話聲（design/23-dialogue-voice）。
+## 說話風格：normal、whisper（低語：字偏暗、慢、氣聲）、shout（喊：字出得快、偏暖，不抖）、noise（雜訊：前緣的字閃一下）。
+## 文字與說話聲共用 LineSpeech 的時鐘，標點處一起停。
 
 const BOX_RECT := Rect2(28, 268, 584, 76)
 ## 寬銀幕黑邊開著時，對話框底下留給下黑邊的空間：框頂 = 安全範圍下緣 − SAFE_BOTTOM_GAP（過場構圖檢查也用這個值）。
@@ -15,26 +15,16 @@ const PORTRAIT_SIZE := 60.0
 const PORTRAIT_INSET := Vector2(10.0, 8.0)
 const PORTRAIT_SLIDE := 6.0
 const STYLES: PackedStringArray = ["normal", "whisper", "shout", "noise"]
-const SPEED := {"normal": 38.0, "whisper": 22.0, "shout": 52.0, "noise": 30.0}
-const LONG_PAUSE := "。！？"
-const SHORT_PAUSE := "，、；：…"
-const LONG_PAUSE_TIME := 0.2
-const SHORT_PAUSE_TIME := 0.08
-const BLIP_EVERY := 3
+const LOOKS := {"normal": RevealLabel.Look.NORMAL, "whisper": RevealLabel.Look.WHISPER, "shout": RevealLabel.Look.SHOUT, "noise": RevealLabel.Look.NOISE}
 
 var _panel: PanelContainer
 var _frame: Control
 var _portrait: TextureRect
 var _name: Label
-var _text: Label
-var _ghost_a: Label
-var _ghost_b: Label
+var _text: RevealLabel
+var _speech: LineSpeech
 var _continue: Label
 var _style := "normal"
-var _shown := 0.0
-var _pause := 0.0
-var _total := 0
-var _last_blip := 0
 var _speaker_key := ""
 var _time := 0.0
 var _slide_tween: Tween
@@ -70,15 +60,11 @@ func _build() -> void:
 	_panel.add_child(column)
 	_name = UiKit.label("", UiKit.FS_BODY, Palette.CYAN)
 	column.add_child(_name)
-	_text = UiKit.label("", UiKit.FS_BODY, Palette.UI_TEXT)
-	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
+	_text = RevealLabel.make(UiKit.FS_BODY, Palette.UI_TEXT)
 	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(_text)
-	# 色散用的兩份文字（只在 noise 風格顯示）。
-	_ghost_a = _make_ghost(Color(Palette.CYAN, 0.55))
-	_ghost_b = _make_ghost(Color(Palette.MAGENTA, 0.55))
-	_text.resized.connect(_sync_ghost_width)
+	_speech = LineSpeech.new()
+	add_child(_speech)
 
 	_frame = Control.new()
 	_frame.size = Vector2(PORTRAIT_SIZE, PORTRAIT_SIZE)
@@ -106,18 +92,9 @@ func _build() -> void:
 	_panel.minimum_size_changed.connect(_fit_box.call_deferred)
 
 
-func _make_ghost(color: Color) -> Label:
-	var l := UiKit.label("", UiKit.FS_BODY, color)
-	l.autowrap_mode = _text.autowrap_mode
-	l.visible_characters_behavior = _text.visible_characters_behavior
-	l.visible = false
-	l.size = Vector2(_text.size.x, 40)
-	add_child(l)
-	return l
-
-
-## 顯示一句。speaker 是 Story.speaker() 的結果（name、color、portrait）。
-func show_line(speaker: Dictionary, text: String, style := "normal") -> void:
+## 顯示一句。speaker 是 Story.speaker() 的結果（name、color、portrait）；
+## voice 是說話聲用的資訊（speaker id、chapter、vo、tone，見 LineSpeech.say），沒有就不出聲。
+func show_line(speaker: Dictionary, text: String, style := "normal", voice := {}) -> void:
 	_style = style if STYLES.has(style) else "normal"
 	var key := str(speaker.get("name", "")) + str(speaker.get("portrait", ""))
 	var changed := key != _speaker_key
@@ -128,36 +105,31 @@ func show_line(speaker: Dictionary, text: String, style := "normal") -> void:
 	_portrait.texture = RigLibrary.optional_texture(str(speaker.get("portrait", "")))
 	_frame.visible = _portrait.texture != null
 	_text.language = Story.language
-	_text.text = text
-	_text.add_theme_color_override(&"font_color", _text_color())
-	for ghost in [_ghost_a, _ghost_b]:
-		ghost.language = _text.language
-		ghost.text = text
-		ghost.visible = _style == "noise"
-	_total = text.length()
-	_shown = 0.0
-	_pause = 0.0
-	_last_blip = 0
-	_text.visible_characters = 0
-	_ghost_a.visible_characters = 0
-	_ghost_b.visible_characters = 0
+	_text.set_color(_text_color())
+	_text.show_line(text, LOOKS[_style])
+	# 沒有講者資訊時照樣依節奏出現，只是不出聲。
+	var line := voice.duplicate()
+	line["text"] = text
+	line["style"] = _style
+	_speech.say(line, &"dialogue")
 	if changed and _frame.visible:
 		_slide_frame()
 
 
 func hide_box() -> void:
+	_speech.stop()
 	visible = false
 	_speaker_key = ""
 
 
 func is_complete() -> bool:
-	return _shown >= float(_total)
+	return _text.was_forced() or (_speech.is_text_complete() and _text.is_revealed())
 
 
-## 一次顯示完整句子。
+## 一次顯示完整句子（說話聲停）。
 func complete() -> void:
-	_shown = float(_total)
-	_apply_visible()
+	_speech.finish()
+	_text.reveal_all()
 
 
 func _slide_frame() -> void:
@@ -187,51 +159,20 @@ func _process(delta: float) -> void:
 	if not visible:
 		return
 	_time += delta
-	if not is_complete():
-		if _pause > 0.0:
-			_pause -= delta
-		else:
-			var before := int(_shown)
-			_shown = minf(float(_total), _shown + delta * float(SPEED[_style]))
-			var after := int(_shown)
-			if after > before:
-				_after_reveal(before, after)
-		_apply_visible()
+	if _text.was_forced():
+		_speech.finish()
+	elif _speech.delivery != null:
+		_speech.tick(delta)
+		_text.follow(_speech)
+	elif not _text.is_revealed():
+		_text.reveal_all()
 	_continue.visible = is_complete() and (Settings.get_reduce_ui_motion() or int(_time * 3.0) % 2 == 0)
 	_apply_style_motion()
 
 
-func _after_reveal(from_index: int, to_index: int) -> void:
-	var raw := _text.text
-	for i in range(from_index, mini(to_index, raw.length())):
-		var ch := raw[i]
-		if LONG_PAUSE.contains(ch):
-			_pause = maxf(_pause, LONG_PAUSE_TIME)
-		elif SHORT_PAUSE.contains(ch):
-			_pause = maxf(_pause, SHORT_PAUSE_TIME)
-	if to_index - _last_blip >= BLIP_EVERY:
-		_last_blip = to_index
-		Sfx.play(&"ui_move", -26.0, 0.12)
-
-
-func _apply_visible() -> void:
-	var count := int(_shown)
-	_text.visible_characters = count
-	_ghost_a.visible_characters = count
-	_ghost_b.visible_characters = count
-
-
-## 吼叫抖動、雜訊色散；其他風格固定不動。文字在容器裡不能直接動，所以抖動整個面板。
+## 喊與雜訊的處理在字上（RevealLabel 的樣式），面板不抖（特效要克制）。
 func _apply_style_motion() -> void:
 	_panel.position = _box_rect.position
-	var reduce_motion := Settings.get_reduce_ui_motion()
-	if _style == "shout" and not reduce_motion:
-		_panel.position += Vector2(sin(_time * 80.0) * 0.8, cos(_time * 70.0) * 0.6)
-	elif _style == "noise":
-		var origin := _text.global_position - global_position
-		var jitter := float(int(_time * 20.0) % 3) - 1.0
-		_ghost_a.position = origin if reduce_motion else origin + Vector2(1.5 + jitter, 0.0)
-		_ghost_b.position = origin if reduce_motion else origin + Vector2(-1.5 - jitter, 0.5)
 
 
 ## 對話框可以放的兩個位置（下、上），由播放器挑不蓋住演員的那個。
@@ -267,11 +208,6 @@ func _fit_box() -> void:
 	_layout_portrait()
 	_continue.position = _box_rect.end - Vector2(28, 18)
 	_apply_style_motion()
-
-
-func _sync_ghost_width() -> void:
-	_ghost_a.size.x = _text.size.x
-	_ghost_b.size.x = _text.size.x
 
 
 func _layout_portrait() -> void:

@@ -101,6 +101,9 @@ func _test_licenses() -> void:
 	for track: Variant in (music.get("tracks", {}) as Dictionary).values():
 		referenced[str((track as Dictionary).get("file", ""))] = true
 	for path in _audio_files("res://audio"):
+		# 真人語音（audio/vo/）由配音清單引用，檢查在 DialogueVoiceSuite。
+		if path.begins_with("res://audio/vo/"):
+			continue
 		check(referenced.has(path), "audio file is used by the sound bank or music list: %s" % path)
 	for path in referenced.keys():
 		check(ResourceLoader.exists(path), "referenced audio file exists: %s" % path)

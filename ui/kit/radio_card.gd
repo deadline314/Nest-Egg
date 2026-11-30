@@ -29,7 +29,8 @@ var _box: ChamferBox
 var _cell: Control
 var _overlay: Control
 var _meter: Control
-var _text: Label
+## 內文（RevealLabel 或一般 Label）。
+var _text: Control
 var _speaker := Color(0, 0, 0, 0)
 var _time := 0.0
 var _hold := -1.0
@@ -97,10 +98,10 @@ func _build_cell(row: HBoxContainer) -> void:
 
 ## 對話層把內文標籤加進 column：記住它，訊號格看它出字的進度。
 func _adopt(node: Node) -> void:
-	if node is Label and node != name_label and _text == null:
-		_text = node as Label
+	if (node is Label or node is RichTextLabel) and node != name_label and _text == null:
+		_text = node as Control
 		# 先照整句排版再逐字顯示：兩行的句子一開始就是兩行高，不會字出到第二行時整個面板跳一下。
-		_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
+		_text.set(&"visible_characters_behavior", TextServer.VC_CHARS_AFTER_SHAPING)
 
 
 func _process(delta: float) -> void:
@@ -132,7 +133,7 @@ func _fit() -> void:
 
 ## 講者正在講話（字還在出現）：訊號格跳動的那段時間。
 func radio_speaking() -> bool:
-	return _text != null and _text.visible_ratio < 1.0
+	return _text != null and float(_text.get(&"visible_ratio")) < 1.0
 
 
 ## 底部的停留線：這一句還會停多久。

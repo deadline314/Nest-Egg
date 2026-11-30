@@ -954,11 +954,22 @@ func _move_job(reference: WeakRef, id: StringName, step: Dictionary) -> void:
 			cancel()
 
 
+## 說話聲用的資訊（design/23-dialogue-voice）：講者、劇本檔名、音檔名與語氣（配音清單裡有的話）。
+func _voice_of(step: Dictionary, speaker: Dictionary) -> Dictionary:
+	var source := Story.voice_source(scene_id)
+	var voice := {"speaker": str(step.get("speaker", "")), "chapter": source, "formal": bool(speaker.get("formal", false))}
+	var listed := VoiceLines.entry(source, String(scene_id), str(step.get("text", "")))
+	if not listed.is_empty():
+		voice["vo"] = listed["audio"]
+		voice["tone"] = listed["tone"]
+	return voice
+
+
 func _do_say(step: Dictionary) -> void:
 	var speaker := Story.speaker(str(step.get("speaker", "")))
 	_set_talkers(StringName(str(step.get("speaker", ""))))
 	_advance_requested = false
-	_dialogue.show_line(speaker, str(step.get("text", "")), str(step.get("style", "normal")))
+	_dialogue.show_line(speaker, str(step.get("text", "")), str(step.get("style", "normal")), _voice_of(step, speaker))
 	_place_text_boxes(true)
 	var auto := float(step.get("auto", 0.0))
 	var waited := 0.0

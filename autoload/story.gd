@@ -710,7 +710,7 @@ func lines_for(id: StringName, deaths := -1) -> Array:
 
 ## lines_for 的結果換成顯示資料（名字、顏色、頭像，{death_time} 已填入）。
 func resolved_lines(id: StringName, deaths := -1) -> Array[Dictionary]:
-	return _resolve_lines(lines_for(id, deaths))
+	return _resolve_lines(lines_for(id, deaths), id)
 
 
 ## 死亡畫面的小字：累計死亡達到次數後才有，沒有回傳空字串。
@@ -1493,8 +1493,14 @@ func _can_replay_chain_middle(origin: Dictionary, middle: Dictionary) -> bool:
 				return op.get("kind") == "flag" and op.get("id") == pending["flag"] and op.get("value", true) == true)
 
 
+## 場景所在的劇本檔名（不含副檔名，例如 ch1_kasa）：配音清單與真人語音的資料夾都用它。
+func voice_source(id: StringName) -> String:
+	return str(_scene_sources.get(String(id), "")).get_file().get_basename()
+
+
 ## 把台詞的講者 id 換成顯示資料（名字、顏色、頭像），填入 {death_time}，帶上顯示前的沉默秒數 delay。
-func _resolve_lines(raw: Variant) -> Array[Dictionary]:
+## 說話聲用的資訊（design/23-dialogue-voice）：chapter（劇本檔名）、vo（音檔名）、tone（語氣）、formal（系統的聲音）。
+func _resolve_lines(raw: Variant, scene_id: StringName = &"") -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	if typeof(raw) != TYPE_ARRAY:
 		return result
@@ -1508,7 +1514,15 @@ func _resolve_lines(raw: Variant) -> Array[Dictionary]:
 			"color": Color(str(info.get("color", "#ffffff"))),
 			"portrait": str(info.get("portrait", "")),
 			"text": StoryReactions.fill_placeholders(str(entry.get("text", "")), _death_clock()),
+			"formal": bool(info.get("formal", false)),
 		}
+		if scene_id != &"":
+			var source := voice_source(scene_id)
+			var voice := VoiceLines.entry(source, String(scene_id), str(entry.get("text", "")))
+			resolved["chapter"] = source
+			if not voice.is_empty():
+				resolved["vo"] = voice["audio"]
+				resolved["tone"] = voice["tone"]
 		var delay := StoryReactions.line_delay(entry)
 		if delay > 0.0:
 			resolved["delay"] = delay

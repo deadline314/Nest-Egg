@@ -65,10 +65,10 @@ static func check_localized_presentation(s: TestSuite) -> void:
 		Story.language = row[0]
 		dialogue.show_line({"name": "Speaker"}, "Skydome keeps its name together.", "noise")
 		s.check(UiKit.cinematic_skip_hint(Story.language).ends_with(row[1]), "cutscene skip hint follows %s" % Story.language)
-		for label: Label in [dialogue._text, dialogue._ghost_a, dialogue._ghost_b]:
-			s.check(label.autowrap_mode == TextServer.AUTOWRAP_WORD_SMART and label.language == Story.language
-				and label.visible_characters_behavior == TextServer.VC_CHARS_AFTER_SHAPING,
-				"each subtitle layer wraps with the selected language")
+		var label := dialogue._text
+		s.check(label.autowrap_mode == TextServer.AUTOWRAP_WORD_SMART and label.language == Story.language
+			and label.visible_characters_behavior == TextServer.VC_CHARS_AFTER_SHAPING,
+			"the subtitle wraps with the selected language and keeps its line breaks while revealing")
 	Story.language = original_language
 	dialogue.free()
 
