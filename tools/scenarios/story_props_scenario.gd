@@ -20,7 +20,7 @@ const PLACEMENTS := {
 	"ch1_stall": {"station": "ch1_stall_cat_bowl", "props": [
 		{"id": "common__chipped_bowl", "x": 41, "y": 12}]},
 	"ch4_pawnshop": {"station": "ch4_counter_note", "props": [
-		{"id": "common__register_note", "x": 52, "dx": 63, "dy": -38, "ground": true, "support": "prop", "support_id": "pawnshop_front__grille_counter", "support_x": 52, "support_dy": 40}]},
+		{"id": "common__register_note", "x": 52, "dx": 63, "dy": -20, "ground": true, "support": "prop", "support_id": "pawnshop_front__counter_register", "support_x": 52, "support_dy": 16}]},
 	"ch4_revival_lounge": {"station": "ch4_lost_box", "props": [
 		{"id": "common__lost_and_found_box", "x": 50, "ground": true}]},
 	"ch2_ledger_front": {"station": "ch2_unsent_notices", "props": [

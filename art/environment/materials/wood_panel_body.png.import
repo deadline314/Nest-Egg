@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://br23mpj4m6h2x"
-path="res://.godot/imported/pawnshop_front__grille_counter_glow.png-f62cf5ffa6207d71f4db3c818e204316.ctex"
+uid="uid://c6f2vamg3fadf"
+path="res://.godot/imported/wood_panel_body.png-f671f2fcbe316c7450166907ba66f4a1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/scene_props/pawnshop_front/pawnshop_front__grille_counter_glow.png"
-dest_files=["res://.godot/imported/pawnshop_front__grille_counter_glow.png-f62cf5ffa6207d71f4db3c818e204316.ctex"]
+source_file="res://art/environment/materials/wood_panel_body.png"
+dest_files=["res://.godot/imported/wood_panel_body.png-f671f2fcbe316c7450166907ba66f4a1.ctex"]
 
 [params]
 
