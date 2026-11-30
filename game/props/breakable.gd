@@ -262,7 +262,9 @@ func _draw() -> void:
 				_draw_glass(rect)
 		BreakableData.Look.WALL:
 			_draw_wall_body(rect)
-	_draw_marks()
+	# 清掃帶抹掉的掩體玩家打不破：不帶「可以破壞」的記號（BG-87）。
+	if is_player_breakable():
+		_draw_marks()
 	if _flash > 0.0:
 		draw_rect(rect, Color(1, 1, 1, 0.55 * _flash / FLASH_TIME))
 
@@ -271,9 +273,16 @@ func _is_wall() -> bool:
 	return data != null and data.look == BreakableData.Look.WALL
 
 
-## 記號是否齊全（自動檢查用）：{crack, crumbs, chips}。
+## 玩家打得破嗎：清掃帶抹掉的掩體（sweep_result）只由劇情抹掉，子彈打不壞。
+func is_player_breakable() -> bool:
+	return data != null and data.sweep_result.is_empty()
+
+
+## 記號是否齊全（自動檢查用）：{crack, crumbs, chips}；玩家打不破的一律沒有。
 func cue_marks() -> Dictionary:
-	return _look.marks() if _look != null and not is_broken else {"crack": false, "crumbs": false, "chips": false}
+	if _look == null or is_broken or not is_player_breakable():
+		return {"crack": false, "crumbs": false, "chips": false}
+	return _look.marks()
 
 
 ## 碎塊飛出（共用的碎塊池）；「減少動態」時不飛，結果直接由殘骸表現。

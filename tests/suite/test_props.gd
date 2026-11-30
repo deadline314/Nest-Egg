@@ -93,6 +93,13 @@ func _test_fixture_states() -> void:
 	var crate := _find_at(level, Breakable, 10) as Breakable
 	check(crate._body_art != null and (crate._body_art.texture.get_size() * crate._body_art.scale).is_equal_approx(crate.size_px),
 		"crate art matches its original collision size")
+	var sweep_cover := Breakable.new()
+	sweep_cover.configure(load("res://data/props/ch4_work_test_cover.tres") as BreakableData, Vector2i(60, 20), 16)
+	crate.get_parent().add_child(sweep_cover)
+	await frames(1)
+	check(not sweep_cover.is_player_breakable() and not sweep_cover.cue_marks().values().any(func(v: bool) -> bool: return v),
+		"a cover only the cleaning sweep can erase carries no breakable cues (BG-87)")
+	sweep_cover.queue_free()
 	var shape := crate._shape_node.shape as RectangleShape2D
 	var original_size := shape.size
 	_hit(crate, 1)
@@ -214,8 +221,8 @@ func _test_breakable_cues() -> void:
 		if not file.ends_with(".tres"):
 			continue
 		var item := load("res://data/props/" + file) as BreakableData
-		if item == null:
-			continue
+		if item == null or not item.sweep_result.is_empty():
+			continue  # 清掃帶抹掉的掩體玩家打不破，不帶記號（下面另外檢查）
 		checked += 1
 		var size := Vector2(item.size_tiles) * 16.0
 		var wall := item.look == BreakableData.Look.WALL
@@ -230,7 +237,7 @@ func _test_breakable_cues() -> void:
 		check(main.x <= 1.0 and main.y < main.x and looks[2].crack_widths.back().x <= BreakableLook.HAIR_WIDTH + 0.01, "breakable %s cracks are thin, taper and branch into hairlines" % file)
 		if wall:
 			check(looks[0].holes.is_empty() and looks[2].holes.size() == 2, "wall %s only shows light through missing blocks when failing" % file)
-	check(checked >= 5, "every breakable data file is checked (%d)" % checked)
+	check(checked >= 4, "every player-breakable data file is checked (%d)" % checked)
 	# 拿掉任一個記號，檢查就要抓到。
 	var stripped := BreakableLook.build(Vector2(16, 48), true, Vector2i.ZERO, 0)
 	stripped.crumbs.clear()
@@ -245,6 +252,8 @@ func _test_breakable_cues() -> void:
 	check(FileAccess.get_file_as_string("res://game/level/environment/prop_node.gd").find("BreakableLook") < 0, "scenery props never draw the breakable cues")
 	var misleading: Array[String] = []
 	for pack in DirAccess.get_directories_at("res://data/environment/scene_props"):
+		if pack.ends_with("_parts"):
+			continue  # 門與可破壞物的零件圖（door_parts、breakable_parts）是固定物件的來源，不是擺在地圖上的場景擺設
 		for file in DirAccess.get_files_at("res://data/environment/scene_props/" + pack):
 			if file.ends_with(".tres") and (file.contains("crack") or file.contains("breakable") or file.contains("breach")):
 				misleading.append(pack + "/" + file)

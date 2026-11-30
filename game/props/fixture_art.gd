@@ -5,6 +5,13 @@ class_name FixtureArt
 ## 貼圖讀不到時記錄一次路徑並回傳 null，呼叫端退回原本的簡單畫法，不會讓關卡壞掉。
 
 const FOLDER := "res://art/environment/fixtures/"
+## 改用本機生成、和場景擺設同一種畫法的固定物件（BG-87）：id 對應到生成的圖（清單 assets_src/pipeline/breakable_parts.json）。
+## 木箱的三個狀態原本是程式畫的平塗造型，放在手繪的場景木箱旁邊像兩種遊戲的東西。
+const GENERATED := {
+	&"breakable_crate": "res://art/environment/scene_props/breakable_parts/breakable_parts__crate.png",
+	&"breakable_crate_damaged": "res://art/environment/scene_props/breakable_parts/breakable_parts__crate_damaged.png",
+	&"breakable_crate_broken": "res://art/environment/scene_props/breakable_parts/breakable_parts__crate_broken.png",
+}
 const TEXELS_PER_PIXEL := 8.0
 const BREAKABLE_BODIES := {
 	BreakableData.Look.CRATE: &"breakable_crate",
@@ -23,12 +30,17 @@ static var _cache: Dictionary = {}
 static func texture(id: StringName) -> Texture2D:
 	if _cache.has(id):
 		return _cache[id]
-	var path := FOLDER + String(id) + ".png"
+	var path := path_of(id)
 	var loaded := RigLibrary.optional_texture(path) if ResourceLoader.exists(path, "Texture2D") else null
 	if loaded == null:
 		push_error("[FixtureArt] 找不到固定物件貼圖，改用簡單畫法：%s" % path)
 	_cache[id] = loaded
 	return loaded
+
+
+## 貼圖的路徑：生成的固定物件在自己的資料夾，其餘在 FOLDER。
+static func path_of(id: StringName) -> String:
+	return GENERATED.get(id, FOLDER + String(id) + ".png")
 
 
 ## 建立墊在 owner 後面的貼圖節點，左上角在 top_left（owner 的本地座標），大小是 world_size（世界像素）。
@@ -79,7 +91,7 @@ static func body_parts(id: StringName) -> Array[StringName]:
 static func missing_parts(ids: Array) -> PackedStringArray:
 	var missing := PackedStringArray()
 	for id: StringName in ids:
-		var path := FOLDER + String(id) + ".png"
+		var path := path_of(id)
 		if not ResourceLoader.exists(path, "Texture2D"):
 			missing.append(path)
 	return missing

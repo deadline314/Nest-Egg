@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wngyxehrn0bn"
-path="res://.godot/imported/breakable_crate_damaged.png-7b4212ff868f6a37f7d96fff99106376.ctex"
+uid="uid://tcdic6uwgpst"
+path="res://.godot/imported/breakable_parts__crate_broken.png-a2c8758f664a6e15636c3d35dcb9136b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/fixtures/breakable_crate_damaged.png"
-dest_files=["res://.godot/imported/breakable_crate_damaged.png-7b4212ff868f6a37f7d96fff99106376.ctex"]
+source_file="res://art/environment/scene_props/breakable_parts/breakable_parts__crate_broken.png"
+dest_files=["res://.godot/imported/breakable_parts__crate_broken.png-a2c8758f664a6e15636c3d35dcb9136b.ctex"]
 
 [params]
 
@@ -36,5 +36,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=128
 detect_3d/compress_to=1

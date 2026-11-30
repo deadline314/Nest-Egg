@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"breakable_parts__crate_broken"
+display_name = "可破壞木箱（碎片）"
+texture = "res://art/environment/scene_props/breakable_parts/breakable_parts__crate_broken.png"
+size = Vector2(32, 12)
+category = &"scene"
