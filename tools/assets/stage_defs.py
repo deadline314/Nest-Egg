@@ -104,6 +104,8 @@ def scene_bg(name: str, **extra) -> dict:
 # Extra top-level fields of a stage file: the floor line the actors stand on and the furniture painted into the picture
 # (measured on the picture in stage coordinates; kinds and their allowed sizes are in data/cutscene/stage_proportions.json).
 STAGE_FIELDS = {
+    # 機庫的地面線（演員的 pos y）：背景牆腳在 y≈247，演員站在 y=272 的水泥地上，才畫得出接地陰影（NE-500）。
+    "hangar_red": {"floor": 272.0},
     # 開場當舖的小床（NE-530）：航坐在床沿。床很低、他是小孩，腳懸空是正常的；大小不照成人座位的比例檢查。
     "old_k_shop": {
         "furniture": [
@@ -149,16 +151,16 @@ STAGE_LAYERS = {
         glow([26, 110], 170, "#9ab8d8", 0.8, 0.45, pulse=0.08, pulse_depth=0.25),
         motes(30, "#cfe0ff", 0.4, [0, 30, 320, 260], [3, -3], 1.2, 6),
     ],
+    # 舊稿頭目過場（NE-500 修）：油桶圖層疊在演員前面所以拿掉；背景不再增亮，紅色警示燈壓低、脈動變淺，角色才分得出層次。
     "hangar_red": [
         {"kind": "gradient", "top": "#120508", "bottom": "#2a0c10", "parallax": 0.0},
-        bg("hangar_red", dy=-10, modulate=[1.1, 1.1, 1.1, 1.0]),
-        glow([320, 150], 340, "#ff2a18", 0.9, 0.22, flicker=0.35),
-        glow([226, 20], 150, "#ff2a1a", 1.0, 0.6, pulse=0.9, pulse_depth=0.85),
-        glow([406, 20], 150, "#ff2a1a", 1.0, 0.6, pulse=0.9, pulse_depth=0.85, phase=0.5),
-        glow([-45, 168], 130, "#ff2a1a", 1.0, 0.55, pulse=0.9, pulse_depth=0.8, phase=0.25),
-        glow([677, 168], 130, "#ff2a1a", 1.0, 0.55, pulse=0.9, pulse_depth=0.8, phase=0.75),
-        {"kind": "sprite", "path": "res://art/environment/props/fuel_tank.png", "pos": [30, 200], "scale": 0.6},
-        motes(54, "#ff7a45", 0.6, [0, 40, 640, 230], [5, -10], 1.2, 12),
+        bg("hangar_red", dy=-10, source_width=1536),
+        glow([320, 150], 340, "#ff2a18", 0.9, 0.1, flicker=0.12),
+        glow([226, 20], 150, "#ff2a1a", 1.0, 0.36, pulse=0.9, pulse_depth=0.45),
+        glow([406, 20], 150, "#ff2a1a", 1.0, 0.36, pulse=0.9, pulse_depth=0.45, phase=0.5),
+        glow([-45, 168], 130, "#ff2a1a", 1.0, 0.3, pulse=0.9, pulse_depth=0.4, phase=0.25),
+        glow([677, 168], 130, "#ff2a1a", 1.0, 0.3, pulse=0.9, pulse_depth=0.4, phase=0.75),
+        motes(40, "#ff7a45", 0.45, [0, 40, 640, 230], [5, -10], 1.2, 12),
     ],
     "terminal_room": [
         {"kind": "gradient", "top": "#060c12", "bottom": "#10202c", "parallax": 0.0},

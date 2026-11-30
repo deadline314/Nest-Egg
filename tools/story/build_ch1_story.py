@@ -74,7 +74,11 @@ FLOOR = {
 }
 # 立繪裡畫好的家具（ST-10）：讓場景檢查知道坐的地方、家具大小與是否落地（規則與比例表見 data/cutscene/stage_proportions.json）。
 # rect＝[x, 頂面 y, 寬, 高]（舞台座標，量自立繪）；plane＝actor 時站著的演員不能和它重疊。
-RAIN_OPACITY = {'ch1_rooftop': 0.45}
+# 天氣線 BG-107 對每個舞台調的雨（當時直接改在舞台檔上，NE-500 寫回這裡）。
+RAIN_LAYER = {
+    'ch1_rooftop': {'opacity': 0.45},
+    'ch1_dawn_noodle_stall': {'opacity': 0.55, 'rain': 0.3, 'color': '#56677f', 'wind': -0.1},
+}
 FURNITURE = {
     # 屋頂：水塔左邊那個電箱（頂面 y≈200、底邊 y≈232，NE-500 疊格線量）。劇本 C1-03 鷺坐在水塔邊，坐的就是它。
     'ch1_rooftop': [{"id": "roof_utility_box", "kind": "seat", "rect": [520, 200, 42, 32], "support": "立在女兒牆前的碎石屋頂上（背景那一層，比演員的地面線遠 30 像素）"}],
@@ -230,8 +234,7 @@ def write_stage(stage_id, scene, top, bottom, rain, glow, extra):
         layers.append({"kind": "poly", "points": [[bx + 4, seat + 3], [bx + 7, seat + 3], [bx + 7, FLOOR[stage_id]], [bx + 4, FLOOR[stage_id]]], "color": "#4a3320", "parallax": 1.0})
         layers.append({"kind": "poly", "points": [[bx + 23, seat + 3], [bx + 26, seat + 3], [bx + 26, FLOOR[stage_id]], [bx + 23, FLOOR[stage_id]]], "color": "#4a3320", "parallax": 1.0})
     if rain:
-        # 雨的濃淡照天氣線 BG-107 對每個舞台調的值（當時直接改在舞台檔上，NE-500 寫回這裡，重新產生才不會蓋掉）。
-        layers.append({"kind": "rain", "depth": "front", "opacity": RAIN_OPACITY.get(stage_id, 0.35)})
+        layers.append({"kind": "rain", "depth": "front", **RAIN_LAYER.get(stage_id, {'opacity': 0.35})})
     layers.append({"kind": "motes", "count": 24, "color": "#cfe0ff", "opacity": 0.3, "area": [0, 30, 640, 280], "drift": [2, -3], "size": 1.1, "seed": 7})
     data = {"camera": {"pos": [320, 180], "zoom": 1.0}, "floor": FLOOR[stage_id], "layers": layers}
     if furniture:
