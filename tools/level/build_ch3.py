@@ -103,7 +103,7 @@ NPCS = {
 PORTALS = {
     # 當舖
     'F': dict(id='pawn_front', to=AREA('plaza'), target='plaza_street', mode=0, prompt='{interact} 出門去廣場貨梯', style='door',
-              requires='ch3_departure_done', locked='先和老 K 吃完早飯，確認今天要出門。'),
+              requires='ch3_departure_done', locked='早飯還沒吃完，跟老 K 說一聲再出門。'),
     'K': dict(id='pawn_basement', to='', target='', mode=0, prompt='{interact} 地下室', locked='地下室的門鎖著，老 K 說裡面在漏水。', style='hidden', w=32, h=48),
     # 廣場貨梯
     'h': dict(id='plaza_street', to=AREA('pawnshop'), target='pawn_front', mode=0, prompt='{interact} 回當舖', style='door'),
@@ -243,7 +243,7 @@ def _build_plaza_v1():
     # 高架維修盒：從右邊的貨架一路跳上去（看得到，要繞一下才拿得到）。
     a.platform(68, 71, 17)
     a.platform(73, 77, 14)
-    a.hint(74, '維修盒：水位降到低線後再領。', row=13)
+    a.hint(74, '維修盒要等水位降到低線才拿得到。', row=13)
     a.stand(75, MAINTENANCE_CREDIT, row=13)
     a.prop('harbor_plaza__queue_barriers', 82)
     a.stand(93, 'Ⅰ')
@@ -273,7 +273,7 @@ def _build_pump_v1():
     a.stand(64, 'Ⓚ')
     a.prop('sluice_hall__branch_panel_closed', 63, y=17, dx=13, support='wall', react='pump_branch_panel')   # 配電盤掛牆，關支路後換成打開的樣子（BG-44）
     a.prop('control_room__cable_bundle_floor', 60)
-    a.hint(73, '維修備料：水位降到低線後再領。')
+    a.hint(73, '維修備料要等水位降到低線才拿得到。')
     a.stand(74, MAINTENANCE_CREDIT)   # 下槽背面工具櫃的維修備料；格位是存檔的 key，不要搬（test_collectibles）
     a.prop('sluice_hall__maintenance_locker', 74, y=19, dx=-9)
     a.prop('mezzanine__drip_basin', 70)
@@ -299,7 +299,7 @@ def _build_mezzanine_v1():
     a.prop('anchor_phone_booth__phone_booth', 22)
     a.stand(32, 'ⓝ')
     a.prop('mezzanine__notice_terminal', 32)   # 公共通知終端（BG-44）
-    a.hint(36, '公開報表的查核往右走。安養病房的來訪要洽護理櫃檯，廠房暫停通行。')
+    a.hint(36, '查公開報表往右走。探訪安養病房找護理櫃檯，廠房暫時不能過去。')
     # 照護步道：維修帶上方的平臺，可以繞過巡檢器
     a.platform(38, 40, 17)
     a.platform(41, 58, 14)

@@ -222,7 +222,7 @@
 			"height": 40.0,
 			"id": "ch3_mezzanine",
 			"layout_path": "res://data/levels/ch3_mezzanine_map.json",
-			"sha256": "013fc420fdb82db779535c0adb67f549134a6407b6a68626645d8bc07877a48c",
+			"sha256": "d51ed7b351f0d31f3b4d201d553bd6722697421b051f7d2c0fb76b951cf2516f",
 			"tile_size": 16.0
 		},
 		{
@@ -240,7 +240,7 @@
 			"height": 24.0,
 			"id": "ch3_pawnshop",
 			"layout_path": "res://data/levels/ch3_pawnshop_map.json",
-			"sha256": "60c13c80cfef4a39f836735bb3cabf041b3bd7433e306c062f9220e07abd6d6e",
+			"sha256": "40eb822a1092b0aa58720687704f58318b3a45d5b59a716f146da4eb788b1c73",
 			"tile_size": 16.0
 		},
 		{
@@ -249,7 +249,7 @@
 			"height": 40.0,
 			"id": "ch3_plaza",
 			"layout_path": "res://data/levels/ch3_plaza_map.json",
-			"sha256": "e8478fc416781a5cdc655fb303bb5d6e5a7dd126278fbba559997ad3cb708593",
+			"sha256": "11d25aa0e33353c697588e72ac003ae904c63a33f3a2aec7a8a27a34beb4f309",
 			"tile_size": 16.0
 		},
 		{
@@ -258,7 +258,7 @@
 			"height": 42.0,
 			"id": "ch3_pump",
 			"layout_path": "res://data/levels/ch3_pump_map.json",
-			"sha256": "287298ffd797a410aebaab21df31d7279786bbee97649f41d60ce2df0e474652",
+			"sha256": "8e2674097249cfa6c3909d0d0384f430b7ffde1cb450ddeeeed087b1da62264b",
 			"tile_size": 16.0
 		},
 		{

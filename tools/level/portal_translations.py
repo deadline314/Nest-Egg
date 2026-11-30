@@ -137,7 +137,7 @@ LOCKS = {
     "先去代收處問這筆代收款，問完再來查帳。": ("Ask about this collection at the collection desk first, then come back to check the books.", "先に代理徴収所でこの徴収について聞いて、それから帳簿を調べに来よう。"),
     "鷺在屋頂等你，先上去。": ("Egret is waiting on the rooftop. Go up first.", "鷺が屋上で待っている。先に上がろう。"),
     "老 K 在等你吃晚飯。": ("Old K is waiting for you to eat dinner.", "老Kが夕飯を待っている。"),
-    "先和老 K 吃完早飯，確認今天要出門。": ("Finish breakfast and tell Old K you're leaving.", "朝食を済ませて、老Kに出かけると伝える。"),
+    "早飯還沒吃完，跟老 K 說一聲再出門。": ("You haven't finished breakfast. Tell Old K before you head out.", "朝ご飯がまだ。老Kに声をかけてから出かけよう。"),
     "昨晚的報酬還沒跟老 K 對完。": ("You haven't finished settling last night's pay with Old K.", "昨夜の報酬を老Kとまだ精算し終えていない。"),
     "先跟阿梨說好要不要留下、今晚的帳怎麼算。地址不問也沒關係。": ("Settle with Pear whether you're staying and how tonight's bill is paid. You don't need her address.", "残るかどうかと今夜の勘定を梨と決めよう。住所は聞かなくてもいい。"),
     "阿梨還有話跟你說，聊完再去門外的麵攤。": ("Pear still has something to say. Finish talking before going to the noodle stall outside.", "梨がまだ話したがっている。話し終えてから外の屋台へ。"),
