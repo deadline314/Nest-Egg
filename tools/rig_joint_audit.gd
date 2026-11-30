@@ -26,6 +26,8 @@ var _diagnostic_part_texture := ""
 var _joint_context := false
 ## --action=<名稱>：改成逐格播放一個專屬動作（art/rigs/action_poses.json），進度 0→1 後停在最後一格；--airborne 表示動作在空中（例如翻越）。
 var _action := ""
+## --crouch-walk：只量蹲走（NE-534，主角蹲著的速度 60 像素／秒）；預設的姿勢清單不變。
+var _crouch_walk := false
 var _airborne := false
 ## --run-px=<像素／秒>：「run」姿勢的速度（預設 150＝主角滿速）；量小跑段時用，例如 105（NE-481）。
 var _run_px := 150.0
@@ -83,6 +85,7 @@ func _run() -> void:
 		elif arg.begins_with("--diagnostic-part-texture="): _diagnostic_part_texture = arg.trim_prefix("--diagnostic-part-texture=")
 		elif arg == "--joint-context": _joint_context = true
 		elif arg.begins_with("--action="): _action = arg.trim_prefix("--action=")
+		elif arg == "--crouch-walk": _crouch_walk = true
 		elif arg == "--airborne": _airborne = true
 		elif arg.begins_with("--run-px="): _run_px = float(arg.trim_prefix("--run-px="))
 		elif arg.begins_with("--seat-sag="):
@@ -165,7 +168,7 @@ func _run() -> void:
 		alpha_material.shader = alpha_shader
 	var metadata: Array[Dictionary] = []
 	for zoom: float in _zooms:
-		for pose: String in (["action:" + _action] if not _action.is_empty() else [_only_npc_pose] if not _only_npc_pose.is_empty() else NPC_PERFORMANCES if _npc_performance else ["sit_down", "stand_up"] if _npc_transitions else POSES):
+		for pose: String in (["crouch_walk"] if _crouch_walk else ["action:" + _action] if not _action.is_empty() else [_only_npc_pose] if not _only_npc_pose.is_empty() else NPC_PERFORMANCES if _npc_performance else ["sit_down", "stand_up"] if _npc_transitions else POSES):
 			var expected_npc_pose := &"sit" if pose.begins_with("sit") else StringName(pose) if pose in ["lean", "crouch"] else &"stand"
 			var expected_npc_loop := StringName(pose.trim_prefix("loop:")) if pose.begins_with("loop:") else &""
 			var viewport := SubViewport.new()
@@ -256,7 +259,10 @@ func _run() -> void:
 						input.aim_dir = Vector2(input.facing, -1.0 if pose == "aim_up" else 0.0).normalized()
 						input.on_floor = pose != "jump"
 						input.velocity = Vector2((_run_px if pose == "run" else 150.0) * input.facing, -200.0 if pose == "jump" else 0.0) if pose in ["run", "jump"] else Vector2.ZERO
-						input.crouching = pose == "crouch"
+						input.crouching = pose == "crouch" or pose == "crouch_walk"
+						if pose == "crouch_walk":
+							input.crouch_walking = true
+							input.velocity = Vector2(60.0 * input.facing, 0.0)
 						input.blocking = pose == "block"
 						input.staggered = pose == "stagger"
 						input.dead = pose == "dead"

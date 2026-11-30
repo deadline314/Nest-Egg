@@ -32,6 +32,7 @@ func run() -> void:
 	await _test_grounded_characters()
 	await _test_walking_posture()
 	await _test_protagonist_jog_control()
+	await _test_crouch_walk()
 
 
 ## Idle and gait must share a planted transition, including actual lunge-sized body offsets.
@@ -202,4 +203,40 @@ func _test_protagonist_jog_control() -> void:
 	move["flight_full"] = 1.0
 	check(not _protagonist_problems(rig).is_empty(), "the old sagging jog is rejected")
 	_free(rig)
+	await frames(1)
+
+
+## 蹲走（NE-534）：主角的低姿前進是等高參考加上由步態算的小起伏——骨盆起伏比站著走更小（≤ 0.03 L）、單一頻率、
+## 沒有高頻抖動、腳不滑、頭不比骨盆晃；持槍（停下是單膝跪）與空手都一樣。蹲著起步、停下時骨盆不一格跳、不先往上彈。
+## 拿掉蹲走資料（回到舊的「身體高度由腳反推」）同一套檢查要失敗。其他角色沒有 crouch.walk，照舊。
+const CROUCH_MAX_PP_L := 0.03
+const CROUCH_MAX_STEP := 3.0
+const CROUCH_MAX_JERK := 2.0
+const CROUCH_MAX_BUMP := 0.6
+
+
+func _test_crouch_walk() -> void:
+	check((HumanoidAnimator.DEFAULT_MOTION["crouch"] as Dictionary)["walk"] == {}, "the crouch walk is off by default")
+	var rig := _make()
+	var leg := absf(rig.rest(&"hip").y)
+	for kneel: bool in [false, true]:
+		for speed: float in [20.0, 40.0, 60.0]:
+			var r := LocomotionAudit.measure(rig, speed, RUN_SPEED, true, kneel)
+			var label := "%s crouch-walking at %.0f px/s (%s)" % [SKIN, speed, "gun" if kneel else "no gun"]
+			check(float(r["pp_l"]) <= CROUCH_MAX_PP_L, "%s: the pelvis moves %.3f L peak to peak (limit %.2f)" % [label, r["pp_l"], CROUCH_MAX_PP_L])
+			check(float(r["hf"]) <= MAX_HF and float(r["acc_ratio"]) <= MAX_ACC_RATIO, "%s: one smooth bob per step (hf %.3f, %.1fx a sine)" % [label, r["hf"], r["acc_ratio"]])
+			check(float(r["frame_step"]) <= MAX_FRAME_STEP_L * leg, "%s: the pelvis changes %.2f px per frame at most" % [label, r["frame_step"]])
+			check(float(r["slide_l"]) <= MAX_SLIDE_L, "%s: a planted foot slides %.3f L" % [label, r["slide_l"]])
+			check(float(r["head_pp"]) <= float(r["pp"]) * 1.5 + 0.2, "%s: the head moves no more than the pelvis (%.2f vs %.2f px)" % [label, r["head_pp"], r["pp"]])
+		var handoff := LocomotionAudit.crouch_handoff(rig, 60.0, RUN_SPEED, kneel)
+		check(float(handoff["step"]) <= CROUCH_MAX_STEP and float(handoff["jerk"]) <= CROUCH_MAX_JERK and float(handoff["bump"]) <= CROUCH_MAX_BUMP,
+				"%s crouched start and stop (%s) stay smooth: step %.2f px, jerk %.2f, bump %.2f" % [SKIN, "gun" if kneel else "no gun", handoff["step"], handoff["jerk"], handoff["bump"]])
+	_free(rig)
+	await frames(1)
+	var control := _make()
+	control.animator._motion = control.animator._motion.duplicate(true)  # 動作資料可能是共用快取，不能改到別的骨架
+	(control.animator._motion["crouch"] as Dictionary)["walk"] = {}
+	var old := LocomotionAudit.measure(control, 60.0, RUN_SPEED, true, false)
+	check(float(old["pp_l"]) > CROUCH_MAX_PP_L, "the same check rejects the old crouch walk that derives the body height from the feet (%.3f L)" % old["pp_l"])
+	_free(control)
 	await frames(1)
