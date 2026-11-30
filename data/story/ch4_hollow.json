@@ -1782,6 +1782,17 @@
     "equals": true
    }
   },
+  "ch4_railgun_pickup": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "清理隊拿這個拆掩體。",
+     "ja": "清掃隊はこれで遮蔽物を壊してたのか。",
+     "en": "The cleanup crew tears down cover with this."
+    }
+   ]
+  },
   "ch4_t_safety_instruction": {
    "mode": "animated",
    "steps": [

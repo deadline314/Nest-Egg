@@ -565,6 +565,8 @@ def _ali_home(source: ProductionSource):
 # ---------------------------------------------------------------------------
 
 def _loading(source: ProductionSource):
+    # 第一次撿到霰彈槍時播一次（裝卸間收帳人的槍櫃；玩法線的武器取得資料指到這個場景）
+    source.add("ch2_shotgun_pickup", "S09", (("rin", "收帳人拿這把破門，現在換我用。"),), mode="bubbles")
     source.add("ch2_s09_wire", "S09", (("rin", "這條電線被人剪斷了。"), ("lamp", "電已經斷了，可以從橋上過去。")), mode="bubbles")
     source.speakers["hawker_far"] = dict(source.speakers["hawker"], name="遠處的小販",
         name_ja="遠くの屋台の店主", name_en="Distant vendor")

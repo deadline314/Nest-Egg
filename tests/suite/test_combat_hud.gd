@@ -333,14 +333,14 @@ func _test_localized_pickups() -> void:
 	rifle.configure(load("res://data/weapons/rifle.tres"))
 	rifle.position = level._entities.to_local(origin + Vector2(32, 0))
 	level._entities.add_child(rifle)
-	check(rifle.hint_text() == "K-7 Assault Rifle: Fast, precise fire at any range.",
+	check(rifle.hint_text() == "K-7 Guard Rifle: Dock warehouse guard issue. Fast and accurate at any range.",
 			"the world pickup uses the same localized weapon name and description")
 	player.global_position = rifle.global_position
 	await frames(6)
 	var hud := level.hud
 	check(player.loadout.find_slot(&"rifle") >= 0, "real overlapping bodies still award the weapon")
-	check(hud.pickup_feed.lines().has("Picked up K-7 Assault Rifle")
-			and hud.toast_banner._label.text != "Picked up K-7 Assault Rifle", "localized acquisitions still use the pickup feed")
+	check(hud.pickup_feed.lines().has("Picked up K-7 Guard Rifle")
+			and hud.toast_banner._label.text != "Picked up K-7 Guard Rifle", "localized acquisitions still use the pickup feed")
 
 	var item := load("res://data/consumables/med_injector.tres") as ConsumableData
 	for index in range(player.consumables.count(item.id), item.max_carry):
