@@ -55,7 +55,7 @@ def write_stages():
     """本章自己的過場舞台（帳房、電話亭、代收處）。格式同第一章的 write_stage：縮排 1、結尾換行。"""
     for stage in ch2_stages.STAGES:
         path = STAGE_DIR / f"{stage.ident}.json"
-        path.write_text(json.dumps(stage.definition(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        path.write_text(json.dumps(stage.definition(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 def main():
