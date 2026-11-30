@@ -18,7 +18,7 @@ const DEFAULT_LEVELS := ["ch1_prologue", "ch1_pawnshop", "ch1_street", "ch1_ware
 ## 進關卡後先跑這麼久才開始記（著色器第一次編譯、資源第一次載入另外記在 warmup）。
 ## --off 的類別 → 要藏起來並停止處理的節點（腳本的 class_name）。
 const OFF_KINDS := {
-	"weather": ["RainLayer", "FogLayer"],
+	"weather": ["RainLayer", "FogLayer", "WetGround"],
 	"props": ["PropNode"],
 	"grounding": ["PropGrounding"],
 	"kick": ["SwayKick"],
