@@ -7,9 +7,9 @@
   "ja": "まだスープは温かいよ。すすいだお椀を左の乾いた棚に置いたら、味見してみて。",
   "en": "The soup's still hot. Put the rinsed bowl on the dry rack to the left, then have a taste."
  },
- "一塊能煮麵的攤位，還有一張租攤許可。我缺的是這兩樣，不是你口袋裡的錢。": {
-  "ja": "麺を茹でられる屋台の場所が一つと、屋台の賃貸許可がほしいんです。足りないのはこの二つで、ポケットの中のお金じゃありません。",
-  "en": "A stall spot where I can cook noodles, and a stall lease permit. I'm missing these two things, not the money in your pocket."
+ "一塊能煮麵的攤位，還有一張租攤許可。我缺的就這兩樣，你口袋裡的錢我不要。": {
+  "ja": "麺を煮られる屋台と、屋台の許可証。足りないのはその二つだけ。あなたのポケットのお金はいらない。",
+  "en": "A stall I can cook noodles at, and a rental permit. Those two are all I'm missing. I don't want the money in your pocket."
  },
  "一成照舊，這筆保費我記著。": {
   "ja": "1割は同じか。この保険料、覚えとく。",
@@ -99,9 +99,9 @@
   "ja": "主ボックスはこのリンクを永久に解除する。側面ボックスは一時停止しかできないが、今はパネルに塞がれている。",
   "en": "The main box will permanently sever this link. The side box can only be paused, but the panel is blocking it right now."
  },
- "主箱永久解除父女連結，小薇不是攻擊目標。準備好就進帳房。": {
-  "ja": "主ボックスは父娘のリンクを永久に解除する。小薇は攻撃対象じゃない。準備ができたら帳場へ入ろう。",
-  "en": "The main box permanently severs the father-daughter link. Vee is not a target. When you're ready, head into the ledger room."
+ "主箱會永久切斷父女的連結。別對小薇出手，準備好就進帳房。": {
+  "ja": "主箱は親子のつながりを永久に断ちます。小薇には手を出さないで。準備ができたら帳場へ。",
+  "en": "The main box cuts the father-daughter link for good. Don't touch Vee. Go into the ledger office when you're ready."
  },
  "二十信用點。": {
   "ja": "20クレジット。",
@@ -111,9 +111,9 @@
   "ja": "監査結果を提出する。",
   "en": "Hand in the audit results."
  },
- "交接櫃驗收過了，八百信用點，沒有少。": {
-  "ja": "引き渡しロッカーは検収済みだ。800クレジット、一枚も欠けていない。",
-  "en": "The handover locker has been checked. 800 credits, not a single one missing."
+ "小鬼，交接櫃驗收過了，八百一毛不少。": {
+  "ja": "お嬢、ロッカーの検収は通ったよ。八百きっちり。",
+  "en": "Kid, the drop locker cleared it. All eight hundred, not a credit short."
  },
  "人家說付帳人遲早來收，你最好別只看今天的價。": {
   "ja": "ツケを抱えた奴は、遅かれ早かれ取り立てが来るって話だ。今日の値段だけで決めるなよ。",
@@ -155,25 +155,25 @@
   "ja": "あいつの蓄電カセットは蓋が閉まらない。電源が切れた今なら外せる。",
   "en": "His power cell's lid won't close. The power's off now, so you can take it out."
  },
- "他的裝甲和復原共用電源，主箱撤銷能一起切掉。斷電後才能卸下棍子和儲能匣。": {
-  "ja": "あいつの装甲と復元は電源を共有している。主ボックスの撤回で両方まとめて切れる。電源が切れてから、鉄棍と蓄電カセットを外せる。",
-  "en": "His armor and restoration share a power supply, so revoking the main box cuts both. Only after the power is off can you remove the iron club and the power cell."
+ "欸，他的裝甲跟復原用同一個電源。主箱一撤就一起斷，斷了才卸得下棍子和儲能匣。": {
+  "ja": "ねえ、あいつの装甲と復元は同じ電源です。主箱を切れば両方落ちる。落ちてからじゃないと警棒と蓄電池は外せません。",
+  "en": "Hey, his armor and his restoration share one power supply. Pull the main box and both go down. Only then can you strip the baton and the power cell."
  },
  "他還會再補一棍。": {
   "ja": "あいつ、もう一発鉄棍を叩き込んでくるぞ。",
   "en": "He'll swing the club again."
  },
- "代墊四十信用點，只解除今天的催收，不結清阿梨的債。": {
-  "ja": "四十クレジットを立て替える。今日の取り立てだけを解除し、梨の借金は清算しない。",
-  "en": "Advance forty credits. This only lifts today's collection and does not settle Pear's debt."
+ "先墊四十，只擋掉今天的催收，阿梨的債沒有結清。": {
+  "ja": "40立て替える。今日の取り立てを止めるだけで、梨の借金は片付かない。",
+  "en": "Cover forty for now. That only stops today's collection. Pear's debt isn't cleared."
  },
  "代墊四十信用點，只解除今天的催收；不結清阿梨的債。": {
   "ja": "四十クレジットを立て替える。今日の取り立てのみ解除し、梨の借金は清算しない。",
   "en": "Advance forty credits. Only today's collection is lifted; Pear's debt is not settled."
  },
- "代收帳沒有付款附件，需要原始證據。": {
-  "ja": "取り立て代行の帳簿に支払い添付がない。原本の証拠が要る。",
-  "en": "The collection ledger has no payment attachment. Original evidence is needed."
+ "代收帳少了付款附件，要找原始的證據。": {
+  "ja": "代理徴収の記録に支払いの添付がない。元の証拠を探す。",
+  "en": "The collection entry has no payment attachment. You need the original evidence."
  },
  "代收簿的副本已經在筆記裡，原本留在裝卸間。": {
   "ja": "代収簿の写しはすでにメモにある。原本は積込場に残っていた。",
@@ -183,9 +183,9 @@
   "ja": "代収簿はまだ120と書いている。すでに払った20を、もう一度取り立てているんだ。",
   "en": "The collection ledger still says 120. He's collecting the 20 already paid a second time."
  },
- "代收處有收據，租攤視窗有合約，後面裝卸間有代收簿。三張對得上，才找得到原帳。": {
-  "ja": "代収所には領収書がある。賃貸の窓口には契約書がある。奥の積み下ろし室には代収簿がある。三つが合えば、元の帳簿が見つかる。",
-  "en": "The collection desk has the receipt, the lease window has the contract, and the back loading room has the collection ledger. Only when all three match can you find the original ledger."
+ "又問啊？收據在代收處，合約在租攤視窗，代收簿在裝卸間。三張對上了，才找得到原帳。": {
+  "ja": "また聞くのかい？領収書は代理徴収所、契約は屋台貸しの窓口、徴収簿は奥の荷さばき場。三枚が合えば原簿が見つかる。",
+  "en": "Again? The receipt's at the collection desk, the contract's at the stall rental window, and the collection book's in the loading bay out back. Match all three and you'll find the original ledger."
  },
  "代收那筆對完了，可是診所月報還在上面。明天我從廣場貨梯過去，看原來的。": {
   "ja": "代収の分は合ったけど、診療所の月報がまだ上に残ってる。明日は広場の貨物エレベーターで行って、原本を見てくる。",
@@ -391,9 +391,9 @@
   "ja": "まずお茶を飲み終えてから話す。",
   "en": "Finish the tea first, then talk."
  },
- "先看門內，別替影子取名字。": {
-  "ja": "まずドアの中を確かめて。影に勝手に名前をつけないでね。",
-  "en": "Check inside the door first. Don't go giving the shadows names."
+ "先看門裡面，那影子是誰先別猜。": {
+  "ja": "まずは扉の中を。あの影が誰かは、まだ考えないで。",
+  "en": "Look inside first. Don't guess who that shadow was."
  },
  "先聽攤位的事。": {
   "ja": "まず屋台の件を聞く。",
@@ -435,9 +435,9 @@
   "ja": "2食分は別々に数えてるよ。",
   "en": "I'm keeping the two meals separate."
  },
- "公開原帳已證明多收，診所索引仍需另查。": {
-  "ja": "公開された原本の帳簿で過剰請求は証明できた。だが、診療所の索引はまだ別に調べる必要がある。",
-  "en": "The public original ledger proves the overcharge, but the clinic index still needs a separate check."
+ "原帳證明了多收，診所的索引還要另外查。": {
+  "ja": "原簿で取りすぎが証明された。診療所の索引は別に調べる。",
+  "en": "The original ledger proves the overcharge. The clinic index still needs its own look."
  },
  "再來一次，沒關係。": {
   "ja": "もう一度でいい。大丈夫。",
@@ -531,9 +531,9 @@
   "ja": "原本には100とある。代収の20には根拠がない。",
   "en": "The original says 100, and the 20 from collections has no basis."
  },
- "去查表可以，有簽名也別就信。晴岸就在那邊，你目錄上的那片住宅。想看就看，別先替老頭子買。": {
-  "ja": "表を調べるのはいいよ。全部に署名があるかどうかで信じなくていい。晴岸もあっちにある。あんたのカタログにある日照区の住宅さ。見たきゃ見な。老Kのために先に買うことはない。",
-  "en": "Checking the tables is fine. You don't have to trust them just because every sheet is signed. The Far Shore is over there too, the sun-lit residential block in your catalog. Look if you like, but don't buy it for Old K first."
+ "查表可以，簽名別急著信。那邊就是你目錄上的晴岸，想看就看，別先替老頭子買。": {
+  "ja": "表を調べるのはいい。署名はすぐ信じるな。あそこがあんたの目録の晴岸だよ。見るのはいいけど、爺さんのために先に買うんじゃないよ。",
+  "en": "Check the report, sure, but don't trust a signature too fast. That's Clearwater over there, the place in your catalog. Look all you want, just don't go buying it for the old man yet."
  },
  "另一張診所月報決定他收多少，我要看原來的。": {
   "ja": "もう一枚の診療所の月報で、あいつが取り立てる額が決まるんだろう。元のほうを見せて。",
@@ -543,13 +543,13 @@
   "ja": "住所だけメモして、帰る。",
   "en": "Note down the address and leave."
  },
- "叫鄭先生就好，今晚不用叫爸爸，那樣我會一直等她。": {
-  "ja": "鄭さんでいい。今夜はお父さんと呼ばないで。そう呼ばれると、あの子をずっと待ってしまうから。",
-  "en": "Mr. Zheng is fine. Don't call me Dad tonight. If you did, I'd keep waiting for her."
+ "叫鄭先生就好。今晚別叫爸爸……叫了，我會一直等她。": {
+  "ja": "鄭さんでいい。今夜はお父さんと呼ばないで……呼ばれたら、ずっとあの子を待ってしまう。",
+  "en": "Mr. Zheng is fine. Not \"Dad\" tonight... If you say it, I'll keep waiting for her."
  },
- "可選的追問，不影響主線。": {
-  "ja": "任意の追加質問です。本筋には影響しません。",
-  "en": "An optional follow-up question. It does not affect the main story."
+ "想問再問，不影響主線。": {
+  "ja": "聞きたければどうぞ。本筋には影響しない。",
+  "en": "Ask if you like. It doesn't affect the main story."
  },
  "右邊還在滴水。": {
   "ja": "右側はまだ水が垂れている。",
@@ -707,9 +707,9 @@
   "ja": "住所はメモした。スープの試食は次回に持ち越し。",
   "en": "The address is noted. The soup tasting waits until next time."
  },
- "報酬八百、抽成八十、淨額七百二十，只結算一次。": {
-  "ja": "報酬800、手数料80、手取り720。精算は一度だけ行う。",
-  "en": "Payout 800, commission 80, net 720. Settled only once."
+ "報酬八百，抽八十，實拿七百二十。只結這一次。": {
+  "ja": "報酬800、手数料80、手取り720。精算は一度だけ。",
+  "en": "Eight hundred pay, eighty off the top, seven twenty in hand. Settled once only."
  },
  "天穹要找誰多收了錢，我只要他們別拿攤商的錢墊。看到不對就寫，不用替誰挑好看的。": {
   "ja": "天穹は誰が余計に取ったかを探してる。あたしが欲しいのは、屋台の金で穴埋めさせないことだけ。おかしいところは書きな。誰かに都合のいいものを選ぶ必要はない。",
@@ -859,9 +859,9 @@
   "ja": "市場査察の報酬250クレジットを精算しました。中層は港区と日照区の間の作業層で、診療所へは広場の貨物エレベーターで上がれます。",
   "en": "Market inspection reward: 250 credits, now settled. The mezzanine is the working layer between the harbor district and the Sunlit District. Take the plaza freight elevator up to the clinic."
  },
- "市場查核證只讓你進公眾攤道，後面的帳房還是阿勇管。阿勇是這一帶收帳人的頭。": {
-  "ja": "市場の査察証で入れるのは公共の屋台通路までだ。奥の帳場はまだ勇が仕切ってる。勇はこの辺の取り立て屋の頭だよ。",
-  "en": "The market inspection pass only gets you into the public stall lane. The back ledger room is still run by Rash, who heads the collectors around here."
+ "這張查核證只進得了公眾攤道，後面的帳房歸阿勇管，他是這一帶收帳人的頭。": {
+  "ja": "この査察証で入れるのは一般の屋台通りだけ。奥の帳場は勇の縄張りで、あいつがこの辺の取り立て屋の頭だ。",
+  "en": "This audit pass only gets you into the public stalls. The ledger office in back is Rash's. He runs the collectors around here."
  },
  "帳對出來了，他的椅子倒下去也值。": {
   "ja": "帳簿は合った。あいつの椅子がひっくり返ったのも、それだけの価値はあったさ。",
@@ -1047,9 +1047,9 @@
   "ja": "ここに座りますね。何からお話ししましょうか？",
   "en": "I'll sit here. What would you like to talk about first?"
  },
- "我妻子今天在另一個港口，回不來。我想有人坐這張椅子，不用裝作她真的在這裡。": {
-  "ja": "妻は今日、別の港にいて戻れないの。誰かにこの椅子に座ってほしいの。妻が本当にここにいるふりはしなくていいから。",
-  "en": "My wife is at another port today and can't come back. I want someone to sit in this chair, without pretending she's really here."
+ "我妻子今天在另一個港口，回不來。這張椅子……有人坐就好，不用裝成她。": {
+  "ja": "妻は今日、別の港にいて戻れないの。この椅子に……誰か座ってくれればいい。彼女のふりはしなくていいから。",
+  "en": "My wife's at another port today. She can't come back. This chair... I just want someone in it. You don't have to pretend to be her."
  },
  "我想有人問我今天吃了什麼，她以前會問。我女兒二十六歲那年沒有回來。": {
   "ja": "今日何を食べたか、誰かに聞いてほしいんだ。娘はよく聞いてくれた。娘が二十六のとき、帰ってこなかった。",
@@ -1067,9 +1067,9 @@
   "ja": "受領証を持って領収書を探してくる。盤はもう私の手元にない。",
   "en": "I'll take the receipt and find the payment record. The disc isn't with me anymore."
  },
- "我拿證據去，不拿你的猜測去。": {
-  "ja": "証拠を持っていく。お前の推測じゃなくてな。",
-  "en": "I'll bring evidence, not your guesses."
+ "我只拿證據去，你的猜測先留著。": {
+  "ja": "持っていくのは証拠だけ。推測はしまっておけ。",
+  "en": "I'm only taking evidence. Keep your guesses for now."
  },
  "我收到暫停催收的回執，攤位許可還要我補，這不是你欠的。": {
   "ja": "取り立て停止の受領証は届いたよ。屋台の許可の書類はまだ私が補わないといけないけど、これはあなたが借りた分じゃない。",
@@ -1231,9 +1231,9 @@
   "ja": "この三枚は持っておけ。原本を探しに行く。お前が確かめたのは今期だけだ。借金のある全員が返し終えたとは、言うなよ。",
   "en": "Keep these three. We'll go find the originals. You've only checked this one period, so don't claim everyone who owes has cleared their debt."
  },
- "樓梯旁有靶。連按近戰，讓重擊接在收招後。": {
-  "ja": "階段脇に的がある。近接攻撃を続けて押して、振り終わりに強打をつなげな。",
-  "en": "There’s a dummy by the stairs. Tap melee repeatedly to follow through with a heavy hit."
+ "樓梯旁有靶，去試試。近戰連按，最後那下會比較重。": {
+  "ja": "階段の横に的がある。試してきな。近接を続けて押すと、最後の一発が重くなる。",
+  "en": "There's a target by the stairs. Give it a try. Keep hitting melee and the last blow lands heavier."
  },
  "把錯帳交她決定": {
   "ja": "誤記された帳簿の件は、彼女に決めてもらう。",
@@ -1259,9 +1259,9 @@
   "ja": "元本は元本の欄と照らし合わせろ。返済総額をまるごと引くな。中に既払いの利息が入っている。",
   "en": "Match the principal against the principal column. Don't subtract the whole repayment total. It includes paid interest."
  },
- "接下來是阿梨的夜班；可以隨時回到凜這邊。": {
-  "ja": "この後は梨の夜番。いつでも凛のところに戻れる。",
-  "en": "Next is Pear's night shift. You can return to Rin at any time."
+ "接下來換成阿梨的夜班，隨時可以回到凜這邊。": {
+  "ja": "ここからは梨の夜勤。いつでも凛に戻れる。",
+  "en": "Next is Pear's night shift. You can switch back to Rin at any time."
  },
  "接到標著天線的孔。": {
   "ja": "「アンテナ」と書かれた穴に差す。",
@@ -1303,13 +1303,13 @@
   "ja": "領収書の120には元本100と利息20が含まれている。それぞれ分けて比べよ。",
   "en": "The receipt's 120 includes 100 of principal and 20 of interest. Compare them separately."
  },
- "收音機修好了，廣播也聽完；之後可以回來重聽。": {
-  "ja": "ラジオを直し、放送を最後まで聴く。後で戻ってもう一度聴ける。",
-  "en": "The radio is fixed and the broadcast is heard in full. You can come back and listen again later."
+ "收音機修好、廣播也聽完了，之後可以回來重聽。": {
+  "ja": "ラジオは直り、放送も聞き終えた。あとでまた聞きに戻れる。",
+  "en": "The radio's fixed and you heard the broadcast. You can come back to listen again."
  },
- "收音機修好了，廣播也聽完；這段會記進筆記。": {
-  "ja": "ラジオを直し、放送を最後まで聴いて、断片をノートに記録する。",
-  "en": "Fix the radio, hear the broadcast out, and log the fragment in your notes."
+ "收音機修好、廣播也聽完了，這段記進筆記。": {
+  "ja": "ラジオは直り、放送も聞き終えた。この部分を手帳に記す。",
+  "en": "The radio's fixed and you heard the broadcast. This part goes in your notes."
  },
  "收音機修好了，片段已經存在筆記裡。": {
   "ja": "ラジオが直り、断片はノートに保存されている。",
@@ -1331,9 +1331,9 @@
   "ja": "救護員",
   "en": "Medic"
  },
- "斷電後打壞棍柄的鎖扣，再卸下儲能匣，就能制伏他。你還是要避開他的反擊。": {
-  "ja": "電源を切ったら、鉄棍の柄のロックを壊し、蓄電カセットを外せば制圧できる。それでも反撃はよけないとね。",
-  "en": "Once the power is off, break the lock on the club's grip, then remove the power cell, and you can subdue him. You still need to dodge his counterattacks."
+ "斷了電就打棍柄的鎖扣，再卸他的儲能匣，這樣就制得住他。他會反擊，記得閃。": {
+  "ja": "電源が落ちたら警棒の留め具を壊して、蓄電池を抜く。それで取り押さえられます。反撃してくるから、よけて。",
+  "en": "Once the power's cut, break the catch on his baton grip, then pull his power cell. That'll put him down. He'll hit back, so dodge."
  },
  "明天別算我，週日我不接案。": {
   "ja": "明日は数えなくていい。日曜は仕事を受けないからね。",
@@ -1455,9 +1455,9 @@
   "ja": "昨夜の依頼の報酬を照合する",
   "en": "Verify last night's commission payout"
  },
- "梨嬸教我在湯裡放一顆梨，煮到最後也不澀。她在梨攤邊把我抱回去，留給我的做法就這幾樣。": {
-  "ja": "梨のおばさんが教えてくれたの。スープに梨を一つ入れると、最後まで煮ても渋くなりにくいって。梨の屋台のそばで私を引き取ってくれたのも彼女。私が残せるやり方は、この数えるほどしかないの。",
-  "en": "Auntie Pear-Stall taught me to put a pear in the soup so it won't turn astringent, even when simmered to the end. She took me in by her pear stall. These few methods are all I can leave behind."
+ "梨嬸教我湯裡放一顆梨，煮到最後也不澀。她在梨攤邊把我抱回家，留給我的就這幾樣。": {
+  "ja": "梨のおばさんが教えてくれたの。スープに梨を一つ入れると、最後まで煮ても渋くならない。梨の屋台のそばで私を引き取ってくれた人で、残してくれたのはこのいくつかの作り方だけ。",
+  "en": "Auntie Pear-Stall taught me to put a pear in the soup so it never turns bitter. She carried me home from her pear stall, and these few recipes are what she left me."
  },
  "榕伯": {
   "ja": "榕じい",
@@ -1479,9 +1479,9 @@
   "ja": "おかえり、ルートはそのまま続いてる。",
   "en": "Welcome back. The route picks up where you left off."
  },
- "每位客人二十信用點，收本再四十。": {
-  "ja": "客1人につき20クレジット。元本を回収すると、さらに40。",
-  "en": "20 credits per guest, plus 40 once the principal is recovered."
+ "每陪一位客人二十信用點，收好客人簿再四十。": {
+  "ja": "客を一人相手するごとに20クレジット、客の帳面をしまえばさらに40。",
+  "en": "Twenty credits per guest, and forty more once the guest book is put away."
  },
  "每個人的東西都記在裡面，不能整本借走啦。": {
   "ja": "みんなのことが書いてあるんだよ。丸ごと持ち出すのは無理だ。",
@@ -1583,9 +1583,9 @@
   "ja": "申請書にはその項目がありません。先に、もう受け取った二件を書き出してもらえますか？",
   "en": "That item isn't on the application. Could you list the two payments you've already collected first?"
  },
- "盤已驗收，報酬尚待核對。": {
-  "ja": "データディスクは検収済み。報酬はまだ照合されていない。",
-  "en": "The disc has been accepted. The payout still needs to be checked."
+ "盤驗收過了，報酬還要對一下。": {
+  "ja": "ディスクの検収は済んだ。報酬はまだ照合が要る。",
+  "en": "The disk passed inspection. The pay still needs checking."
  },
  "直接叫他爸爸。": {
   "ja": "いきなり「お父さん」と呼ぶ。",
@@ -1599,9 +1599,9 @@
   "ja": "梨の今日の仕事を見る（梨の視点に切り替える）。",
   "en": "Watch Pear's work for today (switch to Pear's point of view)."
  },
- "看見了不代表知道，我們明天再看。": {
-  "ja": "見たからって分かったことにはならない。明日また確かめよう。",
-  "en": "Seeing him doesn't mean we know anything. We'll look again tomorrow."
+ "看到了，不代表知道他是誰。明天再說。": {
+  "ja": "見えたからって、誰だか分かるわけじゃない。明日にしよう。",
+  "en": "Seeing him doesn't mean we know who he is. We'll look tomorrow."
  },
  "看阿梨的客人簿": {
   "ja": "梨の客の記録を見る。",
@@ -1719,9 +1719,9 @@
   "ja": "話すかどうかは彼女に決めてもらう。",
   "en": "Let her decide whether to talk."
  },
- "資料盤有一筆市場修繕代收，找不到付款附件。委託要我們核對，不是再偷一片盤。": {
-  "ja": "データ盤に市場の修繕の代行徴収が1件あるが、支払いの添付が見つからない。依頼されたのは照合であって、もう1枚盤を盗むことじゃない。",
-  "en": "The data disc has a market repair collection with no payment attachment. The job is to check it, not to steal another disc."
+ "盤裡那筆市場修繕代收，付款的單子找不到。這次是叫我們去對帳，可不是再去偷一片盤。": {
+  "ja": "ディスクの市場修繕の代理徴収、支払いの伝票が見つからない。今回は帳簿の照合で、もう一枚盗んでくる仕事じゃないよ。",
+  "en": "That market repair collection on the disk has no payment slip. This job is about checking the books, not stealing another disk."
  },
  "走後樓外梯，敲阿梨的門。": {
   "ja": "後棟の外階段を上り、梨の部屋のドアをノックする。",
@@ -1751,9 +1751,9 @@
   "ja": "この四十はあたしが立て替える。領収書を切って。",
   "en": "I'll cover these forty. Issue the receipt."
  },
- "這座電話亭可以登記復原位置，港區交通線還沒接通。": {
-  "ja": "この電話ボックスで復元地点を登録できるよ。港区の交通路線はまだつながってないけど。",
-  "en": "This phone booth can register a restoration point, though the Harbor District transit line isn't connected yet."
+ "這座電話亭能登記復原點，港區的交通線還沒接通啦。": {
+  "ja": "この電話ボックスは復元地点に登録できます。港の交通線はまだつながってませんけど。",
+  "en": "You can register this booth as a restore point. The harbor transit line isn't connected yet, though."
  },
  "這把傘是誰的？": {
   "ja": "この傘、誰の？",
@@ -1875,9 +1875,9 @@
   "ja": "鄭さん",
   "en": "Mr. Zheng"
  },
- "鄭先生不想聽爸爸，陳女士不要蔥，洪先生不想別人替他說沒關係。今天三頁都寫清楚了。": {
-  "ja": "鄭さんは「お父さん」と呼ばれたくない。陳さんはネギ抜き。洪さんは、ほかの人に「大丈夫」と代わりに言われたくない。今日の三ページは、どれもはっきり書けた。",
-  "en": "Mr. Zheng doesn't want to be called “Dad.” Ms. Chen wants no scallions. Mr. Hong doesn't want anyone saying “it's okay” on his behalf. All three pages for today are written clearly."
+ "三頁都寫清楚了。鄭先生不叫爸爸，陳女士的湯不放蔥，洪先生那邊，沒人替他說沒關係。": {
+  "ja": "三ページとも書き終わった。鄭さんはお父さんと呼ばない、陳さんのスープにはネギを入れない、洪さんには、誰も代わりに大丈夫だなんて言わない。",
+  "en": "All three pages are written up. No \"Dad\" for Mr. Zheng, no scallions in Ms. Chen's soup, and nobody tells Mr. Hong it's all right on someone else's behalf."
  },
  "鄭先生，您今天的魚沒有吃完，要不要把刺先放在左邊的小盤？": {
   "ja": "鄭さん、今日の魚は食べきれなかったんですね。骨は先に左の小皿に置いておきましょうか？",
@@ -1947,9 +1947,9 @@
   "ja": "追加分の60は取り立てを一時停止し、照合待ち。元本の200はそのまま。",
   "en": "The added 60 is paused from collection pending verification. The 200 principal stays as is."
  },
- "附加的六十暫停催收，本金兩百保留。": {
-  "ja": "追加の六十は取り立てを一時停止。元本の二百はそのまま。",
-  "en": "The added sixty is paused from collection. The two hundred principal stays."
+ "多加的六十先停止催收，本金兩百照舊。": {
+  "ja": "上乗せされた60の取り立ては止まる。元金200はそのまま。",
+  "en": "Collection on the extra sixty stops for now. The two hundred principal stays."
  },
  "陌生廣播": {
   "ja": "謎の放送",
@@ -1971,9 +1971,9 @@
   "ja": "陳さん",
   "en": "Ms. Chen"
  },
- "隔離箱能停掉小薇的讀取，亮墊清得掉利息標記。鐵棍蓄力就閃開。": {
-  "ja": "隔離ボックスで小薇の読み取りを防げる。発光パッドで利息の印を消せる。鉄棍が溜めに入ったら、かわして。",
-  "en": "The isolation box can block Vee's reading, and the light pad can clear the interest mark. Dodge when you see the iron club winding up."
+ "隔離箱能停掉小薇的讀取。踩亮墊清標記，他舉棍就閃。": {
+  "ja": "隔離箱で小薇の読み取りを止められます。光るマットで印を消して、警棒を振り上げたらよけて。",
+  "en": "The isolation box stops Vee being read. Step on a lit pad to clear marks. When he raises the baton, dodge."
  },
  "電已經斷了，可以從橋上過去。": {
   "ja": "電気はもう切れてるから、橋の上を通って行けるよ。",

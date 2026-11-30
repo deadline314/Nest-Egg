@@ -28,21 +28,21 @@
   "phase_sets": {
     "revived": [
       {"until": 0.0, "moves": ["slam", "slam_combo", "paper_fan"], "speed": 0.8, "damage_bonus": 1, "recover_scale": 1.5,
-        "enter_toast": "他站起來了——動作變慢，但每一棍更重", "enter_toast_ja": "立ち上がった。動きは遅いが、一撃が重い。", "enter_toast_en": "He's back up. Expect slower, heavier strikes."}
+        "enter_toast": "他又站起來了，動作慢了，可是棍子更重。", "enter_toast_ja": "また立ち上がった。動きは遅いけど、一撃が重い。", "enter_toast_en": "He's up again. Slower now, but every swing hits harder."}
     ],
     "subdue": [
       {"until": 0.0, "moves": ["slam", "slam_combo", "paper_fan", "rush_pad"], "speed": 1.0,
-        "enter_toast": "制伏他：先打斷棍柄的鎖扣（橙色）", "enter_toast_ja": "まず棍の柄にあるオレンジ色の留め具を壊す。", "enter_toast_en": "Break the orange latch on the baton grip."}
+        "enter_toast": "先打斷他棍柄上發橙光的鎖扣。", "enter_toast_ja": "まず棍の柄にあるオレンジ色の留め具を壊す。", "enter_toast_en": "Break the orange latch on the baton grip."}
     ],
     "subdue_revived": [
       {"until": 0.0, "moves": ["slam", "slam_combo", "paper_fan"], "speed": 0.8, "damage_bonus": 1, "recover_scale": 1.5,
-        "enter_toast": "制伏他：先打斷棍柄的鎖扣（橙色）", "enter_toast_ja": "まず棍の柄にあるオレンジ色の留め具を壊す。", "enter_toast_en": "Break the orange latch on the baton grip."}
+        "enter_toast": "先打斷他棍柄上發橙光的鎖扣。", "enter_toast_ja": "まず棍の柄にあるオレンジ色の留め具を壊す。", "enter_toast_en": "Break the orange latch on the baton grip."}
     ],
     "disarmed": [
-      {"until": 0.0, "moves": ["jab"], "speed": 1.0, "enter_toast": "棍子掉了——等他短拳撲空，上前拔出儲能匣", "enter_toast_ja": "短い突きが空振りしたら、蓄電カートリッジを抜く。", "enter_toast_en": "When his jab misses, pull the power cell."}
+      {"until": 0.0, "moves": ["jab"], "speed": 1.0, "enter_toast": "棍子掉了。等他短拳打空，上去拔儲能匣。", "enter_toast_ja": "短い突きが空振りしたら、蓄電カートリッジを抜く。", "enter_toast_en": "When his jab misses, pull the power cell."}
     ],
     "disarmed_revived": [
-      {"until": 0.0, "moves": ["jab"], "speed": 0.8, "damage_bonus": 1, "recover_scale": 1.5, "enter_toast": "棍子掉了——等他短拳撲空，上前拔出儲能匣", "enter_toast_ja": "短い突きが空振りしたら、蓄電カートリッジを抜く。", "enter_toast_en": "When his jab misses, pull the power cell."}
+      {"until": 0.0, "moves": ["jab"], "speed": 0.8, "damage_bonus": 1, "recover_scale": 1.5, "enter_toast": "棍子掉了。等他短拳打空，上去拔儲能匣。", "enter_toast_ja": "短い突きが空振りしたら、蓄電カートリッジを抜く。", "enter_toast_en": "When his jab misses, pull the power cell."}
     ]
   },
   "habits": {
@@ -58,7 +58,7 @@
   },
   "mark": {
     "label": "利息", "pad_label": "結帳", "max": 5, "per_stack": 0.1, "decay": 6.0, "lit_time": 6.0, "dark_time": 2.0,
-    "first_hint": "利息標記會加重下一次受擊，踩亮著的地墊可清除。", "first_scene": "ch2_s12_bark_mark",
+    "first_hint": "身上的利息標記會讓下一下更痛，踩亮著的地墊就能清掉。", "first_scene": "ch2_s12_bark_mark",
     "pads": [{"tile": 12}, {"tile": 24, "row": 15}, {"tile": 46}]
   },
   "parts": {
@@ -85,10 +85,10 @@
     "box_prompt": "{interact} 按住：永久解除父女連結",
     "box_prompt_ja": "{interact} 長押し：父娘のリンクを解除",
     "box_prompt_en": "Hold {interact} to disconnect the link",
-    "box_done_toast": "父女連結已永久解除，小薇未被讀取。",
+    "box_done_toast": "父女的連結永久切斷了，小薇沒有被讀取。",
     "box_done_toast_ja": "父娘のリンクを永久に解除した。小薇の記憶は読み取られていない。",
     "box_done_toast_en": "Link permanently disconnected. Vee's memories were not read.",
-    "box_hint": "到小薇高臺下，按住 {interact} 操作主隔離箱。",
+    "box_hint": "主隔離箱在小薇的高臺下面，按住 {interact} 操作。",
     "box_hint_ja": "小薇の高台の下にある隔離箱で {interact} を長押し。",
     "box_hint_en": "Hold {interact} at the isolation box below Vee's platform.",
     "pull_hold": 0.6,
@@ -98,7 +98,7 @@
     "lock_retry_toast": "先打斷棍柄的鎖扣",
     "lock_retry_toast_ja": "先に棍棒の留め金を壊す。",
     "lock_retry_toast_en": "Break the baton latch first.",
-    "subdued_toast": "制伏了——儲能匣拔出來，裝甲停了",
+    "subdued_toast": "制伏了。儲能匣拔出來，裝甲停了。",
     "subdued_toast_ja": "電源セルを抜いて、装甲を止めた。",
     "subdued_toast_en": "Power cell removed. Armor shut down.",
     "lock_hits": 3,

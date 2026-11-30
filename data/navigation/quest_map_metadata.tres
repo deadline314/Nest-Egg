@@ -1400,10 +1400,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 北棟の搬入扉から入る"
 })
 requires_flag = &"ch2_market_reconciled"
-locked_text = "貨門要核對過的卸貨批號，先在作業桌把三張紙對完。"
+locked_text = "貨門要看核對過的卸貨批號，三張紙在作業桌對完才行。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Match the three papers at the worktable to verify the freight batch.",
-"ja": "作業台で三枚の用紙を照合し、荷降ろしのロット番号を確認する。"
+"en": "The cargo door needs a checked unloading batch number. Match the three papers at the work table first.",
+"ja": "搬入口には照合済みの荷下ろし番号が要る。作業台で三枚の紙を照合してから。"
 })
 width = 28
 height = 56
@@ -1419,10 +1419,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 雨よけ伝いに公設市場通りの上層へ戻る"
 })
 requires_flag = &"ch2_market_contact_done"
-locked_text = "先到代收處問清楚這筆代收款，再去後面查帳。"
+locked_text = "先去代收處問這筆代收款，問完再來查帳。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Ask the collection desk about the payment before checking the accounts.",
-"ja": "帳簿を調べる前に、集金所でこの支払いについて聞く。"
+"en": "Ask about this collection at the collection desk first, then come back to check the books.",
+"ja": "先に代理徴収所でこの徴収について聞いて、それから帳簿を調べに来よう。"
 })
 width = 28
 style = "road"
@@ -1499,10 +1499,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 職員通路から雨よけの上層に戻る"
 })
 requires_flag = &"ch2_audit_submitted"
-locked_text = "先在復原館的委託終端送出查核資料，員工通道才會開放。"
+locked_text = "員工通道要等查核資料從復原館的委託終端送出去才會開。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Submit the audit at Restoration Hall's commission terminal to unlock the staff passage.",
-"ja": "復元館の依頼端末で監査資料を送信すると、職員通路が開きます。"
+"en": "The staff passage opens once the audit data is sent from the job terminal at the Restoration Bar.",
+"ja": "職員通路は、復元館の依頼端末から査察データを送ってから開く。"
 })
 width = 32
 height = 68
@@ -1586,10 +1586,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 雨よけ裏の搬入口へ"
 })
 requires_flag = &"ch2_market_contact_done"
-locked_text = "先到代收處問清楚這筆代收款，再去後面查帳。"
+locked_text = "先去代收處問這筆代收款，問完再來查帳。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Ask the collection desk about the payment before checking the accounts.",
-"ja": "帳簿を調べる前に、集金所でこの支払いについて聞く。"
+"en": "Ask about this collection at the collection desk first, then come back to check the books.",
+"ja": "先に代理徴収所でこの徴収について聞いて、それから帳簿を調べに来よう。"
 })
 width = 28
 style = "road"
@@ -1622,10 +1622,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 職員通路から復元館へ"
 })
 requires_flag = &"ch2_audit_submitted"
-locked_text = "先在復原館的委託終端送出查核資料，員工通道才會開放。"
+locked_text = "員工通道要等查核資料從復原館的委託終端送出去才會開。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Submit the audit at Restoration Hall's commission terminal to unlock the staff passage.",
-"ja": "復元館の依頼端末で監査資料を送信すると、職員通路が開きます。"
+"en": "The staff passage opens once the audit data is sent from the job terminal at the Restoration Bar.",
+"ja": "職員通路は、復元館の依頼端末から査察データを送ってから開く。"
 })
 width = 32
 height = 68
@@ -1653,10 +1653,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 雨よけ伝いに搬入口の上層へ"
 })
 requires_flag = &"ch2_market_contact_done"
-locked_text = "先到代收處問清楚這筆代收款，再去後面查帳。"
+locked_text = "先去代收處問這筆代收款，問完再來查帳。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Ask the collection desk about the payment before checking the accounts.",
-"ja": "帳簿を調べる前に、集金所でこの支払いについて聞く。"
+"en": "Ask about this collection at the collection desk first, then come back to check the books.",
+"ja": "先に代理徴収所でこの徴収について聞いて、それから帳簿を調べに来よう。"
 })
 width = 28
 style = "road"
@@ -1856,10 +1856,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 外に出る"
 })
 requires_flag = &"ch2_brief_done"
-locked_text = "先上屋頂，鷺在茶座等你拿查核證。"
+locked_text = "鷺在屋頂茶座等你，查核證在她那裡。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Get the inspection pass from Egret on the rooftop tea terrace first.",
-"ja": "先に屋上の茶席で鷺から査察証を受け取る。"
+"en": "Egret is waiting at the rooftop tea table. She has your audit pass.",
+"ja": "鷺が屋上のお茶の席で待っている。査察証は彼女が持っている。"
 })
 
 [sub_resource type="Resource" id="Resource_iffx2"]
@@ -1890,10 +1890,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 屋上へ上がる"
 })
 requires_flag = &"ch2_morning_settled"
-locked_text = "先和老 K 把昨晚的報酬對完。"
+locked_text = "昨晚的報酬還沒跟老 K 對完。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Check last night's payment with Old K first.",
-"ja": "先に老Kと昨夜の報酬を確認する。"
+"en": "You haven't finished settling last night's pay with Old K.",
+"ja": "昨夜の報酬を老Kとまだ精算し終えていない。"
 })
 width = 20
 height = 152
@@ -5401,11 +5401,11 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch2_harbor_street.tres": "0bbf6a88779506d22d0c95b7a07cfbc54dc6aa483e2de5c054aae24bbdf83782",
 "res://data/levels/ch2_ledger_front.tres": "b26f0487ece6641e62f0684666f688b159f26639b610bbe3936273c895ff1575",
 "res://data/levels/ch2_ledger_office.tres": "ecea6ab9434a6a13f241128b3179e51299f52480e710140eda7cb75599309894",
-"res://data/levels/ch2_loading.tres": "5d58a05d83869b5c6b21296a627fb195f7804da2c004c55301f31f2aa1cc20dc",
-"res://data/levels/ch2_lounge_front.tres": "ed81d08201857c69ad84c1261919007240a511aacd7ed27695a861a49745038e",
-"res://data/levels/ch2_market.tres": "3341dd129b68606373714d535e696e81fb756814a453a2040915720ff8942ac3",
+"res://data/levels/ch2_loading.tres": "ca86b5d96e637b89ab85b503df0fbb330b7353e398c1fe5efdccbf5884573a9f",
+"res://data/levels/ch2_lounge_front.tres": "7e4bd959dffc7f23a322c83b7f1bca4762158d1215324893af3533fbc7c44630",
+"res://data/levels/ch2_market.tres": "2f837ac7266b39006e0fededef7564df27f6d9ba169553bf17b559230c4df12e",
 "res://data/levels/ch2_market_gate.tres": "79f30aed1159882cdc74338db66544b203d30efd3b8c022532ceab422d7c9b89",
-"res://data/levels/ch2_pawnshop.tres": "64e56a242834dba40cea12d7e4f8820c88b970b62e89f7bde6531f65be31c1f2",
+"res://data/levels/ch2_pawnshop.tres": "08e4277b367307faa66967332e0f515d1b09c3eabd778006a9d365d3e37cd0b2",
 "res://data/levels/ch2_rooftop.tres": "a6201d13122063e8aa39317cfebc3624af1f0b22f15af142ba0955623bc0e1ab",
 "res://data/levels/ch3_clinic.tres": "c383381f3c8f86bfce8bacecf9bd7694e78fdfad682b2a45e78dedb06a523a38",
 "res://data/levels/ch3_gate_hall.tres": "a20abe75d519708a5940929d18475f1de828c81731d2218fa35e6d5209b278dd",

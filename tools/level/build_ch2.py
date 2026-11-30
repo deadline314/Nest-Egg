@@ -84,9 +84,9 @@ NPCS = {
 PORTALS = {
     # 當舖（早上）
     'F': dict(id='pawn_front', to=AREA('harbor_street'), target='street_home', mode=0, prompt='{interact} 出門', style='door',
-              requires='ch2_brief_done', locked='先上屋頂，鷺在茶座等你拿查核證。'),
+              requires='ch2_brief_done', locked='鷺在屋頂茶座等你，查核證在她那裡。'),
     'S': dict(id='pawn_stairs', to=AREA('rooftop'), target='roof_stairs', mode=0, prompt='{interact} 上屋頂', style='ladder', w=20, h=152,
-              requires='ch2_morning_settled', locked='先和老 K 把昨晚的報酬對完。'),
+              requires='ch2_morning_settled', locked='昨晚的報酬還沒跟老 K 對完。'),
     'K': dict(id='pawn_basement', to='', target='', mode=0, prompt='{interact} 地下室', locked='地下室的門鎖著，老 K 說裡面在漏水。', style='hidden', w=32, h=48),
     # 屋頂
     'T': dict(id='roof_stairs', to=AREA('pawnshop'), target='pawn_stairs', mode=0, prompt='{interact} 下樓', style='hidden', w=24, h=44),
@@ -104,7 +104,7 @@ PORTALS = {
     'Ⅴ': dict(id='market_gate', to=AREA('market_gate'), target='gate_market', mode=0, prompt='{interact} 回市集入口', style='road', w=28, h=44),
     'Ⅵ': dict(id='market_stairs', to=AREA('ali_home'), target='home_stairs', mode=0, prompt='{interact} 走後樓外梯', style='door'),
     'Ⅶ': dict(id='market_cargo', to=AREA('loading'), target='loading_market', mode=0, prompt='{interact} 往雨棚背面的貨道', style='road', w=28, h=44,
-              requires='ch2_market_contact_done', locked='先到代收處問清楚這筆代收款，再去後面查帳。'),
+              requires='ch2_market_contact_done', locked='先去代收處問這筆代收款，問完再來查帳。'),
     'Ⅷ': dict(id='market_sc1', to=AREA('loading'), target='loading_sc1', mode=0, prompt='{interact} 走橋梯捷徑到裝卸間', style='door',
               requires='ch2_sc1_open', locked='橋梯收在上面，要從裝卸間那一側放下來。'),
     # 阿梨的小廚房
@@ -114,7 +114,7 @@ PORTALS = {
     'Ⅺ': dict(id='loading_sc1', to=AREA('market'), target='market_sc1', mode=0, prompt='{interact} 走橋梯回代收處', style='hidden', w=32, h=56,
               requires='ch2_sc1_open', locked='橋梯還收著，旁邊的拉桿可以放下來。'),
     'Ⅻ': dict(id='loading_ledger', to=AREA('ledger_front'), target='front_loading', mode=0, prompt='{interact} 進北棟貨門', style='door', w=28, h=56,
-              requires='ch2_market_reconciled', locked='貨門要核對過的卸貨批號，先在作業桌把三張紙對完。'),
+              requires='ch2_market_reconciled', locked='貨門要看核對過的卸貨批號，三張紙在作業桌對完才行。'),
     # 帳房前室
     'ⅰ': dict(id='front_loading', to=AREA('loading'), target='loading_ledger', mode=0, prompt='{interact} 回裝卸間', style='door', w=28, h=56),
     'ⅱ': dict(id='front_office', to=AREA('ledger_office'), target='office_front', mode=0, prompt='{interact} 進二樓帳房', style='door', w=28, h=56,
@@ -128,7 +128,7 @@ PORTALS = {
     # 復原館外
     'ⅴ': dict(id='lounge_gate', to=AREA('market_gate'), target='gate_lounge', mode=0, prompt='{interact} 回市集入口', style='road', w=28, h=44),
     '↰': dict(id='lounge_service_market', to=AREA('market'), target='market_service_lounge', mode=0,
-              prompt='{interact} 從員工通道回雨棚上層', locked="先在復原館的委託終端送出查核資料，員工通道才會開放。",
+              prompt='{interact} 從員工通道回雨棚上層', locked="員工通道要等查核資料從復原館的委託終端送出去才會開。",
               requires='ch2_audit_submitted', style='door', w=32, h=68),
 }
 
