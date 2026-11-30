@@ -679,6 +679,9 @@ func _spawn_static_entities() -> void:
 	# 每個光影區段亮著的燈依序輪到供電狀況訂的狀態（穩定、接觸不良、快壞了）。
 	var lit_lamps_by_zone := {}
 	var buzzing: Array[Lamp] = []
+	var fixture_overrides := _lamp_fixture_overrides()
+	# 指定燈具的燈（補光用）不佔輪流換款、左右鏡像與供電狀況的序號：加了它們，原本那些燈的樣子一盞都不變。
+	var style_ordinal := 0
 	for i in _layout.lamps.size():
 		await _entry_checkpoint()
 		var lamp := Lamp.new()
@@ -688,9 +691,18 @@ func _spawn_static_entities() -> void:
 		lamp.floor_y = _layout.floor_below(tile, int(lamp.position.y / _layout.tile_size))
 		lamp.ceiling_y = _lamp_ceiling(tile, int(lamp.position.y / _layout.tile_size))
 		var profile := _profile_at_tile(tile)
+		var cell := Vector2i(tile, int(_layout.lamps[i].y / _layout.tile_size))
+		var placed := fixture_overrides.has(cell)
+		var ordinal := style_ordinal
+		if not placed:
+			style_ordinal += 1
 		if profile != null and profile.lamp_style != null:
-			lamp.flipped = i % 2 == 1
-			lamp.apply_style(profile.lamp_style, hash(Vector2i(tile, int(lamp.position.y))), _lamp_supports(lamp, _scenery_walls), i)
+			lamp.flipped = ordinal % 2 == 1
+			lamp.apply_style(profile.lamp_style, hash(Vector2i(tile, int(lamp.position.y))), _lamp_supports(lamp, _scenery_walls), ordinal)
+			if placed:
+				# 補光的燈是為了讀得出地形與站位：不會是壞的，也不閃。
+				lamp.use_fixture(fixture_overrides[cell], _lamp_supports(lamp, _scenery_walls))
+				lamp.dead = false
 		else:
 			lamp.color = [Palette.CYAN, Palette.MAGENTA, Palette.NEON_YELLOW][i % 3]
 			var supports := _lamp_supports(lamp, _scenery_walls)
@@ -698,9 +710,15 @@ func _spawn_static_entities() -> void:
 		var lamp_row := int(lamp.position.y / _layout.tile_size)
 		lamp.settle(func(x: float) -> float: return _layout.floor_below(int(x / _layout.tile_size), lamp_row))
 		if profile != null and profile.lamp_style != null and not lamp.dead:
-			var lit: int = lit_lamps_by_zone.get(profile.id, 0)
-			lit_lamps_by_zone[profile.id] = lit + 1
-			lamp.use_flicker(LampFlicker.state_for(profile.lamp_style.supply_id(), lit), hash(Vector2i(tile, lamp_row)))
+			var state := LampFlicker.STABLE
+			if placed:
+				# 補光的燈在電力不足的區域也只是接觸不良（大多亮著、偶爾暗一下），不會是快壞的：要讀得出地形。
+				state = LampFlicker.STABLE if profile.lamp_style.supply_id() == LampFlicker.STABLE else &"loose"
+			else:
+				var lit: int = lit_lamps_by_zone.get(profile.id, 0)
+				lit_lamps_by_zone[profile.id] = lit + 1
+				state = LampFlicker.state_for(profile.lamp_style.supply_id(), lit)
+			lamp.use_flicker(state, hash(Vector2i(tile, lamp_row)))
 			if LampFlicker.buzz(lamp.flicker_state) > 0.0:
 				buzzing.append(lamp)
 		lamp.shootable = data.shootable_lamps
@@ -989,8 +1007,22 @@ func _spawn_ground_section() -> void:
 	var key_data := KeyLightData.parse(raw_key, data.id) if raw_key != null else null
 	# 可以是一份或一串（同一區不同段用不同材質，例如當舖：後空地是室外地基、店裡是室內樓板）。
 	var specs: Array = spec if typeof(spec) == TYPE_ARRAY else [spec]
+	# 貨櫃這類有自己材質的覆蓋區不畫剖面（NE-462：倉庫的貨櫃原本被畫成室內樓板的米色牆板）。
+	var covered: Array[Rect2i] = []
+	var covered_art: Array[Dictionary] = []
+	for region in data.load_regions():
+		var x0 := int(region.get("x0", 0))
+		var y0 := int(region.get("y0", 0))
+		var cells := Rect2i(x0, y0, int(region.get("x1", x0)) - x0 + 1, int(region.get("y1", y0)) - y0 + 1)
+		covered.append(cells)
+		var path := "res://data/environment/materials/%s.tres" % str(region.get("material", ""))
+		var material := load(path) as TerrainMaterialData if ResourceLoader.exists(path) else null
+		if material != null:
+			covered_art.append({"rect": cells, "texture": LitTextures.load_texture(material.body, Vector2i(64, 64)), "scale": material.effective_body_scale()})
 	for index in specs.size():
 		var section := GroundSection.new()
+		section.covered = covered
+		section.covered_art = covered_art if index == 0 else ([] as Array[Dictionary])  # 一區有幾段剖面也只畫一次
 		# 基樁的受光面朝主光（沒有主光時從左邊來）。
 		if key_data != null:
 			section.key_x = key_data.tile.x * _layout.tile_size
@@ -2193,6 +2225,26 @@ func _lamp_ceiling(tile: int, row: int) -> float:
 		if _layout.cell(tile, row - step) == LevelBuilder.SOLID:
 			return float((row - step + 1) * _layout.tile_size)
 	return INF
+
+
+## 地圖 JSON 的 "lamp_fixtures"：{"欄,列": 燈具 id}，指定那一格的燈用哪一款（補光時要一盞說得通的燈，不讓相鄰的燈輪流換款換到警示燈）。
+## 格式或燈具 id 不對的那一項略過並記錄位置，其他照常。
+func _lamp_fixture_overrides() -> Dictionary:
+	var result := {}
+	var raw: Variant = data.load_layout_value("lamp_fixtures")
+	if raw == null:
+		return result
+	if typeof(raw) != TYPE_DICTIONARY:
+		push_warning("[Level] %s 的 lamp_fixtures 必須是物件，已略過" % data.id)
+		return result
+	for key: Variant in raw:
+		var parts := str(key).split(",")
+		var id := StringName(str(raw[key]))
+		if parts.size() != 2 or not parts[0].is_valid_int() or not parts[1].is_valid_int() or LampFixtures.fixture(id).is_empty():
+			push_warning("[Level] %s 的 lamp_fixtures[%s]＝%s 不是「欄,列」或沒有這款燈具，已略過" % [data.id, key, id])
+			continue
+		result[Vector2i(int(parts[0]), int(parts[1]))] = id
+	return result
 
 
 ## 這盞燈周圍能用的安裝方式：頭上有天花板、背後有牆、腳下不遠處有地面。

@@ -75,6 +75,7 @@ RES = {
     # 玩法線的機關（字元在每一章同義）。
     'σ': 'res://data/props/steam_valve.tres',
     '!': 'res://data/props/suspended_crate.tres',
+    '‼': 'res://data/props/suspended_crate_quiet.tres',
     '┅': 'res://data/props/crumbling_walkway.tres',
     'A': 'res://data/props/ch1_switch_a.tres',
     'a': 'res://data/props/ch1_gate_a.tres',
@@ -1801,7 +1802,7 @@ def build_street():
 def build_warehouse_pair():
     front, back = _build_warehouse_pair_v1()
     front, back = _v2_area(front), _v2_area(back)
-    front.put(37, 48, '!')   # 吊掛貨箱（NE-397）：開關守衛頭上
+    front.put(37, 48, '‼')   # 吊掛貨箱（NE-397）：開關守衛頭上。不掛提示（NE-462）：「射斷吊鏈」只在看門狗地盤那一個（第 54 欄）講一次
     # 保留（地圖線）：倉庫第 52～56 欄的上方與地面不要放東西擋住——下面這個貨箱的位置是照看門狗的鍊長、
     # 以及「砸中後把牠往狗屋那側推」算的；平台、擺設、掩護箱都不要放進這五欄。
     front.put(54, 48, '!')   # 看門狗地盤裡的吊掛貨箱（NE-483）：牠撲到左邊鍊子盡頭被扯回時正好在底下；中心在鍊子讓牠到得了的範圍左邊，砸下來時一定把牠推回狗屋那一側（不會被關在貨箱與黃黑線之間）；落地後當掩體與高台，第三階段引牠撞上去
@@ -1812,7 +1813,25 @@ def build_warehouse_pair():
     RES['⇶'] = 'res://data/weapon_grants/ch1_rifle.tres'
     back.put(10, 48, '⇶')
     front.features.update(vertical='保留水位閘門，通過後爬升至貨道頂部')
+    # 補光（NE-462）：四處暗到看不見牆與地形輪廓的地方，各放一盞說得通的燈（燈具照倉庫的燈風格挑：吊燈、日光燈、工作燈、壁燈、警示燈），
+    # 亮度和其他燈一樣，不調整區的亮度。前廳第 40 欄的吊燈是壞的（燈風格的壞燈機率），綠色貨櫃上留一盞工人的燈；
+    # 水坑右岸一盞；往深處的攀爬段兩側牆上各一盞（站位與平台邊緣要看得見）。第 52～56 欄保留給吊掛貨箱，不放。
+    # 位置避開燈風格的壞燈（壞不壞由位置決定）；燈具寫明，不讓相鄰的燈輪流換款換到昏暗的警示燈。
+    added_lamps = {(45, 43): 'cage_worklight', (131, 45): 'bulkhead_wall', (139, 26): 'bulkhead_wall', (151, 39): 'bulkhead_wall', (163, 23): 'bulkhead_wall'}
+    for (x, y) in added_lamps:
+        assert front.grid.at(x, y) == '.', f'warehouse: lamp cell {x},{y} is {front.grid.at(x, y)!r}'
+        front.lamp(x, y)
+    front.map_extra = getattr(front, 'map_extra', {})
+    front.map_extra['lamp_fixtures'] = {f'{x},{y}': fixture for (x, y), fixture in added_lamps.items()}
     back.features.update(loop='上層維修門回港區街道；原交接出口仍保留', vertical='入口、資料盤平台、上層走道')
+    # 補光（NE-462）：倉庫深處的燈都在第 37 列，資料盤所在的保險箱平台（第 29 列）與上層走道（第 13 列，鎖場）照不到：
+    # 保險箱天花板下一盞日光燈、走道後牆三盞壁燈；燈具寫明、不壞不閃（見 Level._lamp_fixture_overrides）。
+    vault_lamps = {(36, 22): 'tube_batten', (76, 7): 'bulkhead_wall', (97, 7): 'bulkhead_wall', (117, 7): 'bulkhead_wall'}
+    for (x, y) in vault_lamps:
+        assert back.grid.at(x, y) == '.', f'vault: lamp cell {x},{y} is {back.grid.at(x, y)!r}'
+        back.lamp(x, y)
+    back.map_extra = getattr(back, 'map_extra', {})
+    back.map_extra['lamp_fixtures'] = {f'{x},{y}': fixture for (x, y), fixture in vault_lamps.items()}
     for name, x, y, channel in [('watchdog',73,48,'watchdog_gate'),('gate_a',90,48,'flood_a'),
                                 ('gate_b',112,48,'flood_b'),('gate_c',133,48,'flood_c')]:
         front.route_gate(name, (x,x,y-9,y), mechanism=channel)

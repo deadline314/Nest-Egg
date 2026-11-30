@@ -2501,6 +2501,21 @@ func _test_ground_section() -> void:
 		var probe := GroundSection.new()
 		check(not probe.setup(layout, bad, "test_ground_section_bad", Color.WHITE, Color.WHITE), "broken ground_section data draws nothing: %s" % [bad])
 		probe.free()
+	# 有自己材質的覆蓋區（倉庫地上的貨櫃）不畫剖面：剖面從貨櫃下面的地面才開始（NE-462）。
+	var warehouse := LevelBuilder.parse(load("res://data/levels/ch1_warehouse.tres") as LevelData)
+	var container := Rect2i(14, 46, 6, 3)
+	var tile := float(warehouse.tile_size)
+	for with_cover: bool in [false, true]:
+		var probe := GroundSection.new()
+		if with_cover:
+			probe.covered = [container]
+		probe.setup(warehouse, {"style": "interior", "start": 14}, "test_ground_section_cover", Color.WHITE, Color.WHITE)
+		var over_container := false
+		for run: Rect2 in probe._runs:
+			if run.position.y < container.end.y * tile and run.end.x > container.position.x * tile and run.position.x < container.end.x * tile:
+				over_container = true
+		check(over_container != with_cover, "the ground section %s the warehouse container at x=14 when %s" % ["skips" if with_cover else "covers", "its region is passed" if with_cover else "no region is passed"])
+		probe.free()
 	var level := await start_level(load("res://data/levels/ch3_glass_edge.tres") as LevelData)
 	var section := level.find_child("GroundSection", true, false) as GroundSection
 	check(section != null and section.run_count() > 0, "the sunlit edge has a ground section below its walkway")

@@ -80,6 +80,14 @@ var edge := Color(1, 1, 1, 0.08)
 var seam := Color(0, 0, 0, 0.4)
 ## 主光的 x（像素）：每根基樁朝主光那一側是受光面、另一側是背光面；NAN 時光從左邊來。
 var key_x := NAN
+## 地圖材質覆蓋區（格座標，例如放在地上的貨櫃）：它們有自己的材質，剖面從覆蓋區下面才開始，不蓋在貨櫃上（NE-462）。
+var covered: Array[Rect2i] = []
+## 覆蓋區的本體貼圖：[{rect: Rect2i, texture: Texture2D, scale: float}]。地形本體在遮光體裡、夜裡照不到燈，
+## 剖面這一層（自發光）也替它們畫一次自己的材質，暗場裡讀得出是貨櫃，而不是一塊黑。
+var covered_art: Array[Dictionary] = []
+## 覆蓋區本體畫多亮（相對於貼圖）：和剖面一樣看得出材質、仍比走道與角色暗。
+const COVERED_LEVEL := 0.7
+var _layout: LevelLayout
 var _runs: Array[Rect2] = []
 var _from := 0
 var _to := 0
@@ -125,6 +133,7 @@ func setup(layout: LevelLayout, spec: Variant, where: String, ambient: Color, ac
 	edge = Color(accent, 0.3)
 	_seed = hash(where)
 	_lights = PackedColorArray([Color(accent, 1.0), Palette.CYAN, Palette.MAGENTA, Color(1.0, 0.72, 0.4)])
+	_layout = layout
 	_find_runs(layout)
 	if under_deck > 0.0:
 		_find_voids(layout)
@@ -136,6 +145,13 @@ func setup(layout: LevelLayout, spec: Variant, where: String, ambient: Color, ac
 		chunk.use_parent_material = true
 		chunk.draw.connect(_draw_chunk.bind(chunk, buckets[index], index))
 		add_child(chunk)
+	if not covered_art.is_empty():
+		var art := Node2D.new()
+		art.name = "Covered"
+		art.use_parent_material = true
+		art.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED  # 貼圖平鋪（和地形本體一樣）
+		art.draw.connect(_draw_covered.bind(art))
+		add_child(art)
 	var void_buckets := _chunked(_voids)
 	for index: int in void_buckets:
 		var layer := Node2D.new()
@@ -260,6 +276,8 @@ func _find_runs(layout: LevelLayout) -> void:
 			if layout.cell(column, row) != LevelBuilder.SOLID or layout.cell(column, row - 1) == LevelBuilder.SOLID:
 				row += 1
 				continue
+			while row + 1 < layout.height and _is_covered(column, row) and layout.cell(column, row + 1) == LevelBuilder.SOLID:
+				row += 1
 			var bottom := row
 			while bottom + 1 < layout.height and layout.cell(column, bottom + 1) == LevelBuilder.SOLID:
 				bottom += 1
@@ -276,6 +294,35 @@ func _find_runs(layout: LevelLayout) -> void:
 		open = here
 	for key: Vector2i in open:
 		_runs.append(open[key])
+
+
+## 和地形畫覆蓋區一樣：只畫在實心格上（逐列找連續的實心格）。
+func _draw_covered(canvas: Node2D) -> void:
+	var tile := float(_layout.tile_size)
+	var tint := Color(COVERED_LEVEL, COVERED_LEVEL, COVERED_LEVEL)
+	for entry in covered_art:
+		var cells: Rect2i = entry["rect"]
+		var texture := entry["texture"] as Texture2D
+		if texture == null:
+			continue
+		var scale_factor := float(entry.get("scale", 1.0))
+		for row in range(cells.position.y, cells.end.y):
+			var first := -1
+			for column in range(cells.position.x, cells.end.x + 1):
+				var solid := column < cells.end.x and _layout.cell(column, row) == LevelBuilder.SOLID
+				if solid and first < 0:
+					first = column
+				elif not solid and first >= 0:
+					var run := Rect2(first * tile, row * tile, (column - first) * tile, tile)
+					canvas.draw_texture_rect_region(texture, run, Rect2(run.position * scale_factor, run.size * scale_factor), tint)
+					first = -1
+
+
+func _is_covered(column: int, row: int) -> bool:
+	for rect in covered:
+		if rect.has_point(Vector2i(column, row)):
+			return true
+	return false
 
 
 ## 畫一塊（_Chunk 的 draw 呼叫）：那一塊裡的剖面段，亂數依塊的編號固定（重畫或換塊順序都一樣）。
