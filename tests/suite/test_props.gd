@@ -1847,7 +1847,9 @@ func _test_doors() -> void:
 	await runner.get_tree().create_timer(Portal.DOOR_TIME * 0.4).timeout
 	check(door.is_door_open() and door.door_openness() > 0.0 and door.door_openness() < 1.0 and moved == [true], "open_door animates the leaf and reports it: %.2f" % door.door_openness())
 	await runner.get_tree().create_timer(Portal.DOOR_TIME + 0.3).timeout
-	check(is_equal_approx(door.door_openness(), 1.0) and door._leaf.scale.x < (door._opening.size.x / door._leaf.texture.get_size().x) * 0.5, "the leaf swings in towards its hinge")
+	var quad := door.swing_quad()
+	check(is_equal_approx(door.door_openness(), 1.0) and not door._leaf.visible and door._swing.visible and absf(quad[1].x - quad[0].x) < door._opening.size.x * 0.5 and quad[1].y > quad[0].y,
+		"the leaf swings in towards its hinge in perspective: %s" % [quad])
 	check(not door.state_marks()["bar"], "an opened door no longer shows its bar")
 	Settings.set_reduce_ui_motion(true)
 	door.close_door()

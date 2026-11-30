@@ -2,7 +2,11 @@ extends ScenarioBase
 ## 可破壞物記號的可讀性（BG-83）：在暗（第一章倉庫）、紅光（第四章廠房）、冷白（第三章辦公大廳）三區，
 ## 主角旁邊放一面裂縫牆與一個木箱（只放在記憶體裡），遊戲倍率下拍「有記號」與「把記號拿掉」同一格，
 ## 量記號佔的像素（覆蓋率）與它們和底下的明暗對比（Weber，|L開 − L關| ÷ (L關 + 0.05)）。對比低於 MIN_CONTRAST 記錯誤。
-## --doors：同樣三區，主角旁邊放三扇門（能進、鎖住、劇情還沒到），量狀態記號（燈、箭頭、橫閂、封條）開與關的對比（BG-84）。
+## --doors：同樣三區，主角旁邊放三扇門（能進、鎖住、劇情還沒到）與一道捲門，量狀態記號（燈、箭頭、橫閂、封條）開與關的對比，
+## 以及門的外框和旁邊牆面的對比：左、上、右三邊各量「框內一窄條」對「框外一窄條」的明暗對比取平均（門讀得出來靠的是外框的輪廓，
+## 門板和牆的平均亮度可以很接近）。只看亮度會把「深青灰的鋼門框貼在暗紅的牆上」算成分不開（紅色的亮度權重低），所以同時量
+## 框內與框外的顏色差（CIELAB ΔE）：亮度對比低於 MIN_BODY_CONTRAST、而且顏色差也低於 MIN_BODY_DELTA_E 才記錯誤。
+## 門板對牆的平均亮度對比只印出來參考（BG-84）。
 ## --compare：第一章當舖的場景木箱堆（不可破壞，第 72 欄）左右各放一面裂縫牆與一個可破壞木箱，拍遊戲倍率與放大，給「不看說明指得出哪些能打」的對照圖。
 ## --perf：在第一區交替量「碎塊池滿（64 塊一直在飛）」與「沒有碎塊」各 90 格的每影格耗時，印出中位數。
 ## 用法（原生 Forward+）：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=breakable_cues [--areas=a,b] [--perf]
@@ -11,6 +15,8 @@ const AREAS := ["ch1_warehouse", "ch4_factory_work", "ch3_office_hall"]
 const WALL := "res://data/props/ch1_secret_wall.tres"
 const CRATE := "res://data/props/ch1_crate.tres"
 const MIN_CONTRAST := 0.35
+const MIN_BODY_CONTRAST := 0.2
+const MIN_BODY_DELTA_E := 12.0
 const DIFF := 0.04
 
 
@@ -136,22 +142,49 @@ func _measure_doors(area: String) -> void:
 		portal.position = Vector2(col * layout.tile_size + layout.tile_size * 0.5, layout.floor_below(col, row))
 		level._entities.add_child(portal)
 		placed.append(portal)
+	var gate := Gate.new()
+	var gate_col := column + 13
+	gate.configure(load("res://data/props/gate_a.tres") as MechanismData, Vector2i(gate_col, row), layout.tile_size)
+	gate.position = Vector2(gate_col * layout.tile_size + layout.tile_size * 0.5, layout.floor_below(gate_col, row))
+	level._entities.add_child(gate)
 	var camera := level.camera
 	camera.set_physics_process(false)
 	camera.position_smoothing_enabled = false
 	camera.offset = Vector2.ZERO
-	camera.global_position = placed[1].global_position + Vector2(0, -34)
+	camera.global_position = placed[1].global_position + Vector2(30, -34)
 	camera.reset_smoothing()
 	level.hud.visible = false
 	await settle(8)
+	# 暫停：閃爍的場景燈、雨與動畫在兩張之間不會變，差別只有狀態記號。
+	get_tree().paused = true
+	await settle(4)
 	capture(area + "-doors")
 	var shown := preload("res://tools/viewport_capture.gd").image(get_viewport())
+	var to_screen0 := get_viewport().get_final_transform() * get_viewport().get_canvas_transform()
+	var ratio0 := Vector2(shown.get_size()) / (get_viewport().get_final_transform() * get_viewport().get_visible_rect().size)
+	var bodies: Array = []
+	for portal in placed:
+		bodies.append([portal.door_state(), Rect2(portal.global_position + portal._opening.position, portal._opening.size).grow(-2.0), Rect2(portal.global_position + Vector2(-portal.data.width * 0.5 - 12.0, -portal.data.height + 8.0), Vector2(7.0, portal.data.height - 16.0))])
+	var gate_outer := Rect2(gate.global_position + Vector2(-gate._size.x * 0.5 - Gate.RAIL_W - 1.0, -gate._size.y), Vector2(gate._size.x + Gate.RAIL_W * 2.0 + 2.0, gate._size.y))
+	bodies.append([&"gate", Rect2(gate.global_position + Vector2(-gate._size.x * 0.5 + 2.0, -gate._size.y + Gate.HOUSING_H + 4.0), Vector2(gate._size.x - 4.0, gate._size.y - Gate.HOUSING_H - 12.0)), Rect2(gate.global_position + Vector2(-gate._size.x * 0.5 - 16.0, -gate._size.y + Gate.HOUSING_H + 4.0), Vector2(8.0, gate._size.y - Gate.HOUSING_H - 12.0))])
+	for i in bodies.size():
+		var body: Array = bodies[i]
+		var outer: Rect2 = gate_outer if i == bodies.size() - 1 else Rect2(placed[i].global_position + Vector2(-placed[i].data.width * 0.5, -placed[i].data.height), Vector2(placed[i].data.width, placed[i].data.height))
+		var body_l := _mean_luma(shown, body[1], to_screen0, ratio0)
+		var wall_l := _mean_luma(shown, body[2], to_screen0, ratio0)
+		var outline := _outline_contrast(shown, outer, to_screen0, ratio0)
+		print("DOOR_BODY %s %s outline %.2f deltaE %.1f (leaf %.3f vs wall %.3f: %.2f)" % [area, body[0], outline.x, outline.y, body_l, wall_l, absf(body_l - wall_l) / (wall_l + 0.05)])
+		if outline.x < MIN_BODY_CONTRAST and outline.y < MIN_BODY_DELTA_E:
+			failures += 1
+			push_error("[BreakableCuesScenario] %s 的門（%s）外框和旁邊的牆分不開（亮度對比 %.2f、顏色差 %.1f）" % [area, body[0], outline.x, outline.y])
 	for portal in placed:
 		portal.self_modulate.a = 0.0
 		portal._decor.visible = false
+	gate.self_modulate.a = 0.0
 	await settle(6)
 	capture(area + "-doors-no-marks")
 	var bare := preload("res://tools/viewport_capture.gd").image(get_viewport())
+	get_tree().paused = false
 	var to_screen := get_viewport().get_final_transform() * get_viewport().get_canvas_transform()
 	var ratio := Vector2(shown.get_size()) / (get_viewport().get_final_transform() * get_viewport().get_visible_rect().size)
 	for portal in placed:
@@ -234,6 +267,65 @@ func _debris_frame_time(near: Breakable) -> void:
 	full.sort()
 	empty.sort()
 	print("DEBRIS_FRAME_TIME full %.2f ms empty %.2f ms (median of %d frames each, pool %d)" % [full[full.size() / 2], empty[empty.size() / 2], full.size(), DebrisPool.CAPACITY])
+
+
+## 外框左、上、右三邊：框內 0.5～2.5 像素的窄條對框外 1.5～5 像素的窄條，明暗對比（Weber）的平均。
+static func _outline_contrast(image: Image, outer: Rect2, to_screen: Transform2D, ratio: Vector2) -> Vector2:
+	var sides := [
+		[Rect2(outer.position.x + 0.5, outer.position.y + 4.0, 2.0, outer.size.y - 8.0), Rect2(outer.position.x - 5.0, outer.position.y + 4.0, 3.5, outer.size.y - 8.0)],
+		[Rect2(outer.end.x - 2.5, outer.position.y + 4.0, 2.0, outer.size.y - 8.0), Rect2(outer.end.x + 1.5, outer.position.y + 4.0, 3.5, outer.size.y - 8.0)],
+		[Rect2(outer.position.x + 4.0, outer.position.y + 0.5, outer.size.x - 8.0, 2.0), Rect2(outer.position.x + 4.0, outer.position.y - 5.0, outer.size.x - 8.0, 3.5)],
+	]
+	var total := 0.0
+	var delta := 0.0
+	for side: Array in sides:
+		var inside := _mean_color(image, side[0], to_screen, ratio)
+		var outside := _mean_color(image, side[1], to_screen, ratio)
+		total += absf(inside.get_luminance() - outside.get_luminance()) / (outside.get_luminance() + 0.05)
+		delta += _lab(inside).distance_to(_lab(outside))
+	return Vector2(total / sides.size(), delta / sides.size())
+
+
+static func _mean_color(image: Image, world: Rect2, to_screen: Transform2D, ratio: Vector2) -> Color:
+	var a := (to_screen * world.position) * ratio
+	var z := (to_screen * world.end) * ratio
+	var area := Rect2i(Rect2(a, z - a).abs()).intersection(Rect2i(Vector2i.ZERO, image.get_size()))
+	var sum := Vector3.ZERO
+	var count := 0
+	for y in range(area.position.y, area.end.y):
+		for x in range(area.position.x, area.end.x):
+			var c := image.get_pixel(x, y)
+			sum += Vector3(c.r, c.g, c.b)
+			count += 1
+	sum /= maxf(1.0, float(count))
+	return Color(sum.x, sum.y, sum.z)
+
+
+## sRGB（截圖是 8 位元 sRGB）→ CIELAB（D65）。
+static func _lab(color: Color) -> Vector3:
+	var lin := color.srgb_to_linear()
+	var x := (0.4124 * lin.r + 0.3576 * lin.g + 0.1805 * lin.b) / 0.95047
+	var y := 0.2126 * lin.r + 0.7152 * lin.g + 0.0722 * lin.b
+	var z := (0.0193 * lin.r + 0.1192 * lin.g + 0.9505 * lin.b) / 1.08883
+	var f := func(t: float) -> float: return pow(t, 1.0 / 3.0) if t > 0.008856 else 7.787 * t + 16.0 / 116.0
+	var fx: float = f.call(x)
+	var fy: float = f.call(y)
+	var fz: float = f.call(z)
+	return Vector3(116.0 * fy - 16.0, 500.0 * (fx - fy), 200.0 * (fy - fz))
+
+
+## 一塊世界範圍在截圖裡的平均亮度。
+static func _mean_luma(image: Image, world: Rect2, to_screen: Transform2D, ratio: Vector2) -> float:
+	var a := (to_screen * world.position) * ratio
+	var z := (to_screen * world.end) * ratio
+	var area := Rect2i(Rect2(a, z - a).abs()).intersection(Rect2i(Vector2i.ZERO, image.get_size()))
+	var sum := 0.0
+	var count := 0
+	for y in range(area.position.y, area.end.y, 2):
+		for x in range(area.position.x, area.end.x, 2):
+			sum += image.get_pixel(x, y).get_luminance()
+			count += 1
+	return sum / maxf(1.0, float(count))
 
 
 ## x：記號改變的像素佔範圍的比例；y：那些像素的平均 Weber 對比。

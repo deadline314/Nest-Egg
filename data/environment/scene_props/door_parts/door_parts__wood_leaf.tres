@@ -7,5 +7,5 @@ script = ExtResource("1_prop")
 id = &"door_parts__wood_leaf"
 display_name = "木門板"
 texture = "res://art/environment/scene_props/door_parts/door_parts__wood_leaf.png"
-size = Vector2(22, 55)
+size = Vector2(22.4, 57.8)
 category = &"scene"
