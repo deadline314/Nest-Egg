@@ -77,6 +77,14 @@ func run() -> void:
 				await _npc_shot(str(spot[0]), StringName(str(spot[1])))
 			await finish()
 			return
+		if arg == "--part=accessories":
+			# --part=accessories：每個有穿戴配件的角色（AccessoryFit 的表）在每個過場姿勢下排成一列拍一張（NE-531）。
+			Story.auto_skip = false
+			await _open(STALL)
+			await wait(2.0)
+			await _accessory_lineups()
+			await finish()
+			return
 		if arg.begins_with("--part=audit21@"):
 			# --part=audit21@<計畫 JSON 的絕對路徑>：總檢第 21 項第二輪，照計畫逐段播過場，在指定的步驟拍一張。
 			Story.auto_skip = false
@@ -504,6 +512,25 @@ func _audit21(plan_path: String) -> void:
 
 
 ## 每個在場演員：畫面位置（640×360）、姿勢，以及舞台座標裡的站位、地面線、臀部（hip 骨）與最低的腳（含 foot 的骨）高度，給坐姿與腳貼地的量測。
+func _accessory_lineups() -> void:
+	var poses := AccessoryFit.poses()
+	for kind: String in AccessoryFit.table().get("accessories", {}):
+		var steps: Array = [{"do": "scene", "id": "ch2_phone_booth", "pos": [320, 230], "zoom": 1.0, "fade": 0.0}]
+		for i in poses.size():
+			var actor := {"do": "actor", "id": "a%d" % i, "kind": kind, "pos": [120 + i * 80, 292], "facing": 1, "scale": 2.0, "weapon": ""}
+			if poses[i] != "idle":
+				actor["pose"] = poses[i]
+			steps.append(actor)
+		# 姿勢到位後拍；最後再留一段等待，拍照時過場還在播。
+		steps.append({"do": "wait", "time": 1.5})
+		var shot := steps.size()
+		steps.append({"do": "wait", "time": 1.0})
+		var scene_id := "accessories_" + kind
+		Story._scenes[scene_id] = {"steps": steps}
+		await _audit21_scene(StringName(scene_id), [{"at": shot, "when": "after"}])
+		Story._scenes.erase(scene_id)
+
+
 func _audit21_actors(cutscene: CutscenePlayer) -> Dictionary:
 	var result := {}
 	for id: StringName in cutscene._actors:
@@ -522,6 +549,14 @@ func _audit21_actors(cutscene: CutscenePlayer) -> Dictionary:
 					lowest = maxf(lowest, stage.to_local(actor.rig.bone(bone_name).global_position).y)
 			if lowest > -INF:
 				info["foot_y"] = snappedf(lowest, 0.1)
+			# 頭頂與兩手的接觸點（NE-531：傘緣要高過頭頂、握點要在手上）。
+			var head := PropHandling.head_span(actor, stage)
+			if head.has_area():
+				info["head_top"] = snappedf(head.position.y, 0.1)
+				info["head_x"] = snappedf(head.get_center().x, 0.1)
+			for hand: StringName in [&"front", &"back"]:
+				var contact := stage.to_local(actor.hand_contact_global(hand))
+				info["hand_" + String(hand)] = [snappedf(contact.x, 0.1), snappedf(contact.y, 0.1)]
 		result[str(id)] = info
 	return result
 

@@ -235,9 +235,9 @@
    "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__broken_umbrella.png",
    "pos": [
     550,
-    221.20604395604397
+    249.44525
    ],
-   "scale": 0.3021978021978022,
+   "scale": 0.1881,
    "source_width": 364,
    "filter": "linear",
    "glow": false,

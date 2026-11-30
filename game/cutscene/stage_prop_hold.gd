@@ -113,6 +113,10 @@ func update(stage: Node2D) -> bool:
 	return true
 
 
+func holder() -> CutsceneActor:
+	return _actor.get_ref() as CutsceneActor if _actor != null else null
+
+
 func owns_actor(actor: CutsceneActor) -> bool:
 	return _actor != null and _actor.get_ref() == actor
 

@@ -32,8 +32,10 @@ BOX_POS=[508.0,203.0]
 LOCK_POINT=[531.0,229.0]
 LOCK_SCALE=.14
 KEY_SCALE=.13
-UMBRELLA_SCALE=110.0/364.0
-UMBRELLA_GRIP=[177.5,226.5]
+# NE-531：傘面寬約身高的 0.62（直徑約 1 公尺），和電話亭那一段同一把傘一樣大（電話亭演員縮放 2.0 時是 0.198）。
+UMBRELLA_SCALE=0.198*SCALE/2.0
+# 傘縮成真人比例後傘柄貼近地面，蹲著的搬運工握傘桿中段（NE-531；這一段之後整場重排）。
+UMBRELLA_GRIP=[177.5,170.0]
 
 def point(pos,p,scale):return [pos[i]+p[i]*scale for i in range(2)]
 def sprite(name,prop_id,pos,scale,*,visible=True,front=False,**extra):

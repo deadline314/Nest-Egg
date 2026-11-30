@@ -1,0 +1,13 @@
+{
+	"_note": "穿戴配件要貼在哪些身體零件上（NE-531）：配件外框至少 overlap 比例要落在宿主零件的外框裡，所有過場姿勢都要成立。新增配件只加資料。",
+	"poses": ["idle", "sit", "crouch", "kneel", "squat", "lean"],
+	"accessories": {
+		"rin": {"holster": {"hosts": ["armor_thigh"], "overlap": 0.6}},
+		"ali": {"apron": {"hosts": ["pelvis", "torso", "leg_front_upper", "leg_front_lower"], "overlap": 0.5}},
+		"ah_po": {
+			"apron_bib": {"hosts": ["torso"], "overlap": 0.6},
+			"apron": {"hosts": ["pelvis", "torso", "leg_front_upper", "leg_front_lower"], "overlap": 0.5}
+		},
+		"ch2_bill_thrower": {"ticket_box": {"hosts": ["pelvis", "torso"], "overlap": 0.4}}
+	}
+}
