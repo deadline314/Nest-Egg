@@ -26,17 +26,18 @@ const POUNCE_MIN_AIR := 0.2
 const MISSILE_SOURCE := &"boss_missile"
 const MISSILE_COLOR := Color(1.0, 0.45, 0.2)
 const CHAIN_LINKS := 18
+## 每個頭目共用的回饋（沒有說話者，NE-485 故事線的講法）。
 const OPEN_POWER_TEXT: Dictionary[String, String] = {
-	"ja": "背中の電源部が露出した。",
-	"en": "Rear power unit exposed.",
+	"ja": "背中の電源が見えた。",
+	"en": "Its rear power unit is showing.",
 }
 const INTERRUPT_TEXT: Dictionary[String, String] = {
-	"ja": "攻撃を中断させた。",
-	"en": "Attack interrupted.",
+	"ja": "攻撃を止めた。",
+	"en": "That attack got cut off.",
 }
 const ARMOR_TEXT: Dictionary[String, String] = {
-	"ja": "装甲に阻まれた。橙色に光る部位を狙おう。",
-	"en": "Armor blocked the hit. Aim for the glowing orange parts.",
+	"ja": "装甲で弾かれる。橙色に光る所を狙って。",
+	"en": "The armor's stopping it. Hit the glowing orange parts.",
 }
 ## 蓄力重擊：出招（往前踏、判定）最長的時間。
 const SLAM_MAX_TIME := 0.6
@@ -264,9 +265,7 @@ func _on_environment_hit() -> void:
 	velocity.x = 0.0
 	if not _environment_hinted:
 		_environment_hinted = true
-		var message := pattern.environment_message_for(Story.language)
-		if not message.is_empty():
-			EventBus.toast_requested.emit(message)
+		_say(pattern.environment_scene, pattern.environment_message_for(Story.language))
 	_queue_stagger(pattern.environment_stagger, &"environment")
 
 
@@ -603,9 +602,7 @@ func _crash(seconds: float) -> void:
 	Sfx.play(&"crate_break", -4.0)
 	if not _crash_hinted:
 		_crash_hinted = true
-		var message := pattern.crash_message_for(Story.language)
-		if not message.is_empty():
-			EventBus.toast_requested.emit(message)
+		_say(pattern.crash_scene, pattern.crash_message_for(Story.language))
 	_queue_stagger(seconds, &"crash")
 
 
@@ -804,7 +801,7 @@ func _yanked_enter() -> void:
 		Fx.sparks(_chain_end(), Palette.WARNING, 10, 220.0, 0.3, Vector2(-facing, -0.4), 0.8, 300.0)
 		if not _hinted_back:
 			_hinted_back = true
-			EventBus.toast_requested.emit(StoryLocale.optional_text(OPEN_POWER_TEXT, Story.language, "背部電源露出。"))
+			EventBus.toast_requested.emit(StoryLocale.optional_text(OPEN_POWER_TEXT, Story.language, "背後的電源露出來了。"))
 	_refresh_parts()
 
 
@@ -860,9 +857,7 @@ func _apply_phase(index: int, perform: bool) -> void:
 	_refresh_parts()
 	if perform:
 		Fx.burst(_center(), Palette.WARNING, 24, 240.0, 0.5)
-		var message := BossPattern.phase_message_for(config, Story.language)
-		if not message.is_empty():
-			EventBus.toast_requested.emit(message)
+		_say(StringName(config.get("enter_scene", &"")), BossPattern.phase_message_for(config, Story.language))
 		if not str(config["event"]).is_empty() and _on_phase_event(StringName(str(config["event"]))):
 			return  # 子類別接手（例如劇情暫停），不播一般的階段轉換
 		_shift_snaps_chain = was_leashed and not is_leashed()
@@ -873,6 +868,18 @@ func _apply_phase(index: int, perform: bool) -> void:
 			return
 		fsm.transition(&"phase_shift")
 	_update_health_floor()
+
+
+## 戰鬥中的一則提示（NE-485）：有故事場景就由角色開口（說話者在地圖上用氣泡、不在用通訊框，不鎖操作；整輪遊戲只講一次），
+## 沒有場景就用提示條。場景 id 寫錯時記錄錯誤並退回提示條。
+func _say(scene: StringName, fallback: String) -> void:
+	if scene != &"":
+		if Story.has_scene(scene):
+			Story.play(scene)
+			return
+		RigLibrary.report_once("pattern_boss_scene:%s:%s" % [data.id, scene], "[PatternBoss] %s 的提示場景「%s」不存在，改用提示條" % [data.id, scene])
+	if not fallback.is_empty():
+		EventBus.toast_requested.emit(fallback)
 
 
 ## 階段事件（資料 phases[].event）：子類別覆寫，回傳 true 代表已經接手，不播一般的階段轉換。
@@ -1059,7 +1066,7 @@ func _on_part_hit(info: DamageInfo) -> void:
 	_break_hits = 0
 	_telegraph_left = 0.0
 	_interrupted = true
-	EventBus.toast_requested.emit(StoryLocale.optional_text(INTERRUPT_TEXT, Story.language, "已打斷攻擊。"))
+	EventBus.toast_requested.emit(StoryLocale.optional_text(INTERRUPT_TEXT, Story.language, "這招被打斷了。"))
 	Feel.shake_strength(3.0, 0.2)
 	fsm.transition(&"yanked")
 
@@ -1073,7 +1080,7 @@ func _on_blocked(info: DamageInfo) -> void:
 	super._on_blocked(info)
 	if not _armor_hinted:
 		_armor_hinted = true
-		EventBus.toast_requested.emit(StoryLocale.optional_text(ARMOR_TEXT, Story.language, "裝甲擋住了。瞄準發橙光的部位。"))
+		EventBus.toast_requested.emit(StoryLocale.optional_text(ARMOR_TEXT, Story.language, "打不進裝甲，打發橙光的地方。"))
 
 
 

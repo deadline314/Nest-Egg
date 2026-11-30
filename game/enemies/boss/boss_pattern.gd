@@ -75,6 +75,9 @@ var environment_text := ""
 var _environment_messages: Dictionary[String, String] = {}
 ## 第一次衝撞撞上牆或貨箱而暈倒時的提示（空白＝不提示）。
 var crash_text := ""
+## 提示改由角色開口（NE-485）：故事場景 id（場景裡寫說話者與句子；說話者在地圖上用氣泡、不在用通訊框）。空白＝用提示條。
+var environment_scene: StringName = &""
+var crash_scene: StringName = &""
 var _crash_messages: Dictionary[String, String] = {}
 ## 每次讀檔的錯誤（測試與開發檢查用）；一般讀檔同時推 push_error，parse(quiet) 只記錄。
 var errors: PackedStringArray = []
@@ -185,6 +188,8 @@ func _apply(source: Dictionary, where: String) -> void:
 		environment_text = str((environment as Dictionary).get("toast", ""))
 		_environment_messages = _read_localized_copy(environment, "toast", where + ".environment")
 		crash_text = str((environment as Dictionary).get("crash_toast", ""))
+		environment_scene = StringName(str((environment as Dictionary).get("scene", "")))
+		crash_scene = StringName(str((environment as Dictionary).get("crash_scene", "")))
 		_crash_messages = _read_localized_copy(environment, "crash_toast", where + ".environment")
 	else:
 		_error(where, "environment 不是物件，環境機關不會讓頭目硬直")
@@ -250,6 +255,8 @@ func _read_phase_list(source: Variant, where: String, label: String) -> Array[Di
 				"hide_parts": hidden,
 				"enter_toast": str((entry as Dictionary).get("enter_toast", "")),
 				"enter_toast_translations": _read_localized_copy(entry, "enter_toast", "%s/%s[%d]" % [where, label, i]),
+				# 進入這個階段時由角色開口的故事場景（NE-485）；有寫就取代 enter_toast 的提示條。
+				"enter_scene": StringName(str((entry as Dictionary).get("enter_scene", ""))),
 				# 進入這個階段時交給頭目腳本的事件（例如血量門檻的劇情暫停）；空白代表沒有。
 				"event": str((entry as Dictionary).get("event", "")),
 				# 招式傷害加成（整數，加在招式自己的傷害上）與收招時間倍率（越大硬直越長）。
@@ -265,7 +272,7 @@ func _read_phase_list(source: Variant, where: String, label: String) -> Array[Di
 			})
 	if list.is_empty():
 		list.append({"until": 0.0, "moves": _all_moves(), "speed": 1.0, "armored": false, "leashed": false, "weapon": null,
-				"hide_parts": PackedStringArray(), "enter_toast": "", "enter_toast_translations": EMPTY_TRANSLATIONS, "event": "", "damage_bonus": 0, "recover_scale": 1.0,
+				"hide_parts": PackedStringArray(), "enter_toast": "", "enter_toast_translations": EMPTY_TRANSLATIONS, "enter_scene": &"", "event": "", "damage_bonus": 0, "recover_scale": 1.0,
 				"cooldown_scale": 1.0, "shift_time": DEFAULT_SHIFT_TIME, "shift_pose": &"", "shift_blast": "", "summon": {}})
 	for i in list.size():
 		if (list[i]["moves"] as Array).is_empty():

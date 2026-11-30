@@ -136,6 +136,7 @@
 - 招式種類（程式提供）：`lunge`（沿地面撲咬，到鍊子盡頭會被扯回；`stagger_on_end` 撲完失衡；`until_wall` 不看玩家、衝到撞上牆或落地物件為止，`crash_stagger` 撞上後暈幾秒，`front` 撞上去的部位離身體中心多遠）、`burst`（點射，`lock` 秒前鎖定瞄準）、`bark`（地面震波）、`missiles`（標記轟炸，落點不追蹤）、`pounce`（跳壓）。任何招式都可以設 `break_part`／`break_hits`：預兆中打中該部位幾次就打斷。新頭目先組合既有種類，參數不夠才加種類。
 - 每招可指定 `pose_windup`／`pose_act`，其他狀態用 `poses`：骨架外觀當成骨架動作 id，零件式外觀（例如四足的看門狗）當成零件動畫的狀態名；換外觀時只改資料。階段的 `hide_parts` 在零件式外觀藏起整個零件（例如打壞的砲塔）。
 - `phases` 依序排列，`until` 是這一階段結束的血量比例；最後一階段 `until` 為 0。每階段可設 `cooldown_scale`（兩招之間的待機倍率，節奏用）、`shift_time`（進入這一階段的停頓秒數，預設 1.2）、`shift_pose`（轉換時的姿勢）、`shift_blast`（轉換時在哪個零件上小爆一下，只有特效）。從拴著變成不拴著的轉換會自動演出鍊子繃斷。
+- 提示由角色開口（NE-485）：階段的 `enter_scene`、`environment.scene`（第一次被環境機關打倒）、`environment.crash_scene`（第一次撞暈）填故事場景 id，有填就播那段場景（說話者在地圖上用氣泡、不在用通訊框，不鎖操作，整輪只講一次），沒填用對應的 `enter_toast`／`toast`／`crash_toast` 提示條。
 - `phase_gate`：門檻卡血（見第 4 節）。用 `HealthComponent.floor_health` 自己管劇情門檻的頭目（阿勇、裁）不要開。
 - `leash.front`：身體中心到最前端（口鼻）的距離，撲咬停下時最前端剛好在黃黑線上；沒寫用身體寬度的一半。
 - `environment`：`stagger`（被吊掛貨箱、通電纜線這類環境機關打中時倒地幾秒，0＝只受傷）、`toast`（第一次倒地的提示）、`crash_toast`（第一次衝撞撞暈的提示），提示可加 `_ja`／`_en`。`poses` 可另設 `crash`、`environment` 兩種硬直的姿勢。
