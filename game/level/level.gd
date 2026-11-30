@@ -18,6 +18,8 @@ const PLAYER_TUNING_PATH := "res://data/player/player_tuning.tres"
 const ENTRY_BUILD_SLICE_USEC := 6000
 const DEATH_SCREEN_DELAY := 1.1
 const ORDINARY_DEATH_SCREEN_DELAY := 0.7
+## 登場的敵人等門打開最多多久（毫秒）：門卡住或被別的東西關著時也照樣登場。
+const DOOR_WAIT_MSEC := 1500
 const VICTORY_DELAY := 2.8
 ## 章末畫面內容全部出現後停留幾秒。
 const END_CARD_HOLD := 2.8
@@ -752,10 +754,32 @@ func _stage_entrance(spawn: Dictionary, key: String, stage: Dictionary) -> void:
 	var door: Vector2i = stage["door"]
 	entrance.door_position = Vector2((door.x + 0.5) * _layout.tile_size, (spawn["position"] as Vector2).y)
 	entrance.entered.connect(func(door_position: Vector2) -> void:
-		var enemy := _add_spawn(spawn, key, true)
-		if enemy != null:
-			StagedEntrance.play_entry(enemy, door_position, self))
+		_play_staged_entry(spawn, key, door_position, _portal_at(door)))
 	add_child(entrance)
+
+
+## 登場的順序（BG-84 之後）：門打開 → 開到位才生成、從門口淡入走到站位 → 門關上。門那一格沒有出入口時照舊直接淡入。
+## ponytail: 只找出入口的門；要從閘門或門閂門登場時，再加 Gate.open／close 的分支。
+func _play_staged_entry(spawn: Dictionary, key: String, door_position: Vector2, portal: Portal) -> void:
+	if portal != null:
+		portal.open_door()
+		var deadline := Time.get_ticks_msec() + DOOR_WAIT_MSEC
+		while is_inside_tree() and portal.door_openness() < 0.98 and Time.get_ticks_msec() < deadline:
+			await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	var enemy := _add_spawn(spawn, key, true)
+	if enemy != null:
+		await StagedEntrance.play_entry(enemy, door_position, self).finished
+	if portal != null and is_instance_valid(portal):
+		portal.close_door()
+
+
+func _portal_at(cell: Vector2i) -> Portal:
+	for portal: Portal in _portals.values():
+		if is_instance_valid(portal) and portal.cell == cell:
+			return portal
+	return null
 
 
 ## 不是角色的實體（看板、檢查點、出入口、開關、拾取物…）排在所有角色零件之下；已經有自己圖層的不動。
