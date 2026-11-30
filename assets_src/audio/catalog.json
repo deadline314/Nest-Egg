@@ -1384,6 +1384,114 @@
 "start": 0.0,
 "end": 2.4837
 },
+"AMB-0315": {
+"pack": "fs_cc0-rain-canopy",
+"file": "142937_1504845-hq.mp3",
+"dur": 73.82,
+"desc": "LightRain_PlasticSkylight.mp3（Andron827，73.8 秒）"
+},
+"AMB-0316": {
+"pack": "fs_cc0-rain-canopy",
+"file": "19848_11628-hq.mp3",
+"dur": 60.19,
+"desc": "rain_on_awning.flac（yawfle，60.2 秒）"
+},
+"AMB-0317": {
+"pack": "fs_cc0-rain-canopy",
+"file": "443020_3728489-hq.mp3",
+"dur": 199.0,
+"desc": "AMB_Raining_Awning.wav（cribbler，199.0 秒）"
+},
+"AMB-0318": {
+"pack": "fs_cc0-rain-canopy",
+"file": "454130_612689-hq.mp3",
+"dur": 81.72,
+"desc": "rain light on awning close drops on fabric.flac（kyles，81.7 秒）"
+},
+"AMB-0319": {
+"pack": "fs_cc0-rain-canopy",
+"file": "713965_11519060-hq.mp3",
+"dur": 169.93,
+"desc": "rain drops on glass awning（bruno.auzet，169.9 秒）"
+},
+"AMB-0320": {
+"pack": "fs_cc0-rain-canopy",
+"file": "826025_5828667-hq.mp3",
+"dur": 205.18,
+"desc": "RAIN_Summer Rain.City Yard.Entrance Canopy.Eaves Leaking.Drops On Plants And Asphalt 3_EM（newlocknew，205.2 秒）"
+},
+"AMB-0321": {
+"pack": "fs_cc0-rain-heavy",
+"file": "338109_1480854-hq.mp3",
+"dur": 45.9,
+"desc": "Heavy rain, splatty on stone.wav（SpliceSound，45.9 秒）"
+},
+"AMB-0322": {
+"pack": "fs_cc0-rain-heavy",
+"file": "383727_7146007-hq.mp3",
+"dur": 165.88,
+"desc": "Hail Heavy Rain（deleted_user_7146007，165.9 秒）"
+},
+"AMB-0323": {
+"pack": "fs_cc0-rain-heavy",
+"file": "435222_8224400-hq.mp3",
+"dur": 100.0,
+"desc": "Heavy rain with thuder（dersinnsspace，100.0 秒）"
+},
+"AMB-0324": {
+"pack": "fs_cc0-rain-heavy",
+"file": "467326_6597506-hq.mp3",
+"dur": 23.33,
+"desc": "Heavy Rain & Wind.aif（jackcursham，23.3 秒）"
+},
+"AMB-0325": {
+"pack": "fs_cc0-rain-heavy",
+"file": "505469_6150892-hq.mp3",
+"dur": 65.34,
+"desc": "Heavy Rain and Wind.wav（SpaceJoe，65.3 秒）"
+},
+"AMB-0326": {
+"pack": "fs_cc0-rain-heavy",
+"file": "666624_1106446-hq.mp3",
+"dur": 151.0,
+"desc": "Heavy Rain（EricsSoundschmiede，151.0 秒）"
+},
+"AMB-0327": {
+"pack": "fs_cc0-rain-roof",
+"file": "239939_8432823-hq.mp3",
+"dur": 72.7,
+"desc": "Rain falling on a metal roof - 96 kHz / 24 Bit（GregorQuendel，72.7 秒）"
+},
+"AMB-0328": {
+"pack": "fs_cc0-rain-roof",
+"file": "333509_5887515-hq.mp3",
+"dur": 24.78,
+"desc": "January rain on a roof.aif（mmorgaine，24.8 秒）"
+},
+"AMB-0329": {
+"pack": "fs_cc0-rain-roof",
+"file": "450360_612689-hq.mp3",
+"dur": 96.05,
+"desc": "rain medium on terrasse roof.flac（kyles，96.1 秒）"
+},
+"AMB-0330": {
+"pack": "fs_cc0-rain-roof",
+"file": "451152_612689-hq.mp3",
+"dur": 47.01,
+"desc": "rain light on tin roof soft.flac（kyles，47.0 秒）"
+},
+"AMB-0331": {
+"pack": "fs_cc0-rain-roof",
+"file": "527499_288104-hq.mp3",
+"dur": 61.49,
+"desc": "Rain on Shed Roof（timothyd4y，61.5 秒）"
+},
+"AMB-0332": {
+"pack": "fs_cc0-rain-roof",
+"file": "669487_13504080-hq.mp3",
+"dur": 54.48,
+"desc": "Rain on roofs（xkeril，54.5 秒）"
+},
 "ELC-0001": {
 "pack": "kenney_digital-audio",
 "file": "Audio/highDown.ogg",
@@ -5977,7 +6085,7 @@
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/1911/A_42P.wav",
 "dur": 9.52,
-"desc": "1911, handgun, pistol, semi automatic, .45, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "Real .45 pistol near; 96kHz/24bit stereo, long tail - trim"
 },
 "GUN-0032": {
 "pack": "oga_the-free-firearm-sound-library",
@@ -5989,25 +6097,25 @@
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/1917/B_24P.wav",
 "dur": 11.53,
-"desc": "Springfield 1917, rifle, bolt action, .30-06, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "Real bolt-action/heavy rifle: Springfield 1917 .30-06 near"
 },
 "GUN-0034": {
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/AK-47/C_27P.wav",
 "dur": 9.94,
-"desc": "AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunshots, long burst, near distance, front of shooter, left, right, stereo"
+"desc": "Real AK-47 long burst near"
 },
 "GUN-0035": {
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/AK-47/C_28P.wav",
 "dur": 12.47,
-"desc": "AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "Real AK-47 single/semiauto near"
 },
 "GUN-0036": {
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/AK-47/C_29P.wav",
 "dur": 8.66,
-"desc": "AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunshots, short burst, near distance, front of shooter, left, right, stereo"
+"desc": "Real AK-47 short burst near"
 },
 "GUN-0037": {
 "pack": "oga_the-free-firearm-sound-library",
@@ -6031,13 +6139,13 @@
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/AR-15/D_24P.wav",
 "dur": 6.49,
-"desc": "AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, mid distance, front of shooter, forward, back, stereo"
+"desc": "AR-15 mid distance (reads as distant enemy)"
 },
 "GUN-0041": {
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/AR-15/D_32P.wav",
 "dur": 10.22,
-"desc": "AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "Real AR-15/M4 5.56 single near"
 },
 "GUN-0042": {
 "pack": "oga_the-free-firearm-sound-library",
@@ -6049,19 +6157,19 @@
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Arisaka/E_25P.wav",
 "dur": 6.7,
-"desc": "Arisaka, rifle, bolt action, .30-06, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "Real bolt-action/heavy rifle: Arisaka bolt-action near"
 },
 "GUN-0044": {
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Bersa/F_41P.wav",
 "dur": 8.37,
-"desc": "Bersa, handgun, pistol, semi automatic, .380, gunshot, gunshot, mid distance, front of shooter, forward, back, stereo"
+"desc": ".380 pistol mid distance"
 },
 "GUN-0045": {
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Bersa/F_47P.wav",
 "dur": 7.56,
-"desc": "Bersa, handgun, pistol, semi automatic, .380, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "Real .380 pistol near; 96kHz/24bit stereo, long tail - trim"
 },
 "GUN-0046": {
 "pack": "oga_the-free-firearm-sound-library",
@@ -6073,13 +6181,13 @@
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/CD/H_21P.wav",
 "dur": 6.02,
-"desc": "Charles Daly, CD, FTAW, shotgun, pump action, 12 gauge, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "Real Charles Daly 12ga near"
 },
 "GUN-0048": {
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Carl Gustav M45/G_20P.wav",
 "dur": 8.86,
-"desc": "Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gunshot, mid distance, front of shooter, forward, back, stereo"
+"desc": "9mm SMG mid distance"
 },
 "GUN-0049": {
 "pack": "oga_the-free-firearm-sound-library",
@@ -6097,19 +6205,19 @@
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Carl Gustav M45/G_31P.wav",
 "dur": 9.18,
-"desc": "Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "Real Carl Gustav 9mm SMG single near"
 },
 "GUN-0052": {
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Carl Gustav M45/G_33P.wav",
 "dur": 11.75,
-"desc": "Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gunshots, short burst, near distance, front of shooter, left, right, ster"
+"desc": "Real Carl Gustav short burst near"
 },
 "GUN-0053": {
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Carl Gustav M45/G_35P.wav",
 "dur": 9.08,
-"desc": "Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gunshots, long burst, near distance, front of shooter, left, right, stere"
+"desc": "Real Carl Gustav long burst near"
 },
 "GUN-0054": {
 "pack": "oga_the-free-firearm-sound-library",
@@ -6121,7 +6229,7 @@
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Marlin 336/I_22P.wav",
 "dur": 12.2,
-"desc": "Marlin 336, rifle, carbine, lever action, .30-30, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "Real bolt-action/heavy rifle: Marlin lever action .30-30"
 },
 "GUN-0056": {
 "pack": "oga_the-free-firearm-sound-library",
@@ -6133,7 +6241,7 @@
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Model 12/K_22P.wav",
 "dur": 10.66,
-"desc": "Winchester, Model 12, shotgun, pump action, 12 gauge, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "Real Winchester Model 12 12ga near"
 },
 "GUN-0058": {
 "pack": "oga_the-free-firearm-sound-library",
@@ -6151,7 +6259,7 @@
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Mosin Nagant/M_21P.wav",
 "dur": 17.12,
-"desc": "Mosin Nagant, rifle, bolt action, 7.62x54, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "Real bolt-action/heavy rifle: Mosin Nagant 7.62x54 near"
 },
 "GUN-0061": {
 "pack": "oga_the-free-firearm-sound-library",
@@ -6169,19 +6277,19 @@
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Mossberg/N_30P.wav",
 "dur": 8.57,
-"desc": "Mossberg, Model 190, shotgun, bolt action, 12 gauge, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "Real Mossberg 12ga near"
 },
 "GUN-0064": {
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Nova/O_17P.wav",
 "dur": 6.59,
-"desc": "Benelli, Nova, shotgun, pump action, 12 gauge, gunshot, mid distance, front of shooter, forward, back, stereo"
+"desc": "Real Benelli Nova mid distance"
 },
 "GUN-0065": {
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Nova/O_21P.wav",
 "dur": 6.82,
-"desc": "Benelli, Nova, shotgun, pump action, 12 gauge, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "Real Benelli Nova 12ga near"
 },
 "GUN-0066": {
 "pack": "oga_the-free-firearm-sound-library",
@@ -6211,25 +6319,25 @@
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/PPSh/P_32P.wav",
 "dur": 9.05,
-"desc": "PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev, gunshots, short burst, near distance, front of shooter, left, right, stereo"
+"desc": "Real PPSh short burst near"
 },
 "GUN-0071": {
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/PPSh/P_34P.wav",
 "dur": 5.79,
-"desc": "PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev, gunshots, long burst, near distance, front of shooter, left, right, stereo"
+"desc": "Real PPSh long burst near (loopable material after trimming)"
 },
 "GUN-0072": {
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Ruger Mark III/R_30P.wav",
 "dur": 7.66,
-"desc": "Ruger Mark III, handgun, pistol, semi automatic, .22, gunshot, mid distance, front of shooter, forward, back, stereo"
+"desc": ".22 pistol mid distance - quiet, can be low-passed for suppressed feel"
 },
 "GUN-0073": {
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Ruger Mark III/R_35P.wav",
 "dur": 7.64,
-"desc": "Ruger Mark III, handgun, pistol, semi automatic, .22, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "Real .22 pistol near (small/weak enemy); 96kHz/24bit stereo, long tail - trim"
 },
 "GUN-0074": {
 "pack": "oga_the-free-firearm-sound-library",
@@ -6247,7 +6355,7 @@
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/SKS/U_14P.wav",
 "dur": 21.66,
-"desc": "Norinco SKS, rifle, carbine, semi automatic, 7.62x39, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "SKS 7.62x39 semi-auto near"
 },
 "GUN-0077": {
 "pack": "oga_the-free-firearm-sound-library",
@@ -6265,7 +6373,7 @@
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Savage 10 .300 Blackout/T_27P.wav",
 "dur": 7.2,
-"desc": "Savage Model 10, rifle, bolt action, .300 AAC Blackout, 7.62x35, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "Real bolt-action/heavy rifle: Savage 10 .300 BLK near"
 },
 "GUN-0080": {
 "pack": "oga_the-free-firearm-sound-library",
@@ -6277,7 +6385,7 @@
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Smith & Wesson 642/V_27P.wav",
 "dur": 10.47,
-"desc": "Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "Real .38 revolver near; 96kHz/24bit stereo, long tail - trim"
 },
 "GUN-0082": {
 "pack": "oga_the-free-firearm-sound-library",
@@ -6289,19 +6397,19 @@
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Tikka/W_29P.wav",
 "dur": 9.7,
-"desc": "Tikka Model T3, rifle, bolt action, .30-06, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "Real bolt-action/heavy rifle: Tikka T3 .30-06 near"
 },
 "GUN-0084": {
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Walther PPQ/X_31P.wav",
 "dur": 9.47,
-"desc": "Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, mid distance, front of shooter, forward, back, stereo"
+"desc": "9mm pistol mid distance"
 },
 "GUN-0085": {
 "pack": "oga_the-free-firearm-sound-library",
 "file": "Prepared SFX Library/Walther PPQ/X_39P.wav",
 "dur": 15.74,
-"desc": "Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, near distance, front of shooter, left, right, stereo"
+"desc": "Real 9mm pistol near; 96kHz/24bit stereo, long tail - trim"
 },
 "GUN-0091": {
 "pack": "ia_red-library-guns-misc",

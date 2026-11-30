@@ -279,7 +279,7 @@
    "kind": "sfx",
    "target": "amb_ventilation",
    "name": "環境：通風",
-   "where": "設施、豎井、診所與樣品房靜窗的通風聲",
+   "where": "設施、豎井、診所的通風聲",
    "category": "AMB",
    "also": [],
    "dur": [
@@ -738,6 +738,162 @@
     "AMB-0015",
     "AMB-0016",
     "AMB-0017"
+   ]
+  },
+  {
+   "id": "P-AMB-015",
+   "domain": "AMB",
+   "kind": "sfx",
+   "target": "amb_rain_heavy",
+   "name": "環境：暴雨",
+   "where": "暴雨的區域疊在中雨上（第六章港區廣場、高架維修道），跟著雨勢由天氣播放",
+   "category": "AMB",
+   "also": [],
+   "dur": [
+    5.0,
+    400.0
+   ],
+   "hint": [
+    "amb_rain"
+   ],
+   "current": [
+    "AMB-0321"
+   ],
+   "candidates": [
+    "AMB-0321",
+    "AMB-0322",
+    "AMB-0323",
+    "AMB-0324",
+    "AMB-0325",
+    "AMB-0326",
+    "AMB-0084",
+    "AMB-0085",
+    "AMB-0109",
+    "AMB-0110",
+    "AMB-0111",
+    "AMB-0112",
+    "AMB-0113",
+    "AMB-0114",
+    "AMB-0146",
+    "AMB-0147",
+    "AMB-0148",
+    "AMB-0149",
+    "AMB-0150",
+    "AMB-0151",
+    "AMB-0237",
+    "AMB-0238",
+    "AMB-0304",
+    "AMB-0305",
+    "AMB-0307",
+    "AMB-0315",
+    "AMB-0316",
+    "AMB-0317",
+    "AMB-0318",
+    "AMB-0319"
+   ]
+  },
+  {
+   "id": "P-AMB-016",
+   "domain": "AMB",
+   "kind": "sfx",
+   "target": "amb_rain_canopy",
+   "name": "環境：雨打在雨棚與傘上",
+   "where": "站在棚下、傘下時；第二章攤道漲水第 1 段起的雨棚層",
+   "category": "AMB",
+   "also": [],
+   "dur": [
+    5.0,
+    400.0
+   ],
+   "hint": [
+    "amb_rain"
+   ],
+   "current": [
+    "AMB-0318"
+   ],
+   "candidates": [
+    "AMB-0318",
+    "AMB-0316",
+    "AMB-0317",
+    "AMB-0319",
+    "AMB-0315",
+    "AMB-0320",
+    "AMB-0084",
+    "AMB-0085",
+    "AMB-0109",
+    "AMB-0110",
+    "AMB-0111",
+    "AMB-0112",
+    "AMB-0113",
+    "AMB-0114",
+    "AMB-0146",
+    "AMB-0147",
+    "AMB-0148",
+    "AMB-0149",
+    "AMB-0150",
+    "AMB-0151",
+    "AMB-0237",
+    "AMB-0238",
+    "AMB-0304",
+    "AMB-0305",
+    "AMB-0307",
+    "AMB-0321",
+    "AMB-0322",
+    "AMB-0323",
+    "AMB-0324",
+    "AMB-0325"
+   ]
+  },
+  {
+   "id": "P-AMB-017",
+   "domain": "AMB",
+   "kind": "sfx",
+   "target": "amb_rain_roof",
+   "name": "環境：雨打在屋頂",
+   "where": "室內聽到的屋頂雨聲；第二章攤道漲水的屋頂層",
+   "category": "AMB",
+   "also": [],
+   "dur": [
+    5.0,
+    400.0
+   ],
+   "hint": [
+    "amb_rain"
+   ],
+   "current": [
+    "AMB-0329"
+   ],
+   "candidates": [
+    "AMB-0329",
+    "AMB-0330",
+    "AMB-0148",
+    "AMB-0151",
+    "AMB-0327",
+    "AMB-0328",
+    "AMB-0331",
+    "AMB-0332",
+    "MOV-0472",
+    "AMB-0084",
+    "AMB-0085",
+    "AMB-0109",
+    "AMB-0111",
+    "AMB-0112",
+    "AMB-0110",
+    "AMB-0113",
+    "AMB-0114",
+    "AMB-0146",
+    "AMB-0147",
+    "AMB-0149",
+    "AMB-0150",
+    "AMB-0237",
+    "AMB-0238",
+    "AMB-0268",
+    "AMB-0269",
+    "AMB-0304",
+    "AMB-0305",
+    "AMB-0307",
+    "AMB-0315",
+    "AMB-0316"
    ]
   },
   {
@@ -6685,6 +6841,131 @@
     "OTH-0017",
     "OTH-0018",
     "OTH-0019"
+   ]
+  },
+  {
+   "id": "P-ENV-022",
+   "domain": "ENV",
+   "kind": "sfx",
+   "target": "thunder_near",
+   "name": "近雷",
+   "where": "近處落雷：先爆裂再隆隆（第六章屋頂），由閃電依距離延遲播放",
+   "category": "AMB",
+   "also": [
+    "EXP"
+   ],
+   "hint": [
+    "amb_thunder"
+   ],
+   "current": [
+    "AMB-0292",
+    "AMB-0300",
+    "AMB-0299"
+   ],
+   "candidates": [
+    "AMB-0292",
+    "AMB-0300",
+    "AMB-0299",
+    "AMB-0284",
+    "AMB-0288",
+    "AMB-0293",
+    "AMB-0294",
+    "AMB-0295",
+    "AMB-0296",
+    "AMB-0302",
+    "AMB-0310",
+    "AMB-0311",
+    "AMB-0028",
+    "AMB-0097",
+    "AMB-0110",
+    "AMB-0101",
+    "AMB-0102",
+    "AMB-0134",
+    "AMB-0140",
+    "AMB-0146",
+    "AMB-0285",
+    "AMB-0286",
+    "AMB-0287",
+    "AMB-0289",
+    "AMB-0290",
+    "AMB-0291",
+    "AMB-0297",
+    "AMB-0298",
+    "AMB-0301",
+    "AMB-0303",
+    "AMB-0304",
+    "AMB-0305",
+    "AMB-0306",
+    "AMB-0307",
+    "AMB-0308",
+    "AMB-0309",
+    "AMB-0312",
+    "AMB-0313",
+    "AMB-0001",
+    "AMB-0002"
+   ]
+  },
+  {
+   "id": "P-ENV-023",
+   "domain": "ENV",
+   "kind": "sfx",
+   "target": "thunder_far",
+   "name": "遠雷",
+   "where": "遠閃之後幾秒的低沉長滾雷；主角在室內時聽到的雷",
+   "category": "AMB",
+   "also": [
+    "EXP"
+   ],
+   "hint": [
+    "amb_thunder"
+   ],
+   "current": [
+    "AMB-0309",
+    "AMB-0307",
+    "AMB-0303",
+    "AMB-0301"
+   ],
+   "candidates": [
+    "AMB-0309",
+    "AMB-0307",
+    "AMB-0303",
+    "AMB-0301",
+    "AMB-0296",
+    "EXP-0051",
+    "AMB-0028",
+    "AMB-0110",
+    "AMB-0139",
+    "AMB-0146",
+    "AMB-0248",
+    "AMB-0270",
+    "AMB-0271",
+    "AMB-0272",
+    "AMB-0284",
+    "AMB-0285",
+    "AMB-0286",
+    "AMB-0287",
+    "AMB-0288",
+    "AMB-0289",
+    "AMB-0290",
+    "AMB-0291",
+    "AMB-0292",
+    "AMB-0293",
+    "AMB-0294",
+    "AMB-0295",
+    "AMB-0297",
+    "AMB-0298",
+    "AMB-0299",
+    "AMB-0300",
+    "AMB-0302",
+    "AMB-0304",
+    "AMB-0305",
+    "AMB-0306",
+    "AMB-0308",
+    "AMB-0310",
+    "AMB-0311",
+    "AMB-0312",
+    "AMB-0313",
+    "AMB-0001"
    ]
   },
   {

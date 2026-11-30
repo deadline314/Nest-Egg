@@ -7309,6 +7309,60 @@
    "notes": "Freesound CC0 預聽 mp3（128 kbps）；撿到物品、補給、彈藥、信用點"
   },
   {
+   "id": "fs_cc0-rain-canopy",
+   "kind": "sfx",
+   "title": "Freesound CC0：雨打在雨棚與傘上",
+   "author": "Freesound 使用者（逐檔作者見 hints.json）",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/search/?q=rain+on+umbrella&f=license%3A%22Creative+Commons+0%22",
+   "download": [
+    "https://cdn.freesound.org/previews/826/826025_5828667-hq.mp3",
+    "https://cdn.freesound.org/previews/19/19848_11628-hq.mp3",
+    "https://cdn.freesound.org/previews/454/454130_612689-hq.mp3",
+    "https://cdn.freesound.org/previews/443/443020_3728489-hq.mp3",
+    "https://cdn.freesound.org/previews/713/713965_11519060-hq.mp3",
+    "https://cdn.freesound.org/previews/142/142937_1504845-hq.mp3"
+   ],
+   "dir": "fs_cc0-rain-canopy",
+   "notes": "Freesound CC0 預聽 mp3（128 kbps）；雨打在帆布雨棚、雨傘、塑膠棚頂的密集聲（站在棚下、傘下）"
+  },
+  {
+   "id": "fs_cc0-rain-heavy",
+   "kind": "sfx",
+   "title": "Freesound CC0：大雨",
+   "author": "Freesound 使用者（逐檔作者見 hints.json）",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/search/?q=heavy+rain&f=license%3A%22Creative+Commons+0%22",
+   "download": [
+    "https://cdn.freesound.org/previews/505/505469_6150892-hq.mp3",
+    "https://cdn.freesound.org/previews/467/467326_6597506-hq.mp3",
+    "https://cdn.freesound.org/previews/338/338109_1480854-hq.mp3",
+    "https://cdn.freesound.org/previews/666/666624_1106446-hq.mp3",
+    "https://cdn.freesound.org/previews/435/435222_8224400-hq.mp3",
+    "https://cdn.freesound.org/previews/383/383727_7146007-hq.mp3"
+   ],
+   "dir": "fs_cc0-rain-heavy",
+   "notes": "Freesound CC0 預聽 mp3（128 kbps）；大雨、暴雨的持續雨聲（天氣線 BG-106 的大雨層）"
+  },
+  {
+   "id": "fs_cc0-rain-roof",
+   "kind": "sfx",
+   "title": "Freesound CC0：雨打在屋頂",
+   "author": "Freesound 使用者（逐檔作者見 hints.json）",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/search/?q=rain+on+roof&f=license%3A%22Creative+Commons+0%22",
+   "download": [
+    "https://cdn.freesound.org/previews/333/333509_5887515-hq.mp3",
+    "https://cdn.freesound.org/previews/239/239939_8432823-hq.mp3",
+    "https://cdn.freesound.org/previews/669/669487_13504080-hq.mp3",
+    "https://cdn.freesound.org/previews/450/450360_612689-hq.mp3",
+    "https://cdn.freesound.org/previews/451/451152_612689-hq.mp3",
+    "https://cdn.freesound.org/previews/527/527499_288104-hq.mp3"
+   ],
+   "dir": "fs_cc0-rain-roof",
+   "notes": "Freesound CC0 預聽 mp3（128 kbps）；雨打在鐵皮、屋瓦上的聲音（第二章攤道漲水前先響的屋頂層、室內的悶雨）"
+  },
+  {
    "id": "fs_cc0-shield-break",
    "kind": "sfx",
    "title": "Freesound CC0：護盾與裝甲破碎",

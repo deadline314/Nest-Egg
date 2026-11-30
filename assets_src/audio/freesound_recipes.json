@@ -866,6 +866,61 @@
    "max_dur": 15.0,
    "min_downloads": 3,
    "max": 40
+  },
+  {
+   "id": "fs_cc0-rain-heavy",
+   "title": "Freesound CC0：大雨",
+   "notes": "大雨、暴雨的持續雨聲（天氣線 BG-106 的大雨層）",
+   "queries": [
+    "heavy rain",
+    "downpour",
+    "torrential rain",
+    "rain storm",
+    "heavy rain loop"
+   ],
+   "match": "heavy rain|downpour|torrential|rainstorm|rain storm|pouring",
+   "exclude": "thunder|music|song|voice|car|inside|window|umbrella|tent|roof|tin|metal|gutter|drip|bird|traffic|loop pack|compilation",
+   "min_dur": 20.0,
+   "max_dur": 240.0,
+   "min_downloads": 50,
+   "max": 6
+  },
+  {
+   "id": "fs_cc0-rain-canopy",
+   "title": "Freesound CC0：雨打在雨棚與傘上",
+   "notes": "雨打在帆布雨棚、雨傘、塑膠棚頂的密集聲（站在棚下、傘下）",
+   "queries": [
+    "rain on umbrella",
+    "rain on tarp",
+    "rain awning",
+    "rain on tent",
+    "rain plastic roof",
+    "rain canopy"
+   ],
+   "match": "umbrella|tarp|awning|tent|canopy|plastic|canvas",
+   "exclude": "thunder|music|song|voice|car|wind only|compilation",
+   "min_dur": 10.0,
+   "max_dur": 240.0,
+   "min_downloads": 20,
+   "max": 6
+  },
+  {
+   "id": "fs_cc0-rain-roof",
+   "title": "Freesound CC0：雨打在屋頂",
+   "notes": "雨打在鐵皮、屋瓦上的聲音（第二章攤道漲水前先響的屋頂層、室內的悶雨）",
+   "queries": [
+    "rain on roof",
+    "rain tin roof",
+    "rain metal roof",
+    "rain on corrugated roof",
+    "rain roof"
+   ],
+   "match": "roof|tin|corrugated|metal",
+   "exclude": "thunder|music|song|voice|car|umbrella|tent|compilation",
+   "min_dur": 10.0,
+   "max_dur": 240.0,
+   "min_downloads": 20,
+   "max": 6
   }
  ]
 }

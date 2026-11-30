@@ -90,6 +90,8 @@ var gust := GUST_AMOUNT
 var haze := 0.0
 ## 白天（色彩腳本的時段）：陰天裡細雨絲看不太到，雨勢改由雨幕的灰霧與地面落點表現（雨幕較濃、偏灰白）。
 var daylight := false
+## 雨聲、風聲由天氣播放（BG-106，WeatherAudio）：天氣表上的正式區域才開；其他（舊關卡、試聽台）照光影區段的環境音。
+var weather_audio := false
 
 ## 每一欄地表的高度（像素）。由關卡設定；INF 代表沒有地面。
 var surface_heights := PackedFloat32Array()
@@ -104,6 +106,7 @@ var _splash_budget := 0.0
 var _shoulder_budget := 0.0
 var _drip_clock := 0.0
 var _droplets: WeatherDroplets
+var _audio: WeatherAudio
 var _stops := PackedVector4Array()
 var _stop_count := 0
 var _sent_stops := PackedVector4Array()
@@ -132,6 +135,10 @@ func _ready() -> void:
 	_stops.resize(MAX_STOPS)
 	_droplets = WeatherDroplets.new()
 	add_child(_droplets)
+	if weather_audio:
+		_audio = WeatherAudio.new()
+		_audio.rain = self
+		add_child(_audio)
 	Settings.display_changed.connect(_on_display_changed)
 	_on_display_changed()
 	_update(0.0)
@@ -372,6 +379,8 @@ func _update(delta: float) -> void:
 			material.set_shader_parameter(&"stops", _stops)
 			material.set_shader_parameter(&"stop_count", _stop_count)
 	PropNode.set_puddle_rain(amount / REFERENCE_RAIN)
+	if _audio != null:
+		_audio.update(delta, amount, wind_now, _player.global_position if is_instance_valid(_player) else Vector2.ZERO, is_instance_valid(_player))
 	_update_contact(delta, amount, view)
 
 
@@ -538,3 +547,8 @@ func droplets() -> WeatherDroplets:
 ## 雨霧讓地面霧變濃多少（0～FOG_BOOST_MAX）：當下雨勢 × 天氣的 haze。光影控制器每影格讀。
 func fog_boost() -> float:
 	return clampf(current_rain() * haze, 0.0, 1.0) * FOG_BOOST_MAX
+
+
+## 天氣的聲音（測試與光影控制器的雷聲用）。
+func audio() -> WeatherAudio:
+	return _audio

@@ -1383,6 +1383,49 @@
    ],
    "pack": "fs_cc0-kitchen-faucet",
    "volume_db": -5.0
+  },
+  "amb_rain_heavy": {
+   "files": [
+    "res://audio/sfx/amb_rain_heavy_01.ogg"
+   ],
+   "pack": "fs_cc0-rain-heavy",
+   "volume_db": 0.0,
+   "loop": true
+  },
+  "amb_rain_canopy": {
+   "files": [
+    "res://audio/sfx/amb_rain_canopy_01.ogg"
+   ],
+   "pack": "fs_cc0-rain-canopy",
+   "volume_db": 0.0,
+   "loop": true
+  },
+  "amb_rain_roof": {
+   "files": [
+    "res://audio/sfx/amb_rain_roof_01.ogg"
+   ],
+   "pack": "fs_cc0-rain-roof",
+   "volume_db": 0.0,
+   "loop": true
+  },
+  "thunder_near": {
+   "files": [
+    "res://audio/sfx/thunder_near_01.ogg",
+    "res://audio/sfx/thunder_near_02.ogg",
+    "res://audio/sfx/thunder_near_03.ogg"
+   ],
+   "pack": "fs_cc0-thunder",
+   "volume_db": -2.0
+  },
+  "thunder_far": {
+   "files": [
+    "res://audio/sfx/thunder_far_01.ogg",
+    "res://audio/sfx/thunder_far_02.ogg",
+    "res://audio/sfx/thunder_far_03.ogg",
+    "res://audio/sfx/thunder_far_04.ogg"
+   ],
+   "pack": "fs_cc0-thunder",
+   "volume_db": -10.0
   }
  }
 }

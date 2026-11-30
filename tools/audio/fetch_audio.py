@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "assets_src" / "audio" / "manifest.json"
 RAW = ROOT / "assets_src" / "raw" / "audio"
-UA = {"User-Agent": "NestEgg-audio-fetch/1.0 (personal game project)"}
+UA = {"User-Agent": "audio-fetch/1.0"}
 AUDIO_EXTENSIONS = {".ogg", ".wav", ".mp3", ".flac"}
 
 

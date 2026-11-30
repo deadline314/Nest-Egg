@@ -53,8 +53,9 @@ static func _check_level(suite: TestSuite) -> void:
 			"high quality mirrors the scene in the wet ground and breaks lamp reflections with ripples")
 	# 燈的倒影與燈下的雨絲：把鏡頭附近的燈交給著色器。
 	var lamp: Lamp = null
+	# 挑一盞現在亮著的燈（鏡頭外的燈會被光源預算暫時關掉）。
 	for candidate in Lamp._all:
-		if is_instance_valid(candidate) and not candidate.dead:
+		if is_instance_valid(candidate) and not candidate.dead and candidate._light != null and candidate._light.enabled and candidate._light.is_visible_in_tree():
 			lamp = candidate
 			break
 	suite.check(lamp != null, "the harbour street has a lamp to reflect")

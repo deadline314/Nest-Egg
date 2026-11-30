@@ -19,6 +19,8 @@ var _fade := 2.0
 var _zone: StringName = &""
 var _only_sound: StringName = &""
 var _mix_owner: Node
+## 天氣接手的環境音（BG-106，WeatherAudio）：依光影區段播放時略過它們，雨聲與風聲改跟著雨勢與遮蔽走。
+var _weather_owned := PackedStringArray()
 
 
 func _ready() -> void:
@@ -59,6 +61,19 @@ func restrict_layers(owner: Node, sound: StringName) -> void:
 	_apply_zone()
 
 
+## 天氣接手這些環境音（空陣列＝交還）。過場指定只留某一個環境音時不受影響。
+func set_weather_owned(sounds: PackedStringArray) -> void:
+	if sounds == _weather_owned:
+		return
+	_weather_owned = sounds
+	_apply_zone()
+
+
+## 過場目前只留哪一個環境音（沒有限制時是空的）。
+func restricted_sound() -> StringName:
+	return _only_sound
+
+
 func release_layers(owner: Node) -> void:
 	if _mix_owner != owner:
 		return
@@ -72,6 +87,8 @@ func _apply_zone() -> void:
 	if not enabled or not AudioRelease.allows_playback():
 		return
 	var wanted := layers_for(_zone) if _zone != &"" else []
+	if not _weather_owned.is_empty() and _only_sound == &"":
+		wanted = wanted.filter(func(entry: Dictionary) -> bool: return not _weather_owned.has(str(entry.get("sound", ""))))
 	var fade_out := 0.0 if _only_sound != &"" else _fade
 	for i in _layers.size():
 		var layer := _layers[i]
