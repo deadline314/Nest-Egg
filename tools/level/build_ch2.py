@@ -186,7 +186,7 @@ def build_pawnshop():
     a = Area('pawnshop', '當舖（早上）', 112, 20, indoor=True)
     kit.pawnshop_shell(a)
     a.stand(40, 'P')
-    a.stand(105, 'K')
+    a.stand(43, 'K')
     a.stand(50, 'ⓞ')
     a.stand(56, 'V')
     a.stand(61, 'Ⓡ')
