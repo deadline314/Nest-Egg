@@ -6,7 +6,7 @@
 - 音域：有聲格基頻的第 5～95 百分位差（半音）；
 - 速度：每秒幾個音節（能量包絡的起音數 ÷ 有聲時間）；
 - 頻譜重心（Hz）。
-再算每兩個角色的距離（基頻半音差＋頻譜重心差／100 Hz＋速度差），列出最接近的幾對；畫一張每個角色一列的頻譜圖。
+再算每兩個角色的距離（基頻半音差＋頻譜重心差／100 Hz＋速度差＋氣聲差×20＋音域差×0.5），列出最接近的幾對；畫一張每個角色一列的頻譜圖。
 耳機（通訊）的句子在量之前套 350～3200 Hz 帶通，和遊戲裡的濾波一樣。
 
   python tools/audio/voice_report.py <資料夾> --png <圖> [--json <結果>]
@@ -138,7 +138,7 @@ def main() -> int:
         for b in names[i + 1:]:
             ra, rb = results[a], results[b]
             d = abs(12 * np.log2(ra["f0_measured"] / rb["f0_measured"])) + abs(ra["centroid_hz"] - rb["centroid_hz"]) / 100 \
-                + abs(ra["syllables_per_second"] - rb["syllables_per_second"]) + abs(ra["flatness"] - rb["flatness"]) * 20
+                + abs(ra["syllables_per_second"] - rb["syllables_per_second"]) + abs(ra["flatness"] - rb["flatness"]) * 20                 + abs(ra["range_semitones"] - rb["range_semitones"]) * 0.5
             pairs.append((round(float(d), 2), a, b))
     pairs.sort()
     print("角色\t設定基頻\t量到基頻\t音域(半音)\t音節/秒\t頻譜重心\t平坦度")
