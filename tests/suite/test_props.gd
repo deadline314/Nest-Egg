@@ -1314,6 +1314,12 @@ func _test_weapon_grant() -> void:
 	check(broken.validate().size() == 1 and broken.validate()[0].contains("broken_grant"), "a grant without a weapon is reported by name")
 	var shotgun := load(SHOTGUN_GRANT) as WeaponGrantData
 	check(shotgun != null and shotgun.validate().is_empty() and shotgun.weapon.id == &"spread", "the chapter two shotgun grant is valid data")
+	for pair: Array in [["res://data/weapon_grants/ch3_laser.tres", &"laser"], ["res://data/weapon_grants/ch4_railgun.tres", &"railgun"]]:
+		var later := load(pair[0]) as WeaponGrantData
+		check(later != null and later.validate().is_empty() and later.weapon.id == pair[1], "%s is valid grant data" % pair[0])
+	var railgun := load("res://data/weapons/railgun.tres") as WeaponData
+	check(railgun.recoil > (load("res://data/weapons/pistol.tres") as WeaponData).recoil and railgun.magazine_size + railgun.max_reserve <= 12,
+			"the railgun pays for piercing shields: it kicks the player back and carries at most twelve rounds")
 	check(Loadout.slot_limit() == 6, "the weapon bar has six slots from the player tuning data")
 	var auto := Story.auto_skip
 	Story.auto_skip = true
@@ -1339,7 +1345,12 @@ func _test_weapon_grant() -> void:
 	await physics_frames(2)
 	check(station._gun.visible and station._light.visible and station.interaction_available(), "once the watchdog is down the rifle waits on the lit rack")
 	check(not _has_rifle(level), "standing at the rack does not take the rifle by itself")
+	var noises: Array[float] = []
+	var listen := func(_at: Vector2, loudness: float) -> void: noises.append(loudness)
+	EventBus.world_noise.connect(listen)
 	await _press_interact()
+	EventBus.world_noise.disconnect(listen)
+	check(noises.is_empty(), "taking a gun off the rack makes no noise that enemies can hear")
 	var slot := level.player.loadout.find_slot(&"rifle")
 	check(slot == 1 and level.player.loadout.active_slot == slot, "pressing interact takes the rifle into the second slot and switches to it")
 	check(station.taken and not station._gun.visible and not station.interaction_available(), "the rack is empty after taking the rifle")
@@ -1348,8 +1359,13 @@ func _test_weapon_grant() -> void:
 			"the new slot lights up with the switching hint beside it")
 	check(level.hud.weapon_bar.shown_rows() == 2 and is_equal_approx(level.hud.weapon_bar.row_y(slot), WeaponBar.height_for(6) - WeaponBar.height_for(1)),
 			"the rifle's row appears at the bottom of the weapon bar")
-	await frames(2)
-	check(level.hud.weapon_bar.hint_world_rect().has_area(), "while the hint shows, world prompts treat it as an obstacle and move aside")
+	check(not level.hud.weapon_bar.is_hint_visible(), "the hint waits a moment to pick a free spot before it is drawn")
+	var spots: Array[Rect2] = [Rect2(0, 0, 10, 10), Rect2(0, -20, 10, 10)]
+	check(WeaponBar.pick_hint_spot(spots, func(spot: Rect2) -> bool: return spot.position.y == 0.0) == spots[1],
+			"a spot covered by a world prompt is skipped for the next free one")
+	check(WeaponBar.pick_hint_spot(spots, func(_spot: Rect2) -> bool: return true) == spots[0], "when every spot is covered the first one is used")
+	await runner.get_tree().create_timer(WeaponBar.HINT_LEAD + 0.1).timeout
+	check(level.hud.weapon_bar.is_hint_visible() and level.hud.weapon_bar.hint_world_rect().has_area(), "after the short lead the hint appears in the spot it picked")
 	await frames(40)
 	check(not level.player._visual.is_checking_weapon(), "the check ends within half a second")
 	# 彈藥：用完可以換回手槍，電話亭補滿。

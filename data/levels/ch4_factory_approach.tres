@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=14 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Resource" path="res://data/enemies/heavy_gunner.tres" id="2_heavy_gunner"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="7_lighting_zone"]
 [ext_resource type="Resource" path="res://data/lighting/factory_rust.tres" id="8_factory_rust"]
 [ext_resource type="Resource" path="res://data/environment/themes/ch4_factory_approach.tres" id="9_ch4_factory_approach"]
+[ext_resource type="Resource" path="res://data/weapon_grants/ch4_railgun.tres" id="10_ch4_railgun"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("4_portal_data")
@@ -68,7 +69,8 @@ legend = Dictionary[String, Resource]({
 "Ⅺ": SubResource("Resource_1"),
 "Ⅼ": SubResource("Resource_2"),
 "ⓑ": ExtResource("5_ch4_shift_board"),
-"▧": ExtResource("6_ch4_arena_cover")
+"▧": ExtResource("6_ch4_arena_cover"),
+"⟿": ExtResource("10_ch4_railgun")
 })
 hints = PackedStringArray()
 chapter = &"ch4_hollow"
