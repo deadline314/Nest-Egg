@@ -4584,6 +4584,12 @@
    "new": {
     "display_name": "抽水機與軟管",
     "category": "scene"
+   },
+   "data": {
+    "light_color": "Color(1.0, 0.8, 0.5, 1)",
+    "light_radius": 44,
+    "light_energy": 0.5,
+    "light_offset": "Vector2(22.3, 4)"
    }
   },
   {
@@ -12653,7 +12659,7 @@
    "seed": 46231,
    "fit": "meters",
    "texture_scale": 6,
-   "prompt": "A small closed street food stall seen straight from the front on a wet pavement: a dented sheet-metal kiosk box on four short legs with its rolling shutter pulled down and locked, a heavy iron chain wrapped twice around it with a big padlock, several red paper debt collection notices with black stamps pasted across the shutter, one notice half torn and peeling in the rain, a faded hand-painted noodle sign board on top, a tide water stain line across the lower part of the box, an upturned plastic stool beside it, proportions about five wide to four tall.",
+   "prompt": "A small closed street food stall seen straight from the front on a wet pavement: a dented sheet-metal kiosk box on four short legs with its rolling shutter pulled down and locked, a heavy iron chain wrapped twice around it with a big padlock, three large sheets of red paper debt collection notices, each with a wide white paper border, a big black stamp and bold black printed lines, pasted flat across the shutter at slightly different angles, the corner of one sheet curling and peeling away in the rain, a faded hand-painted noodle sign board on top, a tide water stain line across the lower part of the box, an upturned plastic stool beside it, proportions about five wide to four tall.",
    "height_m": 1.6,
    "new": {
     "display_name": "被收帳人鎖上的攤子",
@@ -12663,6 +12669,10 @@
     "size": [
      16.0,
      16.0
+    ],
+    "light_offset": [
+     25.5,
+     4.0
     ]
    },
    "grade": {
@@ -12675,7 +12685,7 @@
     "light_color": "Color(0.85, 0.9, 1.0, 1)",
     "light_radius": 44,
     "light_energy": 0.45,
-    "light_offset": "Vector2(25.5, 4)"
+    "light_offset": "Vector2(24.8, 4)"
    }
   }
  ]

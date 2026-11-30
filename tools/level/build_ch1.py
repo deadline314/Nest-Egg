@@ -796,7 +796,7 @@ def _build_street_v1():
     # 這條街（NE-462 重做）：當舖到碼頭倉庫的主路，白天是市集口、夜裡漲水；住的是碼頭工人、擺攤的、付不起房租的人，收帳人在這裡巡、貼通知單。
     # 每段一個焦點：一出當舖就是被收帳人鍊住、貼滿通知單的攤子（在街燈下，先讓玩家看到收帳人做了什麼）；中段是聊天的兩位街坊與復原排隊牌，
     # 往裡是收攤前的魚販推車（自己有燈）；沒有燈的擺設放在街燈下，暗處的東西一眼認不出來。
-    # 戰鬥段一畫面最多兩件：電線桿、重生看板（地標）、冒蒸汽的人孔、排水線的水位尺（每晚漲水），路障上是收帳人的收帳桌；碼頭路倉庫門口一副生鏽的錨與鍊。
+    # 戰鬥段一畫面最多兩件：電線桿、重生看板（地標）、冒蒸汽的人孔、排水線的水位尺（每晚漲水），路障上是收帳人的收帳桌；碼頭路倉庫門口一座拖上岸修的浮標燈（自己有燈；錨試過，暗處只剩一團輪廓）。
     a.prop('harbor_street__chained_stall', 14)
     a.prop('harbor_street__restore_queue_sign', 28)
     a.prop('harbor_street__fish_cart', 40)
@@ -805,7 +805,7 @@ def _build_street_v1():
     a.prop('harbor_street__steam_manhole', 118)
     a.prop('harbor_street__tide_gauge', 144)
     a.prop('neon_market__debt_desk', 172)
-    a.prop('night_harbor__anchor_chain_pile', 199)
+    a.prop('night_harbor__buoy_lamp', 199)
     # The first combat tutorial's existing lamp is supported by the pole at 54.
     # Its old row-8 position sat above the pole and barely lit the player's body.
     a.lamp(54, 12)
@@ -895,8 +895,10 @@ def build_warehouse_full():
     a.put(46, 13, '@')
     a.prop('dock_warehouse__hoist_chain', 34, y=9)
     a.prop('dock_warehouse__searchlight_post', 11)
-    a.prop('dock_warehouse__wrapped_pallets', 41)
-    a.prop('dock_warehouse__rotating_beacon', 52)
+    # 擺設總檢（NE-462）：棧板移到門口探照燈下（等著進倉的貨；原本在鐵管與箱子後面，和投擲物搶眼）；
+    # 警示燈移出第 52～56 欄的保留區，放在看門狗地盤的右緣、隔牆前。
+    a.prop('dock_warehouse__wrapped_pallets', 8)
+    a.prop('dock_warehouse__rotating_beacon', 63)
     # 閘門廳 x=74～160
     a.stand(77, 'C')
     a.stand(83, 'A')
