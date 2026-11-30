@@ -27,9 +27,9 @@
   "ja": "三部屋の違いだけ先に記録して、今日は部屋を埋めません。",
   "en": "I will note the differences among the three for now and leave the room blank today."
  },
- "三間的差別我都看了，房間等他自己挑。": {
-  "ja": "三部屋の違いは見た。部屋はあいつが自分で選ぶ。",
-  "en": "I've seen how the three differ. He can pick the room himself."
+ "三間的差別我都看了。": {
+  "ja": "三部屋の違いは見た。",
+  "en": "I've seen how the three differ."
  },
  "三間都是四十八萬，差在朝向、日照時間和安不安靜。入住要本人看過，今天我不請您簽。": {
   "ja": "三部屋とも総額は480,000で、違いは向き、日当たり、静かさです。入居は本人が見て決めるもので、今日は署名を求めません。",
@@ -103,9 +103,9 @@
   "ja": "変更しない。",
   "en": "Don't change it."
  },
- "這又不是職員證，我不會拿它進病房。": {
-  "ja": "これは職員証じゃない。これで病棟には入らない。",
-  "en": "This isn't a staff pass. I won't use it to get into the ward."
+ "這又不是職員證。": {
+  "ja": "これは職員証じゃないだろ。",
+  "en": "This isn't a staff pass, though."
  },
  "不用替我找傘，我來看晴岸的房。": {
   "ja": "傘は探さなくていい。晴岸の部屋を見に来た。",
@@ -363,9 +363,9 @@
   "ja": "先に隣の天穹の受付廊下へ届けて。",
   "en": "Send it to the Skydome reception corridor next door first."
  },
- "先找同批追蹤欄，我不能只看標題說它們已經好了。": {
-  "ja": "まず同じ一群の追跡欄を探します。見出しだけで治ったとは言えません。",
-  "en": "Find the same-batch tracking column first. I can't call them recovered from the headline alone."
+ "先找同批的追蹤欄看看。": {
+  "ja": "まず同じ組の追跡欄を探してみましょう。",
+  "en": "Look for the same-batch tracking column first."
  },
  "先把水導進旁邊的蓄水槽，水尺到低線才放開車廂。": {
   "ja": "先に水を隣の貯水槽へ導き、水位計が低線に来てからかごを解放する。",
@@ -939,37 +939,37 @@
   "ja": "まず広場の貨物エレベーターへ行って、診療所の報表を調べる。",
   "en": "I'll go to the plaza freight lift and check the clinic's report first."
  },
- "我只對同一批的數字，看到名字也不會替誰說話。": {
-  "ja": "同じ組の数字だけ照合する。名前が見えても、誰かの代わりに答えたりはしない。",
-  "en": "I'll only check the numbers for the same batch. Even if I see names, I won't speak for anyone."
+ "我只對同一批的數字。": {
+  "ja": "同じ組の数字だけ照合する。",
+  "en": "I'm only checking the numbers for the same batch."
  },
- "我先查這份總表，不往自己身上套。": {
-  "ja": "まずこの総表を調べる。自分に当てはめたりはしない。",
-  "en": "I'll check this summary first. I won't go applying it to myself."
+ "我先查這份總表。": {
+  "ja": "まずこの総表を調べる。",
+  "en": "I'll check this summary first."
  },
  "先寫下來，他喜不喜歡還不知道。": {
   "ja": "書き留めておく。気に入るかどうかはまだ分からない。",
   "en": "I'll note it down. Whether he'll like it, I don't know yet."
  },
- "借出單我簽，這卷不是我的。": {
-  "ja": "貸出票には署名する。このテープは俺のものじゃない。",
-  "en": "I'll sign the loan slip. This tape isn't mine."
+ "借出單我簽。": {
+  "ja": "貸出票には署名する。",
+  "en": "I'll sign the loan slip."
  },
- "這個名字我收好，他們是什麼關係，我不猜。": {
-  "ja": "名前は覚えておく。二人がどういう関係かは、推測しない。",
-  "en": "I'll remember the name. How they're connected, I won't guess."
+ "這個名字我收好了。": {
+  "ja": "この名前は控えた。",
+  "en": "I've got the name."
  },
- "這間先算一個提案，他可還沒點頭。": {
-  "ja": "この部屋はひとまず提案だ。あいつはまだうんと言ってない。",
-  "en": "This one's just a proposal for now. He hasn't said yes."
+ "這間先算一個提案。": {
+  "ja": "この部屋はひとまず提案だ。",
+  "en": "This one's just a proposal for now."
  },
  "我剛收到一份月報異議。有人把排除欄對出來了，你家那位也會對紙。": {
   "ja": "月報への異議が届いたところだ。誰かが除外欄を突き合わせた。あなたのところの人も紙で照合するだろう。",
   "en": "I just received an objection to the monthly report. Someone matched the exclusion column, and your side will check it against paper too."
  },
- "我只去看窗戶，不會簽約，也不會先付錢。": {
-  "ja": "窓を見るだけで、契約も前払いもしない。",
-  "en": "I'm only going to look at the windows, without signing anything or paying up front."
+ "我只是去看看窗戶。": {
+  "ja": "窓を見に行くだけだ。",
+  "en": "I'm just going to look at the windows."
  },
  "我只想到漏水算壞，沒想到聲音也算。": {
   "ja": "雨漏りを壊れたうちに数えてただけで、音のことは考えてなかった。",
@@ -999,9 +999,9 @@
   "ja": "広場側の平台はしごを下ろした。",
   "en": "I lowered the platform ladder on the plaza side."
  },
- "我收起筆記從候梯廊回去，不進辦公室。": {
-  "ja": "メモをしまって、エレベーター廊下から戻る。事務室には入らない。",
-  "en": "I put the notes away and head back through the lift corridor. I'm not going into the office."
+ "我收起筆記，從候梯廊回去。": {
+  "ja": "手帳をしまって、エレベーター前の廊下から戻る。",
+  "en": "I put my notes away and head back by the lift corridor."
  },
  "我是晴岸的林小姐，負責這層樣品房。這裡是展示，不是入住，您可以先坐一下。": {
   "ja": "晴岸の林と申します。このフロアのモデルルームを担当しております。こちらは展示で、入居ではございません。どうぞ少しお掛けください。",
@@ -1019,9 +1019,9 @@
   "ja": "老Kの分を先に考えておく。店は光が足りないって、いつもぼやいてるから。",
   "en": "I'll work it out for Old K first. He always says the shop is too dark."
  },
- "我會帶副本，沒有名字那一頁也留著。": {
-  "ja": "副本は持っていく。名前のないページも残しておく。",
-  "en": "I'll bring the copies. I'm keeping the page without a name too."
+ "副本我會帶著。": {
+  "ja": "控えは持っていく。",
+  "en": "I'll bring the copies."
  },
  "我每天開展示窗，椅子有沒有挪過，我都知道。有些人怕的是忽然什麼聲音都沒了。": {
   "ja": "毎日モデルルームの窓を開けるので、椅子が動いたかはわかります。急に音が消えるほうが怖い人もいます。",
@@ -1055,17 +1055,17 @@
   "ja": "まず、あの公開表の担当者を確かめる。",
   "en": "First, I need to ask who handles that public table."
  },
- "我那天本來就去見一個人。見完再一起查，不把那次見面也算成工作。": {
-  "ja": "あの日はもともと人に会う予定だった。会ったあとで一緒に調べる。その面会まで仕事には数えない。",
-  "en": "I was going to meet someone that day anyway. We'll look into it together afterward, and I won't count that meeting as work."
+ "我那天本來就去見一個人，見完再一起查。": {
+  "ja": "あの日はもともと人に会いに行くんだ。会い終わったら一緒に調べよう。",
+  "en": "I'm going to see someone that day anyway. We'll look into it together afterward."
  },
  "房間提案留空。": {
   "ja": "部屋の提案は空欄のままにする。",
   "en": "Leave the room proposal blank."
  },
- "房間的提案跟診所的異議，我分開放。": {
-  "ja": "部屋の提案と診療所の異議は、分けておく。",
-  "en": "The room proposal and the clinic objection, I'm keeping them apart."
+ "好，我去取件格拿。": {
+  "ja": "分かった。受け取り棚で取ってくる。",
+  "en": "Got it. I'll pick it up at the parcel slot."
  },
  "找到收件人再歸還。": {
   "ja": "受取人に会えたら返却してください。",

@@ -3770,9 +3770,9 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "想講我就聽，不想講就先喝湯，我不會自己亂猜。",
-     "ja": "話したいなら聞くし、話したくないならスープを飲んで。勝手に想像したりしないから。",
-     "en": "If you want to talk, I'll listen. If not, have your soup. I won't go guessing."
+     "text": "想講我就聽，不想講就先喝湯。",
+     "ja": "話したいなら聞くし、話したくないならスープを飲んで。",
+     "en": "If you want to talk, I'll listen. If not, have your soup."
     },
     {
      "do": "say",
@@ -4491,9 +4491,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "這間店我記住了。下次的事下次再說。",
-     "ja": "この店は覚えた。次のことは次に考える。",
-     "en": "I'll remember this place. Next time can wait till next time."
+     "text": "這間店我記住了。",
+     "ja": "この店は覚えた。",
+     "en": "I'll remember this place."
     },
     {
      "do": "fade",
@@ -4546,9 +4546,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我身上不夠兩百。明天的錢還沒拿到，不能算數。",
-     "ja": "手持ちが二百に足りない。明日の金はまだ受け取ってないから、数に入れられない。",
-     "en": "I don't have two hundred on me. Tomorrow's money isn't in my hand yet, so it doesn't count."
+     "text": "我身上不夠兩百，明天的錢還沒拿到。",
+     "ja": "手持ちが二百に足りない。明日の金はまだ受け取ってない。",
+     "en": "I don't have two hundred on me. Tomorrow's money isn't in my hand yet."
     },
     {
      "do": "say",
@@ -4753,9 +4753,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "這張我自己記，跟委託的回執分開。",
-     "ja": "これは自分でつけておく。依頼の受領証とは別に。",
-     "en": "I'll keep track of this one myself, separate from the job receipt."
+     "text": "這張我自己記。",
+     "ja": "これは自分でつけておく。",
+     "en": "I'll keep track of this one myself."
     },
     {
      "do": "say",
@@ -4885,9 +4885,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "這間店我記住了。下次的事下次再說。",
-     "ja": "この店は覚えた。次のことは次に考える。",
-     "en": "I'll remember this place. Next time can wait till next time."
+     "text": "這間店我記住了。",
+     "ja": "この店は覚えた。",
+     "en": "I'll remember this place."
     },
     {
      "do": "fade",
@@ -5002,9 +5002,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "這間店我記住了。下次的事下次再說。",
-     "ja": "この店は覚えた。次のことは次に考える。",
-     "en": "I'll remember this place. Next time can wait till next time."
+     "text": "這間店我記住了。",
+     "ja": "この店は覚えた。",
+     "en": "I'll remember this place."
     },
     {
      "do": "fade",
@@ -5954,9 +5954,9 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "本金我認，可是付過的又被算進去。那張單我要自己看，不能他們說多少就付多少。",
-     "ja": "元金は認める。でも払った分がまた計算に入ってるの。あの明細は自分で確かめる。言われるまま払うわけにはいかない。",
-     "en": "I owe the principal, fine. But what I already paid got counted again. I need to see that bill myself. I can't just pay whatever they say."
+     "text": "本金我認，可是付過的又被算進去。那張單我要自己看。",
+     "ja": "元金は認める。でも払った分がまた計算に入ってるの。あの明細は自分で確かめる。",
+     "en": "I owe the principal, fine. But what I already paid got counted again. I need to see that bill myself."
     },
     {
      "do": "wait",
@@ -5997,9 +5997,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我記住了，不過今晚先不去。",
-     "ja": "覚えた。でも今夜は行かない。",
-     "en": "I'll remember. Not going tonight, though."
+     "text": "我記住了。",
+     "ja": "覚えた。",
+     "en": "I'll remember."
     },
     {
      "do": "say",
@@ -6015,9 +6015,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "回執夾委託那頁。妳的名字我寫在後面，不標價錢。",
-     "ja": "受領証は依頼のページに挟む。あんたの名前は後ろに書いて、値段はつけない。",
-     "en": "The receipt goes on the job page. I'll write your name in the back, no price next to it."
+     "text": "回執夾委託那頁，妳的名字寫在後面。",
+     "ja": "受領証は依頼のページに挟む。あんたの名前は後ろに書く。",
+     "en": "The receipt goes on the job page. Your name goes in the back."
     },
     {
      "do": "say",
@@ -7644,9 +7644,9 @@
     },
     {
      "speaker": "lamp",
-     "text": "那顆喇叭本來就該換，我不收回。",
-     "ja": "あのスピーカーはもともと替えるべきなんです。撤回しません。",
-     "en": "That speaker needed replacing anyway. I'm not taking it back."
+     "text": "那顆喇叭本來就該換。",
+     "ja": "あのスピーカーはもともと替えるべきなんです。",
+     "en": "That speaker needed replacing anyway."
     }
    ],
    "when": {
@@ -7750,9 +7750,9 @@
     },
     {
      "speaker": "rin",
-     "text": "好，我只記得聲音很像。答案你自己留著。",
-     "ja": "分かった。声が似てるってことだけ覚えておく。答えはお前が持ってろ。",
-     "en": "Fine. I'll just remember the voices sound alike. Keep the answer to yourself."
+     "text": "好，那我只記得聲音很像。",
+     "ja": "分かった。じゃあ声が似てるってことだけ覚えておく。",
+     "en": "Fine. Then all I'll remember is that the voices sound alike."
     },
     {
      "speaker": "lamp",
@@ -8385,9 +8385,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "封條還完整，我只看看鎖，不拆別人的帳。",
-     "ja": "封は無傷。錠だけ見て、人の帳簿は開けない。",
-     "en": "The seal is intact. Just checking the lock, not opening someone else’s ledger."
+     "text": "封條還完整。",
+     "ja": "封は無傷だ。",
+     "en": "The seal is intact."
     }
    ],
    "overlay": true,

@@ -37,6 +37,14 @@ WRITTEN_WORDS = (
 FEELING = re.compile(r"我(很|好|真的|有點)?(擔心|難過|害怕|開心|生氣|感動|不安|緊張|在乎)")
 CONTRAST = re.compile(r"不是[^。？！]{1,18}?(，|而)(是|叫|要|只|就)|不是[^。？！]{1,12}就算|與其|不如說|不只是|這不只")
 NEG_TAIL = re.compile(r"，(不|沒有|沒)(?!關係)[^，。？！]{1,14}[。！]$")  # 「別……」的叮嚀是自然口語，不算
+# 句尾的自我表態（ST-66 使用者點名「上層是棠的東西，我不動。」）：最後一個子句在宣告自己會做、不會做什麼，
+# 或把兩件事分得很清楚。問句、叮嚀別人（「別……」）、交代下一步（「我先去看」）不算。
+STANCE_TAIL = re.compile(
+    r"(^|[，。！])\s*("
+    r"我(也)?(不|沒|只|分開|不會|不再|不替|不把|不拿|不動|不猜|不收|不寫|不標|不簽)[^，。？！]{0,16}"
+    r"|(不|沒)(替|把|拿|動|算|標|寫|猜|拆|簽|答應)[^，。？！]{0,14}"
+    r"|[^，。？！]{0,12}(說成|記著|先留著|分開放|不算數)"
+    r")[。！]$")
 
 
 def _clauses(text: str) -> list[str]:
@@ -69,6 +77,7 @@ def _visual_only(text: str) -> bool:
 CATEGORIES: "OrderedDict[str, tuple[str, object]]" = OrderedDict([
     ("contrast", ("「不是……是……」與其他對比套句", lambda t, s: bool(CONTRAST.search(t)))),
     ("neg_tail", ("句尾用「不……／沒……」收一個對照（A，不 B）", lambda t, s: bool(NEG_TAIL.search(t)) and len(_clauses(t)) >= 2)),
+    ("stance_tail", ("句尾的自我表態：宣告自己做什麼、不做什麼（我不動、我先記著、不把 A 說成 B）", lambda t, s: bool(STANCE_TAIL.search(t)) and len(_clauses(t)) >= 2)),
     ("parallel", ("同一行兩個子句用同樣的開頭（排比）", lambda t, s: _parallel(t))),
     ("written", ("書面語、翻譯腔的詞", lambda t, s: any(w in t for w in WRITTEN_WORDS))),
     ("feeling", ("直接講出自己的情緒", lambda t, s: bool(FEELING.search(t)))),

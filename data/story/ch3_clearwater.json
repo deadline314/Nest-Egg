@@ -781,9 +781,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我只去看窗戶，不會簽約，也不會先付錢。",
-     "ja": "窓を見るだけで、契約も前払いもしない。",
-     "en": "I'm only going to look at the windows, without signing anything or paying up front."
+     "text": "我只是去看看窗戶。",
+     "ja": "窓を見に行くだけだ。",
+     "en": "I'm just going to look at the windows."
     }
    ],
    "pose_policy": "supported",
@@ -2156,9 +2156,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我只對同一批的數字，看到名字也不會替誰說話。",
-     "ja": "同じ組の数字だけ照合する。名前が見えても、誰かの代わりに答えたりはしない。",
-     "en": "I'll only check the numbers for the same batch. Even if I see names, I won't speak for anyone."
+     "text": "我只對同一批的數字。",
+     "ja": "同じ組の数字だけ照合する。",
+     "en": "I'm only checking the numbers for the same batch."
     },
     {
      "do": "move",
@@ -2489,9 +2489,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我先查這份總表，不往自己身上套。",
-     "ja": "まずこの総表を調べる。自分に当てはめたりはしない。",
-     "en": "I'll check this summary first. I won't go applying it to myself."
+     "text": "我先查這份總表。",
+     "ja": "まずこの総表を調べる。",
+     "en": "I'll check this summary first."
     }
    ],
    "pose_policy": "supported"
@@ -2640,13 +2640,13 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "先找同批追蹤欄，我不能只看標題說它們已經好了。",
-     "ja": "まず同じ一群の追跡欄を探します。見出しだけで治ったとは言えません。",
-     "en": "Find the same-batch tracking column first. I can't call them recovered from the headline alone."
+     "text": "先找同批的追蹤欄看看。",
+     "ja": "まず同じ組の追跡欄を探してみましょう。",
+     "en": "Look for the same-batch tracking column first."
     },
     {
      "do": "choice",
-     "text": "先找同批追蹤欄，我不能只看標題說它們已經好了。",
+     "text": "先找同批的追蹤欄看看。",
      "default": "leave",
      "options": [
       {
@@ -2669,8 +2669,8 @@
        "explanation_en": "You can come back later."
       }
      ],
-     "ja": "まず同じ一群の追跡欄を探します。見出しだけで治ったとは言えません。",
-     "en": "Find the same-batch tracking column first. I can't call them recovered from the headline alone."
+     "ja": "まず同じ組の追跡欄を探してみましょう。",
+     "en": "Look for the same-batch tracking column first."
     }
    ],
    "overlay": true,
@@ -3416,9 +3416,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "這又不是職員證，我不會拿它進病房。",
-     "ja": "これは職員証じゃない。これで病棟には入らない。",
-     "en": "This isn't a staff pass. I won't use it to get into the ward."
+     "text": "這又不是職員證。",
+     "ja": "これは職員証じゃないだろ。",
+     "en": "This isn't a staff pass, though."
     },
     {
      "do": "wait",
@@ -3633,9 +3633,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "借出單我簽，這卷不是我的。",
-     "ja": "貸出票には署名する。このテープは俺のものじゃない。",
-     "en": "I'll sign the loan slip. This tape isn't mine."
+     "text": "借出單我簽。",
+     "ja": "貸出票には署名する。",
+     "en": "I'll sign the loan slip."
     },
     {
      "do": "say",
@@ -5196,9 +5196,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "這間先算一個提案，他可還沒點頭。",
-     "ja": "この部屋はひとまず提案だ。あいつはまだうんと言ってない。",
-     "en": "This one's just a proposal for now. He hasn't said yes."
+     "text": "這間先算一個提案。",
+     "ja": "この部屋はひとまず提案だ。",
+     "en": "This one's just a proposal for now."
     },
     {
      "do": "say",
@@ -5326,9 +5326,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "三間的差別我都看了，房間等他自己挑。",
-     "ja": "三部屋の違いは見た。部屋はあいつが自分で選ぶ。",
-     "en": "I've seen how the three differ. He can pick the room himself."
+     "text": "三間的差別我都看了。",
+     "ja": "三部屋の違いは見た。",
+     "en": "I've seen how the three differ."
     },
     {
      "do": "say",
@@ -5398,9 +5398,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "房間的提案跟診所的異議，我分開放。",
-     "ja": "部屋の提案と診療所の異議は、分けておく。",
-     "en": "The room proposal and the clinic objection, I'm keeping them apart."
+     "text": "好，我去取件格拿。",
+     "ja": "分かった。受け取り棚で取ってくる。",
+     "en": "Got it. I'll pick it up at the parcel slot."
     }
    ],
    "overlay": true,
@@ -6153,9 +6153,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "這個名字我收好，他們是什麼關係，我不猜。",
-     "ja": "名前は覚えておく。二人がどういう関係かは、推測しない。",
-     "en": "I'll remember the name. How they're connected, I won't guess."
+     "text": "這個名字我收好了。",
+     "ja": "この名前は控えた。",
+     "en": "I've got the name."
     }
    ],
    "pose_policy": "supported",
@@ -7229,9 +7229,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我收起筆記從候梯廊回去，不進辦公室。",
-     "ja": "メモをしまって、エレベーター廊下から戻る。事務室には入らない。",
-     "en": "I put the notes away and head back through the lift corridor. I'm not going into the office."
+     "text": "我收起筆記，從候梯廊回去。",
+     "ja": "手帳をしまって、エレベーター前の廊下から戻る。",
+     "en": "I put my notes away and head back by the lift corridor."
     },
     {
      "do": "face",
@@ -8050,13 +8050,13 @@
     {
      "do": "say",
      "speaker": "egret",
-     "text": "我那天本來就去見一個人。見完再一起查，不把那次見面也算成工作。",
-     "ja": "あの日はもともと人に会う予定だった。会ったあとで一緒に調べる。その面会まで仕事には数えない。",
-     "en": "I was going to meet someone that day anyway. We'll look into it together afterward, and I won't count that meeting as work."
+     "text": "我那天本來就去見一個人，見完再一起查。",
+     "ja": "あの日はもともと人に会いに行くんだ。会い終わったら一緒に調べよう。",
+     "en": "I'm going to see someone that day anyway. We'll look into it together afterward."
     },
     {
      "do": "choice",
-     "text": "我那天本來就去見一個人。見完再一起查，不把那次見面也算成工作。",
+     "text": "我那天本來就去見一個人，見完再一起查。",
      "default": "later",
      "options": [
       {
@@ -8079,8 +8079,8 @@
        "explanation_en": "You can reconnect comms to confirm later."
       }
      ],
-     "ja": "あの日はもともと人に会う予定だった。会ったあとで一緒に調べる。その面会まで仕事には数えない。",
-     "en": "I was going to meet someone that day anyway. We'll look into it together afterward, and I won't count that meeting as work."
+     "ja": "あの日はもともと人に会いに行くんだ。会い終わったら一緒に調べよう。",
+     "en": "I'm going to see someone that day anyway. We'll look into it together afterward."
     }
    ],
    "overlay": true,
@@ -8105,9 +8105,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我會帶副本，沒有名字那一頁也留著。",
-     "ja": "副本は持っていく。名前のないページも残しておく。",
-     "en": "I'll bring the copies. I'm keeping the page without a name too."
+     "text": "副本我會帶著。",
+     "ja": "控えは持っていく。",
+     "en": "I'll bring the copies."
     },
     {
      "do": "say",

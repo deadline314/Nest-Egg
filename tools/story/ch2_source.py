@@ -176,7 +176,7 @@ def _morning(source: ProductionSource):
             _opt("settle", "核對三欄後確認結算。", "ch2_t_s01_settled", "報酬八百，抽八十，實拿七百二十。只結這一次。"),
             _opt("later", "等一下再對帳。", None, "先不結算，之後再找老 K。")))
     source.add("ch2_t_s01_settled", "S01", (
-        ("rin", "一成照舊，這筆保費我記著。"),
+        ("rin", "一成照舊，就當是保費。"),
         ("old_k", "你先把今天的帳算好，別連早餐也省了。"),
         ("rin", "你那本帳不能借我看？"),
         ("old_k", "每個人的東西都記在裡面，不能整本借走啦。"),
@@ -412,7 +412,7 @@ def _collection_office(source: ProductionSource):
                mode="animated", next_scene="ch2_t_s06_close")
     source.add("ch2_t_s06_close", "S06", (
         ("rin", "我先對附件，有空再去吃。"),
-        ("ali", "後樓外梯能找到我，想進來就敲門，不用替我跟別人借鑰匙。")),
+        ("ali", "後樓外梯能找到我，想進來就敲門。")),
         mode="animated", completion=(set_flag("ch2_market_contact_done"),))
     # 回訪：付款路可以補問需要；利息只有一句。
     source.add("ch2_t_s06_ali_paid_revisit", "S06", (("ali", "你墊的四十我記著，你想先聽攤位的事嗎？"),),
@@ -422,7 +422,7 @@ def _collection_office(source: ProductionSource):
     source.add("ch2_t_s06_ask_late", "S06", (
         ("rin", "你現在需要什麼？"),
         ("ali", "一塊能煮麵的攤位，還有一張租攤許可。我缺的就這兩樣，你口袋裡的錢我不要。"),
-        ("rin", "我先查他為什麼收兩次，攤位的事妳自己簽。")),
+        ("rin", "我先查他為什麼收兩次。")),
         when=negate(flag("ch2_ali_need_asked")), mode="animated", completion=(set_flag("ch2_ali_need_asked"), transaction("ch2.sq1_need")))
     source.add("ch2_t_s06_later", "S06", (("ali", "我留著申請，等你回來再談。"),), mode="animated")
     source.add("ch2_t_s06_ali_revisit", "S06", (("ali", "後樓外梯能找到我，敲門就好。"),),
@@ -557,7 +557,7 @@ def _ali_home(source: ProductionSource):
                    _opt("stop", "先不洗了，下次再來。", None, "地址記下了，試湯留到下次。")))
     source.add("ch2_t_s07_resume_soup", "S07", steps=soup_steps, when=resume_soup,
                mode="animated", completion=soup_reward)
-    source.add("ch2_t_s07_revisit", "S07", (("ali", "碗放左邊就好，今天我先試湯，不收新的攤租。"),), when=visited)
+    source.add("ch2_t_s07_revisit", "S07", (("ali", "碗放左邊就好，今天我先試湯。"),), when=visited)
 
 
 # ---------------------------------------------------------------------------
@@ -618,7 +618,7 @@ def _loading(source: ProductionSource):
     source.add("ch2_t_s10_done", "S10", (
         ("lamp", "三張都有同一批號，北棟二樓就是送帳的地方。"),
         ("egret", "把這三張留著，我們去找原本。你只查出了這一期，別替所有欠帳的人說已經清了。"),
-        ("rin", "我只拿證據去，你的猜測先留著。")),
+        ("rin", "我拿證據去就好。")),
         mode="animated", completion=(set_flag("ch2_market_reconciled"),))
     source.add("ch2_t_s10_revisit", "S10", (("label", "重複的二十已經對出來了，北棟二樓的貨門會放行。"),), when=done)
 
@@ -746,7 +746,7 @@ def _return_and_audit(source: ProductionSource):
         ("rin", "另一張診所月報決定他收多少，我要看原來的。"),
         ("ye", "索引可以給你。夾層診所儲存原始月報，現場申請閱覽，這裡不能替它答。"),
         ("egret", "我們對的是市場代收，阿梨自己的舊債由她簽。這筆先結，別混成一本。"),
-        ("rin", "私人那頁我留副本，不幫她銷掉。"),
+        ("rin", "私人那頁我留一份副本。"),
         ("terminal", "市場查核報酬二百五十信用點已結算。夾層是港區和日照區之間的工作層，診所從廣場貨梯上去。"))],
         when=all_of(ready, negate(submitted)), mode="animated",
         completion=(set_flag("ch2_audit_submitted"), transaction("ch2.audit_settled")))
@@ -776,7 +776,7 @@ def _return_and_audit(source: ProductionSource):
                     transaction("ch2.sq1_ledger")))
     source.add("ch2_t_s16_advance", "S16", (
         ("ali", "妳墊的四十不能拿來抵我沒同意的舊帳，我先把收據夾在旁邊。"),
-        ("rin", "妳決定怎麼用，我不再替妳塞進去。")),
+        ("rin", "那四十妳自己決定怎麼用。")),
         when=advance, mode="animated")
     source.add("ch2_t_s16_need", "S16", (("ali", "你現在想問攤位的事嗎？"),),
                when=negate(flag("ch2_ali_need_asked")), options=(

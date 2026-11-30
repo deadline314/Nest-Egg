@@ -33,7 +33,7 @@ CH4-0031	ch4_t_wrong_order_01	rin	過場	ch4_t_wrong_order	床頭櫃的燈熄了
 CH4-0032	ch4_t_take_slip_01	rin	過場	ch4_t_take_slip	櫃子打開了，棠說就是這樣開的；凜拿走公用的取件聯，很克制。	我先敲桌緣三下，等燈亮再按收音鍵。
 CH4-0033	ch4_t_take_slip_02	棠	過場	ch4_t_take_slip	櫃子打開了，棠說就是這樣開的；凜拿走公用的取件聯，很克制。	就是這樣開的。妳可以把下層那張拿走。
 CH4-0034	ch4_t_take_slip_03	rin	過場	ch4_t_take_slip	櫃子打開了，棠說就是這樣開的；凜拿走公用的取件聯，很克制。	取件聯寫的是舊廠代收，沒有病人的名字。
-CH4-0035	ch4_t_read_slip_again_01	rin	過場	ch4_t_read_slip_again	床頭櫃前，凜自言自語，刻意不碰棠的東西。	公用的取件聯我收好了。上層是棠的東西，我不動。
+CH4-0035	ch4_t_read_slip_again_01	rin	過場	ch4_t_read_slip_again	床頭櫃前，凜自言自語，刻意不碰棠的東西。	公用的取件聯我收好了。
 CH4-0036	ch4_t_shift_tip_01	ali	對話	ch4_t_shift_tip	復原館吧台，阿梨告訴凜聽來的換班消息，直接、壓低聲音；凜追問。	天穹換班的時候才到舊廠清點轉介箱。剛才有人說，停擺掛鐘旁的側門還進得去。
 CH4-0037	ch4_t_shift_tip_02	rin	對話	ch4_t_shift_tip	復原館吧台，阿梨告訴凜聽來的換班消息，直接、壓低聲音；凜追問。	這張取件聯少了接收人，怎麼知道是哪一箱？
 CH4-0038	ch4_t_shift_tip_03	ali	對話	ch4_t_shift_tip	復原館吧台，阿梨告訴凜聽來的換班消息，直接、壓低聲音；凜追問。	側門牆上還貼著班表。妳拿批次去對，先找標給病房的那一格。
