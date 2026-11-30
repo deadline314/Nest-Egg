@@ -24,8 +24,54 @@ func run() -> void:
 	_test_office_movement()
 	_test_level_hooks()
 	Checks.check_staging(self, "chapter 3", "ch3", 9)
+	_test_pump_sump()
 	await _test_pump_drain_lighting()
 	await _test_chapter_end()
+
+
+## 泵室的集水槽（NE-459）。STORY_CONSTRAINTS.md 第 46 行：觸發格不移、上層路線一定要留、值班櫃在第 72 欄；
+## 第 91 行：排水後回港不恢復積水（劇本第三章第 63 行）——地圖上沒有任何東西會在水退之後又變回漲水的樣子。
+func _test_pump_sump() -> void:
+	var data: LevelData = _datas["pump"]
+	var layout := LevelBuilder.parse(data)
+	var tile := float(layout.tile_size)
+	var trigger := data.story_triggers.find("ch3_b_c02_upper_route")
+	check(trigger >= 0 and trigger < layout.story_triggers.size() and is_equal_approx(float(layout.story_triggers[trigger]["x"]), 7.0 * tile),
+			"the upper-route line still fires at column 7")
+	var rows: Array = []
+	var segments: Array = data.load_layout_value("segments")
+	for y in (segments[0] as Array).size():
+		var row := ""
+		for segment: Array in segments:
+			row += str(segment[y])
+		rows.append(row)
+	var bridge := true
+	for x in range(11, 78):
+		bridge = bridge and str(rows[29])[x] == "="
+	check(bridge, "the dry upper bridge still spans the whole pump room on row 29")
+	var sump := true
+	for x in range(40, 62):
+		for y in range(36, 39):
+			sump = sump and str(rows[y])[x] != "#"
+		sump = sump and str(rows[39])[x] == "#"
+	check(sump and str(rows[36])[39] == "#" and str(rows[36])[62] == "#", "the sump is a three-row pit between dry floors (columns 40-61)")
+	var locker_x := -1
+	var badge_x := -1
+	var spares: Array[Vector2i] = []
+	for spawn: Dictionary in layout.spawns:
+		var resource: Resource = spawn.get("resource")
+		var cell: Vector2i = spawn["cell"]
+		if resource is NpcData and (resource as NpcData).id == &"ch3_pump_locker":
+			locker_x = cell.x
+		elif resource is NpcData and (resource as NpcData).id == &"ch3_lost_badge":
+			badge_x = cell.x
+		elif resource is CreditPileData and (resource as CreditPileData).requires_flag == &"ch3_pump_low":
+			spares.append(cell)
+		if resource is NpcData:
+			check((resource as NpcData).spawn_unless_flag != &"ch3_pump_low", "%s does not come back once the sump is drained" % (resource as NpcData).id)
+	check(locker_x == 72 and badge_x == 50, "the duty locker (x72) and the dropped badge (x50) keep their places (%d, %d)" % [locker_x, badge_x])
+	check(spares.size() == 1 and spares[0] == Vector2i(74, 35),
+			"the maintenance spares stay behind the dry back floor and appear only at low water (%s)" % [spares])
 
 
 func _test_pump_drain_lighting() -> void:

@@ -3112,8 +3112,8 @@
 		},
 		"res://data/levels/ch3_pump.tres": {
 			"layout": "res://data/levels/ch3_pump_map.json",
-			"level_sha256": "f691457e9e07654b420a31ae85916713e50b21cb4b1388a0a01395f3dfb60d25",
-			"layout_sha256": "37c8496fcdd51103225b89f572c6d56e549d7f344a4d77f9626de24d7d3f6ed5",
+			"level_sha256": "287298ffd797a410aebaab21df31d7279786bbee97649f41d60ce2df0e474652",
+			"layout_sha256": "58b2f46a13f9be1048829ac39b4d61f72a7ddafbfbca6190545c5e98af3a16bd",
 			"paths": {
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__drain_wheel.png": true,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__drain_wheel_n.png": false,
@@ -3142,6 +3142,12 @@
 				"res://art/environment/scene_props/common/common__staff_badge.png": true,
 				"res://art/environment/scene_props/common/common__staff_badge_n.png": false,
 				"res://art/environment/scene_props/common/common__staff_badge_glow.png": false,
+				"res://art/environment/scene_props/sluice_hall/sluice_hall__water_level_gauge_tower.png": true,
+				"res://art/environment/scene_props/sluice_hall/sluice_hall__water_level_gauge_tower_n.png": false,
+				"res://art/environment/scene_props/sluice_hall/sluice_hall__water_level_gauge_tower_glow.png": false,
+				"res://art/environment/scene_props/sluice_hall/sluice_hall__orange_flood_lamp.png": true,
+				"res://art/environment/scene_props/sluice_hall/sluice_hall__orange_flood_lamp_n.png": false,
+				"res://art/environment/scene_props/sluice_hall/sluice_hall__orange_flood_lamp_glow.png": false,
 				"res://art/environment/materials/concrete_body.png": true,
 				"res://art/environment/materials/concrete_body_n.png": false,
 				"res://art/environment/materials/concrete_body_glow.png": false,

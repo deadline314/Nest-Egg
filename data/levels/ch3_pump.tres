@@ -74,7 +74,7 @@ id = &"ch3_pump"
 display_name = "集水槽與泵室"
 localized_names = Dictionary[String, String]({"en": "Sump and Pump Room", "ja": "集水槽とポンプ室"})
 tile_size = 16
-height = 40
+height = 42
 legend = Dictionary[String, Resource]({
 "c": ExtResource("2_credits_small"),
 "¢": ExtResource("3_credits_maintenance"),

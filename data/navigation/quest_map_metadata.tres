@@ -2703,7 +2703,7 @@ localized_names = Dictionary[String, String]({
 "en": "Sump and Pump Room",
 "ja": "集水槽とポンプ室"
 })
-height = 40
+height = 42
 legend = Dictionary[String, Resource]({
 "c": SubResource("Resource_y15mw"),
 "¢": SubResource("Resource_adoc1"),
@@ -5414,7 +5414,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch3_office_hall.tres": "c1d480af6d5a5411e87b3d9b8bba4407af704d21ce48017f7996f628a49c3336",
 "res://data/levels/ch3_pawnshop.tres": "60c13c80cfef4a39f836735bb3cabf041b3bd7433e306c062f9220e07abd6d6e",
 "res://data/levels/ch3_plaza.tres": "e8478fc416781a5cdc655fb303bb5d6e5a7dd126278fbba559997ad3cb708593",
-"res://data/levels/ch3_pump.tres": "f691457e9e07654b420a31ae85916713e50b21cb4b1388a0a01395f3dfb60d25",
+"res://data/levels/ch3_pump.tres": "287298ffd797a410aebaab21df31d7279786bbee97649f41d60ce2df0e474652",
 "res://data/levels/ch3_showroom.tres": "1d909e2d249a5be4656cd0bf0e26b02f3563d3956be6e5ec0598911870e25ce0",
 "res://data/levels/ch4_factory_approach.tres": "17c1622682cab0a14503798fef93d34480a42e4bdd310c4c53b109a4750d5289",
 "res://data/levels/ch4_factory_cleaning.tres": "30ecb61418fc80b44b5980f21696d77f2be0a035bc650c982584fcd18c7aa57f",
