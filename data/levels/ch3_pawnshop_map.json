@@ -15,8 +15,8 @@
       "#..............................###################",
       "#..............................###################",
       "#..............................#....*.............",
-      "#..............................#..................",
-      "#..............................#..................",
+      "#..*...........................#..................",
+      "#............................*.#..................",
       "#...........======.............#..................",
       "#.................................................",
       "#.................................................",
@@ -93,6 +93,8 @@
     {"id": "pawnshop_front__leak_bucket", "x": 67, "ground": true},
     {"id": "pawnshop_front__crate_pile", "x": 71, "ground": true},
     {"id": "harbor_street__umbrella_stand", "x": 69, "ground": true},
+    {"id": "pawnshop_front__range_backstop", "x": 3, "ground": true},
+    {"id": "pawnshop_front__tire_stack", "x": 24, "ground": true},
     {"id": "pawnshop_kitchen__dish_cabinet", "x": 81, "ground": true},
     {"id": "pawnshop_kitchen__water_urn", "x": 83, "ground": true},
     {"id": "pawnshop_kitchen__dining_table", "x": 90, "ground": true},
@@ -102,5 +104,6 @@
     {"id": "pawnshop_kitchen__kettle_stove", "x": 98, "ground": true},
     {"id": "pawnshop_kitchen__old_fridge", "x": 102, "ground": true},
     {"id": "pawnshop_kitchen__tear_off_calendar", "x": 100, "y": 14, "support": "wall"}
-  ]
+  ],
+  "lamp_fixtures": {"3,14": "bulkhead_wall", "29,15": "bulkhead_wall"}
 }

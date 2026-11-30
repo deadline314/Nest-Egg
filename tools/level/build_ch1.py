@@ -631,6 +631,14 @@ def pawnshop_shell(a):
     for x in (36, 54, 62, 73):
         a.lamp(x, 13)
     a.platform(12, 17, 16)
+    # 後空地（NE-462）：店後老 K 試當進來的槍的地方（序章的射擊線就在這裡）。左端是沙包擋彈牆（可以打破的貨箱擺在它前面），
+    # 右邊一疊舊輪胎；擋彈牆上方與後門上各一盞壁燈，夜裡看得到院子與單向平台。第一到五章都用這個空間，各章沒有在後空地放自己的東西。
+    a.prop('pawnshop_front__range_backstop', 3)
+    a.prop('pawnshop_front__tire_stack', 24)
+    a.map_extra = getattr(a, 'map_extra', {})
+    for x, y in ((3, 14), (29, 15)):   # 擋彈牆上方一盞、後門上一盞
+        a.lamp(x, y)
+        a.map_extra.setdefault('lamp_fixtures', {})[f'{x},{y}'] = 'bulkhead_wall'
     a.prop('pawnshop_kitchen__dish_cabinet', 81)
     a.prop('pawnshop_kitchen__water_urn', 83)
     a.prop('pawnshop_kitchen__dining_table', 90)

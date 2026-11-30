@@ -15,8 +15,8 @@
       "#..............................###################",
       "#..............................###################",
       "#..............................#....*.............",
-      "#..............................#..................",
-      "#..............................#..................",
+      "#..*...........................#..................",
+      "#............................*.#..................",
       "#...........======.............#..................",
       "#.................................................",
       "#.................................................",
@@ -93,6 +93,8 @@
     {"id": "pawnshop_front__leak_bucket", "x": 67, "ground": true},
     {"id": "pawnshop_front__crate_pile", "x": 71, "ground": true},
     {"id": "harbor_street__umbrella_stand", "x": 69, "ground": true},
+    {"id": "pawnshop_front__range_backstop", "x": 3, "ground": true},
+    {"id": "pawnshop_front__tire_stack", "x": 24, "ground": true},
     {"id": "pawnshop_kitchen__dish_cabinet", "x": 81, "ground": true},
     {"id": "pawnshop_kitchen__water_urn", "x": 83, "ground": true},
     {"id": "pawnshop_kitchen__dining_table", "x": 90, "ground": true},
@@ -106,5 +108,6 @@
     {"id": "factory_office__scattered_papers", "x": 54, "dx": -27, "dy": -20, "support": "prop", "support_id": "pawnshop_front__counter_register", "support_x": 52, "support_dy": 16, "ground": true},
     {"id": "basement__fee_ledger", "x": 58, "dx": -8.5, "dy": -20, "support": "prop", "support_id": "pawnshop_front__counter_register", "support_x": 52, "support_dy": 16, "ground": true},
     {"id": "recording_booth__script_sheets", "x": 62, "dy": -16.0, "support": "prop", "support_id": "pawnshop_front__arms_workbench", "support_x": 61, "support_dy": 15.5, "ground": true}
-  ]
+  ],
+  "lamp_fixtures": {"3,14": "bulkhead_wall", "29,15": "bulkhead_wall"}
 }
