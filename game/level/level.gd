@@ -314,9 +314,6 @@ func _build_entry() -> void:
 	_spawn_atmosphere()
 	_foreground = ForegroundLayer.new()
 	_foreground.ground_y = _layout.ground_y
-	_foreground.rain = _rain != null
-	_foreground.covered_columns = _layout.covered_columns
-	_foreground.tile_size = _layout.tile_size
 	add_child(_foreground)
 
 	if _slice_entry:
@@ -1079,8 +1076,8 @@ func _spawn_atmosphere() -> void:
 	if weather.is_empty() and not data.rain or not weather.is_empty() and float(weather["rain"]) <= 0.0:
 		return
 	_rain = RainLayer.new()
-	_rain.z_index = WorldLayers.RAIN
 	_rain.tile_size = _layout.tile_size
+	_rain.ground_y = _layout.ground_y
 	_rain.surface_heights = _layout.surface_heights
 	if not weather.is_empty():
 		_rain.configure(weather)

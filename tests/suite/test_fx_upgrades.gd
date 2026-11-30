@@ -559,28 +559,37 @@ func _test_dash_and_materialize() -> void:
 # 環境
 # ---------------------------------------------------------------------------
 
+## 中雨（REFERENCE_RAIN）時每層的雨滴數加總。
+func _rain_drops() -> int:
+	var total := 0
+	for layer: Dictionary in RainLayer.LAYERS:
+		total += int(layer["count"])
+	return total
+
+
 func _test_environment() -> void:
 	await open_level(10.0)
 	var rain := RainLayer.new()
 	level.add_child(rain)
 	var winds: Array[float] = []
-	for t in [0.0, 3.0, 7.0, 11.0, 19.0]:
-		rain._time = t
+	for t in range(0, 60, 2):
+		rain._time = float(t)
 		winds.append(rain._wind())
 	check(winds.max() - winds.min() > 0.02 and winds.min() > 0.0 and winds.max() < RainLayer.WIND * 2.0, "the wind gusts but stays in range (%.3f..%.3f)" % [winds.min(), winds.max()])
 	rain._time = 0.0
 	var drift := rain._drift
 	rain._process(0.5)
 	check(rain._drift > drift, "rain drift accumulates with the wind")
-	# 整片雨是一份固定大小的網格：每滴雨一個四邊形、最近的一層再加一個亮頭，畫的時候不再配置。
+	# 整片雨是固定數量的實例：每層一份 MultiMesh，建立後只改「畫幾滴」，不重建也不增長（位置在著色器算，CPU 不逐滴計算）。
 	var drops := 0
-	for layer: Dictionary in RainLayer.LAYERS:
-		drops += int(layer["count"])
-	var quads := drops + int(RainLayer.LAYERS[RainLayer.LAYERS.size() - 1]["count"])
-	check(rain._points.size() == quads * 4 and rain._colors.size() == quads * 4 and rain._indices.size() == quads * 6,
-			"the rain is one fixed mesh (%d quads)" % quads)
+	for i in RainLayer.LAYERS.size():
+		drops += rain.capacity_of(i)
+	check(drops == _rain_drops(), "the rain is a fixed set of drops (%d)" % drops)
 	await frames(3)
-	check(rain._points.size() == quads * 4, "drawing the rain does not grow its mesh")
+	var after := 0
+	for i in RainLayer.LAYERS.size():
+		after += rain.capacity_of(i)
+	check(after == drops, "drawing the rain does not grow it")
 	rain.queue_free()
 	var vent := SteamVent.new()
 	level.add_child(vent)

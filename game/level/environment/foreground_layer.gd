@@ -1,10 +1,11 @@
 class_name ForegroundLayer
 extends Parallax2D
-## 前景剪影：比可玩區域更靠近鏡頭的暗色管線、鋼樑與欄杆，加上快速飄過的雨簾。
+## 前景剪影：比可玩區域更靠近鏡頭的暗色管線、鋼樑與欄杆。
 ## 只畫在畫面邊緣（頂端與地面以下），壓住邊角、增加縱深，不遮住可玩區域與敵人。
 ## 剪影是免費素材流程生成的貼圖條（art/environment/backdrop/fg_top／fg_bottom，近乎全黑、邊緣一圈冷色輪廓光），
 ## 左右鏡像拼成可重複的一段；上緣的纜線會擺動，LED 小燈會明滅（自發光層）。貼圖缺失時退回程式繪製的剪影並記錄路徑。
-## 靜態部分只繪製一次；雨簾每影格重繪。品質低（沒有體積效果）時整層隱藏。
+## 只繪製一次。品質低（沒有體積效果）時整層隱藏。
+## 原本這裡有一層快速飄過的長雨簾：90 像素長的斜線畫在子彈與提示之上、穿過地面（BG-103 拿掉；離鏡頭最近的雨改由 RainLayer 的薄紗層畫）。
 
 const REPEAT_WIDTH := 1500.0
 const SCROLL_SCALE := 1.45
@@ -20,15 +21,7 @@ const SWAY_AMPLITUDE := 2.2
 
 ## 街道地面上緣的世界 y 座標，由關卡設定（欄杆畫在它下方，不蓋住角色腳下）。
 var ground_y := 320.0
-## 這一關有沒有下雨；沒有就不畫雨簾。
-var rain := true
-## 每一欄頭上有沒有屋頂（1＝有）與格子大小，由關卡設定：鏡頭在屋頂下時不畫雨簾。
-var covered_columns := PackedByteArray()
-var tile_size := 16
-
 var _static: _Static
-var _curtain: _Curtain
-var _reduce_motion := false
 
 
 func _ready() -> void:
@@ -38,28 +31,12 @@ func _ready() -> void:
 	_static = _Static.new()
 	_static.ground_y = ground_y
 	add_child(_static)
-	_curtain = _Curtain.new()
-	add_child(_curtain)
 	Settings.display_changed.connect(_refresh_visibility)
 	_refresh_visibility()
 
 
 func _refresh_visibility() -> void:
 	visible = LightQuality.volumetrics()
-	_reduce_motion = Settings.get_reduce_ui_motion()
-
-
-func _process(_delta: float) -> void:
-	# 「減少介面動態」時不畫快速飄過的雨簾（BG-101，WEATHER.md 第 3.9 節）。
-	_curtain.visible = rain and not _reduce_motion and not _camera_under_roof()
-
-
-func _camera_under_roof() -> bool:
-	var camera := get_viewport().get_camera_2d()
-	if camera == null or covered_columns.is_empty():
-		return false
-	var column := clampi(int(camera.get_screen_center_position().x / tile_size), 0, covered_columns.size() - 1)
-	return covered_columns[column] == 1
 
 
 ## 靜態剪影：頂端的橫管與吊纜、地面下的欄杆柱。
@@ -138,29 +115,3 @@ class _Static:
 			draw_line(Vector2(post, ground_y + 14.0), Vector2(post + 5.0, ground_y + 14.0), RIM, 1.0)
 			post += rng.randf_range(90.0, 190.0)
 		draw_rect(Rect2(0, ground_y + 30.0, REPEAT_WIDTH, 3.0), SILHOUETTE)
-
-
-## 雨簾：比雨更近、更長、更快、極淡的斜線，只在畫面上方三分之二。
-class _Curtain:
-	extends Node2D
-
-	const STREAKS := 16
-	const SPEED := 1300.0
-	const LENGTH := 90.0
-
-	var _time := 0.0
-
-	func _ready() -> void:
-		LightKit.mark_emissive(self)
-
-	func _process(delta: float) -> void:
-		_time += delta
-		if get_parent().visible:
-			queue_redraw()
-
-	func _draw() -> void:
-		var tile_w := REPEAT_WIDTH
-		for i in STREAKS:
-			var x := fposmod(float(i) * 97.0 + float(i * i) * 13.0, tile_w)
-			var y := fposmod(float(i) * 61.0 + _time * SPEED * (0.8 + float(i % 3) * 0.15), 420.0) - 40.0
-			draw_line(Vector2(x, y), Vector2(x - 12.0, y + LENGTH), Color(Palette.RAIN, 0.07), 2.0)
