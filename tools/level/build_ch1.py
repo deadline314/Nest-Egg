@@ -1186,7 +1186,6 @@ def build_stall():
     a.prop('dawn_noodle_stall__noodle_bowls_table', 26, react='noodle_meal')
     a.prop('dawn_noodle_stall__stool_stack', 32, y=19)   # 頭上有雨棚：寫明站在地上
     a.prop('dawn_noodle_stall__hanging_lantern', 22, y=12)
-    a.prop('dawn_noodle_stall__dawn_string_lights', 14, y=10)
     a.prop('dawn_noodle_stall__cat_box_bed', 36)
     a.prop('dawn_noodle_stall__shop_shutter_dawn', 6)
     a.lamp(20, 12)

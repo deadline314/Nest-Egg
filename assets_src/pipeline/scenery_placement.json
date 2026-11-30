@@ -57,9 +57,6 @@
     "ch1_rooftop": {},
     "ch1_street": {},
     "ch1_stall": {
-      "dawn_noodle_stall__dawn_string_lights:14": {
-        "remove": true
-      },
       "dawn_noodle_stall__hanging_lantern:22": {
         "x": 20,
         "y": 17,
