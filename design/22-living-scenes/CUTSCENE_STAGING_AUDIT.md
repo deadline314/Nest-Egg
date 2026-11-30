@@ -80,6 +80,8 @@
 
 要使用者決定的：復原室（ch1_revival_room）凜坐在高的金屬診療台邊，腳懸空約 63 像素（第一格第三張）。我判為合理（高台本來就踩不到地，臀部在台面上），但這是使用者點名的那一類，交給他看。小薇（帳房兩格）的 82 像素是她坐在比走道高一階的房間裡，腳踩在那一階的地板上。
 
+> **更正（NE-531）**：電話亭長椅 ch2_t_s14_return 的接觸動作原本全部判為對得上，實際播放時傘沒有人拿、凜用戰鬥跪姿、鷺的背包脫離身體、前後穿插。原因是這張表只判「手有沒有碰到物件」，裁切小、只看步驟結束的那一格，沒有判動作讀起來對不對。所以下表的「對得上」只代表手碰到東西；傘、蹲跪姿勢、配件、前後層次另外用整格畫面重看（NE-530、NE-531）。
+
 ### 對不上與待確認
 
 | 過場 | 步 | 角色 | 動作 | 物件 | 判定 | 說明 | 截圖 |
@@ -385,23 +387,23 @@
 | ch2_t_s13_fall | 89 | — | 放開道具 | transport_stretcher | 待確認 | 畫面幾乎全黑，看不到放開的動作 |
 | ch2_t_s13_fall | 90 | — | 放開道具 | egret_broken_umbrella | 待確認 | 同上 |
 | ch2_t_s13_fall | 99 | rin | 手收回 | — | 對得上 | 沒有單獨拍；道具交接的另一半 |
-| ch2_t_s14_return | 2 | egret | 坐 | — | 對得上 | 鷺坐在長椅上，腳踩地 |
-| ch2_t_s14_return | 8 | egret | 伸手 | 舞台座標 [224.0, 248.0] | 對得上 | 手握傘柄 |
-| ch2_t_s14_return | 12 | egret | 手收回 | — | 對得上 | 沒有單獨拍；道具交接的另一半 |
-| ch2_t_s14_return | 26 | rin | 蹲／跪 | — | 對得上 | 凜蹲在長椅旁 |
-| ch2_t_s14_return | 28 | rin | 伸手 | egret_broken_umbrella | 對得上 | 手到壞掉的傘 |
-| ch2_t_s14_return | 29 | rin | 拿起 | egret_broken_umbrella | 對得上 | 同一個動作的另一半，跟著前後伸手的判定 |
-| ch2_t_s14_return | 30 | rin | 伸手 | 舞台座標 [300.0, 226.0] | 對得上 | 手握傘骨 |
-| ch2_t_s14_return | 32 | rin | 伸手 | 舞台座標 [295.0, 216.0] | 對得上 | 手握傘骨 |
-| ch2_t_s14_return | 33 | egret | 伸手 | egret_broken_umbrella | 對得上 | 兩人的手在傘上 |
-| ch2_t_s14_return | 35 | — | 放開道具 | egret_broken_umbrella | 對得上 | 傘交出 |
-| ch2_t_s14_return | 36 | egret | 拿起 | egret_broken_umbrella | 對得上 | 同一個動作的另一半，跟著前後伸手的判定 |
-| ch2_t_s14_return | 37 | egret | 伸手 | 舞台座標 [285.0, 220.0] | 對得上 | 手到傘 |
-| ch2_t_s14_return | 38 | rin | 手收回 | — | 對得上 | 同一個動作的另一半，跟著前後伸手的判定 |
-| ch2_t_s14_return | 39 | egret | 蹲 | — | 對得上 | 鷺蹲下 |
-| ch2_t_s14_return | 41 | egret | 伸手 | egret_equipment_bag | 對得上 | 手到裝備袋 |
-| ch2_t_s14_return | 42 | egret | 拿起 | egret_equipment_bag | 對得上 | 同一個動作的另一半，跟著前後伸手的判定 |
-| ch2_t_s14_return | 43 | egret | 伸手 | 舞台座標 [258.0, 224.0] | 對得上 | 手在裝備袋上 |
+| ch2_t_s14_return | 2 | egret | 坐 | — | 對不上（NE-531 重排）| 鷺坐在長椅上，腳踩地 |
+| ch2_t_s14_return | 8 | egret | 伸手 | 舞台座標 [224.0, 248.0] | 對不上（NE-531 重排）| 手握傘柄 |
+| ch2_t_s14_return | 12 | egret | 手收回 | — | 對不上（NE-531 重排）| 沒有單獨拍；道具交接的另一半 |
+| ch2_t_s14_return | 26 | rin | 蹲／跪 | — | 對不上（NE-531 重排）| 凜蹲在長椅旁 |
+| ch2_t_s14_return | 28 | rin | 伸手 | egret_broken_umbrella | 對不上（NE-531 重排）| 手到壞掉的傘 |
+| ch2_t_s14_return | 29 | rin | 拿起 | egret_broken_umbrella | 對不上（NE-531 重排）| 同一個動作的另一半，跟著前後伸手的判定 |
+| ch2_t_s14_return | 30 | rin | 伸手 | 舞台座標 [300.0, 226.0] | 對不上（NE-531 重排）| 手握傘骨 |
+| ch2_t_s14_return | 32 | rin | 伸手 | 舞台座標 [295.0, 216.0] | 對不上（NE-531 重排）| 手握傘骨 |
+| ch2_t_s14_return | 33 | egret | 伸手 | egret_broken_umbrella | 對不上（NE-531 重排）| 兩人的手在傘上 |
+| ch2_t_s14_return | 35 | — | 放開道具 | egret_broken_umbrella | 對不上（NE-531 重排）| 傘交出 |
+| ch2_t_s14_return | 36 | egret | 拿起 | egret_broken_umbrella | 對不上（NE-531 重排）| 同一個動作的另一半，跟著前後伸手的判定 |
+| ch2_t_s14_return | 37 | egret | 伸手 | 舞台座標 [285.0, 220.0] | 對不上（NE-531 重排）| 手到傘 |
+| ch2_t_s14_return | 38 | rin | 手收回 | — | 對不上（NE-531 重排）| 同一個動作的另一半，跟著前後伸手的判定 |
+| ch2_t_s14_return | 39 | egret | 蹲 | — | 對不上（NE-531 重排）| 鷺蹲下 |
+| ch2_t_s14_return | 41 | egret | 伸手 | egret_equipment_bag | 對不上（NE-531 重排）| 手到裝備袋 |
+| ch2_t_s14_return | 42 | egret | 拿起 | egret_equipment_bag | 對不上（NE-531 重排）| 同一個動作的另一半，跟著前後伸手的判定 |
+| ch2_t_s14_return | 43 | egret | 伸手 | 舞台座標 [258.0, 224.0] | 對不上（NE-531 重排）| 手在裝備袋上 |
 | ch2_t_s14_quiet | 7 | egret | 伸手 | egret_broken_umbrella | 對得上 | 手握傘 |
 | ch2_t_s14_quiet | 8 | egret | 拿起 | egret_broken_umbrella | 對得上 | 同一個動作的另一半，跟著前後伸手的判定 |
 | ch2_t_s14_quiet | 9 | egret | 伸手 | egret_equipment_bag | 對得上 | 手到裝備袋 |
