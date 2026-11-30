@@ -223,7 +223,7 @@ def _build_harbor_street_v1():
     a.prop('anchor_phone_booth__phone_booth', 30)
     a.prop('harbor_street__umbrella_vending', 9)
     a.prop('harbor_street__fish_cart', 18)
-    a.prop('harbor_street__stacked_neon_signs', 24, y=8)
+    # 直式霓虹招牌拿掉（NE-462）：立在人行道上像柱子，這段立面矮，掛不上六格高的招牌（第一章街道同理）。
     a.prop('anchor_phone_booth__news_rack', 37)
     a.prop('harbor_street__parked_scooter', 46)
     a.prop('harbor_street__steam_manhole', 52)
@@ -435,7 +435,8 @@ def build_ledger_office():
     a.prop('yong_hideout__toy_corner', 60, y=10)
     a.prop('yong_hideout__xiaowei_chair_umbrella', 62, y=10, dx=6, react='xiaowei_umbrella')
     a.prop('yong_hideout__banker_desk', 12)
-    a.prop('yong_hideout__ledger_wall', 34, y=13, support='wall')
+    # 債務簿牆是落地的書櫃（有底座與梯子）：原本掛在牆上離地五格，像浮在半空；改成站在兩座平台之間的地上（NE-462）。
+    a.prop('yong_hideout__ledger_wall', 34)
     a.prop('yong_hideout__teller_cage', 46)
     a.stand(54, 'ⓜ')
     a.prop('yong_hideout__ledger_cabinet', 53, dx=10)   # 帳櫃（BG-42）：玻璃門後一排排帳冊

@@ -89,7 +89,6 @@
     {"id": "anchor_phone_booth__phone_booth", "x": 30, "ground": false, "y": 35, "dy": 0.0},
     {"id": "harbor_street__umbrella_vending", "x": 9, "ground": false, "y": 35, "dy": 0.0},
     {"id": "harbor_street__fish_cart", "x": 18, "ground": false, "y": 35, "dy": 0.0},
-    {"id": "harbor_street__stacked_neon_signs", "x": 24, "ground": false, "y": 35, "dy": 0.0},
     {"id": "anchor_phone_booth__news_rack", "x": 37, "ground": false, "y": 35, "dy": 0.0},
     {"id": "harbor_street__parked_scooter", "x": 46, "ground": false, "y": 35, "dy": 0.0},
     {"id": "harbor_street__steam_manhole", "x": 52, "ground": false, "y": 35, "dy": 0.0},
