@@ -1094,6 +1094,8 @@ def build_prologue():
     a.ceiling(13, 118, 10)
     a.block(13, 13, 10, 16)       # 店門（高 3 格的門洞）
     a.block(42, 42, 10, 16)       # 店面與後面試貨區之間
+    # 牆和第一章的當舖一樣（NE-462）：店面是深色木牆板，後面的試貨區是鄰樓的紅磚。
+    a.interior_zones = [(0, 'brick'), (12, 'wood_panel'), (44, 'brick')]   # 牆面一塊 4 格，分界要落在 4 的倍數
     a.stand(3, 'P')
     a.trigger(5, 'ch1_p01_announce')   # 門外的街頭廣播（ST-16）：開場後一走就聽到，不鎖操作
     a.prop('harbor_street__umbrella_stand', 9)
