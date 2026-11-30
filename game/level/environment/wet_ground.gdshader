@@ -1,0 +1,101 @@
+shader_type canvas_item;
+render_mode unshaded, blend_add;
+// 濕地面（BG-105）：每一欄最上面的走道頂面以下一小條（band 像素）：
+//   1. 頂面一條細的淡色反光線，被燈照到的地方更亮
+//   2. 燈與霓虹在它正下方的濕地上拉成直向的同色倒影，被漣漪打成幾段並輕微晃動（中畫質不打碎、低畫質沒有）
+//   3. 高畫質：把走道上方的畫面壓扁倒映在這一條裡（角色腳下淡淡的倒影），往下淡出
+// 加亮混合，亮度上限低於燈本身的一半。屋頂下（室內）、擋雨面下是乾的；水面（會升降）照當下的高度算。
+// 一張蓋住畫面的方塊，大部分像素在第一個判斷就結束。
+
+uniform vec2 origin;
+uniform vec2 size = vec2(640.0, 360.0);
+uniform float clock;
+uniform float wetness = 0.85;
+uniform float band = 14.0;
+uniform float sheen = 0.06;
+uniform float streak_strength = 0.45;
+uniform float break_up = 1.0;   // 倒影被漣漪打碎的程度（中畫質 0）
+uniform float wobble = 1.0;     // 倒影輕微晃動（減少動態 0）
+uniform float reflect_strength = 0.0;  // 高畫質的倒映（0＝不畫）
+uniform float squash = 1.0;     // 倒映的比例：1＝等比；大於 1 時這一條映出上方 band × squash 的畫面
+uniform float pixels_per_unit = 2.0;
+uniform vec4 rain_color : source_color = vec4(0.62, 0.72, 0.95, 1.0);
+uniform sampler2D surfaces : filter_nearest, repeat_disable;  // 每一欄的頂面；< -1 表示有屋頂（室內），不濕
+uniform float column_width = 16.0;
+uniform int columns = 0;
+uniform vec4 stops[16];
+uniform int stop_count = 0;
+uniform vec4 lights[12];        // x、y、半徑、亮度
+uniform vec4 light_colors[12];
+uniform int light_count = 0;
+uniform sampler2D screen_tex : hint_screen_texture, filter_linear, repeat_disable;
+
+varying vec2 v_world;
+
+void vertex() {
+	v_world = origin + VERTEX * size;
+}
+
+void fragment() {
+	vec3 light_sum = vec3(0.0);
+	float x = v_world.x;
+	float s = 1.0e9;
+	if (columns > 0) {
+		s = texelFetch(surfaces, ivec2(clamp(int(floor(x / column_width)), 0, columns - 1), 0), 0).r;
+	}
+	bool wet = s > -1.0;
+	// 水面高於地面時以水面為準；擋雨面底下是乾的。
+	for (int i = 0; i < 16; i++) {
+		if (i >= stop_count) {
+			break;
+		}
+		vec4 stop = stops[i];
+		if (x >= stop.x && x <= stop.y) {
+			if (stop.w > 0.5 && stop.z < s) {
+				s = stop.z;
+				wet = true;
+			} else if (stop.w < 0.5 && stop.z < s) {
+				wet = false;
+			}
+		}
+	}
+	float d = v_world.y - s;
+	if (!wet || d < 0.0 || d > band) {
+		COLOR = vec4(0.0);
+	} else {
+		float fade = 1.0 - d / band;
+		fade *= fade;
+		float ripple = sin(v_world.y * 1.9 - clock * 5.0 + sin(x * 0.27 + clock * 0.7) * 2.0);
+		// 1. 頂面反光線。
+		float rim = 1.0 - smoothstep(0.6, 1.9, d);
+		light_sum += rain_color.rgb * sheen * rim;
+		// 2. 燈與霓虹的倒影。
+		for (int i = 0; i < 12; i++) {
+			if (i >= light_count) {
+				break;
+			}
+			vec4 l = lights[i];
+			float height = s - l.y;
+			if (height < -4.0 || height > l.z * 1.6) {
+				continue;
+			}
+			float near_floor = 1.0 - clamp(height / (l.z * 1.6), 0.0, 1.0);
+			float half_width = 1.2 + l.z * 0.005;
+			float dx = x - l.x + wobble * sin(v_world.y * 0.8 + clock * 2.3 + float(i)) * 0.9;
+			float across = 1.0 - smoothstep(half_width * 0.25, half_width, abs(dx));
+			float pieces = mix(1.0, smoothstep(-0.2, 0.4, ripple + sin(v_world.y * 0.45 + float(i) * 1.7)), break_up * 0.7);
+			light_sum += light_colors[i].rgb * min(l.w, 1.5) * across * fade * pieces * near_floor * streak_strength;
+			// 燈照到的地方，頂面反光線更亮。
+			light_sum += light_colors[i].rgb * min(l.w, 1.5) * rim * near_floor * sheen * 2.0 * (1.0 - smoothstep(0.0, l.z * 0.6, abs(x - l.x)));
+		}
+		// 3. 倒映（高畫質）。
+		if (reflect_strength > 0.0) {
+			float back = d * (1.0 + squash) * pixels_per_unit;  // 這一點到它映出的那一點的距離（畫面像素）
+			vec2 uv = SCREEN_UV + vec2(wobble * break_up * ripple * 0.6 * SCREEN_PIXEL_SIZE.x, -back * SCREEN_PIXEL_SIZE.y);
+			vec3 mirrored = texture(screen_tex, uv).rgb;
+			float grey = dot(mirrored, vec3(0.2126, 0.7152, 0.0722));
+			light_sum += mix(vec3(grey), mirrored, 0.7) * reflect_strength * fade;
+		}
+		COLOR = vec4(light_sum * wetness, 1.0);
+	}
+}

@@ -1,11 +1,11 @@
 {
- "_說明": "每區的天氣（BG-101，設計見 design/22-living-scenes/WEATHER.md 第 3.1 節）。presets 是天氣預設；areas 以關卡 id 為鍵，preset 指定預設，其他欄位覆蓋。rain 雨勢 0~1、swing 雨勢起伏、wind 基準風（負＝往左）、gust 陣風比例、lightning 遠閃每分鐘次數（再乘色彩腳本時段的倍率）：劇本只在第六章屋頂寫到雷，所以只有暴雨的開闊室外有低頻率的遠閃。下不下雨照 STORY_CONSTRAINTS.md「每區的時間與天氣」，未定的區域不寫。",
+ "_說明": "每區的天氣（BG-101，設計見 design/22-living-scenes/WEATHER.md 第 3.1 節）。presets 是天氣預設；areas 以關卡 id 為鍵，preset 指定預設，其他欄位覆蓋。rain 雨勢 0~1、swing 雨勢起伏、wind 基準風（負＝往左）、gust 陣風比例、lightning 遠閃每分鐘次數（再乘色彩腳本時段的倍率）、haze 雨霧（雨讓遠景與地面霧變濃）、wet 地面濕度（走道反光與倒影）：劇本只在第六章屋頂寫到雷，所以只有暴雨的開闊室外有低頻率的遠閃。下不下雨照 STORY_CONSTRAINTS.md「每區的時間與天氣」，未定的區域不寫。",
  "presets": {
-  "dry": {"rain": 0, "swing": 0, "wind": 0, "gust": 0, "lightning": 0},
-  "light": {"rain": 0.3, "swing": 0.08, "wind": 0.1, "gust": 0.3, "lightning": 0},
-  "medium": {"rain": 0.55, "swing": 0.12, "wind": 0.16, "gust": 0.55, "lightning": 0},
-  "downpour": {"rain": 0.95, "swing": 0.05, "wind": 0.3, "gust": 0.9, "lightning": 0.5},
-  "slanted": {"rain": 0.7, "swing": 0.1, "wind": -0.55, "gust": 0.6, "lightning": 0}
+  "dry": {"rain": 0, "swing": 0, "wind": 0, "gust": 0, "lightning": 0, "haze": 0, "wet": 0},
+  "light": {"rain": 0.3, "swing": 0.08, "wind": 0.1, "gust": 0.3, "lightning": 0, "haze": 0.3, "wet": 0.7},
+  "medium": {"rain": 0.55, "swing": 0.12, "wind": 0.16, "gust": 0.55, "lightning": 0, "haze": 0.5, "wet": 0.85},
+  "downpour": {"rain": 0.95, "swing": 0.05, "wind": 0.3, "gust": 0.9, "lightning": 0.5, "haze": 0.85, "wet": 1},
+  "slanted": {"rain": 0.7, "swing": 0.1, "wind": -0.55, "gust": 0.6, "lightning": 0, "haze": 0.6, "wet": 1}
  },
  "areas": {
   "ch1_prologue": {"preset": "medium"},

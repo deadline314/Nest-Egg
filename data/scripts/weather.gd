@@ -9,14 +9,16 @@ extends RefCounted
 ##   gust       陣風：最強時風比基準多出這個比例
 ##   lightning  遠閃（只亮天空與遠景）每分鐘平均幾次；實際頻率再乘上色彩腳本時段的 lightning 倍率（白天、清晨是 0）
 ##   near       近閃（照亮場景）每分鐘平均幾次，只給第六章屋頂；預設都是 0，要用的區域在 areas 裡單獨寫
+##   haze       雨霧：雨讓遠景與地面霧變濃的程度（BG-105；乘上當下雨勢，霧最多濃到光影設定的 1.5 倍）
+##   wet        地面濕度：走道反光線、燈的倒影、倒映的強度（BG-105；雨停了也可以是濕的）
 ## 時段不在這裡存，一律讀色彩腳本（ColorScript.time_for）。
 ## 表上沒有的區域回傳空字典：呼叫端維持原本的樣子。資料寫錯時記錄是哪一區哪一項，該項退回中雨的值。
 
 const DATA_PATH := "res://data/environment/weather.json"
 ## 每個欄位的 [下限, 上限]。
-const FIELDS := {"rain": [0.0, 1.0], "swing": [0.0, 0.25], "wind": [-1.0, 1.0], "gust": [0.0, 1.0], "lightning": [0.0, 4.0], "near": [0.0, 2.0]}
+const FIELDS := {"rain": [0.0, 1.0], "swing": [0.0, 0.25], "wind": [-1.0, 1.0], "gust": [0.0, 1.0], "lightning": [0.0, 4.0], "near": [0.0, 2.0], "haze": [0.0, 1.0], "wet": [0.0, 1.0]}
 ## 退回用的安全值（中雨，和天氣資料出現以前的雨一樣）。
-const FALLBACK := {"rain": 0.55, "swing": 0.12, "wind": 0.16, "gust": 0.55, "lightning": 0.0, "near": 0.0}
+const FALLBACK := {"rain": 0.55, "swing": 0.12, "wind": 0.16, "gust": 0.55, "lightning": 0.0, "near": 0.0, "haze": 0.5, "wet": 0.85}
 
 static var _presets: Dictionary = {}
 static var _areas: Dictionary = {}

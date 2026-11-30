@@ -69,6 +69,7 @@ var _prop_grounding: PropGrounding
 var _fog: FogLayer
 ## 這一關的雨（不下雨時是 null）。
 var _rain: RainLayer
+var _wet_ground: WetGround
 var _lighting: LightingController
 var _post: PostProcess
 var _light_budget: LightBudget
@@ -358,6 +359,7 @@ func _build_entry() -> void:
 	_lighting.facade_haze = _facade_haze
 	_lighting.lightning_rate = Weather.lightning_rate(data.id)
 	_lighting.near_lightning_rate = Weather.near_lightning_rate(data.id)
+	_lighting.weather = _rain
 	_spawn_key_light()
 	_spawn_near_foreground()
 	# 從檢查點重生時若正好在事件範圍內，直接套用，不從區段光影漸變。
@@ -1076,13 +1078,27 @@ func _spawn_atmosphere() -> void:
 	var weather := Weather.settings_for(data.id)
 	if weather.is_empty() and not data.rain or not weather.is_empty() and float(weather["rain"]) <= 0.0:
 		return
+	# 濕地面在雨之前加入：同一個圖層裡雨畫在倒影上面。
+	_wet_ground = WetGround.new()
+	_wet_ground.wetness = float(weather.get("wet", Weather.FALLBACK["wet"]))
+	_wet_ground.surface_heights = _layout.surface_heights
+	_wet_ground.covered_columns = _layout.covered_columns
+	_wet_ground.tile_size = _layout.tile_size
+	if _wet_ground.wetness > 0.0:
+		_world.add_child(_wet_ground)
+	else:
+		_wet_ground.free()
+		_wet_ground = null
 	_rain = RainLayer.new()
 	_rain.tile_size = _layout.tile_size
 	_rain.ground_y = _layout.ground_y
 	_rain.surface_heights = _layout.surface_heights
 	if not weather.is_empty():
 		_rain.configure(weather)
+	_rain.daylight = String(ColorScript.time_for(data.id)) == "day"
 	_world.add_child(_rain)
+	if _wet_ground != null:
+		_wet_ground.rain = _rain
 
 
 ## 依資源型別建立對應實體；未知型別記錄警告並略過。

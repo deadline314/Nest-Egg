@@ -57,6 +57,8 @@ var facade_haze: FacadeHaze
 ## 天氣決定的遠閃與近閃頻率（每分鐘，Weather）；0＝不打。光影設定的 lightning_rate 不再讀取（BG-102）。
 var lightning_rate := 0.0
 var near_lightning_rate := 0.0
+## 下雨時遠景與地面霧變濃（BG-105，雨霧＝雨勢 × 天氣的 haze）；沒有雨時是 null。
+var weather: RainLayer
 
 
 ## zones 會被複製並排序；沒有有效區段時整關使用預設（全亮）光影，霧顏色取 fallback_fog。
@@ -334,7 +336,7 @@ func _apply() -> void:
 		facade_haze.set_tint(current.fog_color)
 	if is_instance_valid(_fog):
 		_fog.color = current.fog_color
-		_fog.density = current.fog_density
+		_fog.density = current.fog_density * (1.0 + (weather.fog_boost() if is_instance_valid(weather) else 0.0))
 	LightKit.set_glow(current.glow_threshold, current.glow_intensity)
 	if is_instance_valid(_post):
 		_post.apply(current)

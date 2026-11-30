@@ -27,10 +27,16 @@ uniform float ripple_alpha = 0.22;
 // 會動的擋雨面與水面（BG-104）：(左, 右, 頂邊 y, 種類)，種類 0＝擋雨（棚子、傘，雨停在頂上、不畫漣漪），1＝水面（畫漣漪）。
 uniform vec4 stops[16];
 uniform int stop_count = 0;
+// 場景光（BG-105）：燈下、光錐裡的雨絲亮一點、帶一點燈的顏色。(x, y, 半徑, 亮度)。
+uniform vec4 lights[12];
+uniform vec4 light_colors[12];
+uniform int light_count = 0;
+uniform float lamp_lift = 0.5;
 
 varying vec2 v_uv;
 varying float v_alpha;
 varying float v_ripple;  // < 0 是雨絲；0～1 是漣漪擴散的進度
+varying vec3 v_tint;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -68,9 +74,29 @@ void vertex() {
 	float near = mix(player_dim, 1.0, smoothstep(player_radius * 0.5, player_radius, distance(head, player_position)));
 	v_uv = UV;
 	v_ripple = -1.0;
+	// 光錐：燈的下方、往下張開；離燈越近越亮。
+	float lit = 0.0;
+	vec3 lamp_tint = vec3(0.0);
+	for (int i = 0; i < 12; i++) {
+		if (i >= light_count) {
+			break;
+		}
+		vec4 l = lights[i];
+		vec2 to = head - l.xy;
+		float dist = length(to);
+		if (to.y > -6.0 && dist < l.z && abs(to.x) < to.y * 0.75 + 10.0) {
+			float w = (1.0 - dist / l.z);
+			w = w * w * min(l.w, 1.5);
+			lit += w;
+			lamp_tint += light_colors[i].rgb * w;
+		}
+	}
+	vec3 lamp_color = lit > 0.001 ? lamp_tint / lit : rain_color.rgb;
+	lit = min(lit, 1.0);
+	v_tint = mix(rain_color.rgb, lamp_color, 0.45 * lit);
 	// 比一個邏輯像素細的雨絲：畫成一像素寬但變淡，不會閃爍。
 	float width = width_px * width_mul;
-	v_alpha = alpha * bright * near * min(1.0, width / 0.75) * clamp(sqrt(seed.w), 0.8, 1.15);
+	v_alpha = alpha * bright * near * min(1.0, width / 0.75) * clamp(sqrt(seed.w), 0.8, 1.15) * (1.0 + lamp_lift * lit);
 	if (head.y > surface) {
 		float age = (head.y - surface) / drop_speed;
 		if (ripple_time > 0.0 && age < ripple_time && !sheltered) {
@@ -94,7 +120,7 @@ void fragment() {
 		float edge = 1.0 - abs(v_uv.x * 2.0 - 1.0);
 		float along = mix(0.2, 1.0, v_uv.y);
 		float head = 1.0 + head_boost * smoothstep(0.75, 1.0, v_uv.y);
-		COLOR = vec4(rain_color.rgb * head, v_alpha * smoothstep(0.0, 0.7, edge) * along);
+		COLOR = vec4(v_tint * head, v_alpha * smoothstep(0.0, 0.7, edge) * along);
 	} else {
 		float d = length((v_uv - 0.5) * 2.0);
 		float ring = 1.0 - smoothstep(0.0, 0.22, abs(d - mix(0.35, 0.95, v_ripple)));

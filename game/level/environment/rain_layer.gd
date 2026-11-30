@@ -73,12 +73,23 @@ const WATER_GROUP := &"water_level"
 ## 雨幕：中雨時的亮度、流動速度與傾斜（相對風）。
 const SHEET_ALPHA := 0.06
 const SHEET_SLANT := 0.3
+## 白天雨幕的亮度倍率與顏色（陰天的灰白水氣）。
+const DAY_SHEET_GAIN := 2.2
+const DAY_SHEET_COLOR := Color(0.82, 0.86, 0.9)
+## 雨霧讓地面霧最多濃到光影設定的 1 + FOG_BOOST_MAX 倍。
+const FOG_BOOST_MAX := 0.5
+## 燈下的雨絲最多亮多少（相對原本的亮度）。
+const LAMP_LIFT := 0.5
 
 ## 天氣（Weather.settings_for 的欄位）：雨勢、起伏、基準風、陣風比例。
 var rain := REFERENCE_RAIN
 var swing := 0.0
 var wind := WIND
 var gust := GUST_AMOUNT
+## 雨霧（Weather 的 haze，BG-105）：雨勢 × haze 讓地面霧變濃（光影控制器讀 fog_boost）。
+var haze := 0.0
+## 白天（色彩腳本的時段）：陰天裡細雨絲看不太到，雨勢改由雨幕的灰霧與地面落點表現（雨幕較濃、偏灰白）。
+var daylight := false
 
 ## 每一欄地表的高度（像素）。由關卡設定；INF 代表沒有地面。
 var surface_heights := PackedFloat32Array()
@@ -132,6 +143,7 @@ func configure(weather: Dictionary) -> void:
 	swing = float(weather.get("swing", 0.0))
 	wind = float(weather.get("wind", WIND))
 	gust = float(weather.get("gust", GUST_AMOUNT))
+	haze = float(weather.get("haze", 0.0))
 
 
 ## 現在的雨勢（含緩慢的起伏）。
@@ -273,7 +285,7 @@ func _build_sheet() -> void:
 	_sheet.z_index = WorldLayers.RAIN_SHEET
 	_sheet_material = ShaderMaterial.new()
 	_sheet_material.shader = SHEET_SHADER
-	_sheet_material.set_shader_parameter(&"rain_color", Color(Palette.RAIN, 1.0))
+	_sheet_material.set_shader_parameter(&"rain_color", DAY_SHEET_COLOR if daylight else Color(Palette.RAIN, 1.0))
 	_sheet_material.set_shader_parameter(&"ground_y", ground_y if is_finite(ground_y) else 1.0e9)
 	_sheet.material = _sheet_material
 	add_child(_sheet)
@@ -315,6 +327,8 @@ func _update(delta: float) -> void:
 	var area := view.size + MARGIN * 2.0
 	var clock := fposmod(_time, CLOCK_WRAP)
 	var brightness := clampf(LIGHT_ALPHA_MIN + (1.0 - LIGHT_ALPHA_MIN) * amount / REFERENCE_RAIN, LIGHT_ALPHA_MIN, 1.0)
+	# 燈下的雨絲亮一點（BG-105）：畫面附近亮著的場景光，低畫質不算。
+	var lamp_count := WeatherLights.update(get_tree(), view) if is_inside_tree() and LightQuality.tier() != LightQuality.Tier.LOW else 0
 	if not is_instance_valid(_player):
 		_player = get_tree().get_first_node_in_group(&"player") as Node2D if is_inside_tree() else null
 	var player_at := _player.global_position + Vector2(0.0, -20.0) if is_instance_valid(_player) else Vector2(-1.0e6, -1.0e6)
@@ -337,6 +351,9 @@ func _update(delta: float) -> void:
 		material.set_shader_parameter(&"alpha", float(layer["alpha"]) * brightness)
 		if bool(layer.get("near", false)):
 			material.set_shader_parameter(&"player_position", player_at)
+		material.set_shader_parameter(&"lights", WeatherLights.positions)
+		material.set_shader_parameter(&"light_colors", WeatherLights.colors)
+		material.set_shader_parameter(&"light_count", lamp_count)
 	_sheet.visible = _volumetrics and amount > 0.0
 	if _sheet.visible:
 		_sheet.position = view.position
@@ -345,7 +362,7 @@ func _update(delta: float) -> void:
 		_sheet_material.set_shader_parameter(&"size", view.size)
 		_sheet_material.set_shader_parameter(&"clock", clock)
 		_sheet_material.set_shader_parameter(&"slant", wind_now * SHEET_SLANT)
-		_sheet_material.set_shader_parameter(&"alpha", SHEET_ALPHA * clampf(amount / REFERENCE_RAIN, 0.0, 1.6))
+		_sheet_material.set_shader_parameter(&"alpha", SHEET_ALPHA * clampf(amount / REFERENCE_RAIN, 0.0, 1.6) * (DAY_SHEET_GAIN if daylight else 1.0))
 	_update_stops(view)
 	# 擋雨面與水面沒變就不重設（大部分時間只有鏡頭在動，棚子不動）。
 	if _stop_count != _sent_count or _stops != _sent_stops:
@@ -400,7 +417,8 @@ func _update_contact(delta: float, amount: float, view: Rect2) -> void:
 		return
 	var heavy := amount / REFERENCE_RAIN
 	# 落地水花：地面、棚頂、水面；高畫質再分一部分到欄杆頂上。
-	_splash_budget += SPLASHES_PER_SECOND * heavy * _quality * delta
+	# 中畫質照設計不減量（地面、棚頂），只有低畫質減半。
+	_splash_budget += SPLASHES_PER_SECOND * heavy * (0.5 if LightQuality.tier() == LightQuality.Tier.LOW else 1.0) * delta
 	_refresh_groups()
 	var railings := _railings if _quality >= 1.0 else _no_nodes
 	while _splash_budget >= 1.0:
@@ -441,8 +459,12 @@ func _update_contact(delta: float, amount: float, view: Rect2) -> void:
 			var x := (s.x + 1.0 if k == 0 else s.y - 1.0) if rim else lerpf(s.x, s.y, u)
 			var period := lerpf(RIM_PERIOD.x, RIM_PERIOD.y, _hash01(key + k * 13)) if rim else lerpf(DRIP_PERIOD.x, DRIP_PERIOD.y, _hash01(key + k * 13))
 			var phase := _hash01(key * 7 + k * 29)
-			if floorf(_drip_clock / period + phase) != floorf(before / period + phase):
-				_droplets.drip(Vector2(x, drip_y), _ground_below(x, drip_y))
+			var cycle := floorf(_drip_clock / period + phase)
+			if cycle != floorf(before / period + phase):
+				# 每一滴的位置與起點高度都差一點，前緣不會排成整齊的一排亮點。
+				var jitter := _hash01(int(cycle) * 17 + k * 3 + key)
+				var at := Vector2(x + (jitter - 0.5) * 3.0, drip_y + _hash01(int(cycle) * 5 + k + key) * 1.5)
+				_droplets.drip(at, _ground_below(at.x, at.y))
 
 
 ## 欄杆與水面每秒重新找一次（它們跟著關卡生成，不每影格查群組）。
@@ -511,3 +533,8 @@ func _exit_tree() -> void:
 ## 天氣自己的水滴池（測試與量測用）。
 func droplets() -> WeatherDroplets:
 	return _droplets
+
+
+## 雨霧讓地面霧變濃多少（0～FOG_BOOST_MAX）：當下雨勢 × 天氣的 haze。光影控制器每影格讀。
+func fog_boost() -> float:
+	return clampf(current_rain() * haze, 0.0, 1.0) * FOG_BOOST_MAX

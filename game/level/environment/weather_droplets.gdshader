@@ -38,7 +38,8 @@ void vertex() {
 			vec2 along = speed > 1.0 ? velocity / speed : vec2(0.0, 1.0);
 			vec2 side = vec2(along.y, -along.x);
 			float stretch = seed.w + min(speed * 0.012, 5.0);
-			v_alpha = motion.w * (1.0 - t * t);
+			// 剛產生的水珠淡入一點點：棚緣剛滴下的水不會整排同時亮起來。
+			v_alpha = motion.w * (1.0 - t * t) * smoothstep(0.0, 0.05, age);
 			VERTEX = at + along * (UV.y - 0.5) * stretch + side * (UV.x - 0.5) * seed.w;
 			// 往上彈的水珠（水花、肩頭）落回起點的高度就沒了，不會穿過走道或身體往下掉。
 			if (motion.y < 0.0 && at.y > seed.y + 0.5) {
