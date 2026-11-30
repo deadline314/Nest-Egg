@@ -39,7 +39,7 @@
   "ja": "三部屋とも四十八万。違うのは窓？",
   "en": "All three are listed at 480,000. Is the difference the windows?"
  },
- "三間都是四十八萬，差在朝向、光照時間和安靜程度。": {
+ "三間都是480,000，差在朝向、光照時間和安靜程度。": {
   "ja": "三室とも480,000。違いは向き、日照時間、静けさだ。",
   "en": "All three cost 480,000. They differ in orientation, sunlight hours, and quietness."
  },
@@ -163,7 +163,7 @@
   "ja": "後で待機台に戻れば、ここから続きを聞ける。",
   "en": "Return to the waiting bench later to pick up from here."
  },
- "二十信用點。": {
+ "20信用點。": {
   "ja": "20クレジット。",
   "en": "20 credits."
  },
@@ -295,7 +295,7 @@
   "ja": "装置を止め、門番が受付に座るのを助ける。",
   "en": "Stop the rack. Seat the Gatekeeper at reception."
  },
- "停機處理報酬一百信用點。": {
+ "停機處理報酬100信用點。": {
   "ja": "ラックを停止する（報酬100クレジット）。",
   "en": "Shut down the rack for 100 credits."
  },
@@ -443,8 +443,8 @@
   "ja": "八名はまだ同じ一群にいる。名簿は保存しました。",
   "en": "The eight are still in the same batch. I've saved the roster."
  },
- "公開報表P17：同批一百名，公開三名，八個編號列轉存。副本已存。": {
-  "ja": "公開報表P17：同一バッチ100名、公開3名、八つの番号が転送扱い。写し保存済み。",
+ "公開報表P17：同批100名，公開3名，8個編號列轉存。副本已存。": {
+  "ja": "公開報表P17：同一バッチ100名、公開3名、8つの番号が転送扱い。写し保存済み。",
   "en": "Public report P17: 100 in the same batch, 3 public, 8 numbers marked transferred. Copy saved."
  },
  "報表在桌上，輪班表在工作廊，名冊在門邊閱覽櫃。三份都用編號，日期要一起對。": {
@@ -611,29 +611,29 @@
   "ja": "同じ一群の百人のうち、十一人がまだ看護を必要としてる。",
   "en": "Out of the same hundred, eleven still need care."
  },
- "同一編號出現在兩班，請計不同編號。目前是十一名，再選一次。": {
-  "ja": "同じ番号は両班にあるので、異なる番号で数える。現在は十一名。もう一度選んで。",
-  "en": "The same number appears on both shifts, so count distinct numbers. Current count: eleven. Choose again."
+ "同一編號出現在兩班，請計不同編號。目前是11名，再選一次。": {
+  "ja": "同じ番号は両班にあるので、異なる番号で数える。現在は11名。もう一度選んで。",
+  "en": "The same number appears on both shifts, so count distinct numbers. Current count: 11. Choose again."
  },
  "同批一百人，實際要護理的有十一個，公開只算三個。": {
   "ja": "同じ百人のうち、実際に看護が要るのは十一人。公開は三人しか数えてない。",
   "en": "Of the same hundred, eleven actually need care. The public figure counts three."
  },
- "名冊T17：母群一百名，轉介仍追蹤八名。副本已存。": {
+ "名冊T17：母群100名，轉介仍追蹤8名。副本已存。": {
   "ja": "名簿T17：母集団100名、紹介後も追跡8名。写し保存済み。",
-  "en": "Roster T17: base group of 100, eight referrals still tracked. Copy saved."
+  "en": "Roster T17: base group of 100, 8 referrals still tracked. Copy saved."
  },
- "名冊T17：母群是一日建檔的同批一百名，換院不移出本月母群。": {
+ "名冊T17：母群是一日建檔的同批100名，換院不移出本月母群。": {
   "ja": "名簿T17：母集団は1日に登録された同一バッチの100名。院の移動では今月の母集団から外さない。",
   "en": "Roster T17: base group is the 100 registered on the 1st. Facility transfers stay in the base."
  },
- "名冊仍以原一百名觀察，轉介不把母群改成九十二名。再選一次。": {
+ "名冊仍以原100名觀察，轉介不把母群改成92名。再選一次。": {
   "ja": "名簿は元の100名で観察しており、紹介は母集団を92名に変えない。もう一度選んで。",
   "en": "The roster still tracks the original 100. Referral does not change the base to 92. Choose again."
  },
- "名冊寫轉介仍追蹤八名：三加八是十一，十一除以一百。": {
+ "名冊寫轉介仍追蹤8名：3加8是11，11除以100。": {
   "ja": "名簿では紹介後も追跡中の8名。3＋8は11、11÷100。",
-  "en": "The roster lists eight referrals still tracked: 3 plus 8 is 11, and 11 over 100."
+  "en": "The roster lists 8 referrals still tracked: 3 plus 8 is 11, and 11 over 100."
  },
  "名冊寫轉介完成只是換院區，月底仍達護理標準。再選一次。": {
   "ja": "名簿では、紹介完了は院区の移動だけ、月末も基準を満たす。もう一度選んで。",
@@ -1123,9 +1123,9 @@
   "ja": "ホイールを貯水槽側へ回す。",
   "en": "Turn the wheel toward the storage tank side."
  },
- "把轉存的八名從同一批扣掉：九十二名。": {
-  "ja": "転送された八人を同じ組から引く：九十二人。",
-  "en": "Take the eight transfers out of the batch: ninety-two."
+ "把轉存的8名從同一批扣掉：92名。": {
+  "ja": "転送された8人を同じ組から引く：92人。",
+  "en": "Take the 8 transfers out of the batch: 92."
  },
  "抽屜那捲也寫阿翰，我還沒有問過她。": {
   "ja": "引き出しのリールにも阿翰（アハン）とある。まだ彼女に聞いていない。",
@@ -1187,9 +1187,9 @@
   "ja": "朝日はまず椅子の背に当たる。老Kが起きたらすぐ見える。",
   "en": "Morning light hits the chair back first. Old K will see it when he gets up."
  },
- "晚班也是同樣十一個編號。交班檢視共二十二次，十一名在三十日仍需持續護理。": {
-  "ja": "夜勤も同じ十一の番号。引き継ぎ確認は計二十二回、十一名は30日も継続看護が必要。",
-  "en": "The night shift has the same eleven numbers. Handover checks total 22, and eleven still need continuing care on the 30th."
+ "晚班也是同樣11個編號。交班檢視共22次，11名在三十日仍需持續護理。": {
+  "ja": "夜勤も同じ11の番号。引き継ぎ確認は計22回、11名は30日も継続看護が必要。",
+  "en": "The night shift has the same 11 numbers. Handover checks total 22, and 11 still need continuing care on the 30th."
  },
  "晴天還撐白傘，是怕光還是怕花被曬？": {
   "ja": "晴れた日なのに白い傘をさしている。光が怖いのか、それとも花が焼けるのが心配なのか？",
@@ -1199,7 +1199,7 @@
   "ja": "晴岸も見た？",
   "en": "Did you see the Far Shore too?"
  },
- "月報十七：觀察期一到三十日，同批錨人一百名，編號R17-001到R17-100。": {
+ "月報十七：觀察期一到三十日，同批錨人100名，編號R17-001到R17-100。": {
   "ja": "月報17。観察期は1日から30日まで。同一バッチのアンカー100名、番号はR17-001からR17-100。",
   "en": "Monthly Report 17. Observation period: the 1st to the 30th. 100 anchors in one batch, numbered R17-001 to R17-100."
  },
@@ -1263,11 +1263,11 @@
   "ja": "公開資料3件を照合する。",
   "en": "Cross-check the three public documents."
  },
- "提出異議的報酬一百八十信用點。": {
+ "提出異議的報酬180信用點。": {
   "ja": "異議を出した報酬は180クレジット。",
-  "en": "A hundred and eighty credits for filing the objection."
+  "en": "180 credits for filing the objection."
  },
- "核閱異議處理報酬一百八十信用點，由診所公開查核帳支付，三份證據確認後結算。": {
+ "核閱異議處理報酬180信用點，由診所公開查核帳支付，三份證據確認後結算。": {
   "ja": "異議審査の報酬は180クレジット。診療所の公開監査口座から支払われ、三つの証拠が確認されてから精算されます。",
   "en": "Objection review pays 180 credits from the clinic audit fund once all three records are confirmed."
  },
@@ -1327,16 +1327,16 @@
   "ja": "それから晴岸を見に行く。",
   "en": "Then I'll go see the Far Shore."
  },
- "照不同編號計：十一名。": {
-  "ja": "異なる番号で数えると：十一名。",
-  "en": "By distinct number: eleven."
+ "照不同編號計：11名。": {
+  "ja": "異なる番号で数えると：11名。",
+  "en": "By distinct number: 11."
  },
- "照交班次數：二十二名。": {
-  "ja": "引き継ぎの回数で数えると：二十二名。",
+ "照交班次數：22名。": {
+  "ja": "引き継ぎの回数で数えると：22名。",
   "en": "By handover count: 22 people."
  },
- "照兩班加總：二十二名。": {
-  "ja": "両班を合計すると：二十二名。",
+ "照兩班加總：22名。": {
+  "ja": "両班を合計すると：22名。",
   "en": "Adding both shifts: 22 people."
  },
  "照公開頁的算法。": {
@@ -1347,17 +1347,17 @@
   "ja": "公開頁によると：三名。",
   "en": "By the public page: three."
  },
- "照名冊：換病房不算移出，同一批還是一百名。": {
-  "ja": "名簿どおり：病棟が変わっても外れない。同じ組はまだ百人。",
-  "en": "By the register: changing wards doesn't remove anyone. The batch is still one hundred."
+ "照名冊：換病房不算移出，同一批還是100名。": {
+  "ja": "名簿どおり：病棟が変わっても外れない。同じ組はまだ100人。",
+  "en": "By the register: changing wards doesn't remove anyone. The batch is still 100."
  },
  "照報表的寫法。": {
   "ja": "報告の書き方どおり。",
   "en": "As the report puts it."
  },
- "照輪班表的不同編號：十一名。": {
-  "ja": "シフト表の異なる番号で数えると：十一名。",
-  "en": "By distinct shift roster numbers: eleven."
+ "照輪班表的不同編號：11名。": {
+  "ja": "シフト表の異なる番号で数えると：11名。",
+  "en": "By distinct shift roster numbers: 11."
  },
  "燈": {
   "ja": "灯",
@@ -1383,7 +1383,7 @@
   "ja": "残って、この話を最後まで聞く。",
   "en": "Stay and listen to the whole conversation."
  },
- "異議回執：三處核閱一致，公開百分之三與追蹤百分之十一不一致，已要求原發布端回覆。": {
+ "異議回執：三處核閱一致，公開3%與追蹤11%不一致，已要求原發布端回覆。": {
   "ja": "異議受領票：三点の照合は一致。公開の3%と追跡の11%が一致せず、原発行元に回答を求めました。",
   "en": "Objection receipt: all three checks agree. The public 3% and tracked 11% don't match, and the original publisher has been asked to reply."
  },
@@ -1395,9 +1395,9 @@
   "ja": "この録音を貸出として登録する。",
   "en": "Register this Recording as borrowed."
  },
- "白班有十一個編號：R17-001、004、009，加上轉存的那八個。": {
-  "ja": "日勤には十一の番号があります：R17-001、004、009、そして転送された八つ。",
-  "en": "Day shift has eleven numbers: R17-001, 004, 009, plus the eight transferred."
+ "白班有11個編號：R17-001、004、009，加上轉存的那8個。": {
+  "ja": "日勤には11の番号があります：R17-001、004、009、そして転送された8つ。",
+  "en": "Day shift has 11 numbers: R17-001, 004, 009, plus the 8 transferred."
  },
  "盾架擋正面，掃描臂蓄力時可以打斷。背上的通訊器在架子外側，停它就沒有增援。": {
   "ja": "盾架は正面を守っているので、スキャンアームが溜めている間に打ち断てます。背中の通信器は架の外側にあり、止めれば増援は来ません。",
@@ -1635,9 +1635,9 @@
   "ja": "かごがレールに沿って下りた。外のはしごの留め金も緩み、制御盤の右側にある。",
   "en": "The car came down the guide rail. The outer ladder's latch has come loose too, to the right of the Control Box."
  },
- "輪班表N17：十一個不同編號，兩班合計二十二次。副本已存。": {
-  "ja": "シフト表N17：異なる番号十一、両班合計二十二回。写し保存済み。",
-  "en": "Shift roster N17: eleven distinct numbers, 22 entries across both shifts. Copy saved."
+ "輪班表N17：11個不同編號，兩班合計22次。副本已存。": {
+  "ja": "シフト表N17：異なる番号11、両班合計22回。写し保存済み。",
+  "en": "Shift roster N17: 11 distinct numbers, 22 entries across both shifts. Copy saved."
  },
  "輪班表用不同編號計人，兩班重複的只算一次。再選一次。": {
   "ja": "シフト表は異なる番号で人を数え、両班の重複は一度だけ。もう一度選んで。",
@@ -1911,7 +1911,7 @@
   "ja": "上の橋の手すりの際に身分証が挟まっている。写真は広場にいた早番の看護師だ。",
   "en": "An ID badge is wedged by the upper bridge's railing. The photo is the morning-shift nurse from the plaza."
  },
- "四十信用點。": {
+ "40信用點。": {
   "ja": "40クレジット。",
   "en": "40 credits."
  },

@@ -316,7 +316,7 @@
    "kind": "main",
    "title": "核對昨晚的委託報酬",
    "background": "盤驗收過了，報酬還要對一下。",
-   "reward": "淨額七百二十信用點。",
+   "reward": "淨額720信用點。",
    "complete_flag": "ch2_brief_done",
    "steps": [
     {
@@ -442,7 +442,7 @@
    "kind": "main",
    "title": "到北棟二樓核對原帳",
    "background": "收據指向阿勇管的帳房。",
-   "reward": "制伏阿勇的報酬一百二十信用點。",
+   "reward": "制伏阿勇的報酬120信用點。",
    "complete_flag": "ch2_egret_returned",
    "steps": [
     {
@@ -500,7 +500,7 @@
    "kind": "main",
    "title": "交回查帳結果",
    "background": "原帳證明了多收，診所的索引還要另外查。",
-   "reward": "查核報酬二百五十信用點。",
+   "reward": "查核報酬250信用點。",
    "complete_flag": "ch2_heron_closed",
    "steps": [
     {
@@ -545,7 +545,7 @@
    "kind": "side",
    "title": "問出阿梨的需要",
    "background": "阿梨在代收處被催帳，付錢之前可以先問她。",
-   "reward": "二十信用點。",
+   "reward": "20信用點。",
    "complete_flag": "ch2_ali_need_asked",
    "steps": [
     {
@@ -577,7 +577,7 @@
    "kind": "side",
    "title": "到阿梨家試湯",
    "background": "阿梨邀你去後樓三樓的小廚房。",
-   "reward": "四十信用點與一碗熱湯。",
+   "reward": "40信用點與一碗熱湯。",
    "complete_flag": "sq1_soup_practice_done",
    "steps": [
     {
@@ -608,8 +608,8 @@
    "id": "sq1_ali_ledger",
    "kind": "side",
    "title": "把錯帳交她決定",
-   "background": "帳櫃裡有阿梨那一頁，錯加的六十要由她自己決定怎麼處理。",
-   "reward": "四十信用點。",
+   "background": "帳櫃裡有阿梨那一頁，錯加的60要由她自己決定怎麼處理。",
+   "reward": "40信用點。",
    "complete_flag": "sq1_ledger_delivered",
    "steps": [
     {
@@ -641,7 +641,7 @@
    "kind": "side",
    "title": "看阿梨的客人簿",
    "background": "阿梨今晚有三位客人，你可以看她怎麼工作。",
-   "reward": "每陪一位客人二十信用點，收好客人簿再四十。",
+   "reward": "每陪一位客人20信用點，收好客人簿再40。",
    "complete_flag": "guest_book_completed",
    "steps": [
     {
@@ -666,14 +666,14 @@
    "background_ja": "今夜、梨には客が3人いる。彼女の仕事ぶりを見ていてもいい。",
    "background_en": "Pear has three guests tonight. You can watch how she works.",
    "reward_ja": "客を一人相手するごとに20クレジット、客の帳面をしまえばさらに40。",
-   "reward_en": "Twenty credits per guest, and forty more once the guest book is put away."
+   "reward_en": "20 credits per guest, and 40 more once the guest book is put away."
   },
   {
    "id": "sq2_egret_sunday",
    "kind": "side",
    "title": "問鷺週日的安排",
    "background": "鷺的週日從不接案。",
-   "reward": "二十信用點。",
+   "reward": "20信用點。",
    "complete_flag": "sq2_sunday_heard",
    "steps": [
     {
@@ -705,7 +705,7 @@
    "kind": "side",
    "title": "替排隊的人把熱湯送到復原館",
    "background": "港區街道排早班號碼的人走不開，託你把熱湯送給醒來的家人。",
-   "reward": "四十信用點。",
+   "reward": "40信用點。",
    "complete_flag": "sq8_soup_paid",
    "steps": [
     {
@@ -750,7 +750,7 @@
    "kind": "side",
    "title": "修好並聽清廣播",
    "background": "工作檯上的收音機接線鬆了。",
-   "reward": "二十信用點。",
+   "reward": "20信用點。",
    "complete_flag": "sq4_broadcast_heard",
    "steps": [
     {
@@ -983,12 +983,12 @@
       {
        "id": "settle",
        "text": "核對三欄後確認結算。",
-       "explanation": "報酬八百，抽八十，實拿七百二十。只結這一次。",
+       "explanation": "報酬800，抽80，實拿720。只結這一次。",
        "target": "ch2_t_s01_settled",
        "ja": "3つの欄を照合して、精算を確定する。",
        "en": "Check all three columns and confirm the settlement.",
        "explanation_ja": "報酬800、手数料80、手取り720。精算は一度だけ。",
-       "explanation_en": "Eight hundred pay, eighty off the top, seven twenty in hand. Settled once only."
+       "explanation_en": "800 pay, 80 off the top, 720 in hand. Settled once only."
       },
       {
        "id": "later",
@@ -3996,13 +3996,13 @@
      "options": [
       {
        "id": "pay",
-       "text": "先付四十取得收據。",
-       "explanation": "先墊四十，只擋掉今天的催收，阿梨的債沒有結清。",
+       "text": "先付40取得收據。",
+       "explanation": "先墊40，只擋掉今天的催收，阿梨的債沒有結清。",
        "target": "ch2_t_s06_pay_confirm",
-       "ja": "まず四十を払って領収書を受け取る。",
-       "en": "Pay forty first to get the receipt.",
+       "ja": "まず40を払って領収書を受け取る。",
+       "en": "Pay 40 first to get the receipt.",
        "explanation_ja": "40立て替える。今日の取り立てを止めるだけで、梨の借金は片付かない。",
-       "explanation_en": "Cover forty for now. That only stops today's collection. Pear's debt isn't cleared."
+       "explanation_en": "Cover 40 for now. That only stops today's collection. Pear's debt isn't cleared."
       },
       {
        "id": "ask",
@@ -4082,24 +4082,24 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "代墊四十信用點，只解除今天的催收；不結清阿梨的債。",
-     "ja": "四十クレジットを立て替える。今日の取り立てのみ解除し、梨の借金は清算しない。",
-     "en": "Advance forty credits. Only today's collection is lifted; Pear's debt is not settled."
+     "text": "代墊40信用點，只解除今天的催收；不結清阿梨的債。",
+     "ja": "40クレジットを立て替える。今日の取り立てのみ解除し、梨の借金は清算しない。",
+     "en": "Advance 40 credits. Only today's collection is lifted; Pear's debt is not settled."
     },
     {
      "do": "choice",
-     "text": "代墊四十信用點，只解除今天的催收；不結清阿梨的債。",
+     "text": "代墊40信用點，只解除今天的催收；不結清阿梨的債。",
      "default": "back",
      "options": [
       {
        "id": "confirm",
-       "text": "確認代墊四十。",
-       "explanation": "扣四十信用點，取得蓋章收據。",
+       "text": "確認代墊40。",
+       "explanation": "扣40信用點，取得蓋章收據。",
        "target": "ch2_t_s06_paid",
-       "ja": "四十の立て替えを確定する。",
-       "en": "Confirm the forty-credit advance.",
-       "explanation_ja": "四十クレジットが差し引かれ、押印入りの領収書を受け取る。",
-       "explanation_en": "Forty credits are deducted, and you receive a stamped receipt."
+       "ja": "40の立て替えを確定する。",
+       "en": "Confirm the 40-credit advance.",
+       "explanation_ja": "40クレジットが差し引かれ、押印入りの領収書を受け取る。",
+       "explanation_en": "40 credits are deducted, and you receive a stamped receipt."
       },
       {
        "id": "back",
@@ -4112,8 +4112,8 @@
        "explanation_en": "Return to the previous choice. Nothing is deducted."
       }
      ],
-     "ja": "四十クレジットを立て替える。今日の取り立てのみ解除し、梨の借金は清算しない。",
-     "en": "Advance forty credits. Only today's collection is lifted; Pear's debt is not settled."
+     "ja": "40クレジットを立て替える。今日の取り立てのみ解除し、梨の借金は清算しない。",
+     "en": "Advance 40 credits. Only today's collection is lifted; Pear's debt is not settled."
     }
    ],
    "pose_policy": "supported",
@@ -4190,13 +4190,13 @@
      "options": [
       {
        "id": "pay",
-       "text": "先付四十取得收據。",
-       "explanation": "先墊四十，只擋掉今天的催收，阿梨的債沒有結清。",
+       "text": "先付40取得收據。",
+       "explanation": "先墊40，只擋掉今天的催收，阿梨的債沒有結清。",
        "target": "ch2_t_s06_pay_confirm",
-       "ja": "まず四十を払って領収書を受け取る。",
-       "en": "Pay forty first to get the receipt.",
+       "ja": "まず40を払って領収書を受け取る。",
+       "en": "Pay 40 first to get the receipt.",
        "explanation_ja": "40立て替える。今日の取り立てを止めるだけで、梨の借金は片付かない。",
-       "explanation_en": "Cover forty for now. That only stops today's collection. Pear's debt isn't cleared."
+       "explanation_en": "Cover 40 for now. That only stops today's collection. Pear's debt isn't cleared."
       },
       {
        "id": "ask",
@@ -6843,8 +6843,8 @@
      "options": [
       {
        "id": "principal",
-       "text": "選收據的本金欄：本金還剩一百。",
-       "explanation": "收據寫本金兩百、已付的一百二裡有一百是本金。",
+       "text": "選收據的本金欄：本金還剩100。",
+       "explanation": "收據寫本金200、已付的120裡有100是本金。",
        "target": "ch2_t_s10_interest",
        "ja": "領収書の元本欄を選ぶ：元本は残り100。",
        "en": "Select the principal column on the receipt: 100 of principal remains.",
@@ -6853,8 +6853,8 @@
       },
       {
        "id": "total",
-       "text": "把已付的一百二整筆當本金減掉。",
-       "explanation": "已付的一百二裡還有利息。",
+       "text": "把已付的120整筆當本金減掉。",
+       "explanation": "已付的120裡還有利息。",
        "target": "ch2_t_s10_principal_wrong",
        "ja": "支払い済みの120を、まるごと元本として差し引く。",
        "en": "Subtract the full 120 paid as principal.",
@@ -6906,7 +6906,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "收據的一百二包含一百本金與二十利息，請分別比較。",
+     "text": "收據的120包含100本金與20利息，請分別比較。",
      "ja": "領収書の120には元本100と利息20が含まれている。それぞれ分けて比べよ。",
      "en": "The receipt's 120 includes 100 of principal and 20 of interest. Compare them separately."
     }
@@ -6938,7 +6938,7 @@
      "options": [
       {
        "id": "collection",
-       "text": "選代收簿的待收欄：一百二十。",
+       "text": "選代收簿的待收欄：120。",
        "explanation": "合約與收據都說利息付過了。",
        "target": "ch2_t_s10_batch",
        "ja": "代収簿の未収欄を選ぶ：120。",
@@ -6948,8 +6948,8 @@
       },
       {
        "id": "contract",
-       "text": "選合約的利息欄：二十。",
-       "explanation": "合約上的二十是本期該付的利息，不是重複的那筆。",
+       "text": "選合約的利息欄：20。",
+       "explanation": "合約上的20是本期該付的利息，不是重複的那筆。",
        "target": "ch2_t_s10_interest_wrong",
        "ja": "契約書の利息欄を選ぶ：20。",
        "en": "Select the interest column on the contract: 20.",
@@ -6975,7 +6975,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "合約的二十是本期利息，收據寫著已經付過。請找把它又算一次的那一欄。",
+     "text": "合約的20是本期利息，收據寫著已經付過。請找把它又算一次的那一欄。",
      "ja": "契約書の20は今期の利息で、領収書には支払い済みとある。もう一度請求している欄を探せ。",
      "en": "The contract's 20 is this period's interest, and the receipt says it has already been paid. Find the column that charges it again."
     }
@@ -7093,7 +7093,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "重複的二十已經對出來了，北棟二樓的貨門會放行。",
+     "text": "重複的20已經對出來了，北棟二樓的貨門會放行。",
      "ja": "重複していた20が照合できた。北棟2階の貨物扉が通してくれる。",
      "en": "The duplicate 20 has been matched. The cargo door on North Building's 2nd floor will let you through."
     }
@@ -10944,7 +10944,7 @@
     {
      "do": "say",
      "speaker": "terminal",
-     "text": "市場查核報酬二百五十信用點已結算。夾層是港區和日照區之間的工作層，診所從廣場貨梯上去。",
+     "text": "市場查核報酬250信用點已結算。夾層是港區和日照區之間的工作層，診所從廣場貨梯上去。",
      "ja": "市場査察の報酬250クレジットを精算しました。中層は港区と日照区の間の作業層で、診療所へは広場の貨物エレベーターで上がれます。",
      "en": "Market inspection reward: 250 credits, now settled. The mezzanine is the working layer between the harbor district and the Sunlit District. Take the plaza freight elevator up to the clinic."
     }
@@ -11037,12 +11037,12 @@
       {
        "id": "correct",
        "text": "陪她申請更正，簽名她自己寫。",
-       "explanation": "多加的六十先停止催收，本金兩百照舊。",
+       "explanation": "多加的60先停止催收，本金200照舊。",
        "target": "ch2_t_s16_correct",
        "ja": "訂正の申請に付き添う。署名は本人に書いてもらう。",
        "en": "Go with her to request the correction. She signs her own name.",
        "explanation_ja": "上乗せされた60の取り立ては止まる。元金200はそのまま。",
-       "explanation_en": "Collection on the extra sixty stops for now. The two hundred principal stays."
+       "explanation_en": "Collection on the extra 60 stops for now. The 200 principal stays."
       },
       {
        "id": "hold",
