@@ -318,7 +318,8 @@
     68,
     56.5
    ],
-   "plane": "actor"
+   "plane": "actor",
+   "back_x": 211.5
   },
   {
    "id": "chair_right",
@@ -329,7 +330,8 @@
     65,
     56.5
    ],
-   "plane": "actor"
+   "plane": "actor",
+   "back_x": 443.5
   }
  ]
 }

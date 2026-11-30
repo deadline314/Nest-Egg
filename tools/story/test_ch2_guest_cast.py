@@ -29,7 +29,7 @@ class GuestCastTests(unittest.TestCase):
                 actor = actors[0]
                 self.assertEqual((actor["kind"], actor["speaker"], actor["facing"]), ("guest_zheng", "zheng", -1))
                 self.assertEqual(actor["weapon"], "")
-                self.assertEqual(actor["pos"][0], 470 if scene.id == "ch2_t_s18_ticket" else 410)
+                self.assertEqual(actor["pos"][0], 470 if scene.id == "ch2_t_s18_ticket" else ch2_source._ZHENG_SEAT_X)
                 self.assertEqual(actor["pos"][1], 265.5)
 
     def test_visual_cast_does_not_rewrite_dialogue_choices_or_rewards(self):
@@ -57,7 +57,7 @@ class GuestCastTests(unittest.TestCase):
         steps = self.framed.segments["ch2_t_s18_ticket"].steps
         actor_index = next(i for i, s in enumerate(steps) if s.get("do") == "actor" and s.get("id") == "zheng")
         sit_index = next(i for i, s in enumerate(steps) if s.get("do") == "move" and s.get("id") == "zheng")
-        self.assertEqual((steps[sit_index]["to"], steps[sit_index]["then"]), ([410, 265.5], "sit"))
+        self.assertEqual((steps[sit_index]["to"], steps[sit_index]["then"]), ([ch2_source._ZHENG_SEAT_X, 265.5], "sit"))
         self.assertEqual(steps[actor_index]["pose"], "idle")
         # Actor creation and pose instructions execute synchronously. The NPC's
         # first update must see stand before a sit target can transition from it.

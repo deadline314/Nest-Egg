@@ -73,6 +73,7 @@ func run() -> void:
 	await _test_story_runtime()
 	_test_result_payload_validation()
 	_test_checker()
+	await _test_seat_contacts()
 	_test_stages()
 	await _test_initial_stage_fade()
 	await _test_gallery_initial_stage_fade()
@@ -1508,3 +1509,32 @@ func _test_story_runtime() -> void:
 	Progression.restore(previous_progress, false)
 	Story.restore_progress(previous_seen)
 	Story.auto_skip = previous_auto
+
+
+## NE-530：每一段過場裡的每一個坐姿，臀部要落在登記的座位座面上（半個像素內）、在座面範圍內、靠到椅背，腳踩地或是彎膝坐姿的腿；
+## 把椅子或坐的人移開一格（16 像素），或座面抬高一像素，檢查都要抓得到。
+func _test_seat_contacts() -> void:
+	var scan := preload("res://tools/seat_contact_scan.gd")
+	var results: Array[Dictionary] = await scan.scan_all(runner)
+	var bad := results.filter(func(r: Dictionary) -> bool: return not str(r["problem"]).is_empty())
+	check(results.size() > 30, "量到所有過場的坐姿（%d 個）" % results.size())
+	check(bad.is_empty(), "所有坐姿都坐在座位上：%s" % ["；".join(PackedStringArray(bad.slice(0, 6).map(func(r: Dictionary) -> String: return "%s 第 %d 步 %s：%s" % [r["scene"], r["step"], r["actor"], r["problem"]])))])
+	# 負面：鄭坐在右椅上，椅子或人移開一格、座面抬高一像素都要失敗。
+	var stage := StageLibrary.definition(&"ch2_guest_book_room").duplicate(true)
+	var zheng := {"id": "zheng", "kind": "guest_zheng", "pos": [421.5, 265.5], "facing": -1, "scale": 3.7, "seat_sag": 0.291}
+	var good: Dictionary = await scan.measure_step(runner, "seat_fixture", 1, "ch2_guest_book_room", stage, zheng, zheng)
+	check(str(good["problem"]).is_empty(), "鄭坐在右椅上通過檢查（%s）" % good["problem"])
+	var moved := zheng.duplicate()
+	moved["pos"] = [421.5 - 16.0, 265.5]
+	check(not str((await scan.measure_step(runner, "seat_fixture", 1, "ch2_guest_book_room", stage, moved, moved))["problem"]).is_empty(), "坐的人往前移一格（坐在座位前段）被抓到")
+	for item: Dictionary in stage["furniture"]:
+		if item["id"] == "chair_right":
+			item["rect"] = [float(item["rect"][0]) + 16.0, item["rect"][1], item["rect"][2], item["rect"][3]]
+			item["back_x"] = float(item["back_x"]) + 16.0
+	check(not str((await scan.measure_step(runner, "seat_fixture", 1, "ch2_guest_book_room", stage, zheng, zheng))["problem"]).is_empty(), "椅子移開一格被抓到")
+	var raised := StageLibrary.definition(&"ch2_guest_book_room").duplicate(true)
+	for item: Dictionary in raised["furniture"]:
+		if item["id"] == "chair_right":
+			item["rect"] = [item["rect"][0], float(item["rect"][1]) - 1.0, item["rect"][2], item["rect"][3]]
+	check(not str((await scan.measure_step(runner, "seat_fixture", 1, "ch2_guest_book_room", raised, zheng, zheng))["problem"]).is_empty(), "座面抬高一像素（臀部陷進座位）被抓到")
+

@@ -179,7 +179,7 @@ def ledger_xiaowei_actor() -> dict:
                          pose_reason="坐在高臺的安全座位，問父親傘要放在何處。",
                          pose_support=f"椅面 x={_XIAOWEI_SEAT_X[0]:.1f}～{_XIAOWEI_SEAT_X[1]:.1f}、y={_XIAOWEI_SEAT_Y:.1f}；"
                                       f"雙腳落在椅前腳踏 y={_XIAOWEI_FOOTREST:.1f}。")
-    seated["seat_sag"] = 0.45
+    seated["seat_sag"] = 0.43  # NE-530：臀部落在安全座位座面上（seat_contact_scan --solve 量測）
     return seated
 
 

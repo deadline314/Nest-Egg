@@ -24,12 +24,13 @@ def layers():
 
 
 def cast(*, opening):
-    egret = actor("egret", "egret", 235 if opening else 270, FLOOR, facing=1, scale=SCALE,
+    # NE-530：坐在候位長椅上，臀部在座面內（原本坐在左端外緣）。
+    egret = actor("egret", "egret", 241 if opening else 270, FLOOR, facing=1, scale=SCALE,
                   speaker="egret", weapon="", pose="sit" if opening else "idle",
                   pose_reason="鷺復原後先在亭邊坐穩。" if opening else None,
                   pose_support="骨盆落在候位椅座面，雙腳踩地。" if opening else None)
     if opening:
-        egret["seat_sag"] = 0.57
+        egret["seat_sag"] = 0.498
     others = (
         actor("rin", "rin", 309, FLOOR, facing=-1, scale=SCALE, speaker="rin", weapon=""),
         actor("banyan", "banyan", 400, FLOOR, facing=-1, scale=SCALE, speaker="banyan", weapon=""),
