@@ -5,6 +5,7 @@ extends ScenarioBase
 ## 每區存連續 4 格、燈下的走道放大 2 倍。只依賴 Level、Lamp、RainLayer 的 _time／_drift／_update，修改前後的程式都能跑。
 ## 用法：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=wet_ground [--tag=before]
 
+## 每一項：關卡 id，可加第二項指定對準哪個擺設（沒寫就對準出生點之後第一盞亮著的燈）。
 const SPOTS := [["ch1_street"], ["ch1_booth_alley"], ["ch2_harbor_street"]]
 const FRAMES := 4
 const RAIN_TIME := 120.0
@@ -19,12 +20,12 @@ func run() -> void:
 	GameState.start_new_run(GameState.difficulties[1])
 	Story.auto_skip = true
 	for spot: Array in SPOTS:
-		await _shoot(str(spot[0]), tag)
+		await _shoot(str(spot[0]), tag, StringName(spot[1]) if spot.size() > 1 else &"")
 		await finish()
 	print("WET_GROUND failures=%d" % failures)
 
 
-func _shoot(id: String, tag: String) -> void:
+func _shoot(id: String, tag: String, prop_id: StringName = &"") -> void:
 	level = Level.new()
 	level.configure(load("res://data/levels/%s.tres" % id) as LevelData)
 	add_child(level)
@@ -38,15 +39,22 @@ func _shoot(id: String, tag: String) -> void:
 	level._lighting._lightning_gap = 1.0e9
 	var spawn_x := player.global_position.x
 	var prop: Node2D = null
-	for lamp in Lamp._all:
-		if is_instance_valid(lamp) and not lamp.dead and lamp.global_position.x > spawn_x + 60.0 and (prop == null or lamp.global_position.x < prop.global_position.x):
-			prop = lamp
+	if prop_id != &"":
+		for node in get_tree().get_nodes_in_group(PropNode.GROUP):
+			if (node as Node2D).name == prop_id:
+				prop = node
+				break
+	if prop_id == &"":
+		for lamp in Lamp._all:
+			if is_instance_valid(lamp) and not lamp.dead and lamp.global_position.x > spawn_x + 60.0 and (prop == null or lamp.global_position.x < prop.global_position.x):
+				prop = lamp
 	if prop == null:
 		failures += 1
 		push_error("[WetGroundScenario] %s 找不到亮著的燈" % id)
 		return
 	var layout: LevelLayout = level._layout
-	var column := int((prop.global_position.x - 36.0) / layout.tile_size)
+	var focus_x: float = prop.global_position.x + (((prop.get(&"data") as PropData).size.x * 0.5) if prop is PropNode else 0.0)
+	var column := int((focus_x - 36.0) / layout.tile_size)
 	player.global_position = Vector2(column * layout.tile_size + 8.0, layout.floor_below(column, 4) - 2.0)
 	player.velocity = Vector2.ZERO
 	snap_camera()
@@ -63,7 +71,7 @@ func _shoot(id: String, tag: String) -> void:
 			node.process_mode = Node.PROCESS_MODE_DISABLED
 	var fixed := Camera2D.new()
 	fixed.zoom = level_camera.zoom if level_camera != null else Vector2.ONE
-	fixed.global_position = Vector2(prop.global_position.x, player.global_position.y - 70.0).round()
+	fixed.global_position = Vector2(focus_x, player.global_position.y - 70.0).round()
 	level.add_child(fixed)
 	fixed.make_current()
 	await settle(3)
@@ -88,14 +96,14 @@ func _shoot(id: String, tag: String) -> void:
 	var viewport := get_viewport()
 	var to_screen := viewport.get_final_transform() * viewport.get_canvas_transform()
 	var floor_y := player.global_position.y
-	var a := to_screen * Vector2(prop.global_position.x - 150.0, floor_y - 70.0)
-	var b := to_screen * Vector2(prop.global_position.x + 150.0, floor_y + 30.0)
+	var a := to_screen * Vector2(focus_x - 150.0, floor_y - 70.0)
+	var b := to_screen * Vector2(focus_x + 150.0, floor_y + 30.0)
 	var crop := Rect2i(Vector2i(a), Vector2i(b - a)).intersection(Rect2i(Vector2i.ZERO, images[0].get_size()))
 	for i in images.size():
-		_save(images[i], "BG-105-%s-%s-%d" % [id, tag, i])
+		_save(images[i], "BG-105-%s%s-%s-%d" % [id, "-" + String(prop_id) if prop_id != &"" else "", tag, i])
 	var zoom := images[0].get_region(crop)
 	zoom.resize(crop.size.x * 2, crop.size.y * 2, Image.INTERPOLATE_NEAREST)
-	_save(zoom, "BG-105-%s-%s-zoom" % [id, tag])
+	_save(zoom, "BG-105-%s%s-%s-zoom" % [id, "-" + String(prop_id) if prop_id != &"" else "", tag])
 	print("WET_GROUND %s %s lamp at %s crop %s" % [id, tag, prop.global_position, crop])
 
 

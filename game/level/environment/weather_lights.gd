@@ -9,7 +9,8 @@ const REFRESH := 0.25
 ## 畫面外多遠的光源還算（像素）：燈在畫面外，它的倒影與照亮的雨可能在畫面內。
 const REACH := 160.0
 
-## 每一盞：x、y、半徑、亮度（能量 × 是否開著）；顏色。只讀前 count 個。
+## 每一盞：x、y、半徑、亮度（能量 × 是否開著）；顏色（alpha 放發光體的寬度，像素：招牌、燈箱這種面光源的倒影要和它一樣寬，
+## 一般的燈是 0，倒影用預設的細寬度）。只讀前 count 個。
 static var positions := PackedVector4Array()
 static var colors := PackedColorArray()
 static var count := 0
@@ -47,7 +48,7 @@ static func update(tree: SceneTree, view: Rect2) -> int:
 			continue
 		var radius := light.texture_scale * (float(light.texture.get_width()) * 0.5 if light.texture != null else 64.0)
 		positions[count] = Vector4(at.x, at.y, radius, light.energy)
-		colors[count] = light.color
+		colors[count] = Color(light.color, source_width(light))
 		count += 1
 		if count >= MAX:
 			break
@@ -60,3 +61,13 @@ static func reset() -> void:
 	_next_refresh = 0.0
 	_frame = -1
 	count = 0
+
+
+## 發光體本身的寬度（像素）：掛在擺設上的光（直式招牌、燈箱、販賣機）用擺設的寬度，霓虹招牌用招牌的寬度，其他（燈）是 0。
+static func source_width(light: PointLight2D) -> float:
+	var owner := light.get_parent()
+	if owner is PropNode and (owner as PropNode).data != null:
+		return (owner as PropNode).data.size.x
+	if owner is NeonSign:
+		return (owner as NeonSign)._size.x
+	return 0.0
