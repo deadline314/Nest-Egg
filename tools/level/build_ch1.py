@@ -611,11 +611,11 @@ def pawnshop_shell(a):
     # 店面（NE-462 重做，對齊過場舞台 ch1_pawnshop_front）：深色木牆、兩側到頂的押品架、中間一條長木櫃台與黃銅收銀機，前門在右。
     # 進門左手的押品牆貼滿手寫標籤（懷錶、雨衣都在架上，船錢罐擺在牆頂），中間是鎖著的地下室門與牆上的舊樂器，
     # 櫃台上掛老 K 的規矩「什麼都收，不收命」；右邊是改槍工作檯（上方掛工具板）、另一面押品架、接漏水的桶與寄物箱，
-    # 傘桶在前門旁的牆角（禾的規矩：借傘不用還）。
+    # 傘桶在櫃台與前門之間、往前門的路上（禾的規矩：借傘不用還）。
     a.prop('pawnshop_front__tag_wall', 33)
     a.prop('pawnshop_front__fare_jar', 37, dy=-100, support='prop', support_id='pawnshop_front__tag_wall', support_x=33)
-    # 地下室的門在廚房（故事線：第一章結尾老 K 走向廚房裡的地下室門，門縫透出一條光）。
-    a.prop('basement_door__locked_iron_door', 104)
+    # 地下室的鐵門在櫃台左端的後牆（對齊過場舞台；第一章結尾老 K 從廚房走回店面，從這扇門下去）。
+    a.prop('basement_door__locked_iron_door', 42)
     a.prop('pawnshop_front__wall_instruments', 46, y=16, support='wall')
     a.prop('pawnshop_front__counter_register', 52)
     a.prop('pawnshop_front__locked_ledger_box', 53, dy=-36)
@@ -623,9 +623,9 @@ def pawnshop_shell(a):
     a.prop('pawnshop_front__arms_workbench', 61)
     a.prop('radio_workbench__pegboard_tools', 61, y=15, support='wall')   # 工作檯上方的工具板：一看就是改槍的角落
     a.prop('pawnshop_front__tag_wall', 66, flip=True)   # 右側的押品架（舞台兩側都是到頂的貨架）
-    a.prop('pawnshop_front__leak_bucket', 69)
+    a.prop('pawnshop_front__leak_bucket', 67)
     a.prop('pawnshop_front__crate_pile', 71)
-    a.prop('harbor_street__umbrella_stand', 79)   # 前門旁的牆角；離前門要五格，傘桶與開門的互動才不重疊
+    a.prop('harbor_street__umbrella_stand', 69)   # 櫃台與前門之間、往前門的路上（對齊過場舞台，凜走向前門會經過）；離前門五格，互動範圍才不重疊
     # 燈跟著要看的東西（NE-462）：押品牆、收押櫃台、工作檯與前門；中間留暗，焦點才跳得出來。
     for x in (36, 54, 62, 73):
         a.lamp(x, 13)
@@ -656,13 +656,13 @@ def build_pawnshop():
     a.stand(36, 'ⓡ')
     a.stand(48, 'ⓖ')
     a.stand(38, 'ⓕ')
-    a.stand(105, 'K')
+    a.stand(43, 'K')
     a.stand(56, 'V')
     a.stand(53, '⒧')
     a.stand(71, 't')
     a.stand(67, 'c')
     a.stand(74, 'F')
-    a.stand(79, '⒰')
+    a.stand(69, '⒰')
     # 後空地（教學）x=1～30
     # BG-22：移動、跳、射擊、近戰、格擋、衝刺都在序章練過；後空地只留序章沒教的換彈與落下平台。
     # NE-462：換彈與落下平台不立看板（資訊減法 NE-510）：信用點放在單向平台正下方，站在平台上看得到、值得跳下去拿。
