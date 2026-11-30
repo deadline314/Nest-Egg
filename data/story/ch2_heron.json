@@ -3214,13 +3214,8 @@
       48.5
      ],
      "angle": 1.5707963267948966,
-     "time": 0.25,
+     "time": 0.0,
      "wait": true
-    },
-    {
-     "do": "prop_visible",
-     "id": "watcher_black_umbrella",
-     "visible": true
     },
     {
      "do": "prop_hold",
@@ -3272,16 +3267,21 @@
      "hand": "front",
      "space": "actor",
      "to": [
-      0.0,
-      -20.0
+      -4.0,
+      -14.0
      ],
      "contact": [
       75.5,
       48.5
      ],
      "angle": 1.5707963267948966,
-     "time": 0.25,
+     "time": 0.35,
      "wait": true
+    },
+    {
+     "do": "sfx",
+     "id": "pickup",
+     "volume": -26
     },
     {
      "do": "prop_visible",
@@ -3983,6 +3983,11 @@
      "en": "I came to find a stall, not to extend a loan. If you keep my application on hold, I'll keep coming back."
     },
     {
+     "do": "face",
+     "id": "ali",
+     "dir": -1
+    },
+    {
      "do": "say",
      "speaker": "ali",
      "text": "你先問我，好嗎？",
@@ -4061,7 +4066,7 @@
       300,
       330
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "speaker": "ali"
@@ -4158,7 +4163,7 @@
       300,
       330
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "speaker": "ali"
@@ -4255,7 +4260,7 @@
       300,
       330
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "speaker": "ali"
@@ -4318,7 +4323,7 @@
       300,
       330
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "speaker": "ali"
@@ -4417,7 +4422,7 @@
       300,
       330
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "speaker": "ali"
@@ -4545,7 +4550,7 @@
       300,
       330
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "speaker": "ali"
@@ -4773,7 +4778,7 @@
       300,
       330
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "speaker": "ali"
@@ -4842,7 +4847,7 @@
       300,
       330
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "speaker": "ali"
@@ -4909,7 +4914,7 @@
       300,
       330
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "speaker": "ali"
@@ -4985,7 +4990,7 @@
       300,
       330
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "speaker": "ali"
@@ -5090,7 +5095,7 @@
       300,
       330
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "speaker": "ali"
@@ -5183,7 +5188,7 @@
       300,
       330
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "speaker": "ali"
@@ -10518,7 +10523,7 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      282.0,
+      289.0,
       216.0
      ],
      "time": 0.7,
@@ -10583,8 +10588,8 @@
      "id": "egret",
      "hand": "back",
      "to": [
-      259.0,
-      232.0
+      269.0,
+      226.0
      ],
      "time": 0.5,
      "wait": true,
@@ -10672,8 +10677,8 @@
       "egret_closed_umbrella": {
        "angle": 0.0,
        "pos": [
-        258.5,
-        277.33
+        268.5,
+        271.33
        ]
       },
       "egret_equipment_bag": {
@@ -13737,8 +13742,8 @@
      "hand": "front",
      "space": "actor",
      "to": [
-      0,
-      -96
+      -11,
+      -98
      ],
      "contact": [
       96.5,
