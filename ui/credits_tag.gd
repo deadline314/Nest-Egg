@@ -1,6 +1,6 @@
 class_name CreditsTag
 extends Control
-## 信用點讀數：黃色晶片圖示與餘額；動態提示受顯示設定控制。
+## 信用點讀數（NE-511）：外文小標「CREDITS」、金色晶片圖示與等寬數字餘額；增加時數字滾動、閃白，減少時閃危險色。
 
 const SIZE := Vector2(110, 16)
 const COUNT_TIME := 0.45
@@ -64,6 +64,8 @@ func _sync_display() -> void:
 func _process(delta: float) -> void:
 	_flash = maxf(0.0, _flash - delta / FLASH_TIME)
 	if _shown < float(_value):
+		if roundi(_shown) != roundi(minf(float(_value), _shown + maxf(1.0, float(_value) - _shown) * delta / COUNT_TIME * 2.0)):
+			UiCue.fire(&"ui_value_tick", self)
 		_shown = minf(float(_value), _shown + maxf(1.0, float(_value) - _shown) * delta / COUNT_TIME * 2.0)
 	if _flash <= 0.0 and is_equal_approx(_shown, float(_value)):
 		_shown = float(_value)
@@ -75,10 +77,18 @@ func _draw() -> void:
 	var font := UiKit.special_font(&"readout")
 	var text := "%d" % roundi(_shown)
 	var text_width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY).x
-	var color := Palette.NEON_YELLOW.lerp(_flash_color, _flash)
+	var gold := UiStyle.color(&"objective")
+	var color := UiStyle.color(&"ink").lerp(_flash_color, _flash)
 	draw_string(font, Vector2(SIZE.x - text_width, 12), text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, color)
-	# 晶片圖示：切角的小方塊，中間一個點。
-	var origin := Vector2(SIZE.x - text_width - 16.0, 2.0)
-	var box := ChamferBox.make(Color(Palette.NEON_YELLOW, 0.25), Palette.NEON_YELLOW, 2)
-	box.draw(get_canvas_item(), Rect2(origin, Vector2(11, 11)))
-	draw_rect(Rect2(origin + Vector2(4, 4), Vector2(3, 3)), Palette.NEON_YELLOW)
+	# 晶片圖示：右下切角的小方塊，中間一個點（金色＝價值）。
+	var origin := Vector2(SIZE.x - text_width - 15.0, 2.0)
+	var chip := PackedVector2Array([origin, origin + Vector2(10, 0), origin + Vector2(10, 7), origin + Vector2(7, 10), origin + Vector2(0, 10)])
+	draw_colored_polygon(chip, Color(gold, 0.22))
+	chip.append(origin)
+	draw_polyline(chip, gold, 1.0)
+	draw_rect(Rect2(origin + Vector2(4, 4), Vector2(2, 2)), gold)
+	# 外文小標：儀表的刻字，拿掉也讀得懂。
+	var kicker_font := Typography.font(&"label")
+	var kicker_size := UiKit.role_size(&"label")
+	var kicker_w := kicker_font.get_string_size("CREDITS", HORIZONTAL_ALIGNMENT_LEFT, -1, kicker_size).x
+	draw_string(kicker_font, Vector2(origin.x - 5.0 - kicker_w, 11), "CREDITS", HORIZONTAL_ALIGNMENT_LEFT, -1, kicker_size, UiStyle.color(&"muted"))

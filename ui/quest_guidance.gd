@@ -18,7 +18,6 @@ const COPY := {
 const TRACKER_WIDTH := 208.0
 const TRACKER_POSITION := Vector2(12, 28)
 const FRAMING_MARGIN := 8.0
-const REVEAL_TIME := 0.16
 ## 武器欄右緣（640×360 設計座標）；方向箭頭在這個範圍內時不壓到武器欄。
 const WEAPON_BAR_RIGHT := 160.0
 ## 目標列恢復顯示時的淡入時間（秒）。
@@ -129,6 +128,9 @@ func _process(delta: float) -> void:
 	var target_alpha := 0.0 if yielding else (1.0 if _idle < 5 or not Settings.get_hud_auto_hide() else 0.4)
 	if HudRules.value("objective") == "contextual":
 		target_alpha = 0.0 if yielding or not _contextual_wanted(delta) else 1.0
+		# 從收起到出現：掃描線由左往右拉開（UI_SYSTEM.md 的進場）。
+		if target_alpha > 0.0 and _row.modulate.a <= 0.01:
+			_pulse_row()
 	_row.modulate.a = target_alpha if yielding or Settings.get_reduce_ui_motion() else move_toward(_row.modulate.a, target_alpha, delta / YIELD_FADE)
 	_update_arrow()
 
@@ -228,6 +230,8 @@ func _refresh_target() -> void:
 	var pinned := not quest_id.is_empty() and quest_id == state.pinned_id
 	var key := "%s/%s/%s" % [quest_id, step.get("complete_flag", ""), pinned]
 	if key != _goal_key:
+		if not _goal_key.is_empty() and not step.is_empty():
+			UiCue.fire(&"ui_quest_update", self)
 		_goal_key = key
 		_idle = 0
 		_show_left = HudRules.timing("objective_seconds")
@@ -242,7 +246,8 @@ func _refresh_target() -> void:
 		if _row.tooltip_text != hover:
 			_row.tooltip_text = hover
 		var category := "pinned" if pinned else str(_target.get("kind", "main"))
-		_row.set_category(_text(category), Palette.MAGENTA if pinned else Palette.CYAN)
+		# 目標與價值用金色，支線用青色（UI_SYSTEM.md 的色彩角色）。
+		_row.set_category(_text(category), UiStyle.color(&"accent") if category == "side" else UiStyle.color(&"objective"))
 
 
 ## Only the contents and accent animate, inside a fixed reading rectangle.
@@ -254,7 +259,7 @@ func _pulse_row() -> void:
 		return
 	_row.reveal = 0.0
 	_pulse = create_tween()
-	_pulse.tween_property(_row, "reveal", 1.0, REVEAL_TIME).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	UiStyle.ease_tween(_pulse.tween_property(_row, "reveal", 1.0, UiStyle.duration("emphasis") if _row.modulate.a > 0.5 else UiStyle.duration("enter")), &"out")
 
 
 func _stop_reveal() -> void:
@@ -377,12 +382,15 @@ func _enabled(key: String) -> bool:
 	return raw if raw is bool else true
 
 
-## Compact edge tracker built from the same typography and palette as the journal.
+## 任務列（NE-511）：全像儀表框（UiStyle.panel），三層字——外文小標「OBJECTIVE」、分類、目標一句；
+## 金色菱形是目標記號。出現時由左往右掃描拉開。
 class ObjectiveRow extends MarginContainer:
+	const KICKER := "OBJECTIVE"
 	var label: Label
 	var _category: Label
+	var _kicker: Label
 	var _copy: VBoxContainer
-	var _accent := Palette.CYAN
+	var _accent := Palette.WARNING
 	var reveal := 1.0:
 		set(value):
 			reveal = value
@@ -400,9 +408,17 @@ class ObjectiveRow extends MarginContainer:
 		_copy.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_copy.add_theme_constant_override(&"separation", 2)
 		add_child(_copy)
+		var header := HBoxContainer.new()
+		header.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		header.add_theme_constant_override(&"separation", 6)
+		_copy.add_child(header)
 		_category = UiKit.label("", UiKit.FS_CAPTION, _accent)
 		_category.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_copy.add_child(_category)
+		_category.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		header.add_child(_category)
+		_kicker = UiKit.styled(KICKER, &"label", UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_RIGHT)
+		_kicker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		header.add_child(_kicker)
 		label = UiKit.label("", UiKit.FS_BODY, Palette.WHITE)
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -425,14 +441,7 @@ class ObjectiveRow extends MarginContainer:
 			queue_redraw()
 
 	func _draw() -> void:
-		var cut := 7.0
-		var base := PackedVector2Array([Vector2.ZERO, Vector2(size.x, 0), Vector2(size.x, size.y - cut),
-			Vector2(size.x - cut, size.y), Vector2(0, size.y)])
-		draw_colored_polygon(base, Color(UiTheme.PANEL_BODY, 0.96))
-		draw_line(Vector2(0, 0.5), Vector2(size.x, 0.5), Color(UiTheme.PANEL_EDGE, 0.75))
-		draw_line(Vector2(size.x, size.y - cut), Vector2(size.x - cut, size.y), Color(UiTheme.PANEL_EDGE, 0.8))
-		draw_rect(Rect2(0, 0, 1, size.y * lerpf(0.33, 1.0, reveal)), Color(_accent, 0.86))
-		var center := Vector2(9.5, _category.position.y + _copy.position.y + _category.size.y * 0.5)
-		var mark := PackedVector2Array([center + Vector2(0, -3), center + Vector2(3, 0), center + Vector2(0, 3),
-			center + Vector2(-3, 0), center + Vector2(0, -3)])
-		draw_polyline(mark, _accent, 1.0, true)
+		UiStyle.panel(self, Rect2(Vector2.ZERO, size), &"objective" if _accent == UiStyle.color(&"objective") else &"accent", 1.0, false, lerpf(0.0, 1.0, reveal) if reveal < 1.0 else 1.0)
+		var center := Vector2(9.5, _category.get_parent().position.y + _copy.position.y + _category.size.y * 0.5)
+		var mark := PackedVector2Array([center + Vector2(0, -3), center + Vector2(3, 0), center + Vector2(0, 3), center + Vector2(-3, 0)])
+		draw_colored_polygon(mark, Color(_accent, reveal))

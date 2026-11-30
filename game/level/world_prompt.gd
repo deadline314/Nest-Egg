@@ -47,7 +47,8 @@ const REJECT_SWINGS := 3.0
 		_refresh_text()
 @export var radius: float = 48.0
 @export var offset: Vector2 = Vector2(0, -34)
-@export var keycaps := false:
+## 佔位符畫成按鍵帽（NE-511 起所有提示都是，鍵鼠與手把同一個樣子）；關掉時退回純文字。
+@export var keycaps := true:
 	set(value):
 		keycaps = value
 		_refresh_text()
@@ -380,9 +381,8 @@ func _draw() -> void:
 		var origin := _text_baseline + nudge + Vector2(segment["x"], segment["y"] + CAP_PADDING.y)
 		if segment["cap"]:
 			var cap := Rect2(rect.position + PADDING + Vector2(segment["x"], segment["y"]), Vector2(segment["w"], _line_height))
-			draw_rect(cap, Color(CAP_FILL, ink))
-			draw_line(Vector2(cap.position.x, cap.end.y), cap.end, Color(CAP_EDGE, ink), 1.0)
-			origin.x += CAP_PADDING.x
+			Keycap.draw(self, cap, segment["text"], _font, _font_size, ink)
+			continue
 		draw_string(_font, origin, segment["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size, Color(Palette.UI_TEXT, ink))
 
 

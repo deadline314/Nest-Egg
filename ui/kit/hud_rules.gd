@@ -96,6 +96,25 @@ static func mark_taught(id: String) -> void:
 		Settings.set_value(TAUGHT_SECTION, id, true)
 
 
+## 只教一次的介面提示的字（data/ui/ui_hints.json，故事線寫）：目前語言，缺語言退回中文；找不到時記錄位置並回傳空字串（不顯示）。
+const HINTS_PATH := "res://data/ui/ui_hints.json"
+static var _hints: Dictionary = {}
+
+
+static func hint_text(id: String) -> String:
+	if _hints.is_empty():
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(HINTS_PATH))
+		_hints = (parsed as Dictionary).get("hints", {}) if parsed is Dictionary else {}
+		if _hints.is_empty():
+			push_error("[HudRules] %s：讀不到或缺少 hints 物件，只教一次的提示都不顯示。" % HINTS_PATH)
+			_hints = {"_empty": {}}
+	var entry: Variant = _hints.get(id)
+	if not entry is Dictionary:
+		push_error("[HudRules] %s hints.%s：沒有這個提示。" % [HINTS_PATH, id])
+		return ""
+	return str((entry as Dictionary).get(Story.language, (entry as Dictionary).get("zh", "")))
+
+
 static func _rules() -> Dictionary:
 	if _data.is_empty():
 		var text := FileAccess.get_file_as_string(PATH)

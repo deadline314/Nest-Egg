@@ -91,7 +91,7 @@ func _ready() -> void:
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	_root.add_child(shade)
 
-	var menu := UiPanel.new(_text("title"))
+	var menu := UiPanel.new(_text("title"), Palette.CYAN, "Paused")
 	# 右上留給計時器，放大文字時也保留完整進度面板。
 	menu.position = Vector2(36, 28)
 	menu.custom_minimum_size = Vector2(190, 0)
@@ -115,7 +115,7 @@ func _ready() -> void:
 	menu.body.add_child(_add_action("retry", _on_retry))
 	menu.body.add_child(_add_action("menu", _on_menu))
 
-	var info := UiPanel.new(_text("progress"), Palette.NEON_YELLOW)
+	var info := UiPanel.new(_text("progress"), UiStyle.color(&"objective"), "Status")
 	info.position = Vector2(250, 28)
 	info.custom_minimum_size = Vector2(354, 0)
 	_root.add_child(info)
@@ -262,7 +262,7 @@ func open() -> void:
 	GameplayLock.set_base_paused(true)
 	UiKit.set_cursor_visible(true)
 	_root.visible = true
-	Sfx.play(&"ui_confirm", -8.0, 0.0)
+	UiCue.fire(&"ui_panel_open", self)
 	_refresh_info()
 	_resume_button.grab_focus()
 	UiMotion.stagger_in([_menu_panel, _info_panel], 0.08, 16.0)
@@ -284,7 +284,7 @@ func close() -> void:
 		_codex.queue_free()
 		_codex = null
 	if _root.visible:
-		Sfx.play(&"ui_cancel", -8.0, 0.0)
+		UiCue.fire(&"ui_panel_close", self)
 	_root.visible = false
 	InputBindings.clear_held_inputs()
 	GameplayLock.set_base_paused(false)

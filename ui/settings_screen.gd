@@ -200,6 +200,7 @@ func _ready() -> void:
 	_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_tabs.tab_changed.connect(func(tab: int) -> void:
 		_cancel_capture()
+		UiCue.fire(&"ui_tab", self)
 		# 新分頁從移動的方向短距離滑入（往右翻＝從右邊進來）。
 		var direction := 1.0 if tab > _shown_tab else -1.0
 		_shown_tab = tab
@@ -302,7 +303,7 @@ func _on_volume_changed(value: float, bus: StringName) -> void:
 	Settings.set_volume(bus, value / 100.0)
 	_update_volume_label(bus)
 	# 試聽：用介面音效讓玩家立刻聽到差異。
-	Sfx.play(&"ui_confirm", -6.0, 0.0)
+	UiCue.fire(&"ui_confirm")
 
 
 func _update_volume_label(bus: StringName) -> void:
@@ -332,7 +333,7 @@ func _build_display_tab() -> Control:
 	_fullscreen.button_pressed = Settings.get_fullscreen()
 	_fullscreen.toggled.connect(func(on: bool) -> void:
 		Settings.set_fullscreen(on)
-		Sfx.play(&"ui_confirm", -6.0, 0.0))
+		UiCue.fire(&"ui_confirm"))
 	box.add_child(_fullscreen)
 	box.add_child(_build_story_language_row())
 	Settings.display_changed.connect(_sync_fullscreen)
@@ -344,7 +345,7 @@ func _build_display_tab() -> Control:
 	_hud_auto_hide.button_pressed = Settings.get_hud_auto_hide()
 	_hud_auto_hide.toggled.connect(func(on: bool) -> void:
 		Settings.set_hud_auto_hide(on)
-		Sfx.play(&"ui_confirm", -6.0, 0.0))
+		UiCue.fire(&"ui_confirm"))
 	box.add_child(_hud_auto_hide)
 	_hud_full = CheckButton.new()
 	_hud_full.text = _text("hud_full")
@@ -353,7 +354,7 @@ func _build_display_tab() -> Control:
 	_hud_full.button_pressed = Settings.get_hud_density() == HudRules.FULL
 	_hud_full.toggled.connect(func(on: bool) -> void:
 		Settings.set_hud_density(HudRules.FULL if on else HudRules.MINIMAL)
-		Sfx.play(&"ui_confirm", -6.0, 0.0))
+		UiCue.fire(&"ui_confirm"))
 	box.add_child(_hud_full)
 	for key: String in ["quest_objective", "quest_arrows"]:
 		var toggle := CheckButton.new()
@@ -375,7 +376,7 @@ func _build_display_tab() -> Control:
 	_reduce_flashes.button_pressed = Settings.get_reduce_flashes()
 	_reduce_flashes.toggled.connect(func(on: bool) -> void:
 		Settings.set_reduce_flashes(on)
-		Sfx.play(&"ui_confirm", -6.0, 0.0))
+		UiCue.fire(&"ui_confirm"))
 	box.add_child(_reduce_flashes)
 	_reduce_ui_motion = CheckButton.new()
 	_reduce_ui_motion.text = _text("reduce_motion")
@@ -384,7 +385,7 @@ func _build_display_tab() -> Control:
 	_reduce_ui_motion.button_pressed = Settings.get_reduce_ui_motion()
 	_reduce_ui_motion.toggled.connect(func(on: bool) -> void:
 		Settings.set_reduce_ui_motion(on)
-		Sfx.play(&"ui_confirm", -6.0, 0.0))
+		UiCue.fire(&"ui_confirm"))
 	box.add_child(_reduce_ui_motion)
 	_dash_silhouettes = CheckButton.new()
 	_dash_silhouettes.text = _text("afterimages")
@@ -393,7 +394,7 @@ func _build_display_tab() -> Control:
 	_dash_silhouettes.button_pressed = Settings.get_dash_silhouettes()
 	_dash_silhouettes.toggled.connect(func(on: bool) -> void:
 		Settings.set_dash_silhouettes(on)
-		Sfx.play(&"ui_confirm", -6.0, 0.0))
+		UiCue.fire(&"ui_confirm"))
 	box.add_child(_dash_silhouettes)
 	Settings.display_changed.connect(_sync_dash_silhouettes)
 	tree_exiting.connect(func() -> void: Settings.display_changed.disconnect(_sync_dash_silhouettes))
@@ -404,7 +405,7 @@ func _build_display_tab() -> Control:
 	_smooth_font.button_pressed = Settings.get_ui_font() == "smooth"
 	_smooth_font.toggled.connect(func(on: bool) -> void:
 		Settings.set_ui_font("smooth" if on else "pixel")
-		Sfx.play(&"ui_confirm", -6.0, 0.0))
+		UiCue.fire(&"ui_confirm"))
 	box.add_child(_smooth_font)
 	var text_row := HBoxContainer.new()
 	var text_label := UiKit.label(_text("text_scale"))
@@ -441,7 +442,7 @@ func _build_display_tab() -> Control:
 	_skip_cutscenes.button_pressed = Settings.get_skip_cutscenes()
 	_skip_cutscenes.toggled.connect(func(on: bool) -> void:
 		Settings.set_skip_cutscenes(on)
-		Sfx.play(&"ui_confirm", -6.0, 0.0))
+		UiCue.fire(&"ui_confirm"))
 	box.add_child(_skip_cutscenes)
 	for entry: Array in FEEL_ROWS:
 		var copy_key := "feel_" + String(entry[0])
@@ -456,7 +457,7 @@ func _build_display_tab() -> Control:
 	_zoom_pulse.button_pressed = Settings.get_zoom_pulse()
 	_zoom_pulse.toggled.connect(func(on: bool) -> void:
 		Settings.set_zoom_pulse(on)
-		Sfx.play(&"ui_confirm", -6.0, 0.0))
+		UiCue.fire(&"ui_confirm"))
 	box.add_child(_zoom_pulse)
 	_damage_numbers = CheckButton.new()
 	_damage_numbers.text = _text("damage_numbers")
@@ -465,7 +466,7 @@ func _build_display_tab() -> Control:
 	_damage_numbers.button_pressed = Settings.get_damage_numbers()
 	_damage_numbers.toggled.connect(func(on: bool) -> void:
 		Settings.set_damage_numbers(on)
-		Sfx.play(&"ui_confirm", -6.0, 0.0))
+		UiCue.fire(&"ui_confirm"))
 	box.add_child(_damage_numbers)
 	ScrollCue.attach(scroll)
 	return scroll
@@ -890,7 +891,7 @@ func _finish_capture(swapped: StringName) -> void:
 	if swapped != &"":
 		message += _text("binding_swapped") % InputBindings.action_label(swapped)
 	_set_status(message, Palette.CYAN)
-	Sfx.play(&"ui_confirm", -6.0, 0.0)
+	UiCue.fire(&"ui_confirm")
 
 
 # ---------------------------------------------------------------------------

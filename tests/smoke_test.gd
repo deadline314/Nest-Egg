@@ -95,7 +95,7 @@ func _suites() -> Array[TestSuite]:
 		Chapter2Suite.new(self), UiKitSuite.new(self), PresentationSuite.new(self), TransitionSuite.new(self), UiScreensSuite.new(self), CutsceneSuite.new(self), EnvironmentSuite.new(self), AmmoIconsSuite.new(self), AmmoTraySuite.new(self), CombatHudSuite.new(self), ChapterCutscenesSuite.new(self),
 		NpcSuite.new(self), NpcAnimationSuite.new(self), NpcLifeSuite.new(self), EyeBlinkSuite.new(self), RigActionsSuite.new(self), EnemyVfxSuite.new(self), StoryLintSuite.new(self), StoryContentSuite.new(self), DeathReactionSuite.new(self), DeathFlowSuite.new(self), ContinuitySuite.new(self), PacingSuite.new(self), SceneSanitySuite.new(self), MapBubblesSuite.new(self), DialogueVoiceSuite.new(self), AttackTokensSuite.new(self), EncounterSuite.new(self), EconomySuite.new(self), ExposureSuite.new(self), HitReactionSuite.new(self), PostureSuite.new(self), AnimAuditSuite.new(self), RigMeshSuite.new(self), PoseMeshSuite.new(self), ProtagonistMotionSuite.new(self), LocomotionSuite.new(self), PhoneBoothSuite.new(self), BossRespawnSuite.new(self), DressingSuite.new(self), PartCreatureSuite.new(self), ChainCreatureSuite.new(self), ExoticEnemiesSuite.new(self), Chapter2ExpansionSuite.new(self), Chapter2ArtSuite.new(self), FeelSuite.new(self), MeleeSuite.new(self), MeleeWeaponsSuite.new(self), StrikeEnemiesSuite.new(self), FxUpgradesSuite.new(self), FxMeleePickupsSuite.new(self), FeelLabSuite.new(self), InputFeelSuite.new(self), FeelToolsSuite.new(self), AudioSuite.new(self), MusicSuite.new(self), ReloadCuesSuite.new(self), SoundLabSuite.new(self), ClipEditorSuite.new(self), ApplyPanelSuite.new(self), LayerOrderSuite.new(self), SoundStageSuite.new(self), StageCoverageWeaponsSuite.new(self), StageCoverageCharactersSuite.new(self), StageCoverageWorldSuite.new(self), DevMenuSuite.new(self),
 		CharactersSuite.new(self), preload("res://tests/suite/test_enforcer_art_delivery.gd").new(self), ReconEnemiesSuite.new(self), HeavyEnemiesSuite.new(self), AssaultEnemiesSuite.new(self),
-		QuestMapSuite.new(self), ReadabilityTargetsSuite.new(self), WorldPromptSuite.new(self), HudDeclutterSuite.new(self), AreasSuite.new(self), Chapter1EnemiesSuite.new(self), Chapter2EnemiesSuite.new(self), ChapterReadyEnemiesSuite.new(self), FloodPitSuite.new(self), Chapter1MapSuite.new(self), ThrowablesSuite.new(self), Chapter2StorySuite.new(self), Chapter3StorySuite.new(self), Chapter3EnemiesSuite.new(self), Chapter4StorySuite.new(self),
+		QuestMapSuite.new(self), ReadabilityTargetsSuite.new(self), WorldPromptSuite.new(self), HudDeclutterSuite.new(self), UiStyleSuite.new(self), AreasSuite.new(self), Chapter1EnemiesSuite.new(self), Chapter2EnemiesSuite.new(self), ChapterReadyEnemiesSuite.new(self), FloodPitSuite.new(self), Chapter1MapSuite.new(self), ThrowablesSuite.new(self), Chapter2StorySuite.new(self), Chapter3StorySuite.new(self), Chapter3EnemiesSuite.new(self), Chapter4StorySuite.new(self),
 	]
 
 
@@ -112,6 +112,8 @@ func _run_suites(only: String) -> void:
 		var suite_name := str(suite.get_script().get_global_name())
 		if only == "" or wanted.has(suite_name):
 			var started := Time.get_ticks_msec()
+			# 「教過一次」的紀錄（NE-510）不跨套件：每個套件都從沒看過任何提示的玩家開始。
+			Settings.erase_section(HudRules.TAUGHT_SECTION)
 			await suite.run()
 			# 平行執行器用這行時間把套件平均分給各個程序。
 			print("SUITE_TIME %s %.1f" % [suite_name, float(Time.get_ticks_msec() - started) / 1000.0])

@@ -32,10 +32,10 @@ func _init() -> void:
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		# 每行只和文字一樣寬，靠右對齊信用點。
 		row.size_flags_horizontal = Control.SIZE_SHRINK_END
-		# 一般通知的樣式（青色細框、一般文字色）：黃色在泛光下偏橘紅，看起來像警告（NE-433）。
-		var style := ChamferBox.make(Color(Palette.UI_PANEL, 0.8), Color(Palette.CYAN, 0.45), 2, 1)
-		style.bevel = false
-		style.margins(6, 1, 6, 1)
+		# 儀表框（NE-511）：新取得的東西是「價值」，左緣重點邊用金色；字維持一般文字色（整行金字在泛光下偏橘，像警告，NE-433）。
+		var style := UiTheme.surface(UiStyle.color(&"objective"), Color(UiStyle.color(&"panel"), UiStyle.value("frame", "panel_alpha")), 4)
+		style.rail_drop = 12.0
+		style.margins(7, 1, 7, 1)
 		row.add_theme_stylebox_override(&"panel", style)
 		row.label = UiKit.label("", UiKit.FS_BODY, Palette.UI_TEXT)
 		row.add_child(row.label)
@@ -69,6 +69,7 @@ func push(text: String) -> void:
 	text = text.strip_edges()
 	if text.is_empty():
 		return
+	UiCue.fire(&"ui_pickup", self)
 	for row in _rows:
 		if row.visible and row.base_text == text:
 			row.repeats += 1

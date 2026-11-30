@@ -27,20 +27,20 @@ func _init() -> void:
 
 
 func _on_pressed() -> void:
-	Sfx.play(&"ui_confirm", -6.0, 0.0)
+	UiCue.fire(&"ui_confirm")
 	if Settings.get_reduce_flashes() or Settings.get_reduce_ui_motion():
 		return
 	_tween_property(&"_flash", 1.0, 0.0, FLASH_TIME, true)
 
 
 func _on_selected() -> void:
-	Sfx.play(&"ui_move", -14.0, 0.0)
+	UiCue.fire(&"ui_cursor")
 	_update_marker()
 
 
 func _on_hover() -> void:
 	if not disabled and not has_focus():
-		Sfx.play(&"ui_move", -18.0, 0.0)
+		UiCue.fire(&"ui_cursor")
 	_update_marker()
 
 
