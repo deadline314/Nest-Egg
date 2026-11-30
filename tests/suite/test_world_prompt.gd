@@ -262,6 +262,19 @@ func _test_keycaps() -> void:
 	for segment in taught._segments:
 		widths_fit = widths_fit and segment["x"] + segment["w"] <= taught._box.size.x - WorldPrompt.PADDING.x * 2.0 + 0.5
 	check(widths_fit, "the keycaps and words fit inside the prompt box")
+	# ST-66：兩句以上的教學看板在句號處換行，句尾的句號不單獨掉到下一行。
+	check(WorldPrompt.sentences("{reload} 換彈。想從平台往下跳，按住 {move_down} 再按 {jump}。") == PackedStringArray(["{reload} 換彈。", "想從平台往下跳，按住 {move_down} 再按 {jump}。"])
+			and WorldPrompt.sentences("{reload} reloads. Hold {move_down} and press {jump}.") == PackedStringArray(["{reload} reloads.", "Hold {move_down} and press {jump}."])
+			and WorldPrompt.sentences("{interact} 交談") == PackedStringArray(["{interact} 交談"]),
+			"teaching prompts split into sentences at full stops, never after the last one")
+	var two := _spawn_prompt(stage, 400.0, "{reload} 換彈。想從平台往下跳，按住 {move_down} 再按 {jump}。")
+	two.keycaps = true
+	await frames(1)
+	var second_start: Array = two._segments.filter(func(segment: Dictionary) -> bool: return segment["text"].begins_with("想從平台"))
+	check(not second_start.is_empty() and second_start[0]["x"] == 0.0 and second_start[0]["y"] > 0.0,
+			"the second sentence of a teaching board starts its own line")
+	var lone_marks := two._segments.filter(func(segment: Dictionary) -> bool: return not segment["cap"] and segment["text"].length() <= 1 and segment["x"] == 0.0)
+	check(lone_marks.is_empty(), "a trailing full stop never sits alone at the start of a line: %s" % [two._segments])
 	var keyboard_label: String = caps[0]["text"] if not caps.is_empty() else ""
 	InputBindings._set_device(true, 0)
 	await frames(1)
