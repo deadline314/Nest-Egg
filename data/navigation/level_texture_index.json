@@ -1711,7 +1711,7 @@
 		},
 		"res://data/levels/ch2_loading.tres": {
 			"layout": "res://data/levels/ch2_loading_map.json",
-			"level_sha256": "5d58a05d83869b5c6b21296a627fb195f7804da2c004c55301f31f2aa1cc20dc",
+			"level_sha256": "ca86b5d96e637b89ab85b503df0fbb330b7353e398c1fe5efdccbf5884573a9f",
 			"layout_sha256": "8c7c87312b1884800ecfa92bbba2b997b19e8e802a2aac94ca115e412765a4cc",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__pole_wire_knot.png": true,
@@ -1849,7 +1849,7 @@
 		},
 		"res://data/levels/ch2_lounge_front.tres": {
 			"layout": "res://data/levels/ch2_lounge_front_map.json",
-			"level_sha256": "ed81d08201857c69ad84c1261919007240a511aacd7ed27695a861a49745038e",
+			"level_sha256": "7e4bd959dffc7f23a322c83b7f1bca4762158d1215324893af3533fbc7c44630",
 			"layout_sha256": "dcf239ec4f381a7bb1bc22dddb71691a15da40cd8636bb872a1ef673f656ecec",
 			"paths": {
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__commission_terminal.png": true,
@@ -1940,7 +1940,7 @@
 		},
 		"res://data/levels/ch2_market.tres": {
 			"layout": "res://data/levels/ch2_market_map.json",
-			"level_sha256": "3341dd129b68606373714d535e696e81fb756814a453a2040915720ff8942ac3",
+			"level_sha256": "2f837ac7266b39006e0fededef7564df27f6d9ba169553bf17b559230c4df12e",
 			"layout_sha256": "21bfe49a3de5e0c4fcff83c96f4ac4d807860c5cc99bc327f891f09828680a0c",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk.png": true,
@@ -2184,7 +2184,7 @@
 		},
 		"res://data/levels/ch2_pawnshop.tres": {
 			"layout": "res://data/levels/ch2_pawnshop_map.json",
-			"level_sha256": "64e56a242834dba40cea12d7e4f8820c88b970b62e89f7bde6531f65be31c1f2",
+			"level_sha256": "08e4277b367307faa66967332e0f515d1b09c3eabd778006a9d365d3e37cd0b2",
 			"layout_sha256": "0dab1ae8a854e3f4df6ddc16922c7f751e3da68a39db156ae769d4ff00b9bd2d",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_shelf.png": true,
