@@ -30,7 +30,7 @@
    "id": "ali_lounge_soup_pot",
    "path": "res://art/environment/scene_props/ali_kitchen/ali_kitchen__soup_stove.png",
    "pos": [
-    274,
+    294,
     179
    ],
    "region": [
@@ -55,7 +55,7 @@
    "id": "ali_lounge_soup_bowl",
    "path": "res://art/environment/scene_props/guest_book_contacts/chen_soup_props.png",
    "pos": [
-    228,
+    266,
     179
    ],
    "region": [
@@ -68,7 +68,7 @@
     41,
     41
    ],
-   "scale": 0.24,
+   "scale": 0.16,
    "source_width": 128,
    "filter": "linear",
    "visible": false,
@@ -80,7 +80,7 @@
    "id": "ali_lounge_closing_cup",
    "path": "res://art/environment/scene_props/revival_room_contacts/clinic_atlas.png",
    "pos": [
-    289,
+    296,
     179
    ],
    "region": [
@@ -156,10 +156,40 @@
    ]
   },
   {
+   "id": "bar_stool_2",
+   "kind": "bar_stool",
+   "rect": [
+    156,
+    203,
+    30,
+    49
+   ]
+  },
+  {
+   "id": "bar_stool_3",
+   "kind": "bar_stool",
+   "rect": [
+    232,
+    203,
+    30,
+    49
+   ]
+  },
+  {
+   "id": "bar_stool_4",
+   "kind": "bar_stool",
+   "rect": [
+    327,
+    203,
+    30,
+    49
+   ]
+  },
+  {
    "id": "ali_lounge_soup_pot",
    "kind": "soup_pot",
    "rect": [
-    259.72,
+    279.72,
     162.0,
     28.56,
     17.0
@@ -170,10 +200,10 @@
    "id": "ali_lounge_soup_bowl",
    "kind": "cup",
    "rect": [
-    218.16,
-    169.16,
-    19.68,
-    9.84
+    259.44,
+    172.44,
+    13.12,
+    6.56
    ],
    "support": "bar_counter"
   },
@@ -181,7 +211,7 @@
    "id": "ali_lounge_closing_cup",
    "kind": "cup",
    "rect": [
-    284.25,
+    291.25,
     171.44,
     9.5,
     7.87

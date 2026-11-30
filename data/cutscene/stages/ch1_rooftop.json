@@ -62,5 +62,18 @@
    "size": 1.1,
    "seed": 7
   }
+ ],
+ "furniture": [
+  {
+   "id": "roof_utility_box",
+   "kind": "seat",
+   "rect": [
+    520,
+    200,
+    42,
+    32
+   ],
+   "support": "立在女兒牆前的碎石屋頂上（背景那一層，比演員的地面線遠 30 像素）"
+  }
  ]
 }
