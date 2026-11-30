@@ -681,7 +681,7 @@
   "yong_hideout__isolation_box": "tall_storage",
   "yong_hideout__isolation_diagram": "wall_decor",
   "yong_hideout__ledger_cabinet": "tall_storage",
-  "yong_hideout__ledger_wall": "wall_decor",
+  "yong_hideout__ledger_wall": "tall_storage",
   "yong_hideout__money_sacks": "small_item",
   "yong_hideout__pendant_bulbs": "hanging",
   "yong_hideout__teller_cage": "counter",
@@ -690,7 +690,6 @@
   "yong_hideout__xiaowei_chair_umbrella": "seat"
  },
  "pending": [
-  "ch2",
   "ch3",
   "ch4",
   "ch5",

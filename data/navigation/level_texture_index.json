@@ -1417,7 +1417,7 @@
 		"res://data/levels/ch2_harbor_street.tres": {
 			"layout": "res://data/levels/ch2_harbor_street_map.json",
 			"level_sha256": "0bbf6a88779506d22d0c95b7a07cfbc54dc6aa483e2de5c054aae24bbdf83782",
-			"layout_sha256": "8c2d38019dd6b3ffe9352a846e040fcd747414c36bacdc2b1a3f89f32b6da008",
+			"layout_sha256": "70cacc44eab590369011d868569856a534fc9de8b53b33856e98e394e8c3d9e8",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_n.png": false,
@@ -1428,9 +1428,6 @@
 				"res://art/environment/scene_props/harbor_street/harbor_street__fish_cart.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__fish_cart_n.png": false,
 				"res://art/environment/scene_props/harbor_street/harbor_street__fish_cart_glow.png": false,
-				"res://art/environment/scene_props/harbor_street/harbor_street__stacked_neon_signs.png": true,
-				"res://art/environment/scene_props/harbor_street/harbor_street__stacked_neon_signs_n.png": false,
-				"res://art/environment/scene_props/harbor_street/harbor_street__stacked_neon_signs_glow.png": false,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__news_rack.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__news_rack_n.png": false,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__news_rack_glow.png": false,
@@ -1605,7 +1602,7 @@
 		"res://data/levels/ch2_ledger_office.tres": {
 			"layout": "res://data/levels/ch2_ledger_office_map.json",
 			"level_sha256": "ecea6ab9434a6a13f241128b3179e51299f52480e710140eda7cb75599309894",
-			"layout_sha256": "c5a67bfd2f2529840cb44e305b5947e9242d58c9a819335d4bdca9d2571d99fe",
+			"layout_sha256": "db847952ecbf43d1646d52fa2390be2819572ae356669d886f094d0a164c8960",
 			"paths": {
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__xiaowei_bed.png": true,
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__xiaowei_bed_n.png": false,
