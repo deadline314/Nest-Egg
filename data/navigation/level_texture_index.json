@@ -2694,8 +2694,8 @@
 		},
 		"res://data/levels/ch3_mezzanine.tres": {
 			"layout": "res://data/levels/ch3_mezzanine_map.json",
-			"level_sha256": "d51ed7b351f0d31f3b4d201d553bd6722697421b051f7d2c0fb76b951cf2516f",
-			"layout_sha256": "2c16b06f24aee362168a5694326949fa384dabd5cd6cd9d74af4c5633e7716b3",
+			"level_sha256": "3f18fcef6a0ee448b9da348dd4886076548c346379da9b1c6aeded0df0c1e39a",
+			"layout_sha256": "006b2207f7c6a082ea643e91a33dcd52c4ab8a57928122f670cdb5ef2a7ac16d",
 			"paths": {
 				"res://art/environment/scene_props/mezzanine/mezzanine__pipe_manifold.png": true,
 				"res://art/environment/scene_props/mezzanine/mezzanine__pipe_manifold_n.png": false,
@@ -2765,7 +2765,7 @@
 		"res://data/levels/ch3_office_hall.tres": {
 			"layout": "res://data/levels/ch3_office_hall_map.json",
 			"level_sha256": "c1d480af6d5a5411e87b3d9b8bba4407af704d21ce48017f7996f628a49c3336",
-			"layout_sha256": "3eee3908da5e362ad81c9bed2218adc5258cc2a47cc086c18484ea2bb290c95f",
+			"layout_sha256": "ad99295780241ac8fe1aebebd9e651c55400c2aef13e57e3148d5731d8893959",
 			"paths": {
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__petition_box.png": true,
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__petition_box_n.png": false,
@@ -2779,9 +2779,6 @@
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__frosted_partition.png": true,
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__frosted_partition_n.png": false,
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__frosted_partition_glow.png": false,
-				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__wall_light_strip.png": true,
-				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__wall_light_strip_n.png": false,
-				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__wall_light_strip_glow.png": false,
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__cloud_sculpture.png": true,
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__cloud_sculpture_n.png": false,
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__cloud_sculpture_glow.png": false,
@@ -3106,8 +3103,8 @@
 		},
 		"res://data/levels/ch3_pump.tres": {
 			"layout": "res://data/levels/ch3_pump_map.json",
-			"level_sha256": "130888be55f0b58f255efc07bfc4a7b2b36e514e5968db2cfd187396f03e3c06",
-			"layout_sha256": "902bcbccf3008d70dc9347422f8d212cfc7b566a9f4eab2db7dc9046539c6e63",
+			"level_sha256": "fd342880557ce43f6a49587558447eb90cca2a1c26d02a3169d22b9e5da5fae0",
+			"layout_sha256": "4bc8bbcf56be15deb31a26f9a64529c731d0fb65afeec7e308b94dd76d0fb0df",
 			"paths": {
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__drain_wheel.png": true,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__drain_wheel_n.png": false,

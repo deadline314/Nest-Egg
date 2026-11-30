@@ -21,7 +21,7 @@
         "platforms": [[69, 72, 25], [69, 72, 20], [40, 43, 8]]
       },
       "markers": [[41, 7, "c"], [20, 5, "*"], [50, 5, "*"]],
-      "hints": [[64, "管線廊的維修豎井通到夾層，貨梯接通後才開。", 15]],
+      "hints": [],
       "portals": [
         {"id": "pump_shaft", "glyph": "⇑", "cell": [4, 15], "target_level": "ch3_mezzanine", "target_portal": "mezz_shaft",
          "requires_flag": "ch3_freight_ready", "prompt": "{interact} 爬維修豎井到夾層",

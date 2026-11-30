@@ -275,7 +275,6 @@ def _build_pump_v1():
     a.stand(64, 'Ⓚ')
     a.prop('sluice_hall__branch_panel_closed', 63, y=17, dx=13, support='wall', react='pump_branch_panel')   # 配電盤掛牆，關支路後換成打開的樣子（BG-44）
     a.prop('control_room__cable_bundle_floor', 60)
-    a.hint(73, '維修備料要等水位降到低線才拿得到。')
     a.stand(74, MAINTENANCE_CREDIT)   # 下槽背面工具櫃的維修備料；格位是存檔的 key，不要搬（test_collectibles）
     a.prop('sluice_hall__maintenance_locker', 74, y=19, dx=-9)
     a.prop('mezzanine__drip_basin', 70)
@@ -301,7 +300,6 @@ def _build_mezzanine_v1():
     a.prop('anchor_phone_booth__phone_booth', 22)
     a.stand(32, 'ⓝ')
     a.prop('mezzanine__notice_terminal', 32)   # 公共通知終端（BG-44）
-    a.hint(36, '查公開報表往右走。探訪安養病房找護理櫃檯，廠房暫時不能過去。')
     # 照護步道：維修帶上方的平臺，可以繞過巡檢器
     a.platform(38, 40, 17)
     a.platform(41, 58, 14)
@@ -494,7 +492,7 @@ def build_office_hall():
     a.prop('tianqiong_corridor__sleek_bench', 26, y=FLOOR_ROW)
     a.stand(36, 'ⅷ')
     a.prop('tianqiong_corridor__frosted_partition', 38, y=FLOOR_ROW)
-    a.prop('tianqiong_corridor__wall_light_strip', 44, y=10, support='wall')
+    # 牆面燈條拿掉（NE-462）：橫跨柱子、亮成一條過曝的白線；這一廊的天花燈已經夠亮。
     a.prop('tianqiong_corridor__cloud_sculpture', 46, y=FLOOR_ROW)
     a.prop('tianqiong_corridor__modern_planter', 51, y=FLOOR_ROW)
     a.prop('tianqiong_corridor__water_cooler', 56, y=FLOOR_ROW)

@@ -83,7 +83,7 @@ legend = Dictionary[String, Resource]({
 "⇓": SubResource("Resource_3"),
 "ⓝ": ExtResource("8_ch3_notice_terminal")
 })
-hints = PackedStringArray("查公開報表往右走。探訪安養病房找護理櫃檯，廠房暫時不能過去。", "上方的維修豎井通到泵室管線廊，貨梯接通後才開。")
+hints = PackedStringArray("上方的維修豎井通到泵室管線廊，貨梯接通後才開。")
 chapter = &"ch3_clearwater"
 persistent_world = true
 show_chapter_card = false
