@@ -88,6 +88,8 @@ class Cast:
     pose_support: str | None = None
     scale: float | None = None   # 沒給就用舞台的演員縮放（同一舞台身高不同的人才另外給）
     ground: float | None = None  # 可走動的另一條地面線。坐姿起點另用 floor。
+    layer: int | None = None     # 演員圖層組（數字大的在前）；沒給照登場順序
+    seat_sag: float | None = None  # 坐姿的下沉（tools/seat_contact_scan --solve 量出，臀部落在座面上）
 
 
 @dataclass(frozen=True)
@@ -99,10 +101,13 @@ class Stage:
     layers: tuple[dict, ...]
     furniture: tuple[dict, ...] = ()
     floors: tuple[float, ...] = ()
+    light_states: tuple[tuple[str, dict], ...] = ()  # 舞台燈光狀態（fx kind=lights 切換，NE-508）
 
     def definition(self) -> dict:
         data = {"camera": {"pos": list(self.shot[:2]), "zoom": self.shot[2]}, "floor": self.floor,
                 "layers": [dict(layer) for layer in self.layers]}
+        if self.light_states:
+            data["light_states"] = {name: dict(state) for name, state in self.light_states}
         if self.floors:
             data["floors"] = list(self.floors)
         if self.furniture:
@@ -122,6 +127,10 @@ class Stage:
                                pose_support=member.pose_support)
             if member.ground is not None:
                 step["ground"] = member.ground
+            if member.layer is not None:
+                step["layer"] = member.layer
+            if member.seat_sag is not None:
+                step["seat_sag"] = member.seat_sag
             steps.append(step)
         return steps
 
@@ -258,6 +267,12 @@ def derived(ident: str, base: str, extra: tuple[dict, ...], scale: float, shot: 
 
 # --- 當舖櫃臺（S01）：沿用第一章的 ch1_pawnshop_front，櫃臺上多一條乾毛巾（tools/story/towel_staging.py） ---------
 PAWNSHOP = derived("ch2_pawnshop_counter", "ch1_pawnshop_front", tuple(towel_staging.layers()), scale=3.5, shot=(300, 290, 0.88))
+# 和第一章同一套（NE-500）：櫃台前緣從立繪裁下來夾在演員之間（第 1 組），老 K 用第 0 組站在櫃台後，凜用第 2 組站在櫃台前；
+# 傘桶裡那把收起的傘照第一章歪著。
+PAWNSHOP = replace(PAWNSHOP, layers=tuple(
+    {**layer, "visible": True} if layer.get("id") == "shop_counter_front"
+    else {**layer, "angle": -0.3} if layer.get("id") == "shop_leaning_umbrella" else layer
+    for layer in PAWNSHOP.layers))
 
 RENT_WINDOW = Stage(
     "ch2_rent_window", floor=rent_window_staging.FLOOR, scale=rent_window_staging.ACTOR_SCALE,
@@ -266,9 +281,11 @@ RENT_WINDOW = Stage(
             background("neon_market", modulate="#c8c0d0")) + rent_window_staging.layers(),
     furniture=rent_window_staging.furniture())
 
+# S13（NE-507、NE-508）：帳房換成這一場的佈景——裝卸機、通風窗、鐵柵門、擔架與防水油布；吊燈的暖光有名字，斷電時才關得掉。
 MEDIC_LEDGER = Stage(
     "ch2_medic_transport", floor=296, scale=1.9, shot=(370,256,1.1),
-    layers=LEDGER.layers + medic_transport_staging.layers(), furniture=LEDGER.furniture)
+    layers=LEDGER.layers[:2] + ({**LEDGER.layers[2], "id": "lamp_glow"},) + medic_transport_staging.layers(),
+    furniture=LEDGER.furniture + (medic_transport_staging.CHAIR_SEAT,), light_states=tuple(medic_transport_staging.LIGHT_STATES.items()))
 
 # S05 查核證在市集濕路面上出示；背景中間的公眾攤道保持可見。
 MARKET_PASS = Stage(

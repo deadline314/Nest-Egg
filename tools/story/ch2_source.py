@@ -38,6 +38,7 @@ import ledger_dispute_staging  # noqa: E402
 ROOF_STAGE = roof_tea_staging.STAGE
 ROOF_FLOOR = 262
 ROOF_SCALE = 2.2
+ROOF_EGRET_SAG = 0.442  # tools/seat_contact_scan --solve：臀部落在右邊凳子的座面 y=229.2
 
 
 def _roof_cast(fade: float = 1.0, *, cup_shifted: bool = False) -> list[dict]:
@@ -45,7 +46,10 @@ def _roof_cast(fade: float = 1.0, *, cup_shifted: bool = False) -> list[dict]:
     if cup_shifted:
         stage["props"] = roof_tea_staging.briefing_props()
     return [stage,
-            stage_actor("egret", "egret", 372, ROOF_FLOOR, facing=-1, scale=ROOF_SCALE, speaker="egret"),
+            # 鷺坐在茶桌右邊的凳子上（roof_right_stool）；seat_sag 由 tools/seat_contact_scan --solve 量出。
+            stage_actor("egret", "egret", roof_tea_staging.EGRET_SEAT_X, ROOF_FLOOR, facing=-1, scale=ROOF_SCALE, speaker="egret", pose="sit",
+                        pose_reason="鷺坐在天台茶桌旁的凳子上泡茶。", pose_support="臀部在右邊凳子的座面，兩腳踩在屋頂 y262。",
+                        seat_sag=ROOF_EGRET_SAG),
             stage_actor("rin", "rin", 268, ROOF_FLOOR, facing=1, scale=ROOF_SCALE, speaker="rin")]
 
 
@@ -970,13 +974,19 @@ class Frame:
     cues: tuple[tuple[int, tuple[dict, ...]], ...] = ()   # （第幾句台詞之前, 動作）
 
 
-_PAWNSHOP_CAST = (Cast("k", towel_staging.K_X, 1, kind="old_k", scale=3.6), Cast("rin", 325, -1, scale=3.4))
+_PAWNSHOP_CAST = (Cast("k", towel_staging.K_X, 1, kind="old_k", scale=3.6, layer=0), Cast("rin", 325, -1, scale=3.4, layer=2))
 _COLLECTION_CAST = (Cast("rin", 230, 1), Cast("ali", 300, 1), Cast("vig", COLLECTION_CLERK_X, -1, floor=COLLECTION_BEHIND))
 _COLLECTION_WORK_CAST = (*_COLLECTION_CAST[:-1], replace(_COLLECTION_CAST[-1], ground=COLLECTION_BEHIND))
 # NE-501：阿梨站在凜和利息中間。開場那兩句是對利息說的（面向右），其餘她的台詞都是對凜說的：轉向凜，不背對她說話。
 _COLLECTION_TO_RIN = (_COLLECTION_CAST[0], replace(_COLLECTION_CAST[1], facing=-1), _COLLECTION_CAST[2])
 _COLLECTION_WORK_TO_RIN = (_COLLECTION_WORK_CAST[0], replace(_COLLECTION_WORK_CAST[1], facing=-1), _COLLECTION_WORK_CAST[2])
 _LEDGER_CAST = (Cast("rin", 250, 1), Cast("yong", 440, -1), Cast("xiaowei", 490, -1))
+# S13 的演員圖層（最多 4 組）：凜 0（和救護員共用，兩人不會重疊）、阿勇 1、鷺 2、小薇 3（從鷺前面走過）。
+_S13_KEEP_CAST = (Cast("rin", 250, 1, layer=0), Cast("yong", 440, -1, layer=1), Cast("xiaowei", 490, -1, layer=3))
+_S13_CUT_CAST = (Cast("rin", 250, -1, layer=0), Cast("yong", medic_transport_staging.YONG_CHAIR_X, 1, pose="sit", layer=1, seat_sag=0.353,
+                                              pose_reason=medic_transport_staging.REASONS["sit"][0],
+                                              pose_support=medic_transport_staging.REASONS["sit"][1]),
+                 Cast("xiaowei", 430, -1, layer=3))
 _TOWEL_RESTS = ((0, tuple(towel_staging.rest_steps())),)
 FORMAL_FRAMES = {
     "ch2_t_s05_gate": Frame(MARKET_PASS, (Cast("rin", 304, 1), Cast("patroller", 350, -1, kind="ch2_patroller")), True,
@@ -1011,14 +1021,17 @@ FORMAL_FRAMES = {
         (1, (dict(do="face", id="yong", dir=1),)),
         (2, (dict(do="camera", pos=[414, 254], zoom=1.19, time=0.45, wait=True),)),
     )),
-    "ch2_t_s13_cut": Frame(MEDIC_LEDGER, _LEDGER_CAST, True, ((0, medic_transport_staging.medic_opening(keep=False)),)),
-    "ch2_t_s13_keep": Frame(MEDIC_LEDGER, _LEDGER_CAST, True, ((0, medic_transport_staging.medic_opening(keep=True)),)),
-    "ch2_t_s13_cabinet": Frame(LEDGER, (Cast("rin", 280, 1), Cast("yong", 440, -1))),
-    # 鷺以原部件的場景臥姿倒地，兩名成年演員實際托上有輪擔架。
+    # S13（導演稿 CH02_S13_DIRECTION）：cut 路的阿勇綁在帳桌左邊的椅子上；keep 路的阿勇站著，之後跟到門口。
+    "ch2_t_s13_cut": Frame(MEDIC_LEDGER, _S13_CUT_CAST, True, ((0, medic_transport_staging.medic_opening(keep=False)),)),
+    "ch2_t_s13_keep": Frame(MEDIC_LEDGER, _S13_KEEP_CAST, True, ((0, medic_transport_staging.medic_opening(keep=True)),)),
+    # 取帳：凜在帳桌前背對房間翻帳，鷺拿著傘走向裝卸機；阿勇在畫面外（cut 綁在左邊椅子上、keep 停在右邊門口）。
+    "ch2_t_s13_cabinet": Frame(MEDIC_LEDGER, (Cast("rin", 300, -1, layer=1), Cast("egret", 420, 1, kind="egret/transport", layer=2)), cues=(
+        (0, medic_transport_staging.cabinet_opening()), (1, medic_transport_staging.cabinet_walk()))),
+    # 鷺去關裝卸機被長臂打倒；凜跪在她肩旁；灰衣人用肢體托抱把她抬上擔架，推出鐵柵門。
     "ch2_t_s13_fall": Frame(MEDIC_LEDGER, (
-        Cast("rin", 190, 1, pose="squat", pose_reason="蹲下看鷺傷在哪裡。", pose_support="雙腳踩在帳房地板 y=296。"),
-        Cast("egret", 280, 1, kind="egret/transport", floor=302.63)),
-        cues=((0, medic_transport_staging.fall_opening()),(3, medic_transport_staging.loading_steps()))),
+        Cast("rin", 300, -1, layer=1), Cast("egret", medic_transport_staging.EGRET_X, 1, kind="egret/transport", layer=2)),
+        cues=((0, medic_transport_staging.fall_opening()), (1, medic_transport_staging.fall_grip()),
+              (2, medic_transport_staging.fall_silence()), (3, medic_transport_staging.fall_clear()))),
 }
 
 
@@ -1032,6 +1045,7 @@ def _with_cues(steps: tuple[dict, ...], cues: tuple[tuple[int, tuple[dict, ...]]
             result.extend(wanted.pop(says, ()))
             says += 1
         result.append(step)
+    result.extend(wanted.pop(says, ()))  # 指到「最後一句之後」：接在段落最後
     if wanted:
         raise ValueError(f"{ident} 只有 {says} 句台詞，動作指到第 {sorted(wanted)} 句")
     return tuple(result)

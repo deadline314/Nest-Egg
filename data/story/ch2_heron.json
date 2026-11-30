@@ -811,7 +811,8 @@
      "facing": 1,
      "scale": 3.6,
      "weapon": "",
-     "speaker": "old_k"
+     "speaker": "old_k",
+     "layer": 0
     },
     {
      "do": "actor",
@@ -824,7 +825,8 @@
      "facing": -1,
      "scale": 3.4,
      "weapon": "",
-     "speaker": "rin"
+     "speaker": "rin",
+     "layer": 2
     },
     {
      "do": "reach",
@@ -1036,7 +1038,8 @@
      "facing": 1,
      "scale": 3.6,
      "weapon": "",
-     "speaker": "old_k"
+     "speaker": "old_k",
+     "layer": 0
     },
     {
      "do": "actor",
@@ -1049,7 +1052,8 @@
      "facing": -1,
      "scale": 3.4,
      "weapon": "",
-     "speaker": "rin"
+     "speaker": "rin",
+     "layer": 2
     },
     {
      "do": "prop_move",
@@ -1170,7 +1174,8 @@
      "facing": 1,
      "scale": 3.6,
      "weapon": "",
-     "speaker": "old_k"
+     "speaker": "old_k",
+     "layer": 0
     },
     {
      "do": "actor",
@@ -1183,7 +1188,8 @@
      "facing": -1,
      "scale": 3.4,
      "weapon": "",
-     "speaker": "rin"
+     "speaker": "rin",
+     "layer": 2
     },
     {
      "do": "prop_move",
@@ -1244,7 +1250,8 @@
      "facing": 1,
      "scale": 3.6,
      "weapon": "",
-     "speaker": "old_k"
+     "speaker": "old_k",
+     "layer": 0
     },
     {
      "do": "actor",
@@ -1257,7 +1264,8 @@
      "facing": -1,
      "scale": 3.4,
      "weapon": "",
-     "speaker": "rin"
+     "speaker": "rin",
+     "layer": 2
     },
     {
      "do": "prop_move",
@@ -1994,13 +2002,17 @@
      "id": "egret",
      "kind": "egret",
      "pos": [
-      372,
+      353,
       262
      ],
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "speaker": "egret"
+     "seat_sag": 0.442,
+     "speaker": "egret",
+     "pose": "sit",
+     "pose_reason": "鷺坐在天台茶桌旁的凳子上泡茶。",
+     "pose_support": "臀部在右邊凳子的座面，兩腳踩在屋頂 y262。"
     },
     {
      "do": "actor",
@@ -2094,13 +2106,15 @@
      "do": "move",
      "id": "egret",
      "to": [
-      372,
+      353,
       262.0
      ],
      "time": 0.52,
      "pose": "walk",
-     "then": "idle",
-     "wait": true
+     "then": "sit",
+     "wait": true,
+     "pose_reason": "鷺回到茶桌右邊的凳子坐下。",
+     "pose_support": "臀部在右邊凳子的座面，兩腳踩在屋頂 y262。"
     },
     {
      "do": "face",
@@ -2189,13 +2203,17 @@
      "id": "egret",
      "kind": "egret",
      "pos": [
-      372,
+      353,
       262
      ],
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "speaker": "egret"
+     "seat_sag": 0.442,
+     "speaker": "egret",
+     "pose": "sit",
+     "pose_reason": "鷺坐在天台茶桌旁的凳子上泡茶。",
+     "pose_support": "臀部在右邊凳子的座面，兩腳踩在屋頂 y262。"
     },
     {
      "do": "actor",
@@ -2394,13 +2412,15 @@
      "do": "move",
      "id": "egret",
      "to": [
-      372,
+      353,
       262.0
      ],
      "time": 0.48,
      "pose": "walk",
-     "then": "idle",
-     "wait": false
+     "then": "sit",
+     "wait": false,
+     "pose_reason": "鷺回到茶桌右邊的凳子坐下。",
+     "pose_support": "臀部在右邊凳子的座面，兩腳踩在屋頂 y262。"
     },
     {
      "do": "move",
@@ -2464,13 +2484,17 @@
      "id": "egret",
      "kind": "egret",
      "pos": [
-      372,
+      353,
       262
      ],
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "speaker": "egret"
+     "seat_sag": 0.442,
+     "speaker": "egret",
+     "pose": "sit",
+     "pose_reason": "鷺坐在天台茶桌旁的凳子上泡茶。",
+     "pose_support": "臀部在右邊凳子的座面，兩腳踩在屋頂 y262。"
     },
     {
      "do": "actor",
@@ -2813,13 +2837,17 @@
      "id": "egret",
      "kind": "egret",
      "pos": [
-      372,
+      353,
       262
      ],
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "speaker": "egret"
+     "seat_sag": 0.442,
+     "speaker": "egret",
+     "pose": "sit",
+     "pose_reason": "鷺坐在天台茶桌旁的凳子上泡茶。",
+     "pose_support": "臀部在右邊凳子的座面，兩腳踩在屋頂 y262。"
     },
     {
      "do": "actor",
@@ -2944,13 +2972,17 @@
      "id": "egret",
      "kind": "egret",
      "pos": [
-      372,
+      353,
       262
      ],
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "speaker": "egret"
+     "seat_sag": 0.442,
+     "speaker": "egret",
+     "pose": "sit",
+     "pose_reason": "鷺坐在天台茶桌旁的凳子上泡茶。",
+     "pose_support": "臀部在右邊凳子的座面，兩腳踩在屋頂 y262。"
     },
     {
      "do": "actor",
@@ -3023,13 +3055,17 @@
      "id": "egret",
      "kind": "egret",
      "pos": [
-      372,
+      353,
       262
      ],
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "speaker": "egret"
+     "seat_sag": 0.442,
+     "speaker": "egret",
+     "pose": "sit",
+     "pose_reason": "鷺坐在天台茶桌旁的凳子上泡茶。",
+     "pose_support": "臀部在右邊凳子的座面，兩腳踩在屋頂 y262。"
     },
     {
      "do": "actor",
@@ -3084,13 +3120,17 @@
      "id": "egret",
      "kind": "egret",
      "pos": [
-      372,
+      353,
       262
      ],
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "speaker": "egret"
+     "seat_sag": 0.442,
+     "speaker": "egret",
+     "pose": "sit",
+     "pose_reason": "鷺坐在天台茶桌旁的凳子上泡茶。",
+     "pose_support": "臀部在右邊凳子的座面，兩腳踩在屋頂 y262。"
     },
     {
      "do": "actor",
@@ -3147,13 +3187,17 @@
      "id": "egret",
      "kind": "egret",
      "pos": [
-      372,
+      353,
       262
      ],
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "speaker": "egret"
+     "seat_sag": 0.442,
+     "speaker": "egret",
+     "pose": "sit",
+     "pose_reason": "鷺坐在天台茶桌旁的凳子上泡茶。",
+     "pose_support": "臀部在右邊凳子的座面，兩腳踩在屋頂 y262。"
     },
     {
      "do": "actor",
@@ -3383,13 +3427,17 @@
      "id": "egret",
      "kind": "egret",
      "pos": [
-      372,
+      353,
       262
      ],
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "speaker": "egret"
+     "seat_sag": 0.442,
+     "speaker": "egret",
+     "pose": "sit",
+     "pose_reason": "鷺坐在天台茶桌旁的凳子上泡茶。",
+     "pose_support": "臀部在右邊凳子的座面，兩腳踩在屋頂 y262。"
     },
     {
      "do": "actor",
@@ -8449,49 +8497,82 @@
       250,
       296
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 1.9,
      "weapon": "",
-     "speaker": "rin"
+     "speaker": "rin",
+     "layer": 0
     },
     {
      "do": "actor",
      "id": "yong",
      "kind": "yong",
      "pos": [
-      440,
+      188.0,
       296
      ],
-     "facing": -1,
+     "facing": 1,
      "scale": 1.9,
      "weapon": "",
-     "speaker": "yong"
+     "speaker": "yong",
+     "pose": "sit",
+     "pose_reason": "阿勇被固定帶綁在帳桌左邊的椅子上。",
+     "pose_support": "臀部在椅面，兩腳踩在地板 y296。",
+     "layer": 1,
+     "seat_sag": 0.353
     },
     {
      "do": "actor",
      "id": "xiaowei",
      "kind": "xiaowei",
      "pos": [
-      490,
+      430,
       296
      ],
      "facing": -1,
      "scale": 1.9,
      "weapon": "",
-     "speaker": "xiaowei"
+     "speaker": "xiaowei",
+     "layer": 3
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "on",
+     "time": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "restraint_chair",
+     "visible": true
     },
     {
      "do": "actor",
      "id": "medic",
      "kind": "ch2_medic",
      "pos": [
-      522,
+      652,
       296.0
      ],
      "facing": -1,
      "scale": 1.9,
      "weapon": "",
-     "speaker": "medic"
+     "speaker": "medic",
+     "layer": 0
+    },
+    {
+     "do": "actor",
+     "id": "egret",
+     "kind": "egret/transport",
+     "pos": [
+      372,
+      296.0
+     ],
+     "facing": 1,
+     "scale": 1.9,
+     "weapon": "",
+     "speaker": "egret",
+     "layer": 2
     },
     {
      "do": "say",
@@ -8527,21 +8608,57 @@
     },
     {
      "do": "move",
-     "id": "medic",
+     "id": "egret",
      "to": [
-      565,
+      548,
       296.0
      ],
-     "time": 0.7,
+     "time": 1.6,
      "pose": "walk",
      "then": "idle",
      "wait": true
     },
     {
+     "do": "face",
+     "id": "egret",
+     "dir": 1
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "face",
+     "id": "egret",
+     "dir": -1
+    },
+    {
+     "do": "gesture",
+     "id": "egret",
+     "name": "open_palm"
+    },
+    {
+     "do": "move",
+     "id": "medic",
+     "to": [
+      661.4046052631578,
+      296.0
+     ],
+     "time": 0.6,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "medic",
+     "dir": -1
+    },
+    {
      "do": "reach",
      "id": "medic",
      "hand": "front",
-     "time": 0.45,
+     "time": 0.35,
      "wait": true,
      "contact": [
       43.5,
@@ -8556,23 +8673,29 @@
      "prop": "family_exit_panel"
     },
     {
+     "do": "sfx",
+     "id": "gate",
+     "volume": -10,
+     "jitter": 0
+    },
+    {
      "do": "prop_move",
      "id": "family_exit_panel",
+     "time": 0.8,
+     "wait": false,
      "to": [
-      480.1754385964912,
-      164.99122807017545
-     ],
-     "time": 0.65,
-     "wait": false
+      564.18,
+      164.99
+     ]
     },
     {
      "do": "move",
      "id": "medic",
      "to": [
-      505,
+      605.4046052631578,
       296.0
      ],
-     "time": 0.65,
+     "time": 0.8,
      "pose": "walk",
      "then": "idle",
      "wait": true
@@ -8581,7 +8704,7 @@
      "do": "reach",
      "id": "medic",
      "hand": "front",
-     "time": 0.45,
+     "time": 0.3,
      "wait": true,
      "release": true
     },
@@ -8589,37 +8712,91 @@
      "do": "move",
      "id": "medic",
      "to": [
-      670,
+      672,
       296.0
      ],
-     "time": 2.6,
+     "time": 0.7,
      "pose": "walk",
      "then": "idle",
-     "wait": false
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "medic",
+     "dir": -1
     },
     {
      "do": "move",
      "id": "xiaowei",
      "to": [
-      640,
+      722,
       296.0
      ],
-     "time": 2.6,
+     "time": 3.4,
      "pose": "walk",
      "then": "idle",
      "wait": false
     },
     {
      "do": "wait",
-     "time": 2.7
+     "time": 1.6
+    },
+    {
+     "do": "move",
+     "id": "egret",
+     "to": [
+      512,
+      296.0
+     ],
+     "time": 0.9,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "egret",
+     "dir": 1
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "move",
+     "id": "medic",
+     "to": [
+      722,
+      296.0
+     ],
+     "time": 1.2,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "remove",
+     "id": "xiaowei"
     },
     {
      "do": "remove",
      "id": "medic"
     },
     {
-     "do": "remove",
-     "id": "xiaowei"
+     "do": "prop_move",
+     "id": "family_exit_panel",
+     "time": 0.35,
+     "wait": true,
+     "to": [
+      622.18,
+      164.99
+     ]
+    },
+    {
+     "do": "sfx",
+     "id": "gate",
+     "volume": -6,
+     "jitter": 0
     }
    ],
    "pose_policy": "supported",
@@ -8673,7 +8850,8 @@
      "facing": 1,
      "scale": 1.9,
      "weapon": "",
-     "speaker": "rin"
+     "speaker": "rin",
+     "layer": 0
     },
     {
      "do": "actor",
@@ -8686,7 +8864,8 @@
      "facing": -1,
      "scale": 1.9,
      "weapon": "",
-     "speaker": "yong"
+     "speaker": "yong",
+     "layer": 1
     },
     {
      "do": "actor",
@@ -8699,29 +8878,69 @@
      "facing": -1,
      "scale": 1.9,
      "weapon": "",
-     "speaker": "xiaowei"
+     "speaker": "xiaowei",
+     "layer": 3
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "on",
+     "time": 0.0
     },
     {
      "do": "actor",
      "id": "medic",
      "kind": "ch2_medic",
      "pos": [
-      522,
+      652,
       296.0
      ],
      "facing": -1,
      "scale": 1.9,
      "weapon": "",
-     "speaker": "medic"
+     "speaker": "medic",
+     "layer": 0
+    },
+    {
+     "do": "actor",
+     "id": "egret",
+     "kind": "egret/transport",
+     "pos": [
+      372,
+      296.0
+     ],
+     "facing": 1,
+     "scale": 1.9,
+     "weapon": "",
+     "speaker": "egret",
+     "layer": 2
+    },
+    {
+     "do": "move",
+     "id": "medic",
+     "to": [
+      549.0,
+      296.0
+     ],
+     "time": 1.4,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "medic",
+     "dir": -1
     },
     {
      "do": "prop_move",
      "id": "medic_pause_lock",
+     "time": 0.0,
+     "wait": false,
      "to": [
-      518.01,
-      224.81
-     ],
-     "time": 0
+      525.01,
+      194.81
+     ]
     },
     {
      "do": "prop_visible",
@@ -8769,8 +8988,8 @@
      ],
      "angle": 0.0,
      "to": [
-      531.0,
-      229.0
+      535.0,
+      188.0
      ]
     },
     {
@@ -8790,11 +9009,12 @@
     {
      "do": "prop_move",
      "id": "medic_maintenance_key",
+     "time": 0.0,
+     "wait": false,
      "to": [
-      529.895,
-      227.375
-     ],
-     "time": 0
+      533.89,
+      186.38
+     ]
     },
     {
      "do": "prop_visible",
@@ -8842,8 +9062,8 @@
      ],
      "angle": 1.5707963267948966,
      "to": [
-      531.0,
-      229.0
+      535.0,
+      188.0
      ]
     },
     {
@@ -8862,8 +9082,8 @@
      ],
      "angle": 0,
      "to": [
-      531.0,
-      229.0
+      535.0,
+      188.0
      ]
     },
     {
@@ -8901,6 +9121,23 @@
      "time": 0.45,
      "wait": true,
      "release": true
+    },
+    {
+     "do": "move",
+     "id": "medic",
+     "to": [
+      652,
+      296.0
+     ],
+     "time": 1.2,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "medic",
+     "dir": -1
     },
     {
      "do": "say",
@@ -8943,21 +9180,57 @@
     },
     {
      "do": "move",
-     "id": "medic",
+     "id": "egret",
      "to": [
-      565,
+      548,
       296.0
      ],
-     "time": 0.7,
+     "time": 1.6,
      "pose": "walk",
      "then": "idle",
      "wait": true
     },
     {
+     "do": "face",
+     "id": "egret",
+     "dir": 1
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "face",
+     "id": "egret",
+     "dir": -1
+    },
+    {
+     "do": "gesture",
+     "id": "egret",
+     "name": "open_palm"
+    },
+    {
+     "do": "move",
+     "id": "medic",
+     "to": [
+      661.4046052631578,
+      296.0
+     ],
+     "time": 0.6,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "medic",
+     "dir": -1
+    },
+    {
      "do": "reach",
      "id": "medic",
      "hand": "front",
-     "time": 0.45,
+     "time": 0.35,
      "wait": true,
      "contact": [
       43.5,
@@ -8972,23 +9245,29 @@
      "prop": "family_exit_panel"
     },
     {
+     "do": "sfx",
+     "id": "gate",
+     "volume": -10,
+     "jitter": 0
+    },
+    {
      "do": "prop_move",
      "id": "family_exit_panel",
+     "time": 0.8,
+     "wait": false,
      "to": [
-      480.1754385964912,
-      164.99122807017545
-     ],
-     "time": 0.65,
-     "wait": false
+      564.18,
+      164.99
+     ]
     },
     {
      "do": "move",
      "id": "medic",
      "to": [
-      505,
+      605.4046052631578,
       296.0
      ],
-     "time": 0.65,
+     "time": 0.8,
      "pose": "walk",
      "then": "idle",
      "wait": true
@@ -8997,7 +9276,7 @@
      "do": "reach",
      "id": "medic",
      "hand": "front",
-     "time": 0.45,
+     "time": 0.3,
      "wait": true,
      "release": true
     },
@@ -9005,22 +9284,27 @@
      "do": "move",
      "id": "medic",
      "to": [
-      670,
+      672,
       296.0
      ],
-     "time": 2.6,
+     "time": 0.7,
      "pose": "walk",
      "then": "idle",
-     "wait": false
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "medic",
+     "dir": -1
     },
     {
      "do": "move",
      "id": "xiaowei",
      "to": [
-      640,
+      722,
       296.0
      ],
-     "time": 2.6,
+     "time": 3.4,
      "pose": "walk",
      "then": "idle",
      "wait": false
@@ -9029,21 +9313,50 @@
      "do": "move",
      "id": "yong",
      "to": [
-      600,
+      588,
       296.0
      ],
-     "time": 2.6,
+     "time": 3.0,
      "pose": "walk",
      "then": "idle",
      "wait": false
     },
     {
      "do": "wait",
-     "time": 2.7
+     "time": 1.6
     },
     {
-     "do": "remove",
-     "id": "medic"
+     "do": "move",
+     "id": "egret",
+     "to": [
+      512,
+      296.0
+     ],
+     "time": 0.9,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "egret",
+     "dir": 1
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "move",
+     "id": "medic",
+     "to": [
+      722,
+      296.0
+     ],
+     "time": 1.2,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
     },
     {
      "do": "remove",
@@ -9051,7 +9364,32 @@
     },
     {
      "do": "remove",
-     "id": "yong"
+     "id": "medic"
+    },
+    {
+     "do": "prop_move",
+     "id": "family_exit_panel",
+     "time": 0.35,
+     "wait": true,
+     "to": [
+      622.18,
+      164.99
+     ]
+    },
+    {
+     "do": "sfx",
+     "id": "gate",
+     "volume": -6,
+     "jitter": 0
+    },
+    {
+     "do": "face",
+     "id": "yong",
+     "dir": 1
+    },
+    {
+     "do": "wait",
+     "time": 0.6
     }
    ],
    "pose_policy": "supported",
@@ -9088,12 +9426,12 @@
    "steps": [
     {
      "do": "scene",
-     "id": "ch2_ledger_office",
+     "id": "ch2_medic_transport",
      "pos": [
-      320,
-      254.6
+      370,
+      256
      ],
-     "zoom": 1.2,
+     "zoom": 1.1,
      "fade": 0.25
     },
     {
@@ -9101,26 +9439,96 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      280,
-      296
-     ],
-     "facing": 1,
-     "scale": 1.9,
-     "weapon": "",
-     "speaker": "rin"
-    },
-    {
-     "do": "actor",
-     "id": "yong",
-     "kind": "yong",
-     "pos": [
-      440,
+      300,
       296
      ],
      "facing": -1,
      "scale": 1.9,
      "weapon": "",
-     "speaker": "yong"
+     "speaker": "rin",
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "egret",
+     "kind": "egret/transport",
+     "pos": [
+      420,
+      296
+     ],
+     "facing": 1,
+     "scale": 1.9,
+     "weapon": "",
+     "speaker": "egret/transport",
+     "layer": 2
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "on",
+     "time": 0.0
+    },
+    {
+     "do": "camera",
+     "pos": [
+      372,
+      262
+     ],
+     "zoom": 1.38,
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "stoop",
+     "pose_reason": "彎腰拿低處的東西或蓋布。",
+     "pose_support": "兩腳踩實地板 y296。"
+    },
+    {
+     "do": "prop_move",
+     "id": "egret_umbrella_closed",
+     "time": 0.0,
+     "wait": false,
+     "to": [
+      417.5,
+      273.0
+     ],
+     "angle": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "egret_umbrella_closed",
+     "visible": true
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "back",
+     "time": 0,
+     "wait": true,
+     "angle": 1.45,
+     "to": [
+      54.0,
+      50.0
+     ],
+     "space": "prop",
+     "prop": "egret_umbrella_closed"
+    },
+    {
+     "do": "prop_hold",
+     "id": "egret_umbrella_closed",
+     "actor": "egret",
+     "hand": "back",
+     "point": [
+      54.0,
+      50.0
+     ],
+     "follow_rotation": false
     },
     {
      "do": "say",
@@ -9128,6 +9536,18 @@
      "text": "原帳寫著：待收100；代收簿附加20；收費基準另見夾層診所月報17。",
      "ja": "原帳の記載：未収100。代収簿の追加分20。収費基準は中層の診療所の月報17を参照。",
      "en": "Original ledger: receivable 100. Collection ledger adds 20. For the fee basis, see Monthly Report 17 from the mezzanine clinic."
+    },
+    {
+     "do": "move",
+     "id": "egret",
+     "to": [
+      505.0,
+      296.0
+     ],
+     "time": 3.2,
+     "pose": "walk",
+     "then": "idle",
+     "wait": false
     },
     {
      "do": "say",
@@ -9209,40 +9629,338 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      190,
+      300,
       296
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 1.9,
      "weapon": "",
      "speaker": "rin",
-     "pose": "squat",
-     "pose_reason": "蹲下看鷺傷在哪裡。",
-     "pose_support": "雙腳踩在帳房地板 y=296。"
+     "layer": 1
     },
     {
      "do": "actor",
      "id": "egret",
      "kind": "egret/transport",
      "pos": [
-      280,
-      302.63
+      505.0,
+      296
      ],
      "facing": 1,
      "scale": 1.9,
      "weapon": "",
-     "speaker": "egret/transport"
+     "speaker": "egret/transport",
+     "layer": 2
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "on",
+     "time": 0.0
+    },
+    {
+     "do": "prop_move",
+     "id": "egret_umbrella_closed",
+     "time": 0.0,
+     "wait": false,
+     "to": [
+      502.5,
+      273.0
+     ],
+     "angle": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "egret_umbrella_closed",
+     "visible": true
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "back",
+     "time": 0,
+     "wait": true,
+     "angle": 1.45,
+     "to": [
+      54.0,
+      50.0
+     ],
+     "space": "prop",
+     "prop": "egret_umbrella_closed"
+    },
+    {
+     "do": "prop_hold",
+     "id": "egret_umbrella_closed",
+     "actor": "egret",
+     "hand": "back",
+     "point": [
+      54.0,
+      50.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "stoop",
+     "pose_reason": "彎腰拿低處的東西或蓋布。",
+     "pose_support": "兩腳踩實地板 y296。"
+    },
+    {
+     "do": "camera",
+     "pos": [
+      455,
+      262
+     ],
+     "zoom": 1.36,
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "wait",
+     "time": 0.9
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "time": 0.55,
+     "wait": true,
+     "angle": 0.5,
+     "to": [
+      87.13725490196079,
+      16.0
+     ],
+     "space": "prop",
+     "prop": "loader_lever"
+    },
+    {
+     "do": "wait",
+     "time": 0.25
+    },
+    {
+     "do": "prop_move",
+     "id": "loader_lever",
+     "time": 0.32,
+     "wait": true,
+     "angle": -2.3
+    },
+    {
+     "do": "sfx",
+     "id": "switch",
+     "volume": -4,
+     "jitter": 0
+    },
+    {
+     "do": "wait",
+     "time": 0.45
+    },
+    {
+     "do": "sfx",
+     "id": "mat_metal",
+     "volume": -2,
+     "jitter": 0
+    },
+    {
+     "do": "prop_move",
+     "id": "loader_arm",
+     "time": 0.2,
+     "wait": true,
+     "angle": -3.2
+    },
+    {
+     "do": "sfx",
+     "id": "melee_hit_heavy",
+     "volume": -6,
+     "jitter": 0
+    },
+    {
+     "do": "fx",
+     "kind": "shake",
+     "strength": 2.5,
+     "time": 0.25
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "time": 0.12,
+     "wait": false,
+     "release": true
+    },
+    {
+     "do": "prop_release",
+     "id": "egret_umbrella_closed"
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "back",
+     "time": 0.2,
+     "wait": false,
+     "release": true
+    },
+    {
+     "do": "prop_move",
+     "id": "egret_umbrella_closed",
+     "time": 0.45,
+     "wait": false,
+     "to": [
+      510.0,
+      296.0
+     ],
+     "angle": 0.3
     },
     {
      "do": "pose",
      "id": "egret",
-     "pose": "dead",
-     "pose_reason": "鷺在成人戰區受傷後倒在地上，與玩家HP/死亡UI無關。",
-     "pose_support": "完整臥姿的衣料/身體底面落於帳房地板y296。"
+     "pose": "lie",
+     "pose_reason": "鷺被裝卸機的長臂打中後倒在地上，與玩家 HP/死亡 UI 無關。",
+     "pose_support": "仰躺：背、臀、腳跟貼著帳房地板 y296（或擔架墊面）。"
+    },
+    {
+     "do": "prop_move",
+     "id": "loader_arm",
+     "time": 0.32,
+     "wait": true,
+     "angle": -1.25
+    },
+    {
+     "do": "prop_move",
+     "id": "loader_arm",
+     "time": 0.3,
+     "wait": true,
+     "angle": -1.72
+    },
+    {
+     "do": "prop_move",
+     "id": "loader_arm",
+     "time": 0.35,
+     "wait": false,
+     "angle": -1.5707963
+    },
+    {
+     "do": "sfx",
+     "id": "power_down",
+     "volume": -4,
+     "jitter": 0
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "flicker",
+     "time": 0.06
     },
     {
      "do": "wait",
-     "time": 0.7
+     "time": 0.12
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "on",
+     "time": 0.05
+    },
+    {
+     "do": "wait",
+     "time": 0.1
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "off",
+     "time": 0.25
+    },
+    {
+     "do": "wait",
+     "time": 1.4
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
+    },
+    {
+     "do": "wait",
+     "time": 0.25
+    },
+    {
+     "do": "camera",
+     "pos": [
+      436,
+      271
+     ],
+     "zoom": 2.05,
+     "time": 2.8,
+     "wait": false
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      437.0,
+      296.0
+     ],
+     "time": 1.05,
+     "pose": "run",
+     "then": "low_kneel",
+     "wait": true,
+     "pose_reason": "單膝跪低、上身前傾，手才碰得到地上的人或擔架。",
+     "pose_support": "前腳掌、後膝與後腳尖都在地板 y296。"
+    },
+    {
+     "do": "sfx",
+     "id": "step_wood",
+     "volume": -10,
+     "jitter": 0
+    },
+    {
+     "do": "wait",
+     "time": 0.75
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.6,
+     "wait": true,
+     "contact": [
+      96.5,
+      37.5
+     ],
+     "angle": 1.45,
+     "to": [
+      200.0,
+      50.0
+     ],
+     "space": "part",
+     "target_actor": "egret",
+     "part": "torso"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "time": 0.7,
+     "wait": true,
+     "contact": [
+      96.5,
+      37.5
+     ],
+     "angle": 0.9,
+     "to": [
+      469.0,
+      262.0
+     ]
     },
     {
      "do": "say",
@@ -9252,11 +9970,124 @@
      "en": "Egret, don't get up yet. Let me see where you're hurt."
     },
     {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "time": 0.75,
+     "wait": true,
+     "angle": -1.2,
+     "to": [
+      37.0,
+      228.0
+     ],
+     "space": "part",
+     "target_actor": "rin",
+     "part": "arm_front_lower"
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "time": 0.2,
+     "wait": true,
+     "angle": -1.2,
+     "to": [
+      37.0,
+      212.0
+     ],
+     "space": "part",
+     "target_actor": "rin",
+     "part": "arm_front_lower"
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "time": 0.2,
+     "wait": true,
+     "angle": -1.2,
+     "to": [
+      37.0,
+      228.0
+     ],
+     "space": "part",
+     "target_actor": "rin",
+     "part": "arm_front_lower"
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "time": 0.2,
+     "wait": true,
+     "angle": -1.2,
+     "to": [
+      37.0,
+      212.0
+     ],
+     "space": "part",
+     "target_actor": "rin",
+     "part": "arm_front_lower"
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "time": 0.2,
+     "wait": true,
+     "angle": -1.2,
+     "to": [
+      37.0,
+      228.0
+     ],
+     "space": "part",
+     "target_actor": "rin",
+     "part": "arm_front_lower"
+    },
+    {
      "do": "say",
      "speaker": "egret",
      "text": "這下茶又要重泡了。",
      "ja": "これはまた、お茶を淹れ直しだね。",
      "en": "Looks like the tea needs brewing over again."
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "time": 1.0,
+     "wait": false,
+     "release": true
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "time": 1.4,
+     "wait": false,
+     "release": true
+    },
+    {
+     "do": "camera",
+     "pos": [
+      430,
+      273
+     ],
+     "zoom": 2.25,
+     "time": 4.4,
+     "wait": false
+    },
+    {
+     "do": "wait",
+     "time": 4.0
     },
     {
      "do": "say",
@@ -9270,334 +10101,30 @@
      "time": 0.35
     },
     {
-     "do": "prop_visible",
-     "id": "transport_stretcher",
-     "visible": true
-    },
-    {
-     "do": "actor",
-     "id": "porter_front",
-     "kind": "ch2_greycoat/transport",
-     "pos": [
-      500,
-      296.0
-     ],
-     "facing": -1,
-     "scale": 1.9,
-     "weapon": ""
-    },
-    {
-     "do": "actor",
-     "id": "porter_rear",
-     "kind": "ch2_medic/transport",
-     "pos": [
-      652,
-      296.0
-     ],
-     "facing": -1,
-     "scale": 1.8239999999999998,
-     "weapon": ""
-    },
-    {
      "do": "reach",
-     "id": "porter_front",
+     "id": "rin",
      "hand": "front",
-     "time": 0.45,
-     "wait": true,
-     "contact": [
-      75.5,
-      48.5
-     ],
-     "angle": 0.0,
-     "to": [
-      18.5,
-      8.5
-     ],
-     "space": "prop",
-     "prop": "transport_stretcher"
-    },
-    {
-     "do": "prop_hold",
-     "id": "transport_stretcher",
-     "actor": "porter_front",
-     "hand": "front",
-     "point": [
-      18.5,
-      8.5
-     ],
-     "follow_rotation": false
-    },
-    {
-     "do": "reach",
-     "id": "porter_rear",
-     "hand": "front",
-     "time": 0.45,
-     "wait": true,
-     "contact": [
-      43.5,
-      47.5
-     ],
-     "angle": 0.0,
-     "to": [
-      518.5,
-      28.5
-     ],
-     "space": "prop",
-     "prop": "transport_stretcher"
-    },
-    {
-     "do": "move",
-     "id": "porter_front",
-     "to": [
-      340,
-      296.0
-     ],
-     "time": 2.5,
-     "pose": "walk",
-     "then": "idle",
-     "wait": false
-    },
-    {
-     "do": "move",
-     "id": "porter_rear",
-     "to": [
-      492,
-      296.0
-     ],
-     "time": 2.5,
-     "pose": "walk",
-     "then": "idle",
-     "wait": true
-    },
-    {
-     "do": "prop_release",
-     "id": "transport_stretcher"
-    },
-    {
-     "do": "reach",
-     "id": "porter_front",
-     "hand": "front",
-     "time": 0.45,
-     "wait": false,
-     "release": true
-    },
-    {
-     "do": "reach",
-     "id": "porter_rear",
-     "hand": "front",
-     "time": 0.45,
+     "time": 0.5,
      "wait": true,
      "release": true
     },
     {
-     "do": "move",
-     "id": "porter_front",
-     "to": [
-      255.5,
-      296.0
+     "do": "camera",
+     "pos": [
+      442,
+      262
      ],
+     "zoom": 1.3,
      "time": 1.2,
-     "pose": "walk",
-     "then": "idle",
      "wait": false
     },
     {
-     "do": "move",
-     "id": "porter_rear",
-     "to": [
-      329,
-      296.0
-     ],
-     "time": 1.9,
-     "pose": "walk",
-     "then": "idle",
-     "wait": true
-    },
-    {
-     "do": "pose",
-     "id": "porter_front",
-     "pose": "squat",
-     "pose_reason": "成年搬運者蹲低托住肩背，準備放上擔架。",
-     "pose_support": "雙腳踩實帳房地板y296。"
-    },
-    {
-     "do": "pose",
-     "id": "porter_rear",
-     "pose": "squat",
-     "pose_reason": "蹲下托住受傷成人雙腿，不把病患留在地上。",
-     "pose_support": "雙腳踩實帳房地板y296。"
-    },
-    {
      "do": "wait",
-     "time": 1.0
-    },
-    {
-     "do": "reach",
-     "id": "porter_front",
-     "hand": "front",
-     "time": 0.45,
-     "wait": true,
-     "contact": [
-      75.5,
-      48.5
-     ],
-     "angle": 0.0,
-     "to": [
-      90.5,
-      218.5
-     ],
-     "space": "part",
-     "target_actor": "egret",
-     "part": "torso"
-    },
-    {
-     "do": "reach",
-     "id": "porter_rear",
-     "hand": "front",
-     "time": 0.45,
-     "wait": true,
-     "contact": [
-      43.5,
-      47.5
-     ],
-     "angle": -1.5707963267948966,
-     "to": [
-      4.5,
-      95.5
-     ],
-     "space": "part",
-     "target_actor": "egret",
-     "part": "leg_front_lower"
-    },
-    {
-     "do": "move",
-     "id": "egret",
-     "to": [
-      280.0,
-      247.25
-     ],
-     "time": 1.0,
-     "pose": "dead",
-     "then": "dead",
-     "wait": true,
-     "pose_reason": "搬運中保持受傷成人的既有臥姿。",
-     "pose_support": "由兩名成年搬運者的掌心、擔架墊與綁帶承重；不把蹲姿當臥姿。"
+     "time": 0.6
     },
     {
      "do": "pose",
-     "id": "porter_front",
-     "pose": "idle"
-    },
-    {
-     "do": "move",
-     "id": "porter_rear",
-     "to": [
-      308,
-      296.0
-     ],
-     "time": 0.25,
-     "pose": "walk",
-     "then": "idle",
-     "wait": true
-    },
-    {
-     "do": "wait",
-     "time": 0.4
-    },
-    {
-     "do": "move",
-     "id": "porter_front",
-     "to": [
-      415.5,
-      296.0
-     ],
-     "time": 3,
-     "pose": "walk",
-     "then": "idle",
-     "wait": false
-    },
-    {
-     "do": "move",
-     "id": "porter_rear",
-     "to": [
-      468,
-      296.0
-     ],
-     "time": 3,
-     "pose": "walk",
-     "then": "idle",
-     "wait": false
-    },
-    {
-     "do": "move",
-     "id": "egret",
-     "to": [
-      440.0,
-      247.25
-     ],
-     "time": 3,
-     "pose": "dead",
-     "then": "dead",
-     "wait": true,
-     "pose_reason": "搬運中保持受傷成人的既有臥姿。",
-     "pose_support": "由兩名成年搬運者的掌心、擔架墊與綁帶承重；不把蹲姿當臥姿。"
-    },
-    {
-     "do": "pose",
-     "id": "porter_front",
-     "pose": "squat",
-     "pose_reason": "兩人彎膝把鷺平放到擔架墊，保持背與腿的掌心承重。",
-     "pose_support": "雙腳仍貼地板y296，待床墊接觸後才收手。"
-    },
-    {
-     "do": "pose",
-     "id": "porter_rear",
-     "pose": "squat",
-     "pose_reason": "配合另一端降低搬運高度。",
-     "pose_support": "雙腳貼地板y296。"
-    },
-    {
-     "do": "wait",
-     "time": 0.5
-    },
-    {
-     "do": "move",
-     "id": "egret",
-     "to": [
-      440.0,
-      256.66669724770645
-     ],
-     "time": 0.7,
-     "pose": "dead",
-     "then": "dead",
-     "wait": true,
-     "pose_reason": "搬運中保持受傷成人的既有臥姿。",
-     "pose_support": "由兩名成年搬運者的掌心、擔架墊與綁帶承重；不把蹲姿當臥姿。"
-    },
-    {
-     "do": "reach",
-     "id": "porter_front",
-     "hand": "front",
-     "time": 0.45,
-     "wait": false,
-     "release": true
-    },
-    {
-     "do": "reach",
-     "id": "porter_rear",
-     "hand": "front",
-     "time": 0.45,
-     "wait": true,
-     "release": true
-    },
-    {
-     "do": "pose",
-     "id": "porter_front",
-     "pose": "idle"
-    },
-    {
-     "do": "pose",
-     "id": "porter_rear",
+     "id": "rin",
      "pose": "idle"
     },
     {
@@ -9606,172 +10133,166 @@
     },
     {
      "do": "move",
-     "id": "porter_front",
+     "id": "rin",
      "to": [
-      405,
+      258.0,
       296.0
      ],
-     "time": 0.5,
+     "time": 2.1,
      "pose": "walk",
      "then": "idle",
      "wait": true
     },
     {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "stoop",
+     "pose_reason": "彎腰拿低處的東西或蓋布。",
+     "pose_support": "兩腳踩實地板 y296。"
+    },
+    {
+     "do": "wait",
+     "time": 0.45
+    },
+    {
      "do": "reach",
-     "id": "porter_front",
+     "id": "rin",
      "hand": "front",
-     "time": 0.45,
+     "time": 0.4,
      "wait": true,
      "contact": [
-      75.5,
-      48.5
+      96.5,
+      37.5
      ],
      "angle": 0.0,
      "to": [
-      7.5,
-      15.5
+      62.51162790697674,
+      5.846153846153846
      ],
      "space": "prop",
-     "prop": "transport_strap_chest"
+     "prop": "tarp_folded"
+    },
+    {
+     "do": "prop_hold",
+     "id": "tarp_folded",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      62.51162790697674,
+      5.846153846153846
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 0.45
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      465.0,
+      296.0
+     ],
+     "time": 2.0,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "stoop",
+     "pose_reason": "彎腰拿低處的東西或蓋布。",
+     "pose_support": "兩腳踩實地板 y296。"
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "prop_release",
+     "id": "tarp_folded"
     },
     {
      "do": "prop_visible",
-     "id": "transport_strap_chest",
+     "id": "tarp_folded",
+     "visible": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.3,
+     "wait": false,
+     "release": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "tarp_draped",
      "visible": true
     },
     {
      "do": "sfx",
-     "id": "mat_metal",
+     "id": "step_dirt",
      "volume": -18,
      "jitter": 0
     },
     {
-     "do": "reach",
-     "id": "porter_front",
-     "hand": "front",
-     "time": 0.45,
-     "wait": true,
-     "release": true
-    },
-    {
-     "do": "move",
-     "id": "porter_front",
-     "to": [
-      430,
-      296.0
-     ],
-     "time": 0.5,
-     "pose": "walk",
-     "then": "idle",
-     "wait": true
-    },
-    {
-     "do": "reach",
-     "id": "porter_front",
-     "hand": "front",
-     "time": 0.45,
-     "wait": true,
-     "contact": [
-      75.5,
-      48.5
-     ],
-     "angle": 0.0,
-     "to": [
-      7.5,
-      15.5
-     ],
-     "space": "prop",
-     "prop": "transport_strap_hips"
-    },
-    {
-     "do": "prop_visible",
-     "id": "transport_strap_hips",
-     "visible": true
-    },
-    {
-     "do": "reach",
-     "id": "porter_front",
-     "hand": "front",
-     "time": 0.45,
-     "wait": true,
-     "release": true
-    },
-    {
-     "do": "move",
-     "id": "porter_front",
-     "to": [
-      440,
-      296.0
-     ],
-     "time": 0.8,
-     "pose": "walk",
-     "then": "idle",
-     "wait": true
-    },
-    {
-     "do": "pose",
-     "id": "porter_front",
-     "pose": "squat",
-     "pose_reason": "蹲低檢查擔架側掛裝備袋。",
-     "pose_support": "雙腳踩在地板y296。"
-    },
-    {
      "do": "wait",
-     "time": 1.0
-    },
-    {
-     "do": "prop_visible",
-     "id": "egret_equipment_bag",
-     "visible": true
-    },
-    {
-     "do": "reach",
-     "id": "porter_front",
-     "hand": "front",
-     "time": 0.45,
-     "wait": true,
-     "contact": [
-      75.5,
-      48.5
-     ],
-     "angle": 0.0,
-     "to": [
-      38.5,
-      10.5
-     ],
-     "space": "prop",
-     "prop": "egret_equipment_bag"
-    },
-    {
-     "do": "reach",
-     "id": "porter_front",
-     "hand": "front",
-     "time": 0.45,
-     "wait": true,
-     "release": true
+     "time": 0.7
     },
     {
      "do": "pose",
-     "id": "porter_front",
+     "id": "rin",
      "pose": "idle"
     },
     {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "camera",
+     "pos": [
+      470,
+      262
+     ],
+     "zoom": 1.4,
+     "time": 2.0,
+     "wait": false
+    },
+    {
      "do": "move",
      "id": "rin",
      "to": [
-      565,
+      661.4046052631578,
       296.0
      ],
-     "time": 3.0,
+     "time": 2.0,
      "pose": "walk",
      "then": "idle",
      "wait": true
     },
     {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
      "do": "reach",
      "id": "rin",
      "hand": "front",
-     "time": 0.45,
+     "time": 0.35,
      "wait": true,
      "contact": [
       96.5,
@@ -9786,44 +10307,83 @@
      "prop": "family_exit_panel"
     },
     {
+     "do": "sfx",
+     "id": "gate",
+     "volume": -8,
+     "jitter": 0
+    },
+    {
      "do": "prop_move",
      "id": "family_exit_panel",
+     "time": 0.9,
+     "wait": false,
      "to": [
-      480.1754385964912,
-      164.99122807017545
-     ],
-     "time": 0.65,
-     "wait": false
+      564.18,
+      164.99
+     ]
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "door",
+     "time": 1.2
     },
     {
      "do": "move",
      "id": "rin",
      "to": [
-      505,
+      605.4046052631578,
       296.0
      ],
-     "time": 0.65,
+     "time": 0.9,
      "pose": "walk",
      "then": "idle",
      "wait": true
     },
     {
-     "do": "pose",
-     "id": "porter_front",
-     "pose": "listen"
-    },
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "她的傘也帶上，兩根骨都斷了。",
-     "ja": "傘も持っていって。骨が二本とも折れてる。",
-     "en": "Take her umbrella too. Both of its ribs are broken."
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.25,
+     "wait": true,
+     "release": true
     },
     {
      "do": "reach",
      "id": "rin",
      "hand": "front",
-     "time": 0.45,
+     "time": 0.4,
+     "wait": true,
+     "contact": [
+      96.5,
+      37.5
+     ],
+     "angle": 0.0,
+     "to": [
+      605.0,
+      202.0
+     ]
+    },
+    {
+     "do": "prop_visible",
+     "id": "exit_chain_hooked",
+     "visible": true
+    },
+    {
+     "do": "sfx",
+     "id": "rattle",
+     "volume": -10,
+     "jitter": 0
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.35,
      "wait": true,
      "release": true
     },
@@ -9831,56 +10391,416 @@
      "do": "move",
      "id": "rin",
      "to": [
-      700,
+      556,
       296.0
      ],
-     "time": 2.8,
-     "pose": "walk",
-     "then": "idle",
-     "wait": false
-    },
-    {
-     "do": "wait",
-     "time": 5.5
-    },
-    {
-     "do": "prop_move",
-     "id": "egret_umbrella_closed",
-     "to": [
-      521.0,
-      296.0
-     ],
-     "angle": 0.28,
-     "time": 0
-    },
-    {
-     "do": "prop_visible",
-     "id": "egret_umbrella_closed",
-     "visible": true
-    },
-    {
-     "do": "move",
-     "id": "porter_rear",
-     "to": [
-      524,
-      296.0
-     ],
-     "time": 1.5,
+     "time": 0.8,
      "pose": "walk",
      "then": "idle",
      "wait": true
     },
     {
      "do": "face",
-     "id": "porter_rear",
+     "id": "rin",
      "dir": 1
+    },
+    {
+     "do": "prop_move",
+     "id": "transport_cot",
+     "time": 0.0,
+     "wait": false,
+     "to": [
+      732.71,
+      225.49
+     ]
+    },
+    {
+     "do": "prop_visible",
+     "id": "transport_cot",
+     "visible": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "transport_cot_legs_folded",
+     "visible": true
+    },
+    {
+     "do": "actor",
+     "id": "porter_front",
+     "kind": "ch2_greycoat/transport",
+     "pos": [
+      730,
+      296.0
+     ],
+     "facing": -1,
+     "scale": 1.9,
+     "weapon": "",
+     "layer": 0
+    },
+    {
+     "do": "actor",
+     "id": "porter_rear",
+     "kind": "ch2_medic/transport",
+     "pos": [
+      855.4117647058824,
+      296.0
+     ],
+     "facing": -1,
+     "scale": 1.8239999999999998,
+     "weapon": "",
+     "layer": 3
+    },
+    {
+     "do": "camera",
+     "pos": [
+      475,
+      262
+     ],
+     "zoom": 1.4,
+     "time": 1.6,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "porter_front",
+     "hand": "back",
+     "time": 0,
+     "wait": true,
+     "contact": [
+      75.5,
+      48.5
+     ],
+     "angle": 1.4,
+     "to": [
+      12.0,
+      55.0
+     ],
+     "space": "prop",
+     "prop": "transport_cot"
+    },
+    {
+     "do": "prop_hold",
+     "id": "transport_cot",
+     "actor": "porter_front",
+     "hand": "back",
+     "point": [
+      12.0,
+      55.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "porter_rear",
+     "hand": "front",
+     "time": 0,
+     "wait": true,
+     "contact": [
+      43.5,
+      47.5
+     ],
+     "angle": 1.7,
+     "to": [
+      668.0,
+      55.0
+     ],
+     "space": "prop",
+     "prop": "transport_cot"
+    },
+    {
+     "do": "sfx",
+     "id": "step_wet",
+     "volume": -12,
+     "jitter": 0
+    },
+    {
+     "do": "move",
+     "id": "porter_front",
+     "to": [
+      547.2941176470588,
+      296.0
+     ],
+     "time": 3.0,
+     "pose": "walk",
+     "then": "idle",
+     "wait": false
+    },
+    {
+     "do": "move",
+     "id": "porter_rear",
+     "to": [
+      672.7058823529412,
+      296.0
+     ],
+     "time": 3.0,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "gesture",
+     "id": "porter_front",
+     "name": "nod"
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "branch",
+     "when": {
+      "flag": "yong_link_choice",
+      "equals": "cut"
+     },
+     "steps": [
+      {
+       "do": "sfx",
+       "id": "step_wood",
+       "volume": -12,
+       "jitter": 0
+      },
+      {
+       "do": "wait",
+       "time": 0.8
+      }
+     ],
+     "else_steps": [
+      {
+       "do": "wait",
+       "time": 0.8
+      }
+     ]
+    },
+    {
+     "do": "pose",
+     "id": "porter_front",
+     "pose": "low_kneel",
+     "pose_reason": "單膝跪低、上身前傾，手才碰得到地上的人或擔架。",
+     "pose_support": "前腳掌、後膝與後腳尖都在地板 y296。"
     },
     {
      "do": "pose",
      "id": "porter_rear",
+     "pose": "low_kneel",
+     "pose_reason": "單膝跪低、上身前傾，手才碰得到地上的人或擔架。",
+     "pose_support": "前腳掌、後膝與後腳尖都在地板 y296。"
+    },
+    {
+     "do": "prop_release",
+     "id": "transport_cot"
+    },
+    {
+     "do": "reach",
+     "id": "porter_front",
+     "hand": "back",
+     "time": 0.6,
+     "wait": false,
+     "release": true
+    },
+    {
+     "do": "reach",
+     "id": "porter_rear",
+     "hand": "front",
+     "time": 0.6,
+     "wait": false,
+     "release": true
+    },
+    {
+     "do": "prop_move",
+     "id": "transport_cot",
+     "time": 0.95,
+     "wait": true,
+     "to": [
+      550.0,
+      267.7
+     ]
+    },
+    {
+     "do": "sfx",
+     "id": "latch_bolt",
+     "volume": -14,
+     "jitter": 0
+    },
+    {
+     "do": "wait",
+     "time": 0.2
+    },
+    {
+     "do": "pose",
+     "id": "porter_front",
+     "pose": "idle"
+    },
+    {
+     "do": "pose",
+     "id": "porter_rear",
+     "pose": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "move",
+     "id": "porter_front",
+     "to": [
+      473.0,
+      296.0
+     ],
+     "time": 1.5,
+     "pose": "walk",
+     "then": "idle",
+     "wait": false
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      689.7058823529412,
+      296.0
+     ],
+     "time": 1.4,
+     "pose": "walk",
+     "then": "idle",
+     "wait": false
+    },
+    {
+     "do": "move",
+     "id": "porter_rear",
+     "to": [
+      527.0,
+      296.0
+     ],
+     "time": 1.4,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "porter_front",
+     "dir": -1
+    },
+    {
+     "do": "pose",
+     "id": "porter_front",
      "pose": "stoop",
-     "pose_reason": "彎腰拿靠在門框邊的收起的傘。",
-     "pose_support": "雙腳踩在地板y296。"
+     "pose_reason": "彎腰拿低處的東西或蓋布。",
+     "pose_support": "兩腳踩實地板 y296。"
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "prop_visible",
+     "id": "tarp_draped",
+     "visible": false
+    },
+    {
+     "do": "prop_move",
+     "id": "tarp_folded",
+     "time": 0.0,
+     "wait": false,
+     "to": [
+      352.0,
+      283.85
+     ]
+    },
+    {
+     "do": "prop_visible",
+     "id": "tarp_folded",
+     "visible": true
+    },
+    {
+     "do": "sfx",
+     "id": "step_dirt",
+     "volume": -18,
+     "jitter": 0
+    },
+    {
+     "do": "pose",
+     "id": "porter_front",
+     "pose": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "camera",
+     "pos": [
+      504,
+      264
+     ],
+     "zoom": 1.6,
+     "time": 1.3,
+     "wait": false
+    },
+    {
+     "do": "move",
+     "id": "porter_front",
+     "to": [
+      438.0,
+      296.0
+     ],
+     "time": 1.1,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "porter_front",
+     "dir": 1
+    },
+    {
+     "do": "face",
+     "id": "porter_rear",
+     "dir": -1
+    },
+    {
+     "do": "pose",
+     "id": "porter_front",
+     "pose": "low_kneel",
+     "pose_reason": "單膝跪低、上身前傾，手才碰得到地上的人或擔架。",
+     "pose_support": "前腳掌、後膝與後腳尖都在地板 y296。"
+    },
+    {
+     "do": "pose",
+     "id": "porter_rear",
+     "pose": "low_kneel",
+     "pose_reason": "單膝跪低、上身前傾，手才碰得到地上的人或擔架。",
+     "pose_support": "前腳掌、後膝與後腳尖都在地板 y296。"
+    },
+    {
+     "do": "wait",
+     "time": 1.35
+    },
+    {
+     "do": "reach",
+     "id": "porter_front",
+     "hand": "front",
+     "time": 0.6,
+     "wait": true,
+     "contact": [
+      75.5,
+      48.5
+     ],
+     "angle": 1.45,
+     "to": [
+      150.0,
+      60.0
+     ],
+     "space": "part",
+     "target_actor": "egret",
+     "part": "torso"
+    },
+    {
+     "do": "pose",
+     "id": "egret",
+     "pose": "carried",
+     "pose_reason": "兩名搬運工用肢體托抱把鷺抬離地面約一個手掌。",
+     "pose_support": "上身由前面那人穿過腋下的雙臂與胸口撐著，膝窩掛在後面那人的手臂上。"
     },
     {
      "do": "wait",
@@ -9888,15 +10808,340 @@
     },
     {
      "do": "reach",
+     "id": "porter_front",
+     "hand": "back",
+     "time": 0.6,
+     "wait": false,
+     "contact": [
+      75.5,
+      48.5
+     ],
+     "angle": 1.45,
+     "to": [
+      136.0,
+      70.0
+     ],
+     "space": "part",
+     "target_actor": "egret",
+     "part": "torso"
+    },
+    {
+     "do": "wait",
+     "time": 0.7
+    },
+    {
+     "do": "reach",
      "id": "porter_rear",
      "hand": "front",
-     "time": 0.45,
+     "time": 0.6,
+     "wait": false,
+     "contact": [
+      43.5,
+      47.5
+     ],
+     "angle": 1.7,
+     "to": [
+      98.0,
+      330.0
+     ],
+     "space": "part",
+     "target_actor": "egret",
+     "part": "leg_front_upper"
+    },
+    {
+     "do": "reach",
+     "id": "porter_rear",
+     "hand": "back",
+     "time": 0.6,
      "wait": true,
      "contact": [
       43.5,
       47.5
      ],
-     "angle": 0.0,
+     "angle": 1.7,
+     "to": [
+      98.0,
+      330.0
+     ],
+     "space": "part",
+     "target_actor": "egret",
+     "part": "leg_back_upper"
+    },
+    {
+     "do": "gesture",
+     "id": "porter_front",
+     "name": "nod"
+    },
+    {
+     "do": "wait",
+     "time": 0.55
+    },
+    {
+     "do": "gesture",
+     "id": "porter_front",
+     "name": "nod"
+    },
+    {
+     "do": "wait",
+     "time": 0.55
+    },
+    {
+     "do": "pose",
+     "id": "porter_front",
+     "pose": "half_squat",
+     "pose_reason": "兩人同一拍起身到半蹲，把鷺托離地面。",
+     "pose_support": "兩腳踩實地板 y296，膝蓋彎著承重。"
+    },
+    {
+     "do": "pose",
+     "id": "porter_rear",
+     "pose": "half_squat",
+     "pose_reason": "兩人同一拍起身到半蹲，把鷺托離地面。",
+     "pose_support": "兩腳踩實地板 y296，膝蓋彎著承重。"
+    },
+    {
+     "do": "move",
+     "id": "egret",
+     "to": [
+      505.0,
+      266.0
+     ],
+     "time": 1.5,
+     "pose": "carried",
+     "then": "carried",
+     "wait": true,
+     "pose_reason": "兩名搬運工用肢體托抱把鷺抬離地面約一個手掌。",
+     "pose_support": "上身由前面那人穿過腋下的雙臂與胸口撐著，膝窩掛在後面那人的手臂上。"
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "low_kneel",
+     "pose_reason": "單膝跪低、上身前傾，手才碰得到地上的人或擔架。",
+     "pose_support": "前腳掌、後膝與後腳尖都在地板 y296。"
+    },
+    {
+     "do": "wait",
+     "time": 1.35
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.4,
+     "wait": true,
+     "contact": [
+      96.5,
+      37.5
+     ],
+     "angle": 1.7,
+     "to": [
+      668.0,
+      55.0
+     ],
+     "space": "prop",
+     "prop": "transport_cot"
+    },
+    {
+     "do": "sfx",
+     "id": "step_dirt",
+     "volume": -16,
+     "jitter": 0
+    },
+    {
+     "do": "prop_move",
+     "id": "transport_cot",
+     "time": 1.6,
+     "wait": false,
+     "to": [
+      427.75,
+      267.7
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.35,
+     "wait": true,
+     "release": true
+    },
+    {
+     "do": "wait",
+     "time": 1.3
+    },
+    {
+     "do": "pose",
+     "id": "porter_front",
+     "pose": "low_kneel",
+     "pose_reason": "單膝跪低、上身前傾，手才碰得到地上的人或擔架。",
+     "pose_support": "前腳掌、後膝與後腳尖都在地板 y296。"
+    },
+    {
+     "do": "pose",
+     "id": "porter_rear",
+     "pose": "low_kneel",
+     "pose_reason": "單膝跪低、上身前傾，手才碰得到地上的人或擔架。",
+     "pose_support": "前腳掌、後膝與後腳尖都在地板 y296。"
+    },
+    {
+     "do": "move",
+     "id": "egret",
+     "to": [
+      505.0,
+      271.52005105839805
+     ],
+     "time": 1.3,
+     "pose": "lie",
+     "then": "lie",
+     "wait": true,
+     "pose_reason": "鷺被裝卸機的長臂打中後倒在地上，與玩家 HP/死亡 UI 無關。",
+     "pose_support": "仰躺：背、臀、腳跟貼著帳房地板 y296（或擔架墊面）。"
+    },
+    {
+     "do": "reach",
+     "id": "porter_front",
+     "hand": "front",
+     "time": 0.45,
+     "wait": false,
+     "release": true
+    },
+    {
+     "do": "reach",
+     "id": "porter_front",
+     "hand": "back",
+     "time": 0.45,
+     "wait": false,
+     "release": true
+    },
+    {
+     "do": "reach",
+     "id": "porter_rear",
+     "hand": "front",
+     "time": 0.45,
+     "wait": false,
+     "release": true
+    },
+    {
+     "do": "reach",
+     "id": "porter_rear",
+     "hand": "back",
+     "time": 0.45,
+     "wait": true,
+     "release": true
+    },
+    {
+     "do": "pose",
+     "id": "porter_front",
+     "pose": "idle"
+    },
+    {
+     "do": "pose",
+     "id": "porter_rear",
+     "pose": "idle"
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "camera",
+     "pos": [
+      470,
+      266
+     ],
+     "zoom": 1.6,
+     "time": 1.0,
+     "wait": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "transport_strap_chest",
+     "visible": true
+    },
+    {
+     "do": "sfx",
+     "id": "latch_bolt",
+     "volume": -14,
+     "jitter": 0
+    },
+    {
+     "do": "wait",
+     "time": 0.45
+    },
+    {
+     "do": "prop_visible",
+     "id": "transport_strap_hips",
+     "visible": true
+    },
+    {
+     "do": "sfx",
+     "id": "latch_bolt",
+     "volume": -14,
+     "jitter": 0
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "prop_visible",
+     "id": "egret_equipment_bag",
+     "visible": true
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      498.0,
+      296.0
+     ],
+     "time": 1.2,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "low_kneel",
+     "pose_reason": "單膝跪低、上身前傾，手才碰得到地上的人或擔架。",
+     "pose_support": "前腳掌、後膝與後腳尖都在地板 y296。"
+    },
+    {
+     "do": "wait",
+     "time": 1.6
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.45,
+     "wait": true,
+     "contact": [
+      96.5,
+      37.5
+     ],
+     "angle": 1.2,
      "to": [
       54.0,
       50.0
@@ -9907,7 +11152,7 @@
     {
      "do": "prop_hold",
      "id": "egret_umbrella_closed",
-     "actor": "porter_rear",
+     "actor": "rin",
      "hand": "front",
      "point": [
       54.0,
@@ -9916,106 +11161,182 @@
      "follow_rotation": false
     },
     {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 1.0,
+     "wait": false,
+     "contact": [
+      96.5,
+      37.5
+     ],
+     "angle": 1.2,
+     "to": [
+      512.0,
+      232.0
+     ]
+    },
+    {
      "do": "pose",
-     "id": "porter_rear",
+     "id": "rin",
      "pose": "idle"
     },
     {
-     "do": "reach",
-     "id": "porter_rear",
-     "hand": "front",
-     "time": 0.5,
-     "wait": true,
-     "release": true
-    },
-    {
      "do": "wait",
-     "time": 0.4
-    },
-    {
-     "do": "move",
-     "id": "porter_front",
-     "to": [
-      340,
-      296.0
-     ],
-     "time": 1.8,
-     "pose": "walk",
-     "then": "idle",
-     "wait": false
+     "time": 1.2
     },
     {
      "do": "move",
      "id": "porter_rear",
      "to": [
-      492,
+      516.0,
       296.0
      ],
-     "time": 1.8,
+     "time": 0.8,
      "pose": "walk",
      "then": "idle",
      "wait": true
     },
     {
-     "do": "pose",
-     "id": "porter_front",
-     "pose": "idle"
+     "do": "face",
+     "id": "porter_rear",
+     "dir": -1
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
     },
     {
      "do": "reach",
-     "id": "porter_front",
+     "id": "rin",
      "hand": "front",
-     "time": 0.45,
+     "time": 0.5,
      "wait": true,
      "contact": [
-      75.5,
-      48.5
+      96.5,
+      37.5
      ],
-     "angle": 0.0,
+     "angle": -1.3,
      "to": [
-      18.5,
-      8.5
-     ],
-     "space": "prop",
-     "prop": "transport_stretcher"
+      512.0,
+      216.0
+     ]
     },
     {
-     "do": "prop_hold",
-     "id": "transport_stretcher",
-     "actor": "porter_front",
-     "hand": "front",
-     "point": [
-      18.5,
-      8.5
-     ],
-     "follow_rotation": false
+     "do": "say",
+     "speaker": "rin",
+     "text": "她的傘也帶上，兩根骨都斷了。",
+     "ja": "傘も持っていって。骨が二本とも折れてる。",
+     "en": "Take her umbrella too. Both of its ribs are broken."
     },
     {
      "do": "reach",
      "id": "porter_rear",
-     "hand": "back",
+     "hand": "front",
      "time": 0.45,
      "wait": true,
      "contact": [
       43.5,
       47.5
      ],
-     "angle": 0.0,
+     "angle": 0.63,
      "to": [
-      518.5,
-      28.5
+      54.0,
+      178.0
      ],
      "space": "prop",
-     "prop": "transport_stretcher"
+     "prop": "egret_umbrella_closed"
+    },
+    {
+     "do": "prop_release",
+     "id": "egret_umbrella_closed"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.35,
+     "wait": false,
+     "release": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "egret_umbrella_closed",
+     "actor": "porter_rear",
+     "hand": "front",
+     "point": [
+      54.0,
+      178.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "gesture",
+     "id": "porter_rear",
+     "name": "nod"
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "face",
+     "id": "porter_rear",
+     "dir": -1
+    },
+    {
+     "do": "pose",
+     "id": "porter_rear",
+     "pose": "stoop",
+     "pose_reason": "彎腰拿低處的東西或蓋布。",
+     "pose_support": "兩腳踩實地板 y296。"
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "prop_release",
+     "id": "egret_umbrella_closed"
+    },
+    {
+     "do": "prop_visible",
+     "id": "egret_umbrella_closed",
+     "visible": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "egret_umbrella_tucked",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "porter_rear",
+     "hand": "front",
+     "time": 0.3,
+     "wait": true,
+     "release": true
+    },
+    {
+     "do": "sfx",
+     "id": "latch_bolt",
+     "volume": -18,
+     "jitter": 0
+    },
+    {
+     "do": "pose",
+     "id": "porter_rear",
+     "pose": "idle"
     },
     {
      "do": "move",
      "id": "porter_front",
      "to": [
-      665,
+      417.04411764705884,
       296.0
      ],
-     "time": 5.0,
+     "time": 0.8,
      "pose": "walk",
      "then": "idle",
      "wait": false
@@ -10024,39 +11345,403 @@
      "do": "move",
      "id": "porter_rear",
      "to": [
-      817,
+      566.4558823529412,
       296.0
      ],
-     "time": 5.0,
+     "time": 1.0,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "porter_front",
+     "dir": 1
+    },
+    {
+     "do": "face",
+     "id": "porter_rear",
+     "dir": -1
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      509.95588235294116,
+      296.0
+     ],
+     "time": 0.5,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
+    },
+    {
+     "do": "pose",
+     "id": "porter_front",
+     "pose": "low_kneel",
+     "pose_reason": "單膝跪低、上身前傾，手才碰得到地上的人或擔架。",
+     "pose_support": "前腳掌、後膝與後腳尖都在地板 y296。"
+    },
+    {
+     "do": "pose",
+     "id": "porter_rear",
+     "pose": "low_kneel",
+     "pose_reason": "單膝跪低、上身前傾，手才碰得到地上的人或擔架。",
+     "pose_support": "前腳掌、後膝與後腳尖都在地板 y296。"
+    },
+    {
+     "do": "wait",
+     "time": 1.35
+    },
+    {
+     "do": "reach",
+     "id": "porter_front",
+     "hand": "front",
+     "time": 0.35,
+     "wait": false,
+     "contact": [
+      75.5,
+      48.5
+     ],
+     "angle": 1.7,
+     "to": [
+      12.0,
+      55.0
+     ],
+     "space": "prop",
+     "prop": "transport_cot"
+    },
+    {
+     "do": "reach",
+     "id": "porter_rear",
+     "hand": "front",
+     "time": 0.35,
+     "wait": true,
+     "contact": [
+      43.5,
+      47.5
+     ],
+     "angle": 1.45,
+     "to": [
+      668.0,
+      55.0
+     ],
+     "space": "prop",
+     "prop": "transport_cot"
+    },
+    {
+     "do": "pose",
+     "id": "porter_front",
+     "pose": "idle"
+    },
+    {
+     "do": "pose",
+     "id": "porter_rear",
+     "pose": "idle"
+    },
+    {
+     "do": "prop_move",
+     "id": "transport_cot",
+     "time": 1.0,
+     "wait": false,
+     "to": [
+      427.75,
+      224.68
+     ]
+    },
+    {
+     "do": "move",
+     "id": "egret",
+     "to": [
+      505.0,
+      228.50583566760034
+     ],
+     "time": 1.0,
+     "pose": "lie",
+     "then": "lie",
+     "wait": true,
+     "pose_reason": "鷺被裝卸機的長臂打中後倒在地上，與玩家 HP/死亡 UI 無關。",
+     "pose_support": "仰躺：背、臀、腳跟貼著帳房地板 y296（或擔架墊面）。"
+    },
+    {
+     "do": "move",
+     "id": "porter_front",
+     "to": [
+      429.04411764705884,
+      296.0
+     ],
+     "time": 0.4,
      "pose": "walk",
      "then": "idle",
      "wait": false
     },
     {
      "do": "move",
-     "id": "egret",
+     "id": "porter_rear",
      "to": [
-      765.0,
-      256.66669724770645
+      563.9558823529412,
+      296.0
      ],
-     "time": 5.0,
-     "pose": "dead",
-     "then": "dead",
+     "time": 0.4,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "reach",
+     "id": "porter_front",
+     "hand": "front",
+     "time": 0.3,
      "wait": true,
-     "pose_reason": "搬運中保持受傷成人的既有臥姿。",
-     "pose_support": "由兩名成年搬運者的掌心、擔架墊與綁帶承重；不把蹲姿當臥姿。"
+     "contact": [
+      75.5,
+      48.5
+     ],
+     "angle": 0.6,
+     "to": [
+      12.0,
+      55.0
+     ],
+     "space": "prop",
+     "prop": "transport_cot"
+    },
+    {
+     "do": "prop_visible",
+     "id": "transport_cot_legs_folded",
+     "visible": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "transport_cot_legs",
+     "visible": true
+    },
+    {
+     "do": "sfx",
+     "id": "latch_bolt",
+     "volume": -8,
+     "jitter": 0
     },
     {
      "do": "wait",
-     "time": 0.3
+     "time": 0.12
     },
     {
-     "do": "prop_release",
-     "id": "transport_stretcher"
+     "do": "sfx",
+     "id": "latch_bolt",
+     "volume": -10,
+     "jitter": 0
     },
     {
-     "do": "prop_release",
-     "id": "egret_umbrella_closed"
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "reach",
+     "id": "porter_rear",
+     "hand": "front",
+     "time": 0.2,
+     "wait": true,
+     "release": true
+    },
+    {
+     "do": "face",
+     "id": "porter_rear",
+     "dir": 1
+    },
+    {
+     "do": "reach",
+     "id": "porter_rear",
+     "hand": "back",
+     "time": 0.3,
+     "wait": true,
+     "contact": [
+      43.5,
+      47.5
+     ],
+     "angle": 2.6,
+     "to": [
+      668.0,
+      55.0
+     ],
+     "space": "prop",
+     "prop": "transport_cot"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.4,
+     "wait": true,
+     "contact": [
+      96.5,
+      37.5
+     ],
+     "angle": 0.9,
+     "to": [
+      430.0,
+      12.0
+     ],
+     "space": "prop",
+     "prop": "transport_cot"
+    },
+    {
+     "do": "camera",
+     "pos": [
+      504,
+      264
+     ],
+     "zoom": 1.6,
+     "time": 3.0,
+     "wait": false
+    },
+    {
+     "do": "prop_move",
+     "id": "transport_cot",
+     "time": 3.2,
+     "wait": false,
+     "ease": "linear",
+     "to": [
+      512.0,
+      224.68
+     ]
+    },
+    {
+     "do": "move",
+     "id": "egret",
+     "to": [
+      589.25,
+      228.50583566760034
+     ],
+     "time": 3.2,
+     "pose": "lie",
+     "then": "lie",
+     "wait": false,
+     "pose_reason": "鷺被裝卸機的長臂打中後倒在地上，與玩家 HP/死亡 UI 無關。",
+     "pose_support": "仰躺：背、臀、腳跟貼著帳房地板 y296（或擔架墊面）。"
+    },
+    {
+     "do": "move",
+     "id": "porter_front",
+     "to": [
+      513.2941176470588,
+      296.0
+     ],
+     "time": 3.2,
+     "pose": "walk",
+     "then": "idle",
+     "wait": false
+    },
+    {
+     "do": "move",
+     "id": "porter_rear",
+     "to": [
+      648.2058823529412,
+      296.0
+     ],
+     "time": 3.2,
+     "pose": "walk",
+     "then": "idle",
+     "wait": false
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      594.2058823529412,
+      296.0
+     ],
+     "time": 3.2,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "prop_move",
+     "id": "transport_cot",
+     "time": 0.1,
+     "wait": true,
+     "to": [
+      512.0,
+      222.68
+     ]
+    },
+    {
+     "do": "sfx",
+     "id": "mat_metal",
+     "volume": -14,
+     "jitter": 0
+    },
+    {
+     "do": "prop_move",
+     "id": "transport_cot",
+     "time": 0.12,
+     "wait": true,
+     "to": [
+      512.0,
+      224.68
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 1.1,
+     "wait": false,
+     "release": true
+    },
+    {
+     "do": "prop_move",
+     "id": "transport_cot",
+     "time": 2.6,
+     "wait": false,
+     "ease": "linear",
+     "to": [
+      757.75,
+      224.68
+     ]
+    },
+    {
+     "do": "move",
+     "id": "egret",
+     "to": [
+      835.0,
+      228.50583566760034
+     ],
+     "time": 2.6,
+     "pose": "lie",
+     "then": "lie",
+     "wait": false,
+     "pose_reason": "鷺被裝卸機的長臂打中後倒在地上，與玩家 HP/死亡 UI 無關。",
+     "pose_support": "仰躺：背、臀、腳跟貼著帳房地板 y296（或擔架墊面）。"
+    },
+    {
+     "do": "move",
+     "id": "porter_front",
+     "to": [
+      759.0441176470588,
+      296.0
+     ],
+     "time": 2.6,
+     "pose": "walk",
+     "then": "idle",
+     "wait": false
+    },
+    {
+     "do": "move",
+     "id": "porter_rear",
+     "to": [
+      893.9558823529412,
+      296.0
+     ],
+     "time": 2.6,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
     },
     {
      "do": "remove",
@@ -10072,7 +11757,12 @@
     },
     {
      "do": "prop_visible",
-     "id": "transport_stretcher",
+     "id": "transport_cot",
+     "visible": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "transport_cot_legs",
      "visible": false
     },
     {
@@ -10092,20 +11782,44 @@
     },
     {
      "do": "prop_visible",
-     "id": "egret_umbrella_closed",
+     "id": "egret_umbrella_tucked",
      "visible": false
     },
     {
-     "do": "reach",
+     "do": "move",
      "id": "rin",
-     "hand": "front",
-     "time": 0.45,
-     "wait": true,
-     "release": true
+     "to": [
+      646.0,
+      296.0
+     ],
+     "time": 0.9,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "camera",
+     "pos": [
+      510,
+      265
+     ],
+     "zoom": 1.65,
+     "time": 2.2,
+     "wait": false
     },
     {
      "do": "wait",
-     "time": 0.3
+     "time": 2.4
+    },
+    {
+     "do": "sfx",
+     "id": "amb_rain_light",
+     "volume": -8,
+     "jitter": 0
+    },
+    {
+     "do": "wait",
+     "time": 1.8
     }
    ],
    "pose_policy": "supported",

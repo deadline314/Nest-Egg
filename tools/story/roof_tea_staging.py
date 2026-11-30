@@ -12,6 +12,8 @@ SCALE = 0.49
 LEFT = 320.0 - 182.0 * SCALE
 TOP = FLOOR - 352.0 * SCALE
 CUP = "rin_roof_cup"
+# 鷺坐右邊的凳子（座面 x 353～389）：面向左坐時臀部在原點右邊約 18，原點放在 353 臀部才在座面中間。
+EGRET_SEAT_X = 353
 CUP_REGION = (123, 203, 35, 47)
 CUP_GRIP = [126, 234]
 CUP_SLIDE = 16
@@ -91,7 +93,7 @@ def slide_cup() -> list[dict]:
         _roof_reach("egret", grip_end),
         dict(do="prop_release", id=CUP),
         reach("egret", "egret", release=True, time=0.3),
-        dict(do="move", id="egret", to=[372, FLOOR], time=0.52, pose="walk", then="idle", wait=True),
+        dict(do="move", id="egret", to=[EGRET_SEAT_X, FLOOR], time=0.52, pose="walk", then="sit", wait=True, pose_reason="鷺回到茶桌右邊的凳子坐下。", pose_support="臀部在右邊凳子的座面，兩腳踩在屋頂 y262。"),
         dict(do="face", id="egret", dir=-1),
     ]
 
@@ -127,6 +129,6 @@ def pass_check_card() -> list[dict]:
         dict(do="prop_visible", id=CARD, visible=False),
         dict(do="prop_release", id=CARD),
         reach("rin", "rin", release=True, time=0.3),
-        dict(do="move", id="egret", to=[372, FLOOR], time=0.48, pose="walk", then="idle", wait=False),
+        dict(do="move", id="egret", to=[EGRET_SEAT_X, FLOOR], time=0.48, pose="walk", then="sit", wait=False, pose_reason="鷺回到茶桌右邊的凳子坐下。", pose_support="臀部在右邊凳子的座面，兩腳踩在屋頂 y262。"),
         dict(do="move", id="rin", to=[268, FLOOR], time=0.48, pose="walk", then="idle", wait=True),
     ]

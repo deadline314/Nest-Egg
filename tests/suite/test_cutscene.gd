@@ -58,6 +58,7 @@ func run() -> void:
 	await preload("res://tests/helpers/reach_completion_checks.gd").run(self)
 	await preload("res://tests/helpers/kitchen_choreography_checks.gd").run(self)
 	await _test_pawnshop_towel_contact()
+	await preload("res://tests/helpers/s13_transport_checks.gd").run(self)
 	preload("res://tests/helpers/stage_prop_parent_checks.gd").run(self)
 	preload("res://tests/helpers/stage_prop_hold_checks.gd").run(self)
 	preload("res://tests/helpers/stage_prop_binding_checks.gd").run(self)
@@ -622,6 +623,14 @@ func _test_stages() -> void:
 	_test_stage_lighting_rules()
 	_test_combat_pose_rule()
 	_test_actor_slot_furniture()
+	preload("res://tests/helpers/utf8_data_checks.gd").run(self)
+	# NE-508：燈光狀態只能指到舞台有名字的圖層，倍率與不透明度有範圍。
+	var states_def := {"layers": [{"kind": "glow", "id": "lamp"}], "light_states": {"off": {"ambient": "#202020", "lights": [0.0], "layers": {"lamp": 0.0}}}}
+	check(StageLibrary.light_state_problems(&"ch2_medic_transport", states_def).is_empty(), "正確的燈光狀態通過")
+	states_def["light_states"]["off"]["layers"] = {"nope": 1.0}
+	check(not StageLibrary.light_state_problems(&"ch2_medic_transport", states_def).is_empty(), "燈光狀態指到不存在的圖層會被抓到")
+	states_def["light_states"]["off"] = {"lights": [3.0]}
+	check(not StageLibrary.light_state_problems(&"ch2_medic_transport", states_def).is_empty(), "燈光倍率超過範圍會被抓到")
 
 
 ## NE-503：有演員的舞台要有環境光與主光，主光和畫裡登記的光源同方向、同顏色；故意改壞要抓得到。
@@ -810,6 +819,17 @@ func _test_skip() -> void:
 	var player := _play(&"test_skip", scene, 1.0)
 	await runner.get_tree().create_timer(0.3).timeout
 	check(not _finished_ids.has(&"test_skip"), "長演出還在播放")
+	# 「Escape 跳過」平常不顯示；按任何鍵才淡入，停一會兒後淡出。
+	check(player._skip_hint.modulate.a == 0.0, "沒有按鍵時不顯示跳過提示")
+	var press := InputEventKey.new()
+	press.keycode = KEY_F
+	press.pressed = true
+	player._input(press)
+	await runner.get_tree().create_timer(0.35).timeout
+	check(player._skip_hint.modulate.a > 0.95, "按了任何鍵之後跳過提示淡入（%.2f）" % player._skip_hint.modulate.a)
+	player._skip_hint_left = 0.01
+	await runner.get_tree().create_timer(0.35).timeout
+	check(player._skip_hint.modulate.a < 0.05, "停一會兒之後跳過提示淡出")
 	player.skip()
 	check(await _wait_finished(&"test_skip", 60), "跳過後立刻結束")
 	check(not runner.get_tree().paused, "跳過後遊戲恢復")
