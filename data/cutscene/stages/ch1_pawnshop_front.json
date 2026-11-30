@@ -40,7 +40,7 @@
    "scale": 0.2833,
    "source_width": 109,
    "filter": "linear",
-   "support": "³Ê¦y´¡¦b³Ê±í¸Ì"
+   "support": "å‚˜å°–æ’åœ¨å‚˜æ¡¶è£¡"
   },
   {
    "kind": "sprite",
@@ -74,7 +74,7 @@
      "path": "res://art/environment/scene_props/basement_door/basement_door__iron_doorway_open.png"
     }
    },
-   "support": "«áÀğ¤Wªºªù®Ø¡A¯¸¦bÂd¥x«á¨º¤@¼hªº¦a­± y=336"
+   "support": "å¾Œç‰†ä¸Šçš„é–€æ¡†ï¼Œç«™åœ¨æ«ƒå°å¾Œé‚£ä¸€å±¤çš„åœ°é¢ y=336"
   },
   {
    "kind": "sprite",
@@ -115,7 +115,7 @@
      "path": "res://art/environment/scene_props/rin_notebook/rin_notebook__open.png"
     }
    },
-   "support": "»ş¤â¤W"
+   "support": "å‡œæ‰‹ä¸Š"
   },
   {
    "kind": "glow",

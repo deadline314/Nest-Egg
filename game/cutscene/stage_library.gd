@@ -427,6 +427,13 @@ class Stage:
 				return hold.holder()
 		return null
 
+	## 拿著這個道具的是哪一隻手（front／back）；沒人拿回傳空字串。
+	func prop_holder_hand(id: String) -> StringName:
+		for hold: StagePropHold in _held:
+			if hold.prop_id == id:
+				return hold._hand
+		return &""
+
 	func prop_held(id: String) -> bool:
 		for hold: StagePropHold in _held:
 			if hold.prop_id == id:
