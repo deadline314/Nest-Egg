@@ -613,7 +613,7 @@ static func footprint_of(res: Resource, tile: int) -> Vector2:
 		return Vector2(14.0, 44.0) if (res as NpcData).kind == NpcData.Kind.PERSON else Vector2(28.0, 28.0)
 	if res is ShopData:
 		return Vector2(28.0, 28.0)
-	if res is ConsumableData or res is StoryItemData or res is CreditPileData or res is WeaponData:
+	if res is ConsumableData or res is StoryItemData or res is CreditPileData or res is WeaponData or res is WeaponGrantData:
 		return Vector2(12.0, 12.0)
 	return Vector2.ZERO
 
@@ -622,7 +622,7 @@ static func footprint_of(res: Resource, tile: int) -> Vector2:
 static func needs_ground(res: Resource) -> bool:
 	if res is EnemyData:
 		return (res as EnemyData).uses_gravity
-	if res is ConsumableData or res is StoryItemData or res is CreditPileData or res is WeaponData:
+	if res is ConsumableData or res is StoryItemData or res is CreditPileData or res is WeaponData or res is WeaponGrantData:
 		return false
 	return true
 

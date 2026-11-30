@@ -1066,8 +1066,8 @@
 		},
 		"res://data/levels/ch1_vault.tres": {
 			"layout": "res://data/levels/ch1_vault_map.json",
-			"level_sha256": "4fdb381c694506100692e643983638718902447d43c45e6a3b3fd77178174a34",
-			"layout_sha256": "ae28c1559bec475e0e8cbd06cdcae40fcd748b05bdd25da5dc03106711ed5cc3",
+			"level_sha256": "15399cdae1af962a194e4b503e77a19d6f6278f84576c093b4a8fd7046242dac",
+			"layout_sha256": "1fb9afc020640159f406f0a59884c4bd9b6c6bddd2ff0bddeaa1334ca83e9501",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__open_container.png": true,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__open_container_n.png": false,

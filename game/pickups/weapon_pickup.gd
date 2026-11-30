@@ -1,12 +1,21 @@
 class_name WeaponPickup
 extends Pickup
 ## 武器道具：裝進特殊武器欄並補滿彈藥。
+## 撿到的武器同時寫進檢查點的裝備（NE-433）：在持久區域裡撿過的道具不會再出現，
+## 所以死在撿到之前的檢查點時，重來也要帶著這把槍，不能就此弄丟。
+## 章節武器取得（WeaponGrantData）：劇情旗標成立前藏著、撿不到；第一次拿到時給一句引導。
+
+## 旗標成立後淡入的秒數。
+const REVEAL_TIME := 0.6
 
 var weapon: WeaponData
+## 章節武器取得的資料；一般的武器拾取是 null。
+var grant: WeaponGrantData
 
 
-func configure(p_weapon: WeaponData) -> void:
+func configure(p_weapon: WeaponData, p_grant: WeaponGrantData = null) -> void:
 	weapon = p_weapon
+	grant = p_grant
 
 
 func hint_text() -> String:
@@ -21,11 +30,37 @@ func _ready() -> void:
 		queue_free()
 		return
 	super._ready()
+	if is_waiting():
+		visible = false
+		set_deferred(&"monitoring", false)
+		GameState.flag_changed.connect(_on_flag_changed)
+
+
+## 還在等劇情旗標（看不到、撿不到）。
+func is_waiting() -> bool:
+	return grant != null and grant.requires_flag != &"" and not GameState.has_flag(grant.requires_flag)
+
+
+func _on_flag_changed(flag: StringName, _value: Variant) -> void:
+	if grant == null or flag != grant.requires_flag or is_waiting() or visible:
+		return
+	visible = true
+	set_deferred(&"monitoring", true)
+	modulate.a = 0.0
+	create_tween().tween_property(self, "modulate:a", 1.0, REVEAL_TIME)
 
 
 func _apply(player: Player) -> bool:
+	if is_waiting():
+		return false
+	var first_time := player.loadout.find_slot(weapon.id) < 0
 	player.loadout.equip(weapon)
+	GameState.keep_weapon(weapon, player.loadout.weapon_in(Loadout.PRIMARY))
 	EventBus.pickup_notice_requested.emit(_pickup_text("picked") % weapon.display_name_for(Story.language))
+	if first_time and grant != null:
+		var hint := grant.hint_for(Story.language)
+		if not hint.is_empty():
+			EventBus.toast_requested.emit(InputBindings.format(hint))
 	return true
 
 

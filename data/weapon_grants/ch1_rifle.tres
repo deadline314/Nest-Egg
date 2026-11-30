@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponGrantData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/weapon_grant_data.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/weapons/rifle.tres" id="2_rifle"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ch1_rifle"
+weapon = ExtResource("2_rifle")
+requires_flag = &"watchdog_defeated"
+hint = "{weapon_next} 換槍"
+localized_hints = Dictionary[String, String]({"en": "{weapon_next} Switch weapon", "ja": "{weapon_next} 武器を切り替え"})
