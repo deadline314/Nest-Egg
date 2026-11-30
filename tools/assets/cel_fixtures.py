@@ -191,43 +191,6 @@ def gate_shutter():
     return s
 
 
-def crate(state="intact"):
-    """Wood slats, steel corners and a shipping seal; rubble has its own silhouette."""
-    wood = (118, 85, 57, 255)
-    light = (161, 122, 80, 255)
-    dark = (65, 47, 36, 255)
-    if state == "broken":
-        s = Sheet(32, 12)
-        for points in [[(1, 9), (3, 7), (16, 9), (18, 11), (16, 12), (2, 12)],
-                       [(8, 8), (12, 4), (14, 5), (12, 8), (24, 9), (25, 12), (21, 11)],
-                       [(18, 9), (27, 5), (30, 6), (28, 8), (30, 11), (28, 12)]]:
-            s.polygon(points, INK)
-            s.polygon([(x, y - 0.6) for x, y in points], wood)
-        s.polygon([(4, 8), (15, 10), (16, 10.5), (5, 8.5)], light)
-        s.polygon([(19, 9), (27, 6), (28, 6.5), (20, 9.5)], light)
-        s.panel(1, 8, 6, 12, STEEL, STEEL_PALE, STEEL_DARK)
-        return s
-    s = Sheet(32, 32)
-    s.panel(0, 0, 32, 32, dark, light, INK)
-    for y in range(2, 30, 6):
-        s.panel(2, y, 30, y + 5.5, wood, light, dark, ink=0.25, bevel=0.35)
-        s.rect(8 + y % 7, y + 2, 16 + y % 7, y + 2.3, dark)
-    for x in (1.0, 27.0):
-        s.panel(x, 1, x + 4, 31, STEEL, STEEL_LIGHT, STEEL_DARK, bevel=0.4)
-        for y in (3, 15, 28):
-            s.rivet(x + 2, y)
-    s.polygon([(6, 25), (25, 5), (27, 7), (8, 27)], dark)
-    s.polygon([(6, 24), (24, 5), (25, 6), (7, 25)], light)
-    s.panel(12, 11, 21, 18, PATCH_LIGHT, (174, 162, 139, 255), PATCH, ink=0.3, bevel=0.2)
-    for x in (14, 16, 17.5, 19):
-        s.rect(x, 13, x + 0.4, 16, dark)
-    if state == "damaged":
-        s.polygon([(8, 4), (12, 11), (9, 18), (15, 25), (12, 30), (18, 25), (12, 17), (15, 10)], INK)
-        s.polygon([(8, 4), (12, 11), (9, 18), (10, 16), (13, 10)], light)
-        s.rect(22, 23, 28, 25, dark)
-    return s
-
-
 def barrel(state="intact"):
     """Stepped drum, recessed lid, steel bands and an unambiguous fuel pictogram."""
     red = (132, 56, 47, 255)
@@ -339,9 +302,7 @@ FIXTURES = {
     "switch_box_on": lambda: switch_box(True),
     "breakable_wall": breakable_wall,
     "gate_shutter": gate_shutter,
-    "breakable_crate": crate,
-    "breakable_crate_damaged": lambda: crate("damaged"),
-    "breakable_crate_broken": lambda: crate("broken"),
+    # 木箱三態改用本機生成的圖（BG-87，assets_src/pipeline/breakable_parts.json），這裡不再畫。
     "breakable_barrel": barrel,
     "breakable_barrel_damaged": lambda: barrel("damaged"),
     "breakable_barrel_broken": lambda: barrel("broken"),
