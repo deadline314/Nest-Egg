@@ -1,81 +1,7 @@
 {
- "_說明": "聲音事件：layers 每層有 sounds（變體，輪播且不連續重複）、pitch [最小,最大]、volume_db、delay；priority 越大越不會被丟棄；chain 連鎖升音（step 半音、max 最多幾次、window 秒）；duck 壓低優先級較低的其他聲音（db、time）。遊戲內用 Sfx.play_event(&\"事件名\")。",
+ "_說明": "聲音事件：layers 每層有 sounds（變體，輪播且不連續重複）、pitch [最小,最大]、volume_db、delay；priority 越大越不會被丟棄；chain 連鎖升音（step 半音、max 最多幾次、window 秒）；duck 壓低優先級較低的其他聲音（db、time）；limit 發聲上限 {count, window}：window 秒內最多響 count 次（寫在事件上管整個事件，寫在層上只管那一層）；volume_range [最小,最大] 每次發聲的音量隨機（分貝）。遊戲內用 Sfx.play_event(&\"事件名\")。",
  "fallback_sound": "hit",
  "events": {
-  "hit_enemy": {
-   "priority": 5,
-   "chain": {
-    "step": 0.8,
-    "max": 6,
-    "window": 0.5
-   },
-   "layers": [
-    {
-     "sounds": [
-      "hit_a",
-      "hit_b",
-      "hit_c"
-     ],
-     "pitch": [
-      0.95,
-      1.08
-     ]
-    },
-    {
-     "sounds": [
-      "hit_tail"
-     ],
-     "pitch": [
-      0.9,
-      1.1
-     ],
-     "volume_db": -12,
-     "delay": 0.03
-    }
-   ]
-  },
-  "hit_heavy": {
-   "priority": 8,
-   "duck": {
-    "db": -6,
-    "time": 0.2
-   },
-   "layers": [
-    {
-     "sounds": [
-      "hit_a",
-      "hit_b",
-      "hit_c"
-     ],
-     "pitch": [
-      0.7,
-      0.8
-     ],
-     "volume_db": 2
-    },
-    {
-     "sounds": [
-      "kill"
-     ],
-     "pitch": [
-      1.0,
-      1.1
-     ],
-     "volume_db": -8
-    },
-    {
-     "sounds": [
-      "hit_tail"
-     ],
-     "pitch": [
-      0.7,
-      0.85
-     ],
-     "volume_db": -8,
-     "delay": 0.04
-    }
-   ]
-  },
   "kill_enemy": {
    "priority": 9,
    "duck": {
@@ -91,17 +17,6 @@
       0.95,
       1.05
      ]
-    },
-    {
-     "sounds": [
-      "hit_tail"
-     ],
-     "pitch": [
-      0.7,
-      0.8
-     ],
-     "volume_db": -8,
-     "delay": 0.05
     }
    ],
    "chain": {
@@ -109,6 +24,212 @@
     "max": 6,
     "window": 2.0
    }
+  },
+  "impact_bullet": {
+   "_說明": "子彈命中的瞬態（BG-109）：疊在材質聲上，玩家的實彈打中任何東西都有；依子彈外觀對應（data/feel/materials.json 的 impacts）",
+   "priority": 5,
+   "limit": {
+    "count": 3,
+    "window": 0.1
+   },
+   "layers": [
+    {
+     "sounds": [
+      "hit_bullet"
+     ],
+     "pitch": [
+      0.92,
+      1.08
+     ],
+     "volume_db": -6,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  "impact_pellet": {
+   "_說明": "霰彈的每一顆：同一個瞬態但更小聲，同時命中的多顆最多響兩次",
+   "priority": 4,
+   "limit": {
+    "count": 2,
+    "window": 0.08
+   },
+   "layers": [
+    {
+     "sounds": [
+      "hit_bullet"
+     ],
+     "pitch": [
+      0.98,
+      1.14
+     ],
+     "volume_db": -11,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  "impact_laser": {
+   "_說明": "雷射命中：燒灼的滋滋聲，沒有低頻，和子彈分得開",
+   "priority": 5,
+   "limit": {
+    "count": 2,
+    "window": 0.1
+   },
+   "layers": [
+    {
+     "sounds": [
+      "hit_laser"
+     ],
+     "pitch": [
+      0.94,
+      1.06
+     ],
+     "volume_db": -6,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  "impact_rail": {
+   "_說明": "磁軌槍命中：重而短的爆裂加次低頻，短暫壓低其他聲音",
+   "priority": 7,
+   "duck": {
+    "db": -4,
+    "time": 0.15
+   },
+   "layers": [
+    {
+     "sounds": [
+      "hit_rail"
+     ],
+     "pitch": [
+      0.96,
+      1.04
+     ],
+     "volume_db": -3
+    }
+   ]
+  },
+  "player_hurt": {
+   "_說明": "玩家輕傷（BG-109）：胸口悶擊加義體受損的數位碎裂（只有玩家有），痛呼 0.9 秒內最多一次",
+   "priority": 9,
+   "duck": {
+    "db": -4,
+    "time": 0.15
+   },
+   "layers": [
+    {
+     "sounds": [
+      "player_hit"
+     ],
+     "pitch": [
+      0.96,
+      1.04
+     ],
+     "volume_range": [
+      -1.0,
+      0.0
+     ]
+    },
+    {
+     "sounds": [
+      "hurt"
+     ],
+     "pitch": [
+      0.97,
+      1.03
+     ],
+     "volume_db": -3,
+     "limit": {
+      "count": 1,
+      "window": 0.9
+     }
+    }
+   ]
+  },
+  "player_hurt_heavy": {
+   "_說明": "玩家重傷：更低更長的悶擊與兩截數位碎裂、較大的痛呼，壓低其他聲音 0.3 秒",
+   "priority": 10,
+   "duck": {
+    "db": -7,
+    "time": 0.3
+   },
+   "layers": [
+    {
+     "sounds": [
+      "player_hit_heavy"
+     ],
+     "pitch": [
+      0.97,
+      1.03
+     ]
+    },
+    {
+     "sounds": [
+      "hurt_heavy"
+     ],
+     "pitch": [
+      0.98,
+      1.02
+     ],
+     "volume_db": -1,
+     "limit": {
+      "count": 1,
+      "window": 0.5
+     }
+    }
+   ]
+  },
+  "player_low_health": {
+   "_說明": "血量第一次掉進危險區時響一次的兩下心跳（不循環）；危險區的門檻和血條的心跳閃爍相同",
+   "priority": 10,
+   "layers": [
+    {
+     "sounds": [
+      "low_health"
+     ],
+     "pitch": [
+      1.0,
+      1.0
+     ],
+     "volume_db": -4
+    }
+   ]
+  },
+  "player_death": {
+   "_說明": "玩家死亡：重擊加死亡的痛呼，壓低其他聲音",
+   "priority": 10,
+   "duck": {
+    "db": -8,
+    "time": 0.6
+   },
+   "layers": [
+    {
+     "sounds": [
+      "player_hit_heavy"
+     ],
+     "pitch": [
+      0.9,
+      0.95
+     ]
+    },
+    {
+     "sounds": [
+      "death_player"
+     ],
+     "pitch": [
+      1.0,
+      1.0
+     ]
+    }
+   ]
   },
   "mat_generic": {
    "priority": 4,
@@ -118,12 +239,20 @@
       "mat_generic"
      ],
      "pitch": [
-      0.92,
-      1.1
+      0.94,
+      1.06
      ],
-     "volume_db": -3
+     "volume_db": -3,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
     }
-   ]
+   ],
+   "limit": {
+    "count": 3,
+    "window": 0.12
+   }
   },
   "mat_flesh": {
    "priority": 4,
@@ -133,12 +262,20 @@
       "mat_flesh"
      ],
      "pitch": [
-      0.92,
-      1.1
+      0.94,
+      1.06
      ],
-     "volume_db": -3
+     "volume_db": -3,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
     }
-   ]
+   ],
+   "limit": {
+    "count": 3,
+    "window": 0.12
+   }
   },
   "mat_armor": {
    "priority": 4,
@@ -148,12 +285,20 @@
       "mat_armor"
      ],
      "pitch": [
-      0.92,
-      1.1
+      0.94,
+      1.06
      ],
-     "volume_db": -3
+     "volume_db": -3,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
     }
-   ]
+   ],
+   "limit": {
+    "count": 3,
+    "window": 0.12
+   }
   },
   "mat_metal": {
    "priority": 4,
@@ -163,12 +308,20 @@
       "mat_metal"
      ],
      "pitch": [
-      0.92,
-      1.1
+      0.94,
+      1.06
      ],
-     "volume_db": -3
+     "volume_db": -3,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
     }
-   ]
+   ],
+   "limit": {
+    "count": 3,
+    "window": 0.12
+   }
   },
   "mat_glass": {
    "priority": 4,
@@ -178,12 +331,20 @@
       "mat_glass"
      ],
      "pitch": [
-      0.92,
-      1.1
+      0.94,
+      1.06
      ],
-     "volume_db": -3
+     "volume_db": -3,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
     }
-   ]
+   ],
+   "limit": {
+    "count": 3,
+    "window": 0.12
+   }
   },
   "mat_wood": {
    "priority": 4,
@@ -193,12 +354,20 @@
       "mat_wood"
      ],
      "pitch": [
-      0.92,
-      1.1
+      0.94,
+      1.06
      ],
-     "volume_db": -3
+     "volume_db": -3,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
     }
-   ]
+   ],
+   "limit": {
+    "count": 3,
+    "window": 0.12
+   }
   },
   "mat_concrete": {
    "priority": 4,
@@ -208,12 +377,20 @@
       "mat_concrete"
      ],
      "pitch": [
-      0.92,
-      1.1
+      0.94,
+      1.06
      ],
-     "volume_db": -3
+     "volume_db": -3,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
     }
-   ]
+   ],
+   "limit": {
+    "count": 3,
+    "window": 0.12
+   }
   },
   "mat_energy": {
    "priority": 4,
@@ -223,12 +400,20 @@
       "mat_energy"
      ],
      "pitch": [
-      0.92,
-      1.1
+      0.94,
+      1.06
      ],
-     "volume_db": -3
+     "volume_db": -3,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
     }
-   ]
+   ],
+   "limit": {
+    "count": 3,
+    "window": 0.12
+   }
   },
   "ricochet": {
    "priority": 6,
@@ -245,15 +430,20 @@
    ]
   },
   "hit_weak": {
+   "_說明": "打中弱點：明亮的不和諧泛音，頻段高於所有命中聲",
    "priority": 7,
+   "limit": {
+    "count": 2,
+    "window": 0.1
+   },
    "layers": [
     {
      "sounds": [
       "hit_weak"
      ],
      "pitch": [
-      0.95,
-      1.05
+      0.98,
+      1.03
      ],
      "volume_db": -2
     }
@@ -429,11 +619,10 @@
       "kill"
      ],
      "pitch": [
-      0.9,
+      0.92,
       1.0
      ],
-     "volume_db": -7,
-     "delay": 0.02
+     "volume_db": -5
     }
    ]
   },
@@ -454,11 +643,10 @@
       "kill"
      ],
      "pitch": [
-      0.9,
+      0.92,
       1.0
      ],
-     "volume_db": -7,
-     "delay": 0.02
+     "volume_db": -5
     }
    ]
   },
@@ -479,11 +667,10 @@
       "kill"
      ],
      "pitch": [
-      0.9,
+      0.92,
       1.0
      ],
-     "volume_db": -7,
-     "delay": 0.02
+     "volume_db": -5
     }
    ]
   },

@@ -311,7 +311,7 @@ func _test_shield_outcomes() -> void:
 	var spec := load("res://data/projectiles/grunt_shot.tres") as ProjectileSpec
 	var heard: Array[StringName] = []
 	var listen := func(id: StringName) -> void:
-		if id in [&"block", &"parry", &"guard_break"]:
+		if id in [&"player_block", &"parry", &"guard_break"]:
 			heard.append(id)
 	Sfx.sound_played.connect(listen)
 	AimInput.set_virtual_gamepad(player, true)
@@ -326,7 +326,7 @@ func _test_shield_outcomes() -> void:
 	ProjectilePool.spawn(spec, player.global_position + Vector2(0, -Player.BODY_SIZE.y * 0.5) - incoming * 40.0, incoming, Combat.Team.ENEMY)
 	await physics_frames(40)
 	var cost := maxf(1.0, spec.damage) * player.tuning.guard_cost_per_damage
-	check(heard == [&"block"], "a normal block plays only the block sound, once: %s" % [heard])
+	check(heard == [&"player_block"], "a normal block plays only the block sound, once: %s" % [heard])
 	check(is_equal_approx(player.guard, guard_before - cost), "one shot settles the guard cost exactly once (%.1f -> %.1f)" % [guard_before, player.guard])
 	check(visual._shield.impact_direction.is_equal_approx(-incoming), "the impact mark sits where the shot came from (%s)" % visual._shield.impact_direction)
 	var shown := visual._shield.impact_position

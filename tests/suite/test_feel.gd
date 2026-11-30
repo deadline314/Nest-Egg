@@ -577,6 +577,14 @@ func _test_sound_events() -> void:
 	print("DUCK_RECOVERY_OBSERVATION ", JSON.stringify({"now": Time.get_ticks_msec(), "hold_until": Sfx._duck_until_msec, "duck_db": Sfx._duck_db, "voice_db": Sfx._players[0].volume_db, "base_db": Sfx._voice_base_db[0], "playing": Sfx._players[0].playing, "length": Sfx._streams[&"explosion"].get_length(), "scale": Engine.time_scale, "priority": Sfx._voice_priority[0], "duck_priority": Sfx._duck_priority}))
 	check(Sfx._players[0].volume_db > -4.0 and Sfx._duck_db > -2.0, "ducking recovers smoothly afterwards")
 	Sfx.stop_all()
+	# 發聲上限（BG-109）：同一個鍵在視窗內最多 count 次，過了視窗又可以；格式錯的上限會被資料檢查抓到。
+	Sfx._limit_times.clear()
+	var limit := {"count": 2, "window": 0.1}
+	var t0 := Time.get_ticks_msec()
+	check(Sfx._limit_allows("test_limit", limit, t0) and Sfx._limit_allows("test_limit", limit, t0 + 10) and not Sfx._limit_allows("test_limit", limit, t0 + 20), "a limit lets count plays through inside the window and drops the rest")
+	check(Sfx._limit_allows("test_limit", limit, t0 + 120), "a limit frees up once the window has passed")
+	check(not Sfx._limit_errors({"count": 0, "window": 0.1}, "x").is_empty() and not Sfx._limit_errors({"count": 2}, "x").is_empty() and Sfx._limit_errors(limit, "x").is_empty(), "malformed limits are reported")
+	Sfx._limit_times.clear()
 	# 缺漏的事件退回預設音效，不崩潰。
 	Sfx.play_event(&"test_no_such_sound_event")
 	check(true, "unknown sound event falls back safely")
@@ -601,6 +609,19 @@ func _test_hit_materials() -> void:
 	HitFeedback.play(&"armor", Vector2.ZERO, Vector2.UP, Color.WHITE, {"weak": true})
 	HitFeedback.play(&"metal", Vector2.ZERO, Vector2.UP, Color.WHITE, {"ricochet": true})
 	check(true, "every material, weak spots and ricochets play without errors")
+	# 「什麼打中」層（BG-109）：每種子彈外觀都有對應（空字串＝不疊），沒列的外觀退回 default；玩家材質不發命中聲。
+	var styles := PackedStringArray()
+	for prop: Dictionary in ProjectileSpec.new().get_property_list():
+		if str(prop["name"]) == "visual_style":
+			styles = str(prop["hint_string"]).split(",")
+	check(not styles.is_empty(), "projectile styles are readable from ProjectileSpec")
+	for style in styles:
+		var event := HitFeedback.impact_event(StringName(style))
+		check(event == &"" or Sfx.has_event(event), "projectile style %s maps to a known impact event (%s)" % [style, event])
+	check(HitFeedback.impact_event(&"rail") != HitFeedback.impact_event(&"round") and HitFeedback.impact_event(&"energy") != HitFeedback.impact_event(&"round"), "bullets, lasers and rails sound different")
+	check(HitFeedback.impact_event(&"test_no_such_style") == StringName(str(HitFeedback._data["impacts"]["default"])), "an unknown projectile style falls back to the default impact")
+	check(HitFeedback.sound_event(&"player") == &"", "the player material is silent; the player's own hurt sound covers it")
+	HitFeedback.play(&"flesh", Vector2.ZERO, Vector2.UP, Color.WHITE, {"impact": &"rifle"})
 	# 預算：短時間大量命中，粒子被縮減，但每次仍保留至少一顆。
 	HitFeedback.reset_budget()
 	var wanted := 0
@@ -720,7 +741,7 @@ func _test_block_feel() -> void:
 	# 三級回饋：普通、完美、破防各有事件，也各有聲音。
 	for id in [&"player_block", &"player_parry", &"player_guard_break"]:
 		check(Feel.has_event(id), "block tier event exists: %s" % id)
-	for sound in [&"block", &"parry", &"guard_break"]:
+	for sound in [&"player_block", &"parry", &"guard_break"]:
 		check(Sfx.has_sound(sound), "block tier sound exists: %s" % sound)
 	# 彈回的子彈有軌跡（以加倍傷害為標記）。
 	var spec := load("res://data/projectiles/rifle_shot.tres") as ProjectileSpec

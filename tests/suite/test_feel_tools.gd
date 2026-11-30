@@ -89,7 +89,7 @@ func _test_record_and_replay() -> void:
 	record.seed_value = 777
 	record.start()
 	Feel.play(&"boss_land", {"dir": Vector2.LEFT, "origin": Vector2(100, 50)})
-	Sfx.play_event(&"hit_enemy")
+	Sfx.play_event(&"impact_bullet")
 	HitFeedback.play(&"metal", Vector2(10, 20), Vector2.UP, Color.WHITE, {"weak": true})
 	record.capture_inputs()
 	record.stop()

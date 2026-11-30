@@ -8,6 +8,8 @@ enum State { NORMAL, DASH, FINISHER, MOUNTED, STAGGERED, DEAD, PHONE }
 const PHONE_DURATION := 1.1
 ## 角色聲音設定（data/audio/character_sounds.json）裡玩家的 id。
 const PLAYER_SOUND_ID := &"player"
+## 一次掉這麼多格血以上就是重傷：受傷聲換成較重的一組（BG-109）。一般敵人一下扣一格，重擊、爆炸、頭目扣兩格以上。
+const HEAVY_HURT_POINTS := 2
 const GUARD_TIMING_TEXT: Dictionary[String, String] = {
 	"ja": "着弾直前に {block} でガードすると、弾を跳ね返せます。",
 	"en": "Press {block} just before impact to reflect bullets.",
@@ -257,6 +259,7 @@ func _ready() -> void:
 	hurtbox = Hurtbox.new()
 	add_child(hurtbox)
 	hurtbox.setup(Combat.Team.PLAYER, health, Vector2.ZERO)
+	hurtbox.hit_material = &"player"  # 材質層不發聲：玩家被打的聲音由下面的受傷聲負責，一聽就知道是自己
 	hurtbox.guard = _guard
 	hurtbox.presents_own_guard_feedback = true  # 盾的普通格擋、反彈、破防由玩家自己播回饋
 	_update_hurtbox_shape()
@@ -1326,7 +1329,7 @@ func _on_block(info: DamageInfo, at: Vector2, approach := Vector2.ZERO) -> void:
 	Feel.play(&"player_block", {"dir": Vector2(-aim_dir.x, 0.0), "origin": at})
 	Fx.impact(at, aim_dir, Palette.WHITE, 6)
 	PlayerFx.block(at, -approach if approach.length_squared() > 0.0001 else info.origin - at)
-	Sfx.play(&"block", -4.0)
+	Sfx.play(&"player_block", -4.0)
 	_visual.notify_block(at, approach)
 	InputBindings.vibrate(0.15, 0.3, 0.09)
 	_emit_guard()
@@ -1364,9 +1367,21 @@ func _on_damaged(info: DamageInfo) -> void:
 	velocity = Vector2(side * tuning.hurt_knockback.x, -tuning.hurt_knockback.y)
 	Feel.play(&"player_hurt", {"dir": Vector2(side, 0.0), "origin": info.origin if info.origin != Vector2.ZERO else Vector2.INF})
 	Fx.flash_light(global_position + Vector2(0, -24), Palette.DANGER, 70.0, 1.5, 0.2)
-	CharacterSounds.play(PLAYER_SOUND_ID, &"hurt", -2.0)
+	_play_hurt_sound()
 	_visual.notify_hurt(info)
 	InputBindings.vibrate(0.15, 0.65, 0.15)
+
+
+## 受傷聲分輕重；血量第一次掉進危險區（和血條心跳閃爍同一個門檻）時再響一次心跳。致命的一擊交給死亡聲。
+## 在 health_changed 之前呼叫：_last_health 還是受傷前的血量。
+func _play_hurt_sound() -> void:
+	if health.current <= 0:
+		return
+	var heavy := _last_health - health.current >= HEAVY_HURT_POINTS
+	var kind := &"hurt_heavy" if heavy and CharacterSounds.name_for(PLAYER_SOUND_ID, &"hurt_heavy") != &"" else &"hurt"
+	CharacterSounds.play(PLAYER_SOUND_ID, kind, -2.0)
+	if HealthComponent.is_low(health.current, health.max_health) and not HealthComponent.is_low(_last_health, health.max_health):
+		CharacterSounds.play(PLAYER_SOUND_ID, &"low_health")
 
 
 func _on_died(info: DamageInfo) -> void:

@@ -73,8 +73,13 @@
    "RLD-0084.wav",
    "RLD-0085.wav",
    "RLD-0086.wav",
-   "VOX-0757.wav",
-   "VOX-0758.wav"
+   "VOX-0758.wav",
+   "VOX-0759.wav",
+   "VOX-0760.wav",
+   "VOX-0761.wav",
+   "VOX-0762.wav",
+   "VOX-0763.wav",
+   "VOX-0764.wav"
   ],
   "outputs": [
    "res://audio/sfx/ability_ready_01.ogg",
@@ -83,6 +88,11 @@
    "res://audio/sfx/equip_energy_01.ogg",
    "res://audio/sfx/flame_01.ogg",
    "res://audio/sfx/hurt_01.ogg",
+   "res://audio/sfx/hurt_02.ogg",
+   "res://audio/sfx/hurt_03.ogg",
+   "res://audio/sfx/hurt_heavy_01.ogg",
+   "res://audio/sfx/hurt_heavy_02.ogg",
+   "res://audio/sfx/hurt_heavy_03.ogg",
    "res://audio/sfx/ignite_01.ogg",
    "res://audio/sfx/overclock_01.ogg",
    "res://audio/sfx/phone_dial2_01.ogg",
@@ -349,18 +359,53 @@
     "end": 1.57
    },
    {
-    "file": "VOX-0757.wav",
-    "pack": "oga_female-hurt-grunts-groans",
-    "source_file": "female_hurt_grunts_groans_1.ogg",
-    "start": 4.925,
-    "end": 5.538
-   },
-   {
     "file": "VOX-0758.wav",
     "pack": "oga_female-hurt-grunts-groans",
     "source_file": "female_hurt_grunts_groans_1.ogg",
     "start": 9.34,
     "end": 10.35
+   },
+   {
+    "file": "VOX-0759.wav",
+    "pack": "oga_female-hurt-grunts-groans",
+    "source_file": "female_hurt_grunts_groans_1.ogg",
+    "start": 2.13,
+    "end": 2.62
+   },
+   {
+    "file": "VOX-0760.wav",
+    "pack": "oga_female-hurt-grunts-groans",
+    "source_file": "female_hurt_grunts_groans_1.ogg",
+    "start": 3.76,
+    "end": 4.12
+   },
+   {
+    "file": "VOX-0761.wav",
+    "pack": "oga_female-hurt-grunts-groans",
+    "source_file": "female_hurt_grunts_groans_1.ogg",
+    "start": 4.995,
+    "end": 5.55
+   },
+   {
+    "file": "VOX-0762.wav",
+    "pack": "oga_female-hurt-grunts-groans",
+    "source_file": "female_hurt_grunts_groans_1.ogg",
+    "start": 0.525,
+    "end": 1.15
+   },
+   {
+    "file": "VOX-0763.wav",
+    "pack": "oga_female-hurt-grunts-groans",
+    "source_file": "female_hurt_grunts_groans_1.ogg",
+    "start": 7.39,
+    "end": 8.1
+   },
+   {
+    "file": "VOX-0764.wav",
+    "pack": "oga_female-hurt-grunts-groans",
+    "source_file": "female_hurt_grunts_groans_1.ogg",
+    "start": 11.715,
+    "end": 12.45
    }
   ]
  },
@@ -415,7 +460,6 @@
   "page": "https://freesound.org/search/?q=glass+break&f=license%3A%22Creative+Commons+0%22",
   "files_used": [
    "141563_1422573-hq.mp3",
-   "199906_3721648-hq.mp3",
    "233605_3610778-hq.mp3",
    "244238_3156517-hq.mp3",
    "371094_6901532-hq.mp3"
@@ -424,8 +468,7 @@
    "res://audio/sfx/glass_break_02.ogg",
    "res://audio/sfx/glass_break_03.ogg",
    "res://audio/sfx/glass_break_04.ogg",
-   "res://audio/sfx/glass_break_05.ogg",
-   "res://audio/sfx/guard_break_01.ogg"
+   "res://audio/sfx/glass_break_05.ogg"
   ]
  },
  "fs_cc0-gunshots-heavy": {
@@ -439,20 +482,6 @@
   "outputs": [
    "res://audio/sfx/shot_launcher_01.ogg",
    "res://audio/sfx/shot_launcher_02.ogg"
-  ]
- },
- "fs_cc0-kill-burst": {
-  "title": "Freesound CC0：敵人被擊殺的碎裂與爆開",
-  "author": "Freesound 使用者（逐檔作者見 hints.json）",
-  "license": "CC0-1.0",
-  "page": "https://freesound.org/search/?q=body+burst&f=license%3A%22Creative+Commons+0%22",
-  "files_used": [
-   "495118_2723982-hq.mp3",
-   "825524_16022253-hq.mp3"
-  ],
-  "outputs": [
-   "res://audio/sfx/hit_weak_01.ogg",
-   "res://audio/sfx/kill_01.ogg"
   ]
  },
  "fs_cc0-kitchen-faucet": {
@@ -809,12 +838,7 @@
   "files_used": [
    "door_open_01.ogg",
    "metal_close_01.ogg",
-   "metal_hit_03.ogg",
-   "metal_hit_04.ogg",
-   "metal_hit_05.ogg",
    "metal_open_01.ogg",
-   "metal_sheet_01.ogg",
-   "metal_sheet_04.ogg",
    "wood_close_01.ogg",
    "wood_close_02.ogg",
    "wood_hit_09.ogg"
@@ -825,12 +849,7 @@
    "res://audio/sfx/door_wood_close_01.ogg",
    "res://audio/sfx/door_wood_close_02.ogg",
    "res://audio/sfx/door_wood_open_01.ogg",
-   "res://audio/sfx/mat_armor_01.ogg",
-   "res://audio/sfx/mat_armor_02.ogg",
-   "res://audio/sfx/mat_generic_01.ogg",
-   "res://audio/sfx/mat_metal_01.ogg",
-   "res://audio/sfx/mat_metal_02.ogg",
-   "res://audio/sfx/mat_metal_03.ogg"
+   "res://audio/sfx/mat_generic_01.ogg"
   ]
  },
  "oga_100-cc0-sfx": {
@@ -855,6 +874,22 @@
    "res://audio/sfx/mat_glass_05.ogg",
    "res://audio/sfx/ricochet_01.ogg",
    "res://audio/sfx/ricochet_02.ogg"
+  ]
+ },
+ "oga_12-wet-towel-hittingfallingpunching-floor-sounds": {
+  "title": "12 wet towel hitting/falling/punching floor sounds",
+  "author": "?",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/12-wet-towel-hittingfallingpunching-floor-sounds",
+  "files_used": [
+   "wet_towel_on_floor/wet_towel_on_floor-03.flac",
+   "wet_towel_on_floor/wet_towel_on_floor-05.flac",
+   "wet_towel_on_floor/wet_towel_on_floor-07.flac"
+  ],
+  "outputs": [
+   "res://audio/sfx/player_hit_heavy_01.ogg",
+   "res://audio/sfx/player_hit_heavy_02.ogg",
+   "res://audio/sfx/player_hit_heavy_03.ogg"
   ]
  },
  "oga_15-vocal-male-strainhurtpainjump-sounds": {
@@ -921,14 +956,12 @@
   "files_used": [
    "sword - StarNinjas/sword.4.ogg",
    "sword - StarNinjas/sword.5.ogg",
-   "sword_clash.8.ogg",
-   "sword_clash.9.ogg"
+   "sword_clash.8.ogg"
   ],
   "outputs": [
    "res://audio/sfx/block_01.ogg",
    "res://audio/sfx/melee_blade_hit_01.ogg",
-   "res://audio/sfx/melee_blade_hit_heavy_01.ogg",
-   "res://audio/sfx/parry_01.ogg"
+   "res://audio/sfx/melee_blade_hit_heavy_01.ogg"
   ]
  },
  "oga_30-cc0-sfx-loops": {
@@ -943,20 +976,44 @@
    "res://audio/sfx/amb_ventilation_01.ogg"
   ]
  },
- "oga_37-hitspunches": {
-  "title": "37 hits/punches",
-  "author": "? (submitted by qubodup)",
+ "oga_40-wet-towel-clubpoundhitattack-sounds": {
+  "title": "40 wet towel club/pound/hit/attack sounds",
+  "author": "?",
   "license": "CC0-1.0",
-  "page": "https://opengameart.org/content/37-hitspunches",
+  "page": "https://opengameart.org/content/40-wet-towel-clubpoundhitattack-sounds",
   "files_used": [
-   "hits/hit10.mp3.flac",
-   "hits/hit21.mp3.flac",
-   "hits/hit24.mp3.flac"
+   "wet_towel_on_body/wet_towel_on_body-01.flac",
+   "wet_towel_on_body/wet_towel_on_body-04.flac",
+   "wet_towel_on_body/wet_towel_on_body-12.flac",
+   "wet_towel_on_body/wet_towel_on_body-13.flac",
+   "wet_towel_on_body/wet_towel_on_body-14.flac",
+   "wet_towel_on_body/wet_towel_on_body-19.flac",
+   "wet_towel_on_body/wet_towel_on_body-21.flac",
+   "wet_towel_on_body/wet_towel_on_body-24.flac",
+   "wet_towel_on_body/wet_towel_on_body-25.flac",
+   "wet_towel_on_body/wet_towel_on_body-26.flac",
+   "wet_towel_on_body/wet_towel_on_body-29.flac",
+   "wet_towel_on_body/wet_towel_on_body-32.flac",
+   "wet_towel_on_body/wet_towel_on_body-33.flac",
+   "wet_towel_on_body/wet_towel_on_body-37.flac",
+   "wet_towel_on_body/wet_towel_on_body-39.flac"
   ],
   "outputs": [
-   "res://audio/sfx/hit_a_01.ogg",
-   "res://audio/sfx/hit_b_01.ogg",
-   "res://audio/sfx/hit_c_01.ogg"
+   "res://audio/sfx/mat_armor_01.ogg",
+   "res://audio/sfx/mat_armor_02.ogg",
+   "res://audio/sfx/mat_armor_03.ogg",
+   "res://audio/sfx/mat_armor_04.ogg",
+   "res://audio/sfx/mat_armor_05.ogg",
+   "res://audio/sfx/mat_flesh_01.ogg",
+   "res://audio/sfx/mat_flesh_02.ogg",
+   "res://audio/sfx/mat_flesh_03.ogg",
+   "res://audio/sfx/mat_flesh_04.ogg",
+   "res://audio/sfx/mat_flesh_05.ogg",
+   "res://audio/sfx/player_hit_01.ogg",
+   "res://audio/sfx/player_hit_02.ogg",
+   "res://audio/sfx/player_hit_03.ogg",
+   "res://audio/sfx/player_hit_04.ogg",
+   "res://audio/sfx/player_hit_05.ogg"
   ]
  },
  "oga_50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav": {
@@ -969,24 +1026,6 @@
   ],
   "outputs": [
    "res://audio/sfx/alarm_01.ogg"
-  ]
- },
- "oga_60-cc0-sci-fi-sfx": {
-  "title": "60 CC0 Sci-Fi SFX",
-  "author": "?",
-  "license": "CC0-1.0",
-  "page": "https://opengameart.org/content/60-cc0-sci-fi-sfx",
-  "files_used": [
-   "sfx_07a.ogg",
-   "sfx_07b.ogg",
-   "sfx_07c.ogg",
-   "sfx_07d.ogg"
-  ],
-  "outputs": [
-   "res://audio/sfx/mat_energy_01.ogg",
-   "res://audio/sfx/mat_energy_02.ogg",
-   "res://audio/sfx/mat_energy_03.ogg",
-   "res://audio/sfx/mat_energy_04.ogg"
   ]
  },
  "oga_75-cc0-breaking-falling-hit-sfx": {
@@ -1031,13 +1070,11 @@
   "license": "CC0-1.0",
   "page": "https://opengameart.org/content/80-cc0-rpg-sfx",
   "files_used": [
-   "spell_02.ogg",
    "stones_01.ogg",
    "stones_02.ogg",
    "stones_03.ogg"
   ],
   "outputs": [
-   "res://audio/sfx/hurt_machine_01.ogg",
    "res://audio/sfx/mat_concrete_01.ogg",
    "res://audio/sfx/mat_concrete_02.ogg",
    "res://audio/sfx/mat_concrete_03.ogg"
@@ -1283,20 +1320,6 @@
    "res://audio/sfx/death_humanoid_01.ogg"
   ]
  },
- "oga_impact": {
-  "title": "Impact",
-  "author": "?",
-  "license": "CC0-1.0",
-  "page": "https://opengameart.org/content/impact",
-  "files_used": [
-   "qubodupImpact/qubodupImpactMeat01.ogg",
-   "qubodupImpact/qubodupImpactMeat02.ogg"
-  ],
-  "outputs": [
-   "res://audio/sfx/mat_flesh_01.ogg",
-   "res://audio/sfx/mat_flesh_02.ogg"
-  ]
- },
  "oga_iron-door": {
   "title": "Iron Door",
   "author": "?",
@@ -1340,9 +1363,19 @@
   "files_used": [
    "clink1_0.wav",
    "clink2.wav",
-   "thud2.wav"
+   "clink3.wav",
+   "thud2.wav",
+   "thud3.wav"
   ],
   "outputs": [
+   "res://audio/sfx/enemy_guard_block_01.ogg",
+   "res://audio/sfx/enemy_guard_block_02.ogg",
+   "res://audio/sfx/enemy_guard_block_03.ogg",
+   "res://audio/sfx/mat_metal_01.ogg",
+   "res://audio/sfx/mat_metal_02.ogg",
+   "res://audio/sfx/mat_metal_03.ogg",
+   "res://audio/sfx/mat_metal_04.ogg",
+   "res://audio/sfx/mat_metal_05.ogg",
    "res://audio/sfx/melee_dagger_hit_01.ogg",
    "res://audio/sfx/melee_dagger_hit_heavy_01.ogg",
    "res://audio/sfx/melee_maul_hit_01.ogg"
@@ -1658,6 +1691,149 @@
   ],
   "outputs": [
    "res://audio/music/menu_dark.ogg"
+  ]
+ },
+ "synth_hits": {
+  "title": "程式合成的受擊音（命中瞬態、金屬與護甲模態、能量盾、玩家受傷）",
+  "author": "Nest Egg（tools/audio/synth_hits.py 產生）",
+  "license": "CC0-1.0",
+  "page": "tools/audio/synth_hits.py",
+  "files_used": [
+   "armor_plate_01.wav",
+   "armor_plate_02.wav",
+   "armor_plate_03.wav",
+   "armor_plate_04.wav",
+   "armor_plate_05.wav",
+   "bullet_snap_01.wav",
+   "bullet_snap_02.wav",
+   "bullet_snap_03.wav",
+   "bullet_snap_04.wav",
+   "bullet_snap_05.wav",
+   "crit_ping_01.wav",
+   "crit_ping_02.wav",
+   "crit_ping_03.wav",
+   "energy_crackle_01.wav",
+   "energy_crackle_02.wav",
+   "energy_crackle_03.wav",
+   "energy_crackle_04.wav",
+   "flesh_thump_01.wav",
+   "flesh_thump_02.wav",
+   "flesh_thump_03.wav",
+   "flesh_thump_04.wav",
+   "flesh_thump_05.wav",
+   "guard_block_01.wav",
+   "guard_block_02.wav",
+   "guard_block_03.wav",
+   "guard_block_04.wav",
+   "guard_shatter_01.wav",
+   "guard_shatter_02.wav",
+   "kill_drop_01.wav",
+   "kill_drop_02.wav",
+   "kill_drop_03.wav",
+   "kill_drop_04.wav",
+   "laser_burn_01.wav",
+   "laser_burn_02.wav",
+   "laser_burn_03.wav",
+   "laser_burn_04.wav",
+   "low_health_01.wav",
+   "metal_ring_01.wav",
+   "metal_ring_02.wav",
+   "metal_ring_03.wav",
+   "metal_ring_04.wav",
+   "metal_ring_05.wav",
+   "parry_ring_01.wav",
+   "parry_ring_02.wav",
+   "parry_ring_03.wav",
+   "player_hit_01.wav",
+   "player_hit_02.wav",
+   "player_hit_03.wav",
+   "player_hit_04.wav",
+   "player_hit_05.wav",
+   "player_hit_heavy_01.wav",
+   "player_hit_heavy_02.wav",
+   "player_hit_heavy_03.wav",
+   "rail_crack_01.wav",
+   "rail_crack_02.wav",
+   "rail_crack_03.wav",
+   "servo_glitch_01.wav",
+   "servo_glitch_02.wav",
+   "servo_glitch_03.wav",
+   "servo_glitch_04.wav",
+   "shield_deflect_01.wav",
+   "shield_deflect_02.wav",
+   "shield_deflect_03.wav",
+   "shield_pop_01.wav",
+   "shield_pop_02.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/enemy_guard_block_01.ogg",
+   "res://audio/sfx/enemy_guard_block_02.ogg",
+   "res://audio/sfx/enemy_guard_block_03.ogg",
+   "res://audio/sfx/enemy_shield_absorb_01.ogg",
+   "res://audio/sfx/enemy_shield_absorb_02.ogg",
+   "res://audio/sfx/enemy_shield_absorb_03.ogg",
+   "res://audio/sfx/enemy_shield_break_01.ogg",
+   "res://audio/sfx/enemy_shield_break_02.ogg",
+   "res://audio/sfx/guard_break_01.ogg",
+   "res://audio/sfx/guard_break_02.ogg",
+   "res://audio/sfx/hit_bullet_01.ogg",
+   "res://audio/sfx/hit_bullet_02.ogg",
+   "res://audio/sfx/hit_bullet_03.ogg",
+   "res://audio/sfx/hit_bullet_04.ogg",
+   "res://audio/sfx/hit_bullet_05.ogg",
+   "res://audio/sfx/hit_laser_01.ogg",
+   "res://audio/sfx/hit_laser_02.ogg",
+   "res://audio/sfx/hit_laser_03.ogg",
+   "res://audio/sfx/hit_laser_04.ogg",
+   "res://audio/sfx/hit_rail_01.ogg",
+   "res://audio/sfx/hit_rail_02.ogg",
+   "res://audio/sfx/hit_rail_03.ogg",
+   "res://audio/sfx/hit_weak_01.ogg",
+   "res://audio/sfx/hit_weak_02.ogg",
+   "res://audio/sfx/hit_weak_03.ogg",
+   "res://audio/sfx/hurt_machine_01.ogg",
+   "res://audio/sfx/hurt_machine_02.ogg",
+   "res://audio/sfx/hurt_machine_03.ogg",
+   "res://audio/sfx/hurt_machine_04.ogg",
+   "res://audio/sfx/kill_01.ogg",
+   "res://audio/sfx/kill_02.ogg",
+   "res://audio/sfx/kill_03.ogg",
+   "res://audio/sfx/kill_04.ogg",
+   "res://audio/sfx/low_health_01.ogg",
+   "res://audio/sfx/mat_armor_01.ogg",
+   "res://audio/sfx/mat_armor_02.ogg",
+   "res://audio/sfx/mat_armor_03.ogg",
+   "res://audio/sfx/mat_armor_04.ogg",
+   "res://audio/sfx/mat_armor_05.ogg",
+   "res://audio/sfx/mat_energy_01.ogg",
+   "res://audio/sfx/mat_energy_02.ogg",
+   "res://audio/sfx/mat_energy_03.ogg",
+   "res://audio/sfx/mat_energy_04.ogg",
+   "res://audio/sfx/mat_flesh_01.ogg",
+   "res://audio/sfx/mat_flesh_02.ogg",
+   "res://audio/sfx/mat_flesh_03.ogg",
+   "res://audio/sfx/mat_flesh_04.ogg",
+   "res://audio/sfx/mat_flesh_05.ogg",
+   "res://audio/sfx/mat_metal_01.ogg",
+   "res://audio/sfx/mat_metal_02.ogg",
+   "res://audio/sfx/mat_metal_03.ogg",
+   "res://audio/sfx/mat_metal_04.ogg",
+   "res://audio/sfx/mat_metal_05.ogg",
+   "res://audio/sfx/parry_01.ogg",
+   "res://audio/sfx/parry_02.ogg",
+   "res://audio/sfx/parry_03.ogg",
+   "res://audio/sfx/player_block_01.ogg",
+   "res://audio/sfx/player_block_02.ogg",
+   "res://audio/sfx/player_block_03.ogg",
+   "res://audio/sfx/player_block_04.ogg",
+   "res://audio/sfx/player_hit_01.ogg",
+   "res://audio/sfx/player_hit_02.ogg",
+   "res://audio/sfx/player_hit_03.ogg",
+   "res://audio/sfx/player_hit_04.ogg",
+   "res://audio/sfx/player_hit_05.ogg",
+   "res://audio/sfx/player_hit_heavy_01.ogg",
+   "res://audio/sfx/player_hit_heavy_02.ogg",
+   "res://audio/sfx/player_hit_heavy_03.ogg"
   ]
  },
  "tad_since-2-a-m": {

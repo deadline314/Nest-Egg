@@ -62,3 +62,12 @@ description: 把 CC0 音效與音樂換進 Nest Egg 的完整流程：找來源�
 - hold用單調真實時間時，release也須用相同時鐘；不能混用受time_scale影響的delta。明確記錄實際曲線、設定的時間意義及恢復到基準的時點，不能只改成更快後宣稱保留原曲線。
 - 驗真正AudioStreamPlayer的正常／慢動作／暫停狀態、恢復中途加入的新低優先聲音及不受壓低的高優先聲音。保留原斷言；新增過期時間加零delta的負控制，避免以等待更久或寬鬆門檻通過。測真實時間包絡時，以實測單調時鐘等待原先的相同期限；不能假定headless SceneTreeTimer數字就等於實際已過秒數。
 - 引擎參數圖不是波形或人耳驗收；原生軟體Vulkan、Dummy音訊與實體試聽分開標明。圖軸用實際座標排版，原始時間與音量一併保存。
+
+## 受擊音效（BG-109）
+
+- 分層：材質（`data/feel/materials.json` 的 `sound`）＋什麼打中（同檔 `impacts`：子彈外觀 → 聲音事件，玩家的子彈才疊）＋確認（弱點、擊殺）＋防禦（護盾、格擋）＋玩家受傷（`character_sounds.json` 的 player：`hurt`、`hurt_heavy`、`low_health`、`death`）。新增子彈外觀或材質只改資料。設計與出處見 `design/16-audio/HIT_SOUNDS.md`。
+- 程式合成的素材：`python tools/audio/synth_hits.py --register`（產生到 `assets_src/raw/audio/synth_hits/` 並登記素材目錄），配方在檔案裡的 `RECIPES`，同樣的參數位元組相同（`tools/audio/test_synth_hits.py`）；pipeline 的 `layers` 把合成的瞬態疊在 CC0 錄音上。
+- 連射保護：聲音事件或其中一層加 `limit: {count, window}`（window 秒內最多 count 次）；音量隨機用層的 `volume_range`。
+- 響度對齊看最大瞬時響度（`tools/audio/ab_report.py` 的 LUFS-M），不要只看 RMS：低頻多的聲音 RMS 一樣時聽起來小很多。
+- 新舊對照：舊檔放 `tools/sound_lab/compare/<資料夾>/`（有 `.gdignore`，`index.json` 記檔案與當時音量），情境用 `compare` 動作（每組先舊後新、畫面標「舊／新」）；對照圖 `python tools/audio/ab_report.py <設定.json> --out <圖>`。
+- 用 `clip_tool.py export` 切片段會在 `assets_src/audition/` 留預聽檔；只留幾個時 AudioSuite 的「每個素材都有預聽檔」會被啟動而失敗，交付前刪掉或用 `build_candidates.py` 補齊。

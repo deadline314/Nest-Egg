@@ -361,7 +361,7 @@ func _test_lab() -> void:
 
 	# ---- 即時試玩
 	var live := lab.live_tab
-	check(live.play_character("grunt", &"death") != &"" and live.play_character("player", &"hurt") == &"hurt", "the character buttons resolve and play sounds")
+	check(live.play_character("grunt", &"death") != &"" and live.play_character("player", &"hurt") == &"player_hurt", "the character buttons resolve and play sounds")
 	check(live.play_character("test_audio_no_such_enemy", &"death") == &"kill_enemy", "an unknown character plays the default")
 	check(live.play_weapon_kind("pistol", &"reload_start") == &"reload_start_pistol" and live.play_weapon_kind("laser", &"reload_start") == &"reload_start_energy", "switching weapons changes the reload sound")
 	check(await live.play_weapon_fire("rifle", 1) == &"shot_rifle", "the weapon button plays its fire sound")

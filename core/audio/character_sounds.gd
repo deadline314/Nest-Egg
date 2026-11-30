@@ -1,12 +1,12 @@
 class_name CharacterSounds
 extends RefCounted
-## 角色的聲音：受擊（hurt）、死亡（death）、攻擊（attack）、攻擊預兆（telegraph）、警戒（alert）。
+## 角色的聲音：受擊（hurt）、重傷（hurt_heavy，空字串時用 hurt）、進入低血量（low_health）、死亡（death）、攻擊（attack）、攻擊預兆（telegraph）、警戒（alert）。
 ## 資料：data/audio/character_sounds.json，以角色 id（player、每種敵人、NPC）查表；
 ## 沒登記的角色退回 default，所以新增敵人不用先寫聲音。profile 可以用 extends 共用一組（例如 machine、humanoid）。
 ## 名稱裡的 {attack_category} 等欄位由呼叫端的 ctx 代入。
 
 const PATH := "res://data/audio/character_sounds.json"
-const KINDS: PackedStringArray = ["hurt", "death", "attack", "telegraph", "alert"]
+const KINDS: PackedStringArray = ["hurt", "hurt_heavy", "low_health", "death", "attack", "telegraph", "alert"]
 
 static var _table: SoundProfileTable
 

@@ -14,7 +14,7 @@
   {
    "t": 0.525,
    "kind": "sound",
-   "id": "hit_enemy"
+   "id": "impact_bullet"
   },
   {
    "t": 1.0,
@@ -41,7 +41,7 @@
   {
    "t": 1.054,
    "kind": "sound",
-   "id": "hit_enemy"
+   "id": "impact_bullet"
   },
   {
    "t": 1.508,
@@ -55,7 +55,7 @@
   {
    "t": 1.518,
    "kind": "sound",
-   "id": "hit_enemy"
+   "id": "impact_bullet"
   },
   {
    "t": 1.977,
@@ -69,7 +69,7 @@
   {
    "t": 1.987,
    "kind": "sound",
-   "id": "hit_enemy"
+   "id": "impact_bullet"
   },
   {
    "t": 2.4,
@@ -96,7 +96,7 @@
   {
    "t": 2.449,
    "kind": "sound",
-   "id": "hit_enemy"
+   "id": "impact_bullet"
   },
   {
    "t": 2.932,
@@ -110,7 +110,7 @@
   {
    "t": 2.942,
    "kind": "sound",
-   "id": "hit_enemy"
+   "id": "impact_bullet"
   },
   {
    "t": 3.1,
@@ -137,7 +137,7 @@
   {
    "t": 3.478,
    "kind": "sound",
-   "id": "hit_enemy"
+   "id": "impact_bullet"
   },
   {
    "t": 3.966,
@@ -151,7 +151,7 @@
   {
    "t": 3.976,
    "kind": "sound",
-   "id": "hit_enemy"
+   "id": "impact_bullet"
   },
   {
    "t": 4.2,
@@ -178,7 +178,7 @@
   {
    "t": 4.511,
    "kind": "sound",
-   "id": "hit_enemy"
+   "id": "impact_bullet"
   },
   {
    "t": 4.976,
@@ -192,7 +192,7 @@
   {
    "t": 4.986,
    "kind": "sound",
-   "id": "hit_enemy"
+   "id": "impact_bullet"
   },
   {
    "t": 5.6,

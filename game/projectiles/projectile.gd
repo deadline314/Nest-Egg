@@ -203,7 +203,9 @@ func _strike(hurtbox: Hurtbox) -> void:
 	info.contact_point = impact
 	match hurtbox.receive(info):
 		Hurtbox.Result.DAMAGED:
-			HitFeedback.play(hurtbox.material_id(), impact, -velocity.normalized(), spec.color, {"weak": info.weak_hit})
+			# 玩家的子彈多疊一層「什麼打中」（子彈、雷射、磁軌…依外觀），敵人的子彈打到玩家由玩家自己的受傷聲負責。
+			var flags := {"weak": info.weak_hit, "impact": StringName(spec.visual_style)} if team == Combat.Team.PLAYER else {"weak": info.weak_hit}
+			HitFeedback.play(hurtbox.material_id(), impact, -velocity.normalized(), spec.color, flags)
 			if team == Combat.Team.PLAYER:
 				EventBus.hit_confirmed.emit(impact, hurtbox.health.is_dead)
 				EventBus.hit_marker.emit(&"kill" if hurtbox.health.is_dead else (&"weak" if info.weak_hit else &"hit"))
@@ -216,7 +218,7 @@ func _strike(hurtbox: Hurtbox) -> void:
 			# 被格擋：火花反彈、子彈直接消失（即使可貫穿）。擁有者自己播格擋回饋時（玩家的盾）不重複播。
 			if not hurtbox.presents_own_guard_feedback:
 				HitFeedback.play(hurtbox.material_id(), impact, -velocity.normalized(), Palette.WHITE, {"ricochet": true})
-				Sfx.play(&"block", -4.0)
+				Sfx.play(&"enemy_guard_block", -4.0)
 			if team == Combat.Team.PLAYER:
 				EventBus.hit_marker.emit(&"blocked")
 				EventBus.damage_number.emit(impact, 0, &"blocked", hurtbox.health.get_instance_id() if hurtbox.health != null else 0)

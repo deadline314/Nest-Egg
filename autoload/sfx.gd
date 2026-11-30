@@ -8,6 +8,8 @@ const MIX_RATE := 22050
 const VOICES := 32
 ## 同一音效的最短重播間隔，避免同一影格疊加造成爆音。
 const MIN_INTERVAL_MSEC := 25
+## 聲音事件 limit 的 count 上限（資料檢查也用）。
+const MAX_LIMIT_COUNT := 16
 ## 音量由設定選單控制（見 Settings.AUDIO_BUSES）。
 const BUS := &"SFX"
 
@@ -68,21 +70,6 @@ const SOUNDS := {
 	&"hit": [
 		{"wave": "noise", "time": 0.035, "volume": 0.35, "lowpass": 0.1, "decay": 3.0},
 		{"wave": "square", "from": 900.0, "to": 600.0, "time": 0.03, "volume": 0.12, "decay": 2.0},
-	],
-	&"hit_a": [
-		{"wave": "noise", "time": 0.04, "volume": 0.34, "lowpass": 0.12, "decay": 3.0},
-		{"wave": "square", "from": 950.0, "to": 620.0, "time": 0.03, "volume": 0.12, "decay": 2.0},
-		{"wave": "sine", "from": 160.0, "to": 90.0, "time": 0.05, "volume": 0.2, "decay": 2.0},
-	],
-	&"hit_b": [
-		{"wave": "noise", "time": 0.035, "volume": 0.38, "lowpass": 0.28, "decay": 3.0},
-		{"wave": "square", "from": 760.0, "to": 480.0, "time": 0.035, "volume": 0.12, "decay": 2.0},
-		{"wave": "sine", "from": 200.0, "to": 100.0, "time": 0.05, "volume": 0.2, "decay": 2.0},
-	],
-	&"hit_c": [
-		{"wave": "noise", "time": 0.045, "volume": 0.3, "lowpass": 0.05, "decay": 2.6},
-		{"wave": "tri", "from": 1100.0, "to": 700.0, "time": 0.03, "volume": 0.14, "decay": 2.0},
-		{"wave": "sine", "from": 140.0, "to": 80.0, "time": 0.06, "volume": 0.22, "decay": 2.0},
 	],
 	&"hit_tail": [
 		{"wave": "noise", "time": 0.16, "volume": 0.12, "lowpass": 0.8, "decay": 2.4},
@@ -336,6 +323,7 @@ var _bank := SoundBank.new()
 var _bank_initialized := false
 ## 實驗室試聽用：音效 id → 暫時取代它的串流或一組串流（只在記憶體，不寫檔）；一組時每次播放輪流用，不連續重複。
 var _preview_streams: Dictionary[StringName, Variant] = {}
+var _preview_db: Dictionary[StringName, float] = {}
 var _players: Array[AudioStreamPlayer] = []
 var _next_voice := 0
 var _last_play_msec: Dictionary[StringName, int] = {}
@@ -351,6 +339,9 @@ var _events: Dictionary = {}
 var _fallback_sound: StringName = &"hit"
 var _last_variant: Dictionary = {}
 var _chains: Dictionary = {}
+## 聲音事件每一層的鍵（"事件:層"），載入時算好；發聲上限的時間環（鍵 → 最近幾次的毫秒時間）。
+var _layer_keys: Dictionary = {}
+var _limit_times: Dictionary = {}
 var _duck_db := 0.0
 var _duck_until_msec := 0
 var _duck_release := 0.2
@@ -454,7 +445,11 @@ func source_counts() -> Dictionary:
 
 ## 實驗室：讓某個音效暫時改播另一個串流（備選素材的預聽檔）或一組串流（每次播放輪流用）；clear_previews 還原。
 ## streams 是 AudioStream 或 AudioStream 陣列；null 或空陣列代表取消。
-func set_preview(id: StringName, streams: Variant) -> void:
+## volume_db 有給（不是 NAN）時用它取代音效庫的音量微調（新舊對照時，舊素材要用它當時的音量）。
+func set_preview(id: StringName, streams: Variant, volume_db := NAN) -> void:
+	_preview_db.erase(id)
+	if not is_nan(volume_db):
+		_preview_db[id] = volume_db
 	if streams is AudioStream:
 		_preview_streams[id] = streams
 	elif streams is Array and not (streams as Array).is_empty():
@@ -465,6 +460,7 @@ func set_preview(id: StringName, streams: Variant) -> void:
 
 func clear_previews() -> void:
 	_preview_streams.clear()
+	_preview_db.clear()
 
 
 func preview_ids() -> Array:
@@ -526,7 +522,7 @@ func _play_voice(id: StringName, volume_db: float, pitch: float, priority: int, 
 			stream = (preview as Array)[_pick_variant("preview:" + String(id), (preview as Array).size())]
 		else:
 			stream = preview
-		volume_db += _bank.volume_db(id)
+		volume_db += float(_preview_db.get(id, _bank.volume_db(id)))
 	elif _bank.has_files(id):
 		var level := _bank.speed_level(id, speed)
 		var variants := _bank.variants_at(id, level)
@@ -608,12 +604,55 @@ const EVENTS_PATH := "res://data/feel/sound_events.json"
 
 func load_events() -> void:
 	_events = {}
+	_layer_keys = {}
+	_limit_times = {}
 	var json: JSON = load(EVENTS_PATH) as JSON if ResourceLoader.exists(EVENTS_PATH) else null
 	if json == null or typeof(json.data) != TYPE_DICTIONARY or typeof((json.data as Dictionary).get("events")) != TYPE_DICTIONARY:
 		_report_once("events", "[Sfx] 無法讀取聲音事件資料：%s（需要 events 字典）" % EVENTS_PATH)
 		return
 	_events = (json.data as Dictionary)["events"]
 	_fallback_sound = StringName(str((json.data as Dictionary).get("fallback_sound", "hit")))
+	# 每一層的變體輪播與發聲上限用的鍵先算好：連射時每一發都不用再組字串。
+	for id: String in _events.keys():
+		var layers: Variant = (_events[id] as Dictionary).get("layers") if typeof(_events[id]) == TYPE_DICTIONARY else null
+		var keys := PackedStringArray()
+		for n in ((layers as Array).size() if typeof(layers) == TYPE_ARRAY else 0):
+			keys.append("%s:%d" % [id, n])
+		_layer_keys[id] = keys
+
+
+## 發聲上限（limit：{"count": 次數, "window": 秒}）：同一個事件（或事件的某一層）在 window 秒內最多響 count 次，
+## 超過的直接略過，連續命中與霰彈多顆同時命中才不會疊成爆音。每個鍵一個固定長度的時間環，不每次配置。
+func _limit_allows(key: String, limit: Variant, now: int) -> bool:
+	if typeof(limit) != TYPE_DICTIONARY:
+		return true
+	var count := clampi(int((limit as Dictionary).get("count", 0)), 0, MAX_LIMIT_COUNT)
+	if count <= 0:
+		return true
+	var window := int(float((limit as Dictionary).get("window", 0.1)) * 1000.0)
+	var times: Array = _limit_times.get(key, [])  # Array 是共用參照，就地改寫不會複製
+	if times.size() != count:
+		times = []
+		times.resize(count)
+		times.fill(-1000000)
+		_limit_times[key] = times
+	var oldest := 0
+	for i in count:
+		if int(times[i]) < int(times[oldest]):
+			oldest = i
+	if now - int(times[oldest]) < window:
+		return false
+	times[oldest] = now
+	return true
+
+
+static func _limit_errors(limit: Variant, where: String) -> PackedStringArray:
+	if limit == null:
+		return PackedStringArray()
+	if typeof(limit) != TYPE_DICTIONARY or int((limit as Dictionary).get("count", 0)) < 1 or int((limit as Dictionary).get("count", 0)) > MAX_LIMIT_COUNT \
+			or float((limit as Dictionary).get("window", 0.0)) <= 0.0:
+		return PackedStringArray(["%s的 limit 要是 {\"count\": 1～%d, \"window\": 大於 0 的秒數}" % [where, MAX_LIMIT_COUNT]])
+	return PackedStringArray()
 
 
 func has_event(id: StringName) -> bool:
@@ -647,6 +686,11 @@ func validate_events() -> PackedStringArray:
 			var pitch: Variant = (layer as Dictionary).get("pitch", [1.0, 1.0])
 			if typeof(pitch) != TYPE_ARRAY or (pitch as Array).size() != 2 or float(pitch[0]) > float(pitch[1]) or float(pitch[0]) <= 0.0:
 				errors.append("%s 的事件「%s」第 %d 層的 pitch 要是 [最小, 最大]，且大於 0" % [EVENTS_PATH, id, n + 1])
+			var spread: Variant = (layer as Dictionary).get("volume_range", [0.0, 0.0])
+			if typeof(spread) != TYPE_ARRAY or (spread as Array).size() != 2 or float(spread[0]) > float(spread[1]) or absf(float(spread[0])) > 12.0 or absf(float(spread[1])) > 12.0:
+				errors.append("%s 的事件「%s」第 %d 層的 volume_range 要是 [最小, 最大] 分貝，且在 ±12 以內" % [EVENTS_PATH, id, n + 1])
+			errors.append_array(_limit_errors((layer as Dictionary).get("limit"), "%s 的事件「%s」第 %d 層" % [EVENTS_PATH, id, n + 1]))
+		errors.append_array(_limit_errors((def as Dictionary).get("limit"), "%s 的事件「%s」" % [EVENTS_PATH, id]))
 	return errors
 
 
@@ -658,22 +702,28 @@ func play_event(id: StringName, ctx: Dictionary = {}) -> void:
 		play(_fallback_sound)
 		return
 	var d := def as Dictionary
-	Feel.record("聲音", String(id))
-	FeelRecord.capture("sound", String(id))
-	var priority := int(d.get("priority", 0))
 	var now := Time.get_ticks_msec()
-	var chain_pitch := _chain_pitch(String(id), d.get("chain"), now)
+	var key := String(id)
+	if not _limit_allows(key, d.get("limit"), now):
+		return
+	Feel.record("聲音", key)
+	FeelRecord.capture("sound", key)
+	var priority := int(d.get("priority", 0))
+	var chain_pitch := _chain_pitch(key, d.get("chain"), now)
 	var base_db := float(ctx.get("volume_db", 0.0)) + float(d.get("volume_db", 0.0))
+	var keys: PackedStringArray = _layer_keys.get(key, PackedStringArray())
 	var played := false
 	for n in (d["layers"] as Array).size():
 		var layer: Dictionary = (d["layers"] as Array)[n]
 		var variants: Array = layer.get("sounds", [])
-		if variants.is_empty():
+		var layer_key := keys[n] if n < keys.size() else "%s:%d" % [id, n]
+		if variants.is_empty() or not _limit_allows(layer_key, layer.get("limit"), now):
 			continue
-		var pick := _pick_variant("%s:%d" % [id, n], variants.size())
+		var pick := _pick_variant(layer_key, variants.size())
 		var pitch_range: Array = layer.get("pitch", [1.0, 1.0])
 		var pitch := _random_between(float(pitch_range[0]), float(pitch_range[1])) * chain_pitch
-		var volume := base_db + float(layer.get("volume_db", 0.0))
+		var spread: Array = layer.get("volume_range", [0.0, 0.0])
+		var volume := base_db + float(layer.get("volume_db", 0.0)) + _random_between(float(spread[0]), float(spread[1]))
 		var delay := float(layer.get("delay", 0.0))
 		var sound := StringName(str(variants[pick]))
 		if delay > 0.0:

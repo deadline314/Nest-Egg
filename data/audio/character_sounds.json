@@ -1,7 +1,9 @@
 {
- "_說明": "角色聲音：hurt 受擊、death 死亡、attack 攻擊（開火）、telegraph 攻擊預兆、alert 警戒。值是音效或聲音事件的名稱（可用陣列依序挑第一個存在的，{attack_category} 這類欄位由程式代入），空字串代表不發聲。profiles 以角色 id（player、敵人 id、NPC id）為鍵；沒寫的角色與動作退回 default；extends 可以沿用另一組，例如共用 machine。 humanoid（人形）、machine（機械、無人機、砲台）、creature（生物）是共用基底，每種敵人用 extends 沿用。",
+ "_說明": "角色聲音：hurt 受擊、hurt_heavy 重傷（空字串時用 hurt）、low_health 血量第一次掉進危險區、death 死亡、attack 攻擊（開火）、telegraph 攻擊預兆、alert 警戒。值是音效或聲音事件的名稱（可用陣列依序挑第一個存在的，{attack_category} 這類欄位由程式代入），空字串代表不發聲。profiles 以角色 id（player、敵人 id、NPC id）為鍵；沒寫的角色與動作退回 default；extends 可以沿用另一組，例如共用 machine。 humanoid（人形）、machine（機械、無人機、砲台）、creature（生物）是共用基底，每種敵人用 extends 沿用。",
  "default": {
   "hurt": "",
+  "hurt_heavy": "",
+  "low_health": "",
   "death": "kill_enemy",
   "attack": "shot_enemy",
   "telegraph": [
@@ -12,8 +14,10 @@
  },
  "profiles": {
   "player": {
-   "hurt": "hurt",
-   "death": "death_player",
+   "hurt": "player_hurt",
+   "hurt_heavy": "player_hurt_heavy",
+   "low_health": "player_low_health",
+   "death": "player_death",
    "attack": "",
    "telegraph": ""
   },

@@ -5321,6 +5321,84 @@
 "dur": 1.59,
 "desc": "UIMisc_Digital, Interface, Message, Selection, Confirmation, Alert_10_JW Audio_User Interface（JW_Audio，1.6 秒）"
 },
+"ELC-0765": {
+"pack": "synth_hits",
+"file": "energy_crackle_01.wav",
+"dur": 0.14,
+"desc": "程式合成：能量盾與電子設備：電弧劈啪加一聲從 2.4 kHz 往下滑的電子音，加 120 Hz 的短嗡。"
+},
+"ELC-0766": {
+"pack": "synth_hits",
+"file": "energy_crackle_02.wav",
+"dur": 0.14,
+"desc": "程式合成：能量盾與電子設備：電弧劈啪加一聲從 2.4 kHz 往下滑的電子音，加 120 Hz 的短嗡。"
+},
+"ELC-0767": {
+"pack": "synth_hits",
+"file": "energy_crackle_03.wav",
+"dur": 0.14,
+"desc": "程式合成：能量盾與電子設備：電弧劈啪加一聲從 2.4 kHz 往下滑的電子音，加 120 Hz 的短嗡。"
+},
+"ELC-0768": {
+"pack": "synth_hits",
+"file": "energy_crackle_04.wav",
+"dur": 0.14,
+"desc": "程式合成：能量盾與電子設備：電弧劈啪加一聲從 2.4 kHz 往下滑的電子音，加 120 Hz 的短嗡。"
+},
+"ELC-0769": {
+"pack": "synth_hits",
+"file": "laser_burn_01.wav",
+"dur": 0.12,
+"desc": "程式合成：雷射命中：3～9 kHz 的嘶聲以 110 Hz 調變（燒灼的滋滋），加一聲短的下滑電子音；不帶低頻，和子彈分得開。"
+},
+"ELC-0770": {
+"pack": "synth_hits",
+"file": "laser_burn_02.wav",
+"dur": 0.12,
+"desc": "程式合成：雷射命中：3～9 kHz 的嘶聲以 110 Hz 調變（燒灼的滋滋），加一聲短的下滑電子音；不帶低頻，和子彈分得開。"
+},
+"ELC-0771": {
+"pack": "synth_hits",
+"file": "laser_burn_03.wav",
+"dur": 0.12,
+"desc": "程式合成：雷射命中：3～9 kHz 的嘶聲以 110 Hz 調變（燒灼的滋滋），加一聲短的下滑電子音；不帶低頻，和子彈分得開。"
+},
+"ELC-0772": {
+"pack": "synth_hits",
+"file": "laser_burn_04.wav",
+"dur": 0.12,
+"desc": "程式合成：雷射命中：3～9 kHz 的嘶聲以 110 Hz 調變（燒灼的滋滋），加一聲短的下滑電子音；不帶低頻，和子彈分得開。"
+},
+"ELC-0773": {
+"pack": "synth_hits",
+"file": "shield_deflect_01.wav",
+"dur": 0.18,
+"desc": "程式合成：敵人的能量護盾擋下一發：低沉的「嗡」（220→140 Hz 帶快速顫音）加短劈啪，聽得出是護盾吃掉、不是打到身體。"
+},
+"ELC-0774": {
+"pack": "synth_hits",
+"file": "shield_deflect_02.wav",
+"dur": 0.18,
+"desc": "程式合成：敵人的能量護盾擋下一發：低沉的「嗡」（220→140 Hz 帶快速顫音）加短劈啪，聽得出是護盾吃掉、不是打到身體。"
+},
+"ELC-0775": {
+"pack": "synth_hits",
+"file": "shield_deflect_03.wav",
+"dur": 0.18,
+"desc": "程式合成：敵人的能量護盾擋下一發：低沉的「嗡」（220→140 Hz 帶快速顫音）加短劈啪，聽得出是護盾吃掉、不是打到身體。"
+},
+"ELC-0776": {
+"pack": "synth_hits",
+"file": "shield_pop_01.wav",
+"dur": 0.42,
+"desc": "程式合成：敵人的能量護盾被打破：上滑的充能音一閃，接著明亮的碎裂與次低頻，0.4 秒內結束。"
+},
+"ELC-0777": {
+"pack": "synth_hits",
+"file": "shield_pop_02.wav",
+"dur": 0.42,
+"desc": "程式合成：敵人的能量護盾被打破：上滑的充能音一閃，接著明亮的碎裂與次低頻，0.4 秒內結束。"
+},
 "EXP-0001": {
 "pack": "kenney_sci-fi-sounds",
 "file": "Audio/explosionCrunch_000.ogg",
@@ -12332,6 +12410,294 @@
 "dur": 1.37,
 "desc": "Shields down（Lyubomir_Ikonomov，1.4 秒）"
 },
+"IMP-0904": {
+"pack": "synth_hits",
+"file": "bullet_snap_01.wav",
+"dur": 0.07,
+"desc": "程式合成：子彈命中的瞬態：2.5～7 kHz 的短噪音加硬點擊，60 毫秒內結束。疊在材質聲上，讓每一發命中都清脆可辨。"
+},
+"IMP-0905": {
+"pack": "synth_hits",
+"file": "bullet_snap_02.wav",
+"dur": 0.07,
+"desc": "程式合成：子彈命中的瞬態：2.5～7 kHz 的短噪音加硬點擊，60 毫秒內結束。疊在材質聲上，讓每一發命中都清脆可辨。"
+},
+"IMP-0906": {
+"pack": "synth_hits",
+"file": "bullet_snap_03.wav",
+"dur": 0.07,
+"desc": "程式合成：子彈命中的瞬態：2.5～7 kHz 的短噪音加硬點擊，60 毫秒內結束。疊在材質聲上，讓每一發命中都清脆可辨。"
+},
+"IMP-0907": {
+"pack": "synth_hits",
+"file": "bullet_snap_04.wav",
+"dur": 0.07,
+"desc": "程式合成：子彈命中的瞬態：2.5～7 kHz 的短噪音加硬點擊，60 毫秒內結束。疊在材質聲上，讓每一發命中都清脆可辨。"
+},
+"IMP-0908": {
+"pack": "synth_hits",
+"file": "bullet_snap_05.wav",
+"dur": 0.07,
+"desc": "程式合成：子彈命中的瞬態：2.5～7 kHz 的短噪音加硬點擊，60 毫秒內結束。疊在材質聲上，讓每一發命中都清脆可辨。"
+},
+"IMP-0909": {
+"pack": "synth_hits",
+"file": "flesh_thump_01.wav",
+"dur": 0.16,
+"desc": "程式合成：肉身的低頻悶擊：150 Hz 滑到 55 Hz 的正弦加 900 Hz 以下的噪音，濕潤的表層交給錄音素材。"
+},
+"IMP-0910": {
+"pack": "synth_hits",
+"file": "flesh_thump_02.wav",
+"dur": 0.16,
+"desc": "程式合成：肉身的低頻悶擊：150 Hz 滑到 55 Hz 的正弦加 900 Hz 以下的噪音，濕潤的表層交給錄音素材。"
+},
+"IMP-0911": {
+"pack": "synth_hits",
+"file": "flesh_thump_03.wav",
+"dur": 0.16,
+"desc": "程式合成：肉身的低頻悶擊：150 Hz 滑到 55 Hz 的正弦加 900 Hz 以下的噪音，濕潤的表層交給錄音素材。"
+},
+"IMP-0912": {
+"pack": "synth_hits",
+"file": "flesh_thump_04.wav",
+"dur": 0.16,
+"desc": "程式合成：肉身的低頻悶擊：150 Hz 滑到 55 Hz 的正弦加 900 Hz 以下的噪音，濕潤的表層交給錄音素材。"
+},
+"IMP-0913": {
+"pack": "synth_hits",
+"file": "flesh_thump_05.wav",
+"dur": 0.16,
+"desc": "程式合成：肉身的低頻悶擊：150 Hz 滑到 55 Hz 的正弦加 900 Hz 以下的噪音，濕潤的表層交給錄音素材。"
+},
+"IMP-0914": {
+"pack": "synth_hits",
+"file": "armor_plate_01.wav",
+"dur": 0.16,
+"desc": "程式合成：護甲板（賽博保全的聚合物與金屬複合護甲）：短促的板材模態，衰減 30～70 毫秒，聽起來是「打在硬殼上」而不是空心金屬。"
+},
+"IMP-0915": {
+"pack": "synth_hits",
+"file": "armor_plate_02.wav",
+"dur": 0.16,
+"desc": "程式合成：護甲板（賽博保全的聚合物與金屬複合護甲）：短促的板材模態，衰減 30～70 毫秒，聽起來是「打在硬殼上」而不是空心金屬。"
+},
+"IMP-0916": {
+"pack": "synth_hits",
+"file": "armor_plate_03.wav",
+"dur": 0.16,
+"desc": "程式合成：護甲板（賽博保全的聚合物與金屬複合護甲）：短促的板材模態，衰減 30～70 毫秒，聽起來是「打在硬殼上」而不是空心金屬。"
+},
+"IMP-0917": {
+"pack": "synth_hits",
+"file": "armor_plate_04.wav",
+"dur": 0.16,
+"desc": "程式合成：護甲板（賽博保全的聚合物與金屬複合護甲）：短促的板材模態，衰減 30～70 毫秒，聽起來是「打在硬殼上」而不是空心金屬。"
+},
+"IMP-0918": {
+"pack": "synth_hits",
+"file": "armor_plate_05.wav",
+"dur": 0.16,
+"desc": "程式合成：護甲板（賽博保全的聚合物與金屬複合護甲）：短促的板材模態，衰減 30～70 毫秒，聽起來是「打在硬殼上」而不是空心金屬。"
+},
+"IMP-0919": {
+"pack": "synth_hits",
+"file": "metal_ring_01.wav",
+"dur": 0.3,
+"desc": "程式合成：機械與金屬外殼：不和諧的金屬模態，衰減 120～260 毫秒，帶拍頻；無人機、砲台被打的「鏘」。"
+},
+"IMP-0920": {
+"pack": "synth_hits",
+"file": "metal_ring_02.wav",
+"dur": 0.3,
+"desc": "程式合成：機械與金屬外殼：不和諧的金屬模態，衰減 120～260 毫秒，帶拍頻；無人機、砲台被打的「鏘」。"
+},
+"IMP-0921": {
+"pack": "synth_hits",
+"file": "metal_ring_03.wav",
+"dur": 0.3,
+"desc": "程式合成：機械與金屬外殼：不和諧的金屬模態，衰減 120～260 毫秒，帶拍頻；無人機、砲台被打的「鏘」。"
+},
+"IMP-0922": {
+"pack": "synth_hits",
+"file": "metal_ring_04.wav",
+"dur": 0.3,
+"desc": "程式合成：機械與金屬外殼：不和諧的金屬模態，衰減 120～260 毫秒，帶拍頻；無人機、砲台被打的「鏘」。"
+},
+"IMP-0923": {
+"pack": "synth_hits",
+"file": "metal_ring_05.wav",
+"dur": 0.3,
+"desc": "程式合成：機械與金屬外殼：不和諧的金屬模態，衰減 120～260 毫秒，帶拍頻；無人機、砲台被打的「鏘」。"
+},
+"IMP-0924": {
+"pack": "synth_hits",
+"file": "rail_crack_01.wav",
+"dur": 0.32,
+"desc": "程式合成：磁軌槍命中：全頻的爆裂瞬態、90→38 Hz 的次低頻轟、加一條很小聲的高頻金屬嗡（電磁餘韻）。重而短，不拖長。"
+},
+"IMP-0925": {
+"pack": "synth_hits",
+"file": "rail_crack_02.wav",
+"dur": 0.32,
+"desc": "程式合成：磁軌槍命中：全頻的爆裂瞬態、90→38 Hz 的次低頻轟、加一條很小聲的高頻金屬嗡（電磁餘韻）。重而短，不拖長。"
+},
+"IMP-0926": {
+"pack": "synth_hits",
+"file": "rail_crack_03.wav",
+"dur": 0.32,
+"desc": "程式合成：磁軌槍命中：全頻的爆裂瞬態、90→38 Hz 的次低頻轟、加一條很小聲的高頻金屬嗡（電磁餘韻）。重而短，不拖長。"
+},
+"IMP-0927": {
+"pack": "synth_hits",
+"file": "crit_ping_01.wav",
+"dur": 0.18,
+"desc": "程式合成：打中弱點：明亮的兩三個不和諧泛音，140 毫秒內收掉；頻段高於所有命中聲，疊上去也聽得出來。"
+},
+"IMP-0928": {
+"pack": "synth_hits",
+"file": "crit_ping_02.wav",
+"dur": 0.18,
+"desc": "程式合成：打中弱點：明亮的兩三個不和諧泛音，140 毫秒內收掉；頻段高於所有命中聲，疊上去也聽得出來。"
+},
+"IMP-0929": {
+"pack": "synth_hits",
+"file": "crit_ping_03.wav",
+"dur": 0.18,
+"desc": "程式合成：打中弱點：明亮的兩三個不和諧泛音，140 毫秒內收掉；頻段高於所有命中聲，疊上去也聽得出來。"
+},
+"IMP-0930": {
+"pack": "synth_hits",
+"file": "kill_drop_01.wav",
+"dur": 0.34,
+"desc": "程式合成：擊殺確認：「結束」的句點，比命中低沉——110→42 Hz 的次低頻下沉加中頻的碎裂，有短尾音；和命中的清脆瞬態完全不同頻段。"
+},
+"IMP-0931": {
+"pack": "synth_hits",
+"file": "kill_drop_02.wav",
+"dur": 0.34,
+"desc": "程式合成：擊殺確認：「結束」的句點，比命中低沉——110→42 Hz 的次低頻下沉加中頻的碎裂，有短尾音；和命中的清脆瞬態完全不同頻段。"
+},
+"IMP-0932": {
+"pack": "synth_hits",
+"file": "kill_drop_03.wav",
+"dur": 0.34,
+"desc": "程式合成：擊殺確認：「結束」的句點，比命中低沉——110→42 Hz 的次低頻下沉加中頻的碎裂，有短尾音；和命中的清脆瞬態完全不同頻段。"
+},
+"IMP-0933": {
+"pack": "synth_hits",
+"file": "kill_drop_04.wav",
+"dur": 0.34,
+"desc": "程式合成：擊殺確認：「結束」的句點，比命中低沉——110→42 Hz 的次低頻下沉加中頻的碎裂，有短尾音；和命中的清脆瞬態完全不同頻段。"
+},
+"IMP-0934": {
+"pack": "synth_hits",
+"file": "player_hit_01.wav",
+"dur": 0.2,
+"desc": "程式合成：玩家被打中（輕）：胸口的低頻悶擊（比敵人的肉聲更低、更近）加義體受損的數位碎裂（1～3 kHz 降取樣噪音）。"
+},
+"IMP-0935": {
+"pack": "synth_hits",
+"file": "player_hit_02.wav",
+"dur": 0.2,
+"desc": "程式合成：玩家被打中（輕）：胸口的低頻悶擊（比敵人的肉聲更低、更近）加義體受損的數位碎裂（1～3 kHz 降取樣噪音）。"
+},
+"IMP-0936": {
+"pack": "synth_hits",
+"file": "player_hit_03.wav",
+"dur": 0.2,
+"desc": "程式合成：玩家被打中（輕）：胸口的低頻悶擊（比敵人的肉聲更低、更近）加義體受損的數位碎裂（1～3 kHz 降取樣噪音）。"
+},
+"IMP-0937": {
+"pack": "synth_hits",
+"file": "player_hit_04.wav",
+"dur": 0.2,
+"desc": "程式合成：玩家被打中（輕）：胸口的低頻悶擊（比敵人的肉聲更低、更近）加義體受損的數位碎裂（1～3 kHz 降取樣噪音）。"
+},
+"IMP-0938": {
+"pack": "synth_hits",
+"file": "player_hit_05.wav",
+"dur": 0.2,
+"desc": "程式合成：玩家被打中（輕）：胸口的低頻悶擊（比敵人的肉聲更低、更近）加義體受損的數位碎裂（1～3 kHz 降取樣噪音）。"
+},
+"IMP-0939": {
+"pack": "synth_hits",
+"file": "player_hit_heavy_01.wav",
+"dur": 0.36,
+"desc": "程式合成：玩家被打中（重）：更低更長的悶擊（95→35 Hz）、更重的數位碎裂（兩截），尾端一點低頻轟；響度與輕的一樣，靠音色區分輕重。"
+},
+"IMP-0940": {
+"pack": "synth_hits",
+"file": "player_hit_heavy_02.wav",
+"dur": 0.36,
+"desc": "程式合成：玩家被打中（重）：更低更長的悶擊（95→35 Hz）、更重的數位碎裂（兩截），尾端一點低頻轟；響度與輕的一樣，靠音色區分輕重。"
+},
+"IMP-0941": {
+"pack": "synth_hits",
+"file": "player_hit_heavy_03.wav",
+"dur": 0.36,
+"desc": "程式合成：玩家被打中（重）：更低更長的悶擊（95→35 Hz）、更重的數位碎裂（兩截），尾端一點低頻轟；響度與輕的一樣，靠音色區分輕重。"
+},
+"IMP-0942": {
+"pack": "synth_hits",
+"file": "low_health_01.wav",
+"dur": 0.62,
+"desc": "程式合成：進入低血量（只響一次，不循環）：兩下心跳（撲通），很低、悶，和介面上的心跳閃爍同步。"
+},
+"IMP-0943": {
+"pack": "synth_hits",
+"file": "guard_block_01.wav",
+"dur": 0.2,
+"desc": "程式合成：玩家的能量格擋擋下一擊：短的「鏘嗡」——兩個中頻模態快速收掉、低頻的頂一下、細碎的電弧；比命中更亮，但比完美格擋鈍。"
+},
+"IMP-0944": {
+"pack": "synth_hits",
+"file": "guard_block_02.wav",
+"dur": 0.2,
+"desc": "程式合成：玩家的能量格擋擋下一擊：短的「鏘嗡」——兩個中頻模態快速收掉、低頻的頂一下、細碎的電弧；比命中更亮，但比完美格擋鈍。"
+},
+"IMP-0945": {
+"pack": "synth_hits",
+"file": "guard_block_03.wav",
+"dur": 0.2,
+"desc": "程式合成：玩家的能量格擋擋下一擊：短的「鏘嗡」——兩個中頻模態快速收掉、低頻的頂一下、細碎的電弧；比命中更亮，但比完美格擋鈍。"
+},
+"IMP-0946": {
+"pack": "synth_hits",
+"file": "guard_block_04.wav",
+"dur": 0.2,
+"desc": "程式合成：玩家的能量格擋擋下一擊：短的「鏘嗡」——兩個中頻模態快速收掉、低頻的頂一下、細碎的電弧；比命中更亮，但比完美格擋鈍。"
+},
+"IMP-0947": {
+"pack": "synth_hits",
+"file": "parry_ring_01.wav",
+"dur": 0.5,
+"desc": "程式合成：完美格擋：清亮的「鏘——」，高頻泛音持續 0.35 秒，加一道向上掃的氣流；是整組裡最明亮、最「好聽」的一聲（獎勵）。"
+},
+"IMP-0948": {
+"pack": "synth_hits",
+"file": "parry_ring_02.wav",
+"dur": 0.5,
+"desc": "程式合成：完美格擋：清亮的「鏘——」，高頻泛音持續 0.35 秒，加一道向上掃的氣流；是整組裡最明亮、最「好聽」的一聲（獎勵）。"
+},
+"IMP-0949": {
+"pack": "synth_hits",
+"file": "parry_ring_03.wav",
+"dur": 0.5,
+"desc": "程式合成：完美格擋：清亮的「鏘——」，高頻泛音持續 0.35 秒，加一道向上掃的氣流；是整組裡最明亮、最「好聽」的一聲（獎勵）。"
+},
+"IMP-0950": {
+"pack": "synth_hits",
+"file": "guard_shatter_01.wav",
+"dur": 0.6,
+"desc": "程式合成：玩家破防：能量格擋碎掉——下墜的電子音（900→120 Hz）、碎裂、次低頻，0.6 秒；聽起來是「防線垮了」。"
+},
+"IMP-0951": {
+"pack": "synth_hits",
+"file": "guard_shatter_02.wav",
+"dur": 0.6,
+"desc": "程式合成：玩家破防：能量格擋碎掉——下墜的電子音（900→120 Hz）、碎裂、次低頻，0.6 秒；聽起來是「防線垮了」。"
+},
 "ITM-0001": {
 "pack": "kenney_impact-sounds",
 "file": "Audio/impactBell_heavy_000.ogg",
@@ -16936,6 +17302,30 @@
 "file": "828203_9616576-hq.mp3",
 "dur": 9.78,
 "desc": "Old Digital Phone Ring（IENBA，9.8 秒）"
+},
+"MEC-0698": {
+"pack": "synth_hits",
+"file": "servo_glitch_01.wav",
+"dur": 0.17,
+"desc": "程式合成：機械敵人受傷：伺服馬達的短促卡頓（180～260 Hz 的方波斷成 3～5 截）加繼電器的喀，代替原本的法術音。"
+},
+"MEC-0699": {
+"pack": "synth_hits",
+"file": "servo_glitch_02.wav",
+"dur": 0.17,
+"desc": "程式合成：機械敵人受傷：伺服馬達的短促卡頓（180～260 Hz 的方波斷成 3～5 截）加繼電器的喀，代替原本的法術音。"
+},
+"MEC-0700": {
+"pack": "synth_hits",
+"file": "servo_glitch_03.wav",
+"dur": 0.17,
+"desc": "程式合成：機械敵人受傷：伺服馬達的短促卡頓（180～260 Hz 的方波斷成 3～5 截）加繼電器的喀，代替原本的法術音。"
+},
+"MEC-0701": {
+"pack": "synth_hits",
+"file": "servo_glitch_04.wav",
+"dur": 0.17,
+"desc": "程式合成：機械敵人受傷：伺服馬達的短促卡頓（180～260 Hz 的方波斷成 3～5 截）加繼電器的喀，代替原本的法術音。"
 },
 "MLE-0001": {
 "pack": "kenney_rpg-audio",
@@ -34141,6 +34531,60 @@
 "parent": "VOX-0295",
 "start": 9.34,
 "end": 10.35
+},
+"VOX-0759": {
+"pack": "clips_sfx",
+"file": "VOX-0759.wav",
+"dur": 0.49,
+"desc": "擷取自 VOX-0295 的 2.13–2.62 秒",
+"parent": "VOX-0295",
+"start": 2.13,
+"end": 2.62
+},
+"VOX-0760": {
+"pack": "clips_sfx",
+"file": "VOX-0760.wav",
+"dur": 0.36,
+"desc": "擷取自 VOX-0295 的 3.76–4.12 秒",
+"parent": "VOX-0295",
+"start": 3.76,
+"end": 4.12
+},
+"VOX-0761": {
+"pack": "clips_sfx",
+"file": "VOX-0761.wav",
+"dur": 0.56,
+"desc": "擷取自 VOX-0295 的 5.00–5.55 秒",
+"parent": "VOX-0295",
+"start": 4.995,
+"end": 5.55
+},
+"VOX-0762": {
+"pack": "clips_sfx",
+"file": "VOX-0762.wav",
+"dur": 0.62,
+"desc": "擷取自 VOX-0295 的 0.53–1.15 秒",
+"parent": "VOX-0295",
+"start": 0.525,
+"end": 1.15
+},
+"VOX-0763": {
+"pack": "clips_sfx",
+"file": "VOX-0763.wav",
+"dur": 0.71,
+"desc": "擷取自 VOX-0295 的 7.39–8.10 秒",
+"parent": "VOX-0295",
+"start": 7.39,
+"end": 8.1
+},
+"VOX-0764": {
+"pack": "clips_sfx",
+"file": "VOX-0764.wav",
+"dur": 0.73,
+"desc": "擷取自 VOX-0295 的 11.71–12.45 秒",
+"parent": "VOX-0295",
+"start": 11.715,
+"end": 12.45
 }
 }
 }

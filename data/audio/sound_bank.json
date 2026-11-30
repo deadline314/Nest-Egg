@@ -459,27 +459,6 @@
    "pack": "oga_75-cc0-breaking-falling-hit-sfx",
    "volume_db": 0.0
   },
-  "hit_a": {
-   "files": [
-    "res://audio/sfx/hit_a_01.ogg"
-   ],
-   "pack": "oga_37-hitspunches",
-   "volume_db": 0.0
-  },
-  "hit_b": {
-   "files": [
-    "res://audio/sfx/hit_b_01.ogg"
-   ],
-   "pack": "oga_37-hitspunches",
-   "volume_db": 0.0
-  },
-  "hit_c": {
-   "files": [
-    "res://audio/sfx/hit_c_01.ogg"
-   ],
-   "pack": "oga_37-hitspunches",
-   "volume_db": 0.0
-  },
   "hit_tail": {
    "files": [
     "res://audio/sfx/hit_tail_01.ogg",
@@ -498,27 +477,47 @@
   "mat_flesh": {
    "files": [
     "res://audio/sfx/mat_flesh_01.ogg",
-    "res://audio/sfx/mat_flesh_02.ogg"
+    "res://audio/sfx/mat_flesh_02.ogg",
+    "res://audio/sfx/mat_flesh_03.ogg",
+    "res://audio/sfx/mat_flesh_04.ogg",
+    "res://audio/sfx/mat_flesh_05.ogg"
    ],
-   "pack": "oga_impact",
-   "volume_db": 0.0
+   "pack": [
+    "oga_40-wet-towel-clubpoundhitattack-sounds",
+    "synth_hits"
+   ],
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
   },
   "mat_armor": {
    "files": [
     "res://audio/sfx/mat_armor_01.ogg",
-    "res://audio/sfx/mat_armor_02.ogg"
+    "res://audio/sfx/mat_armor_02.ogg",
+    "res://audio/sfx/mat_armor_03.ogg",
+    "res://audio/sfx/mat_armor_04.ogg",
+    "res://audio/sfx/mat_armor_05.ogg"
    ],
-   "pack": "oga_100-cc0-metal-and-wood-sfx",
-   "volume_db": 0.0
+   "pack": [
+    "oga_40-wet-towel-clubpoundhitattack-sounds",
+    "synth_hits"
+   ],
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
   },
   "mat_metal": {
    "files": [
     "res://audio/sfx/mat_metal_01.ogg",
     "res://audio/sfx/mat_metal_02.ogg",
-    "res://audio/sfx/mat_metal_03.ogg"
+    "res://audio/sfx/mat_metal_03.ogg",
+    "res://audio/sfx/mat_metal_04.ogg",
+    "res://audio/sfx/mat_metal_05.ogg"
    ],
-   "pack": "oga_100-cc0-metal-and-wood-sfx",
-   "volume_db": 0.0
+   "pack": [
+    "oga_metal-impact-sounds",
+    "synth_hits"
+   ],
+   "volume_db": -3.5,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
   },
   "mat_concrete": {
    "files": [
@@ -556,8 +555,9 @@
     "res://audio/sfx/mat_energy_03.ogg",
     "res://audio/sfx/mat_energy_04.ogg"
    ],
-   "pack": "oga_60-cc0-sci-fi-sfx",
-   "volume_db": 0.0
+   "pack": "synth_hits",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
   },
   "ricochet": {
    "files": [
@@ -569,10 +569,13 @@
   },
   "hit_weak": {
    "files": [
-    "res://audio/sfx/hit_weak_01.ogg"
+    "res://audio/sfx/hit_weak_01.ogg",
+    "res://audio/sfx/hit_weak_02.ogg",
+    "res://audio/sfx/hit_weak_03.ogg"
    ],
-   "pack": "fs_cc0-kill-burst",
-   "volume_db": -21.0
+   "pack": "synth_hits",
+   "volume_db": -6.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
   },
   "block": {
    "files": [
@@ -583,10 +586,14 @@
   },
   "kill": {
    "files": [
-    "res://audio/sfx/kill_01.ogg"
+    "res://audio/sfx/kill_01.ogg",
+    "res://audio/sfx/kill_02.ogg",
+    "res://audio/sfx/kill_03.ogg",
+    "res://audio/sfx/kill_04.ogg"
    ],
-   "pack": "fs_cc0-kill-burst",
-   "volume_db": 0.0
+   "pack": "synth_hits",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
   },
   "explosion": {
    "files": [
@@ -610,10 +617,13 @@
   },
   "hurt": {
    "files": [
-    "res://audio/sfx/hurt_01.ogg"
+    "res://audio/sfx/hurt_01.ogg",
+    "res://audio/sfx/hurt_02.ogg",
+    "res://audio/sfx/hurt_03.ogg"
    ],
    "pack": "clips_sfx",
-   "volume_db": 0.0
+   "volume_db": 0.0,
+   "note": "BG-109：女性短痛呼，切掉開頭的空白"
   },
   "death_player": {
    "files": [
@@ -642,10 +652,14 @@
   },
   "hurt_machine": {
    "files": [
-    "res://audio/sfx/hurt_machine_01.ogg"
+    "res://audio/sfx/hurt_machine_01.ogg",
+    "res://audio/sfx/hurt_machine_02.ogg",
+    "res://audio/sfx/hurt_machine_03.ogg",
+    "res://audio/sfx/hurt_machine_04.ogg"
    ],
-   "pack": "oga_80-cc0-rpg-sfx",
-   "volume_db": -2.0
+   "pack": "synth_hits",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
   },
   "death_machine": {
    "files": [
@@ -679,17 +693,22 @@
   },
   "parry": {
    "files": [
-    "res://audio/sfx/parry_01.ogg"
+    "res://audio/sfx/parry_01.ogg",
+    "res://audio/sfx/parry_02.ogg",
+    "res://audio/sfx/parry_03.ogg"
    ],
-   "pack": "oga_20-sword-sound-effects-attacks-and-clashes",
-   "volume_db": 0.0
+   "pack": "synth_hits",
+   "volume_db": -3.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
   },
   "guard_break": {
    "files": [
-    "res://audio/sfx/guard_break_01.ogg"
+    "res://audio/sfx/guard_break_01.ogg",
+    "res://audio/sfx/guard_break_02.ogg"
    ],
-   "pack": "fs_cc0-glass-break",
-   "volume_db": 0.0
+   "pack": "synth_hits",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
   },
   "step_metal": {
    "files": [
@@ -1487,6 +1506,128 @@
    ],
    "pack": "oga_door-lock-sounds",
    "volume_db": -3.0
+  },
+  "hit_bullet": {
+   "files": [
+    "res://audio/sfx/hit_bullet_01.ogg",
+    "res://audio/sfx/hit_bullet_02.ogg",
+    "res://audio/sfx/hit_bullet_03.ogg",
+    "res://audio/sfx/hit_bullet_04.ogg",
+    "res://audio/sfx/hit_bullet_05.ogg"
+   ],
+   "pack": "synth_hits",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+  },
+  "hit_laser": {
+   "files": [
+    "res://audio/sfx/hit_laser_01.ogg",
+    "res://audio/sfx/hit_laser_02.ogg",
+    "res://audio/sfx/hit_laser_03.ogg",
+    "res://audio/sfx/hit_laser_04.ogg"
+   ],
+   "pack": "synth_hits",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+  },
+  "hit_rail": {
+   "files": [
+    "res://audio/sfx/hit_rail_01.ogg",
+    "res://audio/sfx/hit_rail_02.ogg",
+    "res://audio/sfx/hit_rail_03.ogg"
+   ],
+   "pack": "synth_hits",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+  },
+  "enemy_shield_absorb": {
+   "files": [
+    "res://audio/sfx/enemy_shield_absorb_01.ogg",
+    "res://audio/sfx/enemy_shield_absorb_02.ogg",
+    "res://audio/sfx/enemy_shield_absorb_03.ogg"
+   ],
+   "pack": "synth_hits",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+  },
+  "enemy_shield_break": {
+   "files": [
+    "res://audio/sfx/enemy_shield_break_01.ogg",
+    "res://audio/sfx/enemy_shield_break_02.ogg"
+   ],
+   "pack": "synth_hits",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+  },
+  "enemy_guard_block": {
+   "files": [
+    "res://audio/sfx/enemy_guard_block_01.ogg",
+    "res://audio/sfx/enemy_guard_block_02.ogg",
+    "res://audio/sfx/enemy_guard_block_03.ogg"
+   ],
+   "pack": [
+    "oga_metal-impact-sounds",
+    "synth_hits"
+   ],
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+  },
+  "player_block": {
+   "files": [
+    "res://audio/sfx/player_block_01.ogg",
+    "res://audio/sfx/player_block_02.ogg",
+    "res://audio/sfx/player_block_03.ogg",
+    "res://audio/sfx/player_block_04.ogg"
+   ],
+   "pack": "synth_hits",
+   "volume_db": -2.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+  },
+  "player_hit": {
+   "files": [
+    "res://audio/sfx/player_hit_01.ogg",
+    "res://audio/sfx/player_hit_02.ogg",
+    "res://audio/sfx/player_hit_03.ogg",
+    "res://audio/sfx/player_hit_04.ogg",
+    "res://audio/sfx/player_hit_05.ogg"
+   ],
+   "pack": [
+    "oga_40-wet-towel-clubpoundhitattack-sounds",
+    "synth_hits"
+   ],
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+  },
+  "player_hit_heavy": {
+   "files": [
+    "res://audio/sfx/player_hit_heavy_01.ogg",
+    "res://audio/sfx/player_hit_heavy_02.ogg",
+    "res://audio/sfx/player_hit_heavy_03.ogg"
+   ],
+   "pack": [
+    "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+    "synth_hits"
+   ],
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+  },
+  "low_health": {
+   "files": [
+    "res://audio/sfx/low_health_01.ogg"
+   ],
+   "pack": "synth_hits",
+   "volume_db": 0.0,
+   "note": "BG-109：程式合成的兩下心跳；見 tools/audio/synth_hits.py"
+  },
+  "hurt_heavy": {
+   "files": [
+    "res://audio/sfx/hurt_heavy_01.ogg",
+    "res://audio/sfx/hurt_heavy_02.ogg",
+    "res://audio/sfx/hurt_heavy_03.ogg"
+   ],
+   "pack": "clips_sfx",
+   "volume_db": 0.0,
+   "note": "BG-109：女性重痛呼，切掉開頭的空白"
   }
  }
 }

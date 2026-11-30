@@ -3,6 +3,7 @@ extends RefCounted
 ## 命中材質回饋（NE-140）：依命中物的材質查表（data/feel/materials.json），產生對應的火花、碎屑、塵土、閃光與聲音；
 ## 弱點與跳彈（被擋）疊上各自的特別回饋。材質標籤缺漏或不認得時退回 generic。
 ## 粒子數有預算（令牌桶）：短時間內大量命中（連發、霰彈）會依剩餘預算縮減數量，不會爆量。
+## 聲音分兩層（BG-109）：材質層（打中什麼：肉、護甲、金屬、能量盾）與「什麼打中」層（flags 的 impact：子彈外觀 → impacts 表的聲音事件）。
 
 const PATH := "res://data/feel/materials.json"
 const FALLBACK := &"generic"
@@ -61,17 +62,40 @@ static func validate() -> PackedStringArray:
 		if typeof(def) != TYPE_DICTIONARY:
 			errors.append("%s 的「%s」不是字典" % [PATH, id])
 			continue
+		if not (def as Dictionary).has("sound"):
+			errors.append("%s 的「%s」缺少 sound（不發聲要寫空字串）" % [PATH, id])
 		var sound := StringName(str((def as Dictionary).get("sound", "")))
-		if sound == &"" or not Sfx.has_event(sound):
+		if sound != &"" and not Sfx.has_event(sound):
 			errors.append("%s 的「%s」引用不存在的聲音事件「%s」" % [PATH, id, sound])
 		for kind in ["sparks", "shards", "dust"]:
 			if (def as Dictionary).has(kind) and (typeof((def as Dictionary)[kind]) != TYPE_DICTIONARY or int(((def as Dictionary)[kind] as Dictionary).get("count", 0)) <= 0):
 				errors.append("%s 的「%s」的 %s 要有大於 0 的 count" % [PATH, id, kind])
+	var impacts: Variant = _data.get("impacts")
+	if typeof(impacts) != TYPE_DICTIONARY or typeof((impacts as Dictionary).get("styles")) != TYPE_DICTIONARY:
+		errors.append("%s 缺少 impacts（{default, styles}）" % PATH)
+		return errors
+	var entries_of_impacts: Dictionary = ((impacts as Dictionary)["styles"] as Dictionary).duplicate()
+	entries_of_impacts["default"] = (impacts as Dictionary).get("default", "")
+	for style: String in entries_of_impacts.keys():
+		var event := StringName(str(entries_of_impacts[style]))
+		if event != &"" and not Sfx.has_event(event):
+			errors.append("%s 的 impacts「%s」引用不存在的聲音事件「%s」" % [PATH, style, event])
 	return errors
 
 
+## 「什麼打中」層的聲音事件：style 是子彈外觀；空字串＝不疊。沒列的外觀用 default 並記錄一次（指出是哪個外觀）。
+static func impact_event(style: StringName) -> StringName:
+	_ensure_loaded()
+	var impacts: Dictionary = _data.get("impacts", {})
+	var styles: Dictionary = impacts.get("styles", {})
+	if styles.has(String(style)):
+		return StringName(str(styles[String(style)]))
+	_report("impact:" + String(style), "[HitFeedback] %s 的 impacts 沒有子彈外觀「%s」，改用 default" % [PATH, style])
+	return StringName(str(impacts.get("default", "")))
+
+
 ## 在 position 播放材質回饋。normal 是命中面朝外的方向；color 是攻擊方的顏色（材質設定成 projectile 時用）。
-## flags：weak（弱點）、ricochet（跳彈／被擋）。回傳實際使用的材質 id。
+## flags：weak（弱點）、ricochet（跳彈／被擋）、impact（子彈外觀，疊上「什麼打中」層；不給就不疊）。回傳實際使用的材質 id。
 static func play(material: StringName, position: Vector2, normal: Vector2, color: Color, flags: Dictionary = {}) -> StringName:
 	_ensure_loaded()
 	var materials: Dictionary = _data.get("materials", {})
@@ -91,6 +115,10 @@ static func play(material: StringName, position: Vector2, normal: Vector2, color
 	_apply(def, position, normal, color)
 	if bool(flags.get("weak", false)) and not bool(flags.get("ricochet", false)):
 		_apply(_data.get("weak", {}), position, normal, color)
+	if flags.has("impact") and not bool(flags.get("ricochet", false)):
+		var impact := impact_event(StringName(str(flags["impact"])))
+		if impact != &"":
+			Sfx.play_event(impact)
 	return id
 
 

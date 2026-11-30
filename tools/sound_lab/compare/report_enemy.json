@@ -1,0 +1,209 @@
+{
+ "folder": "hit_old",
+ "rows": [
+  {
+   "label": "子彈打在肉身",
+   "old": [
+    [
+     "mat_flesh",
+     -3
+    ]
+   ],
+   "new": [
+    [
+     "mat_flesh",
+     -3
+    ],
+    [
+     "hit_bullet",
+     -6
+    ]
+   ]
+  },
+  {
+   "label": "子彈打在護甲（人形）",
+   "old": [
+    [
+     "mat_armor",
+     -3
+    ]
+   ],
+   "new": [
+    [
+     "mat_armor",
+     -3
+    ],
+    [
+     "hit_bullet",
+     -6
+    ]
+   ]
+  },
+  {
+   "label": "子彈打在機械外殼",
+   "old": [
+    [
+     "mat_metal",
+     -3
+    ]
+   ],
+   "new": [
+    [
+     "mat_metal",
+     -3
+    ],
+    [
+     "hit_bullet",
+     -6
+    ]
+   ]
+  },
+  {
+   "label": "子彈打在能量護盾",
+   "old": [
+    [
+     "mat_energy",
+     -3
+    ]
+   ],
+   "new": [
+    [
+     "mat_energy",
+     -3
+    ],
+    [
+     "hit_bullet",
+     -6
+    ]
+   ]
+  },
+  {
+   "label": "雷射打在護甲",
+   "old": [
+    [
+     "mat_armor",
+     -3
+    ]
+   ],
+   "new": [
+    [
+     "mat_armor",
+     -3
+    ],
+    [
+     "hit_laser",
+     -6
+    ]
+   ]
+  },
+  {
+   "label": "軌道砲打在護甲",
+   "old": [
+    [
+     "mat_armor",
+     -3
+    ]
+   ],
+   "new": [
+    [
+     "mat_armor",
+     -3
+    ],
+    [
+     "hit_rail",
+     -3
+    ]
+   ]
+  },
+  {
+   "label": "打中弱點（疊在命中上）",
+   "old": [
+    [
+     "hit_weak",
+     -2
+    ]
+   ],
+   "new": [
+    [
+     "hit_weak",
+     -2
+    ]
+   ]
+  },
+  {
+   "label": "擊殺確認（疊在死亡聲上）",
+   "old": [
+    [
+     "kill",
+     -7
+    ]
+   ],
+   "new": [
+    [
+     "kill",
+     -5
+    ]
+   ]
+  },
+  {
+   "label": "機械敵人受傷",
+   "old": [
+    [
+     "hurt_machine",
+     -4
+    ]
+   ],
+   "new": [
+    [
+     "hurt_machine",
+     -4
+    ]
+   ]
+  },
+  {
+   "label": "能量護盾擋下",
+   "old": [
+    [
+     "block",
+     -4
+    ]
+   ],
+   "new": [
+    [
+     "enemy_shield_absorb",
+     -4
+    ]
+   ]
+  },
+  {
+   "label": "能量護盾破裂",
+   "old": [
+    [
+     "guard_break",
+     -6
+    ]
+   ],
+   "new": [
+    [
+     "enemy_shield_break",
+     -6
+    ]
+   ]
+  },
+  {
+   "label": "盾兵用盾擋下子彈",
+   "old": [
+    [
+     "block",
+     -4
+    ]
+   ],
+   "new": [
+    [
+     "enemy_guard_block",
+     -4
+    ]
+   ]
+  }
+ ]
+}
