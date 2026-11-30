@@ -12793,6 +12793,18 @@
    "dir": "synth_hits",
    "local": true,
    "notes": "本專案用程式合成，無第三方素材；執行 python tools/audio/synth_hits.py --register 重新產生（位元組相同），不下載。"
+  },
+  {
+   "id": "synth_ui",
+   "kind": "sfx",
+   "title": "程式合成的介面音效（同一個主音與音色的一整套）",
+   "author": "Nest Egg（tools/audio/synth_ui.py 產生）",
+   "license": "CC0-1.0",
+   "page": "tools/audio/synth_ui.py",
+   "download": [],
+   "dir": "synth_ui",
+   "local": true,
+   "notes": "本專案用程式合成，無第三方素材；執行 python tools/audio/synth_ui.py --register 重新產生（位元組相同），不下載。"
   }
  ]
 }

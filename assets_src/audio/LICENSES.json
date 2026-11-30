@@ -718,28 +718,6 @@
    "res://audio/sfx/mat_wood_03.ogg"
   ]
  },
- "kenney_interface-sounds": {
-  "title": "Kenney Interface Sounds",
-  "author": "Kenney (kenney.nl)",
-  "license": "CC0-1.0",
-  "page": "https://kenney.nl/assets/interface-sounds",
-  "files_used": [
-   "Audio/back_001.ogg",
-   "Audio/back_002.ogg",
-   "Audio/back_003.ogg",
-   "Audio/confirmation_001.ogg",
-   "Audio/confirmation_002.ogg",
-   "Audio/confirmation_003.ogg"
-  ],
-  "outputs": [
-   "res://audio/sfx/ui_cancel_01.ogg",
-   "res://audio/sfx/ui_cancel_02.ogg",
-   "res://audio/sfx/ui_cancel_03.ogg",
-   "res://audio/sfx/ui_confirm_01.ogg",
-   "res://audio/sfx/ui_confirm_02.ogg",
-   "res://audio/sfx/ui_confirm_03.ogg"
-  ]
- },
  "kenney_rpg-audio": {
   "title": "Kenney RPG Audio",
   "author": "Kenney (kenney.nl)",
@@ -776,22 +754,6 @@
    "res://audio/sfx/shot_laser_01.ogg",
    "res://audio/sfx/shot_laser_02.ogg",
    "res://audio/sfx/telegraph_01.ogg"
-  ]
- },
- "kenney_ui-audio": {
-  "title": "Kenney UI Audio",
-  "author": "Kenney (kenney.nl)",
-  "license": "CC0-1.0",
-  "page": "https://kenney.nl/assets/ui-audio",
-  "files_used": [
-   "Audio/rollover1.ogg",
-   "Audio/rollover2.ogg",
-   "Audio/rollover3.ogg"
-  ],
-  "outputs": [
-   "res://audio/sfx/ui_move_01.ogg",
-   "res://audio/sfx/ui_move_02.ogg",
-   "res://audio/sfx/ui_move_03.ogg"
   ]
  },
  "kistol_catmint": {
@@ -1144,18 +1106,6 @@
   ],
   "outputs": [
    "res://audio/sfx/melee_maul_hit_heavy_01.ogg"
-  ]
- },
- "oga_button-sfx-pack-iii-assortment-ot-hi-tech": {
-  "title": "Button SFX Pack III - Assortment ot Hi - Tech",
-  "author": "?",
-  "license": "CC0-1.0",
-  "page": "https://opengameart.org/content/button-sfx-pack-iii-assortment-ot-hi-tech",
-  "files_used": [
-   "Tech Error.wav"
-  ],
-  "outputs": [
-   "res://audio/sfx/ui_error_01.ogg"
   ]
  },
  "oga_crunchy-bite": {
@@ -1834,6 +1784,82 @@
    "res://audio/sfx/player_hit_heavy_01.ogg",
    "res://audio/sfx/player_hit_heavy_02.ogg",
    "res://audio/sfx/player_hit_heavy_03.ogg"
+  ]
+ },
+ "synth_ui": {
+  "title": "程式合成的介面音效（同一個主音與音色的一整套）",
+  "author": "Nest Egg（tools/audio/synth_ui.py 產生）",
+  "license": "CC0-1.0",
+  "page": "tools/audio/synth_ui.py",
+  "files_used": [
+   "ui_back_01.wav",
+   "ui_confirm_01.wav",
+   "ui_deny_01.wav",
+   "ui_focus_01.wav",
+   "ui_focus_02.wav",
+   "ui_focus_03.wav",
+   "ui_notify_01.wav",
+   "ui_notify_high_01.wav",
+   "ui_notify_low_01.wav",
+   "ui_panel_close_01.wav",
+   "ui_panel_open_01.wav",
+   "ui_pickup_01.wav",
+   "ui_pickup_02.wav",
+   "ui_quest_update_01.wav",
+   "ui_save_01.wav",
+   "ui_slider_01.wav",
+   "ui_slider_02.wav",
+   "ui_slider_03.wav",
+   "ui_slider_04.wav",
+   "ui_tab_01.wav",
+   "ui_tab_02.wav",
+   "ui_tab_03.wav",
+   "ui_toggle_off_01.wav",
+   "ui_toggle_on_01.wav",
+   "ui_type_char_01.wav",
+   "ui_type_char_02.wav",
+   "ui_type_char_03.wav",
+   "ui_type_char_04.wav",
+   "ui_value_tick_01.wav",
+   "ui_value_tick_02.wav",
+   "ui_value_tick_03.wav",
+   "ui_weapon_switch_01.wav",
+   "ui_weapon_switch_02.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/ui_cancel_01.ogg",
+   "res://audio/sfx/ui_confirm_01.ogg",
+   "res://audio/sfx/ui_error_01.ogg",
+   "res://audio/sfx/ui_move_01.ogg",
+   "res://audio/sfx/ui_move_02.ogg",
+   "res://audio/sfx/ui_move_03.ogg",
+   "res://audio/sfx/ui_notify_01.ogg",
+   "res://audio/sfx/ui_notify_high_01.ogg",
+   "res://audio/sfx/ui_notify_low_01.ogg",
+   "res://audio/sfx/ui_panel_close_01.ogg",
+   "res://audio/sfx/ui_panel_open_01.ogg",
+   "res://audio/sfx/ui_pickup_01.ogg",
+   "res://audio/sfx/ui_pickup_02.ogg",
+   "res://audio/sfx/ui_quest_01.ogg",
+   "res://audio/sfx/ui_save_01.ogg",
+   "res://audio/sfx/ui_slider_01.ogg",
+   "res://audio/sfx/ui_slider_02.ogg",
+   "res://audio/sfx/ui_slider_03.ogg",
+   "res://audio/sfx/ui_slider_04.ogg",
+   "res://audio/sfx/ui_tab_01.ogg",
+   "res://audio/sfx/ui_tab_02.ogg",
+   "res://audio/sfx/ui_tab_03.ogg",
+   "res://audio/sfx/ui_toggle_off_01.ogg",
+   "res://audio/sfx/ui_toggle_on_01.ogg",
+   "res://audio/sfx/ui_type_01.ogg",
+   "res://audio/sfx/ui_type_02.ogg",
+   "res://audio/sfx/ui_type_03.ogg",
+   "res://audio/sfx/ui_type_04.ogg",
+   "res://audio/sfx/ui_value_01.ogg",
+   "res://audio/sfx/ui_value_02.ogg",
+   "res://audio/sfx/ui_value_03.ogg",
+   "res://audio/sfx/ui_weapon_switch_01.ogg",
+   "res://audio/sfx/ui_weapon_switch_02.ogg"
   ]
  },
  "tad_since-2-a-m": {

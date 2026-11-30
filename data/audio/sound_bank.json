@@ -1001,33 +1001,33 @@
     "res://audio/sfx/ui_move_02.ogg",
     "res://audio/sfx/ui_move_03.ogg"
    ],
-   "pack": "kenney_ui-audio",
-   "volume_db": -4.0
+   "pack": "synth_ui",
+   "volume_db": -4.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
   },
   "ui_confirm": {
    "files": [
-    "res://audio/sfx/ui_confirm_01.ogg",
-    "res://audio/sfx/ui_confirm_02.ogg",
-    "res://audio/sfx/ui_confirm_03.ogg"
+    "res://audio/sfx/ui_confirm_01.ogg"
    ],
-   "pack": "kenney_interface-sounds",
-   "volume_db": -2.0
+   "pack": "synth_ui",
+   "volume_db": -2.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
   },
   "ui_cancel": {
    "files": [
-    "res://audio/sfx/ui_cancel_01.ogg",
-    "res://audio/sfx/ui_cancel_02.ogg",
-    "res://audio/sfx/ui_cancel_03.ogg"
+    "res://audio/sfx/ui_cancel_01.ogg"
    ],
-   "pack": "kenney_interface-sounds",
-   "volume_db": -2.0
+   "pack": "synth_ui",
+   "volume_db": -2.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
   },
   "ui_error": {
    "files": [
     "res://audio/sfx/ui_error_01.ogg"
    ],
-   "pack": "oga_button-sfx-pack-iii-assortment-ot-hi-tech",
-   "volume_db": -4.0
+   "pack": "synth_ui",
+   "volume_db": -4.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
   },
   "amb_rain": {
    "files": [
@@ -1628,6 +1628,138 @@
    "pack": "clips_sfx",
    "volume_db": 0.0,
    "note": "BG-109：女性重痛呼，切掉開頭的空白"
+  },
+  "ui_panel_open": {
+   "files": [
+    "res://audio/sfx/ui_panel_open_01.ogg"
+   ],
+   "pack": "synth_ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
+  },
+  "ui_panel_close": {
+   "files": [
+    "res://audio/sfx/ui_panel_close_01.ogg"
+   ],
+   "pack": "synth_ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
+  },
+  "ui_tab": {
+   "files": [
+    "res://audio/sfx/ui_tab_01.ogg",
+    "res://audio/sfx/ui_tab_02.ogg",
+    "res://audio/sfx/ui_tab_03.ogg"
+   ],
+   "pack": "synth_ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
+  },
+  "ui_toggle_on": {
+   "files": [
+    "res://audio/sfx/ui_toggle_on_01.ogg"
+   ],
+   "pack": "synth_ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
+  },
+  "ui_toggle_off": {
+   "files": [
+    "res://audio/sfx/ui_toggle_off_01.ogg"
+   ],
+   "pack": "synth_ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
+  },
+  "ui_slider": {
+   "files": [
+    "res://audio/sfx/ui_slider_01.ogg",
+    "res://audio/sfx/ui_slider_02.ogg",
+    "res://audio/sfx/ui_slider_03.ogg",
+    "res://audio/sfx/ui_slider_04.ogg"
+   ],
+   "pack": "synth_ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
+  },
+  "ui_value": {
+   "files": [
+    "res://audio/sfx/ui_value_01.ogg",
+    "res://audio/sfx/ui_value_02.ogg",
+    "res://audio/sfx/ui_value_03.ogg"
+   ],
+   "pack": "synth_ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
+  },
+  "ui_notify_low": {
+   "files": [
+    "res://audio/sfx/ui_notify_low_01.ogg"
+   ],
+   "pack": "synth_ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
+  },
+  "ui_notify": {
+   "files": [
+    "res://audio/sfx/ui_notify_01.ogg"
+   ],
+   "pack": "synth_ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
+  },
+  "ui_notify_high": {
+   "files": [
+    "res://audio/sfx/ui_notify_high_01.ogg"
+   ],
+   "pack": "synth_ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
+  },
+  "ui_quest": {
+   "files": [
+    "res://audio/sfx/ui_quest_01.ogg"
+   ],
+   "pack": "synth_ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
+  },
+  "ui_pickup": {
+   "files": [
+    "res://audio/sfx/ui_pickup_01.ogg",
+    "res://audio/sfx/ui_pickup_02.ogg"
+   ],
+   "pack": "synth_ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
+  },
+  "ui_weapon_switch": {
+   "files": [
+    "res://audio/sfx/ui_weapon_switch_01.ogg",
+    "res://audio/sfx/ui_weapon_switch_02.ogg"
+   ],
+   "pack": "synth_ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
+  },
+  "ui_save": {
+   "files": [
+    "res://audio/sfx/ui_save_01.ogg"
+   ],
+   "pack": "synth_ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
+  },
+  "ui_type": {
+   "files": [
+    "res://audio/sfx/ui_type_01.ogg",
+    "res://audio/sfx/ui_type_02.ogg",
+    "res://audio/sfx/ui_type_03.ogg",
+    "res://audio/sfx/ui_type_04.ogg"
+   ],
+   "pack": "synth_ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
   }
  }
 }

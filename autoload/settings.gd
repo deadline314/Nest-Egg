@@ -24,9 +24,10 @@ const BRIGHTNESS_RANGE := 1.2
 const AUDIO_BUSES: Array[Dictionary] = [
 	{"bus": &"Master", "label": "主音量", "tooltip": "所有聲音的整體音量", "default": 0.8},
 	{"bus": &"Music", "label": "音樂", "tooltip": "各場景的背景音樂", "default": 0.7},
-	{"bus": &"SFX", "label": "音效", "tooltip": "射擊、爆炸、介面等音效", "default": 1.0},
+	{"bus": &"SFX", "label": "音效", "tooltip": "射擊、命中、爆炸等遊戲音效", "default": 1.0},
 	{"bus": &"Ambience", "label": "環境音", "tooltip": "雨聲、風聲、機械嗡鳴等場景底噪", "default": 0.8},
 	{"bus": &"Voice", "label": "說話聲", "tooltip": "角色說話時的聲音；拉到最左就關掉", "default": 0.6},
+	{"bus": &"UI", "label": "介面", "tooltip": "選單、提示、通知與存檔的聲音", "default": 1.0},
 ]
 ## 台詞文字出現的速度（design/23-dialogue-voice §4.4）：慢、一般、快、立即。
 const TEXT_SPEED_COUNT := 4

@@ -1,0 +1,238 @@
+{
+ "_說明": "介面音效（BG-110）：介面事件 → 音效庫的介面音效（ui_ 開頭）、volume_db、pitch [最小,最大]、limit 發聲上限 {count, window 秒}。走 bus 指定的匯流排（設定裡的「介面」音量）與 voices 個自己的發聲位。介面元件呼叫 UiCue.fire(&\"事件\")（事件表 data/ui/ui_cues.json，UI 線維護），這裡有同名事件就由介面音效播；事件或音效缺了只記錄一次警告並安靜略過。整套聲音由 tools/audio/synth_ui.py 產生（同一個主音與音色）。",
+ "bus": "UI",
+ "voices": 8,
+ "events": {
+  "ui_cursor": {
+   "sound": "ui_move",
+   "volume_db": -8,
+   "pitch": [
+    0.99,
+    1.01
+   ],
+   "limit": {
+    "count": 2,
+    "window": 0.06
+   },
+   "_說明": "游標移到另一個選項（最常響、最輕、最短）"
+  },
+  "ui_confirm": {
+   "sound": "ui_confirm",
+   "volume_db": -3,
+   "pitch": [
+    0.99,
+    1.01
+   ],
+   "_說明": "確認、按下按鈕（上行兩音）"
+  },
+  "ui_back": {
+   "sound": "ui_cancel",
+   "volume_db": -5,
+   "pitch": [
+    0.99,
+    1.01
+   ],
+   "_說明": "返回、取消、關閉（下行兩音，比確認小、暗）"
+  },
+  "ui_denied": {
+   "sound": "ui_error",
+   "volume_db": -5,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "limit": {
+    "count": 1,
+    "window": 0.25
+   },
+   "_說明": "不能用、錢不夠、條件不足（低沉的兩下，不刺耳）"
+  },
+  "ui_panel_open": {
+   "sound": "ui_panel_open",
+   "volume_db": -8,
+   "pitch": [
+    0.99,
+    1.01
+   ],
+   "limit": {
+    "count": 1,
+    "window": 0.15
+   },
+   "_說明": "開啟面板、背包、暫停選單"
+  },
+  "ui_panel_close": {
+   "sound": "ui_panel_close",
+   "volume_db": -9,
+   "pitch": [
+    0.99,
+    1.01
+   ],
+   "limit": {
+    "count": 1,
+    "window": 0.15
+   },
+   "_說明": "關閉面板"
+  },
+  "ui_tab": {
+   "sound": "ui_tab",
+   "volume_db": -6,
+   "pitch": [
+    0.99,
+    1.01
+   ],
+   "limit": {
+    "count": 2,
+    "window": 0.08
+   },
+   "_說明": "切換分頁"
+  },
+  "ui_toggle_on": {
+   "sound": "ui_toggle_on",
+   "volume_db": -7,
+   "pitch": [
+    0.99,
+    1.01
+   ],
+   "_說明": "開關打開"
+  },
+  "ui_toggle_off": {
+   "sound": "ui_toggle_off",
+   "volume_db": -7,
+   "pitch": [
+    0.99,
+    1.01
+   ],
+   "_說明": "開關關掉"
+  },
+  "ui_slider": {
+   "sound": "ui_slider",
+   "volume_db": -10,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "limit": {
+    "count": 1,
+    "window": 0.04
+   },
+   "_說明": "滑桿每一格（拖動時最多每 0.04 秒一下）"
+  },
+  "ui_value_tick": {
+   "sound": "ui_value",
+   "volume_db": -10,
+   "pitch": [
+    0.99,
+    1.01
+   ],
+   "limit": {
+    "count": 1,
+    "window": 0.05
+   },
+   "_說明": "數值跳動（金錢、彈藥、經驗的數字滾動）"
+  },
+  "ui_notify_low": {
+   "sound": "ui_notify_low",
+   "volume_db": -11,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "limit": {
+    "count": 1,
+    "window": 0.4
+   },
+   "_說明": "一般提示（低重要性）：一聲"
+  },
+  "ui_notify": {
+   "sound": "ui_notify",
+   "volume_db": -9,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "limit": {
+    "count": 1,
+    "window": 0.5
+   },
+   "_說明": "通知：兩聲"
+  },
+  "ui_notify_high": {
+   "sound": "ui_notify_high",
+   "volume_db": -7,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "limit": {
+    "count": 1,
+    "window": 1.0
+   },
+   "_說明": "重要通知：三聲上行加數位閃爍"
+  },
+  "ui_quest_update": {
+   "sound": "ui_quest",
+   "volume_db": -9,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "limit": {
+    "count": 1,
+    "window": 0.8
+   },
+   "_說明": "任務新增或更新：資料串流琶音"
+  },
+  "ui_pickup": {
+   "sound": "ui_pickup",
+   "volume_db": -9,
+   "pitch": [
+    0.98,
+    1.03
+   ],
+   "limit": {
+    "count": 2,
+    "window": 0.15
+   },
+   "_說明": "拾取提示（介面上的物品入袋）"
+  },
+  "ui_weapon_switch": {
+   "sound": "ui_weapon_switch",
+   "volume_db": -9,
+   "pitch": [
+    0.98,
+    1.02
+   ],
+   "limit": {
+    "count": 1,
+    "window": 0.08
+   },
+   "_說明": "武器欄切換（介面那一聲；槍本身的換槍聲另外由武器播）"
+  },
+  "ui_save": {
+   "sound": "ui_save",
+   "volume_db": -9,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "limit": {
+    "count": 1,
+    "window": 1.0
+   },
+   "_說明": "存檔：資料寫入點加一聲確認"
+  },
+  "ui_type_char": {
+   "sound": "ui_type",
+   "volume_db": -12,
+   "pitch": [
+    0.97,
+    1.03
+   ],
+   "limit": {
+    "count": 1,
+    "window": 0.03
+   },
+   "_說明": "系統文字逐字出現（不是角色說話）"
+  }
+ }
+}

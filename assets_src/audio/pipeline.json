@@ -2486,74 +2486,65 @@
   },
   "ui_move": {
    "category": "ui",
-   "volume_db": -4.0,
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
    "variants": [
     {
-     "pack": "kenney_ui-audio",
-     "file": "Audio/rollover1.ogg",
-     "max_len": 0.2
+     "pack": "synth_ui",
+     "file": "ui_focus_01.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
     },
     {
-     "pack": "kenney_ui-audio",
-     "file": "Audio/rollover2.ogg",
-     "max_len": 0.2
+     "pack": "synth_ui",
+     "file": "ui_focus_02.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
     },
     {
-     "pack": "kenney_ui-audio",
-     "file": "Audio/rollover3.ogg",
-     "max_len": 0.2
+     "pack": "synth_ui",
+     "file": "ui_focus_03.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
     }
    ]
   },
   "ui_confirm": {
    "category": "ui",
-   "volume_db": -2.0,
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
    "variants": [
     {
-     "pack": "kenney_interface-sounds",
-     "file": "Audio/confirmation_001.ogg",
-     "max_len": 0.5
-    },
-    {
-     "pack": "kenney_interface-sounds",
-     "file": "Audio/confirmation_002.ogg",
-     "max_len": 0.5
-    },
-    {
-     "pack": "kenney_interface-sounds",
-     "file": "Audio/confirmation_003.ogg",
-     "max_len": 0.5
+     "pack": "synth_ui",
+     "file": "ui_confirm_01.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
     }
    ]
   },
   "ui_cancel": {
    "category": "ui",
-   "volume_db": -2.0,
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
    "variants": [
     {
-     "pack": "kenney_interface-sounds",
-     "file": "Audio/back_001.ogg",
-     "max_len": 0.4
-    },
-    {
-     "pack": "kenney_interface-sounds",
-     "file": "Audio/back_002.ogg",
-     "max_len": 0.4
-    },
-    {
-     "pack": "kenney_interface-sounds",
-     "file": "Audio/back_003.ogg",
-     "max_len": 0.4
+     "pack": "synth_ui",
+     "file": "ui_back_01.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
     }
    ]
   },
   "ui_error": {
    "category": "ui",
-   "volume_db": -4.0,
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
    "variants": [
     {
-     "pack": "oga_button-sfx-pack-iii-assortment-ot-hi-tech",
-     "file": "Tech Error.wav"
+     "pack": "synth_ui",
+     "file": "ui_deny_01.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
     }
    ]
   },
@@ -3345,6 +3336,273 @@
     {
      "pack": "clips_sfx",
      "file": "VOX-0764.wav"
+    }
+   ]
+  },
+  "ui_panel_open": {
+   "category": "ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "variants": [
+    {
+     "pack": "synth_ui",
+     "file": "ui_panel_open_01.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    }
+   ]
+  },
+  "ui_panel_close": {
+   "category": "ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "variants": [
+    {
+     "pack": "synth_ui",
+     "file": "ui_panel_close_01.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    }
+   ]
+  },
+  "ui_tab": {
+   "category": "ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "variants": [
+    {
+     "pack": "synth_ui",
+     "file": "ui_tab_01.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    },
+    {
+     "pack": "synth_ui",
+     "file": "ui_tab_02.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    },
+    {
+     "pack": "synth_ui",
+     "file": "ui_tab_03.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    }
+   ]
+  },
+  "ui_toggle_on": {
+   "category": "ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "variants": [
+    {
+     "pack": "synth_ui",
+     "file": "ui_toggle_on_01.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    }
+   ]
+  },
+  "ui_toggle_off": {
+   "category": "ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "variants": [
+    {
+     "pack": "synth_ui",
+     "file": "ui_toggle_off_01.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    }
+   ]
+  },
+  "ui_slider": {
+   "category": "ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "variants": [
+    {
+     "pack": "synth_ui",
+     "file": "ui_slider_01.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0
+    },
+    {
+     "pack": "synth_ui",
+     "file": "ui_slider_02.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0
+    },
+    {
+     "pack": "synth_ui",
+     "file": "ui_slider_03.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0
+    },
+    {
+     "pack": "synth_ui",
+     "file": "ui_slider_04.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0
+    }
+   ]
+  },
+  "ui_value": {
+   "category": "ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "variants": [
+    {
+     "pack": "synth_ui",
+     "file": "ui_value_tick_01.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0
+    },
+    {
+     "pack": "synth_ui",
+     "file": "ui_value_tick_02.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0
+    },
+    {
+     "pack": "synth_ui",
+     "file": "ui_value_tick_03.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0
+    }
+   ]
+  },
+  "ui_notify_low": {
+   "category": "ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "variants": [
+    {
+     "pack": "synth_ui",
+     "file": "ui_notify_low_01.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    }
+   ]
+  },
+  "ui_notify": {
+   "category": "ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "variants": [
+    {
+     "pack": "synth_ui",
+     "file": "ui_notify_01.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    }
+   ]
+  },
+  "ui_notify_high": {
+   "category": "ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "variants": [
+    {
+     "pack": "synth_ui",
+     "file": "ui_notify_high_01.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    }
+   ]
+  },
+  "ui_quest": {
+   "category": "ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "variants": [
+    {
+     "pack": "synth_ui",
+     "file": "ui_quest_update_01.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    }
+   ]
+  },
+  "ui_pickup": {
+   "category": "ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "variants": [
+    {
+     "pack": "synth_ui",
+     "file": "ui_pickup_01.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    },
+    {
+     "pack": "synth_ui",
+     "file": "ui_pickup_02.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    }
+   ]
+  },
+  "ui_weapon_switch": {
+   "category": "ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "variants": [
+    {
+     "pack": "synth_ui",
+     "file": "ui_weapon_switch_01.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    },
+    {
+     "pack": "synth_ui",
+     "file": "ui_weapon_switch_02.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    }
+   ]
+  },
+  "ui_save": {
+   "category": "ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "variants": [
+    {
+     "pack": "synth_ui",
+     "file": "ui_save_01.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    }
+   ]
+  },
+  "ui_type": {
+   "category": "ui",
+   "volume_db": 0.0,
+   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "variants": [
+    {
+     "pack": "synth_ui",
+     "file": "ui_type_char_01.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0
+    },
+    {
+     "pack": "synth_ui",
+     "file": "ui_type_char_02.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0
+    },
+    {
+     "pack": "synth_ui",
+     "file": "ui_type_char_03.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0
+    },
+    {
+     "pack": "synth_ui",
+     "file": "ui_type_char_04.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0
     }
    ]
   }

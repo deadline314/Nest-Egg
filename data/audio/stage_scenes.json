@@ -1645,6 +1645,115 @@
     ]
    },
    "tip": "六組玩家受擊（輕傷、重傷與低血量、格擋、完美格擋、破防、死亡），每組先放舊的再放新的，畫面上方標出「舊／新」"
+  },
+  "ui_sound_set": {
+   "name": "介面音效",
+   "group": "介面",
+   "action": "ui_sounds",
+   "params": {
+    "gap": 0.7,
+    "bursts": true
+   },
+   "tip": "依序播整套介面音效（游標、確認、返回、不能用、面板、分頁、開關、滑桿、數值、三級通知、任務、拾取、換武器、存檔、逐字），畫面上方標出事件名；最後游標、滑桿、數值、逐字各連按一串，聽連續觸發不疊成噪音"
+  },
+  "compare_ui": {
+   "name": "介面音效新舊對照",
+   "group": "介面",
+   "action": "compare",
+   "params": {
+    "folder": "ui_old",
+    "gap": 0.8,
+    "groups": [
+     {
+      "label": "游標移動（連三下）",
+      "action": "ui_sounds",
+      "params": {
+       "events": [
+        "ui_cursor",
+        "ui_cursor",
+        "ui_cursor"
+       ],
+       "gap": 0.6,
+       "bursts": false
+      },
+      "old": {
+       "ui_move": [
+        "ui_move",
+        -6.0
+       ]
+      }
+     },
+     {
+      "label": "確認",
+      "action": "ui_sounds",
+      "params": {
+       "events": [
+        "ui_confirm"
+       ],
+       "gap": 0.6,
+       "bursts": false
+      },
+      "old": {
+       "ui_confirm": [
+        "ui_confirm",
+        -3.0
+       ]
+      }
+     },
+     {
+      "label": "返回",
+      "action": "ui_sounds",
+      "params": {
+       "events": [
+        "ui_back"
+       ],
+       "gap": 0.6,
+       "bursts": false
+      },
+      "old": {
+       "ui_cancel": [
+        "ui_cancel",
+        -3.0
+       ]
+      }
+     },
+     {
+      "label": "不能用",
+      "action": "ui_sounds",
+      "params": {
+       "events": [
+        "ui_denied"
+       ],
+       "gap": 0.6,
+       "bursts": false
+      },
+      "old": {
+       "ui_error": [
+        "ui_error",
+        -1.0
+       ]
+      }
+     },
+     {
+      "label": "拾取提示",
+      "action": "ui_sounds",
+      "params": {
+       "events": [
+        "ui_pickup"
+       ],
+       "gap": 0.6,
+       "bursts": false
+      },
+      "old": {
+       "ui_pickup": [
+        "pickup",
+        5.0
+       ]
+      }
+     }
+    ]
+   },
+   "tip": "原本就有的五個介面聲（游標、確認、返回、不能用、拾取），每組先放舊的再放新的，畫面上方標出「舊／新」"
   }
  },
  "slots": {
@@ -1959,11 +2068,11 @@
    "ui_pause_menu"
   ],
   "P-UIS-003": [
-   "ui_pause_menu"
+   "ui_sound_set"
   ],
-  "P-UIS-004": {
-   "none": "遊戲裡目前沒有任何地方會響這個聲音（預留給「操作不成立」的提示），沒有畫面可以看"
-  },
+  "P-UIS-004": [
+   "ui_sound_set"
+  ],
   "P-WPN-001": [
    "wpn_fire_pistol"
   ],
@@ -2257,6 +2366,51 @@
   ],
   "P-CHR-024": [
    "chr_player_hurt_heavy"
+  ],
+  "P-UIS-005": [
+   "ui_sound_set"
+  ],
+  "P-UIS-006": [
+   "ui_sound_set"
+  ],
+  "P-UIS-007": [
+   "ui_sound_set"
+  ],
+  "P-UIS-008": [
+   "ui_sound_set"
+  ],
+  "P-UIS-009": [
+   "ui_sound_set"
+  ],
+  "P-UIS-010": [
+   "ui_sound_set"
+  ],
+  "P-UIS-011": [
+   "ui_sound_set"
+  ],
+  "P-UIS-012": [
+   "ui_sound_set"
+  ],
+  "P-UIS-013": [
+   "ui_sound_set"
+  ],
+  "P-UIS-014": [
+   "ui_sound_set"
+  ],
+  "P-UIS-015": [
+   "ui_sound_set"
+  ],
+  "P-UIS-016": [
+   "ui_sound_set"
+  ],
+  "P-UIS-017": [
+   "ui_sound_set"
+  ],
+  "P-UIS-018": [
+   "ui_sound_set"
+  ],
+  "P-UIS-019": [
+   "ui_sound_set"
   ]
  }
 }
