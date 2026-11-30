@@ -13,6 +13,7 @@ extends RefCounted
 ##             其他關鍵點速度連續地穿過去。
 ##   feet      踏步（選用）：{front: [開始, 結束, 前後位移], back: [...], settle: 開始收回站姿的進度}；進度 0～1，位移是世界像素（正＝往前），
 ##             踏步期間那隻腳抬起來畫一個弧，其餘時間踩地的腳鎖在地面上（身體被前衝帶走也不跟著滑）；settle 之後兩隻腳一步收回待機站位。
+##   whip_arc  鞭類（選用）：over 從頭頂甩（預設）、under 反手從下方甩。
 ##   grip      hands 1＝單手、2＝雙手；選用 shaft_side -1＝桿尾、1＝前手前方，避免不相連握區換邊。
 ##   feedback  命中回饋：reaction 敵人的反應輕重（light／heavy，要和 stagger 一致）、low 低頻的悶擊聲、high 高頻的切割或撞擊聲。
 ##
@@ -202,6 +203,8 @@ static func problems(raw: Dictionary, source: String) -> PackedStringArray:
 		errors.append_array(_path_problems(raw.path, source + "/path"))
 	if raw.has("feet"):
 		errors.append_array(_feet_problems(raw.feet, source + "/feet"))
+	if raw.has("whip_arc") and raw.whip_arc not in ["over", "under"]:
+		errors.append(source + "/whip_arc must be over or under")
 	if raw.has("grip"):
 		var grip: Variant = raw.grip
 		if not grip is Dictionary or not _number((grip as Dictionary).get("hands")) or int(grip.hands) not in [1, 2] or float(grip.hands) != floorf(float(grip.hands)):
