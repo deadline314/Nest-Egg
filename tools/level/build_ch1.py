@@ -1774,6 +1774,8 @@ def build_street():
     # 夜裡霧色比天空亮，立面霧只加一點（BG-69）。
     area.map_extra = {'facade_haze': 0.1, 'midground': {'pieces': ['vending_machine', 'trash_can', 'crates_stack', 'barrels', 'harbor_street__umbrella_stand', 'harbor_street__fish_cart'], 'spacing': [70, 200], 'from': 2, 'to': 206},  # 中景（BG-69）：靠牆的販賣機、垃圾桶、貨箱、油桶、傘架、魚車
                       'near_foreground': [{'anchor': 'bottom', 'base': ['railing'], 'deck_base': ['curb_bollards', 'deck_beam'], 'rise': 13, 'from': 0, 'to': 208}, {'anchor': 'top', 'pieces': ['cables', 'lanterns'], 'above': 175, 'spacing': [140, 320], 'from': 0, 'to': 208}]}
+    # 路障高台裡的秘密房（NE-458）：挖空的實心地形畫室內牆，不透出街景（畫面線 BG-85 的 interior_backs）。
+    area.map_extra['interior_backs'] = [[176, 181, 49, 51]]
     area.features.update(loop='資料盤取得後，維修高路連屋頂與倉庫深處',
                          vertical='低處街口、市集高臺、排水線與路障高路',
                          reward='市集上方第23列信用點：取得空中再躍後回訪', landmark='上方維修管線與下方排水口')
