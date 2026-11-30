@@ -64,6 +64,11 @@ jobs:
         if: steps.gate.outputs.skip != 'true'
         run: python3 -B -m unittest discover -s tools -p test_evidence_retention.py
 
+      # NE-541：配音清單的語氣標記（改字後列待重看、錯的值與對不到的音檔名被指出、推定的句型）。
+      - name: Test voice line tone tags
+        if: steps.gate.outputs.skip != 'true'
+        run: python3 -B tools/story/test_vo_script.py
+
       # NE-280: retain audio, Wayland, accessibility and both renderers.
       # Save a verified engine before game tests so cancellation does not lose a build.
       - name: Restore the repaired Godot editor
