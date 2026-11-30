@@ -2501,7 +2501,12 @@ func _run_stages() -> void:
 		"white_room": [], "blue_sky_seam": [], "rainy_harbor": [],
 	}
 	var camera: Dictionary = {"shaft_descent": {"do": "camera", "pos": [320, 40], "zoom": 1.0}}
-	for id in extras.keys() + ["shaft_descent"]:
+	var ids: Array = extras.keys() + ["shaft_descent"]
+	# --stages=a,b：只拍指定的舞台（不在上面清單裡的舞台不放角色，只看背景與家具）。
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--stages="):
+			ids = Array(arg.trim_prefix("--stages=").split(",", false))
+	for id in ids:
 		var steps: Array = [{"do": "scene", "id": id, "fade": 0.01}]
 		if camera.has(id):
 			steps.append(camera[id])

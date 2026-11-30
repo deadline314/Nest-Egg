@@ -56,10 +56,14 @@ def prop_light_problems() -> list[str]:
             continue
         texture = ROOT / m.group(1)
         where = path.relative_to(ROOT).as_posix()
-        if not texture.with_name(texture.stem + "_n.png").exists():
-            problems.append(f"{where}: no normal map ({texture.stem}_n.png)")
-        if "has_glow = true" in text and not texture.with_name(texture.stem + "_glow.png").exists():
-            problems.append(f"{where}: has_glow but {texture.stem}_glow.png is missing")
+        # Same companion rule as the game (RigLibrary.companion_normal_path): "<name>_n" with the texture's own extension,
+        # so an AtlasTexture .tres pairs with an "_n.tres" atlas over the normal sheet.
+        normal = texture.with_name(texture.stem + "_n" + texture.suffix)
+        if not normal.exists():
+            problems.append(f"{where}: no normal map ({normal.name})")
+        glow = texture.with_name(texture.stem + "_glow" + texture.suffix)
+        if "has_glow = true" in text and not glow.exists():
+            problems.append(f"{where}: has_glow but {glow.name} is missing")
     return problems
 
 
