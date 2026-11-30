@@ -424,7 +424,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if quick != null:
 			use_consumable(quick.id, _report_quick_item_result)
 	else:
-		for slot in Loadout.MAX_SLOTS:
+		for slot in Loadout.slot_limit():
 			if event.is_action_pressed(StringName("weapon_slot_%d" % (slot + 1))):
 				loadout.select(slot)
 				break

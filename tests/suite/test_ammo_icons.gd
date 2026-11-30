@@ -53,7 +53,7 @@ func _test_missing_icon() -> void:
 func _test_weapon_bar() -> void:
 	var level := await start_level(PropsSuite.level_data())
 	var bar := level.hud.weapon_bar
-	check(bar != null and bar.row_count() == Loadout.MAX_SLOTS, "HUD 武器欄每個欄位一列")
+	check(bar != null and bar.row_count() == Loadout.slot_limit(), "HUD 武器欄每個欄位一列")
 	var loadout := level.player.loadout
 	check(bar.row_state(loadout.active_slot) == AmmoIcons.State.FULL, "滿匣時圖示是滿的")
 	var gun_weapon := loadout.weapon_in(loadout.active_slot)

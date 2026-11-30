@@ -32,11 +32,12 @@ func _init() -> void:
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		# 每行只和文字一樣寬，靠右對齊信用點。
 		row.size_flags_horizontal = Control.SIZE_SHRINK_END
-		var style := ChamferBox.make(Color(Palette.UI_PANEL, 0.8), Color(Palette.NEON_YELLOW, 0.55), 2, 1)
+		# 一般通知的樣式（青色細框、一般文字色）：黃色在泛光下偏橘紅，看起來像警告（NE-433）。
+		var style := ChamferBox.make(Color(Palette.UI_PANEL, 0.8), Color(Palette.CYAN, 0.45), 2, 1)
 		style.bevel = false
 		style.margins(6, 1, 6, 1)
 		row.add_theme_stylebox_override(&"panel", style)
-		row.label = UiKit.label("", UiKit.FS_BODY, Palette.NEON_YELLOW)
+		row.label = UiKit.label("", UiKit.FS_BODY, Palette.UI_TEXT)
 		row.add_child(row.label)
 		row.hide()
 		add_child(row)

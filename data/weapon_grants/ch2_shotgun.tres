@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponGrantData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/weapon_grant_data.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/weapons/spread.tres" id="2_spread"]
+[ext_resource type="Resource" path="res://data/environment/scene_props/basement_door/basement_door__storage_rack.tres" id="3_mount"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ch2_shotgun"
+weapon = ExtResource("2_spread")
+hint = "{weapon_next} 換槍"
+localized_hints = Dictionary[String, String]({"en": "{weapon_next} Switch weapon", "ja": "{weapon_next} 武器を切り替え"})
+pickup_scene = &"ch2_shotgun_pickup"
+mount = ExtResource("3_mount")
+rest_height = 24.0

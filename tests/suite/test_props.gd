@@ -55,6 +55,7 @@ func run() -> void:
 	await _test_latch_door_main_routes()
 	await _test_doors()
 	await _test_weapon_grant()
+	_test_weapon_grant_marker()
 	await _test_weapon_grant_main_routes()
 	_test_mechanic_placements()
 	await _test_hazard_avoidance()
@@ -1263,11 +1264,13 @@ func _test_latch_door_main_routes() -> void:
 
 const RIFLE_AREA := "res://data/levels/ch1_vault.tres"
 const RIFLE_GRANT := "res://data/weapon_grants/ch1_rifle.tres"
+const SHOTGUN_GRANT := "res://data/weapon_grants/ch2_shotgun.tres"
+const MED_PATH_PROPS := "res://data/consumables/med_injector.tres"
 
 
-func _grant_pickup(level: Level) -> WeaponPickup:
+func _grant_station(level: Level) -> WeaponGrantStation:
 	for node in level._entities.get_children():
-		if node is WeaponPickup and (node as WeaponPickup).grant != null and not node.is_queued_for_deletion():
+		if node is WeaponGrantStation and not node.is_queued_for_deletion():
 			return node
 	return null
 
@@ -1276,51 +1279,55 @@ func _has_rifle(level: Level) -> bool:
 	return is_instance_valid(level.player) and level.player.loadout.find_slot(&"rifle") >= 0
 
 
-## 章節武器取得（NE-433）：資料、看門狗前藏著、撿起與引導、彈藥、死在之前的檢查點也還在。
+func _stand_at_station(level: Level, station: WeaponGrantStation) -> void:
+	level.player.global_position = station.global_position + Vector2(-10.0, -1.0)
+	level.player.velocity = Vector2.ZERO
+	await physics_frames(6)
+
+
+## 章節武器取得（NE-433）：資料、旗標前架上沒有槍、按互動鍵拿起、回饋、彈藥、退回之前的檢查點也還在。
 func _test_weapon_grant() -> void:
 	var grant := load(RIFLE_GRANT) as WeaponGrantData
-	check(grant != null and grant.validate().is_empty() and grant.weapon.id == &"rifle" and grant.requires_flag == &"watchdog_defeated",
+	check(grant != null and grant.validate().is_empty() and grant.weapon.id == &"rifle" and grant.requires_flag == &"watchdog_defeated" and grant.mount != null,
 			"the chapter one rifle grant is valid data: %s" % [grant.validate() if grant != null else ["missing"]])
 	var broken := WeaponGrantData.new()
 	broken.id = &"broken_grant"
 	check(broken.validate().size() == 1 and broken.validate()[0].contains("broken_grant"), "a grant without a weapon is reported by name")
+	var shotgun := load(SHOTGUN_GRANT) as WeaponGrantData
+	check(shotgun != null and shotgun.validate().is_empty() and shotgun.weapon.id == &"spread", "the chapter two shotgun grant is valid data")
+	check(Loadout.slot_limit() == 6, "the weapon bar has six slots from the player tuning data")
 	var auto := Story.auto_skip
 	Story.auto_skip = true
 	var data := load(RIFLE_AREA) as LevelData
 	var level := await start_level(data)
-	var pickup := _grant_pickup(level)
-	check(pickup != null, "the deep warehouse places the rifle grant")
-	if pickup == null:
+	var station := _grant_station(level)
+	check(station != null and station.grant == grant, "the deep warehouse places the rifle on its rack")
+	if station == null:
 		await end_level(level)
 		Story.auto_skip = auto
 		return
-	var floor_y := pickup.global_position.y
-	# 看門狗倒下之前：看不到、撿不到。記一個拿到之前的檢查點。
+	check(level.hud.weapon_bar.row_count() == 6 and is_equal_approx(level.hud.weapon_bar.position.y + WeaponBar.height_for(6), Hud.WEAPON_BAR_BOTTOM),
+			"the HUD lists six weapon rows ending at the usual bottom margin")
+	# 看門狗倒下之前：架上沒有槍、按互動鍵沒有作用。記一個拿到之前的檢查點。
 	GameState.set_checkpoint(level.player.global_position, level.player.checkpoint_snapshot(), {}, Progression.snapshot())
-	level.player.global_position = Vector2(pickup.global_position.x, floor_y)
-	await physics_frames(20)
-	check(is_instance_valid(pickup) and pickup.is_waiting() and not pickup.visible and not _has_rifle(level), "before the watchdog falls the rifle is hidden and cannot be taken")
-	if not is_instance_valid(pickup):
-		await end_level(level)
-		GameState.clear_checkpoint()
-		Story.auto_skip = auto
-		return
-	# 看門狗倒下：出現，走過去就撿起來並切換過去，第一次有引導。
-	var toasts: Array[String] = []
-	var capture := func(text: String) -> void: toasts.append(text)
-	EventBus.toast_requested.connect(capture)
-	level.player.global_position = Vector2(pickup.global_position.x - 40.0, floor_y)
-	await physics_frames(4)
+	await _stand_at_station(level, station)
+	await _press_interact()
+	check(station.is_waiting() and not station._gun.visible and not station.interaction_available() and not _has_rifle(level),
+			"before the watchdog falls the rack is empty and nothing can be taken")
+	# 看門狗倒下：槍出現在架上，走近按互動鍵才拿起（不是走過去就吸進來）。
 	GameState.set_flag(&"watchdog_defeated")
 	await physics_frames(2)
-	check(pickup.visible and not pickup.is_waiting(), "the rifle appears once the watchdog is down")
-	level.player.global_position = Vector2(pickup.global_position.x, floor_y)
-	await physics_frames(20)
-	EventBus.toast_requested.disconnect(capture)
+	check(station._gun.visible and station._light.visible and station.interaction_available(), "once the watchdog is down the rifle waits on the lit rack")
+	check(not _has_rifle(level), "standing at the rack does not take the rifle by itself")
+	await _press_interact()
 	var slot := level.player.loadout.find_slot(&"rifle")
-	check(slot == 1 and level.player.loadout.active_slot == slot, "walking over the rifle puts it in the second slot and switches to it")
-	check(toasts.has(InputBindings.format(grant.hint_for(Story.language))), "the first pickup shows the one-line switching hint")
-	check(_grant_pickup(level) == null, "the taken rifle is gone from the map")
+	check(slot == 1 and level.player.loadout.active_slot == slot, "pressing interact takes the rifle into the second slot and switches to it")
+	check(station.taken and not station._gun.visible and not station.interaction_available(), "the rack is empty after taking the rifle")
+	check(level.player._visual.is_checking_weapon(), "Rin gives the new rifle a short check")
+	check(level.hud.weapon_bar.is_announcing() and level.hud.weapon_bar.hint_text() == InputBindings.format(grant.hint_for(Story.language)),
+			"the new slot lights up with the switching hint beside it")
+	await frames(40)
+	check(not level.player._visual.is_checking_weapon(), "the check ends within half a second")
 	# 彈藥：用完可以換回手槍，電話亭補滿。
 	var rifle := level.player.loadout.weapon_in(slot)
 	level.player.loadout.set_ammo(slot, 0, 0)
@@ -1329,26 +1336,37 @@ func _test_weapon_grant() -> void:
 	check(level.player.loadout.active_slot == Loadout.PRIMARY, "an empty rifle cycles back to the pistol")
 	level.player.loadout.refill_all()
 	check(level.player.loadout.reserve_in(slot) == rifle.max_reserve and level.player.loadout.mag_in(slot) == rifle.magazine_size, "a phone booth refill restores the rifle's ammo")
-	# 從暫停選單回到拿到之前的檢查點：區域記下步槍已被撿走，裝備卻從檢查點還原，所以步槍要寫進檢查點。
+	# 從暫停選單回到拿到之前的檢查點：架子記得槍已經拿走，裝備卻從檢查點還原，所以步槍要寫進檢查點。
 	level._request_retry()
 	await frames(2)
 	await end_level(level)
 	level = await spawn_level(data)
+	station = _grant_station(level)
 	check(_has_rifle(level), "retrying from the pause menu to a checkpoint from before the pickup keeps the rifle")
-	check(_grant_pickup(level) == null, "the rifle grant does not come back after the pause-menu retry")
-	# 死在拿到之前的檢查點：重來後步槍還在，撿過的不再出現。
+	check(station != null and station.taken and not station._gun.visible, "the rack stays empty after the pause-menu retry")
+	# 死在拿到之前的檢查點：重來後步槍還在。
 	level.player.health.kill(null)
 	await frames(8)
 	await end_level(level)
 	level = await spawn_level(data)
 	check(_has_rifle(level), "dying back to a checkpoint from before the pickup keeps the rifle")
-	check(_grant_pickup(level) == null, "the rifle grant does not come back after respawning")
+	check(_grant_station(level) != null and _grant_station(level).taken, "the rack stays empty after respawning")
 	await end_level(level)
 	GameState.clear_checkpoint()
 	Story.auto_skip = auto
 
 
-## 走真正的 Main 路由：拿到步槍 → 離開倉庫深處再回來 → 死亡重來 → 存檔讀檔，步槍都還在（NE-433）。
+## 任務地圖：章節武器取得在旗標成立前不標（不劇透），拿走之後也不標（NE-433）。
+func _test_weapon_grant_marker() -> void:
+	var grant := load(RIFLE_GRANT) as WeaponGrantData
+	var marker := {"kind": "pickup", "resource": grant, "cell": Vector2i(10, 48)}
+	check(QuestMapIndex.hides_marker(marker, {}), "the rifle is not marked before the watchdog falls")
+	check(not QuestMapIndex.hides_marker(marker, {"watchdog_defeated": true}), "the rifle is marked once it waits on the rack")
+	check(QuestMapIndex.hides_marker(marker, {"watchdog_defeated": true}, {"weapon_grant@10,48": true}), "the rifle is not marked after it was taken")
+	check(not QuestMapIndex.hides_marker({"kind": "pickup", "resource": load(MED_PATH_PROPS), "cell": Vector2i(1, 1)}, {}), "other pickups keep their markers")
+
+
+## 走真正的 Main 路由：拿到步槍 → 離開倉庫深處再回來 → 死亡重來 → 存檔讀檔，步槍都還在、架上不再有槍（NE-433）。
 func _test_weapon_grant_main_routes() -> void:
 	var auto := Story.auto_skip
 	Story.auto_skip = true
@@ -1358,15 +1376,14 @@ func _test_weapon_grant_main_routes() -> void:
 	var level := await start_level(data)
 	GameState.story_autosave = false
 	GameState.set_flag(&"watchdog_defeated")
-	var pickup := _grant_pickup(level)
-	if pickup == null:
-		check(false, "the deep warehouse places the rifle grant")
+	var station := _grant_station(level)
+	if station == null:
+		check(false, "the deep warehouse places the rifle on its rack")
 		await end_level(level)
 		Story.auto_skip = auto
 		return
-	level.player.global_position = pickup.global_position
-	await physics_frames(20)
-	check(_has_rifle(level), "the rifle is picked up before the route checks")
+	await _stand_at_station(level, station)
+	check(station.take(level.player) and _has_rifle(level), "the rifle is taken before the route checks")
 	var main = ROUTE_CHECKS.RouteMain.new()
 	main._active_run = true
 	main._run_store = RunSaveStore.new(directory.path_join("route.json"))
@@ -1397,7 +1414,7 @@ func _test_weapon_grant_main_routes() -> void:
 		await frames(2)
 		await end_level(other)
 		level = await _spawn_from_main(main, data)
-		check(_has_rifle(level) and _grant_pickup(level) == null, "real route: back in the deep warehouse the rifle is kept and not offered again")
+		check(_has_rifle(level) and _grant_station(level).taken, "real route: back in the deep warehouse the rifle is kept and the rack is empty")
 		main._screen = level
 		main._level_path = RIFLE_AREA
 		level.player.health.kill(null)
@@ -1406,7 +1423,7 @@ func _test_weapon_grant_main_routes() -> void:
 		await frames(2)
 		await end_level(level)
 		level = await _spawn_from_main(main, data)
-		check(_has_rifle(level), "real route: the rifle is kept after dying and respawning")
+		check(_has_rifle(level) and _grant_station(level).taken, "real route: the rifle is kept after dying and respawning")
 		main._screen = level
 		main._level_path = RIFLE_AREA
 		main._save_run(true)
@@ -1417,7 +1434,7 @@ func _test_weapon_grant_main_routes() -> void:
 			RunSnapshot.apply(saved, false)
 			main._resume_runtime = saved.get("runtime", {})
 			level = await _spawn_from_main(main, data)
-			check(_has_rifle(level), "real route: the rifle is kept after continuing from the save")
+			check(_has_rifle(level) and _grant_station(level).taken, "real route: the rifle is kept after continuing from the save")
 			await end_level(level)
 		else:
 			check(false, "the real writer produced a readable save")

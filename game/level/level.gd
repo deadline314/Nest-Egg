@@ -713,7 +713,7 @@ func _spawn_static_entities() -> void:
 		await _entry_checkpoint()
 		var resource: Resource = spawn["resource"]
 		var key := _spawn_key(spawn)
-		var trackable := resource is EnemyData or resource is WeaponData or resource is WeaponGrantData or resource is ConsumableData or resource is StoryItemData or resource is CreditPileData
+		var trackable := resource is EnemyData or resource is WeaponData or resource is ConsumableData or resource is StoryItemData or resource is CreditPileData
 		if trackable and _area.get("consumed", {}).has(key):
 			continue  # 本輪已經被消滅或撿走
 		var stage: Dictionary = staged.get(spawn["cell"], {}) if resource is EnemyData else {}
@@ -1133,15 +1133,6 @@ func _create_entity(resource: Resource) -> Node2D:
 		var pickup := WeaponPickup.new()
 		pickup.configure(resource as WeaponData)
 		return pickup
-	if resource is WeaponGrantData:
-		var grant := resource as WeaponGrantData
-		var problems := grant.validate()
-		if not problems.is_empty():
-			push_error("[Level] %s 的武器取得資料有誤，略過：%s" % [data.id, "；".join(problems)])
-			return null
-		var granted := WeaponPickup.new()
-		granted.configure(grant.weapon, grant)
-		return granted
 	if resource is ConsumableData:
 		var item := ConsumablePickup.new()
 		item.configure(resource as ConsumableData)
@@ -1203,7 +1194,7 @@ static func _is_prop_resource(resource: Resource) -> bool:
 	return resource is BreakableData or resource is MechanismData or resource is CreditPileData \
 			or resource is ShopData or resource is NpcData or resource is PortalData or resource is ThrowableData or resource is TrainingData \
 			or resource is SuspendedLoadData or resource is SteamValveData or resource is LiveCableData or resource is ConveyorData or resource is DecoyRadioData \
-			or resource is CrumblingWalkwayData or resource is HidingSpotData
+			or resource is CrumblingWalkwayData or resource is HidingSpotData or resource is WeaponGrantData
 
 
 ## 生成物在本區域裡固定的鍵（資源 id 加格座標）；地圖資料改版後對不上的鍵會被忽略。
@@ -1302,6 +1293,15 @@ func _create_prop(spawn: Dictionary) -> Node2D:
 		var item := Throwable.new()
 		item.configure(resource as ThrowableData)
 		return item
+	if resource is WeaponGrantData:
+		var grant := resource as WeaponGrantData
+		var problems := grant.validate()
+		if not problems.is_empty():
+			push_error("[Level] %s 的武器取得資料有誤，略過：%s" % [data.id, "；".join(problems)])
+			return null
+		var station := WeaponGrantStation.new()
+		station.configure(grant, cell)
+		return station
 	if resource is NpcData:
 		var npc := NpcActor.new()
 		npc.configure(resource as NpcData, cell)

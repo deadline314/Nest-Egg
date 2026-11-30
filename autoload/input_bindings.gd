@@ -117,12 +117,14 @@ const FIXED_ACTIONS: Dictionary[StringName, Array] = {
 	&"weapon_slot_2": [[&"key", KEY_2]],
 	&"weapon_slot_3": [[&"key", KEY_3]],
 	&"weapon_slot_4": [[&"key", KEY_4]],
+	&"weapon_slot_5": [[&"key", KEY_5]],
+	&"weapon_slot_6": [[&"key", KEY_6]],
 	&"inventory_prev_tab": [[&"key", KEY_Q], [&"button", JOY_BUTTON_LEFT_SHOULDER]],
 	&"inventory_next_tab": [[&"key", KEY_E], [&"button", JOY_BUTTON_RIGHT_SHOULDER]],
 }
 
 ## 無法被綁定的鍵（Esc 用於取消設定；F 鍵保留給系統／除錯；數字鍵用於直選武器）。
-const RESERVED_CODES: Array[int] = [KEY_ESCAPE, KEY_1, KEY_2, KEY_3, KEY_4, KEY_F1, KEY_F2, KEY_F3, KEY_F4,
+const RESERVED_CODES: Array[int] = [KEY_ESCAPE, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_F1, KEY_F2, KEY_F3, KEY_F4,
 	KEY_F5, KEY_F6, KEY_F7, KEY_F8, KEY_F9, KEY_F10, KEY_F11, KEY_F12]
 
 const BINDING_MESSAGES := {

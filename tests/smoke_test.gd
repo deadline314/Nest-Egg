@@ -1060,7 +1060,7 @@ func _test_inventory() -> void:
 
 	# 武器分頁：四個欄位、手上武器標記、選另一把並確認後換成手上武器。
 	var weapons: WeaponsPage = inventory._pages[0]
-	_check(weapons._entries.size() == Loadout.MAX_SLOTS, "weapons tab lists every slot")
+	_check(weapons._entries.size() == Loadout.slot_limit(), "weapons tab lists every slot")
 	_check(weapons._entries[player.loadout.active_slot].badge == "手上", "active weapon is marked")
 	_check(weapons._entries[3].dimmed and weapons._entries[3].action_label.is_empty(), "empty slot is dimmed and has no action")
 	weapons._select(0)

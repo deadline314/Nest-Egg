@@ -22,6 +22,11 @@ const PLAYER_BOX := Rect2(-12, -60, 24, 62)
 const SELECT_TIME := 0.1
 const NAME_FLASH_TIME := 0.25
 const ROW_GAP := 2
+## 拿到新武器（NE-433）：那一列的外框與名稱亮起再退回，旁邊一句操作提示停留幾秒後淡出。
+const ANNOUNCE_TIME := 0.6
+const HINT_TIME := 4.0
+const HINT_FADE := 0.5
+const HINT_GAP := 6.0
 
 var _rows: Array[_Row] = []
 var _player_ref := PlayerRef.new()
@@ -32,12 +37,22 @@ var _select_target := 0.0
 var _name_flash := 0.0
 var _select_tween: Tween
 static var _select_box: ChamferBox
+var _announce_slot := -1
+## 新武器那一列亮起的程度（1 → 0）與提示剩下的秒數。
+var _announce := 0.0
+var _hint_text := ""
+var _hint_left := 0.0
+
+
+## 排 rows 列時整條武器欄的高度。
+static func height_for(rows: int) -> float:
+	return rows * ROW_SIZE.y + maxi(0, rows - 1) * ROW_GAP
 
 
 func _ready() -> void:
 	add_theme_constant_override(&"separation", ROW_GAP)
 	mouse_filter = Control.MOUSE_FILTER_PASS
-	for slot in Loadout.MAX_SLOTS:
+	for slot in Loadout.slot_limit():
 		var row := _Row.new()
 		row.slot = slot
 		add_child(row)
@@ -45,6 +60,12 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if _announce > 0.0 or _hint_left > 0.0:
+		_announce = maxf(0.0, _announce - delta / ANNOUNCE_TIME)
+		_hint_left = maxf(0.0, _hint_left - delta)
+		queue_redraw()
+		if _announce_slot >= 0 and _announce_slot < _rows.size():
+			_rows[_announce_slot].queue_redraw()
 	var target := 1.0
 	var player := _player_ref.get_player(get_tree())
 	if player != null and is_visible_in_tree():
@@ -54,6 +75,27 @@ func _process(delta: float) -> void:
 		if box.intersects(get_global_rect()):
 			target = MAKE_WAY_ALPHA
 	modulate.a = move_toward(modulate.a, target, delta * MAKE_WAY_SPEED)
+
+
+## 拿到一把新武器：slot 那一列亮起，hint（可用 {動作} 佔位符）在那一列旁邊停留幾秒。不停住遊戲、不蓋畫面中央。
+func announce(slot: int, hint := "") -> void:
+	if slot < 0 or slot >= _rows.size():
+		return
+	_announce_slot = slot
+	_announce = 1.0
+	_hint_text = InputBindings.format(hint) if not hint.is_empty() else ""
+	_hint_left = HINT_TIME if not _hint_text.is_empty() else 0.0
+	queue_redraw()
+	_rows[slot].queue_redraw()
+
+
+## 新武器的亮起與提示是否還在（測試與截圖用）。
+func is_announcing() -> bool:
+	return _announce > 0.0 or _hint_left > 0.0
+
+
+func hint_text() -> String:
+	return _hint_text if _hint_left > 0.0 else ""
 
 
 ## 目前是否在讓位（測試與截圖用）。
@@ -119,13 +161,34 @@ func is_selection_moving() -> bool:
 
 
 func _draw() -> void:
-	if _active_slot < 0:
+	if _active_slot >= 0:
+		if _select_box == null:
+			_select_box = ChamferBox.make(Color(Palette.UI_PANEL_HI, 0.85), Palette.CYAN_DIM, 3)
+		var rect := Rect2(0.0, _select_y, size.x, ROW_SIZE.y)
+		_select_box.draw(get_canvas_item(), rect)
+		draw_rect(Rect2(0.0, _select_y + 3.0, 2.0, ROW_SIZE.y - 6.0), Palette.CYAN)
+	_draw_announce()
+
+
+func _draw_announce() -> void:
+	if _announce_slot < 0 or _announce_slot >= _rows.size():
 		return
-	if _select_box == null:
-		_select_box = ChamferBox.make(Color(Palette.UI_PANEL_HI, 0.85), Palette.CYAN_DIM, 3)
-	var rect := Rect2(0.0, _select_y, size.x, ROW_SIZE.y)
-	_select_box.draw(get_canvas_item(), rect)
-	draw_rect(Rect2(0.0, _select_y + 3.0, 2.0, ROW_SIZE.y - 6.0), Palette.CYAN)
+	var top := float(_announce_slot) * (ROW_SIZE.y + ROW_GAP)
+	if _announce > 0.0:
+		# 「減少動態」時不漸變：整段維持亮起，時間到才收掉。
+		var glow := 1.0 if Settings.get_reduce_ui_motion() else _announce
+		draw_rect(Rect2(0.0, top, size.x, ROW_SIZE.y), Color(Palette.CYAN.lightened(0.4), 0.9 * glow), false, 1.0)
+	if _hint_text.is_empty() or _hint_left <= 0.0:
+		return
+	var alpha := clampf(_hint_left / HINT_FADE, 0.0, 1.0) if not Settings.get_reduce_ui_motion() else 1.0
+	var font := UiKit.font()
+	var width := font.get_string_size(_hint_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY).x
+	var box := Rect2(size.x + HINT_GAP, top, width + 12.0, ROW_SIZE.y)
+	# 底與外框跟著文字一起淡出（不用共用樣式盒，才能逐格調透明度）。
+	draw_rect(box, Color(Palette.UI_PANEL, 0.85 * alpha))
+	draw_rect(box, Color(Palette.CYAN_DIM, alpha), false, 1.0)
+	draw_rect(Rect2(box.position.x, box.position.y + 3.0, 2.0, ROW_SIZE.y - 6.0), Color(Palette.CYAN, alpha))
+	draw_string(font, box.position + Vector2(6.0, 13.0), _hint_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, Color(Palette.UI_TEXT, alpha))
 
 
 func row_count() -> int:
@@ -181,5 +244,8 @@ class _Row:
 			var bar := get_parent() as WeaponBar
 			if bar != null and bar._name_flash > 0.0:
 				color = color.lerp(Palette.WHITE, bar._name_flash)
+		var owner_bar := get_parent() as WeaponBar
+		if owner_bar != null and owner_bar._announce_slot == slot and owner_bar._announce > 0.0:
+			color = color.lerp(Palette.WHITE, owner_bar._announce)
 		draw_string(font, Vector2(54, 13), weapon.short_name_for(Story.language),
 				HORIZONTAL_ALIGNMENT_LEFT, 70, UiKit.FS_BODY, color)
