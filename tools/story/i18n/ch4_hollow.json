@@ -15,7 +15,7 @@
   "ja": "持っていくのは写しだけよ。原本は診療所にあるから、一枚なくなったとは言わせない。",
   "en": "I'm only taking copies. The originals are at the clinic, so they can't say a page went missing."
  },
- "我把袋子放門邊。回來記得把濕的東西掛起來。": {
+ "我把袋子放門邊。回來記得把濕的東西掛起來喔。": {
   "ja": "袋は戸口に置いとくよ。帰ったら濡れた物はちゃんと掛けておきな。",
   "en": "I'll put the bag by the door. Hang anything wet when you get home, all right?"
  },
@@ -27,17 +27,17 @@
   "ja": "ここは長い間ケアが必要な人の療養病棟。棠が暮らしてる。私の連れ合いだよ。",
   "en": "This is the care ward for people who need long-term support. Linden lives here. She's my partner."
  },
- "回執只寫批次。我給櫃檯看這張，妳的訪客簿不用翻給我。": {
-  "ja": "受領証には対象の番号しかない。受付にはこれを見せるね。面会簿は見せなくていいよ。",
-  "en": "The receipt only gives a batch number. I'll show that at the desk. You can keep the guest book to yourself."
+ "回執上只有批次。我給櫃檯看這張就好，妳的訪客簿不用翻給我。": {
+  "ja": "受領証には番号しかない。受付にはこれを見せるだけでいい。面会簿は見せなくていいよ。",
+  "en": "The receipt only has a batch number. I'll show the desk this, that's all. You don't need to open your guest book for me."
  },
  "等她問妳是誰，再照妳自己的名字答就好。": {
   "ja": "誰かと聞かれたら、自分の名前をそのまま伝えて。",
   "en": "If she asks who you are, just give her your own name."
  },
- "上週妳提到的備份，我在這裡沒問人。病房的帳和訪客資料分開放。": {
-  "ja": "先週話してくれたバックアップの件は、ここでは誰にも聞いてないよ。病棟の記録と面会者の情報は別に保管してる。",
-  "en": "I haven't asked anyone here about the backup you mentioned last week. The ward records are kept apart from visitor details."
+ "上週妳提到的那份備份，我沒在這裡問人。病房的帳跟訪客資料是分開放的。": {
+  "ja": "先週話してくれたバックアップの件は、ここでは誰にも聞いてないよ。病棟の記録と面会者の情報は別にしてある。",
+  "en": "I haven't asked anyone here about the backup you mentioned last week. The ward's accounts are kept apart from visitor records."
  },
  "我在屋頂說過週日要留給一個人，那個人就是她。": {
   "ja": "屋上で日曜はある人のために空けてるって言ったよね。あの人のことだよ。",
@@ -51,7 +51,7 @@
   "ja": "面会簿に署名する。",
   "en": "Sign in for the visit."
  },
- "簽好後開啟病房內門。": {
+ "簽好後，病房的內門會打開。": {
   "ja": "署名すると病棟の内扉が開く。",
   "en": "Signing in opens the ward door."
  },
@@ -79,17 +79,17 @@
   "ja": "私は凛。転院のことを調べてるの。枕元の棚にある公開用の受取票を借りてもいい？",
   "en": "I'm Rin. I'm looking into the referrals. Could I borrow the public slip from your bedside cabinet?"
  },
- "它收在下層。護士把開法放在走廊和窗邊，妳可以去看。": {
-  "ja": "下の段に入ってる。廊下と窓のそばに看護師さんが開け方を残してくれたから、見てきていいよ。",
-  "en": "It's in the bottom drawer. The nurses left instructions in the hall and by the window."
+ "它收在下層。護士在走廊跟窗邊留了開法，妳可以去看看。": {
+  "ja": "下の段に入ってる。廊下と窓のそばに看護師さんが開け方を残してくれたから、見てきて。",
+  "en": "It's in the bottom drawer. The nurses left how to open it in the hall and by the window. Go take a look."
  },
  "公用的紙放在下層，上層放的是我自己的東西。": {
   "ja": "公開用の紙は下の段よ。上の段には私の物が入ってるの。",
   "en": "The public form is in the bottom drawer. I keep my things in the top one."
  },
- "先去雨窗旁問棠，確認她願意借出取件聯。": {
-  "ja": "窓辺の棠に、受取票を借りていいか先に聞こう。",
-  "en": "I should ask Linden by the window if I can borrow it."
+ "先去雨窗旁邊問棠，看她肯不肯借取件聯。": {
+  "ja": "まず雨の窓辺で棠に、受取票を貸してくれるか聞いてみる。",
+  "en": "I'll go ask Linden by the rain window whether she'll lend me the collection slip."
  },
  "先敲靠床的桌緣三下，再等提示燈亮。": {
   "ja": "まずベッド側の机の縁を三回たたき、ランプが点くまでお待ちください。",
@@ -99,25 +99,25 @@
   "ja": "机のランプが点いたら、集音ボタンを押して短い旋律を口ずさんでください。",
   "en": "Once the table light comes on, use the voice button to hum a short tune."
  },
- "先去走廊的顯示屏看桌緣示範。": {
-  "ja": "先に廊下の画面で、机のたたき方を見よう。",
-  "en": "I'll check the tapping demonstration on the hall screen first."
+ "走廊的顯示屏還有桌緣示範，我先去看。": {
+  "ja": "廊下の画面に机の縁の見本がある。先にそれを見てくる。",
+  "en": "There's a table-edge demonstration on the hall screen. I'll go look first."
  },
  "窗邊上層還有一段收音示範，我先去看。": {
   "ja": "窓際の上段に集音の見本もある。先に見ておこう。",
   "en": "There's another demonstration on the platform by the window. I'll check it first."
  },
- "櫃子等兩個訊號，我先照示範做一次。": {
-  "ja": "棚は二つの信号を待ってる。見本どおりにやってみよう。",
-  "en": "The cabinet needs two signals. I'll follow the instructions."
+ "櫃子要收到兩個訊號才會開，我照示範做一次。": {
+  "ja": "棚は信号を二つ受け取らないと開かない。見本どおりにやってみる。",
+  "en": "The cabinet won't open until it gets two signals. I'll do it the way the demonstration showed."
  },
  "先敲三下，燈亮後再按收音鍵。": {
   "ja": "三回たたき、点灯したら集音ボタンを押す。",
   "en": "Tap three times, then use the voice button."
  },
- "依桌緣與收音示範的順序。": {
+ "照桌緣和收音兩段示範的順序。": {
   "ja": "机と集音の見本どおりに操作する。",
-  "en": "Follow both demonstrations in order."
+  "en": "Follow the order of the desk and voice demonstrations."
  },
  "先按收音鍵，再敲桌緣。": {
   "ja": "集音ボタンを押してから机をたたく。",
@@ -135,7 +135,7 @@
   "ja": "打音を一度だけ送る。",
   "en": "Send a single tap."
  },
- "先把櫃門留著。": {
+ "先不動櫃子。": {
   "ja": "今は棚をそのままにする。",
   "en": "Leave the cabinet alone for now."
  },
@@ -143,9 +143,9 @@
   "ja": "どちらの見本も見直せる。",
   "en": "Both demonstrations can be replayed."
  },
- "提示燈熄了。櫃子會等我重新輸入。": {
-  "ja": "ランプが消えた。もう一度入力できる。",
-  "en": "The light went out. I can enter it again."
+ "提示燈熄了，櫃子在等我重來。": {
+  "ja": "表示灯が消えた。棚はやり直すのを待ってる。",
+  "en": "The indicator went out. The cabinet's waiting for me to try again."
  },
  "我先敲桌緣三下，等燈亮再按收音鍵。": {
   "ja": "机の縁を三回たたいて、点灯したら集音ボタンを押す。",
@@ -159,9 +159,9 @@
   "ja": "受取先は旧工場。患者の名前は書かれていない。",
   "en": "The old factory handles collection. There are no patient names here."
  },
- "公用的取件聯已收進筆記。上層的東西留給棠。": {
-  "ja": "公開用の票は手帳に入れた。上の段は棠の物だから触らない。",
-  "en": "The public slip is in my notes. I'll leave the top drawer for Linden."
+ "公用的取件聯我收好了。上層是棠的東西，我不動。": {
+  "ja": "公開用の受取票はしまった。上の段は棠のものだから、触らない。",
+  "en": "I've got the public collection slip. The top drawer is Linden's. I'm leaving it alone."
  },
  "內廊門已解鎖，訪客可以從這條路回外櫃檯。": {
   "ja": "内廊下の扉が解錠されました。面会者はここから受付に戻れます。",
@@ -199,9 +199,9 @@
   "ja": "枕元の棚を開けて受取票を取る",
   "en": "Open the cabinet and take the slip"
  },
- "棠同意借出公用聯，護士留下了兩段開櫃示範。": {
-  "ja": "棠は公開用の票を貸してくれる。看護師が棚の開け方を二か所に残した。",
-  "en": "Linden agreed to lend the slip. The nurses left two demonstrations for the cabinet."
+ "棠同意借出公用的取件聯，護士留下了兩段開櫃示範。": {
+  "ja": "棠は公開用の受取票を貸してくれる。看護師が棚の開け方の見本を二つ残した。",
+  "en": "Linden agreed to lend the public collection slip. The nurses left two demonstrations for opening the cabinet."
  },
  "取件聯會指向月報十七批次的轉介去向。": {
   "ja": "受取票に月報十七の対象が移された先が記されている。",
@@ -223,31 +223,31 @@
   "en": "End of Chapter Four: Hollow Shell",
   "ja": "第四章　空の器　完"
  },
- "回當舖查清倉庫原帳留下的問題。": {
-  "en": "Return to the pawnshop to follow up on the original ledger.",
-  "ja": "質屋に戻り、原本の帳簿に残った疑問を確かめる。"
+ "回當舖查清舊廠原帳留下的問題。": {
+  "en": "Return to the pawnshop to follow up on what the factory ledger left open.",
+  "ja": "質屋に戻り、旧工場の原簿に残った疑問を確かめる。"
  },
  "這張取件聯少了接收人，怎麼知道是哪一箱？": {
   "ja": "この受取票に受取人がない。どの箱か、どうやって見分ける？",
   "en": "The slip has no recipient. How do we tell which crate is ours?"
  },
- "班表還在牆上。妳拿批次核對，先找給病房的那格。": {
-  "ja": "当番表はまだ壁にあるわ。番号を照らし合わせて、病棟の欄を探して。",
-  "en": "The shift list is still on the wall. Match the batch, then find the entry for the ward."
+ "側門牆上還貼著班表。妳拿批次去對，先找標給病房的那一格。": {
+  "ja": "通用口の壁に当番表がまだ貼ってあるわ。番号を照らし合わせて、病棟宛ての欄を先に探して。",
+  "en": "The shift list is still up on the wall by the side door. Match the batch, and look for the entry marked for the ward first."
  },
- "對倉儲例行送件的十九批。": {
+ "核對倉儲例行送件的十九批次。": {
   "ja": "倉庫への定期便、第十九組と照合する。",
   "en": "Match batch nineteen for routine storage."
  },
- "班表列為一般倉儲。": {
+ "班表上把它列為一般倉儲。": {
   "ja": "当番表では一般倉庫向けになっている。",
   "en": "The shift list labels it as general storage."
  },
- "對月報十七的轉介批次。": {
+ "核對月報十七的轉介批次。": {
   "ja": "月報十七の転院分と照合する。",
   "en": "Match the referral batch from report seventeen."
  },
- "取件聯寫的是這批。": {
+ "取件聯上寫的是這一批。": {
   "ja": "受取票に載っているのはこの組。",
   "en": "The collection slip lists this batch."
  },
@@ -255,37 +255,37 @@
   "ja": "今は書類をしまう。",
   "en": "Put the papers away for now."
  },
- "可以稍後重來核對。": {
+ "之後可以再回來核對。": {
   "ja": "あとで戻って照合できる。",
   "en": "You can return to check the list later."
  },
- "那格是一般倉儲。我需要找病房的轉介箱。": {
-  "ja": "それは一般倉庫向けだ。病棟の移送箱を探さないと。",
-  "en": "That's general storage. I need the ward's referral crate."
+ "那格是一般倉儲，我要找的是病房的轉介箱。": {
+  "ja": "それは一般倉庫向けだ。探してるのは病棟の移送箱。",
+  "en": "That's general storage. I'm looking for the ward's referral crate."
  },
  "同一批次也寫在班表上。這才是接病房貨的門。": {
   "ja": "同じ番号が当番表にもある。ここが病棟の荷物を受ける入口だ。",
   "en": "The same batch is on this list. This is the door for the ward delivery."
  },
- "轉介批次已核對。貨門可以通行。": {
-  "ja": "転院分の照合は済んだ。搬入口を通れる。",
-  "en": "The referral batch matches. The loading door is open."
+ "轉介批次對上了，現在可以走貨門。": {
+  "ja": "転院分が合った。これで搬入口を通れる。",
+  "en": "The referral batch matches. I can use the loading door now."
  },
- "維修棘輪已鬆開，這條高架可回外廊。": {
+ "維修棘輪鬆開了，走這條高架可以回到外廊。": {
   "ja": "整備用の留め具が外れました。この足場から外廊下へ戻れます。",
   "en": "The maintenance catch is released. The catwalk leads back outside."
  },
- "棘輪保持鬆開，外廊也可以走這條路。": {
-  "ja": "留め具は外れたままです。外廊下からも通れます。",
-  "en": "The catch stays released. You can use the catwalk from outside too."
+ "棘輪還鬆著，這條高架可以通到外廊。": {
+  "ja": "留め具は外れたままです。この足場は外廊下につながっています。",
+  "en": "The catch is still released. This catwalk connects to the outer corridor."
  },
- "先辨認清掃線，下一段才會進機具工作的範圍。": {
-  "ja": "先に清掃線の位置を確認する。この先は機械が動く区画だ。",
-  "en": "Mark the sweep line first. The next section enters the active machinery floor."
+ "先認清楚清掃線，下一段就是機器在動的地方了。": {
+  "ja": "先に清掃線をよく見てください。次の区画は機械が動いてる所です。",
+  "en": "Get a good look at the sweep line first. The next stretch is where the machines are running."
  },
- "我已標出固定地面，走維修道也能回到外廊。": {
-  "ja": "固定床を記録した。整備用の足場から外廊下に戻れる。",
-  "en": "I've marked the fixed ground. The service catwalk also leads back outside."
+ "固定地面我標好了，走維修道也回得了外廊。": {
+  "ja": "固定の床に印をつけた。整備道からも外廊下に戻れる。",
+  "en": "I've marked the fixed ground. The service path gets me back to the outer corridor too."
  },
  "帶取件聯找舊廠的貨門": {
   "ja": "旧工場の搬入口を探す",
@@ -303,9 +303,9 @@
   "ja": "旧工場の外門で受取票と当番表を照合する。",
   "en": "Match the collection slip to the shift record at the outer door."
  },
- "到裝卸帶確認工作邊界。": {
-  "ja": "荷さばき場で作業区画の境界を確認する。",
-  "en": "Mark the work floor's boundary in the loading bay."
+ "到裝卸帶確認清掃範圍的邊界。": {
+  "ja": "荷さばき場で清掃範囲の境界を確認する。",
+  "en": "Check where the sweep zone ends in the loading bay."
  },
  "找到廠房內可以安全停留的工作臺。": {
   "ja": "工場内の安全な作業台が分かる。",
@@ -315,29 +315,29 @@
   "en": "Two batches share the same time slot. I'll match up the one for the ward.",
   "ja": "同じ時間に二組運ばれている。病棟の分がどれか確かめよう。"
  },
- "天穹換班才清點轉介箱。剛才有人說，停擺的掛鐘旁那扇側門還能進。": {
-  "ja": "天穹が移送箱を数えるのは交代の時よ。止まった掛け時計のそばの通用口は、まだ使えるって聞いたわ。",
-  "en": "Skydome counts the referral crates at shift change. Someone said the side door by the stopped clock still works."
+ "天穹換班的時候才到舊廠清點轉介箱。剛才有人說，停擺掛鐘旁的側門還進得去。": {
+  "ja": "天穹が旧工場で移送箱を数えるのは交代の時だけよ。止まった掛け時計のそばの通用口は、まだ入れるって聞いたわ。",
+  "en": "Skydome only counts the referral crates at the old factory when the shift changes. Someone said the side door by the stopped clock still opens."
  },
  "找到停擺的掛鐘，貨門的班表就在旁邊。": {
   "ja": "止まった掛け時計を探して。搬入口の当番表はその隣にあるわ。",
   "en": "Find the stopped clock. The loading door's shift list is next to it."
  },
- "警示牌外是固定地面，這裡有一張可以停靠的工作臺。": {
-  "ja": "警告板のそばは固定床だ。ここの作業台で止まれる。",
-  "en": "The floor by the warning sign is fixed. I can stop here at the workbench."
+ "警示牌外面是固定地面，這裡還有張工作臺可以靠。": {
+  "ja": "警告板の外側は固定の床だ。ここには寄りかかれる作業台もある。",
+  "en": "Past the warning sign is fixed ground, and there's a workbench here to lean on."
  },
- "先在工作臺確認腳下的地板，再開清掃裝置。": {
-  "ja": "清掃装置を起動する前に、作業台で足元の床を確認する。",
-  "en": "Check the floor at the workbench before starting the sweep."
+ "先在工作臺看清楚腳下的地板，再開清掃裝置。": {
+  "ja": "まず作業台で足元の床を確かめてから、清掃装置を動かす。",
+  "en": "I'll check the floor under me from the workbench before I start the sweeper."
  },
- "只清掉框內的測試箱。沿警示牌外的固定地板走。": {
-  "ja": "枠の中の試験箱だけが消える。警告板のそばの固定床を通って。",
-  "en": "It clears the test crate inside the frame. Stay on the fixed floor by the warning sign."
+ "清掃線只會清掉框裡的測試箱。你沿著警示牌外面的固定地板走就好。": {
+  "ja": "清掃線が消すのは枠の中の試験箱だけです。警告板の外側の固定床を通ってください。",
+  "en": "The sweep only clears the test crate inside the frame. Just stay on the fixed floor outside the warning sign."
  },
- "原位只剩標記，腳下的固定地板還在。": {
-  "ja": "跡だけが残った。足元の固定床はそのままだ。",
-  "en": "There's a mark where it stood. The fixed floor is still under me."
+ "測試箱的位置只剩標記，腳下的地板還在。": {
+  "ja": "試験箱のあった場所には跡だけ。足元の床はそのままだ。",
+  "en": "Only a mark is left where the test crate stood. The floor under me is still here."
  },
  "在固定地面試一次清掃線": {
   "ja": "固定床から清掃線を試運転する",
@@ -363,21 +363,21 @@
   "ja": "私は上から清掃線を見張る。",
   "en": "I'll watch the sweep line from up high."
  },
- "先等她離開黃線，我再過去。": {
-  "ja": "彼女が黄色い線を離れたら渡る。",
-  "en": "I'll cross when she leaves the yellow line."
+ "先等隊長離開黃線，我再過去。": {
+  "ja": "隊長が黄色い線を離れたら渡る。",
+  "en": "I'll cross once the captain leaves the yellow line."
  },
- "黃線內是工作帶。這裡有檢查點，員工門可以返回裝卸帶。": {
-  "ja": "黄色い線の内側は作業帯。ここにはチェックポイントがあり、職員用の扉から荷さばき場に戻れる。",
-  "en": "The work lane is inside the yellow line. There's a checkpoint here, and the staff door leads back to the loading bay."
+ "黃線裡面是工作帶。這裡有檢查點，員工門可以回裝卸帶。": {
+  "ja": "黄色い線の内側が作業帯です。ここにチェックポイントがあって、職員用の扉から荷さばき場に戻れます。",
+  "en": "Inside the yellow line is the work lane. There's a checkpoint here, and the staff door goes back to the loading bay."
  },
- "門栓放了。回裝卸帶可以直接走這條高架。": {
-  "ja": "錠を外した。荷さばき場へはこの足場から直接戻れる。",
-  "en": "The latch is free. This catwalk goes straight to the loading bay."
+ "門栓放開了，回裝卸帶直接走這條高架就好。": {
+  "ja": "留め金を外した。荷さばき場へはこの足場からそのまま戻れる。",
+  "en": "The catch is open. I can take this catwalk straight back to the loading bay."
  },
- "員工門通往裝卸帶的上層。": {
-  "ja": "職員用の扉は荷さばき場の上段につながっている。",
-  "en": "The staff door leads to the upper loading bay."
+ "員工門通到裝卸帶的上層。": {
+  "ja": "職員用の扉は荷さばき場の上の段に通じてる。",
+  "en": "The staff door leads to the upper level of the loading bay."
  },
  "穿過接線廊抵達安全臺": {
   "ja": "配線通路を通って安全台へ",
@@ -399,21 +399,21 @@
   "ja": "白線は先に下段を、反対側では上段を掃く。白い枠が見えたら別の段を通って。",
   "en": "The white line sweeps the lower floor, then the catwalk at the far end. Change levels when you see a white frame."
  },
- "這裡讀得到原帳的路徑。工作廊在前面。": {
-  "ja": "ここで原簿への経路が分かる。作業廊はこの先だ。",
-  "en": "This shows the way to the original ledger. The work corridor is ahead."
+ "從這裡的讀數看得出原帳在哪，工作廊就在前面。": {
+  "ja": "ここの数値で原簿の場所が分かる。作業廊はすぐ先だ。",
+  "en": "The readings here show where the original ledger is. The work corridor is just ahead."
  },
- "離開白框的範圍，固定路面還能通行。": {
-  "ja": "白い枠の外なら、固定の通路をまだ通れる。",
-  "en": "The permanent route is clear outside the white frame."
+ "出了白框，固定的路面還能走。": {
+  "ja": "白い枠を出れば、固定の通路はまだ通れる。",
+  "en": "Once I'm out of the white frame, the fixed path is still walkable."
  },
  "通過清理工作帶": {
   "ja": "清掃作業帯を通過する",
   "en": "Cross the sweep work lane"
  },
- "白線會掃過測試箱和高架。可沿固定工作臺等待，也可以換層。": {
-  "ja": "白線は試験箱と上段を掃く。固定台で待つか、別の段を通る。",
-  "en": "The white line sweeps the test cover and the catwalk. Wait on a fixed platform or change levels."
+ "白線會掃過測試箱和高架。可以在固定的工作臺旁等待，也可以換到另一層。": {
+  "ja": "白線は試験箱と上段を掃く。固定の作業台のそばで待つか、別の段に移る。",
+  "en": "The white line sweeps the test crate and the catwalk. Wait beside a fixed workbench, or switch to the other level."
  },
  "在工作帶另一端查到通往原帳的路徑。": {
   "ja": "作業帯の反対側で、原簿への経路を確認する。",
@@ -435,9 +435,9 @@
   "en": "The original ledger is upstairs. Look for yourself.",
   "ja": "原簿は上にある。自分の目で見て。"
  },
- "她退到工作廊裡了。辦公室的門現在解鎖。": {
-  "en": "She withdrew into the work corridor. The office door is unlocked.",
-  "ja": "隊長は作業廊の奥へ退いた。事務室の扉が開いた。"
+ "清理隊長退進工作廊了。辦公室的門開了。": {
+  "en": "The cleanup captain's pulled back into the work corridor. The office door is open.",
+  "ja": "清掃隊長は作業廊に退きました。事務室の扉が開きました。"
  },
  "我先帶原帳出去。": {
   "en": "I'll take the original ledger out first.",
@@ -447,31 +447,31 @@
   "en": "Open the original ledger office",
   "ja": "原簿の事務室を開ける"
  },
- "清理隊長守在前方工作廊。鷺看著固定欄杆和清掃線。": {
-  "en": "The cleanup captain holds the gallery ahead. Egret watches the railing and the sweep line.",
-  "ja": "前方の作業廊を清掃隊長が守っている。鷺は固定の手すりと清掃線を見張る。"
+ "清理隊長守在前方的工作廊。鷺會在高處看著固定欄杆和清掃線。": {
+  "en": "The cleanup captain holds the gallery ahead. Egret watches the railing and the sweep line from above.",
+  "ja": "前方の作業廊を清掃隊長が守っている。鷺は高い所から固定の手すりと清掃線を見張る。"
  },
- "清理隊長撤離，辦公室開門。": {
-  "en": "The cleanup captain withdraws and the office unlocks.",
-  "ja": "清掃隊長が退き、事務室の扉が開く。"
+ "清理隊長撤離後，辦公室的門會打開。": {
+  "en": "Once the cleanup captain withdraws, the office door opens.",
+  "ja": "清掃隊長が退くと、事務室の扉が開く。"
  },
  "通過清掃工作廊，打開辦公室。": {
   "en": "Cross the cleanup gallery and open the office.",
   "ja": "清掃作業廊を通り、事務室を開ける。"
  },
- "封面寫了十七批次。取件聯上的編號跟這張一樣。": {
-  "ja": "表紙は第十七便。引取票にある番号と同じね。",
-  "en": "The cover says Batch Seventeen. That matches the number on the collection slip."
+ "封面寫著十七批次，跟取件聯上的編號一樣。": {
+  "ja": "表紙は第十七便。引取票の番号と同じだ。",
+  "en": "The cover says Batch Seventeen. Same number as the collection slip."
  },
- "帳本留在辦公室。先展開取件聯上的那一頁。": {
-  "ja": "帳簿は事務室に置いたままでいい。引取票のページを開いて。",
-  "en": "Leave the ledger in the office. Open the page named on the collection slip."
+ "帳本要留在辦公室。先翻開取件聯上寫的那一頁。": {
+  "ja": "帳簿は事務室から持ち出せません。まず引取票にあるページを開いてください。",
+  "en": "The ledger has to stay in the office. Open the page named on the collection slip first."
  },
- "對照取件聯，展開原帳。": {
+ "對照取件聯，翻開原帳。": {
   "ja": "引取票と照合して原簿を開く。",
   "en": "Match the collection slip and open the original ledger."
  },
- "查看同批原始紀錄。": {
+ "查看同一批次的原始紀錄。": {
   "ja": "同じ便の原記録を読む。",
   "en": "Read the original record for this batch."
  },
@@ -483,9 +483,9 @@
   "ja": "引取票は荷物に残る。",
   "en": "The collection slip stays in your inventory."
  },
- "先拿病房的取件聯，才知道原帳裡是哪一批。": {
-  "ja": "先に病棟の引取票が必要ね。どの便か照合できるように。",
-  "en": "I need the ward's collection slip to identify the batch."
+ "沒有病房的取件聯，我不知道原帳裡是哪一批。": {
+  "ja": "病棟の受取票がないと、原簿のどの便か分からない。",
+  "en": "Without the ward's collection slip, I don't know which batch in the ledger it is."
  },
  "受錨者是我，付這筆的人欄位卻遮住了。": {
   "ja": "錨を受けるのは私ね。この分を払った人の欄には黒線が引いてある。",
@@ -527,9 +527,9 @@
   "ja": "事務室で原簿を保存する",
   "en": "Save the ledger in the office"
  },
- "廠房裡保留了十七批次的原頁，可以拿病房的取件聯核對。": {
-  "ja": "工場には第十七便の原本が残っている。病棟の引取票と照合できる。",
-  "en": "The factory kept the original page for Batch Seventeen. The ward's collection slip identifies it."
+ "舊廠房裡留著月報十七批次的原始帳頁，可以拿病房的取件聯來核對。": {
+  "ja": "旧工場には月報十七の便の原本が残っている。病棟の引取票と照合できる。",
+  "en": "The old factory kept the original ledger pages for Report Seventeen's batch. Check them against the ward's collection slip."
  },
  "把原帳副本帶在身上。": {
   "ja": "原簿の写しを手元に持つ。",
@@ -543,9 +543,9 @@
   "ja": "帳簿の前で、このページの写しを保存する。",
   "en": "Save a copy of this page at the ledger."
  },
- "盤帶盒寫著第三十一版。這卷用來試錄天穹電話亭的標語。": {
-  "ja": "テープ箱には第31版とある。このテープは天穹の電話ボックスの標語を試し録りしたものだ。",
-  "en": "The reel box says Version 31. This is a test recording of the Skydome phone booth slogan."
+ "盤帶盒上寫著第三十一版，是拿來試錄天穹電話亭標語的。": {
+  "ja": "テープ箱には第31版とある。天穹の電話ボックスの標語を試し録りしたものです。",
+  "en": "The reel box says Version 31. It was used to test-record the Skydome phone booth slogan."
  },
  "只記下盤帶版號。": {
   "ja": "テープの版番号だけ控える。",
@@ -559,7 +559,7 @@
   "ja": "第31版の字幕を再生する。",
   "en": "Play the Version 31 subtitles."
  },
- "播完會留存逐字稿。": {
+ "播完會留下逐字稿。": {
   "ja": "再生後に文字起こしが残る。",
   "en": "Finish playback to keep the transcript."
  },
@@ -579,9 +579,9 @@
   "ja": "あとで戻って確認できる。",
   "en": "You can return and play it later."
  },
- "這台電台能播放記下的盤帶字幕，也保留護理收音示範。": {
-  "ja": "この無線機で控えた版の字幕を見られる。看護用の録音手順も残っている。",
-  "en": "This radio can show subtitles for the reel you logged. The ward's recording demonstration is still available."
+ "這台電台能播你記下版號的那卷，護理員的收音示範也還在。": {
+  "ja": "この無線機で、版番号を控えたテープを再生できます。看護師の集音の手順も残ってます。",
+  "en": "This radio can play the reel whose version you logged. The nurses' recording demonstration is still on it too."
  },
  "再看原本的收音示範。": {
   "ja": "元の録音手順をもう一度確認する。",
@@ -591,17 +591,17 @@
   "ja": "ベッド脇の収納を開ける録音手順を見直す。",
   "en": "Review the recording step for the bedside locker."
  },
- "版號已記下。回病房後，還可以用雨窗旁的床邊電台補聽。": {
-  "ja": "版番号を控えた。病棟に戻ったら、雨の窓辺にあるベッド脇の無線機でも確認できる。",
-  "en": "I've noted the version. I can play it on the ward's bedside radio by the rain-streaked window."
+ "版號記下了。回病房以後，雨窗旁的床邊電台也能聽。": {
+  "ja": "版番号を控えた。病棟に戻れば、雨の窓辺のベッド脇の無線機でも聞ける。",
+  "en": "I've noted the version. Back at the ward, the bedside radio by the rain window can play it too."
  },
  "今天也可以重新開始。汐聽得見我的聲音嗎？": {
   "ja": "今日もやり直せる。汐、私の声は聞こえる？",
   "en": "You can start again today. Xi, can you hear my voice?"
  },
- "後半句沒有上架。我把它和版號一起留存。": {
-  "ja": "後半は公開されていない。版番号と一緒に残しておく。",
-  "en": "That last line was never published. I'll save it with the version number."
+ "後半句一直沒有播出去。我把它跟版號一起存起來。": {
+  "ja": "後半は一度も放送されてません。版番号と一緒に保存しておきます。",
+  "en": "The second half never aired. I'll save it with the version number."
  },
  "這個名字先只寫在錄音下面。": {
   "ja": "この名前は、今は録音の記録だけに書いておく。",
@@ -691,9 +691,9 @@
   "ja": "電話ボックスの「おかえり」は、十二歳のときに録ったんだ。新しいのは明日からって言われた。",
   "en": "I was twelve when I recorded the booth's ‘welcome back.’ They said the new one would go live tomorrow."
  },
- "我這一路都還聽得到你那一條。": {
-  "ja": "ここまでずっと、君が録ったのを聞いてきた。",
-  "en": "I've heard your take all along the way."
+ "我一路上都還聽得到你錄的那句。": {
+  "ja": "ここまでずっと、君が録ったあの一言を聞いてきた。",
+  "en": "I've been hearing the line you recorded all the way here."
  },
  "我每次去問，他們都說明天。今天終端連我的錄音都沒播。": {
   "ja": "聞くたびに、明日だって。今日は端末が僕の録音すら流さなかった。",
@@ -703,9 +703,9 @@
   "ja": "私に何をしてほしい？",
   "en": "What do you need me to do?"
  },
- "如果妳願意再去一趟病房，可以替我把話筒放到我媽床邊嗎？我想錄一句現在的聲音。": {
-  "ja": "病棟にもう一度行くなら、母さんの枕元にマイクを置いてくれない？ 今の声でひと言、残したいんだ。",
-  "en": "If you're going back to the ward, could you put a microphone by my mum's bed? I want to leave her a few words in my voice as it is now."
+ "妳要是還會去病房……能幫我把話筒放到我媽床邊嗎？我想錄一句現在的聲音。": {
+  "ja": "病棟にまた行くなら……マイクを母さんのベッドのそばに置いてもらえますか。今の声で一言、録りたいんです。",
+  "en": "If you're going back to the ward... could you put the mic by my mom's bed? I want to record something in the voice I have now."
  },
  "帶話筒去病房。": {
   "ja": "マイクを病棟に持っていく。",
@@ -715,13 +715,13 @@
   "ja": "側窓のベッドは病棟の東端にある。",
   "en": "The bed by the side window is at the east end of the ward."
  },
- "等回去探房再帶。": {
+ "等下次回病房再帶去。": {
   "ja": "次にお見舞いに行くときに持っていく。",
-  "en": "Pick it up on the next ward visit."
+  "en": "Bring it on the next ward visit."
  },
- "話筒可以留在屋頂收訊箱。": {
-  "ja": "マイクは屋上の受信ボックスに置いておける。",
-  "en": "You can leave the microphone by the rooftop receiver."
+ "話筒可以先留在屋頂的收訊箱。": {
+  "ja": "マイクはひとまず屋上の受信ボックスに置いておける。",
+  "en": "The microphone can stay in the rooftop receiver box for now."
  },
  "話筒我帶著。我會放到側窗那張床旁邊。": {
   "ja": "マイクは預かる。側窓のベッドのそばに置くよ。",
@@ -755,9 +755,9 @@
   "ja": "屋上で灯の今の声を聞く",
   "en": "Hear Wick's voice on the rooftop"
  },
- "原帳辦公室的維修樓梯通到舊廠屋頂，天線收得到燈的通訊。": {
-  "ja": "原簿の事務室にある整備階段から旧工場の屋上へ。アンテナで灯の通信を受信できる。",
-  "en": "The service stairs in the ledger office lead to the old factory rooftop. The antennas can pick up Wick's signal."
+ "原帳辦公室的維修樓梯通到舊廠屋頂，那裡的天線收得到燈的通訊。": {
+  "ja": "原簿の事務室にある整備階段から旧工場の屋上へ。屋上のアンテナで灯の通信を受信できる。",
+  "en": "The service stairs in the ledger office lead to the old factory rooftop. The antennas up there can pick up Wick's signal."
  },
  "聽到電話亭那段舊錄音的來歷。": {
   "ja": "電話ボックスの古い録音の由来を聞く。",
@@ -771,7 +771,7 @@
   "ja": "灯のマイクを母親の枕元に届ける",
   "en": "Bring Wick's microphone to his mother's bedside"
  },
- "燈想留下一段現在的聲音。公用病房最東邊有一張他的母親使用的床位。": {
+ "燈想留下一段現在的聲音。公用病房最東邊的那張床，是他母親的床位。": {
   "ja": "灯は今の声で母親に伝言を残したい。母親のベッドは療養病棟の東端にある。",
   "en": "Wick wants to leave his mother a message in his present voice. Her bed is at the far east end of the care ward."
  },
@@ -811,9 +811,9 @@
   "ja": "帳簿を持って帰った。",
   "en": "I brought the ledger back."
  },
- "原帳還在。明天再仔細看看店裡的標籤跟帳冊。": {
-  "ja": "元帳はある。明日、店の札と帳簿をもう少しよく見てみよう。",
-  "en": "I still have the ledger. Tomorrow I’ll take a closer look at the tags and books in here."
+ "原帳還在我身上。明天再好好看看店裡的標籤跟帳冊。": {
+  "ja": "元帳はまだ手元にある。明日、店の札と帳簿をちゃんと見てみよう。",
+  "en": "I still have the ledger with me. Tomorrow I'll take a good look at the tags and books in here."
  },
  "把原帳帶回當舖": {
   "ja": "元帳を質屋に持ち帰る",
@@ -839,15 +839,15 @@
   "ja": "同じ紙の下のほうに、同じ言葉がもう一度書いてある。字は少し傾いている。",
   "en": "Further down the same sheet, the same words are written again, the letters more crooked."
  },
- "上週日貨梯泡水，我差點趕不上交班；今天總算準時。": {
-  "ja": "先週の日曜は貨物エレベーターが水に浸かって、引き継ぎに遅れるところでした。今日はやっと時間どおりです。",
+ "上週日貨梯泡水，我差點趕不上交班。今天總算準時了。": {
+  "ja": "先週の日曜は貨物エレベーターが水に浸かって、交代に遅れるところだった。今日はやっと間に合った。",
   "en": "Last Sunday the freight lift flooded and I nearly missed my shift. Today I'm finally on time."
  },
  "病房裡床頭燈是暖色的那幾床，才可以探訪。": {
   "ja": "病室では、枕元の灯りが暖かい色のベッドだけ面会できます。",
   "en": "In the ward, only the beds with a warm bedside lamp are open to visitors."
  },
- "床上的人不想見人呢？": {
+ "如果床上的人不想見人呢？": {
   "ja": "ベッドの人が誰にも会いたくなかったら？",
   "en": "And if the person in the bed doesn't want visitors?"
  },

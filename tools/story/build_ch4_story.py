@@ -22,7 +22,7 @@ CHAPTER_INFO = {
     "title": "第四章　空殼",
     "subtitle": "夾層安養病房",
     "end_title": "第四章　空殼　完",
-    "teaser": "回當舖查清倉庫原帳留下的問題。",
+    "teaser": "回當舖查清舊廠原帳留下的問題。",
 }
 DOCUMENT = "ch4_ward_collection_slip"
 WRAPPED = "ch4_documents_wrapped"
@@ -52,7 +52,7 @@ def _opening(source, dispatch):
     source.add("ch4_t_wrap", "01", (
         ("old_k", "袋口要折兩次，水才不會從縫裡跑進去喔。"),
         ("rin", "我只帶副本。原本還留在診所，他們不能說少了一頁。"),
-        ("old_k", "我把袋子放門邊。回來記得把濕的東西掛起來。"),
+        ("old_k", "我把袋子放門邊。回來記得把濕的東西掛起來喔。"),
     ), when=negate(flag(WRAPPED)), completion=(set_flag(WRAPPED),))
     source.add("ch4_t_wrapped", "01", (
         ("old_k", "回執包好了，出門沿病房的牌子走。"),
@@ -63,11 +63,11 @@ def _opening(source, dispatch):
     dispatch["ward_sunday"] = ["ch4_t_sunday_before", "ch4_t_reception_sign"]
     source.add("ch4_t_ward_intro", "02", (
         ("egret", "裡面是安養病房，住著需要長期照顧的人。棠住在這裡，她是我的伴侶。"),
-        ("rin", "回執只寫批次。我給櫃檯看這張，妳的訪客簿不用翻給我。"),
+        ("rin", "回執上只有批次。我給櫃檯看這張就好，妳的訪客簿不用翻給我。"),
         ("egret", "等她問妳是誰，再照妳自己的名字答就好。"),
     ), when=negate(flag(SIGNED)), mode="animated", next_scene="ch4_dispatch_ward_history")
     source.add("ch4_t_traded_before", "02", (
-        ("egret", "上週妳提到的備份，我在這裡沒問人。病房的帳和訪客資料分開放。"),
+        ("egret", "上週妳提到的那份備份，我沒在這裡問人。病房的帳跟訪客資料是分開放的。"),
     ), when=flag("ch3_told_egret_trade"), mode="animated", next_scene="ch4_dispatch_ward_sunday")
     source.add("ch4_t_sunday_before", "02", (
         ("egret", "我在屋頂說過週日要留給一個人，那個人就是她。"),
@@ -75,7 +75,7 @@ def _opening(source, dispatch):
     source.add("ch4_t_reception_sign", "02", (
         ("egret", "今天的訪客簿放在櫃檯，簽了就能進去。"),
     ), options=(
-        Option("sign", "簽訪客簿，準備進病房。", "ch4_t_signed", "簽好後開啟病房內門。"),
+        Option("sign", "簽訪客簿，準備進病房。", "ch4_t_signed", "簽好後，病房的內門會打開。"),
         Option("leave", "我想先在外面等一下。", None, "之後可以再來簽名。"),
     ), cancel_choice_on_back=True)
     source.add("ch4_t_signed", "02", (
@@ -95,9 +95,9 @@ def _living(source, dispatch):
     ), mode="animated")
     dispatch["shift_nurse"] = ["ch4_t_nurse_first", "ch4_t_nurse_signed"]
     source.add("ch4_t_nurse_first", "02", (
-        ("shift_nurse", "上週日貨梯泡水，我差點趕不上交班；今天總算準時。"),
+        ("shift_nurse", "上週日貨梯泡水，我差點趕不上交班。今天總算準時了。"),
         ("shift_nurse", "病房裡床頭燈是暖色的那幾床，才可以探訪。"),
-        ("rin", "床上的人不想見人呢？"),
+        ("rin", "如果床上的人不想見人呢？"),
         ("shift_nurse", "那就在門邊等，床上的人會讓你知道能不能靠近。"),
     ), when=negate(flag(SIGNED)), mode="animated")
     source.add("ch4_t_nurse_signed", "02", (
@@ -117,13 +117,13 @@ def _ward(source, dispatch):
     source.add("ch4_t_linden_meet", "03", (
         ("linden", "妳要放東西嗎？先放這張桌子，我右手拿得比較穩。"),
         ("rin", "我是凜。我在查轉介的事，想借妳床頭櫃裡那張公用的取件聯。"),
-        ("linden", "它收在下層。護士把開法放在走廊和窗邊，妳可以去看。"),
+        ("linden", "它收在下層。護士在走廊跟窗邊留了開法，妳可以去看看。"),
     ), when=negate(flag(CONSENT)), completion=(set_flag(CONSENT),))
     source.add("ch4_t_linden_revisit", "03", (
         ("linden", "公用的紙放在下層，上層放的是我自己的東西。"),
     ), when=flag(CONSENT), mode="animated")
     source.add("ch4_t_visit_first", "03", (
-        ("rin", "先去雨窗旁問棠，確認她願意借出取件聯。"),
+        ("rin", "先去雨窗旁邊問棠，看她肯不肯借取件聯。"),
     ), when=negate(flag(CONSENT)), mode="animated")
 
     taps = (sfx("step_wood", -15), wait(0.18), sfx("step_wood", -15), wait(0.18), sfx("step_wood", -15))
@@ -141,22 +141,22 @@ def _ward(source, dispatch):
 
     dispatch["cabinet"] = ["ch4_t_visit_first", "ch4_t_read_slip_again", "ch4_t_missing_desk", "ch4_t_missing_voice", "ch4_t_open_cabinet"]
     source.add("ch4_t_missing_desk", "06", (
-        ("rin", "先去走廊的顯示屏看桌緣示範。"),
+        ("rin", "走廊的顯示屏還有桌緣示範，我先去看。"),
     ), when=negate(flag(DESK)), mode="animated")
     source.add("ch4_t_missing_voice", "06", (
         ("rin", "窗邊上層還有一段收音示範，我先去看。"),
     ), when=negate(flag(VOICE)), mode="animated")
     available = all_of(flag(CONSENT), flag(DESK), flag(VOICE), negate(flag(COLLECTED)))
     source.add("ch4_t_open_cabinet", "06", (
-        ("rin", "櫃子等兩個訊號，我先照示範做一次。"),
+        ("rin", "櫃子要收到兩個訊號才會開，我照示範做一次。"),
     ), when=available, options=(
-        Option("sequence", "先敲三下，燈亮後再按收音鍵。", "ch4_t_take_slip", "依桌緣與收音示範的順序。"),
+        Option("sequence", "先敲三下，燈亮後再按收音鍵。", "ch4_t_take_slip", "照桌緣和收音兩段示範的順序。"),
         Option("voice_first", "先按收音鍵，再敲桌緣。", "ch4_t_wrong_order", "讓收音鍵先接收訊號。"),
         Option("single_tap", "敲一下，再按收音鍵。", "ch4_t_wrong_order", "只送出一次敲擊訊號。"),
-        Option("leave", "先把櫃門留著。", None, "兩段示範都能重看。"),
+        Option("leave", "先不動櫃子。", None, "兩段示範都能重看。"),
     ), cancel_choice_on_back=True)
     source.add("ch4_t_wrong_order", "06", (
-        ("rin", "提示燈熄了。櫃子會等我重新輸入。"),
+        ("rin", "提示燈熄了，櫃子在等我重來。"),
     ), mode="animated", next_scene="ch4_t_open_cabinet")
     source.add("ch4_t_take_slip", "06", (
         ("rin", "我先敲桌緣三下，等燈亮再按收音鍵。"),
@@ -164,7 +164,7 @@ def _ward(source, dispatch):
         ("rin", "取件聯寫的是舊廠代收，沒有病人的名字。"),
     ), when=available, mode="animated", completion=(grant(DOCUMENT), set_flag(COLLECTED)))
     source.add("ch4_t_read_slip_again", "06", (
-        ("rin", "公用的取件聯已收進筆記。上層的東西留給棠。"),
+        ("rin", "公用的取件聯我收好了。上層是棠的東西，我不動。"),
     ), when=flag(COLLECTED), options=(
         Option("ask_letter", "問棠能不能讀上層的信。", "ch4_t_ask_linden_letter", "先徵得棠同意。", when=flag(CONSENT)),
         Option("leave", "先把床頭櫃合上。", None, "回病房時可以再看。"),
@@ -182,9 +182,9 @@ def _ward(source, dispatch):
 def _factory_approach(source, dispatch):
     dispatch["ali"] = ["ch4_t_tip_known", "ch4_t_shift_tip"]
     source.add("ch4_t_shift_tip", "07", (
-        ("ali", "天穹換班才清點轉介箱。剛才有人說，停擺的掛鐘旁那扇側門還能進。"),
+        ("ali", "天穹換班的時候才到舊廠清點轉介箱。剛才有人說，停擺掛鐘旁的側門還進得去。"),
         ("rin", "這張取件聯少了接收人，怎麼知道是哪一箱？"),
-        ("ali", "班表還在牆上。妳拿批次核對，先找給病房的那格。"),
+        ("ali", "側門牆上還貼著班表。妳拿批次去對，先找標給病房的那一格。"),
     ), when=all_of(flag(COLLECTED), negate(flag(TIP))), completion=(set_flag(TIP),))
     source.add("ch4_t_tip_known", "07", (
         ("ali", "找到停擺的掛鐘，貨門的班表就在旁邊。"),
@@ -195,52 +195,52 @@ def _factory_approach(source, dispatch):
     source.add("ch4_t_match_manifest", "07", (
         ("rin", "同一個時段有兩批箱子。我先核對哪一格是病房的。"),
     ), when=ready, options=(
-        Option("nineteen", "對倉儲例行送件的十九批。", "ch4_t_wrong_manifest", "班表列為一般倉儲。"),
-        Option("seventeen", "對月報十七的轉介批次。", "ch4_t_manifest_matched", "取件聯寫的是這批。"),
-        Option("leave", "先收起手上的紙。", None, "可以稍後重來核對。"),
+        Option("nineteen", "核對倉儲例行送件的十九批次。", "ch4_t_wrong_manifest", "班表上把它列為一般倉儲。"),
+        Option("seventeen", "核對月報十七的轉介批次。", "ch4_t_manifest_matched", "取件聯上寫的是這一批。"),
+        Option("leave", "先收起手上的紙。", None, "之後可以再回來核對。"),
     ), reference_items=(DOCUMENT,), cancel_choice_on_back=True)
     source.add("ch4_t_wrong_manifest", "07", (
-        ("rin", "那格是一般倉儲。我需要找病房的轉介箱。"),
+        ("rin", "那格是一般倉儲，我要找的是病房的轉介箱。"),
     ), mode="animated", next_scene="ch4_t_match_manifest")
     source.add("ch4_t_manifest_matched", "07", (
         ("rin", "同一批次也寫在班表上。這才是接病房貨的門。"),
     ), when=ready, mode="animated", completion=(set_flag(MATCHED),))
     source.add("ch4_t_manifest_revisit", "07", (
-        ("rin", "轉介批次已核對。貨門可以通行。"),
+        ("rin", "轉介批次對上了，現在可以走貨門。"),
     ), when=flag(MATCHED), mode="animated")
 
     dispatch["rail_release"] = ["ch4_t_release_rail", "ch4_t_rail_open"]
     source.add("ch4_t_release_rail", "08", (
-        ("label", "維修棘輪已鬆開，這條高架可回外廊。"),
+        ("label", "維修棘輪鬆開了，走這條高架可以回到外廊。"),
     ), when=negate(flag(RAIL)), mode="animated", completion=(set_flag(RAIL),))
     source.add("ch4_t_rail_open", "08", (
-        ("label", "棘輪保持鬆開，外廊也可以走這條路。"),
+        ("label", "棘輪還鬆著，這條高架可以通到外廊。"),
     ), when=flag(RAIL), mode="animated")
 
 
     dispatch["workbench"] = ["ch4_t_workbench_return", "ch4_t_survey_floor"]
     source.add("ch4_t_survey_floor", "08", (
-        ("rin", "警示牌外是固定地面，這裡有一張可以停靠的工作臺。"),
-        ("lamp", "先辨認清掃線，下一段才會進機具工作的範圍。"),
-        ("rin", "我已標出固定地面，走維修道也能回到外廊。"),
+        ("rin", "警示牌外面是固定地面，這裡還有張工作臺可以靠。"),
+        ("lamp", "先認清楚清掃線，下一段就是機器在動的地方了。"),
+        ("rin", "固定地面我標好了，走維修道也回得了外廊。"),
     ), when=negate(flag(FLOOR)), completion=(set_flag(FLOOR),))
     source.add("ch4_t_workbench_return", "08", (
-        ("rin", "我已標出固定地面，走維修道也能回到外廊。"),
+        ("rin", "固定地面我標好了，走維修道也回得了外廊。"),
     ), when=flag(FLOOR), mode="animated")
 
 
 def _sweep_demo(source, dispatch):
     dispatch["sweep_console"] = ["ch4_t_sweep_return", "ch4_t_demo_sweep", "ch4_t_sweep_unready"]
     source.add("ch4_t_sweep_unready", "08", (
-        ("rin", "先在工作臺確認腳下的地板，再開清掃裝置。"),
+        ("rin", "先在工作臺看清楚腳下的地板，再開清掃裝置。"),
     ), when=negate(flag(FLOOR)), mode="animated")
     source.add("ch4_t_demo_sweep", "08", steps=(
         sfx("telegraph", -12),
         wait(1.2),
-        say("lamp", "只清掉框內的測試箱。沿警示牌外的固定地板走。"),
+        say("lamp", "清掃線只會清掉框裡的測試箱。你沿著警示牌外面的固定地板走就好。"),
     ), when=all_of(flag(FLOOR), negate(flag(SWEEP))), mode="animated", completion=(set_flag(SWEEP),))
     source.add("ch4_t_sweep_return", "08", (
-        ("rin", "原位只剩標記，腳下的固定地板還在。"),
+        ("rin", "測試箱的位置只剩標記，腳下的地板還在。"),
     ), when=flag(SWEEP), mode="animated")
 
 
@@ -249,17 +249,17 @@ def _factory_safety(source, dispatch):
     source.add("ch4_t_safety_instruction", "09", (
         ("factory_pa", "這一班的原帳要留在辦公室。所有人退到黃線外，清理程序已經開始。"),
         ("egret", "我從高處替妳看清掃線。"),
-        ("rin", "先等她離開黃線，我再過去。"),
+        ("rin", "先等隊長離開黃線，我再過去。"),
     ), when=negate(flag(BRIEFED)), mode="animated", completion=(set_flag(BRIEFED),))
     source.add("ch4_t_safety_replay", "09", (
-        ("lamp", "黃線內是工作帶。這裡有檢查點，員工門可以返回裝卸帶。"),
+        ("lamp", "黃線裡面是工作帶。這裡有檢查點，員工門可以回裝卸帶。"),
     ), when=flag(BRIEFED), mode="animated")
     dispatch["safety_catch"] = ["ch4_t_safety_catch", "ch4_t_safety_open"]
     source.add("ch4_t_safety_catch", "09", (
-        ("rin", "門栓放了。回裝卸帶可以直接走這條高架。"),
+        ("rin", "門栓放開了，回裝卸帶直接走這條高架就好。"),
     ), when=negate(flag(SHORTCUT)), mode="animated", completion=(set_flag(SHORTCUT),))
     source.add("ch4_t_safety_open", "09", (
-        ("rin", "員工門通往裝卸帶的上層。"),
+        ("rin", "員工門通到裝卸帶的上層。"),
     ), when=flag(SHORTCUT), mode="animated")
 
 
@@ -267,10 +267,10 @@ def _work_lane(source, dispatch):
     dispatch["work_observation"] = ["ch4_t_work_observation", "ch4_t_work_crossed"]
     source.add("ch4_t_work_observation", "09", (
         ("lamp", "白線會先掃底層，再掃另一端的高架。看到白框，先走另一層。"),
-        ("rin", "這裡讀得到原帳的路徑。工作廊在前面。"),
+        ("rin", "從這裡的讀數看得出原帳在哪，工作廊就在前面。"),
     ), when=negate(flag(WORK_CROSSED)), mode="animated", completion=(set_flag(WORK_CROSSED),))
     source.add("ch4_t_work_crossed", "09", (
-        ("rin", "離開白框的範圍，固定路面還能通行。"),
+        ("rin", "出了白框，固定的路面還能走。"),
     ), when=flag(WORK_CROSSED), mode="animated")
 
 
@@ -284,7 +284,7 @@ def _cleanup_battle(source, dispatch):
         completion=(set_flag(TERMINAL_DENIED), set_flag(EGRET_GONE)), silence_music=True)
     dispatch["office_release"] = ["ch4_t_work_retreat"]
     source.add("ch4_t_work_retreat", "11", (
-        ("lamp", "她退到工作廊裡了。辦公室的門現在解鎖。"),
+        ("lamp", "清理隊長退進工作廊了。辦公室的門開了。"),
         ("rin", "我先帶原帳出去。"),
     ), when=all_of(flag(ATROPOS_RETREAT), flag(EGRET_GONE), negate(flag(OFFICE))), mode="animated",
         completion=(set_flag(OFFICE),))
@@ -306,8 +306,8 @@ def build_spec():
     }
     source.documents[DOCUMENT] = {
         "name": "病房公用取件聯", "icon": "doc_stub",
-        "description": "月報十七批次的物件由舊廠代收，單據沒有病人個資。",
-        "body": "月報十七批次的轉介物件由舊廠代收。接收人核對取件聯與外門當班紀錄後放行。聯上只記批次與去向。",
+        "description": "月報十七批次的物件由舊廠代收，單據上沒有病人的個人資料。",
+        "body": "月報十七批次的轉介物件由舊廠代收。接收人核對過取件聯和外門的當班紀錄才放行。這張聯單只記批次和去向。",
     }
     dispatch = {}
     _opening(source, dispatch)
@@ -339,7 +339,7 @@ def build_spec():
     ))
     source.quests.append(Quest(
         "ch4_ward_investigation", "main", "解開床頭櫃並取得公用取件聯",
-        "棠同意借出公用聯，護士留下了兩段開櫃示範。",
+        "棠同意借出公用的取件聯，護士留下了兩段開櫃示範。",
         "取件聯會指向月報十七批次的轉介去向。", COLLECTED,
         (QuestStep("看走廊的桌緣示範。", DESK, "desk_demo"),
          QuestStep("到窗邊上層看收音示範。", VOICE, "voice_demo"),
@@ -352,7 +352,7 @@ def build_spec():
         "找到廠房內可以安全停留的工作臺。", FLOOR,
         (QuestStep("到復原館找阿梨問換班紀錄。", TIP, "ali"),
          QuestStep("在舊廠外門核對公用取件聯。", MATCHED, "shift_board"),
-         QuestStep("到裝卸帶確認工作邊界。", FLOOR, "workbench")),
+         QuestStep("到裝卸帶確認清掃範圍的邊界。", FLOOR, "workbench")),
         visible_flags=(COLLECTED,), completion_requires_steps=True,
     ))
     source.quests.append(Quest(
@@ -373,7 +373,7 @@ def build_spec():
 
     source.quests.append(Quest(
         "ch4_factory_work", "main", "通過清理工作帶",
-        "白線會掃過測試箱和高架。可沿固定工作臺等待，也可以換層。",
+        "白線會掃過測試箱和高架。可以在固定的工作臺旁等待，也可以換到另一層。",
         "在工作帶另一端查到通往原帳的路徑。", WORK_CROSSED,
         (QuestStep("避開白框，去工作帶另一端核對讀數。", WORK_CROSSED, "work_observation"),),
         visible_flags=(BRIEFED,),
@@ -381,8 +381,8 @@ def build_spec():
 
     source.quests.append(Quest(
         "ch4_cleanup_battle", "main", "打開原帳辦公室",
-        "清理隊長守在前方工作廊。鷺看著固定欄杆和清掃線。",
-        "清理隊長撤離，辦公室開門。", OFFICE,
+        "清理隊長守在前方的工作廊。鷺會在高處看著固定欄杆和清掃線。",
+        "清理隊長撤離後，辦公室的門會打開。", OFFICE,
         (QuestStep("通過清掃工作廊，打開辦公室。", OFFICE, "office_release"),),
         visible_flags=(WORK_CROSSED,),
     ))

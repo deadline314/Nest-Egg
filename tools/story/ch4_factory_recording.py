@@ -21,14 +21,14 @@ def add_factory_recording(source, dispatch):
     source.documents[ARCHIVE_INDEX] = {
         "name": "第三十一版登錄卡",
         "icon": "doc_stub",
-        "description": "盤帶盒上保留的試錄版號，供日後補聽用。",
+        "description": "盤帶盒上記著的試錄版號，之後可以拿來補聽。",
         "body": "天穹電話亭標語試錄的版號為 31。舊廠辦公室的盤帶機和雨窗旁的床邊電台都可以播放字幕。",
         "source_actor": "ch4_archive_recorder",
     }
     source.documents[ARCHIVE_RECORDING] = {
         "name": "天穹第三十一版逐字稿",
         "icon": "recording",
-        "description": "天穹電話亭的標語試錄收有一段未公開的片尾。",
+        "description": "天穹電話亭的標語試錄裡，有一段沒有公開的片尾。",
         "body": RECORDING_LINE,
         "source_actor": "ch4_archive_recorder",
     }
@@ -44,31 +44,31 @@ def add_factory_recording(source, dispatch):
     leave = Option("leave", "先把播放器關上。", None, "之後還可以回來查看。")
 
     source.add("ch4_t_archive_menu_office", "13", (
-        ("lamp", "盤帶盒寫著第三十一版。這卷用來試錄天穹電話亭的標語。"),
+        ("lamp", "盤帶盒上寫著第三十一版，是拿來試錄天穹電話亭標語的。"),
     ), when=office, options=(
         Option("index", "只記下盤帶版號。", "ch4_t_archive_index", "日後可以在病房的床邊電台補聽。",
                when=negate(flag(INDEXED))),
-        Option("play", "播放第三十一版的字幕。", "ch4_t_archive_play_office", "播完會留存逐字稿。", when=unheard),
+        Option("play", "播放第三十一版的字幕。", "ch4_t_archive_play_office", "播完會留下逐字稿。", when=unheard),
         replay,
         leave,
     ), cancel_choice_on_back=True)
     source.add("ch4_t_archive_menu_ward", "13", (
-        ("lamp", "這台電台能播放記下的盤帶字幕，也保留護理收音示範。"),
+        ("lamp", "這台電台能播你記下版號的那卷，護理員的收音示範也還在。"),
     ), when=bedside, options=(
-        Option("play", "播放第三十一版的字幕。", "ch4_t_archive_play_ward", "播完會留存逐字稿。", when=unheard),
+        Option("play", "播放第三十一版的字幕。", "ch4_t_archive_play_ward", "播完會留下逐字稿。", when=unheard),
         replay,
         Option("demo", "再看原本的收音示範。", "ch4_t_voice_demo_replay", "重看床頭櫃的收音步驟。"),
         leave,
     ), cancel_choice_on_back=True)
     source.add("ch4_t_archive_index", "13", (
-        ("rin", "版號已記下。回病房後，還可以用雨窗旁的床邊電台補聽。"),
+        ("rin", "版號記下了。回病房以後，雨窗旁的床邊電台也能聽。"),
     ), when=all_of(office, negate(flag(INDEXED))), mode="animated", cancel_on_skip=True,
         completion=(grant(ARCHIVE_INDEX, "archive_recorder"), set_flag(INDEXED)))
 
     playback = (
         sfx("ch2_radio_static", -20),
         say("archive_tape", RECORDING_LINE),
-        say("lamp", "後半句沒有上架。我把它和版號一起留存。"),
+        say("lamp", "後半句一直沒有播出去。我把它跟版號一起存起來。"),
         say("rin", "這個名字先只寫在錄音下面。"),
     )
     source.add("ch4_t_archive_play_office", "13", steps=playback,

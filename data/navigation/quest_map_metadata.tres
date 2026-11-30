@@ -2833,10 +2833,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 荷さばき場に入る"
 })
 requires_flag = &"ch4_factory_batch_matched"
-locked_text = "比對公用取件聯與外門的班表，才能通過貨門。"
+locked_text = "貨門要對過公用取件聯跟外門的班表才放行。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Compare the collection slip with the shift list to open this door.",
-"ja": "受取票と当番表を照合すると、搬入口を通れる。"
+"en": "The loading door only lets you through once the public collection slip matches the shift list at the outer gate.",
+"ja": "搬入口は、公開用の受取票と外門の当番表を照合してから通れる。"
 })
 width = 32
 height = 68
@@ -3063,10 +3063,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 上段の職員通路を通る"
 })
 requires_flag = &"ch4_safety_shortcut_open"
-locked_text = "員工門要從安全臺內側開啟。"
+locked_text = "員工門要從安全臺那一側打開。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Unlatch the staff door from the safe platform.",
-"ja": "職員用の扉は安全台の内側から開ける。"
+"en": "The staff door has to be opened from the safe platform side.",
+"ja": "職員用の扉は安全台の側から開ける。"
 })
 width = 32
 height = 68
@@ -3122,10 +3122,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 最後の日曜日を追体験する"
 })
 requires_flag = &"ch4_original_ledger_saved"
-locked_text = "先核對原帳，再到側門回放鷺的路線。"
+locked_text = "先核對原帳，側門那段鷺的回憶才看得到。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Verify the ledger first, then retrace Egret’s route at the side door.",
-"ja": "先に原簿を照合してから、側扉で鷺の足取りをたどってください。"
+"en": "Check the original ledger first. Then Egret's memory at the side door opens up.",
+"ja": "先に原簿を照合しよう。そうすれば通用口で鷺の記憶をたどれる。"
 })
 width = 28
 height = 64
@@ -3601,10 +3601,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 中二階の療養病棟へ"
 })
 requires_flag = &"ch4_documents_wrapped"
-locked_text = "先到當舖櫃檯把回執包好，以免紙張在路上淋濕。"
+locked_text = "回執還沒包好，先到當舖櫃檯包起來，免得路上淋濕。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Wrap the receipt at the pawnshop counter to protect it from the rain.",
-"ja": "雨で濡らさないよう、質屋のカウンターで受領証を包んでから出る。"
+"en": "The receipt isn't wrapped yet. Wrap it at the pawnshop counter first so it doesn't get soaked on the way.",
+"ja": "受領証がまだ包まれていない。途中で濡れないよう、先に質屋の帳場で包もう。"
 })
 width = 32
 height = 68
@@ -3627,10 +3627,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 一晩休んで第五章を始める"
 })
 requires_flag = &"ch4_pawnshop_homecoming_seen"
-locked_text = "先在櫃台和老 K 談完帶回來的原帳。"
+locked_text = "帶回來的原帳還沒跟老 K 談完。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Speak to Old K at the counter about the ledger you brought back.",
-"ja": "カウンターで老Kに、持ち帰った原簿について話す。"
+"en": "You haven't finished talking with Old K about the ledger you brought back.",
+"ja": "持ち帰った原簿のことを、まだ老Kと話し終えていない。"
 })
 width = 32
 style = "hidden"
@@ -5424,16 +5424,16 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch3_plaza.tres": "11d25aa0e33353c697588e72ac003ae904c63a33f3a2aec7a8a27a34beb4f309",
 "res://data/levels/ch3_pump.tres": "8e2674097249cfa6c3909d0d0384f430b7ffde1cb450ddeeeed087b1da62264b",
 "res://data/levels/ch3_showroom.tres": "1d909e2d249a5be4656cd0bf0e26b02f3563d3956be6e5ec0598911870e25ce0",
-"res://data/levels/ch4_factory_approach.tres": "17c1622682cab0a14503798fef93d34480a42e4bdd310c4c53b109a4750d5289",
+"res://data/levels/ch4_factory_approach.tres": "5bf2d49716cdc903942a9fc3af6f89496477554cf15be37dd24897d51b24cece",
 "res://data/levels/ch4_factory_cleaning.tres": "30ecb61418fc80b44b5980f21696d77f2be0a035bc650c982584fcd18c7aa57f",
-"res://data/levels/ch4_factory_loading.tres": "5e7155202c61ace3e8135448f598e575b7d31b1a0f88ed4383e76daa509426d0",
-"res://data/levels/ch4_factory_office.tres": "d0405e03e6c629a691031171c41fa99e35b9fb55756da3ea3c335777ad6a2534",
+"res://data/levels/ch4_factory_loading.tres": "5d5559d682244dcf3a2e8220eaff05e119b4cb92564c32cd5d95b8d280900cbb",
+"res://data/levels/ch4_factory_office.tres": "d1a43f3b44da3e2db2af9ca47a57da37dda04baa2b725cea90e1f2b77850ac90",
 "res://data/levels/ch4_factory_relay.tres": "b6d2a9a770356ba2cd51d34ee753a11ab40706e3ec478c9555d237f8e8f547ff",
 "res://data/levels/ch4_factory_roof.tres": "a73c66c9a3f2daccb8b0dc4a6dcf85af0a658222a8468b59cf6d7b6780637e6c",
 "res://data/levels/ch4_factory_safety.tres": "907f732bcf170ce04dc2876b744d8eedfa950cd193c17b8c5277bb37639d7f51",
 "res://data/levels/ch4_factory_work.tres": "11ac1dceea1b83966675f077ed13a9686bff03a8a2754d780179a86678aaa6b0",
 "res://data/levels/ch4_nursing_ward.tres": "37afe6fc05d45e6acf61711da5b9cfafad7628ad76a47e4e6a14727d839df931",
-"res://data/levels/ch4_pawnshop.tres": "db7d7a2d46ba1292641e420b26a8cf8a53612065b5e5e0e13cc759bd7648cc77",
+"res://data/levels/ch4_pawnshop.tres": "e055d7f610383e6e249b7a66ca646f6baebef2f95cf7d83b14d0fdfbd44081bb",
 "res://data/levels/ch4_revival_lounge.tres": "925367361f2f22ef11738b83b4df97c05eab309794727730af421d79ac3dc616",
 "res://data/levels/ch4_ward_lamp_bay.tres": "833b7d73b8de25d4500126921e68db15e11af3789bd122624f39e9d9e50636d1",
 "res://data/levels/ch4_ward_reception.tres": "19022e041779d344bb4e2828b2e8680de0644d25052a4300a7e24f78b80021df",

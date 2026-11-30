@@ -49,7 +49,7 @@ def add_pawnshop_return(source, dispatch):
     )
     source.add(
         "ch4_t_homecoming_reminder", "17",
-        (("rin", "原帳還在。明天再仔細看看店裡的標籤跟帳冊。"),),
+        (("rin", "原帳還在我身上。明天再好好看看店裡的標籤跟帳冊。"),),
         when=all_of(may_return, flag(HEARD)),
     )
     source.quests.append(Quest(
