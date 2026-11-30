@@ -350,6 +350,20 @@ func _level_data(legend: Dictionary[String, Resource]) -> LevelData:
 	return data
 
 
+## 船錢罐的標籤（ch1_label_fare）擺到地下室門右邊兩格，重現「門與標籤的互動範圍重疊」的情況：
+## 當舖重新佈置後（NE-462）船錢罐搬到押品牆頂，標籤離門遠了，但互動鍵的分配規則仍要用真的門與真的標籤驗。
+func _fare_label_beside_door(level: Level, door: Portal) -> NpcActor:
+	var stack: Array[Node] = [level]
+	while not stack.is_empty():
+		var node: Node = stack.pop_back()
+		if node is NpcActor and (node as NpcActor).data != null and (node as NpcActor).data.id == &"ch1_label_fare":
+			var label := node as NpcActor
+			label.global_position = door.global_position + Vector2(2.0 * float(level._layout.tile_size), 0.0)
+			return label
+		stack.append_array(node.get_children())
+	return null
+
+
 func _find_npc(level: Level, column: int) -> NpcActor:
 	var stack: Array[Node] = [level]
 	while not stack.is_empty():
@@ -695,7 +709,7 @@ func _test_combat_keeps_door_interaction() -> void:
 	Story.auto_skip = false
 	var level := await start_level(load("res://data/levels/ch1_pawnshop.tres") as LevelData)
 	var door := level._portals.get(&"pawn_basement") as Portal
-	var label := _find_npc(level, 45)
+	var label := _fare_label_beside_door(level, door)
 	var messages: Array[String] = []
 	var capture := func(message: String) -> void:
 		if message == door.data.locked_text:
@@ -724,7 +738,7 @@ func _test_pawnshop_door_and_label() -> void:
 	Story.auto_skip = false
 	var level := await start_level(load("res://data/levels/ch1_pawnshop.tres") as LevelData)
 	var door := level._portals.get(&"pawn_basement") as Portal
-	var label := _find_npc(level, 45)
+	var label := _fare_label_beside_door(level, door)
 	var messages: Array[String] = []
 	var capture := func(message: String) -> void:
 		if message == door.data.locked_text:
