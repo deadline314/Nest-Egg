@@ -1085,7 +1085,7 @@
 		"res://data/levels/ch1_vault.tres": {
 			"layout": "res://data/levels/ch1_vault_map.json",
 			"level_sha256": "7d1439abcb8a77533b3e56ed191e35359463ff2a387c2630f51d028256654e4b",
-			"layout_sha256": "f4749321870f43ae5a1b2b768be6f8b5c2053f781970a0028cf1a7db38f2f564",
+			"layout_sha256": "aa91246874c7dd3a054fd181b64f2cd74e261211d2fa18a26d89b748526a6f6e",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__open_container.png": true,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__open_container_n.png": false,
@@ -1222,8 +1222,8 @@
 		},
 		"res://data/levels/ch1_warehouse.tres": {
 			"layout": "res://data/levels/ch1_warehouse_map.json",
-			"level_sha256": "9232eb31d12cc12ef751dab2a0592a0b96aa72175d71341d88b5060472100a9e",
-			"layout_sha256": "be4a36118234fcee318f2c77ba027d26e51c70d792000b038028c6722ab90975",
+			"level_sha256": "bbd27413276d6a059e4c034d94dc34b3d84d13ce2c538838b4555bcace7035dd",
+			"layout_sha256": "c902fd484f6db07639abfce6a754cd31ee700aa7970743583b9613bf122af361",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock.png": true,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock_n.png": false,

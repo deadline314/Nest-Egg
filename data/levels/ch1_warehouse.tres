@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=32 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Resource" path="res://data/props/suspended_crate.tres" id="2_suspended_crate"]
@@ -22,11 +22,12 @@
 [ext_resource type="Resource" path="res://data/props/ch1_gate_c.tres" id="20_ch1_gate_c"]
 [ext_resource type="Resource" path="res://data/props/ch1_gate_watchdog.tres" id="21_ch1_gate_watchdog"]
 [ext_resource type="Resource" path="res://data/enemies/watchdog.tres" id="22_watchdog"]
-[ext_resource type="Resource" path="res://data/npcs/ch1_pump_service.tres" id="23_ch1_pump_service"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="24_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/warehouse_quay.tres" id="25_warehouse_quay"]
-[ext_resource type="Resource" path="res://data/lighting/warehouse_interior.tres" id="26_warehouse_interior"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch1_warehouse.tres" id="27_ch1_warehouse"]
+[ext_resource type="Resource" path="res://data/props/suspended_crate_quiet.tres" id="23_suspended_crate_quiet"]
+[ext_resource type="Resource" path="res://data/npcs/ch1_pump_service.tres" id="24_ch1_pump_service"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="25_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/warehouse_quay.tres" id="26_warehouse_quay"]
+[ext_resource type="Resource" path="res://data/lighting/warehouse_interior.tres" id="27_warehouse_interior"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch1_warehouse.tres" id="28_ch1_warehouse"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("8_portal_data")
@@ -50,16 +51,16 @@ height = 44
 style = "road"
 
 [sub_resource type="Resource" id="Resource_2"]
-script = ExtResource("24_lighting_zone")
+script = ExtResource("25_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("25_warehouse_quay")
+profile = ExtResource("26_warehouse_quay")
 
 [sub_resource type="Resource" id="Resource_3"]
-script = ExtResource("24_lighting_zone")
+script = ExtResource("25_lighting_zone")
 start_tile = 19
 blend_tiles = 10
-profile = ExtResource("26_warehouse_interior")
+profile = ExtResource("27_warehouse_interior")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -91,15 +92,16 @@ legend = Dictionary[String, Resource]({
 "s": ExtResource("20_ch1_gate_c"),
 "v": ExtResource("21_ch1_gate_watchdog"),
 "w": ExtResource("22_watchdog"),
-"ⓟ": ExtResource("23_ch1_pump_service")
+"‼": ExtResource("23_suspended_crate_quiet"),
+"ⓟ": ExtResource("24_ch1_pump_service")
 })
 hints = PackedStringArray()
 chapter = &"ch1_kasa"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("27_ch1_warehouse")
+environment = ExtResource("28_ch1_warehouse")
 layout_path = "res://data/levels/ch1_warehouse_map.json"
-lighting_zones = Array[ExtResource("24_lighting_zone")]([SubResource("Resource_2"), SubResource("Resource_3")])
+lighting_zones = Array[ExtResource("25_lighting_zone")]([SubResource("Resource_2"), SubResource("Resource_3")])
 durable_channel_results = true
 channel_scenes = Dictionary[StringName, StringName]({&"watchdog_gate": &"ch1_c11_watchdog"})
 channel_done_flags = Dictionary[StringName, StringName]({&"watchdog_gate": &"watchdog_defeated", &"flood_c": &"ch1_flood_gate_open"})

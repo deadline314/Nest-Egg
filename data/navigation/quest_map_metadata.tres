@@ -1079,6 +1079,7 @@ legend = Dictionary[String, Resource]({
 "s": SubResource("Resource_dgefn"),
 "v": SubResource("Resource_wsy7h"),
 "w": SubResource("Resource_dl4lq"),
+"‼": SubResource("Resource_dl4lq"),
 "ⓟ": SubResource("Resource_wfakn")
 })
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
@@ -5434,7 +5435,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch1_stall.tres": "458af9b5fc600614727577606b70ba9114cf08656202141ee2d785810f604bb2",
 "res://data/levels/ch1_street.tres": "a83a6d4cf21bd8a8c4a28d345041c1c989350ee9035977ce27f3e9bb63e6c0b9",
 "res://data/levels/ch1_vault.tres": "7d1439abcb8a77533b3e56ed191e35359463ff2a387c2630f51d028256654e4b",
-"res://data/levels/ch1_warehouse.tres": "9232eb31d12cc12ef751dab2a0592a0b96aa72175d71341d88b5060472100a9e",
+"res://data/levels/ch1_warehouse.tres": "bbd27413276d6a059e4c034d94dc34b3d84d13ce2c538838b4555bcace7035dd",
 "res://data/levels/ch2_ali_home.tres": "afcc17be922a00a813d6f0ebc543ff72ce049fbc1e95ce0af67c98d2903cfc28",
 "res://data/levels/ch2_harbor_street.tres": "0bbf6a88779506d22d0c95b7a07cfbc54dc6aa483e2de5c054aae24bbdf83782",
 "res://data/levels/ch2_ledger_front.tres": "b26f0487ece6641e62f0684666f688b159f26639b610bbe3936273c895ff1575",
@@ -5684,6 +5685,7 @@ digests = Dictionary[String, String]({
 "res://data/props/steam_valve.tres": "f19a06fc3514643aa5c792c26e1a81d87fac74b6118e9699070031b53aa0ee5a",
 "res://data/props/suspended_crate.tres": "fe1269e2bd150339942105d4319b3055cb46569fd766f36aff24256c5d69589f",
 "res://data/props/suspended_crate_low.tres": "8c8129f488b32da5a87eea9f6e8705952094f17cf7182b206c2e35ac80703828",
+"res://data/props/suspended_crate_quiet.tres": "2431afc50ba341923aaa08e7aaed4a3a91553078609ae16a378be2c524c46f91",
 "res://data/props/switch_a.tres": "1808e3468812d85c616eb1ea0945f5a7571e999d04b7f3b5e0cb9962fefb40d7",
 "res://data/props/switch_b.tres": "efbc3ebd232b17b6097e3c7c3e2cc8b0e4c3c61301406272ee1e53adc0fcf136",
 "res://data/shops/ch1_pawn.tres": "3bda753f21dd6005b9748d3644297b57e0081ce6db0d4641cc76ac53b2e4bceb",

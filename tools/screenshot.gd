@@ -2421,6 +2421,10 @@ func _run_dressing() -> void:
 	for id: String in Story.scene_ids():
 		Story._seen[StringName(id)] = true
 	var layout: LevelLayout = level._layout
+	# 每盞燈的位置、燈具與是不是壞的（燈風格有壞燈機率）：補光時對照用。
+	for lamp in level.find_children("*", "Lamp", true, false):
+		var node := lamp as Lamp
+		print("[dressing] lamp @%s fixture=%s dead=%s" % [Vector2i(node.global_position / layout.tile_size), node.fixture_id, node.dead])
 	var windows_path := _out_dir.path_join("dress_%s_windows.json" % level_id)
 	var windows: Array = []
 	if FileAccess.file_exists(windows_path):
