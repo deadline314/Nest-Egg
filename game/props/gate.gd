@@ -21,6 +21,8 @@ const HOUSING_OVERHANG := 3.0
 const SILL_H := 2.0
 const RAIL_W := 2.0
 const BOLT_PHASE := 0.3
+## 門簾一片的高度（世界像素）：door_openings.py 切出的門簾每片 35 貼圖像素，貼圖每世界像素 10。
+const SLAT_PX := 3.5
 
 var data: MechanismData
 var cell := Vector2i.ZERO
@@ -44,6 +46,8 @@ var _housing: Sprite2D
 var _slab: Sprite2D
 var _bolt: Sprite2D
 var _frame: _GateFrame
+## 捲軸箱燈的光（照在門簾上緣），顏色跟著開關狀態。
+var _lamp_light: PointLight2D
 
 
 func configure(p_data: MechanismData, p_cell: Vector2i, tile_size: int) -> void:
@@ -191,6 +195,8 @@ func _set_open(open: bool, silent: bool) -> void:
 	# 說明講的是「為什麼關著」，打開後就收起。
 	if _prompt != null:
 		_prompt.enabled = not open
+	if _lamp_light != null:
+		_lamp_light.color = Palette.NEON_YELLOW if open else Palette.DANGER
 	if silent or Settings.get_reduce_ui_motion():
 		_openness = 1.0 if open else 0.0
 		_place_parts()
@@ -242,6 +248,9 @@ func _build_look() -> void:
 	# 捲軸箱蓋在門簾上面（門簾捲進去）。
 	_housing = _part_sprite(_parts["housing"], "Housing")
 	_housing.show_behind_parent = false
+	_lamp_light = LightKit.create_point_light(Palette.DANGER, 30.0, 0.55, false)
+	_lamp_light.position = Vector2(0.0, -_size.y + HOUSING_H + 2.0)
+	add_child(_lamp_light)
 	_place_parts()
 
 
@@ -372,6 +381,14 @@ func _draw_state() -> void:
 	for side in [-1.0, 1.0]:
 		var x: float = side * (_size.x * 0.5 + 0.2)
 		draw_line(Vector2(x, top + 1.0), Vector2(x, -SILL_H - 1.0), rail_glow, 0.6)
+	if _curtain != null and _curtain.visible:
+		# 門簾簾片的橫向明暗：每一片上緣一條很淡的冷白亮線，暗處也看得出是一片片的捲門（不是把整扇調亮）。
+		# 門簾的貼圖從底部對齊，所以從橫桿往上一片片數。
+		var y0 := _curtain.position.y
+		var y := _bar.position.y - SLAT_PX
+		while y > y0 + 0.5:
+			draw_line(Vector2(-_size.x * 0.5 + 0.5, y), Vector2(_size.x * 0.5 - 0.5, y), Color(0.75, 0.85, 1.0, 0.13), 0.5)
+			y -= SLAT_PX
 	var housing := _housing_rect()
 	var c := Vector2(0.0, housing.position.y + housing.size.y * 0.5)
 	var r := Vector2(2.6, 1.3)

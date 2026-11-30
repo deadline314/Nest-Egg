@@ -63,6 +63,8 @@ var _art_origin := Vector2.ZERO
 ## 門的外觀（DoorLooks）；空字典＝舊的簡單畫法。門板、門洞（本地座標）、門板開度。
 var _look: Dictionary = {}
 var _leaf: Sprite2D
+var _swing: _SwingLeaf
+var _inside: _DoorInside
 var _decor: _DoorDecor
 var _opening := Rect2()
 var _door_open := 0.0
@@ -126,8 +128,16 @@ func _ready() -> void:
 		_art = FixtureArt.attach(self, &"door_steel", frame_top_left, Vector2(data.width, data.height))
 	_art_origin = frame_top_left
 	if data.style != "road" and data.style != "hidden":
-		var light := LightKit.create_point_light(_accent(), 70.0, 0.5, false)
-		light.position = Vector2(0, -data.height * 0.5)
+		var radius := 70.0
+		var energy := 0.5
+		var at := Vector2(0, -data.height * 0.5)
+		if not _look.is_empty():
+			# 門楣的燈往下照在門板上緣（暗處也讀得出門板），劇情還沒到的熄燈只留很淡的環境光。
+			radius = data.height * 0.62
+			energy = 0.25 if door_state() == STATE_STORY else 0.65
+			at = Vector2(-data.width * 0.5, -float(data.height)) + (_look["lamp"] as Vector2) * Vector2(data.width, data.height) + Vector2(0, 3.0)
+		var light := LightKit.create_point_light(_accent(), radius, energy, false)
+		light.position = at
 		add_child(light)
 
 
@@ -279,10 +289,26 @@ func _build_door(top_left: Vector2) -> void:
 	_art = _sprite(_look["frame"], Rect2(top_left, size), "DoorFrame")
 	var opening: Rect2 = _look["opening"]
 	_opening = Rect2(top_left + opening.position * size, opening.size * size)
+	# 門洞裡面（門框圖的門洞是平的黑）：往內漸暗的牆、往裡延伸的地板、另一側漏出目的地區域的光色。
+	_inside = _DoorInside.new()
+	_inside.owner_portal = self
+	# 只漏「一點」那一區的光：往灰色收一半，飽和的霓虹色才不會把門洞塗成一片色塊。
+	_inside.tint = _destination_tint().lerp(Color(0.78, 0.78, 0.8), 0.5)
+	_inside.show_behind_parent = true
+	LightKit.mark_emissive(_inside)
+	add_child(_inside)
 	_leaf = _sprite(_look["leaf"], _opening, "DoorLeaf")
+	_swing = _SwingLeaf.new()
+	_swing.owner_portal = self
+	_swing.show_behind_parent = true
+	add_child(_swing)
 	_decor = _DoorDecor.new()
 	_decor.owner_portal = self
 	add_child(_decor)
+	var rim := _DoorRim.new()
+	rim.rect = Rect2(top_left, size)
+	LightKit.mark_emissive(rim)
+	add_child(rim)
 	_place_leaf()
 
 
@@ -296,6 +322,18 @@ func _sprite(texture: Texture2D, rect: Rect2, node_name: String) -> Sprite2D:
 	sprite.scale = rect.size / texture.get_size()
 	add_child(sprite)
 	return sprite
+
+
+## 門洞裡漏出來的光色：目的地區域色彩腳本的主光色；沒有目的地（鎖死的門）或沒寫時用這一區的，再沒有用暖白。
+func _destination_tint() -> Color:
+	var target_id := ""
+	if data != null and not data.target_level.is_empty():
+		target_id = data.target_level.get_file().get_basename()
+	for area in [target_id, area_id]:
+		var entry := ColorScript.entry_for(StringName(area)) if not area.is_empty() else {}
+		if entry.get("key") is Color:
+			return entry["key"]
+	return Color(1.0, 0.86, 0.66)
 
 
 ## 門的狀態：能進、鎖住（沒有目的地）、劇情還沒到（有目的地但旗標未成立）。
@@ -361,12 +399,28 @@ func _place_leaf() -> void:
 		_leaf.scale = base
 		_leaf.visible = visible_w > 0.2
 	else:
-		var width := lerpf(1.0, SWING_MIN_WIDTH, t)
-		_leaf.scale = Vector2(base.x * width, base.y)
-		_leaf.position = _opening.position + Vector2(0.0 if hinge < 0 else _opening.size.x * (1.0 - width), 0.0)
-		_leaf.modulate = Color(1, 1, 1).lerp(Color(SWING_SHADE, SWING_SHADE, SWING_SHADE * 1.05), t)
+		# 關著時是平的門板；推開時換成有透視的梯形（_SwingLeaf），貼到門軸那一側的內牆。
+		_leaf.scale = base
+		_leaf.position = _opening.position
+		_leaf.visible = t <= 0.001
+		if _swing != null:
+			_swing.visible = t > 0.001
+			_swing.queue_redraw()
 	if _decor != null:
 		_decor.queue_redraw()
+
+
+## 推開的門板四個角（本地座標；門軸那一側的邊不動，自由邊往裡轉，透視上變短、往門軸靠）。
+func swing_quad() -> PackedVector2Array:
+	var t := smoothstep(0.0, 1.0, _door_open)
+	var hinge: int = _look.get("hinge", -1)
+	var o := _opening
+	var hinge_x := o.position.x if hinge < 0 else o.end.x
+	var free_x := lerpf(o.end.x if hinge < 0 else o.position.x, hinge_x - hinge * o.size.x * SWING_MIN_WIDTH, t)
+	var shrink := o.size.y * 0.09 * t
+	if hinge < 0:
+		return PackedVector2Array([o.position, Vector2(free_x, o.position.y + shrink), Vector2(free_x, o.end.y - shrink * 0.5), Vector2(o.position.x, o.end.y)])
+	return PackedVector2Array([Vector2(free_x, o.position.y + shrink), Vector2(o.end.x, o.position.y), o.end, Vector2(free_x, o.end.y - shrink * 0.5)])
 
 
 ## 狀態的形狀記號（自動檢查用）：每種狀態除了燈色，還有一樣只有它有的形狀。
@@ -460,9 +514,10 @@ class _DoorShadow:
 	var rect := Rect2()
 
 	func _draw() -> void:
+		# 由外往內疊三圈，越貼近門框越暗（門框嵌進牆的接縫與陰影）。
 		for i in 3:
-			var grow := 1.0 + float(i)
-			draw_rect(Rect2(rect.position + Vector2(-grow, -grow * 0.5), rect.size + Vector2(grow * 2.0, grow * 0.5)), Color(0, 0, 0, 0.12))
+			var grow := 3.0 - float(i)
+			draw_rect(Rect2(rect.position + Vector2(-grow, -grow * 0.5), rect.size + Vector2(grow * 2.0, grow * 0.5)), Color(0, 0, 0, 0.16))
 
 
 ## 門板前面的東西（受光，和門板一起被燈照）：鎖住時的橫閂與托架、劇情還沒到時的封條。
@@ -471,7 +526,8 @@ class _DoorDecor:
 
 	const STEEL := Color("5b6470")
 	const STEEL_DARK := Color("272c33")
-	const PAPER := Color("d9cfb6")
+	## 舊牛皮紙色：暗的鋼門上比門板亮，亮的毛玻璃門上比門板暗，兩邊都分得出來。
+	const PAPER := Color("a8916a")
 	const STAMP := Color("9c2f2a")
 
 	var owner_portal: Portal
@@ -492,14 +548,98 @@ class _DoorDecor:
 				draw_rect(Rect2(x, y - 3.2, 3.0, 6.4), STEEL_DARK)
 				draw_rect(Rect2(x + 0.6, y - 2.6, 1.8, 5.2), STEEL.darkened(0.15))
 		if marks["seal"]:
-			# 封條：一條斜貼在門板與門框之間的紙條，中間一個紅色印章（沒有字）。
+			# 封條：兩條交叉貼在門板與門框之間的紙條，交叉處一個紅色印章（沒有字）；
+			# 每條紙底下一圈暗色的膠帶邊，亮的門板上也分得出來。
 			var hinge: int = owner_portal._look.get("hinge", -1)
 			var edge := opening.position.x if hinge > 0 else opening.end.x
-			var y2 := opening.position.y + opening.size.y * 0.48
-			var dir := Vector2(-hinge, 0.0)
-			var a := Vector2(edge, y2) + dir * 2.5 + Vector2(0, -3.2)
-			var b := Vector2(edge, y2) - dir * 3.0 + Vector2(0, 3.2)
-			var n := (b - a).orthogonal().normalized() * 0.9
-			draw_colored_polygon(PackedVector2Array([a + n, b + n, b - n, a - n]), PAPER.darkened(0.12))
-			draw_line(a - n, b - n, PAPER.darkened(0.45), 0.4)
-			draw_circle(a.lerp(b, 0.5), 0.7, STAMP)
+			var center := Vector2(edge, opening.position.y + opening.size.y * 0.48)
+			for tilt in [-1.0, 1.0]:
+				var a := center + Vector2(-3.2, -3.6 * tilt)
+				var b := center + Vector2(3.2, 3.6 * tilt)
+				var n := (b - a).orthogonal().normalized()
+				draw_colored_polygon(PackedVector2Array([a + n * 1.9, b + n * 1.9, b - n * 1.9, a - n * 1.9]), Color(0.12, 0.09, 0.08, 0.92))
+				draw_colored_polygon(PackedVector2Array([a + n * 0.95, b + n * 0.95, b - n * 0.95, a - n * 0.95]), PAPER)
+			draw_circle(center, 0.9, STAMP)
+
+
+## 門框的受光邊（自發光）：外緣一圈很淡的冷白線，左上（迎光）較亮、右邊較淡，暗處或深色背景前也看得出門框的輪廓。
+class _DoorRim:
+	extends Node2D
+
+	const RIM := Color(0.78, 0.86, 1.0, 0.4)
+
+	var rect := Rect2()
+
+	func _draw() -> void:
+		var r := rect
+		draw_line(r.position + Vector2(0.4, 1.0), Vector2(r.position.x + 0.4, r.end.y - 1.0), RIM, 0.6)
+		draw_line(r.position + Vector2(1.0, 0.4), Vector2(r.end.x - 1.0, r.position.y + 0.4), RIM, 0.6)
+		draw_line(Vector2(r.end.x - 0.4, r.position.y + 1.0), Vector2(r.end.x - 0.4, r.end.y - 1.0), Color(RIM, 0.22), 0.5)
+
+
+## 門洞裡面（自發光，不受外面的燈影響）：門框圖的門洞是平的黑，這裡畫出往內漸暗的空間：天花板、兩側內牆、地板往裡延伸一段、最裡面的牆；
+## 門軸對面那一側的內牆漏出目的地區域的光色。關著時被門板蓋住。
+class _DoorInside:
+	extends Node2D
+
+	var owner_portal: Portal
+	var tint := Color(1.0, 0.86, 0.66)
+
+	func _draw() -> void:
+		if owner_portal == null:
+			return
+		var o := owner_portal._opening
+		var depth := o.size.x * 0.24
+		var back := Rect2(o.position + Vector2(depth, depth * 0.7), o.size - Vector2(depth * 2.0, depth * 0.7 + depth * 0.45))
+		var shade := func(k: float) -> Color: return Color(tint.r * k, tint.g * k, tint.b * k * 1.05)
+		var dark: Color = shade.call(0.07)
+		draw_rect(o, dark)
+		var hinge: int = owner_portal._look.get("hinge", -1)
+		var tl := o.position
+		var tr := Vector2(o.end.x, o.position.y)
+		var bl := Vector2(o.position.x, o.end.y)
+		var br := o.end
+		var btl := back.position
+		var btr := Vector2(back.end.x, back.position.y)
+		var bbl := Vector2(back.position.x, back.end.y)
+		var bbr := back.end
+		# 天花板最暗；地板近處被另一邊的燈照亮、往裡變暗；兩側內牆：門軸對面那一側漏進目的地的光（近亮遠暗），另一側暗；最裡面的牆是中間調。
+		draw_polygon(PackedVector2Array([tl, tr, btr, btl]), PackedColorArray([dark, dark, dark, dark]))
+		var floor_near: Color = shade.call(0.42)
+		var floor_far: Color = shade.call(0.16)
+		draw_polygon(PackedVector2Array([bl, br, bbr, bbl]), PackedColorArray([floor_near, floor_near, floor_far, floor_far]))
+		var wall: Color = shade.call(0.1)
+		var lit_near: Color = shade.call(0.4)
+		var lit_far: Color = shade.call(0.14)
+		var left_lit := hinge > 0
+		draw_polygon(PackedVector2Array([tl, btl, bbl, bl]), PackedColorArray([lit_near if left_lit else wall, lit_far if left_lit else wall, lit_far if left_lit else wall, lit_near if left_lit else wall]))
+		draw_polygon(PackedVector2Array([tr, btr, bbr, br]), PackedColorArray([lit_near if not left_lit else wall, lit_far if not left_lit else wall, lit_far if not left_lit else wall, lit_near if not left_lit else wall]))
+		draw_rect(back, shade.call(0.13))
+		# 地板與內牆交界一條淡亮線（地板往裡延伸），亮的那一側內牆和最裡面的牆交界也一條。
+		draw_line(bbl, bbr, Color(shade.call(0.6), 0.7), 0.5)
+		var lit_edge_x := back.position.x if left_lit else back.end.x
+		draw_line(Vector2(lit_edge_x, back.position.y), Vector2(lit_edge_x, back.end.y), Color(shade.call(0.45), 0.6), 0.5)
+
+
+## 推開的門板：有透視的梯形（受光），門軸那一側的邊不動，越開越暗（轉進門裡、背光）。
+class _SwingLeaf:
+	extends Node2D
+
+	var owner_portal: Portal
+
+	func _draw() -> void:
+		if owner_portal == null or owner_portal._leaf == null:
+			return
+		var t := smoothstep(0.0, 1.0, owner_portal._door_open)
+		if t <= 0.001:
+			return
+		var quad := owner_portal.swing_quad()
+		var hinge: int = owner_portal._look.get("hinge", -1)
+		var shade := lerpf(1.0, SWING_SHADE, t)
+		var c := Color(shade, shade, shade * 1.04)
+		var uvs := PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)])
+		draw_polygon(quad, PackedColorArray([c, c, c, c]), uvs, owner_portal._leaf.texture)
+		# 門板的厚度：自由邊一條暗線。
+		var free_top := quad[1] if hinge < 0 else quad[0]
+		var free_bottom := quad[2] if hinge < 0 else quad[3]
+		draw_line(free_top, free_bottom, Color(0.05, 0.05, 0.07, 0.9), 0.8)
