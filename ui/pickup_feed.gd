@@ -105,14 +105,20 @@ func lines() -> PackedStringArray:
 	return out
 
 
+## 同時顯示的行數上限跟著介面資訊量（精簡 2 行、完整 4 行，NE-510）；滿了就換掉最舊的一行。
 func _free_row() -> _Row:
 	var oldest: _Row = null
+	var free: _Row = null
+	var shown := 0
 	for row in _rows:
 		if not row.visible:
-			return row
+			if free == null:
+				free = row
+			continue
+		shown += 1
 		if oldest == null or row.serial < oldest.serial:
 			oldest = row
-	return oldest
+	return free if free != null and shown < clampi(int(HudRules.value("pickup_rows")), 1, MAX_ROWS) else oldest
 
 
 func _process(delta: float) -> void:
@@ -122,6 +128,19 @@ func _process(delta: float) -> void:
 		return
 	var still_showing := false
 	var reduce := Settings.get_reduce_ui_motion()
+	# 畫面上同時要讀的字有上限（NE-510）：有人在講話又有互動提示時只留最新的一行，其餘提早淡出。
+	var cap := clampi(int(HudRules.value("pickup_rows")), 1, MAX_ROWS)
+	if TextTraffic.speaker() != 0 and PromptLayout.any_showing():
+		cap = 1
+	var newer := 0
+	for row in _rows:
+		if row.visible:
+			newer = 0
+			for other in _rows:
+				if other.visible and other.serial > row.serial:
+					newer += 1
+			if newer >= cap:
+				row.left = minf(row.left, FADE)
 	for row in _rows:
 		if not row.visible:
 			continue

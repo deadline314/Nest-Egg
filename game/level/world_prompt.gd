@@ -118,6 +118,7 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	PromptLayout.unregister(self)
+	PromptLayout.release_interaction(self)
 	TextTraffic.release(self)
 
 
@@ -228,6 +229,15 @@ func is_showing() -> bool:
 	return _layout_allowed and layout_requested()
 
 
+## 目前的淡入程度與畫面上的字（畫面普查用）。
+func display_alpha() -> float:
+	return _alpha
+
+
+func shown_text() -> String:
+	return _display_text
+
+
 ## Hidden for lack of space is still eligible for the next layout pass.
 func layout_requested() -> bool:
 	return enabled and visible and not _presentation_blocked() and not _display_text.is_empty() \
@@ -332,7 +342,14 @@ func _player_near() -> bool:
 			else player != null and player.global_position.distance_to(global_position - offset) <= radius
 	var wants := in_reach and (not is_instance_valid(interaction_owner) or Story.framing.is_interaction_prompt_target(interaction_owner))
 	if voice == TextTraffic.Voice.NONE:
-		return wants
+		if not wants:
+			PromptLayout.release_interaction(self)
+			return false
+		# 選到的互動對象永遠優先；其餘依距離排隊，只有最近的幾個展開（NE-510）。
+		var selected := is_instance_valid(interaction_owner) and Story.framing.interaction_prompt_target() == interaction_owner
+		var anchor := global_position - offset
+		var distance := -1.0 if selected else (player.global_position.distance_to(anchor) if player != null else radius)
+		return PromptLayout.claim_interaction(self, distance)
 	if not wants:
 		TextTraffic.release(self)
 		return false

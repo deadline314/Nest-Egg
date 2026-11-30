@@ -43,6 +43,9 @@ var _target: Dictionary = {}
 var _sample_cell := Vector2i(-1, -1)
 var _world_hash := 0
 var _framing_bottom := INF
+## 精簡模式（NE-510）：目標列只在進區域、目標改變後出現一陣子，或主角停下不動一會兒時出現。
+var _show_left := 0.0
+var _still := 0.0
 
 
 func _ready() -> void:
@@ -124,8 +127,31 @@ func _process(delta: float) -> void:
 	yielding = row_rect.has_area() and (PromptLayout.covers(row_rect) or _combat_hud_intersects(row_rect))
 	_set_pointer_covered(DialogueLayer.radio_visible() or yielding)
 	var target_alpha := 0.0 if yielding else (1.0 if _idle < 5 or not Settings.get_hud_auto_hide() else 0.4)
+	if HudRules.value("objective") == "contextual":
+		target_alpha = 0.0 if yielding or not _contextual_wanted(delta) else 1.0
 	_row.modulate.a = target_alpha if yielding or Settings.get_reduce_ui_motion() else move_toward(_row.modulate.a, target_alpha, delta / YIELD_FADE)
 	_update_arrow()
+
+
+## 精簡模式：現在該不該出現。戰鬥中、有人在講話、有互動提示或地名標示時讓位，倒數也先停著，等讓位結束才開始算。
+func _contextual_wanted(delta: float) -> bool:
+	if busy():
+		_still = 0.0
+		return false
+	var still := level.player.velocity.length_squared() < 25.0
+	_still = _still + delta if still else 0.0
+	_show_left = maxf(0.0, _show_left - delta)
+	return _show_left > 0.0 or _still >= HudRules.timing("idle_reveal_seconds")
+
+
+## 畫面上正有更重要的事：交戰、講話、互動提示、地名標示。
+func busy() -> bool:
+	if HudRules.in_combat() or TextTraffic.speaker() != 0 or PromptLayout.any_showing():
+		return true
+	for marker in get_tree().get_nodes_in_group(LocationMarker.GROUP):
+		if (marker as LocationMarker).is_showing():
+			return true
+	return false
 
 
 ## Visibility handoff is synchronous: frozen worlds skip ordinary HUD callbacks.
@@ -147,9 +173,26 @@ func _set_pointer_covered(covered: bool) -> void:
 		_arrow.mouse_filter = filter
 
 
+## 畫面普查用：目標列與方向提示是否看得到、上面的字。
+func objective_shown() -> bool:
+	return _row != null and _row.is_visible_in_tree() and _row.modulate.a >= ScreenCensus.VISIBLE_ALPHA
+
+
+func objective_text() -> String:
+	return _label.text if _label != null else ""
+
+
+func direction_shown() -> bool:
+	return _arrow != null and _arrow.is_visible_in_tree() and _arrow.modulate.a >= ScreenCensus.VISIBLE_ALPHA
+
+
+func direction_text() -> String:
+	return _arrow.text if _arrow != null else ""
+
+
 ## 目標列目前在世界座標的範圍（和世界提示比對用）；沒顯示時回傳空矩形。
 func row_world_rect() -> Rect2:
-	if _row == null or not _row.is_visible_in_tree() or level == null:
+	if _row == null or not _row.is_visible_in_tree() or level == null or (HudRules.value("objective") == "contextual" and _row.modulate.a <= 0.01):
 		return Rect2()
 	return get_viewport().get_canvas_transform().affine_inverse() * _row.get_global_rect().grow(2.0)
 
@@ -187,6 +230,7 @@ func _refresh_target() -> void:
 	if key != _goal_key:
 		_goal_key = key
 		_idle = 0
+		_show_left = HudRules.timing("objective_seconds")
 		if not step.is_empty():
 			_pulse_row.call_deferred()
 	if _label != null:
@@ -241,6 +285,10 @@ func _first_exit(path: String) -> Dictionary:
 
 
 func _update_arrow() -> void:
+	# 精簡模式：方向提示只跟著目標列一起出現。
+	if HudRules.value("objective") == "contextual" and _row.modulate.a < 0.5:
+		_arrow.visible = false
+		return
 	_arrow.visible = _place_arrow()
 
 

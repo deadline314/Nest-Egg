@@ -98,6 +98,15 @@ func visible_count() -> int:
 	return _active.size()
 
 
+## 目前畫面上的台詞（畫面普查用）。
+func shown_lines() -> PackedStringArray:
+	var out := PackedStringArray()
+	for bubble in _active:
+		if not bool(bubble.get("leaving", false)):
+			out.append(str(bubble.get("text", "")))
+	return out
+
+
 func is_busy() -> bool:
 	return not _queue.is_empty() or not _active.is_empty()
 
@@ -141,6 +150,9 @@ func _process(delta: float) -> void:
 	var granted := true
 	if is_busy():
 		granted = TextTraffic.claim(self, _current_voice())
+		# 戰鬥中不出現非戰鬥資訊（NE-510）：路人閒聊的下一句等交戰結束再說；對凜說的話照常。
+		if granted and _current_voice() == TextTraffic.Voice.AMBIENT and HudRules.in_combat():
+			granted = false
 	else:
 		TextTraffic.release(self)
 	_layout_boxes()

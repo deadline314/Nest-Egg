@@ -33,6 +33,8 @@ const RAIL_GAP := 7.0
 const RAIL_WIDTH := 2.0
 ## 暗色襯底：從文字左緣再往左延伸多遠才完全透明、最深處的不透明度（HDR 線性混色，要夠高才看得出來）。
 const WASH_REACH := 96.0
+## 畫面普查（ScreenCensus）找標示用的群組。
+const GROUP := &"location_marker"
 const WASH_ALPHA := 0.62
 const WASH_COLOR := Color("060b12")
 const SCAN_STEP := 3.0
@@ -99,6 +101,7 @@ func _ready() -> void:
 	layer = UiLayers.LOCATION_MARKER
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group(UiLayers.PRESENTATION_GROUP)
+	add_to_group(GROUP)
 	_root = Control.new()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.theme = UiKit.theme()

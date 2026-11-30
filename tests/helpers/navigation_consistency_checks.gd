@@ -120,6 +120,7 @@ static func _check_modal_passthrough(suite: TestSuite) -> void:
 static func _check_entry_hint(suite: TestSuite) -> void:
 	var data := (load("res://data/levels/ch1_street.tres") as LevelData).duplicate(true) as LevelData
 	data.intro_scene = &""
+	HudRules.forget_taught(Hud.CONTROLS_CARD_TAUGHT)  # 前面的測試已經看過操作提示卡（NE-510：同一位玩家只出現一次）
 	var fresh := await suite.start_level(data)
 	await suite.frames(6)
 	suite.check(not fresh.hud._hint_expired, "新遊戲第一次進關卡時保留開場操作提示")

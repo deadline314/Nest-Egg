@@ -10,6 +10,9 @@ static func run(suite: TestSuite) -> void:
 
 
 static func _hints(suite: TestSuite) -> void:
+	# 這裡測提示的機制（同一句會重複出現），用完整的介面資訊量；精簡模式「同一句只教一次」由 HudDeclutterSuite 測。
+	var density: String = Settings.get_hud_density()
+	Settings.set_hud_density(HudRules.FULL)
 	var level: Level = await suite.start_level(PropsSuite.level_data())
 	var hud := level.hud
 	var owner := Node.new()
@@ -63,6 +66,7 @@ static func _hints(suite: TestSuite) -> void:
 	await suite.frames(2)
 	suite.check(hud._hint_owner == null and hud._hint_expired and not hud._controls_card.visible, "real owner removal invalidates cue before reuse")
 	await suite.end_level(level)
+	Settings.set_hud_density(density)
 
 
 static func _dialogue(suite: TestSuite) -> void:

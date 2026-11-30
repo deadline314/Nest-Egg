@@ -188,6 +188,15 @@ func _cache_prompt_bounds() -> void:
 
 
 ## Protect visible threats, including the head above their physical collider.
+## 頭上的戰鬥記號（畫面普查用）：可終結的菱形、被引來的三角；沒有時是空字串。
+func census_mark() -> String:
+	if _dying:
+		return ""
+	if _is_finishable:
+		return "finish_mark"
+	return "alert_mark" if _alert_left > 0.0 else ""
+
+
 func prompt_obstacle_rect() -> Rect2:
 	if not is_visible_in_tree() or _dying:
 		return Rect2()

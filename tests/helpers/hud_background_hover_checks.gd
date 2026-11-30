@@ -112,6 +112,7 @@ static func run(suite: TestSuite) -> void:
 	# 4. 用新 HUD 驗操作提示卡；上面的 Hover 等待不能花掉這個案例的閱讀時間。
 	await suite.frames(2)  # 讓另一個通訊層先釋放，再重設原關卡的演出。
 	await suite.end_level(level)
+	HudRules.forget_taught(Hud.CONTROLS_CARD_TAUGHT)  # 前面的測試已經看過操作提示卡（NE-510：同一位玩家只出現一次）
 	level = await suite.start_level(PropsSuite.level_data())
 	hud = level.hud
 	pause = level._pause_menu

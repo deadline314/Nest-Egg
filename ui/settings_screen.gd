@@ -28,6 +28,8 @@ const COPY := {
 	"language_saved": ["已儲存。重新啟動後套用。", "保存しました。再起動後に反映されます。", "Saved. Restart to apply."],
 	"hud": ["HUD 自動隱藏", "HUD を自動で隠す", "Auto-hide HUD"],
 	"hud_hint": ["閒置時淡出生命與護盾，受傷或格擋時顯示。", "待機中は体力とシールドを隠し、被弾・ガード時に表示します。", "Fade health and shield while idle. Show them on a hit or block."],
+	"hud_full": ["完整介面資訊", "情報をすべて表示", "Full HUD"],
+	"hud_full_hint": ["關閉時只在需要時顯示任務、信用點與武器欄。", "オフにすると目標・クレジット・武器欄は必要な時だけ表示します。", "When off, objectives, credits and weapons show only when needed."],
 	"quest_objective": ["顯示任務目標列", "現在の目標を表示", "Show quest objective"],
 	"quest_objective_hint": ["顯示追蹤中的目標，閒置時淡出。", "追跡中の目標を表示し、待機中は薄くします。", "Show the tracked goal and fade it while idle."],
 	"quest_arrows": ["顯示目標方向箭頭", "目標への矢印を表示", "Show objective arrows"],
@@ -120,6 +122,7 @@ var _sliders: Dictionary[StringName, HSlider] = {}
 var _slider_values: Dictionary[StringName, Label] = {}
 var _fullscreen: CheckButton
 var _hud_auto_hide: CheckButton
+var _hud_full: CheckButton
 var _quality_option: OptionButton
 var _reduce_flashes: CheckButton
 var _reduce_ui_motion: CheckButton
@@ -334,6 +337,15 @@ func _build_display_tab() -> Control:
 		Settings.set_hud_auto_hide(on)
 		Sfx.play(&"ui_confirm", -6.0, 0.0))
 	box.add_child(_hud_auto_hide)
+	_hud_full = CheckButton.new()
+	_hud_full.text = _text("hud_full")
+	_hud_full.tooltip_text = _text("hud_full_hint")
+	_hud_full.focus_mode = Control.FOCUS_ALL
+	_hud_full.button_pressed = Settings.get_hud_density() == HudRules.FULL
+	_hud_full.toggled.connect(func(on: bool) -> void:
+		Settings.set_hud_density(HudRules.FULL if on else HudRules.MINIMAL)
+		Sfx.play(&"ui_confirm", -6.0, 0.0))
+	box.add_child(_hud_full)
 	for key: String in ["quest_objective", "quest_arrows"]:
 		var toggle := CheckButton.new()
 		toggle.text = _text(key)
@@ -882,6 +894,7 @@ func _reset_current_tab() -> void:
 		for key: String in _quest_toggles:
 			_quest_toggles[key].set_pressed_no_signal(true)
 		_hud_auto_hide.set_pressed_no_signal(Settings.get_hud_auto_hide())
+		_hud_full.set_pressed_no_signal(Settings.get_hud_density() == HudRules.FULL)
 		_sync_fullscreen()
 		_brightness_slider.set_value_no_signal(roundf(Settings.get_brightness() * 100.0))
 		_update_brightness_label()
