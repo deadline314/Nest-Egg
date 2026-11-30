@@ -1865,6 +1865,21 @@
   },
   "P-ENV-021": {
    "none": "在第二章阿梨家原互動驗證，涵蓋放到濕架與乾架的沖洗動作。"
+  },
+  "P-AMB-015": {
+   "none": "天氣的聲音跟著雨勢、風與遮蔽由天氣播放（WeatherAudio），雷聲由閃電依距離延遲播放；由 EnvironmentSuite 的天氣聲音檢查驗證"
+  },
+  "P-AMB-016": {
+   "none": "天氣的聲音跟著雨勢、風與遮蔽由天氣播放（WeatherAudio），雷聲由閃電依距離延遲播放；由 EnvironmentSuite 的天氣聲音檢查驗證"
+  },
+  "P-AMB-017": {
+   "none": "天氣的聲音跟著雨勢、風與遮蔽由天氣播放（WeatherAudio），雷聲由閃電依距離延遲播放；由 EnvironmentSuite 的天氣聲音檢查驗證"
+  },
+  "P-ENV-022": {
+   "none": "天氣的聲音跟著雨勢、風與遮蔽由天氣播放（WeatherAudio），雷聲由閃電依距離延遲播放；由 EnvironmentSuite 的天氣聲音檢查驗證"
+  },
+  "P-ENV-023": {
+   "none": "天氣的聲音跟著雨勢、風與遮蔽由天氣播放（WeatherAudio），雷聲由閃電依距離延遲播放；由 EnvironmentSuite 的天氣聲音檢查驗證"
   }
  }
 }

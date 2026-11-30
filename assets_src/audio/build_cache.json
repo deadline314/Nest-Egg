@@ -117,9 +117,21 @@
    "fp": "3b3dd8178bde4dd51467437bf156d96663fde5b9",
    "sha1": "d855862a2ac95b10e101efca5c7eba27f7e08934"
   },
+  "audio/sfx/amb_rain_canopy_01.ogg": {
+   "fp": "61c6813f0da25d6f6bdfbfda6191a5786baae246",
+   "sha1": "918fc3d0645d87c76277a2b96c2555ea50fddd2b"
+  },
+  "audio/sfx/amb_rain_heavy_01.ogg": {
+   "fp": "0653c5bd8b0b66989c92402e5af45f449854daf0",
+   "sha1": "cad20b8bbcc8ebff87593d8b98ec394dc18f5452"
+  },
   "audio/sfx/amb_rain_light_01.ogg": {
    "fp": "b02778a73c9b6bd3938934b99a9028c025e34b45",
    "sha1": "592cf8134b513c18bc2c72e14b83bb343c33b8ed"
+  },
+  "audio/sfx/amb_rain_roof_01.ogg": {
+   "fp": "6379380968bf9078017a71750721682bd5b63c16",
+   "sha1": "5621e460414c4b3211fea23f1a0fab0de7b32be7"
   },
   "audio/sfx/amb_ventilation_01.ogg": {
    "fp": "6c8ccde4644870e5be943b8a4424cdead62ca327",
@@ -1180,6 +1192,34 @@
   "audio/sfx/thunder_04.ogg": {
    "fp": "d5f9835e00d9173b50e9c8511726621239ce09aa",
    "sha1": "3f9e7081b11a2bb87542697691010751ef9aca8d"
+  },
+  "audio/sfx/thunder_far_01.ogg": {
+   "fp": "f7b49b93d60b0c9501ea03557534bda4f9b256b6",
+   "sha1": "09e58673426070928e6de8c3e9c50eef1a7c6c33"
+  },
+  "audio/sfx/thunder_far_02.ogg": {
+   "fp": "e2baad56093cb2e8cbcf19ba6cdac50180cd9a14",
+   "sha1": "bf62932ff73a506ad60dbf7c55d4ff3340e01bb4"
+  },
+  "audio/sfx/thunder_far_03.ogg": {
+   "fp": "36e5195ef46eb534ddf9726ea32d3d3f57603830",
+   "sha1": "ead892513bca6462da237ff9dd1c76b73db3e1e8"
+  },
+  "audio/sfx/thunder_far_04.ogg": {
+   "fp": "5c5c7f6ac4ff67bd35bea64404bcc5c993f8c072",
+   "sha1": "63117dcbd7d26f74c1eaec4137887dfedec6abb8"
+  },
+  "audio/sfx/thunder_near_01.ogg": {
+   "fp": "a43e4045c5eb027e2f4bb29e12f09297a668ca92",
+   "sha1": "116992acda723b05c4402a18e3170ce6e50cfb82"
+  },
+  "audio/sfx/thunder_near_02.ogg": {
+   "fp": "0f013d6b5bcdcf6ada99ea0a3dce87efb5a38f7a",
+   "sha1": "ab0aa69f4ca19305994eca0fc8f687762b28eeae"
+  },
+  "audio/sfx/thunder_near_03.ogg": {
+   "fp": "a683206a61e672fff47da4e1943dd5d4c93cc623",
+   "sha1": "62eaceb00682398c0b99a3b9f8e89e2ae13589a6"
   },
   "audio/sfx/ui_cancel_01.ogg": {
    "fp": "6eb0b0fab82353228be6c2f6dcc76e6c0cb7377f",

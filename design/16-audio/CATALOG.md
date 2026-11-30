@@ -4,7 +4,7 @@
 
 欄位：編號｜時長（秒）｜素材包／檔案｜說明｜目前用在哪些位置
 
-## AMB 環境循環（261）
+## AMB 環境循環（279）
 
 | 編號 | 時長 | 素材包／檔案 | 說明 | 位置 |
 |---|---|---|---|---|
@@ -246,29 +246,47 @@
 | AMB-0289 | 24.2 | fs_cc0-thunder／237519_3200265-hq.mp3 | Thunder（Vurca，24.3 秒） |  |
 | AMB-0290 | 15.0 | fs_cc0-thunder／242048_1675125-hq.mp3 | Lightning Strike（Turrus，15.0 秒） |  |
 | AMB-0291 | 7.4 | fs_cc0-thunder／29756_229898-hq.mp3 | thunder1.wav（deleted_user_229898，7.4 秒） |  |
-| AMB-0292 | 14.3 | fs_cc0-thunder／338088_4535165-hq.mp3 | Thunder Clap 4（jzielke011，14.3 秒） | P-ENV-011 |
+| AMB-0292 | 14.3 | fs_cc0-thunder／338088_4535165-hq.mp3 | Thunder Clap 4（jzielke011，14.3 秒） | P-ENV-011、P-ENV-022 |
 | AMB-0293 | 15.1 | fs_cc0-thunder／338089_4535165-hq.mp3 | Thunder Clap 3（jzielke011，15.1 秒） | P-ENV-011 |
 | AMB-0294 | 10.7 | fs_cc0-thunder／338091_4535165-hq.mp3 | Thunder Clap 1（jzielke011，10.7 秒） | P-ENV-011 |
 | AMB-0295 | 16.0 | fs_cc0-thunder／338093_4535165-hq.mp3 | Thunder Clap 5（jzielke011，16.0 秒） | P-ENV-011 |
 | AMB-0296 | 18.5 | fs_cc0-thunder／347562_5481182-hq.mp3 | Distant Thunder Clap_Gentle.wav（mikala_oidua，18.5 秒） |  |
 | AMB-0297 | 22.6 | fs_cc0-thunder／37299_61278-hq.mp3 | Thunder.wav（Xythe，22.6 秒） |  |
 | AMB-0298 | 18.0 | fs_cc0-thunder／38248_66959-hq.mp3 | thunder5.wav（nednednerb，18.0 秒） |  |
-| AMB-0299 | 14.0 | fs_cc0-thunder／394959_1036771-hq.mp3 | thunder boomer_raw.wav（parabolix，14.0 秒） |  |
-| AMB-0300 | 17.3 | fs_cc0-thunder／399656_2341984-hq.mp3 | sfx_thunder blast.wav（bajko，17.3 秒） |  |
-| AMB-0301 | 16.0 | fs_cc0-thunder／414050_2154914-hq.mp3 | Thunder big（s-light，16.0 秒） |  |
+| AMB-0299 | 14.0 | fs_cc0-thunder／394959_1036771-hq.mp3 | thunder boomer_raw.wav（parabolix，14.0 秒） | P-ENV-022 |
+| AMB-0300 | 17.3 | fs_cc0-thunder／399656_2341984-hq.mp3 | sfx_thunder blast.wav（bajko，17.3 秒） | P-ENV-022 |
+| AMB-0301 | 16.0 | fs_cc0-thunder／414050_2154914-hq.mp3 | Thunder big（s-light，16.0 秒） | P-ENV-023 |
 | AMB-0302 | 11.4 | fs_cc0-thunder／458015_3366749-hq.mp3 | big thunder clap（seth-m，11.4 秒） |  |
-| AMB-0303 | 20.0 | fs_cc0-thunder／486557_5953161-hq.mp3 | thunder.rumble.ogg（xUMR，20.0 秒） |  |
+| AMB-0303 | 20.0 | fs_cc0-thunder／486557_5953161-hq.mp3 | thunder.rumble.ogg（xUMR，20.0 秒） | P-ENV-023 |
 | AMB-0304 | 17.3 | fs_cc0-thunder／50053_333536-hq.mp3 | rain_session_thunder1_2006.wav（vibe_crc，17.3 秒） |  |
 | AMB-0305 | 20.7 | fs_cc0-thunder／511348_8472935-hq.mp3 | Rain and Thunder（se2001，20.7 秒） |  |
 | AMB-0306 | 13.5 | fs_cc0-thunder／534023_9395330-hq.mp3 | Thunderclap（Fission9，13.5 秒） |  |
-| AMB-0307 | 22.6 | fs_cc0-thunder／580591_8392567-hq.mp3 | relámpago_lightning_lluvia_rain.WAV（SergioJbs，22.6 秒） |  |
+| AMB-0307 | 22.6 | fs_cc0-thunder／580591_8392567-hq.mp3 | relámpago_lightning_lluvia_rain.WAV（SergioJbs，22.6 秒） | P-ENV-023 |
 | AMB-0308 | 17.4 | fs_cc0-thunder／613973_13583433-hq.mp3 | Thunder Storm.wav（beanogreen，17.5 秒） |  |
-| AMB-0309 | 22.1 | fs_cc0-thunder／652690_14225658-hq.mp3 | Thunder strike（AyaDrevis，22.1 秒） |  |
+| AMB-0309 | 22.1 | fs_cc0-thunder／652690_14225658-hq.mp3 | Thunder strike（AyaDrevis，22.1 秒） | P-ENV-023 |
 | AMB-0310 | 16.0 | fs_cc0-thunder／672776_1357949-hq.mp3 | Thunder Clap（DaniloSFX，16.0 秒） |  |
 | AMB-0311 | 19.3 | fs_cc0-thunder／729539_7818039-hq.mp3 | Lightning Thunder Crack（Infinita08，19.3 秒） |  |
 | AMB-0312 | 14.0 | fs_cc0-thunder／840628_16682330-hq.mp3 | Closeup Thunder Strike 01（loganzsound，14.0 秒） |  |
 | AMB-0313 | 18.1 | fs_cc0-thunder／87963_533680-hq.mp3 | thunder.wav（guitarguy1985，18.1 秒） |  |
 | AMB-0314 | 2.5 | clips_sfx／AMB-0314.wav | 擷取自 AMB-0005 的 0.00–2.48 秒 | P-CHR-013 |
+| AMB-0315 | 73.8 | fs_cc0-rain-canopy／142937_1504845-hq.mp3 | LightRain_PlasticSkylight.mp3（Andron827，73.8 秒） |  |
+| AMB-0316 | 60.2 | fs_cc0-rain-canopy／19848_11628-hq.mp3 | rain_on_awning.flac（yawfle，60.2 秒） |  |
+| AMB-0317 | 199.0 | fs_cc0-rain-canopy／443020_3728489-hq.mp3 | AMB_Raining_Awning.wav（cribbler，199.0 秒） |  |
+| AMB-0318 | 81.7 | fs_cc0-rain-canopy／454130_612689-hq.mp3 | rain light on awning close drops on fabric.flac（kyles，81.7 秒） | P-AMB-016 |
+| AMB-0319 | 169.9 | fs_cc0-rain-canopy／713965_11519060-hq.mp3 | rain drops on glass awning（bruno.auzet，169.9 秒） |  |
+| AMB-0320 | 205.2 | fs_cc0-rain-canopy／826025_5828667-hq.mp3 | RAIN_Summer Rain.City Yard.Entrance Canopy.Eaves Leaking.Drops On Plants And Asphalt 3_EM（newlocknew，205.2 秒） |  |
+| AMB-0321 | 45.9 | fs_cc0-rain-heavy／338109_1480854-hq.mp3 | Heavy rain, splatty on stone.wav（SpliceSound，45.9 秒） | P-AMB-015 |
+| AMB-0322 | 165.9 | fs_cc0-rain-heavy／383727_7146007-hq.mp3 | Hail Heavy Rain（deleted_user_7146007，165.9 秒） |  |
+| AMB-0323 | 100.0 | fs_cc0-rain-heavy／435222_8224400-hq.mp3 | Heavy rain with thuder（dersinnsspace，100.0 秒） |  |
+| AMB-0324 | 23.3 | fs_cc0-rain-heavy／467326_6597506-hq.mp3 | Heavy Rain & Wind.aif（jackcursham，23.3 秒） |  |
+| AMB-0325 | 65.3 | fs_cc0-rain-heavy／505469_6150892-hq.mp3 | Heavy Rain and Wind.wav（SpaceJoe，65.3 秒） |  |
+| AMB-0326 | 151.0 | fs_cc0-rain-heavy／666624_1106446-hq.mp3 | Heavy Rain（EricsSoundschmiede，151.0 秒） |  |
+| AMB-0327 | 72.7 | fs_cc0-rain-roof／239939_8432823-hq.mp3 | Rain falling on a metal roof - 96 kHz / 24 Bit（GregorQuendel，72.7 秒） |  |
+| AMB-0328 | 24.8 | fs_cc0-rain-roof／333509_5887515-hq.mp3 | January rain on a roof.aif（mmorgaine，24.8 秒） |  |
+| AMB-0329 | 96.0 | fs_cc0-rain-roof／450360_612689-hq.mp3 | rain medium on terrasse roof.flac（kyles，96.1 秒） | P-AMB-017 |
+| AMB-0330 | 47.0 | fs_cc0-rain-roof／451152_612689-hq.mp3 | rain light on tin roof soft.flac（kyles，47.0 秒） |  |
+| AMB-0331 | 61.5 | fs_cc0-rain-roof／527499_288104-hq.mp3 | Rain on Shed Roof（timothyd4y，61.5 秒） |  |
+| AMB-0332 | 54.5 | fs_cc0-rain-roof／669487_13504080-hq.mp3 | Rain on roofs（xkeril，54.5 秒） |  |
 
 ## ELC 電子與能量（730）
 
@@ -1160,61 +1178,61 @@
 | GUN-0028 | 5.7 | oga_gunshots／Unkown.wav |  |  |
 | GUN-0029 | 1.7 | oga_hollywood-style-pistol-silencer-sound-effect／silencer.wav | suppressed pistol shot |  |
 | GUN-0030 | 9.9 | oga_the-free-firearm-sound-library／Prepared SFX Library/1911/A_34P.wav | 1911, handgun, pistol, semi automatic, .45, gunshot, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0031 | 9.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/1911/A_42P.wav | 1911, handgun, pistol, semi automatic, .45, gunshot, near distance, front of shooter, left, right, stereo |  |
+| GUN-0031 | 9.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/1911/A_42P.wav | Real .45 pistol near; 96kHz/24bit stereo, long tail - trim |  |
 | GUN-0032 | 9.8 | oga_the-free-firearm-sound-library／Prepared SFX Library/1917/B_16P.wav | Springfield 1917, rifle, bolt action, .30-06, gunshot, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0033 | 11.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/1917/B_24P.wav | Springfield 1917, rifle, bolt action, .30-06, gunshot, near distance, front of shooter, left, right, stereo |  |
-| GUN-0034 | 9.9 | oga_the-free-firearm-sound-library／Prepared SFX Library/AK-47/C_27P.wav | AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunshots, long burst, near distance, front of shooter, left, right, stereo |  |
-| GUN-0035 | 12.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/AK-47/C_28P.wav | AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunshot, near distance, front of shooter, left, right, stereo |  |
-| GUN-0036 | 8.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/AK-47/C_29P.wav | AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunshots, short burst, near distance, front of shooter, left, right, stereo |  |
+| GUN-0033 | 11.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/1917/B_24P.wav | Real bolt-action/heavy rifle: Springfield 1917 .30-06 near |  |
+| GUN-0034 | 9.9 | oga_the-free-firearm-sound-library／Prepared SFX Library/AK-47/C_27P.wav | Real AK-47 long burst near |  |
+| GUN-0035 | 12.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/AK-47/C_28P.wav | Real AK-47 single/semiauto near |  |
+| GUN-0036 | 8.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/AK-47/C_29P.wav | Real AK-47 short burst near |  |
 | GUN-0037 | 8.8 | oga_the-free-firearm-sound-library／Prepared SFX Library/AK-47/C_31P.wav | AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunshot, mid distance, front of shooter, forward, back, stereo, last round |  |
 | GUN-0038 | 29.4 | oga_the-free-firearm-sound-library／Prepared SFX Library/AK-47/C_34P.wav | AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunshots, short burst, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0039 | 12.3 | oga_the-free-firearm-sound-library／Prepared SFX Library/AK-47/C_36P.wav | AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39, gunshots, long burst, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0040 | 6.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/AR-15/D_24P.wav | AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0041 | 10.2 | oga_the-free-firearm-sound-library／Prepared SFX Library/AR-15/D_32P.wav | AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45, gunshot, near distance, front of shooter, left, right, stereo |  |
+| GUN-0040 | 6.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/AR-15/D_24P.wav | AR-15 mid distance (reads as distant enemy) |  |
+| GUN-0041 | 10.2 | oga_the-free-firearm-sound-library／Prepared SFX Library/AR-15/D_32P.wav | Real AR-15/M4 5.56 single near |  |
 | GUN-0042 | 8.4 | oga_the-free-firearm-sound-library／Prepared SFX Library/Arisaka/E_18P.wav | Arisaka, rifle, bolt action, .30-06, gunshot, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0043 | 6.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/Arisaka/E_25P.wav | Arisaka, rifle, bolt action, .30-06, gunshot, near distance, front of shooter, left, right, stereo |  |
-| GUN-0044 | 8.4 | oga_the-free-firearm-sound-library／Prepared SFX Library/Bersa/F_41P.wav | Bersa, handgun, pistol, semi automatic, .380, gunshot, gunshot, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0045 | 7.6 | oga_the-free-firearm-sound-library／Prepared SFX Library/Bersa/F_47P.wav | Bersa, handgun, pistol, semi automatic, .380, gunshot, near distance, front of shooter, left, right, stereo |  |
+| GUN-0043 | 6.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/Arisaka/E_25P.wav | Real bolt-action/heavy rifle: Arisaka bolt-action near |  |
+| GUN-0044 | 8.4 | oga_the-free-firearm-sound-library／Prepared SFX Library/Bersa/F_41P.wav | .380 pistol mid distance |  |
+| GUN-0045 | 7.6 | oga_the-free-firearm-sound-library／Prepared SFX Library/Bersa/F_47P.wav | Real .380 pistol near; 96kHz/24bit stereo, long tail - trim |  |
 | GUN-0046 | 7.6 | oga_the-free-firearm-sound-library／Prepared SFX Library/CD/H_16P.wav | Charles Daly, CD, FTAW, shotgun, pump action, 12 gauge, gunshot, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0047 | 6.0 | oga_the-free-firearm-sound-library／Prepared SFX Library/CD/H_21P.wav | Charles Daly, CD, FTAW, shotgun, pump action, 12 gauge, gunshot, near distance, front of shooter, left, right, stereo |  |
-| GUN-0048 | 8.9 | oga_the-free-firearm-sound-library／Prepared SFX Library/Carl Gustav M45/G_20P.wav | Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gunshot, mid distance, front of shooter, forward, back, stereo |  |
+| GUN-0047 | 6.0 | oga_the-free-firearm-sound-library／Prepared SFX Library/CD/H_21P.wav | Real Charles Daly 12ga near |  |
+| GUN-0048 | 8.9 | oga_the-free-firearm-sound-library／Prepared SFX Library/Carl Gustav M45/G_20P.wav | 9mm SMG mid distance |  |
 | GUN-0049 | 8.9 | oga_the-free-firearm-sound-library／Prepared SFX Library/Carl Gustav M45/G_22P.wav | Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gunshots, short burst, mid distance, front of shooter, forward, back, ste |  |
 | GUN-0050 | 4.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/Carl Gustav M45/G_24P.wav | Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gunshots, long burst, mid distance, front of shooter, forward, back, ster |  |
-| GUN-0051 | 9.2 | oga_the-free-firearm-sound-library／Prepared SFX Library/Carl Gustav M45/G_31P.wav | Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gunshot, near distance, front of shooter, left, right, stereo |  |
-| GUN-0052 | 11.8 | oga_the-free-firearm-sound-library／Prepared SFX Library/Carl Gustav M45/G_33P.wav | Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gunshots, short burst, near distance, front of shooter, left, right, ster |  |
-| GUN-0053 | 9.1 | oga_the-free-firearm-sound-library／Prepared SFX Library/Carl Gustav M45/G_35P.wav | Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm, gunshots, long burst, near distance, front of shooter, left, right, stere |  |
+| GUN-0051 | 9.2 | oga_the-free-firearm-sound-library／Prepared SFX Library/Carl Gustav M45/G_31P.wav | Real Carl Gustav 9mm SMG single near |  |
+| GUN-0052 | 11.8 | oga_the-free-firearm-sound-library／Prepared SFX Library/Carl Gustav M45/G_33P.wav | Real Carl Gustav short burst near |  |
+| GUN-0053 | 9.1 | oga_the-free-firearm-sound-library／Prepared SFX Library/Carl Gustav M45/G_35P.wav | Real Carl Gustav long burst near |  |
 | GUN-0054 | 11.2 | oga_the-free-firearm-sound-library／Prepared SFX Library/Marlin 336/I_17P.wav | Marlin 336, rifle, carbine, lever action, .30-30, gunshot, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0055 | 12.2 | oga_the-free-firearm-sound-library／Prepared SFX Library/Marlin 336/I_22P.wav | Marlin 336, rifle, carbine, lever action, .30-30, gunshot, near distance, front of shooter, left, right, stereo |  |
+| GUN-0055 | 12.2 | oga_the-free-firearm-sound-library／Prepared SFX Library/Marlin 336/I_22P.wav | Real bolt-action/heavy rifle: Marlin lever action .30-30 |  |
 | GUN-0056 | 10.2 | oga_the-free-firearm-sound-library／Prepared SFX Library/Model 12/K_17P.wav | Winchester, Model 12, shotgun, pump action, 12 gauge, gunshot, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0057 | 10.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/Model 12/K_22P.wav | Winchester, Model 12, shotgun, pump action, 12 gauge, gunshot, near distance, front of shooter, left, right, stereo |  |
+| GUN-0057 | 10.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/Model 12/K_22P.wav | Real Winchester Model 12 12ga near |  |
 | GUN-0058 | 7.9 | oga_the-free-firearm-sound-library／Prepared SFX Library/Model 1894/L_17P.wav | Winchester, Model 1894, rifle, lever action, .32 Winchester Special, gunshot, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0059 | 7.0 | oga_the-free-firearm-sound-library／Prepared SFX Library/Model 1894/L_23P.wav | Winchester, Model 1894, rifle, lever action, .32 Winchester Special, gunshot, near distance, front of shooter, left, right, stereo |  |
-| GUN-0060 | 17.1 | oga_the-free-firearm-sound-library／Prepared SFX Library/Mosin Nagant/M_21P.wav | Mosin Nagant, rifle, bolt action, 7.62x54, gunshot, near distance, front of shooter, left, right, stereo |  |
+| GUN-0060 | 17.1 | oga_the-free-firearm-sound-library／Prepared SFX Library/Mosin Nagant/M_21P.wav | Real bolt-action/heavy rifle: Mosin Nagant 7.62x54 near |  |
 | GUN-0061 | 15.4 | oga_the-free-firearm-sound-library／Prepared SFX Library/Mosin Nagant/M_26P.wav | Mosin Nagant, rifle, bolt action, 7.62x54, gunshot, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0062 | 11.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/Mossberg/N_26P.wav | Mossberg, Model 190, shotgun, bolt action, 12 gauge, gunshot, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0063 | 8.6 | oga_the-free-firearm-sound-library／Prepared SFX Library/Mossberg/N_30P.wav | Mossberg, Model 190, shotgun, bolt action, 12 gauge, gunshot, near distance, front of shooter, left, right, stereo |  |
-| GUN-0064 | 6.6 | oga_the-free-firearm-sound-library／Prepared SFX Library/Nova/O_17P.wav | Benelli, Nova, shotgun, pump action, 12 gauge, gunshot, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0065 | 6.8 | oga_the-free-firearm-sound-library／Prepared SFX Library/Nova/O_21P.wav | Benelli, Nova, shotgun, pump action, 12 gauge, gunshot, near distance, front of shooter, left, right, stereo |  |
+| GUN-0063 | 8.6 | oga_the-free-firearm-sound-library／Prepared SFX Library/Mossberg/N_30P.wav | Real Mossberg 12ga near |  |
+| GUN-0064 | 6.6 | oga_the-free-firearm-sound-library／Prepared SFX Library/Nova/O_17P.wav | Real Benelli Nova mid distance |  |
+| GUN-0065 | 6.8 | oga_the-free-firearm-sound-library／Prepared SFX Library/Nova/O_21P.wav | Real Benelli Nova 12ga near |  |
 | GUN-0066 | 16.4 | oga_the-free-firearm-sound-library／Prepared SFX Library/PPSh/P_16P.wav | PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev, gunshot, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0067 | 29.9 | oga_the-free-firearm-sound-library／Prepared SFX Library/PPSh/P_18P.wav | PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev, gunshots, short burst, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0068 | 5.4 | oga_the-free-firearm-sound-library／Prepared SFX Library/PPSh/P_22P.wav | PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev, gunshots, long burst, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0069 | 18.3 | oga_the-free-firearm-sound-library／Prepared SFX Library/PPSh/P_30P.wav | PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev, gunshot, near distance, front of shooter, left, right, stereo |  |
-| GUN-0070 | 9.1 | oga_the-free-firearm-sound-library／Prepared SFX Library/PPSh/P_32P.wav | PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev, gunshots, short burst, near distance, front of shooter, left, right, stereo |  |
-| GUN-0071 | 5.8 | oga_the-free-firearm-sound-library／Prepared SFX Library/PPSh/P_34P.wav | PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev, gunshots, long burst, near distance, front of shooter, left, right, stereo |  |
-| GUN-0072 | 7.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/Ruger Mark III/R_30P.wav | Ruger Mark III, handgun, pistol, semi automatic, .22, gunshot, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0073 | 7.6 | oga_the-free-firearm-sound-library／Prepared SFX Library/Ruger Mark III/R_35P.wav | Ruger Mark III, handgun, pistol, semi automatic, .22, gunshot, near distance, front of shooter, left, right, stereo |  |
+| GUN-0070 | 9.1 | oga_the-free-firearm-sound-library／Prepared SFX Library/PPSh/P_32P.wav | Real PPSh short burst near |  |
+| GUN-0071 | 5.8 | oga_the-free-firearm-sound-library／Prepared SFX Library/PPSh/P_34P.wav | Real PPSh long burst near (loopable material after trimming) |  |
+| GUN-0072 | 7.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/Ruger Mark III/R_30P.wav | .22 pistol mid distance - quiet, can be low-passed for suppressed feel |  |
+| GUN-0073 | 7.6 | oga_the-free-firearm-sound-library／Prepared SFX Library/Ruger Mark III/R_35P.wav | Real .22 pistol near (small/weak enemy); 96kHz/24bit stereo, long tail - trim |  |
 | GUN-0074 | 8.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/Ruger Single Six/S_11P.wav | Ruger Single Six, handgun, pistol, revolver, single action, .22, gunshot, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0075 | 9.4 | oga_the-free-firearm-sound-library／Prepared SFX Library/Ruger Single Six/S_14P.wav | Ruger Single Six, handgun, pistol, revolver, single action, .22, gunshot, near distance, front of shooter, left, right, stereo |  |
-| GUN-0076 | 21.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/SKS/U_14P.wav | Norinco SKS, rifle, carbine, semi automatic, 7.62x39, gunshot, near distance, front of shooter, left, right, stereo |  |
+| GUN-0076 | 21.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/SKS/U_14P.wav | SKS 7.62x39 semi-auto near |  |
 | GUN-0077 | 17.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/SKS/U_19P.wav | Norinco SKS, rifle, carbine, semi automatic, 7.62x39, gunshot, mid distance, front of shooter, forward, back, stereo |  |
 | GUN-0078 | 7.6 | oga_the-free-firearm-sound-library／Prepared SFX Library/Savage 10 .300 Blackout/T_17P.wav | Savage Model 10, rifle, bolt action, .300 AAC Blackout, 7.62x35, gunshot, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0079 | 7.2 | oga_the-free-firearm-sound-library／Prepared SFX Library/Savage 10 .300 Blackout/T_27P.wav | Savage Model 10, rifle, bolt action, .300 AAC Blackout, 7.62x35, gunshot, near distance, front of shooter, left, right, stereo |  |
+| GUN-0079 | 7.2 | oga_the-free-firearm-sound-library／Prepared SFX Library/Savage 10 .300 Blackout/T_27P.wav | Real bolt-action/heavy rifle: Savage 10 .300 BLK near |  |
 | GUN-0080 | 9.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/Smith & Wesson 642/V_22P.wav | Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, gunshot, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0081 | 10.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/Smith & Wesson 642/V_27P.wav | Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special, gunshot, near distance, front of shooter, left, right, stereo |  |
+| GUN-0081 | 10.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/Smith & Wesson 642/V_27P.wav | Real .38 revolver near; 96kHz/24bit stereo, long tail - trim |  |
 | GUN-0082 | 9.3 | oga_the-free-firearm-sound-library／Prepared SFX Library/Tikka/W_24P.wav | Tikka Model T3, rifle, bolt action, .30-06, gunshot, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0083 | 9.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/Tikka/W_29P.wav | Tikka Model T3, rifle, bolt action, .30-06, gunshot, near distance, front of shooter, left, right, stereo |  |
-| GUN-0084 | 9.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/Walther PPQ/X_31P.wav | Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, mid distance, front of shooter, forward, back, stereo |  |
-| GUN-0085 | 15.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/Walther PPQ/X_39P.wav | Walther PPQ, handgun, pistol, semi automatic, striker, 9mm, gunshot, near distance, front of shooter, left, right, stereo |  |
+| GUN-0083 | 9.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/Tikka/W_29P.wav | Real bolt-action/heavy rifle: Tikka T3 .30-06 near |  |
+| GUN-0084 | 9.5 | oga_the-free-firearm-sound-library／Prepared SFX Library/Walther PPQ/X_31P.wav | 9mm pistol mid distance |  |
+| GUN-0085 | 15.7 | oga_the-free-firearm-sound-library／Prepared SFX Library/Walther PPQ/X_39P.wav | Real 9mm pistol near; 96kHz/24bit stereo, long tail - trim |  |
 | GUN-0091 | 6.2 | ia_red-library-guns-misc／R09-71-Rapid Gun Shots.mp3 |  |  |
 | GUN-0092 | 6.3 | ia_red-library-guns-misc／R11-48-Shotgun Blast.mp3 |  |  |
 | GUN-0093 | 21.2 | ia_red-library-guns-misc／R11-51-Loud Gun Blasts with Ricochet.mp3 |  |  |
@@ -4739,7 +4757,7 @@
 | MUS-0734 | 106.7 | yosoychiro_technological-messup／tecnological_messup_v2_0.ogg | techno track, use it as ya like |  |
 | MUS-0735 | 64.0 | zelta_a-start-to-space／a_start_to_spacev3.24_0.ogg | a small techno theme |  |
 
-## OTH 其他（382）
+## OTH 其他（383）
 
 | 編號 | 時長 | 素材包／檔案 | 說明 | 位置 |
 |---|---|---|---|---|
@@ -5125,6 +5143,7 @@
 | OTH-0387 | 4.5 | oga_war-on-water-sndfx／Radio/radiomsg3.ogg |  |  |
 | OTH-0388 | 4.5 | oga_war-on-water-sndfx／Radio/radiomsg4.ogg |  |  |
 | OTH-0389 | 0.8 | oga_zipper／zipper-1_0.ogg |  |  |
+| OTH-0390 | 10.2 | fs_cc0-kitchen-faucet／126040_2258946-hq.mp3 | Faucet In Sink（mhtaylor67，10.2 秒） | P-ENV-021 |
 
 ## RLD 槍械操作（76）
 

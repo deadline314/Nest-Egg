@@ -1120,6 +1120,7 @@ func _spawn_atmosphere() -> void:
 	if not weather.is_empty():
 		_rain.configure(weather)
 	_rain.daylight = String(ColorScript.time_for(data.id)) == "day"
+	_rain.weather_audio = not weather.is_empty()
 	_world.add_child(_rain)
 	if _wet_ground != null:
 		_wet_ground.rain = _rain

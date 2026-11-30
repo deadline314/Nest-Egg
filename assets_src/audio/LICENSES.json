@@ -503,6 +503,42 @@
    "res://audio/sfx/phone_ring_01.ogg"
   ]
  },
+ "fs_cc0-rain-canopy": {
+  "title": "Freesound CC0：雨打在雨棚與傘上",
+  "author": "Freesound 使用者（逐檔作者見 hints.json）",
+  "license": "CC0-1.0",
+  "page": "https://freesound.org/search/?q=rain+on+umbrella&f=license%3A%22Creative+Commons+0%22",
+  "files_used": [
+   "454130_612689-hq.mp3"
+  ],
+  "outputs": [
+   "res://audio/sfx/amb_rain_canopy_01.ogg"
+  ]
+ },
+ "fs_cc0-rain-heavy": {
+  "title": "Freesound CC0：大雨",
+  "author": "Freesound 使用者（逐檔作者見 hints.json）",
+  "license": "CC0-1.0",
+  "page": "https://freesound.org/search/?q=heavy+rain&f=license%3A%22Creative+Commons+0%22",
+  "files_used": [
+   "338109_1480854-hq.mp3"
+  ],
+  "outputs": [
+   "res://audio/sfx/amb_rain_heavy_01.ogg"
+  ]
+ },
+ "fs_cc0-rain-roof": {
+  "title": "Freesound CC0：雨打在屋頂",
+  "author": "Freesound 使用者（逐檔作者見 hints.json）",
+  "license": "CC0-1.0",
+  "page": "https://freesound.org/search/?q=rain+on+roof&f=license%3A%22Creative+Commons+0%22",
+  "files_used": [
+   "450360_612689-hq.mp3"
+  ],
+  "outputs": [
+   "res://audio/sfx/amb_rain_roof_01.ogg"
+  ]
+ },
  "fs_cc0-steps-land": {
   "title": "Freesound CC0：落地與跳躍落地",
   "author": "Freesound 使用者（逐檔作者見 hints.json）",
@@ -544,13 +580,26 @@
    "338088_4535165-hq.mp3",
    "338089_4535165-hq.mp3",
    "338091_4535165-hq.mp3",
-   "338093_4535165-hq.mp3"
+   "338093_4535165-hq.mp3",
+   "394959_1036771-hq.mp3",
+   "399656_2341984-hq.mp3",
+   "414050_2154914-hq.mp3",
+   "486557_5953161-hq.mp3",
+   "580591_8392567-hq.mp3",
+   "652690_14225658-hq.mp3"
   ],
   "outputs": [
    "res://audio/sfx/thunder_01.ogg",
    "res://audio/sfx/thunder_02.ogg",
    "res://audio/sfx/thunder_03.ogg",
-   "res://audio/sfx/thunder_04.ogg"
+   "res://audio/sfx/thunder_04.ogg",
+   "res://audio/sfx/thunder_far_01.ogg",
+   "res://audio/sfx/thunder_far_02.ogg",
+   "res://audio/sfx/thunder_far_03.ogg",
+   "res://audio/sfx/thunder_far_04.ogg",
+   "res://audio/sfx/thunder_near_01.ogg",
+   "res://audio/sfx/thunder_near_02.ogg",
+   "res://audio/sfx/thunder_near_03.ogg"
   ]
  },
  "fupi_the-underground-has-been-sealed": {

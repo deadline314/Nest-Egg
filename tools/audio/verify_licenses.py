@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "assets_src" / "audio" / "manifest.json"
 REPORT = ROOT / "assets_src" / "audio" / "license_check.json"
-UA = {"User-Agent": "NestEgg-license-check/1.0 (personal game project)"}
+UA = {"User-Agent": "license-check/1.0"}
 
 
 def fetch(url: str) -> str:

@@ -2389,6 +2389,119 @@
      "fade_out_ms": 50
     }
    ]
+  },
+  "amb_rain_heavy": {
+   "category": "ambience",
+   "volume_db": 0.0,
+   "variants": [
+    {
+     "pack": "fs_cc0-rain-heavy",
+     "file": "338109_1480854-hq.mp3",
+     "start": 2.0,
+     "max_len": 30.0,
+     "target_db": -22.0,
+     "lowpass": 7000
+    }
+   ]
+  },
+  "amb_rain_canopy": {
+   "category": "ambience",
+   "volume_db": 0.0,
+   "variants": [
+    {
+     "pack": "fs_cc0-rain-canopy",
+     "file": "454130_612689-hq.mp3",
+     "start": 2.0,
+     "max_len": 30.0,
+     "target_db": -26.0
+    }
+   ]
+  },
+  "amb_rain_roof": {
+   "category": "ambience",
+   "volume_db": 0.0,
+   "variants": [
+    {
+     "pack": "fs_cc0-rain-roof",
+     "file": "450360_612689-hq.mp3",
+     "start": 2.0,
+     "max_len": 30.0,
+     "target_db": -28.0,
+     "lowpass": 2500
+    }
+   ]
+  },
+  "thunder_near": {
+   "category": "explosion",
+   "volume_db": -2.0,
+   "variants": [
+    {
+     "pack": "fs_cc0-thunder",
+     "file": "338088_4535165-hq.mp3",
+     "mode": "whole",
+     "max_len": 14.0,
+     "target_db": -18.0,
+     "fade_out_ms": 800.0
+    },
+    {
+     "pack": "fs_cc0-thunder",
+     "file": "399656_2341984-hq.mp3",
+     "mode": "whole",
+     "max_len": 14.0,
+     "target_db": -18.0,
+     "fade_out_ms": 800.0
+    },
+    {
+     "pack": "fs_cc0-thunder",
+     "file": "394959_1036771-hq.mp3",
+     "mode": "whole",
+     "max_len": 14.0,
+     "target_db": -18.0,
+     "fade_out_ms": 800.0
+    }
+   ]
+  },
+  "thunder_far": {
+   "category": "explosion",
+   "volume_db": -10.0,
+   "variants": [
+    {
+     "pack": "fs_cc0-thunder",
+     "file": "652690_14225658-hq.mp3",
+     "mode": "whole",
+     "max_len": 16.0,
+     "target_db": -24.0,
+     "lowpass": 500,
+     "fade_out_ms": 1500.0
+    },
+    {
+     "pack": "fs_cc0-thunder",
+     "file": "580591_8392567-hq.mp3",
+     "mode": "whole",
+     "max_len": 16.0,
+     "target_db": -24.0,
+     "lowpass": 500,
+     "fade_out_ms": 1500.0
+    },
+    {
+     "pack": "fs_cc0-thunder",
+     "file": "486557_5953161-hq.mp3",
+     "mode": "whole",
+     "max_len": 16.0,
+     "target_db": -24.0,
+     "lowpass": 500,
+     "fade_out_ms": 1500.0
+    },
+    {
+     "pack": "fs_cc0-thunder",
+     "file": "414050_2154914-hq.mp3",
+     "mode": "whole",
+     "max_len": 16.0,
+     "target_db": -24.0,
+     "lowpass": 500,
+     "fade_out_ms": 1500.0
+    }
+   ]
   }
  },
  "music": {

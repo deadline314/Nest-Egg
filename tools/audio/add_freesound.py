@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 AUDIO_SRC = ROOT / "assets_src" / "audio"
 MANIFEST = AUDIO_SRC / "manifest.json"
 HINTS = AUDIO_SRC / "hints.json"
-UA = {"User-Agent": "Mozilla/5.0 (NestEgg-audio-research)"}
+UA = {"User-Agent": "Mozilla/5.0 (audio-research)"}
 PAGES_PER_QUERY = 3
 
 

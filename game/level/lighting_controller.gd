@@ -16,10 +16,9 @@ const LIGHTNING_COLOR := Color(0.72, 0.8, 1.0)
 const NEAR_AMBIENT_GAIN := 1.8
 const NEAR_AMBIENT_MAX_LUMA := 0.35
 const NEAR_RIM_ENERGY := 1.6
-## 雷聲：遠雷小聲、低沉（音高放慢），近雷照原樣。
-const FAR_THUNDER_DB := -16.0
-const FAR_THUNDER_PITCH := 0.72
+## 雷聲：近雷的音量；室內聽到近雷時改用悶掉的遠雷再加這麼多（遠雷本身的音量在音效庫）。
 const NEAR_THUNDER_DB := -4.0
+const INDOOR_THUNDER_DB := 4.0
 ## 輪廓光：光的範圍、高度（0 = 與畫面平行，只照亮傾斜的法線）、相對鏡頭中心的位置（右上方）。
 const RIM_LIGHT_RADIUS := 1500.0
 const RIM_LIGHT_HEIGHT := 0.0
@@ -197,10 +196,18 @@ func strike(kind: LightningBolt.Kind = LightningBolt.Kind.FAR) -> bool:
 	if _bolt.kind == LightningBolt.Kind.NEAR:
 		_near_gap = NEAR_LIGHTNING_MIN_GAP
 	if _bolt.thunder_delay >= 0.0 and is_inside_tree():
-		var near := _bolt.kind == LightningBolt.Kind.NEAR
-		get_tree().create_timer(_bolt.thunder_delay, false).timeout.connect(Sfx.play.bind(&"thunder",
-				NEAR_THUNDER_DB if near else FAR_THUNDER_DB, 0.04, 0, 1.0 if near else FAR_THUNDER_PITCH))
+		get_tree().create_timer(_bolt.thunder_delay, false).timeout.connect(_play_thunder.bind(_bolt.kind == LightningBolt.Kind.NEAR))
 	return true
+
+
+## 雷聲（BG-106）：近雷先爆裂再隆隆（thunder_near），遠雷低沉、長、小聲、已經低通（thunder_far）；
+## 主角在室內時近雷也換成悶掉的遠雷。
+func _play_thunder(near: bool) -> void:
+	var indoors := is_instance_valid(weather) and weather.audio() != null and weather.audio().indoors()
+	if near and not indoors:
+		Sfx.play(&"thunder_near", NEAR_THUNDER_DB, 0.04)
+	else:
+		Sfx.play(&"thunder_far", INDOOR_THUNDER_DB if near else 0.0, 0.04)
 
 
 ## 目前這次閃電的天空亮度（0～1，已乘距離強度）；沒有閃電時是 0。
