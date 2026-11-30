@@ -87,7 +87,11 @@ static func forget_taught(id: String) -> void:
 	Settings.set_value(TAUGHT_SECTION, id, false)
 
 
+## 開發工具（res://tools/ 底下的截圖、稽核）不記：工具用的是玩家的設定檔，記下來玩家自己玩時看板就不教了。
 static func mark_taught(id: String) -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree != null and tree.current_scene != null and tree.current_scene.scene_file_path.begins_with("res://tools/"):
+		return
 	if Settings.get_value(TAUGHT_SECTION, id, false) != true:
 		Settings.set_value(TAUGHT_SECTION, id, true)
 
