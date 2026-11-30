@@ -14,7 +14,7 @@
    "group": "pawnshop",
    "features": {
     "landmark": "當舖招牌與櫃台收銀機（x=52～64）：進門就看得到",
-    "reward": "兩處信用點（x=24 練習靶旁、x=67 後空地）"
+    "reward": "兩處信用點（x=15 後空地的單向平台下、x=67 店面）"
    },
    "encounters": []
   },

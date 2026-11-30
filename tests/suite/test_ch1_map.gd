@@ -76,19 +76,16 @@ func _load_all() -> void:
 
 
 func _test_traversal_hints() -> void:
-	var street: LevelLayout = _layouts["street"]
-	check(street.hints.any(func(hint: Dictionary) -> bool:
-		return hint["position"] == Vector2(1912, 512) and hint["text"] == "往斜下瞄，看清楚落腳的地方。"),
-			"the street teaches how to see the landing before the first large terrace drop")
-	check(_layouts["rooftop"].hints.any(func(hint: Dictionary) -> bool:
-		return hint["position"] == Vector2(520, 800) and hint["text"] == "回頭往左看，對面那片屋頂跳得回去。"),
-			"the roof return sign is at the right-hand approach")
-	check(_layouts["warehouse"].hints.any(func(hint: Dictionary) -> bool:
-		return hint["position"] == Vector2(2328, 656) and hint["text"] == "水梯要來回折著爬，每次先瞄好下一塊踏板。"),
-			"the stair sign is on the first right-hand shelf")
-	check(_layouts["vault"].hints.any(func(hint: Dictionary) -> bool:
-		return hint["position"] == Vector2(264, 656) and hint["text"] == "往左上瞄，看清楚踏板在哪再跳。"),
-			"the vault sign is on the right-hand shelf before the first backward jump")
+	# 資訊減法（NE-510 的清單、NE-462 地圖改位置）：第一章只留三塊關卡教不會的看板——電話亭備份、格擋反彈、終結技；
+	# 其他的改由地形、擺設與互動提示教。
+	var kept := PackedStringArray()
+	for id in _layouts:
+		for hint: Dictionary in (_layouts[id] as LevelLayout).hints:
+			kept.append(str(hint["text"]).get_slice("，", 0))
+	kept.sort()
+	var expected := PackedStringArray(["按 {interact} 在電話亭備份", "敵人頭上亮青色菱形", "等子彈快到了再按 {block} 舉盾"])
+	expected.sort()
+	check(kept == expected, "chapter one keeps only the three boards the level cannot teach: %s" % kept)
 
 
 func _test_pawnshop_umbrella_stand() -> void:

@@ -33,7 +33,7 @@
 			"height": 24.0,
 			"id": "ch1_pawnshop",
 			"layout_path": "res://data/levels/ch1_pawnshop_map.json",
-			"sha256": "20de6c4fdcc5500f22a6e350967b41d9935eb06b32158230a4e77cad9650c751",
+			"sha256": "3070f384f5cbaea760d09cdbcaf3a699f1982d9eec3d9371f34df7ca913843ba",
 			"tile_size": 16.0
 		},
 		{
@@ -42,7 +42,7 @@
 			"height": 24.0,
 			"id": "ch1_pawnshop_dawn",
 			"layout_path": "res://data/levels/ch1_pawnshop_map.json",
-			"sha256": "18266c79970714651589dd430cfb0f68bcf60a16ba008da9b9a12701632b9a6d",
+			"sha256": "87338966b065bf096311664ce86ecf22868e096e582e8d76b19139ee5c13d834",
 			"tile_size": 16.0
 		},
 		{
@@ -60,7 +60,7 @@
 			"height": 56.0,
 			"id": "ch1_rooftop",
 			"layout_path": "res://data/levels/ch1_rooftop_map.json",
-			"sha256": "d78e65634a7f49955d80db04182b78a9b615416b228c28e8084a88a38d45b4f5",
+			"sha256": "521e1012941325a6d40bb3b7a95c00c3d7b067d629be05ef024939e34b032a9a",
 			"tile_size": 16.0
 		},
 		{
@@ -78,7 +78,7 @@
 			"height": 56.0,
 			"id": "ch1_street",
 			"layout_path": "res://data/levels/ch1_street_map.json",
-			"sha256": "0ac76b39baca0c8b3e4431497864125f3853b2e9da65413ed281736d1bfa8107",
+			"sha256": "a83a6d4cf21bd8a8c4a28d345041c1c989350ee9035977ce27f3e9bb63e6c0b9",
 			"tile_size": 16.0
 		},
 		{
@@ -87,7 +87,7 @@
 			"height": 56.0,
 			"id": "ch1_vault",
 			"layout_path": "res://data/levels/ch1_vault_map.json",
-			"sha256": "cfe6bf64ba9a699559e34f138356d27dea5bedd5c339acc9ee4b8121da97f468",
+			"sha256": "7d1439abcb8a77533b3e56ed191e35359463ff2a387c2630f51d028256654e4b",
 			"tile_size": 16.0
 		},
 		{
@@ -96,7 +96,7 @@
 			"height": 56.0,
 			"id": "ch1_warehouse",
 			"layout_path": "res://data/levels/ch1_warehouse_map.json",
-			"sha256": "d4a1a767b06c343aebf5bff47f7aadf6008572b0100236b7b4d1ad58270bcd73",
+			"sha256": "9232eb31d12cc12ef751dab2a0592a0b96aa72175d71341d88b5060472100a9e",
 			"tile_size": 16.0
 		},
 		{

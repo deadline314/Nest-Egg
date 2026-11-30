@@ -639,7 +639,6 @@ def build_pawnshop():
     pawnshop_shell(a)
     # 店面
     a.stand(40, 'P')
-    a.hint(46, '按 {inventory} 打開背包，武器改裝、道具與文件都在裡面。')
     # 老 K 留著的四件舊物：架上的懷錶與雨衣、牆上的吉他、門邊的船錢罐，各自一張標籤（可選支線）。
     a.stand(34, 'ⓦ')
     a.stand(37, 'ⓡ')
@@ -654,17 +653,17 @@ def build_pawnshop():
     a.stand(79, '⒰')
     # 後空地（教學）x=1～30
     # BG-22：移動、跳、射擊、近戰、格擋、衝刺都在序章練過；後空地只留序章沒教的換彈與落下平台。
-    a.hint(28, '{reload} 換彈。想從平台往下跳，按住 {move_down} 再按 {jump}。')
+    # NE-462：換彈與落下平台不立看板（資訊減法 NE-510）：信用點放在單向平台正下方，站在平台上看得到、值得跳下去拿。
     a.stand(5, 'x')
     a.stand(9, 'x')
     a.put(14, 15, 'u')
-    a.stand(24, 'c')
+    a.stand(15, 'c')
     # 廚房 x=80～110：晚飯在入口，樓梯在最右
     a.trigger(82, 'ch1_b_dinner')
     a.stand(86, 'n')
     # 找老 K、上屋頂找鷺由任務列與人物的互動提示帶路，不另立告示牌（BG-22）。
     a.stand(108, 'S')
-    a.features = {'landmark': '當舖招牌與櫃台收銀機（x=52～64）：進門就看得到', 'reward': '兩處信用點（x=24 練習靶旁、x=67 後空地）'}
+    a.features = {'landmark': '當舖招牌與櫃台收銀機（x=52～64）：進門就看得到', 'reward': '兩處信用點（x=15 後空地的單向平台下、x=67 店面）'}
     return a
 
 
@@ -692,7 +691,6 @@ def _build_rooftop_v1():
     rooftop_shell(a)
     a.stand(3, 'T')
     a.stand(5, 'P')
-    a.hint(24, '屋頂中間有一條縫，助跑後按 {jump} 跳過去。')
     a.stand(20, 'c')
     a.stand(62, 'c')
     a.trigger(34, 'ch1_b_roof')
@@ -717,14 +715,11 @@ def _build_street_v1():
     a.stand(6, 'h')
     # 市集口（安全區）
     a.trigger(9, 'ch1_b_street_in')
-    a.hint(10, '街上有人發傳單、有人聊天，不是每個人都想打你。')
     a.stand(22, 'f')
     a.stand(34, 'j')
-    a.hint(38, '街角巷子裡有電話亭，先去備份，不然死了沒地方醒。')
     # 重要通訊會暫停移動，放在攀跳前的安全平地。
     a.trigger(40, 'ch1_g06_lamp')
     # 掩護教學（x=49～70）
-    a.hint(52, '前面有清掃兵。躲在箱子後面，探出來打，打完縮回去。')
     a.block(58, 59, 18, 19)
     a.encounter('接觸', 62, 70, [(66, 'g')])
     # 高台（x=72～86）：抬頭瞄準
@@ -775,7 +770,6 @@ def _build_street_v1():
     a.stand(203, 'c')
     a.stand(204, 'N')
     a.trigger(183, 'ch1_g06_clear')
-    a.hint(201, '前面是碼頭倉庫，看門狗睡在大廳深處，走進去再決定要不要叫醒牠。')
     a.encounter('出口伏擊', 183, 187, [(184, 'd', 14), (186, 'd', 11)])
     a.stand(188, 'e')
     # 場地投擲物（NE-254）：街心的油桶在兩層平台之間，引敵人靠近再射爆；路障前備好鐵管、箱子與另一個油桶。
@@ -786,16 +780,15 @@ def _build_street_v1():
     a.stand(157, '%')
     a.stand(165, 'D')
     # 道具：背景立面
+    # 直式霓虹招牌拿掉（NE-462）：這段街的立面只有三、四格高，掛不上六格高的招牌；立在人行道上像柱子，第 178 欄那塊還擋在路障的戰鬥線上。
     a.prop('harbor_street__fish_cart', 14)
     a.prop('harbor_street__parked_scooter', 42)
     a.prop('harbor_street__pole_wire_knot', 54)
     a.prop('harbor_street__restore_queue_sign', 28)
-    a.prop('harbor_street__stacked_neon_signs', 74, y=12)
     a.prop('harbor_street__rebirth_billboard', 102, y=8)
     a.prop('harbor_street__steam_manhole', 118)
     a.prop('harbor_street__tide_gauge', 144)
     a.prop('harbor_street__umbrella_vending', 170)
-    a.prop('harbor_street__stacked_neon_signs', 178, y=12)
     # The first combat tutorial's existing lamp is supported by the pole at 54.
     # Its old row-8 position sat above the pole and barely lit the player's body.
     a.lamp(54, 12)
@@ -857,7 +850,6 @@ def build_warehouse_full():
     # 頭目前的電話亭（NE-461）：進門就在旁邊。死在看門狗手上從這裡醒來，走過已清空的前廳約 4 秒就看得到牠睡在狗屋；
     # 離牠 53 格（醒來距離 16 格）。第 5 欄是離貨櫃頂槍手剛好 18 格的位置，再往右就違反「電話亭周圍 18 格不放敵人」。
     a.stand(5, 'C')
-    a.hint(7, '大廳深處有看門狗。你死了，牠身上的傷也不會好。')
     a.trigger(10, 'ch1_g07_dog')
     a.stand(9, 'i')
     a.block(14, 19, 14, 16)       # 貨櫃（掩護與平台）
@@ -875,7 +867,6 @@ def build_warehouse_full():
     a.stand(28, 'c')
     a.stand(66, 'c')
     a.stand(68, 'c')
-    a.hint(70, '前面的隔牆要等看門狗倒下才會升起。')
     a.stand(73, 'v')
     a.prop('dock_warehouse__watchdog_dock', 58)
     # 場地投擲物（NE-254）：看門狗地盤兩側各一個油桶（丟進地盤或趁牠撲過來時射爆），閘門廳前有鐵管、箱子與高處的水泥塊。
@@ -891,11 +882,9 @@ def build_warehouse_full():
     a.prop('dock_warehouse__rotating_beacon', 52)
     # 閘門廳 x=74～160
     a.stand(77, 'C')
-    a.hint(80, '進倉庫前，先在 B2 電話亭備份。')
     a.stand(83, 'A')
     a.stand(84, 'l')
     a.stand(90, 'a')
-    a.hint(92, '按 {interact} 扳開關，同一個頻道的閘門會跟著動。')
     a.encounter('開關守衛', 93, 96, [(95, 'b')])
     a.stand(108, 'D')   # NE-254：閘門廳的油桶與箱子，給後面兩名清掃兵
     a.stand(110, '%')
@@ -909,7 +898,6 @@ def build_warehouse_full():
     a.stand(112, 'r')
     a.stand(113, 'c')
     a.encounter('坑前', 114, 116, [(114, 'b'), (116, 'k')])
-    a.hint(115, '前面的水坑會漲水，看牆上的刻度。')
     a.trigger(117, 'ch1_g10_pit')
     a.trigger(119, 'ch1_g10_pit2')
     # 水坑：寬 11（x=118～128）、深 6（列 17～22），坑底在第 23 列
@@ -931,7 +919,6 @@ def build_warehouse_full():
     a.encounter('保險箱守衛', 142, 166, [(157, 'z'), (148, 'k')], reinforcements=['b'], lock=True, slug='vault', gate_h=13,
                 start_text='有人看守保險箱，小心。', clear_text='保險箱安全了', start_scene='ch1_k_vault')
     a.stand(160, 'y')
-    a.hint(156, '資料盤在保險箱裡，拿到了就從上層通道出去。')
     a.stand(146, 'c')
     a.stand(167, 'i')
     a.trigger(168, 'ch1_g10_disk')
@@ -1029,7 +1016,6 @@ def _build_warehouse_pair_v1():
     front.zone(19, 'warehouse_interior', blend=10)
     back.zone(0, 'warehouse_interior')
     front.stand(front.w - 4, 'U')
-    front.hint(front.w - 9, '倉庫深處的保險箱旁邊有守衛。')
     back.stand(3, 'M')
     back.stand(4, 'P')
     back.stand(7, 'C')
@@ -1096,7 +1082,8 @@ def build_prologue():
     a.platform(63, 67, 15)
     a.stand(68, 'ⓑ')
     a.put(65, 14, '◉')
-    a.prop('pawnshop_front__leak_bucket', 53)
+    # 漏水桶放在射擊線外（NE-462：原本在試貨桌與擋彈牆之間，子彈會從桶上飛過）。
+    a.prop('pawnshop_front__leak_bucket', 43)
     # 射擊線的佈置（BG-20）：每件都對得上「老 K 在店後試當進來的槍」——試貨桌在射擊線、舊靶紙掛牆、
     # 擋彈牆在低靶後面；全部在主角站位之後或牆上，不擋瞄準。
     a.prop('floor_marking', 45)
@@ -1810,7 +1797,6 @@ def build_warehouse_pair():
     front.map_extra['locked_checkpoints'] = [{'cell': [x, y], 'flag': 'watchdog_defeated'}
                                              for y in range(front.h) for x in range(gate_x + 1, front.w) if front.grid.at(x, y) == 'C']
     assert front.map_extra['locked_checkpoints'], 'warehouse: the gate-hall booth behind the watchdog partition is missing'
-    back.hint(46, '拿到盤後，在空中再按一次 {jump} 跳上高台。掉下來也沒關係，這裡可以重跳。', row=20)
     return front, back
 
 

@@ -1,0 +1,699 @@
+{
+ "_說明": "場景擺設的規則（NE-462，DressingAudit 讀取；規則與出處見 design/22-living-scenes/SET_DRESSING.md）。H＝主角站立身高（actor_height，世界像素）。kinds：種類 → {h: [最低, 最高]（H 的倍數，擺設的邏輯高度；null＝不量高度）, note: 真實尺寸的依據}。families：擺設資料夾前綴 → 這一類屬於哪種地方。area_types：區域種類 → 允許的類別。levels：關卡 id → 區域種類。also：區域種類 → {擺設 id: 跨類也放在這裡的理由}。props：擺設 id → 種類。pending：還沒總檢的章節（不檢查），總檢一章刪一章。",
+ "actor_height": 58.0,
+ "tolerance": 0.04,
+ "kinds": {
+  "door": {
+   "h": [
+    1.15,
+    1.45
+   ],
+   "note": "門洞（含門框）約 2.0–2.4 公尺；和關卡裡可通行的門（多數 68 像素）一致"
+  },
+  "gate": {
+   "h": [
+    0.85,
+    1.45
+   ],
+   "note": "柵門、閘門 1.5–2.4 公尺"
+  },
+  "shutter": {
+   "h": [
+    1.0,
+    1.7
+   ],
+   "note": "店面鐵捲門 1.8–2.9 公尺"
+  },
+  "tall_storage": {
+   "h": [
+    0.75,
+    1.35
+   ],
+   "note": "高櫃、貨架、販賣機、終端機、衣帽架 1.3–2.3 公尺"
+  },
+  "counter": {
+   "h": [
+    0.5,
+    1.05
+   ],
+   "note": "櫃台、吧台、工作檯，檯面約 0.6H，加上檯面上的東西"
+  },
+  "table": {
+   "h": [
+    0.38,
+    0.8
+   ],
+   "note": "桌子、書桌、床頭櫃與上面的東西"
+  },
+  "seat": {
+   "h": [
+    0.2,
+    0.7
+   ],
+   "note": "椅、凳、長椅、沙發（座面 0.25–0.3H，加椅背）"
+  },
+  "bed": {
+   "h": [
+    0.25,
+    0.6
+   ],
+   "note": "床、行軍床、擔架"
+  },
+  "small_item": {
+   "h": [
+    0.03,
+    0.45
+   ],
+   "note": "放在檯面上或地上的小東西：罐、碗、帳本、收音機、桌燈"
+  },
+  "floor_item": {
+   "h": [
+    0.15,
+    0.8
+   ],
+   "note": "地上的雜物：桶、箱堆、垃圾袋、纜線捲、沙包"
+  },
+  "appliance": {
+   "h": [
+    0.35,
+    1.1
+   ],
+   "note": "爐、小冰箱、茶桶、發電機"
+  },
+  "machine": {
+   "h": [
+    0.4,
+    2.2
+   ],
+   "note": "工業機具：沖壓機、儲槽、管線、液壓桿"
+  },
+  "pole": {
+   "h": [
+    1.1,
+    4.0
+   ],
+   "note": "路燈、電線桿、天線、喇叭桿、水位標尺（行人路燈 3–4 公尺≈1.8–2.4H，水位標尺約 2 公尺）"
+  },
+  "structure": {
+   "h": [
+    0.8,
+    4.0
+   ],
+   "note": "小建物與構造：電話亭、樓梯間、水塔、貨櫃、走道、欄杆組"
+  },
+  "wall_decor": {
+   "h": [
+    0.08,
+    1.7
+   ],
+   "note": "牆上的東西：招牌、海報、公告欄、窗、鐘、掛架；一律掛在牆上或天花板"
+  },
+  "hanging": {
+   "h": [
+    0.15,
+    1.8
+   ],
+   "note": "吊燈、燈籠、吊鏈、垂掛的線纜"
+  },
+  "vehicle": {
+   "h": [
+    0.45,
+    1.2
+   ],
+   "note": "腳踏車約 1 公尺、機車約 1.1 公尺、推車"
+  },
+  "plant": {
+   "h": [
+    0.3,
+    1.1
+   ],
+   "note": "盆栽、花槽"
+  },
+  "floor_sign": {
+   "h": [
+    0.3,
+    1.0
+   ],
+   "note": "立在地上的牌子、落地燈"
+  },
+  "screen": {
+   "h": [
+    0.8,
+    2.2
+   ],
+   "note": "大螢幕、看板"
+  },
+  "sculpture": {
+   "h": [
+    0.4,
+    1.5
+   ],
+   "note": "雕塑"
+  },
+  "decal": {
+   "h": null,
+   "note": "貼在地上或光斑，沒有高度"
+  },
+  "person": {
+   "h": null,
+   "note": "畫成擺設的人物（大小跟著角色骨架）"
+  },
+  "barrier": {
+   "h": [
+    0.3,
+    0.75
+   ],
+   "note": "排隊紅龍柱、欄杆、閘機、沙包擋板，約到腰（0.5–1.3 公尺）"
+  },
+  "steps": {
+   "h": [
+    0.1,
+    0.6
+   ],
+   "note": "幾階的小台階（每階 0.09–0.12H）"
+  }
+ },
+ "families": {
+  "harbor_street": "street",
+  "anchor_phone_booth": "street",
+  "rain_chase_alley": "street",
+  "sunlit_district": "street",
+  "harbor_plaza": "street",
+  "pawnshop_front": "shop",
+  "radio_workbench": "shop",
+  "pawnshop_kitchen": "home",
+  "ali_kitchen": "home",
+  "dock_warehouse": "industrial",
+  "abandoned_factory": "industrial",
+  "sluice_hall": "industrial",
+  "mezzanine": "industrial",
+  "control_room": "industrial",
+  "broadcast_roof": "industrial",
+  "broadcast_outside": "industrial",
+  "clinic": "medical",
+  "nursing_ward": "medical",
+  "ch2_medic_transport": "medical",
+  "gate_hall": "office",
+  "tianqiong_corridor": "office",
+  "accounting_lobby": "office",
+  "factory_office": "office",
+  "clearwater": "office",
+  "handoff": "office",
+  "revival_lounge": "bar",
+  "guest_book_room": "bar",
+  "neon_market": "market",
+  "dawn_noodle_stall": "market",
+  "rooftop": "rooftop",
+  "yong_hideout": "hideout",
+  "basement": "basement",
+  "basement_door": "basement",
+  "recording_booth": "studio",
+  "common": "generic",
+  "floor_marking": "generic",
+  "hazard_sign": "generic",
+  "sun_patch": "generic"
+ },
+ "area_types": {
+  "street": [
+   "street",
+   "generic"
+  ],
+  "alley": [
+   "street",
+   "generic"
+  ],
+  "plaza": [
+   "street",
+   "generic"
+  ],
+  "pawnshop": [
+   "shop",
+   "home",
+   "generic"
+  ],
+  "home": [
+   "home",
+   "generic"
+  ],
+  "bar": [
+   "bar",
+   "generic"
+  ],
+  "rooftop": [
+   "rooftop",
+   "generic"
+  ],
+  "warehouse": [
+   "industrial",
+   "generic"
+  ],
+  "factory": [
+   "industrial",
+   "generic"
+  ],
+  "market": [
+   "market",
+   "street",
+   "generic"
+  ],
+  "hideout": [
+   "hideout",
+   "generic"
+  ],
+  "clinic": [
+   "medical",
+   "generic"
+  ],
+  "office": [
+   "office",
+   "generic"
+  ],
+  "basement": [
+   "basement",
+   "generic"
+  ],
+  "studio": [
+   "studio",
+   "generic"
+  ],
+  "service": [
+   "office",
+   "medical",
+   "generic"
+  ],
+  "outdoor_works": [
+   "industrial",
+   "street",
+   "generic"
+  ]
+ },
+ "levels": {
+  "ch1_booth_alley": "alley",
+  "ch1_handoff": "service",
+  "ch1_lounge": "bar",
+  "ch1_pawnshop": "pawnshop",
+  "ch1_pawnshop_dawn": "pawnshop",
+  "ch1_prologue": "pawnshop",
+  "ch1_rooftop": "rooftop",
+  "ch1_stall": "market",
+  "ch1_street": "street",
+  "ch1_vault": "warehouse",
+  "ch1_warehouse": "warehouse",
+  "ch2_ali_home": "home",
+  "ch2_harbor_street": "street",
+  "ch2_ledger_front": "hideout",
+  "ch2_ledger_office": "hideout",
+  "ch2_loading": "warehouse",
+  "ch2_lounge_front": "bar",
+  "ch2_market": "market",
+  "ch2_market_gate": "market",
+  "ch2_pawnshop": "pawnshop",
+  "ch2_rooftop": "rooftop",
+  "ch3_clinic": "clinic",
+  "ch3_gate_hall": "office",
+  "ch3_glass_edge": "plaza",
+  "ch3_mezzanine": "outdoor_works",
+  "ch3_office_hall": "office",
+  "ch3_pawnshop": "pawnshop",
+  "ch3_plaza": "plaza",
+  "ch3_pump": "factory",
+  "ch3_showroom": "office",
+  "ch4_factory_approach": "factory",
+  "ch4_factory_cleaning": "factory",
+  "ch4_factory_loading": "factory",
+  "ch4_factory_office": "office",
+  "ch4_factory_relay": "factory",
+  "ch4_factory_roof": "rooftop",
+  "ch4_factory_safety": "factory",
+  "ch4_factory_work": "factory",
+  "ch4_nursing_ward": "clinic",
+  "ch4_pawnshop": "pawnshop",
+  "ch4_revival_lounge": "bar",
+  "ch4_ward_lamp_bay": "clinic",
+  "ch4_ward_reception": "clinic",
+  "ch5_back_alley": "alley",
+  "ch5_basement_archive": "basement",
+  "ch5_basement_stair": "basement",
+  "ch5_gray_path": "basement",
+  "ch5_harbor_street": "street",
+  "ch5_pawnshop": "pawnshop",
+  "ch5_phone_alley": "alley",
+  "ch5_revival_lounge": "bar",
+  "ch6_ali_homefront": "alley",
+  "ch6_broadcast_outside": "outdoor_works",
+  "ch6_broadcast_overpass": "outdoor_works",
+  "ch6_harbor_plaza": "plaza",
+  "ch6_rain_chase_alley": "alley",
+  "ch6_recording_booth": "studio"
+ },
+ "also": {
+  "pawnshop": {
+   "basement_door__locked_iron_door": "當舖後面通地下室的門（第五章劇情）",
+   "harbor_street__umbrella_stand": "後門門口的傘架",
+   "basement__fee_ledger": "第五章盤點用的手續費帳本",
+   "factory_office__scattered_papers": "第五章盤點時散在地上的紙",
+   "recording_booth__script_sheets": "第五章葉的稿子"
+  },
+  "alley": {
+   "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
+   "mezzanine__grating_stairs": "通上層的鐵網階梯",
+   "sluice_hall__catwalk_section": "屋簷下的檢修走道",
+   "basement_door__leaking_pipe": "後巷地下室門口的漏水管",
+   "basement_door__wet_floor_sign": "地下室門口的積水警示",
+   "basement_door__voice_lock": "地下室門的聲音鎖（第五章劇情）",
+   "basement_door__caged_bulb": "地下室門口的罩燈"
+  },
+  "street": {
+   "anchor_phone_booth__phone_booth": "電話亭（存檔點）"
+  },
+  "plaza": {
+   "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
+   "mezzanine__grating_stairs": "廣場邊通上層的鐵網階梯",
+   "sluice_hall__water_level_gauge_tower": "廣場邊的水位計塔（第三章地標）"
+  },
+  "market": {
+   "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
+   "accounting_lobby__contract_stand": "收帳人擺在攤道的簽約台",
+   "rooftop__stairwell_hut": "攤道上層的屋頂樓梯間"
+  },
+  "service": {
+   "harbor_street__restore_queue_sign": "復原館門口的排隊牌",
+   "harbor_street__umbrella_stand": "復原館門口的傘架"
+  },
+  "hideout": {
+   "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
+   "common__unsent_dunning_letters": "暗櫃裡的催收單（劇情收藏）"
+  },
+  "warehouse": {
+   "harbor_street__pole_wire_knot": "裝卸間外的電線桿"
+  },
+  "bar": {
+   "common__name_cubby_shelf": "復原館外醒來的人的寄放架",
+   "common__soup_flask_note": "寄放架裡的湯壺（劇情）",
+   "common__lost_and_found_box": "換班口的失物招領箱（劇情收藏）"
+  },
+  "clinic": {
+   "control_room__whiteboard_notes": "診所內勤的白板",
+   "common__numbered_thermos_cups": "候診的保溫杯（劇情）"
+  },
+  "office": {
+   "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
+   "clinic__gatekeeper_desk": "守門人的櫃台",
+   "common__ac_service_hatch": "空調維修口（劇情收藏）",
+   "recording_booth__reel_recorder": "原帳辦公室檔案櫃上的錄音機（第四章劇情）"
+  },
+  "outdoor_works": {
+   "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
+   "clinic__public_rate_poster": "夾層通道的宣導海報",
+   "harbor_plaza__freight_lift": "廣場貨梯的上層出口",
+   "harbor_plaza__lift_control_box": "貨梯控制箱"
+  },
+  "factory": {
+   "common__taped_duty_roster": "泵室值班櫃上的值班表（劇情）",
+   "common__staff_badge": "欄杆邊的識別證（劇情）",
+   "factory_office__bulletin_board": "安全臺的公告欄",
+   "factory_office__stopped_clock": "外廊停住的鐘"
+  },
+  "rooftop": {
+   "broadcast_roof__roof_railing": "屋頂護欄",
+   "broadcast_roof__generator_unit": "屋頂發電機"
+  },
+  "basement": {
+   "ch2_medic_transport__stretcher": "樓梯口的醫護搬送床（第五章劇情）",
+   "dock_warehouse__bridge_lever": "換班廊回口閂（第五章劇情）"
+  },
+  "studio": {
+   "control_room__sos_panel": "錄音室的求救通話燈"
+  }
+ },
+ "props": {
+  "abandoned_factory__broken_conveyor": "machine",
+  "abandoned_factory__cleaner_gear_case": "floor_item",
+  "abandoned_factory__oil_drum_spill": "floor_item",
+  "abandoned_factory__power_panel": "tall_storage",
+  "abandoned_factory__press_machine": "machine",
+  "abandoned_factory__rust_tank": "machine",
+  "abandoned_factory__scrap_pile": "floor_item",
+  "accounting_lobby__contract_stand": "table",
+  "ali_kitchen__patched_umbrella": "floor_item",
+  "ali_kitchen__recipe_notes": "wall_decor",
+  "ali_kitchen__sink_drying_rack": "counter",
+  "ali_kitchen__small_fridge": "appliance",
+  "ali_kitchen__small_table": "table",
+  "ali_kitchen__soup_stove": "appliance",
+  "ali_kitchen__spice_shelf": "wall_decor",
+  "ali_kitchen__window_apron": "wall_decor",
+  "anchor_phone_booth__backup_kiosk": "tall_storage",
+  "anchor_phone_booth__flicker_lamp_post": "pole",
+  "anchor_phone_booth__gutter_downpipe": "pole",
+  "anchor_phone_booth__leaning_bicycle": "vehicle",
+  "anchor_phone_booth__news_rack": "tall_storage",
+  "anchor_phone_booth__phone_booth": "structure",
+  "anchor_phone_booth__poster_wall": "wall_decor",
+  "anchor_phone_booth__restore_arrow_sign": "floor_sign",
+  "anchor_phone_booth__shutter_graffiti": "shutter",
+  "anchor_phone_booth__trash_bags": "floor_item",
+  "basement__anchor_chair": "seat",
+  "basement__anchor_helmet": "table",
+  "basement__army_cot": "bed",
+  "basement__cash_envelopes": "small_item",
+  "basement__chip_reader": "small_item",
+  "basement__fee_ledger": "small_item",
+  "basement__kerosene_heater": "floor_item",
+  "basement__name_list_board": "wall_decor",
+  "basement__notebook_desk": "table",
+  "basement_door__caged_bulb": "wall_decor",
+  "basement_door__concrete_steps": "steps",
+  "basement_door__grey_coat_on_steps": "floor_item",
+  "basement_door__leaking_pipe": "wall_decor",
+  "basement_door__locked_iron_door": "door",
+  "basement_door__storage_rack": "tall_storage",
+  "basement_door__voice_lock": "wall_decor",
+  "basement_door__wet_floor_sign": "floor_sign",
+  "broadcast_outside__antenna_tower": "pole",
+  "broadcast_outside__cable_reel": "floor_item",
+  "broadcast_outside__cooling_valve": "appliance",
+  "broadcast_outside__lamp_mast": "pole",
+  "broadcast_outside__pond_gauge_pole": "machine",
+  "broadcast_outside__pump_hut": "structure",
+  "broadcast_outside__sandbag_barrier": "barrier",
+  "broadcast_outside__studio_door": "door",
+  "broadcast_roof__generator_unit": "appliance",
+  "broadcast_roof__roof_railing": "barrier",
+  "ch2_medic_transport__stretcher": "bed",
+  "clearwater__brochure_rack": "floor_sign",
+  "clearwater__plain_wall_clock": "wall_decor",
+  "clearwater__rain_sound_machine": "table",
+  "clearwater__reception_desk": "counter",
+  "clearwater__sill_with_coin": "small_item",
+  "clearwater__sun_chart_notes": "small_item",
+  "clearwater__tall_floor_plant": "plant",
+  "clearwater__white_curtains": "wall_decor",
+  "clearwater__window_chair": "seat",
+  "clinic__fern_pot": "plant",
+  "clinic__gatekeeper_desk": "counter",
+  "clinic__public_rate_poster": "wall_decor",
+  "clinic__queue_number_display": "wall_decor",
+  "clinic__quote_plaque": "wall_decor",
+  "clinic__reading_desk": "table",
+  "clinic__reception_window": "counter",
+  "clinic__report_cabinet": "tall_storage",
+  "clinic__waiting_chairs": "seat",
+  "clinic__water_dispenser": "appliance",
+  "common__ac_service_hatch": "wall_decor",
+  "common__chipped_bowl": "small_item",
+  "common__lost_and_found_box": "small_item",
+  "common__name_cubby_shelf": "table",
+  "common__numbered_thermos_cups": "small_item",
+  "common__register_note": "small_item",
+  "common__soup_flask_note": "small_item",
+  "common__staff_badge": "small_item",
+  "common__taped_duty_roster": "wall_decor",
+  "common__unsent_dunning_letters": "small_item",
+  "control_room__cable_bundle_floor": "floor_item",
+  "control_room__sos_panel": "wall_decor",
+  "control_room__whiteboard_notes": "wall_decor",
+  "dawn_noodle_stall__ali_noodle_cart": "structure",
+  "dawn_noodle_stall__cat_box_bed": "floor_item",
+  "dawn_noodle_stall__hanging_lantern": "hanging",
+  "dawn_noodle_stall__noodle_bowls_table": "table",
+  "dawn_noodle_stall__shop_shutter_dawn": "shutter",
+  "dawn_noodle_stall__stool_stack": "seat",
+  "dock_warehouse__bridge_ladder_up": "structure",
+  "dock_warehouse__bridge_lever": "machine",
+  "dock_warehouse__collection_book_stand": "table",
+  "dock_warehouse__drying_desk": "counter",
+  "dock_warehouse__float_drum_crate": "floor_item",
+  "dock_warehouse__floor_switch_plate": "decal",
+  "dock_warehouse__hoist_chain": "hanging",
+  "dock_warehouse__open_container": "structure",
+  "dock_warehouse__rotating_beacon": "floor_sign",
+  "dock_warehouse__searchlight_post": "pole",
+  "dock_warehouse__watchdog_dock": "machine",
+  "dock_warehouse__water_pump": "floor_item",
+  "dock_warehouse__wrapped_pallets": "floor_item",
+  "factory_office__bulletin_board": "wall_decor",
+  "factory_office__desk_with_ledger": "table",
+  "factory_office__filing_cabinet": "tall_storage",
+  "factory_office__scattered_papers": "floor_item",
+  "factory_office__stopped_clock": "wall_decor",
+  "floor_marking": "decal",
+  "gate_hall__camera_mast": "wall_decor",
+  "gate_hall__desk_stool": "seat",
+  "gate_hall__guard_booth": "structure",
+  "gate_hall__inspection_table": "table",
+  "gate_hall__notice_board": "wall_decor",
+  "gate_hall__pass_kiosk": "tall_storage",
+  "gate_hall__queue_stanchions": "barrier",
+  "gate_hall__scanner_gate": "barrier",
+  "gate_hall__waiting_bench": "seat",
+  "guest_book_room__guest_book_table": "table",
+  "guest_book_room__paper_floor_lamp": "floor_sign",
+  "handoff__commission_cabinet": "tall_storage",
+  "harbor_plaza__fallen_umbrellas": "floor_item",
+  "harbor_plaza__freight_lift": "structure",
+  "harbor_plaza__hot_drink_kiosk": "structure",
+  "harbor_plaza__lift_control_box": "floor_sign",
+  "harbor_plaza__loudspeaker_pole": "pole",
+  "harbor_plaza__notice_board_plaza": "floor_sign",
+  "harbor_plaza__outer_ladder_up": "structure",
+  "harbor_plaza__plaza_benches": "seat",
+  "harbor_plaza__plaza_screen": "screen",
+  "harbor_plaza__queue_barriers": "barrier",
+  "harbor_street__fish_cart": "vehicle",
+  "harbor_street__parked_scooter": "vehicle",
+  "harbor_street__pole_wire_knot": "pole",
+  "harbor_street__rebirth_billboard": "screen",
+  "harbor_street__restore_queue_sign": "floor_sign",
+  "harbor_street__stacked_neon_signs": "pole",
+  "harbor_street__steam_manhole": "floor_item",
+  "harbor_street__tide_gauge": "pole",
+  "harbor_street__umbrella_stand": "floor_item",
+  "harbor_street__umbrella_vending": "tall_storage",
+  "hazard_sign": "floor_sign",
+  "mezzanine__drip_basin": "small_item",
+  "mezzanine__exhaust_fan": "machine",
+  "mezzanine__grating_stairs": "structure",
+  "mezzanine__hanging_cables": "hanging",
+  "mezzanine__notice_terminal": "tall_storage",
+  "mezzanine__pipe_manifold": "machine",
+  "neon_market__ad_pillar": "pole",
+  "neon_market__cut_lock_gate": "gate",
+  "neon_market__debt_desk": "counter",
+  "neon_market__permit_board": "floor_sign",
+  "neon_market__produce_stall": "structure",
+  "neon_market__rent_window": "tall_storage",
+  "neon_market__speech_screen": "screen",
+  "neon_market__tea_urn": "appliance",
+  "neon_market__tv_stack_stall": "tall_storage",
+  "nursing_ward__bed_curtain": "tall_storage",
+  "nursing_ward__bedside_locker": "table",
+  "nursing_ward__bedside_radio": "small_item",
+  "nursing_ward__lamp_bedside_cabinet": "table",
+  "nursing_ward__linden_seated": "person",
+  "nursing_ward__nurse_cart": "table",
+  "nursing_ward__rain_window_wide": "wall_decor",
+  "nursing_ward__scarf": "wall_decor",
+  "nursing_ward__visitor_chair": "seat",
+  "nursing_ward__ward_bed": "bed",
+  "pawnshop_front__arms_workbench": "counter",
+  "pawnshop_front__counter_register": "counter",
+  "pawnshop_front__crate_pile": "floor_item",
+  "pawnshop_front__fare_jar": "small_item",
+  "pawnshop_front__leak_bucket": "floor_item",
+  "pawnshop_front__locked_ledger_box": "small_item",
+  "pawnshop_front__pawn_sign": "wall_decor",
+  "pawnshop_front__range_backstop": "floor_item",
+  "pawnshop_front__range_bench": "table",
+  "pawnshop_front__range_tally_board": "wall_decor",
+  "pawnshop_front__range_target_rack": "wall_decor",
+  "pawnshop_front__tag_shelf": "tall_storage",
+  "pawnshop_front__tire_stack": "floor_item",
+  "pawnshop_front__trainer_power_cart": "floor_item",
+  "pawnshop_front__wall_instruments": "wall_decor",
+  "pawnshop_kitchen__dining_table": "table",
+  "pawnshop_kitchen__dish_cabinet": "tall_storage",
+  "pawnshop_kitchen__hanging_pans": "wall_decor",
+  "pawnshop_kitchen__kettle_stove": "appliance",
+  "pawnshop_kitchen__lunch_left_for_today": "small_item",
+  "pawnshop_kitchen__old_fridge": "tall_storage",
+  "pawnshop_kitchen__paper_shade_lamp": "hanging",
+  "pawnshop_kitchen__tear_off_calendar": "wall_decor",
+  "pawnshop_kitchen__water_urn": "floor_item",
+  "radio_workbench__pegboard_tools": "wall_decor",
+  "radio_workbench__radio_open_bench": "table",
+  "radio_workbench__worn_stool": "seat",
+  "rain_chase_alley__ali_window": "wall_decor",
+  "rain_chase_alley__alley_dumpster": "floor_item",
+  "rain_chase_alley__alley_neon_noodle": "wall_decor",
+  "rain_chase_alley__chalk_arrow_wall": "wall_decor",
+  "rain_chase_alley__hanging_fire_ladder": "structure",
+  "rain_chase_alley__shortcut_gate": "gate",
+  "recording_booth__booth_stool": "seat",
+  "recording_booth__desk_microphone": "small_item",
+  "recording_booth__foam_panels": "wall_decor",
+  "recording_booth__glass_window": "wall_decor",
+  "recording_booth__mixing_console": "counter",
+  "recording_booth__recording_desk_lamp": "small_item",
+  "recording_booth__reel_recorder": "small_item",
+  "recording_booth__script_sheets": "small_item",
+  "revival_lounge__bar_counter": "counter",
+  "revival_lounge__booth_sofa": "seat",
+  "revival_lounge__bottle_wall_shelf": "wall_decor",
+  "revival_lounge__commission_terminal": "tall_storage",
+  "revival_lounge__corner_plant_string_lights": "plant",
+  "revival_lounge__hat_coat_rack": "tall_storage",
+  "revival_lounge__jukebox": "tall_storage",
+  "revival_lounge__menu_board": "wall_decor",
+  "revival_lounge__neon_glass_sign": "wall_decor",
+  "revival_lounge__round_table_stools": "table",
+  "rooftop__antenna_forest": "pole",
+  "rooftop__dish_pair": "structure",
+  "rooftop__folding_chairs_boxes": "seat",
+  "rooftop__rain_collecting_barrel": "floor_item",
+  "rooftop__rope_coil_hook": "floor_item",
+  "rooftop__rusty_water_tank": "structure",
+  "rooftop__stairwell_hut": "structure",
+  "rooftop__torn_umbrella_tea": "floor_item",
+  "sluice_hall__branch_panel_closed": "tall_storage",
+  "sluice_hall__catwalk_section": "structure",
+  "sluice_hall__catwalk_span": "structure",
+  "sluice_hall__drain_wheel": "machine",
+  "sluice_hall__hydraulic_piston": "machine",
+  "sluice_hall__maintenance_locker": "tall_storage",
+  "sluice_hall__orange_flood_lamp": "wall_decor",
+  "sluice_hall__release_console": "tall_storage",
+  "sluice_hall__water_level_gauge_tower": "machine",
+  "sun_patch": "decal",
+  "sunlit_district__flower_planters": "plant",
+  "sunlit_district__street_clock": "pole",
+  "sunlit_district__viewing_frame": "structure",
+  "sunlit_district__white_bench": "seat",
+  "tianqiong_corridor__cloud_sculpture": "sculpture",
+  "tianqiong_corridor__frosted_partition": "structure",
+  "tianqiong_corridor__modern_planter": "plant",
+  "tianqiong_corridor__petition_box": "tall_storage",
+  "tianqiong_corridor__portrait_frame": "wall_decor",
+  "tianqiong_corridor__sleek_bench": "seat",
+  "tianqiong_corridor__wall_light_strip": "wall_decor",
+  "tianqiong_corridor__water_cooler": "appliance",
+  "yong_hideout__banker_desk": "counter",
+  "yong_hideout__isolation_box": "tall_storage",
+  "yong_hideout__isolation_diagram": "wall_decor",
+  "yong_hideout__ledger_cabinet": "tall_storage",
+  "yong_hideout__ledger_wall": "wall_decor",
+  "yong_hideout__money_sacks": "small_item",
+  "yong_hideout__pendant_bulbs": "hanging",
+  "yong_hideout__teller_cage": "counter",
+  "yong_hideout__toy_corner": "small_item",
+  "yong_hideout__xiaowei_bed": "bed",
+  "yong_hideout__xiaowei_chair_umbrella": "seat"
+ },
+ "pending": [
+  "ch2",
+  "ch3",
+  "ch4",
+  "ch5",
+  "ch6"
+ ]
+}

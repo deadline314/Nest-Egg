@@ -151,7 +151,7 @@ legend = Dictionary[String, Resource]({
 "Ⓕ": ExtResource("21_ch1_street_flyer"),
 "Ⓦ": ExtResource("22_ch1_street_worker")
 })
-hints = PackedStringArray("街上有人發傳單、有人聊天，不是每個人都想打你。", "街角巷子裡有電話亭，先去備份，不然死了沒地方醒。", "前面有清掃兵。躲在箱子後面，探出來打，打完縮回去。", "等子彈快到了再按 {block} 舉盾，子彈會彈回去。", "敵人頭上亮青色菱形，就按 {melee} 收掉他，還能補子彈。", "前面是碼頭倉庫，看門狗睡在大廳深處，走進去再決定要不要叫醒牠。", "往斜下瞄，看清楚落腳的地方。")
+hints = PackedStringArray("等子彈快到了再按 {block} 舉盾，子彈會彈回去。", "敵人頭上亮青色菱形，就按 {melee} 收掉他，還能補子彈。")
 chapter = &"ch1_kasa"
 persistent_world = true
 show_chapter_card = false

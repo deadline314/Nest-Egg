@@ -93,7 +93,7 @@ legend = Dictionary[String, Resource]({
 "w": ExtResource("22_watchdog"),
 "ⓟ": ExtResource("23_ch1_pump_service")
 })
-hints = PackedStringArray("大廳深處有看門狗。你死了，牠身上的傷也不會好。", "前面的隔牆要等看門狗倒下才會升起。", "進倉庫前，先在 B2 電話亭備份。", "按 {interact} 扳開關，同一個頻道的閘門會跟著動。", "前面的水坑會漲水，看牆上的刻度。", "倉庫深處的保險箱旁邊有守衛。", "水梯要來回折著爬，每次先瞄好下一塊踏板。")
+hints = PackedStringArray()
 chapter = &"ch1_kasa"
 persistent_world = true
 show_chapter_card = false
