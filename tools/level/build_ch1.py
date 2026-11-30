@@ -702,7 +702,7 @@ def rooftop_shell(a):
     # 擺設總檢（NE-462，對齊過場舞台 ch1_rooftop）：舞台中間有一條曬衣繩，關卡補上（本機生成，深色工作衫與白毛巾）；
     # 折疊椅從暗處搬到工作燈旁，和破傘、兩杯茶湊成有人常在這裡坐的一角。
     a.prop('rooftop__folding_chairs_boxes', 42)
-    a.prop('rooftop__clothesline', 24)
+    a.prop('rooftop__clothesline', 48)
     a.prop('rooftop__rope_coil_hook', 22, y=10)
     a.lamp(12, 12)
     a.lamp(40, 12)
@@ -1461,7 +1461,7 @@ THEMES = {
     'booth_alley': ('asphalt', ['shutter_block', 'apartment'], None, 0.22, 'sky_storm', ['anchor_phone_booth']),
     'warehouse': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['dock_warehouse']),
     'vault': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['dock_warehouse']),
-    'lounge': ('facility_floor', ['facility_wall'], 'facility_panel', 0.0, 'sky_storm', ['revival_lounge']),
+    'lounge': ('facility_floor', ['facility_wall'], 'lounge_wall', 0.0, 'sky_storm', ['revival_lounge']),   # 牆照過場舞台：暖色木牆（NE-462）
     'prologue': ('prologue_concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_storm', ['pawnshop_front', 'pawnshop_kitchen', 'harbor_street']),
     'handoff': ('asphalt', ['facility_wall', 'shutter_block'], None, 0.22, 'sky_storm', ['clinic', 'revival_lounge', 'harbor_street', 'handoff']),
     'stall': ('asphalt', ['shopfront', 'shutter_block'], None, 0.22, 'sky_misty_dawn', ['dawn_noodle_stall']),
@@ -1490,7 +1490,7 @@ def write_theme(area, theme_key):
         body = [f'script = ExtResource("{zone_script}")', f'from_tile = {start}', f'material = ExtResource("{surface_ref}")',
                 f'facades = Array[ExtResource("{facade_script}")]([{facade_refs}])']
         if wall:
-            scale = 8 if wall in ('facility_panel', 'hangar_wall', 'steel_plate', 'wood_panel', 'kitchen_green_panel') else 4
+            scale = 8 if wall in ('facility_panel', 'hangar_wall', 'steel_plate', 'wood_panel', 'kitchen_green_panel', 'lounge_wall') else 4
             body += [f'interior = "res://art/environment/materials/{wall}_body.png"', f'interior_scale = {scale}']
         body += [f'hole_chance = {holes}', f'label = "{area.name}"']
         zones.append(w.sub(body))

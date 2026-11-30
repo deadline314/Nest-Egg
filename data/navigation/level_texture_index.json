@@ -242,9 +242,9 @@
 				"res://art/environment/facades/facility_wall_cap0.png": true,
 				"res://art/environment/facades/facility_wall_cap0_n.png": false,
 				"res://art/environment/facades/facility_wall_cap0_glow.png": false,
-				"res://art/environment/materials/facility_panel_body.png": true,
-				"res://art/environment/materials/facility_panel_body_n.png": false,
-				"res://art/environment/materials/facility_panel_body_glow.png": false,
+				"res://art/environment/materials/lounge_wall_body.png": true,
+				"res://art/environment/materials/lounge_wall_body_n.png": false,
+				"res://art/environment/materials/lounge_wall_body_glow.png": false,
 				"res://art/environment/backdrop/far_skyline.webp": true,
 				"res://art/environment/backdrop/far_skyline_n.webp": false,
 				"res://art/environment/backdrop/far_skyline_glow.webp": false,
@@ -694,7 +694,7 @@
 		"res://data/levels/ch1_rooftop.tres": {
 			"layout": "res://data/levels/ch1_rooftop_map.json",
 			"level_sha256": "521e1012941325a6d40bb3b7a95c00c3d7b067d629be05ef024939e34b032a9a",
-			"layout_sha256": "72d9f471a5e854af4d7fc2afbfd3a619ad464df1d187135f70a4bab761d83098",
+			"layout_sha256": "be336844d82a8037de775d3db4a6bd1e7ef58cbd0928223c9e059e5a22da0dd2",
 			"paths": {
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut_n.png": false,
