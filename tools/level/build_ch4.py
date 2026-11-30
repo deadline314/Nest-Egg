@@ -117,7 +117,7 @@ PORTALS = {
 
 THEMES = {
     "pawnshop": ("concrete", ["shopfront", "brick_block"], "brick", 0.0, "sky_haze",   # 依劇情時段換天空（畫面線 e18ba7215）
-                 ["pawnshop_front", "pawnshop_kitchen", "basement_door", "harbor_street"]),
+                 ["pawnshop_front", "pawnshop_kitchen", "basement_door", "harbor_street", "radio_workbench"]),
     "ward_reception": ("facility_floor", ["facility_wall"], "facility_panel", 0.0, "sky_storm", ["clinic", "mezzanine"]),
     "nursing_ward": ("facility_floor", ["facility_wall"], "facility_panel", 0.0, "sky_storm", ["nursing_ward", "clinic"]),
     "revival_lounge": ("facility_floor", ["facility_wall"], "facility_panel", 0.0, "sky_storm", ["revival_lounge"]),
@@ -232,8 +232,8 @@ def _pawnshop():
     area.stand(74, "Ⅰ")
     area.stand(79, "⟹")
     # 故事小擺設（畫面線 BG-80，scene_props/common；位置照 tools/scenarios/story_props_scenario.gd 的 PLACEMENTS）
-    area.prop("common__register_note", 52, dx=63, dy=-20, ground=True, support="prop",
-              support_id="pawnshop_front__counter_register", support_x=52, support_dy=16)
+    area.prop("common__register_note", 52, dx=63, dy=-38, ground=True, support="prop",
+              support_id="pawnshop_front__grille_counter", support_x=52, support_dy=40)
     return area
 
 

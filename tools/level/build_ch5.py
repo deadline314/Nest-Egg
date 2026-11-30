@@ -45,7 +45,7 @@ def _configure():
                for ident, (glyph, _, _, _) in OBJECTS.items()}
     kit.THEMES = {
         "pawnshop": ("concrete", ["shopfront", "brick_block"], "brick", 0.0, "sky_storm",
-                     ["pawnshop_front", "pawnshop_kitchen", "basement_door", "harbor_street", "factory_office", "basement"]),
+                     ["pawnshop_front", "pawnshop_kitchen", "basement_door", "harbor_street", "factory_office", "basement", "radio_workbench"]),
     }
     kit.CURVE = {}
     kit.STORY = {}

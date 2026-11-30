@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"pawnshop_front__tag_wall"
+display_name = "貼滿標籤的押品牆"
+texture = "res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png"
+size = Vector2(92.5, 100.5)
+category = &"scene"

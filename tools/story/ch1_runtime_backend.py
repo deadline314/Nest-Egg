@@ -120,7 +120,7 @@ QUEST_LOCATIONS = {
     "cabinet": ("handoff", 18, 19), "ali_lounge": ("lounge", 30, 19), "ali_stall": ("stall", 21, 19),
     "home": ("pawnshop_dawn", 74, 19), "voice": ("booth_alley", 29, 19),
     "label_watch": ("pawnshop", 34, 19), "label_guitar": ("pawnshop", 48, 19),
-    "label_raincoat": ("pawnshop", 37, 19), "label_fare": ("pawnshop", 45, 19),
+    "label_raincoat": ("pawnshop", 36, 19), "label_fare": ("pawnshop", 38, 19),
 }
 LEVEL = "res://data/levels/ch1_%s.tres"
 

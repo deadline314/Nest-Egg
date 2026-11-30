@@ -12620,6 +12620,64 @@
     "display_name": "卡在欄杆邊的識別證",
     "category": "scene"
    }
+  },
+  {
+   "id": "pawnshop_front__grille_counter",
+   "scene": "pawnshop_front",
+   "seed": 46201,
+   "fit": "meters",
+   "style": "indoor",
+   "glow": "warm",
+   "texture_scale": 6,
+   "data": {
+    "light_color": "Color(1.0, 0.78, 0.42, 1)",
+    "light_radius": 56,
+    "light_energy": 0.55
+   },
+   "prompt": "An old Hong Kong style pawnshop counter seen straight from the front, the one thing that tells you this is a pawnshop: a heavy dark lacquered red-brown wooden counter front panel that reaches chest height, with carved border panels and a worn brass foot rail, and on top of it a tall black iron grille of evenly spaced vertical bars up to well above head height, a small arched pass-through window in the middle of the grille with a brass tray, behind the bars a brass cash register, a wooden abacus and paper pawn tickets clipped on a hook, a small green-shaded desk lamp glowing warm yellow behind the bars, proportions about seven wide to five tall.",
+   "height_m": 2.6,
+   "new": {
+    "display_name": "鐵欄收押櫃台",
+    "category": "scene"
+   },
+   "anchor": {
+    "size": [
+     16.0,
+     16.0
+    ]
+   },
+   "grade": {
+    "brightness": 1.3,
+    "saturation": 1.08,
+    "contrast": 1.05,
+    "gamma": 0.95
+   }
+  },
+  {
+   "id": "pawnshop_front__tag_wall",
+   "scene": "pawnshop_front",
+   "seed": 46211,
+   "fit": "meters",
+   "style": "indoor",
+   "texture_scale": 6,
+   "prompt": "A tall wide wall of old wooden pawnshop shelves seen straight from the front, reaching from the floor almost to the ceiling, six rows of dark brown wooden shelves crammed with pledged second-hand goods: a tray of wristwatches, a pocket watch on a chain, a folded yellow raincoat, transistor radios, a sewing machine, film cameras, a violin case, porcelain vases, a rice cooker, cloth-wrapped bundles tied with string, a toy robot, every single item with a small cream paper tag hanging on a string, small numbered brass plates along the shelf edges, a wooden library ladder leaning against the right side, proportions about one wide to one tall.",
+   "height_m": 3.35,
+   "new": {
+    "display_name": "貼滿標籤的押品牆",
+    "category": "scene"
+   },
+   "anchor": {
+    "size": [
+     16.0,
+     16.0
+    ]
+   },
+   "grade": {
+    "brightness": 1.45,
+    "saturation": 1.1,
+    "contrast": 1.08,
+    "gamma": 0.92
+   }
   }
  ]
 }
