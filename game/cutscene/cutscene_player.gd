@@ -67,6 +67,10 @@ var _noise: ColorRect
 var _center_text: Label
 var _center_sub: Label
 var _skip_hint: Label
+## 「Escape 跳過」平常不顯示：按了任何鍵、手把鍵或滑鼠鍵之後才淡入，停一會兒再淡出（電影化過場的慣例，畫面上不常駐操作字）。
+const SKIP_HINT_HOLD := 3.0
+const SKIP_HINT_FADE := 0.25
+var _skip_hint_left := 0.0
 var _advance_requested := false
 var _shake := 0.0
 var _shake_time := 0.0
@@ -298,6 +302,8 @@ func _input(event: InputEvent) -> void:
 	var shoot_pressed := _shoot_press.is_action_pressed(event, &"shoot")
 	if not _running:
 		return
+	if event.is_pressed() and not event.is_echo() and (event is InputEventKey or event is InputEventJoypadButton or event is InputEventMouseButton):
+		_skip_hint_left = SKIP_HINT_HOLD
 	if is_instance_valid(_choice_map):
 		return
 	if is_instance_valid(_choice_reader):
@@ -379,6 +385,7 @@ func _build_ui() -> void:
 	_skip_hint.offset_left = -110
 	_skip_hint.offset_right = -10
 	_skip_hint.offset_top = 6
+	_skip_hint.modulate.a = 0.0
 	_root.add_child(_skip_hint)
 	# 角色骨架的零件有自己的 z_index，會畫在同層的淡入淡出、黑邊與對話之上；效果層一律拉高。
 	var z := EFFECT_Z
@@ -501,6 +508,7 @@ func _shake_offset() -> Vector2:
 func _process(delta: float) -> void:
 	if not _running:
 		return
+	_fade_skip_hint(delta)
 	if not skipping:
 		_place_text_boxes(false)
 		for id: StringName in _actors:
@@ -623,10 +631,12 @@ func _do_prop_move(step: Dictionary) -> void:
 	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.set_parallel(true)
+	# linear：和演員的 move 同一條時間曲線（演員推著、拉著道具一起走時才不會一前一後）
+	var trans := Tween.TRANS_LINEAR if step.get("ease", "smooth") == "linear" else Tween.TRANS_SINE
 	if step.has("to"):
-		tween.tween_property(node, "position", target, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tween.tween_property(node, "position", target, duration).set_trans(trans).set_ease(Tween.EASE_IN_OUT)
 	if step.has("angle"):
-		tween.tween_property(node, "rotation", float(step["angle"]), duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tween.tween_property(node, "rotation", float(step["angle"]), duration).set_trans(trans).set_ease(Tween.EASE_IN_OUT)
 	if step.get("wait", true):
 		await _wait_tween(tween)
 		if _running and not skipping:
@@ -1051,6 +1061,10 @@ func _do_fx(step: Dictionary) -> void:
 						layer.visible = on
 		"vignette":
 			pass
+		# 舞台燈光換狀態（舞台檔的 light_states，NE-508）
+		"lights":
+			if _stage == null or not _stage.set_light_state(str(step.get("state", "")), time):
+				push_error("[Cutscene] %s: stage light state unavailable: %s" % [_current_where, step.get("state", "")])
 	if bool(step.get("wait", false)):
 		await _wait_time(time)
 
@@ -1353,6 +1367,14 @@ func _layout_safe_rect(rect: Rect2) -> void:
 		_choice_reader.offset_top = rect.position.y + 16
 		_choice_reader.offset_right = rect.end.x - _root.size.x - 24
 		_choice_reader.offset_bottom = rect.end.y - _root.size.y - 16
+
+
+func _fade_skip_hint(delta: float) -> void:
+	if not is_instance_valid(_skip_hint):
+		return
+	_skip_hint_left = maxf(0.0, _skip_hint_left - delta)
+	var target := 1.0 if _skip_hint_left > 0.0 else 0.0
+	_skip_hint.modulate.a = target if Settings.get_reduce_ui_motion() else move_toward(_skip_hint.modulate.a, target, delta / SKIP_HINT_FADE)
 
 
 func _refresh_skip_hint() -> void:

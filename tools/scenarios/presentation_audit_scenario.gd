@@ -625,8 +625,10 @@ func _audit21_scene(scene_id: StringName, shots: Array) -> void:
 	var taken := {}
 	var waiting := {}
 	Engine.time_scale = 2.0
-	for frame in 9000:
+	# 長的過場（S13 搬運約兩分鐘）在高更新率下 9000 格不夠，後半拍不到；上限放寬，過場自己播完就停。
+	for frame in 600000:
 		if not is_instance_valid(cutscene) or not cutscene._running:
+			print("AUDIT21 %s ended at step %d (frame %d)" % [scene_id, cutscene.steps_run if is_instance_valid(cutscene) else -1, frame])
 			break
 		var done := cutscene.steps_run
 		var typed: bool = cutscene._dialogue != null and cutscene._dialogue.is_complete()

@@ -28,6 +28,14 @@ var skin_id := ""
 ## Stage actors have their own full-bright canvas, outside the level's CanvasModulate.
 var use_level_lighting := true
 var _local_ambient_luma := 1.0
+## 過場演員的發光層（鞋底霓虹、義肢燈）強度倍率：放大到過場倍率後同樣亮度的發光面積大很多，泛光會蓋過臉；
+## 由演員依縮放設定，再乘上舞台環境光（暗的舞台發光也收一點）。1＝和關卡裡一樣。
+var stage_glow_scale := 1.0:
+	set(value):
+		stage_glow_scale = clampf(value, 0.0, 1.0) if is_finite(value) else 1.0
+		_apply_stage_glow()
+var _glow_items: Array[CanvasItem] = []
+var _glow_bases: Array[Color] = []
 ## 用敵人的補光倍率（LightKit.enemy_fill）而不是主角的；敵人的骨架設成 true。
 var use_enemy_fill := false
 var animator: HumanoidAnimator  # 或它的子類別（NpcAnimator）
@@ -551,6 +559,23 @@ func set_local_lighting(ambient: Color) -> void:
 	if not use_level_lighting and _light_material != null:
 		_apply_fill(1.0)
 		_apply_light_cap(LightKit.character_light_cap_for(_local_ambient_luma, 1.0))
+		_apply_stage_glow()
+
+
+## 發光層依 stage_glow_scale 與舞台環境光收斂；第一次呼叫時記下每一層原本的強度（之後只乘，不累積）。
+func _apply_stage_glow() -> void:
+	if use_level_lighting:
+		return
+	if _glow_items.is_empty():
+		for node: Node in find_children("*", "CanvasItem", true, false):
+			if (node as CanvasItem).material == _glow_shared:
+				_glow_items.append(node as CanvasItem)
+				_glow_bases.append((node as CanvasItem).self_modulate)
+	var k := stage_glow_scale * clampf(0.55 + _local_ambient_luma, 0.6, 1.0)
+	for i in _glow_items.size():
+		if is_instance_valid(_glow_items[i]):
+			var base := _glow_bases[i]
+			_glow_items[i].self_modulate = Color(base.r * k, base.g * k, base.b * k, base.a)
 
 
 ## Bind only reflective attachments. The caller owns texture/normal, geometry and
