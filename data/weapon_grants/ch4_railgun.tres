@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponGrantData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/weapon_grant_data.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/weapons/railgun.tres" id="2_railgun"]
+[ext_resource type="Resource" path="res://data/environment/scene_props/weapon_mounts/weapon_mounts__cart_deck.tres" id="3_mount"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ch4_railgun"
+weapon = ExtResource("2_railgun")
+hint = "{weapon_next} 換槍"
+localized_hints = Dictionary[String, String]({"en": "{weapon_next} Switch weapon", "ja": "{weapon_next} 武器を切り替え"})
+pickup_scene = &"ch4_railgun_pickup"
+mount = ExtResource("3_mount")
+rest_height = 13.0

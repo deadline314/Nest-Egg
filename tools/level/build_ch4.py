@@ -210,6 +210,8 @@ def _configure():
         # NE-457：鎮暴員（持盾衝鋒）與擲彈兵（拋射榴彈）；第三章劇本限定機房裝置，天穹的人形部隊放在第四章舊廠。
         "Ѫ": "res://data/enemies/shield_rusher.tres",
         "Ѧ": "res://data/enemies/mortar.tres",
+        # 第四章的清理隊磁軌槍（玩法線 NE-433）：外廊入口，第一次遇到鎮暴員之前；字元只在這裡用（MAP_GLYPHS.md）。
+        "⟿": "res://data/weapon_grants/ch4_railgun.tres",
         "⭙": "res://data/props/ch4_lower_sweep.tres",
         "⭗": "res://data/props/ch4_upper_sweep.tres",
         "⧈": "res://data/props/ch4_work_test_cover.tres",
@@ -332,6 +334,8 @@ def _factory_approach():
     # 外廊巡守（NE-457）：鎮暴員第一次出現在西段的開闊平路。頭頂沒有屋頂可以跳過牠打背後；退回入口那面牆，
     # 引牠衝鋒撞牆暈眩再打正面。視線約 14 格，從入口看不到牠；和外門守衛的區段分開，兩個擋正面的不同時出現。
     area.encounter("外廊巡守", 16, 31, [(27, "Ѫ")])
+    # 清理隊磁軌槍（NE-433）：唯一打得穿盾的槍，放在入口、巡守之前，第一次遇到鎮暴員就有第二種打法。
+    area.stand(12, "⟿")
     for x in (12, 37, 61):
         area.lamp(x, 9)
     area.features = {"landmark": "外門班表與沿牆升高的維修架。", "loop": "裝卸帶的上層可返回外廊。"}

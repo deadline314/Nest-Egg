@@ -28,6 +28,10 @@ const ANNOUNCE_TIME := 0.6
 const HINT_TIME := 4.0
 const HINT_FADE := 0.5
 const HINT_GAP := 6.0
+## 提示先選位置、再出現：拿到新槍後的這一小段時間裡找一個沒有世界提示（機關說明等）蓋著的位置，
+## 時間到才在那裡淡入，之後位置不再改（不會跳來跳去）。都被蓋住時用第一個位置。
+const HINT_LEAD := 0.3
+const HINT_FADE_IN := 0.15
 
 var _rows: Array[_Row] = []
 var _player_ref := PlayerRef.new()
@@ -43,6 +47,7 @@ var _announce_slot := -1
 var _announce := 0.0
 var _hint_text := ""
 var _hint_left := 0.0
+var _hint_lead := 0.0
 ## 提示框在武器欄本地座標的位置（畫的時候記下來）；世界裡的提示文字會避開它。
 var _hint_rect := Rect2()
 
@@ -64,28 +69,45 @@ func _ready() -> void:
 		row.visible = false
 		add_child(row)
 		_rows.append(row)
-	# 換槍提示顯示時，世界裡的提示文字（例如機關說明）讓開，不疊在一起。
-	PromptLayout.add_obstacle(self, hint_world_rect)
 
 
-## 換槍提示框排在新武器那一列的右邊；位置改變時請世界提示重新避開。
+## 換槍提示框的位置：先選新武器那一列的右邊，被世界提示蓋住就改到武器欄上方；出現之後固定不動。
 func _layout_hint() -> void:
-	var box := Rect2()
 	var top := row_y(_announce_slot)
-	if _hint_left > 0.0 and not _hint_text.is_empty() and top >= 0.0:
-		var width := UiKit.font().get_string_size(_hint_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY).x
-		box = Rect2(size.x + HINT_GAP, top, width + 12.0, ROW_SIZE.y)
-	if box != _hint_rect:
-		_hint_rect = box
-		PromptLayout.invalidate()
+	if _hint_left <= 0.0 or _hint_text.is_empty() or top < 0.0:
+		_hint_rect = Rect2()
+		return
+	if _hint_lead <= 0.0 and _hint_rect.has_area():
+		return
+	var width := UiKit.font().get_string_size(_hint_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY).x + 12.0
+	var first_row := INF
+	for row in _rows:
+		if row.visible:
+			first_row = minf(first_row, row_y(row.slot))
+	var spots: Array[Rect2] = [Rect2(size.x + HINT_GAP, top, width, ROW_SIZE.y),
+			Rect2(0.0, first_row - ROW_SIZE.y - HINT_GAP, width, ROW_SIZE.y)]
+	_hint_rect = pick_hint_spot(spots, func(spot: Rect2) -> bool: return PromptLayout.covers(_to_world(spot)))
+
+
+## 第一個沒被蓋住的位置；都被蓋住時用第一個。
+static func pick_hint_spot(spots: Array[Rect2], covered: Callable) -> Rect2:
+	for spot in spots:
+		if not bool(covered.call(spot)):
+			return spot
+	return spots[0] if not spots.is_empty() else Rect2()
+
+
+func _to_world(local: Rect2) -> Rect2:
+	if not is_inside_tree():
+		return Rect2()
+	return get_viewport().get_canvas_transform().affine_inverse() * (get_global_transform_with_canvas() * local)
 
 
 ## 換槍提示框在世界座標的範圍（沒有顯示時是空的矩形）。
 func hint_world_rect() -> Rect2:
-	if _hint_left <= 0.0 or not _hint_rect.has_area() or not is_inside_tree():
+	if _hint_left <= 0.0 or not _hint_rect.has_area():
 		return Rect2()
-	var screen := get_global_transform_with_canvas() * _hint_rect
-	return get_viewport().get_canvas_transform().affine_inverse() * screen
+	return _to_world(_hint_rect)
 
 
 ## slot 那一列的本地 y（依目前顯示的列計算，不必等排版）。不顯示的列回傳 -1。
@@ -111,6 +133,7 @@ func _process(delta: float) -> void:
 	if _announce > 0.0 or _hint_left > 0.0:
 		_announce = maxf(0.0, _announce - delta / ANNOUNCE_TIME)
 		_hint_left = maxf(0.0, _hint_left - delta)
+		_hint_lead = maxf(0.0, _hint_lead - delta)
 		_layout_hint()
 		queue_redraw()
 		if _announce_slot >= 0 and _announce_slot < _rows.size():
@@ -133,8 +156,10 @@ func announce(slot: int, hint := "") -> void:
 	_announce_slot = slot
 	_announce = 1.0
 	_hint_text = InputBindings.format(hint) if not hint.is_empty() else ""
-	_hint_left = HINT_TIME if not _hint_text.is_empty() else 0.0
+	_hint_left = HINT_LEAD + HINT_TIME if not _hint_text.is_empty() else 0.0
+	_hint_lead = HINT_LEAD if not _hint_text.is_empty() else 0.0
 	_hint_rect = Rect2()
+	_layout_hint()
 	queue_redraw()
 	_rows[slot].queue_redraw()
 
@@ -146,6 +171,11 @@ func is_announcing() -> bool:
 
 func hint_text() -> String:
 	return _hint_text if _hint_left > 0.0 else ""
+
+
+## 提示已經畫出來了（佔位的那一小段時間還沒有）。
+func is_hint_visible() -> bool:
+	return _hint_left > 0.0 and _hint_lead <= 0.0 and _hint_rect.has_area()
 
 
 ## 目前是否在讓位（測試與截圖用）。
@@ -237,7 +267,12 @@ func _draw_announce() -> void:
 		draw_rect(Rect2(0.0, top, size.x, ROW_SIZE.y), Color(Palette.CYAN.lightened(0.4), 0.9 * glow), false, 1.0)
 	if _hint_text.is_empty() or _hint_left <= 0.0:
 		return
-	var alpha := clampf(_hint_left / HINT_FADE, 0.0, 1.0) if not Settings.get_reduce_ui_motion() else 1.0
+	if _hint_lead > 0.0:
+		return  # 先佔位：世界提示正在讓開，提示還不畫
+	var shown := HINT_TIME - _hint_left  # 畫出來之後經過的秒數
+	var alpha := 1.0
+	if not Settings.get_reduce_ui_motion():
+		alpha = minf(clampf(_hint_left / HINT_FADE, 0.0, 1.0), clampf(shown / HINT_FADE_IN, 0.0, 1.0))
 	var font := UiKit.font()
 	var box := _hint_rect
 	if not box.has_area():
