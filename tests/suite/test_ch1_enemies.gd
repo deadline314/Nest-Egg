@@ -33,6 +33,7 @@ func run() -> void:
 	await _test_watchdog_phase_gate()
 	await _test_hit_box_offset()
 	_test_white_armor_light_cap()
+	await _test_spoken_boss_hint()
 	await check_defeatable_on_every_difficulty(ALL)
 
 
@@ -135,7 +136,7 @@ func _test_boss_combat_notices() -> void:
 		warden._phase_shift_enter()
 		reclaimer._phase_shift_enter()
 		EventBus.toast_requested.disconnect(record)
-		var expected := {"zh": "發橙光的部位", "ja": "橙色に光る部位", "en": "glowing orange parts"}
+		var expected := {"zh": "發橙光的地方", "ja": "橙色に光る所", "en": "glowing orange parts"}
 		check(notices.size() == 3 and notices[0].contains(expected[language]),
 				"%s emits a usable armor hint exactly once" % language)
 		check(notices.size() == 3 and notices[1].begins_with(warden.data.display_name_for(language))
@@ -710,3 +711,39 @@ func _test_white_armor_light_cap() -> void:
 			"the white-armoured watchdog uses the lower per-light cap, other creatures keep theirs (%.3f, %.3f)" % [dog.get("_lighting_cap"), other.get("_lighting_cap")])
 	dog.free()
 	other.free()
+
+
+## 頭目提示由角色開口（NE-485）：階段指定故事場景時播那段場景、不跳提示條；場景不存在時退回提示條。
+func _test_spoken_boss_hint() -> void:
+	await open_level(ARENA_TILE - 8.0)
+	var dog := await _spawn_at(ARENA_TILE)
+	await wait_state(dog, &"idle", 120)
+	const SCENE := "test_watchdog_spoken_hint"
+	Story._scenes[SCENE] = {"mode": "bubbles", "bark": true, "lines": [{"speaker": "lamp", "text": "鍊子要斷了。"}]}
+	var phase: Dictionary = dog.pattern.phases[1]
+	var original: StringName = phase.get("enter_scene", &"")
+	var toasts: Array[String] = []
+	var started: Array[StringName] = []
+	var on_toast := func(text: String) -> void: toasts.append(text)
+	var on_scene := func(id: StringName, _mode: StringName) -> void: started.append(id)
+	EventBus.toast_requested.connect(on_toast)
+	Story.scene_started.connect(on_scene)
+	phase["enter_scene"] = StringName(SCENE)
+	dog.hurtbox.receive(hit(int(dog.health.max_health * 0.45), true))
+	await physics_frames(2)
+	check(started.has(StringName(SCENE)) and not toasts.has(BossPattern.phase_message_for(phase, Story.language)), "a phase hint with a scene is spoken instead of toasted (%s, %s)" % [started, toasts])
+	await wait_state(dog, &"idle", 240)
+	phase = dog.pattern.phases[2]
+	var original_last: StringName = phase.get("enter_scene", &"")
+	phase["enter_scene"] = &"missing_watchdog_scene"
+	toasts.clear()
+	dog.hurtbox.receive(hit(int(dog.health.max_health * 0.45), true))
+	await physics_frames(2)
+	check(toasts.has(BossPattern.phase_message_for(phase, Story.language)), "a missing hint scene falls back to the toast (%s)" % [toasts])
+	phase["enter_scene"] = original_last
+	dog.pattern.phases[1]["enter_scene"] = original
+	EventBus.toast_requested.disconnect(on_toast)
+	Story.scene_started.disconnect(on_scene)
+	Story._scenes.erase(SCENE)
+	Story._seen.erase(StringName(SCENE))
+	await end_level(level)

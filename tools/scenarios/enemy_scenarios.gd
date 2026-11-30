@@ -74,6 +74,7 @@ const SCENARIOS := {
 	"watchdog_rhythm": "res://tools/scenarios/watchdog_rhythm_scenario.gd",
 	"watchdog_glare": "res://tools/scenarios/watchdog_glare_scenario.gd",
 	"watchdog_motion": "res://tools/scenarios/watchdog_motion_scenario.gd",
+	"watchdog_spoken": "res://tools/scenarios/watchdog_spoken_scenario.gd",
 	"watchdog_head_aim": "res://tools/scenarios/watchdog_head_aim_scenario.gd",
 	"yong_moves": "res://tools/scenarios/yong_moves_scenario.gd",
 	"yong_fight": "res://tools/scenarios/yong_fight_scenario.gd",
