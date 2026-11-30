@@ -1316,6 +1316,17 @@
     "distance": 5.0
    },
    "tip": "拿著單分子鞭打一下靶"
+  },
+  "env_weather_cover": {
+   "name": "雨聲與遮蔽：露天、傘下、室內、遠雷與近雷",
+   "group": "環境",
+   "action": "weather",
+   "params": {
+    "rain": 0.95,
+    "wind": 0.3,
+    "seconds": 4
+   },
+   "tip": "暴雨裡依序站在露天、傘下、室內、再回到露天（每段 4 秒），最後一聲遠雷、一聲近雷"
   }
  },
  "slots": {
@@ -1866,20 +1877,20 @@
   "P-ENV-021": {
    "none": "在第二章阿梨家原互動驗證，涵蓋放到濕架與乾架的沖洗動作。"
   },
-  "P-AMB-015": {
-   "none": "天氣的聲音跟著雨勢、風與遮蔽由天氣播放（WeatherAudio），雷聲由閃電依距離延遲播放；由 EnvironmentSuite 的天氣聲音檢查驗證"
-  },
-  "P-AMB-016": {
-   "none": "天氣的聲音跟著雨勢、風與遮蔽由天氣播放（WeatherAudio），雷聲由閃電依距離延遲播放；由 EnvironmentSuite 的天氣聲音檢查驗證"
-  },
-  "P-AMB-017": {
-   "none": "天氣的聲音跟著雨勢、風與遮蔽由天氣播放（WeatherAudio），雷聲由閃電依距離延遲播放；由 EnvironmentSuite 的天氣聲音檢查驗證"
-  },
-  "P-ENV-022": {
-   "none": "天氣的聲音跟著雨勢、風與遮蔽由天氣播放（WeatherAudio），雷聲由閃電依距離延遲播放；由 EnvironmentSuite 的天氣聲音檢查驗證"
-  },
-  "P-ENV-023": {
-   "none": "天氣的聲音跟著雨勢、風與遮蔽由天氣播放（WeatherAudio），雷聲由閃電依距離延遲播放；由 EnvironmentSuite 的天氣聲音檢查驗證"
-  }
+  "P-AMB-015": [
+   "env_weather_cover"
+  ],
+  "P-AMB-016": [
+   "env_weather_cover"
+  ],
+  "P-AMB-017": [
+   "env_weather_cover"
+  ],
+  "P-ENV-022": [
+   "env_weather_cover"
+  ],
+  "P-ENV-023": [
+   "env_weather_cover"
+  ]
  }
 }

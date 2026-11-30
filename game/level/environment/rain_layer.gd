@@ -136,9 +136,7 @@ func _ready() -> void:
 	_droplets = WeatherDroplets.new()
 	add_child(_droplets)
 	if weather_audio:
-		_audio = WeatherAudio.new()
-		_audio.rain = self
-		add_child(_audio)
+		enable_audio()
 	Settings.display_changed.connect(_on_display_changed)
 	_on_display_changed()
 	_update(0.0)
@@ -547,6 +545,15 @@ func droplets() -> WeatherDroplets:
 ## 雨霧讓地面霧變濃多少（0～FOG_BOOST_MAX）：當下雨勢 × 天氣的 haze。光影控制器每影格讀。
 func fog_boost() -> float:
 	return clampf(current_rain() * haze, 0.0, 1.0) * FOG_BOOST_MAX
+
+
+## 打開天氣的聲音（已經開了就沿用）。正式區域在生成時打開；聲音實驗室的「雨聲與遮蔽」情境也用它。
+func enable_audio() -> WeatherAudio:
+	if _audio == null:
+		_audio = WeatherAudio.new()
+		_audio.rain = self
+		add_child(_audio)
+	return _audio
 
 
 ## 天氣的聲音（測試與光影控制器的雷聲用）。

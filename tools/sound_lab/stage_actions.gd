@@ -649,6 +649,50 @@ func act_screen(params: Dictionary) -> void:
 # 環境音與背景音樂
 # ---------------------------------------------------------------------------
 
+## 雨聲與遮蔽（BG-106）：在雨裡依序站在露天、傘下、室內、再回到露天，每段 seconds 秒，最後一聲遠雷、一聲近雷。
+## rain（雨勢 0～1，預設 0.95 暴雨：大雨層疊在中雨上）、wind（風）、seconds（每段幾秒，預設 4）。
+## 試聽：傘下雨聲略悶並多一層打在傘面的聲音；室內只剩低頻並聽得到屋頂上的雨；遠雷低沉、近雷先爆裂。
+func act_weather(params: Dictionary) -> void:
+	await arena.build(StringName(_text(params, "zone", "rooftop")), true)
+	var level := arena.level
+	var rain := level._rain if level != null else null
+	if rain == null and level != null:
+		rain = RainLayer.new()
+		rain.tile_size = level._layout.tile_size
+		rain.surface_heights = level._layout.surface_heights
+		level._world.add_child(rain)
+	if rain == null:
+		return
+	rain.rain = clampf(float(params.get("rain", 0.95)), 0.0, 1.0)
+	rain.swing = 0.0
+	rain.wind = float(params.get("wind", 0.3))
+	rain.enable_audio()
+	var seconds := float(params.get("seconds", 4.0))
+	if not await _wait(seconds):
+		return
+	var umbrella := RainShelter.new()
+	umbrella.width = 36.0
+	umbrella.drip_mode = RainShelter.DripMode.RIM
+	umbrella.position = Vector2(0.0, -62.0)
+	arena.player.add_child(umbrella)
+	var held := await _wait(seconds)
+	umbrella.queue_free()
+	if not held:
+		return
+	var column := clampi(int(arena.player.global_position.x / rain.tile_size), 0, rain.surface_heights.size() - 1)
+	var ground := rain.surface_heights[column]
+	rain.surface_heights[column] = arena.player.global_position.y - 120.0
+	var indoors := await _wait(seconds)
+	rain.surface_heights[column] = ground
+	if not indoors or not await _wait(seconds * 0.5):
+		return
+	Sfx.play(&"thunder_far", 0.0, 0.04)
+	if not await _wait(seconds):
+		return
+	Sfx.play(&"thunder_near", LightingController.NEAR_THUNDER_DB, 0.04)
+	await _wait(seconds)
+
+
 ## 在某個光影區段的場地裡待一段時間，環境音與背景音樂像進遊戲一樣自己響。
 ## zone（光影設定 id）、seconds（預設 6）、state：calm（平靜）、combat（附近有警戒的敵人）、boss（頭目戰開始）、
 ## safe（站在電話亭旁）、death（玩家倒下的短曲）。
