@@ -34,6 +34,7 @@ func run() -> void:
 	await _test_hit_box_offset()
 	_test_white_armor_light_cap()
 	await _test_spoken_boss_hint()
+	_test_watchdog_motion()
 	await check_defeatable_on_every_difficulty(ALL)
 
 
@@ -747,3 +748,129 @@ func _test_spoken_boss_hint() -> void:
 	Story._scenes.erase(SCENE)
 	Story._seen.erase(StringName(SCENE))
 	await end_level(level)
+
+
+# ---------------------------------------------------------------------------
+# NE-532：看門狗的四足動作（步態、踩地不滑、無單格跳動、緩入緩出、彈簧衰減、效能）
+# ---------------------------------------------------------------------------
+
+const MOTION_STEP := 1.0 / 60.0
+
+
+func _motion_dog() -> PartCreature:
+	var dog := PartCreature.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(dog)
+	check(dog.setup("watchdog") and dog.motion() != null, "the watchdog builds its quadruped motion layer")
+	return dog
+
+
+## 腳掌底（世界座標）：用腳掌關節加上站姿時腳掌底到關節的距離近似。
+func _paw_points(dog: PartCreature) -> Dictionary:
+	var points := {}
+	for name: String in ["front_paw", "far_front_paw", "rear_paw", "far_rear_paw"]:
+		var joint := dog.joint_of(name)
+		points[name] = joint.get_global_transform() * Vector2(0, 6.6)  # 生物掛在根視窗下，全域座標就是世界
+	return points
+
+
+func _test_watchdog_motion() -> void:
+	# 1. 走、小跑、奔跑：踩地的腳在世界座標不滑（支撐期每格 ≤ 1 像素）；走路是側對步序（四腳落地相差約四分之一圈）。
+	for case: Array in [["walk", 30.0], ["trot", 160.0], ["gallop", 330.0]]:
+		var dog := _motion_dog()
+		var speed: float = case[1]
+		var prev := {}
+		var worst := 0.0
+		var touchdowns := {}
+		var airborne := {}
+		for frame in 360:
+			dog.position.x += speed * MOTION_STEP
+			dog.animate(MOTION_STEP, &"run" if speed > 200.0 else &"idle", Vector2(speed, 0), 1)
+			var points := _paw_points(dog)
+			for name: String in points:
+				var p: Vector2 = points[name]
+				# 踩地期以動作層的步態相位為準（腳底剛離地的前幾格高度還在地面附近，不能用高度判斷）。
+				var grounded := dog.motion().is_planted(name)
+				if frame > 120 and prev.has(name) and grounded and not airborne.get(name, true):
+					worst = maxf(worst, absf(p.x - (prev[name] as Vector2).x))
+					check(absf(p.y) <= 1.5, "%s: a planted paw stays on the ground (%s %.2f)" % [case[0], name, p.y]) if absf(p.y) > 1.5 else null
+				if frame > 120 and grounded and airborne.get(name, false):
+					touchdowns[name] = touchdowns.get(name, []) + [frame]
+				airborne[name] = not grounded
+				prev[name] = p
+		var planted_frames := 0
+		for name: String in prev:
+			planted_frames += 1
+		check(planted_frames == 4 and worst <= 1.0, "%s: planted paws do not slide (worst %.2f px per frame, %d paws tracked)" % [case[0], worst, planted_frames])
+		if case[0] == "walk":
+			var order: Array = []
+			for name: String in touchdowns:
+				if not (touchdowns[name] as Array).is_empty():
+					order.append([(touchdowns[name] as Array)[0], name])
+			order.sort()
+			var names: Array = order.map(func(e: Array) -> String: return e[1])
+			var gaps: Array = []
+			for i in range(1, order.size()):
+				gaps.append(int(order[i][0]) - int(order[i - 1][0]))
+			var rotated := names.duplicate()
+			while not rotated.is_empty() and rotated[0] != "rear_paw":
+				rotated.push_back(rotated.pop_front())
+			check(rotated == ["rear_paw", "front_paw", "far_rear_paw", "far_front_paw"] and gaps.size() == 3 and gaps.min() >= 8,
+					"walk is a lateral sequence: hind, fore, other hind, other fore, evenly spaced (%s, gaps %s)" % [names, gaps])
+		dog.free()
+	# 2. 一整串動作（待機→撲咬預兆→奔跑→被扯回→待機→吠叫→收招→撞暈→砸倒→死亡）：每個關節每格的變化不超過門檻（沒有單格跳動）。
+	var dog := _motion_dog()
+	var chain: Array = [["idle", 1.0, 0.0], ["leap_windup", 0.7, 0.0], ["run", 0.4, 330.0], ["yanked", 1.4, 0.0], ["idle", 0.8, 0.0], ["fan_windup", 0.8, 0.0],
+			["bark", 0.5, 0.0], ["crash", 1.8, 0.0], ["knocked", 2.4, 0.0], ["idle", 0.6, 0.0], ["dying", 1.0, 0.0]]
+	var last := {}
+	var jumps: Array[String] = []
+	for step: Array in chain:
+		var frames := int(float(step[1]) / MOTION_STEP)
+		for i in frames:
+			dog.position.x += float(step[2]) * MOTION_STEP
+			dog.animate(MOTION_STEP, StringName(step[0]), Vector2(float(step[2]), 0), 1)
+			for name in dog.part_names():
+				var joint := dog.joint_of(name)
+				var now := Vector3(joint.rotation, joint.position.x, joint.position.y)
+				if last.has(name):
+					var was: Vector3 = last[name]
+					# 奔跑時腿本來就轉得快（一圈 0.3 秒），門檻放到 0.6；其餘動作 0.3（抓 IK 膝蓋翻面、姿勢瞬移）。
+					var limit := 0.6 if step[0] == "run" else 0.3
+					if absf(angle_difference(was.x, now.x)) > limit or Vector2(now.y - was.y, now.z - was.z).length() > 3.0:
+						jumps.append("%s@%s+%d" % [name, step[0], i])
+				last[name] = now
+	check(jumps.is_empty(), "no joint jumps more than 0.3 rad (0.6 while galloping) or 3 px in one frame across the whole action chain: %s" % [jumps.slice(0, 6)])
+	dog.free()
+	# 3. 關鍵影格是緩入緩出：關鍵點上速度趨近 0（等速線性的話關鍵點前後速度一樣大）。
+	var keys := PackedVector2Array([Vector2(0, 0), Vector2(1, 10), Vector2(2, 20)])  # 單調遞增：等速線性在關鍵點上速度不會變慢
+	var at_key := absf(PartCreature.sample_keys(keys, 1.0 + 0.01) - PartCreature.sample_keys(keys, 1.0 - 0.01)) / 0.02
+	var mid := absf(PartCreature.sample_keys(keys, 0.51) - PartCreature.sample_keys(keys, 0.49)) / 0.02
+	check(at_key < mid * 0.1, "key frames ease in and out instead of moving at constant speed (at key %.2f, mid %.2f)" % [at_key, mid])
+	# 4. 彈簧（尾、砲塔、頭）：急停之後 2 秒內靜止。
+	dog = _motion_dog()
+	for i in 90:
+		dog.position.x += 330.0 * MOTION_STEP
+		dog.animate(MOTION_STEP, &"run", Vector2(330, 0), 1)
+	for i in 120:
+		dog.animate(MOTION_STEP, &"idle", Vector2.ZERO, 1)
+	var settled := 0.0
+	for angle in dog.motion().spring_angles():
+		settled = maxf(settled, absf(angle))
+	check(settled < 0.01, "secondary springs come to rest within two seconds of stopping (%.4f rad left)" % settled)
+	dog.free()
+	# 5. 效能：一隻看門狗每格動畫耗時（含動作層）與只有零件動畫的對照。
+	var timed := _motion_dog()
+	var plain := PartCreature.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(plain)
+	plain.setup("pump_inspector")
+	var cost := {}
+	for pair: Array in [["watchdog", timed], ["pump_inspector", plain]]:
+		var creature: PartCreature = pair[1]
+		var start := Time.get_ticks_usec()
+		for i in 600:
+			creature.position.x += 30.0 * MOTION_STEP
+			creature.animate(MOTION_STEP, &"idle", Vector2(30, 0), 1)
+		cost[pair[0]] = float(Time.get_ticks_usec() - start) / 600.0
+	print("NE-532 animate cost per frame (us): %s" % [cost])
+	check(float(cost["watchdog"]) < 400.0, "the watchdog's per-frame animation stays cheap (%.0f us)" % cost["watchdog"])
+	timed.free()
+	plain.free()

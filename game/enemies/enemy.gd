@@ -174,8 +174,8 @@ func _cache_prompt_bounds() -> void:
 		visible_bounds = rig.visual_bounds()
 	elif is_instance_valid(creature):
 		for part: Dictionary in creature._parts:
-			var sprite := part["sprite"] as Sprite2D
-			if sprite.texture != null and sprite.is_visible_in_tree():
+			var sprite := part["sprite"] as Sprite2D  # 四足動作層的身體網格不是 Sprite2D，略過（其他零件已經涵蓋外形）
+			if sprite != null and sprite.texture != null and sprite.is_visible_in_tree():
 				var rect := sprite.global_transform * sprite.get_rect()
 				visible_bounds = visible_bounds.merge(rect) if visible_bounds.has_area() else rect
 	if visible_bounds.has_area():
@@ -521,6 +521,8 @@ func _physics_process(delta: float) -> void:
 				velocity.y = minf(velocity.y + _gravity * delta, MAX_FALL_SPEED)
 			move_and_slide()
 			_drive_rig(delta)
+		elif creature != null and creature.motion() != null:
+			_drive_creature(delta)  # 四足動作層有倒地的動作（NE-532）；其他零件式生物照舊停在原姿勢
 		return
 	_anim_time += delta
 	_flash_left = maxf(0.0, _flash_left - delta)
@@ -764,6 +766,8 @@ func _on_damaged(info: DamageInfo) -> void:
 	var tier := _resolve_hit_tier(info) if health.current > 0 else HitTier.LIGHT
 	if creature != null:
 		creature.flash()
+		# 四足動作層（NE-532）：頭與尾往受力方向晃一下（受力方向換成面向座標）。
+		creature.hit_impulse(signf(info.knockback.x) * float(facing) if info.knockback.x != 0.0 else -1.0, 1.0 if tier == HitTier.LIGHT else 2.0)
 	if rig == null:
 		_body_kick = maxf(_body_kick, BODY_KICK_BY_TIER[tier])
 		_body_kick_dir = -1.0 if info.knockback.x < 0.0 else 1.0

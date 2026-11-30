@@ -43,6 +43,8 @@ const ARMOR_TEXT: Dictionary[String, String] = {
 const SLAM_MAX_TIME := 0.6
 ## 蓄力重擊往前踏時，離玩家多近就停（像素，從身體前緣算）。
 const SLAM_STOP_GAP := 12.0
+## 有倒地姿勢的頭目：倒下多久之後才開始小爆炸。
+const DEATH_COLLAPSE := 0.6
 ## 衝向地點：最長時間（撞牆或到不了就停）。
 const RUSH_MAX_TIME := 1.6
 
@@ -687,7 +689,7 @@ func _pounce_land() -> void:
 	var spec := _projectile(str(_params().get("projectile", "boss_shockwave")))
 	for side: float in [-1.0, 1.0]:
 		_shoot(spec, Vector2(side, 0), global_position + Vector2(side * data.body_size.x * 0.5, -6))
-	fsm.transition(&"yanked")
+	_queue_stagger(_param("stagger", 1.6), &"landing")  # 落地吸收的姿勢（資料 poses.landing，沒寫用 yanked 的）
 
 
 ## 蓄力重擊的判定區（本地座標）：身體前緣往前 reach、高 height；預兆時畫在地上的就是這一塊。
@@ -1144,6 +1146,8 @@ func _head_point() -> Vector2:
 
 func _play_death() -> void:
 	var tween := create_tween()
+	if pattern != null and pattern.state_poses.has(&"dying"):
+		tween.tween_interval(DEATH_COLLAPSE)  # 先倒下（資料 poses.dying），小爆炸炸在倒下的身體上
 	for i in 5:
 		tween.tween_callback(_death_blast)
 		tween.tween_interval(0.2)
@@ -1188,10 +1192,14 @@ func _rig_aim() -> Vector2:
 ## 骨架外觀當成骨架動作名，零件式外觀當成零件動畫的狀態名。
 func _current_pose() -> StringName:
 	var pose: StringName = &""
-	if fsm.is_in(&"windup"):
+	if _dying:
+		pose = pattern.state_poses.get(&"dying", &"")
+	elif fsm.is_in(&"windup"):
 		pose = _move().get("pose_windup", &"")
 	elif fsm.is_in(&"act"):
 		pose = _move().get("pose_act", &"")
+	elif fsm.is_in(&"recover"):
+		pose = _move().get("pose_recover", &"")
 	elif fsm.is_in(&"phase_shift"):
 		pose = current_phase().get("shift_pose", &"")
 	elif fsm.is_in(&"yanked") and _stagger_pose != &"":

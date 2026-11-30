@@ -14,6 +14,8 @@ extends Node2D
 
 const PATH := "res://art/creatures/%s.json"
 const BLEND_SPEED := 8.0
+## 有關鍵影格的通道跟上關鍵曲線的速度（每秒）：很快，只用來吃掉進入狀態那一格的跳動。
+const KEY_FOLLOW := 12.0
 const DEFAULT_TEXTURE_SCALE := 0.25
 const FLASH_TIME := 0.06
 const FLASH_BRIGHTNESS := 1.45
@@ -63,6 +65,8 @@ var _tilt := 0.0
 var extra_position := Vector2.ZERO
 var extra_rotation := 0.0
 var extra_scale := Vector2.ONE
+## 四足動作層（NE-532）：定義檔有 motion 段才有；脊椎、腳踩實地、步態、彈簧與轉身都在這裡。
+var _motion: CreatureMotion
 
 
 ## 建立零件。回傳 false 代表資料無法使用（已記錄原因）。
@@ -96,6 +100,9 @@ func setup(id: String) -> bool:
 	_light_cap_scale = clampf(float(cap_scale), 0.2, 1.0) if (cap_scale is float or cap_scale is int) and is_finite(float(cap_scale)) else 1.0
 	if not is_equal_approx(_light_cap_scale, float(cap_scale) if (cap_scale is float or cap_scale is int) else 1.0):
 		RigLibrary.report_once(path + "/light_cap_scale", "[PartCreature] %s/light_cap_scale 需為 0.2 至 1.0，已夾到 %.2f。" % [path, _light_cap_scale])
+	var motion_config: Variant = data.get("motion", {})
+	if motion_config is Dictionary and not (motion_config as Dictionary).is_empty():
+		_motion = CreatureMotion.create(self, motion_config as Dictionary, path)
 	_states = data.get("states", {})
 	_gait = data.get("gait", {})
 	_collect_channels()
@@ -172,7 +179,7 @@ func set_lighting(fill: float, cap: float) -> void:
 		_lighting_cap = bound
 	_lighting_pending = false
 	for i in _parts.size():
-		var sprite: Sprite2D = _parts[i]["sprite"]
+		var sprite: CanvasItem = _parts[i]["sprite"]  # Sprite2D，或四足動作層換上的身體網格（Polygon2D）
 		# An existing custom material, or an active foreign effect, owns its
 		# entire appearance. Recheck cheap bindings so its eventual release is
 		# noticed even when the area's fill/cap have not changed.
@@ -211,6 +218,13 @@ func _collect_channels() -> void:
 			if key.is_empty() or _channels.has(key):
 				continue
 			var part_name := str(c.get("part", ""))
+			if _motion != null and _motion.virtual.has(part_name):
+				_channels[key] = {
+					"part": -1, "virtual": part_name, "prop": str(c.get("prop", "")), "abs": false,
+					"base": 0.0, "amp": 0.0, "freq": float(c.get("freq", 1.0)), "phase": 0.0, "offset": float(c.get("phase", 0.0)),
+					"t_base": 0.0, "t_amp": 0.0, "t_freq": float(c.get("freq", 1.0)), "vfreq": 0.0, "t_vfreq": 0.0,
+				}
+				continue
 			if not _by_name.has(part_name):
 				RigLibrary.report_once("part_creature_channel:%s:%s" % [creature_id, part_name], "[PartCreature] %s 的狀態「%s」有通道指向不存在的零件「%s」" % [PATH % creature_id, state_name, part_name])
 				continue
@@ -249,6 +263,7 @@ func _apply_state_targets() -> void:
 		channel["t_base"] = 0.0
 		channel["t_vfreq"] = 0.0
 		channel["t_amp"] = 0.0
+		channel["t_keys"] = PackedVector2Array()
 	for entry: Variant in def.get("channels", []):
 		if typeof(entry) != TYPE_DICTIONARY:
 			continue
@@ -263,6 +278,12 @@ func _apply_state_targets() -> void:
 		channel["t_vfreq"] = float(c.get("vfreq", 0.0))
 		channel["abs"] = bool(c.get("abs", false))
 		channel["offset"] = float(c.get("phase", 0.0))
+		# 一次性的動作（NE-532）：keys＝[[秒, 值], …]，從進入狀態起照時間走（關鍵之間緩入緩出），最後一個值停住；sin 擺動照樣疊上去。
+		var keys := PackedVector2Array()
+		for point: Variant in c.get("keys", []):
+			if point is Array and (point as Array).size() >= 2:
+				keys.append(Vector2(float(point[0]), float(point[1])))
+		channel["t_keys"] = keys
 	_shown = PackedStringArray(def.get("show", []))
 	var root: Dictionary = def.get("root", {})
 	_root_target = {"bob_amp": float(root.get("bob_amp", 0.0)), "bob_freq": float(root.get("bob_freq", 1.5)), "tilt": float(root.get("tilt", 0.0))}
@@ -275,11 +296,16 @@ func animate(delta: float, new_state: StringName, velocity := Vector2.ZERO, face
 	set_state(new_state)
 	_time += delta
 	state_time += delta
-	scale.x = float(face)
+	scale.x = _motion.turn_scale(face, delta) if _motion != null else float(face)
 	_aim = aim_angle
 	var blend := 1.0 - exp(-BLEND_SPEED * delta)
+	var key_blend := 1.0 - exp(-KEY_FOLLOW * delta)
 	for channel: Dictionary in _channels.values():
-		channel["base"] = lerpf(float(channel["base"]), float(channel["t_base"]), blend)
+		var keys: PackedVector2Array = channel.get("t_keys", PackedVector2Array())
+		if not keys.is_empty():
+			channel["base"] = lerpf(float(channel["base"]), sample_keys(keys, state_time), key_blend)
+		else:
+			channel["base"] = lerpf(float(channel["base"]), float(channel["t_base"]), blend)
 		channel["amp"] = lerpf(float(channel["amp"]), float(channel["t_amp"]), blend)
 		channel["freq"] = lerpf(float(channel["freq"]), float(channel["t_freq"]), blend)
 		channel["vfreq"] = lerpf(float(channel["vfreq"]), float(channel["t_vfreq"]), blend)
@@ -294,11 +320,21 @@ func animate(delta: float, new_state: StringName, velocity := Vector2.ZERO, face
 		part["pos"] = Vector2.ZERO
 		part["rot"] = 0.0
 		part["scale"] = Vector2.ONE
+	if _motion != null:
+		for values: Dictionary in _motion.virtual.values():
+			values["rot"] = 0.0
+			values["x"] = 0.0
+			values["y"] = 0.0
 	for channel: Dictionary in _channels.values():
 		var wave := sin(float(channel["phase"]) + float(channel["offset"]))
 		if bool(channel["abs"]):
 			wave = absf(wave)
 		var value := float(channel["base"]) + float(channel["amp"]) * wave
+		if channel.has("virtual"):
+			var slot: Dictionary = _motion.virtual[channel["virtual"]]
+			if slot.has(str(channel["prop"])):
+				slot[channel["prop"]] = float(slot[channel["prop"]]) + value
+			continue
 		var part: Dictionary = _parts[int(channel["part"])]
 		match str(channel["prop"]):
 			"rot":
@@ -311,7 +347,8 @@ func animate(delta: float, new_state: StringName, velocity := Vector2.ZERO, face
 				part["scale"] = (part["scale"] as Vector2) + Vector2(value, 0.0)
 			"sy":
 				part["scale"] = (part["scale"] as Vector2) + Vector2(0.0, value)
-	_apply_gait_to_parts()
+	if _motion == null:
+		_apply_gait_to_parts()
 	for part: Dictionary in _parts:
 		var joint: Node2D = part["joint"]
 		var rot := float(part["rot"]) + float(part["aim"]) * _aim
@@ -319,12 +356,38 @@ func animate(delta: float, new_state: StringName, velocity := Vector2.ZERO, face
 		joint.rotation = float(part["rest_rot"]) + rot
 		joint.scale = part["scale"]
 		joint.visible = (_shown.is_empty() or _shown.has(str(part["name"]))) and not _hidden.has(str(part["name"]))
-	var bob := sin(_bob_phase) * float(_root_params["bob_amp"]) - float(_gait.get("hop", 0.0)) * absf(sin(_gait_phase)) * _speed_ratio
+	var hop := 0.0 if _motion != null else float(_gait.get("hop", 0.0)) * absf(sin(_gait_phase)) * _speed_ratio
+	var bob := sin(_bob_phase) * float(_root_params["bob_amp"]) - hop
 	_tilt = lerpf(_tilt, clampf(velocity.x * float(face) / 100.0, -1.0, 1.0) * float(_root_params["tilt"]), blend)
 	_root.position = Vector2(0.0, bob) + extra_position
 	_root.rotation = _tilt + extra_rotation
 	_root.scale = extra_scale
+	if _motion != null:
+		var def: Variant = _states.get(String(state), {})
+		_motion.apply(delta, velocity.x * float(face), def if def is Dictionary else {})
 	_update_flash(delta)
+
+
+## 關鍵影格取樣：關鍵之間用 smoothstep 緩入緩出（不是等速線性），超出範圍停在頭尾的值。
+static func sample_keys(keys: PackedVector2Array, t: float) -> float:
+	if t <= keys[0].x:
+		return keys[0].y
+	for i in range(1, keys.size()):
+		if t <= keys[i].x:
+			var span := maxf(0.0001, keys[i].x - keys[i - 1].x)
+			return lerpf(keys[i - 1].y, keys[i].y, smoothstep(0.0, 1.0, (t - keys[i - 1].x) / span))
+	return keys[keys.size() - 1].y
+
+
+## 受擊（NE-532）：四足動作層的頭與尾往受力方向晃一下，彈簧帶回（dir＝面向座標的方向，+1 往前）。
+func hit_impulse(dir: float, strength := 1.0) -> void:
+	if _motion != null:
+		_motion.impulse(dir, strength)
+
+
+## 四足動作層（沒有 motion 段時是 null；測試與量測用）。
+func motion() -> CreatureMotion:
+	return _motion
 
 
 ## 步態：踩一個週期走 stride 像素；速度比例決定腿擺多大（走得慢擺得小）。
