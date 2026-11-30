@@ -120,6 +120,7 @@ func update(delta: float, amount: float, wind: float, listener: Vector2, has_lis
 		player.volume_db = target
 		if weight > 0.001 and not player.playing:
 			player.play(randf() * maxf(0.0, player.stream.get_length() - 1.0))
+			Ambience.layer_started.emit(LAYERS[key]["sound"])  # 聲音實驗室依這個訊號記錄響了哪些環境音
 		elif weight <= 0.001 and player.playing:
 			player.stop()
 	# 低通與衰減：露天 → 棚下 → 室內。
