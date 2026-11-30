@@ -879,7 +879,7 @@
 		"res://data/levels/ch1_street.tres": {
 			"layout": "res://data/levels/ch1_street_map.json",
 			"level_sha256": "a83a6d4cf21bd8a8c4a28d345041c1c989350ee9035977ce27f3e9bb63e6c0b9",
-			"layout_sha256": "df14c975e431e912ebe92a5b2af85e4aaddf556113b6058142403771d8e40010",
+			"layout_sha256": "acbc79c19bf789dc0667bb6dbea8de89811d8608c5a1065db4bd222cbbf70156",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall_n.png": false,
@@ -905,9 +905,9 @@
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk_n.png": false,
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk_glow.png": false,
-				"res://art/environment/scene_props/night_harbor/night_harbor__anchor_chain_pile.png": true,
-				"res://art/environment/scene_props/night_harbor/night_harbor__anchor_chain_pile_n.png": false,
-				"res://art/environment/scene_props/night_harbor/night_harbor__anchor_chain_pile_glow.png": false,
+				"res://art/environment/scene_props/night_harbor/night_harbor__buoy_lamp.png": true,
+				"res://art/environment/scene_props/night_harbor/night_harbor__buoy_lamp_n.png": false,
+				"res://art/environment/scene_props/night_harbor/night_harbor__buoy_lamp_glow.png": false,
 				"res://art/environment/materials/asphalt_body.png": true,
 				"res://art/environment/materials/asphalt_body_n.png": false,
 				"res://art/environment/materials/asphalt_body_glow.png": false,
@@ -1223,7 +1223,7 @@
 		"res://data/levels/ch1_warehouse.tres": {
 			"layout": "res://data/levels/ch1_warehouse_map.json",
 			"level_sha256": "9232eb31d12cc12ef751dab2a0592a0b96aa72175d71341d88b5060472100a9e",
-			"layout_sha256": "ff6180924eff15ccf8e4128d2b2c8577a78c53fbdfb59ebbfdc7429baa6f826b",
+			"layout_sha256": "be4a36118234fcee318f2c77ba027d26e51c70d792000b038028c6722ab90975",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock.png": true,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock_n.png": false,

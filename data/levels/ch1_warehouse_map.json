@@ -237,8 +237,8 @@
     {"id": "dock_warehouse__watchdog_dock", "x": 58, "ground": false, "y": 48, "dy": 0.0},
     {"id": "dock_warehouse__hoist_chain", "x": 34, "y": 41, "support": "ceiling", "ceiling_row": 36},
     {"id": "dock_warehouse__searchlight_post", "x": 11, "ground": false, "y": 48, "dy": 0.0},
-    {"id": "dock_warehouse__wrapped_pallets", "x": 41, "ground": false, "y": 48, "dy": 0.0},
-    {"id": "dock_warehouse__rotating_beacon", "x": 52, "ground": false, "y": 48, "dy": 0.0},
+    {"id": "dock_warehouse__wrapped_pallets", "x": 8, "ground": false, "y": 48, "dy": 0.0},
+    {"id": "dock_warehouse__rotating_beacon", "x": 63, "ground": false, "y": 48, "dy": 0.0},
     {"id": "dock_warehouse__floor_switch_plate", "x": 121, "y": 54, "dx": -3},
     {"id": "dock_warehouse__water_pump", "x": 86, "react": "pump_case_service", "ground": false, "y": 48, "dy": 0.0},
     {"id": "dock_warehouse__float_drum_crate", "x": 106, "y": 42}
