@@ -14,10 +14,10 @@
 [ext_resource type="Resource" path="res://data/props/ch1_enc_warehouse_vault.tres" id="12_ch1_enc_warehouse_vault"]
 [ext_resource type="Resource" path="res://data/props/ch1_enc_warehouse_walkway.tres" id="13_ch1_enc_warehouse_walkway"]
 [ext_resource type="Resource" path="res://data/props/steam_valve.tres" id="14_steam_valve"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="15_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/warehouse_interior.tres" id="16_warehouse_interior"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch1_vault.tres" id="17_ch1_vault"]
-[ext_resource type="Resource" path="res://data/weapon_grants/ch1_rifle.tres" id="18_ch1_rifle"]
+[ext_resource type="Resource" path="res://data/weapon_grants/ch1_rifle.tres" id="15_ch1_rifle"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="16_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/warehouse_interior.tres" id="17_warehouse_interior"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch1_vault.tres" id="18_ch1_vault"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_portal_data")
@@ -56,10 +56,10 @@ height = 56
 style = "door"
 
 [sub_resource type="Resource" id="Resource_3"]
-script = ExtResource("15_lighting_zone")
+script = ExtResource("16_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("16_warehouse_interior")
+profile = ExtResource("17_warehouse_interior")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -83,15 +83,15 @@ legend = Dictionary[String, Resource]({
 "ε": ExtResource("12_ch1_enc_warehouse_vault"),
 "η": ExtResource("13_ch1_enc_warehouse_walkway"),
 "σ": ExtResource("14_steam_valve"),
-"⇶": ExtResource("18_ch1_rifle"),
-"↞": SubResource("Resource_2")
+"↞": SubResource("Resource_2"),
+"⇶": ExtResource("15_ch1_rifle")
 })
 hints = PackedStringArray("資料盤在保險箱裡，拿到了就從上層通道出去。", "往左上瞄，看清楚踏板在哪再跳。", "拿到盤後，在空中再按一次 {jump} 跳上高台。掉下來也沒關係，這裡可以重跳。")
 chapter = &"ch1_kasa"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("17_ch1_vault")
+environment = ExtResource("18_ch1_vault")
 layout_path = "res://data/levels/ch1_vault_map.json"
-lighting_zones = Array[ExtResource("15_lighting_zone")]([SubResource("Resource_3")])
+lighting_zones = Array[ExtResource("16_lighting_zone")]([SubResource("Resource_3")])
 story_triggers = PackedStringArray("ch1_g10_disk")
 death_credit_cap = 250

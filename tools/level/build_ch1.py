@@ -1789,6 +1789,10 @@ def build_warehouse_pair():
     front.put(54, 48, '!')   # 看門狗地盤裡的吊掛貨箱（NE-483）：牠撲到左邊鍊子盡頭被扯回時正好在底下；中心在鍊子讓牠到得了的範圍左邊，砸下來時一定把牠推回狗屋那一側（不會被關在貨箱與黃黑線之間）；落地後當掩體與高台，第三階段引牠撞上去
     # 蒸汽閥（地圖線 NE-450）：保險箱平台上，槍手與督察之間；射開後蒸汽牆擋住督察那一側的子彈。
     back.put(31, 28, 'σ')
+    # 第一章的步槍（玩法線 NE-433）：倉庫深處入口、檢查點右邊；看門狗倒下（watchdog_defeated）後才出現。
+    # 字元只在這裡用（MAP_GLYPHS.md）；之後每章一把，各用自己的字元。
+    RES['⇶'] = 'res://data/weapon_grants/ch1_rifle.tres'
+    back.put(10, 48, '⇶')
     front.features.update(vertical='保留水位閘門，通過後爬升至貨道頂部')
     back.features.update(loop='上層維修門回港區街道；原交接出口仍保留', vertical='入口、資料盤平台、上層走道')
     for name, x, y, channel in [('watchdog',73,48,'watchdog_gate'),('gate_a',90,48,'flood_a'),
