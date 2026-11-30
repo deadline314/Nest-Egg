@@ -1480,7 +1480,7 @@
 | GUN-0390 | 1.1 | clips_sfx／GUN-0390.wav | 擷取自 GUN-0046 的 0.58–1.65 秒（Charles Daly, CD, FTAW, shotgun, pump action, 12 gauge, gunshot, mid distance, f） | P-WPN-010 |
 | GUN-0391 | 1.5 | clips_sfx／GUN-0391.wav | 擷取自 GUN-0061 的 1.13–2.67 秒（Mosin Nagant, rifle, bolt action, 7.62x54, gunshot, mid distance, front of shoot） | P-WPN-011 |
 
-## IMP 撞擊與命中（918）
+## IMP 撞擊與命中（921）
 
 | 編號 | 時長 | 素材包／檔案 | 說明 | 位置 |
 |---|---|---|---|---|
@@ -2402,6 +2402,9 @@
 | IMP-0949 | 0.5 | synth_hits／parry_ring_03.wav | 程式合成：完美格擋：清亮的「鏘——」，高頻泛音持續 0.35 秒，加一道向上掃的氣流；是整組裡最明亮、最「好聽」的一聲（獎勵）。 | P-HIT-017 |
 | IMP-0950 | 0.6 | synth_hits／guard_shatter_01.wav | 程式合成：玩家破防：能量格擋碎掉——下墜的電子音（900→120 Hz）、碎裂、次低頻，0.6 秒；聽起來是「防線垮了」。 | P-HIT-018 |
 | IMP-0951 | 0.6 | synth_hits／guard_shatter_02.wav | 程式合成：玩家破防：能量格擋碎掉——下墜的電子音（900→120 Hz）、碎裂、次低頻，0.6 秒；聽起來是「防線垮了」。 | P-HIT-018 |
+| IMP-0952 | 0.4 | synth_hits／melee_weight_01.wav | 程式合成：近戰重招命中的重量層：85→36 Hz 的次低頻撞擊加 600 Hz 以下的悶響，尾音約 0.3 秒；只疊在重招上，讓重的比輕的沉、長。 | P-HIT-029 |
+| IMP-0953 | 0.4 | synth_hits／melee_weight_02.wav | 程式合成：近戰重招命中的重量層：85→36 Hz 的次低頻撞擊加 600 Hz 以下的悶響，尾音約 0.3 秒；只疊在重招上，讓重的比輕的沉、長。 | P-HIT-029 |
+| IMP-0954 | 0.4 | synth_hits／melee_weight_03.wav | 程式合成：近戰重招命中的重量層：85→36 Hz 的次低頻撞擊加 600 Hz 以下的悶響，尾音約 0.3 秒；只疊在重招上，讓重的比輕的沉、長。 | P-HIT-029 |
 
 ## ITM 物品與拾取（217）
 

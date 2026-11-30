@@ -312,6 +312,14 @@ def guard_shatter(r, n):
                         (sweep(0.5, 110, 38, 0.16, glide=0.06), 0.0, 1.0)), drive=1.2, fade_ms=60)
 
 
+def melee_weight(r, n):
+    """近戰重招命中的重量層：85→36 Hz 的次低頻撞擊加 600 Hz 以下的悶響，尾音約 0.3 秒；只疊在重招上，讓重的比輕的沉、長。"""
+    return finish(place(0.42,
+                        (sweep(0.42, jitter(r, 85, 0.08), 36, 0.13, attack=0.0015, glide=0.05), 0.0, 1.0),
+                        (lowpass(band_noise(r, 0.16, 50, 900, 0.05), 600), 0.0, 0.55),
+                        (click(r, 0.003, 800), 0.0, 0.25)), drive=1.4, fade_ms=50)
+
+
 RECIPES = {
     "bullet_snap": (5, bullet_snap),
     "flesh_thump": (5, flesh_thump),
@@ -331,6 +339,7 @@ RECIPES = {
     "guard_block": (4, guard_block),
     "parry_ring": (3, parry_ring),
     "guard_shatter": (2, guard_shatter),
+    "melee_weight": (3, melee_weight),
 }
 
 

@@ -1552,10 +1552,35 @@
        "kill": "kill",
        "mat_armor": "mat_armor"
       }
+     },
+     {
+      "label": "近戰輕重：熱刃三連（第三刀是重招）",
+      "action": "melee",
+      "params": {
+       "attacks": 3,
+       "target": true,
+       "weapon": "melee/melee_blade"
+      },
+      "old": {
+       "melee_weight": ""
+      }
+     },
+     {
+      "label": "近戰重招：液壓錘兩連",
+      "action": "melee",
+      "params": {
+       "attacks": 2,
+       "target": true,
+       "weapon": "melee/melee_maul",
+       "gap": 0.8
+      },
+      "old": {
+       "melee_weight": ""
+      }
      }
     ]
    },
-   "tip": "十二組敵人受擊（肉身、護甲、機械、能量盾、雷射、軌道砲、連射、弱點、無人機、護盾、盾兵、擊殺），每組先放舊的再放新的，畫面上方標出「舊／新」"
+   "tip": "十四組敵人受擊（肉身、護甲、機械、能量盾、雷射、軌道砲、連射、弱點、無人機、護盾、盾兵、擊殺、近戰輕重），每組先放舊的再放新的，畫面上方標出「舊／新」"
   },
   "compare_hit_player": {
    "name": "受擊新舊對照：玩家",
@@ -2432,6 +2457,9 @@
   ],
   "P-UIS-019": [
    "ui_sound_set"
+  ],
+  "P-HIT-029": [
+   "wpn_blade_combo_hit"
   ]
  }
 }

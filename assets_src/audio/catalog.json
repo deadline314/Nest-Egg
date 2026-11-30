@@ -12698,6 +12698,24 @@
 "dur": 0.6,
 "desc": "程式合成：玩家破防：能量格擋碎掉——下墜的電子音（900→120 Hz）、碎裂、次低頻，0.6 秒；聽起來是「防線垮了」。"
 },
+"IMP-0952": {
+"pack": "synth_hits",
+"file": "melee_weight_01.wav",
+"dur": 0.42,
+"desc": "程式合成：近戰重招命中的重量層：85→36 Hz 的次低頻撞擊加 600 Hz 以下的悶響，尾音約 0.3 秒；只疊在重招上，讓重的比輕的沉、長。"
+},
+"IMP-0953": {
+"pack": "synth_hits",
+"file": "melee_weight_02.wav",
+"dur": 0.42,
+"desc": "程式合成：近戰重招命中的重量層：85→36 Hz 的次低頻撞擊加 600 Hz 以下的悶響，尾音約 0.3 秒；只疊在重招上，讓重的比輕的沉、長。"
+},
+"IMP-0954": {
+"pack": "synth_hits",
+"file": "melee_weight_03.wav",
+"dur": 0.42,
+"desc": "程式合成：近戰重招命中的重量層：85→36 Hz 的次低頻撞擊加 600 Hz 以下的悶響，尾音約 0.3 秒；只疊在重招上，讓重的比輕的沉、長。"
+},
 "ITM-0001": {
 "pack": "kenney_impact-sounds",
 "file": "Audio/impactBell_heavy_000.ogg",

@@ -515,6 +515,12 @@ func _test_ui_sounds() -> void:
 		allowed += 1 if UiSound.play(&"ui_cursor") else 0
 	check(allowed == 2, "rapid cursor moves are capped by the data limit (%d of 6 played)" % allowed)
 	check(not UiSound.play(&"test_no_such_ui_event"), "a missing ui event stays silent without failing")
+	# 近戰命中的輕重（BG-112）：重招壓低音高、疊重量層；沒標的當輕招，不認得的退回輕招。
+	check(MeleeHitSounds.validate().is_empty(), "melee hit sound data has no errors: %s" % ", ".join(MeleeHitSounds.validate()))
+	var light_set := MeleeHitSounds.for_reaction("light")
+	var heavy_set := MeleeHitSounds.for_reaction("heavy")
+	check(float(heavy_set["pitch"]) < float(light_set["pitch"]) and heavy_set["weight"] != &"" and light_set["weight"] == &"" and float(heavy_set["volume_db"]) > float(light_set["volume_db"]), "heavy melee hits are lower, louder and carry a weight layer")
+	check(MeleeHitSounds.for_reaction("") == light_set and MeleeHitSounds.for_reaction("test_no_such_reaction") == light_set, "untagged and unknown reactions use the light set")
 	# 戰鬥混音（BG-111）：敵人的槍聲與叫聲走加了低通的敵人匯流排，玩家的槍聲留在 SFX。
 	var enemy_bus := AudioServer.get_bus_index(&"SFXEnemy")
 	check(enemy_bus >= 0 and AudioServer.get_bus_send(enemy_bus) == &"SFX" and AudioServer.get_bus_effect(enemy_bus, 0) is AudioEffectLowPassFilter, "the enemy bus sends to SFX through a low-pass filter")

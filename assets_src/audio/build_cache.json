@@ -849,6 +849,18 @@
    "fp": "4f17de3c32edcdd135a26c4247499c1f0276c599",
    "sha1": "af75dbc9469cf82772bfd926345e9491aa3c5548"
   },
+  "audio/sfx/melee_weight_01.ogg": {
+   "fp": "1adead022a5a8323f975fc4f4b070bb84fc479e5",
+   "sha1": "680b55908778fc8ff9d7f9e0a555c3dc40897bd2"
+  },
+  "audio/sfx/melee_weight_02.ogg": {
+   "fp": "2ca06688aa941ae4e012bccddba8f9b097525c4d",
+   "sha1": "ae546b570372d9af538f1c5fcde1d3f1f852b86f"
+  },
+  "audio/sfx/melee_weight_03.ogg": {
+   "fp": "0e4392194a401382fd0afd0161ebc9d05e51d074",
+   "sha1": "18478a296c011acdf3ff7066c8ffe5fb85d394f8"
+  },
   "audio/sfx/melee_whip_hit_01.ogg": {
    "fp": "08abc54c830d8997dd8aa2c7f099e82dd31d5a29",
    "sha1": "bee8f1cdb8d412bd2a72181aea3f96cc6bc437cf"
