@@ -150,13 +150,19 @@ func _test_level_scenery(path: String) -> void:
 ## 子彈、特效、雨、前景擺設、前景層、提示與對話氣泡在所有角色之上，接觸陰影與地面霧在所有角色之下，光源照得到最上面一層。
 func _test_level_actor_groups() -> void:
 	check(WorldLayers.CHARACTERS_BOTTOM > WorldLayers.ENTITY_BEHIND and WorldLayers.CHARACTERS_BOTTOM > WorldLayers.SCENERY_MAX, "the lowest character group is above the entities and scenery that sit behind characters")
-	var above := [WorldLayers.KEY_LIGHT_FRONT, WorldLayers.ABOVE_CHARACTERS, WorldLayers.NEAR_FOREGROUND, WorldLayers.PROJECTILES, WorldLayers.STEAM_SCREEN, WorldLayers.FX, WorldLayers.RAIN, WorldLayers.FRONT_PROPS, WorldLayers.FOREGROUND, WorldLayers.WORLD_PROMPTS, WorldLayers.MAP_BUBBLES]
+	var above := [WorldLayers.KEY_LIGHT_FRONT, WorldLayers.ABOVE_CHARACTERS, WorldLayers.NEAR_FOREGROUND, WorldLayers.PROJECTILES, WorldLayers.STEAM_SCREEN, WorldLayers.FX, WorldLayers.FRONT_PROPS, WorldLayers.FOREGROUND, WorldLayers.WORLD_PROMPTS, WorldLayers.MAP_BUBBLES]
 	for i in above.size():
 		check(int(above[i]) > WorldLayers.CHARACTERS_TOP and int(above[i]) <= WorldLayers.WORLD_TOP, "overlay layer %d (%d) is above every character part" % [i, above[i]])
 		if i > 0:
 			check(int(above[i]) > int(above[i - 1]), "overlay layers keep their order (%d > %d)" % [above[i], above[i - 1]])
 	check(WorldLayers.WORLD_TOP < RenderingServer.CANVAS_ITEM_Z_MAX, "the top world layer fits in the canvas z range")
 	check(WorldLayers.FOG > WorldLayers.TERRAIN and WorldLayers.FOG < WorldLayers.CHARACTERS_BOTTOM, "ground fog sits over terrain but under every character, telegraph and effect (BG-78)")
+	# BG-103：遠、中層的雨在所有角色後面；近層在角色前面，但頭頂標記、子彈、蒸汽、特效、提示、對話氣泡都在任何一層雨之上。
+	check(WorldLayers.RAIN_FAR < WorldLayers.CHARACTERS_BOTTOM and WorldLayers.RAIN_FAR > WorldLayers.TERRAIN, "far and mid rain fall behind every character, in front of the terrain")
+	check(WorldLayers.RAIN_SHEET < WorldLayers.BACK_WALL, "the distant rain sheet sits behind the facades")
+	check(WorldLayers.RAIN_NEAR > WorldLayers.CHARACTERS_TOP, "near rain falls in front of the characters")
+	for layer: int in [WorldLayers.ABOVE_CHARACTERS, WorldLayers.PROJECTILES, WorldLayers.STEAM_SCREEN, WorldLayers.FX, WorldLayers.WORLD_PROMPTS, WorldLayers.MAP_BUBBLES]:
+		check(layer > WorldLayers.RAIN_NEAR and layer > WorldLayers.RAIN_FAR and layer > WorldLayers.RAIN_SHEET, "layer %d (markers, bullets, telegraphs, prompts) is above every rain layer" % layer)
 	var light := LightKit.create_point_light(Color.WHITE, 40.0, 1.0)
 	check(light.range_z_min <= WorldLayers.CHARACTERS_BOTTOM and light.range_z_max >= WorldLayers.WORLD_TOP, "scene lights reach every character group and overlay (%d..%d)" % [light.range_z_min, light.range_z_max])
 	light.free()

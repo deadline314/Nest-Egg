@@ -52,7 +52,12 @@ const FX := CHARACTERS_TOP + 6
 ## 地面霧（BG-78）：在地形與擺設之上、所有角色之下。原本在角色與特效之上，貼地的霧把落點圈、雷射、
 ## 敵人的識別色與主角的霓虹洗成灰白（冷白的辦公大廳最明顯）；遊戲性的顏色永遠在霧的前面。
 const FOG := TERRAIN + 2
-const RAIN := CHARACTERS_TOP + 8
+## 雨（BG-103）：遠、中兩層在地形之上、霧與所有角色之下（它們本來就在角色後面）；
+## 近層緊貼在角色前面，和主光的前層同一層：頭頂標記、子彈、危險預兆、特效、提示都在它之上。
+## 雨幕（遠方的雨）在背景樓群之前、立面與地面剖面之後。
+const RAIN_FAR := TERRAIN + 1
+const RAIN_NEAR := KEY_LIGHT_FRONT
+const RAIN_SHEET := BACK_WALL - 2
 ## 前景擺設（不透明）：在霧與雨之前，代表比走道更靠近鏡頭。
 const FRONT_PROPS := CHARACTERS_TOP + 10
 const FOREGROUND := CHARACTERS_TOP + 15
