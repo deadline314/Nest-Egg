@@ -1774,6 +1774,16 @@
    "pack": "synth_ui",
    "volume_db": 0.0,
    "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py"
+  },
+  "melee_weight": {
+   "files": [
+    "res://audio/sfx/melee_weight_01.ogg",
+    "res://audio/sfx/melee_weight_02.ogg",
+    "res://audio/sfx/melee_weight_03.ogg"
+   ],
+   "pack": "synth_hits",
+   "volume_db": 0.0,
+   "note": "BG-112：近戰重招的重量層（程式合成）；見 tools/audio/synth_hits.py"
   }
  }
 }

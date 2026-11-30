@@ -635,8 +635,8 @@ func hit_pass() -> void:
 	if landed_now and not _window_sound_done:
 		# 命中聲分層（MeleeFx 的回饋層之一）：低頻的悶擊在下、高頻的切割或撞擊在上；多段攻擊每一段各響一次。
 		_window_sound_done = true
-		for layer in MeleeMove.hit_layers(def):
-			Sfx.play_named(layer, -3.0 if not heavy else 0.0)
+		# 輕重依招式的 feedback.reaction（data/audio/melee_hits.json，BG-112）：重招壓低音高、疊一層重量。
+		MeleeHitSounds.play(def, MeleeMove.hit_layers(def))
 
 
 ## Broadphase may nominate an open weak point that the actual blade never reaches.

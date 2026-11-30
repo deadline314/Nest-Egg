@@ -99,6 +99,7 @@ SFX = [
     ("enemy_shield_absorb", "HIT", "敵人護盾擋下", "敵人身上的能量護盾吃掉一發", "ELC", ["IMP"], {"dur": [0.05, 0.5], "hint": ["impact_energy"]}),
     ("enemy_shield_break", "HIT", "敵人護盾破裂", "敵人身上的能量護盾被打破", "ELC", ["IMP", "EXP"], {"dur": [0.1, 0.8], "hint": ["shield_break"]}),
     ("enemy_guard_block", "HIT", "敵人格擋子彈", "盾兵與舉盾的敵人用實體盾擋下子彈", "IMP", ["MEC"], {"dur": [0.05, 0.6], "hint": ["impact_armor"]}),
+    ("melee_weight", "HIT", "近戰重招的重量層", "近戰重招（feedback.reaction 為 heavy）命中時疊的低頻撞擊與長尾音", "IMP", ["EXP"], {"dur": [0.1, 1.0], "hint": ["impact_flesh"]}),
     ("kill", "HIT", "擊殺確認", "敵人被擊殺的瞬間，疊在死亡聲上：比命中低沉的「句點」", "IMP", [], {"kw": ["fs_cc0-kill-burst"], "hint": ["body_fall"]}),
     ("explosion", "HIT", "大型爆炸", "油桶、炸彈、榴彈、玩家死亡等大爆炸", "EXP", [], {"hint": ["explosion_large"]}),
     ("explosion_small", "HIT", "小型爆炸", "頭目死亡時的連環小爆、小型爆炸", "EXP", [], {"hint": ["explosion_small"]}),

@@ -9203,6 +9203,62 @@
    ]
   },
   {
+   "id": "P-HIT-029",
+   "domain": "HIT",
+   "kind": "sfx",
+   "target": "melee_weight",
+   "name": "近戰重招的重量層",
+   "where": "近戰重招（feedback.reaction 為 heavy）命中時疊的低頻撞擊與長尾音",
+   "category": "IMP",
+   "also": [
+    "EXP"
+   ],
+   "dur": [
+    0.1,
+    1.0
+   ],
+   "hint": [
+    "impact_flesh"
+   ],
+   "current": [
+    "IMP-0952",
+    "IMP-0953",
+    "IMP-0954"
+   ],
+   "candidates": [
+    "IMP-0952",
+    "IMP-0953",
+    "IMP-0954",
+    "IMP-0473",
+    "IMP-0474",
+    "IMP-0525",
+    "IMP-0001",
+    "IMP-0002",
+    "IMP-0003",
+    "IMP-0004",
+    "IMP-0005",
+    "IMP-0006",
+    "IMP-0007",
+    "IMP-0008",
+    "IMP-0009",
+    "IMP-0010",
+    "IMP-0011",
+    "IMP-0012",
+    "IMP-0013",
+    "IMP-0014",
+    "IMP-0015",
+    "IMP-0016",
+    "IMP-0017",
+    "IMP-0018",
+    "IMP-0019",
+    "IMP-0020",
+    "IMP-0021",
+    "IMP-0022",
+    "IMP-0023",
+    "IMP-0024"
+   ]
+  },
+  {
    "id": "P-MOV-001",
    "domain": "MOV",
    "kind": "sfx",

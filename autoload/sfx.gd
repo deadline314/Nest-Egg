@@ -510,13 +510,14 @@ func play(id: StringName, volume_db := 0.0, pitch_jitter := 0.06, priority := 0,
 
 
 ## 依名稱播放：是聲音事件就播事件，否則當成單一音效；資料檔（武器、角色）引用的名稱用這個。空名稱什麼都不做。
-func play_named(id: StringName, volume_db := 0.0) -> void:
+## pitch：整體音高倍率（近戰重招壓低一點，BG-112）。
+func play_named(id: StringName, volume_db := 0.0, pitch := 1.0) -> void:
 	if id == &"":
 		return
 	if has_event(id):
-		play_event(id, {"volume_db": volume_db})
+		play_event(id, {"volume_db": volume_db, "pitch": pitch})
 	else:
-		play(id, volume_db)
+		play(id, volume_db, 0.06, 0, pitch)
 
 
 ## 資料檔引用的名稱是否存在（事件或音效）。
@@ -714,7 +715,7 @@ func validate_events() -> PackedStringArray:
 	return errors
 
 
-## 播放聲音事件。ctx：volume_db（整體增減）。事件不存在時記錄一次錯誤並播 fallback 音效。
+## 播放聲音事件。ctx：volume_db（整體增減）、pitch（整體音高倍率）。事件不存在時記錄一次錯誤並播 fallback 音效。
 func play_event(id: StringName, ctx: Dictionary = {}) -> void:
 	var def: Variant = _events.get(String(id))
 	if typeof(def) != TYPE_DICTIONARY or typeof((def as Dictionary).get("layers")) != TYPE_ARRAY:
@@ -729,7 +730,7 @@ func play_event(id: StringName, ctx: Dictionary = {}) -> void:
 	Feel.record("聲音", key)
 	FeelRecord.capture("sound", key)
 	var priority := int(d.get("priority", 0))
-	var chain_pitch := _chain_pitch(key, d.get("chain"), now)
+	var chain_pitch := _chain_pitch(key, d.get("chain"), now) * float(ctx.get("pitch", 1.0))
 	var base_db := float(ctx.get("volume_db", 0.0)) + float(d.get("volume_db", 0.0))
 	var keys: PackedStringArray = _layer_keys.get(key, PackedStringArray())
 	var played := false

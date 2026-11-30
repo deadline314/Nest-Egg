@@ -1,0 +1,16 @@
+{
+ "_說明": "近戰命中聲依招式的 feedback.reaction（light／heavy）選一組（BG-112）：volume_db 整組的音量、pitch 招式命中聲的音高倍率、weight 額外疊的重量層（音效或聲音事件名稱，空字串＝不疊）。沒有標 reaction 的招式用 default；不認得的 reaction 記錄一次警告並用 default。重招比輕招大約 1～2 LU，不超過玩家受傷那一層（design/16-audio/COMBAT_MIX.md）。",
+ "default": "light",
+ "reactions": {
+  "light": {
+   "volume_db": -3.0,
+   "pitch": 1.0,
+   "weight": ""
+  },
+  "heavy": {
+   "volume_db": -2.0,
+   "pitch": 0.92,
+   "weight": "melee_weight"
+  }
+ }
+}
