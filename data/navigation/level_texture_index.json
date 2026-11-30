@@ -4,7 +4,7 @@
 		"res://data/levels/ch1_booth_alley.tres": {
 			"layout": "res://data/levels/ch1_booth_alley_map.json",
 			"level_sha256": "15d774f20001087d81e2683fe63beb4473537586a8d8cb1a57d2809dc2c801f9",
-			"layout_sha256": "a13a50cba81e121584003ebf3ffc5c1f8e253d3206175d65acf886f65bd82069",
+			"layout_sha256": "fd36ea6a15ae1544deac37e235edef5904c4228335d518775edcc78db41d6fbf",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__shutter_graffiti.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__shutter_graffiti_n.png": false,

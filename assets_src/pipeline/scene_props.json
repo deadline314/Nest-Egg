@@ -600,7 +600,11 @@
    "glow": "console",
    "data": {
     "glow_life": true,
-    "glow_scan": 0.2
+    "glow_scan": 0.2,
+    "light_color": "Color(0.6, 1.0, 0.8, 1)",
+    "light_radius": 52,
+    "light_energy": 0.55,
+    "light_offset": "Vector2(9.5, 14)"
    },
    "texture_scale": 8,
    "prompt": "A small free-standing roadside status kiosk seen from the front: a rounded grey metal cabinet with a narrow screen showing a green progress bar, a row of small round LED lights in green amber and red, a card slot, a little rain hood on top, scratches and stickers, proportions about three wide to five tall.",
