@@ -36,6 +36,9 @@ KEY_SCALE=.13
 UMBRELLA_SCALE=0.198*SCALE/2.0
 # 傘縮成真人比例後傘柄貼近地面，蹲著的搬運工握傘桿中段（NE-531；這一段之後整場重排）。
 UMBRELLA_GRIP=[177.5,170.0]
+# 撐開時的擋雨面（天氣線 BG-104 的欄位，BG-107 讓過場舞台生效）：只算完好的右半邊（缺兩根傘骨的是左上那段），
+# 貼圖 x 250～361、頂 y≈40；寬與相對握點的位移換成舞台像素。
+UMBRELLA_RAIN_SHELTER={'width':round(111*UMBRELLA_SCALE,1),'offset':[round((305.5-UMBRELLA_GRIP[0])*UMBRELLA_SCALE,1),round((40-UMBRELLA_GRIP[1])*UMBRELLA_SCALE,1)],'drip':'rim'}
 
 def point(pos,p,scale):return [pos[i]+p[i]*scale for i in range(2)]
 def sprite(name,prop_id,pos,scale,*,visible=True,front=False,**extra):
@@ -56,7 +59,7 @@ def layers():
         sprite('restraint','transport_strap_chest',[0,0],.225,visible=False,front=True,parent_prop=BED,anchor=[170.0,0.0],pivot=[0,10*BED_SCALE/.225]),
         sprite('restraint','transport_strap_hips',[0,0],.225,visible=False,front=True,parent_prop=BED,anchor=[285.0,0.0],pivot=[0,10*BED_SCALE/.225]),
         sprite('equipment_bag',BAG,[0,0],.2,visible=False,front=True,parent_prop=BED,anchor=[390.0,120.0]),
-        sprite('broken_umbrella',UMBRELLA,[550,FLOOR-247.5*UMBRELLA_SCALE],UMBRELLA_SCALE,visible=False,front=True),
+        sprite('broken_umbrella',UMBRELLA,[550,FLOOR-247.5*UMBRELLA_SCALE],UMBRELLA_SCALE,visible=False,front=True,rain_shelter=UMBRELLA_RAIN_SHELTER),
     )
 
 def hand_point(kind):

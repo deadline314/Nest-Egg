@@ -203,6 +203,12 @@ func _weights(t: float) -> Vector2:
 	return Vector2(back, back)
 
 
+## 資料裡有沒有這個手勢（過場檢查用；不建立播放器）。
+static func exists(gesture_name: StringName) -> bool:
+	var gestures: Variant = RigLibrary.load_json(NpcAnimator.DATA_PATH).get("gestures", {})
+	return gestures is Dictionary and (gestures as Dictionary).has(String(gesture_name))
+
+
 static func _smooth(u: float) -> float:
 	return u * u * (3.0 - 2.0 * u)
 

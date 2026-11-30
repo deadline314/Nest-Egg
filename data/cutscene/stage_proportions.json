@@ -115,6 +115,10 @@
       0.38,
       0.5
     ],
+    "closed_umbrella": [
+      0.4,
+      0.55
+    ],
     "s13_flush_threshold": [
       0.01,
       0.03
@@ -198,6 +202,9 @@
     },
     "ch2_medic_transport__broken_umbrella": {
       "kind": "s13_open_umbrella"
+    },
+    "ch2_medic_transport__closed_umbrella": {
+      "kind": "closed_umbrella"
     },
     "ch2_medic_transport__pause_box": {
       "kind": "crate"

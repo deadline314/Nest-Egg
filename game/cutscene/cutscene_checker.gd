@@ -12,7 +12,7 @@ const SAY_BASE := 1.0
 const SAY_PER_CHAR := 0.08
 const FX_KINDS: PackedStringArray = ["shake", "flash", "lightning", "noise", "tint", "rain", "vignette"]
 const STYLES: PackedStringArray = ["normal", "whisper", "shout", "noise"]
-const SUPPORTED_POSES: PackedStringArray = ["sit", "lean", "squat", "crouch", "kneel", "dead"]
+const SUPPORTED_POSES: PackedStringArray = ["sit", "lean", "squat", "stoop", "crouch", "kneel", "dead"]
 
 ## 每種步驟的必填欄位。
 const STEP_FIELDS: Dictionary = {
@@ -21,6 +21,7 @@ const STEP_FIELDS: Dictionary = {
 	"camera": [],
 	"actor": ["id", "pos"],
 	"pose": ["id", "pose"],
+	"gesture": ["id", "name"],
 	"move": ["id", "to"],
 	"face": ["id", "dir"],
 	"remove": ["id"],
@@ -56,9 +57,9 @@ const HEAD_MARGIN := 2.0
 ## 坐在高處腳垂下來約 0.8H；蹲、跪約 0.7H；倒地只剩身體的厚度。沒列的姿勢當成站立。
 ## 畫面會停下來讓觀眾看的步驟：構圖檢查在這些步驟（與場景結束時）進行。
 const SETTLED_STEPS: PackedStringArray = ["say", "wait", "narrate", "choice", "title"]
-const POSE_HEIGHT := {"sit": 0.8, "crouch": 0.7, "squat": 0.7, "kneel": 0.7, "lean": 0.95, "dead": 0.3}
+const POSE_HEIGHT := {"sit": 0.8, "crouch": 0.7, "squat": 0.7, "stoop": 0.8, "kneel": 0.7, "lean": 0.95, "dead": 0.3}
 ## 這些步驟需要先有舞台。
-const NEEDS_STAGE: PackedStringArray = ["camera", "actor", "pose", "move", "face", "remove", "prop", "reach", "prop_move", "prop_hold", "prop_release", "prop_visible"]
+const NEEDS_STAGE: PackedStringArray = ["camera", "actor", "pose", "gesture", "move", "face", "remove", "prop", "reach", "prop_move", "prop_hold", "prop_release", "prop_visible"]
 
 
 ## 檢查一份動畫場景。speakers 是講者表（Story 的合併結果）。
@@ -527,10 +528,12 @@ static func _check_step(where: String, kind: String, step: Dictionary, defined: 
 					problems.append("%s 的 seat_sag 必須是 0..0.9 的有限數字" % where)
 			if step.has("layer") and (int(step["layer"]) < 0 or int(step["layer"]) >= WorldLayers.MAX_STAGE_ACTORS):
 				problems.append("%s 的圖層組 layer 要在 0 到 %d 之間" % [where, WorldLayers.MAX_STAGE_ACTORS - 1])
-		"pose", "move", "face", "remove", "reach":
+		"pose", "move", "face", "remove", "reach", "gesture":
 			var id := str(step.get("id", ""))
 			if not defined.has(id):
 				problems.append("%s 引用了尚未出現的角色「%s」" % [where, id])
+			if kind == "gesture" and not NpcGesture.exists(StringName(str(step.get("name", "")))):
+				problems.append("%s 的手勢「%s」不存在（art/rigs/npc_animations.json 的 gestures）" % [where, step.get("name", "")])
 			if kind == "pose" and not CutsceneActor.POSES.has(str(step.get("pose", ""))):
 				problems.append("%s 的動作「%s」不存在" % [where, step.get("pose", "")])
 			if kind == "move" and step.has("pose") and not CutsceneActor.POSES.has(str(step["pose"])):

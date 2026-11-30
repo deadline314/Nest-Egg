@@ -1552,28 +1552,34 @@ func _test_umbrella_handling() -> void:
 		var umbrella := Array(problems).filter(func(line: String) -> bool: return line.contains("傘"))
 		check(umbrella.is_empty(), "%s 的傘角度與握點通過檢查：%s" % [id, "；".join(PackedStringArray(umbrella))])
 		await _sample_umbrellas(StringName(id), scene)
-	# 負面：舊排法（傘斜 -1.03 弧度靠在長椅上）、握在傘面上，都要被抓到。
-	var broken: Dictionary = Story.audit_data()["scenes"]["ch2_t_s14_return"].duplicate(true)
-	broken["steps"][0]["props"] = {"egret_broken_umbrella": {"angle": -1.03}}
+	# 負面：撐開的傘斜 -1.03 弧度（舊排法斜插在長椅上）、握在傘面上，都要被抓到。
+	var tilted := {"steps": [{"do": "scene", "id": "ch2_medic_transport", "props": {"egret_broken_umbrella": {"angle": -1.03}}}]}
 	check("
-".join(CutsceneChecker.validate("tilted", broken, speakers)).contains("斜了"), "傘斜靠在長椅上被抓到")
-	var gripped: Dictionary = Story.audit_data()["scenes"]["ch2_t_s14_return"].duplicate(true)
-	for step: Dictionary in gripped["steps"]:
-		if step.get("do") == "prop_hold" and step.get("id") == "egret_broken_umbrella":
-			step["point"] = [177.5, 60.0]
+".join(CutsceneChecker.validate("tilted", tilted, speakers)).contains("斜了"), "撐開的傘斜插被抓到")
+	var gripped := {"steps": [
+		{"do": "scene", "id": "ch2_medic_transport"},
+		{"do": "actor", "id": "rin", "kind": "rin", "pos": [300, 292]},
+		{"do": "prop_hold", "id": "egret_broken_umbrella", "actor": "rin", "hand": "front", "point": [177.5, 60.0]},
+	]}
 	check("
-".join(CutsceneChecker.validate("canopy_grip", gripped, speakers)).contains("不在傘桿上"), "握在傘面上被抓到")
+".join(CutsceneChecker.validate("canopy_grip", gripped, speakers)).contains("不在傘桿"), "握在傘面上被抓到")
 
 
 ## 實際播放：每一格量所有有拿法規則的道具（被拿著時傘面對頭頂）。
 func _sample_umbrellas(id: StringName, scene: Dictionary) -> void:
-	var player := _play(id, scene, 8.0)
+	# 整個引擎加速（動畫、姿勢轉換和過場的等待一起快），不是只縮短過場的等待：只縮短等待時，手會在彎腰做完前就去拿東西。
+	var previous_scale := Engine.time_scale
+	Engine.time_scale = 4.0
+	var player := _play(id, scene, 1.0)
 	var worst := ""
 	var sampled := 0
-	for _frame in 900:
+	for _frame in 3000:
 		await frames(1)
 		if _finished_ids.has(id) or not is_instance_valid(player) or player._stage == null:
 			break
+		# 台詞打完字就往下（和截圖工具一樣），才播得到台詞後面的遞傘。
+		if player._dialogue != null and player._dialogue.is_complete():
+			player._advance_requested = true
 		for layer: Variant in StageLibrary.definition(player._stage.stage_id).get("layers", []):
 			if not layer is Dictionary or PropHandling.rule(layer).is_empty():
 				continue
@@ -1585,7 +1591,8 @@ func _sample_umbrellas(id: StringName, scene: Dictionary) -> void:
 			var issue := PropHandling.held_problem(layer, sprite, actor, actor.get_parent() as Node2D)
 			if worst.is_empty() and not issue.is_empty():
 				worst = "第 %d 步：%s" % [player.steps_run, issue]
-	check(sampled > 10 and worst.is_empty(), "%s 播放中拿著的傘都撐在頭上（%d 格）%s" % [id, sampled, worst])
+	Engine.time_scale = previous_scale
+	check(sampled > 10 and worst.is_empty(), "%s 播放中拿著的傘角度與位置都對（%d 格）%s" % [id, sampled, worst])
 	if is_instance_valid(player) and not _finished_ids.has(id):
 		player.cancel()
 	await frames(1)
