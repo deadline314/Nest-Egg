@@ -53,50 +53,49 @@
     }
    ],
    "body": {
-    "step": 3,
-    "drop": 1,
-    "twist": 0.25
+    "step": 0,
+    "drop": 0,
+    "twist": 0
    },
    "path": [
     {
-     "t": 0,
-     "angle": 0.9,
-     "reach": 11,
+     "t": 0.0,
+     "angle": 1.297,
+     "reach": 12.98,
+     "tilt": -0.047,
+     "stop": true
+    },
+    {
+     "t": 0.32,
+     "angle": -1.35,
+     "reach": 8.5,
+     "tilt": -0.9,
+     "stop": true
+    },
+    {
+     "t": 0.44,
+     "angle": -0.5,
+     "reach": 11.0,
+     "tilt": 0.3
+    },
+    {
+     "t": 0.5,
+     "angle": 0.15,
+     "reach": 12.2,
      "tilt": 0.35,
      "stop": true
     },
     {
-     "t": 0.4,
-     "angle": -2.0,
-     "reach": 12,
-     "tilt": -0.4,
-     "stop": true
+     "t": 0.75,
+     "angle": 0.45,
+     "reach": 12.0,
+     "tilt": 0.4
     },
     {
-     "t": 0.55,
-     "angle": -0.2,
-     "reach": 13.5,
-     "tilt": 0.1,
-     "stop": true
-    },
-    {
-     "t": 0.7,
-     "angle": 0.3,
-     "reach": 13.5,
-     "tilt": -0.1,
-     "stop": true
-    },
-    {
-     "t": 0.85,
-     "angle": 0.6,
-     "reach": 12,
-     "stop": true
-    },
-    {
-     "t": 1,
-     "angle": 0.9,
-     "reach": 11,
-     "tilt": 0.35,
+     "t": 1.0,
+     "angle": 1.297,
+     "reach": 12.98,
+     "tilt": -0.047,
      "stop": true
     }
    ],
@@ -107,6 +106,14 @@
     "reaction": "light",
     "low": "melee_low_light",
     "high": "melee_whip_hit"
+   },
+   "feet": {
+    "front": [
+     0.3,
+     0.48,
+     5.0
+    ],
+    "settle": 0.82
    }
   },
   "return_lash": {
@@ -157,51 +164,48 @@
     }
    ],
    "body": {
-    "step": 2,
+    "step": 0,
     "drop": 0,
-    "twist": -0.2
+    "twist": 0
    },
    "path": [
     {
-     "t": 0,
-     "angle": 0.9,
-     "reach": 11,
-     "tilt": 0.35,
+     "t": 0.0,
+     "angle": 1.297,
+     "reach": 12.98,
+     "tilt": -0.047,
      "stop": true
     },
     {
-     "t": 0.4,
-     "angle": 1.8,
-     "reach": 11,
-     "tilt": 0.4,
+     "t": 0.32,
+     "angle": 1.65,
+     "reach": 6.5,
+     "tilt": 0.5,
      "stop": true
     },
     {
-     "t": 0.55,
-     "angle": 0.3,
-     "reach": 13.5,
-     "tilt": -0.1,
+     "t": 0.44,
+     "angle": 0.6,
+     "reach": 11.0,
+     "tilt": -0.2
+    },
+    {
+     "t": 0.5,
+     "angle": -0.15,
+     "reach": 12.4,
+     "tilt": -0.3,
      "stop": true
     },
     {
-     "t": 0.7,
-     "angle": -0.6,
-     "reach": 13,
-     "tilt": -0.2,
-     "stop": true
+     "t": 0.75,
+     "angle": 0.1,
+     "reach": 12.0
     },
     {
-     "t": 0.85,
-     "angle": -0.9,
-     "reach": 12,
-     "tilt": -0.1,
-     "stop": true
-    },
-    {
-     "t": 1,
-     "angle": 0.9,
-     "reach": 11,
-     "tilt": 0.35,
+     "t": 1.0,
+     "angle": 1.297,
+     "reach": 12.98,
+     "tilt": -0.047,
      "stop": true
     }
    ],
@@ -212,7 +216,16 @@
     "reaction": "light",
     "low": "melee_low_light",
     "high": "melee_whip_hit_heavy"
-   }
+   },
+   "feet": {
+    "back": [
+     0.3,
+     0.5,
+     4.0
+    ],
+    "settle": 0.84
+   },
+   "whip_arc": "under"
   },
   "orbit": {
    "windup": 0.17,
@@ -237,7 +250,7 @@
    "aim_follow": true,
    "sweep": true,
    "hitstop": 0.0,
-   "pose": "mono_whip_lash",
+   "pose": "mono_whip_orbit",
    "trail": {
     "radius": 84,
     "arc": 50,
@@ -261,50 +274,54 @@
     }
    ],
    "body": {
-    "step": 2,
-    "drop": 1,
-    "twist": 0.2
+    "step": 0,
+    "drop": 0,
+    "twist": 0
    },
    "path": [
     {
-     "t": 0,
-     "angle": 0.9,
-     "reach": 11,
-     "tilt": 0.35,
+     "t": 0.0,
+     "angle": 1.297,
+     "reach": 12.98,
+     "tilt": -0.047,
+     "stop": true
+    },
+    {
+     "t": 0.32,
+     "angle": -1.2,
+     "reach": 8.0,
+     "tilt": -0.6,
      "stop": true
     },
     {
      "t": 0.4,
-     "angle": -1.8,
-     "reach": 12,
-     "tilt": -0.4,
-     "stop": true
+     "angle": -1.0,
+     "reach": 10.0,
+     "tilt": -0.2
     },
     {
      "t": 0.55,
-     "angle": -0.4,
-     "reach": 13.5,
-     "tilt": 0.1,
-     "stop": true
+     "angle": -1.45,
+     "reach": 10.5,
+     "tilt": -0.4
     },
     {
      "t": 0.7,
-     "angle": 0.2,
-     "reach": 13.5,
-     "tilt": -0.1,
-     "stop": true
+     "angle": -1.0,
+     "reach": 10.0,
+     "tilt": -0.2
     },
     {
      "t": 0.85,
-     "angle": 0.6,
-     "reach": 12,
-     "stop": true
+     "angle": 0.2,
+     "reach": 11.0,
+     "tilt": 0.5
     },
     {
-     "t": 1,
-     "angle": 0.9,
-     "reach": 11,
-     "tilt": 0.35,
+     "t": 1.0,
+     "angle": 1.297,
+     "reach": 12.98,
+     "tilt": -0.047,
      "stop": true
     }
    ],
@@ -315,6 +332,14 @@
     "reaction": "light",
     "low": "melee_low_light",
     "high": "melee_whip_hit"
+   },
+   "feet": {
+    "front": [
+     0.3,
+     0.46,
+     4.0
+    ],
+    "settle": 0.84
    }
   }
  },
@@ -329,5 +354,6 @@
   "interval": 0.2,
   "loop": true,
   "hint": "按住讓鞭子留在外面甩"
- }
+ },
+ "ready": [3.5, 12.5, 1.25]
 }

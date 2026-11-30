@@ -1358,7 +1358,7 @@ func _test_frozen_paid_tail_refusal() -> void:
 ## 近戰動作品質（NE-488）：每一招在真的遊戲裡從待機出手播完再待機，逐格量（tests/helpers/melee_motion_checks.gd）——
 ## 刃尖最快在出招段、出手時不停住再走、骨盆有轉、頭比胸穩、踩地的腳不滑、收招接回待機不跳、握點在掌心（雙手武器後手在桿上）；
 ## 朝左朝右都量。再用三個故意改壞的對照證明同一套檢查抓得到：手的路徑每個關鍵點都停住、握點移開、骨盆不轉。
-const MOTION_WEAPONS: Array[String] = ["melee_dagger", "melee_blade", "melee_glaive", "melee_maul"]
+const MOTION_WEAPONS: Array[String] = ["melee_dagger", "melee_blade", "melee_glaive", "melee_maul", "melee_whip"]
 
 
 func _test_motion_quality() -> void:

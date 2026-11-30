@@ -29,11 +29,17 @@ const WHIP_SLACK := 1.07
 ## 出招時鞭梢的目標點繞一圈的角度（朝右空間，弧度；正的是往下）：從垂著、往後、過頭頂、到前方。
 const WHIP_SWEEP_FROM := PI * 0.5
 const WHIP_SWEEP_TO := TAU
+## 往後帶到哪裡（身後略高）、在前搖的哪個比例帶到、帶到時鞭身放出多少（佔要打的距離）。
+const WHIP_SWEEP_BACK := PI * 1.15
+const WHIP_SWEEP_UNDER := PI * 0.8
+const WHIP_BACK_AT := 0.45
+const WHIP_BACK_SHARE := 0.3
 ## 鞭梢的拉力（每個小步往目標靠近的比例）：往後帶時輕、甩出去到出招時重。
 const WHIP_PULL_BACK := 0.08
 const WHIP_PULL_THROW := 0.24
-## 目標點在前搖的這個比例就到達最遠點、之後停在那裡等鞭梢追上（鞭梢要花幾格才到，出招那一刻剛好到位）。
-const WHIP_ARRIVE := 0.75
+## 目標點在前搖的這個比例就到達最遠點、之後停在那裡等鞭梢追上（鞭梢要花幾格才到，出招那一刻剛好到位；
+## NE-533 從 0.75 延後到 0.9：鞭梢最快的一格落在伸直到位的出招段，不是越過頭頂的前搖）。
+const WHIP_ARRIVE := 0.9
 ## 招式進度裡「往後帶」結束、開始甩出去的時間點（前搖佔 0～0.4，出招 0.4～0.7）。
 const WHIP_THROW_AT := 0.16
 const WHIP_ACTIVE_FROM := 0.4
@@ -177,11 +183,18 @@ func _step_whip(delta: float, player: Player, facing: int) -> void:
 			target = reach_point
 			pull = WHIP_PULL_THROW
 		else:
-			# 目標點繞著握把轉一圈：垂著（朝下）→ 身後 → 頭頂 → 前方；半徑一路放長到要打的距離。
+			# 目標點：先往後帶（垂著 → 身後略高，半徑短，鞭身拖在身後），再甩出去（過頭頂到前方，半徑最後才放長到要打的距離）。
+			# 以前半徑和角度一起放長，經過頭頂時鞭身整條豎直衝上天（NE-533）。
 			var u := progress / WHIP_ACTIVE_FROM
 			var aim_angle := Vector2(aim.x * facing, aim.y).angle()
-			var sweep := lerpf(WHIP_SWEEP_FROM, WHIP_SWEEP_TO + aim_angle, smoothstep(0.0, WHIP_ARRIVE, u))
-			var radius := lerpf(idle_length, full, smoothstep(0.0, WHIP_ARRIVE, u))
+			var back := smoothstep(0.0, WHIP_BACK_AT, u)
+			# 招式資料 whip_arc "under"（反手）：往後帶到身後低處，再從下方甩到前方；預設 "over" 從頭頂甩。
+			# 從下方甩的路比較短，目標點到前搖結束才到位，鞭梢才不會在出招前就甩直。
+			var under := str(attack.get("whip_arc", "over")) == "under"
+			var throw := smoothstep(WHIP_BACK_AT, 1.0 if under else WHIP_ARRIVE, u)
+			var sweep := lerpf(lerpf(WHIP_SWEEP_FROM, WHIP_SWEEP_UNDER if under else WHIP_SWEEP_BACK, back),
+					aim_angle if under else WHIP_SWEEP_TO + aim_angle, throw)
+			var radius := lerpf(lerpf(idle_length, full * WHIP_BACK_SHARE, back), full, throw * throw * throw)
 			target = nozzle + Vector2(cos(sweep) * facing, sin(sweep)) * radius
 			pull = WHIP_PULL_BACK if u < WHIP_THROW_AT / WHIP_ACTIVE_FROM else lerpf(WHIP_PULL_BACK, WHIP_PULL_THROW,
 					smoothstep(WHIP_THROW_AT / WHIP_ACTIVE_FROM, 1.0, u))
