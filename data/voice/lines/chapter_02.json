@@ -1,0 +1,161 @@
+{
+ "_doc": "由 python tools/story/vo_script.py chapter_02 產生，不要手改。每一句：[音檔名, 中文, 日文, 英文, 語氣]（design/23-dialogue-voice §3）。",
+ "scenes": {
+  "c2_prologue": [
+   ["c2_prologue_01","天穹集團公告：下層港區即日起夜間管制。未登記人員禁止進入升降井。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_prologue_02","航被帶去哪裡了？","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["c2_prologue_03","他們半夜來把航接走了。手沒事吧？先喝一口熱粥喔。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_prologue_04","這次不用偷什麼。去接他而已。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_prologue_05","不准去。通行證在左邊抽屜，我沒講喔。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_prologue_06","名單上他旁邊寫的是「準備中」。準備什麼，沒寫。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_radio_start": [
+   ["c2_radio_start_01","這條路我熟。圖紙我看過三遍，到……上面是十九層，不難。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_radio_start_02","十九層。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_radio_barrel": [
+   ["c2_radio_barrel_01","那排紅桶是燃料。誰會把那種東西放在人旁邊。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_radio_barrel_02","有人嫌搬遠麻煩。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_radio_k1": [
+   ["c2_radio_k1_01","這條井我天天爬喔。腿都爬出毛病了。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_radio_k1_02","你什麼時候爬的。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_radio_k1_03","這條井我天天爬。你臉色很差。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_radio_cloak": [
+   ["c2_radio_cloak_01","前面有人的熱源在動，可是我看不清他在哪裡。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_radio_cloak_02","我也沒看到。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_radio_wall": [
+   ["c2_radio_wall_01","牆裡有人在哭。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_radio_wall_02","管線吧。夾層區都是老管線。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_radio_corridor": [
+   ["c2_radio_corridor_01","這條走廊我走過。……我是說圖紙上。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_radio_corridor_02","你先帶路吧。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_radio_corridor_03","這條走廊我走過。剛才……你是不是在這裡停過？","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["c2_radio_corridor_04","我沒有在這裡停過。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_radio_voice": [
+   ["c2_radio_voice_01","姐，護士說我明天可以看窗外了。天空是不是真的很藍？","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["c2_radio_voice_02","我又夢到那個很大的房間。有人一直在哭。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_radio_voice2": [
+   ["c2_radio_voice2_01","姐，他們說今天帶我去新房間。那邊看得比較遠。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_radio_voice2_02","我有一點怕。可是我會乖。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_radio_power": [
+   ["c2_radio_power_01","拉下前面的總閘，保全就看不見了，我們也得摸黑走。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_radio_power_02","有差嗎。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_radio_medic": [
+   ["c2_radio_medic_01","那台維修機好忙喔。人家都下班了，它還在加班。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_radio_medic_02","我也想下班。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_radio_medic_03","那台維修機好忙喔。剛才……你是不是在這裡停過？","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["c2_radio_medic_04","我沒有在這裡停過。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_radio_k2": [
+   ["c2_radio_k2_01","不管上面有什麼，你都別回頭看我喔。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_radio_k2_02","我不答應。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_radio_k2_03","別回頭看我。你臉色很差。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_radio_last": [
+   ["c2_radio_last_01","轉運站到了。這裡好安靜。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_radio_last_02","太安靜。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_radio_last_03","轉運站到了。剛才……你是不是在這裡停過？","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["c2_radio_last_04","我沒有在這裡停過。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_curtain": [
+   ["c2_curtain_01","回收部作業中，請勿停留。為您的安全，請持續前進。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_curtain_02","後面的燈追過來了，這次真得快跑。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_radio_captain": [
+   ["c2_radio_captain_01","那個人的制服比別人舊。他在這裡待很久了。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_radio_captain_02","舊的比較難打。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_memory": [
+   ["c2_memory_01","歡迎回家，七號。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_memory_02","一、二、三、四、五、六、七、八。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_memory_03","九、十、十一、十二、十三、十四、十五、十六。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_memory_04","手在抖。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_memory_05","你要是倒在這裡，我換誰搭檔。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_reclaimer_glass": [
+   ["c2_reclaimer_glass_01","依規定，我現在應該動手。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_reclaimer_glass_02","今天不用。你先上去。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_npc_chen_1": [
+   ["c2_npc_chen_1_01","那邊的梯子鬆了，囝仔別走過去。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_chen_1_02","你流血了。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_chen_1_03","我已經值了三班。這裡是十八層……我剛才記成十七層了。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_chen_1_04","老伯，你該休息了。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_chen_1_05","十年前那晚我值最後一班，他們推了一車蓋著布的東西上來，我以為是貨。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_chen_1_06","布掀開一角，是小孩的腳。有人在數數。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_chen_1_07","誰推的。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_chen_1_08","那人穿白衣服戴手套。這顆電池還有電，你拿去用吧。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_npc_chen_2": [
+   ["c2_npc_chen_2_01","上面是十九層，囝仔別再數錯了。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_chen_2_02","你先顧自己。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_chen_2_03","我數了十年。沒人要聽，你剛好站在這。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_chen_2_04","上面的燈很白。我每次上去都瞇著眼。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_npc_resident_1": [
+   ["c2_npc_resident_1_01","別站門口。九點快到了。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_resident_1_02","九點怎樣。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_resident_1_03","有人會來。白衣服，帶小孩去做健康檢查。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_resident_1_04","你的小孩？","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["c2_npc_resident_1_05","我家老二上個月去的，說好兩天就回來。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_resident_1_06","免費的，我們哪敢說不。這支你拿去，放我這也沒人用。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_resident_1_07","回來了嗎。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_resident_1_08","他到現在還沒回來。已經九點了，你快走吧。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_npc_resident_2": [
+   ["c2_npc_resident_2_01","你怎麼還在。九點了。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_resident_2_02","牆裡有聲音。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_resident_2_03","晚上都這樣。我們當沒聽到。你也當沒聽到。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_npc_nurse_1": [
+   ["c2_npc_nurse_1_01","七號的床位在最裡面。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_nurse_1_02","我找十二號。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_nurse_1_03","家屬請先登記。這張交接單您收好。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_nurse_1_04","我不是家屬。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_nurse_1_05","您上次也這麼說。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_nurse_1_06","上次來的事我還記得。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_nurse_1_07","手環要保持三十七度。我們每小時確認。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_npc_nurse_2": [
+   ["c2_npc_nurse_2_01","七號，您的床在最裡面。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_nurse_2_02","我說了，找十二號。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_npc_nurse_2_03","十二號的手環，三十七度。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_obj_marks": [
+   ["c2_obj_marks_01","牆上有刻痕，旁邊寫了編號。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_obj_marks_02","這裡刻著一號、三號、五號，最後數到十六號。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_obj_marks_03","07 那道，到我的肩膀。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_boss_intro": [
+   ["c2_boss_intro_01","依規定我得先講一遍。你可以不聽。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_boss_intro_02","我是回收部的五號。七號，你是第六個。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_boss_intro_03","航在哪。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_boss_intro_04","他已經送上去了，你現在追過去只會看到空床。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_boss_intro_05","他在拖時間，腳下的地板開始響了。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_boss_intro_06","那就別讓他說話。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_epilogue": [
+   ["c2_epilogue_01","這次回收失敗了，又得寫報告。航的轉移進度已經到九成。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_epilogue_02","床是空的。手環還是暖的。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_epilogue_03","他剛走。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_epilogue_04","日誌寫著航被送去塔頂，搭你身後那座電梯上去。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_epilogue_05","你右手裡那條線是我接的，我一直沒跟你說過。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_epilogue_06","上來再說。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_respawn_30": [
+   ["c2_respawn_30_01","天穹集團提醒您：剛剛的雨，在 {death_time}。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "c2_respawn_50": [
+   ["c2_respawn_50_01","我先關一下。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_respawn_50_02","回來了。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ]
+ }
+}

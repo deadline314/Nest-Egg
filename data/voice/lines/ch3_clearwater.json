@@ -1,0 +1,410 @@
+{
+ "_doc": "由 python tools/story/vo_script.py ch3_clearwater 產生，不要手改。每一句：[音檔名, 中文, 日文, 英文, 語氣]（design/23-dialogue-voice §3）。",
+ "scenes": {
+  "ch3_t_c00_breakfast": [
+   ["ch3_t_c00_breakfast_01","先吃完喔，昨晚那杯茶不能算一頓。","先にちゃんと食べてね。昨夜のお茶は一食に数えないよ。","Eat first, okay? Last night's tea doesn't count as a meal.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c00_breakfast_02","我今天去夾層診所，月報十七還沒查。","今日は中層診療所に行くけど、月報17はまだ確認していない。","I'm going to the mezzanine clinic today, but I haven't checked Monthly Report 17 yet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c00_breakfast_03","帳在這裡也能算，別去上面。那邊的規矩跟市場不一樣。","帳簿はここでも計算できる。上には行くな。あちらの決まりは市場と違う。","The accounts can be worked out here too, so don't go up there. Their rules differ from the market's.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c00_breakfast_04","副本裡沒有原表，我不能一直拿猜的對帳。","写しには原表がない。推測でずっと帳合わせはできない。","The copy has no original sheet, and I can't keep reconciling by guessing.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c00_breakfast_05","查完我想看晴岸，至少知道那筆錢要買什麼。","調べたら晴岸を見たい。あの金で何を買うのか、せめて知っておきたい。","Once I've checked, I want to see the Far Shore, so I at least know what that money buys.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c00_breakfast_06","別替我把房間訂下來喔，我還沒說要住。","勝手に部屋を押さえないで。まだ住むとは言ってないよ。","Don't book a room for me, okay? I haven't said I'm moving in.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c00_breakfast_07","我只是去看看窗戶。","窓を見に行くだけだ。","I'm just going to look at the windows.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c00_choice": [
+   ["ch3_t_c00_choice_01","索引帶上了嗎？要出門就說一聲。","索引は持った？出るときは一声かけて。","Did you bring the index? Let me know when you head out.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c00_ask": [
+   ["ch3_t_c00_ask_01","你去過上面？","上に行ったことがあるの？","You've been up there?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c00_ask_02","做生意的人都得跑幾個地方。妳把該看的紙看完，就回來吃飯。","商売は、あちこち回るものだよ。見るべき書類を見終えたら、戻って食べなさい。","Business means running around a few places. Read through the papers you need, then come back and eat.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c00_go": [
+   ["ch3_t_c00_go_01","廣場的貨梯上得了夾層，可是入口那支水尺還亮紅燈。你到了我再對聯鎖圖。","広場の貨物エレベーターで中二階に上がれます。でも入口の水位計はまだ赤です。着いたら連動図を確認しますね。","The plaza freight lift goes up to the mezzanine, but the water gauge at the entrance is still red. I'll check the interlock diagram once you're there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c00_go_02","我先去廣場貨梯，查完診所的報表。","まず広場の貨物エレベーターへ行って、診療所の報表を調べる。","I'll go to the plaza freight lift and check the clinic's report first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c00_go_03","然後再去看晴岸。","それから晴岸を見に行く。","Then I'll go see the Far Shore.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c00_revisit": [
+   ["ch3_t_c00_revisit_01","索引夾好了就走，回來先吃，紙別放到鍋上喔。","索引を挟んだら出発。戻ったらまず食べて、書類は鍋の上に置かないで。","Once the index is clipped in, head out. Come back and eat first, and keep the papers away from the pot, okay?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_plaza_nurse": [
+   ["ch3_t_plaza_nurse_01","我是夾層診所的早班護理員。貨梯泡水停了，我上不去交班。","中層診療所の早番看護師です。貨物エレベーターが水に浸かって止まって、引き継ぎに上がれないんです。","I'm the morning-shift nurse at the mezzanine clinic. The freight lift flooded and stopped, so I can't get up to start my shift.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
+   ["ch3_t_plaza_nurse_02","外梯呢？","外階段は？","What about the outer ladder?",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"question"}],
+   ["ch3_t_plaza_nurse_03","外梯的鎖扣連著貨梯，水不退，鎖就不會開。","外階段の留め金はエレベーターと連動してるんです。水が引かないと、ロックは開きません。","The outer ladder's latch is tied to the lift. Until the water goes down, the lock won't open.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
+   ["ch3_t_plaza_nurse_04","我的識別證也掉了，大概掉在泵室的上橋。沒有它，我進不了護理內門。","身分証も落としたんです。たぶんポンプ室の上の橋で。あれがないと看護区画の内扉に入れなくて。","I dropped my ID badge too, probably on the pump room's upper bridge. Without it I can't get through the inner ward door.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
+  "ch3_t_plaza_nurse_revisit": [
+   ["ch3_t_plaza_nurse_revisit_01","泵室在右邊的上橋過去。聽說泵改成手動以後，就沒人去轉了。","ポンプ室は右の上の橋を渡った先です。手動に切り替わってから、誰も回しに行かなくなったそうで。","The pump room is across the upper bridge to the right. I hear that since the pump went manual, nobody goes to turn it.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
+  "ch3_t_plaza_nurse_ready": [
+   ["ch3_t_plaza_nurse_ready_01","貨梯通了，我得趕去交班。芷姐一個人顧了整晚。","エレベーターが動いた。急いで引き継ぎに行かないと。芷さんが一晩中ひとりで見てたんです。","The lift's running. I have to hurry to my shift. Zhi's been covering alone all night.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
+  "ch3_t_sq9_badge": [
+   ["ch3_t_sq9_badge_01","我先收著，等一下還給她。","とりあえず預かっておく。あとで返そう。","I'll hold on to it and give it back to her later.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_sq9_return": [
+   ["ch3_t_sq9_return_01","妳的識別證，卡在泵室上橋的欄杆邊。","あんたの身分証。ポンプ室の上の橋の手すりに挟まってた。","Your badge. It was wedged by the railing on the pump room's upper bridge.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_sq9_return_02","就是這張！我還以為要補辦三天。","これです！再発行に三日かかると思ってました。","That's the one! I thought I'd be waiting three days for a replacement.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_sq9_return_03","這點錢你收著。芷姐說過，幫忙的人不能讓他白跑。","これ、受け取ってください。芷さんが、手伝ってくれた人を無駄足にさせちゃいけないって。","Please take this. Zhi always says you don't let someone help for nothing.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_sq9_after": [
+   ["ch3_t_sq9_after_01","識別證掛好了。今天總算能準時進內門。","身分証は首にかけました。今日はやっと時間どおりに内扉に入れます。","Badge is on. Today I can finally get through the inner door on time.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_laser_pickup": [
+   ["ch3_laser_pickup_01","切管子用的雷射，對巡檢器也有用。","配管を切るレーザーか。巡回機にも効く。","A pipe-cutting laser. It'll work on the inspectors too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_b_c02_upper_route": [
+   ["ch3_b_c02_upper_route_01","從矮臺跳得上去，走上面乾的橋，巡檢器碰不到我。","低い台から上の乾いた橋に跳び上がれる。上なら巡回機に届かない。","I can hop up to the dry bridge from the low ledge. The inspectors can't reach me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c01_box": [
+   ["ch3_t_c01_box_01","梯子沒壞，是下面還泡著水。","はしごは壊れていない。下がまだ水に浸かっているだけだ。","The ladder isn't broken. The area below is still flooded.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c01_box_02","先看水尺，水位降到紅線下面才能送電。","まず水位計を確認。赤線より下でないと通電できない。","Check the water gauge first. Power only goes on below the red line.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c02_call": [
+   ["ch3_t_c02_call_01","水退了，支路也關了，我把車廂叫下來。","水は引き、支路も切れた。かごを呼び下ろそう。","The water's gone down and the branch is off, so I'll call the car down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c02_call_02","車廂沿著導軌下來了。外梯的鎖扣也鬆開了，在控制箱右邊。","かごがレールに沿って下りた。外のはしごの留め金も緩み、制御盤の右側にある。","The car came down the guide rail. The outer ladder's latch has come loose too, to the right of the Control Box.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c01_gauge": [
+   ["ch3_t_c01_gauge_01","紅線在車廂底下。","赤い線は車両の下だ。","The red line is under the car.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c01_gauge_02","排水輪在對面，從上橋過去。","排水ホイールは向こう側。上の橋から渡る。","The drain wheel is across. I'll go over the upper bridge.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c02_ladder": [
+   ["ch3_t_c02_ladder_01","我把靠廣場這一頭的平臺梯放下來。","広場側の平台はしごを下ろした。","I lowered the platform ladder on the plaza side.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c02_ladder_02","外梯放好了，回程不用再繞泵室。","外のはしごを掛けた。帰りはポンプ室を回り道しなくていい。","The outer ladder is in place, so you don't have to go around the pump room on the way back.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c02_wheel": [
+   ["ch3_t_c02_wheel_01","先把水導進旁邊的蓄水槽，水尺到低線才放開車廂。","先に水を隣の貯水槽へ導き、水位計が低線に来てからかごを解放する。","Divert the water into the side storage tank first, and release the car only once the gauge reaches the low mark.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c02_drained": [
+   ["ch3_t_c02_drained_01","水位到低線了。去下槽的乾地，把泡水的支路關掉。","水位は低線に達した。下槽の乾いた場所へ行き、水に浸かった回路を切る。","The water has reached the low mark. Go to the dry ground by the lower tank and shut off the flooded branch.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c02_panel_wrong": [
+   ["ch3_t_c02_panel_wrong_01","支路是泡水那條，主路在上橋。你關的是主路，先把它推回去，再關支路。","支路は水に浸かっている方です。主路は上の橋にあります。主路を切ったので、先に戻してから支路を切ってください。","The flooded one is the branch. The main is up at the bridge. Reset the main first, then cut the branch.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c02_isolated": [
+   ["ch3_t_c02_isolated_01","你關的是支路，不是整座泵。現在可以接通主路了。","切ったのは支路で、ポンプ全体ではありません。今なら主路をつなげます。","You cut the branch, not the whole pump. You can reconnect the main now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c02_powered": [
+   ["ch3_t_c02_powered_01","主路有電了。回廣場的控制箱叫車廂。","主路に通電しました。広場の制御盤からかごを呼んで。","Main has power. Call the car from the plaza Control Box.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_c03_arrive": [
+   ["ch3_c03_arrive_01","診所的招牌朝著走廊裡面，背對港區。","診療所の看板は廊下の内側を向いてる。港には背を向けてる。","The clinic's sign faces into the corridor, with its back to the harbor.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_c03_arrive_02","對，從貨梯口往右走，先找診所的公開櫃檯。","はい。貨物エレベーターの出口を右へ進み、診療所の公開窓口を探してください。","Yes. Go right from the lift exit to find the clinic's public desk.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c03_notice_cut": [
+   ["ch3_t_c03_notice_cut_01","這筆不是診所月報，不能混成同一個人。","これは診療所の月報ではない。同一人物として混ぜてはいけない。","Not the clinic's report. Don't merge them into one person.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c03_notice_keep": [
+   ["ch3_t_c03_notice_keep_01","這筆不是診所月報，不能混成同一個人。","これは診療所の月報ではない。同一人物として混ぜてはいけない。","Not the clinic's report. Don't merge them into one person.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c04_counter": [
+   ["ch3_t_c04_counter_01","代收說費用照月報十七，我來看原始公開表。","代理徴収は月報17が根拠だと言った。元の公開表を見に来た。","The collectors cited Monthly Report 17. I'm here to see the original public table.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c04_counter_02","我是這班的護士芷姐。十七是月份批號，不是你的診斷號。","この班の看護師、芷さんです。17は月の批号で、あなたの診断番号ではありません。","I'm Sister Zhi, this shift's nurse. 17 is the month's batch number, not your diagnosis.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c04_counter_03","市場那筆錯收結案了，你的查核權還在。能看的是去掉姓名的統計，病歷不行。","市場の取りすぎの件は終わったけど、監査の権利はまだある。見られるのは名前を消した統計だけ。カルテは駄目。","The market overcharge is closed, but your audit right still stands. You can see the statistics with names removed. Not the medical records.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c04_counter_04","我只對同一批的數字。","同じ組の数字だけ照合する。","I'm only checking the numbers for the same batch.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c04_counter_05","報表在桌上，輪班表在工作廊，名冊在門邊閱覽櫃。三份都用編號，日期要一起對。","公開報表は机の上、シフト表は作業廊下、追跡名簿は扉のそばの閲覧棚です。三つとも番号で、日付も一緒に見てください。","Public report on the desk, shift roster in the work corridor, tracking roster in the reading cabinet by the door. All three use numbers, so read the dates together.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c04_after": [
+   ["ch3_t_c04_after_01","有問題拿編號來問，我能解釋轉介欄。有人正在休息，裡面的門今天不開。","質問は番号を持って来てください。紹介欄は説明できます。休憩中で、奥の扉は今日は開きません。","Bring a number if you have questions. I can explain the referral column. The inner door is closed today for rest.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c04_disease": [
+   ["ch3_t_c04_disease_01","這是復原的人生病，還是付帳的人？","復元で病んだ人か、それとも支払う人か？","Is this someone sick from restoration, or the one who pays?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c04_disease_02","這一冊追蹤的是錨人的記憶與生活能力，不是受錨者的新身體。","この冊が追うのは錨人（アンカー）の記憶と生活能力で、アンカーを受けた人の新しい身体ではありません。","This volume tracks the anchors' memory and daily function, not the recipient's new body.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c04_disease_03","我先查這份總表。","まずこの総表を調べる。","I'll check this summary first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c04_no_index": [
+   ["ch3_t_c04_no_index_01","月報要用索引查。索引在北棟帳房的帳櫃裡，拿到再來找我。","月報は索引で引きます。索引は北棟の帳場の帳簿棚にあります。手に入れたら戻ってきて。","Monthly reports are looked up by index. The index is in the ledger cabinet of the north building's ledger office. Come back once you have it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c04_revisit": [
+   ["ch3_t_c04_revisit_01","先看月份與編號，有一份缺了就從原櫃再印。我不收查核入場費。","まず月と番号を確認してください。欠けていれば原棚から再印刷します。監査の入場料は取りません。","Check the month and numbers first. Missing one? I'll reprint it from the original cabinet. No audit fee.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c08_zhi_revisit": [
+   ["ch3_t_c08_zhi_revisit_01","你的異議拿到回執了，發布那張表的人還沒回。三張紙都留著，別只拿十一那一格去說。","異議の受領証は出たけど、あの表を出した側はまだ答えてない。三枚とも持っておいて。十一の欄だけで話さないこと。","Your objection has a receipt, but whoever published that report hasn't answered. Keep all three papers. Don't go arguing with just the eleven.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c05_report": [
+   ["ch3_t_c05_report_01","先看頁尾，大字那一格之外還有註記。","まず末尾を見てください。大きな字の欄の外にも注記があります。","Check the footer. There are notes beyond the large figure.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c05_report_02","大字寫三，下面排掉八個編號。","大きな字で三。その下で八つの番号が外されてる。","The big print says three. Below it, eight numbers are left out.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c05_report_03","它們排去哪裡了？","その八人はどこへ回されたの？","Where did those eight go?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c05_report_04","先找同批的追蹤欄看看。","まず同じ組の追跡欄を探してみましょう。","Look for the same-batch tracking column first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c05_saved": [
+   ["ch3_t_c05_saved_01","公開頁存好了，三那一格先不算數。","公開頁は保存済み。三の欄は今は数えない。","Public page saved. The three doesn't count for now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c06_board": [
+   ["ch3_t_c06_board_01","公開頁算了三個人，還有八個被轉存。","公開ページは三人。ほかに八人が転送扱いになってる。","The public page counts three people. Eight more were moved to storage.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c06_board_02","用編號把重複的去掉，再看轉出去那八個是不是還算在這個月。","番号で重複を除いて、転出した八人がまだこの月に入っているか確かめましょう。","Use the numbers to remove duplicates, then check whether the eight who were moved out still count in this month.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c06_saved": [
+   ["ch3_t_c06_saved_01","兩班各十一筆，二十二次不是二十二個人。","両班それぞれ十一件。二十二回は二十二人ではない。","Each shift has eleven entries. Twenty-two visits, not twenty-two people.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c07_register": [
+   ["ch3_t_c07_register_01","報表說不計，名冊卻寫還在追蹤。","報告は数えないと言い、名簿は追跡中と書いている。","The report says not counted. The roster says still tracked.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c07_register_02","換病房的是人，月份沒有跟著換。我能證明這八個還在同批，但對外那頁不是我核發的。","病室を移ったのは人で、月は移っていない。八名が同じ一群なのは証明できるが、対外向けのあのページは私の発行ではない。","The person changed wards, not the month. I can prove these eight are still in the batch, but I didn't issue that outward page.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c07_ask": [
+   ["ch3_t_c07_ask_01","統計交給中央帳房留存，這個櫃檯沒有中央原帳。","統計は中央帳房に預けられ、この窓口には中央の原帳がありません。","Statistics go to the Central Ledger Office. This desk has no original ledger.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c07_saved": [
+   ["ch3_t_c07_saved_01","八個人還在同一批，名冊我存下來了。","八名はまだ同じ一群にいる。名簿は保存しました。","The eight are still in the same batch. I've saved the roster.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c08_result": [
+   ["ch3_t_c08_result_01","同一批一百個人，有十一個仍需要護理。","同じ一群の百人のうち、十一人がまだ看護を必要としてる。","Out of the same hundred, eleven still need care.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_02","公開那頁只算三個，另外八個被寫成轉存。","公開ページは三人だけ数えて、残りの八人は転送扱いにされてる。","The public page counts three. The other eight are marked transferred.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_03","你對出的是這一批的比例，別當成每死一次就少十一。護理表也別拿去替你的帳簽名。","正しいのはこの一群の比率です。一回の死で十一減るとは読まないで。私の看護表であなた個人の帳簿に署名はできません。","What you worked out is a ratio for this batch. Don't take it to mean eleven fewer each time someone dies. And don't use my nursing chart to sign off your own accounts.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_04","我沒有個人原帳，先把這八個補回去。","個人の原帳はない。まずこの八人を戻す。","I have no personal original ledger. I'll restore these eight first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_05","月報這裡又排掉人。你現在有異議證據，還沒有中央原帳。","月報でまた人を外している。異議の証拠はあるが、中央の原帳はまだない。","The report drops people again. You have objection evidence, but no central original ledger yet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_06","我要先問誰負責那張公開表。","まず、あの公開表の担当者を確かめる。","First, I need to ask who handles that public table.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_07","這張只開側通道和邊緣電梯，去那邊的接待廊能投遞異議。","このカードは側通路と端のエレベーターだけ開きます。そちらの受付廊で異議を出せます。","This card only opens the side passage and edge elevator. Objections can be filed at that reception hall.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_08","這又不是職員證。","これは職員証じゃないだろ。","This isn't a staff pass, though.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_09","對，護理內門還是鎖的。晴岸的展示接待也在邊緣層，參觀不等於入住。","そう、看護の内扉はまだ施錠中です。晴岸のモデルルーム受付も端の階層にあり、見学は入居とは違う。","Yes, the inner care door is still locked. The Far Shore show flat's desk is on the edge level too. A visit is not a move-in.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c09_drawer": [
+   ["ch3_t_c09_drawer_01","這卷有名字，卻沒有收件人。","この巻には名前はあるが、宛先がない。","This tape has a name but no recipient.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c09_drawer_02","阿翰留下給家屬找回線索，片頭同意公開。你想聽就放這臺，不要當月報附件。","阿翰（アハン）が家族に残した手がかりで、冒頭は公開可能です。月報の添付ではなく、この端末で再生してください。","Ahan left this for family to trace him, and the opening is cleared for release. Play it here, not as a report attachment.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c09_play": [
+   ["ch3_t_c09_play_01","我是阿翰，你哥哥。哪天妳想不起我，就先聽我把名字說完。","俺は阿翰（アハン）、お前の兄だ。思い出せなくなったら、まず名前を言い終えるまで聴いてくれ。","I am Ahan, your brother. If one day you cannot remember me, first listen to me finish saying my name.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c09_play_02","妳以前會替我留一盞燈。我把這句錄下來，不要妳裝作記得，只想讓妳有一條路找我。","お前は昔、俺のために明かりを残しておいてくれた。この言葉を録ったのは、思い出したふりをさせるためではなく、俺を探す道を一つ残すためだ。","You used to leave a light on for me. I recorded this so you would not have to pretend to remember, only so you would have a way to find me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c09_play_03","他連對方可能忘掉都預先錄好了。","忘れられることまで、先に録っていた。","He even recorded in advance for the chance that you might forget him.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c09_play_04","你聽見的是他給人的話，別替收件人答應。要帶走我開借出單，找到本人再還。","聞こえるのは彼が人に残した言葉なので、受取人の代わりに承諾しないでください。持ち出すなら貸出票を作り、本人に会えたら返却してください。","What you hear is words he left for people, so do not agree on the recipient's behalf. To take it, I will open a loan slip, and you return it once you find the recipient.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c09_lend": [
+   ["ch3_t_c09_lend_01","要借出，還是留在櫃裡？","借りますか、それとも棚に残しますか？","Borrow it, or leave it in the cabinet?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch3_t_c09_borrowed": [
+   ["ch3_t_c09_borrowed_01","借出單我簽。","貸出票には署名する。","I'll sign the loan slip.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c09_borrowed_02","拿去找收件人可以，不能賣掉，也別把它交到公開報表裡。","受取人を探すために持ち出すのは構いませんが、売らず、公開報告書にも入れないでください。","You can take it to find the recipient, but do not sell it or put it into the public report.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c09_kept": [
+   ["ch3_t_c09_kept_01","名字我看見了，先留在這裡。","名前は見た。今はここに残しておく。","I have seen the name, so it stays here for now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c09_kept_02","下次來還在第三個抽屜，想借再找我。","次に来ても三番目の引き出しにあるので、借りたくなったら私に言ってください。","It will still be in the third drawer next time, so ask me if you want to borrow it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c09_lend_again": [
+   ["ch3_t_c09_lend_again_01","阿翰那卷還在第三個抽屜，要借出嗎？","阿翰の録音はまだ三番目の引き出しにあります。借りますか？","Ahan's Recording is still in the third drawer. Do you want to borrow it?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch3_t_c10_scan": [
+   ["ch3_t_c10_scan_01","請問您有預約嗎？證件放在臺上，我替您核對。","ご予約はございますか？身分証を台の上に置いていただければ、こちらで確認いたします。","Do you have an appointment? Please place your ID on the counter, and I will verify it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_scan_02","公開查核完成了，護士給了這張。","公開監査が完了し、看護師がこれを発行しました。","The public audit is complete, and the nurse issued this slip.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_scan_03","這張有效，讓她過邊緣電梯。","これは有効なので、彼女を縁のエレベーターに通してください。","This is valid, so let her through the edge elevator.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_scan_04","對不起，我這裡還沒核對完，請您先不要走。","申し訳ありません。確認がまだ終わっていないので、お待ちください。","Sorry, I have not finished checking yet, so please do not leave.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_scan_05","他記不得新日程，工作架卻一直把拒絕通行當命令。別打人，把外面的門禁架停下。","守衛は新しい日程を覚えていないのに、作業架は通行拒否を命令として扱い続けています。人は殴らず、外側の門の制御架を止めてください。","The Gatekeeper cannot remember the new schedule, yet the work rack keeps treating the refusal to pass as an order. Do not hit anyone; shut down the access rack outside.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_scan_06","診所委託你把它停下來，停機回執一出來就付一百信用點。","診療所からの依頼は停止させること。停止の受領証が出たらすぐ100クレジット払うわ。","The clinic is asking you to shut it down. You get a hundred credits as soon as the shutdown receipt comes through.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_scan_07","盾架擋正面，掃描臂蓄力時可以打斷。背上的通訊器在架子外側，停它就沒有增援。","盾架は正面を守っているので、スキャンアームが溜めている間に打ち断てます。背中の通信器は架の外側にあり、止めれば増援は来ません。","The shield frame blocks from the front, and you can interrupt the scanner arm while it charges. The comm unit on its back sits on the outer side of the frame, so shutting it down stops reinforcements.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_scan_08","我停機器，證件放這裡，你不用再問同一遍。","機械を止める。証はここに置くから、同じことを聞かなくていい。","I am stopping the machine, so leave your ID here and you need not ask the same thing again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_scan_09","不好意思，請站回等待線。","恐れ入りますが、待機線の後ろまでお下がりください。","Sorry, please step back to the waiting line.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c10_hint": [
+   ["ch3_t_c10_hint_01","打發橙光的部件就好。他撞空三次盾會裂，繞到背後關掉通訊器就不會叫人。","橙色に光る部品だけ狙ってください。盾の突きが三回空振りすると盾が割れます。背中の通信機を止めれば増援は呼べません。","Just hit the parts glowing orange. If his shield bash misses three times, the shield cracks. Get behind him and shut off the comm unit, and he can't call for help.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_c11_bark_sorry": [
+   ["ch3_c11_bark_sorry_01","不好意思，我重新核對。","失礼しました。もう一度確認します。","Sorry, I will check it again.",{"emotion":"neutral","intensity":2,"volume":"shout","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_c11_bark_repeat": [
+   ["ch3_c11_bark_repeat_01","他會重複，先看蓄力。","あいつは同じ動きを繰り返すので、まず溜めを見てください。","He will repeat the attack, so watch the charge first.",{"emotion":"neutral","intensity":2,"volume":"shout","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_c11_defeat_hint": [
+   ["ch3_c11_defeat_hint_01","看他蓄力，再打斷橙色的掃描臂。","溜めを見てから、橙色のスキャンアームを打ち断ってください。","Watch him charge, then interrupt the orange scanner arm.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_c11_defeat_hint_02","盾擊撲空三次會裂盾，繞到背後停掉通訊器就沒有增援。","盾打ちが三回空振りすると盾が割れます。後ろに回って通信器を止めれば増援は来ません。","Three missed shield bashes crack the shield. Circle behind and shut off the comm unit, and no reinforcements come.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c12_aftercare": [
+   ["ch3_t_c12_aftercare_01","謝謝光臨，歡迎您再來。","ご来店ありがとうございました、またお越しください。","Thank you for visiting, and please come again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c12_aftercare_02","你先坐，門已經開了。","先に座って。扉はもう開いてる。","Sit down first; the door has already opened.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c12_aftercare_03","現在休息，我把牌子放到桌上。","休憩に入るので、札を机の上に置いておきます。","I am taking a break now, so I am placing the sign on the desk.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c12_aftercare_04","請問您有預約嗎？","ご予約はございますか？","Do you have an appointment?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c12_aftercare_05","這一筆我核過了，你不用再站起來。","この分はもう確認しましたので、もう立ち上がらなくて結構です。","I have already checked this one, so you do not need to stand up again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c12_aftercare_06","側路開了，邊緣電梯也是你的證能去的範圍。帶回市場的紙別弄丟。","側路が開いています。縁のエレベーターも、あなたの証で行ける範囲です。市場に持ち帰る紙は失くさないでください。","The side route is open, and your pass covers the edge elevator too. Do not lose the paper you are taking back to the market.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c12_revisit": [
+   ["ch3_t_c12_revisit_01","請先在等待線後面，我替您核對。","待機線の後ろでお待ちいただければ、確認いたします。","Please wait behind the line, and I will check it for you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c12_revisit_02","他今天不用再站起來了。","彼は今日はもう立ち上がらなくて大丈夫です。","He does not need to stand up again today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_m3_record": [
+   ["ch3_t_m3_record_01","這人一直記我的小動作，卻不寫自己是誰。","この人は私の小さな癖ばかり記録して、自分が誰なのかは書かない。","This person keeps noting my little habits, yet never writes down who they are.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_c13_arrive": [
+   ["ch3_c13_arrive_01","這裡的光，照到地上是暖的。","ここの光は、床に当たると暖かい。","The light here is warm where it reaches the floor.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_c13_arrive_02","你在玻璃內側，外面住宅還沒開。","あなたはガラスの内側にいて、外の住宅区はまだ開いていません。","You are inside the glass, and the residential area outside has not opened yet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c13_pause": [
+   ["ch3_t_c13_pause_01","原來沒有雨的時候，影子會落得這麼清楚。","雨がない日は、影がこんなにくっきり落ちるのか。","So without rain, shadows fall this clearly.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c13_pause_02","先看夠，診所的紙又不會跑掉。","気が済むまで見ておけばいい、診療所の紙は逃げないから。","Look your fill first, since the clinic's papers will not run off.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c13_revisit": [
+   ["ch3_t_c13_revisit_01","今天還有光，我先看這一頁。","今日はまだ光がある。先にこのページを見る。","There is still light today, so I will read this page first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c14_view": [
+   ["ch3_t_c14_view_01","晴天還撐白傘，是怕光還是怕花被曬？","晴れた日なのに白い傘をさしている。光が怖いのか、それとも花が焼けるのが心配なのか？","On a clear day she still carries a white umbrella: is it the light she fears, or the flowers getting scorched?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c14_view_02","從這裡看不清，我不替她答。接待桌在展示門裡面。","ここからは見えないので、彼女の代わりには答えません。受付カウンターは展示ドアの向こう側です。","I cannot tell from here, so I will not answer for her. The reception desk is inside the display door.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c15_welcome": [
+   ["ch3_t_c15_welcome_01","不好意思，雨具可以先放在門旁，地上才不會滑。您沒帶傘，我替您拿張擦水布。","恐れ入りますが、雨具は床が滑らないよう入口の脇に置いてください。傘がないようですので、拭き布をお持ちします。","Sorry, please leave rain gear by the door so the floor does not get slippery. You have no umbrella, so I will get you a cloth to dry off with.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c15_welcome_02","不用替我找傘，我來看晴岸的房。","傘は探さなくていい。晴岸の部屋を見に来た。","There is no need to find an umbrella for me, I am here to see the Far Shore flat.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c15_welcome_03","我是晴岸的林小姐，負責這層樣品房。這裡是展示，不是入住，您可以先坐一下。","晴岸の林と申します。このフロアのモデルルームを担当しております。こちらは展示で、入居ではございません。どうぞ少しお掛けください。","I am Ms. Lin from the Far Shore, in charge of the show flats on this floor. This is a display, not a move-in, so please have a seat for a moment.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c15_welcome_04","這張是診所的異議回執，不是購房申請。","これは診療所の異議受領票で、購入申請じゃない。","This is the clinic's objection receipt, not a purchase application.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c15_welcome_05","這張我要先投到相鄰的天穹接待廊。","先に隣の天穹の受付廊下へ届けて。","Send it to the Skydome reception corridor next door first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c15_posted": [
+   ["ch3_t_c15_posted_01","您的查核文件下午會轉給風控接待，跟看房是兩回事。看房也不用先交訂金。","監査の書類は午後にリスク管理窓口へ回ります。内覧とは別の話です。内覧に手付金も要りません。","Your audit papers go to the risk-control reception this afternoon. That's separate from the viewing. You don't need a deposit to look at the rooms, either.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c15_posted_02","三間都寫四十八萬，差的是窗？","三部屋とも四十八万。違うのは窓？","All three are listed at 480,000. Is the difference the windows?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c15_posted_03","三間都是四十八萬，差在朝向、日照時間和安不安靜。入住要本人看過，今天我不請您簽。","三部屋とも総額は480,000で、違いは向き、日当たり、静かさです。入居は本人が見て決めるもので、今日は署名を求めません。","All three total 480,000. They differ in orientation, sunlight, and quiet. Moving in requires you to see it in person, so I will not ask you to sign today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c15_posted_04","您可以量窗臺、試坐，記下想帶誰再來。也可以今天先不選。","窓枠を測ったり、座ってみたりして、次に誰を連れてくるか書き留めてください。今日は選ばずにおくこともできます。","You can measure the window sill, try the chairs, and note whom you want to bring back. You can also skip choosing today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c15_posted_05","我替老 K 先算算，他老嫌店裡光太少。","老Kの分を先に考えておく。店は光が足りないって、いつもぼやいてるから。","I'll work it out for Old K first. He always says the shop is too dark.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c15_hub": [
+   ["ch3_t_c15_hub_01","三間都看完了嗎？想記提案、問別的，或先離開都可以。","三部屋とも見終わりましたか。提案を記録する、別のことを聞く、または先に出ることもできます。","Have you seen all three? You may record a proposal, ask something else, or leave first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c16_morning": [
+   ["ch3_t_c16_morning_01","早上先照到椅背，老 K 起來時就能看見。","朝日はまず椅子の背に当たる。老Kが起きたらすぐ見える。","Morning light hits the chair back first. Old K will see it when he gets up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c16_morning_02","窗臺也放得下一個碗。","窓台には茶碗も一つ置ける。","The sill can hold a bowl, too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c16_morning_03","這間偏晨光，上午八到十點最亮，下午有遮陰。您先試坐，不用只看我那張圖。","この部屋は朝日寄りで、午前8時から10時が一番明るく、午後は日陰になります。まず座ってみてください。私の図面だけで決める必要はありません。","This one gets morning light, brightest from 8 to 10 a.m., with shade in the afternoon. Try sitting first, and you do not have to decide from my drawing alone.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c16_quiet": [
+   ["ch3_t_c16_quiet_01","窗不對主路，吃飯時大概不用一直聽車。","窓は大通りに面していないので、食事の時も車の音がずっと聞こえることはないでしょう。","The window does not face the main road, so you probably will not hear traffic all through meals.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c16_quiet_02","這間少直曬，靠反光也很亮。安靜有人喜歡，也有人睡不著。","この部屋は直射日光が少なく、照り返しでも十分明るいです。静かさを好む人もいれば、眠れない人もいます。","This one gets little direct sun, yet reflected light keeps it bright. Quiet suits some people, while others cannot sleep.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c16_quiet_03","他在店裡連滴水都聽得出。","あの人は店で水が一滴落ちる音まで聞き分ける。","He can hear a single drip in the shop.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c16_quiet_04","先寫下來，他喜不喜歡還不知道。","書き留めておく。気に入るかどうかはまだ分からない。","I'll note it down. Whether he'll like it, I don't know yet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c16_late": [
+   ["ch3_t_c16_late_01","下午才亮，他忙完貨架也能坐一下。","午後にならないと明るくならない。棚の仕事が終わったら座れる。","It only gets bright in the afternoon. He can sit after the shelves.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c16_late_02","我把椅子靠裡，別讓光直接照眼睛。","椅子は奥に寄せる。光が直接目に入らないように。","I'll set the chair back so the light doesn't hit his eyes.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c16_late_03","這間下午兩到四點最亮，夏天更要用遮陽板。他還沒坐過這張椅子吧？","この部屋は午後2時から4時が一番明るく、夏は遮光板が必要です。彼はまだこの椅子に座ったことはありませんよね？","This one is brightest from 2 to 4 p.m., so in summer it needs a sunshade. He has not sat in this chair yet, has he?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c16_late_04","還沒有，我先留一個提案。","まだ。とりあえず提案を一つ残しておく。","Not yet, so I will hold one proposal for now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c16_proposed": [
+   ["ch3_t_c16_proposed_01","這間先算一個提案。","この部屋はひとまず提案だ。","This one's just a proposal for now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c16_proposed_02","我把提案寫在您的看房卡上，這不算預留名額。","ご提案は内覧カードに書いておきます。お部屋の予約にはなりません。","I'll write the proposal on your viewing card. It doesn't reserve the room.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c16_reproposed": [
+   ["ch3_t_c16_reproposed_01","好的，我只換看房卡上的房名，其他內容都不變。","わかりました。内覧カードの部屋名だけを差し替え、ほかの内容は変えません。","Okay, I will only swap the room name on the viewing card, and everything else stays the same.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c16_none": [
+   ["ch3_t_c16_none_01","三間的差別我都看了。","三部屋の違いは見た。","I've seen how the three differ.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c16_none_02","可以，下次帶本人坐過再決定。","わかりました。次回、本人が座ってから決めましょう。","Fine, we will decide next time once he has sat in one himself.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c17_ask": [
+   ["ch3_t_c17_ask_01","有人太安靜睡不著，妳每天都聽這些？","静かすぎて眠れない人もいる。毎日そういう話を聞いてるの？","Some people can't sleep because it's too quiet. You hear that every day?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c17_ask_02","我每天開展示窗，椅子有沒有挪過，我都知道。有些人怕的是忽然什麼聲音都沒了。","毎日モデルルームの窓を開けるので、椅子が動いたかはわかります。急に音が消えるほうが怖い人もいます。","I open the show flat's windows every day, so I know if a chair has moved. Some people fear it more when all sound suddenly stops.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c17_ask_03","我只想到漏水算壞，沒想到聲音也算。","雨漏りを壊れたうちに数えてただけで、音のことは考えてなかった。","I only counted leaks as something broken. I never thought sound counted too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c17_ask_04","您可以把這一句帶回去問，但不用現在替他回答。","持ち帰って聞いていいですが、今は彼の代わりに答えなくていいです。","You can take this line back and ask it. You don't need to answer for him now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c17_leave": [
+   ["ch3_t_c17_leave_01","不好意思，您的公文回執在候梯廊的取件格。從那邊回電梯，比再走展示房近。","失礼しました。公文の受付票は待機廊下の受け取り棚にあります。そこから戻るほうが、モデルルームを通るより近いです。","Sorry, your document receipt is in the pickup slot in the lift corridor. Going back from there is shorter than walking through the show flat.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c17_leave_02","好，我去取件格拿。","分かった。受け取り棚で取ってくる。","Got it. I'll pick it up at the parcel slot.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c17_revisit": [
+   ["ch3_t_c17_revisit_01","回執在候梯廊的取件格。三扇窗都還在，想再量隨時可以。","受付票は待機廊下の棚にあります。窓は三つとも残っています。測るならいつでも。","The receipt is in the pickup slot in the lift corridor. All three windows are still there, and you can measure again anytime.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c18_box": [
+   ["ch3_t_c18_box_01","他叫我別上來，自己卻在這裡。","上がってくるなと言ったのに、自分はここにいる。","He told me not to come up, yet he's right here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c18_box_02","我只知道你那張公文送到了，裡面的約不是我排的。","公文が届いたことしか知りません。中の約束は私が組んだものではありません。","I only know your document was delivered. The appointment inside wasn't my arrangement.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c19_watch": [
+   ["ch3_t_c19_watch_01","她先在手上補字，才繼續談。","彼女はまず手に字を書き足してから、話を続けた。","She added to the writing on her hand before going on.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch3_t_c19_watch_02","那是她的習慣，為什麼這樣，我也不知道。","あれは彼女の癖です。なぜそうするのかは、僕にも分かりません。","That's a habit of hers. Why she does it, I don't know either.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c19_read_tape": [
+   ["ch3_t_c19_read_tape_01","她把一個名字寫在身上，像怕它不見。","彼女は名前を体に書いた。消えるのを恐れるかのように。","She wrote a name on her skin, as if afraid it would vanish.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch3_t_c19_read_tape_02","抽屜那捲也寫阿翰，我還沒有問過她。","引き出しのリールにも阿翰（アハン）とある。まだ彼女に聞いていない。","The reel in the drawer also says Ahan. I haven't asked her about it.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c19_read_new": [
+   ["ch3_t_c19_read_new_01","她把一個名字寫在身上，像怕它不見。","彼女は名前を体に書いた。消えるのを恐れるかのように。","She wrote a name on her skin, as if afraid it would vanish.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch3_t_c19_read_new_02","這個名字我收好了。","この名前は控えた。","I've got the name.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c20_trade": [
+   ["ch3_t_c20_trade_01","妳收了她那份備份，我不是來賣第二次。你們排外勤前，先看清她會碰到什麼。","バックアップは受け取ったでしょう。二度売る気はない。外勤の前に、彼女の行く先を確かめてください。","You took her backup. I'm not here to sell it twice. Before you schedule field work, see what she'll run into.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_trade_02","資料在天穹保管，交付人是你。這一點沒有改。","データは天穹が保管し、引き渡し人はあなたのままです。変わりません。","Skydome holds the data. You're still the handover party. That hasn't changed.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_trade_03","妳上次答應的條件，不是讓她一直去換命。我今天要妳把危險的派案停掉。","前回あなたが受け入れた条件は、彼女に命を賭けさせ続けるためのものではない。今日は危険な派遣を止めてほしい。","The terms you agreed to weren't meant to keep her trading her life. Today I want the dangerous assignments stopped.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_trade_04","樣本要活著，研究才有意義。我可以撤掉清理區的排案，不能答應所有街上都安全。","サンプルは生きていてこそ研究に意味がある。清掃区域の派遣は取り消せるが、街の全てが安全だとは約束できない。","Samples have to stay alive for the research to mean anything. I can pull the cleanup-zone assignments, but I can't promise every street is safe.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_trade_05","她不知道那份資料是我交的，妳別把這個拿到她面前。","彼女はあのデータを私が渡したことを知りません。彼女の前では持ち出さないで。","She doesn't know I handed over that data. Don't bring it up in front of her.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c20_middle": [
+   ["ch3_t_c20_middle_01","原來那份資料是他親手交出去的。","あのデータは、彼が自分の手で渡したものだったんだ。","So he was the one who handed that data over, with his own hands.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c20_hold": [
+   ["ch3_t_c20_hold_01","現在推門，他們會換一套說法。你要聽的是他們以為沒人在時說的話。","今入ったら、二人は言い方を変える。聞くべきなのは、誰もいないと思って話していることだ。","Open that door now and they'll change their story. What you need is what they say when they think no one is listening.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_hold_02","我知道，我先聽完再說。","わかってる。まず最後まで聞く。","I know. I'll hear it all first.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c20_rest": [
+   ["ch3_t_c20_rest_01","你把資料交來，換的條件也已經執行。這件事不是她同意過的，我不替你把它說成同意。","資料は受け取った。条件も実行済みだ。これは彼女が同意したことではない。あなたのために同意だと言い換えはしない。","You handed over the data, and the terms have already been carried out. She didn't agree to this, and I won't call it her consent for you.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_rest_02","我知道她沒答應，我沒讓她看。","彼女が承諾していないのは知っている。見せてもいない。","I know she didn't agree. I didn't let her see it.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_rest_03","她手背上記著要記得的人，說到我卻只說樣本。","手の甲には忘れたくない人の名前を書いているのに、私のことは「サンプル」としか言わない。","She keeps the person she wants to remember written on her hand, but when she talks about me, I'm only a sample.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_rest_04","那就先履行眼前的條件。你守原協議，我保留既有安排，別讓她碰這份協議。","では、目の前の条件を先に履行してください。あなたは元の協定を守り、私は既存の取り決めを保つ。この協定には彼女を関わらせないで。","Then carry out the terms in front of you first. You keep the original agreement, I keep the existing arrangement, and keep her away from this one.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_rest_05","不要再把她送到會死的地方。","もう彼女を死ぬような場所へ送らないで。","Stop sending her to places where she could die.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_rest_06","我剛收到一份月報異議。有人把排除欄對出來了，你家那位也會對紙。","月報への異議が届いたところだ。誰かが除外欄を突き合わせた。あなたのところの人も紙で照合するだろう。","I just received an objection to the monthly report. Someone matched the exclusion column, and your side will check it against paper too.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_rest_07","這張妳回妳的，我回去跟她說。","返事はそちらでどうぞ。私は戻って彼女に話す。","Answer your side of this. I'll go tell her.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_rest_08","回覆只能走收件人，不替你撤。","返信は受取人経由のみ。あなたの代わりに取り下げはしない。","Replies can only go through the recipient. I won't withdraw it for you.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c20_react": [
+   ["ch3_t_c20_react_01","他拿我的備份談條件，回家卻只說吃飯。","バックアップで取引したのに、家では食事の話だけ。","He bargained with my backup, but at home he only talks about dinner.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_react_02","我只聽到交付跟條件，價碼和原因都沒講。那份協議我手上沒有。","聞こえたのは引き渡しと条件だけで、値段も理由も出てきませんでした。その協定は僕の手元にありません。","All I heard was a handover and conditions. Nobody said the price or the reason. I don't have that agreement.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_react_03","我現在不問他，先把今天聽到的記下來。","今は彼に問いたださない。まず今日聞いたことを記録する。","I won't question him now. I'll note what I heard today first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c20_recorded": [
+   ["ch3_t_c20_recorded_01","我收起筆記，從候梯廊回去。","手帳をしまって、エレベーター前の廊下から戻る。","I put my notes away and head back by the lift corridor.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c21_route": [
+   ["ch3_t_c21_route_01","貨梯跟外廊都通了，搭邊緣電梯從廣場回家。交通終端還沒開，我先接步行路標。","貨物エレベーターと看護外廊が開通した。端のエレベーターで降り、広場から帰宅を。交通端末は未稼働なので、徒歩の案内を先に設定する。","The freight lift and nursing outer corridor are open. Take the edge elevator and walk home from the plaza. Transit is offline, so walking signs come first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c21_route_02","那張護理表能不能傳回去？","あの看護表、送り返せる？","Can that nursing form be sent back?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c21_route_03","你存的副本在筆記裡，原表還在診所。先回當舖吃飯吧。","保存した控えは手帳の中です。元の表は診療所にあります。まずは質屋に戻ってご飯を。","The copy you saved is in your notes. The original report stays at the clinic. Head back to the pawnshop and eat.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c22_door": [
+   ["ch3_t_c22_door_01","回來了喔，帶傘了嗎？","おかえり。傘、持ってった？","You're back. Did you take an umbrella?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c22_door_02","沒有，貨梯那邊淋了一點。","ううん、貨物エレベーターのあたりで少し濡れた。","No, I got a little wet near the freight lift.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c22_door_03","今天這張的字，怎麼抖得這麼厲害？","今日の、字がなんでこんなに震えてるの？","Today's notes. Why is the writing shaking so badly?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c22_door_04","紙受潮了，筆寫不太出來。先把飯端出來，別連鍋也算進帳。","紙が湿気て、ペンがうまく書けない。先にご飯を出して。鍋まで会計に入れないでよ。","The paper got damp and the pen won't write. Bring the food out first, and don't charge me for the pot too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c22_door_05","診所那張紙看到了？","診療所の紙、見た？","Did you see the clinic's paper?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c22_door_06","公開那頁跟護理表對不上，我有異議回執。","公開のページと看護表が合わない。異議受領票がある。","The public page doesn't match the nursing form. I have an objection receipt.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c22_door_07","晴岸也看了？","晴岸も見た？","Did you see the Far Shore too?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c22_door_08","看了樣品房，沒有簽約。","モデルルームは見たけど、契約はしていない。","I saw the show flat. I didn't sign.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c22_room_set": [
+   ["ch3_t_c22_room_set_01","窗我先留提案，還沒當你答應。","窓の提案は保留。まだ承諾とは見ていない。","I'll hold the window proposal. I haven't taken it as your yes.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c22_room_set_02","有空再說，飯先吃喔。","時間があるときに話そう。ごはん先に食べてね。","We'll talk when you're free. Eat first, okay?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c22_room_unset": [
+   ["ch3_t_c22_room_unset_01","幾扇窗不一樣，我先沒填房間。","窓の数が違うので、部屋はまだ埋めていない。","A few windows differ, so I left the room blank for now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c22_room_unset_02","有空再說，飯先吃喔。","時間があるときに話そう。ごはん先に食べてね。","We'll talk when you're free. Eat first, okay?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c22_second": [
+   ["ch3_t_c22_second_01","帶傘了嗎？","傘、持った？","Did you bring an umbrella?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c22_second_02","剛才我說沒有。","さっき、持ってないって言った。","I just told you I didn't.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c22_second_03","下次要不要帶，等出門再問。","次に持っていくかは、出かけるときに聞いて。","Ask me again when I head out next time.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c22_second_04","好，那就等出門的時候再問。飯還熱著，今天先吃吧。","わかった、出かけるときに聞くね。ごはんまだ温かいよ、食べよう。","Fine, I'll ask when you head out. The food's still warm, so let's eat.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c22_done": [
+   ["ch3_t_c22_done_01","先吃飯，紙收好了。","先に食べよう。紙はしまった。","Eat first. The paper is put away.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c22_revisit": [
+   ["ch3_t_c22_revisit_01","碗洗過放左邊喔，索引別壓在水壺下面。","器は洗って左に置いてね。索引はやかんの下に挟まないで。","The bowls are washed and on the left. Don't put the index under the kettle.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c23_call": [
+   ["ch3_t_c23_call_01","今天我不接案啦，就問一句，月報查到了沒？","今日は仕事は受けないよ。ひとつだけ。月報は見つかったかい？","I'm not taking jobs today. Just one question: did you find the report?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c23_call_02","同批一百人，實際要護理的有十一個，公開只算三個。","同じ百人のうち、実際に看護が要るのは十一人。公開は三人しか数えてない。","Of the same hundred, eleven actually need care. The public figure counts three.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c23_call_03","轉出去那八個被排掉了。","転出した八人が外されてた。","The eight transferred out were left off.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c23_call_04","這張證明他們少算了人，卻看不出讀取記在哪。中央帳本不在公開櫃，我要真正那本。","これで少なく数えられたのは証明できるが、読取の記録先まではわからない。中央台帳は公開棚にない。本物がほしい。","This proves people were undercounted, but not where each read is logged. The central ledger isn't in the public cabinet. I want the real one.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c23_call_05","轉存欄我不猜了，要原本那張。","転送欄から推測するのはもうやめた。元の一枚が要る。","I'm done guessing from the transfer column. I want the original.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c23_tell": [
+   ["ch3_t_c23_tell_01","我聽到老 K 承認，以前把我的備份交給了葉。","老Kが、前に私のバックアップを葉に渡したと認めるのを聞いた。","I heard Old K admit he once gave my backup to Folio.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c23_tell_02","他們有條件，價錢我沒聽到。","条件はあった。値段は聞こえなかった。","They had terms. I didn't hear the price.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c23_tell_03","他承認了交易，原因還沒說清。先拿原帳再問。","彼は取引を認めたが、理由は不明。まず原帳を手に入れてから問う。","He admitted the deal, but the reason is still unclear. Get the original ledger, then ask.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c23_report": [
+   ["ch3_t_c23_report_01","小鬼，今晚講得夠細了，還沒說的就先留在你本子裡。","お嬢、今夜は十分細かく話してくれた。話してないことは、とりあえず手帳にしまっときな。","Kid, you told it in plenty of detail tonight. Whatever you didn't say, keep it in your notebook for now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c23_invite": [
+   ["ch3_t_c23_invite_01","下個週日到夾層病房外櫃檯找我。我先走我熟的轉介路，你帶三張副本與異議回執。","次の日曜、中層病棟の外のカウンターで会おう。私は慣れた紹介ルートで行く。あなたは副本3枚と異議受領票を持って。","Find me at the mezzanine ward's outside counter next Sunday. I'll take the referral route I know. Bring three copies and the objection receipt.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c23_invite_02","你不是週日不接案？","日曜は案件を受けないんじゃなかった？","Don't you turn down jobs on Sundays?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c23_invite_03","我那天本來就去見一個人，見完再一起查。","あの日はもともと人に会いに行くんだ。会い終わったら一緒に調べよう。","I'm going to see someone that day anyway. We'll look into it together afterward.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_c23_agreed": [
+   ["ch3_t_c23_agreed_01","副本我會帶著。","控えは持っていく。","I'll bring the copies.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c23_agreed_02","來之前吃飯，別把查帳當晚餐。","来る前にごはんを食べて。監査を夕食代わりにしないで。","Eat before you come. Don't treat the audit like dinner.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c23_agreed_03","日期我記成下個週日，病房先只標外櫃檯，裡面能不能進到時候再看。","日付は次の日曜にしておきます。病棟はひとまず外の受付だけ。中に入れるかはその時に。","I've marked it for next Sunday. For the ward I'm only marking the outer reception. Whether you can go further in, we'll see then.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "death_sequences": [
+   ["death_sequences_01","再來一次，沒關係。","もう一度でいい。大丈夫。","Try again, it's fine.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["death_sequences_02","歡迎回來，你又回到亭子了。","おかえり、また電話ボックスに戻ったよ。","Welcome back. You're back at the phone booth.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["death_sequences_03","歡迎回來，路線還接著。","おかえり、ルートはそのまま続いてる。","Welcome back. The route picks up where you left off.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["death_sequences_04","你知道流程的，我們再走一次。","流れは分かってるよね。もう一回いこう。","You know the drill. Let's go again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
+  ]
+ }
+}

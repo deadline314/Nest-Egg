@@ -1,0 +1,73 @@
+{
+ "_doc": "由 python tools/story/vo_script.py ch6_unmooring 產生，不要手改。每一句：[音檔名, 中文, 日文, 英文, 語氣]（design/23-dialogue-voice §3）。",
+ "scenes": {
+  "ch6_t_offer_approach": [
+   ["ch6_t_offer_approach_01","我是蘇，負責這裡的播報。妳到橋頭等白燈亮，我請人把高架放下來。","蘇よ。ここの放送を担当してる。橋のたもとで白い灯が点くまで待って。高架を下ろしてもらう。","I'm Wake. I handle the broadcasts here. Wait for the white light at the bridgehead. I'll have them lower the overpass.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_offer_approach_02","原帳在我這裡。到前庭再核對哪些能播。從貨梯過去嗎？","原本は私が持ってる。何を放送できるか前庭で確認しよう。荷物用リフトから渡るの？","I have the original. We'll agree on what can be aired at the yard. Is the freight lift the way across?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch6_t_confirm_approach": [
+   ["ch6_t_confirm_approach_01","高架放下了。看貨梯門上的白燈。高處能看線路，下面也通往前庭。","高架が下りたわ。リフト扉の上の白い灯を見て。上なら配線が見られる。下からも前庭へ行ける。","The overpass is down. Look for the white light above the lift door. Check the wiring up top or take the lower path to the yard.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_approach_revisit": [
+   ["ch6_t_approach_revisit_01","白燈還亮著。到前庭先看水位尺。","白い灯はまだ点いている。前庭に着いたら水位計を見て。","The white light is still on. Check the gauge when you reach the yard.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_read_yard_gauge": [
+   ["ch6_t_read_yard_gauge_01","水已經淹過第一格，泵房的指示燈還沒亮。","水は最初の目盛りを越えた。ポンプ小屋の表示灯はまだ消えている。","Water is above the first mark. The pump house indicator is still dark.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_yard_gauge_safe": [
+   ["ch6_t_yard_gauge_safe_01","刻針已降到白線下，可以接上備援電源。","指針は白線より下だ。予備電源をつなげる。","The needle is below the white line. Backup power can be connected.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_relay_divert": [
+   ["ch6_t_relay_divert_01","先把屋簷的雨水引到外槽，泵房才能退水。","屋根の雨水を外槽に逃がせば、ポンプ小屋の水を排水できる。","Divert rain from the roof into the outer channel before draining the pump house.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_relay_drain": [
+   ["ch6_t_relay_drain_01","水位往下退了。到白線以下，備援箱才會放行。","水位が下がった。白線を下回れば予備電源が使える。","The water is going down. Below the white mark, the backup box will let us power up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_meet_su_studio": [
+   ["ch6_t_meet_su_studio_01","雨進不來了。妳先看門上的燈，我進去試麥克風。","雨はもう入らないわ。扉の上の灯を見ていて。中でマイクを確かめてくる。","The rain can't get in now. Watch the light above the door. I'll go in and check the microphone.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_meet_su_studio_02","試音只走室內的線。要公開的欄位再逐一核對。","テストは室内回線だけで。公開する欄はあとで一つずつ照合する。","Keep the test on the booth line. We'll check each field before it's released.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_trial_read_scope": [
+   ["ch6_t_trial_read_scope_01","收音機裡那段也先念名字。那頂帽子，妳還留著嗎？","ラジオの放送でも、まず名前を読んでた。あの帽子、まだ持ってる？","That broadcast started with names, too. Do you still have the cap?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_trial_read_scope_02","帽子還留著。先把這次要讀的欄位核對好。","持ってるわ。先に今回読む欄を確かめましょう。","I do. First, let's check which fields we can read today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_trial_read_scope_03","我在病房看過那段示範。名單到本人點頭才能動。","病棟であの実演を見た。本人がうなずくまで、名簿の名前は動かさない。","I saw the demonstration at the ward. A name stays put until that person agrees.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_choose_studio_trial": [
+   ["ch6_t_choose_studio_trial_01","有些人只同意列復原費，沒有同意公開名字。那行我會留空。要先試室內的線嗎？","復元費だけ公開に同意して、氏名を出さない人もいる。その名前は空欄にする。室内回線を試す？","Some people agreed to list the revival fee but withheld their name. I'll leave those names blank. Shall we test the booth line?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch6_t_choose_blank_trial": [
+   ["ch6_t_choose_blank_trial_01","原帳不在手上。先用空白試音稿，單獨測麥克風和字幕，好嗎？","原本が手元にない。空の原稿で、マイクと字幕だけ試してみる？","We don't have the ledger here. Shall we use a blank slate to test the microphone and captions?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch6_t_studio_trial": [
+   ["ch6_t_studio_trial_01","先測室內麥克風的清晰度。還沒確認許可的欄位一律留白。","まず室内マイクの明瞭さを確かめます。許可を確認できていない欄は空白のままです。","First, check the booth microphone for clarity. Any field without confirmed permission stays blank.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_studio_trial_02","我守這扇門。妳念完一頁，我再把下一頁放到桌邊。","私は扉を見ている。一枚読み終えたら、次を机の端に置く。","I'll watch the door. When you finish a page, I'll set the next one by the desk.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_control_diag": [
+   ["ch6_t_control_diag_01","我從控制室看線。凜，妳守錄音室的門。","制御室から回線を見る。凜は録音室の扉を頼む。","I'll watch the feed from the control room. Rin, hold the booth door.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_control_decision": [
+   ["ch6_t_control_decision_01","有人等在我家外面。我想請凜過來，你能找到她嗎？","家の外で誰かが待ってる。凜に来てほしい。連絡できる？","Someone's waiting outside my place. I want Rin to come over. Can you reach her?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_control_decision_02","只有一條臨時線。把電話接給凜，就得暫停蘇那邊的監聽。","仮の回線は一本だけだ。凜に電話をつなぐなら、蘇の監聴をいったん止める。","There's one temporary line. Forwarding the call to Rin pauses Wake's monitor feed.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_relay_ali_call": [
+   ["ch6_t_relay_ali_call_01","阿梨在家門口等妳。她想請妳過去。我先把這一端的線留著。","アーリーは家の前で待ってる。来てほしいそうだ。こっちの回線は開けておく。","Ali's waiting by her door. She wants you to come over. I'll keep this end of the line open.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_keep_relay_feed": [
+   ["ch6_t_keep_relay_feed_01","我把這段室內試音收完了。屋頂剛有人走過，妳去看看樓梯。","室内テストはここまで。さっき屋上を誰かが通った。階段を見てきて。","I've finished this booth test. Someone just crossed the roof. Check the stairs.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_ali_routes_public": [
+   ["ch6_t_ali_routes_public_01","我還不知道是哪一戶。沿亮著燈的外街找屋號。","どの家かまだ分からない。明るい外通りを進んで番地を探そう。","I don't know which door yet. I'll follow the lit street and check the numbers.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_ali_routes_known": [
+   ["ch6_t_ali_routes_known_01","代收處旁的外梯通到三樓。要從粉筆箭頭旁上去，還是先走外街？","集金窓口の横の外階段が三階に通じている。チョークの矢印から上る？ 外通りを先に行く？","The stairs by the collection counter go to the third floor. Climb by the chalk arrow or take the street?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch6_t_ali_at_eaves": [
+   ["ch6_t_ali_at_eaves_01","我在樓梯下。妳想讓我陪妳走到哪裡？","階段の下にいる。どこまで一緒に歩こうか？","I'm by the stairs. Where would you like me to walk with you?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_ali_at_eaves_02","先陪我到亮的路口。我自己拿傘。","まず明るい角まで一緒に来て。傘は自分で持つ。","Walk with me to the lit corner first. I'll carry my umbrella.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_ali_protective_arrival": [
+   ["ch6_t_ali_protective_arrival_01","她走的時候留了這把傘。她想先安靜一下。","出るときにこの傘を置いていった。今は少し静かに過ごしたいそう。","She left this umbrella when she went out. She wants some quiet for now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_ali_protective_arrival_02","等她想見人，我再來。傘留在她找得到的地方。","会いたいと思ったときにまた来る。傘は見つけやすいところに置いておこう。","I'll come back when she wants company. Leave her umbrella somewhere she can find it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ]
+ }
+}

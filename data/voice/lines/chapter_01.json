@@ -1,0 +1,122 @@
+{
+ "_doc": "由 python tools/story/vo_script.py chapter_01 產生，不要手改。每一句：[音檔名, 中文, 日文, 英文, 語氣]（design/23-dialogue-voice §3）。",
+ "scenes": {
+  "prologue": [
+   ["prologue_01","天穹氣象台提醒您：今晚降雨持續。凌晨三點十二分起暫停降雨約一分鐘，系統例行校正。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["prologue_02","四萬三。最後這一筆做完就滿了喔。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["prologue_03","差多少。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["prologue_04","你自己不會算喔。手沒事吧？","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["prologue_05","嗯嗯嗯～咳。姐，回來的時候可以順便看天空嗎。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["prologue_06","我會順便看一眼。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "radio_start": [
+   ["radio_start_01","我是幫你看路的芽。我先數一二三試耳機，聽得到嗎？耳機又有雜音，喇叭該換了。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["radio_start_02","聽得到。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "radio_roof": [
+   ["radio_roof_01","我這個月幫你擋了三次保全。三次耶，一毛沒加。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["radio_roof_02","你本來就沒薪水。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "radio_market": [
+   ["radio_market_01","軌道醫院，治癒只差一張票。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["radio_market_02","還沒決定嗎。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "radio_market_mei": [
+   ["radio_market_mei_01","你在那塊看板前面站了十一秒。我有數。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["radio_market_mei_02","我沒有多的錢。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["radio_market_mei_03","你在那塊看板前面站了十一秒。剛才……你是不是在這裡停過？","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["radio_market_mei_04","我沒有在這裡停過。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "radio_shield": [
+   ["radio_shield_01","盾牌那隻看起來很貴欸。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["radio_shield_02","貴的比較不會動。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["radio_shield_03","盾牌那隻看起來很貴欸。剛才……你是不是在這裡停過？","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["radio_shield_04","我沒有在這裡停過。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "radio_forecast": [
+   ["radio_forecast_01","天穹氣象提醒：霓虹市集一帶降雨持續。為您準備的傘，已放在每一個轉角。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["radio_forecast_02","哪來的傘。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "radio_mech": [
+   ["radio_mech_01","壁壘的鑰匙在左邊輪胎上面。把外套拉好喔，別又著涼。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["radio_mech_02","你怎麼知道。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["radio_mech_03","壁壘的鑰匙在左邊輪胎上面。你臉色很差。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "radio_facility": [
+   ["radio_facility_01","防火牆上有個資料夾叫「七號」，建立日期是七年前。點開看看？","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["radio_facility_02","別點開我的資料。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["radio_facility_03","防火牆上有個資料夾叫「七號」。剛才……你是不是在這裡停過？","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["radio_facility_04","我沒有在這裡停過，別點開我的資料。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "radio_arm": [
+   ["radio_arm_01","你的義體剛剛跳了一下雜訊。線也亮了，我這邊看得到。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["radio_arm_02","不是我弄的。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "radio_last": [
+   ["radio_last_01","貨櫃在最裡面，進去直走。還有那個……算了。手沒事吧？","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["radio_last_02","你想說什麼。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["radio_last_03","貨櫃在最裡面，進去直走。你臉色很差。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "npc_ahpo_1": [
+   ["npc_ahpo_1_01","你又瘦了喔。外面雨這麼大，先坐下喝碗湯。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_ahpo_1_02","趕時間。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_ahpo_1_03","湯剛煮滾啦，別急著走。這碗多放一顆蛋，不跟你收錢。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_ahpo_1_04","這份要多少錢？","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["npc_ahpo_1_05","我都說不用錢了。你弟弟最近還在咳嗎？","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["npc_ahpo_1_06","他還在咳嗽。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_ahpo_1_07","他上次在我這桌畫了一張畫，我看不清畫了什麼，你拿回去吧。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_ahpo_1_08","畫我收下了。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "npc_ahpo_2": [
+   ["npc_ahpo_2_01","還沒走喔？蛋涼了我給你熱。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_ahpo_2_02","蛋不用再熱了。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_ahpo_2_03","你們老K十年前也這樣。一邊揹一個，兩個小的坐我這吃麵。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_ahpo_2_04","十年前。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_ahpo_2_05","對啊，就是你們兩個。那時他還有頭髮。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_ahpo_2_06","我七年前才認識他。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_ahpo_2_07","我年紀大了，記錯人啦。電視說半夜要停雨，你有聽見嗎？","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["npc_ahpo_2_08","活這麼大沒看過雨停。上面那邊講的，聽聽就好。這個你拿去。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "npc_worker_1": [
+   ["npc_worker_1_01","這個時間不該有人來，你是來做什麼的？","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["npc_worker_1_02","我來領 NEST-07 的貨。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_worker_1_03","又一個。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_worker_1_04","什麼又一個。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_worker_1_05","上禮拜也有人來領這個貨櫃。背包扛著，跟你差不多大。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_worker_1_06","沒回來。我連輪三個班，都沒看到他出來。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_worker_1_07","貨櫃在哪。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_worker_1_08","最裡面。這張你拿著，我寫的交班紙。上面的數字，我自己看不下去。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "npc_worker_2": [
+   ["npc_worker_2_01","還沒進去喔。電鍋裡有飯，沒煮你的份。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_worker_2_02","我不用留飯。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_worker_2_03","這個月第三個了。我有在數。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_worker_2_04","你要是看到他的鞋，幫我帶出來。左腳的鞋帶是紅的。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_worker_2_05","我記住了。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["npc_worker_2_06","這支放著也過期了，你拿去。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "boss_intro": [
+   ["boss_intro_01","七號小姐，歡迎回家。您的資料已經等候多時。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["boss_intro_02","我不叫七號。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["boss_intro_03","系統裡只登記了您的編號。名單我每晚都念一遍，到十六號為止。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["boss_intro_04","十六什麼。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["boss_intro_05","請隨我到裡面，路上辛苦了。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["boss_intro_06","這個人說話像飯店櫃檯。凜，他手上有槍。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "epilogue": [
+   ["epilogue_01","七號小姐，您終於來取回它了。路上辛苦。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["epilogue_02","碎片裡記的是航的神經資料，轉移進度百分之六十二。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["epilogue_03","六十二。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["epilogue_04","晶片滿了就回來吧，粥還熱著喔。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["epilogue_05","船票不買了。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["epilogue_06","雨真的停了。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "respawn_30": [
+   ["respawn_30_01","天穹集團提醒您：剛剛的雨，在 {death_time}。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "respawn_50": [
+   ["respawn_50_01","我先關一下。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["respawn_50_02","回來了。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ]
+ }
+}
