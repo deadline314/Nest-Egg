@@ -104,13 +104,20 @@ def scene_bg(name: str, **extra) -> dict:
 # Extra top-level fields of a stage file: the floor line the actors stand on and the furniture painted into the picture
 # (measured on the picture in stage coordinates; kinds and their allowed sizes are in data/cutscene/stage_proportions.json).
 STAGE_FIELDS = {
+    # 開場當舖的小床（NE-530）：航坐在床沿。床很低、他是小孩，腳懸空是正常的；大小不照成人座位的比例檢查。
+    "old_k_shop": {
+        "furniture": [
+            {"id": "cot", "kind": "seat", "rect": [509.0, 276.8, 92.0, 17.6], "plane": "back", "exempt": "小孩坐的低床沿，不是成人座位"},
+        ],
+    },
     # BG-46：椅面 y=209、前腳接地 y=265.5。原生背景 1843×853，以 0.5 倍使用；桌／座由圖片逐件量測。
     "ch2_guest_book_room": {
         "floor": 265.5,
         "furniture": [
             {"id": "tea_table", "kind": "table", "rect": [271.25, 180.0, 106, 85.5], "plane": "actor"},
-            {"id": "chair_left", "kind": "seat", "rect": [204.25, 209, 68, 56.5], "plane": "actor"},
-            {"id": "chair_right", "kind": "seat", "rect": [377.75, 209, 65, 56.5], "plane": "actor"},
+            # back_x＝椅背前緣的舞台 x（量自立繪）：坐的人臀部要靠到椅背，不是坐在座位前段（NE-530）。
+            {"id": "chair_left", "kind": "seat", "rect": [204.25, 209, 68, 56.5], "plane": "actor", "back_x": 211.5},
+            {"id": "chair_right", "kind": "seat", "rect": [377.75, 209, 65, 56.5], "plane": "actor", "back_x": 443.5},
         ],
     },
 }

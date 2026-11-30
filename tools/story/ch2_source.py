@@ -873,12 +873,16 @@ def _guest_book(source: ProductionSource):
     source.add("ch2_t_s17_revisit", "S17", (("ali", "客人簿收好了，今晚的三頁都寫清楚了。"),), when=flag("guest_book_completed"))
 
 
-# 坐在右椅的客人（NE-267）：段落 -> (講者／演員 id, 外觀, 走進來坐下的第一段, 說完起身離開的最後一段, 坐著的理由, 坐深)。
+# 坐在右椅的客人（NE-267）：段落 -> (講者／演員 id, 外觀, 走進來坐下的第一段, 說完起身離開的最後一段, 坐著的理由, 坐深, 坐著的 x)。
+# NE-530：坐著的 x 讓臀部後緣靠到右椅椅背（舞台 back_x），不是坐在座位前段；坐深讓臀部剛好落在座面上（seat_contact_scan --solve 量測）。
 # 坐深依各自的腿長在正式舞台上量：臀底要落在右椅座面上，不浮空也不陷進去。
 _SEATED_GUESTS = {
-    "S19": ("chen", "guest_chen", "ch2_t_s19_band", "ch2_t_s19_done", "坐下和阿梨談今晚想要的那一碗湯。", 0.367),
-    "S20": ("hong", "guest_hong", "ch2_t_s20_letter", "ch2_t_s20_done", "坐下把想寫給朋友的話說完。", 0.438),
+    "S19": ("chen", "guest_chen", "ch2_t_s19_band", "ch2_t_s19_done", "坐下和阿梨談今晚想要的那一碗湯。", 0.367, 424.0),
+    "S20": ("hong", "guest_hong", "ch2_t_s20_letter", "ch2_t_s20_done", "坐下把想寫給朋友的話說完。", 0.432, 423.5),
 }
+
+
+_ZHENG_SEAT_X = 421.5
 
 
 def _guest_book_frames(source: ProductionSource):
@@ -892,7 +896,7 @@ def _guest_book_frames(source: ProductionSource):
                             pose_reason="坐下陪成年客人談話。" if seated else None,
                             pose_support="左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。" if seated else None)
         if seated:
-            actor["seat_sag"] = 0.50
+            actor["seat_sag"] = 0.528  # NE-530：臀部落在左椅座面上
             if segment.options:
                 segment = replace(segment, options=segment.options + (_opt("back", "先回到凜那邊。", None, "剩下的客人之後還能再陪。"),))
         cast = [stage_scene("ch2_guest_book_room", x=320, y=206.3, zoom=0.84, fade_in=0.35, feet=265.5), actor]
@@ -902,27 +906,27 @@ def _guest_book_frames(source: ProductionSource):
             # NE-267: the guest's speaker and body are separate from his approved portrait.
             # These dimensions come from the room's right chair, not Ali's seat calibration.
             support = "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。"
-            guest = stage_actor("zheng", "guest_zheng", 470 if ident == "ch2_t_s18_ticket" else 410, 265.5, facing=-1, scale=3.7, speaker="zheng",
+            guest = stage_actor("zheng", "guest_zheng", 470 if ident == "ch2_t_s18_ticket" else _ZHENG_SEAT_X, 265.5, facing=-1, scale=3.7, speaker="zheng",
                                 pose="idle" if ident == "ch2_t_s18_ticket" else "sit",
                                 pose_reason="坐下和阿梨談今晚的晚飯。" if ident != "ch2_t_s18_ticket" else None,
                                 pose_support=support if ident != "ch2_t_s18_ticket" else None)
-            guest["seat_sag"] = 0.298
+            guest["seat_sag"] = 0.291
             cast.append(guest)
             cast[0]["props"] = guest_ticket_staging.initial(placing=ident == "ch2_t_s18_ticket")
             if ident == "ch2_t_s18_ticket":
                 # Initialize stand on a real NPC update before targeting sit.
                 guest_start = ({"do": "wait", "time": .25},
-                               {"do": "move", "id": "zheng", "to": [410, 265.5], "time": 1.2, "pose": "walk", "then": "sit", "wait": True, "pose_reason": "沿椅前地板走到預約窗桌後坐下談話。",
+                               {"do": "move", "id": "zheng", "to": [_ZHENG_SEAT_X, 265.5], "time": 1.2, "pose": "walk", "then": "sit", "wait": True, "pose_reason": "沿椅前地板走到預約窗桌後坐下談話。",
                                 "pose_support": support}, {"do": "wait", "time": 1.1}) + guest_ticket_staging.place_steps()
             elif ident == "ch2_t_s18_done":
                 guest_end = ({"do": "move", "id": "zheng", "to": [470, 265.5], "time": 1.5, "pose": "walk", "then": "idle", "wait": True},
                              {"do": "wait", "time": 1.3})
         elif segment.section in _SEATED_GUESTS:
             # NE-267: S19/S20 guests use the same right chair; each walks in on the first beat and leaves after the last.
-            speaker, kind, first, last, reason, sag = _SEATED_GUESTS[segment.section]
+            speaker, kind, first, last, reason, sag, seat_x = _SEATED_GUESTS[segment.section]
             support = "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。"
             entering = ident == first
-            guest = stage_actor(speaker, kind, 470 if entering else 410, 265.5, facing=-1, scale=3.7, speaker=speaker,
+            guest = stage_actor(speaker, kind, 470 if entering else seat_x, 265.5, facing=-1, scale=3.7, speaker=speaker,
                                 pose="idle" if entering else "sit",
                                 pose_reason=None if entering else reason,
                                 pose_support=None if entering else support)
@@ -930,7 +934,7 @@ def _guest_book_frames(source: ProductionSource):
             cast.append(guest)
             if entering:
                 guest_start = ({"do": "wait", "time": .25},
-                               {"do": "move", "id": speaker, "to": [410, 265.5], "time": 1.2, "pose": "walk", "then": "sit", "wait": True,
+                               {"do": "move", "id": speaker, "to": [seat_x, 265.5], "time": 1.2, "pose": "walk", "then": "sit", "wait": True,
                                 "pose_reason": "走到預約窗桌後坐下。", "pose_support": support}, {"do": "wait", "time": 1.1})
             elif ident == last:
                 guest_end = ({"do": "move", "id": speaker, "to": [470, 265.5], "time": 1.5, "pose": "walk", "then": "idle", "wait": True},

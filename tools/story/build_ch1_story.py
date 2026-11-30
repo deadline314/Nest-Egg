@@ -76,7 +76,8 @@ FLOOR = {
 # rect＝[x, 頂面 y, 寬, 高]（舞台座標，量自立繪）；plane＝actor 時站著的演員不能和它重疊。
 FURNITURE = {
     # 診間的復原檢查台：量自立繪（台面 y≈194、台座落在地面 280、x 243～388）。比一般診療台高，凜坐在邊緣腳懸空是劇本要的。
-    'ch1_revival_room': [{"id": "exam_table", "kind": "treatment_bed", "rect": [243, 194, 145, 86]}],
+    # high：檢查台比小腿高，坐著腳懸空是正常的（NE-530 的坐姿檢查不要求腳踩地，但要是彎膝的坐姿）。
+    'ch1_revival_room': [{"id": "exam_table", "kind": "treatment_bed", "rect": [243, 194, 145, 86], "high": True}],
     # 以下三個舞台量自立繪（ST-10，2026-10-12；把立繪縮成舞台座標後疊格線量）。演員的縮放要讓這些家具落在比例表內：
     # 店面的櫃台在演員後面那一層（底邊 y≈336，比地面線 348 遠一點）。
     'ch1_pawnshop_front': [{"id": "shop_counter", "kind": "counter", "rect": [36, 207, 444, 129]}],
@@ -255,8 +256,10 @@ def cam(x, y, zoom=1.0, t=1.2, wait_for=False, feet=None):
     return step
 
 
-def actor(ident, kind, x, y, facing=1, scale=2.0, speaker=None, pose=None, loop=None, weapon="", pose_reason=None, pose_support=None):
+def actor(ident, kind, x, y, facing=1, scale=2.0, speaker=None, pose=None, loop=None, weapon="", pose_reason=None, pose_support=None, seat_sag=None):
     step = {"do": "actor", "id": ident, "kind": kind, "pos": [x, y], "facing": facing, "scale": scale, "weapon": weapon}
+    if seat_sag is not None:
+        step["seat_sag"] = seat_sag
     if speaker:
         step["speaker"] = speaker
     if pose:
@@ -583,7 +586,8 @@ def build():
     animated('ch1_c09_wake', [
         # 凜坐在檢查台上，腳不著地：以她的腳底限制鏡頭，頭與馬尾留在 21:9 遮幅內（ST-22）。
         stage(st, 316, 205, 1.4, 1.0, feet=sit_y(st, 'rin', 196)),
-        actor('rin', 'rin', 316, sit_y(st, 'rin', 196), 1, scale=actor_scale(st, 'rin'), pose='sit', speaker='rin',
+        # NE-530：坐深 0.58 讓臀部剛好落在檢查台座面 y=194（seat_contact_scan --solve 量測）。
+        actor('rin', 'rin', 316, sit_y(st, 'rin', 196), 1, scale=actor_scale(st, 'rin'), pose='sit', speaker='rin', seat_sag=0.58,
               pose_reason='復原後坐在檢查台邊緣醒來。', pose_support='診間檢查台座面：舞台 x=316、y=196；腳底由 sit_y 量測。'),
         fx('flash', 0.6),
         wait(1.2),

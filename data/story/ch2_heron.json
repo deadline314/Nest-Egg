@@ -5294,7 +5294,7 @@
      "pose": "sit",
      "pose_reason": "職員坐在租攤窗口內核對合約。",
      "pose_support": "辦公椅座面 x=384～419、y=300.0；雙腳以地板 y=340 支撐。",
-     "seat_sag": 0.33
+     "seat_sag": 0.332
     },
     {
      "do": "prop_visible",
@@ -5515,7 +5515,7 @@
      "pose": "sit",
      "pose_reason": "職員坐在租攤窗口內核對合約。",
      "pose_support": "辦公椅座面 x=384～419、y=300.0；雙腳以地板 y=340 支撐。",
-     "seat_sag": 0.33
+     "seat_sag": 0.332
     },
     {
      "do": "prop_visible",
@@ -7977,7 +7977,7 @@
      "loop": "glance",
      "pose_reason": "坐在高臺的安全座位，問父親傘要放在何處。",
      "pose_support": "椅面 x=470.0～498.0、y=200.0；雙腳落在椅前腳踏 y=219.4。",
-     "seat_sag": 0.45
+     "seat_sag": 0.43
     },
     {
      "do": "say",
@@ -8112,7 +8112,7 @@
      "loop": "glance",
      "pose_reason": "坐在高臺的安全座位，問父親傘要放在何處。",
      "pose_support": "椅面 x=470.0～498.0、y=200.0；雙腳落在椅前腳踏 y=219.4。",
-     "seat_sag": 0.45
+     "seat_sag": 0.43
     },
     {
      "do": "say",
@@ -10175,7 +10175,7 @@
      "id": "egret",
      "kind": "egret",
      "pos": [
-      235,
+      241,
       292
      ],
      "facing": 1,
@@ -10185,7 +10185,7 @@
      "pose": "sit",
      "pose_reason": "鷺復原後先在亭邊坐穩。",
      "pose_support": "骨盆落在候位椅座面，雙腳踩地。",
-     "seat_sag": 0.57
+     "seat_sag": 0.498
     },
     {
      "do": "actor",
@@ -11537,7 +11537,7 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.5
+     "seat_sag": 0.528
     },
     {
      "do": "actor",
@@ -11552,7 +11552,7 @@
      "weapon": "",
      "speaker": "zheng",
      "pose": "idle",
-     "seat_sag": 0.298
+     "seat_sag": 0.291
     },
     {
      "do": "wait",
@@ -11562,7 +11562,7 @@
      "do": "move",
      "id": "zheng",
      "to": [
-      410,
+      421.5,
       265.5
      ],
      "time": 1.2,
@@ -11891,14 +11891,14 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.5
+     "seat_sag": 0.528
     },
     {
      "do": "actor",
      "id": "zheng",
      "kind": "guest_zheng",
      "pos": [
-      410,
+      421.5,
       265.5
      ],
      "facing": -1,
@@ -11908,7 +11908,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚的晚飯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.298
+     "seat_sag": 0.291
     },
     {
      "do": "say",
@@ -11960,14 +11960,14 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.5
+     "seat_sag": 0.528
     },
     {
      "do": "actor",
      "id": "zheng",
      "kind": "guest_zheng",
      "pos": [
-      410,
+      421.5,
       265.5
      ],
      "facing": -1,
@@ -11977,7 +11977,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚的晚飯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.298
+     "seat_sag": 0.291
     },
     {
      "do": "say",
@@ -12080,14 +12080,14 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.5
+     "seat_sag": 0.528
     },
     {
      "do": "actor",
      "id": "zheng",
      "kind": "guest_zheng",
      "pos": [
-      410,
+      421.5,
       265.5
      ],
      "facing": -1,
@@ -12097,7 +12097,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚的晚飯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.298
+     "seat_sag": 0.291
     },
     {
      "do": "say",
@@ -12149,14 +12149,14 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.5
+     "seat_sag": 0.528
     },
     {
      "do": "actor",
      "id": "zheng",
      "kind": "guest_zheng",
      "pos": [
-      410,
+      421.5,
       265.5
      ],
      "facing": -1,
@@ -12166,7 +12166,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚的晚飯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.298
+     "seat_sag": 0.291
     },
     {
      "do": "say",
@@ -12241,7 +12241,7 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.5
+     "seat_sag": 0.528
     },
     {
      "do": "actor",
@@ -12266,7 +12266,7 @@
      "do": "move",
      "id": "chen",
      "to": [
-      410,
+      424.0,
       265.5
      ],
      "time": 1.2,
@@ -12363,14 +12363,14 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.5
+     "seat_sag": 0.528
     },
     {
      "do": "actor",
      "id": "chen",
      "kind": "guest_chen",
      "pos": [
-      410,
+      424.0,
       265.5
      ],
      "facing": -1,
@@ -12421,14 +12421,14 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.5
+     "seat_sag": 0.528
     },
     {
      "do": "actor",
      "id": "chen",
      "kind": "guest_chen",
      "pos": [
-      410,
+      424.0,
       265.5
      ],
      "facing": -1,
@@ -12541,14 +12541,14 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.5
+     "seat_sag": 0.528
     },
     {
      "do": "actor",
      "id": "chen",
      "kind": "guest_chen",
      "pos": [
-      410,
+      424.0,
       265.5
      ],
      "facing": -1,
@@ -12604,14 +12604,14 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.5
+     "seat_sag": 0.528
     },
     {
      "do": "actor",
      "id": "chen",
      "kind": "guest_chen",
      "pos": [
-      410,
+      424.0,
       265.5
      ],
      "facing": -1,
@@ -12905,7 +12905,7 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.5
+     "seat_sag": 0.528
     },
     {
      "do": "actor",
@@ -12920,7 +12920,7 @@
      "weapon": "",
      "speaker": "hong",
      "pose": "idle",
-     "seat_sag": 0.438
+     "seat_sag": 0.432
     },
     {
      "do": "wait",
@@ -12930,7 +12930,7 @@
      "do": "move",
      "id": "hong",
      "to": [
-      410,
+      423.5,
       265.5
      ],
      "time": 1.2,
@@ -13038,14 +13038,14 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.5
+     "seat_sag": 0.528
     },
     {
      "do": "actor",
      "id": "hong",
      "kind": "guest_hong",
      "pos": [
-      410,
+      423.5,
       265.5
      ],
      "facing": -1,
@@ -13055,7 +13055,7 @@
      "pose": "sit",
      "pose_reason": "坐下把想寫給朋友的話說完。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.438
+     "seat_sag": 0.432
     },
     {
      "do": "say",
@@ -13114,14 +13114,14 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.5
+     "seat_sag": 0.528
     },
     {
      "do": "actor",
      "id": "hong",
      "kind": "guest_hong",
      "pos": [
-      410,
+      423.5,
       265.5
      ],
      "facing": -1,
@@ -13131,7 +13131,7 @@
      "pose": "sit",
      "pose_reason": "坐下把想寫給朋友的話說完。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.438
+     "seat_sag": 0.432
     },
     {
      "do": "say",
@@ -13234,14 +13234,14 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.5
+     "seat_sag": 0.528
     },
     {
      "do": "actor",
      "id": "hong",
      "kind": "guest_hong",
      "pos": [
-      410,
+      423.5,
       265.5
      ],
      "facing": -1,
@@ -13251,7 +13251,7 @@
      "pose": "sit",
      "pose_reason": "坐下把想寫給朋友的話說完。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.438
+     "seat_sag": 0.432
     },
     {
      "do": "say",
@@ -13303,14 +13303,14 @@
      "pose": "sit",
      "pose_reason": "坐下陪成年客人談話。",
      "pose_support": "左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。",
-     "seat_sag": 0.5
+     "seat_sag": 0.528
     },
     {
      "do": "actor",
      "id": "hong",
      "kind": "guest_hong",
      "pos": [
-      410,
+      423.5,
       265.5
      ],
      "facing": -1,
@@ -13320,7 +13320,7 @@
      "pose": "sit",
      "pose_reason": "坐下把想寫給朋友的話說完。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.438
+     "seat_sag": 0.432
     },
     {
      "do": "say",

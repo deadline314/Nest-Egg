@@ -417,7 +417,7 @@ func _test_guest_book_stage() -> void:
 		check(actor.get("pose") == ("sit" if seated else "idle"), "%s uses the intended supported posture" % id)
 		check(is_equal_approx(feet.y, 265.5), "%s keeps feet on the room floor" % id)
 		if seated:
-			check(is_equal_approx(float(actor.get("seat_sag", -1)), 0.50), "%s calibrates the seat without moving the floor" % id)
+			check(is_equal_approx(float(actor.get("seat_sag", -1)), 0.528), "%s calibrates the seat without moving the floor" % id)
 			if (steps[-1] as Dictionary).get("do") == "choice":
 				check((steps[-1] as Dictionary).get("default") == "back", "%s can return to Rin or skip without choosing an answer" % id)
 		var issues := StageFitAudit.contact_issues(id, "ch2_guest_book_room", StageLibrary.definition(&"ch2_guest_book_room"), "ali", str(actor.get("pose")), feet, float(actor.get("scale", 1.0)))

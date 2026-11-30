@@ -4756,7 +4756,8 @@
      ],
      "facing": -1,
      "scale": 2.4,
-     "weapon": ""
+     "weapon": "",
+     "seat_sag": 0.456
     },
     {
      "do": "say",

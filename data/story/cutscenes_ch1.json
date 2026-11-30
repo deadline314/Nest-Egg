@@ -24,7 +24,7 @@
         {"do": "scene", "id": "old_k_shop", "pos": [330, 206], "zoom": 1.2, "fade": 1.4},
         {"do": "actor", "id": "rin", "kind": "rin", "pos": [215, 298], "weapon": "", "scale": 2.0, "pose": "crouch"},
         {"do": "actor", "id": "k", "kind": "old_k", "speaker": "old_k", "pos": [330, 298], "facing": -1, "weapon": "", "scale": 2.0, "loop": "stir"},
-        {"do": "actor", "id": "boy", "kind": "wataru", "speaker": "wataru", "portrait": "res://art/portraits/wataru.png", "pos": [520, 290], "facing": -1, "scale": 2.0, "pose": "sit", "loop": "pull_blanket"},
+        {"do": "actor", "id": "boy", "kind": "wataru", "speaker": "wataru", "portrait": "res://art/portraits/wataru.png", "pos": [520, 290], "facing": -1, "scale": 2.0, "pose": "sit", "loop": "pull_blanket", "seat_sag": 0.602},
         {"do": "say", "speaker": "system", "text": "天穹氣象台提醒您：今晚降雨持續。凌晨三點十二分起暫停降雨約一分鐘，系統例行校正。", "auto": 3.5},
         {"do": "camera", "pos": [330, 236], "zoom": 1.4, "time": 1.6},
         {"do": "sfx", "id": "pickup", "volume": -10},

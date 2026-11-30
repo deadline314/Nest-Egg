@@ -1,0 +1,128 @@
+class_name CutsceneSeat
+extends RefCounted
+## 坐姿的接觸量測（NE-530）：演員擺好坐姿以後，臀部（骨盆零件最低的可見點）是否落在舞台登記的座位頂面上、腳底是否踩到地。
+## 過場檢查（CutsceneChecker.seat_problems）與總檢工具共用這一套量法，量的是實際擺出來的骨架，不是演員原點。
+## 座位是舞台檔 furniture 裡 StageFitAudit 認定的座位種類，rect 的 y 是頂面（坐的那一面）。
+
+## 臀部離座面最多差這麼多（舞台像素）才算坐在上面。
+const SURFACE_TOLERANCE := 0.5
+## 臀部要落在座面裡、離前後緣至少這麼多（舞台像素）；坐在前緣外的空氣上會被抓到。
+const EDGE_INSET := 2.0
+## 有椅背的座位（furniture 的 back_x＝椅背前緣的舞台 x）：臀部後緣離椅背最多這麼多（舞台像素），坐在前緣、背離椅背很遠會被抓到。
+const BACK_GAP := 3.0
+## 腳底離地面最多高這麼多才算踩地；座位比小腿高時（furniture 的 high）腳懸空，但要是彎膝坐姿的腿。
+const FOOT_TOLERANCE := 1.5
+## 腳的貼圖矩形下緣含透明邊，看起來踩地時矩形會比地面低一點；低於地面超過這麼多才算陷地。
+const FOOT_SINK_TOLERANCE := 2.0
+## 坐著的大腿至少要往前彎這麼多（弧度，大腿和軀幹的夾角從站直的 0 起算）才算坐姿的腿。
+const KNEE_MIN_BEND := 0.9
+
+
+## 擺好坐姿的演員（已在場景樹裡、已經更新過姿勢）在 holder 座標系的量測：
+## {ok, contact: Vector2 臀部最低點, sole_y, thigh_bend}。量不到（沒有骨架或沒有骨盆零件）時 ok 為 false。
+static func measure(actor: CutsceneActor, holder: Node2D) -> Dictionary:
+	if actor == null or actor.rig == null:
+		return {"ok": false}
+	# 骨盆可能有坐姿專用的零件（pelvis_sit）、外加的裝甲（armor_pelvis）或受損版本，取所有看得到、名稱含 pelvis 的零件裡最低的點。
+	var contact := Vector2(0.0, -INF)
+	var parts: Variant = actor.rig.get("_parts")
+	for part: Variant in parts if parts is Array else []:
+		if part is Node2D and (part as Node2D).is_visible_in_tree() and String((part as Node2D).name).contains("pelvis"):
+			var point := _lowest(part as Node2D, holder)
+			if point.is_finite() and point.y > contact.y:
+				contact = point
+	if contact.y == -INF:
+		return {"ok": false}
+	# 臀部的後緣：骨盆零件在背對那一側最外面的點（有椅背的座位要靠到椅背）。
+	var span := Vector2(INF, -INF)
+	for part: Variant in parts if parts is Array else []:
+		if part is Node2D and (part as Node2D).is_visible_in_tree() and String((part as Node2D).name).contains("pelvis"):
+			for point in _points(part as Node2D, holder):
+				span = Vector2(minf(span.x, point.x), maxf(span.y, point.x))
+	var rear := span.x if actor.facing >= 0 else span.y
+	var sole := Vector2(0.0, -INF)
+	for part: Variant in parts if parts is Array else []:
+		if part is Node2D and (part as Node2D).is_visible_in_tree() and String((part as Node2D).name).begins_with("foot"):
+			var point := _lowest(part as Node2D, holder)
+			if point.is_finite() and point.y > sole.y:
+				sole = point
+	var bend := 0.0
+	for bone_name: StringName in [&"leg_front_upper", &"leg_back_upper"]:
+		var bone := actor.rig.bone(bone_name)
+		if bone != null:
+			bend = maxf(bend, absf(bone.rotation))
+	var hip := actor.rig.bone(&"hip")
+	var hip_x := holder.to_local(hip.global_position).x if hip != null else contact.x
+	return {"ok": true, "contact": contact, "rear_x": rear, "hip_x": hip_x, "facing": actor.facing, "sole_y": sole.y, "thigh_bend": bend}
+
+
+## 舞台定義裡、臀部最低點所在 x 的座位；沒有回傳空字典。
+static func seat_under(definition: Dictionary, x: float) -> Dictionary:
+	var kinds: Array = StageFitAudit.table().get("seat_kinds", [])
+	var best: Dictionary = {}
+	var best_gap := INF
+	for item: Variant in definition.get("furniture", []):
+		var rect := StageFitAudit.furniture_rect(item)
+		if rect == Rect2() or not kinds.has(str((item as Dictionary).get("kind", ""))):
+			continue
+		var gap := 0.0 if x >= rect.position.x and x <= rect.end.x else minf(absf(x - rect.position.x), absf(x - rect.end.x))
+		if gap < best_gap:
+			best_gap = gap
+			best = item
+	return best
+
+
+## 這一筆量測的問題（空字串＝坐得好）。floor_y 是腳該踩的地方（舞台地面線或腳踏；NAN＝不檢查腳）。
+static func problem(measured: Dictionary, definition: Dictionary, floor_y: float) -> String:
+	if not bool(measured.get("ok", false)):
+		return "量不到骨盆零件（沒有骨架或零件），無法確認是否坐在座位上"
+	var contact: Vector2 = measured["contact"]
+	var seat := seat_under(definition, contact.x)
+	if seat.is_empty():
+		return "臀部在 (%.1f, %.1f)，舞台沒有登記座位" % [contact.x, contact.y]
+	var rect := StageFitAudit.furniture_rect(seat)
+	# 有椅背的座位：臀部本來就貼著椅背那一側，由下面的椅背距離檢查；沒有椅背的座位要離前後緣都有一點距離。
+	if not seat.has("back_x") and (contact.x < rect.position.x + EDGE_INSET or contact.x > rect.end.x - EDGE_INSET) 			or seat.has("back_x") and (contact.x < rect.position.x - EDGE_INSET or contact.x > rect.end.x + EDGE_INSET):
+		return "臀部在 x=%.1f，座位「%s」的座面是 x %.1f～%.1f：坐在座面外" % [contact.x, seat.get("id", ""), rect.position.x, rect.end.x]
+	if seat.has("back_x"):
+		var rear := float(measured.get("rear_x", contact.x))
+		var back := float(seat["back_x"])
+		if absf(rear - back) > BACK_GAP:
+			return "臀部後緣在 x=%.1f，座位「%s」的椅背在 x=%.1f（差 %.1f）：%s" % [rear, seat.get("id", ""), back, absf(rear - back), "坐在座位前段，背離椅背太遠" if absf(rear - back) > 0.0 else ""]
+	if absf(contact.y - rect.position.y) > SURFACE_TOLERANCE:
+		return "臀部在 y=%.1f，座位「%s」的座面在 y=%.1f（差 %.1f）：%s" % [contact.y, seat.get("id", ""), rect.position.y, contact.y - rect.position.y, "浮在座面上方" if contact.y < rect.position.y else "陷進座位"]
+	if float(measured.get("thigh_bend", 0.0)) < KNEE_MIN_BEND:
+		return "大腿只往前彎 %.2f 弧度，不是坐姿的腿" % float(measured["thigh_bend"])
+	if is_finite(floor_y):
+		var gap := floor_y - float(measured["sole_y"])
+		if gap < -FOOT_SINK_TOLERANCE:
+			return "腳底在地面下 %.1f 像素" % -gap
+		if gap > FOOT_TOLERANCE and rect.position.y < floor_y - 1.0 and gap > (floor_y - rect.position.y) * 0.5 and not bool(seat.get("high", false)):
+			return "腳離地 %.1f 像素（座位不高，腳應該踩地）" % gap
+	return ""
+
+
+## node 可見部分最低的點（holder 座標）。
+static func _lowest(node: Node2D, holder: Node2D) -> Vector2:
+	var best := Vector2(0.0, -INF)
+	for point in _points(node, holder):
+		if point.y > best.y:
+			best = point
+	return best if best.y > -INF else Vector2.INF
+
+
+## node 可見外形的點（holder 座標）；網格用變形後的頂點，Sprite 用貼圖矩形。
+static func _points(node: Node2D, holder: Node2D) -> PackedVector2Array:
+	var result := PackedVector2Array()
+	if node == null or not is_instance_valid(node):
+		return result
+	var to_holder := holder.get_global_transform().affine_inverse() * node.get_global_transform()
+	var local := PackedVector2Array()
+	if node is RigPartMesh:
+		local = (node as RigPartMesh).deformed_vertices()
+	elif node is Sprite2D and (node as Sprite2D).texture != null:
+		var rect := (node as Sprite2D).get_rect()
+		local = PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)])
+	for point in local:
+		result.append(to_holder * point)
+	return result

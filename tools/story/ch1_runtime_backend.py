@@ -472,6 +472,7 @@ STAGED_TALKS = {
         },
         # Same measured bench and table geometry as the stage builder.
         "seated": {"from": ("ch1_t_supper_stay_meal", "ch1_t_supper_stay_address"), "x": meal_staging.RIN_X, "seat_y": meal_staging.SEAT_Y,
+                   "seat_sag": 0.634,  # NE-530：臀部落在長凳座面上（seat_contact_scan --solve 量測）
                    "reason": "留下來吃阿梨請的麵，坐在攤前的長凳上。",
                    "support": f"麵攤長凳座面：舞台 x={meal_staging.BENCH_X}～{meal_staging.BENCH_X + meal_staging.BENCH_WIDTH}、y={meal_staging.SEAT_Y}（舞台 furniture 的 stool）；腳底由 sit_y 量測。"},
     },
@@ -557,7 +558,7 @@ def _stage_talks(scenes):
                 if sit and actor_id == "rin":
                     cast.append(legacy.actor(actor_id, kind, seated["x"], legacy.sit_y(stage_id, "rin", seated["seat_y"]), facing,
                                              scale=scale, speaker=actor_id, pose="sit",
-                                             pose_reason=seated["reason"], pose_support=seated["support"]))
+                                             pose_reason=seated["reason"], pose_support=seated["support"], seat_sag=seated.get("seat_sag")))
                 else:
                     cast.append(legacy.actor(actor_id, kind, ax, floor, facing, scale=scale, speaker=actor_id))
             # 動作接在台詞之後、選擇之前：先把話說完再遞東西，做完回到原位，接續的段落站位一致。
