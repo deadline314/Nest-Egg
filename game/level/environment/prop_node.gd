@@ -17,6 +17,8 @@ static var _sway_materials: Dictionary[Vector3, ShaderMaterial] = {}
 ## 螢幕掃描強度 → 共用材質。
 static var _scan_materials: Dictionary[float, ShaderMaterial] = {}
 static var _ripple_material: ShaderMaterial
+## 水窪漣漪跟著雨勢（BG-104，RainLayer 每影格設定；0＝不下雨，水面靜止）。
+static var _puddle_rain := 0.0
 
 var data: PropData
 var flip := false
@@ -70,6 +72,7 @@ func _ready() -> void:
 		else:
 			push_warning("[PropNode] %s 蒸汽散布無效，使用預設 2" % data.id)
 		_add_steam_gate()
+	RainShelter.attach_to_prop(self, data.id, size, flip)
 	if data.has_local_flow():
 		if data.local_flow_valid() and ResourceLoader.exists(data.texture):
 			var flow := LOCAL_FLOW.new()
@@ -112,7 +115,22 @@ static func ripple_material() -> ShaderMaterial:
 	if _ripple_material == null:
 		_ripple_material = ShaderMaterial.new()
 		_ripple_material.shader = RIPPLE_SHADER
+		_ripple_material.set_shader_parameter(&"rain", _puddle_rain)
 	return _ripple_material
+
+
+## 水窪漣漪的雨勢（相對中雨，0＝靜止）。只有值變了才更新共用材質。
+static func set_puddle_rain(amount: float) -> void:
+	amount = clampf(amount, 0.0, 1.6) if is_finite(amount) else 0.0
+	if is_equal_approx(amount, _puddle_rain):
+		return
+	_puddle_rain = amount
+	if _ripple_material != null:
+		_ripple_material.set_shader_parameter(&"rain", amount)
+
+
+static func puddle_rain() -> float:
+	return _puddle_rain
 
 
 static func _scan_material(strength: float) -> ShaderMaterial:

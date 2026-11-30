@@ -30,6 +30,7 @@ const SCENARIOS := {
 	"backdrop_drift": "res://tools/scenarios/backdrop_drift_scenario.gd",
 	"lightning": "res://tools/scenarios/lightning_scenario.gd",
 	"rain_look": "res://tools/scenarios/rain_look_scenario.gd",
+	"rain_contact": "res://tools/scenarios/rain_contact_scenario.gd",
 	"ui_motion": "res://tools/scenarios/ui_motion_scenario.gd",
 	"presentation": "res://tools/scenarios/presentation_scenario.gd",
 	"presentation_audit": "res://tools/scenarios/presentation_audit_scenario.gd",

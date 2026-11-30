@@ -24,6 +24,9 @@ uniform float player_radius = 48.0;
 uniform float ripple_time = 0.0; // 0 = 這一層不畫漣漪
 uniform float ripple_radius = 5.0;
 uniform float ripple_alpha = 0.22;
+// 會動的擋雨面與水面（BG-104）：(左, 右, 頂邊 y, 種類)，種類 0＝擋雨（棚子、傘，雨停在頂上、不畫漣漪），1＝水面（畫漣漪）。
+uniform vec4 stops[16];
+uniform int stop_count = 0;
 
 varying vec2 v_uv;
 varying float v_alpha;
@@ -51,6 +54,17 @@ void vertex() {
 	vec2 shift = vec2(drift, clock) * drop_speed;
 	vec2 head = view_origin + mod(start + shift - view_origin, tile);
 	float surface = surface_at(head.x);
+	bool sheltered = false;
+	for (int i = 0; i < 16; i++) {
+		if (i >= stop_count) {
+			break;
+		}
+		vec4 stop = stops[i];
+		if (head.x >= stop.x && head.x <= stop.y && stop.z < surface) {
+			surface = stop.z;
+			sheltered = stop.w < 0.5;
+		}
+	}
 	float near = mix(player_dim, 1.0, smoothstep(player_radius * 0.5, player_radius, distance(head, player_position)));
 	v_uv = UV;
 	v_ripple = -1.0;
@@ -59,7 +73,7 @@ void vertex() {
 	v_alpha = alpha * bright * near * min(1.0, width / 0.75) * clamp(sqrt(seed.w), 0.8, 1.15);
 	if (head.y > surface) {
 		float age = (head.y - surface) / drop_speed;
-		if (ripple_time > 0.0 && age < ripple_time) {
+		if (ripple_time > 0.0 && age < ripple_time && !sheltered) {
 			float t = age / ripple_time;
 			float radius = 1.5 + ripple_radius * t;
 			v_ripple = t;
