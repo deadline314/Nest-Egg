@@ -861,7 +861,7 @@
 		"res://data/levels/ch1_street.tres": {
 			"layout": "res://data/levels/ch1_street_map.json",
 			"level_sha256": "0ac76b39baca0c8b3e4431497864125f3853b2e9da65413ed281736d1bfa8107",
-			"layout_sha256": "653d0f39117c9b15b55c758741c4443241020d4c9162cb134df98426adfc1f5e",
+			"layout_sha256": "e680a6e40299811e597b6ace3881c1a25c4a8030d796b4a395e9fb8a74905511",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__fish_cart.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__fish_cart_n.png": false,

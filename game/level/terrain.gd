@@ -64,17 +64,33 @@ func build(layout: LevelLayout, theme: EnvironmentTheme = null, regions: Array[D
 
 ## position（世界座標）所在位置的地形材質 id；沒有環境主題或沒有材質時回傳空字串。腳步聲依此選擇地面種類。
 func material_id_at(position: Vector2) -> StringName:
+	var material := material_at(position)
+	return material.id if material != null else &""
+
+
+## position（世界座標）所在位置的地形材質（覆蓋區優先，其次是區段的材質）；沒有時回傳 null。可破壞的牆用它和周圍的地形同材質（BG-85）。
+func material_at(position: Vector2) -> TerrainMaterialData:
 	if _tile <= 0:
-		return &""
+		return null
 	var cell := Vector2i(int(floor(position.x / _tile)), int(floor(position.y / _tile)))
 	for region in _regions:
 		if (region["rect"] as Rect2i).has_point(cell) and region["material"] != null:
-			return (region["material"] as TerrainMaterialData).id
+			return region["material"]
 	if _theme != null:
 		var zone := _theme.zone_at(cell.x)
 		if zone != null and zone.material != null:
-			return zone.material.id
-	return &""
+			return zone.material
+	return null
+
+
+## 這一格是不是實心地形（可破壞的牆判斷有沒有接到天花板、左右有沒有貼著牆）。
+func is_solid_cell(cell: Vector2i) -> bool:
+	return _layout != null and _is_solid(cell.x, cell.y)
+
+
+## 地形材質本體貼圖（和地形畫的是同一張、同一份快取）；畫的節點要自己留著這個參考（BG-32）。
+func body_texture(material: TerrainMaterialData) -> Texture2D:
+	return _material_texture(material.body) if material != null else null
 
 
 func _make_shape(rect: Rect2, one_way: bool) -> CollisionShape2D:

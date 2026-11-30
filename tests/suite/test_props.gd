@@ -223,8 +223,10 @@ func _test_breakable_cues() -> void:
 			looks.append(BreakableLook.build(size, wall, Vector2i(7, 3), stage))
 		var marks := looks[0].marks()
 		check(marks["crack"] and marks["crumbs"] and marks["chips"], "breakable %s carries all three cues: %s" % [file, marks])
-		var reach: Array = looks.map(func(l: BreakableLook) -> float: return l.cracks[0][l.cracks[0].size() - 1].y)
+		var reach: Array = looks.map(func(l: BreakableLook) -> float: return l.crack_length())
 		check(reach[1] > reach[0] and reach[2] > reach[1] and looks[1].cracks.size() > looks[0].cracks.size(), "breakable %s cracks grow with damage: %s" % [file, reach])
+		var main := looks[2].crack_widths[0]
+		check(main.x <= 1.0 and main.y < main.x and looks[2].crack_widths.back().x <= BreakableLook.HAIR_WIDTH + 0.01, "breakable %s cracks are thin, taper and branch into hairlines" % file)
 		if wall:
 			check(looks[0].holes.is_empty() and looks[2].holes.size() == 2, "wall %s only shows light through missing blocks when failing" % file)
 	check(checked >= 5, "every breakable data file is checked (%d)" % checked)
@@ -246,6 +248,18 @@ func _test_breakable_cues() -> void:
 			if file.ends_with(".tres") and (file.contains("crack") or file.contains("breakable") or file.contains("breach")):
 				misleading.append(pack + "/" + file)
 	check(misleading.is_empty(), "no scenery prop is named like a breakable: %s" % [misleading])
+	# 任意寬高、接天花板（BG-85）：接天花板的牆頂端不缺角（缺角在露在外面的一側），打破後天花板也垂下一截；兩側都貼牆時缺角在補板上。
+	for size in [Vector2(16, 160), Vector2(48, 96), Vector2(32, 32)]:
+		var sealed := BreakableLook.build(size, true, Vector2i(3, 9), 0, {"ceiling": true, "left": false, "right": true}, "bead", 4)
+		var top_chip := false
+		for point in sealed.chips[0]:
+			top_chip = top_chip or point.y <= -size.y + 0.01
+		check(sealed.marks().values().all(func(v: bool) -> bool: return v) and not top_chip and sealed.chips[0][0].x <= -size.x * 0.5 + 0.01,
+			"a %s wall sealing to the ceiling keeps all cues and chips its open side" % size)
+		check(sealed.fasteners.size() == 4 and sealed.patch_rect().size.y >= minf(24.0, size.y - 8.0) - 0.01, "a welded patch has its four rivets and a usable height (%s)" % size)
+		var walled := BreakableLook.build(size, true, Vector2i(3, 9), 0, {"ceiling": true, "left": true, "right": true})
+		check(walled.marks()["chips"], "a wall boxed in on all sides still shows a chipped corner on its patch (%s)" % size)
+		check(not BreakableLook.remains(size, true, Vector2i(3, 9), {"ceiling": true}).stub_top.is_empty(), "a broken ceiling-high wall leaves a stub hanging from the ceiling (%s)" % size)
 	var remains := BreakableLook.remains(Vector2(16, 48), true, Vector2i.ZERO)
 	var tallest := 0.0
 	for point in remains.stub:

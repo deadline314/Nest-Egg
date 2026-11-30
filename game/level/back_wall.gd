@@ -37,6 +37,29 @@ var _glow: _FacadeGlow
 var _held: Dictionary[String, Texture2D] = {}
 
 
+## 地圖指定要畫成室內牆的區域（世界座標）：挖進實心地形裡的房間（例如路障高台裡的秘密房），後面不該看到街景的立面（BG-85）。
+## 關卡在 setup 之前設定；畫在立面與窗光的上面。
+var interior_rects: Array[Rect2] = []
+
+
+## 地圖 JSON 的 interior_backs（[[x0, x1, y0, y1], ...]，格座標、含兩端）換成世界座標；格式不對的略過並記錄是哪一筆。
+static func interior_from_layout(raw: Variant, tile: int, where: String) -> Array[Rect2]:
+	var rects: Array[Rect2] = []
+	if raw == null:
+		return rects
+	if not raw is Array:
+		push_warning("[BackWall] %s 的 interior_backs 不是陣列，已略過。" % where)
+		return rects
+	for entry in raw:
+		if entry is Array and entry.size() == 4:
+			var x0 := int(entry[0])
+			var y0 := int(entry[2])
+			rects.append(Rect2(x0 * tile, y0 * tile, (int(entry[1]) - x0 + 1) * tile, (int(entry[3]) - y0 + 1) * tile))
+		else:
+			push_warning("[BackWall] %s 的 interior_backs 有一筆格式不對（要 [x0, x1, y0, y1]），已略過：%s" % [where, entry])
+	return rects
+
+
 func setup(layout: LevelLayout, p_seed := 1, theme: EnvironmentTheme = null) -> void:
 	_tile = layout.tile_size
 	_seed = p_seed
@@ -62,6 +85,11 @@ func setup(layout: LevelLayout, p_seed := 1, theme: EnvironmentTheme = null) -> 
 		add_child(glow)
 		glow.build_chunks(Rect2(Vector2.ZERO, size))
 		_glow = glow
+	if not interior_rects.is_empty():
+		var inside := _InteriorBacks.new()
+		inside.name = "InteriorBacks"
+		inside.walls = self
+		add_child(inside)
 
 
 ## 有主光的區段（BG-69）：立面的窗光往主光色靠（amount 0~1），只留少數幾扇原色當點綴。
@@ -197,3 +225,28 @@ class _FacadeGlow:
 				var glow := walls._optional(FacadeData.glow_path(str(module["path"])))
 				if glow != null:
 					canvas.draw_texture_rect(glow, area, false, LightKit.glow(Color.WHITE, 1.25))
+
+
+## 挖進地形裡的房間的室內牆：區段的室內貼圖（沒有就用室內牆的顏色加接縫），上緣一條陰影（天花板壓下來）。
+class _InteriorBacks:
+	extends Node2D
+
+	var walls: BackWall
+	var _textures: Array[Texture2D] = []
+
+	func _draw() -> void:
+		for rect in walls.interior_rects:
+			var zone := walls._zone_of_col(int(rect.position.x / (walls._tile * PANEL_TILES)))
+			if zone != null and not zone.interior.is_empty():
+				var texture := walls._lit(zone.interior, Vector2i(256, 256))
+				_textures.append(texture)
+				var scale := float(zone.interior_scale)
+				draw_texture_rect_region(texture, rect, Rect2(rect.position * scale, rect.size * scale))
+			else:
+				draw_rect(rect, WALL_COLOR)
+				var x := rect.position.x
+				while x < rect.end.x:
+					draw_line(Vector2(x, rect.position.y), Vector2(x, rect.end.y), SEAM_COLOR, 1.0)
+					x += walls._tile * 2.0
+			draw_rect(rect, Color(0, 0, 0, 0.18))
+			draw_rect(Rect2(rect.position, Vector2(rect.size.x, 4.0)), Color(0, 0, 0, 0.3))

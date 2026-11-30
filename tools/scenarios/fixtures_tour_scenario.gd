@@ -119,7 +119,8 @@ func _targets(kinds: Array) -> Array:
 func _describe(node: Node) -> Dictionary:
 	if node is Breakable and (node as Breakable).data != null:
 		var b := node as Breakable
-		return {"kind": "breakable", "center": b.world_center(), "half_width": b.size_px.x * 0.5, "label": String(b.data.id)}
+		# 高的牆（接天花板）把鏡頭對在人的高度：補過的那一塊與裂縫在那裡。
+		return {"kind": "breakable", "center": b.global_position + Vector2(0, -minf(b.size_px.y, 72.0) * 0.55), "half_width": b.size_px.x * 0.5, "label": String(b.data.id)}
 	if node is Gate and (node as Gate).data != null and node.visible:
 		var g := node as Gate
 		return {"kind": "latch" if g.data.is_latch_door() else "gate", "center": g.global_position + Vector2(0, -g._size.y * 0.5), "half_width": g._size.x * 0.5, "label": String(g.data.id)}

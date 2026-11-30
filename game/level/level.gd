@@ -257,6 +257,7 @@ func _build_entry() -> void:
 
 	var back_wall := BackWall.new()
 	_world.add_child(back_wall)
+	back_wall.interior_rects = BackWall.interior_from_layout(data.load_layout_value("interior_backs"), _layout.tile_size, "%s（%s）" % [data.id, data.layout_path])
 	back_wall.setup(_layout, hash(data.id), data.environment)
 	_scenery_walls = back_wall.geometry
 	_back_wall = back_wall
