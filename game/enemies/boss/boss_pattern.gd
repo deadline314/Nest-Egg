@@ -220,12 +220,14 @@ func _read_moves(source: Variant, where: String) -> void:
 				"repeat": bool((entry as Dictionary).get("repeat", false)),
 				"pose_windup": StringName(str((entry as Dictionary).get("pose_windup", ""))),
 				"pose_act": StringName(str((entry as Dictionary).get("pose_act", ""))),
+				# 收招時的姿勢（NE-532：吠叫往前推再收回、發射後坐）；空白＝用 poses 的 recover。
+				"pose_recover": StringName(str((entry as Dictionary).get("pose_recover", ""))),
 				"params": params if params is Dictionary else {},
 			}
 	if moves.is_empty():
 		_error(where, "沒有可用的招式，改用安全預設（點射）")
 		moves[FALLBACK_MOVE] = {"kind": &"burst", "telegraph": 0.7, "recover": 0.4, "weight": 1.0, "repeat": true,
-				"pose_windup": &"", "pose_act": &"", "params": {}}
+				"pose_windup": &"", "pose_act": &"", "pose_recover": &"", "params": {}}
 
 
 func _read_phase_list(source: Variant, where: String, label: String) -> Array[Dictionary]:

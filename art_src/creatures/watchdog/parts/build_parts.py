@@ -98,29 +98,129 @@ def leg_parts(design: np.ndarray, mask: np.ndarray, chain: list) -> dict:
 
 
 def states() -> dict:
-    """每個狀態的姿勢（角度是弧度，正的是順時針；腿往下垂，所以負的往前擺）。狀態名稱對應看門狗的行為狀態。"""
-    def ch(part, prop, base=0.0, amp=0.0, freq=1.0):
-        return {"part": part, "prop": prop, "base": base, "amp": amp, "freq": freq}
+    """每個狀態的姿勢（角度是弧度，正的是順時針；腿往下垂，所以負的往前擺）。狀態名稱對應看門狗的行為狀態。
+    NE-532 起有四足動作層（motion()）：plant 是腳要不要踩地（1＝用 IK 踩實，身體壓低、轉動時腿自己彎），
+    stance 是腳相對站姿的前後位移；chest／hip 是脊椎的兩根虛擬骨頭（胸、臀），可以各自起伏與轉動。
+    不再用身體的縮放（sx／sy）：會連腿一起拉長縮短。"""
+    def ch(part, prop, base=0.0, amp=0.0, freq=1.0, phase=0.0):
+        c = {"part": part, "prop": prop, "base": base, "amp": amp, "freq": freq}
+        if phase:
+            c["phase"] = phase
+        return c
+    def kc(part, prop, keys, amp=0.0, freq=1.0):
+        c = {"part": part, "prop": prop, "base": 0.0, "amp": amp, "freq": freq, "keys": keys}
+        return c
+    breathe = [ch("chest", "y", 0.0, 0.35, 0.31), ch("hip", "y", 0.0, 0.15, 0.31, 0.9)]
     return {
-        "idle": {"root": {"bob_amp": 0.25, "bob_freq": 0.5}, "channels": [ch("head", "rot", 0.0, 0.03, 0.3), ch("tail", "rot", 0.0, 0.12, 0.8), ch("body", "sy", 0.0, 0.008, 0.5)]},
-        "dormant": {"root": {"bob_amp": 0.12, "bob_freq": 0.25}, "channels": [ch("head", "rot", 0.5, 0.01, 0.25), ch("tail", "rot", 0.45, 0.0, 1.0), ch("turret", "rot", 0.35, 0.0, 1.0)]},
-        "intro": {"root": {"bob_amp": 0.4, "bob_freq": 2.0}, "channels": [ch("head", "rot", -0.18, 0.06, 3.0), ch("tail", "rot", -0.2, 0.3, 4.0), ch("body", "sx", 0.02, 0.01, 3.0)]},
-        "burst_windup": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [ch("body", "x", -1.5), ch("head", "rot", 0.14), ch("tail", "rot", -0.4, 0.04, 9.0), ch("front_upper", "rot", -0.1), ch("far_front_upper", "rot", -0.1)]},
-        "burst": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [ch("body", "x", -1.0, 0.5, 14.0), ch("head", "rot", 0.12), ch("tail", "rot", -0.4, 0.06, 12.0)]},
-        "leap_windup": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [ch("body", "sy", -0.08), ch("body", "y", 3.0), ch("head", "rot", 0.2), ch("tail", "rot", -0.5, 0.05, 10.0)]},
-        "leap": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [ch("body", "rot", -0.18), ch("body", "sx", 0.05), ch("head", "rot", 0.1), ch("tail", "rot", 0.5),
-                                                                       ch("front_upper", "rot", -0.38), ch("far_front_upper", "rot", -0.46), ch("front_lower", "rot", 0.35), ch("far_front_lower", "rot", 0.35),
-                                                                       ch("rear_thigh", "rot", 0.4), ch("far_rear_thigh", "rot", 0.32), ch("rear_meta", "rot", 0.3), ch("far_rear_meta", "rot", 0.3)]},
-        "fan_windup": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [ch("head", "rot", -0.32, 0.03, 8.0), ch("tail", "rot", -0.6, 0.05, 10.0), ch("body", "sy", 0.0, 0.012, 8.0)]},
-        "phase_shift": {"root": {"bob_amp": 0.3, "bob_freq": 6.0}, "channels": [ch("body", "x", 0.0, 0.8, 16.0), ch("head", "rot", -0.1, 0.2, 6.0), ch("tail", "rot", 0.0, 0.5, 7.0)]},
-        # 撞暈／被貨箱砸中（NE-483）：頭垂下來慢慢晃、尾巴與砲塔垮著、身體左右晃；腿只張開一點，四掌仍貼地。
-        "dazed": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [ch("body", "x", 0.0, 0.7, 1.3), ch("head", "rot", 0.42, 0.12, 1.6), ch("tail", "rot", 0.5, 0.06, 1.1),
-                                                                         ch("turret", "rot", 0.3, 0.04, 1.3), ch("front_upper", "rot", -0.06), ch("far_front_upper", "rot", 0.05),
-                                                                         ch("rear_thigh", "rot", 0.05), ch("far_rear_thigh", "rot", -0.05)]},
-        # 扯斷鍊子前（NE-483）：前腳往前撐、後腳往後蹬、頭往前伸、尾巴繃直，全身細細發抖。
-        "strain": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [ch("body", "x", 0.0, 0.5, 18.0), ch("body", "rot", -0.06), ch("head", "rot", -0.16, 0.03, 9.0), ch("tail", "rot", -0.35, 0.04, 11.0),
-                                                                          ch("front_upper", "rot", -0.22), ch("far_front_upper", "rot", -0.22), ch("front_lower", "rot", 0.12), ch("far_front_lower", "rot", 0.12),
-                                                                          ch("rear_thigh", "rot", 0.2), ch("far_rear_thigh", "rot", 0.2), ch("rear_shank", "rot", -0.1), ch("far_rear_shank", "rot", -0.1)]},
+        # 待機：胸口呼吸（約 3.2 秒一次）、臀晚半拍；頭慢慢看、尾巴慢搖；各週期互質不同步。
+        "idle": {"root": {"bob_amp": 0.0, "bob_freq": 0.5}, "channels": breathe + [ch("head", "rot", 0.0, 0.035, 0.23), ch("tail", "rot", 0.0, 0.12, 0.71), ch("turret", "rot", 0.0, 0.015, 0.17)]},
+        # 睡著：趴下（胸臀放低到腿收起）、頭垂到前腳上、尾巴貼地；呼吸更慢。
+        "dormant": {"root": {"bob_amp": 0.0, "bob_freq": 0.25}, "stance": {"front": [4.0, 0.0], "rear": [-2.0, 0.0]},
+                    "channels": [ch("chest", "y", 15.0, 0.4, 0.2), ch("hip", "y", 14.0, 0.2, 0.2, 0.9), ch("chest", "rot", 0.06), ch("head", "rot", 0.55, 0.01, 0.25),
+                                 ch("tail", "rot", 0.55), ch("turret", "rot", 0.3)]},
+        # 被叫醒（登場 1 秒）：頭抬起看人、站直、尾巴豎起快搖。
+        "intro": {"root": {"bob_amp": 0.0, "bob_freq": 2.0}, "channels": [ch("chest", "y", -0.8), ch("head", "rot", -0.2, 0.05, 2.7), ch("tail", "rot", -0.25, 0.25, 3.7)]},
+        # 點射預兆：重心往後坐、肩部打開、頭微低對準；開火時後坐。
+        "burst_windup": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "stance": {"front": [2.0, 0.0], "rear": [0.0, 0.0]},
+                         "channels": [ch("chest", "x", -1.5), ch("chest", "y", 0.8), ch("hip", "y", 1.5), ch("head", "rot", 0.12), ch("tail", "rot", -0.35, 0.04, 9.0)]},
+        "burst": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "stance": {"front": [2.0, 0.0], "rear": [0.0, 0.0]},
+                  "channels": [ch("chest", "x", -1.8, 0.6, 14.0), ch("chest", "y", 0.8), ch("hip", "y", 1.5), ch("head", "rot", 0.1), ch("tail", "rot", -0.35, 0.06, 12.0)]},
+        # 撲咬／衝撞／跳壓的預兆：前低後高的反面——後腳蹲下蓄力、胸壓低、頭對準目標、尾巴繃直。
+        "leap_windup": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "stance": {"front": [3.0, 0.0], "rear": [2.0, 0.0]},
+                        "channels": [ch("chest", "y", 3.5), ch("hip", "y", 5.0), ch("chest", "rot", 0.06), ch("hip", "rot", -0.05), ch("head", "rot", 0.22),
+                                     ch("tail", "rot", -0.5, 0.05, 10.0)]},
+        # 奔跑（撲咬、衝撞的出招）：脊椎由奔跑步態伸縮，頭壓低向前、尾巴往後拉。
+        "run": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [ch("chest", "y", 1.5), ch("chest", "rot", 0.04), ch("head", "rot", 0.18), ch("tail", "rot", 0.35)]},
+        # 跳壓的空中：全身伸展、前腳往前伸、後腳往後蹬直（腳不踩地）。
+        "leap": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "plant": 0.0,
+                 "channels": [ch("chest", "rot", -0.14), ch("hip", "rot", 0.1), ch("head", "rot", 0.1), ch("tail", "rot", 0.5),
+                              ch("front_upper", "rot", -0.5), ch("far_front_upper", "rot", -0.58), ch("front_lower", "rot", 0.25), ch("far_front_lower", "rot", 0.25),
+                              ch("rear_thigh", "rot", 0.45), ch("far_rear_thigh", "rot", 0.38), ch("rear_shank", "rot", -0.15), ch("far_rear_shank", "rot", -0.15),
+                              ch("rear_meta", "rot", 0.35), ch("far_rear_meta", "rot", 0.35)]},
+        # 吠叫／叫飛彈的預兆：吸氣——胸抬起、前腳撐直、頭往後收再往前推，尾巴繃起抖。
+        "fan_windup": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "stance": {"front": [2.5, 0.0], "rear": [-1.0, 0.0]},
+                       "channels": [ch("chest", "y", -1.6, 0.25, 7.0), ch("chest", "rot", -0.07), ch("hip", "y", 0.6), ch("head", "rot", -0.3, 0.04, 8.0),
+                                    ch("tail", "rot", -0.6, 0.05, 10.0)]},
+        # 階段轉換（砲塔炸掉）：被震得重心不穩，胸左右晃、頭甩。
+        "phase_shift": {"root": {"bob_amp": 0.0, "bob_freq": 6.0}, "channels": [ch("chest", "x", 0.0, 0.8, 9.0), ch("chest", "y", 1.0, 0.4, 5.0), ch("hip", "y", 0.5, 0.3, 5.0, 0.5),
+                                                                                ch("head", "rot", -0.1, 0.18, 5.3), ch("tail", "rot", 0.0, 0.45, 6.7)]},
+        # 撞暈／被貨箱砸中：胸垂低、頭垂下慢慢晃、前腳往兩邊撐開才站得住、尾巴與砲塔垮著。
+        "dazed": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "stance": {"front": [4.0, 0.0], "rear": [-2.0, 0.0]},
+                  "channels": [ch("chest", "y", 4.5, 0.8, 0.9), ch("hip", "y", 2.0, 0.5, 0.9, 0.4), ch("chest", "x", 0.0, 0.9, 0.7), ch("chest", "rot", 0.08),
+                               ch("head", "rot", 0.45, 0.12, 1.6), ch("tail", "rot", 0.5, 0.06, 1.1), ch("turret", "rot", 0.3, 0.04, 1.3)]},
+        # 扯斷鍊子前：前腳往前撐、後腳往後蹬、胸往前拉低、頭往前伸，全身細細發抖。
+        "strain": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "stance": {"front": [7.0, 0.0], "rear": [-6.0, 0.0]},
+                   "channels": [ch("chest", "x", 2.0, 0.4, 17.0), ch("chest", "y", 2.5), ch("hip", "y", 3.0), ch("chest", "rot", 0.05), ch("head", "rot", -0.12, 0.03, 9.0),
+                                ch("tail", "rot", -0.35, 0.04, 11.0)]},
+        # ── 一次性的動作（keys＝[[秒, 值], …]，關鍵之間緩入緩出）──
+        # 被鍊子扯回：頸被往後拽（頭往上後甩）、胸往後頓、前腳往後打滑、臀下沉，之後甩頭站穩。
+        "yanked": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "stance": {"front": [-4.0, 0.0], "rear": [0.0, 0.0]},
+                   "channels": [kc("chest", "x", [[0, 0], [0.07, -4.0], [0.35, -2.0], [0.9, 0]]), kc("chest", "rot", [[0, 0], [0.07, -0.14], [0.4, -0.04], [1.0, 0]]),
+                                kc("chest", "y", [[0, 0], [0.1, -1.5], [0.5, 1.0], [1.0, 0]]), kc("hip", "y", [[0, 0], [0.12, 2.5], [0.6, 1.0], [1.1, 0]]),
+                                kc("head", "rot", [[0, 0], [0.06, -0.5], [0.3, -0.15], [0.6, 0.1], [1.0, 0]], 0.05, 6.0),
+                                kc("tail", "rot", [[0, 0], [0.08, 0.5], [0.4, -0.3], [0.9, 0]])]},
+        # 衝撞撞上：頭與胸被頂回、後半身還往前壓，反彈一下，之後頭垂下搖晃（撞暈）。
+        "crash": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "stance": {"front": [4.0, 0.0], "rear": [-2.0, 0.0]},
+                  "channels": [kc("chest", "x", [[0, 0], [0.05, -5.0], [0.25, 0.5], [0.5, -0.5], [0.8, 0]], 0.9, 0.7),
+                               kc("chest", "y", [[0, 0], [0.08, 2.0], [0.3, 4.5]], 0.7, 0.9), kc("hip", "y", [[0, 0], [0.1, -1.0], [0.35, 2.0]], 0.4, 0.9),
+                               kc("chest", "rot", [[0, 0], [0.06, -0.16], [0.3, 0.06], [0.5, 0.08]]),
+                               kc("head", "rot", [[0, 0], [0.05, -0.55], [0.35, 0.35], [0.6, 0.45]], 0.12, 1.6),
+                               kc("tail", "rot", [[0, 0], [0.06, -0.5], [0.4, 0.5]]), kc("turret", "rot", [[0, 0], [0.06, -0.2], [0.4, 0.3]])]},
+        # 被貨箱砸中：前腳一軟胸貼地、後腳跪下（約 1.5 秒），再撐前腳、起後腳，最後抖身（整段 2.4 秒＝倒地的時間）。
+        "knocked": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "stance": {"front": [3.0, 0.0], "rear": [-1.0, 0.0]},
+                    "channels": [kc("chest", "y", [[0, 0], [0.12, 13.0], [1.5, 13.0], [1.9, 8.0], [2.25, 1.5], [2.4, 0]]),
+                                 kc("hip", "y", [[0, 0], [0.18, 9.0], [1.7, 9.0], [2.1, 3.0], [2.4, 0]]),
+                                 kc("chest", "rot", [[0, 0], [0.12, 0.1], [1.5, 0.1], [1.9, -0.05], [2.4, 0]]),
+                                 kc("hip", "x", [[0, 0], [2.1, 0], [2.18, 1.2], [2.26, -1.2], [2.34, 0]]),
+                                 kc("head", "rot", [[0, 0], [0.1, 0.65], [1.4, 0.55], [1.85, 0.0], [2.1, -0.15], [2.4, 0]]),
+                                 kc("tail", "rot", [[0, 0], [0.1, 0.6], [1.8, 0.6], [2.2, -0.3], [2.4, 0]]), kc("turret", "rot", [[0, 0], [0.12, 0.35], [1.8, 0.3], [2.3, 0]])]},
+        # 跳壓落地：前腳先著地、胸往下沉吸收，兩格後回彈，之後站著喘（硬直）。
+        "landing": {"root": {"bob_amp": 0.0, "bob_freq": 1.0},
+                    "channels": [kc("chest", "y", [[0, 0], [0.06, 5.0], [0.25, 1.0], [0.4, 0.5]]), kc("hip", "y", [[0, 0], [0.08, 4.0], [0.3, 0.5]]),
+                                 kc("head", "rot", [[0, 0], [0.06, 0.2], [0.3, 0.05]]), kc("tail", "rot", [[0, 0], [0.06, 0.4], [0.35, 0.0]], 0.08, 2.0)]},
+        # 吠叫出聲：頭往前推、胸往前送，再收回。
+        "bark": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "stance": {"front": [2.0, 0.0], "rear": [-1.0, 0.0]},
+                 "channels": [kc("head", "rot", [[0, -0.3], [0.06, 0.18], [0.35, 0.05]]), kc("chest", "x", [[0, -1.0], [0.06, 2.5], [0.4, 0.5]]),
+                              kc("chest", "y", [[0, -1.6], [0.08, 0.5], [0.4, 0.0]]), kc("tail", "rot", [[0, -0.6], [0.1, 0.1], [0.4, 0.0]])]},
+        # 飛彈發射後坐：整隻往後坐一下再回正。
+        "missile_recoil": {"root": {"bob_amp": 0.0, "bob_freq": 1.0},
+                           "channels": [kc("chest", "x", [[0, -2.5], [0.18, 0]]), kc("chest", "y", [[0, 1.5], [0.3, 0]]), kc("hip", "y", [[0, 1.0], [0.3, 0]]),
+                                        kc("head", "rot", [[0, -0.15], [0.3, 0]])]},
+        # 死亡：前腳跪下、胸先落地、臀跟著，頭垂下；倒下之後才開始小爆炸。
+        "dying": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "stance": {"front": [5.0, 0.0], "rear": [-2.0, 0.0]},
+                  "channels": [kc("chest", "y", [[0, 0], [0.2, 6.0], [0.45, 15.0]]), kc("hip", "y", [[0, 0], [0.3, 4.0], [0.6, 14.0]]),
+                               kc("chest", "rot", [[0, 0], [0.25, 0.12], [0.5, 0.06]]), kc("head", "rot", [[0, 0], [0.15, -0.3], [0.45, 0.7]]),
+                               kc("tail", "rot", [[0, 0], [0.5, 0.6]]), kc("turret", "rot", [[0, 0], [0.5, 0.4]])]},
+    }
+
+
+def motion() -> dict:
+    """四足動作層（NE-532，design/12-cast-redraw/WATCHDOG_MOTION.md 第 4 節）。座標是世界像素；胸、臀是身體零件裡的位置。"""
+    return {
+        "turn_time": 0.12,
+        "spine": {"part": "body", "chest": [19.8, 0.2], "hip": [-16.5, 0.8], "cols": 12, "rows": 6,
+                  "chest_parts": ["front_upper", "far_front_upper", "head", "turret"], "hip_parts": ["rear_thigh", "far_rear_thigh", "tail"]},
+        "legs": [
+            {"upper": "front_upper", "lower": "front_lower", "foot": "front_paw"},
+            {"upper": "far_front_upper", "lower": "far_front_lower", "foot": "far_front_paw"},
+            {"upper": "rear_thigh", "lower": "rear_shank", "mid": "rear_meta", "foot": "rear_paw"},
+            {"upper": "far_rear_thigh", "lower": "far_rear_shank", "mid": "far_rear_meta", "foot": "far_rear_paw"},
+        ],
+        # 肩高 H＝38：走（側對步序）0～110、小跑（對角）110～280、奔跑（後腳一對先、前腳一對後，有騰空）280 以上。
+        "gaits": [
+            # phases 是「比基準相位早多少」：落地順序跟數字相反（越大越早落地）。center 把落點中心移到肩與髖下方，crouch 壓低身體讓腿跨得開。
+            {"name": "walk", "until": 110, "stride": 30, "duty": 0.65, "lift": 3.5, "bob": 0.7, "flex": 0.0, "crouch": 1.0, "center": {"front": 7.0, "rear": 9.0},
+             "phases": {"rear_paw": 0.0, "front_paw": 0.75, "far_rear_paw": 0.5, "far_front_paw": 0.25}},
+            {"name": "trot", "until": 280, "stride": 60, "duty": 0.45, "lift": 6.0, "bob": 1.1, "flex": 0.04, "crouch": 3.0, "center": {"front": 7.0, "rear": 9.0},
+             "phases": {"front_paw": 0.0, "far_rear_paw": 0.0, "far_front_paw": 0.5, "rear_paw": 0.5}},
+            {"name": "gallop", "until": 100000, "stride": 100, "duty": 0.3, "lift": 9.0, "bob": 1.5, "flex": 0.24, "crouch": 5.0, "center": {"front": 7.0, "rear": 9.0},
+             "phases": {"rear_paw": 0.0, "far_rear_paw": 0.9, "front_paw": 0.5, "far_front_paw": 0.4}},
+        ],
+        "springs": [
+            {"part": "tail", "freq": 4.0, "damp": 0.35, "gain": 0.0015, "limit": 0.5, "kick": 4.0},
+            {"part": "turret", "freq": 7.0, "damp": 0.5, "gain": 0.0006, "limit": 0.2, "kick": 2.0},
+            {"part": "head", "freq": 5.0, "damp": 0.55, "gain": 0.0003, "limit": 0.25, "kick": 3.0},
+        ],
     }
 
 
@@ -190,6 +290,7 @@ def main() -> None:
             {"part": "rear_thigh", "phase": math.pi, "swing": 0.26, "lift": 1.0}, {"part": "rear_shank", "phase": math.pi + 0.6, "swing": 0.16, "lift": 0.0},
             {"part": "far_rear_thigh", "phase": 0.0, "swing": 0.26, "lift": 1.0}, {"part": "far_rear_shank", "phase": 0.6, "swing": 0.16, "lift": 0.0}]},
         "states": states(),
+        "motion": motion(),
     }
     (ROOT / "art/creatures/watchdog.json").write_text(json.dumps(definition, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     print(f"watchdog: {len(textures)} 張貼圖、{len(parts)} 個零件；耳尖離地 {round((ORIGIN[1] - np.nonzero(solid)[0].min()) * SCALE, 1)} 世界像素")
@@ -200,6 +301,7 @@ def update_states() -> None:
     path = ROOT / "art/creatures/watchdog.json"
     definition = json.loads(path.read_text(encoding="utf8"))
     definition["states"] = states()
+    definition["motion"] = motion()
     path.write_text(json.dumps(definition, ensure_ascii=False, indent=1) + "\n", encoding="utf8", newline="\n")
     print(f"watchdog: 更新 {len(definition['states'])} 個狀態")
 

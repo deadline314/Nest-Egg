@@ -400,7 +400,8 @@ func _freeze_facing(enemy: Enemy, side: int) -> void:
 	enemy._rig_input.aim_dir = Vector2(side, 0)
 	if enemy.rig != null:
 		enemy.rig.animate(1.0 / 60.0, enemy._rig_input)
-	enemy._drive_creature(1.0 / 60.0)
+	for i in 20:  # 四足動作層的轉身要 0.12 秒（NE-532）：等轉完再量
+		enemy._drive_creature(1.0 / 60.0)
 	enemy._update_hurt_parts()
 	enemy.set_physics_process(false)
 	await physics_frames(2)

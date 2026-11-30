@@ -146,7 +146,9 @@ func _pounce(name: String) -> void:
 
 func _rampage(name: String) -> void:
 	_unchain()
-	place_player(DOG_TILE - 6.0)
+	# 玩家站在掩體牆頂（第 30～31 欄、7 格高）：看門狗朝她衝、撞上牆，不會撞到她。
+	player.global_position = Vector2(30.5 * 16.0, FLOOR_Y - 112.0)
+	player.velocity = Vector2.ZERO
 	await _force(&"rampage")
 	await _strip(name, 0.22)
 
@@ -211,6 +213,7 @@ func _shot(name: String, index: int) -> void:
 		camera.release_presentation_focus(self)
 		camera.acquire_presentation_focus(self, point)
 		camera.global_position = point
+		camera.reset_smoothing()
 	await RenderingServer.frame_post_draw
 	var file := "NE-532-%s-%d" % [name, index]
 	capture(file)
