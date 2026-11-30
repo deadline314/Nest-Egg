@@ -1,0 +1,963 @@
+{
+ "_note": "過場舞台的環境光與主光（NE-503）。ambient 是演員身上的環境光（舞台背景圖本身不受影響）；source 是畫裡的主光源，key 的方向與顏色要和它一致；fill／rim／practical 是其他光。舞台檔自己寫 ambient／lights 時以舞台檔為準。",
+ "stages": {
+  "ch1_dawn_noodle_stall": {
+   "ambient": "#9ea7b6",
+   "source": {
+    "pos": [
+     300,
+     90
+    ],
+    "color": "#dfe4ee",
+    "what": "街底起霧的晨光"
+   },
+   "lights": [
+    {
+     "pos": [
+      300,
+      90
+     ],
+     "color": "#dfe4ee",
+     "radius": 520,
+     "energy": 0.3,
+     "role": "key"
+    },
+    {
+     "pos": [
+      405,
+      140
+     ],
+     "color": "#ffc86a",
+     "radius": 120,
+     "energy": 0.45,
+     "role": "practical"
+    }
+   ],
+   "note": "陰天清晨、霧，光從街底的天空散下來；攤車的燈籠是近處的暖光。"
+  },
+  "ch1_pawnshop_front": {
+   "ambient": "#9a7860",
+   "source": {
+    "pos": [
+     283,
+     76
+    ],
+    "color": "#ffb46a",
+    "what": "櫃台上方吊著的燈泡"
+   },
+   "lights": [
+    {
+     "pos": [
+      283,
+      76
+     ],
+     "color": "#ffb46a",
+     "radius": 420,
+     "energy": 0.45,
+     "role": "key"
+    },
+    {
+     "pos": [
+      640,
+      230
+     ],
+     "color": "#4f8dff",
+     "radius": 260,
+     "energy": 0.4,
+     "role": "rim"
+    }
+   ],
+   "note": "室內暖黃燈泡在正上方；右邊門窗透進外面的藍色霓虹，只照到靠門那一側。"
+  },
+  "ch2_pawnshop_counter": {
+   "ambient": "#9a7860",
+   "source": {
+    "pos": [
+     283,
+     76
+    ],
+    "color": "#ffb46a",
+    "what": "櫃台上方吊著的燈泡"
+   },
+   "lights": [
+    {
+     "pos": [
+      283,
+      76
+     ],
+     "color": "#ffb46a",
+     "radius": 420,
+     "energy": 0.45,
+     "role": "key"
+    },
+    {
+     "pos": [
+      640,
+      230
+     ],
+     "color": "#4f8dff",
+     "radius": 260,
+     "energy": 0.4,
+     "role": "rim"
+    }
+   ],
+   "note": "室內暖黃燈泡在正上方；右邊門窗透進外面的藍色霓虹，只照到靠門那一側。"
+  },
+  "ch4_pawnshop_return": {
+   "ambient": "#9a7860",
+   "source": {
+    "pos": [
+     283,
+     76
+    ],
+    "color": "#ffb46a",
+    "what": "櫃台上方吊著的燈泡"
+   },
+   "lights": [
+    {
+     "pos": [
+      283,
+      76
+     ],
+     "color": "#ffb46a",
+     "radius": 420,
+     "energy": 0.45,
+     "role": "key"
+    },
+    {
+     "pos": [
+      640,
+      230
+     ],
+     "color": "#4f8dff",
+     "radius": 260,
+     "energy": 0.4,
+     "role": "rim"
+    }
+   ],
+   "note": "室內暖黃燈泡在正上方；右邊門窗透進外面的藍色霓虹，只照到靠門那一側。"
+  },
+  "ch1_pawnshop_kitchen": {
+   "ambient": "#8e9878",
+   "source": {
+    "pos": [
+     300,
+     100
+    ],
+    "color": "#ffe09a",
+    "what": "餐桌上方的吊燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      300,
+      100
+     ],
+     "color": "#ffe09a",
+     "radius": 400,
+     "energy": 0.45,
+     "role": "key"
+    }
+   ],
+   "note": "小廚房只有一盞吊燈，牆是暗綠色，四周偏暗。"
+  },
+  "ch1_revival_lounge": {
+   "ambient": "#9c6a76",
+   "source": {
+    "pos": [
+     330,
+     95
+    ],
+    "color": "#ffb36b",
+    "what": "吧台上方一排吊燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      330,
+      95
+     ],
+     "color": "#ffb36b",
+     "radius": 420,
+     "energy": 0.4,
+     "role": "key"
+    },
+    {
+     "pos": [
+      224,
+      124
+     ],
+     "color": "#ff4fb0",
+     "radius": 200,
+     "energy": 0.3,
+     "role": "rim"
+    },
+    {
+     "pos": [
+      528,
+      124
+     ],
+     "color": "#3fe0e8",
+     "radius": 200,
+     "energy": 0.3,
+     "role": "rim"
+    }
+   ],
+   "note": "打烊後的酒吧，吧台吊燈是暖光；牆上一左一右是洋紅與青色的霓虹字。"
+  },
+  "ch1_revival_room": {
+   "ambient": "#e2eaed",
+   "source": {
+    "pos": [
+     312,
+     40
+    ],
+    "color": "#f6fbff",
+    "what": "天花板的整片白光"
+   },
+   "lights": [
+    {
+     "pos": [
+      312,
+      40
+     ],
+     "color": "#f6fbff",
+     "radius": 520,
+     "energy": 0.25,
+     "role": "key"
+    }
+   ],
+   "note": "全白的復原室，光從天花板均勻打下來；白頭髮不能被吃掉（NE-251）。"
+  },
+  "ch1_rooftop": {
+   "ambient": "#6f86a8",
+   "source": {
+    "pos": [
+     420,
+     -40
+    ],
+    "color": "#9fc0e8",
+    "what": "陰雨夜空與遠方城市的冷光"
+   },
+   "lights": [
+    {
+     "pos": [
+      420,
+      -40
+     ],
+     "color": "#9fc0e8",
+     "radius": 560,
+     "energy": 0.35,
+     "role": "key"
+    },
+    {
+     "pos": [
+      20,
+      170
+     ],
+     "color": "#ffcf8a",
+     "radius": 240,
+     "energy": 0.4,
+     "role": "practical"
+    }
+   ],
+   "note": "夜裡的屋頂，雨，主光是天空與城市的冷色散光；左邊樓梯間門口有一盞暖燈。"
+  },
+  "ch2_rooftop_tea": {
+   "ambient": "#6f86a8",
+   "source": {
+    "pos": [
+     420,
+     -40
+    ],
+    "color": "#9fc0e8",
+    "what": "陰雨夜空與遠方城市的冷光"
+   },
+   "lights": [
+    {
+     "pos": [
+      420,
+      -40
+     ],
+     "color": "#9fc0e8",
+     "radius": 560,
+     "energy": 0.35,
+     "role": "key"
+    },
+    {
+     "pos": [
+      20,
+      170
+     ],
+     "color": "#ffcf8a",
+     "radius": 240,
+     "energy": 0.4,
+     "role": "practical"
+    }
+   ],
+   "note": "夜裡的屋頂，雨，主光是天空與城市的冷色散光；左邊樓梯間門口有一盞暖燈。"
+  },
+  "ch2_rooftop_watcher": {
+   "ambient": "#6f86a8",
+   "source": {
+    "pos": [
+     420,
+     -40
+    ],
+    "color": "#9fc0e8",
+    "what": "陰雨夜空與遠方城市的冷光"
+   },
+   "lights": [
+    {
+     "pos": [
+      420,
+      -40
+     ],
+     "color": "#9fc0e8",
+     "radius": 560,
+     "energy": 0.35,
+     "role": "key"
+    },
+    {
+     "pos": [
+      20,
+      170
+     ],
+     "color": "#ffcf8a",
+     "radius": 240,
+     "energy": 0.4,
+     "role": "practical"
+    }
+   ],
+   "note": "夜裡的屋頂，雨，主光是天空與城市的冷色散光；左邊樓梯間門口有一盞暖燈。"
+  },
+  "ch2_collection_desk": {
+   "ambient": "#a06e8e",
+   "source": {
+    "pos": [
+     480,
+     100
+    ],
+    "color": "#d0e8d8",
+    "what": "市場上方的大型看板與招牌"
+   },
+   "lights": [
+    {
+     "pos": [
+      480,
+      100
+     ],
+     "color": "#d0e8d8",
+     "radius": 480,
+     "energy": 0.35,
+     "role": "key"
+    },
+    {
+     "pos": [
+      300,
+      210
+     ],
+     "color": "#ff5a6a",
+     "radius": 220,
+     "energy": 0.35,
+     "role": "rim"
+    }
+   ],
+   "note": "夜市，頭上是成片的霓虹招牌，攤位掛著紅燈籠。"
+  },
+  "ch2_market_pass": {
+   "ambient": "#a06e8e",
+   "source": {
+    "pos": [
+     480,
+     100
+    ],
+    "color": "#d0e8d8",
+    "what": "市場上方的大型看板與招牌"
+   },
+   "lights": [
+    {
+     "pos": [
+      480,
+      100
+     ],
+     "color": "#d0e8d8",
+     "radius": 480,
+     "energy": 0.35,
+     "role": "key"
+    },
+    {
+     "pos": [
+      300,
+      210
+     ],
+     "color": "#ff5a6a",
+     "radius": 220,
+     "energy": 0.35,
+     "role": "rim"
+    }
+   ],
+   "note": "夜市，頭上是成片的霓虹招牌，攤位掛著紅燈籠。"
+  },
+  "ch2_rent_window": {
+   "ambient": "#a06e8e",
+   "source": {
+    "pos": [
+     480,
+     100
+    ],
+    "color": "#d0e8d8",
+    "what": "市場上方的大型看板與招牌"
+   },
+   "lights": [
+    {
+     "pos": [
+      480,
+      100
+     ],
+     "color": "#d0e8d8",
+     "radius": 480,
+     "energy": 0.35,
+     "role": "key"
+    },
+    {
+     "pos": [
+      300,
+      210
+     ],
+     "color": "#ff5a6a",
+     "radius": 220,
+     "energy": 0.35,
+     "role": "rim"
+    }
+   ],
+   "note": "夜市，頭上是成片的霓虹招牌，攤位掛著紅燈籠。"
+  },
+  "ch2_guest_book_room": {
+   "ambient": "#9c6a5c",
+   "source": {
+    "pos": [
+     505,
+     105
+    ],
+    "color": "#ffbe80",
+    "what": "右邊牆上的立燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      505,
+      105
+     ],
+     "color": "#ffbe80",
+     "radius": 420,
+     "energy": 0.45,
+     "role": "key"
+    }
+   ],
+   "note": "紅布幕的會客間，右邊一盞暖色立燈。"
+  },
+  "ch2_ledger_controls": {
+   "ambient": "#8a5c52",
+   "source": {
+    "pos": [
+     300,
+     120
+    ],
+    "color": "#ffb070",
+    "what": "天花板吊著的工作燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      300,
+      120
+     ],
+     "color": "#ffb070",
+     "radius": 420,
+     "energy": 0.45,
+     "role": "key"
+    },
+    {
+     "pos": [
+      450,
+      230
+     ],
+     "color": "#ff8a8a",
+     "radius": 200,
+     "energy": 0.35,
+     "role": "practical"
+    }
+   ],
+   "note": "老倉庫改的帳房，紅磚與木架，吊燈暖黃；右邊小房間透出粉紅的光。"
+  },
+  "ch2_ledger_dispute": {
+   "ambient": "#8a5c52",
+   "source": {
+    "pos": [
+     300,
+     120
+    ],
+    "color": "#ffb070",
+    "what": "天花板吊著的工作燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      300,
+      120
+     ],
+     "color": "#ffb070",
+     "radius": 420,
+     "energy": 0.45,
+     "role": "key"
+    },
+    {
+     "pos": [
+      450,
+      230
+     ],
+     "color": "#ff8a8a",
+     "radius": 200,
+     "energy": 0.35,
+     "role": "practical"
+    }
+   ],
+   "note": "老倉庫改的帳房，紅磚與木架，吊燈暖黃；右邊小房間透出粉紅的光。"
+  },
+  "ch2_ledger_office": {
+   "ambient": "#8a5c52",
+   "source": {
+    "pos": [
+     300,
+     120
+    ],
+    "color": "#ffb070",
+    "what": "天花板吊著的工作燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      300,
+      120
+     ],
+     "color": "#ffb070",
+     "radius": 420,
+     "energy": 0.45,
+     "role": "key"
+    },
+    {
+     "pos": [
+      450,
+      230
+     ],
+     "color": "#ff8a8a",
+     "radius": 200,
+     "energy": 0.35,
+     "role": "practical"
+    }
+   ],
+   "note": "老倉庫改的帳房，紅磚與木架，吊燈暖黃；右邊小房間透出粉紅的光。"
+  },
+  "ch2_ledger_xiaowei": {
+   "ambient": "#8a5c52",
+   "source": {
+    "pos": [
+     300,
+     120
+    ],
+    "color": "#ffb070",
+    "what": "天花板吊著的工作燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      300,
+      120
+     ],
+     "color": "#ffb070",
+     "radius": 420,
+     "energy": 0.45,
+     "role": "key"
+    },
+    {
+     "pos": [
+      450,
+      230
+     ],
+     "color": "#ff8a8a",
+     "radius": 200,
+     "energy": 0.35,
+     "role": "practical"
+    }
+   ],
+   "note": "老倉庫改的帳房，紅磚與木架，吊燈暖黃；右邊小房間透出粉紅的光。"
+  },
+  "ch2_medic_transport": {
+   "ambient": "#8a5c52",
+   "source": {
+    "pos": [
+     300,
+     120
+    ],
+    "color": "#ffb070",
+    "what": "天花板吊著的工作燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      300,
+      120
+     ],
+     "color": "#ffb070",
+     "radius": 420,
+     "energy": 0.45,
+     "role": "key"
+    },
+    {
+     "pos": [
+      450,
+      230
+     ],
+     "color": "#ff8a8a",
+     "radius": 200,
+     "energy": 0.35,
+     "role": "practical"
+    }
+   ],
+   "note": "老倉庫改的帳房，紅磚與木架，吊燈暖黃；右邊小房間透出粉紅的光。"
+  },
+  "ch2_phone_booth": {
+   "ambient": "#5a7080",
+   "source": {
+    "pos": [
+     30,
+     30
+    ],
+    "color": "#bfe8e0",
+    "what": "左上的路燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      30,
+      30
+     ],
+     "color": "#bfe8e0",
+     "radius": 520,
+     "energy": 0.4,
+     "role": "key"
+    },
+    {
+     "pos": [
+      640,
+      260
+     ],
+     "color": "#5fd0b8",
+     "radius": 300,
+     "energy": 0.4,
+     "role": "rim"
+    }
+   ],
+   "note": "夜裡的巷口，左上一盞路燈，右下電話亭透出青綠色的光。"
+  },
+  "ch3_clinic_counter": {
+   "ambient": "#dfe6e4",
+   "source": {
+    "pos": [
+     330,
+     0
+    ],
+    "color": "#fafffd",
+    "what": "天花板的日光燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      330,
+      0
+     ],
+     "color": "#fafffd",
+     "radius": 520,
+     "energy": 0.25,
+     "role": "key"
+    }
+   ],
+   "note": "白天的診所，天花板日光燈。"
+  },
+  "ch3_late_window": {
+   "ambient": "#d6cdc2",
+   "source": {
+    "pos": [
+     620,
+     120
+    ],
+    "color": "#fff0d2",
+    "what": "右邊窗戶照進來的午後陽光"
+   },
+   "lights": [
+    {
+     "pos": [
+      620,
+      120
+     ],
+     "color": "#fff0d2",
+     "radius": 520,
+     "energy": 0.4,
+     "role": "key"
+    }
+   ],
+   "note": "午後，陽光從右邊大窗斜照進來。"
+  },
+  "ch3_morning_window": {
+   "ambient": "#c4c2be",
+   "source": {
+    "pos": [
+     620,
+     100
+    ],
+    "color": "#fff8ea",
+    "what": "右邊窗戶照進來的晨光"
+   },
+   "lights": [
+    {
+     "pos": [
+      620,
+      100
+     ],
+     "color": "#fff8ea",
+     "radius": 520,
+     "energy": 0.35,
+     "role": "key"
+    }
+   ],
+   "note": "早上，光從右邊大窗照進來。白髮要比窗光暗一階才分得開（NE-251），環境光壓低。"
+  },
+  "ch3_office_hall": {
+   "ambient": "#c6ccd0",
+   "source": {
+    "pos": [
+     250,
+     30
+    ],
+    "color": "#f8fcff",
+    "what": "天花板的燈與玻璃後的窗光"
+   },
+   "lights": [
+    {
+     "pos": [
+      250,
+      30
+     ],
+     "color": "#f8fcff",
+     "radius": 520,
+     "energy": 0.25,
+     "role": "key"
+    }
+   ],
+   "note": "白天的辦公大廳，白牆與玻璃。白髮要比玻璃後的窗光暗一階才分得開（NE-251），環境光壓低。"
+  },
+  "ch3_showroom_reception": {
+   "ambient": "#8fa8c0",
+   "source": {
+    "pos": [
+     160,
+     60
+    ],
+    "color": "#b8dcf0",
+    "what": "玻璃帷幕外的天光"
+   },
+   "lights": [
+    {
+     "pos": [
+      160,
+      60
+     ],
+     "color": "#b8dcf0",
+     "radius": 480,
+     "energy": 0.35,
+     "role": "key"
+    }
+   ],
+   "note": "玻璃格的接待區，冷色天光。"
+  },
+  "elevator_rise": {
+   "ambient": "#8a78b0",
+   "source": {
+    "pos": [
+     300,
+     0
+    ],
+    "color": "#c8b8ff",
+    "what": "上方的紫色雲層天光"
+   },
+   "lights": [
+    {
+     "pos": [
+      300,
+      0
+     ],
+     "color": "#c8b8ff",
+     "radius": 520,
+     "energy": 0.35,
+     "role": "key"
+    }
+   ],
+   "note": "開發版舊稿：電梯上升，紫色天空。"
+  },
+  "hangar_red": {
+   "ambient": "#9a5a55",
+   "source": {
+    "pos": [
+     300,
+     40
+    ],
+    "color": "#ff5a48",
+    "what": "天花板的紅色警示燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      300,
+      40
+     ],
+     "color": "#ff5a48",
+     "radius": 520,
+     "energy": 0.45,
+     "role": "key"
+    }
+   ],
+   "note": "開發版舊稿：紅色警示燈的機庫。"
+  },
+  "old_k_shop": {
+   "ambient": "#8f6a58",
+   "source": {
+    "pos": [
+     320,
+     84
+    ],
+    "color": "#ffb46a",
+    "what": "正上方的燈泡"
+   },
+   "lights": [
+    {
+     "pos": [
+      320,
+      84
+     ],
+     "color": "#ffb46a",
+     "radius": 420,
+     "energy": 0.45,
+     "role": "key"
+    },
+    {
+     "pos": [
+      0,
+      240
+     ],
+     "color": "#b45cff",
+     "radius": 240,
+     "energy": 0.4,
+     "role": "rim"
+    }
+   ],
+   "note": "開發版舊稿：夜裡的當舖，左邊窗外紫色霓虹。"
+  },
+  "old_k_shop_dawn": {
+   "ambient": "#a4adb2",
+   "source": {
+    "pos": [
+     30,
+     180
+    ],
+    "color": "#dcecf0",
+    "what": "左邊窗戶的晨光"
+   },
+   "lights": [
+    {
+     "pos": [
+      30,
+      180
+     ],
+     "color": "#dcecf0",
+     "radius": 520,
+     "energy": 0.4,
+     "role": "key"
+    }
+   ],
+   "note": "開發版舊稿：天亮的當舖，冷色晨光從左邊窗戶進來。"
+  },
+  "terminal_room": {
+   "ambient": "#4f7478",
+   "source": {
+    "pos": [
+     327,
+     216
+    ],
+    "color": "#5fc8c0",
+    "what": "中間終端機的螢幕光"
+   },
+   "lights": [
+    {
+     "pos": [
+      327,
+      216
+     ],
+     "color": "#5fc8c0",
+     "radius": 300,
+     "energy": 0.45,
+     "role": "key"
+    }
+   ],
+   "note": "開發版舊稿：暗的機房，青色螢幕光。"
+  },
+  "transfer_corridor": {
+   "ambient": "#b7c3cf",
+   "source": {
+    "pos": [
+     300,
+     0
+    ],
+    "color": "#e6f4ff",
+    "what": "天花板的燈條"
+   },
+   "lights": [
+    {
+     "pos": [
+      300,
+      0
+     ],
+     "color": "#e6f4ff",
+     "radius": 520,
+     "energy": 0.3,
+     "role": "key"
+    }
+   ],
+   "note": "開發版舊稿：白色轉運走廊，天花板燈條。"
+  },
+  "test_room": {
+   "ambient": "#d8d8d8",
+   "source": {
+    "pos": [
+     320,
+     40
+    ],
+    "color": "#ffffff",
+    "what": "測試舞台的頂光"
+   },
+   "lights": [
+    {
+     "pos": [
+      320,
+      40
+     ],
+     "color": "#ffffff",
+     "radius": 480,
+     "energy": 0.25,
+     "role": "key"
+    }
+   ],
+   "note": "測試用舞台：中性白的頂光。"
+  }
+ }
+}

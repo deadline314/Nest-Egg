@@ -125,9 +125,13 @@ static func _test_stage_canvas(suite: TestSuite) -> void:
 	LightKit.character_fill = old_fill
 	LightKit.character_light_cap = old_cap
 	layer.free()
-	var plain := StageLibrary.build(&"ch1_pawnshop_kitchen")
+	# 光只來自舞台檔或光照表（NE-503）的明確登記；裝飾用的 glow 不會自己變成光。
+	var plain := StageLibrary.build(&"rainy_harbor")
 	suite.check(plain._local_lights.is_empty() and plain._ambient == null, "decorative stage glow does not silently become a light or change ambient")
 	plain.free()
+	var kitchen := StageLibrary.build(&"ch1_pawnshop_kitchen")
+	suite.check(kitchen._ambient != null and kitchen._local_lights.size() == (StageLibrary.lighting(&"ch1_pawnshop_kitchen").get("lights", []) as Array).size(), "registered stage lighting creates exactly its listed lights")
+	kitchen.free()
 
 
 static func _test_stage_ui(suite: TestSuite) -> void:

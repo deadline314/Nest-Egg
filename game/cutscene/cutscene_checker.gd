@@ -13,6 +13,8 @@ const SAY_PER_CHAR := 0.08
 const FX_KINDS: PackedStringArray = ["shake", "flash", "lightning", "noise", "tint", "rain", "vignette"]
 const STYLES: PackedStringArray = ["normal", "whisper", "shout", "noise"]
 const SUPPORTED_POSES: PackedStringArray = ["sit", "lean", "squat", "stoop", "crouch", "kneel", "dead"]
+## 戰鬥用的姿勢：過場不用（NE-503）。凜的 crouch 是持槍單膝跪；過場要撿東西用 stoop、蹲下用 squat。
+const COMBAT_POSES := {"crouch": "持槍單膝跪，撿東西改用 stoop、蹲下改用 squat", "aim_up": "朝上瞄準", "block": "格擋架勢", "jump": "跳躍"}
 
 ## 每種步驟的必填欄位。
 const STEP_FIELDS: Dictionary = {
@@ -83,6 +85,7 @@ static func validate(scene_id: String, scene: Dictionary, speakers: Dictionary) 
 	var says := 0
 	var run := 0
 	var index := 0
+	var lit_checked: Dictionary[StringName, bool] = {}
 	if scene.has("pose_policy") and scene["pose_policy"] != "supported":
 		problems.append("動畫場景 %s 的 pose_policy 不存在" % scene_id)
 	for raw: Variant in _expanded_steps(steps):
@@ -100,6 +103,11 @@ static func validate(scene_id: String, scene: Dictionary, speakers: Dictionary) 
 						var context: Variant = step.get(context_key, "")
 						if not context is String or (context as String).strip_edges().is_empty():
 							problems.append("%s 的 %s 姿勢「%s」缺少非空文字 %s" % [where, pose_key, step[pose_key], context_key])
+		if kind in ["actor", "pose", "move"]:
+			for pose_key in ["pose", "then"]:
+				var combat := str(step.get(pose_key, ""))
+				if COMBAT_POSES.has(combat):
+					problems.append("%s 用了戰鬥姿勢「%s」（%s）：過場不用戰鬥姿勢" % [where, combat, COMBAT_POSES[combat]])
 		if not STEP_FIELDS.has(kind):
 			problems.append("%s 的動作「%s」不存在" % [where, kind])
 			continue
@@ -128,6 +136,10 @@ static func validate(scene_id: String, scene: Dictionary, speakers: Dictionary) 
 		problems.append_array(_check_step(where, kind, step, defined))
 		if kind == "actor":
 			actor_skins[str(step.get("id", ""))] = str(step.get("kind", ""))
+			# 有演員的舞台要有和畫裡光源一致的環境光與主光，否則演員是全白、像貼上去的（NE-503）。
+			if has_stage and not lit_checked.has(current_stage) and StageLibrary.exists(current_stage) and step.get("pos") is Array:
+				lit_checked[current_stage] = true
+				_append_issue(problems, where, StageLibrary.lighting_consistency_problem(current_stage, StageLayers.vec2_of(step["pos"])))
 		elif kind == "remove":
 			actor_skins.erase(str(step.get("id", "")))
 		if kind == "scene":

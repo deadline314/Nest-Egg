@@ -4,8 +4,15 @@ extends RefCounted
 ## 檔案內容：{"layers": [圖層定義…], "camera": {"pos": [x, y], "zoom": 1.0}, "floor": 地面線 y, "floors": [其他地面線 y…]（可選，例如玻璃牆後的室內地面）, "ambient": "#hex"（可選）}
 
 const DIR := "res://data/cutscene/stages"
+## 舞台的環境光與主光（NE-503）：和舞台檔分開放，產生器重寫舞台檔時不會蓋掉。舞台檔自己寫了 ambient／lights 就以舞台檔為準。
+const LIGHTING_PATH := "res://data/cutscene/stage_lighting.json"
+## 主光和畫裡光源的方向差（從演員站的那一帶看過去）最多幾度、顏色（去掉亮度後）最多差多少。
+const KEY_SOURCE_MAX_ANGLE := 35.0
+const KEY_SOURCE_MAX_CHROMA := 0.18
 
 static var _cache: Dictionary[StringName, Dictionary] = {}
+static var _lighting_table: Dictionary = {}
+static var _lighting_loaded := false
 
 
 static func path_of(id: StringName) -> String:
@@ -87,6 +94,73 @@ static func validate(id: StringName) -> PackedStringArray:
 	return problems
 
 
+## 舞台光照表（data/cutscene/stage_lighting.json 的 stages）；讀不到時記錄並回傳空表（演員退回全白，不會崩潰）。
+static func lighting_table() -> Dictionary:
+	if _lighting_loaded:
+		return _lighting_table
+	_lighting_loaded = true
+	var json: JSON = load(LIGHTING_PATH) as JSON if ResourceLoader.exists(LIGHTING_PATH) else null
+	if json == null or not json.data is Dictionary or not (json.data as Dictionary).get("stages") is Dictionary:
+		push_error("[Stage] 無法讀取舞台光照表：%s" % LIGHTING_PATH)
+		return _lighting_table
+	_lighting_table = json.data["stages"]
+	return _lighting_table
+
+
+## 這個舞台實際用的環境光與光源：舞台檔自己寫的優先，其次是光照表。
+static func lighting(id: StringName) -> Dictionary:
+	var def := definition(id)
+	if def.has("ambient") or def.has("lights"):
+		return def
+	var entry: Variant = lighting_table().get(String(id))
+	if not entry is Dictionary:
+		return {}
+	var result := {}
+	if entry.has("ambient"):
+		result["ambient"] = entry["ambient"]
+	if entry.has("lights"):
+		result["lights"] = entry["lights"]
+	return result
+
+
+## 有演員登場的舞台的光要說得通（NE-503）：有環境光、有一盞標成 key 的主光，主光和畫裡登記的光源（source）同一個方向、同一個顏色。
+## focus 是演員站的那一帶（舞台座標），從那裡看主光與光源的方向。回傳空字串代表通過。
+static func lighting_consistency_problem(id: StringName, focus: Vector2) -> String:
+	var lit := lighting(id)
+	if not lit.has("ambient"):
+		return "舞台 %s 有演員卻沒有環境光：演員會是全白、像貼上去的（在 %s 登記 ambient）" % [id, LIGHTING_PATH]
+	var issues := lighting_problems(lit)
+	if not issues.is_empty():
+		return "舞台 %s 的光照資料無效：%s" % [id, "; ".join(issues)]
+	var key: Dictionary = {}
+	for entry: Variant in lit.get("lights", []):
+		if entry is Dictionary and entry.get("role", "") == "key":
+			key = entry
+	if key.is_empty():
+		return "舞台 %s 沒有標成 key 的主光" % id
+	var entry: Variant = lighting_table().get(String(id), {})
+	var source: Variant = (entry as Dictionary).get("source") if entry is Dictionary else lit.get("source")
+	if not source is Dictionary or not source.get("pos") is Array or not source.get("color") is String or str(source.get("what", "")).strip_edges().is_empty():
+		return "舞台 %s 沒有登記畫裡的主光源（source：pos、color、what）" % id
+	var to_key := StageLayers.vec2_of(key["pos"]) - focus
+	var to_source := StageLayers.vec2_of(source["pos"]) - focus
+	if to_key.length() < 1.0 or to_source.length() < 1.0:
+		return "舞台 %s 的主光或光源和演員站的位置重疊，量不出方向" % id
+	var angle := rad_to_deg(absf(to_key.angle_to(to_source)))
+	if angle > KEY_SOURCE_MAX_ANGLE:
+		return "舞台 %s 的主光方向和畫裡的%s差 %.0f 度（上限 %.0f）：角色受光和背景的光源對不上" % [id, source["what"], angle, KEY_SOURCE_MAX_ANGLE]
+	var chroma := _chroma(Color(key["color"])).distance_to(_chroma(Color(source["color"])))
+	if chroma > KEY_SOURCE_MAX_CHROMA:
+		return "舞台 %s 的主光顏色 %s 和畫裡的%s %s 不同（色度差 %.2f，上限 %.2f）" % [id, key["color"], source["what"], source["color"], chroma, KEY_SOURCE_MAX_CHROMA]
+	return ""
+
+
+## 去掉亮度的顏色（各色版除以最大值），比較兩個光的色相與飽和度。
+static func _chroma(color: Color) -> Vector3:
+	var peak := maxf(maxf(color.r, color.g), maxf(color.b, 0.0001))
+	return Vector3(color.r / peak, color.g / peak, color.b / peak)
+
+
 ## Stage lights are explicit, bounded local sources, never inferred from decorative glow.
 static func lighting_problems(def: Dictionary) -> PackedStringArray:
 	var problems := PackedStringArray()
@@ -110,6 +184,8 @@ static func lighting_problems(def: Dictionary) -> PackedStringArray:
 				problems.append("stage light %d %s must be finite and within (0, %s]" % [i, key, limit])
 		if not entry.get("color") is String or not Color.html_is_valid(entry["color"]) or Color(entry["color"]).a != 1.0:
 			problems.append("stage light %d color must be an opaque HTML color" % i)
+		if entry.has("role") and not entry["role"] in ["key", "fill", "rim", "practical"]:
+			problems.append("stage light %d role must be key, fill, rim or practical" % i)
 	return problems
 
 
@@ -168,7 +244,7 @@ static func build(id: StringName) -> Stage:
 	var def := definition(id)
 	var stage := Stage.new()
 	stage.stage_id = id
-	stage.configure_lighting(def)
+	stage.configure_lighting(lighting(id))
 	var layers: Variant = def.get("layers", [])
 	if typeof(layers) == TYPE_ARRAY:
 		var index := 0
