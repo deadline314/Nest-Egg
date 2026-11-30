@@ -2358,7 +2358,7 @@ billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch3_clearwater"
 skip_flags = PackedStringArray()
 story_triggers = PackedStringArray()
-hints = PackedStringArray("查公開報表往右走。探訪安養病房找護理櫃檯，廠房暫時不能過去。", "上方的維修豎井通到泵室管線廊，貨梯接通後才開。")
+hints = PackedStringArray("上方的維修豎井通到泵室管線廊，貨梯接通後才開。")
 layout_path = "res://data/levels/ch3_mezzanine_map.json"
 
 [sub_resource type="Resource" id="Resource_nd77v"]
@@ -2755,7 +2755,7 @@ billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch3_clearwater"
 skip_flags = PackedStringArray()
 story_triggers = PackedStringArray("ch3_b_c02_upper_route")
-hints = PackedStringArray("維修備料要等水位降到低線才拿得到。", "管線廊的維修豎井通到夾層，貨梯接通後才開。")
+hints = PackedStringArray()
 layout_path = "res://data/levels/ch3_pump_map.json"
 
 [sub_resource type="Resource" id="Resource_j3i7q"]
@@ -5448,11 +5448,11 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch3_clinic.tres": "c383381f3c8f86bfce8bacecf9bd7694e78fdfad682b2a45e78dedb06a523a38",
 "res://data/levels/ch3_gate_hall.tres": "a20abe75d519708a5940929d18475f1de828c81731d2218fa35e6d5209b278dd",
 "res://data/levels/ch3_glass_edge.tres": "957ce11b4acd6c0a7d7bf28cddf781e0f7ae974483e404f4f4a9c957180424d9",
-"res://data/levels/ch3_mezzanine.tres": "d51ed7b351f0d31f3b4d201d553bd6722697421b051f7d2c0fb76b951cf2516f",
+"res://data/levels/ch3_mezzanine.tres": "3f18fcef6a0ee448b9da348dd4886076548c346379da9b1c6aeded0df0c1e39a",
 "res://data/levels/ch3_office_hall.tres": "c1d480af6d5a5411e87b3d9b8bba4407af704d21ce48017f7996f628a49c3336",
 "res://data/levels/ch3_pawnshop.tres": "40eb822a1092b0aa58720687704f58318b3a45d5b59a716f146da4eb788b1c73",
 "res://data/levels/ch3_plaza.tres": "54526a799de15c3345c48ca8a76a8e166fb8b799942692e5887e84baf590ce2a",
-"res://data/levels/ch3_pump.tres": "130888be55f0b58f255efc07bfc4a7b2b36e514e5968db2cfd187396f03e3c06",
+"res://data/levels/ch3_pump.tres": "fd342880557ce43f6a49587558447eb90cca2a1c26d02a3169d22b9e5da5fae0",
 "res://data/levels/ch3_showroom.tres": "1d909e2d249a5be4656cd0bf0e26b02f3563d3956be6e5ec0598911870e25ce0",
 "res://data/levels/ch4_factory_approach.tres": "7acc33284f01c981001e92a75a387722443f35e7c82a9136aa15e08321f01cd1",
 "res://data/levels/ch4_factory_cleaning.tres": "30ecb61418fc80b44b5980f21696d77f2be0a035bc650c982584fcd18c7aa57f",

@@ -11,12 +11,12 @@
 [ext_resource type="Resource" path="res://data/npcs/ch3_branch_panel.tres" id="9_ch3_branch_panel"]
 [ext_resource type="Resource" path="res://data/npcs/ch3_pump_locker.tres" id="10_ch3_pump_locker"]
 [ext_resource type="Resource" path="res://data/npcs/ch3_lost_badge.tres" id="11_ch3_lost_badge"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="12_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/pump_room.tres" id="13_pump_room"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch3_pump.tres" id="14_ch3_pump"]
-[ext_resource type="Script" path="res://data/scripts/lighting_event.gd" id="15_lighting_event"]
-[ext_resource type="Resource" path="res://data/lighting/pump_drained.tres" id="16_pump_drained"]
-[ext_resource type="Resource" path="res://data/weapon_grants/ch3_laser.tres" id="17_ch3_laser"]
+[ext_resource type="Resource" path="res://data/weapon_grants/ch3_laser.tres" id="12_ch3_laser"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="13_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/pump_room.tres" id="14_pump_room"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch3_pump.tres" id="15_ch3_pump"]
+[ext_resource type="Script" path="res://data/scripts/lighting_event.gd" id="16_lighting_event"]
+[ext_resource type="Resource" path="res://data/lighting/pump_drained.tres" id="17_pump_drained"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("7_portal_data")
@@ -56,17 +56,17 @@ height = 44
 style = "door"
 
 [sub_resource type="Resource" id="Resource_3"]
-script = ExtResource("12_lighting_zone")
+script = ExtResource("13_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("13_pump_room")
+profile = ExtResource("14_pump_room")
 
 [sub_resource type="Resource" id="Resource_4"]
-script = ExtResource("15_lighting_event")
+script = ExtResource("16_lighting_event")
 id = &"pump_drained"
 start_tile = 12
 end_tile = 78
-profile = ExtResource("16_pump_drained")
+profile = ExtResource("17_pump_drained")
 requires_flag = &"ch3_pump_low"
 
 [resource]
@@ -89,15 +89,15 @@ legend = Dictionary[String, Resource]({
 "Ⓚ": ExtResource("9_ch3_branch_panel"),
 "Ⓨ": ExtResource("10_ch3_pump_locker"),
 "☘": ExtResource("11_ch3_lost_badge"),
-"⥤": ExtResource("17_ch3_laser")
+"⥤": ExtResource("12_ch3_laser")
 })
-hints = PackedStringArray("維修備料要等水位降到低線才拿得到。", "管線廊的維修豎井通到夾層，貨梯接通後才開。")
+hints = PackedStringArray()
 chapter = &"ch3_clearwater"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("14_ch3_pump")
+environment = ExtResource("15_ch3_pump")
 layout_path = "res://data/levels/ch3_pump_map.json"
-lighting_zones = Array[ExtResource("12_lighting_zone")]([SubResource("Resource_3")])
-lighting_events = Array[ExtResource("15_lighting_event")]([SubResource("Resource_4")])
+lighting_zones = Array[ExtResource("13_lighting_zone")]([SubResource("Resource_3")])
+lighting_events = Array[ExtResource("16_lighting_event")]([SubResource("Resource_4")])
 story_triggers = PackedStringArray("ch3_b_c02_upper_route")
 death_credit_cap = 250
