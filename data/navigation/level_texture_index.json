@@ -1205,7 +1205,7 @@
 		"res://data/levels/ch1_warehouse.tres": {
 			"layout": "res://data/levels/ch1_warehouse_map.json",
 			"level_sha256": "d4a1a767b06c343aebf5bff47f7aadf6008572b0100236b7b4d1ad58270bcd73",
-			"layout_sha256": "f4aaafadfe28c36b29f2f1c361c7154245af326d223628f416dd0e7a0a053a92",
+			"layout_sha256": "ad1a0975bfd3709556b3d46f7dc909e724ee81507bbdd15ffb8974267bba66cb",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock.png": true,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock_n.png": false,
@@ -3439,7 +3439,7 @@
 		"res://data/levels/ch4_factory_cleaning.tres": {
 			"layout": "res://data/levels/ch4_factory_cleaning_map.json",
 			"level_sha256": "30ecb61418fc80b44b5980f21696d77f2be0a035bc650c982584fcd18c7aa57f",
-			"layout_sha256": "ecdcfe25babc389ced2b29dee168fe761b038476925420f4fa3c6381f5259768",
+			"layout_sha256": "bac326ee28ea5c38a6623cf3b0eb8067e914f6d3e0a2a408bca15156fd039f86",
 			"paths": {
 				"res://art/environment/props/floor_marking.png": true,
 				"res://art/environment/props/floor_marking_n.png": false,

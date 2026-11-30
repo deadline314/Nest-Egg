@@ -46,7 +46,7 @@
 | ch3_pump 集水槽與泵室 | 觸發格以外 | 觸發格不移；上層路線一定要留，因為觸發的台詞講的就是它（`ch3_b_c02_upper_route`）；值班櫃 x72（ST-61） | `ch3_pump.tres`、`tools/level/build_ch3.py` |
 | ch3_clinic 夾層診所 | 備品間以外 | 裂縫牆後的備品間（x97～102）裡的舊備品櫃 x99（ST-61）；備品間要繼續藏在牆後 | `tools/level/build_ch3.py` |
 | ch3_office_hall 天穹辦公接待廊 | 維修廊以外 | 空調維修廊上的維修口 x24、第 13 列（ST-61），工作單講的就是辦公內門上方的出風口 | `tools/level/build_ch3.py` |
-| ch4_factory_safety 清理線安全臺 | — | 不放敵人；電話亭保留，它是重生點，清掃工作廊死亡也回這裡 | `CH04_FACTORY_SERVICE_WALK.md` |
+| ch4_factory_safety 清理線安全臺 | — | 不放敵人；電話亭保留，它是工作帶的重生點。清掃工作廊（清理隊長）的死亡改回工作廊入口第 14 欄的電話亭（NE-461：頭目戰前的存檔點） | `CH04_FACTORY_SERVICE_WALK.md` |
 | ch4_factory_roof 廠房屋頂 | 可加高差 | 刻意不安排戰鬥；維修平台上的冷氣主機保養卡在第 44 欄（ST-63 收藏文件） | `CH4_LANTERN_ROOF.md` |
 | ch4_factory_loading、ch4_factory_work、ch4_factory_relay | 接線廊可調戰鬥與換層 | 裝卸帶與工作帶的固定地面、等待用的支撐、白線清掃範圍外的入口／中段電話／終點；接線廊最下層要一路相連、不封門 | `CH04_SWEEP_REHEARSAL.md`、`CH04_WORK_LANE.md` |
 | ch4_nursing_ward 安養病房 | 擺設與動線可以調 | 鷺的現地回放在執行時用名字找床頭櫃（`ch4_cabinet` 與 `nursing_ward__bedside_locker` 擺設）、內廊門與門栓，並沿同一條走道或高架走；這幾件要留在病房、站在可走的地面上，格位可以移、回放會跟著走（ST-63 核對）。備品頂架盡頭的交班便條在第 52 欄、第 11 列（ST-63 收藏文件） | `CH04_LAST_SUNDAY.md`、`game/cutscene/local_replay/last_sunday.gd` |

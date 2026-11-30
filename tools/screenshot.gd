@@ -115,6 +115,10 @@ func _run() -> void:
 		await _run_place()
 		get_tree().quit()
 		return
+	if _scenario.begins_with("respawn:"):
+		await _run_respawn()
+		get_tree().quit()
+		return
 	if _scenario.begins_with("reactions:"):
 		await _run_reactions()
 		get_tree().quit()
@@ -2382,6 +2386,58 @@ func _run_place() -> void:
 	level_camera_snap()
 	await _settle(40)
 	_capture("place_%s_%s" % [level_id, tag])
+	level.queue_free()
+	await _settle(4)
+
+
+## 死後重生的那一格（NE-461）：--scenario=respawn:關卡id:電話亭的欄[:往前走到的欄[:標籤]]——登記那座電話亭、照真的重生流程重建關卡
+## （主角出現在亭子旁、亭子顯示已啟動），一般敵人移除、頭目照常運作；給了第二個欄就把主角放到同一層的那一欄再拍一張。
+## 檔名 respawn_<關卡>_<標籤>_a／_b。
+func _run_respawn() -> void:
+	var parts := _scenario.split(":")
+	if parts.size() < 3:
+		push_error("[screenshot] respawn 需要 respawn:關卡id:欄[:往前走到的欄[:標籤]]")
+		return
+	var data := load("res://data/levels/%s.tres" % parts[1]) as LevelData
+	var column := int(parts[2])
+	var ahead := int(parts[3]) if parts.size() > 3 and not parts[3].is_empty() else -1
+	var tag := parts[4] if parts.size() > 4 else str(column)
+	var layout := LevelBuilder.parse(data)
+	var booth := Vector2(-1, -1)
+	for pos in layout.checkpoints:
+		if int(pos.x / layout.tile_size) == column:
+			booth = pos
+	if booth.x < 0.0:
+		push_error("[screenshot] %s 第 %d 欄沒有電話亭" % [parts[1], column])
+		return
+	GameState.start_new_run(GameState.difficulties[1])
+	GameState.current_level_path = data.resource_path
+	GameState.set_checkpoint(booth, {})
+	GameState.respawn_pending = true
+	var level := Level.new()
+	level.configure(data)
+	add_child(level)
+	await _settle(25)
+	level.hud.visible = false
+	level.player.health.setup(999, 0.0)
+	# 死在頭目手上時，路上的一般敵人早就打倒了（持久世界不重生）：只留頭目，照常運作（離得夠遠就還睡著；醒了畫面上看得出來）。
+	for node in get_tree().get_nodes_in_group(&"enemies"):
+		var enemy_data: Variant = node.get("data")
+		if not (enemy_data is EnemyData and BossRespawnAudit.is_boss(enemy_data)):
+			node.queue_free()
+	level_camera_snap()
+	await _settle(40)
+	_capture("respawn_%s_%s_a" % [parts[1], tag])
+	if ahead >= 0:
+		level.player.global_position = Vector2(ahead * layout.tile_size + 8.0, level.player.global_position.y)
+		level.player.velocity = Vector2.ZERO
+		level.player.facing = 1
+		level_camera_snap()
+		await _settle(120)
+		for node in get_tree().get_nodes_in_group(&"enemies"):
+			if node.has_method(&"is_awake"):
+				print("[respawn] %s 第 %d 欄：頭目 %s %s" % [parts[1], ahead, node.get("data").id, "醒著" if node.call(&"is_awake") else "睡著"])
+		_capture("respawn_%s_%s_b" % [parts[1], tag])
 	level.queue_free()
 	await _settle(4)
 
