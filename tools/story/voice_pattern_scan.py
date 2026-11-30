@@ -112,15 +112,80 @@ def voiced_lines(data: dict) -> list[tuple[str, str, str]]:
     return list(out.values())
 
 
+# Speech habits (VOICE_CHARACTERS.md). Particles are a share of the speaker's lines;
+# catchphrases may appear at most once per scene (VOICE_SCRIPT_GUIDE.md §3.9).
+PARTICLES = {"old_k": ("喔", "啦"), "lamp": ("啦", "欸"), "egret": ("啦", "欸")}
+CATCHPHRASES = {
+    "egret": ("小鬼", "老頭子", "這次最後一次"),
+    "old_k": ("帶傘了嗎",),
+    "ali": ("那就欠著", "這碗不用欠"),
+    "rin": ("記住了", "記著", "下面本來就是水"),
+    "lamp": ("歡迎回來",),
+}
+
+
+def scene_lines(data: dict) -> list[tuple[str, str, str]]:
+    """(scene, speaker, text) for each voiced line, once per scene (a scene can repeat a line in its choice prompt)."""
+    out: "OrderedDict[tuple[str, str, str], tuple[str, str, str]]" = OrderedDict()
+    for scene, speaker, text in _walk_all(data):
+        out.setdefault((scene, speaker, text), (scene, speaker, text))
+    return list(out.values())
+
+
+def _walk_all(data: dict):
+    def walk(node, scene):
+        if isinstance(node, dict):
+            speaker, text = node.get("speaker"), node.get("text")
+            if isinstance(speaker, str) and speaker and speaker not in UNVOICED and isinstance(text, str):
+                yield scene, speaker, text
+            for key, value in node.items():
+                if key in ("ja", "en") or key.endswith("_ja") or key.endswith("_en"):
+                    continue
+                yield from walk(value, scene)
+        elif isinstance(node, list):
+            for value in node:
+                yield from walk(value, scene)
+
+    for scene_id, scene in data.get("scenes", {}).items():
+        yield from walk(scene, scene_id)
+
+
+def print_habits(chapters: list[str], rev: str | None) -> None:
+    """Particle share per speaker, and every scene where a catchphrase shows up more than once."""
+    print("chapter\tspeaker\tlines\twith_particle\tshare")
+    for chapter in chapters:
+        lines = scene_lines(_load(chapter, rev))
+        for speaker, particles in PARTICLES.items():
+            own = [t for _, s, t in lines if s == speaker]
+            if own:
+                hit = sum(1 for t in own if any(p in t for p in particles))
+                print(f"{chapter}\t{speaker}\t{len(own)}\t{hit}\t{hit / len(own):.0%}")
+    print()
+    print("chapter\tspeaker\tcatchphrase\tuses\tscenes_over_once")
+    for chapter in chapters:
+        lines = scene_lines(_load(chapter, rev))
+        for speaker, phrases in CATCHPHRASES.items():
+            for phrase in phrases:
+                per_scene = Counter(sc for sc, s, t in lines if s == speaker and phrase in t)
+                uses = sum(per_scene.values())
+                if uses:
+                    over = [f"{sc}×{n}" for sc, n in per_scene.items() if n > 1]
+                    print(f"{chapter}\t{speaker}\t{phrase}\t{uses}\t{', '.join(over) or '-'}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--chapters", default=",".join(CHAPTERS))
     parser.add_argument("--rev", default=None, help="read the chapter files from this git revision")
     parser.add_argument("--list", default=None, help="print the lines hit by this category")
+    parser.add_argument("--habits", action="store_true", help="particle share per speaker and catchphrases repeated within a scene")
     args = parser.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     chapters = [c for c in args.chapters.split(",") if c]
+    if args.habits:
+        print_habits(chapters, args.rev)
+        return 0
     header = ["chapter", "lines"] + list(CATEGORIES)
     print("\t".join(header))
     totals = Counter()

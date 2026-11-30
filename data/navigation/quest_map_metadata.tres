@@ -3517,7 +3517,7 @@ localized_prompts = Dictionary[String, String]({
 requires_flag = &"ch4_lamp_mic_requested"
 locked_text = "先在屋頂聽過燈的通訊，再帶話筒來。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Listen to Lantern on the roof, then bring his microphone.",
+"en": "Listen to Wick on the roof, then bring his microphone.",
 "ja": "屋上で灯の通信を聞いてからマイクを持ってくる。"
 })
 width = 32
@@ -5424,7 +5424,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch4_factory_roof.tres": "a73c66c9a3f2daccb8b0dc4a6dcf85af0a658222a8468b59cf6d7b6780637e6c",
 "res://data/levels/ch4_factory_safety.tres": "907f732bcf170ce04dc2876b744d8eedfa950cd193c17b8c5277bb37639d7f51",
 "res://data/levels/ch4_factory_work.tres": "11ac1dceea1b83966675f077ed13a9686bff03a8a2754d780179a86678aaa6b0",
-"res://data/levels/ch4_nursing_ward.tres": "ccff6f57f9d6b738910b80a4c5f865498a068175d1d4cd32e33ea5cbc9841f23",
+"res://data/levels/ch4_nursing_ward.tres": "37afe6fc05d45e6acf61711da5b9cfafad7628ad76a47e4e6a14727d839df931",
 "res://data/levels/ch4_pawnshop.tres": "db7d7a2d46ba1292641e420b26a8cf8a53612065b5e5e0e13cc759bd7648cc77",
 "res://data/levels/ch4_revival_lounge.tres": "925367361f2f22ef11738b83b4df97c05eab309794727730af421d79ac3dc616",
 "res://data/levels/ch4_ward_lamp_bay.tres": "833b7d73b8de25d4500126921e68db15e11af3789bd122624f39e9d9e50636d1",
@@ -5541,7 +5541,7 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch4_old_k.tres": "12fcd215976db14a1fc9be7ad661817ae1f99e4f1299b56755a79fa1b1b62f16",
 "res://data/npcs/ch4_original_ledger.tres": "967529943e833ed787b336be06ad7f0be4fd5ae72126fbf25d4d5179f9097406",
 "res://data/npcs/ch4_rail_release.tres": "31954cc5582e918f0f1a4b6dcdde90c516234afcf39fd19428528854c920bbf9",
-"res://data/npcs/ch4_roof_lantern.tres": "fe6f5c479eec34ba687fab769af1794040606aa0a3aff677d1663a5091d9bda1",
+"res://data/npcs/ch4_roof_lantern.tres": "f07ee832fa82ac427e51e6c362f6fbf0050d3a432abeeccf5ab72f21186a2505",
 "res://data/npcs/ch4_safety_catch.tres": "52b80334157469b5c24bc5fe7c5bbabcaa137555f1e93201e41912ae8dc411e7",
 "res://data/npcs/ch4_safety_instruction.tres": "982210e20e0647a70619a1ef755635707d3bdbe5b4949e5bfdea08763f61812a",
 "res://data/npcs/ch4_shift_board.tres": "0b635fb6ee1e4997d2b692b02c7f47b57b0ad5751274aed8a7d6e9fa42a06ab1",

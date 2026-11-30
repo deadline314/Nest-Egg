@@ -76,9 +76,9 @@ def build():
     # P03：射擊線。
     s["ch1_p03_range"] = {"mode": "bubbles", "lines": lines(
         ("old_k", "靶跟訓練器都是今天剛收的，你用自己的槍幫我試準不準。"),
-        ("rin", "彈匣沒問題。你退到白線後面，別靠近背板。"),
+        ("rin", "彈匣看過了。你站到我後面的白線外，別靠近背板。"),
         ("old_k", "我就看它有沒有亂跳。先試低處那個靶，再看上面那個。"),
-        ("rin", "這靶的鉸鏈比外殼新，裡面八成換過零件。"))}
+        ("rin", "這靶的鉸鏈比外殼新，裡面可能換過零件。"))}
     s["ch1_p03_hit"] = {"mode": "bubbles", "lines": lines(
         ("old_k", "落點沒歪，靶也收得住。你再走兩步試，別替它藏毛病。"),
         ("rin", "我收回剛才那句，它的框有點鬆。"),
@@ -98,7 +98,7 @@ def build():
     s["ch1_p04_guard"] = {"mode": "bubbles", "lines": lines(("rin", "這下擋住了。這台出手前會先亮燈，看得出來。"))}
     # 老 K 已回櫃台，凜可邊走邊讀收尾。
     s["ch1_p04_dash"] = {"mode": "radio", "lines": lines(
-        ("rin", "槍沒問題，就是靶框有點鬆，訓練桿也太長了。我先把東西收回去。"),
+        ("rin", "槍還能用，就是靶框鬆了，訓練桿也太長。我先把東西收回去。"),
         ("old_k", "我都記在貨單上了。你過來櫃台，看一下那張復原服務單。"))}
     # P05：服務單與老 K 的說明；依剛才是否真的被訓練器打停而分兩種收尾。
     service = [
@@ -141,7 +141,7 @@ def build():
         return {"title": title, "complete_flag": done_flag, "location": {"level": LEVEL, "cell": [x, y]}}
     quest = {"id": "ch1_prologue", "kind": "main", "title": "試完器材，回店吃飯",
              "background": "老 K 今天收了一批靶和訓練器，要你幫忙試。試完晚飯在廚房保溫，鷺說有份差事。",
-             "reward": "熟悉移動、射擊、近戰、格擋與衝刺；不給錢，也不改你的裝備。",
+             "reward": "練過移動、射擊、近戰、格擋和衝刺。這趟沒有報酬，裝備也不會變。",
              "complete_flag": "ch1_prologue_exit",
              "steps": [step("看看工作桌上今天要試的器材", "ch1_prologue_bench_done", 24),
                        step("取下搬貨台上的試貨工具", "ch1_prologue_jump_done", 30, 17),

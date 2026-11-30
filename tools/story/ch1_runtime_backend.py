@@ -302,7 +302,7 @@ def _attach_topics(source, scenes, dispatch_phases):
         for scene_id, title in spec["topics"]:
             _as_presentation(scenes[scene_id], source.segments[scene_id])
             scenes[scene_id]["then"] = hub_id
-            option = {"id": scene_id.replace("ch1_t_", ""), "text": title, "explanation": "可選話題，不影響主線。", "target": scene_id}
+            option = {"id": scene_id.replace("ch1_t_", ""), "text": title, "explanation": "想多問再問，不影響主線。", "target": scene_id}
             if source.segments[scene_id].when:
                 option["when"] = copy.deepcopy(source.segments[scene_id].when)
             options.append(option)

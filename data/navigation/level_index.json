@@ -348,7 +348,7 @@
 			"height": 24.0,
 			"id": "ch4_nursing_ward",
 			"layout_path": "res://data/levels/ch4_nursing_ward_map.json",
-			"sha256": "ccff6f57f9d6b738910b80a4c5f865498a068175d1d4cd32e33ea5cbc9841f23",
+			"sha256": "37afe6fc05d45e6acf61711da5b9cfafad7628ad76a47e4e6a14727d839df931",
 			"tile_size": 16.0
 		},
 		{
