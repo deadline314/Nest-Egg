@@ -207,7 +207,7 @@ godot --headless --path . res://tools/level_variety_report.tscn -- --out=<絕對
 | `segments` | `[{x0, x1, restart: [欄, 站立列]}]`：在這段裡被淹過頭，回到 restart（不算死、不扣錢） |
 | `cables` | `[{cell: [欄, 列], isolate_flag}]`：指向地圖上的斷電纜 φ。φ 在水位範圍內時不建立自己那灘水，改用水位的水；水面高過纜線那一格時，纜線所在的 segment 持續通電，`isolate_flag` 成立就永遠斷電；通電的水敵人會繞開 |
 
-水深的效果（淺沒有效果、中減速跳低、深沖回 restart）的門檻與數值放在玩法線自己的資料檔，地圖只給水位。給天氣線的唯讀介面：每個水區節點在群組 `water_level`；`surface_y(world_x: float) -> float`（沒有水回傳 INF，常數時間）、`stage() -> int`、訊號 `stage_changed(stage: int)`、`is_live(world_x: float) -> bool`（那一處的水有沒有通電）。`after_x` 走過了沒也一起存在 `water:<id>`，存檔清理要為 `water:` 留一條規則（NE-414 會把不是布林的世界值洗掉），由玩法線處理。
+水深的效果（淺沒有效果、中減速跳低、深沖回 restart）的門檻與數值放在玩法線自己的資料檔，地圖只給水位。給天氣線的唯讀介面：每個水區節點在群組 `water_level`；`water_span() -> Vector2`（這個水區左右兩端的世界 x，天氣線的著色器先讀範圍）、`surface_y(world_x: float) -> float`（沒有水回傳 INF，常數時間；水面不水平時天氣線取中點）、`stage() -> int`、訊號 `stage_changed(stage: int)`、`is_live(world_x: float) -> bool`（那一處的水有沒有通電）。`after_x` 走過了沒也一起存在 `water:<id>`，存檔清理要為 `water:` 留一條規則（NE-414 會把不是布林的世界值洗掉），由玩法線處理。
 
 第三章泵室：`x0` 40、`x1` 61，2 段（0 滿槽 `surface_row` 36；1 低線 `surface_row` 38，`flag` `ch3_pump_low`），纜線 `isolate_flag` `ch3_wet_branch_isolated`。第二章公眾攤道：5 段（0 乾、1 腳踝、2 小腿、3 過膝、4 對帳後退回小腿），1～3 段 `flag` `ch2_evidence_receipt` 加各自的 `after_x`、`unless_flag` `ch2_market_reconciled`，第 4 段 `flag` `ch2_market_reconciled`。
 

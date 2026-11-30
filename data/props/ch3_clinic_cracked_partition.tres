@@ -9,5 +9,5 @@ display_name = "裂縫隔牆"
 look = 3
 hint = "牆上有裂縫：打破它，後面可能有東西"
 max_health = 5
-size_tiles = Vector2i(1, 10)
+size_tiles = Vector2i(3, 10)
 color = Color(0.3, 0.34, 0.4, 1.0)

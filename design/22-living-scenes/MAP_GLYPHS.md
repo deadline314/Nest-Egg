@@ -18,7 +18,7 @@
 | `⦀` | `data/props/hiding_spot.tres` | 門簾凹室（NE-426） | 第二章裝卸間 |
 | `⊓` | `data/props/latch_door.tres` | 門閂門：一側拉開門閂後一直開著，另一側打不開（NE-430） | 第三章天穹辦公接待廊、夾層診所的內側回門、樣品房的靜窗與晚窗之間（NE-456） |
 | `X` | `data/props/ch1_secret_wall.tres` | 裂縫牆（打破露出秘密房間），1 格寬 3 格高；要嵌在牆面或天花板下的開口裡，不要單獨站在走道中間 | 第一章街道（路障高台東側牆面）、倉庫深處；第二章北棟前室 |
-| `▦` | `data/props/ch3_clinic_cracked_partition.tres` | 從地板接到天花板的裂縫隔牆（1 格寬 10 格高，NE-458） | 第三章診所的備品間 |
+| `▦` | `data/props/ch3_clinic_cracked_partition.tres` | 從地板接到天花板的裂縫隔牆（3 格寬 10 格高，放在中間那一格，NE-458） | 第三章診所的備品間 |
 | `x` | `data/props/ch1_crate.tres` | 可打破的貨箱（掩護，掉零錢） | 第一章當舖；第二章市集入口 |
 | `▧` | `data/props/ch4_arena_cover.tres` | 廠房掩護箱 | 第四章清掃工作廊、舊廠外廊、裝卸帶 |
 | `c`／`q` | `data/props/credits_small.tres`／`credits_large.tres` | 信用點 | 各章 |
@@ -45,3 +45,9 @@
 地圖 JSON 的 `staged_enemies: [{"cell": [欄, 列], "flag": "<旗標>", "door": [欄, 列]}]`：進關卡時旗標已成立就照常站在 `cell`；還沒成立就先不生成，旗標在這一趟成立、主角走到約半個畫面內，才從 `door` 淡入走到 `cell`。資料寫壞時記錄是哪一筆並照常生成。
 
 踩過的坑：敵人在畫面外會自己停用（`VisibleOnScreenEnabler2D`），而完全透明的東西渲染時會被略過、永遠算「在畫面外」——淡入的補間如果掛在敵人身上就永遠不會開始。補間要掛在關卡上；headless 測試看不出來，要用原生截圖確認。
+
+## 地圖 JSON 的頂層鍵（地圖線寫進產生器的）
+
+- `interior_backs: [[x0, x1, y0, y1], ...]`（格座標、含兩端）：挖進實心地形的小房間背景畫成室內牆，不透出街景（畫面線 BG-85）。第一章港區街道路障高台裡的秘密房 `[176, 181, 49, 51]`（NE-458）。
+- `staged_enemies`：見上一節。
+- `water_zones`：可升降的區域水位，欄位見 `LEVEL_VARIETY.md`「water_zones 欄位」。
