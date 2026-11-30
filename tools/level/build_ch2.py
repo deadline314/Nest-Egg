@@ -524,6 +524,10 @@ def build_loading():
     # 門簾凹室（NE-426）、吊掛貨箱（NE-405）、可射暗的燈（NE-399）與「不被發現」挑戰（NE-411）。
     a.put(7, 35, MECH_HIDING_SPOT)
     a.put(73, 35, MECH_SUSPENDED_CRATE)
+    # 第二章的霰彈槍（玩法線 NE-433）：收帳人的槍櫃（暫用置物架），代收簿左邊，一開始就在；乾燥盒不動。
+    # 字元只在這裡用（MAP_GLYPHS.md）。
+    kit.RES['⇉'] = 'res://data/weapon_grants/ch2_shotgun.tres'
+    a.put(108, 35, '⇉')
     a.level_options = {'shootable_lamps': 'true'}
     a.challenges = ['res://data/challenges/ch2_loading_unseen.tres']
     a.features.update(loop='下層貨道、雨棚上層與公眾攤道雨棚成環', reward='電線橋上方第 20 列信用點：空中再躍',
