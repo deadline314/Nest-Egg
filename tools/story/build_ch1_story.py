@@ -509,11 +509,31 @@ def build():
         ('egret', "好啦，我嘴巴縫起來。到時候記得帶他去。"),
     ])
 
-    # 街道：出門的獨白、燈的廣播與戰鬥提示（廣播不鎖操作）
-    lines_scene('ch1_b_street_in', 'bubbles', [
-        ('rin', "老 K 每次出門都要問我帶傘了沒。"),
-        ('rin', "下面本來就是水。"),
-    ])
+    # 出門「帶傘了嗎」（ST-68，CUTSCENE_PLAN.md CH1-1）：全作的情感核心第一次由老 K 當面問。
+    # 原本是凜走上街時的兩句轉述氣泡；同一個街口觸發點（凜第一次踏上街就播，只播一次），演的是剛才在店門口那一刻。
+    # 傘桶、門與雨聲是過場線要補的舞台需求（CH01_STAGING_REQUESTS.md）。
+    st = 'ch1_pawnshop_front'
+    y = FLOOR[st]
+    animated('ch1_b_street_in', [
+        stage(st, 320, y - 58, 0.88, 1.0),
+        actor('rin', 'rin', 300, y, 1, scale=actor_scale(st, 'rin'), speaker='rin', pose='idle'),
+        actor('k', 'old_k', 175, y, 1, scale=actor_scale(st, 'old_k'), speaker='old_k', loop='wipe_hands'),
+        move('rin', 455, y, 1.4, True, 'walk'),
+        say('old_k', "帶傘了嗎？"),
+        say('rin', "下面本來就是水。"),
+        say('old_k', "桶裡那些是禾留下的，借了不用還喔。"),
+        face('rin', -1),
+        wait(0.6),
+        say('rin', "我又不是不回來。"),
+        say('old_k', "那也要帶。"),
+        face('rin', 1),
+        say('rin', "飯留著，我回來吃。"),
+        move('rin', 560, y, 1.0, True, 'walk'),
+        {"do": "remove", "id": "rin"},
+        pose('k', 'idle'),
+        wait(1.4),
+        fade(1.0, 0.9),
+    ], budget=20.0)
     # 市集口的兩個人（ST-59）：走過時聽見他們聊收帳通知；可以上前說話，回訪、凜死過、打通路障後各有一句新的（一句話用疊在地圖上的對話框）。
     lines_scene('ch1_b_street_chatter', 'bubbles', [
         ('dock_worker', "市集那頭被收帳的封了，菜車只好繞去碼頭。"),

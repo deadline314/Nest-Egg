@@ -85,7 +85,7 @@ EXTRA_DERIVED = {
 WORLD_FLAGS = ("ch1_street_route_open", "watchdog_defeated", "ch1_flood_gate_open", "ledger_disk_obtained")
 # 章節資訊：章末卡的下一步提示，與結算畫面說明這一版收錄到哪裡（進度已保存，不偽裝成已有第二章）。
 CHAPTER_EXTRA = {
-    "teaser": "下一步：明早核對交盤回執，再去市集查那張缺的附件。",
+    "teaser": "老 K 下樓看漏水，好一陣子沒上來。明早先領報酬，再去市集查那筆少了單子的帳。",
     "release_note": "進度已保存。",
 }
 # 一般死亡依本輪累計次數選序列；初次建檔已計入第一次死亡，之後首次回電話亭就用第二次的簡化版。
@@ -493,6 +493,7 @@ STAGED_TALKS = {
 # 圖鑑裡可以重看的過場（ST-16）與它們的名稱；看過才會出現，重看不改進度（Story.replay）。
 REPLAY_TITLES = {
     "ch1_p01_door": "序章　雨裡的燈",
+    "ch1_b_street_in": "第一章　帶傘了嗎",
     "ch1_c09_wake": "第一章　初次建檔",
     "ch1_c14_home": "第一章　回家",
 }

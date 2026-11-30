@@ -395,8 +395,7 @@ def _handoff(source):
         ("egret", "盤裡有一筆市場修繕的代收，少了付款的單子。明天早上上屋頂再說，今晚先把這趟做完。"),
         ("rin", "沒附件是沒付，還是收了沒記？"),
         ("egret", "現在只知道少一張紙。人家有沒有欠，還輪不到我們說。"),
-        ("lamp", "摘要只是讓你查批號，不用再跑回去拿那片盤啦。"),
-        ("rin", "我抄批號跟缺的那欄。明天先領錢，再去找收據。"),
+        # ST-68：拿掉兩句流程話（批號與摘要用途已在選項說明與摘要文件裡），交盤後的戲留給人。
         ("egret", "旁邊有熱湯。紙收好，別喝到最後連回執一起泡了。"),
         ("rin", "帳我夾在裡面，湯離遠一點。")), binding="cabinet",
         when=all_of(flag("ch1_disk_delivered"), flag("ch1_disk_receipt_taken"), negate(flag("ch1_market_summary_known"))),
@@ -650,13 +649,24 @@ def _clinic_and_home(source):
     home_steps.extend(kitchen.close_stove())
     home_steps.extend(beats(
         ("old_k", "你已經回來了啊，我本來想留一壺。"),
-        ("rin", "我回來了。盤交出去了，錢明天早上再對。"), ("old_k", "八百那張有回執就收好，別拿來墊鍋喔。"),
+        ("rin", "我回來了。盤交出去了，錢明天早上再對。"), ("old_k", "800那張有回執就收好，別拿來墊鍋喔。"),
         ("old_k", "這壺都燒乾了，哪算燒好。我再去裝，今晚就不等它滾了。")))
     home_steps.extend(kitchen.fill_kettle())
-    home_steps.extend(beats(("old_k", "你什麼時候回來的？"), ("rin", "剛才，我站在這裡叫你關火。"),
-        ("old_k", "我有聽見喔。明天先好好吃飯，再來對帳。"), ("rin", "飯留著，錢我明早再算。")))
+    # ST-68（CUTSCENE_PLAN.md CH1-3）：問完「你什麼時候回來的」之後不收回到對帳，留一段沉默；
+    # 老 K 下樓看漏水，凜接過燒水的事。地下室的門與門縫的光、凜翻本子是過場線的舞台需求（CH01_STAGING_REQUESTS.md）。
+    home_steps.extend(beats(("old_k", "你什麼時候回來的？"), ("rin", "剛才，我站在這裡叫你關火。")))
+    home_steps.extend([{"do": "wait", "time": 1.2}])
+    home_steps.extend(beats(("old_k", "我有聽見喔。"), ("old_k", "地下室又在滴水，我下去看一下，你先睡。"),
+        ("rin", "下次水我來燒，你別再開著火走開。")))
+    home_steps.extend([
+        {"do": "move", "id": "k", "to": [560, 304], "time": 2.2, "wait": True, "then": "idle"},
+        {"do": "remove", "id": "k"},
+        {"do": "wait", "time": 0.6},
+        {"do": "face", "id": "rin", "dir": 1},
+        {"do": "wait", "time": 2.0},
+    ])
     # 章末卡只由關卡結尾播一次（章節資訊的 end_title 與 teaser），這裡不再疊一張同樣的完成卡。
-    home_steps.extend([{"do": "fade", "to": 1.0, "time": 1.0}])
+    home_steps.extend([{"do": "fade", "to": 1.0, "time": 1.4}])
     source.add("ch1_c14_home", "F09", steps=home_steps, binding="home", mode="animated",
         when=all_of(flag("ch1_supper_done"), flag("ch1_handoff_done"), negate(flag("ch1_home_done"))),
         completion=(set_flag("ch1_home_done"), set_flag("ch1_complete")),
@@ -777,7 +787,7 @@ def _quests(source):
     source.quests = [
         Quest("ch1_meet_egret", "main", "吃完飯，上屋頂找鷺", "鷺帶來碼頭的差事。老 K 已留晚飯，吃完再上屋頂聽簡報。", "聽完就能出門，報酬等驗收後再對。", "ch1_heard_brief",
             (step("回廚房吃老 K 這次免收的晚飯", "ch1_dinner_done", "dinner"), step("上屋頂聽鷺的完整簡報", "ch1_heard_brief", "brief"))),
-        Quest("ch1_take_disk", "main", "到碼頭倉庫取回資料盤", "鷺要倉庫保險箱裡的一片資料盤。市集今晚封路，燈會帶你走碼頭。", "拿到後送去復原館外的交接櫃驗收。", "ledger_disk_obtained",
+        Quest("ch1_take_disk", "main", "到碼頭倉庫取回資料盤", "這趟的報酬能讓晴岸那頁再多記一筆。資料盤在倉庫保險箱裡，市集今晚封路，燈會帶你走碼頭。", "拿到後送去復原館外的交接櫃驗收。", "ledger_disk_obtained",
             (step("擊倒看門狗，打開倉庫隔牆", "watchdog_defeated", "watchdog"),
              step("打開水閘，確認浮橋還在", "ch1_flood_gate_open", "flood"), step("打開保險箱，取出資料盤", "ledger_disk_obtained", "disk_pickup")),
             ("ch1_heard_brief",), ("ch1_heard_brief",), "還沒聽完差事。", "上屋頂找鷺，聽完回程安排。", completion_requires_steps=True),

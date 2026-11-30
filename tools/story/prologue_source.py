@@ -36,7 +36,7 @@ def _p01():
     y = legacy.FLOOR[st]
     steps = [
         {"do": "scene", "id": "rainy_harbor", "pos": [320, 330], "fade": 1.0},
-        legacy.narrate(["沉港市的下層港區，雨沒有停過，水位每晚都在漲。"], 2.4),
+        legacy.narrate(["沉港市的下層港區，雨沒有停過，水位每晚都在漲。", "在這座城市，人死了還可以再來一次。"], 2.6),
         legacy.title("序章　雨裡的燈", "巢蛋當舖", 1.8),
         # 21:9 遮幅（ST-22）：腳底在對話框頂（y≈232）之上、頭頂在上黑邊（y≈43）之下，人在畫面上約 3 倍。
         # 演員用這個舞台量過的縮放、鏡頭拉遠到 0.88（ST-10）：人在畫面上一樣大，但櫃台回到約 0.65 個身高；
@@ -45,13 +45,21 @@ def _p01():
         legacy.actor("rin", "rin", 385, y, -1, scale=legacy.actor_scale(st, "rin"), pose="idle"),
         legacy.actor("k", "old_k", 175, y, 1, scale=legacy.actor_scale(st, "old_k"), speaker="old_k", loop="wipe_hands"),
         legacy.sfx("pickup", -16),
-        # 開場只留認識老 K 與門扣伏筆的兩句（ST-16 鎖定壓縮）：公共錄音改成凜在門外雨裡走時聽到的街頭廣播
-        # （ch1_p01_announce），「先去工作桌看貨單」由工作桌的提示、任務目標與試靶時老 K 的話接手。
+        # ST-68 主線樣本（STORY_SPINE.md §1、CUTSCENE_PLAN.md PRO-1）：開場一次講完凜在存什麼錢、為了誰，
+        # 以及她把一成當保費的誤會。晴岸的話原本在工作桌（ch1_p02_talk），移到這裡；目錄上的兩個數字與這裡一致。
+        # 凜走到櫃台翻本子（本子是過場線要補的道具，見 CH01_STAGING_REQUESTS.md）。
         say("old_k", "帶上門，順手把鞋擦乾。巢蛋當舖可不收雨水喔。"),
         say("rin", "外面那個門扣又鬆了，我等一下看。"),
+        legacy.move("rin", 300, y, 1.4, True, "walk"),
+        say("old_k", "又在算晴岸那間？上層光是電梯就要換兩趟喔。"),
+        say("rin", "存到27,400了。那間要480,000，下午有太陽，我想讓你搬過去。"),
+        say("old_k", "我在這裡住得好好的，飯也煮得熟。"),
+        say("rin", "你這間連外面有沒有出太陽都看不出來。一成照樣給你，反正死了有保單。"),
+        legacy.wait(0.9),
+        say("old_k", "先把今天過完。後面那批靶等你試，飯我留著。"),
         legacy.fade(1.0, 0.8),
     ]
-    return {"mode": "animated", "pose_policy": "supported", "budget": 26.0, "steps": legacy.spaced(steps)}
+    return {"mode": "animated", "pose_policy": "supported", "budget": 40.0, "steps": legacy.spaced(steps)}
 
 
 def build():
@@ -61,12 +69,11 @@ def build():
     # 門外雨裡的街頭廣播：不鎖操作，邊走邊讀（地圖觸發點在 build_ch1.py 的序章）。
     s["ch1_p01_announce"] = {"mode": "radio", "lines": lines(("voice", "沉港市復原服務提醒您，出門前請確認自己的登記與接應地點。"))}
     # P02：工作桌旁的對話（走到工作桌才算完成移動練習）、自願閱讀的目錄、跳上搬貨台取工具。
+    # 晴岸的話移到開場（ST-68）；工作桌只交代今天的貨與工具，仍是走到工作桌才算完成移動練習。
     s["ch1_p02_talk"] = {"mode": "dialogue", "map_interaction": True, "lines": lines(
-        ("old_k", "又看晴岸啦？上層那裡光是電梯就要換兩趟喔。"),
-        ("rin", "那間要四十八萬，下午有太陽。我想讓你搬過去。"),
-        ("old_k", "我在這裡住得好好的，飯也煮得熟。"),
-        ("rin", "你那間連外面有沒有出太陽都看不出來。"),
-        ("old_k", "先把今天過完。工具我放在搬貨台上，自己跳上去拿，飯我留著。"))}
+        ("old_k", "貨單在桌上，今天收的東西都堆在後面。"),
+        ("rin", "又一整批？上次那箱訓練彈還沒賣完。"),
+        ("old_k", "這批便宜嘛。工具我放在搬貨台上，自己跳上去拿喔。"))}
     s["ch1_p02_catalog"] = {"mode": "dialogue", "lines": lines(
         ("note", "晴岸住宅目錄：日照區邊緣住宅，標價480,000信用點。看房須預約，目錄不代表已經購屋。"),
         ("note", "凜的手記：以前存下的27,400先記在這裡。還沒拿到的差事錢不算，房子的數字也不會自己變小。"),
