@@ -216,24 +216,6 @@
   "contour": "statement",
   "note": "讓步，笑著答應"
  },
- "ch1_b_street_in_01": {
-  "text": "老 K 每次出門都要問我帶傘了沒。",
-  "emotion": "neutral",
-  "intensity": 1,
-  "volume": "soft",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "自言自語，有點好笑"
- },
- "ch1_b_street_in_02": {
-  "text": "下面本來就是水。",
-  "emotion": "cold",
-  "intensity": 1,
-  "volume": "soft",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "淡淡地自答"
- },
  "ch1_b_street_chatter_01": {
   "text": "市集那頭被收帳的封了，菜車只好繞去碼頭。",
   "emotion": "tired",
@@ -818,69 +800,6 @@
   "pace": "normal",
   "contour": "question",
   "note": "順口一問"
- },
- "ch1_t_handoff_summary_01": {
-  "text": "盤裡有一筆市場修繕的代收，少了付款的單子。明天早上上屋頂再說，今晚先把這趟做完。",
-  "emotion": "neutral",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "講正事，不渲染"
- },
- "ch1_t_handoff_summary_02": {
-  "text": "沒附件是沒付，還是收了沒記？",
-  "emotion": "neutral",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "normal",
-  "contour": "question",
-  "note": "直接問"
- },
- "ch1_t_handoff_summary_03": {
-  "text": "現在只知道少一張紙。人家有沒有欠，還輪不到我們說。",
-  "emotion": "cold",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "把話收住，不亂猜"
- },
- "ch1_t_handoff_summary_04": {
-  "text": "摘要只是讓你查批號，不用再跑回去拿那片盤啦。",
-  "emotion": "warm",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "fast",
-  "contour": "statement",
-  "note": "輕鬆帶過"
- },
- "ch1_t_handoff_summary_05": {
-  "text": "我抄批號跟缺的那欄。明天先領錢，再去找收據。",
-  "emotion": "neutral",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "像在列待辦"
- },
- "ch1_t_handoff_summary_06": {
-  "text": "旁邊有熱湯。紙收好，別喝到最後連回執一起泡了。",
-  "emotion": "tease",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "叮嚀裡帶玩笑"
- },
- "ch1_t_handoff_summary_07": {
-  "text": "帳我夾在裡面，湯離遠一點。",
-  "emotion": "neutral",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "照做"
  },
  "ch1_t_handoff_revisit_01": {
   "text": "今晚就交這一片。其他要對的，明天再說。",
@@ -1908,87 +1827,6 @@
   "contour": "statement",
   "note": "提醒"
  },
- "ch1_c14_home_01": {
-  "text": "老 K，壺裡已經沒水了，我先把爐火關掉。",
-  "emotion": "tired",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "累，先處理爐火"
- },
- "ch1_c14_home_02": {
-  "text": "你已經回來了啊，我本來想留一壺。",
-  "emotion": "surprised",
-  "intensity": 1,
-  "volume": "soft",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "回過神來"
- },
- "ch1_c14_home_03": {
-  "text": "我回來了。盤交出去了，錢明天早上再對。",
-  "emotion": "tired",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "累"
- },
- "ch1_c14_home_04": {
-  "text": "八百那張有回執就收好，別拿來墊鍋喔。",
-  "emotion": "warm",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "叮嚀，裝沒事"
- },
- "ch1_c14_home_05": {
-  "text": "這壺都燒乾了，哪算燒好。我再去裝，今晚就不等它滾了。",
-  "emotion": "warm",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "slow",
-  "contour": "statement",
-  "note": "越擔心越講小事"
- },
- "ch1_c14_home_06": {
-  "text": "你什麼時候回來的？",
-  "emotion": "surprised",
-  "intensity": 1,
-  "volume": "soft",
-  "pace": "slow",
-  "contour": "question",
-  "note": "糊塗了一下，剛問過又問"
- },
- "ch1_c14_home_07": {
-  "text": "剛才，我站在這裡叫你關火。",
-  "emotion": "sad",
-  "intensity": 1,
-  "volume": "soft",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "停了一下，輕聲提醒"
- },
- "ch1_c14_home_08": {
-  "text": "我有聽見喔。明天先好好吃飯，再來對帳。",
-  "emotion": "warm",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "裝沒事"
- },
- "ch1_c14_home_09": {
-  "text": "飯留著，錢我明早再算。",
-  "emotion": "warm",
-  "intensity": 1,
-  "volume": "soft",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "不戳破"
- },
  "ch1_t_home_revisit_01": {
   "text": "回執放乾的那格，飯在鍋裡，明早再算喔。",
   "emotion": "warm",
@@ -2448,24 +2286,6 @@
   "contour": "statement",
   "note": "天穹的客服錄音，平板、客氣"
  },
- "ch1_p01_door_01": {
-  "text": "帶上門，順手把鞋擦乾。巢蛋當舖可不收雨水喔。",
-  "emotion": "warm",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "隨口叮嚀，很日常"
- },
- "ch1_p01_door_02": {
-  "text": "外面那個門扣又鬆了，我等一下看。",
-  "emotion": "neutral",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "進門順手報告"
- },
  "ch1_p01_announce_01": {
   "text": "沉港市復原服務提醒您，出門前請確認自己的登記與接應地點。",
   "emotion": "warm",
@@ -2474,51 +2294,6 @@
   "pace": "slow",
   "contour": "statement",
   "note": "公共廣播，溫柔、平板、沒有情緒"
- },
- "ch1_p02_talk_01": {
-  "text": "又看晴岸啦？上層那裡光是電梯就要換兩趟喔。",
-  "emotion": "tease",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "打哈哈"
- },
- "ch1_p02_talk_02": {
-  "text": "那間要四十八萬，下午有太陽。我想讓你搬過去。",
-  "emotion": "neutral",
-  "intensity": 2,
-  "volume": "normal",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "認真"
- },
- "ch1_p02_talk_03": {
-  "text": "我在這裡住得好好的，飯也煮得熟。",
-  "emotion": "warm",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "打哈哈帶過"
- },
- "ch1_p02_talk_04": {
-  "text": "你那間連外面有沒有出太陽都看不出來。",
-  "emotion": "neutral",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "不放棄"
- },
- "ch1_p02_talk_05": {
-  "text": "先把今天過完。工具我放在搬貨台上，自己跳上去拿，飯我留著。",
-  "emotion": "warm",
-  "intensity": 1,
-  "volume": "normal",
-  "pace": "normal",
-  "contour": "statement",
-  "note": "把話題轉走"
  },
  "ch1_p02_catalog_01": {
   "text": "我把這頁折起來，等錢夠了再翻開。",
@@ -2897,5 +2672,284 @@
   "pace": "normal",
   "contour": "statement",
   "note": "有點無奈"
+ },
+ "ch1_p01_door_01": {
+  "text": "帶上門，順手把鞋擦乾。巢蛋當舖可不收雨水喔。",
+  "emotion": "warm",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "擦著手隨口叮嚀，熟人的碎念"
+ },
+ "ch1_p01_door_02": {
+  "text": "外面那個門扣又鬆了，我等一下看。",
+  "emotion": "neutral",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "邊甩雨邊回，沒當一回事"
+ },
+ "ch1_p01_door_03": {
+  "text": "又在算晴岸那間？上層光是電梯就要換兩趟喔。",
+  "emotion": "tease",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "question",
+  "note": "探頭看她的本子，半調侃"
+ },
+ "ch1_p01_door_04": {
+  "text": "存到27,400了。那間要480,000，下午有太陽，我想讓你搬過去。",
+  "emotion": "warm",
+  "intensity": 2,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "數字唸得很認真，說到搬過去時抬頭看他"
+ },
+ "ch1_p01_door_05": {
+  "text": "我在這裡住得好好的，飯也煮得熟。",
+  "emotion": "neutral",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "打哈哈岔開"
+ },
+ "ch1_p01_door_06": {
+  "text": "你這間連外面有沒有出太陽都看不出來。一成照樣給你，反正死了有保單。",
+  "emotion": "neutral",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "fast",
+  "contour": "statement",
+  "note": "前半嫌他，後半保單那句隨口帶過，不抬頭"
+ },
+ "ch1_p01_door_07": {
+  "text": "先把今天過完。後面那批靶等你試，飯我留著。",
+  "emotion": "warm",
+  "intensity": 1,
+  "volume": "soft",
+  "pace": "slow",
+  "contour": "statement",
+  "note": "停了一下才開口，比平常輕"
+ },
+ "ch1_p02_talk_01": {
+  "text": "貨單在桌上，今天收的東西都堆在後面。",
+  "emotion": "neutral",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "交代今天的貨"
+ },
+ "ch1_p02_talk_02": {
+  "text": "又一整批？上次那箱訓練彈還沒賣完。",
+  "emotion": "tease",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "rhetorical",
+  "note": "嫌他又進貨"
+ },
+ "ch1_p02_talk_03": {
+  "text": "這批便宜嘛。工具我放在搬貨台上，自己跳上去拿喔。",
+  "emotion": "warm",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "理直氣壯"
+ },
+ "ch1_b_street_in_01": {
+  "text": "帶傘了嗎？",
+  "emotion": "warm",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "question",
+  "note": "每天都問的那一句，習慣而不是擔心的口氣"
+ },
+ "ch1_b_street_in_02": {
+  "text": "下面本來就是水。",
+  "emotion": "neutral",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "頭也不回，邊走邊頂"
+ },
+ "ch1_b_street_in_03": {
+  "text": "桶裡那些是禾留下的，借了不用還喔。",
+  "emotion": "warm",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "slow",
+  "contour": "statement",
+  "note": "提到禾時聲音稍微放軟"
+ },
+ "ch1_b_street_in_04": {
+  "text": "我又不是不回來。",
+  "emotion": "neutral",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "rhetorical",
+  "note": "停下回頭，無心的一句"
+ },
+ "ch1_b_street_in_05": {
+  "text": "那也要帶。",
+  "emotion": "warm",
+  "intensity": 1,
+  "volume": "soft",
+  "pace": "slow",
+  "contour": "statement",
+  "note": "很輕，不是命令"
+ },
+ "ch1_b_street_in_06": {
+  "text": "飯留著，我回來吃。",
+  "emotion": "neutral",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "推門前丟下一句"
+ },
+ "ch1_c14_home_01": {
+  "text": "老 K，壺裡已經沒水了，我先把爐火關掉。",
+  "emotion": "tired",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "累了，一進門就看到壺空了"
+ },
+ "ch1_c14_home_02": {
+  "text": "你已經回來了啊，我本來想留一壺。",
+  "emotion": "warm",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "有點慌，用小事蓋過去"
+ },
+ "ch1_c14_home_03": {
+  "text": "我回來了。盤交出去了，錢明天早上再對。",
+  "emotion": "tired",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "交代完差事"
+ },
+ "ch1_c14_home_04": {
+  "text": "800那張有回執就收好，別拿來墊鍋喔。",
+  "emotion": "warm",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "碎念"
+ },
+ "ch1_c14_home_05": {
+  "text": "這壺都燒乾了，哪算燒好。我再去裝，今晚就不等它滾了。",
+  "emotion": "warm",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "邊拿壺邊說，像在找事做"
+ },
+ "ch1_c14_home_06": {
+  "text": "你什麼時候回來的？",
+  "emotion": "surprised",
+  "intensity": 1,
+  "volume": "soft",
+  "pace": "slow",
+  "contour": "question",
+  "note": "真的不知道她回來了，問得很平常"
+ },
+ "ch1_c14_home_07": {
+  "text": "剛才，我站在這裡叫你關火。",
+  "emotion": "neutral",
+  "intensity": 1,
+  "volume": "soft",
+  "pace": "slow",
+  "contour": "statement",
+  "note": "愣了一下才答，不帶責備"
+ },
+ "ch1_c14_home_08": {
+  "text": "我有聽見喔。",
+  "emotion": "warm",
+  "intensity": 1,
+  "volume": "soft",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "裝作沒事"
+ },
+ "ch1_c14_home_09": {
+  "text": "地下室又在滴水，我下去看一下，你先睡。",
+  "emotion": "neutral",
+  "intensity": 1,
+  "volume": "soft",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "已經轉身，找藉口離開"
+ },
+ "ch1_c14_home_10": {
+  "text": "下次水我來燒，你別再開著火走開。",
+  "emotion": "tired",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "對著他的背說，口氣像嫌他，其實在照顧他"
+ },
+ "ch1_t_handoff_summary_01": {
+  "text": "盤裡有一筆市場修繕的代收，少了付款的單子。明天早上上屋頂再說，今晚先把這趟做完。",
+  "emotion": "neutral",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "講正事，不渲染"
+ },
+ "ch1_t_handoff_summary_02": {
+  "text": "沒附件是沒付，還是收了沒記？",
+  "emotion": "neutral",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "question",
+  "note": "直接問"
+ },
+ "ch1_t_handoff_summary_03": {
+  "text": "現在只知道少一張紙。人家有沒有欠，還輪不到我們說。",
+  "emotion": "cold",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "把話收住，不亂猜"
+ },
+ "ch1_t_handoff_summary_04": {
+  "text": "旁邊有熱湯。紙收好，別喝到最後連回執一起泡了。",
+  "emotion": "tease",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "叮嚀裡帶玩笑"
+ },
+ "ch1_t_handoff_summary_05": {
+  "text": "帳我夾在裡面，湯離遠一點。",
+  "emotion": "neutral",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "照做"
  }
 }

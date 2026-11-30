@@ -39,10 +39,6 @@
   "ja": "上の的を試したいなら台に飛び乗りな。試さなくてもいい。訓練機はもっと奥だ。",
   "en": "To test the top one, jump onto the platform. You don't have to; the rig is further back."
  },
- "下一步：明早核對交盤回執，再去市集查那張缺的附件。": {
-  "ja": "次の目標：明朝、引き渡しの受領証を照合する。その後、マーケットで欠けている添付を調べる。",
-  "en": "Next: tomorrow morning, check the handover receipt, then look into the missing attachment at the market."
- },
  "下面本來就是水。": {
   "ja": "下はもう水だろ。",
   "en": "Down here it's already water."
@@ -219,10 +215,6 @@
   "ja": "いったい何の記録を読んでるんだ？",
   "en": "What kind of records do you read?"
  },
- "你那間連外面有沒有出太陽都看不出來。": {
-  "ja": "あんたの部屋じゃ、晴れてるかどうかも分からないだろ。",
-  "en": "From your room you can't even tell if the sun's out."
- },
  "你知道流程的，我們再走一次。": {
   "ja": "流れは分かってるよね。もう一回いこう。",
   "en": "You know the drill. Let's go again."
@@ -354,10 +346,6 @@
  "留不留下都能回家。阿梨真的告訴你住址，才會記進本子。": {
   "ja": "残っても帰っても家には戻れる。住所は梨が実際に教えてくれたときだけ手帳に記す。",
   "en": "Either way you can go home. Her address only goes in your notebook once Pear actually tells you."
- },
- "八百那張有回執就收好，別拿來墊鍋喔。": {
-  "ja": "八百のやつは、受領証があるなら大事にしまっておくんだよ。鍋敷きにするんじゃないよ。",
-  "en": "Keep that eight-hundred slip safe if it has a receipt, and don't use it as a pot mat, you hear?"
  },
  "再來一次，沒關係。": {
   "ja": "もう一度でいい。大丈夫。",
@@ -917,10 +905,6 @@
   "ja": "分かってる。ちゃんと食べに帰る。",
   "en": "I know. I'll be back to eat."
  },
- "我有聽見喔。明天先好好吃飯，再來對帳。": {
-  "ja": "聞こえてたよ。明日はまずちゃんと飯を食べなさい。それから帳面を見よう。",
-  "en": "I heard you. Eat a proper meal tomorrow first, then we'll go over the accounts."
- },
  "燈你關了，貨單上的毛病我也看到了。剩下的我來收，飯還熱著喔。": {
   "ja": "明かりは消してくれたな。伝票の不具合も見たぞ。残りは片付けておく。飯はまだ温かいぞ。",
   "en": "You turned the lights off, and I saw the problems on the sheet. I'll wrap up the rest. Dinner's still hot."
@@ -936,10 +920,6 @@
  "我留下，麵就這一碗？": {
   "ja": "残る。麺はこの一杯だけか？",
   "en": "I'll stay. Is it just this one bowl of noodles?"
- },
- "我抄批號跟缺的那欄。明天先領錢，再去找收據。": {
-  "ja": "バッチ番号と抜けてる欄を写しておく。明日はまず金を受け取って、それから領収書を探す。",
-  "en": "I'll copy the batch number and the missing column. Tomorrow I get paid first, then I go find the receipt."
  },
  "我看見燈了。你把它調慢一點，別讓機器把我的手臂折掉。": {
   "ja": "光ったのは見えた。少し遅くしてくれ。機械に腕を折られたくない。",
@@ -1060,10 +1040,6 @@
  "晴岸那邊是曬得到太陽的住宅區欸，你想在那裡買房子？": {
   "ja": "晴岸って、日の当たる住宅地じゃないか。あそこに家を買う気かい？",
   "en": "Clearwater's the neighborhood that actually gets sun. You want to buy a place up there?"
- },
- "那間要四十八萬，下午有太陽。我想讓你搬過去。": {
-  "ja": "四十八万クレジット。午後は日が差すんだ。あそこへ越してほしい。",
-  "en": "It's 480,000 credits. It gets afternoon sun. I want you to move there."
  },
  "先不決定，可以再跟阿梨說話。": {
   "ja": "まだ決めない。梨とはまた話せる。",
@@ -1245,10 +1221,6 @@
   "ja": "ディスクに市場修繕の代理徴収が一件あって、支払いの伝票がない。話は明日の朝、屋上で。今夜はこの仕事を片付けな。",
   "en": "There's a market repair collection on that disk with no payment slip. We'll talk on the roof tomorrow morning. Tonight, just finish this run."
  },
- "又看晴岸啦？上層那裡光是電梯就要換兩趟喔。": {
-  "ja": "また晴岸か？ 上層のあそこまで、エレベーターだけで二度も乗り換えるんだぞ。",
-  "en": "The Far Shore catalog again? That's two elevator transfers up."
- },
  "看杯邊的布角": {
   "ja": "茶碗のふちにある布の端を見る。",
   "en": "Look at the cloth corner by the cup."
@@ -1332,10 +1304,6 @@
  "老 K 在吃飯。": {
   "ja": "老Kが飯を食ってる。",
   "en": "Old K is eating."
- },
- "老 K 每次出門都要問我帶傘了沒。": {
-  "ja": "出かけるたびに、老Kは傘を持ったか聞いてくる。",
-  "en": "Every time I head out, Old K asks if I've got my umbrella."
  },
  "老 K，壺裡已經沒水了，我先把爐火關掉。": {
   "ja": "老K、ポットの水がもうないぞ。先にコンロの火を消しとく。",
@@ -1557,10 +1525,6 @@
   "ja": "缶の渡し賃は別に取ってある。今日の帳面には入れないでくれよ。",
   "en": "I'm keeping the ferry money in the tin separate. Leave it out of today's books."
  },
- "摘要只是讓你查批號，不用再跑回去拿那片盤啦。": {
-  "ja": "要約はバッチ番号を調べるためだけです。あのディスクを取りに戻らなくていいですよ。",
-  "en": "The summary's just so you can look up the batch number. No need to run back for that disk."
- },
  "這個不賣。有人回不來，還是要留一筆給他走完路。": {
   "ja": "これは売らないよ。帰ってこられなかった者のために、渡る分は残しておくんだ。",
   "en": "Not for sale. Someone may never come back, and we still keep a sum to see them across."
@@ -1689,10 +1653,6 @@
   "ja": "ゆっくり考えて。急がなくていいよ。",
   "en": "Take your time. No rush."
  },
- "先把今天過完。工具我放在搬貨台上，自己跳上去拿，飯我留著。": {
-  "ja": "まずは今日を片付けな。道具は荷台の上だ、跳び乗って取ってこい。飯は取っといてやる。",
-  "en": "Get through today first. Your tools are up on the loading deck, hop up and grab them. I'll keep dinner for you."
- },
  "那就欠著，我不算利息。你也可以坐下來吃，今晚算我請。": {
   "ja": "じゃあ、つけにしとこう。利息はなし。座って食べてもいいよ、今夜は私のおごり。",
   "en": "Then owe it. No interest. Or sit down and eat, and tonight's on me."
@@ -1789,10 +1749,6 @@
   "ja": "飯は台所で温めてあるぞ。横の戸から入って、食ってから屋上へ行きな。",
   "en": "Dinner's warm in the kitchen. Go in through the side door, eat, then head up to the roof."
  },
- "飯留著，錢我明早再算。": {
-  "ja": "飯は取っておいてくれ。金は明朝に計算する。",
-  "en": "Keep the food for me. I'll count the money tomorrow morning."
- },
  "飯要涼了喔，先吃飯吧。": {
   "ja": "飯が冷めるよ。先に食べな。",
   "en": "Your food's going cold. Eat first."
@@ -1837,10 +1793,6 @@
   "ja": "鷺が埠頭の仕事を持ってきた。老Kが夕飯を取っておいてくれた。食べてから屋上で説明を聞こう。",
   "en": "Egret has a job at the docks. Old K saved your dinner. Eat first, then go up to the roof for the briefing."
  },
- "鷺要倉庫保險箱裡的一片資料盤。市集今晚封路，燈會帶你走碼頭。": {
-  "ja": "鷺は倉庫の金庫にあるデータディスクを求めている。今夜は市場が封鎖されているので、灯が波止場沿いに案内する。",
-  "en": "Egret wants a data disk from the warehouse safe. The market is closed off tonight, so Wick will guide you along the docks."
- },
  "麵吃完就回家吧，明天的帳明天再算。": {
   "ja": "麺を食べたら帰りなよ。明日の勘定は明日。",
   "en": "Finish the noodles and go home. Tomorrow's accounts can wait for tomorrow."
@@ -1873,58 +1825,58 @@
   "ja": "巣卵質店",
   "en": "Nest Egg Pawnshop"
  },
-  "封條還完整。": {
-    "ja": "封は無傷だ。",
-    "en": "The seal is intact."
-  },
-  "鎖和封條都沒動過，箱子還留在原位。": {
-    "ja": "錠も封もそのまま。箱は元の場所にある。",
-    "en": "The lock and seal are untouched. The box is still in place."
-  },
-  "機殼的開關不動了，旁邊那盞指示燈沒亮。": {
-    "ja": "ケースのスイッチが引っ掛かって、隣の表示灯も消えている。",
-    "en": "The casing switch is stuck, and the indicator beside it is off."
-  },
-  "扶正機殼的開關。": {
-    "ja": "ケースのスイッチを戻す。",
-    "en": "Reset the casing switch."
-  },
-  "只排掉機殼裡的積水，水坑和水閘不會變。": {
-    "ja": "ケースの中の水を抜くだけ。水たまりと水門は変わらない。",
-    "en": "Only drains the water in the casing. The pit and the floodgate don't change."
-  },
-  "先保持原狀。": {
-    "ja": "今はそのままにする。",
-    "en": "Leave it for now."
-  },
-  "不影響去保險箱，回來還能修。": {
-    "ja": "金庫へ行くのには影響しない。戻ってから直せる。",
-    "en": "Doesn't stop you reaching the safe. You can fix it on the way back."
-  },
-  "指示燈亮了，前面的水閘還得另外開。": {
-    "ja": "表示灯がついた。先の水門は別に開けないと。",
-    "en": "The indicator is on. I still need to open the sluice ahead separately."
-  },
-  "機殼的指示燈還亮著，開關也留在原位。": {
-    "ja": "ケースの表示灯はついたまま。スイッチも戻した位置にある。",
-    "en": "The casing indicator is still on, and the switch remains in position."
-  },
-  "帳冊箱": {
-    "ja": "帳簿の箱",
-    "en": "Ledger box"
-  },
-  "抽水機外殼": {
-    "ja": "ポンプのケース",
-    "en": "Pump casing"
-  },
-  "{interact} 查看帳冊箱的鎖": {
-    "ja": "{interact} 帳簿箱の錠を見る",
-    "en": "{interact} Inspect the ledger lock"
-  },
-  "{interact} 查看抽水機外殼": {
-    "ja": "{interact} ポンプのケースを見る",
-    "en": "{interact} Inspect the pump casing"
-  },
+ "封條還完整。": {
+  "ja": "封は無傷だ。",
+  "en": "The seal is intact."
+ },
+ "鎖和封條都沒動過，箱子還留在原位。": {
+  "ja": "錠も封もそのまま。箱は元の場所にある。",
+  "en": "The lock and seal are untouched. The box is still in place."
+ },
+ "機殼的開關不動了，旁邊那盞指示燈沒亮。": {
+  "ja": "ケースのスイッチが引っ掛かって、隣の表示灯も消えている。",
+  "en": "The casing switch is stuck, and the indicator beside it is off."
+ },
+ "扶正機殼的開關。": {
+  "ja": "ケースのスイッチを戻す。",
+  "en": "Reset the casing switch."
+ },
+ "只排掉機殼裡的積水，水坑和水閘不會變。": {
+  "ja": "ケースの中の水を抜くだけ。水たまりと水門は変わらない。",
+  "en": "Only drains the water in the casing. The pit and the floodgate don't change."
+ },
+ "先保持原狀。": {
+  "ja": "今はそのままにする。",
+  "en": "Leave it for now."
+ },
+ "不影響去保險箱，回來還能修。": {
+  "ja": "金庫へ行くのには影響しない。戻ってから直せる。",
+  "en": "Doesn't stop you reaching the safe. You can fix it on the way back."
+ },
+ "指示燈亮了，前面的水閘還得另外開。": {
+  "ja": "表示灯がついた。先の水門は別に開けないと。",
+  "en": "The indicator is on. I still need to open the sluice ahead separately."
+ },
+ "機殼的指示燈還亮著，開關也留在原位。": {
+  "ja": "ケースの表示灯はついたまま。スイッチも戻した位置にある。",
+  "en": "The casing indicator is still on, and the switch remains in position."
+ },
+ "帳冊箱": {
+  "ja": "帳簿の箱",
+  "en": "Ledger box"
+ },
+ "抽水機外殼": {
+  "ja": "ポンプのケース",
+  "en": "Pump casing"
+ },
+ "{interact} 查看帳冊箱的鎖": {
+  "ja": "{interact} 帳簿箱の錠を見る",
+  "en": "{interact} Inspect the ledger lock"
+ },
+ "{interact} 查看抽水機外殼": {
+  "ja": "{interact} ポンプのケースを見る",
+  "en": "{interact} Inspect the pump casing"
+ },
  "發傳單的人": {
   "ja": "ビラ配り",
   "en": "Flyer Distributor"
@@ -2008,5 +1960,85 @@
  "守衛的步槍還上著膛，我帶走了。": {
   "ja": "警備のライフル、まだ弾が入ってる。もらっていく。",
   "en": "Guard's rifle is still loaded. I'm taking it."
+ },
+ "老 K 下樓看漏水，好一陣子沒上來。明早先領報酬，再去市集查那筆少了單子的帳。": {
+  "ja": "老Kは雨漏りを見に下へ降りたまま、しばらく上がってこなかった。明日の朝は報酬を受け取って、それからマーケットで伝票の欠けた勘定を調べる。",
+  "en": "Old K went down to check the leak and didn't come back up for a long while. Tomorrow morning, collect the pay, then look into the market account with the missing slip."
+ },
+ "這趟的報酬能讓晴岸那頁再多記一筆。資料盤在倉庫保險箱裡，市集今晚封路，燈會帶你走碼頭。": {
+  "ja": "この仕事の報酬で、晴岸のページにまた一行書き足せる。データディスクは倉庫の金庫の中。今夜はマーケットが封鎖されているので、灯が波止場の道を案内する。",
+  "en": "This job's pay means one more line on the Far Shore page. The data disk is in the warehouse safe. The market is closed off tonight, so Wick will guide you along the docks."
+ },
+ "帶傘了嗎？": {
+  "ja": "傘は持ったか？",
+  "en": "Did you bring an umbrella?"
+ },
+ "桶裡那些是禾留下的，借了不用還喔。": {
+  "ja": "その桶の傘は禾が残したもんだ。借りても返さなくていいんだよ。",
+  "en": "The ones in the stand are Rye's. You borrow one, you don't have to bring it back."
+ },
+ "我又不是不回來。": {
+  "ja": "別に、帰ってこないわけじゃない。",
+  "en": "It's not like I'm not coming back."
+ },
+ "那也要帶。": {
+  "ja": "それでも持っていきな。",
+  "en": "Take one anyway."
+ },
+ "飯留著，我回來吃。": {
+  "ja": "飯は取っといて。帰ったら食べる。",
+  "en": "Save me dinner. I'll eat when I'm back."
+ },
+ "第一章　帶傘了嗎": {
+  "ja": "第一章　傘は持ったか",
+  "en": "Chapter 1: Did You Bring an Umbrella?"
+ },
+ "800那張有回執就收好，別拿來墊鍋喔。": {
+  "ja": "800のやつは、受領証があるなら大事にしまっておくんだよ。鍋敷きにするんじゃないよ。",
+  "en": "Keep that 800 slip safe if it has a receipt, and don't use it as a pot mat, you hear?"
+ },
+ "我有聽見喔。": {
+  "ja": "聞こえてたよ。",
+  "en": "I heard you."
+ },
+ "地下室又在滴水，我下去看一下，你先睡。": {
+  "ja": "地下室がまた漏ってる。ちょっと見てくるから、先に寝てな。",
+  "en": "The basement's dripping again. I'll go take a look. You get some sleep."
+ },
+ "下次水我來燒，你別再開著火走開。": {
+  "ja": "次からお湯はおれが沸かす。火をつけたまま離れるなよ。",
+  "en": "Next time I'll boil the water. Don't walk off with the stove on."
+ },
+ "在這座城市，人死了還可以再來一次。": {
+  "ja": "この街では、人は死んでも、もう一度やり直せる。",
+  "en": "In this city, people who die can try again."
+ },
+ "又在算晴岸那間？上層光是電梯就要換兩趟喔。": {
+  "ja": "また晴岸の部屋の計算か？ 上層は、エレベーターだけで二度も乗り換えるんだぞ。",
+  "en": "Doing the Far Shore math again? Getting up there takes two elevator transfers alone."
+ },
+ "存到27,400了。那間要480,000，下午有太陽，我想讓你搬過去。": {
+  "ja": "27,400まで貯まった。あの部屋は480,000で、午後は日が入る。あんたにあそこへ移ってほしい。",
+  "en": "I'm up to 27,400. That place is 480,000, and it gets afternoon sun. I want you to move there."
+ },
+ "你這間連外面有沒有出太陽都看不出來。一成照樣給你，反正死了有保單。": {
+  "ja": "ここじゃ外に日が出てるかも分からないだろ。一割はいつも通り渡す。どうせ死んでも保険がある。",
+  "en": "In here you can't even tell if the sun's out. You still get your ten percent. If I die, the policy covers it anyway."
+ },
+ "先把今天過完。後面那批靶等你試，飯我留著。": {
+  "ja": "まずは今日を片付けな。裏の的がお前を待ってる。飯は取っておくよ。",
+  "en": "Get through today first. The targets out back are waiting on you. I'll keep dinner for you."
+ },
+ "貨單在桌上，今天收的東西都堆在後面。": {
+  "ja": "伝票は机の上だ。今日引き取った品は全部裏に積んである。",
+  "en": "The manifest's on the desk. Everything I took in today is stacked out back."
+ },
+ "又一整批？上次那箱訓練彈還沒賣完。": {
+  "ja": "また丸ごと一山？ 前の訓練弾の箱もまだ売れてないだろ。",
+  "en": "A whole lot again? You haven't even sold the last crate of training rounds."
+ },
+ "這批便宜嘛。工具我放在搬貨台上，自己跳上去拿喔。": {
+  "ja": "安かったんだよ。道具は搬入台に置いといたから、自分で跳び乗って取りな。",
+  "en": "It was cheap. The tools are up on the loading platform. Hop up and grab them yourself."
  }
 }

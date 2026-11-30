@@ -4,7 +4,7 @@
   "title": "第一章　傘",
   "subtitle": "沉港市・下層港區",
   "end_title": "第一章　傘　完",
-  "teaser": "下一步：明早核對交盤回執，再去市集查那張缺的附件。",
+  "teaser": "老 K 下樓看漏水，好一陣子沒上來。明早先領報酬，再去市集查那筆少了單子的帳。",
   "release_note": "進度已保存。",
   "languages": [
    "zh",
@@ -17,8 +17,8 @@
   "subtitle_en": "Sinkport · Lower Docks",
   "end_title_ja": "第一章　傘　完",
   "end_title_en": "Chapter 1: Kasa, Complete",
-  "teaser_ja": "次の目標：明朝、引き渡しの受領証を照合する。その後、マーケットで欠けている添付を調べる。",
-  "teaser_en": "Next: tomorrow morning, check the handover receipt, then look into the missing attachment at the market.",
+  "teaser_ja": "老Kは雨漏りを見に下へ降りたまま、しばらく上がってこなかった。明日の朝は報酬を受け取って、それからマーケットで伝票の欠けた勘定を調べる。",
+  "teaser_en": "Old K went down to check the leak and didn't come back up for a long while. Tomorrow morning, collect the pay, then look into the market account with the missing slip.",
   "release_note_ja": "進行状況を保存しました。",
   "release_note_en": "Progress saved."
  },
@@ -574,7 +574,7 @@
    "id": "ch1_take_disk",
    "kind": "main",
    "title": "到碼頭倉庫取回資料盤",
-   "background": "鷺要倉庫保險箱裡的一片資料盤。市集今晚封路，燈會帶你走碼頭。",
+   "background": "這趟的報酬能讓晴岸那頁再多記一筆。資料盤在倉庫保險箱裡，市集今晚封路，燈會帶你走碼頭。",
    "reward": "拿到後送去復原館外的交接櫃驗收。",
    "complete_flag": "ledger_disk_obtained",
    "steps": [
@@ -629,8 +629,8 @@
    "suggestion": "上屋頂找鷺，聽完回程安排。",
    "title_ja": "埠頭の倉庫で資料ディスクを回収する",
    "title_en": "Retrieve the data disc from the dock warehouse",
-   "background_ja": "鷺は倉庫の金庫にあるデータディスクを求めている。今夜は市場が封鎖されているので、灯が波止場沿いに案内する。",
-   "background_en": "Egret wants a data disk from the warehouse safe. The market is closed off tonight, so Wick will guide you along the docks.",
+   "background_ja": "この仕事の報酬で、晴岸のページにまた一行書き足せる。データディスクは倉庫の金庫の中。今夜はマーケットが封鎖されているので、灯が波止場の道を案内する。",
+   "background_en": "This job's pay means one more line on the Far Shore page. The data disk is in the warehouse safe. The market is closed off tonight, so Wick will guide you along the docks.",
    "reward_ja": "手に入れたら、復元館の外の受け渡しロッカーで検収を受ける。",
    "reward_en": "Once you have it, take it to the drop locker outside the Restoration Bar for inspection.",
    "blocked_reason_ja": "まだ仕事の説明を聞き終えていない。",
@@ -1214,21 +1214,149 @@
    ]
   },
   "ch1_b_street_in": {
-   "mode": "bubbles",
-   "lines": [
+   "mode": "animated",
+   "pose_policy": "supported",
+   "budget": 20.0,
+   "steps": [
     {
-     "speaker": "rin",
-     "text": "老 K 每次出門都要問我帶傘了沒。",
-     "ja": "出かけるたびに、老Kは傘を持ったか聞いてくる。",
-     "en": "Every time I head out, Old K asks if I've got my umbrella."
+     "do": "scene",
+     "id": "ch1_pawnshop_front",
+     "pos": [
+      320,
+      291.5
+     ],
+     "zoom": 0.88,
+     "fade": 1.0
     },
     {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      300,
+      348
+     ],
+     "facing": 1,
+     "scale": 3.4,
+     "weapon": "",
+     "speaker": "rin",
+     "pose": "idle"
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      175,
+      348
+     ],
+     "facing": 1,
+     "scale": 3.6,
+     "weapon": "",
+     "speaker": "old_k",
+     "loop": "wipe_hands"
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      455,
+      348
+     ],
+     "time": 1.4,
+     "wait": true,
+     "pose": "walk"
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "帶傘了嗎？",
+     "ja": "傘は持ったか？",
+     "en": "Did you bring an umbrella?"
+    },
+    {
+     "do": "say",
      "speaker": "rin",
      "text": "下面本來就是水。",
      "ja": "下はもう水だろ。",
      "en": "Down here it's already water."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "桶裡那些是禾留下的，借了不用還喔。",
+     "ja": "その桶の傘は禾が残したもんだ。借りても返さなくていいんだよ。",
+     "en": "The ones in the stand are Rye's. You borrow one, you don't have to bring it back."
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "我又不是不回來。",
+     "ja": "別に、帰ってこないわけじゃない。",
+     "en": "It's not like I'm not coming back."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "那也要帶。",
+     "ja": "それでも持っていきな。",
+     "en": "Take one anyway."
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "飯留著，我回來吃。",
+     "ja": "飯は取っといて。帰ったら食べる。",
+     "en": "Save me dinner. I'll eat when I'm back."
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      560,
+      348
+     ],
+     "time": 1.0,
+     "wait": true,
+     "pose": "walk"
+    },
+    {
+     "do": "remove",
+     "id": "rin"
+    },
+    {
+     "do": "pose",
+     "id": "k",
+     "pose": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 1.4
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.9
     }
-   ]
+   ],
+   "title": "第一章　帶傘了嗎",
+   "gallery_order": 1,
+   "title_ja": "第一章　傘は持ったか",
+   "title_en": "Chapter 1: Did You Bring an Umbrella?"
   },
   "ch1_b_street_chatter": {
    "mode": "bubbles",
@@ -2253,18 +2381,6 @@
      "text": "現在只知道少一張紙。人家有沒有欠，還輪不到我們說。",
      "ja": "今分かってるのは紙が一枚足りないってことだけ。その人が借りてるかどうかは、あたしらが決めることじゃない。",
      "en": "All we know is there's a slip missing. Whether that person owes anything isn't ours to say yet."
-    },
-    {
-     "speaker": "lamp",
-     "text": "摘要只是讓你查批號，不用再跑回去拿那片盤啦。",
-     "ja": "要約はバッチ番号を調べるためだけです。あのディスクを取りに戻らなくていいですよ。",
-     "en": "The summary's just so you can look up the batch number. No need to run back for that disk."
-    },
-    {
-     "speaker": "rin",
-     "text": "我抄批號跟缺的那欄。明天先領錢，再去找收據。",
-     "ja": "バッチ番号と抜けてる欄を写しておく。明日はまず金を受け取って、それから領収書を探す。",
-     "en": "I'll copy the batch number and the missing column. Tomorrow I get paid first, then I go find the receipt."
     },
     {
      "speaker": "egret",
@@ -6369,7 +6485,7 @@
    ],
    "then": "ch1_t_clinic_tray_prompt",
    "title": "第一章　初次建檔",
-   "gallery_order": 1,
+   "gallery_order": 2,
    "title_ja": "第一章　初回登録",
    "title_en": "Chapter 1: First Registration"
   },
@@ -6667,9 +6783,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "八百那張有回執就收好，別拿來墊鍋喔。",
-     "ja": "八百のやつは、受領証があるなら大事にしまっておくんだよ。鍋敷きにするんじゃないよ。",
-     "en": "Keep that eight-hundred slip safe if it has a receipt, and don't use it as a pot mat, you hear?"
+     "text": "800那張有回執就收好，別拿來墊鍋喔。",
+     "ja": "800のやつは、受領証があるなら大事にしまっておくんだよ。鍋敷きにするんじゃないよ。",
+     "en": "Keep that 800 slip safe if it has a receipt, and don't use it as a pot mat, you hear?"
     },
     {
      "do": "wait",
@@ -7040,27 +7156,62 @@
      "en": "Just now. I was standing here calling for you to turn off the fire."
     },
     {
-     "do": "say",
-     "speaker": "old_k",
-     "text": "我有聽見喔。明天先好好吃飯，再來對帳。",
-     "ja": "聞こえてたよ。明日はまずちゃんと飯を食べなさい。それから帳面を見よう。",
-     "en": "I heard you. Eat a proper meal tomorrow first, then we'll go over the accounts."
+     "do": "wait",
+     "time": 1.2
     },
     {
-     "do": "wait",
-     "time": 0.35
+     "do": "say",
+     "speaker": "old_k",
+     "text": "我有聽見喔。",
+     "ja": "聞こえてたよ。",
+     "en": "I heard you."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "地下室又在滴水，我下去看一下，你先睡。",
+     "ja": "地下室がまた漏ってる。ちょっと見てくるから、先に寝てな。",
+     "en": "The basement's dripping again. I'll go take a look. You get some sleep."
     },
     {
      "do": "say",
      "speaker": "rin",
-     "text": "飯留著，錢我明早再算。",
-     "ja": "飯は取っておいてくれ。金は明朝に計算する。",
-     "en": "Keep the food for me. I'll count the money tomorrow morning."
+     "text": "下次水我來燒，你別再開著火走開。",
+     "ja": "次からお湯はおれが沸かす。火をつけたまま離れるなよ。",
+     "en": "Next time I'll boil the water. Don't walk off with the stove on."
+    },
+    {
+     "do": "move",
+     "id": "k",
+     "to": [
+      560,
+      304
+     ],
+     "time": 2.2,
+     "wait": true,
+     "then": "idle"
+    },
+    {
+     "do": "remove",
+     "id": "k"
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
+    },
+    {
+     "do": "wait",
+     "time": 2.0
     },
     {
      "do": "fade",
      "to": 1.0,
-     "time": 1.0
+     "time": 1.4
     }
    ],
    "budget": 60.0,
@@ -7097,7 +7248,7 @@
    ],
    "completion_policy": "main_flags_v1",
    "title": "第一章　回家",
-   "gallery_order": 2,
+   "gallery_order": 3,
    "title_ja": "第一章　帰宅",
    "title_en": "Chapter 1: Coming Home"
   },
@@ -8616,7 +8767,7 @@
   "ch1_p01_door": {
    "mode": "animated",
    "pose_policy": "supported",
-   "budget": 26.0,
+   "budget": 40.0,
    "steps": [
     {
      "do": "scene",
@@ -8630,14 +8781,17 @@
     {
      "do": "narrate",
      "lines": [
-      "沉港市的下層港區，雨沒有停過，水位每晚都在漲。"
+      "沉港市的下層港區，雨沒有停過，水位每晚都在漲。",
+      "在這座城市，人死了還可以再來一次。"
      ],
-     "time": 2.4,
+     "time": 2.6,
      "lines_ja": [
-      "沈港市の下層の港湾区では、雨が降りやまず、水位は毎晩上がり続けている。"
+      "沈港市の下層の港湾区では、雨が降りやまず、水位は毎晩上がり続けている。",
+      "この街では、人は死んでも、もう一度やり直せる。"
      ],
      "lines_en": [
-      "In Sinkport's lower docks, the rain never stops, and the water rises every night."
+      "In Sinkport's lower docks, the rain never stops, and the water rises every night.",
+      "In this city, people who die can try again."
      ]
     },
     {
@@ -8708,6 +8862,60 @@
      "en": "That latch outside is loose again. I'll look at it later."
     },
     {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      300,
+      348
+     ],
+     "time": 1.4,
+     "wait": true,
+     "pose": "walk"
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "又在算晴岸那間？上層光是電梯就要換兩趟喔。",
+     "ja": "また晴岸の部屋の計算か？ 上層は、エレベーターだけで二度も乗り換えるんだぞ。",
+     "en": "Doing the Far Shore math again? Getting up there takes two elevator transfers alone."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "存到27,400了。那間要480,000，下午有太陽，我想讓你搬過去。",
+     "ja": "27,400まで貯まった。あの部屋は480,000で、午後は日が入る。あんたにあそこへ移ってほしい。",
+     "en": "I'm up to 27,400. That place is 480,000, and it gets afternoon sun. I want you to move there."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "我在這裡住得好好的，飯也煮得熟。",
+     "ja": "わしはここで十分暮らしてる。飯だってちゃんと炊けるんだ。",
+     "en": "I'm doing fine living here, and I cook my rice just fine."
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "你這間連外面有沒有出太陽都看不出來。一成照樣給你，反正死了有保單。",
+     "ja": "ここじゃ外に日が出てるかも分からないだろ。一割はいつも通り渡す。どうせ死んでも保険がある。",
+     "en": "In here you can't even tell if the sun's out. You still get your ten percent. If I die, the policy covers it anyway."
+    },
+    {
+     "do": "wait",
+     "time": 0.9
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "先把今天過完。後面那批靶等你試，飯我留著。",
+     "ja": "まずは今日を片付けな。裏の的がお前を待ってる。飯は取っておくよ。",
+     "en": "Get through today first. The targets out back are waiting on you. I'll keep dinner for you."
+    },
+    {
      "do": "fade",
      "to": 1.0,
      "time": 0.8
@@ -8735,33 +8943,21 @@
    "lines": [
     {
      "speaker": "old_k",
-     "text": "又看晴岸啦？上層那裡光是電梯就要換兩趟喔。",
-     "ja": "また晴岸か？ 上層のあそこまで、エレベーターだけで二度も乗り換えるんだぞ。",
-     "en": "The Far Shore catalog again? That's two elevator transfers up."
+     "text": "貨單在桌上，今天收的東西都堆在後面。",
+     "ja": "伝票は机の上だ。今日引き取った品は全部裏に積んである。",
+     "en": "The manifest's on the desk. Everything I took in today is stacked out back."
     },
     {
      "speaker": "rin",
-     "text": "那間要四十八萬，下午有太陽。我想讓你搬過去。",
-     "ja": "四十八万クレジット。午後は日が差すんだ。あそこへ越してほしい。",
-     "en": "It's 480,000 credits. It gets afternoon sun. I want you to move there."
+     "text": "又一整批？上次那箱訓練彈還沒賣完。",
+     "ja": "また丸ごと一山？ 前の訓練弾の箱もまだ売れてないだろ。",
+     "en": "A whole lot again? You haven't even sold the last crate of training rounds."
     },
     {
      "speaker": "old_k",
-     "text": "我在這裡住得好好的，飯也煮得熟。",
-     "ja": "わしはここで十分暮らしてる。飯だってちゃんと炊けるんだ。",
-     "en": "I'm doing fine living here, and I cook my rice just fine."
-    },
-    {
-     "speaker": "rin",
-     "text": "你那間連外面有沒有出太陽都看不出來。",
-     "ja": "あんたの部屋じゃ、晴れてるかどうかも分からないだろ。",
-     "en": "From your room you can't even tell if the sun's out."
-    },
-    {
-     "speaker": "old_k",
-     "text": "先把今天過完。工具我放在搬貨台上，自己跳上去拿，飯我留著。",
-     "ja": "まずは今日を片付けな。道具は荷台の上だ、跳び乗って取ってこい。飯は取っといてやる。",
-     "en": "Get through today first. Your tools are up on the loading deck, hop up and grab them. I'll keep dinner for you."
+     "text": "這批便宜嘛。工具我放在搬貨台上，自己跳上去拿喔。",
+     "ja": "安かったんだよ。道具は搬入台に置いといたから、自分で跳び乗って取りな。",
+     "en": "It was cheap. The tools are up on the loading platform. Hop up and grab them yourself."
     }
    ]
   },

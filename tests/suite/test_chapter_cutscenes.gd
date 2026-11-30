@@ -57,7 +57,7 @@ func _test_scene_data() -> void:
 
 
 func _test_ch1_pose_baseline() -> void:
-	for id in ["ch1_p01_door", "ch1_c09_wake", "ch1_c14_home"]:
+	for id in ["ch1_p01_door", "ch1_b_street_in", "ch1_c09_wake", "ch1_c14_home"]:
 		var scene := _scene(StringName(id))
 		check(scene.get("pose_policy", "") == "supported", "%s enforces supported poses" % id)
 		check(CutsceneChecker.validate(id, scene, Story._speakers).is_empty(), "%s has reasons and supports for restricted poses" % id)
