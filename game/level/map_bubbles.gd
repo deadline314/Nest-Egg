@@ -3,6 +3,8 @@ extends Node2D
 ## 地圖上的對話氣泡（ST-12）：講話的人頭上冒出一行短句，不鎖操作、不暫停、不改鏡頭，自己消失。
 ## 規格（見 .claude/skills/chapter-design）：每句 ≤ 30 字；同屏 1 個（NE-491：文字的交通管制，和教學看板輪流講話，見 TextTraffic），新的出現時舊的淡出；顯示時間 1.2 秒 + 0.1 秒 × 字數（上限 4.2 秒）；
 ## 戰鬥中只用 bark（≤ 16 字）。講者不在地圖上時（廣播裡的聲音）改用通訊面板，不會憑空冒出氣泡。
+## 說話聲與逐字淡入（design/23-dialogue-voice）：每個正在講的氣泡有自己的 LineSpeech（兩個人同時講不互相蓋掉），
+## 字依說話的時鐘一個個淡入；每個字的位置在排版時算一次存起來，之後每格只改透明度。戰鬥喊話（ch*_k_ 場景）短而快。
 ## 錨在世界、大小在螢幕（NE-493）：氣泡跟著講者（世界座標），字級、寬度、內距與尾巴是畫面像素（WorldText 的 addressed／ambient），不隨鏡頭倍率變大變小。
 ##
 ## 由 Level 建立並登記給 Story（Story.set_bubble_host）；劇本的 mode 為 bubbles 的場景交給它播。
@@ -54,6 +56,12 @@ var _layout_entries: Array[Dictionary] = []
 var _layout_rects: Array[Rect2] = []
 var _aim_clearance_rects: Array[Rect2] = []
 var _layout_obstacles: Array[Rect2] = []
+## 同時在講的人（最多 SPEAKERS 個）各用一個。
+const SPEAKERS := 2
+## 路人閒聊的說話聲比對主角說的話小。
+const AMBIENT_VOICE_DB := -6.0
+const READ_TAIL := 0.9
+var _speeches: Array[LineSpeech] = []
 
 
 func _ready() -> void:
@@ -65,6 +73,10 @@ func _ready() -> void:
 	_font.changed.connect(_invalidate_layout)
 	Settings.display_changed.connect(_invalidate_layout)
 	LightKit.mark_emissive(self)
+	for i in SPEAKERS:
+		var speech := LineSpeech.new()
+		add_child(speech)
+		_speeches.append(speech)
 	set_process(false)
 
 
@@ -164,6 +176,9 @@ func _process(delta: float) -> void:
 				bubble["age"] = float(bubble["hold"])
 		else:
 			bubble["age"] = float(bubble["age"]) + delta
+			var speech: LineSpeech = bubble.get("speech")
+			if speech != null and not bool(bubble["leaving"]):
+				speech.tick(delta)
 	if granted:
 		_start_next()
 	_retire_finished(delta)
@@ -228,7 +243,30 @@ func _cancel_absent_sources() -> void:
 	_cancel_batches(_absent_batches)
 
 
+## 戰鬥中的短喊話（場景 id 是 ch<章>_k_…）。
+static func is_bark(scene_id: StringName) -> bool:
+	var id := String(scene_id)
+	var cut := id.find("_k_")
+	return id.begins_with("ch") and cut > 2 and id.substr(2, cut - 2).is_valid_int()
+
+
+func _free_speech() -> LineSpeech:
+	for speech in _speeches:
+		var busy := false
+		for bubble in _active:
+			if bubble.get("speech") == speech:
+				busy = true
+				break
+		if not busy:
+			return speech
+	return null
+
+
 func _release_bounds(bubble: Dictionary) -> void:
+	var speech: LineSpeech = bubble.get("speech")
+	if speech != null:
+		speech.stop()
+		bubble.erase("speech")
 	bubble["rect"] = Rect2()
 	var owner: Node = bubble["bounds_owner"]
 	if is_instance_valid(owner):
@@ -290,6 +328,14 @@ func _start_next() -> void:
 		"target": weakref(target), "pos": target.global_position, "age": 0.0, "hold": hold_time(text), "leaving": false, "leave_age": 0.0,
 		"voice": entry.get("voice", TextTraffic.Voice.AMBIENT), "deferred": false,
 	}
+	var speech := _free_speech()
+	if speech != null:
+		speech.say(line, &"bark" if is_bark(entry["id"]) else &"bubble")
+		speech.extra_gain_db = AMBIENT_VOICE_DB if int(bubble["voice"]) == TextTraffic.Voice.AMBIENT else 0.0
+		bubble["speech"] = speech
+		# 閱讀時間從字出完才開始算。
+		if speech.delivery != null:
+			bubble["hold"] = maxf(float(bubble["hold"]), speech.delivery.duration + LineSpeech.FADE_TIME + READ_TAIL)
 	# Each bubble owns its obstacle; normal tree teardown removes it.
 	var bounds := Node.new()
 	add_child(bounds)
@@ -358,6 +404,7 @@ func _layout_boxes() -> void:
 		var font_size := WorldText.font_size(kind)
 		if not bubble.has("paragraph") or bubble.get("font_size", -1) != font_size:
 			bubble["paragraph"] = WorldText.paragraph(str(bubble["text"]), kind)
+			bubble["glyphs"] = glyph_layout(bubble["paragraph"])
 			bubble["font_size"] = font_size
 		bubble["unit"] = unit
 		var key := str((bubble["pos"] as Vector2).round())
@@ -486,8 +533,65 @@ func _draw() -> void:
 			# 對主角說的話：左邊一小段講者顏色的細軌（和地點標示同一種語言），標出是誰在講。
 			draw_rect(Rect2(Vector2(1.5, CORNER), Vector2(1.5, local.size.y - CORNER * 2.0)), Color(color.r, color.g, color.b, 0.9 * alpha))
 		var paragraph: TextParagraph = bubble["paragraph"]
-		paragraph.draw(get_canvas_item(), PADDING + Vector2(1.5 if not ambient else 0.0, 0.0), Color(0.94, 0.97, 1.0, alpha))
+		var origin := PADDING + Vector2(1.5 if not ambient else 0.0, 0.0)
+		var ink := Color(0.94, 0.97, 1.0, alpha)
+		var speech: LineSpeech = bubble.get("speech")
+		if speech != null and speech.delivery != null and not speech.is_text_complete() and bubble.has("glyphs"):
+			_draw_revealing(bubble["glyphs"], speech, origin, ink)
+		else:
+			paragraph.draw(get_canvas_item(), origin, ink)
 		draw_set_transform_matrix(Transform2D.IDENTITY)
+
+
+## 逐字淡入：每個字的透明度跟著說話的時鐘，從下方 1.5 像素升到定位（減少介面動態時不升）。
+func _draw_revealing(glyphs: Dictionary, speech: LineSpeech, origin: Vector2, ink: Color) -> void:
+	var server := TextServerManager.get_primary_interface()
+	var canvas := get_canvas_item()
+	var times := speech.delivery.times
+	var reduce := Settings.get_reduce_ui_motion()
+	var rise := 0.0 if reduce else RevealLabel.RISE
+	var fade := 0.0 if reduce else LineSpeech.FADE_TIME
+	var positions: PackedVector2Array = glyphs["pos"]
+	var chars: PackedInt32Array = glyphs["char"]
+	var indices: PackedInt32Array = glyphs["index"]
+	var sizes: PackedInt32Array = glyphs["size"]
+	var fonts: Array = glyphs["font"]
+	for g in positions.size():
+		var c := chars[g]
+		var age := speech.clock - (times[c] if c < times.size() else 0.0)
+		if age < 0.0:
+			continue
+		var a := 1.0 if fade <= 0.0 else clampf(age / fade, 0.0, 1.0)
+		var eased := a * a * (3.0 - 2.0 * a)
+		server.font_draw_glyph(fonts[g], canvas, sizes[g], origin + positions[g] + Vector2(0.0, (1.0 - eased) * rise), indices[g], Color(ink, ink.a * eased))
+
+
+## 排好的段落裡每個字的位置（畫面像素，基線）、字形編號、字型與對應的字元位置。排版時算一次。
+static func glyph_layout(paragraph: TextParagraph) -> Dictionary:
+	var server := TextServerManager.get_primary_interface()
+	var positions := PackedVector2Array()
+	var indices := PackedInt32Array()
+	var chars := PackedInt32Array()
+	var sizes := PackedInt32Array()
+	var fonts: Array[RID] = []
+	var y := 0.0
+	for line in paragraph.get_line_count():
+		var rid := paragraph.get_line_rid(line)
+		y += server.shaped_text_get_ascent(rid)
+		var x := 0.0
+		for glyph: Dictionary in server.shaped_text_get_glyphs(rid):
+			var advance := float(glyph.get("advance", 0.0))
+			for r in int(glyph.get("repeat", 1)):
+				var font: RID = glyph.get("font_rid", RID())
+				if font.is_valid():
+					positions.append(Vector2(x, y) + (glyph.get("offset", Vector2.ZERO) as Vector2))
+					indices.append(int(glyph.get("index", 0)))
+					chars.append(int(glyph.get("start", 0)))
+					sizes.append(int(glyph.get("font_size", 0)))
+					fonts.append(font)
+				x += advance
+		y += server.shaped_text_get_descent(rid) + paragraph.line_spacing
+	return {"pos": positions, "index": indices, "char": chars, "size": sizes, "font": fonts}
 
 
 ## 圓角的底（四個角各用一段弧），不是方框。

@@ -26,7 +26,11 @@ const AUDIO_BUSES: Array[Dictionary] = [
 	{"bus": &"Music", "label": "音樂", "tooltip": "各場景的背景音樂", "default": 0.7},
 	{"bus": &"SFX", "label": "音效", "tooltip": "射擊、爆炸、介面等音效", "default": 1.0},
 	{"bus": &"Ambience", "label": "環境音", "tooltip": "雨聲、風聲、機械嗡鳴等場景底噪", "default": 0.8},
+	{"bus": &"Voice", "label": "說話聲", "tooltip": "角色說話時的聲音；拉到最左就關掉", "default": 0.6},
 ]
+## 台詞文字出現的速度（design/23-dialogue-voice §4.4）：慢、一般、快、立即。
+const TEXT_SPEED_COUNT := 4
+const TEXT_SPEED_DEFAULT := 1
 
 ## Master 限幅器的天花板（dBFS）。
 const MASTER_CEILING_DB := -1.0
@@ -233,6 +237,17 @@ func set_reduce_ui_motion(enabled: bool) -> void:
 	display_changed.emit()
 
 
+## 台詞文字出現的速度：0 慢、1 一般、2 快、3 立即（字直接整句出現，說話聲照常）。
+func get_text_speed() -> int:
+	var value: Variant = get_value(DISPLAY_SECTION, "text_speed", TEXT_SPEED_DEFAULT)
+	return clampi(int(value), 0, TEXT_SPEED_COUNT - 1) if (value is int or value is float) else TEXT_SPEED_DEFAULT
+
+
+func set_text_speed(speed: int) -> void:
+	set_value(DISPLAY_SECTION, "text_speed", clampi(speed, 0, TEXT_SPEED_COUNT - 1))
+	display_changed.emit()
+
+
 ## 衝刺殘影獨立開關；只控制殘影，保留角色動作與其他回饋。
 func get_dash_silhouettes() -> bool:
 	var value: Variant = get_value(DISPLAY_SECTION, "dash_silhouettes", true)
@@ -354,6 +369,7 @@ func reset_display() -> void:
 	set_ui_text_scale(1.0)
 	set_reduce_flashes(false)
 	set_reduce_ui_motion(false)
+	set_text_speed(TEXT_SPEED_DEFAULT)
 	set_dash_silhouettes(true)
 	set_hud_auto_hide(HUD_AUTO_HIDE_DEFAULT)
 	if _config.has_section_key(DISPLAY_SECTION, "hud_density"):

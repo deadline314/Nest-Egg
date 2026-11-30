@@ -34,6 +34,7 @@ var scenes_tab: SoundLabScenesTab
 var live_tab: SoundLabLiveTab
 var music_tab: SoundLabMusicTab
 var mixer_tab: SoundLabMixerTab
+var voice_tab: SoundLabVoiceTab
 ## 擷取片段介面（NE-180）；沒開著時是 null。擷取工具的呼叫包裝，測試時換成假的。
 var clip_editor: SoundLabClipEditor
 var clip_runner := ClipToolRunner.new()
@@ -87,7 +88,8 @@ func _ready() -> void:
 	live_tab = SoundLabLiveTab.new(self)
 	music_tab = SoundLabMusicTab.new(self)
 	mixer_tab = SoundLabMixerTab.new(self)
-	for entry: Array in [["位置與備選", slots_tab], ["情境清單", scenes_tab], ["即時試玩", live_tab], ["背景音樂與環境音", music_tab], ["混音與診斷", mixer_tab]]:
+	voice_tab = SoundLabVoiceTab.new(self)
+	for entry: Array in [["位置與備選", slots_tab], ["情境清單", scenes_tab], ["即時試玩", live_tab], ["背景音樂與環境音", music_tab], ["混音與診斷", mixer_tab], ["角色說話", voice_tab]]:
 		(entry[1] as Control).name = entry[0]
 		tabs.add_child(entry[1])
 	var bottom := HBoxContainer.new()

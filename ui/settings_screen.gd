@@ -20,6 +20,14 @@ const COPY := {
 	"audio_sfx_hint": ["射擊、爆炸、介面等音效", "射撃、爆発、操作音などの音量です。", "Shots, explosions and interface sounds."],
 	"audio_ambience_label": ["環境音", "環境音", "Ambience"],
 	"audio_ambience_hint": ["雨聲、風聲、機械嗡鳴等場景底噪", "雨、風、機械の音などの音量です。", "Rain, wind and machinery."],
+	"audio_voice_label": ["說話聲", "話し声", "Voices"],
+	"audio_voice_hint": ["角色說話時的聲音；拉到最左就關掉", "キャラクターが話すときの声。左端でオフ。", "The sound characters make while they talk. All the way left turns it off."],
+	"text_speed": ["文字速度", "文字の速さ", "Text speed"],
+	"text_speed_hint": ["台詞一個字一個字出現的速度；立即＝整句直接出現。", "セリフが表示される速さ。「即時」は一度に表示します。", "How fast lines appear. Instant shows the whole line at once."],
+	"text_speed_0": ["慢", "遅い", "Slow"],
+	"text_speed_1": ["一般", "普通", "Normal"],
+	"text_speed_2": ["快", "速い", "Fast"],
+	"text_speed_3": ["立即", "即時", "Instant"],
 	"muted": ["靜音", "ミュート", "Muted"],
 	"fullscreen": ["全螢幕", "フルスクリーン", "Fullscreen"],
 	"fullscreen_hint": ["維持畫面比例。按 F11 切換。", "画面比率を保ちます。F11 で切り替え。", "Keep the aspect ratio. Press F11 to switch."],
@@ -130,6 +138,7 @@ var _dash_silhouettes: CheckButton
 var _skip_cutscenes: CheckButton
 var _smooth_font: CheckButton
 var _text_scale_option: OptionButton
+var _text_speed_option: OptionButton
 var _story_language_option: OptionButton
 var _zoom_pulse: CheckButton
 var _damage_numbers: CheckButton
@@ -411,6 +420,20 @@ func _build_display_tab() -> Control:
 		Settings.set_ui_text_scale(float(_text_scale_option.get_item_id(index)) / 100.0))
 	text_row.add_child(_text_scale_option)
 	box.add_child(text_row)
+	var speed_row := HBoxContainer.new()
+	var speed_label := UiKit.label(_text("text_speed"))
+	speed_label.custom_minimum_size.x = LABEL_WIDTH
+	_indent(speed_label)
+	speed_row.add_child(speed_label)
+	_text_speed_option = OptionButton.new()
+	for i in Settings.TEXT_SPEED_COUNT:
+		_text_speed_option.add_item(_text("text_speed_%d" % i))
+	_text_speed_option.tooltip_text = _text("text_speed_hint")
+	_text_speed_option.select(Settings.get_text_speed())
+	_text_speed_option.item_selected.connect(func(index: int) -> void:
+		Settings.set_text_speed(index))
+	speed_row.add_child(_text_speed_option)
+	box.add_child(speed_row)
 	_skip_cutscenes = CheckButton.new()
 	_skip_cutscenes.text = _text("skip_scenes")
 	_skip_cutscenes.tooltip_text = _text("skip_scenes_hint")
@@ -905,6 +928,7 @@ func _reset_current_tab() -> void:
 		_skip_cutscenes.set_pressed_no_signal(Settings.get_skip_cutscenes())
 		_smooth_font.set_pressed_no_signal(Settings.get_ui_font() == "smooth")
 		_text_scale_option.select(1 if Settings.get_ui_text_scale() > 1.1 else 0)
+		_text_speed_option.select(Settings.get_text_speed())
 		_zoom_pulse.set_pressed_no_signal(Settings.get_zoom_pulse())
 		_damage_numbers.set_pressed_no_signal(Settings.get_damage_numbers())
 		for key: String in _feel_sliders.keys():

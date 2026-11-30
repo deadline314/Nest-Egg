@@ -118,6 +118,9 @@ const SCENARIOS := {
 	"damage_numbers": "res://tools/scenarios/damage_numbers_scenario.gd",
 	"model_vehicle": "res://tools/scenarios/model_vehicle_scenario.gd",
 	"ch3_combat": "res://tools/scenarios/ch3_combat_scenario.gd",
+	"dialogue_reveal": "res://tools/scenarios/dialogue_reveal_scenario.gd",
+	"voice_over": "res://tools/scenarios/voice_over_scenario.gd",
+	"sound_lab_voice": "res://tools/scenarios/sound_lab_voice_scenario.gd",
 }
 
 
