@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"weapon_racks__guard_rack"
+display_name = "守衛站槍架"
+texture = "res://art/environment/scene_props/weapon_racks/weapon_racks__guard_rack.png"
+size = Vector2(49.1, 46)
+category = &"scene"

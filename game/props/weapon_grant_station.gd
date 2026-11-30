@@ -38,7 +38,7 @@ func _ready() -> void:
 	_gun = _build_gun()
 	add_child(_gun)
 	_light = LightKit.create_point_light(grant.light_color, grant.light_radius, grant.light_energy, false)
-	_light.position = Vector2(0.0, -grant.rest_height - 10.0)
+	_light.position = Vector2(grant.rest_x, -grant.rest_height - 10.0)
 	add_child(_light)
 	_prompt = WorldPrompt.new()
 	_prompt.text = grant.prompt_for(Story.language)
@@ -56,7 +56,8 @@ func _ready() -> void:
 ## 槍：用手持的那張圖（比地上的小圖大、細節多），橫放在架上，加上發光層。
 func _build_gun() -> Node2D:
 	var root := Node2D.new()
-	root.position = Vector2(0.0, -grant.rest_height)
+	root.position = Vector2(grant.rest_x, -grant.rest_height)
+	root.rotation_degrees = grant.rest_angle
 	var definition := RigLibrary.weapon(grant.weapon.visual_id)
 	if definition.is_empty():
 		push_warning("[WeaponGrantStation] %s 的外觀 %s 不在 weapons.json，架上只放燈" % [grant.id, grant.weapon.visual_id])

@@ -65,6 +65,59 @@
     "display_name": "可破壞木箱（碎片）",
     "category": "scene"
    }
+  },
+  {
+   "id": "weapon_racks__guard_rack",
+   "scene": "weapon_racks",
+   "seed": 8801,
+   "fit": "height",
+   "texture_scale": 10,
+   "normal": {
+    "profile": "pillow"
+   },
+   "prompt": "A guard post weapon rack seen straight from the front, with no gun on it: a light grey-green painted steel backboard panel bolted onto a short sturdy dark steel stand with two flat feet, two rubber-coated J-shaped hooks sticking out horizontally from the upper middle of the board, spaced for one long rifle, behind the hooks a cleaner paler rifle-shaped outline on the dusty board where a gun used to hang, an empty padlock and short chain dangling from one hook, scuffs and chipped paint, proportions about four wide to five tall.",
+   "anchor": {
+    "size": [
+     36.0,
+     46.0
+    ]
+   },
+   "new": {
+    "display_name": "守衛站槍架",
+    "category": "scene"
+   },
+   "grade": {
+    "brightness": 0.88,
+    "saturation": 0.95,
+    "contrast": 1.05,
+    "gamma": 1.0,
+    "tint": [
+     0.97,
+     1.0,
+     1.04
+    ]
+   }
+  },
+  {
+   "id": "weapon_racks__collector_cabinet",
+   "scene": "weapon_racks",
+   "seed": 8802,
+   "fit": "height",
+   "texture_scale": 10,
+   "normal": {
+    "profile": "pillow"
+   },
+   "prompt": "A debt collector's steel gun cabinet seen straight from the front, with no gun inside: a sturdy dark olive steel cabinet with its wire-mesh door swung wide open to the right side, inside a pale scratched back panel with two padded horizontal pegs at chest height for one shotgun lying sideways, behind the pegs a cleaner paler gun-shaped outline on the dusty back panel, a small shelf of cardboard shell boxes below, a blank clipboard hanging inside the open door, scuffed paint, proportions about three wide to four tall.",
+   "anchor": {
+    "size": [
+     42.0,
+     58.0
+    ]
+   },
+   "new": {
+    "display_name": "收帳人的槍櫃",
+    "category": "scene"
+   }
   }
  ]
 }

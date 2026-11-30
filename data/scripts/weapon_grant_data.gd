@@ -24,6 +24,9 @@ extends Resource
 @export var mount: PropData
 ## 槍放在離地多高（像素，槍的中心）。
 @export var rest_height: float = 24.0
+## 槍的中心離架子中線往右幾像素、槍身轉幾度（順時針為正）：對準架子圖上的掛勾或層板（BG-88）。
+@export var rest_x: float = 0.0
+@export_range(-90.0, 90.0, 0.5) var rest_angle: float = 0.0
 ## 照著槍的小燈。
 @export var light_color: Color = Color(1.0, 0.86, 0.62)
 @export var light_radius: float = 56.0
@@ -56,4 +59,6 @@ func validate() -> PackedStringArray:
 		problems.append("%s：武器不是存檔的資源，讀檔時找不回來" % where)
 	if not is_finite(rest_height) or rest_height < 0.0:
 		problems.append("%s：rest_height 要是不小於 0 的數字" % where)
+	if not is_finite(rest_x) or not is_finite(rest_angle):
+		problems.append("%s：rest_x、rest_angle 要是數字" % where)
 	return problems

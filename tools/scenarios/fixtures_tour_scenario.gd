@@ -1,5 +1,5 @@
 extends ScenarioBase
-## 門與可破壞物巡覽（BG-83、BG-84）：每個區域找出出入口的門、閘門與門閂門、可破壞物、會反應的機關（帶電電纜、蒸汽閥、吊掛貨箱、可射暗的燈），
+## 門與可破壞物巡覽（BG-83、BG-84）：每個區域找出出入口的門、閘門與門閂門、可破壞物、章節新槍的架子（grant）、會反應的機關（帶電電纜、蒸汽閥、吊掛貨箱、可射暗的燈），
 ## 主角站在旁邊當比例尺，各拍一張遊戲倍率、一張放大三倍。印出每一件的種類、位置與截圖名。
 ## 用法（原生 Forward+）：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=fixtures_tour [--areas=a,b] [--kinds=breakable,gate,door,...] [--sequence] [--reduce-motion]
 ## --sequence：可破壞物另外放大連拍「完好 → 第一下 → 打到一半 → 破開（碎塊飛、落地、停住）」；門、閘門、門閂門連拍打開的過程；
@@ -62,6 +62,12 @@ func _tour(area: String, kinds: Array) -> int:
 	for target: Dictionary in targets:
 		var node: Node2D = target["node"]
 		var center: Vector2 = target["center"]
+		if node is WeaponGrantStation:
+			# 拍架上有槍的樣子：先讓劇情旗標成立。
+			var station := node as WeaponGrantStation
+			if station.grant.requires_flag != &"":
+				GameState.set_flag(station.grant.requires_flag, true, false)
+			station._apply_state(false)
 		# 主角站在物件左邊、同一層地面（物件原點多半在底邊中點）。
 		player.global_position = Vector2(center.x - target["half_width"] - 26.0, node.global_position.y - 2.0)
 		player.velocity = Vector2.ZERO
@@ -127,6 +133,8 @@ func _describe(node: Node) -> Dictionary:
 	if node is Portal and (node as Portal).data != null and (node as Portal).data.style == "door":
 		var p := node as Portal
 		return {"kind": "door", "center": p.global_position + Vector2(0, -p.data.height * 0.5), "half_width": p.data.width * 0.5, "label": String(p.data.id) if "id" in p.data else ""}
+	if node is WeaponGrantStation:
+		return {"kind": "grant", "center": (node as Node2D).global_position + Vector2(0, -30), "half_width": 22.0, "label": String((node as WeaponGrantStation).grant.id)}
 	if node is LiveCable:
 		return {"kind": "cable", "center": (node as Node2D).global_position + Vector2(0, -24), "half_width": 16.0, "label": ""}
 	if node is SteamValve:
