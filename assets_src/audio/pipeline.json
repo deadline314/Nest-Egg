@@ -59,7 +59,7 @@
     2.0
    ],
    "choke_ms": 70,
-   "volume_db": -1.0,
+   "volume_db": 2.5,
    "variants": [
     {
      "pack": "clips_sfx",
@@ -86,7 +86,8 @@
      "max_len": 0.8
     }
    ],
-   "min_variants": 2
+   "min_variants": 2,
+   "volume_db": 6.0
   },
   "shot_smg": {
    "category": "gun",
@@ -96,7 +97,7 @@
     2.0
    ],
    "choke_ms": 70,
-   "volume_db": -2.0,
+   "volume_db": 7.0,
    "variants": [
     {
      "pack": "clips_sfx",
@@ -146,7 +147,7 @@
     2.0
    ],
    "choke_ms": 70,
-   "volume_db": 0.0,
+   "volume_db": 3.5,
    "variants": [
     {
      "pack": "fs_cc0-gunshots-heavy",
@@ -164,7 +165,7 @@
     2.0
    ],
    "choke_ms": 70,
-   "volume_db": 0.0,
+   "volume_db": 3.0,
    "variants": [
     {
      "pack": "kenney_digital-audio",
@@ -182,7 +183,7 @@
     2.0
    ],
    "choke_ms": 70,
-   "volume_db": -2.0,
+   "volume_db": 2.0,
    "variants": [
     {
      "pack": "kenney_sci-fi-sounds",
@@ -212,7 +213,7 @@
   },
   "shot_enemy": {
    "category": "gun",
-   "volume_db": -3.0,
+   "volume_db": 1.5,
    "variants": [
     {
      "pack": "clips_sfx",
@@ -225,7 +226,7 @@
   },
   "shot_enemy_sniper": {
    "category": "gun",
-   "volume_db": 6.0,
+   "volume_db": 2.0,
    "variants": [
     {
      "pack": "clips_sfx",
@@ -237,7 +238,7 @@
   },
   "shot_enemy_heavy": {
    "category": "gun",
-   "volume_db": 2.0,
+   "volume_db": 0.0,
    "variants": [
     {
      "pack": "clips_sfx",
@@ -1696,7 +1697,7 @@
   },
   "explosion": {
    "category": "explosion",
-   "volume_db": 0.0,
+   "volume_db": -3.0,
    "variants": [
     {
      "pack": "oga_tiny-naval-battle-sounds-set",
@@ -1714,7 +1715,7 @@
   },
   "explosion_small": {
    "category": "explosion",
-   "volume_db": -2.0,
+   "volume_db": -1.0,
    "variants": [
     {
      "pack": "oga_space-sound-effects",
@@ -1757,7 +1758,7 @@
   },
   "hurt_humanoid": {
    "category": "voice",
-   "volume_db": -2.0,
+   "volume_db": -6.5,
    "variants": [
     {
      "pack": "oga_15-vocal-male-strainhurtpainjump-sounds",
@@ -1793,7 +1794,7 @@
   },
   "death_humanoid": {
    "category": "voice",
-   "volume_db": 0.0,
+   "volume_db": -10.5,
    "variants": [
     {
      "pack": "oga_hurt-death-sound-effect-for-character",
@@ -1803,7 +1804,7 @@
   },
   "hurt_machine": {
    "category": "impact",
-   "volume_db": 0.0,
+   "volume_db": -4.0,
    "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
    "variants": [
     {
@@ -1830,7 +1831,7 @@
   },
   "death_machine": {
    "category": "impact",
-   "volume_db": 0.0,
+   "volume_db": -6.0,
    "variants": [
     {
      "pack": "oga_synthesized-explosion",
@@ -1840,7 +1841,7 @@
   },
   "hurt_creature": {
    "category": "voice",
-   "volume_db": -2.0,
+   "volume_db": -5.0,
    "variants": [
     {
      "pack": "oga_16-monster-growls",
@@ -1866,7 +1867,7 @@
   },
   "death_creature": {
    "category": "voice",
-   "volume_db": 0.0,
+   "volume_db": -8.0,
    "variants": [
     {
      "pack": "oga_16-monster-growls",

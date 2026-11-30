@@ -9,7 +9,7 @@ extends RefCounted
 
 const PATH := "res://data/audio/sound_bank.json"
 const TAG := "SoundBank"
-const KNOWN_FIELDS: PackedStringArray = ["files", "volume_db", "pitch", "pack", "note", "loop", "speed_files", "choke_ms"]
+const KNOWN_FIELDS: PackedStringArray = ["files", "volume_db", "pitch", "pack", "note", "loop", "speed_files", "choke_ms", "bus"]
 const MAX_CHOKE_MS := 500.0
 const AUDIO_EXTENSIONS: PackedStringArray = ["ogg", "wav", "mp3"]
 
@@ -165,6 +165,11 @@ func ids() -> Array:
 	return _defs.keys()
 
 
+## 這個音效走的匯流排（混音層級，BG-111：例如敵人的聲音走 SFXEnemy）；沒寫回傳空字串＝預設的 SFX。
+func bus(id: StringName) -> StringName:
+	return StringName(str((_defs.get(String(id), {}) as Dictionary).get("bus", "")))
+
+
 func volume_db(id: StringName) -> float:
 	return float((_defs.get(String(id), {}) as Dictionary).get("volume_db", 0.0))
 
@@ -260,6 +265,8 @@ func validate(known_packs: PackedStringArray = PackedStringArray()) -> PackedStr
 			errors.append("%s 的音效「%s」的 pitch 要是 [最小, 最大]，且大於 0" % [path, id])
 		if d.has("volume_db") and typeof(d["volume_db"]) != TYPE_FLOAT and typeof(d["volume_db"]) != TYPE_INT:
 			errors.append("%s 的音效「%s」的 volume_db 要是數字" % [path, id])
+		if d.has("bus") and AudioServer.get_bus_index(StringName(str(d["bus"]))) < 0:
+			errors.append("%s 的音效「%s」的 bus「%s」不存在（混音匯流排寫在 data/audio/mix.json）" % [path, id, d["bus"]])
 		if not known_packs.is_empty():
 			var packs := packs_of(StringName(id))
 			if packs.is_empty():

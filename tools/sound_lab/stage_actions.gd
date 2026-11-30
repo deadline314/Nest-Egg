@@ -449,6 +449,45 @@ func act_sounds(params: Dictionary) -> void:
 	await _wait(TAIL_TIME)
 
 
+## 戰鬥混音（BG-111）：玩家輪流用幾把槍連打會還手的敵人（敵人打不死、玩家血很多），最後一次爆炸、一次重擊打在玩家身上，
+## 聽整體的層級：自己的槍聲與受傷最清楚、命中次之、敵人的槍聲與叫聲在後面。畫面上方標出現在用的槍。
+## weapons（預設手槍、步槍、衝鋒槍、霰彈、雷射、軌道砲）、shots（每把幾發，預設 6）、enemies（預設步槍兵、狙擊手）。
+func act_battle(params: Dictionary) -> void:
+	arena.player.health.setup(999, arena.player.health.invulnerability_time)
+	arena.player.health.health_changed.emit(arena.player.health.current, arena.player.health.max_health)
+	var foes: Array[Enemy] = []
+	var enemies: Array = params.get("enemies", ["grunt", "sniper"])
+	for i in enemies.size():
+		var foe := arena.spawn_enemy(str(enemies[i]), 6.0 + 2.0 * i)
+		if foe == null:
+			_fail("找不到敵人「%s」" % enemies[i])
+			continue
+		foe.health.setup(9999, 0.0)
+		foes.append(foe)
+	if foes.is_empty() or not await _wait(0.8):
+		return
+	var target := func() -> Vector2: return foes[0].global_position + Vector2(0.0, -24.0) if is_instance_valid(foes[0]) else arena.player.global_position + Vector2(80.0, -24.0)
+	for weapon_id: Variant in params.get("weapons", ["pistol", "rifle", "smg", "spread", "laser", "railgun"]):
+		var weapon := arena.use_weapon(str(weapon_id))
+		if weapon == null:
+			_fail("找不到武器「%s」" % weapon_id)
+			continue
+		var caption := _compare_caption(str(weapon_id))
+		var held := await _fire_burst(weapon, int(params.get("shots", 6)), target)
+		held = held and await _wait(0.5)
+		if is_instance_valid(caption):
+			caption.queue_free()
+		if not held:
+			arena.release_all()
+			return
+	Fx.explosion(arena.player.global_position + Vector2(5.0 * LabArena.TILE, -12.0), 40.0, 0, Combat.Team.PLAYER, &"", Palette.WARNING)
+	if not await _wait(0.6):
+		return
+	arena.enemy_bullet_hits_player(2)
+	await _wait(TAIL_TIME + 0.8)
+	arena.release_all()
+
+
 ## 介面音效（BG-110）：依序播介面事件（data/audio/ui_sounds.json），畫面上方標出事件名稱。
 ## events（預設全部，照資料的順序）、gap（每個之間停幾秒，預設 0.7）、bursts（預設 true：游標、滑桿、數值跳動、逐字各再連按一串，
 ## 聽連續觸發時被發聲上限收斂、不疊成噪音）。

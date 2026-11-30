@@ -16,7 +16,8 @@
      "pitch": [
       0.95,
       1.05
-     ]
+     ],
+     "volume_db": -3
     }
    ],
    "chain": {
@@ -41,7 +42,7 @@
       0.92,
       1.08
      ],
-     "volume_db": -6,
+     "volume_db": -8,
      "volume_range": [
       -1.5,
       0.0
@@ -65,7 +66,7 @@
       0.98,
       1.14
      ],
-     "volume_db": -11,
+     "volume_db": -13,
      "volume_range": [
       -1.5,
       0.0
@@ -89,7 +90,7 @@
       0.94,
       1.06
      ],
-     "volume_db": -6,
+     "volume_db": -8,
      "volume_range": [
       -1.5,
       0.0
@@ -113,7 +114,7 @@
       0.96,
       1.04
      ],
-     "volume_db": -3
+     "volume_db": -5
     }
    ]
   },
@@ -242,7 +243,7 @@
       0.94,
       1.06
      ],
-     "volume_db": -3,
+     "volume_db": -7,
      "volume_range": [
       -1.5,
       0.0
@@ -265,7 +266,7 @@
       0.94,
       1.06
      ],
-     "volume_db": -3,
+     "volume_db": -7,
      "volume_range": [
       -1.5,
       0.0
@@ -288,7 +289,7 @@
       0.94,
       1.06
      ],
-     "volume_db": -3,
+     "volume_db": -7,
      "volume_range": [
       -1.5,
       0.0
@@ -311,7 +312,7 @@
       0.94,
       1.06
      ],
-     "volume_db": -3,
+     "volume_db": -7,
      "volume_range": [
       -1.5,
       0.0
@@ -334,7 +335,7 @@
       0.94,
       1.06
      ],
-     "volume_db": -3,
+     "volume_db": -7,
      "volume_range": [
       -1.5,
       0.0
@@ -357,7 +358,7 @@
       0.94,
       1.06
      ],
-     "volume_db": -3,
+     "volume_db": -7,
      "volume_range": [
       -1.5,
       0.0
@@ -380,7 +381,7 @@
       0.94,
       1.06
      ],
-     "volume_db": -3,
+     "volume_db": -7,
      "volume_range": [
       -1.5,
       0.0
@@ -403,7 +404,7 @@
       0.94,
       1.06
      ],
-     "volume_db": -3,
+     "volume_db": -7,
      "volume_range": [
       -1.5,
       0.0
@@ -445,7 +446,7 @@
       0.98,
       1.03
      ],
-     "volume_db": -2
+     "volume_db": -5
     }
    ]
   },
@@ -622,7 +623,7 @@
       0.92,
       1.0
      ],
-     "volume_db": -5
+     "volume_db": -8
     }
    ]
   },
@@ -646,7 +647,7 @@
       0.92,
       1.0
      ],
-     "volume_db": -5
+     "volume_db": -8
     }
    ]
   },
@@ -670,7 +671,7 @@
       0.92,
       1.0
      ],
-     "volume_db": -5
+     "volume_db": -8
     }
    ]
   },
