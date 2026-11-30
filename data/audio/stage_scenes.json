@@ -1502,9 +1502,9 @@
   "P-ENV-001": [
    "env_switch_gate"
   ],
-  "P-ENV-002": [
-   "env_switch_gate"
-  ],
+  "P-ENV-002": {
+   "none": "捲門式閘門改用捲門升降聲（P-ENV-030）；這一聲留給門閂門升起、遭遇區域封門、淹水坑閘門與頭目，由 PropsSuite 的門檢查與各自的套件驗證"
+  },
   "P-ENV-003": [
    "env_power"
   ],
@@ -1891,6 +1891,30 @@
   ],
   "P-ENV-023": [
    "env_weather_cover"
-  ]
+  ],
+  "P-ENV-024": {
+   "none": "門與閘門的聲音由門的外觀資料（door_looks.json）決定，開關門時由門與閘門播放；由 PropsSuite 的門檢查驗證"
+  },
+  "P-ENV-025": {
+   "none": "門與閘門的聲音由門的外觀資料（door_looks.json）決定，開關門時由門與閘門播放；由 PropsSuite 的門檢查驗證"
+  },
+  "P-ENV-026": {
+   "none": "門與閘門的聲音由門的外觀資料（door_looks.json）決定，開關門時由門與閘門播放；由 PropsSuite 的門檢查驗證"
+  },
+  "P-ENV-027": {
+   "none": "門與閘門的聲音由門的外觀資料（door_looks.json）決定，開關門時由門與閘門播放；由 PropsSuite 的門檢查驗證"
+  },
+  "P-ENV-028": {
+   "none": "門與閘門的聲音由門的外觀資料（door_looks.json）決定，開關門時由門與閘門播放；由 PropsSuite 的門檢查驗證"
+  },
+  "P-ENV-029": {
+   "none": "門與閘門的聲音由門的外觀資料（door_looks.json）決定，開關門時由門與閘門播放；由 PropsSuite 的門檢查驗證"
+  },
+  "P-ENV-030": [
+   "env_switch_gate"
+  ],
+  "P-ENV-031": {
+   "none": "門與閘門的聲音由門的外觀資料（door_looks.json）決定，開關門時由門與閘門播放；由 PropsSuite 的門檢查驗證"
+  }
  }
 }

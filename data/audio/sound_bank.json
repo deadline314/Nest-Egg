@@ -1426,6 +1426,67 @@
    ],
    "pack": "fs_cc0-thunder",
    "volume_db": -10.0
+  },
+  "door_wood_open": {
+   "files": [
+    "res://audio/sfx/door_wood_open_01.ogg",
+    "res://audio/sfx/door_wood_open_02.ogg"
+   ],
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_door-lock-sounds"
+   ],
+   "volume_db": -4.0
+  },
+  "door_wood_close": {
+   "files": [
+    "res://audio/sfx/door_wood_close_01.ogg",
+    "res://audio/sfx/door_wood_close_02.ogg"
+   ],
+   "pack": "oga_100-cc0-metal-and-wood-sfx",
+   "volume_db": -4.0
+  },
+  "door_steel_open": {
+   "files": [
+    "res://audio/sfx/door_steel_open_01.ogg"
+   ],
+   "pack": "oga_100-cc0-metal-and-wood-sfx",
+   "volume_db": -4.0
+  },
+  "door_steel_close": {
+   "files": [
+    "res://audio/sfx/door_steel_close_01.ogg"
+   ],
+   "pack": "oga_100-cc0-metal-and-wood-sfx",
+   "volume_db": -4.0
+  },
+  "door_slide": {
+   "files": [
+    "res://audio/sfx/door_slide_01.ogg"
+   ],
+   "pack": "oga_elevatordoor",
+   "volume_db": -5.0
+  },
+  "door_locked": {
+   "files": [
+    "res://audio/sfx/door_locked_01.ogg"
+   ],
+   "pack": "oga_door-lock-sounds",
+   "volume_db": -6.0
+  },
+  "shutter_roll": {
+   "files": [
+    "res://audio/sfx/shutter_roll_01.ogg"
+   ],
+   "pack": "oga_old-elevator-door",
+   "volume_db": -3.0
+  },
+  "latch_bolt": {
+   "files": [
+    "res://audio/sfx/latch_bolt_01.ogg"
+   ],
+   "pack": "oga_door-lock-sounds",
+   "volume_db": -3.0
   }
  }
 }

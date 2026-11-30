@@ -187,7 +187,7 @@ func try_use() -> bool:
 		if data.mode == PortalData.Mode.INTERACT and _rattle_left <= 0.0:
 			# 門把轉不動：門框晃一下、喀一聲，附近的人轉頭看
 			_rattle_left = RATTLE_TIME
-			Sfx.play(&"switch", -12.0, 0.1, 0, 0.7)
+			Sfx.play(DoorLooks.sound(_look.get("sounds", {}), "locked", &"switch"), -8.0, 0.08)
 			EventBus.world_noise.emit(global_position + Vector2(0.0, -data.height * 0.5), RATTLE_NOISE)
 		return false
 	if not data.local_replay.is_empty():
@@ -370,10 +370,8 @@ func _move_door(target: float, instant: bool) -> void:
 	if instant or Settings.get_reduce_ui_motion() or not is_inside_tree():
 		_door_open = target
 	elif _leaf != null:
-		# 推開：門把喀一聲；側滑門多一點滑軌聲。
-		Sfx.play(&"switch", -10.0, 0.08, 0, 0.85 if target > 0.5 else 0.7)
-		if _look.get("motion") == "slide":
-			Sfx.play(&"gate", -16.0, 0.05, 0, 1.4)
+		# 開門、關門的聲音跟著門的外觀（木門、鋼門、側滑門）；沒有外觀的舊門用開關聲。
+		Sfx.play(DoorLooks.sound(_look.get("sounds", {}), "open" if target > 0.5 else "close", &"switch"), -6.0, 0.06)
 	_place_leaf()
 	door_moved.emit(target > 0.5)
 
