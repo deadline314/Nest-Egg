@@ -844,7 +844,8 @@ def build_booth_alley():
     a.prop('anchor_phone_booth__shutter_graffiti', 8)
     a.prop('anchor_phone_booth__trash_bags', 13)
     a.prop('anchor_phone_booth__news_rack', 34)
-    a.prop('anchor_phone_booth__leaning_bicycle', 40)
+    # 擺設總檢（NE-462）：巷尾的備份狀態燈箱自己亮（它是燈箱），腳踏車靠在它旁邊才看得到；指示牌指向巷尾的復原室。
+    a.prop('anchor_phone_booth__leaning_bicycle', 46)
     a.prop('anchor_phone_booth__restore_arrow_sign', 48)
     a.prop('anchor_phone_booth__backup_kiosk', 51)
     # Keep the whole 66 px poster below the visible facade, not in the sky.
