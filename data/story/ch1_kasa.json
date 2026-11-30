@@ -1516,6 +1516,18 @@
     }
    ]
   },
+  "ch1_rifle_pickup": {
+   "mode": "bubbles",
+   "bark": true,
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "守衛的步槍還上著膛，我帶走了。",
+     "ja": "警備のライフル、まだ弾が入ってる。もらっていく。",
+     "en": "Guard's rifle is still loaded. I'm taking it."
+    }
+   ]
+  },
   "ch1_g07_dog": {
    "mode": "radio",
    "lines": [

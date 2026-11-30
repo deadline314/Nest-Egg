@@ -554,6 +554,8 @@ def build():
     lines_scene('ch1_k_blockade', 'bubbles', [('rin', "收帳人在前面搜查。")], bark=True)
     lines_scene('ch1_k_vault', 'bubbles', [('rin', "保險箱前面有人守著。")], bark=True)
     lines_scene('ch1_k_walkway', 'bubbles', [('rin', "上面的走道有人。")], bark=True)
+    # 第一次撿到武器時播一次（玩法線的武器取得資料指到這些場景，NE-433）
+    lines_scene('ch1_rifle_pickup', 'bubbles', [('rin', "守衛的步槍還上著膛，我帶走了。")], bark=True)
 
     # 倉庫：看門狗、水位謎、保險箱（都是廣播或氣泡）
     lines_scene('ch1_g07_dog', 'radio', [

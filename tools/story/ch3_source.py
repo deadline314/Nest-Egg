@@ -323,6 +323,8 @@ def _freight(source: ProductionSource):
     source.add("ch3_t_office_vent", "C19", (
         ("label", "維修口貼著一張工作單：辦公內門上方的出風口太吵，請改成靜音。"),
         ("label", "下面有人用鉛筆補了一句：改好以後太安靜了，門縫裡的話聽得一清二楚。")))
+    # 第一次撿到切割雷射時播一次（泵室上橋的維修推車；玩法線的武器取得資料指到這個場景）
+    source.add("ch3_laser_pickup", "C02", (("rin", "切管子用的雷射，對巡檢器也有用。"),), mode="bubbles")
     source.add("ch3_b_c02_upper_route", "C02", (("rin", "從矮臺跳得上去，走上面乾的橋，巡檢器碰不到我。"),),
                when=negate(low), mode="bubbles")
     source.add("ch3_t_c01_box", "C01", (

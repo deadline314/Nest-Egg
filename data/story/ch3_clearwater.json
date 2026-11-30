@@ -1386,6 +1386,17 @@
     }
    ]
   },
+  "ch3_laser_pickup": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "切管子用的雷射，對巡檢器也有用。",
+     "ja": "配管を切るレーザーか。巡回機にも効く。",
+     "en": "A pipe-cutting laser. It'll work on the inspectors too."
+    }
+   ]
+  },
   "ch3_b_c02_upper_route": {
    "mode": "bubbles",
    "lines": [

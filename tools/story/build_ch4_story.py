@@ -245,6 +245,8 @@ def _sweep_demo(source, dispatch):
 
 
 def _factory_safety(source, dispatch):
+    # 第一次撿到磁軌槍時播一次（清理線安全臺；玩法線的武器取得資料指到這個場景）
+    source.add("ch4_railgun_pickup", "09", (("rin", "清理隊拿這個拆掩體。"),), mode="bubbles")
     dispatch["safety_instruction"] = ["ch4_t_safety_instruction", "ch4_t_safety_replay"]
     source.add("ch4_t_safety_instruction", "09", (
         ("factory_pa", "這一班的原帳要留在辦公室。所有人退到黃線外，清理程序已經開始。"),
