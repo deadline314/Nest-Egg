@@ -133,18 +133,18 @@ static func use_table(raw: Variant, source := "data") -> void:
 
 static func _problem(entry: Variant) -> String:
 	if not entry is Dictionary:
-		return "不是物件"
+		return "這一筆擋雨資料不是物件，要寫成包含 x、top 與 drip 三個欄位的物件"
 	var e: Dictionary = entry
 	var x: Variant = e.get("x")
 	if not x is Array or (x as Array).size() != 2 or not _unit(x[0]) or not _unit(x[1]) or float(x[0]) >= float(x[1]):
-		return "x 要是 [左, 右]，0～1 且左 < 右（%s）" % [x]
+		return "擋雨面的範圍 x 要寫成兩個 0 到 1 之間的數，而且左邊要小於右邊，現在寫的是 %s" % [x]
 	if not _unit(e.get("top")):
-		return "top 要是 0～1（%s）" % [e.get("top")]
+		return "擋雨面的頂邊 top 要寫成 0 到 1 之間的數，現在寫的是 %s" % [e.get("top")]
 	var drip: Variant = e.get("drip", null)
 	if drip != null and (not _unit(drip) or float(drip) < float(e["top"])):
-		return "drip 要是 null 或 top～1（%s）" % [drip]
+		return "滴水邊 drip 要寫 null，或寫成不小於頂邊、不大於 1 的數，現在寫的是 %s" % [drip]
 	if not e.has("drip"):
-		return "缺少 drip（不滴水寫 null）"
+		return "這一筆擋雨資料缺少滴水邊 drip，不滴水的擺設要寫 null"
 	return ""
 
 
