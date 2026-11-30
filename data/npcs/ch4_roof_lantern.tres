@@ -17,5 +17,5 @@ kind = 1
 loop = &""
 facing = -1
 prompt = "{interact} 聽燈的通訊"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Listen to Lantern's transmission", "ja": "{interact} 灯の通信を聞く"})
+localized_prompts = Dictionary[String, String]({"en": "{interact} Listen to Wick's transmission", "ja": "{interact} 灯の通信を聞く"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

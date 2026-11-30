@@ -178,9 +178,9 @@
     "ch4_original_ledger_saved"
    ],
    "title_ja": "屋上で灯の今の声を聞く",
-   "title_en": "Hear Lantern's voice on the rooftop",
+   "title_en": "Hear Wick's voice on the rooftop",
    "background_ja": "原簿の事務室にある整備階段から旧工場の屋上へ。アンテナで灯の通信を受信できる。",
-   "background_en": "The service stairs in the ledger office lead to the old factory rooftop. The antennas can pick up Lantern's signal.",
+   "background_en": "The service stairs in the ledger office lead to the old factory rooftop. The antennas can pick up Wick's signal.",
    "reward_ja": "電話ボックスの古い録音の由来を聞く。",
    "reward_en": "Learn where the booth's old recording came from."
   },
@@ -203,18 +203,18 @@
       ]
      },
      "title_ja": "病棟の側窓のベッド脇にマイクを置き、灯の伝言を録音する。",
-     "title_en": "Set the microphone by the bed next to the ward's side window so Lantern can record a message."
+     "title_en": "Set the microphone by the bed next to the ward's side window so Wick can record a message."
     }
    ],
    "visible_flags": [
     "ch4_lamp_mic_requested"
    ],
    "title_ja": "灯のマイクを母親の枕元に届ける",
-   "title_en": "Bring Lantern's microphone to his mother's bedside",
+   "title_en": "Bring Wick's microphone to his mother's bedside",
    "background_ja": "灯は今の声で母親に伝言を残したい。母親のベッドは療養病棟の東端にある。",
-   "background_en": "Lantern wants to leave his mother a message in his present voice. Her bed is at the far east end of the care ward.",
+   "background_en": "Wick wants to leave his mother a message in his present voice. Her bed is at the far east end of the care ward.",
    "reward_ja": "側窓のベッド脇に灯の録音を残す。",
-   "reward_en": "Leave Lantern's recording by the bed next to the side window."
+   "reward_en": "Leave Wick's recording by the bed next to the side window."
   },
   {
    "id": "ch4_homecoming",

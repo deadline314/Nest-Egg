@@ -47,21 +47,21 @@
   "ja": "下はもう水だろ。",
   "en": "Down here it's already water."
  },
- "不取布也能繼續主線。": {
-  "ja": "布を取らなくてもメインの流れは続けられる。",
-  "en": "You can continue the main path without taking the cloth."
+ "不拿布角也能繼續走。": {
+  "ja": "布を取らなくても先に進める。",
+  "en": "You can carry on without taking the cloth."
  },
  "不拿走布角，托盤保持原樣。": {
   "ja": "布の端は取らず、盆はそのままにする。",
   "en": "Leave the cloth; the tray stays as it is."
  },
- "不寫欠條，也不扣款。": {
-  "ja": "借用書は作らず、引き落としもしない。",
-  "en": "No IOU is created and nothing is charged."
+ "不寫欠條，也不扣錢。": {
+  "ja": "借用書は書かず、お金も引かれない。",
+  "en": "No IOU, and nothing charged."
  },
- "不影響當前主線，下次可再問。": {
-  "ja": "メインの流れには影響しない。次にまた聞ける。",
-  "en": "Does not affect the main path. You can ask again next time."
+ "不影響現在的主線，下次還能問。": {
+  "ja": "今の本筋には影響しない。次の機会にまた聞ける。",
+  "en": "Doesn't affect the main story now. You can ask next time."
  },
  "誰叫你記了，我是叫你趁熱吃。明天的事明天再說。": {
   "ja": "誰がつけろって言った。温かいうちに食えって言ったんだ。明日のことは明日だ。",
@@ -79,9 +79,9 @@
   "ja": "受け渡しロッカー",
   "en": "Handoff Locker"
  },
- "亭子裡的舊聲音與耳機裡的燈相似。相似不等於知道錄音者。": {
-  "ja": "電話ボックスの古い声は、イヤホンから聞こえる灯の声に似ている。ただし似ているからといって、録音した人物が分かるわけではない。",
-  "en": "The old voice in the phone booth sounds like Wick's in your earpiece. But sounding similar doesn't mean knowing who made the recording."
+ "亭子裡的舊錄音，聲音跟耳機裡的燈很像。像歸像，還不知道是誰錄的。": {
+  "ja": "電話ボックスの古い録音は、イヤホンの灯の声に似ている。似ているだけで、誰が録ったのかはまだ分からない。",
+  "en": "The old recording in the booth sounds like Wick in your earpiece. Sounding alike doesn't tell you who recorded it."
  },
  "飯煮好了喔。這頓我請，那四十不用交。": {
   "ja": "飯できたぞ。今日はおごりだ、四十はいらん。",
@@ -135,9 +135,9 @@
   "ja": "昔これを弾いてた奴は、えらく音がでかかった。聴いたことがあるから、値段は書かんでいい。",
   "en": "The fellow who used to play it was loud. I've heard it, so I don't need to write a price."
  },
- "以前的聲音……跟現在不一樣啦。這個我現在不想講，你先把路走完。": {
-  "ja": "昔の声は……今とは違いますよ。その話は今はしたくないです。先に道を片付けてください。",
-  "en": "Voices back then... aren't the same as now. I don't want to get into it right now. Finish the route first."
+ "以前的聲音……不一定跟現在一樣啦。這個我現在不想講，你先把路走完。": {
+  "ja": "昔の声は……今と同じとは限りませんよ。その話は今はしたくないです。先に道を片付けてください。",
+  "en": "Voices back then... aren't necessarily the same as now. I don't want to get into it right now. Finish the route first."
  },
  "那碗麵不用你付，我自己吃。": {
   "ja": "あの麺のお代はいらない。私が食べるから。",
@@ -251,33 +251,33 @@
   "ja": "閲覧用の要約を保存する。",
   "en": "Keep the readable summary."
  },
- "保留回執與待查摘要；800報酬次晨另算。": {
-  "ja": "受領証と確認待ちの要約は保管しておく。報酬800は翌朝に別途精算。",
-  "en": "Keep the receipt and the pending summary. The 800 reward is settled separately the next morning."
+ "收好回執和待查的摘要。800報酬明天早上再算。": {
+  "ja": "受領証と未確認の要約を持っておく。報酬800は明日の朝に精算する。",
+  "en": "Keep the receipt and the summary of the open entry. The 800 is settled tomorrow morning."
  },
- "保留市場M17待查摘要": {
-  "ja": "マーケットM17の確認待ちの要約を保管する",
-  "en": "Keep the Market M17 summary for later checking"
+ "存下批號 M17 那筆市場帳的摘要": {
+  "ja": "バッチM17の市場の記録の要約を残す",
+  "en": "Save a summary of the market entry, batch M17"
  },
- "留下批號M17和待查的欄位；這不代表已經判定付了還是欠著。": {
-  "ja": "バッチ番号M17と未確認欄を残す。支払い済みか未払いかを決めるものではない。",
-  "en": "Keeps batch M17 and the unverified field. Does not settle whether the amount is paid or owed."
+ "記下批號 M17 和待查的欄位。這不代表已經判定付了還是欠著。": {
+  "ja": "バッチM17と未確認の欄を控える。払い済みか未払いかを決めるものではない。",
+  "en": "Note batch M17 and the open column. It doesn't decide whether it was paid or is still owed."
  },
  "第一次問到的線索會留著，這次不算問完。": {
   "ja": "最初に聞いた手がかりは残しておく。二度目の質問は完了扱いにならない。",
   "en": "Keeps the lead from the first question open. It does not count as having answered the second."
  },
- "保險箱開了，可是盤還在裡面，先別急著找出口。": {
-  "ja": "金庫は開きましたけど、ディスクがまだ中です。出口を探すのは後で。",
-  "en": "The safe's open, but the disk's still inside. Don't rush off looking for the exit."
+ "保險箱可以開了，可是盤還在裡面，先別急著找上層出口。": {
+  "ja": "金庫はもう開けられますけど、ディスクがまだ中です。上の出口を探すのは後で。",
+  "en": "The safe can be opened now, but the disk's still inside. Don't rush off looking for the upper exit."
  },
  "小鬼，今晚去碼頭倉庫，把保險箱裡那片資料盤拿出來。驗收過了，八百就是你的。": {
   "ja": "お嬢、今夜は波止場の倉庫だ。金庫のデータディスクを取ってきな。検収が通れば八百はあんたのもんだ。",
   "en": "Kid, tonight you go to the dock warehouse and get the data disk out of the safe. Once it clears inspection, the eight hundred's yours."
  },
- "倉庫在碼頭最裡面。我會一直在耳機裡，別嫌我吵。": {
-  "ja": "倉庫は波止場の一番奥です。ずっとイヤホンにいますから、うるさいって言わないでくださいね。",
-  "en": "The warehouse is at the far end of the docks. I'll be in your earpiece the whole way, so don't complain that I'm noisy."
+ "倉庫在碼頭最裡面，我會一直在耳機裡陪你。": {
+  "ja": "倉庫は波止場の一番奥です。ずっとイヤホンで付き添いますから。",
+  "en": "The warehouse is at the far end of the docks. I'll stay with you in your earpiece the whole way."
  },
  "備份只記你走到哪裡，建檔是另一回事。這次建好了，下次才會在你登記的亭子醒來。": {
   "ja": "保存はどこまで来たかを記録するだけで、登録はまた別です。今回登録が済めば、次からは登録した電話ボックスで目覚めます。",
@@ -351,9 +351,9 @@
   "ja": "先に診察室を出る。",
   "en": "Leave the clinic room first."
  },
- "兩種決定都能回家；地址只在實際告知後記下。": {
-  "ja": "どちらを選んでも家には帰れる。住所は実際に教えてもらってから記録される。",
-  "en": "Either choice gets you home. The address is only recorded once she actually tells you."
+ "留不留下都能回家。阿梨真的告訴你住址，才會記進本子。": {
+  "ja": "残っても帰っても家には戻れる。住所は梨が実際に教えてくれたときだけ手帳に記す。",
+  "en": "Either way you can go home. Her address only goes in your notebook once Pear actually tells you."
  },
  "八百那張有回執就收好，別拿來墊鍋喔。": {
   "ja": "八百のやつは、受領証があるなら大事にしまっておくんだよ。鍋敷きにするんじゃないよ。",
@@ -367,9 +367,9 @@
   "ja": "録音の声は本人なのかと、もう一度聞く。",
   "en": "Ask again whether the voice on the recording is him."
  },
- "再問錄音是否是他，或先保留": {
-  "ja": "彼の録音か聞き直すか、質問を保留する。",
-  "en": "Ask if the tape is Wick's, or wait."
+ "再問一次錄音是不是他，或先不問": {
+  "ja": "録音が彼なのかもう一度聞く。あるいは今は聞かない",
+  "en": "Ask again whether the recording is him, or leave it for now"
  },
  "再確認回程與交接櫃。": {
   "ja": "帰り道と受け渡しロッカーをもう一度確認する。",
@@ -383,9 +383,9 @@
   "ja": "凛のメモ：これまでに貯めた27,400をここに書いておく。まだ受け取っていない仕事の報酬は数えない。家の値段も勝手には小さくならない。",
   "en": "Rin's notes: The 27,400 saved up so far is recorded here. Pay from jobs not yet received doesn't count, and the house price won't shrink on its own."
  },
- "第一次建檔免費。之後每次復原都照登記費扣錢，記憶也會磨掉一點。": {
-  "ja": "初回の登録は無料です。その後は復元のたびに登録料が引かれて、記憶も少しずつ削れます。",
-  "en": "The first registration is free. After that, each restoration costs the registered fee, and you lose a bit of memory."
+ "第一次建檔免費。之後每次復原都照登記費扣錢，記憶也會被磨掉。": {
+  "ja": "初回の登録は無料です。その後は復元のたびに登録料が引かれて、記憶も削られます。",
+  "en": "The first registration is free. After that, each restoration costs the registered fee, and it wears away memory."
  },
  "建檔跟備份不一樣啦。這次建好，下次才會回你登記的亭子。": {
   "ja": "登録と保存は違うんですよ。今回登録すれば、次は登録した電話ボックスに戻れます。",
@@ -411,9 +411,9 @@
   "ja": "さっきの試しはただの練習だ。本物の復元とは関係ないぞ。",
   "en": "That was just testing the stock. It's got nothing to do with real restoration."
  },
- "到麵攤決定去留，說清楚今晚帳": {
-  "ja": "麺屋で残るか決め、今夜の食事代を精算する。",
-  "en": "Decide whether to stay and settle tonight's bill."
+ "到麵攤決定留不留下，把今晚的帳說清楚": {
+  "ja": "屋台で残るかどうか決め、今夜の勘定をはっきりさせる",
+  "en": "At the noodle stall, decide whether to stay and settle tonight's bill"
  },
  "到麵攤說話；沒有錢也能保留欠條。": {
   "ja": "麺屋台で話そう。金がなくても借用証は残せる。",
@@ -439,9 +439,9 @@
   "ja": "さっき。ここで火を消せって声をかけてたんだ。",
   "en": "Just now. I was standing here calling for you to turn off the fire."
  },
- "原盤仍由櫃子保管，可以回來取紙。": {
-  "ja": "原盤はボックスに残る。紙はあとで取りに戻れる。",
-  "en": "The original disk stays in the cabinet. You can come back for the paper."
+ "原盤留在櫃子裡，之後可以回來拿紙。": {
+  "ja": "元のディスクはロッカーに残る。紙はあとで取りに戻れる。",
+  "en": "The original stays in the locker. You can come back for the paper."
  },
  "原盤已接收，請取驗收回執。": {
   "ja": "原盤を受領しました。検収受領書をお取りください。",
@@ -455,25 +455,25 @@
   "ja": "検収受領書を取り出す。",
   "en": "Take out the acceptance receipt."
  },
- "取回執與電子副本，現在不領錢。": {
-  "ja": "受領書と電子控えを受け取る。報酬は今は受け取らない。",
-  "en": "Take the receipt and digital copy. No payment is collected now."
+ "拿回執和電子副本，錢明天才領。": {
+  "ja": "受領証と電子の控えを受け取る。お金は明日。",
+  "en": "Take the receipt and the electronic copy. The money comes tomorrow."
  },
- "取得後到復原館外交接櫃驗收。": {
-  "ja": "入手したら、復元館の外にある引き渡しロッカーで検収を受ける。",
-  "en": "Once you have it, take it to the handover locker outside the restoration hall for acceptance."
+ "拿到後送去復原館外的交接櫃驗收。": {
+  "ja": "手に入れたら、復元館の外の受け渡しロッカーで検収を受ける。",
+  "en": "Once you have it, take it to the drop locker outside the Restoration Bar for inspection."
  },
  "只問她願意說的，不影響取盤差事。": {
   "ja": "彼女が話したいことだけを聞く。ディスク受け取りの仕事には影響しない。",
   "en": "Only ask what she's willing to share. It doesn't affect the disc pickup job."
  },
- "只吃這碗麵，不會產生餐酒帳。": {
-  "ja": "麺だけ受け取り、夕食と酒の勘定は作らない。",
-  "en": "Accept only the noodles; no meal-and-drinks tab is created."
+ "只吃這碗麵，不會有餐酒帳。": {
+  "ja": "麺だけ食べる。食事と酒の勘定はない。",
+  "en": "Just the noodles. There's no bill for food or drink."
  },
- "可選話題，不影響主線。": {
-  "ja": "任意の話題。メインの流れには影響しない。",
-  "en": "Optional topic. Does not affect the main path."
+ "想多問再問，不影響主線。": {
+  "ja": "もっと聞きたければどうぞ。本筋には影響しない。",
+  "en": "Ask if you want more. It doesn't affect the main story."
  },
  "吃完飯，上屋頂找鷺": {
   "ja": "食べ終えたら屋上へ上がり、鷺を探す",
@@ -527,13 +527,13 @@
   "ja": "「戻ってから、残って麺を食べるほうを選ぶ。」",
   "en": "Go back and choose to stay and eat the noodles."
  },
- "回去重新決定，尚未接受招待。": {
-  "ja": "戻ってから決め直す。まだ招待は受けていない。",
-  "en": "Decide again after going back. The treat has not been accepted yet."
+ "回去重新決定，還沒接受招待。": {
+  "ja": "戻って決め直す。おごりはまだ受けていない。",
+  "en": "Go back and decide again. You haven't accepted the treat."
  },
- "回執保留，可以回來存摘要。": {
-  "ja": "受領書は保管される。摘要はあとで保存しに戻れる。",
-  "en": "The receipt stays. You can come back to save the summary."
+ "回執在你身上，之後可以回來存摘要。": {
+  "ja": "受領証は手元にある。要約はあとで戻って残せる。",
+  "en": "You keep the receipt. You can come back to save the summary."
  },
  "回執出來了，鷺姐明早跟你對錢。電子副本我也存了一份，免得紙被雨泡爛。": {
   "ja": "受領証が出ました。鷺さんが明日の朝に精算してくれます。紙が雨でふやけないように、電子の控えも取っておきました。",
@@ -571,21 +571,21 @@
   "ja": "屋上で鷺に今夜と日曜のことを聞く",
   "en": "On the roof, ask Egret about tonight and Sunday"
  },
- "報酬800，隔天早上核對；原盤交給委託方保管。": {
-  "ja": "報酬800は翌朝に照合。原盤は依頼主が保管する。",
-  "en": "Reward 800, verified the next morning. The original disk stays with the client."
+ "報酬800，隔天早上核對。原盤交給委託方保管。": {
+  "ja": "報酬800、明日の朝に照合。元のディスクは依頼主が保管する。",
+  "en": "Pays 800, checked tomorrow morning. The original disk goes to the client."
  },
  "雨下了一整晚，要不要先坐一下？": {
   "ja": "一晩じゅう雨だったね。少し座っていく？",
   "en": "It's rained all night. Want to sit down for a bit?"
  },
- "雨下了一整晚。你是來等人復原的，還是路過？": {
-  "ja": "一晩じゅう雨だったね。誰かの復元を待ってるの？それとも通りがかり？",
-  "en": "It's rained all night. Are you waiting on someone's restoration, or just passing through?"
+ "雨下了一整晚。你是來等復原的，還是路過？": {
+  "ja": "一晩じゅう雨だったね。復元を待ってるの？それとも通りがかり？",
+  "en": "It's rained all night. Are you here for a restoration, or just passing through?"
  },
- "外面的水又漲了。帶傘了嗎？": {
-  "ja": "外はまた水が上がってるぞ。傘は持ったか？",
-  "en": "The water's up again out there. Got your umbrella?"
+ "外面的水又漲了，走路看著點喔。": {
+  "ja": "外はまた水が上がってるぞ。足元に気をつけてな。",
+  "en": "The water's up again out there. Watch your step."
  },
  "外面那個門扣又鬆了，我等一下看。": {
   "ja": "外のあの留め金、またゆるんでる。あとで見る。",
@@ -639,21 +639,21 @@
   "ja": "登録が済んだら電話ボックスに登録してください。次からはそこで目覚めます。",
   "en": "Once you're registered, remember to sign up at a phone booth. Next time you'll wake up there."
  },
- "完成第一章，下一步是次晨核對回執。": {
-  "ja": "第一章完了。次は明朝、受領証を照合する。",
-  "en": "Chapter 1 complete. Next, check the receipt tomorrow morning."
+ "第一章結束。明天早上對回執。": {
+  "ja": "第一章はここまで。明日の朝、受領証を照合する。",
+  "en": "Chapter one is done. Tomorrow morning you check the receipt."
  },
- "實際告知後，把住處與暗號記進本子。": {
-  "ja": "実際に教えてもらったら、住まいと合言葉を手帳に書き留める。",
-  "en": "Once she tells you, write her place and the passphrase in your notebook."
+ "阿梨告訴你之後，把住處和敲門暗號記進本子。": {
+  "ja": "梨に教えてもらったら、住まいとノックの合図を手帳に書く。",
+  "en": "Once Pear tells you, write her address and knock code in your notebook."
  },
- "把杯子挪開，收起布角；茶留在原處。": {
-  "ja": "茶碗をずらして布を収める。お茶は持っていかない。",
-  "en": "Moves the cup and takes the cloth. The tea is not taken."
+ "把杯子挪開，收起布角，茶留在原處。": {
+  "ja": "湯呑みをどけて布の切れ端をしまう。お茶はそのまま。",
+  "en": "Move the cup aside and take the corner of cloth. The tea stays where it is."
  },
- "實際開水閘，確認浮橋路保持": {
-  "ja": "水門を開け、浮橋を渡れるか確かめる。",
-  "en": "Open the floodgate. Check the floating bridge."
+ "打開水閘，確認浮橋還在": {
+  "ja": "水門を開けて、浮き橋が残っているか確かめる",
+  "en": "Open the floodgate and check the floating bridge stays put"
  },
  "對，櫃子在店外面，別交給店裡的人。盤放進去它會吐回執，明天早上我跟你對錢。": {
   "ja": "そう、ロッカーは店の外。中の人には渡さないで。ディスクを入れると受領証が出てくる。金の精算は明日の朝だ。",
@@ -663,9 +663,9 @@
   "ja": "お嬢、三分遅刻だよ。",
   "en": "Kid, you're three minutes late."
  },
- "尚未接受招待，可回去重新決定。": {
-  "ja": "まだ招待は受けていない。戻ってから決め直せる。",
-  "en": "The treat isn't accepted yet. You can go back and decide again."
+ "還沒接受招待，可以回去重新決定。": {
+  "ja": "おごりはまだ受けていない。戻って決め直せる。",
+  "en": "You haven't accepted the treat. You can go back and decide again."
  },
  "工具拿到了，先去後面試靶。": {
   "ja": "道具は手に入れた。まず裏で的を試す。",
@@ -695,9 +695,9 @@
   "ja": "広場に見回りがいる。気をつけろ。",
   "en": "There are patrols in the plaza. Watch yourself."
  },
- "彈匣沒問題。你退到白線後面，別靠近背板。": {
-  "ja": "弾倉は問題ない。白線の後ろに下がって、背板には近づかないで。",
-  "en": "Magazine's fine. Get behind the white line and stay off the backboard."
+ "彈匣看過了。你站到我後面的白線外，別靠近背板。": {
+  "ja": "弾倉は確認した。私の後ろの白線の外にいて、背板には近づかないで。",
+  "en": "I've checked the magazine. Stand behind me past the white line and stay off the backboard."
  },
  "往旁邊滑出去，剛滑的那一下子彈打不到你。": {
   "ja": "横に滑り込んでください。滑った瞬間は弾が当たりません。",
@@ -723,9 +723,9 @@
   "ja": "復元には費用がかかり、契約承担者の記憶を消耗することもあります。",
   "en": "Restoration incurs fees and may also consume the memories of the contract bearer."
  },
- "復原餐是一碗熱湯，配肉跟麵包，一百二十。酒八十，兩樣一起兩百，走之前再結就好。": {
-  "ja": "復元食は熱いスープに肉とパンがついて百二十。お酒は八十で、両方なら二百。お会計は帰る前でいいよ。",
-  "en": "The restoration meal is a bowl of hot soup with meat and bread, one-twenty. A drink is eighty. Both together is two hundred. You can pay before you leave."
+ "復原餐是補身的熱湯配肉跟麵包，一百二十。酒八十，兩樣一起兩百，走之前結就好。": {
+  "ja": "復元食は体にいい熱いスープに肉とパンがついて百二十。お酒は八十で、両方なら二百。お会計は帰る前でいいよ。",
+  "en": "The restoration meal is a restorative hot soup with meat and bread, one-twenty. A drink is eighty. Both together is two hundred. You can pay before you leave."
  },
  "復原館就是電話亭旁邊那間夜間店？": {
   "ja": "復元館って、電話ボックスの横にある夜間営業の店のことか？",
@@ -872,9 +872,9 @@
   "ja": "覚えた。でも今夜は行かない。",
   "en": "I'll remember. Not going tonight, though."
  },
- "好，那梨我一個人吃。": {
-  "ja": "分かった。じゃあ梨は一人で食べる。",
-  "en": "All right. Then I'll eat my pears alone.",
+ "名字我記住了，梨我自己吃。": {
+  "ja": "名前は覚えた。梨は自分で食べる。",
+  "en": "I'll remember your name. I'll eat my pears myself.",
   "transcreate": true
  },
  "帳我夾在裡面，湯離遠一點。": {
@@ -909,9 +909,9 @@
   "ja": "最近、取り立て屋に目をつけられてるの。屋台を借りる件を聞きに行ったら、帳簿の照合にも呼び戻された。",
   "en": "Lately the collectors have had their eye on me. I went to ask about renting the stall, and they called me back in to reconcile the accounts."
  },
- "好啦，我嘴巴縫起來。到時候記得帶他去看。": {
-  "ja": "はいはい、口は縫っとくよ。そのときはちゃんと見に連れてってやりな。",
-  "en": "Fine, my lips are sewn shut. Just make sure you take him to see it."
+ "好啦，我嘴巴縫起來。到時候記得帶他去。": {
+  "ja": "はいはい、口は縫っとくよ。そのときはちゃんと連れてってやりな。",
+  "en": "Fine, my lips are sewn shut. Just make sure you take him there."
  },
  "知道啦，我會回來吃。": {
   "ja": "分かってる。ちゃんと食べに帰る。",
@@ -1009,9 +1009,9 @@
   "ja": "「この一杯の麺を受ける。」",
   "en": "Accept this bowl of noodles."
  },
- "接受阿梨今晚的一份餐酒招待；麵不收錢。": {
-  "ja": "今夜の夕食と酒は梨のおごりを受ける。麺は無料。",
-  "en": "Accept Pear's treat for tonight's meal and drinks. The noodles are free."
+ "接受阿梨今晚請的餐酒，麵也不收錢。": {
+  "ja": "今夜の食事と酒を梨のおごりで受ける。麺も無料。",
+  "en": "Accept the meal and drink Pear is treating you to tonight. The noodles are free too."
  },
  "擊倒看門狗，打開倉庫隔牆": {
   "ja": "番犬を倒し、倉庫の仕切りを開ける",
@@ -1033,9 +1033,9 @@
   "ja": "布の端をしまう。",
   "en": "Put the cloth corner away."
  },
- "收錄四件標籤，物品仍留在當舖。": {
-  "ja": "四つの札を記録する。品物は質屋に残る。",
-  "en": "Log the four tags. The items stay at the pawnshop."
+ "四張標籤都記下了，東西仍留在當舖。": {
+  "ja": "四枚の札を書き留めた。品物は質屋に残る。",
+  "en": "All four tags are noted. The items stay in the pawnshop."
  },
  "旁邊有熱湯。紙收好，別喝到最後連回執一起泡了。": {
   "ja": "そこに熱いスープがあるよ。紙はしまっときな。最後に受領証までスープに浸ける気かい。",
@@ -1045,9 +1045,9 @@
   "ja": "明日は紙を照らし合わせて金を確認するから、今夜は乾かしておく。",
   "en": "I need the paper to check the money tomorrow, so I'll let it dry tonight."
  },
- "明確接受阿梨的邀請並吃麵": {
-  "ja": "梨の誘いをはっきり受けて麺を食べる",
-  "en": "Clearly accept Pear's invitation and eat noodles"
+ "答應阿梨，留下來吃麵": {
+  "ja": "梨の誘いを受けて、残って麺を食べる",
+  "en": "Say yes to Pear and stay for noodles"
  },
  "那份是我自己要請的，今晚還沒請過人。你不用拿明天的報酬來抵。": {
   "ja": "あれは私が自分でおごる分。今夜はまだ誰にもおごってない。明日の報酬をかたにしなくていいよ。",
@@ -1065,8 +1065,8 @@
   "ja": "四十八万クレジット。午後は日が差すんだ。あそこへ越してほしい。",
   "en": "It's 480,000 credits. It gets afternoon sun. I want you to move there."
  },
- "暫不作決定，可以再和阿梨說話。": {
-  "ja": "今は決めず、梨とはもう一度話せる。",
+ "先不決定，可以再跟阿梨說話。": {
+  "ja": "まだ決めない。梨とはまた話せる。",
   "en": "Don't decide yet. You can talk to Pear again."
  },
  "保險箱前面有人守著。": {
@@ -1089,9 +1089,9 @@
   "ja": "梨が入ってるの。長めに煮ると、冷めても渋くならない。昔、教わったやり方。",
   "en": "There's pear in it. Simmer it long enough and it won't turn bitter when it cools. Someone taught me that a long time ago."
  },
- "槍沒問題，就是靶框有點鬆，訓練桿也太長了。我先把東西收回去。": {
-  "ja": "銃は問題ない。ただ的の枠が少し緩いし、訓練機の腕も長すぎる。道具は片付けておく。",
-  "en": "The gun's fine. The target frame's loose, though, and the trainer arm's too long. I'll put the gear back."
+ "槍還能用，就是靶框鬆了，訓練桿也太長。我先把東西收回去。": {
+  "ja": "銃はまだ使える。ただ的の枠が緩いし、訓練機の腕も長すぎる。道具は片付けておく。",
+  "en": "The gun still works. The target frame's loose, though, and the trainer arm's too long. I'll put the gear back."
  },
  "標籤": {
   "ja": "ラベル",
@@ -1101,9 +1101,9 @@
   "ja": "借用書は預かっとく。今夜はもう増えないよ。先に帰って。",
   "en": "I'll hold the IOU. It won't grow tonight. Go on home."
  },
- "欠條與委託回執分開，不從720報酬自動扣。": {
-  "ja": "借用書と依頼の受領証は別。720の報酬からは自動で差し引かない。",
-  "en": "The IOU and the job receipt are kept separate. Nothing is automatically deducted from the 720 payment."
+ "欠條跟委託回執分開，不會從720報酬裡自動扣。": {
+  "ja": "借用書は依頼の受領証とは別。報酬720から自動では引かれない。",
+  "en": "The IOU is separate from the job receipt. It won't come out of the 720 pay automatically."
  },
  "歡迎使用天穹備份服務。": {
   "ja": "ようこそ、天穹バックアップサービスへ。",
@@ -1133,9 +1133,9 @@
   "ja": "毎週日曜は空けてるのか。そのスケジュール、誰が押さえてくれてるんだ？",
   "en": "You keep every Sunday free. Who's holding that schedule for you?"
  },
- "水燒好了，先喝口熱的再出去喔。": {
-  "ja": "湯は沸いてる。出る前に温かいのを一杯飲んでいけ。",
-  "en": "The water's boiled. Have something hot before you go back out."
+ "水燒好了，吃完飯再出去喔。": {
+  "ja": "湯は沸いてる。飯を食ってから出ていけ。",
+  "en": "The water's boiled. Eat before you head back out."
  },
  "沉港市・下層港區": {
   "ja": "沈港市・下層の港湾区",
@@ -1153,13 +1153,13 @@
   "ja": "弦もないのに、まだ楽器って言えるのか？",
   "en": "It doesn't even have strings. Does it still count as an instrument?"
  },
- "沒有餐酒帳，不會扣款。": {
-  "ja": "夕食と酒の勘定はないので、請求はされない。",
-  "en": "There is no meal tab, so nothing will be charged."
+ "沒有點餐酒，不會扣錢。": {
+  "ja": "何も頼んでいないので、お金は引かれない。",
+  "en": "You didn't order, so nothing is charged."
  },
- "沒有餐酒訂單，不會欠200。": {
-  "ja": "食事も酒も注文していなければ、200の借りにはならない。",
-  "en": "With no meal or wine ordered, you won't owe 200."
+ "沒點餐酒，就不會欠200。": {
+  "ja": "食事も酒も頼まなければ、200の借りはない。",
+  "en": "If you don't order, you don't owe 200."
  },
  "沒附件是沒付，還是收了沒記？": {
   "ja": "添付がないってことは未払いか、それとも受け取ったのに記録してないのか？",
@@ -1189,25 +1189,25 @@
   "ja": "灰色の服の人たちがトラックで運んできたんです。装備は台の横にあります。初めての復元なので、まず登録が要ります。",
   "en": "The gray coats brought you in a truck. Your gear's next to the table. This is your first restoration, so you need to register first."
  },
- "熟悉移動、射擊、近戰、格擋與衝刺；不給錢，也不改你的裝備。": {
-  "ja": "移動、射撃、近接、ガード、ダッシュに慣れる。報酬は出ないし、装備も変わらない。",
-  "en": "Get used to moving, shooting, melee, blocking, and dashing. No pay, and your gear stays the same."
+ "練過移動、射擊、近戰、格擋和衝刺。這趟沒有報酬，裝備也不會變。": {
+  "ja": "移動、射撃、近接、防御、ダッシュを一通り練習できる。報酬はなく、装備も変わらない。",
+  "en": "You'll have practiced moving, shooting, melee, blocking and dashing. There's no pay for this, and your gear stays the same."
  },
  "燈": {
   "ja": "灯",
   "en": "Wick"
  },
- "現在不扣款，也不加利息。": {
-  "ja": "今は引き落とさず、利息もつけない。",
-  "en": "Nothing is charged now and no interest is added."
+ "現在不扣錢，也不算利息。": {
+  "ja": "今はお金を引かず、利息もない。",
+  "en": "Nothing charged now, and no interest."
  },
- "現在不扣款，也不加利息，之後再自己付清。": {
-  "ja": "今は引き落とさず、利息もつけない。後で自分から支払う。",
-  "en": "Nothing is charged now and no interest is added. You pay it off on your own later."
+ "現在不扣錢，也不算利息，之後自己付清。": {
+  "ja": "今はお金を引かず、利息もない。あとで自分で払う。",
+  "en": "Nothing charged now and no interest. Pay it off yourself later."
  },
- "現在不扣款，離店前可付清、保留欠條或接受今晚招待。": {
-  "ja": "今は引き落とされない。店を出る前に支払うか、借用書を残すか、今夜のおごりを受けるか選べる。",
-  "en": "Not charged now. Before you leave, you can pay in full, leave an IOU, or accept tonight's treat."
+ "現在不扣錢。走之前可以付清、留欠條，或接受今晚的招待。": {
+  "ja": "今はお金を引かない。帰る前に払うか、借用書を残すか、今夜のおごりを受けられる。",
+  "en": "Nothing is charged now. Before you leave you can pay, leave an IOU, or accept tonight's treat."
  },
  "現在只知道少一張紙。人家有沒有欠，還輪不到我們說。": {
   "ja": "今分かってるのは紙が一枚足りないってことだけ。その人が借りてるかどうかは、あたしらが決めることじゃない。",
@@ -1229,9 +1229,9 @@
   "ja": "ディスクは渡した。金は明日確認する。",
   "en": "The disk's handed over. I'll check the money tomorrow."
  },
- "盤仍由你持有，不取得回執。": {
-  "ja": "ディスクは手元に残り、受領書は得られない。",
-  "en": "You keep the disk and receive no receipt."
+ "盤還在你身上，也拿不到回執。": {
+  "ja": "ディスクは手元に残り、受領証はもらえない。",
+  "en": "You keep the disk and get no receipt."
  },
  "盤已驗收。阿梨下班邀你吃麵，你可以留下或把帳說清楚先走。": {
   "ja": "ディスクは検収済み。梨が仕事のあとに麺を誘ってくれている。残ってもいいし、勘定を済ませてから先に帰ってもいい。",
@@ -1257,13 +1257,13 @@
   "ja": "作業台で今日試す器材を確認する",
   "en": "Check today's test gear on the workbench"
  },
- "放心，這隻看門狗只有一個頭。我看過的紀錄裡有一隻有三個頭。": {
-  "ja": "安心してください、この番犬は頭が一つです。記録で見たやつは三つありましたけど。",
-  "en": "Relax, this watchdog only has one head. One I read about had three."
+ "這隻看門狗只有一個頭。我看過的紀錄裡，有一隻有三個頭。": {
+  "ja": "この番犬は頭が一つです。記録で見たやつは三つありましたけど。",
+  "en": "This watchdog only has one head. One I read about had three."
  },
- "倉庫有隻看門狗，是保全機甲，脾氣很差。這是天穹的委託，盤要照編號拿，別拿錯。": {
-  "ja": "倉庫には番犬がいる。警備用の機甲で、気性が荒い。天穹の依頼だから、番号どおりのディスクを取るんだよ。間違えないで。",
-  "en": "There's a watchdog in there, a security mech with a nasty temper. This is a Skydome job, so match the disk number. Don't grab the wrong one."
+ "倉庫有隻看門狗，是保全機甲，脾氣很差。這是天穹的委託，盤要照編號拿。": {
+  "ja": "倉庫には番犬がいる。警備用の機甲で、気性が荒い。天穹の依頼だから、番号どおりのディスクを取るんだよ。",
+  "en": "There's a watchdog in there, a security mech with a nasty temper. This is a Skydome job, so take the disk that matches the number."
  },
  "看門狗睡在倉庫大廳最裡面。": {
   "ja": "番犬は倉庫ホールの一番奥で寝てるよ。",
@@ -1281,9 +1281,9 @@
   "ja": "「200クレジットの支払いを確定する。」",
   "en": "Confirm paying 200 credits."
  },
- "確認支付200；錢不夠可以先留欠條。": {
-  "ja": "200クレジットの支払いを確定する。不足があれば借用書を残せる。",
-  "en": "Confirm payment of 200. If it falls short, you can keep an IOU."
+ "付200。錢不夠可以先留欠條。": {
+  "ja": "200払う。足りなければ借用書を残せる。",
+  "en": "Pay 200. If you're short, you can leave an IOU."
  },
  "碼頭舊雨衣。主人說，這件曾替另一個人擋過水。": {
   "ja": "埠頭の古いレインコート。持ち主によると、かつては別の人のために雨を防いでいたという。",
@@ -1309,9 +1309,9 @@
   "ja": "会話を終える。後でまた来られる。",
   "en": "Ends the conversation. You can come back later."
  },
- "結清今晚的餐酒再回家；錢不夠就不會扣款。": {
-  "ja": "今夜の夕食と酒を精算して帰宅する。不足分は請求しない。",
-  "en": "Settle tonight's meal and drinks and go home. Any shortfall is not charged."
+ "付清今晚的餐酒再回家。錢不夠就不會扣。": {
+  "ja": "今夜の食事と酒を払ってから帰る。足りなければ引かれない。",
+  "en": "Pay for tonight's meal and drink, then go home. If you're short, nothing is charged."
  },
  "結清餐酒，先回家。": {
   "ja": "食事と酒の代金を払って、先に帰る。",
@@ -1357,21 +1357,21 @@
   "ja": "梨との会話が終わると、梨は仕事を上がる準備をする。",
   "en": "After talking with Pear, she gets ready to end her shift."
  },
- "聽她說完夜話，把實地址記下": {
-  "ja": "夜の話を聞き、彼女の住所を書き留める。",
-  "en": "Hear her out and write down her address."
+ "聽她把話說完，記下她的住址": {
+  "ja": "話を最後まで聞いて、住所を書き留める",
+  "en": "Hear her out and write down her address"
  },
- "聽完簡報即可出門，報酬在驗收後核對。": {
-  "ja": "説明を聞けばすぐ出発できる。報酬は検収後に確認する。",
-  "en": "Once you've heard the briefing, you can head out. Pay is checked after acceptance."
+ "聽完就能出門，報酬等驗收後再對。": {
+  "ja": "話を聞いたら出発できる。報酬は検収のあとで精算する。",
+  "en": "Once you've heard her out you can head out. Pay is settled after inspection."
  },
  "我聽得到。": {
   "ja": "聞こえる。",
   "en": "I can hear you."
  },
- "聽真實電話亭錄音後問燈": {
-  "ja": "電話ボックスで録音を聞き、灯に確かめる。",
-  "en": "Ask Wick after hearing the booth recording."
+ "聽完電話亭的錄音再問燈": {
+  "ja": "電話ボックスの録音を聞いてから灯に聞く",
+  "en": "Listen to the phone booth recording, then ask Wick"
  },
  "聽阿梨說下班後的邀請": {
   "ja": "梨の仕事終わりの誘いを聞く",
@@ -1409,9 +1409,9 @@
   "ja": "装備は台のそばに、茶碗は盆の上にあるよ。先に見ていく？それとも出る？",
   "en": "Your gear is by the table, and the tea cup is on the tray. Want to look first, or leave?"
  },
- "記下週日不接案，不提前知道她見誰。": {
-  "ja": "日曜は仕事を受けないと記録する。誰と会うのかは事前には分からないままにする。",
-  "en": "Log that she takes no jobs on Sundays, without learning ahead of time who she's meeting."
+ "記下她週日不接案。她要見誰，現在還不會知道。": {
+  "ja": "日曜は仕事を受けないと書き留める。誰に会うのかは、まだ分からない。",
+  "en": "Note that she doesn't take Sunday jobs. Who she's seeing, you won't learn yet."
  },
  "記得回來吃飯。": {
   "ja": "戻って飯を食うのを忘れるなよ。",
@@ -1421,9 +1421,9 @@
   "ja": "似ているという記録だけ残す。録音した者の名前は書き込まない。",
   "en": "Records the resemblance only. Does not fill in the recorder's name."
  },
- "記錄聲音線索，答案尚未確認。": {
-  "ja": "声の手がかりを記録する。答えはまだ確認されていない。",
-  "en": "Log the voice clue. The answer is not confirmed yet."
+ "記下聲音很像這件事，答案還沒確定。": {
+  "ja": "声が似ていることを書き留める。答えはまだ確かではない。",
+  "en": "Note that the voices sound alike. The answer isn't confirmed yet."
  },
  "試地上的衝刺訓練線": {
   "ja": "地面のダッシュ訓練ラインを試す",
@@ -1489,9 +1489,9 @@
   "ja": "テープは机の横だ。訓練機は前にしか打たんし、打つ前に光る。足を固めてから行きな。",
   "en": "Tape's on the table. It only swings forward and lights up first. Get steady, then go."
  },
- "靠太近就用刀，省子彈。": {
-  "ja": "近すぎたらナイフで。弾の節約です。",
-  "en": "Up close, use the knife. Saves ammo."
+ "靠太近就用刀，反正子彈用不完，先練習慣，之後總會換槍。": {
+  "ja": "近すぎたらナイフで。どうせ弾は尽きませんけど、慣れておいてください。いずれ銃は替えますから。",
+  "en": "Up close, use the knife. You won't run out of bullets anyway, so get used to it. You'll switch guns sooner or later."
  },
  "資料盤已接收，徽章與委託編號一致。驗收回執已建立。": {
   "ja": "資料ディスクを受領しました。バッジと委託番号が一致しています。検収受領書を作成しました。",
@@ -1581,9 +1581,9 @@
   "ja": "袖口が破れてる。水が入ってくるな。",
   "en": "The cuff's torn. Water still gets in."
  },
- "這靶的鉸鏈比外殼新，裡面八成換過零件。": {
-  "ja": "この的、蝶番だけ外側より新しい。中の部品、たぶん替えてある。",
-  "en": "The hinge is newer than the shell. Somebody probably swapped the parts inside."
+ "這靶的鉸鏈比外殼新，裡面可能換過零件。": {
+  "ja": "この的、蝶番だけ外側より新しい。中の部品が替えてあるかもしれない。",
+  "en": "The hinge is newer than the shell. The parts inside might have been swapped."
  },
  "這可是你說的。下次有高價的活，別又說一下子就做完。": {
   "ja": "言ったね。次に高い仕事が来ても、またすぐ終わるなんて言うんじゃないよ。",
@@ -1625,9 +1625,9 @@
   "ja": "この缶も売るのか？",
   "en": "You're selling this jar too?"
  },
- "沒死過也可以進來坐。要吃點東西，還是坐一下就好？": {
-  "ja": "死んでなくても座っていいよ。何か食べる？それとも座るだけ？",
-  "en": "You can sit here even if you haven't died. Want something to eat, or just a seat?"
+ "沒復原過也可以進來坐。要吃點東西，還是坐一下就好？": {
+  "ja": "復元してなくても座っていいよ。何か食べる？それとも座るだけ？",
+  "en": "You can sit here even without a restoration. Want something to eat, or just a seat?"
  },
  "碗放這邊，紙別沾到湯。": {
   "ja": "碗はこっち。紙にスープがつかないように。",
@@ -1661,9 +1661,9 @@
   "ja": "スープもあるよ。おかわりしたくなったら言ってね。",
   "en": "There's soup too. Tell me if you want a refill."
  },
- "還沒付款、簽欠條或接受招待，可以重選。": {
-  "ja": "まだ支払いも借用書も招待の受諾もしていない。選び直せる。",
-  "en": "You haven't paid, signed an IOU, or accepted the treat yet, so you can choose again."
+ "還沒付錢、簽欠條或接受招待，可以重選。": {
+  "ja": "まだ払っても、借用書を書いても、おごりを受けてもいない。選び直せる。",
+  "en": "You haven't paid, signed an IOU, or accepted the treat yet. You can choose again."
  },
  "還沒有取到實體資料盤。": {
   "ja": "まだ実物の資料ディスクを受け取っていない。",
@@ -1729,9 +1729,9 @@
   "ja": "分かった。声が似てるってことだけ覚えておく。答えはお前が持ってろ。",
   "en": "Fine. I'll just remember the voices sound alike. Keep the answer to yourself."
  },
- "那是收帳人記帳用的盤。天穹要對哪一筆，要等交接櫃驗收才知道。": {
-  "ja": "取り立て屋の帳簿用ディスクです。天穹がどの記録を照合したいのかは、ロッカーの検収まで分かりません。",
-  "en": "That's the collectors' ledger disk. Which entry Skydome wants checked, we won't know until the drop locker inspects it."
+ "那是記帳用的盤。天穹要對哪一筆，要等交接櫃驗收才知道。": {
+  "ja": "帳簿用のディスクです。天穹がどの記録を照合したいのかは、ロッカーの検収まで分かりません。",
+  "en": "That's a ledger disk. Which entry Skydome wants checked, we won't know until the drop locker inspects it."
  },
  "那段舊聲音我還不想講，你記著聲音很像就好。": {
   "ja": "あの昔の声のことは、まだ話す気になれないんだ。似ているとだけ記録しておいて。",
@@ -1773,10 +1773,6 @@
   "ja": "梨が仕事のあとに麺に誘ってくれた。承諾する前に、彼女の借金を肩代わりする必要も、明日の彼女の決断を代わりにする必要もない。",
   "en": "Pear invites you to noodles after her shift. Before you accept, you don't have to cover her debts or make her decisions for tomorrow."
  },
- "好啦，你的子彈其實用不完。先練習慣，之後總會換槍的。": {
-  "ja": "まあ、弾は実際には尽きませんけど。慣れておいてください、いずれ銃は替えますから。",
-  "en": "Okay, you won't actually run out of bullets. Get used to it anyway. You'll switch guns sooner or later."
- },
  "離買得起還早。": {
   "ja": "買えるまでは、まだまだだ。",
   "en": "Nowhere near affording it."
@@ -1809,17 +1805,17 @@
   "ja": "その二百はつけにしとくね。今はもらわないし、利息もなし。あとで払いに来てくれればいい。",
   "en": "The two hundred goes on a tab. Nothing now, no interest. Come pay it whenever."
  },
- "今晚的餐酒由阿梨招待，不能換成現金；麵也不收錢。": {
-  "ja": "夕食と酒は梨のおごりで、現金の返却はない。麺は無料。",
-  "en": "The meal and drinks are Pear's treat, with no cash refund. The noodles are free."
+ "今晚的餐酒阿梨請，不能換成現金。麵也不收錢。": {
+  "ja": "今夜の食事と酒は梨のおごり。現金には換えられない。麺も無料。",
+  "en": "Pear treats you to tonight's meal and drink. It can't be swapped for cash. The noodles are free too."
  },
  "那就是餐酒兩百，坐著不另外算。": {
   "ja": "じゃあ食事と酒で二百。座ってる分は別にかからないんだな。",
   "en": "So it's two hundred for the meal and drink, and sitting here costs nothing extra."
  },
- "湯一百二加酒八十，一共兩百。麵我就不吃了，我先回家。": {
-  "ja": "スープ百二十に酒八十で二百。麺はいい、先に帰る。",
-  "en": "Soup's one-twenty plus eighty for the drink, two hundred total. I'll skip the noodles and head home."
+ "餐點一百二加酒八十，一共兩百。麵我就不吃了，我先回家。": {
+  "ja": "食事が百二十に酒八十で二百。麺はいい、先に帰る。",
+  "en": "The meal's one-twenty plus eighty for the drink, two hundred total. I'll skip the noodles and head home."
  },
  "首次建檔與一般復原不同，請依服務人員指示辦理。": {
   "ja": "初回の登録は通常の復元とは異なります。サービス担当者の指示に従って手続きしてください。",
@@ -1833,25 +1829,25 @@
   "ja": "鷺",
   "en": "Egret"
  },
- "鷺安排上層出口接復原館。櫃子收盤後留回執，明早憑它核對錢。": {
-  "ja": "鷺が上層の出口を手配して、復元館へつなげた。ロッカーがディスクを受け取ったら控えを保管しておき、明朝それで支払いを確認する。",
-  "en": "Egret has arranged an upper exit to the restoration hall. Once the locker takes the disc, keep the receipt and check the payment with it tomorrow morning."
+ "從倉庫上層出口走，就會到復原館外。櫃子收了盤會吐回執，明早拿它對錢。": {
+  "ja": "倉庫の上の出口から出れば復元館の外に出る。ロッカーはディスクを受け取ると受領証を出す。明日の朝、それで精算する。",
+  "en": "The warehouse's upper exit leads out by the Restoration Bar. The locker gives a receipt for the disk, and you settle the money with it tomorrow morning."
  },
  "鷺帶來碼頭的差事。老 K 已留晚飯，吃完再上屋頂聽簡報。": {
   "ja": "鷺が埠頭の仕事を持ってきた。老Kが夕飯を取っておいてくれた。食べてから屋上で説明を聞こう。",
   "en": "Egret has a job at the docks. Old K saved your dinner. Eat first, then go up to the roof for the briefing."
  },
- "鷺要保險箱裡的一片盤，市集今晚封路，燈帶你走碼頭。": {
-  "ja": "鷺が金庫の中のディスクを一枚ほしがっている。マーケットは今夜封鎖されるので、灯が埠頭ルートを案内する。",
-  "en": "Egret wants a disc from the safe. The market is closed off tonight, so Wick will guide you through the docks."
+ "鷺要倉庫保險箱裡的一片資料盤。市集今晚封路，燈會帶你走碼頭。": {
+  "ja": "鷺は倉庫の金庫にあるデータディスクを求めている。今夜は市場が封鎖されているので、灯が波止場沿いに案内する。",
+  "en": "Egret wants a data disk from the warehouse safe. The market is closed off tonight, so Wick will guide you along the docks."
  },
  "麵吃完就回家吧，明天的帳明天再算。": {
   "ja": "麺を食べたら帰りなよ。明日の勘定は明日。",
   "en": "Finish the noodles and go home. Tomorrow's accounts can wait for tomorrow."
  },
- "麵由阿梨請，沒有餐酒帳。": {
-  "ja": "麺は梨のおごりで、夕食と酒の勘定はない。",
-  "en": "The noodles are Pear's treat, and there is no meal tab."
+ "麵是阿梨請的，沒有餐酒帳。": {
+  "ja": "麺は梨のおごり。食事と酒の勘定はない。",
+  "en": "The noodles are on Pear. There's no bill for food or drink."
  },
  "麵裡也放梨？不怕人家吃了只記得甜？": {
   "ja": "麺にも梨を入れてるのか？甘いってことしか覚えてもらえないぞ。",
@@ -1893,17 +1889,17 @@
     "ja": "ケースのスイッチを戻す。",
     "en": "Reset the casing switch."
   },
-  "只排機殼積水，不改變水坑與水閘。": {
-    "ja": "ケース内の水だけを抜く。水たまりや水門は変わらない。",
-    "en": "Drains only the casing; the flooded pit and sluice remain unchanged."
+  "只排掉機殼裡的積水，水坑和水閘不會變。": {
+    "ja": "ケースの中の水を抜くだけ。水たまりと水門は変わらない。",
+    "en": "Only drains the water in the casing. The pit and the floodgate don't change."
   },
   "先保持原狀。": {
     "ja": "今はそのままにする。",
     "en": "Leave it for now."
   },
-  "不影響前往保險箱，回來還能修理。": {
-    "ja": "金庫への道は変わらない。戻ってからでも直せる。",
-    "en": "The vault route stays open. You can return to repair it."
+  "不影響去保險箱，回來還能修。": {
+    "ja": "金庫へ行くのには影響しない。戻ってから直せる。",
+    "en": "Doesn't stop you reaching the safe. You can fix it on the way back."
   },
   "指示燈亮了，前面的水閘還得另外開。": {
     "ja": "表示灯がついた。先の水門は別に開けないと。",

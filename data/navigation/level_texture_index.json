@@ -4088,7 +4088,7 @@
 		},
 		"res://data/levels/ch4_nursing_ward.tres": {
 			"layout": "res://data/levels/ch4_nursing_ward_map.json",
-			"level_sha256": "ccff6f57f9d6b738910b80a4c5f865498a068175d1d4cd32e33ea5cbc9841f23",
+			"level_sha256": "37afe6fc05d45e6acf61711da5b9cfafad7628ad76a47e4e6a14727d839df931",
 			"layout_sha256": "5d650481f1a049089fe8df11dd77b7088432a1c819e2860facac0f4f3992c7bb",
 			"paths": {
 				"res://art/environment/scene_props/clinic/clinic__queue_number_display.png": true,

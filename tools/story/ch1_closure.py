@@ -343,7 +343,7 @@ def _opening(source):
     source.add("ch1_t_egret_1", "F01", (
         ("egret", "小鬼，今晚去碼頭倉庫，把保險箱裡那片資料盤拿出來。驗收過了，八百就是你的。"),
         ("rin", "一成照舊給老 K，那筆先別算進我能花的。"),
-        ("egret", "倉庫有隻看門狗，是保全機甲，脾氣很差。這是天穹的委託，盤要照編號拿，別拿錯。"),
+        ("egret", "倉庫有隻看門狗，是保全機甲，脾氣很差。這是天穹的委託，盤要照編號拿。"),
         ("egret", "拿到就從倉庫上層的出口走，那條路直通復原館外面的交接櫃，不用抱著盤再闖一次路障。"),
         ("rin", "復原館就是電話亭旁邊那間夜間店？"),
         ("egret", "對，櫃子在店外面，別交給店裡的人。盤放進去它會吐回執，明天早上我跟你對錢。"),
@@ -352,10 +352,10 @@ def _opening(source):
         staging="紙角由茶杯壓住，鷺畫回程線後收筆。茶與傘不交凜。")
     source.add("ch1_t_egret_brief_revisit", "F01", (("egret", "還要我再講一次啊？上層出口出去就是交接櫃。回執記得拿，明天要對帳。"),),
         binding="brief", when=flag("ch1_heard_brief"))
-    source.add("ch1_g10_disk_unclaimed", "F02", (("lamp", "保險箱開了，可是盤還在裡面，先別急著找出口。"),),
+    source.add("ch1_g10_disk_unclaimed", "F02", (("lamp", "保險箱可以開了，可是盤還在裡面，先別急著找上層出口。"),),
         binding="disk_pickup", mode="radio", when=all_of(flag("ch1_flood_gate_open"), negate(flag("ledger_disk_obtained"))))
     source.add("ch1_g10_disk", "F02", (("rin", "收帳人的徽章還貼在上面。"),
-        ("lamp", "那是收帳人記帳用的盤。天穹要對哪一筆，要等交接櫃驗收才知道。")),
+        ("lamp", "那是記帳用的盤。天穹要對哪一筆，要等交接櫃驗收才知道。")),
         binding="disk_pickup", mode="radio", when=all_of(flag("ledger_disk_obtained"), item("ch1_data_disk")),
         next_scene="ch1_g10_disk_return", staging="由真正y拾取生產者完成後播放；本場不發盤。")
     source.add("ch1_g10_disk_return", "F02", (("rin", "我先把盤送到櫃子，錢明早再對。"),
@@ -370,8 +370,8 @@ def _handoff(source):
         binding="cabinet", mode="bubbles", when=item("ch1_data_disk"))
     source.add("ch1_t_handoff_confirm", "F03", (("terminal", "請確認交付資料盤，接收完成後原盤由委託方保管。"),),
         binding="cabinet", when=all_of(flag("ledger_disk_obtained"), item("ch1_data_disk"), negate(flag("ch1_disk_delivered"))),
-        options=(Option("deliver", "交付這片資料盤", "ch1_t_handoff_accept", "報酬800，隔天早上核對；原盤交給委託方保管。"),
-                 Option("return", "先退出", None, "盤仍由你持有，不取得回執。")))
+        options=(Option("deliver", "交付這片資料盤", "ch1_t_handoff_accept", "報酬800，隔天早上核對。原盤交給委託方保管。"),
+                 Option("return", "先退出", None, "盤還在你身上，也拿不到回執。")))
     source.add("ch1_t_handoff_accept", "F03", steps=[dict(do="world_action", id="handoff_insert"),
         say("terminal", "資料盤已接收，徽章與委託編號一致。驗收回執已建立。")], mode="animated",
         binding="cabinet", when=all_of(item("ch1_data_disk"), negate(flag("ch1_disk_delivered"))),
@@ -379,8 +379,8 @@ def _handoff(source):
         staging="明確交付才手放盤入有支撐插口；鎖聲一次。這一完成段尾原子移盤，先前動畫不落盤。")
     source.add("ch1_t_handoff_receipt_prompt", "F03", (("terminal", "原盤已接收，請取驗收回執。"),),
         binding="cabinet", when=all_of(flag("ch1_disk_delivered"), negate(flag("ch1_disk_receipt_taken"))),
-        options=(Option("take", "取出驗收回執", "ch1_t_handoff_receipt", "取回執與電子副本，現在不領錢。"),
-                 Option("return", "先退出", None, "原盤仍由櫃子保管，可以回來取紙。")))
+        options=(Option("take", "取出驗收回執", "ch1_t_handoff_receipt", "拿回執和電子副本，錢明天才領。"),
+                 Option("return", "先退出", None, "原盤留在櫃子裡，之後可以回來拿紙。")))
     source.add("ch1_t_handoff_receipt", "F03", steps=[dict(do="world_action", id="handoff_take_paper"), *beats(
         ("lamp", "回執出來了，鷺姐明早跟你對錢。電子副本我也存了一份，免得紙被雨泡爛。"),
         ("rin", "盤交了，錢我明天再核。"))], binding="cabinet", mode="animated",
@@ -389,8 +389,8 @@ def _handoff(source):
         staging="紙捲伸出，凜取乾紙夾筆記。文件全文在背包，取紙段尾同存。")
     source.add("ch1_t_handoff_summary_prompt", "F03", (("lamp", "回執拿到了。還有，盤裡有一頁帳少了附件，要不要留個摘要？"),),
         binding="cabinet", when=all_of(flag("ch1_disk_receipt_taken"), negate(flag("ch1_market_summary_known"))),
-        options=(Option("save", "保留可閱覽摘要", "ch1_t_handoff_summary", "留下批號M17和待查的欄位；這不代表已經判定付了還是欠著。"),
-                 Option("return", "先退出", None, "回執保留，可以回來存摘要。")))
+        options=(Option("save", "保留可閱覽摘要", "ch1_t_handoff_summary", "記下批號 M17 和待查的欄位。這不代表已經判定付了還是欠著。"),
+                 Option("return", "先退出", None, "回執在你身上，之後可以回來存摘要。")))
     source.add("ch1_t_handoff_summary", "F03", (
         ("egret", "盤裡有一筆市場修繕的代收，少了付款的單子。明天早上上屋頂再說，今晚先把這趟做完。"),
         ("rin", "沒附件是沒付，還是收了沒記？"),
@@ -421,9 +421,9 @@ def _ali_meeting(source):
             ("ali", "那你又把那段路走了一遍。紙帶先收好，湯不會跑。"),
             ("rin", "回執夾在本子裡了，這張我也收起來。"))),
         "no_death": (all_of(flag("ch1_true_death_record_known"), flag("ch1_zero_true_deaths")), (
-            ("ali", "雨下了一整晚。你是來等人復原的，還是路過？"),
+            ("ali", "雨下了一整晚。你是來等復原的，還是路過？"),
             ("rin", "我來交盤的，今天還沒死過。"),
-            ("ali", "沒死過也可以進來坐。要吃點東西，還是坐一下就好？"),
+            ("ali", "沒復原過也可以進來坐。要吃點東西，還是坐一下就好？"),
             ("rin", "我先看看價目，坐下來算一算。"))),
         "unknown": (negate(flag("ch1_true_death_record_known")), (
             ("ali", "雨下了一整晚，要不要先坐一下？"),
@@ -434,10 +434,10 @@ def _ali_meeting(source):
             when=all_of(flag("ch1_handoff_done"), negate(flag("ch1_met_ali")), negate(flag("ch1_ali_reception_selected")), condition), next_scene="ch1_t_ali_1",
             staging="按實際服務事實挑一組問候；阿梨只知凜回答，不知錨人或戰鬥次數。")
     source.add("ch1_t_ali_1", "F04", (
-        ("ali", "復原餐是一碗熱湯，配肉跟麵包，一百二十。酒八十，兩樣一起兩百，走之前再結就好。"),),
+        ("ali", "復原餐是補身的熱湯配肉跟麵包，一百二十。酒八十，兩樣一起兩百，走之前結就好。"),),
         binding="ali_lounge", when=all_of(flag("ch1_handoff_done"), negate(flag("ch1_met_ali")), negate(flag("ch1_ali_reception_selected"))),
-        options=(Option("order", "湯和酒我都要，合計200", "ch1_t_ali_order", "現在不扣款，離店前可付清、保留欠條或接受今晚招待。"),
-                 Option("sit", "先只坐一下", "ch1_t_ali_sit", "沒有餐酒訂單，不會欠200。"),
+        options=(Option("order", "湯和酒我都要，合計200", "ch1_t_ali_order", "現在不扣錢。走之前可以付清、留欠條，或接受今晚的招待。"),
+                 Option("sit", "先只坐一下", "ch1_t_ali_sit", "沒點餐酒，就不會欠200。"),
                  Option("return", "先返回", None, "不點餐也不扣款，之後還可以再問。")),
         staging="菜單先放乾桌；價格與未結帳狀態公開。阿梨不端未點餐的碗。")
     source.add("ch1_t_ali_order", "F04", (("rin", "湯跟酒都要。兩百先掛著，走的時候一起算。"),
@@ -450,7 +450,7 @@ def _ali_meeting(source):
         when=all_of(flag("ch1_handoff_done"), negate(flag("ch1_met_ali")), negate(flag("ch1_ali_reception_selected")), account("none")), completion=(set_flag("ch1_ali_reception_selected"),), next_scene="ch1_t_ali_name")
     source.add("ch1_t_ali_name", "F04", (("ali", "您怎麼稱呼？"), ("rin", "我叫凜。"),
         ("ali", "我叫阿梨，是梨子的梨。老人說別分梨吃，會把人分開。"),
-        ("rin", "好，那梨我一個人吃。")), binding="ali_lounge",
+        ("rin", "名字我記住了，梨我自己吃。")), binding="ali_lounge",
         when=all_of(flag("ch1_handoff_done"), flag("ch1_ali_reception_selected"), negate(flag("ch1_met_ali"))), completion=(set_flag("ch1_met_ali"),))
 
 
@@ -495,23 +495,23 @@ def _supper_choice(source):
             when=all_of(undecided, account("open200" if ordered else "none")), options=(
                 Option("leave", "結清餐酒，先回家。" if ordered else "先回家，改天再聊。",
                        "ch1_t_supper_leave_options" if ordered else "ch1_t_supper_leave_none",
-                       "確認支付200；錢不夠可以先留欠條。" if ordered else "沒有餐酒帳，不會扣款。",
+                       "付200。錢不夠可以先留欠條。" if ordered else "沒有點餐酒，不會扣錢。",
                        intent=(set_flag("ch1_supper_choice", "leave"),)),
                 Option("stay", "留下來吃一碗麵。", "ch1_t_supper_host_prompt" if ordered else "ch1_t_supper_host_none_prompt",
-                       "接受阿梨今晚的一份餐酒招待；麵不收錢。" if ordered else "麵由阿梨請，沒有餐酒帳。",
+                       "接受阿梨今晚請的餐酒，麵也不收錢。" if ordered else "麵是阿梨請的，沒有餐酒帳。",
                        intent=(set_flag("ch1_supper_choice", "stay"),)),
-                Option("return", "先返回，讓我想一下。", None, "暫不作決定，可以再和阿梨說話。")),
+                Option("return", "先返回，讓我想一下。", None, "先不決定，可以再跟阿梨說話。")),
             staging="空椅從攤後拉出、有實際支撐，阿梨不碰凜；原傘掛棚鉤。焦點不是預設結果。")
 
 
 def _leave(source):
     unpaid_leave = all_of(flag("ch1_supper_choice", "leave"), negate(flag("ch1_supper_done")), account("open200"))
-    back = Option("rechoose", "回去想一下", "ch1_t_supper_return", "還沒付款、簽欠條或接受招待，可以重選。", when=flag("ch1_supper_can_rechoose"))
+    back = Option("rechoose", "回去想一下", "ch1_t_supper_return", "還沒付錢、簽欠條或接受招待，可以重選。", when=flag("ch1_supper_can_rechoose"))
     source.add("ch1_t_supper_leave_options", "F07", (
-        ("rin", "湯一百二加酒八十，一共兩百。麵我就不吃了，我先回家。"),
+        ("rin", "餐點一百二加酒八十，一共兩百。麵我就不吃了，我先回家。"),
         ("ali", "那碗麵不用你付，我自己吃。")), binding="ali_stall", when=unpaid_leave,
-        options=(Option("pay", "確認支付200信用點", "ch1_t_supper_pay", "結清今晚的餐酒再回家；錢不夠就不會扣款。"),
-                 Option("defer", "保留200欠條，先回家", "ch1_t_supper_tab_confirm", "現在不扣款，也不加利息，之後再自己付清。"), back),
+        options=(Option("pay", "確認支付200信用點", "ch1_t_supper_pay", "付清今晚的餐酒再回家。錢不夠就不會扣。"),
+                 Option("defer", "保留200欠條，先回家", "ch1_t_supper_tab_confirm", "現在不扣錢，也不算利息，之後自己付清。"), back),
         staging="只轉已點餐酒菜單；離開路不坐麵椅、不吃麵。")
     source.add("ch1_t_supper_pay", "F07", (("rin", "兩百我現在付。明天那張回執另外算。"),),
         binding="ali_stall", when=unpaid_leave,
@@ -524,13 +524,13 @@ def _leave(source):
     source.add("ch1_t_supper_insufficient", "F07", (
         ("rin", "我身上不夠兩百。明天的錢還沒拿到，不能算數。"),
         ("ali", "那就欠著，我不算利息。你也可以坐下來吃，今晚算我請。")), binding="ali_stall", when=unpaid_leave,
-        options=(Option("defer", "保留200欠條，先回家。", "ch1_t_supper_tab_confirm", "現在不扣款，也不加利息。"),
-                 Option("stay", "回去選留下吃麵。", "ch1_t_supper_return", "回去重新決定，尚未接受招待。"),
+        options=(Option("defer", "保留200欠條，先回家。", "ch1_t_supper_tab_confirm", "現在不扣錢，也不算利息。"),
+                 Option("stay", "回去選留下吃麵。", "ch1_t_supper_return", "回去重新決定，還沒接受招待。"),
                  Option("return", "先返回。", None, "帳先不結，之後可以再選。")))
     source.add("ch1_t_supper_tab_confirm", "F07", (("ali", "那兩百先欠著，現在不收，也不算利息，你之後再來付就好。"),),
         binding="ali_stall", when=unpaid_leave,
-        options=(Option("confirm", "確認保留200欠條", "ch1_t_supper_tab", "欠條與委託回執分開，不從720報酬自動扣。"),
-                 Option("return", "先返回", None, "不寫欠條，也不扣款。")))
+        options=(Option("confirm", "確認保留200欠條", "ch1_t_supper_tab", "欠條跟委託回執分開，不會從720報酬裡自動扣。"),
+                 Option("return", "先返回", None, "不寫欠條，也不扣錢。")))
     source.add("ch1_t_supper_tab", "F07", (
         ("rin", "這張我自己記，跟委託的回執分開。"),
         ("ali", "你自己記清楚就好，這張不經過復原服務。")), binding="ali_stall", when=unpaid_leave,
@@ -564,8 +564,8 @@ def _stay(source):
         source.add(f"ch1_t_supper_host{suffix}_prompt", "F08", host_lines, binding="ali_stall",
             when=all_of(stay, account("open200" if ordered else "none"), negate(flag("ch1_supper_host_accepted"))),
             options=(Option("accept", "接受今晚的招待" if ordered else "接受這碗麵", f"ch1_t_supper_stay_host{suffix}",
-                            "今晚的餐酒由阿梨招待，不能換成現金；麵也不收錢。" if ordered else "只吃這碗麵，不會產生餐酒帳。"),
-                     Option("return", "回去想一下", "ch1_t_supper_return", "尚未接受招待，可回去重新決定。", when=flag("ch1_supper_can_rechoose"))))
+                            "今晚的餐酒阿梨請，不能換成現金。麵也不收錢。" if ordered else "只吃這碗麵，不會有餐酒帳。"),
+                     Option("return", "回去想一下", "ch1_t_supper_return", "還沒接受招待，可以回去重新決定。", when=flag("ch1_supper_can_rechoose"))))
         completion = ((transaction("ch1.revival_meal.gift"),) if ordered else ()) + (set_flag("ch1_supper_host_accepted"),)
         source.add(f"ch1_t_supper_stay_host{suffix}", "F08", (
             ("rin", "那我欠妳一碗麵，下次換我請。"), ("ali", "那就欠著。你下次還想來坐，我幫你留張椅子。")),
@@ -617,7 +617,7 @@ def _clinic_and_home(source):
         {**say("rin", "你的聲音跟電話亭很像。"), "ja": "電話ボックスの声、お前に似てるな。", "en": "You sound like the phone booth.", "transcreate": True},
         say("lamp", "港區少年的聲音，長得都差不多吧。"),
         {"do": "camera", "pos": [316, 205], "zoom": 1.4, "time": 1.0},
-        say("lamp", "第一次建檔免費。之後每次復原都照登記費扣錢，記憶也會磨掉一點。"),
+        say("lamp", "第一次建檔免費。之後每次復原都照登記費扣錢，記憶也會被磨掉。"),
         {"do": "fx", "kind": "noise", "time": 0.4},
         say("rin", "我以為保單連這個也算好了。"),
         say("lamp", "保單我不清楚，我只看得到你這次登記能過。那頁你自己收好。"),
@@ -710,7 +710,7 @@ def _optional(source):
     source.add("ch1_t_lamp_voice_prompt", "O03", (("lamp", "耳機我還接著，你想問什麼？"),),
         binding="voice", when=all_of(flag("ch1_recording_heard"), negate(flag("ch1_lamp_voice_asked"))),
         options=(Option("ask", "問燈為什麼像錄音", "ch1_t_lamp_voice_first", "只記下聲音很像，不替錄音的人填名字。", intent=(set_flag("ch1_voice_accepted"),)),
-                 Option("return", "先把路走完", None, "不影響當前主線，下次可再問。")))
+                 Option("return", "先把路走完", None, "不影響現在的主線，下次還能問。")))
     source.add("ch1_t_lamp_voice_first", "O03", (
         ("rin", "剛才錄音裡那個聲音跟你很像，你也替他們錄過？"),
         ("lamp", "我只負責在耳機裡陪你走啦，亭子播的是舊錄音。港區的喇叭不都一樣難聽？"),
@@ -723,7 +723,7 @@ def _optional(source):
                  Option("later", "先不問", "ch1_t_lamp_voice_later", "第一次問到的線索會留著，這次不算問完。")))
     source.add("ch1_t_lamp_voice_second", "O03", (
         ("rin", "我不是問喇叭。我想知道，說歡迎回來的人是不是你。"),
-        ("lamp", "以前的聲音……跟現在不一樣啦。這個我現在不想講，你先把路走完。"),
+        ("lamp", "以前的聲音……不一定跟現在一樣啦。這個我現在不想講，你先把路走完。"),
         ("rin", "好，我只記得聲音很像。答案你自己留著。"), ("lamp", "這樣就好。回執別忘了。")), binding="voice",
         when=all_of(flag("ch1_lamp_voice_asked"), negate(flag("sq5_lamp_voice_noticed"))),
         completion=(set_flag("sq5_lamp_voice_noticed"),), staging="鍵聲停一拍；安全亭／診間真互動，不需要再死一次。")
@@ -735,14 +735,14 @@ def _optional(source):
     source.add("ch1_t_clinic_tray_prompt", "O04", (("lamp", "裝備在臺邊，茶杯放在托盤上。你想先看看，還是離開？"),),
         binding="first_clinic", when=real_clinic,
         options=(Option("look", "看杯邊的布角", "ch1_t_clinic_cloth_look", "走到臺邊看托盤上的杯子和布角。"),
-                 Option("leave", "先離開診間", "ch1_t_clinic_cloth_leave", "不取布也能繼續主線。")))
+                 Option("leave", "先離開診間", "ch1_t_clinic_cloth_leave", "不拿布角也能繼續走。")))
     source.add("ch1_t_clinic_cloth_look", "O04", (("rin", "這杯還熱，杯邊怎麼壓了一塊布？"),
         ("lamp", "送你來的人留下的，診間的人只說他放完就走。")), binding="first_clinic", when=real_clinic,
         completion=(set_flag("ch1_grey_cloth_examined"),), next_scene="ch1_t_clinic_cloth_decide",
         staging="真托盤固定、杯旁壓灰布，不穿杯底；查看段只看、不給物。")
     source.add("ch1_t_clinic_cloth_decide", "O04", (("rin", "布上沒寫名字，我要收起來還是放著？"),),
         binding="first_clinic", when=all_of(real_clinic, flag("ch1_grey_cloth_examined")),
-        options=(Option("take", "收起布角", "ch1_t_clinic_cloth_take", "把杯子挪開，收起布角；茶留在原處。"),
+        options=(Option("take", "收起布角", "ch1_t_clinic_cloth_take", "把杯子挪開，收起布角，茶留在原處。"),
                  Option("leave", "留在托盤", "ch1_t_clinic_cloth_leave", "不拿走布角，托盤保持原樣。")))
     source.add("ch1_t_clinic_cloth_take", "O04", (("rin", "布上沒有名字，我先把它收著，茶就留在這裡。"),
         ("lamp", "先讓它乾，不要跟濕紙夾一起。")), binding="first_clinic",
@@ -763,8 +763,8 @@ def _world_maintenance(source):
     needs_service = all_of(flag("watchdog_defeated"), negate(flag("ch1_pump_case_reset")))
     source.add("ch1_t_pump_check", "O06", (("rin", "機殼的開關不動了，旁邊那盞指示燈沒亮。"),),
         binding="pump_service", when=needs_service,
-        options=(Option("reset", "扶正機殼的開關。", "ch1_t_pump_reset", "只排機殼積水，不改變水坑與水閘。"),
-                 Option("later", "先保持原狀。", None, "不影響前往保險箱，回來還能修理。")))
+        options=(Option("reset", "扶正機殼的開關。", "ch1_t_pump_reset", "只排掉機殼裡的積水，水坑和水閘不會變。"),
+                 Option("later", "先保持原狀。", None, "不影響去保險箱，回來還能修。")))
     source.add("ch1_t_pump_reset", "O06", steps=[dict(do="world_action", id="pump_case_reset"),
         say("rin", "指示燈亮了，前面的水閘還得另外開。")], binding="pump_service", mode="animated",
         when=needs_service, completion=(set_flag("ch1_pump_case_reset"),))
@@ -775,34 +775,34 @@ def _quests(source):
         return QuestStep(title, complete_flag, binding)
 
     source.quests = [
-        Quest("ch1_meet_egret", "main", "吃完飯，上屋頂找鷺", "鷺帶來碼頭的差事。老 K 已留晚飯，吃完再上屋頂聽簡報。", "聽完簡報即可出門，報酬在驗收後核對。", "ch1_heard_brief",
+        Quest("ch1_meet_egret", "main", "吃完飯，上屋頂找鷺", "鷺帶來碼頭的差事。老 K 已留晚飯，吃完再上屋頂聽簡報。", "聽完就能出門，報酬等驗收後再對。", "ch1_heard_brief",
             (step("回廚房吃老 K 這次免收的晚飯", "ch1_dinner_done", "dinner"), step("上屋頂聽鷺的完整簡報", "ch1_heard_brief", "brief"))),
-        Quest("ch1_take_disk", "main", "到碼頭倉庫取回資料盤", "鷺要保險箱裡的一片盤，市集今晚封路，燈帶你走碼頭。", "取得後到復原館外交接櫃驗收。", "ledger_disk_obtained",
+        Quest("ch1_take_disk", "main", "到碼頭倉庫取回資料盤", "鷺要倉庫保險箱裡的一片資料盤。市集今晚封路，燈會帶你走碼頭。", "拿到後送去復原館外的交接櫃驗收。", "ledger_disk_obtained",
             (step("擊倒看門狗，打開倉庫隔牆", "watchdog_defeated", "watchdog"),
-             step("實際開水閘，確認浮橋路保持", "ch1_flood_gate_open", "flood"), step("打開保險箱，取出資料盤", "ledger_disk_obtained", "disk_pickup")),
+             step("打開水閘，確認浮橋還在", "ch1_flood_gate_open", "flood"), step("打開保險箱，取出資料盤", "ledger_disk_obtained", "disk_pickup")),
             ("ch1_heard_brief",), ("ch1_heard_brief",), "還沒聽完差事。", "上屋頂找鷺，聽完回程安排。", completion_requires_steps=True),
-        Quest("ch1_handoff_disk", "main", "把資料盤交到館外交接櫃", "鷺安排上層出口接復原館。櫃子收盤後留回執，明早憑它核對錢。", "保留回執與待查摘要；800報酬次晨另算。", "ch1_handoff_done",
+        Quest("ch1_handoff_disk", "main", "把資料盤交到館外交接櫃", "從倉庫上層出口走，就會到復原館外。櫃子收了盤會吐回執，明早拿它對錢。", "收好回執和待查的摘要。800報酬明天早上再算。", "ch1_handoff_done",
             (step("走上層回程，到館外櫃確認交盤", "ch1_disk_delivered", "cabinet"), step("從交接櫃取出驗收回執", "ch1_disk_receipt_taken", "cabinet"),
-             step("保留市場M17待查摘要", "ch1_handoff_done", "cabinet")), ("ledger_disk_obtained",), ("ledger_disk_obtained",), "還沒有取到實體資料盤。", "回保險箱取盤；已交盤可在櫃子補印回執。"),
-        Quest("ch1_close_evening", "main", "和阿梨說好今晚的去留", "盤已驗收。阿梨下班邀你吃麵，你可以留下或把帳說清楚先走。", "兩種決定都能回家；地址只在實際告知後記下。", "ch1_supper_done",
+             step("存下批號 M17 那筆市場帳的摘要", "ch1_handoff_done", "cabinet")), ("ledger_disk_obtained",), ("ledger_disk_obtained",), "還沒有取到實體資料盤。", "回保險箱取盤；已交盤可在櫃子補印回執。"),
+        Quest("ch1_close_evening", "main", "和阿梨說好今晚的去留", "盤已驗收。阿梨下班邀你吃麵，你可以留下或把帳說清楚先走。", "留不留下都能回家。阿梨真的告訴你住址，才會記進本子。", "ch1_supper_done",
             (step("進復原館，和吧臺的阿梨說話", "ch1_met_ali", "ali_lounge"), step("聽阿梨說下班後的邀請", "ch1_lounge_evening_done", "ali_lounge"),
-             step("到麵攤決定去留，說清楚今晚帳", "ch1_supper_done", "ali_stall")), ("ch1_handoff_done",), ("ch1_handoff_done",), "今晚的去留還沒說好。", "到麵攤說話；沒有錢也能保留欠條。"),
-        Quest("ch1_go_home", "main", "回當舖，把回執收好", "今晚的事已經說好，明早要對報酬。先回家，老 K 還等著燒水。", "完成第一章，下一步是次晨核對回執。", "ch1_complete",
+             step("到麵攤決定留不留下，把今晚的帳說清楚", "ch1_supper_done", "ali_stall")), ("ch1_handoff_done",), ("ch1_handoff_done",), "今晚的去留還沒說好。", "到麵攤說話；沒有錢也能保留欠條。"),
+        Quest("ch1_go_home", "main", "回當舖，把回執收好", "今晚的事已經說好，明早要對報酬。先回家，老 K 還等著燒水。", "第一章結束。明天早上對回執。", "ch1_complete",
             (step("從麵攤回當舖，和老 K 說話", "ch1_home_done", "home"), step("把回執收好，結束今晚", "ch1_complete", "home")),
             ("ch1_supper_done",), ("ch1_supper_done",), "今晚的事還沒說清楚。", "和阿梨說好去留；不需要先取得地址。"),
         Quest("ch1_next_morning", "main", "明早核對回執與市集附件", "原盤已交，摘要顯示代收缺付款附件。鷺約好明早核對800報酬與80抽成。", "淨額720只在次晨確認後入帳。", "ch2_previous_job_settled",
             (step("次晨在當舖核對交盤回執與報酬", "ch2_previous_job_settled", "next_morning"),), ("ch1_complete",), ("ch1_complete",), "這個版本尚未包含第二章。", "第一章進度已保存；待正式第二章入口繼續。"),
-        Quest("sq8_ch1_labels", "side", "讀老 K 留下的四張標籤", "貨架上有沒賣出的舊物，老 K 還記得它們在等誰。", "收錄四件標籤，物品仍留在當舖。", "sq8_first_labels_done",
+        Quest("sq8_ch1_labels", "side", "讀老 K 留下的四張標籤", "貨架上有沒賣出的舊物，老 K 還記得它們在等誰。", "四張標籤都記下了，東西仍留在當舖。", "sq8_first_labels_done",
             tuple(step(f"讀{label}的標籤", f"ch1_label_{name}_seen", f"label_{name}") for name, label in (("watch", "懷錶"), ("guitar", "吉他"), ("raincoat", "雨衣"), ("fare", "船錢罐"))), ("ch1_labels_started",)),
-        Quest("sq2_ch1_sunday", "side", "問鷺為什麼留著週日", "她今晚不跟去，週日也不排差事。你可以問，也可以讓她留著自己的事。", "記下週日不接案，不提前知道她見誰。", "asked_egret_sunday",
+        Quest("sq2_ch1_sunday", "side", "問鷺為什麼留著週日", "她今晚不跟去，週日也不排差事。你可以問，也可以讓她留著自己的事。", "記下她週日不接案。她要見誰，現在還不會知道。", "asked_egret_sunday",
             (step("在屋頂問鷺今晚與週日的事", "asked_egret_sunday", "brief"),), ("ch1_sunday_accepted",), ("ch1_heard_brief",), "還沒有聽差事。", "先聽簡報，之後可選擇追問。"),
-        Quest("sq5_ch1_voice", "side", "問燈為什麼像電話亭錄音", "亭子裡的舊聲音與耳機裡的燈相似。相似不等於知道錄音者。", "記錄聲音線索，答案尚未確認。", "sq5_lamp_voice_noticed",
-            (step("聽真實電話亭錄音後問燈", "ch1_lamp_voice_asked", "voice"), step("再問錄音是否是他，或先保留", "sq5_lamp_voice_noticed", "voice")),
+        Quest("sq5_ch1_voice", "side", "問燈為什麼像電話亭錄音", "亭子裡的舊錄音，聲音跟耳機裡的燈很像。像歸像，還不知道是誰錄的。", "記下聲音很像這件事，答案還沒確定。", "sq5_lamp_voice_noticed",
+            (step("聽完電話亭的錄音再問燈", "ch1_lamp_voice_asked", "voice"), step("再問一次錄音是不是他，或先不問", "sq5_lamp_voice_noticed", "voice")),
             ("ch1_voice_accepted",), ("ch1_recording_heard",), "還沒有實際聽過亭子錄音。", "在安全電話亭聽錄音，不需要再死一次。"),
         Quest("sq6_ch1_cloth", "side", "看看診間茶杯邊的灰布", "送凜來的人留下熱茶，布角沒有名字。你可以收起，也可以留下。", "實際收起後保留灰布，不自動知道送來的人。", "has_grey_cloth",
             (step("初次建檔時查看托盤，選擇收布", "has_grey_cloth", "first_clinic"),), ("ch1_grey_cloth_examined",)),
-        Quest("sq1_ch1_supper", "side", "留下吃麵，聽阿梨說自己的事", "阿梨下班邀你吃麵。接受之前不用替她還債，也不用替她作明天的決定。", "實際告知後，把住處與暗號記進本子。", "sq1_first_supper_done",
-            (step("明確接受阿梨的邀請並吃麵", "ch1_supper_meal_done", "ali_stall"), step("聽她說完夜話，把實地址記下", "sq1_first_supper_done", "ali_stall")), ("ch1_lounge_evening_done",)),
+        Quest("sq1_ch1_supper", "side", "留下吃麵，聽阿梨說自己的事", "阿梨下班邀你吃麵。接受之前不用替她還債，也不用替她作明天的決定。", "阿梨告訴你之後，把住處和敲門暗號記進本子。", "sq1_first_supper_done",
+            (step("答應阿梨，留下來吃麵", "ch1_supper_meal_done", "ali_stall"), step("聽她把話說完，記下她的住址", "sq1_first_supper_done", "ali_stall")), ("ch1_lounge_evening_done",)),
     ]
 
 

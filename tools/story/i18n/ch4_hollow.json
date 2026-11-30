@@ -753,11 +753,11 @@
  },
  "上屋頂聽燈現在的聲音": {
   "ja": "屋上で灯の今の声を聞く",
-  "en": "Hear Lantern's voice on the rooftop"
+  "en": "Hear Wick's voice on the rooftop"
  },
  "原帳辦公室的維修樓梯通到舊廠屋頂，天線收得到燈的通訊。": {
   "ja": "原簿の事務室にある整備階段から旧工場の屋上へ。アンテナで灯の通信を受信できる。",
-  "en": "The service stairs in the ledger office lead to the old factory rooftop. The antennas can pick up Lantern's signal."
+  "en": "The service stairs in the ledger office lead to the old factory rooftop. The antennas can pick up Wick's signal."
  },
  "聽到電話亭那段舊錄音的來歷。": {
   "ja": "電話ボックスの古い録音の由来を聞く。",
@@ -769,19 +769,19 @@
  },
  "替燈把話筒帶到母親床邊": {
   "ja": "灯のマイクを母親の枕元に届ける",
-  "en": "Bring Lantern's microphone to his mother's bedside"
+  "en": "Bring Wick's microphone to his mother's bedside"
  },
  "燈想留下一段現在的聲音。公用病房最東邊有一張他的母親使用的床位。": {
   "ja": "灯は今の声で母親に伝言を残したい。母親のベッドは療養病棟の東端にある。",
-  "en": "Lantern wants to leave his mother a message in his present voice. Her bed is at the far east end of the care ward."
+  "en": "Wick wants to leave his mother a message in his present voice. Her bed is at the far east end of the care ward."
  },
  "在側窗那張床邊留下燈的錄音。": {
   "ja": "側窓のベッド脇に灯の録音を残す。",
-  "en": "Leave Lantern's recording by the bed next to the side window."
+  "en": "Leave Wick's recording by the bed next to the side window."
  },
  "把話筒放到病房的側窗床邊，讓燈錄下留言。": {
   "ja": "病棟の側窓のベッド脇にマイクを置き、灯の伝言を録音する。",
-  "en": "Set the microphone by the bed next to the ward's side window so Lantern can record a message."
+  "en": "Set the microphone by the bed next to the ward's side window so Wick can record a message."
  },
  "妳回來了。原帳帶在身上嗎？": {
   "ja": "おかえり。元帳は持っているか？",
