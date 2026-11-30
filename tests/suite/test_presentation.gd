@@ -21,7 +21,7 @@ func run() -> void:
 	await _test_covered_screens()
 	await _test_end_card_handoff()
 	_test_place_names_are_places()
-	_test_text_traffic_order()
+	await _test_text_traffic_order()
 	_test_text_box_placement()
 	_test_cutscene_text_boxes()
 	await _test_text_traffic_scene()
@@ -394,6 +394,39 @@ func _test_text_traffic_order() -> void:
 	check(TextTraffic.speaker() == board.get_instance_id(), "同樣優先時先來的保留發言，不會互搶")
 	TextTraffic.reset()
 	check(TextTraffic.claim(null, TextTraffic.Voice.NONE), "不是講話的文字（互動提示）永遠可以顯示")
+	await _test_banner_takes_the_floor()
+
+
+## NE-432 截圖：戰鬥中不能交談的說明疊在「區域挑戰」公告上。公告亮著時說明要等它收掉；取得物品的橫幅不佔發言。
+func _test_banner_takes_the_floor() -> void:
+	TextTraffic.reset()
+	var banner := UiBanner.new()
+	runner.add_child(banner)
+	var hint := RefCounted.new()
+	banner.show_text("區域挑戰：用環境機關擊倒 3 名敵人", UiBanner.Kind.INFO, 0.4)
+	# 公告每個畫面影格要一次發言；物理影格可能在第一個畫面影格前就跑完，所以等畫面影格。
+	await _process_frames(2)
+	check(not TextTraffic.claim(hint, TextTraffic.Voice.ADDRESSED), "公告亮著時，對主角說的說明先等")
+	# 停留 0.4 秒結束、開始滑出時就讓出發言（等著的說明邊淡入邊接上）。
+	var released := false
+	for i in 240:
+		await _process_frames(1)
+		if TextTraffic.claim(hint, TextTraffic.Voice.ADDRESSED):
+			released = true
+			break
+	check(released and banner.is_showing(), "公告開始滑出時說明就拿到發言（公告還在淡出：%s）" % banner.is_showing())
+	TextTraffic.release(hint)
+	banner.show_text("取得 繃帶", UiBanner.Kind.ITEM, 0.4)
+	await _process_frames(2)
+	check(TextTraffic.claim(hint, TextTraffic.Voice.ADDRESSED), "取得物品的橫幅不佔發言")
+	banner.queue_free()
+	TextTraffic.reset()
+	await frames(1)
+
+
+func _process_frames(count: int) -> void:
+	for i in count:
+		await runner.get_tree().process_frame
 
 
 ## 看板、互動提示、路人氣泡同時在場：氣泡在講的時候看板只亮螢幕不展開；展開的文字塊最多兩塊（互動提示＋一個講話的）且互不重疊。

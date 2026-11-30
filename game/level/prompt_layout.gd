@@ -106,10 +106,11 @@ static func _keep_on_screen(viewport: Viewport) -> void:
 	_edge_shifts.fill(Vector2.ZERO)
 	if viewport == null:
 		return
-	var view := TEXT_LAYOUT.world_rect(viewport)
-	view = view.grow(-SCREEN_MARGIN)
+	var screen := TEXT_LAYOUT.world_rect(viewport).grow(-SCREEN_MARGIN)
 	for i in _rects.size():
 		var rect := _rects[i]
+		# 左右再讓出底板的翼：框本身在畫面內，翼被切掉也會讀成文字框被切掉（ST-66 當舖看板）。
+		var view := screen.grow_individual(-_active[i].edge_reach(), 0.0, -_active[i].edge_reach(), 0.0) if i < _active.size() else screen
 		if rect.size.x > view.size.x or rect.size.y > view.size.y:
 			continue
 		var position := Vector2(clampf(rect.position.x, view.position.x, view.end.x - rect.size.x), clampf(rect.position.y, view.position.y, view.end.y - rect.size.y))

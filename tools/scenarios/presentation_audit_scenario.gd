@@ -77,6 +77,22 @@ func run() -> void:
 				await _npc_shot(str(spot[0]), StringName(str(spot[1])))
 			await finish()
 			return
+		if arg == "--part=board-edge":
+			# --part=board-edge：第一章當舖最左邊的教學看板，鏡頭停在地圖左端，文字框和兩側淡出的邊都要在畫面內（NE-499／ST-66）。
+			await _open(PAWNSHOP)
+			await wait(3.0)
+			player.health.setup(999, 0.0)
+			var signs := get_tree().root.find_children("*", "HintSign", true, false)
+			signs.sort_custom(func(a: Node, b: Node) -> bool: return (a as Node2D).global_position.x < (b as Node2D).global_position.x)
+			if not signs.is_empty():
+				player.global_position = (signs[0] as Node2D).global_position + Vector2(60.0, 0.0)
+				snap_camera()
+				await wait(3.0)
+				capture("board-edge-pawnshop")
+			else:
+				print("BOARD_EDGE no hint signs in %s" % PAWNSHOP)
+			await finish()
+			return
 		if arg == "--part=accessories":
 			# --part=accessories：每個有穿戴配件的角色（AccessoryFit 的表）在每個過場姿勢下排成一列拍一張（NE-531）。
 			Story.auto_skip = false

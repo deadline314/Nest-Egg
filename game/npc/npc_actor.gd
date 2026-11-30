@@ -324,6 +324,8 @@ func _refresh_combat_prompt() -> void:
 	_prompt.text = NpcData.combat_prompt_text(Story.language) if blocked else data.prompt_text(Story.language)
 	# 說明不是邀請：不綁互動對象，才不會因為「這個人物不能互動」而被收起來。
 	_prompt.interaction_owner = null if blocked else self
+	# 說明是對主角講的話：畫面上方的公告（區域挑戰）亮著時先等它收掉，不疊在一起（NE-432 截圖）。
+	_prompt.voice = TextTraffic.Voice.ADDRESSED if blocked else TextTraffic.Voice.NONE
 
 
 ## 開始對話：說完記下次數並發放獎勵。可用於測試直接呼叫。
