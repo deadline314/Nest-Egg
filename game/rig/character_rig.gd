@@ -1712,7 +1712,9 @@ func _update_hand_grips(input: RigInput) -> void:
 			closed = closed or ((input.melee_grip or input.hand_grip_front) and not input.dead)
 		if entry["bone"] == &"hand_back":
 			closed = closed and input.two_handed and not input.shield_forward and input.action == &""
-			closed = closed or (second_hand_on_weapon and input.melee_second and not input.dead and (input.action == &"" or input.melee_path_w > 0.0))
+			# 拿著近戰武器時後手握在桿上就一直是握拳；以前用「招式路徑權重 > 0」判斷，收招最後一格權重剛好歸零、動作還沒結束，
+			# 那一格會換成張開的手、握點偏移變 0，手腕跳 2 像素（NE-489）。
+			closed = closed or (second_hand_on_weapon and input.melee_second and not input.dead and (input.action == &"" or input.melee_grip))
 			closed = closed or (input.hand_grip_back and not input.dead)
 		if closed == entry["closed"]:
 			continue

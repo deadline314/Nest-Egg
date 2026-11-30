@@ -59,51 +59,48 @@
     }
    ],
    "body": {
-    "step": 9,
-    "drop": 3,
-    "twist": 0.3
+    "step": 0,
+    "drop": 0,
+    "twist": 0
    },
    "path": [
     {
-     "t": 0,
-     "angle": 1.1,
-     "reach": 7,
-     "tilt": -1.8,
+     "t": 0.0,
+     "angle": 1.266,
+     "reach": 11.23,
+     "tilt": -1.586,
      "stop": true
     },
     {
-     "t": 0.4,
-     "angle": 1.0,
-     "reach": 6.5,
-     "tilt": -1.0,
+     "t": 0.3,
+     "angle": 1.2,
+     "reach": 8.0,
+     "tilt": -1.2,
      "stop": true
     },
     {
-     "t": 0.55,
+     "t": 0.46,
+     "angle": 0.35,
+     "reach": 12.6,
+     "tilt": -0.22
+    },
+    {
+     "t": 0.64,
      "angle": 0.3,
-     "reach": 12,
-     "tilt": -0.1,
-     "stop": true
-    },
-    {
-     "t": 0.7,
-     "angle": 0.25,
-     "reach": 12,
-     "tilt": -0.05,
-     "stop": true
+     "reach": 13.0,
+     "tilt": -0.17
     },
     {
      "t": 0.85,
-     "angle": 0.5,
-     "reach": 9.5,
-     "tilt": -0.3,
-     "stop": true
+     "angle": 0.8,
+     "reach": 12.0,
+     "tilt": -0.95
     },
     {
-     "t": 1,
-     "angle": 1.1,
-     "reach": 7,
-     "tilt": -1.8,
+     "t": 1.0,
+     "angle": 1.266,
+     "reach": 11.23,
+     "tilt": -1.586,
      "stop": true
     }
    ],
@@ -115,6 +112,14 @@
     "reaction": "light",
     "low": "melee_low_light",
     "high": "melee_glaive_hit"
+   },
+   "feet": {
+    "front": [
+     0.32,
+     0.5,
+     10.0
+    ],
+    "settle": 0.8
    }
   },
   "sweep": {
@@ -164,51 +169,47 @@
     }
    ],
    "body": {
-    "step": 4,
-    "drop": 4,
-    "twist": -0.3
+    "step": 0,
+    "drop": 0,
+    "twist": 0
    },
    "path": [
     {
-     "t": 0,
+     "t": 0.0,
+     "angle": 1.266,
+     "reach": 11.23,
+     "tilt": -1.586,
+     "stop": true
+    },
+    {
+     "t": 0.32,
+     "angle": -0.6,
+     "reach": 7.0,
+     "tilt": -1.6,
+     "stop": true
+    },
+    {
+     "t": 0.47,
+     "angle": 0.3,
+     "reach": 10.5,
+     "tilt": -0.1
+    },
+    {
+     "t": 0.6,
+     "angle": 0.8,
+     "reach": 10.5
+    },
+    {
+     "t": 0.82,
      "angle": 1.1,
-     "reach": 7,
-     "tilt": -1.8,
-     "stop": true
+     "reach": 11.5,
+     "tilt": -0.1
     },
     {
-     "t": 0.4,
-     "angle": -1.6,
-     "reach": 8,
-     "tilt": -0.9,
-     "stop": true
-    },
-    {
-     "t": 0.55,
-     "angle": -0.3,
-     "reach": 9,
-     "tilt": -0.2,
-     "stop": true
-    },
-    {
-     "t": 0.7,
-     "angle": 0.9,
-     "reach": 8,
-     "tilt": 0.3,
-     "stop": true
-    },
-    {
-     "t": 0.85,
-     "angle": 1.2,
-     "reach": 7.5,
-     "tilt": 0.3,
-     "stop": true
-    },
-    {
-     "t": 1,
-     "angle": 1.1,
-     "reach": 7,
-     "tilt": -1.8,
+     "t": 1.0,
+     "angle": 1.266,
+     "reach": 11.23,
+     "tilt": -1.586,
      "stop": true
     }
    ],
@@ -220,6 +221,14 @@
     "reaction": "light",
     "low": "melee_low_light",
     "high": "melee_glaive_hit_heavy"
+   },
+   "feet": {
+    "front": [
+     0.34,
+     0.52,
+     6.0
+    ],
+    "settle": 0.82
    }
   },
   "cross_sweep": {
@@ -270,51 +279,48 @@
     }
    ],
    "body": {
-    "step": 6,
-    "drop": 2,
-    "twist": 0.35
+    "step": 0,
+    "drop": 0,
+    "twist": 0
    },
    "path": [
     {
-     "t": 0,
-     "angle": 1.1,
-     "reach": 7,
-     "tilt": -1.8,
+     "t": 0.0,
+     "angle": 1.266,
+     "reach": 11.23,
+     "tilt": -1.586,
      "stop": true
     },
     {
-     "t": 0.4,
-     "angle": 1.8,
-     "reach": 9.5,
-     "tilt": -1.0,
+     "t": 0.3,
+     "angle": 0.95,
+     "reach": 13.4,
+     "tilt": 1.45,
      "stop": true
     },
     {
-     "t": 0.55,
+     "t": 0.46,
      "angle": 0.4,
-     "reach": 12,
-     "tilt": -1.0,
-     "stop": true
+     "reach": 13.8,
+     "tilt": -0.85
     },
     {
-     "t": 0.7,
-     "angle": -0.9,
-     "reach": 12,
-     "tilt": -1.0,
-     "stop": true
+     "t": 0.58,
+     "angle": -0.1,
+     "reach": 13.0,
+     "tilt": -0.9
     },
     {
-     "t": 0.85,
-     "angle": -1.2,
-     "reach": 12,
-     "tilt": -1.0,
-     "stop": true
+     "t": 0.8,
+     "angle": 0.0,
+     "reach": 12.5,
+     "tilt": -1.2
     },
     {
-     "t": 1,
-     "angle": 1.1,
-     "reach": 7,
-     "tilt": -1.8,
+     "t": 1.0,
+     "angle": 1.266,
+     "reach": 11.23,
+     "tilt": -1.586,
      "stop": true
     }
    ],
@@ -326,6 +332,14 @@
     "reaction": "light",
     "low": "melee_low_light",
     "high": "melee_glaive_hit_heavy"
+   },
+   "feet": {
+    "back": [
+     0.32,
+     0.56,
+     6.0
+    ],
+    "settle": 0.84
    }
   },
   "guard_stance": {
@@ -351,7 +365,7 @@
    "aim_follow": true,
    "sweep": true,
    "hitstop": 0.0,
-   "pose": "ion_glaive_thrust",
+   "pose": "ion_glaive_guard",
    "trail": {
     "radius": 56,
     "arc": 20,
@@ -375,51 +389,48 @@
     }
    ],
    "body": {
-    "step": 5,
-    "drop": 4,
-    "twist": 0.2
+    "step": 0,
+    "drop": 0,
+    "twist": 0
    },
    "path": [
     {
-     "t": 0,
-     "angle": 1.1,
-     "reach": 7,
-     "tilt": -1.8,
+     "t": 0.0,
+     "angle": 1.266,
+     "reach": 11.23,
+     "tilt": -1.586,
      "stop": true
     },
     {
-     "t": 0.4,
-     "angle": 0.9,
-     "reach": 5,
-     "tilt": -1.0,
+     "t": 0.3,
+     "angle": 1.5,
+     "reach": 9.0,
+     "tilt": -1.6,
      "stop": true
     },
     {
-     "t": 0.55,
-     "angle": 0.35,
-     "reach": 7.0,
-     "tilt": -0.35,
-     "stop": true
+     "t": 0.45,
+     "angle": 0.6,
+     "reach": 12.0,
+     "tilt": -0.65
     },
     {
      "t": 0.7,
-     "angle": 0.35,
-     "reach": 7.0,
-     "tilt": -0.35,
-     "stop": true
+     "angle": 0.6,
+     "reach": 12.0,
+     "tilt": -0.62
     },
     {
      "t": 0.85,
-     "angle": 0.6,
-     "reach": 9,
-     "tilt": -0.6,
-     "stop": true
+     "angle": 0.9,
+     "reach": 11.6,
+     "tilt": -1.1
     },
     {
-     "t": 1,
-     "angle": 1.1,
-     "reach": 7,
-     "tilt": -1.8,
+     "t": 1.0,
+     "angle": 1.266,
+     "reach": 11.23,
+     "tilt": -1.586,
      "stop": true
     }
    ],
@@ -431,6 +442,14 @@
     "reaction": "light",
     "low": "melee_low_light",
     "high": "melee_glaive_hit"
+   },
+   "feet": {
+    "front": [
+     0.3,
+     0.46,
+     6.0
+    ],
+    "settle": 0.84
    }
   }
  },
