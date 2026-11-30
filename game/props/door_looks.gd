@@ -1,7 +1,7 @@
 class_name DoorLooks
 extends RefCounted
 ## 出入口門的外觀（BG-84）：每一種門有門框、門板兩張圖（本機生成、和場景擺設同一種畫法），門洞在門框圖裡的位置、
-## 門框上狀態燈的位置、開門方式（swing 往裡推開、slide 側滑進牆）與門軸在哪一側。每個區域用哪一種寫在 areas
+## 門框上狀態燈的位置、開門方式（swing 往裡推開、slide 側滑進牆）、門軸在哪一側與開關門的聲音（sounds）。每個區域用哪一種寫在 areas
 ## （區域 id 含有那段字就用那一種，由上往下找第一個），沒寫到的用 default。全部在 data/environment/door_looks.json。
 ## 資料或圖缺了：記錄是哪一種、哪個檔，回傳空字典，門退回舊的簡單畫法，不會讓關卡壞掉。
 
@@ -48,7 +48,26 @@ static func look(look_id: String) -> Dictionary:
 		"opening": Rect2(float(opening[0]), float(opening[1]), float(opening[2]) - float(opening[0]), float(opening[3]) - float(opening[1])),
 		"lamp": Vector2(float(lamp[0]), float(lamp[1])),
 		"hinge": -1 if str(spec.get("hinge", "left")) == "left" else 1,
+		"sounds": spec.get("sounds", {}) if spec.get("sounds") is Dictionary else {},
 	}
+
+
+## 閘門零件組（shutter、bulkhead）的聲音：{move: 升降, latch: 拉開門閂}，寫在 gate_sounds。
+static func gate_sounds(part_id: String) -> Dictionary:
+	_load()
+	var entry: Variant = (_data.get("gate_sounds", {}) as Dictionary).get(part_id)
+	return entry if entry is Dictionary else {}
+
+
+## 從聲音表取 key 那一聲；沒寫或音效庫裡沒有就記錄並用 fallback，門照樣會響。
+static func sound(sounds: Dictionary, key: String, fallback: StringName) -> StringName:
+	var id := StringName(str(sounds.get(key, "")))
+	if id == &"":
+		return fallback
+	if not Sfx.has_sound(id):
+		push_error("[DoorLooks] %s 的聲音 %s＝%s 不在音效庫，改用 %s。" % [PATH, key, id, fallback])
+		return fallback
+	return id
 
 
 ## 閘門與門閂門的零件（parts 底下的 shutter、bulkhead）：{零件名: Texture2D}。缺任何一張就記錄並回傳空字典（退回簡單畫法）。

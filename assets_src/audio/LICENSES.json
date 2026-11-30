@@ -807,14 +807,24 @@
   "license": "CC0-1.0",
   "page": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
   "files_used": [
+   "door_open_01.ogg",
+   "metal_close_01.ogg",
    "metal_hit_03.ogg",
    "metal_hit_04.ogg",
    "metal_hit_05.ogg",
+   "metal_open_01.ogg",
    "metal_sheet_01.ogg",
    "metal_sheet_04.ogg",
+   "wood_close_01.ogg",
+   "wood_close_02.ogg",
    "wood_hit_09.ogg"
   ],
   "outputs": [
+   "res://audio/sfx/door_steel_close_01.ogg",
+   "res://audio/sfx/door_steel_open_01.ogg",
+   "res://audio/sfx/door_wood_close_01.ogg",
+   "res://audio/sfx/door_wood_close_02.ogg",
+   "res://audio/sfx/door_wood_open_01.ogg",
    "res://audio/sfx/mat_armor_01.ogg",
    "res://audio/sfx/mat_armor_02.ogg",
    "res://audio/sfx/mat_generic_01.ogg",
@@ -1153,6 +1163,22 @@
    "res://audio/sfx/growl_03.ogg"
   ]
  },
+ "oga_door-lock-sounds": {
+  "title": "Door Lock Sounds",
+  "author": "?",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/door-lock-sounds",
+  "files_used": [
+   "DoorLockSounds/DoorOpen.ogg",
+   "DoorLockSounds/LockedDoorHandleJiggle.ogg",
+   "DoorLockSounds/UnlockDoor.ogg"
+  ],
+  "outputs": [
+   "res://audio/sfx/door_locked_01.ogg",
+   "res://audio/sfx/door_wood_open_02.ogg",
+   "res://audio/sfx/latch_bolt_01.ogg"
+  ]
+ },
  "oga_dripping-water-loop": {
   "title": "Dripping water loop",
   "author": "? (submitted by qubodup)",
@@ -1190,6 +1216,18 @@
    "res://audio/sfx/power_down_01.ogg",
    "res://audio/sfx/power_up_01.ogg",
    "res://audio/sfx/zap_01.ogg"
+  ]
+ },
+ "oga_elevatordoor": {
+  "title": "Elevator_Door",
+  "author": "?",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/elevatordoor",
+  "files_used": [
+   "elevator_door.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/door_slide_01.ogg"
   ]
  },
  "oga_fantasy-sound-effects-tinysized-sfx": {
@@ -1325,6 +1363,18 @@
    "res://audio/sfx/melee_swing_heavy_01.ogg"
   ]
  },
+ "oga_old-elevator-door": {
+  "title": "old elevator door",
+  "author": "?",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/old-elevator-door",
+  "files_used": [
+   "old_elevator_door.mp3"
+  ],
+  "outputs": [
+   "res://audio/sfx/shutter_roll_01.ogg"
+  ]
+ },
  "oga_predynastic-dawn": {
   "title": "Predynastic Dawn",
   "author": "?",
@@ -1346,7 +1396,7 @@
    "radio_noise_loop.wav"
   ],
   "outputs": [
-   "audio/sfx/ch2_radio_static_01.ogg"
+   "res://audio/sfx/audio/sfx/ch2_radio_static_01.ogg"
   ]
  },
  "oga_rain-loopable": {

@@ -1705,6 +1705,119 @@
     }
    ]
   },
+  "door_wood_open": {
+   "category": "foley",
+   "volume_db": -4.0,
+   "variants": [
+    {
+     "pack": "oga_100-cc0-metal-and-wood-sfx",
+     "file": "door_open_01.ogg",
+     "max_len": 0.5
+    },
+    {
+     "pack": "oga_door-lock-sounds",
+     "file": "DoorLockSounds/DoorOpen.ogg",
+     "start": 0.2,
+     "max_len": 0.5
+    }
+   ]
+  },
+  "door_wood_close": {
+   "category": "foley",
+   "volume_db": -4.0,
+   "variants": [
+    {
+     "pack": "oga_100-cc0-metal-and-wood-sfx",
+     "file": "wood_close_01.ogg",
+     "max_len": 0.45
+    },
+    {
+     "pack": "oga_100-cc0-metal-and-wood-sfx",
+     "file": "wood_close_02.ogg",
+     "max_len": 0.45
+    }
+   ]
+  },
+  "door_steel_open": {
+   "category": "foley",
+   "volume_db": -4.0,
+   "variants": [
+    {
+     "pack": "oga_100-cc0-metal-and-wood-sfx",
+     "file": "metal_open_01.ogg",
+     "start": 0.04,
+     "max_len": 0.75,
+     "lowpass": 6500,
+     "fade_out_ms": 80
+    }
+   ]
+  },
+  "door_steel_close": {
+   "category": "foley",
+   "volume_db": -4.0,
+   "variants": [
+    {
+     "pack": "oga_100-cc0-metal-and-wood-sfx",
+     "file": "metal_close_01.ogg",
+     "start": 0.02,
+     "max_len": 0.7,
+     "lowpass": 6500,
+     "fade_out_ms": 80
+    }
+   ]
+  },
+  "door_slide": {
+   "category": "foley",
+   "volume_db": -5.0,
+   "variants": [
+    {
+     "pack": "oga_elevatordoor",
+     "file": "elevator_door.wav",
+     "start": 0.02,
+     "max_len": 0.7,
+     "fade_out_ms": 160
+    }
+   ]
+  },
+  "door_locked": {
+   "category": "foley",
+   "volume_db": -6.0,
+   "variants": [
+    {
+     "pack": "oga_door-lock-sounds",
+     "file": "DoorLockSounds/LockedDoorHandleJiggle.ogg",
+     "start": 0.05,
+     "max_len": 0.5,
+     "fade_out_ms": 60
+    }
+   ]
+  },
+  "shutter_roll": {
+   "category": "foley",
+   "volume_db": -3.0,
+   "variants": [
+    {
+     "pack": "oga_old-elevator-door",
+     "file": "old_elevator_door.mp3",
+     "start": 0.45,
+     "max_len": 0.6,
+     "lowpass": 5000,
+     "fade_out_ms": 120
+    }
+   ]
+  },
+  "latch_bolt": {
+   "category": "foley",
+   "volume_db": -3.0,
+   "variants": [
+    {
+     "pack": "oga_door-lock-sounds",
+     "file": "DoorLockSounds/UnlockDoor.ogg",
+     "start": 0.15,
+     "max_len": 0.45
+    }
+   ]
+  },
   "power_down": {
    "category": "foley",
    "volume_db": 0.0,

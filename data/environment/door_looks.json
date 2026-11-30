@@ -77,7 +77,12 @@
         0.06
       ],
       "motion": "swing",
-      "hinge": "left"
+      "hinge": "left",
+      "sounds": {
+        "open": "door_steel_open",
+        "close": "door_steel_close",
+        "locked": "door_locked"
+      }
     },
     "wood": {
       "frame": "res://art/environment/scene_props/door_parts/door_parts__wood_frame.png",
@@ -93,7 +98,12 @@
         0.05
       ],
       "motion": "swing",
-      "hinge": "left"
+      "hinge": "left",
+      "sounds": {
+        "open": "door_wood_open",
+        "close": "door_wood_close",
+        "locked": "door_locked"
+      }
     },
     "office": {
       "frame": "res://art/environment/scene_props/door_parts/door_parts__office_frame.png",
@@ -109,7 +119,12 @@
         0.06
       ],
       "motion": "slide",
-      "hinge": "right"
+      "hinge": "right",
+      "sounds": {
+        "open": "door_slide",
+        "close": "door_slide",
+        "locked": "door_locked"
+      }
     }
   },
   "parts": {
@@ -122,6 +137,15 @@
       "slab": "res://art/environment/scene_props/door_parts/door_parts__bulkhead.png",
       "bolt": "res://art/environment/scene_props/door_parts/door_parts__bolt.png",
       "housing": "res://art/environment/scene_props/door_parts/door_parts__housing.png"
+    }
+  },
+  "gate_sounds": {
+    "shutter": {
+      "move": "shutter_roll"
+    },
+    "bulkhead": {
+      "move": "gate",
+      "latch": "latch_bolt"
     }
   }
 }

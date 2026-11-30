@@ -2038,8 +2038,15 @@ func _test_doors() -> void:
 		var opening: Rect2 = look["opening"]
 		check(opening.position.x > 0.0 and opening.position.y > 0.0 and opening.end.x < 1.0 and opening.end.y <= 1.0 and opening.size.x > 0.3 and opening.size.y > 0.5,
 			"door look %s has its doorway inside the frame: %s" % [look_id, opening])
+		for key in ["open", "close", "locked"]:
+			var sound: StringName = DoorLooks.sound(look["sounds"], key, &"")
+			check(sound != &"" and Sfx.has_sound(sound), "door look %s has its own %s sound: %s" % [look_id, key, sound])
+	check(DoorLooks.look("wood")["sounds"].get("open") != DoorLooks.look("steel")["sounds"].get("open"), "wood and steel doors sound different")
 	for part_id in ["shutter", "bulkhead"]:
 		check(not DoorLooks.part(part_id).is_empty(), "gate parts %s load" % part_id)
+		var move: StringName = DoorLooks.sound(DoorLooks.gate_sounds(part_id), "move", &"")
+		check(move != &"" and Sfx.has_sound(move), "gate parts %s have a move sound: %s" % [part_id, move])
+	check(DoorLooks.sound(DoorLooks.gate_sounds("bulkhead"), "latch", &"") == &"latch_bolt", "latch doors sound their bolt")
 	for area in ["ch1_pawnshop", "ch3_office_hall", "ch1_warehouse", "ch4_factory_work", "ch6_recording_booth"]:
 		check(not DoorLooks.for_area(area).is_empty(), "area %s gets a door look" % area)
 	check(DoorLooks.for_area("ch1_pawnshop")["id"] == "wood" and DoorLooks.for_area("ch3_office_hall")["id"] == "office" and DoorLooks.for_area("ch1_warehouse")["id"] == "steel",

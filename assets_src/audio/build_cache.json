@@ -229,6 +229,38 @@
    "fp": "54deae8040fc2376ba5a2bea114c4e451babd232",
    "sha1": "4e92f362cc7b7d76294242a4678e74779596a65b"
   },
+  "audio/sfx/door_locked_01.ogg": {
+   "fp": "81693f5d43205be6016a9d794103ac969a1eae2c",
+   "sha1": "ad4c41ac6ecc5bd7dc6babc282b1464d45ecb61c"
+  },
+  "audio/sfx/door_slide_01.ogg": {
+   "fp": "c48182ed99554b8cda8935a9dd956c6dc6965dcc",
+   "sha1": "e214e84ec2779b53d4652f7f73cc719ebca979aa"
+  },
+  "audio/sfx/door_steel_close_01.ogg": {
+   "fp": "a2e69eeaba771be126361ec0d850a9ae5de4c160",
+   "sha1": "a8de5bf0767487b3902e65fc84fe4e4c30a35729"
+  },
+  "audio/sfx/door_steel_open_01.ogg": {
+   "fp": "56ec6ea0ee80d5c1eacdcadf473876e5d14b3c79",
+   "sha1": "5c764ab29f4f969e0153dcee0680daca36bcaba9"
+  },
+  "audio/sfx/door_wood_close_01.ogg": {
+   "fp": "27491dbb11dee72955af894a3912ca8e220ca958",
+   "sha1": "eeb4d4fac170363dbb39fc69ddc11611a238c365"
+  },
+  "audio/sfx/door_wood_close_02.ogg": {
+   "fp": "482fb5f7ceb800addedad177456bd0fbcc607961",
+   "sha1": "439497401da833a2e0ef2c30f9c9d6558e4066ec"
+  },
+  "audio/sfx/door_wood_open_01.ogg": {
+   "fp": "5acefb4856ac96fce2b5f593c7c8e4f8cac2b869",
+   "sha1": "2c85dace0ad243519aa3d687f9a823d488589ed3"
+  },
+  "audio/sfx/door_wood_open_02.ogg": {
+   "fp": "8359f25779c1f5a10a1a1c4328a74e5cebf2423c",
+   "sha1": "37bd475426e5bb3490b0d1a70bf143eb834779e5"
+  },
   "audio/sfx/emp_01.ogg": {
    "fp": "ac2223b3090809bb158575fd061762def6faef2f",
    "sha1": "a8f702576b6243dd454cd461f09229169604eac2"
@@ -444,6 +476,10 @@
   "audio/sfx/laser_flash_01.ogg": {
    "fp": "047b9a09b213071e3f2f04fb5b9c7b408b96e8c4",
    "sha1": "46b11f5a1f640d31a6bed6175ace327f37b1c54b"
+  },
+  "audio/sfx/latch_bolt_01.ogg": {
+   "fp": "62a2dc2e9f985171cb8a8cd9187a69ed17e1b397",
+   "sha1": "1f3dd79d5dca157401f3dde46423b2e34f2d316b"
   },
   "audio/sfx/mat_armor_01.ogg": {
    "fp": "0f3524a8a56eefb4664eca21d650d9cbd7834620",
@@ -1116,6 +1152,10 @@
   "audio/sfx/shot_spread_02_x200.ogg": {
    "fp": "ded15e84999c7440aeb6470fbc3fb82ebff8a870",
    "sha1": "4b49f9904a4a0be5b9d38a9591a74ab585aa8adc"
+  },
+  "audio/sfx/shutter_roll_01.ogg": {
+   "fp": "fcc67ca6dda0b31c2dbd36a9d7b4226db8a410b8",
+   "sha1": "9bfa6eff60c16e7a2424d325e0462ff2871bb8c1"
   },
   "audio/sfx/spin_01.ogg": {
    "fp": "74bd0dd73fd1141862767b12bf4fc58b8e7ac050",

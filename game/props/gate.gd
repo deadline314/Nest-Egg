@@ -40,6 +40,8 @@ var _player_ref := PlayerRef.new()
 var _on_latch_side := true
 ## 生成的外觀零件（DoorLooks.part）：空字典＝舊的平鋪捲門畫法。
 var _parts: Dictionary = {}
+## 升降與門閂的聲音（DoorLooks.gate_sounds）。
+var _sounds: Dictionary = {}
 var _curtain: Sprite2D
 var _bar: Sprite2D
 var _housing: Sprite2D
@@ -174,7 +176,7 @@ func open_latch() -> bool:
 	if not data.is_latch_door() or is_open:
 		return false
 	_set_open(true, false)
-	Sfx.play(&"switch", -3.0)
+	Sfx.play(DoorLooks.sound(_sounds, "latch", &"switch"), -3.0)
 	Fx.burst(global_position + Vector2(data.latch_side * _size.x * 0.5, -_size.y * 0.5), LATCH_STEEL, 6, 70.0, 0.25)
 	return true
 
@@ -202,7 +204,7 @@ func _set_open(open: bool, silent: bool) -> void:
 		_place_parts()
 		queue_redraw()
 	if not silent:
-		Sfx.play(&"gate", -3.0)
+		Sfx.play(DoorLooks.sound(_sounds, "move", &"gate"), -3.0)
 		Feel.play(&"gate_open")
 		moved.emit(open)
 
@@ -227,7 +229,9 @@ func state_marks() -> Dictionary:
 
 
 func _build_look() -> void:
-	_parts = DoorLooks.part("bulkhead" if data.is_latch_door() else "shutter")
+	var part_id := "bulkhead" if data.is_latch_door() else "shutter"
+	_parts = DoorLooks.part(part_id)
+	_sounds = DoorLooks.gate_sounds(part_id)
 	if _parts.is_empty():
 		_art = FixtureArt.attach(self, &"gate_shutter", Vector2(-_size.x * 0.5, -_size.y), _size, true)
 		return
