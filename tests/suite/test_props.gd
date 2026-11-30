@@ -56,6 +56,7 @@ func run() -> void:
 	await _test_doors()
 	await _test_weapon_grant()
 	_test_weapon_grant_marker()
+	_test_guard_pierce()
 	await _test_weapon_grant_main_routes()
 	_test_mechanic_placements()
 	await _test_hazard_avoidance()
@@ -1325,7 +1326,8 @@ func _test_weapon_grant() -> void:
 		Story.auto_skip = auto
 		return
 	check(level.hud.weapon_bar.row_count() == 6 and is_equal_approx(level.hud.weapon_bar.position.y + WeaponBar.height_for(6), Hud.WEAPON_BAR_BOTTOM),
-			"the HUD lists six weapon rows ending at the usual bottom margin")
+			"the HUD keeps room for six weapon rows ending at the usual bottom margin")
+	check(level.hud.weapon_bar.shown_rows() == 1, "only the owned pistol row is shown, with no empty slots listed")
 	# 看門狗倒下之前：架上沒有槍、按互動鍵沒有作用。記一個拿到之前的檢查點。
 	GameState.set_checkpoint(level.player.global_position, level.player.checkpoint_snapshot(), {}, Progression.snapshot())
 	await _stand_at_station(level, station)
@@ -1344,6 +1346,10 @@ func _test_weapon_grant() -> void:
 	check(level.player._visual.is_checking_weapon(), "Rin gives the new rifle a short check")
 	check(level.hud.weapon_bar.is_announcing() and level.hud.weapon_bar.hint_text() == InputBindings.format(grant.hint_for(Story.language)),
 			"the new slot lights up with the switching hint beside it")
+	check(level.hud.weapon_bar.shown_rows() == 2 and is_equal_approx(level.hud.weapon_bar.row_y(slot), WeaponBar.height_for(6) - WeaponBar.height_for(1)),
+			"the rifle's row appears at the bottom of the weapon bar")
+	await frames(2)
+	check(level.hud.weapon_bar.hint_world_rect().has_area(), "while the hint shows, world prompts treat it as an obstacle and move aside")
 	await frames(40)
 	check(not level.player._visual.is_checking_weapon(), "the check ends within half a second")
 	# 彈藥：用完可以換回手槍，電話亭補滿。
@@ -1372,6 +1378,18 @@ func _test_weapon_grant() -> void:
 	await end_level(level)
 	GameState.clear_checkpoint()
 	Story.auto_skip = auto
+
+
+## 破甲等級（NE-433）：子彈資料的等級帶進每一發的傷害資訊；手槍 0、雷射 1、軌道砲 2（比較在敵人線的受擊盒）。
+func _test_guard_pierce() -> void:
+	for pair: Array in [["res://data/weapons/pistol.tres", 0], ["res://data/weapons/rifle.tres", 0], ["res://data/weapons/spread.tres", 0],
+			["res://data/weapons/laser.tres", 1], ["res://data/weapons/railgun.tres", 2]]:
+		var weapon := load(pair[0]) as WeaponData
+		var shot := Projectile.new()
+		shot.spec = weapon.projectile
+		var info := shot._make_damage()
+		check(info.guard_pierce == int(pair[1]), "%s shots carry pierce level %d (%d)" % [weapon.id, pair[1], info.guard_pierce])
+		shot.free()
 
 
 ## 任務地圖：章節武器取得在旗標成立前不標（不劇透），拿走之後也不標（NE-433）。

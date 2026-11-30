@@ -254,6 +254,7 @@ func _make_damage() -> DamageInfo:
 	info.stagger = spec.stagger
 	info.origin = global_position
 	info.is_projectile = true
+	info.guard_pierce = spec.guard_pierce
 	if _damage_scale > 1.0:
 		info.impact = REFLECT_IMPACT  # 反彈回去的子彈是重擊
 	return info

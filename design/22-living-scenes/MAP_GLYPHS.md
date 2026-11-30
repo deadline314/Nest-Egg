@@ -22,8 +22,9 @@
 | `x` | `data/props/ch1_crate.tres` | 可打破的貨箱（掩護，掉零錢） | 第一章當舖；第二章市集入口 |
 | `▧` | `data/props/ch4_arena_cover.tres` | 廠房掩護箱 | 第四章清掃工作廊、舊廠外廊、裝卸帶 |
 | `c`／`q` | `data/props/credits_small.tres`／`credits_large.tres` | 信用點 | 各章 |
-| `⇶` | `data/weapon_grants/ch1_rifle.tres` | 章節武器取得：架子上放著第一章的步槍，看門狗倒下（`watchdog_defeated`）後才出現，走近按互動鍵拿起（NE-433）；每章一把各用自己的字元 | 第一章倉庫深處的入口（第 10 欄、第 48 列） |
-| `⇉` | `data/weapon_grants/ch2_shotgun.tres` | 章節武器取得：第二章的霰彈槍，放在收帳人的槍櫃（暫用置物架），一開始就在（NE-433） | 第二章裝卸間（第 108 欄、第 35 列，代收簿左邊） |
+| `⇶` | `data/weapon_grants/ch1_rifle.tres` | 章節武器取得：守衛槍架（畫面線 BG-88）上放著第一章的步槍，看門狗倒下（`watchdog_defeated`）後才出現，走近按互動鍵拿起（NE-433）；每章一把各用自己的字元 | 第一章倉庫深處的入口（第 10 欄、第 48 列） |
+| `⇉` | `data/weapon_grants/ch2_shotgun.tres` | 章節武器取得：第二章的霰彈槍，收帳人的槍櫃（畫面線 BG-88），一開始就在；放在裝卸區入口，前段的押運手是它第一個用武之地（NE-433） | 第二章雨棚背面的入口（第 12 欄、第 35 列，門簾凹室右邊） |
+| `⥤` | `data/weapon_grants/ch3_laser.tres` | 章節武器取得：第三章的維修切割光束，放在泵室上橋的維修推車（暫用推車平台），乾的那一層、排水前就拿得到（NE-433） | 第三章集水槽與泵室的上橋（第 40 欄、第 28 列） |
 
 ## 地圖線開的敵人字元
 

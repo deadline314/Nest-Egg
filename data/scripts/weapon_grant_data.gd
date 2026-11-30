@@ -27,10 +27,10 @@ extends Resource
 ## 槍的中心離架子中線往右幾像素、槍身轉幾度（順時針為正）：對準架子圖上的掛勾或層板（BG-88）。
 @export var rest_x: float = 0.0
 @export_range(-90.0, 90.0, 0.5) var rest_angle: float = 0.0
-## 照著槍的小燈。
+## 照在槍上的小燈（貼著槍、範圍小）：遊戲倍率下看得出是一把槍，不過曝。
 @export var light_color: Color = Color(1.0, 0.86, 0.62)
-@export var light_radius: float = 56.0
-@export var light_energy: float = 1.3
+@export var light_radius: float = 36.0
+@export var light_energy: float = 1.1
 
 
 const DEFAULT_PROMPT := {"zh": "{interact} 拿起%s", "ja": "{interact} %sを取る", "en": "{interact} Take the %s"}

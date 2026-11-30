@@ -1,7 +1,8 @@
 class_name WeaponBar
 extends VBoxContainer
-## HUD 的武器欄：每個武器欄一列（欄號、槍的圖示、名稱），手上武器高亮。不顯示子彈數量：
-## 子彈常駐在主角身旁（見 AmmoTray）。空欄位暗淡；滑鼠移到那一列顯示武器說明。
+## HUD 的武器欄：每個有武器的欄一列（欄號、槍的圖示、名稱），手上武器高亮。不顯示子彈數量：
+## 子彈常駐在主角身旁（見 AmmoTray）。沒有武器的欄不顯示（不排一整列空格，NE-433），列由下往上排、最後一列固定在底邊；
+## 拿到新武器時那一列出現並亮起。滑鼠移到那一列顯示武器說明。
 ## 換武器時選取框滑到新的那一列、新武器的名稱短暫提亮（NE-389）；「減少動態」時直接到位。
 ## 彈匣狀態（滿、低量、空）仍記在每一列的 state（供測試與其他介面查詢），近戰武器與沒有槍外觀的武器用彈種圖示。
 
@@ -42,6 +43,8 @@ var _announce_slot := -1
 var _announce := 0.0
 var _hint_text := ""
 var _hint_left := 0.0
+## 提示框在武器欄本地座標的位置（畫的時候記下來）；世界裡的提示文字會避開它。
+var _hint_rect := Rect2()
 
 
 ## 排 rows 列時整條武器欄的高度。
@@ -52,17 +55,63 @@ static func height_for(rows: int) -> float:
 func _ready() -> void:
 	add_theme_constant_override(&"separation", ROW_GAP)
 	mouse_filter = Control.MOUSE_FILTER_PASS
+	# 高度固定為全部格數，列靠下排：有幾把武器就從底邊往上長。
+	alignment = BoxContainer.ALIGNMENT_END
+	custom_minimum_size = Vector2(ROW_SIZE.x, height_for(Loadout.slot_limit()))
 	for slot in Loadout.slot_limit():
 		var row := _Row.new()
 		row.slot = slot
+		row.visible = false
 		add_child(row)
 		_rows.append(row)
+	# 換槍提示顯示時，世界裡的提示文字（例如機關說明）讓開，不疊在一起。
+	PromptLayout.add_obstacle(self, hint_world_rect)
+
+
+## 換槍提示框排在新武器那一列的右邊；位置改變時請世界提示重新避開。
+func _layout_hint() -> void:
+	var box := Rect2()
+	var top := row_y(_announce_slot)
+	if _hint_left > 0.0 and not _hint_text.is_empty() and top >= 0.0:
+		var width := UiKit.font().get_string_size(_hint_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY).x
+		box = Rect2(size.x + HINT_GAP, top, width + 12.0, ROW_SIZE.y)
+	if box != _hint_rect:
+		_hint_rect = box
+		PromptLayout.invalidate()
+
+
+## 換槍提示框在世界座標的範圍（沒有顯示時是空的矩形）。
+func hint_world_rect() -> Rect2:
+	if _hint_left <= 0.0 or not _hint_rect.has_area() or not is_inside_tree():
+		return Rect2()
+	var screen := get_global_transform_with_canvas() * _hint_rect
+	return get_viewport().get_canvas_transform().affine_inverse() * screen
+
+
+## slot 那一列的本地 y（依目前顯示的列計算，不必等排版）。不顯示的列回傳 -1。
+func row_y(slot: int) -> float:
+	var shown := 0
+	var index := -1
+	for row in _rows:
+		if row.visible:
+			if row.slot == slot:
+				index = shown
+			shown += 1
+	if index < 0:
+		return -1.0
+	return height_for(_rows.size()) - height_for(shown - index)
+
+
+## 目前顯示幾列（測試用）。
+func shown_rows() -> int:
+	return _rows.filter(func(row: _Row) -> bool: return row.visible).size()
 
 
 func _process(delta: float) -> void:
 	if _announce > 0.0 or _hint_left > 0.0:
 		_announce = maxf(0.0, _announce - delta / ANNOUNCE_TIME)
 		_hint_left = maxf(0.0, _hint_left - delta)
+		_layout_hint()
 		queue_redraw()
 		if _announce_slot >= 0 and _announce_slot < _rows.size():
 			_rows[_announce_slot].queue_redraw()
@@ -85,6 +134,7 @@ func announce(slot: int, hint := "") -> void:
 	_announce = 1.0
 	_hint_text = InputBindings.format(hint) if not hint.is_empty() else ""
 	_hint_left = HINT_TIME if not _hint_text.is_empty() else 0.0
+	_hint_rect = Rect2()
 	queue_redraw()
 	_rows[slot].queue_redraw()
 
@@ -108,6 +158,7 @@ func update_from(loadout: Loadout) -> void:
 	for row in _rows:
 		var weapon := loadout.weapon_in(row.slot)
 		row.weapon = weapon
+		row.visible = weapon != null
 		row.active = weapon != null and row.slot == loadout.active_slot
 		if weapon == null:
 			row.state = AmmoIcons.State.EMPTY
@@ -120,6 +171,10 @@ func update_from(loadout: Loadout) -> void:
 	var slot := loadout.active_slot if loadout.weapon_in(loadout.active_slot) != null else -1
 	if slot != _active_slot:
 		_move_selection(slot)
+	elif slot >= 0 and not is_equal_approx(row_y(slot), _select_target):
+		# 新的一列出現，上面的列往上移：選取框跟著那一列走，不滑動。
+		_select_target = row_y(slot)
+		_set_select_y(_select_target)
 
 
 ## 選取框移到 slot 那一列：第一次出現、沒有武器或「減少動態」時直接到位，其餘情況滑過去。
@@ -130,7 +185,7 @@ func _move_selection(slot: int) -> void:
 	if _select_tween != null and _select_tween.is_valid():
 		_select_tween.kill()
 	_name_flash = 0.0
-	_select_target = float(maxi(slot, 0)) * (ROW_SIZE.y + ROW_GAP)
+	_select_target = maxf(row_y(slot), 0.0)
 	var target := _select_target
 	if slot < 0 or appearing or not is_inside_tree() or Settings.get_reduce_ui_motion():
 		_set_select_y(target)
@@ -173,7 +228,9 @@ func _draw() -> void:
 func _draw_announce() -> void:
 	if _announce_slot < 0 or _announce_slot >= _rows.size():
 		return
-	var top := float(_announce_slot) * (ROW_SIZE.y + ROW_GAP)
+	var top := row_y(_announce_slot)
+	if top < 0.0:
+		return
 	if _announce > 0.0:
 		# 「減少動態」時不漸變：整段維持亮起，時間到才收掉。
 		var glow := 1.0 if Settings.get_reduce_ui_motion() else _announce
@@ -182,8 +239,9 @@ func _draw_announce() -> void:
 		return
 	var alpha := clampf(_hint_left / HINT_FADE, 0.0, 1.0) if not Settings.get_reduce_ui_motion() else 1.0
 	var font := UiKit.font()
-	var width := font.get_string_size(_hint_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY).x
-	var box := Rect2(size.x + HINT_GAP, top, width + 12.0, ROW_SIZE.y)
+	var box := _hint_rect
+	if not box.has_area():
+		return
 	# 底與外框跟著文字一起淡出（不用共用樣式盒，才能逐格調透明度）。
 	draw_rect(box, Color(Palette.UI_PANEL, 0.85 * alpha))
 	draw_rect(box, Color(Palette.CYAN_DIM, alpha), false, 1.0)

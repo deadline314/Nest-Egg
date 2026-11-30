@@ -11,7 +11,7 @@ const NUMERIC_LIMITS := {
 	"explosion_radius": 1024.0, "trail_distance": 40.0, "radius": 128.0,
 	"length": 512.0, "trail_width": 64.0,
 }
-const INTEGER_LIMITS := {"damage": 10000, "stagger": 1000, "pierce": 512,
+const INTEGER_LIMITS := {"damage": 10000, "stagger": 1000, "pierce": 512, "guard_pierce": 9,
 	"explosion_damage": 10000, "trail_points": 14}
 
 @export var source_id: StringName = &""
@@ -27,6 +27,8 @@ const INTEGER_LIMITS := {"damage": 10000, "stagger": 1000, "pierce": 512,
 @export var knockback: float = 40.0
 ## 可貫穿的目標數量（0 = 命中即消失）。
 @export var pierce: int = 0
+## 破甲等級（DamageInfo.guard_pierce）：0 打不穿任何格擋，雷射 1 穿巡檢器格柵，軌道砲 2 穿盾與重裝甲（NE-433）。
+@export_range(0, 9) var guard_pierce: int = 0
 @export var passes_walls: bool = false
 @export var explosion_radius: float = 0.0
 @export var explosion_damage: int = 0
