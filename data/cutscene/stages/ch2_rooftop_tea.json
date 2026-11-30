@@ -42,7 +42,17 @@
   {
    "kind": "rain",
    "depth": "front",
-   "opacity": 0.35
+   "opacity": 0.45,
+   "shelters": [
+    {
+     "x": [
+      234,
+      405
+     ],
+     "top": 112,
+     "drip": "rim"
+    }
+   ]
   },
   {
    "kind": "motes",
