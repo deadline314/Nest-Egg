@@ -42,6 +42,8 @@ var hole_struts: Array[PackedVector2Array] = []
 var behind := "rebar"
 ## 水泥抹補的抹痕（補板上幾道弧形的筆觸）。
 var smears: Array[PackedVector2Array] = []
+## 很高的焊補板裡的橫向焊縫（每一道是兩點的線段）。
+var welds: Array[PackedVector2Array] = []
 ## 腳邊的碎屑：[{at: Vector2, size: float, shade: float}]。
 var crumbs: Array[Dictionary] = []
 ## 缺角：輪廓上的缺口（多邊形，畫成後面的暗處）。
@@ -156,11 +158,15 @@ func _build_blocks(rng: RandomNumberGenerator) -> void:
 			x += BLOCK_W
 
 
-## 補過的那一塊：靠近人的高度（底部往上 6 像素起、最多 64 像素高），左右各留一點原本的牆。
+## 補過的那一塊：從底部往上 6 像素起，矮牆佔一半高（至少 24 像素），高的牆（接天花板的隔牆）佔大部分、只在頂端留一條舊牆，
+## 上下讀起來是同一面牆補了一大片，而不是一塊板子貼在另一種東西的下半截；左右各留一點原本的牆。
+## 補板很高時（焊補板）每 32 像素一道橫向焊縫（welds），是幾片鋼板接起來的。
 ## ragged（水泥抹補）的邊是不規則的；bead（焊補板）與 tape（石膏板補丁）是方的。
 func _build_patch(rng: RandomNumberGenerator, edge: String, fastener_count: int) -> void:
 	var inset := clampf(size.x * 0.12, 1.5, 6.0)
 	var height := clampf(size.y * 0.5, minf(24.0, size.y - 8.0), 64.0)
+	if size.y > 72.0:
+		height = size.y - 6.0 - clampf(size.y * 0.16, 10.0, 28.0)
 	var rect := Rect2(-size.x * 0.5 + inset, -6.0 - height, size.x - inset * 2.0, height)
 	if edge == "ragged":
 		var steps := 4
@@ -174,6 +180,11 @@ func _build_patch(rng: RandomNumberGenerator, edge: String, fastener_count: int)
 			patch.append(Vector2(rect.position.x + rng.randf_range(-0.8, 0.8), lerpf(rect.end.y, rect.position.y, float(i) / steps)))
 	else:
 		patch = PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)])
+	if edge == "bead" and rect.size.y > 40.0:
+		var y := rect.end.y - 32.0
+		while y > rect.position.y + 12.0:
+			welds.append(PackedVector2Array([Vector2(rect.position.x, y), Vector2(rect.end.x, y)]))
+			y -= 32.0
 	if fastener_count >= 4:
 		var m := 1.4
 		fasteners = PackedVector2Array([rect.position + Vector2(m, m), Vector2(rect.end.x - m, rect.position.y + m), rect.end - Vector2(m, m), Vector2(rect.position.x + m, rect.end.y - m)])
