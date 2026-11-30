@@ -1,0 +1,245 @@
+{
+ "_doc": "由 python tools/story/vo_script.py ch5_paymaster 產生，不要手改。每一句：[音檔名, 中文, 日文, 英文, 語氣]（design/23-dialogue-voice §3）。",
+ "scenes": {
+  "ch5_t_watch_compare": [
+   ["ch5_t_watch_compare_01","我把以前讀過的那張抄在筆記裡。","前に読んだ札は、手帳に書き写してある。","I copied this tag into my notebook when I first read it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_guitar_compare": [
+   ["ch5_t_guitar_compare_01","我把以前讀過的那張抄在筆記裡。","前に読んだ札は、手帳に書き写してある。","I copied this tag into my notebook when I first read it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_raincoat_compare": [
+   ["ch5_t_raincoat_compare_01","我把以前讀過的那張抄在筆記裡。","前に読んだ札は、手帳に書き写してある。","I copied this tag into my notebook when I first read it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_fare_compare": [
+   ["ch5_t_fare_compare_01","我把以前讀過的那張抄在筆記裡。","前に読んだ札は、手帳に書き写してある。","I copied this tag into my notebook when I first read it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_need_index": [
+   ["ch5_t_need_index_01","先看櫃台抽屜裡的格號。","まず、カウンターの引き出しにある番号表を見よう。","First, check the index in the counter drawer.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_need_labels": [
+   ["ch5_t_need_labels_01","先翻完架上的標籤，再回來核對。","棚の札を全部見てから、ここで照合しよう。","Check the rest of the tags on the shelf, then come back here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_choose_labels": [
+   ["ch5_t_choose_labels_01","他平常連破袖口都要寫清楚。這兩張明明寫過，現在只剩紙。","あの人なら破れた袖口まで書き残す。文があったはずなのに、この二枚は紙だけだ。","He usually writes down every little tear. These two had writing on them. Now there’s just paper.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_wrong_labels": [
+   ["ch5_t_wrong_labels_01","再把索引上的格號和架上的字對一次。","番号表と棚の札をもう一度照らし合わせよう。","Match the drawer numbers to the tags on the shelf again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_lift_catch": [
+   ["ch5_t_lift_catch_01","第一格和第三格。空白的只有這兩張。","一番と三番。空白はこの二枚だけ。","Slots one and three. These are the only two blanks.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_read_fee_ledger": [
+   ["ch5_t_read_fee_ledger_01","這一頁的章和舊收據上的章一樣。","このページ、古い領収書と同じ印が押してある。","This page has the same stamp as the old receipt.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_revisit_fee_ledger": [
+   ["ch5_t_revisit_fee_ledger_01","這一頁的章和舊收據上的章一樣。","このページ、古い領収書と同じ印が押してある。","This page has the same stamp as the old receipt.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_need_fee_pages": [
+   ["ch5_t_need_fee_pages_01","先翻櫃台左邊的舊收據和右邊的總帳，再回來比對。","カウンターの左にある領収書と右の積立帳を読んでから、ここで照合しよう。","I’ll look at the receipt on the left and the ledger on the right, then compare them here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_choose_fee": [
+   ["ch5_t_choose_fee_01","每筆委託的錢是怎麼存進總帳的？","依頼ごとの報酬は、どうやって積み立てたんだろう？","How did money from each job go into the ledger?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch5_t_confirm_fee": [
+   ["ch5_t_confirm_fee_01","我一直以為那一成是保費。老 K 把它留在店裡，還寫了我的名字。","あの一割は保険料だと思ってた。Kはここに貯めて、私の名前まで書いておいたんだ。","I always thought that ten percent was an insurance premium. Old K kept it here and put my name on it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_confirm_fee_02","我還不知道誰付了復原帳。阿梨看過灰衣人付錢，我去問她。","復元の代金を払ったのは誰だろう。阿梨は灰色のコートの人が払うのを見てる。聞いてみよう。","I still need to find out who paid for the restorations. Ali saw the person in the gray coat pay. I’ll ask her.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_pear_wait": [
+   ["ch5_t_pear_wait_01","帶當舖那兩份單據的對照來，我再替妳找日期。","質屋で二枚の書類を照らし合わせてきて。それから日付を探すわ。","Compare those two papers at the pawnshop. Then I can help find the dates.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_pear_question": [
+   ["ch5_t_pear_question_01","我出事的地方總有人穿灰外套。那個人也來過這裡嗎？","私が事故に遭った場所には、いつも灰色のコートの人がいた。ここにも来てた？","Someone in a gray coat always turned up where I got hurt. Did they come here, too?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch5_t_pear_question_02","我還留著那幾個月的交班日期。妳要現在看嗎？","その数か月分の交代日なら控えてある。今、見る？","I kept the shift dates from those months. Want to see them?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch5_t_pear_record_dates": [
+   ["ch5_t_pear_record_dates_01","杯墊背面有店章。連續幾個月，他都在同一天帶現金來。","コースターの裏に店の印がある。何か月も続けて、同じ日に現金を持ってきたの。","The stamps are on the back of the coaster. For months, he brought cash on the same date.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_pear_record_dates_02","他一坐下就把收條壓在杯子底下。搬運的人送到終端，值班的人就會蓋章。","席に着くと、カップの下に受取票を敷いた。運び屋が端末まで届けると、当番が印を押すの。","He'd slip the receipt under his cup. When a delivery reached the terminal, the clerk would stamp it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_pear_record_dates_03","所以同一天重複出現，原帳卻還是沒寫誰付的錢。","同じ日付が何度も出てくる。でも、誰が払ったかは原簿にない。","The same date keeps coming up. The ledger still doesn't say who paid.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_pear_record_dates_04","我這裡只有交班日期。要查原單，可以從當舖的後巷找起。","私の手元にあるのは交代日だけ。伝票の原本なら、質屋の裏路地から当たってみて。","I only have the shift dates. Try the alley behind the pawnshop for the original receipt.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_pear_review_offer": [
+   ["ch5_t_pear_review_offer_01","妳已經抄過交班日期了。想再看一下幾份單據嗎？","交代日はもう写したわね。書類をもう一度見ていく？","You've copied the shift dates. Want to look through those papers again?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch5_t_pear_review_receipt": [
+   ["ch5_t_pear_review_receipt_01","收條列出了搬運費。店裡的客人可能看過交接，但收條沒有收款人的名字。","受取票には運搬料がある。客が受け渡しを見たかもしれないけど、受取人の名前はない。","The receipt lists a hauling fee. A customer may have seen the exchange. No recipient is named.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_pear_review_dates": [
+   ["ch5_t_pear_review_dates_01","灰衣人在交班那天都來過。出現在店裡，跟掏錢的是不是同一個人，還得查。","灰色のコートの人は交代日に毎回来ていた。その人が金を出したのかは、まだ調べないと。","The gray coat showed up on each shift date. I still need to find out if that was the person who paid.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_pear_review_ledger": [
+   ["ch5_t_pear_review_ledger_01","老 K 或葉或許看過這類單據，但原帳的付帳人欄是空白。","老Kか葉ならこういう書類を見たかも。でも、原簿の支払人欄は空欄だ。","Old K or Ye may have seen papers like this. The payer field in the ledger is blank.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_pear_review": [
+   ["ch5_t_pear_review_01","三份紀錄可以對在一起看。哪張能幫我查清楚？","三つの記録を照合できる。どれから手掛かりを探そう？","I can compare these three records. Which one might give me a lead?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch5_t_voice_lock_open": [
+   ["ch5_t_voice_lock_open_01","門還開著，樓梯就在裡面。","扉は開いたまま。階段はこの先だ。","The door is still open. The stairs are just inside.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_voice_lock_no_dates": [
+   ["ch5_t_voice_lock_no_dates_01","先核對阿梨手上的交班日期。","先に梨の引き継ぎの日付を確かめよう。","Check the shift dates with Pear first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_voice_lock_menu": [
+   ["ch5_t_voice_lock_menu_01","這扇門留著一段門廊錄音。","この扉には玄関先の録音が残ってる。","This door has an old recording from the porch.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_voice_lock_reply": [
+   ["ch5_t_voice_lock_reply_01","帶傘了嗎？","傘は持ったか？","Did you bring an umbrella?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch5_t_voice_lock_recording": [
+   ["ch5_t_voice_lock_recording_01","帶傘了嗎？","傘は持ったか？","Did you bring an umbrella?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch5_t_voice_lock_recording_02","下面本來就是水。","下はもう水だろ。","Down here it's already water.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_voice_lock_hint_first": [
+   ["ch5_t_voice_lock_hint_first_01","燈下黑，最近的反而看不見。妳往常出門是怎麼回他的？","灯台下暗し。出かける時、いつも何て返してた？","It's darkest right under the lamp. What do you usually tell him when you head out?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch5_t_voice_lock_hint_second": [
+   ["ch5_t_voice_lock_hint_second_01","想想他問妳的那句話，跟門外的雨有關。","老Kは何て聞いた？　外の雨に関係してる。","Think of what he asked. It has to do with the rain outside.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_voice_lock_try_again": [
+   ["ch5_t_voice_lock_try_again_01","先聽一次門廊錄音，再用同一句回答。","玄関先の録音を聞いて、同じ言葉で答えよう。","Play the porch recording and repeat the same reply.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_voice_lock_release": [
+   ["ch5_t_voice_lock_release_01","下面本來就是水。","下はもう水だろ。","Down here it's already water.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_voice_lock_release_02","門開了。下去看看。","開いた。下を見てこよう。","It's open. Let's see what's downstairs.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_voice_lock_contact": [
+   ["ch5_t_voice_lock_contact_01","還有人在問帳本。聽說是做廣播的，我還沒問到她叫什麼。","帳簿のことを聞いて回ってる人がいる。ラジオ関係らしいけど、名前はまだ聞けてない。","Someone else is asking about the ledger. I heard she's in radio, but I haven't caught her name.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_read_bian_coat": [
+   ["ch5_t_read_bian_coat_01","外套裡縫著必安。旁邊的收件章，和阿梨留下的那枚一樣。","内側に「必安」と縫ってある。横の受領印は、阿梨が見せてくれたのと同じだ。","The name Bian is sewn inside. That receiving stamp beside it matches the one Ali showed me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_read_bian_coat_02","他把外套留在梯口，手上的委託到這裡就結束了。","彼は階段にコートを置いていった。引き受けていた仕事も、ここまでだ。","He left his coat by the stairs. Whatever job he was on ends here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_read_bian_coat_with_cloth": [
+   ["ch5_t_read_bian_coat_with_cloth_01","外套裡縫著必安。旁邊的收件章，和阿梨留下的那枚一樣。","内側に「必安」と縫ってある。横の受領印は、阿梨が見せてくれたのと同じだ。","The name Bian is sewn inside. That receiving stamp beside it matches the one Ali showed me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_read_bian_coat_with_cloth_02","他把外套留在梯口，手上的委託到這裡就結束了。","彼は階段にコートを置いていった。引き受けていた仕事も、ここまでだ。","He left his coat by the stairs. Whatever job he was on ends here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_read_bian_coat_with_cloth_03","我帶來的灰布也有同一道補縫。我先把布角收好。","持ってきた布切れにも同じ縫い直しがある。これはしまっておこう。","The cloth I brought has the same mending stitch. I’ll keep the swatch with me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_revisit_bian_coat": [
+   ["ch5_t_revisit_bian_coat_01","必安把灰外套留在這裡。我可以下樓了。","必安はここにコートを置いていった。これで下に行ける。","Bian left the coat here. I can go downstairs now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_anchor_counterfoil_verification": [
+   ["ch5_t_anchor_counterfoil_verification_01","收件章和必安衣領旁的相同。回單寫的是我的名字，簽收欄還遮著。","受領印は必安の襟元と同じ。私の名前がある。受領署名は伏せられたままだ。","The stamp matches the one by Bian's collar. The slip names me. The signature is still covered.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_anchor_counterfoil_seen": [
+   ["ch5_t_anchor_counterfoil_seen_01","收件章和必安衣領旁的相同。回單寫的是我的名字，簽收欄還遮著。","受領印は必安の襟元と同じ。私の名前がある。受領署名は伏せられたままだ。","The stamp matches the one by Bian's collar. The slip names me. The signature is still covered.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_anchor_compare_copy": [
+   ["ch5_t_anchor_compare_copy_01","舊廠原帳的第十七批寫的是我的名字，錨人一欄被遮住了。","旧工場の原簿では、第十七便に私の名前がある。錨人の欄は伏せられている。","Batch Seventeen in the factory ledger names me. The anchor's entry is covered.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_anchor_compare_memory": [
+   ["ch5_t_anchor_compare_memory_01","在舊廠我看過第十七批的原頁。受錨者是我，錨人的名字被遮住了。","旧工場で第十七便の原頁を見た。受錨者は私で、錨人の名前は伏せてあった。","I saw Batch Seventeen at the factory. It listed me as the recipient and covered the anchor's name.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_anchor_compare_local": [
+   ["ch5_t_anchor_compare_local_01","當舖的搬運回單也寫著第十七批和我的名字。我把回單的批號對到椅子上。","質屋の運搬控えにも第十七便と私の名前がある。番号を椅子の記録と照合しよう。","The pawnshop slip lists Batch Seventeen and my name. I'll match the batch to the chair.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_anchor_needs_record": [
+   ["ch5_t_anchor_needs_record_01","我手上沒有原帳，還沒核對過那一批。左邊矮桌上有張搬運回單，可以先看批號。","この便はまだ照合していない。左の低い机に運搬控えがある。番号を確かめよう。","I haven't checked that batch. There's a hauling slip on the low desk to the left. I can check its number.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_anchor_record": [
+   ["ch5_t_anchor_record_01","搬運的人把我送到終端。每次坐上這張椅子的人，是老 K。","運び屋が私を端末に届けた。そのたびにこの椅子に座ったのは、老Kだった。","The hauler brought me to the terminal. The one who sat here each time was Old K.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_anchor_record_02","這些紀錄都留在原處。我把椅子的登記另抄一頁。","記録はここに置いておこう。椅子の登録だけ、別の頁に写す。","These records stay here. I'll copy the chair's registration onto a separate page.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_anchor_life_blank": [
+   ["ch5_t_anchor_life_blank_01","最後一頁留白，前一頁的字跡到這裡就停了。","最後の頁は白紙だ。手書きの文字はその前の頁で途切れている。","The last page is blank. The writing stops on the page before it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_anchor_life_notebook": [
+   ["ch5_t_anchor_life_notebook_01","桌上有老 K 的生活筆記。想先翻哪一頁？","机に老Kの手帳がある。どの頁を先に読もう？","Old K kept a notebook here. Which page should I read first?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch5_t_ask_backup_trade": [
+   ["ch5_t_ask_backup_trade_01","錨椅的登記已經核對了。我想問清楚那筆交易。","錨椅の登録は確認した。あの取引の事情を聞きたい。","I checked the chair’s registration. I want to ask about the deal.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_explain_backup_trade": [
+   ["ch5_t_explain_backup_trade_01","筆記最後一頁是空的。你每次問我的那句，怎麼沒寫？","手帳の最後のページが空白だよね。いつも聞くあの言葉は、どうして書かなかったの？","The last page of your notebook is blank. Why didn’t you write down the thing you always ask me?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch5_t_explain_backup_trade_02","那句不用寫。","あれは書いておかなくていい。","That one doesn’t need writing down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_explain_backup_trade_03","椅子的登記我核對過了。你拿我的資料換了什麼？","椅子の登録は確認した。私のデータと何を引き換えにしたの？","I checked the chair’s registration. What did you trade my data for?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch5_t_explain_backup_trade_04","我把妳賣給了讓妳活著的人。葉拿妳的備份當樣本，答應不查這張椅子。","お前を生かしてくれる人に売った。葉はお前のバックアップを試料にして、この椅子は調べないと約束した。","I sold you to the person who let you live. Folio took your backup as a sample and agreed to leave this chair alone.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_explain_backup_trade_05","我不是替妳付。是我想付。","払いたくて払った。俺が選んだんだ。","I paid because I wanted to. I made that choice myself.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_explain_backup_trade_06","我沒有問你。","そんなこと、頼んでない。","I never asked you to.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_explain_backup_trade_07","妳也沒問過。","お前も俺には聞かなかった。","You never asked me either.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_explain_backup_trade_08","你想要我怎麼做？","私にどうしてほしいの？","What do you want me to do?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch5_t_explain_backup_trade_09","去賺妳的錢。妳自己那一份還要用。","自分の金を稼ぎな。お前には自分のために使う金がいる。","Go earn your money. You still need it for yourself.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_explain_backup_trade_10","我還沒決定要不要贖回。拿回記憶，我就得記得舊椅當時記下的四十次。","買い戻すかどうかはまだ決めていない。記憶を取り戻せば、この椅子にあの時までに記録された四十回を思い出すことになる。","I haven’t decided whether to buy the memories back. If I do, I’ll have to remember the forty times this chair had recorded by then.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_summarize_backup_trade": [
+   ["ch5_t_summarize_backup_trade_01","我把妳賣給了讓妳活著的人。葉拿妳的備份當樣本，答應不查這張椅子。","お前を生かしてくれる人に売った。葉はお前のバックアップを試料にして、この椅子は調べないと約束した。","I sold you to the person who let you live. Folio took your backup as a sample and agreed to leave this chair alone.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_summarize_backup_trade_02","我還沒決定要不要贖回。拿回記憶，我就得記得舊椅當時記下的四十次。","買い戻すかどうかはまだ決めていない。記憶を取り戻せば、この椅子にあの時までに記録された四十回を思い出すことになる。","I haven’t decided whether to buy the memories back. If I do, I’ll have to remember the forty times this chair had recorded by then.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_backup_clause_hint": [
+   ["ch5_t_backup_clause_hint_01","再往裡走，桌上那份附頁寫了贖回的條件。","奥の机にある付則に、買い戻しの条件が書いてある。","The appendix on the desk farther in has the terms for redemption.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_backup_revisit": [
+   ["ch5_t_backup_revisit_01","附頁寫可以拿回來。你想我把它拿回來嗎？","付則には取り戻せるってある。私にそうしてほしい？","The appendix says we can get the memories back. Do you want me to?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch5_t_backup_revisit_02","我還沒決定要不要贖回。拿回記憶，我就得記得舊椅當時記下的四十次。","買い戻すかどうかはまだ決めていない。記憶を取り戻せば、この椅子にあの時までに記録された四十回を思い出すことになる。","I haven’t decided whether to buy the memories back. If I do, I’ll have to remember the forty times this chair had recorded by then.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_redemption_ask_first": [
+   ["ch5_t_redemption_ask_first_01","先到樓梯旁問老 K，再來讀這張附頁。","まず階段のそばで老Kに聞いてから、この付則を読もう。","I’ll ask Old K by the stairs first and then come back to this appendix.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_redemption_chair_first": [
+   ["ch5_t_redemption_chair_first_01","先核對錨椅的登記，再查這份附頁。","先に椅子の登録記録を照合してから、この付則を調べよう。","I’ll check the anchor chair’s registration before I read this appendix.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_ye_offer_with_ahan": [
+   ["ch5_t_ye_offer_with_ahan_01","我給妳 480,000 信用點。妳照常工作，這件事留在我們之間。","48万クレジットを渡すわ。仕事はいつもどおり。この件は内々に。","I'll offer you 480,000 credits. Keep working as usual, and keep this between us.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_ye_offer_with_ahan_02","這也是一間晴岸房子的價錢。妳想買的是我不再問。","晴岸の部屋と同じ値段。私にもう聞くなと言うためね。","That's the price of a Far Shore flat. You're paying me to stop asking questions.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_ye_offer_with_ahan_03","妳是我們最好的樣本。文件在桌上，簽了字今天就能領錢。","あなたは最高のサンプルよ。書類は机の上。署名すれば今日中に受け取れる。","You're our best sample. The forms are on the desk. Sign them and you can collect the money today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_ye_offer": [
+   ["ch5_t_ye_offer_01","我給妳 480,000 信用點。妳照常工作，這件事留在我們之間。","48万クレジットを渡すわ。仕事はいつもどおり。この件は内々に。","I'll offer you 480,000 credits. Keep working as usual, and keep this between us.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_ye_offer_02","這也是一間晴岸房子的價錢。妳想買的是我不再問。","晴岸の部屋と同じ値段。私にもう聞くなと言うためね。","That's the price of a Far Shore flat. You're paying me to stop asking questions.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_ye_offer_03","妳是我們最好的樣本。文件在桌上，簽了字今天就能領錢。","あなたは最高のサンプルよ。書類は机の上。署名すれば今日中に受け取れる。","You're our best sample. The forms are on the desk. Sign them and you can collect the money today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_ye_decline": [
+   ["ch5_t_ye_decline_01","把表收回去。我會自己決定帳本拿去做什麼。","書類は持って帰って。帳簿をどうするかは私が決める。","Take back the forms. I'll decide what to do with the ledger.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_ye_decline_02","我記住妳的答覆了。桌上的文件妳可以再看。","返事は覚えておくわ。机の書類はまた見てもいい。","I've heard your answer. You can still read the papers on the desk.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_ye_revisit_with_ahan": [
+   ["ch5_t_ye_revisit_with_ahan_01","我已經聽過妳的答覆。妳還想問別的嗎？","返事は聞いたわ。ほかに聞きたいことがある？","I've heard your answer. Is there something else you want to ask?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch5_t_ye_revisit": [
+   ["ch5_t_ye_revisit_01","保密要約已經收回。桌上的文件還可以查看。","提案は取り下げたわ。机の書類はまだ読める。","The offer is withdrawn. The paperwork is still on the desk.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_ye_ahan": [
+   ["ch5_t_ye_ahan_01","妳手背上的名字是阿翰嗎？","手の甲にあるのは、阿翰の名前？","Is that Ahan's name on your hand?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch5_t_ye_ahan_02","那個名字，我每天早上都要再寫一次。","その名前は、毎朝書き直すの。","I have to write that name again every morning.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_ye_quote_morning": [
+   ["ch5_t_ye_quote_morning_01","原來我只提了晨窗。要不要選這間，最後由老 K 決定。","提案したのは朝窓。そこにするか最後に決めるのは老Kだ。","My proposal was Morning Window. Old K still gets to choose the flat.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_ye_quote_quiet": [
+   ["ch5_t_ye_quote_quiet_01","原來我只提了靜窗。要不要選這間，最後由老 K 決定。","提案したのは静窓。そこにするか最後に決めるのは老Kだ。","My proposal was Quiet Window. Old K still gets to choose the flat.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_ye_quote_late": [
+   ["ch5_t_ye_quote_late_01","原來我只提了晚窗。要不要選這間，最後由老 K 決定。","提案したのは夕窓。そこにするか最後に決めるのは老Kだ。","My proposal was Evening Window. Old K still gets to choose the flat.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_gray_wage_wait": [
+   ["ch5_t_gray_wage_wait_01","先回店裡把那份要約談清楚。","先に店へ戻って、あの申し出について話をつけよう。","Go back to the shop and settle the offer first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_gray_wage_menu": [
+   ["ch5_t_gray_wage_menu_01","所以連離開時走哪條路，也是從他的帳上付出去的。","私がどの道で立ち去るかまで、彼の帳面から支払われてたんだ。","Even the route I took to leave came out of his account.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_pay_first_gray_wage": [
+   ["ch5_t_pay_first_gray_wage_01","這一期從我的錢付。給我留張收據。","今回の分は私が払う。領収書を残して。","This one comes out of my pocket. Leave me a receipt.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_gray_wage_insufficient": [
+   ["ch5_t_gray_wage_insufficient_01","我現在付不起這一期。先從地面去電話亭。","今はこの分を払えない。先に地上から電話ボックスへ行こう。","I can't cover this shift right now. I'll take the street to the booth.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_gray_latch_release": [
+   ["ch5_t_gray_latch_release_01","把這頭的滑扣扳下去，就能從電話亭回到小桌。","ここで留め金を外せば、電話ボックスから小机へ戻れる。","Once I release this latch, I can get back to the table from the booth.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_gray_latch_open": [
+   ["ch5_t_gray_latch_open_01","回口留著。要回當舖就走這條路。","帰り口は開けておこう。質屋へ戻る時はこっちだ。","I'll leave this door open. This is the way back to the pawnshop.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_ledger_call_wait": [
+   ["ch5_t_ledger_call_wait_01","先把當舖的事談清楚，再打給燈。","質屋の話を片づけてから、灯に電話しよう。","Settle things at the pawnshop before calling Wick.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_offer_ledger_call": [
+   ["ch5_t_offer_ledger_call_01","街上的電話還通。現在要把帳的事告訴燈嗎？","通りの電話はまだつながる。今、帳簿のことを灯に伝える？","The street phone still works. Should I tell Wick about the ledger now?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch5_t_make_ledger_call": [
+   ["ch5_t_make_ledger_call_01","我們查到誰在付錢，也查到復原的代價。這些人有權知道自己簽了什麼。","誰が払ったかも、復元の代償も分かった。あの人たちには、自分が何に署名したか知る権利がある。","We found out who paid and what restoration cost. These people have a right to know what they signed.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_make_ledger_call_02","我會記下來。妳要我先做什麼？","書き留めておく。まず何をしてほしい？","I'll make a note. What do you want me to do first?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch5_t_make_ledger_call_03","公開帳本。","帳簿を公開して。","Publish the ledger.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_ledger_call_revisit": [
+   ["ch5_t_ledger_call_revisit_01","妳交代的事已經記下。資料先收好，我去找能播出去的地方。","頼まれたことは書き留めた。記録はしまっておいて。放送できる場所を探す。","I've noted what you asked. Keep the records safe while I look for a place to broadcast.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ]
+ }
+}
