@@ -699,7 +699,10 @@ def rooftop_shell(a):
     a.prop('rooftop__dish_pair', 9)
     a.prop('rooftop__rain_collecting_barrel', 34)
     a.prop('rooftop__torn_umbrella_tea', 38)
-    a.prop('rooftop__folding_chairs_boxes', 49)
+    # 擺設總檢（NE-462，對齊過場舞台 ch1_rooftop）：舞台中間有一條曬衣繩，關卡補上（本機生成，深色工作衫與白毛巾）；
+    # 折疊椅從暗處搬到工作燈旁，和破傘、兩杯茶湊成有人常在這裡坐的一角。
+    a.prop('rooftop__folding_chairs_boxes', 42)
+    a.prop('rooftop__clothesline', 24)
     a.prop('rooftop__rope_coil_hook', 22, y=10)
     a.lamp(12, 12)
     a.lamp(40, 12)

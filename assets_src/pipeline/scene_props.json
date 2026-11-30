@@ -12691,6 +12691,25 @@
     "light_energy": 0.45,
     "light_offset": "Vector2(24.8, 4)"
    }
+  },
+  {
+   "id": "rooftop__clothesline",
+   "scene": "rooftop",
+   "seed": 46241,
+   "fit": "meters",
+   "texture_scale": 6,
+   "prompt": "A rooftop clothesline seen straight from the front: a sagging steel wire strung between two short rusty metal poles standing on small concrete blocks, a dark navy work shirt and a plain white towel hanging from wooden clothes pegs, both soaked and dripping rain water, nothing else on the line, proportions about two wide to one tall.",
+   "height_m": 1.7,
+   "new": {
+    "display_name": "屋頂的曬衣繩",
+    "category": "scene"
+   },
+   "anchor": {
+    "size": [
+     16.0,
+     16.0
+    ]
+   }
   }
  ]
 }

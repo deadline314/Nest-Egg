@@ -697,7 +697,7 @@
 		"res://data/levels/ch1_rooftop.tres": {
 			"layout": "res://data/levels/ch1_rooftop_map.json",
 			"level_sha256": "521e1012941325a6d40bb3b7a95c00c3d7b067d629be05ef024939e34b032a9a",
-			"layout_sha256": "c0ef7409eba243e482211a751fcd2f3f48f7a307c5764797bc98ada1cb2a5a8d",
+			"layout_sha256": "72d9f471a5e854af4d7fc2afbfd3a619ad464df1d187135f70a4bab761d83098",
 			"paths": {
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut_n.png": false,
@@ -720,6 +720,9 @@
 				"res://art/environment/scene_props/rooftop/rooftop__folding_chairs_boxes.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__folding_chairs_boxes_n.png": false,
 				"res://art/environment/scene_props/rooftop/rooftop__folding_chairs_boxes_glow.png": false,
+				"res://art/environment/scene_props/rooftop/rooftop__clothesline.png": true,
+				"res://art/environment/scene_props/rooftop/rooftop__clothesline_n.png": false,
+				"res://art/environment/scene_props/rooftop/rooftop__clothesline_glow.png": false,
 				"res://art/environment/scene_props/rooftop/rooftop__rope_coil_hook.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__rope_coil_hook_n.png": false,
 				"res://art/environment/scene_props/rooftop/rooftop__rope_coil_hook_glow.png": false,

@@ -571,6 +571,7 @@
   "harbor_plaza__queue_barriers": "barrier",
   "harbor_street__fish_cart": "vehicle",
   "harbor_street__chained_stall": "structure",
+  "rooftop__clothesline": "structure",
   "night_harbor__buoy_lamp": "floor_item",
   "harbor_street__parked_scooter": "vehicle",
   "harbor_street__pole_wire_knot": "pole",

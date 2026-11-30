@@ -124,7 +124,8 @@
     {"id": "rooftop__dish_pair", "x": 9, "ground": false, "y": 49, "dy": 0.0},
     {"id": "rooftop__rain_collecting_barrel", "x": 34, "ground": false, "y": 49, "dy": 0.0},
     {"id": "rooftop__torn_umbrella_tea", "x": 38, "ground": false, "y": 49, "dy": 0.0},
-    {"id": "rooftop__folding_chairs_boxes", "x": 49, "ground": false, "y": 49, "dy": 0.0},
+    {"id": "rooftop__folding_chairs_boxes", "x": 42, "ground": false, "y": 49, "dy": 0.0},
+    {"id": "rooftop__clothesline", "x": 24, "ground": false, "y": 49, "dy": 0.0},
     {"id": "rooftop__rope_coil_hook", "x": 22, "ground": false, "y": 49, "dy": 0.0}
   ],
   "layout_revision": 2,
