@@ -74,7 +74,10 @@ FLOOR = {
 }
 # 立繪裡畫好的家具（ST-10）：讓場景檢查知道坐的地方、家具大小與是否落地（規則與比例表見 data/cutscene/stage_proportions.json）。
 # rect＝[x, 頂面 y, 寬, 高]（舞台座標，量自立繪）；plane＝actor 時站著的演員不能和它重疊。
+RAIN_OPACITY = {'ch1_rooftop': 0.45}
 FURNITURE = {
+    # 屋頂：水塔左邊那個電箱（頂面 y≈200、底邊 y≈232，NE-500 疊格線量）。劇本 C1-03 鷺坐在水塔邊，坐的就是它。
+    'ch1_rooftop': [{"id": "roof_utility_box", "kind": "seat", "rect": [520, 200, 42, 32], "support": "立在女兒牆前的碎石屋頂上（背景那一層，比演員的地面線遠 30 像素）"}],
     # 診間的復原檢查台：量自立繪（台面 y≈194、台座落在地面 280、x 243～388）。比一般診療台高，凜坐在邊緣腳懸空是劇本要的。
     # high：檢查台比小腿高，坐著腳懸空是正常的（NE-530 的坐姿檢查不要求腳踩地，但要是彎膝的坐姿）。
     'ch1_revival_room': [{"id": "exam_table", "kind": "treatment_bed", "rect": [243, 194, 145, 86], "high": True}],
@@ -83,9 +86,13 @@ FURNITURE = {
     'ch1_pawnshop_front': [{"id": "shop_counter", "kind": "counter", "rect": [36, 207, 444, 129]}],
     # 來源畫布中的實際家具表面；與廚房背景一起轉換。
     'ch1_pawnshop_kitchen': kitchen_staging.FURNITURE,
-    # 復原館：吧台（檯面 y≈178、底邊 y≈250）與吧台凳（座面 y≈204）。兩者都在演員後面那一層。
+    # 復原館：吧台（檯面 y≈178、底邊 y≈250）與四張吧台凳（座面 y≈203、底座 y≈252，NE-500 疊格線量）。都在演員後面那一層。
+    # 凜坐第三張（x 232～262），面向站在吧台邊的阿梨（劇本 C1-12：凜走進來，坐下）。
     'ch1_revival_lounge': [{"id": "bar_counter", "kind": "counter", "rect": [56, 178, 372, 72]},
-                           {"id": "bar_stool", "kind": "bar_stool", "rect": [81, 204, 30, 47]}],
+                           {"id": "bar_stool", "kind": "bar_stool", "rect": [81, 204, 30, 47]},
+                           {"id": "bar_stool_2", "kind": "bar_stool", "rect": [156, 203, 30, 49]},
+                           {"id": "bar_stool_3", "kind": "bar_stool", "rect": [232, 203, 30, 49]},
+                           {"id": "bar_stool_4", "kind": "bar_stool", "rect": [327, 203, 30, 49]}],
 }
 # 個別舞台的來源畫布與縮放；廚房採用無烘入壺的立繪，互動道具另層組裝。
 STAGE_ART = {
@@ -95,7 +102,7 @@ STAGE_ART = {
 LOUNGE_POT = {
     "kind": "sprite", "id": "ali_lounge_soup_pot",
     "path": "res://art/environment/scene_props/ali_kitchen/ali_kitchen__soup_stove.png",
-    "pos": [274, 179], "region": [0, 0, 168, 100], "pivot": [84, 100],
+    "pos": [294, 179], "region": [0, 0, 168, 100], "pivot": [84, 100],
     "scale": 0.17, "source_width": 181, "filter": "linear", "visible": False,
     "modulate": "#cab7bc",
 }
@@ -103,15 +110,16 @@ LOUNGE_POT = {
 LOUNGE_BOWL = {
     "kind": "sprite", "id": "ali_lounge_soup_bowl",
     "path": "res://art/environment/scene_props/guest_book_contacts/chen_soup_props.png",
-    "pos": [228, 179], "region": [2, 52, 82, 41], "pivot": [41, 41],
-    "scale": 0.24, "source_width": 128, "filter": "linear", "visible": False,
+    "pos": [266, 179], "region": [2, 52, 82, 41], "pivot": [41, 41],
+    # NE-500：碗口約一個頭寬（真碗約 15 公分），原本 0.24 是頭寬的 1.6 倍。
+    "scale": 0.16, "source_width": 128, "filter": "linear", "visible": False,
     "modulate": "#edc9c0",
 }
 # Mug cut from the existing clinic atlas; only the closing uses it.
 LOUNGE_CUP = {
     "kind": "sprite", "id": "ali_lounge_closing_cup",
     "path": "res://art/environment/scene_props/revival_room_contacts/clinic_atlas.png",
-    "pos": [289, 179], "region": [131, 776, 396, 328], "pivot": [198, 315],
+    "pos": [296, 179], "region": [131, 776, 396, 328], "pivot": [198, 315],
     "scale": 0.024, "source_width": 1254, "filter": "linear", "visible": False,
     "modulate": "#d5b5a1", "depth": "front",
 }
@@ -217,7 +225,8 @@ def write_stage(stage_id, scene, top, bottom, rain, glow, extra):
         layers.append({"kind": "poly", "points": [[bx + 4, seat + 3], [bx + 7, seat + 3], [bx + 7, FLOOR[stage_id]], [bx + 4, FLOOR[stage_id]]], "color": "#4a3320", "parallax": 1.0})
         layers.append({"kind": "poly", "points": [[bx + 23, seat + 3], [bx + 26, seat + 3], [bx + 26, FLOOR[stage_id]], [bx + 23, FLOOR[stage_id]]], "color": "#4a3320", "parallax": 1.0})
     if rain:
-        layers.append({"kind": "rain", "depth": "front", "opacity": 0.35})
+        # 雨的濃淡照天氣線 BG-107 對每個舞台調的值（當時直接改在舞台檔上，NE-500 寫回這裡，重新產生才不會蓋掉）。
+        layers.append({"kind": "rain", "depth": "front", "opacity": RAIN_OPACITY.get(stage_id, 0.35)})
     layers.append({"kind": "motes", "count": 24, "color": "#cfe0ff", "opacity": 0.3, "area": [0, 30, 640, 280], "drift": [2, -3], "size": 1.1, "seed": 7})
     data = {"camera": {"pos": [320, 180], "zoom": 1.0}, "floor": FLOOR[stage_id], "layers": layers}
     if furniture:

@@ -440,24 +440,37 @@ def _walk(steps):
 # 只有這場戲本身的段落上舞台；事後回頭找人時的一兩句回應（revisit）留在地圖上，不打斷操作。
 # 縮放沿用各舞台已量測的值（build_ch1_story.SCALE：麵攤的攤車與桌凳也照 1.7 放），同舞台的人用同一個縮放，身高差由骨架決定。
 # 站位：兩人面向對方；麵攤的長凳登記成座位（舞台資料的 furniture），站著的人不站進凳子裡。
+LOUNGE_SCENES = ("ch1_t_ali_meet_booth", "ch1_t_ali_meet_clinic", "ch1_t_ali_meet_no_death", "ch1_t_ali_meet_unknown",
+                 "ch1_t_ali_1", "ch1_t_ali_order", "ch1_t_ali_sit", "ch1_t_ali_name", "ch1_hub_ali_lounge",
+                 "ch1_t_ali_death_topic", "ch1_t_ali_late_topic", "ch1_t_ali_2_ordered", "ch1_t_ali_2_sit",
+                 "ch1_t_ali_evening_close")
 STAGED_TALKS = {
     "roof": {
-        "stage": "ch1_rooftop", "camera": (320, 200, 1.0),
-        "cast": (("egret", "egret", 372, -1), ("rin", "rin", 268, 1)),
+        # NE-500：劇本 C1-03 鷺坐在水塔邊。她坐在水塔左邊的電箱上、面向凜；凜站在她前面。鏡頭框住兩人與水塔。
+        "stage": "ch1_rooftop", "camera": (440, 222, 1.25),
+        "cast": (("egret", "egret", 541, -1), ("rin", "rin", 458, 1)),
         "scenes": ("ch1_t_egret_1", "ch1_t_egret_sunday_prompt", "ch1_t_egret_sunday"),
+        "seated": {"actor": "egret", "from": ("ch1_t_egret_1", "ch1_t_egret_sunday_prompt", "ch1_t_egret_sunday"),
+                   "x": 541, "seat_y": 200, "feet_y": 232, "seat_sag": 0.455,  # seat_contact_scan --solve
+                   "reason": "鷺在屋頂等凜，坐在水塔邊的電箱上。",
+                   "support": "屋頂電箱頂面：舞台 x=520～562、y=200（舞台 furniture 的 roof_utility_box）；腳踩在電箱前的碎石地面 y=232。"},
     },
     "lounge": {
         # 鏡頭 1.3（ST-10）：演員縮放從 2.4 改成照吧台量的 2.0，鏡頭推近讓人在畫面上一樣大。
         "stage": "ch1_revival_lounge", "camera": (252, 226, 1.3),
-        "cast": (("ali", "ali", 300, -1), ("rin", "rin", 205, 1)),
-        "scenes": ("ch1_t_ali_meet_booth", "ch1_t_ali_meet_clinic", "ch1_t_ali_meet_no_death", "ch1_t_ali_meet_unknown",
-                   "ch1_t_ali_1", "ch1_t_ali_order", "ch1_t_ali_sit", "ch1_t_ali_name", "ch1_hub_ali_lounge",
-                   "ch1_t_ali_death_topic", "ch1_t_ali_late_topic", "ch1_t_ali_2_ordered", "ch1_t_ali_2_sit",
-                   "ch1_t_ali_evening_close"),
+        # NE-500：凜坐在吧台凳上（劇本 C1-12「凜走進來，坐下」），阿梨站在吧台邊、面向她；湯碗、湯鍋與杯子都在兩人之間的檯面上。
+        "cast": (("ali", "ali", 316, -1), ("rin", "rin", 247, 1)),
+        "scenes": LOUNGE_SCENES,
+        # 吧台凳比椅子高：腳踩在凳子底座那一層的地面（y=251），臀部落在座面上（坐深由 seat_contact_scan --solve 量）。
+        "seated": {"from": LOUNGE_SCENES, "x": 247, "seat_y": 203, "feet_y": 251,
+                   "seat_sag": 0.234,  # seat_contact_scan --solve（腳踩 y=251）
+                   "reason": "深夜在阿梨的店裡歇腳，坐在吧台凳上和她說話。",
+                   "support": "復原館第三張吧台凳座面：舞台 x=232～262、y=203（舞台 furniture 的 bar_stool_3）；腳踩在凳子底座那一層的地面。"},
     },
     "stall": {
         "stage": "ch1_dawn_noodle_stall", "camera": (360, 262, 1.3),
-        "cast": (("ali", "ali", 425, -1), ("rin", "rin", 270, 1)),
+        # NE-500：阿梨原本站在 425，頭剛好在攤車燈籠的光暈前面，像頂著光圈；往右站開。
+        "cast": (("ali", "ali", 446, -1), ("rin", "rin", 270, 1)),
         "scenes": ("ch1_t_supper_choice_ordered", "ch1_t_supper_choice_none", "ch1_t_supper_leave_options",
                    "ch1_t_supper_pay", "ch1_t_supper_paid_goodbye", "ch1_t_supper_insufficient", "ch1_t_supper_tab_confirm",
                    "ch1_t_supper_tab", "ch1_t_supper_tab_goodbye", "ch1_t_supper_leave_none", "ch1_t_supper_return",
@@ -467,8 +480,8 @@ STAGED_TALKS = {
         "actions": {
             "ch1_t_supper_pay": (("move", "rin", 392, 0.9), ("sfx", "pickup"), ("wait", 0.4), ("move", "rin", 270, 0.9), ("face", "rin", 1)),
             "ch1_t_supper_tab": (("move", "rin", 392, 0.9), ("sfx", "pickup"), ("wait", 0.4), ("move", "rin", 270, 0.9), ("face", "rin", 1)),
-            "ch1_t_supper_stay_host": (("move", "ali", 366, 0.9), ("sfx", "pickup"), ("wait", 0.3), ("move", "ali", 425, 0.9), ("face", "ali", -1)),
-            "ch1_t_supper_stay_host_none": (("move", "ali", 366, 0.9), ("sfx", "pickup"), ("wait", 0.3), ("move", "ali", 425, 0.9), ("face", "ali", -1)),
+            "ch1_t_supper_stay_host": (("move", "ali", 366, 0.9), ("sfx", "pickup"), ("wait", 0.3), ("move", "ali", 446, 0.9), ("face", "ali", -1)),
+            "ch1_t_supper_stay_host_none": (("move", "ali", 366, 0.9), ("sfx", "pickup"), ("wait", 0.3), ("move", "ali", 446, 0.9), ("face", "ali", -1)),
         },
         # Same measured bench and table geometry as the stage builder.
         "seated": {"from": ("ch1_t_supper_stay_meal", "ch1_t_supper_stay_address"), "x": meal_staging.RIN_X, "seat_y": meal_staging.SEAT_Y,
@@ -555,10 +568,13 @@ def _stage_talks(scenes):
             cast = []
             for actor_id, kind, ax, facing in spec["cast"]:
                 scale = legacy.actor_scale(stage_id, "rin")
-                if sit and actor_id == "rin":
-                    cast.append(legacy.actor(actor_id, kind, seated["x"], legacy.sit_y(stage_id, "rin", seated["seat_y"]), facing,
+                if sit and actor_id == seated.get("actor", "rin"):
+                    feet = seated.get("feet_y", legacy.sit_y(stage_id, "rin", seated["seat_y"]))
+                    cast.append(legacy.actor(actor_id, kind, seated["x"], feet, facing,
                                              scale=scale, speaker=actor_id, pose="sit",
                                              pose_reason=seated["reason"], pose_support=seated["support"], seat_sag=seated.get("seat_sag")))
+                    if "feet_y" in seated:
+                        cast[-1]["ground"] = feet  # 接地陰影與站起來落回的地面：凳子底座那一層
                 else:
                     cast.append(legacy.actor(actor_id, kind, ax, floor, facing, scale=scale, speaker=actor_id))
             # 動作接在台詞之後、選擇之前：先把話說完再遞東西，做完回到原位，接續的段落站位一致。
@@ -572,7 +588,7 @@ def _stage_talks(scenes):
                 steps[after_cast:after_cast] = [
                     {"do": "reach", "id": "ali", "hand": "front", "space": "prop", "prop": pot["id"],
                      "to": [158, 28], "time": 0.32, "contact": [80.5, 24.5], "angle": 3.14},
-                    {"do": "prop_move", "id": pot["id"], "to": [264, pot["pos"][1]], "time": 0.42},
+                    {"do": "prop_move", "id": pot["id"], "to": [282, pot["pos"][1]], "time": 0.42},
                     {"do": "reach", "id": "ali", "hand": "front", "release": True, "time": 0.26},
                 ]
             elif ident == "ch1_t_ali_2_ordered":
@@ -588,7 +604,7 @@ def _stage_talks(scenes):
                      "to": grip, "grip": True, "time": 0.30},
                     {"do": "prop_hold", "id": bowl["id"], "actor": "rin", "hand": "front", "point": grip,
                      "follow_rotation": True},
-                    {"do": "reach", "id": "rin", "hand": "front", "to": [212.8, 162.2], "angle": -0.18, "time": 0.36},
+                    {"do": "reach", "id": "rin", "hand": "front", "to": [257.0, 166.0], "angle": -0.18, "time": 0.36},  # 坐在吧台凳上把碗端到嘴邊
                     {"do": "wait", "time": 0.28},
                     {"do": "reach", "id": "rin", "hand": "front", "to": counter, "time": 0.32},
                     {"do": "prop_release", "id": bowl["id"]},
@@ -599,7 +615,8 @@ def _stage_talks(scenes):
                 grip = [162, 858]
                 surface_grip = [round(x + (point - origin - pivot) * cup["scale"], 3)
                                 for x, point, origin, pivot in zip(cup["pos"], grip, cup["region"], cup["pivot"])]
-                rest = [surface_grip[0] - 14, surface_grip[1]]
+                # 阿梨把凜喝完的杯子收到自己這一側的檯面上（放回檯面才放手，NE-530）。
+                rest = [surface_grip[0] + 9, surface_grip[1]]
                 touch = {"do": "reach", "id": "ali", "hand": "front", "contact": [80.5, 24.5], "angle": 3.14}
                 steps[0]["props"] = {cup["id"]: {"visible": True}}
                 steps.extend([
