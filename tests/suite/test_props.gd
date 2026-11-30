@@ -792,15 +792,24 @@ func _test_live_cable() -> void:
 	check(not is_instance_valid(enemy) or enemy.health.current < enemy_before, "the enemy standing in the water is shocked")
 	check(player.health.current < 20, "the player standing in the water is shocked too")
 	# 跳起來（腳離開水面）就不會觸電。
-	player.global_position = cable.global_position + Vector2(-20.0, -LiveCable.SHOCK_HEIGHT - 10.0)
+	# 每一格都把主角留在水面上方、速度歸零：負載高時等重疊消失要好幾格，主角會趁這段時間掉回水裡被電到（測試本身不穩）。
+	var air := cable.global_position + Vector2(-20.0, -LiveCable.SHOCK_HEIGHT - 10.0)
+	var hold_in_air := func() -> void:
+		player.global_position = air
+		player.velocity = Vector2.ZERO
+	hold_in_air.call()
 	# 等觸電範圍真的不再和玩家重疊才開始量（負載高時，前幾格還在水裡的重疊會晚幾格才消失）。
 	for i in 12:
 		await physics_frames(1)
+		hold_in_air.call()
 		if not cable._hit_players.overlaps_area(player.hurtbox):
 			break
 	await physics_frames(1)
+	hold_in_air.call()
 	player.health.setup(20, 0.0)
-	await physics_frames(4)
+	for i in 4:
+		await physics_frames(1)
+		hold_in_air.call()
 	check(player.health.current == 20, "a player in the air above the water is not shocked")
 	check(cable._hit_players.bypass_guard and cable._hit_enemies.bypass_guard, "guarding cannot block the current")
 	await runner.get_tree().create_timer(cable_data.live_seconds + 0.2).timeout
