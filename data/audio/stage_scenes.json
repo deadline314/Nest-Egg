@@ -1754,6 +1754,27 @@
     ]
    },
    "tip": "原本就有的五個介面聲（游標、確認、返回、不能用、拾取），每組先放舊的再放新的，畫面上方標出「舊／新」"
+  },
+  "battle_mix": {
+   "name": "戰鬥混音：連打加爆炸",
+   "group": "武器",
+   "action": "battle",
+   "params": {
+    "weapons": [
+     "pistol",
+     "rifle",
+     "smg",
+     "spread",
+     "laser",
+     "railgun"
+    ],
+    "shots": 6,
+    "enemies": [
+     "grunt",
+     "sniper"
+    ]
+   },
+   "tip": "玩家輪流用六把槍連打兩個會還手的敵人，最後一次爆炸、一次重擊；聽自己的槍聲與受傷最清楚、命中其次、敵人的槍聲與叫聲在後面"
   }
  },
  "slots": {

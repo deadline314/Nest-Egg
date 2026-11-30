@@ -1,0 +1,491 @@
+{
+ "folder": null,
+ "rows": [
+  {
+   "label": "玩家開槍：手槍",
+   "old": [
+    [
+     "shot_pistol",
+     -9.5
+    ]
+   ],
+   "new": [
+    [
+     "shot_pistol",
+     -6
+    ]
+   ]
+  },
+  {
+   "label": "玩家開槍：步槍",
+   "old": [
+    [
+     "shot_rifle",
+     -12.0
+    ]
+   ],
+   "new": [
+    [
+     "shot_rifle",
+     -6
+    ]
+   ]
+  },
+  {
+   "label": "玩家開槍：衝鋒槍",
+   "old": [
+    [
+     "shot_smg",
+     -15.0
+    ]
+   ],
+   "new": [
+    [
+     "shot_smg",
+     -6
+    ]
+   ]
+  },
+  {
+   "label": "玩家開槍：霰彈",
+   "old": [
+    [
+     "shot_spread",
+     -6.0
+    ]
+   ],
+   "new": [
+    [
+     "shot_spread",
+     -6
+    ]
+   ]
+  },
+  {
+   "label": "玩家開槍：雷射",
+   "old": [
+    [
+     "shot_laser",
+     1.5
+    ]
+   ],
+   "new": [
+    [
+     "shot_laser",
+     -6
+    ]
+   ]
+  },
+  {
+   "label": "玩家開槍：軌道砲",
+   "old": [
+    [
+     "shot_railgun",
+     -9.0
+    ]
+   ],
+   "new": [
+    [
+     "shot_railgun",
+     -6
+    ]
+   ]
+  },
+  {
+   "label": "玩家開槍：榴彈發射器",
+   "old": [
+    [
+     "shot_launcher",
+     -9.5
+    ]
+   ],
+   "new": [
+    [
+     "shot_launcher",
+     -6
+    ]
+   ]
+  },
+  {
+   "label": "玩家受傷（輕）",
+   "old": [
+    [
+     "player_hit",
+     -2.0
+    ],
+    [
+     "hurt",
+     -5.0
+    ]
+   ],
+   "new": [
+    [
+     "player_hit",
+     -2
+    ],
+    [
+     "hurt",
+     -5
+    ]
+   ]
+  },
+  {
+   "label": "玩家受傷（重）",
+   "old": [
+    [
+     "player_hit_heavy",
+     -2.0
+    ],
+    [
+     "hurt_heavy",
+     -3.0
+    ]
+   ],
+   "new": [
+    [
+     "player_hit_heavy",
+     -2
+    ],
+    [
+     "hurt_heavy",
+     -3
+    ]
+   ]
+  },
+  {
+   "label": "命中：子彈打護甲",
+   "old": [
+    [
+     "mat_armor",
+     -3.0
+    ],
+    [
+     "hit_bullet",
+     -6.0
+    ]
+   ],
+   "new": [
+    [
+     "mat_armor",
+     -7
+    ],
+    [
+     "hit_bullet",
+     -8
+    ]
+   ]
+  },
+  {
+   "label": "命中：子彈打肉身",
+   "old": [
+    [
+     "mat_flesh",
+     -3.0
+    ],
+    [
+     "hit_bullet",
+     -6.0
+    ]
+   ],
+   "new": [
+    [
+     "mat_flesh",
+     -7
+    ],
+    [
+     "hit_bullet",
+     -8
+    ]
+   ]
+  },
+  {
+   "label": "命中：子彈打機械",
+   "old": [
+    [
+     "mat_metal",
+     -3.0
+    ],
+    [
+     "hit_bullet",
+     -6.0
+    ]
+   ],
+   "new": [
+    [
+     "mat_metal",
+     -7
+    ],
+    [
+     "hit_bullet",
+     -8
+    ]
+   ]
+  },
+  {
+   "label": "命中：雷射打護甲",
+   "old": [
+    [
+     "mat_armor",
+     -3.0
+    ],
+    [
+     "hit_laser",
+     -6.0
+    ]
+   ],
+   "new": [
+    [
+     "mat_armor",
+     -7
+    ],
+    [
+     "hit_laser",
+     -8
+    ]
+   ]
+  },
+  {
+   "label": "命中：軌道砲打護甲",
+   "old": [
+    [
+     "mat_armor",
+     -3.0
+    ],
+    [
+     "hit_rail",
+     -3.0
+    ]
+   ],
+   "new": [
+    [
+     "mat_armor",
+     -7
+    ],
+    [
+     "hit_rail",
+     -5
+    ]
+   ]
+  },
+  {
+   "label": "擊殺確認",
+   "old": [
+    [
+     "kill",
+     -5.0
+    ]
+   ],
+   "new": [
+    [
+     "kill",
+     -8
+    ]
+   ]
+  },
+  {
+   "label": "弱點",
+   "old": [
+    [
+     "hit_weak",
+     -2.0
+    ]
+   ],
+   "new": [
+    [
+     "hit_weak",
+     -5
+    ]
+   ]
+  },
+  {
+   "label": "敵人開槍：步槍兵",
+   "old": [
+    [
+     "shot_enemy",
+     -14.5
+    ]
+   ],
+   "new": [
+    [
+     "shot_enemy",
+     -10,
+     5500
+    ]
+   ]
+  },
+  {
+   "label": "敵人開槍：狙擊手",
+   "old": [
+    [
+     "shot_enemy_sniper",
+     -6.0
+    ]
+   ],
+   "new": [
+    [
+     "shot_enemy_sniper",
+     -10,
+     5500
+    ]
+   ]
+  },
+  {
+   "label": "敵人開槍：重機槍手",
+   "old": [
+    [
+     "shot_enemy_heavy",
+     -8.0
+    ]
+   ],
+   "new": [
+    [
+     "shot_enemy_heavy",
+     -10,
+     5500
+    ]
+   ]
+  },
+  {
+   "label": "敵人開槍：砲台",
+   "old": [
+    [
+     "shot_enemy_turret",
+     -10.0
+    ]
+   ],
+   "new": [
+    [
+     "shot_enemy_turret",
+     -10,
+     5500
+    ]
+   ]
+  },
+  {
+   "label": "敵人受傷：人形",
+   "old": [
+    [
+     "hurt_humanoid",
+     0.5
+    ]
+   ],
+   "new": [
+    [
+     "hurt_humanoid",
+     -4,
+     5500
+    ]
+   ]
+  },
+  {
+   "label": "敵人受傷：機械",
+   "old": [
+    [
+     "hurt_machine",
+     0.0
+    ]
+   ],
+   "new": [
+    [
+     "hurt_machine",
+     -4,
+     5500
+    ]
+   ]
+  },
+  {
+   "label": "敵人受傷：生物",
+   "old": [
+    [
+     "hurt_creature",
+     -1.0
+    ]
+   ],
+   "new": [
+    [
+     "hurt_creature",
+     -4,
+     5500
+    ]
+   ]
+  },
+  {
+   "label": "敵人死亡：人形",
+   "old": [
+    [
+     "death_humanoid",
+     10.5
+    ]
+   ],
+   "new": [
+    [
+     "death_humanoid",
+     0,
+     5500
+    ]
+   ]
+  },
+  {
+   "label": "敵人死亡：機械",
+   "old": [
+    [
+     "death_machine",
+     6.0
+    ]
+   ],
+   "new": [
+    [
+     "death_machine",
+     0,
+     5500
+    ]
+   ]
+  },
+  {
+   "label": "敵人死亡：生物",
+   "old": [
+    [
+     "death_creature",
+     8.0
+    ]
+   ],
+   "new": [
+    [
+     "death_creature",
+     0,
+     5500
+    ]
+   ]
+  },
+  {
+   "label": "爆炸（大）",
+   "old": [
+    [
+     "explosion",
+     1.0
+    ]
+   ],
+   "new": [
+    [
+     "explosion",
+     -2
+    ]
+   ]
+  },
+  {
+   "label": "爆炸（小）",
+   "old": [
+    [
+     "explosion_small",
+     1.0
+    ]
+   ],
+   "new": [
+    [
+     "explosion_small",
+     -2
+    ]
+   ]
+  }
+ ]
+}

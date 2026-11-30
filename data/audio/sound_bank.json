@@ -35,7 +35,7 @@
     "res://audio/sfx/shot_pistol_02.ogg"
    ],
    "pack": "clips_sfx",
-   "volume_db": -1.0,
+   "volume_db": 2.5,
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
@@ -72,7 +72,8 @@
      "res://audio/sfx/shot_rifle_01_x200.ogg",
      "res://audio/sfx/shot_rifle_02_x200.ogg"
     ]
-   }
+   },
+   "volume_db": 6.0
   },
   "shot_smg": {
    "files": [
@@ -81,7 +82,7 @@
     "res://audio/sfx/shot_smg_03.ogg"
    ],
    "pack": "clips_sfx",
-   "volume_db": -2.0,
+   "volume_db": 7.0,
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
@@ -130,7 +131,7 @@
     "res://audio/sfx/shot_launcher_02.ogg"
    ],
    "pack": "fs_cc0-gunshots-heavy",
-   "volume_db": 0.0,
+   "volume_db": 3.5,
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
@@ -153,7 +154,7 @@
     "res://audio/sfx/shot_railgun_02.ogg"
    ],
    "pack": "kenney_digital-audio",
-   "volume_db": 0.0,
+   "volume_db": 3.0,
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
@@ -176,7 +177,7 @@
     "res://audio/sfx/shot_laser_02.ogg"
    ],
    "pack": "kenney_sci-fi-sounds",
-   "volume_db": 9.5,
+   "volume_db": 2.0,
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
@@ -221,14 +222,16 @@
     "res://audio/sfx/shot_enemy_01.ogg"
    ],
    "pack": "clips_sfx",
-   "volume_db": -3.0
+   "volume_db": 1.5,
+   "bus": "SFXEnemy"
   },
   "shot_enemy_sniper": {
    "files": [
     "res://audio/sfx/shot_enemy_sniper_01.ogg"
    ],
    "pack": "clips_sfx",
-   "volume_db": 6.0
+   "volume_db": 2.0,
+   "bus": "SFXEnemy"
   },
   "shot_enemy_heavy": {
    "files": [
@@ -236,14 +239,16 @@
     "res://audio/sfx/shot_enemy_heavy_02.ogg"
    ],
    "pack": "clips_sfx",
-   "volume_db": 2.0
+   "volume_db": 0.0,
+   "bus": "SFXEnemy"
   },
   "shot_enemy_turret": {
    "files": [
     "res://audio/sfx/shot_enemy_turret_01.ogg"
    ],
    "pack": "oga_gunshot-sound-effect",
-   "volume_db": -3.0
+   "volume_db": -3.0,
+   "bus": "SFXEnemy"
   },
   "reload_start_pistol": {
    "files": [
@@ -605,7 +610,7 @@
     "oga_space-sound-effects",
     "oga_tiny-naval-battle-sounds-set"
    ],
-   "volume_db": 0.0
+   "volume_db": -3.0
   },
   "explosion_small": {
    "files": [
@@ -613,7 +618,7 @@
     "res://audio/sfx/explosion_small_02.ogg"
    ],
    "pack": "oga_space-sound-effects",
-   "volume_db": 2.0
+   "volume_db": -1.0
   },
   "hurt": {
    "files": [
@@ -641,14 +646,16 @@
     "res://audio/sfx/hurt_humanoid_05.ogg"
    ],
    "pack": "oga_15-vocal-male-strainhurtpainjump-sounds",
-   "volume_db": -2.0
+   "volume_db": -6.5,
+   "bus": "SFXEnemy"
   },
   "death_humanoid": {
    "files": [
     "res://audio/sfx/death_humanoid_01.ogg"
    ],
    "pack": "oga_hurt-death-sound-effect-for-character",
-   "volume_db": 0.0
+   "volume_db": -10.5,
+   "bus": "SFXEnemy"
   },
   "hurt_machine": {
    "files": [
@@ -658,15 +665,17 @@
     "res://audio/sfx/hurt_machine_04.ogg"
    ],
    "pack": "synth_hits",
-   "volume_db": 0.0,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+   "volume_db": -4.0,
+   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
+   "bus": "SFXEnemy"
   },
   "death_machine": {
    "files": [
     "res://audio/sfx/death_machine_01.ogg"
    ],
    "pack": "oga_synthesized-explosion",
-   "volume_db": 0.0
+   "volume_db": -6.0,
+   "bus": "SFXEnemy"
   },
   "hurt_creature": {
    "files": [
@@ -676,7 +685,8 @@
     "res://audio/sfx/hurt_creature_04.ogg"
    ],
    "pack": "oga_16-monster-growls",
-   "volume_db": -2.0
+   "volume_db": -5.0,
+   "bus": "SFXEnemy"
   },
   "death_creature": {
    "files": [
@@ -689,7 +699,8 @@
     "oga_16-monster-growls",
     "oga_80-cc0-creature-sfx"
    ],
-   "volume_db": 0.0
+   "volume_db": -8.0,
+   "bus": "SFXEnemy"
   },
   "parry": {
    "files": [
@@ -930,14 +941,16 @@
     "res://audio/sfx/growl_03.ogg"
    ],
    "pack": "oga_dog-snarl-grunt-grumble",
-   "volume_db": -2.0
+   "volume_db": -2.0,
+   "bus": "SFXEnemy"
   },
   "zap": {
    "files": [
     "res://audio/sfx/zap_01.ogg"
    ],
    "pack": "oga_electricity-game-sound-pack",
-   "volume_db": -2.0
+   "volume_db": -2.0,
+   "bus": "SFXEnemy"
   },
   "rattle": {
    "files": [
@@ -954,7 +967,8 @@
    "pack": [
     "oga_80-cc0-creature-sfx",
     "oga_crunchy-bite"
-   ]
+   ],
+   "bus": "SFXEnemy"
   },
   "thunder": {
    "files": [

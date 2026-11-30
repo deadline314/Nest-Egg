@@ -366,6 +366,7 @@ func _ready() -> void:
 		_voice_end_msec.append(0)
 		_voice_sound.append(&"")
 		_voice_choke.append(null)
+	_ensure_mix_buses()
 	_build_streams()
 	load_events()
 
@@ -565,6 +566,8 @@ func _play_voice(id: StringName, volume_db: float, pitch: float, priority: int, 
 		_voice_choke[index] = null
 	_voice_sound[index] = id
 	player.stream = stream
+	var bus := _bank.bus(id)
+	player.bus = bus if bus != &"" and AudioServer.get_bus_index(bus) >= 0 else BUS
 	_voice_priority[index] = priority
 	_voice_base_db[index] = volume_db
 	_voice_end_msec[index] = now + int(stream.get_length() * 1000.0 / maxf(0.1, pitch))
@@ -807,6 +810,38 @@ func _process(_delta: float) -> void:
 	for i in _players.size():
 		if _players[i].playing and _voice_priority[i] < _duck_priority:
 			_players[i].volume_db = _voice_base_db[i] + _duck_db
+
+
+# ---------------------------------------------------------------------------
+# 混音匯流排（data/audio/mix.json，BG-111）：例如敵人的聲音走一條送進 SFX、加低通的子匯流排，聽起來在「後面」。
+# 音效庫的 bus 欄位決定哪個音效走哪一條；匯流排只建立一次，資料錯誤記錄後略過那一條（那些音效退回 SFX）。
+# ---------------------------------------------------------------------------
+
+const MIX_PATH := "res://data/audio/mix.json"
+
+
+func _ensure_mix_buses() -> void:
+	var json: JSON = load(MIX_PATH) as JSON if ResourceLoader.exists(MIX_PATH) else null
+	if json == null or typeof(json.data) != TYPE_DICTIONARY or typeof((json.data as Dictionary).get("buses")) != TYPE_DICTIONARY:
+		_report_once("mix", "[Sfx] 讀不了混音資料：%s（需要 buses 字典），所有音效走 SFX" % MIX_PATH)
+		return
+	for name: String in ((json.data as Dictionary)["buses"] as Dictionary).keys():
+		var def: Variant = json.data["buses"][name]
+		var send := StringName(str((def as Dictionary).get("send", BUS))) if typeof(def) == TYPE_DICTIONARY else &""
+		if send == &"" or AudioServer.get_bus_index(send) < 0:
+			_report_once("mix:" + name, "[Sfx] %s 的匯流排「%s」要送到存在的匯流排（%s），略過" % [MIX_PATH, name, send])
+			continue
+		if AudioServer.get_bus_index(StringName(name)) >= 0:
+			continue
+		AudioServer.add_bus()
+		var index := AudioServer.bus_count - 1
+		AudioServer.set_bus_name(index, StringName(name))
+		AudioServer.set_bus_send(index, send)
+		AudioServer.set_bus_volume_db(index, float((def as Dictionary).get("volume_db", 0.0)))
+		if float((def as Dictionary).get("lowpass_hz", 0.0)) > 0.0:
+			var filter := AudioEffectLowPassFilter.new()
+			filter.cutoff_hz = float(def["lowpass_hz"])
+			AudioServer.add_bus_effect(index, filter)
 
 
 func _report_once(key: String, message: String, as_error := true) -> void:

@@ -515,6 +515,17 @@ func _test_ui_sounds() -> void:
 		allowed += 1 if UiSound.play(&"ui_cursor") else 0
 	check(allowed == 2, "rapid cursor moves are capped by the data limit (%d of 6 played)" % allowed)
 	check(not UiSound.play(&"test_no_such_ui_event"), "a missing ui event stays silent without failing")
+	# 戰鬥混音（BG-111）：敵人的槍聲與叫聲走加了低通的敵人匯流排，玩家的槍聲留在 SFX。
+	var enemy_bus := AudioServer.get_bus_index(&"SFXEnemy")
+	check(enemy_bus >= 0 and AudioServer.get_bus_send(enemy_bus) == &"SFX" and AudioServer.get_bus_effect(enemy_bus, 0) is AudioEffectLowPassFilter, "the enemy bus sends to SFX through a low-pass filter")
+	check(Sfx.bank().bus(&"shot_enemy") == &"SFXEnemy" and Sfx.bank().bus(&"death_humanoid") == &"SFXEnemy" and Sfx.bank().bus(&"shot_rifle") == &"", "enemy shots and voices use the enemy bus, the player's guns do not")
+	Sfx.stop_all()
+	Sfx.play(&"shot_enemy", -10.0, 0.0)
+	var enemy_voice := false
+	for player in Sfx._players:
+		enemy_voice = enemy_voice or (player.playing and player.bus == &"SFXEnemy")
+	check(enemy_voice, "an enemy shot actually plays on the enemy bus")
+	Sfx.stop_all()
 	Sfx.sound_played.disconnect(listen)
 	Sfx._limit_times.clear()
 

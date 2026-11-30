@@ -1,0 +1,11 @@
+{
+ "_說明": "戰鬥混音的匯流排（BG-111）：名稱 → {send 送到哪條匯流排, lowpass_hz 低通（0＝不加）, volume_db}。音效庫（sound_bank.json）的 bus 欄位決定哪個音效走哪一條；沒寫的走 SFX。層級與量測見 design/16-audio/COMBAT_MIX.md。",
+ "buses": {
+  "SFXEnemy": {
+   "send": "SFX",
+   "lowpass_hz": 5500,
+   "volume_db": 0.0,
+   "_說明": "敵人的槍聲、叫聲：低通 5.5 kHz，比玩家自己的槍聲暗、退到後面，一聽就知道不是自己開的槍"
+  }
+ }
+}

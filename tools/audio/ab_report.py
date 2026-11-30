@@ -2,7 +2,7 @@
 
 用法：python tools/audio/ab_report.py <對照設定.json> --out <圖.png> [--title 標題]
 
-對照設定是一個清單，每一項 {"label": 名稱, "old": [層...], "new": [層...]}；層是 [音效 id, 分貝]（遊戲裡那一層的音量增減，
+對照設定是一個清單，每一項 {"label": 名稱, "old": [層...], "new": [層...]}；層是 [音效 id, 分貝]（可加第三個值：匯流排的低通 Hz）（遊戲裡那一層的音量增減，
 例如聲音事件的 volume_db 加上呼叫端的音量），舊的層從 tools/sound_lab/compare/<folder>/ 讀（index.json 記檔案與當時音效庫的音量），
 新的層從 data/audio/sound_bank.json 讀。每一層取第一個變體，依各自的音量疊成遊戲裡實際響的那一聲再量。
 響度列兩種：「有聲部分的 RMS」（加工工具用的尺）與「最大瞬時響度」（EBU R128 的 M，400 毫秒窗、K 加權，比較接近人耳，
@@ -37,9 +37,13 @@ def font(size: int) -> ImageFont.ImageFont:
 
 def mix(layers: list, lookup) -> np.ndarray:
     parts = []
-    for sound_id, gain_db in layers:
+    for layer in layers:
+        sound_id, gain_db = layer[0], layer[1]
         path, bank_db = lookup(sound_id)
-        parts.append(lib.decode(path) * lib.from_db(bank_db + float(gain_db)))
+        x = lib.decode(path) * lib.from_db(bank_db + float(gain_db))
+        if len(layer) > 2 and float(layer[2]) > 0:  # 第三個值：走的匯流排有低通（Hz），量測時一起套
+            x = lib.filter_band(x, lowpass=float(layer[2]))
+        parts.append(x)
     if not parts:
         return np.zeros(1, dtype=np.float32)
     out = np.zeros(max(len(p) for p in parts), dtype=np.float32)
@@ -105,11 +109,14 @@ def main() -> int:
     parser.add_argument("--json", type=Path, help="另存每組的數字（新舊對齊與票上的表用）")
     args = parser.parse_args()
     cfg = json.loads(args.config.read_text(encoding="utf-8"))
-    folder = COMPARE / cfg.get("folder", "hit_old")
-    index = json.loads((folder / "index.json").read_text(encoding="utf-8"))
+    # folder 為 null：舊的也從音效庫讀（只改音量、不換檔的調整，舊的層用當時的音量增減表示）。
+    folder = COMPARE / cfg["folder"] if cfg.get("folder", "hit_old") else None
+    index = json.loads((folder / "index.json").read_text(encoding="utf-8")) if folder else {}
     bank = json.loads(BANK.read_text(encoding="utf-8"))["sounds"]
 
     def old_lookup(sid):
+        if folder is None:
+            return new_lookup(sid)
         entry = index[sid]
         return folder / entry["files"][0], float(entry.get("volume_db", 0.0))
 
