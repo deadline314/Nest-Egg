@@ -422,10 +422,10 @@
    ["ch2_t_s13_cabinet_03","上面每天改，我拿得到的也是抄本。你想問原來怎麼算，就上去問。","上は毎日書き換えてる。手元にあるのも写しだけだ。元の計算方法を知りたいなら、上に直接聞きな。","Upstairs changes it every day, and all I get are copies. If you want to know how it was calculated, go ask them up there.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s13_fall": [
-   ["ch2_t_s13_fall_01","鷺姐，你先別起來，讓我看看傷在哪裡。","鷺さん、まだ起きないで。どこをやられたか見せて。","Egret, don't get up yet. Let me see where you're hurt.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s13_fall_02","這下茶又要重泡了。","これはまた、お茶を淹れ直しだね。","Looks like the tea needs brewing over again.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s13_fall_03","她的復原點在市集亭子，先把門口清出來，有人來接。","復元地点は市場の東屋だ。まず入口を空けておいて。迎えが来る。","Her restoration point is the market pavilion. Clear the entrance first. Someone will come to pick her up.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s13_fall_04","她的傘也帶上，兩根骨都斷了。","傘も持っていって。骨が二本とも折れてる。","Take her umbrella too. Both of its ribs are broken.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch2_t_s13_fall_01","鷺姐，你先別起來，讓我看看傷在哪裡。","鷺さん、まだ起きないで。どこをやられたか見せて。","Egret, don't get up yet. Let me see where you're hurt.",{"emotion":"tense","intensity":2,"volume":"soft","pace":"fast","contour":"statement","note":"壓低聲音，手不知道該放哪"}],
+   ["ch2_t_s13_fall_02","這下茶又要重泡了。","これはまた、お茶を淹れ直しだね。","Looks like the tea needs brewing over again.",{"emotion":"warm","intensity":1,"volume":"whisper","pace":"slow","contour":"statement","note":"氣聲、帶一點笑；說完就沒力氣了"}],
+   ["ch2_t_s13_fall_03","她的復原點在市集亭子，先把門口清出來，有人來接。","復元地点は市場の東屋だ。まず入口を空けておいて。迎えが来る。","Her restoration point is the market pavilion. Clear the entrance first. Someone will come to pick her up.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"照流程講，像在報路線；這份平常要讓人不舒服"}],
+   ["ch2_t_s13_fall_04","她的傘也帶上，兩根骨都斷了。","傘も持っていって。骨が二本とも折れてる。","Take her umbrella too. Both of its ribs are broken.",{"emotion":"tired","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"遞傘時說，不看灰衣人的臉"}]
   ],
   "ch2_t_s14_return": [
    ["ch2_t_s14_return_01","歡迎回來。","おかえりなさい。","Welcome back.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
