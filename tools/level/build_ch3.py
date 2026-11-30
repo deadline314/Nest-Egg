@@ -536,6 +536,9 @@ def build_pump():
     a = kit._v2_area(_build_pump_v1())
     a.trigger(7, "ch3_b_c02_upper_route")
     a.put(37, 35, DECOY_RADIO)   # 誘餌收音機（NE-406）：引開下槽的巡檢，再從上橋繞過
+    # 第三章的維修切割光束（玩法線 NE-433）：上橋的維修推車，乾的那一層，排水前就拿得到。字元只在這裡用（MAP_GLYPHS.md）。
+    kit.RES['⥤'] = 'res://data/weapon_grants/ch3_laser.tres'
+    a.put(40, 28, '⥤')
     # 故事小擺設（畫面線 BG-80，scene_props/common；位置照 tools/scenarios/story_props_scenario.gd 的 PLACEMENTS）
     a.prop('common__taped_duty_roster', 74, y=35, dx=2, dy=-40, support='prop',
            support_id='sluice_hall__maintenance_locker', support_x=74, support_dy=17)
