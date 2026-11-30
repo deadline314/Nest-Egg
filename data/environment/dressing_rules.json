@@ -186,6 +186,7 @@
   "rain_chase_alley": "street",
   "sunlit_district": "street",
   "harbor_plaza": "street",
+  "night_harbor": "street",
   "pawnshop_front": "shop",
   "radio_workbench": "shop",
   "pawnshop_kitchen": "home",
@@ -371,6 +372,7 @@
    "basement_door__caged_bulb": "地下室門口的罩燈"
   },
   "street": {
+   "neon_market__debt_desk": "收帳人在路障擺的收帳桌（第一章街道）",
    "anchor_phone_booth__phone_booth": "電話亭（存檔點）"
   },
   "plaza": {
@@ -568,6 +570,8 @@
   "harbor_plaza__plaza_screen": "screen",
   "harbor_plaza__queue_barriers": "barrier",
   "harbor_street__fish_cart": "vehicle",
+  "harbor_street__chained_stall": "structure",
+  "night_harbor__anchor_chain_pile": "floor_item",
   "harbor_street__parked_scooter": "vehicle",
   "harbor_street__pole_wire_knot": "pole",
   "harbor_street__rebirth_billboard": "screen",
