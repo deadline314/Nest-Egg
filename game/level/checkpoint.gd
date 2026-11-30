@@ -53,6 +53,9 @@ const CAPTION_NOTICE := 3.2
 const FILL_PORTION := 0.45
 
 var activated := false
+## 要這個旗標成立才通電、可以撥號（NE-461：頭目後面的亭子在頭目倒下前不能用）；空字串＝一直可用。
+## 沒通電的亭子沒有燈、招牌暗著、不出提示；旗標在這一趟成立時當場亮起。
+var requires_flag: StringName = &""
 
 var _time := 0.0
 var _light: PointLight2D
@@ -134,7 +137,14 @@ func preview_available() -> bool:
 	return false
 
 
+## 這座亭子現在有沒有通電（requires_flag 成立或沒設）。
+func is_powered() -> bool:
+	return requires_flag == &"" or GameState.has_flag(requires_flag)
+
+
 func interaction_available() -> bool:
+	if not is_powered():
+		return false
 	var player := _player_ref.get_ref() as Player if _player_ref != null else null
 	return _player_in_range and _call_t < 0.0 and not get_tree().paused and not GameplayLock.is_locked() \
 			and is_instance_valid(player) and player.state == Player.State.NORMAL and not player.is_dead() and player.is_on_floor()
@@ -142,7 +152,7 @@ func interaction_available() -> bool:
 
 ## 開始通話（按互動鍵時呼叫；測試也直接呼叫）。成功回傳 true。
 func start_call(player: Player) -> bool:
-	if player == null or _call_t >= 0.0 or GameplayLock.is_locked() or get_tree().paused:
+	if player == null or _call_t >= 0.0 or GameplayLock.is_locked() or get_tree().paused or not is_powered():
 		return false
 	var face := 1 if global_position.x >= player.global_position.x else -1
 	if not player.begin_phone_call(face):
@@ -305,6 +315,7 @@ func _apply_state() -> void:
 func _update_light() -> void:
 	if _light == null:
 		return
+	_light.visible = is_powered()
 	var energy := 0.9 if activated else 0.28 + 0.06 * sin(_time * 3.1) + (0.06 if fmod(_time, 3.7) < 0.08 else 0.0)
 	if _call_t >= 0.0:
 		energy = 1.2 + 0.25 * sin(_time * 14.0)
@@ -324,10 +335,11 @@ func _update_light() -> void:
 func _draw() -> void:
 	var half := WIDTH * 0.5
 	var lit := activated or _call_t >= 0.0
+	var powered := is_powered()
 	var accent := Palette.CYAN if lit else Palette.CYAN_DIM
 	var pulse := 0.5 + 0.5 * sin(_time * 4.0)
-	# 內部的光：從上往下漸淡的青色，已啟動較亮。
-	var inner_alpha := (0.5 + 0.12 * pulse) if lit else 0.2 + 0.04 * sin(_time * 3.1)
+	# 內部的光：從上往下漸淡的青色，已啟動較亮；沒通電時只剩一點反光。
+	var inner_alpha := (0.5 + 0.12 * pulse) if lit else (0.2 + 0.04 * sin(_time * 3.1) if powered else 0.06)
 	var inner_top := Color(accent.r, accent.g, accent.b, inner_alpha)
 	var inner_bottom := Color(accent.r, accent.g, accent.b, inner_alpha * 0.25)
 	var glass := _rounded(Rect2(-half + 3.0, GLASS_TOP, WIDTH - 6.0, -GLASS_TOP - 5.0), 3.0)
@@ -366,6 +378,8 @@ func _draw() -> void:
 	draw_polyline(PackedVector2Array([roof[0], roof[1], roof[2], roof[3], roof[4], roof[5], roof[0]]), frame_edge, 0.8)
 	# 招牌：發光的小方窗，裡面一支話筒的剪影；重生時閃動。
 	var sign_color := LightKit.glow(accent, 1.6 + 0.3 * pulse) if lit else Color(accent.r, accent.g, accent.b, 0.55 + 0.2 * sin(_time * 3.1))
+	if not powered:
+		sign_color = Color(0.22, 0.26, 0.32, 0.9)
 	if _rebirth > 0.0 and int(_time * 10.0) % 2 == 0:
 		sign_color = LightKit.glow(Palette.WHITE, 1.8)
 	var sign_box := _rounded(Rect2(-9.0, -HEIGHT + 4.0, 18.0, 7.0), 2.0)
@@ -388,6 +402,30 @@ func _draw_confirm(k: float) -> void:
 	var fade := 1.0 - smoothstep(0.75, 1.0, k)
 	var check := Color(LightKit.glow(Palette.WHITE, 1.6), fade)
 	draw_polyline(PackedVector2Array([Vector2(-3.0, -HEIGHT + 7.6), Vector2(-0.8, -HEIGHT + 9.4), Vector2(3.6, -HEIGHT + 5.6)]), check, 1.2)
+
+
+## 地圖 JSON 的 locked_checkpoints（[{"cell": [欄, 列], "flag": 旗標}, ...]）：回傳 {腳底座標: 旗標}。
+## 格式不對、或那一格沒有電話亭的那一筆記錄是哪一筆後略過（那座亭子照常可用）。
+static func locks_from_layout(value: Variant, layout: LevelLayout, where: String) -> Dictionary:
+	var locks := {}
+	if value == null:
+		return locks
+	if not value is Array:
+		push_error("[Checkpoint] %s 的 locked_checkpoints 不是清單，略過" % where)
+		return locks
+	for index in (value as Array).size():
+		var entry: Variant = value[index]
+		var cell: Variant = entry.get("cell") if entry is Dictionary else null
+		var flag: Variant = entry.get("flag") if entry is Dictionary else null
+		if not (cell is Array and (cell as Array).size() == 2 and flag is String and not (flag as String).is_empty()):
+			push_error("[Checkpoint] %s 的 locked_checkpoints 第 %d 筆要有 cell（[欄, 列]）與 flag，略過" % [where, index])
+			continue
+		var feet := layout.cell_to_feet(int(cell[0]), int(cell[1]))
+		if not layout.checkpoints.has(feet):
+			push_error("[Checkpoint] %s 的 locked_checkpoints 第 %d 筆 %s 那一格沒有電話亭，略過" % [where, index, cell])
+			continue
+		locks[feet] = StringName(flag)
+	return locks
 
 
 static func frame_edge_color() -> Color:

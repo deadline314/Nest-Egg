@@ -27,6 +27,11 @@
 6. **場地是招式的一部分**：高低平台、掩體、可投擲物與油桶（NE-254）都要有用途；不鎖場的頭目要讓逃跑是合理的選擇。
 7. **資料描述**：招式、預兆、冷卻、階段門檻、部位、距離帶與習慣全部寫在 `data/bosses/<頭目 id>.json`。程式提供「招式種類」（衝刺撲咬、點射、地面震波、標記轟炸、跳壓…），新頭目用資料組合招式種類；只有真正新的動作才加新的種類。
 8. **死亡後狀態保留**：持久世界的頭目，損失的血量照 `persists_damage` 保留；階段由血量推得，所以斷掉的零件、斷掉的鍊子也跟著保留，不另外存。
+9. **頭目戰前的存檔點（NE-461）**：死在頭目手上，要從場地外的電話亭醒來，走一小段（目標 10 秒內、上限 30 秒）才進場地，路上先看到頭目還睡在那裡。三條硬規則由 `BossRespawnAudit`（`BossRespawnSuite`）對戰役每一場頭目檢查：
+   - 場地入口之前有電話亭：同一區、玩家進來那一側、頭目注意範圍外；這一區沒有，就看從玩家那一側通進這一區的區域。
+   - 頭目的注意範圍（醒來距離、索敵、出手距離、鍊子地盤取最大）裡不放可以撥號的電話亭。死亡時登記「最近的電話亭」、復原點失效時的退路都只挑通電的亭子（`Level._nearest_open_checkpoint`）。
+   - 頭目後面的電話亭在頭目倒下前沒通電：地圖 JSON 的 `locked_checkpoints` 用頭目倒下的旗標鎖住（`MAP_GLYPHS.md`）。
+   參考：Elden Ring 在頭目房門外放瑪莉卡楔石，死後不用長途折返（GamesRadar 訪談，https://www.gamesradar.com/elden-ring-bosses-wont-require-a-trek-to-get-back-to ）；Silksong 的長折返被評為只是懲罰（PC Gamer，https://www.pcgamer.com/games/action/i-thought-we-moved-on-from-hellish-boss-runbacks-but-silksong-is-here-to-remind-us-what-its-like-to-be-kicked-while-youre-down ）。
 
 頭目血條的刻度讀取本場有效的轉階門檻。看門狗標出 60% 和 30%，阿勇在復原後標出維修暫停閂的實際門檻，制伏進度只顯示剩餘量。守門人的穩定度維持 50% 刻度，早期戰鬥使用原有的半血刻度。
 

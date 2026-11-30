@@ -854,6 +854,9 @@ def build_warehouse_full():
     # 前廳（看門狗廳）x=1～72
     a.stand(3, 'O')
     a.stand(4, 'P')
+    # 頭目前的電話亭（NE-461）：進門就在旁邊。死在看門狗手上從這裡醒來，走過已清空的前廳約 4 秒就看得到牠睡在狗屋；
+    # 離牠 53 格（醒來距離 16 格）。第 5 欄是離貨櫃頂槍手剛好 18 格的位置，再往右就違反「電話亭周圍 18 格不放敵人」。
+    a.stand(5, 'C')
     a.hint(7, '大廳深處有看門狗。你死了，牠身上的傷也不會好。')
     a.trigger(10, 'ch1_g07_dog')
     a.stand(9, 'i')
@@ -1801,6 +1804,12 @@ def build_warehouse_pair():
                                 ('gate_b',112,48,'flood_b'),('gate_c',133,48,'flood_c')]:
         front.route_gate(name, (x,x,y-9,y), mechanism=channel)
     front.route_platform('flood_raft', (118,128,49,49), mechanism='flood_c')
+    # 隔牆後的電話亭（B2，閘門廳入口）在看門狗倒下前沒通電（NE-461）：第一次死亡登記最近的亭子時不會挑到頭目後面那座。
+    gate_x = 73
+    front.map_extra = getattr(front, 'map_extra', {})
+    front.map_extra['locked_checkpoints'] = [{'cell': [x, y], 'flag': 'watchdog_defeated'}
+                                             for y in range(front.h) for x in range(gate_x + 1, front.w) if front.grid.at(x, y) == 'C']
+    assert front.map_extra['locked_checkpoints'], 'warehouse: the gate-hall booth behind the watchdog partition is missing'
     back.hint(46, '拿到盤後，在空中再按一次 {jump} 跳上高台。掉下來也沒關係，這裡可以重跳。', row=20)
     return front, back
 

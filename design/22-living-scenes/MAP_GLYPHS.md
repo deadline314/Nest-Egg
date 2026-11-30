@@ -53,4 +53,5 @@
 
 - `interior_backs: [[x0, x1, y0, y1], ...]`（格座標、含兩端）：挖進實心地形的小房間背景畫成室內牆，不透出街景（畫面線 BG-85）。第一章港區街道路障高台裡的秘密房 `[176, 181, 49, 51]`（NE-458）。
 - `staged_enemies`：見上一節。
+- `locked_checkpoints: [{"cell": [欄, 列], "flag": "<旗標>"}]`：那一格的電話亭要等旗標成立才通電、可以撥號，沒成立前暗著、沒有提示，死亡登記「最近的電話亭」也不會挑它（NE-461）。用在頭目後面的亭子，旗標用頭目倒下的旗標；第一章碼頭倉庫隔牆後的亭子 `[77, 48]` 等 `watchdog_defeated`。規則與自動檢查見 `design/15-combat-feel/BOSS_FIGHTS.md`「頭目戰前的存檔點」。
 - `water_zones`：可升降的區域水位，欄位見 `LEVEL_VARIETY.md`「water_zones 欄位」。

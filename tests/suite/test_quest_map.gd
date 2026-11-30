@@ -1334,12 +1334,15 @@ func _test_checkpoint_marker(screen: QuestMapScreen) -> void:
 	screen.state.reveal(WAREHOUSE, [marker["cell"]])
 	GameState.has_checkpoint = false
 	screen._jump_to_map(WAREHOUSE)
+	# 看的是這一座亭子：把地圖移到它上面（門口的亭子在寬地圖的左緣，預設視野看不到，NE-461）。
+	var focus := Vector2(marker["cell"])
+	screen._build(true, 1.0, focus)
 	await _ui_frames(4)
 	var button := _find_map_marker(screen._canvas, KEY_FORMAT % index)
 	check(button != null and button.text == "◇", "an unused warehouse booth appears as an outline")
 	screen.state.activate(WAREHOUSE, origin, layout.tile_size)
 	check(screen.state.used_checkpoint(WAREHOUSE, origin, layout.tile_size), "booth reading uses the exact existing backup key")
-	screen._build()
+	screen._build(true, 1.0, focus)
 	await _ui_frames(4)
 	button = _find_map_marker(screen._canvas, KEY_FORMAT % index)
 	check(button != null and button.text == "◆" and button.tooltip_text == "你曾在這裡備份。",
@@ -1347,7 +1350,7 @@ func _test_checkpoint_marker(screen: QuestMapScreen) -> void:
 	GameState.has_checkpoint = true
 	GameState.checkpoint_level_path = WAREHOUSE
 	GameState.checkpoint_position = origin
-	screen._build()
+	screen._build(true, 1.0, focus)
 	await _ui_frames(4)
 	button = _find_map_marker(screen._canvas, KEY_FORMAT % index)
 	check(button != null and button.tooltip_text == "最後一次備份在這裡。",

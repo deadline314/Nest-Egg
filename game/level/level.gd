@@ -95,6 +95,8 @@ var _entry_portal: StringName = &""
 var _revisit := false
 ## 這次建立是不是從檢查點重生（沒有穿過出入口、且檢查點在這個區域）。
 var _from_checkpoint := false
+## 頭目倒下前不能用的電話亭：{腳底座標: 旗標}（地圖 JSON 的 locked_checkpoints，NE-461）。
+var _checkpoint_locks := {}
 ## 本區域這一輪的狀態（GameState.area_state 的參考；非持久世界為空字典）。
 var _area: Dictionary = {}
 var _layout_revision := 1
@@ -657,9 +659,11 @@ func _spawn_static_entities() -> void:
 		var fence := LaserFence.new()
 		fence.setup(_layout.cells_to_pixels(_layout.laser_rects[i]), i * 0.7)
 		_entities.add_child(fence)
+	_checkpoint_locks = Checkpoint.locks_from_layout(data.load_layout_value("locked_checkpoints"), _layout, "%s（%s）" % [data.id, data.layout_path])
 	for pos in _layout.checkpoints:
 		var checkpoint := Checkpoint.new()
 		checkpoint.position = pos
+		checkpoint.requires_flag = _checkpoint_locks.get(pos, &"")
 		_entities.add_child(checkpoint)
 	for pos in _layout.health_pickups:
 		var key := "health@%d,%d" % [int(pos.x), int(pos.y)]
@@ -1533,11 +1537,19 @@ func _checked_checkpoint_position() -> Vector2:
 	if saved != Vector2.ZERO and _resume_position_valid(saved):
 		return saved
 	push_error("[Level] %s 的復原點位置無效（%s，地圖範圍 %s），改用最近的電話亭或起點" % [data.id, saved, bounds])
-	if _layout.checkpoints.is_empty():
-		return _layout.player_start
-	var best := _layout.checkpoints[0]
+	var best := _nearest_open_checkpoint(saved.x)
+	return best if best.x >= 0.0 else _layout.player_start
+
+
+## 離 x 最近、現在可以用的電話亭（頭目倒下前鎖著的不算，NE-461）；沒有回傳 (-1, -1)。
+## 死亡重生、首次死亡登記、復原點失效時的退路都經過這裡，所以「重生不會落在還沒打倒的頭目後面」只在這裡管。
+func _nearest_open_checkpoint(x: float) -> Vector2:
+	var best := Vector2(-1, -1)
 	for pos in _layout.checkpoints:
-		if absf(pos.x - saved.x) < absf(best.x - saved.x):
+		var flag: StringName = _checkpoint_locks.get(pos, &"")
+		if flag != &"" and not GameState.has_flag(flag):
+			continue
+		if best.x < 0.0 or absf(pos.x - x) < absf(best.x - x):
 			best = pos
 	return best
 
@@ -1687,10 +1699,10 @@ func _register_nearest_checkpoint() -> bool:
 		push_error("[Level] %s 沒有電話亭可登記復原點（%s），重生會退回區域起點" % [data.id, data.layout_path])
 		return false
 	var from := player.global_position if is_instance_valid(player) else _layout.player_start
-	var best := _layout.checkpoints[0]
-	for pos in _layout.checkpoints:
-		if absf(pos.x - from.x) < absf(best.x - from.x):
-			best = pos
+	var best := _nearest_open_checkpoint(from.x)
+	if best.x < 0.0:
+		push_error("[Level] %s 的電話亭都還鎖著（%s），重生會退回區域起點" % [data.id, data.layout_path])
+		return false
 	var snapshot := player.checkpoint_snapshot() if is_instance_valid(player) else GameState.checkpoint_loadout
 	GameState.set_checkpoint(best, snapshot, {}, Progression.snapshot())
 	return true
