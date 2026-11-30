@@ -419,7 +419,7 @@ def _clinic(source: ProductionSource):
         ("rin", "我只對同一批的數字。")), opening=True),
         *_clinic_review_handoff(),
         *beats(("zhi", "報表在桌上，輪班表在工作廊，名冊在門邊閱覽櫃。三份都用編號，日期要一起對。"),
-               ("label", "核閱異議處理報酬一百八十信用點，由診所公開查核帳支付，三份證據確認後結算。"))],
+               ("label", "核閱異議處理報酬180信用點，由診所公開查核帳支付，三份證據確認後結算。"))],
         when=all_of(negate(access), item("ch2_clinic_index")), mode="animated",
         completion=(set_flag("ch3_clinic_access"), grant("ch3_review_slip")), next_scene="ch3_t_c04_after")
     source.add("ch3_t_c04_after", "C04", steps=_clinic_staged((("zhi", "有問題拿編號來問，我能解釋轉介欄。有人正在休息，裡面的門今天不開。"),)),
@@ -438,7 +438,7 @@ def _clinic(source: ProductionSource):
 
     source.add("ch3_t_c05_locked", "C05", (("label", "閱覽的資料要先到芷姐的櫃檯取核閱號。"),), when=negate(access))
     source.add("ch3_t_c05_report", "C05", (
-        ("label", "月報十七：觀察期一到三十日，同批錨人一百名，編號R17-001到R17-100。"),
+        ("label", "月報十七：觀察期一到三十日，同批錨人100名，編號R17-001到R17-100。"),
         ("label", "公開結論：達持續護理標準三名，公開耗損比例百分之三。"),
         ("lamp", "先看頁尾，大字那一格之外還有註記。"),
         ("label", "頁尾註記：另有八個編號列為轉存，不計入護理人數。"),
@@ -451,26 +451,26 @@ def _clinic(source: ProductionSource):
             _opt("leave", "先放回桌上。", None, "之後可以再來。")))
     source.add("ch3_t_c05_saved", "C05", (("rin", "公開頁存好了，三那一格先不算數。"),),
                mode="animated", completion=(set_flag("ch3_public_report_taken"), grant("ch3_report_p17")))
-    source.add("ch3_t_c05_revisit", "C05", (("label", "公開報表P17：同批一百名，公開三名，八個編號列轉存。副本已存。"),), when=report)
+    source.add("ch3_t_c05_revisit", "C05", (("label", "公開報表P17：同批100名，公開3名，8個編號列轉存。副本已存。"),), when=report)
 
     source.add("ch3_t_c06_board", "C06", (
         ("label", "護理表N17：月報十七同批，三十日白班與晚班的追蹤，統計單位是不同編號的人。"),
-        ("label", "白班有十一個編號：R17-001、004、009，加上轉存的那八個。"),
+        ("label", "白班有11個編號：R17-001、004、009，加上轉存的那8個。"),
         ("rin", "公開頁算了三個人，還有八個被轉存。"),
-        ("label", "晚班也是同樣十一個編號。交班檢視共二十二次，十一名在三十日仍需持續護理。"),
+        ("label", "晚班也是同樣11個編號。交班檢視共22次，11名在三十日仍需持續護理。"),
         ("lamp", "用編號把重複的去掉，再看轉出去那八個是不是還算在這個月。")),
         when=all_of(access, negate(roster)), options=(
-            _opt("eleven", "照不同編號計：十一名。", "ch3_t_c06_saved", "兩班重複的編號只算一次。"),
-            _opt("twentytwo", "照兩班加總：二十二名。", "ch3_t_c06_wrong", "把每一次交班都算成一個人。"),
+            _opt("eleven", "照不同編號計：11名。", "ch3_t_c06_saved", "兩班重複的編號只算一次。"),
+            _opt("twentytwo", "照兩班加總：22名。", "ch3_t_c06_wrong", "把每一次交班都算成一個人。"),
             _opt("leave", "先離開輪班表。", None, "之後可以再來。")))
-    source.add("ch3_t_c06_wrong", "C06", (("label", "同一編號出現在兩班，請計不同編號。目前是十一名，再選一次。"),),
+    source.add("ch3_t_c06_wrong", "C06", (("label", "同一編號出現在兩班，請計不同編號。目前是11名，再選一次。"),),
                mode="animated", next_scene="ch3_t_c06_board")
     source.add("ch3_t_c06_saved", "C06", (("rin", "兩班各十一筆，二十二次不是二十二個人。"),),
                mode="animated", completion=(set_flag("ch3_nursing_roster_taken"), grant("ch3_roster_n17")))
-    source.add("ch3_t_c06_revisit", "C06", (("label", "輪班表N17：十一個不同編號，兩班合計二十二次。副本已存。"),), when=roster)
+    source.add("ch3_t_c06_revisit", "C06", (("label", "輪班表N17：11個不同編號，兩班合計22次。副本已存。"),), when=roster)
 
     source.add("ch3_t_c07_register", "C07", (
-        ("label", "名冊T17：母群是一日建檔的同批一百名，換院不移出本月母群。"),
+        ("label", "名冊T17：母群是一日建檔的同批100名，換院不移出本月母群。"),
         ("label", "本站持續護理三名。轉介仍追蹤八名，月底仍達持續護理標準。"),
         ("rin", "報表說不計，名冊卻寫還在追蹤。"),
         ("label", "轉介完成只代表院區轉介，不是治癒，也不是中止記憶耗損。"),
@@ -483,7 +483,7 @@ def _clinic(source: ProductionSource):
                mode="animated", next_scene="ch3_t_c07_register")
     source.add("ch3_t_c07_saved", "C07", (("rin", "八個人還在同一批，名冊我存下來了。"),),
                mode="animated", completion=(set_flag("ch3_followup_register_taken"), grant("ch3_register_t17")))
-    source.add("ch3_t_c07_revisit", "C07", (("label", "名冊T17：母群一百名，轉介仍追蹤八名。副本已存。"),), when=register)
+    source.add("ch3_t_c07_revisit", "C07", (("label", "名冊T17：母群100名，轉介仍追蹤8名。副本已存。"),), when=register)
 
     # C08：三份都在手上才能核對；缺哪一份就說去哪裡補。
     pending = negate(reconciled)
@@ -496,19 +496,19 @@ def _clinic(source: ProductionSource):
     have_all = all_of(access, report, roster, register, pending)
     source.add("ch3_t_c08_population", "C08", (("label", "第一處：同一批還在母群裡的有幾名？"),),
                when=have_all, options=(
-                   _opt("hundred", "照名冊：換病房不算移出，同一批還是一百名。", "ch3_t_c08_nursing", "對照報表頁尾的排除註記。"),
-                   _opt("ninetytwo", "把轉存的八名從同一批扣掉：九十二名。", "ch3_t_c08_population_wrong", "照公開頁的算法。"),
+                   _opt("hundred", "照名冊：換病房不算移出，同一批還是100名。", "ch3_t_c08_nursing", "對照報表頁尾的排除註記。"),
+                   _opt("ninetytwo", "把轉存的8名從同一批扣掉：92名。", "ch3_t_c08_population_wrong", "照公開頁的算法。"),
                    _opt("leave", "先收起資料。", None, "之後可以再來核對。")))
-    source.add("ch3_t_c08_population_wrong", "C08", (("label", "名冊仍以原一百名觀察，轉介不把母群改成九十二名。再選一次。"),),
+    source.add("ch3_t_c08_population_wrong", "C08", (("label", "名冊仍以原100名觀察，轉介不把母群改成92名。再選一次。"),),
                mode="animated", next_scene="ch3_t_c08_population")
     source.add("ch3_t_c08_nursing", "C08", (("label", "第二處：這一批仍需持續護理的有幾名？"),), options=(
-        _opt("eleven", "照輪班表的不同編號：十一名。", "ch3_t_c08_excluded", "公開頁只列三名。"),
-        _opt("twentytwo", "照交班次數：二十二名。", "ch3_t_c08_nursing_wrong", "把次數當人數。"),
+        _opt("eleven", "照輪班表的不同編號：11名。", "ch3_t_c08_excluded", "公開頁只列三名。"),
+        _opt("twentytwo", "照交班次數：22名。", "ch3_t_c08_nursing_wrong", "把次數當人數。"),
         _opt("three", "照公開頁：三名。", "ch3_t_c08_nursing_wrong", "只看大字那一格。")))
     source.add("ch3_t_c08_nursing_wrong", "C08", (("label", "輪班表用不同編號計人，兩班重複的只算一次。再選一次。"),),
                mode="animated", next_scene="ch3_t_c08_nursing")
     source.add("ch3_t_c08_excluded", "C08", (("label", "第三處：公開頁少算的八名去了哪裡？"),), options=(
-        _opt("tracked", "名冊寫轉介仍追蹤八名：三加八是十一，十一除以一百。", "ch3_t_c08_result", "提交三處核對。"),
+        _opt("tracked", "名冊寫轉介仍追蹤8名：3加8是11，11除以100。", "ch3_t_c08_result", "提交三處核對。"),
         _opt("cured", "轉存的八名已經不需要護理。", "ch3_t_c08_excluded_wrong", "照報表的寫法。")))
     source.add("ch3_t_c08_excluded_wrong", "C08", (("label", "名冊寫轉介完成只是換院區，月底仍達護理標準。再選一次。"),),
                mode="animated", next_scene="ch3_t_c08_excluded")
@@ -519,7 +519,7 @@ def _clinic(source: ProductionSource):
         ("rin", "我沒有個人原帳，先把這八個補回去。"),
         ("lamp", "月報這裡又排掉人。你現在有異議證據，還沒有中央原帳。"),
         ("rin", "我要先問誰負責那張公開表。"),
-        ("label", "異議回執：三處核閱一致，公開百分之三與追蹤百分之十一不一致，已要求原發布端回覆。"),
+        ("label", "異議回執：三處核閱一致，公開3%與追蹤11%不一致，已要求原發布端回覆。"),
         ("zhi", "這張只開側通道和邊緣電梯，去那邊的接待廊能投遞異議。"),
         ("rin", "這又不是職員證。"),
         ("zhi", "對，護理內門還是鎖的。晴岸的展示接待也在邊緣層，參觀不等於入住。")),
@@ -1149,14 +1149,14 @@ def _quests(source: ProductionSource):
         QuestStep("在泵室配電盤關掉浸水支路，接通主路。", "ch3_lift_powered", "branch_panel"),
         QuestStep("回控制箱叫下貨梯車廂。", "ch3_freight_ready", "control_box"),
         QuestStep("在診所櫃檯出示月報十七的索引。", "ch3_clinic_access", "zhi"))))
-    q.append(Quest("ch3_reconcile", "main", "核對三份公開資料", "公開報表把轉存的人排除了，要確認同一批人和他們的護理狀態。", "提出異議的報酬一百八十信用點。",
+    q.append(Quest("ch3_reconcile", "main", "核對三份公開資料", "公開報表把轉存的人排除了，要確認同一批人和他們的護理狀態。", "提出異議的報酬180信用點。",
                    "ch3_report_reconciled", (
                        QuestStep("在閱覽桌儲存公開報表。", "ch3_public_report_taken", "report"),
                        QuestStep("在工作廊核對護理輪班表。", "ch3_nursing_roster_taken", "roster"),
                        QuestStep("在門邊閱覽櫃查追蹤名冊。", "ch3_followup_register_taken", "register"),
                        QuestStep("在閱覽桌確認三處核對，提出異議。", "ch3_report_reconciled", "reading_desk")),
                    visible_flags=("ch3_clinic_access",)))
-    q.append(Quest("ch3_gate", "main", "解除診所門禁裝置", "證件是有效的，舊的門禁工作架還是不放行。", "停機處理報酬一百信用點。", "ch3_janus_aftercare_done", (
+    q.append(Quest("ch3_gate", "main", "解除診所門禁裝置", "證件是有效的，舊的門禁工作架還是不放行。", "停機處理報酬100信用點。", "ch3_janus_aftercare_done", (
         QuestStep("在門禁大廳掃夾層證。", "ch3_janus_intro_seen", "scanner_gate"),
         QuestStep("停下門禁工作架，扶守門人坐回櫃檯。", "ch3_janus_aftercare_done", "gatekeeper")),
         visible_flags=("ch3_report_reconciled",)))
@@ -1173,20 +1173,20 @@ def _quests(source: ProductionSource):
         QuestStep("回當舖的廚房吃留飯。", "ch3_home_supper_done", "old_k_kitchen"),
         QuestStep("在店內接鷺的通訊，確認下一個週日。", "ch3_shore_closed", "shop_radio")),
         visible_flags=("ch3_trade_overheard",)))
-    q.append(Quest("sq3_room_proposal", "side", "比較樣品房的窗", "三間都是四十八萬，差在朝向、光照時間和安靜程度。", "二十信用點。",
+    q.append(Quest("sq3_room_proposal", "side", "比較樣品房的窗", "三間都是480,000，差在朝向、光照時間和安靜程度。", "20信用點。",
                    "sq3_room_proposal_done", (
                        QuestStep("量過一扇窗後，向林小姐記下房間提案。", "sq3_room_proposal_done", "lin"),),
                    visible_flags=("ch3_clearwater_tour_started",)))
-    q.append(Quest("sq7_ahan_tape", "side", "借閱第三個抽屜的錄音", "寄存櫃裡有一卷家屬尋人錄音，片頭同意公開。", "二十信用點。",
+    q.append(Quest("sq7_ahan_tape", "side", "借閱第三個抽屜的錄音", "寄存櫃裡有一卷家屬尋人錄音，片頭同意公開。", "20信用點。",
                    "sq7_ahan_recording_held", (
                        QuestStep("在寄存櫃聽片頭，登記借出。", "sq7_ahan_recording_held", "drawer"),),
                    visible_flags=("ch3_clinic_access",)))
-    q.append(Quest("sq9_badge", "side", "找回護理員的識別證", "廣場等貨梯的早班護理員把識別證掉在泵室，沒有它進不了護理內門。", "四十信用點。",
+    q.append(Quest("sq9_badge", "side", "找回護理員的識別證", "廣場等貨梯的早班護理員把識別證掉在泵室，沒有它進不了護理內門。", "40信用點。",
                    "sq9_badge_returned", (
                        QuestStep("在泵室的上橋找到識別證。", "sq9_badge_found", "lost_badge"),
                        QuestStep("把識別證還給廣場的護理員。", "sq9_badge_returned", "plaza_nurse")),
                    visible_flags=("sq9_badge_asked",)))
-    q.append(Quest("sq7_ye_name", "side", "看清葉寫的名字", "葉在談話前先在手背補了一行字。", "二十信用點。", "sq7_ye_name_seen", (
+    q.append(Quest("sq7_ye_name", "side", "看清葉寫的名字", "葉在談話前先在手背補了一行字。", "20信用點。", "sq7_ye_name_seen", (
         QuestStep("在等候臺看清手背上那一行。", "sq7_ye_name_seen", "bench"),),
         visible_flags=("ye_handwriting_seen",)))
 

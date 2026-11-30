@@ -103,7 +103,7 @@
   "ja": "主箱は親子のつながりを永久に断ちます。小薇には手を出さないで。準備ができたら帳場へ。",
   "en": "The main box cuts the father-daughter link for good. Don't touch Vee. Go into the ledger office when you're ready."
  },
- "二十信用點。": {
+ "20信用點。": {
   "ja": "20クレジット。",
   "en": "20 credits."
  },
@@ -163,13 +163,13 @@
   "ja": "あいつ、もう一発鉄棍を叩き込んでくるぞ。",
   "en": "He'll swing the club again."
  },
- "先墊四十，只擋掉今天的催收，阿梨的債沒有結清。": {
+ "先墊40，只擋掉今天的催收，阿梨的債沒有結清。": {
   "ja": "40立て替える。今日の取り立てを止めるだけで、梨の借金は片付かない。",
-  "en": "Cover forty for now. That only stops today's collection. Pear's debt isn't cleared."
+  "en": "Cover 40 for now. That only stops today's collection. Pear's debt isn't cleared."
  },
- "代墊四十信用點，只解除今天的催收；不結清阿梨的債。": {
-  "ja": "四十クレジットを立て替える。今日の取り立てのみ解除し、梨の借金は清算しない。",
-  "en": "Advance forty credits. Only today's collection is lifted; Pear's debt is not settled."
+ "代墊40信用點，只解除今天的催收；不結清阿梨的債。": {
+  "ja": "40クレジットを立て替える。今日の取り立てのみ解除し、梨の借金は清算しない。",
+  "en": "Advance 40 credits. Only today's collection is lifted; Pear's debt is not settled."
  },
  "代收帳少了付款附件，要找原始的證據。": {
   "ja": "代理徴収の記録に支払いの添付がない。元の証拠を探す。",
@@ -355,9 +355,9 @@
   "ja": "この頁の話は今はしない。",
   "en": "Don't discuss this page for now."
  },
- "先付四十取得收據。": {
-  "ja": "まず四十を払って領収書を受け取る。",
-  "en": "Pay forty first to get the receipt."
+ "先付40取得收據。": {
+  "ja": "まず40を払って領収書を受け取る。",
+  "en": "Pay 40 first to get the receipt."
  },
  "先到市集電話亭等鷺，她醒了我們再一起上傳。": {
   "ja": "まず市場の電話ボックスで鷺を待って。彼女が起きたら、一緒にアップロードしよう。",
@@ -499,7 +499,7 @@
   "ja": "積み下ろし室で取り立て台帳を調べる。",
   "en": "Check the collection ledger in the loading room."
  },
- "制伏阿勇的報酬一百二十信用點。": {
+ "制伏阿勇的報酬120信用點。": {
   "ja": "勇を制圧した報酬は120クレジット。",
   "en": "Reward for subduing Rash: 120 credits."
  },
@@ -555,7 +555,7 @@
   "ja": "右側はまだ水が垂れている。",
   "en": "The right rack is still dripping."
  },
- "合約上的二十是本期該付的利息，不是重複的那筆。": {
+ "合約上的20是本期該付的利息，不是重複的那筆。": {
   "ja": "契約書の20は今期に支払うべき利息で、二重に計上されたものではない。",
   "en": "The 20 on the contract is this period's interest due, not the duplicate charge."
  },
@@ -563,7 +563,7 @@
   "ja": "契約の控えはお渡し済みです。申請が承認されるまで、継続賃料は徴収いたしません。",
   "en": "The contract copy has already been issued. Until the application is approved, we will not collect renewal fees."
  },
- "合約的二十是本期利息，收據寫著已經付過。請找把它又算一次的那一欄。": {
+ "合約的20是本期利息，收據寫著已經付過。請找把它又算一次的那一欄。": {
   "ja": "契約書の20は今期の利息で、領収書には支払い済みとある。もう一度請求している欄を探せ。",
   "en": "The contract's 20 is this period's interest, and the receipt says it has already been paid. Find the column that charges it again."
  },
@@ -655,11 +655,11 @@
   "ja": "茶の掛けも覚えてるよ。聞こえないふりはするんじゃない。",
   "en": "I've written down the tea on credit too, so don't pretend you didn't hear."
  },
- "四十信用點。": {
+ "40信用點。": {
   "ja": "40クレジット。",
   "en": "40 credits."
  },
- "四十信用點與一碗熱湯。": {
+ "40信用點與一碗熱湯。": {
   "ja": "40クレジットと温かいスープ一杯。",
   "en": "40 credits and a bowl of hot soup."
  },
@@ -707,9 +707,9 @@
   "ja": "住所はメモした。スープの試食は次回に持ち越し。",
   "en": "The address is noted. The soup tasting waits until next time."
  },
- "報酬八百，抽八十，實拿七百二十。只結這一次。": {
+ "報酬800，抽80，實拿720。只結這一次。": {
   "ja": "報酬800、手数料80、手取り720。精算は一度だけ。",
-  "en": "Eight hundred pay, eighty off the top, seven twenty in hand. Settled once only."
+  "en": "800 pay, 80 off the top, 720 in hand. Settled once only."
  },
  "天穹要找誰多收了錢，我只要他們別拿攤商的錢墊。看到不對就寫，不用替誰挑好看的。": {
   "ja": "天穹は誰が余計に取ったかを探してる。あたしが欲しいのは、屋台の金で穴埋めさせないことだけ。おかしいところは書きな。誰かに都合のいいものを選ぶ必要はない。",
@@ -851,11 +851,11 @@
   "ja": "左側は乾いている。",
   "en": "The left rack is dry."
  },
- "已付的一百二裡還有利息。": {
+ "已付的120裡還有利息。": {
   "ja": "支払い済みの120には、まだ利息が含まれている。",
   "en": "The 120 paid still includes interest."
  },
- "市場查核報酬二百五十信用點已結算。夾層是港區和日照區之間的工作層，診所從廣場貨梯上去。": {
+ "市場查核報酬250信用點已結算。夾層是港區和日照區之間的工作層，診所從廣場貨梯上去。": {
   "ja": "市場査察の報酬250クレジットを精算しました。中層は港区と日照区の間の作業層で、診療所へは広場の貨物エレベーターで上がれます。",
   "en": "Market inspection reward: 250 credits, now settled. The mezzanine is the working layer between the harbor district and the Sunlit District. Take the plaza freight elevator up to the clinic."
  },
@@ -871,7 +871,7 @@
   "ja": "帳簿棚は空になった。原本の写しはメモ帳にある。市場の電話ボックスへ行き、鷺を待つこと。",
   "en": "The ledger cabinet is empty. The copy of the original ledger is in your notes. Go to the market phone booth and wait for Egret."
  },
- "帳櫃裡有阿梨那一頁，錯加的六十要由她自己決定怎麼處理。": {
+ "帳櫃裡有阿梨那一頁，錯加的60要由她自己決定怎麼處理。": {
   "ja": "帳簿の戸棚に梨のページがある。誤って加算された60は、彼女自身が処理方法を決める。",
   "en": "Pear's page is in the ledger cabinet. She decides how to handle the 60 that was added by mistake."
  },
@@ -1159,9 +1159,9 @@
   "ja": "だからお茶を飲みながらも道を見てるんだ。",
   "en": "So you're watching the roads even while you drink tea."
  },
- "扣四十信用點，取得蓋章收據。": {
-  "ja": "四十クレジットが差し引かれ、押印入りの領収書を受け取る。",
-  "en": "Forty credits are deducted, and you receive a stamped receipt."
+ "扣40信用點，取得蓋章收據。": {
+  "ja": "40クレジットが差し引かれ、押印入りの領収書を受け取る。",
+  "en": "40 credits are deducted, and you receive a stamped receipt."
  },
  "批號M17：收款120，本金100、利息20，轉送北棟二樓。待收欄仍寫120。": {
   "ja": "ロット番号M17。回収額120、うち元本100、利息20。北棟2階へ転送。未収欄には120と記載されている。",
@@ -1199,7 +1199,7 @@
   "ja": "アンテナ線を「音源」の穴に接続する。",
   "en": "Connect the antenna wire to the Source hole."
  },
- "把已付的一百二整筆當本金減掉。": {
+ "把已付的120整筆當本金減掉。": {
   "ja": "支払い済みの120を、まるごと元本として差し引く。",
   "en": "Subtract the full 120 paid as principal."
  },
@@ -1291,7 +1291,7 @@
   "ja": "屋台の通路を奥へ進め。貨物通路は依然として通行を許可していない。",
   "en": "Walk along the stall lane inward. The cargo lane is still not cleared for passage."
  },
- "收據寫本金兩百、已付的一百二裡有一百是本金。": {
+ "收據寫本金200、已付的120裡有100是本金。": {
   "ja": "領収書には元本200とあり、支払い済みの120のうち100が元本だった。",
   "en": "The receipt lists principal of 200, and 100 of the 120 paid was principal."
  },
@@ -1299,7 +1299,7 @@
   "ja": "領収書は勇が管理する帳場を指している。",
   "en": "The receipt points to the ledger room Rash runs."
  },
- "收據的一百二包含一百本金與二十利息，請分別比較。": {
+ "收據的120包含100本金與20利息，請分別比較。": {
   "ja": "領収書の120には元本100と利息20が含まれている。それぞれ分けて比べよ。",
   "en": "The receipt's 120 includes 100 of principal and 20 of interest. Compare them separately."
  },
@@ -1431,7 +1431,7 @@
   "ja": "監査はかまいません。ただ、本日分の四十がまだ未払いです。",
   "en": "The audit is fine, but forty for today is still outstanding."
  },
- "查核報酬二百五十信用點。": {
+ "查核報酬250信用點。": {
   "ja": "査察報酬は250クレジット。",
   "en": "Inspection reward: 250 credits."
  },
@@ -1479,9 +1479,9 @@
   "ja": "おかえり、ルートはそのまま続いてる。",
   "en": "Welcome back. The route picks up where you left off."
  },
- "每陪一位客人二十信用點，收好客人簿再四十。": {
+ "每陪一位客人20信用點，收好客人簿再40。": {
   "ja": "客を一人相手するごとに20クレジット、客の帳面をしまえばさらに40。",
-  "en": "Twenty credits per guest, and forty more once the guest book is put away."
+  "en": "20 credits per guest, and 40 more once the guest book is put away."
  },
  "每個人的東西都記在裡面，不能整本借走啦。": {
   "ja": "みんなのことが書いてあるんだよ。丸ごと持ち出すのは無理だ。",
@@ -1523,7 +1523,7 @@
   "ja": "洪さん",
   "en": "Mr. Hong"
  },
- "淨額七百二十信用點。": {
+ "淨額720信用點。": {
   "ja": "手取り720クレジット。",
   "en": "Net 720 credits."
  },
@@ -1611,9 +1611,9 @@
   "ja": "お碗は左でいいよ。今日はまずスープを試すだけ。",
   "en": "Bowls on the left is fine. Today I'm just testing the soup."
  },
- "確認代墊四十。": {
-  "ja": "四十の立て替えを確定する。",
-  "en": "Confirm the forty-credit advance."
+ "確認代墊40。": {
+  "ja": "40の立て替えを確定する。",
+  "en": "Confirm the 40-credit advance."
  },
  "確認明天的去向，接著聊完今晚的茶。": {
   "ja": "明日の行き先を確認して、今夜のお茶の話を終える。",
@@ -1815,7 +1815,7 @@
   "ja": "進行状況を保存しました。このバージョンは第二章の終わりまでを収録しており、第三章はまだ含まれていません。",
   "en": "Progress saved. This build covers through the end of Chapter 2. Chapter 3 is not included yet."
  },
- "選代收簿的待收欄：一百二十。": {
+ "選代收簿的待收欄：120。": {
   "ja": "代収簿の未収欄を選ぶ：120。",
   "en": "Select the receivable column in the collection ledger: 120."
  },
@@ -1823,11 +1823,11 @@
   "ja": "代収簿のロット番号を選ぶ：北棟2階へ転送。",
   "en": "Select the batch number on the collection ledger: forwarded to North Building, 2nd floor."
  },
- "選合約的利息欄：二十。": {
+ "選合約的利息欄：20。": {
   "ja": "契約書の利息欄を選ぶ：20。",
   "en": "Select the interest column on the contract: 20."
  },
- "選收據的本金欄：本金還剩一百。": {
+ "選收據的本金欄：本金還剩100。": {
   "ja": "領収書の元本欄を選ぶ：元本は残り100。",
   "en": "Select the principal column on the receipt: 100 of principal remains."
  },
@@ -1887,7 +1887,7 @@
   "ja": "代収所で探すべきものをもう一度聴く。",
   "en": "Hear again what to look for at the collection desk."
  },
- "重複的二十已經對出來了，北棟二樓的貨門會放行。": {
+ "重複的20已經對出來了，北棟二樓的貨門會放行。": {
   "ja": "重複していた20が照合できた。北棟2階の貨物扉が通してくれる。",
   "en": "The duplicate 20 has been matched. The cargo door on North Building's 2nd floor will let you through."
  },
@@ -1947,9 +1947,9 @@
   "ja": "追加分の60は取り立てを一時停止し、照合待ち。元本の200はそのまま。",
   "en": "The added 60 is paused from collection pending verification. The 200 principal stays as is."
  },
- "多加的六十先停止催收，本金兩百照舊。": {
+ "多加的60先停止催收，本金200照舊。": {
   "ja": "上乗せされた60の取り立ては止まる。元金200はそのまま。",
-  "en": "Collection on the extra sixty stops for now. The two hundred principal stays."
+  "en": "Collection on the extra 60 stops for now. The 200 principal stays."
  },
  "陌生廣播": {
   "ja": "謎の放送",

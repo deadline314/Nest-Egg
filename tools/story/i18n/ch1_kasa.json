@@ -379,7 +379,7 @@
   "ja": "凛",
   "en": "Rin"
  },
- "凜的手記：以前存下的兩萬七千四百先記在這裡。還沒拿到的差事錢不算，房子的數字也不會自己變小。": {
+ "凜的手記：以前存下的27,400先記在這裡。還沒拿到的差事錢不算，房子的數字也不會自己變小。": {
   "ja": "凛のメモ：これまでに貯めた27,400をここに書いておく。まだ受け取っていない仕事の報酬は数えない。家の値段も勝手には小さくならない。",
   "en": "Rin's notes: The 27,400 saved up so far is recorded here. Pay from jobs not yet received doesn't count, and the house price won't shrink on its own."
  },
@@ -1053,8 +1053,8 @@
   "ja": "あれは私が自分でおごる分。今夜はまだ誰にもおごってない。明日の報酬をかたにしなくていいよ。",
   "en": "That treat is mine to give, and I haven't given it to anyone tonight. You don't have to put tomorrow's pay against it."
  },
- "晴岸住宅目錄：日照區邊緣住宅，標價四十八萬信用點。看房須預約，目錄不代表已經購屋。": {
-  "ja": "晴岸住宅カタログ：日当たり地区の縁にある住宅。希望価格は48万クレジット。内覧は予約制。カタログに載っていても、購入済みを意味するものではありません。",
+ "晴岸住宅目錄：日照區邊緣住宅，標價480,000信用點。看房須預約，目錄不代表已經購屋。": {
+  "ja": "晴岸住宅カタログ：日当たり地区の縁にある住宅。希望価格は480,000クレジット。内覧は予約制。カタログに載っていても、購入済みを意味するものではありません。",
   "en": "The Far Shore Housing Catalog: edge-of-sunlit-district residence, listed at 480,000 credits. Viewings require an appointment. Appearing in the catalog does not mean the home has been bought."
  },
  "晴岸那邊是曬得到太陽的住宅區欸，你想在那裡買房子？": {

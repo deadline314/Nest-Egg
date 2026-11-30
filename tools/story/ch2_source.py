@@ -173,7 +173,7 @@ def _morning(source: ProductionSource):
         ("egret", "小鬼，交接櫃驗收過了，八百一毛不少。"),
         ("old_k", "照原來的一成，我收八十，你拿七百二十。")),
         when=negate(settled), options=(
-            _opt("settle", "核對三欄後確認結算。", "ch2_t_s01_settled", "報酬八百，抽八十，實拿七百二十。只結這一次。"),
+            _opt("settle", "核對三欄後確認結算。", "ch2_t_s01_settled", "報酬800，抽80，實拿720。只結這一次。"),
             _opt("later", "等一下再對帳。", None, "先不結算，之後再找老 K。")))
     source.add("ch2_t_s01_settled", "S01", (
         ("rin", "一成照舊，就當是保費。"),
@@ -377,14 +377,14 @@ def _collection_office(source: ProductionSource):
         ("ali", "我來找攤位，不是來續借。你把我的申請壓著，我就得一直回來。"),
         ("ali", "你先問我，好嗎？")),
         when=negate(contact), options=(
-            _opt("pay", "先付四十取得收據。", "ch2_t_s06_pay_confirm", "先墊四十，只擋掉今天的催收，阿梨的債沒有結清。"),
+            _opt("pay", "先付40取得收據。", "ch2_t_s06_pay_confirm", "先墊40，只擋掉今天的催收，阿梨的債沒有結清。"),
             _opt("ask", "先問阿梨需要什麼。", "ch2_t_s06_ask", "把手從口袋拿開，先聽她說。")))
-    source.add("ch2_t_s06_pay_confirm", "S06", (("label", "代墊四十信用點，只解除今天的催收；不結清阿梨的債。"),),
+    source.add("ch2_t_s06_pay_confirm", "S06", (("label", "代墊40信用點，只解除今天的催收；不結清阿梨的債。"),),
                when=negate(contact), options=(
-                   _opt("confirm", "確認代墊四十。", "ch2_t_s06_paid", "扣四十信用點，取得蓋章收據。"),
+                   _opt("confirm", "確認代墊40。", "ch2_t_s06_paid", "扣40信用點，取得蓋章收據。"),
                    _opt("back", "先不付錢，回到剛才的選擇。", "ch2_t_s06_open_again", "回到剛才的選擇，什麼都不扣。")))
     source.add("ch2_t_s06_open_again", "S06", (("ali", "你先問我，好嗎？"),), when=negate(contact), options=(
-        _opt("pay", "先付四十取得收據。", "ch2_t_s06_pay_confirm", "先墊四十，只擋掉今天的催收，阿梨的債沒有結清。"),
+        _opt("pay", "先付40取得收據。", "ch2_t_s06_pay_confirm", "先墊40，只擋掉今天的催收，阿梨的債沒有結清。"),
         _opt("ask", "先問阿梨需要什麼。", "ch2_t_s06_ask", "把手從口袋拿開，先聽她說。")))
     source.add("ch2_t_s06_short", "S06", (("label", "信用點不夠，先問阿梨並核對收據。"),), mode="animated", next_scene="ch2_t_s06_open_again")
     source.add("ch2_t_s06_paid", "S06", (
@@ -595,17 +595,17 @@ def _loading(source: ProductionSource):
         ("egret", "拿本金的欄對本金，別拿還款總額整筆減掉。裡面有已付利息。"),
         ("label", "三張紙攤在桌上。先找出本金還剩多少。")),
         when=all_of(have_all, negate(done)), reference_items=evidence, cancel_choice_on_back=True, options=(
-            _opt("principal", "選收據的本金欄：本金還剩一百。", "ch2_t_s10_interest", "收據寫本金兩百、已付的一百二裡有一百是本金。"),
-            _opt("total", "把已付的一百二整筆當本金減掉。", "ch2_t_s10_principal_wrong", "已付的一百二裡還有利息。")))
-    source.add("ch2_t_s10_principal_wrong", "S10", (("label", "收據的一百二包含一百本金與二十利息，請分別比較。"),),
+            _opt("principal", "選收據的本金欄：本金還剩100。", "ch2_t_s10_interest", "收據寫本金200、已付的120裡有100是本金。"),
+            _opt("total", "把已付的120整筆當本金減掉。", "ch2_t_s10_principal_wrong", "已付的120裡還有利息。")))
+    source.add("ch2_t_s10_principal_wrong", "S10", (("label", "收據的120包含100本金與20利息，請分別比較。"),),
                mode="animated", next_scene="ch2_t_s10_principal")
     source.add("ch2_t_s10_interest", "S10", (
         ("rin", "本金還剩一百，二十的利息已經付過。"),
         ("label", "再找出哪一欄把已付的利息又算了一次。")),
         reference_items=evidence, cancel_choice_on_back=True, options=(
-            _opt("collection", "選代收簿的待收欄：一百二十。", "ch2_t_s10_batch", "合約與收據都說利息付過了。"),
-            _opt("contract", "選合約的利息欄：二十。", "ch2_t_s10_interest_wrong", "合約上的二十是本期該付的利息，不是重複的那筆。")))
-    source.add("ch2_t_s10_interest_wrong", "S10", (("label", "合約的二十是本期利息，收據寫著已經付過。請找把它又算一次的那一欄。"),),
+            _opt("collection", "選代收簿的待收欄：120。", "ch2_t_s10_batch", "合約與收據都說利息付過了。"),
+            _opt("contract", "選合約的利息欄：20。", "ch2_t_s10_interest_wrong", "合約上的20是本期該付的利息，不是重複的那筆。")))
+    source.add("ch2_t_s10_interest_wrong", "S10", (("label", "合約的20是本期利息，收據寫著已經付過。請找把它又算一次的那一欄。"),),
                mode="animated", next_scene="ch2_t_s10_interest")
     source.add("ch2_t_s10_batch", "S10", (
         ("rin", "代收簿還寫一百二十，他把已付的二十再收一次。"),
@@ -620,7 +620,7 @@ def _loading(source: ProductionSource):
         ("egret", "把這三張留著，我們去找原本。你只查出了這一期，別替所有欠帳的人說已經清了。"),
         ("rin", "我拿證據去就好。")),
         mode="animated", completion=(set_flag("ch2_market_reconciled"),))
-    source.add("ch2_t_s10_revisit", "S10", (("label", "重複的二十已經對出來了，北棟二樓的貨門會放行。"),), when=done)
+    source.add("ch2_t_s10_revisit", "S10", (("label", "重複的20已經對出來了，北棟二樓的貨門會放行。"),), when=done)
 
 
 # ---------------------------------------------------------------------------
@@ -747,7 +747,7 @@ def _return_and_audit(source: ProductionSource):
         ("ye", "索引可以給你。夾層診所儲存原始月報，現場申請閱覽，這裡不能替它答。"),
         ("egret", "我們對的是市場代收，阿梨自己的舊債由她簽。這筆先結，別混成一本。"),
         ("rin", "私人那頁我留一份副本。"),
-        ("terminal", "市場查核報酬二百五十信用點已結算。夾層是港區和日照區之間的工作層，診所從廣場貨梯上去。"))],
+        ("terminal", "市場查核報酬250信用點已結算。夾層是港區和日照區之間的工作層，診所從廣場貨梯上去。"))],
         when=all_of(ready, negate(submitted)), mode="animated",
         completion=(set_flag("ch2_audit_submitted"), transaction("ch2.audit_settled")))
     source.add("ch2_t_s15_revisit", "S15", (("terminal", "查核已結案。索引保存在你的筆記裡。"),), when=submitted)
@@ -758,7 +758,7 @@ def _return_and_audit(source: ProductionSource):
         ("ali", "本金兩百我認，這六十我不認。"),
         ("ali", "你沒替我刪掉，這樣我能自己去說。你想陪我申請更正，還是先把紙留給我？")),
         when=all_of(submitted, item("ch2_ali_page"), negate(delivered)), options=(
-            _opt("correct", "陪她申請更正，簽名她自己寫。", "ch2_t_s16_correct", "多加的六十先停止催收，本金兩百照舊。"),
+            _opt("correct", "陪她申請更正，簽名她自己寫。", "ch2_t_s16_correct", "多加的60先停止催收，本金200照舊。"),
             _opt("hold", "把證據交給她，何時交由她決定。", "ch2_t_s16_hold", "她先把紙留著，自己挑日子。"),
             _opt("later", "先不談這頁。", None, "紙還在你手上，之後可以再交給她。")))
     advance = flag("ali_advance_40", 40)
@@ -1100,7 +1100,7 @@ DISPATCH = {
 
 def _quests(source: ProductionSource):
     q = source.quests
-    q.append(Quest("ch2_settle", "main", "核對昨晚的委託報酬", "盤驗收過了，報酬還要對一下。", "淨額七百二十信用點。", "ch2_brief_done", (
+    q.append(Quest("ch2_settle", "main", "核對昨晚的委託報酬", "盤驗收過了，報酬還要對一下。", "淨額720信用點。", "ch2_brief_done", (
         QuestStep("在櫃台和老 K 核對報酬。", "ch2_morning_settled", "old_k"),
         QuestStep("上屋頂向鷺拿查核證。", "ch2_brief_done", "egret"))))
     q.append(Quest("ch2_reconcile", "main", "查清市集重複的利息", "代收帳少了付款附件，要找原始的證據。", "找到原帳的位置。", "ch2_market_reconciled", (
@@ -1110,31 +1110,31 @@ def _quests(source: ProductionSource):
         QuestStep("到雨棚背面的裝卸間翻代收簿。", "ch2_evidence_collection", "collection_book"),
         QuestStep("在乾燥作業桌比對三張紙。", "ch2_market_reconciled", "reconcile")),
         visible_flags=("ch2_brief_done",)))
-    q.append(Quest("ch2_ledger", "main", "到北棟二樓核對原帳", "收據指向阿勇管的帳房。", "制伏阿勇的報酬一百二十信用點。", "ch2_egret_returned", (
+    q.append(Quest("ch2_ledger", "main", "到北棟二樓核對原帳", "收據指向阿勇管的帳房。", "制伏阿勇的報酬120信用點。", "ch2_egret_returned", (
         QuestStep("進帳房，看阿勇怎麼對這筆帳。", "ch2_yong_intro_seen", "ledger_door"),
         QuestStep("制伏阿勇，打開帳櫃。", "ch2_original_ledger_taken", "cabinet"),
         QuestStep("到市集電話亭等鷺。", "ch2_egret_returned", "egret_booth")),
         visible_flags=("ch2_market_reconciled",)))
-    q.append(Quest("ch2_audit", "main", "交回查帳結果", "原帳證明了多收，診所的索引還要另外查。", "查核報酬二百五十信用點。", "ch2_heron_closed", (
+    q.append(Quest("ch2_audit", "main", "交回查帳結果", "原帳證明了多收，診所的索引還要另外查。", "查核報酬250信用點。", "ch2_heron_closed", (
         QuestStep("在復原館外的委託終端上傳證據。", "ch2_audit_submitted", "terminal"),
         QuestStep("回當舖屋頂和鷺碰面。", "ch2_heron_closed", "egret")),
         visible_flags=("ch2_egret_returned",)))
-    q.append(Quest("sq1_ali_need", "side", "問出阿梨的需要", "阿梨在代收處被催帳，付錢之前可以先問她。", "二十信用點。", "ch2_ali_need_asked", (
+    q.append(Quest("sq1_ali_need", "side", "問出阿梨的需要", "阿梨在代收處被催帳，付錢之前可以先問她。", "20信用點。", "ch2_ali_need_asked", (
         QuestStep("問阿梨現在需要什麼。", "ch2_ali_need_asked", "ali_market"),), visible_flags=("ch2_market_contact_done",)))
-    q.append(Quest("sq1_ali_soup", "side", "到阿梨家試湯", "阿梨邀你去後樓三樓的小廚房。", "四十信用點與一碗熱湯。", "sq1_soup_practice_done", (
+    q.append(Quest("sq1_ali_soup", "side", "到阿梨家試湯", "阿梨邀你去後樓三樓的小廚房。", "40信用點與一碗熱湯。", "sq1_soup_practice_done", (
         QuestStep("到阿梨家洗碗、試湯。", "sq1_soup_practice_done", "ali_home"),), visible_flags=("ch2_market_contact_done",)))
-    q.append(Quest("sq1_ali_ledger", "side", "把錯帳交她決定", "帳櫃裡有阿梨那一頁，錯加的六十要由她自己決定怎麼處理。", "四十信用點。", "sq1_ledger_delivered", (
+    q.append(Quest("sq1_ali_ledger", "side", "把錯帳交她決定", "帳櫃裡有阿梨那一頁，錯加的60要由她自己決定怎麼處理。", "40信用點。", "sq1_ledger_delivered", (
         QuestStep("把阿梨的帳頁交給她。", "sq1_ledger_delivered", "ali_lounge"),), visible_flags=("ch2_audit_submitted",)))
-    q.append(Quest("sq1_guest_book", "side", "看阿梨的客人簿", "阿梨今晚有三位客人，你可以看她怎麼工作。", "每陪一位客人二十信用點，收好客人簿再四十。", "guest_book_completed", (
+    q.append(Quest("sq1_guest_book", "side", "看阿梨的客人簿", "阿梨今晚有三位客人，你可以看她怎麼工作。", "每陪一位客人20信用點，收好客人簿再40。", "guest_book_completed", (
         QuestStep("在復原館外看阿梨的客人簿。", "guest_book_completed", "guest_entry"),), visible_flags=("ch2_audit_submitted",)))
-    q.append(Quest("sq2_egret_sunday", "side", "問鷺週日的安排", "鷺的週日從不接案。", "二十信用點。", "sq2_sunday_heard", (
+    q.append(Quest("sq2_egret_sunday", "side", "問鷺週日的安排", "鷺的週日從不接案。", "20信用點。", "sq2_sunday_heard", (
         QuestStep("在屋頂問鷺週日的安排。", "sq2_sunday_heard", "egret"),), visible_flags=("ch2_brief_done",)))
-    q.append(Quest("sq8_soup", "side", "替排隊的人把熱湯送到復原館", "港區街道排早班號碼的人走不開，託你把熱湯送給醒來的家人。", "四十信用點。",
+    q.append(Quest("sq8_soup", "side", "替排隊的人把熱湯送到復原館", "港區街道排早班號碼的人走不開，託你把熱湯送給醒來的家人。", "40信用點。",
                    "sq8_soup_paid", (
                        QuestStep("把熱湯放進復原館外的寄放架。", "sq8_soup_delivered", "soup_cubby"),
                        QuestStep("回港區街道告訴排隊的人。", "sq8_soup_paid", "street_flyer")),
                    visible_flags=("sq8_soup_taken",)))
-    q.append(Quest("sq4_radio", "side", "修好並聽清廣播", "工作檯上的收音機接線鬆了。", "二十信用點。", "sq4_broadcast_heard", (
+    q.append(Quest("sq4_radio", "side", "修好並聽清廣播", "工作檯上的收音機接線鬆了。", "20信用點。", "sq4_broadcast_heard", (
         QuestStep("修好工作檯的收音機。", "sq4_broadcast_heard", "radio"),)))
 
 
