@@ -150,18 +150,46 @@ func _layout_keycaps() -> Vector2:
 		_token_regex = RegEx.create_from_string(TOKEN_PATTERN)
 	_cursor = Vector2.ZERO
 	_line_height = _font.get_ascent(_font_size) + _font.get_descent(_font_size) + CAP_PADDING.y * 2.0
-	var cursor := 0
-	for found in _token_regex.search_all(text):
-		_add_segment(text.substr(cursor, found.get_start() - cursor), false)
-		var action := StringName(found.get_string(1))
-		var label := InputBindings.primary_label(action) if InputMap.has_action(action) else found.get_string()
-		_add_segment(label, true)
-		cursor = found.get_end()
-	_add_segment(text.substr(cursor), false)
+	# 教學看板有兩句以上時，每句從新的一行開始，不讓自動換行把按鍵帽或句號切到下一行（ST-66）。
+	for sentence in sentences(text):
+		if _cursor.x > 0.0:
+			_cursor = Vector2(0.0, _cursor.y + _line_height)
+		var cursor := 0
+		for found in _token_regex.search_all(sentence):
+			_add_segment(sentence.substr(cursor, found.get_start() - cursor), false)
+			var action := StringName(found.get_string(1))
+			var label := InputBindings.primary_label(action) if InputMap.has_action(action) else found.get_string()
+			_add_segment(label, true)
+			cursor = found.get_end()
+		_add_segment(sentence.substr(cursor), false)
 	var width := 0.0
 	for segment in _segments:
 		width = maxf(width, segment["x"] + segment["w"])
 	return Vector2(width, _cursor.y + _line_height)
+
+
+## 把提示切成句子：中文與日文在「。！？」之後、英文在「. ! ?」加空白之後；最後一句之後不切。
+static func sentences(source: String) -> PackedStringArray:
+	var result := PackedStringArray()
+	var start := 0
+	var i := 0
+	while i < source.length():
+		var ch := source[i]
+		var cut := -1
+		if "。！？".contains(ch):
+			cut = i + 1
+		elif ".!?".contains(ch) and i + 1 < source.length() and source[i + 1] == " ":
+			cut = i + 1
+		if cut > 0:
+			var rest := source.substr(cut).strip_edges()
+			if not rest.is_empty():
+				result.append(source.substr(start, cut - start).strip_edges())
+				start = cut
+		i += 1
+	var tail := source.substr(start).strip_edges()
+	if not tail.is_empty() or result.is_empty():
+		result.append(tail)
+	return result
 
 
 func _add_segment(part: String, cap: bool) -> void:
@@ -170,11 +198,13 @@ func _add_segment(part: String, cap: bool) -> void:
 		if part.is_empty():
 			return
 	var tight := _segments.is_empty() or (not cap and "，。；：！？、）".contains(part.left(1)))
-	var gap := 0.0 if tight else CAP_GAP
+	var gap := 0.0 if tight or _cursor.x == 0.0 else CAP_GAP
 	var width := _font.get_string_size(part, HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size).x
 	if cap:
 		width += CAP_PADDING.x * 2.0
-	if _cursor.x > 0.0 and _cursor.x + gap + width > _layout_width:
+	# 句尾只剩一個標點（「。」「！」）時跟著前一段留在同一行，不單獨掉到下一行。
+	var trailing_mark := not cap and tight and part.length() <= 1
+	if _cursor.x > 0.0 and _cursor.x + gap + width > _layout_width and not trailing_mark:
 		_cursor = Vector2(0.0, _cursor.y + _line_height)
 		gap = 0.0
 	if not cap and width > _layout_width:
