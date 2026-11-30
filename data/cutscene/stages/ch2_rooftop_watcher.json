@@ -100,7 +100,7 @@
    "scale": 0.14,
    "filter": "linear",
    "modulate": "#6a7387",
-   "visible": false,
+   "visible": true,
    "depth": "front",
    "support": "灰衣人扶在真實傘柄上的掌心"
   },
@@ -146,6 +146,19 @@
    "modulate": "#4c6077",
    "depth": "front",
    "support": "同一梯間的前方門扇"
+  }
+ ],
+ "furniture": [
+  {
+   "id": "roof_utility_box",
+   "kind": "seat",
+   "rect": [
+    520,
+    200,
+    42,
+    32
+   ],
+   "support": "立在女兒牆前的碎石屋頂上（背景那一層，比演員的地面線遠 30 像素）"
   }
  ]
 }

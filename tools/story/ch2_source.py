@@ -973,6 +973,9 @@ class Frame:
 _PAWNSHOP_CAST = (Cast("k", towel_staging.K_X, 1, kind="old_k", scale=3.6), Cast("rin", 325, -1, scale=3.4))
 _COLLECTION_CAST = (Cast("rin", 230, 1), Cast("ali", 300, 1), Cast("vig", COLLECTION_CLERK_X, -1, floor=COLLECTION_BEHIND))
 _COLLECTION_WORK_CAST = (*_COLLECTION_CAST[:-1], replace(_COLLECTION_CAST[-1], ground=COLLECTION_BEHIND))
+# NE-501：阿梨站在凜和利息中間。開場那兩句是對利息說的（面向右），其餘她的台詞都是對凜說的：轉向凜，不背對她說話。
+_COLLECTION_TO_RIN = (_COLLECTION_CAST[0], replace(_COLLECTION_CAST[1], facing=-1), _COLLECTION_CAST[2])
+_COLLECTION_WORK_TO_RIN = (_COLLECTION_WORK_CAST[0], replace(_COLLECTION_WORK_CAST[1], facing=-1), _COLLECTION_WORK_CAST[2])
 _LEDGER_CAST = (Cast("rin", 250, 1), Cast("yong", 440, -1), Cast("xiaowei", 490, -1))
 _TOWEL_RESTS = ((0, tuple(towel_staging.rest_steps())),)
 FORMAL_FRAMES = {
@@ -987,11 +990,12 @@ FORMAL_FRAMES = {
     "ch2_t_s01_settled": Frame(PAWNSHOP, _PAWNSHOP_CAST, cues=_TOWEL_RESTS),
     "ch2_t_s01_reaction": Frame(PAWNSHOP, _PAWNSHOP_CAST, cues=_TOWEL_RESTS),
     "ch2_t_s01_reaction_left": Frame(PAWNSHOP, _PAWNSHOP_CAST, cues=_TOWEL_RESTS),
-    **{ident: Frame(COLLECTION, _COLLECTION_CAST, ident in {"ch2_t_s06_open", "ch2_t_s06_ali_paid_revisit"}) for ident in (
-        "ch2_t_s06_open", "ch2_t_s06_pay_confirm", "ch2_t_s06_open_again", "ch2_t_s06_short", "ch2_t_s06_paid", "ch2_t_s06_ask",
+    "ch2_t_s06_open": Frame(COLLECTION, _COLLECTION_CAST, True, ((5, (dict(do="face", id="ali", dir=-1),)),)),
+    **{ident: Frame(COLLECTION, _COLLECTION_TO_RIN, ident == "ch2_t_s06_ali_paid_revisit") for ident in (
+        "ch2_t_s06_pay_confirm", "ch2_t_s06_open_again", "ch2_t_s06_short", "ch2_t_s06_paid", "ch2_t_s06_ask",
         "ch2_t_s06_invite_left", "ch2_t_s06_invite_stayed", "ch2_t_s06_close",
         "ch2_t_s06_ali_paid_revisit", "ch2_t_s06_ask_late", "ch2_t_s06_later")},
-    "ch2_t_s06_invite": Frame(COLLECTION, _COLLECTION_WORK_CAST,
+    "ch2_t_s06_invite": Frame(COLLECTION, _COLLECTION_WORK_TO_RIN,
         cues=((0, (dict(do="branch", when=flag("ali_advance_40", 40), steps=list(COLLECTION_RECEIPT_STAMP),
                        else_steps=[]),)),)),
     "ch2_t_s11_intro": Frame(LEDGER_DISPUTE, (

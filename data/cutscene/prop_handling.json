@@ -1,6 +1,13 @@
 {
 	"_note": "過場道具的拿法規則（NE-531）：依貼圖檔名比對。座標是原始貼圖像素。設計見 design/22-living-scenes/UMBRELLA.md。",
 	"rules": {
+		"boat_umbrella.png": {
+			"kind": "open_umbrella",
+			"shaft": [150.0, 20.0, 170.0, 188.0],
+			"canopy_rim": [162.0, 100.0],
+			"canopy_half_width": 160.0,
+			"max_tilt": 0.35
+		},
 		"broken_umbrella.png": {
 			"kind": "open_umbrella",
 			"shaft": [170.0, 128.0, 184.0, 248.0],
