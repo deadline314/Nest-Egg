@@ -213,7 +213,7 @@ def build_pawnshop():
     kit.pawnshop_shell(a)
     a.stand(36, 'ⓜ')
     a.stand(40, 'P')
-    a.stand(43, 'K')
+    a.stand(105, 'K')
     a.stand(50, 'ⓞ')
     a.stand(66, 'Ⓡ')
     a.stand(74, 'F')

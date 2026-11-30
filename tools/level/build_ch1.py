@@ -601,7 +601,9 @@ def write_data_files():
 
 def pawnshop_shell(a):
     """當舖的牆、門洞、擺設與燈（第一章晚上與第二章早上共用同一個空間）。人物、出入口與提示由各章自己放。"""
-    a.ceiling(31, 110, 10)
+    # 店面的天花板壓低到第 13 列（NE-462，對齊過場舞台低矮、貨架頂到天花板的店）；廚房維持第 10 列（上屋頂的樓梯照這個高度）。
+    a.ceiling(31, 78, 13)
+    a.ceiling(79, 110, 10)
     # 室內牆面跟著過場舞台：後空地是鄰樓的紅磚，店面是深色木牆板，廚房是綠漆木牆板（NE-462）。
     a.interior_zones = [(0, 'brick'), (31, 'wood_panel'), (79, 'kitchen_green_panel')]
     a.block(31, 31, 10, 16)       # 後空地與店面之間（高 3 格的門洞）
@@ -612,7 +614,8 @@ def pawnshop_shell(a):
     # 傘桶在前門旁的牆角（禾的規矩：借傘不用還）。
     a.prop('pawnshop_front__tag_wall', 33)
     a.prop('pawnshop_front__fare_jar', 37, dy=-100, support='prop', support_id='pawnshop_front__tag_wall', support_x=33)
-    a.prop('basement_door__locked_iron_door', 42)
+    # 地下室的門在廚房（故事線：第一章結尾老 K 走向廚房裡的地下室門，門縫透出一條光）。
+    a.prop('basement_door__locked_iron_door', 104)
     a.prop('pawnshop_front__wall_instruments', 46, y=16, support='wall')
     a.prop('pawnshop_front__counter_register', 52)
     a.prop('pawnshop_front__locked_ledger_box', 53, dy=-36)
@@ -625,7 +628,7 @@ def pawnshop_shell(a):
     a.prop('harbor_street__umbrella_stand', 79)   # 前門旁的牆角；離前門要五格，傘桶與開門的互動才不重疊
     # 燈跟著要看的東西（NE-462）：押品牆、收押櫃台、工作檯與前門；中間留暗，焦點才跳得出來。
     for x in (36, 54, 62, 73):
-        a.lamp(x, 11)
+        a.lamp(x, 13)
     a.platform(12, 17, 16)
     a.prop('pawnshop_kitchen__dish_cabinet', 81)
     a.prop('pawnshop_kitchen__water_urn', 83)
@@ -653,7 +656,7 @@ def build_pawnshop():
     a.stand(36, 'ⓡ')
     a.stand(48, 'ⓖ')
     a.stand(38, 'ⓕ')
-    a.stand(43, 'K')
+    a.stand(105, 'K')
     a.stand(56, 'V')
     a.stand(53, '⒧')
     a.stand(71, 't')
