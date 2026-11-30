@@ -60,6 +60,7 @@ func run() -> void:
 	await _test_tail_contacts()
 	await _test_whiff_and_reduced_feedback()
 	await _test_multi_target_hitstop()
+	await _test_motion_quality()
 	AimInput.using_gamepad = false
 
 
@@ -298,11 +299,18 @@ func _test_attack_poses() -> void:
 			var attack := set.attack(str(attack_id), str(attack_id) == set.extension_attack())
 			var action_id := PlayerVisual.MELEE_ACTION_PREFIX + str(attack.get("pose", ""))
 			var action: Dictionary = actions.get(action_id, {})
-			var keys: Dictionary = {}
+			# 每一招有自己的姿勢：前搖裡有預備的關鍵格、出招段裡有出手的關鍵格，最後在 1.0 收回；兩格的姿勢不同（NE-488 起不再是固定的 0.4／0.7 樣板）。
+			var windup := {}
+			var strike := {}
+			var ends := false
 			for key: Variant in action.get("keys", []):
-				keys[roundi(float((key as Dictionary).get("t", -1.0)) * 100.0)] = (key as Dictionary).get("bones", {})
-			var phases := keys.has(40) and keys.has(70) and keys.has(100)
-			check(phases and str(keys.get(40)) != str(keys.get(70)),
+				var t := float((key as Dictionary).get("t", -1.0))
+				if t > 0.0 and t < MeleeModule.POSE_ACTIVE_FROM:
+					windup = (key as Dictionary).get("bones", {})
+				elif t >= MeleeModule.POSE_ACTIVE_FROM and t <= MeleeModule.POSE_RECOVERY_FROM and strike.is_empty():
+					strike = (key as Dictionary).get("bones", {})
+				ends = ends or is_equal_approx(t, 1.0)
+			check(not windup.is_empty() and not strike.is_empty() and ends and str(windup) != str(strike),
 					"%s/%s has its own %s with windup, strike and recovery keys" % [id, attack_id, action_id])
 
 
@@ -1345,3 +1353,83 @@ func _test_frozen_paid_tail_refusal() -> void:
 			var fallback := set.attack("test_no_such_attack_base_move")
 			check(not fallback.is_empty() and float(fallback.guard_cost) == 0.0 and float(fallback.windup) > 0.0, "normal missing-base fallback is still a safe light attack")
 			await end_level(level)
+
+
+## 近戰動作品質（NE-488）：每一招在真的遊戲裡從待機出手播完再待機，逐格量（tests/helpers/melee_motion_checks.gd）——
+## 刃尖最快在出招段、出手時不停住再走、骨盆有轉、頭比胸穩、踩地的腳不滑、收招接回待機不跳、握點在掌心（雙手武器後手在桿上）；
+## 朝左朝右都量。再用三個故意改壞的對照證明同一套檢查抓得到：手的路徑每個關鍵點都停住、握點移開、骨盆不轉。
+const MOTION_WEAPONS: Array[String] = ["melee_dagger", "melee_blade"]
+
+
+func _test_motion_quality() -> void:
+	await open_level(10.0)
+	# 一個畫面只跑一個物理步：每一格都取得到樣，速度與跳格才量得準（和逐格量測工具相同）。
+	var steps_before := Engine.max_physics_steps_per_frame
+	Engine.max_physics_steps_per_frame = 1
+	for id in MOTION_WEAPONS:
+		var set := MeleeData.set_of(_weapon(id))
+		var moves: Array = set.combo(true)
+		if not set.hold().is_empty():
+			moves.append(str(set.hold()["attack"]))
+		for move: Variant in moves:
+			for facing: int in [1, -1]:
+				var result := await _motion_trace(id, set, str(move), facing, "")
+				check(result.is_empty(), "%s/%s facing %d moves cleanly %s" % [id, move, facing, result])
+	# 故意改壞的對照：同一招、同一套量法，要失敗並說出是哪一項。
+	var set := MeleeData.set_of(_weapon("melee_blade"))
+	var linear := await _motion_trace("melee_blade", set, "cut_1", 1, "linear")
+	check(_mentions(linear, "hand path stops and restarts"), "a path that stops at every key is caught: %s" % linear)
+	var off := await _motion_trace("melee_blade", set, "cut_1", 1, "grip-off")
+	check(_mentions(off, "off the palm"), "a grip moved off the palm is caught: %s" % off)
+	var stiff := await _motion_trace("melee_blade", set, "cut_1", 1, "no-hip")
+	check(_mentions(stiff, "pelvis turns only"), "a swing without the pelvis is caught: %s" % stiff)
+	Engine.max_physics_steps_per_frame = steps_before
+	await end_level(level)
+
+
+func _mentions(problems: PackedStringArray, text: String) -> bool:
+	for line in problems:
+		if line.contains(text):
+			return true
+	return false
+
+
+func _motion_trace(id: String, set: MeleeSet, move: String, facing: int, negative: String) -> PackedStringArray:
+	var player := _arm(id)
+	player._interrupt_melee()
+	player.loadout.reset(_weapon(id))  # 每一招都從滿電開始（錘與鞭每揮耗電）
+	player._melee_combo_left = 0.0
+	player.velocity = Vector2.ZERO
+	player.facing = facing
+	_aim(player, Vector2(facing, 0))
+	await physics_frames(40)
+	var origin := player.global_position
+	var frames: Array = [MeleeMotionChecks.sample(player, "idle", -1.0, origin, facing)]
+	if not player._start_melee_attack(false):
+		return PackedStringArray(["did not start"])
+	player._melee_attack = set.attack(move, move == set.extension_attack())
+	var attack: Dictionary = player._melee_attack
+	if negative == "linear":
+		MeleeMotionChecks.stop_every_key(attack)
+	var follow_end := MeleeMotionChecks.follow_end(attack)
+	var tail := 0
+	var guard := 0
+	while (player.melee_pose_progress() >= 0.0 or tail < 20) and guard < 300:
+		await runner.get_tree().physics_frame
+		await runner.get_tree().process_frame
+		guard += 1
+		if player.melee_pose_progress() < 0.0:
+			tail += 1
+		var held := player._visual.melee_held()
+		if negative == "grip-off":
+			held._origin += held._direction * 3.0
+		var frame := MeleeMotionChecks.sample(player, MeleeMotionChecks.phase_of(player.melee_pose_progress(), follow_end), player.melee_pose_progress(), origin, facing)
+		if negative == "no-hip":
+			frame["bones"]["hip"] = 0.0
+		frames.append(frame)
+	player.facing = 1
+	_aim(player, Vector2.RIGHT)
+	var summary := MeleeMotionChecks.summarize(frames)
+	summary["path_stops"] = MeleeMotionChecks.path_stops(attack)
+	return MeleeMotionChecks.problems(summary, MeleeMove.hits(attack).size(), MeleeMove.hands(attack) == 2, float(attack["range"]),
+			bool(set.hold().get("loop", false)) and str(set.hold().get("attack", "")) == move)

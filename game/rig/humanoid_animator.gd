@@ -201,6 +201,8 @@ var _relax := 0.0
 ## 專屬動作：目前（或剛結束、正在淡出）的動作、各骨頭的目標角度與權重。
 var _action_pose: Dictionary = {}
 var _action_w := 0.0
+var _action_sharpness := POSE_SHARPNESS
+var _input_melee_feet := Vector4.ZERO
 var _action_skip_ik := false
 var _action_weapon_angle := NAN  # 動作指定的武器角度（NAN＝跟著手轉）
 var _springs: Array[Dictionary] = []
@@ -412,6 +414,7 @@ func update(delta: float, input: RigInput) -> void:
 	var look_angle := aim_angle * (1.0 - _relax)  # 頭與上身看前方，不跟著垂下的槍口低頭
 	aim_angle = lerpf(aim_angle, float(relax["aim"]), _relax)
 
+	_input_melee_feet = input.melee_feet if not input.dead else Vector4.ZERO
 	_gait_on = false
 	_gait_floor = NAN
 	_gait_level = false
@@ -424,7 +427,8 @@ func update(delta: float, input: RigInput) -> void:
 	target[&"_hip_x"] = float(target.get(&"_hip_x", 0.0)) - _recoil * float((_motion["recoil"] as Dictionary)["hip"])  # 開火的後座把身體往後頂
 	_apply_action(delta, input, target)
 	_apply_melee_body(input, target)
-	var blend := 1.0 - exp(-POSE_SHARPNESS * delta)
+	# 專屬動作可以要求更快追上關鍵姿勢（sharpness，NE-488：3 格的出招段才到得了出手姿勢）；依動作權重淡入淡出。
+	var blend := 1.0 - exp(-lerpf(POSE_SHARPNESS, _action_sharpness, _action_w) * delta)
 	for bone_name: StringName in target.keys():
 		if bone_name == &"_hip_y" or bone_name == &"_hip_x":
 			continue
@@ -604,7 +608,7 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 		_set_legs_from(pose, dash["legs"])
 	elif not input.on_floor:
 		_air_pose(pose, m["air"], v.y)
-	elif speed_ratio > float(move["threshold"]):
+	elif speed_ratio > float(move["threshold"]) and not input.melee_stance:  # 出招時被前衝帶著走不算走路（NE-488：腳由踏步決定）
 		var swing := float(move["swing"]) * minf(speed_ratio, 1.0)
 		var grounded := _has_grounded_gait()
 		var stride := maxf(8.0, float(move["stride"]))
@@ -908,6 +912,10 @@ func _pin_feet() -> void:
 	for i in LEG_CHAINS.size():
 		offsets.append(Vector2(_idle_foot_x[i] - _global_pos[LEG_CHAINS[i][0]].x, 0.0))
 		angles.append(0.0)
+	if _input_melee_feet != Vector4.ZERO:
+		# 近戰踏步（NE-488）：前腳／後腳相對待機站位的位移與抬起高度。
+		offsets[0] += Vector2(_input_melee_feet.x, _input_melee_feet.y)
+		offsets[1] += Vector2(_input_melee_feet.z, _input_melee_feet.w)
 	_place_feet(offsets, angles, _idle_pin_w, 0.0, float((_motion["idle"] as Dictionary)["pin_reach"]), true, _land_sag())
 
 
@@ -1578,9 +1586,20 @@ func _solve_melee_path(input: RigInput) -> void:
 	for bone_name: StringName in chain:
 		before.append(_rig.bone(bone_name).rotation)
 	var weapon := input.melee_path_weapon
-	var grip: Vector2 = (_global_pos[&"arm_front_upper"] as Vector2) + Vector2.from_angle(input.melee_path_angle) * input.melee_path_reach
-	_reach_arm(&"arm_front_upper", &"arm_front_lower", &"hand_front", grip - _rig.hand_grip_offset(&"hand_front").rotated(weapon), weapon)
+	var shoulder: Vector2 = _global_pos[&"arm_front_upper"]
+	var grip: Vector2 = shoulder + Vector2.from_angle(input.melee_path_angle) * input.melee_path_reach
 	var w := smoothstep(0.0, 1.0, input.melee_path_w)
+	if input.melee_grip and input.melee_ready.is_finite():
+		# 有待機拿法時，進出招式內插的是「手要去的位置與角度」再解一次 IK（NE-488）：
+		# 兩個 IK 解的骨頭角度直接內插，手會離開兩條路徑、在收招最後幾格晃一下。
+		var ready_grip := shoulder + Vector2(input.melee_ready.x + sin(_phase) * _arm_swing(input), input.melee_ready.y).rotated(_global_angle.get(&"chest", 0.0))
+		var hand_angle := lerp_angle(input.melee_ready.z, weapon, w)
+		var target := ready_grip.lerp(grip, w)
+		_reach_arm(&"arm_front_upper", &"arm_front_lower", &"hand_front", target - _rig.hand_grip_offset(&"hand_front").rotated(hand_angle), hand_angle)
+		for bone_name: StringName in chain:
+			_rig.bone(bone_name).rotation = wrapf(_rig.bone(bone_name).rotation, -PI, PI)
+		return
+	_reach_arm(&"arm_front_upper", &"arm_front_lower", &"hand_front", grip - _rig.hand_grip_offset(&"hand_front").rotated(weapon), weapon)
 	for i in chain.size():
 		var bone := _rig.bone(chain[i])
 		# IK 算出來的是兩個方向角相減，可能超出 ±π（同一個姿勢、轉了一圈）；包回來，插值與關節檢查才不會繞遠路。
@@ -1810,9 +1829,11 @@ func _apply_action(delta: float, input: RigInput, target: Dictionary) -> void:
 		else:
 			RigLibrary.report_once("action:" + str(input.action), "[HumanoidAnimator] %s 沒有專屬動作「%s」" % [ACTIONS_PATH, input.action])
 	if def.is_empty():
-		_action_w = move_toward(_action_w, 0.0, 10.0 * delta)
+		# 近戰被打斷：和招式路徑同一個權重淡出（NE-488）；其他動作照舊每秒 10 淡出。
+		_action_w = minf(_action_w, input.melee_clip_weight) if input.melee_clip_weight >= 0.0 else move_toward(_action_w, 0.0, 10.0 * delta)
 	else:
 		_action_skip_ik = bool(def.get("skip_ik", false))
+		_action_sharpness = clampf(float(def.get("sharpness", POSE_SHARPNESS)), POSE_SHARPNESS, 120.0)
 		_action_weapon_angle = float(def["weapon_angle"]) if def.has("weapon_angle") else NAN
 		if input.melee_clip_weight >= 0.0:
 			_action_w = input.melee_clip_weight
@@ -1833,7 +1854,7 @@ func _apply_action(delta: float, input: RigInput, target: Dictionary) -> void:
 ## 動作在進度 t 的各骨頭角度（含 _hip_x／_hip_y）：每根骨頭只看有寫到它的 key，之間用 smoothstep 內插，前後超出就停在端點。
 ## 每個動作的 key 整理成「每根骨頭一條軌跡」只做一次（快取在 _action_tracks，動作資料換了新的字典就重整），
 ## 每格只做內插；角色在出招時不再每格重新配置字典與陣列。
-var _action_tracks: Dictionary = {}  # 動作名稱 → [bones: Array[StringName], times: Array[PackedFloat64Array], values: Array[PackedFloat64Array]]
+var _action_tracks: Dictionary = {}  # 動作名稱 → [bones, times: Array[PackedFloat64Array], values: Array[PackedFloat64Array], def, cubic: bool, stops: Array[PackedByteArray]]
 
 
 func _sample_action(def: Dictionary, t: float, name: StringName = &"") -> Dictionary:
@@ -1845,6 +1866,9 @@ func _sample_action(def: Dictionary, t: float, name: StringName = &"") -> Dictio
 		var values: PackedFloat64Array = tracks[2][i]
 		var last := times.size() - 1
 		var value: float = values[last]
+		if tracks[4]:
+			out[bones[i]] = KeyCurve.sample(times, values, tracks[5][i], t)
+			continue
 		if t <= times[0]:
 			value = values[0]
 		else:
@@ -1877,10 +1901,11 @@ func _tracks_of(def: Dictionary, name: StringName) -> Array:
 			if not points.has(bone):
 				points[bone] = []
 				order.append(bone)
-			(points[bone] as Array).append([kt, float(values[bone])])
+			(points[bone] as Array).append([kt, float(values[bone]), 1 if bool(k.get("stop", false)) else 0])
 	var bones: Array = []
 	var times: Array = []
 	var samples: Array = []
+	var stops: Array = []
 	for bone: Variant in order:
 		var bone_name := StringName(str(bone))
 		if bone_name != &"_hip_x" and bone_name != &"_hip_y" and not _rig.has_bone(bone_name):
@@ -1888,13 +1913,17 @@ func _tracks_of(def: Dictionary, name: StringName) -> Array:
 			continue
 		var track_t := PackedFloat64Array()
 		var track_v := PackedFloat64Array()
+		var track_s := PackedByteArray()
 		for point: Array in points[bone]:
 			track_t.append(float(point[0]))
 			track_v.append(float(point[1]))
+			track_s.append(int(point[2]))
 		bones.append(bone_name)
 		times.append(track_t)
 		samples.append(track_v)
-	var result := [bones, times, samples, def]
+		stops.append(track_s)
+	# interp "cubic"（NE-488）：關鍵點之間速度連續（KeyCurve），只有 stop 的關鍵點與兩端停住；沒寫維持每段各自 smoothstep。
+	var result := [bones, times, samples, def, str(def.get("interp", "")) == "cubic", stops]
 	_action_tracks[name] = result
 	return result
 

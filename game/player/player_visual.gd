@@ -28,6 +28,18 @@ const CHECK_TIME := 0.45
 const LASH_SEGMENTS := 10
 ## 軌跡一開始就已經掃過的比例（0~1，掃出弧度的段落在前 40%）。
 const TRAIL_HEAD_START := 0.3
+## 拿著近戰武器時的拖尾（NE-488）：沿著真的刃（招式資料 contact_span 那一段）每個物理影格記一筆，
+## 只在出招到跟隨段記、刃動得夠快才畫，每筆活 trail.life 秒；不再在身前畫一個固定方向的圓弧。
+const EDGE_SAMPLES := 8
+const EDGE_MIN_STEP := 1.5
+const EDGE_RECORD_TO := 0.8
+const EDGE_MIN_AREA := 1.0
+## 拖尾從刃的哪裡開始（接觸段的比例）、最亮時的不透明度與亮度倍率（克制：不蓋過刀本身）。
+const EDGE_BAND := 0.7
+const EDGE_ALPHA := 0.22
+const EDGE_GLOW := 0.5
+const EDGE_SUBSTEPS := 3
+const EDGE_TAPER := 0.55
 ## 電話亭撥號：專屬動作名稱、話筒的手持外觀，以及動作進度中「拿起話筒」與「掛上話筒」的時間點（話筒只在這段期間在手上）。
 const PHONE_ACTION := &"rin.phone_call"
 const HANDSET_VISUAL := "handset"
@@ -36,6 +48,14 @@ const HANDSET_OUT := 0.9
 const MELEE_ACTION_PREFIX := "rin.melee_"
 ## 招式結束後武器路徑的權重每秒減少多少（約 0.05 秒放回平常的姿勢）。
 const MELEE_PATH_BLEND := 20.0
+## 招式路徑與姿勢片段淡入、淡出的動作進度（NE-488）。
+const MELEE_PATH_IN := 0.12
+## 招式被打斷時路徑與姿勢片段一起淡出的速度（每秒）。
+const MELEE_RELEASE_BLEND := 8.0
+const MELEE_PATH_OUT := 0.9
+## 近戰踏步（NE-488）：招式被打斷時兩隻腳回到待機站位的速度（骨架單位／秒），以及腳離待機站位最多多遠。
+const MELEE_FEET_RETURN := 60.0
+const MELEE_FEET_LIMIT := 20.0
 ## 雙手招式時後手握在離後肩「手臂全長的這個比例」的桿上（手肘自然彎著）。
 const SECOND_HAND_BEND := 0.72
 ## 後手的握點離後肩至少「手臂全長的這個比例」：再近手肘就折到底，關節的網格會變得太窄。
@@ -65,6 +85,15 @@ var _drew_effects := false
 ## 進行中的揮砍軌跡：{age, trail（資料）, facing}；最多同時兩條，亮度有上限，不走粒子預算。
 var _trails: Array[Dictionary] = []
 var _thrust_trail_points := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
+var _edge_inner := PackedVector2Array()
+var _edge_grip := PackedVector2Array()
+var _edge_outer := PackedVector2Array()
+var _edge_age := PackedFloat32Array()
+var _edge_head := 0
+var _edge_count := 0
+var _edge_trail: Dictionary = {}
+var _edge_quad := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
+var _edge_colors := PackedColorArray([Color.WHITE, Color.WHITE, Color.WHITE, Color.WHITE])
 ## 手上的近戰武器（握在拳頭裡、有自己的重量）。
 var _melee_held: MeleeHeld
 ## 近戰武器的刃光（真的光源）。
@@ -84,6 +113,17 @@ var _ghost_timer := 0.0
 var _ghost_pool: DashSilhouettePool
 ## 重生淡入剩餘秒數（0＝沒有在重生）。
 var _materialize_left := 0.0
+const SECOND_ARM: Array[StringName] = [&"arm_back_upper", &"arm_back_lower", &"hand_back"]
+## 後手放開桿子時過渡到垂手的速度（每秒）。
+const SECOND_RELEASE_SPEED := 10.0
+var _second_pose := PackedFloat32Array([0.0, 0.0, 0.0])
+var _second_hold := 0.0
+var _second_held_now := false
+var _feet_lift := Vector2.ZERO
+var _feet_attack: Dictionary = {}
+var _feet_start_x := 0.0
+var _feet_carry := Vector2.ZERO
+var _feet_now := Vector2.ZERO
 var _phone_t := -1.0  # 撥號動作已經過的秒數；負值＝不在撥號
 var _phone_weapon := ""
 var _interacting := false
@@ -299,6 +339,10 @@ func notify_melee_swing(trail: Dictionary, swing_facing: int, direction := Vecto
 	# 鞭類武器的鞭身自己會甩（NE-276），不再疊一條畫出來的波浪軌跡。
 	if str(trail.get("style", "arc")) == "lash" and _melee_held != null and _melee_held.whip() != null and _melee_held.whip().is_laid():
 		return
+	if shows_melee_weapon():
+		# 拿著近戰武器：拖尾跟著真的刃走（_record_edge），這裡只記下這一揮的外觀。
+		_edge_trail = trail
+		return
 	if _trails.size() >= MeleeData.MAX_TRAILS:
 		_trails.remove_at(0)
 	var base := direction.angle() if direction != Vector2.ZERO else (0.0 if swing_facing > 0 else PI)
@@ -472,13 +516,19 @@ func _update_melee_path(delta: float) -> PackedFloat32Array:
 	var path := player.melee.path_now() if player.holds_melee_weapon() and _phone_t < 0.0 and _input.action != &"" else PackedFloat32Array()
 	_input.melee_clip_weight = -1.0
 	if path.is_empty():
-		_input.melee_path_w = move_toward(_input.melee_path_w, 0.0, delta * MELEE_PATH_BLEND)
+		if _input.melee_ready.is_finite() and _input.melee_path_w > 0.0:
+			# 招式被打斷（受傷、跳、換武器）：招式路徑與姿勢片段用同一個權重一起淡出（約 0.12 秒），
+			# 不然兩層各自淡出，前臂會先被拉到片段的待機角度再跳回手臂 IK（NE-488）。
+			_input.melee_path_w = move_toward(_input.melee_path_w, 0.0, delta * MELEE_RELEASE_BLEND)
+			_input.melee_clip_weight = _input.melee_path_w
+		else:
+			_input.melee_path_w = move_toward(_input.melee_path_w, 0.0, delta * MELEE_PATH_BLEND)
 	else:
 		_input.melee_path_w = 1.0
 		if _input.melee_ready.is_finite():
 			var progress := player.melee_pose_progress()
-			# 命中階段完整沿用招式路徑，前搖和尾段各自接回持武姿勢。
-			_input.melee_path_w = smoothstep(0.0, MeleeModule.POSE_ACTIVE_FROM, progress) * (1.0 - smoothstep(0.86, 1.0, progress))
+			# 招式路徑的起點與終點就是持武姿勢（NE-488），只在最前與最後一小段淡入淡出：前搖的預備要看得到，不能被淡入吃掉。
+			_input.melee_path_w = smoothstep(0.0, MELEE_PATH_IN, progress) * (1.0 - smoothstep(MELEE_PATH_OUT, 1.0, progress))
 			_input.melee_clip_weight = _input.melee_path_w
 	if not path.is_empty():
 		_input.melee_path_angle = path[0]
@@ -486,6 +536,62 @@ func _update_melee_path(delta: float) -> PackedFloat32Array:
 		_input.melee_path_weapon = path[0] + path[2]
 	_input.melee_body = player.melee.body_now() if player.holds_melee_weapon() and _input.action != &"" else Vector3.ZERO
 	return path
+
+
+## 近戰踏步（NE-488）：踩地的腳鎖在地面上（身體被前衝帶走時，腳相對身體往後退），招式指定的那隻腳踏出去，
+## 收招時兩隻腳一步收回待機站位。連段換下一招時從目前的腳位接著算，被打斷時腳以固定速度回到站位，不跳格。
+func _update_melee_feet(delta: float) -> void:
+	var active := player.holds_melee_weapon() and player.melee.is_active() and _phone_t < 0.0 and player.is_on_floor() and _input.action != &""
+	_input.melee_stance = active
+	if not active:
+		# 被打斷（受傷、跳、換武器）：腳的位移與抬起都慢慢回到站位，不讓抬著的腳一格砸回地面。
+		_feet_attack = {}
+		_feet_now = _feet_now.move_toward(Vector2.ZERO, delta * MELEE_FEET_RETURN)
+		_feet_lift = _feet_lift.move_toward(Vector2.ZERO, delta * MELEE_FEET_RETURN * 0.5)
+		_input.melee_feet = Vector4(_feet_now.x, _feet_lift.x, _feet_now.y, _feet_lift.y)
+		return
+	var attack: Dictionary = player.melee.attack
+	if not is_same(attack, _feet_attack):
+		_feet_attack = attack
+		_feet_start_x = player.global_position.x
+		_feet_carry = _feet_now
+	var progress := player.melee_pose_progress()
+	var plan := MeleeMove.feet_at(attack, progress)
+	var settle := MeleeMove.feet_settle(attack, progress)
+	var to_local := rig.global_transform.affine_inverse()
+	var scale_y := maxf(0.001, absf(rig.global_transform.get_scale().y))
+	var facing := 1.0 if player.facing >= 0 else -1.0
+	var root := to_local.basis_xform(Vector2(player.global_position.x - _feet_start_x, 0.0)).x
+	var front := _feet_carry.x + to_local.basis_xform(Vector2(plan.x * facing, 0.0)).x - root
+	var back := _feet_carry.y + to_local.basis_xform(Vector2(plan.z * facing, 0.0)).x - root
+	# 收回站姿那一步：離站位半個像素以上就抬腳（2～3 像素）。
+	var arc := MeleeMove.step_arc(settle)
+	var lift_front := plan.y / scale_y + (clampf(absf(front) * 0.5, 2.0, 3.0) if absf(front) > 0.5 else 0.0) * arc
+	var lift_back := plan.w / scale_y + (clampf(absf(back) * 0.5, 2.0, 3.0) if absf(back) > 0.5 else 0.0) * arc
+	_feet_now = Vector2(clampf(front * (1.0 - settle), -MELEE_FEET_LIMIT, MELEE_FEET_LIMIT), clampf(back * (1.0 - settle), -MELEE_FEET_LIMIT, MELEE_FEET_LIMIT))
+	_feet_lift = Vector2(lift_front, lift_back)
+	_input.melee_feet = Vector4(_feet_now.x, lift_front, _feet_now.y, lift_back)
+
+
+## 後手握在桿上的姿勢（三根骨頭的角度）；後手放開桿子時（被打斷、搆不到）從這個姿勢過渡到骨架原本的垂手，不單格跳（NE-489）。
+func _hold_second_pose() -> void:
+	for i in SECOND_ARM.size():
+		_second_pose[i] = rig.bone(SECOND_ARM[i]).rotation
+	_second_hold = 1.0
+	_second_held_now = true
+
+
+func _release_second_hand(delta: float) -> void:
+	if _second_held_now:
+		_second_held_now = false
+		return
+	if _second_hold <= 0.0 or not rig.has_bone(&"hand_back"):
+		return
+	_second_hold = move_toward(_second_hold, 0.0, delta * SECOND_RELEASE_SPEED)
+	var w := smoothstep(0.0, 1.0, _second_hold)
+	for i in SECOND_ARM.size():
+		var bone := rig.bone(SECOND_ARM[i])
+		bone.rotation = lerp_angle(bone.rotation, _second_pose[i], w)
 
 
 ## 撿起、舉著、丟出（NE-254）：雙手空出來（收起武器外觀），播放 rin.carry_* 動作；結束後放回武器。回傳是否正在拿東西。
@@ -574,6 +680,7 @@ func _physics_process(delta: float) -> void:
 	_input.melee_grip = shows_melee_weapon()
 	_input.melee_ready = MeleeData.set_of(player.loadout.active_weapon()).ready_pose() if _input.melee_grip else Vector3.INF
 	var melee_path := _update_melee_path(delta)
+	_update_melee_feet(delta)
 	# 雙手武器：另一隻手握的點用上一格武器的位置（武器要等骨架動完才知道在哪）。
 	_input.melee_second = _input.melee_grip and _melee_held.has_second_grip()
 	if _input.melee_second:
@@ -583,6 +690,7 @@ func _physics_process(delta: float) -> void:
 	if _weapon_mechanism != null:
 		_weapon_mechanism.update_reload(0.0 if _input.dead else progress)
 	_melee_held.update(delta, melee_path, _input.melee_path_w, _input.melee_ready.z)
+	_record_edge()
 	if _input.melee_second and not _input.shield_forward and (player.melee.two_handed_now() or not player.melee.is_active()):
 		# 雙手招式：武器這一格的位置定了，後手才去握桿（每一格兩隻手都在武器上，不晚一格）。
 		# 長柄武器的後手可以沿著桿子滑：握在桿上離後肩最近、搆得到的那一點（手臂短，伸直刺擊時固定的握點會搆不到）。
@@ -590,6 +698,8 @@ func _physics_process(delta: float) -> void:
 		var grip := second_grip(shoulder) if player.melee.is_active() else _melee_held.second_grip()
 		if rig.place_second_hand(grip, _melee_held.angle()):
 			_melee_held.remember_second_grip(grip)
+			_hold_second_pose()
+	_release_second_hand(delta)
 	_input.recoil = 0.0
 	_input.hurt = false
 	_input.jumped = false
@@ -637,6 +747,7 @@ func _process(delta: float) -> void:
 	_blade_light.follow(self, delta)
 	_melee_hum.follow(self, delta)
 	_fire_flash = maxf(0.0, _fire_flash - delta)
+	_age_edge(delta)
 	for i in range(_trails.size() - 1, -1, -1):
 		_trails[i]["age"] = float(_trails[i]["age"]) + delta
 		if float(_trails[i]["age"]) >= float((_trails[i]["trail"] as Dictionary).get("life", 0.1)):
@@ -681,6 +792,86 @@ func _update_ghosts(delta: float) -> void:
 
 ## 揮砍軌跡：依樣式畫——arc 弧線先快速掃出一個弧再整條淡出（帶一格較細、較早的殘影）、thrust 沿揮擊方向戳出一道漸細的亮線、
 ## lash 甩出一條彎曲的鞭痕。顏色與樣式在招式資料的 trail（每把武器自己的色）；亮度限制在 TRAIL_BRIGHTNESS_MAX 以內。
+## 出招到跟隨段，每個物理影格記下刃的那一段（世界座標）。
+func _record_edge() -> void:
+	if _edge_inner.is_empty():
+		_edge_inner.resize(EDGE_SAMPLES)
+		_edge_outer.resize(EDGE_SAMPLES)
+		_edge_grip.resize(EDGE_SAMPLES)
+		_edge_age.resize(EDGE_SAMPLES)
+	var progress := player.melee_pose_progress()
+	if _edge_trail.is_empty() or not shows_melee_weapon() or progress < MeleeModule.POSE_ACTIVE_FROM or progress > EDGE_RECORD_TO 			or (_melee_held.whip() != null and _melee_held.whip().is_laid()):
+		return
+	var span := player.melee.set_in_use.contact_span()
+	var hold := _melee_held.hold()
+	var along := hold.x.normalized()
+	var tip := _melee_held.tip_point().distance_to(hold.origin)
+	var outer := hold.origin + along * clampf(span.y, 0.0, tip)
+	# 只畫刃的外側一段（最快的那一截），不是整把刀掃過的面。
+	var inner := hold.origin + along * clampf(lerpf(span.x, span.y, EDGE_BAND), 0.0, tip)
+	var last := (_edge_head - 1 + EDGE_SAMPLES) % EDGE_SAMPLES
+	if _edge_count > 0 and _edge_outer[last].distance_to(outer) < EDGE_MIN_STEP:
+		return
+	_edge_inner[_edge_head] = inner
+	_edge_outer[_edge_head] = outer
+	_edge_grip[_edge_head] = hold.origin
+	_edge_age[_edge_head] = 0.0
+	_edge_head = (_edge_head + 1) % EDGE_SAMPLES
+	_edge_count = mini(_edge_count + 1, EDGE_SAMPLES)
+	queue_redraw()
+
+
+func _age_edge(delta: float) -> void:
+	if _edge_count == 0:
+		return
+	var life := float(_edge_trail.get("life", 0.1))
+	for i in _edge_count:
+		var k := (_edge_head - 1 - i + EDGE_SAMPLES * 2) % EDGE_SAMPLES
+		_edge_age[k] += delta
+		if _edge_age[k] >= life:
+			_edge_count = i  # 更舊的也都過期了
+			break
+	queue_redraw()
+
+
+## 從最舊到最新一段一段畫：越舊越淡、越窄（刃根那一側收成尖），亮度有上限。
+func _draw_edge() -> void:
+	if _edge_count < 2 or _edge_trail.is_empty():
+		return
+	var life := maxf(0.01, float(_edge_trail.get("life", 0.1)))
+	var glow := minf(float(_edge_trail.get("brightness", 1.7)), MeleeData.TRAIL_BRIGHTNESS_MAX)
+	var tint := LightKit.glow(Color.from_string(str(_edge_trail.get("color", "")), Palette.CYAN), glow * EDGE_GLOW)
+	for i in range(_edge_count - 1, 0, -1):
+		var older := (_edge_head - 1 - i + EDGE_SAMPLES * 2) % EDGE_SAMPLES
+		var newer := (older + 1) % EDGE_SAMPLES
+		var fade := (1.0 - _edge_age[newer] / life) * (1.0 - float(i - 1) / float(_edge_count))
+		if fade <= 0.0:
+			continue
+		# 兩格之間刃是繞著握把轉過去的：照角度與長度內插切成幾小段，拖尾才是弧線而不是折線。
+		for j in EDGE_SUBSTEPS:
+			var a := float(j) / EDGE_SUBSTEPS
+			var b := float(j + 1) / EDGE_SUBSTEPS
+			var taper_a := EDGE_TAPER * (float(i) - a) / float(_edge_count)
+			var taper_b := EDGE_TAPER * (float(i) - b) / float(_edge_count)
+			_edge_quad[0] = to_local(_edge_point(_edge_outer, older, newer, a))
+			_edge_quad[1] = to_local(_edge_point(_edge_outer, older, newer, b))
+			_edge_quad[2] = to_local(_edge_point(_edge_inner, older, newer, b).lerp(_edge_point(_edge_outer, older, newer, b), taper_b))
+			_edge_quad[3] = to_local(_edge_point(_edge_inner, older, newer, a).lerp(_edge_point(_edge_outer, older, newer, a), taper_a))
+			# 刃翻轉時四邊形會交叉、刺擊時會塌成一條線：直接畫成兩個三角形（不經三角化），太小就不畫。
+			if absf((_edge_quad[1] - _edge_quad[3]).cross(_edge_quad[2] - _edge_quad[0])) < EDGE_MIN_AREA / EDGE_SUBSTEPS:
+				continue
+			_edge_colors.fill(Color(tint, EDGE_ALPHA * fade * Settings.flash_scale()))
+			draw_primitive(_edge_quad, _edge_colors, PackedVector2Array())
+
+
+## 兩筆紀錄之間的點：繞著兩格握把位置的內插點，角度與距離分開內插。
+func _edge_point(points: PackedVector2Array, older: int, newer: int, weight: float) -> Vector2:
+	var grip := _edge_grip[older].lerp(_edge_grip[newer], weight)
+	var from := points[older] - _edge_grip[older]
+	var to := points[newer] - _edge_grip[newer]
+	return grip + Vector2.from_angle(lerp_angle(from.angle(), to.angle(), weight)) * lerpf(from.length(), to.length(), weight)
+
+
 func _draw_trail(entry: Dictionary) -> void:
 	var trail: Dictionary = entry["trail"]
 	var f := float(entry["facing"])
@@ -729,7 +920,7 @@ func _draw_trail(entry: Dictionary) -> void:
 
 
 func _has_effects() -> bool:
-	return _materialize_left > 0.0 or _fire_flash > 0.0 or not _trails.is_empty() \
+	return _materialize_left > 0.0 or _fire_flash > 0.0 or not _trails.is_empty() or _edge_count > 1 \
 		or _shield.has_visible_effects(_parry_flash) or _finisher_flash > 0.0
 
 
@@ -747,6 +938,7 @@ func _draw() -> void:
 		draw_line(tip, end, LightKit.glow(Palette.WHITE, 3.0), 2.0)
 	for entry in _trails:
 		_draw_trail(entry)
+	_draw_edge()
 	_draw_shield()
 	if _finisher_flash > 0.0:
 		var t := _finisher_flash / FINISHER_FLASH_TIME
