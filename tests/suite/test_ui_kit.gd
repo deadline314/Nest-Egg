@@ -283,6 +283,7 @@ func _test_pixel_geometry() -> void:
 	for mask in [ChamferBox.Corner.ALL, ChamferBox.Corner.TOP, ChamferBox.Corner.TL, 0]:
 		for dimensions: Vector2 in [Vector2(4, 4), Vector2(7, 17), Vector2(80, 30)]:
 			var box := ChamferBox.make(Palette.UI_PANEL, Palette.CYAN, 6)
+			box.pixel_corners = true  # 預設改成 45 度斜切（NE-511）；點陣字樣式與像素工具仍可選階梯角
 			box.corners = mask
 			var points := box._outline(Rect2(Vector2(9, 13), dimensions))
 			var axis_aligned := true

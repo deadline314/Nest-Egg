@@ -127,7 +127,7 @@ func _do_pawn(item: ConsumableData) -> bool:
 	var reason := _block_text(Progression.pawn_block(item), item)
 	if not reason.is_empty():
 		context.say(reason, true)
-		Sfx.play(&"ui_error", -6.0)
+		UiCue.fire(&"ui_denied")
 		return false
 	# 先從背包拿走再記帳；記帳失敗就還回去，不會讓東西憑空消失。
 	if not context.player.consumables.take(item.id):
@@ -147,7 +147,7 @@ func _do_redeem(item: ConsumableData) -> bool:
 	var reason := _redeem_reason(item)
 	if not reason.is_empty():
 		context.say(reason, true)
-		Sfx.play(&"ui_error", -6.0)
+		UiCue.fire(&"ui_denied")
 		return false
 	# 先確認放得進背包再扣款，失敗不會白花錢。
 	if not context.player.consumables.add(item):

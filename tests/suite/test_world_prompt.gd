@@ -250,7 +250,7 @@ func _test_solver() -> void:
 	check(again == first, "同樣的輸入每次排出同樣的結果")
 
 
-## ST-16／BG-22：教學提示把 {動作} 畫成按鍵帽，鍵鼠與手把各自顯示目前的綁定；一般提示維持純文字。
+## ST-16／BG-22：教學提示把 {動作} 畫成按鍵帽，鍵鼠與手把各自顯示目前的綁定；NE-511 起一般提示也是（關掉 keycaps 才是純文字）。
 func _test_keycaps() -> void:
 	var stage := Node2D.new()
 	runner.add_child(stage)
@@ -261,7 +261,7 @@ func _test_keycaps() -> void:
 	var taught := _spawn_prompt(stage, 200.0, "換彈按 {reload}；落下要按住 {move_down} 再按 {jump}。")
 	taught.keycaps = true
 	await frames(1)
-	check(plain._segments.is_empty(), "ordinary prompts stay plain text")
+	check(plain._segments.any(func(segment: Dictionary) -> bool: return segment["cap"] and segment["text"] == InputBindings.primary_label(&"interact")), "ordinary prompts draw the same keycap as teaching prompts")
 	var caps := taught._segments.filter(func(segment: Dictionary) -> bool: return segment["cap"])
 	check(caps.size() == 3 and caps[0]["text"] == InputBindings.primary_label(&"reload"), "each action in a teaching prompt becomes its own keycap (%s)" % [caps])
 	var texts := taught._segments.filter(func(segment: Dictionary) -> bool: return not segment["cap"]).map(func(segment: Dictionary) -> String: return segment["text"])

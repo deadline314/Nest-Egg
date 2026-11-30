@@ -1,0 +1,11 @@
+{
+	"_doc": "只教一次的介面提示（NE-510）：時機寫在 when，文字由故事線寫，{動作} 會換成目前的按鍵。同一位玩家只出現一次（HudRules 的教過紀錄），完整模式每次都出現。缺語言時退回中文。",
+	"hints": {
+		"inventory_first_document": {
+			"when": "第一次取得文件或錄音時，接在拾取通知後面多一行",
+			"zh": "按 {inventory} 打開背包，拿到的文件都在裡面。",
+			"ja": "{inventory} でバッグを開くと、手に入れた書類が読める。",
+			"en": "Press {inventory} to open your bag. Any papers you pick up are in there."
+		}
+	}
+}

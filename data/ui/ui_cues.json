@@ -1,0 +1,18 @@
+{
+	"_doc": "介面的聲音事件（NE-511，design/22-living-scenes/UI_SYSTEM.md 的「介面事件」表）。共用元件在每個有意義的時刻呼叫 UiCue.fire(事件)；有同名的聲音事件（data/feel/sound_events.json 的 events）就播它，沒有就播 fallback 的既有音效，兩者都沒有就安靜。音效線只要在 sound_events.json 加同名事件就能換聲音。min_interval 是同一個事件兩次之間至少隔幾秒（連續觸發時不洗耳）。",
+	"cues": {
+		"ui_cursor":        {"fallback": "ui_move",    "volume_db": -8.0, "min_interval": 0.04},
+		"ui_confirm":       {"fallback": "ui_confirm", "volume_db": -6.0, "min_interval": 0.05},
+		"ui_back":          {"fallback": "ui_cancel",  "volume_db": -6.0, "min_interval": 0.05},
+		"ui_denied":        {"fallback": "ui_error",   "volume_db": -6.0, "min_interval": 0.12},
+		"ui_panel_open":    {"fallback": "ui_confirm",           "volume_db": -6.0, "min_interval": 0.1},
+		"ui_panel_close":   {"fallback": "ui_cancel",            "volume_db": -6.0, "min_interval": 0.1},
+		"ui_tab":           {"fallback": "ui_move",    "volume_db": -8.0, "min_interval": 0.06},
+		"ui_notify":        {"fallback": "",           "volume_db": -8.0, "min_interval": 0.25},
+		"ui_quest_update":  {"fallback": "",           "volume_db": -6.0, "min_interval": 0.5},
+		"ui_pickup":        {"fallback": "",           "volume_db": -8.0, "min_interval": 0.08},
+		"ui_weapon_switch": {"fallback": "",           "volume_db": -10.0, "min_interval": 0.06},
+		"ui_value_tick":    {"fallback": "",           "volume_db": -14.0, "min_interval": 0.05},
+		"ui_save":          {"fallback": "",           "volume_db": -6.0, "min_interval": 0.5}
+	}
+}

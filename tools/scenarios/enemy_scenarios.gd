@@ -63,6 +63,7 @@ const SCENARIOS := {
 	"steam_push": "res://tools/scenarios/steam_push_scenario.gd",
 	"area_challenge": "res://tools/scenarios/area_challenge_scenario.gd",
 	"ui_clutter": "res://tools/scenarios/ui_clutter_scenario.gd",
+	"ui_samples": "res://tools/scenarios/ui_samples_scenario.gd",
 	"unseen_challenge": "res://tools/scenarios/unseen_challenge_scenario.gd",
 	"scene_packs": "res://tools/scenarios/scene_pack_scenario.gd",
 	"lighting_scenes": "res://tools/scenarios/lighting_scene_scenario.gd",

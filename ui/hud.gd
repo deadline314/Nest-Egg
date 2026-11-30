@@ -100,6 +100,7 @@ var _loadout_signature := ""
 var _item_total := -1
 ## 操作說明卡「每個存檔只出現一次」的記號。
 const CONTROLS_CARD_TAUGHT := "controls_card"
+const INVENTORY_HINT := "inventory_first_document"
 const HINT_ACTIONS := ["move_left", "move_right", "move_down", "jump", "shoot", "block", "dash", "melee", "reload", "interact", "inventory", "pause", "use_item", "ability", "weapon_next", "weapon_prev"]
 
 
@@ -231,6 +232,7 @@ func _ready() -> void:
 	EventBus.weapon_acquired.connect(weapon_bar.announce)
 	EventBus.toast_dismiss_requested.connect(toast_banner.dismiss_text)
 	EventBus.lives_changed.connect(_on_lives_changed)
+	StoryItems.acquired.connect(_on_story_item_acquired)
 	InputBindings.bindings_changed.connect(_refresh_controls)
 	EventBus.player_cyber_changed.connect(_on_cyber_changed)
 	Progression.credits_changed.connect(_on_credits_changed)
@@ -457,7 +459,9 @@ func _render_hint() -> void:
 		shown[action] = true
 		var cap := PanelContainer.new()
 		cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var box := ChamferBox.make(Color("20333f"), Color("6c8997"), 2)
+		# 與世界提示同一個按鍵帽（Keycap 的色彩與切角，NE-511）。
+		var box := ChamferBox.make(UiStyle.keycap_color("fill"), UiStyle.keycap_color("edge"), int(UiStyle.value("keycap", "cut")))
+		box.corners = ChamferBox.Corner.BR
 		box.margins(4, 1, 4, 1)
 		cap.add_theme_stylebox_override(&"panel", box)
 		cap.add_child(UiKit.label(InputBindings.primary_label(action), UiKit.FS_BODY, Palette.UI_TEXT))
@@ -530,6 +534,18 @@ static func _toast_kind(text: String) -> UiBanner.Kind:
 	return UiBanner.Kind.INFO
 
 
+## 第一次拿到文件或錄音：拾取通知後面多一行「去背包看」，同一位玩家只出現一次（NE-510；字在 data/ui/ui_hints.json）。
+func _on_story_item_acquired(item: StoryItemData) -> void:
+	if item == null or not item.is_collectible() or HudRules.taught(INVENTORY_HINT):
+		return
+	var text := HudRules.hint_text(INVENTORY_HINT)
+	if text.is_empty():
+		return
+	HudRules.mark_taught(INVENTORY_HINT)
+	# 取得的那一行先進拾取紀錄，提示接在它後面。
+	_show_pickup_notice.call_deferred(InputBindings.format(text))
+
+
 func _on_credits_changed(credits: int, delta: int) -> void:
 	credits_tag.set_credits(credits, delta)
 	if delta != 0:
@@ -559,6 +575,7 @@ func _on_loadout_changed(loadout: Loadout) -> void:
 	if signature != _loadout_signature:
 		if not _loadout_signature.is_empty():
 			_poke("weapons")
+			UiCue.fire(&"ui_weapon_switch", self)
 		_loadout_signature = signature
 
 

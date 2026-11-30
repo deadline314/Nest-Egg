@@ -82,13 +82,13 @@ func _activate_entry(index: int) -> bool:
 	if Progression.is_ability_unlocked(ability.id):
 		if not Progression.equip_ability(ability.id):
 			return false
-		Sfx.play(&"ui_confirm", -6.0)
+		UiCue.fire(&"ui_confirm")
 		context.say(Labels.get_text(&"cyber_equipped_notice") % ability.display_name_for(Story.language))
 		return true
 	var reason := Progression.ability_unlock_block_reason(ability, Story.language)
 	if not reason.is_empty():
 		context.say(reason, true)
-		Sfx.play(&"ui_error", -6.0)
+		UiCue.fire(&"ui_denied")
 		return false
 	if not Progression.unlock_ability(ability):
 		return false

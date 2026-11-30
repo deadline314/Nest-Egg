@@ -110,7 +110,7 @@ func _select(index: int) -> void:
 		return
 	var previous := _selected
 	_selected = index
-	Sfx.play(&"ui_move", -14.0, 0.0)
+	UiCue.fire(&"ui_cursor")
 	_apply_selection(previous, true)
 
 

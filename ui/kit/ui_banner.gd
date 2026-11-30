@@ -55,6 +55,7 @@ func prompt_obstacle_rect() -> Rect2:
 
 
 func show_text(text: String, kind: Kind = Kind.INFO, hold: float = 2.0) -> void:
+	UiCue.fire(&"ui_notify", self)
 	var accent := _accent(kind)
 	var box := UiTheme.surface(accent, UiTheme.PANEL_BODY, 4)
 	box.margins(14, 4, 14, 4)
@@ -157,10 +158,11 @@ func is_showing() -> bool:
 	return modulate.a > 0.01
 
 
+## 色彩角色（UI_SYSTEM.md）：取得＝金（價值）、警告＝危險、其餘＝青（資訊）。
 static func _accent(kind: Kind) -> Color:
 	match kind:
 		Kind.ITEM:
-			return Palette.NEON_YELLOW
+			return UiStyle.color(&"objective")
 		Kind.WARNING:
-			return Palette.MAGENTA
-	return Palette.CYAN
+			return UiStyle.color(&"danger")
+	return UiStyle.color(&"accent")

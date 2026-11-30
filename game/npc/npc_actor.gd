@@ -314,7 +314,7 @@ func _prompt_reach() -> bool:
 
 ## 戰鬥中按了互動鍵：一聲短的拒絕音，說明輕晃一下，讓玩家不用讀字也知道「現在不行」。
 func _refuse() -> void:
-	Sfx.play(&"ui_error", -6.0)
+	UiCue.fire(&"ui_denied")
 	_prompt.reject()
 
 

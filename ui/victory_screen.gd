@@ -136,7 +136,7 @@ func _stat_row(label_text: String, value_text: String, color: Color) -> Control:
 ## 項目一項一項跳出，結束後才開放按鈕（避免連點直接跳過）。按確認鍵或射擊鍵可以立刻全部顯示。
 func _run_reveal() -> void:
 	await UiMotion.reveal_sequence(_rows, REVEAL_INTERVAL,
-			func(_n: Control) -> void: Sfx.play(&"ui_move", -10.0, 0.0),
+			func(_n: Control) -> void: UiCue.fire(&"ui_cursor"),
 			func() -> bool: return _skip_requested)
 	for b in _buttons:
 		if is_instance_valid(b):

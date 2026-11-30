@@ -20,10 +20,10 @@ var scanlines: float = 0.0
 var dashed: bool = false
 ## 頁籤用：不畫下邊線，讓選取中的頁籤與面板相連。
 var open_bottom: bool = false
-## 階梯像素角保持水平／垂直線段；舊工具仍可選斜切角。
-var pixel_corners: bool = true
-## 低亮度內緣；焦點覆蓋框關閉此項，避免覆蓋下方材質。
-var bevel: bool = true
+## 轉角：預設是 45 度斜切（NE-511，UI_SYSTEM.md 的「框與形狀」）；舊的像素工具與點陣字樣式仍可選階梯像素角。
+var pixel_corners: bool = false
+## 低亮度內緣（舊的立體按鈕感）：新的儀表語言是平的，預設關。
+var bevel: bool = false
 ## 內側光暈（亮度 0 表示不畫）。
 var glow: Color = Color(0, 0, 0, 0)
 ## 底色的層次：最底下的顏色（alpha 為 0 表示單色）；由上到下漸變。

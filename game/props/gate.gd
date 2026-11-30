@@ -167,7 +167,7 @@ func _physics_process(_delta: float) -> void:
 	elif Input.is_action_just_pressed(&"interact") and not latch_side and not get_tree().paused and _latch_prompt_in_reach() \
 			and Story.framing.interaction_prompt_target() == null:
 		# 另一側按互動鍵：拉不開，給一聲拒絕音並讓說明輕晃（NE-432 的同一套回饋）。
-		Sfx.play(&"ui_error", -6.0)
+		UiCue.fire(&"ui_denied")
 		_prompt.reject()
 
 

@@ -212,12 +212,12 @@ func _activate_entry(index: int) -> bool:
 	var reason := _block_text(Progression.upgrade_block(weapon, upgrade), upgrade.cost)
 	if not reason.is_empty():
 		context.say(reason, true)
-		Sfx.play(&"ui_error", -6.0)
+		UiCue.fire(&"ui_denied")
 		return false
 	if not Progression.buy_upgrade(weapon, upgrade):
 		context.say(Labels.get_text(&"mods_buy_error"), true)
 		return false
-	Sfx.play(&"ui_confirm", -4.0)
+	UiCue.fire(&"ui_confirm")
 	context.say(Labels.get_text(&"mods_installed") % [WeaponTuning.base_of(weapon).short_name_for(Story.language), upgrade.display_name_for(Story.language), upgrade.cost])
 	return true
 
@@ -226,12 +226,12 @@ func _activate_arm(part: ArmShieldPartData) -> bool:
 	var reason := _block_text(Progression.arm_shield_block(part), part.cost, true)
 	if not reason.is_empty():
 		context.say(reason, true)
-		Sfx.play(&"ui_error", -6.0)
+		UiCue.fire(&"ui_denied")
 		return false
 	if not Progression.buy_arm_shield_part(part):
 		context.say(Labels.get_text(&"mods_arm_error"), true)
 		return false
-	Sfx.play(&"ui_confirm", -4.0)
+	UiCue.fire(&"ui_confirm")
 	context.say(Labels.get_text(&"mods_arm_installed") % [part.display_name_for(Story.language), part.cost])
 	return true
 

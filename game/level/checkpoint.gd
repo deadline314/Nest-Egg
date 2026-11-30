@@ -285,6 +285,7 @@ func _play_confirm(first: bool) -> void:
 	_confirm_t = 0.0
 	_confirm_len = CONFIRM_FIRST if first else CONFIRM_AGAIN
 	Sfx.play(&"ui_confirm", -4.0 if first else -10.0)
+	UiCue.fire(&"ui_save", self)
 	if first:
 		Fx.flash_light(global_position + Vector2(0, -30), Palette.CYAN, 120.0, 1.6, 0.45)
 	show_caption(_text("set" if first else "refilled"), CAPTION_FIRST if first else CAPTION_AGAIN)

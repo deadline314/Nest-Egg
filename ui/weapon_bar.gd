@@ -247,11 +247,8 @@ func is_selection_moving() -> bool:
 
 func _draw() -> void:
 	if _active_slot >= 0:
-		if _select_box == null:
-			_select_box = ChamferBox.make(Color(Palette.UI_PANEL_HI, 0.85), Palette.CYAN_DIM, 3)
-		var rect := Rect2(0.0, _select_y, size.x, ROW_SIZE.y)
-		_select_box.draw(get_canvas_item(), rect)
-		draw_rect(Rect2(0.0, _select_y + 3.0, 2.0, ROW_SIZE.y - 6.0), Palette.CYAN)
+		# 手上的武器（NE-511）：儀表框＋四角角標，左緣青色重點邊；選取框在列與列之間滑動。
+		UiStyle.panel(self, Rect2(0.0, _select_y, size.x, ROW_SIZE.y), &"accent", 1.0, true)
 	_draw_announce()
 
 
@@ -278,10 +275,8 @@ func _draw_announce() -> void:
 	if not box.has_area():
 		return
 	# 底與外框跟著文字一起淡出（不用共用樣式盒，才能逐格調透明度）。
-	draw_rect(box, Color(Palette.UI_PANEL, 0.85 * alpha))
-	draw_rect(box, Color(Palette.CYAN_DIM, alpha), false, 1.0)
-	draw_rect(Rect2(box.position.x, box.position.y + 3.0, 2.0, ROW_SIZE.y - 6.0), Color(Palette.CYAN, alpha))
-	draw_string(font, box.position + Vector2(6.0, 13.0), _hint_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, Color(Palette.UI_TEXT, alpha))
+	UiStyle.panel(self, box, &"accent", alpha)
+	draw_string(font, box.position + Vector2(6.0, 13.0), _hint_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, Color(UiStyle.color(&"ink"), alpha))
 
 
 func row_count() -> int:
@@ -321,7 +316,8 @@ class _Row:
 		var font := UiKit.font()
 		var muted := Color(Palette.UI_MUTED, 0.5)
 		# 選取框由武器欄本身畫（會在列與列之間滑動），這裡只畫內容。
-		draw_string(font, Vector2(7, 13), str(slot + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, Palette.CYAN if active else muted)
+		# 欄號用等寬數字（儀表的刻字）。
+		draw_string(UiKit.special_font(&"readout"), Vector2(6, 13), "%02d" % (slot + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_CAPTION, UiStyle.color(&"accent") if active else muted)
 		if weapon == null:
 			draw_string(font, Vector2(24, 13), "—", HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, muted)
 			return

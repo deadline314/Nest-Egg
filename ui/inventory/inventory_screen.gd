@@ -154,7 +154,7 @@ func open() -> void:
 	_refresh_legend()
 	_refresh_credits()
 	_play_open_animation()
-	Sfx.play(&"ui_confirm", -8.0, 0.0)
+	UiCue.fire(&"ui_panel_open", self)
 	opened.emit()
 
 
@@ -167,7 +167,7 @@ func close() -> void:
 	# 遊戲立刻繼續，關閉動畫只是視覺上的收合。
 	get_tree().paused = false
 	UiKit.set_cursor_visible(false)
-	Sfx.play(&"ui_cancel", -8.0, 0.0)
+	UiCue.fire(&"ui_panel_close", self)
 	_play_close_animation()
 	closed.emit()
 
@@ -185,7 +185,7 @@ func select_tab(index: int) -> void:
 		return
 	_pages[_current].page_hidden()
 	_current = index
-	Sfx.play(&"ui_move", -10.0, 0.0)
+	UiCue.fire(&"ui_tab", self)
 	_show_page(index, true)
 	_refresh_tab_labels()
 
