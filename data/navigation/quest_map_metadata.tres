@@ -2340,7 +2340,7 @@ billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch3_clearwater"
 skip_flags = PackedStringArray()
 story_triggers = PackedStringArray()
-hints = PackedStringArray("公開報表的查核往右走。安養病房的來訪要洽護理櫃檯，廠房暫停通行。", "上方的維修豎井通到泵室管線廊，貨梯接通後才開。")
+hints = PackedStringArray("查公開報表往右走。探訪安養病房找護理櫃檯，廠房暫時不能過去。", "上方的維修豎井通到泵室管線廊，貨梯接通後才開。")
 layout_path = "res://data/levels/ch3_mezzanine_map.json"
 
 [sub_resource type="Resource" id="Resource_2pwwj"]
@@ -2440,10 +2440,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 広場の貨物リフトへ"
 })
 requires_flag = &"ch3_departure_done"
-locked_text = "先和老 K 吃完早飯，確認今天要出門。"
+locked_text = "早飯還沒吃完，跟老 K 說一聲再出門。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Finish breakfast and tell Old K you're leaving.",
-"ja": "朝食を済ませて、老Kに出かけると伝える。"
+"en": "You haven't finished breakfast. Tell Old K before you head out.",
+"ja": "朝ご飯がまだ。老Kに声をかけてから出かけよう。"
 })
 
 [sub_resource type="Resource" id="Resource_iixw3"]
@@ -2621,7 +2621,7 @@ billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch3_clearwater"
 skip_flags = PackedStringArray()
 story_triggers = PackedStringArray()
-hints = PackedStringArray("維修盒：水位降到低線後再領。", "沿纜輪維修道往上走，看得到貨梯、外梯和泵室的入口。")
+hints = PackedStringArray("維修盒要等水位降到低線才拿得到。", "沿纜輪維修道往上走，看得到貨梯、外梯和泵室的入口。")
 layout_path = "res://data/levels/ch3_plaza_map.json"
 
 [sub_resource type="Resource" id="Resource_y15mw"]
@@ -2723,7 +2723,7 @@ billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch3_clearwater"
 skip_flags = PackedStringArray()
 story_triggers = PackedStringArray("ch3_b_c02_upper_route")
-hints = PackedStringArray("維修備料：水位降到低線後再領。", "管線廊的維修豎井通到夾層，貨梯接通後才開。")
+hints = PackedStringArray("維修備料要等水位降到低線才拿得到。", "管線廊的維修豎井通到夾層，貨梯接通後才開。")
 layout_path = "res://data/levels/ch3_pump_map.json"
 
 [sub_resource type="Resource" id="Resource_u7tun"]
@@ -5410,11 +5410,11 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch3_clinic.tres": "c383381f3c8f86bfce8bacecf9bd7694e78fdfad682b2a45e78dedb06a523a38",
 "res://data/levels/ch3_gate_hall.tres": "a20abe75d519708a5940929d18475f1de828c81731d2218fa35e6d5209b278dd",
 "res://data/levels/ch3_glass_edge.tres": "957ce11b4acd6c0a7d7bf28cddf781e0f7ae974483e404f4f4a9c957180424d9",
-"res://data/levels/ch3_mezzanine.tres": "013fc420fdb82db779535c0adb67f549134a6407b6a68626645d8bc07877a48c",
+"res://data/levels/ch3_mezzanine.tres": "d51ed7b351f0d31f3b4d201d553bd6722697421b051f7d2c0fb76b951cf2516f",
 "res://data/levels/ch3_office_hall.tres": "c1d480af6d5a5411e87b3d9b8bba4407af704d21ce48017f7996f628a49c3336",
-"res://data/levels/ch3_pawnshop.tres": "60c13c80cfef4a39f836735bb3cabf041b3bd7433e306c062f9220e07abd6d6e",
-"res://data/levels/ch3_plaza.tres": "e8478fc416781a5cdc655fb303bb5d6e5a7dd126278fbba559997ad3cb708593",
-"res://data/levels/ch3_pump.tres": "287298ffd797a410aebaab21df31d7279786bbee97649f41d60ce2df0e474652",
+"res://data/levels/ch3_pawnshop.tres": "40eb822a1092b0aa58720687704f58318b3a45d5b59a716f146da4eb788b1c73",
+"res://data/levels/ch3_plaza.tres": "11d25aa0e33353c697588e72ac003ae904c63a33f3a2aec7a8a27a34beb4f309",
+"res://data/levels/ch3_pump.tres": "8e2674097249cfa6c3909d0d0384f430b7ffde1cb450ddeeeed087b1da62264b",
 "res://data/levels/ch3_showroom.tres": "1d909e2d249a5be4656cd0bf0e26b02f3563d3956be6e5ec0598911870e25ce0",
 "res://data/levels/ch4_factory_approach.tres": "17c1622682cab0a14503798fef93d34480a42e4bdd310c4c53b109a4750d5289",
 "res://data/levels/ch4_factory_cleaning.tres": "30ecb61418fc80b44b5980f21696d77f2be0a035bc650c982584fcd18c7aa57f",

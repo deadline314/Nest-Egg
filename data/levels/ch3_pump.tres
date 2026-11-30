@@ -89,7 +89,7 @@ legend = Dictionary[String, Resource]({
 "Ⓨ": ExtResource("10_ch3_pump_locker"),
 "☘": ExtResource("11_ch3_lost_badge")
 })
-hints = PackedStringArray("維修備料：水位降到低線後再領。", "管線廊的維修豎井通到夾層，貨梯接通後才開。")
+hints = PackedStringArray("維修備料要等水位降到低線才拿得到。", "管線廊的維修豎井通到夾層，貨梯接通後才開。")
 chapter = &"ch3_clearwater"
 persistent_world = true
 show_chapter_card = false
