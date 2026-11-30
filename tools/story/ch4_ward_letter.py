@@ -11,7 +11,7 @@ def add_ward_letter(source, dispatch, consent: str, collected: str):
                         "color": "#e2d5b8", "portrait": "res://art/portraits/rin.png"}
     source.documents[WITNESS_NOTE] = {
         "name": "棠同意抄下的名單", "icon": "doc_stub", "source_actor": "ch4_cabinet",
-        "description": "凜依棠同意，抄下信裡能去詢問的四處。",
+        "description": "凜在棠同意後，抄下信裡可以去問的四個地方。",
         "body": "市集可以問榕伯，復原館可以找阿梨。當舖可以問老 K，病房可以找當天替棠辦入院的護理員。原信留在棠手邊。",
     }
 

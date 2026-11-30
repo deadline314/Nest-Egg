@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 id = &"ch4_linden_witness_note"
 display_name = "棠同意抄下的名單"
-description = "凜依棠同意，抄下信裡能去詢問的四處。"
+description = "凜在棠同意後，抄下信裡可以去問的四個地方。"
 color = Color(0.78, 0.86, 0.92, 1.0)
 category = 0
 order = 404

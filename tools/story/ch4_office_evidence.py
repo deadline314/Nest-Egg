@@ -28,14 +28,14 @@ def add_office_evidence(source, dispatch):
     ]
     can_read = all_of(flag(OFFICE_OPEN), item(WARD_SLIP))
     source.add("ch4_t_ledger_check", "12", (
-        ("rin", "封面寫了十七批次。取件聯上的編號跟這張一樣。"),
-        ("lamp", "帳本留在辦公室。先展開取件聯上的那一頁。"),
+        ("rin", "封面寫著十七批次，跟取件聯上的編號一樣。"),
+        ("lamp", "帳本要留在辦公室。先翻開取件聯上寫的那一頁。"),
     ), when=all_of(can_read, negate(flag(LEDGER_READ))), options=(
-        Option("compare", "對照取件聯，展開原帳。", "ch4_t_ledger_page", "查看同批原始紀錄。"),
+        Option("compare", "對照取件聯，翻開原帳。", "ch4_t_ledger_page", "查看同一批次的原始紀錄。"),
         Option("leave", "我想先去看看旁邊的檔案。", None, "取件聯會留在背包。"),
     ), cancel_choice_on_back=True)
     source.add("ch4_t_ledger_needs_slip", "12", (
-        ("rin", "先拿病房的取件聯，才知道原帳裡是哪一批。"),
+        ("rin", "沒有病房的取件聯，我不知道原帳裡是哪一批。"),
     ), when=all_of(flag(OFFICE_OPEN), negate(item(WARD_SLIP))))
     source.add("ch4_t_ledger_page", "12", (
         ("rin", "受錨者是我，付這筆的人欄位卻遮住了。"),
@@ -57,7 +57,7 @@ def add_office_evidence(source, dispatch):
 
     source.quests.append(Quest(
         "ch4_read_original_ledger", "main", "到辦公室保存原帳",
-        "廠房裡保留了十七批次的原頁，可以拿病房的取件聯核對。",
+        "舊廠房裡留著月報十七批次的原始帳頁，可以拿病房的取件聯來核對。",
         "把原帳副本帶在身上。", LEDGER_SAVED,
         (QuestStep("在工作臺核對取件聯，讀取原帳。", LEDGER_READ, "original_ledger"),
          QuestStep("在帳本旁保存這一頁的副本。", LEDGER_SAVED, "original_ledger")),

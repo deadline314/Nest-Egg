@@ -74,7 +74,7 @@ def area_path(area):
 
 PORTALS = {
     "Ⅰ": ("pawn_ward", "ward_reception", "reception_pawn", "走往夾層病房", "ch4_documents_wrapped",
-          "先到當舖櫃檯把回執包好，以免紙張在路上淋濕。"),
+          "回執還沒包好，先到當舖櫃檯包起來，免得路上淋濕。"),
     "Ⅱ": ("reception_pawn", "pawnshop", "pawn_ward", "回當舖", "", ""),
     "Ⅲ": ("reception_ward", "nursing_ward", "ward_entry", "進安養病房", "ch4_visit_signed",
           "先找外櫃檯旁的鷺簽訪客簿，再進病房。"),
@@ -89,7 +89,7 @@ PORTALS = {
           "先找吧台旁的阿梨，問清楚舊廠換班的入口。"),
     "Ⅹ": ("approach_lounge", "revival_lounge", "lounge_factory", "回復原館", "", ""),
     "Ⅺ": ("approach_loading", "factory_loading", "loading_approach", "進舊廠裝卸帶", "ch4_factory_batch_matched",
-          "比對公用取件聯與外門的班表，才能通過貨門。"),
+          "貨門要對過公用取件聯跟外門的班表才放行。"),
     "Ⅻ": ("loading_approach", "factory_approach", "approach_loading", "從貨門回外廊", "", ""),
     "Ⅼ": ("approach_rail", "factory_loading", "loading_rail", "沿維修高架進裝卸帶", "ch4_loader_rail_released",
           "先從貨門進去，再放開廠內的維修棘輪。"),
@@ -108,7 +108,7 @@ PORTALS = {
     "↤": ("work_safety", "factory_safety", "safety_work", "退回清理線安全臺", "", ""),
     "↡": ("safety_relay", "factory_relay", "relay_safe", "回廠房接線廊", "", ""),
     "⤒": ("loading_service", "factory_safety", "safety_service", "走高架員工捷徑", "ch4_safety_shortcut_open",
-          "員工門要從安全臺內側開啟。"),
+          "員工門要從安全臺那一側打開。"),
     "⤓": ("safety_service", "factory_loading", "loading_service", "沿員工捷徑回裝卸帶", "ch4_safety_shortcut_open",
           "先放開安全臺的門栓。"),
     "Ⅽ": ("loading_rail", "factory_approach", "approach_rail", "沿維修高架回外廊", "ch4_loader_rail_released",
@@ -148,11 +148,11 @@ def _configure():
     kit.PORTALS["↻"] = dict(id="office_sunday_replay", to="", mode=0, style="door", w=28, h=64,
                             local_replay="res://game/cutscene/local_replay/last_sunday.tscn",
                             prompt="{interact} 回到最後一個週日", requires="ch4_original_ledger_saved",
-                            locked="先核對原帳，再到側門回放鷺的路線。")
+                            locked="先核對原帳，側門那段鷺的回憶才看得到。")
     kit.PORTALS["⟹"] = dict(
         id="pawnshop_next_day", to="res://data/levels/ch5_pawnshop.tres", target="", mode=0,
         style="hidden", w=32, h=44, prompt="{interact} 休息到隔天，開始第五章",
-        requires="ch4_pawnshop_homecoming_seen", locked="先在櫃台和老 K 談完帶回來的原帳。",
+        requires="ch4_pawnshop_homecoming_seen", locked="帶回來的原帳還沒跟老 K 談完。",
     )
     for glyph in ("⟱", "⇣"):
         kit.PORTALS[glyph]["style"] = "hidden"

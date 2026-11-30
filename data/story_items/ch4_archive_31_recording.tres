@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 id = &"ch4_archive_31_recording"
 display_name = "天穹第三十一版逐字稿"
-description = "天穹電話亭的標語試錄收有一段未公開的片尾。"
+description = "天穹電話亭的標語試錄裡，有一段沒有公開的片尾。"
 color = Color(0.78, 0.86, 0.92, 1.0)
 category = 0
 order = 403
