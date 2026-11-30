@@ -24,6 +24,7 @@
   "mezzanine_steel_plate": "metal",
   "steel_plate": "metal",
   "kitchen_green_panel": "wood",
+  "lounge_wall": "wood",
   "wood_panel": "wood"
  },
  "default": {

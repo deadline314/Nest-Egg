@@ -607,6 +607,41 @@
     "rail": 0.62,
     "gap": 0.3
    }
+  },
+  {
+   "id": "lounge_wall",
+   "tile_world": 48,
+   "grade": {
+    "brightness": 1.0,
+    "saturation": 1.0,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   },
+   "normal_strength": 8,
+   "cel": {
+    "kind": "wood_panel",
+    "pal": {
+     "ink": "#120907",
+     "tones": [
+      "#4a2c26",
+      "#4f3029",
+      "#462a24",
+      "#52322a"
+     ],
+     "light": "#a0684c",
+     "rail": "#2c1712"
+    },
+    "boards": 5,
+    "grain": 3,
+    "knot": 0.15,
+    "rail": 0.62,
+    "gap": 0.3
+   }
   }
  ]
 }
