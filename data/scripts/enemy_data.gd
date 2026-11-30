@@ -37,6 +37,10 @@ extends Resource
 
 @export_group("Body")
 @export var body_size: Vector2 = Vector2(12, 20)
+## 受擊框與接觸傷害的大小（0＝用 body_size）與中心的前後／上下位移（x 正＝面向的前方，跟著面向翻）。
+## 外觀比站立的碰撞身體長很多的敵人（例如四足的看門狗）用它讓判定貼合外觀；站地、撞牆的碰撞身體不變。
+@export var hit_size: Vector2 = Vector2.ZERO
+@export var hit_offset: Vector2 = Vector2.ZERO
 @export var color: Color = Color(0.9, 0.4, 0.35)
 @export var uses_gravity: bool = true
 @export var knockback_scale: float = 0.5
@@ -144,6 +148,8 @@ func validate() -> PackedStringArray:
 		problems.append("%s: max_health 必須大於 0" % id)
 	if body_size.x <= 0.0 or body_size.y <= 0.0:
 		problems.append("%s: body_size 必須為正值" % id)
+	if hit_size.x < 0.0 or hit_size.y < 0.0 or not hit_size.is_finite() or not hit_offset.is_finite():
+		problems.append("%s: hit_size 不能是負值，hit_size／hit_offset 必須是有限數" % id)
 	if light_radius < 0.0 or light_energy < 0.0 or light_mark.x < 0.0 or light_mark.y < 0.0:
 		problems.append("%s: 自帶的光的半徑、亮度與發光標記不能是負的" % id)
 	if not strike.is_empty():

@@ -30,6 +30,9 @@ func run() -> void:
 	await _test_watchdog_rampage_crash()
 	await _test_watchdog_crate()
 	_test_watchdog_paws_grounded()
+	await _test_watchdog_phase_gate()
+	await _test_hit_box_offset()
+	_test_white_armor_light_cap()
 	await check_defeatable_on_every_difficulty(ALL)
 
 
@@ -369,6 +372,7 @@ func _test_watchdog_phases() -> void:
 	var turret := dog.creature.joint_of("turret") if dog.creature != null else null
 	check(turret != null and not turret.visible, "the broken turret is gone from its back, not just switched off")
 	check(dog.current_phase()["armored"] and dog.is_leashed(), "phase two keeps the armour and the chain")
+	await wait_state(dog, &"idle", 240)  # 門檻卡血（NE-484）：轉換演完才繼續扣
 	dog.hurtbox.receive(hit(int(dog.health.max_health * 0.3), true))
 	await physics_frames(2)
 	check(dog.phase == 2 and not dog.is_leashed() and dog.current_phase()["armored"], "below 30% the chain snaps; the armour still deflects body shots")
@@ -435,14 +439,17 @@ func _test_watchdog_melee_windows() -> void:
 	var record := func(info: DamageInfo) -> void: hits.append([info.part, info.amount, info.weak_hit])
 	var on_block := func(_info: DamageInfo) -> void: blocked.append(true)
 	dog.health.damaged.connect(record)
-	dog.hurtbox.hit_blocked.connect(on_block)
+	# 判定框貼合外觀之後（NE-484）頭也在範圍裡：打到裝甲的頭或身體都算被擋下。
+	for box: Hurtbox in [dog.hurtbox] + dog.hurtbox.parts:
+		box.hit_blocked.connect(on_block)
 	var melee_damage := int(MeleeData.default_set().attack(str(MeleeData.default_set().combo()[0]))["damage"])
 	for side: float in [-1.0, 1.0]:
 		var toward := &"aim_right" if side < 0.0 else &"aim_left"
 		Input.action_press(toward)
 		hits.clear()
 		blocked.clear()
-		player.global_position = dog.global_position + Vector2(side * 24.0, 0.0)
+		# 在牠面前要站在頭的接觸範圍外（NE-484 判定框貼合外觀：頭前方 24 像素已經會被撞到），背後照舊 24 像素。
+		player.global_position = dog.global_position + Vector2(side * (50.0 if int(side) == dog.facing else 24.0), 0.0)
 		player.velocity = Vector2.ZERO
 		await physics_frames(25)
 		player._try_melee()
@@ -468,7 +475,8 @@ func _test_watchdog_melee_windows() -> void:
 		await physics_frames(40)
 	AimInput.set_virtual_gamepad(player, false)
 	dog.health.damaged.disconnect(record)
-	dog.hurtbox.hit_blocked.disconnect(on_block)
+	for box: Hurtbox in [dog.hurtbox] + dog.hurtbox.parts:
+		box.hit_blocked.disconnect(on_block)
 	await end_level(level)
 
 
@@ -592,7 +600,7 @@ func _test_watchdog_crate() -> void:
 	check(absf(frames / 60.0 - dog.pattern.environment_stagger) < 0.15, "the knock-down lasts the environment stagger (%.2f s)" % (frames / 60.0))
 	await end_level(level)
 	# 落地的貨箱擋在中間：一般撲咬不撲向它（不會一直撞貨箱），改用別的招。
-	await open_level(ARENA_TILE - 4.5)
+	await open_level(ARENA_TILE - 5.5)  # 在吠叫範圍（72 像素）外
 	var guard := await _spawn_at(ARENA_TILE)
 	guard.set_physics_process(false)
 	guard.set("_last_move", &"")
@@ -639,3 +647,66 @@ func _crate_at(tile: float) -> SuspendedLoad:
 	crate.position = Vector2(tile * 16.0, FLOOR_Y)
 	level._entities.add_child(crate)
 	return crate
+
+
+# ---------------------------------------------------------------------------
+# NE-484：門檻卡血、判定框貼合外觀、白色裝甲的光上限
+# ---------------------------------------------------------------------------
+
+## 一擊大於到門檻的距離：停在門檻、演完轉換才繼續扣；轉換中打不動；不會一次跨兩階段。
+func _test_watchdog_phase_gate() -> void:
+	await open_level(ARENA_TILE - 8.0)
+	var dog := await _spawn_at(ARENA_TILE)
+	await wait_state(dog, &"idle", 120)
+	var gate := int(dog.health.max_health * 0.6)
+	dog.hurtbox.receive(hit(int(dog.health.max_health * 0.9), true))
+	await physics_frames(1)
+	check(dog.health.current == gate and dog.phase == 1 and dog.fsm.is_in(&"phase_shift"), "a 90%% hit stops at the 60%% gate and plays the first shift (hp %d, phase %d, %s)" % [dog.health.current, dog.phase + 1, dog.fsm.current])
+	dog.hurtbox.receive(hit(10, true))
+	await physics_frames(1)
+	check(dog.health.current == gate, "damage during the shift is held back (hp %d)" % dog.health.current)
+	await wait_state(dog, &"idle", 240)
+	dog.hurtbox.receive(hit(int(dog.health.max_health * 0.9), true))
+	await physics_frames(1)
+	check(dog.health.current == int(dog.health.max_health * 0.3) and dog.phase == 2 and dog.fsm.is_in(&"phase_shift"), "the next big hit stops at the 30%% gate and plays the second shift (hp %d)" % dog.health.current)
+	await wait_state(dog, &"idle", 240)
+	dog.hurtbox.receive(lethal())
+	await physics_frames(1)
+	check(dog.is_dying(), "the last phase can be finished")
+	await end_level(level)
+
+
+## 判定框：沒寫 hit_size／hit_offset 的敵人和以前一樣；看門狗的判定框跟著面向翻、前後都在外觀 8 像素內。
+func _test_hit_box_offset() -> void:
+	await open_level(10.0)
+	var gunner := spawn(GUNNER_PATH, 30.0)
+	await physics_frames(2)
+	var size := gunner.data.body_size
+	check(gunner.hit_box_size() == size and gunner.hurtbox.shape_offset() == Vector2(0, -size.y * 0.5), "an enemy without hit data keeps its old hurt box")
+	var dog := spawn(WATCHDOG_PATH, 50.0) as PatternBoss
+	await physics_frames(2)
+	var ahead := dog.hurtbox.shape_offset().x * dog.facing  # 換成「面向前方為正」
+	var front := ahead + dog.hit_box_size().x * 0.5
+	var back := ahead - dog.hit_box_size().x * 0.5
+	check(absf(59.1 - front) <= 8.0 and absf(-32.2 - back) <= 8.0, "the watchdog hurt box hugs its art (front %.1f vs snout 59.1, back %.1f vs rear paw -32.2)" % [front, back])
+	dog.facing = -dog.facing
+	await physics_frames(2)
+	check(is_equal_approx(dog.hurtbox.shape_offset().x, dog.data.hit_offset.x * dog.facing), "the offset hurt box flips with facing")
+	await end_level(level)
+
+
+## 米白裝甲的看門狗：單盞光上限乘資料的 light_cap_scale（和主角一樣低），其他生物不變。
+func _test_white_armor_light_cap() -> void:
+	var root := (Engine.get_main_loop() as SceneTree).root
+	var dog := PartCreature.new()
+	root.add_child(dog)
+	dog.setup("watchdog")
+	dog.set_lighting(1.2, 0.8)
+	var other := PartCreature.new()
+	root.add_child(other)
+	other.setup("drone")
+	other.set_lighting(1.2, 0.8)
+	check(is_equal_approx(float(dog.get("_lighting_cap")), 0.8 * 0.625) and is_equal_approx(float(other.get("_lighting_cap")), 0.8),
+			"the white-armoured watchdog uses the lower per-light cap, other creatures keep theirs (%.3f, %.3f)" % [dog.get("_lighting_cap"), other.get("_lighting_cap")])
+	dog.free()
+	other.free()

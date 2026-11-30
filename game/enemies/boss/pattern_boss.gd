@@ -149,7 +149,7 @@ func _setup_states() -> void:
 	fsm.add(&"act", _act_tick, _act_enter)
 	fsm.add(&"recover", _recover_tick, _recover_enter)
 	fsm.add(&"yanked", _yanked_tick, _yanked_enter, _yanked_exit)
-	fsm.add(&"phase_shift", _phase_shift_tick, _phase_shift_enter)
+	fsm.add(&"phase_shift", _phase_shift_tick, _phase_shift_enter, _phase_shift_exit)
 	for kind in pattern.custom_kinds:
 		if not _implements_kind(kind):
 			push_error("[PatternBoss] %s 的資料宣告了招式種類「%s」，但 %s 沒有實作；用到它的招式不會被選" % [data.id, kind, get_script().resource_path])
@@ -159,6 +159,7 @@ func _setup_states() -> void:
 		add_child(mark)
 		mark.configure(self, pattern.mark_config, String(data.id))
 	_apply_phase(pattern.phase_for(_health_ratio(), phase_set), false)
+	_update_health_floor()
 	if pattern.wake_range > 0.0:
 		fsm.start(&"dormant")
 	else:
@@ -868,8 +869,10 @@ func _apply_phase(index: int, perform: bool) -> void:
 		_chain_snapped = false
 		if not is_on_floor():
 			_pending_shift = true  # 空中不打斷：落地那一格再演出（_physics_process），不會被略過
+			_update_health_floor()
 			return
 		fsm.transition(&"phase_shift")
+	_update_health_floor()
 
 
 ## 階段事件（資料 phases[].event）：子類別覆寫，回傳 true 代表已經接手，不播一般的階段轉換。
@@ -892,7 +895,6 @@ func _phase_shift_enter() -> void:
 	_pending_shift = false
 	if _shift_snaps_chain:
 		_face_target()  # 扯斷鍊子：朝玩家的方向往前扯
-	_start_telegraph(shift_seconds())
 	Feel.play(&"boss_phase_shift")
 	Fx.flash_light(_center(), Palette.DANGER, 160.0, _phase_flash_energy(), 0.6)
 	var blast := str(current_phase().get("shift_blast", ""))
@@ -921,6 +923,29 @@ func _snap_chain() -> void:
 
 func _phase_flash_energy() -> float:
 	return 2.0
+
+
+func _phase_shift_exit() -> void:
+	_update_health_floor(false)  # 離開時狀態機還停在 phase_shift，所以明說「不在轉換中」
+
+
+## 門檻卡血（資料 phase_gate）：轉換中（含等落地）血量不再往下扣；平常最多扣到這一階段的門檻，
+## 這一擊多出來的傷害不算，所以每一次轉換都演得到、不會一次跨兩階段。最後一階段可以打死。
+func _update_health_floor(shifting := true) -> void:
+	if pattern == null or not pattern.phase_gate or health == null:
+		return
+	if shifting and (fsm.is_in(&"phase_shift") or _pending_shift):
+		health.floor_health = maxi(1, health.current)
+		return
+	var until := float(current_phase()["until"])
+	health.floor_health = floori(until * health.max_health + 0.0001) if until > 0.0 else 0
+
+
+## 階段轉換不是出招：不亮預兆的紅色脈動光（整隻被照成一片、又一閃一閃），只靠姿勢、特效與背部的橙色標記。
+func _update_telegraph_light(delta: float) -> void:
+	if fsm.is_in(&"phase_shift"):
+		_telegraph_left = 0.0
+	super._update_telegraph_light(delta)
 
 
 func _phase_shift_tick(_delta: float) -> void:
@@ -1238,7 +1263,8 @@ func _draw_leash(straining := false) -> void:
 	var span := start.distance_to(end)
 	var slack := 0.0 if straining else clampf(1.0 - span / maxf(1.0, pattern.leash_length + 40.0), 0.0, 1.0)
 	var taut := straining or (fsm.is_in(&"yanked") and _yanked_recently)
-	var color := LightKit.glow(Palette.WARNING, 2.2) if taut else Color(0.55, 0.55, 0.6, 0.95)
+	# 拉直時發亮但不洗白（NE-484：2.2 會在胸前畫出一條全白的線）
+	var color := LightKit.glow(Palette.WARNING, 1.4) if taut else Color(0.55, 0.55, 0.6, 0.95)
 	var sag := Vector2(0, 46.0 * slack)
 	var previous := start
 	for i in range(1, CHAIN_LINKS + 1):
