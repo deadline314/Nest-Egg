@@ -1,0 +1,74 @@
+{
+  "default": "cement",
+  "materials": {
+    "brick": "cement",
+    "concrete": "cement",
+    "prologue_concrete": "cement",
+    "asphalt": "cement",
+    "street_asphalt": "cement",
+    "street_asphalt_platform": "cement",
+    "plaza_asphalt": "cement",
+    "rooftop": "cement",
+    "steel_plate": "weld",
+    "mezzanine_steel_plate": "weld",
+    "old_metal": "weld",
+    "facility_floor": "weld",
+    "facility_panel": "weld",
+    "hangar": "weld",
+    "hangar_wall": "weld",
+    "grate": "weld",
+    "container_blue": "weld",
+    "container_green": "weld",
+    "container_red": "weld",
+    "container_rust": "weld",
+    "glass_curtain": "plaster"
+  },
+  "styles": {
+    "cement": {
+      "tint": [
+        0.46,
+        0.45,
+        0.42
+      ],
+      "mix": 0.35,
+      "seam": [
+        0.16,
+        0.15,
+        0.14
+      ],
+      "edge": "ragged",
+      "fasteners": 0
+    },
+    "weld": {
+      "tint": [
+        0.44,
+        0.48,
+        0.53
+      ],
+      "mix": 0.4,
+      "seam": [
+        0.1,
+        0.1,
+        0.12
+      ],
+      "edge": "bead",
+      "fasteners": 4
+    },
+    "plaster": {
+      "tint": [
+        0.7,
+        0.7,
+        0.67
+      ],
+      "mix": 0.25,
+      "seam": [
+        0.55,
+        0.55,
+        0.53
+      ],
+      "edge": "tape",
+      "fasteners": 0
+    }
+  },
+  "_note": "tint 是補上去那一塊的底色（比舊牆新、亮），mix 是舊牆的材質透出來多少（0～1），讓補板看得出是同一面牆上補的。"
+}
