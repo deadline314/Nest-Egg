@@ -87,7 +87,7 @@
 			"height": 56.0,
 			"id": "ch1_vault",
 			"layout_path": "res://data/levels/ch1_vault_map.json",
-			"sha256": "15399cdae1af962a194e4b503e77a19d6f6278f84576c093b4a8fd7046242dac",
+			"sha256": "cfe6bf64ba9a699559e34f138356d27dea5bedd5c339acc9ee4b8121da97f468",
 			"tile_size": 16.0
 		},
 		{

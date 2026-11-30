@@ -899,11 +899,6 @@ kind = 5
 display_name = "遭遇：上層走道"
 
 [sub_resource type="Resource" id="Resource_spsgt"]
-script = ExtResource("18_kb2ry")
-id = &"ch1_rifle"
-weapon = ExtResource("19_4mrjh")
-
-[sub_resource type="Resource" id="Resource_x6ei6"]
 script = ExtResource("3_sfgi7")
 id = &"vault_street"
 target_level = "res://data/levels/ch1_street.tres"
@@ -920,6 +915,11 @@ localized_locked_text = Dictionary[String, String]({
 "ja": "整備通路は、倉庫のデータディスクを手に入れてから開く。"
 })
 height = 56
+
+[sub_resource type="Resource" id="Resource_x6ei6"]
+script = ExtResource("18_kb2ry")
+id = &"ch1_rifle"
+weapon = ExtResource("19_4mrjh")
 
 [sub_resource type="Resource" id="Resource_ply11"]
 script = ExtResource("1_fuu4v")
@@ -945,8 +945,8 @@ legend = Dictionary[String, Resource]({
 "ε": SubResource("Resource_brq07"),
 "η": SubResource("Resource_b7hav"),
 "σ": SubResource("Resource_3nxth"),
-"↞": SubResource("Resource_x6ei6"),
-"⇶": SubResource("Resource_spsgt")
+"↞": SubResource("Resource_spsgt"),
+"⇶": SubResource("Resource_x6ei6")
 })
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
@@ -5403,7 +5403,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch1_rooftop.tres": "d78e65634a7f49955d80db04182b78a9b615416b228c28e8084a88a38d45b4f5",
 "res://data/levels/ch1_stall.tres": "458af9b5fc600614727577606b70ba9114cf08656202141ee2d785810f604bb2",
 "res://data/levels/ch1_street.tres": "0ac76b39baca0c8b3e4431497864125f3853b2e9da65413ed281736d1bfa8107",
-"res://data/levels/ch1_vault.tres": "15399cdae1af962a194e4b503e77a19d6f6278f84576c093b4a8fd7046242dac",
+"res://data/levels/ch1_vault.tres": "cfe6bf64ba9a699559e34f138356d27dea5bedd5c339acc9ee4b8121da97f468",
 "res://data/levels/ch1_warehouse.tres": "d4a1a767b06c343aebf5bff47f7aadf6008572b0100236b7b4d1ad58270bcd73",
 "res://data/levels/ch2_ali_home.tres": "afcc17be922a00a813d6f0ebc543ff72ce049fbc1e95ce0af67c98d2903cfc28",
 "res://data/levels/ch2_harbor_street.tres": "0bbf6a88779506d22d0c95b7a07cfbc54dc6aa483e2de5c054aae24bbdf83782",
