@@ -249,7 +249,7 @@
 			"height": 40.0,
 			"id": "ch3_plaza",
 			"layout_path": "res://data/levels/ch3_plaza_map.json",
-			"sha256": "11d25aa0e33353c697588e72ac003ae904c63a33f3a2aec7a8a27a34beb4f309",
+			"sha256": "54526a799de15c3345c48ca8a76a8e166fb8b799942692e5887e84baf590ce2a",
 			"tile_size": 16.0
 		},
 		{

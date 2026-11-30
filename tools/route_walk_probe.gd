@@ -28,6 +28,9 @@ const ROUTES := {
 	# NE-458：港區街道的秘密房挖進路障高台的東側牆面，裂縫牆在牆面上（站在碼頭路往左打）。
 	"ch1_street": {"start": Vector2i(185, 51), "reward": true, "break_wall": true, "break_left": true, "steps": [
 		[Vector2i(179, 51), false, "高台牆面裡的小房間"], [Vector2i(188, 51), false, "走回碼頭路"]]},
+	# NE-460：廣場的維修升降台（升降梯第一次出現）：站上去等它升到頂，跨一步到維修盒的平台。
+	"ch3_plaza": {"start": Vector2i(70, 35), "reward": false, "steps": [
+		[Vector2i(70, 29), false, "站在升降台上（進區時停在底端）、等它升到頂"], [Vector2i(75, 29), false, "跨到維修盒的平台"]]},
 	"ch4_nursing_ward": {"start": Vector2i(33, 19), "reward": true, "steps": [
 		[Vector2i(35, 17), true, "收音座左邊的矮台"], [Vector2i(42, 15), true, "靠窗的收音座"],
 		[Vector2i(50, 11), true, "備品頂架"], [Vector2i(54, 11), false, "頂架盡頭的信用點"], [Vector2i(58, 19), false, "落回內廊門旁"]]},

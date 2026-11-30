@@ -2991,8 +2991,8 @@
 		},
 		"res://data/levels/ch3_plaza.tres": {
 			"layout": "res://data/levels/ch3_plaza_map.json",
-			"level_sha256": "11d25aa0e33353c697588e72ac003ae904c63a33f3a2aec7a8a27a34beb4f309",
-			"layout_sha256": "9e5ef44e14756cfb9179157bf32f3f1c60eff572929f907b62eab1a7e43042fc",
+			"level_sha256": "54526a799de15c3345c48ca8a76a8e166fb8b799942692e5887e84baf590ce2a",
+			"layout_sha256": "e18e72cb25a4af574d6f64348263042a817045fa7245c9782cc624855dab8e75",
 			"paths": {
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__loudspeaker_pole.png": true,
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__loudspeaker_pole_n.png": false,
