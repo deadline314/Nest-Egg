@@ -233,6 +233,13 @@ func second_grip_near(shoulder: Vector2, ideal := 0.0, near := 0.0, far := INF, 
 	return _origin + _direction * best
 
 
+## 上一格後手握著的桿上那一點（世界座標）；還沒握過、或握在 shaft_side 指定的另一側時回傳 Vector2.INF。
+func remembered_second_grip(shaft_side := 0) -> Vector2:
+	if not is_finite(_second_along) or (shaft_side != 0 and signf(_second_along) != shaft_side):
+		return Vector2.INF
+	return _origin + _direction * _second_along
+
+
 func remember_second_grip(point: Vector2) -> void:
 	_second_along = (point - _origin).dot(_direction)
 

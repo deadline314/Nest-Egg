@@ -496,6 +496,12 @@ func second_grip(shoulder: Vector2) -> Vector2:
 	# A move may author which side of the front hand the rear hand occupies.
 	# The two shaft intervals are disconnected; nearest-distance selection cannot slide between them.
 	var shaft_side := MeleeMove.shaft_side(player.melee.attack) if player.melee.is_active() else 0
+	# 上一格握著的那一點只要手還搆得到就不換（NE-489）：搆不到才沿桿滑，手不會無故在桿上跳。
+	var kept := _melee_held.remembered_second_grip(shaft_side)
+	if kept.is_finite():
+		var kept_distance := shoulder.distance_to(kept)
+		if kept_distance >= reach * HumanoidAnimator.SECOND_HAND_MIN and kept_distance <= reach * HumanoidAnimator.SECOND_HAND_REACH:
+			return kept
 	var grip := _melee_held.second_grip_near(shoulder, reach * SECOND_HAND_BEND, reach * SECOND_HAND_NEAREST, reach * 0.9, shaft_side)
 	var distance := shoulder.distance_to(grip)
 	if distance < reach * HumanoidAnimator.SECOND_HAND_MIN or distance > reach * HumanoidAnimator.SECOND_HAND_REACH:
