@@ -7,7 +7,7 @@ extends Node2D
 const STAGE_SHADOW_HALF_WIDTH := 11.0
 const STAGE_SHADOW_LYING := 2.4
 const STAGE_SHADOW_SINK := 4.0
-const POSES: PackedStringArray = ["idle", "walk", "run", "crouch", "aim_up", "block", "dead", "jump", "sit", "lean", "squat", "stoop", "wave", "listen", "rest"]
+const POSES: PackedStringArray = ["idle", "walk", "run", "crouch", "aim_up", "block", "dead", "jump", "sit", "lean", "squat", "stoop", "wave", "listen", "rest", "kneel", "low_kneel", "lie", "carried", "half_squat"]
 const BREATH_PERIOD := 3.2
 
 var actor_id: StringName = &""
@@ -64,6 +64,8 @@ func setup(id: StringName, kind: String, portrait_path: String, unit_scale: floa
 		rig.use_level_lighting = false
 		add_child(rig)
 		if rig.setup(kind, "npc"):
+			# 過場放大後發光層收斂（縮放 1 不變，1.9 約 0.83，3.4 約 0.62）；鞋底的光保留，不比臉亮。
+			rig.stage_glow_scale = clampf(1.15 / sqrt(maxf(unit_scale, 0.01)), 0.5, 1.0)
 			rig.set_weapon(weapon)
 			_input.two_handed = weapon != ""
 			return true
@@ -271,7 +273,7 @@ func _draw() -> void:
 	if drop < -STAGE_SHADOW_SINK or drop > ContactShadow.MAX_DROP:
 		return
 	var height := clampf(drop / ContactShadow.MAX_DROP, 0.0, 1.0)
-	var half := STAGE_SHADOW_HALF_WIDTH * (STAGE_SHADOW_LYING if pose == &"dead" else 1.0) * lerpf(1.0, ContactShadow.HEIGHT_SHRINK, height)
+	var half := STAGE_SHADOW_HALF_WIDTH * (STAGE_SHADOW_LYING if pose in [&"dead", &"lie", &"carried"] else 1.0) * lerpf(1.0, ContactShadow.HEIGHT_SHRINK, height)
 	var size := Vector2(half * 2.0, half * 2.0 * ContactShadow.FLATTEN)
 	draw_texture_rect(LightKit.soft_texture(), Rect2(Vector2(-half, drop - size.y * 0.5 + 1.0), size), false,
 			Color(0.0, 0.0, 0.0, ContactShadow.BASE_ALPHA * pow(1.0 - height, 1.5)))
@@ -291,8 +293,13 @@ func _apply_pose(velocity: Vector2) -> void:
 	_input.waving = false
 	_input.listening = _listen_flag
 	match pose:
-		&"sit", &"lean", &"rest":
+		# 臥、被托抱、半蹲、單膝跪低（膝著地、上身前傾去碰地上的人，NE-507）：NPC 動畫器的姿勢，跟坐、靠同一套切換。
+		&"sit", &"lean", &"rest", &"lie", &"carried", &"half_squat", &"low_kneel":
 			_input.npc_pose = pose
+		# 單膝跪：空手的跪姿（動作資料 crouch.kneel），和持槍的 crouch 分開寫，過場檢查才分得出來。
+		&"kneel":
+			_input.crouching = true
+			_input.crouch_uses_kneel = true
 		&"squat":
 			_input.npc_pose = &"crouch"
 		# 過場的彎腰（撿東西、拿起放在低處的物件）：和戰鬥的單膝跪姿（crouch）分開（NE-531）。

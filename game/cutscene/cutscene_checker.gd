@@ -10,9 +10,9 @@ const MAX_TIME := 60.0
 ## 預估播放秒數的讀速：一句台詞 = SAY_BASE + SAY_PER_CHAR × 字數（玩家一般的閱讀與點擊速度）。場景可以用 budget 宣告預算（秒），超過就是問題。
 const SAY_BASE := 1.0
 const SAY_PER_CHAR := 0.08
-const FX_KINDS: PackedStringArray = ["shake", "flash", "lightning", "noise", "tint", "rain", "vignette"]
+const FX_KINDS: PackedStringArray = ["shake", "flash", "lightning", "noise", "tint", "rain", "vignette", "lights"]
 const STYLES: PackedStringArray = ["normal", "whisper", "shout", "noise"]
-const SUPPORTED_POSES: PackedStringArray = ["sit", "lean", "squat", "stoop", "crouch", "kneel", "dead"]
+const SUPPORTED_POSES: PackedStringArray = ["sit", "lean", "squat", "stoop", "crouch", "kneel", "dead", "lie", "carried", "half_squat", "low_kneel"]
 ## 戰鬥用的姿勢：過場不用（NE-503）。凜的 crouch 是持槍單膝跪；過場要撿東西用 stoop、蹲下用 squat。
 const COMBAT_POSES := {"crouch": "持槍單膝跪，撿東西改用 stoop、蹲下改用 squat", "aim_up": "朝上瞄準", "block": "格擋架勢", "jump": "跳躍"}
 
@@ -59,7 +59,7 @@ const HEAD_MARGIN := 2.0
 ## 坐在高處腳垂下來約 0.8H；蹲、跪約 0.7H；倒地只剩身體的厚度。沒列的姿勢當成站立。
 ## 畫面會停下來讓觀眾看的步驟：構圖檢查在這些步驟（與場景結束時）進行。
 const SETTLED_STEPS: PackedStringArray = ["say", "wait", "narrate", "choice", "title"]
-const POSE_HEIGHT := {"sit": 0.8, "crouch": 0.7, "squat": 0.7, "stoop": 0.8, "kneel": 0.7, "lean": 0.95, "dead": 0.3}
+const POSE_HEIGHT := {"sit": 0.8, "crouch": 0.7, "squat": 0.7, "stoop": 0.8, "kneel": 0.7, "lean": 0.95, "dead": 0.3, "lie": 0.3, "carried": 0.45, "half_squat": 0.85, "low_kneel": 0.6}
 ## 這些步驟需要先有舞台。
 const NEEDS_STAGE: PackedStringArray = ["camera", "actor", "pose", "gesture", "move", "face", "remove", "prop", "reach", "prop_move", "prop_hold", "prop_release", "prop_visible"]
 
@@ -180,6 +180,10 @@ static func validate(scene_id: String, scene: Dictionary, speakers: Dictionary) 
 			problems.append_array(_check_initial_props(where, current_stage, step.get("props", {})))
 		elif kind == "prop" and has_stage:
 			problems.append_array(_check_prop(where, current_stage, step.get("id"), step.get("state")))
+		elif kind == "fx" and str(step.get("kind", "")) == "lights":
+			var states: Variant = StageLibrary.definition(current_stage).get("light_states", {}) if has_stage else {}
+			if not states is Dictionary or not (states as Dictionary).has(str(step.get("state", ""))):
+				problems.append("%s 的燈光狀態「%s」不在舞台 %s 的 light_states 裡" % [where, step.get("state", ""), current_stage])
 		elif kind == "reach":
 			var issue := CutsceneReach.problem(step)
 			if not issue.is_empty():

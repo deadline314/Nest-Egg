@@ -82,6 +82,11 @@ var _feet_weight := 0.0
 var _feet_floor := 0.0
 var _posture_u := 1.0
 var _feet_floor_def: Dictionary = {}
+## 臥姿（poses 的 lie：躺定時最低的骨頭離腳底地面多高）：權重 0＝站在腳上，1＝身體貼地；過渡中依進度內插（NE-507）。
+var _lie_w := 0.0
+var _lie_h := 0.0
+var _lie_w_from := 0.0
+var _lie_h_from := 0.0
 ## 工作循環：目前播放的循環、淡入淡出權重、累計圈數（小數＝圈內進度）與這一圈的長度、幅度倍率（每圈略有不同）。
 var _loop_name := &""
 var _w_loop := 0.0
@@ -100,8 +105,9 @@ func _init(rig: CharacterRig) -> void:
 	var mine: Variant = RigLibrary.load_json(MOTION_PATH % rig.skin_id).get("npc", {})
 	if typeof(mine) != TYPE_DICTIONARY:
 		return
-	for posture: String in ["sit", "lean", "rest", "crouch"]:
-		if not mine.has(posture):
+	var known: Variant = RigLibrary.load_json(DATA_PATH).get("poses", {})
+	for posture: String in (known as Dictionary).keys() if typeof(known) == TYPE_DICTIONARY else []:
+		if posture == "stand" or not mine.has(posture):
 			continue
 		var values: Variant = mine[posture]
 		var accepted: Dictionary = {}
@@ -144,10 +150,11 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 	for key: StringName in _base_now.keys():
 		pose[key] = float(pose.get(key, 0.0)) + float(_base_now[key])
 	# 這個姿勢的遠側手臂只是垂著（上臂、前臂都接近垂直）：改用這副骨架量出來的藏手角度，手才不會從髖前緣探出來（NE-222）。
-	if _far_arm_tuck.is_finite() and absf(float(pose.get(&"arm_back_upper", 1.0))) < FAR_ARM_HANGING and absf(float(pose.get(&"arm_back_lower", 1.0))) < FAR_ARM_HANGING:
+	var still := input.npc_pose == &"rest" or bool(_entry(data, "poses", str(input.npc_pose), "stand").get("still", false))
+	if not still and _far_arm_tuck.is_finite() and absf(float(pose.get(&"arm_back_upper", 1.0))) < FAR_ARM_HANGING and absf(float(pose.get(&"arm_back_lower", 1.0))) < FAR_ARM_HANGING:
 		pose[&"arm_back_upper"] = _far_arm_tuck.x
 		pose[&"arm_back_lower"] = _far_arm_tuck.y
-	var resting := input.npc_pose == &"rest"
+	var resting := still
 	var breath_rate := 1.0
 	var extra_breath := 0.0
 	# 生命感：緩慢飄動、重心轉移、轉頭看一下、呼吸速率變化與嘆氣、說話前吸氣與重音手勢、聆聽點頭、小動作。
@@ -224,6 +231,10 @@ func play_gesture(gesture_name: StringName, hold_until_release := false) -> bool
 ## feet：{"x": [前腳, 後腳]（相對骨盆的前後位置，單位＝大腿長）, "sag": 骨盆下沉（單位＝髖到踝的腿長）, "reach": 腿伸展上限比例（預設 0.98）}。
 ## 姿勢切換時用權重淡入淡出。
 func _post_pose(delta: float, _input: RigInput) -> void:
+	if _use_npc and _lie_w > 0.0:
+		_feet_w = 0.0
+		_ground_lying()
+		return
 	# NPC 姿勢中直接用切換算好的權重（已是平順曲線）；離開 NPC 狀態（開始走、拿武器）時才用固定速度淡出。
 	_feet_w = _feet_weight if _use_npc else move_toward(_feet_w, 0.0, FADE_SPEED * delta)
 	if _use_npc and not _feet_to.is_empty():
@@ -273,6 +284,24 @@ func _post_pose(delta: float, _input: RigInput) -> void:
 	_forward_kinematics()
 
 
+## 臥姿貼地（NE-507）：每根骨頭（不算頭髮、衣襬的彈簧骨）各有自己能貼到的高度——腳踝在站立時的腳踝高度（鞋底著地），
+## 其他骨頭在臥姿的 rest 高度（身體厚度的一半）；整個身體往上推到沒有任何一根低於自己的高度、且至少一根剛好貼著。
+## 所以倒下途中腳還撐著時是腳著地，臀、背落地後換成身體著地，不會有一段被拉離地面或陷進地裡。臥姿沒有腳的 IK。
+func _ground_lying() -> void:
+	_feet_placed = true
+	var shift := INF
+	for bone_name in _rig.bone_order():
+		if _spring_angle.has(bone_name) or not _global_pos.has(bone_name):
+			continue
+		var rest := _ground_y if bone_name == &"foot_front" or bone_name == &"foot_back" else -_lie_h
+		shift = minf(shift, rest - _global_pos[bone_name].y)
+	if shift == INF:
+		return
+	_ground_shift = shift
+	_apply_body()
+	_forward_kinematics()
+
+
 static func _smoother(u: float) -> float:
 	return u * u * u * (u * (u * 6.0 - 15.0) + 10.0)
 
@@ -310,11 +339,15 @@ func _step_posture(data: Dictionary, mine: Dictionary, posture: StringName, delt
 			_seated_feet_cache["sag"] = seated_sag
 		target_feet = _seated_feet_cache
 
+	var lie_to := 1.0 if target_def.has("lie") else 0.0
+	var lie_h := _num(target_def, "lie", _lie_h)
 	if _pose_now == &"":
 		_pose_now = posture
 		_base_now = target
 		_feet_to = target_feet
 		_feet_weight = 0.0 if target_feet.is_empty() else 1.0
+		_lie_w = lie_to
+		_lie_h = lie_h
 		return
 	if posture != _pose_now:
 		_trans_def = _transition_of(data, _pose_now, posture)
@@ -323,11 +356,15 @@ func _step_posture(data: Dictionary, mine: Dictionary, posture: StringName, delt
 		_pose_before = _pose_now
 		_pose_now = posture
 		_trans_t = 0.0
+		_lie_w_from = _lie_w
+		_lie_h_from = _lie_h
 	if _trans_t < 0.0:
 		_feet_floor = 0.0
 		_base_now = target
 		_feet_to = target_feet
 		_feet_weight = 0.0 if target_feet.is_empty() else 1.0
+		_lie_w = lie_to
+		_lie_h = lie_h
 		return
 	var tune := _life.section("posture")
 	var speed := clampf(_num(tune, "speed", 1.0), 0.3, 3.0)
@@ -352,6 +389,18 @@ func _step_posture(data: Dictionary, mine: Dictionary, posture: StringName, delt
 			var bone_name := StringName(str(key))
 			if (blended.has(bone_name) or _rig.bone(bone_name) != null) and typeof(lead[key]) in [TYPE_INT, TYPE_FLOAT]:
 				blended[bone_name] = float(blended.get(bone_name, 0.0)) + float(lead[key]) * lead_w
+	_lie_w = lerpf(_lie_w_from, lie_to, u)
+	_lie_h = lerpf(_lie_h_from, lie_h, u)
+	var keys: Variant = _trans_def.get("keys")
+	if typeof(keys) == TYPE_ARRAY and not (keys as Array).is_empty():
+		var start := _from_base.duplicate()
+		start[&"_lie"] = _lie_w_from
+		var finish := target.duplicate()
+		finish[&"_lie"] = lie_to
+		var keyed := _keyed_path(keys, start, finish, clampf((raw - delay) / (1.0 - delay), 0.0, 1.0))
+		_lie_w = clampf(float(keyed.get(&"_lie", _lie_w)), 0.0, 1.0)
+		keyed.erase(&"_lie")
+		blended = keyed  # 關鍵格本身就是預備與跟隨動作，不再疊 lead
 	_base_now = blended
 	# 腳踩實地：兩個姿勢都有就內插參數。只有一邊有時（坐↔站）不能只淡化 IK 權重——骨盆升高時腳搆不到目標，
 	# 膝蓋會沿著 acos 的奇異點突然打直（跳格）。改成把腳的目標平順地移到「站姿交接」位置（腳在骨盆下、膝微彎，與站姿一致），
@@ -428,6 +477,49 @@ func _transition_of(data: Dictionary, from: StringName, to: StringName) -> Dicti
 		if (group as Dictionary).has(key) and typeof((group as Dictionary)[key]) == TYPE_DICTIONARY:
 			return (group as Dictionary)[key]
 	return {}
+
+
+## 多關鍵格的過渡（transitions 的 keys：[{"t": 0~1, "hip_x", "hip_y", "lie": 0~1, "bones": {骨頭: 角度}}…]，NE-507）：
+## 從舊姿勢依序經過每一格到新姿勢（被打退一步、膝軟、坐倒、仰躺這種一連串的動作）；格與格之間等速，
+## 經過關鍵格時不停頓（停頓會像機器人），轉折由骨架追目標角度的平滑收掉；快慢靠各格的 t 安排。
+## 某一格沒寫的骨頭取前後姿勢在那個時間點的直線內插；lie 是身體貼地的權重（沒寫同樣內插）。p 是去掉 delay 的線性進度。
+static func _keyed_path(keys: Array, start: Dictionary, finish: Dictionary, p: float) -> Dictionary:
+	var frames: Array[Dictionary] = [start]
+	var times: Array[float] = [0.0]
+	for key: Variant in keys:
+		if typeof(key) != TYPE_DICTIONARY:
+			continue
+		var t := clampf(_num(key, "t", 0.5), times[-1], 1.0)
+		var frame: Dictionary = {}
+		for name: Variant in start.keys():
+			frame[name] = lerpf(float(start[name]), float(finish.get(name, start[name])), t)
+		for name: Variant in finish.keys():
+			if not frame.has(name):
+				frame[name] = float(finish[name]) * t
+		for pair: Array in [["hip_x", &"_hip_x"], ["hip_y", &"_hip_y"], ["lie", &"_lie"]]:
+			if (key as Dictionary).has(pair[0]):
+				frame[pair[1]] = _num(key, pair[0], 0.0)
+		var bones: Variant = (key as Dictionary).get("bones", {})
+		if typeof(bones) == TYPE_DICTIONARY:
+			for name: Variant in (bones as Dictionary).keys():
+				frame[StringName(str(name))] = _num(bones, name, 0.0)
+		frames.append(frame)
+		times.append(t)
+	frames.append(finish)
+	times.append(1.0)
+	var i := 1
+	while i < frames.size() - 1 and times[i] < p:
+		i += 1
+	var span := maxf(0.0001, times[i] - times[i - 1])
+	var w := clampf((p - times[i - 1]) / span, 0.0, 1.0)
+	var result: Dictionary = {}
+	for name: Variant in frames[i].keys():
+		var a := float(frames[i - 1].get(name, frames[i][name]))
+		result[name] = lerpf(a, float(frames[i][name]), w)
+	for name: Variant in frames[i - 1].keys():
+		if not result.has(name):
+			result[name] = float(frames[i - 1][name]) * (1.0 - w)
+	return result
 
 
 ## 工作循環：開始、停止各用 LOOP_FADE 秒緩入緩出；換成另一個循環時先把舊的淡出。

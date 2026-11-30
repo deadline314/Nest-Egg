@@ -1,0 +1,101 @@
+extends Node
+## 開發工具（NE-507）：S13 搬運的接觸點量測。印出鷺仰躺／被托抱時頭、肩、膝與握點的舞台座標，以及搬運工、凜各種姿勢的肩與手，
+## 給 tools/story/medic_transport_staging.py 排站位用（手搆不到就是站錯位置）。
+## 另外對每個接觸（誰、什麼姿勢、哪隻手、目標點、手的方向、掌心）印出「演員站在哪個 x 範圍內手搆得到」，排站位時取範圍中間。
+## 用法：godot --headless --path . res://tools/s13_contact_probe.tscn
+
+var holder := Node2D.new()
+
+
+func _actor(id: String, kind: String, pos: Vector2, facing: int, pose: StringName, secs := 2.5) -> CutsceneActor:
+	var a := CutsceneActor.new()
+	a.setup(StringName(id), kind, "", 1.9, "")
+	holder.add_child(a)
+	a.position = pos
+	a.ground_y = 296.0
+	a.face(facing)
+	a.set_pose(pose)
+	for i in int(secs * 60):
+		a._advance_stage_actor(1.0 / 60.0)
+	return a
+
+
+func _pt(a: CutsceneActor, part: String, src: Vector2) -> Vector2:
+	var p := a.rig.contact_surface(StringName(part))
+	if p is RigPartMesh:
+		var b := StagePropBinding.mesh_part(p as RigPartMesh, src)
+		return b.stage_point(holder)
+	if p is Sprite2D:
+		return CharacterRig.part_source_point(p as Sprite2D, src)
+	return Vector2.INF
+
+
+func _bone(a: CutsceneActor, name: String) -> Vector2:
+	var b := a.rig.bone(StringName(name))
+	return b.global_position if b else Vector2.INF
+
+
+func _ready() -> void:
+	add_child(holder)
+	for pose: StringName in [&"lie", &"carried"]:
+		var e := _actor("egret", "egret/transport", Vector2(478, 296), 1, pose)
+		print(pose, " head=", _bone(e, "head"), " neck=", _bone(e, "neck"), " chest=", _bone(e, "chest"), " hip=", _bone(e, "hip"),
+			" kneeF=", _bone(e, "leg_front_lower"), " kneeB=", _bone(e, "leg_back_lower"), " footF=", _bone(e, "foot_front"),
+			" handF=", _bone(e, "hand_front"), " armF=", _bone(e, "arm_front_upper"))
+		for src in [Vector2(126, 38), Vector2(150, 60), Vector2(200, 50), Vector2(210, 80), Vector2(200, 300)]:
+			print("  torso", src, " -> ", _pt(e, "torso", src))
+		for src in [Vector2(70, 318), Vector2(98, 330), Vector2(130, 300)]:
+			print("  thighF", src, " -> ", _pt(e, "leg_front_upper", src), " thighB ", _pt(e, "leg_back_upper", src))
+		e.free()
+	for spec in [["ch2_greycoat/transport", &"squat"], ["ch2_greycoat/transport", &"half_squat"], ["ch2_medic/transport", &"squat"], ["ch2_medic/transport", &"half_squat"], ["rin", &"kneel"], ["rin", &"low_kneel"], ["ch2_greycoat/transport", &"low_kneel"], ["ch2_medic/transport", &"low_kneel"], ["rin", &"stoop"]]:
+		var p := _actor("p", spec[0], Vector2(400, 296), 1, spec[1])
+		print(spec, " shoulderF=", _bone(p, "arm_front_upper"), " shoulderB=", _bone(p, "arm_back_upper"), " handF=", _bone(p, "hand_front"),
+			" chest=", _bone(p, "chest"), " head=", _bone(p, "head"), " hip=", _bone(p, "hip"), " footF=", _bone(p, "foot_front"), " footB=", _bone(p, "foot_back"),
+			" upper=", (p.rig.bone(&"arm_front_lower").position.length() if p.rig.bone(&"arm_front_lower") else -1.0) * 1.9,
+			" lower=", (p.rig.bone(&"hand_front").position.length() if p.rig.bone(&"hand_front") else -1.0) * 1.9)
+		p.free()
+	_reach_windows()
+	get_tree().quit()
+
+
+## [外觀, 姿勢, 面向, 手, 目標（舞台座標）, 手的方向, 掌心（手圖像素，空＝預設握點）, 說明]
+const QUERIES := [
+	# 鷺的原點在 x=505（斷電桿）
+	["egret/transport", &"idle", 1, &"front", Vector2(516.4, 226.5), 0.5, null, "鷺抓斷電桿（上）"],
+	["egret/transport", &"idle", 1, &"front", Vector2(504.5, 232.6), 0.5, null, "鷺抓斷電桿（拉下）"],
+	["egret/transport", &"idle", 1, &"back", Vector2(503.0, 230.0), 1.45, null, "鷺提傘柄"],
+	# 以下目標在鷺的原點 x=478 量（上面印出的臥姿位置）；舞台用時整組加上（鷺的 x − 478）
+	["rin", &"low_kneel", 1, &"front", Vector2(423.9, 276.2), 1.45, Vector2(96.5, 37.5), "凜扶鷺的肩頂"],
+	["ch2_greycoat/transport", &"low_kneel", 1, &"front", Vector2(424.8, 281.4), 1.45, Vector2(75.5, 48.5), "前搬運工托腋下（躺）"],
+	["ch2_greycoat/transport", &"low_kneel", 1, &"back", Vector2(429.0, 257.0), 1.45, Vector2(75.5, 48.5), "前搬運工後手托腋下（扶坐起來）"],
+	["ch2_greycoat/transport", &"half_squat", 1, &"front", Vector2(434.5, 219.0), 1.45, Vector2(75.5, 48.5), "前搬運工托腋下（抬起）"],
+	["ch2_medic/transport", &"low_kneel", -1, &"front", Vector2(484.8, 266.2), 1.7, Vector2(43.5, 47.5), "後搬運工托膝窩（扶坐起來）"],
+	["ch2_medic/transport", &"half_squat", -1, &"back", Vector2(485.1, 240.1), 1.7, Vector2(43.5, 47.5), "後搬運工托膝窩（抬起）"],
+	["ch2_greycoat/transport", &"low_kneel", 1, &"front", Vector2(403.0, 278.2), 1.7, Vector2(75.5, 48.5), "前搬運工跪著握低把手"],
+	["ch2_medic/transport", &"low_kneel", -1, &"front", Vector2(528.5, 278.2), 1.45, Vector2(43.5, 47.5), "後搬運工跪著握低把手"],
+	["rin", &"low_kneel", -1, &"front", Vector2(675.7, 278.2), 1.7, Vector2(96.5, 37.5), "凜跪著推擔架把手"],
+]
+
+
+func _reach_windows() -> void:
+	for q: Array in QUERIES:
+		var a := _actor("q", q[0], Vector2(0, 296), q[2], q[1])
+		var target: Vector2 = q[4]
+		var contact: Variant = null
+		if q[6] != null:
+			contact = a.rig.hand_source_point(q[3], q[6])
+		var best: Array[int] = []
+		var best_angle := float(q[5])
+		for step in 26:
+			var angle := float(q[5]) if step == 0 else -PI + step * TAU / 25.0
+			var hits: Array[int] = []
+			for dx in range(-70, 71):
+				a.position = Vector2(target.x + dx, 296)
+				if a.rig.place_hand(q[3], holder.to_global(target), angle, 1.0, contact):
+					hits.append(dx)
+			if hits.size() > best.size() + (6 if step > 0 else 0):
+				best = hits
+				best_angle = angle
+		var shown := "搆不到" if best.is_empty() else "演員 x %.0f～%.0f（中間 %.0f），手的方向 %.2f" % [target.x + best[0], target.x + best[-1], target.x + (best[0] + best[-1]) * 0.5, best_angle]
+		print("REACH ", q[7], "：", shown)
+		a.free()
