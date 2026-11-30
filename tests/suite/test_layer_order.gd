@@ -3,7 +3,7 @@ extends TestSuite
 ## 圖層順序：角色後側的手腳零件（z 最低 -9）不能被背景蓋住。關卡的背牆、地形、裝飾與背景道具、導軌，
 ## 以及過場舞台的背景各層，都要排在所有角色零件之下；舞台的前景各層排在其上。
 
-const LEVEL_PATHS: Array[String] = ["res://data/levels/level_01.tres", "res://data/levels/level_02.tres", "res://data/levels/ch1_pawnshop.tres"]
+const LEVEL_PATHS: Array[String] = ["res://data/levels/level_01.tres", "res://data/levels/level_02.tres", "res://data/levels/ch1_pawnshop.tres", "res://data/levels/ch1_booth_alley.tres"]
 
 
 func run() -> void:
@@ -140,7 +140,8 @@ func _test_level_scenery(path: String) -> void:
 			if span.x <= span.y and span.y >= WorldLayers.CHARACTERS_BOTTOM and span.x <= WorldLayers.CHARACTERS_TOP:
 				inside.append("%s[%d..%d]" % [node.name, span.x, span.y])
 	check(inside.is_empty(), "%s: nothing but characters is drawn inside the character layer groups: %s" % [path.get_file(), ", ".join(inside)])
-	if path.contains("ch1_pawnshop"):
+	# 看板的圖層要有一塊實際驗到：電話亭巷的備份看板是資訊減法後第一章保留的三塊之一（NE-510／NE-462，當舖的看板已拿掉）。
+	if path.contains("ch1_booth_alley"):
 		check(signs > 0, "%s: the level has a hint sign to check" % path.get_file())
 	await end_level(level)
 

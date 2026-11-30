@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c078tt51gaqeq"
-path="res://.godot/imported/pawnshop_front__grille_counter_n.png-d640381193e77a013720d0537817e104.ctex"
+uid="uid://b5oo1ujqagn8a"
+path="res://.godot/imported/kitchen_green_panel_side_n.png-07fbc8435603053249ef5611873640b1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/scene_props/pawnshop_front/pawnshop_front__grille_counter_n.png"
-dest_files=["res://.godot/imported/pawnshop_front__grille_counter_n.png-d640381193e77a013720d0537817e104.ctex"]
+source_file="res://art/environment/materials/kitchen_green_panel_side_n.png"
+dest_files=["res://.godot/imported/kitchen_green_panel_side_n.png-07fbc8435603053249ef5611873640b1.ctex"]
 
 [params]
 

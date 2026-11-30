@@ -233,7 +233,7 @@ def location(level, x, y):
 def _bindings(source):
     # These are honest authoring candidates, never proof of runtime reachability.
     entries = {
-        "ledger_box": ("object", "NE-240", "pawnshop locked ledger box", location("pawnshop", 50, 19), "inspect the lock without opening the ledger"),
+        "ledger_box": ("object", "NE-240", "pawnshop locked ledger box", location("pawnshop", 53, 19), "inspect the lock without opening the ledger"),
         "umbrella_stand": ("object", "NE-178", "pawnshop umbrella stand", location("pawnshop", 79, 19), "optional look and short revisit"),
         "pump_service": ("object", "NE-240", "warehouse pump casing switch", location("warehouse", 86, 48), "optional casing service, independent of the flood gate"),
         "dinner": ("map_scene", "ST-9/ST-16/ST-22", "P06 safe exit -> ch1_pawnshop kitchen dinner", location("pawnshop", 82, 19), "real prologue safe exit and split bubble continuation"),

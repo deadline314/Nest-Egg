@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=13 format=3]
+[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/environment_theme.gd" id="1_environment_theme"]
 [ext_resource type="Script" path="res://data/scripts/env_zone.gd" id="2_env_zone"]
@@ -19,6 +19,26 @@ hole_chance = 0.0
 label = "當舖（早上）"
 
 [sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("2_env_zone")
+from_tile = 31
+material = ExtResource("4_concrete")
+facades = Array[ExtResource("7_facade_data")]([ExtResource("5_shopfront"), ExtResource("6_brick_block")])
+interior = "res://art/environment/materials/wood_panel_body.png"
+interior_scale = 8
+hole_chance = 0.0
+label = "當舖（早上）"
+
+[sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("2_env_zone")
+from_tile = 79
+material = ExtResource("4_concrete")
+facades = Array[ExtResource("7_facade_data")]([ExtResource("5_shopfront"), ExtResource("6_brick_block")])
+interior = "res://art/environment/materials/kitchen_green_panel_body.png"
+interior_scale = 8
+hole_chance = 0.0
+label = "當舖（早上）"
+
+[sub_resource type="Resource" id="Resource_3"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/far_skyline.webp"
 tint = Color(1.3, 1.3, 1.4, 1)
@@ -27,7 +47,7 @@ scroll_scale = 0.12
 bottom_y = 300.0
 source_width = 2560
 
-[sub_resource type="Resource" id="Resource_2"]
+[sub_resource type="Resource" id="Resource_4"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/mid_buildings.webp"
 tint = Color(1.3, 1.3, 1.4, 1)
@@ -36,14 +56,14 @@ scroll_scale = 0.26
 bottom_y = 320.0
 source_width = 2560
 
-[sub_resource type="Resource" id="Resource_3"]
+[sub_resource type="Resource" id="Resource_5"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/near_foreground.png"
 scroll_scale = 0.5
 bottom_y = 360.0
 source_width = 1280
 
-[sub_resource type="Resource" id="Resource_4"]
+[sub_resource type="Resource" id="Resource_6"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/sky_haze.webp"
 scroll_scale = 0.03
@@ -55,7 +75,7 @@ drift = -3.0
 
 [resource]
 script = ExtResource("1_environment_theme")
-zones = Array[ExtResource("2_env_zone")]([SubResource("Resource_0")])
-backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3")])
-sky = SubResource("Resource_4")
+zones = Array[ExtResource("2_env_zone")]([SubResource("Resource_0"), SubResource("Resource_1"), SubResource("Resource_2")])
+backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_3"), SubResource("Resource_4"), SubResource("Resource_5")])
+sky = SubResource("Resource_6")
 extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/pawnshop_front", "res://data/environment/scene_props/pawnshop_kitchen", "res://data/environment/scene_props/basement_door", "res://data/environment/scene_props/harbor_street", "res://data/environment/scene_props/radio_workbench")

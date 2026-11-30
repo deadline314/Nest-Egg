@@ -538,6 +538,75 @@
     "rows": 2,
     "scratches": 6
    }
+  },
+  {
+   "id": "wood_panel",
+   "tile_world": 48,
+   "grade": {
+    "brightness": 1.0,
+    "saturation": 1.0,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   },
+   "cel": {
+    "kind": "wood_panel",
+    "pal": {
+     "ink": "#140b08",
+     "tones": [
+      "#4a2c1c",
+      "#53321f",
+      "#442818",
+      "#5a3823"
+     ],
+     "light": "#b07a4e",
+     "rail": "#3a2216"
+    },
+    "boards": 6,
+    "grain": 5,
+    "knot": 0.35,
+    "rail": 0.62
+   },
+   "normal_strength": 9.0
+  },
+  {
+   "id": "kitchen_green_panel",
+   "tile_world": 48,
+   "grade": {
+    "brightness": 1.0,
+    "saturation": 1.0,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   },
+   "normal_strength": 8,
+   "cel": {
+    "kind": "wood_panel",
+    "pal": {
+     "ink": "#0e140c",
+     "tones": [
+      "#4d6643",
+      "#4a6240",
+      "#516a45",
+      "#475e3d"
+     ],
+     "light": "#a9c08e",
+     "rail": "#3a2a1c"
+    },
+    "boards": 5,
+    "grain": 2,
+    "knot": 0.12,
+    "rail": 0.62,
+    "gap": 0.3
+   }
   }
  ]
 }

@@ -602,22 +602,24 @@ def write_data_files():
 def pawnshop_shell(a):
     """當舖的牆、門洞、擺設與燈（第一章晚上與第二章早上共用同一個空間）。人物、出入口與提示由各章自己放。"""
     a.ceiling(31, 110, 10)
+    # 室內牆面跟著過場舞台：後空地是鄰樓的紅磚，店面是深色木牆板，廚房是綠漆木牆板（NE-462）。
+    a.interior_zones = [(0, 'brick'), (31, 'wood_panel'), (79, 'kitchen_green_panel')]
     a.block(31, 31, 10, 16)       # 後空地與店面之間（高 3 格的門洞）
     a.block(79, 79, 10, 16)       # 店面與廚房之間
-    # 店面（NE-462 重做）：一眼要看得出是當舖——焦點是比人高、裝鐵欄的收押櫃台（香港老當舖的樣子），上面掛「什麼都收，不收命」；
-    # 進門左手是一整面貼著手寫標籤的押品牆（懷錶、雨衣都在架上，船錢罐擺在牆頂），中間是鎖著的地下室門與牆上的舊樂器，
-    # 櫃台右邊是武器改裝工作檯（上方掛工具板）、接漏水的桶、寄物箱，傘桶在前門旁的牆角（禾的規矩：借傘不用還）。
+    # 店面（NE-462 重做，對齊過場舞台 ch1_pawnshop_front）：深色木牆、兩側到頂的押品架、中間一條長木櫃台與黃銅收銀機，前門在右。
+    # 進門左手的押品牆貼滿手寫標籤（懷錶、雨衣都在架上，船錢罐擺在牆頂），中間是鎖著的地下室門與牆上的舊樂器，
+    # 櫃台上掛老 K 的規矩「什麼都收，不收命」；右邊是改槍工作檯（上方掛工具板）、另一面押品架、接漏水的桶與寄物箱，
+    # 傘桶在前門旁的牆角（禾的規矩：借傘不用還）。
     a.prop('pawnshop_front__tag_wall', 33)
     a.prop('pawnshop_front__fare_jar', 37, dy=-100, support='prop', support_id='pawnshop_front__tag_wall', support_x=33)
     a.prop('basement_door__locked_iron_door', 42)
     a.prop('pawnshop_front__wall_instruments', 46, y=16, support='wall')
-    a.prop('pawnshop_front__grille_counter', 52)
-    # 帳本匣放在櫃台旁的木凳上：凜蹲下來看鎖（世界動作 ledger_lock_check 是蹲姿），高櫃台的檯面她蹲著搆不到。
-    a.prop('radio_workbench__worn_stool', 50)
-    a.prop('pawnshop_front__locked_ledger_box', 49, dx=10, dy=-21, ground=True, support='prop', support_id='radio_workbench__worn_stool', support_x=50, support_dy=0)
-    a.prop('pawnshop_front__pawn_sign', 52, y=13, dx=4, support='wall')
+    a.prop('pawnshop_front__counter_register', 52)
+    a.prop('pawnshop_front__locked_ledger_box', 53, dy=-36)
+    a.prop('pawnshop_front__pawn_sign', 53, y=14, dx=-3, support='wall')
     a.prop('pawnshop_front__arms_workbench', 61)
     a.prop('radio_workbench__pegboard_tools', 61, y=15, support='wall')   # 工作檯上方的工具板：一看就是改槍的角落
+    a.prop('pawnshop_front__tag_wall', 66, flip=True)   # 右側的押品架（舞台兩側都是到頂的貨架）
     a.prop('pawnshop_front__leak_bucket', 69)
     a.prop('pawnshop_front__crate_pile', 71)
     a.prop('harbor_street__umbrella_stand', 79)   # 前門旁的牆角；離前門要五格，傘桶與開門的互動才不重疊
@@ -653,7 +655,7 @@ def build_pawnshop():
     a.stand(38, 'ⓕ')
     a.stand(43, 'K')
     a.stand(56, 'V')
-    a.stand(50, '⒧')
+    a.stand(53, '⒧')
     a.stand(71, 't')
     a.stand(67, 'c')
     a.stand(74, 'F')
@@ -1454,13 +1456,20 @@ def write_theme(area, theme_key):
     facade_refs = ', '.join(f'ExtResource("{w.ext(f"res://data/environment/facades/{f}.tres")}")' for f in facades)
     facade_script = w.ext('res://data/scripts/facade_data.gd', 'Script')
     zones = []
-    for start, surface in area.material_zones or [(0, material)]:
+    # 室內牆面可以分段（area.interior_zones：[(起點欄, 材質), ...]，NE-462：當舖店面木牆、廚房綠漆木牆）；
+    # 地形材質的分段與室內牆的分段合併成同一組區段。
+    surfaces = list(area.material_zones or [(0, material)])
+    walls = list(getattr(area, 'interior_zones', None) or [(0, interior)])
+    starts = sorted({s for s, _ in surfaces} | {s for s, _ in walls})
+    pick = lambda table, at: [value for start, value in table if start <= at][-1] if any(start <= at for start, _ in table) else table[0][1]
+    for start in starts:
+        surface, wall = pick(surfaces, start), pick(walls, start)
         surface_ref = w.ext(f'res://data/environment/materials/{surface}.tres')
         body = [f'script = ExtResource("{zone_script}")', f'from_tile = {start}', f'material = ExtResource("{surface_ref}")',
                 f'facades = Array[ExtResource("{facade_script}")]([{facade_refs}])']
-        if interior:
-            scale = 8 if interior in ('facility_panel', 'hangar_wall', 'steel_plate') else 4
-            body += [f'interior = "res://art/environment/materials/{interior}_body.png"', f'interior_scale = {scale}']
+        if wall:
+            scale = 8 if wall in ('facility_panel', 'hangar_wall', 'steel_plate', 'wood_panel', 'kitchen_green_panel') else 4
+            body += [f'interior = "res://art/environment/materials/{wall}_body.png"', f'interior_scale = {scale}']
         body += [f'hole_chance = {holes}', f'label = "{area.name}"']
         zones.append(w.sub(body))
     layers = []

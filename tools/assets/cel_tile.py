@@ -421,7 +421,34 @@ def paint_rust(t: Tile, p: dict) -> None:
             t.ellipse(cx - 0.18 * u, cy - 0.18 * u, 0.22 * u, 0.22 * u, pal["light"])
 
 
+def paint_wood_panel(t: Tile, p: dict) -> None:
+    """Interior wood panelling (NE-462, the pawnshop's dark lacquered walls in the cutscene stage): vertical boards with a
+    lit left edge and a dark right edge, thin grain lines, an occasional knot, and one horizontal rail across the tile."""
+    pal, u = _pal(p), t.k
+    boards = int(p.get("boards", 6))
+    bw = t.px / boards
+    gap = p.get("gap", 0.45) * u
+    t.fill(pal["ink"], 70)
+    for i in range(boards):
+        x0, x1 = i * bw + gap / 2, (i + 1) * bw - gap / 2
+        base = t.rng.choice(pal["tones"])
+        # Board bodies run the full tile height (no top/bottom bevel), so stacked tiles show no horizontal seam.
+        t.rect(x0, 0, x1, t.px, base, 150)
+        t.rect(x0, 0, x0 + 0.5 * u, t.px, mix(base, pal["light"], 0.45), 165)
+        t.rect(x1 - 0.5 * u, 0, x1, t.px, mul(base, 0.62), 135)
+        for _ in range(int(p.get("grain", 5))):  # grain: thin darker streaks running down the board
+            gx = t.rng.uniform(x0 + 0.8 * u, x1 - 0.8 * u)
+            gy = t.rng.uniform(0, t.px)
+            t.rect(gx, gy, gx + 0.22 * u, gy + t.rng.uniform(4, 14) * u, mul(base, 0.8), None)
+        if t.rng.random() < p.get("knot", 0.35):
+            cx, cy = (x0 + x1) / 2 + t.rng.uniform(-0.25, 0.25) * bw, t.rng.uniform(0.15, 0.85) * t.px
+            t.ellipse(cx, cy, 0.7 * u, 1.1 * u, mul(base, 0.6), 135, pal["ink"], 0.12 * u)
+    ry = p.get("rail", 0.5) * t.px  # a horizontal rail (wainscot) that also hides the vertical wrap line of the boards
+    t.bevel_rect(0, ry - 0.9 * u, t.px, ry + 0.9 * u, pal["rail"], mix(pal["rail"], pal["light"], 0.5), mul(pal["rail"], 0.6), 0.35 * u, pal["ink"], 0.15 * u, 175)
+
+
 PAINTERS = {
+    "wood_panel": paint_wood_panel,
     "plates": paint_plates, "bricks": paint_bricks, "corrugated": paint_corrugated, "slabs": paint_slabs,
     "asphalt": paint_asphalt, "aggregate_wall": paint_aggregate_wall, "gravel": paint_gravel, "grating": paint_grating, "glass": paint_glass, "rust": paint_rust,
 }
