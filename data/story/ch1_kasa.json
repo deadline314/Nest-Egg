@@ -1438,9 +1438,9 @@
    "lines": [
     {
      "speaker": "lamp",
-     "text": "靠太近就用刀，反正子彈用不完，先練習慣，之後總會換槍。",
-     "ja": "近すぎたらナイフで。どうせ弾は尽きませんけど、慣れておいてください。いずれ銃は替えますから。",
-     "en": "Up close, use the knife. You won't run out of bullets anyway, so get used to it. You'll switch guns sooner or later."
+     "text": "靠太近就用刀，反正子彈用不完。先練習慣，之後總會換槍。",
+     "ja": "近すぎたらナイフで。どうせ弾は尽きませんけど。慣れておいてください、いずれ銃は替えますから。",
+     "en": "Up close, use the knife. You won't run out of bullets anyway. Get used to it. You'll switch guns sooner or later."
     }
    ],
    "freeze": true

@@ -1489,9 +1489,9 @@
   "ja": "テープは机の横だ。訓練機は前にしか打たんし、打つ前に光る。足を固めてから行きな。",
   "en": "Tape's on the table. It only swings forward and lights up first. Get steady, then go."
  },
- "靠太近就用刀，反正子彈用不完，先練習慣，之後總會換槍。": {
-  "ja": "近すぎたらナイフで。どうせ弾は尽きませんけど、慣れておいてください。いずれ銃は替えますから。",
-  "en": "Up close, use the knife. You won't run out of bullets anyway, so get used to it. You'll switch guns sooner or later."
+ "靠太近就用刀，反正子彈用不完。先練習慣，之後總會換槍。": {
+  "ja": "近すぎたらナイフで。どうせ弾は尽きませんけど。慣れておいてください、いずれ銃は替えますから。",
+  "en": "Up close, use the knife. You won't run out of bullets anyway. Get used to it. You'll switch guns sooner or later."
  },
  "資料盤已接收，徽章與委託編號一致。驗收回執已建立。": {
   "ja": "資料ディスクを受領しました。バッジと委託番号が一致しています。検収受領書を作成しました。",
