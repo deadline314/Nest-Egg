@@ -13,6 +13,12 @@ var _rows := PackedStringArray()
 
 
 func run() -> void:
+	var original := isolate_settings("user://ui-audit-settings.cfg")
+	await _run()
+	Settings.use_storage(original)
+
+
+func _run() -> void:
 	var levels := PackedStringArray()
 	var step := DEFAULT_STEP
 	var boards_only := OS.get_cmdline_user_args().has("--boards-only")
@@ -111,3 +117,12 @@ func _audit(level_id: String, step: int, keep: int) -> void:
 	level.queue_free()
 	level = null
 	await settle(4)
+
+
+## 拍攝用獨立的設定檔（預設值、不帶玩家的「教過了」紀錄），結束後換回玩家的設定檔，不寫進玩家的設定。
+static func isolate_settings(path: String) -> String:
+	var original := Settings.storage_path()
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	Settings.use_storage(path)
+	return original
