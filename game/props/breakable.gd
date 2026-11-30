@@ -415,13 +415,17 @@ func _draw_patch() -> void:
 	var outline := _look.patch + PackedVector2Array([_look.patch[0]])
 	match str(_patch.get("edge", "ragged")):
 		"bead":
-			draw_polyline(outline, seam, 0.8)
-			for i in range(1, outline.size()):
-				var a := outline[i - 1]
-				var b := outline[i]
-				var count := maxi(2, int(a.distance_to(b) / 2.2))
-				for k in count:
-					draw_circle(a.lerp(b, (k + 0.5) / count), 0.45, seam.lightened(0.45))
+			# 焊珠：一道連續的焊縫，上面一顆顆緊挨的亮點（不是虛線框）；高的補板裡橫向焊縫也一樣。
+			var seams: Array[PackedVector2Array] = [outline]
+			seams.append_array(_look.welds)
+			for line: PackedVector2Array in seams:
+				draw_polyline(line, seam, 1.1)
+				for i in range(1, line.size()):
+					var a := line[i - 1]
+					var b := line[i]
+					var count := maxi(2, int(a.distance_to(b) / 0.9))
+					for k in count:
+						draw_circle(a.lerp(b, (k + 0.5) / count), 0.42, seam.lightened(0.38))
 		"tape":
 			draw_polyline(outline, Color(seam, 0.9), 1.4)
 			draw_polyline(outline, Color(seam.lightened(0.25), 0.8), 0.5)
