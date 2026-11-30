@@ -2408,7 +2408,10 @@ func _run_dressing() -> void:
 	for flag: String in _flags:
 		GameState.set_flag(StringName(flag), true, false)
 	var level := Level.new()
-	level.configure(load("res://data/levels/%s.tres" % level_id))
+	# 地名標示會蓋在每一格右下角：擺設總檢的圖不要它（只改這次載入的資料，不寫回）。
+	var level_data := (load("res://data/levels/%s.tres" % level_id) as LevelData).duplicate()
+	level_data.announce_area = false
+	level.configure(level_data)
 	add_child(level)
 	await _settle(25)
 	level.hud.visible = false
@@ -2435,6 +2438,8 @@ func _run_dressing() -> void:
 		var floor_y := layout.floor_below(tile, maxi(0, int(center.y / layout.tile_size) - 3))
 		level.player.global_position = Vector2(tile * layout.tile_size + 8.0, (floor_y if floor_y < INF else center.y) - 2.0)
 		level.player.velocity = Vector2.ZERO
+		# 全景（相鄰幾格拼成一張）只留一個主角當比例尺：其他格寫 "hide_player": true。
+		level.player.visible = not bool(window.get("hide_player", false))
 		level_camera_snap()
 		if camera != null:
 			# 修前修後要同一格：鏡頭直接放到這一格的中心，不等它慢慢移過去。

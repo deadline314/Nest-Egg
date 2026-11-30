@@ -5,7 +5,8 @@ extends RefCounted
 ##   2. 高度落在那個種類相對主角身高 H 的範圍內（size：門 1.15–1.45H、桌 0.38–0.8H…，容許 tolerance）；
 ##   3. 屬於這個地方：擺設資料夾前綴決定類別（當舖、住家、工業、醫療…），區域種類只允許某些類別，
 ##      跨類的要在 also 寫理由（wrong_place）；
-##   4. 牆上的東西（wall_decor）掛在牆上、天花板或別的擺設上，不放在地上（wall_decor_on_floor）。
+##   4. 牆上的東西（wall_decor）掛在牆上、天花板或別的擺設上，不放在地上（wall_decor_on_floor）；
+##   5. 擺設要在這一區主題的擺設資料夾裡找得到（prop_missing），否則遊戲裡默默不畫。
 ## 「落在支撐面上」由 SceneAudit／ScenerySupport 檢查（prop_floating、prop_wall_missing…），這裡不重複。
 ## 還沒總檢的章節列在 rules 的 pending，不檢查；總檢完一章就刪一章。規則與出處見 design/22-living-scenes/SET_DRESSING.md。
 
@@ -72,15 +73,19 @@ static func audit_level(level: LevelData, entries: Array, rules: Dictionary) -> 
 		if kind.is_empty() or not kinds.has(kind):
 			problems.append(_problem("unregistered", where, "擺設沒有登記種類（dressing_rules.json 的 props）。"))
 			continue
+		var family := str(families.get(id.get_slice("__", 0) if id.contains("__") else id, ""))
+		if not allowed.has(family) and not also.has(id):
+			problems.append(_problem("wrong_place", where, "%s 類的擺設不屬於「%s」這種地方；不是放錯就在 also 寫理由。" % [family, area_type]))
 		var prop := PropLibrary.find_in(StringName(id), dirs)
+		if prop == null:
+			# 這一區的主題沒有那個擺設的資料夾：遊戲裡會默默略過不畫（NE-462 踩過：工具板放了卻沒出現）。
+			problems.append(_problem("prop_missing", where, "這一區的主題（EnvironmentTheme 的擺設資料夾）找不到這件擺設，遊戲裡不會出現。"))
+			continue
 		var span: Variant = (kinds[kind] as Dictionary).get("h")
 		if prop != null and span is Array:
 			var ratio := prop.size.y / height
 			if ratio < float(span[0]) - tolerance or ratio > float(span[1]) + tolerance:
 				problems.append(_problem("size", where, "%s 高 %.2fH（%.0f 像素），%s 應在 %.2f–%.2fH。" % [prop.display_name, ratio, prop.size.y, kind, span[0], span[1]]))
-		var family := str(families.get(id.get_slice("__", 0) if id.contains("__") else id, ""))
-		if not allowed.has(family) and not also.has(id):
-			problems.append(_problem("wrong_place", where, "%s 類的擺設不屬於「%s」這種地方；不是放錯就在 also 寫理由。" % [family, area_type]))
 		if kind == "wall_decor" and not WALL_SUPPORTS.has(str(entry.get("support", "ground"))):
 			problems.append(_problem("wall_decor_on_floor", where, "牆上的東西放在地上；support 要是牆、天花板或別的擺設。"))
 	return problems

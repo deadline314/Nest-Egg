@@ -233,7 +233,7 @@ def location(level, x, y):
 def _bindings(source):
     # These are honest authoring candidates, never proof of runtime reachability.
     entries = {
-        "ledger_box": ("object", "NE-240", "pawnshop locked ledger box", location("pawnshop", 53, 19), "inspect the lock without opening the ledger"),
+        "ledger_box": ("object", "NE-240", "pawnshop locked ledger box", location("pawnshop", 50, 19), "inspect the lock without opening the ledger"),
         "umbrella_stand": ("object", "NE-178", "pawnshop umbrella stand", location("pawnshop", 79, 19), "optional look and short revisit"),
         "pump_service": ("object", "NE-240", "warehouse pump casing switch", location("warehouse", 86, 48), "optional casing service, independent of the flood gate"),
         "dinner": ("map_scene", "ST-9/ST-16/ST-22", "P06 safe exit -> ch1_pawnshop kitchen dinner", location("pawnshop", 82, 19), "real prologue safe exit and split bubble continuation"),
@@ -250,7 +250,7 @@ def _bindings(source):
         "voice": ("object", "ST-9/level owner", "booth_alley C recording interaction", location("booth_alley", 29, 19), "actual recording heard event and safe interaction"),
         "next_morning": ("chapter_handoff", "ST-19", "chapter2 S01 job settlement", None, "chapter2 real location/terminal objective type"),
     }
-    for label, cell in zip(("watch", "guitar", "raincoat", "fare"), ((34, 19), (48, 19), (37, 19), (45, 19))):
+    for label, cell in zip(("watch", "guitar", "raincoat", "fare"), ((34, 19), (48, 19), (36, 19), (38, 19))):
         entries[f"label_{label}"] = ("object", "ST-9/level owner", f"pawnshop unique {label} object", location("pawnshop", *cell), "true object absent")
     for ident, values in entries.items():
         source.bindings[ident] = Binding(*values)

@@ -36,12 +36,13 @@
   ],
   "overrides": {
     "ch1_pawnshop": {
-      "pawnshop_front__locked_ledger_box:53": {
+      "pawnshop_front__locked_ledger_box:49": {
         "support": "prop",
-        "support_id": "pawnshop_front__counter_register",
-        "support_x": 52,
-        "dy": -20,
-        "support_dy": 16
+        "support_id": "radio_workbench__worn_stool",
+        "support_x": 50,
+        "dx": 10,
+        "dy": -21,
+        "support_dy": 0
       },
       "pawnshop_kitchen__lunch_left_for_today:91": {
         "support": "prop",

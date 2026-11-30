@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"pawnshop_front__grille_counter"
+display_name = "鐵欄收押櫃台"
+texture = "res://art/environment/scene_props/pawnshop_front/pawnshop_front__grille_counter.png"
+light_energy = 0.55
+light_radius = 56
+light_color = Color(1.0, 0.78, 0.42, 1)
+has_glow = true
+size = Vector2(78.4, 78)
+category = &"scene"

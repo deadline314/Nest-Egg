@@ -1,5 +1,5 @@
 extends RefCounted
-## Authored prop coordinates must be reachable by the actual crouching rig.
+## Authored prop coordinates must be reachable by the actual rig in the action's own pose (crouching when the action crouches).
 const ACTIONS := {
 	"ledger_lock_check": ["ch1_t_ledger_check", "pawnshop_front"],
 	"pump_case_reset": ["ch1_t_pump_reset", "dock_warehouse"],
@@ -22,7 +22,7 @@ static func run(s: TestSuite) -> void:
 		input.aim_dir = Vector2.RIGHT
 		input.on_floor = true
 		input.hand_grip_front = true
-		input.crouching = true
+		input.crouching = bool(spec.get("crouch", false))
 		for frame in 30: rig.animate(1.0 / 60.0, input)
 		var action := WorldPropAction.new()
 		action._spec = spec

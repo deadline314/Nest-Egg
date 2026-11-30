@@ -28,16 +28,15 @@ def gate_counter_objects(npcs):
 
 
 def stage_counter(area):
-    # The register sprite includes a lamp. The usable surface sits
-    # 16 world units below the sprite top.
+    # 鐵欄收押櫃台（NE-462）：圖高 78，櫃台的工作面在鐵欄前、離地 38、低於圖頂 40；兩件放在工作面兩端。
     counter = {
-        "dy": -20,
+        "dy": -38,
         "support": "prop",
-        "support_id": "pawnshop_front__counter_register",
+        "support_id": "pawnshop_front__grille_counter",
         "support_x": 52,
-        "support_dy": 16,
+        "support_dy": 40,
     }
     area.prop("factory_office__scattered_papers", FEE_OBJECTS["fee_receipt"][1], dx=-27, **counter)
-    area.prop("basement__fee_ledger", FEE_OBJECTS["fee_ledger"][1], dx=-8.5, **counter)
+    area.prop("basement__fee_ledger", FEE_OBJECTS["fee_ledger"][1], dx=-32, **counter)
     board = next(entry for entry in area.props if entry["id"] == "pawnshop_front__range_tally_board")
     board["react"] = "ch5_inventory_latch"

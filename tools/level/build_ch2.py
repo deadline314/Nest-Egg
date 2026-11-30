@@ -191,8 +191,7 @@ def build_pawnshop():
     a.stand(56, 'V')
     a.stand(61, 'Ⓡ')
     # 凜修的那台收音機（BG-40）：拆開的收音機放在自己的小檯上，緊挨著工作檯，互動點就在它旁邊；
-    # 牆上是修東西用的工具板，前面一張坐著修的木凳。
-    a.prop('radio_workbench__pegboard_tools', 56, y=14, support='wall')
+    # 修東西用的工具板由共用的當舖外殼掛在旁邊的改裝工作檯上方（NE-462），這裡只放坐著修的木凳。
     a.prop('radio_workbench__worn_stool', 57)
     a.prop('radio_workbench__radio_open_bench', 59)
     a.stand(74, 'F')

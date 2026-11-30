@@ -604,18 +604,25 @@ def pawnshop_shell(a):
     a.ceiling(31, 110, 10)
     a.block(31, 31, 10, 16)       # 後空地與店面之間（高 3 格的門洞）
     a.block(79, 79, 10, 16)       # 店面與廚房之間
-    a.prop('pawnshop_front__tag_shelf', 33)
-    a.prop('pawnshop_front__fare_jar', 45)
+    # 店面（NE-462 重做）：一眼要看得出是當舖——焦點是比人高、裝鐵欄的收押櫃台（香港老當舖的樣子），上面掛「什麼都收，不收命」；
+    # 進門左手是一整面貼著手寫標籤的押品牆（懷錶、雨衣都在架上，船錢罐擺在牆頂），中間是鎖著的地下室門與牆上的舊樂器，
+    # 櫃台右邊是武器改裝工作檯（上方掛工具板）、接漏水的桶、寄物箱，傘桶在前門旁的牆角（禾的規矩：借傘不用還）。
+    a.prop('pawnshop_front__tag_wall', 33)
+    a.prop('pawnshop_front__fare_jar', 37, dy=-100, support='prop', support_id='pawnshop_front__tag_wall', support_x=33)
     a.prop('basement_door__locked_iron_door', 42)
-    a.prop('pawnshop_front__wall_instruments', 49, y=14)
-    a.prop('pawnshop_front__counter_register', 52)
-    a.prop('pawnshop_front__locked_ledger_box', 53, dy=-36)
+    a.prop('pawnshop_front__wall_instruments', 46, y=16, support='wall')
+    a.prop('pawnshop_front__grille_counter', 52)
+    # 帳本匣放在櫃台旁的木凳上：凜蹲下來看鎖（世界動作 ledger_lock_check 是蹲姿），高櫃台的檯面她蹲著搆不到。
+    a.prop('radio_workbench__worn_stool', 50)
+    a.prop('pawnshop_front__locked_ledger_box', 49, dx=10, dy=-21, ground=True, support='prop', support_id='radio_workbench__worn_stool', support_x=50, support_dy=0)
+    a.prop('pawnshop_front__pawn_sign', 52, y=13, dx=4, support='wall')
     a.prop('pawnshop_front__arms_workbench', 61)
-    a.prop('pawnshop_front__pawn_sign', 64, y=11)
+    a.prop('radio_workbench__pegboard_tools', 61, y=15, support='wall')   # 工作檯上方的工具板：一看就是改槍的角落
     a.prop('pawnshop_front__leak_bucket', 69)
-    a.prop('pawnshop_front__crate_pile', 72)
-    a.prop('harbor_street__umbrella_stand', 79)
-    for x in (36, 46, 56, 66, 74):
+    a.prop('pawnshop_front__crate_pile', 71)
+    a.prop('harbor_street__umbrella_stand', 79)   # 前門旁的牆角；離前門要五格，傘桶與開門的互動才不重疊
+    # 燈跟著要看的東西（NE-462）：押品牆、收押櫃台、工作檯與前門；中間留暗，焦點才跳得出來。
+    for x in (36, 54, 62, 73):
         a.lamp(x, 11)
     a.platform(12, 17, 16)
     a.prop('pawnshop_kitchen__dish_cabinet', 81)
@@ -641,12 +648,12 @@ def build_pawnshop():
     a.stand(40, 'P')
     # 老 K 留著的四件舊物：架上的懷錶與雨衣、牆上的吉他、門邊的船錢罐，各自一張標籤（可選支線）。
     a.stand(34, 'ⓦ')
-    a.stand(37, 'ⓡ')
+    a.stand(36, 'ⓡ')
     a.stand(48, 'ⓖ')
-    a.stand(45, 'ⓕ')
+    a.stand(38, 'ⓕ')
     a.stand(43, 'K')
     a.stand(56, 'V')
-    a.stand(53, '⒧')
+    a.stand(50, '⒧')
     a.stand(71, 't')
     a.stand(67, 'c')
     a.stand(74, 'F')
@@ -1424,7 +1431,7 @@ def report(areas):
 
 THEMES = {
     # 區域 -> (地形材質, 立面清單, 室內牆面貼圖, 鏤空機率, 天空, 道具資料夾)
-    'pawnshop': ('concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_storm', ['pawnshop_front', 'pawnshop_kitchen', 'basement_door', 'harbor_street']),
+    'pawnshop': ('concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_storm', ['pawnshop_front', 'pawnshop_kitchen', 'basement_door', 'harbor_street', 'radio_workbench']),
     'rooftop': ('rooftop', ['apartment', 'brick_block'], None, 0.22, 'sky_storm', ['rooftop']),
     'street': ('asphalt', ['shopfront', 'apartment', 'shutter_block'], None, 0.22, 'sky_storm', ['harbor_street']),
     'booth_alley': ('asphalt', ['shutter_block', 'apartment'], None, 0.22, 'sky_storm', ['anchor_phone_booth']),

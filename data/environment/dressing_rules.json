@@ -171,6 +171,20 @@
     0.6
    ],
    "note": "幾階的小台階（每階 0.09–0.12H）"
+  },
+  "pawn_counter": {
+   "h": [
+    1.1,
+    1.6
+   ],
+   "note": "港式當舖的高櫃台加鐵欄，比人高（櫃台面約 1.1 公尺，鐵欄到 2.3 公尺上下）"
+  },
+  "shelf_wall": {
+   "h": [
+    1.4,
+    2.4
+   ],
+   "note": "從地板到接近天花板的一整面層架（2.4–4 公尺）"
   }
  },
  "families": {
@@ -600,6 +614,7 @@
   "pawnshop_front__counter_register": "counter",
   "pawnshop_front__crate_pile": "floor_item",
   "pawnshop_front__fare_jar": "small_item",
+  "pawnshop_front__grille_counter": "pawn_counter",
   "pawnshop_front__leak_bucket": "floor_item",
   "pawnshop_front__locked_ledger_box": "small_item",
   "pawnshop_front__pawn_sign": "wall_decor",
@@ -608,6 +623,7 @@
   "pawnshop_front__range_tally_board": "wall_decor",
   "pawnshop_front__range_target_rack": "wall_decor",
   "pawnshop_front__tag_shelf": "tall_storage",
+  "pawnshop_front__tag_wall": "shelf_wall",
   "pawnshop_front__tire_stack": "floor_item",
   "pawnshop_front__trainer_power_cart": "floor_item",
   "pawnshop_front__wall_instruments": "wall_decor",
