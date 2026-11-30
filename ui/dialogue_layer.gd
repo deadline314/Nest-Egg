@@ -96,6 +96,16 @@ static func radio_visible(dismissible_only := false) -> bool:
 	return false
 
 
+## 正在顯示的通訊框在畫面上的範圍（含停留中與淡出中）；沒有就回傳空的 Rect2。HUD 的公告橫幅用它避開通訊框（NE-505）。
+static func radio_rect() -> Rect2:
+	for id: int in _radio_layers:
+		var owner: Variant = _radio_layers[id].get_ref()
+		if is_instance_valid(owner) and owner.is_inside_tree() and not owner.is_queued_for_deletion() 				and is_instance_valid(owner._radio_root) and owner._radio_root.is_visible_in_tree():
+			var card: Control = owner._radio_root
+			return Rect2(owner._radio_home, card.size.max(card.get_combined_minimum_size()))
+	return Rect2()
+
+
 func _exit_tree() -> void:
 	_radio_layers.erase(get_instance_id())
 	_release_radio_lock()

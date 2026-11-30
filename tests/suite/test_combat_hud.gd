@@ -20,6 +20,7 @@ func run() -> void:
 	await preload("res://tests/helpers/hud_background_hover_checks.gd").run(self)
 	await _test_localized_dialogue_continue()
 	await _test_radio_panel()
+	await _test_banner_below_radio()
 	await _test_radio_card()
 	await _test_radio_clearance()
 	await _test_radio_tall_clearance(false)
@@ -593,6 +594,40 @@ func _test_radio_panel() -> void:
 		await runner.get_tree().physics_frame
 		if not layer._radio_active:
 			break
+
+
+## NE-505：通訊框與「挑戰完成」橫幅同時出現時不疊在一起，兩段字都讀得到；只有橫幅時位置不變。
+func _test_banner_below_radio() -> void:
+	var level := await start_level(PropsSuite.level_data())
+	var hud := level.hud
+	var banner := hud.toast_banner
+	var layer: DialogueLayer = Story._layer
+	hud.show_toast("檢查點已啟用")
+	await frames(4)
+	check(is_equal_approx(banner.position.y, Hud.TOAST_HOME.y), "只有橫幅時停在原本的位置")
+	for i in 200:
+		await runner.get_tree().physics_frame
+		if not banner.is_showing() and not layer._radio_active:
+			break
+	Story._scenes["test_radio_banner"] = {"mode": "radio", "lines": [{"speaker": "mei", "text": "通訊和挑戰完成同時出現時，兩段字都要讀得到。"}]}
+	check(Story.play(&"test_radio_banner", false), "可以播放通訊")
+	for i in 30:
+		await runner.get_tree().physics_frame
+	var reading := DialogueLayer.radio_rect()
+	hud.show_toast("挑戰完成：測試（+10 信用點）")
+	await frames(6)
+	var radio := DialogueLayer.radio_rect()
+	check(reading.has_area() and radio.position.is_equal_approx(reading.position), "正在讀的通訊框不會因為橫幅出現而跳開（%s → %s）" % [reading, radio])
+	var box := Rect2(banner.position, banner.size)
+	check(radio.has_area() and banner.is_showing(), "通訊框與橫幅同時在畫面上")
+	check(not radio.intersects(box), "橫幅排在通訊框下方、不重疊（通訊 %s，橫幅 %s）" % [radio, box])
+	check(box.end.y < 233.0, "排下來的橫幅仍在畫面上半部、不進對話框的位置")
+	Story._scenes.erase("test_radio_banner")
+	for i in 400:
+		await runner.get_tree().physics_frame
+		if not layer._radio_active:
+			break
+	await end_level(level)
 
 
 ## 通訊對話框的外觀（NE-274）：名牌只有名字；講者的顏色用在頭像框與名牌；頭像格是固定的方格、沒有頭像也不留空框；
