@@ -3445,8 +3445,8 @@
     {
      "do": "pose",
      "id": "rin",
-     "pose": "crouch",
-     "pose_reason": "彎膝拿放在茶箱上的杯子。",
+     "pose": "stoop",
+     "pose_reason": "彎腰拿放在茶箱上的杯子。",
      "pose_support": "雙腳踩在屋頂地面。"
     },
     {
@@ -3546,8 +3546,8 @@
     {
      "do": "pose",
      "id": "rin",
-     "pose": "crouch",
-     "pose_reason": "彎膝拿放在茶箱上的杯子。",
+     "pose": "stoop",
+     "pose_reason": "彎腰拿放在茶箱上的杯子。",
      "pose_support": "雙腳踩在屋頂地面。"
     },
     {
@@ -9211,7 +9211,7 @@
      "scale": 1.9,
      "weapon": "",
      "speaker": "rin",
-     "pose": "crouch",
+     "pose": "squat",
      "pose_reason": "蹲下看鷺傷在哪裡。",
      "pose_support": "雙腳踩在帳房地板 y=296。"
     },
@@ -9411,16 +9411,16 @@
     {
      "do": "pose",
      "id": "porter_front",
-     "pose": "crouch",
-     "pose_reason": "成年搬運者以既有單膝跪接口托住肩背，準備放上擔架。",
-     "pose_support": "後膝及前腳踩實帳房地板y296。"
+     "pose": "squat",
+     "pose_reason": "成年搬運者蹲低托住肩背，準備放上擔架。",
+     "pose_support": "雙腳踩實帳房地板y296。"
     },
     {
      "do": "pose",
      "id": "porter_rear",
-     "pose": "crouch",
-     "pose_reason": "單膝跪下托住受傷成人雙腿，不把病患留在地上。",
-     "pose_support": "後膝及前腳踩實帳房地板y296。"
+     "pose": "squat",
+     "pose_reason": "蹲下托住受傷成人雙腿，不把病患留在地上。",
+     "pose_support": "雙腳踩實帳房地板y296。"
     },
     {
      "do": "wait",
@@ -9706,9 +9706,9 @@
     {
      "do": "pose",
      "id": "porter_front",
-     "pose": "crouch",
-     "pose_reason": "低身檢查擔架側掛裝備袋。",
-     "pose_support": "後膝與前腳支撐於地板y296。"
+     "pose": "squat",
+     "pose_reason": "蹲低檢查擔架側掛裝備袋。",
+     "pose_support": "雙腳踩在地板y296。"
     },
     {
      "do": "wait",
@@ -9839,15 +9839,25 @@
      "time": 5.5
     },
     {
+     "do": "prop_move",
+     "id": "egret_umbrella_closed",
+     "to": [
+      521.0,
+      296.0
+     ],
+     "angle": 0.28,
+     "time": 0
+    },
+    {
      "do": "prop_visible",
-     "id": "egret_broken_umbrella",
+     "id": "egret_umbrella_closed",
      "visible": true
     },
     {
      "do": "move",
      "id": "porter_rear",
      "to": [
-      575,
+      524,
       296.0
      ],
      "time": 1.5,
@@ -9856,20 +9866,25 @@
      "wait": true
     },
     {
+     "do": "face",
+     "id": "porter_rear",
+     "dir": 1
+    },
+    {
      "do": "pose",
      "id": "porter_rear",
-     "pose": "crouch",
-     "pose_reason": "取回靠在安全出口門框的破傘。",
-     "pose_support": "後膝與前腳固定於地板y296。"
+     "pose": "stoop",
+     "pose_reason": "彎腰拿靠在門框邊的收起的傘。",
+     "pose_support": "雙腳踩在地板y296。"
     },
     {
      "do": "wait",
-     "time": 1.0
+     "time": 0.5
     },
     {
      "do": "reach",
      "id": "porter_rear",
-     "hand": "back",
+     "hand": "front",
      "time": 0.45,
      "wait": true,
      "contact": [
@@ -9878,41 +9893,22 @@
      ],
      "angle": 0.0,
      "to": [
-      177.5,
-      170.0
+      54.0,
+      50.0
      ],
      "space": "prop",
-     "prop": "egret_broken_umbrella"
+     "prop": "egret_umbrella_closed"
     },
     {
      "do": "prop_hold",
-     "id": "egret_broken_umbrella",
+     "id": "egret_umbrella_closed",
      "actor": "porter_rear",
-     "hand": "back",
+     "hand": "front",
      "point": [
-      177.5,
-      170.0
+      54.0,
+      50.0
      ],
      "follow_rotation": false
-    },
-    {
-     "do": "reach",
-     "id": "porter_rear",
-     "hand": "back",
-     "time": 0.45,
-     "wait": true,
-     "contact": [
-      43.5,
-      47.5
-     ],
-     "angle": 0.0,
-     "to": [
-      77.5,
-      122.5
-     ],
-     "space": "part",
-     "target_actor": "porter_rear",
-     "part": "head"
     },
     {
      "do": "pose",
@@ -9920,31 +9916,16 @@
      "pose": "idle"
     },
     {
-     "do": "wait",
-     "time": 0.8
-    },
-    {
      "do": "reach",
      "id": "porter_rear",
-     "hand": "back",
-     "time": 0.45,
+     "hand": "front",
+     "time": 0.5,
      "wait": true,
-     "offset": [
-      0,
-      20
-     ],
-     "contact": [
-      43.5,
-      47.5
-     ],
-     "angle": 0.0,
-     "to": [
-      77.5,
-      122.5
-     ],
-     "space": "part",
-     "target_actor": "porter_rear",
-     "part": "head"
+     "release": true
+    },
+    {
+     "do": "wait",
+     "time": 0.4
     },
     {
      "do": "move",
@@ -10007,7 +9988,7 @@
     {
      "do": "reach",
      "id": "porter_rear",
-     "hand": "front",
+     "hand": "back",
      "time": 0.45,
      "wait": true,
      "contact": [
@@ -10070,7 +10051,7 @@
     },
     {
      "do": "prop_release",
-     "id": "egret_broken_umbrella"
+     "id": "egret_umbrella_closed"
     },
     {
      "do": "remove",
@@ -10106,7 +10087,7 @@
     },
     {
      "do": "prop_visible",
-     "id": "egret_broken_umbrella",
+     "id": "egret_umbrella_closed",
      "visible": false
     },
     {

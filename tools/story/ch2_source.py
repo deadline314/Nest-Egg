@@ -1012,7 +1012,7 @@ FORMAL_FRAMES = {
     "ch2_t_s13_cabinet": Frame(LEDGER, (Cast("rin", 280, 1), Cast("yong", 440, -1))),
     # 鷺以原部件的場景臥姿倒地，兩名成年演員實際托上有輪擔架。
     "ch2_t_s13_fall": Frame(MEDIC_LEDGER, (
-        Cast("rin", 190, 1, pose="crouch", pose_reason="蹲下看鷺傷在哪裡。", pose_support="雙腳踩在帳房地板 y=296。"),
+        Cast("rin", 190, 1, pose="squat", pose_reason="蹲下看鷺傷在哪裡。", pose_support="雙腳踩在帳房地板 y=296。"),
         Cast("egret", 280, 1, kind="egret/transport", floor=302.63)),
         cues=((0, medic_transport_staging.fall_opening()),(3, medic_transport_staging.loading_steps()))),
 }

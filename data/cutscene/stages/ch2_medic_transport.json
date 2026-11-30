@@ -252,6 +252,27 @@
     ],
     "drip": "rim"
    }
+  },
+  {
+   "kind": "sprite",
+   "id": "egret_umbrella_closed",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__closed_umbrella.png",
+   "pos": [
+    521.0,
+    296.0
+   ],
+   "scale": 0.15831419939577038,
+   "source_width": 109,
+   "filter": "linear",
+   "glow": false,
+   "visible": false,
+   "depth": "back",
+   "lighting": "physical",
+   "pivot": [
+    51.0,
+    322.0
+   ],
+   "support": "傘尖著地、斜靠在家屬出口門框左邊的牆"
   }
  ],
  "furniture": [
