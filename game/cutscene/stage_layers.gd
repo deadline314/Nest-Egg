@@ -4,7 +4,8 @@ extends RefCounted
 ## 新增場景只要在 data/cutscene/stages/*.json 組合這些圖層，不用改程式；要新圖層種類才加在這裡。
 ##
 ## 通用欄位：kind（種類）、parallax（1 = 跟舞台一起動，0 = 固定在畫面，預設 1）、depth（back／front，預設 back）、
-## alpha（整層透明度）、additive（加亮混合）、sky（這一層是天空：閃電只亮天空，天空貼圖 sky*.webp 不用另外標）。
+## alpha（整層透明度）、additive（加亮混合）、sky（這一層是天空：閃電只亮天空，天空貼圖 sky*.webp 不用另外標）、
+## actor_slot（夾在演員之間：畫在第 n 組演員圖層的位置，比它小的演員在後面、比它大的在前面；用在櫃台、吧台這種前面站人、後面也站人的家具，NE-500）。
 
 const SOFT_TEXTURE_SIZE := 128
 const FALLBACK_COLOR := Color("ff00ff")
@@ -84,6 +85,8 @@ static func create(def: Dictionary, where: String) -> Node2D:
 		node.set_meta(&"sky", true)
 	node.set_meta(&"parallax", float(def.get("parallax", 1.0)))
 	node.set_meta(&"depth", str(def.get("depth", "back")))
+	if def.get("actor_slot") is float or def.get("actor_slot") is int:
+		node.set_meta(&"actor_slot", int(def["actor_slot"]))
 	if def.has("id"):
 		node.set_meta(&"prop_id", str(def["id"]))
 	if def.has("parent_prop"):

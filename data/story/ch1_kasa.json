@@ -1223,24 +1223,18 @@
      "id": "ch1_pawnshop_front",
      "pos": [
       320,
-      291.5
+      290
      ],
      "zoom": 0.88,
-     "fade": 1.0
-    },
-    {
-     "do": "actor",
-     "id": "rin",
-     "kind": "rin",
-     "pos": [
-      300,
-      348
-     ],
-     "facing": 1,
-     "scale": 3.4,
-     "weapon": "",
-     "speaker": "rin",
-     "pose": "idle"
+     "fade": 1.0,
+     "props": {
+      "shop_counter_front": {
+       "visible": true
+      },
+      "shop_leaning_umbrella": {
+       "angle": -0.3
+      }
+     }
     },
     {
      "do": "actor",
@@ -1253,19 +1247,40 @@
      "facing": 1,
      "scale": 3.6,
      "weapon": "",
+     "layer": 0,
      "speaker": "old_k",
      "loop": "wipe_hands"
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      300,
+      348
+     ],
+     "facing": 1,
+     "scale": 3.4,
+     "weapon": "",
+     "layer": 2,
+     "speaker": "rin",
+     "pose": "idle"
     },
     {
      "do": "move",
      "id": "rin",
      "to": [
-      455,
+      612,
       348
      ],
-     "time": 1.4,
-     "wait": true,
-     "pose": "walk"
+     "time": 2.8,
+     "wait": false,
+     "pose": "walk",
+     "then": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 0.5
     },
     {
      "do": "say",
@@ -1324,19 +1339,123 @@
      "en": "Save me dinner. I'll eat when I'm back."
     },
     {
+     "do": "sfx",
+     "id": "door_wood_open",
+     "volume": -10
+    },
+    {
      "do": "move",
      "id": "rin",
      "to": [
-      560,
+      720,
       348
      ],
-     "time": 1.0,
+     "time": 0.9,
      "wait": true,
-     "pose": "walk"
+     "pose": "walk",
+     "then": "idle"
     },
     {
      "do": "remove",
      "id": "rin"
+    },
+    {
+     "do": "sfx",
+     "id": "door_wood_close",
+     "volume": -12
+    },
+    {
+     "do": "pose",
+     "id": "k",
+     "pose": "idle",
+     "loop": ""
+    },
+    {
+     "do": "move",
+     "id": "k",
+     "to": [
+      464,
+      348
+     ],
+     "time": 1.2,
+     "wait": true,
+     "pose": "walk",
+     "then": "idle"
+    },
+    {
+     "do": "face",
+     "id": "k",
+     "dir": 1
+    },
+    {
+     "do": "camera",
+     "pos": [
+      356,
+      292
+     ],
+     "zoom": 0.92,
+     "time": 1.4,
+     "wait": false
+    },
+    {
+     "do": "pose",
+     "id": "k",
+     "pose": "stoop",
+     "pose_reason": "傘柄在大腿高，彎腰伸手扶正傘桶裡歪掉的傘。",
+     "pose_support": "雙腳踩在櫃台後的地面。"
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      54.0,
+      50.0
+     ],
+     "time": 0.45,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "shop_leaning_umbrella"
+    },
+    {
+     "do": "prop_hold",
+     "id": "shop_leaning_umbrella",
+     "actor": "k",
+     "hand": "front",
+     "point": [
+      54.0,
+      50.0
+     ],
+     "follow_rotation": true
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      512.85,
+      252.94
+     ],
+     "time": 0.6,
+     "wait": true,
+     "angle": 0.3
+    },
+    {
+     "do": "prop_release",
+     "id": "shop_leaning_umbrella"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "release": true,
+     "time": 0.4,
+     "wait": true
     },
     {
      "do": "pose",
@@ -1345,7 +1464,7 @@
     },
     {
      "do": "wait",
-     "time": 1.4
+     "time": 0.8
     },
     {
      "do": "fade",
@@ -7184,10 +7303,10 @@
      "do": "move",
      "id": "k",
      "to": [
-      560,
+      700,
       304
      ],
-     "time": 2.2,
+     "time": 2.0,
      "wait": true,
      "then": "idle"
     },
@@ -7206,7 +7325,310 @@
     },
     {
      "do": "wait",
-     "time": 2.0
+     "time": 0.6
+    },
+    {
+     "do": "scene",
+     "id": "ch1_pawnshop_front",
+     "pos": [
+      300,
+      291
+     ],
+     "zoom": 0.88,
+     "fade": 0.4,
+     "props": {
+      "basement_door": {
+       "state": "default"
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      660,
+      348
+     ],
+     "facing": -1,
+     "scale": 3.6,
+     "weapon": "",
+     "layer": 0,
+     "speaker": "old_k"
+    },
+    {
+     "do": "move",
+     "id": "k",
+     "to": [
+      52,
+      348
+     ],
+     "time": 2.0,
+     "wait": true,
+     "pose": "walk",
+     "then": "idle"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      40,
+      232
+     ],
+     "time": 0.4,
+     "wait": true,
+     "angle": 3.14
+    },
+    {
+     "do": "sfx",
+     "id": "door_locked",
+     "volume": -14
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "release": true,
+     "time": 0.3,
+     "wait": true
+    },
+    {
+     "do": "prop",
+     "id": "basement_door",
+     "state": "open"
+    },
+    {
+     "do": "sfx",
+     "id": "door_steel_open",
+     "volume": -12
+    },
+    {
+     "do": "move",
+     "id": "k",
+     "to": [
+      -18,
+      348
+     ],
+     "time": 1.0,
+     "wait": true,
+     "pose": "walk",
+     "then": "idle"
+    },
+    {
+     "do": "remove",
+     "id": "k"
+    },
+    {
+     "do": "prop",
+     "id": "basement_door",
+     "state": "lit"
+    },
+    {
+     "do": "sfx",
+     "id": "door_steel_close",
+     "volume": -14
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      660,
+      348
+     ],
+     "facing": -1,
+     "scale": 3.4,
+     "weapon": "",
+     "layer": 2,
+     "speaker": "rin",
+     "pose": "idle"
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      170,
+      348
+     ],
+     "time": 1.6,
+     "wait": true,
+     "pose": "walk",
+     "then": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_notebook",
+     "to": [
+      150.8,
+      203.86
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      167.0,
+      201.0
+     ],
+     "time": 0.35,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_notebook",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      60.0,
+      42.0
+     ],
+     "time": 0.35,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "rin_notebook"
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_notebook",
+     "actor": "rin",
+     "hand": "back",
+     "point": [
+      60.0,
+      42.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop",
+     "id": "rin_notebook",
+     "state": "open"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      158.0,
+      207.0
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      155.0,
+      209.0
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "scene",
+     "id": "rin_notebook_insert",
+     "fade": 0.35,
+     "props": {
+      "notebook_page": {
+       "state": "amount"
+      }
+     }
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "prop",
+     "id": "notebook_page",
+     "state": "pay"
+    },
+    {
+     "do": "sfx",
+     "id": "pickup",
+     "volume": -24
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "prop",
+     "id": "notebook_page",
+     "state": "struck"
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "prop",
+     "id": "notebook_page",
+     "state": "morning"
+    },
+    {
+     "do": "wait",
+     "time": 0.7
+    },
+    {
+     "do": "scene",
+     "id": "ch1_pawnshop_front",
+     "pos": [
+      284,
+      292
+     ],
+     "zoom": 0.9,
+     "fade": 0.35,
+     "props": {
+      "basement_door": {
+       "state": "lit"
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      170,
+      348
+     ],
+     "facing": -1,
+     "scale": 3.4,
+     "weapon": "",
+     "layer": 2,
+     "speaker": "rin",
+     "pose": "idle"
+    },
+    {
+     "do": "camera",
+     "pos": [
+      280,
+      292
+     ],
+     "zoom": 0.92,
+     "time": 2.0,
+     "wait": false
+    },
+    {
+     "do": "wait",
+     "time": 1.4
     },
     {
      "do": "fade",
@@ -7214,7 +7636,7 @@
      "time": 1.4
     }
    ],
-   "budget": 60.0,
+   "budget": 70.0,
    "pose_policy": "supported",
    "when": {
     "all": [
@@ -8810,23 +9232,18 @@
      "id": "ch1_pawnshop_front",
      "pos": [
       320,
-      291.5
+      290
      ],
      "zoom": 0.88,
-     "fade": 1.0
-    },
-    {
-     "do": "actor",
-     "id": "rin",
-     "kind": "rin",
-     "pos": [
-      385,
-      348
-     ],
-     "facing": -1,
-     "scale": 3.4,
-     "weapon": "",
-     "pose": "idle"
+     "fade": 1.0,
+     "props": {
+      "shop_counter_front": {
+       "visible": true
+      },
+      "shop_leaning_umbrella": {
+       "angle": -0.3
+      }
+     }
     },
     {
      "do": "actor",
@@ -8839,13 +9256,38 @@
      "facing": 1,
      "scale": 3.6,
      "weapon": "",
+     "layer": 0,
      "speaker": "old_k",
      "loop": "wipe_hands"
     },
     {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      600,
+      348
+     ],
+     "facing": -1,
+     "scale": 3.4,
+     "weapon": "",
+     "layer": 2,
+     "speaker": "rin",
+     "pose": "idle"
+    },
+    {
      "do": "sfx",
-     "id": "pickup",
-     "volume": -16
+     "id": "door_wood_close",
+     "volume": -10
+    },
+    {
+     "do": "gesture",
+     "id": "rin",
+     "name": "hair_sweep"
+    },
+    {
+     "do": "wait",
+     "time": 0.6
     },
     {
      "do": "say",
@@ -8855,6 +9297,11 @@
      "en": "Shut the door and wipe your shoes. Nest Egg Pawnshop doesn't take rainwater."
     },
     {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
+    },
+    {
      "do": "say",
      "speaker": "rin",
      "text": "外面那個門扣又鬆了，我等一下看。",
@@ -8862,15 +9309,130 @@
      "en": "That latch outside is loose again. I'll look at it later."
     },
     {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
      "do": "move",
      "id": "rin",
      "to": [
-      300,
+      320,
       348
      ],
      "time": 1.4,
      "wait": true,
-     "pose": "walk"
+     "pose": "walk",
+     "then": "idle"
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_notebook",
+     "to": [
+      300.8,
+      203.86
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      317.0,
+      201.0
+     ],
+     "time": 0.35,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_notebook",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      60.0,
+      42.0
+     ],
+     "time": 0.35,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "rin_notebook"
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_notebook",
+     "actor": "rin",
+     "hand": "back",
+     "point": [
+      60.0,
+      42.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop",
+     "id": "rin_notebook",
+     "state": "open"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      308.0,
+      207.0
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      305.0,
+      209.5
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "pose",
+     "id": "k",
+     "pose": "idle",
+     "loop": ""
+    },
+    {
+     "do": "move",
+     "id": "k",
+     "to": [
+      218,
+      348
+     ],
+     "time": 0.8,
+     "wait": true,
+     "pose": "walk",
+     "then": "idle"
+    },
+    {
+     "do": "face",
+     "id": "k",
+     "dir": 1
+    },
+    {
+     "do": "pose",
+     "id": "k",
+     "pose": "idle",
+     "loop": "wipe_hands"
     },
     {
      "do": "say",
@@ -8878,6 +9440,40 @@
      "text": "又在算晴岸那間？上層光是電梯就要換兩趟喔。",
      "ja": "また晴岸の部屋の計算か？ 上層は、エレベーターだけで二度も乗り換えるんだぞ。",
      "en": "Doing the Far Shore math again? Getting up there takes two elevator transfers alone."
+    },
+    {
+     "do": "camera",
+     "pos": [
+      272,
+      292
+     ],
+     "zoom": 0.92,
+     "time": 2.4,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      305.0,
+      209.5
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      308.0,
+      207.0
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
     },
     {
      "do": "say",
@@ -8894,8 +9490,28 @@
      "en": "I'm doing fine living here, and I cook my rice just fine."
     },
     {
-     "do": "wait",
-     "time": 0.35
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      308.0,
+      207.0
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      305.0,
+      209.5
+     ],
+     "time": 0.24,
+     "wait": true,
+     "angle": 0.0
     },
     {
      "do": "say",
@@ -8905,8 +9521,48 @@
      "en": "In here you can't even tell if the sun's out. You still get your ten percent. If I die, the policy covers it anyway."
     },
     {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      232.0,
+      196.0
+     ],
+     "time": 0.12,
+     "wait": false,
+     "angle": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      225.0,
+      199.0
+     ],
+     "time": 0.12,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
      "do": "wait",
      "time": 0.9
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "release": true,
+     "time": 0.3,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "release": true,
+     "time": 0.3,
+     "wait": true
     },
     {
      "do": "say",
@@ -8914,6 +9570,48 @@
      "text": "先把今天過完。後面那批靶等你試，飯我留著。",
      "ja": "まずは今日を片付けな。裏の的がお前を待ってる。飯は取っておくよ。",
      "en": "Get through today first. The targets out back are waiting on you. I'll keep dinner for you."
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.25,
+     "wait": true
+    },
+    {
+     "do": "prop",
+     "id": "rin_notebook",
+     "state": "default"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      317.0,
+      201.0
+     ],
+     "time": 0.35,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "prop_release",
+     "id": "rin_notebook"
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_notebook",
+     "visible": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "release": true,
+     "time": 0.35,
+     "wait": true
     },
     {
      "do": "fade",

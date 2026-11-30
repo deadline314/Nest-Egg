@@ -86,6 +86,9 @@ static func validate(scene_id: String, scene: Dictionary, speakers: Dictionary) 
 	var run := 0
 	var index := 0
 	var lit_checked: Dictionary[StringName, bool] = {}
+	# 夾在演員之間的家具（actor_slot，NE-500）：id → [組, 看得見]；演員 id → 組。同一組的演員與家具零件會交錯（NE-503）。
+	var slot_props: Dictionary = {}
+	var actor_slots: Dictionary = {}
 	if scene.has("pose_policy") and scene["pose_policy"] != "supported":
 		problems.append("動畫場景 %s 的 pose_policy 不存在" % scene_id)
 	for raw: Variant in _expanded_steps(steps):
@@ -135,6 +138,12 @@ static func validate(scene_id: String, scene: Dictionary, speakers: Dictionary) 
 			problems.append_array(StoryRules.validate_choice(where, step))
 		problems.append_array(_check_step(where, kind, step, defined))
 		if kind == "actor":
+			var actor_id := str(step.get("id", ""))
+			if not actor_slots.has(actor_id):
+				actor_slots[actor_id] = int(step["layer"]) if (step.get("layer") is int or step.get("layer") is float) and float(step["layer"]) >= 0.0 else actor_slots.size()
+			elif step.get("layer") is int or step.get("layer") is float:
+				actor_slots[actor_id] = int(step["layer"])
+			_append_issue(problems, where, _slot_clash(actor_slots, slot_props))
 			actor_skins[str(step.get("id", ""))] = str(step.get("kind", ""))
 			# 有演員的舞台要有和畫裡光源一致的環境光與主光，否則演員是全白、像貼上去的（NE-503）。
 			if has_stage and not lit_checked.has(current_stage) and StageLibrary.exists(current_stage) and step.get("pos") is Array:
@@ -142,8 +151,23 @@ static func validate(scene_id: String, scene: Dictionary, speakers: Dictionary) 
 				_append_issue(problems, where, StageLibrary.lighting_consistency_problem(current_stage, StageLayers.vec2_of(step["pos"])))
 		elif kind == "remove":
 			actor_skins.erase(str(step.get("id", "")))
+		if kind == "prop_visible" and slot_props.has(str(step.get("id", ""))):
+			slot_props[str(step["id"])][1] = step.get("visible") == true
+			_append_issue(problems, where, _slot_clash(actor_slots, slot_props))
+		if kind == "remove":
+			actor_slots.erase(str(step.get("id", "")))
 		if kind == "scene":
 			actor_skins.clear()
+			actor_slots.clear()
+			slot_props.clear()
+			if StageLibrary.exists(StringName(str(step.get("id", "")))):
+				var initial_props: Variant = step.get("props", {})
+				for layer: Variant in StageLibrary.definition(StringName(str(step["id"]))).get("layers", []):
+					if layer is Dictionary and layer.has("actor_slot") and layer.get("id") is String:
+						var shown: bool = layer.get("visible", true) == true
+						if initial_props is Dictionary and initial_props.get(layer["id"]) is Dictionary and initial_props[layer["id"]].has("visible"):
+							shown = initial_props[layer["id"]]["visible"] == true
+						slot_props[layer["id"]] = [int(layer["actor_slot"]), shown]
 			has_stage = true
 			current_stage = StringName(str(step.get("id", "")))
 			problems.append_array(_check_stage(where, StringName(str(step.get("id", "")))))
@@ -237,6 +261,17 @@ static func _check_initial_props(where: String, stage: StringName, props: Varian
 		if props[id].has("angle"):
 			_append_issue(problems, where, PropHandling.angle_problem(_prop_definition(stage, id), float(props[id]["angle"])))
 	return problems
+
+
+## 演員和夾在演員之間的家具用同一組圖層時，零件會一半在家具前、一半在後（NE-503）。回傳空字串代表沒有衝突。
+static func _slot_clash(actor_slots: Dictionary, slot_props: Dictionary) -> String:
+	for prop_id: String in slot_props:
+		if not slot_props[prop_id][1]:
+			continue
+		for actor_id: String in actor_slots:
+			if int(actor_slots[actor_id]) == int(slot_props[prop_id][0]):
+				return "演員「%s」和家具「%s」在同一組圖層（第 %d 組），零件會和家具交錯；演員的 layer 要比家具小（在後）或大（在前）" % [actor_id, prop_id, int(slot_props[prop_id][0])]
+	return ""
 
 
 static func _append_issue(problems: PackedStringArray, where: String, issue: String) -> void:

@@ -26,6 +26,98 @@
    "source_width": 1536
   },
   {
+   "kind": "sprite",
+   "id": "shop_leaning_umbrella",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__closed_umbrella.png",
+   "pivot": [
+    51.0,
+    322.0
+   ],
+   "pos": [
+    512,
+    330
+   ],
+   "scale": 0.2833,
+   "source_width": 109,
+   "filter": "linear",
+   "support": "傘尖插在傘桶裡"
+  },
+  {
+   "kind": "sprite",
+   "id": "shop_umbrella_stand",
+   "path": "res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand.png",
+   "pos": [
+    492,
+    244.68
+   ],
+   "scale": 0.42217,
+   "source_width": 120,
+   "filter": "linear"
+  },
+  {
+   "kind": "sprite",
+   "id": "basement_door",
+   "path": "res://art/environment/scene_props/basement_door/basement_door__locked_iron_door_unlit.png",
+   "pos": [
+    -75,
+    104.76
+   ],
+   "scale": 0.4588,
+   "source_width": 249,
+   "filter": "linear",
+   "actor_slot": 3,
+   "states": {
+    "lit": {
+     "path": "res://art/environment/scene_props/basement_door/basement_door__locked_iron_door.png"
+    },
+    "open": {
+     "path": "res://art/environment/scene_props/basement_door/basement_door__iron_doorway_open.png"
+    }
+   },
+   "support": "後牆上的門框，站在櫃台後那一層的地面 y=336"
+  },
+  {
+   "kind": "sprite",
+   "id": "shop_counter_front",
+   "path": "res://art/environment/scenes/pawnshop_front.webp",
+   "region": [
+    208,
+    478,
+    892,
+    294
+   ],
+   "pos": [
+    40,
+    203
+   ],
+   "scale": 0.5,
+   "source_width": 1536,
+   "filter": "linear",
+   "lighting": "baked",
+   "actor_slot": 1,
+   "visible": false
+  },
+  {
+   "kind": "sprite",
+   "id": "rin_notebook",
+   "path": "res://art/environment/scene_props/rin_notebook/rin_notebook__closed.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.17,
+   "source_width": 120,
+   "filter": "linear",
+   "visible": false,
+   "depth": "front",
+   "states": {
+    "open": {
+     "path": "res://art/environment/scene_props/rin_notebook/rin_notebook__open.png"
+    }
+   },
+   "support": "凜手上"
+  },
+  {
    "kind": "glow",
    "pos": [
     330,
