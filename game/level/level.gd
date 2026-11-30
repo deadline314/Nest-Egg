@@ -551,6 +551,9 @@ func _announces_location() -> bool:
 
 
 func _show_location() -> LocationMarker:
+	# 精簡模式（NE-510）：回訪不再標示地名，第一次到訪才需要知道到了哪裡。
+	if _revisit and not bool(HudRules.value("location_revisit")):
+		return null
 	var marker := LocationMarker.for_level(data, Story.language, _revisit)
 	if marker != null:
 		add_child(marker)

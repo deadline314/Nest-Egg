@@ -166,6 +166,19 @@ func set_hud_auto_hide(enabled: bool) -> void:
 	display_changed.emit()
 
 
+## 介面資訊量（NE-510）：「minimal」精簡（預設，資訊只在需要時出現）或「full」完整（常駐）。規則在 data/ui/hud_rules.json。
+func get_hud_density() -> String:
+	return HudRules.density()
+
+
+func set_hud_density(density: String) -> void:
+	if density != HudRules.MINIMAL and density != HudRules.FULL:
+		push_warning("[Settings] hud_density：%s 不是 minimal 或 full，不變更。" % density)
+		return
+	set_value(DISPLAY_SECTION, "hud_density", density)
+	display_changed.emit()
+
+
 ## 亮度滑桿位置（0~1）。設定檔內容損毀時退回預設值。
 func get_brightness() -> float:
 	var value: Variant = get_value(DISPLAY_SECTION, "brightness", BRIGHTNESS_DEFAULT)
@@ -343,6 +356,8 @@ func reset_display() -> void:
 	set_reduce_ui_motion(false)
 	set_dash_silhouettes(true)
 	set_hud_auto_hide(HUD_AUTO_HIDE_DEFAULT)
+	if _config.has_section_key(DISPLAY_SECTION, "hud_density"):
+		_config.erase_section_key(DISPLAY_SECTION, "hud_density")
 	set_fullscreen(false)
 	set_brightness(BRIGHTNESS_DEFAULT)
 	set_light_quality(LightQuality.DEFAULT_TIER)

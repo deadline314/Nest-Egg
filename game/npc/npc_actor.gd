@@ -252,7 +252,9 @@ func _physics_process(delta: float) -> void:
 			_talk()
 		elif _combat_prompt_shown and not get_tree().paused and Input.is_action_just_pressed(&"interact") and _prompt_reach():
 			_refuse()
-	if _shows_object_marker() or (_shows_first_talk_cue() and not Settings.get_reduce_ui_motion()):
+	var marks := _marks_visible()
+	if _shows_object_marker() or (_shows_first_talk_cue() and not Settings.get_reduce_ui_motion()) or marks != _marks_shown:
+		_marks_shown = marks
 		queue_redraw()
 
 
@@ -479,20 +481,44 @@ func _refresh_talk_cue() -> void:
 		queue_redraw()
 
 
+## 頭上的記號（畫面普查用）：可交談的泡泡、可調查的菱形；沒有時是空字串。
+func census_mark() -> String:
+	if not _marks_visible():
+		return ""
+	if data.kind == NpcData.Kind.OBJECT:
+		return "inspect_mark" if _shows_object_marker() else ""
+	return "talk_cue" if _shows_first_talk_cue() else ""
+
+
+var _marks_shown := true
+
+
+## 頭上的記號只在主角走近時畫、戰鬥中不畫（精簡模式，NE-510）：遠處的泡泡與菱形只是雜訊，走近才需要知道能互動。
+func _marks_visible() -> bool:
+	var radius := float(HudRules.value("world_marks_radius"))
+	if radius <= 0.0:
+		return true
+	if HudRules.in_combat():
+		return false
+	var player := get_tree().get_first_node_in_group(&"player") as Node2D
+	return player != null and player.global_position.distance_squared_to(global_position) <= radius * radius
+
+
 func _shows_object_marker() -> bool:
 	return data.kind == NpcData.Kind.OBJECT and (_actor == null or _actor.rig == null)
 
 
 func _draw() -> void:
+	var marks := _marks_visible()
 	if data.kind == NpcData.Kind.OBJECT:
-		if _shows_object_marker():
+		if marks and _shows_object_marker():
 			_draw_object_marker()
 		return
 	# 還沒說過話：頭上有個對話泡泡。沒有任何外觀時畫一個站著的記號。
 	if _actor == null:
 		draw_rect(Rect2(-6, -34, 12, 34), Color(Palette.UI_PANEL, 0.9))
 		draw_rect(Rect2(-6, -34, 12, 34), Palette.CYAN_DIM, false, 1.0)
-	if _shows_first_talk_cue():
+	if marks and _shows_first_talk_cue():
 		var bob := 0.0 if Settings.get_reduce_ui_motion() else sin(_time * 3.0) * BUBBLE_BOB
 		draw_set_transform(_bubble_pos + Vector2(-BUBBLE_SIZE.x * 0.5, -BUBBLE_SIZE.y * 0.8 + bob))
 		draw_colored_polygon(_bubble_shape, UiTheme.PANEL_BODY)

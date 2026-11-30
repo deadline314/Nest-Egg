@@ -4,6 +4,14 @@ extends TestSuite
 
 
 func run() -> void:
+	# 這份測的是排版機制（多個提示同時展開時怎麼排），用完整的介面資訊量；精簡模式的名額由 HudDeclutterSuite 測。
+	var density: String = Settings.get_hud_density()
+	Settings.set_hud_density(HudRules.FULL)
+	await _run_all()
+	Settings.set_hud_density(density)
+
+
+func _run_all() -> void:
 	_test_solver()
 	_test_bounded_solver()
 	_test_edge_row_fallback()

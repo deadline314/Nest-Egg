@@ -13,6 +13,14 @@ const WAREHOUSE := "res://data/levels/ch1_warehouse.tres"
 
 
 func run() -> void:
+	# 任務列與方向提示的機制在完整的介面資訊量下測（常駐）；精簡模式什麼時候出現由 HudDeclutterSuite 測。
+	var density: String = Settings.get_hud_density()
+	Settings.set_hud_density(HudRules.FULL)
+	await _run_all()
+	Settings.set_hud_density(density)
+
+
+func _run_all() -> void:
 	_test_run_catalog_reuse()
 	await _test_guidance_catalog_injection()
 	var catalog := fixture_catalog()

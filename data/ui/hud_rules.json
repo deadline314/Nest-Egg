@@ -1,0 +1,42 @@
+{
+	"_doc": "畫面資訊的減法規則（NE-510，design/22-living-scenes/HUD_DECLUTTER.md）。density 是設定裡的「介面資訊量」：minimal 精簡（預設）、full 完整。欄位缺或型別錯時記錄錯誤並用程式內建的預設。",
+	"default_density": "minimal",
+	"densities": {
+		"minimal": {
+			"timer": false,
+			"credits": "on_change",
+			"lives": "on_change",
+			"items": "on_change",
+			"weapons": "on_change",
+			"objective": "contextual",
+			"location_revisit": false,
+			"interaction_prompts": 1,
+			"pickup_rows": 2,
+			"board_repeat": false,
+			"world_marks_radius": 112.0
+		},
+		"full": {
+			"timer": true,
+			"credits": "always",
+			"lives": "always",
+			"items": "always",
+			"weapons": "always",
+			"objective": "always",
+			"location_revisit": true,
+			"interaction_prompts": 3,
+			"pickup_rows": 4,
+			"board_repeat": true,
+			"world_marks_radius": 0.0
+		}
+	},
+	"timing": {
+		"on_change_seconds": 3.0,
+		"objective_seconds": 6.0,
+		"idle_reveal_seconds": 3.0,
+		"board_taught_seconds": 2.5
+	},
+	"limits": {
+		"max_text_elements": 3,
+		"max_boards_per_chapter": 3
+	}
+}

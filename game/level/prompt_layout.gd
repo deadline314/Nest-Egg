@@ -29,6 +29,43 @@ static var _shifts := PackedFloat32Array()
 static var _edge_shifts := PackedVector2Array()
 
 
+## 所有登記中的世界提示（畫面普查用，不要改動回傳的陣列）。
+static func prompts() -> Array[WorldPrompt]:
+	return _prompts
+
+
+## 互動提示的名額（NE-510）：同時想展開的互動提示依離主角的距離排序，只有最近的幾個（HudRules interaction_prompts）展開。
+## 每個提示每格提出一次；連續兩格沒提出就視為不要了。來源的 instance id -> [距離, 最後一次的影格]。
+static var _interaction_claims: Dictionary[int, PackedFloat64Array] = {}
+
+
+static func claim_interaction(prompt: WorldPrompt, distance: float) -> bool:
+	var id := prompt.get_instance_id()
+	var frame := Engine.get_process_frames()
+	_interaction_claims[id] = PackedFloat64Array([distance, frame])
+	var ahead := 0
+	for other: int in _interaction_claims.keys():
+		var claim: PackedFloat64Array = _interaction_claims[other]
+		if frame - int(claim[1]) > 2 or not is_instance_id_valid(other):
+			_interaction_claims.erase(other)
+			continue
+		if other != id and (claim[0] < distance or (claim[0] == distance and other < id)):
+			ahead += 1
+	return ahead < int(HudRules.value("interaction_prompts"))
+
+
+static func release_interaction(prompt: WorldPrompt) -> void:
+	_interaction_claims.erase(prompt.get_instance_id())
+
+
+## 有沒有互動提示（不是講話的世界提示）正展開著。
+static func any_showing() -> bool:
+	for prompt in _prompts:
+		if is_instance_valid(prompt) and prompt.voice == TextTraffic.Voice.NONE and prompt.is_showing() and prompt.display_alpha() > 0.2:
+			return true
+	return false
+
+
 static func invalidate() -> void:
 	_frame = -1
 

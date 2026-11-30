@@ -93,6 +93,13 @@ var _hint_tween: Tween
 var _hint_expired := false
 var _hint_row: HBoxContainer
 var _hint_caps: Array[PanelContainer] = []
+## 資訊減法（NE-510）：數值類元素各自一層淡出容器與一份顯示規則；精簡模式下只在改變後出現（HudRules）。
+## [規則欄位, 淡出容器, HudPresence]
+var _fades: Array[Array] = []
+var _loadout_signature := ""
+var _item_total := -1
+## 操作說明卡「每個存檔只出現一次」的記號。
+const CONTROLS_CARD_TAUGHT := "controls_card"
 const HINT_ACTIONS := ["move_left", "move_right", "move_down", "jump", "shoot", "block", "dash", "melee", "reload", "interact", "inventory", "pause", "use_item", "ability", "weapon_next", "weapon_prev"]
 
 
@@ -198,6 +205,11 @@ func _ready() -> void:
 	_framing_edge_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for item: Control in [_lives_label, _timer_label, credits_tag, cyber_gauge, boss_bar, weapon_bar]:
 		item.reparent(_framing_edge_root, false)
+	_add_fade("timer", _timer_label)
+	_add_fade("credits", credits_tag)
+	_add_fade("lives", _lives_label)
+	_add_fade("items", _items_label)
+	_add_fade("weapons", weapon_bar)
 	# Fixed status controls keep their complete slots clear for world reading.
 	for item: Control in [_lives_label, _timer_label, credits_tag, cyber_gauge, boss_bar, weapon_bar, _items_label, _controls_card]:
 		PromptLayout.add_obstacle(item, _fixed_reading_rect.bind(item))
@@ -229,6 +241,64 @@ func _ready() -> void:
 	if level != null and (level._entry_portal != &"" or level._from_checkpoint or not level._resume.is_empty()):
 		_hint_expired = true
 		_controls_card.hide()
+	elif HudRules.taught(_teach_id(_hint_template)):
+		# 同一件事只教一次（NE-510）：這個存檔已經看過「開啟操作說明」，新的一段不再出現。
+		_hint_expired = true
+		_controls_card.hide()
+
+
+## 「同一件事」的記號：開場的操作說明卡是固定的一件，其餘情境提示用原文模板（不分按鍵綁定與語言之外的差別）。
+func _teach_id(template: String) -> String:
+	return CONTROLS_CARD_TAUGHT if template == _hud_text("quick_controls") else "hint/%d" % hash(template)
+
+
+## 把一個固定元素包進自己的淡出容器（不動元素本身的 modulate，元素自己的讓位淡出照常）。
+func _add_fade(key: String, control: Control) -> void:
+	var holder := Control.new()
+	holder.name = "Fade_" + key
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.set_anchors_preset(Control.PRESET_FULL_RECT)
+	control.get_parent().add_child(holder)
+	control.reparent(holder, false)
+	var presence := HudPresence.new()
+	presence.idle_alpha = 0.0
+	presence.linger = HudRules.timing("on_change_seconds")
+	presence.fade_out_speed = 2.5
+	_fades.append([key, holder, presence])
+
+
+## 數值有變動：這個元素短暫出現（精簡模式）。
+func _poke(key: String) -> void:
+	for fade: Array in _fades:
+		if fade[0] == key:
+			(fade[2] as HudPresence).poke()
+
+
+## 這一格每個淡出容器的透明度：完整模式常駐；精簡模式只在變動後出現，戰鬥中非戰鬥資訊不出現。
+func _update_fades(delta: float) -> void:
+	var combat := HudRules.in_combat()
+	for fade: Array in _fades:
+		var key: String = fade[0]
+		var holder: Control = fade[1]
+		var presence: HudPresence = fade[2]
+		var shown: Variant = HudRules.value(key)
+		var always: bool = (shown is bool and shown) or (shown is String and shown == "always")
+		var hidden: bool = (shown is bool and not shown) or (combat and key in ["credits", "lives", "items"] and not always)
+		holder.modulate.a = presence.update(delta, false, not always, hidden)
+
+
+## 畫面普查用：固定在畫面邊緣的元素 [id, 控制項, 類別, 字]。
+func census_items() -> Array:
+	return [
+		["timer", _timer_label, "readout", _timer_label.text],
+		["credits", credits_tag, "readout", ""],
+		["lives", _lives_label, "text", _lives_label.text],
+		["items", _items_label, "text", _items_label.text],
+		["weapons", weapon_bar, "icon", ""],
+		["cyber", cyber_gauge, "icon", ""],
+		["controls_card", _controls_card, "text", _controls.text],
+		["boss_bar", boss_bar, "readout", ""],
+	]
 
 
 ## Reserve the full slot, including a boss bar expanding from its center.
@@ -312,6 +382,9 @@ func show_context_hint(owner: Node, template: String, seconds := 8.0) -> int:
 		return 0
 	var level := get_parent() as Level
 	if level == null or owner == self or not level.is_ancestor_of(owner) or not _valid_hint(template, seconds):
+		return 0
+	# 同一句操作提示每個存檔只教一次（NE-510）；完整模式每次都出現。
+	if HudRules.taught(_teach_id(template)):
 		return 0
 	_detach_hint_owner()
 	_hint_token += 1
@@ -413,6 +486,7 @@ func _notification(what: int) -> void:
 
 func _process(delta: float) -> void:
 	_timer_label.text = UiKit.format_time(GameState.run_time)
+	_update_fades(delta)
 	# Object reading has no black bars, but still owns a modal's header and skip key.
 	_framing_edge_root.visible = not _controls_framed and not Story.is_cinematic_active()
 	if _hint_owner != null:
@@ -424,6 +498,8 @@ func _process(delta: float) -> void:
 	if _controls_card.modulate.a > 0.0:
 		var notice_uses_pause := _hint_template.contains("{pause}") and DialogueLayer.radio_visible(true)
 		_controls_card.visible = not _hint_expired and not dead and not get_tree().paused and not Story.is_cinematic_active() and not GameplayLock.is_locked() and not _controls_framed and Music.engaged_enemies() == 0 and not toast_banner.is_showing() and not notice_uses_pause
+		if _controls_card.visible:
+			HudRules.mark_taught(_teach_id(_hint_template))
 		if _controls_card.visible and not _controls_dismissing:
 			_controls_read_time -= delta
 			if _controls_read_time <= 0.0:
@@ -456,6 +532,8 @@ static func _toast_kind(text: String) -> UiBanner.Kind:
 
 func _on_credits_changed(credits: int, delta: int) -> void:
 	credits_tag.set_credits(credits, delta)
+	if delta != 0:
+		_poke("credits")
 
 
 func _on_cyber_changed(charge: float, ready: bool, ability_name: String, progress: float) -> void:
@@ -464,6 +542,8 @@ func _on_cyber_changed(charge: float, ready: bool, ability_name: String, progres
 
 
 func _on_lives_changed(lives: int) -> void:
+	if _lives_label.text != "" and _lives_label.text != _hud_text("lives") % lives:
+		_poke("lives")
 	_lives_label.visible = lives > 0
 	_lives_label.text = _hud_text("lives") % lives
 	_lives_label.tooltip_text = _hud_text("lives_help")
@@ -471,10 +551,26 @@ func _on_lives_changed(lives: int) -> void:
 
 func _on_loadout_changed(loadout: Loadout) -> void:
 	weapon_bar.update_from(loadout)
+	# 只在換武器或多了一把槍時出現；每一發子彈的變動由主角身旁的彈帶顯示。
+	var signature := str(loadout.active_slot)
+	for slot in Loadout.slot_limit():
+		var weapon := loadout.weapon_in(slot)
+		signature += "/" + (String(weapon.id) if weapon != null else "")
+	if signature != _loadout_signature:
+		if not _loadout_signature.is_empty():
+			_poke("weapons")
+		_loadout_signature = signature
 
 
 func _on_consumables_changed(bag: ConsumableBag) -> void:
 	var parts := PackedStringArray()
+	var total := 0
+	for item in ConsumableBag.catalog():
+		total += bag.count(item.id)
+	# 撿到時拾取通知已經說了；只在用掉之後短暫出現剩幾個。
+	if _item_total >= 0 and total < _item_total:
+		_poke("items")
+	_item_total = total
 	var quick := bag.quick_use_item()
 	for item in ConsumableBag.catalog():
 		var count := bag.count(item.id)

@@ -298,7 +298,9 @@ func _check_pickup_feed(hud: Hud) -> void:
 	check(feed.lines() == PackedStringArray(["取得 測試護符 ×2"]), "同一句再出現時計次，不洗版")
 	for i in 5:
 		hud.show_toast("取得 測試零件 %d" % i)
-	check(feed.lines().size() == PickupFeed.MAX_ROWS and feed.lines()[-1] == "取得 測試零件 4", "超過上限時換掉最舊的一行，最新的在最下面")
+	# 列數上限跟著介面資訊量（NE-510：精簡 2 行、完整 4 行）。
+	var rows := clampi(int(HudRules.value("pickup_rows")), 1, PickupFeed.MAX_ROWS)
+	check(feed.lines().size() == rows and feed.lines()[-1] == "取得 測試零件 4", "超過上限時換掉最舊的一行，最新的在最下面")
 	await frames(1)
 	var credits := hud.credits_tag.get_global_rect()
 	var newest := (feed.get_child(feed.get_child_count() - 1) as Control).get_global_rect()
@@ -313,7 +315,7 @@ func _check_pickup_feed(hud: Hud) -> void:
 	Story._layer.cancel_radio()
 	# Feed visibility is published by _process; physics ticks can finish before any UI update.
 	await runner.get_tree().create_timer(0.0, true, false, true).timeout
-	check(feed.visible and feed.lines().size() == PickupFeed.MAX_ROWS, "通訊結束後拾取紀錄回來")
+	check(feed.visible and feed.lines().size() == rows, "通訊結束後拾取紀錄回來")
 	# The feed uses process delta. Advance to the actual fade boundary rather
 	# than inferring it from elapsed wall time on a busy test machine.
 	var latest := feed.get_child(feed.get_child_count() - 1) as PickupFeed._Row

@@ -1,0 +1,147 @@
+class_name HudRules
+extends RefCounted
+## 畫面資訊的減法規則（NE-510）：哪些元素在什麼時候出現，資料在 data/ui/hud_rules.json。
+## 「介面資訊量」設定（精簡／完整）選一組規則；檔案缺或欄位錯時記錄「檔案 位置：原因」並用下面的內建預設，遊戲照常運作。
+## 規則的理由與出處見 design/22-living-scenes/HUD_DECLUTTER.md。
+
+const PATH := "res://data/ui/hud_rules.json"
+const MINIMAL := "minimal"
+const FULL := "full"
+## 教過一次的提示記在設定檔的這個區段（跟著玩家，不寫進存檔與故事旗標：提示不是劇情進度，也不能當成「教學完成」）。
+const TAUGHT_SECTION := "taught"
+
+const DEFAULTS := {
+	"default_density": MINIMAL,
+	"densities": {
+		MINIMAL: {
+			"timer": false, "credits": "on_change", "lives": "on_change", "items": "on_change", "weapons": "on_change",
+			"objective": "contextual", "location_revisit": false, "interaction_prompts": 1, "pickup_rows": 2,
+			"board_repeat": false, "world_marks_radius": 112.0,
+		},
+		FULL: {
+			"timer": true, "credits": "always", "lives": "always", "items": "always", "weapons": "always",
+			"objective": "always", "location_revisit": true, "interaction_prompts": 3, "pickup_rows": 4,
+			"board_repeat": true, "world_marks_radius": 0.0,
+		},
+	},
+	"timing": {"on_change_seconds": 3.0, "objective_seconds": 6.0, "idle_reveal_seconds": 3.0, "board_taught_seconds": 2.5},
+	"limits": {"max_text_elements": 3, "max_boards_per_chapter": 3},
+}
+## 只能是這幾個值的欄位。
+const CHOICES := {
+	"credits": ["always", "on_change"], "lives": ["always", "on_change"], "items": ["always", "on_change"],
+	"weapons": ["always", "on_change"], "objective": ["always", "contextual"],
+}
+
+static var _data: Dictionary = {}
+## 測試用：-1 照實際交戰判斷，0／1 強制不在／在戰鬥中。
+static var combat_override := -1
+
+
+## 測試用：換一份規則（傳空字典回到檔案）。
+static func override(data: Dictionary) -> void:
+	_data = _validated(data, str(data.get("_origin", "override"))) if not data.is_empty() else {}
+
+
+static func density() -> String:
+	var raw: Variant = Settings.get_value(Settings.DISPLAY_SECTION, "hud_density", _rules()["default_density"])
+	return raw if raw is String and (raw == MINIMAL or raw == FULL) else String(_rules()["default_density"])
+
+
+static func is_minimal() -> bool:
+	return density() == MINIMAL
+
+
+## 目前資訊量下的一個欄位（例如 "credits" → "on_change"）。
+static func value(key: String) -> Variant:
+	return _rules()["densities"][density()][key]
+
+
+static func timing(key: String) -> float:
+	return float(_rules()["timing"][key])
+
+
+static func limit(key: String) -> int:
+	return int(_rules()["limits"][key])
+
+
+## 某個元素是不是只在數值改變後短暫出現。
+static func on_change(key: String) -> bool:
+	return value(key) == "on_change"
+
+
+## 戰鬥中：有敵人正在交戰。非戰鬥資訊（任務、信用點、看板、路人閒聊）這時候不出現。
+static func in_combat() -> bool:
+	if combat_override >= 0:
+		return combat_override == 1
+	return Music.engaged_enemies() > 0
+
+
+## 同一件事只教一次：這位玩家看過了嗎（完整模式永遠回傳 false）。
+static func taught(id: String) -> bool:
+	return not bool(value("board_repeat")) and Settings.get_value(TAUGHT_SECTION, id, false) == true
+
+
+## 忘掉一件教過的事（下次再教）；測試與之後「重新顯示教學」用。
+static func forget_taught(id: String) -> void:
+	Settings.set_value(TAUGHT_SECTION, id, false)
+
+
+static func mark_taught(id: String) -> void:
+	if Settings.get_value(TAUGHT_SECTION, id, false) != true:
+		Settings.set_value(TAUGHT_SECTION, id, true)
+
+
+static func _rules() -> Dictionary:
+	if _data.is_empty():
+		var text := FileAccess.get_file_as_string(PATH)
+		var parsed: Variant = JSON.parse_string(text) if not text.is_empty() else null
+		if not parsed is Dictionary:
+			push_error("[HudRules] %s：讀不到或不是 JSON 物件，使用內建預設。" % PATH)
+			parsed = {}
+		_data = _validated(parsed, PATH)
+	return _data
+
+
+## 以內建預設為底，逐欄檢查型別與可選值；錯的欄位記錄位置並保留預設。
+static func _validated(source: Dictionary, origin: String) -> Dictionary:
+	var out: Dictionary = DEFAULTS.duplicate(true)
+	var default_density: Variant = source.get("default_density", out["default_density"])
+	if default_density is String and (default_density == MINIMAL or default_density == FULL):
+		out["default_density"] = default_density
+	else:
+		push_error("[HudRules] %s default_density：必須是 minimal 或 full。" % origin)
+	for section: String in ["timing", "limits"]:
+		var given: Variant = source.get(section, {})
+		if not given is Dictionary:
+			push_error("[HudRules] %s %s：必須是物件。" % [origin, section])
+			continue
+		for key: String in out[section]:
+			if (given as Dictionary).has(key):
+				var v: Variant = given[key]
+				if (v is float or v is int) and float(v) >= 0.0:
+					out[section][key] = v
+				else:
+					push_error("[HudRules] %s %s.%s：必須是不小於 0 的數字。" % [origin, section, key])
+	var densities: Variant = source.get("densities", {})
+	if not densities is Dictionary:
+		push_error("[HudRules] %s densities：必須是物件。" % origin)
+		return out
+	for mode: String in [MINIMAL, FULL]:
+		var given: Variant = (densities as Dictionary).get(mode, {})
+		if not given is Dictionary:
+			push_error("[HudRules] %s densities.%s：必須是物件。" % [origin, mode])
+			continue
+		for key: String in out["densities"][mode]:
+			if not (given as Dictionary).has(key):
+				continue
+			var fallback: Variant = out["densities"][mode][key]
+			var v: Variant = given[key]
+			var ok := typeof(v) == typeof(fallback) or ((v is int or v is float) and (fallback is int or fallback is float))
+			if ok and CHOICES.has(key):
+				ok = (CHOICES[key] as Array).has(v)
+			if ok:
+				out["densities"][mode][key] = v
+			else:
+				push_error("[HudRules] %s densities.%s.%s：值 %s 不合法，使用預設 %s。" % [origin, mode, key, str(v), str(fallback)])
+	return out

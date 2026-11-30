@@ -21,6 +21,9 @@ static var _translations_loaded := false
 var text := ""
 
 var _time := 0.0
+## 同一件事只教一次（NE-510）：文字完整展開累積幾秒就記成教過；教過之後螢幕照亮，文字不再展開。戰鬥中不展開。
+var _prompt: WorldPrompt
+var _read := 0.0
 ## 牌體的貼圖；讀不到時是 null，改用簡單畫法。
 var _art: Sprite2D
 
@@ -37,6 +40,7 @@ func _ready() -> void:
 	prompt.radius = 64.0
 	prompt.offset = Vector2(0, -30)
 	add_child(prompt)
+	_prompt = prompt
 	_time = randf() * BLINK_EVERY  # 相鄰的看板不同步
 	# 只有在畫面內才更新螢幕。
 	var notifier := VisibleOnScreenNotifier2D.new()
@@ -74,6 +78,28 @@ static func localized_text(source: String, language: String) -> String:
 func _process(delta: float) -> void:
 	_time += delta
 	queue_redraw()
+
+
+## 教學記號不跟著螢幕重畫的畫面內開關：看板在畫面外時文字也不會展開，但戰鬥與教過的判斷要一直對。
+func _physics_process(delta: float) -> void:
+	_update_teaching(delta)
+
+
+## 看板的教學記號：用原文（不分語言）當作「同一件事」。
+func teach_id() -> String:
+	return "board/%d" % hash(text)
+
+
+func _update_teaching(delta: float) -> void:
+	if _prompt == null:
+		return
+	var reading := _prompt.is_showing() and _prompt.display_alpha() >= 0.99
+	if reading and not HudRules.taught(teach_id()):
+		_read += delta
+		if _read >= HudRules.timing("board_taught_seconds"):
+			HudRules.mark_taught(teach_id())
+	# 正在讀的不中途收掉（戰鬥除外）；教過的下一次不再展開。
+	_prompt.enabled = not HudRules.in_combat() and (reading or _prompt.display_alpha() > 0.0 or not HudRules.taught(teach_id()))
 
 
 func _draw() -> void:
