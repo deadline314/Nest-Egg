@@ -3,7 +3,7 @@ extends Node
 ## 確認每一階都站得上去、獎勵真的被撿到、最後能走回地面（不卡在平台邊緣）。裂縫牆用真的開槍打開。
 ## 用法：godot --headless --fixed-fps 60 --path . res://tools/route_walk_probe.tscn [-- --route=ch3_office_hall]
 ## 每條路線一行 PASS／FAIL，有失敗以代碼 1 結束。新路線加在 ROUTES：
-##   start：起點站立格；steps：[站立格, 要不要跳, 說明]；reward：拿到後信用點要增加；break_wall：先往右打開裂縫牆；
+##   start：起點站立格；steps：[站立格, 要不要跳, 說明]；reward：拿到後信用點要增加；break_wall：先往右打開裂縫牆（break_left 往左）；
 ##   level：同一區第二條路線用另一個鍵時寫關卡 id（省略就是鍵）；latch：走完後在門閂那一側拉開這一欄的門閂門，再走 back 回到起點那一側。
 
 const ROUTES := {
@@ -25,6 +25,9 @@ const ROUTES := {
 		[Vector2i(44, 16), true, "閱覽桌右邊的矮台"], [Vector2i(48, 13), true, "窗前維修道"], [Vector2i(56, 19), false, "從門頂越過、落到工作廊"]]},
 	"ch3_showroom_latch": {"level": "ch3_showroom", "start": Vector2i(46, 19), "reward": false, "latch": 53, "back": Vector2i(46, 19), "steps": [
 		[Vector2i(50, 16), true, "靜窗旁的矮台"], [Vector2i(55, 13), true, "遮陽簾維修道"], [Vector2i(60, 19), false, "從門頂越過、落到晚窗前"]]},
+	# NE-458：港區街道的秘密房挖進路障高台的東側牆面，裂縫牆在牆面上（站在碼頭路往左打）。
+	"ch1_street": {"start": Vector2i(185, 51), "reward": true, "break_wall": true, "break_left": true, "steps": [
+		[Vector2i(179, 51), false, "高台牆面裡的小房間"], [Vector2i(188, 51), false, "走回碼頭路"]]},
 	"ch4_nursing_ward": {"start": Vector2i(33, 19), "reward": true, "steps": [
 		[Vector2i(35, 17), true, "收音座左邊的矮台"], [Vector2i(42, 15), true, "靠窗的收音座"],
 		[Vector2i(50, 11), true, "備品頂架"], [Vector2i(54, 11), false, "頂架盡頭的信用點"], [Vector2i(58, 19), false, "落回內廊門旁"]]},
@@ -74,7 +77,7 @@ func _walk(level_id: String, route: Dictionary) -> void:
 	await _frames(20)
 	var credits_before := Progression.credits
 	if route.get("break_wall", false):
-		await _break_wall(level, player)
+		await _break_wall(level, player, &"aim_left" if route.get("break_left", false) else &"aim_right")
 	var ok := true
 	for step: Array in route["steps"]:
 		if not await _drive(level, step[0], step[1]):
@@ -97,8 +100,8 @@ func _walk(level_id: String, route: Dictionary) -> void:
 	await _frames(4)
 
 
-## 往右瞄準連開槍，直到前面的裂縫牆被打破（最多約 6 秒）。
-func _break_wall(level: Level, player: Player) -> void:
+## 往右（break_left 時往左）瞄準連開槍，直到前面的裂縫牆被打破（最多約 6 秒）。
+func _break_wall(level: Level, player: Player, aim: StringName) -> void:
 	var walls := func() -> int:
 		var count := 0
 		for node in level.find_children("*", "Breakable", true, false):
@@ -107,7 +110,7 @@ func _break_wall(level: Level, player: Player) -> void:
 		return count
 	var before: int = walls.call()
 	AimInput.set_virtual_gamepad(player, true)   # 瞄準跟搖桿走，不跟（不存在的）滑鼠
-	_set_input(&"aim_right", true)
+	_set_input(aim, true)
 	for i in 30:
 		_set_input(&"shoot", true)
 		await _frames(6)
@@ -115,7 +118,7 @@ func _break_wall(level: Level, player: Player) -> void:
 		await _frames(6)
 		if walls.call() < before:
 			break
-	_set_input(&"aim_right", false)
+	_set_input(aim, false)
 	AimInput.set_virtual_gamepad(player, false)
 
 
@@ -177,7 +180,7 @@ func _set_input(action: StringName, active: bool) -> void:
 
 
 func _release_all() -> void:
-	for action in [&"jump", &"move_left", &"move_right", &"shoot", &"aim_right"]:
+	for action in [&"jump", &"move_left", &"move_right", &"shoot", &"aim_right", &"aim_left"]:
 		_set_input(action, false)
 
 

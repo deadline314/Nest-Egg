@@ -2445,7 +2445,7 @@ const SPOTS := {
 	"ch1_rooftop": [["a", 24], ["b", 60]],
 	"ch3_glass_edge": [["a", 14], ["npc", 20], ["b", 30], ["c", 48]],
 	"ch3_office_hall": [["gallery", 30], ["reward", 19]],
-	"ch3_clinic": [["exit", 90], ["storeroom", 100], ["latch", 42, 20, [47, 15]], ["walkway", 49, 14, [49, 12]]],
+	"ch3_clinic": [["exit", 90], ["storeroom", 100], ["latch", 42, 20, [47, 15]], ["walkway", 49, 14, [49, 12]], ["partition", 92, 20, [95, 15]]],
 	"ch3_showroom": [["latch", 48, 20, [53, 15]], ["loft", 55, 14, [55, 12]]],
 	"ch4_nursing_ward": [["shelf_doc", 50, 12, [52, 10]], ["shelf", 52]],
 	"ch4_factory_roof": [["deck_doc", 42, 13, [44, 11]], ["deck", 44]],
@@ -2456,7 +2456,7 @@ const SPOTS := {
 	"ch4_factory_relay": [["sniper", 61, 20, [66, 14]], ["cable", 80, 20, [86, 16]]],
 	"ch1_stall": [["a", 20], ["awning", 41], ["cat_bowl", 39, 13, [41, 11]]],
 	"ch1_vault": [["safe", 29, 29, [33, 25]]],
-	"ch1_street": [["wall", 33], ["market", 84], ["mid", 130], ["dock", 196]],
+	"ch1_street": [["wall", 33], ["market", 84], ["mid", 130], ["dock", 196], ["secret", 187, 52, [182, 48]]],
 	# 天氣（BG-101 起）：雨勢、風向與濕地面的同一格對照。
 	"ch1_booth_alley": [["rain", 20]],
 	"ch2_harbor_street": [["rain", 20]],
