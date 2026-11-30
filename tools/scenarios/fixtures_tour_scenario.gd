@@ -2,7 +2,8 @@ extends ScenarioBase
 ## 門與可破壞物巡覽（BG-83、BG-84）：每個區域找出出入口的門、閘門與門閂門、可破壞物、會反應的機關（帶電電纜、蒸汽閥、吊掛貨箱、可射暗的燈），
 ## 主角站在旁邊當比例尺，各拍一張遊戲倍率、一張放大三倍。印出每一件的種類、位置與截圖名。
 ## 用法（原生 Forward+）：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=fixtures_tour [--areas=a,b] [--kinds=breakable,gate,door,...] [--sequence] [--reduce-motion]
-## --sequence：可破壞物另外放大連拍「完好 → 第一下 → 打到一半 → 破開（碎塊飛、落地、停住）」；--reduce-motion 打開「減少動態」。
+## --sequence：可破壞物另外放大連拍「完好 → 第一下 → 打到一半 → 破開（碎塊飛、落地、停住）」；門、閘門、門閂門連拍打開的過程；
+## --reduce-motion 打開「減少動態」；--legacy-doors 讓門與閘門退回 BG-84 之前的畫法（拍修前用）。
 
 const ZOOM := 3.0
 ## 每個區域每種最多拍幾件（同一種重複的不必每件都拍）。
@@ -27,6 +28,9 @@ func run() -> void:
 			kinds = Array(arg.trim_prefix("--kinds=").split(",", false))
 		elif arg == "--sequence":
 			_sequence = true
+		elif arg == "--legacy-doors":
+			DoorLooks._loaded = true
+			DoorLooks._data = {}
 	var total := 0
 	for area: String in areas:
 		total += await _tour(area, kinds)
@@ -82,6 +86,8 @@ func _tour(area: String, kinds: Array) -> int:
 		capture(name + "-zoom")
 		if _sequence and node is Breakable:
 			await _damage_sequence(node as Breakable, name)
+		elif _sequence and (node is Portal or node is Gate):
+			await _open_sequence(node, name)
 		camera.limit_left = limits[0]
 		camera.limit_top = limits[1]
 		camera.limit_right = limits[2]
@@ -155,3 +161,17 @@ func _hit(target: Breakable, amount: int) -> void:
 		return
 	var info := DamageInfo.create(amount, Combat.Team.PLAYER, &"fixtures_tour")
 	target.hit_by_projectile(info)
+
+
+## 放大連拍門打開的過程（用給別的系統的介面：Portal.open_door、Gate.open）。截圖本身會卡住畫面，所以每張之間用實際時間等，
+## 時間軸是「截圖前等的秒數」累加，不是開門後的絕對時間。
+func _open_sequence(node: Node, name: String) -> void:
+	if node is Portal:
+		(node as Portal).open_door()
+	else:
+		(node as Gate).open()
+	var waited := 0.0
+	for step in [0.05, 0.08, 0.08, 0.1, 0.5]:
+		await wait(step)
+		waited += step
+		capture("%s-open-%03d" % [name, int(waited * 1000.0)])

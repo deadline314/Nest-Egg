@@ -1,0 +1,127 @@
+{
+  "default": "steel",
+  "areas": [
+    [
+      "pawnshop",
+      "wood"
+    ],
+    [
+      "prologue",
+      "wood"
+    ],
+    [
+      "stall",
+      "wood"
+    ],
+    [
+      "lounge",
+      "wood"
+    ],
+    [
+      "ali_home",
+      "wood"
+    ],
+    [
+      "homefront",
+      "wood"
+    ],
+    [
+      "ledger",
+      "wood"
+    ],
+    [
+      "market",
+      "wood"
+    ],
+    [
+      "office",
+      "office"
+    ],
+    [
+      "showroom",
+      "office"
+    ],
+    [
+      "glass_edge",
+      "office"
+    ],
+    [
+      "clinic",
+      "office"
+    ],
+    [
+      "mezzanine",
+      "office"
+    ],
+    [
+      "ward",
+      "office"
+    ],
+    [
+      "recording",
+      "office"
+    ]
+  ],
+  "looks": {
+    "steel": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__steel_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__steel_leaf.png",
+      "opening": [
+        0.1187,
+        0.0574,
+        0.8406,
+        0.9471
+      ],
+      "lamp": [
+        0.5,
+        0.06
+      ],
+      "motion": "swing",
+      "hinge": "left"
+    },
+    "wood": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__wood_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__wood_leaf.png",
+      "opening": [
+        0.1437,
+        0.1118,
+        0.8438,
+        0.9529
+      ],
+      "lamp": [
+        0.5,
+        0.05
+      ],
+      "motion": "swing",
+      "hinge": "left"
+    },
+    "office": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__office_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__office_leaf.png",
+      "opening": [
+        0.1187,
+        0.1162,
+        0.8688,
+        0.9794
+      ],
+      "lamp": [
+        0.5,
+        0.06
+      ],
+      "motion": "slide",
+      "hinge": "right"
+    }
+  },
+  "parts": {
+    "shutter": {
+      "tile": "res://art/environment/scene_props/door_parts/door_parts__shutter_tile.png",
+      "bar": "res://art/environment/scene_props/door_parts/door_parts__shutter_bar.png",
+      "housing": "res://art/environment/scene_props/door_parts/door_parts__housing.png"
+    },
+    "bulkhead": {
+      "slab": "res://art/environment/scene_props/door_parts/door_parts__bulkhead.png",
+      "bolt": "res://art/environment/scene_props/door_parts/door_parts__bolt.png",
+      "housing": "res://art/environment/scene_props/door_parts/door_parts__housing.png"
+    }
+  }
+}

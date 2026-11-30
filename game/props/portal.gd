@@ -3,8 +3,13 @@ extends Area2D
 ## 出入口節點（PortalData 的實體）：互動或走進去就請求切換區域。原點在底邊中點。
 ## 玩家從這裡出現時（entry）暫時不觸發，等他離開一次再啟用，避免來回彈跳。
 ## 缺旗標或沒有目標的門只顯示提示文字，不會切換。
+## 門（style "door"）由門框與門板兩張圖組成（DoorLooks，依區域換材質），門板開關有過程；狀態用燈號加形狀表示（BG-84）：
+## 能進＝燈亮、燈下一個往內的箭頭；鎖住＝紅燈、門板上一道橫閂；劇情還沒到＝燈熄、門縫上貼一條封條。
+## 別的系統（敵人從門裡走出來）用 open_door()、close_door()、door_openness() 操作門板，不影響能不能通行。
 
 signal used(portal: Portal)
+## 門板開始打開（true）或關上（false）。
+signal door_moved(opening: bool)
 
 const LOCAL_REPLAY_GROUP := &"local_replay_active"
 const PROMPT_LOCKED_RADIUS := 56.0
@@ -23,6 +28,13 @@ const CINEMATIC_PREVIEW_COPY := {
 const DOOR_LAMP := Rect2(0.0, 0.5 / 48.0, 4.0 / 28.0, 2.0 / 48.0)
 ## 梯子貼圖上扶手外緣的位置（占梯寬的比例）：對應 cel_fixtures.py 的 ladder()。
 const LADDER_RAIL_EDGE := 2.5 / 20.0
+## 門板開或關要幾秒（緩入緩出）；推開時門板最後剩幾成寬、暗到幾成（轉進門裡、背光）。
+const DOOR_TIME := 0.38
+const SWING_MIN_WIDTH := 0.22
+const SWING_SHADE := 0.62
+const STATE_OPEN := &"open"
+const STATE_LOCKED := &"locked"
+const STATE_STORY := &"story"
 ## 鎖住的門被試著打開時，門框晃動的秒數與幅度（像素），以及附近的人會轉頭看的聲響大小（NE-240：不會嚇到人）。
 const RATTLE_TIME := 0.35
 const RATTLE_PX := 1.2
@@ -30,6 +42,8 @@ const RATTLE_NOISE := 0.35
 
 var data: PortalData
 var cell := Vector2i.ZERO
+## 所在區域的 id（關卡在加進場景樹之前設定），決定門的材質。
+var area_id := ""
 
 var _player_in_range := false
 ## false＝剛從這裡出現，玩家離開前不觸發。
@@ -46,6 +60,13 @@ var _local_replay: CanvasLayer
 ## 門或梯子的貼圖（墊在後面的子節點）；讀不到貼圖時是 null，改用簡單畫法。
 var _art: Sprite2D
 var _art_origin := Vector2.ZERO
+## 門的外觀（DoorLooks）；空字典＝舊的簡單畫法。門板、門洞（本地座標）、門板開度。
+var _look: Dictionary = {}
+var _leaf: Sprite2D
+var _decor: _DoorDecor
+var _opening := Rect2()
+var _door_open := 0.0
+var _door_target := 0.0
 
 
 func configure(p_data: PortalData, p_cell: Vector2i) -> void:
@@ -99,6 +120,8 @@ func _ready() -> void:
 	var frame_top_left := Vector2(-data.width * 0.5, -float(data.height))
 	if data.style == "ladder":
 		_art = FixtureArt.attach(self, &"ladder_segment", frame_top_left, Vector2(data.width, data.height), true)
+	elif data.style == "door":
+		_build_door(frame_top_left)
 	elif data.style != "road" and data.style != "hidden":
 		_art = FixtureArt.attach(self, &"door_steel", frame_top_left, Vector2(data.width, data.height))
 	_art_origin = frame_top_left
@@ -166,6 +189,7 @@ func try_use() -> bool:
 		return true
 	if _preview_valid:
 		Story.framing.interaction_started(self)
+	open_door()
 	used.emit(self)
 	return true
 
@@ -193,6 +217,13 @@ func _open_local_replay() -> void:
 func _on_local_replay_closed() -> void:
 	remove_from_group(LOCAL_REPLAY_GROUP)
 	_replay_input_frame = Engine.get_physics_frames()
+
+
+## 門板的動畫是純外觀，跟著畫面更新走（不靠物理影格）。
+func _process(delta: float) -> void:
+	if not is_equal_approx(_door_open, _door_target):
+		_door_open = move_toward(_door_open, _door_target, delta / DOOR_TIME)
+		_place_leaf()
 
 
 func _physics_process(delta: float) -> void:
@@ -228,6 +259,140 @@ func _rattle_offset() -> float:
 	if _rattle_left <= 0.0:
 		return 0.0
 	return RATTLE_PX * (_rattle_left / RATTLE_TIME) * sin(_rattle_left * 90.0)
+
+
+# ---------------------------------------------------------------------------
+# 門（BG-84）
+# ---------------------------------------------------------------------------
+
+## 門框墊在最後面（門洞在圖裡畫成暗的），門板蓋在門洞上，橫閂與封條在門板前面；狀態燈由自己（自發光）畫。
+func _build_door(top_left: Vector2) -> void:
+	_look = DoorLooks.for_area(area_id)
+	if _look.is_empty():
+		_art = FixtureArt.attach(self, &"door_steel", top_left, Vector2(data.width, data.height))
+		return
+	var size := Vector2(data.width, data.height)
+	var shadow := _DoorShadow.new()
+	shadow.rect = Rect2(top_left, size)
+	shadow.show_behind_parent = true
+	add_child(shadow)
+	_art = _sprite(_look["frame"], Rect2(top_left, size), "DoorFrame")
+	var opening: Rect2 = _look["opening"]
+	_opening = Rect2(top_left + opening.position * size, opening.size * size)
+	_leaf = _sprite(_look["leaf"], _opening, "DoorLeaf")
+	_decor = _DoorDecor.new()
+	_decor.owner_portal = self
+	add_child(_decor)
+	_place_leaf()
+
+
+func _sprite(texture: Texture2D, rect: Rect2, node_name: String) -> Sprite2D:
+	var sprite := Sprite2D.new()
+	sprite.name = node_name
+	sprite.texture = texture
+	sprite.centered = false
+	sprite.show_behind_parent = true
+	sprite.position = rect.position
+	sprite.scale = rect.size / texture.get_size()
+	add_child(sprite)
+	return sprite
+
+
+## 門的狀態：能進、鎖住（沒有目的地）、劇情還沒到（有目的地但旗標未成立）。
+func door_state() -> StringName:
+	if data == null:
+		return STATE_LOCKED
+	if is_open():
+		return STATE_OPEN
+	return STATE_LOCKED if data.local_replay.is_empty() and data.is_locked_door() else STATE_STORY
+
+
+## 打開門板（玩家通過、或別的系統要讓人從門裡走出來）。「減少動態」或 instant 時直接到位。
+func open_door(instant := false) -> void:
+	_move_door(1.0, instant)
+
+
+func close_door(instant := false) -> void:
+	_move_door(0.0, instant)
+
+
+## 門板目前開了幾成（0 關、1 全開）。
+func door_openness() -> float:
+	return _door_open
+
+
+func is_door_open() -> bool:
+	return _door_target >= 1.0
+
+
+func _move_door(target: float, instant: bool) -> void:
+	if is_equal_approx(_door_target, target) and (not instant or is_equal_approx(_door_open, target)):
+		return
+	_door_target = target
+	if instant or Settings.get_reduce_ui_motion() or not is_inside_tree():
+		_door_open = target
+	elif _leaf != null:
+		# 推開：門把喀一聲；側滑門多一點滑軌聲。
+		Sfx.play(&"switch", -10.0, 0.08, 0, 0.85 if target > 0.5 else 0.7)
+		if _look.get("motion") == "slide":
+			Sfx.play(&"gate", -16.0, 0.05, 0, 1.4)
+	_place_leaf()
+	door_moved.emit(target > 0.5)
+
+
+## 門板的位置：推開是往門軸那一側收窄並變暗（轉進門裡），側滑是整片滑進門軸那一側的牆裡（門洞外的部分裁掉）。
+func _place_leaf() -> void:
+	if _leaf == null:
+		return
+	var t := smoothstep(0.0, 1.0, _door_open)
+	var hinge: int = _look.get("hinge", -1)
+	var base := _opening.size / _leaf.texture.get_size()
+	if _look.get("motion") == "slide":
+		var shift := _opening.size.x * t
+		var visible_w := _opening.size.x - shift
+		_leaf.region_enabled = true
+		var texel := _leaf.texture.get_size().x / _opening.size.x
+		if hinge < 0:
+			_leaf.region_rect = Rect2(shift * texel, 0.0, maxf(0.01, visible_w * texel), _leaf.texture.get_size().y)
+			_leaf.position = _opening.position
+		else:
+			_leaf.region_rect = Rect2(0.0, 0.0, maxf(0.01, visible_w * texel), _leaf.texture.get_size().y)
+			_leaf.position = _opening.position + Vector2(shift, 0.0)
+		_leaf.scale = base
+		_leaf.visible = visible_w > 0.2
+	else:
+		var width := lerpf(1.0, SWING_MIN_WIDTH, t)
+		_leaf.scale = Vector2(base.x * width, base.y)
+		_leaf.position = _opening.position + Vector2(0.0 if hinge < 0 else _opening.size.x * (1.0 - width), 0.0)
+		_leaf.modulate = Color(1, 1, 1).lerp(Color(SWING_SHADE, SWING_SHADE, SWING_SHADE * 1.05), t)
+	if _decor != null:
+		_decor.queue_redraw()
+
+
+## 狀態的形狀記號（自動檢查用）：每種狀態除了燈色，還有一樣只有它有的形狀。
+func state_marks() -> Dictionary:
+	var state := door_state()
+	return {"lamp_lit": state != STATE_STORY, "lamp_red": state == STATE_LOCKED, "arrow": state == STATE_OPEN,
+		"bar": state == STATE_LOCKED and _door_target < 0.5, "seal": state == STATE_STORY and _door_target < 0.5}
+
+
+## 門框上的狀態燈與箭頭（自發光）。
+func _draw_door_state(shake: float) -> void:
+	var size := Vector2(data.width, data.height)
+	var lamp: Vector2 = Vector2(-data.width * 0.5, -float(data.height)) + (_look["lamp"] as Vector2) * size
+	var marks := state_marks()
+	var r := maxf(1.4, data.width * 0.055)
+	if marks["lamp_lit"]:
+		var color := Palette.DANGER.darkened(0.1) if marks["lamp_red"] else Palette.NEON_YELLOW
+		draw_rect(Rect2(lamp - Vector2(r * 1.4, r * 0.7), Vector2(r * 2.8, r * 1.4)), LightKit.glow(color, 1.6))
+	else:
+		draw_rect(Rect2(lamp - Vector2(r * 1.4, r * 0.7), Vector2(r * 2.8, r * 1.4)), Color(0.16, 0.16, 0.18, 0.9))
+	if marks["arrow"]:
+		# 燈下一個往下指的小箭頭（往門裡走），慢慢起伏、不閃。
+		var bob := 0.0 if Settings.get_reduce_ui_motion() else 0.8 * sin(_time * 2.2)
+		var y := lamp.y + r * 1.6 + bob
+		draw_polyline(PackedVector2Array([Vector2(lamp.x - r * 1.3, y), Vector2(lamp.x, y + r * 1.2), Vector2(lamp.x + r * 1.3, y)]),
+			Color(LightKit.glow(Palette.NEON_YELLOW, 1.2), 0.8), 0.8)
 
 
 func _accent() -> Color:
@@ -274,6 +439,9 @@ func _draw() -> void:
 				var x := -4.0 + float(i) * 8.0
 				draw_polyline(PackedVector2Array([Vector2(x, -10.0), Vector2(x + 4.0, -6.0), Vector2(x, -2.0)]), color, 1.2)
 		_:
+			if not _look.is_empty():
+				_draw_door_state(shake)
+				return
 			if _art != null:
 				# 門框頂端的狀態燈：上鎖是紅色，可以進去是黃色。
 				var lamp := Vector2(data.width * DOOR_LAMP.size.x, data.height * DOOR_LAMP.size.y)
@@ -283,3 +451,55 @@ func _draw() -> void:
 			draw_rect(frame, Color(0.03, 0.04, 0.06, 0.55))
 			draw_rect(frame, LightKit.glow(accent, 1.2), false, 1.5)
 			draw_line(Vector2(0.0, top + 3.0), Vector2(0.0, -3.0), Color(accent, 0.25), 1.0)
+
+
+## 門框在牆上的陰影與門洞的深度：外框四周一圈很淡的暗（門框嵌進牆），不受光的平面。
+class _DoorShadow:
+	extends Node2D
+
+	var rect := Rect2()
+
+	func _draw() -> void:
+		for i in 3:
+			var grow := 1.0 + float(i)
+			draw_rect(Rect2(rect.position + Vector2(-grow, -grow * 0.5), rect.size + Vector2(grow * 2.0, grow * 0.5)), Color(0, 0, 0, 0.12))
+
+
+## 門板前面的東西（受光，和門板一起被燈照）：鎖住時的橫閂與托架、劇情還沒到時的封條。
+class _DoorDecor:
+	extends Node2D
+
+	const STEEL := Color("5b6470")
+	const STEEL_DARK := Color("272c33")
+	const PAPER := Color("d9cfb6")
+	const STAMP := Color("9c2f2a")
+
+	var owner_portal: Portal
+
+	func _draw() -> void:
+		if owner_portal == null or owner_portal.data == null:
+			return
+		var marks := owner_portal.state_marks()
+		var opening := owner_portal._opening
+		if marks["bar"]:
+			# 一道橫在門板中段的鋼閂，兩端插進門框上的托架。
+			var y := opening.position.y + opening.size.y * 0.52
+			var bar := Rect2(opening.position.x - 2.0, y - 1.6, opening.size.x + 4.0, 3.2)
+			draw_rect(bar.grow(0.6), STEEL_DARK)
+			draw_rect(bar, STEEL)
+			draw_line(bar.position, Vector2(bar.end.x, bar.position.y), STEEL.lightened(0.35), 0.6)
+			for x in [opening.position.x - 2.5, opening.end.x - 0.5]:
+				draw_rect(Rect2(x, y - 3.2, 3.0, 6.4), STEEL_DARK)
+				draw_rect(Rect2(x + 0.6, y - 2.6, 1.8, 5.2), STEEL.darkened(0.15))
+		if marks["seal"]:
+			# 封條：一條斜貼在門板與門框之間的紙條，中間一個紅色印章（沒有字）。
+			var hinge: int = owner_portal._look.get("hinge", -1)
+			var edge := opening.position.x if hinge > 0 else opening.end.x
+			var y2 := opening.position.y + opening.size.y * 0.48
+			var dir := Vector2(-hinge, 0.0)
+			var a := Vector2(edge, y2) + dir * 2.5 + Vector2(0, -3.2)
+			var b := Vector2(edge, y2) - dir * 3.0 + Vector2(0, 3.2)
+			var n := (b - a).orthogonal().normalized() * 0.9
+			draw_colored_polygon(PackedVector2Array([a + n, b + n, b - n, a - n]), PAPER.darkened(0.12))
+			draw_line(a - n, b - n, PAPER.darkened(0.45), 0.4)
+			draw_circle(a.lerp(b, 0.5), 0.7, STAMP)

@@ -2,6 +2,7 @@ extends ScenarioBase
 ## 可破壞物記號的可讀性（BG-83）：在暗（第一章倉庫）、紅光（第四章廠房）、冷白（第三章辦公大廳）三區，
 ## 主角旁邊放一面裂縫牆與一個木箱（只放在記憶體裡），遊戲倍率下拍「有記號」與「把記號拿掉」同一格，
 ## 量記號佔的像素（覆蓋率）與它們和底下的明暗對比（Weber，|L開 − L關| ÷ (L關 + 0.05)）。對比低於 MIN_CONTRAST 記錯誤。
+## --doors：同樣三區，主角旁邊放三扇門（能進、鎖住、劇情還沒到），量狀態記號（燈、箭頭、橫閂、封條）開與關的對比（BG-84）。
 ## --compare：第一章當舖的場景木箱堆（不可破壞，第 72 欄）左右各放一面裂縫牆與一個可破壞木箱，拍遊戲倍率與放大，給「不看說明指得出哪些能打」的對照圖。
 ## --perf：在第一區交替量「碎塊池滿（64 塊一直在飛）」與「沒有碎塊」各 90 格的每影格耗時，印出中位數。
 ## 用法（原生 Forward+）：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=breakable_cues [--areas=a,b] [--perf]
@@ -25,11 +26,15 @@ func run() -> void:
 		await finish()
 		return
 	var areas: Array = AREAS.duplicate()
+	var doors := OS.get_cmdline_user_args().has("--doors")
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--areas="):
 			areas = Array(arg.trim_prefix("--areas=").split(",", false))
 	for area: String in areas:
-		await _measure(area, area == areas[0] and OS.get_cmdline_user_args().has("--perf"))
+		if doors:
+			await _measure_doors(area)
+		else:
+			await _measure(area, area == areas[0] and OS.get_cmdline_user_args().has("--perf"))
 	print("BREAKABLE_CUES areas=%d failures=%d" % [areas.size(), failures])
 	await finish()
 
@@ -94,6 +99,70 @@ func _measure(area: String, perf := false) -> void:
 			push_error("[BreakableCuesScenario] %s 的 %s 記號看不清楚（對比 %.2f，覆蓋 %.1f%%）" % [area, b.data.id, stats.y, stats.x * 100.0])
 	if perf:
 		await _debris_frame_time(placed[0])
+	level.queue_free()
+	await settle(4)
+
+
+func _measure_doors(area: String) -> void:
+	GameState.start_new_run(GameState.difficulties[1])
+	level = Level.new()
+	level.configure(load("res://data/levels/%s.tres" % area) as LevelData)
+	add_child(level)
+	await settle(30)
+	player = level.player
+	player.health.setup(999, 0.0)
+	level._next_story_trigger = level._layout.story_triggers.size()
+	await clear_enemies()
+	await wait(TITLE_CARD_TIME)
+	while UiLayers.presentation_busy(get_tree()):
+		await get_tree().process_frame
+	var layout: LevelLayout = level._layout
+	var column := int(player.global_position.x / layout.tile_size)
+	var row := int(player.global_position.y / layout.tile_size) - 2
+	var placed: Array[Portal] = []
+	for i in 3:
+		var data := PortalData.new()
+		data.id = StringName("cue_door_%d" % i)
+		data.width = 32
+		data.height = 68
+		if i != 1:
+			data.target_level = "res://data/levels/ch1_street.tres"
+		if i == 2:
+			data.requires_flag = &"bg84_cue_not_yet"
+		var col := column + 3 + i * 3
+		var portal := Portal.new()
+		portal.configure(data, Vector2i(col, row))
+		portal.area_id = area
+		portal.position = Vector2(col * layout.tile_size + layout.tile_size * 0.5, layout.floor_below(col, row))
+		level._entities.add_child(portal)
+		placed.append(portal)
+	var camera := level.camera
+	camera.set_physics_process(false)
+	camera.position_smoothing_enabled = false
+	camera.offset = Vector2.ZERO
+	camera.global_position = placed[1].global_position + Vector2(0, -34)
+	camera.reset_smoothing()
+	level.hud.visible = false
+	await settle(8)
+	capture(area + "-doors")
+	var shown := preload("res://tools/viewport_capture.gd").image(get_viewport())
+	for portal in placed:
+		portal.self_modulate.a = 0.0
+		portal._decor.visible = false
+	await settle(6)
+	capture(area + "-doors-no-marks")
+	var bare := preload("res://tools/viewport_capture.gd").image(get_viewport())
+	var to_screen := get_viewport().get_final_transform() * get_viewport().get_canvas_transform()
+	var ratio := Vector2(shown.get_size()) / (get_viewport().get_final_transform() * get_viewport().get_visible_rect().size)
+	for portal in placed:
+		var world := Rect2(portal.global_position + Vector2(-20, -72), Vector2(40, 72))
+		var a := (to_screen * world.position) * ratio
+		var z := (to_screen * world.end) * ratio
+		var stats := _contrast(shown, bare, Rect2i(Rect2(a, z - a).abs()))
+		print("DOOR_CUE %s %s coverage %.3f contrast %.2f" % [area, portal.door_state(), stats.x, stats.y])
+		if stats.y < MIN_CONTRAST:
+			failures += 1
+			push_error("[BreakableCuesScenario] %s 的門（%s）狀態記號看不清楚（對比 %.2f）" % [area, portal.door_state(), stats.y])
 	level.queue_free()
 	await settle(4)
 
