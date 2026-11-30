@@ -16,6 +16,7 @@ var _crate: SuspendedLoad
 
 
 func run() -> void:
+	seed(483)  # 固定種子：每次重拍同一場（NE-484 逐格查過曝）
 	Enemy.activation_culling_enabled = false
 	GameState.start_new_run(GameState.difficulties[1])
 	level = Level.new()
@@ -129,6 +130,30 @@ func run() -> void:
 	await _until(&"yanked", 3.0)
 	await _game(0.05)
 	await _shot("NE-483-pounce-4-land")
+	await _until(&"idle", 4.0)
+	# 身體撞上玩家（NE-484 查白色過曝）：玩家站在衝撞路徑上不閃，從出手起逐格拍 14 格並量亮度。
+	_dog.global_position.x = right - 10.0
+	_stand(right - 96.0)
+	await settle(2)
+	_dog.set("_move_id", &"rampage")
+	_dog.fsm.transition(&"windup")
+	await _until(&"act", 3.0)
+	for i in 14:
+		await get_tree().physics_frame
+		await _shot("NE-484-contact-%02d" % i, true)
+	await _until(&"idle", 6.0)
+	# 夾在牠與牆之間（NE-483 第一次拍到大塊白色的情形）：玩家站在隔牆前 30 像素，看門狗從西邊衝撞撞牆。
+	var wall := _bulkhead_x()
+	_dog.global_position.x = wall - 170.0
+	_stand(wall - 30.0)
+	await settle(2)
+	_dog.set("_move_id", &"rampage")
+	_dog.fsm.transition(&"windup")
+	await _until(&"act", 3.0)
+	for i in 30:
+		for k in 2:
+			await get_tree().physics_frame
+		await _shot("NE-484-pinned-%02d" % i, true)
 	Engine.time_scale = 1.0
 	await finish()
 
@@ -164,6 +189,13 @@ func _shift_strip(prefix: String, moments: Array) -> void:
 
 
 ## 玩家站到 x（lift：站在多高的東西上，負的往上）；snap＝鏡頭立刻到位（拍攝途中移動玩家時不跳）。
+## 看門狗右邊關著的隔牆（往東找第一面牆）。
+func _bulkhead_x() -> float:
+	var ray := PhysicsRayQueryParameters2D.create(Vector2(_dog.anchor().x, _dog.anchor().y - 24.0), Vector2(_dog.anchor().x + 600.0, _dog.anchor().y - 24.0), Layers.WORLD)
+	var hit := _dog.get_world_2d().direct_space_state.intersect_ray(ray)
+	return (hit["position"] as Vector2).x if not hit.is_empty() else _dog.anchor().x + 240.0
+
+
 func _stand(x: float, snap := true, lift := 0.0) -> void:
 	player.global_position = Vector2(x, _dog.anchor().y + lift)
 	player.velocity = Vector2.ZERO
@@ -183,10 +215,37 @@ func _frame() -> void:
 	camera.global_position = point
 
 
-func _shot(file_name: String) -> void:
-	_frame()
-	await settle(2)
+func _shot(file_name: String, keep_frame := false) -> void:
+	if not keep_frame:
+		_frame()
+		await settle(2)
+	else:
+		await RenderingServer.frame_post_draw
 	capture(file_name)
+	_measure(file_name)
+
+
+## 亮度量測（NE-484）：看門狗（與玩家）外觀範圍內，線性 HDR 值三個色版都 > 0.92（全白）與任一色版 > 0.92（洗白）的像素比例。
+## 每張印一行 JSON：{"shot", "white", "washed", "pixels"}。
+func _measure(file_name: String) -> void:
+	var raw := get_viewport().get_texture().get_image()
+	var to_screen := get_viewport().get_final_transform() * get_viewport().get_canvas_transform()
+	var region := to_screen * _dog.prompt_obstacle_rect()
+	if file_name.contains("contact"):
+		region = region.merge(to_screen * player.prompt_obstacle_rect())
+	region = region.intersection(Rect2(Vector2.ZERO, Vector2(raw.get_width(), raw.get_height())))
+	var white := 0
+	var washed := 0
+	var total := 0
+	for y in range(int(region.position.y), int(region.end.y), 2):
+		for x in range(int(region.position.x), int(region.end.x), 2):
+			var c := raw.get_pixel(x, y)
+			total += 1
+			if minf(c.r, minf(c.g, c.b)) > 0.92:
+				white += 1
+			if maxf(c.r, maxf(c.g, c.b)) > 0.92:
+				washed += 1
+	print("METRIC %s" % JSON.stringify({"shot": file_name, "white": snappedf(float(white) / maxi(1, total), 0.0001), "washed": snappedf(float(washed) / maxi(1, total), 0.0001), "pixels": total}))
 
 
 ## 從玩家胸口朝目標射一發真的手槍子彈。

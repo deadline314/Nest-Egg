@@ -3,6 +3,7 @@
  "dir": "res://art/creatures/watchdog/",
  "texture_scale": 0.08,
  "hit_flash_brightness": 1.12,
+ "light_cap_scale": 0.625,
  "parts": [
   {
    "name": "body",

@@ -81,6 +81,8 @@ var data: EnemyData
 var health: HealthComponent
 var hurtbox: Hurtbox
 var contact: ContactHitbox
+## 判定框目前朝向（hit_offset 有前後位移時跟著面向翻）。
+var _hit_facing := 1
 var fsm := StateMachine.new()
 var facing: int = -1
 ## 護盾層數（支援型敵人給的）：每層擋掉一次攻擊。
@@ -218,7 +220,7 @@ func _build_components() -> void:
 
 	hurtbox = Hurtbox.new()
 	add_child(hurtbox)
-	hurtbox.setup(Combat.Team.ENEMY, health, size, center)
+	hurtbox.setup(Combat.Team.ENEMY, health, hit_box_size(), hit_box_center(facing))
 	hurtbox.hit_material = data.hit_material
 	hurtbox.guard = _guard_with_shield
 	hurtbox.hit_blocked.connect(_on_blocked)
@@ -234,8 +236,30 @@ func _build_components() -> void:
 	if data.contact_damage > 0:
 		contact = ContactHitbox.new()
 		add_child(contact)
-		contact.setup(Combat.Team.ENEMY, data.contact_damage, data.contact_source_id, size * 0.8, center)
+		contact.setup(Combat.Team.ENEMY, data.contact_damage, data.contact_source_id, hit_box_size() * 0.8, hit_box_center(facing))
 		contact.spares = _spares_hidden_player
+
+
+## 受擊框與接觸傷害的大小（資料 hit_size，沒寫用 body_size）。
+func hit_box_size() -> Vector2:
+	return Vector2(data.hit_size.x if data.hit_size.x > 0.0 else data.body_size.x, data.hit_size.y if data.hit_size.y > 0.0 else data.body_size.y)
+
+
+## 受擊框與接觸傷害的中心（本地座標）：身體中心加上資料 hit_offset，x 依面向翻。
+func hit_box_center(face: int) -> Vector2:
+	return Vector2(data.hit_offset.x * face, -data.body_size.y * 0.5 + data.hit_offset.y)
+
+
+## 有前後位移的判定框跟著面向翻（只在面向變了的那一格改，沒有位移的敵人不做事）。
+func _mirror_hit_box() -> void:
+	if data.hit_offset.x == 0.0 or facing == _hit_facing:
+		return
+	_hit_facing = facing
+	var size := hit_box_size()
+	if hurtbox != null:
+		hurtbox.resize(size, hit_box_center(facing))
+	if contact != null:
+		contact.resize(size * 0.8, hit_box_center(facing))
 
 
 func _build_creature() -> void:
@@ -261,6 +285,7 @@ func _creature_aim() -> float:
 
 
 func _drive_creature(delta: float) -> void:
+	_mirror_hit_box()
 	if creature == null:
 		return
 	creature.set_lighting(LightKit.creature_fill, LightKit.creature_light_cap)

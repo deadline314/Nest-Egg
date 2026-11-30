@@ -51,6 +51,8 @@ var _source_materials: Array[Material] = []
 var _source_tints := PackedColorArray()
 var _lighting_tints := PackedColorArray()
 var _lighting_claimed := PackedByteArray()
+## 資料 light_cap_scale：單盞光亮度上限再乘這個倍率（白色裝甲用，免得幾盞光疊起來整片洗白）；1＝和其他敵人一樣。
+var _light_cap_scale := 1.0
 var _root_params := {"bob_amp": 0.0, "bob_freq": 1.5, "tilt": 0.0}
 var _root_target := {"bob_amp": 0.0, "bob_freq": 1.5, "tilt": 0.0}
 var _bob_phase := 0.0
@@ -90,6 +92,10 @@ func setup(id: String) -> bool:
 			_add_part(entry as Dictionary, dir, texture_scale)
 	if _parts.is_empty():
 		return false
+	var cap_scale: Variant = data.get("light_cap_scale", 1.0)
+	_light_cap_scale = clampf(float(cap_scale), 0.2, 1.0) if (cap_scale is float or cap_scale is int) and is_finite(float(cap_scale)) else 1.0
+	if not is_equal_approx(_light_cap_scale, float(cap_scale) if (cap_scale is float or cap_scale is int) else 1.0):
+		RigLibrary.report_once(path + "/light_cap_scale", "[PartCreature] %s/light_cap_scale 需為 0.2 至 1.0，已夾到 %.2f。" % [path, _light_cap_scale])
 	_states = data.get("states", {})
 	_gait = data.get("gait", {})
 	_collect_channels()
@@ -155,7 +161,7 @@ func set_lighting(fill: float, cap: float) -> void:
 	if requested == 0.0 and _lighting_fill == 0.0 and not _lighting_pending:
 		return
 	if requested > 0.0:
-		var bound := clampf(cap, 0.05, 4.0)
+		var bound := clampf(cap * _light_cap_scale, 0.05, 4.0)
 		if _light_material == null:
 			_light_material = ShaderMaterial.new()
 			_light_material.shader = LIGHT_SHADER

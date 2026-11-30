@@ -787,13 +787,13 @@ func _test_watchdog_head_in_warehouse() -> void:
 		return
 	var player := level.player
 	for side: int in [-1, 1]:
-		# 站得很近：牠的習慣是抬頭吠叫；預兆中頭部感測器打開，真正的手槍瞄準畫面上的頭開一槍。
-		player.global_position = dog.global_position + Vector2(side * 40.0, 0.0)
+		# 站得很近（但在頭的接觸範圍外，NE-484 判定框貼合外觀）：牠的習慣是抬頭吠叫；預兆中頭部感測器打開，真正的手槍瞄準畫面上的頭開一槍。
+		player.global_position = dog.global_position + Vector2(side * 60.0, 0.0)
 		player.velocity = Vector2.ZERO
 		var settled := false
 		for frame in 600:
 			await physics_frames(1)
-			player.global_position.x = dog.global_position.x + side * 40.0
+			player.global_position.x = dog.global_position.x + side * 60.0
 			if dog.fsm.is_in(&"windup") and (dog as PatternBoss).current_move() == &"bark" and (dog as PatternBoss).is_part_open(&"head"):
 				settled = true
 				break

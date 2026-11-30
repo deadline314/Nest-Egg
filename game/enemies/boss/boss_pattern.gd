@@ -43,6 +43,9 @@ var mark_config: Dictionary = {}
 var hooks: Dictionary = {}
 ## 鍊長（像素，從錨點量起）；0 代表沒有鍊子。
 var leash_length := 0.0
+## 門檻卡血（資料 phase_gate）：一擊跨過下一個階段門檻時血量停在門檻，轉換演完才繼續扣；不會一次跨兩階段。
+## 自己用 HealthComponent.floor_health 控制劇情門檻的頭目（阿勇、裁）不要開。
+var phase_gate := false
 ## 身體中心到最前端（例如口鼻）的距離（像素）：拴著時最前端剛好停在黃黑線上；0＝用身體寬度的一半。
 var leash_front := 0.0
 ## 被鍊子扯回後往錨點退幾秒再出招（喘口氣；也拉開與玩家的距離，不會貼著線一直吠）。
@@ -175,6 +178,7 @@ func _apply(source: Dictionary, where: String) -> void:
 		for state: Variant in poses:
 			state_poses[StringName(str(state))] = StringName(str(poses[state]))
 	wake_range = maxf(0.0, float(source.get("wake_range", 0.0)))
+	phase_gate = bool(source.get("phase_gate", false))
 	var environment: Variant = source.get("environment", {})
 	if environment is Dictionary:
 		environment_stagger = clampf(float((environment as Dictionary).get("stagger", 0.0)), 0.0, 4.0)

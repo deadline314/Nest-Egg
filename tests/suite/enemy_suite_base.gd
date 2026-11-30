@@ -115,6 +115,9 @@ func check_defeatable_on_every_difficulty(paths: Array) -> void:
 		for path: String in paths:
 			var enemy := spawn(path, 60.0, FLOOR_Y - (60.0 if not (load(path) as EnemyData).uses_gravity else 0.0))
 			for i in enemy.data.max_health + 1:
+				# 門檻卡血的頭目（NE-484）：轉換演完才繼續扣，等轉換結束再打下一下。
+				while enemy is PatternBoss and (enemy.fsm.is_in(&"phase_shift") or (enemy as PatternBoss).has_pending_shift()):
+					await physics_frames(1)
 				enemy.hurtbox.receive(lethal())
 			check(enemy.is_dying(), "%s can be defeated on %s" % [enemy.data.id, GameState.difficulties[index].id])
 		await physics_frames(90)
