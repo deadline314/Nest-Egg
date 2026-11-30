@@ -27,9 +27,12 @@ LATCH_DOOR = '⊓'
 SECRET_WALL = 'X'
 # 從地板接到天花板、3 格寬的裂縫隔牆（NE-458）：像一道封住通道的牆，不是走道中間的一小塊或一根細柱。
 TALL_SECRET_WALL = '▦'
+# 升降梯（NE-460）：站上去自動上下往返；第三章廣場的維修升降台第一次出現。
+MAINTENANCE_LIFT = '⇕'
 MECHANISMS = {DECOY_RADIO: 'res://data/props/decoy_radio.tres', LIVE_CABLE: 'res://data/props/live_cable.tres',
               STEAM_VALVE: 'res://data/props/steam_valve.tres', LATCH_DOOR: 'res://data/props/latch_door.tres',
-              TALL_SECRET_WALL: 'res://data/props/ch3_clinic_cracked_partition.tres'}
+              TALL_SECRET_WALL: 'res://data/props/ch3_clinic_cracked_partition.tres',
+              MAINTENANCE_LIFT: 'res://data/props/lift_plaza.tres'}
 
 # ---------------------------------------------------------------------------
 # 人物與可調查物件：字元 -> 資料檔（台詞由劇本的分派場景依進度挑選，見 tools/story/ch3_source.py）
@@ -240,8 +243,7 @@ def _build_plaza_v1():
     a.stand(56, 'ⓢ')
     a.prop('harbor_plaza__outer_ladder_up', 60, y=16, dx=3, dy=3, support='wall', react='plaza_outer_ladder')
     a.stand(60, 'Ⅴ')
-    # 高架維修盒：從右邊的貨架一路跳上去（看得到，要繞一下才拿得到）。
-    a.platform(68, 71, 17)
+    # 高架維修盒：搭貨梯旁的維修升降台上去（NE-460，在 build_plaza 放）。原本是一塊跳上去的貨架，換成升降台。
     a.platform(73, 77, 14)
     a.hint(74, '維修盒要等水位降到低線才拿得到。', row=13)
     a.stand(75, MAINTENANCE_CREDIT, row=13)
@@ -527,6 +529,13 @@ SUMP_X0, SUMP_X1 = 40, 61
 
 def build_plaza():
     a = kit._v2_area(_build_plaza_v1())
+    # 維修升降台（NE-460，升降梯第一次出現）：廣場沒有敵人，站上去就會帶你上去，頂端跨一步到維修盒的平台。
+    # 升降台停在底端時和地面齊平，台底下是兩格深的空槽（第 69～71 欄）：從地面走過去就只踩在台上，才帶得走人；
+    # 台面底下若是實心，腳下踩的是那塊實心，升降台會自己升上去。台在上面時槽是空的，掉進去跳得出來。
+    a.clear(69, 71, 36, 37)
+    a.put(70, 35, MAINTENANCE_LIFT)
+    # 路線檢查不會模擬升降梯：把升降台整段行程宣告成「升降梯在動時站得上去」的支撐。
+    a.route_platform('maintenance_lift', (69, 71, 29, 35), mechanism='plaza_maintenance_lift')
     a.features.update(vertical='廣場地面、纜輪維修道與高處三層', reward='纜輪上方第 15 列信用點：空中再躍',
                       loop='纜輪維修道從左側踏台上去、越過貨梯後落到高架維修盒')
     return a
@@ -572,8 +581,9 @@ def build_mezzanine():
 def route_checks(a):
     """各區的明確路線快照（只是格子近似，不代替真玩家輸入）。"""
     start = next(((x, y) for y in range(a.h) for x in range(a.w) if a.grid.at(x, y) == 'P'), None)
-    normal = kit.RouteState('normal')
-    late = kit.RouteState('air_jump_bound', jump_tiles=10)
+    lifts = {'plaza_maintenance_lift': True} if a.id == 'plaza' else None
+    normal = kit.RouteState('normal', mechanisms=lifts)
+    late = kit.RouteState('air_jump_bound', jump_tiles=10, mechanisms=lifts)
     scenarios = {
         'plaza': [(normal, [('control_box', (40, 35)), ('lift', (48, 35)), ('pump', (93, 35)), ('deck', (60, 23)), ('box', (75, 29))],
                    [('reward', (31, 15))]), (late, [('reward', (31, 15))], [])],
@@ -633,7 +643,7 @@ def main():
             a.encounter(name, x0, x1, [(m[0], m[1], m[2] + dy) if len(m) > 2 else m for m in members])
     problems = []
     for a in areas:
-        problems += a.check(flying=('d',) + HANGING)
+        problems += a.check(flying=('d', MAINTENANCE_LIFT) + HANGING)   # 升降台停在空的槽上，腳下本來就沒有地面
         start = next(((x, y) for y in range(a.h) for x in range(a.w) if a.grid.at(x, y) == 'P'), None)
         goals = [(a.grid.at(x, y), (x, y)) for y in range(a.h) for x in range(a.w)
                  if a.grid.at(x, y) in (set(kit.RES) - set(HANGING)) | set(PORTALS) | {'C'}]  # 吊軌上的敵人不用走得到

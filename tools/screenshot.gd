@@ -2448,6 +2448,7 @@ const SPOTS := {
 	"ch3_glass_edge": [["a", 14], ["npc", 20], ["b", 30], ["c", 48]],
 	"ch3_office_hall": [["gallery", 30], ["reward", 19]],
 	"ch3_pump": [["sump", 36, 36, [51, 34]]],
+	"ch3_plaza": [["lift", 66, 36, [71, 31]]],
 	"ch3_clinic": [["exit", 90], ["storeroom", 100], ["latch", 42, 20, [47, 15]], ["walkway", 49, 14, [49, 12]], ["partition", 92, 20, [95, 15]]],
 	"ch3_showroom": [["latch", 48, 20, [53, 15]], ["loft", 55, 14, [55, 12]]],
 	"ch4_nursing_ward": [["shelf_doc", 50, 12, [52, 10]], ["shelf", 52]],
