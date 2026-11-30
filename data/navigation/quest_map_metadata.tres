@@ -2058,7 +2058,7 @@ script = ExtResource("14_xqojo")
 id = &"ch3_clinic_cracked_partition"
 look = 3
 hint = "牆上有裂縫：打破它，後面可能有東西"
-size_tiles = Vector2i(1, 10)
+size_tiles = Vector2i(3, 10)
 
 [sub_resource type="Resource" id="Resource_ghe0w"]
 script = ExtResource("1_fuu4v")
@@ -5623,7 +5623,7 @@ digests = Dictionary[String, String]({
 "res://data/props/ch1_training_trainer.tres": "2450bf9b7f0203e0c67a0aac5a6b14138b8f6ca54bd1d4cc4ac11052846dabb2",
 "res://data/props/ch1_training_workbench.tres": "a99c4ba2c37196b35050159605fa8644941bc003c20e9bee70ea23edd4741776",
 "res://data/props/ch2_roof_combo_target.tres": "0e504284dd94dc7afaa081b29b38e8b1622d89fa40954487ce7c151022c3de5e",
-"res://data/props/ch3_clinic_cracked_partition.tres": "5834fc49ceb5129c85435314d40391fa3a390722404f10d317e2fde5eb15708b",
+"res://data/props/ch3_clinic_cracked_partition.tres": "80a60cd6a2d5fe72b0dc2de07e36bb9ab1ce62556087fa7519f80e44cfb77641",
 "res://data/props/ch4_arena_cover.tres": "da93e94388e91f95243aabd6ceecc0672a66cc47ee8c673a9e04f4c4066c6466",
 "res://data/props/ch4_arena_lower_sweep.tres": "7ff8abaa717783307ae6a2298e24a001568a01c93bf8da4558586eac9e88b069",
 "res://data/props/ch4_arena_upper_sweep.tres": "c19ce73f79e69ee27dfee60fea96512474d80dbd69b426a24bb12d5a558cd4df",
