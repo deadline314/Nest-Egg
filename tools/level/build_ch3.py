@@ -25,8 +25,11 @@ LIVE_CABLE = 'φ'
 STEAM_VALVE = 'σ'
 LATCH_DOOR = '⊓'
 SECRET_WALL = 'X'
+# 從地板接到天花板的裂縫隔牆（NE-458）：像一道封住通道的牆，不是走道中間的一小塊。
+TALL_SECRET_WALL = '▦'
 MECHANISMS = {DECOY_RADIO: 'res://data/props/decoy_radio.tres', LIVE_CABLE: 'res://data/props/live_cable.tres',
-              STEAM_VALVE: 'res://data/props/steam_valve.tres', LATCH_DOOR: 'res://data/props/latch_door.tres'}
+              STEAM_VALVE: 'res://data/props/steam_valve.tres', LATCH_DOOR: 'res://data/props/latch_door.tres',
+              TALL_SECRET_WALL: 'res://data/props/ch3_clinic_cracked_partition.tres'}
 
 # ---------------------------------------------------------------------------
 # 人物與可調查物件：字元 -> 資料檔（台詞由劇本的分派場景依進度挑選，見 tools/story/ch3_source.py）
@@ -348,8 +351,8 @@ def build_clinic():
     a.prop('clinic__water_dispenser', 84)
     a.stand(92, 'ⅰ')
     # 往門禁大廳的門右邊：一面有裂縫的隔牆，後面是舊的備品間（NE-419）。不擋主線，打破才看得到。
-    a.block(96, 96, 10, 16)
-    a.put(96, 19, SECRET_WALL)
+    # 隔牆整面從地板接到天花板（NE-458），讀起來是封住備品間的牆。
+    a.put(96, 19, TALL_SECRET_WALL)
     a.prop('nursing_ward__bedside_locker', 99)
     # 故事小擺設（畫面線 BG-80，scene_props/common；位置照 tools/scenarios/story_props_scenario.gd 的 PLACEMENTS）
     a.prop('common__numbered_thermos_cups', 99, dx=5.5, dy=-23, ground=True, support='prop',

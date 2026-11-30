@@ -861,7 +861,7 @@
 		"res://data/levels/ch1_street.tres": {
 			"layout": "res://data/levels/ch1_street_map.json",
 			"level_sha256": "0ac76b39baca0c8b3e4431497864125f3853b2e9da65413ed281736d1bfa8107",
-			"layout_sha256": "c96098f5a1148733809107e3551bbe14e15a7c79f06d78d831cdfdb4a9e75d35",
+			"layout_sha256": "653d0f39117c9b15b55c758741c4443241020d4c9162cb134df98426adfc1f5e",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__fish_cart.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__fish_cart_n.png": false,
@@ -2438,8 +2438,8 @@
 		},
 		"res://data/levels/ch3_clinic.tres": {
 			"layout": "res://data/levels/ch3_clinic_map.json",
-			"level_sha256": "e7adb22f627ed368274b43e34ef8b555ea3e115258d0181948722631c6446a48",
-			"layout_sha256": "4db3674f4db66b33934549ded03bef06494355a0e903115abf65f567522d94be",
+			"level_sha256": "c383381f3c8f86bfce8bacecf9bd7694e78fdfad682b2a45e78dedb06a523a38",
+			"layout_sha256": "8d364011ca83ab558f2a13f605a21e789803d7354f4f352001cfd5f44014f728",
 			"paths": {
 				"res://art/environment/scene_props/clinic/clinic__report_cabinet.png": true,
 				"res://art/environment/scene_props/clinic/clinic__report_cabinet_n.png": false,
