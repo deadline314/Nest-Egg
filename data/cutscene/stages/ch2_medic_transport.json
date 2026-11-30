@@ -37,15 +37,147 @@
    "additive": true,
    "alpha": 0.3,
    "pulse": 0.05,
-   "pulse_depth": 0.2
+   "pulse_depth": 0.2,
+   "id": "lamp_glow"
+  },
+  {
+   "kind": "sprite",
+   "id": "lights_off_bg",
+   "path": "res://art/environment/scenes/yong_hideout_lights_off.webp",
+   "pos": [
+    -64,
+    -36.0
+   ],
+   "scale": 0.5,
+   "filter": "linear",
+   "source_width": 1536,
+   "alpha": 0.0
+  },
+  {
+   "kind": "rect",
+   "id": "door_outside",
+   "rect": [
+    623.0,
+    164.99122807017545,
+    64.0,
+    131.00877192982455
+   ],
+   "color": "#0a1320"
+  },
+  {
+   "kind": "glow",
+   "id": "door_glow",
+   "pos": [
+    655,
+    236
+   ],
+   "radius": 70,
+   "color": "#7aa6e8",
+   "intensity": 0.9,
+   "additive": true,
+   "alpha": 0.0
+  },
+  {
+   "kind": "rain",
+   "id": "door_rain",
+   "area": [
+    623.0,
+    164.99122807017545,
+    64.0,
+    131.00877192982455
+   ],
+   "count": 46,
+   "opacity": 0.42,
+   "wind": -0.08,
+   "alpha": 0.45
+  },
+  {
+   "kind": "rain",
+   "id": "door_rain_front",
+   "area": [
+    623.0,
+    164.99122807017545,
+    64.0,
+    131.00877192982455
+   ],
+   "count": 16,
+   "opacity": 0.3,
+   "wind": -0.08,
+   "depth": "front",
+   "alpha": 0.0
+  },
+  {
+   "kind": "sprite",
+   "id": "vent_window",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__vent_window.png",
+   "pos": [
+    548.0,
+    142.0
+   ],
+   "scale": 0.21666666666666665,
+   "source_width": 172,
+   "filter": "linear",
+   "glow": false,
+   "visible": true,
+   "depth": "back",
+   "lighting": "physical",
+   "modulate": "#b49a9a",
+   "support": "右牆高處的窗框"
+  },
+  {
+   "kind": "rain",
+   "id": "vent_rain",
+   "area": [
+    550.0,
+    144.0,
+    36,
+    36
+   ],
+   "count": 18,
+   "opacity": 0.4,
+   "wind": -0.05
+  },
+  {
+   "kind": "sprite",
+   "id": "vent_shaft",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__vent_shaft.png",
+   "pos": [
+    391.0,
+    175.0
+   ],
+   "scale": 0.25,
+   "filter": "linear",
+   "source_width": 792,
+   "glow": false,
+   "additive": true,
+   "lighting": "emission",
+   "alpha": 0.35
+  },
+  {
+   "kind": "motes",
+   "id": "shaft_motes",
+   "count": 14,
+   "color": "#dfe8ff",
+   "opacity": 0.32,
+   "area": [
+    405,
+    186,
+    170,
+    104
+   ],
+   "drift": [
+    -2,
+    3
+   ],
+   "size": 1.2
   },
   {
    "kind": "sprite",
    "id": "medic_side_box",
    "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__pause_box.png",
    "pos": [
-    508.0,
-    203.0
+    512.0,
+    162.0
    ],
    "scale": 0.12083333333333333,
    "source_width": 243,
@@ -61,8 +193,8 @@
    "id": "medic_pause_lock",
    "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__pause_lock.png",
    "pos": [
-    527.01,
-    227.81
+    531.01,
+    186.81
    ],
    "scale": 0.14,
    "source_width": 56,
@@ -78,8 +210,8 @@
    "id": "medic_maintenance_key",
    "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__maintenance_key.png",
    "pos": [
-    531,
-    250
+    535.0,
+    208.0
    ],
    "scale": 0.13,
    "source_width": 36,
@@ -92,26 +224,10 @@
   },
   {
    "kind": "sprite",
-   "id": "family_exit_frame",
-   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__exit_frame.png",
-   "pos": [
-    540.0,
-    151.0
-   ],
-   "scale": 0.31798245614035087,
-   "source_width": 271,
-   "filter": "linear",
-   "glow": false,
-   "visible": true,
-   "depth": "front",
-   "lighting": "physical"
-  },
-  {
-   "kind": "sprite",
    "id": "family_exit_panel",
    "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__exit_panel.png",
    "pos": [
-    550.1754385964912,
+    622.1754385964912,
     164.99122807017545
    ],
    "scale": 0.31798245614035087,
@@ -125,10 +241,43 @@
   },
   {
    "kind": "sprite",
+   "id": "exit_chain_hooked",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__chain_hook.png",
+   "pos": [
+    603.0,
+    196.0
+   ],
+   "scale": 0.21666666666666667,
+   "source_width": 17,
+   "filter": "linear",
+   "glow": false,
+   "visible": false,
+   "depth": "front",
+   "lighting": "physical",
+   "support": "牆柱上的掛鉤"
+  },
+  {
+   "kind": "sprite",
+   "id": "family_exit_frame",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__exit_frame.png",
+   "pos": [
+    612.0,
+    151.0
+   ],
+   "scale": 0.31798245614035087,
+   "source_width": 271,
+   "filter": "linear",
+   "glow": false,
+   "visible": true,
+   "depth": "front",
+   "lighting": "physical"
+  },
+  {
+   "kind": "sprite",
    "id": "family_exit_sill",
    "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__exit_sill.png",
    "pos": [
-    540.0,
+    612.0,
     296.0
    ],
    "scale": 0.2866666666666667,
@@ -141,19 +290,199 @@
   },
   {
    "kind": "sprite",
-   "id": "transport_stretcher",
-   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__stretcher.png",
+   "id": "loader_body",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__loader_body.png",
    "pos": [
-    510.0,
-    233.6605504587156
+    495.0,
+    192.0
    ],
-   "scale": 0.27522935779816515,
-   "source_width": 545,
+   "scale": 0.21666666666666667,
+   "source_width": 450,
+   "filter": "linear",
+   "glow": false,
+   "visible": true,
+   "depth": "back",
+   "lighting": "physical",
+   "support": "四個實心輪落在帳房地板 y296"
+  },
+  {
+   "kind": "glow",
+   "id": "loader_beacon",
+   "pos": [
+    519.7,
+    199.15
+   ],
+   "radius": 24,
+   "color": "#ffa232",
+   "intensity": 1.0,
+   "additive": true,
+   "alpha": 0.85,
+   "pulse": 1.4,
+   "pulse_depth": 0.85
+  },
+  {
+   "kind": "sprite",
+   "id": "loader_arm",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__loader_arm.png",
+   "pos": [
+    505.8333333333333,
+    218.0
+   ],
+   "scale": 0.12755102040816327,
+   "source_width": 637,
+   "filter": "linear",
+   "glow": false,
+   "visible": true,
+   "depth": "front",
+   "lighting": "physical",
+   "pivot": [
+    36.509803921568626,
+    48.875
+   ],
+   "angle": -1.5707963,
+   "support": "機身左上角的軸座"
+  },
+  {
+   "kind": "sprite",
+   "id": "loader_lever",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__breaker_lever.png",
+   "pos": [
+    520.7833333333333,
+    250.93333333333334
+   ],
+   "scale": 0.3217821782178218,
+   "source_width": 101,
+   "filter": "linear",
+   "glow": false,
+   "visible": true,
+   "depth": "front",
+   "lighting": "physical",
+   "pivot": [
+    9.901960784313726,
+    16.0
+   ],
+   "angle": -1.75,
+   "support": "機身左側板的斷電桿槽"
+  },
+  {
+   "kind": "sprite",
+   "id": "tarp_folded",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__tarp_folded.png",
+   "pos": [
+    236.0,
+    202.84603174603174
+   ],
+   "scale": 0.3198412698412698,
+   "source_width": 126,
+   "filter": "linear",
+   "glow": false,
+   "visible": true,
+   "depth": "back",
+   "lighting": "physical",
+   "support": "帳桌桌面 y215"
+  },
+  {
+   "kind": "sprite",
+   "id": "tarp_draped",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__tarp_draped.png",
+   "pos": [
+    450.0,
+    277.07954545454544
+   ],
+   "scale": 0.21022727272727273,
+   "source_width": 352,
+   "filter": "linear",
+   "glow": false,
+   "visible": false,
+   "depth": "front",
+   "lighting": "physical",
+   "support": "蓋在仰躺的鷺身上，布角落在地板 y296"
+  },
+  {
+   "kind": "sprite",
+   "id": "restraint_chair",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__restraint_chair.png",
+   "pos": [
+    151.58333333333334,
+    234.25
+   ],
+   "scale": 0.21666666666666667,
+   "source_width": 148,
    "filter": "linear",
    "glow": false,
    "visible": false,
    "depth": "back",
-   "lighting": "physical"
+   "lighting": "physical",
+   "support": "四隻椅腳落在地板 y296"
+  },
+  {
+   "kind": "sprite",
+   "id": "transport_cot",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__cot_deck.png",
+   "pos": [
+    550.0,
+    267.69652164663336
+   ],
+   "scale": 0.19117647058823528,
+   "source_width": 680,
+   "filter": "linear",
+   "glow": false,
+   "visible": false,
+   "depth": "front",
+   "lighting": "physical",
+   "support": "提著時在兩名搬運工的掌心；放下時在收起的腳架上；架高時在張開的腳架上"
+  },
+  {
+   "kind": "sprite",
+   "id": "transport_cot_legs_folded",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__cot_legs_folded.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.2174502712477396,
+   "source_width": 553,
+   "filter": "linear",
+   "glow": false,
+   "visible": false,
+   "depth": "front",
+   "lighting": "physical",
+   "parent_prop": "transport_cot",
+   "anchor": [
+    340.0,
+    66.15384615384616
+   ],
+   "pivot": [
+    276.5,
+    0.0
+   ],
+   "support": "四個腳輪落在地板 y296"
+  },
+  {
+   "kind": "sprite",
+   "id": "transport_cot_legs",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__cot_legs.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.31812169312169314,
+   "source_width": 378,
+   "filter": "linear",
+   "glow": false,
+   "visible": false,
+   "depth": "front",
+   "lighting": "physical",
+   "parent_prop": "transport_cot",
+   "anchor": [
+    340.0,
+    63.53846153846154
+   ],
+   "pivot": [
+    189.0,
+    0.0
+   ],
+   "support": "四個腳輪落在地板 y296"
   },
   {
    "kind": "sprite",
@@ -170,16 +499,16 @@
    "visible": false,
    "depth": "front",
    "lighting": "physical",
-   "parent_prop": "transport_stretcher",
+   "parent_prop": "transport_cot",
    "anchor": [
-    170.0,
-    0.0
+    258.0,
+    22.0
    ],
    "pivot": [
-    0,
-    12.232415902140675
+    7.0,
+    6.0
    ],
-   "support": "搬送床框的固定束帶"
+   "support": "擔架床框的固定束帶"
   },
   {
    "kind": "sprite",
@@ -196,16 +525,16 @@
    "visible": false,
    "depth": "front",
    "lighting": "physical",
-   "parent_prop": "transport_stretcher",
+   "parent_prop": "transport_cot",
    "anchor": [
-    285.0,
-    0.0
+    336.0,
+    22.0
    ],
    "pivot": [
-    0,
-    12.232415902140675
+    7.0,
+    6.0
    ],
-   "support": "搬送床框的固定束帶"
+   "support": "擔架床框的固定束帶"
   },
   {
    "kind": "sprite",
@@ -222,12 +551,60 @@
    "visible": false,
    "depth": "front",
    "lighting": "physical",
-   "parent_prop": "transport_stretcher",
+   "parent_prop": "transport_cot",
    "anchor": [
-    390.0,
-    120.0
+    560.0,
+    40.0
    ],
-   "support": "搬送床側框"
+   "support": "擔架側框的掛鉤"
+  },
+  {
+   "kind": "sprite",
+   "id": "egret_umbrella_tucked",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__closed_umbrella.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.15831419939577038,
+   "source_width": 109,
+   "filter": "linear",
+   "glow": false,
+   "visible": false,
+   "depth": "front",
+   "lighting": "physical",
+   "parent_prop": "transport_cot",
+   "anchor": [
+    400.0,
+    24.0
+   ],
+   "pivot": [
+    54.0,
+    178.0
+   ],
+   "angle": -1.48,
+   "support": "塞在擔架綁帶下，貼著鷺的身側"
+  },
+  {
+   "kind": "sprite",
+   "id": "egret_umbrella_closed",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__closed_umbrella.png",
+   "pos": [
+    521.0,
+    296.0
+   ],
+   "scale": 0.15831419939577038,
+   "source_width": 109,
+   "filter": "linear",
+   "glow": false,
+   "visible": false,
+   "depth": "back",
+   "lighting": "physical",
+   "pivot": [
+    51.0,
+    322.0
+   ],
+   "support": "鷺的手；掉下後傘尖著地斜靠在裝卸機左側"
   },
   {
    "kind": "sprite",
@@ -252,29 +629,77 @@
     ],
     "drip": "rim"
    }
-  },
-  {
-   "kind": "sprite",
-   "id": "egret_umbrella_closed",
-   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__closed_umbrella.png",
-   "pos": [
-    521.0,
-    296.0
-   ],
-   "scale": 0.15831419939577038,
-   "source_width": 109,
-   "filter": "linear",
-   "glow": false,
-   "visible": false,
-   "depth": "back",
-   "lighting": "physical",
-   "pivot": [
-    51.0,
-    322.0
-   ],
-   "support": "傘尖著地、斜靠在家屬出口門框左邊的牆"
   }
  ],
+ "light_states": {
+  "on": {
+   "ambient": "#8a5c52",
+   "lights": [
+    1.0,
+    1.0,
+    0.6,
+    0.0
+   ],
+   "layers": {
+    "lights_off_bg": 0.0,
+    "lamp_glow": 1.0,
+    "loader_beacon": 0.85,
+    "vent_shaft": 0.3,
+    "door_glow": 0.0,
+    "door_rain": 0.45
+   }
+  },
+  "flicker": {
+   "ambient": "#6a4a48",
+   "lights": [
+    0.5,
+    1.0,
+    0.8,
+    0.0
+   ],
+   "layers": {
+    "lights_off_bg": 0.55,
+    "lamp_glow": 0.4,
+    "loader_beacon": 0.2,
+    "vent_shaft": 0.7
+   }
+  },
+  "off": {
+   "ambient": "#3f3036",
+   "lights": [
+    0.0,
+    1.0,
+    1.6,
+    0.0
+   ],
+   "layers": {
+    "lights_off_bg": 1.0,
+    "lamp_glow": 0.0,
+    "loader_beacon": 0.0,
+    "vent_shaft": 0.85,
+    "door_glow": 0.0,
+    "door_rain": 0.45
+   }
+  },
+  "door": {
+   "ambient": "#3f3640",
+   "lights": [
+    0.0,
+    1.0,
+    1.6,
+    1.0
+   ],
+   "layers": {
+    "lights_off_bg": 1.0,
+    "lamp_glow": 0.0,
+    "loader_beacon": 0.0,
+    "vent_shaft": 0.85,
+    "door_glow": 0.55,
+    "door_rain": 1.0,
+    "door_rain_front": 1.0
+   }
+  }
+ },
  "furniture": [
   {
    "id": "ledger_desk",
@@ -284,6 +709,16 @@
     215,
     165,
     69
+   ]
+  },
+  {
+   "id": "restraint_chair_seat",
+   "kind": "seat",
+   "rect": [
+    155.9,
+    266.8,
+    27.7,
+    29.2
    ]
   }
  ]
