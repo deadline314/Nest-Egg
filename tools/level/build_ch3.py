@@ -178,7 +178,7 @@ HANGING = ('Ш',)
 
 # 戰鬥區（交給戰鬥 Session 配置）：區域 -> [(名稱, x0, x1, 用途)]。這裡只寫進設計資料，敵人由 ENCOUNTERS 放。
 COMBAT_ZONES = {
-    'pump': [('下槽抽水巡檢器', 18, 36, '短戰，可沿乾燥上橋繞過'), ('下槽絕緣巡檢器', 42, 60, '短戰，可沿乾燥上橋繞過')],
+    'pump': [('下槽抽水巡檢器', 18, 36, '短戰，可沿乾燥上橋繞過'), ('下槽絕緣巡檢器', 48, 70, '短戰，可沿乾燥上橋繞過')],
     'mezzanine': [('維修帶雙巡檢器', 40, 56, '可從照護步道繞過，門診不混戰')],
     'gate_hall': [('守門人／JANUS', 18, 62, '頭目戰：只打外部盾架、掃描臂與通訊器，人物是保護區')],
 }
@@ -188,7 +188,7 @@ COMBAT_ZONES = {
 ENCOUNTERS = {
     'pump': {
         '下槽抽水巡檢器': [(28, 'Ж')],                    # 第一次見到地面亮線：只有一台
-        '下槽絕緣巡檢器': [(44, 'Ж'), (52, 'Ш', 15)],    # 吊軌掛在上橋底下（第 15 列），近戰＋遠距
+        '下槽絕緣巡檢器': [(67, 'Ж'), (52, 'Ш', 15)],    # 吊軌掛在上橋底下（第 15 列）、集水槽上方；巡檢器守右邊乾地的配電盤（NE-459）
     },
     'mezzanine': {
         '維修帶雙巡檢器': [(46, 'Ш', 16), (52, 'Ж')],    # 吊軌在照護步道底下；走步道就能繞過
@@ -274,7 +274,7 @@ def _build_pump_v1():
     a.prop('sluice_hall__branch_panel_closed', 63, y=17, dx=13, support='wall', react='pump_branch_panel')   # 配電盤掛牆，關支路後換成打開的樣子（BG-44）
     a.prop('control_room__cable_bundle_floor', 60)
     a.hint(73, '維修備料：水位降到低線後再領。')
-    a.stand(74, MAINTENANCE_CREDIT)
+    a.stand(74, MAINTENANCE_CREDIT)   # 下槽背面工具櫃的維修備料；格位是存檔的 key，不要搬（test_collectibles）
     a.prop('sluice_hall__maintenance_locker', 74, y=19, dx=-9)
     a.prop('mezzanine__drip_basin', 70)
     a.stand(72, 'Ⓨ')   # 值班櫃上的值班表（ST-61）
@@ -521,6 +521,8 @@ def build_office_hall():
 # NE-300：廣場、泵室與夾層改成看得出上下關係的立體交通（data/levels/ch3_layout_v2.json）。
 # 原內容整批下移 16 格，保留內容 ID 與舊檔格位映射；新的維修豎井和貨梯同一個條件（ch3_freight_ready）。
 LAYOUT_DY = 16
+# 泵室的集水槽範圍（欄，含頭尾；NE-459）。
+SUMP_X0, SUMP_X1 = 40, 61
 
 
 def build_plaza():
@@ -539,7 +541,18 @@ def build_pump():
            support_id='sluice_hall__maintenance_locker', support_x=74, support_dy=17)
     # 卡在上橋欄杆邊的識別證（畫面線 BG-81）：問過護理員（sq9_badge_asked）才出現，撿起（sq9_badge_found）就不見。
     a.prop('common__staff_badge', 50, y=28, dx=4, dy=0, support='wall', react='staff_badge_found')
-    a.features.update(vertical='下槽、乾燥上橋與天花板上的管線廊三層', reward='管線廊上方第 7 列信用點：空中再躍',
+    # 集水槽（NE-459，劇本 C02 第 137～145 行）：下槽中段挖下去三列（x=40～61），排水前整槽是水、排水後只剩槽底一層。
+    # 入口那一側（左）與配電盤那一側（右）都是乾地；上橋（第 29 列）照舊橫跨整座泵室，觸發格與上層路線不動。
+    # 水位與通電由玩法線的「可升降的區域水位」元件接上（LEVEL_VARIETY.md 的 water_zones，旗標 ch3_pump_low、
+    # ch3_wet_branch_isolated）；元件到之前槽是乾的，維修備料靠 ch3_pump_low 才出現。
+    a.clear(SUMP_X0, SUMP_X1, 36, 38)
+    a.block(0, a.w - 1, 39, a.h - 1)   # 槽底下再墊兩列實心（版面高度 42），鏡頭看得到槽底，不會貼著畫面下緣
+    a.prop('sluice_hall__water_level_gauge_tower', 42, y=38, react='sump_gauge')   # 槽裡的水位計塔：頂燈排水前紅、到低線轉綠
+    # 槽壁的兩盞工作燈：水退到低線才亮（劇本第 138 行「下槽照明亮」）；排水前槽裡是水，看不到槽底。
+    for x in (53, 57):
+        a.prop('sluice_hall__orange_flood_lamp', x, y=37, support='wall', react='sump_work_lamp')
+    a.features.update(vertical='集水槽底、下槽乾地、乾燥上橋與天花板上的管線廊四層', reward='管線廊上方第 7 列信用點：空中再躍',
+                      secret='下槽背面工具櫃的維修備料（x=74，水退到低線後）',
                       shortcut='管線廊左端的維修豎井 ↔ 夾層（貨梯接通後）')
     return a
 

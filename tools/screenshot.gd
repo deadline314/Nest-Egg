@@ -1839,6 +1839,8 @@ func _run_spots() -> void:
 	var keep_enemies := parts.size() > 3 and parts[3] == "enemies"
 	var spots: Array = SPOTS.get(level_id, [])
 	GameState.start_new_run(GameState.difficulties[1])
+	for flag: String in _flags:   # --flags=a,b：拍劇情狀態改變之後的樣子（例如排水後的泵室）
+		GameState.set_flag(StringName(flag), true, false)
 	var level := Level.new()
 	level.configure(load("res://data/levels/%s.tres" % level_id))
 	add_child(level)
@@ -2445,6 +2447,7 @@ const SPOTS := {
 	"ch1_rooftop": [["a", 24], ["b", 60]],
 	"ch3_glass_edge": [["a", 14], ["npc", 20], ["b", 30], ["c", 48]],
 	"ch3_office_hall": [["gallery", 30], ["reward", 19]],
+	"ch3_pump": [["sump", 36, 36, [51, 34]]],
 	"ch3_clinic": [["exit", 90], ["storeroom", 100], ["latch", 42, 20, [47, 15]], ["walkway", 49, 14, [49, 12]], ["partition", 92, 20, [95, 15]]],
 	"ch3_showroom": [["latch", 48, 20, [53, 15]], ["loft", 55, 14, [55, 12]]],
 	"ch4_nursing_ward": [["shelf_doc", 50, 12, [52, 10]], ["shelf", 52]],

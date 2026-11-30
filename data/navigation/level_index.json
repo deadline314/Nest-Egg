@@ -255,10 +255,10 @@
 		{
 			"chapter": "ch3_clearwater",
 			"file": "ch3_pump.tres",
-			"height": 40.0,
+			"height": 42.0,
 			"id": "ch3_pump",
 			"layout_path": "res://data/levels/ch3_pump_map.json",
-			"sha256": "f691457e9e07654b420a31ae85916713e50b21cb4b1388a0a01395f3dfb60d25",
+			"sha256": "287298ffd797a410aebaab21df31d7279786bbee97649f41d60ce2df0e474652",
 			"tile_size": 16.0
 		},
 		{

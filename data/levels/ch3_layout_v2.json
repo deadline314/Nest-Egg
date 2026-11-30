@@ -13,7 +13,7 @@
       "capability_targets": {"31,15": {"ability": "air_jump", "flag": "ledger_disk_obtained"}}
     },
     "pump": {
-      "height": 40,
+      "height": 42,
       "legacy_layout": {"revision": 1, "cell_offset": [0, 16], "cells": {}},
       "geometry": {
         "blocks": [[1, 78, 0, 3]],
