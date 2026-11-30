@@ -38,6 +38,12 @@ static func run(s: TestSuite) -> void:
 	var facts := var_to_bytes([GameState.world_flags, Progression.snapshot(), StoryItems.snapshot(), Story.progress_snapshot()])
 	var formal: Dictionary = Story._scenes["ch1_c14_home"]
 	var steps: Array = formal["steps"].duplicate(true)
+	# 只驗廚房那一段（NE-500 之後結尾換到店面的地下室門）：從第二個舞台開始截掉，最後留一個長等待讓舞台停在廚房。
+	for index in range(1, steps.size()):
+		if steps[index]["do"] == "scene":
+			steps = steps.slice(0, index)
+			steps.append({"do": "fade", "to": 1.0, "time": 1.0})
+			break
 	for index in steps.size():
 		if steps[index]["do"] == "say":
 			steps[index] = {"do": "wait", "time": .01}

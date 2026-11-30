@@ -621,6 +621,7 @@ func _test_stages() -> void:
 		check(StageLibrary.validate(StringName(stage_id)).is_empty(), "舞台 %s 通過檢查：%s" % [stage_id, StageLibrary.validate(StringName(stage_id))])
 	_test_stage_lighting_rules()
 	_test_combat_pose_rule()
+	_test_actor_slot_furniture()
 
 
 ## NE-503：有演員的舞台要有環境光與主光，主光和畫裡登記的光源同方向、同顏色；故意改壞要抓得到。
@@ -653,6 +654,27 @@ func _test_stage_lighting_rules() -> void:
 ".join(CutsceneChecker.validate("unlit_stage", scene, _speakers())).contains("環境光"), "過場檢查指出有演員的舞台沒有光")
 	table["ch1_pawnshop_front"] = saved
 	check(StageLibrary.lighting_consistency_problem(&"ch1_pawnshop_front", Vector2(320, 250)).is_empty(), "還原後通過")
+
+
+## NE-503：夾在演員之間的家具（櫃台前緣）和演員用同一組圖層時要被指出；不同組（一前一後）通過。
+func _test_actor_slot_furniture() -> void:
+	var front := {"do": "scene", "id": "ch1_pawnshop_front", "props": {"shop_counter_front": {"visible": true}}}
+	var ok := {"steps": [front, {"do": "actor", "id": "k", "kind": "old_k", "pos": [175, 348], "layer": 0},
+			{"do": "actor", "id": "rin", "kind": "rin", "pos": [320, 348], "layer": 2}]}
+	check(not "
+".join(CutsceneChecker.validate("slot_ok", ok, _speakers())).contains("同一組圖層"), "老 K 在櫃台後（第 0 組）、凜在櫃台前（第 2 組）通過")
+	var clash := {"steps": [front, {"do": "actor", "id": "k", "kind": "old_k", "pos": [175, 348], "layer": 0},
+			{"do": "actor", "id": "rin", "kind": "rin", "pos": [320, 348]}]}
+	check("
+".join(CutsceneChecker.validate("slot_clash", clash, _speakers())).contains("同一組圖層"), "沒指定 layer 的第二個演員落在櫃台那一組，會被指出")
+	var hidden := {"steps": [{"do": "scene", "id": "ch1_pawnshop_front"}, {"do": "actor", "id": "k", "kind": "old_k", "pos": [175, 348]},
+			{"do": "actor", "id": "rin", "kind": "rin", "pos": [320, 348]}]}
+	check(not "
+".join(CutsceneChecker.validate("slot_hidden", hidden, _speakers())).contains("同一組圖層"), "櫃台前緣沒顯示的段落不受影響")
+	var stage := StageLibrary.build(&"ch1_pawnshop_front")
+	var counter := stage.prop_node("shop_counter_front")
+	check(counter != null and counter.get_parent() == stage.actors and counter.z_index == WorldLayers.stage_actor_z(1), "櫃台前緣畫在演員之間（第 1 組）")
+	stage.free()
 
 
 ## NE-503：過場不用戰鬥姿勢（凜的 crouch 是持槍單膝跪）。

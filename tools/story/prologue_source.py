@@ -31,6 +31,9 @@ def done(*flags):
     return [{"kind": "flag", "id": f, "value": True} for f in flags]
 
 
+import shop_staging  # noqa: E402
+
+
 def _p01():
     st = "ch1_pawnshop_front"
     y = legacy.FLOOR[st]
@@ -41,23 +44,8 @@ def _p01():
         # 21:9 遮幅（ST-22）：腳底在對話框頂（y≈232）之上、頭頂在上黑邊（y≈43）之下，人在畫面上約 3 倍。
         # 演員用這個舞台量過的縮放、鏡頭拉遠到 0.88（ST-10）：人在畫面上一樣大，但櫃台回到約 0.65 個身高；
         # 直接把人縮到 2.9 的話櫃台會高到胸口以上。
-        legacy.stage(st, 320, y - 58, 0.88, 1.0),
-        legacy.actor("rin", "rin", 385, y, -1, scale=legacy.actor_scale(st, "rin"), pose="idle"),
-        legacy.actor("k", "old_k", 175, y, 1, scale=legacy.actor_scale(st, "old_k"), speaker="old_k", loop="wipe_hands"),
-        legacy.sfx("pickup", -16),
-        # ST-68 主線樣本（STORY_SPINE.md §1、CUTSCENE_PLAN.md PRO-1）：開場一次講完凜在存什麼錢、為了誰，
-        # 以及她把一成當保費的誤會。晴岸的話原本在工作桌（ch1_p02_talk），移到這裡；目錄上的兩個數字與這裡一致。
-        # 凜走到櫃台翻本子（本子是過場線要補的道具，見 CH01_STAGING_REQUESTS.md）。
-        say("old_k", "帶上門，順手把鞋擦乾。巢蛋當舖可不收雨水喔。"),
-        say("rin", "外面那個門扣又鬆了，我等一下看。"),
-        legacy.move("rin", 300, y, 1.4, True, "walk"),
-        say("old_k", "又在算晴岸那間？上層光是電梯就要換兩趟喔。"),
-        say("rin", "存到27,400了。那間要480,000，下午有太陽，我想讓你搬過去。"),
-        say("old_k", "我在這裡住得好好的，飯也煮得熟。"),
-        say("rin", "你這間連外面有沒有出太陽都看不出來。一成照樣給你，反正死了有保單。"),
-        legacy.wait(0.9),
-        say("old_k", "先把今天過完。後面那批靶等你試，飯我留著。"),
-        legacy.fade(1.0, 0.8),
+        # 走位照 CH01_STAGING_REQUESTS.md（NE-500，shop_staging.prologue_shop）：老 K 在櫃台後擦手、凜進門甩雨、掏本子寫數字、「保單」之後老 K 停手。
+        *shop_staging.prologue_shop(say, legacy.wait, legacy.fade),
     ]
     return {"mode": "animated", "pose_policy": "supported", "budget": 40.0, "steps": legacy.spaced(steps)}
 

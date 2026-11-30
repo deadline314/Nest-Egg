@@ -67,6 +67,10 @@ static func validate(id: StringName) -> PackedStringArray:
 			problems.append("過場場景 %s 第 %d 層不是物件" % [id, index])
 			continue
 		var kind := str(layer.get("kind", ""))
+		if layer.has("actor_slot"):
+			var slot: Variant = layer["actor_slot"]
+			if not (slot is int or slot is float) or float(slot) != floorf(float(slot)) or int(slot) < 0 or int(slot) >= WorldLayers.MAX_STAGE_ACTORS or str(layer.get("depth", "back")) == "front":
+				problems.append("過場場景 %s 第 %d 層的 actor_slot 必須是 0～%d 的整數，而且不能同時是前景（depth front）" % [id, index, WorldLayers.MAX_STAGE_ACTORS - 1])
 		var state_issue := StageLayers.prop_state_problem(layer)
 		if not state_issue.is_empty():
 			problems.append("過場場景 %s 第 %d 層: %s" % [id, index, state_issue])
@@ -362,6 +366,11 @@ class Stage:
 				node.free()
 				return
 			_props[id] = node
+		if node.has_meta(&"actor_slot"):
+			# 夾在演員之間的家具（NE-500）：和演員放在同一層容器，z 用那一組演員的起點，前後由演員的 layer 決定。
+			node.z_index = WorldLayers.stage_actor_z(int(node.get_meta(&"actor_slot")))
+			actors.add_child(node)
+			return
 		(front if str(node.get_meta(&"depth", "back")) == "front" else back).add_child(node)
 
 	func set_prop_state(id: String, state: String) -> bool:

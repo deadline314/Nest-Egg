@@ -123,6 +123,9 @@ LOUNGE_CUP = {
     "scale": 0.024, "source_width": 1254, "filter": "linear", "visible": False,
     "modulate": "#d5b5a1", "depth": "front",
 }
+from shop_staging import shop_front_layers  # noqa: E402  店面的櫃台前緣、地下室門、傘桶、凜的本子（NE-500）
+
+
 # 演員縮放：{舞台: {骨架: 縮放}}。同一個舞台上的人高度大致一致。
 SCALE = {
     # 店面：櫃台約 0.65 個身高。老 K 用 3.6：3.7 在 21:9 黑邊與對話框之間（畫面 43～232）差 2 像素放不下。
@@ -190,6 +193,8 @@ def write_stage(stage_id, scene, top, bottom, rain, glow, extra):
     ]
     if 'modulate' in tone:
         layers[1]["modulate"] = tone['modulate']
+    if stage_id == 'ch1_pawnshop_front':
+        layers[2:2] = [dict(layer) for layer in shop_front_layers()]
     if stage_id == 'ch1_revival_lounge':
         for index, (prop, kind) in enumerate(((LOUNGE_POT, "soup_pot"), (LOUNGE_BOWL, "cup"), (LOUNGE_CUP, "cup")), start=2):
             layers.insert(index, dict(prop, furniture_ref=prop["id"]))
@@ -514,26 +519,9 @@ def build():
     # 傘桶、門與雨聲是過場線要補的舞台需求（CH01_STAGING_REQUESTS.md）。
     st = 'ch1_pawnshop_front'
     y = FLOOR[st]
-    animated('ch1_b_street_in', [
-        stage(st, 320, y - 58, 0.88, 1.0),
-        actor('rin', 'rin', 300, y, 1, scale=actor_scale(st, 'rin'), speaker='rin', pose='idle'),
-        actor('k', 'old_k', 175, y, 1, scale=actor_scale(st, 'old_k'), speaker='old_k', loop='wipe_hands'),
-        move('rin', 455, y, 1.4, True, 'walk'),
-        say('old_k', "帶傘了嗎？"),
-        say('rin', "下面本來就是水。"),
-        say('old_k', "桶裡那些是禾留下的，借了不用還喔。"),
-        face('rin', -1),
-        wait(0.6),
-        say('rin', "我又不是不回來。"),
-        say('old_k', "那也要帶。"),
-        face('rin', 1),
-        say('rin', "飯留著，我回來吃。"),
-        move('rin', 560, y, 1.0, True, 'walk'),
-        {"do": "remove", "id": "rin"},
-        pose('k', 'idle'),
-        wait(1.4),
-        fade(1.0, 0.9),
-    ], budget=20.0)
+    # 走位照 CH01_STAGING_REQUESTS.md（NE-500，shop_staging.umbrella_at_the_door）。
+    import shop_staging
+    animated('ch1_b_street_in', shop_staging.umbrella_at_the_door(say, wait, fade), budget=20.0)
     # 市集口的兩個人（ST-59）：走過時聽見他們聊收帳通知；可以上前說話，回訪、凜死過、打通路障後各有一句新的（一句話用疊在地圖上的對話框）。
     lines_scene('ch1_b_street_chatter', 'bubbles', [
         ('dock_worker', "市集那頭被收帳的封了，菜車只好繞去碼頭。"),
@@ -718,7 +706,7 @@ def build():
         say('old_k', "水燒好了喔，來喝一杯。"),
         wait(1.4),
         fade(1.0, 1.4),
-    ], budget=60.0)
+    ], budget=70.0)  # CUTSCENE_PLAN.md CH1-3「水燒乾了」上限 80 秒；NE-500 加了地下室門與本子的結尾後預估約 63 秒，第一章過場總佔比仍在 8% 內
 
 
 def build_production_source():

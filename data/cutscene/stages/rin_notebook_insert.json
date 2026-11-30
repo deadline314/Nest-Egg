@@ -1,0 +1,13 @@
+{
+ "camera": {"pos": [320, 180], "zoom": 1.0},
+ "layers": [
+  {"kind": "gradient", "top": "#120c08", "bottom": "#2a1c12", "parallax": 0.0},
+  {"kind": "sprite", "id": "notebook_page", "path": "res://art/environment/scene_props/rin_notebook/rin_notebook__page_blank.png",
+   "pos": [64, 36], "scale": 0.4, "filter": "linear", "lighting": "baked",
+   "states": {"amount": {"path": "res://art/environment/scene_props/rin_notebook/rin_notebook__page_27400.png"},
+              "pay": {"path": "res://art/environment/scene_props/rin_notebook/rin_notebook__page_800.png"},
+              "struck": {"path": "res://art/environment/scene_props/rin_notebook/rin_notebook__page_800_struck.png"},
+              "morning": {"path": "res://art/environment/scene_props/rin_notebook/rin_notebook__page_morning.png"}}},
+  {"kind": "glow", "pos": [330, 90], "radius": 300, "color": "#ffd9a0", "intensity": 0.5, "additive": true, "alpha": 0.18}
+ ]
+}
