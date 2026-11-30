@@ -62,36 +62,42 @@
      "t": 0,
      "angle": 0.9,
      "reach": 11,
-     "tilt": 0.35
+     "tilt": 0.35,
+     "stop": true
     },
     {
      "t": 0.4,
      "angle": -2.0,
      "reach": 12,
-     "tilt": -0.4
+     "tilt": -0.4,
+     "stop": true
     },
     {
      "t": 0.55,
      "angle": -0.2,
      "reach": 13.5,
-     "tilt": 0.1
+     "tilt": 0.1,
+     "stop": true
     },
     {
      "t": 0.7,
      "angle": 0.3,
      "reach": 13.5,
-     "tilt": -0.1
+     "tilt": -0.1,
+     "stop": true
     },
     {
      "t": 0.85,
      "angle": 0.6,
-     "reach": 12
+     "reach": 12,
+     "stop": true
     },
     {
      "t": 1,
      "angle": 0.9,
      "reach": 11,
-     "tilt": 0.35
+     "tilt": 0.35,
+     "stop": true
     }
    ],
    "grip": {
@@ -160,37 +166,43 @@
      "t": 0,
      "angle": 0.9,
      "reach": 11,
-     "tilt": 0.35
+     "tilt": 0.35,
+     "stop": true
     },
     {
      "t": 0.4,
      "angle": 1.8,
      "reach": 11,
-     "tilt": 0.4
+     "tilt": 0.4,
+     "stop": true
     },
     {
      "t": 0.55,
      "angle": 0.3,
      "reach": 13.5,
-     "tilt": -0.1
+     "tilt": -0.1,
+     "stop": true
     },
     {
      "t": 0.7,
      "angle": -0.6,
      "reach": 13,
-     "tilt": -0.2
+     "tilt": -0.2,
+     "stop": true
     },
     {
      "t": 0.85,
      "angle": -0.9,
      "reach": 12,
-     "tilt": -0.1
+     "tilt": -0.1,
+     "stop": true
     },
     {
      "t": 1,
      "angle": 0.9,
      "reach": 11,
-     "tilt": 0.35
+     "tilt": 0.35,
+     "stop": true
     }
    ],
    "grip": {
@@ -258,36 +270,42 @@
      "t": 0,
      "angle": 0.9,
      "reach": 11,
-     "tilt": 0.35
+     "tilt": 0.35,
+     "stop": true
     },
     {
      "t": 0.4,
      "angle": -1.8,
      "reach": 12,
-     "tilt": -0.4
+     "tilt": -0.4,
+     "stop": true
     },
     {
      "t": 0.55,
      "angle": -0.4,
      "reach": 13.5,
-     "tilt": 0.1
+     "tilt": 0.1,
+     "stop": true
     },
     {
      "t": 0.7,
      "angle": 0.2,
      "reach": 13.5,
-     "tilt": -0.1
+     "tilt": -0.1,
+     "stop": true
     },
     {
      "t": 0.85,
      "angle": 0.6,
-     "reach": 12
+     "reach": 12,
+     "stop": true
     },
     {
      "t": 1,
      "angle": 0.9,
      "reach": 11,
-     "tilt": 0.35
+     "tilt": 0.35,
+     "stop": true
     }
    ],
    "grip": {

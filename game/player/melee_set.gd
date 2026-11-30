@@ -6,7 +6,7 @@ extends RefCounted
 
 const FIELDS: PackedStringArray = ["windup", "active", "recovery", "cancel_after", "damage", "range", "advance", "move_scale", "stagger", "impact", "knockback", "event", "trail", "sounds",
 		"shape", "height", "arc_degrees", "min_range", "aim_follow", "sweep", "hitstop", "pose", "impact_fx", "guard_cost",
-		"follow", "hits", "body", "path", "grip", "feedback"]  # 最後一行是 NE-277 的完整招式欄位，說明見 MeleeMove
+		"follow", "hits", "body", "path", "grip", "feedback", "feet"]  # 最後一行是 NE-277 的完整招式欄位（feet 是 NE-488 的踏步，選用），說明見 MeleeMove
 ## Broad authoring bounds, preserving every existing attack's balance values.
 const COMBO_WINDOW_MAX := 2.0
 const NUMERIC_LIMITS := {

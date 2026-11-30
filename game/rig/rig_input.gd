@@ -47,6 +47,10 @@ var melee_path_reach := 0.0
 var melee_path_weapon := 0.0
 ## 近戰招式的身體動作：x 骨盆往前、y 骨盆往下（像素）、z 胸口轉角（弧度）；疊加在姿勢上。
 var melee_body := Vector3.ZERO
+## 近戰招式的踏步（NE-488）：兩隻腳相對待機站位的前後位移與抬起高度（骨架座標：x 前腳、y 前腳抬起、z 後腳、w 後腳抬起）；
+## melee_stance 為真時出招期間不播走路循環，腳由待機的固定腳加上這個位移放到地上。
+var melee_feet := Vector4.ZERO
+var melee_stance := false
 ## 後手向前舉盾（鎮暴員）。
 var shield_forward := false
 ## Presentation-only blend for the rear guard arm.

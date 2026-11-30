@@ -9,7 +9,10 @@ extends RefCounted
 ##   body      身體怎麼動：step 出手時骨盆往前移幾像素（踏步）、drop 往下壓幾像素、twist 胸口轉多少（弧度，正的是往前傾）。
 ##   path      武器走的路徑：[{t 招式進度 0～1, angle 握把在肩膀的哪個方向（朝右空間的弧度，0＝正前方、正的往下）,
 ##             reach 握把離肩膀多遠（骨架單位，主角手臂全長約 14）, tilt 武器相對這個方向再轉多少（可省略＝0，順著手臂）}]，
-##             4～6 個關鍵點；手去握武器（前手的掌心追著這條路徑），不是武器跟著手臂。
+##             4～8 個關鍵點；手去握武器（前手的掌心追著這條路徑），不是武器跟著手臂。stop: true 的關鍵點速度歸零（預備的頂點），
+##             其他關鍵點速度連續地穿過去。
+##   feet      踏步（選用）：{front: [開始, 結束, 前後位移], back: [...], settle: 開始收回站姿的進度}；進度 0～1，位移是世界像素（正＝往前），
+##             踏步期間那隻腳抬起來畫一個弧，其餘時間踩地的腳鎖在地面上（身體被前衝帶走也不跟著滑）；settle 之後兩隻腳一步收回待機站位。
 ##   grip      hands 1＝單手、2＝雙手；選用 shaft_side -1＝桿尾、1＝前手前方，避免不相連握區換邊。
 ##   feedback  命中回饋：reaction 敵人的反應輕重（light／heavy，要和 stagger 一致）、low 低頻的悶擊聲、high 高頻的切割或撞擊聲。
 ##
@@ -18,7 +21,7 @@ extends RefCounted
 const FIELDS: PackedStringArray = ["follow", "hits", "body", "path", "grip", "feedback"]
 const REACTIONS: PackedStringArray = ["light", "heavy"]
 const MAX_HITS := 6
-const PATH_KEYS := Vector2i(4, 6)
+const PATH_KEYS := Vector2i(4, 8)
 const BODY_LIMITS := {"step": Vector2(-16.0, 24.0), "drop": Vector2(-4.0, 14.0), "twist": Vector2(-0.8, 0.8)}
 const REACH_LIMITS := Vector2(2.0, 14.0)
 const TILT_LIMIT := PI
@@ -27,6 +30,8 @@ const POSE_KEYS := Vector2i(4, 6)
 const POSE_PREFIX := "rin.melee_"
 const POSES_PATH := "res://art/rigs/action_poses.json"
 const EPSILON := 0.0001
+## 收回站姿那一步在動作進度的這裡踩回地面。
+const SETTLE_END := 0.95
 
 
 ## 跟隨段秒數；沒寫用收招的四成。
@@ -77,24 +82,70 @@ static func body_at(def: Dictionary, progress: float) -> Vector3:
 	return Vector3(step * lead, drop * low, twist * lead)
 
 
-## 武器路徑在這個動作進度的 (握把方向, 握把離肩膀的距離, 武器的傾角)；沒有路徑回傳空陣列。關鍵點之間用 smoothstep 內插。
+## 武器路徑在這個動作進度的 (握把方向, 握把離肩膀的距離, 武器的傾角)；沒有路徑回傳空陣列。
+## 關鍵點之間用速度連續的三次曲線（KeyCurve）：起點、終點與寫了 stop 的關鍵點（預備的頂點）停住，其餘直接穿過去（揮過接觸點不減速）。
+## 每一招的曲線資料只整理一次，存在招式字典的 _path_curve（資料換了新的字典就重整）。
 static func path_at(def: Dictionary, progress: float) -> PackedFloat32Array:
 	var path: Variant = def.get("path")
 	if not path is Array or (path as Array).size() < 2 or progress < 0.0:
 		return PackedFloat32Array()
-	var keys: Array = path
-	var first: Dictionary = keys[0]
-	if progress <= float(first["t"]):
-		return PackedFloat32Array([float(first["angle"]), float(first["reach"]), float(first.get("tilt", 0.0))])
-	for i in range(keys.size() - 1):
-		var a: Dictionary = keys[i]
-		var b: Dictionary = keys[i + 1]
-		if progress <= float(b["t"]):
-			var w := smoothstep(0.0, 1.0, (progress - float(a["t"])) / maxf(EPSILON, float(b["t"]) - float(a["t"])))
-			return PackedFloat32Array([lerpf(float(a["angle"]), float(b["angle"]), w), lerpf(float(a["reach"]), float(b["reach"]), w),
-					lerpf(float(a.get("tilt", 0.0)), float(b.get("tilt", 0.0)), w)])
-	var last: Dictionary = keys[keys.size() - 1]
-	return PackedFloat32Array([float(last["angle"]), float(last["reach"]), float(last.get("tilt", 0.0))])
+	var curve: Array = def.get("_path_curve", [])
+	if curve.is_empty() or not is_same(curve[0], path):
+		curve = _path_curve(path)
+		def["_path_curve"] = curve
+	return PackedFloat32Array([KeyCurve.sample(curve[1], curve[2], curve[5], progress), KeyCurve.sample(curve[1], curve[3], curve[5], progress),
+			KeyCurve.sample(curve[1], curve[4], curve[5], progress)])
+
+
+static func _path_curve(keys: Array) -> Array:
+	var times := PackedFloat64Array()
+	var angles := PackedFloat64Array()
+	var reaches := PackedFloat64Array()
+	var tilts := PackedFloat64Array()
+	var stops := PackedByteArray()
+	for key: Dictionary in keys:
+		times.append(float(key["t"]))
+		angles.append(float(key["angle"]))
+		reaches.append(float(key["reach"]))
+		tilts.append(float(key.get("tilt", 0.0)))
+		stops.append(1 if bool(key.get("stop", false)) else 0)
+	return [keys, times, angles, reaches, tilts, stops]
+
+
+## 這一招到這個進度時兩隻腳各自踏出了多少（世界像素，從招式開始算）與抬起的高度：(前腳位移, 前腳抬起, 後腳位移, 後腳抬起)。
+static func feet_at(def: Dictionary, progress: float) -> Vector4:
+	var feet: Variant = def.get("feet")
+	if not feet is Dictionary or progress < 0.0:
+		return Vector4.ZERO
+	var front := _step_at((feet as Dictionary).get("front"), progress)
+	var back := _step_at((feet as Dictionary).get("back"), progress)
+	return Vector4(front.x, front.y, back.x, back.y)
+
+
+## 收回站姿的權重（0＝還在招式的腳位，1＝回到待機站位）；沒寫 feet 時是 1（腳一直在待機站位）。
+static func feet_settle(def: Dictionary, progress: float) -> float:
+	var feet: Variant = def.get("feet")
+	if not feet is Dictionary or progress < 0.0:
+		return 1.0
+	var from := float((feet as Dictionary).get("settle", 0.85))
+	# 在收招最後一兩格之前就踩回地面：收招的最後一格進度不一定到 1，腳還抬著就直接換回待機會單格跳。
+	return smoothstep(from, maxf(from + 0.01, SETTLE_END), progress)
+
+
+## 一步：[開始, 結束, 位移]；回傳 (目前位移, 抬起高度)。抬起高度是位移的一半、在 2～3 像素之間（再短的一步也要離地，不然看起來是滑過去）。
+static func _step_at(step: Variant, progress: float) -> Vector2:
+	if not step is Array or (step as Array).size() != 3:
+		return Vector2.ZERO
+	var u := smoothstep(float(step[0]), float(step[1]), progress)
+	var dx := float(step[2])
+	return Vector2(dx * u, (clampf(absf(dx) * 0.5, 2.0, 3.0) if dx != 0.0 else 0.0) * step_arc(u))
+
+
+## 腳抬起的形狀（0～1）：離地快（前半段用正弦的平方根，腳先離地再往前），落地柔（後半段用正弦，最後幾格高度與水平一起慢下來），
+## 不會像滑過去，也不會在最後一格砸到地上。
+static func step_arc(u: float) -> float:
+	var s := sin(PI * clampf(u, 0.0, 1.0))
+	return sqrt(maxf(0.0, s)) if u < 0.5 else s
 
 
 static func hands(def: Dictionary) -> int:
@@ -149,6 +200,8 @@ static func problems(raw: Dictionary, source: String) -> PackedStringArray:
 		errors.append_array(_body_problems(raw.body, source + "/body"))
 	if raw.has("path"):
 		errors.append_array(_path_problems(raw.path, source + "/path"))
+	if raw.has("feet"):
+		errors.append_array(_feet_problems(raw.feet, source + "/feet"))
 	if raw.has("grip"):
 		var grip: Variant = raw.grip
 		if not grip is Dictionary or not _number((grip as Dictionary).get("hands")) or int(grip.hands) not in [1, 2] or float(grip.hands) != floorf(float(grip.hands)):
@@ -236,7 +289,7 @@ static func _path_problems(value: Variant, source: String) -> PackedStringArray:
 			errors.append(where + " needs numeric t, angle and reach")
 			continue
 		for field: Variant in key:
-			if field not in ["t", "angle", "reach", "tilt"]:
+			if field not in ["t", "angle", "reach", "tilt", "stop"]:
 				errors.append("%s/%s unknown field" % [where, field])
 		if float(key.t) <= previous or float(key.t) < 0.0 or float(key.t) > 1.0:
 			errors.append(where + "/t must increase within 0–1")
@@ -247,8 +300,27 @@ static func _path_problems(value: Variant, source: String) -> PackedStringArray:
 			errors.append(where + "/reach must be within %s (the arm is about 14 rig units long)" % REACH_LIMITS)
 		if key.has("tilt") and (not _number(key.tilt) or absf(float(key.tilt)) > TILT_LIMIT):
 			errors.append(where + "/tilt must be a number within ±π")
+		if key.has("stop") and not key.stop is bool:
+			errors.append(where + "/stop must be true or false")
 	if errors.is_empty() and (absf(float(value[0].t)) > EPSILON or absf(float(value[-1].t) - 1.0) > EPSILON):
 		errors.append(source + " must start at t 0 and end at t 1")
+	return errors
+
+
+static func _feet_problems(value: Variant, source: String) -> PackedStringArray:
+	var errors := PackedStringArray()
+	if not value is Dictionary:
+		return PackedStringArray([source + " must be an object"])
+	for key: Variant in value:
+		if key == "settle":
+			if not _number(value.settle) or float(value.settle) < 0.0 or float(value.settle) > 1.0:
+				errors.append(source + "/settle must be within 0–1")
+		elif key in ["front", "back"]:
+			var step: Variant = value[key]
+			if not step is Array or (step as Array).size() != 3 or not (_number(step[0]) and _number(step[1]) and _number(step[2])) 					or float(step[0]) < 0.0 or float(step[1]) > 1.0 or float(step[0]) >= float(step[1]) or absf(float(step[2])) > 24.0:
+				errors.append("%s/%s must be [from, to, dx] with 0 ≤ from < to ≤ 1 and |dx| ≤ 24" % [source, key])
+		else:
+			errors.append("%s/%s unknown field" % [source, key])
 	return errors
 
 

@@ -105,7 +105,9 @@ func is_swinging() -> bool:
 func pose_progress() -> float:
 	match phase:
 		Phase.WINDUP:
-			return clampf(time / maxf(0.001, float(attack["windup"])), 0.0, 1.0) * POSE_ACTIVE_FROM
+			# 前搖的最後一格還差一個物理影格才進出招（出招段的時間從 0 開始），分母多算一格，
+			# 動作進度才不會在前搖最後一格就到 0.4、出招第一格又停在 0.4（揮得最快的那一格卡住，NE-488）。只影響畫面。
+			return clampf(time / (maxf(0.001, float(attack["windup"])) + 1.0 / Engine.physics_ticks_per_second), 0.0, 1.0) * POSE_ACTIVE_FROM
 		Phase.ACTIVE:
 			var active := maxf(0.001, float(attack["active"]))
 			if hold_mode == "sustain" and time > active:
