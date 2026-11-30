@@ -8,6 +8,9 @@ extends CanvasLayer
 const WEAPON_BAR_BOTTOM := 348.0
 const ITEMS_ABOVE_BAR := 16.0
 const TOAST_TIME := 2.2
+## 公告橫幅（區域挑戰、檢查點、警告）平常的位置；通訊框同時在畫面上而且會疊到時，橫幅排到通訊框下方（NE-505）。
+const TOAST_HOME := Vector2(220, 112)
+const TOAST_BELOW_RADIO_GAP := 4.0
 const CONTROLS_HINT_TIME := 5.0
 const HUD_TEXT := {
 	"zh": {
@@ -171,7 +174,7 @@ func _ready() -> void:
 	root.add_child(boss_bar)
 
 	toast_banner = UiBanner.new()
-	toast_banner.position = Vector2(220, 112)
+	toast_banner.position = TOAST_HOME
 	toast_banner.center_x = 320.0
 	root.add_child(toast_banner)
 
@@ -516,7 +519,18 @@ func show_toast(text: String) -> void:
 	if kind == UiBanner.Kind.ITEM:
 		_show_pickup_notice(text)
 		return
+	_place_toast()
 	toast_banner.show_text(text, kind, TOAST_TIME)
+
+
+## 通訊框在畫面中上方時，公告橫幅不疊上去：排到通訊框下方，兩段字都讀得到（通訊框也會避開已經亮著的橫幅）。
+func _place_toast() -> void:
+	var radio := DialogueLayer.radio_rect()
+	var height := maxf(toast_banner.size.y, toast_banner.get_combined_minimum_size().y)
+	var y := TOAST_HOME.y
+	if radio.has_area() and radio.position.y < TOAST_HOME.y + height and radio.end.y + TOAST_BELOW_RADIO_GAP > TOAST_HOME.y:
+		y = radio.end.y + TOAST_BELOW_RADIO_GAP
+	toast_banner.position.y = y
 
 
 func _show_pickup_notice(text: String) -> void:

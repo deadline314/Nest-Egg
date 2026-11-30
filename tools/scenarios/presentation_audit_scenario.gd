@@ -101,6 +101,15 @@ func run() -> void:
 			await _accessory_lineups()
 			await finish()
 			return
+		if arg.begins_with("--part=radio-banner"):
+			# --part=radio-banner[@before]：通訊說到一半時區域挑戰完成，拍通訊框與橫幅（NE-505）；before 把橫幅釘回舊的固定位置重現修前。
+			Story.auto_skip = true
+			GameState.pending_portal = &"street_home"
+			await _open(STREET)
+			await wait(4.0)
+			await _radio_banner(arg.get_slice("@", 1) if arg.contains("@") else "after")
+			await finish()
+			return
 		if arg.begins_with("--part=audit21@"):
 			# --part=audit21@<計畫 JSON 的絕對路徑>：總檢第 21 項第二輪，照計畫逐段播過場，在指定的步驟拍一張。
 			Story.auto_skip = false
@@ -517,6 +526,19 @@ func _npc_shot(level_path: String, npc_id: StringName) -> void:
 
 ## 總檢第 21 項第二輪：計畫是 [{id, shots: [{at, when}]}]。when＝during：第 at 步正在顯示（台詞打完字）時拍；
 ## after：第 at 步做完時拍（伸手到位、坐下之後）。台詞自動往下、選項選第一個；加速播放，拍照時印出鏡頭與在場演員在畫面上的位置。
+func _radio_banner(tag: String) -> void:
+	Story.auto_skip = false
+	Story._scenes["audit_radio_banner"] = {"mode": "radio", "lines": [{"speaker": "mei", "text": "貨箱上面那條走道還在，往右走就是倉庫的側門。"}]}
+	Story.play(&"audit_radio_banner", false)
+	await wait(0.8)
+	level.hud.show_toast("挑戰完成：不被發現，走到吊著的貨箱上方（+30 信用點）")
+	if tag == "before":
+		level.hud.toast_banner.position.y = Hud.TOAST_HOME.y
+	await wait(0.6)
+	capture("radio-banner-%s" % tag)
+	Story._scenes.erase("audit_radio_banner")
+
+
 func _audit21(plan_path: String) -> void:
 	var plan: Variant = JSON.parse_string(FileAccess.get_file_as_string(plan_path))
 	if not plan is Array:
