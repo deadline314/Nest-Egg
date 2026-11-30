@@ -58,7 +58,7 @@ const DEFAULT_MOTION := {
 	"inertia": {"gain": 0.0, "ref_accel": 1600.0, "stiffness": 90.0, "damping": 11.0, "max": 0.3},
 	## squat：沒有單膝跪時（空手、近戰）的雙腳蹲姿另外指定的值，沒寫的沿用 crouch 自己的：
 	##   {"chest": 上身前傾, "hip_drop": 骨盆下降, "legs": [四個角度], "arms": [前上臂, 前前臂, 後上臂, 後前臂]（空手時手臂放在膝上的角度）}。
-	"crouch": {"hip_drop": 8.0, "hip": 0.0, "chest": 0.18, "legs": [-1.25, 2.05, -0.55, 1.85], "feet": [], "kneel": {}, "squat": {}},
+	"crouch": {"hip_drop": 8.0, "hip": 0.0, "chest": 0.18, "legs": [-1.25, 2.05, -0.55, 1.85], "feet": [], "kneel": {}, "squat": {}, "walk": {}},
 	# 空手時手臂怎麼垂、怎麼擺：hang＝[前上臂, 前前臂, 後上臂, 後前臂]（弧度；負的往前）。前手垂在身側、後手略往前，
 	# 兩隻手臂的角度不能一樣，否則站著時會並排在同一側，看起來像一邊長了兩隻手。swing＝滿速時上臂前後擺的幅度，停下來就不擺。
 	"arms": {"hang": [0.02, -0.18, -0.2, -0.28], "swing": 0.38},
@@ -441,7 +441,6 @@ func update(delta: float, input: RigInput) -> void:
 	_forward_kinematics()
 	_feet_placed = false
 	_post_pose(delta, input)
-	_kneel(delta, input)
 	var floor_pose := input.on_floor and not input.dead and not input.dashing
 	var ground_idle := bool(_motion["grounding"])
 	# A braced guard uses the same planted targets when still and the normal stance/swing cycle when moving.
@@ -457,6 +456,9 @@ func update(delta: float, input: RigInput) -> void:
 			_plant_feet(delta)
 			if _idle_pin_w > 0.01:
 				_pin_feet()
+	# 跪姿在步態與固定腳之後套用（NE-534）：從這一格腳的實際位置與身體高度依權重內插到跪姿，
+	# 蹲著起步、停下時不會一格跳回步態算出的身體高度。
+	_kneel(delta, input)
 	if input.dead:
 		_rest_corpse()
 	if not _dash_sole.is_empty():
@@ -590,7 +592,15 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 			var squat_legs: Variant = squat.get("legs")
 			if squat_legs is Array and (squat_legs as Array).size() >= 4:
 				_set_legs_from(pose, squat_legs)
-		if input.crouch_walking and _has_grounded_gait():
+		var crouch_walk: Dictionary = crouch.get("walk", {})
+		if input.crouch_walking and _has_grounded_gait() and not crouch_walk.is_empty():
+			_crouch_walk(delta, pose, crouch_walk, v, speed_ratio)
+		elif not crouch_walk.is_empty() and _gait_w > 0.0:
+			# 蹲著停下：步態淡出的這幾格仍用等高參考（步幅跟著縮），身體高度不跳回由腳反推的高度。
+			_gait_level = true
+			_gait_level_w = 1.0
+			_gait_bob = 0.0
+		elif input.crouch_walking and _has_grounded_gait():
 			# A short planted stride stays below the standing pose and avoids sliding the locked kneel.
 			pose[&"_hip_y"] += 3.0
 			var stride := maxf(8.0, float(move["stride"]) * 0.5)
@@ -694,6 +704,28 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 		# 舉盾時收下巴，視線從前臂上緣看出去。
 		pose[&"head"] = float(pose[&"head"]) + _brace_head * smoothstep(0.0, 1.0, input.shield_pose_weight)
 	return pose
+
+
+## 低姿前進（NE-534，動作資料 crouch.walk）：膝蓋彎著、重心壓低但不坐到腳跟、上身略前傾、小步、腳掌貼地。
+## 身體高度＝等高參考（腿剛好搆得到步幅的高度）＋由步態相位算出的小起伏（每步一次，最高在支撐腳經過身體下方），
+## 不由腳的 IK 反推（反推會讓骨盆每步一頓一頓）。欄位：hip_drop 骨盆比站姿低幾像素、chest 上身前傾、stride 步長、
+## duty 踩地比例、lift 抬腳高度、bob 起伏（像素）。沒寫 walk 的角色照舊。
+func _crouch_walk(delta: float, pose: Dictionary, walk: Dictionary, v: Vector2, speed_ratio: float) -> void:
+	pose[&"_hip_y"] = _finite_or(walk.get("hip_drop"), pose[&"_hip_y"])
+	pose[&"chest"] = _finite_or(walk.get("chest"), pose[&"chest"])
+	var stride := maxf(8.0, _finite_or(walk.get("stride"), 40.0))
+	_phase += v.x * TAU / stride * delta
+	_gait_on = true
+	_gait_duty = clampf(_finite_or(walk.get("duty"), 0.6), 0.3, 0.8)
+	_gait_amp = minf(stride * _gait_duty * 0.5, _leg_length * 0.75)
+	_gait_lift = maxf(0.0, _finite_or(walk.get("lift"), 2.0))
+	_gait_reach = clampf(float((_motion["move"] as Dictionary)["reach"]), 0.7, 1.0)
+	_gait_speed_ratio = speed_ratio
+	_cycle = fposmod(_phase / TAU, 1.0)
+	_gait_level = true
+	_gait_level_w = 1.0
+	# 每步一個起伏（兩步一個週期）：支撐腳經過身體下方時最高，雙腳著地時最低。
+	_gait_bob = maxf(0.0, _finite_or(walk.get("bob"), 0.0)) * 0.5 * (1.0 - cos(TAU * 2.0 * (_cycle - _gait_duty * 0.5)))
 
 
 ## 死亡姿勢（每個角色自己的死法）：fold＝先把腿折起來的程度（0＝直接倒，1＝先跪下／癱坐），rotation＝身體倒下的角度（負＝向後、正＝向前），
@@ -981,8 +1013,11 @@ func _kneel(delta: float, input: RigInput) -> void:
 	var thigh := _rig.rest(&"leg_back_lower").length()
 	var back_thigh := float(kneel.get("back_thigh", 0.0))
 	var hip_y := -float(kneel.get("knee_radius", 0.0)) - thigh * cos(back_thigh)
-	_ground_shift = lerpf(_ground_shift, hip_y - _rig.rest(&"leg_back_upper").y - _rig.rest(&"hip").y - _hip_offset.y, _kneel_w)
-	_apply_body()
+	# 只平移骨盆（保留這一格步態或固定腳算好的腿），身體高度依權重內插到跪姿的高度（權重緩入緩出，起步與停下不一格衝出去）。
+	var w := smoothstep(0.0, 1.0, _kneel_w)
+	var shift := lerpf(_ground_shift, hip_y - _rig.rest(&"leg_back_upper").y - _rig.rest(&"hip").y - _hip_offset.y, w)
+	_rig.bone(&"hip").position.y += shift - _ground_shift
+	_ground_shift = shift
 	_forward_kinematics()
 	var before: Array[float] = []
 	for bone_name in bones:
@@ -993,11 +1028,12 @@ func _kneel(delta: float, input: RigInput) -> void:
 	var hip: Vector2 = _global_pos[&"leg_front_upper"]
 	_reach_leg(&"leg_front_upper", &"leg_front_lower", &"foot_front", Vector2(hip.x + float(kneel.get("front_foot_x", 1.0)) * thigh, _ground_y), 0.0)
 	for i in bones.size():
-		_rig.bone(bones[i]).rotation = lerp_angle(before[i], _rig.bone(bones[i]).rotation, _kneel_w)
+		_rig.bone(bones[i]).rotation = lerp_angle(before[i], _rig.bone(bones[i]).rotation, w)
 	_forward_kinematics()
 	# 跪下與起身的途中兩個姿勢各佔一部分，腳可能陷進地面或懸空：把最低的那隻腳放回地面（跪到位時前腳本來就在地上，這裡是 0）。
 	# 只移骨盆：_apply_body 會把腿的角度換回姿勢資料的值。
-	var lift := _ground_y - _lowest_foot_y()
+	# 補償量也乘上權重：剛開始跪下（或剛起步）時腳還在步態裡滾動，一次貼回地面會讓骨盆一格彈起來（NE-534）。
+	var lift := (_ground_y - _lowest_foot_y()) * w
 	_ground_shift += lift
 	_rig.bone(&"hip").position.y += lift
 	_forward_kinematics()

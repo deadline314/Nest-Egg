@@ -32,16 +32,20 @@ const SMOOTH_FRAMES := 5
 ##   foot_spread_l 一個週期裡兩腳前後分開的最大距離（以 L 計；太小就是併腳碎步）
 ##   back_lean     上身往後仰的最大角度（度，胸口到頭相對垂直線；負值是前傾）
 ##   samples    取樣格數
-static func measure(rig: CharacterRig, speed: float, run_speed: float) -> Dictionary:
+## crouch 為真時量蹲走（NE-534）；kneel 為真時停下來是單膝跪（持槍），和遊戲的輸入一致。
+static func measure(rig: CharacterRig, speed: float, run_speed: float, crouch := false, kneel := false) -> Dictionary:
 	var input := RigInput.new()
 	input.facing = 1
 	input.on_floor = true
+	input.crouching = crouch
+	input.crouch_uses_kneel = kneel
 	input.aim_dir = Vector2.RIGHT
 	input.two_handed = false
 	input.run_speed = run_speed
 	for i in int(0.6 / DT):
 		rig.animate(DT, input)  # 先站穩
 	input.velocity = Vector2(speed, 0.0)
+	input.crouch_walking = crouch and speed >= 4.0
 	for i in int(WARMUP / DT):
 		rig.animate(DT, input)
 	var animator := rig.animator
@@ -106,6 +110,39 @@ static func measure(rig: CharacterRig, speed: float, run_speed: float) -> Dictio
 	result["foot_spread_l"] = spread / maxf(0.001, leg)
 	result["back_lean"] = back_lean if back_lean > -INF else 0.0
 	return result
+
+
+## 蹲著起步與停下（NE-534）：蹲著站穩 → 以 speed 蹲走 → 停下，回傳骨盆高度單格最大變化 step 與二階差分最大值 jerk（像素），
+## 以及停下後第一段的最大上升 bump（骨盆先往上彈再往下就是「頓」）。kneel 為真時停下來是單膝跪（持槍）。
+static func crouch_handoff(rig: CharacterRig, speed: float, run_speed: float, kneel: bool) -> Dictionary:
+	var input := RigInput.new()
+	input.facing = 1
+	input.on_floor = true
+	input.aim_dir = Vector2.RIGHT
+	input.two_handed = false
+	input.run_speed = run_speed
+	input.crouching = true
+	input.crouch_uses_kneel = kneel
+	var hips := PackedFloat32Array()
+	var stop_at := 0
+	for phase in 3:
+		input.velocity = Vector2(speed if phase == 1 else 0.0, 0.0)
+		input.crouch_walking = phase == 1
+		if phase == 2:
+			stop_at = hips.size()
+		for i in int((0.8 if phase == 0 else 1.2) / DT):
+			rig.animate(DT, input)
+			hips.append(rig.animator.ground_level() - rig.animator.bone_pos(&"hip").y)
+	var step := 0.0
+	var jerk := 0.0
+	var start := int(0.6 / DT)  # 蹲下本身不算，從蹲穩之後算
+	for i in range(start, hips.size()):
+		step = maxf(step, absf(hips[i] - hips[i - 1]))
+		jerk = maxf(jerk, absf(hips[i] - 2.0 * hips[i - 1] + hips[i - 2]))
+	var bump := 0.0
+	for i in range(stop_at, mini(hips.size(), stop_at + 12)):
+		bump = maxf(bump, hips[i] - hips[stop_at - 1])
+	return {"step": step, "jerk": jerk, "bump": bump}
 
 
 static func _peak_to_peak(values: PackedFloat32Array) -> float:
