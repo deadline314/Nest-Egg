@@ -1641,6 +1641,23 @@ func _test_umbrella_handling() -> void:
 	]}
 	check("
 ".join(CutsceneChecker.validate("canopy_grip", gripped, speakers)).contains("不在傘桿"), "握在傘面上被抓到")
+	# NE-531／NE-503：遠側的手握點落在自己的軀幹（含骨盆、外套）裡會被身體擋住；放到身體前緣外就看得到。
+	var holder := Node2D.new()
+	runner.add_child(holder)
+	var egret := CutsceneActor.new()
+	egret.setup(&"egret", "egret", "", 2.0, "")
+	egret.position = Vector2(253, 292)
+	holder.add_child(egret)
+	await frames(2)
+	var hidden_ok := false
+	for i in 30:
+		egret.rig.place_hand(&"back", holder.to_global(Vector2(259, 232)), PI / 2, 1.0)
+		hidden_ok = not PropHandling.hand_hidden_problem("test_umbrella", egret, &"back", holder).is_empty()
+		await frames(1)
+	# 握在身體前緣外的正面情境由上面兩段電話亭的實際播放驗證（握點已移到身體外）。
+	check(hidden_ok, "遠側的手握在自己腰側（被骨盆與外套擋住）會被指出")
+	check(PropHandling.hand_hidden_problem("test_umbrella", egret, &"front", holder).is_empty(), "近側的手畫在身體前面，不檢查")
+	holder.queue_free()
 
 
 ## 實際播放：每一格量所有有拿法規則的道具（被拿著時傘面對頭頂）。
@@ -1667,6 +1684,8 @@ func _sample_umbrellas(id: StringName, scene: Dictionary) -> void:
 				continue
 			sampled += 1
 			var issue := PropHandling.held_problem(layer, sprite, actor, actor.get_parent() as Node2D)
+			if issue.is_empty():
+				issue = PropHandling.hand_hidden_problem(str(layer.get("id", "")), actor, player._stage.prop_holder_hand(str(layer.get("id", ""))), actor.get_parent() as Node2D)
 			if worst.is_empty() and not issue.is_empty():
 				worst = "第 %d 步：%s" % [player.steps_run, issue]
 	Engine.time_scale = previous_scale

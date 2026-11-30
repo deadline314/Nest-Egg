@@ -236,7 +236,8 @@ def write_stage(stage_id, scene, top, bottom, rain, glow, extra):
     data = {"camera": {"pos": [320, 180], "zoom": 1.0}, "floor": FLOOR[stage_id], "layers": layers}
     if furniture:
         data["furniture"] = furniture
-    with open(os.path.join(STAGE_DIR, f'{stage_id}.json'), 'w') as f:
+    # 舞台檔一律 UTF-8（Windows 預設編碼會寫成 cp950，NE-500 曾因此把中文的 support 寫壞）。
+    with open(os.path.join(STAGE_DIR, f'{stage_id}.json'), 'w', encoding='utf-8', newline='\n') as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write('\n')
 

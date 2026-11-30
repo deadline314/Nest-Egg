@@ -7,6 +7,8 @@ extends RefCounted
 const PATH := "res://data/cutscene/prop_handling.json"
 ## 傘緣最低可以到頭頂往下頭高的這個比例（約到耳朵上緣）：側面看頭在傘下；再低就是傘面蓋住臉。
 const RIM_DROP := 0.3
+## 握點離軀幹外框至少這麼多才算露在身體外（舞台像素）。
+const HIDDEN_MARGIN := 1.5
 
 static var _rules: Dictionary = {}
 static var _loaded := false
@@ -80,6 +82,37 @@ static func held_problem(layer: Dictionary, sprite: Node2D, actor: CutsceneActor
 	if half > 0.0 and absf(rim.x - center) > half:
 		return "「%s」的傘面中心在 x=%.1f，%s 的頭在 x=%.1f：傘沒有撐在頭上" % [name, rim.x, actor.name, center]
 	return ""
+
+
+## 遠側的手（back）畫在身體後面：握點落在自己軀幹的外框裡，手就被身體整個擋住，看不出有人拿著（NE-531／NE-503）。
+## 近側的手畫在身體前面，不受影響。回傳空字串代表看得到。
+static func hand_hidden_problem(name: String, actor: CutsceneActor, hand: StringName, holder: Node2D) -> String:
+	if hand != &"back" or actor == null or actor.rig == null:
+		return ""
+	var body := body_span(actor, holder)
+	if not body.has_area():
+		return ""
+	var contact := holder.to_local(actor.hand_contact_global(&"back"))
+	if body.grow(-HIDDEN_MARGIN).has_point(contact):
+		return "「%s」握在 %s 遠側的手，握點 (%.1f, %.1f) 在自己的軀幹 x %.1f～%.1f 裡面：手被身體擋住，看不出有人拿著；握點往前移到身體外" % [name, actor.actor_id, contact.x, contact.y, body.position.x, body.end.x]
+	return ""
+
+
+## 演員軀幹（torso、chest、jacket、pelvis 開頭、不含衣襬與領口的可見零件）在 holder 座標的外框；手垂在腰側時擋住它的是骨盆與外套。
+static func body_span(actor: CutsceneActor, holder: Node2D) -> Rect2:
+	var parts: Variant = actor.rig.get("_parts")
+	var box := Rect2()
+	var first := true
+	for part: Variant in parts if parts is Array else []:
+		if not part is Node2D or not (part as Node2D).is_visible_in_tree():
+			continue
+		var part_name := String((part as Node2D).name)
+		if not (part_name.begins_with("torso") or part_name.begins_with("chest") or part_name.begins_with("jacket") or part_name.begins_with("pelvis")) or part_name.contains("hem") or part_name.contains("collar"):
+			continue
+		for point in CutsceneSeat._points(part as Node2D, holder):
+			box = Rect2(point, Vector2.ZERO) if first else box.expand(point)
+			first = false
+	return box
 
 
 ## 演員頭部（名稱含 head 的可見零件）在 holder 座標的外框。
