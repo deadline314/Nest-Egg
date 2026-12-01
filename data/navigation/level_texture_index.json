@@ -4211,7 +4211,7 @@
 		"res://data/levels/ch4_revival_lounge.tres": {
 			"layout": "res://data/levels/ch4_revival_lounge_map.json",
 			"level_sha256": "925367361f2f22ef11738b83b4df97c05eab309794727730af421d79ac3dc616",
-			"layout_sha256": "192720cf5895bf37ab04096582254cfa3774009221d665fb80b61c8b54a8a9c1",
+			"layout_sha256": "0e34d78a0b5159dcebe25c8484ac2be1e14fd03cca54fc4e3d19d9198f017a6c",
 			"paths": {
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__booth_sofa.png": true,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__booth_sofa_n.png": false,

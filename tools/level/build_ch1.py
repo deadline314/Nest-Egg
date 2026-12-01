@@ -1527,6 +1527,9 @@ def write_theme(area, theme_key):
            f'extra_prop_dirs = PackedStringArray({dirs})']
     if getattr(area, 'daytime', False):
         res.append('daytime = true')   # 白天的室外：遠方巨塔用白天的樣子（NE-462）
+    if getattr(area, 'facade_ambient', None):
+        r, g, b, a = area.facade_ambient
+        res.append(f'facade_ambient = Color({r}, {g}, {b}, {a})')   # 很暗的室外：立面自己的冷色環境光（NE-462）
     path = os.path.join(THEME_DIR, f'{PREFIX}_{area.id}.tres')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write(w.render(res))

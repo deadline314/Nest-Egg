@@ -85,6 +85,13 @@ func setup(layout: LevelLayout, p_seed := 1, theme: EnvironmentTheme = null) -> 
 		add_child(glow)
 		glow.build_chunks(Rect2(Vector2.ZERO, size))
 		_glow = glow
+	if not _col_modules.is_empty() and theme != null and theme.facade_ambient.a > 0.0:
+		var ambient := _FacadeAmbient.new()
+		ambient.name = "FacadeAmbient"
+		ambient.walls = self
+		ambient.set_ambient(theme.facade_ambient)
+		add_child(ambient)
+		ambient.build_chunks(Rect2(Vector2.ZERO, size))
 	if not interior_rects.is_empty():
 		var inside := _InteriorBacks.new()
 		inside.name = "InteriorBacks"
@@ -225,6 +232,47 @@ class _FacadeGlow:
 				var glow := walls._optional(FacadeData.glow_path(str(module["path"])))
 				if glow != null:
 					canvas.draw_texture_rect(glow, area, false, LightKit.glow(Color.WHITE, 1.25))
+
+
+## 立面自己的環境光（主題的 facade_ambient，NE-462）：同一張立面模組以自發光、低強度再畫一次。
+class _FacadeAmbient:
+	extends ChunkedDrawer
+
+	## 加在已經受光的立面上（相加、不受場景光）：暗處照立面本身的明暗亮起來；
+	## 每個像素先壓到 CAP 以下，畫在立面上的燈與亮窗不會被加到過曝（亮窗另有自發光層）。
+	const CAP := 0.3
+	const SHADER := """shader_type canvas_item;
+render_mode blend_add, unshaded;
+uniform float cap = 0.3;
+uniform vec3 tint = vec3(0.0);
+void fragment() {
+	vec4 t = texture(TEXTURE, UV);
+	COLOR = vec4(min(t.rgb, vec3(cap)) * tint, t.a);
+}
+"""
+	static var _shader: Shader
+
+	var walls: BackWall
+
+	func _init() -> void:
+		if _shader == null:
+			_shader = Shader.new()
+			_shader.code = SHADER
+		var material := ShaderMaterial.new()
+		material.shader = _shader
+		material.set_shader_parameter(&"cap", CAP)
+		chunk_material = material
+
+	## 主題的 facade_ambient：顏色 × alpha 的強度。
+	func set_ambient(ambient: Color) -> void:
+		(chunk_material as ShaderMaterial).set_shader_parameter(&"tint", Vector3(ambient.r, ambient.g, ambient.b) * ambient.a)
+
+	func _draw_chunk(canvas: CanvasItem, rect: Rect2) -> void:
+		for modules: Array in walls._col_modules:
+			for module: Dictionary in modules:
+				var area: Rect2 = module["rect"]
+				if area.intersects(rect):
+					canvas.draw_texture_rect(walls._lit(str(module["path"]), Vector2i(area.size) * 4), area, false)
 
 
 ## 挖進地形裡的房間的室內牆：區段的室內貼圖（沒有就用室內牆的顏色加接縫），上緣一條陰影（天花板壓下來）。
