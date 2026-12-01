@@ -296,6 +296,21 @@ func _test_capability_reachability() -> void:
 	var valid := SceneAudit._validate_capability_targets(raw, data, layout, targets, tuning, issues)
 	check(issues.is_empty() and valid.has(target), "the actual extra-jump flag can describe a real late pickup")
 	check(not SceneAudit.reachable_cells(layout).has(target), "an annotated eight-cell ledge remains unreachable before the ability")
+	# NE-462：要空中衝刺才到得了的目標（沒有旗標）：一般跳躍到不了、加上衝刺的水平距離到得了；寫錯成多餘欄位會被擋。
+	var dash_rows: Array[String] = []
+	for y in 32:
+		dash_rows.append(".".repeat(30))
+	dash_rows[24] = "#".repeat(30)
+	dash_rows[20] = "===" + ".".repeat(10) + "===" + ".".repeat(14)
+	var dash_layout := _layout(dash_rows, Vector2i(1, 19))
+	var dash_target := Vector2i(14, 19)
+	var dash_issues: Array[Dictionary] = []
+	var dash_valid := SceneAudit._validate_capability_targets({"14,19": {"ability": "dash"}}, data, dash_layout, [{"cell": dash_target, "resource": CreditPileData.new()}], tuning, dash_issues)
+	check(dash_issues.is_empty() and dash_valid.get(dash_target) == "dash", "a dash target needs only its ability")
+	var dash_bound := SceneAudit._dash_across_bound(tuning, 16)
+	check(dash_bound > SceneAudit.JUMP_ACROSS_CELLS, "the real dash tuning adds horizontal reach (%d cells)" % dash_bound)
+	SceneAudit._validate_capability_targets({"14,19": {"ability": "dash", "flag": "x"}}, data, dash_layout, [{"cell": dash_target, "resource": CreditPileData.new()}], tuning, dash_issues)
+	check(not dash_issues.is_empty(), "a dash target with an extra field is rejected")
 	var bound := SceneAudit._air_jump_bound(tuning, layout.tile_size, layout.height)
 	check(bound >= 8 and bound <= layout.height, "the finite actual tuning supplies a bounded extra-jump screen")
 	check(SceneAudit._reachable_cells(layout, [], bound, true).has(target), "the late ledge passes the bounded post-ability geometry screen")

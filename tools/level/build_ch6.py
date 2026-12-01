@@ -51,13 +51,15 @@ THEMES = {
     # 阿梨家門廊（NE-462）：原本沒有室內牆、畫成引擎預設的紫灰面板。紅磚在這裡（沒有光影區段、亮）會比人還搶眼，
     # 用壓低明度與彩度的磚（basement_brick），暖色的門廊燈在上面才看得出來。
     "ali_homefront": (rain.THEME[0], rain.THEME[1], "basement_brick", *rain.THEME[3:]),
-    # 錄音室（NE-462）：原本是病房的櫃板牆；廣播站的錄音室用木板牆（隔音棉另有道具）。
+    # 錄音室（NE-462）：原本是病房的櫃板牆；廣播站的錄音室用木板牆（隔音棉另有道具）。擺設對牆的對比量過，都在門檻以上。
     "recording_booth": (water.THEME[0], water.THEME[1], "wood_panel", *water.THEME[3:-1], [*water.THEME[-1], "control_room"]),
     "harbor_plaza": ("asphalt", ["shopfront", "shutter_block"], None, 0.14, "sky_storm",
                     ["harbor_plaza", "anchor_phone_booth", "mezzanine"]),
-    "broadcast_overpass": ("steel_plate", ["facility_wall", "shutter_block"], "facility_panel", 0.0, "sky_storm",
+    # 高架維修道（NE-462）：有頂的那一段是橋面底下，牆是橋墩的混凝土（調暗，不搶平台與人）；原本是病房的櫃板（主題預設）。
+    "broadcast_overpass": ("steel_plate", ["facility_wall", "shutter_block"], "pier_concrete", 0.0, "sky_storm",
                            ["harbor_plaza", "sluice_hall", "broadcast_outside"]),
-    "broadcast_outside": ("concrete", ["facility_wall"], "facility_panel", 0.10, "sky_storm",
+    # 廣播站前庭（NE-462）：雨棚下是廣播站本身的外牆，用調暗的鋼板外包；原本是病房的櫃板（主題預設）。
+    "broadcast_outside": ("concrete", ["facility_wall"], "clad_steel", 0.10, "sky_storm",
                           ["broadcast_outside", "harbor_plaza", "sluice_hall", "abandoned_factory"]),
 }
 
@@ -133,7 +135,9 @@ def overpass():
                   support="wall")
     room.prop("harbor_plaza__lift_control_box", 34, y=14, dx=3.7, support="wall")
     # The maintenance floor runs underneath the optional upper route.
-    for ident, x in (("cable_reel", 15), ("sandbag_barrier", 52)):
+    # 電纜捲從第 15 欄挪到第 36 欄、維修道那盞壁燈旁（NE-462）：原本塞在第 18 列那段低平台正下方（上緣只差 2 像素），
+    # 整個在陰影裡看不見（擺設對牆 0.40）。
+    for ident, x in (("cable_reel", 36), ("sandbag_barrier", 52)):
         room.prop(f"broadcast_outside__{ident}", x, y=GROUND - 1, support="ground")
     # 這一區沒有光影區段（NE-462）：燈具與燈色寫明、發光壓低（原本燈色輪到青與洋紅，燈具一片全白）。
     room.fixed_lamps({(31, 14): "bulkhead_wall", (38, 18): "bulkhead_wall"}, glow=0.45, color="#e9e1d2")

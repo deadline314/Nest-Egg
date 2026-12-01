@@ -387,7 +387,7 @@ static func reachable_cells(layout: LevelLayout, extra_platforms: Array[Vector2i
 	return _reachable_cells(layout, extra_platforms, JUMP_UP_CELLS, false)
 
 
-static func _reachable_cells(layout: LevelLayout, extra_platforms: Array[Vector2i], jump_up: int, strict_arc: bool) -> Dictionary:
+static func _reachable_cells(layout: LevelLayout, extra_platforms: Array[Vector2i], jump_up: int, strict_arc: bool, across := JUMP_ACROSS_CELLS) -> Dictionary:
 	# Preserve the original ordinary model; the new ability screen must fit the
 	# actual Player collider (currently44px), not the legacy two-cell estimate.
 	var body_cells := maxi(BODY_CELLS, ceili(Player.BODY_SIZE.y / float(layout.tile_size))) if strict_arc else BODY_CELLS
@@ -404,7 +404,7 @@ static func _reachable_cells(layout: LevelLayout, extra_platforms: Array[Vector2
 	var stack: Array[Vector2i] = [start]
 	while not stack.is_empty():
 		var at: Vector2i = stack.pop_back()
-		for dx in range(-JUMP_ACROSS_CELLS, JUMP_ACROSS_CELLS + 1):
+		for dx in range(-across, across + 1):
 			var nx := at.x + dx
 			if nx < 1 or nx >= layout.width - 1:
 				continue
@@ -429,6 +429,14 @@ static func _reachable_cells(layout: LevelLayout, extra_platforms: Array[Vector2
 					seen[node] = true
 					stack.append(node)
 	return seen
+
+
+## 空中衝刺多出來的水平距離（格，NE-462）：衝刺速度 × 衝刺時間，衝刺時不下墜，所以直接加在一般跳躍的水平距離上。
+## 和空中再躍一樣只是上界的篩檢，不證明時機一定抓得到；實際能不能上去要用遊戲裡的按鍵實測（票上附表）。
+static func _dash_across_bound(tuning: PlayerTuning, tile: int) -> int:
+	if tuning == null or tile < 1 or not is_finite(tuning.dash_speed) or not is_finite(tuning.dash_time) or tuning.dash_speed <= 0.0 or tuning.dash_time <= 0.0:
+		return 0
+	return JUMP_ACROSS_CELLS + ceili(tuning.dash_speed * tuning.dash_time / float(tile))
 
 
 ## Only the implemented NE296 extra jump is recognized. This is an upper-bound
@@ -469,8 +477,12 @@ static func _validate_capability_targets(raw: Variant, data: LevelData, layout: 
 			problem = "格位必須精確對應圖中的真實目標"
 		else:
 			var entry: Variant = raw[key]
+			# 衝刺一開始就會（NE-462）：{"ability": "dash"} 沒有旗標，表示「要空中衝刺才到得了」。
+			if entry is Dictionary and entry.size() == 1 and entry.get("ability") == "dash":
+				result[point] = "dash"
+				continue
 			if not entry is Dictionary or entry.size() != 2 or not entry.has("ability") or not entry.has("flag") or not entry["ability"] is String or entry["ability"] != "air_jump":
-				problem = "只支援air_jump與flag兩個欄位"
+				problem = "只支援air_jump與flag兩個欄位，或只有ability的dash"
 			elif not entry["flag"] is String or tuning == null or tuning.air_jump_unlock_flag == &"" or entry["flag"] != String(tuning.air_jump_unlock_flag):
 				problem = "flag必須符合實際PlayerTuning.air_jump_unlock_flag"
 			else:
@@ -480,7 +492,7 @@ static func _validate_capability_targets(raw: Variant, data: LevelData, layout: 
 		if not problem.is_empty():
 			_add(issues, ERROR, "capability_target", "%s/%s" % [where, str(key)], problem)
 			return {}  # Never partly accept malformed metadata.
-		result[point] = true
+		result[point] = "air_jump"
 	return result
 
 
@@ -499,21 +511,32 @@ static func _check_reachability(data: LevelData, layout: LevelLayout, issues: Ar
 		targets.append({"label": "checkpoint", "cell": Vector2i(int(point.x / layout.tile_size), int(ceilf(point.y / layout.tile_size)) - 1)})
 	var capability: Dictionary = {}
 	var late_seen: Dictionary = {}
+	var dash_seen: Dictionary = {}
 	var late_bound := 0
+	var dash_bound := 0
 	if not data.layout_path.is_empty() and ResourceLoader.exists(data.layout_path):
 		var json := load(data.layout_path) as JSON
 		if json != null and json.data is Dictionary and json.data.has("capability_targets"):
 			var tuning := load("res://data/player/player_tuning.tres") as PlayerTuning
 			capability = _validate_capability_targets(json.data["capability_targets"], data, layout, targets, tuning, issues)
+			var air := capability.values().has("air_jump")
 			late_bound = _air_jump_bound(tuning, layout.tile_size, layout.height)
-			if not capability.is_empty() and late_bound > JUMP_UP_CELLS:
+			if air and late_bound > JUMP_UP_CELLS:
 				late_seen = _reachable_cells(layout, extra, late_bound, true)
-			elif not capability.is_empty():
+			elif air:
 				_add(issues, ERROR, "capability_target", data.id, "空中再躍調校沒有有效的可達上界")
+			if capability.values().has("dash"):
+				dash_bound = _dash_across_bound(tuning, layout.tile_size)
+				if dash_bound > JUMP_ACROSS_CELLS:
+					dash_seen = _reachable_cells(layout, extra, JUMP_UP_CELLS, true, dash_bound)
+				else:
+					_add(issues, ERROR, "capability_target", data.id, "衝刺調校沒有有效的水平距離")
 	for target in targets:
 		if not _near_seen(seen, target["cell"]):
-			if not capability.has(target["cell"]) or not _near_seen(late_seen, target["cell"]):
-				_add(issues, WARN, "unreachable", "%s %s" % [data.id, _cell_text(target["cell"])], "%s 從起點走不到（跳 %d 格高、%d 格遠內）" % [target["label"], late_bound if capability.has(target["cell"]) else JUMP_UP_CELLS, JUMP_ACROSS_CELLS])
+			var ability: String = capability.get(target["cell"], "")
+			var after: Dictionary = dash_seen if ability == "dash" else late_seen
+			if ability.is_empty() or not _near_seen(after, target["cell"]):
+				_add(issues, WARN, "unreachable", "%s %s" % [data.id, _cell_text(target["cell"])], "%s 從起點走不到（跳 %d 格高、%d 格遠內）" % [target["label"], late_bound if ability == "air_jump" else JUMP_UP_CELLS, dash_bound if ability == "dash" else JUMP_ACROSS_CELLS])
 		elif capability.has(target["cell"]):
 			_add(issues, ERROR, "capability_target", "%s %s" % [data.id, _cell_text(target["cell"])], "能力目標在取得前已能到達")
 

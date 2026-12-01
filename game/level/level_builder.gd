@@ -83,7 +83,9 @@ static func _mark_elevated_credits(layout: LevelLayout, targets: Variant) -> voi
 		if not targets.has(key):
 			continue
 		var target: Variant = targets[key]
-		if not target is Dictionary or target.get("ability") != "air_jump" or not target.get("flag") is String or target["flag"].is_empty():
+		# 要空中衝刺才到得了的信用點（NE-462）沒有旗標；一樣要站上高臺才撿得到，從下面跳起來碰到圖示不算。
+		var dash_target: bool = target is Dictionary and target.size() == 1 and target.get("ability") == "dash"
+		if not dash_target and (not target is Dictionary or target.get("ability") != "air_jump" or not target.get("flag") is String or target["flag"].is_empty()):
 			layout.warnings.append("capability_targets[%s] 的能力或旗標無效" % key)
 			continue
 		spawn["elevated_credit"] = true

@@ -6,8 +6,8 @@ const PROBES := {
 	"ch6_ali_homefront": [["門廊", 16, 20]],
 	"ch6_recording_booth": [["調音台", 14, 20]],
 	"ch6_broadcast_outside": [["路燈下", 39, 20]],
-	"ch6_broadcast_overpass": [["高架燈下", 57, 20]],
-	"ch6_rain_chase_alley": [["外街路燈", 73, 20]],
+	"ch6_broadcast_overpass": [["橋下", 30, 20], ["高架燈下", 57, 20]],
+	"ch6_rain_chase_alley": [["屋簷下", 30, 20], ["外街路燈", 73, 20]],
 }
 
 

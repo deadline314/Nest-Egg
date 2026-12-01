@@ -43,7 +43,8 @@ OBJECTS = (
     ("ⓝ", PORCH, "亮著燈的門廊", "ali_homefront", 17, 19,
      ("查看門口留下的話", "Read the message at the porch", "玄関先の伝言を読む")),
 )
-THEME = ("asphalt", ["shopfront", "shutter_block"], None, 0.0, "sky_storm",
+# 屋簷底下是市集那排樓的背面（NE-462）：原本沒有室內牆，引擎畫成深藍平面加細格線；補上灰磚牆。
+THEME = ("asphalt", ["shopfront", "shutter_block"], "gray_brick", 0.0, "sky_storm",
          ["rain_chase_alley", "harbor_plaza", "sluice_hall", "neon_market"])
 SPEC = "res://data/levels/features/ch6_rain_time_trial.tres"
 
