@@ -58,9 +58,9 @@ def configure(kit, npc_prompts, portal_prompts, portal_locks):
                                       kind=1, prompt=f"{{interact}} {zh}", talks=[(f"ch5_dispatch_{name}", 0)])
         kit.RES[glyph] = f"res://data/npcs/ch5_{name}.tres"
     kit.THEMES.update({
-        # 地下的檢修廊（NE-462）：原本沿用病房的櫃板牆（只是主題的預設，和地點不合），換成和地下室樓梯口同一種暗灰磚
-        # （這條廊從當舖地下室接出去）；素混凝土試過，牆和地面是同一張圖，分不出地面的邊。
-        "gray_path": ("concrete", ["facility_wall"], "basement_brick", 0.0, "sky_storm",
+        # 地下的檢修廊（NE-462）：原本沿用病房的櫃板牆（只是主題的預設，和地點不合），換成灰色的磚牆（灰道）。
+        # 樓梯口那種更暗的磚試過：深色的煤油暖爐在上面看不見（擺設對牆 0.29）；素混凝土和地面是同一張圖，分不出地面的邊。
+        "gray_path": ("concrete", ["facility_wall"], "gray_brick", 0.0, "sky_storm",
                       ["basement", "basement_door", "dock_warehouse"]),
         "phone_alley": ("asphalt", ["shopfront", "shutter_block"], None, 0.12, "sky_storm",
                         ["anchor_phone_booth", "harbor_street", "mezzanine"]),
@@ -75,11 +75,12 @@ def extend(kit, prior):
     gray.stand(51, "Ⅹ")
     gray.prop("basement_door__storage_rack", 14)
     gray.prop("basement__notebook_desk", 32)
-    gray.prop("basement__kerosene_heater", 35)
+    gray.prop("basement__kerosene_heater", 34)   # 靠在桌邊、暖燈底下（NE-462：離燈三格時在暗磚前看不見）
     gray.prop("dock_warehouse__bridge_lever", 46, y=17, support="wall")
     # 這一區沒有光影區段：燈具與燈色寫明（NE-462）。換班小桌上方一盞暖燈（設計：「小桌留一盞暖燈」），
     # 滑扣那頭一盞中性的籠燈；原本兩盞都是輪到的日光燈管、青與洋紅色，天花板一大片過曝。
-    gray.fixed_lamps({(32, 11): "tin_shade_bulb"}, glow=0.5, color="#ffc070")
+    # 暖燈垂低到桌子與暖爐之間的上方（第 13 列：天花板底在第 7 列，吊線搆得到；再低會變成立桿），光照在桌面與煤油暖爐上。
+    gray.fixed_lamps({(33, 13): "tin_shade_bulb"}, glow=0.5, color="#ffc070")
     gray.fixed_lamps({(47, 11): "cage_worklight"}, glow=0.5, color="#e6dccb")
     gray.features = {"landmark": "暖燈下的換班小桌。", "loop": "從內側扳動滑扣可往返電話亭。"}
 

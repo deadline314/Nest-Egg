@@ -1811,6 +1811,14 @@ def build_rooftop():
     for x0, x1, y in ((9, 11, 47), (14, 15, 44), (30, 32, 44)):
         area.platform(x0, x1, y)
     area.put(16, 44, '┅')
+    # 第一次「要衝刺才過得去」（NE-462，UI 線轉交：衝刺原本只靠看板的字教）。屋頂中段半空一小截維修架，上面一包信用點，
+    # 從屋頂地面看得到：從地面跳搆不到（高 8 格，跳躍約 5.4 格），從右邊往上的維修平台（第 54 欄起、第 45 列）或左邊會塌的
+    # 走道（第 32 欄、第 44 列）跳過去也差一截，要跳起來再空中衝刺才到得了（tools 的衝刺探針實測，數字寫在票上）。
+    # 沒過去只是掉回屋頂地面，不會卡住；不放字。
+    area.platform(42, 43, 42)
+    area.put(43, 41, 'c')
+    # 場景檢查：這包信用點要空中衝刺才到得了（一般跳躍到不了、加上衝刺的水平距離到得了），不是放錯位置。
+    area.capability_targets = dict(getattr(area, 'capability_targets', {}) or {}, **{'43,41': {'ability': 'dash'}})
     # 信用點的新位置寫在 ch1_layout_v2.json 的 legacy_layout（"20,17" → [31, 43]），存檔裡撿過的記錄才對得上。
     area.features.update(loop='維修階梯接街道上層；資料盤取得後雙向開放', vertical='屋頂地面與維修出口兩層')
     return area

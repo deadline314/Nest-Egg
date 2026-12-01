@@ -13,8 +13,8 @@ script = ExtResource("2_env_zone")
 from_tile = 0
 material = ExtResource("4_steel_plate")
 facades = Array[ExtResource("7_facade_data")]([ExtResource("5_facility_wall"), ExtResource("6_shutter_block")])
-interior = "res://art/environment/materials/facility_panel_body.png"
-interior_scale = 8
+interior = "res://art/environment/materials/pier_concrete_body.png"
+interior_scale = 4
 hole_chance = 0.0
 label = "廣播站高架維修道"
 
