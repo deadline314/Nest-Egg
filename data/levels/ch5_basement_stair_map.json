@@ -34,5 +34,6 @@
     {"id": "ch2_medic_transport__stretcher", "x": 8, "ground": true},
     {"id": "basement_door__grey_coat_on_steps", "x": 29, "y": 19}
   ],
-  "lamp_fixtures": {"21,8": {"fixture": "cage_worklight", "glow": 1.0, "energy": 1.0, "color": "#ffc864"}}
+  "lamp_fixtures": {"21,8": {"fixture": "cage_worklight", "glow": 1.0, "energy": 1.0, "color": "#ffc864"}},
+  "ground_section": {"style": "interior", "start": 14, "min_level": 0.22, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7}
 }

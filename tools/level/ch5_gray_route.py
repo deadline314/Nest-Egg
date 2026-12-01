@@ -58,7 +58,9 @@ def configure(kit, npc_prompts, portal_prompts, portal_locks):
                                       kind=1, prompt=f"{{interact}} {zh}", talks=[(f"ch5_dispatch_{name}", 0)])
         kit.RES[glyph] = f"res://data/npcs/ch5_{name}.tres"
     kit.THEMES.update({
-        "gray_path": ("concrete", ["facility_wall"], "facility_panel", 0.0, "sky_storm",
+        # 地下的檢修廊（NE-462）：原本沿用病房的櫃板牆（只是主題的預設，和地點不合），換成和地下室樓梯口同一種暗灰磚
+        # （這條廊從當舖地下室接出去）；素混凝土試過，牆和地面是同一張圖，分不出地面的邊。
+        "gray_path": ("concrete", ["facility_wall"], "basement_brick", 0.0, "sky_storm",
                       ["basement", "basement_door", "dock_warehouse"]),
         "phone_alley": ("asphalt", ["shopfront", "shutter_block"], None, 0.12, "sky_storm",
                         ["anchor_phone_booth", "harbor_street", "mezzanine"]),
@@ -75,8 +77,10 @@ def extend(kit, prior):
     gray.prop("basement__notebook_desk", 32)
     gray.prop("basement__kerosene_heater", 35)
     gray.prop("dock_warehouse__bridge_lever", 46, y=17, support="wall")
-    gray.lamp(32, 11)
-    gray.lamp(47, 11)
+    # 這一區沒有光影區段：燈具與燈色寫明（NE-462）。換班小桌上方一盞暖燈（設計：「小桌留一盞暖燈」），
+    # 滑扣那頭一盞中性的籠燈；原本兩盞都是輪到的日光燈管、青與洋紅色，天花板一大片過曝。
+    gray.fixed_lamps({(32, 11): "tin_shade_bulb"}, glow=0.5, color="#ffc070")
+    gray.fixed_lamps({(47, 11): "cage_worklight"}, glow=0.5, color="#e6dccb")
     gray.features = {"landmark": "暖燈下的換班小桌。", "loop": "從內側扳動滑扣可往返電話亭。"}
 
     phone = kit.Area("phone_alley", "電話亭巷", 58, GROUND)
@@ -87,6 +91,9 @@ def extend(kit, prior):
     phone.prop("mezzanine__grating_stairs", 51, dx=11.2)
     phone.prop("anchor_phone_booth__flicker_lamp_post", 14)
     phone.prop("anchor_phone_booth__phone_booth", 29)
+    # 電話亭亮起暖燈（SCRIPT_CH05 5.11：拿起話筒、把帳的事告訴燈時「雨沒有停，電話亭亮起暖燈」）：
+    # 這一座專屬的燈，亭門玻璃後一盞壁燈，暖色；打完那通電話（ch5_ledger_broadcast_requested）才亮，之後一直亮著。
+    phone.fixed_lamps({(29, 16): "bulkhead_wall"}, glow=0.5, color="#ffb468", flag="ch5_ledger_broadcast_requested")
     phone.prop("anchor_phone_booth__news_rack", 34)
     phone.prop("anchor_phone_booth__leaning_bicycle", 39)
     phone.features = {"landmark": "亭門玻璃後的一盞暖燈。", "loop": "地面返回港區街道，開通後也可走灰道。打完電話可從東側維修階到廣場。"}

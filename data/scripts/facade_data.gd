@@ -18,6 +18,9 @@ const CAP_HEIGHT := 8.0
 @export_file("*.png") var cap: PackedStringArray = PackedStringArray()
 ## 地面以下（坑、井、下一層）露出的牆，高 BODY_HEIGHT（NE-462：貨梯坑裡不該是樓上的窗）。空白時沿用 body。
 @export_file("*.png") var below: PackedStringArray = PackedStringArray()
+## 屋頂線不要像階梯（NE-462）：每棟樓寬 1～3 個模組不等、每一欄的一樓模組各自挑，一整排看起來不是同一張壁紙。
+## 預設 false：照原本兩個模組一棟、整齊的規則（其他立面的畫面不變）。
+@export var varied_roofline := false
 
 
 func validate() -> PackedStringArray:

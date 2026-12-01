@@ -30,7 +30,7 @@ def configure(kit, npc_prompts, portal_prompts, lock_text):
                                     prompt="{interact} 翻看外套衣領", talks=[("ch5_dispatch_bian_coat", 0)])
     kit.RES[COAT_GLYPH] = f"res://data/npcs/ch5_{COAT}.tres"
     kit.THEMES.update({
-        "basement_stair": ("concrete", ["facility_wall"], "dark_brick", 0.0, "sky_storm",
+        "basement_stair": ("concrete", ["facility_wall"], "basement_brick", 0.0, "sky_storm",
                            ["basement_door", "ch2_medic_transport"]),
         "basement_archive": ("concrete", ["facility_wall"], "facility_panel", 0.0, "sky_storm",
                              ["basement_door", "basement"]),

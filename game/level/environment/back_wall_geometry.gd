@@ -31,6 +31,28 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 			var y := row * panel
 			holes[row * columns + col] = 1 if y > panel and y < size.y - panel * 2.0 and rng.randf() < chance else 0
 	var follow_platforms := theme != null and theme.facades_follow_platforms
+	# 一棟樓佔幾欄：原本固定兩欄；立面寫了 varied_roofline 的區段每棟 1～3 欄不等（另一個亂數，不動原本的亂數序列）。
+	var starts := PackedByteArray()
+	var group_of := PackedInt32Array()
+	starts.resize(columns)
+	group_of.resize(columns)
+	var widths := RandomNumberGenerator.new()
+	widths.seed = seed_value * 31 + 7
+	var run_left := 0
+	var group_id := -1
+	for col in columns:
+		if _varied(theme.zone_at(col * PANEL_TILES) if theme != null else null):
+			if run_left <= 0:
+				run_left = widths.randi_range(1, 3)
+				group_id += 1
+				starts[col] = 1
+			run_left -= 1
+		else:
+			run_left = 0
+			starts[col] = 1 if col % 2 == 0 else 0
+			if starts[col] == 1:
+				group_id += 1
+		group_of[col] = group_id if col > 0 or starts[col] == 1 else 0
 	outdoor.resize(columns)
 	facade_top.resize(columns)
 	ground.resize(columns)
@@ -49,7 +71,7 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 		outdoor[col] = 1 if covered * 2 < PANEL_TILES else 0
 		ground[col] = surface if surface != INF else size.y
 		deep[col] = maxf(ground[col], _lowest_open_bottom(layout, col * PANEL_TILES, mini((col + 1) * PANEL_TILES, layout.width)))
-		facade_top[col] = ground[col] - rng.randf_range(4.0, 9.0) * tile if col % 2 == 0 else facade_top[col - 1]
+		facade_top[col] = ground[col] - rng.randf_range(4.0, 9.0) * tile if starts[col] == 1 or col == 0 else facade_top[col - 1]
 		facade_top[col] = minf(facade_top[col], ground[col] - 2.0 * tile)
 	for col in columns:
 		var zone := theme.zone_at(col * PANEL_TILES) if theme != null else null
@@ -61,18 +83,20 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 		elif zone == null or zone.facades.is_empty():
 			support_rects.append(Rect2(left, facade_top[col], panel, deep[col] - facade_top[col]))
 		else:
-			var group := col / 2
+			var group := col / 2 if not _varied(zone) else group_of[col]
 			var facade: FacadeData = zone.facades[(seed_value + group * 7) % zone.facades.size()]
 			var key := seed_value + group * 13
+			# 不規則的屋頂線：同一棟樓的每一欄各自挑一樓與樓層模組，相鄰兩欄不會是同一張。
+			var spread := col * 5 if facade.varied_roofline else 0
 			var y := ground[col] - FacadeData.GROUND_HEIGHT
 			var parts: Array[Dictionary] = []
-			parts.append({"rect": Rect2(left, y, panel, FacadeData.GROUND_HEIGHT), "path": FacadeData.pick(facade.ground, key)})
+			parts.append({"rect": Rect2(left, y, panel, FacadeData.GROUND_HEIGHT), "path": FacadeData.pick(facade.ground, key + spread)})
 			var floors := maxi(1, int((ground[col] - facade_top[col] - FacadeData.GROUND_HEIGHT - FacadeData.CAP_HEIGHT) / FacadeData.BODY_HEIGHT))
 			for i in floors:
 				y -= FacadeData.BODY_HEIGHT
-				parts.append({"rect": Rect2(left, y, panel, FacadeData.BODY_HEIGHT), "path": FacadeData.pick(facade.body, key + i * 3 + col % 2)})
+				parts.append({"rect": Rect2(left, y, panel, FacadeData.BODY_HEIGHT), "path": FacadeData.pick(facade.body, key + i * 3 + col % 2 + spread)})
 			y -= FacadeData.CAP_HEIGHT
-			parts.append({"rect": Rect2(left, y, panel, FacadeData.CAP_HEIGHT), "path": FacadeData.pick(facade.cap, key)})
+			parts.append({"rect": Rect2(left, y, panel, FacadeData.CAP_HEIGHT), "path": FacadeData.pick(facade.cap, key + spread)})
 			# 地面以下還有看得到的空間（屋頂的裂縫、下一層、平台底下）：同一棟樓往下多蓋幾層標準樓層，
 			# 從縫裡看到的是這棟樓的牆，不是遠景。實心地形會蓋住多畫的部分。
 			var below := ground[col]
@@ -85,6 +109,16 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 			modules[col] = parts
 			for part in parts:
 				support_rects.append(_opaque_wall_rect(part))
+
+
+## 這個區段的立面要不要不規則的屋頂線（任一張立面寫了 varied_roofline）。
+static func _varied(zone: EnvZone) -> bool:
+	if zone == null:
+		return false
+	for facade in zone.facades:
+		if facade != null and facade.varied_roofline:
+			return true
+	return false
 
 
 ## 第 x 欄最上面那個實心格的頂面（世界 y）；整欄沒有實心格回傳 INF。

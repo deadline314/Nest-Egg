@@ -6,6 +6,7 @@
 script = ExtResource("1_facade")
 id = &"factory_roof"
 display_name = "陰雨夜的舊工業區：屋頂對面的廠房與磚造廠房"
-ground = PackedStringArray("res://art/environment/facades/factory_roof_g0.png", "res://art/environment/facades/factory_roof_g1.png", "res://art/environment/facades/factory_roof_g2.png")
-body = PackedStringArray("res://art/environment/facades/factory_roof_b0.png", "res://art/environment/facades/factory_roof_b1.png")
-cap = PackedStringArray("res://art/environment/facades/factory_roof_cap0.png")
+ground = PackedStringArray("res://art/environment/facades/factory_roof_g0.png", "res://art/environment/facades/factory_roof_g0_o.png", "res://art/environment/facades/factory_roof_g0_m.png", "res://art/environment/facades/factory_roof_g1.png", "res://art/environment/facades/factory_roof_g1_o.png", "res://art/environment/facades/factory_roof_g1_m.png", "res://art/environment/facades/factory_roof_g2.png", "res://art/environment/facades/factory_roof_g2_o.png", "res://art/environment/facades/factory_roof_g2_m.png")
+body = PackedStringArray("res://art/environment/facades/factory_roof_b0_o.png", "res://art/environment/facades/factory_roof_b0_m.png", "res://art/environment/facades/factory_roof_b1_o.png", "res://art/environment/facades/factory_roof_b1_m.png")
+cap = PackedStringArray("res://art/environment/facades/factory_roof_cap0.png", "res://art/environment/facades/factory_roof_cap0_o.png", "res://art/environment/facades/factory_roof_cap0_m.png")
+varied_roofline = true
