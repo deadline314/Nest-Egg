@@ -36,6 +36,10 @@ static var _haze_texture: GradientTexture2D
 static var _white_texture: ImageTexture
 
 
+## 白天的室外（主題的 daytime）：遠方的巨塔換白天的配色。要在加入場景樹之前指定。
+var daytime := false
+
+
 func _ready() -> void:
 	z_as_relative = false
 	z_index = BACKGROUND_Z
@@ -43,7 +47,9 @@ func _ready() -> void:
 	_add_photo_sky()
 	if _sky_flash == null:
 		_add_sky_flash_glow(sky_layer)
-	_add_layer(0.03, _Arcology.new(), false)
+	var arcology := _Arcology.new()
+	arcology.daytime = daytime
+	_add_layer(0.03, arcology, false)
 	_add_layer(0.05, _Searchlights.new(), false)
 	if backdrop.is_empty():
 		_add_layer(0.1, _Skyline.new(11, Palette.CITY_FAR, 150.0, 260.0, 26.0, 0.55, 0.0), true)
@@ -227,6 +233,10 @@ class _Arcology:
 	const BEACON_RADIUS := 3.0
 	const BEACON_PEAK := 2.0
 
+	## 白天：塔身是比雨天的天空深一階的灰藍剪影、有樓層線，沒有夜裡的洋紅光帶與青色光環（NE-462：白天看起來像一塊髒掉的半透明色塊）。
+	const DAY_BODY := Color("5d6878")
+	const DAY_LINES := Color("727d8c")
+	var daytime := false
 	var _time := 0.0
 	var _beacons: Array[Node2D] = []
 
@@ -257,6 +267,14 @@ class _Arcology:
 		var horizon := LevelBackground.HORIZON
 		var tower := PackedVector2Array([Vector2(BASE_X - 70, horizon), Vector2(BASE_X - 26, -60), Vector2(BASE_X - 10, -150),
 				Vector2(BASE_X + 10, -150), Vector2(BASE_X + 26, -60), Vector2(BASE_X + 70, horizon)])
+		if daytime:
+			draw_colored_polygon(tower, DAY_BODY)
+			var y := -40.0
+			while y < horizon:
+				var half := lerpf(26.0, 70.0, clampf((y + 60.0) / (horizon + 60.0), 0.0, 1.0))
+				draw_line(Vector2(BASE_X - half + 4.0, y), Vector2(BASE_X + half - 4.0, y), DAY_LINES, 1.0)
+				y += 14.0
+			return
 		draw_colored_polygon(tower, Color("100c22"))
 		for i in 5:
 			var x := BASE_X - 18.0 + i * 9.0

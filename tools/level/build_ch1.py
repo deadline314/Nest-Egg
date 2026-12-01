@@ -289,13 +289,16 @@ class Area:
     def lamp(self, x, y):
         self.grid.put(x, y, '*')
 
-    def fixed_lamps(self, lamps):
-        """補光用的燈（NE-462）：{(欄, 列): 燈具 id}。燈具寫進地圖（lamp_fixtures），遊戲裡不會是壞燈、不佔輪流換款的序號。"""
+    def fixed_lamps(self, lamps, glow=1.0, energy=1.0, existing=False):
+        """補光用的燈（NE-462）：{(欄, 列): 燈具 id}。燈具寫進地圖（lamp_fixtures），遊戲裡不會是壞燈、不佔輪流換款的序號；
+        glow／energy 小於 1 時壓低燈具的發光與光量（燈離鏡頭近、會過曝的時候）。existing＝那一格已經有燈，只指定款式。"""
         for (x, y), fixture in lamps.items():
-            assert self.grid.at(x, y) == '.', f'{self.id}: lamp cell {x},{y} is {self.grid.at(x, y)!r}'
-            self.lamp(x, y)
+            if not existing:
+                assert self.grid.at(x, y) == '.', f'{self.id}: lamp cell {x},{y} is {self.grid.at(x, y)!r}'
+                self.lamp(x, y)
             self.map_extra = getattr(self, 'map_extra', {})
-            self.map_extra.setdefault('lamp_fixtures', {})[f'{x},{y}'] = fixture
+            spec = fixture if glow >= 1.0 and energy >= 1.0 else {'fixture': fixture, 'glow': glow, 'energy': energy}
+            self.map_extra.setdefault('lamp_fixtures', {})[f'{x},{y}'] = spec
 
     def hint(self, x, text, row=None):
         self.hints.append(text)
@@ -1522,6 +1525,8 @@ def write_theme(area, theme_key):
            'backdrop = Array[ExtResource("%s")]([%s])' % (layer_script, ', '.join(f'SubResource("{x}")' for x in layers)),
            f'sky = SubResource("{sky_sub}")',
            f'extra_prop_dirs = PackedStringArray({dirs})']
+    if getattr(area, 'daytime', False):
+        res.append('daytime = true')   # 白天的室外：遠方巨塔用白天的樣子（NE-462）
     path = os.path.join(THEME_DIR, f'{PREFIX}_{area.id}.tres')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write(w.render(res))

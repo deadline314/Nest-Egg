@@ -16,6 +16,8 @@ const CAP_HEIGHT := 8.0
 @export_file("*.png") var ground: PackedStringArray = PackedStringArray()
 @export_file("*.png") var body: PackedStringArray = PackedStringArray()
 @export_file("*.png") var cap: PackedStringArray = PackedStringArray()
+## 地面以下（坑、井、下一層）露出的牆，高 BODY_HEIGHT（NE-462：貨梯坑裡不該是樓上的窗）。空白時沿用 body。
+@export_file("*.png") var below: PackedStringArray = PackedStringArray()
 
 
 func validate() -> PackedStringArray:
@@ -24,7 +26,7 @@ func validate() -> PackedStringArray:
 		problems.append("立面缺少 id")
 	if ground.is_empty() or body.is_empty() or cap.is_empty():
 		problems.append("立面 %s 的 ground／body／cap 都至少要有一張" % id)
-	for group in [ground, body, cap]:
+	for group in [ground, body, cap, below]:
 		for path in group:
 			if not ResourceLoader.exists(path):
 				problems.append("立面 %s 的貼圖不存在：%s" % [id, path])

@@ -2221,17 +2221,18 @@ func _test_platform_deck_structure() -> void:
 			"a deck spanning two chunks retains a continuous deck and shared boundary")
 	var left_mounts: Array = deck._supports_by_chunk.get(0, [])
 	var right_mounts: Array = deck._supports_by_chunk.get(1, [])
-	check(left_mounts.size() == 3 and right_mounts.size() == 2, "each visible anchor is owned by exactly one chunk")
-	if left_mounts.size() == 3 and right_mounts.size() == 2:
+	check(left_mounts.size() == 3 and right_mounts.size() == 1, "each visible anchor is owned by exactly one chunk")
+	if left_mounts.size() == 3 and right_mounts.size() == 1:
 		var wall_mount: Variant = left_mounts[0]
 		var ceiling_mount: Variant = left_mounts[1]
 		var post: Variant = left_mounts[2]
-		var suspended: Variant = right_mounts[1]
 		var support_kind := Terrain.PlatformDeck.SupportKind
 		check(wall_mount.kind == support_kind.WALL and wall_mount.end > wall_mount.top, "wall hardware covers the bracket's actual mount")
 		check(ceiling_mount.kind == support_kind.HANGER and ceiling_mount.end == 16.0, "a hanger meets the underside of the solid overhead")
 		check(post.kind == support_kind.POST and post.end == 112.0, "a post meets the top of solid ground")
-		check(suspended.kind == support_kind.HANGER and suspended.end == 0.0, "a span outside visible structure suspends beyond the frame")
+		# 甲板上下都沒有看得到的結構時不畫支撐（NE-462：不再有吊到畫面外的細黑桿）。
+		for mount: Variant in right_mounts:
+			check(not (mount.kind == support_kind.HANGER and mount.end == 0.0), "a span with no visible structure gets no rod running out of frame")
 	terrain.free()
 
 

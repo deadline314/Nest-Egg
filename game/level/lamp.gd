@@ -46,6 +46,8 @@ static var _dark: Array[Lamp] = []
 var color := Palette.CYAN
 var radius := 190.0
 var energy := 1.5
+## 燈具發光層的強度倍率（地圖的 lamp_fixtures 可以壓低，NE-462：燈具不要糊成一團白）。
+var glow_scale := 1.0
 ## 實際的光：沒有燈具圖時等於基準；有燈具圖時顏色跟著燈具（混一點區段色調），光池與亮度是基準乘上燈具的比例。
 ## 加入場景時算好。
 var light_color := Palette.CYAN
@@ -447,7 +449,7 @@ func _show_level(level: float) -> void:
 	_shown_level = level
 	if _glow != null:
 		_glow.visible = level > 0.01
-		_glow.self_modulate = LightKit.glow(Color.WHITE.lerp(color, zone_tint), GLOW_INTENSITY * minf(level, 1.2))
+		_glow.self_modulate = LightKit.glow(Color.WHITE.lerp(color, zone_tint), GLOW_INTENSITY * glow_scale * minf(level, 1.2))
 	if _art != null:
 		_art.self_modulate = UNLIT_TINT.lerp(Color.WHITE, clampf(level, 0.0, 1.0))
 	if _prop == null:

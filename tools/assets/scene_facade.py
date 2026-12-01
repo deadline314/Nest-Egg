@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from PIL import Image, ImageEnhance
+from PIL import Image, ImageDraw, ImageEnhance
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).parent))
@@ -45,6 +45,28 @@ def convert(entry: dict, recede: dict, glow_rule: dict | None) -> bool:
     return True
 
 
+def below_module(spec: dict) -> bool:
+    """The wall shown under the ground line (pits, shafts): a darkened crop of a terrain material with pour joints and
+    tie holes, 384x192 like a body module. Pipeline key "facade_below": {"out", "material", "brightness"}."""
+    src = ROOT / "art" / "environment" / "materials" / f"{spec['material']}_body.png"
+    if not src.exists():
+        print(f"FAIL  facade_below: {src} missing", file=sys.stderr)
+        return False
+    img = ImageEnhance.Brightness(Image.open(src).convert("RGB").crop((0, 0, 384, 192))).enhance(float(spec.get("brightness", 0.62)))
+    draw = ImageDraw.Draw(img)
+    for y in (64, 128):
+        draw.line([(0, y), (383, y)], fill=(28, 30, 34), width=2)
+    for x in (96, 288):
+        for y in (32, 96, 160):
+            draw.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(24, 26, 30))
+    dst = ROOT / spec["out"]
+    img.convert("RGBA").save(dst)
+    Image.new("RGBA", img.size, (128, 128, 255, 255)).save(dst.with_name(dst.stem + "_n.png"))
+    Image.new("RGBA", img.size, (0, 0, 0, 0)).save(dst.with_name(dst.stem + "_glow.png"))
+    print(f"ok    facade_below         -> {spec['out']}")
+    return True
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pipeline", default="market_scene")
@@ -54,7 +76,10 @@ def main() -> int:
     recede = cfg.get("facade_recede", {})
     presets = json.loads((ROOT / "assets_src" / "pipeline" / "qwen_scenes.json").read_text(encoding="utf-8"))["glow_presets"]
     glow_rule = presets.get(cfg["facade_glow"]) if cfg.get("facade_glow") else None
-    return 0 if all([convert(e, recede, glow_rule) for e in entries]) else 1
+    ok = all([convert(e, recede, glow_rule) for e in entries])
+    if cfg.get("facade_below"):
+        ok = below_module(cfg["facade_below"]) and ok
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

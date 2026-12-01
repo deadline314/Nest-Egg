@@ -8,6 +8,14 @@ const SHADOW_DEPTH := 17.0
 const MOUNT_REACH := 14.0
 const MOUNT_INSET := 11.0
 const SUPPORT_SPACING := 76.0
+## 吊桿最多往上接幾格（NE-462）：更高的實心（室外地圖頂端墊滿的那一片）看不到，吊上去只會是一根細黑線一路到畫面頂端。
+const MAX_HANG_TILES := 4
+## 落地的柱子比吊桿少（NE-462）：長走道下面每隔這麼遠才一根，兩端一定有。
+const POST_SPACING := 160.0
+## 落地柱的寬度、柱腳鋼板與柱頭托架（像素）：讀得出是一根有粗細、上下有接點的鋼柱，不是一條細黑線。
+const POST_WIDTH := 7.0
+const POST_BASE := Vector2(15.0, 4.0)
+const POST_CAP := Vector2(11.0, 3.0)
 const MODULE_SPACING := 36
 const OUTLINE := Color("#151c25")
 const STEEL := Color("#4c5869")
@@ -62,7 +70,7 @@ func draw_supports(canvas: CanvasItem, area: Rect2) -> void:
 			SupportKind.HANGER:
 				_draw_vertical_support(canvas, support, true)
 			SupportKind.POST:
-				_draw_vertical_support(canvas, support, false)
+				_draw_post(canvas, support)
 
 
 func draw_decks(canvas: CanvasItem, area: Rect2, texture_for: Callable) -> void:
@@ -135,6 +143,7 @@ func _add_supports(deck: Rect2, walls: BackWallGeometry) -> void:
 	var inset := minf(MOUNT_INSET, deck.size.x * 0.5)
 	var span := deck.size.x - inset * 2.0
 	var count := ceili(span / SUPPORT_SPACING) + 1
+	var last_post := -INF
 	for i in count:
 		var ratio := float(i) / maxf(1.0, count - 1)
 		var support := Support.new()
@@ -148,6 +157,11 @@ func _add_supports(deck: Rect2, walls: BackWallGeometry) -> void:
 			support.end = mount.end.y
 		elif not _resolve_open_support(support, floori(deck.position.y / _tile)):
 			continue
+		if support.kind == SupportKind.POST:
+			var is_end := i == 0 or i == count - 1
+			if not is_end and support.x - last_post < POST_SPACING:
+				continue
+			last_post = support.x
 		var chunk := _chunk_at(support.x)
 		if not _supports_by_chunk.has(chunk):
 			_supports_by_chunk[chunk] = []
@@ -156,7 +170,7 @@ func _add_supports(deck: Rect2, walls: BackWallGeometry) -> void:
 
 func _resolve_open_support(support: Support, deck_row: int) -> bool:
 	var column := floori(support.x / _tile)
-	for row in range(deck_row - 1, -1, -1):
+	for row in range(deck_row - 1, maxi(-1, deck_row - 1 - MAX_HANG_TILES), -1):
 		match _layout.cell(column, row):
 			LevelBuilder.SOLID:
 				support.kind = SupportKind.HANGER
@@ -174,11 +188,9 @@ func _resolve_open_support(support: Support, deck_row: int) -> bool:
 				return support.end > support.top
 			LevelBuilder.PLATFORM:
 				break
-	# No structural anchor is visible above or below this span. Keep the
-	# suspension going out of frame instead of inventing a floor contact.
-	support.kind = SupportKind.HANGER
-	support.end = 0.0
-	return true
+	# 上方近處沒有可以吊的東西、下方也沒有地面（NE-462）：不畫支撐（甲板本身的鋼梁就夠），
+	# 不再畫一根吊到畫面外的細黑桿——室外那幾根從畫面頂端垂到地面的黑線就是它。
+	return false
 
 
 func _draw_wall_brace(canvas: CanvasItem, support: Support) -> void:
@@ -206,6 +218,27 @@ func _draw_vertical_support(canvas: CanvasItem, support: Support, hanging: bool)
 	_band(canvas, x - 1.0, from, 1.0, to - from, STEEL)
 	var mount_y := from if hanging else maxf(from, to - 3.0)
 	_band(canvas, x - 3.0, mount_y, width + 4.0, minf(3.0, to - from), STEEL_DARK)
+
+
+## 落地柱：有粗細的鋼柱（外框、暗面、受光的亮邊），柱頭托住甲板的鋼梁，柱腳一塊鋼板落在地面。
+func _draw_post(canvas: CanvasItem, support: Support) -> void:
+	var x := support.x
+	var top := support.top
+	var bottom := support.end
+	if bottom <= top:
+		return
+	var left := x - POST_WIDTH * 0.5
+	_band(canvas, left - 1.0, top + 2.0, POST_WIDTH + 3.0, bottom - top, CONTACT_SHADOW)
+	_band(canvas, left - 1.0, top, POST_WIDTH + 2.0, bottom - top, OUTLINE)
+	_band(canvas, left, top, POST_WIDTH, bottom - top, STEEL_DARK)
+	_band(canvas, left, top, 2.0, bottom - top, STEEL)
+	_band(canvas, left + 1.0, top, 1.0, bottom - top, STEEL_EDGE)
+	_band(canvas, x - POST_CAP.x * 0.5, top, POST_CAP.x, POST_CAP.y, OUTLINE)
+	_band(canvas, x - POST_CAP.x * 0.5 + 1.0, top, POST_CAP.x - 2.0, 1.0, STEEL_EDGE)
+	_band(canvas, x - POST_BASE.x * 0.5, bottom - POST_BASE.y, POST_BASE.x, POST_BASE.y, OUTLINE)
+	_band(canvas, x - POST_BASE.x * 0.5 + 1.0, bottom - POST_BASE.y, POST_BASE.x - 2.0, 1.0, STEEL)
+	_bolt(canvas, Vector2(x - POST_BASE.x * 0.5 + 2.0, bottom - 2.0))
+	_bolt(canvas, Vector2(x + POST_BASE.x * 0.5 - 4.0, bottom - 2.0))
 
 
 static func _chunk_at(x: float) -> int:

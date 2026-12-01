@@ -255,6 +255,7 @@ func _build_entry() -> void:
 	if data.environment != null:
 		_background.backdrop = data.environment.backdrop
 		_background.sky = data.environment.sky
+		_background.daytime = data.environment.daytime
 	add_child(_background)
 	_world = Node2D.new()
 	_world.name = "World"
@@ -701,7 +702,10 @@ func _spawn_static_entities() -> void:
 			lamp.apply_style(profile.lamp_style, hash(Vector2i(tile, int(lamp.position.y))), _lamp_supports(lamp, _scenery_walls), ordinal)
 			if placed:
 				# 補光的燈是為了讀得出地形與站位：不會是壞的，也不閃。
-				lamp.use_fixture(fixture_overrides[cell], _lamp_supports(lamp, _scenery_walls))
+				var placed_spec: Dictionary = fixture_overrides[cell]
+				lamp.energy *= float(placed_spec["energy"])
+				lamp.glow_scale = float(placed_spec["glow"])
+				lamp.use_fixture(placed_spec["id"], _lamp_supports(lamp, _scenery_walls))
 				lamp.dead = false
 		else:
 			lamp.color = [Palette.CYAN, Palette.MAGENTA, Palette.NEON_YELLOW][i % 3]
@@ -2227,8 +2231,9 @@ func _lamp_ceiling(tile: int, row: int) -> float:
 	return INF
 
 
-## 地圖 JSON 的 "lamp_fixtures"：{"欄,列": 燈具 id}，指定那一格的燈用哪一款（補光時要一盞說得通的燈，不讓相鄰的燈輪流換款換到警示燈）。
-## 格式或燈具 id 不對的那一項略過並記錄位置，其他照常。
+## 地圖 JSON 的 "lamp_fixtures"：{"欄,列": 燈具 id 或 {"fixture": id, "glow": 0～1, "energy": 0～1}}，指定那一格的燈用哪一款
+## （補光時要一盞說得通的燈，不讓相鄰的燈輪流換款換到警示燈）；glow／energy 把燈具的發光與光量壓低（NE-462：不要過曝）。
+## 格式或燈具 id 不對的那一項略過並記錄位置，其他照常。回傳 {格: {"id", "glow", "energy"}}。
 func _lamp_fixture_overrides() -> Dictionary:
 	var result := {}
 	var raw: Variant = data.load_layout_value("lamp_fixtures")
@@ -2239,11 +2244,17 @@ func _lamp_fixture_overrides() -> Dictionary:
 		return result
 	for key: Variant in raw:
 		var parts := str(key).split(",")
-		var id := StringName(str(raw[key]))
-		if parts.size() != 2 or not parts[0].is_valid_int() or not parts[1].is_valid_int() or LampFixtures.fixture(id).is_empty():
-			push_warning("[Level] %s 的 lamp_fixtures[%s]＝%s 不是「欄,列」或沒有這款燈具，已略過" % [data.id, key, id])
+		var spec: Variant = raw[key]
+		var entry := {"id": StringName(str(spec)), "glow": 1.0, "energy": 1.0}
+		if typeof(spec) == TYPE_DICTIONARY:
+			entry["id"] = StringName(str((spec as Dictionary).get("fixture", "")))
+			for field: String in ["glow", "energy"]:
+				var value: Variant = (spec as Dictionary).get(field, 1.0)
+				entry[field] = clampf(float(value), 0.05, 1.0) if typeof(value) in [TYPE_INT, TYPE_FLOAT] else 1.0
+		if parts.size() != 2 or not parts[0].is_valid_int() or not parts[1].is_valid_int() or LampFixtures.fixture(entry["id"]).is_empty():
+			push_warning("[Level] %s 的 lamp_fixtures[%s]＝%s 不是「欄,列」或沒有這款燈具，已略過" % [data.id, key, spec])
 			continue
-		result[Vector2i(int(parts[0]), int(parts[1]))] = id
+		result[Vector2i(int(parts[0]), int(parts[1]))] = entry
 	return result
 
 
