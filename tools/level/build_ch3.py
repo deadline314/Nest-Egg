@@ -584,7 +584,7 @@ def build_mezzanine():
     # 那盞寫明是日光燈（冷白，和劇本的冷白管線一致），步道底下再掛一盞。
     # 步道底下那盞離鏡頭近，燈具糊成一團白（過曝）：兩盞都壓低燈具發光與光量。
     a.fixed_lamps({(46, 25): 'tube_batten'}, glow=0.2, energy=0.75, existing=True)
-    a.fixed_lamps({(50, 31): 'cage_worklight'}, glow=0.5, energy=0.75)   # 和上方的日光燈分開，不連成一條白光
+    a.fixed_lamps({(50, 31): 'bulkhead_wall'}, glow=0.5, energy=0.75)   # 壁燈掛在步道下的牆上（不立桿），和上方的日光燈分開
     a.features.update(vertical='維修帶、照護步道與天花板上的豎井廊三層', reward='豎井廊上方第 7 列信用點：空中再躍',
                       loop='貨梯口旁的豎井往上、豎井廊右端下到泵室管線廊，再經外梯或下路回廣場')
     return a
