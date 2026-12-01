@@ -25,7 +25,8 @@ PORTALS = {
     "⇠": ("lamp_bay_ward", "nursing_ward", "ward_lamp_bay", "回安養病房走廊", "", ""),
 }
 THEMES = {
-    "factory_roof": ("steel_plate", ["warehouse", "brick_block"], "hangar_wall",
+    # 屋頂對面的廠房（NE-462 室外背景，照公眾攤道的四步）：原本是公寓窗的倉庫與磚樓立面，認不出是舊廠區。
+    "factory_roof": ("steel_plate", ["factory_roof"], "hangar_wall",
                      0.14, "sky_storm", ["rooftop", "broadcast_roof", "abandoned_factory"]),
     "ward_lamp_bay": ("facility_floor", ["facility_wall"], "facility_panel", 0.0,
                       "sky_storm", ["nursing_ward", "clinic"]),
@@ -77,8 +78,11 @@ def build_roof(kit, ground):
     area.prop("broadcast_roof__generator_unit", 28)
     area.prop("broadcast_roof__roof_railing", 39, y=ground - 1)   # 頭上有維修平台：寫明站在屋頂地面
     area.prop("rooftop__stairwell_hut", 51)
-    area.lamp(27, ground - 6)
-    area.lamp(49, ground - 5)
+    # 天線的航空警示燈與東梯塔旁的三腳投光燈：原本兩盞都擲成壞燈，屋頂只剩遠處的窗光。燈具寫明、不會壞；投光燈壓低，只照梯塔前一片。
+    area.fixed_lamps({(27, ground - 6): "obstruction_beacon"})
+    area.fixed_lamps({(49, ground - 5): "tripod_flood"}, glow=0.3, energy=0.6)
+    # 背景拿掉近處那層電線桿剪影（疊在廠房立面前，和天線混在一起），留遠景城市與中景建築。
+    area.backdrop = [layer for layer in kit.BACKDROP if layer[0] != "near_foreground"]
     # 冷卻機的維修平台（地圖線）：欄杆後面踩一階上去，平台盡頭有一包信用點，從地面看得到、要繞上去才拿得到。
     area.platform(36, 39, ground - 4)
     area.platform(41, 48, ground - 7)
