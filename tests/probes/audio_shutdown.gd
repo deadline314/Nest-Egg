@@ -28,6 +28,8 @@ func _run() -> void:
 	_check(Music.play_cue(cue,true) and Music.is_playing(),"ordinary runtime accepts the original menu music")
 	Ambience.set_zone(&"rooftop")
 	_check(Ambience.playing_layers()>0,"ordinary runtime accepts its original ambience layers")
+	# 介面音效有自己的發聲位（BG-110）：結束時還在播的通知聲也要一起停掉、放開串流。
+	_check(UiSound.play(&"ui_notify"),"ordinary runtime accepts an interface sound on its own voices")
 	await get_tree().create_timer(0.05,true,false,true).timeout
 	if DisplayServer.get_name() != "headless":
 		preload("res://tools/viewport_capture.gd").image(get_viewport()).save_png(_out.path_join("menu.png"))
@@ -42,9 +44,17 @@ func _run() -> void:
 	_check((_mode.begins_with("settle_") or _trace["quitting"]) and Sfx.voices_playing()==0,"real Main quit has stopped effects before the delayed request")
 	_check(not Music.is_playing(),"real Main quit has stopped music before the delayed request")
 	_check(Ambience.playing_layers()==0,"real Main quit has stopped ambience before the delayed request")
+	var ui_playing := 0
+	for player in UiSound._players:
+		ui_playing += 1 if is_instance_valid(player) and player.playing else 0
+	_trace["stopped"]["ui"]=ui_playing
+	_check(ui_playing==0,"real Main quit has stopped interface sounds before the delayed request")
 	var late := Sfx._play_voice(&"ui_error",-12.0,1.0,100)
 	_trace["late_effect_accepted"]=late
 	_check(not late,"terminal quit refuses a deferred effect after stopping its voices")
+	var late_ui := UiSound.play(&"ui_confirm")
+	_trace["late_ui_accepted"]=late_ui
+	_check(not late_ui,"terminal quit refuses a deferred interface sound")
 	var late_music := Music.play_cue(cue,true)
 	_trace["late_music_accepted"]=late_music
 	_check(not late_music and not Music.is_playing(),"terminal quit refuses deferred music after stopping its owner")

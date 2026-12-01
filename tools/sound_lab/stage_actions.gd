@@ -519,7 +519,8 @@ func act_ui_sounds(params: Dictionary) -> void:
 
 
 const COMPARE_DIR := "res://tools/sound_lab/compare/"
-static var _silence: AudioStreamWAV
+## 舊版沒有那一層時用的靜音串流（每個動作物件一份，不用靜態變數：靜態持有的資源會撐到程式結束之後）。
+var _silence: AudioStreamWAV
 
 
 ## 新舊對照（BG-109）：每一組先用舊素材跑一次、再用新素材跑一次，畫面上方標出「舊／新」與組名。
