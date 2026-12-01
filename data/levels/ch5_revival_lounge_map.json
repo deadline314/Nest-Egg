@@ -61,5 +61,6 @@
     {"id": "revival_lounge__bottle_wall_shelf", "x": 31, "y": 14, "support": "wall"},
     {"id": "revival_lounge__menu_board", "x": 44, "y": 14, "support": "wall"},
     {"id": "revival_lounge__hat_coat_rack", "x": 51, "ground": true}
-  ]
+  ],
+  "lamp_fixtures": {"40,11": {"fixture": "neon_tube_bracket", "glow": 0.35, "energy": 1.0}, "53,11": "led_lantern"}
 }

@@ -33,5 +33,6 @@
     {"id": "basement_door__caged_bulb", "x": 21, "y": 12, "support": "wall"},
     {"id": "ch2_medic_transport__stretcher", "x": 8, "ground": true},
     {"id": "basement_door__grey_coat_on_steps", "x": 29, "y": 19}
-  ]
+  ],
+  "lamp_fixtures": {"21,8": {"fixture": "cage_worklight", "glow": 1.0, "energy": 1.0, "color": "#ffc864"}}
 }

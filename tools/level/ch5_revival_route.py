@@ -30,7 +30,8 @@ def configure():
     kit.THEMES.update({
         "harbor_street": ("asphalt", ["shopfront", "shutter_block"], None, 0.12, "sky_storm",
                           ["harbor_street"]),
-        "revival_lounge": ("facility_floor", ["facility_wall"], "facility_panel", 0.0, "sky_storm",
+        # 同一間復原館（NE-462）：和第一、四章一樣的暖色木牆。
+        "revival_lounge": ("facility_floor", ["facility_wall"], "lounge_wall", 0.0, "sky_storm",
                            ["revival_lounge"]),
     })
 
@@ -63,6 +64,9 @@ def _hall(ground):
     area.prop("revival_lounge__hat_coat_rack", 51)
     for x in (10, 24, 40, 53):
         area.lamp(x, 11)
+    # 第 40 欄的霓虹燈管一整塊白（NE-462，同第四章）：發光壓到看得出燈管；後面第 53 欄照原款寫明，不會換款。
+    area.fixed_lamps({(40, 11): "neon_tube_bracket"}, glow=0.35, existing=True)
+    area.fixed_lamps({(53, 11): "led_lantern"}, existing=True)
     area.features = {"landmark": "阿梨站在吧台末端的暖燈下。"}
     return area
 
