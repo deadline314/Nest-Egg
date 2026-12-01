@@ -9810,7 +9810,7 @@
      "time": 0.45,
      "wait": false,
      "to": [
-      510.0,
+      578.0,
       296.0
      ],
      "angle": 0.3
@@ -9907,15 +9907,15 @@
      "do": "move",
      "id": "rin",
      "to": [
-      437.0,
+      427.0,
       296.0
      ],
      "time": 1.05,
      "pose": "run",
-     "then": "low_kneel",
+     "then": "kneel_both",
      "wait": true,
-     "pose_reason": "單膝跪低、上身前傾，手才碰得到地上的人或擔架。",
-     "pose_support": "前腳掌、後膝與後腳尖都在地板 y296。"
+     "pose_reason": "跪在倒地的鷺頭頂外側照看她，雙膝著地、腳收在身後，不跨過她。",
+     "pose_support": "雙膝與腳尖都在帳房地板 y296，在鷺的頭頂左邊。"
     },
     {
      "do": "sfx",
@@ -9925,12 +9925,12 @@
     },
     {
      "do": "wait",
-     "time": 0.75
+     "time": 1.3
     },
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "time": 0.6,
      "wait": true,
      "contact": [
@@ -9940,7 +9940,7 @@
      "angle": 1.45,
      "to": [
       200.0,
-      50.0
+      165.0
      ],
      "space": "part",
      "target_actor": "egret",
@@ -9949,16 +9949,16 @@
     {
      "do": "reach",
      "id": "rin",
-     "hand": "back",
+     "hand": "front",
      "time": 0.7,
      "wait": true,
      "contact": [
       96.5,
       37.5
      ],
-     "angle": 0.9,
+     "angle": 0.0,
      "to": [
-      469.0,
+      460.0,
       262.0
      ]
     },
@@ -9975,14 +9975,14 @@
      "hand": "front",
      "time": 0.75,
      "wait": true,
-     "angle": -1.2,
+     "angle": -1.6,
      "to": [
-      37.0,
-      228.0
+      14.0,
+      36.0
      ],
      "space": "part",
      "target_actor": "rin",
-     "part": "arm_front_lower"
+     "part": "hand_front"
     },
     {
      "do": "wait",
@@ -9994,14 +9994,14 @@
      "hand": "front",
      "time": 0.2,
      "wait": true,
-     "angle": -1.2,
+     "angle": -1.6,
      "to": [
-      37.0,
-      212.0
+      30.0,
+      30.0
      ],
      "space": "part",
      "target_actor": "rin",
-     "part": "arm_front_lower"
+     "part": "hand_front"
     },
     {
      "do": "reach",
@@ -10009,14 +10009,14 @@
      "hand": "front",
      "time": 0.2,
      "wait": true,
-     "angle": -1.2,
+     "angle": -1.6,
      "to": [
-      37.0,
-      228.0
+      14.0,
+      36.0
      ],
      "space": "part",
      "target_actor": "rin",
-     "part": "arm_front_lower"
+     "part": "hand_front"
     },
     {
      "do": "reach",
@@ -10024,14 +10024,14 @@
      "hand": "front",
      "time": 0.2,
      "wait": true,
-     "angle": -1.2,
+     "angle": -1.6,
      "to": [
-      37.0,
-      212.0
+      30.0,
+      30.0
      ],
      "space": "part",
      "target_actor": "rin",
-     "part": "arm_front_lower"
+     "part": "hand_front"
     },
     {
      "do": "reach",
@@ -10039,14 +10039,14 @@
      "hand": "front",
      "time": 0.2,
      "wait": true,
-     "angle": -1.2,
+     "angle": -1.6,
      "to": [
-      37.0,
-      228.0
+      14.0,
+      36.0
      ],
      "space": "part",
      "target_actor": "rin",
-     "part": "arm_front_lower"
+     "part": "hand_front"
     },
     {
      "do": "say",
@@ -10070,7 +10070,7 @@
     {
      "do": "reach",
      "id": "rin",
-     "hand": "back",
+     "hand": "front",
      "time": 1.4,
      "wait": false,
      "release": true
@@ -10103,7 +10103,7 @@
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "time": 0.5,
      "wait": true,
      "release": true
@@ -10777,6 +10777,16 @@
      "time": 1.35
     },
     {
+     "do": "part_layer",
+     "id": "porter_front",
+     "parts": [
+      "arm_front_upper",
+      "arm_front_lower",
+      "hand_front"
+     ],
+     "over": "egret"
+    },
+    {
      "do": "reach",
      "id": "porter_front",
      "hand": "front",
@@ -11020,6 +11030,16 @@
      "release": true
     },
     {
+     "do": "part_layer",
+     "id": "porter_front",
+     "parts": [
+      "arm_front_upper",
+      "arm_front_lower",
+      "hand_front"
+     ],
+     "over": ""
+    },
+    {
      "do": "reach",
      "id": "porter_rear",
      "hand": "front",
@@ -11107,7 +11127,7 @@
      "do": "move",
      "id": "rin",
      "to": [
-      498.0,
+      566.0,
       296.0
      ],
      "time": 1.2,
@@ -11172,7 +11192,7 @@
      ],
      "angle": 1.2,
      "to": [
-      512.0,
+      580.0,
       232.0
      ]
     },
@@ -11189,7 +11209,7 @@
      "do": "move",
      "id": "porter_rear",
      "to": [
-      516.0,
+      596.0,
       296.0
      ],
      "time": 0.8,
@@ -11219,7 +11239,7 @@
      ],
      "angle": -1.3,
      "to": [
-      512.0,
+      590.0,
       216.0
      ]
     },
