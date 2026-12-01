@@ -27,12 +27,13 @@ PRESS = [PAPER_POS[i] + PAPER_POINT[i] * PAPER_SCALE - (STAMP_BASE[i] - STAMP_GR
 HOVER = [PRESS[0], PRESS[1] - 7]
 # 接待椅（同一套窗邊椅鏡像成椅背在左，凜面向林小姐坐）：高 65（登記的 30 世界像素 × 2.19），座面在圖高 135/240。
 CHAIR_PATH = "res://art/environment/stages/ch3_reception_chair.png"
-CHAIR_SCALE = 65 / 240
-CHAIR_POS = [235, FLOOR - 65]
+# 椅座約 0.27H（比例表 0.25～0.30）：原本 0.22H 太矮，坐下時膝蓋比臀部高很多
+CHAIR_SCALE = 78 / 240
+CHAIR_POS = [235, FLOOR - 78]
 SEAT_Y = round(CHAIR_POS[1] + 135 * CHAIR_SCALE, 2)
 SEAT_RECT = [round(CHAIR_POS[0] + 26 * CHAIR_SCALE, 2), SEAT_Y, round(120 * CHAIR_SCALE, 2), round(FLOOR - SEAT_Y, 2)]
-RIN_SEAT_X = 272   # 面向右坐時臀部在原點左邊約 10：落在座面中間
-RIN_SAG = 0.75     # 骨盆最低點落在座面上（seat_contact_scan 量）
+RIN_SEAT_X = 250   # 面向右坐：臀部後緣靠到椅背（x 243.5），腳落在接待桌前的地板上
+RIN_SAG = 0.541    # 骨盆最低點落在座面上（seat_contact_scan --solve）
 SIT_REASON = "林小姐請她先坐一下，凜坐在接待桌前的椅子上等收件章。"
 SIT_SUPPORT = "接待椅座面 y=%.1f、x %.0f～%.0f；雙腳落在展示層地面 y=285。" % (SEAT_Y, SEAT_RECT[0], SEAT_RECT[0] + SEAT_RECT[2])
 
@@ -41,7 +42,9 @@ def definition() -> dict:
     return {
         "camera": {"pos": list(SHOT[:2]), "zoom": SHOT[2]},
         "floor": FLOOR,
-        "furniture": [{"id": "reception_chair", "kind": "seat", "rect": SEAT_RECT}],
+        # 接待椅的椅背前緣在座面左端；接待桌是落地的實心前板，腳伸不進去（solid）
+        "furniture": [{"id": "reception_chair", "kind": "seat", "rect": SEAT_RECT, "back_x": round(CHAIR_POS[0] + 26 * CHAIR_SCALE, 2)},
+                      {"id": "reception_desk", "kind": "counter", "rect": [DESK_POS[0], round(TABLE_Y, 2), round(320 * DESK_SCALE, 2), round(FLOOR - TABLE_Y, 2)], "solid": True, "plane": "back", "exempt": "接待櫃台由程式畫的平塗舞台組成，高度另列重畫清單"}],
         "layers": [
             dict(kind="gradient", top="#254564", bottom="#385674"),
             *(dict(kind="sprite", path="res://art/environment/materials/glass_curtain_body.png", pos=[x, -3],

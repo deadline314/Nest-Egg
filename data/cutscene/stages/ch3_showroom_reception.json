@@ -12,11 +12,25 @@
    "id": "reception_chair",
    "kind": "seat",
    "rect": [
-    242.04,
-    256.56,
-    32.5,
-    28.44
-   ]
+    243.45,
+    250.88,
+    39.0,
+    34.12
+   ],
+   "back_x": 243.45
+  },
+  {
+   "id": "reception_desk",
+   "kind": "counter",
+   "rect": [
+    300,
+    235.45,
+    87.6,
+    49.55
+   ],
+   "solid": true,
+   "plane": "back",
+   "exempt": "接待櫃台由程式畫的平塗舞台組成，高度另列重畫清單"
   }
  ],
  "layers": [
@@ -89,9 +103,9 @@
    "path": "res://art/environment/stages/ch3_reception_chair.png",
    "pos": [
     235,
-    220
+    207
    ],
-   "scale": 0.27083,
+   "scale": 0.325,
    "source_width": 166,
    "filter": "linear",
    "glow": false,

@@ -2410,20 +2410,6 @@
     },
     {
      "do": "move",
-     "id": "egret",
-     "to": [
-      353,
-      262.0
-     ],
-     "time": 0.48,
-     "pose": "walk",
-     "then": "sit",
-     "wait": false,
-     "pose_reason": "鷺回到茶桌右邊的凳子坐下。",
-     "pose_support": "臀部在右邊凳子的座面，兩腳踩在屋頂 y262。"
-    },
-    {
-     "do": "move",
      "id": "rin",
      "to": [
       268,
@@ -2432,7 +2418,21 @@
      "time": 0.48,
      "pose": "walk",
      "then": "idle",
-     "wait": true
+     "wait": false
+    },
+    {
+     "do": "move",
+     "id": "egret",
+     "to": [
+      353,
+      262.0
+     ],
+     "time": 0.48,
+     "pose": "walk",
+     "then": "sit",
+     "wait": true,
+     "pose_reason": "鷺回到茶桌右邊的凳子坐下。",
+     "pose_support": "臀部在右邊凳子的座面，兩腳踩在屋頂 y262。"
     },
     {
      "do": "say",
@@ -5346,8 +5346,8 @@
      "speaker": "window_clerk",
      "pose": "sit",
      "pose_reason": "職員坐在租攤窗口內核對合約。",
-     "pose_support": "辦公椅座面 x=384～419、y=300.0；雙腳以地板 y=340 支撐。",
-     "seat_sag": 0.332
+     "pose_support": "辦公椅座面 x=384～419、y=304.1；雙腳以地板 y=340 支撐。",
+     "seat_sag": 0.401
     },
     {
      "do": "prop_visible",
@@ -5567,8 +5567,8 @@
      "speaker": "window_clerk",
      "pose": "sit",
      "pose_reason": "職員坐在租攤窗口內核對合約。",
-     "pose_support": "辦公椅座面 x=384～419、y=300.0；雙腳以地板 y=340 支撐。",
-     "seat_sag": 0.332
+     "pose_support": "辦公椅座面 x=384～419、y=304.1；雙腳以地板 y=340 支撐。",
+     "seat_sag": 0.401
     },
     {
      "do": "prop_visible",
@@ -8508,7 +8508,7 @@
      "id": "yong",
      "kind": "yong",
      "pos": [
-      188.0,
+      172.0,
       296
      ],
      "facing": 1,
@@ -11231,6 +11231,23 @@
      "time": 0.35,
      "wait": true,
      "release": true
+    },
+    {
+     "do": "move",
+     "id": "porter_rear",
+     "to": [
+      560.0,
+      296.0
+     ],
+     "time": 0.6,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "porter_rear",
+     "dir": -1
     },
     {
      "do": "move",

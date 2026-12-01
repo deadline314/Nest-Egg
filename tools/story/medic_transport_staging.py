@@ -105,7 +105,8 @@ CHAIR_SCALE = 0.95 * M / 285.0
 CHAIR_POS = [170.0 - 85.0 * CHAIR_SCALE, FLOOR - 285.0 * CHAIR_SCALE]
 CHAIR_SEAT = {'id': 'restraint_chair_seat', 'kind': 'seat',
               'rect': [round(CHAIR_POS[0] + 20.0 * CHAIR_SCALE, 1), round(CHAIR_POS[1] + 150.0 * CHAIR_SCALE, 1),
-                       round(128.0 * CHAIR_SCALE, 1), round(FLOOR - CHAIR_POS[1] - 150.0 * CHAIR_SCALE, 1)]}
+                       round(128.0 * CHAIR_SCALE, 1), round(FLOOR - CHAIR_POS[1] - 150.0 * CHAIR_SCALE, 1)],
+              'back_x': round(CHAIR_POS[0] + 20.0 * CHAIR_SCALE, 1)}   # 椅背在座面左端（坐的人面向右）
 
 # --- 防水油布 ------------------------------------------------------------------------------------------
 TARP_F_SCALE = 0.62 * M / png_size('tarp_folded')[0]
@@ -383,7 +384,7 @@ def prop_to(prop_id, to=None, angle=None, time=0.0, wait_for=False, ease=None):
 
 # --- 前置：阿勇的結果與取帳 ----------------------------------------------------------------------------
 CUT_ROUTE = {'flag': 'yong_link_choice', 'equals': 'cut'}
-YONG_CHAIR_X = 188.0   # 面向右坐時臀部在原點左邊約 18：落在椅座 x 156～184 的中間
+YONG_CHAIR_X = 172.0   # 面向右坐：臀部後緣靠到椅背（座面左端 x≈156，seat_contact_scan 量）
 CHAIR = 'restraint_chair'
 
 
@@ -650,6 +651,8 @@ def fall_clear():
         reach('porter_rear', 'ch2_medic', to=BAG_POINT, time=.4, angle=1.0),
         show(BAG), wait(.3),
         reach('porter_rear', 'ch2_medic', release=True, time=.35),
+        # 扣完退回腳端：站在擔架另一側又沒俯身的人會夾在鷺與擔架架子兩層中間（上身蓋過她、腿在架子後面）
+        move('porter_rear', [REAR_STAND_X, FLOOR], .6), dict(do='face', id='porter_rear', dir=-1),
         # 凜從門口走到傘的右邊雙膝跪下（傘尖著地斜靠在裝卸機前，傘柄往她這邊斜），伸直近側的手握住傘柄
         move('rin', [RIN_UMBRELLA_X, FLOOR], .9), dict(do='face', id='rin', dir=-1),
         pose('rin', 'kneel_both', pose_reason='跪下撿起掉在地上的傘。', pose_support='兩膝與兩腳腳尖都在帳房地板 y296，傘在她前方。'),

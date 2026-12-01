@@ -280,6 +280,22 @@
   },
   {
    "kind": "sprite",
+   "id": "table_front",
+   "path": "res://art/environment/stages/ch1_kitchen_table_front.png",
+   "pos": [
+    196.25,
+    186.25
+   ],
+   "scale": 0.75,
+   "source_width": 210,
+   "filter": "linear",
+   "depth": "front",
+   "glow": false,
+   "support": "背景餐桌切出的前景層",
+   "visible": false
+  },
+  {
+   "kind": "sprite",
    "id": "meal_bowl",
    "path": "res://art/environment/scene_props/ali_kitchen_contacts/bowl.png",
    "pivot": [
@@ -287,7 +303,7 @@
     157
    ],
    "pos": [
-    252.0,
+    246.0,
     190.75
    ],
    "scale": 0.05288,
@@ -305,7 +321,7 @@
     8
    ],
    "pos": [
-    252.0,
+    246.0,
     182.82
    ],
    "angle": 3.141592653589793,
@@ -353,7 +369,8 @@
     238.75,
     56.25,
     61.5
-   ]
+   ],
+   "back_x": 168.0
   },
   {
    "id": "dining_chair_far",
@@ -363,7 +380,8 @@
     238.0,
     56.0025,
     62.25
-   ]
+   ],
+   "back_x": 384.0
   },
   {
    "id": "kitchen_door",

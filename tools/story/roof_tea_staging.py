@@ -129,6 +129,7 @@ def pass_check_card() -> list[dict]:
         dict(do="prop_visible", id=CARD, visible=False),
         dict(do="prop_release", id=CARD),
         reach("rin", "rin", release=True, time=0.3),
-        dict(do="move", id="egret", to=[EGRET_SEAT_X, FLOOR], time=0.48, pose="walk", then="sit", wait=False, pose_reason="鷺回到茶桌右邊的凳子坐下。", pose_support="臀部在右邊凳子的座面，兩腳踩在屋頂 y262。"),
-        dict(do="move", id="rin", to=[268, FLOOR], time=0.48, pose="walk", then="idle", wait=True),
+        # 兩人同時走開：凜的那一步排在前面（不等），坐姿檢查量鷺坐下時才看得到凜已經退到 268
+        dict(do="move", id="rin", to=[268, FLOOR], time=0.48, pose="walk", then="idle", wait=False),
+        dict(do="move", id="egret", to=[EGRET_SEAT_X, FLOOR], time=0.48, pose="walk", then="sit", wait=True, pose_reason="鷺回到茶桌右邊的凳子坐下。", pose_support="臀部在右邊凳子的座面，兩腳踩在屋頂 y262。"),
     ]

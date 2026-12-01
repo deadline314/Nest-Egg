@@ -72,6 +72,14 @@
     "feet_cut"
    ],
    "reason": "站在積水裡：水面蓋住腳是在涉水，看得出腳在水裡；擋到小腿以上仍算問題"
+  },
+  {
+   "occluder": "id=table_front",
+   "codes": [
+    "feet_cut",
+    "split"
+   ],
+   "reason": "NE-502：餐桌的前緣、桌裙與近側桌腳（舞台的 table_front 層）畫在演員前面，坐在桌邊的人大腿以下本來就在桌子後面；擋到頭與軀幹仍算問題"
   }
  ],
  "exceptions": [
