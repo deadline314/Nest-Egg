@@ -5453,7 +5453,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch3_mezzanine.tres": "3f18fcef6a0ee448b9da348dd4886076548c346379da9b1c6aeded0df0c1e39a",
 "res://data/levels/ch3_office_hall.tres": "c1d480af6d5a5411e87b3d9b8bba4407af704d21ce48017f7996f628a49c3336",
 "res://data/levels/ch3_pawnshop.tres": "40eb822a1092b0aa58720687704f58318b3a45d5b59a716f146da4eb788b1c73",
-"res://data/levels/ch3_plaza.tres": "54526a799de15c3345c48ca8a76a8e166fb8b799942692e5887e84baf590ce2a",
+"res://data/levels/ch3_plaza.tres": "5a99ccaf2cbd1a197e4f96b714bf919b89789dd07c269d3142c9336a1717219b",
 "res://data/levels/ch3_pump.tres": "fd342880557ce43f6a49587558447eb90cca2a1c26d02a3169d22b9e5da5fae0",
 "res://data/levels/ch3_showroom.tres": "1d909e2d249a5be4656cd0bf0e26b02f3563d3956be6e5ec0598911870e25ce0",
 "res://data/levels/ch4_factory_approach.tres": "7acc33284f01c981001e92a75a387722443f35e7c82a9136aa15e08321f01cd1",

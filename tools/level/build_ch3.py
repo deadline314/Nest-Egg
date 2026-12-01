@@ -154,7 +154,8 @@ PORTALS = {
 THEMES = {
     # 區域 -> (地形材質, 立面清單, 室內牆面貼圖, 鏤空機率, 天空, 道具資料夾)
     'pawnshop': ('concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_haze', ['pawnshop_front', 'pawnshop_kitchen', 'basement_door', 'harbor_street', 'radio_workbench']),
-    'plaza': ('plaza_asphalt', ['shopfront', 'shutter_block', 'warehouse'], None, 0.22, 'sky_haze', ['harbor_plaza', 'sluice_hall', 'harbor_street']),
+    # 廣場的背景（NE-462 室外背景第二區）：白天小雨的港區廣場自己的立面（公家辦事處、倉庫、騎樓），照公眾攤道的做法。
+    'plaza': ('plaza_asphalt', ['plaza_square'], None, 0.22, 'sky_haze', ['harbor_plaza', 'sluice_hall', 'harbor_street']),
     'pump': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['sluice_hall', 'control_room', 'mezzanine']),
     'mezzanine': ('steel_plate', ['facility_wall'], 'facility_panel', 0.0, 'sky_storm', ['mezzanine', 'anchor_phone_booth', 'clinic']),
     'clinic': ('facility_floor', ['facility_wall'], 'facility_panel', 0.0, 'sky_storm', ['clinic', 'nursing_ward', 'control_room']),
@@ -251,7 +252,7 @@ def _build_plaza_v1():
     a.stand(93, 'Ⅰ')
     for x in (12, 28, 66, 86):
         a.lamp(x, 12)  # 戶外街燈約 4 公尺高（BG-36）
-    a.zone(0, 'plaza')
+    a.zone(0, 'plaza_day_rain')   # 劇本是白天小雨（STORY_CONSTRAINTS.md 第 90 行），原本是洋紅霓虹的夜配色
     a.features = {'landmark': '貨梯纜輪與導軌（x=48）', 'reward': '高架維修盒（x=75，第 13 列）',
                   'shortcut': '外梯 SC5（x=60）接通後直達泵室上橋'}
     return a
@@ -529,6 +530,7 @@ SUMP_X0, SUMP_X1 = 40, 61
 
 def build_plaza():
     a = kit._v2_area(_build_plaza_v1())
+    a.backdrop = [("far_skyline", 0.12, 300.0, 2560), ("mid_buildings", 0.26, 320.0, 2560)]   # 不要近處的電線桿剪影（NE-462）
     # 維修升降台（NE-460，升降梯第一次出現）：廣場沒有敵人，站上去就會帶你上去，頂端跨一步到維修盒的平台。
     # 升降台停在底端時和地面齊平，台底下是兩格深的空槽（第 69～71 欄）：從地面走過去就只踩在台上，才帶得走人；
     # 台面底下若是實心，腳下踩的是那塊實心，升降台會自己升上去。台在上面時槽是空的，掉進去跳得出來。

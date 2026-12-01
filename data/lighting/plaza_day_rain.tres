@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="LightingProfile" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/lighting_profile.gd" id="1_script"]
+[ext_resource type="Script" path="res://data/scripts/lamp_style.gd" id="2_lamp"]
+
+[sub_resource type="Resource" id="LampStyle_1"]
+script = ExtResource("2_lamp")
+colors = PackedColorArray(1.0,0.55,0.4,1)
+energy = 0.7
+radius = 150.0
+flicker_chance = 0.0
+dead_chance = 0.0
+pulse_hz = 0.0
+fixtures = PackedStringArray("street_head", "led_lantern")
+supply = &"stable"
+fixture_tint = 0.2
+
+[resource]
+script = ExtResource("1_script")
+id = &"plaza_day_rain"
+ambient_color = Color(0.44,0.46,0.5,1)
+background_tint = Color(0.92,0.94,0.98,1)
+fog_color = Color(0.52,0.56,0.6,1)
+fog_density = 0.6
+glow_threshold = 1.2
+glow_intensity = 0.6
+saturation = 0.62
+contrast = 1.05
+shadow_tint = Color(0.95,0.99,1.05,1)
+highlight_tint = Color(1.02,1.01,1.0,1)
+vignette = 0.3
+grain = 0.0
+aberration = 0.002
+lamp_style = SubResource("LampStyle_1")
+neon_colors = PackedColorArray(1.0,0.5,0.4,1)
+neon_energy = 0.35
+character_floor = 0.62
+rim_color = Color(0.75,0.88,1.0,1)
+rim_energy = 0.3
