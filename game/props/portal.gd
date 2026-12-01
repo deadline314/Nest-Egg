@@ -277,7 +277,11 @@ func _rattle_offset() -> float:
 
 ## 門框墊在最後面（門洞在圖裡畫成暗的），門板蓋在門洞上，橫閂與封條在門板前面；狀態燈由自己（自發光）畫。
 func _build_door(top_left: Vector2) -> void:
-	_look = DoorLooks.for_area(area_id)
+	_look = DoorLooks.look(String(data.look)) if data.look != &"" else {}
+	if _look.is_empty():
+		if data.look != &"":
+			push_error("[Portal] %s 的門 %s 指定的外觀「%s」不能用，改用這一區的外觀。" % [area_id, data.id, data.look])
+		_look = DoorLooks.for_area(area_id)
 	if _look.is_empty():
 		_art = FixtureArt.attach(self, &"door_steel", top_left, Vector2(data.width, data.height))
 		return

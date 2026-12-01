@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LiveCableData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/live_cable_data.gd" id="1_cable"]
+
+[resource]
+script = ExtResource("1_cable")
+id = &"live_cable_quiet"
+display_name = "斷電纜"
+water_width = 144.0
+warning_seconds = 0.45
+live_seconds = 3.0
+damage = 2
+source_id = &"live_cable_quiet"

@@ -1484,17 +1484,19 @@ def write_theme(area, theme_key):
     # 地形材質的分段與室內牆的分段合併成同一組區段。
     surfaces = list(area.material_zones or [(0, material)])
     walls = list(getattr(area, 'interior_zones', None) or [(0, interior)])
-    starts = sorted({s for s, _ in surfaces} | {s for s, _ in walls})
+    # 鏤空機率也可以分段（area.hole_zones：[(起點欄, 機率), ...]，NE-462：裝卸間的室內牆不鏤空）；沒寫就整區用主題的值。
+    hole_table = list(getattr(area, 'hole_zones', None) or [(0, holes)])
+    starts = sorted({s for s, _ in surfaces} | {s for s, _ in walls} | {s for s, _ in hole_table})
     pick = lambda table, at: [value for start, value in table if start <= at][-1] if any(start <= at for start, _ in table) else table[0][1]
     for start in starts:
-        surface, wall = pick(surfaces, start), pick(walls, start)
+        surface, wall, zone_holes = pick(surfaces, start), pick(walls, start), pick(hole_table, start)
         surface_ref = w.ext(f'res://data/environment/materials/{surface}.tres')
         body = [f'script = ExtResource("{zone_script}")', f'from_tile = {start}', f'material = ExtResource("{surface_ref}")',
                 f'facades = Array[ExtResource("{facade_script}")]([{facade_refs}])']
         if wall:
             scale = 8 if wall in ('facility_panel', 'hangar_wall', 'steel_plate', 'wood_panel', 'kitchen_green_panel', 'lounge_wall') else 4
             body += [f'interior = "res://art/environment/materials/{wall}_body.png"', f'interior_scale = {scale}']
-        body += [f'hole_chance = {holes}', f'label = "{area.name}"']
+        body += [f'hole_chance = {zone_holes}', f'label = "{area.name}"']
         zones.append(w.sub(body))
     layers = []
     # 一區可以有自己的背景層（area.backdrop，NE-462 室外背景試點：公眾攤道拿掉遠處的電線桿剪影），沒寫就用共用的三層。
@@ -1573,6 +1575,8 @@ def write_level(area, theme_key=None, level_id=None, map_name=None, persist=True
             if p.get('h'):
                 body.append(f'height = {p["h"]}')
             body.append(f'style = "{p.get("style", "door")}"')
+            if p.get('look'):
+                body.append(f'look = &"{p["look"]}"')
             sid = w.sub(body)
             legend.append(f'"{c}": SubResource("{sid}")')
     zone_script = w.ext('res://data/scripts/lighting_zone.gd', 'Script')

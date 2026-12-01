@@ -10,6 +10,7 @@
 |---|---|---|---|
 | `!` | `data/props/suspended_crate.tres` | 吊掛貨箱（NE-397） | 第一章倉庫、第二章裝卸間 |
 | `¡` | `data/props/suspended_crate_low.tres` | 短鏈的吊掛貨箱：吊在只有 5 格高的走道底下（NE-456） | 第四章接線廊 |
+| `ϕ` | `data/props/live_cable_quiet.tres` | 不掛提示的斷電纜：同一區已經有一條電纜教過「射斷電纜」時用（NE-462） | 第二章市集入口（第 65 欄） |
 | `‼` | `data/props/suspended_crate_quiet.tres` | 不掛提示的吊掛貨箱：同一區已經有一個貨箱教過「射斷吊鏈」時用（NE-462） | 第一章倉庫（開關守衛頭上） |
 | `σ` | `data/props/steam_valve.tres` | 蒸汽閥（NE-398） | 第一章街道、倉庫深處 |
 | `φ` | `data/props/live_cable.tres` | 斷電纜與積水（NE-400） | 第二章市集入口、第三章夾層、第四章接線廊 |

@@ -38,6 +38,9 @@ enum Mode {
 @export var width: int = 24
 @export var height: int = 44
 @export_enum("door", "ladder", "road", "hidden") var style: String = "door"
+## 這一扇門的外觀（data/environment/door_looks.json 的 looks id）；空白＝依區域（DoorLooks.for_area）。
+## 寫錯的 id 會記錄位置並退回區域的外觀（NE-462：帳房的家屬出口是過場舞台上那扇加鍊子的鐵柵門）。
+@export var look: StringName = &""
 
 
 func is_locked_door() -> bool:

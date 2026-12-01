@@ -1650,7 +1650,7 @@ func _test_mechanic_placements() -> void:
 		# [區域, 機關資源, 地圖格]
 		["res://data/levels/ch2_loading.tres", "res://data/props/suspended_crate.tres", Vector2i(73, 35)],
 		["res://data/levels/ch2_market_gate.tres", "res://data/props/live_cable.tres", Vector2i(40, 35)],
-		["res://data/levels/ch2_market_gate.tres", "res://data/props/live_cable.tres", Vector2i(65, 35)],
+		["res://data/levels/ch2_market_gate.tres", "res://data/props/live_cable_quiet.tres", Vector2i(65, 35)],   # 同一句提示只在第 40 欄那條（NE-462）
 		["res://data/levels/ch3_pump.tres", "res://data/props/decoy_radio.tres", Vector2i(37, 35)],
 		["res://data/levels/ch3_mezzanine.tres", "res://data/props/decoy_radio.tres", Vector2i(61, 35)],
 		["res://data/levels/ch3_mezzanine.tres", "res://data/props/live_cable.tres", Vector2i(63, 35)],
@@ -2086,6 +2086,28 @@ func _test_doors() -> void:
 	check(DoorLooks.for_area("ch1_pawnshop")["id"] == "wood" and DoorLooks.for_area("ch3_office_hall")["id"] == "office" and DoorLooks.for_area("ch1_warehouse")["id"] == "steel",
 		"door looks follow the area")
 	var level := await start_level(level_data())
+	# 單扇門可以指定外觀（NE-462）：寫了就用那一扇的，寫錯的退回區域的外觀。
+	for case: Array in [[&"iron_gate", "iron_gate"], [&"no_such_look", "steel"]]:
+		var gate_data := PortalData.new()
+		gate_data.id = StringName("ne462_" + String(case[0]))
+		gate_data.width = 28
+		gate_data.height = 56
+		gate_data.look = case[0]
+		var gate := Portal.new()
+		gate.configure(gate_data, Vector2i(10, 10))
+		gate.area_id = "ch1_warehouse"
+		gate.position = Vector2(600, 300)
+		level.add_child(gate)
+		await frames(1)
+		check(gate._look.get("id") == case[1], "a door with look %s gets %s (%s)" % [case[0], case[1], gate._look.get("id")])
+		gate.queue_free()
+	var family_exit := (load("res://data/levels/ch2_ledger_office.tres") as LevelData)
+	var family_look := &""
+	for key: String in family_exit.legend:
+		var entry: Variant = family_exit.legend[key]
+		if entry is PortalData and (entry as PortalData).id == &"office_family":
+			family_look = (entry as PortalData).look
+	check(family_look == &"iron_gate", "the ledger office's family exit is the S13 stage's chained iron gate (%s)" % family_look)
 	var doors := {}
 	for state: StringName in [Portal.STATE_OPEN, Portal.STATE_LOCKED, Portal.STATE_STORY]:
 		var data := PortalData.new()

@@ -1637,7 +1637,7 @@
 		},
 		"res://data/levels/ch2_ledger_office.tres": {
 			"layout": "res://data/levels/ch2_ledger_office_map.json",
-			"level_sha256": "ecea6ab9434a6a13f241128b3179e51299f52480e710140eda7cb75599309894",
+			"level_sha256": "55512ae855276070a406e9a1a44d7cce67685b4a8d38d737fe02b1499faa6266",
 			"layout_sha256": "57ed9ca3a35d6c3e5321fedb1ab7fc6e9bfcce15a2533dd92ad9ab2a2b2debae",
 			"paths": {
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__xiaowei_bed.png": true,
@@ -2049,8 +2049,8 @@
 		},
 		"res://data/levels/ch2_market_gate.tres": {
 			"layout": "res://data/levels/ch2_market_gate_map.json",
-			"level_sha256": "aba5a6a6cfe5aabf47d12bd69ea9b5de39f50e34706d25d282134dd983acb4d8",
-			"layout_sha256": "05c3d7208770434c17737010c0bf969e5e3073ed463acc18aa5a277bf4eedc59",
+			"level_sha256": "20d246058b5fd54557a20622521fb887f416458c4d2b4e4e2d5266e284b00f19",
+			"layout_sha256": "67a9be24717ec878263ad148dc35e75c1ad3d459b7cb62a3ef6614f10c496518",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__cut_lock_gate.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__cut_lock_gate_n.png": false,
@@ -4805,6 +4805,8 @@
 				"res://art/characters/ch2_greycoat/parts/leg_lower_n.png": true,
 				"res://art/characters/ch2_greycoat/parts/leg_upper.png": true,
 				"res://art/characters/ch2_greycoat/parts/leg_upper_n.png": true,
+				"res://art/characters/ch2_greycoat/parts/neck_fill.png": true,
+				"res://art/characters/ch2_greycoat/parts/neck_fill_n.png": true,
 				"res://art/characters/ch2_greycoat/parts/pelvis.png": true,
 				"res://art/characters/ch2_greycoat/parts/pelvis_n.png": true,
 				"res://art/characters/ch2_greycoat/parts/torso.png": true,

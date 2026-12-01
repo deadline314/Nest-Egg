@@ -132,7 +132,7 @@
 			"height": 24.0,
 			"id": "ch2_ledger_office",
 			"layout_path": "res://data/levels/ch2_ledger_office_map.json",
-			"sha256": "ecea6ab9434a6a13f241128b3179e51299f52480e710140eda7cb75599309894",
+			"sha256": "55512ae855276070a406e9a1a44d7cce67685b4a8d38d737fe02b1499faa6266",
 			"tile_size": 16.0
 		},
 		{
@@ -168,7 +168,7 @@
 			"height": 40.0,
 			"id": "ch2_market_gate",
 			"layout_path": "res://data/levels/ch2_market_gate_map.json",
-			"sha256": "aba5a6a6cfe5aabf47d12bd69ea9b5de39f50e34706d25d282134dd983acb4d8",
+			"sha256": "20d246058b5fd54557a20622521fb887f416458c4d2b4e4e2d5266e284b00f19",
 			"tile_size": 16.0
 		},
 		{
