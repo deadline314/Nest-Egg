@@ -142,7 +142,7 @@ THEMES = {
     'market': ('asphalt', ['shopfront', 'apartment'], None, 0.22, 'sky_misty_dawn', ['neon_market', 'harbor_street', 'accounting_lobby', 'rooftop']),
     'ali_home': ('concrete', ['apartment'], 'brick', 0.0, 'sky_storm', ['ali_kitchen']),
     'loading': ('concrete', ['warehouse', 'shutter_block'], None, 0.22, 'sky_haze', ['dock_warehouse', 'neon_market', 'harbor_street']),
-    'ledger_front': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['yong_hideout', 'accounting_lobby', 'anchor_phone_booth']),
+    'ledger_front': ('concrete', ['warehouse'], 'dark_brick', 0.0, 'sky_storm', ['yong_hideout', 'accounting_lobby', 'anchor_phone_booth']),   # 和帳房同一棟：暗紅磚（NE-462）
     'ledger_office': ('concrete', ['warehouse'], 'dark_brick', 0.0, 'sky_storm', ['yong_hideout', 'ch2_medic_transport']),   # 暗紅磚牆對齊 S13 舞台（NE-462）
     'lounge_front': ('asphalt', ['facility_wall', 'shutter_block'], None, 0.22, 'sky_storm', ['clinic', 'revival_lounge', 'guest_book_room']),
 }
@@ -539,6 +539,8 @@ def build_market():
 
 def build_loading():
     a = kit._v2_area(_build_loading_v1())
+    # 裝卸間（第 104 欄起，有天花板的室內）原本沒有室內牆，背後一片黑；換成倉庫的機庫牆（NE-462）。
+    a.interior_zones = [(0, None), (104, 'hangar_wall')]
     # 門簾凹室（NE-426）、吊掛貨箱（NE-405）、可射暗的燈（NE-399）與「不被發現」挑戰（NE-411）。
     a.put(7, 35, MECH_HIDING_SPOT)
     a.put(73, 35, MECH_SUSPENDED_CRATE)
