@@ -35,7 +35,8 @@ def extend_forecourt(room):
     room.prop("broadcast_outside__cooling_valve", 28, y=19, support="ground", react="ch6_diversion_wheel")
     room.prop("sluice_hall__release_console", 35, y=18, support="ground", react="ch6_drain_indicator")
     room.prop("abandoned_factory__power_panel", 45, y=16, support="ground", react="ch6_backup_indicator")
-    room.lamp(39, 13)
+    # 前庭的路燈（NE-462）：雨棚的光影區段從第 49 欄起，這一盞在區段外，燈色原本輪到青色、燈具一片全白；寫明、壓低。
+    room.fixed_lamps({(39, 13): "street_head"}, glow=0.4, color="#dfe8f2")
 
 
 def recording_booth(kit, ground):

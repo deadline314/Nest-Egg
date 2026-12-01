@@ -64,5 +64,7 @@
     {"id": "harbor_plaza__lift_control_box", "x": 34, "y": 14, "dx": 3.7, "support": "wall"},
     {"id": "broadcast_outside__cable_reel", "x": 15, "y": 19, "support": "ground"},
     {"id": "broadcast_outside__sandbag_barrier", "x": 52, "y": 19, "support": "ground"}
-  ]
+  ],
+  "lamp_fixtures": {"31,14": {"fixture": "bulkhead_wall", "glow": 0.45, "energy": 1.0, "color": "#e9e1d2"}, "38,18": {"fixture": "bulkhead_wall", "glow": 0.45, "energy": 1.0, "color": "#e9e1d2"}, "57,13": {"fixture": "street_head", "glow": 0.4, "energy": 1.0, "color": "#ffc27a"}},
+  "ground_section": {"style": "steel", "start": 14, "min_level": 0.16, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5, "lip_shadow": 0.7}
 }

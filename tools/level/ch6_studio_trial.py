@@ -25,7 +25,8 @@ PEOPLE = {
 def extend_canopy(room):
     room.ceiling(49, 54, 14)
     room.zone(49, "ch6_studio_light", blend=5)
-    room.lamp(52, 15)
+    # 雨棚下的白燈（「亮著白燈的錄音室雨棚」）：照原款寫明、發光壓低，不過曝（NE-462）。
+    room.fixed_lamps({(52, 15): "cage_worklight"}, glow=0.45)
     room.features["landmark"] = "水位尺、前庭泵房與亮著白燈的錄音室雨棚。"
 
 

@@ -30,5 +30,6 @@
   "props": [
     {"id": "rain_chase_alley__ali_window", "x": 16, "y": 16, "support": "wall"},
     {"id": "harbor_plaza__fallen_umbrellas", "x": 21, "ground": true}
-  ]
+  ],
+  "lamp_fixtures": {"14,14": {"fixture": "tin_shade_bulb", "glow": 0.45, "energy": 1.0, "color": "#ffc878"}, "25,14": {"fixture": "tin_shade_bulb", "glow": 0.45, "energy": 1.0, "color": "#ffc878"}}
 }
