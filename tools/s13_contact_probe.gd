@@ -125,4 +125,8 @@ func _window(q: Array, scale := 1.9, ground := 296.0, sag := -1.0) -> void:
 			best_angle = angle
 	var shown := "搆不到" if best.is_empty() else "演員 x %.0f～%.0f（中間 %.0f），手的方向 %.2f" % [target.x + best[0], target.x + best[-1], target.x + (best[0] + best[-1]) * 0.5, best_angle]
 	print("REACH ", q[7], "：", shown)
+	if not best.is_empty():
+		# 站在範圍中間時膝與腳落在哪裡（排站位時看會不會和別人的身體重疊）
+		a.position = Vector2(target.x + (best[0] + best[-1]) * 0.5, ground)
+		print("  at x=%.0f kneeF=%s kneeB=%s footF=%s footB=%s hip=%s" % [a.position.x, _bone(a, "leg_front_lower"), _bone(a, "leg_back_lower"), _bone(a, "foot_front"), _bone(a, "foot_back"), _bone(a, "hip")])
 	a.free()
