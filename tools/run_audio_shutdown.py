@@ -28,7 +28,7 @@ def main():
     names = ['game/main.gd', 'autoload/sfx.gd', 'autoload/music.gd', 'autoload/ambience.gd',
              'core/audio/audio_release.gd', 'core/audio/crossfade_player.gd',
              'data/audio/sound_bank.json', 'data/audio/music.json', 'data/audio/ambience.json',
-             'audio/sfx/beep_02.ogg', 'tests/probes/audio_shutdown.gd',
+             'audio/sfx/beep_02.ogg', 'core/audio/ui_sound.gd', 'audio/sfx/ui_notify_01.ogg', 'tests/probes/audio_shutdown.gd',
              'tests/probes/audio_shutdown.tscn', 'tools/run_audio_shutdown.py', 'tools/runtime_probe.py']
     hashes = {}
     for name in names:

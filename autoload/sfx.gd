@@ -483,6 +483,8 @@ func preview_volume_db(id: StringName) -> float:
 
 ## 停止所有播放中的音效（切換場景或結束遊戲時呼叫，避免播放實例殘留）。
 func stop_all() -> void:
+	# 介面音效有自己的發聲位（UiSound），一起停：結束程序時還在播的提示音會讓播放實例與 OGG 串流洩漏到結束之後（BG-110）。
+	UiSound.stop_all()
 	for i in _players.size():
 		if _voice_choke[i] != null:
 			_voice_choke[i].kill()

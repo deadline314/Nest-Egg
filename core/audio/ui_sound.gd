@@ -114,6 +114,14 @@ static func _voice() -> AudioStreamPlayer:
 	return stolen
 
 
+## 停掉所有介面音效並放開串流（Sfx.stop_all 一起呼叫：結束程序前 AudioRelease.settle 會等混音端放掉它們）。
+static func stop_all() -> void:
+	for player in _players:
+		if is_instance_valid(player):
+			player.stop()
+			player.stream = null
+
+
 ## 資料檢查：回傳錯誤訊息清單（空 = 沒問題）。
 static func validate() -> PackedStringArray:
 	_ensure_loaded()
