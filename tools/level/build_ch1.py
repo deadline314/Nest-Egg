@@ -1497,7 +1497,8 @@ def write_theme(area, theme_key):
         body += [f'hole_chance = {holes}', f'label = "{area.name}"']
         zones.append(w.sub(body))
     layers = []
-    for tex, scroll, bottom, source_width in BACKDROP:
+    # 一區可以有自己的背景層（area.backdrop，NE-462 室外背景試點：公眾攤道拿掉遠處的電線桿剪影），沒寫就用共用的三層。
+    for tex, scroll, bottom, source_width in (getattr(area, 'backdrop', None) or BACKDROP):
         ext = 'png' if tex == 'near_foreground' else 'webp'
         extra = ['tint = Color(1.3, 1.3, 1.4, 1)', 'texture_scale = 4'] if ext == 'webp' else []
         layers.append(w.sub([f'script = ExtResource("{layer_script}")', f'texture = "res://art/environment/backdrop/{tex}.{ext}"'] + extra +
