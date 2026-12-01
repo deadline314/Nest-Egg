@@ -19,6 +19,8 @@ var _zooms: Array[float] = [1.0, 3.4]
 var _trace_joint := ""
 var _trace_frame := 0
 var _only_npc_pose := ""
+## --npc-from=<姿勢>：先停在這個姿勢，量測一開始才換成 --npc-pose（量過渡途中的接點：受擊倒地、同步起身）。
+var _npc_from := ""
 ## Single-factor diagnostic only: show one named neighbouring material.
 var _diagnostic_include_part := ""
 var _diagnostic_whole_rig := false
@@ -80,6 +82,7 @@ func _run() -> void:
 		elif arg.begins_with("--trace-joint="): _trace_joint = arg.trim_prefix("--trace-joint=")
 		elif arg.begins_with("--trace-frame="): _trace_frame = int(arg.trim_prefix("--trace-frame="))
 		elif arg.begins_with("--npc-pose="): _only_npc_pose = arg.trim_prefix("--npc-pose=")
+		elif arg.begins_with("--npc-from="): _npc_from = arg.trim_prefix("--npc-from=")
 		elif arg.begins_with("--diagnostic-include-part="): _diagnostic_include_part = arg.trim_prefix("--diagnostic-include-part=")
 		elif arg == "--diagnostic-whole-rig": _diagnostic_whole_rig = true
 		elif arg == "--alpha-only": _alpha_only = true
@@ -285,11 +288,12 @@ func _run() -> void:
 						elif _npc_performance:
 							input.two_handed = false
 							input.crouching = false
-							input.npc_pose = expected_npc_pose
+							input.npc_pose = StringName(_npc_from) if not _npc_from.is_empty() else expected_npc_pose
 							# Warm the actual resting posture before starting the full performance.
 							for tick in 180:
 								rig.animate(1.0 / 60.0, input)
 							assert((rig.animator as NpcAnimator)._use_npc)
+							input.npc_pose = expected_npc_pose
 							input.npc_loop = expected_npc_loop
 							input.talking = pose == "sit_talk"
 							input.listening = pose == "sit_listen"
