@@ -11,7 +11,7 @@
 [ext_resource type="Resource" path="res://data/enemies/ch2_bill_thrower.tres" id="9_ch2_bill_thrower"]
 [ext_resource type="Resource" path="res://data/enemies/ch2_escort.tres" id="10_ch2_escort"]
 [ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="11_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/market_gate.tres" id="12_market_gate"]
+[ext_resource type="Resource" path="res://data/lighting/market_day_rain.tres" id="12_market_day_rain"]
 [ext_resource type="Resource" path="res://data/environment/themes/ch2_market_gate.tres" id="13_ch2_market_gate"]
 [ext_resource type="Script" path="res://data/scripts/area_challenge_data.gd" id="14_area_challenge_data"]
 [ext_resource type="Resource" path="res://data/challenges/ch2_market_gate_environment.tres" id="15_ch2_market_gate_environment"]
@@ -81,7 +81,7 @@ style = "road"
 script = ExtResource("11_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("12_market_gate")
+profile = ExtResource("12_market_day_rain")
 
 [resource]
 script = ExtResource("1_level_data")

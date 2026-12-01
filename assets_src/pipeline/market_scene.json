@@ -1,0 +1,116 @@
+{
+ "_說明": "第二章公眾攤道與市集入口自己的背景（NE-462 室外背景試點）：市集的立面模組（一樓攤子、樓上店屋、屋簷）與中景背景層。用 qwen_scenes.py --pipeline market_scene 生成，再用 scene_facade.py 轉成立面模組。",
+ "styles": {
+  "market": "Anime cel-shaded background painting in the style of Studio Trigger's Cyberpunk Edgerunners: flat colour areas, clean ink outlines, hard-edged two-tone cel shading, seen perfectly straight from the front like a flat theatre flat, no perspective, no vanishing point, a completely deserted place where nobody is present, overcast grey rainy daylight, wet surfaces, muted but clear local colours (faded red, cream, teal, rust brown, grey concrete), clearly lighter than a night scene."
+ },
+ "images": [
+  {
+   "id": "market_stall_g0",
+   "kind": "scene",
+   "style": "market",
+   "seed": 46301,
+   "gen": [
+    1280,
+    800
+   ],
+   "px": [
+    384,
+    240
+   ],
+   "out": "assets_src/work/market_scene/market_stall_g0.webp",
+   "prompt": "The ground floor of an old harbour market shophouse filling the whole frame edge to edge: a striped red and cream canvas awning stretched across the top third, under it a market stall with a wooden counter and plastic crates of green vegetables and oranges, an unlit red paper lantern hanging from the awning, rain dripping from the awning edge, behind the stall the half-raised grey rolling shutter of the shop, thin concrete pillars at the very left and right edges, the bottom edge is the wet street line.",
+   "facade_png": "art/environment/facades/market_stall_g0.png"
+  },
+  {
+   "id": "market_stall_g1",
+   "kind": "scene",
+   "style": "market",
+   "seed": 46302,
+   "gen": [
+    1280,
+    800
+   ],
+   "px": [
+    384,
+    240
+   ],
+   "out": "assets_src/work/market_scene/market_stall_g1.webp",
+   "facade_png": "art/environment/facades/market_stall_g1.png",
+   "prompt": "The ground floor of an old harbour market shophouse filling the whole frame edge to edge: a striped teal and white canvas awning stretched across the top third, under it a fishmonger's stall with a steel counter covered in crushed ice and silver fish, a hanging hand scale, blue plastic buckets, an unlit red paper lantern hanging at one side, rain dripping from the awning edge, behind the stall a dark open shop interior, thin concrete pillars at the very left and right edges, the bottom edge is the wet street line."
+  },
+  {
+   "id": "market_stall_g2",
+   "kind": "scene",
+   "style": "market",
+   "seed": 46303,
+   "gen": [
+    1280,
+    800
+   ],
+   "px": [
+    384,
+    240
+   ],
+   "out": "assets_src/work/market_scene/market_stall_g2.webp",
+   "facade_png": "art/environment/facades/market_stall_g2.png",
+   "prompt": "The ground floor of an old harbour market shophouse filling the whole frame edge to edge: a faded orange tarpaulin awning on a bent metal frame across the top third, under it a dry goods and second-hand electronics stall with stacked cardboard boxes, old radios and rice sacks on a folding table, a string of unlit red paper lanterns along the awning, rain dripping, behind it a closed grey rolling shutter with peeling paint, thin concrete pillars at the very left and right edges, the bottom edge is the wet street line."
+  },
+  {
+   "id": "market_shop_b0",
+   "kind": "scene",
+   "style": "market",
+   "seed": 46314,
+   "gen": [
+    1280,
+    640
+   ],
+   "px": [
+    384,
+    192
+   ],
+   "out": "assets_src/work/market_scene/market_shop_b0.webp",
+   "facade_png": "art/environment/facades/market_shop_b0.png",
+   "prompt": "A tight close crop from the middle of an old harbour shophouse's upper floor, the wall fills every pixel of the frame from edge to edge with no sky, no roof, no street and no building outline visible, seen perfectly flat from the front: stained grey-green concrete wall, two plain rectangular windows with rusty metal grilles side by side, wet white shirts hanging on a pole under one window, an air conditioner box bolted between them, a narrow blank faded cream sign board, rain streaks running down the wall, proportions two wide to one tall."
+  },
+  {
+   "id": "market_shop_b1",
+   "kind": "scene",
+   "style": "market",
+   "seed": 46315,
+   "gen": [
+    1280,
+    640
+   ],
+   "px": [
+    384,
+    192
+   ],
+   "out": "assets_src/work/market_scene/market_shop_b1.webp",
+   "facade_png": "art/environment/facades/market_shop_b1.png",
+   "prompt": "A tight close crop from the middle of an old harbour shophouse's upper floor, the wall fills every pixel of the frame from edge to edge with no sky, no roof, no street and no building outline visible, seen perfectly flat from the front: faded cream square tiles with rust streaks, one wide window with a small rusty balcony railing and two potted plants, a sagging string of unlit red paper lanterns crossing in front of the wall, a black drain pipe and a few cables running across, proportions two wide to one tall."
+  },
+  {
+   "id": "market_shop_cap0",
+   "kind": "scene",
+   "style": "market",
+   "seed": 46306,
+   "gen": [
+    1536,
+    192
+   ],
+   "px": [
+    384,
+    48
+   ],
+   "out": "assets_src/work/market_scene/market_shop_cap0.webp",
+   "facade_png": "art/environment/facades/market_shop_cap0.png",
+   "prompt": "The flat roof edge of an old harbour shophouse filling the whole frame edge to edge, seen flat from the front: a grey concrete parapet with a rusty metal railing, a blue tarpaulin tied over part of it, a small water tank and a bent TV antenna, grey rainy sky above, proportions eight wide to one tall."
+  }
+ ],
+ "facade_recede": {
+  "brightness": 0.72,
+  "saturation": 0.75,
+  "contrast": 0.8
+ },
+ "facade_glow": "window"
+}

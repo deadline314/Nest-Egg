@@ -383,6 +383,9 @@
    "market": {
     "calm": "calm_market"
    },
+   "market_day_rain": {
+    "calm": "calm_market"
+   },
    "plaza": {
     "calm": "calm_market"
    },

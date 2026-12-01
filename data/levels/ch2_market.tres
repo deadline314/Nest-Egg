@@ -10,7 +10,7 @@
 [ext_resource type="Resource" path="res://data/npcs/ch2_ali_market.tres" id="8_ch2_ali_market"]
 [ext_resource type="Resource" path="res://data/npcs/ch2_hawker.tres" id="9_ch2_hawker"]
 [ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="10_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/market.tres" id="11_market"]
+[ext_resource type="Resource" path="res://data/lighting/market_day_rain.tres" id="11_market_day_rain"]
 [ext_resource type="Resource" path="res://data/environment/themes/ch2_market.tres" id="12_ch2_market"]
 
 [sub_resource type="Resource" id="Resource_0"]
@@ -102,7 +102,7 @@ style = "road"
 script = ExtResource("10_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("11_market")
+profile = ExtResource("11_market_day_rain")
 
 [resource]
 script = ExtResource("1_level_data")

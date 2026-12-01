@@ -138,8 +138,8 @@ THEMES = {
     'pawnshop': ('concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_haze', ['pawnshop_front', 'pawnshop_kitchen', 'basement_door', 'harbor_street', 'radio_workbench']),
     'rooftop': ('rooftop', ['apartment', 'brick_block'], None, 0.22, 'sky_haze', ['rooftop']),
     'harbor_street': ('asphalt', ['shopfront', 'apartment', 'shutter_block'], None, 0.22, 'sky_misty_dawn', ['harbor_street', 'anchor_phone_booth']),
-    'market_gate': ('asphalt', ['shopfront', 'shutter_block'], None, 0.22, 'sky_misty_dawn', ['neon_market', 'anchor_phone_booth', 'harbor_street']),
-    'market': ('asphalt', ['shopfront', 'apartment'], None, 0.22, 'sky_misty_dawn', ['neon_market', 'harbor_street', 'accounting_lobby', 'rooftop']),
+    'market_gate': ('asphalt', ['market_stall'], None, 0.22, 'sky_haze', ['neon_market', 'anchor_phone_booth', 'harbor_street']),
+    'market': ('asphalt', ['market_stall'], None, 0.22, 'sky_haze', ['neon_market', 'harbor_street', 'accounting_lobby', 'rooftop']),
     'ali_home': ('concrete', ['apartment'], 'brick', 0.0, 'sky_storm', ['ali_kitchen']),
     'loading': ('concrete', ['warehouse', 'shutter_block'], None, 0.22, 'sky_haze', ['dock_warehouse', 'neon_market', 'harbor_street']),
     'ledger_front': ('concrete', ['warehouse'], 'dark_brick', 0.0, 'sky_storm', ['yong_hideout', 'accounting_lobby', 'anchor_phone_booth']),   # 和帳房同一棟：暗紅磚（NE-462）
@@ -267,7 +267,7 @@ def _build_market_gate_v1():
         a.lamp(x, 9)
     # 巡帳員旁邊的台階下多一盞低燈，入口第一個戰區的敵人輪廓才不會沒進夜色。
     a.lamp(22, 15)
-    a.zone(0, 'market_gate')
+    a.zone(0, 'market_day_rain')
     a.features = {'loop': '上層公眾攤道（x=24～83，第 14 列）：可以完全繞過地面兩個戰鬥區',
                   'landmark': '市場的水位尺（x=112）', 'reward': '公眾攤道中段的信用點（x=50）',
                   'secret': '無', 'vertical': '地面與攤道兩層'}
@@ -275,6 +275,9 @@ def _build_market_gate_v1():
 
 
 MARKET_LAMPS = (14, 34, 54, 74, 94, 114, 132)
+# 市集兩區（公眾攤道、市集入口）自己的背景層（NE-462 室外背景試點）：保留遠景的城市與中景的港區建築，
+# 拿掉近處那層電線桿剪影（它疊在攤子那排立面上，整條街看起來像一排柱子）。
+MARKET_BACKDROP = [("far_skyline", 0.12, 300.0, 2560), ("mid_buildings", 0.26, 320.0, 2560)]
 
 
 def _build_market_v1():
@@ -307,7 +310,7 @@ def _build_market_v1():
     a.stand(137, 'Ⅶ')
     for x in MARKET_LAMPS:
         a.lamp(x, 12)  # 戶外街燈約 4 公尺高（BG-36）
-    a.zone(0, 'market')
+    a.zone(0, 'market_day_rain')
     a.features = {'landmark': '公告屏（x=90）：沈望的週年演說', 'shortcut': '橋梯捷徑（x=124）：從裝卸間放下後直通'}
     return a
 
@@ -511,6 +514,7 @@ def build_harbor_street():
 
 def build_market_gate():
     a = kit._v2_area(_build_market_gate_v1())
+    a.backdrop = MARKET_BACKDROP
     # 斷電纜（NE-405）與「只用環境擊倒」挑戰（NE-410）。
     a.put(40, 35, MECH_LIVE_CABLE)
     a.put(65, 35, MECH_LIVE_CABLE)
@@ -523,6 +527,7 @@ def build_market_gate():
 
 def build_market():
     a = kit._v2_area(_build_market_v1())
+    a.backdrop = MARKET_BACKDROP
     a.prop('rooftop__stairwell_hut', 126, y=23)
     # 市集的街燈照過場舞台換成紅燈籠（NE-462：舞台是一串串紅燈籠下的攤子）；燈在第二版版面裡的新位置照格子找。
     a.map_extra = getattr(a, 'map_extra', {})
