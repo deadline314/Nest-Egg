@@ -306,6 +306,10 @@ def _lounge():
     area.prop("revival_lounge__hat_coat_rack", 51)
     for x in (10, 24, 41, 53):
         area.lamp(x, 11)
+    # 第 41 欄的霓虹燈管在畫面邊緣是一整塊白（NE-462）：同一款燈具、發光壓低到看得出燈管；
+    # 寫明燈具的燈不佔輪流換款的序號，所以後面第 53 欄也照原本的款式寫明。
+    area.fixed_lamps({(41, 11): "neon_tube_bracket"}, glow=0.35, existing=True)
+    area.fixed_lamps({(53, 11): "led_lantern"}, existing=True)
     # 故事小擺設（畫面線 BG-80，scene_props/common；位置照 tools/scenarios/story_props_scenario.gd 的 PLACEMENTS）
     area.prop("common__lost_and_found_box", 50, ground=True)
     return area
@@ -343,6 +347,8 @@ def _factory_approach():
     area.fixed_lamps({(12, 12): "street_head", (37, 12): "street_head"}, glow=0.7, energy=0.6)
     area.lamp(61, 9)
     area.backdrop = [layer for layer in kit.BACKDROP if layer[0] != "near_foreground"]   # 和屋頂一樣不要近處的電線桿剪影
+    # 廠外的立面給一層冷色的環境光（只乘在立面上）：整排廠房的輪廓在整個寬度讀得出來，比屋頂暗一階；不加燈、燈不加亮。
+    area.facade_ambient = (0.7, 0.82, 1.0, 1.55)
     area.features = {"landmark": "外門班表與沿牆升高的維修架。", "loop": "裝卸帶的上層可返回外廊。"}
     return area
 

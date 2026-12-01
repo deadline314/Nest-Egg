@@ -17,6 +17,10 @@ extends Resource
 @export var facades_follow_platforms := false
 ## 白天的室外（NE-462）：遠方的天穹巨塔畫成白天看得出來的灰藍剪影（沒有夜裡的洋紅光帶與青色光環），信標照舊。
 @export var daytime := false
+## 室外立面自己的環境光（NE-462）：立面模組再疊一層不受場景光影響的淡淡自發光（顏色 × alpha 的強度），
+## 暗處照立面本身的明暗加亮、燈下幾乎不變，所以輪廓讀得出來又不過曝；不影響角色、道具、地面與室內牆。
+## 很暗的室外用冷色、低強度，不必加燈。預設 alpha 0＝不加。
+@export var facade_ambient := Color(0, 0, 0, 0)
 
 
 ## 指定欄所在的區段（from_tile 最大且 <= tile 者）。沒有區段時回傳 null。
