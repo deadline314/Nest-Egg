@@ -48,8 +48,11 @@ OBJECTS = (
 POINTS = {name: (room, x, row) for _, name, _, room, x, row, _ in OBJECTS}
 THEMES = {
     "rain_chase_alley": rain.THEME,
-    "ali_homefront": rain.THEME,
-    "recording_booth": (*water.THEME[:-1], [*water.THEME[-1], "control_room"]),
+    # 阿梨家門廊（NE-462）：原本沒有室內牆、畫成引擎預設的紫灰面板。紅磚在這裡（沒有光影區段、亮）會比人還搶眼，
+    # 用壓低明度與彩度的磚（basement_brick），暖色的門廊燈在上面才看得出來。
+    "ali_homefront": (rain.THEME[0], rain.THEME[1], "basement_brick", *rain.THEME[3:]),
+    # 錄音室（NE-462）：原本是病房的櫃板牆；廣播站的錄音室用木板牆（隔音棉另有道具）。
+    "recording_booth": (water.THEME[0], water.THEME[1], "wood_panel", *water.THEME[3:-1], [*water.THEME[-1], "control_room"]),
     "harbor_plaza": ("asphalt", ["shopfront", "shutter_block"], None, 0.14, "sky_storm",
                     ["harbor_plaza", "anchor_phone_booth", "mezzanine"]),
     "broadcast_overpass": ("steel_plate", ["facility_wall", "shutter_block"], "facility_panel", 0.0, "sky_storm",
@@ -132,9 +135,12 @@ def overpass():
     # The maintenance floor runs underneath the optional upper route.
     for ident, x in (("cable_reel", 15), ("sandbag_barrier", 52)):
         room.prop(f"broadcast_outside__{ident}", x, y=GROUND - 1, support="ground")
-    room.lamp(31, 14)
-    room.lamp(38, 18)
-    room.lamp(57, 13)
+    # 這一區沒有光影區段（NE-462）：燈具與燈色寫明、發光壓低（原本燈色輪到青與洋紅，燈具一片全白）。
+    room.fixed_lamps({(31, 14): "bulkhead_wall", (38, 18): "bulkhead_wall"}, glow=0.45, color="#e9e1d2")
+    room.fixed_lamps({(57, 13): "street_head"}, glow=0.4, color="#ffc27a")
+    # 地面剖面（NE-462）：鋼板地面上緣和本體一樣亮，路燈下的地面邊緣對比 0.75（門檻 1.00）；和第一章屋頂一樣畫鋼構的剖面。
+    room.map_extra = getattr(room, 'map_extra', {})
+    room.map_extra["ground_section"] = {"style": "steel", "start": 14, "min_level": 0.16, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5, "lip_shadow": 0.7}
     room.features = {"landmark": "鋼桁架與線況表", "loop": "平台和橋下維修道互通。", "vertical": "上層可看線況，下層可直接前往前庭。"}
     return room
 

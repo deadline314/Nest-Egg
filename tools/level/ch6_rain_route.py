@@ -76,8 +76,9 @@ def rain_alley(kit, ground):
     room.prop("rain_chase_alley__hanging_fire_ladder", 23, y=15, support="wall")
     room.prop("rain_chase_alley__alley_dumpster", 42, y=19, support="ground")
     room.prop("rain_chase_alley__shortcut_gate", 67, y=14, support="ground")
-    room.lamp(59, 11)
-    room.lamp(73, 14)
+    # 外街的燈（NE-462）：沒有光影區段，燈具與燈色寫明、發光壓低（原本燈具一片全白）。設計：「走路燈亮著的外街」。
+    room.fixed_lamps({(59, 11): "tube_batten"}, glow=0.4, color="#e9e1d2")
+    room.fixed_lamps({(73, 14): "street_head"}, glow=0.4, color="#ffc27a")
     room.features = {
         "landmark": "紅色市場招牌指向外街，屋簷下的粉筆箭頭指向三樓便門。",
         "loop": "外街、屋簷便門及門廊後門在市集路口相通。",
@@ -94,8 +95,8 @@ def porch(kit, ground):
     room.stand(28, "◇")
     room.prop("rain_chase_alley__ali_window", 16, y=16, support="wall")
     room.prop("harbor_plaza__fallen_umbrellas", 21)
-    room.lamp(14, 14)
-    room.lamp(25, 14)
+    # 「亮門廊」的兩盞燈（NE-462）：原本是兩支日光燈管、整片過曝；換成門廊頂下垂著的暖色燈泡，發光壓低。
+    room.fixed_lamps({(14, 14): "tin_shade_bulb", (25, 14): "tin_shade_bulb"}, glow=0.45, color="#ffc878")
     room.features = {"landmark": "屋號與留傘的亮門廊。", "loop": "後門往市集路口，前門接外街及屋簷。"}
     return room
 

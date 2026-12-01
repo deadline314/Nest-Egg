@@ -5217,7 +5217,7 @@
 		"res://data/levels/ch6_ali_homefront.tres": {
 			"layout": "res://data/levels/ch6_ali_homefront_map.json",
 			"level_sha256": "cb10665fd2c556529db96ce5f16cf51367646206a54e60e03e4b845e64beaba4",
-			"layout_sha256": "11d3a5b1402b49ec47c6cf133c2cbdba1bd5e15dd4c6f968e85ae485d9dcdb44",
+			"layout_sha256": "3816a254940ca18fde98068b099a2e859678adea69fd17069d40ca26fffbdacb",
 			"paths": {
 				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__ali_window.png": true,
 				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__ali_window_n.png": false,
@@ -5276,6 +5276,9 @@
 				"res://art/environment/facades/shutter_block_cap0.png": true,
 				"res://art/environment/facades/shutter_block_cap0_n.png": false,
 				"res://art/environment/facades/shutter_block_cap0_glow.png": false,
+				"res://art/environment/materials/basement_brick_body.png": true,
+				"res://art/environment/materials/basement_brick_body_n.png": false,
+				"res://art/environment/materials/basement_brick_body_glow.png": false,
 				"res://art/environment/backdrop/far_skyline.webp": true,
 				"res://art/environment/backdrop/far_skyline_n.webp": false,
 				"res://art/environment/backdrop/far_skyline_glow.webp": false,
@@ -5293,7 +5296,7 @@
 		"res://data/levels/ch6_broadcast_outside.tres": {
 			"layout": "res://data/levels/ch6_broadcast_outside_map.json",
 			"level_sha256": "3f0f92d377aab218bf2c5f5dc4c74b4d0a17c768c98774892cb7ffbde150fd66",
-			"layout_sha256": "9dcddd91bf6df0dbe64963ed28866dac04a55cfc6b486a6f68ce37851bf81913",
+			"layout_sha256": "718f4df646773738da64a03a701d52f05e7e8df12af5d5d0b0893e7836e2f0d9",
 			"paths": {
 				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__antenna_tower.png": true,
 				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__antenna_tower_n.png": false,
@@ -5372,7 +5375,7 @@
 		"res://data/levels/ch6_broadcast_overpass.tres": {
 			"layout": "res://data/levels/ch6_broadcast_overpass_map.json",
 			"level_sha256": "7b2153ae31dfafc0755fd4da0b658de506cda599c4ffb6824a4491c71a5ca40e",
-			"layout_sha256": "006eda97648ed7eb91c7e9d6de701dde7da7852704027bdcca70e6435b88080a",
+			"layout_sha256": "c157acc6c9a4139003fdfce5f4b434acaa63c92c1675d731aa35bb3e48a9fb81",
 			"paths": {
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__freight_lift.png": true,
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__freight_lift_n.png": false,
@@ -5554,7 +5557,7 @@
 		"res://data/levels/ch6_rain_chase_alley.tres": {
 			"layout": "res://data/levels/ch6_rain_chase_alley_map.json",
 			"level_sha256": "aae0abf3c0608eae87942e32a8be33405af85f7290c51d20e7c3bdf67b99526e",
-			"layout_sha256": "51dd3b913392cdecc31faab5ecd4a0a4424344c57fa8131c6581e328e6393a32",
+			"layout_sha256": "8f36083932373d2fec2cb0466b221503eec7695b7d48989eac3027c0236b4d13",
 			"paths": {
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__catwalk_section.png": true,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__catwalk_section_n.png": false,
@@ -5701,9 +5704,9 @@
 				"res://art/environment/facades/facility_wall_cap0.png": true,
 				"res://art/environment/facades/facility_wall_cap0_n.png": false,
 				"res://art/environment/facades/facility_wall_cap0_glow.png": false,
-				"res://art/environment/materials/facility_panel_body.png": true,
-				"res://art/environment/materials/facility_panel_body_n.png": false,
-				"res://art/environment/materials/facility_panel_body_glow.png": false,
+				"res://art/environment/materials/wood_panel_body.png": true,
+				"res://art/environment/materials/wood_panel_body_n.png": false,
+				"res://art/environment/materials/wood_panel_body_glow.png": false,
 				"res://art/environment/backdrop/far_skyline.webp": true,
 				"res://art/environment/backdrop/far_skyline_n.webp": false,
 				"res://art/environment/backdrop/far_skyline_glow.webp": false,

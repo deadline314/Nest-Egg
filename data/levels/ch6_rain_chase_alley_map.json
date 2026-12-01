@@ -61,5 +61,6 @@
     {"id": "rain_chase_alley__hanging_fire_ladder", "x": 23, "y": 15, "support": "wall"},
     {"id": "rain_chase_alley__alley_dumpster", "x": 42, "y": 19, "support": "ground"},
     {"id": "rain_chase_alley__shortcut_gate", "x": 67, "y": 14, "support": "ground"}
-  ]
+  ],
+  "lamp_fixtures": {"59,11": {"fixture": "tube_batten", "glow": 0.4, "energy": 1.0, "color": "#e9e1d2"}, "73,14": {"fixture": "street_head", "glow": 0.4, "energy": 1.0, "color": "#ffc27a"}}
 }

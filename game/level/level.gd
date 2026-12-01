@@ -716,6 +716,8 @@ func _spawn_static_entities() -> void:
 				var free_spec: Dictionary = fixture_overrides[cell]
 				if free_spec["color"] != null:
 					lamp.color = free_spec["color"]
+					# 寫明的燈色要看得出來：燈具本身的光色只留一點（預設只混 0.18，冷白的燈具會蓋過寫的暖色）。
+					lamp.zone_tint = 0.85
 				lamp.energy *= float(free_spec["energy"])
 				lamp.glow_scale = float(free_spec["glow"])
 				lamp.use_fixture(free_spec["id"], supports)
