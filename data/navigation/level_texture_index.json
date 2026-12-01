@@ -1453,7 +1453,7 @@
 		"res://data/levels/ch2_harbor_street.tres": {
 			"layout": "res://data/levels/ch2_harbor_street_map.json",
 			"level_sha256": "0bbf6a88779506d22d0c95b7a07cfbc54dc6aa483e2de5c054aae24bbdf83782",
-			"layout_sha256": "70cacc44eab590369011d868569856a534fc9de8b53b33856e98e394e8c3d9e8",
+			"layout_sha256": "1d525ab6451f539be91200d8429bbe11db54c25b06d3751f5327d73831859f0e",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_n.png": false,
@@ -1748,7 +1748,7 @@
 		"res://data/levels/ch2_loading.tres": {
 			"layout": "res://data/levels/ch2_loading_map.json",
 			"level_sha256": "9d7e8bd557e424987ae5f732539609a611a717f4cbe6e3fb12334267d71a6184",
-			"layout_sha256": "3d714837204e9d31d768140f56a94f6b135b0ff7c241c6400f15923c108c2efb",
+			"layout_sha256": "235fab5e600c83e47976c9ddf0b7fd3aa5d8626fe387c5706796f5abce824a06",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__pole_wire_knot.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__pole_wire_knot_n.png": false,
@@ -1977,7 +1977,7 @@
 		"res://data/levels/ch2_market.tres": {
 			"layout": "res://data/levels/ch2_market_map.json",
 			"level_sha256": "2f837ac7266b39006e0fededef7564df27f6d9ba169553bf17b559230c4df12e",
-			"layout_sha256": "21bfe49a3de5e0c4fcff83c96f4ac4d807860c5cc99bc327f891f09828680a0c",
+			"layout_sha256": "10072758273c52eda2e12aba58a1471d8b743c30ad4f08fb1205cadfcc320634",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk_n.png": false,
@@ -1994,9 +1994,6 @@
 				"res://art/environment/scene_props/neon_market/neon_market__tea_urn.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__tea_urn_n.png": false,
 				"res://art/environment/scene_props/neon_market/neon_market__tea_urn_glow.png": false,
-				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand.png": true,
-				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand_n.png": false,
-				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand_glow.png": false,
 				"res://art/environment/scene_props/neon_market/neon_market__speech_screen.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__speech_screen_n.png": false,
 				"res://art/environment/scene_props/neon_market/neon_market__speech_screen_glow.png": false,
@@ -2077,7 +2074,7 @@
 		"res://data/levels/ch2_market_gate.tres": {
 			"layout": "res://data/levels/ch2_market_gate_map.json",
 			"level_sha256": "79f30aed1159882cdc74338db66544b203d30efd3b8c022532ceab422d7c9b89",
-			"layout_sha256": "fabc46d9ed2314c00e0e54db34164ed635bc3d80215aa5b5c9062c780bd793f9",
+			"layout_sha256": "05c3d7208770434c17737010c0bf969e5e3073ed463acc18aa5a277bf4eedc59",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__cut_lock_gate.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__cut_lock_gate_n.png": false,
