@@ -20,7 +20,7 @@ PORTALS = {
 THEMES = {
     "back_alley": ("concrete", ["shutter_block", "brick_block"], "brick", 0.0,
                   "sky_storm", ["basement_door", "harbor_street"]),
-    "basement_stair": ("concrete", ["facility_wall"], "facility_panel", 0.0,
+    "basement_stair": ("concrete", ["facility_wall"], "dark_brick", 0.0,
                        "sky_storm", ["basement_door"]),
 }
 
@@ -79,6 +79,7 @@ def build(kit):
     stair.prop("basement_door__concrete_steps", 17)
     stair.prop("basement_door__storage_rack", 27)
     stair.prop("basement_door__caged_bulb", 21, y=12, support="wall")
-    stair.lamp(21, 8)
+    # 樓梯口的燈（NE-462）：雨巷底下的磚砌梯間（牆是暗磚）；頂上那盞寫明成籠燈，和牆上的籠燈同一類，不會輪到日光燈管。
+    stair.fixed_lamps({(21, 8): "cage_worklight"}, color="#ffc864")
     stair.features = {"landmark": "下行臺階和牆上的籠燈。", "loop": "沿原門返回後巷。"}
     return alley, stair

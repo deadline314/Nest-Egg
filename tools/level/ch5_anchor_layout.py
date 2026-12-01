@@ -43,6 +43,10 @@ def furnish(areas):
     room.prop("basement__kerosene_heater", 41)
     room.prop("basement__notebook_desk", 48)
     room.prop("basement__chip_reader", 57)
-    for x in (20, 34, 48):
+    # 錨椅上方的暖燈（NE-462，CH05_ANCHOR_CHAIR：「暖燈下的錨椅」）：原本第 34 欄是離地九格的壁燈，光照不到椅子。
+    # 改成從天花板長長垂下來的燈泡；第 48 欄照原款寫明，不會換款。
+    for x in (20, 48):
         room.lamp(x, 11)
+    room.fixed_lamps({(34, 13): "tin_shade_bulb"}, glow=0.5)   # 第 13 列：天花板底（第 7 列）在吊線搆得到的 6 格內，再低就變成立桿
+    room.fixed_lamps({(48, 11): "tin_shade_bulb"}, existing=True)
     room.features["landmark"] = "過了搬運回單，暖燈下有一張高背錨椅。"
