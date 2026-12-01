@@ -271,6 +271,7 @@
   ],
   "pose_parts": {
     "low_kneel": {
+      "switch": 0.1,
       "parts": [
         {
           "slot": "pelvis",
@@ -305,6 +306,7 @@
       ]
     },
     "half_squat": {
+      "switch": 0.1,
       "parts": [
         {
           "slot": "pelvis",
