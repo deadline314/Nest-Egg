@@ -289,6 +289,14 @@ class Area:
     def lamp(self, x, y):
         self.grid.put(x, y, '*')
 
+    def fixed_lamps(self, lamps):
+        """補光用的燈（NE-462）：{(欄, 列): 燈具 id}。燈具寫進地圖（lamp_fixtures），遊戲裡不會是壞燈、不佔輪流換款的序號。"""
+        for (x, y), fixture in lamps.items():
+            assert self.grid.at(x, y) == '.', f'{self.id}: lamp cell {x},{y} is {self.grid.at(x, y)!r}'
+            self.lamp(x, y)
+            self.map_extra = getattr(self, 'map_extra', {})
+            self.map_extra.setdefault('lamp_fixtures', {})[f'{x},{y}'] = fixture
+
     def hint(self, x, text, row=None):
         self.hints.append(text)
         self.put(x, (self.ground - 1) if row is None else row, str(len(self.hints)))
