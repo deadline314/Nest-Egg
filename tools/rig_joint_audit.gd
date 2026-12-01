@@ -11,7 +11,7 @@ var _npc_transitions := false
 ## Independent NPC performance coverage; does not change the combat audit or transition timelines.
 var _npc_performance := false
 const NPC_PERFORMANCES := ["stand", "sit", "sit_talk", "sit_listen", "wave"]
-const EXTRA_NPC_POSES := ["lie", "carried", "half_squat", "low_kneel", "kneel_both"]
+const EXTRA_NPC_POSES := ["lie", "lie_pillow", "carried", "half_squat", "low_kneel", "kneel_both"]
 ## An explicit source-unchanged failure control for the same rendered joint checker.
 var _displace_part := ""
 var _seat_sag := -1.0

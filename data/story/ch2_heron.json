@@ -9636,7 +9636,8 @@
      "scale": 1.9,
      "weapon": "",
      "speaker": "rin",
-     "layer": 1
+     "layer": 1,
+     "fidget": false
     },
     {
      "do": "actor",
@@ -9650,7 +9651,8 @@
      "scale": 1.9,
      "weapon": "",
      "speaker": "egret/transport",
-     "layer": 2
+     "layer": 2,
+     "fidget": false
     },
     {
      "do": "fx",
@@ -10435,7 +10437,8 @@
      "facing": -1,
      "scale": 1.9,
      "weapon": "",
-     "layer": 0
+     "layer": 0,
+     "fidget": false
     },
     {
      "do": "actor",
@@ -10448,7 +10451,8 @@
      "facing": -1,
      "scale": 1.8239999999999998,
      "weapon": "",
-     "layer": 3
+     "layer": 3,
+     "fidget": false
     },
     {
      "do": "camera",
@@ -10920,50 +10924,70 @@
      "wait": false,
      "to": [
       427.75,
-      267.7
+      224.68
      ]
+    },
+    {
+     "do": "prop_visible",
+     "id": "transport_cot_legs_folded",
+     "visible": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "transport_cot_legs",
+     "visible": true
     },
     {
      "do": "move",
      "id": "egret",
      "to": [
       505.0,
-      271.52005105839805
+      235.90583566760034
      ],
      "time": 0.05,
-     "pose": "lie",
-     "then": "lie",
+     "pose": "lie_pillow",
+     "then": "lie_pillow",
      "wait": true,
-     "pose_reason": "鷺被裝卸機的長臂打中後倒在地上，與玩家 HP/死亡 UI 無關。",
-     "pose_support": "仰躺：背、臀、腳跟貼著帳房地板 y296（或擔架墊面）。"
+     "pose_reason": "鷺仰躺在架高的擔架床墊上，頭枕在枕墊。",
+     "pose_support": "背、臀、腿陷進擔架床墊（床墊正面畫在她前面），頭在枕墊上。"
+    },
+    {
+     "do": "pose",
+     "id": "porter_front",
+     "pose": "idle"
+    },
+    {
+     "do": "pose",
+     "id": "porter_rear",
+     "pose": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 1.2
     },
     {
      "do": "move",
      "id": "porter_front",
      "to": [
-      403.04411764705884,
+      429.04411764705884,
       296.0
      ],
      "time": 0.05,
-     "pose": "low_kneel",
-     "then": "low_kneel",
-     "wait": false,
-     "pose_reason": "單膝跪低、上身前傾，手才碰得到地上的人或擔架。",
-     "pose_support": "前腳掌、後膝與後腳尖都在地板 y296。"
+     "pose": "idle",
+     "then": "idle",
+     "wait": false
     },
     {
      "do": "move",
      "id": "porter_rear",
      "to": [
-      566.4558823529412,
+      560.0,
       296.0
      ],
      "time": 0.05,
-     "pose": "low_kneel",
-     "then": "low_kneel",
-     "wait": true,
-     "pose_reason": "單膝跪低、上身前傾，手才碰得到地上的人或擔架。",
-     "pose_support": "前腳掌、後膝與後腳尖都在地板 y296。"
+     "pose": "idle",
+     "then": "idle",
+     "wait": true
     },
     {
      "do": "face",
@@ -10982,14 +11006,14 @@
     {
      "do": "reach",
      "id": "porter_front",
-     "hand": "back",
+     "hand": "front",
      "time": 0.15,
      "wait": false,
      "contact": [
       75.5,
       48.5
      ],
-     "angle": 1.2,
+     "angle": 0.6,
      "to": [
       12.0,
       55.0
@@ -11031,7 +11055,7 @@
     {
      "do": "reach",
      "id": "porter_front",
-     "hand": "back",
+     "hand": "front",
      "time": 0.4,
      "wait": false,
      "release": true
@@ -11043,20 +11067,6 @@
      "time": 0.4,
      "wait": true,
      "release": true
-    },
-    {
-     "do": "pose",
-     "id": "porter_front",
-     "pose": "idle"
-    },
-    {
-     "do": "pose",
-     "id": "porter_rear",
-     "pose": "idle"
-    },
-    {
-     "do": "wait",
-     "time": 0.5
     },
     {
      "do": "camera",
@@ -11072,19 +11082,7 @@
      "do": "move",
      "id": "porter_front",
      "to": [
-      452.0,
-      296.0
-     ],
-     "time": 0.7,
-     "pose": "walk",
-     "then": "idle",
-     "wait": false
-    },
-    {
-     "do": "move",
-     "id": "porter_rear",
-     "to": [
-      510.0,
+      470.0,
       296.0
      ],
      "time": 0.7,
@@ -11098,20 +11096,20 @@
      "dir": 1
     },
     {
-     "do": "face",
-     "id": "porter_rear",
-     "dir": -1
-    },
-    {
-     "do": "pose",
+     "do": "reach",
      "id": "porter_front",
-     "pose": "stoop",
-     "pose_reason": "彎腰拿低處的東西或蓋布。",
-     "pose_support": "兩腳踩實地板 y296。"
-    },
-    {
-     "do": "wait",
-     "time": 0.5
+     "hand": "front",
+     "time": 0.45,
+     "wait": true,
+     "contact": [
+      75.5,
+      48.5
+     ],
+     "angle": 1.0,
+     "to": [
+      477.0735294117647,
+      229.65289449112976
+     ]
     },
     {
      "do": "prop_visible",
@@ -11129,15 +11127,18 @@
      "time": 0.3
     },
     {
-     "do": "pose",
+     "do": "reach",
      "id": "porter_front",
-     "pose": "idle"
+     "hand": "front",
+     "time": 0.35,
+     "wait": false,
+     "release": true
     },
     {
      "do": "move",
      "id": "porter_front",
      "to": [
-      412.0,
+      429.04411764705884,
       296.0
      ],
      "time": 0.6,
@@ -11146,20 +11147,42 @@
      "wait": false
     },
     {
+     "do": "move",
+     "id": "porter_rear",
+     "to": [
+      508.0,
+      296.0
+     ],
+     "time": 0.6,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "porter_rear",
+     "dir": -1
+    },
+    {
      "do": "face",
      "id": "porter_front",
      "dir": 1
     },
     {
-     "do": "pose",
+     "do": "reach",
      "id": "porter_rear",
-     "pose": "stoop",
-     "pose_reason": "彎腰拿低處的東西或蓋布。",
-     "pose_support": "兩腳踩實地板 y296。"
-    },
-    {
-     "do": "wait",
-     "time": 0.5
+     "hand": "front",
+     "time": 0.45,
+     "wait": true,
+     "contact": [
+      43.5,
+      47.5
+     ],
+     "angle": 1.0,
+     "to": [
+      491.9852941176471,
+      229.65289449112976
+     ]
     },
     {
      "do": "prop_visible",
@@ -11177,6 +11200,22 @@
      "time": 0.3
     },
     {
+     "do": "reach",
+     "id": "porter_rear",
+     "hand": "front",
+     "time": 0.4,
+     "wait": true,
+     "contact": [
+      43.5,
+      47.5
+     ],
+     "angle": 1.0,
+     "to": [
+      534.8088235294117,
+      232.32936507936506
+     ]
+    },
+    {
      "do": "prop_visible",
      "id": "egret_equipment_bag",
      "visible": true
@@ -11186,9 +11225,12 @@
      "time": 0.3
     },
     {
-     "do": "pose",
+     "do": "reach",
      "id": "porter_rear",
-     "pose": "idle"
+     "hand": "front",
+     "time": 0.35,
+     "wait": true,
+     "release": true
     },
     {
      "do": "move",
@@ -11389,15 +11431,37 @@
      "dir": -1
     },
     {
-     "do": "pose",
+     "do": "move",
      "id": "porter_rear",
-     "pose": "stoop",
-     "pose_reason": "彎腰拿低處的東西或蓋布。",
-     "pose_support": "兩腳踩實地板 y296。"
+     "to": [
+      512.0,
+      296.0
+     ],
+     "time": 0.5,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
     },
     {
-     "do": "wait",
-     "time": 0.4
+     "do": "face",
+     "id": "porter_rear",
+     "dir": -1
+    },
+    {
+     "do": "reach",
+     "id": "porter_rear",
+     "hand": "front",
+     "time": 0.45,
+     "wait": true,
+     "contact": [
+      43.5,
+      47.5
+     ],
+     "angle": 1.0,
+     "to": [
+      504.22058823529414,
+      229.2705415499533
+     ]
     },
     {
      "do": "prop_release",
@@ -11428,179 +11492,11 @@
      "jitter": 0
     },
     {
-     "do": "pose",
-     "id": "porter_rear",
-     "pose": "idle"
-    },
-    {
-     "do": "move",
-     "id": "porter_front",
-     "to": [
-      403.04411764705884,
-      296.0
-     ],
-     "time": 0.8,
-     "pose": "walk",
-     "then": "idle",
-     "wait": false
-    },
-    {
-     "do": "move",
-     "id": "porter_rear",
-     "to": [
-      566.4558823529412,
-      296.0
-     ],
-     "time": 1.0,
-     "pose": "walk",
-     "then": "idle",
-     "wait": true
-    },
-    {
-     "do": "face",
-     "id": "porter_front",
-     "dir": 1
-    },
-    {
-     "do": "face",
-     "id": "porter_rear",
-     "dir": -1
-    },
-    {
-     "do": "move",
-     "id": "rin",
-     "to": [
-      509.95588235294116,
-      296.0
-     ],
-     "time": 0.5,
-     "pose": "walk",
-     "then": "idle",
-     "wait": true
-    },
-    {
-     "do": "face",
-     "id": "rin",
-     "dir": 1
-    },
-    {
-     "do": "pose",
-     "id": "porter_front",
-     "pose": "low_kneel",
-     "pose_reason": "單膝跪低、上身前傾，手才碰得到地上的人或擔架。",
-     "pose_support": "前腳掌、後膝與後腳尖都在地板 y296。"
-    },
-    {
-     "do": "pose",
-     "id": "porter_rear",
-     "pose": "low_kneel",
-     "pose_reason": "單膝跪低、上身前傾，手才碰得到地上的人或擔架。",
-     "pose_support": "前腳掌、後膝與後腳尖都在地板 y296。"
-    },
-    {
-     "do": "wait",
-     "time": 1.35
-    },
-    {
-     "do": "reach",
-     "id": "porter_front",
-     "hand": "front",
-     "time": 0.35,
-     "wait": false,
-     "contact": [
-      75.5,
-      48.5
-     ],
-     "angle": 1.2,
-     "to": [
-      12.0,
-      55.0
-     ],
-     "space": "prop",
-     "prop": "transport_cot"
-    },
-    {
-     "do": "reach",
-     "id": "porter_rear",
-     "hand": "front",
-     "time": 0.35,
-     "wait": true,
-     "contact": [
-      43.5,
-      47.5
-     ],
-     "angle": 1.45,
-     "to": [
-      668.0,
-      55.0
-     ],
-     "space": "prop",
-     "prop": "transport_cot"
-    },
-    {
-     "do": "pose",
-     "id": "porter_front",
-     "pose": "idle"
-    },
-    {
-     "do": "pose",
-     "id": "porter_rear",
-     "pose": "idle"
-    },
-    {
-     "do": "prop_move",
-     "id": "transport_cot",
-     "time": 1.0,
-     "wait": false,
-     "to": [
-      427.75,
-      224.68
-     ]
-    },
-    {
-     "do": "move",
-     "id": "egret",
-     "to": [
-      505.0,
-      228.50583566760034
-     ],
-     "time": 1.0,
-     "pose": "lie",
-     "then": "lie",
-     "wait": true,
-     "pose_reason": "鷺被裝卸機的長臂打中後倒在地上，與玩家 HP/死亡 UI 無關。",
-     "pose_support": "仰躺：背、臀、腳跟貼著帳房地板 y296（或擔架墊面）。"
-    },
-    {
-     "do": "move",
-     "id": "porter_front",
-     "to": [
-      429.04411764705884,
-      296.0
-     ],
-     "time": 0.4,
-     "pose": "walk",
-     "then": "idle",
-     "wait": false
-    },
-    {
-     "do": "move",
-     "id": "porter_rear",
-     "to": [
-      563.9558823529412,
-      296.0
-     ],
-     "time": 0.4,
-     "pose": "walk",
-     "then": "idle",
-     "wait": true
-    },
-    {
      "do": "reach",
      "id": "porter_front",
      "hand": "front",
      "time": 0.3,
-     "wait": true,
+     "wait": false,
      "contact": [
       75.5,
       48.5
@@ -11614,46 +11510,37 @@
      "prop": "transport_cot"
     },
     {
-     "do": "prop_visible",
-     "id": "transport_cot_legs_folded",
-     "visible": false
-    },
-    {
-     "do": "prop_visible",
-     "id": "transport_cot_legs",
-     "visible": true
-    },
-    {
-     "do": "sfx",
-     "id": "latch_bolt",
-     "volume": -8,
-     "jitter": 0
-    },
-    {
-     "do": "wait",
-     "time": 0.12
-    },
-    {
-     "do": "sfx",
-     "id": "latch_bolt",
-     "volume": -10,
-     "jitter": 0
-    },
-    {
-     "do": "wait",
-     "time": 0.5
-    },
-    {
-     "do": "reach",
+     "do": "move",
      "id": "porter_rear",
-     "hand": "front",
-     "time": 0.2,
-     "wait": true,
-     "release": true
+     "to": [
+      563.9558823529412,
+      296.0
+     ],
+     "time": 0.8,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
     },
     {
      "do": "face",
      "id": "porter_rear",
+     "dir": 1
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      509.95588235294116,
+      296.0
+     ],
+     "time": 0.6,
+     "pose": "walk",
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "rin",
      "dir": 1
     },
     {
@@ -11718,14 +11605,14 @@
      "id": "egret",
      "to": [
       589.25,
-      228.50583566760034
+      235.90583566760034
      ],
      "time": 3.2,
-     "pose": "lie",
-     "then": "lie",
+     "pose": "lie_pillow",
+     "then": "lie_pillow",
      "wait": false,
-     "pose_reason": "鷺被裝卸機的長臂打中後倒在地上，與玩家 HP/死亡 UI 無關。",
-     "pose_support": "仰躺：背、臀、腳跟貼著帳房地板 y296（或擔架墊面）。"
+     "pose_reason": "鷺仰躺在擔架上，頭枕在枕墊。",
+     "pose_support": "背、臀、腿陷進擔架床墊，頭在枕墊上。"
     },
     {
      "do": "move",
@@ -11813,14 +11700,14 @@
      "id": "egret",
      "to": [
       835.0,
-      228.50583566760034
+      235.90583566760034
      ],
      "time": 2.6,
-     "pose": "lie",
-     "then": "lie",
+     "pose": "lie_pillow",
+     "then": "lie_pillow",
      "wait": false,
-     "pose_reason": "鷺被裝卸機的長臂打中後倒在地上，與玩家 HP/死亡 UI 無關。",
-     "pose_support": "仰躺：背、臀、腳跟貼著帳房地板 y296（或擔架墊面）。"
+     "pose_reason": "鷺仰躺在擔架上，頭枕在枕墊。",
+     "pose_support": "背、臀、腿陷進擔架床墊，頭在枕墊上。"
     },
     {
      "do": "move",
