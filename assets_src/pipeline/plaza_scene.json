@@ -112,5 +112,10 @@
    "facade_png": "art/environment/facades/plaza_cap0.png",
    "prompt": "The flat roof edge of an old municipal building filling the whole frame edge to edge, seen flat from the front: a pale concrete parapet with a thin steel railing, a small water tank, a rusty satellite dish and a rooftop vent, grey overcast sky above, proportions eight wide to one tall."
   }
- ]
+ ],
+ "facade_below": {
+  "out": "art/environment/facades/plaza_shaft.png",
+  "material": "concrete",
+  "brightness": 0.62
+ }
 }

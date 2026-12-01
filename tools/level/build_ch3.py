@@ -21,6 +21,7 @@ Area = kit.Area
 MAINTENANCE_CREDIT = '¢'
 # 玩法線的機關（字元在每一章同義）。
 DECOY_RADIO = 'ψ'
+DECOY_RADIO_QUIET = 'ϛ'   # 不掛提示的收音機：「射中收音機」只在泵室那一台講一次（NE-462）
 LIVE_CABLE = 'φ'
 STEAM_VALVE = 'σ'
 LATCH_DOOR = '⊓'
@@ -29,7 +30,7 @@ SECRET_WALL = 'X'
 TALL_SECRET_WALL = '▦'
 # 升降梯（NE-460）：站上去自動上下往返；第三章廣場的維修升降台第一次出現。
 MAINTENANCE_LIFT = '⇕'
-MECHANISMS = {DECOY_RADIO: 'res://data/props/decoy_radio.tres', LIVE_CABLE: 'res://data/props/live_cable.tres',
+MECHANISMS = {DECOY_RADIO: 'res://data/props/decoy_radio.tres', DECOY_RADIO_QUIET: 'res://data/props/decoy_radio_quiet.tres', LIVE_CABLE: 'res://data/props/live_cable.tres',
               STEAM_VALVE: 'res://data/props/steam_valve.tres', LATCH_DOOR: 'res://data/props/latch_door.tres',
               TALL_SECRET_WALL: 'res://data/props/ch3_clinic_cracked_partition.tres',
               MAINTENANCE_LIFT: 'res://data/props/lift_plaza.tres'}
@@ -531,6 +532,7 @@ SUMP_X0, SUMP_X1 = 40, 61
 def build_plaza():
     a = kit._v2_area(_build_plaza_v1())
     a.backdrop = [("far_skyline", 0.12, 300.0, 2560), ("mid_buildings", 0.26, 320.0, 2560)]   # 不要近處的電線桿剪影（NE-462）
+    a.daytime = True
     # 維修升降台（NE-460，升降梯第一次出現）：廣場沒有敵人，站上去就會帶你上去，頂端跨一步到維修盒的平台。
     # 升降台停在底端時和地面齊平，台底下是兩格深的空槽（第 69～71 欄）：從地面走過去就只踩在台上，才帶得走人；
     # 台面底下若是實心，腳下踩的是那塊實心，升降台會自己升上去。台在上面時槽是空的，掉進去跳得出來。
@@ -576,13 +578,13 @@ def build_pump():
 
 def build_mezzanine():
     a = kit._v2_area(_build_mezzanine_v1())
-    a.put(61, 35, DECOY_RADIO)   # 誘餌收音機與通電纜線（NE-406）：把巡檢引到纜線上
+    a.put(61, 35, DECOY_RADIO_QUIET)   # 誘餌收音機與通電纜線（NE-406）：把巡檢引到纜線上；提示在泵室那一台講過了
     a.put(63, 35, LIVE_CABLE)
     # 夾層中段補光（NE-462）：第 46 欄的天花燈是壞燈、第 41～58 欄的照護步道底下照不到，中段整片黑。
     # 那盞寫明是日光燈（冷白，和劇本的冷白管線一致），步道底下再掛一盞。
-    a.map_extra = getattr(a, 'map_extra', {})
-    a.map_extra.setdefault('lamp_fixtures', {})['46,25'] = 'tube_batten'
-    a.fixed_lamps({(50, 31): 'tube_batten'})
+    # 步道底下那盞離鏡頭近，燈具糊成一團白（過曝）：兩盞都壓低燈具發光與光量。
+    a.fixed_lamps({(46, 25): 'tube_batten'}, glow=0.2, energy=0.75, existing=True)
+    a.fixed_lamps({(50, 31): 'cage_worklight'}, glow=0.5, energy=0.75)   # 和上方的日光燈分開，不連成一條白光
     a.features.update(vertical='維修帶、照護步道與天花板上的豎井廊三層', reward='豎井廊上方第 7 列信用點：空中再躍',
                       loop='貨梯口旁的豎井往上、豎井廊右端下到泵室管線廊，再經外梯或下路回廣場')
     return a

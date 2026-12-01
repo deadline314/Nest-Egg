@@ -49,3 +49,4 @@ zones = Array[ExtResource("2_env_zone")]([SubResource("Resource_0")])
 backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_1"), SubResource("Resource_2")])
 sky = SubResource("Resource_3")
 extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/neon_market", "res://data/environment/scene_props/anchor_phone_booth", "res://data/environment/scene_props/harbor_street")
+daytime = true

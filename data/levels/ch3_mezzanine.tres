@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Resource" path="res://data/props/credits_small.tres" id="2_credits_small"]
 [ext_resource type="Resource" path="res://data/props/live_cable.tres" id="3_live_cable"]
-[ext_resource type="Resource" path="res://data/props/decoy_radio.tres" id="4_decoy_radio"]
+[ext_resource type="Resource" path="res://data/props/decoy_radio_quiet.tres" id="4_decoy_radio_quiet"]
 [ext_resource type="Resource" path="res://data/enemies/pump_inspector.tres" id="5_pump_inspector"]
 [ext_resource type="Resource" path="res://data/enemies/insulation_inspector.tres" id="6_insulation_inspector"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="7_portal_data"]
@@ -74,7 +74,7 @@ height = 40
 legend = Dictionary[String, Resource]({
 "c": ExtResource("2_credits_small"),
 "φ": ExtResource("3_live_cable"),
-"ψ": ExtResource("4_decoy_radio"),
+"ϛ": ExtResource("4_decoy_radio_quiet"),
 "Ж": ExtResource("5_pump_inspector"),
 "Ш": ExtResource("6_insulation_inspector"),
 "Ⅲ": SubResource("Resource_0"),

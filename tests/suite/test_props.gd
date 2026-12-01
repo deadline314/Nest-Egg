@@ -1652,7 +1652,7 @@ func _test_mechanic_placements() -> void:
 		["res://data/levels/ch2_market_gate.tres", "res://data/props/live_cable.tres", Vector2i(40, 35)],
 		["res://data/levels/ch2_market_gate.tres", "res://data/props/live_cable_quiet.tres", Vector2i(65, 35)],   # 同一句提示只在第 40 欄那條（NE-462）
 		["res://data/levels/ch3_pump.tres", "res://data/props/decoy_radio.tres", Vector2i(37, 35)],
-		["res://data/levels/ch3_mezzanine.tres", "res://data/props/decoy_radio.tres", Vector2i(61, 35)],
+		["res://data/levels/ch3_mezzanine.tres", "res://data/props/decoy_radio_quiet.tres", Vector2i(61, 35)],   # 提示只在泵室那一台（NE-462）
 		["res://data/levels/ch3_mezzanine.tres", "res://data/props/live_cable.tres", Vector2i(63, 35)],
 		["res://data/levels/ch4_factory_relay.tres", "res://data/props/conveyor.tres", Vector2i(13, 19)],
 		["res://data/levels/ch4_factory_relay.tres", "res://data/props/live_cable.tres", Vector2i(32, 19)],

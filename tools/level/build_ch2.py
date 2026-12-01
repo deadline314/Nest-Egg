@@ -516,6 +516,7 @@ def build_harbor_street():
 def build_market_gate():
     a = kit._v2_area(_build_market_gate_v1())
     a.backdrop = MARKET_BACKDROP
+    a.daytime = True
     # 斷電纜（NE-405）與「只用環境擊倒」挑戰（NE-410）。
     a.put(40, 35, MECH_LIVE_CABLE)
     a.put(65, 35, MECH_LIVE_CABLE_QUIET)   # 「射斷電纜」只在第一條（第 40 欄）講一次（NE-462）
@@ -529,6 +530,7 @@ def build_market_gate():
 def build_market():
     a = kit._v2_area(_build_market_v1())
     a.backdrop = MARKET_BACKDROP
+    a.daytime = True
     a.prop('rooftop__stairwell_hut', 126, y=23)
     # 市集的街燈照過場舞台換成紅燈籠（NE-462：舞台是一串串紅燈籠下的攤子）；燈在第二版版面裡的新位置照格子找。
     a.map_extra = getattr(a, 'map_extra', {})

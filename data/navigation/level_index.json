@@ -222,7 +222,7 @@
 			"height": 40.0,
 			"id": "ch3_mezzanine",
 			"layout_path": "res://data/levels/ch3_mezzanine_map.json",
-			"sha256": "3f18fcef6a0ee448b9da348dd4886076548c346379da9b1c6aeded0df0c1e39a",
+			"sha256": "33c5d862f007ddc2b32f86754f9024440fdea5facb0503aaf6d33e015211db8e",
 			"tile_size": 16.0
 		},
 		{

@@ -2697,8 +2697,8 @@
 		},
 		"res://data/levels/ch3_mezzanine.tres": {
 			"layout": "res://data/levels/ch3_mezzanine_map.json",
-			"level_sha256": "3f18fcef6a0ee448b9da348dd4886076548c346379da9b1c6aeded0df0c1e39a",
-			"layout_sha256": "26b2ae8a5996ba2d07b5a4afdfc96f6e8d725186ffe3c93a73f7f3852164f4f9",
+			"level_sha256": "33c5d862f007ddc2b32f86754f9024440fdea5facb0503aaf6d33e015211db8e",
+			"layout_sha256": "f183c7d5da07a7b3cbfa5ac440cbfbb71b36578b61ec72d4a4a5e54aadcbbbd1",
 			"paths": {
 				"res://art/environment/scene_props/mezzanine/mezzanine__pipe_manifold.png": true,
 				"res://art/environment/scene_props/mezzanine/mezzanine__pipe_manifold_n.png": false,

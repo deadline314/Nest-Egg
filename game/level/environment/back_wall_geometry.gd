@@ -79,7 +79,7 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 			var lower_floor := 0
 			while below < deep[col] - 0.5:
 				parts.append({"rect": Rect2(left, below, panel, FacadeData.BODY_HEIGHT),
-						"path": FacadeData.pick(facade.body, key + 101 + lower_floor * 3 + col % 2)})
+						"path": FacadeData.pick(facade.below if not facade.below.is_empty() else facade.body, key + 101 + lower_floor * 3 + col % 2)})
 				below += FacadeData.BODY_HEIGHT
 				lower_floor += 1
 			modules[col] = parts
