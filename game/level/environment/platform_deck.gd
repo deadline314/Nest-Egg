@@ -16,6 +16,9 @@ const POST_SPACING := 160.0
 const POST_WIDTH := 7.0
 const POST_BASE := Vector2(15.0, 4.0)
 const POST_CAP := Vector2(11.0, 3.0)
+## 落地柱要離地圖上放的東西（門、電話亭、人物、拾取物、互動物件、敵人出生點）至少這麼遠（像素）；
+## 落在上面就沿著走道挪一格一格找空位，走道上找不到就不立這根（NE-462：廣場水尺左邊那根壓在拾取標記上）。
+const POST_CLEAR := 14.0
 const MODULE_SPACING := 36
 const OUTLINE := Color("#151c25")
 const STEEL := Color("#4c5869")
@@ -157,6 +160,8 @@ func _add_supports(deck: Rect2, walls: BackWallGeometry) -> void:
 			support.end = mount.end.y
 		elif not _resolve_open_support(support, floori(deck.position.y / _tile)):
 			continue
+		if support.kind == SupportKind.POST and not _clear_post_spot(support, deck):
+			continue
 		if support.kind == SupportKind.POST:
 			var is_end := i == 0 or i == count - 1
 			if not is_end and support.x - last_post < POST_SPACING:
@@ -166,6 +171,32 @@ func _add_supports(deck: Rect2, walls: BackWallGeometry) -> void:
 		if not _supports_by_chunk.has(chunk):
 			_supports_by_chunk[chunk] = []
 		_supports_by_chunk[chunk].append(support)
+
+
+## 落地柱碰到地圖上放的東西時，沿著走道往左右各挪一格、兩格……找空位（重新找落點）；都不行回傳 false。
+func _clear_post_spot(support: Support, deck: Rect2) -> bool:
+	if not _post_blocked(support):
+		return true
+	var origin := support.x
+	var deck_row := floori(deck.position.y / _tile)
+	for step in range(1, 6):
+		for sign_x: float in [1.0, -1.0]:
+			var x := origin + sign_x * step * _tile
+			if x < deck.position.x + 3.0 or x > deck.end.x - 3.0:
+				continue
+			support.x = x
+			if _resolve_open_support(support, deck_row) and support.kind == SupportKind.POST and not _post_blocked(support):
+				return true
+	support.x = origin
+	return false
+
+
+func _post_blocked(support: Support) -> bool:
+	for spawn: Dictionary in _layout.spawns:
+		var at: Vector2 = spawn["position"]
+		if absf(at.x - support.x) < POST_CLEAR and at.y >= support.top - 4.0 and at.y <= support.end + 4.0:
+			return true
+	return false
 
 
 func _resolve_open_support(support: Support, deck_row: int) -> bool:
@@ -182,12 +213,11 @@ func _resolve_open_support(support: Support, deck_row: int) -> bool:
 				return true
 	for row in range(deck_row + 1, _layout.height):
 		match _layout.cell(column, row):
-			LevelBuilder.SOLID:
+			LevelBuilder.SOLID, LevelBuilder.PLATFORM:
+				# 落在地面，或落在下一層走道的甲板上（NE-462：上下兩層的走道，上層原本沒有任何支撐）。
 				support.kind = SupportKind.POST
 				support.end = float(row * _tile)
 				return support.end > support.top
-			LevelBuilder.PLATFORM:
-				break
 	# 上方近處沒有可以吊的東西、下方也沒有地面（NE-462）：不畫支撐（甲板本身的鋼梁就夠），
 	# 不再畫一根吊到畫面外的細黑桿——室外那幾根從畫面頂端垂到地面的黑線就是它。
 	return false

@@ -96,5 +96,5 @@
   "layout_revision": 2,
   "legacy_layout": {"revision": 1, "cell_offset": [0, 16], "cells": {}},
   "capability_targets": {"57,7": {"ability": "air_jump", "flag": "ledger_disk_obtained"}},
-  "lamp_fixtures": {"46,25": {"fixture": "tube_batten", "glow": 0.2, "energy": 0.75}, "50,31": {"fixture": "cage_worklight", "glow": 0.5, "energy": 0.75}}
+  "lamp_fixtures": {"46,25": {"fixture": "tube_batten", "glow": 0.2, "energy": 0.75}, "50,31": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 0.75}}
 }
