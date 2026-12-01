@@ -1,19 +1,17 @@
-[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=14 format=3]
+[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/environment_theme.gd" id="1_environment_theme"]
 [ext_resource type="Script" path="res://data/scripts/env_zone.gd" id="2_env_zone"]
 [ext_resource type="Script" path="res://data/scripts/backdrop_layer.gd" id="3_backdrop_layer"]
 [ext_resource type="Resource" path="res://data/environment/materials/plaza_asphalt.tres" id="4_plaza_asphalt"]
-[ext_resource type="Resource" path="res://data/environment/facades/shopfront.tres" id="5_shopfront"]
-[ext_resource type="Resource" path="res://data/environment/facades/shutter_block.tres" id="6_shutter_block"]
-[ext_resource type="Resource" path="res://data/environment/facades/warehouse.tres" id="7_warehouse"]
-[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="8_facade_data"]
+[ext_resource type="Resource" path="res://data/environment/facades/plaza_square.tres" id="5_plaza_square"]
+[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="6_facade_data"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_env_zone")
 from_tile = 0
 material = ExtResource("4_plaza_asphalt")
-facades = Array[ExtResource("8_facade_data")]([ExtResource("5_shopfront"), ExtResource("6_shutter_block"), ExtResource("7_warehouse")])
+facades = Array[ExtResource("6_facade_data")]([ExtResource("5_plaza_square")])
 hole_chance = 0.22
 label = "廣場貨梯"
 
@@ -37,13 +35,6 @@ source_width = 2560
 
 [sub_resource type="Resource" id="Resource_3"]
 script = ExtResource("3_backdrop_layer")
-texture = "res://art/environment/backdrop/near_foreground.png"
-scroll_scale = 0.5
-bottom_y = 360.0
-source_width = 1280
-
-[sub_resource type="Resource" id="Resource_4"]
-script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/sky_haze.webp"
 scroll_scale = 0.03
 bottom_y = 300.0
@@ -55,6 +46,6 @@ drift = -3.0
 [resource]
 script = ExtResource("1_environment_theme")
 zones = Array[ExtResource("2_env_zone")]([SubResource("Resource_0")])
-backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3")])
-sky = SubResource("Resource_4")
+backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_1"), SubResource("Resource_2")])
+sky = SubResource("Resource_3")
 extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/harbor_plaza", "res://data/environment/scene_props/sluice_hall", "res://data/environment/scene_props/harbor_street")

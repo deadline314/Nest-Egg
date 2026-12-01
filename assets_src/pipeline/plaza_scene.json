@@ -1,0 +1,116 @@
+{
+ "_說明": "第三章廣場貨梯自己的背景（NE-462 室外背景第二區，照公眾攤道的四步）：白天小雨的港區廣場。qwen_scenes.py --pipeline plaza_scene 生成，scene_facade.py --pipeline plaza_scene 轉成立面模組。",
+ "styles": {
+  "plaza": "Anime cel-shaded background painting in the style of Studio Trigger's Cyberpunk Edgerunners: flat colour areas, clean ink outlines, hard-edged two-tone cel shading, seen perfectly straight from the front like a flat theatre flat, no perspective, no vanishing point, a completely deserted place where nobody is present, overcast grey rainy daylight, wet surfaces, muted local colours (pale concrete grey, faded municipal blue, rust brown, off-white tiles), clearly lighter than a night scene."
+ },
+ "facade_recede": {
+  "brightness": 0.72,
+  "saturation": 0.75,
+  "contrast": 0.8
+ },
+ "facade_glow": "window",
+ "images": [
+  {
+   "id": "plaza_g0",
+   "kind": "scene",
+   "style": "plaza",
+   "seed": 46401,
+   "gen": [
+    1280,
+    800
+   ],
+   "px": [
+    384,
+    240
+   ],
+   "out": "assets_src/work/plaza_scene/plaza_g0.webp",
+   "facade_png": "art/environment/facades/plaza_g0.png",
+   "prompt": "The ground floor of a 1970s municipal public service office on a harbour plaza filling the whole frame edge to edge, thin concrete pillars at the very left and right edges, the bottom edge is the wet paved plaza line. a concrete canopy over glass double doors, a long empty steel queue rail in front, a ticket number machine on a post, a blank pale blue sign panel above the door with no writing, rain dripping from the canopy edge."
+  },
+  {
+   "id": "plaza_g1",
+   "kind": "scene",
+   "style": "plaza",
+   "seed": 46402,
+   "gen": [
+    1280,
+    800
+   ],
+   "px": [
+    384,
+    240
+   ],
+   "out": "assets_src/work/plaza_scene/plaza_g1.webp",
+   "facade_png": "art/environment/facades/plaza_g1.png",
+   "prompt": "The ground floor of an old harbour warehouse facing a plaza filling the whole frame edge to edge, thin concrete pillars at the very left and right edges, the bottom edge is the wet paved plaza line. a wide rolled-up corrugated steel shutter showing a dim loading bay with stacked wooden pallets and sacks inside, faded yellow paint stripe on the wall, a rusty downpipe, puddles at the threshold."
+  },
+  {
+   "id": "plaza_g2",
+   "kind": "scene",
+   "style": "plaza",
+   "seed": 46403,
+   "gen": [
+    1280,
+    800
+   ],
+   "px": [
+    384,
+    240
+   ],
+   "out": "assets_src/work/plaza_scene/plaza_g2.webp",
+   "facade_png": "art/environment/facades/plaza_g2.png",
+   "prompt": "The ground floor of an old arcade building on a harbour plaza filling the whole frame edge to edge, thin concrete pillars at the very left and right edges, the bottom edge is the wet paved plaza line. a covered walkway with square pillars, behind it two closed grey shop shutters and a small closed newsstand window, a drink vending machine against the wall, wet tiles."
+  },
+  {
+   "id": "plaza_b0",
+   "kind": "scene",
+   "style": "plaza",
+   "seed": 46404,
+   "gen": [
+    1280,
+    640
+   ],
+   "px": [
+    384,
+    192
+   ],
+   "out": "assets_src/work/plaza_scene/plaza_b0.webp",
+   "facade_png": "art/environment/facades/plaza_b0.png",
+   "prompt": "A tight close crop from the middle of an old building's upper floor, the wall fills every pixel of the frame from edge to edge with no sky, no roof, no street and no building outline visible, seen perfectly flat from the front: pale grey precast concrete panels of a 1970s municipal building, a neat row of four square windows with thin aluminium frames, some blinds half drawn, rain streaks and dark water stains under each sill, proportions two wide to one tall."
+  },
+  {
+   "id": "plaza_b1",
+   "kind": "scene",
+   "style": "plaza",
+   "seed": 46405,
+   "gen": [
+    1280,
+    640
+   ],
+   "px": [
+    384,
+    192
+   ],
+   "out": "assets_src/work/plaza_scene/plaza_b1.webp",
+   "facade_png": "art/environment/facades/plaza_b1.png",
+   "prompt": "A tight close crop from the middle of an old building's upper floor, the wall fills every pixel of the frame from edge to edge with no sky, no roof, no street and no building outline visible, seen perfectly flat from the front: off-white square tiles of an old harbour office building with rust streaks, one long horizontal ribbon window with green-tinted glass, a narrow rusty balcony rail, an air conditioner box and a bundle of black cables, proportions two wide to one tall."
+  },
+  {
+   "id": "plaza_cap0",
+   "kind": "scene",
+   "style": "plaza",
+   "seed": 46406,
+   "gen": [
+    1536,
+    192
+   ],
+   "px": [
+    384,
+    48
+   ],
+   "out": "assets_src/work/plaza_scene/plaza_cap0.webp",
+   "facade_png": "art/environment/facades/plaza_cap0.png",
+   "prompt": "The flat roof edge of an old municipal building filling the whole frame edge to edge, seen flat from the front: a pale concrete parapet with a thin steel railing, a small water tank, a rusty satellite dish and a rooftop vent, grey overcast sky above, proportions eight wide to one tall."
+  }
+ ]
+}
