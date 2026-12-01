@@ -1,0 +1,41 @@
+{
+ "_說明": "負控制（NE-551）：鷺宣告躺在擔架墊上，卻高出墊面 6 舞台像素（y=266），中間露出背景。必須判 contact_gap。",
+ "mode": "animated",
+ "steps": [
+  {
+   "do": "scene",
+   "id": "ch2_medic_transport",
+   "pos": [
+    520,
+    250
+   ],
+   "zoom": 1.1,
+   "fade": 0.0,
+   "props": {
+    "transport_cot": {
+     "visible": true
+    }
+   }
+  },
+  {
+   "do": "actor",
+   "id": "egret",
+   "kind": "egret",
+   "pos": [
+    615,
+    266
+   ],
+   "facing": 1,
+   "scale": 2.4,
+   "weapon": "",
+   "pose": "lie",
+   "rests_on": "transport_cot",
+   "ground": 266
+  },
+  {
+   "do": "say",
+   "speaker": "egret",
+   "text": "兩根骨都斷了。"
+  }
+ ]
+}

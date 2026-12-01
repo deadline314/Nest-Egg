@@ -796,9 +796,21 @@ OFFICE_FLOOR = 300
 OFFICE_INSIDE = 285
 # 身高（骨架站立高 × 縮放）：凜 58.3 × 2.95 ≈ 172，接近門高 227 的四分之三（約 1.6 公尺）；
 # 室內兩人在玻璃後一兩公尺，縮放 2.4（約 135～140）。
-# 凜偷聽時站在門縫那一側（580）；退開時背貼門左邊那段實牆（531，靠牆、背對玻璃），不再退到畫面右緣（NE-502）。
-OFFICE_RIN_WALL = 560  # 靠在門框左邊（背與後腳都讓開玻璃結束的立柱 512～516，立柱畫在演員前面）
+# 凜偷聽時站在門縫右邊、整個人在門板前（580，面向門縫）；退開時再往右一步、轉身背對玻璃（594），仍整個人在門板前。
+# 520～538 那段實牆只有 18 像素可站，比凜的身體窄：靠在那裡身體一定會跨過立柱或門縫暗線（NE-551），所以不靠牆
+# （檢查會報「姿勢要的寬度大於可停留的區間」）。
+OFFICE_RIN_ASIDE = 594  # 手垂下時不碰到門把（x≈644），背離門縫暗線（543）約 25 像素
+# 不能停留的區間（深度宣告，LAYER_ORDER.md §3.3）：keep_clear "body"＝身體不能碰到，"centre"＝身體中線不能壓在上面。
+OFFICE_BLOCKED = [
+    {"x": [508, 520], "floor": OFFICE_FLOOR, "keep_clear": "body",
+     "reason": "玻璃牆結束的立柱（512～516，畫在演員前面）：身體碰到就會被立柱切開"},
+    {"x": [538, 548], "floor": OFFICE_FLOOR, "keep_clear": "body",
+     "reason": "門縫暗線（540～546）：從頭頂穿到腳邊，人看起來被剖開"},
+    *({"x": [x, x + 2], "floor": OFFICE_INSIDE, "keep_clear": "centre",
+       "reason": "玻璃牆的直框（畫在室內的人前面）：直框不能壓在人的身體中線上"} for x in (186, 306.5, 418.5)),
+]
 OFFICE_CAST = {"rin": (580, OFFICE_FLOOR, 2.95), "old_k": (245, OFFICE_INSIDE, 2.4), "ye": (360, OFFICE_INSIDE, 2.4)}
+OFFICE_K_LEAVING = 440  # 老 K 起身走到門邊再停一下：離直框 418.5～420.5 夠遠，直框不壓在他身上
 # 鏡頭：(x, y, 縮放, 這個鏡頭裡最低的腳底線)。x 的範圍讓畫面不超出立繪；室內鏡頭讓凜留在畫面外（她不在這個鏡頭裡）。
 OFFICE_SHOTS = {
     "wide": (330, 243.5, 0.88, OFFICE_FLOOR),
@@ -819,7 +831,7 @@ def office_stage() -> dict:
     窗框、底框與反光畫在演員前面（depth front），室內的人看起來在玻璃後面；凜站在玻璃結束之後，不會被蓋到。"""
     glass_top, trim_top, trim_bottom, glass_end = 42, OFFICE_INSIDE, 294, 516
     mullion = _toned((195, 208, 218))
-    front = lambda layer: dict(layer, depth="front")  # noqa: E731
+    front = lambda layer, traces: dict(layer, depth="front", traces=traces)  # noqa: E731
     layers = [
         {"kind": "gradient", "top": "#141c26", "bottom": "#222c38", "parallax": 0.0},
         # 立繪下緣在 396；全景鏡頭的下緣多露出幾個像素，用同色的地板補上。
@@ -842,20 +854,20 @@ def office_stage() -> dict:
         {"kind": "glow", "pos": [544, 200], "radius": 46, "color": "#dcecff", "intensity": 0.6, "additive": True, "alpha": 0.3},
         {"kind": "motes", "count": 18, "color": "#fff4dc", "opacity": 0.25, "area": [0, 80, 510, 200], "drift": [1, -2], "size": 1.0, "seed": 31},
         # 以下在演員前面：玻璃牆的直框、玻璃結束的立柱、底框與反光。
-        front({"kind": "rect", "rect": [186, glass_top, 2, trim_top - glass_top], "color": mullion}),
-        front({"kind": "rect", "rect": [306.5, glass_top, 2, trim_top - glass_top], "color": mullion}),
-        front({"kind": "rect", "rect": [418.5, glass_top, 2, trim_top - glass_top], "color": mullion}),
-        front({"kind": "rect", "rect": [512, glass_top, 4, trim_bottom - glass_top], "color": _toned((230, 233, 234))}),
-        front({"kind": "rect", "rect": [-64, trim_top, glass_end + 64, trim_bottom - trim_top], "color": _toned((173, 183, 193))}),
-        front({"kind": "rect", "rect": [-64, trim_top + 1, glass_end + 64, 1.5], "color": _toned((243, 246, 248))}),
+        front({"kind": "rect", "rect": [186, glass_top, 2, trim_top - glass_top], "color": mullion}, "立繪裡玻璃牆的直框"),
+        front({"kind": "rect", "rect": [306.5, glass_top, 2, trim_top - glass_top], "color": mullion}, "立繪裡玻璃牆的直框"),
+        front({"kind": "rect", "rect": [418.5, glass_top, 2, trim_top - glass_top], "color": mullion}, "立繪裡玻璃牆的直框"),
+        front({"kind": "rect", "rect": [512, glass_top, 4, trim_bottom - glass_top], "color": _toned((230, 233, 234))}, "立繪裡玻璃牆結束的立柱"),
+        front({"kind": "rect", "rect": [-64, trim_top, glass_end + 64, trim_bottom - trim_top], "color": _toned((173, 183, 193))}, "立繪裡玻璃牆的底框"),
+        front({"kind": "rect", "rect": [-64, trim_top + 1, glass_end + 64, 1.5], "color": _toned((243, 246, 248))}, "立繪裡底框上緣的反光"),
         front({"kind": "poly", "points": [[-64, glass_top], [glass_end, glass_top], [glass_end, trim_top], [-64, trim_top]],
-               "color": "#e6f0fa", "alpha": 0.07}),
-        front({"kind": "poly", "points": [[70, glass_top], [118, glass_top], [40, trim_top], [-8, trim_top]], "color": "#ffffff", "alpha": 0.08}),
-        front({"kind": "poly", "points": [[330, glass_top], [350, glass_top], [282, trim_top], [262, trim_top]], "color": "#ffffff", "alpha": 0.06}),
+               "color": "#e6f0fa", "alpha": 0.07}, "玻璃本身的淡色"),
+        front({"kind": "poly", "points": [[70, glass_top], [118, glass_top], [40, trim_top], [-8, trim_top]], "color": "#ffffff", "alpha": 0.08}, "玻璃反光"),
+        front({"kind": "poly", "points": [[330, glass_top], [350, glass_top], [282, trim_top], [262, trim_top]], "color": "#ffffff", "alpha": 0.06}, "玻璃反光"),
     ]
     # floors：玻璃牆後的會議室地面（舞台檢查據此判斷室內的人站在地上，不是浮空）。
     return {"camera": {"pos": list(OFFICE_SHOTS["wide"][:2]), "zoom": OFFICE_SHOTS["wide"][2]}, "floor": OFFICE_FLOOR,
-            "floors": [OFFICE_INSIDE], "layers": layers}
+            "floors": [OFFICE_INSIDE], "blocked": OFFICE_BLOCKED, "layers": layers}
 
 
 def office_hand_stage() -> dict:
@@ -881,22 +893,19 @@ def _pan(shot: str, t: float = 1.4, wait_for: bool = True) -> dict:
     return stage_cam(x, y, zoom, t=t, wait_for=wait_for, feet=feet)
 
 
-_LEAN = dict(pose_reason="退開一步，背貼著門邊的實牆，背對玻璃聽完。", pose_support="員工門左邊的門框與牆 x 516～545；雙腳在走廊地面 y=300。")
-
-
 def _cast(*who: str, rin_x: float | None = None, rin_pose: str | None = None, ye_loop: str | None = None) -> list[dict]:
-    """rin_pose="lean"：凜靠在門左邊的實牆上（背對玻璃，面向右）。"""
+    """rin_pose="aside"：凜退開一步、轉身背對玻璃（整個人在門板前，站著）。"""
     facing = {"rin": -1, "old_k": 1, "ye": -1}
     steps = []
     for ident in who:
         x, y, scale = OFFICE_CAST[ident]
         extra, face_dir = {}, facing[ident]
         if ident == "rin":
-            x = rin_x if rin_x is not None else (OFFICE_RIN_WALL if rin_pose == "lean" else x)
-            if rin_pose == "lean":
-                extra, face_dir = _LEAN, 1
+            x = rin_x if rin_x is not None else (OFFICE_RIN_ASIDE if rin_pose == "aside" else x)
+            if rin_pose == "aside":
+                face_dir = 1
         steps.append(dict(stage_actor(ident, ident, x, y, facing=face_dir, scale=scale, speaker=ident, weapon="",
-                                      pose=rin_pose if ident == "rin" else None, loop=ye_loop if ident == "ye" else None,
+                                      pose=rin_pose if ident == "rin" and rin_pose != "aside" else None, loop=ye_loop if ident == "ye" else None,
                                       **extra),
                           ground=y))
     return steps
@@ -999,7 +1008,6 @@ def _office(source: ProductionSource):
             _opt("leave", "先退開，晚點再回來聽。", None, "之後回等候臺，從這裡接著聽。")))
     source.add("ch3_t_c20_hold", "C20", steps=[
         *_shot("rin", "old_k", "ye", "rin", fade=0.25),
-        stage_move("rin", 560, OFFICE_FLOOR, t=0.6),
         _hear("lamp", "現在推門，他們會換一套說法。你要聽的是他們以為沒人在時說的話。"),
         stage_pose("rin", "listen"),
         *say_(("rin", "我知道，我先聽完再說。"))],
@@ -1022,17 +1030,17 @@ def _office(source: ProductionSource):
         *_shot("rin", "old_k", "ye", "rin", rin_pose="listen"),
         stage_wait(0.7),
         _hear("old_k", "這張妳回妳的，我回去跟她說。"),
-        dict(stage_move("old_k", 420, OFFICE_INSIDE, t=1.6), wait=False),
-        stage_move("rin", OFFICE_RIN_WALL, OFFICE_FLOOR, t=0.8),
+        dict(stage_move("old_k", OFFICE_K_LEAVING, OFFICE_INSIDE, t=1.6), wait=False),
+        stage_move("rin", OFFICE_RIN_ASIDE, OFFICE_FLOOR, t=0.8),
         stage_face("rin", 1),
-        stage_pose("rin", "lean", **_LEAN),
+        stage_pose("rin", "idle"),
         _hear("ye", "回覆只能走收件人，不替你撤。"),
         stage_face("old_k", -1),
         dict(stage_move("old_k", -60, OFFICE_INSIDE, t=3.0), wait=False),
         stage_wait(1.4)],
         when=all_of(half, negate(listened)), mode="animated", completion=(set_flag("ch3_trade_listened"),), next_scene="ch3_t_c20_react")
     source.add("ch3_t_c20_react", "C20", steps=[
-        *_shot("rin", "ye", "rin", fade=0.25, rin_pose="lean"),
+        *_shot("rin", "ye", "rin", fade=0.25, rin_pose="aside"),
         *say_(("rin", "他拿我的備份談條件，回家卻只說吃飯。"),
               ("lamp", "我只聽到交付跟條件，價碼和原因都沒講。那份協議我手上沒有。"),
               ("rin", "我現在不問他，先把今天聽到的記下來。"))],
@@ -1040,7 +1048,7 @@ def _office(source: ProductionSource):
             _opt("record", "把聽到的談話記進筆記。", "ch3_t_c20_recorded", "只記今天聽到的，不闖進辦公室。"),
             _opt("later", "先站一下再記。", None, "之後回等候臺確認記錄。")))
     source.add("ch3_t_c20_recorded", "C20", steps=[
-        *_shot("rin", "ye", "rin", fade=0.25, rin_pose="lean"),
+        *_shot("rin", "ye", "rin", fade=0.25, rin_pose="aside"),
         *say_(("rin", "我收起筆記，從候梯廊回去。")),
         stage_pose("rin", "idle"),
         stage_face("rin", 1),

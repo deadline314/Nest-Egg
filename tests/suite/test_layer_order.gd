@@ -9,6 +9,7 @@ const LEVEL_PATHS: Array[String] = ["res://data/levels/level_01.tres", "res://da
 func run() -> void:
 	_test_character_z_range()
 	_test_stage_layers()
+	_test_depth_declarations()
 	await _test_actor_layers()
 	for path in LEVEL_PATHS:
 		await _test_level_scenery(path)
@@ -44,6 +45,36 @@ func _test_stage_layers() -> void:
 	check(stage.back.z_index < WorldLayers.CHARACTER_MIN_Z, "the stage background layers are below every actor part (%d)" % stage.back.z_index)
 	check(stage.front.z_index > WorldLayers.CHARACTER_MAX_Z, "the stage foreground layers are above every actor part (%d)" % stage.front.z_index)
 	stage.free()
+
+
+## 深度宣告（NE-551，LAYER_ORDER.md §3）：blocked 格式正確、站在區間裡的演員會被報出來、前景程式形狀沒寫 traces 的數量不再增加。
+const UNTRACED_FRONT_BASELINE := 13  # 2026-12-01：ch2_ledger_controls 6、ch2_ledger_xiaowei 6、white_room 1；只准減少
+
+
+func _test_depth_declarations() -> void:
+	var untraced := 0
+	var bad_stages := PackedStringArray()
+	for id in StageLibrary.ids():
+		if not StageLibrary.depth_problems(id).is_empty():
+			bad_stages.append("%s: %s" % [id, StageLibrary.depth_problems(id)])
+		untraced += StageLibrary.untraced_front(id).size()
+	check(bad_stages.is_empty(), "every stage's depth declarations are well formed: %s" % [bad_stages])
+	check(untraced <= UNTRACED_FRONT_BASELINE, "untraced program-drawn foreground shapes do not grow (%d, baseline %d)" % [untraced, UNTRACED_FRONT_BASELINE])
+	check(StageLibrary.untraced_front(&"ch3_office_hall").is_empty(), "the office corridor declares what every foreground shape traces")
+	StageLibrary._cache[&"test_bad_blocked"] = {"blocked": [{"x": [5, 1], "keep_clear": "edge"}, "x"]}
+	var problems := StageLibrary.depth_problems(&"test_bad_blocked")
+	StageLibrary._cache.erase(&"test_bad_blocked")
+	check(problems.size() == 4 and problems[0].contains("test_bad_blocked") and problems[0].contains("第 1 筆"), "a malformed blocked entry names the stage and entry: %s" % [problems])
+	var rin_tall := RigLibrary.standing_height("rin") * 2.95
+	var k_tall := RigLibrary.standing_height("old_k") * 2.4
+	check(not CutsceneChecker.blocked_issue(&"ch3_office_hall", {"feet": Vector2(560, 300), "tall": rin_tall}).is_empty(), "standing on the glass-door junction is reported")
+	check(CutsceneChecker.blocked_issue(&"ch3_office_hall", {"feet": Vector2(594, 300), "tall": rin_tall}).is_empty(), "standing wholly in front of the door is fine")
+	check(not CutsceneChecker.blocked_issue(&"ch3_office_hall", {"feet": Vector2(420, 285), "tall": k_tall}).is_empty(), "a mullion on an actor's centre line is reported")
+	check(CutsceneChecker.blocked_issue(&"ch3_office_hall", {"feet": Vector2(440, 285), "tall": k_tall}).is_empty(), "moving off the mullion clears it")
+	check(CutsceneChecker.blocked_issue(&"ch3_office_hall", {"feet": Vector2(420, 300), "tall": k_tall}).is_empty(), "a blocked line only applies on its own floor")
+	var lean_wall := CutsceneChecker.blocked_issue(&"ch3_office_hall", {"feet": Vector2(529, 300), "tall": rin_tall * 0.95, "pose": "lean"})
+	check(lean_wall.contains("空間不夠"), "leaning on the 18-pixel wall between the post and the door gap is too narrow for the pose: %s" % lean_wall)
+	check(CutsceneChecker.blocked_issue(&"ch3_office_hall", {"feet": Vector2(560, 300), "tall": rin_tall * 0.95, "pose": "lean"}).contains("lean"), "the 9dea3591a lean by the door frame is reported")
 
 
 ## 過場裡每個演員的零件圖層範圍互不重疊（走過、並肩時衣服不會一半在前一半在後），而且都夾在舞台背景與前景之間。

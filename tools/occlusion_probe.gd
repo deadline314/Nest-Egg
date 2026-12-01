@@ -191,10 +191,23 @@ func _run_scene(id: String, scene: Dictionary = {}) -> void:
 			if not captured.has(index):
 				captured[index] = true
 				await _settle(player)
+				if not is_instance_valid(player):
+					break
 				await _capture_beat(player, id, index, "choice")
 			player.cancel()
 			break
 		if kind != "say":
+			# 每一步結束、畫面停下來時都量一次（移動、換姿勢、淡入之後），不只台詞；全黑的時候不算（NE-551）。
+			if not captured.has(index):
+				captured[index] = true
+				await _settle(player)
+				if not is_instance_valid(player) or not player.is_running():
+					break
+				var now := _step_regex.search(player._current_where)
+				if now != null and now.get_string(2) != "say" and not _faded(player):
+					var at := int(now.get_string(1))
+					captured[at] = true
+					await _capture_beat(player, id, at, now.get_string(2))
 			continue
 		if not player._dialogue.is_complete():
 			player._dialogue.complete()
@@ -202,6 +215,8 @@ func _run_scene(id: String, scene: Dictionary = {}) -> void:
 		if not captured.has(index):
 			captured[index] = true
 			await _settle(player)
+			if not is_instance_valid(player):
+				break
 			await _capture_beat(player, id, index, kind)
 		player._advance_requested = true
 	if is_instance_valid(player):
@@ -217,6 +232,8 @@ func _settle(player: CutscenePlayer) -> void:
 	var last := {}
 	for i in 240:
 		await get_tree().process_frame
+		if not is_instance_valid(player):
+			return  # 過場在等待途中播完、播放器已經釋放
 		var now := {}
 		for actor_id: StringName in player._actors:
 			var actor := player._actors[actor_id]
@@ -226,11 +243,18 @@ func _settle(player: CutscenePlayer) -> void:
 				for bone: Node in actor.find_children("*", "Bone2D", true, false):
 					now[bone.get_instance_id()] = (bone as Node2D).global_position
 		now[&"__cam"] = Vector3(player.cam_pos.x, player.cam_pos.y, player.cam_zoom)
+		if player._fade != null:
+			now[&"__fade"] = snappedf(player._fade.color.a if player._fade.visible else 0.0, 0.01)
 		still = still + 1 if _same_pose(now, last) else 0
 		last = now
 		if still >= 4:
 			return
 
+
+
+## 黑幕（淡出、黑場）蓋住畫面的時候不量。
+static func _faded(player: CutscenePlayer) -> bool:
+	return player._fade != null and player._fade.visible and player._fade.color.a > 0.85
 
 
 func _same_pose(now: Dictionary, last: Dictionary) -> bool:
@@ -275,8 +299,11 @@ func _capture_beat(player: CutscenePlayer, scene_id: String, index: int, kind: S
 		if child is CanvasItem and child != stage.back and child != stage.actors and child != stage.front:
 			pass_.hide(child as CanvasItem)
 	var layers := _stage_layers(stage)
+	var walk_keys := {}
 	for i in layers.size():
 		pass_.mark(layers[i], i + 1, false)
+		if layers[i].has_meta(&"actor_slot"):
+			walk_keys[(IdPass.LAYER_MARK << 8) | (i + 1)] = true
 	for i in actors.size():
 		pass_.mark(actors[i], ACTOR_BASE + i, true)
 	var ids := await IdPass.render(viewport)
@@ -317,8 +344,9 @@ func _capture_beat(player: CutscenePlayer, scene_id: String, index: int, kind: S
 		var result := Metrics.measure(solo, ids, rect, ACTOR_BASE + i)
 		result["veil"] = Metrics.measure(solo, veil, rect, ACTOR_BASE + i)
 		result["seam"] = Metrics.judge_seam(ids, result, rules)
+		result["seam"].append_array(Metrics.judge_limbs(solo, ids, result, ACTOR_BASE + i, rules))
 		var record := _cutscene_record(player, scene_id, index, kind, actors[i], actors, layers, result)
-		for issue in _furniture_issues(stage, actors[i], solo, ids, ACTOR_BASE + i, result):
+		for issue in _furniture_issues(stage, actors[i], solo, ids, ACTOR_BASE + i, result, walk_keys) + _contact_issues(player, index, actors[i], solo, ids, ACTOR_BASE + i, rect, layers):
 			var reason := excepted(record, issue)
 			if not reason.is_empty():
 				issue["excepted"] = reason
@@ -359,10 +387,12 @@ func _issue_text(beat: Array[Dictionary]) -> String:
 	return ", ".join(parts)
 
 
-## 站進畫在背景裡的家具（第三類）：舞台登記的家具（furniture 的 rect＝[x, 頂面 y, 寬, 高]，底邊＝它的基準線）。
-## 角色的腳在家具的橫向範圍裡、腳底離家具底邊不到 furniture_depth_band 倍身高（同一條走線上），
-## 而且腿或腳畫在家具上面（家具畫在背景裡，蓋不住人）：角色站進了桌子、櫃台裡，或蓋住了應該擋住他的家具。座位不算。
-func _furniture_issues(stage: StageLibrary.Stage, actor: CutsceneActor, solo: Image, ids: Image, actor_id: int, result: Dictionary) -> Array[Dictionary]:
+## 物件與角色的前後（第三類，NE-551）：舞台登記的家具（furniture 的 rect＝[x, 頂面 y, 寬, 高]，底邊＝它的基準線）
+## 和角色的深度（站著＝腳底，坐著＝身下座位的底邊）比。兩個方向都算錯：
+## covers_front：家具的基準線在角色前面，角色的腿腳卻畫在家具上面（家具畫在背景裡蓋不住人＝站進桌子、蓋住桌子前緣）；
+## behind_covers：家具的基準線在角色後面，和角色同一條走線的家具圖層（actor_slot）卻蓋住了角色。
+## 坐姿但身下沒有座位另報 no_seat（坐在半空中）。
+func _furniture_issues(stage: StageLibrary.Stage, actor: CutsceneActor, solo: Image, ids: Image, actor_id: int, result: Dictionary, walk_keys: Dictionary) -> Array[Dictionary]:
 	var issues: Array[Dictionary] = []
 	var furniture: Variant = StageLibrary.definition(stage.stage_id).get("furniture", [])
 	if not furniture is Array or int(result["total"]) < int(rules.get("min_visible_pixels", 400)):
@@ -370,24 +400,35 @@ func _furniture_issues(stage: StageLibrary.Stage, actor: CutsceneActor, solo: Im
 	var xf := get_viewport().get_final_transform() * stage.get_global_transform_with_canvas()
 	var feet: Vector2 = xf * actor.position
 	var region_total: PackedInt32Array = result["region_total"]
-	# 坐姿但身下沒有登記的座位：坐在半空中（舞台有登記座位才判，沒登記的舞台交給資料層）。
+	var depth := actor.position.y
 	var sitting := String(actor.pose).contains("sit")
 	if sitting:
-		# 坐著的人腳在前、臀在座位上：用髖骨的位置比，不用腳底。
+		# 坐著的人腳在前、臀在座位上：用髖骨的位置找座位；深度用座位的底邊。
 		var hip := actor.find_child("hip", true, false) as Node2D
 		var hips_x := stage.to_local(hip.global_position).x if hip != null else actor.position.x
 		var seats := (furniture as Array).filter(func(e: Variant) -> bool: return e is Dictionary and str(e.get("kind", "")) == "seat")
-		var seated := seats.is_empty()
+		if seats.is_empty():
+			return issues  # 沒登記座位（坐在檢查台、吧台椅上）：深度不明，交給資料層
+		var seat_depth := NAN
+		var slack := float(rules.get("seat_margin", 6.0))  # ponytail: 固定舞台像素，角色縮放差很多時改成依身高
 		for seat: Dictionary in seats:
 			var sr := StageLayers.rect_of(seat.get("rect"))
-			var slack := float(rules.get("seat_margin", 6.0))  # ponytail: 固定舞台像素，角色縮放差很多時改成依身高
-			seated = seated or (hips_x >= sr.position.x - slack and hips_x <= sr.end.x + slack)
-		if not seated:
+			if hips_x >= sr.position.x - slack and hips_x <= sr.end.x + slack:
+				seat_depth = sr.end.y
+		if is_nan(seat_depth):
 			issues.append({"code": "no_seat", "value": snappedf(hips_x, 0.1), "occluder": "座位",
 					"note": "坐姿但身下沒有座位：坐在半空中，常常也蓋住了桌子前緣"})
+			return issues
+		depth = seat_depth
+	var tolerance := float(rules.get("order_tolerance", 2.0))
+	var feet_covered := 0
+	for key: int in result["occluders"]:
+		if int(result["occluders"][key]["mark"]) != IdPass.ACTOR_MARK:
+			feet_covered += int((result["occluders"][key]["region"] as PackedInt32Array)[IdPass.REGION_FEET])
+	# 腳不在畫面裡（被切到畫面外）＝看不出深度，當成沒露出來。
+	var feet_shown := 1.0 - float(feet_covered) / float(region_total[IdPass.REGION_FEET]) if region_total[IdPass.REGION_FEET] > 0 else 0.0
+	var ratio := float(rules.get("furniture_legs_ratio", 0.2))
 	for entry: Variant in furniture:
-		if sitting:
-			break  # 坐在家具上（檢查台、吧台椅）腿垂在前面是對的；坐的位置由上面的座位判斷
 		if not entry is Dictionary or (rules.get("furniture_ignore_kinds", ["seat", "door", "wall", "window"]) as Array).has(str(entry.get("kind", ""))):
 			continue
 		var r := StageLayers.rect_of(entry.get("rect"))
@@ -399,15 +440,77 @@ func _furniture_issues(stage: StageLibrary.Stage, actor: CutsceneActor, solo: Im
 		var margin := box.size.x * 0.1
 		if feet.x < box.position.x + margin or feet.x > box.end.x - margin:
 			continue
-		# 腳在家具前緣（底邊）之前＝站在家具前面，腿蓋住家具是對的；腳在前緣之後、頂面之前＝站進家具裡。
-		if actor.position.y >= r.end.y - float(rules.get("furniture_front_tolerance", 2.0)) or actor.position.y <= r.position.y:
-			continue
-		var shown := Metrics.visible_in(solo, ids, box, actor_id)
-		var legs := float(shown[IdPass.REGION_LEGS] + shown[IdPass.REGION_FEET]) / maxf(1.0, float(region_total[IdPass.REGION_LEGS] + region_total[IdPass.REGION_FEET]))
-		if legs >= float(rules.get("furniture_legs_ratio", 0.2)):
-			issues.append({"code": "in_furniture", "value": snappedf(legs, 0.001), "occluder": "家具 %s（%s）" % [entry.get("id", "?"), entry.get("kind", "?")],
-					"note": "腿腳畫在背景裡的家具上：站進家具裡，或蓋住了應該擋住他的家具"})
+		var named := "家具 %s（%s，基準線 %.0f，角色深度 %.0f）" % [entry.get("id", "?"), entry.get("kind", "?"), r.end.y, depth]
+		if r.end.y > depth + tolerance:
+			var shown := Metrics.visible_in(solo, ids, box, actor_id)
+			var legs := float(shown[IdPass.REGION_LEGS] + shown[IdPass.REGION_FEET]) / maxf(1.0, float(region_total[IdPass.REGION_LEGS] + region_total[IdPass.REGION_FEET]))
+			if legs >= ratio:
+				issues.append({"code": "covers_front", "value": snappedf(legs, 0.001), "occluder": named,
+						"note": "家具在角色前面，角色的腿腳卻畫在家具上：站進家具裡，或蓋住了應該擋住他的家具"})
+		elif r.end.y < depth - tolerance and not walk_keys.is_empty() and feet_shown >= 0.5:
+			# 腳露在家具底邊之下（看得出人站在家具前面），家具圖層卻蓋住身體：前後矛盾。腳被家具擋住的（站在櫃台後面）看不出深度，不判。
+			var counts := Metrics.covered_in(solo, ids, box, actor_id, walk_keys)
+			if counts.y > 0 and float(counts.x) / counts.y >= ratio:
+				issues.append({"code": "behind_covers", "value": snappedf(float(counts.x) / counts.y, 0.001), "occluder": named,
+						"note": "家具在角色後面，同一條走線的家具圖層卻蓋住了角色（actor_slot 排錯）"})
 	return issues
+
+
+## 該貼著承托面的部位離開了承托面（NE-551）：跪姿的膝蓋要碰到地面線，躺著的背、臀、腳跟要碰到床墊或地面。
+## 承托面：步驟寫了 rests_on（舞台物件 id）就用那個物件在身體正下方最高的一列；沒寫就用演員自己的位置（腳底線）。
+## 姿勢與部位見規則檔 pose_contacts；離開超過 contact_gap 世界像素算浮起來。
+func _contact_issues(player: CutscenePlayer, index: int, actor: CutsceneActor, solo: Image, ids: Image, actor_id: int, rect: Rect2i, layers: Array[CanvasItem]) -> Array[Dictionary]:
+	var issues: Array[Dictionary] = []
+	var contacts: Dictionary = rules.get("pose_contacts", {})
+	var part := str(contacts.get(String(actor.pose), ""))
+	if part.is_empty():
+		return issues
+	var regions := PackedInt32Array([IdPass.REGION_LEGS]) if part == "knee" else PackedInt32Array([IdPass.REGION_TORSO, IdPass.REGION_LEGS, IdPass.REGION_FEET])
+	var low := Metrics.lowest(solo, rect, actor_id, regions)
+	if low.z < 0:
+		return issues
+	var xf := get_viewport().get_final_transform() * player._stage.get_global_transform_with_canvas()
+	var scale := xf.get_scale().y
+	var support := _rests_on(player, index, _actor_id(player, actor))
+	var contact_y := (xf * actor.position).y
+	var against := "自己的地面線 y=%.0f" % actor.position.y
+	if not support.is_empty():
+		var key := -1
+		for i in layers.size():
+			if str(layers[i].get_meta(&"prop_id", "")) == support:
+				key = (IdPass.LAYER_MARK << 8) | (i + 1)
+		var top := Metrics.top_of(ids, key, low.x, low.y, low.z + 1, int(12.0 * scale)) if key > 0 else -1
+		if top < 0:
+			issues.append({"code": "no_support", "value": 0.0, "occluder": "承托物 %s" % support,
+					"note": "宣告躺在「%s」上，身體正下方 12 世界像素內卻找不到它" % support})
+			return issues
+		contact_y = top
+		against = "承托物 %s 的上緣" % support
+	var gap := (contact_y - float(low.z) - 1.0) / scale
+	if gap > float(rules.get("contact_gap", 2.0)):
+		issues.append({"code": "contact_gap", "value": snappedf(gap, 0.1), "occluder": against,
+				"note": "%s 的%s離%s %.1f 世界像素，看起來浮在上面" % [actor.pose, "膝蓋" if part == "knee" else "身體下緣", against, gap]})
+	return issues
+
+
+func _actor_id(player: CutscenePlayer, actor: CutsceneActor) -> String:
+	for id: StringName in player._actors:
+		if player._actors[id] == actor:
+			return String(id)
+	return ""
+
+
+## 到第 index 步為止，這個演員最後一次寫的 rests_on（換成沒寫的姿勢步驟就清掉）。
+func _rests_on(player: CutscenePlayer, index: int, actor_id: String) -> String:
+	var found := ""
+	for i in mini(index, player._steps.size()):
+		var step: Variant = player._steps[i]
+		if step is Dictionary and str(step.get("id", "")) == actor_id and ["actor", "pose", "move"].has(str(step.get("do", ""))):
+			if step.has("rests_on"):
+				found = str(step["rests_on"])
+			elif step.has("pose") or str(step.get("do", "")) == "actor":
+				found = ""
+	return found
 
 
 ## 舞台的每一個圖層節點（StageLayers 建立的，帶 &"kind"），依建立順序；夾在演員之間的家具也在內。
@@ -491,9 +594,14 @@ func _cutscene_record(player: CutscenePlayer, scene_id: String, index: int, kind
 			var named := _layer_name(player._stage, layers[(key & 255) - 1])
 			issue["layer"] = named["layer"]
 			issue["occluder"] = named["name"]
+		var held := ""
+		if key > 0 and (key >> 8) == IdPass.LAYER_MARK:
+			var node := layers[(key & 255) - 1]
+			if node.has_meta(&"prop_id") and player._stage.prop_held(str(node.get_meta(&"prop_id"))) and str(issue["code"]) != "head":
+				held = "拿在手上的東西屬於角色那一組（LAYER_ORDER.md §3.5）：可以擋在身體前面，擋到頭仍算問題"
 		issue.erase("key")
 		issue["value"] = snappedf(float(issue["value"]), 0.001)
-		var reason := excepted(record, issue)
+		var reason := held if not held.is_empty() else excepted(record, issue)
 		if not reason.is_empty():
 			issue["excepted"] = reason
 		(record["issues"] as Array).append(issue)

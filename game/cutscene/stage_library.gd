@@ -96,7 +96,53 @@ static func validate(id: StringName) -> PackedStringArray:
 		if not anchor_issue.is_empty():
 			problems.append("過場場景 %s 第 %d 層支撐無效：%s" % [id, index, anchor_issue])
 	problems.append_array(_parent_problems(id, layers))
+	problems.append_array(depth_problems(id))
 	return problems
+
+
+## 程式畫的形狀（不是光效、不是圖片）。放在演員前面時要寫 traces：描的是畫裡的哪個東西（NE-551，LAYER_ORDER.md §3.4）。
+const SHAPE_KINDS: PackedStringArray = ["rect", "poly", "stripes", "skyline", "text", "counter", "dial"]
+static var _untraced_logged: Dictionary[StringName, bool] = {}
+
+
+## 深度宣告的格式問題（NE-551）：blocked＝不能停留的橫向區間 [{x: [左, 右], floor?, keep_clear: body|centre, reason}]。
+## 站位有沒有落在區間裡由 CutsceneChecker.staging_problems 檢查。
+static func depth_problems(id: StringName) -> PackedStringArray:
+	var problems := PackedStringArray()
+	var blocked: Variant = definition(id).get("blocked", [])
+	if not blocked is Array:
+		problems.append("過場場景 %s 的 blocked 必須是陣列" % id)
+		return problems
+	var index := 0
+	for entry: Variant in blocked:
+		index += 1
+		var where := "過場場景 %s 的 blocked 第 %d 筆" % [id, index]
+		if not entry is Dictionary:
+			problems.append(where + "不是物件")
+			continue
+		var x: Variant = entry.get("x")
+		if not (x is Array and (x as Array).size() == 2 and (x[0] is float or x[0] is int) and (x[1] is float or x[1] is int) and float(x[0]) < float(x[1])):
+			problems.append(where + "的 x 要寫成兩個數字 [左邊界, 右邊界]，而且左邊界要小於右邊界")
+		if entry.has("floor") and not (entry["floor"] is float or entry["floor"] is int):
+			problems.append(where + "的 floor 必須是數字")
+		if not ["body", "centre"].has(str(entry.get("keep_clear", "body"))):
+			problems.append(where + "的 keep_clear 只能是 body（身體不能碰到）或 centre（中線不能壓在上面）")
+		if str(entry.get("reason", "")).strip_edges().is_empty():
+			problems.append(where + "沒寫 reason（為什麼不能站）")
+	return problems
+
+
+## 放在演員前面、卻沒寫 traces 的程式形狀（「第 N 層 kind」）。舊資料照畫，只記錄；數量由 LayerOrderSuite 鎖住不准再增加。
+static func untraced_front(id: StringName) -> PackedStringArray:
+	var found := PackedStringArray()
+	var layers: Variant = definition(id).get("layers", [])
+	if not layers is Array:
+		return found
+	for i in (layers as Array).size():
+		var layer: Variant = layers[i]
+		if layer is Dictionary and str(layer.get("depth", "back")) == "front" and SHAPE_KINDS.has(str(layer.get("kind", ""))) 				and str(layer.get("traces", "")).strip_edges().is_empty():
+			found.append("第 %d 層 %s" % [i + 1, layer.get("kind", "")])
+	return found
 
 
 ## 舞台光照表（data/cutscene/stage_lighting.json 的 stages）；讀不到時記錄並回傳空表（演員退回全白，不會崩潰）。
@@ -292,6 +338,12 @@ static func build(id: StringName) -> Stage:
 	var stage := Stage.new()
 	stage.stage_id = id
 	stage.configure_lighting(lighting(id))
+	# 前景的程式形狀沒寫 traces（描的是畫裡的什麼）：照畫，記錄一次（NE-551）。
+	if not _untraced_logged.has(id):
+		_untraced_logged[id] = true
+		var untraced := untraced_front(id)
+		if not untraced.is_empty():
+			push_warning("[Stage] %s：前景的程式形狀沒寫 traces（%s），見 LAYER_ORDER.md §3.4" % [path_of(id), ", ".join(untraced)])
 	var layers: Variant = def.get("layers", [])
 	if typeof(layers) == TYPE_ARRAY:
 		var index := 0
