@@ -146,7 +146,7 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 				gestures if typeof(gestures) == TYPE_DICTIONARY else {})
 	# 基本姿勢：切換時有預備動作（例如起身前上身先前傾）與緩入緩出，不是瞬間換或等速滑過去。
 	_step_posture(data, mine, input.npc_pose, delta)
-	_show_pose_parts(_pose_now if posture_progress() >= 0.5 else _pose_before)
+	_show_pose_parts(_pose_now if posture_progress() >= _pose_parts_switch_point() else _pose_before)
 	for key: StringName in _base_now.keys():
 		pose[key] = float(pose.get(key, 0.0)) + float(_base_now[key])
 	# 這個姿勢的遠側手臂只是垂著（上臂、前臂都接近垂直）：改用這副骨架量出來的藏手角度，手才不會從髖前緣探出來（NE-222）。
@@ -321,12 +321,24 @@ static func _smooth_max(a: float, b: float, width: float) -> float:
 ## 切換資料（npc_animations.json 的 transitions，鍵是「舊>新」，找不到用 default）：time 秒數、delay 主要動作延後開始的比例
 ## （先做預備再動）、peak 預備動作最大的時間點（0~1）、lead 預備動作的骨頭增量（例如起身前上身前傾）。
 ## 角色自己的 npc.life.posture：speed（>1 換得快）、lead（預備動作的幅度倍率）。中途再換姿勢時從目前混合的樣子接著換，不跳格。
-## 有專屬零件的姿勢（坐下時的臀與大腿是另外畫的一塊）在過渡過半時換上；這個外觀沒有那一組就用平常的零件。
+## 有專屬零件的姿勢（坐下時的臀與大腿是另外畫的一塊）預設在過渡過半時換上；這個外觀沒有那一組就用平常的零件。
+## 換的時間點由那一組的 switch 決定（_pose_parts_switch_point）。
 func _show_pose_parts(posture: StringName) -> void:
 	if posture == _parts_pose:
 		return
 	_parts_pose = posture
 	_rig.set_pose_parts(posture if _rig.has_pose_parts(posture) else &"")
+
+
+## 換零件的過渡比例：進入有專屬零件的姿勢用那一組的 switch，離開回平常零件用 1 − switch；兩邊都有或都沒有時過半。
+func _pose_parts_switch_point() -> float:
+	var into := _rig.has_pose_parts(_pose_now)
+	var out_of := _rig.has_pose_parts(_pose_before)
+	if into and not out_of:
+		return _rig.pose_parts_switch(_pose_now)
+	if out_of and not into:
+		return 1.0 - _rig.pose_parts_switch(_pose_before)
+	return 0.5
 
 
 func _step_posture(data: Dictionary, mine: Dictionary, posture: StringName, delta: float) -> void:

@@ -785,6 +785,12 @@ func has_pose_parts(pose_key: StringName) -> bool:
 	return _pose_sets.has(pose_key)
 
 
+## 換上這組專屬零件的時間點（換姿勢過渡的比例，pose_parts.<姿勢>.switch，預設 0.5＝過半）。
+## 離開這組回到平常零件時對稱地用 1 − switch：例如長外套 0.1＝一彎腰就換、幾乎站直才換回。
+func pose_parts_switch(pose_key: StringName) -> float:
+	return float((_pose_sets.get(pose_key, {}) as Dictionary).get("switch", 0.5))
+
+
 func _apply_pose_bind_pose(bind_pose: Dictionary) -> bool:
 	var current: Dictionary[StringName, Transform2D] = {}
 	for bone_name in _order:
@@ -1002,6 +1008,13 @@ func _build_pose_parts(skin: Dictionary) -> void:
 				_pose_warning(field, "texture_scale must be a finite positive number; rejecting this set")
 				continue
 			pose_texture_scale = float(raw_scale)
+		var switch_at := 0.5
+		if pose_def.has("switch"):
+			var raw_switch: Variant = pose_def["switch"]
+			if typeof(raw_switch) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(raw_switch)) or float(raw_switch) < 0.0 or float(raw_switch) > 1.0:
+				_pose_warning(field, "switch must be a fraction in 0..1; using 0.5")
+			else:
+				switch_at = float(raw_switch)
 		if typeof(pose_entries_value) != TYPE_ARRAY or (pose_entries_value as Array).is_empty():
 			_pose_warning(field, "each named pose must contain a non-empty parts array; rejecting this set")
 			continue
@@ -1180,7 +1193,7 @@ func _build_pose_parts(skin: Dictionary) -> void:
 			(_pose_slots[slot_name]["alternatives"] as Dictionary)[pose_key] = alternate
 			_parts.append(alternate)
 			_part_tints.append(base_part.self_modulate.r)
-		_pose_sets[pose_key] = {"bind_pose": bind_pose if contains_mesh else {}}
+		_pose_sets[pose_key] = {"bind_pose": bind_pose if contains_mesh else {}, "switch": switch_at}
 	_active_pose_set = &""
 	_apply_pose_part_visibility()
 
