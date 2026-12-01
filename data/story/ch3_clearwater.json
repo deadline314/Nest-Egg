@@ -714,6 +714,9 @@
         300.0,
         190.75
        ]
+      },
+      "table_front": {
+       "visible": false
       }
      }
     },
@@ -722,7 +725,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      211,
+      181,
       304
      ],
      "facing": 1,
@@ -732,7 +735,7 @@
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
-     "pose_support": "近側餐椅座面 y=238、x 165～221；雙腳落在廚房地板 y=304。",
+     "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。",
      "layer": 1
     },
     {
@@ -740,17 +743,14 @@
      "id": "k",
      "kind": "old_k",
      "pos": [
-      318,
+      275,
       304
      ],
      "facing": -1,
      "scale": 4.0,
      "weapon": "",
-     "seat_sag": 0.3,
+     "seat_sag": 0.305,
      "speaker": "old_k",
-     "pose": "sit",
-     "pose_reason": "早飯和凜隔著餐桌坐。",
-     "pose_support": "對面餐椅座面 y=238、x 330～386；雙腳落在廚房地板 y=304。",
      "layer": 0
     },
     {
@@ -778,7 +778,7 @@
      "do": "prop_move",
      "id": "meal_bowl",
      "to": [
-      265.0,
+      246.0,
       190.75
      ],
      "time": 0.6,
@@ -797,7 +797,7 @@
      "angle": 1.13,
      "space": "stage",
      "to": [
-      271.19,
+      252.19,
       184.67
      ]
     },
@@ -814,6 +814,34 @@
      "text": "先吃完喔，昨晚那杯茶不能算一頓。",
      "ja": "先にちゃんと食べてね。昨夜のお茶は一食に数えないよ。",
      "en": "Eat first, okay? Last night's tea doesn't count as a meal."
+    },
+    {
+     "do": "move",
+     "id": "k",
+     "to": [
+      358,
+      304
+     ],
+     "time": 1.0,
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "k",
+     "dir": -1
+    },
+    {
+     "do": "pose",
+     "id": "k",
+     "pose": "sit",
+     "pose_reason": "早飯和凜隔著餐桌坐。",
+     "pose_support": "對面餐椅座面 y=238、x 330～386，背靠椅背；雙腳落在廚房地板 y=304。"
+    },
+    {
+     "do": "prop_visible",
+     "id": "table_front",
+     "visible": true
     },
     {
      "do": "reach",
@@ -854,7 +882,7 @@
      "angle": -0.2,
      "space": "stage",
      "to": [
-      252.81,
+      233.81,
       162.67
      ]
     },
@@ -874,7 +902,7 @@
      "angle": 0.0,
      "space": "stage",
      "to": [
-      258.81,
+      239.81,
       184.67
      ]
     },
@@ -984,9 +1012,12 @@
       "meal_bowl": {
        "visible": true,
        "pos": [
-        265.0,
+        246.0,
         190.75
        ]
+      },
+      "table_front": {
+       "visible": true
       }
      }
     },
@@ -995,7 +1026,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      211,
+      181,
       304
      ],
      "facing": 1,
@@ -1005,7 +1036,7 @@
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
-     "pose_support": "近側餐椅座面 y=238、x 165～221；雙腳落在廚房地板 y=304。",
+     "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。",
      "layer": 1
     },
     {
@@ -1013,17 +1044,17 @@
      "id": "k",
      "kind": "old_k",
      "pos": [
-      318,
+      358,
       304
      ],
      "facing": -1,
      "scale": 4.0,
      "weapon": "",
-     "seat_sag": 0.3,
+     "seat_sag": 0.305,
      "speaker": "old_k",
      "pose": "sit",
      "pose_reason": "早飯和凜隔著餐桌坐。",
-     "pose_support": "對面餐椅座面 y=238、x 330～386；雙腳落在廚房地板 y=304。",
+     "pose_support": "對面餐椅座面 y=238、x 330～386，背靠椅背；雙腳落在廚房地板 y=304。",
      "layer": 0
     },
     {
@@ -1102,9 +1133,12 @@
       "meal_bowl": {
        "visible": true,
        "pos": [
-        265.0,
+        246.0,
         190.75
        ]
+      },
+      "table_front": {
+       "visible": true
       },
       "kettle_lid": {
        "angle": 0.22
@@ -1116,7 +1150,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      211,
+      181,
       304
      ],
      "facing": 1,
@@ -1126,7 +1160,7 @@
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
-     "pose_support": "近側餐椅座面 y=238、x 165～221；雙腳落在廚房地板 y=304。",
+     "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。",
      "layer": 1
     },
     {
@@ -1134,17 +1168,17 @@
      "id": "k",
      "kind": "old_k",
      "pos": [
-      318,
+      358,
       304
      ],
      "facing": -1,
      "scale": 4.0,
      "weapon": "",
-     "seat_sag": 0.3,
+     "seat_sag": 0.305,
      "speaker": "old_k",
      "pose": "sit",
      "pose_reason": "早飯和凜隔著餐桌坐。",
-     "pose_support": "對面餐椅座面 y=238、x 330～386；雙腳落在廚房地板 y=304。",
+     "pose_support": "對面餐椅座面 y=238、x 330～386，背靠椅背；雙腳落在廚房地板 y=304。",
      "layer": 0
     },
     {
@@ -1223,9 +1257,12 @@
       "meal_bowl": {
        "visible": true,
        "pos": [
-        265.0,
+        246.0,
         190.75
        ]
+      },
+      "table_front": {
+       "visible": true
       }
      }
     },
@@ -1234,7 +1271,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      211,
+      181,
       304
      ],
      "facing": 1,
@@ -1244,7 +1281,7 @@
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
-     "pose_support": "近側餐椅座面 y=238、x 165～221；雙腳落在廚房地板 y=304。",
+     "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。",
      "layer": 1
     },
     {
@@ -1252,17 +1289,17 @@
      "id": "k",
      "kind": "old_k",
      "pos": [
-      318,
+      358,
       304
      ],
      "facing": -1,
      "scale": 4.0,
      "weapon": "",
-     "seat_sag": 0.3,
+     "seat_sag": 0.305,
      "speaker": "old_k",
      "pose": "sit",
      "pose_reason": "早飯和凜隔著餐桌坐。",
-     "pose_support": "對面餐椅座面 y=238、x 330～386；雙腳落在廚房地板 y=304。",
+     "pose_support": "對面餐椅座面 y=238、x 330～386，背靠椅背；雙腳落在廚房地板 y=304。",
      "layer": 0
     },
     {
@@ -1276,6 +1313,11 @@
      "do": "pose",
      "id": "rin",
      "pose": "idle"
+    },
+    {
+     "do": "prop_visible",
+     "id": "table_front",
+     "visible": false
     },
     {
      "do": "wait",
@@ -4602,16 +4644,16 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      272,
+      250,
       285
      ],
      "facing": 1,
      "scale": 2.19,
      "weapon": "",
-     "seat_sag": 0.75,
+     "seat_sag": 0.541,
      "pose": "sit",
      "pose_reason": "林小姐請她先坐一下，凜坐在接待桌前的椅子上等收件章。",
-     "pose_support": "接待椅座面 y=256.6、x 242～275；雙腳落在展示層地面 y=285。"
+     "pose_support": "接待椅座面 y=250.9、x 243～282；雙腳落在展示層地面 y=285。"
     },
     {
      "do": "actor",
@@ -5078,7 +5120,7 @@
      "do": "move",
      "id": "rin",
      "to": [
-      538,
+      541,
       305
      ],
      "time": 0.85,
@@ -7710,14 +7752,17 @@
       "meal_bowl": {
        "visible": true,
        "pos": [
-        252.0,
+        246.0,
         190.75
        ]
+      },
+      "table_front": {
+       "visible": false
       },
       "meal_cover": {
        "visible": true,
        "pos": [
-        252.0,
+        246.0,
         182.82
        ]
       },
@@ -7737,7 +7782,7 @@
      "facing": 1,
      "scale": 4.0,
      "weapon": "",
-     "seat_sag": 0.3,
+     "seat_sag": 0.305,
      "speaker": "old_k",
      "layer": 0
     },
@@ -7839,7 +7884,7 @@
      "do": "move",
      "id": "k",
      "to": [
-      335,
+      360,
       304
      ],
      "time": 1.8,
@@ -7922,7 +7967,7 @@
      "do": "move",
      "id": "rin",
      "to": [
-      211,
+      181,
       304
      ],
      "time": 0.9,
@@ -7939,7 +7984,12 @@
      "id": "rin",
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
-     "pose_support": "近側餐椅座面 y=238、x 165～221；雙腳落在廚房地板 y=304。"
+     "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。"
+    },
+    {
+     "do": "prop_visible",
+     "id": "table_front",
+     "visible": true
     },
     {
      "do": "wait",
@@ -7984,7 +8034,7 @@
      "angle": -0.2,
      "space": "stage",
      "to": [
-      239.81,
+      233.81,
       162.67
      ]
     },
@@ -8004,7 +8054,7 @@
      "angle": 0.0,
      "space": "stage",
      "to": [
-      245.81,
+      239.81,
       184.67
      ]
     },
@@ -8127,9 +8177,12 @@
       "meal_bowl": {
        "visible": true,
        "pos": [
-        252.0,
+        246.0,
         190.75
        ]
+      },
+      "table_front": {
+       "visible": true
       },
       "meal_cover": {
        "visible": true,
@@ -8145,7 +8198,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      211,
+      181,
       304
      ],
      "facing": 1,
@@ -8155,7 +8208,7 @@
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
-     "pose_support": "近側餐椅座面 y=238、x 165～221；雙腳落在廚房地板 y=304。",
+     "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。",
      "layer": 1
     },
     {
@@ -8163,13 +8216,13 @@
      "id": "k",
      "kind": "old_k",
      "pos": [
-      335,
+      360,
       304
      ],
      "facing": -1,
      "scale": 4.0,
      "weapon": "",
-     "seat_sag": 0.3,
+     "seat_sag": 0.305,
      "speaker": "old_k",
      "layer": 0
     },
@@ -8219,9 +8272,12 @@
       "meal_bowl": {
        "visible": true,
        "pos": [
-        252.0,
+        246.0,
         190.75
        ]
+      },
+      "table_front": {
+       "visible": true
       },
       "meal_cover": {
        "visible": true,
@@ -8237,7 +8293,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      211,
+      181,
       304
      ],
      "facing": 1,
@@ -8247,7 +8303,7 @@
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
-     "pose_support": "近側餐椅座面 y=238、x 165～221；雙腳落在廚房地板 y=304。",
+     "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。",
      "layer": 1
     },
     {
@@ -8255,13 +8311,13 @@
      "id": "k",
      "kind": "old_k",
      "pos": [
-      335,
+      360,
       304
      ],
      "facing": -1,
      "scale": 4.0,
      "weapon": "",
-     "seat_sag": 0.3,
+     "seat_sag": 0.305,
      "speaker": "old_k",
      "layer": 0
     },
@@ -8309,9 +8365,12 @@
       "meal_bowl": {
        "visible": true,
        "pos": [
-        252.0,
+        246.0,
         190.75
        ]
+      },
+      "table_front": {
+       "visible": true
       },
       "meal_cover": {
        "visible": true,
@@ -8327,7 +8386,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      211,
+      181,
       304
      ],
      "facing": 1,
@@ -8337,7 +8396,7 @@
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
-     "pose_support": "近側餐椅座面 y=238、x 165～221；雙腳落在廚房地板 y=304。",
+     "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。",
      "layer": 1
     },
     {
@@ -8345,13 +8404,13 @@
      "id": "k",
      "kind": "old_k",
      "pos": [
-      335,
+      360,
       304
      ],
      "facing": -1,
      "scale": 4.0,
      "weapon": "",
-     "seat_sag": 0.3,
+     "seat_sag": 0.305,
      "speaker": "old_k",
      "layer": 0
     },
@@ -8503,9 +8562,12 @@
       "meal_bowl": {
        "visible": true,
        "pos": [
-        252.0,
+        246.0,
         190.75
        ]
+      },
+      "table_front": {
+       "visible": true
       },
       "meal_cover": {
        "visible": true,
@@ -8521,7 +8583,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      211,
+      181,
       304
      ],
      "facing": 1,
@@ -8531,7 +8593,7 @@
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
-     "pose_support": "近側餐椅座面 y=238、x 165～221；雙腳落在廚房地板 y=304。",
+     "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。",
      "layer": 1
     },
     {
@@ -8545,7 +8607,7 @@
      "facing": -1,
      "scale": 4.0,
      "weapon": "",
-     "seat_sag": 0.3,
+     "seat_sag": 0.305,
      "speaker": "old_k",
      "layer": 0
     },

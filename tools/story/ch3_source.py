@@ -661,7 +661,7 @@ def morning_window_stage() -> dict:
     return {
         "camera": {"pos": list(MORNING_SHOT[:2]), "zoom": MORNING_SHOT[2]},
         "floor": MORNING_FLOOR,
-        "furniture": [{"id": "window_chair", "kind": "seat", "rect": [511, 262, 48, 43], "plane": "actor"}],
+        "furniture": [{"id": "window_chair", "kind": "seat", "rect": [511, 262, 48, 43], "plane": "actor", "back_x": 550}],
         "layers": [
             {"kind": "sprite", "path": "res://art/environment/scenes/clearwater.webp",
              "pos": [0, 0], "scale": 0.5, "filter": "linear", "source_width": 1536, "modulate": "#ced2d4"},
@@ -692,7 +692,7 @@ def _morning_window(lines) -> list[dict]:
         # NE-530：坐深讓臀部剛好落在晨窗椅的座面上（seat_contact_scan --solve 量測）。
         dict(stage_actor("rin", "rin", 492, MORNING_FLOOR, facing=-1, scale=2.4), seat_sag=0.456),
         *beats(*lines[2:]),
-        stage_move("rin", 538, MORNING_FLOOR, t=0.85, then="sit",
+        stage_move("rin", 541, MORNING_FLOOR, t=0.85, then="sit",
                    pose_reason="凜試坐晨窗的椅子", pose_support="window_chair"),
         stage_face("rin", -1),
         stage_wait(1.0),

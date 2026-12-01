@@ -44,9 +44,9 @@
    "path": "res://art/environment/scene_props/control_room/control_room__control_chair.png",
    "pos": [
     361.0,
-    260.8
+    268.8816326530612
    ],
-   "scale": 0.24,
+   "scale": 0.21551020408163263,
    "source_width": 245,
    "filter": "linear",
    "glow": false
@@ -132,9 +132,9 @@
    "kind": "seat",
    "rect": [
     384.0,
-    300.04,
+    304.11755102040814,
     35,
-    39.95999999999998
+    35.88244897959186
    ],
    "plane": "actor"
   }

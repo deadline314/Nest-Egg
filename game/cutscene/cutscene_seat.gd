@@ -18,6 +18,10 @@ const FOOT_SINK_TOLERANCE := 2.0
 const FOOT_SINK_RIG_PIXELS := 1.0
 ## 坐著的大腿至少要往前彎這麼多（弧度，大腿和軀幹的夾角從站直的 0 起算）才算坐姿的腿。
 const KNEE_MIN_BEND := 0.9
+## 坐著的腿（大腿、小腿、腳的不透明範圍）伸進實心家具（furniture 的 solid：落地的實心前板、櫃身）或另一個人的腿，
+## 重疊的寬與高都超過這麼多（舞台像素）就算穿進去（NE-502）。
+const LEG_OVERLAP := 3.0
+static var _opaque_cache: Dictionary = {}
 
 
 ## 擺好坐姿的演員（已在場景樹裡、已經更新過姿勢）在 holder 座標系的量測：
@@ -55,7 +59,55 @@ static func measure(actor: CutsceneActor, holder: Node2D) -> Dictionary:
 			bend = maxf(bend, absf(bone.rotation))
 	var hip := actor.rig.bone(&"hip")
 	var hip_x := holder.to_local(hip.global_position).x if hip != null else contact.x
-	return {"ok": true, "contact": contact, "rear_x": rear, "hip_x": hip_x, "facing": actor.facing, "sole_y": sole.y, "thigh_bend": bend, "scale": absf(actor.scale.y)}
+	return {"ok": true, "contact": contact, "rear_x": rear, "hip_x": hip_x, "facing": actor.facing, "sole_y": sole.y, "thigh_bend": bend, "scale": absf(actor.scale.y),
+		"legs": leg_rects(actor, holder)}
+
+
+## 這個演員看得到的腿部零件（大腿、小腿、腳）各自的不透明範圍（holder 座標的外框）。
+static func leg_rects(actor: CutsceneActor, holder: Node2D) -> Array[Rect2]:
+	var rects: Array[Rect2] = []
+	if actor == null or actor.rig == null:
+		return rects
+	var parts: Variant = actor.rig.get("_parts")
+	for part: Variant in parts if parts is Array else []:
+		if not (part is Node2D and (part as Node2D).is_visible_in_tree()):
+			continue
+		var name := String((part as Node2D).name)
+		if not (name.contains("leg_") or name.begins_with("foot") or name.contains("__foot")):
+			continue
+		var points := _opaque_points(part as Node2D, holder)
+		if points.is_empty():
+			continue
+		var box := Rect2(points[0], Vector2.ZERO)
+		for point in points:
+			box = box.expand(point)
+		rects.append(box)
+	return rects
+
+
+## 零件不透明範圍的四個角（Sprite2D 用貼圖的 used rect；網格零件用變形後的頂點）。
+static func _opaque_points(node: Node2D, holder: Node2D) -> PackedVector2Array:
+	if not (node is Sprite2D) or (node as Sprite2D).texture == null:
+		return _points(node, holder)
+	var sprite := node as Sprite2D
+	var texture: Texture2D = sprite.texture
+	if texture is CanvasTexture:
+		texture = (texture as CanvasTexture).diffuse_texture
+	var rect := sprite.get_rect()
+	if texture == null or sprite.region_enabled:
+		return _points(node, holder)
+	var key := texture.get_rid()
+	if not _opaque_cache.has(key):
+		var image := texture.get_image()
+		if image != null and image.is_compressed():
+			image.decompress()
+		_opaque_cache[key] = Rect2(image.get_used_rect()) if image != null else Rect2(Vector2.ZERO, texture.get_size())
+	var used: Rect2 = _opaque_cache[key]
+	var ratio := rect.size / Vector2(texture.get_size())
+	var local := Rect2(rect.position + used.position * ratio, used.size * ratio)
+	var to_holder := holder.get_global_transform().affine_inverse() * node.get_global_transform()
+	return PackedVector2Array([to_holder * local.position, to_holder * Vector2(local.end.x, local.position.y),
+		to_holder * local.end, to_holder * Vector2(local.position.x, local.end.y)])
 
 
 ## 舞台定義裡、臀部最低點所在 x 的座位；沒有回傳空字典。
@@ -101,6 +153,21 @@ static func problem(measured: Dictionary, definition: Dictionary, floor_y: float
 			return "腳底在地面下 %.1f 像素" % -gap
 		if gap > FOOT_TOLERANCE and rect.position.y < floor_y - 1.0 and gap > (floor_y - rect.position.y) * 0.5 and not bool(seat.get("high", false)):
 			return "腳離地 %.1f 像素（座位不高，腳應該踩地）" % gap
+	var legs: Array = measured.get("legs", [])
+	for item: Variant in definition.get("furniture", []):
+		if not (item is Dictionary and bool((item as Dictionary).get("solid", false))):
+			continue
+		var solid := StageFitAudit.furniture_rect(item)
+		for leg: Rect2 in legs:
+			var cut := leg.intersection(solid)
+			if cut.size.x > LEG_OVERLAP and cut.size.y > LEG_OVERLAP:
+				return "腿伸進實心家具「%s」（重疊 %.0f×%.0f 像素）" % [(item as Dictionary).get("id", ""), cut.size.x, cut.size.y]
+	for other: Variant in measured.get("others", []):
+		for leg: Rect2 in legs:
+			for theirs: Rect2 in (other as Dictionary).get("legs", []):
+				var cut := leg.intersection(theirs)
+				if cut.size.x > LEG_OVERLAP and cut.size.y > LEG_OVERLAP:
+					return "腿和「%s」的腿重疊（%.0f×%.0f 像素）" % [(other as Dictionary).get("id", ""), cut.size.x, cut.size.y]
 	return ""
 
 
