@@ -154,9 +154,8 @@ UMBRELLA_RAIN_SHELTER = {'width': round(111 * UMBRELLA_SCALE, 1),
 # 托抱照急救的做法分三步：前面的跪在頭後先托腋下把她扶坐起來（膝蓋跟著彎起來），後面的才搆得到膝窩；兩人再一起起身。
 EGRET_X = 505.0
 HEAD_X = 444.0
-LIFT_Y = 266.0                 # 托起：臀部離地約 0.46 公尺（膝高），擔架收起時的床墊在 y≈272
 PORTER_FRONT_X = 438.0         # 跪在頭後、在鷺後面（頭靠在他胸口）：腋下 躺 428～448、坐起 411～479、抬起 419～488
-PORTER_REAR_X = 527.0          # 跪在膝旁、在鷺前面：膝窩 坐起 503～543、抬起 482～540
+PORTER_REAR_X = 524.0          # 跪在膝旁、在鷺前面：一手托膝窩（躺著 523～526；後手搆不到）
 # 凜雙膝跪在鷺的頭頂外側（頭頂約在 x 435）、面向她，兩膝兩腳都在她身體外面的地上（前膝約 x 429）。
 # 遠側的手搭在她的肩上（從肩後搭上去，畫在她身體後面；可站 423～473），近側的機械手伸到她頭的上方讓她抓住（404～464）；
 # 凜整個人在鷺後面一層，所以鷺的手包在凜的手腕外面（NE-501 重排）。
@@ -164,17 +163,27 @@ RIN_KNEEL_X = 427.0
 RIN_HELD = [460.0, 262.0]      # 被抓住的那隻手（掌心；腕根在左邊約 6，鷺搆得到）：舉在她頭的上方，她的手從肩膀抬起來斜斜伸上去
 TORSO_SHOULDER_FAR = [200.0, 165.0]   # 軀幹貼圖上肩頭的位置（鷺在 505 時約在舞台 462, 276）
 TORSO_ARMPIT = [150.0, 60.0]
-TORSO_ARMPIT_BACK = [136.0, 70.0]
+TORSO_ARMPIT_BACK = [168.0, 34.0]   # 仰躺時另一側腋下（舞台約 449, 279）：跪在頭後的後手搆得到（423～450）
 TORSO_SHOULDER_TOP = [200.0, 50.0]
-KNEE_PIT = [98.0, 330.0]
+KNEE_HOLD = [130.0, 300.0]     # 仰躺時托在膝蓋上方的大腿下（舞台約 511, 276）：跪在膝旁的後手可站 509～534
 DECK_UNDER_X = HEAD_X - DECK_PILLOW_X * DECK_SCALE      # 枕墊在頭下
-DECK_SIDE_X = 550.0                                     # 先放在她腳邊（右邊），凜跪在腳端推進去
-RIN_PUSH_X = DECK_SIDE_X + DECK_RIGHT_GRIP[0] * DECK_SCALE + 12.0   # 跪在擔架腳端推把手：把手右邊 −4～+29
+DECK_SIDE_X = 550.0                                     # 先放在她腳邊（右邊）
+RIN_WATCH_X = 655.0            # 擔架放在腳邊時，凜退到開著的門口（門框兩根柱子 612～623、687～698 之間）看著，不被門框擋住
+RIN_UMBRELLA_X = 598.0         # 在傘右邊雙膝跪下、面向左（傘柄往她這邊斜）：手伸直搆傘柄（可站 578～635）；腳離擔架尾端很遠
+RIN_RISE_HOLD = [589.0, 245.0]  # 握著傘起身時手停在站著時垂手的高度（太低站不直）：傘尖約在 288，不碰地板
+HANDOFF_POINT = [580.0, 222.0]  # 遞傘：凜站著把傘柄遞到兩人中間（凜可站 545～604）
+RIN_HANDOFF_X = 590.0          # 遞傘時凜站的位置（門框柱子在 612 起，她面向左時馬尾在身後右邊）
+FRONT_WAIT_X = 412.0           # 前面那人扣完胸前綁帶後退到擔架頭端外（擔架 427～558）
+HANDOFF_PORTER_X = 566.0        # 後面那人站在凜的左邊（擔架尾端）、面向右接傘身中段（可站 563～594）
 CARRY_HAND = 5.0               # 提著擔架時把手在搬運工原點的這一側（背手／前手都量過）
-FRONT_LOW_GRIP = -13.0         # 跪著握低把手：前搬運工在把手左邊 13、後搬運工在右邊 11
-REAR_LOW_GRIP = 11.0
+FRONT_LOW_GRIP = -27.0         # 跪著握低把手：前搬運工在把手左邊 27（頭不會湊到鷺的臉上；可站 400～430）、後搬運工在右邊 11
+REAR_LOW_GRIP = 11.0           # 可站 560～573，取中間
 FRONT_PUSH = -1.0              # 推高把手：前搬運工在把手左邊 1；後搬運工背手拉，在把手右邊 8.5
 REAR_PULL = 8.5
+FRONT_GRIP_X = DECK_UNDER_X + DECK_LEFT_GRIP[0] * DECK_SCALE + FRONT_LOW_GRIP    # 擔架在她身下時，跪著握低把手的位置
+REAR_GRIP_X = DECK_UNDER_X + DECK_RIGHT_GRIP[0] * DECK_SCALE + REAR_LOW_GRIP
+STRAP_FRONT_X = 452.0          # 扣胸前綁帶（床面 x≈477）：站在擔架後面彎腰
+STRAP_REAR_X = 510.0           # 扣骨盆綁帶（x≈492）與掛裝備袋（x≈534）；離跪在傘前的凜一步
 # 演員的層（過場最多 4 組）：前搬運工 0、凜 1、鷺 2、後搬運工 3；擔架與油布畫在演員前面（靠鏡頭）。
 LAYER = {'porter_front': 0, 'rin': 1, 'egret': 2, 'porter_rear': 3}
 # 手掌的方向（舞台座標，0＝朝右、正＝往下轉）：手順著伸過去的方向，掌心才搆得到（手長也算進去）。
@@ -319,7 +328,8 @@ REASONS = {
 def pose(who, name, **extra):
     step = dict(do='pose', id=who, pose=name, **extra)
     if name in REASONS:
-        step.update(pose_reason=REASONS[name][0], pose_support=REASONS[name][1])
+        step.setdefault('pose_reason', REASONS[name][0])
+        step.setdefault('pose_support', REASONS[name][1])
     return step
 
 
@@ -526,8 +536,8 @@ def fall_silence():
 
 
 def fall_clear():
-    """拍 7 之後～14 前半：凜蓋布、開門；灰衣人提著收折的擔架進來、放在她腳邊；肢體托抱；凜把擔架推到她身下；
-    放下、綁帶與裝備袋；凜撿起鷺的傘，走到後面那人旁邊。"""
+    """拍 7 之後～14 前半：凜蓋布、開門；灰衣人提著收折的擔架進來、放在她腳邊；兩人就位托住她，淡出；
+    淡入時她已躺在擔架上、兩人握著頭尾的把手；綁帶與裝備袋；凜跪下撿起鷺的傘，起身。"""
     deck_side = [DECK_SIDE_X, DECK_LOW_Y]
     deck_under = [DECK_UNDER_X, DECK_LOW_Y]
     carry_x = DECK_SIDE_X
@@ -581,56 +591,70 @@ def fall_clear():
         sfx('latch_bolt', -14), wait(.2),
         pose('porter_front', 'idle'), pose('porter_rear', 'idle'), wait(.35),
         # 前面那人掀開油布摺好，放在一旁
-        move('porter_front', [HEAD_X + 29.0, FLOOR], 1.5, wait=False), move('rin', [RIN_PUSH_X, FLOOR], 1.4, wait=False),
+        move('porter_front', [HEAD_X + 29.0, FLOOR], 1.5, wait=False), move('rin', [RIN_WATCH_X, FLOOR], 1.4, wait=False),
         move('porter_rear', [PORTER_REAR_X, FLOOR], 1.4),
         dict(do='face', id='porter_front', dir=-1), pose('porter_front', 'stoop'), wait(.5),
         show(TARP_DRAPED, False), prop_to(TARP_FOLDED, [352.0, FLOOR - png_size('tarp_folded')[1] * TARP_F_SCALE]), show(TARP_FOLDED),
         sfx('step_dirt', -18), pose('porter_front', 'idle'), wait(.3),
-        # 拍 11：肢體托抱（照急救的做法）——前面的跪在她頭後（在她身後），兩手穿過腋下把她扶坐起來，她的頭靠在他胸口、膝蓋彎起；
-        # 後面的跪在膝旁，兩臂托進膝窩下；前面的點兩次頭，兩人同時起身到半蹲，把她托離地面
-        camera(504, 264, 1.6, time=1.3),   # 前搬運工到跪在門口推擔架的凜都在畫面裡（x 304～704）；最高的長外套站起來頭腳也在框內
+        # 拍 11：兩人就位——前面的跪在她頭後，近側手臂從腋下穿過去、後手托在另一側腋下；後面的跪在膝旁，一手托進膝窩下；
+        # 凜退到擔架腳端外看著。前面的點兩次頭。抬起與放下不演（NE-501）：淡出（本段唯一一次），
+        # 淡入時擔架已推到她身下、她仰躺在床墊上，兩人跪在頭尾兩端握著低把手。
+        camera(504, 264, 1.6, time=1.3),   # 前搬運工到擔架腳端外的凜都在畫面裡（x 304～704）
         move('porter_front', [PORTER_FRONT_X, FLOOR], 1.1), dict(do='face', id='porter_front', dir=1),
-        dict(do='face', id='porter_rear', dir=-1),
+        dict(do='face', id='porter_rear', dir=-1), dict(do='face', id='rin', dir=-1),
         pose('porter_front', 'low_kneel'), pose('porter_rear', 'low_kneel'), wait(1.35),
         # 他跪在她頭後（在她後面一層），近側的手臂從她的腋下穿過來：這隻手臂要畫在她前面，才看得出是托著
         dict(do='part_layer', id='porter_front', parts=['arm_front_upper', 'arm_front_lower', 'hand_front'], over='egret'),
-        reach('porter_front', 'ch2_greycoat', target_actor='egret', part='torso', to=TORSO_ARMPIT, time=.6, angle=DOWN),
-        pose('egret', 'carried'), wait(.5),
-        reach('porter_front', 'ch2_greycoat', hand='back', target_actor='egret', part='torso', to=TORSO_ARMPIT_BACK, time=.6, wait=False, angle=DOWN),
-        wait(.7),
-        reach('porter_rear', 'ch2_medic', target_actor='egret', part='leg_front_upper', to=KNEE_PIT, time=.6, wait=False, angle=DOWN_LEFT),
-        reach('porter_rear', 'ch2_medic', hand='back', target_actor='egret', part='leg_back_upper', to=KNEE_PIT, time=.6, angle=DOWN_LEFT),
-        dict(do='gesture', id='porter_front', name='nod'), wait(.55), dict(do='gesture', id='porter_front', name='nod'), wait(.55),
-        pose('porter_front', 'half_squat'), pose('porter_rear', 'half_squat'),
-        move('egret', [EGRET_X, LIFT_Y], 1.5, pose='carried', then='carried'),
-        # 凜跪在擔架的腳端，抓住把手，把有輪子的擔架推到鷺的身體正下方
-        dict(do='face', id='rin', dir=-1), pose('rin', 'low_kneel'), wait(1.35),
-        reach('rin', 'rin', prop=DECK, to=DECK_RIGHT_GRIP, time=.4, angle=DOWN_LEFT),
-        sfx('step_dirt', -16),
-        prop_to(DECK, deck_under, time=1.6),
-        reach('rin', 'rin', release=True, time=.35), wait(1.3),
-        # 拍 12：兩人一起蹲低，把她放到擔架墊上；頭落在枕墊，手臂放在身側
-        pose('porter_front', 'low_kneel'), pose('porter_rear', 'low_kneel'),
-        move('egret', [EGRET_X, EGRET_LOW_Y], 1.3, pose='lie', then='lie'),
-        reach('porter_front', 'ch2_greycoat', release=True, time=.45, wait=False), reach('porter_front', 'ch2_greycoat', hand='back', release=True, time=.45, wait=False),
+        reach('porter_front', 'ch2_greycoat', target_actor='egret', part='torso', to=TORSO_ARMPIT, time=.6, wait=False, angle=DOWN),
+        reach('porter_front', 'ch2_greycoat', hand='back', target_actor='egret', part='torso', to=TORSO_ARMPIT_BACK, time=.6, angle=DOWN),
+        reach('porter_rear', 'ch2_medic', target_actor='egret', part='leg_front_upper', to=KNEE_HOLD, time=.6, angle=DOWN_LEFT),
+        wait(.4),
+        dict(do='gesture', id='porter_front', name='nod'), wait(.55), dict(do='gesture', id='porter_front', name='nod'), wait(.45),
+        dict(do='fade', to=1.0, time=.45),
+        # 黑畫面裡：放手、擔架推到她身下、她躺上床墊，兩人移到頭尾兩端握低把手
         dict(do='part_layer', id='porter_front', parts=['arm_front_upper', 'arm_front_lower', 'hand_front'], over=''),
-        reach('porter_rear', 'ch2_medic', release=True, time=.45, wait=False), reach('porter_rear', 'ch2_medic', hand='back', release=True, time=.45),
-        pose('porter_front', 'idle'), pose('porter_rear', 'idle'), pose('rin', 'idle'), wait(.4),
-        # 拍 13：扣上胸前、骨盆兩條綁帶，裝備袋掛在側邊；凜從裝卸機旁拿起鷺的傘，看了一眼斷掉的傘骨
+        reach('porter_front', 'ch2_greycoat', release=True, time=0, wait=False), reach('porter_front', 'ch2_greycoat', hand='back', release=True, time=0, wait=False),
+        reach('porter_rear', 'ch2_medic', release=True, time=0, wait=False), wait(.1),
+        prop_to(DECK, deck_under, time=0),
+        move('egret', [EGRET_X, EGRET_LOW_Y], .05, pose='lie', then='lie'),
+        move('porter_front', [FRONT_GRIP_X, FLOOR], .05, pose='low_kneel', then='low_kneel', wait=False),
+        move('porter_rear', [REAR_GRIP_X, FLOOR], .05, pose='low_kneel', then='low_kneel'),
+        dict(do='face', id='porter_front', dir=1), dict(do='face', id='porter_rear', dir=-1), wait(.15),   # 轉身後跪姿先站穩再伸手
+        reach('porter_front', 'ch2_greycoat', hand='back', prop=DECK, to=DECK_LEFT_GRIP, time=.15, wait=False, angle=1.2),
+        reach('porter_rear', 'ch2_medic', prop=DECK, to=DECK_RIGHT_GRIP, time=.15, angle=DOWN),
+        wait(.2),
+        dict(do='fade', to=0.0, time=.6),
+        wait(1.1),
+        # 拍 12～13：放開把手；前面的扣胸前綁帶、後面的扣骨盆綁帶並把裝備袋掛在側邊
+        reach('porter_front', 'ch2_greycoat', hand='back', release=True, time=.4, wait=False), reach('porter_rear', 'ch2_medic', release=True, time=.4),
+        pose('porter_front', 'idle'), pose('porter_rear', 'idle'), wait(.5),
         camera(470, 266, 1.6, time=1.0),
-        show(STRAP_CHEST), sfx('latch_bolt', -14), wait(.45), show(STRAP_HIPS), sfx('latch_bolt', -14), wait(.35),
+        move('porter_front', [STRAP_FRONT_X, FLOOR], .7, wait=False), move('porter_rear', [STRAP_REAR_X, FLOOR], .7),
+        dict(do='face', id='porter_front', dir=1), dict(do='face', id='porter_rear', dir=-1),
+        # 一個扣完另一個才彎腰：兩人同時彎腰時頭會在她身體上方碰在一起
+        pose('porter_front', 'stoop'), wait(.5),
+        show(STRAP_CHEST), sfx('latch_bolt', -14), wait(.3), pose('porter_front', 'idle'),
+        # 扣完退到擔架頭端外等著：站在擔架後面時腳會被收起的腳架整段擋住
+        move('porter_front', [FRONT_WAIT_X, FLOOR], .6, wait=False), dict(do='face', id='porter_front', dir=1),
+        pose('porter_rear', 'stoop'), wait(.5),
+        show(STRAP_HIPS), sfx('latch_bolt', -14), wait(.3),
         show(BAG), wait(.3),
-        # 跪在傘前一步遠：傘柄在肩前下方，手臂才有伸的空間（太近時手肘折不過來，IK 會拒絕）
-        move('rin', [CLOSED_DROPPED[0] - 12.0, FLOOR], 1.2), dict(do='face', id='rin', dir=1), pose('rin', 'low_kneel'), wait(1.6),
-        reach('rin', 'rin', prop=CLOSED, to=CLOSED_HANDLE, time=.45, angle=1.2),
+        pose('porter_rear', 'idle'),
+        # 凜從門口走到傘的右邊雙膝跪下（傘尖著地斜靠在裝卸機前，傘柄往她這邊斜），伸直近側的手握住傘柄
+        move('rin', [RIN_UMBRELLA_X, FLOOR], .9), dict(do='face', id='rin', dir=-1),
+        pose('rin', 'kneel_both', pose_reason='跪下撿起掉在地上的傘。', pose_support='兩膝與兩腳腳尖都在帳房地板 y296，傘在她前方。'),
+        wait(1.4),
+        reach('rin', 'rin', prop=CLOSED, to=CLOSED_HANDLE, time=.55, angle=3.14),
         dict(do='prop_hold', id=CLOSED, actor='rin', hand='front', point=CLOSED_HANDLE, follow_rotation=False),
-        # 起身時拿傘的手跟著抬到腰前（不留在地上）；低頭看斷掉的傘骨
-        reach('rin', 'rin', to=[CLOSED_DROPPED[0] + 2.0, 232.0], time=1.0, wait=False, angle=1.2),
-        pose('rin', 'idle'), wait(1.2),
+        wait(.3),
+        # 握著傘起身：手停在傘柄的高度跟著起來（傘尖不碰地、不沉到地板下）；站穩後低頭看斷掉的傘骨
+        pose('rin', 'idle'),
+        reach('rin', 'rin', to=RIN_RISE_HOLD, time=.6, wait=False, angle=3.14), wait(1.6),
+        move('rin', [RIN_HANDOFF_X, FLOOR], .4),   # 往左半步：馬尾不碰到門框的柱子
         # 拍 14：後面那人走過來，凜把傘舉到胸前遞過去（台詞在這裡）
-        move('porter_rear', [CLOSED_DROPPED[0] + 18.0, FLOOR], .8), dict(do='face', id='porter_rear', dir=-1),
-        dict(do='face', id='rin', dir=1),
-        reach('rin', 'rin', to=[CLOSED_DROPPED[0] + 12.0, 216.0], time=.5, angle=-1.3),
+        move('porter_rear', [HANDOFF_PORTER_X, FLOOR], .8), dict(do='face', id='porter_rear', dir=1),
+        dict(do='face', id='rin', dir=-1),
+        reach('rin', 'rin', to=HANDOFF_POINT, time=.5, angle=1.38),
     )
 
 
@@ -653,7 +677,7 @@ def transport_tail():
         dict(do='face', id='porter_front', dir=1), dict(do='face', id='porter_rear', dir=-1),
         move('rin', [DECK_UNDER_X + DECK_RAIL[0] * DECK_SCALE, FLOOR], .5), dict(do='face', id='rin', dir=1),
         pose('porter_front', 'low_kneel'), pose('porter_rear', 'low_kneel'), wait(1.35),
-        reach('porter_front', 'ch2_greycoat', prop=DECK, to=DECK_LEFT_GRIP, time=.35, wait=False, angle=1.7),
+        reach('porter_front', 'ch2_greycoat', prop=DECK, to=DECK_LEFT_GRIP, time=.35, wait=False, angle=1.2),
         reach('porter_rear', 'ch2_medic', prop=DECK, to=DECK_RIGHT_GRIP, time=.35, angle=DOWN),
         pose('porter_front', 'idle'), pose('porter_rear', 'idle'),
         prop_to(DECK, raised, time=1.0), move('egret', [EGRET_X, EGRET_HIGH_Y], 1.0, pose='lie', then='lie'),

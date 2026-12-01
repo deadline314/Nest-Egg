@@ -271,6 +271,7 @@ func _post_pose(delta: float, _input: RigInput) -> void:
 	sag = _soft_cap(sag, GROUND_MAX_SHIFT - 0.25, SHIFT_CAP_BLEND)
 	if _feet_w >= 1.0 or not _use_npc:
 		_place_feet(offsets, angles, _feet_w, sag, reach_ratio, true)
+		_bend_ankles()
 		return
 	# IK 只佔一部分（坐、蹲的開頭淡入，或起身最後交還給站姿）：骨盆高度在「站姿自己貼地的高度」與「IK 的下沉」之間按權重內插，
 	# 而不是把下沉乘上權重——那會讓骨盆升高、IK 腿被拉直到奇異點而跳格。站姿貼地高度在 IK 之前用原本的腿算（不會互相影響）。
@@ -281,6 +282,21 @@ func _post_pose(delta: float, _input: RigInput) -> void:
 	if hip != null:
 		hip.position.y += shift - _ground_shift  # 只移骨盆（_apply_body 會把 IK 解好的腿蓋回原本角度）
 	_ground_shift = shift
+	_forward_kinematics()
+	_bend_ankles()
+
+
+## feet.ankle：[前腳, 後腳] 腳掌相對小腿的角度（弧度，0＝和站立時一樣垂直於小腿）。
+## 沒寫的姿勢腳掌保持水平踩地；雙膝跪時小腿平躺，腳掌跟著小腿轉，靴筒順著小腿、腳尖點地、鞋底朝後。
+func _bend_ankles() -> void:
+	var follow := _ankle_weight(_feet_last) * _feet_w
+	var ankle: Variant = _feet_last.get("ankle", [])
+	if follow <= 0.001 or typeof(ankle) != TYPE_ARRAY or (ankle as Array).size() < LEG_CHAINS.size():
+		return
+	for i in LEG_CHAINS.size():
+		var foot := _rig.bone(LEG_CHAINS[i][2])
+		if foot != null:
+			foot.rotation = lerp_angle(foot.rotation, float((ankle as Array)[i]), follow)
 	_forward_kinematics()
 
 
@@ -478,7 +494,23 @@ func _lerp_feet(a: Dictionary, b: Dictionary, u: float, u_x := -1.0) -> Dictiona
 		var va := float((xa as Array)[i]) if typeof(xa) == TYPE_ARRAY and (xa as Array).size() > i else 0.0
 		var vb := float((xb as Array)[i]) if typeof(xb) == TYPE_ARRAY and (xb as Array).size() > i else 0.0
 		xs.append(lerpf(va, vb, ux))
-	return {"x": xs, "sag": lerpf(_num(a, "sag", 0.0), _num(b, "sag", 0.0), u), "reach": lerpf(_num(a, "reach", 0.98), _num(b, "reach", 0.98), u)}
+	var out := {"x": xs, "sag": lerpf(_num(a, "sag", 0.0), _num(b, "sag", 0.0), u), "reach": lerpf(_num(a, "reach", 0.98), _num(b, "reach", 0.98), u)}
+	# 腳掌跟小腿走的程度跟著進度淡入淡出；角度取有寫的那一邊（兩邊都寫就內插）
+	var wa := _ankle_weight(a)
+	var wb := _ankle_weight(b)
+	if wa > 0.0 or wb > 0.0:
+		var aa: Array = a.get("ankle", b.get("ankle", [0.0, 0.0]))
+		var ab: Array = b.get("ankle", aa)
+		out["ankle"] = [lerp_angle(float(aa[0]), float(ab[0]), u), lerp_angle(float(aa[1]), float(ab[1]), u)]
+		out["ankle_w"] = lerpf(wa, wb, u)
+	return out
+
+
+func _ankle_weight(feet: Dictionary) -> float:
+	var ankle: Variant = feet.get("ankle", null)
+	if typeof(ankle) != TYPE_ARRAY or (ankle as Array).size() < 2:
+		return 0.0
+	return _num(feet, "ankle_w", 1.0)
 
 
 func _transition_of(data: Dictionary, from: StringName, to: StringName) -> Dictionary:

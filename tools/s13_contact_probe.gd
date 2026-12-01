@@ -30,8 +30,50 @@ func _pt(a: CutsceneActor, part: String, src: Vector2) -> Vector2:
 		var b := StagePropBinding.mesh_part(p as RigPartMesh, src)
 		return b.stage_point(holder)
 	if p is Sprite2D:
-		return CharacterRig.part_source_point(p as Sprite2D, src)
+		return holder.to_local((p as Sprite2D).to_global(CharacterRig.part_source_point(p as Sprite2D, src)))
 	return Vector2.INF
+
+
+## 身體零件（手臂、手以外）不透明輪廓的最低點：[y, 零件名]；per_part 收每個零件自己的最低點。網格零件照網格變形換算，貼圖零件照骨頭變換。
+func _lowest_body(a: CutsceneActor, per_part := {}) -> Array:
+	var best := [-INF, ""]
+	for node: Variant in a.rig.get("_parts"):
+		if not (node is CanvasItem and (node as CanvasItem).is_visible_in_tree()):
+			continue
+		var part_name := String((node as Node).name)
+		if part_name.contains("arm") or part_name.contains("hand") or part_name.contains("glow"):
+			continue
+		var tex: Texture2D = (node as Node).get("texture")
+		if tex is CanvasTexture:
+			tex = (tex as CanvasTexture).diffuse_texture
+		if tex == null:
+			continue
+		var image := tex.get_image()
+		if image == null:
+			continue
+		if image.is_compressed():
+			image.decompress()
+		var edge := PackedVector2Array()
+		for x in range(0, image.get_width(), 3):
+			for y in image.get_height():
+				if image.get_pixel(x, y).a > 0.5:
+					edge.append(Vector2(x, y))
+					break
+			for y in range(image.get_height() - 1, -1, -1):
+				if image.get_pixel(x, y).a > 0.5:
+					edge.append(Vector2(x, y))
+					break
+		for src in edge:
+			var point := Vector2.INF
+			if node is RigPartMesh:
+				point = StagePropBinding.mesh_part(node as RigPartMesh, src).stage_point(holder)
+			elif node is Sprite2D:
+				point = holder.to_local((node as Sprite2D).to_global(CharacterRig.part_source_point(node as Sprite2D, src)))
+			if point.is_finite() and point.y > float(best[0]):
+				best = [point.y, part_name]
+			if point.is_finite():
+				per_part[part_name] = maxf(float(per_part.get(part_name, -INF)), point.y)
+	return best
 
 
 func _bone(a: CutsceneActor, name: String) -> Vector2:
@@ -51,6 +93,14 @@ func _ready() -> void:
 			_query_windows(parsed)
 			get_tree().quit()
 			return
+	# 仰躺的接觸（NE-501）：身體（手臂以外）不透明輪廓的最低點對承托面——地板 296、擔架收起時的床墊 271.52、架高 228.51；
+	# 頭的最低點另外印，對枕墊頂（床墊面上方約 3.3）
+	for spot: Vector2 in [Vector2(505, 296), Vector2(505, 271.52), Vector2(505, 228.51)]:
+		var lying := _actor("egret", "egret/transport", spot, 1, &"lie", 3.0)
+		var parts_low := {}
+		var low := _lowest_body(lying, parts_low)
+		print("LIE_CONTACT surface=%.2f lowest=%.2f gap=%.2f part=%s head=%.2f" % [spot.y, low[0], spot.y - float(low[0]), low[1], float(parts_low.get("head", NAN))])
+		lying.free()
 	for pose: StringName in [&"lie", &"carried"]:
 		var e := _actor("egret", "egret/transport", Vector2(478, 296), 1, pose)
 		print(pose, " head=", _bone(e, "head"), " neck=", _bone(e, "neck"), " chest=", _bone(e, "chest"), " hip=", _bone(e, "hip"),
