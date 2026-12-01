@@ -120,7 +120,7 @@ THEMES = {
                  ["pawnshop_front", "pawnshop_kitchen", "basement_door", "harbor_street", "radio_workbench"]),
     "ward_reception": ("facility_floor", ["facility_wall"], "facility_panel", 0.0, "sky_storm", ["clinic", "mezzanine"]),
     "nursing_ward": ("facility_floor", ["facility_wall"], "facility_panel", 0.0, "sky_storm", ["nursing_ward", "clinic"]),
-    "revival_lounge": ("facility_floor", ["facility_wall"], "facility_panel", 0.0, "sky_storm", ["revival_lounge"]),
+    "revival_lounge": ("facility_floor", ["facility_wall"], "lounge_wall", 0.0, "sky_storm", ["revival_lounge"]),   # 同一間復原館：和第一章一樣的暖色木牆（NE-462）
     "factory_approach": ("asphalt", ["shutter_block", "warehouse"], "hangar_wall", 0.19, "sky_storm",
                          ["abandoned_factory", "factory_office"]),
     "factory_relay": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm", ["abandoned_factory"]),
@@ -336,8 +336,10 @@ def _factory_approach():
     area.encounter("外廊巡守", 16, 31, [(27, "Ѫ")])
     # 清理隊磁軌槍（NE-433）：唯一打得穿盾的槍，放在入口、巡守之前，第一次遇到鎮暴員就有第二種打法。
     area.stand(12, "⟿")
-    for x in (12, 37, 61):
-        area.lamp(x, 9)
+    # 外廊的燈（NE-462）：原本第 12、37 欄的燈在第 9 列，上面沒有屋頂、離地太高立不了桿，畫不出燈具，第 12 欄還是壞燈，
+    # 外廊西段整片黑。改成第 12 列的路燈（燈具寫明、不會壞）；廠外照設計保留暗色（CH04_FACTORY_APPROACH.md 第 14 行），光量壓低。
+    area.fixed_lamps({(12, 12): "street_head", (37, 12): "street_head"}, glow=0.7, energy=0.6)
+    area.lamp(61, 9)
     area.features = {"landmark": "外門班表與沿牆升高的維修架。", "loop": "裝卸帶的上層可返回外廊。"}
     return area
 

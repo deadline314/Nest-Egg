@@ -3238,7 +3238,7 @@
 		"res://data/levels/ch4_factory_approach.tres": {
 			"layout": "res://data/levels/ch4_factory_approach_map.json",
 			"level_sha256": "7acc33284f01c981001e92a75a387722443f35e7c82a9136aa15e08321f01cd1",
-			"layout_sha256": "5eac07f131d22a8e815c92e3edc1a0a7e199fc22589c6a64c40d6a04b7927064",
+			"layout_sha256": "0d4459f7932014c0a109c4af7fe2fb06b6af1081d00411cbe9ad30d19f001cd8",
 			"paths": {
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__rust_tank.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__rust_tank_n.png": false,
@@ -4342,9 +4342,9 @@
 				"res://art/environment/facades/facility_wall_cap0.png": true,
 				"res://art/environment/facades/facility_wall_cap0_n.png": false,
 				"res://art/environment/facades/facility_wall_cap0_glow.png": false,
-				"res://art/environment/materials/facility_panel_body.png": true,
-				"res://art/environment/materials/facility_panel_body_n.png": false,
-				"res://art/environment/materials/facility_panel_body_glow.png": false,
+				"res://art/environment/materials/lounge_wall_body.png": true,
+				"res://art/environment/materials/lounge_wall_body_n.png": false,
+				"res://art/environment/materials/lounge_wall_body_glow.png": false,
 				"res://art/environment/backdrop/far_skyline.webp": true,
 				"res://art/environment/backdrop/far_skyline_n.webp": false,
 				"res://art/environment/backdrop/far_skyline_glow.webp": false,
