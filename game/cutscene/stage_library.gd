@@ -305,6 +305,7 @@ static func build(id: StringName) -> Stage:
 				continue
 			var node := StageLayers.create(layer_def, "場景 %s 第 %d 層" % [id, index])
 			if node != null:
+				node.set_meta(&"layer_index", index)  # 舞台檔裡的第幾層（遮擋檢查與錯誤訊息指出位置用）
 				stage.add_layer(node)
 	stage.resolve_prop_parents()
 	var cam: Dictionary = def.get("camera", {})

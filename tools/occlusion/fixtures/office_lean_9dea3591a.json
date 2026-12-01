@@ -1,0 +1,52 @@
+{
+ "_說明": "負控制（NE-550）：9dea3591a 改過的辦公接待廊——門縫亮線移到門的左緣，凜背靠玻璃、倚在門框（ch3_t_c20_react 第 3 步）。凜仍站在玻璃隔間與門板的交界線上，那條暗線從她頭後穿到兩腳之間，側面看也讀不出在靠玻璃。遮擋檢查必須判這一格不通過。",
+ "mode": "animated",
+ "stage_override": {
+  "id": "ch3_office_hall",
+  "file": "res://tools/occlusion/fixtures/stage_ch3_office_hall_9dea3591a.json"
+ },
+ "steps": [
+  {
+   "do": "scene",
+   "id": "ch3_office_hall",
+   "pos": [
+    399,
+    254
+   ],
+   "zoom": 1.05,
+   "fade": 0.0
+  },
+  {
+   "do": "actor",
+   "id": "ye",
+   "kind": "ye",
+   "pos": [
+    360,
+    285
+   ],
+   "facing": -1,
+   "scale": 2.4,
+   "weapon": "",
+   "ground": 285
+  },
+  {
+   "do": "actor",
+   "id": "rin",
+   "kind": "rin",
+   "pos": [
+    560,
+    300
+   ],
+   "facing": 1,
+   "scale": 2.95,
+   "weapon": "",
+   "pose": "lean",
+   "ground": 300
+  },
+  {
+   "do": "say",
+   "speaker": "rin",
+   "text": "他拿我的備份談條件。"
+  }
+ ]
+}
