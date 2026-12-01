@@ -2,18 +2,22 @@ extends Node
 ## 開發工具（NE-507）：S13 搬運的接觸點量測。印出鷺仰躺／被托抱時頭、肩、膝與握點的舞台座標，以及搬運工、凜各種姿勢的肩與手，
 ## 給 tools/story/medic_transport_staging.py 排站位用（手搆不到就是站錯位置）。
 ## 另外對每個接觸（誰、什麼姿勢、哪隻手、目標點、手的方向、掌心）印出「演員站在哪個 x 範圍內手搆得到」，排站位時取範圍中間。
-## 用法：godot --headless --path . res://tools/s13_contact_probe.tscn
+## 用法：godot --headless --path . res://tools/s13_contact_probe.tscn [-- --queries=<json>]
+## --queries：其他舞台用同一套量法。JSON 是陣列，每筆 {kind, pose, facing, hand, target:[x,y], angle, contact:[x,y]|null,
+##   label, scale, ground, seat_sag?}；給了就只印這些接觸的可站範圍（NE-502 第三章廚房等）。
 
 var holder := Node2D.new()
 
 
-func _actor(id: String, kind: String, pos: Vector2, facing: int, pose: StringName, secs := 2.5) -> CutsceneActor:
+func _actor(id: String, kind: String, pos: Vector2, facing: int, pose: StringName, secs := 2.5, scale := 1.9, ground := 296.0, sag := -1.0) -> CutsceneActor:
 	var a := CutsceneActor.new()
-	a.setup(StringName(id), kind, "", 1.9, "")
+	a.setup(StringName(id), kind, "", scale, "")
 	holder.add_child(a)
 	a.position = pos
-	a.ground_y = 296.0
+	a.ground_y = ground
 	a.face(facing)
+	if sag >= 0.0:
+		a.configure_seat(sag)
 	a.set_pose(pose)
 	for i in int(secs * 60):
 		a._advance_stage_actor(1.0 / 60.0)
@@ -37,6 +41,16 @@ func _bone(a: CutsceneActor, name: String) -> Vector2:
 
 func _ready() -> void:
 	add_child(holder)
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--queries="):
+			var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(arg.trim_prefix("--queries=")))
+			if not parsed is Array:
+				push_error("[contact_probe] --queries must name a JSON array")
+				get_tree().quit(2)
+				return
+			_query_windows(parsed)
+			get_tree().quit()
+			return
 	for pose: StringName in [&"lie", &"carried"]:
 		var e := _actor("egret", "egret/transport", Vector2(478, 296), 1, pose)
 		print(pose, " head=", _bone(e, "head"), " neck=", _bone(e, "neck"), " chest=", _bone(e, "chest"), " hip=", _bone(e, "hip"),
@@ -77,25 +91,38 @@ const QUERIES := [
 ]
 
 
+func _query_windows(queries: Array) -> void:
+	for raw: Variant in queries:
+		var q: Dictionary = raw
+		var t: Array = q["target"]
+		var c: Variant = q.get("contact")
+		_window([q["kind"], StringName(q["pose"]), int(q["facing"]), StringName(q["hand"]), Vector2(t[0], t[1]), float(q["angle"]),
+			Vector2(c[0], c[1]) if c is Array else null, q["label"]], float(q.get("scale", 1.9)), float(q.get("ground", 296.0)), float(q.get("seat_sag", -1.0)))
+
+
 func _reach_windows() -> void:
 	for q: Array in QUERIES:
-		var a := _actor("q", q[0], Vector2(0, 296), q[2], q[1])
-		var target: Vector2 = q[4]
-		var contact: Variant = null
-		if q[6] != null:
-			contact = a.rig.hand_source_point(q[3], q[6])
-		var best: Array[int] = []
-		var best_angle := float(q[5])
-		for step in 26:
-			var angle := float(q[5]) if step == 0 else -PI + step * TAU / 25.0
-			var hits: Array[int] = []
-			for dx in range(-70, 71):
-				a.position = Vector2(target.x + dx, 296)
-				if a.rig.place_hand(q[3], holder.to_global(target), angle, 1.0, contact):
-					hits.append(dx)
-			if hits.size() > best.size() + (6 if step > 0 else 0):
-				best = hits
-				best_angle = angle
-		var shown := "搆不到" if best.is_empty() else "演員 x %.0f～%.0f（中間 %.0f），手的方向 %.2f" % [target.x + best[0], target.x + best[-1], target.x + (best[0] + best[-1]) * 0.5, best_angle]
-		print("REACH ", q[7], "：", shown)
-		a.free()
+		_window(q)
+
+
+func _window(q: Array, scale := 1.9, ground := 296.0, sag := -1.0) -> void:
+	var a := _actor("q", q[0], Vector2(0, ground), q[2], q[1], 2.5, scale, ground, sag)
+	var target: Vector2 = q[4]
+	var contact: Variant = null
+	if q[6] != null:
+		contact = a.rig.hand_source_point(q[3], q[6])
+	var best: Array[int] = []
+	var best_angle := float(q[5])
+	for step in 26:
+		var angle := float(q[5]) if step == 0 else -PI + step * TAU / 25.0
+		var hits: Array[int] = []
+		for dx in range(-int(37.0 * scale), int(37.0 * scale) + 1):
+			a.position = Vector2(target.x + dx, ground)
+			if a.rig.place_hand(q[3], holder.to_global(target), angle, 1.0, contact):
+				hits.append(dx)
+		if hits.size() > best.size() + (6 if step > 0 else 0):
+			best = hits
+			best_angle = angle
+	var shown := "搆不到" if best.is_empty() else "演員 x %.0f～%.0f（中間 %.0f），手的方向 %.2f" % [target.x + best[0], target.x + best[-1], target.x + (best[0] + best[-1]) * 0.5, best_angle]
+	print("REACH ", q[7], "：", shown)
+	a.free()

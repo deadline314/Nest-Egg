@@ -24,6 +24,11 @@
 			"kind": "closed_umbrella",
 			"shaft": [20.0, 20.0, 90.0, 325.0],
 			"max_tilt": 0.35
+		},
+		"ch3_ye_clear_umbrella.png": {
+			"kind": "closed_umbrella",
+			"shaft": [25.0, 35.0, 52.0, 160.0],
+			"max_tilt": 0.35
 		}
 	}
 }

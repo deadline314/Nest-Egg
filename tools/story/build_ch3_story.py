@@ -48,7 +48,7 @@ def write_stages():
         (ch3_source.CLINIC_STAGE, ch3_source.clinic_stage()),
     ):
         path = STAGE_DIR / f"{stage_id}.json"
-        path.write_text(json.dumps(stage, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        path.write_text(json.dumps(stage, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 def main():

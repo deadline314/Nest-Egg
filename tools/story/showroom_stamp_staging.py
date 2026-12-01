@@ -6,6 +6,8 @@ from rent_window_staging import ART, PAPER_PATH, PAPER_POINT, PAPER_STATE, STAMP
 
 STAGE = "ch3_showroom_reception"
 FLOOR = 285
+# 玻璃幕牆的牆腳在演員腳底後面一段（NE-502：原本牆腳和腳底在同一條線，人像貼在玻璃上、沒有地板）。
+WALL_BASE = 262
 SHOT = (325, 247, 1.25)
 RIN_SCALE = 2.19
 # 林與凜站在同一條地面線上：林的身高是凜的 0.89 倍，和看房的兩段（晨光、午後窗邊）一致（NE-496）。
@@ -23,19 +25,32 @@ STAMP_POS = [352 - STAMP_BASE[0] * STAMP_SCALE, TABLE_Y - STAMP_BASE[1] * STAMP_
 REST = [STAMP_POS[i] + STAMP_GRIP[i] * STAMP_SCALE for i in range(2)]
 PRESS = [PAPER_POS[i] + PAPER_POINT[i] * PAPER_SCALE - (STAMP_BASE[i] - STAMP_GRIP[i]) * STAMP_SCALE for i in range(2)]
 HOVER = [PRESS[0], PRESS[1] - 7]
+# 接待椅（同一套窗邊椅鏡像成椅背在左，凜面向林小姐坐）：高 65（登記的 30 世界像素 × 2.19），座面在圖高 135/240。
+CHAIR_PATH = "res://art/environment/stages/ch3_reception_chair.png"
+CHAIR_SCALE = 65 / 240
+CHAIR_POS = [235, FLOOR - 65]
+SEAT_Y = round(CHAIR_POS[1] + 135 * CHAIR_SCALE, 2)
+SEAT_RECT = [round(CHAIR_POS[0] + 26 * CHAIR_SCALE, 2), SEAT_Y, round(120 * CHAIR_SCALE, 2), round(FLOOR - SEAT_Y, 2)]
+RIN_SEAT_X = 272   # 面向右坐時臀部在原點左邊約 10：落在座面中間
+RIN_SAG = 0.75     # 骨盆最低點落在座面上（seat_contact_scan 量）
+SIT_REASON = "林小姐請她先坐一下，凜坐在接待桌前的椅子上等收件章。"
+SIT_SUPPORT = "接待椅座面 y=%.1f、x %.0f～%.0f；雙腳落在展示層地面 y=285。" % (SEAT_Y, SEAT_RECT[0], SEAT_RECT[0] + SEAT_RECT[2])
 
 
 def definition() -> dict:
     return {
         "camera": {"pos": list(SHOT[:2]), "zoom": SHOT[2]},
         "floor": FLOOR,
+        "furniture": [{"id": "reception_chair", "kind": "seat", "rect": SEAT_RECT}],
         "layers": [
             dict(kind="gradient", top="#254564", bottom="#385674"),
             *(dict(kind="sprite", path="res://art/environment/materials/glass_curtain_body.png", pos=[x, -3],
                    scale=0.8, source_width=384, filter="linear", modulate="#b3b7c0", glow=False)
               for x in (0, 307.2, 614.4)),
-            dict(kind="rect", rect=[0, FLOOR, 940, 180], color="#465b71"),
-            dict(kind="rect", rect=[0, FLOOR, 940, 3], color="#688293"),
+            dict(kind="rect", rect=[0, WALL_BASE, 940, 200], color="#465b71"),
+            dict(kind="rect", rect=[0, WALL_BASE, 940, 3], color="#688293"),
+            dict(kind="sprite", path=CHAIR_PATH, pos=CHAIR_POS, scale=round(CHAIR_SCALE, 5), source_width=166,
+                 filter="linear", glow=False, modulate="#d2c1a5"),
             dict(kind="sprite", path="res://art/environment/scene_props/clearwater/clearwater__reception_desk.png",
                  pos=DESK_POS, scale=DESK_SCALE, source_width=320, filter="linear", depth="front", glow=False,
                  modulate="#c8c4ba"),
@@ -53,8 +68,10 @@ def steps() -> list[dict]:
     touch = dict(do="reach", id="lin", hand="front", contact=[86.5, 19.5], angle=2.1, time=0.33, wait=True)
     return [
         stage(STAGE, *SHOT, fade_in=0.25, feet=FLOOR),
-        actor("rin", "rin", 267, FLOOR, facing=1, scale=RIN_SCALE),
-        actor("lin", "lin", 351, FLOOR, facing=-1, scale=LIN_SCALE),
+        actor("rin", "rin", RIN_SEAT_X, FLOOR, facing=1, scale=RIN_SCALE, pose="sit", seat_sag=RIN_SAG,
+              pose_reason=SIT_REASON, pose_support=SIT_SUPPORT),
+        # 收件章放回原處時在她身前（原本 351 正好在章的上方，手肘往後翻，NE-502）；蓋章的三個點都在可伸範圍內（323～366）。
+        actor("lin", "lin", 362, FLOOR, facing=-1, scale=LIN_SCALE),
         dict(touch, space="prop", prop=STAMP, to=STAMP_GRIP),
         dict(do="prop_hold", id=STAMP, actor="lin", hand="front", point=STAMP_GRIP),
         dict(touch, to=HOVER),

@@ -23,7 +23,8 @@ def background_rect(x, y, width, height):
 # Baked surfaces measured in the immutable background source canvas.
 FURNITURE = [
     dict(id="dining_table", kind="table", rect=background_rect(685, 489, 201, 146)),
-    dict(id="dining_chair", kind="seat", rect=background_rect(638.75, 552, 75, 83)),
+    dict(id="dining_chair", kind="seat", rect=background_rect(638.75, 553, 75, 82)),  # 座墊上緣 y 238～240，取 238.75
+    dict(id="dining_chair_far", kind="seat", rect=background_rect(858.33, 552, 74.67, 83)),
     dict(id="kitchen_door", kind="door", rect=background_rect(1126.25, 283.75, 100, 362.5)),
 ]
 MAT = background_point(754 + 1 / 3, 489)  # Clear table surface, left of the baked mug.
@@ -38,6 +39,14 @@ LEVER_GRIP = [1091, 340]
 LID_OPEN = 1.2
 DIAL_OFF = .85
 FILL_FOOT = [OUTLET[0] - (630 - 628) * KETTLE_SCALE, OUTLET[1] + 8 + (879 - 430) * KETTLE_SCALE]
+
+# Chapter three meals at this table (hidden in chapter one). Sizes follow the actor scale 3.9
+# (H = 58 × 3.9 ≈ 226): a rice bowl about 0.065H wide and a second bowl inverted as the cover.
+BOWL_SCALE = 14.7 / 278
+COVER_SCALE = 15.5 / 278
+BOWL_POS = [MAT[0], MAT[1]]           # on the cleared mat, within reach of the dining chair
+MEAL_KETTLE_POS = [326, MAT[1]]        # kettle at the far end of the table, in front of the baked mug
+COVER_REST = [MAT[0] - 24, MAT[1]]      # where the lifted cover is set down, rim on the table
 
 
 def layers():
@@ -65,6 +74,12 @@ def layers():
          "color": "#e3b16c", "intensity": .5, "alpha": .25, "visible": False},
         {"kind": "poly", "id": "stove_flame", "points": [[STOVE[0] + x, STOVE[1] + y] for x, y in [(-21, 0), (-18, -5), (-15, -1), (-10, -6), (-6, -1), (0, -6), (4, -1), (10, -5), (14, 0)]],
          "color": "#7ba6bd", "visible": False},
+        dict(kind="sprite", id="meal_bowl", path="res://art/environment/scene_props/ali_kitchen_contacts/bowl.png",
+             pivot=[139, 157], pos=BOWL_POS, scale=round(BOWL_SCALE, 5), source_width=278, filter="linear",
+             support="放在餐桌上", visible=False),
+        dict(kind="sprite", id="meal_cover", path="res://art/environment/scene_props/ali_kitchen_contacts/bowl.png",
+             pivot=[139, 8], pos=[BOWL_POS[0], round(BOWL_POS[1] - 150 * BOWL_SCALE, 2)], angle=pi, scale=round(COVER_SCALE, 5),
+             source_width=278, filter="linear", support="倒扣在飯碗上", visible=False),
     ]
 
 
