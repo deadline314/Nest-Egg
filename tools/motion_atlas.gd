@@ -292,11 +292,11 @@ func _npc_rig(skin: String, facing: int) -> void:
 		input.npc_pose = StringName(key.get_slice(">", 0))
 		_hold(ctx, input, 90, "", "")
 		input.npc_pose = StringName(key.get_slice(">", 1))
-		_hold(ctx, input, 100, "transition:" + key, "transition", key.get_slice(">", 1) not in ["lie", "carried", "sit"])
+		_hold(ctx, input, 100, "transition:" + key, "transition", key.get_slice(">", 1) not in ["lie", "lie_pillow", "carried", "sit"])
 	for pose: String in (data.get("poses", {}) as Dictionary):
 		input.npc_pose = StringName(pose)
 		_hold(ctx, input, 120, "", "")
-		_hold(ctx, input, 40, "pose:" + pose, "pose", pose not in ["lie", "carried", "sit", "lean", "rest"])
+		_hold(ctx, input, 40, "pose:" + pose, "pose", pose not in ["lie", "lie_pillow", "carried", "sit", "lean", "rest"])
 	input.npc_pose = &"stand"
 	_hold(ctx, input, 90, "", "")
 	for overlay: String in ["talk", "listen", "wave"]:

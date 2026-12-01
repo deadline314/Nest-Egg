@@ -1029,7 +1029,7 @@ FORMAL_FRAMES = {
         (0, medic_transport_staging.cabinet_opening()), (1, medic_transport_staging.cabinet_walk()))),
     # 鷺去關裝卸機被長臂打倒；凜跪在她肩旁；灰衣人用肢體托抱把她抬上擔架，推出鐵柵門。
     "ch2_t_s13_fall": Frame(MEDIC_LEDGER, (
-        Cast("rin", 300, -1, layer=1), Cast("egret", medic_transport_staging.EGRET_X, 1, kind="egret/transport", layer=2)),
+        Cast("rin", 300, -1, layer=1, fidget=False), Cast("egret", medic_transport_staging.EGRET_X, 1, kind="egret/transport", layer=2, fidget=False)),
         cues=((0, medic_transport_staging.fall_opening()), (1, medic_transport_staging.fall_grip()),
               (2, medic_transport_staging.fall_silence()), (3, medic_transport_staging.fall_clear()))),
 }

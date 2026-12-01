@@ -333,7 +333,7 @@
    "filter": "linear",
    "glow": false,
    "visible": true,
-   "depth": "front",
+   "depth": "back",
    "lighting": "physical",
    "pivot": [
     36.509803921568626,
@@ -355,7 +355,7 @@
    "filter": "linear",
    "glow": false,
    "visible": true,
-   "depth": "front",
+   "depth": "back",
    "lighting": "physical",
    "pivot": [
     9.901960784313726,
