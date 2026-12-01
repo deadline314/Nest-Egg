@@ -121,7 +121,8 @@ THEMES = {
     "ward_reception": ("facility_floor", ["facility_wall"], "facility_panel", 0.0, "sky_storm", ["clinic", "mezzanine"]),
     "nursing_ward": ("facility_floor", ["facility_wall"], "facility_panel", 0.0, "sky_storm", ["nursing_ward", "clinic"]),
     "revival_lounge": ("facility_floor", ["facility_wall"], "lounge_wall", 0.0, "sky_storm", ["revival_lounge"]),   # 同一間復原館：和第一章一樣的暖色木牆（NE-462）
-    "factory_approach": ("asphalt", ["shutter_block", "warehouse"], "hangar_wall", 0.19, "sky_storm",
+    # 廠外和屋頂是同一片舊工業區（NE-462）：原本的鐵捲門樓與倉庫立面滿牆彩色圓窗，像公寓區；換成屋頂那套廠房立面。
+    "factory_approach": ("asphalt", ["factory_roof"], "hangar_wall", 0.19, "sky_storm",
                          ["abandoned_factory", "factory_office"]),
     "factory_relay": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm", ["abandoned_factory"]),
     "factory_cleaning": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm", ["abandoned_factory", "factory_office"]),
@@ -341,6 +342,7 @@ def _factory_approach():
     # 外廊西段整片黑。改成第 12 列的路燈（燈具寫明、不會壞）；廠外照設計保留暗色（CH04_FACTORY_APPROACH.md 第 14 行），光量壓低。
     area.fixed_lamps({(12, 12): "street_head", (37, 12): "street_head"}, glow=0.7, energy=0.6)
     area.lamp(61, 9)
+    area.backdrop = [layer for layer in kit.BACKDROP if layer[0] != "near_foreground"]   # 和屋頂一樣不要近處的電線桿剪影
     area.features = {"landmark": "外門班表與沿牆升高的維修架。", "loop": "裝卸帶的上層可返回外廊。"}
     return area
 

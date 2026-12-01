@@ -2416,8 +2416,14 @@ func _run_dressing() -> void:
 	await _settle(25)
 	level.hud.visible = false
 	level.player.health.setup(999, 0.0)
-	for node in get_tree().get_nodes_in_group(&"enemies"):
-		node.queue_free()
+	# --keep-enemies：留著敵人（看擺設有沒有擋住睡著的頭目之類），預設照舊清掉。
+	var keep_enemies := OS.get_cmdline_user_args().has("--keep-enemies")
+	if not keep_enemies:
+		for node in get_tree().get_nodes_in_group(&"enemies"):
+			node.queue_free()
+	else:
+		for node in get_tree().get_nodes_in_group(&"enemies"):
+			print("[dressing] enemy %s @%s" % [node.name, Vector2i((node as Node2D).global_position / level._layout.tile_size)])
 	for id: String in Story.scene_ids():
 		Story._seen[StringName(id)] = true
 	var layout: LevelLayout = level._layout
@@ -2453,9 +2459,10 @@ func _run_dressing() -> void:
 			camera.global_position = center
 			camera.reset_smoothing()
 		await _settle(40)
-		# 走進遭遇範圍會叫出敵人：拍之前再清一次，畫面只看擺設。
-		for node in get_tree().get_nodes_in_group(&"enemies"):
-			node.queue_free()
+		# 走進遭遇範圍會叫出敵人：拍之前再清一次，畫面只看擺設（--keep-enemies 時留著）。
+		if not keep_enemies:
+			for node in get_tree().get_nodes_in_group(&"enemies"):
+				node.queue_free()
 		await _settle(6)
 		print("[dressing] %s #%d @%s：%s" % [level_id, index, center, window.get("props", [])])
 		_capture("dress_%s_%02d_%s" % [level_id, index, tag])
