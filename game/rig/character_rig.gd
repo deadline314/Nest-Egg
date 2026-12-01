@@ -571,7 +571,8 @@ func _apply_stage_glow() -> void:
 			if (node as CanvasItem).material == _glow_shared:
 				_glow_items.append(node as CanvasItem)
 				_glow_bases.append((node as CanvasItem).self_modulate)
-	var k := stage_glow_scale * clampf(0.55 + _local_ambient_luma, 0.6, 1.0)
+	# 暗的舞台收得更多（熄燈的帳房環境光亮度約 0.2 → 0.52；一般室內約 0.4 → 0.83）：視線留在受光的臉與手上，不被鞋底的洋紅搶走。
+	var k := stage_glow_scale * clampf(0.2 + 1.6 * _local_ambient_luma, 0.45, 1.0)
 	for i in _glow_items.size():
 		if is_instance_valid(_glow_items[i]):
 			var base := _glow_bases[i]
