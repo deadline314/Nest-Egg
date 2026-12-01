@@ -1144,8 +1144,15 @@ func _build_pose_parts(skin: Dictionary) -> void:
 				if not lit_texture is CanvasTexture or (lit_texture as CanvasTexture).normal_texture == null:
 					failure = "texture '%s' did not retain its CanvasTexture normal channel" % texture_key
 					break
+			# tint：這個姿勢裡零件的明暗（例如雙膝跪時遠側的靴子暗一階）；沒寫就和原本的零件一樣
+			var tint := base_part.self_modulate.r
+			if alternative.has("tint"):
+				if typeof(alternative["tint"]) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(alternative["tint"])) or float(alternative["tint"]) <= 0.0:
+					failure = "slot '%s' tint must be a positive number" % slot_name
+					break
+				tint = float(alternative["tint"])
 			var pending_item := {"slot": slot_name, "base": base_part, "texture": lit_texture, "glow": glow_texture,
-				"size": size, "pivot": pivot, "offset": offset, "rotation": rotation, "texture_scale": pose_texture_scale, "z": int(pose_z_value)}
+				"size": size, "pivot": pivot, "offset": offset, "rotation": rotation, "texture_scale": pose_texture_scale, "z": int(pose_z_value), "tint": tint}
 			if is_mesh:
 				var mesh_data: Dictionary = {}
 				var mesh_error := _parse_pose_mesh(alternative["mesh"], size, mesh_data)
@@ -1174,16 +1181,16 @@ func _build_pose_parts(skin: Dictionary) -> void:
 			_pose_slot_by_base_id[base_part.get_instance_id()] = slot_name
 			var alternate: CanvasItem
 			if item.has("mesh"):
-				alternate = _make_pose_mesh(item["mesh"], item["texture"], item["glow"], base_part.self_modulate.r)
+				alternate = _make_pose_mesh(item["mesh"], item["texture"], item["glow"], float(item["tint"]))
 			else:
-				var sprite := _make_sprite(item["texture"], item["glow"], item["pivot"], item["offset"], item["rotation"], base_part.self_modulate.r)
+				var sprite := _make_sprite(item["texture"], item["glow"], item["pivot"], item["offset"], item["rotation"], float(item["tint"]))
 				sprite.scale = Vector2.ONE * float(item["texture_scale"])
 				alternate = sprite
 			alternate.name = "Pose_%s__%s" % [pose_key, slot_name]
 			alternate.material = _light_material
 			if alternate is Polygon2D: alternate.set_instance_shader_parameter(&"mesh_normal_basis", true)
 			alternate.z_index = int(item["z"])
-			alternate.self_modulate = base_part.self_modulate
+			alternate.self_modulate = Color(float(item["tint"]), float(item["tint"]), float(item["tint"]), base_part.self_modulate.a)
 			alternate.visible = false
 			if item.has("mesh"):
 				_skeleton.add_child(alternate)
@@ -1192,7 +1199,7 @@ func _build_pose_parts(skin: Dictionary) -> void:
 				(base_part.get_parent() as Node).add_child(alternate)
 			(_pose_slots[slot_name]["alternatives"] as Dictionary)[pose_key] = alternate
 			_parts.append(alternate)
-			_part_tints.append(base_part.self_modulate.r)
+			_part_tints.append(float(item["tint"]))
 		_pose_sets[pose_key] = {"bind_pose": bind_pose if contains_mesh else {}, "switch": switch_at}
 	_active_pose_set = &""
 	_apply_pose_part_visibility()

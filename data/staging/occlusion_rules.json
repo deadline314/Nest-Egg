@@ -51,5 +51,13 @@
    "reason": "躲藏點的掩體本來就要擋住站在後面的人（玩法：躲在掩體後）；擋到頭仍算問題"
   }
  ],
- "exceptions": []
+ "exceptions": [
+  {
+   "scene": "ch2_t_s13_fall",
+   "actor": "egret",
+   "code": "head",
+   "occluder": "transport_cot",
+   "reason": "NE-501：鷺仰躺在擔架上，後腦陷進枕墊；枕墊是擔架貼圖的一部分、畫在演員前面，蓋住的是後腦下緣約一成（臉完整露出）。頭懸在枕墊上反而是之前退回的問題。"
+  }
+ ]
 }

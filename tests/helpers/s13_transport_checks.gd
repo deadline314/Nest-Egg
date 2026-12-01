@@ -1,6 +1,6 @@
 extends RefCounted
 ## NE-507：S13 抬人的那一段用正式劇本實際播放檢查。
-## 1. 被抬的人每一格都有支撐：離開地面而不在擔架墊上時，兩個搬運工的手都要扣在她身上。
+## 1. 抬起與放下不演（NE-501）：鷺離開地面而不在擔架墊上的每一格，畫面都在淡出的黑幕裡；淡入後她躺在擔架墊上。
 ## 2. 握點對得上：每一隻已經到位的手（托腋下、托膝窩、握把手、扶側欄），掌心離目標不超過 MAX_GAP 像素；
 ##    手搆不到目標時 IK 會留在原本的姿勢，這裡就會量到很大的距離——搆不到＝失敗。
 ## 抬人之前的步驟快轉（時間歸零），從前搬運工伸手托腋下開始照正常速度播到她躺回擔架。
@@ -38,7 +38,7 @@ static func run(suite: TestSuite) -> void:
 		if step.get("do") == "pose" or (step.get("do") == "move" and step.has("then") and step["then"] != "idle"):
 			steps.append({"do": "wait", "time": 1.8 if step.get("pose") == "lie" else 1.1})
 	steps.append({"do": "wait", "time": 1.4})  # 姿勢切換（跪低）要真的時間
-	steps.append_array(authored.slice(start, settle + 6))
+	steps.append_array(authored.slice(start, settle + 12))  # 一直播到淡入後她躺在擔架上
 	steps.append({"do": "wait", "time": 0.6})
 	var player := CutscenePlayer.new()
 	suite.runner.get_tree().root.add_child(player)
@@ -46,7 +46,8 @@ static func run(suite: TestSuite) -> void:
 	var worst := 0.0
 	var worst_where := ""
 	var lifted_frames := 0
-	var unsupported := 0
+	var shown_lifted := 0
+	var deck_frames := 0
 	var reached := 0
 	var lowest := INF
 	for _frame in 6000:
@@ -80,17 +81,14 @@ static func run(suite: TestSuite) -> void:
 		var deck := player._stage.prop_node("transport_cot")
 		var on_deck := deck != null and deck.visible and absf(egret.position.y - (deck.position.y + 20.0 * deck.scale.y)) < 1.0
 		if on_deck:
+			if player._fade.color.a < 0.5:
+				deck_frames += 1
 			continue
 		lifted_frames += 1
-		var held := 0
-		for id: StringName in [&"porter_front", &"porter_rear"]:
-			var porter := player._actors.get(id) as CutsceneActor
-			if porter != null and porter.hand_target_settled(&"front") and porter._reaches[0]._binding != null:
-				held += 1
-		if held < 2:
-			unsupported += 1
-	suite.check(lifted_frames > 10, "播到了鷺被托離地面的畫面（%d 格；播到第 %d／%d 步，鷺最高到 y=%.1f）" % [lifted_frames, reached, steps.size(), lowest])
-	suite.check(unsupported == 0, "鷺離開地面、還沒躺上擔架的每一格，兩個搬運工的手都扣在她身上（%d 格沒有）" % unsupported)
+		if player._fade.color.a < 0.99:
+			shown_lifted += 1
+	suite.check(deck_frames > 10, "淡入後看得到鷺躺在擔架墊上（%d 格；播到第 %d／%d 步，鷺最高到 y=%.1f）" % [deck_frames, reached, steps.size(), lowest])
+	suite.check(shown_lifted == 0, "鷺離開地面、還沒躺上擔架的每一格都在黑幕裡（%d 格露出來，共 %d 格懸空）" % [shown_lifted, lifted_frames])
 	suite.check(worst <= MAX_GAP, "到位的手掌都貼在目標上（最大差 %.2f 像素，%s）" % [worst, worst_where])
 	if is_instance_valid(player):
 		player.cancel()

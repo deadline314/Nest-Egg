@@ -669,6 +669,16 @@
           "bone": "leg_front_upper"
         }
       ]
+    },
+    "kneel_both": {
+      "parts": [
+        {
+          "slot": "foot_back",
+          "texture": "foot",
+          "bone": "foot_back",
+          "tint": 0.8
+        }
+      ]
     }
   }
 }
