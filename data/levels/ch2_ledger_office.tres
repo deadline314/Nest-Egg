@@ -33,6 +33,7 @@ localized_prompts = Dictionary[String, String]({"en": "{interact} Take the famil
 width = 28
 height = 56
 style = "door"
+look = &"iron_gate"
 
 [sub_resource type="Resource" id="Resource_2"]
 script = ExtResource("6_lighting_zone")

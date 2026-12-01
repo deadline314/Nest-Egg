@@ -122,7 +122,8 @@ PORTALS = {
     # 二樓帳房
     'ⅲ': dict(id='office_front', to=AREA('ledger_front'), target='front_office', mode=0, prompt='{interact} 回前室', style='door', w=28, h=56),
     'ⅳ': dict(id='office_family', to=AREA('market_gate'), target='gate_family', mode=0, prompt='{interact} 走家屬出口到市集電話亭', style='door', w=28, h=56,
-              requires='ch2_egret_transport_done', locked='先撐開家屬出口，讓人把鷺抬出去。'),
+              requires='ch2_egret_transport_done', locked='先撐開家屬出口，讓人把鷺抬出去。',
+              look='iron_gate'),   # 過場舞台 S13 的家屬出口：加鍊子的鐵柵門（NE-462）
     # 阿梨小廚房的後窗（NE-299）：和公眾攤道雨棚上層的「market_roof」互通
     '⇥': dict(id='home_roof', to=AREA('market'), target='market_roof', mode=0, prompt='{interact} 從後窗爬到雨棚上', style='door', w=24, h=44),
     # 復原館外
@@ -517,7 +518,7 @@ def build_market_gate():
     a.backdrop = MARKET_BACKDROP
     # 斷電纜（NE-405）與「只用環境擊倒」挑戰（NE-410）。
     a.put(40, 35, MECH_LIVE_CABLE)
-    a.put(65, 35, MECH_LIVE_CABLE)
+    a.put(65, 35, MECH_LIVE_CABLE_QUIET)   # 「射斷電纜」只在第一條（第 40 欄）講一次（NE-462）
     a.challenges = ['res://data/challenges/ch2_market_gate_environment.tres']
     a.put(38, 35, 'x')   # 聯絡員前面的貨箱（掩護）；打破會掉一點零錢
     a.features.update(loop='上層攤道往左接回港區街道的雨棚', reward='上層攤道上方第 21 列信用點：空中再躍',
@@ -546,6 +547,7 @@ def build_loading():
     a = kit._v2_area(_build_loading_v1())
     # 裝卸間（第 104 欄起，有天花板的室內）原本沒有室內牆，背後一片黑；換成倉庫的機庫牆（NE-462）。
     a.interior_zones = [(0, None), (104, 'hangar_wall')]
+    a.hole_zones = [(0, 0.22), (104, 0.0)]   # 裝卸間的牆是完整的室內牆，不鏤空
     # 門簾凹室（NE-426）、吊掛貨箱（NE-405）、可射暗的燈（NE-399）與「不被發現」挑戰（NE-411）。
     a.put(7, 35, MECH_HIDING_SPOT)
     a.put(73, 35, MECH_SUSPENDED_CRATE)
@@ -597,8 +599,9 @@ AREAS = (build_pawnshop, build_rooftop, build_harbor_street, build_market_gate, 
 MECH_LIVE_CABLE = 'φ'
 MECH_SUSPENDED_CRATE = '!'
 MECH_HIDING_SPOT = '⦀'
+MECH_LIVE_CABLE_QUIET = 'ϕ'   # 不掛提示的斷電纜：同一區第二條以後用（NE-462）
 MECHANISMS = {MECH_LIVE_CABLE: 'res://data/props/live_cable.tres', MECH_SUSPENDED_CRATE: 'res://data/props/suspended_crate.tres',
-              MECH_HIDING_SPOT: 'res://data/props/hiding_spot.tres'}
+              MECH_HIDING_SPOT: 'res://data/props/hiding_spot.tres', MECH_LIVE_CABLE_QUIET: 'res://data/props/live_cable_quiet.tres'}
 
 
 def configure():

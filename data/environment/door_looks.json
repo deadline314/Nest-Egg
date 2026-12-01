@@ -125,6 +125,27 @@
         "close": "door_slide",
         "locked": "door_locked"
       }
+    },
+    "iron_gate": {
+      "frame": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__exit_frame.png",
+      "leaf": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__exit_panel.png",
+      "opening": [
+        0.126,
+        0.07,
+        0.896,
+        0.93
+      ],
+      "lamp": [
+        0.5,
+        0.04
+      ],
+      "motion": "slide",
+      "hinge": "left",
+      "sounds": {
+        "open": "door_steel_open",
+        "close": "door_steel_close",
+        "locked": "door_locked"
+      }
     }
   },
   "parts": {
