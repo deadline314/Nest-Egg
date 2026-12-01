@@ -59,6 +59,10 @@ static func scan_scene(host: Node, scene_id: String, scene: Dictionary) -> Array
 				actors[str(step.get("id", ""))] = step.duplicate()
 				if str(step.get("pose", "")) == "sit":
 					results.append(await measure_step(host, scene_id, index, stage_id, definition, step, step))
+			"face":
+				# 走到座位再轉身坐下（例如從門口走進來、轉向餐桌）：面向要跟著過場走，臀部才量在對的那一側。
+				if actors.has(str(step.get("id", ""))):
+					actors[str(step["id"])]["facing"] = int(step.get("dir", actors[str(step["id"])].get("facing", 1)))
 			"move":
 				if actors.has(str(step.get("id", ""))):
 					actors[str(step["id"])]["pos"] = step.get("to")

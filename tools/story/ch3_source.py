@@ -17,6 +17,7 @@ from ch1_closure import (Option, ProductionSource, Quest, QuestStep, all_of, any
                          negate, set_flag, transaction)
 import showroom_stamp_staging
 import showroom_late_window
+import ch3_kitchen
 
 from build_ch1_story import (actor as stage_actor, cam as stage_cam, face as stage_face, move as stage_move,  # noqa: E402
                              pose as stage_pose, say as stage_say, sfx as stage_sfx, stage as stage_scene, wait as stage_wait)
@@ -146,23 +147,6 @@ DISPATCH = {
 }
 
 
-# 舞台演出：早飯沿用第一章的當舖店面舞台、晚飯沿用廚房舞台，演員站位與縮放照第一章審過的同一場景（ch1_p01_door、ch1_c14_home）。
-# 接續的段落沿用同一個舞台與站位，只用很短的淡入，選擇也留在同一個畫面上。
-# 縮放與鏡頭跟著第一章同舞台的數字（ST-10，2026-10-12）：演員照立繪裡的櫃台、桌椅量出的縮放，鏡頭拉遠讓人在畫面上一樣大。
-STAGES = {
-    "front": ("ch1_pawnshop_front", 320, 290, 0.88, (("k", "old_k", 175, 348, 1, 3.6), ("rin", "rin", 385, 348, -1, 3.4))),
-    "kitchen": ("ch1_pawnshop_kitchen", 320, 240, 0.8, (("k", "old_k", 230, 304, 1, 4.0), ("rin", "rin", 400, 304, -1, 3.9))),
-}
-
-
-def _staged(where: str, lines: tuple, opening: bool = False) -> list[dict]:
-    stage_id, x, y, zoom, cast = STAGES[where]
-    steps = [stage_scene(stage_id, x=x, y=y, zoom=zoom, fade_in=1.0 if opening else 0.25)]
-    for ident, kind, ax, ay, facing, scale in cast:
-        steps.append(stage_actor(ident, kind, ax, ay, facing=facing, scale=scale, speaker=kind, weapon=""))
-    return steps + beats(*lines)
-
-
 # 夾層診所的公開櫃檯（C04，ST-21）：舞台用 art/environment/scenes/clinic.webp（1536×864 縮 0.5，鋪滿 -64..704 × -36..396）。
 # 量自立繪：接待櫃檯正面左緣 x≈460、頂面 y≈213、左下角落地 y≈290（正面高約 77）；後牆踢腳線 y≈276。
 # 櫃檯正面切成一塊畫在演員前面（depth front），芷姐站在櫃檯後只露出上半身；凜站在櫃檯左前方的地板上。
@@ -170,7 +154,8 @@ def _staged(where: str, lines: tuple, opening: bool = False) -> list[dict]:
 CLINIC_STAGE = "ch3_clinic_counter"
 CLINIC_FLOOR = 302
 CLINIC_BEHIND = 276
-CLINIC_CAST = (("rin", "rin", 392, CLINIC_FLOOR, 1, 2.14), ("zhi", "zhi", 584, CLINIC_BEHIND, -1, 2.0))
+# 芷姐站在電話座與螢幕之間（x 480～540 的空檔；原本在 584 被螢幕擋住腰與手，NE-502），凜站到櫃檯左端前。
+CLINIC_CAST = (("rin", "rin", 420, CLINIC_FLOOR, 1, 2.14), ("zhi", "zhi", 510, CLINIC_BEHIND, -1, 2.0))
 CLINIC_SHOT = (440, 196, 1.25)  # 鏡頭右緣停在立繪右緣（704）以內
 # 櫃檯左端檯面低於右側。分兩塊，讓移到遞單位置的芷姐被檯面遮住腰部。
 CLINIC_COUNTER_REGIONS = ([1048, 507, 164, 253], [1212, 494, 324, 266])
@@ -248,29 +233,29 @@ def _opt(ident, text, target, explanation, **kw):
 def _morning(source: ProductionSource):
     departed = flag("ch3_departure_done")
     heard = flag("ch3_breakfast_heard")
-    source.add("ch3_t_c00_breakfast", "C00", steps=_staged("front", (
+    source.add("ch3_t_c00_breakfast", "C00", steps=ch3_kitchen.breakfast((
         ("old_k", "先吃完喔，昨晚那杯茶不能算一頓。"),
         ("rin", "我今天去夾層診所，月報十七還沒查。"),
         ("old_k", "帳在這裡也能算，別去上面。那邊的規矩跟市場不一樣。"),
         ("rin", "副本裡沒有原表，我不能一直拿猜的對帳。"),
         ("rin", "查完我想看晴岸，至少知道那筆錢要買什麼。"),
         ("old_k", "別替我把房間訂下來喔，我還沒說要住。"),
-        ("rin", "我只是去看看窗戶。")), opening=True),
+        ("rin", "我只是去看看窗戶。"))),
         when=all_of(negate(departed), negate(heard)), mode="animated", completion=(set_flag("ch3_breakfast_heard"),),
         next_scene="ch3_t_c00_choice")
-    source.add("ch3_t_c00_choice", "C00", steps=_staged("front", (("old_k", "索引帶上了嗎？要出門就說一聲。"),), opening=False),
+    source.add("ch3_t_c00_choice", "C00", steps=ch3_kitchen.breakfast_seated((("old_k", "索引帶上了嗎？要出門就說一聲。"),)),
                when=negate(departed), options=(
                    _opt("ask", "問老 K 去過上面沒有。", "ch3_t_c00_ask", "可以不問，主線照樣進行。"),
                    _opt("go", "確認出門去廣場貨梯。", "ch3_t_c00_go", "燈會先說貨梯的狀況。"),
                    _opt("later", "先在店裡看看。", None, "之後再找老 K 確認出門。")))
-    source.add("ch3_t_c00_ask", "C00", steps=_staged("front", (
+    source.add("ch3_t_c00_ask", "C00", steps=ch3_kitchen.breakfast_ask((
         ("rin", "你去過上面？"),
-        ("old_k", "做生意的人都得跑幾個地方。妳把該看的紙看完，就回來吃飯。")), opening=False),
+        ("old_k", "做生意的人都得跑幾個地方。妳把該看的紙看完，就回來吃飯。"))),
         when=negate(departed), mode="animated", next_scene="ch3_t_c00_choice")
-    source.add("ch3_t_c00_go", "C00", steps=_staged("front", (
+    source.add("ch3_t_c00_go", "C00", steps=ch3_kitchen.breakfast_go((
         ("lamp", "廣場的貨梯上得了夾層，可是入口那支水尺還亮紅燈。你到了我再對聯鎖圖。"),
         ("rin", "我先去廣場貨梯，查完診所的報表。"),
-        ("rin", "然後再去看晴岸。")), opening=False),
+        ("rin", "然後再去看晴岸。"))),
         when=negate(departed), mode="animated", completion=(set_flag("ch3_departure_done"),))
     source.add("ch3_t_c00_revisit", "C00", (("old_k", "索引夾好了就走，回來先吃，紙別放到鍋上喔。"),), when=departed)
 
@@ -733,7 +718,8 @@ def _showroom(source: ProductionSource):
     source.add("ch3_t_c15_posted", "C15", steps=[*showroom_stamp_staging.steps(), *beats(
         ("lin", "您的查核文件下午會轉給風控接待，跟看房是兩回事。看房也不用先交訂金。"),
         ("rin", "三間都寫四十八萬，差的是窗？"),
-        ("lin", "三間都是四十八萬，差在朝向、日照時間和安不安靜。入住要本人看過，今天我不請您簽。"),
+        ("lin", "三間都是四十八萬，差在朝向、日照時間和安不安靜。入住要本人看過，今天我不請您簽。")),
+        stage_pose("rin", "idle"), stage_wait(0.5), *beats(
         ("lin", "您可以量窗臺、試坐，記下想帶誰再來。也可以今天先不選。"),
         ("rin", "我替老 K 先算算，他老嫌店裡光太少。"))],
         mode="animated", completion=(set_flag("ch3_clearwater_tour_started"), grant("ch3_tour_card")))
@@ -805,12 +791,14 @@ OFFICE_STAGE = "ch3_office_hall"
 OFFICE_HAND_STAGE = "ch3_ye_hand_detail"
 # 舞台座標量自 art/environment/scenes/tianqiong_corridor.webp（1536×864 縮 0.5 鋪滿，-64..704 × -36..396）：
 # 走廊地面從 y≈296 開始，凜站在 300；玻璃會議室的底框在 285～294，室內的人站在 285（底框剛好碰到鞋底）。
-# 側門在 x 521～651，門縫在左緣；玻璃牆的直框在 187、307.5、419.5，玻璃在 514 結束。
+# 側門在 x 538～652（門框），門縫在左緣；玻璃牆的直框在 187、307.5、419.5，玻璃在 514 結束；514～538 是一段實牆。
 OFFICE_FLOOR = 300
 OFFICE_INSIDE = 285
 # 身高（骨架站立高 × 縮放）：凜 58.3 × 2.95 ≈ 172，接近門高 227 的四分之三（約 1.6 公尺）；
 # 室內兩人在玻璃後一兩公尺，縮放 2.4（約 135～140）。
-OFFICE_CAST = {"rin": (595, OFFICE_FLOOR, 2.95), "old_k": (245, OFFICE_INSIDE, 2.4), "ye": (360, OFFICE_INSIDE, 2.4)}
+# 凜偷聽時站在門縫那一側（580）；退開時背貼門左邊那段實牆（531，靠牆、背對玻璃），不再退到畫面右緣（NE-502）。
+OFFICE_RIN_WALL = 560  # 靠在門框左邊（背與後腳都讓開玻璃結束的立柱 512～516，立柱畫在演員前面）
+OFFICE_CAST = {"rin": (580, OFFICE_FLOOR, 2.95), "old_k": (245, OFFICE_INSIDE, 2.4), "ye": (360, OFFICE_INSIDE, 2.4)}
 # 鏡頭：(x, y, 縮放, 這個鏡頭裡最低的腳底線)。x 的範圍讓畫面不超出立繪；室內鏡頭讓凜留在畫面外（她不在這個鏡頭裡）。
 OFFICE_SHOTS = {
     "wide": (330, 243.5, 0.88, OFFICE_FLOOR),
@@ -848,10 +836,10 @@ def office_stage() -> dict:
          "pulse": 0.05, "pulse_depth": 0.15},
         {"kind": "glow", "pos": [640, 230], "radius": 240, "color": "#0c121b", "intensity": 1.0, "alpha": 0.45},
         # 側門開了一道縫：左緣一條暗縫，縫裡透出會議室的冷光，在走廊地上拉出一道光。
-        {"kind": "poly", "points": [[521, 66], [527, 66], [527, 293], [521, 293]], "color": "#2e3640"},
-        {"kind": "poly", "points": [[524.5, 70], [526, 70], [526, 292], [524.5, 292]], "color": "#e8f2ff", "alpha": 0.85},
-        {"kind": "poly", "points": [[521, 294], [527, 294], [566, 340], [500, 340]], "color": "#e8f2ff", "alpha": 0.18},
-        {"kind": "glow", "pos": [525, 200], "radius": 46, "color": "#dcecff", "intensity": 0.6, "additive": True, "alpha": 0.3},
+        {"kind": "poly", "points": [[540, 66], [546, 66], [546, 293], [540, 293]], "color": "#2e3640"},
+        {"kind": "poly", "points": [[543.5, 70], [545, 70], [545, 292], [543.5, 292]], "color": "#e8f2ff", "alpha": 0.85},
+        {"kind": "poly", "points": [[540, 294], [546, 294], [585, 340], [519, 340]], "color": "#e8f2ff", "alpha": 0.18},
+        {"kind": "glow", "pos": [544, 200], "radius": 46, "color": "#dcecff", "intensity": 0.6, "additive": True, "alpha": 0.3},
         {"kind": "motes", "count": 18, "color": "#fff4dc", "opacity": 0.25, "area": [0, 80, 510, 200], "drift": [1, -2], "size": 1.0, "seed": 31},
         # 以下在演員前面：玻璃牆的直框、玻璃結束的立柱、底框與反光。
         front({"kind": "rect", "rect": [186, glass_top, 2, trim_top - glass_top], "color": mullion}),
@@ -893,15 +881,23 @@ def _pan(shot: str, t: float = 1.4, wait_for: bool = True) -> dict:
     return stage_cam(x, y, zoom, t=t, wait_for=wait_for, feet=feet)
 
 
+_LEAN = dict(pose_reason="退開一步，背貼著門邊的實牆，背對玻璃聽完。", pose_support="員工門左邊的門框與牆 x 516～545；雙腳在走廊地面 y=300。")
+
+
 def _cast(*who: str, rin_x: float | None = None, rin_pose: str | None = None, ye_loop: str | None = None) -> list[dict]:
+    """rin_pose="lean"：凜靠在門左邊的實牆上（背對玻璃，面向右）。"""
     facing = {"rin": -1, "old_k": 1, "ye": -1}
     steps = []
     for ident in who:
         x, y, scale = OFFICE_CAST[ident]
-        if ident == "rin" and rin_x is not None:
-            x = rin_x
-        steps.append(dict(stage_actor(ident, ident, x, y, facing=facing[ident], scale=scale, speaker=ident, weapon="",
-                                      pose=rin_pose if ident == "rin" else None, loop=ye_loop if ident == "ye" else None),
+        extra, face_dir = {}, facing[ident]
+        if ident == "rin":
+            x = rin_x if rin_x is not None else (OFFICE_RIN_WALL if rin_pose == "lean" else x)
+            if rin_pose == "lean":
+                extra, face_dir = _LEAN, 1
+        steps.append(dict(stage_actor(ident, ident, x, y, facing=face_dir, scale=scale, speaker=ident, weapon="",
+                                      pose=rin_pose if ident == "rin" else None, loop=ye_loop if ident == "ye" else None,
+                                      **extra),
                           ground=y))
     return steps
 
@@ -1027,14 +1023,16 @@ def _office(source: ProductionSource):
         stage_wait(0.7),
         _hear("old_k", "這張妳回妳的，我回去跟她說。"),
         dict(stage_move("old_k", 420, OFFICE_INSIDE, t=1.6), wait=False),
-        stage_move("rin", 640, OFFICE_FLOOR, t=0.8),
+        stage_move("rin", OFFICE_RIN_WALL, OFFICE_FLOOR, t=0.8),
+        stage_face("rin", 1),
+        stage_pose("rin", "lean", **_LEAN),
         _hear("ye", "回覆只能走收件人，不替你撤。"),
         stage_face("old_k", -1),
         dict(stage_move("old_k", -60, OFFICE_INSIDE, t=3.0), wait=False),
         stage_wait(1.4)],
         when=all_of(half, negate(listened)), mode="animated", completion=(set_flag("ch3_trade_listened"),), next_scene="ch3_t_c20_react")
     source.add("ch3_t_c20_react", "C20", steps=[
-        *_shot("rin", "ye", "rin", fade=0.25, rin_x=640),
+        *_shot("rin", "ye", "rin", fade=0.25, rin_pose="lean"),
         *say_(("rin", "他拿我的備份談條件，回家卻只說吃飯。"),
               ("lamp", "我只聽到交付跟條件，價碼和原因都沒講。那份協議我手上沒有。"),
               ("rin", "我現在不問他，先把今天聽到的記下來。"))],
@@ -1042,8 +1040,9 @@ def _office(source: ProductionSource):
             _opt("record", "把聽到的談話記進筆記。", "ch3_t_c20_recorded", "只記今天聽到的，不闖進辦公室。"),
             _opt("later", "先站一下再記。", None, "之後回等候臺確認記錄。")))
     source.add("ch3_t_c20_recorded", "C20", steps=[
-        *_shot("rin", "ye", "rin", fade=0.25, rin_x=640),
+        *_shot("rin", "ye", "rin", fade=0.25, rin_pose="lean"),
         *say_(("rin", "我收起筆記，從候梯廊回去。")),
+        stage_pose("rin", "idle"),
         stage_face("rin", 1),
         stage_move("rin", 760, OFFICE_FLOOR, t=1.8)],
         mode="animated", completion=(set_flag("ch3_trade_overheard"), grant("ch3_trade_note")),
@@ -1067,7 +1066,7 @@ def _office(source: ProductionSource):
 def _evening(source: ProductionSource):
     traded = flag("ch3_trade_overheard")
     supper = flag("ch3_home_supper_done")
-    source.add("ch3_t_c22_door", "C22", steps=_staged("kitchen", (
+    source.add("ch3_t_c22_door", "C22", steps=ch3_kitchen.supper_door((
         ("old_k", "回來了喔，帶傘了嗎？"),
         ("rin", "沒有，貨梯那邊淋了一點。"),
         ("rin", "今天這張的字，怎麼抖得這麼厲害？"),
@@ -1075,25 +1074,25 @@ def _evening(source: ProductionSource):
         ("old_k", "診所那張紙看到了？"),
         ("rin", "公開那頁跟護理表對不上，我有異議回執。"),
         ("old_k", "晴岸也看了？"),
-        ("rin", "看了樣品房，沒有簽約。")), opening=True),
+        ("rin", "看了樣品房，沒有簽約。"))),
         when=all_of(traded, negate(supper), negate(flag("ch3_umbrella_asked_twice"))), mode="animated",
         next_scene="ch3_dispatch_c22_room")
-    source.add("ch3_t_c22_room_set", "C22", steps=_staged("kitchen", (
+    source.add("ch3_t_c22_room_set", "C22", steps=ch3_kitchen.supper_seated((
         ("rin", "窗我先留提案，還沒當你答應。"),
-        ("old_k", "有空再說，飯先吃喔。")), opening=False),
+        ("old_k", "有空再說，飯先吃喔。"))),
         when=negate(flag("room_choice", "unset")), mode="animated", next_scene="ch3_t_c22_second")
-    source.add("ch3_t_c22_room_unset", "C22", steps=_staged("kitchen", (
+    source.add("ch3_t_c22_room_unset", "C22", steps=ch3_kitchen.supper_seated((
         ("rin", "幾扇窗不一樣，我先沒填房間。"),
-        ("old_k", "有空再說，飯先吃喔。")), opening=False),
+        ("old_k", "有空再說，飯先吃喔。"))),
         when=flag("room_choice", "unset"), mode="animated", next_scene="ch3_t_c22_second")
     twice = flag("ch3_umbrella_asked_twice")
-    source.add("ch3_t_c22_second", "C22", steps=_staged("kitchen", (
+    source.add("ch3_t_c22_second", "C22", steps=ch3_kitchen.supper_second((
         ("old_k", "帶傘了嗎？"),
         ("rin", "剛才我說沒有。"),
         ("rin", "下次要不要帶，等出門再問。"),
-        ("old_k", "好，那就等出門的時候再問。飯還熱著，今天先吃吧。")), opening=False),
+        ("old_k", "好，那就等出門的時候再問。飯還熱著，今天先吃吧。"))),
         when=negate(supper), mode="animated", completion=(set_flag("ch3_umbrella_asked_twice"),), next_scene="ch3_t_c22_note")
-    source.add("ch3_t_c22_note", "C22", steps=_staged("kitchen", (("label", "交易的記錄還夾在筆記內頁。"),), opening=False),
+    source.add("ch3_t_c22_note", "C22", steps=ch3_kitchen.supper_note((("label", "交易的記錄還夾在筆記內頁。"),)),
                when=all_of(twice, negate(supper)), options=(
                    _opt("note", "把交易記錄先收進筆記內頁。", "ch3_t_c22_done", "不在飯桌上說辦公廊的事。"),
                    _opt("wait", "先吃飯，等一下再收。", None, "之後再找老 K。")))

@@ -7,6 +7,18 @@
   "zoom": 1.25
  },
  "floor": 285,
+ "furniture": [
+  {
+   "id": "reception_chair",
+   "kind": "seat",
+   "rect": [
+    242.04,
+    256.56,
+    32.5,
+    28.44
+   ]
+  }
+ ],
  "layers": [
   {
    "kind": "gradient",
@@ -56,9 +68,9 @@
    "kind": "rect",
    "rect": [
     0,
-    285,
+    262,
     940,
-    180
+    200
    ],
    "color": "#465b71"
   },
@@ -66,11 +78,24 @@
    "kind": "rect",
    "rect": [
     0,
-    285,
+    262,
     940,
     3
    ],
    "color": "#688293"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/stages/ch3_reception_chair.png",
+   "pos": [
+    235,
+    220
+   ],
+   "scale": 0.27083,
+   "source_width": 166,
+   "filter": "linear",
+   "glow": false,
+   "modulate": "#d2c1a5"
   },
   {
    "kind": "sprite",

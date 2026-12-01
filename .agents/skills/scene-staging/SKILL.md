@@ -105,6 +105,9 @@ description: 做或修改 Nest Egg 的關卡佈景、過場動畫舞台與場景
 - **圖層**：非角色實體 z 預設 0 會落在角色零件中間（後腳被看板蓋住）；過場演員共用 z 會互相穿插。
 - **舞台沒有登記光，演員就是全白、像貼上去的（NE-503）**：有演員的舞台都要在 `data/cutscene/stage_lighting.json` 登記環境光、畫裡的主光源（source）與一盞 key 主光（方向、顏色和 source 一致，過場檢查會抓）；規則與出處在 `design/22-living-scenes/CUTSCENE_LIGHTING.md`。新舞台做完拍一格看人有沒有融進背景的光，再跑 NE-251 的 sweep 看白髮。
 - **過場不用戰鬥姿勢（NE-503）**：`crouch`（凜是持槍單膝跪）、`aim_up`、`block`、`jump` 在過場會被檢查擋下；撿低處的東西用 `stoop`，蹲下用 `squat`。撐不到低處的物件時先看演員是不是面向它（走過去之後要 `face`），再看姿勢；站著的手垂下來只到大腿，靠在牆邊的傘要彎腰拿。
+- **手搆得到的站位用量的，不用猜（NE-502）**：每個手的接觸（推碗、扶壺蓋、擦椅背、搭門框）先跑 `godot --headless --path . res://tools/s13_contact_probe.tscn -- --queries=<json>`（每筆 kind／pose／facing／hand／target／angle／contact／scale／ground／seat_sag），印出「演員站在哪個 x 範圍內手搆得到」與最好的手的方向，站位取範圍中間、角度照印出來的寫。第三章廚房第一次全憑猜，十幾個接觸搆不到。
+- **坐姿檢查量的是骨盆零件的最低點**：穿長外套的骨盆零件垂得比較低，同一張椅子要比別人淺坐（老 K 0.30、凜 0.50）；容許只有約 1.5 像素，用 `rig_pose_report --seat-sag=` 先量再微調。
+- **靠牆用 `lean`（胸往後仰、背後要有東西）**：牆或門框要在背後那一側；畫在演員前面的立柱（玻璃牆的直框）不能落在靠著的人身上。
 - **全白的舞台會吃掉白頭髮**：診間的白窗加白色柔光讓凜的頭髮和背景糊成一片（NE-251）。亮的舞台要把立繪色調壓到比白髮暗一階、柔光改有色並調弱（`tools/story/build_ch1_story.py` 的 `STAGE_TONE`），不要調暗角色；新舞台做完跑 `tools/ne251_wake_probe.tscn -- --mode=sweep`，純白 ≤ 2%、糊掉 ≤ 5%。
 
 ## 位置與構圖

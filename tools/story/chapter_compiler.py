@@ -331,7 +331,7 @@ def write_documents(source, chapter_id: str, item_dir: Path, order_base: int):
     """劇情文件 → data/story_items/<id>.tres（排序值從 order_base 起，章節欄位寫本章）。"""
     for order, (ident, document) in enumerate(source.documents.items()):
         text = render_document_resource(ident, document, order_base + order).replace('chapter = &"ch1_kasa"', f'chapter = &"{chapter_id}"')
-        (item_dir / f"{ident}.tres").write_text(text, encoding="utf-8")
+        (item_dir / f"{ident}.tres").write_text(text, encoding="utf-8", newline="\n")
 
 
 def write_transactions(transactions: dict, transaction_dir: Path, owned_prefix: str):
@@ -344,5 +344,5 @@ def write_transactions(transactions: dict, transaction_dir: Path, owned_prefix: 
             '[ext_resource type="Script" path="res://data/scripts/story_transaction_data.gd" id="1_script"]', "",
             "[resource]", 'script = ExtResource("1_script")', f'id = &"{canonical}"', "definition_version = 1",
             f"credits_delta = {amount}", ""])
-        (transaction_dir / f"{filename}.tres").write_text(text, encoding="utf-8")
+        (transaction_dir / f"{filename}.tres").write_text(text, encoding="utf-8", newline="\n")
 

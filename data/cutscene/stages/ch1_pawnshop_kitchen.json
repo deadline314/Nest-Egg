@@ -279,6 +279,43 @@
    "visible": false
   },
   {
+   "kind": "sprite",
+   "id": "meal_bowl",
+   "path": "res://art/environment/scene_props/ali_kitchen_contacts/bowl.png",
+   "pivot": [
+    139,
+    157
+   ],
+   "pos": [
+    252.0,
+    190.75
+   ],
+   "scale": 0.05288,
+   "source_width": 278,
+   "filter": "linear",
+   "support": "放在餐桌上",
+   "visible": false
+  },
+  {
+   "kind": "sprite",
+   "id": "meal_cover",
+   "path": "res://art/environment/scene_props/ali_kitchen_contacts/bowl.png",
+   "pivot": [
+    139,
+    8
+   ],
+   "pos": [
+    252.0,
+    182.82
+   ],
+   "angle": 3.141592653589793,
+   "scale": 0.05576,
+   "source_width": 278,
+   "filter": "linear",
+   "support": "倒扣在飯碗上",
+   "visible": false
+  },
+  {
    "kind": "motes",
    "count": 24,
    "color": "#cfe0ff",
@@ -313,8 +350,18 @@
    "kind": "seat",
    "rect": [
     165.3125,
-    238.0,
+    238.75,
     56.25,
+    61.5
+   ]
+  },
+  {
+   "id": "dining_chair_far",
+   "kind": "seat",
+   "rect": [
+    329.99750000000006,
+    238.0,
+    56.0025,
     62.25
    ]
   },

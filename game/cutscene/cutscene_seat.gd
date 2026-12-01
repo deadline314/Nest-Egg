@@ -13,13 +13,15 @@ const BACK_GAP := 3.0
 ## 腳底離地面最多高這麼多才算踩地；座位比小腿高時（furniture 的 high）腳懸空，但要是彎膝坐姿的腿。
 const FOOT_TOLERANCE := 1.5
 ## 腳的貼圖矩形下緣含透明邊，看起來踩地時矩形會比地面低一點；低於地面超過這麼多才算陷地。
+## 透明邊在骨架裡約 1 像素，會跟著演員縮放變大（廚房的凜縮放 3.9 時約 2.1），所以容許取兩者較大的（NE-502）。
 const FOOT_SINK_TOLERANCE := 2.0
+const FOOT_SINK_RIG_PIXELS := 1.0
 ## 坐著的大腿至少要往前彎這麼多（弧度，大腿和軀幹的夾角從站直的 0 起算）才算坐姿的腿。
 const KNEE_MIN_BEND := 0.9
 
 
 ## 擺好坐姿的演員（已在場景樹裡、已經更新過姿勢）在 holder 座標系的量測：
-## {ok, contact: Vector2 臀部最低點, sole_y, thigh_bend}。量不到（沒有骨架或沒有骨盆零件）時 ok 為 false。
+## {ok, contact: Vector2 臀部最低點, sole_y, thigh_bend, scale（演員縮放，腳底容許用）}。量不到（沒有骨架或沒有骨盆零件）時 ok 為 false。
 static func measure(actor: CutsceneActor, holder: Node2D) -> Dictionary:
 	if actor == null or actor.rig == null:
 		return {"ok": false}
@@ -53,7 +55,7 @@ static func measure(actor: CutsceneActor, holder: Node2D) -> Dictionary:
 			bend = maxf(bend, absf(bone.rotation))
 	var hip := actor.rig.bone(&"hip")
 	var hip_x := holder.to_local(hip.global_position).x if hip != null else contact.x
-	return {"ok": true, "contact": contact, "rear_x": rear, "hip_x": hip_x, "facing": actor.facing, "sole_y": sole.y, "thigh_bend": bend}
+	return {"ok": true, "contact": contact, "rear_x": rear, "hip_x": hip_x, "facing": actor.facing, "sole_y": sole.y, "thigh_bend": bend, "scale": absf(actor.scale.y)}
 
 
 ## 舞台定義裡、臀部最低點所在 x 的座位；沒有回傳空字典。
@@ -95,7 +97,7 @@ static func problem(measured: Dictionary, definition: Dictionary, floor_y: float
 		return "大腿只往前彎 %.2f 弧度，不是坐姿的腿" % float(measured["thigh_bend"])
 	if is_finite(floor_y):
 		var gap := floor_y - float(measured["sole_y"])
-		if gap < -FOOT_SINK_TOLERANCE:
+		if gap < -maxf(FOOT_SINK_TOLERANCE, FOOT_SINK_RIG_PIXELS * float(measured.get("scale", 1.0))):
 			return "腳底在地面下 %.1f 像素" % -gap
 		if gap > FOOT_TOLERANCE and rect.position.y < floor_y - 1.0 and gap > (floor_y - rect.position.y) * 0.5 and not bool(seat.get("high", false)):
 			return "腳離地 %.1f 像素（座位不高，腳應該踩地）" % gap

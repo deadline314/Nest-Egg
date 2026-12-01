@@ -694,39 +694,119 @@
    "steps": [
     {
      "do": "scene",
-     "id": "ch1_pawnshop_front",
+     "id": "ch1_pawnshop_kitchen",
      "pos": [
       320,
-      291.5
+      241.9
      ],
-     "zoom": 0.88,
-     "fade": 1.0
-    },
-    {
-     "do": "actor",
-     "id": "k",
-     "kind": "old_k",
-     "pos": [
-      175,
-      348
-     ],
-     "facing": 1,
-     "scale": 3.6,
-     "weapon": "",
-     "speaker": "old_k"
+     "zoom": 0.8,
+     "fade": 1.0,
+     "props": {
+      "kettle": {
+       "pos": [
+        326,
+        190.75
+       ]
+      },
+      "meal_bowl": {
+       "visible": true,
+       "pos": [
+        300.0,
+        190.75
+       ]
+      }
+     }
     },
     {
      "do": "actor",
      "id": "rin",
      "kind": "rin",
      "pos": [
-      385,
-      348
+      211,
+      304
+     ],
+     "facing": 1,
+     "scale": 3.9,
+     "weapon": "",
+     "seat_sag": 0.5,
+     "speaker": "rin",
+     "pose": "sit",
+     "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
+     "pose_support": "近側餐椅座面 y=238、x 165～221；雙腳落在廚房地板 y=304。",
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      318,
+      304
      ],
      "facing": -1,
-     "scale": 3.4,
+     "scale": 4.0,
      "weapon": "",
-     "speaker": "rin"
+     "seat_sag": 0.3,
+     "speaker": "old_k",
+     "pose": "sit",
+     "pose_reason": "早飯和凜隔著餐桌坐。",
+     "pose_support": "對面餐椅座面 y=238、x 330～386；雙腳落在廚房地板 y=304。",
+     "layer": 0
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "time": 0.4,
+     "contact": [
+      64,
+      39
+     ],
+     "angle": 1.13,
+     "space": "prop",
+     "prop": "meal_bowl",
+     "to": [
+      256,
+      42
+     ]
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_bowl",
+     "to": [
+      265.0,
+      190.75
+     ],
+     "time": 0.6,
+     "wait": false,
+     "ease": "linear"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "time": 0.6,
+     "contact": [
+      64,
+      39
+     ],
+     "angle": 1.13,
+     "space": "stage",
+     "to": [
+      271.19,
+      184.67
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "release": true,
+     "time": 0.25
     },
     {
      "do": "say",
@@ -734,6 +814,80 @@
      "text": "先吃完喔，昨晚那杯茶不能算一頓。",
      "ja": "先にちゃんと食べてね。昨夜のお茶は一食に数えないよ。",
      "en": "Eat first, okay? Last night's tea doesn't count as a meal."
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.35,
+     "contact": [
+      73,
+      40
+     ],
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "meal_bowl",
+     "to": [
+      22,
+      42
+     ]
+    },
+    {
+     "do": "prop_hold",
+     "id": "meal_bowl",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      22,
+      42
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.4,
+     "contact": [
+      73,
+      40
+     ],
+     "angle": -0.2,
+     "space": "stage",
+     "to": [
+      252.81,
+      162.67
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.35,
+     "contact": [
+      73,
+      40
+     ],
+     "angle": 0.0,
+     "space": "stage",
+     "to": [
+      258.81,
+      184.67
+     ]
+    },
+    {
+     "do": "prop_release",
+     "id": "meal_bowl"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.25
     },
     {
      "do": "say",
@@ -750,15 +904,15 @@
      "en": "The accounts can be worked out here too, so don't go up there. Their rules differ from the market's."
     },
     {
-     "do": "wait",
-     "time": 0.35
-    },
-    {
      "do": "say",
      "speaker": "rin",
      "text": "副本裡沒有原表，我不能一直拿猜的對帳。",
      "ja": "写しには原表がない。推測でずっと帳合わせはできない。",
      "en": "The copy has no original sheet, and I can't keep reconciling by guessing."
+    },
+    {
+     "do": "wait",
+     "time": 0.35
     },
     {
      "do": "say",
@@ -773,10 +927,6 @@
      "text": "別替我把房間訂下來喔，我還沒說要住。",
      "ja": "勝手に部屋を押さえないで。まだ住むとは言ってないよ。",
      "en": "Don't book a room for me, okay? I haven't said I'm moving in."
-    },
-    {
-     "do": "wait",
-     "time": 0.35
     },
     {
      "do": "say",
@@ -817,39 +967,64 @@
    "steps": [
     {
      "do": "scene",
-     "id": "ch1_pawnshop_front",
+     "id": "ch1_pawnshop_kitchen",
      "pos": [
       320,
-      291.5
+      241.9
      ],
-     "zoom": 0.88,
-     "fade": 0.25
-    },
-    {
-     "do": "actor",
-     "id": "k",
-     "kind": "old_k",
-     "pos": [
-      175,
-      348
-     ],
-     "facing": 1,
-     "scale": 3.6,
-     "weapon": "",
-     "speaker": "old_k"
+     "zoom": 0.8,
+     "fade": 0.25,
+     "props": {
+      "kettle": {
+       "pos": [
+        326,
+        190.75
+       ]
+      },
+      "meal_bowl": {
+       "visible": true,
+       "pos": [
+        265.0,
+        190.75
+       ]
+      }
+     }
     },
     {
      "do": "actor",
      "id": "rin",
      "kind": "rin",
      "pos": [
-      385,
-      348
+      211,
+      304
+     ],
+     "facing": 1,
+     "scale": 3.9,
+     "weapon": "",
+     "seat_sag": 0.5,
+     "speaker": "rin",
+     "pose": "sit",
+     "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
+     "pose_support": "近側餐椅座面 y=238、x 165～221；雙腳落在廚房地板 y=304。",
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      318,
+      304
      ],
      "facing": -1,
-     "scale": 3.4,
+     "scale": 4.0,
      "weapon": "",
-     "speaker": "rin"
+     "seat_sag": 0.3,
+     "speaker": "old_k",
+     "pose": "sit",
+     "pose_reason": "早飯和凜隔著餐桌坐。",
+     "pose_support": "對面餐椅座面 y=238、x 330～386；雙腳落在廚房地板 y=304。",
+     "layer": 0
     },
     {
      "do": "say",
@@ -910,39 +1085,67 @@
    "steps": [
     {
      "do": "scene",
-     "id": "ch1_pawnshop_front",
+     "id": "ch1_pawnshop_kitchen",
      "pos": [
       320,
-      291.5
+      241.9
      ],
-     "zoom": 0.88,
-     "fade": 0.25
-    },
-    {
-     "do": "actor",
-     "id": "k",
-     "kind": "old_k",
-     "pos": [
-      175,
-      348
-     ],
-     "facing": 1,
-     "scale": 3.6,
-     "weapon": "",
-     "speaker": "old_k"
+     "zoom": 0.8,
+     "fade": 0.25,
+     "props": {
+      "kettle": {
+       "pos": [
+        326,
+        190.75
+       ]
+      },
+      "meal_bowl": {
+       "visible": true,
+       "pos": [
+        265.0,
+        190.75
+       ]
+      },
+      "kettle_lid": {
+       "angle": 0.22
+      }
+     }
     },
     {
      "do": "actor",
      "id": "rin",
      "kind": "rin",
      "pos": [
-      385,
-      348
+      211,
+      304
+     ],
+     "facing": 1,
+     "scale": 3.9,
+     "weapon": "",
+     "seat_sag": 0.5,
+     "speaker": "rin",
+     "pose": "sit",
+     "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
+     "pose_support": "近側餐椅座面 y=238、x 165～221；雙腳落在廚房地板 y=304。",
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      318,
+      304
      ],
      "facing": -1,
-     "scale": 3.4,
+     "scale": 4.0,
      "weapon": "",
-     "speaker": "rin"
+     "seat_sag": 0.3,
+     "speaker": "old_k",
+     "pose": "sit",
+     "pose_reason": "早飯和凜隔著餐桌坐。",
+     "pose_support": "對面餐椅座面 y=238、x 330～386；雙腳落在廚房地板 y=304。",
+     "layer": 0
     },
     {
      "do": "say",
@@ -950,6 +1153,36 @@
      "text": "你去過上面？",
      "ja": "上に行ったことがあるの？",
      "en": "You've been up there?"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "time": 0.35,
+     "contact": [
+      64,
+      39
+     ],
+     "angle": 0.63,
+     "space": "prop",
+     "prop": "kettle_lid",
+     "to": [
+      1380,
+      430
+     ]
+    },
+    {
+     "do": "prop_move",
+     "id": "kettle_lid",
+     "angle": 0,
+     "time": 0.35
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "release": true,
+     "time": 0.25
     },
     {
      "do": "say",
@@ -973,39 +1206,64 @@
    "steps": [
     {
      "do": "scene",
-     "id": "ch1_pawnshop_front",
+     "id": "ch1_pawnshop_kitchen",
      "pos": [
       320,
-      291.5
+      241.9
      ],
-     "zoom": 0.88,
-     "fade": 0.25
-    },
-    {
-     "do": "actor",
-     "id": "k",
-     "kind": "old_k",
-     "pos": [
-      175,
-      348
-     ],
-     "facing": 1,
-     "scale": 3.6,
-     "weapon": "",
-     "speaker": "old_k"
+     "zoom": 0.8,
+     "fade": 0.25,
+     "props": {
+      "kettle": {
+       "pos": [
+        326,
+        190.75
+       ]
+      },
+      "meal_bowl": {
+       "visible": true,
+       "pos": [
+        265.0,
+        190.75
+       ]
+      }
+     }
     },
     {
      "do": "actor",
      "id": "rin",
      "kind": "rin",
      "pos": [
-      385,
-      348
+      211,
+      304
+     ],
+     "facing": 1,
+     "scale": 3.9,
+     "weapon": "",
+     "seat_sag": 0.5,
+     "speaker": "rin",
+     "pose": "sit",
+     "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
+     "pose_support": "近側餐椅座面 y=238、x 165～221；雙腳落在廚房地板 y=304。",
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      318,
+      304
      ],
      "facing": -1,
-     "scale": 3.4,
+     "scale": 4.0,
      "weapon": "",
-     "speaker": "rin"
+     "seat_sag": 0.3,
+     "speaker": "old_k",
+     "pose": "sit",
+     "pose_reason": "早飯和凜隔著餐桌坐。",
+     "pose_support": "對面餐椅座面 y=238、x 330～386；雙腳落在廚房地板 y=304。",
+     "layer": 0
     },
     {
      "do": "say",
@@ -1015,11 +1273,41 @@
      "en": "The plaza freight lift goes up to the mezzanine, but the water gauge at the entrance is still red. I'll check the interlock diagram once you're there."
     },
     {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
      "do": "say",
      "speaker": "rin",
      "text": "我先去廣場貨梯，查完診所的報表。",
      "ja": "まず広場の貨物エレベーターへ行って、診療所の報表を調べる。",
      "en": "I'll go to the plaza freight lift and check the clinic's report first."
+    },
+    {
+     "do": "pose",
+     "id": "k",
+     "pose": "idle"
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      470,
+      304
+     ],
+     "time": 1.4,
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
     },
     {
      "do": "say",
@@ -2105,7 +2393,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      392,
+      420,
       302
      ],
      "facing": 1,
@@ -2119,7 +2407,7 @@
      "id": "zhi",
      "kind": "zhi",
      "pos": [
-      584,
+      510,
       276
      ],
      "facing": -1,
@@ -2370,7 +2658,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      392,
+      420,
       302
      ],
      "facing": 1,
@@ -2384,7 +2672,7 @@
      "id": "zhi",
      "kind": "zhi",
      "pos": [
-      584,
+      510,
       276
      ],
      "facing": -1,
@@ -2449,7 +2737,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      392,
+      420,
       302
      ],
      "facing": 1,
@@ -2463,7 +2751,7 @@
      "id": "zhi",
      "kind": "zhi",
      "pos": [
-      584,
+      510,
       276
      ],
      "facing": -1,
@@ -4314,19 +4602,23 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      267,
+      272,
       285
      ],
      "facing": 1,
      "scale": 2.19,
-     "weapon": ""
+     "weapon": "",
+     "seat_sag": 0.75,
+     "pose": "sit",
+     "pose_reason": "林小姐請她先坐一下，凜坐在接待桌前的椅子上等收件章。",
+     "pose_support": "接待椅座面 y=256.6、x 242～275；雙腳落在展示層地面 y=285。"
     },
     {
      "do": "actor",
      "id": "lin",
      "kind": "lin",
      "pos": [
-      351,
+      362,
       285
      ],
      "facing": -1,
@@ -4474,8 +4766,13 @@
      "en": "All three total 480,000. They differ in orientation, sunlight, and quiet. Moving in requires you to see it in person, so I will not ask you to sign today."
     },
     {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
+    },
+    {
      "do": "wait",
-     "time": 0.35
+     "time": 0.5
     },
     {
      "do": "say",
@@ -5496,7 +5793,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      595,
+      580,
       300
      ],
      "facing": -1,
@@ -5701,7 +5998,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      595,
+      580,
       300
      ],
      "facing": -1,
@@ -5780,7 +6077,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      595,
+      580,
       300
      ],
      "facing": -1,
@@ -5876,7 +6173,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      595,
+      580,
       300
      ],
      "facing": -1,
@@ -6017,7 +6314,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      595,
+      580,
       300
      ],
      "facing": -1,
@@ -6133,7 +6430,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      595,
+      580,
       300
      ],
      "facing": -1,
@@ -6234,7 +6531,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      595,
+      580,
       300
      ],
      "facing": -1,
@@ -6303,7 +6600,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      595,
+      580,
       300
      ],
      "facing": -1,
@@ -6360,7 +6657,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      595,
+      580,
       300
      ],
      "facing": -1,
@@ -6450,7 +6747,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      595,
+      580,
       300
      ],
      "facing": -1,
@@ -6534,7 +6831,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      595,
+      580,
       300
      ],
      "facing": -1,
@@ -6651,7 +6948,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      595,
+      580,
       300
      ],
      "facing": -1,
@@ -6754,7 +7051,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      595,
+      580,
       300
      ],
      "facing": -1,
@@ -6823,7 +7120,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      595,
+      580,
       300
      ],
      "facing": -1,
@@ -6894,7 +7191,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      595,
+      580,
       300
      ],
      "facing": -1,
@@ -6984,7 +7281,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      595,
+      580,
       300
      ],
      "facing": -1,
@@ -7020,11 +7317,23 @@
      "do": "move",
      "id": "rin",
      "to": [
-      640,
+      560,
       300
      ],
      "time": 0.8,
      "wait": true
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "lean",
+     "pose_reason": "退開一步，背貼著門邊的實牆，背對玻璃聽完。",
+     "pose_support": "員工門左邊的門框與牆 x 516～545；雙腳在走廊地面 y=300。"
     },
     {
      "do": "say",
@@ -7110,13 +7419,16 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      640,
+      560,
       300
      ],
-     "facing": -1,
+     "facing": 1,
      "scale": 2.95,
      "weapon": "",
      "speaker": "rin",
+     "pose": "lean",
+     "pose_reason": "退開一步，背貼著門邊的實牆，背對玻璃聽完。",
+     "pose_support": "員工門左邊的門框與牆 x 516～545；雙腳在走廊地面 y=300。",
      "ground": 300
     },
     {
@@ -7217,13 +7529,16 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      640,
+      560,
       300
      ],
-     "facing": -1,
+     "facing": 1,
      "scale": 2.95,
      "weapon": "",
      "speaker": "rin",
+     "pose": "lean",
+     "pose_reason": "退開一步，背貼著門邊的實牆，背對玻璃聽完。",
+     "pose_support": "員工門左邊的門框與牆 x 516～545；雙腳在走廊地面 y=300。",
      "ground": 300
     },
     {
@@ -7232,6 +7547,11 @@
      "text": "我收起筆記，從候梯廊回去。",
      "ja": "手帳をしまって、エレベーター前の廊下から戻る。",
      "en": "I put my notes away and head back by the lift corridor."
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
     },
     {
      "do": "face",
@@ -7295,7 +7615,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      595,
+      580,
       300
      ],
      "facing": -1,
@@ -7397,33 +7717,104 @@
       241.9
      ],
      "zoom": 0.8,
-     "fade": 1.0
+     "fade": 1.0,
+     "props": {
+      "kettle": {
+       "pos": [
+        326,
+        190.75
+       ]
+      },
+      "meal_bowl": {
+       "visible": true,
+       "pos": [
+        252.0,
+        190.75
+       ]
+      },
+      "meal_cover": {
+       "visible": true,
+       "pos": [
+        252.0,
+        182.82
+       ]
+      },
+      "kettle_lid": {
+       "angle": 0.22
+      }
+     }
     },
     {
      "do": "actor",
      "id": "k",
      "kind": "old_k",
      "pos": [
-      230,
+      150,
       304
      ],
      "facing": 1,
      "scale": 4.0,
      "weapon": "",
-     "speaker": "old_k"
+     "seat_sag": 0.3,
+     "speaker": "old_k",
+     "layer": 0
     },
     {
      "do": "actor",
      "id": "rin",
      "kind": "rin",
      "pos": [
-      400,
+      575,
       304
      ],
      "facing": -1,
      "scale": 3.9,
      "weapon": "",
-     "speaker": "rin"
+     "seat_sag": 0.5,
+     "speaker": "rin",
+     "layer": 1
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      240,
+      304
+     ],
+     "time": 2.0,
+     "then": "idle"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "time": 0.4,
+     "contact": [
+      64,
+      39
+     ],
+     "angle": 1.38,
+     "space": "stage",
+     "to": [
+      163,
+      196
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "time": 0.5,
+     "contact": [
+      64,
+      39
+     ],
+     "angle": 1.38,
+     "space": "stage",
+     "to": [
+      163,
+      188
+     ]
     },
     {
      "do": "say",
@@ -7433,11 +7824,103 @@
      "en": "You're back. Did you take an umbrella?"
     },
     {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "time": 0.5,
+     "contact": [
+      64,
+      39
+     ],
+     "angle": 1.38,
+     "space": "stage",
+     "to": [
+      163,
+      196
+     ]
+    },
+    {
      "do": "say",
      "speaker": "rin",
      "text": "沒有，貨梯那邊淋了一點。",
      "ja": "ううん、貨物エレベーターのあたりで少し濡れた。",
      "en": "No, I got a little wet near the freight lift."
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "release": true,
+     "time": 0.25
+    },
+    {
+     "do": "move",
+     "id": "k",
+     "to": [
+      335,
+      304
+     ],
+     "time": 1.8,
+     "then": "idle"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.35,
+     "contact": [
+      73,
+      40
+     ],
+     "angle": 0.88,
+     "space": "prop",
+     "prop": "meal_cover",
+     "to": [
+      139,
+      140
+     ]
+    },
+    {
+     "do": "prop_hold",
+     "id": "meal_cover",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      139,
+      140
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.5,
+     "contact": [
+      73,
+      40
+     ],
+     "angle": 1.38,
+     "space": "stage",
+     "to": [
+      228.0,
+      183.39
+     ]
+    },
+    {
+     "do": "prop_release",
+     "id": "meal_cover"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.25
+    },
+    {
+     "do": "face",
+     "id": "k",
+     "dir": -1
     },
     {
      "do": "say",
@@ -7447,15 +7930,142 @@
      "en": "Today's notes. Why is the writing shaking so badly?"
     },
     {
-     "do": "wait",
-     "time": 0.35
-    },
-    {
      "do": "say",
      "speaker": "old_k",
      "text": "紙受潮了，筆寫不太出來。先把飯端出來，別連鍋也算進帳。",
      "ja": "紙が湿気て、ペンがうまく書けない。先にご飯を出して。鍋まで会計に入れないでよ。",
      "en": "The paper got damp and the pen won't write. Bring the food out first, and don't charge me for the pot too."
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      211,
+      304
+     ],
+     "time": 0.9,
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "sit",
+     "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
+     "pose_support": "近側餐椅座面 y=238、x 165～221；雙腳落在廚房地板 y=304。"
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.35,
+     "contact": [
+      73,
+      40
+     ],
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "meal_bowl",
+     "to": [
+      22,
+      42
+     ]
+    },
+    {
+     "do": "prop_hold",
+     "id": "meal_bowl",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      22,
+      42
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.4,
+     "contact": [
+      73,
+      40
+     ],
+     "angle": -0.2,
+     "space": "stage",
+     "to": [
+      239.81,
+      162.67
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.35,
+     "contact": [
+      73,
+      40
+     ],
+     "angle": 0.0,
+     "space": "stage",
+     "to": [
+      245.81,
+      184.67
+     ]
+    },
+    {
+     "do": "prop_release",
+     "id": "meal_bowl"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.25
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "time": 0.35,
+     "contact": [
+      64,
+      39
+     ],
+     "angle": 0.63,
+     "space": "prop",
+     "prop": "kettle_lid",
+     "to": [
+      1380,
+      430
+     ]
+    },
+    {
+     "do": "prop_move",
+     "id": "kettle_lid",
+     "angle": 0,
+     "time": 0.35
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "release": true,
+     "time": 0.25
     },
     {
      "do": "say",
@@ -7472,15 +8082,15 @@
      "en": "The public page doesn't match the nursing form. I have an objection receipt."
     },
     {
-     "do": "wait",
-     "time": 0.35
-    },
-    {
      "do": "say",
      "speaker": "old_k",
      "text": "晴岸也看了？",
      "ja": "晴岸も見た？",
      "en": "Did you see the Far Shore too?"
+    },
+    {
+     "do": "wait",
+     "time": 0.35
     },
     {
      "do": "say",
@@ -7524,33 +8134,62 @@
       241.9
      ],
      "zoom": 0.8,
-     "fade": 0.25
-    },
-    {
-     "do": "actor",
-     "id": "k",
-     "kind": "old_k",
-     "pos": [
-      230,
-      304
-     ],
-     "facing": 1,
-     "scale": 4.0,
-     "weapon": "",
-     "speaker": "old_k"
+     "fade": 0.25,
+     "props": {
+      "kettle": {
+       "pos": [
+        326,
+        190.75
+       ]
+      },
+      "meal_bowl": {
+       "visible": true,
+       "pos": [
+        252.0,
+        190.75
+       ]
+      },
+      "meal_cover": {
+       "visible": true,
+       "pos": [
+        228.0,
+        190.75
+       ]
+      }
+     }
     },
     {
      "do": "actor",
      "id": "rin",
      "kind": "rin",
      "pos": [
-      400,
+      211,
+      304
+     ],
+     "facing": 1,
+     "scale": 3.9,
+     "weapon": "",
+     "seat_sag": 0.5,
+     "speaker": "rin",
+     "pose": "sit",
+     "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
+     "pose_support": "近側餐椅座面 y=238、x 165～221；雙腳落在廚房地板 y=304。",
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      335,
       304
      ],
      "facing": -1,
-     "scale": 3.9,
+     "scale": 4.0,
      "weapon": "",
-     "speaker": "rin"
+     "seat_sag": 0.3,
+     "speaker": "old_k",
+     "layer": 0
     },
     {
      "do": "say",
@@ -7587,33 +8226,62 @@
       241.9
      ],
      "zoom": 0.8,
-     "fade": 0.25
-    },
-    {
-     "do": "actor",
-     "id": "k",
-     "kind": "old_k",
-     "pos": [
-      230,
-      304
-     ],
-     "facing": 1,
-     "scale": 4.0,
-     "weapon": "",
-     "speaker": "old_k"
+     "fade": 0.25,
+     "props": {
+      "kettle": {
+       "pos": [
+        326,
+        190.75
+       ]
+      },
+      "meal_bowl": {
+       "visible": true,
+       "pos": [
+        252.0,
+        190.75
+       ]
+      },
+      "meal_cover": {
+       "visible": true,
+       "pos": [
+        228.0,
+        190.75
+       ]
+      }
+     }
     },
     {
      "do": "actor",
      "id": "rin",
      "kind": "rin",
      "pos": [
-      400,
+      211,
+      304
+     ],
+     "facing": 1,
+     "scale": 3.9,
+     "weapon": "",
+     "seat_sag": 0.5,
+     "speaker": "rin",
+     "pose": "sit",
+     "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
+     "pose_support": "近側餐椅座面 y=238、x 165～221；雙腳落在廚房地板 y=304。",
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      335,
       304
      ],
      "facing": -1,
-     "scale": 3.9,
+     "scale": 4.0,
      "weapon": "",
-     "speaker": "rin"
+     "seat_sag": 0.3,
+     "speaker": "old_k",
+     "layer": 0
     },
     {
      "do": "say",
@@ -7648,33 +8316,110 @@
       241.9
      ],
      "zoom": 0.8,
-     "fade": 0.25
-    },
-    {
-     "do": "actor",
-     "id": "k",
-     "kind": "old_k",
-     "pos": [
-      230,
-      304
-     ],
-     "facing": 1,
-     "scale": 4.0,
-     "weapon": "",
-     "speaker": "old_k"
+     "fade": 0.25,
+     "props": {
+      "kettle": {
+       "pos": [
+        326,
+        190.75
+       ]
+      },
+      "meal_bowl": {
+       "visible": true,
+       "pos": [
+        252.0,
+        190.75
+       ]
+      },
+      "meal_cover": {
+       "visible": true,
+       "pos": [
+        228.0,
+        190.75
+       ]
+      }
+     }
     },
     {
      "do": "actor",
      "id": "rin",
      "kind": "rin",
      "pos": [
-      400,
+      211,
+      304
+     ],
+     "facing": 1,
+     "scale": 3.9,
+     "weapon": "",
+     "seat_sag": 0.5,
+     "speaker": "rin",
+     "pose": "sit",
+     "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
+     "pose_support": "近側餐椅座面 y=238、x 165～221；雙腳落在廚房地板 y=304。",
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      335,
       304
      ],
      "facing": -1,
-     "scale": 3.9,
+     "scale": 4.0,
      "weapon": "",
-     "speaker": "rin"
+     "seat_sag": 0.3,
+     "speaker": "old_k",
+     "layer": 0
+    },
+    {
+     "do": "move",
+     "id": "k",
+     "to": [
+      575,
+      304
+     ],
+     "time": 1.6,
+     "then": "idle",
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "k",
+     "dir": 1
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "time": 0.4,
+     "contact": [
+      64,
+      39
+     ],
+     "angle": 0.88,
+     "space": "stage",
+     "to": [
+      604,
+      180
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "release": true,
+     "time": 0.25
+    },
+    {
+     "do": "face",
+     "id": "k",
+     "dir": -1
     },
     {
      "do": "say",
@@ -7698,8 +8443,25 @@
      "en": "Ask me again when I head out next time."
     },
     {
-     "do": "wait",
-     "time": 0.35
+     "do": "face",
+     "id": "k",
+     "dir": 1
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "time": 0.4,
+     "contact": [
+      64,
+      39
+     ],
+     "angle": 0.88,
+     "space": "stage",
+     "to": [
+      604,
+      180
+     ]
     },
     {
      "do": "say",
@@ -7707,6 +8469,18 @@
      "text": "好，那就等出門的時候再問。飯還熱著，今天先吃吧。",
      "ja": "わかった、出かけるときに聞くね。ごはんまだ温かいよ、食べよう。",
      "en": "Fine, I'll ask when you head out. The food's still warm, so let's eat."
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "release": true,
+     "time": 0.25
+    },
+    {
+     "do": "face",
+     "id": "k",
+     "dir": -1
     }
    ],
    "pose_policy": "supported",
@@ -7736,33 +8510,62 @@
       241.9
      ],
      "zoom": 0.8,
-     "fade": 0.25
-    },
-    {
-     "do": "actor",
-     "id": "k",
-     "kind": "old_k",
-     "pos": [
-      230,
-      304
-     ],
-     "facing": 1,
-     "scale": 4.0,
-     "weapon": "",
-     "speaker": "old_k"
+     "fade": 0.25,
+     "props": {
+      "kettle": {
+       "pos": [
+        326,
+        190.75
+       ]
+      },
+      "meal_bowl": {
+       "visible": true,
+       "pos": [
+        252.0,
+        190.75
+       ]
+      },
+      "meal_cover": {
+       "visible": true,
+       "pos": [
+        228.0,
+        190.75
+       ]
+      }
+     }
     },
     {
      "do": "actor",
      "id": "rin",
      "kind": "rin",
      "pos": [
-      400,
+      211,
+      304
+     ],
+     "facing": 1,
+     "scale": 3.9,
+     "weapon": "",
+     "seat_sag": 0.5,
+     "speaker": "rin",
+     "pose": "sit",
+     "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
+     "pose_support": "近側餐椅座面 y=238、x 165～221；雙腳落在廚房地板 y=304。",
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      575,
       304
      ],
      "facing": -1,
-     "scale": 3.9,
+     "scale": 4.0,
      "weapon": "",
-     "speaker": "rin"
+     "seat_sag": 0.3,
+     "speaker": "old_k",
+     "layer": 0
     },
     {
      "do": "say",
