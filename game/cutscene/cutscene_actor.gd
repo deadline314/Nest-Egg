@@ -7,7 +7,7 @@ extends Node2D
 const STAGE_SHADOW_HALF_WIDTH := 11.0
 const STAGE_SHADOW_LYING := 2.4
 const STAGE_SHADOW_SINK := 4.0
-const POSES: PackedStringArray = ["idle", "walk", "run", "crouch", "aim_up", "block", "dead", "jump", "sit", "lean", "squat", "stoop", "wave", "listen", "rest", "kneel", "low_kneel", "lie", "carried", "half_squat"]
+const POSES: PackedStringArray = ["idle", "walk", "run", "crouch", "aim_up", "block", "dead", "jump", "sit", "lean", "squat", "stoop", "wave", "listen", "rest", "kneel", "low_kneel", "kneel_both", "lie", "carried", "half_squat"]
 const BREATH_PERIOD := 3.2
 
 var actor_id: StringName = &""
@@ -100,6 +100,37 @@ func configure_seat(sag: Variant) -> void:
 		push_error("[CutsceneActor] %s 沒有可校準坐位的 NPC 骨架，沿用原姿勢" % actor_id)
 		return
 	(rig.animator as NpcAnimator).seated_sag = float(sag)
+
+
+## 把指定零件（含同名的姿勢專屬替身）排到 target 這個演員所有零件的前面；target 為 null 時放回原本的圖層。
+## 回傳找不到的零件名稱。零件的 z 是相對於演員的，演員各佔一組（WorldLayers.stage_actor_z）。
+func set_parts_over(names: PackedStringArray, target: CutsceneActor) -> PackedStringArray:
+	var missing := PackedStringArray()
+	if rig == null:
+		return names
+	var chosen: Array[CanvasItem] = []
+	for part_name in names:
+		var found := false
+		for part: CanvasItem in rig.get("_parts"):
+			var base := str(part.name).get_slice("__", 1) if str(part.name).begins_with("Pose_") else str(part.name)
+			if base == part_name:
+				chosen.append(part)
+				found = true
+		if not found:
+			missing.append(part_name)
+	var lowest := 1 << 20
+	for part in chosen:
+		if not part.has_meta(&"layer_z"):
+			part.set_meta(&"layer_z", part.z_index)
+		lowest = mini(lowest, int(part.get_meta(&"layer_z")))
+	for part in chosen:
+		var own := int(part.get_meta(&"layer_z"))
+		if target == null:
+			part.z_index = own
+		else:
+			# 最低的那一片落在對方最上面的零件之上一格，其餘照原本的相對順序往上排
+			part.z_index = target.z_index + WorldLayers.CHARACTER_MAX_Z + 1 - z_index + (own - lowest)
+	return missing
 
 
 func set_pose(new_pose: StringName) -> void:
@@ -293,8 +324,8 @@ func _apply_pose(velocity: Vector2) -> void:
 	_input.waving = false
 	_input.listening = _listen_flag
 	match pose:
-		# 臥、被托抱、半蹲、單膝跪低（膝著地、上身前傾去碰地上的人，NE-507）：NPC 動畫器的姿勢，跟坐、靠同一套切換。
-		&"sit", &"lean", &"rest", &"lie", &"carried", &"half_squat", &"low_kneel":
+		# 臥、被托抱、半蹲、單膝跪低（膝著地、上身前傾去碰地上的人，NE-507）、雙膝跪（兩膝兩腳都著地、腳收在身後，NE-501）：NPC 動畫器的姿勢，跟坐、靠同一套切換。
+		&"sit", &"lean", &"rest", &"lie", &"carried", &"half_squat", &"low_kneel", &"kneel_both":
 			_input.npc_pose = pose
 		# 單膝跪：空手的跪姿（動作資料 crouch.kneel），和持槍的 crouch 分開寫，過場檢查才分得出來。
 		&"kneel":

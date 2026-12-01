@@ -12,7 +12,7 @@ const SAY_BASE := 1.0
 const SAY_PER_CHAR := 0.08
 const FX_KINDS: PackedStringArray = ["shake", "flash", "lightning", "noise", "tint", "rain", "vignette", "lights"]
 const STYLES: PackedStringArray = ["normal", "whisper", "shout", "noise"]
-const SUPPORTED_POSES: PackedStringArray = ["sit", "lean", "squat", "stoop", "crouch", "kneel", "dead", "lie", "carried", "half_squat", "low_kneel"]
+const SUPPORTED_POSES: PackedStringArray = ["sit", "lean", "squat", "stoop", "crouch", "kneel", "dead", "lie", "carried", "half_squat", "low_kneel", "kneel_both"]
 ## 戰鬥用的姿勢：過場不用（NE-503）。凜的 crouch 是持槍單膝跪；過場要撿東西用 stoop、蹲下用 squat。
 const COMBAT_POSES := {"crouch": "持槍單膝跪，撿東西改用 stoop、蹲下改用 squat", "aim_up": "朝上瞄準", "block": "格擋架勢", "jump": "跳躍"}
 
@@ -33,6 +33,7 @@ const STEP_FIELDS: Dictionary = {
 	"prop_hold": ["id", "actor", "hand", "point"],
 	"prop_release": ["id"],
 	"prop_visible": ["id", "visible"],
+	"part_layer": ["id", "parts"],
 	"world_action": ["id"],
 	"say": ["speaker", "text"],
 	"narrate": ["lines"],
@@ -59,9 +60,9 @@ const HEAD_MARGIN := 2.0
 ## 坐在高處腳垂下來約 0.8H；蹲、跪約 0.7H；倒地只剩身體的厚度。沒列的姿勢當成站立。
 ## 畫面會停下來讓觀眾看的步驟：構圖檢查在這些步驟（與場景結束時）進行。
 const SETTLED_STEPS: PackedStringArray = ["say", "wait", "narrate", "choice", "title"]
-const POSE_HEIGHT := {"sit": 0.8, "crouch": 0.7, "squat": 0.7, "stoop": 0.8, "kneel": 0.7, "lean": 0.95, "dead": 0.3, "lie": 0.3, "carried": 0.45, "half_squat": 0.85, "low_kneel": 0.6}
+const POSE_HEIGHT := {"sit": 0.8, "crouch": 0.7, "squat": 0.7, "stoop": 0.8, "kneel": 0.7, "lean": 0.95, "dead": 0.3, "lie": 0.3, "carried": 0.45, "half_squat": 0.85, "low_kneel": 0.6, "kneel_both": 0.6}
 ## 這些步驟需要先有舞台。
-const NEEDS_STAGE: PackedStringArray = ["camera", "actor", "pose", "gesture", "move", "face", "remove", "prop", "reach", "prop_move", "prop_hold", "prop_release", "prop_visible"]
+const NEEDS_STAGE: PackedStringArray = ["camera", "actor", "pose", "gesture", "move", "face", "remove", "prop", "reach", "prop_move", "prop_hold", "prop_release", "prop_visible", "part_layer"]
 
 
 ## 檢查一份動畫場景。speakers 是講者表（Story 的合併結果）。

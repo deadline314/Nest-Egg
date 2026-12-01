@@ -111,6 +111,7 @@ func _init() -> void:
 		"reach": _do_reach,
 		"prop_move": _do_prop_move, "prop_hold": _do_prop_hold,
 		"prop_release": _do_prop_release, "prop_visible": _do_prop_visible,
+		"part_layer": _do_part_layer,
 		"world_action": _do_world_action,
 	}
 
@@ -840,6 +841,22 @@ func _do_pose(step: Dictionary) -> void:
 		actor.set_pose(StringName(str(step.get("pose", "idle"))))
 		if step.has("loop"):
 			actor.set_loop(StringName(str(step.get("loop", ""))), float(step.get("loop_scale", 1.0)))
+
+
+## 兩個人疊在一起的戲（托人、扶人、抓手腕）：整個人一組的圖層不夠時，把指定的零件排到另一個演員前面。
+## {"do": "part_layer", "id": 誰, "parts": [零件名稱], "over": 排到誰前面（空字串＝放回自己那一組）}。零件之間的前後順序不變。
+func _do_part_layer(step: Dictionary) -> void:
+	var actor := _need_actor(step)
+	if actor == null:
+		return
+	var over := StringName(str(step.get("over", "")))
+	var target := _actors.get(over) as CutsceneActor if over != &"" else null
+	if over != &"" and target == null:
+		push_error("[Cutscene] %s: part_layer 的 over 找不到演員 %s" % [_current_where, over])
+		return
+	var missing := actor.set_parts_over(PackedStringArray(step.get("parts", [])), target)
+	if not missing.is_empty():
+		push_error("[Cutscene] %s: %s 沒有零件 %s" % [_current_where, actor.actor_id, ", ".join(missing)])
 
 
 ## 一個手勢或小動作（art/rigs/npc_animations.json 的 gestures）：講話時指一下、聳肩、點頭。不等它做完。
