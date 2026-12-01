@@ -5,7 +5,7 @@ extends "res://tools/readability_check.gd"
 const PROBES := {
 	"ch4_nursing_ward": [["床位", 26, 20], ["收音座", 42, 16], ["備品頂架", 53, 12]],
 	"ch4_factory_roof": [["收訊箱", 28, 20], ["維修平台", 45, 13]],
-	"ch4_factory_approach": [["外門守衛", 50, 20], ["維修架", 55, 14]],
+	"ch4_factory_approach": [["前段路燈", 12, 20], ["中段路燈", 39, 20], ["外門守衛", 50, 20], ["維修架", 55, 14]],
 	"ch4_factory_relay": [["上層走道", 66, 14], ["出口積水", 87, 20]],
 }
 
