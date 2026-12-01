@@ -390,6 +390,8 @@
    "harbor_street__umbrella_stand": "復原館門口的傘架"
   },
   "hideout": {
+   "ch2_medic_transport__loader_body": "帳房裡的裝卸機（第二章 S13 過場舞台：鷺被長臂掃中的那台）",
+   "ch2_medic_transport__vent_window": "帳房牆上的通風窗（第二章 S13 過場舞台）",
    "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
    "common__unsent_dunning_letters": "暗櫃裡的催收單（劇情收藏）"
   },
@@ -490,6 +492,8 @@
   "broadcast_roof__generator_unit": "appliance",
   "broadcast_roof__roof_railing": "barrier",
   "ch2_medic_transport__stretcher": "bed",
+  "ch2_medic_transport__loader_body": "machine",
+  "ch2_medic_transport__vent_window": "wall_decor",
   "clearwater__brochure_rack": "floor_sign",
   "clearwater__plain_wall_clock": "wall_decor",
   "clearwater__rain_sound_machine": "table",

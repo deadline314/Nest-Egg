@@ -642,6 +642,37 @@
     "rail": 0.62,
     "gap": 0.3
    }
+  },
+  {
+   "id": "dark_brick",
+   "tile_world": 48,
+   "grade": {
+    "brightness": 1.0,
+    "saturation": 1.0,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   },
+   "cel": {
+    "kind": "bricks",
+    "pal": {
+     "ink": "#0f0807",
+     "tones": [
+      "#3a1f1a",
+      "#43241e",
+      "#331b17",
+      "#4a2a22"
+     ],
+     "light": "#7d4a3c"
+    },
+    "rows": 12,
+    "per_row": 6
+   },
+   "normal_strength": 8.0
   }
  ]
 }

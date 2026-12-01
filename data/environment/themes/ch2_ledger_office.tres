@@ -12,8 +12,8 @@ script = ExtResource("2_env_zone")
 from_tile = 0
 material = ExtResource("4_concrete")
 facades = Array[ExtResource("6_facade_data")]([ExtResource("5_warehouse")])
-interior = "res://art/environment/materials/hangar_wall_body.png"
-interior_scale = 8
+interior = "res://art/environment/materials/dark_brick_body.png"
+interior_scale = 4
 hole_chance = 0.0
 label = "二樓帳房"
 
@@ -57,4 +57,4 @@ script = ExtResource("1_environment_theme")
 zones = Array[ExtResource("2_env_zone")]([SubResource("Resource_0")])
 backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3")])
 sky = SubResource("Resource_4")
-extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/yong_hideout")
+extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/yong_hideout", "res://data/environment/scene_props/ch2_medic_transport")

@@ -143,7 +143,7 @@ THEMES = {
     'ali_home': ('concrete', ['apartment'], 'brick', 0.0, 'sky_storm', ['ali_kitchen']),
     'loading': ('concrete', ['warehouse', 'shutter_block'], None, 0.22, 'sky_haze', ['dock_warehouse', 'neon_market', 'harbor_street']),
     'ledger_front': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['yong_hideout', 'accounting_lobby', 'anchor_phone_booth']),
-    'ledger_office': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['yong_hideout']),
+    'ledger_office': ('concrete', ['warehouse'], 'dark_brick', 0.0, 'sky_storm', ['yong_hideout', 'ch2_medic_transport']),   # 暗紅磚牆對齊 S13 舞台（NE-462）
     'lounge_front': ('asphalt', ['facility_wall', 'shutter_block'], None, 0.22, 'sky_storm', ['clinic', 'revival_lounge', 'guest_book_room']),
 }
 
@@ -440,6 +440,14 @@ def build_ledger_office():
     a.stand(54, 'ⓜ')
     a.prop('yong_hideout__ledger_cabinet', 53, dx=10)   # 帳櫃（BG-42）：玻璃門後一排排帳冊
     a.prop('yong_hideout__pendant_bulbs', 30, support='ceiling', ceiling_row=6)
+    # 對齊過場舞台（S13，鷺倒下那場，NE-462）：家屬出口前停著那台黃色裝卸機，牆上一扇通風窗；
+    # 小薇的房間是粉紅色的小房間（房裡一盞暖紅燈）；牆是紅磚（主題）。
+    a.prop('ch2_medic_transport__loader_body', 62, y=19)   # 寫明站在地上（頭上是小薇的房間）
+    a.prop('ch2_medic_transport__vent_window', 59, y=14, support='wall')
+    a.map_extra = getattr(a, 'map_extra', {})
+    for (x, y), fixture in {(65, 7): 'led_lantern', (62, 14): 'cage_worklight'}.items():   # 小薇房裡的暖紅燈、裝卸機上方的工作燈
+        a.lamp(x, y)
+        a.map_extra.setdefault('lamp_fixtures', {})[f'{x},{y}'] = fixture
     a.stand(68, 'ⅳ')
     for x in (14, 34, 50):
         a.lamp(x, 7)
