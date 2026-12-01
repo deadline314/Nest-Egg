@@ -65,5 +65,6 @@
     {"id": "gate_hall__guard_booth", "x": 57, "ground": true},
     {"id": "gate_hall__waiting_bench", "x": 61, "ground": true},
     {"id": "gate_hall__camera_mast", "x": 56, "y": 11, "support": "wall"}
-  ]
+  ],
+  "lamp_fixtures": {"12,9": "led_panel", "26,9": "tube_batten", "40,9": "led_panel", "54,9": "tube_batten", "64,9": "led_panel"}
 }

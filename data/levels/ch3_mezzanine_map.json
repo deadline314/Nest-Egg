@@ -74,7 +74,7 @@
       ".............................#",
       ".............................#",
       "=========....................#",
-      ".............................#",
+      "*............................#",
       ".............................#",
       ".........===.................#",
       ".............................#",
@@ -95,5 +95,6 @@
   ],
   "layout_revision": 2,
   "legacy_layout": {"revision": 1, "cell_offset": [0, 16], "cells": {}},
-  "capability_targets": {"57,7": {"ability": "air_jump", "flag": "ledger_disk_obtained"}}
+  "capability_targets": {"57,7": {"ability": "air_jump", "flag": "ledger_disk_obtained"}},
+  "lamp_fixtures": {"46,25": "tube_batten", "50,31": "tube_batten"}
 }

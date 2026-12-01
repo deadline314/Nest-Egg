@@ -2524,7 +2524,7 @@
 		"res://data/levels/ch3_gate_hall.tres": {
 			"layout": "res://data/levels/ch3_gate_hall_map.json",
 			"level_sha256": "a20abe75d519708a5940929d18475f1de828c81731d2218fa35e6d5209b278dd",
-			"layout_sha256": "24ee662270313d391ab2b2d49d7a1a54cf71464fa0f328c3bfeda572834cbf1f",
+			"layout_sha256": "fbd7a1bba67d901ac0f5c4a6c0ca7da0ca7e52d230297b5e3ced8419ec654c95",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_n.png": false,
@@ -2698,7 +2698,7 @@
 		"res://data/levels/ch3_mezzanine.tres": {
 			"layout": "res://data/levels/ch3_mezzanine_map.json",
 			"level_sha256": "3f18fcef6a0ee448b9da348dd4886076548c346379da9b1c6aeded0df0c1e39a",
-			"layout_sha256": "006b2207f7c6a082ea643e91a33dcd52c4ab8a57928122f670cdb5ef2a7ac16d",
+			"layout_sha256": "26b2ae8a5996ba2d07b5a4afdfc96f6e8d725186ffe3c93a73f7f3852164f4f9",
 			"paths": {
 				"res://art/environment/scene_props/mezzanine/mezzanine__pipe_manifold.png": true,
 				"res://art/environment/scene_props/mezzanine/mezzanine__pipe_manifold_n.png": false,
@@ -2768,7 +2768,7 @@
 		"res://data/levels/ch3_office_hall.tres": {
 			"layout": "res://data/levels/ch3_office_hall_map.json",
 			"level_sha256": "c1d480af6d5a5411e87b3d9b8bba4407af704d21ce48017f7996f628a49c3336",
-			"layout_sha256": "ad99295780241ac8fe1aebebd9e651c55400c2aef13e57e3148d5731d8893959",
+			"layout_sha256": "a74c6896cd5ed09e601452f2e47dc9709e0f7365104efadc7a44a26f9aa3eccf",
 			"paths": {
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__petition_box.png": true,
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__petition_box_n.png": false,
@@ -3122,7 +3122,7 @@
 		"res://data/levels/ch3_pump.tres": {
 			"layout": "res://data/levels/ch3_pump_map.json",
 			"level_sha256": "fd342880557ce43f6a49587558447eb90cca2a1c26d02a3169d22b9e5da5fae0",
-			"layout_sha256": "4bc8bbcf56be15deb31a26f9a64529c731d0fb65afeec7e308b94dd76d0fb0df",
+			"layout_sha256": "ab30d2f9ec273079d12fe581096506c8216e900f0c8d054fe403ec770ebbe4c0",
 			"paths": {
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__drain_wheel.png": true,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__drain_wheel_n.png": false,

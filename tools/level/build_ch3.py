@@ -396,8 +396,9 @@ def build_gate_hall():
     a.prop('gate_hall__camera_mast', 56, y=11, support='wall')
     a.stand(58, 'Ⅷ')
     a.stand(68, 'ⅲ')
-    for x in (12, 26, 40, 54, 64):
-        a.lamp(x, 9)
+    # 門禁大廳的天花燈（NE-462）：設施的燈風格有四成是壞的，五盞壞了兩盞、剩下的是昏暗的款式，大廳整片黑。
+    # 大廳是有人值班的地方，燈具寫明（日光燈與燈板），不會是壞的。
+    a.fixed_lamps({(12, 9): 'led_panel', (26, 9): 'tube_batten', (40, 9): 'led_panel', (54, 9): 'tube_batten', (64, 9): 'led_panel'})
     a.zone(0, 'facility')
     a.features = {'loop': '柱後的短上臺（x=43～50）繞到盾架背面', 'landmark': '守門人的櫃檯（x=30）',
                   'secret': 'B6 安全前室的電話亭（x=10）', 'vertical': '大廳與短上臺', 'shortcut': '護理通道外段 SC6（x=58）回夾層'}
@@ -510,8 +511,9 @@ def build_office_hall():
     a.prop('common__ac_service_hatch', 24, y=12, support='wall')
     a.stand(18, 'q', row=13)
     a.stand(24, 'Ⓥ', row=13)   # 維修廊的空調維修口（ST-61）
-    for x in (10, 24, 40, 54):
-        a.lamp(x, 9)
+    # 接待廊的燈（NE-462）：原本有兩盞是保全用的投光燈，斜斜一大片光掃過玻璃牆（泛光太強，接待廊也不會用投光燈）；
+    # 四盞都寫明是天花燈板。
+    a.fixed_lamps({(x, 9): 'led_panel' for x in (10, 24, 40, 54)})
     a.zone(0, 'reception_white')
     a.features = {'landmark': '辦公內門與等候臺（x=28～36）', 'vertical': '迴廊地面與天花板下的空調維修廊兩層',
                   'secret': '維修廊左端的信用點（x=18，從右段的矮台繞上去）', 'loop': '維修廊從右段上去、左端落回取件格旁'}
@@ -561,6 +563,9 @@ def build_pump():
     # 槽壁的兩盞工作燈：水退到低線才亮（劇本第 138 行「下槽照明亮」）；排水前槽裡是水，看不到槽底。
     for x in (53, 57):
         a.prop('sluice_hall__orange_flood_lamp', x, y=37, support='wall', react='sump_work_lamp')
+    # 補光（NE-462）：原本只有上橋上方第 24 列的燈，上橋底下的下槽乾地整片黑。上橋底下左右兩側各掛兩盞籠子工作燈；
+    # 集水槽（第 40～61 欄）上方不放，退水的場面（水位、槽壁的兩盞工作燈）不受影響。
+    a.fixed_lamps({(12, 30): 'cage_worklight', (30, 30): 'cage_worklight', (68, 30): 'cage_worklight', (76, 30): 'cage_worklight'})
     a.features.update(vertical='集水槽底、下槽乾地、乾燥上橋與天花板上的管線廊四層', reward='管線廊上方第 7 列信用點：空中再躍',
                       secret='下槽背面工具櫃的維修備料（x=74，水退到低線後）',
                       shortcut='管線廊左端的維修豎井 ↔ 夾層（貨梯接通後）')
@@ -571,6 +576,11 @@ def build_mezzanine():
     a = kit._v2_area(_build_mezzanine_v1())
     a.put(61, 35, DECOY_RADIO)   # 誘餌收音機與通電纜線（NE-406）：把巡檢引到纜線上
     a.put(63, 35, LIVE_CABLE)
+    # 夾層中段補光（NE-462）：第 46 欄的天花燈是壞燈、第 41～58 欄的照護步道底下照不到，中段整片黑。
+    # 那盞寫明是日光燈（冷白，和劇本的冷白管線一致），步道底下再掛一盞。
+    a.map_extra = getattr(a, 'map_extra', {})
+    a.map_extra.setdefault('lamp_fixtures', {})['46,25'] = 'tube_batten'
+    a.fixed_lamps({(50, 31): 'tube_batten'})
     a.features.update(vertical='維修帶、照護步道與天花板上的豎井廊三層', reward='豎井廊上方第 7 列信用點：空中再躍',
                       loop='貨梯口旁的豎井往上、豎井廊右端下到泵室管線廊，再經外梯或下路回廣場')
     return a
