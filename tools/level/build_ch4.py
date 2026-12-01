@@ -125,7 +125,8 @@ THEMES = {
                          ["abandoned_factory", "factory_office"]),
     "factory_relay": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm", ["abandoned_factory"]),
     "factory_cleaning": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm", ["abandoned_factory", "factory_office"]),
-    "factory_office": ("facility_floor", ["facility_wall"], "facility_panel", 0.0, "sky_storm", ["factory_office", "recording_booth"]),
+    # 舊廠的原帳辦公室（NE-462）：原本是診所的灰色櫃板加青色燈條，看起來像病房；換成上漆的綠色木板牆，對上色彩表的灰綠（#46504a）。
+    "factory_office": ("facility_floor", ["facility_wall"], "kitchen_green_panel", 0.0, "sky_storm", ["factory_office", "recording_booth"]),
     "factory_work": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm", ["abandoned_factory", "factory_office"]),
     "factory_safety": ("steel_plate", ["warehouse"], "facility_panel", 0.0, "sky_storm", ["abandoned_factory", "factory_office"]),
     "factory_loading": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm",
