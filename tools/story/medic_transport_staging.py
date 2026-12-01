@@ -140,7 +140,7 @@ CLOSED_MIDDLE = [54.0, 178.0]
 CLOSED_UPPER = [54.0, 150.0]     # 傘身中段偏上：跪著撿起斜靠的傘時手搆得穩
 CLOSED_LEAN = 0.28
 CLOSED_REST = [521.0, FLOOR]
-CLOSED_DROPPED = [510.0, FLOOR]   # 被打倒時掉下，傘尖著地斜靠在裝卸機前面
+CLOSED_DROPPED = [578.0, FLOOR]   # 被打倒時掉下、彈到擔架尾端外，傘尖著地斜靠在裝卸機前面（撿傘時凜不會被擔架擋住，NE-501）
 CLOSED_DROP_LEAN = 0.3
 # NE-531：開著的破傘只給電話亭與測試用；S13 用收起的那把。
 UMBRELLA_SCALE = 0.198 * SCALE / 2.0
@@ -157,8 +157,12 @@ HEAD_X = 444.0
 LIFT_Y = 266.0                 # 托起：臀部離地約 0.46 公尺（膝高），擔架收起時的床墊在 y≈272
 PORTER_FRONT_X = 438.0         # 跪在頭後、在鷺後面（頭靠在他胸口）：腋下 躺 428～448、坐起 411～479、抬起 419～488
 PORTER_REAR_X = 527.0          # 跪在膝旁、在鷺前面：膝窩 坐起 503～543、抬起 482～540
-RIN_KNEEL_X = 437.0            # 跪在左肩旁、在鷺後面；彎身扶肩：420～458
-RIN_HOVER = [469.0, 262.0]     # 另一手懸在胸口上方
+# 凜雙膝跪在鷺的頭頂外側（頭頂約在 x 435）、面向她，兩膝兩腳都在她身體外面的地上（前膝約 x 429）。
+# 遠側的手搭在她的肩上（從肩後搭上去，畫在她身體後面；可站 423～473），近側的機械手伸到她頭的上方讓她抓住（404～464）；
+# 凜整個人在鷺後面一層，所以鷺的手包在凜的手腕外面（NE-501 重排）。
+RIN_KNEEL_X = 427.0
+RIN_HELD = [460.0, 262.0]      # 被抓住的那隻手（掌心；腕根在左邊約 6，鷺搆得到）：舉在她頭的上方，她的手從肩膀抬起來斜斜伸上去
+TORSO_SHOULDER_FAR = [200.0, 165.0]   # 軀幹貼圖上肩頭的位置（鷺在 505 時約在舞台 462, 276）
 TORSO_ARMPIT = [150.0, 60.0]
 TORSO_ARMPIT_BACK = [136.0, 70.0]
 TORSO_SHOULDER_TOP = [200.0, 50.0]
@@ -304,6 +308,7 @@ REASONS = {
     'carried': ('兩名搬運工用肢體托抱把鷺抬離地面約一個手掌。', '上身由前面那人穿過腋下的雙臂與胸口撐著，膝窩掛在後面那人的手臂上。'),
     'kneel': ('凜在鷺的左肩旁單膝跪下看傷。', '前腳掌與後膝、後腳尖都在地板 y296，不跨過鷺。'),
     'low_kneel': ('單膝跪低、上身前傾，手才碰得到地上的人或擔架。', '前腳掌、後膝與後腳尖都在地板 y296。'),
+    'kneel_both': ('雙膝跪、腳收在身後、上身前傾，照看倒地的人而不跨過她。', '兩膝與兩腳腳尖都在地板 y296。'),
     'squat': ('搬運工蹲低，準備托起或放下傷者。', '兩腳踩實地板 y296。'),
     'half_squat': ('兩人同一拍起身到半蹲，把鷺托離地面。', '兩腳踩實地板 y296，膝蓋彎著承重。'),
     'stoop': ('彎腰拿低處的東西或蓋布。', '兩腳踩實地板 y296。'),
@@ -457,7 +462,7 @@ LEVER_GRIP = LEVER_KNOB
 
 
 def fall_opening():
-    """拍 1～4：拉下斷電桿、長臂反彈掃中她、倒下、熄燈；凜轉身跑過來，在她左肩旁單膝跪下，一手扶肩、一手懸著。"""
+    """拍 1～4：拉下斷電桿、長臂反彈掃中她、倒下、熄燈；凜轉身跑過來，在她頭頂外側雙膝跪下，一手扶肩、一手伸到胸口上方。"""
     return (
         lights('on'),
         *egret_holds_umbrella(EGRET_X),
@@ -482,29 +487,31 @@ def fall_opening():
         prop_to(ARM, angle=ARM_STOWED, time=.35),
         sfx('power_down', -4), lights('flicker', .06), wait(.12), lights('on', .05), wait(.1), lights('off', .25),
         wait(1.4),
-        # 拍 3：凜轉身，跑三步，在鷺的左肩旁（她身後）單膝跪下，身體朝右；鏡頭慢推到兩人的低角度近景
+        # 拍 3：凜轉身，跑三步，在鷺的頭頂外側雙膝跪下，身體朝右；鏡頭慢推到兩人的低角度近景
         pose('rin', 'idle'), dict(do='face', id='rin', dir=1), wait(.25),
         camera(436, 271, 2.05, time=2.8),
-        move('rin', [RIN_KNEEL_X, FLOOR], 1.05, pose='run', then='low_kneel'),
+        move('rin', [RIN_KNEEL_X, FLOOR], 1.05, pose='run', then='kneel_both',
+             reason='跪在倒地的鷺頭頂外側照看她，雙膝著地、腳收在身後，不跨過她。', support='雙膝與腳尖都在帳房地板 y296，在鷺的頭頂左邊。'),
         sfx('step_wood', -10),
-        wait(.75),
-        # 拍 4：一手扶住肩膀（不碰胸口），另一手懸在胸口上方不敢碰
-        reach('rin', 'rin', target_actor='egret', part='torso', to=TORSO_SHOULDER_TOP, time=.6, angle=DOWN),
-        reach('rin', 'rin', hand='back', to=RIN_HOVER, time=.7, angle=0.9),
+        wait(1.3),   # 雙膝跪的過渡約 1 秒：跪穩了再伸手
+        # 拍 4：遠側的手搭在她的肩頭（從肩後搭上去，不碰胸口），近側的手伸到她頭的上方
+        reach('rin', 'rin', hand='back', target_actor='egret', part='torso', to=TORSO_SHOULDER_FAR, time=.6, angle=DOWN),
+        reach('rin', 'rin', to=RIN_HELD, time=.7, angle=0.0),
     )
 
 
 def fall_grip():
-    """拍 5：鷺抓住凜的手腕，輕輕拍兩下（第二句台詞之前）。"""
-    wrist = [37.0, 228.0]
-    pat = [37.0, 212.0]
+    """拍 5：鷺從肩膀抬起前手，抓住凜伸過來的那隻手的手腕，輕輕拍兩下（第二句台詞之前）。"""
+    # 抓在凜近側那隻手的腕根：hand 貼圖的腕關節在 (10, 36)
+    wrist = [14.0, 36.0]
+    pat = [30.0, 30.0]
     return (
-        reach('egret', '', target_actor='rin', part='arm_front_lower', to=wrist, time=.75, angle=-1.2),
+        reach('egret', '', target_actor='rin', part='hand_front', to=wrist, time=.75, angle=-1.6),
         wait(.35),
-        reach('egret', '', target_actor='rin', part='arm_front_lower', to=pat, time=.2, angle=-1.2),
-        reach('egret', '', target_actor='rin', part='arm_front_lower', to=wrist, time=.2, angle=-1.2),
-        reach('egret', '', target_actor='rin', part='arm_front_lower', to=pat, time=.2, angle=-1.2),
-        reach('egret', '', target_actor='rin', part='arm_front_lower', to=wrist, time=.2, angle=-1.2),
+        reach('egret', '', target_actor='rin', part='hand_front', to=pat, time=.2, angle=-1.6),
+        reach('egret', '', target_actor='rin', part='hand_front', to=wrist, time=.2, angle=-1.6),
+        reach('egret', '', target_actor='rin', part='hand_front', to=pat, time=.2, angle=-1.6),
+        reach('egret', '', target_actor='rin', part='hand_front', to=wrist, time=.2, angle=-1.6),
     )
 
 
@@ -512,7 +519,7 @@ def fall_silence():
     """拍 6：鷺的手從凜的手腕上滑下來，落在地上；凜不動。只有雨，停四秒（鏡頭極慢地推近她的臉）。"""
     return (
         reach('egret', '', release=True, time=1.0, wait=False), wait(1.0),
-        reach('rin', 'rin', hand='back', release=True, time=1.4, wait=False),
+        reach('rin', 'rin', release=True, time=1.4, wait=False),
         camera(430, 273, 2.25, time=4.4),
         wait(4.0),
     )
@@ -526,7 +533,7 @@ def fall_clear():
     carry_x = DECK_SIDE_X
     return (
         # 凜放開肩膀，看向門口；鏡頭先拉開，她再站起來
-        reach('rin', 'rin', release=True, time=.5), camera(442, 262, 1.3, time=1.2), wait(.6),
+        reach('rin', 'rin', hand='back', release=True, time=.5), camera(442, 262, 1.3, time=1.2), wait(.6),
         pose('rin', 'idle'), wait(.6),
         # 拍 8：到帳桌拿防水油布，回來從肩蓋到膝（臉露在外）
         move('rin', [TARP_F_POS[0] + 22, FLOOR], 2.1),
@@ -585,6 +592,8 @@ def fall_clear():
         move('porter_front', [PORTER_FRONT_X, FLOOR], 1.1), dict(do='face', id='porter_front', dir=1),
         dict(do='face', id='porter_rear', dir=-1),
         pose('porter_front', 'low_kneel'), pose('porter_rear', 'low_kneel'), wait(1.35),
+        # 他跪在她頭後（在她後面一層），近側的手臂從她的腋下穿過來：這隻手臂要畫在她前面，才看得出是托著
+        dict(do='part_layer', id='porter_front', parts=['arm_front_upper', 'arm_front_lower', 'hand_front'], over='egret'),
         reach('porter_front', 'ch2_greycoat', target_actor='egret', part='torso', to=TORSO_ARMPIT, time=.6, angle=DOWN),
         pose('egret', 'carried'), wait(.5),
         reach('porter_front', 'ch2_greycoat', hand='back', target_actor='egret', part='torso', to=TORSO_ARMPIT_BACK, time=.6, wait=False, angle=DOWN),
@@ -604,6 +613,7 @@ def fall_clear():
         pose('porter_front', 'low_kneel'), pose('porter_rear', 'low_kneel'),
         move('egret', [EGRET_X, EGRET_LOW_Y], 1.3, pose='lie', then='lie'),
         reach('porter_front', 'ch2_greycoat', release=True, time=.45, wait=False), reach('porter_front', 'ch2_greycoat', hand='back', release=True, time=.45, wait=False),
+        dict(do='part_layer', id='porter_front', parts=['arm_front_upper', 'arm_front_lower', 'hand_front'], over=''),
         reach('porter_rear', 'ch2_medic', release=True, time=.45, wait=False), reach('porter_rear', 'ch2_medic', hand='back', release=True, time=.45),
         pose('porter_front', 'idle'), pose('porter_rear', 'idle'), pose('rin', 'idle'), wait(.4),
         # 拍 13：扣上胸前、骨盆兩條綁帶，裝備袋掛在側邊；凜從裝卸機旁拿起鷺的傘，看了一眼斷掉的傘骨
@@ -618,9 +628,9 @@ def fall_clear():
         reach('rin', 'rin', to=[CLOSED_DROPPED[0] + 2.0, 232.0], time=1.0, wait=False, angle=1.2),
         pose('rin', 'idle'), wait(1.2),
         # 拍 14：後面那人走過來，凜把傘舉到胸前遞過去（台詞在這裡）
-        move('porter_rear', [CLOSED_DROPPED[0] + 6.0, FLOOR], .8), dict(do='face', id='porter_rear', dir=-1),
+        move('porter_rear', [CLOSED_DROPPED[0] + 18.0, FLOOR], .8), dict(do='face', id='porter_rear', dir=-1),
         dict(do='face', id='rin', dir=1),
-        reach('rin', 'rin', to=[CLOSED_DROPPED[0] + 2.0, 216.0], time=.5, angle=-1.3),
+        reach('rin', 'rin', to=[CLOSED_DROPPED[0] + 12.0, 216.0], time=.5, angle=-1.3),
     )
 
 
