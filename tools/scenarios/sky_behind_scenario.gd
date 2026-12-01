@@ -51,7 +51,7 @@ func run() -> void:
 	for spawn in layout.spawns:
 		if spawn["resource"] is EnemyData:
 			enemy_x.append((spawn["position"] as Vector2).x)
-	var placements := NearForeground.plan(rows, level.surface_y_at, enemy_x, tile, AREA, layout.ground_y)
+	var placements := NearForeground.plan(rows, level.surface_y_at, enemy_x, tile, AREA, layout.ground_y, layout.stand_heights)
 	var hanging := 0
 	for entry in placements:
 		var info: Variant = NearForeground.library().get(entry["id"])

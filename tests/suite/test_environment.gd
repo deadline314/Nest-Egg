@@ -2350,7 +2350,7 @@ func _test_near_foreground() -> void:
 		for spawn in layout.spawns:
 			if spawn["resource"] is EnemyData:
 				enemy_x.append((spawn["position"] as Vector2).x)
-		var placements := NearForeground.plan(rows, surface, enemy_x, float(layout.tile_size), level_data.id, layout.ground_y)
+		var placements := NearForeground.plan(rows, surface, enemy_x, float(layout.tile_size), level_data.id, layout.ground_y, layout.stand_heights)
 		check(not placements.is_empty(), "%s places some near foreground" % level_data.id)
 		checked += 1
 		# BG-71：擺的東西合位置——高架段（走道比地面高很多、底下是空的）只有橋面下的結構與矮樁，有地面的外緣才有欄杆與花台邊。
@@ -2379,6 +2379,17 @@ func _test_near_foreground() -> void:
 				check(rect.position.y >= floor_low - limit - 0.01, "%s %s at x=%.0f stays below calf height (top %.0f, floor %.0f, limit %.0f)" % [level_data.id, entry["id"], rect.position.x, rect.position.y, floor_low, limit])
 			else:
 				check(not combat and rect.end.y <= floor_low - NearForeground.HEAD_CLEAR + 0.01, "%s %s at x=%.0f hangs above head height outside combat (bottom %.0f, floor %.0f)" % [level_data.id, entry["id"], rect.position.x, rect.end.y, floor_low])
+			# NE-462／NE-550：不只最上面那條走道——每一個站位（下層地面、橋面底下）的頭部高度都不能有近前景；
+			# 底座自己站的那條走道可以露出小腿高。
+			var own := float(surface.call(rect.position.x + 1.0)) if entry["anchor"] == "bottom" else INF
+			var hit := ""
+			var probe_x := rect.position.x
+			while probe_x <= rect.end.x and hit.is_empty():
+				for feet: float in layout.stand_heights(probe_x):
+					if absf(feet - own) > NearForeground.FLAT_TOLERANCE and rect.position.y < feet and rect.end.y > feet - NearForeground.HEAD_CLEAR:
+						hit = "feet %.0f at x=%.0f" % [feet, probe_x]
+				probe_x += layout.tile_size * 0.5
+			check(hit.is_empty(), "%s %s (%s) stays out of every standing spot's head height (%s)" % [level_data.id, entry["id"], rect, hit])
 	check(checked >= 2, "at least two areas use the near foreground (%d)" % checked)
 	var glass_layout := LevelBuilder.parse(load("res://data/levels/ch3_glass_edge.tres") as LevelData)
 	var glass := NearForeground.plan((load("res://data/levels/ch3_glass_edge.tres") as LevelData).load_layout_value("near_foreground"),

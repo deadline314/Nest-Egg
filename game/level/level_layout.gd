@@ -66,6 +66,19 @@ func cell_to_feet(x: int, y: int) -> Vector2:
 	return Vector2((x + 0.5) * tile_size, (y + 1) * tile_size)
 
 
+## 這一欄（世界座標 x）所有站得住的地方：上面一格是空的實心或平台，回傳腳底的 y（像素）。
+## 近前景用它避開每一個站位的頭部高度（NE-462）。
+func stand_heights(x: float) -> PackedFloat32Array:
+	var col := clampi(int(x / tile_size), 0, maxi(0, width - 1))
+	var result := PackedFloat32Array()
+	for y in range(1, height):
+		var c := cell(col, y)
+		var above := cell(col, y - 1)
+		if (c == "#" or c == "=") and above != "#" and above != "=":
+			result.append(float(y * tile_size))
+	return result
+
+
 ## 從格子 (x, y) 往下找到的第一個地表（實心或平台）的像素高度；沒有則為 INF。
 func floor_below(x: int, y: int) -> float:
 	for yy in range(maxi(0, y), height):

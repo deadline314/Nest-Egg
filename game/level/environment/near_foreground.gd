@@ -12,6 +12,9 @@ extends Node2D
 ##
 ## 判讀優先：走道那排最多只露出小腿高（CALF_RISE），戰鬥範圍（敵人出生點附近）更矮；垂掛物的底邊離下面最高的走道
 ## 至少 HEAD_CLEAR，戰鬥範圍不放。放不下就略過那一件。規則集中在 plan()，遊戲與自動檢查用同一份。
+## 每一欄所有站得住的地方（地面、下層走道、高架橋面底下的地面）都算（NE-462、NE-550 遮擋檢查）：
+## 畫在角色前面的東西不能進到任何一個站位的頭部高度（站位往上 HEAD_CLEAR 以內）；橋面下的鋼樑往下伸太長時截短，
+## 截到放不下就不畫（橋面上的矮樁照舊），只留腳邊高度。
 ## 貼圖零件比走道捲動得略快（DRIFT，最多 MAX_DRIFT 像素）；連續的底座固定在走道邊上（跟著走道，不越過階梯的邊）。
 ## 垂掛物被風吹、被經過的角色帶動，「減少動態」或低畫質時靜止；三個畫質都畫（它是構圖不是特效）。靜止時只有鏡頭移動才更新位置。
 
@@ -35,6 +38,8 @@ const FLAT_TOLERANCE := 2.0
 const DECK_RISE := 48.0
 ## 底座最短多長才畫。
 const MIN_STRIP := 24.0
+## 橋面下的結構截短後至少要剩多高才畫（一道鋼樑的厚度加一點托架）。
+const MIN_UNDERHANG := 10.0
 ## 邊緣光的寬度（遊戲像素）與預設強度（有主光／沒有主光）。
 const RIM_WIDTH := 1.0
 const RIM_KEYED := 0.45
@@ -71,7 +76,9 @@ static func library() -> Dictionary:
 ## 依資料排出每一件的位置（不建立節點）。貼圖零件：{id, anchor, rect, texture, region, flip_v, sway, rim_all}；
 ## 底座：{id, anchor: "bottom", strip: true, rect, seed}。surface_y(x) 回傳 x 處最高可走地面的 y；ground_y 是區域的地面高度
 ## （用來分出高架段）；enemy_x 是敵人出生點；where 用在錯誤訊息。不合規則的擺放直接略過；資料本身壞掉才記錯誤。
-static func plan(rows: Variant, surface_y: Callable, enemy_x: PackedFloat32Array, tile_size: float, where: String, ground_y := INF) -> Array[Dictionary]:
+## stands：stands.call(x) 回傳那一欄所有站得住的地方（腳底的 y，PackedFloat32Array）；沒給時只看 surface_y 那一條走道。
+static func plan(rows: Variant, surface_y: Callable, enemy_x: PackedFloat32Array, tile_size: float, where: String, ground_y := INF,
+		stands := Callable()) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	if rows == null:
 		return result
@@ -104,7 +111,7 @@ static func plan(rows: Variant, surface_y: Callable, enemy_x: PackedFloat32Array
 		var from := float(spec.get("from", 0)) * tile_size
 		var to := float(spec.get("to", 0)) * tile_size
 		if anchor == "bottom" and not (ground_base.is_empty() and deck_base.is_empty()):
-			_plan_strips(result, ground_base, deck_base, from, to, surface_y, enemy_x, tile_size, ground_y, float(spec.get("rise", CALF_RISE)), where, index)
+			_plan_strips(result, ground_base, deck_base, from, to, surface_y, enemy_x, tile_size, ground_y, float(spec.get("rise", CALF_RISE)), where, index, stands)
 		if ground_pieces.is_empty() and deck_pieces.is_empty():
 			continue
 		var rng := RandomNumberGenerator.new()
@@ -155,6 +162,10 @@ static func plan(rows: Variant, surface_y: Callable, enemy_x: PackedFloat32Array
 					x += maxf(tile_size, advance)
 					continue
 				rect = Rect2(x, span_low - above, width, height)
+				# 底下還有別的站位（下層走道、橋面）時，垂掛物也不能進到那裡的頭部高度。
+				if _over_heads(rect, stands, tile_size):
+					x += maxf(tile_size, advance)
+					continue
 			result.append({"id": id, "anchor": anchor, "rect": rect, "texture": info["texture"], "region": info["region"],
 				"flip_v": info["flip_v"], "sway": info["sway"], "rim_all": info["rim_all"]})
 			# 間隔可以是負的：相鄰的物件互相壓住一點，連成一段。
@@ -164,7 +175,8 @@ static func plan(rows: Variant, surface_y: Callable, enemy_x: PackedFloat32Array
 
 ## 連續的底座：沿著走道把「平、同一種地形（地面或高架）、同一種戰鬥狀態」的一段畫成一條。
 static func _plan_strips(result: Array[Dictionary], ground_base: Array[String], deck_base: Array[String], from: float, to: float,
-		surface_y: Callable, enemy_x: PackedFloat32Array, tile_size: float, ground_y: float, row_rise: float, where: String, index: int) -> void:
+		surface_y: Callable, enemy_x: PackedFloat32Array, tile_size: float, ground_y: float, row_rise: float, where: String, index: int,
+		stands := Callable()) -> void:
 	var step := tile_size * 0.5
 	var start := from
 	var start_y := float(surface_y.call(from))
@@ -183,6 +195,12 @@ static func _plan_strips(result: Array[Dictionary], ground_base: Array[String], 
 					var info := library()[id] as Dictionary
 					var rise := minf(minf(float(info.get("rise", 8)), row_rise), COMBAT_RISE if start_combat else CALF_RISE)
 					var depth := float(info.get("depth", 12))
+					# 橋面下伸出去的部分不能進到底下站位的頭部高度：截短，短到剩不下一條就不畫這一件。
+					var lowest := _head_line_below(start, end, start_y, stands, tile_size)
+					if start_y + depth > lowest:
+						depth = lowest - start_y
+						if rise + depth < MIN_UNDERHANG:
+							continue
 					result.append({"id": id, "anchor": "bottom", "strip": true, "seed": hash("%s:%d:%d" % [where, index, int(start)]),
 						"rect": Rect2(start, start_y - rise, end - start, rise + depth)})
 			start = x
@@ -190,6 +208,33 @@ static func _plan_strips(result: Array[Dictionary], ground_base: Array[String], 
 			start_deck = deck
 			start_combat = combat
 		x += step
+
+
+## rect 有沒有進到它底下或範圍內任何一個站位的頭部高度（站位往上 HEAD_CLEAR 以內）。
+static func _over_heads(rect: Rect2, stands: Callable, tile_size: float) -> bool:
+	if not stands.is_valid():
+		return false
+	var probe := rect.position.x - MAX_DRIFT
+	while probe <= rect.end.x + MAX_DRIFT:
+		for feet: float in stands.call(probe):
+			if rect.position.y < feet and rect.end.y > feet - HEAD_CLEAR:
+				return true
+		probe += tile_size * 0.5
+	return false
+
+
+## from～to 之間、比 deck_y 低的站位裡，最高的那一條頭頂線（腳底往上 HEAD_CLEAR）；沒有時是 INF。
+static func _head_line_below(from: float, to: float, deck_y: float, stands: Callable, tile_size: float) -> float:
+	var line := INF
+	if not stands.is_valid():
+		return line
+	var probe := from
+	while probe <= to:
+		for feet: float in stands.call(probe):
+			if feet > deck_y + 1.0:
+				line = minf(line, feet - HEAD_CLEAR)
+		probe += tile_size * 0.5
+	return line
 
 
 static func _usable(ids: Variant, anchor: String, strips: bool, label: String) -> Array[String]:
@@ -451,7 +496,7 @@ class _Strip:
 		var x := rng.randf_range(10.0, 30.0)
 		var last := 0.0
 		while x < size.x - 6.0:
-			var drop := rng.randf_range(12.0, 18.0)
+			var drop := minf(rng.randf_range(12.0, 18.0), maxf(0.0, size.y - beam))
 			draw_colored_polygon(PackedVector2Array([Vector2(x - 6.0, beam), Vector2(x + 6.0, beam), Vector2(x + 1.5, beam + drop), Vector2(x - 1.5, beam + drop)]), fill)
 			if rng.randf() < 0.7:
 				_cable(Vector2(last, beam + 2.0), Vector2(x, beam + 2.0), rng.randf_range(8.0, minf(22.0, size.y - beam - 2.0)))
