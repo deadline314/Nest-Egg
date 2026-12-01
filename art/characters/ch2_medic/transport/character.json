@@ -113,6 +113,18 @@
         45.45
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "neck_fill": {
+      "file": "parts/neck_fill.png",
+      "size": [
+        182,
+        327
+      ],
+      "pivot": [
+        101.17,
+        325.57
+      ],
+      "note": "tools/joint_backing_plate.py：頸後墊底（彎腰時頭與衣領之間不露縫）"
     }
   },
   "parts": [
@@ -163,6 +175,12 @@
       "name": "pelvis",
       "texture": "pelvis",
       "bone": "hip",
+      "z": 0
+    },
+    {
+      "name": "neck_fill",
+      "texture": "neck_fill",
+      "bone": "chest",
       "z": 0
     },
     {

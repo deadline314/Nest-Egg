@@ -151,7 +151,7 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 		pose[key] = float(pose.get(key, 0.0)) + float(_base_now[key])
 	# 這個姿勢的遠側手臂只是垂著（上臂、前臂都接近垂直）：改用這副骨架量出來的藏手角度，手才不會從髖前緣探出來（NE-222）。
 	var still := input.npc_pose == &"rest" or bool(_entry(data, "poses", str(input.npc_pose), "stand").get("still", false))
-	if not still and _far_arm_tuck.is_finite() and absf(float(pose.get(&"arm_back_upper", 1.0))) < FAR_ARM_HANGING and absf(float(pose.get(&"arm_back_lower", 1.0))) < FAR_ARM_HANGING:
+	if _far_arm_tuck.is_finite() and absf(float(pose.get(&"arm_back_upper", 1.0))) < FAR_ARM_HANGING and absf(float(pose.get(&"arm_back_lower", 1.0))) < FAR_ARM_HANGING:
 		pose[&"arm_back_upper"] = _far_arm_tuck.x
 		pose[&"arm_back_lower"] = _far_arm_tuck.y
 	var resting := still

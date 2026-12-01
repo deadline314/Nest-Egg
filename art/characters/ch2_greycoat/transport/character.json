@@ -113,6 +113,54 @@
         41.87
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "neck_fill": {
+      "file": "../parts/neck_fill.png",
+      "size": [
+        173,
+        351
+      ],
+      "pivot": [
+        95.11,
+        349.86
+      ],
+      "note": "tools/joint_backing_plate.py：頸後墊底（彎腰時頭與衣領之間不露縫）"
+    },
+    "pelvis_coat": {
+      "file": "parts/pelvis_coat.png",
+      "size": [
+        286,
+        381
+      ],
+      "pivot": [
+        124.0,
+        131.0
+      ],
+      "note": "tools/coat_drape_parts.py：跪低、半蹲時長外套下擺改掛在髖上（隨重力垂下），腿換成褲管"
+    },
+    "leg_upper_trouser": {
+      "file": "parts/leg_upper_trouser.png",
+      "size": [
+        271,
+        390
+      ],
+      "pivot": [
+        109.03,
+        98.19
+      ],
+      "note": "tools/coat_drape_parts.py：跪低、半蹲時長外套下擺改掛在髖上（隨重力垂下），腿換成褲管"
+    },
+    "leg_lower_trouser": {
+      "file": "parts/leg_lower_trouser.png",
+      "size": [
+        267,
+        323
+      ],
+      "pivot": [
+        106.51,
+        10.64
+      ],
+      "note": "tools/coat_drape_parts.py：跪低、半蹲時長外套下擺改掛在髖上（隨重力垂下），腿換成褲管"
     }
   },
   "parts": [
@@ -166,6 +214,12 @@
       "z": 0
     },
     {
+      "name": "neck_fill",
+      "texture": "neck_fill",
+      "bone": "chest",
+      "z": 0
+    },
+    {
       "name": "torso",
       "texture": "torso",
       "bone": "chest",
@@ -214,5 +268,75 @@
       "bone": "hand_front",
       "z": 10
     }
-  ]
+  ],
+  "pose_parts": {
+    "low_kneel": {
+      "parts": [
+        {
+          "slot": "pelvis",
+          "texture": "pelvis_coat",
+          "bone": "hip",
+          "z": 0
+        },
+        {
+          "slot": "leg_front_upper",
+          "texture": "leg_upper_trouser",
+          "bone": "leg_front_upper",
+          "z": -1
+        },
+        {
+          "slot": "leg_back_upper",
+          "texture": "leg_upper_trouser",
+          "bone": "leg_back_upper",
+          "z": -5
+        },
+        {
+          "slot": "leg_front_lower",
+          "texture": "leg_lower_trouser",
+          "bone": "leg_front_lower",
+          "z": 3
+        },
+        {
+          "slot": "leg_back_lower",
+          "texture": "leg_lower_trouser",
+          "bone": "leg_back_lower",
+          "z": -5
+        }
+      ]
+    },
+    "half_squat": {
+      "parts": [
+        {
+          "slot": "pelvis",
+          "texture": "pelvis_coat",
+          "bone": "hip",
+          "z": 0
+        },
+        {
+          "slot": "leg_front_upper",
+          "texture": "leg_upper_trouser",
+          "bone": "leg_front_upper",
+          "z": -1
+        },
+        {
+          "slot": "leg_back_upper",
+          "texture": "leg_upper_trouser",
+          "bone": "leg_back_upper",
+          "z": -5
+        },
+        {
+          "slot": "leg_front_lower",
+          "texture": "leg_lower_trouser",
+          "bone": "leg_front_lower",
+          "z": 3
+        },
+        {
+          "slot": "leg_back_lower",
+          "texture": "leg_lower_trouser",
+          "bone": "leg_back_lower",
+          "z": -5
+        }
+      ]
+    }
+  }
 }
