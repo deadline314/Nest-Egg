@@ -1,0 +1,117 @@
+{
+ "_說明": "第四章廠房屋頂自己的背景（NE-462 室外背景，照公眾攤道的四步）：舊工業區的陰雨夜，四周是別的廠房與屋頂。qwen_scenes.py --pipeline factory_roof_scene 生成，scene_facade.py --pipeline factory_roof_scene 轉成立面模組。",
+ "styles": {
+  "factory_roof": "Anime cel-shaded background painting in the style of Studio Trigger's Cyberpunk Edgerunners: flat colour areas, clean ink outlines, hard-edged two-tone cel shading, seen perfectly straight from the front like a flat theatre flat, no perspective, no vanishing point, a completely deserted place where nobody is present, an overcast rainy night in an old industrial district, wet surfaces, muted local colours (rust brown, oxidised green, soot grey, faded red brick) lit by a few warm sodium lamps and a handful of lit windows."
+ },
+ "facade_recede": {
+  "brightness": 1.45,
+  "saturation": 0.8,
+  "contrast": 0.85
+ },
+ "facade_glow": "window",
+ "images": [
+  {
+   "id": "factory_roof_g0",
+   "kind": "scene",
+   "style": "factory_roof",
+   "seed": 46501,
+   "gen": [
+    1280,
+    800
+   ],
+   "px": [
+    384,
+    240
+   ],
+   "out": "assets_src/work/factory_roof_scene/factory_roof_g0.webp",
+   "facade_png": "art/environment/facades/factory_roof_g0.png",
+   "prompt": "The ground floor of an old factory shed filling the whole frame edge to edge, seen perfectly flat from the front, the wall continues above the top edge with no roof, no gable and no sky visible: a big closed rusty sliding freight door taking the middle, a small warm caged lamp above it, rusty green corrugated steel panels on both sides, a stack of old pallets at the left, oil stains, rain streaks, the bottom edge is the wet concrete roof deck line."
+  },
+  {
+   "id": "factory_roof_g1",
+   "kind": "scene",
+   "style": "factory_roof",
+   "seed": 46502,
+   "gen": [
+    1280,
+    800
+   ],
+   "px": [
+    384,
+    240
+   ],
+   "out": "assets_src/work/factory_roof_scene/factory_roof_g1.webp",
+   "facade_png": "art/environment/facades/factory_roof_g1.png",
+   "prompt": "The base of an old factory building seen across a rooftop filling the whole frame edge to edge, the bottom edge is the wet concrete roof deck line. rusty corrugated steel wall panels, a large round ventilation fan housing, a thick bundle of pipes running horizontally with valves, a puddle reflecting a warm lamp."
+  },
+  {
+   "id": "factory_roof_g2",
+   "kind": "scene",
+   "style": "factory_roof",
+   "seed": 46503,
+   "gen": [
+    1280,
+    800
+   ],
+   "px": [
+    384,
+    240
+   ],
+   "out": "assets_src/work/factory_roof_scene/factory_roof_g2.webp",
+   "facade_png": "art/environment/facades/factory_roof_g2.png",
+   "prompt": "The ground floor of an old brick factory hall filling the whole frame edge to edge, seen perfectly flat from the front, the wall continues above the top edge with no roof, no cornice and no sky visible: soot-stained red brick, the lower half of two tall arched windows with broken panes, one dimly lit warm from inside, an iron fire door between them, a rusty drain pipe, the bottom edge is the wet concrete roof deck line."
+  },
+  {
+   "id": "factory_roof_b0",
+   "kind": "scene",
+   "style": "factory_roof",
+   "seed": 46504,
+   "gen": [
+    1280,
+    640
+   ],
+   "px": [
+    384,
+    192
+   ],
+   "out": "assets_src/work/factory_roof_scene/factory_roof_b0.webp",
+   "facade_png": "art/environment/facades/factory_roof_b0.png",
+   "prompt": "A tight close crop from the middle of an old factory building's upper wall, the wall fills every pixel of the frame from edge to edge with no sky, no roof, no ground and no building outline visible, seen perfectly flat from the front: rusty corrugated steel panels in faded green and rust brown, a long row of small square clerestory windows across the middle, two of them lit warm yellow, plain unmarked panels, rain running down, proportions two wide to one tall."
+  },
+  {
+   "id": "factory_roof_b1",
+   "kind": "scene",
+   "style": "factory_roof",
+   "seed": 46505,
+   "gen": [
+    1280,
+    640
+   ],
+   "px": [
+    384,
+    192
+   ],
+   "out": "assets_src/work/factory_roof_scene/factory_roof_b1.webp",
+   "facade_png": "art/environment/facades/factory_roof_b1.png",
+   "prompt": "A tight close crop from the middle of an old factory building's upper wall, the wall fills every pixel of the frame from edge to edge with no sky, no roof, no ground and no building outline visible, seen perfectly flat from the front: soot-stained red brick with a steel caged ladder climbing up, a thick vertical pipe, one small square window lit warm, metal brackets and cables, proportions two wide to one tall."
+  },
+  {
+   "id": "factory_roof_cap0",
+   "kind": "scene",
+   "style": "factory_roof",
+   "seed": 46506,
+   "gen": [
+    1536,
+    192
+   ],
+   "px": [
+    384,
+    48
+   ],
+   "out": "assets_src/work/factory_roof_scene/factory_roof_cap0.webp",
+   "facade_png": "art/environment/facades/factory_roof_cap0.png",
+   "prompt": "The top edge of an old factory wall filling the whole frame edge to edge, seen flat from the front: a low soot-stained brick parapet with a rusty sheet-metal gutter, a short brick chimney stub and a small rusty water tank, overcast night sky above, proportions eight wide to one tall."
+  }
+ ],
+ "_說明_recede": "夜景生成圖本身就暗（平均亮度約 30），照市集的 0.72 會壓到全黑；提亮到比共用的倉庫立面（約 42）低一點，仍在角色後面一階。"
+}
