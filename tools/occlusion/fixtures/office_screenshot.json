@@ -1,0 +1,51 @@
+{
+ "_說明": "負控制（NE-550）：使用者 2026-12-01 截圖的那一格——第三章辦公接待廊，舞台資料用 9dea3591a 之前（f15bebc3f）的版本。凜站在玻璃隔間結束的立柱與門板交界、面向門，葉在玻璃後面；凜的位置與朝向量自截圖（和過場倍率的同一鏡頭比對：門牌與門把同尺寸）。遮擋檢查必須判這一格不通過。",
+ "mode": "animated",
+ "steps": [
+  {
+   "do": "scene",
+   "id": "ch3_office_hall",
+   "pos": [
+    399,
+    254
+   ],
+   "zoom": 1.05,
+   "fade": 0.0
+  },
+  {
+   "do": "actor",
+   "id": "ye",
+   "kind": "ye",
+   "pos": [
+    360,
+    285
+   ],
+   "facing": -1,
+   "scale": 2.4,
+   "weapon": "",
+   "ground": 285
+  },
+  {
+   "do": "actor",
+   "id": "rin",
+   "kind": "rin",
+   "pos": [
+    524,
+    300
+   ],
+   "facing": 1,
+   "scale": 2.95,
+   "weapon": "",
+   "ground": 300
+  },
+  {
+   "do": "say",
+   "speaker": "rin",
+   "text": "我知道，我先聽完再說。"
+  }
+ ],
+ "stage_override": {
+  "id": "ch3_office_hall",
+  "file": "res://tools/occlusion/fixtures/stage_ch3_office_hall_f15bebc3f.json"
+ }
+}
