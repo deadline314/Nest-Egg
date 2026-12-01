@@ -113,5 +113,8 @@
    "prompt": "The top edge of an old factory wall filling the whole frame edge to edge, seen flat from the front: a low soot-stained brick parapet with a rusty sheet-metal gutter, a short brick chimney stub and a small rusty water tank, overcast night sky above, proportions eight wide to one tall."
   }
  ],
- "_說明_recede": "夜景生成圖本身就暗（平均亮度約 30），照市集的 0.72 會壓到全黑；提亮到比共用的倉庫立面（約 42）低一點，仍在角色後面一階。"
+ "_說明_recede": "夜景生成圖本身就暗（平均亮度約 30），照市集的 0.72 會壓到全黑；提亮到比共用的倉庫立面（約 42）低一點，仍在角色後面一階。",
+ "facade_variants": {
+  "off": 0.6
+ }
 }

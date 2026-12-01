@@ -348,7 +348,7 @@ def _factory_approach():
     area.lamp(61, 9)
     area.backdrop = [layer for layer in kit.BACKDROP if layer[0] != "near_foreground"]   # 和屋頂一樣不要近處的電線桿剪影
     # 廠外的立面給一層冷色的環境光（只乘在立面上）：整排廠房的輪廓在整個寬度讀得出來，比屋頂暗一階；不加燈、燈不加亮。
-    area.facade_ambient = (0.7, 0.82, 1.0, 1.55)
+    area.facade_ambient = (0.7, 0.82, 1.0, 1.66)
     area.features = {"landmark": "外門班表與沿牆升高的維修架。", "loop": "裝卸帶的上層可返回外廊。"}
     return area
 

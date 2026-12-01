@@ -93,6 +93,8 @@ var _art: Sprite2D
 var _glow: Sprite2D
 ## 供電門檻：供電低於它時這盞燈熄滅（讓停電時各盞燈依序熄滅）。
 var _power_threshold := randf_range(0.1, 0.95)
+## 劇情旗標（NE-462）：有寫時，這個旗標成立前燈是熄的，成立的那一刻亮起來（例如打電話時亭子裡的燈）。
+var lit_flag: StringName = &""
 var _gate := 1.0
 var _pattern := PackedFloat32Array()
 var _pattern_offset := 0
@@ -399,6 +401,8 @@ func light_at(point: Vector2) -> float:
 func _process(delta: float) -> void:
 	_time += delta
 	var gate := LightKit.power_gate(LightKit.lamp_power, _power_threshold)
+	if lit_flag != &"" and not GameState.has_flag(lit_flag):
+		gate = 0.0
 	if not is_equal_approx(gate, _gate):
 		_gate = gate
 		_light.enabled = gate > 0.0

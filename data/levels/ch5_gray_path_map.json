@@ -58,5 +58,6 @@
     {"id": "basement__notebook_desk", "x": 32, "ground": true},
     {"id": "basement__kerosene_heater", "x": 35, "ground": true},
     {"id": "dock_warehouse__bridge_lever", "x": 46, "y": 17, "support": "wall"}
-  ]
+  ],
+  "lamp_fixtures": {"32,11": {"fixture": "tin_shade_bulb", "glow": 0.5, "energy": 1.0, "color": "#ffc070"}, "47,11": {"fixture": "cage_worklight", "glow": 0.5, "energy": 1.0, "color": "#e6dccb"}}
 }

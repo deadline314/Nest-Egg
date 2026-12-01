@@ -707,6 +707,7 @@ func _spawn_static_entities() -> void:
 				lamp.glow_scale = float(placed_spec["glow"])
 				lamp.use_fixture(placed_spec["id"], _lamp_supports(lamp, _scenery_walls))
 				lamp.dead = false
+				lamp.lit_flag = placed_spec["flag"]
 		else:
 			lamp.color = [Palette.CYAN, Palette.MAGENTA, Palette.NEON_YELLOW][i % 3]
 			var supports := _lamp_supports(lamp, _scenery_walls)
@@ -718,6 +719,7 @@ func _spawn_static_entities() -> void:
 				lamp.energy *= float(free_spec["energy"])
 				lamp.glow_scale = float(free_spec["glow"])
 				lamp.use_fixture(free_spec["id"], supports)
+				lamp.lit_flag = free_spec["flag"]
 			else:
 				lamp.use_fixture(LampFixtures.pick(PackedStringArray(), supports, i, 0), supports)
 		var lamp_row := int(lamp.position.y / _layout.tile_size)
@@ -2240,9 +2242,10 @@ func _lamp_ceiling(tile: int, row: int) -> float:
 	return INF
 
 
-## 地圖 JSON 的 "lamp_fixtures"：{"欄,列": 燈具 id 或 {"fixture": id, "glow": 0～1, "energy": 0～1, "color": "#rrggbb"}}，指定那一格的燈用哪一款
+## 地圖 JSON 的 "lamp_fixtures"：{"欄,列": 燈具 id 或 {"fixture": id, "glow": 0～1, "energy": 0～1, "color": "#rrggbb", "flag": 劇情旗標}}，指定那一格的燈用哪一款
 ## （補光時要一盞說得通的燈，不讓相鄰的燈輪流換款換到警示燈）；glow／energy 把燈具的發光與光量壓低（NE-462：不要過曝）。
-## color 只給不在光影區段裡的燈（區段裡照區段的燈色）。格式或燈具 id 不對的那一項略過並記錄位置，其他照常。回傳 {格: {"id", "glow", "energy", "color"}}。
+## color 只給不在光影區段裡的燈（區段裡照區段的燈色）；flag 成立前燈是熄的。格式或燈具 id 不對的那一項略過並記錄位置，其他照常。
+## 回傳 {格: {"id", "glow", "energy", "color", "flag"}}。
 func _lamp_fixture_overrides() -> Dictionary:
 	var result := {}
 	var raw: Variant = data.load_layout_value("lamp_fixtures")
@@ -2254,13 +2257,14 @@ func _lamp_fixture_overrides() -> Dictionary:
 	for key: Variant in raw:
 		var parts := str(key).split(",")
 		var spec: Variant = raw[key]
-		var entry := {"id": StringName(str(spec)), "glow": 1.0, "energy": 1.0, "color": null}
+		var entry := {"id": StringName(str(spec)), "glow": 1.0, "energy": 1.0, "color": null, "flag": &""}
 		if typeof(spec) == TYPE_DICTIONARY:
 			entry["id"] = StringName(str((spec as Dictionary).get("fixture", "")))
 			for field: String in ["glow", "energy"]:
 				var value: Variant = (spec as Dictionary).get(field, 1.0)
 				entry[field] = clampf(float(value), 0.05, 1.0) if typeof(value) in [TYPE_INT, TYPE_FLOAT] else 1.0
 			# 燈色（"#rrggbb"）：只用在不在任何光影區段裡的燈（區段裡的燈照區段的燈色）。
+			entry["flag"] = StringName(str((spec as Dictionary).get("flag", "")))
 			var hex := str((spec as Dictionary).get("color", ""))
 			if not hex.is_empty():
 				if Color.html_is_valid(hex):

@@ -12,8 +12,8 @@ script = ExtResource("2_env_zone")
 from_tile = 0
 material = ExtResource("4_concrete")
 facades = Array[ExtResource("6_facade_data")]([ExtResource("5_facility_wall")])
-interior = "res://art/environment/materials/facility_panel_body.png"
-interior_scale = 8
+interior = "res://art/environment/materials/basement_brick_body.png"
+interior_scale = 4
 hole_chance = 0.0
 label = "灰道換班廊"
 
