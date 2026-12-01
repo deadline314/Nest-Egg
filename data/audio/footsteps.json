@@ -25,6 +25,7 @@
   "steel_plate": "metal",
   "kitchen_green_panel": "wood",
   "lounge_wall": "wood",
+  "dark_brick": "concrete",
   "wood_panel": "wood"
  },
  "default": {
