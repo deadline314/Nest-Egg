@@ -1,0 +1,29 @@
+{
+ "_說明": "負控制（NE-551）：凜站進廚房餐桌的範圍（腳 y=294，桌子基準線 300.25 在她前面），腿畫在畫進背景的桌子上。必須判 covers_front。",
+ "mode": "animated",
+ "steps": [
+  {
+   "do": "scene",
+   "id": "ch1_pawnshop_kitchen",
+   "fade": 0.0
+  },
+  {
+   "do": "actor",
+   "id": "rin",
+   "kind": "rin",
+   "pos": [
+    275,
+    294
+   ],
+   "facing": 1,
+   "scale": 2.95,
+   "weapon": "",
+   "ground": 294
+  },
+  {
+   "do": "say",
+   "speaker": "rin",
+   "text": "我先聽完再說。"
+  }
+ ]
+}

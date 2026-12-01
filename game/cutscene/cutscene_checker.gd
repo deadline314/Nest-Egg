@@ -381,6 +381,7 @@ static func staging_problems(scene_id: String, scene: Dictionary) -> PackedStrin
 	var problems := PackedStringArray()
 	var reported: Dictionary[String, bool] = {}
 	var head_reported: Dictionary[String, bool] = {}
+	var blocked_reported: Dictionary[String, bool] = {}
 	for state in settled_states(scene):
 		var cam: Vector2 = state["cam"]
 		var zoom: float = state["zoom"]
@@ -401,8 +402,63 @@ static func staging_problems(scene_id: String, scene: Dictionary) -> PackedStrin
 			if tall > 0.0 and head_y < LETTERBOX_BAR + HEAD_MARGIN and not head_reported.has(id):
 				head_reported[id] = true
 				problems.append("%s 第 %d 步：演員「%s」的頭頂在畫面 y=%.0f，被上方黑邊切掉（黑邊到 %.0f）；把鏡頭拉遠或把鏡頭中心往上移" % [scene_id, index, id, head_y, LETTERBOX_BAR])
+			var blocked := blocked_issue(state["stage"], actor)
+			if not blocked.is_empty() and not blocked_reported.has(id):
+				blocked_reported[id] = true
+				problems.append("%s 第 %d 步：演員「%s」%s" % [scene_id, index, id, blocked])
 	return problems
 
+
+## 身體寬度約為站立身高的 0.3（側面，含手臂與頭髮的平均）；中線區間的容許是身寬的 20%（移開幾像素就好）。
+const BODY_WIDTH_RATIO := 0.3
+const CENTRE_CLEAR_RATIO := 0.2
+
+
+## 姿勢要的橫向寬度（相對於站立身寬）：靠、坐、蹲的身體比站著寬。
+const POSE_WIDTH := {"lean": 1.4, "sit": 1.5, "squat": 1.3, "half_squat": 1.2, "crouch": 1.3, "kneel": 1.3, "low_kneel": 1.4, "kneel_both": 1.4, "stoop": 1.2, "lie": 3.0}
+
+
+## 停下來的演員有沒有落在舞台宣告的不能停留區間（blocked，NE-551，LAYER_ORDER.md §3.3）。回傳說明（空＝沒有）。
+## 姿勢要的寬度大於它所在的可停留區間（兩段 body 區間之間的空隙）時，報「空間不夠就不要擺這個姿勢」。
+static func blocked_issue(stage_id: StringName, actor: Dictionary) -> String:
+	if not StageLibrary.exists(stage_id):
+		return ""
+	var blocked: Variant = StageLibrary.definition(stage_id).get("blocked", [])
+	if not blocked is Array:
+		return ""
+	var feet: Vector2 = actor["feet"]
+	var pose := str(actor.get("pose", "idle"))
+	var width := float(actor.get("tall", 0.0)) * BODY_WIDTH_RATIO * float(POSE_WIDTH.get(pose, 1.0))
+	if width <= 0.0:
+		return ""
+	var free_left := -INF
+	var free_right := INF
+	var hit := ""
+	for entry: Variant in blocked:
+		if not entry is Dictionary or not entry.get("x") is Array or (entry["x"] as Array).size() != 2:
+			continue
+		if entry.has("floor") and absf(feet.y - float(entry["floor"])) > 3.0:
+			continue
+		var x0 := float(entry["x"][0])
+		var x1 := float(entry["x"][1])
+		var reason := str(entry.get("reason", ""))
+		if str(entry.get("keep_clear", "body")) == "centre":
+			var gap := absf(feet.x - clampf(feet.x, x0, x1))
+			if gap < width * CENTRE_CLEAR_RATIO and hit.is_empty():
+				hit = "站在 x=%.0f，身體中線離不能停留的線 %.0f～%.0f 只有 %.1f（至少 %.1f）：%s" % [feet.x, x0, x1, gap, width * CENTRE_CLEAR_RATIO, reason]
+			continue
+		if x1 <= feet.x:
+			free_left = maxf(free_left, x1)
+		elif x0 >= feet.x:
+			free_right = minf(free_right, x0)
+		else:
+			free_left = INF  # 腳就站在區間裡
+		if feet.x + width * 0.5 > x0 and feet.x - width * 0.5 < x1 and hit.is_empty():
+			hit = "站在 x=%.0f（姿勢「%s」身體約 %.0f～%.0f），碰到不能停留的區間 %.0f～%.0f：%s" % [feet.x, pose, feet.x - width * 0.5, feet.x + width * 0.5, x0, x1, reason]
+	if free_right - free_left < width:
+		var room := "沒有（腳就站在不能停留的區間裡）" if free_left > free_right else "只有 %.0f（x %.0f～%.0f）" % [free_right - free_left, free_left, free_right]
+		return "擺姿勢「%s」要寬約 %.0f，這裡可停留的空間%s：空間不夠就不要擺這個姿勢，換位置或換姿勢" % [pose, width, room]
+	return hit
 
 ## 觀眾會停下來看的每一步（台詞、等待、旁白、選項、標題，以及最後一步）當下的鏡頭與在場演員。
 ## 依序追蹤鏡頭（scene、camera 步驟的 pos／zoom）與每個演員的位置（actor、move）、身高與姿勢。
@@ -423,6 +479,7 @@ static func settled_states(scene: Dictionary) -> Array[Dictionary]:
 	var rigs: Dictionary[String, String] = {}
 	var scales: Dictionary[String, float] = {}
 	var stage_floor := NAN
+	var stage_now := StringName()
 	var art := TextBoxPlacement.DEFAULT_ART
 	var index := 0
 	for step: Variant in steps:
@@ -435,6 +492,7 @@ static func settled_states(scene: Dictionary) -> Array[Dictionary]:
 				if kind == "scene":
 					# 舞台不存在的錯誤由 _check_stage 回報；這裡只在讀得到時取地面線，不重複記錄。
 					var stage_id := StringName(str(step.get("id", "")))
+					stage_now = stage_id
 					stage_floor = float(StageLibrary.definition(stage_id).get("floor", NAN)) if StageLibrary.exists(stage_id) else NAN
 					art = TextBoxPlacement.stage_art(StageLibrary.definition(stage_id)) if StageLibrary.exists(stage_id) else TextBoxPlacement.DEFAULT_ART
 					# 換舞台（同一段裡切鏡）時播放器會清掉所有演員（CutscenePlayer._do_scene），這裡跟著重新追蹤。
@@ -488,7 +546,7 @@ static func settled_states(scene: Dictionary) -> Array[Dictionary]:
 		for id: String in feet:
 			actors.append({"id": id, "feet": feet[id], "tall": float(heights.get(id, 0.0)) * float(POSE_HEIGHT.get(poses.get(id, "idle"), 1.0)),
 					"facing": facings.get(id, 1), "rig": rigs.get(id, ""), "scale": scales.get(id, 2.0), "pose": poses.get(id, "idle")})
-		states.append({"index": index, "kind": kind, "step": step, "cam": cam, "zoom": zoom, "actors": actors, "art": art})
+		states.append({"index": index, "kind": kind, "step": step, "cam": cam, "zoom": zoom, "actors": actors, "art": art, "stage": stage_now})
 	return states
 
 

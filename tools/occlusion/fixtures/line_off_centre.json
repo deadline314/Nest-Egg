@@ -1,0 +1,34 @@
+{
+ "_說明": "正控制（NE-551）：老 K 從直框移開到 440，直框不壓在身上。必須判通過。",
+ "mode": "animated",
+ "steps": [
+  {
+   "do": "scene",
+   "id": "ch3_office_hall",
+   "pos": [
+    285,
+    250
+   ],
+   "zoom": 1.2,
+   "fade": 0.0
+  },
+  {
+   "do": "actor",
+   "id": "old_k",
+   "kind": "old_k",
+   "pos": [
+    440,
+    285
+   ],
+   "facing": -1,
+   "scale": 2.4,
+   "weapon": "",
+   "ground": 285
+  },
+  {
+   "do": "say",
+   "speaker": "old_k",
+   "text": "這張妳回妳的。"
+  }
+ ]
+}

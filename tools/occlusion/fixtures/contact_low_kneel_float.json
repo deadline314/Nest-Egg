@@ -1,0 +1,35 @@
+{
+ "_說明": "負控制（NE-551）：凜單膝跪（low_kneel，地面線 y=300），骨架的單膝跪讓後膝離地約 9 世界像素。必須判 contact_gap（修好骨架後改成正控制）。",
+ "mode": "animated",
+ "steps": [
+  {
+   "do": "scene",
+   "id": "ch3_office_hall",
+   "pos": [
+    399,
+    254
+   ],
+   "zoom": 1.05,
+   "fade": 0.0
+  },
+  {
+   "do": "actor",
+   "id": "rin",
+   "kind": "rin",
+   "pos": [
+    600,
+    300
+   ],
+   "facing": -1,
+   "scale": 2.95,
+   "weapon": "",
+   "pose": "low_kneel",
+   "ground": 300
+  },
+  {
+   "do": "say",
+   "speaker": "rin",
+   "text": "我先聽完再說。"
+  }
+ ]
+}

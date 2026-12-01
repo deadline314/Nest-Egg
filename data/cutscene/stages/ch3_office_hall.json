@@ -10,6 +10,53 @@
  "floors": [
   285
  ],
+ "blocked": [
+  {
+   "x": [
+    508,
+    520
+   ],
+   "floor": 300,
+   "keep_clear": "body",
+   "reason": "玻璃牆結束的立柱（512～516，畫在演員前面）：身體碰到就會被立柱切開"
+  },
+  {
+   "x": [
+    538,
+    548
+   ],
+   "floor": 300,
+   "keep_clear": "body",
+   "reason": "門縫暗線（540～546）：從頭頂穿到腳邊，人看起來被剖開"
+  },
+  {
+   "x": [
+    186,
+    188
+   ],
+   "floor": 285,
+   "keep_clear": "centre",
+   "reason": "玻璃牆的直框（畫在室內的人前面）：直框不能壓在人的身體中線上"
+  },
+  {
+   "x": [
+    306.5,
+    308.5
+   ],
+   "floor": 285,
+   "keep_clear": "centre",
+   "reason": "玻璃牆的直框（畫在室內的人前面）：直框不能壓在人的身體中線上"
+  },
+  {
+   "x": [
+    418.5,
+    420.5
+   ],
+   "floor": 285,
+   "keep_clear": "centre",
+   "reason": "玻璃牆的直框（畫在室內的人前面）：直框不能壓在人的身體中線上"
+  }
+ ],
  "layers": [
   {
    "kind": "gradient",
@@ -193,7 +240,8 @@
     243
    ],
    "color": "#96a6b7",
-   "depth": "front"
+   "depth": "front",
+   "traces": "立繪裡玻璃牆的直框"
   },
   {
    "kind": "rect",
@@ -204,7 +252,8 @@
     243
    ],
    "color": "#96a6b7",
-   "depth": "front"
+   "depth": "front",
+   "traces": "立繪裡玻璃牆的直框"
   },
   {
    "kind": "rect",
@@ -215,7 +264,8 @@
     243
    ],
    "color": "#96a6b7",
-   "depth": "front"
+   "depth": "front",
+   "traces": "立繪裡玻璃牆的直框"
   },
   {
    "kind": "rect",
@@ -226,7 +276,8 @@
     252
    ],
    "color": "#b1bac4",
-   "depth": "front"
+   "depth": "front",
+   "traces": "立繪裡玻璃牆結束的立柱"
   },
   {
    "kind": "rect",
@@ -237,7 +288,8 @@
     9
    ],
    "color": "#8592a2",
-   "depth": "front"
+   "depth": "front",
+   "traces": "立繪裡玻璃牆的底框"
   },
   {
    "kind": "rect",
@@ -248,7 +300,8 @@
     1.5
    ],
    "color": "#bbc5d0",
-   "depth": "front"
+   "depth": "front",
+   "traces": "立繪裡底框上緣的反光"
   },
   {
    "kind": "poly",
@@ -272,7 +325,8 @@
    ],
    "color": "#e6f0fa",
    "alpha": 0.07,
-   "depth": "front"
+   "depth": "front",
+   "traces": "玻璃本身的淡色"
   },
   {
    "kind": "poly",
@@ -296,7 +350,8 @@
    ],
    "color": "#ffffff",
    "alpha": 0.08,
-   "depth": "front"
+   "depth": "front",
+   "traces": "玻璃反光"
   },
   {
    "kind": "poly",
@@ -320,7 +375,8 @@
    ],
    "color": "#ffffff",
    "alpha": 0.06,
-   "depth": "front"
+   "depth": "front",
+   "traces": "玻璃反光"
   }
  ]
 }

@@ -111,7 +111,9 @@ static func judge(result: Dictionary, rules: Dictionary, walk_keys := {}) -> Arr
 			var left := _sum(columns, 0, low.x - origin.x)
 			var right := _sum(columns, high.x - origin.x + 1, columns.size())
 			var side := float(rules.get("split_side_ratio", 0.08))
-			if left >= total * side and right >= total * side:
+			# 細線（直框、桿）：只有壓在身體中線附近才算（移開幾像素就好）；粗的柱子照兩邊都露出來判。
+			var thin := box.x <= size.x * float(rules.get("line_max_width", 0.12))
+			if (thin and on_centre(left, right, rules)) or (not thin and left >= total * side and right >= total * side):
 				issues.append({"code": "split", "key": key, "value": float(box.y) / size.y, "note": "細長的東西把身體直直切成兩半"})
 		if box.x >= size.x * float(rules.get("split_h_min_width", 0.5)) and box.y <= size.y * float(rules.get("split_h_max_height", 0.25)):
 			var above := _sum(rows, 0, low.y - origin.y)
@@ -153,6 +155,124 @@ static func visible_in(solo: Image, ids: Image, box: Rect2i, actor_id: int) -> P
 			if a[i + 2] == IdPass.ACTOR_MARK and a[i] == actor_id and b[i] == actor_id and b[i + 2] == IdPass.ACTOR_MARK:
 				counts[clampi(a[i + 1], 0, 4)] += 1
 	return counts
+
+
+## box 裡角色的像素（x＝被 keys 裡的物件蓋住的、y＝全部），物件與角色前後順序的檢查用。
+static func covered_in(solo: Image, ids: Image, box: Rect2i, actor_id: int, keys: Dictionary) -> Vector2i:
+	var counts := Vector2i.ZERO
+	var width := solo.get_width()
+	var a := solo.get_data()
+	var b := ids.get_data()
+	var area := box.intersection(Rect2i(Vector2i.ZERO, solo.get_size()))
+	for y in range(area.position.y, area.end.y):
+		for x in range(area.position.x, area.end.x):
+			var i := (y * width + x) * 4
+			if a[i + 2] != IdPass.ACTOR_MARK or a[i] != actor_id:
+				continue
+			counts.y += 1
+			if keys.has((int(b[i + 2]) << 8) | int(b[i])):
+				counts.x += 1
+	return counts
+
+
+## 被擋要連續（NE-551，LAYER_ORDER.md §3.6）：細的東西橫過一段肢體（腿、軀幹與手臂），這段肢體在它兩側都還看得到
+## ＝只切掉中間一截（紅色握把橫過大腿、橫桿切過小腿）。從一端連續擋住（櫃台擋下半身）不算。
+static func judge_limbs(solo: Image, ids: Image, result: Dictionary, actor_id: int, rules: Dictionary) -> Array[Dictionary]:
+	var issues: Array[Dictionary] = []
+	var total := int(result["total"])
+	if total < int(rules.get("min_visible_pixels", 400)):
+		return issues
+	var keys: Array[int] = []
+	for key: int in result["occluders"]:
+		var entry: Dictionary = result["occluders"][key]
+		if key != 0 and int(entry["mark"]) != IdPass.ACTOR_MARK and int(entry["count"]) >= int(rules.get("split_min_pixels", 30)):
+			keys.append(key)
+	if keys.is_empty():
+		return issues
+	var rect := Rect2i(result["low"], result["high"] - result["low"] + Vector2i.ONE)
+	var width := solo.get_width()
+	var a := solo.get_data()
+	var b := ids.get_data()
+	for region in [IdPass.REGION_LEGS, IdPass.REGION_TORSO]:
+		# 第一遍：這段肢體的外框、每個物件蓋在這段上的外框與像素數。
+		var low := Vector2i(1 << 30, 1 << 30)
+		var high := Vector2i(-1, -1)
+		var boxes := {}
+		var count := 0
+		for y in range(rect.position.y, rect.end.y):
+			for x in range(rect.position.x, rect.end.x):
+				var i := (y * width + x) * 4
+				if a[i + 2] != IdPass.ACTOR_MARK or a[i] != actor_id or a[i + 1] != region:
+					continue
+				count += 1
+				low = Vector2i(mini(low.x, x), mini(low.y, y))
+				high = Vector2i(maxi(high.x, x), maxi(high.y, y))
+				var key := (int(b[i + 2]) << 8) | int(b[i])
+				if keys.has(key):
+					var box: Array = boxes.get(key, [x, y, x, y, 0])
+					box[0] = mini(box[0], x); box[1] = mini(box[1], y); box[2] = maxi(box[2], x); box[3] = maxi(box[3], y); box[4] += 1
+					boxes[key] = box
+		if count < int(rules.get("limb_min_pixels", 300)):
+			continue
+		var size := high - low + Vector2i.ONE
+		for key: int in boxes:
+			var box: Array = boxes[key]
+			if int(box[4]) < count * float(rules.get("limb_cut_min", 0.03)):
+				continue
+			var vertical := int(box[2]) - int(box[0]) + 1 <= size.x * float(rules.get("limb_thin", 0.35))
+			var horizontal := int(box[3]) - int(box[1]) + 1 <= size.y * float(rules.get("limb_thin", 0.35))
+			if not vertical and not horizontal:
+				continue
+			# 第二遍：兩側還看得到的這段肢體。
+			var side_a := 0
+			var side_b := 0
+			for y in range(low.y, high.y + 1):
+				for x in range(low.x, high.x + 1):
+					var i := (y * width + x) * 4
+					if a[i + 2] != IdPass.ACTOR_MARK or a[i] != actor_id or a[i + 1] != region or b[i] != actor_id or b[i + 2] != IdPass.ACTOR_MARK:
+						continue
+					if vertical:
+						side_a += 1 if x < int(box[0]) else 0
+						side_b += 1 if x > int(box[2]) else 0
+					else:
+						side_a += 1 if y < int(box[1]) else 0
+						side_b += 1 if y > int(box[3]) else 0
+			var side := count * float(rules.get("limb_side", 0.15))
+			if OS.get_cmdline_user_args().has("--dump"):
+				print("limb key=%d region=%d count=%d covered=%d box=%s size=%s v=%s h=%s a=%d b=%d" % [key, region, count, box[4], box, size, vertical, horizontal, side_a, side_b])
+			if side_a >= side and side_b >= side:
+				issues.append({"code": "limb_cut", "key": key, "value": float(box[4]) / count,
+						"note": "細的東西橫過%s，兩側都還看得到：只切掉中間一截" % ("腿" if region == IdPass.REGION_LEGS else "軀幹或手臂")})
+	return issues
+
+
+## 角色某幾段身體最低的一列（畫面 y）與那一列的 x 範圍：回傳 (x0, x1, y)，沒有就 y = -1。從下往上找，找到就停。
+static func lowest(solo: Image, rect: Rect2i, actor_id: int, regions: PackedInt32Array) -> Vector3i:
+	var width := solo.get_width()
+	var a := solo.get_data()
+	for y in range(rect.end.y - 1, rect.position.y - 1, -1):
+		var x0 := -1
+		var x1 := -1
+		for x in range(rect.position.x, rect.end.x):
+			var i := (y * width + x) * 4
+			if a[i + 2] == IdPass.ACTOR_MARK and a[i] == actor_id and regions.has(a[i + 1]):
+				x0 = x if x0 < 0 else x0
+				x1 = x
+		if x0 >= 0:
+			return Vector3i(x0, x1, y)
+	return Vector3i(0, 0, -1)
+
+
+## 從 below_y 往下最多 limit 列，key 這個物件最高的那一列（畫面 y）；在 x0～x1 之間找。找不到回傳 -1。
+static func top_of(ids: Image, key: int, x0: int, x1: int, below_y: int, limit: int) -> int:
+	var width := ids.get_width()
+	var b := ids.get_data()
+	for y in range(below_y, mini(ids.get_height(), below_y + limit)):
+		for x in range(maxi(0, x0), mini(width, x1 + 1)):
+			var i := (y * width + x) * 4
+			if ((int(b[i + 2]) << 8) | int(b[i])) == key:
+				return y
+	return -1
 
 
 ## 站在兩個面的交界線上（構圖的「相切」）：身後一條細長的直線（門框、玻璃隔間的立柱、牆角）從頭頂上方一路
@@ -197,11 +317,38 @@ static func judge_seam(ids: Image, result: Dictionary, rules: Dictionary) -> Arr
 		var right := _sum(columns, int(box[2]) - origin.x + 1, columns.size())
 		if OS.get_cmdline_user_args().has("--dump"):
 			print("seam key=%d center=%.2f left=%.2f right=%.2f" % [key, center, float(left) / total, float(right) / total])
-		if center < float(rules.get("seam_center_min", 0.25)) or center > float(rules.get("seam_center_max", 0.75)):
-			continue
-		var side := float(rules.get("seam_side_ratio", 0.2))
-		if left >= total * side and right >= total * side:
+		if on_centre(left, right, rules):
 			issues.append({"code": "seam", "key": key, "value": center, "note": "站在兩個面的交界線上：身後的直線從頭頂上方穿到腳邊，人看起來被剖開"})
+	return issues
+
+
+## 一條細線壓在身體中線附近：線左邊的身體占左右合計的 line_centre_min～line_centre_max（看得到的像素，不看外框）。
+static func on_centre(left: int, right: int, rules: Dictionary) -> bool:
+	if left + right <= 0:
+		return false
+	var share := float(left) / float(left + right)
+	return share >= float(rules.get("line_centre_min", 0.3)) and share <= float(rules.get("line_centre_max", 0.7))
+
+
+## 互動物、拾取物被物件蓋住（NE-551）：被所有物件加起來蓋住 object_covered_ratio 以上就算；角色擋住不算（主角站在旁邊）。
+static func judge_object(result: Dictionary, rules: Dictionary) -> Array[Dictionary]:
+	var issues: Array[Dictionary] = []
+	var total := int(result["total"])
+	if total < int(rules.get("object_min_pixels", 60)):
+		return issues
+	var covered := 0
+	var top := -1
+	var top_count := 0
+	for key: int in result["occluders"]:
+		var entry: Dictionary = result["occluders"][key]
+		if int(entry["mark"]) == IdPass.ACTOR_MARK:
+			continue
+		covered += int(entry["count"])
+		if int(entry["count"]) > top_count:
+			top_count = int(entry["count"])
+			top = key
+	if float(covered) / total >= float(rules.get("object_covered_ratio", 0.25)):
+		issues.append({"code": "object_covered", "key": top, "value": float(covered) / total, "note": "互動物或拾取物被前景、擺設蓋住，玩家看不清楚"})
 	return issues
 
 

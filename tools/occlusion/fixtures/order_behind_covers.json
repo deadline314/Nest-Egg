@@ -1,0 +1,35 @@
+{
+ "_說明": "負控制（NE-551）：凜站在當舖櫃台前面（腳 y=380，露在櫃台底邊 336 之下，看得出她在櫃台前），卻排在櫃台圖層組的下面（layer 0 < 櫃台 actor_slot 1），身體被櫃台蓋住。必須判 behind_covers。",
+ "mode": "animated",
+ "steps": [
+  {
+   "do": "scene",
+   "id": "ch2_pawnshop_counter",
+   "fade": 0.0,
+   "pos": [
+    325,
+    330
+   ],
+   "zoom": 1.0
+  },
+  {
+   "do": "actor",
+   "id": "rin",
+   "kind": "rin",
+   "pos": [
+    325,
+    380
+   ],
+   "facing": -1,
+   "scale": 2.95,
+   "weapon": "",
+   "layer": 0,
+   "ground": 380
+  },
+  {
+   "do": "say",
+   "speaker": "rin",
+   "text": "我先聽完再說。"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "_說明": "正控制（NE-551）：辦公接待廊修正後——凜退開一步、轉身背對玻璃，整個人站在門板前（x 594，面向右），沒有跨過玻璃立柱與門縫暗線。用目前的舞台資料；遮擋檢查必須判這一格通過。",
+ "mode": "animated",
+ "steps": [
+  {
+   "do": "scene",
+   "id": "ch3_office_hall",
+   "pos": [
+    399,
+    254
+   ],
+   "zoom": 1.05,
+   "fade": 0.0
+  },
+  {
+   "do": "actor",
+   "id": "ye",
+   "kind": "ye",
+   "pos": [
+    360,
+    285
+   ],
+   "facing": -1,
+   "scale": 2.4,
+   "weapon": "",
+   "ground": 285
+  },
+  {
+   "do": "actor",
+   "id": "rin",
+   "kind": "rin",
+   "pos": [
+    594,
+    300
+   ],
+   "facing": 1,
+   "scale": 2.95,
+   "weapon": "",
+   "ground": 300
+  },
+  {
+   "do": "say",
+   "speaker": "rin",
+   "text": "他拿我的備份談條件。"
+  }
+ ]
+}

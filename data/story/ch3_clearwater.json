@@ -6958,16 +6958,6 @@
      "ground": 300
     },
     {
-     "do": "move",
-     "id": "rin",
-     "to": [
-      560,
-      300
-     ],
-     "time": 0.6,
-     "wait": true
-    },
-    {
      "do": "say",
      "speaker": "lamp",
      "text": "現在推門，他們會換一套說法。你要聽的是他們以為沒人在時說的話。",
@@ -7307,7 +7297,7 @@
      "do": "move",
      "id": "old_k",
      "to": [
-      420,
+      440,
       285
      ],
      "time": 1.6,
@@ -7317,7 +7307,7 @@
      "do": "move",
      "id": "rin",
      "to": [
-      560,
+      594,
       300
      ],
      "time": 0.8,
@@ -7331,9 +7321,7 @@
     {
      "do": "pose",
      "id": "rin",
-     "pose": "lean",
-     "pose_reason": "退開一步，背貼著門邊的實牆，背對玻璃聽完。",
-     "pose_support": "員工門左邊的門框與牆 x 516～545；雙腳在走廊地面 y=300。"
+     "pose": "idle"
     },
     {
      "do": "say",
@@ -7419,16 +7407,13 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      560,
+      594,
       300
      ],
      "facing": 1,
      "scale": 2.95,
      "weapon": "",
      "speaker": "rin",
-     "pose": "lean",
-     "pose_reason": "退開一步，背貼著門邊的實牆，背對玻璃聽完。",
-     "pose_support": "員工門左邊的門框與牆 x 516～545；雙腳在走廊地面 y=300。",
      "ground": 300
     },
     {
@@ -7529,16 +7514,13 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      560,
+      594,
       300
      ],
      "facing": 1,
      "scale": 2.95,
      "weapon": "",
      "speaker": "rin",
-     "pose": "lean",
-     "pose_reason": "退開一步，背貼著門邊的實牆，背對玻璃聽完。",
-     "pose_support": "員工門左邊的門框與牆 x 516～545；雙腳在走廊地面 y=300。",
      "ground": 300
     },
     {
