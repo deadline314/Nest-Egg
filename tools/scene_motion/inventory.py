@@ -3,7 +3,7 @@
 用法：python tools/scene_motion/inventory.py [--out design/22-living-scenes/MOTION_INVENTORY.md]
 
 讀 data/environment 底下每一份 PropData（.tres 文字）、它的貼圖、關卡地圖與過場舞台的擺放次數，逐件判斷：
-- 現在會不會動（sway／sway_hang／glow_life／scan／flicker／ripple／flow／drip／steam／steam_wisps）；
+- 現在會不會動（sway／sway_hang／glow_life／scan／flicker／ripple／flow／drip／steam／steam_wisps／breathe_region）；
 - 該不該動：依名稱分類，寫出動態的來源（熱、風、電、水、懸掛）；分類表在 CATEGORIES，新增一類加一行；
 - 被碰到該不該有反應（懸掛物、輕的小東西、水面）、能不能互動（地圖上有 react）；
 - 貼圖上畫死的效果：半透明的淡色大片（煙、蒸汽、光暈、水花），比例超過門檻就列出。
@@ -54,10 +54,10 @@ FIELDS = {
     "sway": r"^sway = ([0-9.]+)", "sway_hang": r"^sway_hang = true", "glow_life": r"^glow_life = true",
     "scan": r"^scan = ([0-9.]+)", "flicker": r"^flicker = ([0-9.]+)", "ripple": r"^ripple = true",
     "flow": r"^flow_region = Rect2\((?!0, 0, 0, 0)", "drip": r"^drip_from = ", "steam": r"^steam = true",
-    "wisps": r"^steam_wisps = ",
+    "wisps": r"^steam_wisps = ", "breathe": r"^breathe_region = Rect2\((?!0, 0, 0, 0)",
 }
 LABELS = {"sway": "擺動", "sway_hang": "懸掛擺動", "glow_life": "窗光生命", "scan": "螢幕掃描", "flicker": "燈閃",
-          "ripple": "漣漪", "flow": "水流", "drip": "滴水", "steam": "蒸汽", "wisps": "熱氣縷"}
+          "ripple": "漣漪", "flow": "水流", "drip": "滴水", "steam": "蒸汽", "wisps": "熱氣縷", "breathe": "呼吸"}
 
 
 def read_props() -> list[dict]:

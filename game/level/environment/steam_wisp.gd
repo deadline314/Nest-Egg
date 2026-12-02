@@ -1,0 +1,77 @@
+class_name SteamWisp
+extends Node2D
+## 一縷熱氣（NE-462「場景部件要活」）：碗、杯、鍋口上方緩慢上升、邊走邊散、往上變淡的一細條。
+## 不用粒子：一塊細長的四邊形，共用一份著色器，捲動的雜訊加上左右擺動；每縷的起伏由它在世界中的位置錯開。
+## 關卡的擺設（PropNode）與過場舞台的道具圖（StageLayers）都經由 attach() 接上，資料在 PropData.steam_wisps。
+## 畫面外不畫（引擎依可見範圍剔除）、沒有每格配置；「減少動態」開啟時停在一個畫面（仍看得出是熱氣）。
+
+const SHADER := preload("res://game/level/environment/steam_wisp.gdshader")
+## 預設一縷的大小（世界像素：寬、高）；PropData.steam_wisp_size 可以改。
+const DEFAULT_SIZE := Vector2(16.0, 26.0)
+
+static var _material: ShaderMaterial
+static var _texture: ImageTexture
+
+var size := DEFAULT_SIZE
+
+
+## 把 prop 的熱氣掛在 sprite 底下（座標用 sprite 自己的貼圖像素，跟著 sprite 的縮放與翻轉）。
+## world_width：這張圖在世界／舞台裡的寬度（換算一縷的大小）。資料不對就記錄並不掛（維持原本的靜態圖）。
+static func attach(sprite: Sprite2D, prop: PropData, world_width: float) -> Array[SteamWisp]:
+	var result: Array[SteamWisp] = []
+	if prop == null or prop.steam_wisps.is_empty() or sprite == null or sprite.texture == null:
+		return result
+	var problem := prop.steam_wisps_problem()
+	if not problem.is_empty():
+		push_error("[SteamWisp] %s 的 steam_wisps 有問題，不加熱氣：%s" % [prop.id, problem])
+		return result
+	var tex_size := Vector2(sprite.texture.get_size())
+	var per_world := tex_size.x / maxf(world_width, 0.01)
+	for i in prop.steam_wisps.size():
+		var wisp := SteamWisp.new()
+		wisp.name = "SteamWisp%d" % i
+		wisp.size = prop.steam_wisp_size * per_world
+		var local := prop.steam_wisps[i] * tex_size
+		wisp.position = local - tex_size * 0.5 if sprite.centered else local
+		sprite.add_child(wisp)
+		result.append(wisp)
+	return result
+
+
+func _init() -> void:
+	if _material == null:
+		_material = ShaderMaterial.new()
+		_material.shader = SHADER
+		_material.set_shader_parameter(&"noise", _noise())
+		Settings.display_changed.connect(_sync_motion)
+		_sync_motion()
+	material = _material
+	# 熱氣自己發的不是光：在暗處也該看得見，但不能比四周的燈還亮（顏色在著色器裡壓低）。
+	light_mask = 0
+
+
+static func _sync_motion() -> void:
+	if _material != null:
+		_material.set_shader_parameter(&"motion", 0.0 if Settings.get_reduce_ui_motion() else 1.0)
+
+
+static func _noise() -> NoiseTexture2D:
+	var noise := FastNoiseLite.new()
+	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	noise.frequency = 0.035
+	noise.fractal_octaves = 3
+	var tex := NoiseTexture2D.new()
+	tex.width = 96
+	tex.height = 96
+	tex.seamless = true
+	tex.noise = noise
+	return tex
+
+
+func _draw() -> void:
+	if _texture == null:
+		var image := Image.create(2, 2, false, Image.FORMAT_RGBA8)
+		image.fill(Color.WHITE)
+		_texture = ImageTexture.create_from_image(image)
+	# 底邊中點是熱氣的起點（碗裡的湯面），往上長。
+	draw_texture_rect(_texture, Rect2(Vector2(-size.x * 0.5, -size.y), size), false)

@@ -1119,7 +1119,7 @@ func _spawn_near_foreground() -> void:
 	if not _layout.boss_spawn.is_empty():
 		enemy_x.append((_layout.boss_spawn["position"] as Vector2).x)
 	var where := "%s（%s）" % [data.id, data.layout_path]
-	var placements := NearForeground.plan(rows, surface_y_at, enemy_x, float(_layout.tile_size), where, _layout.ground_y, _layout.stand_heights)
+	var placements := NearForeground.plan(rows, surface_y_at, enemy_x, float(_layout.tile_size), where, _layout.ground_y, _layout.stand_heights, _layout.reachable_items())
 	if placements.is_empty():
 		return
 	var near := NearForeground.new()

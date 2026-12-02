@@ -55,6 +55,15 @@ const TEXTURE_SCALE := 4
 @export var steam_offset: Vector2 = Vector2.ZERO
 ## 噴口水平散布半徑（世界像素）；窄壺嘴可單獨限制。
 @export_range(0.0, 8.0) var steam_spread: float = 2.0
+## 一縷一縷的熱氣（NE-462）：每一縷的起點，貼圖的 0～1 座標（碗、杯的湯面中間）。有寫就畫細的熱氣（SteamWisp），
+## 不再噴一團團的蒸汽粒子；過場舞台用到同一張圖時也自動有。steam_wisp_size：一縷的寬、高（世界像素）。
+@export var steam_wisps: PackedVector2Array = PackedVector2Array()
+@export var steam_wisp_size: Vector2 = Vector2(16.0, 26.0)
+## 呼吸（NE-462）：貼圖裡一塊範圍（UV：x, y, 寬, 高）以底邊為基準緩慢起伏，睡著的貓、狗用。
+## breathe_amount：吸氣時頂邊升高多少（範圍高度的比例，0～0.15）；breathe_period：一次呼吸幾秒（2～10）。範圍寬度 0＝不呼吸。
+@export var breathe_region: Rect2 = Rect2()
+@export_range(0.0, 0.15) var breathe_amount: float = 0.04
+@export_range(2.0, 10.0) var breathe_period: float = 3.6
 ## 是否遮擋光線（產生影子）。
 @export var casts_shadow: bool = false
 ## 是否依光源在背後的牆上投影（WallShadows）。給離牆站著的擺設（推車、桌椅、木箱、機車）；貼在牆上的東西
@@ -112,6 +121,31 @@ func drip_valid() -> bool:
 	if not drip_from.is_finite() or not drip_to.is_finite() or not is_finite(drip_period):
 		return false
 	return unit.has_point(drip_from) and unit.has_point(drip_to) and drip_to.y > drip_from.y 			and drip_period >= LocalDrip.FALL_TIME + LocalDrip.SPLASH_TIME
+
+
+## breathe 的資料問題（空字串＝沒問題）：範圍要在貼圖內、幅度 0～0.15、週期 2～10 秒。
+func breathe_problem() -> String:
+	var r := breathe_region
+	if not (is_finite(r.position.x) and is_finite(r.position.y) and is_finite(r.size.x) and is_finite(r.size.y)) or r.size.x <= 0.0 or r.size.y <= 0.0 			or r.position.x < 0.0 or r.position.y < 0.0 or r.end.x > 1.0 or r.end.y > 1.0:
+		return "breathe_region %s 不在貼圖 0～1 內" % r
+	if not is_finite(breathe_amount) or breathe_amount <= 0.0 or breathe_amount > 0.15:
+		return "breathe_amount %s 要在 0～0.15" % breathe_amount
+	if not is_finite(breathe_period) or breathe_period < 2.0 or breathe_period > 10.0:
+		return "breathe_period %s 要在 2～10 秒" % breathe_period
+	return ""
+
+
+## steam_wisps 的資料問題（空字串＝沒問題）：起點要在貼圖範圍內、大小要是正的有限數字、最多 6 縷。
+func steam_wisps_problem() -> String:
+	if steam_wisps.size() > 6:
+		return "最多 6 縷（現在 %d）" % steam_wisps.size()
+	if not (steam_wisp_size.is_finite() and steam_wisp_size.x > 0.0 and steam_wisp_size.y > 0.0 and steam_wisp_size.y <= 200.0):
+		return "steam_wisp_size 要是正數（現在 %s）" % steam_wisp_size
+	for i in steam_wisps.size():
+		var point := steam_wisps[i]
+		if not point.is_finite() or point.x < 0.0 or point.x > 1.0 or point.y < 0.0 or point.y > 1.0:
+			return "第 %d 縷的起點 %s 不在 0～1" % [i, point]
+	return ""
 
 
 func steam_spread_valid() -> bool:

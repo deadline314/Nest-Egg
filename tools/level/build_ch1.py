@@ -1202,7 +1202,8 @@ def build_stall():
     a.prop('dawn_noodle_stall__ali_noodle_cart', 18)
     a.prop('dawn_noodle_stall__noodle_bowls_table', 26, react='noodle_meal')
     a.prop('dawn_noodle_stall__stool_stack', 32, y=19)   # 頭上有雨棚：寫明站在地上
-    a.prop('dawn_noodle_stall__hanging_lantern', 22, y=12)
+    # 燈籠掛在攤車屋簷的左端底下（NE-462）：原本在第 22 欄、懸空擋住鍋子與鍋上的熱氣；過場舞台的燈籠也在鍋子左邊。
+    a.prop('dawn_noodle_stall__hanging_lantern', 18, y=17, dy=9, support='hang_prop', support_id='dawn_noodle_stall__ali_noodle_cart', support_x=18, support_dy=10)
     a.prop('dawn_noodle_stall__cat_box_bed', 36)
     a.prop('dawn_noodle_stall__shop_shutter_dawn', 6)
     a.lamp(20, 12)
@@ -1817,6 +1818,8 @@ def build_rooftop():
     # 沒過去只是掉回屋頂地面，不會卡住；不放字。
     area.platform(42, 43, 42)
     area.put(43, 41, 'c')
+    # 維修架上一盞小小的紅色警示燈（高處的維修點本來就會有；也讓玩家注意到這截架子）。燈具寫明、壓低，不閃。
+    area.fixed_lamps({(42, 41): "obstruction_beacon"}, glow=0.5, energy=0.5)
     # 場景檢查：這包信用點要空中衝刺才到得了（一般跳躍到不了、加上衝刺的水平距離到得了），不是放錯位置。
     area.capability_targets = dict(getattr(area, 'capability_targets', {}) or {}, **{'43,41': {'ability': 'dash'}})
     # 信用點的新位置寫在 ch1_layout_v2.json 的 legacy_layout（"20,17" → [31, 43]），存檔裡撿過的記錄才對得上。

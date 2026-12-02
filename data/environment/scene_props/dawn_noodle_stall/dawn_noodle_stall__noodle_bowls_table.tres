@@ -9,6 +9,7 @@ display_name = "矮桌與兩碗麵"
 texture = "res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_bowls_table.png"
 steam_offset = Vector2(27.63157895, 7.23684211)
 steam = true
+steam_wisps = PackedVector2Array(0.335, 0.2, 0.662, 0.2)
 has_glow = false
 size = Vector2(40, 33.55263158)
 category = &"scene"
