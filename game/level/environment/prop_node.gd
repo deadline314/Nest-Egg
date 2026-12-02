@@ -52,6 +52,8 @@ func _ready() -> void:
 	_apply_flip(sprite)
 	if data.sway > 0.0:
 		sprite.material = sway_material(data.sway, data.sway_hang)
+	elif data.breathe_region.size.x > 0.0:
+		sprite.material = breathe_material(data, flip)
 	add_child(sprite)
 	if data.layer == PropData.Layer.FRONT:
 		z_index = WorldLayers.FRONT_PROPS
@@ -66,7 +68,9 @@ func _ready() -> void:
 	# 自己會發光的擺設不投影：光就在它身上，會把自己投成一大片影子。
 	if data.wall_shadow and data.light_radius <= 0.0:
 		add_to_group(WallShadows.CASTER_GROUP)
-	if data.steam:
+	if not data.steam_wisps.is_empty():
+		SteamWisp.attach(sprite, data, data.size.x)
+	if data.steam and data.steam_wisps.is_empty():
 		if data.steam_spread_valid():
 			_steam_spread = data.steam_spread
 		else:
@@ -95,7 +99,7 @@ func _ready() -> void:
 		if _glow_sprite != null:
 			swaying.append(_glow_sprite)
 		SwayKick.attach(self, swaying, Rect2(Vector2.ZERO, data.size), data.sway)
-	set_process(data.has_glow or data.light_radius > 0.0 or data.steam)
+	set_process(data.has_glow or data.light_radius > 0.0 or (data.steam and data.steam_wisps.is_empty()))
 	_time = randf() * 10.0
 
 
@@ -140,6 +144,24 @@ static func _scan_material(strength: float) -> ShaderMaterial:
 		material.set_shader_parameter(&"strength", strength)
 		_scan_materials[strength] = material
 	return _scan_materials[strength]
+
+
+## 呼吸的材質（NE-462）：每件擺設自己一份（範圍與相位不同），會呼吸的擺設很少。資料不對就記錄並保持靜止。
+static func breathe_material(prop: PropData, flipped := false) -> ShaderMaterial:
+	var problem := prop.breathe_problem()
+	if not problem.is_empty():
+		push_error("[PropNode] %s 的呼吸資料有問題，保持靜止：%s" % [prop.id, problem])
+		return null
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://game/level/environment/breathe.gdshader")
+	var r := prop.breathe_region
+	# 翻轉的擺設：貼圖 UV 是原圖的，不用另外鏡像（Sprite2D 的 flip 只翻畫的位置）。
+	material.set_shader_parameter(&"region", Vector4(r.position.x, r.position.y, r.size.x, r.size.y))
+	material.set_shader_parameter(&"amount", prop.breathe_amount)
+	material.set_shader_parameter(&"period", prop.breathe_period)
+	material.set_shader_parameter(&"phase", float(hash(prop.id) % 628) / 100.0)
+	material.set_shader_parameter(&"motion", 0.0 if Settings.get_reduce_ui_motion() else 1.0)
+	return material
 
 
 func _scale_for(tex: Texture2D) -> Vector2:
@@ -225,7 +247,7 @@ func _add_occluder() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
-	if data.steam and _on_screen:
+	if data.steam and data.steam_wisps.is_empty() and _on_screen:
 		_steam_timer -= delta
 		if _steam_timer <= 0.0:
 			_steam_timer = STEAM_INTERVAL * randf_range(0.7, 1.4)

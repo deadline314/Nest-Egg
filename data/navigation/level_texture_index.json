@@ -697,7 +697,7 @@
 		"res://data/levels/ch1_rooftop.tres": {
 			"layout": "res://data/levels/ch1_rooftop_map.json",
 			"level_sha256": "521e1012941325a6d40bb3b7a95c00c3d7b067d629be05ef024939e34b032a9a",
-			"layout_sha256": "ef81a9898f1f65ea6901c9c2f91cbb87ac4d620d4a7e83da076c86c19685c2ea",
+			"layout_sha256": "4078dbe65b04ae2c83bbc31042cb9dbc4a08a9fc9ab901c115f00839a887824f",
 			"paths": {
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut_n.png": false,
@@ -803,7 +803,7 @@
 		"res://data/levels/ch1_stall.tres": {
 			"layout": "res://data/levels/ch1_stall_map.json",
 			"level_sha256": "458af9b5fc600614727577606b70ba9114cf08656202141ee2d785810f604bb2",
-			"layout_sha256": "90e3fb65d489ec9aae584b2ae63cbc0fae52fc2e18e36966a17d3157dc7d7d61",
+			"layout_sha256": "8e296c277512da0c5e2a25269608f2e3301668c04d97f4123b14b339ea33cdf9",
 			"paths": {
 				"res://art/environment/scene_props/common/common__chipped_bowl.png": true,
 				"res://art/environment/scene_props/common/common__chipped_bowl_n.png": false,

@@ -79,6 +79,19 @@ func stand_heights(x: float) -> PackedFloat32Array:
 	return result
 
 
+
+## 拾取物與可互動物佔的範圍（世界座標）：近前景不蓋住它們。每個一格寬、從腳底往上兩格高。
+func reachable_items() -> Array[Rect2]:
+	var result: Array[Rect2] = []
+	for spawn in spawns:
+		var res: Variant = spawn.get("resource")
+		if res is CreditPileData or res is ConsumableData or res is StoryItemData or res is ThrowableData or res is WeaponGrantData \
+				or res is WeaponUpgradeData or res is NpcData or res is MechanismData or res is ShopData or res is PortalData \
+				or res is HidingSpotData:
+			var feet: Vector2 = spawn["position"]
+			result.append(Rect2(feet.x - tile_size * 0.5, feet.y - tile_size * 2.0, tile_size, tile_size * 2.0))
+	return result
+
 ## 從格子 (x, y) 往下找到的第一個地表（實心或平台）的像素高度；沒有則為 INF。
 func floor_below(x: int, y: int) -> float:
 	for yy in range(maxi(0, y), height):

@@ -30,6 +30,18 @@ const KINDS: Dictionary = {
 static var _soft_texture: GradientTexture2D
 
 
+## 舞台道具圖對應的擺設資料（NE-462）：res://art/environment/scene_props/<包>/<id>.png → res://data/environment/scene_props/<包>/<id>.tres。
+## 沒有對應的資料（背景圖、角色道具）回傳 null，照原本的靜態圖。
+static func prop_data_for(path: String) -> PropData:
+	const ART := "res://art/environment/scene_props/"
+	if not path.begins_with(ART) or not path.ends_with(".png"):
+		return null
+	var data_path := "res://data/environment/scene_props/" + path.trim_prefix(ART).get_basename() + ".tres"
+	if not ResourceLoader.exists(data_path):
+		return null
+	return load(data_path) as PropData
+
+
 ## 建立一層。def 缺欄位或種類不明時回傳 null，並記錄 where（例如「場景 shop_night 第 3 層」）。
 static func create(def: Dictionary, where: String) -> Node2D:
 	var state_issue := prop_state_problem(def)
@@ -369,6 +381,7 @@ class _Sprite:
 	var _anchored := false
 	var _anchor_source := Vector2.ZERO
 	var _anchored_children: Array[WeakRef] = []
+	var _wisps: Array[SteamWisp] = []
 
 	## 有同名 `_glow.png` 時疊上自發光層（加亮混合），道具的窗光、霓虹在演出裡也會亮。
 	func _init(def: Dictionary) -> void:
@@ -426,12 +439,16 @@ class _Sprite:
 			glow_sprite.self_modulate = LightKit.glow(Color.WHITE, float(def.get("glow_intensity", 1.2)))
 			add_child(glow_sprite)
 		_apply_geometry()
+		# 擺設資料有一縷縷熱氣（NE-462）：舞台用到同一張道具圖就跟關卡一樣有，不用逐場加。只在預設狀態（例如還沒吃完）顯示。
+		_wisps = SteamWisp.attach(self, StageLayers.prop_data_for(path), _world_width)
 		if def.get("initial_state", "default") != "default":
 			set_prop_state(def["initial_state"])
 
 	func set_prop_state(state: String) -> bool:
 		if not supports_prop_state(state):
 			return false
+		for wisp in _wisps:
+			wisp.visible = state == "default"
 		texture = _state_textures[state]
 		scale = Vector2.ONE * (_world_width / float(texture.get_width()))
 		if _glow_sprite != null:
