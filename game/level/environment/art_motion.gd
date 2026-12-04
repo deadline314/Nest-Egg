@@ -55,7 +55,7 @@ static func reload() -> void:
 ## size 是量範圍時的圖片大小，範圍都用那個大小的像素寫：[左, 上, 寬, 高]，上緣是固定的那一端。
 static func _parse(entry: Variant) -> Dictionary:
 	if not entry is Dictionary or not entry.get("size") is Array or (entry["size"] as Array).size() != 2:
-		return {"problem": "缺少 size（[寬, 高]）"}
+		return {"problem": "缺少 size（圖片的寬與高，兩個數字）"}
 	var size := Vector2(float(entry["size"][0]), float(entry["size"][1]))
 	if size.x <= 0.0 or size.y <= 0.0:
 		return {"problem": "的 size 無效"}
@@ -67,7 +67,7 @@ static func _parse(entry: Variant) -> Dictionary:
 			return {"problem": "的 %s 要是陣列、最多 %d 塊" % [field[0], field[1]]}
 		for rect: Variant in list:
 			if not rect is Array or (rect as Array).size() != 4 or not (rect as Array).all(func(v: Variant) -> bool: return v is float or v is int):
-				return {"problem": "的 %s 有一塊不是 [左, 上, 寬, 高]：%s" % [field[0], rect]}
+				return {"problem": "的 %s 每一塊要是四個數字（左、上、寬、高）：%s" % [field[0], rect]}
 			var area := Rect2(float(rect[0]) / size.x, float(rect[1]) / size.y, float(rect[2]) / size.x, float(rect[3]) / size.y)
 			if area.size.x <= 0.0 or area.size.y <= 0.0 or not Rect2(Vector2.ZERO, Vector2.ONE).encloses(area):
 				return {"problem": "的 %s 有一塊超出圖片：%s" % [field[0], rect]}
