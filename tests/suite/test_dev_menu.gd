@@ -10,6 +10,7 @@ func run() -> void:
 	_test_tool_list_validation()
 	await _test_open_close()
 	await _test_choose()
+	await _test_depth_overlay()
 
 
 func _press(keycode: Key) -> void:
@@ -89,3 +90,24 @@ func _collect_tooltip_gaps(node: Node, into: PackedStringArray) -> void:
 		into.append((node as Button).text)
 	for child in node.get_children():
 		_collect_tooltip_gaps(child, into)
+
+
+## F7 深度疊圖（NE-553）：開了換材質、關掉還原；舞台的物件與演員關掉後回到原本的材質。
+func _test_depth_overlay() -> void:
+	var stage := StageLibrary.build(&"ch3_office_hall")
+	runner.add_child(stage)
+	var front: CanvasItem = null
+	for node: Node in stage.find_children("*", "", true, false):
+		if node.has_meta(&"kind") and str(node.get_meta(&"depth", "back")) == "front":
+			front = node as CanvasItem
+			break
+	var before: Material = front.material if front != null else null
+	_press(KEY_F7)
+	await frames(1)
+	check(is_instance_valid(DevMenu._depth_overlay), "F7 opens the depth overlay in debug builds")
+	_press(KEY_F7)
+	await frames(2)
+	check(not is_instance_valid(DevMenu._depth_overlay), "a second F7 closes it")
+	check(front == null or front.material == before, "closing the overlay restores every tinted material")
+	stage.queue_free()
+

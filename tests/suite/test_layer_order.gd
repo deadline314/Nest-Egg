@@ -220,6 +220,18 @@ func _test_level_scenery(path: String) -> void:
 		for sprite in player.find_children("*", "Sprite2D", true, false):
 			rig_min = mini(rig_min, (sprite as Sprite2D).z_index)
 	check(player == null or rig_min >= WorldLayers.CHARACTER_MIN_Z, "%s: the player's lowest part (%d) is not below the registered minimum" % [path.get_file(), rig_min])
+	# 深度疊圖（F7）：主角要塗成角色的顏色，不會跟著裝它的容器變成別的顏色（NE-553）。
+	if player != null:
+		var overlay: Node = (load("res://tools/occlusion/depth_overlay.gd") as GDScript).new()
+		level.add_sibling(overlay)
+		var sprites := player.find_children("*", "Sprite2D", true, false).filter(func(n: Node) -> bool: return (n as CanvasItem).material is ShaderMaterial)
+		var tints := {}
+		for sprite: Node in sprites:
+			var tint: Variant = ((sprite as CanvasItem).material as ShaderMaterial).get_shader_parameter("tint")
+			if tint != null:
+				tints[tint] = true
+		check(tints.keys() == [overlay.get_script().get_script_constant_map()["ACTOR"]], "%s: the depth overlay paints the player as a character (%s)" % [path.get_file(), tints.keys()])
+		overlay.free()
 	# 看板、檢查點、出入口、開關這類實體排在角色零件之下，角色站在它們前面時不會「後腳在後、前腳在前」。
 	var offenders := PackedStringArray()
 	var signs := 0
