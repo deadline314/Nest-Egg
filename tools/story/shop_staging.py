@@ -47,8 +47,15 @@ RIN_NOTEBOOK = {
 RIN_NOTEBOOK_GRIP = [60.0, 42.0]
 
 
+# 立繪下緣之外的地板（tools/story/shop_floor_apron.py 產生）：沒有對話框時鏡頭會拍到那裡。
+SHOP_FLOOR_APRON = {
+    "kind": "sprite", "id": "shop_floor_apron", "path": "res://art/environment/stages/pawnshop_front_floor.png",
+    "pos": [-64, 396], "scale": 0.5, "source_width": 1536, "filter": "linear", "support": "立繪地板往前的延伸",
+}
+
+
 def shop_front_layers():
-    return [SHOP_LEANING_UMBRELLA, SHOP_UMBRELLA_STAND, SHOP_BASEMENT_DOOR, SHOP_COUNTER_FRONT, RIN_NOTEBOOK]
+    return [SHOP_FLOOR_APRON, SHOP_LEANING_UMBRELLA, SHOP_UMBRELLA_STAND, SHOP_BASEMENT_DOOR, SHOP_COUNTER_FRONT, RIN_NOTEBOOK]
 
 
 SHOP_FLOOR = 348
@@ -56,7 +63,7 @@ RIN_SCALE = 3.4
 K_SCALE = 3.6
 # 21:9 下人在框內最多推到 0.92（老 K 的頭頂 y≈145 要在上黑邊之下、凜的腳 y=348 要在對話框之上）。
 SHOT_WIDE = (320, 290, 0.88)
-SHOT_COUNTER = (272, 292, 0.92)
+SHOT_COUNTER = (285, 292, 0.92)   # 再往左會拍到立繪左緣外面
 
 
 def _stage(fade, props, shot=SHOT_WIDE):
@@ -250,9 +257,9 @@ def notebook_insert(wait):
 def basement_last_look(wait, fade):
     """回到店面：凜闔上本子，看著門縫的光；最後一格同時看得到她的臉與門縫。"""
     return [
-        _stage(0.35, {"basement_door": {"state": "lit"}}, shot=(284, 292, 0.9)),  # 本子收好之後切回來：凜看著門縫
+        _stage(0.35, {"basement_door": {"state": "lit"}}, shot=(292, 292, 0.9)),  # 本子收好之後切回來：凜看著門縫
         _actor("rin", "rin", 170, -1, 2, speaker="rin", pose="idle"),
-        _cam((280, 292, 0.92), 2.0),
+        _cam((285, 292, 0.92), 2.0),
         wait(1.4),
         fade(1.0, 1.4),
     ]

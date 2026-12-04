@@ -253,7 +253,7 @@ _COLLECTION_RECEIPT_LAYERS, COLLECTION_RECEIPT_STAMP = collection_receipt_stagin
     _COLLECTION_DESK, COLLECTION_CLERK_X, COLLECTION_BEHIND)
 COLLECTION = Stage(
     "ch2_collection_desk", floor=COLLECTION_FLOOR, scale=2.0, shot=(330, 226, 1.2), floors=(COLLECTION_BEHIND,),
-    layers=({"kind": "gradient", "top": "#0a0614", "bottom": "#1a1024", "parallax": 0.0},
+    layers=({"kind": "gradient", "top": "#0e1648", "bottom": "#0e1648", "parallax": 0.0},
             background("neon_market", modulate="#c8c0d0"),
             {"kind": "glow", "pos": [420, 250], "radius": 160, "color": "#ff8a6a", "intensity": 0.6, "additive": True, "alpha": 0.25,
              "pulse": 0.06, "pulse_depth": 0.2},
@@ -280,7 +280,7 @@ PAWNSHOP = replace(PAWNSHOP, layers=tuple(
 RENT_WINDOW = Stage(
     "ch2_rent_window", floor=rent_window_staging.FLOOR, scale=rent_window_staging.ACTOR_SCALE,
     shot=(350, 294, 1.15),
-    layers=({"kind": "gradient", "top": "#0a0614", "bottom": "#1a1024", "parallax": 0.0},
+    layers=({"kind": "gradient", "top": "#0e1648", "bottom": "#0e1648", "parallax": 0.0},
             background("neon_market", modulate="#c8c0d0")) + rent_window_staging.layers(),
     furniture=rent_window_staging.furniture())
 
@@ -293,7 +293,7 @@ MEDIC_LEDGER = Stage(
 # S05 查核證在市集濕路面上出示；背景中間的公眾攤道保持可見。
 MARKET_PASS = Stage(
     "ch2_market_pass", floor=market_pass_staging.FLOOR, scale=market_pass_staging.ACTOR_SCALE, shot=(337, 243, 1.14),
-    layers=({"kind": "gradient", "top": "#0a0614", "bottom": "#1a1024", "parallax": 0.0},
+    layers=({"kind": "gradient", "top": "#0e1648", "bottom": "#0e1648", "parallax": 0.0},
             background("neon_market", modulate="#b8b0c3"),
             {"kind": "glow", "pos": [325, 235], "radius": 160, "color": "#f9c28c", "intensity": 0.52,
              "additive": True, "alpha": 0.28, "pulse": 0.04, "pulse_depth": 0.12},

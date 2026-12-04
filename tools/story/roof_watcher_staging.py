@@ -15,15 +15,16 @@ START_X = 521.0
 DOOR_X = 569.0
 FOLD_X = 550.0
 SHOT = (526, 152, 1.8)
-GRIP = [158.5, 171.5]
+GRIP = [158.5, 180.0]
 HAND = [75.5, 48.5]
-LOCAL_HAND = [0.0, -25.0]   # 握把舉到肩高：傘緣（傘骨尖）要在頭頂之上，頭的剪影才看得到（原本 −22 傘面整個蓋住頭，NE-551）
+CANOPY_SCALE = 0.095   # 傘面寬約 0.88H（150 公分）；原本 0.14 有 222 公分，比人還寬（NE-503）
+LOCAL_HAND = [0.0, -28.4]   # 握在傘柄下端、舉到下巴高：傘緣（傘骨尖）要在頭頂之上，頭的剪影才看得到；改傘的大小時這兩個數字要一起重量（NE-551）
 CLOSED_HAND = [0.0, -20.0]
 CLOSED_GRIP = [54.5, 53.5]
 
 
 def layers() -> tuple[dict, ...]:
-    canopy_scale = 0.14
+    canopy_scale = CANOPY_SCALE
     exit_scale = 0.168
     exit_art = "res://art/environment/scene_props/rooftop/rooftop__stairwell_hut.png"
     exit_left = 530
@@ -32,7 +33,7 @@ def layers() -> tuple[dict, ...]:
     return (
         dict(kind="sprite", id="opposite_stairwell", path=exit_art,
              source_width=422, region=[0, 0, 422, 432], pos=[exit_left, exit_top], scale=exit_scale,
-             filter="linear", modulate="#4c6077", support="對面屋頂梯間承重於遠景女兒牆後方"),
+             filter="linear", lighting="baked", modulate="#5f7f9e", support="對面屋頂梯間承重於遠景女兒牆後方"),
         dict(kind="sprite", id=UMBRELLA, path="res://art/environment/scene_props/suo_boat/suo_boat__boat_umbrella.png",
              source_width=324, region=[0, 0, 324, 188],
              pos=[START_X - GRIP[0] * canopy_scale, FLOOR + LOCAL_HAND[1] - GRIP[1] * canopy_scale],
@@ -46,7 +47,7 @@ def layers() -> tuple[dict, ...]:
              support="收起後仍由灰衣人手中提著"),
         dict(kind="sprite", id="opposite_door_leaf", path=exit_art,
              source_width=422, region=[181, 166, 94, 266], pos=[exit_left + 181 * exit_scale, exit_top + 166 * exit_scale],
-             scale=exit_scale, filter="linear", modulate="#4c6077", depth="front", support="同一梯間的前方門扇"),
+             scale=exit_scale, filter="linear", lighting="baked", modulate="#5f7f9e", depth="front", support="同一梯間的前方門扇"),
     )
 
 

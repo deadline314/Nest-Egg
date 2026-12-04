@@ -9,7 +9,7 @@ STAMP = "collection_receipt_stamp"
 MARK = "collection_receipt_mark"
 # Widths on the existing stage, normalized from the 96- and 49-pixel sources.
 PAPER_SCALE = 19.0 / 96
-STAMP_SCALE = 18.0 / 49
+STAMP_SCALE = 12.0 / 49
 HAND_CONTACT = [79.5, 37.5]
 
 

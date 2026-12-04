@@ -10,8 +10,8 @@
  "layers": [
   {
    "kind": "gradient",
-   "top": "#0a0614",
-   "bottom": "#1a1024",
+   "top": "#0e1648",
+   "bottom": "#0e1648",
    "parallax": 0.0
   },
   {

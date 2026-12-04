@@ -27,6 +27,19 @@
     },
     {
       "kind": "sprite",
+      "id": "shop_floor_apron",
+      "path": "res://art/environment/stages/pawnshop_front_floor.png",
+      "pos": [
+        -64,
+        396
+      ],
+      "scale": 0.5,
+      "filter": "linear",
+      "source_width": 1536,
+      "support": "立繪地板往前的延伸"
+    },
+    {
+      "kind": "sprite",
       "id": "coat_hooks",
       "path": "res://art/environment/stages/ch4_pawnshop_coat_hooks.png",
       "pos": [

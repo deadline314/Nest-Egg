@@ -604,6 +604,10 @@ func _audit21_actors(cutscene: CutscenePlayer) -> Dictionary:
 					lowest = maxf(lowest, stage.to_local(actor.rig.bone(bone_name).global_position).y)
 			if lowest > -INF:
 				info["foot_y"] = snappedf(lowest, 0.1)
+			if actor.pose == &"sit":
+				var seat := CutsceneSeat.measure(actor, stage)
+				if bool(seat.get("ok", false)):
+					info["seat_contact"] = [snappedf(seat["contact"].x, 0.1), snappedf(seat["contact"].y, 0.1)]
 			# 頭頂與兩手的接觸點（NE-531：傘緣要高過頭頂、握點要在手上）。
 			var head := PropHandling.head_span(actor, stage)
 			if head.has_area():

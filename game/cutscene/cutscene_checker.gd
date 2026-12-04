@@ -550,6 +550,33 @@ static func settled_states(scene: Dictionary) -> Array[Dictionary]:
 	return states
 
 
+## 說話時背對在場所有人的台詞（NE-503）：走位之後忘了轉回來，兩個人就背對背講話。
+## 只看畫面裡的人，和講者幾乎同一個位置（8 像素內）的不算；故意背對的登記在 TURNED_AWAY_PATH。
+const TURNED_AWAY_PATH := "res://data/staging/turned_away_lines.json"
+
+
+static func turned_away_lines(scene_id: String, scene: Dictionary, allowed: Dictionary) -> PackedStringArray:
+	var problems := PackedStringArray()
+	var speaker_of: Dictionary[String, String] = {}
+	for step: Variant in scene.get("steps", []):
+		if step is Dictionary and step.get("do") == "actor":
+			speaker_of[str(step.get("id", ""))] = str(step.get("speaker", ""))
+	for state in settled_states(scene):
+		if state["kind"] != "say":
+			continue
+		var line := str(state["step"].get("text", ""))
+		var half_width := STAGE_SIZE.x * 0.5 / float(state["zoom"])
+		var visible: Array = (state["actors"] as Array).filter(func(actor: Dictionary) -> bool: return absf(actor["feet"].x - state["cam"].x) <= half_width)
+		var talker: Array = visible.filter(func(actor: Dictionary) -> bool: return speaker_of.get(actor["id"], "") == str(state["step"].get("speaker", "")))
+		if talker.is_empty() or visible.size() < 2 or allowed.keys().any(func(opening: String) -> bool: return line.begins_with(opening)):
+			continue
+		var from: float = talker[0]["feet"].x
+		var facing: int = talker[0]["facing"]
+		if visible.all(func(actor: Dictionary) -> bool: return actor["id"] == talker[0]["id"] or (actor["feet"].x - from) * facing < -8.0):
+			problems.append("%s 第 %d 步：「%s」說「%s」時背對在場的人；先用 face 轉過去，故意的登記在 %s" % [scene_id, state["index"], talker[0]["id"], line.left(16), TURNED_AWAY_PATH.get_file()])
+	return problems
+
+
 ## 過場的文字框不蓋住講者（NE-492）：每一句台詞的對話框、每一個選擇框，都要有一個不蓋住在場演員臉與上半身的位置，
 ## 或鏡頭讓位後有。legacy = true 時改量舊的固定位置（對話框在下、選擇框在右上），用來算修前蓋住幾句。
 static func text_box_problems(scene_id: String, scene: Dictionary, legacy := false) -> PackedStringArray:

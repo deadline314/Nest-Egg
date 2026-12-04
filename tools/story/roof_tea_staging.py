@@ -12,10 +12,10 @@ SCALE = 0.49
 LEFT = 320.0 - 182.0 * SCALE
 TOP = FLOOR - 352.0 * SCALE
 CUP = "rin_roof_cup"
-# 鷺坐右邊的凳子（座面 x 353～389）：面向左坐時臀部在原點右邊約 18，原點放在 353 臀部才在座面中間。
-EGRET_SEAT_X = 353
-CUP_REGION = (123, 203, 35, 47)
-CUP_GRIP = [126, 234]
+# 鷺坐右邊的凳子（座面 x 353～389）：坐著時骨盆就在原點上方，原點要在座面中間偏前。
+EGRET_SEAT_X = 368
+CUP_REGION = (131, 233, 22, 15)  # 只框杯子；框進桌緣的話，拿起杯子會連桌緣一起拿走
+CUP_GRIP = [133.5, 242]
 CUP_SLIDE = 16
 SIP = [273.0, 154.0]
 CARRY = [284.0, 194.0]  # 彎腰、站直和兩者之間都搆得到；再高會擋住彎腰時的臉
@@ -32,7 +32,9 @@ def stage_point(x: float, y: float) -> list[float]:
 
 def layers() -> tuple[dict, ...]:
     # 只把左杯拆成四周的原貼圖片段。杯子拿起時，桌面與另一杯仍留在原位。
-    bands = ((0, 0, 364, 203), (0, 203, 123, 47), (158, 203, 206, 47), (0, 250, 364, 110))
+    x, y, width, height = CUP_REGION
+    right, bottom = x + width, y + height
+    bands = ((0, 0, 364, y), (0, y, x, height), (right, y, 364 - right, height), (0, bottom, 364, 360 - bottom))
     pieces = tuple(dict(kind="sprite", path=ART, source_width=364, region=list(region),
                         pos=stage_point(*region[:2]), scale=SCALE, filter="linear", modulate="#bdcbd9",
                         furniture_ref="rooftop_tea_table")
@@ -40,8 +42,9 @@ def layers() -> tuple[dict, ...]:
     cup = dict(kind="sprite", id=CUP, path=ART, source_width=364, region=list(CUP_REGION),
                pos=stage_point(*CUP_REGION[:2]), scale=SCALE, filter="linear",
                modulate="#bdcbd9", support="rooftop_tea_table", furniture_ref=CUP)
-    table_under_cup = dict(kind="sprite", path=ART, source_width=364, region=[123, 251, 35, 3],
-                           pos=stage_point(123, 247), scale=SCALE, filter="linear",
+    # 杯底壓住的兩列桌緣：用旁邊乾淨的同一列補上。
+    table_under_cup = dict(kind="sprite", path=ART, source_width=364, region=[x - width - 3, bottom, width, 2],
+                           pos=stage_point(x, bottom), scale=SCALE, filter="linear",
                            modulate="#bdcbd9", furniture_ref="rooftop_tea_table")
     card = market_pass_staging.layer()
     card["pos"] = [round(point - edge * card["scale"], 3) for point, edge in zip(CARD_SHOW, EGRET_EDGE)]
@@ -49,15 +52,16 @@ def layers() -> tuple[dict, ...]:
     return pieces + (table_under_cup, cup, card)
 
 
+# 凳面看得到的是 285～290 這幾列（後緣到前緣），人坐在靠前緣的地方。
 def furniture() -> tuple[dict, ...]:
     def measured(ident, kind, x0, y0, x1, y1, **support):
         return dict(id=ident, kind=kind, rect=stage_point(x0, y0) + [round((x1-x0)*SCALE,3), round((y1-y0)*SCALE,3)], **support)
     return (
         measured("rooftop_tea_table", "table", 96, 247, 262, 350),
-        measured("roof_left_stool", "seat", 35, 285, 99, 351),
-        measured("roof_right_stool", "seat", 250, 285, 322, 351),
-        measured(CUP, "cup", 123, 224, 157, 250, support="rooftop_tea_table"),
-        measured("egret_roof_cup", "cup", 188, 224, 214, 249, support="rooftop_tea_table"),
+        measured("roof_left_stool", "seat", 35, 290, 99, 351),
+        measured("roof_right_stool", "seat", 250, 290, 322, 351),
+        measured(CUP, "cup", 131, 234, 153, 250, support="rooftop_tea_table"),
+        measured("egret_roof_cup", "cup", 193, 234, 213, 250, support="rooftop_tea_table"),
     )
 
 
@@ -133,4 +137,7 @@ def pass_check_card() -> list[dict]:
         # 兩人同時走開：凜的那一步排在前面（不等），坐姿檢查量鷺坐下時才看得到凜已經退到 268
         dict(do="move", id="rin", to=[268, FLOOR], time=0.48, pose="walk", then="idle", wait=False),
         dict(do="move", id="egret", to=[EGRET_SEAT_X, FLOOR], time=0.48, pose="walk", then="sit", wait=True, pose_reason="鷺回到茶桌右邊的凳子坐下。", pose_support="臀部在右邊凳子的座面，兩腳踩在屋頂 y262。"),
+        # 各退一步之後轉回來面對面：少了這兩步，「查完這筆就能結案？」是背對背說的。
+        dict(do="face", id="rin", dir=1),
+        dict(do="face", id="egret", dir=-1),
     ]

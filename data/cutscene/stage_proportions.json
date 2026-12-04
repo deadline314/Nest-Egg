@@ -264,6 +264,9 @@
   "ch2_medic_transport__broken_umbrella": {
    "kind": "s13_open_umbrella"
   },
+  "ali_kitchen__patched_umbrella": {
+   "kind": "closed_umbrella"
+  },
   "ch2_medic_transport__closed_umbrella": {
    "kind": "closed_umbrella"
   },

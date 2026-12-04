@@ -12,6 +12,7 @@ build() 另外提供舊稿舞台與保留場景，供正式轉譯器使用。
 """
 import argparse
 import json
+import math
 import os
 import sys
 
@@ -81,7 +82,7 @@ RAIN_LAYER = {
 }
 FURNITURE = {
     # 屋頂：水塔左邊那個電箱（頂面 y≈200、底邊 y≈232，NE-500 疊格線量）。劇本 C1-03 鷺坐在水塔邊，坐的就是它。
-    'ch1_rooftop': [{"id": "roof_utility_box", "kind": "seat", "rect": [520, 200, 42, 32], "support": "立在女兒牆前的碎石屋頂上（背景那一層，比演員的地面線遠 30 像素）"}],
+    'ch1_rooftop': [{"id": "roof_utility_box", "kind": "seat", "rect": [520, 203, 42, 29], "support": "立在女兒牆前的碎石屋頂上（背景那一層，比演員的地面線遠 30 像素）"}],
     # 診間的復原檢查台：量自立繪（台面 y≈194、台座落在地面 280、x 243～388）。比一般診療台高，凜坐在邊緣腳懸空是劇本要的。
     # high：檢查台比小腿高，坐著腳懸空是正常的（NE-530 的坐姿檢查不要求腳踩地，但要是彎膝的坐姿）。
     'ch1_revival_room': [{"id": "exam_table", "kind": "treatment_bed", "rect": [243, 194, 145, 86], "high": True}],
@@ -102,11 +103,22 @@ FURNITURE = {
 STAGE_ART = {
     'ch1_pawnshop_kitchen': kitchen_staging.BACKGROUND,
 }
+# 吧台檯面在立繪裡是 y 178～184 的一條；東西放在中間，不放在後緣（放後緣看起來像浮在檯面後面）。
+COUNTER_Y = 181.5
+
+
+def counter_shadow(ident, x, half_width):
+    """檯面上東西底下的接觸陰影。東西拿起來或移走時用 prop_visible 關掉，放下的位置另放一塊。"""
+    return {"kind": "poly", "id": ident, "color": "#16050cb0", "visible": False, "points": [
+        [round(x + half_width * math.cos(i * math.tau / 16), 2), round(COUNTER_Y - 0.2 + 1.1 * math.sin(i * math.tau / 16), 2)]
+        for i in range(16)]}
+
+
 # Crop only the pot above the stove, with its base on the lounge counter.
 LOUNGE_POT = {
     "kind": "sprite", "id": "ali_lounge_soup_pot",
     "path": "res://art/environment/scene_props/ali_kitchen/ali_kitchen__soup_stove.png",
-    "pos": [294, 179], "region": [0, 0, 168, 100], "pivot": [84, 100],
+    "pos": [294, COUNTER_Y], "region": [0, 0, 168, 100], "pivot": [84, 100],
     "scale": 0.17, "source_width": 181, "filter": "linear", "visible": False,
     "modulate": "#cab7bc",
 }
@@ -114,7 +126,7 @@ LOUNGE_POT = {
 LOUNGE_BOWL = {
     "kind": "sprite", "id": "ali_lounge_soup_bowl",
     "path": "res://art/environment/scene_props/guest_book_contacts/chen_soup_props.png",
-    "pos": [266, 179], "region": [2, 52, 82, 41], "pivot": [41, 41],
+    "pos": [266, COUNTER_Y], "region": [2, 52, 82, 41], "pivot": [41, 41],
     # NE-500：碗口約一個頭寬（真碗約 15 公分），原本 0.24 是頭寬的 1.6 倍。
     "scale": 0.16, "source_width": 128, "filter": "linear", "visible": False,
     "modulate": "#edc9c0",
@@ -123,9 +135,25 @@ LOUNGE_BOWL = {
 LOUNGE_CUP = {
     "kind": "sprite", "id": "ali_lounge_closing_cup",
     "path": "res://art/environment/scene_props/revival_room_contacts/clinic_atlas.png",
-    "pos": [296, 179], "region": [131, 776, 396, 328], "pivot": [198, 315],
+    "pos": [296, COUNTER_Y], "region": [131, 776, 396, 328], "pivot": [198, 315],
     "scale": 0.024, "source_width": 1254, "filter": "linear", "visible": False,
-    "modulate": "#d5b5a1", "depth": "front",
+    "modulate": "#a67c6e", "depth": "front",
+}
+LOUNGE_POT_TO, LOUNGE_CUP_SHIFT = 282, 9  # 阿梨把鍋推到這裡；收杯子往自己那側移這麼多
+LOUNGE_SHADOWS = [
+    counter_shadow("ali_lounge_pot_shadow", LOUNGE_POT["pos"][0], 12.5),
+    counter_shadow("ali_lounge_pot_shadow_pushed", LOUNGE_POT_TO, 12.5),
+    counter_shadow("ali_lounge_bowl_shadow", LOUNGE_BOWL["pos"][0], 5.0),
+    counter_shadow("ali_lounge_cup_shadow", LOUNGE_CUP["pos"][0], 5.0),
+    counter_shadow("ali_lounge_cup_shadow_moved", LOUNGE_CUP["pos"][0] + LOUNGE_CUP_SHIFT, 5.0),
+]
+# 阿梨的油紙傘（劇本 C1-12「角落靠著一把油紙傘」，不解釋）：只裁傘，不要陶甕；靠在吧台左端外側。
+LOUNGE_UMBRELLA = {
+    "kind": "sprite", "id": "ali_lounge_paper_umbrella",
+    "path": "res://art/environment/scene_props/ali_kitchen/ali_kitchen__patched_umbrella.png",
+    "pos": [44, 248], "region": [18, 0, 108, 276], "pivot": [38, 274], "angle": 0.2,
+    "scale": 0.195, "source_width": 152, "filter": "linear", "modulate": "#93706a",
+    "support": "斜靠在吧台左端",
 }
 from shop_staging import shop_front_layers  # noqa: E402  店面的櫃台前緣、地下室門、傘桶、凜的本子（NE-500）
 
@@ -200,7 +228,8 @@ def write_stage(stage_id, scene, top, bottom, rain, glow, extra):
     if stage_id == 'ch1_pawnshop_front':
         layers[2:2] = [dict(layer) for layer in shop_front_layers()]
     if stage_id == 'ch1_revival_lounge':
-        for index, (prop, kind) in enumerate(((LOUNGE_POT, "soup_pot"), (LOUNGE_BOWL, "cup"), (LOUNGE_CUP, "cup")), start=2):
+        layers[2:2] = [dict(LOUNGE_UMBRELLA)] + [dict(shadow) for shadow in LOUNGE_SHADOWS]
+        for index, (prop, kind) in enumerate(((LOUNGE_POT, "soup_pot"), (LOUNGE_BOWL, "cup"), (LOUNGE_CUP, "cup")), start=3 + len(LOUNGE_SHADOWS)):
             layers.insert(index, dict(prop, furniture_ref=prop["id"]))
             x, y = prop["pos"]
             width, height = prop["region"][2:]

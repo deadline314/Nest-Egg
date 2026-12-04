@@ -38,7 +38,7 @@ import ledger_dispute_staging  # noqa: E402
 ROOF_STAGE = roof_tea_staging.STAGE
 ROOF_FLOOR = 262
 ROOF_SCALE = 2.2
-ROOF_EGRET_SAG = 0.442  # tools/seat_contact_scan --solve：臀部落在右邊凳子的座面 y=229.2
+ROOF_EGRET_SAG = 0.484  # tools/seat_contact_scan --solve：臀部落在右邊凳子的座面 y=231.6
 
 
 def _roof_cast(fade: float = 1.0, *, cup_shifted: bool = False) -> list[dict]:
@@ -902,7 +902,7 @@ def _guest_book_frames(source: ProductionSource):
                             pose_reason="坐下陪成年客人談話。" if seated else None,
                             pose_support="左椅座面 x=204.25～272.25、y=209；腳底在地板 y=265.5。" if seated else None)
         if seated:
-            actor["seat_sag"] = 0.528  # NE-530：臀部落在左椅座面上
+            actor["seat_sag"] = 0.536  # NE-530：臀部落在左椅座面上
             if segment.options:
                 segment = replace(segment, options=segment.options + (_opt("back", "先回到凜那邊。", None, "剩下的客人之後還能再陪。"),))
         cast = [stage_scene("ch2_guest_book_room", x=320, y=206.3, zoom=0.84, fade_in=0.35, feet=265.5), actor]

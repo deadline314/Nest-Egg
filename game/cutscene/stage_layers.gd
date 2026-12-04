@@ -244,8 +244,9 @@ static func lit(value: Variant, intensity: float) -> Color:
 static func soft_texture() -> Texture2D:
 	if _soft_texture == null:
 		var gradient := Gradient.new()
-		gradient.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0)])
-		gradient.offsets = PackedFloat32Array([0.0, 1.0])
+		# 亮度照 (1 − r)² 往外降：光在線性空間相加，直線下降的邊緣在螢幕上會變成一圈看得見的圓（NE-503）。
+		gradient.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.5625), Color(1, 1, 1, 0.25), Color(1, 1, 1, 0.0625), Color(1, 1, 1, 0)])
+		gradient.offsets = PackedFloat32Array([0.0, 0.25, 0.5, 0.75, 1.0])
 		_soft_texture = GradientTexture2D.new()
 		_soft_texture.gradient = gradient
 		_soft_texture.fill = GradientTexture2D.FILL_RADIAL

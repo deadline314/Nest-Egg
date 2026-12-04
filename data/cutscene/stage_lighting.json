@@ -429,6 +429,16 @@
      "radius": 220,
      "energy": 0.35,
      "role": "rim"
+    },
+    {
+     "pos": [
+      384,
+      226
+     ],
+     "color": "#ffe9c8",
+     "radius": 90,
+     "energy": 0.5,
+     "role": "practical"
     }
    ],
    "note": "夜市，頭上是成片的霓虹招牌，攤位掛著紅燈籠。"
@@ -670,16 +680,16 @@
     },
     {
      "pos": [
-      640,
-      260
+      174,
+      190
      ],
      "color": "#5fd0b8",
-     "radius": 300,
-     "energy": 0.4,
-     "role": "rim"
+     "radius": 240,
+     "energy": 0.5,
+     "role": "practical"
     }
    ],
-   "note": "夜裡的巷口，左上一盞路燈，右下電話亭透出青綠色的光。"
+   "note": "夜裡的巷口，左上一盞路燈；電話亭在長椅左邊，青綠色的光照在坐著的人背後、站著的人臉上。"
   },
   "ch3_clinic_counter": {
    "ambient": "#dfe6e4",

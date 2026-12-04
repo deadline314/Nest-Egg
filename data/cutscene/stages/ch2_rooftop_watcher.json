@@ -79,7 +79,8 @@
    ],
    "scale": 0.168,
    "filter": "linear",
-   "modulate": "#4c6077",
+   "lighting": "baked",
+   "modulate": "#5f7f9e",
    "support": "對面屋頂梯間承重於遠景女兒牆後方"
   },
   {
@@ -94,10 +95,10 @@
     188
    ],
    "pos": [
-    498.81,
-    90.99
+    505.9425,
+    94.5
    ],
-   "scale": 0.14,
+   "scale": 0.095,
    "filter": "linear",
    "modulate": "#6a7387",
    "visible": true,
@@ -143,7 +144,8 @@
    ],
    "scale": 0.168,
    "filter": "linear",
-   "modulate": "#4c6077",
+   "lighting": "baked",
+   "modulate": "#5f7f9e",
    "depth": "front",
    "support": "同一梯間的前方門扇"
   }
@@ -154,9 +156,9 @@
    "kind": "seat",
    "rect": [
     520,
-    200,
+    203,
     42,
-    32
+    29
    ],
    "support": "立在女兒牆前的碎石屋頂上（背景那一層，比演員的地面線遠 30 像素）"
   }

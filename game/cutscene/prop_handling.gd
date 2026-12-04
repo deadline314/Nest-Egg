@@ -11,7 +11,9 @@ const RIM_DROP := 0.3
 const HIDDEN_MARGIN := 1.5
 
 static var _rules: Dictionary = {}
+static var _sizes: Dictionary = {}
 static var _loaded := false
+static var _opaque: Dictionary[String, Vector2] = {}
 
 
 static func rules() -> Dictionary:
@@ -20,6 +22,7 @@ static func rules() -> Dictionary:
 		var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH)) if FileAccess.file_exists(PATH) else null
 		if raw is Dictionary and raw.get("rules") is Dictionary:
 			_rules = raw["rules"]
+			_sizes = raw.get("held_sizes", {}) if raw.get("held_sizes") is Dictionary else {}
 		else:
 			push_error("[PropHandling] %s 讀不到 rules，道具拿法不檢查" % PATH)
 	return _rules
@@ -126,3 +129,67 @@ static func head_span(actor: CutsceneActor, holder: Node2D) -> Rect2:
 				box = Rect2(point, Vector2.ZERO) if first else box.expand(point)
 				first = false
 	return box
+
+
+## 一段過場裡每一件被拿起來的道具和拿它的人的比例（NE-503）。只在測試裡跑：要讀貼圖像素，不放進載入時的檢查。
+static func size_problems(scene_id: String, scene: Dictionary) -> PackedStringArray:
+	var problems := PackedStringArray()
+	var stage := {}
+	var heights: Dictionary[String, float] = {}
+	var index := 0
+	for raw: Variant in CutsceneChecker._expanded_steps(scene.get("steps", [])):
+		index += 1
+		if not raw is Dictionary:
+			continue
+		match str(raw.get("do", "")):
+			"scene":
+				stage = StageLibrary.definition(StringName(str(raw.get("id", ""))))
+				heights.clear()
+			"actor":
+				heights[str(raw.get("id", ""))] = RigLibrary.standing_height(str(raw.get("kind", ""))) * float(raw.get("scale", 2.0))
+			"prop_hold":
+				for layer: Variant in stage.get("layers", []):
+					if layer is Dictionary and layer.get("id", "") == raw.get("id"):
+						var issue := size_problem(layer, heights.get(str(raw.get("actor", "")), 0.0))
+						if not issue.is_empty():
+							problems.append("動畫場景 %s 第 %d 步，%s 拿的道具：%s" % [scene_id, index, raw.get("actor", ""), issue])
+	return problems
+
+
+## 手上道具看得見的長邊要落在它那一類的範圍（角色身高 H 的倍數，data/cutscene/prop_handling.json 的 held_sizes）。
+static func size_problem(layer: Dictionary, actor_height: float) -> String:
+	rules()
+	var id := str(layer.get("id", ""))
+	var kind := str(_sizes.get("props", {}).get(id, ""))
+	var limits: Variant = _sizes.get("kinds", {}).get(kind)
+	if not limits is Array or (limits as Array).size() != 2:
+		return "「%s」沒有在 %s 的 held_sizes 登記種類，大小沒辦法檢查" % [id, PATH]
+	if actor_height <= 0.0:
+		return "「%s」的持有人沒有骨架身高" % id
+	var visible := opaque_size(layer) * float(layer.get("scale", 1.0))
+	if visible == Vector2.ZERO:
+		return "「%s」的貼圖讀不到或整張透明（%s）" % [id, layer.get("path", "")]
+	var ratio := maxf(visible.x, visible.y) / actor_height
+	if ratio < float(limits[0]) or ratio > float(limits[1]):
+		return "「%s」長 %.3fH，%s應該在 %.2f～%.2fH（拿的人身高 %.0f）" % [id, ratio, kind, limits[0], limits[1], actor_height]
+	return ""
+
+
+## 圖層貼圖裡不透明部分的大小（原始貼圖像素，已扣掉 region 以外與透明邊）。
+static func opaque_size(layer: Dictionary) -> Vector2:
+	var path := str(layer.get("path", ""))
+	var key := "%s|%s" % [path, layer.get("region", "")]
+	if _opaque.has(key):
+		return _opaque[key]
+	var texture := load(path) as Texture2D if ResourceLoader.exists(path) else null
+	var image := texture.get_image() if texture != null else null
+	if image == null:
+		return Vector2.ZERO
+	if image.is_compressed():
+		image.decompress()
+	var ratio := float(layer.get("source_width", image.get_width())) / float(image.get_width())
+	var region := StageLayers.rect_of(layer.get("region"), Rect2(Vector2.ZERO, Vector2(image.get_size()) * ratio))
+	var part := image.get_region(Rect2i(Rect2(region.position / ratio, region.size / ratio)))
+	var found := Vector2(part.get_used_rect().size) * ratio
+	_opaque[key] = found
+	return found

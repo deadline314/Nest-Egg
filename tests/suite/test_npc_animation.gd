@@ -17,6 +17,7 @@ func run() -> void:
 	_test_cover_survives_repeated_noise()
 	_test_cower_restores_current_story_pose()
 	await _test_talking_and_listening()
+	await _test_seated_gestures_clear_the_face()
 	await _test_loops()
 	await _test_fallbacks()
 	await _test_combat_states_use_the_humanoid_animator()
@@ -247,6 +248,33 @@ func _test_talking_and_listening() -> void:
 	input.waving = true
 	var wave := await _rig_with(input)
 	check(_angle(wave, &"arm_front_upper") < -1.8, "waving raises the arm")
+
+
+## 坐著、靠著說話時，手勢不能把手掌蓋到自己臉上（手勢的角度是照站姿寫的，疊在本來就彎著的手臂上會彎兩次）。
+func _test_seated_gestures_clear_the_face() -> void:
+	for skin: String in ["old_k", "rin"]:
+		for posture: StringName in [&"sit", &"lean"]:
+			var holder := Node2D.new()
+			runner.get_tree().root.add_child(holder)
+			var rig := CharacterRig.new()
+			holder.add_child(rig)
+			rig.setup(skin, "npc")
+			var input := RigInput.new()
+			input.two_handed = false
+			input.npc_pose = posture
+			input.talking = true
+			input.npc_fidget = false
+			var covered := 0
+			var reach := rig.rest(&"arm_front_lower").length()
+			for i in 1800:
+				rig.animate(1.0 / 60.0, input)
+				for side: StringName in [&"hand_front", &"hand_back"]:
+					var from_chin := rig.bone(side).global_position - rig.bone(&"head").global_position
+					if from_chin.y < 0.0 and absf(from_chin.x) < reach:  # 往前指的手伸得遠，不算蓋臉
+						covered += 1
+			check(covered == 0, "%s 用 %s 說話 30 秒，手不會蓋到臉（%d 格）" % [skin, posture, covered])
+			holder.queue_free()
+			await frames(1)
 
 
 func _test_loops() -> void:
