@@ -6,7 +6,7 @@ Coordinates refer to the padded source canvas, before Godot import reduction.
 from math import pi
 
 PROP_DIR = "res://art/environment/scene_props/pawnshop_kitchen_contacts/"
-KETTLE_SCALE = 50.0 / 823.0
+KETTLE_SCALE = 34.0 / 823.0   # 連壺嘴寬約 0.18H（30 公分）；原本 50 有 44 公分，擺在桌上會擋住對面的人（NE-503）
 URN_SCALE = 192.0 / 1248.0
 BACKGROUND = dict(path="pawnshop_kitchen_contacts.png", pos=[-313.75, -176], width=1672, scale=.75)
 
@@ -57,7 +57,7 @@ def layers():
                     source_width=1700 if atlas == "kettle_atlas" else 1180,
                     filter="linear", **extra)
     return [
-        {"kind": "rect", "id": "kettle_mat", "rect": [MAT[0] - 29, MAT[1], 58, 2.7], "color": "#343a31"},
+        {"kind": "rect", "id": "kettle_mat", "rect": [MAT[0] - 20, MAT[1], 40, 2.7], "color": "#343a31"},
         sprite("water_urn", "urn_atlas", [26, 18, 866, 1254], [474, 1251], URN_POS, URN_SCALE),
         sprite("urn_lever", "urn_atlas", [1048, 250, 84, 204], [43, 162], [0, 0], URN_SCALE,
                parent_prop="water_urn", anchor=[130, 582], angle=-pi / 2),
@@ -71,9 +71,9 @@ def layers():
          "speed": [24, 36], "length": [2, 3], "count": 8, "wind": 0,
          "opacity": .8, "visible": False},
         {"kind": "poly", "id": "kettle_water", "points": [[OUTLET[0] + x, OUTLET[1] + 8 + y] for x, y in [(-8, 0), (-5, -1.3), (5, -1.3), (8, 0), (5, 1.2), (-5, 1.2)]], "color": "#829995", "visible": False},
-        {"kind": "glow", "id": "stove_heat", "pos": STOVE, "radius": 17,
+        {"kind": "glow", "id": "stove_heat", "pos": STOVE, "radius": 14,
          "color": "#e3b16c", "intensity": .5, "alpha": .25, "visible": False},
-        {"kind": "poly", "id": "stove_flame", "points": [[STOVE[0] + x, STOVE[1] + y] for x, y in [(-21, 0), (-18, -5), (-15, -1), (-10, -6), (-6, -1), (0, -6), (4, -1), (10, -5), (14, 0)]],
+        {"kind": "poly", "id": "stove_flame", "points": [[STOVE[0] + x, STOVE[1] + y] for x, y in [(-14, 0), (-12, -4), (-10, -1), (-7, -4), (-4, -1), (0, -4), (3, -1), (7, -4), (10, 0)]],
          "color": "#7ba6bd", "visible": False},
         # 餐桌的桌裙與靠鏡頭的兩支桌腳（從背景切出來，NE-502；不含桌面厚度，手伸到桌上時才不會被桌緣切斷）：有人坐在桌邊時畫在演員前面，膝蓋才在桌緣下；
         # 有人站在桌子前面時要關掉，不然桌子會蓋到站著的人。
@@ -103,8 +103,9 @@ def release(actor, hand):
 
 def close_stove():
     return [
-        dict(do="move", id="k", to=[320, 304], time=1.5, wait=False, then="idle"),
+        dict(do="move", id="k", to=[FILL_ACTOR_X, 304], time=1.5, wait=False, then="idle"),  # 站到水缸旁，凜走回餐桌前才不會疊在他身上
         dict(do="move", id="rin", to=[110, 304], time=1.5, wait=True, then="idle"),
+        dict(do="face", id="k", dir=-1),  # 轉回來看她關火，後面三句都是對著她說的
         reach("rin", "front", "stove_dial", [0, 0], follow_rotation=True),
         dict(do="prop_move", id="stove_dial", angle=DIAL_OFF, time=.3),
         dict(do="sfx", id="switch", volume=-10),
@@ -124,7 +125,7 @@ def fill_kettle():
                 MAT[1] + (KETTLE_GRIP[1] - 879) * KETTLE_SCALE]
     return [
         dict(do="face", id="rin", dir=-1),
-        dict(do="move", id="k", to=[110, 304], time=1.4, wait=True, then="idle"),
+        dict(do="move", id="k", to=[110, 304], time=1.7, wait=True, then="idle"),
         dict(do="face", id="k", dir=-1),
         reach("k", "front", "kettle", KETTLE_GRIP),
         dict(do="prop_hold", id="kettle", actor="k", hand="front", point=KETTLE_GRIP),

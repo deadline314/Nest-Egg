@@ -27,6 +27,19 @@
   },
   {
    "kind": "sprite",
+   "id": "shop_floor_apron",
+   "path": "res://art/environment/stages/pawnshop_front_floor.png",
+   "pos": [
+    -64,
+    396
+   ],
+   "scale": 0.5,
+   "source_width": 1536,
+   "filter": "linear",
+   "support": "立繪地板往前的延伸"
+  },
+  {
+   "kind": "sprite",
    "id": "shop_leaning_umbrella",
    "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__closed_umbrella.png",
    "pivot": [

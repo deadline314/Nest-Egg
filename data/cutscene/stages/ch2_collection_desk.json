@@ -10,8 +10,8 @@
  "layers": [
   {
    "kind": "gradient",
-   "top": "#0a0614",
-   "bottom": "#1a1024",
+   "top": "#0e1648",
+   "bottom": "#0e1648",
    "parallax": 0.0
   },
   {
@@ -92,10 +92,10 @@
    "id": "collection_receipt_stamp",
    "path": "res://art/environment/scene_props/rent_window_contacts/stamp.png",
    "pos": [
-    419.3673469387755,
-    260.94897959183675
+    422.2448979591837,
+    267.1326530612245
    ],
-   "scale": 0.3673469387755102,
+   "scale": 0.24489795918367346,
    "source_width": 49,
    "filter": "linear",
    "depth": "front",

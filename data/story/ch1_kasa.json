@@ -1992,11 +1992,11 @@
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "seat_sag": 0.455,
+     "seat_sag": 0.515,
      "speaker": "egret",
      "pose": "sit",
      "pose_reason": "鷺在屋頂等凜，坐在水塔邊的電箱上。",
-     "pose_support": "屋頂電箱頂面：舞台 x=520～562、y=200（舞台 furniture 的 roof_utility_box）；腳踩在電箱前的碎石地面 y=232。",
+     "pose_support": "屋頂電箱頂面：舞台 x=520～562、y=203（舞台 furniture 的 roof_utility_box）；腳踩在電箱前的碎石地面 y=232。",
      "ground": 232
     },
     {
@@ -3507,6 +3507,9 @@
      "props": {
       "ali_lounge_soup_bowl": {
        "visible": true
+      },
+      "ali_lounge_bowl_shadow": {
+       "visible": true
       }
      }
     },
@@ -3566,6 +3569,11 @@
      "follow_rotation": true
     },
     {
+     "do": "prop_visible",
+     "id": "ali_lounge_bowl_shadow",
+     "visible": false
+    },
+    {
      "do": "reach",
      "id": "rin",
      "hand": "front",
@@ -3586,9 +3594,14 @@
      "hand": "front",
      "to": [
       261.36,
-      175.8
+      178.3
      ],
      "time": 0.32
+    },
+    {
+     "do": "prop_visible",
+     "id": "ali_lounge_bowl_shadow",
+     "visible": true
     },
     {
      "do": "prop_release",
@@ -3695,6 +3708,9 @@
      "props": {
       "ali_lounge_soup_pot": {
        "visible": true
+      },
+      "ali_lounge_pot_shadow": {
+       "visible": true
       }
      }
     },
@@ -3747,13 +3763,23 @@
      "angle": 3.14
     },
     {
+     "do": "prop_visible",
+     "id": "ali_lounge_pot_shadow",
+     "visible": false
+    },
+    {
      "do": "prop_move",
      "id": "ali_lounge_soup_pot",
      "to": [
       282,
-      179
+      181.5
      ],
      "time": 0.42
+    },
+    {
+     "do": "prop_visible",
+     "id": "ali_lounge_pot_shadow_pushed",
+     "visible": true
     },
     {
      "do": "reach",
@@ -3819,6 +3845,9 @@
      "fade": 0.6,
      "props": {
       "ali_lounge_closing_cup": {
+       "visible": true
+      },
+      "ali_lounge_cup_shadow": {
        "visible": true
       }
      }
@@ -3896,6 +3925,11 @@
      ]
     },
     {
+     "do": "prop_visible",
+     "id": "ali_lounge_cup_shadow",
+     "visible": false
+    },
+    {
      "do": "reach",
      "id": "ali",
      "hand": "front",
@@ -3906,7 +3940,7 @@
      "angle": 3.14,
      "to": [
       291.992,
-      168.408
+      170.908
      ],
      "time": 0.24
     },
@@ -3921,7 +3955,7 @@
      "angle": 3.14,
      "to": [
       300.992,
-      168.408
+      170.908
      ],
      "time": 0.32
     },
@@ -3936,9 +3970,14 @@
      "angle": 3.14,
      "to": [
       300.992,
-      173.408
+      175.908
      ],
      "time": 0.24
+    },
+    {
+     "do": "prop_visible",
+     "id": "ali_lounge_cup_shadow_moved",
+     "visible": true
     },
     {
      "do": "prop_release",
@@ -6810,7 +6849,7 @@
      "do": "move",
      "id": "k",
      "to": [
-      320,
+      365,
       304
      ],
      "time": 1.5,
@@ -6827,6 +6866,11 @@
      "time": 1.5,
      "wait": true,
      "then": "idle"
+    },
+    {
+     "do": "face",
+     "id": "k",
+     "dir": -1
     },
     {
      "do": "reach",
@@ -6929,7 +6973,7 @@
       110,
       304
      ],
-     "time": 1.4,
+     "time": 1.7,
      "wait": true,
      "then": "idle"
     },
@@ -7037,8 +7081,8 @@
      "angle": 1.5707963267948966,
      "space": "actor",
      "to": [
-      20.296756706234248,
-      -93.51173006823069
+      25.740256098700854,
+      -89.04028413870458
      ]
     },
     {
@@ -7220,8 +7264,8 @@
      "angle": 1.5707963267948966,
      "space": "stage",
      "to": [
-      235.1105710814095,
-      149.49848116646416
+      240.51518833535843,
+      162.6989671931956
      ]
     },
     {
@@ -7590,7 +7634,7 @@
      "do": "scene",
      "id": "ch1_pawnshop_front",
      "pos": [
-      284,
+      292,
       292
      ],
      "zoom": 0.9,
@@ -7619,7 +7663,7 @@
     {
      "do": "camera",
      "pos": [
-      280,
+      285,
       292
      ],
      "zoom": 0.92,
@@ -7715,11 +7759,11 @@
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "seat_sag": 0.455,
+     "seat_sag": 0.515,
      "speaker": "egret",
      "pose": "sit",
      "pose_reason": "鷺在屋頂等凜，坐在水塔邊的電箱上。",
-     "pose_support": "屋頂電箱頂面：舞台 x=520～562、y=200（舞台 furniture 的 roof_utility_box）；腳踩在電箱前的碎石地面 y=232。",
+     "pose_support": "屋頂電箱頂面：舞台 x=520～562、y=203（舞台 furniture 的 roof_utility_box）；腳踩在電箱前的碎石地面 y=232。",
      "ground": 232
     },
     {
@@ -7839,11 +7883,11 @@
      "facing": -1,
      "scale": 2.2,
      "weapon": "",
-     "seat_sag": 0.455,
+     "seat_sag": 0.515,
      "speaker": "egret",
      "pose": "sit",
      "pose_reason": "鷺在屋頂等凜，坐在水塔邊的電箱上。",
-     "pose_support": "屋頂電箱頂面：舞台 x=520～562、y=200（舞台 furniture 的 roof_utility_box）；腳踩在電箱前的碎石地面 y=232。",
+     "pose_support": "屋頂電箱頂面：舞台 x=520～562、y=203（舞台 furniture 的 roof_utility_box）；腳踩在電箱前的碎石地面 y=232。",
      "ground": 232
     },
     {
@@ -9444,7 +9488,7 @@
     {
      "do": "camera",
      "pos": [
-      272,
+      285,
       292
      ],
      "zoom": 0.92,

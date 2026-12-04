@@ -287,7 +287,7 @@ func step(delta: float, context: Dictionary) -> Dictionary:
 	for bone: StringName in head_out.keys():
 		bones[bone] = float(bones.get(bone, 0.0)) + float(head_out[bone])
 	# A contact blend is a gesture envelope, independent of breathing and drift amplitude.
-	return {"bones": bones, "hip_x": hip_x, "hip_y": hip_y, "breath_rate": rate, "breath_extra": extra,
+	return {"bones": bones, "hip_x": hip_x, "hip_y": hip_y, "breath_rate": rate, "breath_extra": extra, "gesture": _hands_out,
 		"head_cover": clampf(float(_hands_out.get(HEAD_COVER_CHANNEL, 0.0)), 0.0, 1.0)}
 
 

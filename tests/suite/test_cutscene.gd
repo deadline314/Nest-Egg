@@ -78,6 +78,8 @@ func run() -> void:
 	_test_checker()
 	await _test_seat_contacts()
 	await _test_umbrella_handling()
+	_test_held_prop_sizes()
+	_test_turned_away_lines()
 	await _test_accessories_stay_on()
 	_test_stages()
 	await _test_initial_stage_fade()
@@ -1639,7 +1641,55 @@ func _test_seat_contacts() -> void:
 		if item["id"] == "chair_right":
 			item["rect"] = [item["rect"][0], float(item["rect"][1]) - 1.0, item["rect"][2], item["rect"][3]]
 	check(not str((await scan.measure_step(runner, "seat_fixture", 1, "ch2_guest_book_room", raised, zheng, zheng))["problem"]).is_empty(), "座面抬高一像素（臀部陷進座位）被抓到")
+	# 沒有椅背的凳子：量看得見的臀部。鷺只有透明的貼圖角落在凳子上時（2026-12-05 的樣子），要抓得到。
+	var roof := StageLibrary.definition(&"ch2_rooftop_tea")
+	var egret := {"id": "egret", "kind": "egret", "pos": [353, 262], "facing": -1, "scale": 2.2, "seat_sag": 0.484}
+	check(not str((await scan.measure_step(runner, "seat_fixture", 1, "ch2_rooftop_tea", roof, egret, egret))["problem"]).is_empty(), "臀部懸在凳子前緣外被抓到")
 
+
+
+## NE-503：所有過場裡被拿在手上的道具，大小要照拿的人的身高落在登記的範圍；放大、縮小、沒登記都要抓得到。
+func _test_held_prop_sizes() -> void:
+	var held := 0
+	var bad := PackedStringArray()
+	var scenes: Dictionary = Story.audit_data()["scenes"]
+	for id: String in scenes:
+		held += CutsceneChecker._expanded_steps(scenes[id].get("steps", [])).filter(func(step: Variant) -> bool: return step is Dictionary and step.get("do") == "prop_hold").size()
+		bad.append_array(PropHandling.size_problems(id, scenes[id]))
+	check(held > 40 and bad.is_empty(), "手上道具的大小都合理（%d 次拿起）：%s" % [held, "；".join(bad)])
+	var height := RigLibrary.standing_height("rin") * 2.0
+	var cup: Dictionary = {}
+	for layer: Variant in StageLibrary.definition(&"ch2_rooftop_tea").get("layers", []):
+		if layer is Dictionary and layer.get("id", "") == "rin_roof_cup":
+			cup = layer
+	check(PropHandling.size_problem(cup, height).is_empty(), "天台的杯子大小合理：%s" % PropHandling.size_problem(cup, height))
+	for factor: float in [2.0, 0.3]:
+		var resized := cup.duplicate(true)
+		resized["scale"] = float(cup["scale"]) * factor
+		check(PropHandling.size_problem(resized, height).contains("應該在"), "杯子變成 %.1f 倍被抓到" % factor)
+	var unknown := cup.duplicate(true)
+	unknown["id"] = "never_registered"
+	check(PropHandling.size_problem(unknown, height).contains("沒有在"), "沒登記大小種類的手持道具被抓到")
+
+
+## 走位之後忘了轉回來：天台交代差事時兩人曾經背對背說話、辦公廊的葉曾經對著空椅說話。
+func _test_turned_away_lines() -> void:
+	var allowed: Variant = JSON.parse_string(FileAccess.get_file_as_string(CutsceneChecker.TURNED_AWAY_PATH))
+	check(allowed is Dictionary, "故意背對的台詞清單讀得到")
+	if not allowed is Dictionary:
+		return
+	var scenes: Dictionary = Story.audit_data()["scenes"]
+	var bad := PackedStringArray()
+	for id: String in scenes:
+		bad.append_array(CutsceneChecker.turned_away_lines(id, scenes[id], allowed.get(id, {})))
+	check(bad.is_empty(), "說話的人沒有背對在場的人：%s" % "；".join(bad))
+	var stale := PackedStringArray()
+	for id: String in allowed:
+		if allowed[id] is Dictionary and (not scenes.has(id) or CutsceneChecker.turned_away_lines(id, scenes[id], {}).size() < allowed[id].size()):
+			stale.append(id)
+	check(stale.is_empty(), "清單裡的台詞現在還是背對著說（不是的話刪掉）：%s" % "、".join(stale))
+	var steps := (scenes["ch2_t_s03_brief"]["steps"] as Array).filter(func(step: Dictionary) -> bool: return step.get("do") != "face")
+	check("；".join(CutsceneChecker.turned_away_lines("no_face", {"steps": steps}, {})).contains("背對在場的人"), "拿掉轉身的步驟會被抓到")
 
 
 ## NE-531：撐開的傘不能橫躺或斜插、要握在傘桿上，被拿著時傘面在拿傘的人頭頂上方。

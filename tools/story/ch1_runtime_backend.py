@@ -451,9 +451,9 @@ STAGED_TALKS = {
         "cast": (("egret", "egret", 541, -1), ("rin", "rin", 458, 1)),
         "scenes": ("ch1_t_egret_1", "ch1_t_egret_sunday_prompt", "ch1_t_egret_sunday"),
         "seated": {"actor": "egret", "from": ("ch1_t_egret_1", "ch1_t_egret_sunday_prompt", "ch1_t_egret_sunday"),
-                   "x": 541, "seat_y": 200, "feet_y": 232, "seat_sag": 0.455,  # seat_contact_scan --solve
+                   "x": 541, "seat_y": 203, "feet_y": 232, "seat_sag": 0.515,  # seat_contact_scan --solve
                    "reason": "鷺在屋頂等凜，坐在水塔邊的電箱上。",
-                   "support": "屋頂電箱頂面：舞台 x=520～562、y=200（舞台 furniture 的 roof_utility_box）；腳踩在電箱前的碎石地面 y=232。"},
+                   "support": "屋頂電箱頂面：舞台 x=520～562、y=203（舞台 furniture 的 roof_utility_box）；腳踩在電箱前的碎石地面 y=232。"},
     },
     "lounge": {
         # 鏡頭 1.3（ST-10）：演員縮放從 2.4 改成照吧台量的 2.0，鏡頭推近讓人在畫面上一樣大。
@@ -584,12 +584,14 @@ def _stage_talks(scenes):
             steps = [legacy.stage(stage_id, x, y, zoom, fade_in)] + cast + legacy.spaced(body[:choice_at]) + actions + body[choice_at:]
             if ident == "ch1_t_ali_2_sit":
                 pot = legacy.LOUNGE_POT
-                steps[0]["props"] = {pot["id"]: {"visible": True}}
+                steps[0]["props"] = {pot["id"]: {"visible": True}, "ali_lounge_pot_shadow": {"visible": True}}
                 after_cast = 1 + len(cast)
                 steps[after_cast:after_cast] = [
                     {"do": "reach", "id": "ali", "hand": "front", "space": "prop", "prop": pot["id"],
                      "to": [158, 28], "time": 0.32, "contact": [80.5, 24.5], "angle": 3.14},
-                    {"do": "prop_move", "id": pot["id"], "to": [282, pot["pos"][1]], "time": 0.42},
+                    {"do": "prop_visible", "id": "ali_lounge_pot_shadow", "visible": False},
+                    {"do": "prop_move", "id": pot["id"], "to": [legacy.LOUNGE_POT_TO, pot["pos"][1]], "time": 0.42},
+                    {"do": "prop_visible", "id": "ali_lounge_pot_shadow_pushed", "visible": True},
                     {"do": "reach", "id": "ali", "hand": "front", "release": True, "time": 0.26},
                 ]
             elif ident == "ch1_t_ali_2_ordered":
@@ -598,16 +600,18 @@ def _stage_talks(scenes):
                 # Return this source pixel to its original counter position before releasing.
                 counter = [round(x + (point - origin - pivot) * bowl["scale"], 3)
                            for x, point, origin, pivot in zip(bowl["pos"], grip, bowl["region"], bowl["pivot"])]
-                steps[0]["props"] = {bowl["id"]: {"visible": True}}
+                steps[0]["props"] = {bowl["id"]: {"visible": True}, "ali_lounge_bowl_shadow": {"visible": True}}
                 after_cast = 1 + len(cast)
                 steps[after_cast:after_cast] = [
                     {"do": "reach", "id": "rin", "hand": "front", "space": "prop", "prop": bowl["id"],
                      "to": grip, "grip": True, "time": 0.30},
                     {"do": "prop_hold", "id": bowl["id"], "actor": "rin", "hand": "front", "point": grip,
                      "follow_rotation": True},
+                    {"do": "prop_visible", "id": "ali_lounge_bowl_shadow", "visible": False},
                     {"do": "reach", "id": "rin", "hand": "front", "to": [257.0, 166.0], "angle": -0.18, "time": 0.36},  # 坐在吧台凳上把碗端到嘴邊
                     {"do": "wait", "time": 0.28},
                     {"do": "reach", "id": "rin", "hand": "front", "to": counter, "time": 0.32},
+                    {"do": "prop_visible", "id": "ali_lounge_bowl_shadow", "visible": True},
                     {"do": "prop_release", "id": bowl["id"]},
                     {"do": "reach", "id": "rin", "hand": "front", "release": True, "time": 0.24},
                 ]
@@ -617,15 +621,17 @@ def _stage_talks(scenes):
                 surface_grip = [round(x + (point - origin - pivot) * cup["scale"], 3)
                                 for x, point, origin, pivot in zip(cup["pos"], grip, cup["region"], cup["pivot"])]
                 # 阿梨把凜喝完的杯子收到自己這一側的檯面上（放回檯面才放手，NE-530）。
-                rest = [surface_grip[0] + 9, surface_grip[1]]
+                rest = [surface_grip[0] + legacy.LOUNGE_CUP_SHIFT, surface_grip[1]]
                 touch = {"do": "reach", "id": "ali", "hand": "front", "contact": [80.5, 24.5], "angle": 3.14}
-                steps[0]["props"] = {cup["id"]: {"visible": True}}
+                steps[0]["props"] = {cup["id"]: {"visible": True}, "ali_lounge_cup_shadow": {"visible": True}}
                 steps.extend([
                     dict(touch, space="prop", prop=cup["id"], to=grip, time=0.32),
                     {"do": "prop_hold", "id": cup["id"], "actor": "ali", "hand": "front", "point": grip},
+                    {"do": "prop_visible", "id": "ali_lounge_cup_shadow", "visible": False},
                     dict(touch, to=[surface_grip[0], surface_grip[1] - 5], time=0.24),
                     dict(touch, to=[rest[0], rest[1] - 5], time=0.32),
                     dict(touch, to=rest, time=0.24),
+                    {"do": "prop_visible", "id": "ali_lounge_cup_shadow_moved", "visible": True},
                     {"do": "prop_release", "id": cup["id"]},
                     {"do": "reach", "id": "ali", "hand": "front", "release": True, "time": 0.24},
                     legacy.move("ali", 413, floor, 1.0),

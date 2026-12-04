@@ -810,13 +810,13 @@ OFFICE_BLOCKED = [
        "reason": "玻璃牆的直框（畫在室內的人前面）：直框不能壓在人的身體中線上"} for x in (186, 306.5, 418.5)),
 ]
 OFFICE_CAST = {"rin": (580, OFFICE_FLOOR, 2.95), "old_k": (245, OFFICE_INSIDE, 2.4), "ye": (360, OFFICE_INSIDE, 2.4)}
-OFFICE_K_LEAVING = 440  # 老 K 起身走到門邊再停一下：離直框 418.5～420.5 夠遠，直框不壓在他身上
+OFFICE_K_LEAVING = 222  # 老 K 轉身往他進來的那一側走一步就停：葉對著他的背回話，他再走出去（原本繞到葉背後，她對著空椅說話）
 # 鏡頭：(x, y, 縮放, 這個鏡頭裡最低的腳底線)。x 的範圍讓畫面不超出立繪；室內鏡頭讓凜留在畫面外（她不在這個鏡頭裡）。
 OFFICE_SHOTS = {
     "wide": (330, 243.5, 0.88, OFFICE_FLOOR),
     "rin": (399, 254, 1.05, OFFICE_FLOOR),
     "inside": (285, 250, 1.2, OFFICE_INSIDE),
-    "ye": (300, 250, 1.2, OFFICE_INSIDE),
+    "ye": (288, 250, 1.24, OFFICE_INSIDE),
 }
 # 舞台立繪壓暗一階：走廊與窗外都是白色，角色的白髮與淺色衣服才不會糊成一片（同 NE-251 的處理）。
 OFFICE_TONE = (0.769, 0.8, 0.839)
@@ -1030,7 +1030,7 @@ def _office(source: ProductionSource):
         *_shot("rin", "old_k", "ye", "rin", rin_pose="listen"),
         stage_wait(0.7),
         _hear("old_k", "這張妳回妳的，我回去跟她說。"),
-        dict(stage_move("old_k", OFFICE_K_LEAVING, OFFICE_INSIDE, t=1.6), wait=False),
+        dict(stage_move("old_k", OFFICE_K_LEAVING, OFFICE_INSIDE, t=0.7), wait=False),
         stage_move("rin", OFFICE_RIN_ASIDE, OFFICE_FLOOR, t=0.8),
         stage_face("rin", 1),
         stage_pose("rin", "idle"),

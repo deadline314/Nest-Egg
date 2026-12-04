@@ -187,7 +187,7 @@ def supper_door(lines):
         K.reach("rin", "front", space="stage", to=cover_rest_grip, angle=1.38, time=.5),
         dict(do="prop_release", id="meal_cover"),
         K.release("rin", "front"),
-        face("k", -1),
+        face("k", -1), face("rin", 1),   # 說話前先轉向他（他已經繞到桌子另一頭）
         l[2], l[3],
         move("rin", RIN_SEAT_X, FLOOR, t=.9, wait_for=True, then="idle"),
         face("rin", 1),

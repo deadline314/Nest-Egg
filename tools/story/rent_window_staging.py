@@ -25,7 +25,9 @@ SEAT_Y = CHAIR_POS[1] + SEAT_SOURCE_POINT[1] * CHAIR_SCALE
 HAND_POINT = [68.5, 22.5]
 STAMP_GRIP = [23.5, 12.5]
 STAMP_BASE = [23.5, 50.5]
-STAMP_REST = [WINDOW_X + 35 * WINDOW_SCALE, WINDOW_Y + 274 * WINDOW_SCALE]
+STAMP_SCALE = WINDOW_SCALE * 0.7  # 章高約 0.07 倍身高；窗口原圖的章放大成了 17 公分
+STAMP_REST = [WINDOW_X + (35 + STAMP_BASE[0]) * WINDOW_SCALE - STAMP_BASE[0] * STAMP_SCALE,
+              WINDOW_Y + (274 + STAMP_BASE[1]) * WINDOW_SCALE - STAMP_BASE[1] * STAMP_SCALE]
 PAPER_SCALE = ACTOR_SCALE * 9.0 / 96.0
 PAPER_X = 368.0
 PAPER_POINT = [48.0, 43.0]
@@ -41,9 +43,9 @@ def _point(pos, point, scale):
     return [pos[0] + point[0] * scale, pos[1] + point[1] * scale]
 
 
-STAMP_REST_GRIP = _point(STAMP_REST, STAMP_GRIP, WINDOW_SCALE)
+STAMP_REST_GRIP = _point(STAMP_REST, STAMP_GRIP, STAMP_SCALE)
 PAPER_CONTACT = _point(PAPER_POS, PAPER_POINT, PAPER_SCALE)
-PRESS_GRIP = [PAPER_CONTACT[i] - (STAMP_BASE[i] - STAMP_GRIP[i]) * WINDOW_SCALE for i in range(2)]
+PRESS_GRIP = [PAPER_CONTACT[i] - (STAMP_BASE[i] - STAMP_GRIP[i]) * STAMP_SCALE for i in range(2)]
 
 
 def layers():
@@ -60,7 +62,7 @@ def layers():
              source_width=96, filter="linear", visible=False, glow=False, depth="front", lighting="physical"),
         dict(kind="sprite", id=MARK, path=ART + "contract_mark.png", pos=[0, 0], scale=PAPER_SCALE,
              source_width=96, filter="linear", visible=False, glow=False, depth="front", parent_prop=PAPER, anchor=[0, 0]),
-        dict(kind="sprite", id=STAMP, path=ART + "stamp.png", pos=STAMP_REST, scale=WINDOW_SCALE,
+        dict(kind="sprite", id=STAMP, path=ART + "stamp.png", pos=STAMP_REST, scale=STAMP_SCALE,
              source_width=49, filter="linear", glow=False, depth="front", lighting="physical"),
     )
 

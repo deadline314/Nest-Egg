@@ -301,6 +301,22 @@ func deformed_vertices() -> PackedVector2Array:
 	return _deformed
 
 
+## 貼圖上的一點（0..1）現在變形到哪裡（這個節點的座標）；量測看得到的外形用。
+func deformed_point(unit: Vector2) -> Vector2:
+	if uv.size() < COLUMNS * 2 or _deformed.size() != uv.size():
+		return Vector2.ZERO
+	var at := unit * uv[uv.size() - 1]
+	var row := 0
+	while row < uv.size() / COLUMNS - 2 and at.y > uv[(row + 1) * COLUMNS].y:
+		row += 1
+	var column := 0
+	while column < COLUMNS - 2 and at.x > uv[column + 1].x:
+		column += 1
+	var i := row * COLUMNS + column
+	var across := inverse_lerp(uv[i].x, uv[i + 1].x, at.x)
+	return _deformed[i].lerp(_deformed[i + 1], across).lerp(_deformed[i + COLUMNS].lerp(_deformed[i + COLUMNS + 1], across), inverse_lerp(uv[i].y, uv[i + COLUMNS].y, at.y))
+
+
 ## 靜止姿勢的頂點。
 func rest_vertices() -> PackedVector2Array:
 	return _rest_local

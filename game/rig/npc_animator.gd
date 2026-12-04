@@ -166,6 +166,7 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 		var busy := input.waving or input.npc_still or _loop_name != &"" or input.npc_loop != &""
 		var life := _life.step(delta, {"posture": input.npc_pose, "talking": input.talking, "listening": input.listening, "busy": busy, "fidget": input.npc_fidget,
 				"thigh": _rig.rest(&"leg_front_lower").length()})
+		_raise_arms_from_standing(pose, data, life["gesture"])
 		_add_bones(pose, life["bones"], 1.0)
 		_head_cover = life["head_cover"]
 		pose[&"_hip_x"] = float(pose[&"_hip_x"]) + float(life["hip_x"])
@@ -658,6 +659,21 @@ func _is_npc_state(input: RigInput) -> bool:
 
 
 ## 把骨頭角度乘上權重後加到姿勢上；資料裡有不存在的骨頭時記錄一次錯誤。
+## 手勢的角度是照站著、手臂垂著寫的。坐、靠、蹲的手臂本來就彎著，直接疊上去會彎兩次，手掌蓋到自己臉上：
+## 手勢做到哪，那隻手臂就從目前的姿勢退回站姿的起點到哪；手放下時還是原本的坐姿。
+func _raise_arms_from_standing(pose: Dictionary, data: Dictionary, gesture: Dictionary) -> void:
+	var standing: Variant = _entry(data, "poses", "stand", "").get("bones", {})
+	if typeof(standing) != TYPE_DICTIONARY:
+		return
+	for side: String in ["front", "back"]:
+		var upper := StringName("arm_%s_upper" % side)
+		var lower := StringName("arm_%s_lower" % side)
+		var raised := clampf(maxf(absf(float(gesture.get(upper, 0.0))), absf(float(gesture.get(lower, 0.0)))), 0.0, 1.0)
+		for bone_name: StringName in [upper, lower]:
+			if raised > 0.0 and pose.has(bone_name):
+				pose[bone_name] = lerpf(float(pose[bone_name]), float((standing as Dictionary).get(String(bone_name), 0.0)), raised)
+
+
 func _add_bones(pose: Dictionary, bones: Variant, weight: float) -> void:
 	if typeof(bones) != TYPE_DICTIONARY:
 		return
