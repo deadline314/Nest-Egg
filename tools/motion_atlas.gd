@@ -86,6 +86,13 @@ func _run() -> void:
 			await _controls()
 		"capture":
 			await _capture_list()
+		"rest":  # 站姿原位（bind pose，沒有播任何動畫）的一張取樣：檢查補底層後站姿拼合不變
+			for skin in _cast(false):
+				var rig := _spawn(skin, "npc", "")
+				if rig != null:
+					_write_sample({"seq": "rest", "cat": "rest", "char": skin, "facing": 1, "kind": "rest", "grounded": true, "f": 0},
+							[{"id": skin, "rig": rig, "ground": 0.0, "facing": 1, "pose": "rest", "busy": false, "order": 0, "z": 0}])
+					rig.get_parent().queue_free()
 		_:
 			push_error("[motion_atlas] 不認得的 --mode=%s" % _mode)
 	_file.close()

@@ -380,6 +380,18 @@
         59.77
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "neck_under": {
+      "file": "parts/neck_under.png",
+      "size": [
+        96,
+        96
+      ],
+      "pivot": [
+        40.0,
+        76.0
+      ],
+      "note": "頸的底層（NE-222）：軀幹脖子的同一塊，掛在頭上；由 art_src/characters/rin_neck_waist_underlap/build.py 產生"
     }
   },
   "parts": [
@@ -605,6 +617,12 @@
         1.15497,
         0.22769
       ]
+    },
+    {
+      "name": "neck_under",
+      "texture": "neck_under",
+      "bone": "head",
+      "z": -1
     }
   ],
   "pose_parts": {

@@ -29,8 +29,10 @@ var _diagnostic_part_texture := ""
 var _joint_context := false
 ## --action=<名稱>：改成逐格播放一個專屬動作（art/rigs/action_poses.json），進度 0→1 後停在最後一格；--airborne 表示動作在空中（例如翻越）。
 var _action := ""
+## --poses=run,crouch：預設清單（POSES）只量指定的幾個姿勢（NE-535：改一個動作時不用每次重拍全部）。
 ## --crouch-walk：只量蹲走（NE-534，主角蹲著的速度 60 像素／秒）；預設的姿勢清單不變。
 var _crouch_walk := false
+var _poses: PackedStringArray = PackedStringArray(POSES)
 var _airborne := false
 ## --run-px=<像素／秒>：「run」姿勢的速度（預設 150＝主角滿速）；量小跑段時用，例如 105（NE-481）。
 var _run_px := 150.0
@@ -90,6 +92,7 @@ func _run() -> void:
 		elif arg == "--joint-context": _joint_context = true
 		elif arg.begins_with("--action="): _action = arg.trim_prefix("--action=")
 		elif arg == "--crouch-walk": _crouch_walk = true
+		elif arg.begins_with("--poses="): _poses = arg.trim_prefix("--poses=").split(",", false)
 		elif arg == "--airborne": _airborne = true
 		elif arg.begins_with("--run-px="): _run_px = float(arg.trim_prefix("--run-px="))
 		elif arg.begins_with("--seat-sag="):
@@ -123,6 +126,11 @@ func _run() -> void:
 		push_error("[rig_joint_audit] --joint-context requires an explicit NPC timeline")
 		get_tree().quit(1)
 		return
+	for pose in _poses:
+		if pose not in POSES:
+			push_error("[rig_joint_audit] --poses 不認得 %s，可用：%s" % [pose, ", ".join(POSES)])
+			get_tree().quit(1)
+			return
 	if out.is_empty() or frames <= 0 or _zooms.is_empty():
 		push_error("[rig_joint_audit] requires --out and positive --frames")
 		get_tree().quit(1)
@@ -173,7 +181,7 @@ func _run() -> void:
 		alpha_material.shader = alpha_shader
 	var metadata: Array[Dictionary] = []
 	for zoom: float in _zooms:
-		for pose: String in (["crouch_walk"] if _crouch_walk else ["action:" + _action] if not _action.is_empty() else [_only_npc_pose] if not _only_npc_pose.is_empty() else NPC_PERFORMANCES if _npc_performance else ["sit_down", "stand_up"] if _npc_transitions else POSES):
+		for pose: String in (["crouch_walk"] if _crouch_walk else ["action:" + _action] if not _action.is_empty() else [_only_npc_pose] if not _only_npc_pose.is_empty() else NPC_PERFORMANCES if _npc_performance else ["sit_down", "stand_up"] if _npc_transitions else _poses):
 			var expected_npc_pose := &"sit" if pose.begins_with("sit") else StringName(pose) if pose in ["lean", "crouch"] + EXTRA_NPC_POSES else &"stand"
 			var expected_npc_loop := StringName(pose.trim_prefix("loop:")) if pose.begins_with("loop:") else &""
 			var viewport := SubViewport.new()
