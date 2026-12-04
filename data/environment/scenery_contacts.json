@@ -4274,6 +4274,21 @@
       1.0
     ]
   },
+  "harbor_street__fish_mural": {
+    "spans": [
+      [
+        0.02455,
+        0.97321
+      ]
+    ],
+    "bottom_margin": 0.02678571,
+    "bounds": [
+      0.02455357,
+      0.02455357,
+      0.97321429,
+      0.97321429
+    ]
+  },
   "harbor_street__parked_scooter": {
     "spans": [
       [

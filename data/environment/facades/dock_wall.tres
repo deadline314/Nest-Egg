@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FacadeData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="1_facade"]
+
+[resource]
+script = ExtResource("1_facade")
+id = &"dock_wall"
+display_name = "港邊倉庫的側牆：整面素牆，牆腳一道漲水的痕跡"
+ground = PackedStringArray("res://art/environment/facades/dock_wall_g0.png")
+body = PackedStringArray("res://art/environment/facades/dock_wall_b0.png")
+cap = PackedStringArray("res://art/environment/facades/dock_row_cap0.png")

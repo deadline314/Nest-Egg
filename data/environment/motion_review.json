@@ -20,6 +20,7 @@
   "common__numbered_thermos_cups": {"should": false, "react": false, "why": "蓋著的保溫杯，不冒熱氣"},
   "common__soup_flask_note": {"should": false, "react": false, "why": "蓋著的湯壺"},
   "harbor_street__fish_cart": {"should": false, "react": false, "why": "推車與冰上的魚，靜止"},
+  "harbor_street__fish_mural": {"should": false, "react": false, "why": "漆在牆上的舊圖案"},
   "dawn_noodle_stall__cat_box_bed": {"should": true, "react": true, "why": "生物：紙箱裡的貓在睡（呼吸起伏）；主角靠近會抬頭，附近有槍響會縮進箱子再探頭"},
   "factory_office__bulletin_board": {"should": false, "react": false, "why": "室內的公布欄"},
   "harbor_street__umbrella_stand": {"should": false, "react": false, "why": "收著插在桶裡的傘"},

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FacadeData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="1_facade"]
+
+[resource]
+script = ExtResource("1_facade")
+id = &"dock_shop"
+display_name = "港邊收了店的店屋：樓上成對的窗，少數亮著"
+ground = PackedStringArray("res://art/environment/facades/dock_shop_g0.png", "res://art/environment/facades/dock_shop_g1.png")
+body = PackedStringArray("res://art/environment/facades/dock_shop_b0.png", "res://art/environment/facades/dock_shop_b0_l.png", "res://art/environment/facades/dock_shop_b0.png", "res://art/environment/facades/dock_shop_b0_r.png")
+cap = PackedStringArray("res://art/environment/facades/dock_row_cap0.png")

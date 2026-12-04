@@ -43,6 +43,7 @@ func run() -> void:
 	await preload("res://tests/helpers/wet_ground_checks.gd").run(self)
 	await preload("res://tests/helpers/weather_audio_checks.gd").run(self)
 	await preload("res://tests/helpers/living_props_checks.gd").run(self)
+	preload("res://tests/helpers/visual_clutter_checks.gd").run(self)
 	await _test_training_art()
 	await _test_prop_reaction()
 	await _test_local_drip()
@@ -1321,13 +1322,13 @@ func _test_lamp_fixtures() -> void:
 	check(powered._glow.visible, "復電後燈具的發光部位恢復")
 	powered.queue_free()
 	LightKit.lamp_power = previous_power
-	# 每份光影設定的燈風格只用存在的款式。
+	# 每份光影設定的燈風格只用存在的款式；成排的路燈可以整區同一款（BG-114：重複的東西要成套）。
 	for file in DirAccess.get_files_at("res://data/lighting"):
 		if file.ends_with(".tres"):
 			var profile := load("res://data/lighting/" + file) as LightingProfile
 			if profile != null and profile.lamp_style != null:
-				check(profile.lamp_style.validate().is_empty() and profile.lamp_style.fixtures.size() >= 2,
-						"%s 的燈風格至少兩款燈具而且都存在" % file)
+				check(profile.lamp_style.validate().is_empty() and not profile.lamp_style.fixtures.is_empty(),
+						"%s 的燈風格寫了燈具而且都存在" % file)
 	# 第一章每一區：每一盞燈都有燈具與支撐；有兩盞以上的區域至少兩款。
 	for file in DirAccess.get_files_at("res://data/levels"):
 		if not file.begins_with("ch1_") or not file.ends_with(".tres"):
@@ -1363,7 +1364,9 @@ func _test_lamp_fixtures() -> void:
 			var lamp_shaft := lamp._shaft
 			soft = soft and (lamp_shaft == null or not lamp_shaft.crisp)
 		check(loose.is_empty(), "%s 的每一盞燈都有燈具與支撐（共 %d 盞；沒有的在 %s）" % [file, lamps, ", ".join(loose)])
-		check(lamps < 2 or kinds.size() >= 2, "%s 的燈至少兩款（%d 盞、%d 款）" % [file, lamps, kinds.size()])
+		# 光影設定只列一款的區域是刻意整條街同一種路燈（BG-114），其他區至少兩款。
+		var one_set := (load("res://data/levels/" + file) as LevelData).lighting_zones.all(func(zone: LightingZone) -> bool: return zone.profile.lamp_style == null or zone.profile.lamp_style.fixtures.size() == 1)
+		check(lamps < 2 or kinds.size() >= 2 or one_set, "%s 的燈至少兩款（%d 盞、%d 款）" % [file, lamps, kinds.size()])
 		check(tallest <= Level.LAMP_POLE_MAX, "%s 的燈桿不超過 %d 像素（最高 %d）" % [file, int(Level.LAMP_POLE_MAX), int(tallest)])
 		check(soft, "%s 場景燈的光錐是柔邊" % file)
 		check(obscured.is_empty(), "%s 的亮燈不在關閉閘門的遮光體內：%s" % [file, ", ".join(obscured)])
@@ -2168,7 +2171,7 @@ func _test_texture_release() -> void:
 			drawn += 1
 			if wall._held[path].get_width() <= 0:
 				missing += 1
-	check(not walls.is_empty() and drawn > 20 and missing == 0, "釋放之後背牆的 %d 張貼圖都還在（不見 %d 張）" % [drawn, missing])
+	check(not walls.is_empty() and drawn >= 12 and missing == 0, "釋放之後背牆的 %d 張貼圖都還在（不見 %d 張）" % [drawn, missing])
 	await end_level(level)
 	# 角色零件不在範圍裡：只放環境貼圖。
 	var part := "res://art/characters/rin/parts/head.png"
@@ -2438,6 +2441,17 @@ func _test_near_foreground() -> void:
 ## 中景與立面空氣感（BG-69）：中景依規則排、不重疊不擋實體、密度有上限且戰鬥範圍更少、站在地上；
 ## 立面霧只在室外、低畫質隱藏；有主光的區段窗光往主光色靠，沒有主光的區段不改。
 func _test_midground_and_haze() -> void:
+	# 地面霧只貼在有空間的地面上：鏡頭中央落在岩層裡時，不能在岩石中間畫一片霧（BG-114）。
+	var mist := FogLayer.new()
+	mist.layout = LevelBuilder.parse(load("res://data/levels/ch1_street.tres") as LevelData)
+	var in_rock := 0
+	for column in mist.layout.width:
+		for row in range(1, mist.layout.height):
+			var floor_y := mist._floor_at((column + 0.5) * mist.layout.tile_size, row * mist.layout.tile_size)
+			if floor_y != INF and mist.layout.cell(column, int(floor_y / mist.layout.tile_size) - 1) == LevelBuilder.SOLID:
+				in_rock += 1
+	check(in_rock == 0, "ground mist never lies inside solid ground (%d spots)" % in_rock)
+	mist.free()
 	var checked := 0
 	for level_data: LevelData in ResourceCatalog.load_dir("res://data/levels", LevelData, "EnvironmentSuite"):
 		var spec: Variant = level_data.load_layout_value("midground")

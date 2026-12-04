@@ -828,6 +828,7 @@ def _build_street_v1():
     a.prop('harbor_street__restore_queue_sign', 28)
     a.prop('harbor_street__fish_cart', 40)
     a.prop('harbor_street__pole_wire_knot', 54)
+    a.prop('harbor_street__fish_mural', 56, y=17, support='wall')   # 沒有窗的山牆上漁會褪色的魚：同一道牆前面就是魚販推車，一整面空牆只放這一件（BG-114）
     a.prop('harbor_street__rebirth_billboard', 102, y=8)
     a.prop('harbor_street__steam_manhole', 118)
     a.prop('harbor_street__tide_gauge', 144)
@@ -842,10 +843,7 @@ def _build_street_v1():
     a.zone(0, 'street_market')
     a.zone(172, 'street_market_creature', 4)
     a.zone(181, 'street_harbor', 14)
-    a.material_zones = [(0, 'asphalt'), (76, 'street_asphalt'), (82, 'asphalt'),
-                        (98, 'street_asphalt_platform'), (104, 'asphalt'),
-                        (122, 'street_asphalt'), (126, 'asphalt'),
-                        (164, 'street_asphalt'), (170, 'asphalt')]
+    # 走道的邊緣整條街同一種亮度（BG-114）：原本為了襯出平台，四段的邊線比別處亮一倍，連底下的地面也跟著發白；立面安靜之後平台本來就讀得出來。
     return a
 
 
@@ -1478,7 +1476,7 @@ THEMES = {
     # 區域 -> (地形材質, 立面清單, 室內牆面貼圖, 鏤空機率, 天空, 道具資料夾)
     'pawnshop': ('concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_storm', ['pawnshop_front', 'pawnshop_kitchen', 'basement_door', 'harbor_street', 'radio_workbench']),
     'rooftop': ('rooftop', ['apartment', 'brick_block'], None, 0.22, 'sky_storm', ['rooftop']),
-    'street': ('asphalt', ['shopfront', 'apartment', 'shutter_block'], None, 0.22, 'sky_storm', ['harbor_street', 'neon_market', 'night_harbor']),
+    'street': ('asphalt', ['dock_shop', 'dock_wall'], None, 0.22, 'sky_misty_dawn', ['harbor_street', 'neon_market', 'night_harbor']),
     'booth_alley': ('asphalt', ['shutter_block', 'apartment'], None, 0.22, 'sky_storm', ['anchor_phone_booth']),
     'warehouse': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['dock_warehouse']),
     'vault': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['dock_warehouse']),
@@ -1505,13 +1503,19 @@ def write_theme(area, theme_key):
     walls = list(getattr(area, 'interior_zones', None) or [(0, interior)])
     # 鏤空機率也可以分段（area.hole_zones：[(起點欄, 機率), ...]，NE-462：裝卸間的室內牆不鏤空）；沒寫就整區用主題的值。
     hole_table = list(getattr(area, 'hole_zones', None) or [(0, holes)])
-    starts = sorted({s for s, _ in surfaces} | {s for s, _ in walls} | {s for s, _ in hole_table})
+    # 立面也可以分段（area.facade_zones：[(起點欄, [立面, ...], [每棟樓幾層, ...]), ...]，BG-114：矮店屋、整面高牆各在哪一段由資料決定）。
+    facade_table = list(getattr(area, 'facade_zones', None) or [(0, facades, [])])
+    starts = sorted({s for s, _ in surfaces} | {s for s, _ in walls} | {s for s, _ in hole_table} | {s for s, _, _ in facade_table})
     pick = lambda table, at: [value for start, value in table if start <= at][-1] if any(start <= at for start, _ in table) else table[0][1]
     for start in starts:
         surface, wall, zone_holes = pick(surfaces, start), pick(walls, start), pick(hole_table, start)
         surface_ref = w.ext(f'res://data/environment/materials/{surface}.tres')
+        _, zone_facades, floors = [entry for entry in facade_table if entry[0] <= start][-1]
+        refs = facade_refs if zone_facades is facades else ', '.join(f'ExtResource("{w.ext(f"res://data/environment/facades/{f}.tres")}")' for f in zone_facades)
         body = [f'script = ExtResource("{zone_script}")', f'from_tile = {start}', f'material = ExtResource("{surface_ref}")',
-                f'facades = Array[ExtResource("{facade_script}")]([{facade_refs}])']
+                f'facades = Array[ExtResource("{facade_script}")]([{refs}])']
+        if floors:
+            body.append(f'facade_floors = PackedInt32Array({", ".join(map(str, floors))})')
         if wall:
             scale = 8 if wall in ('facility_panel', 'hangar_wall', 'steel_plate', 'wood_panel', 'kitchen_green_panel', 'lounge_wall') else 4
             body += [f'interior = "res://art/environment/materials/{wall}_body.png"', f'interior_scale = {scale}']
@@ -1525,7 +1529,7 @@ def write_theme(area, theme_key):
         layers.append(w.sub([f'script = ExtResource("{layer_script}")', f'texture = "res://art/environment/backdrop/{tex}.{ext}"'] + extra +
                             [f'scroll_scale = {scroll}', f'bottom_y = {bottom}', f'source_width = {source_width}']))
     sky_sub = w.sub([f'script = ExtResource("{layer_script}")', f'texture = "res://art/environment/backdrop/{sky}.webp"', 'scroll_scale = 0.03',
-                     'bottom_y = 300.0', 'texture_scale = 2', 'tint = Color(1.4, 1.35, 1.5, 1)', f'source_width = {SKY_SOURCE_WIDTH}',
+                     'bottom_y = 300.0', 'texture_scale = 2', f'tint = Color({getattr(area, "sky_tint", "1.4, 1.35, 1.5")}, 1)', f'source_width = {SKY_SOURCE_WIDTH}',
                      'drift = -3.0'])  # 天空緩慢往左飄（每秒像素）
     dirs = ', '.join(json.dumps(SCENE_PROPS % s) for s in prop_scenes)
     res = [f'script = ExtResource("{w.script_id}")',
@@ -1535,6 +1539,10 @@ def write_theme(area, theme_key):
            f'extra_prop_dirs = PackedStringArray({dirs})']
     if getattr(area, 'daytime', False):
         res.append('daytime = true')   # 白天的室外：遠方巨塔用白天的樣子（NE-462）
+    if getattr(area, 'sky_traffic', 3) != 3:
+        res.append(f'sky_traffic = {area.sky_traffic}')   # 遠景飛行車流的排數（BG-114）
+    if getattr(area, 'deck_posts_on_roofs', False):
+        res.append('deck_posts_on_roofs = true')   # 高架走道的柱子踩在屋頂上（BG-114）
     if getattr(area, 'facade_ambient', None):
         r, g, b, a = area.facade_ambient
         res.append(f'facade_ambient = Color({r}, {g}, {b}, {a})')   # 很暗的室外：立面自己的冷色環境光（NE-462）
@@ -1839,10 +1847,19 @@ def build_street():
     area.trigger(27, 'ch1_b_street_chatter')
     area.put(29, 51, 'Ⓕ')
     area.put(32, 51, 'Ⓦ')
-    # 近前景（BG-68）：走道外緣的鐵網欄杆（只露出小腿高，戰鬥範圍更矮），上緣的吊纜與燈籠串（戰鬥範圍不放）。
-    # 夜裡霧色比天空亮，立面霧只加一點（BG-69）。
-    area.map_extra = {'facade_haze': 0.1, 'midground': {'pieces': ['vending_machine', 'trash_can', 'crates_stack', 'barrels'], 'spacing': [70, 200], 'from': 2, 'to': 206},  # 中景（BG-69）：靠牆的販賣機、垃圾桶、貨箱、油桶（傘架屬於當舖門口、魚車手擺一台，不再隨機重複，NE-462）
-                      'near_foreground': [{'anchor': 'bottom', 'base': ['railing'], 'deck_base': ['curb_bollards', 'deck_beam'], 'rise': 13, 'from': 0, 'to': 208}, {'anchor': 'top', 'pieces': ['cables', 'lanterns'], 'above': 175, 'spacing': [140, 320], 'from': 0, 'to': 208}]}
+    # 這條街的底（BG-114 樣本區，規則見 design/22-living-scenes/VISUAL_CLUTTER.md）：港邊收了店的店屋與倉庫側牆，同一套窗、只有暖黃一種亮窗。
+    # 街口一排矮店屋，店屋與素牆輪流，每個畫面都有一段空牆；往市集高台的攀爬段是一整面倉庫高牆，小走道都釘在牆上，不必一根一根立柱子；
+    # 高台上的樓壓到一層，天空與港口吊車露出來，重生看板後面只有素牆，看板是焦點；低街又是一面高牆，只有水位尺；路障與碼頭路回到矮店屋。
+    area.facade_zones = [(0, ['dock_shop', 'dock_wall'], [2, 1, 1]), (40, ['dock_wall'], [6]), (64, ['dock_wall', 'dock_shop'], [1]), (88, ['dock_wall'], [1]),
+                         (120, ['dock_wall'], [6]), (152, ['dock_shop', 'dock_wall'], [1]), (184, ['dock_wall', 'dock_shop'], [2, 1])]
+    area.backdrop = [('harbour_far', 0.05, 268.0, 2560), ('harbour_mid', 0.14, 340.0, 2560)]
+    area.sky_tint = '1.6, 1.35, 1.05'   # 雨夜的雲偏灰：預設的偏藍在這一區的調色下會變成很艷的寶藍，搶過灰牆
+    area.sky_traffic = 0   # 暴雨的港邊，天上沒有車流；遠處會動的只有吊車頂的警示燈
+    area.deck_posts_on_roofs = True
+    # 近前景（BG-68、BG-114）：只留上緣的吊纜，一個畫面最多一條。不再沿整條街鋪欄杆、矮樁與燈籠串（欄杆會蓋住主角的腳），
+    # 也不再用程式撒販賣機、垃圾桶、貨箱（這條街的東西都是手擺、各有理由，見 _build_street_v1 的說明）。
+    area.map_extra = {'facade_haze': 0.06,
+                      'near_foreground': [{'anchor': 'top', 'pieces': ['cables'], 'above': 175, 'spacing': [360, 560], 'from': 0, 'to': 208}]}
     # 路障高台裡的秘密房（NE-458）：挖空的實心地形畫室內牆，不透出街景（畫面線 BG-85 的 interior_backs）。
     area.map_extra['interior_backs'] = [[176, 181, 49, 51]]
     area.features.update(loop='資料盤取得後，維修高路連屋頂與倉庫深處',
@@ -1922,7 +1939,7 @@ def _v2_route_checks(area):
 
 
 # 第一章的主光、近前景、中景與地面剖面（BG-75、BG-76）：在本檔 main() 寫地圖時依區域 id 併進頂層資料（不放進 _map_extra，第二章共用它）。
-DEPTH_EXTRA = {"booth_alley": {"key_light": {"source": "lamp", "x": 26, "y": 11, "color": [0.84, 0.9, 1.0], "energy": 0.6, "light_radius": 300, "halo_radius": 48, "halo_alpha": 0.35, "front_wash": 0.03, "shafts": {"count": 1, "angle": 0, "length": 120, "width": 20, "spread": 0}, "occlusion": [0.05, 0.3], "period": 40}, "near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 12, "from": 0, "to": 56}, {"anchor": "top", "pieces": ["cables"], "above": 175, "spacing": [120, 260], "from": 0, "to": 56}], "ground_section": {"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.6}}, "street": {"key_light": {"source": "lamp", "x": 104, "y": 27, "color": [1.0, 0.35, 0.72], "energy": 0.45, "light_radius": 320, "halo_radius": 56, "halo_alpha": 0.3, "front_wash": 0.03, "shafts": {"count": 0}, "occlusion": [0.05, 0.3], "period": 36}, "ground_section": {"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5}}, "pawnshop": {"near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 12, "from": 0, "to": 28}], "ground_section": [{"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.4, "from": 0, "to": 34}, {"style": "interior", "start": 14, "min_level": 0.22, "fade_depth": 260, "fade": 0.5, "from": 34, "to": 112, "lip_shadow": 0.7}]}, "rooftop": {"key_light": {"source": "moon", "x": 20, "y": 30, "color": [0.62, 0.74, 1.0], "energy": 0.35, "light_radius": 520, "halo_radius": 200, "halo_alpha": 0.18, "front_wash": 0.02, "shafts": {"count": 2, "angle": 22, "length": 300, "width": 14, "spread": 140}, "occlusion": [0.35, 0.8], "period": 50}, "near_foreground": [{"anchor": "bottom", "base": ["railing"], "deck_base": ["curb_bollards", "deck_beam"], "rise": 13, "from": 0, "to": 72}, {"anchor": "top", "pieces": ["cables"], "above": 175, "spacing": [140, 300], "from": 0, "to": 72}], "midground": {"pieces": ["crates_stack", "barrels", "trash_can"], "spacing": [50, 120], "from": 2, "to": 70}, "ground_section": {"style": "steel", "start": 14, "min_level": 0.16, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5}}, "warehouse": {"key_light": {"source": "lamp", "x": 118, "y": 37, "color": [0.8, 0.9, 1.0], "energy": 0.5, "light_radius": 360, "halo_radius": 60, "halo_alpha": 0.35, "front_wash": 0.03, "shafts": {"count": 1, "angle": 6, "length": 150, "width": 22, "spread": 0}, "occlusion": [0.1, 0.4], "period": 45}, "midground": {"pieces": ["crates_stack", "barrels"], "spacing": [80, 200], "from": 2, "to": 164}, "ground_section": {"style": "interior", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "piles": [56, 104], "pipes": 0.6}}}
+DEPTH_EXTRA = {"booth_alley": {"key_light": {"source": "lamp", "x": 26, "y": 11, "color": [0.84, 0.9, 1.0], "energy": 0.6, "light_radius": 300, "halo_radius": 48, "halo_alpha": 0.35, "front_wash": 0.03, "shafts": {"count": 1, "angle": 0, "length": 120, "width": 20, "spread": 0}, "occlusion": [0.05, 0.3], "period": 40}, "near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 12, "from": 0, "to": 56}, {"anchor": "top", "pieces": ["cables"], "above": 175, "spacing": [120, 260], "from": 0, "to": 56}], "ground_section": {"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.6}}, "street": {"key_light": {"source": "lamp", "x": 104, "y": 27, "color": [1.0, 0.8, 0.55], "energy": 0.55, "light_radius": 320, "halo_radius": 56, "halo_alpha": 0.3, "front_wash": 0.03, "shafts": {"count": 0}, "occlusion": [0.05, 0.3], "period": 36}, "ground_section": {"style": "masonry", "start": 14, "min_level": 0.15, "fade_depth": 260, "under_deck": 0.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5}}, "pawnshop": {"near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 12, "from": 0, "to": 28}], "ground_section": [{"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.4, "from": 0, "to": 34}, {"style": "interior", "start": 14, "min_level": 0.22, "fade_depth": 260, "fade": 0.5, "from": 34, "to": 112, "lip_shadow": 0.7}]}, "rooftop": {"key_light": {"source": "moon", "x": 20, "y": 30, "color": [0.62, 0.74, 1.0], "energy": 0.35, "light_radius": 520, "halo_radius": 200, "halo_alpha": 0.18, "front_wash": 0.02, "shafts": {"count": 2, "angle": 22, "length": 300, "width": 14, "spread": 140}, "occlusion": [0.35, 0.8], "period": 50}, "near_foreground": [{"anchor": "bottom", "base": ["railing"], "deck_base": ["curb_bollards", "deck_beam"], "rise": 13, "from": 0, "to": 72}, {"anchor": "top", "pieces": ["cables"], "above": 175, "spacing": [140, 300], "from": 0, "to": 72}], "midground": {"pieces": ["crates_stack", "barrels", "trash_can"], "spacing": [50, 120], "from": 2, "to": 70}, "ground_section": {"style": "steel", "start": 14, "min_level": 0.16, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5}}, "warehouse": {"key_light": {"source": "lamp", "x": 118, "y": 37, "color": [0.8, 0.9, 1.0], "energy": 0.5, "light_radius": 360, "halo_radius": 60, "halo_alpha": 0.35, "front_wash": 0.03, "shafts": {"count": 1, "angle": 6, "length": 150, "width": 22, "spread": 0}, "occlusion": [0.1, 0.4], "period": 45}, "midground": {"pieces": ["crates_stack", "barrels"], "spacing": [80, 200], "from": 2, "to": 164}, "ground_section": {"style": "interior", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "piles": [56, 104], "pipes": 0.6}}}
 
 
 def _check_ground_props(area, props):

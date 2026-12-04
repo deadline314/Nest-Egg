@@ -6,6 +6,9 @@ extends Resource
 @export var material: TerrainMaterialData
 ## 室外立面（街邊建築）；空陣列時退回原本的程式繪製。
 @export var facades: Array[FacadeData] = []
+## 這一段每棟樓的標準樓層數，照棟的順序輪流用（BG-114：哪裡是矮店屋、哪裡是整面高牆由資料決定，走道才有牆可以靠）。
+## 空白時照原本的規則隨機高低。
+@export var facade_floors: PackedInt32Array = PackedInt32Array()
 ## 室內牆面貼圖（可平鋪）；空白時沿用預設金屬牆板。
 @export_file("*.png") var interior: String = ""
 ## 室內牆面貼圖的解析度倍率（貼圖像素 ÷ 邏輯像素）。
@@ -22,6 +25,9 @@ func validate() -> PackedStringArray:
 		problems.append("區段「%s」沒有指定地形材質" % label)
 	else:
 		problems.append_array(material.validate())
+	for count in facade_floors:
+		if count < 1 or count > 12:
+			problems.append("區段「%s」的 facade_floors 要在 1～12 之間（目前有 %d）" % [label, count])
 	for facade in facades:
 		if facade == null:
 			problems.append("區段「%s」的立面清單有空項目" % label)

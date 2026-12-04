@@ -62,7 +62,7 @@ func _draw() -> void:
 	var step := float(layout.tile_size) if layout != null else right - left
 	var run_start := left
 	var run_floor := _floor_at(left, from_y)
-	var x := left + step
+	var x := (floorf(left / step) + 1.0) * step if layout != null else left + step  # 對齊格子，霧才不會伸進旁邊的實心牆
 	while x <= right + step:
 		var floor_here := _floor_at(minf(x, right), from_y) if x < right else INF
 		if x >= right or not is_equal_approx(floor_here, run_floor):
@@ -87,6 +87,7 @@ func _draw() -> void:
 
 
 ## world_x 這一欄的地面高度（世界 y）：從 from_y 往下第一個實心格的頂面；沒有就回傳 INF。
+## from_y 落在岩層裡時，岩層中間不是地面：往下找到空的地方再算。
 ## 單向平台不算：霧會沉到下面的地面，不會積在半空中的走道上。
 func _floor_at(world_x: float, from_y: float) -> float:
 	if layout == null:
@@ -95,7 +96,7 @@ func _floor_at(world_x: float, from_y: float) -> float:
 	if column < 0 or column >= layout.width:
 		return INF
 	for row in range(maxi(0, int(from_y / layout.tile_size)), layout.height):
-		if layout.cell(column, row) == LevelBuilder.SOLID:
+		if layout.cell(column, row) == LevelBuilder.SOLID and layout.cell(column, row - 1) != LevelBuilder.SOLID:
 			return float(row * layout.tile_size)
 	return INF
 
