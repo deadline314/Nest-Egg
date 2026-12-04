@@ -108,5 +108,7 @@ func _level(id: String, views: Array) -> void:
 
 
 func _shot(key: String) -> void:
+	for card: Node in get_tree().root.find_children("*", "ChapterCard", true, false) + get_tree().root.find_children("*", "RadioCard", true, false):
+		(card if card is CanvasLayer else (card as CanvasItem).get_canvas_layer_node()).visible = false  # 章節卡與無線電是介面，不是這一區的畫面
 	await RenderingServer.frame_post_draw
 	Capture.encode(get_viewport().get_texture().get_image(), get_viewport().use_hdr_2d).save_png(_out.path_join(key + ".png"))

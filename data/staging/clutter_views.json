@@ -1,5 +1,41 @@
 {
- "_說明": "畫面雜亂度的固定截圖位置（BG-114，規則見 design/22-living-scenes/VISUAL_CLUTTER.md）。鍵是關卡 id；每一格是主角腳底站的格子 [欄, 列]（列＝腳下那一塊的列），鏡頭用遊戲自己的鏡頭、面向右。修前修後都拍這些位置，不要為了好看換位置。",
+ "_說明": "畫面雜亂度的固定截圖位置（BG-114，規則見 design/22-living-scenes/VISUAL_CLUTTER.md）。鍵是關卡 id；每一格是主角腳底站的格子 [欄, 列]（列＝腳下那一塊的列），鏡頭用遊戲自己的鏡頭、面向右。修前修後都拍這些位置，不要為了好看換位置。每一區照寬度取一到四格，選有門、人物或拾取物的站位（57 個章節區域；進不去的舊示範關卡 level_01、level_02 不算）。",
+ "ch1_booth_alley": [
+  {"name": "west", "at": [6, 20], "note": "電話亭巷左段：進來的地方"},
+  {"name": "east", "at": [44, 20], "note": "電話亭巷右段：錢"}
+ ],
+ "ch1_handoff": [
+  {"name": "west", "at": [4, 20], "note": "復原館外交接櫃左段：進來的地方"},
+  {"name": "east", "at": [44, 20], "note": "復原館外交接櫃右段：門"}
+ ],
+ "ch1_lounge": [
+  {"name": "west", "at": [4, 20], "note": "復原館左段：進來的地方"},
+  {"name": "east", "at": [52, 20], "note": "復原館右段：門"}
+ ],
+ "ch1_pawnshop": [
+  {"name": "west", "at": [15, 20], "note": "當舖左段：錢"},
+  {"name": "middle", "at": [56, 20], "note": "當舖中段：商店"},
+  {"name": "east", "at": [86, 20], "note": "當舖右段"}
+ ],
+ "ch1_pawnshop_dawn": [
+  {"name": "west", "at": [15, 20], "note": "當舖（天亮）左段：錢"},
+  {"name": "middle", "at": [56, 20], "note": "當舖（天亮）中段：商店"},
+  {"name": "east", "at": [86, 20], "note": "當舖（天亮）右段"}
+ ],
+ "ch1_prologue": [
+  {"name": "west", "at": [20, 20], "note": "巢蛋當舖（試貨）左段"},
+  {"name": "middle", "at": [60, 20], "note": "巢蛋當舖（試貨）中段"},
+  {"name": "east", "at": [103, 20], "note": "巢蛋當舖（試貨）右段"}
+ ],
+ "ch1_rooftop": [
+  {"name": "west", "at": [5, 50], "note": "屋頂左段：進來的地方"},
+  {"name": "middle", "at": [31, 44], "note": "屋頂中段：錢"},
+  {"name": "east", "at": [62, 50], "note": "屋頂右段：錢"}
+ ],
+ "ch1_stall": [
+  {"name": "west", "at": [4, 20], "note": "宵夜麵攤左段：進來的地方"},
+  {"name": "east", "at": [41, 13], "note": "宵夜麵攤右段"}
+ ],
  "ch1_street": [
   {"name": "start", "at": [14, 52], "note": "一出當舖：被鍊住的攤子"},
   {"name": "talk", "at": [30, 52], "note": "兩位街坊與排隊牌"},
@@ -10,9 +46,237 @@
   {"name": "blockade", "at": [170, 37], "note": "路障與收帳桌"},
   {"name": "dock", "at": [196, 52], "note": "碼頭路與倉庫門"}
  ],
+ "ch1_vault": [
+  {"name": "west", "at": [10, 49], "note": "倉庫深處左段：武器"},
+  {"name": "mid_west", "at": [47, 29], "note": "倉庫深處中左：拾取物"},
+  {"name": "mid_east", "at": [80, 13], "note": "倉庫深處中右：拾取物"},
+  {"name": "east", "at": [116, 13], "note": "倉庫深處右段：門"}
+ ],
+ "ch1_warehouse": [
+  {"name": "west", "at": [24, 44], "note": "碼頭倉庫左段：拾取物"},
+  {"name": "mid_west", "at": [61, 49], "note": "碼頭倉庫中左"},
+  {"name": "mid_east", "at": [107, 43], "note": "碼頭倉庫中右：機關"},
+  {"name": "east", "at": [129, 49], "note": "碼頭倉庫右段：機關"}
+ ],
+ "ch2_ali_home": [
+  {"name": "west", "at": [6, 20], "note": "阿梨的小廚房左段：進來的地方"},
+  {"name": "east", "at": [32, 20], "note": "阿梨的小廚房右段"}
+ ],
+ "ch2_harbor_street": [
+  {"name": "west", "at": [6, 36], "note": "港區街道（白天）左段：進來的地方"},
+  {"name": "middle", "at": [30, 36], "note": "港區街道（白天）中段：存檔點"},
+  {"name": "east", "at": [55, 36], "note": "港區街道（白天）右段"}
+ ],
+ "ch2_ledger_front": [
+  {"name": "west", "at": [6, 20], "note": "北棟二樓前室左段：進來的地方"},
+  {"name": "middle", "at": [28, 20], "note": "北棟二樓前室中段"},
+  {"name": "east", "at": [52, 20], "note": "北棟二樓前室右段：門"}
+ ],
+ "ch2_ledger_office": [
+  {"name": "west", "at": [6, 20], "note": "二樓帳房左段：進來的地方"},
+  {"name": "middle", "at": [36, 20], "note": "二樓帳房中段"},
+  {"name": "east", "at": [63, 11], "note": "二樓帳房右段"}
+ ],
+ "ch2_loading": [
+  {"name": "west", "at": [14, 29], "note": "雨棚背面與裝卸間左段：門"},
+  {"name": "mid_west", "at": [61, 21], "note": "雨棚背面與裝卸間中左：錢"},
+  {"name": "mid_east", "at": [92, 29], "note": "雨棚背面與裝卸間中右"},
+  {"name": "east", "at": [134, 36], "note": "雨棚背面與裝卸間右段：錢"}
+ ],
+ "ch2_lounge_front": [
+  {"name": "west", "at": [16, 20], "note": "復原館外左段"},
+  {"name": "east", "at": [44, 20], "note": "復原館外右段"}
+ ],
+ "ch2_market": [
+  {"name": "west", "at": [25, 36], "note": "公眾攤道左段"},
+  {"name": "mid_west", "at": [53, 36], "note": "公眾攤道中左"},
+  {"name": "mid_east", "at": [89, 16], "note": "公眾攤道中右：錢"},
+  {"name": "east", "at": [124, 36], "note": "公眾攤道右段：門"}
+ ],
  "ch2_market_gate": [
   {"name": "west", "at": [24, 36], "note": "西側騎樓（對照：成套的安靜立面）"},
   {"name": "middle", "at": [52, 36], "note": "市場中段"},
   {"name": "east", "at": [84, 36], "note": "東側與收容亭"}
+ ],
+ "ch2_pawnshop": [
+  {"name": "west", "at": [40, 20], "note": "當舖（早上）左段：進來的地方"},
+  {"name": "middle", "at": [56, 20], "note": "當舖（早上）中段：商店"},
+  {"name": "east", "at": [108, 20], "note": "當舖（早上）右段：門"}
+ ],
+ "ch2_rooftop": [
+  {"name": "west", "at": [12, 18], "note": "屋頂茶座左段"},
+  {"name": "middle", "at": [40, 18], "note": "屋頂茶座中段"},
+  {"name": "east", "at": [60, 18], "note": "屋頂茶座右段"}
+ ],
+ "ch3_clinic": [
+  {"name": "west", "at": [12, 20], "note": "夾層診所左段"},
+  {"name": "middle", "at": [44, 20], "note": "夾層診所中段：機關"},
+  {"name": "east", "at": [92, 20], "note": "夾層診所右段：門"}
+ ],
+ "ch3_gate_hall": [
+  {"name": "west", "at": [10, 20], "note": "門禁大廳左段：存檔點"},
+  {"name": "middle", "at": [32, 20], "note": "門禁大廳中段"},
+  {"name": "east", "at": [58, 20], "note": "門禁大廳右段：門"}
+ ],
+ "ch3_glass_edge": [
+  {"name": "west", "at": [12, 20], "note": "玻璃邊緣左段：存檔點"},
+  {"name": "middle", "at": [30, 20], "note": "玻璃邊緣中段"},
+  {"name": "east", "at": [60, 20], "note": "玻璃邊緣右段：門"}
+ ],
+ "ch3_mezzanine": [
+  {"name": "west", "at": [7, 36], "note": "夾層通道左段：進來的地方"},
+  {"name": "middle", "at": [32, 36], "note": "夾層通道中段"},
+  {"name": "east", "at": [66, 36], "note": "夾層通道右段：門"}
+ ],
+ "ch3_office_hall": [
+  {"name": "west", "at": [6, 20], "note": "天穹辦公接待廊左段：進來的地方"},
+  {"name": "middle", "at": [29, 20], "note": "天穹辦公接待廊中段：機關"},
+  {"name": "east", "at": [60, 20], "note": "天穹辦公接待廊右段：門"}
+ ],
+ "ch3_pawnshop": [
+  {"name": "west", "at": [40, 20], "note": "當舖（週日）左段：進來的地方"},
+  {"name": "middle", "at": [66, 20], "note": "當舖（週日）中段"},
+  {"name": "east", "at": [93, 20], "note": "當舖（週日）右段"}
+ ],
+ "ch3_plaza": [
+  {"name": "west", "at": [21, 36], "note": "廣場貨梯左段"},
+  {"name": "middle", "at": [48, 36], "note": "廣場貨梯中段：門"},
+  {"name": "east", "at": [75, 30], "note": "廣場貨梯右段：錢"}
+ ],
+ "ch3_pump": [
+  {"name": "west", "at": [6, 36], "note": "集水槽與泵室左段：進來的地方"},
+  {"name": "middle", "at": [40, 29], "note": "集水槽與泵室中段：武器"},
+  {"name": "east", "at": [64, 36], "note": "集水槽與泵室右段"}
+ ],
+ "ch3_showroom": [
+  {"name": "west", "at": [16, 20], "note": "晴岸樣品房左段"},
+  {"name": "middle", "at": [46, 20], "note": "晴岸樣品房中段"},
+  {"name": "east", "at": [60, 20], "note": "晴岸樣品房右段"}
+ ],
+ "ch4_factory_approach": [
+  {"name": "west", "at": [8, 20], "note": "舊廠外廊左段：進來的地方"},
+  {"name": "middle", "at": [32, 20], "note": "舊廠外廊中段：可打破的牆"},
+  {"name": "east", "at": [57, 14], "note": "舊廠外廊右段：門"}
+ ],
+ "ch4_factory_cleaning": [
+  {"name": "west", "at": [14, 20], "note": "清掃工作廊左段：存檔點"},
+  {"name": "middle", "at": [47, 14], "note": "清掃工作廊中段"},
+  {"name": "east", "at": [77, 20], "note": "清掃工作廊右段"}
+ ],
+ "ch4_factory_loading": [
+  {"name": "west", "at": [12, 20], "note": "舊廠裝卸帶左段：存檔點"},
+  {"name": "middle", "at": [44, 14], "note": "舊廠裝卸帶中段：門"},
+  {"name": "east", "at": [67, 20], "note": "舊廠裝卸帶右段"}
+ ],
+ "ch4_factory_office": [
+  {"name": "west", "at": [8, 20], "note": "原帳辦公室左段：進來的地方"},
+  {"name": "east", "at": [34, 20], "note": "原帳辦公室右段"}
+ ],
+ "ch4_factory_relay": [
+  {"name": "west", "at": [9, 20], "note": "廠房接線廊左段"},
+  {"name": "middle", "at": [32, 20], "note": "廠房接線廊中段"},
+  {"name": "east", "at": [89, 20], "note": "廠房接線廊右段：門"}
+ ],
+ "ch4_factory_roof": [
+  {"name": "west", "at": [10, 20], "note": "廠房回程梯與屋頂左段：進來的地方"},
+  {"name": "middle", "at": [28, 20], "note": "廠房回程梯與屋頂中段"},
+  {"name": "east", "at": [53, 20], "note": "廠房回程梯與屋頂右段：門"}
+ ],
+ "ch4_factory_safety": [
+  {"name": "west", "at": [8, 20], "note": "清理線安全臺左段：進來的地方"},
+  {"name": "east", "at": [33, 20], "note": "清理線安全臺右段：門"}
+ ],
+ "ch4_factory_work": [
+  {"name": "west", "at": [8, 20], "note": "清理工作帶左段：進來的地方"},
+  {"name": "middle", "at": [42, 20], "note": "清理工作帶中段：存檔點"},
+  {"name": "east", "at": [81, 20], "note": "清理工作帶右段"}
+ ],
+ "ch4_nursing_ward": [
+  {"name": "west", "at": [6, 20], "note": "安養病房左段：進來的地方"},
+  {"name": "middle", "at": [31, 20], "note": "安養病房中段"},
+  {"name": "east", "at": [54, 12], "note": "安養病房右段：錢"}
+ ],
+ "ch4_pawnshop": [
+  {"name": "west", "at": [41, 20], "note": "當舖（赴約）左段：進來的地方"},
+  {"name": "middle", "at": [74, 20], "note": "當舖（赴約）中段：門"},
+  {"name": "east", "at": [93, 20], "note": "當舖（赴約）右段"}
+ ],
+ "ch4_revival_lounge": [
+  {"name": "west", "at": [8, 20], "note": "復原館的換班口左段：進來的地方"},
+  {"name": "middle", "at": [33, 20], "note": "復原館的換班口中段"},
+  {"name": "east", "at": [50, 20], "note": "復原館的換班口右段"}
+ ],
+ "ch4_ward_lamp_bay": [
+  {"name": "west", "at": [8, 20], "note": "病房側窗床位左段：進來的地方"},
+  {"name": "east", "at": [25, 20], "note": "病房側窗床位右段"}
+ ],
+ "ch4_ward_reception": [
+  {"name": "west", "at": [8, 20], "note": "病房外櫃檯左段：進來的地方"},
+  {"name": "east", "at": [43, 20], "note": "病房外櫃檯右段：門"}
+ ],
+ "ch5_back_alley": [
+  {"name": "west", "at": [8, 20], "note": "當舖後巷左段：進來的地方"},
+  {"name": "east", "at": [41, 20], "note": "當舖後巷右段"}
+ ],
+ "ch5_basement_archive": [
+  {"name": "west", "at": [8, 20], "note": "地下室檔案間左段：進來的地方"},
+  {"name": "middle", "at": [34, 20], "note": "地下室檔案間中段"},
+  {"name": "east", "at": [52, 20], "note": "地下室檔案間右段"}
+ ],
+ "ch5_basement_stair": [
+  {"name": "west", "at": [8, 20], "note": "地下室樓梯口左段：進來的地方"},
+  {"name": "east", "at": [30, 20], "note": "地下室樓梯口右段"}
+ ],
+ "ch5_gray_path": [
+  {"name": "west", "at": [8, 20], "note": "灰道換班廊左段：進來的地方"},
+  {"name": "middle", "at": [28, 20], "note": "灰道換班廊中段"},
+  {"name": "east", "at": [46, 20], "note": "灰道換班廊右段"}
+ ],
+ "ch5_harbor_street": [
+  {"name": "west", "at": [10, 20], "note": "港區街道左段：進來的地方"},
+  {"name": "middle", "at": [40, 20], "note": "港區街道中段：門"},
+  {"name": "east", "at": [54, 20], "note": "港區街道右段：門"}
+ ],
+ "ch5_pawnshop": [
+  {"name": "west", "at": [23, 20], "note": "當舖（貨架盤點）左段：門"},
+  {"name": "middle", "at": [56, 20], "note": "當舖（貨架盤點）中段"},
+  {"name": "east", "at": [77, 20], "note": "當舖（貨架盤點）右段：門"}
+ ],
+ "ch5_phone_alley": [
+  {"name": "west", "at": [8, 20], "note": "電話亭巷左段：進來的地方"},
+  {"name": "middle", "at": [29, 20], "note": "電話亭巷中段"},
+  {"name": "east", "at": [44, 20], "note": "電話亭巷右段：門"}
+ ],
+ "ch5_revival_lounge": [
+  {"name": "west", "at": [8, 20], "note": "復原館左段：進來的地方"},
+  {"name": "middle", "at": [38, 20], "note": "復原館中段"},
+  {"name": "east", "at": [50, 20], "note": "復原館右段"}
+ ],
+ "ch6_ali_homefront": [
+  {"name": "west", "at": [10, 20], "note": "阿梨家門廊左段：進來的地方"},
+  {"name": "east", "at": [28, 20], "note": "阿梨家門廊右段：門"}
+ ],
+ "ch6_broadcast_outside": [
+  {"name": "west", "at": [8, 20], "note": "廣播站前庭左段：進來的地方"},
+  {"name": "east", "at": [45, 17], "note": "廣播站前庭右段"}
+ ],
+ "ch6_broadcast_overpass": [
+  {"name": "west", "at": [8, 20], "note": "廣播站高架維修道左段：進來的地方"},
+  {"name": "middle", "at": [34, 16], "note": "廣播站高架維修道中段"},
+  {"name": "east", "at": [62, 20], "note": "廣播站高架維修道右段：門"}
+ ],
+ "ch6_harbor_plaza": [
+  {"name": "west", "at": [8, 20], "note": "港區廣場（廣播前）左段：進來的地方"},
+  {"name": "middle", "at": [30, 20], "note": "港區廣場（廣播前）中段"},
+  {"name": "east", "at": [62, 20], "note": "港區廣場（廣播前）右段：門"}
+ ],
+ "ch6_rain_chase_alley": [
+  {"name": "west", "at": [9, 20], "note": "市集外街與屋簷左段：進來的地方"},
+  {"name": "middle", "at": [41, 20], "note": "市集外街與屋簷中段"},
+  {"name": "east", "at": [68, 15], "note": "市集外街與屋簷右段：門"}
+ ],
+ "ch6_recording_booth": [
+  {"name": "west", "at": [8, 20], "note": "廣播站錄音室左段：進來的地方"},
+  {"name": "east", "at": [22, 20], "note": "廣播站錄音室右段"}
  ]
 }
