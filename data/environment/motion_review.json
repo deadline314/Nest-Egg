@@ -34,11 +34,8 @@
   "tree_branch": {"should": false, "react": false, "why": "枯枝，沒有葉子"},
   "nursing_ward__lamp_bedside_cabinet": {"should": false, "react": false, "why": "床頭櫃本身；上面的燈另外是燈"},
   "_stage_todo": [
-    {"stage": "當舖廚房", "part": "水壺與茶碗", "why": "熱：沒有熱氣"},
-    {"stage": "當舖廚房", "part": "瓦斯爐", "why": "火：火焰層一直藏著"},
-    {"stage": "s08 市場", "part": "燈籠", "why": "風：不動"},
-    {"stage": "s08 市場", "part": "霓虹", "why": "電：不閃"},
-    {"stage": "第四章返店", "part": "茶壺", "why": "熱：沒有熱氣"},
-    {"stage": "第四章返店", "part": "玻璃門外的霓虹", "why": "電：不閃"}
+    {"stage": "當舖廚房（ch1_pawnshop_kitchen）", "part": "水壺 kettle", "why": "熱：加一層 {\"kind\": \"steam\", \"id\": \"kettle_steam\", \"pos\": [壺嘴], \"visible\": false}，燒開時用 prop_visible 打開。ch1_c14_home 裡爐火先關、壺裡裝的是水桶的水，那一段不該冒"},
+    {"stage": "當舖廚房（ch1_pawnshop_kitchen）", "part": "飯碗 meal_bowl", "why": "熱：同上，碗上一層 steam，剛盛好時打開、吃完關掉；碗的圖也用在空碗，不能寫死在圖上"},
+    {"stage": "當舖廚房（ch1_pawnshop_kitchen）", "part": "瓦斯爐 stove_flame、stove_heat", "why": "火：只有 ch1_c14_home 開場幾秒開著（劇本：凜把火關掉），其他場景都關著。哪幾場該開由劇本決定"}
   ]
 }

@@ -12,4 +12,5 @@ void vertex() {
 
 void fragment() {
 	COLOR = texture(TEXTURE, part_sway_uv(UV, TIME)) * sprite_tint;
+	COLOR.rgb *= part_flicker(UV, TIME);
 }

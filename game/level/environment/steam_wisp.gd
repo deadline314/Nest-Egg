@@ -16,8 +16,8 @@ var size := DEFAULT_SIZE
 
 
 ## 把 prop 的熱氣掛在 sprite 底下（座標用 sprite 自己的貼圖像素，跟著 sprite 的縮放與翻轉）。
-## world_width：這張圖在世界／舞台裡的寬度（換算一縷的大小）。資料不對就記錄並不掛（維持原本的靜態圖）。
-static func attach(sprite: Sprite2D, prop: PropData, world_width: float) -> Array[SteamWisp]:
+## 一縷的大小是相對擺設自己的大小（PropData.size）：舞台上把擺設放大，熱氣跟著一起放大。資料不對就記錄並不掛（維持原本的靜態圖）。
+static func attach(sprite: Sprite2D, prop: PropData) -> Array[SteamWisp]:
 	var result: Array[SteamWisp] = []
 	if prop == null or prop.steam_wisps.is_empty() or sprite == null or sprite.texture == null:
 		return result
@@ -26,17 +26,23 @@ static func attach(sprite: Sprite2D, prop: PropData, world_width: float) -> Arra
 		push_error("[SteamWisp] %s 的 steam_wisps 有問題，不加熱氣：%s" % [prop.id, problem])
 		return result
 	var tex_size := Vector2(sprite.texture.get_size())
-	var per_world := tex_size.x / maxf(world_width, 0.01)
+	var per_world := tex_size.x / maxf(prop.size.x, 0.01)
 	for i in prop.steam_wisps.size():
-		var wisp := SteamWisp.new()
+		var wisp := create(prop.steam_wisp_size * per_world, prop.steam_wisp_strength)
 		wisp.name = "SteamWisp%d" % i
-		wisp.size = prop.steam_wisp_size * per_world
 		var local := prop.steam_wisps[i] * tex_size
 		wisp.position = local - tex_size * 0.5 if sprite.centered else local
 		sprite.add_child(wisp)
-		wisp.set_instance_shader_parameter(&"power", prop.steam_wisp_strength)  # 材質全部共用，濃度是每一縷自己的
 		result.append(wisp)
 	return result
+
+
+## 一縷熱氣：原點是起點。過場舞台的「steam」圖層直接用這個。
+static func create(p_size: Vector2, strength: float) -> SteamWisp:
+	var wisp := SteamWisp.new()
+	wisp.size = p_size
+	wisp.set_instance_shader_parameter(&"power", strength)  # 材質全部共用，濃度是每一縷自己的
+	return wisp
 
 
 func _init() -> void:

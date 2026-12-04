@@ -20,6 +20,7 @@ const KINDS: Dictionary = {
 	"sprite": ["path", "pos"],
 	"rain": [],
 	"motes": [],
+	"steam": ["pos"],
 	"grain": [],
 	"text": ["text", "pos"],
 	"stripes": ["rect", "color"],
@@ -33,10 +34,10 @@ static var _soft_texture: GradientTexture2D
 ## 舞台道具圖對應的擺設資料（NE-462）：res://art/environment/scene_props/<包>/<id>.png → res://data/environment/scene_props/<包>/<id>.tres。
 ## 沒有對應的資料（背景圖、角色道具）回傳 null，照原本的靜態圖。
 static func prop_data_for(path: String) -> PropData:
-	const ART := "res://art/environment/scene_props/"
-	if not path.begins_with(ART) or not path.ends_with(".png"):
+	const ART := "res://art/environment/"
+	if not path.ends_with(".png") or not (path.begins_with(ART + "scene_props/") or path.begins_with(ART + "props/")):
 		return null
-	var data_path := "res://data/environment/scene_props/" + path.trim_prefix(ART).get_basename() + ".tres"
+	var data_path := "res://data/environment/" + path.trim_prefix(ART).get_basename() + ".tres"
 	if not ResourceLoader.exists(data_path):
 		return null
 	return load(data_path) as PropData
@@ -75,6 +76,11 @@ static func create(def: Dictionary, where: String) -> Node2D:
 			node = _Rain.new(def) if def.has("area") else StageRain.new(def)
 		"motes":
 			node = _Motes.new(def)
+		"steam":
+			# 一縷熱氣（BG-113）：要看劇情才熱的東西（剛燒開的水壺、剛盛的飯）用這一層，給 id 就能用 prop_visible 開關。
+			# pos 是起點（壺嘴、湯面），size 是 [寬, 高]、strength 是濃度，都可省略。永遠熱的擺設寫在擺設資料的 steam_wisps。
+			node = SteamWisp.create(vec2_of(def.get("size"), SteamWisp.DEFAULT_SIZE), float(def.get("strength", 1.0)))
+			node.position = vec2_of(def["pos"])
 		"grain":
 			node = _Grain.new(def)
 		"text":
@@ -157,6 +163,10 @@ static func _finite(value: Variant) -> bool:
 
 
 static func _effect_problem(def: Dictionary) -> String:
+	if def.get("kind") == "steam":
+		var size := vec2_of(def.get("size"), SteamWisp.DEFAULT_SIZE)
+		if size.x < 2.0 or size.y < 2.0 or size.x > 120.0 or size.y > 160.0 or not _finite(def.get("strength", 1.0)) or float(def.get("strength", 1.0)) < 0.3 or float(def.get("strength", 1.0)) > 2.0:
+			return "steam size must be within 2..120 x 2..160 and strength within 0.3..2"
 	if def.get("kind") == "dial":
 		if not _finite(def.get("radius")) or float(def["radius"]) < 1.0 or float(def["radius"]) > 64.0:
 			return "dial radius must be finite and within 1..64"
@@ -440,7 +450,15 @@ class _Sprite:
 			add_child(glow_sprite)
 		_apply_geometry()
 		# 擺設資料有一縷縷熱氣（NE-462）：舞台用到同一張道具圖就跟關卡一樣有，不用逐場加。只在預設狀態（例如還沒吃完）顯示。
-		_wisps = SteamWisp.attach(self, StageLayers.prop_data_for(path), _world_width)
+		var prop := StageLayers.prop_data_for(path)
+		_wisps = SteamWisp.attach(self, prop)
+		# 會擺、會閃的也一樣（BG-113）：擺設看擺設資料，整張背景看 art_motion.json。已經有窗光生命（life）的維持原樣。
+		if not bool(def.get("life", false)):
+			var moving := ArtMotion.stage_material(path, prop, _world_width, ArtMotion.Draw.LIT if physical else ArtMotion.Draw.UNSHADED)
+			if moving != null:
+				material = moving
+				if _glow_sprite != null:
+					_glow_sprite.material = ArtMotion.stage_material(path, prop, _world_width, ArtMotion.Draw.ADD)
 		if def.get("initial_state", "default") != "default":
 			set_prop_state(def["initial_state"])
 
