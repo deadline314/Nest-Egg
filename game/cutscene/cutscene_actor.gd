@@ -144,6 +144,11 @@ func set_pose(new_pose: StringName) -> void:
 		_settle_wait = 1
 
 
+## 正在從座位的高度落回地面線。
+func settling() -> bool:
+	return _settling
+
+
 ## 被動搬移只持有開始前的臥姿代次；再次死亡/改姿勢會使舊搬移失效。
 func pose_revision() -> int:
 	return _pose_revision

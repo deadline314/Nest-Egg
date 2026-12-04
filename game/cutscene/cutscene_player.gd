@@ -29,6 +29,8 @@ var scene_id: StringName = &""
 var speed := 1.0
 ## 本段跳過（Esc 或設定要求）。
 var skipping := false
+## 走路前等演員站好的時限（秒，真實時間，不受 speed 影響；最長的姿勢切換是 1.7 秒）：超過就放到地板線繼續播，不讓玩家卡在過場裡。
+var stand_timeout := 5.0
 ## 玩家主動按了略過（與 end 步驟或播完不同；接續的場景據此一併略過）。
 var user_skipped := false
 var steps_run := 0
@@ -896,13 +898,15 @@ func _live_move_actor(reference: WeakRef, id: StringName, passive_pose := -1) ->
 	return _live_step_actor(reference, id, passive_pose)
 
 
+## 可以開始走了：站姿切換做完，而且不在落回地面的途中。只看「還在不在落」，不比對 y 和地板線：
+## 本來就站著的人 y 差幾像素時沒有任何東西會去改它，比對就會永遠等下去。
 func _standing_ready(actor: CutsceneActor) -> bool:
 	if not is_instance_valid(actor.rig) or not actor.rig.animator is NpcAnimator:
 		return true # Portraits/non-posture actors retain their existing move path.
 	var animation := actor.rig.animator as NpcAnimator
 	if not animation.posture_active():
 		return true # No active NPC posture (e.g. armed); do not wait forever.
-	return animation.posture_ready(&"stand") and (not is_finite(actor.ground_y) or is_equal_approx(actor.position.y, actor.ground_y))
+	return animation.posture_ready(&"stand") and not actor.settling()
 
 
 func _do_move(step: Dictionary) -> void:
@@ -939,7 +943,17 @@ func _move_job(reference: WeakRef, id: StringName, step: Dictionary) -> void:
 				cancel()
 			return
 		actor.set_pose(&"idle")
+		var where := _current_where
+		var waited := 0.0
 		while actor != null and not _standing_ready(actor):
+			if waited >= stand_timeout:
+				if actor.pose != &"idle":
+					push_warning("[Cutscene] %s：演員「%s」還沒起步就被後面的步驟換成姿勢 %s，這次走路作廢" % [where, id, actor.pose])
+					return
+				push_error("[Cutscene] %s：演員「%s」等了 %.1f 秒還沒站好（y %.1f，地板線 %.1f），直接放到地板線繼續播" % [where, id, waited, actor.position.y, actor.ground_y])
+				if is_finite(actor.ground_y):
+					actor.position.y = actor.ground_y
+				break
 			if not actor.is_processing():
 				if bool(step.get("wait", true)):
 					cancel()
@@ -947,6 +961,7 @@ func _move_job(reference: WeakRef, id: StringName, step: Dictionary) -> void:
 			await get_tree().process_frame
 			if not is_instance_valid(self):
 				return
+			waited += get_process_delta_time()
 			actor = _live_move_actor(reference, id)
 	if actor == null:
 		if _running and not skipping and bool(step.get("wait", true)):

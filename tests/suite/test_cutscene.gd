@@ -45,6 +45,7 @@ func run() -> void:
 	await preload("res://tests/helpers/stage_move_clock_checks.gd").run(self)
 	await preload("res://tests/helpers/seated_move_checks.gd").run(self)
 	await preload("res://tests/helpers/seated_move_checks.gd").dispatch(self)
+	await preload("res://tests/helpers/seated_move_checks.gd").stuck(self)
 	preload("res://tests/helpers/world_prop_action_checks.gd").run(self)
 	preload("res://tests/helpers/world_paper_reach_checks.gd").run(self)
 	preload("res://tests/helpers/world_wheel_reach_checks.gd").run(self)

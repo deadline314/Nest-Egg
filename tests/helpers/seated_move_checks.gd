@@ -137,6 +137,45 @@ static func run(s: TestSuite, script: Script = preload("res://game/cutscene/cuts
 			if is_instance_valid(p): p.free()
 			await s.frames(1)
 
+## 負控制：走路前的等待不能把過場卡死（第四章返店曾經停在原地不動）。
+class NeverStands extends NpcAnimator:
+	func posture_ready(_target: StringName) -> bool:
+		return false
+
+static func stuck(s: TestSuite, script: Script = preload("res://game/cutscene/cutscene_player.gd")) -> void:
+	# 站著、腳底比地板線高幾像素：沒有東西會去改他的 y，直接走。
+	for offset: float in [-6.0, 0.4, 6.0]:
+		for seated: bool in [false, true]:
+			var f := _fixture(s, script, seated)
+			var p: CutscenePlayer = f.player
+			var a: CutsceneActor = f.actor
+			a.position.y = 100.0 + offset
+			var done: Array[bool] = [false]
+			_start(p, done)
+			for i in 260:
+				if done[0]: break
+				await _step(s, p)
+			s.check(done[0] and a.position.is_equal_approx(Vector2(90, 100)), "an actor %.1f px off the floor line still walks (seated %s)" % [offset, seated])
+			p.free()
+			await s.frames(1)
+	# 永遠站不好的演員：時限到了放到地板線，後面的步驟照播。
+	var stuck_case := _fixture(s, script, true, NeverStands)
+	var player: CutscenePlayer = stuck_case.player
+	var actor: CutsceneActor = stuck_case.actor
+	actor.position.y = 92.0
+	player.scene_id = &"test_stuck"
+	player.stand_timeout = 0.2
+	var tail: Array[bool] = [false]
+	player._steps = [{"do": "move", "id": "visitor", "to": [90, 100], "time": .5}, {"do": "test_tail"}]
+	player._handlers["test_tail"] = func(_step: Dictionary) -> void: tail[0] = true
+	player._run()
+	var start := Time.get_ticks_msec()
+	while is_instance_valid(player) and player._running and Time.get_ticks_msec() - start < 5000:
+		await _step(s, player)
+	s.check(tail[0], "an actor that never finishes standing is put on the floor line and the scene goes on")
+	if is_instance_valid(player): player.free()
+	await s.frames(1)
+
 static func dispatch(s: TestSuite, script: Script = preload("res://game/cutscene/cutscene_player.gd")) -> void:
 	await _passive_transport(s, script)
 	for phase: String in ["rise", "move"]:
