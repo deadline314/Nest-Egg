@@ -351,8 +351,10 @@ func _present_talk(index: int, scene: StringName, once: bool) -> bool:
 	if player == null or player.is_dead() or player.state == Player.State.MOUNTED or player.is_on_phone():
 		return false
 	Story.framing.interaction_started(self)
+	var camera: LevelCamera = null
 	if data.kind == NpcData.Kind.PERSON:
 		_space_player(player)
+		camera = _frame_talk(player)
 	_talking = true
 	queue_redraw()  # The world is about to pause for the dialogue.
 	_presentation_index = index
@@ -366,6 +368,8 @@ func _present_talk(index: int, scene: StringName, once: bool) -> bool:
 	_durable_completed = false
 	_presentation_index = -1
 	_talking = false
+	if is_instance_valid(camera):
+		camera.release_presentation_focus(self)
 	queue_redraw()
 	if is_instance_valid(_prompt):
 		_prompt.show()
@@ -417,6 +421,17 @@ func _space_player(player: Player) -> void:
 	player.global_position += shift
 	player.velocity.x = 0.0
 	_face_player()
+
+
+## 交談時主角轉身面向對方、鏡頭對準兩人中間：平常朝向與前瞻都跟著準星，準星在另一側就會背對著人講話、把對方推出畫面。
+func _frame_talk(player: Player) -> LevelCamera:
+	var dx := global_position.x - player.global_position.x
+	if absf(dx) > 1.0:
+		player.facing = 1 if dx > 0.0 else -1
+	var camera := get_viewport().get_camera_2d() as LevelCamera
+	if camera == null or not camera.acquire_presentation_focus(self, camera.dialogue_point(player.global_position.x + dx * 0.5, player.global_position.y)):
+		return null
+	return camera
 
 
 ## 續玩必須經真正人物的結算路徑；來源與目前可用場景不符時不猜測或發獎勵。

@@ -225,6 +225,12 @@ func acquire_presentation_focus(owner: Object, point: Vector2) -> bool:
 	return true
 
 
+## 演出期間鏡頭該對準哪裡：x 在畫面正中，站在 floor_y 的人腳底留在對話框之上。
+func dialogue_point(x: float, floor_y: float) -> Vector2:
+	var feet_y := CutsceneChecker.FEET_MAX_SCREEN_Y - 4.0
+	return Vector2(x, floor_y - (feet_y - get_viewport_rect().size.y * 0.5) / zoom.y)
+
+
 func release_presentation_focus(owner: Object) -> void:
 	if _presentation_owner != null and _presentation_owner.get_ref() == owner:
 		_release_presentation_focus()

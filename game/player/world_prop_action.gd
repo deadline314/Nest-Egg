@@ -264,9 +264,7 @@ func _frame_camera(player: Player, subject_x: float) -> void:
 	var camera := player.get_viewport().get_camera_2d() as LevelCamera
 	if camera == null:
 		return
-	var feet_y := CutsceneChecker.FEET_MAX_SCREEN_Y - 4.0
-	var point := Vector2((_station.x + subject_x) * 0.5, _station.y - (feet_y - player.get_viewport_rect().size.y * 0.5) / camera.zoom.y)
-	if camera.acquire_presentation_focus(self, point):
+	if camera.acquire_presentation_focus(self, camera.dialogue_point((_station.x + subject_x) * 0.5, _station.y)):
 		_camera = weakref(camera)
 
 
