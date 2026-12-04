@@ -16,6 +16,32 @@ void fragment() {
 	COLOR = id_color;
 }
 """
+## 會擺動的擺設（sway.gdshader：植物、衣繩、燈籠、纜線）：同樣的頂點位移，但正弦固定在 extreme（-1、0、1），
+## 量擺到最左、最右時擋到誰（NE-552：取擺動的最大範圍）。
+const ID_SWAY_SHADER := """
+shader_type canvas_item;
+render_mode unshaded, blend_disabled;
+uniform vec4 id_color;
+uniform float cut = 0.5;
+uniform float amplitude = 1.5;
+uniform bool hang = false;
+uniform float extreme = 0.0;
+void vertex() {
+	float height = clamp(hang ? UV.y : 1.0 - UV.y, 0.0, 1.0);
+	float pixels_per_unit = max(length(MODEL_MATRIX[0].xy), 0.0001);
+	VERTEX.x += amplitude * extreme / pixels_per_unit * height * height;
+}
+void fragment() {
+	if (COLOR.a < cut) {
+		discard;
+	}
+	COLOR = id_color;
+}
+"""
+## 用同一條擺動算式的著色器（near_silhouette 是近前景）；新增會擺動的著色器要登記在這裡，LayerOrderSuite 會檢查。
+const SWAY_SHADERS: PackedStringArray = ["sway.gdshader", "sway_emissive.gdshader", "near_silhouette.gdshader"]
+## 會動、但只量靜止樣子的著色器：位移發生在貼圖取樣，邊緣最多移動 1～2 個像素（LAYER_ORDER §4.6）。
+const REST_SHADERS: PackedStringArray = ["breathe.gdshader", "part_sway.gdshader", "part_sway_emissive.gdshader"]
 const DISCARD_SHADER := """
 shader_type canvas_item;
 render_mode unshaded;
@@ -35,10 +61,12 @@ const ACTOR_MARK := 255
 const LAYER_MARK := 128
 
 static var _shader: Shader
+static var _sway_shader: Shader
 static var _discard: ShaderMaterial
 
 var _saved: Array[Array] = []
 var _materials: Dictionary[int, ShaderMaterial] = {}
+var _sway_materials: Dictionary[String, ShaderMaterial] = {}
 var _layers: Array[CanvasLayer] = []
 
 
@@ -56,6 +84,53 @@ static func _discard_material() -> ShaderMaterial:
 		_discard = ShaderMaterial.new()
 		_discard.shader = shader
 	return _discard
+
+
+## 這個節點實際用的擺動參數（含沿用父節點的材質）：Vector2(amplitude, hang)；不擺動回傳 Vector2(NAN, 0)。
+static func sway_of(item: CanvasItem) -> Vector2:
+	var node: Node = item
+	while node is CanvasItem:
+		var material := (node as CanvasItem).material
+		if material is ShaderMaterial and (material as ShaderMaterial).shader != null:
+			var path := (material as ShaderMaterial).shader.resource_path
+			for name in SWAY_SHADERS:
+				if path.ends_with("/" + name):
+					var shader_material := material as ShaderMaterial
+					var amplitude: Variant = shader_material.get_shader_parameter("amplitude")
+					var hang: Variant = shader_material.get_shader_parameter("hang")
+					var reach := float(amplitude) if amplitude != null else (0.0 if name == "near_silhouette.gdshader" else 1.5)  # 沒設時用著色器的預設
+					return Vector2(reach if reach > 0.0 else NAN, 1.0 if hang == true else 0.0)
+			return Vector2(NAN, 0.0)
+		if material != null or not (node as CanvasItem).use_parent_material:
+			return Vector2(NAN, 0.0)
+		node = node.get_parent()
+	return Vector2(NAN, 0.0)
+
+
+## 場上有沒有會擺動的已登記節點（有的話要多畫擺到兩端的兩張）。
+func has_sway() -> bool:
+	return not _sway_materials.is_empty()
+
+
+## 所有擺動材質擺到 extreme（-1 最左、0 靜止、1 最右）。
+func set_extreme(value: float) -> void:
+	for material: ShaderMaterial in _sway_materials.values():
+		material.set_shader_parameter("extreme", value)
+
+
+func _sway_material(r: int, g: int, b: int, sway: Vector2) -> ShaderMaterial:
+	var key := "%d/%d/%d/%.3f/%d" % [r, g, b, sway.x, int(sway.y)]
+	if not _sway_materials.has(key):
+		if _sway_shader == null:
+			_sway_shader = Shader.new()
+			_sway_shader.code = ID_SWAY_SHADER
+		var material := _material(r, g, b).duplicate() as ShaderMaterial
+		material.shader = _sway_shader
+		material.set_shader_parameter("amplitude", sway.x)
+		material.set_shader_parameter("hang", sway.y > 0.5)
+		material.set_shader_parameter("extreme", 0.0)
+		_sway_materials[key] = material
+	return _sway_materials[key]
 
 
 func _material(r: int, g: int, b: int) -> ShaderMaterial:
@@ -80,6 +155,9 @@ static func is_light_only(item: CanvasItem) -> bool:
 		return true
 	if material is ShaderMaterial and (material as ShaderMaterial).shader != null and (material as ShaderMaterial).shader.code.contains("blend_add"):
 		return true
+	var script := item.get_script() as Script
+	if script != null and String(script.get_global_name()) == "SteamWisp":
+		return true  # 熱氣（BG-113）：半透明的氣，不擋人
 	return item is CPUParticles2D or item is GPUParticles2D or item is Light2D or item is CanvasModulate
 
 
@@ -97,7 +175,8 @@ static func region_of(item: Node, root: Node) -> int:
 				return REGION_FEET
 			if bone.contains("leg") or bone.contains("thigh") or bone.contains("calf") or bone.contains("knee") or bone.contains("shin"):
 				return REGION_LEGS
-			if bone.contains("head") or bone.contains("hair") or bone.contains("neck") or bone.contains("face"):
+			# 頭髮的骨頭（hair_1、hair_2）是凜垂在背後的馬尾，不是臉：被門簾、欄杆擋到髮尾不算擋到頭。
+			if bone.contains("head") or bone.contains("neck") or bone.contains("face"):
 				return REGION_HEAD
 			return REGION_TORSO
 		node = node.get_parent()
@@ -107,6 +186,19 @@ static func region_of(item: Node, root: Node) -> int:
 ## 把 root 與底下所有 CanvasItem 畫成編號 id 的單色。actor＝true 時依骨頭分段；子節點自己帶 &"kind" 中繼資料的（另一個舞台圖層）不處理，由呼叫端另外登記。
 ## stops：另外登記的節點（關卡裡的擺設、角色），遇到就不往下處理。
 func mark(root: CanvasItem, id: int, actor: bool, stops := {}) -> void:
+	# 先記下每個節點原本的擺動參數（子節點可能沿用父節點的材質，父節點換掉之後就讀不到了）。
+	var sways := {}
+	if not actor:
+		var scan: Array[Node] = [root]
+		while not scan.is_empty():
+			var node: Node = scan.pop_back()
+			if node != root and (node.has_meta(&"kind") or stops.has(node)):
+				continue
+			if node is CanvasItem:
+				var sway := sway_of(node as CanvasItem)
+				if not is_nan(sway.x):
+					sways[node] = sway
+			scan.append_array(node.get_children())
 	var stack: Array[Node] = [root]
 	while not stack.is_empty():
 		var node: Node = stack.pop_back()
@@ -118,9 +210,12 @@ func mark(root: CanvasItem, id: int, actor: bool, stops := {}) -> void:
 			if is_light_only(item):
 				item.visible = false
 				continue
+			var sway: Vector2 = sways.get(node, Vector2(NAN, 0.0))
 			item.use_parent_material = false
 			if actor and node == root:
 				item.material = _discard_material()  # 演員自己畫的接觸陰影不算身體
+			elif not is_nan(sway.x):
+				item.material = _sway_material(id, 0, LAYER_MARK, sway)
 			else:
 				item.material = _material(id, region_of(node, root) if actor else 0, ACTOR_MARK if actor else LAYER_MARK)
 		stack.append_array(node.get_children())
@@ -148,7 +243,7 @@ func set_visible(item: CanvasItem, value: bool) -> void:
 
 ## 換所有識別色材質的不透明度門檻（CUT＝擋住，VEIL_CUT＝罩住）。
 func set_cut(value: float) -> void:
-	for material: ShaderMaterial in _materials.values():
+	for material: ShaderMaterial in _materials.values() + _sway_materials.values():
 		material.set_shader_parameter("cut", value)
 
 

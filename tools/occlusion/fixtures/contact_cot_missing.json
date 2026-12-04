@@ -37,5 +37,12 @@
    "speaker": "egret",
    "text": "兩根骨都斷了。"
   }
- ]
+ ],
+ "expect": {
+  "egret": {
+   "has": [
+    "no_support"
+   ]
+  }
+ }
 }

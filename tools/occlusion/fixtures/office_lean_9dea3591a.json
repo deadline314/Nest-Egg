@@ -48,5 +48,12 @@
    "speaker": "rin",
    "text": "他拿我的備份談條件。"
   }
- ]
+ ],
+ "expect": {
+  "rin": {
+   "has": [
+    "seam"
+   ]
+  }
+ }
 }

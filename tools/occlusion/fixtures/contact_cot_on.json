@@ -37,5 +37,13 @@
    "speaker": "egret",
    "text": "兩根骨都斷了。"
   }
- ]
+ ],
+ "expect": {
+  "egret": {
+   "not": [
+    "contact_gap",
+    "no_support"
+   ]
+  }
+ }
 }

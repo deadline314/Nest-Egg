@@ -10,6 +10,8 @@ func run() -> void:
 	_test_character_z_range()
 	_test_stage_layers()
 	_test_depth_declarations()
+	_test_limb_cut()
+	_test_sway_shaders_registered()
 	await _test_actor_layers()
 	for path in LEVEL_PATHS:
 		await _test_level_scenery(path)
@@ -75,6 +77,51 @@ func _test_depth_declarations() -> void:
 	var lean_wall := CutsceneChecker.blocked_issue(&"ch3_office_hall", {"feet": Vector2(529, 300), "tall": rin_tall * 0.95, "pose": "lean"})
 	check(lean_wall.contains("空間不夠"), "leaning on the 18-pixel wall between the post and the door gap is too narrow for the pose: %s" % lean_wall)
 	check(CutsceneChecker.blocked_issue(&"ch3_office_hall", {"feet": Vector2(560, 300), "tall": rin_tall * 0.95, "pose": "lean"}).contains("lean"), "the 9dea3591a lean by the door frame is reported")
+
+
+## 遮擋檢查的「只切掉中間一截」（NE-552）：桿子橫過手臂中段要判出；手伸到鍋子後面、只有指尖被擋不能判出。
+## 用假的識別色圖算，不需要顯示卡。
+func _test_limb_cut() -> void:
+	var metrics: GDScript = load("res://tools/occlusion/metrics.gd")
+	var body := Rect2i(20, 20, 40, 100)   # 上半身
+	var arm := Rect2i(60, 40, 60, 12)     # 往右伸出去的手臂
+	var middle := _limb_codes(metrics, [body, arm], Rect2i(84, 30, 12, 30))
+	var tip := _limb_codes(metrics, [body, Rect2i(60, 60, 40, 12)], Rect2i(68, 50, 50, 40))
+	check(middle.has("limb_cut_arm"), "a bar across the middle of an arm is reported: %s" % [middle])
+	check(not tip.has("limb_cut_arm"), "a hand reaching behind a pot is not a cut limb: %s" % [tip])
+
+
+## 有擺幅（amplitude）又隨時間動的場景著色器，都要決定遮擋檢查怎麼量：擺到兩端（SWAY_SHADERS）或只量靜止（REST_SHADERS）。
+## 近前景的 near_silhouette 漏登記過；算式放在 .gdshaderinc 裡的也算。
+func _test_sway_shaders_registered() -> void:
+	var constants := (load("res://tools/occlusion/id_pass.gd") as GDScript).get_script_constant_map()
+	var known: PackedStringArray = constants["SWAY_SHADERS"] + constants["REST_SHADERS"]
+	var folder := "res://game/level/environment/"
+	var include := RegEx.create_from_string("#include \"([^\"]+)\"")
+	var missing := PackedStringArray()
+	var moving := 0
+	for file in DirAccess.get_files_at(folder):
+		if not file.ends_with(".gdshader"):
+			continue
+		var code := FileAccess.get_file_as_string(folder + file)
+		for found in include.search_all(code):
+			code += FileAccess.get_file_as_string(found.get_string(1))
+		if code.contains("TIME") and code.contains("amplitude"):
+			moving += 1
+			if not known.has(file):
+				missing.append(file)
+	check(moving >= 5 and missing.is_empty(), "every swaying environment shader is registered with the occlusion check (%d found, missing %s)" % [moving, missing])
+
+
+func _limb_codes(metrics: GDScript, parts: Array, occluder: Rect2i) -> Array:
+	var solo := Image.create(160, 160, false, Image.FORMAT_RGBA8)
+	for part: Rect2i in parts:
+		solo.fill_rect(part, Color8(200, 2, 255))  # 編號 200、軀幹、角色
+	var ids := solo.duplicate() as Image
+	ids.fill_rect(occluder, Color8(1, 0, 128))    # 第 1 層、物件
+	var result: Dictionary = metrics.call("measure", solo, ids, Rect2i(0, 0, 160, 160), 200)
+	var rules: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/staging/occlusion_rules.json"))
+	return (metrics.call("judge_limbs", solo, ids, result, 200, rules) as Array).map(func(issue: Dictionary) -> String: return issue["code"])
 
 
 ## 過場裡每個演員的零件圖層範圍互不重疊（走過、並肩時衣服不會一半在前一半在後），而且都夾在舞台背景與前景之間。

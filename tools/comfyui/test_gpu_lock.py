@@ -35,6 +35,23 @@ class GpuLockTest(unittest.TestCase):
                     process.kill()
                     process.wait()
 
+    def test_dead_holder_releases(self):
+        """A holder killed without cleanup (crash, reboot, task kill) must not block the next job."""
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        lock_path = str(Path(temporary.name) / "comfy.lock")
+        prefix = f"import sys; from pathlib import Path; sys.path.insert(0, {str(HERE)!r}); import comfy_guard; comfy_guard.LOCK_PATH=Path({lock_path!r}); comfy_guard.OWNER_PATH=Path({lock_path!r} + '.owner'); "
+        holder = subprocess.Popen([sys.executable, '-u', '-c', prefix +
+            "\nwith comfy_guard.server_lock():\n print('locked', flush=True)\n input()"],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+        self.assertEqual(holder.stdout.readline().strip(), 'locked')
+        holder.kill()
+        holder.wait()
+        contender = subprocess.run([sys.executable, '-u', '-c', prefix +
+            "\nwith comfy_guard.server_lock():\n print('acquired', flush=True)"],
+            capture_output=True, text=True, timeout=10)
+        self.assertIn('acquired', contender.stdout)
+
     def test_common_checkout(self):
         import comfy_guard
         common = subprocess.check_output(['git', 'rev-parse', '--path-format=absolute',
