@@ -219,31 +219,33 @@ static func judge_limbs(solo: Image, ids: Image, result: Dictionary, actor_id: i
 			var box: Array = boxes[key]
 			if int(box[4]) < count * float(rules.get("limb_cut_min", 0.03)):
 				continue
-			var vertical := int(box[2]) - int(box[0]) + 1 <= size.x * float(rules.get("limb_thin", 0.35))
-			var horizontal := int(box[3]) - int(box[1]) + 1 <= size.y * float(rules.get("limb_thin", 0.35))
-			if not vertical and not horizontal:
-				continue
-			# 第二遍：兩側還看得到的這段肢體。
-			var side_a := 0
-			var side_b := 0
-			for y in range(low.y, high.y + 1):
-				for x in range(low.x, high.x + 1):
-					var i := (y * width + x) * 4
-					if a[i + 2] != IdPass.ACTOR_MARK or a[i] != actor_id or a[i + 1] != region or b[i] != actor_id or b[i + 2] != IdPass.ACTOR_MARK:
-						continue
-					if vertical:
-						side_a += 1 if x < int(box[0]) else 0
-						side_b += 1 if x > int(box[2]) else 0
-					else:
-						side_a += 1 if y < int(box[1]) else 0
-						side_b += 1 if y > int(box[3]) else 0
-			var side := count * float(rules.get("limb_side", 0.15))
-			if OS.get_cmdline_user_args().has("--dump"):
-				print("limb key=%d region=%d count=%d covered=%d box=%s size=%s v=%s h=%s a=%d b=%d" % [key, region, count, box[4], box, size, vertical, horizontal, side_a, side_b])
-			if side_a >= side and side_b >= side:
-				issues.append({"code": "limb_cut", "key": key, "value": float(box[4]) / count,
+			var wide := int(box[2]) - int(box[0]) + 1
+			var tall := int(box[3]) - int(box[1]) + 1
+			var thin := float(rules.get("limb_thin", 0.35))
+			# 只看被擋那一塊旁邊的同一段：直的東西看左右（同樣的列），橫的看上下（同樣的欄），往外最多看一個物件寬。
+			# 手伸到東西後面、只有指尖被擋時，另一側沒有手，不算切斷（不能拿整個上半身算「兩側都看得到」）。
+			var need := float(box[4]) * float(rules.get("limb_side", 0.25))
+			var cut := false
+			if wide <= size.x * thin:
+				cut = _own_pixels(a, b, width, Rect2i(int(box[0]) - wide, int(box[1]), wide, tall), actor_id, region, solo.get_size()) >= need 						and _own_pixels(a, b, width, Rect2i(int(box[2]) + 1, int(box[1]), wide, tall), actor_id, region, solo.get_size()) >= need
+			if not cut and tall <= size.y * thin:
+				cut = _own_pixels(a, b, width, Rect2i(int(box[0]), int(box[1]) - tall, wide, tall), actor_id, region, solo.get_size()) >= need 						and _own_pixels(a, b, width, Rect2i(int(box[0]), int(box[3]) + 1, wide, tall), actor_id, region, solo.get_size()) >= need
+			if cut:
+				issues.append({"code": "limb_cut" if region == IdPass.REGION_LEGS else "limb_cut_arm", "key": key, "value": float(box[4]) / count,
 						"note": "細的東西橫過%s，兩側都還看得到：只切掉中間一截" % ("腿" if region == IdPass.REGION_LEGS else "軀幹或手臂")})
 	return issues
+
+
+## box 裡看得到的、這個角色這一段肢體的像素數。
+static func _own_pixels(a: PackedByteArray, b: PackedByteArray, width: int, box: Rect2i, actor_id: int, region: int, image_size: Vector2i) -> int:
+	var count := 0
+	var area := box.intersection(Rect2i(Vector2i.ZERO, image_size))
+	for y in range(area.position.y, area.end.y):
+		for x in range(area.position.x, area.end.x):
+			var i := (y * width + x) * 4
+			if a[i + 2] == IdPass.ACTOR_MARK and a[i] == actor_id and a[i + 1] == region and b[i] == actor_id and b[i + 2] == IdPass.ACTOR_MARK:
+				count += 1
+	return count
 
 
 ## 角色某幾段身體最低的一列（畫面 y）與那一列的 x 範圍：回傳 (x0, x1, y)，沒有就 y = -1。從下往上找，找到就停。

@@ -47,5 +47,13 @@
  "stage_override": {
   "id": "ch3_office_hall",
   "file": "res://tools/occlusion/fixtures/stage_ch3_office_hall_f15bebc3f.json"
+ },
+ "expect": {
+  "rin": {
+   "has": [
+    "seam",
+    "veil_split"
+   ]
+  }
  }
 }

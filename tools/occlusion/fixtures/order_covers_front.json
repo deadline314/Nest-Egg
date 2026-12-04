@@ -25,5 +25,12 @@
    "speaker": "rin",
    "text": "我先聽完再說。"
   }
- ]
+ ],
+ "expect": {
+  "rin": {
+   "has": [
+    "covers_front"
+   ]
+  }
+ }
 }

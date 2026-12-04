@@ -60,6 +60,38 @@ def _lock_root() -> Path:
 
 
 LOCK_PATH = _lock_root() / "assets_src" / "work" / "comfy.lock"
+# Who holds the lock (diagnostics only: the OS lock itself is released when the holder dies or the machine reboots,
+# so a dead holder never blocks anyone; a holder that is alive but hung shows up here).
+OWNER_PATH = LOCK_PATH.with_suffix(".owner")
+
+
+def _pid_alive(pid: int) -> bool:
+    if os.name == "nt":
+        handle = ctypes.windll.kernel32.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not handle:
+            return False
+        code = ctypes.c_ulong()
+        ctypes.windll.kernel32.GetExitCodeProcess(handle, ctypes.byref(code))
+        ctypes.windll.kernel32.CloseHandle(handle)
+        return code.value == 259  # STILL_ACTIVE
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+def _owner() -> str:
+    """誰拿著鎖、哪個命令、拿了多久。舊版的工作不寫這份紀錄，就顯示 holder unknown。"""
+    try:
+        info = json.loads(OWNER_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return "holder unknown"
+    pid = int(info.get("pid", 0))
+    held = time.time() - float(info.get("since", time.time()))
+    if not _pid_alive(pid):
+        return f"holder unknown (last recorded holder PID {pid} has exited; an older client holds it now)"
+    return f"held by PID {pid} for {held / 60:.0f} min: {info.get('cmd', '')}"
 
 
 @contextlib.contextmanager
@@ -68,7 +100,7 @@ def server_lock():
     and double the memory pressure. The OS releases the lock when the process dies."""
     LOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
     f = open(LOCK_PATH, "a+b")
-    announced = False
+    announced = 0.0
     while True:
         try:
             f.seek(0)
@@ -78,13 +110,21 @@ def server_lock():
                 fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
             break
         except OSError:
-            if not announced:
-                print("  [comfy] another GPU job is running; waiting for it to finish", flush=True)
-                announced = True
+            if time.time() - announced >= 300:  # 一開始說一次，之後每 5 分鐘再說一次誰拿著、拿了多久
+                print(f"  [comfy] another GPU job is running ({_owner()}); waiting for it to finish", flush=True)
+                announced = time.time()
             time.sleep(3)
+    try:
+        OWNER_PATH.write_text(json.dumps({"pid": os.getpid(), "since": time.time(), "cmd": " ".join(os.sys.argv)[:300]}), encoding="utf-8")
+    except OSError:
+        pass
     try:
         yield
     finally:
+        try:
+            OWNER_PATH.unlink()  # 釋放時清掉，舊版的工作拿到鎖時才不會顯示上一個持有者
+        except OSError:
+            pass
         f.seek(0)
         if os.name == "nt":
             msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)

@@ -30,5 +30,10 @@
    "speaker": "old_k",
    "text": "這張妳回妳的。"
   }
- ]
+ ],
+ "expect": {
+  "old_k": {
+   "none": true
+  }
+ }
 }

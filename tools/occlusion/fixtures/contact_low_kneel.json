@@ -1,5 +1,5 @@
 {
- "_說明": "負控制（NE-551）：凜單膝跪（low_kneel，地面線 y=300），骨架的單膝跪讓後膝離地約 9 世界像素。必須判 contact_gap（修好骨架後改成正控制）。",
+ "_說明": "正控制（NE-552）：凜單膝跪（low_kneel，地面線 y=300）。原本後膝離地 9 像素，是負控制；f087c9c30 修好之後膝蓋貼地，contact_gap 不能出現（會判出離地的反例見 contact_cot_float）。",
  "mode": "animated",
  "steps": [
   {
@@ -31,5 +31,10 @@
    "speaker": "rin",
    "text": "我先聽完再說。"
   }
- ]
+ ],
+ "expect": {
+  "rin": {
+   "none": true
+  }
+ }
 }
