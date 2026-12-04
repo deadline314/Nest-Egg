@@ -8,4 +8,7 @@ id = &"ali_kitchen__small_fridge"
 display_name = "小冰箱與電鍋"
 texture = "res://art/environment/scene_props/ali_kitchen/ali_kitchen__small_fridge.png"
 size = Vector2(15.7, 39)
+steam_wisps = PackedVector2Array(0.41, 0.108)
+steam_wisp_size = Vector2(4, 9)
+steam_wisp_strength = 0.8
 category = &"scene"

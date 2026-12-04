@@ -15,7 +15,7 @@
   "pawnshop_kitchen__dish_cabinet": {"should": false, "react": false, "why": "碗櫃"},
   "pawnshop_kitchen__hanging_pans": {"should": false, "react": true, "why": "室內沒有風、沒人碰就不晃；被撞到會晃"},
   "ali_kitchen__sink_drying_rack": {"should": false, "react": false, "why": "洗好的碗，靜止"},
-  "ali_kitchen__small_fridge": {"should": false, "react": false, "why": "電鍋沒在煮"},
+  "ali_kitchen__small_fridge": {"should": true, "react": false, "why": "熱：冰箱上的電鍋在保溫，鍋蓋邊一縷熱氣（原本畫死在圖上）"},
   "common__chipped_bowl": {"should": false, "react": false, "why": "空碗"},
   "common__numbered_thermos_cups": {"should": false, "react": false, "why": "蓋著的保溫杯，不冒熱氣"},
   "common__soup_flask_note": {"should": false, "react": false, "why": "蓋著的湯壺"},
@@ -33,6 +33,7 @@
   "tree_stump": {"should": false, "react": false, "why": "樹墩"},
   "tree_branch": {"should": false, "react": false, "why": "枯枝，沒有葉子"},
   "nursing_ward__lamp_bedside_cabinet": {"should": false, "react": false, "why": "床頭櫃本身；上面的燈另外是燈"},
+  "_painted_steam_unused": ["dawn_noodle_stall__broth_stove", "ending_a_stall__bowl_steam", "ending_a_stall__owe_sign_stall", "guest_book_room__incense_burner", "guest_book_room__tea_cart", "pawnshop_bathroom__gas_heater", "radio_workbench__soldering_station", "revival_lounge__meal_cart", "sunlit_noodle_stall__bench_two_bowls", "sunlit_noodle_stall__sunny_stall", "broadcast_roof__exhaust_vent"],
   "_stage_todo": [
     {"stage": "當舖廚房（ch1_pawnshop_kitchen）", "part": "水壺 kettle", "why": "熱：加一層 {\"kind\": \"steam\", \"id\": \"kettle_steam\", \"pos\": [壺嘴], \"visible\": false}，燒開時用 prop_visible 打開。ch1_c14_home 裡爐火先關、壺裡裝的是水桶的水，那一段不該冒"},
     {"stage": "當舖廚房（ch1_pawnshop_kitchen）", "part": "飯碗 meal_bowl", "why": "熱：同上，碗上一層 steam，剛盛好時打開、吃完關掉；碗的圖也用在空碗，不能寫死在圖上"},

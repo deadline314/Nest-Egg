@@ -10,12 +10,16 @@ uniform float strength = 0.58;
 uniform float fringe = 0.4;
 uniform vec3 core_color = vec3(0.7, 0.73, 0.8);
 uniform vec3 edge_color = vec3(0.36, 0.4, 0.5);
-varying float seed;
+instance uniform float seed = 0.0; // 這一縷的起伏（不能用位置算：杯子被拿著走的時候會一直跳）
 instance uniform float power = 1.0; // 這件擺設的濃度（1＝一碗湯）
 
 void vertex() {
-	vec2 origin = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xy;
-	seed = fract(origin.x * 0.0173 + origin.y * 0.0071) * 6.2831;
+	// 掛著它的道具轉了多少就轉回來：杯子傾斜時熱氣還是往正上方。
+	vec2 axis = MODEL_MATRIX[0].xy;
+	float mirror = sign(MODEL_MATRIX[0].x * MODEL_MATRIX[1].y - MODEL_MATRIX[0].y * MODEL_MATRIX[1].x);
+	float turn = atan(axis.y * mirror, axis.x * mirror);
+	VERTEX = mat2(vec2(cos(turn), -sin(turn)), vec2(sin(turn), cos(turn))) * VERTEX;
+	VERTEX.x *= mirror;
 }
 
 void fragment() {

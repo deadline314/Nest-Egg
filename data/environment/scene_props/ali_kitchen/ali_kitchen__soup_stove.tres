@@ -15,4 +15,7 @@ steam_offset = Vector2(0.5, 0.08)
 steam = true
 has_glow = true
 size = Vector2(22.6, 36)
+steam_wisps = PackedVector2Array(0.36, 0.075, 0.6, 0.075)
+steam_wisp_size = Vector2(9, 15)
+steam_wisp_strength = 1.1
 category = &"scene"
