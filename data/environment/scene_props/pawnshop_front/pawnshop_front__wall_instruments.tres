@@ -8,4 +8,7 @@ id = &"pawnshop_front__wall_instruments"
 display_name = "牆上的舊樂器"
 texture = "res://art/environment/scene_props/pawnshop_front/pawnshop_front__wall_instruments.png"
 size = Vector2(56.4, 48)
+sway_parts = Array[Rect2]([Rect2(0.0, 0.12, 0.33, 0.88), Rect2(0.35, 0.06, 0.24, 0.76), Rect2(0.58, 0.14, 0.23, 0.76), Rect2(0.76, 0.1, 0.23, 0.72)])
+part_sway = 0.0
+nudge = 1.2
 category = &"scene"

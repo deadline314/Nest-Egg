@@ -2,6 +2,7 @@ extends Node
 ## 場景動態的驗收短片（NE-462、BG-113）：載入一區，主角照 --route 走一趟（遊戲的操作、遊戲的速度），然後結束。
 ## 配 Godot 的錄影一起用（原生 Forward+ 視窗）：
 ##   godot --path . --write-movie <out.avi> --fixed-fps 30 res://tools/scene_motion/walk_record.tscn -- --level=ch1_stall --from=8 --route="walk:24,wait:1.5,jump,wait:1,shoot,close:26:18:3:5"
+## --from 是出發的欄；--row 是腳底的列（多層的區域要寫，不寫就是入口的高度）。
 ## 步驟：walk:欄、wait:秒、jump、shoot（往面向的前方開一槍）、close:欄:列:倍率:秒（鏡頭拉近停著看，再回到主角）、
 ## hold:欄:列:倍率（鏡頭停在那裡，主角照常走過去，看被碰到的反應）、free（鏡頭還給主角）。
 ## 錄影每格都寫進檔案：走不動半秒就算到了，整段最多 MAX_SECONDS 秒。只有開發工具用，不進遊戲。
@@ -10,6 +11,7 @@ const MAX_SECONDS := 60.0
 
 var _level_id := "ch1_stall"
 var _from := 8
+var _row := -1
 var _route := "walk:40,wait:1,walk:8"
 
 
@@ -21,11 +23,15 @@ func _ready() -> void:
 		match parts[0]:
 			"level": _level_id = parts[1]
 			"from": _from = int(parts[1])
+			"row": _row = int(parts[1])
 			"route": _route = parts[1]
 	get_tree().create_timer(MAX_SECONDS).timeout.connect(get_tree().quit)
 	GameState.start_new_run(GameState.difficulties[1])
 	var data := (load("res://data/levels/%s.tres" % _level_id) as LevelData).duplicate()
 	data.announce_area = false
+	data.show_chapter_card = false
+	data.intro_scene = &""
+	data.story_triggers = PackedStringArray()  # 只看場景，不播進場的劇情
 	var level := Level.new()
 	level.configure(data)
 	add_child(level)
@@ -38,7 +44,7 @@ func _ready() -> void:
 	var player := level.player
 	AimInput.set_virtual_gamepad(player, true)  # 瞄準跟著走的方向，不讀也不動真的滑鼠
 	AimInput.restore_direction(Vector2.RIGHT)
-	player.global_position = Vector2(_from * tile + tile * 0.5, player.global_position.y)
+	player.global_position = Vector2(_from * tile + tile * 0.5, player.global_position.y if _row < 0 else float(_row) * tile - 2.0)
 	for i in 20:
 		await get_tree().physics_frame
 	for step in _route.split(",", false):

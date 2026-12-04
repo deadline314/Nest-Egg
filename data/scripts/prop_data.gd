@@ -67,10 +67,11 @@ const TEXTURE_SCALE := 4
 @export_range(0.0, 0.25) var breathe_amount: float = 0.04
 @export_range(2.0, 10.0) var breathe_period: float = 3.6
 ## 只有一小塊會被風吹、被碰到會晃（BG-113）：攤車上的布、燈泡、雨棚的垂邊。最多 4 塊，貼圖 0～1 的範圍，上緣是固定的那一端；
-## part_sway 是下緣的位移（世界像素）。和整件一起搖的 sway 擇一。
+## part_sway 是下緣的位移（世界像素）；室內沒有風的寫 0，再寫 nudge：只有被碰到才動。和整件一起搖的 sway 擇一。
 @export var sway_parts: Array[Rect2] = []
 @export_range(0.0, 6.0) var part_sway: float = 1.2
 ## 被擦過會晃一下再停（疊起來的椅子）：沒有風、平常不動。數字是晃動的輕重，和 sway 同一個刻度。
+## 整件晃：底端固定，sway_hang 為真時頂端固定（掛鍋架）；有 sway_parts 時只有那幾塊晃。
 @export_range(0.0, 6.0) var nudge: float = 0.0
 ## 裡面有動物（BG-113 PropCritter）：主角進到這個距離（世界像素）會抬頭、附近大聲響會縮起來；0＝沒有。
 ## 需要 <貼圖>_awake 與 <貼圖>_hide 兩張同畫布的圖。
@@ -129,8 +130,8 @@ func sway_parts_problem() -> String:
 		if not part.position.is_finite() or not part.size.is_finite() or part.size.x <= 0.0 or part.size.y <= 0.0 \
 				or not Rect2(Vector2.ZERO, Vector2.ONE).encloses(part):
 			return "sway_parts 的 %s 不在貼圖 0～1 之內" % part
-	if not is_finite(part_sway) or part_sway <= 0.0 or part_sway > 6.0:
-		return "part_sway 要在 0～6 之間（%s）" % part_sway
+	if not is_finite(part_sway) or part_sway < 0.0 or part_sway > 6.0 or (part_sway == 0.0 and nudge <= 0.0):
+		return "part_sway 要在 0～6 之間（%s），寫 0（沒有風）時要有 nudge" % part_sway
 	return ""
 
 

@@ -8,5 +8,7 @@ id = &"rooftop__folding_chairs_boxes"
 display_name = "折疊椅與紙箱"
 texture = "res://art/environment/scene_props/rooftop/rooftop__folding_chairs_boxes.png"
 size = Vector2(37.7, 33)
+sway_parts = Array[Rect2]([Rect2(0.26, 0.57, 0.28, 0.28), Rect2(0.54, 0.36, 0.42, 0.28)])
+part_sway = 1.2
 category = &"scene"
 wall_shadow = true

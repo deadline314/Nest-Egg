@@ -35,6 +35,8 @@ static func attach(sprite: Sprite2D, prop: PropData) -> Array[SteamWisp]:
 			continue
 		var wisp := create(prop.steam_wisp_size * per_world, prop.steam_wisp_strength, float(hash(prop.id) % 100) * 0.0628 + i * 2.4)
 		wisp.name = "SteamWisp%d" % i
+		if prop.steam_wisp_strength <= 1.0:
+			wisp.size.y *= 1.0 - 0.2 * float(i % 2)  # 並排的碗、杯高矮錯開；同一口大鍋的幾縷本來就連成一片
 		local -= frame.position
 		if sprite.flip_h:
 			local.x = frame.size.x - local.x

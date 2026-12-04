@@ -8,4 +8,7 @@ id = &"pawnshop_front__range_target_rack"
 display_name = "牆上的舊靶紙架"
 texture = "res://art/environment/scene_props/pawnshop_front/pawnshop_front__range_target_rack.png"
 size = Vector2(32.6, 33)
+sway_parts = Array[Rect2]([Rect2(0.08, 0.1, 0.84, 0.88)])
+part_sway = 0.0
+nudge = 1.8
 category = &"scene"

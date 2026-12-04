@@ -8,4 +8,6 @@ id = &"rooftop__clothesline"
 display_name = "屋頂的曬衣繩"
 texture = "res://art/environment/scene_props/rooftop/rooftop__clothesline.png"
 size = Vector2(72.9, 51)
+sway_parts = Array[Rect2]([Rect2(0.12, 0.11, 0.42, 0.78), Rect2(0.52, 0.1, 0.33, 0.74)])
+part_sway = 3.0
 category = &"scene"
