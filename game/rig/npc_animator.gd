@@ -116,6 +116,10 @@ func _init(rig: CharacterRig) -> void:
 			continue
 		for key: Variant in values:
 			var value: Variant = values[key]
+			# hip_x／hip_y：這個角色在這個姿勢的骨盆位移（骨架像素，加在姿勢資料上；腿長、靴底不同的角色跪下時膝蓋才貼得到地，NE-551）
+			if str(key) in ["hip_x", "hip_y"] and typeof(value) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(value)) and absf(float(value)) <= 12.0:
+				accepted[StringName("_" + str(key))] = float(value)
+				continue
 			if rig.bone(StringName(str(key))) == null or typeof(value) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(value)) or absf(float(value)) > PI:
 				RigLibrary.report_once("npc.posture:%s:%s:%s" % [rig.skin_id, posture, key], "[NpcAnimator] art/motion/%s.json: npc.%s.%s requires an existing bone and finite angle within +/-PI; using default." % [rig.skin_id, posture, key])
 				continue
@@ -464,6 +468,9 @@ func _base_of(def: Dictionary, mine: Dictionary, posture: StringName) -> Diction
 			continue
 		for key: Variant in (source as Dictionary).keys():
 			var bone_name := StringName(str(key))
+			if bone_name == &"_hip_x" or bone_name == &"_hip_y":
+				base[bone_name] = float(base[bone_name]) + _num(source, key, 0.0)
+				continue
 			if _rig.bone(bone_name) == null:
 				if not _warned("bone:" + str(key)):
 					push_error("[NpcAnimator] %s：動畫資料裡的骨頭不存在：%s" % [DATA_PATH, key])
