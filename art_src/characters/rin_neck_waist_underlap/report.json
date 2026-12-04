@@ -1,0 +1,40 @@
+{
+ "armor_torso": {
+  "new_texels": 1486,
+  "texels_visible_at_rest": 24,
+  "files": {
+   "torso.png": {
+    "before": "b878babcefddc2f75a9b3e3c39b1b497fef97e756bd8bc6fb3e7a9dd44baf100",
+    "after": "06d7b865fdda3d75b735362f3dbec033dda0463320e3c675ff3d439fdc9f1842"
+   },
+   "torso_n.png": {
+    "before": "a932e7f7fddf9e6191f3a699cf0480226dfe7369662d52f494219dc27c88335d",
+    "after": "5fd5e0b22708067d4be213f693c67dd9c90a63b2d8531acb60154a43a749bfbc"
+   }
+  }
+ },
+ "torso_dmg": {
+  "new_texels": 1486,
+  "texels_visible_at_rest": 24,
+  "files": {
+   "torso_dmg.png": {
+    "before": "27147059fd9087a4fc63ea3d8e3c7b147ec85e098b468dc1ec12431e568e6ddd",
+    "after": "05653a0df75b39879ae3edb7419b353dc8cd5e2a0eeff532f82d7ec03a4a40c7"
+   },
+   "torso_dmg_n.png": {
+    "before": "74648fd1a7bd4e41ca8fac548a82df38271eea32328916f6bd21ecc398aff63c",
+    "after": "361d34febc48f2252dce9655957a107f183a0624c411c23535754840189e14ca"
+   }
+  }
+ },
+ "neck_under": {
+  "texels": 2520,
+  "texels_under_head": 1790,
+  "bone": "head",
+  "z": -1,
+  "files": {
+   "neck_under.png": "2fd2890ec5a5c94295efe59dd9aacb1dc65948edf19f20ac929a3e06e1e248ba",
+   "neck_under_n.png": "179488d81749efab5a9d3a57404b52f9263f44e7e54cea3b170d4cee9bdf693d"
+  }
+ }
+}
