@@ -252,6 +252,48 @@
         "relief": 0.1,
         "detail": 0.0
       }
+    },
+    {
+      "id": "pawnshop_towel_hanging",
+      "input": "assets_src/candidates/st19_towel/hanging-towel-drawn.png",
+      "sha256": "91cc087e090f1a2b38f1076c0ba888f55c4223c9021a4ccc530c8354a73307b2",
+      "size": [
+        480,
+        440
+      ],
+      "output": "art/environment/scene_props/pawnshop_front_contacts/towel_hanging.png",
+      "kind": "prop",
+      "grade": {},
+      "alpha_floor": 0,
+      "pad_even": true,
+      "emission": "none",
+      "normal": {
+        "profile": "pillow",
+        "round_px": 6.0,
+        "relief": 0.1,
+        "detail": 0.0
+      }
+    },
+    {
+      "id": "pawnshop_towel_used",
+      "input": "assets_src/candidates/st19_towel/used-towel-drawn.png",
+      "sha256": "90725379ebae03542b4dc5e748f1ef045ec7f277e3f1b32f14a4fee3c705a600",
+      "size": [
+        480,
+        132
+      ],
+      "output": "art/environment/scene_props/pawnshop_front_contacts/towel_used.png",
+      "kind": "prop",
+      "grade": {},
+      "alpha_floor": 0,
+      "pad_even": true,
+      "emission": "none",
+      "normal": {
+        "profile": "pillow",
+        "round_px": 6.0,
+        "relief": 0.1,
+        "detail": 0.0
+      }
     }
   ]
 }

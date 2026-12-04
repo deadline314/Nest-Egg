@@ -845,7 +845,7 @@
      "id": "towel",
      "to": [
       268,
-      197.9
+      193.9
      ],
      "time": 0.6,
      "wait": true
@@ -893,10 +893,25 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      100,
-      35
+      300.0,
+      186.0
      ],
-     "time": 0.45,
+     "time": 0.25
+    },
+    {
+     "do": "prop",
+     "id": "towel",
+     "state": "hanging"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      30,
+      150
+     ],
+     "time": 0.35,
      "space": "part",
      "target_actor": "rin",
      "part": "head"
@@ -906,8 +921,21 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      78,
-      48
+      22,
+      190
+     ],
+     "time": 0.4,
+     "space": "part",
+     "target_actor": "rin",
+     "part": "head"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      30,
+      150
      ],
      "time": 0.3,
      "space": "part",
@@ -919,10 +947,10 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      100,
-      35
+      22,
+      190
      ],
-     "time": 0.3,
+     "time": 0.4,
      "space": "part",
      "target_actor": "rin",
      "part": "head"
@@ -936,10 +964,25 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      293.2,
-      200.3
+      300.0,
+      186.0
      ],
-     "time": 0.45
+     "time": 0.35
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      293.2,
+      196.3
+     ],
+     "time": 0.25
+    },
+    {
+     "do": "prop",
+     "id": "towel",
+     "state": "used"
     },
     {
      "do": "prop_release",
@@ -1056,11 +1099,16 @@
      "layer": 2
     },
     {
+     "do": "prop",
+     "id": "towel",
+     "state": "used"
+    },
+    {
      "do": "prop_move",
      "id": "towel",
      "to": [
       274,
-      197.9
+      193.9
      ],
      "time": 0,
      "wait": true
@@ -1192,11 +1240,16 @@
      "layer": 2
     },
     {
+     "do": "prop",
+     "id": "towel",
+     "state": "used"
+    },
+    {
      "do": "prop_move",
      "id": "towel",
      "to": [
       274,
-      197.9
+      193.9
      ],
      "time": 0,
      "wait": true
@@ -1268,11 +1321,16 @@
      "layer": 2
     },
     {
+     "do": "prop",
+     "id": "towel",
+     "state": "used"
+    },
+    {
      "do": "prop_move",
      "id": "towel",
      "to": [
       274,
-      197.9
+      193.9
      ],
      "time": 0,
      "wait": true
