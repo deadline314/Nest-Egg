@@ -113,7 +113,8 @@ func window_material() -> ShaderMaterial:
 	return _glow.chunk_material as ShaderMaterial if _glow != null else null
 
 
-func _lit(path: String, fallback_size: Vector2i) -> Texture2D:
+## 立面貼圖（畫過的留著；FacadeHaze 也從這裡拿同一張）。
+func lit_texture(path: String, fallback_size: Vector2i) -> Texture2D:
 	if not _held.has(path):
 		_held[path] = LitTextures.load_texture(path, fallback_size)
 	return _held[path]
@@ -150,7 +151,7 @@ func _draw_interior(canvas: CanvasItem, col: int, rect: Rect2) -> void:
 	var zone := _zone_of_col(col)
 	var texture: Texture2D = null
 	if zone != null and not zone.interior.is_empty():
-		texture = _lit(zone.interior, Vector2i(256, 256))
+		texture = lit_texture(zone.interior, Vector2i(256, 256))
 	for row in _rows:
 		if _holes[row * _columns + col] == 1:
 			continue
@@ -175,7 +176,7 @@ func _draw_facade(canvas: CanvasItem, col: int, rect: Rect2) -> void:
 		for module: Dictionary in _col_modules[col]:
 			var area: Rect2 = module["rect"]
 			if area.intersects(rect):
-				var texture := _lit(str(module["path"]), Vector2i(area.size) * 4)
+				var texture := lit_texture(str(module["path"]), Vector2i(area.size) * 4)
 				canvas.draw_texture_rect(texture, area, false)
 		return
 	var panel := float(_tile * PANEL_TILES)
@@ -272,7 +273,7 @@ void fragment() {
 			for module: Dictionary in modules:
 				var area: Rect2 = module["rect"]
 				if area.intersects(rect):
-					canvas.draw_texture_rect(walls._lit(str(module["path"]), Vector2i(area.size) * 4), area, false)
+					canvas.draw_texture_rect(walls.lit_texture(str(module["path"]), Vector2i(area.size) * 4), area, false)
 
 
 ## 挖進地形裡的房間的室內牆：區段的室內貼圖（沒有就用室內牆的顏色加接縫），上緣一條陰影（天花板壓下來）。
@@ -286,7 +287,7 @@ class _InteriorBacks:
 		for rect in walls.interior_rects:
 			var zone := walls._zone_of_col(int(rect.position.x / (walls._tile * PANEL_TILES)))
 			if zone != null and not zone.interior.is_empty():
-				var texture := walls._lit(zone.interior, Vector2i(256, 256))
+				var texture := walls.lit_texture(zone.interior, Vector2i(256, 256))
 				_textures.append(texture)
 				var scale := float(zone.interior_scale)
 				draw_texture_rect_region(texture, rect, Rect2(rect.position * scale, rect.size * scale))

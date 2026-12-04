@@ -59,11 +59,22 @@ const TEXTURE_SCALE := 4
 ## 不再噴一團團的蒸汽粒子；過場舞台用到同一張圖時也自動有。steam_wisp_size：一縷的寬、高（世界像素）。
 @export var steam_wisps: PackedVector2Array = PackedVector2Array()
 @export var steam_wisp_size: Vector2 = Vector2(16.0, 26.0)
+## 熱氣的濃度：1＝一碗湯；滾著的大鍋可以更濃。
+@export_range(0.3, 2.0) var steam_wisp_strength: float = 1.0
 ## 呼吸（NE-462）：貼圖裡一塊範圍（UV：x, y, 寬, 高）以底邊為基準緩慢起伏，睡著的貓、狗用。
-## breathe_amount：吸氣時頂邊升高多少（範圍高度的比例，0～0.15）；breathe_period：一次呼吸幾秒（2～10）。範圍寬度 0＝不呼吸。
+## breathe_amount：吸氣時頂邊升高多少（範圍高度的比例，0～0.25）；breathe_period：一次呼吸幾秒（2～10）。範圍寬度 0＝不呼吸。
 @export var breathe_region: Rect2 = Rect2()
-@export_range(0.0, 0.15) var breathe_amount: float = 0.04
+@export_range(0.0, 0.25) var breathe_amount: float = 0.04
 @export_range(2.0, 10.0) var breathe_period: float = 3.6
+## 只有一小塊會被風吹、被碰到會晃（BG-113）：攤車上的布、燈泡、雨棚的垂邊。最多 4 塊，貼圖 0～1 的範圍，上緣是固定的那一端；
+## part_sway 是下緣的位移（世界像素）。和整件一起搖的 sway 擇一。
+@export var sway_parts: Array[Rect2] = []
+@export_range(0.0, 6.0) var part_sway: float = 1.2
+## 被擦過會晃一下再停（疊起來的椅子）：沒有風、平常不動。數字是晃動的輕重，和 sway 同一個刻度。
+@export_range(0.0, 6.0) var nudge: float = 0.0
+## 裡面有動物（BG-113 PropCritter）：主角進到這個距離（世界像素）會抬頭、附近大聲響會縮起來；0＝沒有。
+## 需要 <貼圖>_awake 與 <貼圖>_hide 兩張同畫布的圖。
+@export var critter_range: float = 0.0
 ## 是否遮擋光線（產生影子）。
 @export var casts_shadow: bool = false
 ## 是否依光源在背後的牆上投影（WallShadows）。給離牆站著的擺設（推車、桌椅、木箱、機車）；貼在牆上的東西
@@ -89,7 +100,38 @@ func validate() -> PackedStringArray:
 		problems.append("道具 %s 蒸汽散布無效" % id)
 	if has_local_flow() and not local_flow_valid():
 		problems.append("道具 %s 局部水流 UV 無效" % id)
+	for check: Array in [["熱氣", steam_wisps_problem() if not steam_wisps.is_empty() else ""], ["呼吸", breathe_problem() if breathe_region.size.x > 0.0 else ""],
+			["局部擺動", sway_parts_problem() if not sway_parts.is_empty() else ""], ["動物反應", critter_problem() if critter_range > 0.0 else ""]]:
+		if not str(check[1]).is_empty():
+			problems.append("道具 %s 的%s有問題：%s" % [id, check[0], check[1]])
 	return problems
+
+
+func critter_texture(mood: String) -> String:
+	return "%s_%s.%s" % [texture.get_basename(), mood, texture.get_extension()]
+
+
+## 動物反應的資料哪裡不對；沒問題回傳空字串。
+func critter_problem() -> String:
+	if not is_finite(critter_range) or critter_range <= 0.0 or critter_range > 320.0:
+		return "critter_range 要在 0～320 之間（%s）" % critter_range
+	for mood in ["awake", "hide"]:
+		if not ResourceLoader.exists(critter_texture(mood)):
+			return "找不到 %s" % critter_texture(mood)
+	return ""
+
+
+## 局部擺動的資料哪裡不對；沒問題回傳空字串。
+func sway_parts_problem() -> String:
+	if sway_parts.size() > 4:
+		return "sway_parts 最多 4 塊（%d）" % sway_parts.size()
+	for part in sway_parts:
+		if not part.position.is_finite() or not part.size.is_finite() or part.size.x <= 0.0 or part.size.y <= 0.0 \
+				or not Rect2(Vector2.ZERO, Vector2.ONE).encloses(part):
+			return "sway_parts 的 %s 不在貼圖 0～1 之內" % part
+	if not is_finite(part_sway) or part_sway <= 0.0 or part_sway > 6.0:
+		return "part_sway 要在 0～6 之間（%s）" % part_sway
+	return ""
 
 
 func glow_path() -> String:
@@ -123,13 +165,13 @@ func drip_valid() -> bool:
 	return unit.has_point(drip_from) and unit.has_point(drip_to) and drip_to.y > drip_from.y 			and drip_period >= LocalDrip.FALL_TIME + LocalDrip.SPLASH_TIME
 
 
-## breathe 的資料問題（空字串＝沒問題）：範圍要在貼圖內、幅度 0～0.15、週期 2～10 秒。
+## breathe 的資料問題（空字串＝沒問題）：範圍要在貼圖內、幅度 0～0.25、週期 2～10 秒。
 func breathe_problem() -> String:
 	var r := breathe_region
 	if not (is_finite(r.position.x) and is_finite(r.position.y) and is_finite(r.size.x) and is_finite(r.size.y)) or r.size.x <= 0.0 or r.size.y <= 0.0 			or r.position.x < 0.0 or r.position.y < 0.0 or r.end.x > 1.0 or r.end.y > 1.0:
 		return "breathe_region %s 不在貼圖 0～1 內" % r
-	if not is_finite(breathe_amount) or breathe_amount <= 0.0 or breathe_amount > 0.15:
-		return "breathe_amount %s 要在 0～0.15" % breathe_amount
+	if not is_finite(breathe_amount) or breathe_amount <= 0.0 or breathe_amount > 0.25:
+		return "breathe_amount %s 要在 0～0.25" % breathe_amount
 	if not is_finite(breathe_period) or breathe_period < 2.0 or breathe_period > 10.0:
 		return "breathe_period %s 要在 2～10 秒" % breathe_period
 	return ""

@@ -1065,7 +1065,7 @@ func _spawn_facade_haze(back_wall: BackWall) -> void:
 		else:
 			push_error("[Level] %s 的 facade_haze 必須是 0~%.1f 的數字，改用預設 %.2f" % [data.id, FacadeHaze.MAX_STRENGTH, strength])
 	var haze := FacadeHaze.new()
-	haze.setup(back_wall.geometry, float(_layout.tile_size * BackWall.PANEL_TILES), strength)
+	haze.setup(back_wall, float(_layout.tile_size * BackWall.PANEL_TILES), strength)
 	if haze.band_count() == 0:
 		haze.free()
 		return

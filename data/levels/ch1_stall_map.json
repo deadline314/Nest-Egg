@@ -33,7 +33,8 @@
     {"id": "dawn_noodle_stall__noodle_bowls_table", "x": 26, "react": "noodle_meal", "ground": true},
     {"id": "dawn_noodle_stall__stool_stack", "x": 32, "y": 19},
     {"id": "dawn_noodle_stall__hanging_lantern", "x": 18, "y": 17, "dy": 9, "support": "hang_prop", "support_id": "dawn_noodle_stall__ali_noodle_cart", "support_x": 18, "support_dy": 10},
-    {"id": "dawn_noodle_stall__cat_box_bed", "x": 36, "ground": true},
+    {"id": "dawn_noodle_stall__dawn_string_lights", "x": 20, "y": 14, "dx": -4, "dy": 14, "support": "wall"},
+    {"id": "dawn_noodle_stall__cat_box_bed", "x": 15, "ground": true},
     {"id": "dawn_noodle_stall__shop_shutter_dawn", "x": 6, "ground": true}
   ]
 }

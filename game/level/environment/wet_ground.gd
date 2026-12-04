@@ -53,6 +53,16 @@ func _ready() -> void:
 	add_child(_copy)
 	Settings.display_changed.connect(_on_display_changed)
 	_on_display_changed()
+	EventBus.footfall.connect(_on_footfall)
+
+
+## 主角踩在濕的地面上濺起一點水花（BG-113）；用天氣自己的水滴池，乾的地方、減少動態時沒有。
+func _on_footfall(world_position: Vector2, loudness: float) -> void:
+	if _reduce_motion or not is_instance_valid(rain) or rain.droplets() == null:
+		return
+	if absf(wet_line_at(world_position.x) - world_position.y) > 3.0:
+		return
+	rain.droplets().splash(world_position, 1.0 + loudness)
 
 
 ## 頂面高度表；有屋頂的欄寫成 -10（著色器當作乾的）。
