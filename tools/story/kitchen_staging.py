@@ -75,7 +75,7 @@ def layers():
          "color": "#e3b16c", "intensity": .5, "alpha": .25, "visible": False},
         {"kind": "poly", "id": "stove_flame", "points": [[STOVE[0] + x, STOVE[1] + y] for x, y in [(-21, 0), (-18, -5), (-15, -1), (-10, -6), (-6, -1), (0, -6), (4, -1), (10, -5), (14, 0)]],
          "color": "#7ba6bd", "visible": False},
-        # 餐桌桌面前緣、桌裙與靠鏡頭的兩支桌腳（從背景切出來，NE-502）：有人坐在桌邊時畫在演員前面，膝蓋才在桌緣下；
+        # 餐桌的桌裙與靠鏡頭的兩支桌腳（從背景切出來，NE-502；不含桌面厚度，手伸到桌上時才不會被桌緣切斷）：有人坐在桌邊時畫在演員前面，膝蓋才在桌緣下；
         # 有人站在桌子前面時要關掉，不然桌子會蓋到站著的人。
         dict(kind="sprite", id="table_front", path="res://art/environment/stages/ch1_kitchen_table_front.png",
              pos=[196.25, 186.25], scale=.75, source_width=210, filter="linear", depth="front", glow=False,

@@ -75,53 +75,113 @@
       "id": "homecoming_table",
       "path": "res://art/environment/props/shop_table.png",
       "source_width": 275,
-      "scale": 0.64,
+      "scale": 0.96,
       "pos": [
-        259,
-        263.52
+        110,
+        221.3
       ],
       "filter": "linear",
-      "modulate": "#ab967d"
+      "modulate": "#ab967d",
+      "actor_slot": 1
     },
     {
       "kind": "sprite",
       "id": "counter_stool",
       "path": "res://art/environment/scene_props/radio_workbench/radio_workbench__worn_stool.png",
       "pos": [
-        337,
-        303
+        386,
+        279
       ],
-      "scale": 0.177,
+      "scale": 0.274,
       "source_width": 216,
       "filter": "linear",
-      "depth": "front",
-      "modulate": "#d2bba1"
+      "modulate": "#d2bba1",
+      "region": [
+        0,
+        0,
+        162,
+        252
+      ],
+      "actor_slot": 1
     },
     {
       "kind": "sprite",
       "id": "copied_ledger",
       "path": "res://art/items/world/document.png",
       "pos": [
-        250,
-        275.5
+        351,
+        265
       ],
-      "scale": 0.135,
+      "scale": 0.28,
       "source_width": 96,
       "filter": "linear",
       "depth": "front",
-      "modulate": "#c7b795"
+      "modulate": "#c7b795",
+      "pivot": [
+        48,
+        84
+      ],
+      "visible": false,
+      "states": {
+        "flat": {
+          "path": "res://art/environment/stages/ch4_homecoming_ledger_flat.png"
+        }
+      }
+    },
+    {
+      "kind": "sprite",
+      "id": "blank_tag",
+      "path": "res://art/environment/stages/ch4_homecoming_tag.png",
+      "pos": [
+        312,
+        243
+      ],
+      "pivot": [
+        32,
+        98
+      ],
+      "scale": 0.2,
+      "source_width": 64,
+      "filter": "linear",
+      "depth": "front",
+      "modulate": "#c7b795",
+      "states": {
+        "flat": {
+          "path": "res://art/environment/stages/ch4_homecoming_tag_flat.png"
+        }
+      },
+      "support": "老 K 手上、之後放在桌面"
     }
   ],
   "furniture": [
     {
       "id": "shop_counter",
       "kind": "counter",
-      "exempt": "立繪櫃檯沿用遠景透視，演員與帳本依前方活動桌定位。",
       "rect": [
         36,
         207,
         444,
         129
+      ]
+    },
+    {
+      "id": "homecoming_table",
+      "kind": "table",
+      "rect": [
+        110,
+        264.5,
+        264,
+        83.5
+      ]
+    },
+    {
+      "id": "counter_stool",
+      "kind": "stool",
+      "rect": [
+        386,
+        279,
+        44,
+        69
       ]
     }
   ]
