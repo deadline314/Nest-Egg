@@ -58,9 +58,14 @@ static func load_entries(path: String) -> Array[Dictionary]:
 
 
 func _input(event: InputEvent) -> void:
-	if GameplayLock.is_locked():
-		return
 	if not (event is InputEventKey) or not event.pressed or event.echo:
+		return
+	# 深度疊圖在過場鎖住操作時也要能開（看過場的站位最需要它）。
+	if event.keycode == DEPTH_KEY:
+		toggle_depth_overlay()
+		get_viewport().set_input_as_handled()
+		return
+	if GameplayLock.is_locked():
 		return
 	if event.keycode == TOGGLE_KEY:
 		toggle()
@@ -68,6 +73,31 @@ func _input(event: InputEvent) -> void:
 	elif event.keycode == KEY_ESCAPE and is_open:
 		close()
 		get_viewport().set_input_as_handled()
+
+
+## F7：開發用的疊圖（NE-553 的深度檢視）。疊圖的腳本登記在 tools/dev_tools.json 的 overlays（key＝"F7"），
+## 匯出版沒有那份清單，按了什麼都不做。上線前屏蔽清單：design/06-roadmap/RELEASE_GATING.md。
+const DEPTH_KEY := KEY_F7
+var _depth_overlay: Node
+
+
+func toggle_depth_overlay() -> void:
+	if is_instance_valid(_depth_overlay):
+		_depth_overlay.queue_free()
+		_depth_overlay = null
+		return
+	if not OS.is_debug_build() or not FileAccess.file_exists(TOOLS_PATH):
+		return
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(TOOLS_PATH))
+	var script_path := ""
+	for overlay: Variant in (parsed as Dictionary).get("overlays", []) if parsed is Dictionary else []:
+		if overlay is Dictionary and str(overlay.get("key", "")) == "F7":
+			script_path = str(overlay.get("script", ""))
+	if script_path.is_empty() or not ResourceLoader.exists(script_path):
+		push_warning("[DevMenu] tools/dev_tools.json 沒有登記 F7 的疊圖，或腳本不存在：%s" % script_path)
+		return
+	_depth_overlay = (load(script_path) as GDScript).new()
+	get_tree().root.add_child(_depth_overlay)
 
 
 func toggle() -> void:
