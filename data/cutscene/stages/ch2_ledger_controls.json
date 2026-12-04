@@ -106,7 +106,8 @@
    ],
    "color": "#4b5c67",
    "alpha": 0.14,
-   "depth": "front"
+   "depth": "front",
+   "traces": "立繪裡高臺小房間的玻璃（淡淡的玻璃色）"
   },
   {
    "kind": "rect",
@@ -118,7 +119,8 @@
    ],
    "color": "#6b5150",
    "alpha": 0.72,
-   "depth": "front"
+   "depth": "front",
+   "traces": "立繪裡玻璃門框的左框"
   },
   {
    "kind": "rect",
@@ -130,7 +132,8 @@
    ],
    "color": "#392a2b",
    "alpha": 0.75,
-   "depth": "front"
+   "depth": "front",
+   "traces": "立繪裡玻璃門框的右框"
   },
   {
    "kind": "rect",
@@ -142,7 +145,8 @@
    ],
    "color": "#5a413e",
    "alpha": 0.75,
-   "depth": "front"
+   "depth": "front",
+   "traces": "立繪裡玻璃門框的底框"
   },
   {
    "kind": "poly",
@@ -166,7 +170,8 @@
    ],
    "color": "#fff2d3",
    "alpha": 0.12,
-   "depth": "front"
+   "depth": "front",
+   "traces": "玻璃左上的反光"
   },
   {
    "kind": "poly",
@@ -190,7 +195,8 @@
    ],
    "color": "#fff2e0",
    "alpha": 0.12,
-   "depth": "front"
+   "depth": "front",
+   "traces": "玻璃右上的反光"
   },
   {
    "kind": "poly",
