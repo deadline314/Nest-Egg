@@ -306,5 +306,8 @@ ROOF_WATCHER = replace(derived(
 
 ROOF_TEA = replace(derived(roof_tea_staging.STAGE, "ch1_rooftop", roof_tea_staging.layers(), scale=2.2, shot=(320, 200, 1.0)),
                    furniture=roof_tea_staging.furniture())
+# 桌上那把大傘擋雨，傘緣滴水（BG-112）。
+ROOF_TEA = replace(ROOF_TEA, layers=tuple(
+    {**layer, "shelters": [roof_tea_staging.UMBRELLA_SHELTER]} if layer["kind"] == "rain" else layer for layer in ROOF_TEA.layers))
 
 STAGES = (LEDGER, LEDGER_DISPUTE, LEDGER_XIAOWEI, LEDGER_CONTROLS, BOOTH, COLLECTION, PAWNSHOP, RENT_WINDOW, MEDIC_LEDGER, MARKET_PASS, ROOF_WATCHER, ROOF_TEA)

@@ -19,6 +19,7 @@ CUP_GRIP = [126, 234]
 CUP_SLIDE = 16
 SIP = [273.0, 154.0]
 CARRY = [284.0, 194.0]  # 彎腰、站直和兩者之間都搆得到；再高會擋住彎腰時的臉
+UMBRELLA_SHELTER = {"x": [234, 405], "top": 112, "drip": "rim"}
 CARD = market_pass_staging.PASS
 EGRET_EDGE = market_pass_staging.PATROLLER_EDGE
 RIN_EDGE = market_pass_staging.RIN_EDGE
@@ -38,7 +39,7 @@ def layers() -> tuple[dict, ...]:
                    for region in bands)
     cup = dict(kind="sprite", id=CUP, path=ART, source_width=364, region=list(CUP_REGION),
                pos=stage_point(*CUP_REGION[:2]), scale=SCALE, filter="linear",
-               modulate="#bdcbd9", depth="front", support="rooftop_tea_table", furniture_ref=CUP)
+               modulate="#bdcbd9", support="rooftop_tea_table", furniture_ref=CUP)
     table_under_cup = dict(kind="sprite", path=ART, source_width=364, region=[123, 251, 35, 3],
                            pos=stage_point(123, 247), scale=SCALE, filter="linear",
                            modulate="#bdcbd9", furniture_ref="rooftop_tea_table")
