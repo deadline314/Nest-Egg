@@ -50,6 +50,12 @@ RUNTIME_INPUT_RE = re.compile(r"^# changed-test-inputs:[ \t]*(.*)$", re.M)
 PROBE_SCENE_RE = re.compile(r"res://(tests/probes/\w+\.tscn|tools/ch\d+_\w+_probe\.tscn)")
 SCRIPT_RESOURCE_RE = re.compile(r'\[ext_resource[^\]]*type="Script"[^\]]*path="res://([^"]+)"')
 DATA_EXT = {".tres", ".tscn", ".json", ".cfg"}
+# 遮擋檢查（NE-552）：舞台、過場、關卡、場景美術或檢查工具有更動時跑 tools/run_occlusion.py，它自己挑受影響的過場與關卡。
+OCCLUSION_RUNNER = "tools/run_occlusion.py"
+OCCLUSION_PATHS = ("data/cutscene/stages/", "data/story/", "data/levels/", "art/environment/", "data/environment/props/",
+                   "data/environment/scene_props/", "data/environment/art_motion.json", "data/staging/occlusion",
+                   "tools/occlusion", "tools/run_occlusion.py", "game/cutscene/stage_library.gd", "game/cutscene/stage_layers.gd",
+                   "game/level/world_layers.gd")
 PROBE_SHARED = {"tools/runtime_probe.py"}  # 所有探針執行器共用
 
 
@@ -299,6 +305,9 @@ def run(args):
     if args.probes:
         runners = probe_runners(files)
         picked = select_probes(changed, reasons, runners, run_all)
+        if OCCLUSION_RUNNER in files and any(f.startswith(OCCLUSION_PATHS) for f in changed):
+            picked = sorted(set(picked) | {OCCLUSION_RUNNER})  # 遮擋檢查自己依更動挑舞台與關卡（NE-552）
+            runners.setdefault(OCCLUSION_RUNNER, set())
         if args.explain:
             for runner in picked:
                 hit = sorted(runners[runner] & set(reasons))
