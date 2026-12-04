@@ -392,6 +392,7 @@ class _Sprite:
 	var _anchor_source := Vector2.ZERO
 	var _anchored_children: Array[WeakRef] = []
 	var _wisps: Array[SteamWisp] = []
+	var _motion: ShaderMaterial
 
 	## 有同名 `_glow.png` 時疊上自發光層（加亮混合），道具的窗光、霓虹在演出裡也會亮。
 	func _init(def: Dictionary) -> void:
@@ -457,6 +458,7 @@ class _Sprite:
 			var moving := ArtMotion.stage_material(path, prop, _world_width, ArtMotion.Draw.LIT if physical else ArtMotion.Draw.UNSHADED)
 			if moving != null:
 				material = moving
+				_motion = moving
 				if _glow_sprite != null:
 					_glow_sprite.material = ArtMotion.stage_material(path, prop, _world_width, ArtMotion.Draw.ADD)
 		if def.get("initial_state", "default") != "default":
@@ -479,6 +481,10 @@ class _Sprite:
 
 	func prop_state() -> String:
 		return _state
+
+	## 正用自己的擺動材質（風裡晃的掛物）；被手拿起來時要停，才換得上角色的受光材質。
+	func swaying() -> bool:
+		return _motion != null and material == _motion
 
 	func physical_surface() -> bool:
 		return _lighting_role == "physical"

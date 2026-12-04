@@ -64,7 +64,10 @@ func setup(id: String, sprite: StageLayers._Sprite, actor: CutsceneActor, hand: 
 	if sprite.physical_surface():
 		_original_material = sprite.material
 		_original_tint = sprite.self_modulate
+		if sprite.swaying():
+			sprite.material = null
 		if not actor.rig.bind_attachment(sprite, _original_tint):
+			sprite.material = _original_material
 			return "held physical prop has an incompatible appearance material"
 		_bound_rig = weakref(actor.rig)
 		_bound_material = sprite.material

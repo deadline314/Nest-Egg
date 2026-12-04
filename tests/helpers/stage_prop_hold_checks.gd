@@ -39,6 +39,9 @@ static func run(s: TestSuite) -> void:
 				sprite.position += Vector2(8, 0)
 				s.check(not stage.hold_prop("held_fixture", actor, hand, source).is_empty() and sprite.position == contact_position + Vector2(8, 0), label + " distant prop cannot teleport into the hand")
 				sprite.position = contact_position
+				# 風裡會擺的掛物（BG-113）也拿得起來：手上不擺，放下恢復。
+				sprite._motion = ArtMotion.parts_material("hold_fixture", PackedVector4Array([Vector4(0, 0, 1, 1)]), 1.0, 20.0, ArtMotion.Draw.LIT)
+				sprite.material = sprite._motion
 				var instance := sprite.get_instance_id()
 				var parent := sprite.get_parent()
 				var original_z := sprite.z_index
