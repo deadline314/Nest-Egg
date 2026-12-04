@@ -13,5 +13,7 @@ light_color = Color(1.0, 0.8, 0.5, 1)
 light_offset = Vector2(22.4, 11.2)
 has_glow = true
 size = Vector2(44.7, 45)
+sway_parts = Array[Rect2]([Rect2(0.02, 0.08, 0.86, 0.1), Rect2(0.4, 0.13, 0.11, 0.1), Rect2(0.1, 0.16, 0.2, 0.3)])
+part_sway = 1.6
 category = &"scene"
 wall_shadow = true

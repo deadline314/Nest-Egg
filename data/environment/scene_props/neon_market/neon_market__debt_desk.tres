@@ -13,4 +13,6 @@ light_color = Color(1.0, 0.7, 0.35, 1)
 light_offset = Vector2(29.6, 9.9)
 has_glow = true
 size = Vector2(37, 33)
+sway_parts = Array[Rect2]([Rect2(0.1, 0.42, 0.72, 0.32)])
+part_sway = 1.8
 category = &"scene"

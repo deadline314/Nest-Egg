@@ -8,4 +8,7 @@ id = &"pawnshop_kitchen__lunch_left_for_today"
 display_name = "「今天的」飯菜與標籤"
 texture = "res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__lunch_left_for_today.png"
 size = Vector2(38.4, 19.5)
+steam_wisps = PackedVector2Array(0.43, 0.27)
+steam_wisp_size = Vector2(10.8, 17.3)
+steam_wisp_strength = 0.7
 category = &"scene"

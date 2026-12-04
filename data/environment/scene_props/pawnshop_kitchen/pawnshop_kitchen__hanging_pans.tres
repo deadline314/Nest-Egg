@@ -8,4 +8,6 @@ id = &"pawnshop_kitchen__hanging_pans"
 display_name = "掛鍋架"
 texture = "res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__hanging_pans.png"
 size = Vector2(49.9, 30)
+nudge = 1.8
+sway_hang = true
 category = &"scene"

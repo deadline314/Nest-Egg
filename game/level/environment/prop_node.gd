@@ -55,10 +55,10 @@ func _ready() -> void:
 	_apply_flip(sprite)
 	if data.sway > 0.0:
 		sprite.material = sway_material(data.sway, data.sway_hang)
-	elif data.nudge > 0.0:
-		sprite.material = sway_material(0.0, false)  # 沒有風，只有被擦過的位移
 	elif not data.sway_parts.is_empty():
 		sprite.material = part_sway_material(data)
+	elif data.nudge > 0.0:
+		sprite.material = sway_material(0.0, data.sway_hang)  # 沒有風，只有被擦過的位移
 	elif data.breathe_region.size.x > 0.0:
 		sprite.material = breathe_material(data)
 	add_child(sprite)
@@ -102,7 +102,9 @@ func _ready() -> void:
 			push_warning("[PropNode] %s 滴水資料無效（出水口要在承接面上方、都在貼圖範圍內），保留靜態圖" % data.id)
 	if data.critter_range > 0.0:
 		PropCritter.attach(self, sprite, data)
-	var kicked := data.sway if data.sway > 0.0 else data.nudge if data.nudge > 0.0 else data.part_sway if not data.sway_parts.is_empty() and sprite.material != null else 0.0
+	var kicked := 0.0
+	if sprite.material != null:  # 資料寫錯時沒有材質，維持靜止
+		kicked = data.sway if data.sway > 0.0 else data.nudge if data.nudge > 0.0 else data.part_sway if not data.sway_parts.is_empty() else 0.0
 	if kicked > 0.0:
 		# 被角色穿過或被爆炸震到時多擺一下（BG-64）；自發光層跟著本體一起。
 		var swaying: Array[CanvasItem] = [sprite]
@@ -227,10 +229,10 @@ func _add_glow() -> void:
 	if data.sway > 0.0:
 		# 自發光層跟著本體一起搖（窗光生命與螢幕掃描在搖動的道具上不使用）
 		_glow_sprite.material = sway_material(data.sway, data.sway_hang, true)
-	elif data.nudge > 0.0:
-		_glow_sprite.material = sway_material(0.0, false, true)
 	elif not data.sway_parts.is_empty() and data.sway_parts_problem().is_empty():
 		_glow_sprite.material = part_sway_material(data, ArtMotion.Draw.UNSHADED)
+	elif data.nudge > 0.0:
+		_glow_sprite.material = sway_material(0.0, data.sway_hang, true)
 	elif data.ripple and not data.has_local_flow():
 		_glow_sprite.material = ripple_material()
 	elif data.glow_life:
