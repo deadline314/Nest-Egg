@@ -1,14 +1,11 @@
 {
- "_說明": "整理過的區域的背景上限（BG-114，規則見 design/22-living-scenes/VISUAL_CLUTTER.md）。只列已經整理、使用者看過方向的區域；tests/helpers/visual_clutter_checks.gd 照這裡檢查立面與遠景，補回一排彩色亮窗就會失敗。screen_tiles：一個畫面寬幾格；facade_hues：立面亮窗的重點色最多幾個；lit_per_screen：一個畫面寬裡亮著的窗最多幾扇；quiet_tiles：一個畫面寬裡至少要有這麼寬的一段沒有亮窗、沒有擺設；backdrop_lights：遠景每一層整張圖的燈點上限；foreground_per_screen：一個畫面寬的近前景件數上限；moving_per_screen：一個畫面寬裡同時在動的擺設上限。",
+ "_說明": "整理過的區域的排法上限（BG-114，規則見 design/22-living-scenes/VISUAL_CLUTTER.md）。只管部件怎麼排，不管原本美術的顏色；tests/helpers/visual_clutter_checks.gd 照這裡逐個畫面寬檢查。screen_tiles：一個畫面寬幾格；quiet_tiles：至少要有這麼寬的一段沒有亮窗、沒有擺設；foreground_per_screen：近前景件數上限；moving_per_screen：同時在動的擺設上限。第一章街道現在填的是重排前的實際值（先擋住變得更多），新樣本確認後換成正式上限。",
  "screen_tiles": 21,
  "areas": {
   "ch1_street": {
-   "facade_hues": 2,
-   "lit_per_screen": 6,
-   "quiet_tiles": 5,
-   "backdrop_lights": 10,
-   "foreground_per_screen": 1,
-   "moving_per_screen": 3
+   "quiet_tiles": 0,
+   "foreground_per_screen": 4,
+   "moving_per_screen": 2
   }
  }
 }

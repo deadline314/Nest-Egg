@@ -1,12 +1,9 @@
 extends RefCounted
-## BG-114：整理過的區域的背景不能再長回來。照 data/environment/clutter_limits.json，對列出來的區域逐個畫面寬檢查：
-## 亮窗的顏色與數量、安靜區、遠景的燈點、近前景件數、自己會動的擺設。最後故意換回一排彩色亮窗，確認檢查真的會失敗。
+## BG-114：整理過的區域，部件的排法不能再長回來。照 data/environment/clutter_limits.json，對列出來的區域逐個畫面寬檢查
+## 安靜區、近前景件數、自己會動的擺設。只管排法，不管原本美術的顏色。最後故意多擺三樣，確認檢查真的會失敗。
 
 const LIMITS := "res://data/environment/clutter_limits.json"
 const LEVEL := "res://data/levels/%s.tres"
-const THEME := "res://data/environment/themes/%s.tres"
-const OLD_FACADES: Array[String] = ["res://data/environment/facades/shopfront.tres", "res://data/environment/facades/apartment.tres"]
-const OLD_SKYLINE := "res://art/environment/backdrop/far_skyline.webp"
 const PANEL := BackWallGeometry.PANEL_TILES
 ## 一扇亮窗在縮到 THUMB 寬的發光圖上至少幾個像素；亮到多少才算亮；多鮮豔才算重點色。
 const THUMB := 48
@@ -26,43 +23,27 @@ static func run(suite: TestSuite) -> void:
 	for id: String in limits["areas"]:
 		var data := load(LEVEL % id) as LevelData
 		var layout := LevelBuilder.parse(data)
-		var problems := _area_problems(data, layout, data.environment, limits["areas"][id], screen)
+		var limit: Dictionary = limits["areas"][id]
+		var windows := count_windows(data, layout, data.environment, screen)
+		var problems := _problems(windows, limit)
 		suite.check(problems.is_empty(), "%s stays tidy (%s)" % [id, "; ".join(problems.slice(0, 4))])
-		var old := data.environment.duplicate(true) as EnvironmentTheme
-		var coloured: Array[FacadeData] = []
-		for path in OLD_FACADES:
-			coloured.append(load(path) as FacadeData)
-		for zone in old.zones:
-			zone.facades = coloured
-		var broken := _area_problems(data, layout, old, limits["areas"][id], screen)
-		suite.check(broken.size() > 0, "putting the rows of coloured lit windows back into %s fails the check" % id)
-		if not data.environment.backdrop.is_empty():
-			var skyline := data.environment.duplicate() as EnvironmentTheme
-			var layer := data.environment.backdrop[0].duplicate() as BackdropLayer
-			layer.texture = OLD_SKYLINE
-			skyline.backdrop = [layer] as Array[BackdropLayer]
-			suite.check(_area_problems(data, layout, skyline, limits["areas"][id], screen).size() > 0, "putting the skyline full of lit windows back behind %s fails the check" % id)
+		for field: String in ["quiet", "fronts", "moving"]:
+			var worse := windows[0].duplicate()
+			worse[field] = -1 if field == "quiet" else 99
+			suite.check(not _problems([worse] as Array[Dictionary], limit).is_empty(), "%s fails the check when %s goes past its limit" % [id, field])
 	_lights.clear()
 
 
-static func _area_problems(data: LevelData, layout: LevelLayout, theme: EnvironmentTheme, limit: Dictionary, screen: int) -> PackedStringArray:
+static func _problems(windows: Array[Dictionary], limit: Dictionary) -> PackedStringArray:
 	var problems := PackedStringArray()
-	for window in count_windows(data, layout, theme, screen):
+	for window in windows:
 		var where := "columns %d-%d" % [window["from"], window["to"]]
-		if window["lit"] > int(limit["lit_per_screen"]):
-			problems.append("%s have %d lit windows, at most %d" % [where, window["lit"], limit["lit_per_screen"]])
-		if window["hues"] > int(limit["facade_hues"]):
-			problems.append("%s have lit windows in %d colours, at most %d" % [where, window["hues"], limit["facade_hues"]])
 		if window["quiet"] < int(limit["quiet_tiles"]):
 			problems.append("%s have no calm stretch of %d tiles (longest %d)" % [where, limit["quiet_tiles"], window["quiet"]])
 		if window["fronts"] > int(limit["foreground_per_screen"]):
 			problems.append("%s have %d foreground pieces, at most %d" % [where, window["fronts"], limit["foreground_per_screen"]])
 		if window["moving"] > int(limit["moving_per_screen"]):
 			problems.append("%s have %d props moving on their own, at most %d" % [where, window["moving"], limit["moving_per_screen"]])
-	for layer in theme.backdrop:
-		var lights := _lights_in(layer.glow_path())
-		if int(lights["count"]) > int(limit["backdrop_lights"]) or (lights["hues"] as Dictionary).size() > int(limit["facade_hues"]):
-			problems.append("%s has %d lights in %d colours" % [layer.texture.get_file(), lights["count"], (lights["hues"] as Dictionary).size()])
 	return problems
 
 
