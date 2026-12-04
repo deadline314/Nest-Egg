@@ -176,12 +176,12 @@ LEDGER_XIAOWEI = replace(
         dict(kind="rect", rect=[458.4, _XIAOWEI_FOOTREST+2.6, 1.7, 1.0], color="#443430"),
         dict(kind="rect", rect=[473.0, _XIAOWEI_FOOTREST+2.6, 1.7, 1.0], color="#443430"),
         # 玻璃沿原門框構圖。低亮度反射留出臉部與黃傘的輪廓。
-        dict(kind="rect", rect=[411, 115, 103, 108], color="#4b5c67", alpha=0.14, depth="front"),
-        dict(kind="rect", rect=[411, 115, 1.4, 108], color="#6b5150", alpha=0.72, depth="front"),
-        dict(kind="rect", rect=[512, 115, 2, 108], color="#392a2b", alpha=0.75, depth="front"),
-        dict(kind="rect", rect=[411, 221.6, 103, 1.4], color="#5a413e", alpha=0.75, depth="front"),
-        dict(kind="poly", points=[[413, 120],[470, 120],[421, 177],[413, 177]], color="#fff2d3", alpha=0.12, depth="front"),
-        dict(kind="poly", points=[[503, 123],[509, 123],[476, 162],[470, 162]], color="#fff2e0", alpha=0.12, depth="front"),
+        dict(kind="rect", rect=[411, 115, 103, 108], color="#4b5c67", alpha=0.14, depth="front", traces="立繪裡高臺小房間的玻璃（淡淡的玻璃色）"),
+        dict(kind="rect", rect=[411, 115, 1.4, 108], color="#6b5150", alpha=0.72, depth="front", traces="立繪裡玻璃門框的左框"),
+        dict(kind="rect", rect=[512, 115, 2, 108], color="#392a2b", alpha=0.75, depth="front", traces="立繪裡玻璃門框的右框"),
+        dict(kind="rect", rect=[411, 221.6, 103, 1.4], color="#5a413e", alpha=0.75, depth="front", traces="立繪裡玻璃門框的底框"),
+        dict(kind="poly", points=[[413, 120],[470, 120],[421, 177],[413, 177]], color="#fff2d3", alpha=0.12, depth="front", traces="玻璃左上的反光"),
+        dict(kind="poly", points=[[503, 123],[509, 123],[476, 162],[470, 162]], color="#fff2e0", alpha=0.12, depth="front", traces="玻璃右上的反光"),
     ))
 
 

@@ -1025,11 +1025,11 @@ FORMAL_FRAMES = {
     "ch2_t_s13_cut": Frame(MEDIC_LEDGER, _S13_CUT_CAST, True, ((0, medic_transport_staging.medic_opening(keep=False)),)),
     "ch2_t_s13_keep": Frame(MEDIC_LEDGER, _S13_KEEP_CAST, True, ((0, medic_transport_staging.medic_opening(keep=True)),)),
     # 取帳：凜在帳桌前背對房間翻帳，鷺拿著傘走向裝卸機；阿勇在畫面外（cut 綁在左邊椅子上、keep 停在右邊門口）。
-    "ch2_t_s13_cabinet": Frame(MEDIC_LEDGER, (Cast("rin", 300, -1, layer=1), Cast("egret", 420, 1, kind="egret/transport", layer=2)), cues=(
+    "ch2_t_s13_cabinet": Frame(MEDIC_LEDGER, (Cast("rin", 300, -1, layer=medic_transport_staging.LAYER["rin"]), Cast("egret", 420, 1, kind="egret/transport", layer=medic_transport_staging.LAYER["egret"])), cues=(
         (0, medic_transport_staging.cabinet_opening()), (1, medic_transport_staging.cabinet_walk()))),
     # 鷺去關裝卸機被長臂打倒；凜跪在她肩旁；灰衣人用肢體托抱把她抬上擔架，推出鐵柵門。
     "ch2_t_s13_fall": Frame(MEDIC_LEDGER, (
-        Cast("rin", 300, -1, layer=1, fidget=False), Cast("egret", medic_transport_staging.EGRET_X, 1, kind="egret/transport", layer=2, fidget=False)),
+        Cast("rin", 300, -1, layer=medic_transport_staging.LAYER["rin"], fidget=False), Cast("egret", medic_transport_staging.EGRET_X, 1, kind="egret/transport", layer=medic_transport_staging.LAYER["egret"], fidget=False)),
         cues=((0, medic_transport_staging.fall_opening()), (1, medic_transport_staging.fall_grip()),
               (2, medic_transport_staging.fall_silence()), (3, medic_transport_staging.fall_clear()))),
 }

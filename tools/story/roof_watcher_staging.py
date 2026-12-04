@@ -17,7 +17,7 @@ FOLD_X = 550.0
 SHOT = (526, 152, 1.8)
 GRIP = [158.5, 171.5]
 HAND = [75.5, 48.5]
-LOCAL_HAND = [0.0, -22.0]
+LOCAL_HAND = [0.0, -25.0]   # 握把舉到肩高：傘緣（傘骨尖）要在頭頂之上，頭的剪影才看得到（原本 −22 傘面整個蓋住頭，NE-551）
 CLOSED_HAND = [0.0, -20.0]
 CLOSED_GRIP = [54.5, 53.5]
 
@@ -64,7 +64,7 @@ def reveal_and_retreat() -> list[dict]:
         dict(do="wait", time=0.6),
         dict(do="move", id=WATCHER, to=[FOLD_X, FLOOR], time=1.3, pose="walk", then="idle", wait=True),
         # 收傘：先把傘放低到身前（傘面離開頭頂），收合的那一下用收起的傘接上。
-        dict(do="reach", id=WATCHER, hand="front", space="actor", to=[-4.0, -14.0],
+        dict(do="reach", id=WATCHER, hand="front", space="actor", to=[2.0, -18.0],
              contact=HAND, angle=pi / 2, time=0.35, wait=True),
         dict(do="sfx", id="pickup", volume=-26),
         dict(do="prop_visible", id=UMBRELLA, visible=False),

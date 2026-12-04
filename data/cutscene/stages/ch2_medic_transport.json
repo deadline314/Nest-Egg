@@ -420,7 +420,7 @@
    "id": "transport_cot",
    "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__cot_deck.png",
    "pos": [
-    550.0,
+    536.0,
     267.69652164663336
    ],
    "scale": 0.19117647058823528,
@@ -486,58 +486,6 @@
   },
   {
    "kind": "sprite",
-   "id": "transport_strap_chest",
-   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__restraint.png",
-   "pos": [
-    0,
-    0
-   ],
-   "scale": 0.225,
-   "source_width": 14,
-   "filter": "linear",
-   "glow": false,
-   "visible": false,
-   "depth": "front",
-   "lighting": "physical",
-   "parent_prop": "transport_cot",
-   "anchor": [
-    258.0,
-    22.0
-   ],
-   "pivot": [
-    7.0,
-    6.0
-   ],
-   "support": "擔架床框的固定束帶"
-  },
-  {
-   "kind": "sprite",
-   "id": "transport_strap_hips",
-   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__restraint.png",
-   "pos": [
-    0,
-    0
-   ],
-   "scale": 0.225,
-   "source_width": 14,
-   "filter": "linear",
-   "glow": false,
-   "visible": false,
-   "depth": "front",
-   "lighting": "physical",
-   "parent_prop": "transport_cot",
-   "anchor": [
-    336.0,
-    22.0
-   ],
-   "pivot": [
-    7.0,
-    6.0
-   ],
-   "support": "擔架床框的固定束帶"
-  },
-  {
-   "kind": "sprite",
    "id": "egret_equipment_bag",
    "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__equipment_bag.png",
    "pos": [
@@ -576,14 +524,78 @@
    "parent_prop": "transport_cot",
    "anchor": [
     400.0,
-    24.0
+    30.0
    ],
    "pivot": [
     54.0,
     178.0
    ],
-   "angle": -1.48,
+   "angle": -1.55,
    "support": "塞在擔架綁帶下，貼著鷺的身側"
+  },
+  {
+   "kind": "sprite",
+   "id": "transport_strap_chest",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__strap_over.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.05625,
+   "source_width": 144,
+   "filter": "linear",
+   "glow": false,
+   "visible": false,
+   "depth": "front",
+   "lighting": "physical",
+   "parent_prop": "transport_cot",
+   "anchor": [
+    258.0,
+    41.0
+   ],
+   "pivot": [
+    36.0,
+    356.0
+   ],
+   "region": [
+    0,
+    0,
+    72,
+    356
+   ],
+   "support": "擔架側欄上的固定扣"
+  },
+  {
+   "kind": "sprite",
+   "id": "transport_strap_hips",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__strap_over.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.05625,
+   "source_width": 144,
+   "filter": "linear",
+   "glow": false,
+   "visible": false,
+   "depth": "front",
+   "lighting": "physical",
+   "parent_prop": "transport_cot",
+   "anchor": [
+    404.0,
+    41.0
+   ],
+   "pivot": [
+    36.0,
+    296.0
+   ],
+   "region": [
+    72,
+    0,
+    72,
+    296
+   ],
+   "support": "擔架側欄上的固定扣"
   },
   {
    "kind": "sprite",

@@ -185,7 +185,7 @@ STAGE_LAYERS = {
         {"_build": "white_room_feet", "_fallback_kind": "poly"},
         motes(36, "#fffdf2", 0.55, [0, 20, 640, 260], [1.5, -2.5], 1.4, 41),
         grain(140, 0.2, "白房間是記憶裡的畫面，少量顆粒表示這不是現實。", color="#7a7266"),
-        {"kind": "rect", "rect": [-100, -100, 840, 520], "color": "#f8f2e0", "alpha": 0.18, "depth": "front"},
+        {"kind": "rect", "rect": [-100, -100, 840, 520], "color": "#f8f2e0", "alpha": 0.18, "depth": "front", "traces": "整個白色房間刻意過曝的白霧（不描畫裡的東西，罩住所有人）"},
     ],
 }
 

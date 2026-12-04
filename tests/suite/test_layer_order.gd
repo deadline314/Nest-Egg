@@ -48,7 +48,7 @@ func _test_stage_layers() -> void:
 
 
 ## 深度宣告（NE-551，LAYER_ORDER.md §3）：blocked 格式正確、站在區間裡的演員會被報出來、前景程式形狀沒寫 traces 的數量不再增加。
-const UNTRACED_FRONT_BASELINE := 13  # 2026-12-01：ch2_ledger_controls 6、ch2_ledger_xiaowei 6、white_room 1；只准減少
+const UNTRACED_FRONT_BASELINE := 0  # 2026-12-01 起 13 筆，NE-551 第二段補完 traces 後為 0；只准減少
 
 
 func _test_depth_declarations() -> void:

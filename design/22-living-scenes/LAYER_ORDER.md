@@ -60,7 +60,7 @@
 
 - 畫裡會擋到人的部分（門框、玻璃邊、柱子、桌子）**三選一**：
   1. 從原畫切成獨立的前景層（`front` 或 `actor_slot`，用原畫的像素）；
-  2. 照著畫裡的位置用程式形狀重畫在前面（`front` 的 `rect`／`poly`），**必須寫 `traces`：描的是畫裡的什麼**；沒寫的照畫，但載入時記錄檔名與第幾層，數量只准減少（2026-12-01 基準 13 筆：ch2_ledger_controls 6、ch2_ledger_xiaowei 6、white_room 1）；
+  2. 照著畫裡的位置用程式形狀重畫在前面（`front` 的 `rect`／`poly`），**必須寫 `traces`：描的是畫裡的什麼**；沒寫的照畫，但載入時記錄檔名與第幾層，數量只准減少（2026-12-01 基準 13 筆：ch2_ledger_controls 6、ch2_ledger_xiaowei 6、white_room 1；過場線補完後為 0，`LayerOrderSuite` 鎖在 0）；
   3. 宣告成不能停留的區間（`blocked`）。
 - 畫在背景裡、會和人交錯的家具登記 `furniture`（基準線），檢查才知道誰該在前面。
 - 角色的腳要踩在畫裡的地面上（`floor`／`floors`，舞台檢查已有）。

@@ -255,6 +255,9 @@
   "ch2_medic_transport__restraint": {
    "kind": "s13_restraint"
   },
+  "ch2_medic_transport__strap_over": {
+   "kind": "s13_restraint"
+  },
   "ch2_medic_transport__equipment_bag": {
    "kind": "s13_equipment_bag"
   },
