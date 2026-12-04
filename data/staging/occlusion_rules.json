@@ -94,7 +94,7 @@
    "occluder": "transport_cot",
    "reason": "NE-501：鷺仰躺在擔架上，背、臀、腿陷進床墊約 7（後腦陷進枕墊約 3）；床墊正面與枕墊是擔架貼圖的一部分、畫在演員前面，蓋住的是陷進去的身體下緣與腳跟（臉完整露出）。輪廓浮在床墊上方反而是之前退回的問題，陷入的深度由 s13 測試量畫出來的輪廓把關。",
    "ticket": "NE-501",
-   "fingerprint": "c0373ef53cf4"
+   "fingerprint": "8e91096f063b"
   },
   {
    "scene": "ch2_t_s13_fall",
@@ -103,7 +103,7 @@
    "occluder": "id=tarp_draped",
    "reason": "NE-501：凜把防水油布從肩蓋到膝（臉露在外），布本來就蓋在鷺身上、畫在她前面。",
    "ticket": "NE-501",
-   "fingerprint": "c0373ef53cf4"
+   "fingerprint": "8e91096f063b"
   },
   {
    "scene": "ch2_t_s13_fall",
@@ -111,7 +111,7 @@
    "occluder": "id=transport_strap",
    "reason": "NE-501：擔架的胸前、骨盆兩條黑色綁帶從床墊邊往上繞過她的身體，扣住的人本來就有一條帶子橫在身上。",
    "ticket": "NE-501",
-   "fingerprint": "c0373ef53cf4"
+   "fingerprint": "8e91096f063b"
   },
   {
    "scene": "ch2_t_s13_fall",
@@ -120,7 +120,7 @@
    "occluder": "id=transport_cot",
    "reason": "NE-501：擔架放在鷺腳邊時，凜在裝卸機與門框之間、再退到門口，站在收起的擔架後面看著（離鏡頭比擔架遠）；低矮的擔架擋住她的腳與小腿是前後關係。門框兩根立柱之間沒有別的位置可站（左邊是擔架與兩名搬運工、右邊是門框）。",
    "ticket": "NE-501",
-   "fingerprint": "c0373ef53cf4"
+   "fingerprint": "8e91096f063b"
   },
   {
    "scene": "ch2_t_s13_fall",
@@ -129,7 +129,7 @@
    "occluder": "id=transport_cot",
    "reason": "NE-501：同上，擔架放下的那一下橫過她的小腿。",
    "ticket": "NE-501",
-   "fingerprint": "c0373ef53cf4"
+   "fingerprint": "8e91096f063b"
   },
   {
    "scene": "ch2_t_s13_fall",
@@ -138,7 +138,7 @@
    "occluder": "id=transport_cot",
    "reason": "NE-501：後面那人站在架高擔架的另一側，手伸過床面扣骨盆綁帶、掛裝備袋；擔架橫在他腰前是前後關係（扣完就退回腳端）。",
    "ticket": "NE-501",
-   "fingerprint": "c0373ef53cf4"
+   "fingerprint": "8e91096f063b"
   },
   {
    "scene": "ch2_t_s13_fall",
@@ -147,7 +147,7 @@
    "occluder": "id=transport_cot",
    "reason": "NE-501：同上，扣綁帶時擔架床面橫在他腰前。",
    "ticket": "NE-501",
-   "fingerprint": "c0373ef53cf4"
+   "fingerprint": "8e91096f063b"
   },
   {
    "scene": "ch2_t_s13_fall",
@@ -155,16 +155,7 @@
    "occluder": "id=family_exit_frame",
    "reason": "NE-501：凜扶著擔架走到門檻時從門框立柱後面經過（門框比她靠近鏡頭），停下時站在兩根門框之間。",
    "ticket": "NE-501",
-   "fingerprint": "c0373ef53cf4"
-  },
-  {
-   "scene": "ch2_t_s13_fall",
-   "actor": "rin",
-   "code": "limb_cut",
-   "occluder": "id=exit_chain",
-   "reason": "NE-501：勾在牆柱上的鐵鍊垂在門邊，凜走到門檻時從鍊子後面經過，只切過一小截。",
-   "ticket": "NE-501",
-   "fingerprint": "c0373ef53cf4"
+   "fingerprint": "8e91096f063b"
   },
   {
    "scene": "ch2_t_s22_greycoat",
@@ -173,7 +164,7 @@
    "occluder": "id=watcher_black_umbrella",
    "reason": "NE-501：灰大衣把傘舉在肩上，傘面在頭頂之上、頭的剪影完整；剩下蓋到的是握在手裡的傘柄直直穿過頭前，拿傘的人本來就是這樣。",
    "ticket": "NE-501",
-   "fingerprint": "d1bdf5381736"
+   "fingerprint": "fdad181f30cb"
   },
   {
    "scene": "ch2_t_s13_fall",
@@ -182,24 +173,7 @@
    "occluder": "id=transport_cot",
    "reason": "NE-501：擔架放低到地上的那一下橫過站在後面的凜的小腿（同上，她離鏡頭比擔架遠）。",
    "ticket": "NE-501",
-   "fingerprint": "c0373ef53cf4"
-  },
-  {
-   "scene": "ch2_t_s13_fall",
-   "actor": "rin",
-   "occluder": "id=tarp_folded",
-   "reason": "NE-501：凜從桌上拿起摺好的防水油布，提在身側走過去蓋在鷺身上，布在她腿前。",
-   "ticket": "NE-501",
-   "fingerprint": "c0373ef53cf4"
-  },
-  {
-   "scene": "ch2_t_s22_greycoat",
-   "actor": "greycoat",
-   "code": "limb_cut",
-   "occluder": "id=watcher_black_umbrella",
-   "reason": "NE-501：灰大衣撐著傘走，握在手裡的傘柄直直穿過他的手臂前方，拿傘走路本來就是這樣。",
-   "ticket": "NE-501",
-   "fingerprint": "d1bdf5381736"
+   "fingerprint": "8e91096f063b"
   },
   {
    "scene": "ch2_t_s13_fall",
@@ -208,7 +182,7 @@
    "occluder": "id=transport_cot",
    "reason": "NE-501：前面那人站在架高擔架的另一側，手伸過床面扣胸前綁帶；擔架橫在他腰前是前後關係（他整個人在鷺後面）。",
    "ticket": "NE-501",
-   "fingerprint": "c0373ef53cf4"
+   "fingerprint": "8e91096f063b"
   },
   {
    "scene": "ch2_t_s13_fall",
@@ -216,7 +190,7 @@
    "occluder": "id=family_exit_frame",
    "reason": "NE-501：擔架推出鐵柵門時，躺在上面的鷺從門框後面經過（門框比她靠近鏡頭）。",
    "ticket": "NE-501",
-   "fingerprint": "c0373ef53cf4"
+   "fingerprint": "8e91096f063b"
   },
   {
    "scene": "ch2_t_s13_fall",
@@ -225,7 +199,59 @@
    "occluder": "id=transport_cot",
    "reason": "NE-501：後面那人放下擔架後從尾端起身，他剛放開的把手還在他小腿前面。",
    "ticket": "NE-501",
-   "fingerprint": "c0373ef53cf4"
+   "fingerprint": "8e91096f063b"
+  },
+  {
+   "scene": "ch2_t_s13_fall",
+   "actor": "porter_front",
+   "code": "feet_cut",
+   "occluder": "id=tarp_draped",
+   "reason": "NE-501：前面那人放下擔架後從鷺的另一側走到她頭端，蓋在她身上的油布垂到地上，擋住他的腳。",
+   "ticket": "NE-501",
+   "fingerprint": "8e91096f063b"
+  },
+  {
+   "scene": "ch2_t_s13_fall",
+   "actor": "porter_rear",
+   "code": "feet_cut",
+   "occluder": "id=transport_cot",
+   "reason": "NE-501：後面那人跪在收起的擔架尾端另一側，擔架收摺的腳橫在他的靴子前面；膝蓋與靴子都貼地，只是被比他靠近鏡頭的擔架擋住。",
+   "ticket": "NE-501",
+   "fingerprint": "8e91096f063b"
+  },
+  {
+   "scene": "ch2_t_s13_fall",
+   "actor": "porter_front",
+   "code": "limb_cut",
+   "occluder": "id=transport_cot_legs",
+   "reason": "NE-501：前面那人站在架高擔架的頭端，擔架的交叉支腳比他靠近鏡頭，細細一條從他小腿前面過。",
+   "ticket": "NE-501",
+   "fingerprint": "8e91096f063b"
+  },
+  {
+   "scene": "ch2_t_s13_fall",
+   "actor": "rin",
+   "code": "limb_cut",
+   "occluder": "id=egret_umbrella_closed",
+   "reason": "NE-501：凜彎腰拿起靠在裝卸機旁的傘，收起的傘握在手裡、直直垂在她小腿前面。",
+   "ticket": "NE-501",
+   "fingerprint": "8e91096f063b"
+  },
+  {
+   "scene": "ch2_t_s13_fall",
+   "actor": "porter_rear",
+   "occluder": "id=family_exit_frame",
+   "reason": "NE-501：推擔架出門時後面那人先走過門框立柱後面（門框比他靠近鏡頭），和凜、鷺經過時一樣。",
+   "ticket": "NE-501",
+   "fingerprint": "8e91096f063b"
+  },
+  {
+   "scene": "ch2_t_s13_fall",
+   "actor": "rin",
+   "occluder": "id=tarp_folded",
+   "reason": "NE-501：凜從桌上拿起摺好的防水油布，提在身側走過去蓋在鷺身上，布在她腿前。",
+   "ticket": "NE-501",
+   "fingerprint": "8e91096f063b"
   },
   {
    "scene": "ch2_t_s19_done",
@@ -235,24 +261,6 @@
    "reason": "NE-501：阿梨把陳女士的雨衣摺好、雨帽疊在上面放在自己膝上，蓋住的是大腿；手臂在雨衣上面、完整看得到。",
    "ticket": "NE-501",
    "fingerprint": "7ee33d2d1c81"
-  },
-  {
-   "scene": "ch2_t_s13_fall",
-   "actor": "porter_front",
-   "code": "feet_cut",
-   "occluder": "id=tarp_draped",
-   "reason": "NE-501：前面那人放下擔架後從鷺的另一側走到她頭端，蓋在她身上的油布垂到地上，擋住他的腳。",
-   "ticket": "NE-501",
-   "fingerprint": "c0373ef53cf4"
-  },
-  {
-   "scene": "ch2_t_s13_fall",
-   "actor": "porter_front",
-   "code": "limb_cut",
-   "occluder": "id=family_exit_frame",
-   "reason": "NE-501：前面那人推著擔架出門，從門框立柱後面經過（門框比他靠近鏡頭）。",
-   "ticket": "NE-501",
-   "fingerprint": "c0373ef53cf4"
   }
  ]
 }
