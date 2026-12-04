@@ -54,13 +54,13 @@ def homecoming(say):
     shot = stage("ch4_pawnshop_return", SHOT["x"], SHOT["y"], zoom=SHOT["zoom"], feet=FLOOR)
     return (
         shot, letterbox(),
-        dict(actor("old_k", "old_k", K_WORK_X, FLOOR, facing=-1, scale=3.6), layer=0, fidget=False),
+        dict(actor("old_k", "old_k", K_WORK_X, FLOOR, facing=-1, scale=3.6), layer=0, hands_still=True),
         reach("old_k", TAG_TOP, time=0, hand="back", prop=TAG), hold(TAG, "old_k", "back", TAG_TOP),
         *(reach("old_k", [x, y], time=0.42) for x, y in ((318, 229), (316, 235), (318, 229), (316, 235))),
         sfx("door_wood_open", -12), wait(0.3),
         # 她抱著帳本從右邊的店門進來
         dict(do="prop_move", id=PAPERS, to=[RIN_START_X + PAPERS_HOLD[0], FLOOR + PAPERS_HOLD[1] + 20], time=0),
-        dict(actor("rin", "rin", RIN_START_X, FLOOR, facing=-1, scale=3.4), layer=2, fidget=False),
+        dict(actor("rin", "rin", RIN_START_X, FLOOR, facing=-1, scale=3.4), layer=2, hands_still=True),
         dict(do="prop_visible", id=PAPERS, visible=True),
         reach("rin", PAPERS_TOP, time=0, hand="back", prop=PAPERS), hold(PAPERS, "rin", "back", PAPERS_TOP),
         reach("rin", PAPERS_HOLD, time=0, hand="back", actor_space=True),

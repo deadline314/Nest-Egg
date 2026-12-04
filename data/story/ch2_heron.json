@@ -3542,8 +3542,8 @@
      ],
      "angle": 0.7853981633974483,
      "to": [
-      280.0,
-      184.0
+      284.0,
+      194.0
      ]
     },
     {
@@ -3587,8 +3587,8 @@
      ],
      "angle": 0.7853981633974483,
      "to": [
-      280.0,
-      184.0
+      284.0,
+      194.0
      ]
     },
     {
@@ -9637,7 +9637,7 @@
      "weapon": "",
      "speaker": "rin",
      "layer": 1,
-     "fidget": false
+     "hands_still": true
     },
     {
      "do": "actor",
@@ -9652,7 +9652,7 @@
      "weapon": "",
      "speaker": "egret/transport",
      "layer": 3,
-     "fidget": false
+     "hands_still": true
     },
     {
      "do": "fx",
@@ -10446,7 +10446,7 @@
      "scale": 1.9,
      "weapon": "",
      "layer": 0,
-     "fidget": false
+     "hands_still": true
     },
     {
      "do": "actor",
@@ -10460,7 +10460,7 @@
      "scale": 1.8239999999999998,
      "weapon": "",
      "layer": 2,
-     "fidget": false
+     "hands_still": true
     },
     {
      "do": "camera",
@@ -12015,19 +12015,19 @@
     },
     {
      "do": "wait",
-     "time": 0.9
+     "time": 0.05
     },
     {
      "do": "reach",
      "id": "egret",
      "hand": "back",
      "release": true,
-     "time": 0.35,
+     "time": 0.25,
      "wait": true
     },
     {
      "do": "wait",
-     "time": 0.2
+     "time": 0.7
     },
     {
      "do": "move",
@@ -12081,15 +12081,6 @@
      "follow_rotation": false
     },
     {
-     "do": "pose",
-     "id": "egret",
-     "pose": "idle"
-    },
-    {
-     "do": "wait",
-     "time": 0.4
-    },
-    {
      "do": "reach",
      "id": "egret",
      "hand": "front",
@@ -12097,13 +12088,22 @@
       252.0,
       228.0
      ],
-     "time": 0.35,
-     "wait": true,
+     "time": 0.4,
+     "wait": false,
      "contact": [
       75.5,
       36.5
      ],
      "angle": 0.0
+    },
+    {
+     "do": "pose",
+     "id": "egret",
+     "pose": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 0.75
     },
     {
      "do": "move",
@@ -12243,11 +12243,6 @@
      "follow_rotation": true
     },
     {
-     "do": "pose",
-     "id": "rin",
-     "pose": "idle"
-    },
-    {
      "do": "reach",
      "id": "rin",
      "hand": "front",
@@ -12256,7 +12251,7 @@
       216.0
      ],
      "time": 0.7,
-     "wait": true,
+     "wait": false,
      "contact": [
       96.5,
       37.5
@@ -12264,8 +12259,13 @@
      "angle": 2.56159
     },
     {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
+    },
+    {
      "do": "wait",
-     "time": 0.2
+     "time": 0.9
     },
     {
      "do": "reach",

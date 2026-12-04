@@ -343,14 +343,14 @@ func refresh_weapon_aim(input: RigInput) -> void:
 
 
 ## 世界座標的手部接觸（ST-10）：包含鏡像、縮放與父節點旋轉；沒有握持變體時接觸點是手腕。
-func place_hand(which: StringName, world_target: Vector2, world_angle: float, weight := 1.0, contact_offset: Variant = null) -> bool:
+func place_hand(which: StringName, world_target: Vector2, world_angle: float, weight := 1.0, contact_offset: Variant = null, lean_limit := 0.0) -> bool:
 	if not _valid or animator == null or _skeleton == null or not world_target.is_finite() or not is_finite(world_angle):
 		return false
 	var transform := _skeleton.global_transform
 	if not transform.is_finite() or absf(transform.determinant()) < 0.000001:
 		return false
 	var inverse := transform.affine_inverse()
-	var placed := animator.place_hand(which, inverse * world_target, inverse.basis_xform(Vector2.from_angle(world_angle)).angle(), weight, contact_offset)
+	var placed := animator.place_hand(which, inverse * world_target, inverse.basis_xform(Vector2.from_angle(world_angle)).angle(), weight, contact_offset, lean_limit)
 	if placed:
 		refresh_limbs()
 	return placed

@@ -139,7 +139,7 @@ func drift_tracks() -> Array[Dictionary]:
 
 
 ## 往前走 delta 秒。context：{"posture": 基本姿勢（stand／sit／lean／crouch）, "talking": bool, "listening": bool,
-## "busy": bool（手在忙：工作循環、揮手，不做小動作）, "thigh": 大腿骨長（像素，重心轉移時腿反向轉動要用）}。
+## "busy": bool（手在忙：工作循環、揮手，不做小動作）, "fidget": bool（沒事時做不做小動作，預設做）, "thigh": 大腿骨長（像素，重心轉移時腿反向轉動要用）}。
 ## 回傳 {"bones": {骨頭: 角度增量}, "hip_x": 像素, "hip_y": 像素, "breath_rate": 呼吸速度倍率, "breath_extra": 額外的呼吸起伏（0 以上）}。
 func step(delta: float, context: Dictionary) -> Dictionary:
 	_time += delta
@@ -273,7 +273,7 @@ func step(delta: float, context: Dictionary) -> Dictionary:
 	elif not listening:
 		_nod_next = maxf(_nod_next, _time + 0.6)
 	# 站著沒事時的小動作（聆聽時頻率減半）
-	if talking or busy:
+	if talking or busy or not bool(context.get("fidget", true)):
 		_fidget_next = maxf(_fidget_next, _time + 1.5)
 	elif _time >= _fidget_next and not _hands.active():
 		if _play(_hands, "fidget", posture, {}):

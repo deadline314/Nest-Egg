@@ -81,7 +81,9 @@ var npc_loop_scale := 1.0
 var talking := false
 var listening := false
 var waving := false
-## 不做角色的小動作（撥頭髮、揉脖子…）：嚴肅的過場裡站著等的人用（NE-501）。
+## 沒事時做角色自己的小動作（撥頭髮、揉脖子…）。關卡裡的人物做；過場的演員預設不做（NE-501），要做才開。
+var npc_fidget := true
+## 手不動：不做小動作，說話時也只點頭、不比手勢（手上有事或很重的戲）。
 var npc_still := false
 
 ## 一次性事件（擁有者在那一影格設定，動畫器讀完由擁有者清掉）：起跳、落地（衝擊 0~1；0＝沒有落地）、衝刺開始。

@@ -595,8 +595,8 @@ def fall_clear():
         move('rin', [592.0, FLOOR], .8), dict(do='face', id='rin', dir=1),
         # 拍 9：兩個灰衣人從門外的光裡走進來，提著收折的擔架；看了凜一眼，點頭，不說話
         prop_to(DECK, [730.0 + CARRY_HAND - DECK_LEFT_GRIP[0] * DECK_SCALE, DECK_CARRY_Y]), show(DECK), show(LEGS_FOLDED),
-        {**actor('porter_front', 'ch2_greycoat/transport', 730, FLOOR, facing=-1, scale=SCALE, speaker='', weapon=''), 'layer': LAYER['porter_front'], 'fidget': False},
-        {**actor('porter_rear', 'ch2_medic/transport', 730.0 + CARRY_HAND + (DECK_RIGHT_GRIP[0] - DECK_LEFT_GRIP[0]) * DECK_SCALE + CARRY_REAR, FLOOR, facing=-1, scale=SCALE * .96, speaker='', weapon=''), 'layer': LAYER['porter_rear'], 'fidget': False},
+        {**actor('porter_front', 'ch2_greycoat/transport', 730, FLOOR, facing=-1, scale=SCALE, speaker='', weapon=''), 'layer': LAYER['porter_front'], 'hands_still': True},
+        {**actor('porter_rear', 'ch2_medic/transport', 730.0 + CARRY_HAND + (DECK_RIGHT_GRIP[0] - DECK_LEFT_GRIP[0]) * DECK_SCALE + CARRY_REAR, FLOOR, facing=-1, scale=SCALE * .96, speaker='', weapon=''), 'layer': LAYER['porter_rear'], 'hands_still': True},
         camera(475, 262, 1.4, time=1.6),   # 背景右緣在 x=704：鏡頭右緣不超過它
         reach('porter_front', 'ch2_greycoat', hand='back', prop=DECK, to=DECK_LEFT_GRIP, time=0, angle=1.4),
         reach('porter_rear', 'ch2_medic', prop=DECK, to=DECK_RIGHT_GRIP, time=0, angle=DOWN_LEFT),

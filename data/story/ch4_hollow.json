@@ -3299,7 +3299,7 @@
      "scale": 3.6,
      "weapon": "",
      "layer": 0,
-     "fidget": false
+     "hands_still": true
     },
     {
      "do": "reach",
@@ -3424,7 +3424,7 @@
      "scale": 3.4,
      "weapon": "",
      "layer": 2,
-     "fidget": false
+     "hands_still": true
     },
     {
      "do": "prop_visible",

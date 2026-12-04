@@ -813,7 +813,7 @@ func _do_actor(step: Dictionary) -> void:
 		var shade := clampf(float(step["shade"]), 0.1, 1.0) if typeof(step["shade"]) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(step["shade"])) else 1.0
 		actor.modulate = Color(shade, shade, shade)
 	actor.set_loop(StringName(str(step.get("loop", ""))), float(step.get("loop_scale", 1.0)))
-	actor.set_still(not bool(step.get("fidget", true)))
+	actor.set_idle_actions(bool(step.get("fidget", false)), bool(step.get("hands_still", false)))
 	actor.speaker_id = StringName(str(step.get("speaker", id)))
 	actor.ground_y = float(step["ground"]) if step.has("ground") else _stage.floor_y
 	var slot := _actor_slot(id, step)

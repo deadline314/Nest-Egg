@@ -632,6 +632,9 @@ static func _check_step(where: String, kind: String, step: Dictionary, defined: 
 				var shade: Variant = step["shade"]
 				if typeof(shade) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(shade)) or float(shade) < 0.1 or float(shade) > 1.0:
 					problems.append("%s 的 shade 必須是 0.1..1 的數字（遠景人物變暗的程度）" % where)
+			for key: String in ["fidget", "hands_still"]:
+				if step.has(key) and typeof(step[key]) != TYPE_BOOL:
+					problems.append("%s 的 %s 必須是 true 或 false" % [where, key])
 			if step.has("seat_sag"):
 				var sag: Variant = step["seat_sag"]
 				if typeof(sag) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(sag)) or float(sag) < 0.0 or float(sag) > 0.9:

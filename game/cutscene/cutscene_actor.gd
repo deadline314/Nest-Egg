@@ -154,9 +154,11 @@ func pose_revision() -> int:
 	return _pose_revision
 
 
-## 不做角色的小動作（actor 步驟的 fidget: false；嚴肅的戲裡站著等的人）。
-func set_still(value: bool) -> void:
-	_input.npc_still = value
+## 沒事時做不做角色自己的小動作（actor 步驟的 fidget: true 才做；過場裡的動作由劇本安排，預設不做）。
+## hands_still：說話時也不比手勢，只點頭（手上有事或很重的戲）。
+func set_idle_actions(fidget: bool, hands_still: bool) -> void:
+	_input.npc_fidget = fidget
+	_input.npc_still = hands_still
 
 
 ## 專屬工作循環（art/rigs/npc_animations.json 的 loops，空字串＝沒有）；scale 放大縮小幅度。
@@ -288,6 +290,8 @@ func _advance_stage_actor(delta: float) -> void:
 		rig.animate(delta, _input)
 		for reach: CutsceneReach in _reaches:
 			reach.apply(self, delta * reach_speed)
+		if _reaches[0].active() and _reaches[1].active():
+			_reaches[0].apply(self, 0.0)  # 後手可能讓上身傾了，前手照新的肩膀位置再對一次
 	elif _portrait != null:
 		_portrait.position.y = -32.0 + sin(_t * TAU / BREATH_PERIOD) * 0.8
 	if position != _last_position or pose != _shadow_pose:
@@ -295,6 +299,12 @@ func _advance_stage_actor(delta: float) -> void:
 		queue_redraw()
 	_last_position = position
 	_position_known = true
+
+
+## 伸手差一點搆不到時上身可以往前傾多少（弧度）；躺著、靠著、被抬著的人身體有東西托著，不傾。
+const REACH_LEAN := 0.35
+func reach_lean_limit() -> float:
+	return 0.0 if pose in [&"lean", &"rest", &"lie", &"lie_pillow", &"carried", &"dead"] else REACH_LEAN
 
 
 ## 最後接觸階段不重播動畫；失效/停用演員也不能被最後階段重新啟動。
