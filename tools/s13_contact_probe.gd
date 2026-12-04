@@ -78,15 +78,16 @@ func _ready() -> void:
 		print("LIE_CONTACT pose=%s surface=%.2f columns=%d pressed>=1: %d (%.0f%%) worst_gap=%.2f deepest=%.2f head_bottom=%.2f (pillow top %.2f)" % [spec[0], surface, total, pressed, 100.0 * pressed / maxf(total, 1), worst_gap, deepest, head, surface - 3.3])
 		lying.free()
 	# 雙膝跪的接地（NE-501）：膝與小腿（含護脛）、兩隻靴子畫出來的輪廓最低點，對地板 296；兩個面向都量
-	for facing in [1, -1]:
-		var kneel := _actor("rin", "rin", Vector2(427, 296), facing, &"kneel_both", 3.0)
+	for spec: Array in [["rin", &"kneel_both", 1.9], ["rin", &"low_kneel", 1.9], ["ch2_greycoat/transport", &"low_kneel", 1.9], ["ch2_medic/transport", &"low_kneel", 1.824]]:
+		var facing := 1
+		var kneel := _actor("k", spec[0], Vector2(427, 296), facing, spec[1], 3.0, spec[2])
 		var lows := {}
 		CutsceneOutline.lowest_by_column(kneel, holder, Callable(), lows)
 		var parts := PackedStringArray()
 		for key: String in lows:
-			if key in ["leg_front_lower", "leg_back_lower", "armor_calf"] or key.ends_with("foot_front") or key.ends_with("foot_back"):
+			if key.contains("lower") or key.contains("calf") or key.contains("shin") or key.contains("trouser") or key.ends_with("foot_front") or key.ends_with("foot_back"):
 				parts.append("%s %.2f" % [key.get_slice("__", 1) if key.contains("__") else key, 296.0 - float(lows[key])])
-		print("KNEEL_CONTACT facing=%d floor=296 gap(+浮起/−陷入) %s" % [facing, ", ".join(parts)])
+		print("KNEEL_CONTACT %s %s floor=296 gap(+浮起/−陷入) %s" % [spec[0], spec[1], ", ".join(parts)])
 		kneel.free()
 	for pose: StringName in [&"lie", &"carried"]:
 		var e := _actor("egret", "egret/transport", Vector2(478, 296), 1, pose)
