@@ -803,7 +803,7 @@
 		"res://data/levels/ch1_stall.tres": {
 			"layout": "res://data/levels/ch1_stall_map.json",
 			"level_sha256": "458af9b5fc600614727577606b70ba9114cf08656202141ee2d785810f604bb2",
-			"layout_sha256": "8e296c277512da0c5e2a25269608f2e3301668c04d97f4123b14b339ea33cdf9",
+			"layout_sha256": "1fbb36fc87a38fbb99b78ff591ee2f9b027f621823d924590a18489a394e433e",
 			"paths": {
 				"res://art/environment/scene_props/common/common__chipped_bowl.png": true,
 				"res://art/environment/scene_props/common/common__chipped_bowl_n.png": false,
@@ -820,6 +820,9 @@
 				"res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__hanging_lantern.png": true,
 				"res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__hanging_lantern_n.png": false,
 				"res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__hanging_lantern_glow.png": false,
+				"res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__dawn_string_lights.png": true,
+				"res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__dawn_string_lights_n.png": false,
+				"res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__dawn_string_lights_glow.png": false,
 				"res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__cat_box_bed.png": true,
 				"res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__cat_box_bed_n.png": false,
 				"res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__cat_box_bed_glow.png": false,

@@ -5120,7 +5120,8 @@
      15.0
     ]
    },
-   "height_m": 0.5,
+   "height_m": 0.685,
+   "_states": "<id>_awake.png、<id>_hide.png（BG-113）：以本體為參考圖的編輯模式（tools/comfyui/comfy_api.py qwen，1152x656、25 步）。awake＝種子 4471「the same tabby cat has just woken up … lifted its head clearly up off the towel, both eyes wide open」；hide＝種子 4472 畫出後角落的影子與眼睛，再以種子 4480 移除睡著的那隻。只取箱子裡面（x 0.118～0.868、y 0.15～0.765）混回本體，箱子與透明度和本體相同，法線用本體的。",
    "new": {
     "display_name": "紙箱貓窩",
     "category": "scene"

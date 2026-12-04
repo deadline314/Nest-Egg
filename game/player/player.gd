@@ -682,6 +682,7 @@ func _tick_footsteps(delta: float) -> void:
 	var loudness := clampf(speed / maxf(1.0, tuning.run_speed), 0.0, 1.0)
 	var volume := lerpf(STEP_QUIET_DB, STEP_LOUD_DB, loudness) + (STEP_CROUCH_DB if is_crouching else 0.0)
 	Footsteps.play(_ground_surface(), &"step", volume)
+	EventBus.footfall.emit(global_position, loudness)
 
 
 ## 腳下的地面種類（金屬、混凝土、潮濕…）；找不到地形時用預設。

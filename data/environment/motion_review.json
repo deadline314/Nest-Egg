@@ -20,7 +20,7 @@
   "common__numbered_thermos_cups": {"should": false, "react": false, "why": "蓋著的保溫杯，不冒熱氣"},
   "common__soup_flask_note": {"should": false, "react": false, "why": "蓋著的湯壺"},
   "harbor_street__fish_cart": {"should": false, "react": false, "why": "推車與冰上的魚，靜止"},
-  "dawn_noodle_stall__cat_box_bed": {"should": true, "react": true, "why": "生物：紙箱裡的貓在睡（呼吸起伏、偶爾動耳朵）；有人靠近會抬頭"},
+  "dawn_noodle_stall__cat_box_bed": {"should": true, "react": true, "why": "生物：紙箱裡的貓在睡（呼吸起伏）；主角靠近會抬頭，附近有槍響會縮進箱子再探頭"},
   "factory_office__bulletin_board": {"should": false, "react": false, "why": "室內的公布欄"},
   "harbor_street__umbrella_stand": {"should": false, "react": false, "why": "收著插在桶裡的傘"},
   "ch2_medic_transport__closed_umbrella": {"should": false, "react": false, "why": "收起的傘"},
@@ -32,5 +32,13 @@
   "ali_kitchen__window_apron": {"should": false, "react": false, "why": "室內晾著的圍裙，窗關著"},
   "tree_stump": {"should": false, "react": false, "why": "樹墩"},
   "tree_branch": {"should": false, "react": false, "why": "枯枝，沒有葉子"},
-  "nursing_ward__lamp_bedside_cabinet": {"should": false, "react": false, "why": "床頭櫃本身；上面的燈另外是燈"}
+  "nursing_ward__lamp_bedside_cabinet": {"should": false, "react": false, "why": "床頭櫃本身；上面的燈另外是燈"},
+  "_stage_todo": [
+    {"stage": "當舖廚房", "part": "水壺與茶碗", "why": "熱：沒有熱氣"},
+    {"stage": "當舖廚房", "part": "瓦斯爐", "why": "火：火焰層一直藏著"},
+    {"stage": "s08 市場", "part": "燈籠", "why": "風：不動"},
+    {"stage": "s08 市場", "part": "霓虹", "why": "電：不閃"},
+    {"stage": "第四章返店", "part": "茶壺", "why": "熱：沒有熱氣"},
+    {"stage": "第四章返店", "part": "玻璃門外的霓虹", "why": "電：不閃"}
+  ]
 }

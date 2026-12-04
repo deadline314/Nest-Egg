@@ -17,6 +17,8 @@ static var _sway_materials: Dictionary[Vector3, ShaderMaterial] = {}
 ## 螢幕掃描強度 → 共用材質。
 static var _scan_materials: Dictionary[float, ShaderMaterial] = {}
 static var _ripple_material: ShaderMaterial
+## 「減少動態」要停住的材質（呼吸、局部擺動），每種擺設各一份：鍵是擺設 id 加用途。
+static var _motion_materials: Dictionary[String, ShaderMaterial] = {}
 ## 水窪漣漪跟著雨勢（BG-104，RainLayer 每影格設定；0＝不下雨，水面靜止）。
 static var _puddle_rain := 0.0
 
@@ -52,8 +54,12 @@ func _ready() -> void:
 	_apply_flip(sprite)
 	if data.sway > 0.0:
 		sprite.material = sway_material(data.sway, data.sway_hang)
+	elif data.nudge > 0.0:
+		sprite.material = sway_material(0.0, false)  # 沒有風，只有被擦過的位移
+	elif not data.sway_parts.is_empty():
+		sprite.material = part_sway_material(data)
 	elif data.breathe_region.size.x > 0.0:
-		sprite.material = breathe_material(data, flip)
+		sprite.material = breathe_material(data)
 	add_child(sprite)
 	if data.layer == PropData.Layer.FRONT:
 		z_index = WorldLayers.FRONT_PROPS
@@ -93,12 +99,15 @@ func _ready() -> void:
 			drip.setup(data, flip)
 		else:
 			push_warning("[PropNode] %s 滴水資料無效（出水口要在承接面上方、都在貼圖範圍內），保留靜態圖" % data.id)
-	if data.sway > 0.0:
+	if data.critter_range > 0.0:
+		PropCritter.attach(self, sprite, data)
+	var kicked := data.sway if data.sway > 0.0 else data.nudge if data.nudge > 0.0 else data.part_sway if not data.sway_parts.is_empty() and sprite.material != null else 0.0
+	if kicked > 0.0:
 		# 被角色穿過或被爆炸震到時多擺一下（BG-64）；自發光層跟著本體一起。
 		var swaying: Array[CanvasItem] = [sprite]
 		if _glow_sprite != null:
 			swaying.append(_glow_sprite)
-		SwayKick.attach(self, swaying, Rect2(Vector2.ZERO, data.size), data.sway)
+		SwayKick.attach(self, swaying, Rect2(Vector2.ZERO, data.size), kicked)
 	set_process(data.has_glow or data.light_radius > 0.0 or (data.steam and data.steam_wisps.is_empty()))
 	_time = randf() * 10.0
 
@@ -146,22 +155,52 @@ static func _scan_material(strength: float) -> ShaderMaterial:
 	return _scan_materials[strength]
 
 
-## 呼吸的材質（NE-462）：每件擺設自己一份（範圍與相位不同），會呼吸的擺設很少。資料不對就記錄並保持靜止。
-static func breathe_material(prop: PropData, flipped := false) -> ShaderMaterial:
+## 呼吸的材質（NE-462）：每種擺設一份。資料不對就記錄並保持靜止。
+static func breathe_material(prop: PropData) -> ShaderMaterial:
 	var problem := prop.breathe_problem()
 	if not problem.is_empty():
 		push_error("[PropNode] %s 的呼吸資料有問題，保持靜止：%s" % [prop.id, problem])
 		return null
-	var material := ShaderMaterial.new()
-	material.shader = preload("res://game/level/environment/breathe.gdshader")
-	var r := prop.breathe_region
 	# 翻轉的擺設：貼圖 UV 是原圖的，不用另外鏡像（Sprite2D 的 flip 只翻畫的位置）。
-	material.set_shader_parameter(&"region", Vector4(r.position.x, r.position.y, r.size.x, r.size.y))
-	material.set_shader_parameter(&"amount", prop.breathe_amount)
-	material.set_shader_parameter(&"period", prop.breathe_period)
-	material.set_shader_parameter(&"phase", float(hash(prop.id) % 628) / 100.0)
+	var r := prop.breathe_region
+	return _motion_material("%s:breathe" % prop.id, preload("res://game/level/environment/breathe.gdshader"), {
+		&"region": Vector4(r.position.x, r.position.y, r.size.x, r.size.y), &"amount": prop.breathe_amount,
+		&"period": prop.breathe_period, &"phase": float(hash(prop.id) % 628) / 100.0})
+
+
+## 局部擺動的材質（BG-113）：每種擺設一份，自發光層另一份（同樣的位移、不受光）。資料不對就記錄並保持靜止。
+static func part_sway_material(prop: PropData, emissive := false) -> ShaderMaterial:
+	var problem := prop.sway_parts_problem()
+	if not problem.is_empty():
+		if not emissive:
+			push_error("[PropNode] %s 的局部擺動有問題，保持靜止：%s" % [prop.id, problem])
+		return null
+	var parts := PackedVector4Array()
+	parts.resize(4)
+	for i in prop.sway_parts.size():
+		var r := prop.sway_parts[i]
+		parts[i] = Vector4(r.position.x, r.position.y, r.size.x, r.size.y)
+	return _motion_material("%s:parts%s" % [prop.id, ":glow" if emissive else ""],
+			preload("res://game/level/environment/part_sway_emissive.gdshader") if emissive else preload("res://game/level/environment/part_sway.gdshader"),
+			{&"parts": parts, &"amplitude": prop.part_sway, &"world_width": prop.size.x})
+
+
+static func _motion_material(key: String, shader: Shader, parameters: Dictionary) -> ShaderMaterial:
+	if not Settings.display_changed.is_connected(_sync_motion):
+		Settings.display_changed.connect(_sync_motion)
+	if not _motion_materials.has(key):
+		_motion_materials[key] = ShaderMaterial.new()
+	var material := _motion_materials[key]
+	material.shader = shader
+	for name: StringName in parameters:
+		material.set_shader_parameter(name, parameters[name])
 	material.set_shader_parameter(&"motion", 0.0 if Settings.get_reduce_ui_motion() else 1.0)
 	return material
+
+
+static func _sync_motion() -> void:
+	for material: ShaderMaterial in _motion_materials.values():
+		material.set_shader_parameter(&"motion", 0.0 if Settings.get_reduce_ui_motion() else 1.0)
 
 
 func _scale_for(tex: Texture2D) -> Vector2:
@@ -187,6 +226,10 @@ func _add_glow() -> void:
 	if data.sway > 0.0:
 		# 自發光層跟著本體一起搖（窗光生命與螢幕掃描在搖動的道具上不使用）
 		_glow_sprite.material = sway_material(data.sway, data.sway_hang, true)
+	elif data.nudge > 0.0:
+		_glow_sprite.material = sway_material(0.0, false, true)
+	elif not data.sway_parts.is_empty() and data.sway_parts_problem().is_empty():
+		_glow_sprite.material = part_sway_material(data, true)
 	elif data.ripple and not data.has_local_flow():
 		_glow_sprite.material = ripple_material()
 	elif data.glow_life:

@@ -1204,7 +1204,10 @@ def build_stall():
     a.prop('dawn_noodle_stall__stool_stack', 32, y=19)   # 頭上有雨棚：寫明站在地上
     # 燈籠掛在攤車屋簷的左端底下（NE-462）：原本在第 22 欄、懸空擋住鍋子與鍋上的熱氣；過場舞台的燈籠也在鍋子左邊。
     a.prop('dawn_noodle_stall__hanging_lantern', 18, y=17, dy=9, support='hang_prop', support_id='dawn_noodle_stall__ali_noodle_cart', support_x=18, support_dy=10)
-    a.prop('dawn_noodle_stall__cat_box_bed', 36)
+    # 小燈串釘在攤車與雨棚之間的牆上（BG-113）：矮桌這一段原本只有一片暗牆，燈串在風裡晃、跳起來碰到會盪，也照亮兩碗麵。
+    a.prop('dawn_noodle_stall__dawn_string_lights', 20, y=14, dx=-4, dy=14, support='wall')
+    # 貓窩挪到攤車左邊（BG-113，原本在右端暗處看不見貓）：挨著爐火與燈籠取暖，走進來先看到牠抬頭。
+    a.prop('dawn_noodle_stall__cat_box_bed', 15)
     a.prop('dawn_noodle_stall__shop_shutter_dawn', 6)
     a.lamp(20, 12)
     a.zone(0, 'alley_calm')  # 露天的麵攤：和街道同一片夜色（一般級），亮的是攤車自己的燈

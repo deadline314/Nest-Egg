@@ -45,6 +45,8 @@ signal boss_bar_closed
 signal mechanism_toggled(channel: StringName, active: bool)
 ## 世界裡的大聲響（開槍、爆炸、東西碎掉）：附近的場景人物會縮一下、轉頭看（NE-240）。loudness 1＝一聲槍響。
 signal world_noise(world_position: Vector2, loudness: float)
+## 主角的一步踩在地上（腳底的位置、0～1 的輕重）：濕的地面濺起水花（BG-113）。
+signal footfall(world_position: Vector2, loudness: float)
 signal checkpoint_reached(position: Vector2)
 signal lives_changed(lives: int)
 signal codex_card_unlocked(card_id: StringName, is_new: bool)

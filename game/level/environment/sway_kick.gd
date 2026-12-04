@@ -13,6 +13,8 @@ const FREQUENCY := 9.0
 const DAMPING := 0.28
 ## 角色以這個速度（像素／秒）穿過時給滿一次推力；走路大約三分之一、衝刺超過就夾在上限。
 const FULL_SPEED := 420.0
+## 上下碰到時，垂直速度算多少（跳起來碰到頭上的燈串也會盪，但比穿過去小）。
+const VERTICAL_SHARE := 0.5
 ## 滿推力時擺動端的位移，是擺設本身風吹幅度的幾倍；以及位移的像素上限與下限（風吹很小的擺設也看得出被碰到）。
 const PUSH_SCALE := 4.5
 const MIN_PUSH := 3.0
@@ -75,8 +77,13 @@ func is_resting() -> bool:
 
 func _on_body_entered(body: Node2D) -> void:
 	var mover := body as CharacterBody2D
-	if mover != null:
-		push(mover.velocity.x / FULL_SPEED)
+	if mover == null:
+		return
+	var speed := mover.velocity.x
+	if absf(speed) < absf(mover.velocity.y) * VERTICAL_SHARE:
+		# 直直往上跳起來或落下來碰到：往離開碰撞處的那一邊盪（BG-113）。
+		speed = absf(mover.velocity.y) * VERTICAL_SHARE * (1.0 if global_position.x + _center().x >= mover.global_position.x else -1.0)
+	push(speed / FULL_SPEED)
 
 
 ## 給一次推力：strength 是滿推力的倍數，正值往右。連續觸發會疊加，但位移永遠夾在上限內。

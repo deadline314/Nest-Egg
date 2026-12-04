@@ -34,6 +34,7 @@ static func attach(sprite: Sprite2D, prop: PropData, world_width: float) -> Arra
 		var local := prop.steam_wisps[i] * tex_size
 		wisp.position = local - tex_size * 0.5 if sprite.centered else local
 		sprite.add_child(wisp)
+		wisp.set_instance_shader_parameter(&"power", prop.steam_wisp_strength)  # 材質全部共用，濃度是每一縷自己的
 		result.append(wisp)
 	return result
 
@@ -46,7 +47,7 @@ func _init() -> void:
 		Settings.display_changed.connect(_sync_motion)
 		_sync_motion()
 	material = _material
-	# 熱氣自己發的不是光：在暗處也該看得見，但不能比四周的燈還亮（顏色在著色器裡壓低）。
+	# 熱氣是細小水珠、會接住四周的光：在暗處也該看得見，不跟著環境光壓暗；亮度在著色器裡壓到低於燈。
 	light_mask = 0
 
 

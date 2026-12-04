@@ -3,7 +3,7 @@
 用法：python tools/scene_motion/inventory.py [--out design/22-living-scenes/MOTION_INVENTORY.md]
 
 讀 data/environment 底下每一份 PropData（.tres 文字）、它的貼圖、關卡地圖與過場舞台的擺放次數，逐件判斷：
-- 現在會不會動（sway／sway_hang／glow_life／scan／flicker／ripple／flow／drip／steam／steam_wisps／breathe_region）；
+- 現在會不會動（sway／sway_hang／glow_life／scan／flicker／ripple／flow／drip／steam／steam_wisps／breathe_region／sway_parts）；
 - 該不該動：依名稱分類，寫出動態的來源（熱、風、電、水、懸掛）；分類表在 CATEGORIES，新增一類加一行；
 - 被碰到該不該有反應（懸掛物、輕的小東西、水面）、能不能互動（地圖上有 react）；
 - 貼圖上畫死的效果：半透明的淡色大片（煙、蒸汽、光暈、水花），比例超過門檻就列出。
@@ -55,9 +55,12 @@ FIELDS = {
     "scan": r"^scan = ([0-9.]+)", "flicker": r"^flicker = ([0-9.]+)", "ripple": r"^ripple = true",
     "flow": r"^flow_region = Rect2\((?!0, 0, 0, 0)", "drip": r"^drip_from = ", "steam": r"^steam = true",
     "wisps": r"^steam_wisps = ", "breathe": r"^breathe_region = Rect2\((?!0, 0, 0, 0)",
+    "parts": r"^sway_parts = Array",
 }
+# 被碰到的反應：sway 與 sway_parts 會被帶動（SwayKick），nudge 擦過會晃，critter 是動物的反應。
+REACTIONS = {"nudge": r"^nudge = ([0-9.]+)", "critter": r"^critter_range = ([0-9.]+)"}
 LABELS = {"sway": "擺動", "sway_hang": "懸掛擺動", "glow_life": "窗光生命", "scan": "螢幕掃描", "flicker": "燈閃",
-          "ripple": "漣漪", "flow": "水流", "drip": "滴水", "steam": "蒸汽", "wisps": "熱氣縷", "breathe": "呼吸"}
+          "ripple": "漣漪", "flow": "水流", "drip": "滴水", "steam": "蒸汽", "wisps": "熱氣縷", "breathe": "呼吸", "parts": "局部擺動"}
 
 
 def read_props() -> list[dict]:
@@ -72,7 +75,7 @@ def read_props() -> list[dict]:
             return m.group(1) if m else ""
 
         entry = {"id": get("id"), "name": get("display_name"), "texture": get("texture")}
-        for field, pattern in FIELDS.items():
+        for field, pattern in {**FIELDS, **REACTIONS}.items():
             m = re.search(pattern, text, re.M)
             entry[field] = bool(m) and (not m.groups() or float(m.group(1)) > 0.0)
         props.append(entry)
@@ -144,7 +147,8 @@ def main() -> int:
         rows.append({**entry, "cat": cat, "should": should, "how": how, "react": react,
                      "moves": [LABELS[f] for f in LABELS if entry[f]], "painted": painted_effect(entry["texture"]),
                      "level": level[entry["id"]], "stage": stage[stem], "used": level[entry["id"]] + stage[stem],
-                     "interactive": entry["id"] in reactive})
+                     "interactive": entry["id"] in reactive,
+                     "reacts": any(entry[f] for f in ("sway", "parts", *REACTIONS))})
     used = [r for r in rows if r["used"] > 0]
     by_cat = defaultdict(list)
     for r in used:
@@ -155,7 +159,7 @@ def main() -> int:
            "", "## 總數", "",
            f"- 擺設資料 {len(rows)} 種，其中關卡或過場舞台實際用到 {len(used)} 種（關卡 {sum(1 for r in rows if r['level'])} 種、舞台 {sum(1 for r in rows if r['stage'])} 種）。",
            f"- 用到的裡面：現在會動 {sum(1 for r in used if r['moves'])} 種；**現實裡會動、現在靜止 {len(still)} 種**；"
-           f"被碰到該有反應 {sum(1 for r in used if r['react'])} 種；地圖上可互動 {sum(1 for r in used if r['interactive'])} 種。",
+           f"被碰到該有反應 {sum(1 for r in used if r['react'])} 種（已經有 {sum(1 for r in used if r['react'] and r['reacts'])} 種）；地圖上可互動 {sum(1 for r in used if r['interactive'])} 種。",
            f"- 貼圖上畫死的煙、火、光、水（半透明淡色超過 6%）：{sum(1 for r in used if r['painted'])} 種。", "",
            "## 逐類", "", "| 分類 | 用到幾種 | 現在會動 | 該動但靜止 | 被碰到該有反應 | 畫死的效果 | 怎麼動、來源 |", "|---|---|---|---|---|---|---|"]
     for cat in [c[0] for c in CATEGORIES] + [STATIC_CAT]:
@@ -167,12 +171,16 @@ def main() -> int:
     for r in sorted(still, key=lambda r: (r["cat"], -r["used"])):
         out.append(f"| `{r['id']}` | {r['name']} | {r['cat']} | {r['how']} | {r['level']}／{r['stage']} | {r['painted'] or '—'} |")
     reacting = [r for r in used if r["react"]]
-    out += ["", "## 被碰到該有反應（逐件）", "", "| 擺設 | 名稱 | 分類 | 現在的動態 | 關卡／舞台用到 |", "|---|---|---|---|---|"]
+    out += ["", "## 被碰到該有反應（逐件）", "", "| 擺設 | 名稱 | 分類 | 現在的動態 | 已經有反應 | 關卡／舞台用到 |", "|---|---|---|---|---|---|"]
     for r in sorted(reacting, key=lambda r: (r["cat"], r["id"])):
-        out.append(f"| `{r['id']}` | {r['name']} | {r['cat']} | {'、'.join(r['moves']) or '靜止'} | {r['level']}／{r['stage']} |")
+        out.append(f"| `{r['id']}` | {r['name']} | {r['cat']} | {'、'.join(r['moves']) or '靜止'} | {'有' if r['reacts'] else '還沒有'} | {r['level']}／{r['stage']} |")
     out += ["", "## 貼圖上畫死的效果（候選，逐件人工確認）", "", "自動偵測的是半透明的淡色大片，玻璃、金屬反光也會被抓到；人工看過的結論寫在最後一欄。", "", "| 擺設 | 名稱 | 效果 | 現在的動態 |", "|---|---|---|---|"]
     for r in sorted((r for r in used if r["painted"]), key=lambda r: r["id"]):
         out.append(f"| `{r['id']}` | {r['name']} | {r['painted']} | {'、'.join(r['moves']) or '靜止'} |")
+    todo = review.get("_stage_todo", [])
+    if todo:
+        out += ["", "## 過場舞台上該動但靜止（人工，過場線 2026-12-04 重看過場時列出）", "", "排在麵攤樣本之後；先在共用元件與擺設資料上解，一定要改舞台資料的列給過場線。", "", "| 舞台 | 部件 | 來源與現況 |", "|---|---|---|"]
+        out += [f"| {t['stage']} | {t['part']} | {t['why']} |" for t in todo]
     text = "\n".join(out) + "\n"
     if args.out:
         (ROOT / args.out).write_text(text, encoding="utf-8", newline="\n")
