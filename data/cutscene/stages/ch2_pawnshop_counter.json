@@ -156,11 +156,19 @@
    "path": "res://art/environment/scene_props/pawnshop_front_contacts/towel.png",
    "pos": [
     237,
-    197.9
+    193.9
    ],
    "scale": 0.0802,
    "source_width": 480,
-   "filter": "linear"
+   "filter": "linear",
+   "states": {
+    "hanging": {
+     "path": "res://art/environment/scene_props/pawnshop_front_contacts/towel_hanging.png"
+    },
+    "used": {
+     "path": "res://art/environment/scene_props/pawnshop_front_contacts/towel_used.png"
+    }
+   }
   }
  ],
  "furniture": [
