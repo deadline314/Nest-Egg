@@ -146,14 +146,14 @@ def opening():
 def rise():
     """借扶手撐起、腳踩穩再站，放開扶手；再往前一步彎腰提起座面上的袋子。"""
     return (
-        _wait(0.2), _pose("egret", "idle"), _wait(0.9),          # 坐→站的轉換本身先前傾、腳著地再起身
-        _release_hand("egret", "back"), _wait(0.2),
+        _wait(0.2), _pose("egret", "idle"), _wait(0.05),         # 坐→站的轉換本身先前傾、腳著地再起身
+        _release_hand("egret", "back", time=0.25), _wait(0.7),      # 身體離座時手就離開扶手（扶著不放會搆不到）
         dict(do="move", id="egret", to=[EGRET_PICK_X, FLOOR], time=0.4, pose="walk", then="idle"),
         _pose("egret", "stoop", pose_reason="鷺彎腰拿起放在候位椅座面上的裝備袋。",
               pose_support="雙腳踩地，上身前傾、膝蓋微彎，手到座面高度。"), _wait(0.45),
         _reach("egret", BAG_GRIP, prop=BAG), _hold(BAG, "egret", BAG_GRIP),
-        _pose("egret", "idle"), _wait(0.4),
-        _reach("egret", BAG_IN_HAND, time=0.35),
+        # 起身的同時把袋子提到身側（手留在座面高度，站直就搆不到）。
+        dict(_reach("egret", BAG_IN_HAND, time=0.4), wait=False), _pose("egret", "idle"), _wait(0.75),
         dict(do="move", id="egret", to=[EGRET_STAND, FLOOR], time=0.8, pose="walk", then="idle"),
     )
 
@@ -172,7 +172,8 @@ def return_umbrella():
         _reach("rin", UMBRELLA_MIDDLE, prop=UMBRELLA, angle=RIN_PICK_ANGLE),
         _hold(UMBRELLA, "rin", UMBRELLA_MIDDLE, follow=True),
         # 起身的同時把傘往鷺遞、轉手讓傘柄朝她（手一直在控制角度，傘不會跟著姿勢亂轉）。
-        _pose("rin", "idle"), _reach("rin", RIN_OFFER, time=0.7, angle=RIN_PICK_ANGLE + RIN_TURN), _wait(0.2),
+        dict(_reach("rin", RIN_OFFER, time=0.7, angle=RIN_PICK_ANGLE + RIN_TURN), wait=False),
+        _pose("rin", "idle"), _wait(0.9),
         _reach("egret", UMBRELLA_HANDLE, prop=UMBRELLA, hand="back", angle=EGRET_TAKE_ANGLE), _wait(0.3),
         dict(do="prop_release", id=UMBRELLA),                                    # 兩隻手都在傘上的那一刻
         _hold(UMBRELLA, "egret", UMBRELLA_HANDLE, "back", follow=True),

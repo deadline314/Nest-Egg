@@ -1643,7 +1643,8 @@ func _solve_melee_path(input: RigInput) -> void:
 
 
 ## 指定一隻手接觸骨架空間的目標；固定骨長，搆不到便保留整條手臂。
-func place_hand(which: StringName, target: Vector2, hand_angle: float, weight := 1.0, contact_offset: Variant = null) -> bool:
+## lean_limit > 0 時，差一點搆不到就讓上身往目標傾（最多這個角度），和人伸手去拿桌上東西一樣；還是不夠才回報搆不到。
+func place_hand(which: StringName, target: Vector2, hand_angle: float, weight := 1.0, contact_offset: Variant = null, lean_limit := 0.0) -> bool:
 	if (which != &"front" and which != &"back") or not target.is_finite() or not is_finite(hand_angle) or not is_finite(weight):
 		return false
 	if contact_offset != null and (typeof(contact_offset) != TYPE_VECTOR2 or not (contact_offset as Vector2).is_finite()):
@@ -1659,6 +1660,19 @@ func place_hand(which: StringName, target: Vector2, hand_angle: float, weight :=
 	var upper := _rig.rest(chain[1]).length()
 	var lower := _rig.rest(chain[2]).length()
 	var distance := wrist.distance_to(_global_pos[chain[0]])
+	var blend := clampf(weight, 0.0, 1.0)
+	if distance > upper + lower - 0.01 and lean_limit > 0.0:
+		var lean := _lean_to_reach(chain[0], wrist, upper + lower - LEAN_MARGIN, lean_limit)
+		if lean == 0.0:
+			return false
+		_rig.bone(&"chest").rotation += lean * blend
+		if _rig.has_bone(&"neck"):
+			_rig.bone(&"neck").rotation -= lean * blend * LEAN_NECK_SHARE
+		_forward_kinematics()
+		# 傾到一半時還差一截：手臂先朝目標伸到底，權重滿了剛好碰到。
+		var shoulder: Vector2 = _global_pos[chain[0]]
+		wrist = shoulder + (wrist - shoulder).limit_length(upper + lower - LEAN_MARGIN)
+		distance = wrist.distance_to(shoulder)
 	# 拒絕 IK 自動夾住而假裝接觸；保持兩段骨長，也避免完全打直的奇異點。
 	if distance > upper + lower - 0.01 or distance < absf(upper - lower) + 0.01:
 		return false
@@ -1666,12 +1680,32 @@ func place_hand(which: StringName, target: Vector2, hand_angle: float, weight :=
 	var before_lower := _rig.bone(chain[1]).rotation
 	var before_hand := _rig.bone(chain[2]).rotation
 	_reach_arm(chain[0], chain[1], chain[2], wrist, hand_angle)
-	var blend := clampf(weight, 0.0, 1.0)
 	_rig.bone(chain[0]).rotation = wrapf(lerp_angle(before_upper, _rig.bone(chain[0]).rotation, blend), -PI, PI)
 	_rig.bone(chain[1]).rotation = wrapf(lerp_angle(before_lower, _rig.bone(chain[1]).rotation, blend), -PI, PI)
 	_rig.bone(chain[2]).rotation = wrapf(lerp_angle(before_hand, _rig.bone(chain[2]).rotation, blend), -PI, PI)
 	_forward_chain(chain)
 	return true
+
+
+## 上身繞胸骨底端轉多少，肩膀到手腕的距離才剛好是 reach；超過 limit 或轉了也不夠近就回傳 0（不傾）。
+const LEAN_MARGIN := 0.05
+const LEAN_NECK_SHARE := 0.5
+func _lean_to_reach(shoulder_bone: StringName, wrist: Vector2, reach: float, limit: float) -> float:
+	if _rig.parent_of(shoulder_bone) != &"chest" or not _global_pos.has(&"chest"):
+		return 0.0
+	var pivot: Vector2 = _global_pos[&"chest"]
+	var to_shoulder: Vector2 = _global_pos[shoulder_bone] - pivot
+	var to_wrist := wrist - pivot
+	var r := to_shoulder.length()
+	var d := to_wrist.length()
+	if r < 0.01 or d < 0.01:
+		return 0.0
+	var need := (d * d + r * r - reach * reach) / (2.0 * r * d)
+	if need > 1.0:
+		return 0.0
+	var between := to_shoulder.angle_to(to_wrist)
+	var lean := signf(between) * (absf(between) - acos(maxf(need, -1.0)))
+	return lean if absf(lean) <= limit else 0.0
 
 
 ## 雙手近戰武器的後手握點；保留原本的可達範圍判斷。

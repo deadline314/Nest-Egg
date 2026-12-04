@@ -164,7 +164,7 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 	# 生命感：緩慢飄動、重心轉移、轉頭看一下、呼吸速率變化與嘆氣、說話前吸氣與重音手勢、聆聽點頭、小動作。
 	if not resting:
 		var busy := input.waving or input.npc_still or _loop_name != &"" or input.npc_loop != &""
-		var life := _life.step(delta, {"posture": input.npc_pose, "talking": input.talking, "listening": input.listening, "busy": busy,
+		var life := _life.step(delta, {"posture": input.npc_pose, "talking": input.talking, "listening": input.listening, "busy": busy, "fidget": input.npc_fidget,
 				"thigh": _rig.rest(&"leg_front_lower").length()})
 		_add_bones(pose, life["bones"], 1.0)
 		_head_cover = life["head_cover"]

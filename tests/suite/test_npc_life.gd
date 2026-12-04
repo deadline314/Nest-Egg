@@ -333,6 +333,11 @@ func _test_listen_and_fidget() -> void:
 		for i in int(60.0 / DT):
 			busy.step(DT, {"posture": &"stand", "busy": true})
 		check(busy.fidgets == 0, "%s does not fidget while the hands are busy" % skin)
+		var directed := NpcLife.new()
+		directed.setup(skin, _defaults(), _motion_life(skin), _gestures())
+		for i in int(60.0 / DT):
+			directed.step(DT, {"posture": &"stand", "fidget": false, "talking": i > int(30.0 / DT)})
+		check(directed.fidgets == 0 and directed.beats >= 8, "%s with idle actions off stands quietly but still gestures while talking (%d beats)" % [skin, directed.beats])
 		var talker := NpcLife.new()
 		talker.setup(skin, _defaults(), _motion_life(skin), _gestures())
 		for i in int(30.0 / DT):

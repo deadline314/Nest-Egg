@@ -49,6 +49,8 @@ static func run(s: TestSuite) -> void:
 					var before := Vector3(shoulder.rotation, elbow.rotation, wrist.rotation)
 					s.check(not rig.place_hand(hand, target + Vector2(5000, 0), 0.0) and before == Vector3(shoulder.rotation, elbow.rotation, wrist.rotation), label + " unreachable target preserves the whole original chain")
 					s.check(not rig.place_hand(hand, Vector2(INF, 0), 0.0), label + " rejects nonfinite input before touching transforms")
+					if pose == "idle":
+						_lean_checks(s, rig, skeleton, hand, chain, label)
 					var stage_target := stage.to_local(target)
 					var command := {"hand": String(hand), "to": [stage_target.x, stage_target.y], "time": 0.35}
 					s.check(actor.set_hand_target(command), label + " configures persistent stage contact")
@@ -87,3 +89,20 @@ static func run(s: TestSuite) -> void:
 				s.check(not rig.place_hand(&"third", Vector2.ZERO, 0.0) and not rig.place_hand(&"front", Vector2.ZERO, 0.0, NAN), "%s rejects an unknown chain and a nonfinite blend weight" % kind)
 				actor.free()
 	stage.free()
+
+
+## 差一點搆不到時上身往前傾：沒開傾身就照舊拒絕，開了就真的碰到；太遠仍然拒絕，而且身體不動。
+static func _lean_checks(s: Variant, rig: CharacterRig, skeleton: Node2D, hand: StringName, chain: Array, label: String) -> void:
+	var chest := rig.bone(&"chest")
+	var wrist := rig.bone(chain[2])
+	var shoulder := skeleton.to_local(rig.bone(chain[0]).global_position)
+	var reach := rig.rest(chain[1]).length() + rig.rest(chain[2]).length()
+	var direction := Vector2(1.0, 0.6).normalized()
+	var near := skeleton.to_global(shoulder + direction * (reach + 1.0))
+	var upright := chest.rotation
+	s.check(not rig.place_hand(hand, near, 0.0, 1.0, Vector2.ZERO), label + " a target one unit too far is still refused without leaning")
+	s.check(not rig.place_hand(hand, skeleton.to_global(shoulder + direction * reach * 2.0), 0.0, 1.0, Vector2.ZERO, CutsceneActor.REACH_LEAN) and chest.rotation == upright,
+			label + " a target far beyond the arm is refused and the body does not lean")
+	s.check(rig.place_hand(hand, near, 0.0, 1.0, Vector2.ZERO, CutsceneActor.REACH_LEAN), label + " a small shortfall is covered by leaning")
+	s.check(wrist.global_position.distance_to(near) < 0.05 * absf(skeleton.global_scale.x) and chest.rotation > upright and chest.rotation - upright <= CutsceneActor.REACH_LEAN,
+			label + " the leaning hand touches the target and the lean stays small (%.3f)" % (chest.rotation - upright))
