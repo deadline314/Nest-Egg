@@ -343,5 +343,21 @@ class RunTestsChangedTest(unittest.TestCase):
         self.assertIn("沒有跑任何測試", result.err)
 
 
+class OcclusionAffectedTest(unittest.TestCase):
+    """遮擋檢查自己挑過場與關卡（tools/run_occlusion.py，NE-552）：用真的專案資料，不跑 Godot。"""
+
+    def pick(self, path):
+        import run_occlusion
+        return run_occlusion.affected([path], "HEAD")
+
+    def test_picks_scenes_levels_and_controls(self):
+        for path in ("data/cutscene/stages/ch4_pawnshop_return.json", "art/environment/props/shop_table.png",
+                     "data/environment/props/shop_table.tres", "data/environment/art_motion.json"):
+            self.assertTrue(self.pick(path)[0], path)
+        self.assertEqual(self.pick("data/levels/ch1_street.tres"), (set(), {"ch1_street"}, False))
+        self.assertTrue(self.pick("data/staging/occlusion_rules.json")[2])
+        self.assertEqual(self.pick("data/environment/weather.json"), (set(), set(), False))
+
+
 if __name__ == "__main__":
     unittest.main()

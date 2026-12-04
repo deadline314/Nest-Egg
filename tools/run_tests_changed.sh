@@ -46,6 +46,7 @@ if ! PYTHONIOENCODING=utf-8 "$PYTHON" tools/evidence_retention.py --apply; then
 	echo "舊證據清理有錯誤，繼續執行受影響測試。" >&2
 fi
 
+export OCCLUSION_BASE="$BASE"  # tools/run_occlusion.py 用同一個基準挑受影響的舞台與關卡
 PROBES="$(PYTHONIOENCODING=utf-8 "$PYTHON" tools/select_tests.py --base "$BASE" --probes)"
 STATUS=$?
 [ "$STATUS" -eq 0 ] || fail "挑選受影響探針的工具出錯（tools/select_tests.py --probes 結束代碼 $STATUS，原因見上方）。"

@@ -76,6 +76,17 @@ def scene_stages(scene):
     return {str(s.get("id")) for s in scene.get("steps", []) if isinstance(s, dict) and s.get("do") == "scene"}
 
 
+def stage_pictures(f):
+    """改到這個檔會影響哪些圖：圖自己、擺設資料對應的圖（擺動、大小），或畫面內會動的清單裡的每一張。"""
+    if f.startswith("art/environment/"):
+        return [f]
+    if re.match(r"data/environment/(scene_props|props)/.+\.tres$", f):
+        return [f.replace("data/", "art/", 1)[:-len(".tres")] + ".png"]
+    if f == "data/environment/art_motion.json":
+        return [k.removeprefix("res://") for k in load_json(PROJECT / f, {}) if k.startswith("res://")]
+    return []
+
+
 def affected(changed, base):
     """回傳 (過場 id 集合, 關卡 id 集合, 要不要跑控制組)。"""
     all_scenes = {}
@@ -106,9 +117,11 @@ def affected(changed, base):
                 levels.add(name)
             else:  # 版面檔：找引用它的關卡
                 levels |= {l for l in level_ids if f in (PROJECT / f"data/levels/{l}.tres").read_text(encoding="utf-8", errors="ignore")}
-        elif f.startswith("art/environment/"):
-            for stage_file in stage_files:
-                if f in stage_file.read_text(encoding="utf-8"):
+        else:
+            pictures = stage_pictures(f)
+            for stage_file in stage_files if pictures else ():
+                text = stage_file.read_text(encoding="utf-8")
+                if any(p in text for p in pictures):
                     scenes |= {sid for sid, sc in all_scenes.items() if stage_file.stem in scene_stages(sc)}
     return scenes & set(all_scenes), levels, fixtures
 
@@ -144,7 +157,7 @@ def _kill_tree(process):
     process.wait()
 
 
-def probe(godot, output, args, timeout):
+def probe(godot, output, args, timeout, retry=True):
     """跑一次探針。紀錄裡同一行只記第一次，結束時補上重複次數；紀錄最多 20 MB。超過時限連子程序一起停掉。"""
     # --fixed-fps：每格固定 1/60 秒，量到的站位與姿勢不隨機器快慢改變。
     command = [str(godot), "--fixed-fps", "60", "--path", str(PROJECT), "res://tools/occlusion_probe.tscn", "--", f"--out={output}", "--images=flagged", *args]
@@ -174,6 +187,9 @@ def probe(godot, output, args, timeout):
             log.write("\n# 重複的行（只記第一次）：\n" + "".join(f"#   {n} 次：{k[:200]}\n" for n, k in repeated))
         if written >= LOG_LIMIT_BYTES:
             log.write("# 紀錄超過 20 MB，後面的新行沒有寫入\n")
+    if code != 0 and not seen and not timed_out and retry:
+        print(f"  Godot 還沒印出任何東西就結束（代碼 {code}），重試一次")  # Windows 偶爾載入 DLL 失敗（0xC06D007F）
+        return probe(godot, output, args, timeout, retry=False)
     if timed_out:
         errors.append(f"超過時限 {timeout} 秒，已連子程序一起停掉")
     return code, time.time() - started, errors
