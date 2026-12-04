@@ -12,6 +12,7 @@ static func run(suite: TestSuite) -> void:
 	await _check_cat(suite)
 	await _check_stall(suite)
 	_check_haze(suite)
+	_check_stage(suite)
 
 
 static func _prop(id: String) -> PropData:
@@ -122,3 +123,28 @@ static func _check_haze(suite: TestSuite) -> void:
 	suite.check(haze.band_count() > 0 and solid == 0, "rooftop haze follows the buildings' silhouettes (%d pieces, %d plain boxes)" % [haze.band_count(), solid])
 	haze.free()
 	walls.free()
+
+
+## 過場舞台：同一張圖自動有同樣的動態，不用改舞台資料；資料寫錯的圖維持靜止。
+static func _check_stage(suite: TestSuite) -> void:
+	var market := "res://art/environment/scenes/neon_market.webp"
+	for path: String in [market, "res://art/environment/scenes/pawnshop_front.webp"]:
+		suite.check(not ArtMotion.for_image(path).is_empty() and ResourceLoader.exists(path), "%s says which part of the picture moves" % path.get_file())
+	var layer := StageLayers.create({"kind": "sprite", "path": market, "pos": [0, 0], "scale": 0.5, "source_width": 1536}, "living props") as Sprite2D
+	var material := layer.material as ShaderMaterial
+	suite.check(material != null and int(material.get_shader_parameter(&"part_count")) >= 10 and int(material.get_shader_parameter(&"flicker_count")) >= 4, "the painted lanterns sway and the painted neon flickers on every stage that uses the picture")
+	var reduce := Settings.get_reduce_ui_motion()
+	Settings.set_reduce_ui_motion(true)
+	suite.check(is_zero_approx(float(material.get_shader_parameter(&"motion"))), "reduced motion holds the lanterns and the neon still")
+	Settings.set_reduce_ui_motion(reduce)
+	layer.free()
+	var table := StageLayers.create({"kind": "sprite", "path": "res://art/environment/props/shop_table.png", "pos": [0, 0], "source_width": 275}, "living props") as Sprite2D
+	suite.check(table.find_children("SteamWisp*", "", false, false).size() == 2, "the teapot and the cup on the shared tea table steam on stage")
+	table.free()
+	var kettle := StageLayers.create({"kind": "steam", "id": "kettle_steam", "pos": [252, 150], "size": [14, 30], "visible": false}, "living props")
+	suite.check(kettle is SteamWisp and not kettle.visible and str(kettle.get_meta(&"prop_id")) == "kettle_steam" and kettle.position == Vector2(252, 150), "a stage can place steam of its own and switch it with the story")
+	kettle.free()
+	suite.check(not StageLayers.prop_state_problem({"kind": "steam", "pos": [0, 0], "size": [14, 900]}).is_empty(), "stage steam with an impossible size is refused")
+	ArtMotion.use_table({"res://a.webp": {"size": [100, 100], "sway": [[90, 0, 20, 10]], "sway_px": 2.0}, "res://b.webp": {"size": [100, 100], "flicker": [[0, 0, 10, 10]]}}, "test_missing_prop_art_motion")
+	suite.check(ArtMotion.for_image("res://a.webp").is_empty() and not ArtMotion.for_image("res://b.webp").is_empty(), "a picture whose motion data is wrong is reported and stays still, the others still move")
+	ArtMotion.reload()

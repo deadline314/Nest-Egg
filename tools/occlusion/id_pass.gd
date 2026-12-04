@@ -39,9 +39,9 @@ void fragment() {
 }
 """
 ## 用同一條擺動算式的著色器（near_silhouette 是近前景）；新增會擺動的著色器要登記在這裡，LayerOrderSuite 會檢查。
-const SWAY_SHADERS: PackedStringArray = ["sway.gdshader", "sway_emissive.gdshader", "near_silhouette.gdshader"]
+const SWAY_SHADERS: PackedStringArray = ["sway.gdshader", "sway_emissive.gdshader", "sway_add.gdshader", "near_silhouette.gdshader"]
 ## 會動、但只量靜止樣子的著色器：位移發生在貼圖取樣，邊緣最多移動 1～2 個像素（LAYER_ORDER §4.6）。
-const REST_SHADERS: PackedStringArray = ["breathe.gdshader", "part_sway.gdshader", "part_sway_emissive.gdshader"]
+const REST_SHADERS: PackedStringArray = ["breathe.gdshader", "part_sway.gdshader", "part_sway_emissive.gdshader", "part_sway_add.gdshader"]
 const DISCARD_SHADER := """
 shader_type canvas_item;
 render_mode unshaded;

@@ -6,6 +6,7 @@ extends Node2D
 
 const SWAY_SHADER := preload("res://game/level/environment/sway.gdshader")
 const SWAY_EMISSIVE_SHADER := preload("res://game/level/environment/sway_emissive.gdshader")
+const SWAY_ADD_SHADER := preload("res://game/level/environment/sway_add.gdshader")
 const GLOW_SCAN_SHADER := preload("res://game/level/environment/glow_scan.gdshader")
 const RIPPLE_SHADER := preload("res://game/level/environment/puddle_ripple.gdshader")
 const STEAM_INTERVAL := 0.3
@@ -75,7 +76,7 @@ func _ready() -> void:
 	if data.wall_shadow and data.light_radius <= 0.0:
 		add_to_group(WallShadows.CASTER_GROUP)
 	if not data.steam_wisps.is_empty():
-		SteamWisp.attach(sprite, data, data.size.x)
+		SteamWisp.attach(sprite, data)
 	if data.steam and data.steam_wisps.is_empty():
 		if data.steam_spread_valid():
 			_steam_spread = data.steam_spread
@@ -113,10 +114,14 @@ func _ready() -> void:
 
 
 static func sway_material(amplitude: float, hang: bool, emissive := false) -> ShaderMaterial:
-	var key := Vector3(amplitude, 1.0 if hang else 0.0, 1.0 if emissive else 0.0)
+	return sway_material_for(amplitude, hang, ArtMotion.Draw.UNSHADED if emissive else ArtMotion.Draw.LIT)
+
+
+static func sway_material_for(amplitude: float, hang: bool, draw: ArtMotion.Draw) -> ShaderMaterial:
+	var key := Vector3(amplitude, 1.0 if hang else 0.0, float(draw))
 	if not _sway_materials.has(key):
 		var material := ShaderMaterial.new()
-		material.shader = SWAY_EMISSIVE_SHADER if emissive else SWAY_SHADER
+		material.shader = [SWAY_SHADER, SWAY_EMISSIVE_SHADER, SWAY_ADD_SHADER][draw]
 		material.set_shader_parameter(&"amplitude", amplitude)
 		material.set_shader_parameter(&"hang", hang)
 		_sway_materials[key] = material
@@ -163,29 +168,25 @@ static func breathe_material(prop: PropData) -> ShaderMaterial:
 		return null
 	# 翻轉的擺設：貼圖 UV 是原圖的，不用另外鏡像（Sprite2D 的 flip 只翻畫的位置）。
 	var r := prop.breathe_region
-	return _motion_material("%s:breathe" % prop.id, preload("res://game/level/environment/breathe.gdshader"), {
+	return motion_material("%s:breathe" % prop.id, preload("res://game/level/environment/breathe.gdshader"), {
 		&"region": Vector4(r.position.x, r.position.y, r.size.x, r.size.y), &"amount": prop.breathe_amount,
 		&"period": prop.breathe_period, &"phase": float(hash(prop.id) % 628) / 100.0})
 
 
 ## 局部擺動的材質（BG-113）：每種擺設一份，自發光層另一份（同樣的位移、不受光）。資料不對就記錄並保持靜止。
-static func part_sway_material(prop: PropData, emissive := false) -> ShaderMaterial:
+static func part_sway_material(prop: PropData, draw := ArtMotion.Draw.LIT) -> ShaderMaterial:
 	var problem := prop.sway_parts_problem()
 	if not problem.is_empty():
-		if not emissive:
+		if draw == ArtMotion.Draw.LIT:
 			push_error("[PropNode] %s 的局部擺動有問題，保持靜止：%s" % [prop.id, problem])
 		return null
 	var parts := PackedVector4Array()
-	parts.resize(4)
-	for i in prop.sway_parts.size():
-		var r := prop.sway_parts[i]
-		parts[i] = Vector4(r.position.x, r.position.y, r.size.x, r.size.y)
-	return _motion_material("%s:parts%s" % [prop.id, ":glow" if emissive else ""],
-			preload("res://game/level/environment/part_sway_emissive.gdshader") if emissive else preload("res://game/level/environment/part_sway.gdshader"),
-			{&"parts": parts, &"amplitude": prop.part_sway, &"world_width": prop.size.x})
+	for r in prop.sway_parts:
+		parts.append(Vector4(r.position.x, r.position.y, r.size.x, r.size.y))
+	return ArtMotion.parts_material(String(prop.id), parts, prop.part_sway, prop.size.x, draw)
 
 
-static func _motion_material(key: String, shader: Shader, parameters: Dictionary) -> ShaderMaterial:
+static func motion_material(key: String, shader: Shader, parameters: Dictionary) -> ShaderMaterial:
 	if not Settings.display_changed.is_connected(_sync_motion):
 		Settings.display_changed.connect(_sync_motion)
 	if not _motion_materials.has(key):
@@ -229,7 +230,7 @@ func _add_glow() -> void:
 	elif data.nudge > 0.0:
 		_glow_sprite.material = sway_material(0.0, false, true)
 	elif not data.sway_parts.is_empty() and data.sway_parts_problem().is_empty():
-		_glow_sprite.material = part_sway_material(data, true)
+		_glow_sprite.material = part_sway_material(data, ArtMotion.Draw.UNSHADED)
 	elif data.ripple and not data.has_local_flow():
 		_glow_sprite.material = ripple_material()
 	elif data.glow_life:
