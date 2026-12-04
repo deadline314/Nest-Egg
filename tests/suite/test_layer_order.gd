@@ -12,6 +12,7 @@ func run() -> void:
 	_test_depth_declarations()
 	_test_limb_cut()
 	_test_sway_shaders_registered()
+	_test_layer_keys()
 	await _test_actor_layers()
 	for path in LEVEL_PATHS:
 		await _test_level_scenery(path)
@@ -111,6 +112,26 @@ func _test_sway_shaders_registered() -> void:
 			if not known.has(file):
 				missing.append(file)
 	check(moving >= 5 and missing.is_empty(), "every swaying environment shader is registered with the occlusion check (%d found, missing %s)" % [moving, missing])
+
+
+## 一關的擺設加實體會超過 255 件：編號要能來回換算，而且不會和角色撞在一起（NE-552：舊版超過的都被當成同一件）。
+func _test_layer_keys() -> void:
+	var id_pass: GDScript = load("res://tools/occlusion/id_pass.gd")
+	var actor: int = id_pass.get_script_constant_map()["ACTOR_MARK"]
+	var seen := {}
+	var wrong := PackedInt32Array()
+	for index in 2000:
+		var key: int = id_pass.call("layer_key", index)
+		if int(id_pass.call("layer_index", key)) != index or seen.has(key) or key >> 8 == actor:
+			wrong.append(index)
+		seen[key] = true
+	var pass_: RefCounted = id_pass.new()
+	var still: ShaderMaterial = pass_.call("_material", 5, 0, 128)
+	var swaying: ShaderMaterial = pass_.call("_sway_material", 5, 0, 128, Vector2(2.0, 0.0))
+	var expected: Color = id_pass.call("_id_color", 5, 0, 128)
+	check(still.get_shader_parameter("id_color") == expected and swaying.get_shader_parameter("id_color") == expected and float(swaying.get_shader_parameter("cut")) > 0.0,
+			"a swaying prop is drawn in its own id colour (%s, %s, expected %s)" % [still.get_shader_parameter("id_color"), swaying.get_shader_parameter("id_color"), expected])
+	check(wrong.is_empty() and int(id_pass.call("layer_index", (actor << 8) | 5)) == -1, "two thousand props keep separate ids in the occlusion check (wrong: %s)" % [wrong.slice(0, 5)])
 
 
 func _limb_codes(metrics: GDScript, parts: Array, occluder: Rect2i) -> Array:

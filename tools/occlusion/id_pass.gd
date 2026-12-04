@@ -58,7 +58,9 @@ const REGION_LEGS := 3
 const REGION_FEET := 4
 const REGION_NAMES := ["", "head", "torso", "legs", "feet"]
 const ACTOR_MARK := 255
+## 物件的記號從 128 起，每 256 件換一個（藍＝128＋第幾頁、紅＝頁內編號），最多 16383 件：大關卡的擺設加實體超過 255 件。
 const LAYER_MARK := 128
+const LAYER_PAGES := 64
 
 static var _shader: Shader
 static var _sway_shader: Shader
@@ -124,8 +126,11 @@ func _sway_material(r: int, g: int, b: int, sway: Vector2) -> ShaderMaterial:
 		if _sway_shader == null:
 			_sway_shader = Shader.new()
 			_sway_shader.code = ID_SWAY_SHADER
-		var material := _material(r, g, b).duplicate() as ShaderMaterial
+		# 不用 duplicate()：4.7.2 複製 ShaderMaterial 會把 id_color 清掉（連原本那份一起），擺動的東西就變成「沒有登記的畫面」。
+		var material := ShaderMaterial.new()
 		material.shader = _sway_shader
+		material.set_shader_parameter("id_color", _id_color(r, g, b))
+		material.set_shader_parameter("cut", CUT)
 		material.set_shader_parameter("amplitude", sway.x)
 		material.set_shader_parameter("hang", sway.y > 0.5)
 		material.set_shader_parameter("extreme", 0.0)
@@ -133,16 +138,18 @@ func _sway_material(r: int, g: int, b: int, sway: Vector2) -> ShaderMaterial:
 	return _sway_materials[key]
 
 
+## HDR 2D 會把著色器輸出當成 sRGB 轉成線性存進畫面；先反轉一次，讀回的值才是 n/255。
+static func _id_color(r: int, g: int, b: int) -> Color:
+	var color := Color(minf(r + 0.25, 255.0) / 255.0, minf(g + 0.25, 255.0) / 255.0, minf(b + 0.25, 255.0) / 255.0, 1.0)  # +0.25：轉 8 位元時不論截斷或四捨五入都得到 n
+	return color.linear_to_srgb() if ProjectSettings.get_setting("rendering/viewport/hdr_2d", false) else color
+
+
 func _material(r: int, g: int, b: int) -> ShaderMaterial:
 	var key := (r << 16) | (g << 8) | b
 	if not _materials.has(key):
 		var material := ShaderMaterial.new()
 		material.shader = _id_shader()
-		# HDR 2D 會把著色器輸出當成 sRGB 轉成線性存進畫面；先反轉一次，讀回的值才是 n/255。
-		var color := Color(minf(r + 0.25, 255.0) / 255.0, minf(g + 0.25, 255.0) / 255.0, minf(b + 0.25, 255.0) / 255.0, 1.0)  # +0.25：轉 8 位元時不論截斷或四捨五入都得到 n
-		if ProjectSettings.get_setting("rendering/viewport/hdr_2d", false):
-			color = color.linear_to_srgb()
-		material.set_shader_parameter("id_color", color)
+		material.set_shader_parameter("id_color", _id_color(r, g, b))
 		material.set_shader_parameter("cut", CUT)
 		_materials[key] = material
 	return _materials[key]
@@ -183,6 +190,21 @@ static func region_of(item: Node, root: Node) -> int:
 	return REGION_TORSO
 
 
+## 這個藍色值是不是物件（不是角色、也不是沒登記的畫面）。
+static func is_layer(mark: int) -> bool:
+	return mark >= LAYER_MARK and mark < LAYER_MARK + LAYER_PAGES
+
+
+## 第 index 件物件（從 0 起）在量測結果裡的鍵，與反過來從鍵取回是第幾件（不是物件回傳 -1）。
+static func layer_key(index: int) -> int:
+	var id := index + 1
+	return ((LAYER_MARK + (id >> 8)) << 8) | (id & 255)
+
+
+static func layer_index(key: int) -> int:
+	return (((key >> 8) - LAYER_MARK) << 8 | (key & 255)) - 1 if key > 0 and is_layer(key >> 8) else -1
+
+
 ## 把 root 與底下所有 CanvasItem 畫成編號 id 的單色。actor＝true 時依骨頭分段；子節點自己帶 &"kind" 中繼資料的（另一個舞台圖層）不處理，由呼叫端另外登記。
 ## stops：另外登記的節點（關卡裡的擺設、角色），遇到就不往下處理。
 func mark(root: CanvasItem, id: int, actor: bool, stops := {}) -> void:
@@ -215,9 +237,9 @@ func mark(root: CanvasItem, id: int, actor: bool, stops := {}) -> void:
 			if actor and node == root:
 				item.material = _discard_material()  # 演員自己畫的接觸陰影不算身體
 			elif not is_nan(sway.x):
-				item.material = _sway_material(id, 0, LAYER_MARK, sway)
+				item.material = _sway_material(id & 255, 0, LAYER_MARK + (id >> 8), sway)
 			else:
-				item.material = _material(id, region_of(node, root) if actor else 0, ACTOR_MARK if actor else LAYER_MARK)
+				item.material = _material(id, region_of(node, root), ACTOR_MARK) if actor else _material(id & 255, 0, LAYER_MARK + (id >> 8))
 		stack.append_array(node.get_children())
 
 

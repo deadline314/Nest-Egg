@@ -374,7 +374,7 @@ func _capture_beat(player: CutscenePlayer, scene_id: String, index: int, kind: S
 	for i in layers.size():
 		pass_.mark(layers[i], i + 1, false)
 		if layers[i].has_meta(&"actor_slot"):
-			walk_keys[(IdPass.LAYER_MARK << 8) | (i + 1)] = str(layers[i].get_meta(&"prop_id", ""))
+			walk_keys[IdPass.layer_key(i)] = str(layers[i].get_meta(&"prop_id", ""))
 	for i in actors.size():
 		pass_.mark(actors[i], ACTOR_BASE + i, true)
 	var ids := await IdPass.render(viewport)
@@ -563,7 +563,7 @@ func _contact_issues(player: CutscenePlayer, index: int, actor: CutsceneActor, s
 		var key := -1
 		for i in layers.size():
 			if str(layers[i].get_meta(&"prop_id", "")) == support:
-				key = (IdPass.LAYER_MARK << 8) | (i + 1)
+				key = IdPass.layer_key(i)
 		var top := Metrics.top_of(ids, key, low.x, low.y, low.z + 1, int(12.0 * scale)) if key > 0 else -1
 		if top < 0:
 			issues.append({"code": "no_support", "value": 0.0, "occluder": "承托物 %s" % support,
@@ -646,6 +646,12 @@ func _layer_name(stage: StageLibrary.Stage, node: CanvasItem) -> Dictionary:
 	return {"layer": index, "kind": str(node.get_meta(&"kind", "")), "depth": depth, "name": "第 %d 層 %s %s %s" % [index, node.get_meta(&"kind", ""), depth, where]}
 
 
+## 拿在手上的東西，包含固定在它身上的（水壺的蓋子跟著水壺）。
+func _held(stage: StageLibrary.Stage, node: CanvasItem) -> bool:
+	var id := str(node.get_meta(&"prop_id", ""))
+	return not id.is_empty() and (stage.prop_held(id) or stage.prop_held(str(node.get_meta(&"parent_prop", ""))))
+
+
 func _cutscene_record(player: CutscenePlayer, scene_id: String, index: int, kind: String, actor: CutsceneActor,
 		actors: Array[CutsceneActor], layers: Array[CanvasItem], result: Dictionary) -> Dictionary:
 	var region_total: PackedInt32Array = result["region_total"]
@@ -660,7 +666,7 @@ func _cutscene_record(player: CutscenePlayer, scene_id: String, index: int, kind
 			info["name"] = "演員 %s" % (other.actor_id if other != null else "?")
 			info["actor"] = true
 		else:
-			info.merge(_layer_name(player._stage, layers[int(entry["id"]) - 1]))
+			info.merge(_layer_name(player._stage, layers[IdPass.layer_index(key)]))
 		occluders.append(info)
 	var record := {"mode": "cutscene", "scene": scene_id, "step": index, "kind": kind, "stage": String(player._stage.stage_id),
 			"fingerprint": fingerprint_of(Story._scenes.get(scene_id, {})),
@@ -670,20 +676,19 @@ func _cutscene_record(player: CutscenePlayer, scene_id: String, index: int, kind
 	var walk := {}
 	for i in layers.size():
 		if layers[i].has_meta(&"actor_slot"):
-			walk[(IdPass.LAYER_MARK << 8) | (i + 1)] = true
+			walk[IdPass.layer_key(i)] = true
 	var found := Metrics.judge(result, rules, walk)
 	found.append_array(Metrics.judge_veil(result["veil"], result, rules))
 	found.append_array(result.get("seam", []))
 	for issue in found:
 		var key := int(issue["key"])
-		if key > 0 and (key >> 8) == IdPass.LAYER_MARK:
-			var named := _layer_name(player._stage, layers[(key & 255) - 1])
+		var held := ""
+		var layer := IdPass.layer_index(key)
+		if layer >= 0:
+			var named := _layer_name(player._stage, layers[layer])
 			issue["layer"] = named["layer"]
 			issue["occluder"] = named["name"]
-		var held := ""
-		if key > 0 and (key >> 8) == IdPass.LAYER_MARK:
-			var node := layers[(key & 255) - 1]
-			if node.has_meta(&"prop_id") and player._stage.prop_held(str(node.get_meta(&"prop_id"))) and str(issue["code"]) != "head":
+			if _held(player._stage, layers[layer]) and str(issue["code"]) != "head":
 				held = "拿在手上的東西屬於角色那一組（LAYER_ORDER.md §3.5）：可以擋在身體前面，擋到頭仍算問題"
 		issue.erase("key")
 		issue["value"] = snappedf(float(issue["value"]), 0.001)

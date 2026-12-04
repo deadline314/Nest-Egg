@@ -10,7 +10,7 @@ extends RefCounted
 
 const IdPass := preload("res://tools/occlusion/id_pass.gd")
 const Metrics := preload("res://tools/occlusion/metrics.gd")
-const ACTOR_BASE := 200
+const ACTOR_BASE := 1  # 角色與物件靠藍色值分開，編號不會撞；一關最多 238 個角色
 const PLAYER_ID := 250
 const OBJECT_ID := 240
 ## 每幾個站姿站位抽一個量蹲下與跳到最高點（4＝25%）。
@@ -77,6 +77,7 @@ func _sweep(level_id: String, column_step: int) -> void:
 	level.configure(copy)
 	# 敵人與場景人物一出生就停住，等關卡全部建好再一起放開固定的步數（讓姿勢擺出來），然後再停住。
 	# 建關卡花幾格每次不一樣；各自先走幾步的話，每次停的位置都不同。之後才生出來的也一樣先停著。
+	_births = 0
 	_tree.node_added.connect(_freeze_newborn)
 	_tree.root.add_child(level)
 	while level.is_building_entry():
@@ -189,8 +190,12 @@ static func _blocked(layout: LevelLayout, x: int, y: int) -> bool:
 	return layout.cell(x, y) == "#"
 
 
+## 每個敵人用自己的亂數出生（第幾個出生決定），前面量過哪些關卡、建關卡花幾格都不影響牠。
+static var _births := 0
 static func _freeze_newborn(node: Node) -> void:
 	if node is Enemy or node is NpcActor:
+		_births += 1
+		seed(hash("birth|%d" % _births))
 		node.process_mode = Node.PROCESS_MODE_DISABLED
 
 
@@ -487,7 +492,7 @@ func _record(level_id: String, spot: Dictionary, target: Node2D, registered: Arr
 			info["name"] = "角色"
 			info["actor"] = true
 		else:
-			info["name"] = _name(registered[int(entry["id"]) - 1])
+			info["name"] = _name(registered[IdPass.layer_index(key)])
 		occluders.append(info)
 	var record := {"mode": "level", "level": level_id, "fingerprint": _fingerprint(level_id), "spot": label, "kind": spot["kind"], "actor": _name(target as CanvasItem) if spot["kind"] == "object" else String(target.name),
 			"x": pos.x, "y": pos.y, "column": int(pos.x / 16.0), "total": result["total"], "region_total": Array(result["region_total"] as PackedInt32Array),
@@ -501,10 +506,11 @@ func _record(level_id: String, spot: Dictionary, target: Node2D, registered: Arr
 		found.append_array(result.get("limbs", []))
 	for issue in found:
 		var key := int(issue["key"])
-		if key > 0 and (key >> 8) == IdPass.LAYER_MARK and _behind(registered[(key & 255) - 1]):
+		var layer := IdPass.layer_index(key)
+		if layer >= 0 and _behind(registered[layer]):
 			continue  # 整個畫在角色後面的東西（背牆）擋不到人：只是兩次渲染邊緣差幾個像素
-		if key > 0 and (key >> 8) == IdPass.LAYER_MARK:
-			issue["occluder"] = _name(registered[(key & 255) - 1])
+		if layer >= 0:
+			issue["occluder"] = _name(registered[layer])
 		issue.erase("key")
 		issue["value"] = snappedf(float(issue["value"]), 0.001)
 		var reason: String = _probe.excepted(record, issue)
