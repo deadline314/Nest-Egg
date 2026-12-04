@@ -79,7 +79,7 @@ static func create(def: Dictionary, where: String) -> Node2D:
 		"steam":
 			# 一縷熱氣（BG-113）：要看劇情才熱的東西（剛燒開的水壺、剛盛的飯）用這一層，給 id 就能用 prop_visible 開關。
 			# pos 是起點（壺嘴、湯面），size 是 [寬, 高]、strength 是濃度，都可省略。永遠熱的擺設寫在擺設資料的 steam_wisps。
-			node = SteamWisp.create(vec2_of(def.get("size"), SteamWisp.DEFAULT_SIZE), float(def.get("strength", 1.0)))
+			node = SteamWisp.create(vec2_of(def.get("size"), SteamWisp.DEFAULT_SIZE), float(def.get("strength", 1.0)), vec2_of(def["pos"]).x * 0.1)
 			node.position = vec2_of(def["pos"])
 		"grain":
 			node = _Grain.new(def)

@@ -1,7 +1,7 @@
 class_name SteamWisp
 extends Node2D
 ## 一縷熱氣（NE-462「場景部件要活」）：碗、杯、鍋口上方緩慢上升、邊走邊散、往上變淡的一細條。
-## 不用粒子：一塊細長的四邊形，共用一份著色器，捲動的雜訊加上左右擺動；每縷的起伏由它在世界中的位置錯開。
+## 不用粒子：一塊細長的四邊形，共用一份著色器，捲動的雜訊加上左右擺動；杯子被拿起來、傾斜時熱氣跟著走，但一直往正上方飄。
 ## 關卡的擺設（PropNode）與過場舞台的道具圖（StageLayers）都經由 attach() 接上，資料在 PropData.steam_wisps。
 ## 畫面外不畫（引擎依可見範圍剔除）、沒有每格配置；「減少動態」開啟時停在一個畫面（仍看得出是熱氣）。
 
@@ -27,21 +27,30 @@ static func attach(sprite: Sprite2D, prop: PropData) -> Array[SteamWisp]:
 		return result
 	var tex_size := Vector2(sprite.texture.get_size())
 	var per_world := tex_size.x / maxf(prop.size.x, 0.01)
+	var frame := sprite.region_rect if sprite.region_enabled else Rect2(Vector2.ZERO, tex_size)
 	for i in prop.steam_wisps.size():
-		var wisp := create(prop.steam_wisp_size * per_world, prop.steam_wisp_strength)
-		wisp.name = "SteamWisp%d" % i
+		# 圖切成好幾塊貼的道具（桌子一塊、拿在手上的杯子一塊）：熱氣只掛在自己所在的那一塊，跟著它走。
 		var local := prop.steam_wisps[i] * tex_size
-		wisp.position = local - tex_size * 0.5 if sprite.centered else local
+		if not frame.has_point(local):
+			continue
+		var wisp := create(prop.steam_wisp_size * per_world, prop.steam_wisp_strength, float(hash(prop.id) % 100) * 0.0628 + i * 2.4)
+		wisp.name = "SteamWisp%d" % i
+		local -= frame.position
+		if sprite.flip_h:
+			local.x = frame.size.x - local.x
+		wisp.position = local + sprite.offset - (frame.size * 0.5 if sprite.centered else Vector2.ZERO)
 		sprite.add_child(wisp)
 		result.append(wisp)
 	return result
 
 
-## 一縷熱氣：原點是起點。過場舞台的「steam」圖層直接用這個。
-static func create(p_size: Vector2, strength: float) -> SteamWisp:
+## 一縷熱氣：原點是起點，seed 讓每一縷的起伏不同。過場舞台的「steam」圖層直接用這個。
+static func create(p_size: Vector2, strength: float, p_seed := 0.0) -> SteamWisp:
 	var wisp := SteamWisp.new()
 	wisp.size = p_size
-	wisp.set_instance_shader_parameter(&"power", strength)  # 材質全部共用，濃度是每一縷自己的
+	# 材質全部共用，濃度與起伏是每一縷自己的。
+	wisp.set_instance_shader_parameter(&"power", strength)
+	wisp.set_instance_shader_parameter(&"seed", p_seed)
 	return wisp
 
 

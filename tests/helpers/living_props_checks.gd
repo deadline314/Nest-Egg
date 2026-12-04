@@ -141,6 +141,14 @@ static func _check_stage(suite: TestSuite) -> void:
 	var table := StageLayers.create({"kind": "sprite", "path": "res://art/environment/props/shop_table.png", "pos": [0, 0], "source_width": 275}, "living props") as Sprite2D
 	suite.check(table.find_children("SteamWisp*", "", false, false).size() == 2, "the teapot and the cup on the shared tea table steam on stage")
 	table.free()
+	var tea := "res://art/environment/scene_props/rooftop/rooftop__torn_umbrella_tea.png"
+	var cup := StageLayers.create({"kind": "sprite", "path": tea, "source_width": 364, "region": [123, 203, 35, 47], "pos": [0, 0], "scale": 0.49}, "living props") as Sprite2D
+	var umbrella := StageLayers.create({"kind": "sprite", "path": tea, "source_width": 364, "region": [0, 0, 364, 203], "pos": [0, 0], "scale": 0.49}, "living props") as Sprite2D
+	var wisps := cup.find_children("SteamWisp*", "", false, false)
+	suite.check(wisps.size() == 1 and umbrella.find_children("SteamWisp*", "", false, false).is_empty() and Rect2(Vector2.ZERO, cup.region_rect.size).has_point((wisps[0] as Node2D).position - cup.offset),
+			"a picture cut into pieces gives its steam only to the piece that holds the cup, so it moves with the cup")
+	cup.free()
+	umbrella.free()
 	var kettle := StageLayers.create({"kind": "steam", "id": "kettle_steam", "pos": [252, 150], "size": [14, 30], "visible": false}, "living props")
 	suite.check(kettle is SteamWisp and not kettle.visible and str(kettle.get_meta(&"prop_id")) == "kettle_steam" and kettle.position == Vector2(252, 150), "a stage can place steam of its own and switch it with the story")
 	kettle.free()
