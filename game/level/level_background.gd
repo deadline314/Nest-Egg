@@ -38,6 +38,8 @@ static var _white_texture: ImageTexture
 
 ## 白天的室外（主題的 daytime）：遠方的巨塔換白天的配色。要在加入場景樹之前指定。
 var daytime := false
+## 飛行車流有幾排（主題的 sky_traffic）。要在加入場景樹之前指定。
+var traffic_lanes := 3
 
 
 func _ready() -> void:
@@ -61,7 +63,9 @@ func _ready() -> void:
 		_add_textured_layer(backdrop[i])
 		# 車流夾在遠景與中景之間。
 		if i == 0:
-			_add_layer(0.16, _Traffic.new(), true)
+			var traffic := _Traffic.new()
+			traffic.lane_count = traffic_lanes
+			_add_layer(0.16, traffic, true)
 	Settings.display_changed.connect(_refresh_haze)
 	_refresh_haze()
 
@@ -393,11 +397,12 @@ class _Traffic:
 	const LANES := [[150.0, 70.0, 9], [185.0, -95.0, 7], [215.0, 120.0, 6]]
 	const SPACING := 160.0
 
+	var lane_count := 3
 	var _time := 0.0
 	var _lanes: Array[Node2D] = []
 
 	func _ready() -> void:
-		for lane: Array in LANES:
+		for lane: Array in LANES.slice(0, lane_count):
 			var node := _Lane.new()
 			node.cars = int(lane[2])
 			node.heading = signf(float(lane[1]))

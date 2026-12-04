@@ -256,6 +256,7 @@ func _build_entry() -> void:
 		_background.backdrop = data.environment.backdrop
 		_background.sky = data.environment.sky
 		_background.daytime = data.environment.daytime
+		_background.traffic_lanes = data.environment.sky_traffic
 	add_child(_background)
 	_world = Node2D.new()
 	_world.name = "World"
