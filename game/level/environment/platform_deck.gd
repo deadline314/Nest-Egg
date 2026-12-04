@@ -167,10 +167,6 @@ func _add_supports(deck: Rect2, walls: BackWallGeometry) -> void:
 			if not is_end and support.x - last_post < POST_SPACING:
 				continue
 			last_post = support.x
-			if _theme != null and _theme.deck_posts_on_roofs and walls != null:
-				var roof := walls.roof_at(support.x)
-				if roof > support.top and roof < support.end:
-					support.end = roof
 		var chunk := _chunk_at(support.x)
 		if not _supports_by_chunk.has(chunk):
 			_supports_by_chunk[chunk] = []

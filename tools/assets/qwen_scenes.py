@@ -62,9 +62,6 @@ def process(e: dict, cfg: dict, regen: bool, no_gen: bool) -> bool:
     if e.get("crop_x"):  # fractions of the width to keep (cuts off pipe elbows so the mirrored tile has no visible joint)
         x0, x1 = e["crop_x"]
         raw = raw[:, int(x0 * raw.shape[1]):int(x1 * raw.shape[1])]
-    if e.get("crop"):  # [left, top, right, bottom] fractions to keep (a wall module must not show the street it was painted on)
-        x0, y0, x1, y1 = e["crop"]
-        raw = raw[int(y0 * raw.shape[0]):int(y1 * raw.shape[0]), int(x0 * raw.shape[1]):int(x1 * raw.shape[1])]
     out = ROOT / e["out"]
     out.parent.mkdir(parents=True, exist_ok=True)
     glow_path = out.with_name(out.stem + "_glow.webp")

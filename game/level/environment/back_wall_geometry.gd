@@ -73,11 +73,6 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 		deep[col] = maxf(ground[col], _lowest_open_bottom(layout, col * PANEL_TILES, mini((col + 1) * PANEL_TILES, layout.width)))
 		facade_top[col] = ground[col] - rng.randf_range(4.0, 9.0) * tile if starts[col] == 1 or col == 0 else facade_top[col - 1]
 		facade_top[col] = minf(facade_top[col], ground[col] - 2.0 * tile)
-		var here := theme.zone_at(col * PANEL_TILES) if theme != null else null
-		if here != null and not here.facade_floors.is_empty():
-			var building := col / 2 if not _varied(here) else group_of[col]
-			var count := clampi(here.facade_floors[building % here.facade_floors.size()], 1, 12)
-			facade_top[col] = ground[col] - FacadeData.GROUND_HEIGHT - FacadeData.CAP_HEIGHT - FacadeData.BODY_HEIGHT * count
 	for col in columns:
 		var zone := theme.zone_at(col * PANEL_TILES) if theme != null else null
 		var left := col * panel
@@ -155,16 +150,6 @@ static func _opaque_wall_rect(part: Dictionary) -> Rect2:
 	rect.position.y += rect.size.y * fraction
 	rect.size.y *= 1.0 - fraction
 	return rect
-
-
-## 世界 x 處那棟樓的屋頂線（世界 y）；室內、沒有立面或地圖外回傳 INF。
-func roof_at(x: float) -> float:
-	var col := floori(x / FacadeData.MODULE_WIDTH)
-	var top := INF
-	if col >= 0 and col < modules.size():
-		for part: Dictionary in modules[col]:
-			top = minf(top, (part["rect"] as Rect2).position.y)
-	return top
 
 
 func covers(rect: Rect2) -> bool:

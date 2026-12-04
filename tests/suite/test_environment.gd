@@ -1322,13 +1322,13 @@ func _test_lamp_fixtures() -> void:
 	check(powered._glow.visible, "復電後燈具的發光部位恢復")
 	powered.queue_free()
 	LightKit.lamp_power = previous_power
-	# 每份光影設定的燈風格只用存在的款式；成排的路燈可以整區同一款（BG-114：重複的東西要成套）。
+	# 每份光影設定的燈風格只用存在的款式。
 	for file in DirAccess.get_files_at("res://data/lighting"):
 		if file.ends_with(".tres"):
 			var profile := load("res://data/lighting/" + file) as LightingProfile
 			if profile != null and profile.lamp_style != null:
-				check(profile.lamp_style.validate().is_empty() and not profile.lamp_style.fixtures.is_empty(),
-						"%s 的燈風格寫了燈具而且都存在" % file)
+				check(profile.lamp_style.validate().is_empty() and profile.lamp_style.fixtures.size() >= 2,
+						"%s 的燈風格至少兩款燈具而且都存在" % file)
 	# 第一章每一區：每一盞燈都有燈具與支撐；有兩盞以上的區域至少兩款。
 	for file in DirAccess.get_files_at("res://data/levels"):
 		if not file.begins_with("ch1_") or not file.ends_with(".tres"):
@@ -1364,9 +1364,7 @@ func _test_lamp_fixtures() -> void:
 			var lamp_shaft := lamp._shaft
 			soft = soft and (lamp_shaft == null or not lamp_shaft.crisp)
 		check(loose.is_empty(), "%s 的每一盞燈都有燈具與支撐（共 %d 盞；沒有的在 %s）" % [file, lamps, ", ".join(loose)])
-		# 光影設定只列一款的區域是刻意整條街同一種路燈（BG-114），其他區至少兩款。
-		var one_set := (load("res://data/levels/" + file) as LevelData).lighting_zones.all(func(zone: LightingZone) -> bool: return zone.profile.lamp_style == null or zone.profile.lamp_style.fixtures.size() == 1)
-		check(lamps < 2 or kinds.size() >= 2 or one_set, "%s 的燈至少兩款（%d 盞、%d 款）" % [file, lamps, kinds.size()])
+		check(lamps < 2 or kinds.size() >= 2, "%s 的燈至少兩款（%d 盞、%d 款）" % [file, lamps, kinds.size()])
 		check(tallest <= Level.LAMP_POLE_MAX, "%s 的燈桿不超過 %d 像素（最高 %d）" % [file, int(Level.LAMP_POLE_MAX), int(tallest)])
 		check(soft, "%s 場景燈的光錐是柔邊" % file)
 		check(obscured.is_empty(), "%s 的亮燈不在關閉閘門的遮光體內：%s" % [file, ", ".join(obscured)])
@@ -2171,7 +2169,7 @@ func _test_texture_release() -> void:
 			drawn += 1
 			if wall._held[path].get_width() <= 0:
 				missing += 1
-	check(not walls.is_empty() and drawn >= 12 and missing == 0, "釋放之後背牆的 %d 張貼圖都還在（不見 %d 張）" % [drawn, missing])
+	check(not walls.is_empty() and drawn > 20 and missing == 0, "釋放之後背牆的 %d 張貼圖都還在（不見 %d 張）" % [drawn, missing])
 	await end_level(level)
 	# 角色零件不在範圍裡：只放環境貼圖。
 	var part := "res://art/characters/rin/parts/head.png"
