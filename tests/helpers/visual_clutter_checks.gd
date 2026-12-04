@@ -6,11 +6,12 @@ const LIMITS := "res://data/environment/clutter_limits.json"
 const LEVEL := "res://data/levels/%s.tres"
 const THEME := "res://data/environment/themes/%s.tres"
 const OLD_FACADES: Array[String] = ["res://data/environment/facades/shopfront.tres", "res://data/environment/facades/apartment.tres"]
+const OLD_SKYLINE := "res://art/environment/backdrop/far_skyline.webp"
 const PANEL := BackWallGeometry.PANEL_TILES
 ## 一扇亮窗在縮到 THUMB 寬的發光圖上至少幾個像素；亮到多少才算亮；多鮮豔才算重點色。
 const THUMB := 48
 const MIN_PIXELS := 6
-const LIT := 0.22
+const LIT := 0.14
 const VIVID := 0.22
 
 static var _lights: Dictionary = {}
@@ -35,11 +36,39 @@ static func run(suite: TestSuite) -> void:
 			zone.facades = coloured
 		var broken := _area_problems(data, layout, old, limits["areas"][id], screen)
 		suite.check(broken.size() > 0, "putting the rows of coloured lit windows back into %s fails the check" % id)
+		if not data.environment.backdrop.is_empty():
+			var skyline := data.environment.duplicate() as EnvironmentTheme
+			var layer := data.environment.backdrop[0].duplicate() as BackdropLayer
+			layer.texture = OLD_SKYLINE
+			skyline.backdrop = [layer] as Array[BackdropLayer]
+			suite.check(_area_problems(data, layout, skyline, limits["areas"][id], screen).size() > 0, "putting the skyline full of lit windows back behind %s fails the check" % id)
 	_lights.clear()
 
 
 static func _area_problems(data: LevelData, layout: LevelLayout, theme: EnvironmentTheme, limit: Dictionary, screen: int) -> PackedStringArray:
 	var problems := PackedStringArray()
+	for window in count_windows(data, layout, theme, screen):
+		var where := "columns %d-%d" % [window["from"], window["to"]]
+		if window["lit"] > int(limit["lit_per_screen"]):
+			problems.append("%s have %d lit windows, at most %d" % [where, window["lit"], limit["lit_per_screen"]])
+		if window["hues"] > int(limit["facade_hues"]):
+			problems.append("%s have lit windows in %d colours, at most %d" % [where, window["hues"], limit["facade_hues"]])
+		if window["quiet"] < int(limit["quiet_tiles"]):
+			problems.append("%s have no calm stretch of %d tiles (longest %d)" % [where, limit["quiet_tiles"], window["quiet"]])
+		if window["fronts"] > int(limit["foreground_per_screen"]):
+			problems.append("%s have %d foreground pieces, at most %d" % [where, window["fronts"], limit["foreground_per_screen"]])
+		if window["moving"] > int(limit["moving_per_screen"]):
+			problems.append("%s have %d props moving on their own, at most %d" % [where, window["moving"], limit["moving_per_screen"]])
+	for layer in theme.backdrop:
+		var lights := _lights_in(layer.glow_path())
+		if int(lights["count"]) > int(limit["backdrop_lights"]) or (lights["hues"] as Dictionary).size() > int(limit["facade_hues"]):
+			problems.append("%s has %d lights in %d colours" % [layer.texture.get_file(), lights["count"], (lights["hues"] as Dictionary).size()])
+	return problems
+
+
+## 逐個畫面寬數：亮窗、亮窗的顏色、最長的安靜區（格）、近前景、自己會動的擺設。盤點與檢查用同一個算法。
+static func count_windows(data: LevelData, layout: LevelLayout, theme: EnvironmentTheme, screen: int) -> Array[Dictionary]:
+	var windows: Array[Dictionary] = []
 	var walls := BackWallGeometry.new()
 	walls.setup(layout, hash(data.id), theme)
 	var props := data.load_props()
@@ -78,26 +107,12 @@ static func _area_problems(data: LevelData, layout: LevelLayout, theme: Environm
 				var empty := here == 0 and not occupied.any(func(span: Vector2i) -> bool: return span.x <= x and span.y > x)
 				run = run + 1 if empty else 0
 				quiet = maxi(quiet, run)
-		var where := "columns %d-%d" % [from, to]
-		if lit > int(limit["lit_per_screen"]):
-			problems.append("%s have %d lit windows, at most %d" % [where, lit, limit["lit_per_screen"]])
-		if hues.size() > int(limit["facade_hues"]):
-			problems.append("%s have lit windows in %d colours, at most %d" % [where, hues.size(), limit["facade_hues"]])
-		if quiet < int(limit["quiet_tiles"]):
-			problems.append("%s have no calm stretch of %d tiles (longest %d)" % [where, limit["quiet_tiles"], quiet])
-		var fronts := near.filter(func(item: Dictionary) -> bool: return _front_x(item) >= from * layout.tile_size and _front_x(item) < to * layout.tile_size).size()
-		if fronts > int(limit["foreground_per_screen"]):
-			problems.append("%s have %d foreground pieces, at most %d" % [where, fronts, limit["foreground_per_screen"]])
 		var alive := 0
 		for x in moving:
 			alive += 1 if x >= from and x < to else 0
-		if alive > int(limit["moving_per_screen"]):
-			problems.append("%s have %d props moving on their own, at most %d" % [where, alive, limit["moving_per_screen"]])
-	for layer in theme.backdrop:
-		var lights := _lights_in(layer.glow_path())
-		if int(lights["count"]) > int(limit["backdrop_lights"]) or (lights["hues"] as Dictionary).size() > int(limit["facade_hues"]):
-			problems.append("%s has %d lights in %d colours" % [layer.texture.get_file(), lights["count"], (lights["hues"] as Dictionary).size()])
-	return problems
+		windows.append({"from": from, "to": to, "lit": lit, "hues": hues.size(), "quiet": quiet, "moving": alive,
+				"fronts": near.filter(func(item: Dictionary) -> bool: return _front_x(item) >= from * layout.tile_size and _front_x(item) < to * layout.tile_size).size()})
+	return windows
 
 
 static func _front_x(item: Dictionary) -> float:
