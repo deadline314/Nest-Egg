@@ -3277,15 +3277,10 @@
      "id": "ch4_pawnshop_return",
      "pos": [
       312,
-      293.0
+      292.8
      ],
-     "zoom": 0.88,
-     "fade": 1.2,
-     "props": {
-      "copied_ledger": {
-       "visible": false
-      }
-     }
+     "zoom": 0.9,
+     "fade": 1.2
     },
     {
      "do": "letterbox",
@@ -3297,57 +3292,297 @@
      "id": "old_k",
      "kind": "old_k",
      "pos": [
-      364,
+      346,
       348
      ],
      "facing": -1,
-     "scale": 2.05,
-     "weapon": ""
+     "scale": 3.6,
+     "weapon": "",
+     "layer": 0,
+     "fidget": false
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "back",
+     "to": [
+      32,
+      14
+     ],
+     "time": 0,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      64,
+      39
+     ],
+     "space": "prop",
+     "prop": "blank_tag"
+    },
+    {
+     "do": "prop_hold",
+     "id": "blank_tag",
+     "actor": "old_k",
+     "hand": "back",
+     "point": [
+      32,
+      14
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "front",
+     "to": [
+      318,
+      229
+     ],
+     "time": 0.42,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      64,
+      39
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "front",
+     "to": [
+      316,
+      235
+     ],
+     "time": 0.42,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      64,
+      39
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "front",
+     "to": [
+      318,
+      229
+     ],
+     "time": 0.42,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      64,
+      39
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "front",
+     "to": [
+      316,
+      235
+     ],
+     "time": 0.42,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      64,
+      39
+     ]
+    },
+    {
+     "do": "sfx",
+     "id": "door_wood_open",
+     "volume": -12
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "prop_move",
+     "id": "copied_ledger",
+     "to": [
+      695,
+      238
+     ],
+     "time": 0
     },
     {
      "do": "actor",
      "id": "rin",
      "kind": "rin",
      "pos": [
-      185,
+      715,
       348
      ],
-     "facing": 1,
-     "scale": 2.05,
-     "weapon": ""
+     "facing": -1,
+     "scale": 3.4,
+     "weapon": "",
+     "layer": 2,
+     "fidget": false
     },
     {
-     "do": "wait",
-     "time": 0.65
+     "do": "prop_visible",
+     "id": "copied_ledger",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      44,
+      14
+     ],
+     "time": 0,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      73,
+      40
+     ],
+     "space": "prop",
+     "prop": "copied_ledger"
+    },
+    {
+     "do": "prop_hold",
+     "id": "copied_ledger",
+     "actor": "rin",
+     "hand": "back",
+     "point": [
+      44,
+      14
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      -20,
+      -130
+     ],
+     "time": 0,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      73,
+      40
+     ],
+     "space": "actor"
     },
     {
      "do": "move",
      "id": "rin",
      "to": [
-      249,
+      406,
       348
      ],
-     "time": 1.52,
-     "wait": true
+     "time": 2.3
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "front",
+     "release": true,
+     "time": 0.15,
+     "wait": false
+    },
+    {
+     "do": "face",
+     "id": "old_k",
+     "dir": 1
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "back",
+     "to": [
+      350,
+      228
+     ],
+     "time": 0.2,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      64,
+      39
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "back",
+     "to": [
+      340,
+      246
+     ],
+     "time": 0.35,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      64,
+      39
+     ]
+    },
+    {
+     "do": "prop_release",
+     "id": "blank_tag"
+    },
+    {
+     "do": "prop",
+     "id": "blank_tag",
+     "state": "flat"
+    },
+    {
+     "do": "prop_move",
+     "id": "blank_tag",
+     "to": [
+      346,
+      265
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "back",
+     "release": true,
+     "time": 0.3,
+     "wait": false
     },
     {
      "do": "move",
      "id": "old_k",
      "to": [
-      402,
+      250,
       348
      ],
-     "time": 0.78,
+     "time": 0.9,
      "wait": true
     },
     {
      "do": "face",
      "id": "old_k",
-     "dir": -1
+     "dir": 1
     },
     {
      "do": "wait",
-     "time": 0.65
+     "time": 0.6
     },
     {
      "do": "say",
@@ -3358,40 +3593,72 @@
     },
     {
      "do": "wait",
-     "time": 0.55
+     "time": 2.4
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      372,
+      348
+     ],
+     "time": 0.5,
+     "wait": true
     },
     {
      "do": "reach",
      "id": "rin",
      "hand": "back",
-     "space": "prop",
-     "prop": "copied_ledger",
      "to": [
-      47,
-      14
+      351,
+      245
      ],
-     "time": 0.34
+     "time": 0.5,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      73,
+      40
+     ]
     },
     {
-     "do": "prop_visible",
+     "do": "prop_release",
+     "id": "copied_ledger"
+    },
+    {
+     "do": "prop",
      "id": "copied_ledger",
-     "visible": true
+     "state": "flat"
     },
     {
      "do": "prop_move",
      "id": "copied_ledger",
      "to": [
-      263,
-      278
+      351,
+      265
      ],
-     "time": 0.48
+     "time": 0
+    },
+    {
+     "do": "prop_move",
+     "id": "blank_tag",
+     "to": [
+      347,
+      262
+     ],
+     "time": 0.12
     },
     {
      "do": "reach",
      "id": "rin",
      "hand": "back",
      "release": true,
-     "time": 0.24
+     "time": 0.3,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.5
     },
     {
      "do": "say",
@@ -3402,7 +3669,72 @@
     },
     {
      "do": "wait",
-     "time": 1.9
+     "time": 1.0
+    },
+    {
+     "do": "camera",
+     "pos": [
+      330,
+      290.2
+     ],
+     "zoom": 0.86,
+     "time": 2.6
+    },
+    {
+     "do": "move",
+     "id": "old_k",
+     "to": [
+      578,
+      348
+     ],
+     "time": 2.6,
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "old_k",
+     "dir": -1
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "front",
+     "to": [
+      530,
+      152
+     ],
+     "time": 0.7,
+     "wait": true,
+     "angle": 3.9,
+     "contact": [
+      64,
+      39
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 1.4
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "front",
+     "release": true,
+     "time": 0.8,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 1.2
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 1.0
     }
    ],
    "pose_policy": "supported",

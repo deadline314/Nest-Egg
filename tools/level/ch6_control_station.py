@@ -35,10 +35,10 @@ def write_stage(root: Path):
         dict(kind="rect", rect=[0, 304, 640, 72], color="#111d2a"),
         sprite("monitor_wall", [50, 29], .54, id="noisy_display", modulate="#6f607c"),
         sprite("monitor_wall", [50, 29], .54, id="clear_display", modulate="#b7d4df", visible=False),
-        sprite("relay_map_display", [401, 38], .34, id="relay_dim", modulate="#526575"),
-        sprite("relay_map_display", [401, 38], .34, id="relay_active", modulate="#bfdbe6", visible=False),
+        sprite("relay_map_display", [394, 48], .34, id="relay_dim", modulate="#526575"),
+        sprite("relay_map_display", [394, 48], .34, id="relay_active", modulate="#bfdbe6", visible=False),
         sprite("comm_console", [87, 188], .83, lighting="physical"),
-        sprite("sos_panel", [589, 95], .35, id="call_alarm", visible=False),
+        sprite("sos_panel", [596, 95], .35, id="call_alarm", visible=False),
     ]
     stage = {"camera": {"pos": [320, 180], "zoom": 1.0}, "floor": 335, "layers": layers}
     path = root / f"data/cutscene/stages/{STAGE}.json"
