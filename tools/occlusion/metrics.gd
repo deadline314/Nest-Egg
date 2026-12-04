@@ -37,7 +37,7 @@ static func measure(solo: Image, ids: Image, rect: Rect2i, actor_id: int) -> Dic
 				continue
 			var mark := int(b[i + 2])
 			var key := (mark << 8) | int(b[i])
-			if not (mark == IdPass.ACTOR_MARK or mark == IdPass.LAYER_MARK):
+			if mark != IdPass.ACTOR_MARK and not IdPass.is_layer(mark):
 				key = 0  # 讀不出是誰：沒登記的畫面
 			var entry: Dictionary = occluders.get(key, {})
 			if entry.is_empty():
@@ -294,9 +294,9 @@ static func judge_seam(ids: Image, result: Dictionary, rules: Dictionary) -> Arr
 	for y in range(area.position.y, area.end.y):
 		for x in range(area.position.x, area.end.x):
 			var i := (y * width + x) * 4
-			if b[i + 2] != IdPass.LAYER_MARK:
+			if not IdPass.is_layer(b[i + 2]):
 				continue
-			var key := (IdPass.LAYER_MARK << 8) | int(b[i])
+			var key := (int(b[i + 2]) << 8) | int(b[i])
 			var box: Array = boxes.get(key, [])
 			if box.is_empty():
 				boxes[key] = [x, y, x, y]

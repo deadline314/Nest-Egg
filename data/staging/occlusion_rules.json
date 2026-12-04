@@ -71,13 +71,6 @@
    "reason": "躲藏點的掩體本來就要擋住站在後面的人（玩法：躲在掩體後）；擋到頭仍算問題"
   },
   {
-   "occluder": "FloodPit",
-   "codes": [
-    "feet_cut"
-   ],
-   "reason": "站在積水裡：水面蓋住腳是在涉水，看得出腳在水裡；擋到小腿以上仍算問題"
-  },
-  {
    "occluder": "id=table_front",
    "codes": [
     "feet_cut",
@@ -261,6 +254,14 @@
    "reason": "NE-501：阿梨把陳女士的雨衣摺好、雨帽疊在上面放在自己膝上，蓋住的是大腿；手臂在雨衣上面、完整看得到。",
    "ticket": "NE-501",
    "fingerprint": "7ee33d2d1c81"
+  },
+  {
+   "scene": "ch2_t_s13_cut",
+   "actor": "xiaowei",
+   "occluder": "id=family_exit_frame",
+   "reason": "NE-552：小薇穿過門口，量到的那一格正好在門框立柱後面。",
+   "ticket": "NE-552",
+   "fingerprint": "f5e0b545d24e"
   }
  ]
 }
