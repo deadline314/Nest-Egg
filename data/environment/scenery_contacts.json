@@ -4274,6 +4274,21 @@
       1.0
     ]
   },
+  "harbor_street__fish_cart_street": {
+    "spans": [
+      [
+        0.54104,
+        0.70149
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "harbor_street__parked_scooter": {
     "spans": [
       [

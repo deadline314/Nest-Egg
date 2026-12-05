@@ -36,15 +36,13 @@ void vertex() {
 	v_world = origin + VERTEX * size;
 }
 
-void fragment() {
-	vec3 light_sum = vec3(0.0);
-	float x = v_world.x;
+// x 這一點的濕地面高度；乾的（屋頂下、擋雨面下）回傳 -1e9。水面高於地面時以水面為準。
+float wet_surface(float x) {
 	float s = 1.0e9;
 	if (columns > 0) {
 		s = texelFetch(surfaces, ivec2(clamp(int(floor(x / column_width)), 0, columns - 1), 0), 0).r;
 	}
 	bool wet = s > -1.0;
-	// 水面高於地面時以水面為準；擋雨面底下是乾的。
 	for (int i = 0; i < 16; i++) {
 		if (i >= stop_count) {
 			break;
@@ -59,6 +57,44 @@ void fragment() {
 			}
 		}
 	}
+	return wet ? s : -1.0e9;
+}
+
+// 濕的一段到了乾的地方或高低差就淡出（EDGE 像素），不在欄的邊上一刀切：先粗找最近的邊，再二分逼近到半像素，淡出才是連續的。
+const float EDGE = 24.0;
+bool edge_within(float x, float s, float d) {
+	return abs(wet_surface(x - d) - s) > 1.5 || abs(wet_surface(x + d) - s) > 1.5;
+}
+float edge_fade(float x, float s) {
+	float hi = EDGE;
+	bool found = false;
+	for (int k = 1; k <= 4; k++) {
+		hi = EDGE * float(k) / 4.0;
+		if (edge_within(x, s, hi)) {
+			found = true;
+			break;
+		}
+	}
+	if (!found) {
+		return 1.0;
+	}
+	float lo = hi - EDGE / 4.0;
+	for (int j = 0; j < 4; j++) {
+		float mid = (lo + hi) * 0.5;
+		if (edge_within(x, s, mid)) {
+			hi = mid;
+		} else {
+			lo = mid;
+		}
+	}
+	return smoothstep(0.0, EDGE, (lo + hi) * 0.5);
+}
+
+void fragment() {
+	vec3 light_sum = vec3(0.0);
+	float x = v_world.x;
+	float s = wet_surface(x);
+	bool wet = s > -1.0e8;
 	float d = v_world.y - s;
 	if (!wet || d < 0.0 || d > band) {
 		COLOR = vec4(0.0);
@@ -97,6 +133,6 @@ void fragment() {
 			float grey = dot(mirrored, vec3(0.2126, 0.7152, 0.0722));
 			light_sum += mix(vec3(grey), mirrored, 0.7) * reflect_strength * fade;
 		}
-		COLOR = vec4(light_sum * wetness, 1.0);
+		COLOR = vec4(light_sum * wetness * edge_fade(x, s), 1.0);
 	}
 }

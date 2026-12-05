@@ -6,7 +6,8 @@ Reads assets_src/pipeline/facades.json and paints every module with cel_facade.p
 hard two-tone shadows, chamfered octagon windows; no external art needed). A module is one of
   ground: storefront / garage / door (64 x 40 logical px)   body: standard floor (64 x 32)   cap: roof edge with clutter (64 x 8)
 and is written as art/environment/facades/<id>_g<i>|_b<i>|_cap<i>.png with _n.png (normals, from the painted heights) and _glow.png
-(window light, LEDs, beacons) at texture_scale pixels per logical px. Then data/environment/facades/<id>.tres gets its ground /
+(window light, LEDs, beacons) at texture_scale pixels per logical px (normals and glow at map_scale when the facade or
+variant sets it). Then data/environment/facades/<id>.tres gets its ground /
 body / cap arrays rewritten, so the number of variants is whatever the JSON lists.
 
 facades.json, per facade:
@@ -33,6 +34,8 @@ import re
 import sys
 import zlib
 from pathlib import Path
+
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cel_facade as cf  # noqa: E402
@@ -235,15 +238,20 @@ def write_module(e: dict, kind: str, i: int, first: int) -> list[str]:
     v = variant_spec(e, kind, e[kind][i])
     span = int(v.get("span", 1))
     names = [f"{e['id']}_{SUFFIX[kind]}{first + j}" for j in range(span)]
-    c = BUILDERS[kind](e, v, names[0], k)
+    # "seed": another variant's first module name, to paint the same picture (same stains and details) with different light.
+    c = BUILDERS[kind](e, v, str(v.get("seed", names[0])), k)
     images = list(c.finish(float(e.get("normal_strength", 4.0)), max(0.8, k * 0.2)))
     images[0] = grade_lib.grade_image(images[0], "facade")
     if kind == "body" and "lit" not in v["window"] and "items" not in v and not images[2].getbbox():
         raise ValueError(f"{names[0]}: no lit window")
     OUT.mkdir(parents=True, exist_ok=True)
     width = int(MODULE_W * k)
+    maps = float(v.get("map_scale", e.get("map_scale", k)))
     for j, name in enumerate(names):
         color, normal, glow = (im.crop((j * width, 0, (j + 1) * width, im.height)) for im in images)
+        if maps != k:  # 法線與窗光是柔和的光，用較低的解析度就夠（BG-124 顯示記憶體）
+            size = (round(color.width * maps / k), round(color.height * maps / k))
+            normal, glow = normal.resize(size, Image.BOX), glow.resize(size, Image.BOX)
         color.save(OUT / f"{name}.png", optimize=True)
         normal.save(OUT / f"{name}_n.png", optimize=True)
         glow_path = OUT / f"{name}_glow.png"

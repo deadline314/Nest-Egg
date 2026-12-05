@@ -325,6 +325,8 @@ func _resolve_surroundings() -> void:
 		left = left or terrain.is_solid_cell(Vector2i(top_cell.x - 1, top_cell.y + y))
 		right = right or terrain.is_solid_cell(Vector2i(top_cell.x + columns, top_cell.y + y))
 	_joins = {"ceiling": ceiling, "left": left, "right": right}
+	if data.own_color:
+		return
 	# 材質取牆旁邊的地形（貼著牆的那一側、或天花板），都沒有時取這一欄區段的材質。
 	var probe := world_center()
 	if left:

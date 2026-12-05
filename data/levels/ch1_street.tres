@@ -5,7 +5,7 @@
 [ext_resource type="Resource" path="res://data/throwables/fuel_barrel.tres" id="3_fuel_barrel"]
 [ext_resource type="Resource" path="res://data/throwables/pipe.tres" id="4_pipe"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="5_portal_data"]
-[ext_resource type="Resource" path="res://data/props/ch1_secret_wall.tres" id="6_ch1_secret_wall"]
+[ext_resource type="Resource" path="res://data/props/ch1_street_secret_wall.tres" id="6_ch1_street_secret_wall"]
 [ext_resource type="Resource" path="res://data/enemies/collector_brute.tres" id="7_collector_brute"]
 [ext_resource type="Resource" path="res://data/props/credits_small.tres" id="8_credits_small"]
 [ext_resource type="Resource" path="res://data/enemies/drone.tres" id="9_drone"]
@@ -130,7 +130,7 @@ legend = Dictionary[String, Resource]({
 "D": ExtResource("3_fuel_barrel"),
 "I": ExtResource("4_pipe"),
 "N": SubResource("Resource_0"),
-"X": ExtResource("6_ch1_secret_wall"),
+"X": ExtResource("6_ch1_street_secret_wall"),
 "b": ExtResource("7_collector_brute"),
 "c": ExtResource("8_credits_small"),
 "d": ExtResource("9_drone"),

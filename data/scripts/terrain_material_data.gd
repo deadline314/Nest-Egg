@@ -21,6 +21,8 @@ const TEXTURE_SCALE := 4
 @export var side_width: float = 6.0
 ## 頂端亮邊的顏色（自發光細線）；alpha 為 0 時沿用預設亮邊。
 @export var edge_color: Color = Color(0, 0, 0, 0)
+## 亮邊在這種材質的兩端漸變幾格（接到旁邊的亮邊，或在地形盡頭淡掉）；0 是直接切齊。
+@export var edge_fade: float = 0.0
 
 
 func effective_body_scale() -> float:
