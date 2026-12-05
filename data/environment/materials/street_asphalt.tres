@@ -11,4 +11,5 @@ display_name = "濕柏油路"
 body = "res://art/environment/materials/asphalt_body.png"
 top = "res://art/environment/materials/asphalt_top.png"
 side = "res://art/environment/materials/asphalt_side.png"
-edge_color = Color(0.94, 0.97, 1.0, 1.0)
+edge_color = Color(0.78, 0.72, 0.95, 0.8)
+edge_fade = 1.5

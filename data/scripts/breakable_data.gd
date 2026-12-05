@@ -23,6 +23,8 @@ enum Look {
 ## 大小（格）。以所在格的底邊中點為腳底。
 @export var size_tiles := Vector2i(2, 2)
 @export var color: Color = Color(0.45, 0.4, 0.34, 1.0)
+## 牆（WALL）不取旁邊地形的貼圖，照 color 砌塊：旁邊的地形被地面剖面蓋過時，地形貼圖和看得到的牆面對不上（BG-124）。
+@export var own_color := false
 @export_group("Story Sweep")
 ## An optional story scene lights the target. The committed flag removes the cover.
 @export var sweep_preview: StringName = &""

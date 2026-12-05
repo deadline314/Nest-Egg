@@ -43,6 +43,8 @@ const REDRAW_EVERY := 3
 const MIN_REDRAW_USEC := 8333
 ## 不會投影的子節點：接觸陰影、光錐、火花與介面元件不是「身體」。
 const SKIPPED_GROUP := &"no_wall_shadow"
+## 燈上有這個標記就不投牆上的影子（地圖逐盞關：裝在牆上、緊貼走道的燈，影子會離人很遠、放得很大）。
+const SKIP_LIGHT_META := &"no_wall_shadow"
 
 ## 暫停（對照與量測用）：不畫影子，輪廓圖也不更新。
 var suspended := false:
@@ -216,7 +218,7 @@ func _choose_lights(to_screen: Transform2D, screen: Vector2) -> void:
 	for group: StringName in [LightKit.SCENE_LIGHTS, LightKit.AIMED_LIGHTS]:
 		for node: Node in get_tree().get_nodes_in_group(group):
 			var light := node as PointLight2D
-			if light == null or not light.enabled or not light.is_visible_in_tree() or _chosen.has(light):
+			if light == null or not light.enabled or not light.is_visible_in_tree() or _chosen.has(light) or light.get_meta(SKIP_LIGHT_META, false):
 				continue
 			var reach := float(light.get_meta(LightKit.META_REACH, 0.0))
 			var radius := (reach if reach > 0.0 else light.texture_scale * LightKit.TEXTURE_SIZE * 0.5) * pixel_scale

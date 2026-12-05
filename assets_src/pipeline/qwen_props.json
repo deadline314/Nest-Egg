@@ -563,6 +563,7 @@
   {
    "id": "clothesline",
    "seed": 7,
+   "texture_scale": 4,
    "fit": "meters",
    "data": {
     "sway": 1.0,

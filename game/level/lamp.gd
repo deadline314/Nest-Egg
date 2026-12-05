@@ -95,6 +95,8 @@ var _glow: Sprite2D
 var _power_threshold := randf_range(0.1, 0.95)
 ## 劇情旗標（NE-462）：有寫時，這個旗標成立前燈是熄的，成立的那一刻亮起來（例如打電話時亭子裡的燈）。
 var lit_flag: StringName = &""
+## 這盞燈投不投牆上的影子（WallShadows）；地圖的 lamp_fixtures 可以逐盞關掉。
+var wall_shadow := true
 var _gate := 1.0
 var _pattern := PackedFloat32Array()
 var _pattern_offset := 0
@@ -258,6 +260,8 @@ func _ready() -> void:
 		_show_level(0.0)
 		return
 	_light = LightKit.create_point_light(light_color, light_radius, light_energy, true)
+	if not wall_shadow:
+		_light.set_meta(WallShadows.SKIP_LIGHT_META, true)
 	add_child(_light)
 	# 往四周發光的款式（光錐比例 0）沒有光錐，只留地面的反光。
 	var shaft_scale := float(_fixture.get("shaft", 1.0))

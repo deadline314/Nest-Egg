@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=54 format=3]
+[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=56 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/environment_theme.gd" id="1_environment_theme"]
 [ext_resource type="Script" path="res://data/scripts/env_zone.gd" id="2_env_zone"]
@@ -127,11 +127,19 @@ cap = PackedInt32Array(0)
 script = ExtResource("11_facade_building")
 from_tile = 36
 facade = ExtResource("16_street_market")
-ground = PackedInt32Array(0, 1, 2, 3)
-floors = Array[PackedInt32Array]([PackedInt32Array(2, 1, 1, 0)])
-cap = PackedInt32Array(0, 1, 2, 0)
+ground = PackedInt32Array(0, 1)
+floors = Array[PackedInt32Array]([PackedInt32Array(2, 1)])
+cap = PackedInt32Array(0, 1)
 
 [sub_resource type="Resource" id="Resource_14"]
+script = ExtResource("11_facade_building")
+from_tile = 44
+facade = ExtResource("16_street_market")
+ground = PackedInt32Array(6, 7)
+floors = Array[PackedInt32Array]([])
+cap = PackedInt32Array(2, 0)
+
+[sub_resource type="Resource" id="Resource_15"]
 script = ExtResource("11_facade_building")
 from_tile = 52
 facade = ExtResource("15_street_wall")
@@ -139,7 +147,7 @@ ground = PackedInt32Array(0)
 floors = Array[PackedInt32Array]([])
 cap = PackedInt32Array(0)
 
-[sub_resource type="Resource" id="Resource_15"]
+[sub_resource type="Resource" id="Resource_16"]
 script = ExtResource("11_facade_building")
 from_tile = 56
 facade = ExtResource("17_street_tower")
@@ -147,23 +155,23 @@ ground = PackedInt32Array(3, 4)
 floors = Array[PackedInt32Array]([PackedInt32Array(2, 4), PackedInt32Array(3, 1), PackedInt32Array(0, 4)])
 cap = PackedInt32Array(2, 0)
 
-[sub_resource type="Resource" id="Resource_16"]
+[sub_resource type="Resource" id="Resource_17"]
 script = ExtResource("11_facade_building")
 from_tile = 64
-facade = ExtResource("13_street_depot")
-ground = PackedInt32Array(0, 1)
+facade = ExtResource("14_street_flat")
+ground = PackedInt32Array(3, 0)
 floors = Array[PackedInt32Array]([])
 cap = PackedInt32Array(0, 1)
 
-[sub_resource type="Resource" id="Resource_17"]
+[sub_resource type="Resource" id="Resource_18"]
 script = ExtResource("11_facade_building")
 from_tile = 72
 facade = ExtResource("14_street_flat")
 ground = PackedInt32Array(3, 4, 0)
-floors = Array[PackedInt32Array]([PackedInt32Array(2, 1, 0)])
+floors = Array[PackedInt32Array]([PackedInt32Array(3, 1, 0)])
 cap = PackedInt32Array(1, 2, 0)
 
-[sub_resource type="Resource" id="Resource_18"]
+[sub_resource type="Resource" id="Resource_19"]
 script = ExtResource("11_facade_building")
 from_tile = 84
 facade = ExtResource("15_street_wall")
@@ -171,7 +179,7 @@ ground = PackedInt32Array(0)
 floors = Array[PackedInt32Array]([])
 cap = PackedInt32Array(0)
 
-[sub_resource type="Resource" id="Resource_19"]
+[sub_resource type="Resource" id="Resource_20"]
 script = ExtResource("11_facade_building")
 from_tile = 88
 facade = ExtResource("17_street_tower")
@@ -179,39 +187,39 @@ ground = PackedInt32Array(0, 1, 2)
 floors = Array[PackedInt32Array]([PackedInt32Array(0, 3, 4), PackedInt32Array(1, 2, 3), PackedInt32Array(4, 1, 0)])
 cap = PackedInt32Array(1, 0, 2)
 
-[sub_resource type="Resource" id="Resource_20"]
+[sub_resource type="Resource" id="Resource_21"]
 script = ExtResource("11_facade_building")
 from_tile = 100
-facade = ExtResource("13_street_depot")
-ground = PackedInt32Array(2, 2, 2)
+facade = ExtResource("14_street_flat")
+ground = PackedInt32Array(4, 4, 4)
 floors = Array[PackedInt32Array]([])
 cap = PackedInt32Array(1, 0, 1)
 
-[sub_resource type="Resource" id="Resource_21"]
+[sub_resource type="Resource" id="Resource_22"]
 script = ExtResource("11_facade_building")
 from_tile = 112
 facade = ExtResource("16_street_market")
 ground = PackedInt32Array(2, 3)
-floors = Array[PackedInt32Array]([PackedInt32Array(2, 1)])
+floors = Array[PackedInt32Array]([])
 cap = PackedInt32Array(2, 1)
 
-[sub_resource type="Resource" id="Resource_22"]
+[sub_resource type="Resource" id="Resource_23"]
 script = ExtResource("11_facade_building")
 from_tile = 120
 facade = ExtResource("17_street_tower")
 ground = PackedInt32Array(3, 4, 0)
-floors = Array[PackedInt32Array]([PackedInt32Array(2, 4, 3), PackedInt32Array(0, 1, 4)])
+floors = Array[PackedInt32Array]([PackedInt32Array(2, 4, 3), PackedInt32Array(1, 1, 4), PackedInt32Array(2, 3, 0), PackedInt32Array(4, 1, 2)])
 cap = PackedInt32Array(0, 1, 2)
 
-[sub_resource type="Resource" id="Resource_23"]
+[sub_resource type="Resource" id="Resource_24"]
 script = ExtResource("11_facade_building")
 from_tile = 132
-facade = ExtResource("13_street_depot")
-ground = PackedInt32Array(0, 1)
-floors = Array[PackedInt32Array]([])
-cap = PackedInt32Array(0, 1)
+facade = ExtResource("14_street_flat")
+ground = PackedInt32Array(0, 3)
+floors = Array[PackedInt32Array]([PackedInt32Array(0, 3)])
+cap = PackedInt32Array(2, 0)
 
-[sub_resource type="Resource" id="Resource_24"]
+[sub_resource type="Resource" id="Resource_25"]
 script = ExtResource("11_facade_building")
 from_tile = 140
 facade = ExtResource("15_street_wall")
@@ -219,15 +227,15 @@ ground = PackedInt32Array(0, 0)
 floors = Array[PackedInt32Array]([])
 cap = PackedInt32Array(0, 0)
 
-[sub_resource type="Resource" id="Resource_25"]
+[sub_resource type="Resource" id="Resource_26"]
 script = ExtResource("11_facade_building")
 from_tile = 148
 facade = ExtResource("18_street_dock")
 ground = PackedInt32Array(4, 2, 3)
-floors = Array[PackedInt32Array]([PackedInt32Array(0, 2, 1)])
+floors = Array[PackedInt32Array]([])
 cap = PackedInt32Array(0, 1, 0)
 
-[sub_resource type="Resource" id="Resource_26"]
+[sub_resource type="Resource" id="Resource_27"]
 script = ExtResource("11_facade_building")
 from_tile = 160
 facade = ExtResource("17_street_tower")
@@ -235,7 +243,7 @@ ground = PackedInt32Array(3, 4)
 floors = Array[PackedInt32Array]([PackedInt32Array(3, 1), PackedInt32Array(4, 0)])
 cap = PackedInt32Array(1, 2)
 
-[sub_resource type="Resource" id="Resource_27"]
+[sub_resource type="Resource" id="Resource_28"]
 script = ExtResource("11_facade_building")
 from_tile = 168
 facade = ExtResource("15_street_wall")
@@ -243,15 +251,15 @@ ground = PackedInt32Array(0)
 floors = Array[PackedInt32Array]([])
 cap = PackedInt32Array(0)
 
-[sub_resource type="Resource" id="Resource_28"]
+[sub_resource type="Resource" id="Resource_29"]
 script = ExtResource("11_facade_building")
 from_tile = 172
-facade = ExtResource("13_street_depot")
-ground = PackedInt32Array(2, 0, 1)
+facade = ExtResource("14_street_flat")
+ground = PackedInt32Array(4, 4, 3)
 floors = Array[PackedInt32Array]([])
 cap = PackedInt32Array(1, 0, 1)
 
-[sub_resource type="Resource" id="Resource_29"]
+[sub_resource type="Resource" id="Resource_30"]
 script = ExtResource("11_facade_building")
 from_tile = 184
 facade = ExtResource("15_street_wall")
@@ -259,15 +267,23 @@ ground = PackedInt32Array(0)
 floors = Array[PackedInt32Array]([])
 cap = PackedInt32Array(0)
 
-[sub_resource type="Resource" id="Resource_30"]
+[sub_resource type="Resource" id="Resource_31"]
 script = ExtResource("11_facade_building")
 from_tile = 188
 facade = ExtResource("18_street_dock")
-ground = PackedInt32Array(2, 0, 1, 4, 4)
-floors = Array[PackedInt32Array]([PackedInt32Array(1, 2, 2, 1, 0), PackedInt32Array(1, 0, 1, 0, 1)])
-cap = PackedInt32Array(0, 1, 0, 0, 1)
+ground = PackedInt32Array(2, 0, 1)
+floors = Array[PackedInt32Array]([])
+cap = PackedInt32Array(0, 1, 0)
 
-[sub_resource type="Resource" id="Resource_31"]
+[sub_resource type="Resource" id="Resource_32"]
+script = ExtResource("11_facade_building")
+from_tile = 200
+facade = ExtResource("18_street_dock")
+ground = PackedInt32Array(4, 4)
+floors = Array[PackedInt32Array]([PackedInt32Array(2, 1)])
+cap = PackedInt32Array(0, 1)
+
+[sub_resource type="Resource" id="Resource_33"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/far_skyline.webp"
 tint = Color(1.3, 1.3, 1.4, 1)
@@ -276,7 +292,7 @@ scroll_scale = 0.12
 bottom_y = 300.0
 source_width = 2560
 
-[sub_resource type="Resource" id="Resource_32"]
+[sub_resource type="Resource" id="Resource_34"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/mid_buildings.webp"
 tint = Color(1.3, 1.3, 1.4, 1)
@@ -285,14 +301,14 @@ scroll_scale = 0.26
 bottom_y = 320.0
 source_width = 2560
 
-[sub_resource type="Resource" id="Resource_33"]
+[sub_resource type="Resource" id="Resource_35"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/near_foreground.png"
 scroll_scale = 0.5
 bottom_y = 360.0
 source_width = 1280
 
-[sub_resource type="Resource" id="Resource_34"]
+[sub_resource type="Resource" id="Resource_36"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/sky_storm.webp"
 scroll_scale = 0.03
@@ -305,8 +321,8 @@ drift = -3.0
 [resource]
 script = ExtResource("1_environment_theme")
 zones = Array[ExtResource("2_env_zone")]([SubResource("Resource_0"), SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4"), SubResource("Resource_5"), SubResource("Resource_6"), SubResource("Resource_7"), SubResource("Resource_8")])
-backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_31"), SubResource("Resource_32"), SubResource("Resource_33")])
-sky = SubResource("Resource_34")
+backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_33"), SubResource("Resource_34"), SubResource("Resource_35")])
+sky = SubResource("Resource_36")
 extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/harbor_street", "res://data/environment/scene_props/neon_market", "res://data/environment/scene_props/night_harbor", "res://data/environment/scene_props/pawnshop_front")
-buildings = Array[ExtResource("11_facade_building")]([SubResource("Resource_9"), SubResource("Resource_10"), SubResource("Resource_11"), SubResource("Resource_12"), SubResource("Resource_13"), SubResource("Resource_14"), SubResource("Resource_15"), SubResource("Resource_16"), SubResource("Resource_17"), SubResource("Resource_18"), SubResource("Resource_19"), SubResource("Resource_20"), SubResource("Resource_21"), SubResource("Resource_22"), SubResource("Resource_23"), SubResource("Resource_24"), SubResource("Resource_25"), SubResource("Resource_26"), SubResource("Resource_27"), SubResource("Resource_28"), SubResource("Resource_29"), SubResource("Resource_30")])
+buildings = Array[ExtResource("11_facade_building")]([SubResource("Resource_9"), SubResource("Resource_10"), SubResource("Resource_11"), SubResource("Resource_12"), SubResource("Resource_13"), SubResource("Resource_14"), SubResource("Resource_15"), SubResource("Resource_16"), SubResource("Resource_17"), SubResource("Resource_18"), SubResource("Resource_19"), SubResource("Resource_20"), SubResource("Resource_21"), SubResource("Resource_22"), SubResource("Resource_23"), SubResource("Resource_24"), SubResource("Resource_25"), SubResource("Resource_26"), SubResource("Resource_27"), SubResource("Resource_28"), SubResource("Resource_29"), SubResource("Resource_30"), SubResource("Resource_31"), SubResource("Resource_32")])
 clear_fronts = Array[Vector2i]([Vector2i(37, 43), Vector2i(91, 108), Vector2i(110, 119)])

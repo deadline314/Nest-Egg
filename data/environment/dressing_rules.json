@@ -374,7 +374,11 @@
   "street": {
    "neon_market__debt_desk": "收帳人在路障擺的收帳桌（第一章街道）",
    "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
-   "pawnshop_front__pawn_sign_street": "當舖門楣上方的招牌"
+   "pawnshop_front__pawn_sign_street": "當舖門楣上方的招牌",
+   "pawnshop_front__hanging_bulb": "小店門口吊著的燈泡（第一章街道）",
+   "cables_hang": "倉庫門燈的電線，雨裡會晃（第一章街道碼頭）",
+   "clothesline": "高台公寓門外住戶晾的衣服（第一章街道）",
+   "harbor_street__pole_wire_knot": "低街盡頭的電線桿（第一章街道）"
   },
   "plaza": {
    "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
@@ -492,6 +496,7 @@
   "broadcast_outside__studio_door": "door",
   "broadcast_roof__generator_unit": "appliance",
   "broadcast_roof__roof_railing": "barrier",
+  "cables_hang": "hanging",
   "ch2_medic_transport__stretcher": "bed",
   "ch2_medic_transport__loader_body": "machine",
   "ch2_medic_transport__vent_window": "wall_decor",
@@ -514,6 +519,7 @@
   "clinic__report_cabinet": "tall_storage",
   "clinic__waiting_chairs": "seat",
   "clinic__water_dispenser": "appliance",
+  "clothesline": "hanging",
   "common__ac_service_hatch": "wall_decor",
   "common__chipped_bowl": "small_item",
   "common__lost_and_found_box": "small_item",
@@ -576,7 +582,9 @@
   "harbor_plaza__plaza_screen": "screen",
   "harbor_plaza__queue_barriers": "barrier",
   "harbor_street__fish_cart": "vehicle",
+  "harbor_street__fish_cart_street": "vehicle",
   "harbor_street__chained_stall": "structure",
+  "pawnshop_front__hanging_bulb": "hanging",
   "rooftop__clothesline": "structure",
   "night_harbor__buoy_lamp": "floor_item",
   "harbor_street__parked_scooter": "vehicle",

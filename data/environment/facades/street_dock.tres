@@ -14,4 +14,4 @@ body_height = 72.0
 cap_height = 24.0
 below = PackedStringArray("res://art/environment/facades/street_dock_b1.png")
 lights = {"street_dock_g2": Vector3(32, 40, 1)}
-light_color = Color(1, 0.82, 0.55, 1)
+light_color = Color(1, 0.62, 0.75, 1)

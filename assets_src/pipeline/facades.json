@@ -1428,7 +1428,9 @@
    ],
    "below": [
     1
-   ]
+   ],
+   "texture_scale": 4,
+   "map_scale": 2
   },
   {
    "id": "street_flat",
@@ -1514,10 +1516,12 @@
        "t": "pipe",
        "x": 2
       }
-     ]
+     ],
+     "map_scale": 1
     },
     {
-     "items": []
+     "items": [],
+     "map_scale": 1
     }
    ],
    "body": [
@@ -1572,6 +1576,18 @@
        "inside": "plant"
       }
      ]
+    },
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 18,
+       "w": 18,
+       "h": 30,
+       "y": 12,
+       "lit": 1
+      }
+     ]
     }
    ],
    "cap": [
@@ -1598,7 +1614,8 @@
       }
      ]
     }
-   ]
+   ],
+   "texture_scale": 4
   },
   {
    "id": "street_shop",
@@ -1752,7 +1769,9 @@
       }
      ]
     }
-   ]
+   ],
+   "texture_scale": 4,
+   "map_scale": 2
   },
   {
    "id": "street_wall",
@@ -1760,8 +1779,8 @@
    "light_colors": [
     [
      1.0,
-     0.9,
-     0.65
+     0.62,
+     0.75
     ]
    ],
    "heights": {
@@ -1770,14 +1789,14 @@
     "cap": 24
    },
    "pal": {
-    "base": "#2a2c37",
-    "light": "#4a4e5f",
-    "dark": "#161822",
-    "mortar": "#0f1218",
+    "base": "#30263b",
+    "light": "#4e4063",
+    "dark": "#1b1524",
+    "mortar": "#130f19",
     "tones": [
-     "#2a2c37",
-     "#30323d",
-     "#262932"
+     "#30263b",
+     "#342a40",
+     "#2c2337"
     ],
     "frame": "#242935",
     "frame_light": "#51586d",
@@ -1810,7 +1829,9 @@
      "parapet": 6,
      "clutter": []
     }
-   ]
+   ],
+   "texture_scale": 4,
+   "map_scale": 1
   },
   {
    "id": "street_market",
@@ -1818,8 +1839,8 @@
    "light_colors": [
     [
      1.0,
-     0.72,
-     0.42
+     0.56,
+     0.68
     ]
    ],
    "heights": {
@@ -1828,12 +1849,12 @@
     "cap": 24
    },
    "pal": {
-    "base": "#273846",
-    "light": "#435a6d",
-    "dark": "#141f28",
-    "mortar": "#0e151c",
+    "base": "#3b2b45",
+    "light": "#5a4468",
+    "dark": "#21182a",
+    "mortar": "#18111f",
     "tones": [
-     "#273846"
+     "#3b2b45"
     ],
     "frame": "#303c4d",
     "frame_light": "#6b7994",
@@ -1891,7 +1912,7 @@
        "h": 40,
        "sill": 22,
        "lit": 1,
-       "gain": 0.8,
+       "gain": 0.55,
        "cloth": "#7a3a2c"
       }
      ]
@@ -1908,6 +1929,22 @@
     },
     {
      "items": []
+    },
+    {
+     "span": 2,
+     "items": [
+      {
+       "t": "counter",
+       "cx": 64,
+       "w": 104,
+       "h": 40,
+       "sill": 22,
+       "lit": 1,
+       "gain": 0.7,
+       "cloth": "#7a3a2c"
+      }
+     ],
+     "seed": "street_market_g2"
     }
    ],
    "body": [
@@ -1937,8 +1974,7 @@
        "w": 20,
        "h": 30,
        "y": 12,
-       "lit": 1,
-       "inside": "plant"
+       "lit": 1
       },
       {
        "t": "window",
@@ -1990,16 +2026,18 @@
       }
      ]
     }
-   ]
+   ],
+   "texture_scale": 4,
+   "map_scale": 1
   },
   {
    "id": "street_tower",
    "light_chance": 0,
    "light_colors": [
     [
+     1.0,
      0.5,
-     0.82,
-     1.0
+     0.66
     ]
    ],
    "heights": {
@@ -2008,14 +2046,14 @@
     "cap": 24
    },
    "pal": {
-    "base": "#2a2c37",
-    "light": "#4a4e5f",
-    "dark": "#161822",
-    "mortar": "#0f1218",
+    "base": "#342940",
+    "light": "#54456a",
+    "dark": "#1d1727",
+    "mortar": "#15101c",
     "tones": [
-     "#2a2c37",
-     "#30323d",
-     "#262932"
+     "#342940",
+     "#392c45",
+     "#30263b"
     ],
     "frame": "#242935",
     "frame_light": "#51586d",
@@ -2097,7 +2135,8 @@
        "w": 30,
        "h": 30,
        "y": 12,
-       "lit": 1
+       "lit": 1,
+       "gain": 0.85
       },
       {
        "t": "cage",
@@ -2156,7 +2195,8 @@
        "h": 30,
        "y": 12,
        "lit": 1,
-       "inside": "person"
+       "inside": "person",
+       "gain": 0.85
       }
      ]
     },
@@ -2189,7 +2229,9 @@
       }
      ]
     }
-   ]
+   ],
+   "texture_scale": 4,
+   "map_scale": 1
   },
   {
    "id": "street_dock",
@@ -2197,8 +2239,8 @@
    "light_colors": [
     [
      1.0,
-     0.82,
-     0.55
+     0.62,
+     0.75
     ]
    ],
    "heights": {
@@ -2207,14 +2249,14 @@
     "cap": 24
    },
    "pal": {
-    "base": "#272c36",
-    "light": "#454c5b",
-    "dark": "#161822",
-    "mortar": "#0f1218",
+    "base": "#352a41",
+    "light": "#55466b",
+    "dark": "#1e1728",
+    "mortar": "#16101d",
     "tones": [
-     "#272c36",
-     "#2d323c",
-     "#232831"
+     "#352a41",
+     "#3a2d46",
+     "#31273c"
     ],
     "frame": "#242935",
     "frame_light": "#51586d",
@@ -2320,7 +2362,9 @@
       }
      ]
     }
-   ]
+   ],
+   "texture_scale": 4,
+   "map_scale": 1
   }
  ]
 }

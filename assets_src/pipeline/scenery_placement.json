@@ -55,7 +55,9 @@
       }
     },
     "ch1_rooftop": {},
-    "ch1_street": {},
+    "ch1_street": {
+      "cables_hang:189": {"support": "wall", "y": 49, "dy": -6}
+    },
     "ch1_stall": {
       "dawn_noodle_stall__hanging_lantern:22": {
         "x": 20,
