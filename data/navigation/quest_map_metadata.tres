@@ -659,8 +659,8 @@ localized_prompts = Dictionary[String, String]({
 "en": "{interact} Dock Warehouse",
 "ja": "{interact} 埠頭の倉庫"
 })
-width = 28
-height = 48
+width = 32
+height = 68
 
 [sub_resource type="Resource" id="Resource_yys82"]
 script = ExtResource("14_xqojo")
@@ -692,6 +692,8 @@ localized_prompts = Dictionary[String, String]({
 "en": "{interact} Return to the pawnshop",
 "ja": "{interact} 質屋へ戻る"
 })
+width = 38
+height = 68
 
 [sub_resource type="Resource" id="Resource_1tvsl"]
 script = ExtResource("12_tnruj")
@@ -5434,7 +5436,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch1_prologue.tres": "1221fab3cac29b7f661ece0e05f5bd5786b98ab794cdc46bab081765d08eb4ca",
 "res://data/levels/ch1_rooftop.tres": "521e1012941325a6d40bb3b7a95c00c3d7b067d629be05ef024939e34b032a9a",
 "res://data/levels/ch1_stall.tres": "458af9b5fc600614727577606b70ba9114cf08656202141ee2d785810f604bb2",
-"res://data/levels/ch1_street.tres": "a83a6d4cf21bd8a8c4a28d345041c1c989350ee9035977ce27f3e9bb63e6c0b9",
+"res://data/levels/ch1_street.tres": "7cb92884e134a39b81974f2fb7b560fbaf9a16c82cc8293afa7ba00e1692971e",
 "res://data/levels/ch1_vault.tres": "7d1439abcb8a77533b3e56ed191e35359463ff2a387c2630f51d028256654e4b",
 "res://data/levels/ch1_warehouse.tres": "bbd27413276d6a059e4c034d94dc34b3d84d13ce2c538838b4555bcace7035dd",
 "res://data/levels/ch2_ali_home.tres": "afcc17be922a00a813d6f0ebc543ff72ce049fbc1e95ce0af67c98d2903cfc28",

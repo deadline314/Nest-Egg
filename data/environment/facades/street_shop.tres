@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FacadeData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="1_h6sku"]
+
+[resource]
+script = ExtResource("1_h6sku")
+id = &"street_shop"
+display_name = "店屋（兩扇大窗、青色燈）"
+ground = PackedStringArray("res://art/environment/facades/street_shop_g0.png", "res://art/environment/facades/street_shop_g1.png", "res://art/environment/facades/street_shop_g2.png", "res://art/environment/facades/street_shop_g3.png")
+body = PackedStringArray("res://art/environment/facades/street_shop_b0.png", "res://art/environment/facades/street_shop_b1.png", "res://art/environment/facades/street_shop_b2.png")
+cap = PackedStringArray("res://art/environment/facades/street_shop_cap0.png", "res://art/environment/facades/street_shop_cap1.png", "res://art/environment/facades/street_shop_cap2.png")
+ground_height = 88.0
+body_height = 72.0
+cap_height = 24.0
+lights = {"street_shop_g0": Vector3(33, 40, 0.71875)}
+light_color = Color(1, 0.82, 0.55, 1)

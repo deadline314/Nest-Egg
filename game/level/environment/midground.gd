@@ -2,6 +2,7 @@ class_name Midground
 extends RefCounted
 ## 中景（BG-69）：立面與走道之間的一排靠牆物件（花台、回收桶、販賣機、貨箱），讓角色不是貼著一面平牆。
 ## 資料：地圖 JSON 頂層的 "midground"：{"pieces": [擺設 id], "spacing": [最小, 最大], "from": 欄, "to": 欄}。
+## 已經照設計排好樓的區域改寫 "at": [[擺設 id, 欄, 站的那一列（可省略，省略＝最上面的地面）], …]（BG-114）：指定放哪一件、靠哪一面牆，不隨機；同樣要通過下面的規則，不合的略過。
 ## 物件用一般的場景擺設資料（站在地上、有接地陰影、經過同樣的支撐檢查），只是由這裡依規則排出位置：
 ## 只放在背後真的有立面的地方（靠牆，空曠的高台不放）、不和地圖上手擺的擺設重疊、不擋在出入口、人物、拾取物這類實體前面；密度有上限（MAX_PER_VIEW），
 ## 戰鬥範圍（敵人出生點附近）間隔加倍。畫的時候比角色暗一階（TINT）。規則集中在 plan()，遊戲與檢查共用。
@@ -103,6 +104,11 @@ static func plan(spec: Variant, layout: LevelLayout, dirs: PackedStringArray, ta
 			or typeof(data.get("from", 0)) not in [TYPE_INT, TYPE_FLOAT] or typeof(data.get("to", 0)) not in [TYPE_INT, TYPE_FLOAT]:
 		push_error("[Midground] %s 的 midground 要有 pieces、spacing [最小（至少 %d）, 最大]、from、to，這一層不放" % [where, int(MIN_GAP)])
 		return result
+	var fixed: Array = data.get("at", []) if data.get("at", []) is Array else []
+	for spot: Variant in fixed:
+		if not (spot is Array and (spot as Array).size() in [2, 3] and spot[0] in ids and (spot as Array).slice(1).all(func(value: Variant) -> bool: return typeof(value) in [TYPE_INT, TYPE_FLOAT])):
+			push_error("[Midground] %s 的 midground.at 要是 [pieces 裡的擺設 id, 欄, 列]（%s），這一層不放" % [where, spot])
+			return result
 	var props: Array[PropData] = []
 	for id: Variant in ids:
 		var prop := PropLibrary.find_in(StringName(str(id)), dirs)
@@ -118,9 +124,16 @@ static func plan(spec: Variant, layout: LevelLayout, dirs: PackedStringArray, ta
 	var cursor := float(data.get("from", 0)) * tile + rng.randf_range(0.0, float(spacing[0]))
 	var end := minf(float(data.get("to", 0)) * tile, layout.pixel_size().x)
 	var placed_rects: Array[Rect2] = []
-	while cursor < end:
+	var next := 0
+	while cursor < end and (fixed.is_empty() or next < fixed.size()):
 		var prop := props[rng.randi() % props.size()]
+		if not fixed.is_empty():
+			prop = PropLibrary.find_in(StringName(str(fixed[next][0])), dirs)
+			cursor = float(fixed[next][1]) * tile
+			next += 1
 		var entry := {"id": String(prop.id), "x": int(cursor / tile), "dx": snappedf(fmod(cursor, tile), 0.1), "ground": true, "midground": true}
+		if not fixed.is_empty() and (fixed[next - 1] as Array).size() == 3:
+			entry.merge({"ground": false, "y": int(fixed[next - 1][2])}, true)
 		var resolved := PropPlacement.resolve(entry, prop, layout)
 		var gap := rng.randf_range(float(spacing[0]), float(spacing[1]))
 		if resolved.is_empty():

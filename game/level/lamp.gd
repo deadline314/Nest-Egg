@@ -147,7 +147,14 @@ func use_fixture(id: StringName, supports := {}) -> void:
 
 ## 依支撐實際落地的位置確認地面。floor_at＝給世界 x、回傳那一欄在這盞燈下方的地面 y（沒有回傳 INF）。
 ## 桿子那一側沒有地面（坑洞、平台邊緣）就翻到另一側；兩側都沒有時維持原樣，is_supported() 會回報沒有支撐。
-func settle(floor_at: Callable) -> void:
+## 壁掛的燈固定座在圖的一側：背後的牆剛好到那裡為止時也翻到另一側，座才鎖在牆上而不是懸在半空（wall_at＝那一點背後有沒有牆，BG-124）。
+func settle(floor_at: Callable, wall_at := Callable()) -> void:
+	if mount() == &"wall" and wall_at.is_valid():
+		if not wall_at.call(position + Vector2(_seat_offset_x(), 0.0)):
+			flipped = not flipped
+			if not wall_at.call(position + Vector2(_seat_offset_x(), 0.0)):
+				flipped = not flipped
+		return
 	if mount() != &"pole" and mount() != &"ground":
 		return
 	for side: bool in [flipped, not flipped]:
@@ -165,8 +172,12 @@ func support_offset_x() -> float:
 	if _hangs_from_arm():
 		var reach := _prop.size.x * 0.5 + ARM_GAP
 		return _centre_x() + (-reach if flipped else reach)
-	var at := float(_fixture.get("pole_at", 0.5)) if mount() == &"pole" else 0.5
-	var offset := _prop.size.x * at - _prop.light_offset.x
+	return _seat_offset_x() if mount() == &"pole" else _centre_x()
+
+
+## 燈具鎖在桿子或牆上的那一點，相對於發光位置。
+func _seat_offset_x() -> float:
+	var offset := _prop.size.x * float(_fixture.get("pole_at", 0.5)) - _prop.light_offset.x
 	return -offset if flipped else offset
 
 

@@ -17,7 +17,11 @@ facades.json, per facade:
   body / ground / cap  lists of variant dicts; each is deep-merged over the facade defaults (window, wall, decor) and so
                        can change the layout. ground variants hold "items": [{"t": shutter|door|shop|vent, "cx", "w", "h", ...}]
                        cap variants hold {"kind": parapet|saw|pediment|stepped, "clutter": ["antenna", "vent", "dish", "tank", "mast"]}
-Every body module has at least one lit window (the data promises a glow layer). Fixed random seed per module name, so a
+Arranged by hand instead of by chance (BG-114, one building = one kind of window): window "lit" lists the lit windows (may be empty),
+decor "ac_at" the windows with an air conditioner, decor "pipe_at" the downpipe in logical px.
+Life-size facades (BG-124, buildings that stand on the player's ground line): "heights" {ground, body, cap} in logical px, every floor
+lists its "items" one by one (place_items), "span" paints a variant over several modules so a shop front can be wider than one.
+Otherwise every body module has at least one lit window (the data promises a glow layer). Fixed random seed per module name, so a
 rebuild gives the same picture. Lit windows are lit as a whole in a colour from light_colors scaled by light_gain (big bright
 windows next to the player flatten dark-scene readability).
 """
@@ -34,6 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cel_facade as cf  # noqa: E402
 import decor  # noqa: E402
 import grade as grade_lib  # noqa: E402
+import street_front as sf  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PIPELINE = ROOT / "assets_src" / "pipeline" / "facades.json"
@@ -43,6 +48,11 @@ MODULE_W = 64.0
 HEIGHTS = {"ground": 40.0, "body": 32.0, "cap": 8.0}
 SUFFIX = {"ground": "g", "body": "b", "cap": "cap"}
 PLINTH = 3.0
+
+
+def size_of(e: dict, kind: str, v: dict) -> tuple[float, float]:
+    """Canvas of one variant in logical px. "heights" overrides the module heights of a facade, "span" paints several modules in one go."""
+    return MODULE_W * int(v.get("span", 1)), float((e.get("heights") or {}).get(kind, HEIGHTS[kind]))
 
 
 def deep_merge(base: dict, over: dict) -> dict:
@@ -61,6 +71,10 @@ def chance(rng: random.Random, value) -> bool:
 
 def paint_decor(c: cf.Canvas, p: dict, rng: random.Random, d: dict, colors: list, lit_boxes: list, boxes: list) -> None:
     u, W, H = c.u, c.w, c.h
+    for i in d.get("ac_at", []):  # arranged by hand: the same windows on every floor
+        decor.ac_unit(c, p, (boxes[i][0] + boxes[i][2]) / 2 - 3.5 * u, boxes[i][3] + 3.4 * u)
+    if "pipe_at" in d:  # arranged by hand: one downpipe at the same place on every floor of the building
+        decor.pipe_run(c, p, float(d["pipe_at"]) * u)
     for b in boxes:  # things hung under windows
         if chance(rng, d.get("balcony", 0)) and b[3] + 1.0 * u + 3.0 * u < H - 2.6 * u:
             decor.balcony(c, p, b[0] - 0.8 * u, b[2] + 0.8 * u, b[3] + 2.4 * u)
@@ -86,8 +100,13 @@ def paint_decor(c: cf.Canvas, p: dict, rng: random.Random, d: dict, colors: list
 def build_body(e: dict, v: dict, name: str, k: int):
     rng = random.Random(zlib.crc32(name.encode()))
     p = cf.pal_of(e)
-    c = cf.Canvas(int(MODULE_W * k), int(HEIGHTS["body"] * k), k, p["ink"], rng)
+    w_u, h_u = size_of(e, "body", v)
+    c = cf.Canvas(int(w_u * k), int(h_u * k), k, p["ink"], rng)
     cf.paint_wall(c, p, v["wall"])
+    if "items" in v:  # life-size windows placed one by one
+        cf.floor_edges(c, p)
+        place_items(e, p, c, v, rng, c.h)
+        return c
     spec = v["window"]
     boxes, lit = cf.window_grid(c, p, spec, rng, e["light_colors"], float(e["light_chance"]), float(e["light_gain"]), float(spec.get("y", 0.44)))
     cf.floor_edges(c, p)
@@ -95,14 +114,69 @@ def build_body(e: dict, v: dict, name: str, k: int):
     return c
 
 
+def place_items(e: dict, p: dict, c: cf.Canvas, v: dict, rng: random.Random, ground: float) -> None:
+    """Life-size things (street_front.py): {"t", "cx" or "x" / "y" in logical px, sizes}. Heights are counted from the foot of the module."""
+    k, gain = c.u, float(e["light_gain"])
+
+    def glow(scale: float) -> tuple:  # one building, one colour of window light: only the brightness differs a little
+        return tuple(int(255 * min(1.0, ch * gain * scale * level)) for ch in e["light_colors"][0])
+
+    for it in v["items"]:
+        t = it["t"]
+        level = rng.uniform(0.85, 1.0)
+        lit = glow(float(it.get("gain", 1.0))) if it.get("lit") else None
+        cx, w, h = float(it.get("cx", 0)) * k, float(it.get("w", 0)), float(it.get("h", 0))
+        x, y = float(it.get("x", 0)) * k, ground - float(it.get("y", 0)) * k
+        cloth = cf.hexc(it["cloth"]) if it.get("cloth") else None
+        if t == "door":
+            sf.door(c, p, cx, w, h, ground, lit, glow(1.6) if it.get("lamp") else None, int(it.get("hinge", -1)))
+        elif t == "shop":
+            sf.shop(c, p, rng, cx, w, h, float(it["sill"]), ground, lit, cloth, bool(it.get("bars")), bool(it.get("shut")))
+        elif t == "window":
+            sf.window(c, p, rng, cx, w, h, y, lit, it.get("inside", "curtain"), bool(it.get("bars")))
+        elif t == "shutter":
+            sf.shutter(c, p, cx, w, h, ground, rng)
+        elif t == "counter":
+            sf.counter(c, p, rng, cx, w, h, float(it["sill"]), ground, lit, cloth)
+        elif t == "slider":
+            sf.slider(c, p, cx, w, h, ground, rng)
+        elif t == "strip":
+            sf.strip_windows(c, p, cx - w * k / 2, cx + w * k / 2, y, h, lit)
+        elif t == "cage":
+            sf.cage(c, p, cx, w, y, h, [cf.hexc(tone) for tone in it.get("laundry", [])], rng)
+        elif t == "condenser":
+            sf.condenser(c, p, x, y)
+        elif t == "awning":
+            sf.awning(c, p, cx - w * k / 2, cx + w * k / 2, y, float(it.get("depth", 10)), cloth)
+        elif t == "ac":
+            decor.ac_unit(c, p, x, y, w or 24.0, h or 15.0)
+        elif t == "pipe":
+            decor.pipe_run(c, p, x, width=w or 3.2)
+        elif t == "meter":
+            sf.meter(c, p, x, y)
+        elif t == "mailbox":
+            sf.mailbox(c, p, x, y)
+        elif t == "vent":
+            sf.vent(c, p, x, y, w, h)
+        elif t == "lamp":
+            sf.wall_lamp(c, p, x, y, glow(1.6))
+        else:
+            raise KeyError(f"unknown item '{t}'")
+
+
 def build_ground(e: dict, v: dict, name: str, k: int):
     rng = random.Random(zlib.crc32(name.encode()))
     p = cf.pal_of(e)
-    c = cf.Canvas(int(MODULE_W * k), int(HEIGHTS["ground"] * k), k, p["ink"], rng)
+    w_u, h_u = size_of(e, "ground", v)
+    c = cf.Canvas(int(w_u * k), int(h_u * k), k, p["ink"], rng)
     cf.paint_wall(c, p, v["wall"])
     cf.floor_edges(c, p, top_shadow=True, bottom_ledge=False)
     H = c.h
     bottom = H - PLINTH * k
+    if "heights" in e:  # life-size street front: people walk right up to it, so things stand on the pavement
+        cf.plinth(c, p, bottom)
+        place_items(e, p, c, v, rng, H)
+        return c
     colors, gain = e["light_colors"], float(e["light_gain"])
 
     def color(scale: float = 1.0):
@@ -141,8 +215,9 @@ def build_ground(e: dict, v: dict, name: str, k: int):
 def build_cap(e: dict, v: dict, name: str, k: int):
     rng = random.Random(zlib.crc32(name.encode()))
     p = cf.pal_of(e)
-    c = cf.Canvas(int(MODULE_W * k), int(HEIGHTS["cap"] * k), k, p["ink"], rng, transparent=True)
-    cf.cap_module(c, p, v, rng)
+    w_u, h_u = size_of(e, "cap", v)
+    c = cf.Canvas(int(w_u * k), int(h_u * k), k, p["ink"], rng, transparent=True)
+    sf.cap(c, p, v, rng) if "heights" in e else cf.cap_module(c, p, v, rng)
     return c
 
 
@@ -154,33 +229,80 @@ def variant_spec(e: dict, kind: str, v: dict) -> dict:
     return deep_merge(base, v)
 
 
-def write_module(e: dict, kind: str, i: int) -> str:
+def write_module(e: dict, kind: str, i: int, first: int) -> list[str]:
+    """Paint variant i and write it as one module per 64 logical px, numbered from `first`."""
     k = int(e["texture_scale"])
-    name = f"{e['id']}_{SUFFIX[kind]}{i}"
     v = variant_spec(e, kind, e[kind][i])
-    c = BUILDERS[kind](e, v, name, k)
-    color, normal, glow = c.finish(float(e.get("normal_strength", 4.0)), max(0.8, k * 0.2))
-    if kind == "body" and not glow.getbbox():
-        raise ValueError(f"{name}: no lit window")
+    span = int(v.get("span", 1))
+    names = [f"{e['id']}_{SUFFIX[kind]}{first + j}" for j in range(span)]
+    c = BUILDERS[kind](e, v, names[0], k)
+    images = list(c.finish(float(e.get("normal_strength", 4.0)), max(0.8, k * 0.2)))
+    images[0] = grade_lib.grade_image(images[0], "facade")
+    if kind == "body" and "lit" not in v["window"] and "items" not in v and not images[2].getbbox():
+        raise ValueError(f"{names[0]}: no lit window")
     OUT.mkdir(parents=True, exist_ok=True)
-    color = grade_lib.grade_image(color, "facade")
-    color.save(OUT / f"{name}.png", optimize=True)
-    normal.save(OUT / f"{name}_n.png", optimize=True)
-    glow_path = OUT / f"{name}_glow.png"
-    if glow.getbbox():
-        glow.save(glow_path, optimize=True)
-    elif glow_path.exists():
-        glow_path.unlink()
-    return name
+    width = int(MODULE_W * k)
+    for j, name in enumerate(names):
+        color, normal, glow = (im.crop((j * width, 0, (j + 1) * width, im.height)) for im in images)
+        color.save(OUT / f"{name}.png", optimize=True)
+        normal.save(OUT / f"{name}_n.png", optimize=True)
+        glow_path = OUT / f"{name}_glow.png"
+        if glow.getbbox():
+            glow.save(glow_path, optimize=True)
+        else:
+            drop(glow_path)
+    return names
+
+
+def drop(path: Path) -> None:
+    """Delete a picture and its import record: with the record left behind the game still finds the old picture (a light with no lamp)."""
+    path.unlink(missing_ok=True)
+    path.with_name(path.name + ".import").unlink(missing_ok=True)
+
+
+def write_kind(e: dict, kind: str) -> list[str]:
+    names: list[str] = []
+    for i in range(len(e[kind])):
+        names += write_module(e, kind, i, len(names))
+    return names
 
 
 def remove_stale(e: dict, counts: dict[str, int]) -> None:
-    """Delete variants of this facade that the JSON no longer lists (the .png.import files stay: Godot cleans them)."""
+    """Delete variants of this facade that the JSON no longer lists."""
     for kind, n in counts.items():
         for path in OUT.glob(f"{e['id']}_{SUFFIX[kind]}[0-9]*.png"):
             m = re.fullmatch(rf"{re.escape(e['id'])}_{SUFFIX[kind]}(\d+)(_n|_glow)?\.png", path.name)
             if m and int(m.group(1)) >= n:
-                path.unlink()
+                drop(path)
+
+
+LAMP_DROP = 32  # the shade throws a wall lamp's light down: its pool sits this far below the bulb, over the step and not the wall around it ...
+LAMP_REACH = 1.0  # ... and no wider than the door, so the siding next to it stays quiet
+
+
+def light_table(e: dict, ground: list[str]) -> str:
+    """Ground-floor things that shine on the street (PART_STANDARD 4): "module file name": [x, height, strength] in logical px from the module's foot."""
+    rows, first = [], 0
+    for v in e["ground"]:
+        for it in v.get("items", []):
+            x, y, strength = 0.0, 0.0, 0.0
+            if it["t"] in ("shop", "counter") and it.get("lit"):
+                x, y, strength = it["cx"], it["sill"] + it["h"] * 0.5, it["w"] / 64.0
+            elif it["t"] == "lamp":
+                x, y, strength = it["x"], it["y"] - LAMP_DROP, LAMP_REACH
+            elif it["t"] == "door" and it.get("lamp"):
+                x, y, strength = it["cx"], it["h"] + 6 - LAMP_DROP, LAMP_REACH
+            if strength > 0.0 and "heights" in e:
+                rows.append(f'"{ground[first + int(x // MODULE_W)]}": Vector3({x % MODULE_W:g}, {y:g}, {strength:g})')
+        first += int(v.get("span", 1))
+    color = ", ".join(f"{c:g}" for c in e["light_colors"][0])
+    return "{%s}\nlight_color = Color(%s, 1)" % (", ".join(rows), color) if rows else ""
+
+
+def set_field(text: str, name: str, value: str) -> str:
+    """Write one `name = value` line of the resource (empty value removes it)."""
+    text = re.sub(rf"^{name} = .*\n(light_color = .*\n)?", "", text, flags=re.M) if name == "lights" else re.sub(rf"^{name} = .*\n", "", text, flags=re.M)
+    return text.rstrip("\n") + "\n" + (f"{name} = {value}\n" if value else "")
 
 
 def patch_tres(e: dict, names: dict[str, list[str]]) -> None:
@@ -191,6 +313,12 @@ def patch_tres(e: dict, names: dict[str, list[str]]) -> None:
     for kind in ("ground", "body", "cap"):
         paths = ", ".join(f'"res://art/environment/facades/{n}.png"' for n in names[kind])
         text = re.sub(rf"^{kind} = PackedStringArray\(.*\)$", lambda m, k=kind, v=paths: f"{k} = PackedStringArray({v})", text, flags=re.M)
+    if "heights" in e:
+        for kind, value in e["heights"].items():
+            text = set_field(text, f"{kind}_height", f"{float(value)}")
+    if "below" in e:  # which body modules go under the street (no windows down there)
+        text = set_field(text, "below", "PackedStringArray(%s)" % ", ".join(f'"res://art/environment/facades/{names["body"][i]}.png"' for i in e["below"]))
+    text = set_field(text, "lights", light_table(e, names["ground"]))
     path.write_bytes(text.replace("\n", eol).encode("utf-8"))
 
 
@@ -207,7 +335,7 @@ def main() -> int:
         try:
             if not (DATA / f"{e['id']}.tres").exists():
                 raise FileNotFoundError(f"{e['id']}.tres not found")
-            names = {kind: [write_module(e, kind, i) for i in range(len(e[kind]))] for kind in ("ground", "body", "cap")}
+            names = {kind: write_kind(e, kind) for kind in ("ground", "body", "cap")}
             remove_stale(e, {kind: len(names[kind]) for kind in names})
             patch_tres(e, names)
             print(f"ok    {e['id']:14} ground {len(names['ground'])} body {len(names['body'])} cap {len(names['cap'])}  [{e['wall']['kind']}]")

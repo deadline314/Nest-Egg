@@ -95,6 +95,23 @@ func _test_pickup_outline() -> void:
 	if detailed.has("outline") and detailed["outline"] != null:
 		check((detailed["outline"] as Texture2D).get_size() == outline.get_size(),
 				"every pickup gets the same contour width regardless of its art resolution")
+	_test_placed_pickup()
+
+
+## 擺在地上的東西（BG-124）：有法線圖的小圖受光、不描輪廓、不浮動；其他拾取物照舊。
+func _test_placed_pickup() -> void:
+	var flyer := ItemIcons.world("doc_flyer")
+	check(flyer.get("placed", false) and flyer["base"] is CanvasTexture and not flyer.has("outline"), "the leaflet on the street is lit by lamps and has no contour")
+	check(not ItemIcons.world("credits_small")["placed"], "ordinary pickups keep their contour and float")
+	var pickup := CollectiblePickup.new()
+	pickup.configure(load("res://data/story_items/doc_echo_flyer.tres") as StoryItemData)
+	pickup._placed = true
+	var first := pickup._hover()
+	pickup._time += 0.5
+	check(pickup._hover() == first and is_equal_approx(first.y - 4.0 + ItemIcons.WORLD_SIZE.y * 0.5, 0.0), "the leaflet stands still with its bottom edge on the ground")
+	pickup._placed = false
+	check(pickup._hover() != first, "an ordinary pickup still bobs")
+	pickup.free()
 
 
 func _weapon(id: String) -> WeaponData:

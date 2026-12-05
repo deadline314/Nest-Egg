@@ -11,7 +11,7 @@ extends Node
 ##     （lights＝所有 2D 光源、shadows＝只關光源的陰影、glow＝泛光與後製、enemies＝敵人不行動也不畫、
 ##      weather＝雨與霧、props＝場景擺設、grounding＝擺設的接地陰影、kick＝擺設被帶動、haze＝遠景霧色、hud＝介面、prefetch＝不預載隔壁區域的貼圖）。
 ## 輸出 <tag>-frame-time.json：每一關的中位數、第 95／99 百分位、最長的一格、超過 16.7／33.3 毫秒的格數與比例、
-##   最長的幾格發生在第幾秒與主角的位置、進關卡花的時間、結束時的節點數與繪製次數。逐關印一行摘要。
+##   最長的幾格發生在第幾秒與主角的位置、進關卡花的時間、結束時的節點數、繪製次數與記憶體（一般與顯示記憶體）。逐關印一行摘要。
 ## 兩個版本要比較時，用同一份工具、同一組關卡、交替各量幾輪取中位數（機器忙的時候單次的數字會飄）。
 
 const DEFAULT_LEVELS := ["ch1_prologue", "ch1_pawnshop", "ch1_street", "ch1_warehouse", "ch2_market", "ch2_loading", "ch3_plaza", "ch3_pump"]
@@ -158,6 +158,9 @@ func _play(level_id: String, path: String) -> Dictionary:
 	result["warmup_max_ms"] = warmup["max_ms"]
 	result["nodes"] = int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
 	result["draw_calls"] = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
+	result["memory_mb"] = snappedf(Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0, 0.1)
+	result["video_memory_mb"] = snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, 0.1)
+	print("MEMORY %s static %.1f MB video %.1f MB" % [level_id, result["memory_mb"], result["video_memory_mb"]])
 	result["canvas_items"] = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME))
 	print("CENSUS %s %s" % [level_id, JSON.stringify(census)])
 	print("PACING %s %s changes %.1f%%" % [level_id, JSON.stringify(result["pacing_percent"]), result["pace_changes_percent"]])

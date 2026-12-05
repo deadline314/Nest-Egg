@@ -262,6 +262,7 @@ func _build_entry() -> void:
 	add_child(_world)
 
 	var back_wall := BackWall.new()
+	back_wall.name = "BackWall"
 	_world.add_child(back_wall)
 	back_wall.interior_rects = BackWall.interior_from_layout(data.load_layout_value("interior_backs"), _layout.tile_size, "%s（%s）" % [data.id, data.layout_path])
 	back_wall.setup(_layout, hash(data.id), data.environment)
@@ -725,7 +726,8 @@ func _spawn_static_entities() -> void:
 			else:
 				lamp.use_fixture(LampFixtures.pick(PackedStringArray(), supports, i, 0), supports)
 		var lamp_row := int(lamp.position.y / _layout.tile_size)
-		lamp.settle(func(x: float) -> float: return _layout.floor_below(int(x / _layout.tile_size), lamp_row))
+		lamp.settle(func(x: float) -> float: return _layout.floor_below(int(x / _layout.tile_size), lamp_row),
+				func(at: Vector2) -> bool: return _scenery_walls == null or _scenery_walls.covers(Rect2(at - Vector2(2.0, 2.0), Vector2(4.0, 4.0))))
 		if profile != null and profile.lamp_style != null and not lamp.dead:
 			var state := LampFlicker.STABLE
 			if placed:
@@ -1090,8 +1092,8 @@ func _spawn_key_light() -> void:
 		return _layout.surface_heights[clampi(int(x / _layout.tile_size), 0, _layout.surface_heights.size() - 1)])
 	_world.add_child(key)
 	_lighting.key_light = key
-	# 立面的窗光往主光色靠，只留少數原色當點綴（BG-69）。
-	if is_instance_valid(_back_wall):
+	# 立面的窗光往主光色靠，只留少數原色當點綴（BG-69）。一棟一棟排好的區域（BG-114）窗光的顏色已經成組，不再改。
+	if is_instance_valid(_back_wall) and (data.environment == null or data.environment.buildings.is_empty()):
 		_back_wall.tint_windows(key_data.color, WINDOW_KEY_MIX)
 
 
@@ -1153,6 +1155,7 @@ func _spawn_atmosphere() -> void:
 	_fog.ground_y = _layout.ground_y
 	_fog.layout = _layout
 	_fog.color = data.fog_color
+	_fog.low = data.load_layout_value("low_fog") == true
 	_world.add_child(_fog)
 	# 天氣表有這一區就照天氣（BG-101），沒有就照地圖的 rain 開關。
 	var weather := Weather.settings_for(data.id)

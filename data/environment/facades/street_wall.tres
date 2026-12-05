@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FacadeData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="1_h6sku"]
+
+[resource]
+script = ExtResource("1_h6sku")
+id = &"street_wall"
+display_name = "棟與棟之間的矮牆"
+ground = PackedStringArray("res://art/environment/facades/street_wall_g0.png")
+body = PackedStringArray("res://art/environment/facades/street_wall_b0.png")
+cap = PackedStringArray("res://art/environment/facades/street_wall_cap0.png")
+ground_height = 52.0
+body_height = 72.0
+cap_height = 24.0
+low_wall = true

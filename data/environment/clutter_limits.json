@@ -1,10 +1,10 @@
 {
- "_說明": "整理過的區域的排法上限（BG-114，規則見 design/22-living-scenes/VISUAL_CLUTTER.md）。只管部件怎麼排，不管原本美術的顏色；tests/helpers/visual_clutter_checks.gd 照這裡逐個畫面寬檢查。screen_tiles：一個畫面寬幾格；quiet_tiles：至少要有這麼寬的一段沒有亮窗、沒有擺設；foreground_per_screen：近前景件數上限；moving_per_screen：同時在動的擺設上限。第一章街道現在填的是重排前的實際值（先擋住變得更多），新樣本確認後換成正式上限。",
+ "_說明": "整理過的區域的排法上限（BG-114，規則見 design/22-living-scenes/VISUAL_CLUTTER.md）。只管部件怎麼排，不管原本美術的顏色；tests/helpers/visual_clutter_checks.gd 照這裡逐個畫面寬檢查。screen_tiles：一個畫面寬幾格；quiet_tiles：至少要有這麼寬的一段沒有亮窗、沒有擺設；foreground_per_screen：近前景件數上限；moving_per_screen：同時在動的擺設上限。第一章街道填的是重排後（BG-124 整條街）量到的值：每個畫面寬至少有 2 格空檔、近前景最多 1 件、自己會動的擺設最多 2 件，之後只能更整齊。",
  "screen_tiles": 21,
  "areas": {
   "ch1_street": {
-   "quiet_tiles": 0,
-   "foreground_per_screen": 4,
+   "quiet_tiles": 2,
+   "foreground_per_screen": 1,
    "moving_per_screen": 2
   }
  }

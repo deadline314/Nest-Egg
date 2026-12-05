@@ -4,6 +4,7 @@ extends Resource
 ##   ground：一樓（店面、鐵捲門、入口），高 GROUND_HEIGHT
 ##   body：標準樓層，往上重複，高 BODY_HEIGHT
 ##   cap：女兒牆／屋簷，高 CAP_HEIGHT
+## 這三個高度是預設值；和主角站在同一條地面線上的樓要蓋成她用得到的大小，用 ground_height 等欄位另外寫（BG-124）。
 ## 每個欄位可放多個變化，依位置固定挑選。每張貼圖可附 `_glow.png`（窗光、霓虹，自發光）與 `_n.png`（法線）。
 
 const MODULE_WIDTH := 64.0
@@ -21,6 +22,14 @@ const CAP_HEIGHT := 8.0
 ## 屋頂線不要像階梯（NE-462）：每棟樓寬 1～3 個模組不等、每一欄的一樓模組各自挑，一整排看起來不是同一張壁紙。
 ## 預設 false：照原本兩個模組一棟、整齊的規則（其他立面的畫面不變）。
 @export var varied_roofline := false
+@export var ground_height := GROUND_HEIGHT
+@export var body_height := BODY_HEIGHT
+@export var cap_height := CAP_HEIGHT
+## 棟與棟之間的矮牆：不是樓、沒有門，故意比主角矮，上面才露得出天際線（一樓要放得下門的檢查不管它）。
+@export var low_wall := false
+## 一樓會照到街上的東西（亮著的店面、門燈）：模組檔名 → (離模組左緣, 離地高度, 強度)，顏色是這棟樓的窗光。由立面工具寫入。
+@export var lights: Dictionary[String, Vector3] = {}
+@export var light_color := Color(1, 0.9, 0.7)
 
 
 func validate() -> PackedStringArray:
@@ -29,6 +38,8 @@ func validate() -> PackedStringArray:
 		problems.append("立面缺少 id")
 	if ground.is_empty() or body.is_empty() or cap.is_empty():
 		problems.append("立面 %s 的 ground／body／cap 都至少要有一張" % id)
+	if minf(ground_height, minf(body_height, cap_height)) <= 0.0:
+		problems.append("立面 %s 的高度要大於 0（一樓 %s、樓層 %s、屋簷 %s）" % [id, ground_height, body_height, cap_height])
 	for group in [ground, body, cap, below]:
 		for path in group:
 			if not ResourceLoader.exists(path):

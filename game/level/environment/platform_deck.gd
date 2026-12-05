@@ -192,6 +192,9 @@ func _clear_post_spot(support: Support, deck: Rect2) -> bool:
 
 
 func _post_blocked(support: Support) -> bool:
+	var column := floori(support.x / _tile)
+	if _theme != null and _theme.clear_fronts.any(func(span: Vector2i) -> bool: return column >= span.x and column <= span.y):
+		return true
 	for spawn: Dictionary in _layout.spawns:
 		var at: Vector2 = spawn["position"]
 		if absf(at.x - support.x) < POST_CLEAR and at.y >= support.top - 4.0 and at.y <= support.end + 4.0:

@@ -447,6 +447,8 @@ def window_grid(c: Canvas, p: dict, spec: dict, rng: random.Random, colors: list
     lit_idx = {i for i in range(len(boxes)) if rng.random() < chance}
     while len(lit_idx) < min(min_lit, len(boxes)):
         lit_idx.add(rng.randrange(len(boxes)))
+    if "lit" in spec:  # arranged by hand: which windows are lit (indices), may be none
+        lit_idx = set(spec["lit"])
     for i, b in enumerate(boxes):
         window(c, p, b, spec, lit_color(rng, colors, gain) if i in lit_idx else None, rng)
     return boxes, [boxes[i] for i in sorted(lit_idx)]

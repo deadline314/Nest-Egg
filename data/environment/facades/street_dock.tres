@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FacadeData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="1_h6sku"]
+
+[resource]
+script = ExtResource("1_h6sku")
+id = &"street_dock"
+display_name = "碼頭倉庫（大滑門）"
+ground = PackedStringArray("res://art/environment/facades/street_dock_g0.png", "res://art/environment/facades/street_dock_g1.png", "res://art/environment/facades/street_dock_g2.png", "res://art/environment/facades/street_dock_g3.png", "res://art/environment/facades/street_dock_g4.png")
+body = PackedStringArray("res://art/environment/facades/street_dock_b0.png", "res://art/environment/facades/street_dock_b1.png", "res://art/environment/facades/street_dock_b2.png")
+cap = PackedStringArray("res://art/environment/facades/street_dock_cap0.png", "res://art/environment/facades/street_dock_cap1.png")
+ground_height = 88.0
+body_height = 72.0
+cap_height = 24.0
+below = PackedStringArray("res://art/environment/facades/street_dock_b1.png")
+lights = {"street_dock_g2": Vector3(32, 40, 1)}
+light_color = Color(1, 0.82, 0.55, 1)

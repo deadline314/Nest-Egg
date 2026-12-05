@@ -10,6 +10,8 @@ const THUMB := 48
 const MIN_PIXELS := 6
 const LIT := 0.14
 const VIVID := 0.22
+## 和主角站在同一條地面線上的樓，一樓至少要放得下一扇她走得進去的門（主角身高 1.25 倍，BG-124）。
+const DOOR_ROOM := 58.0 * 1.25
 
 static var _lights: Dictionary = {}
 
@@ -31,7 +33,39 @@ static func run(suite: TestSuite) -> void:
 			var worse := windows[0].duplicate()
 			worse[field] = -1 if field == "quiet" else 99
 			suite.check(not _problems([worse] as Array[Dictionary], limit).is_empty(), "%s fails the check when %s goes past its limit" % [id, field])
+		_check_planned_street(suite, data, layout)
 	_lights.clear()
+
+
+## 照設計排好的街（BG-114、BG-124）：從頭到尾都有排到、樓是主角用得到的大小，走道的落地柱不擋在指定要看得清楚的欄前面。
+static func _check_planned_street(suite: TestSuite, data: LevelData, layout: LevelLayout) -> void:
+	var theme := data.environment
+	if theme.buildings.is_empty():
+		return
+	suite.check(theme.validate().is_empty(), "%s building plan is valid (%s)" % [data.id, "; ".join(theme.validate())])
+	var bare := PackedInt32Array()
+	for tile in range(0, layout.width, PANEL):
+		if theme.building_at(tile) == null:
+			bare.append(tile)
+	suite.check(bare.is_empty(), "%s has a planned building or wall on every column (missing from %s)" % [data.id, bare])
+	for building in theme.buildings:
+		if building.facade.low_wall:
+			continue
+		suite.check(building.facade.ground_height >= DOOR_ROOM, "%s building at column %d has a life-size ground floor (%.0f px)" % [data.id, building.from_tile, building.facade.ground_height])
+	var walls := BackWallGeometry.new()
+	walls.setup(layout, hash(data.id), theme)
+	suite.check(not walls.street_lights.is_empty(), "%s shops and door lamps light the street" % data.id)
+	var terrain := Terrain.new()
+	terrain.wall_geometry = walls
+	terrain.build(layout, theme)
+	var blocking := PackedInt32Array()
+	for chunk: Array in terrain._platform_decks._supports_by_chunk.values():
+		for support: Variant in chunk:
+			var column := floori(float(support.x) / layout.tile_size)
+			if support.kind == Terrain.PlatformDeck.SupportKind.POST and theme.clear_fronts.any(func(span: Vector2i) -> bool: return column >= span.x and column <= span.y):
+				blocking.append(column)
+	suite.check(blocking.is_empty(), "%s walkway posts stay out of the fronts that must be readable (%s)" % [data.id, blocking])
+	terrain.free()
 
 
 static func _problems(windows: Array[Dictionary], limit: Dictionary) -> PackedStringArray:
