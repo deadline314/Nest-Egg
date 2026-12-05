@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FacadeData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="1_h6sku"]
+
+[resource]
+script = ExtResource("1_h6sku")
+id = &"street_tower"
+display_name = "鐵籠窗的大樓（冷色燈）"
+ground = PackedStringArray("res://art/environment/facades/street_tower_g0.png", "res://art/environment/facades/street_tower_g1.png", "res://art/environment/facades/street_tower_g2.png", "res://art/environment/facades/street_tower_g3.png", "res://art/environment/facades/street_tower_g4.png")
+body = PackedStringArray("res://art/environment/facades/street_tower_b0.png", "res://art/environment/facades/street_tower_b1.png", "res://art/environment/facades/street_tower_b2.png", "res://art/environment/facades/street_tower_b3.png", "res://art/environment/facades/street_tower_b4.png")
+cap = PackedStringArray("res://art/environment/facades/street_tower_cap0.png", "res://art/environment/facades/street_tower_cap1.png", "res://art/environment/facades/street_tower_cap2.png")
+ground_height = 88.0
+body_height = 72.0
+cap_height = 24.0
+lights = {"street_tower_g0": Vector3(34, 42, 1), "street_tower_g2": Vector3(0, 38, 1.4375)}
+light_color = Color(0.5, 0.82, 1, 1)

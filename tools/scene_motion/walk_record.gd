@@ -3,11 +3,11 @@ extends Node
 ## 配 Godot 的錄影一起用（原生 Forward+ 視窗）：
 ##   godot --path . --write-movie <out.avi> --fixed-fps 30 res://tools/scene_motion/walk_record.tscn -- --level=ch1_stall --from=8 --route="walk:24,wait:1.5,jump,wait:1,shoot,close:26:18:3:5"
 ## --from 是出發的欄；--row 是腳底的列（多層的區域要寫，不寫就是入口的高度）。
-## 步驟：walk:欄、wait:秒、jump、shoot（往面向的前方開一槍）、close:欄:列:倍率:秒（鏡頭拉近停著看，再回到主角）、
+## 步驟：walk:欄、leap:欄（起跳並走到那一欄，上平台或跨過東西）、wait:秒、jump、shoot（往面向的前方開一槍）、close:欄:列:倍率:秒（鏡頭拉近停著看，再回到主角）、
 ## hold:欄:列:倍率（鏡頭停在那裡，主角照常走過去，看被碰到的反應）、free（鏡頭還給主角）。
 ## 錄影每格都寫進檔案：走不動半秒就算到了，整段最多 MAX_SECONDS 秒。只有開發工具用，不進遊戲。
 
-const MAX_SECONDS := 60.0
+const MAX_SECONDS := 120.0
 
 var _level_id := "ch1_stall"
 var _from := 8
@@ -51,6 +51,10 @@ func _ready() -> void:
 		var words := step.split(":")
 		match words[0]:
 			"walk": await _walk(player, float(words[1]) * tile)
+			"leap":
+				Input.action_press(&"jump")
+				await _walk(player, float(words[1]) * tile)
+				Input.action_release(&"jump")
 			"wait": await _wait(float(words[1]))
 			"jump": await _press(&"jump", 0.35)
 			"shoot": await _press(&"shoot", 0.1)

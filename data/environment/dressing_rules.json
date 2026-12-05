@@ -373,7 +373,8 @@
   },
   "street": {
    "neon_market__debt_desk": "收帳人在路障擺的收帳桌（第一章街道）",
-   "anchor_phone_booth__phone_booth": "電話亭（存檔點）"
+   "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
+   "pawnshop_front__pawn_sign_street": "當舖門楣上方的招牌"
   },
   "plaza": {
    "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
@@ -620,6 +621,7 @@
   "pawnshop_front__leak_bucket": "floor_item",
   "pawnshop_front__locked_ledger_box": "small_item",
   "pawnshop_front__pawn_sign": "wall_decor",
+  "pawnshop_front__pawn_sign_street": "wall_decor",
   "pawnshop_front__range_backstop": "floor_item",
   "pawnshop_front__range_bench": "table",
   "pawnshop_front__range_tally_board": "wall_decor",

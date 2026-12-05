@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FacadeData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="1_h6sku"]
+
+[resource]
+script = ExtResource("1_h6sku")
+id = &"street_market"
+display_name = "食堂（對外的櫃台、橘色燈）"
+ground = PackedStringArray("res://art/environment/facades/street_market_g0.png", "res://art/environment/facades/street_market_g1.png", "res://art/environment/facades/street_market_g2.png", "res://art/environment/facades/street_market_g3.png", "res://art/environment/facades/street_market_g4.png", "res://art/environment/facades/street_market_g5.png")
+body = PackedStringArray("res://art/environment/facades/street_market_b0.png", "res://art/environment/facades/street_market_b1.png", "res://art/environment/facades/street_market_b2.png")
+cap = PackedStringArray("res://art/environment/facades/street_market_cap0.png", "res://art/environment/facades/street_market_cap1.png", "res://art/environment/facades/street_market_cap2.png")
+ground_height = 88.0
+body_height = 72.0
+cap_height = 24.0
+lights = {"street_market_g0": Vector3(30, 42, 1), "street_market_g3": Vector3(0, 42, 1.625)}
+light_color = Color(1, 0.72, 0.42, 1)

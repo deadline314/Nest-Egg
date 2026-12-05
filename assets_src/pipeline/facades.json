@@ -1334,6 +1334,993 @@
      ]
     }
    ]
+  },
+  {
+   "id": "street_depot",
+   "light_chance": 0,
+   "light_colors": [
+    [
+     1.0,
+     0.9,
+     0.65
+    ]
+   ],
+   "heights": {
+    "ground": 88,
+    "body": 72,
+    "cap": 24
+   },
+   "pal": {
+    "base": "#2a2c37",
+    "light": "#4a4e5f",
+    "dark": "#161822",
+    "mortar": "#0f1218",
+    "tones": [
+     "#2a2c37",
+     "#30323d",
+     "#262932"
+    ],
+    "frame": "#242935",
+    "frame_light": "#51586d",
+    "glass": "#0c1222",
+    "glass_light": "#26385a",
+    "metal": "#3e4251",
+    "metal_dark": "#232732",
+    "accent": "#a6742e",
+    "accent2": "#2c6e86"
+   },
+   "wall": {
+    "kind": "slab",
+    "cols": 2,
+    "rows": 3,
+    "stains": 5,
+    "cracks": 2
+   },
+   "ground": [
+    {
+     "span": 2,
+     "items": [
+      {
+       "t": "shutter",
+       "cx": 58,
+       "w": 88,
+       "h": 66
+      },
+      {
+       "t": "meter",
+       "x": 112,
+       "y": 54
+      }
+     ]
+    },
+    {
+     "items": []
+    }
+   ],
+   "body": [
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 32,
+       "w": 22,
+       "h": 30,
+       "y": 12
+      }
+     ]
+    },
+    {
+     "items": []
+    }
+   ],
+   "cap": [
+    {
+     "clutter": [
+      {
+       "t": "condenser",
+       "x": 20
+      }
+     ]
+    },
+    {
+     "clutter": []
+    }
+   ],
+   "below": [
+    1
+   ]
+  },
+  {
+   "id": "street_flat",
+   "light_chance": 0,
+   "light_colors": [
+    [
+     1.0,
+     0.62,
+     0.75
+    ]
+   ],
+   "heights": {
+    "ground": 88,
+    "body": 72,
+    "cap": 24
+   },
+   "pal": {
+    "base": "#372a42",
+    "light": "#524366",
+    "dark": "#1f1829",
+    "mortar": "#17111e",
+    "tones": [
+     "#372a42"
+    ],
+    "frame": "#31364a",
+    "frame_light": "#616d8d",
+    "glass": "#0e1428",
+    "glass_light": "#26385a",
+    "metal": "#485161",
+    "metal_dark": "#2b3240",
+    "accent": "#b0782e",
+    "accent2": "#2c6e86"
+   },
+   "wall": {
+    "kind": "plaster",
+    "groove": 11,
+    "stains": 4,
+    "cracks": 1
+   },
+   "ground": [
+    {
+     "items": [
+      {
+       "t": "door",
+       "cx": 32,
+       "w": 30,
+       "h": 68,
+       "lamp": 1
+      },
+      {
+       "t": "meter",
+       "x": 52,
+       "y": 52
+      }
+     ]
+    },
+    {
+     "span": 2,
+     "items": [
+      {
+       "t": "shop",
+       "cx": 64,
+       "w": 98,
+       "h": 36,
+       "sill": 20,
+       "lit": 1,
+       "gain": 0.75,
+       "cloth": "#8c3a64"
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 32,
+       "w": 22,
+       "h": 30,
+       "y": 28,
+       "bars": 1
+      },
+      {
+       "t": "pipe",
+       "x": 2
+      }
+     ]
+    },
+    {
+     "items": []
+    }
+   ],
+   "body": [
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 18,
+       "w": 18,
+       "h": 30,
+       "y": 12
+      },
+      {
+       "t": "window",
+       "cx": 46,
+       "w": 18,
+       "h": 30,
+       "y": 12
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 18,
+       "w": 18,
+       "h": 30,
+       "y": 12,
+       "lit": 1
+      },
+      {
+       "t": "window",
+       "cx": 46,
+       "w": 18,
+       "h": 30,
+       "y": 12,
+       "lit": 1,
+       "inside": "person"
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 18,
+       "w": 18,
+       "h": 30,
+       "y": 12,
+       "lit": 1,
+       "inside": "plant"
+      }
+     ]
+    }
+   ],
+   "cap": [
+    {
+     "clutter": [
+      {
+       "t": "antenna",
+       "x": 40
+      }
+     ]
+    },
+    {
+     "clutter": []
+    },
+    {
+     "clutter": [
+      {
+       "t": "condenser",
+       "x": 10
+      },
+      {
+       "t": "pipe",
+       "x": 50
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "street_shop",
+   "light_chance": 0,
+   "light_colors": [
+    [
+     1.0,
+     0.82,
+     0.55
+    ]
+   ],
+   "heights": {
+    "ground": 88,
+    "body": 72,
+    "cap": 24
+   },
+   "pal": {
+    "base": "#273846",
+    "light": "#435a6d",
+    "dark": "#141f28",
+    "mortar": "#0e151c",
+    "tones": [
+     "#273846"
+    ],
+    "frame": "#303c4d",
+    "frame_light": "#6b7994",
+    "glass": "#0c1426",
+    "glass_light": "#26385a",
+    "metal": "#4c566a",
+    "metal_dark": "#2a3343",
+    "accent": "#a6742e",
+    "accent2": "#8c3a64"
+   },
+   "wall": {
+    "kind": "plaster",
+    "groove": 8,
+    "stains": 3,
+    "cracks": 1
+   },
+   "ground": [
+    {
+     "items": [
+      {
+       "t": "shop",
+       "cx": 33,
+       "w": 46,
+       "h": 36,
+       "sill": 22,
+       "lit": 1,
+       "gain": 0.8,
+       "bars": 1
+      },
+      {
+       "t": "vent",
+       "x": 8,
+       "y": 82,
+       "w": 14,
+       "h": 6
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "mailbox",
+       "x": 6,
+       "y": 46
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 34,
+       "w": 30,
+       "h": 30,
+       "y": 30,
+       "bars": 1
+      },
+      {
+       "t": "pipe",
+       "x": 57
+      }
+     ]
+    },
+    {
+     "items": []
+    }
+   ],
+   "body": [
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 32,
+       "w": 22,
+       "h": 30,
+       "y": 12,
+       "lit": 1,
+       "inside": "plant"
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 32,
+       "w": 22,
+       "h": 30,
+       "y": 12,
+       "lit": 1,
+       "inside": "person"
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 32,
+       "w": 22,
+       "h": 30,
+       "y": 12
+      },
+      {
+       "t": "pipe",
+       "x": 57
+      }
+     ]
+    }
+   ],
+   "cap": [
+    {
+     "clutter": [
+      {
+       "t": "tank",
+       "x": 34
+      }
+     ]
+    },
+    {
+     "clutter": []
+    },
+    {
+     "clutter": [
+      {
+       "t": "antenna",
+       "x": 22
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "street_wall",
+   "light_chance": 0,
+   "light_colors": [
+    [
+     1.0,
+     0.9,
+     0.65
+    ]
+   ],
+   "heights": {
+    "ground": 52,
+    "body": 72,
+    "cap": 24
+   },
+   "pal": {
+    "base": "#2a2c37",
+    "light": "#4a4e5f",
+    "dark": "#161822",
+    "mortar": "#0f1218",
+    "tones": [
+     "#2a2c37",
+     "#30323d",
+     "#262932"
+    ],
+    "frame": "#242935",
+    "frame_light": "#51586d",
+    "glass": "#0c1222",
+    "glass_light": "#26385a",
+    "metal": "#3e4251",
+    "metal_dark": "#232732",
+    "accent": "#a6742e",
+    "accent2": "#2c6e86"
+   },
+   "wall": {
+    "kind": "slab",
+    "cols": 2,
+    "rows": 2,
+    "stains": 4,
+    "cracks": 2
+   },
+   "ground": [
+    {
+     "items": []
+    }
+   ],
+   "body": [
+    {
+     "items": []
+    }
+   ],
+   "cap": [
+    {
+     "parapet": 6,
+     "clutter": []
+    }
+   ]
+  },
+  {
+   "id": "street_market",
+   "light_chance": 0,
+   "light_colors": [
+    [
+     1.0,
+     0.72,
+     0.42
+    ]
+   ],
+   "heights": {
+    "ground": 88,
+    "body": 72,
+    "cap": 24
+   },
+   "pal": {
+    "base": "#273846",
+    "light": "#435a6d",
+    "dark": "#141f28",
+    "mortar": "#0e151c",
+    "tones": [
+     "#273846"
+    ],
+    "frame": "#303c4d",
+    "frame_light": "#6b7994",
+    "glass": "#0c1426",
+    "glass_light": "#26385a",
+    "metal": "#4c566a",
+    "metal_dark": "#2a3343",
+    "accent": "#a6742e",
+    "accent2": "#8c3a64"
+   },
+   "wall": {
+    "kind": "plaster",
+    "groove": 8,
+    "stains": 4,
+    "cracks": 2
+   },
+   "ground": [
+    {
+     "items": [
+      {
+       "t": "door",
+       "cx": 30,
+       "w": 30,
+       "h": 68,
+       "lamp": 1,
+       "hinge": 1
+      },
+      {
+       "t": "meter",
+       "x": 52,
+       "y": 52
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "pipe",
+       "x": 57
+      },
+      {
+       "t": "mailbox",
+       "x": 8,
+       "y": 46
+      }
+     ]
+    },
+    {
+     "span": 2,
+     "items": [
+      {
+       "t": "counter",
+       "cx": 64,
+       "w": 104,
+       "h": 40,
+       "sill": 22,
+       "lit": 1,
+       "gain": 0.8,
+       "cloth": "#7a3a2c"
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "shutter",
+       "cx": 32,
+       "w": 48,
+       "h": 64
+      }
+     ]
+    },
+    {
+     "items": []
+    }
+   ],
+   "body": [
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 18,
+       "w": 20,
+       "h": 30,
+       "y": 12
+      },
+      {
+       "t": "window",
+       "cx": 46,
+       "w": 20,
+       "h": 30,
+       "y": 12
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 18,
+       "w": 20,
+       "h": 30,
+       "y": 12,
+       "lit": 1,
+       "inside": "plant"
+      },
+      {
+       "t": "window",
+       "cx": 46,
+       "w": 20,
+       "h": 30,
+       "y": 12,
+       "lit": 1
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 18,
+       "w": 20,
+       "h": 30,
+       "y": 12
+      },
+      {
+       "t": "pipe",
+       "x": 57
+      }
+     ]
+    }
+   ],
+   "cap": [
+    {
+     "clutter": [
+      {
+       "t": "tank",
+       "x": 12
+      },
+      {
+       "t": "pipe",
+       "x": 50
+      }
+     ]
+    },
+    {
+     "clutter": []
+    },
+    {
+     "clutter": [
+      {
+       "t": "antenna",
+       "x": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "street_tower",
+   "light_chance": 0,
+   "light_colors": [
+    [
+     0.5,
+     0.82,
+     1.0
+    ]
+   ],
+   "heights": {
+    "ground": 88,
+    "body": 72,
+    "cap": 24
+   },
+   "pal": {
+    "base": "#2a2c37",
+    "light": "#4a4e5f",
+    "dark": "#161822",
+    "mortar": "#0f1218",
+    "tones": [
+     "#2a2c37",
+     "#30323d",
+     "#262932"
+    ],
+    "frame": "#242935",
+    "frame_light": "#51586d",
+    "glass": "#0c1222",
+    "glass_light": "#26385a",
+    "metal": "#3e4251",
+    "metal_dark": "#232732",
+    "accent": "#a6742e",
+    "accent2": "#2c6e86"
+   },
+   "wall": {
+    "kind": "slab",
+    "cols": 2,
+    "rows": 2,
+    "stains": 4,
+    "cracks": 2
+   },
+   "ground": [
+    {
+     "items": [
+      {
+       "t": "door",
+       "cx": 34,
+       "w": 30,
+       "h": 68,
+       "lamp": 1
+      },
+      {
+       "t": "vent",
+       "x": 6,
+       "y": 80,
+       "w": 12,
+       "h": 6
+      }
+     ]
+    },
+    {
+     "span": 2,
+     "items": [
+      {
+       "t": "shop",
+       "cx": 64,
+       "w": 92,
+       "h": 36,
+       "sill": 20,
+       "lit": 1,
+       "gain": 0.7,
+       "cloth": "#2c5a72"
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 32,
+       "w": 26,
+       "h": 30,
+       "y": 28,
+       "bars": 1
+      },
+      {
+       "t": "meter",
+       "x": 54,
+       "y": 44
+      }
+     ]
+    },
+    {
+     "items": []
+    }
+   ],
+   "body": [
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 34,
+       "w": 30,
+       "h": 30,
+       "y": 12,
+       "lit": 1
+      },
+      {
+       "t": "cage",
+       "cx": 34,
+       "w": 40,
+       "h": 34,
+       "y": 9,
+       "laundry": [
+        "#5a7486",
+        "#8a8276",
+        "#6a4a58"
+       ]
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 34,
+       "w": 30,
+       "h": 30,
+       "y": 12
+      },
+      {
+       "t": "cage",
+       "cx": 34,
+       "w": 40,
+       "h": 34,
+       "y": 9
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 17,
+       "w": 22,
+       "h": 30,
+       "y": 12
+      },
+      {
+       "t": "condenser",
+       "x": 31,
+       "y": 30
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 34,
+       "w": 30,
+       "h": 30,
+       "y": 12,
+       "lit": 1,
+       "inside": "person"
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "pipe",
+       "x": 8
+      }
+     ]
+    }
+   ],
+   "cap": [
+    {
+     "clutter": [
+      {
+       "t": "condenser",
+       "x": 18
+      }
+     ]
+    },
+    {
+     "clutter": []
+    },
+    {
+     "clutter": [
+      {
+       "t": "tank",
+       "x": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "street_dock",
+   "light_chance": 0,
+   "light_colors": [
+    [
+     1.0,
+     0.82,
+     0.55
+    ]
+   ],
+   "heights": {
+    "ground": 88,
+    "body": 72,
+    "cap": 24
+   },
+   "pal": {
+    "base": "#272c36",
+    "light": "#454c5b",
+    "dark": "#161822",
+    "mortar": "#0f1218",
+    "tones": [
+     "#272c36",
+     "#2d323c",
+     "#232831"
+    ],
+    "frame": "#242935",
+    "frame_light": "#51586d",
+    "glass": "#0c1222",
+    "glass_light": "#26385a",
+    "metal": "#3e4251",
+    "metal_dark": "#232732",
+    "accent": "#a6742e",
+    "accent2": "#2c6e86"
+   },
+   "wall": {
+    "kind": "slab",
+    "cols": 1,
+    "rows": 3,
+    "stains": 6,
+    "cracks": 2
+   },
+   "ground": [
+    {
+     "span": 2,
+     "items": [
+      {
+       "t": "slider",
+       "cx": 64,
+       "w": 100,
+       "h": 74
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "lamp",
+       "x": 32,
+       "y": 72
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "vent",
+       "x": 10,
+       "y": 40,
+       "w": 22,
+       "h": 14
+      },
+      {
+       "t": "pipe",
+       "x": 54
+      }
+     ]
+    },
+    {
+     "items": []
+    }
+   ],
+   "body": [
+    {
+     "items": [
+      {
+       "t": "strip",
+       "cx": 32,
+       "w": 52,
+       "h": 13,
+       "y": 26
+      }
+     ]
+    },
+    {
+     "items": []
+    },
+    {
+     "items": [
+      {
+       "t": "strip",
+       "cx": 32,
+       "w": 52,
+       "h": 13,
+       "y": 26,
+       "lit": 1,
+       "gain": 1.1
+      }
+     ]
+    }
+   ],
+   "below": [
+    1
+   ],
+   "cap": [
+    {
+     "clutter": []
+    },
+    {
+     "clutter": [
+      {
+       "t": "pipe",
+       "x": 18
+      },
+      {
+       "t": "pipe",
+       "x": 30
+      }
+     ]
+    }
+   ]
   }
  ]
 }

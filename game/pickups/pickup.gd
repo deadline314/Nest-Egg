@@ -31,6 +31,7 @@ var _glint_offset := randf() * GLINT_PERIOD
 var _collection_finished := false
 var _emission: _Emission
 var _world_sprite: Dictionary = {}
+var _placed := false
 var _near := 0.0
 var _player_ref := PlayerRef.new()
 
@@ -122,6 +123,7 @@ func _draw_fallback_emission(_canvas: Node2D) -> void:
 func _draw_world_sprite(key: String) -> bool:
 	var sprite := ItemIcons.world(key)
 	_world_sprite = sprite
+	_placed = sprite.get("placed", false)
 	if sprite.is_empty():
 		return false
 	draw_texture_rect(sprite["base"], Rect2(Vector2(-ItemIcons.WORLD_SIZE.x * 0.5, -ItemIcons.WORLD_SIZE.y * 0.5 - 4.0), ItemIcons.WORLD_SIZE), false)
@@ -151,8 +153,20 @@ func outline_strength() -> float:
 	return level
 
 
+## 小圖目前的位置：一般拾取物上下浮動；擺在地上的東西（ItemIcons.world 的 placed）底邊貼著地面不動。
+func _hover() -> Vector2:
+	return Vector2(0, -8 + (0.0 if _placed else sin(_time * BOB_SPEED) * BOB_HEIGHT))
+
+
+## 圖上發光印刷的亮度：擺在地上的東西沒有輪廓可以提醒，改成玩家靠近時印刷慢慢變亮。
+func _print_glow() -> Color:
+	if not _placed:
+		return LightKit.glow(Color(1, 1, 1, 0.25), 1.1 + 0.1 * sin(_time * 5.0))
+	return LightKit.glow(Color(1, 1, 1, lerpf(0.4, 1.0, _near)), outline_strength() * 1.7)
+
+
 func _draw() -> void:
-	draw_set_transform(Vector2(0, -8 + sin(_time * BOB_SPEED) * BOB_HEIGHT))
+	draw_set_transform(_hover())
 	_draw_icon()
 	draw_set_transform(Vector2.ZERO)
 
@@ -198,7 +212,7 @@ class _Emission:
 	var pickup: Pickup
 
 	func _draw() -> void:
-		draw_set_transform(Vector2(0, -8 + sin(pickup._time * BOB_SPEED) * BOB_HEIGHT))
+		draw_set_transform(pickup._hover())
 		var sprite := pickup._world_sprite
 		if not sprite.is_empty():
 			var base: Texture2D = sprite["base"]
@@ -213,7 +227,7 @@ class _Emission:
 				draw_texture_rect(outline, Rect2(origin - pad, size + pad * 2.0), false, Color(tint, pickup.outline_strength()))
 			var glow: Texture2D = sprite["glow"]
 			if glow != null:
-				draw_texture_rect(glow, Rect2(origin, size), false, LightKit.glow(Color(1, 1, 1, 0.25), 1.1 + 0.1 * sin(pickup._time * 5.0)))
+				draw_texture_rect(glow, Rect2(origin, size), false, pickup._print_glow())
 		else:
 			pickup._draw_fallback_emission(self)
 		_draw_glint()
@@ -226,7 +240,7 @@ class _Emission:
 		var t := phase / GLINT_TIME
 		var strength := sin(t * PI)
 		var color := Color(Fx.hdr(Palette.WHITE, 2.0), strength)
-		var center := Vector2(3.0, -4.0)
+		var center := Vector2(4.8, -4.6) if pickup._placed else Vector2(3.0, -4.0)  # 擺在地上的東西閃在紙角
 		var reach := 2.0 + 3.5 * strength
 		draw_line(center - Vector2(reach, 0.0), center + Vector2(reach, 0.0), color, 1.0)
 		draw_line(center - Vector2(0.0, reach), center + Vector2(0.0, reach), color, 1.0)

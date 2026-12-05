@@ -42,6 +42,7 @@ static func item_hd(icon: String) -> Texture2D:
 
 
 ## 場景裡的拾取小圖：{"base": Texture2D, "glow": Texture2D（可能是 null）}；沒有圖回傳空字典，呼叫端改用程式繪製。
+## 有 _n 法線圖的小圖是「擺在地上的東西」："placed" 為 true，跟著燈受光、站在地上不浮動、不描輪廓（BG-124）。
 static func world(key: String) -> Dictionary:
 	if key.is_empty():
 		return {}
@@ -54,7 +55,11 @@ static func world(key: String) -> Dictionary:
 		if base != null:
 			var glow_path := WORLD_DIR.path_join(key + "_glow.png")
 			result = {"base": base, "glow": load(glow_path) as Texture2D if ResourceLoader.exists(glow_path) else null}
-			result["outline"] = _world_outline(base)
+			result["placed"] = ResourceLoader.exists(WORLD_DIR.path_join(key + "_n.png"))
+			if result["placed"]:
+				result["base"] = LitTextures.load_texture(base_path)
+			else:
+				result["outline"] = _world_outline(base)
 	_world_cache[key] = result
 	return result
 

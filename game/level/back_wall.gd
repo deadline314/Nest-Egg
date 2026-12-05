@@ -15,6 +15,9 @@ const WALL_COLOR := Color("1a2030")
 const SEAM_COLOR := Color("262e42")
 const PILLAR_COLOR := Color("1d2436")
 const FACADE_COLOR := Color("171b2b")
+## 一樓店面的光（BG-124）：強度 1 是一扇一個模組寬的店面櫥窗。
+const STREET_LIGHT_ENERGY := 0.55
+const STREET_LIGHT_RADIUS := 74.0
 const GLASS_COLOR := Color("0d1424")
 const SHUTTER_COLOR := Color("232838")
 
@@ -92,6 +95,12 @@ func setup(layout: LevelLayout, p_seed := 1, theme: EnvironmentTheme = null) -> 
 		ambient.set_ambient(theme.facade_ambient)
 		add_child(ambient)
 		ambient.build_chunks(Rect2(Vector2.ZERO, size))
+	for source in geometry.street_lights:
+		var strength := float(source["strength"])
+		var light := LightKit.create_point_light(source["color"], STREET_LIGHT_RADIUS * sqrt(strength), STREET_LIGHT_ENERGY * minf(1.0, strength))
+		light.name = "StreetLight"
+		light.position = source["at"]
+		add_child(light, true)
 	if not interior_rects.is_empty():
 		var inside := _InteriorBacks.new()
 		inside.name = "InteriorBacks"
@@ -170,14 +179,34 @@ func _draw_interior(canvas: CanvasItem, col: int, rect: Rect2) -> void:
 		canvas.draw_line(Vector2(x + 2, rect.position.y), Vector2(x + 2, rect.end.y), SEAM_COLOR, 1.0)
 
 
+## 一塊立面模組。分塊開著重複取樣（地形平鋪要用），立面貼圖取到最邊會混進對面那一邊，棟與棟之間多一條細線；
+## 立面貼圖本身改成不重複取樣，邊緣延伸自己的顏色，模組裡面每個像素不變（BG-124）。
+static func draw_module(canvas: CanvasItem, texture: Texture2D, area: Rect2, tone := Color.WHITE) -> void:
+	canvas.draw_texture_rect(_clamped(texture), area, false, tone)
+
+
+static var _clamped_cache: Dictionary[Texture2D, CanvasTexture] = {}
+
+
+static func _clamped(texture: Texture2D) -> Texture2D:
+	if texture is CanvasTexture:
+		(texture as CanvasTexture).texture_repeat = CanvasItem.TEXTURE_REPEAT_DISABLED  # 只有立面在用的貼圖
+		return texture
+	if not _clamped_cache.has(texture):
+		var wrapped := CanvasTexture.new()
+		wrapped.diffuse_texture = texture
+		wrapped.texture_repeat = CanvasItem.TEXTURE_REPEAT_DISABLED
+		_clamped_cache[texture] = wrapped
+	return _clamped_cache[texture]
+
+
 ## 街邊建築立面：店面玻璃（帶反光）、鐵捲門、冷氣機、招牌底座。
 func _draw_facade(canvas: CanvasItem, col: int, rect: Rect2) -> void:
 	if col < _col_modules.size() and not _col_modules[col].is_empty():
 		for module: Dictionary in _col_modules[col]:
 			var area: Rect2 = module["rect"]
 			if area.intersects(rect):
-				var texture := lit_texture(str(module["path"]), Vector2i(area.size) * 4)
-				canvas.draw_texture_rect(texture, area, false)
+				draw_module(canvas, lit_texture(str(module["path"]), Vector2i(area.size) * 4), area)
 		return
 	var panel := float(_tile * PANEL_TILES)
 	var left := col * panel
@@ -232,7 +261,10 @@ class _FacadeGlow:
 					continue
 				var glow := walls._optional(FacadeData.glow_path(str(module["path"])))
 				if glow != null:
-					canvas.draw_texture_rect(glow, area, false, LightKit.glow(Color.WHITE, 1.25))
+					var tone := LightKit.glow(Color.WHITE, 1.25)
+					if module.has("room"):
+						tone.a = 2.0 + float(module["room"])  # 見 window_life.gdshader
+					BackWall.draw_module(canvas, glow, area, tone)
 
 
 ## 立面自己的環境光（主題的 facade_ambient，NE-462）：同一張立面模組以自發光、低強度再畫一次。
@@ -273,7 +305,7 @@ void fragment() {
 			for module: Dictionary in modules:
 				var area: Rect2 = module["rect"]
 				if area.intersects(rect):
-					canvas.draw_texture_rect(walls.lit_texture(str(module["path"]), Vector2i(area.size) * 4), area, false)
+					BackWall.draw_module(canvas, walls.lit_texture(str(module["path"]), Vector2i(area.size) * 4), area)
 
 
 ## 挖進地形裡的房間的室內牆：區段的室內貼圖（沒有就用室內牆的顏色加接縫），上緣一條陰影（天花板壓下來）。

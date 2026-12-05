@@ -5815,6 +5815,21 @@
       1.0
     ]
   },
+  "pawnshop_front__pawn_sign_street": {
+    "spans": [
+      [
+        0.05396,
+        0.96403
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "pawnshop_front__tag_shelf": {
     "spans": [
       [
@@ -8923,6 +8938,29 @@
       [
         0.0,
         1.0
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "harbor_street__chained_stall": {
+    "spans": [
+      [
+        0.05882,
+        0.10644
+      ],
+      [
+        0.70588,
+        0.7507
+      ],
+      [
+        0.85154,
+        0.90476
       ]
     ],
     "bottom_margin": 0.0,

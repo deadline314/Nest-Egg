@@ -14,6 +14,8 @@ var ground := PackedFloat32Array()
 var deep := PackedFloat32Array()
 var modules: Array[Array] = []
 var support_rects: Array[Rect2] = []
+## 立面上真的會照到街上的光源：{"at": Vector2, "strength": float, "color": Color}（亮著的店面、門燈）。
+var street_lights: Array[Dictionary] = []
 
 func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> void:
 	var tile := layout.tile_size
@@ -59,6 +61,7 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 	deep.resize(columns)
 	modules.resize(columns)
 	support_rects.clear()
+	street_lights.clear()
 	for col in columns:
 		var covered := 0
 		var surface := INF
@@ -88,23 +91,37 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 			var key := seed_value + group * 13
 			# 不規則的屋頂線：同一棟樓的每一欄各自挑一樓與樓層模組，相鄰兩欄不會是同一張。
 			var spread := col * 5 if facade.varied_roofline else 0
-			var y := ground[col] - FacadeData.GROUND_HEIGHT
+			var building := theme.building_at(col * PANEL_TILES)
+			var at := building.index_at(col * PANEL_TILES) if building != null else -1
+			if building != null:
+				facade = building.facade
+			var y := ground[col] - facade.ground_height
 			var parts: Array[Dictionary] = []
-			parts.append({"rect": Rect2(left, y, panel, FacadeData.GROUND_HEIGHT), "path": FacadeData.pick(facade.ground, key + spread)})
-			var floors := maxi(1, int((ground[col] - facade_top[col] - FacadeData.GROUND_HEIGHT - FacadeData.CAP_HEIGHT) / FacadeData.BODY_HEIGHT))
+			parts.append({"rect": Rect2(left, y, panel, facade.ground_height), "path": FacadeData.pick(facade.ground, building.ground[at] if building != null else key + spread)})
+			if building != null:
+				parts[0]["room"] = 0.0  # 一樓的燈真的照到街上，不跟著窗光閃
+			var floors := building.floors.size() if building != null \
+					else maxi(1, int((ground[col] - facade_top[col] - facade.ground_height - facade.cap_height) / facade.body_height))
 			for i in floors:
-				y -= FacadeData.BODY_HEIGHT
-				parts.append({"rect": Rect2(left, y, panel, FacadeData.BODY_HEIGHT), "path": FacadeData.pick(facade.body, key + i * 3 + col % 2 + spread)})
-			y -= FacadeData.CAP_HEIGHT
-			parts.append({"rect": Rect2(left, y, panel, FacadeData.CAP_HEIGHT), "path": FacadeData.pick(facade.cap, key + spread)})
+				y -= facade.body_height
+				parts.append({"rect": Rect2(left, y, panel, facade.body_height), "path": FacadeData.pick(facade.body, building.floors[i][at] if building != null else key + i * 3 + col % 2 + spread)})
+				if building != null:
+					parts[-1]["room"] = fposmod(0.17 + col * 0.61803 + i * 0.37, 1.0)  # 一個模組是一戶，燈一起閃；黃金比例讓會閃的戶沿街平均分散
+			var lamp: Vector3 = facade.lights.get(str(parts[0]["path"]).get_file().get_basename(), Vector3.ZERO)
+			if lamp.z > 0.0:
+				street_lights.append({"at": Vector2(left + lamp.x, ground[col] - lamp.y), "strength": lamp.z, "color": facade.light_color})
+			y -= facade.cap_height
+			parts.append({"rect": Rect2(left, y, panel, facade.cap_height), "path": FacadeData.pick(facade.cap, building.cap[at] if building != null else key + spread)})
+			if building != null:
+				facade_top[col] = y
 			# 地面以下還有看得到的空間（屋頂的裂縫、下一層、平台底下）：同一棟樓往下多蓋幾層標準樓層，
 			# 從縫裡看到的是這棟樓的牆，不是遠景。實心地形會蓋住多畫的部分。
 			var below := ground[col]
 			var lower_floor := 0
 			while below < deep[col] - 0.5:
-				parts.append({"rect": Rect2(left, below, panel, FacadeData.BODY_HEIGHT),
+				parts.append({"rect": Rect2(left, below, panel, facade.body_height),
 						"path": FacadeData.pick(facade.below if not facade.below.is_empty() else facade.body, key + 101 + lower_floor * 3 + col % 2)})
-				below += FacadeData.BODY_HEIGHT
+				below += facade.body_height
 				lower_floor += 1
 			modules[col] = parts
 			for part in parts:

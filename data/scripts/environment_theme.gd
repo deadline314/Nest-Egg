@@ -4,6 +4,10 @@ extends Resource
 ## 關卡沒有指定主題時，沿用原本的單一金屬面板與程式繪製立面。
 
 @export var zones: Array[EnvZone] = []
+## 照設計排好的樓（BG-114）：一棟一種窗型，亮窗成組，棟與棟之間留空。沒寫到的欄照區段的立面隨機挑。
+@export var buildings: Array[FacadeBuilding] = []
+## 走道的落地柱不能立在前面的欄（x＝從、y＝到，含兩端）：看板、攤子、櫃台被柱子切成兩半就看不懂（BG-114）。
+@export var clear_fronts: Array[Vector2i] = []
 ## 道具資料夾（地圖 JSON 的 props 以 id 在這裡找）。
 @export_dir var prop_dir: String = "res://data/environment/props"
 ## 額外的道具資料夾（例如各場景的專屬物件）；先找 prop_dir，找不到再依序找這裡。
@@ -32,10 +36,20 @@ func zone_at(tile: int) -> EnvZone:
 	return result
 
 
+## 蓋在指定欄的樓；沒有排到回傳 null（照原本的規則）。
+func building_at(tile: int) -> FacadeBuilding:
+	for building in buildings:
+		if building != null and building.index_at(tile) >= 0:
+			return building if building.validate().is_empty() else null  # 寫錯的樓（validate 會報）不蓋，照原本的規則
+	return null
+
+
 func validate() -> PackedStringArray:
 	var problems := PackedStringArray()
 	if zones.is_empty():
 		problems.append("環境主題沒有任何區段")
+	for building in buildings:
+		problems.append_array(building.validate() if building != null else PackedStringArray(["環境主題的樓有空項目"]))
 	if sky != null:
 		problems.append_array(sky.validate())
 	for layer in backdrop:

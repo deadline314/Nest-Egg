@@ -122,12 +122,18 @@ func _test_facades() -> void:
 	for res in list:
 		var f := res as FacadeData
 		check(f.validate().is_empty(), "立面 %s 的模組貼圖都存在" % f.id)
-		for group: Array in [[f.ground, FacadeData.GROUND_HEIGHT, "一樓"], [f.body, FacadeData.BODY_HEIGHT, "標準樓層"], [f.cap, FacadeData.CAP_HEIGHT, "女兒牆"]]:
+		for group: Array in [[f.ground, f.ground_height, "一樓"], [f.body, f.body_height, "標準樓層"], [f.cap, f.cap_height, "女兒牆"]]:
 			for path: String in group[0]:
 				var size := Vector2(_png_size(path))
 				check(size.x >= FacadeData.MODULE_WIDTH * 4.0 and size.x <= 1024.0, "立面 %s %s模組寬度至少 4 倍解析度且不超過 1024（%s）" % [f.id, group[2], size])
 				check(absf(size.x / size.y - FacadeData.MODULE_WIDTH / float(group[1])) < 0.03, "立面 %s %s模組長寬比是 %d:%d（%s）" % [f.id, group[2], int(FacadeData.MODULE_WIDTH), int(group[1]), path.get_file()])
-		check(ResourceLoader.exists(FacadeData.glow_path(f.body[0])), "立面 %s 有自發光層" % f.id)
+		# 主角用得到大小的樓（BG-124）可以整棟沒開燈（停業的店、圍牆）；寫了 lights 的一樓一定看得到那盞燈。
+		if is_equal_approx(f.body_height, FacadeData.BODY_HEIGHT):
+			check(Array(f.body).any(func(path: String) -> bool: return ResourceLoader.exists(FacadeData.glow_path(path))), "立面 %s 有自發光層" % f.id)
+		for lit: String in f.lights:
+			var lamp := f.lights[lit]
+			check(Array(f.ground).any(func(path: String) -> bool: return path.get_file().get_basename() == lit and ResourceLoader.exists(FacadeData.glow_path(path))), "立面 %s 會照到街上的 %s 看得到燈" % [f.id, lit])
+			check(lamp.y > 0.0 and lamp.y < f.ground_height and lamp.z > 0.0, "立面 %s 的 %s 燈在一樓的高度內（%s）" % [f.id, lit, lamp])
 		check(ResourceLoader.exists(f.body[0].get_basename() + "_n.png"), "立面 %s 有法線貼圖" % f.id)
 
 
@@ -1287,6 +1293,12 @@ func _test_lamp_fixtures() -> void:
 	var on_wall := Lamp.new()
 	on_wall.use_fixture(&"bulkhead_wall")
 	check(not on_wall.is_supported(), "壁掛的燈背後沒有牆時回報沒有支撐")
+	on_wall.use_fixture(&"gooseneck_sign", {&"wall": true})
+	var seat := on_wall._seat_offset_x()
+	on_wall.settle(Callable(), func(at: Vector2) -> bool: return signf(at.x) != signf(seat))
+	check(on_wall.flipped and signf(on_wall._seat_offset_x()) != signf(seat), "牆剛好到燈座那一側為止時，壁掛的燈翻到有牆的那一側")
+	on_wall.settle(Callable(), func(_at: Vector2) -> bool: return false)
+	check(on_wall.flipped, "兩側都沒有牆時維持原樣")
 	on_wall.free()
 	check(LampFixtures.pick(wanted, {}, 0, 0) == &"", "沒有任何支撐時不給燈具")
 	# 不存在的款式：燈照樣亮，只是沒有燈具圖。
@@ -2474,6 +2486,8 @@ func _test_midground_and_haze() -> void:
 		walls.setup(layout, hash(level_data.id), level_data.environment)
 		var planned := Midground.plan(spec, layout, dirs, taken, entity_x, enemy_x, level_data.id, walls)
 		check(planned.size() >= 3, "%s places some mid-ground pieces (%d)" % [level_data.id, planned.size()])
+		if (spec as Dictionary).has("at"):
+			check(planned.size() == (spec["at"] as Array).size(), "%s places every mid-ground piece it names (%d of %d)" % [level_data.id, planned.size(), (spec["at"] as Array).size()])
 		var rects: Array[Rect2] = []
 		for entry in planned:
 			var prop := PropLibrary.find_in(StringName(str(entry["id"])), dirs)
@@ -2495,6 +2509,7 @@ func _test_midground_and_haze() -> void:
 			check(nearby <= (Midground.MAX_PER_VIEW_COMBAT + 1 if combat else Midground.MAX_PER_VIEW + 1), "%s mid-ground density around x=%.0f stays under the cap (%d)" % [level_data.id, rect.position.x, nearby])
 	check(checked >= 2, "at least two areas have a mid-ground (%d)" % checked)
 	check(Midground.plan({"pieces": ["no_such_prop"]}, LevelBuilder.parse(load("res://data/levels/ch3_glass_edge.tres") as LevelData), PackedStringArray([PropLibrary.DEFAULT_DIR]), [] as Array[Rect2], PackedFloat32Array(), PackedFloat32Array(), "test_midground_bad").is_empty(), "a mid-ground made of unknown props places nothing")
+	check(Midground.plan({"pieces": ["vending_machine"], "spacing": [200, 300], "at": [["trash_can", 4]]}, LevelBuilder.parse(load("res://data/levels/ch3_glass_edge.tres") as LevelData), PackedStringArray([PropLibrary.DEFAULT_DIR]), [] as Array[Rect2], PackedFloat32Array(), PackedFloat32Array(), "test_midground_bad").is_empty(), "a mid-ground that names a piece it does not list places nothing")
 
 	var previous_quality := Settings.get_light_quality()
 	Settings.set_light_quality(LightQuality.Tier.HIGH)
