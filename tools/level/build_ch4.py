@@ -117,7 +117,8 @@ PORTALS = {
 
 THEMES = {
     "pawnshop": ("concrete", ["shopfront", "brick_block"], "brick", 0.0, "sky_haze",   # 依劇情時段換天空（畫面線 e18ba7215）
-                 ["pawnshop_front", "pawnshop_kitchen", "basement_door", "harbor_street", "radio_workbench"]),
+                 ["pawnshop_front", "pawnshop_kitchen", "basement_door", "harbor_street", "radio_workbench",
+                  "anchor_phone_booth", "clinic"]),
     "ward_reception": ("facility_floor", ["facility_wall"], "facility_panel", 0.0, "sky_storm", ["clinic", "mezzanine"]),
     "nursing_ward": ("facility_floor", ["facility_wall"], "facility_panel", 0.0, "sky_storm", ["nursing_ward", "clinic"]),
     "revival_lounge": ("facility_floor", ["facility_wall"], "lounge_wall", 0.0, "sky_storm", ["revival_lounge"]),   # 同一間復原館：和第一章一樣的暖色木牆（NE-462）
@@ -230,6 +231,8 @@ def _configure():
 def _pawnshop():
     area = kit.Area("pawnshop", "當舖（赴約）", 112, GROUND, indoor=True)
     kit.pawnshop_shell(area, lot=kit.PAWNSHOP_LOT_DAY)
+    kit.dress_pawnshop_lot(area, "clinic__fern_pot", "harbor_street__umbrella_stand",
+                           "harbor_street__steam_manhole", "anchor_phone_booth__trash_bags")
     area.stand(41, "P")
     area.stand(74, "Ⅰ")
     area.stand(79, "⟹")

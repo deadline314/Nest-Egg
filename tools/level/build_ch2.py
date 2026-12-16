@@ -136,7 +136,7 @@ PORTALS = {
 THEMES = {
     # 第二章室外用灰藍的霧天（BG-77）：和第一章的紫色雨夜在縮圖上分得開。
     # 區域 -> (地形材質, 立面清單, 室內牆面貼圖, 鏤空機率, 天空, 道具資料夾)
-    'pawnshop': ('concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_haze', ['pawnshop_front', 'pawnshop_kitchen', 'basement_door', 'harbor_street', 'radio_workbench']),
+    'pawnshop': ('concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_haze', ['pawnshop_front', 'pawnshop_kitchen', 'basement_door', 'harbor_street', 'radio_workbench', 'anchor_phone_booth']),
     'rooftop': ('rooftop', ['apartment', 'brick_block'], None, 0.22, 'sky_haze', ['rooftop']),
     'harbor_street': ('asphalt', ['shopfront', 'apartment', 'shutter_block'], None, 0.22, 'sky_misty_dawn', ['harbor_street', 'anchor_phone_booth']),
     'market_gate': ('asphalt', ['market_stall'], None, 0.22, 'sky_haze', ['neon_market', 'anchor_phone_booth', 'harbor_street']),
@@ -186,6 +186,8 @@ def build_pawnshop():
     """H1 當舖，隔天早上：老 K 在櫃台結算（S01），工作檯的收音機可以修（S02），樓梯上屋頂找鷺。"""
     a = Area('pawnshop', '當舖（早上）', 112, 20, indoor=True)
     kit.pawnshop_shell(a, lot=kit.PAWNSHOP_LOT_DAY)
+    kit.dress_pawnshop_lot(a, 'anchor_phone_booth__gutter_downpipe', 'anchor_phone_booth__trash_bags',
+                           'harbor_street__steam_manhole', 'anchor_phone_booth__leaning_bicycle')
     a.stand(40, 'P')
     a.stand(43, 'K')
     a.stand(50, 'ⓞ')

@@ -358,6 +358,12 @@
   "pawnshop": {
    "basement_door__locked_iron_door": "當舖後面通地下室的門（第五章劇情）",
    "harbor_street__umbrella_stand": "後門門口的傘架",
+   "anchor_phone_booth__gutter_downpipe": "後空地鄰樓牆上的落水管（BG-124）",
+   "anchor_phone_booth__trash_bags": "後空地鐵捲門前等收的垃圾袋（BG-124）",
+   "anchor_phone_booth__leaning_bicycle": "鄰居靠在後空地牆邊的腳踏車（BG-124）",
+   "harbor_street__steam_manhole": "後空地地上的人孔蓋（BG-124）",
+   "sunlit_district__flower_planters": "鄰居放在後空地矮牆前的花盆（BG-124）",
+   "clinic__fern_pot": "鄰居放在後空地牆邊的盆栽（BG-124）",
    "basement__fee_ledger": "第五章盤點用的手續費帳本",
    "factory_office__scattered_papers": "第五章盤點時散在地上的紙",
    "recording_booth__script_sheets": "第五章葉的稿子"

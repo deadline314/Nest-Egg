@@ -1793,9 +1793,11 @@
    },
    "wall": {
     "kind": "plaster",
-    "groove": 4,
-    "stains": 4,
-    "cracks": 1
+    "groove": 12,
+    "stains": 6,
+    "cracks": 2,
+    "seams": 32,
+    "streaks": 4
    },
    "ground": [
     {

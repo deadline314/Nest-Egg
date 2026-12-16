@@ -139,6 +139,9 @@ static func _switch_and_pump_select_one_target(s: TestSuite) -> void:
 	Story.auto_skip = true
 	level.player.global_position = gate_switch.global_position + Vector2(1.0, 0.0)
 	await s.physics_frames(8)
+	# 互動提示選誰是每個畫出來的影格算一次（CinematicFraming.interaction_prompt_target）；負載高時好幾個物理影格
+	# 會擠在同一個畫出來的影格裡，只等物理影格會讀到搬家前選好的對象。再等兩個畫出來的影格。
+	await s.frames(2)
 	Story.reset_active_presentation(&"maintenance_overlap_ready")
 	Story.auto_skip = false
 	s.check(gate_switch._player_in_range and pump.interaction_available(), "the actual switch and pump interaction ranges overlap")
@@ -150,6 +153,7 @@ static func _switch_and_pump_select_one_target(s: TestSuite) -> void:
 	Story.reset_active_presentation(&"maintenance_switch_checked")
 	level.player.global_position = pump.global_position
 	await s.physics_frames(3)
+	await s.frames(2)   # 同上：等互動對象重新選過
 	s.check(gate_switch._prompt._alpha == 0.0 and not gate_switch._prompt.layout_requested(),
 		"the old gate prompt is gone as soon as the pump owns the shared key")
 	s.check(pump._prompt._player_near() and not gate_switch._prompt._player_near(), "the pump advertises the shared key from its own position")
