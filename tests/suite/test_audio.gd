@@ -29,6 +29,7 @@ func run() -> void:
 	await _test_hurt_voice_cooldown()
 	_test_world_sounds()
 	_test_footstep_data()
+	_test_prop_brush()
 	await _test_footsteps_in_play()
 	await _test_melee_weapon_sounds()
 	await _test_zone_signal_and_terrain_surface()
@@ -596,6 +597,65 @@ func _test_footstep_data() -> void:
 	check(Footsteps.name_for(&"wood", &"step") == &"step_wood" and Footsteps.name_for(&"wood", &"land") == &"land_wood", "the wood surface plays its own step and landing sounds")
 	check(Footsteps.name_for(&"dirt", &"step") == &"step_dirt" and Footsteps.name_for(&"dirt", &"land") == &"land_dirt", "the dirt/grass surface plays its own step and landing sounds")
 	check(Footsteps.name_for(&"concrete", &"step") == &"step_concrete", "an unmarked (default) surface keeps the original concrete footstep")
+
+
+## 會晃的擺設被玩家穿過的碰觸聲（BG-125）：資料沒錯、名稱歸類對、只有玩家且夠快才響、同一件不連響。
+func _test_prop_brush() -> void:
+	var errors := PropBrushSounds.validate(Sfx.has_event)
+	check(errors.is_empty(), "prop brush data has no errors: %s" % ", ".join(errors))
+	var expected := {&"anchor_phone_booth__trash_bags": "plastic", &"rain_chase_alley__wet_laundry": "cloth", &"clinic__fern_pot": "foliage",
+			&"sunlit_district__street_tree_planter": "foliage", &"harbor_street__fish_cart_street": "cloth", &"dock_warehouse__hoist_chain": "chain",
+			&"pawnshop_front__hanging_bulb": "fixture", &"sunlit_noodle_stall__wind_chime": "chime", &"night_harbor__moored_boat": "none", &"test_audio_unknown_prop": "cloth"}
+	for id: StringName in expected:
+		check(PropBrushSounds.kind_for(id) == expected[id], "%s brushes as %s (got %s)" % [id, expected[id], PropBrushSounds.kind_for(id)])
+	check(PropBrushSounds.event_for(&"night_harbor__moored_boat").is_empty(), "a prop marked none stays silent")
+	for kind in ["cloth", "plastic", "foliage", "chain", "fixture", "chime"]:
+		check(Sfx.has_event(StringName("brush_" + kind)), "the %s brush event exists" % kind)
+	for id in [&"brush_cloth", &"brush_plastic", &"brush_foliage", &"brush_chain", &"brush_chime"]:
+		check(Sfx.source_of(id) == &"file", "%s plays from files" % id)
+		for stream: AudioStream in Sfx.bank().variants(id):
+			check(stream.get_length() <= 1.25, "brush sound %s is short (%.2fs)" % [id, stream.get_length()])
+	var walk := PropBrushSounds.volume_for(0.33)
+	var dash := PropBrushSounds.volume_for(1.0)
+	check(is_nan(PropBrushSounds.volume_for(0.05)) and is_nan(PropBrushSounds.volume_for(NAN)), "creeping past or a broken speed makes no sound")
+	check(walk < dash and dash <= 0.0, "walking through is quieter than dashing through (%.1f vs %.1f dB)" % [walk, dash])
+
+	var holder := Node2D.new()
+	runner.add_child(holder)
+	var sprite := Sprite2D.new()
+	sprite.material = PropNode.sway_material(1.0, false)
+	holder.add_child(sprite)
+	var targets: Array[CanvasItem] = [sprite]
+	var kick := SwayKick.attach(holder, targets, Rect2(0, 0, 40, 30), 1.0, &"anchor_phone_booth__trash_bags")
+	check(kick != null and kick.brush_event() == &"brush_plastic", "the trash bags carry the plastic brush sound")
+	var heard: Array[StringName] = []
+	var listen := func(id: StringName) -> void: heard.append(id)
+	Sfx.sound_played.connect(listen)
+	Sfx._limit_times.clear()
+	var player_body := CharacterBody2D.new()
+	player_body.collision_layer = Layers.PLAYER
+	player_body.velocity = Vector2(SwayKick.FULL_SPEED * 0.4, 0.0)
+	var enemy_body := CharacterBody2D.new()
+	enemy_body.collision_layer = Layers.ENEMY
+	enemy_body.velocity = Vector2(SwayKick.FULL_SPEED, 0.0)
+	holder.add_child(player_body)
+	holder.add_child(enemy_body)
+	kick.body_entered.emit(enemy_body)
+	kick.blast(holder.global_position + Vector2(-20.0, 15.0), 40.0)
+	check(not heard.has(&"brush_plastic"), "an enemy passing or an explosion makes no brush sound")
+	kick.body_entered.emit(player_body)
+	check(heard.count(&"brush_plastic") == 1, "the player walking through the trash bags rustles them")
+	Sfx._limit_times.clear()
+	kick.body_entered.emit(player_body)
+	check(heard.count(&"brush_plastic") == 1, "brushing the same prop again right away stays quiet")
+	kick._brush_ready_at = 0
+	check(kick.brush(1.0) and heard.count(&"brush_plastic") == 2, "after the cooldown the prop sounds again")
+	var silent := SwayKick.attach(holder, targets, Rect2(0, 0, 40, 30), 1.0, &"night_harbor__moored_boat")
+	check(silent != null and not silent.brush(1.0), "a prop marked none never sounds")
+	Sfx.sound_played.disconnect(listen)
+	Sfx.stop_all()
+	Sfx._limit_times.clear()
+	holder.queue_free()
 
 
 ## 走路會有腳步聲：依距離計步、停下或在空中沒有、蹲著比較輕。

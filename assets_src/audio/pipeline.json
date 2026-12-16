@@ -3641,6 +3641,159 @@
      "target_db": -26.0
     }
    ]
+  },
+  "brush_cloth": {
+   "category": "foley",
+   "volume_db": 0.0,
+   "variants": [
+    {
+     "pack": "oga_fabric-rustling",
+     "file": "rustling.ogg",
+     "mode": "raw",
+     "start": 13.4,
+     "end": 14.3,
+     "fade_in_ms": 25.0,
+     "fade_out_ms": 160.0,
+     "gain_db": 7.1
+    },
+    {
+     "pack": "oga_fabric-rustling",
+     "file": "rustling.ogg",
+     "mode": "raw",
+     "start": 16.45,
+     "end": 17.3,
+     "fade_in_ms": 25.0,
+     "fade_out_ms": 160.0,
+     "gain_db": 4.4
+    },
+    {
+     "pack": "oga_fabric-rustling",
+     "file": "rustling.ogg",
+     "mode": "raw",
+     "start": 18.45,
+     "end": 19.3,
+     "fade_in_ms": 25.0,
+     "fade_out_ms": 160.0,
+     "gain_db": 6.7
+    },
+    {
+     "pack": "oga_fabric-rustling",
+     "file": "rustling.ogg",
+     "mode": "raw",
+     "start": 23.7,
+     "end": 24.6,
+     "fade_in_ms": 25.0,
+     "fade_out_ms": 160.0,
+     "gain_db": 6.5
+    }
+   ]
+  },
+  "brush_plastic": {
+   "category": "foley",
+   "volume_db": 0.0,
+   "variants": [
+    {
+     "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+     "file": "sfx-cc0/plastic-bag-pickup-01.wav",
+     "gain_db": 1.0
+    },
+    {
+     "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+     "file": "sfx-cc0/plastic-bag-pickup-02.wav",
+     "gain_db": -7.0
+    },
+    {
+     "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+     "file": "sfx-cc0/plastic-bag-drop-01.wav",
+     "gain_db": -4.6
+    }
+   ]
+  },
+  "brush_foliage": {
+   "category": "foley",
+   "volume_db": 0.0,
+   "variants": [
+    {
+     "pack": "oga_different-steps-on-wood-stone-leaves-gravel-and-mud",
+     "file": "leaves01.ogg",
+     "gain_db": -2.6
+    },
+    {
+     "pack": "oga_different-steps-on-wood-stone-leaves-gravel-and-mud",
+     "file": "leaves02.ogg",
+     "gain_db": -4.0
+    },
+    {
+     "pack": "oga_fabric-rustling",
+     "file": "rustling.ogg",
+     "mode": "raw",
+     "start": 6.6,
+     "end": 7.4,
+     "fade_in_ms": 25.0,
+     "fade_out_ms": 160.0,
+     "highpass": 1800.0,
+     "gain_db": -5.4
+    }
+   ]
+  },
+  "brush_chain": {
+   "category": "foley",
+   "volume_db": 0.0,
+   "variants": [
+    {
+     "pack": "oga_80-cc0-rpg-sfx",
+     "file": "chain_01.ogg",
+     "gain_db": -4.4
+    },
+    {
+     "pack": "oga_80-cc0-rpg-sfx",
+     "file": "chain_02.ogg",
+     "gain_db": -3.7
+    },
+    {
+     "pack": "oga_80-cc0-rpg-sfx",
+     "file": "chain_03.ogg",
+     "gain_db": -6.5
+    }
+   ]
+  },
+  "brush_chime": {
+   "category": "foley",
+   "volume_db": 0.0,
+   "variants": [
+    {
+     "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+     "file": "sfx-cc0/chimes-wood-rattle.wav",
+     "mode": "raw",
+     "start": 1.4,
+     "end": 2.55,
+     "fade_in_ms": 25.0,
+     "fade_out_ms": 320.0,
+     "max_len": 1.2,
+     "gain_db": -1.1
+    },
+    {
+     "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+     "file": "sfx-cc0/chimes-wood-rattle.wav",
+     "mode": "raw",
+     "start": 6.4,
+     "end": 7.55,
+     "fade_in_ms": 25.0,
+     "fade_out_ms": 320.0,
+     "max_len": 1.2,
+     "gain_db": -2.2
+    },
+    {
+     "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+     "file": "sfx-cc0/chimes-wood-rattle.wav",
+     "mode": "raw",
+     "start": 45.4,
+     "end": 46.55,
+     "fade_in_ms": 25.0,
+     "fade_out_ms": 320.0,
+     "max_len": 1.2
+    }
+   ]
   }
  },
  "music": {

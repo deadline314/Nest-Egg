@@ -762,6 +762,150 @@
      "delay": 0.02
     }
    ]
+  },
+  "brush_cloth": {
+   "_說明": "穿過布料、窗簾、帆布、晾衣（BG-125，data/audio/prop_brush.json）",
+   "priority": 1,
+   "limit": {
+    "count": 2,
+    "window": 0.3
+   },
+   "layers": [
+    {
+     "sounds": [
+      "brush_cloth"
+     ],
+     "pitch": [
+      0.94,
+      1.08
+     ],
+     "volume_db": 0,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  "brush_plastic": {
+   "_說明": "穿過垃圾袋、塑膠椅（BG-125）",
+   "priority": 1,
+   "limit": {
+    "count": 2,
+    "window": 0.3
+   },
+   "layers": [
+    {
+     "sounds": [
+      "brush_plastic"
+     ],
+     "pitch": [
+      0.94,
+      1.08
+     ],
+     "volume_db": 0,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  "brush_foliage": {
+   "_說明": "穿過樹叢、盆栽、花草（BG-125）",
+   "priority": 1,
+   "limit": {
+    "count": 2,
+    "window": 0.3
+   },
+   "layers": [
+    {
+     "sounds": [
+      "brush_foliage"
+     ],
+     "pitch": [
+      0.92,
+      1.1
+     ],
+     "volume_db": 0,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  "brush_chain": {
+   "_說明": "碰到吊鏈、掛鍋、鐵門、腳踏車（BG-125）",
+   "priority": 1,
+   "limit": {
+    "count": 2,
+    "window": 0.3
+   },
+   "layers": [
+    {
+     "sounds": [
+      "brush_chain"
+     ],
+     "pitch": [
+      0.9,
+      1.04
+     ],
+     "volume_db": -3,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  "brush_fixture": {
+   "_說明": "碰到吊燈、燈籠、燈串：同一組鏈條聲調高變小，像燈罩與掛鉤輕碰（BG-125）",
+   "priority": 1,
+   "limit": {
+    "count": 2,
+    "window": 0.3
+   },
+   "layers": [
+    {
+     "sounds": [
+      "brush_chain"
+     ],
+     "pitch": [
+      1.35,
+      1.55
+     ],
+     "volume_db": -7,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
+    }
+   ]
+  },
+  "brush_chime": {
+   "_說明": "碰到風鈴（BG-125）",
+   "priority": 1,
+   "limit": {
+    "count": 2,
+    "window": 0.3
+   },
+   "layers": [
+    {
+     "sounds": [
+      "brush_chime"
+     ],
+     "pitch": [
+      0.97,
+      1.03
+     ],
+     "volume_db": -2,
+     "volume_range": [
+      -1.0,
+      0.0
+     ]
+    }
+   ]
   }
  }
 }

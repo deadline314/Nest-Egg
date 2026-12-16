@@ -174,6 +174,12 @@ SFX = [
     ("phone_voice", "ENV", "電話亭：話筒雜音", "備份通話時話筒裡的錄音雜音", "ELC", ["AMB"], {"kw": ["fs_cc0-phone-dial", "static", "radio", "line", "phone"], "hint": ["amb_electrical_buzz"]}),
     ("phone_hangup", "ENV", "電話亭：掛上話筒", "通話結束掛上話筒", "MEC", ["ITM"], {"kw": ["fs_cc0-phone-handset", "phone", "handset", "hang", "receiver", "telephone"], "hint": ["telephone_ring"]}),
     ("phone_ring", "ENV", "電話亭：來電鈴聲", "從電話亭重生時的來電鈴聲", "MEC", ["ITM", "UIS"], {"kw": ["fs_cc0-phone-ring", "phone", "ring", "telephone", "bell"], "hint": ["telephone_ring"]}),
+    # 會晃的擺設被玩家穿過時的碰觸聲（BG-125，data/audio/prop_brush.json 決定哪件擺設用哪一種）
+    ("brush_cloth", "ENV", "擺設碰觸：布料", "穿過窗簾、帆布、晾衣、旗子、紙張", "MOV", ["OTH"], {"kw": ["cloth", "fabric", "rustl", "blanket"], "dur": [0.2, 3.0]}),
+    ("brush_plastic", "ENV", "擺設碰觸：塑膠", "穿過垃圾袋、疊起來的塑膠椅", "MEC", ["MOV"], {"kw": ["plastic", "bag"], "dur": [0.2, 3.0]}),
+    ("brush_foliage", "ENV", "擺設碰觸：枝葉", "穿過樹叢、盆栽、花草", "MOV", ["OTH"], {"kw": ["leaves", "leaf", "bush", "foliage", "grass", "rustl"], "dur": [0.2, 3.0]}),
+    ("brush_chain", "ENV", "擺設碰觸：鏈條金屬", "碰到吊鏈、掛鍋、鐵門、腳踏車；吊燈與燈籠用同一組調高變小", "MEC", ["ITM"], {"kw": ["chain", "jingle", "clink", "rattle"], "dur": [0.2, 2.0]}),
+    ("brush_chime", "ENV", "擺設碰觸：風鈴", "碰到風鈴", "IMP", ["ITM", "UIS"], {"kw": ["chime", "bell", "tinkle"], "dur": [0.3, 3.0]}),
     # ---- 介面 UIS
     ("ui_move", "UIS", "介面：游標移動", "選單、卡片、清單的游標移動（介面事件 focus）；最常響、最輕", "UIS", [], {"hint": ["ui_menu_move"], "dur": [0.0, 1.0]}),
     ("ui_confirm", "UIS", "介面：確認", "按下按鈕、確認選擇（介面事件 confirm）", "UIS", [], {"hint": ["ui_confirm"], "dur": [0.0, 1.5]}),
