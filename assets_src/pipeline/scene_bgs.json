@@ -1064,6 +1064,26 @@
     "saturation": 0.95
    },
    "prompt": "Interior of a quiet empty sitting room of a luxury retirement community in the middle of the afternoon, seen from the front as a flat side elevation: smooth white walls and a pale wooden floor, on the left a tall window with white frames and sheer white curtains pulled half open, the low afternoon sun from the left shines through the window at a steep slant and lays one long warm golden band of sunlight with the shadow of the window frame across the floor reaching towards the centre, the right half of the room is in soft cool shade, a thin pale wood skirting board, one small round wall clock, the centre and right are calm plain white wall, no furniture at all, nothing else, everything spotless, calm and still, white pale wood and warm gold palette."
+  },
+  {
+   "id": "lamp_control_room",
+   "kind": "scene",
+   "style": "scene",
+   "seed": 6121,
+   "gen": [
+    1536,
+    864
+   ],
+   "px": [
+    1536,
+    864
+   ],
+   "out": "art/environment/scenes/lamp_control_room.webp",
+   "grade": {
+    "brightness": 1.1,
+    "saturation": 0.95
+   },
+   "prompt": "The back wall of a small cramped radio control room in an old harbour building, seen straight from the front as a flat side elevation, with nothing mounted on it: a wall of large dark blue-grey painted concrete panels with visible seams, scuffs and a few bolt holes, two long horizontal steel unistrut mounting rails bolted across the wall at upper and lower height with empty brackets waiting for screens, a low ceiling of steel beams with a grey metal cable tray full of bundled black and orange cables, one thin flickering strip light, a worn dark concrete floor with yellow tape at the edge and a rubber cable protector, a grey electrical junction box and a breaker panel at the far right, the middle of the wall is a large empty area with only the mounting rails, no monitors, no screens, no desk, no chair, no furniture, moody dim navy blue night lighting with soft cyan bounce light on the wall and ceiling, detailed painterly texture."
   }
  ]
 }

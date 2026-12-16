@@ -11,6 +11,8 @@ DIAGNOSTICS = "ch6_t_control_diag"
 CHOICE = "ch6_t_control_decision"
 FORWARD = "ch6_t_relay_ali_call"
 KEEP = "ch6_t_keep_relay_feed"
+# 來電時求救面板的紅燈（一閃一閃）和綠燈亮起來；面板本身一直在牆上（BG-120）
+ALARM_ON = dict(call_alarm=True, call_alarm_lamp=True, call_alarm_ready=True)
 
 
 def _visibility(**values):
@@ -27,7 +29,7 @@ def _local_choice(text, ident, title, explanation, **next_step):
 def _diagnostic_steps():
     communications = _local_choice("監聽訊號已清楚。要接收通訊嗎？", "listen", "切到通訊",
                                    "只監聽來電。", target=CHOICE)
-    levelled = [*_visibility(noisy_display=False, clear_display=True, call_alarm=True),
+    levelled = [*_visibility(noisy_display=False, clear_display=True, **ALARM_ON),
                 sfx("phone_ring", -26), communications]
     interference = _local_choice("中繼器收到回訊。要校正接收濾波嗎？", "filter", "校正干擾",
                                  "讓線況與通訊回到可讀狀態。", steps=levelled)
@@ -56,7 +58,7 @@ def add_control_station(source, dispatch, request):
         dict(do="scene", id=STAGE, props={
             "relay_dim": {"visible": False}, "relay_active": {"visible": True},
             "noisy_display": {"visible": False}, "clear_display": {"visible": True},
-            "call_alarm": {"visible": True},
+            **{key: {"visible": True} for key in ALARM_ON},
         }, fade=.15),
         say("ali", "有人等在我家外面。我想請凜過來，你能找到她嗎？"),
         say("lamp", "臨時線只有一條欸。電話接給凜，蘇那邊的監聽就得停。"),

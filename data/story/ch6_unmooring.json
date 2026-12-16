@@ -1332,6 +1332,16 @@
              "visible": true
             },
             {
+             "do": "prop_visible",
+             "id": "call_alarm_lamp",
+             "visible": true
+            },
+            {
+             "do": "prop_visible",
+             "id": "call_alarm_ready",
+             "visible": true
+            },
+            {
              "do": "sfx",
              "id": "phone_ring",
              "volume": -26
@@ -1444,6 +1454,12 @@
        "visible": true
       },
       "call_alarm": {
+       "visible": true
+      },
+      "call_alarm_lamp": {
+       "visible": true
+      },
+      "call_alarm_ready": {
        "visible": true
       }
      },
