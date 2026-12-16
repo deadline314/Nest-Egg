@@ -21,7 +21,7 @@ def add_rain_route(source, dispatch):
 
     dispatch[START] = ["ch6_t_ali_lane_revisit", "ch6_t_ali_routes_known", "ch6_t_ali_routes_public"]
     source.add("ch6_t_ali_routes_public", "6.05", (
-        ("rin", "我還不知道是哪一戶。沿亮著燈的外街找屋號。"),
+        ("rin", "不知道是哪一戶。沿著亮燈的外街找門牌吧。"),
     ), when=all_of(pending, negate(knows)), mode="animated")
     source.add("ch6_t_ali_routes_known", "6.05", (
         ("rin", "代收處旁的外梯通到三樓。要從粉筆箭頭旁上去，還是先走外街？"),
@@ -58,7 +58,7 @@ def add_rain_route(source, dispatch):
     ), cancel_choice_on_back=True)
     source.add(PROTECT, "6.05", (
         ("porch_neighbor", "她走的時候留了這把傘。她想先安靜一下。"),
-        ("rin", "等她想見人，我再來。傘留在她找得到的地方。"),
+        ("rin", "等她想見人了，我再來。"),
     ), when=pending, mode="animated",
         completion=(set_flag(ON_TIME, False), set_flag(ARRIVED)), cancel_on_skip=True)
     source.add("ch6_t_ali_porch_early", "6.05", (

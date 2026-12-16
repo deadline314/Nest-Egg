@@ -29,7 +29,7 @@ def install(source, dispatch, chapter):
     )
     source.add(
         "ch5_t_voice_lock_no_dates", "5.04",
-        (("rin", "先核對阿梨手上的交班日期。"),), when=negate(powered),
+        (("rin", "阿梨那邊的交班日期，我還沒對過。"),), when=negate(powered),
     )
     source.add(
         menu, "5.04",
@@ -61,7 +61,7 @@ def install(source, dispatch, chapter):
     )
     source.add(
         "ch5_t_voice_lock_hint_first", "5.04",
-        (("lamp", "燈下黑，最近的反而看不見。妳往常出門是怎麼回他的？"),),
+        (("lamp", "燈下黑，最近的反而看不見。妳平常出門是怎麼回他的？"),),
         when=ready, options=(
             Option("more", "再給我一個提示。", "ch5_t_voice_lock_hint_second", "聽一個更直接的提示。"),
             Option("leave", "我先想一下。", None, "可以回門鎖重聽。"),
@@ -77,12 +77,12 @@ def install(source, dispatch, chapter):
     )
     source.add(
         "ch5_t_voice_lock_try_again", "5.04",
-        steps=(sfx("beep", -28), say("rin", "先聽一次門廊錄音，再用同一句回答。")),
+        steps=(sfx("beep", -28), say("rin", "錄音再聽一次，照那句回答。")),
         when=ready, mode="animated",
     )
     source.add(
         "ch5_t_voice_lock_release", "5.04",
-        steps=(say("rin", REPLY), sfx("switch", -20), say("rin", "門開了。下去看看。")),
+        steps=(say("rin", REPLY), sfx("switch", -20), say("rin", "門開了，我下去看看。")),
         when=ready, mode="animated", completion=(set_flag(OPEN),),
     )
     source.add(

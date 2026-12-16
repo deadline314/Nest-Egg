@@ -83,7 +83,7 @@ def _inventory(source, dispatch, evidence):
                                   "ch5_t_need_labels", "ch5_t_choose_labels"]
     source.add("ch5_t_need_index", "5.01", (("rin", "先看櫃台抽屜裡的格號。"),),
                when=negate(flag(INDEX)), mode="animated")
-    source.add("ch5_t_need_labels", "5.01", (("rin", "先翻完架上的標籤，再回來核對。"),),
+    source.add("ch5_t_need_labels", "5.01", (("rin", "架上的標籤還沒翻完。"),),
                when=negate(evidence), mode="animated")
     ready = all_of(evidence, negate(flag(MATCHED)))
     source.add("ch5_t_choose_labels", "5.01", (
@@ -95,10 +95,10 @@ def _inventory(source, dispatch, evidence):
         Option("raincoat_fare", "雨衣和船錢罐", "ch5_t_wrong_labels", "核對第 03、04 格。"),
         Option("leave", "先離開", None, "可以再看格號或標籤。"),
     ), cancel_choice_on_back=True)
-    source.add("ch5_t_wrong_labels", "5.01", (("rin", "再把索引上的格號和架上的字對一次。"),),
+    source.add("ch5_t_wrong_labels", "5.01", (("rin", "索引的格號跟架上的字對不上，我再對一次。"),),
                mode="animated")
     source.add("ch5_t_lift_catch", "5.01", steps=(
-        say("rin", "第一格和第三格。空白的只有這兩張。"),
+        say("rin", "空白的只有第一格跟第三格這兩張。"),
         say("label", "第一道滑扣鬆開了。"),
         sfx("switch", -14),
     ), when=ready, mode="animated", completion=(set_flag(MATCHED),), cancel_on_skip=True)

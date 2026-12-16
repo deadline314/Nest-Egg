@@ -143,7 +143,7 @@
    ["ch3_t_c07_ask_01","統計交給中央帳房留存，這個櫃檯沒有中央原帳。","統計は中央帳房に預けられ、この窓口には中央の原帳がありません。","Statistics go to the Central Ledger Office. This desk has no original ledger.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c07_saved": [
-   ["ch3_t_c07_saved_01","八個人還在同一批，名冊我存下來了。","八名はまだ同じ一群にいる。名簿は保存しました。","The eight are still in the same batch. I've saved the roster.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c07_saved_01","八個人還在同一批，名冊我存下來了。","八名はまだ同じ一群にいる。名簿は保存した。","The eight are still in the same batch. I've saved the roster.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c08_result": [
    ["ch3_t_c08_result_01","同一批一百個人，有十一個仍需要護理。","同じ一群の百人のうち、十一人がまだ看護を必要としてる。","Out of the same hundred, eleven still need care.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
@@ -182,7 +182,7 @@
   ],
   "ch3_t_c10_scan": [
    ["ch3_t_c10_scan_01","請問您有預約嗎？證件放在臺上，我替您核對。","ご予約はございますか？身分証を台の上に置いていただければ、こちらで確認いたします。","Do you have an appointment? Please place your ID on the counter, and I will verify it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c10_scan_02","公開查核完成了，護士給了這張。","公開監査が完了し、看護師がこれを発行しました。","The public audit is complete, and the nurse issued this slip.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_scan_02","公開查核完成了，護士給了這張。","公開監査が終わった。看護師がこれをくれた。","The public audit is complete, and the nurse issued this slip.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c10_scan_03","這張有效，讓她過邊緣電梯。","これは有効なので、彼女を縁のエレベーターに通してください。","This is valid, so let her through the edge elevator.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c10_scan_04","對不起，我這裡還沒核對完，請您先不要走。","申し訳ありません。確認がまだ終わっていないので、お待ちください。","Sorry, I have not finished checking yet, so please do not leave.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c10_scan_05","他記不得新日程，工作架卻一直把拒絕通行當命令。別打人，把外面的門禁架停下。","守衛は新しい日程を覚えていないのに、作業架は通行拒否を命令として扱い続けています。人は殴らず、外側の門の制御架を止めてください。","The Gatekeeper cannot remember the new schedule, yet the work rack keeps treating the refusal to pass as an order. Do not hit anyone; shut down the access rack outside.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],

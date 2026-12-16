@@ -11,7 +11,7 @@ RECEIPT = (
 )
 LEDGER = (
     ("label", "總帳寫著每單撥入 10%，歷年累計 52,000 信用點，留給凜。"),
-    ("rin", "這一頁的章和舊收據上的章一樣。"),
+    ("rin", "這一頁的章，跟舊收據上的是同一個。"),
 )
 
 
@@ -31,7 +31,7 @@ def install(source, dispatch):
     ready = all_of(flag(FIRST_CATCH), flag(RECEIPT_READ), flag(LEDGER_READ), negate(flag(COMPARED)))
     dispatch["inventory_board"][:0] = ["ch5_t_fee_compared", "ch5_t_choose_fee", "ch5_t_need_fee_pages"]
     source.add("ch5_t_need_fee_pages", "5.02", (
-        ("rin", "先翻櫃台左邊的舊收據和右邊的總帳，再回來比對。"),
+        ("rin", "櫃台左邊的舊收據跟右邊的總帳，我還沒翻。"),
     ), when=all_of(flag(FIRST_CATCH), negate(all_of(flag(RECEIPT_READ), flag(LEDGER_READ)))),
         mode="animated")
     source.add("ch5_t_choose_fee", "5.02", (

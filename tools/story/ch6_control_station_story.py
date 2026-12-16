@@ -59,7 +59,7 @@ def add_control_station(source, dispatch, request):
             "call_alarm": {"visible": True},
         }, fade=.15),
         say("ali", "有人等在我家外面。我想請凜過來，你能找到她嗎？"),
-        say("lamp", "只有一條臨時線。把電話接給凜，就得暫停蘇那邊的監聽。"),
+        say("lamp", "臨時線只有一條欸。電話接給凜，蘇那邊的監聽就得停。"),
     ), when=ready, options=(
         Option("forward", "把電話轉給凜", FORWARD, "暫停監聽，讓凜直接收到來電。"),
         Option("keep", "守住監聽線", KEEP, "讓蘇接著試音。這通電話不會轉接。"),
@@ -68,11 +68,11 @@ def add_control_station(source, dispatch, request):
     ), cancel_choice_on_back=True)
 
     source.add(FORWARD, "6.04", (
-        ("lamp", "阿梨在家門口等妳。她想請妳過去。我先把這一端的線留著。"),
+        ("lamp", "阿梨在家門口等妳，想請妳過去一趟。"),
         ("label", "電話已轉接。室內監聽暫停。"),
     ), when=ready, mode="animated", completion=(set_flag(RELAYED), set_flag(DECIDED)), cancel_on_skip=True)
     source.add(KEEP, "6.04", (
-        ("su", "我把這段室內試音收完了。屋頂剛有人走過，妳去看看樓梯。"),
+        ("su", "室內試音收完了。剛才屋頂有人走過，妳去看一下樓梯。"),
         ("label", "監聽已保留。這通電話沒有轉接。"),
     ), when=ready, mode="animated", completion=(set_flag(RELAYED, False), set_flag(DECIDED)), cancel_on_skip=True)
     source.add("ch6_t_control_revisit_forward", "6.04", (

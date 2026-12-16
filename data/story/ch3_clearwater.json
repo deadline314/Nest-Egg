@@ -3330,7 +3330,7 @@
      "do": "say",
      "speaker": "rin",
      "text": "八個人還在同一批，名冊我存下來了。",
-     "ja": "八名はまだ同じ一群にいる。名簿は保存しました。",
+     "ja": "八名はまだ同じ一群にいる。名簿は保存した。",
      "en": "The eight are still in the same batch. I've saved the roster."
     }
    ],
@@ -4098,7 +4098,7 @@
      "do": "say",
      "speaker": "rin",
      "text": "公開查核完成了，護士給了這張。",
-     "ja": "公開監査が完了し、看護師がこれを発行しました。",
+     "ja": "公開監査が終わった。看護師がこれをくれた。",
      "en": "The public audit is complete, and the nurse issued this slip."
     },
     {
