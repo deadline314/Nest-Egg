@@ -48,6 +48,8 @@ COVER_SCALE = 15.5 / 278
 BOWL_POS = [MAT[0] - 6, MAT[1]]       # on the cleared mat, within reach of Rin sitting back in the dining chair
 MEAL_KETTLE_POS = [326, MAT[1]]        # kettle at the far end of the table, in front of the baked mug
 COVER_REST = [MAT[0] - 24, MAT[1]]      # where the lifted cover is set down, rim on the table
+# BG-118：紅水缸在演員的光下比牆亮一階、比人鮮豔；過場用缸身紅釉降過彩度的副本（tools/assets/build_morning_stages.py）。
+URN_ATLAS = "urn_atlas_quiet"
 
 
 def layers():
@@ -58,8 +60,8 @@ def layers():
                     filter="linear", **extra)
     return [
         {"kind": "rect", "id": "kettle_mat", "rect": [MAT[0] - 20, MAT[1], 40, 2.7], "color": "#343a31"},
-        sprite("water_urn", "urn_atlas", [26, 18, 866, 1254], [474, 1251], URN_POS, URN_SCALE),
-        sprite("urn_lever", "urn_atlas", [1048, 250, 84, 204], [43, 162], [0, 0], URN_SCALE,
+        sprite("water_urn", URN_ATLAS, [26, 18, 866, 1254], [474, 1251], URN_POS, URN_SCALE),
+        sprite("urn_lever", URN_ATLAS, [1048, 250, 84, 204], [43, 162], [0, 0], URN_SCALE,
                parent_prop="water_urn", anchor=[130, 582], angle=-pi / 2),
         sprite("kettle", "kettle_atlas", [36, 54, 1004, 828], [592, 825], MAT, KETTLE_SCALE,
                states={"filled": {"path": PROP_DIR + "kettle_atlas.png"}}, initial_state="filled"),

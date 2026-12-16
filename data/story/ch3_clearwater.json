@@ -694,7 +694,7 @@
    "steps": [
     {
      "do": "scene",
-     "id": "ch1_pawnshop_kitchen",
+     "id": "ch3_pawnshop_kitchen_morning",
      "pos": [
       320,
       241.9
@@ -995,7 +995,7 @@
    "steps": [
     {
      "do": "scene",
-     "id": "ch1_pawnshop_kitchen",
+     "id": "ch3_pawnshop_kitchen_morning",
      "pos": [
       320,
       241.9
@@ -1116,7 +1116,7 @@
    "steps": [
     {
      "do": "scene",
-     "id": "ch1_pawnshop_kitchen",
+     "id": "ch3_pawnshop_kitchen_morning",
      "pos": [
       320,
       241.9
@@ -1240,7 +1240,7 @@
    "steps": [
     {
      "do": "scene",
-     "id": "ch1_pawnshop_kitchen",
+     "id": "ch3_pawnshop_kitchen_morning",
      "pos": [
       320,
       241.9

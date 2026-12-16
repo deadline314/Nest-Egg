@@ -6,6 +6,7 @@ from booth_return_staging import PALM as EGRET_PALM
 from medic_transport_staging import reach
 
 STAGE = "ch2_rooftop_tea"
+MORNING_STAGE = "ch2_rooftop_tea_morning"  # S03 早上那幾段（BG-118）
 ART = "res://art/environment/scene_props/rooftop/rooftop__torn_umbrella_tea.png"
 FLOOR = 262.0
 SCALE = 0.49

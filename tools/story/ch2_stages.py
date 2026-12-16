@@ -22,6 +22,7 @@ import collection_receipt_staging
 import market_pass_staging
 import roof_watcher_staging
 import roof_tea_staging
+import morning_stages
 from build_ch1_story import actor as stage_actor, stage as stage_scene
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -278,6 +279,8 @@ PAWNSHOP = replace(PAWNSHOP, layers=tuple(
     {**layer, "visible": True} if layer.get("id") == "shop_counter_front"
     else {**layer, "angle": -0.3} if layer.get("id") == "shop_leaning_umbrella" else layer
     for layer in PAWNSHOP.layers))
+# S01 是隔天早上（BG-118）：窗外換成雨天的灰白天光，吊燈留著但不是主光；櫃台前緣跟著裁同一張早上的畫。
+PAWNSHOP = replace(PAWNSHOP, layers=morning_stages.layers(PAWNSHOP.layers))
 
 RENT_WINDOW = Stage(
     "ch2_rent_window", floor=rent_window_staging.FLOOR, scale=rent_window_staging.ACTOR_SCALE,
@@ -309,4 +312,8 @@ ROOF_TEA = replace(derived(roof_tea_staging.STAGE, "ch1_rooftop", roof_tea_stagi
 ROOF_TEA = replace(ROOF_TEA, layers=tuple(
     {**layer, "shelters": [roof_tea_staging.UMBRELLA_SHELTER]} if layer["kind"] == "rain" else layer for layer in ROOF_TEA.layers))
 
-STAGES = (LEDGER, LEDGER_DISPUTE, LEDGER_XIAOWEI, LEDGER_CONTROLS, BOOTH, COLLECTION, PAWNSHOP, RENT_WINDOW, MEDIC_LEDGER, MARKET_PASS, ROOF_WATCHER, ROOF_TEA)
+# S03 早上的天台喝茶（BG-118）：同一張茶桌與站位，天換成陰雨的早上；S22 晚上那段留在夜景。
+ROOF_TEA_MORNING = replace(ROOF_TEA, ident=roof_tea_staging.MORNING_STAGE, layers=morning_stages.layers(ROOF_TEA.layers, outdoor=True))
+
+STAGES = (LEDGER, LEDGER_DISPUTE, LEDGER_XIAOWEI, LEDGER_CONTROLS, BOOTH, COLLECTION, PAWNSHOP, RENT_WINDOW, MEDIC_LEDGER, MARKET_PASS, ROOF_WATCHER, ROOF_TEA,
+          ROOF_TEA_MORNING)

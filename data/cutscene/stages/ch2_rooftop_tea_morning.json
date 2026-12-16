@@ -1,0 +1,250 @@
+{
+ "camera": {
+  "pos": [
+   320,
+   200
+  ],
+  "zoom": 1.0
+ },
+ "floor": 262,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#8f979f",
+   "bottom": "#a9b0b7",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scenes/rooftop_morning.webp",
+   "pos": [
+    -64,
+    -36.0
+   ],
+   "scale": 0.5,
+   "filter": "linear",
+   "source_width": 1536,
+   "glow": false
+  },
+  {
+   "kind": "rain",
+   "depth": "front",
+   "opacity": 0.45,
+   "shelters": [
+    {
+     "x": [
+      234,
+      405
+     ],
+     "top": 112,
+     "drip": "rim"
+    }
+   ],
+   "color": "#b4bcc6"
+  },
+  {
+   "kind": "motes",
+   "count": 24,
+   "color": "#cfe0ff",
+   "opacity": 0.3,
+   "area": [
+    0,
+    30,
+    640,
+    280
+   ],
+   "drift": [
+    2,
+    -3
+   ],
+   "size": 1.1,
+   "seed": 7
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/rooftop/rooftop__torn_umbrella_tea.png",
+   "source_width": 364,
+   "region": [
+    0,
+    0,
+    364,
+    233
+   ],
+   "pos": [
+    230.82,
+    89.52
+   ],
+   "scale": 0.49,
+   "filter": "linear",
+   "modulate": "#bdcbd9",
+   "furniture_ref": "rooftop_tea_table"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/rooftop/rooftop__torn_umbrella_tea.png",
+   "source_width": 364,
+   "region": [
+    0,
+    233,
+    131,
+    15
+   ],
+   "pos": [
+    230.82,
+    203.69
+   ],
+   "scale": 0.49,
+   "filter": "linear",
+   "modulate": "#bdcbd9",
+   "furniture_ref": "rooftop_tea_table"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/rooftop/rooftop__torn_umbrella_tea.png",
+   "source_width": 364,
+   "region": [
+    153,
+    233,
+    211,
+    15
+   ],
+   "pos": [
+    305.79,
+    203.69
+   ],
+   "scale": 0.49,
+   "filter": "linear",
+   "modulate": "#bdcbd9",
+   "furniture_ref": "rooftop_tea_table"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/rooftop/rooftop__torn_umbrella_tea.png",
+   "source_width": 364,
+   "region": [
+    0,
+    248,
+    364,
+    112
+   ],
+   "pos": [
+    230.82,
+    211.04
+   ],
+   "scale": 0.49,
+   "filter": "linear",
+   "modulate": "#bdcbd9",
+   "furniture_ref": "rooftop_tea_table"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/rooftop/rooftop__torn_umbrella_tea.png",
+   "source_width": 364,
+   "region": [
+    106,
+    248,
+    22,
+    2
+   ],
+   "pos": [
+    295.01,
+    211.04
+   ],
+   "scale": 0.49,
+   "filter": "linear",
+   "modulate": "#bdcbd9",
+   "furniture_ref": "rooftop_tea_table"
+  },
+  {
+   "kind": "sprite",
+   "id": "rin_roof_cup",
+   "path": "res://art/environment/scene_props/rooftop/rooftop__torn_umbrella_tea.png",
+   "source_width": 364,
+   "region": [
+    131,
+    233,
+    22,
+    15
+   ],
+   "pos": [
+    295.01,
+    203.69
+   ],
+   "scale": 0.49,
+   "filter": "linear",
+   "modulate": "#bdcbd9",
+   "support": "rooftop_tea_table",
+   "furniture_ref": "rin_roof_cup"
+  },
+  {
+   "kind": "sprite",
+   "id": "public_aisle_pass",
+   "path": "res://art/items/icons/doc_stub_hd.png",
+   "source_width": 384,
+   "pos": [
+    326.182,
+    165.246
+   ],
+   "scale": 0.052,
+   "filter": "linear",
+   "depth": "front",
+   "glow": false,
+   "visible": false,
+   "support": "鷺與凜交接查核證時，以手掌持握。"
+  }
+ ],
+ "furniture": [
+  {
+   "id": "rooftop_tea_table",
+   "kind": "table",
+   "rect": [
+    277.86,
+    210.55,
+    81.34,
+    50.47
+   ]
+  },
+  {
+   "id": "roof_left_stool",
+   "kind": "seat",
+   "rect": [
+    247.97,
+    231.62,
+    31.36,
+    29.89
+   ]
+  },
+  {
+   "id": "roof_right_stool",
+   "kind": "seat",
+   "rect": [
+    353.32,
+    231.62,
+    35.28,
+    29.89
+   ]
+  },
+  {
+   "id": "rin_roof_cup",
+   "kind": "cup",
+   "rect": [
+    295.01,
+    204.18,
+    10.78,
+    7.84
+   ],
+   "support": "rooftop_tea_table"
+  },
+  {
+   "id": "egret_roof_cup",
+   "kind": "cup",
+   "rect": [
+    325.39,
+    204.18,
+    9.8,
+    7.84
+   ],
+   "support": "rooftop_tea_table"
+  }
+ ]
+}

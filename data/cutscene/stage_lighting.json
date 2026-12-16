@@ -70,38 +70,38 @@
    "note": "室內暖黃燈泡在正上方；右邊門窗透進外面的藍色霓虹，只照到靠門那一側。"
   },
   "ch2_pawnshop_counter": {
-   "ambient": "#9a7860",
+   "ambient": "#a3a29c",
    "source": {
     "pos": [
-     283,
-     76
+     700,
+     180
     ],
-    "color": "#ffb46a",
-    "what": "櫃台上方吊著的燈泡"
+    "color": "#dfe6ee",
+    "what": "右邊玻璃門透進來的雨天早上天光"
    },
    "lights": [
+    {
+     "pos": [
+      700,
+      180
+     ],
+     "color": "#dfe6ee",
+     "radius": 520,
+     "energy": 0.42,
+     "role": "key"
+    },
     {
      "pos": [
       283,
       76
      ],
      "color": "#ffb46a",
-     "radius": 420,
-     "energy": 0.45,
-     "role": "key"
-    },
-    {
-     "pos": [
-      640,
-      230
-     ],
-     "color": "#4f8dff",
-     "radius": 260,
-     "energy": 0.4,
-     "role": "rim"
+     "radius": 300,
+     "energy": 0.2,
+     "role": "practical"
     }
    ],
-   "note": "室內暖黃燈泡在正上方；右邊門窗透進外面的藍色霓虹，只照到靠門那一側。"
+   "note": "隔天早上（BG-118）：主光是右邊門窗進來的灰白天光，靠門那一側比較亮；櫃台上的吊燈還亮著，只是補一點暖。"
   },
   "ch4_pawnshop_return": {
    "ambient": "#9a7860",
@@ -968,6 +968,64 @@
     }
    ],
    "note": "測試用舞台：中性白的頂光。"
+  },
+  "ch3_pawnshop_kitchen_morning": {
+   "ambient": "#9aa498",
+   "source": {
+    "pos": [
+     548,
+     150
+    ],
+    "color": "#dde4ea",
+    "what": "右邊小窗進來的雨天早上天光"
+   },
+   "lights": [
+    {
+     "pos": [
+      548,
+      150
+     ],
+     "color": "#dde4ea",
+     "radius": 440,
+     "energy": 0.4,
+     "role": "key"
+    },
+    {
+     "pos": [
+      300,
+      100
+     ],
+     "color": "#ffe09a",
+     "radius": 300,
+     "energy": 0.2,
+     "role": "practical"
+    }
+   ],
+   "note": "週日早上（BG-118）：主光是窗戶那一側的灰白天光，吊燈只補一點暖；格局和第一章晚上的廚房一樣。"
+  },
+  "ch2_rooftop_tea_morning": {
+   "ambient": "#a6adb4",
+   "source": {
+    "pos": [
+     360,
+     -60
+    ],
+    "color": "#e2e7ec",
+    "what": "陰雨早上的天光，從頭上整片散下來"
+   },
+   "lights": [
+    {
+     "pos": [
+      360,
+      -60
+     ],
+     "color": "#e2e7ec",
+     "radius": 600,
+     "energy": 0.32,
+     "role": "key"
+    }
+   ],
+   "note": "早上的天台（BG-118）：陰天，主光是天空的散光，沒有塔燈；樓梯間門口的燈在白天不算光源。白頭髮要比天光暗一階（NE-251）。"
   }
  }
 }
