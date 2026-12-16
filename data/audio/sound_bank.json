@@ -1234,7 +1234,7 @@
     "res://audio/sfx/melee_dagger_swing_heavy_01.ogg"
    ],
    "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
-   "volume_db": 0.0
+   "volume_db": 6.9
   },
   "melee_dagger_hit": {
    "files": [
@@ -1248,7 +1248,7 @@
     "res://audio/sfx/melee_dagger_hit_heavy_01.ogg"
    ],
    "pack": "oga_metal-impact-sounds",
-   "volume_db": -6.0
+   "volume_db": -3.2
   },
   "melee_dagger_idle": {
    "files": [
@@ -1386,7 +1386,7 @@
     "res://audio/sfx/melee_whip_hit_heavy_01.ogg"
    ],
    "pack": "oga_thwack-sounds",
-   "volume_db": -6.0
+   "volume_db": -3.2
   },
   "melee_whip_idle": {
    "files": [

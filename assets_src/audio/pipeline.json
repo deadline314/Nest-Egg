@@ -727,7 +727,7 @@
   },
   "melee_dagger_swing_heavy": {
    "category": "foley",
-   "volume_db": 0.0,
+   "volume_db": 6.9,
    "variants": [
     {
      "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
@@ -756,7 +756,7 @@
   },
   "melee_dagger_hit_heavy": {
    "category": "impact",
-   "volume_db": -6.0,
+   "volume_db": -3.2,
    "variants": [
     {
      "pack": "oga_metal-impact-sounds",
@@ -1074,7 +1074,7 @@
   },
   "melee_whip_hit_heavy": {
    "category": "impact",
-   "volume_db": -6.0,
+   "volume_db": -3.2,
    "variants": [
     {
      "pack": "oga_thwack-sounds",
