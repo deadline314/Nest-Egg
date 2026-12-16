@@ -54,6 +54,18 @@ static func run(suite) -> void:
 	_check(suite, bag, "背包")
 	bag.close()
 	await suite.frames(2)
+	var shop := ShopScreen.new()
+	shop.configure_shop(level.player, load("res://data/shops/ch1_pawn.tres") as ShopData)
+	suite.runner.add_child(shop)
+	shop.open()
+	await suite.frames(4)
+	for page in shop._pages.size():
+		shop.select_tab(page)
+		await suite.frames(2)
+		_check(suite, shop, "當舖第 %d 頁" % (page + 1))
+	shop.close()
+	shop.queue_free()
+	await suite.frames(2)
 	await suite.end_level(level)
 
 
