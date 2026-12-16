@@ -1,7 +1,8 @@
 {
  "styles": {
   "scene_day": "Anime cel-shaded background painting in the style of Studio Trigger's Cyberpunk Edgerunners, drawn in bright daylight: flat colour areas, clean ink outlines, hard-edged two-tone cel shading, high-key bright pale colours, crisp sunlight with soft gold highlights and clean white surfaces, flat side-on view like a platformer stage set with no perspective distortion, a completely deserted and uninhabited place where nobody is present, the floor strip along the bottom fifth of the picture is bare and empty.",
-  "scene_text": "Anime cel-shaded background painting in the style of Studio Trigger's Cyberpunk Edgerunners: flat colour areas, clean ink outlines, hard-edged two-tone cel shading, flat side-on view like a platformer stage set with no perspective distortion, a completely deserted and uninhabited place where nobody is present, the floor strip along the bottom fifth of the picture is bare and empty, any writing exactly as specified in the description."
+  "scene_text": "Anime cel-shaded background painting in the style of Studio Trigger's Cyberpunk Edgerunners: flat colour areas, clean ink outlines, hard-edged two-tone cel shading, flat side-on view like a platformer stage set with no perspective distortion, a completely deserted and uninhabited place where nobody is present, the floor strip along the bottom fifth of the picture is bare and empty, any writing exactly as specified in the description.",
+  "closeup": "Anime cel-shaded close-up illustration in the style of Studio Trigger's Cyberpunk Edgerunners: clean thin ink outlines of even weight, hard-edged two-tone cel shading on skin and cloth, flat colour areas, a cinematic insert shot, the background is far out of focus with only soft shapes of colour and light, no readable detail in the background."
  },
  "images": [
   {
@@ -1084,6 +1085,26 @@
     "saturation": 0.95
    },
    "prompt": "The back wall of a small cramped radio control room in an old harbour building, seen straight from the front as a flat side elevation, with nothing mounted on it: a wall of large dark blue-grey painted concrete panels with visible seams, scuffs and a few bolt holes, two long horizontal steel unistrut mounting rails bolted across the wall at upper and lower height with empty brackets waiting for screens, a low ceiling of steel beams with a grey metal cable tray full of bundled black and orange cables, one thin flickering strip light, a worn dark concrete floor with yellow tape at the edge and a rubber cable protector, a grey electrical junction box and a breaker panel at the far right, the middle of the wall is a large empty area with only the mounting rails, no monitors, no screens, no desk, no chair, no furniture, moody dim navy blue night lighting with soft cyan bounce light on the wall and ceiling, detailed painterly texture."
+  },
+  {
+   "id": "ch3_ye_hand_closeup",
+   "kind": "scene",
+   "style": "closeup",
+   "seed": 3122,
+   "gen": [
+    1536,
+    864
+   ],
+   "px": [
+    1536,
+    864
+   ],
+   "out": "art/environment/scenes/ch3_ye_hand_closeup.webp",
+   "grade": {
+    "brightness": 0.95,
+    "saturation": 0.9
+   },
+   "prompt": "A close-up of one young woman's right forearm and hand held out horizontally across the middle of the frame, the arm enters from the right edge and the hand points to the left, the back of the hand faces the viewer, the hand is relaxed with five slender fingers gently curled and slightly apart, visible knuckles, tendons and short plain nails, fair skin, a dark charcoal grey zip-up jacket sleeve pushed up to the middle of the forearm at the right, a plain matte grey silicone band around the wrist, the back of the hand is clean bare skin with nothing written on it, soft cool light from the left, behind the arm a dim modern office meeting room with glass walls is completely blurred into muted blue-grey bokeh, quiet and still."
   }
  ]
 }
