@@ -43,7 +43,7 @@ def _negotiation(source, dispatch):
         ("ye", "我已經聽過妳的答覆。妳還想問別的嗎？"),
     ), when=all_of(closed, can_ask), options=(QUESTION, LEAVE), cancel_choice_on_back=True)
     source.add("ch5_t_ye_revisit", "5.09", (
-        ("ye", "保密要約已經收回。桌上的文件還可以查看。"),
+        ("ye", "保密要約已經收回。桌上的文件妳還可以看。"),
     ), when=all_of(entered, closed), mode="animated")
     source.add(ASK, "5.09", steps=(
         say("rin", "妳手背上的名字是阿翰嗎？"),
@@ -57,9 +57,9 @@ def _read_papers(source, dispatch):
     quote = ("label", "保密要約列了 480,000 信用點，桌上的文件仍未簽署。")
     selection = flag("sq3_room_proposal_done")
     proposals = (
-        ("morning", "原來我只提了晨窗。要不要選這間，最後由老 K 決定。"),
-        ("quiet", "原來我只提了靜窗。要不要選這間，最後由老 K 決定。"),
-        ("late", "原來我只提了晚窗。要不要選這間，最後由老 K 決定。"),
+        ("morning", "原來我只說過晨窗。要不要這間，得問老 K。"),
+        ("quiet", "原來我只說過靜窗。要不要這間，得問老 K。"),
+        ("late", "原來我只說過晚窗。要不要這間，得問老 K。"),
     )
     entries = []
     for room, line in proposals:

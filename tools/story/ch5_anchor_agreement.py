@@ -24,7 +24,7 @@ CLAUSE = (
 def _old_k(source, dispatch):
     ready = all_of(flag(CONFIRMED), negate(flag(EXPLAINED)))
     dispatch[OLD_K] = ["ch5_t_backup_revisit", "ch5_t_backup_clause_hint", OFFER]
-    source.add(OFFER, "5.08", (("rin", "錨椅的登記已經核對了。我想問清楚那筆交易。"),),
+    source.add(OFFER, "5.08", (("rin", "錨椅的登記我對過了。那筆交易，我要問清楚。"),),
                when=ready, cancel_choice_on_back=True, options=(
                    Option("explain", "問他為什麼把資料交出去。", EXPLAIN, "聽老 K 說明備份交易。"),
                    Option("summary", "只問交換的條件。", SUMMARY, "直接核對他和葉交換的條件。"),
@@ -33,7 +33,7 @@ def _old_k(source, dispatch):
     source.add(EXPLAIN, "5.08", (
         ("rin", "筆記最後一頁是空的。你每次問我的那句，怎麼沒寫？"),
         ("old_k", "那句不用寫。"),
-        ("rin", "椅子的登記我核對過了。你拿我的資料換了什麼？"),
+        ("rin", "椅子的登記我看過了。你拿我的資料換了什麼？"),
         FACT,
         ("old_k", "我不是替妳付。是我想付。"),
         ("rin", "我沒有問你。"),
@@ -45,7 +45,7 @@ def _old_k(source, dispatch):
     source.add(SUMMARY, "5.08", (FACT, DECISION), when=ready, mode="animated",
                completion=(set_flag(EXPLAINED),), cancel_on_skip=True)
     source.add("ch5_t_backup_clause_hint", "5.08", (
-        ("old_k", "再往裡走，桌上那份附頁寫了贖回的條件。"),
+        ("old_k", "贖回的條件，寫在裡面桌上那份附頁。"),
     ), when=all_of(flag(EXPLAINED), negate(flag(CLAUSE_READ))), mode="animated")
     source.add("ch5_t_backup_revisit", "5.08", (
         ("rin", "附頁寫可以拿回來。你想我把它拿回來嗎？"), DECISION,
@@ -59,10 +59,10 @@ def _appendix(source, dispatch):
                completion=(set_flag(CLAUSE_READ), set_flag(CONSENT_STATUS, AWAITING)))
     source.add("ch5_t_redemption_revisit", "5.08", CLAUSE, when=flag(CLAUSE_READ), mode="animated")
     source.add("ch5_t_redemption_ask_first", "5.08", (
-        ("rin", "先到樓梯旁問老 K，再來讀這張附頁。"),
+        ("rin", "這張附頁，等我問過老 K 再看。"),
     ), when=all_of(flag(CONFIRMED), negate(flag(EXPLAINED))), mode="animated")
     source.add("ch5_t_redemption_chair_first", "5.08", (
-        ("rin", "先核對錨椅的登記，再查這份附頁。"),
+        ("rin", "錨椅的登記還沒對，附頁先放著。"),
     ), when=negate(flag(CONFIRMED)), mode="animated")
 
 

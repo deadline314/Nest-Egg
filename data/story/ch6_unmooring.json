@@ -313,13 +313,13 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "原帳在我這裡。到前庭再核對哪些能播。從貨梯過去嗎？",
+     "text": "原帳在我身上。哪些能播，到前庭再對。從貨梯過去嗎？",
      "ja": "原本は私が持ってる。何を放送できるか前庭で確認しよう。荷物用リフトから渡るの？",
      "en": "I have the original. We'll agree on what can be aired at the yard. Is the freight lift the way across?"
     },
     {
      "do": "choice",
-     "text": "原帳在我這裡。到前庭再核對哪些能播。從貨梯過去嗎？",
+     "text": "原帳在我身上。哪些能播，到前庭再對。從貨梯過去嗎？",
      "default": "leave",
      "options": [
       {
@@ -369,9 +369,9 @@
     {
      "do": "say",
      "speaker": "su",
-     "text": "高架放下了。看貨梯門上的白燈。高處能看線路，下面也通往前庭。",
-     "ja": "高架が下りたわ。リフト扉の上の白い灯を見て。上なら配線が見られる。下からも前庭へ行ける。",
-     "en": "The overpass is down. Look for the white light above the lift door. Check the wiring up top or take the lower path to the yard."
+     "text": "高架放下了。貨梯門上的白燈亮著。上面看得到線路，下面也走得到前庭。",
+     "ja": "高架は下ろした。貨物用エレベーターの扉の白いランプが点いている。上からは配線が見える。下からも前庭へ行ける。",
+     "en": "The overpass is down. The white light over the freight lift door is on. You can see the wiring from up top, and the lower way reaches the forecourt too."
     },
     {
      "do": "sfx",
@@ -512,7 +512,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "刻針已降到白線下，可以接上備援電源。",
+     "text": "刻針降到白線下面了，可以接備援電源。",
      "ja": "指針は白線より下だ。予備電源をつなげる。",
      "en": "The needle is below the white line. Backup power can be connected."
     }
@@ -651,7 +651,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "水位往下退了。到白線以下，備援箱才會放行。",
+     "text": "水在退了。退到白線下面，備援箱才會開。",
      "ja": "水位が下がった。白線を下回れば予備電源が使える。",
      "en": "The water is going down. Below the white mark, the backup box will let us power up."
     }
@@ -851,9 +851,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "試音只走室內的線。要公開的欄位再逐一核對。",
-     "ja": "テストは室内回線だけで。公開する欄はあとで一つずつ照合する。",
-     "en": "Keep the test on the booth line. We'll check each field before it's released."
+     "text": "試音先走室內的線就好。要公開的欄位，我們一欄一欄對。",
+     "ja": "試験放送は館内の回線だけでいい。公開する欄は、一つずつ確かめよう。",
+     "en": "Just the indoor line for the test. We'll go through the public fields one by one."
     }
    ],
    "overlay": true,
@@ -968,7 +968,7 @@
       {
        "do": "say",
        "speaker": "rin",
-       "text": "我在病房看過那段示範。名單到本人點頭才能動。",
+       "text": "病房那段示範我看過。名單上的人點頭了，才能動。",
        "ja": "病棟であの実演を見た。本人がうなずくまで、名簿の名前は動かさない。",
        "en": "I saw the demonstration at the ward. A name stays put until that person agrees."
       }
@@ -1108,13 +1108,13 @@
     {
      "do": "say",
      "speaker": "su",
-     "text": "原帳不在手上。先用空白試音稿，單獨測麥克風和字幕，好嗎？",
-     "ja": "原本が手元にない。空の原稿で、マイクと字幕だけ試してみる？",
-     "en": "We don't have the ledger here. Shall we use a blank slate to test the microphone and captions?"
+     "text": "原帳不在手上。先用空白的試音稿，只測麥克風跟字幕。",
+     "ja": "原簿は手元にない。先に白紙の試験原稿で、マイクと字幕だけ確かめる。",
+     "en": "The original ledger isn't here. We'll use a blank test script first and only check the microphone and captions."
     },
     {
      "do": "choice",
-     "text": "原帳不在手上。先用空白試音稿，單獨測麥克風和字幕，好嗎？",
+     "text": "原帳不在手上。先用空白的試音稿，只測麥克風跟字幕。",
      "default": "leave",
      "options": [
       {
@@ -1138,8 +1138,8 @@
       }
      ],
      "cancel_choice_on_back": true,
-     "ja": "原本が手元にない。空の原稿で、マイクと字幕だけ試してみる？",
-     "en": "We don't have the ledger here. Shall we use a blank slate to test the microphone and captions?"
+     "ja": "原簿は手元にない。先に白紙の試験原稿で、マイクと字幕だけ確かめる。",
+     "en": "The original ledger isn't here. We'll use a blank test script first and only check the microphone and captions."
     }
    ],
    "overlay": true,
@@ -1190,9 +1190,9 @@
     {
      "do": "say",
      "speaker": "su",
-     "text": "先測室內麥克風的清晰度。還沒確認許可的欄位一律留白。",
-     "ja": "まず室内マイクの明瞭さを確かめます。許可を確認できていない欄は空白のままです。",
-     "en": "First, check the booth microphone for clarity. Any field without confirmed permission stays blank."
+     "text": "先測室內的麥克風聽不聽得清楚。還沒問過本人的欄位，全部留白。",
+     "ja": "まず館内のマイクがはっきり聞こえるか確かめる。本人にまだ聞いていない欄は、全部空けておく。",
+     "en": "First I'll check that the indoor microphone comes through clearly. Any field we haven't asked the person about stays blank."
     },
     {
      "do": "say",
@@ -1459,13 +1459,13 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "只有一條臨時線。把電話接給凜，就得暫停蘇那邊的監聽。",
-     "ja": "仮の回線は一本だけだ。凜に電話をつなぐなら、蘇の監聴をいったん止める。",
-     "en": "There's one temporary line. Forwarding the call to Rin pauses Wake's monitor feed."
+     "text": "臨時線只有一條欸。電話接給凜，蘇那邊的監聽就得停。",
+     "ja": "仮設の回線は一本しかないんだよね。電話を凛に回したら、蘇のほうの監視は止めるしかない。",
+     "en": "There's only one temporary line, okay? If I put the call through to Rin, Su's monitor feed has to stop."
     },
     {
      "do": "choice",
-     "text": "只有一條臨時線。把電話接給凜，就得暫停蘇那邊的監聽。",
+     "text": "臨時線只有一條欸。電話接給凜，蘇那邊的監聽就得停。",
      "default": "leave",
      "options": [
       {
@@ -1508,8 +1508,8 @@
       }
      ],
      "cancel_choice_on_back": true,
-     "ja": "仮の回線は一本だけだ。凜に電話をつなぐなら、蘇の監聴をいったん止める。",
-     "en": "There's one temporary line. Forwarding the call to Rin pauses Wake's monitor feed."
+     "ja": "仮設の回線は一本しかないんだよね。電話を凛に回したら、蘇のほうの監視は止めるしかない。",
+     "en": "There's only one temporary line, okay? If I put the call through to Rin, Su's monitor feed has to stop."
     }
    ],
    "pose_policy": "supported",
@@ -1538,9 +1538,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "阿梨在家門口等妳。她想請妳過去。我先把這一端的線留著。",
-     "ja": "アーリーは家の前で待ってる。来てほしいそうだ。こっちの回線は開けておく。",
-     "en": "Ali's waiting by her door. She wants you to come over. I'll keep this end of the line open."
+     "text": "阿梨在家門口等妳，想請妳過去一趟。",
+     "ja": "梨が家の前で待ってる。ちょっと来てほしいって。",
+     "en": "Pear's waiting outside her door. She'd like you to come over."
     },
     {
      "do": "say",
@@ -1590,9 +1590,9 @@
     {
      "do": "say",
      "speaker": "su",
-     "text": "我把這段室內試音收完了。屋頂剛有人走過，妳去看看樓梯。",
-     "ja": "室内テストはここまで。さっき屋上を誰かが通った。階段を見てきて。",
-     "en": "I've finished this booth test. Someone just crossed the roof. Check the stairs."
+     "text": "室內試音收完了。剛才屋頂有人走過，妳去看一下樓梯。",
+     "ja": "館内の試験放送は録り終えた。さっき屋上を誰かが通った。階段を見てきて。",
+     "en": "The indoor test is recorded. Someone just crossed the roof. Go and check the stairs."
     },
     {
      "do": "say",
@@ -1694,9 +1694,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我還不知道是哪一戶。沿亮著燈的外街找屋號。",
-     "ja": "どの家かまだ分からない。明るい外通りを進んで番地を探そう。",
-     "en": "I don't know which door yet. I'll follow the lit street and check the numbers."
+     "text": "不知道是哪一戶。沿著亮燈的外街找門牌吧。",
+     "ja": "どの家かわからない。明かりのついた表通りで表札を探そう。",
+     "en": "I don't know which flat it is. I'll follow the lit street and look for the number."
     }
    ],
    "overlay": true,
@@ -2077,9 +2077,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "等她想見人，我再來。傘留在她找得到的地方。",
-     "ja": "会いたいと思ったときにまた来る。傘は見つけやすいところに置いておこう。",
-     "en": "I'll come back when she wants company. Leave her umbrella somewhere she can find it."
+     "text": "等她想見人了，我再來。",
+     "ja": "会う気になったら、また来る。",
+     "en": "I'll come back when she's ready to see someone."
     }
    ],
    "overlay": true,

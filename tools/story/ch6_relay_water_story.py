@@ -17,7 +17,7 @@ def add_relay_water(source, dispatch, gauge):
 
     dispatch["yard_gauge"].insert(0, "ch6_t_yard_gauge_safe")
     source.add("ch6_t_yard_gauge_safe", "6.02", (
-        ("rin", "刻針已降到白線下，可以接上備援電源。"),
+        ("rin", "刻針降到白線下面了，可以接備援電源。"),
     ), when=all_of(gauge_read, lowered), mode="animated")
 
     dispatch["relay_diverter"] = [missing_gauge, "ch6_t_diverter_revisit", "ch6_t_relay_divert"]
@@ -43,7 +43,7 @@ def add_relay_water(source, dispatch, gauge):
     source.add("ch6_t_relay_drain", "6.02", steps=(
         dict(do="world_action", id="ch6_press_drain"),
         sfx("switch", -15),
-        say("rin", "水位往下退了。到白線以下，備援箱才會放行。"),
+        say("rin", "水在退了。退到白線下面，備援箱才會開。"),
     ), when=all_of(gauge_read, divided, negate(lowered)), mode="animated",
        completion=(set_flag(DRAINED),), cancel_on_skip=True)
 

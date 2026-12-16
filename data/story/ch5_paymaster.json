@@ -870,9 +870,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "先翻完架上的標籤，再回來核對。",
-     "ja": "棚の札を全部見てから、ここで照合しよう。",
-     "en": "Check the rest of the tags on the shelf, then come back here."
+     "text": "架上的標籤還沒翻完。",
+     "ja": "棚の札をまだ全部見ていない。",
+     "en": "I haven't gone through the tags on the shelf yet."
     }
    ],
    "overlay": true,
@@ -1076,9 +1076,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "再把索引上的格號和架上的字對一次。",
-     "ja": "番号表と棚の札をもう一度照らし合わせよう。",
-     "en": "Match the drawer numbers to the tags on the shelf again."
+     "text": "索引的格號跟架上的字對不上，我再對一次。",
+     "ja": "索引の番号と棚の字が合わない。もう一度照らし合わせる。",
+     "en": "The index numbers don't match the shelf. I'll check them again."
     }
    ],
    "overlay": true,
@@ -1090,9 +1090,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "第一格和第三格。空白的只有這兩張。",
-     "ja": "一番と三番。空白はこの二枚だけ。",
-     "en": "Slots one and three. These are the only two blanks."
+     "text": "空白的只有第一格跟第三格這兩張。",
+     "ja": "空白なのは一番と三番、この二枚だけだ。",
+     "en": "Only two are blank: the first and the third."
     },
     {
      "do": "say",
@@ -1275,9 +1275,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "這一頁的章和舊收據上的章一樣。",
-     "ja": "このページ、古い領収書と同じ印が押してある。",
-     "en": "This page has the same stamp as the old receipt."
+     "text": "這一頁的章，跟舊收據上的是同一個。",
+     "ja": "このページの判は、古い領収書のと同じだ。",
+     "en": "The stamp on this page is the same one as on the old receipts."
     }
    ],
    "overlay": true,
@@ -1318,9 +1318,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "這一頁的章和舊收據上的章一樣。",
-     "ja": "このページ、古い領収書と同じ印が押してある。",
-     "en": "This page has the same stamp as the old receipt."
+     "text": "這一頁的章，跟舊收據上的是同一個。",
+     "ja": "このページの判は、古い領収書のと同じだ。",
+     "en": "The stamp on this page is the same one as on the old receipts."
     }
    ],
    "overlay": true,
@@ -1343,9 +1343,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "先翻櫃台左邊的舊收據和右邊的總帳，再回來比對。",
-     "ja": "カウンターの左にある領収書と右の積立帳を読んでから、ここで照合しよう。",
-     "en": "I’ll look at the receipt on the left and the ledger on the right, then compare them here."
+     "text": "櫃台左邊的舊收據跟右邊的總帳，我還沒翻。",
+     "ja": "カウンター左の古い領収書と、右の総帳をまだ見ていない。",
+     "en": "I haven't been through the old receipts on the left of the counter or the ledger on the right yet."
     }
    ],
    "overlay": true,
@@ -1609,9 +1609,9 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "帶當舖那兩份單據的對照來，我再替妳找日期。",
-     "ja": "質屋で二枚の書類を照らし合わせてきて。それから日付を探すわ。",
-     "en": "Compare those two papers at the pawnshop. Then I can help find the dates."
+     "text": "當舖那兩份單據對完了再來，我幫妳找日期。",
+     "ja": "質屋の書類二枚を照らし合わせてから来て。日付はそれから探してあげる。",
+     "en": "Compare those two slips from the pawnshop first, then come back. I'll find the dates for you."
     }
    ],
    "overlay": true,
@@ -1698,16 +1698,16 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "他一坐下就把收條壓在杯子底下。搬運的人送到終端，值班的人就會蓋章。",
-     "ja": "席に着くと、カップの下に受取票を敷いた。運び屋が端末まで届けると、当番が印を押すの。",
-     "en": "He'd slip the receipt under his cup. When a delivery reached the terminal, the clerk would stamp it."
+     "text": "他一坐下就把收條壓在杯子底下。等搬運的把人送到終端，值班的就蓋章。",
+     "ja": "あの人は座るとすぐ、受取をカップの下に挟むの。運び屋が人を端末まで届けたら、当番が判を押す。",
+     "en": "The moment he sat down, he'd tuck the receipt under his cup. Once the porters got someone to the terminal, whoever was on shift stamped it."
     },
     {
      "do": "say",
      "speaker": "rin",
-     "text": "所以同一天重複出現，原帳卻還是沒寫誰付的錢。",
-     "ja": "同じ日付が何度も出てくる。でも、誰が払ったかは原簿にない。",
-     "en": "The same date keeps coming up. The ledger still doesn't say who paid."
+     "text": "每次都是同一天，原帳上還是沒寫誰付的錢。",
+     "ja": "毎回同じ日なのに、原簿には誰が払ったか書いてない。",
+     "en": "Same day every time, and the ledger still doesn't say who paid."
     },
     {
      "do": "wait",
@@ -1716,9 +1716,9 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "我這裡只有交班日期。要查原單，可以從當舖的後巷找起。",
-     "ja": "私の手元にあるのは交代日だけ。伝票の原本なら、質屋の裏路地から当たってみて。",
-     "en": "I only have the shift dates. Try the alley behind the pawnshop for the original receipt."
+     "text": "我這裡只有交班日期。原單的話，去當舖後巷找找看。",
+     "ja": "ここにあるのは引き継ぎの日付だけ。元の伝票なら、質屋の裏路地を探してみて。",
+     "en": "All I have here are the shift dates. For the original slips, try the alley behind the pawnshop."
     }
    ],
    "overlay": true,
@@ -1813,9 +1813,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "收條列出了搬運費。店裡的客人可能看過交接，但收條沒有收款人的名字。",
-     "ja": "受取票には運搬料がある。客が受け渡しを見たかもしれないけど、受取人の名前はない。",
-     "en": "The receipt lists a hauling fee. A customer may have seen the exchange. No recipient is named."
+     "text": "收條上有搬運費，就是沒有收款人的名字。店裡的客人也許看過交接。",
+     "ja": "受取には運び賃が書いてある。でも受取人の名前がない。店の客なら受け渡しを見たかもしれない。",
+     "en": "The receipt lists the porter's fee, but not who took the money. Someone in the shop might have seen the handover."
     }
    ],
    "overlay": true,
@@ -1838,9 +1838,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "灰衣人在交班那天都來過。出現在店裡，跟掏錢的是不是同一個人，還得查。",
-     "ja": "灰色のコートの人は交代日に毎回来ていた。その人が金を出したのかは、まだ調べないと。",
-     "en": "The gray coat showed up on each shift date. I still need to find out if that was the person who paid."
+     "text": "交班那天，灰衣人每次都在。可是來店裡的跟掏錢的是不是同一個人，還不知道。",
+     "ja": "引き継ぎの日には、灰色の男が毎回いた。でも店に来た人と金を出した人が同じかは、まだわからない。",
+     "en": "The man in grey was there every shift-change day. Whether the one in the shop is the one who paid, I still don't know."
     }
    ],
    "overlay": true,
@@ -1863,9 +1863,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "老 K 或葉或許看過這類單據，但原帳的付帳人欄是空白。",
-     "ja": "老Kか葉ならこういう書類を見たかも。でも、原簿の支払人欄は空欄だ。",
-     "en": "Old K or Ye may have seen papers like this. The payer field in the ledger is blank."
+     "text": "老 K 跟葉也許看過這種單據。原帳的付帳人那欄是空的。",
+     "ja": "老Kか葉なら、こういう書類を見たことがあるかも。原簿の支払人の欄は空っぽだ。",
+     "en": "Old K or Ye might have seen slips like this. The payer column in the ledger is empty."
     }
    ],
    "overlay": true,
@@ -1888,13 +1888,13 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "三份紀錄可以對在一起看。哪張能幫我查清楚？",
-     "ja": "三つの記録を照合できる。どれから手掛かりを探そう？",
-     "en": "I can compare these three records. Which one might give me a lead?"
+     "text": "三份紀錄可以放在一起看。先看哪一張？",
+     "ja": "三つの記録は並べて見られる。どれから見よう？",
+     "en": "I can lay the three records side by side. Which one first?"
     },
     {
      "do": "choice",
-     "text": "三份紀錄可以對在一起看。哪張能幫我查清楚？",
+     "text": "三份紀錄可以放在一起看。先看哪一張？",
      "default": "leave",
      "options": [
       {
@@ -1941,8 +1941,8 @@
      "reference_items": [
       "ch5_pear_shift_dates"
      ],
-     "ja": "三つの記録を照合できる。どれから手掛かりを探そう？",
-     "en": "I can compare these three records. Which one might give me a lead?"
+     "ja": "三つの記録は並べて見られる。どれから見よう？",
+     "en": "I can lay the three records side by side. Which one first?"
     }
    ],
    "overlay": true,
@@ -2012,9 +2012,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "先核對阿梨手上的交班日期。",
-     "ja": "先に梨の引き継ぎの日付を確かめよう。",
-     "en": "Check the shift dates with Pear first."
+     "text": "阿梨那邊的交班日期，我還沒對過。",
+     "ja": "梨の引き継ぎの日付を、まだ確かめていない。",
+     "en": "I haven't checked Pear's shift dates yet."
     }
    ],
    "when": {
@@ -2245,13 +2245,13 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "燈下黑，最近的反而看不見。妳往常出門是怎麼回他的？",
+     "text": "燈下黑，最近的反而看不見。妳平常出門是怎麼回他的？",
      "ja": "灯台下暗し。出かける時、いつも何て返してた？",
      "en": "It's darkest right under the lamp. What do you usually tell him when you head out?"
     },
     {
      "do": "choice",
-     "text": "燈下黑，最近的反而看不見。妳往常出門是怎麼回他的？",
+     "text": "燈下黑，最近的反而看不見。妳平常出門是怎麼回他的？",
      "default": "leave",
      "options": [
       {
@@ -2370,9 +2370,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "先聽一次門廊錄音，再用同一句回答。",
-     "ja": "玄関先の録音を聞いて、同じ言葉で答えよう。",
-     "en": "Play the porch recording and repeat the same reply."
+     "text": "錄音再聽一次，照那句回答。",
+     "ja": "録音をもう一度聞いて、あの言葉で答える。",
+     "en": "Play the recording again and answer with that line."
     }
    ],
    "overlay": true,
@@ -2414,9 +2414,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "門開了。下去看看。",
-     "ja": "開いた。下を見てこよう。",
-     "en": "It's open. Let's see what's downstairs."
+     "text": "門開了，我下去看看。",
+     "ja": "開いた。下を見てくる。",
+     "en": "It's open. I'll go down and look."
     }
    ],
    "overlay": true,
@@ -2603,7 +2603,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "收件章和必安衣領旁的相同。回單寫的是我的名字，簽收欄還遮著。",
+     "text": "收件章跟必安衣領旁邊那個一樣。回單上寫的是我的名字，簽收欄還遮著。",
      "ja": "受領印は必安の襟元と同じ。私の名前がある。受領署名は伏せられたままだ。",
      "en": "The stamp matches the one by Bian's collar. The slip names me. The signature is still covered."
     }
@@ -2646,7 +2646,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "收件章和必安衣領旁的相同。回單寫的是我的名字，簽收欄還遮著。",
+     "text": "收件章跟必安衣領旁邊那個一樣。回單上寫的是我的名字，簽收欄還遮著。",
      "ja": "受領印は必安の襟元と同じ。私の名前がある。受領署名は伏せられたままだ。",
      "en": "The stamp matches the one by Bian's collar. The slip names me. The signature is still covered."
     }
@@ -2821,9 +2821,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "當舖的搬運回單也寫著第十七批和我的名字。我把回單的批號對到椅子上。",
-     "ja": "質屋の運搬控えにも第十七便と私の名前がある。番号を椅子の記録と照合しよう。",
-     "en": "The pawnshop slip lists Batch Seventeen and my name. I'll match the batch to the chair."
+     "text": "當舖的搬運回單上，也寫著第十七批跟我的名字。我拿去跟椅子的登記對對看。",
+     "ja": "質屋の運搬控えにも、第十七便と私の名前がある。椅子の記録と照らし合わせてみる。",
+     "en": "The pawnshop's transport slip also has Batch Seventeen and my name on it. I'll check it against the chair's register."
     },
     {
      "do": "say",
@@ -2907,7 +2907,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我手上沒有原帳，還沒核對過那一批。左邊矮桌上有張搬運回單，可以先看批號。",
+     "text": "我手上沒有原帳，那一批還沒對過。左邊矮桌上有張搬運回單，先看上面的批號。",
      "ja": "この便はまだ照合していない。左の低い机に運搬控えがある。番号を確かめよう。",
      "en": "I haven't checked that batch. There's a hauling slip on the low desk to the left. I can check its number."
     }
@@ -2969,9 +2969,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "這些紀錄都留在原處。我把椅子的登記另抄一頁。",
-     "ja": "記録はここに置いておこう。椅子の登録だけ、別の頁に写す。",
-     "en": "These records stay here. I'll copy the chair's registration onto a separate page."
+     "text": "椅子的登記，我另外抄一頁。",
+     "ja": "椅子の記録は、別のページに写しておく。",
+     "en": "I'll copy the chair's register onto a separate page."
     }
    ],
    "overlay": true,
@@ -3075,7 +3075,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "最後一頁留白，前一頁的字跡到這裡就停了。",
+     "text": "最後一頁是空的，前一頁的字寫到這裡就停了。",
      "ja": "最後の頁は白紙だ。手書きの文字はその前の頁で途切れている。",
      "en": "The last page is blank. The writing stops on the page before it."
     }
@@ -3158,13 +3158,13 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "錨椅的登記已經核對了。我想問清楚那筆交易。",
+     "text": "錨椅的登記我對過了。那筆交易，我要問清楚。",
      "ja": "錨椅の登録は確認した。あの取引の事情を聞きたい。",
      "en": "I checked the chair’s registration. I want to ask about the deal."
     },
     {
      "do": "choice",
-     "text": "錨椅的登記已經核對了。我想問清楚那筆交易。",
+     "text": "錨椅的登記我對過了。那筆交易，我要問清楚。",
      "default": "leave",
      "options": [
       {
@@ -3225,7 +3225,7 @@
      "do": "say",
      "speaker": "rin",
      "text": "筆記最後一頁是空的。你每次問我的那句，怎麼沒寫？",
-     "ja": "手帳の最後のページが空白だよね。いつも聞くあの言葉は、どうして書かなかったの？",
+     "ja": "手帳の最後のページは空白だった。いつも聞くあの言葉、どうして書かなかったの？",
      "en": "The last page of your notebook is blank. Why didn’t you write down the thing you always ask me?"
     },
     {
@@ -3238,7 +3238,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "椅子的登記我核對過了。你拿我的資料換了什麼？",
+     "text": "椅子的登記我看過了。你拿我的資料換了什麼？",
      "ja": "椅子の登録は確認した。私のデータと何を引き換えにしたの？",
      "en": "I checked the chair’s registration. What did you trade my data for?"
     },
@@ -3378,7 +3378,7 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "再往裡走，桌上那份附頁寫了贖回的條件。",
+     "text": "贖回的條件，寫在裡面桌上那份附頁。",
      "ja": "奥の机にある付則に、買い戻しの条件が書いてある。",
      "en": "The appendix on the desk farther in has the terms for redemption."
     }
@@ -3519,9 +3519,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "先到樓梯旁問老 K，再來讀這張附頁。",
-     "ja": "まず階段のそばで老Kに聞いてから、この付則を読もう。",
-     "en": "I’ll ask Old K by the stairs first and then come back to this appendix."
+     "text": "這張附頁，等我問過老 K 再看。",
+     "ja": "この付則は、老Kに聞いてから読む。",
+     "en": "I'll read this appendix after I've asked Old K."
     }
    ],
    "overlay": true,
@@ -3546,9 +3546,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "先核對錨椅的登記，再查這份附頁。",
-     "ja": "先に椅子の登録記録を照合してから、この付則を調べよう。",
-     "en": "I’ll check the anchor chair’s registration before I read this appendix."
+     "text": "錨椅的登記還沒對，附頁先放著。",
+     "ja": "椅子の登録記録をまだ確かめていない。付則は後にしよう。",
+     "en": "I haven't checked the anchor chair's registration yet. The appendix can wait."
     }
    ],
    "overlay": true,
@@ -3862,7 +3862,7 @@
     {
      "do": "say",
      "speaker": "ye",
-     "text": "保密要約已經收回。桌上的文件還可以查看。",
+     "text": "保密要約已經收回。桌上的文件妳還可以看。",
      "ja": "提案は取り下げたわ。机の書類はまだ読める。",
      "en": "The offer is withdrawn. The paperwork is still on the desk."
     }
@@ -3952,9 +3952,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "原來我只提了晨窗。要不要選這間，最後由老 K 決定。",
-     "ja": "提案したのは朝窓。そこにするか最後に決めるのは老Kだ。",
-     "en": "My proposal was Morning Window. Old K still gets to choose the flat."
+     "text": "原來我只說過晨窗。要不要這間，得問老 K。",
+     "ja": "話したのは朝窓のことだけだったんだ。この部屋にするかは、老Kに聞かないと。",
+     "en": "So I only ever mentioned Morning Window. Whether we take this flat, I have to ask Old K."
     }
    ],
    "overlay": true,
@@ -3988,9 +3988,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "原來我只提了靜窗。要不要選這間，最後由老 K 決定。",
-     "ja": "提案したのは静窓。そこにするか最後に決めるのは老Kだ。",
-     "en": "My proposal was Quiet Window. Old K still gets to choose the flat."
+     "text": "原來我只說過靜窗。要不要這間，得問老 K。",
+     "ja": "話したのは静窓のことだけだったんだ。この部屋にするかは、老Kに聞かないと。",
+     "en": "So I only ever mentioned Quiet Window. Whether we take this flat, I have to ask Old K."
     }
    ],
    "overlay": true,
@@ -4024,9 +4024,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "原來我只提了晚窗。要不要選這間，最後由老 K 決定。",
-     "ja": "提案したのは夕窓。そこにするか最後に決めるのは老Kだ。",
-     "en": "My proposal was Evening Window. Old K still gets to choose the flat."
+     "text": "原來我只說過晚窗。要不要這間，得問老 K。",
+     "ja": "話したのは夕窓のことだけだったんだ。この部屋にするかは、老Kに聞かないと。",
+     "en": "So I only ever mentioned Evening Window. Whether we take this flat, I have to ask Old K."
     }
    ],
    "overlay": true,
@@ -4071,9 +4071,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "先回店裡把那份要約談清楚。",
-     "ja": "先に店へ戻って、あの申し出について話をつけよう。",
-     "en": "Go back to the shop and settle the offer first."
+     "text": "那份要約還沒談完，先回店裡。",
+     "ja": "あの申し出の話がまだ終わっていない。先に店へ戻ろう。",
+     "en": "We haven't finished talking about that offer. Back to the shop first."
     }
    ],
    "when": {
@@ -4248,7 +4248,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "把這頭的滑扣扳下去，就能從電話亭回到小桌。",
+     "text": "這頭的滑扣扳下去，從電話亭就回得到小桌。",
      "ja": "ここで留め金を外せば、電話ボックスから小机へ戻れる。",
      "en": "Once I release this latch, I can get back to the table from the booth."
     }
@@ -4284,9 +4284,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "回口留著。要回當舖就走這條路。",
-     "ja": "帰り口は開けておこう。質屋へ戻る時はこっちだ。",
-     "en": "I'll leave this door open. This is the way back to the pawnshop."
+     "text": "這條路留著，回當舖走這裡就好。",
+     "ja": "この道は開けておく。質屋へ戻る時はここを通ればいい。",
+     "en": "I'll keep this way open. It's the way back to the pawnshop."
     }
    ],
    "overlay": true,
@@ -4302,9 +4302,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "先把當舖的事談清楚，再打給燈。",
-     "ja": "質屋の話を片づけてから、灯に電話しよう。",
-     "en": "Settle things at the pawnshop before calling Wick."
+     "text": "當舖的事還沒談完，燈那邊晚點再打。",
+     "ja": "質屋の話がまだ終わっていない。灯への電話は後にしよう。",
+     "en": "Things at the pawnshop aren't settled yet. I'll call Wick later."
     }
    ],
    "when": {
@@ -4390,9 +4390,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我們查到誰在付錢，也查到復原的代價。這些人有權知道自己簽了什麼。",
-     "ja": "誰が払ったかも、復元の代償も分かった。あの人たちには、自分が何に署名したか知る権利がある。",
-     "en": "We found out who paid and what restoration cost. These people have a right to know what they signed."
+     "text": "誰在付錢，復原到底要付什麼，我們都查到了。簽字的人，總該知道自己簽了什麼。",
+     "ja": "誰が払っていたかも、復元で何を払わされるかも、全部わかった。署名した人は、自分が何に署名したか知るべきだ。",
+     "en": "We found out who's been paying, and what restoration really costs. Anyone who signed should get to know what they signed."
     },
     {
      "do": "say",
@@ -4445,7 +4445,7 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "妳交代的事已經記下。資料先收好，我去找能播出去的地方。",
+     "text": "妳說的我記下來了。資料先收好，我去找能播出去的地方。",
      "ja": "頼まれたことは書き留めた。記録はしまっておいて。放送できる場所を探す。",
      "en": "I've noted what you asked. Keep the records safe while I look for a place to broadcast."
     }

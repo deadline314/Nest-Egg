@@ -50,13 +50,13 @@ def build_spec():
     ), when=negate(flag(REQUEST)))
     source.add(OFFER, "6.01", (
         ("su", "我是蘇，負責這裡的播報。妳到橋頭等白燈亮，我請人把高架放下來。"),
-        ("rin", "原帳在我這裡。到前庭再核對哪些能播。從貨梯過去嗎？"),
+        ("rin", "原帳在我身上。哪些能播，到前庭再對。從貨梯過去嗎？"),
     ), when=ready, options=(
         Option("follow", "從貨梯上高架。", AGREEMENT, "打開廣場的維修貨梯。"),
         Option("leave", "先留在廣場。", None, "稍後可以再接入喇叭。"),
     ), cancel_choice_on_back=True)
     source.add(AGREEMENT, "6.01", steps=(
-        say("su", "高架放下了。看貨梯門上的白燈。高處能看線路，下面也通往前庭。"),
+        say("su", "高架放下了。貨梯門上的白燈亮著。上面看得到線路，下面也走得到前庭。"),
         sfx("switch", -22.0),
     ), when=ready, mode="animated", completion=(set_flag(WITNESS),), cancel_on_skip=True)
     source.add("ch6_t_approach_revisit", "6.01", (

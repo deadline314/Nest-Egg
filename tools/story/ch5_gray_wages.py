@@ -34,7 +34,7 @@ def install(source, dispatch, chapter):
     notice = "ch5_t_gray_wage_menu"
     dispatch[COUNTER] = ["ch5_t_gray_wage_paid", notice, "ch5_t_gray_wage_wait"]
     source.add("ch5_t_gray_wage_wait", "5.10",
-               (("rin", "先回店裡把那份要約談清楚。"),), when=negate(eligible))
+               (("rin", "那份要約還沒談完，先回店裡。"),), when=negate(eligible))
     source.add(notice, "5.10", (
         ("label", f"本期工錢是 {AMOUNT} 信用點。付清後，可從小桌往外走到電話亭巷。"),
         ("rin", "所以連離開時走哪條路，也是從他的帳上付出去的。"),
@@ -56,11 +56,11 @@ def install(source, dispatch, chapter):
     dispatch[LATCH] = ["ch5_t_gray_latch_open", "ch5_t_gray_latch_release"]
     source.add("ch5_t_gray_latch_release", "5.10", steps=(
         dict(do="world_action", id="ch5_gray_latch_press"),
-        say("rin", "把這頭的滑扣扳下去，就能從電話亭回到小桌。"),
+        say("rin", "這頭的滑扣扳下去，從電話亭就回得到小桌。"),
     ), when=all_of(flag(PAID), negate(flag(UNLATCHED))), mode="animated", cancel_on_skip=True,
         completion=(set_flag(UNLATCHED),))
     source.add("ch5_t_gray_latch_open", "5.10", (
-        ("rin", "回口留著。要回當舖就走這條路。"),
+        ("rin", "這條路留著，回當舖走這裡就好。"),
     ), when=flag(UNLATCHED), mode="animated")
 
     source.quests.append(Quest(

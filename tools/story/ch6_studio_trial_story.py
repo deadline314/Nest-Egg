@@ -22,7 +22,7 @@ def add_studio_trial(source, dispatch, request):
     dispatch[YARD_SU] = [MEETING]
     source.add(MEETING, "6.03", steps=(
         say("su", "雨進不來了。妳先看門上的燈，我進去試麥克風。"),
-        say("rin", "試音只走室內的線。要公開的欄位再逐一核對。"),
+        say("rin", "試音先走室內的線就好。要公開的欄位，我們一欄一欄對。"),
     ), when=all_of(powered, negate(met)), mode="animated", completion=(set_flag(MET),),
         cancel_on_skip=True)
 
@@ -38,7 +38,7 @@ def add_studio_trial(source, dispatch, request):
             say("su", "帽子還留著。先把這次要讀的欄位核對好。"),
         ]),
         dict(do="branch", when=all_of(negate(heard_earlier), flag("ch4_voice_demo_read")), steps=[
-            say("rin", "我在病房看過那段示範。名單到本人點頭才能動。"),
+            say("rin", "病房那段示範我看過。名單上的人點頭了，才能動。"),
         ]),
     ), when=all_of(powered, met, negate(rehearsed)), mode="animated")
     source.add("ch6_t_trial_monitor_ready", "6.03", (
@@ -54,14 +54,14 @@ def add_studio_trial(source, dispatch, request):
         Option("leave", "先暫停試音", None, "可以回來試音。"),
     ), cancel_choice_on_back=True)
     source.add(CHECK_BLANK, "6.03", (
-        ("su", "原帳不在手上。先用空白試音稿，單獨測麥克風和字幕，好嗎？"),
+        ("su", "原帳不在手上。先用空白的試音稿，只測麥克風跟字幕。"),
     ), when=all_of(ready, negate(original)), options=(
         Option("check_line", "用空白稿試音", TAKE, "不讀姓名或帳目。"),
         Option("leave", "先暫停試音", None, "可以回來試音。"),
     ), cancel_choice_on_back=True)
     source.add(TAKE, "6.03", steps=(
         sfx("switch", -19),
-        say("su", "先測室內麥克風的清晰度。還沒確認許可的欄位一律留白。"),
+        say("su", "先測室內的麥克風聽不聽得清楚。還沒問過本人的欄位，全部留白。"),
         say("rin", "我守這扇門。妳念完一頁，我再把下一頁放到桌邊。"),
         say("label", "室內試音通過。對外播報仍待命。"),
     ), when=ready, mode="animated", completion=(set_flag(TRIAL),), cancel_on_skip=True)

@@ -20,7 +20,7 @@ def add_pear_testimony(source, dispatch, chapter):
     ready = all_of(flag(LEDGER_COMPARED), negate(flag(DATES)))
     dispatch["pear"] = ["ch5_t_pear_review_offer", "ch5_t_pear_question", "ch5_t_pear_wait"]
     source.add("ch5_t_pear_wait", "5.03", (
-        ("ali", "帶當舖那兩份單據的對照來，我再替妳找日期。"),
+        ("ali", "當舖那兩份單據對完了再來，我幫妳找日期。"),
     ), when=negate(flag(LEDGER_COMPARED)), mode="animated")
     source.add("ch5_t_pear_question", "5.03", (
         ("rin", "我出事的地方總有人穿灰外套。那個人也來過這裡嗎？"),
@@ -31,9 +31,9 @@ def add_pear_testimony(source, dispatch, chapter):
     ), cancel_choice_on_back=True)
     source.add(RECORD, "5.03", (
         ("ali", "杯墊背面有店章。連續幾個月，他都在同一天帶現金來。"),
-        ("ali", "他一坐下就把收條壓在杯子底下。搬運的人送到終端，值班的人就會蓋章。"),
-        ("rin", "所以同一天重複出現，原帳卻還是沒寫誰付的錢。"),
-        ("ali", "我這裡只有交班日期。要查原單，可以從當舖的後巷找起。"),
+        ("ali", "他一坐下就把收條壓在杯子底下。等搬運的把人送到終端，值班的就蓋章。"),
+        ("rin", "每次都是同一天，原帳上還是沒寫誰付的錢。"),
+        ("ali", "我這裡只有交班日期。原單的話，去當舖後巷找找看。"),
     ), when=ready, mode="animated", completion=(grant(DOCUMENT), set_flag(DATES)),
        cancel_on_skip=True)
     _review(source)
@@ -56,11 +56,11 @@ def _review(source):
     ), reference_items=(DOCUMENT,), cancel_choice_on_back=True)
     evidence = (
         ("receipt", "看店內收條", "看看收條上寫了什麼。",
-         "收條列出了搬運費。店裡的客人可能看過交接，但收條沒有收款人的名字。"),
+         "收條上有搬運費，就是沒有收款人的名字。店裡的客人也許看過交接。"),
         ("dates", "看阿梨的交班日期", "看看店章的日期。",
-         "灰衣人在交班那天都來過。出現在店裡，跟掏錢的是不是同一個人，還得查。"),
+         "交班那天，灰衣人每次都在。可是來店裡的跟掏錢的是不是同一個人，還不知道。"),
         ("ledger", "看舊帳裡的搬運費", "看看原帳留下的記號。",
-         "老 K 或葉或許看過這類單據，但原帳的付帳人欄是空白。"),
+         "老 K 跟葉也許看過這種單據。原帳的付帳人那欄是空的。"),
     )
     options = []
     for short_id, text, explanation, line in evidence:
@@ -68,6 +68,6 @@ def _review(source):
         options.append(Option(short_id, text, scene, explanation))
         source.add(scene, "5.03", (("rin", line),), when=confirmed, mode="animated")
     source.add("ch5_t_pear_review", "5.03", (
-        ("rin", "三份紀錄可以對在一起看。哪張能幫我查清楚？"),
+        ("rin", "三份紀錄可以放在一起看。先看哪一張？"),
     ), when=confirmed, options=(*options, Option("leave", "收起帳冊", None, "可以稍後再比對。")),
         reference_items=(DOCUMENT,), cancel_choice_on_back=True)

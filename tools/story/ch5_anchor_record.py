@@ -18,7 +18,7 @@ def _counterfoil(source, dispatch):
     dispatch["anchor_counterfoil"] = ["ch5_t_anchor_counterfoil_seen", "ch5_t_anchor_counterfoil_verification"]
     lines = (
         ("label", "這是當舖留下的搬運回單。第十七批次，送到復原終端。"),
-        ("rin", "收件章和必安衣領旁的相同。回單寫的是我的名字，簽收欄還遮著。"),
+        ("rin", "收件章跟必安衣領旁邊那個一樣。回單上寫的是我的名字，簽收欄還遮著。"),
     )
     source.add("ch5_t_anchor_counterfoil_verification", "5.06", lines,
                when=all_of(known_coat, negate(found)), mode="animated",
@@ -42,7 +42,7 @@ def _chair(source, dispatch):
     variants = (
         ("copy", carried, "舊廠原帳的第十七批寫的是我的名字，錨人一欄被遮住了。"),
         ("memory", all_of(negate(carried), read), "在舊廠我看過第十七批的原頁。受錨者是我，錨人的名字被遮住了。"),
-        ("local", all_of(negate(carried), negate(read), local), "當舖的搬運回單也寫著第十七批和我的名字。我把回單的批號對到椅子上。"),
+        ("local", all_of(negate(carried), negate(read), local), "當舖的搬運回單上，也寫著第十七批跟我的名字。我拿去跟椅子的登記對對看。"),
     )
     entries = ["ch5_t_anchor_revisit"]
     for key, condition, line in variants:
@@ -58,12 +58,12 @@ def _chair(source, dispatch):
     entries.append("ch5_t_anchor_needs_record")
     dispatch["anchor_chair"] = entries
     source.add("ch5_t_anchor_needs_record", "5.06", (
-        ("rin", "我手上沒有原帳，還沒核對過那一批。左邊矮桌上有張搬運回單，可以先看批號。"),
+        ("rin", "我手上沒有原帳，那一批還沒對過。左邊矮桌上有張搬運回單，先看上面的批號。"),
     ), when=all_of(pending, negate(verified)), mode="animated")
     source.add(COMPARE, "5.06", (
         ("label", "第十七批次。登記錨人是老 K，受錨者是凜。"),
         ("rin", "搬運的人把我送到終端。每次坐上這張椅子的人，是老 K。"),
-        ("rin", "這些紀錄都留在原處。我把椅子的登記另抄一頁。"),
+        ("rin", "椅子的登記，我另外抄一頁。"),
     ), when=ready, mode="animated", completion=(grant(ANCHOR_RECORD), set_flag(ANCHOR_CONFIRMED)),
         cancel_on_skip=True)
     source.add("ch5_t_anchor_revisit", "5.06", (
@@ -77,7 +77,7 @@ def _notebook(source, dispatch):
     pages = (
         ("carrots", "翻看買菜那一頁", "讀桌上筆記的第一頁。", ("label", "她不吃紅蘿蔔。下次買菜記得避開。")),
         ("shoes", "翻看第一天那一頁", "讀桌上筆記的第二頁。", ("label", "她第一天來，把鞋脫在門外，擺得像要被檢查。")),
-        ("blank", "翻到最後一頁", "讀桌上筆記的末頁。", ("rin", "最後一頁留白，前一頁的字跡到這裡就停了。")),
+        ("blank", "翻到最後一頁", "讀桌上筆記的末頁。", ("rin", "最後一頁是空的，前一頁的字寫到這裡就停了。")),
     )
     options = []
     for ident, title, explanation, line in pages:

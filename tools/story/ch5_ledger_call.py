@@ -15,7 +15,7 @@ def install(source, dispatch, chapter):
     ready = all_of(flag(OFFER_SETTLED), negate(flag(CALL_REQUESTED)))
     dispatch[BOOTH] = ["ch5_t_ledger_call_revisit", INTRO, "ch5_t_ledger_call_wait"]
     source.add("ch5_t_ledger_call_wait", "5.11", (
-        ("rin", "先把當舖的事談清楚，再打給燈。"),
+        ("rin", "當舖的事還沒談完，燈那邊晚點再打。"),
     ), when=negate(flag(OFFER_SETTLED)))
     source.add(INTRO, "5.11", (
         ("rin", "街上的電話還通。現在要把帳的事告訴燈嗎？"),
@@ -27,13 +27,13 @@ def install(source, dispatch, chapter):
         dict(do="world_action", id="ch5_phone_hook_press"),
         sfx("phone_pickup", -18),
         sfx("phone_dial", -24),
-        say("rin", "我們查到誰在付錢，也查到復原的代價。這些人有權知道自己簽了什麼。"),
+        say("rin", "誰在付錢，復原到底要付什麼，我們都查到了。簽字的人，總該知道自己簽了什麼。"),
         say("lamp", "我會記下來。妳要我先做什麼？"),
         say("rin", "公開帳本。"),
         sfx("phone_hangup", -22),
     ), when=ready, mode="animated", cancel_on_skip=True, completion=(set_flag(CALL_REQUESTED),))
     source.add("ch5_t_ledger_call_revisit", "5.11", (
-        ("lamp", "妳交代的事已經記下。資料先收好，我去找能播出去的地方。"),
+        ("lamp", "妳說的我記下來了。資料先收好，我去找能播出去的地方。"),
     ), when=flag(CALL_REQUESTED), mode="animated")
 
     source.quests.append(Quest(
