@@ -229,7 +229,7 @@ def _configure():
 
 def _pawnshop():
     area = kit.Area("pawnshop", "當舖（赴約）", 112, GROUND, indoor=True)
-    kit.pawnshop_shell(area)
+    kit.pawnshop_shell(area, lot=kit.PAWNSHOP_LOT_DAY)
     area.stand(41, "P")
     area.stand(74, "Ⅰ")
     area.stand(79, "⟹")

@@ -212,7 +212,7 @@ ENCOUNTERS = {
 def build_pawnshop():
     """H1 當舖與 H2 廚房：早上在櫃台吃早飯出門（C00），傍晚回廚房吃留飯（C22），店內通訊接鷺（C23）。"""
     a = Area('pawnshop', '當舖（週日）', 112, 20, indoor=True)
-    kit.pawnshop_shell(a)
+    kit.pawnshop_shell(a, lot=kit.PAWNSHOP_LOT_DAY)
     a.stand(36, 'ⓜ')
     a.stand(40, 'P')
     a.stand(43, 'K')

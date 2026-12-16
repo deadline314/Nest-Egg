@@ -49,7 +49,7 @@ static func _check_planned_street(suite: TestSuite, data: LevelData, layout: Lev
 			bare.append(tile)
 	suite.check(bare.is_empty(), "%s has a planned building or wall on every column (missing from %s)" % [data.id, bare])
 	for building in theme.buildings:
-		if building.facade.low_wall:
+		if building.facade.low_wall or building.facade.distant:
 			continue
 		suite.check(building.facade.ground_height >= DOOR_ROOM, "%s building at column %d has a life-size ground floor (%.0f px)" % [data.id, building.from_tile, building.facade.ground_height])
 	var walls := BackWallGeometry.new()

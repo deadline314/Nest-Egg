@@ -185,7 +185,7 @@ COMBAT_ZONES = {
 def build_pawnshop():
     """H1 當舖，隔天早上：老 K 在櫃台結算（S01），工作檯的收音機可以修（S02），樓梯上屋頂找鷺。"""
     a = Area('pawnshop', '當舖（早上）', 112, 20, indoor=True)
-    kit.pawnshop_shell(a)
+    kit.pawnshop_shell(a, lot=kit.PAWNSHOP_LOT_DAY)
     a.stand(40, 'P')
     a.stand(43, 'K')
     a.stand(50, 'ⓞ')

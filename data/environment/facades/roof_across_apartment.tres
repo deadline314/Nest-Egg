@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FacadeData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="1_h6sku"]
+
+[resource]
+script = ExtResource("1_h6sku")
+id = &"roof_across_apartment"
+display_name = "女兒牆後、隔一條街的老公寓（只露出上面幾層）"
+ground = PackedStringArray("res://art/environment/facades/roof_parapet_g0.png")
+body = PackedStringArray("res://art/environment/facades/apartment_b0.png", "res://art/environment/facades/apartment_b1.png", "res://art/environment/facades/apartment_b2.png", "res://art/environment/facades/apartment_b3.png")
+cap = PackedStringArray("res://art/environment/facades/apartment_cap0.png")
+below = PackedStringArray("res://art/environment/facades/roof_pit_b0.png")
+ground_height = 27.0
+distant = true
