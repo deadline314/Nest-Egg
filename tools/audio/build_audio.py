@@ -179,6 +179,21 @@ def spec_for(pipeline: dict, category: str, variant: dict) -> dict:
     return spec
 
 
+def power_loop_blend(x: np.ndarray, blend_ms: float) -> np.ndarray:
+    """等功率交叉淡化的迴圈（BG-127）：雨、風、機械聲這類像雜訊的錄音，用 lib.loop_blend 的等增益直線淡化，
+    接縫中段的響度會掉 3 分貝，每一圈都聽得到一下變小聲；改用正弦／餘弦淡化，兩段不相關時響度不變。
+    只有 loop_curve: "power" 的變體走這裡，其他輸出的指紋與位元組不變（所以不動 audio_lib.py）。"""
+    n = min(int(lib.SR * blend_ms / 1000.0), len(x) // 3)
+    if n < 2:
+        return x
+    angle = np.linspace(0.0, np.pi / 2.0, n, dtype=np.float32)
+    fade_in, fade_out = np.sin(angle), np.cos(angle)
+    if x.ndim > 1:
+        fade_in, fade_out = fade_in[:, None], fade_out[:, None]
+    head = x[:n] * fade_in + x[-n:] * fade_out
+    return np.concatenate([head, x[n:-n]]).astype(np.float32)
+
+
 def render_sfx(path: Path, spec: dict, segment: tuple[int, int] | None = None) -> np.ndarray:
     stereo = bool(spec["stereo"])
     x = lib.decode(path, mono=not stereo)
@@ -204,7 +219,8 @@ def render_sfx(path: Path, spec: dict, segment: tuple[int, int] | None = None) -
     if spec.get("lowpass") or spec.get("highpass"):
         x = lib.filter_band(x, lowpass=spec.get("lowpass"), highpass=spec.get("highpass"))
     if spec["mode"] == "loop":
-        x = lib.loop_blend(x, blend_ms=float(spec.get("loop_blend_ms", 400.0)))
+        blend_ms = float(spec.get("loop_blend_ms", 400.0))
+        x = power_loop_blend(x, blend_ms) if spec.get("loop_curve") == "power" else lib.loop_blend(x, blend_ms=blend_ms)
     else:
         x = lib.fade(x, fade_in_ms=float(spec["fade_in_ms"]), fade_out_ms=float(spec["fade_out_ms"]))
     x = lib.normalize_rms(x, float(spec["target_db"]) + float(spec["gain_db"]))
