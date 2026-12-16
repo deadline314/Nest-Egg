@@ -206,7 +206,7 @@ func _draw_facade(canvas: CanvasItem, col: int, rect: Rect2) -> void:
 		for module: Dictionary in _col_modules[col]:
 			var area: Rect2 = module["rect"]
 			if area.intersects(rect):
-				draw_module(canvas, lit_texture(str(module["path"]), Vector2i(area.size) * 4), area)
+				draw_module(canvas, lit_texture(str(module["path"]), Vector2i(area.size) * 4), area, module.get("tone", Color.WHITE))
 		return
 	var panel := float(_tile * PANEL_TILES)
 	var left := col * panel
@@ -305,7 +305,7 @@ void fragment() {
 			for module: Dictionary in modules:
 				var area: Rect2 = module["rect"]
 				if area.intersects(rect):
-					BackWall.draw_module(canvas, walls.lit_texture(str(module["path"]), Vector2i(area.size) * 4), area)
+					BackWall.draw_module(canvas, walls.lit_texture(str(module["path"]), Vector2i(area.size) * 4), area, module.get("tone", Color.WHITE))
 
 
 ## 挖進地形裡的房間的室內牆：區段的室內貼圖（沒有就用室內牆的顏色加接縫），上緣一條陰影（天花板壓下來）。

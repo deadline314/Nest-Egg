@@ -104,6 +104,10 @@
     {"id": "pawnshop_kitchen__kettle_stove", "x": 98, "ground": true},
     {"id": "pawnshop_kitchen__old_fridge", "x": 102, "ground": true},
     {"id": "pawnshop_kitchen__tear_off_calendar", "x": 100, "y": 14, "support": "wall"},
+    {"id": "anchor_phone_booth__gutter_downpipe", "x": 16, "y": 19},
+    {"id": "anchor_phone_booth__trash_bags", "x": 12, "y": 19},
+    {"id": "harbor_street__steam_manhole", "x": 28, "y": 19},
+    {"id": "anchor_phone_booth__leaning_bicycle", "x": 21, "y": 19},
     {"id": "radio_workbench__worn_stool", "x": 57, "ground": true},
     {"id": "radio_workbench__radio_open_bench", "x": 59, "ground": true}
   ],

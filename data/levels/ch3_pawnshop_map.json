@@ -103,7 +103,11 @@
     {"id": "pawnshop_kitchen__paper_shade_lamp", "x": 88, "y": 11, "support": "ceiling", "ceiling_row": 10},
     {"id": "pawnshop_kitchen__kettle_stove", "x": 98, "ground": true},
     {"id": "pawnshop_kitchen__old_fridge", "x": 102, "ground": true},
-    {"id": "pawnshop_kitchen__tear_off_calendar", "x": 100, "y": 14, "support": "wall"}
+    {"id": "pawnshop_kitchen__tear_off_calendar", "x": 100, "y": 14, "support": "wall"},
+    {"id": "anchor_phone_booth__gutter_downpipe", "x": 16, "y": 19},
+    {"id": "anchor_phone_booth__leaning_bicycle", "x": 12, "y": 19},
+    {"id": "sunlit_district__flower_planters", "x": 28, "y": 19},
+    {"id": "anchor_phone_booth__trash_bags", "x": 21, "y": 19}
   ],
   "lamp_fixtures": {"3,14": "bulkhead_wall", "29,15": "bulkhead_wall"}
 }

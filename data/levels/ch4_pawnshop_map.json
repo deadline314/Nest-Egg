@@ -104,6 +104,10 @@
     {"id": "pawnshop_kitchen__kettle_stove", "x": 98, "ground": true},
     {"id": "pawnshop_kitchen__old_fridge", "x": 102, "ground": true},
     {"id": "pawnshop_kitchen__tear_off_calendar", "x": 100, "y": 14, "support": "wall"},
+    {"id": "clinic__fern_pot", "x": 16, "y": 19},
+    {"id": "harbor_street__umbrella_stand", "x": 12, "y": 19},
+    {"id": "harbor_street__steam_manhole", "x": 28, "y": 19},
+    {"id": "anchor_phone_booth__trash_bags", "x": 21, "y": 19},
     {"id": "common__register_note", "x": 52, "dx": 63, "dy": -20, "ground": true, "support": "prop", "support_id": "pawnshop_front__counter_register", "support_x": 52, "support_dy": 16}
   ],
   "lamp_fixtures": {"3,14": "bulkhead_wall", "29,15": "bulkhead_wall"}

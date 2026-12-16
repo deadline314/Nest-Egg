@@ -123,6 +123,9 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 						"path": FacadeData.pick(facade.below if not facade.below.is_empty() else facade.body, key + 101 + lower_floor * 3 + col % 2)})
 				below += facade.body_height
 				lower_floor += 1
+			if facade.tone != Color.WHITE:
+				for part in parts.slice(1):  # 地面那一條（站著的女兒牆）照常
+					part["tone"] = facade.tone
 			modules[col] = parts
 			for part in parts:
 				support_rects.append(_opaque_wall_rect(part))

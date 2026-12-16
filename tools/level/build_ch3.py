@@ -154,7 +154,7 @@ PORTALS = {
 
 THEMES = {
     # 區域 -> (地形材質, 立面清單, 室內牆面貼圖, 鏤空機率, 天空, 道具資料夾)
-    'pawnshop': ('concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_haze', ['pawnshop_front', 'pawnshop_kitchen', 'basement_door', 'harbor_street', 'radio_workbench']),
+    'pawnshop': ('concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_haze', ['pawnshop_front', 'pawnshop_kitchen', 'basement_door', 'harbor_street', 'radio_workbench', 'anchor_phone_booth', 'sunlit_district']),
     # 廣場的背景（NE-462 室外背景第二區）：白天小雨的港區廣場自己的立面（公家辦事處、倉庫、騎樓），照公眾攤道的做法。
     'plaza': ('plaza_asphalt', ['plaza_square'], None, 0.22, 'sky_haze', ['harbor_plaza', 'sluice_hall', 'harbor_street']),
     'pump': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['sluice_hall', 'control_room', 'mezzanine']),
@@ -213,6 +213,8 @@ def build_pawnshop():
     """H1 當舖與 H2 廚房：早上在櫃台吃早飯出門（C00），傍晚回廚房吃留飯（C22），店內通訊接鷺（C23）。"""
     a = Area('pawnshop', '當舖（週日）', 112, 20, indoor=True)
     kit.pawnshop_shell(a, lot=kit.PAWNSHOP_LOT_DAY)
+    kit.dress_pawnshop_lot(a, 'anchor_phone_booth__gutter_downpipe', 'anchor_phone_booth__leaning_bicycle',
+                           'sunlit_district__flower_planters', 'anchor_phone_booth__trash_bags')
     a.stand(36, 'ⓜ')
     a.stand(40, 'P')
     a.stand(43, 'K')

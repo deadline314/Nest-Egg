@@ -214,6 +214,21 @@ def wall_plaster(c: Canvas, p: dict, w: dict) -> None:
             x, y = x + c.rng.uniform(-1.2, 1.2) * u, y + c.rng.uniform(0.8, 2.0) * u
             pts.append((x, y))
         c.line(pts, p["mortar"], 0.25 * u, 80)
+    seam = float(w.get("seams", 0)) * u          # vertical control joints between plaster panels
+    if seam > 0:
+        x = seam * c.rng.uniform(0.4, 0.6)
+        while x < W - 0.5 * u:
+            c.rect(x - 0.2 * u, 0, x + 0.2 * u, H, p["mortar"], 110)
+            c.rect(x + 0.2 * u, 0, x + 0.5 * u, H, p["light"], 120)
+            x += seam
+    for _ in range(int(w.get("streaks", 0))):    # rain run-off: a dark tide line that thins out downwards
+        x, top = c.rng.uniform(2 * u, W - 2 * u), c.rng.uniform(0, H * 0.3)
+        width, length = c.rng.uniform(1.5, 3.5) * u, c.rng.uniform(0.35, 0.8) * H
+        steps = 6
+        for k in range(steps):
+            y0 = top + length * k / steps
+            half = width * (1.0 - 0.6 * k / steps) / 2
+            c.rect(x - half, y0, x + half, y0 + length / steps, mix(p["base"], p["dark"], 0.45), int(96 - 10 * k))
 
 
 def wall_brick(c: Canvas, p: dict, w: dict) -> None:

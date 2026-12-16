@@ -30,6 +30,8 @@ const CAP_HEIGHT := 8.0
 ## 隔一條街的樓（BG-124，例如屋頂女兒牆後面）：一樓沉在牆後看不到，只露出上面幾層、照原本的小尺寸。
 ## 不是主角用得到大小的樓（一樓要放得下門的檢查不管它），窗光照一般立面的方式閃，不當成一戶一戶。
 @export var distant := false
+## 一樓以上（樓層、屋簷、地面以下）乘上的顏色：隔一條街的樓暗一階用。
+@export var tone := Color.WHITE
 ## 一樓會照到街上的東西（亮著的店面、門燈）：模組檔名 → (離模組左緣, 離地高度, 強度)，顏色是這棟樓的窗光。由立面工具寫入。
 @export var lights: Dictionary[String, Vector3] = {}
 @export var light_color := Color(1, 0.9, 0.7)
