@@ -77,6 +77,8 @@ static var debug_hurtboxes := false
 ## 畫面外休眠的總開關（無頭測試等沒有畫面的環境會關閉）。
 static var activation_culling_enabled := true
 
+const ALERT_VOICE_REARM := 8.0  ## 放鬆多少秒之後，再進入戰鬥才再出「發現」聲
+
 var data: EnemyData
 var health: HealthComponent
 var hurtbox: Hurtbox
@@ -127,6 +129,8 @@ var _is_finishable := false
 var _dying := false
 ## 戒備：被探照無人機等警報引來，剩餘秒數與聚集的地點（世界座標）。
 var _alert_left := 0.0
+var _alert_voiced := false  # 這次交戰已經出過「發現」聲（BG-130）
+var _relaxed_for := 0.0
 ## 受擊叫聲的冷卻：連發子彈打中同一隻敵人時，叫聲不會每發都響。
 var _hurt_voice_left := 0.0
 var _alert_point := Vector2.ZERO
@@ -559,6 +563,7 @@ func _physics_process(delta: float) -> void:
 		_telegraph_left = maxf(0.0, _telegraph_left - delta)
 		fsm.tick(delta)
 		_hold_at_hazard_edge()
+	_tick_alert_voice(delta)
 	_tick_vfx()
 	_update_telegraph_light(delta)
 	move_and_slide()
@@ -702,8 +707,6 @@ func restore_lost_health(lost: int) -> void:
 func raise_alert(point: Vector2, seconds: float) -> void:
 	if _dying:
 		return
-	if _alert_left <= 0.0:
-		CharacterSounds.play(data.id, &"alert", -6.0)
 	_alert_left = maxf(_alert_left, seconds)
 	_alert_point = point
 
@@ -724,6 +727,18 @@ func lure_to(point: Vector2, seconds: float) -> bool:
 
 func is_lured() -> bool:
 	return _lure_left > 0.0
+
+
+## 進入戰鬥（看到玩家或被警報引來）時出一聲「發現」；放鬆 ALERT_VOICE_REARM 秒後再被發現才會再響（BG-130）。
+func _tick_alert_voice(delta: float) -> void:
+	if is_engaged():
+		_relaxed_for = 0.0
+		if not _alert_voiced:
+			_alert_voiced = true
+			CharacterSounds.play(data.id, &"alert", -6.0)
+	elif _alert_voiced:
+		_relaxed_for += delta
+		_alert_voiced = _relaxed_for < ALERT_VOICE_REARM
 
 
 ## 是否進入戰鬥：還活著，而且被警報引來或不在放鬆的狀態（巡邏、待機、潛行以外）。背景音樂依此切換戰鬥曲。

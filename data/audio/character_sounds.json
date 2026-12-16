@@ -50,6 +50,10 @@
    "death": [
     "death_humanoid",
     "kill_enemy"
+   ],
+   "alert": [
+    "alert_humanoid",
+    ""
    ]
   },
   "machine": {
@@ -60,6 +64,10 @@
    "death": [
     "death_machine",
     "kill_enemy"
+   ],
+   "alert": [
+    "alert_machine",
+    ""
    ]
   },
   "creature": {
@@ -70,6 +78,10 @@
    "death": [
     "death_creature",
     "kill_enemy"
+   ],
+   "alert": [
+    "alert_creature",
+    ""
    ]
   },
   "grunt": {
@@ -95,13 +107,16 @@
   },
   "atropos": {
    "extends": "humanoid",
-   "death": ""
+   "death": "",
+   "alert": ""
   },
   "reclaimer": {
-   "extends": "humanoid"
+   "extends": "humanoid",
+   "alert": ""
   },
   "warden": {
-   "extends": "machine"
+   "extends": "machine",
+   "alert": ""
   },
   "drone": {
    "extends": "machine"
@@ -110,13 +125,16 @@
    "extends": "machine"
   },
   "searchlight_drone": {
-   "extends": "machine"
+   "extends": "machine",
+   "alert": ""
   },
   "shock_hound": {
-   "extends": "creature"
+   "extends": "creature",
+   "alert": ""
   },
   "mimic": {
-   "extends": "creature"
+   "extends": "creature",
+   "alert": ""
   },
   "bomber": {
    "extends": "creature"
@@ -167,7 +185,8 @@
    "extends": "humanoid"
   },
   "watchdog": {
-   "extends": "machine"
+   "extends": "machine",
+   "alert": ""
   },
   "pump_inspector": {
    "extends": "machine"
@@ -176,7 +195,8 @@
    "extends": "machine"
   },
   "janus": {
-   "extends": "machine"
+   "extends": "machine",
+   "alert": ""
   },
   "ch2_escort": {
    "extends": "humanoid"
@@ -198,7 +218,8 @@
    "extends": "humanoid"
   },
   "yong": {
-   "extends": "humanoid"
+   "extends": "humanoid",
+   "alert": ""
   }
  }
 }

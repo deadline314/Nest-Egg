@@ -148,9 +148,22 @@ func _test_level_flow() -> void:
 	var enemy := spawn(GRUNT_PATH, 34.0)  # 離玩家約 24 格，在戰鬥偵測範圍內但還沒發現玩家
 	await physics_frames(2)
 	check(Music.engaged_enemies() == 0, "a patrolling enemy does not count as combat")
+	var heard: Array[StringName] = []
+	var listen := func(id: StringName) -> void: heard.append(id)
+	Sfx.sound_played.connect(listen)
 	enemy.raise_alert(level.player.global_position, 5.0)
 	_tick_music()
 	check(Music.current_state() == &"combat" and Music.current_cue() == &"combat_a", "an alerted enemy nearby switches to the combat cue (%s)" % Music.current_cue())
+	await physics_frames(2)
+	check(heard.count(&"ch2_radio_static") == 1, "a guard that is alerted calls it in once on the radio (%s)" % [heard])
+	enemy.raise_alert(level.player.global_position, 5.0)
+	await physics_frames(2)
+	check(heard.count(&"ch2_radio_static") == 1, "the alert sound does not repeat while the guard stays engaged (%s)" % [heard])
+	Sfx.sound_played.disconnect(listen)
+	check(CharacterSounds.name_for(&"drone", &"alert") == &"alert_machine" and CharacterSounds.name_for(&"bomber", &"alert") == &"alert_creature",
+		"machines and creatures have their own alert sounds")
+	check(CharacterSounds.name_for(&"warden", &"alert") == &"" and CharacterSounds.name_for(&"mimic", &"alert") == &"",
+		"bosses and enemies with a scripted reveal make no extra alert sound")
 	enemy.hurtbox.receive(lethal())
 	await physics_frames(3)
 	_tick_music()
