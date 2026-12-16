@@ -133,6 +133,10 @@
    "fp": "6379380968bf9078017a71750721682bd5b63c16",
    "sha1": "5621e460414c4b3211fea23f1a0fab0de7b32be7"
   },
+  "audio/sfx/amb_rain_window_01.ogg": {
+   "fp": "bd98f49d8fe084482bbb6d849a642c39216ea3bc",
+   "sha1": "70f33ded675d0bf5c1c2338c65f3cde1703fbe61"
+  },
   "audio/sfx/amb_ventilation_01.ogg": {
    "fp": "6c8ccde4644870e5be943b8a4424cdead62ca327",
    "sha1": "7f19361c03b78cb76f14c904842b27185eda7f4b"

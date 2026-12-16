@@ -3,12 +3,13 @@ extends Node
 ## 天氣的聲音（BG-106，設計見 design/22-living-scenes/WEATHER.md 第 3.6 節）：跟著雨勢、遮蔽與風，不跟光影區段。
 ##   雨聲三層：小雨、中雨、大雨的迴圈依雨勢交叉淡入淡出（暴雨時大雨疊在中雨上）
 ##   遮蔽（看主角站的位置，0.5 秒內轉換）：
-##     屋頂下（室內）：雨聲只剩低頻（低通約 800 Hz）、小 8 dB，加一層雨打在屋頂上的悶聲
+##     屋頂下（室內）：雨聲只剩低頻（低通約 800 Hz）、小 8 dB，加一層雨打在屋頂上的悶聲；
+##       靠近從室內往外看的窗（WindowRain）時再疊一層雨打在玻璃上的聲音（不經過低通，離窗越近越大，BG-108）
 ##     棚下、傘下：雨聲略悶（低通 3000 Hz）、多一層雨打在棚頂或傘面上的密集聲
 ##   風聲：音量跟著風與陣風
 ##   區域分段（第二章攤道漲水）：stage_layers 指定屋頂層與雨棚層的額外音量（0～1），之後由水位段數設定
 ## 雨的三層與風走一條自己的匯流排（送到環境音匯流排，所以設定選單的「環境音」照樣有效），低通加在這條上；
-## 屋頂層與雨棚層直接走環境音匯流排。原本依光影區段播的雨聲與風聲（Ambience 的 amb_rain 等）在天氣接手時讓位。
+## 屋頂層、雨棚層與窗層直接走環境音匯流排。原本依光影區段播的雨聲與風聲（Ambience 的 amb_rain 等）在天氣接手時讓位。
 ## 過場用 Ambience.restrict_layers 只留某一個環境音時，天氣的聲音全部靜音。
 ## 暫停時音量停在原處（和其他環境音一樣繼續播）。
 
@@ -24,6 +25,7 @@ const LAYERS := {
 	&"wind": {"sound": &"amb_wind", "db": -10.0, "rain_bus": true},
 	&"roof": {"sound": &"amb_rain_roof", "db": -9.0, "rain_bus": false},
 	&"canopy": {"sound": &"amb_rain_canopy", "db": 0.0, "rain_bus": false},
+	&"window": {"sound": &"amb_rain_window", "db": -6.0, "rain_bus": false},
 }
 const SILENT_DB := -60.0
 ## 遮蔽的轉換時間（秒）、各狀態的低通頻率（Hz）與雨聲衰減（dB）。
@@ -111,6 +113,7 @@ func update(delta: float, amount: float, wind: float, listener: Vector2, has_lis
 	_weights[&"wind"] = clampf(absf(wind) / FULL_WIND, 0.0, 1.3) if a > 0.0 or absf(wind) > 0.0 else 0.0
 	_weights[&"roof"] = maxf(stage_roof, _indoor_mix * INDOOR_ROOF) * presence
 	_weights[&"canopy"] = maxf(stage_canopy, _shelter_mix) * presence
+	_weights[&"window"] = _indoor_mix * presence * (WindowRain.nearness(listener) if has_listener else 0.0)
 	for key: StringName in _players:
 		var player: AudioStreamPlayer = _players[key]
 		if player.stream == null:

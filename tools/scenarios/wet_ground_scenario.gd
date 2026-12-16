@@ -11,6 +11,9 @@ const FRAMES := 4
 const RAIN_TIME := 120.0
 const STEP := 1.0 / 60.0
 
+## 存檔的票號前綴（子類別換成自己的票）。
+var prefix := "BG-105"
+
 
 func run() -> void:
 	var tag := "after"
@@ -55,13 +58,15 @@ func _shoot(id: String, tag: String, prop_id: StringName = &"") -> void:
 	var layout: LevelLayout = level._layout
 	var focus_x: float = prop.global_position.x + (((prop.get(&"data") as PropData).size.x * 0.5) if prop is PropNode else 0.0)
 	var column := int((focus_x - 36.0) / layout.tile_size)
-	player.global_position = Vector2(column * layout.tile_size + 8.0, layout.floor_below(column, 4) - 2.0)
+	# 從擺設那一列往下找地板：室內有天花板，從地圖頂端找會站到屋頂上。
+	var start_row := maxi(4, int(prop.global_position.y / layout.tile_size))
+	player.global_position = Vector2(column * layout.tile_size + 8.0, layout.floor_below(column, start_row) - 2.0)
 	player.velocity = Vector2.ZERO
 	snap_camera()
 	await wait(TITLE_CARD_TIME)
 	while UiLayers.presentation_busy(get_tree()):
 		await wait(0.2)
-	player.global_position = Vector2(column * layout.tile_size + 8.0, layout.floor_below(column, 4) - 2.0)
+	player.global_position = Vector2(column * layout.tile_size + 8.0, layout.floor_below(column, start_row) - 2.0)
 	snap_camera()
 	await wait(1.5)
 	# 關卡鏡頭會朝準心（滑鼠）偏、有邊界與平滑，修前修後不一定停在同一格：換成一支固定在擺設旁的鏡頭。
@@ -84,6 +89,7 @@ func _shoot(id: String, tag: String, prop_id: StringName = &"") -> void:
 	rain.set(&"_time", RAIN_TIME)
 	rain.set(&"_drift", 0.0)
 	seed(1234)
+	_prepare(level, prop, tag)
 	# 先推一秒，讓水花、滴水都已經在進行中，再開始拍。
 	for i in 60:
 		rain.call(&"_update", STEP)
@@ -100,11 +106,21 @@ func _shoot(id: String, tag: String, prop_id: StringName = &"") -> void:
 	var b := to_screen * Vector2(focus_x + 150.0, floor_y + 30.0)
 	var crop := Rect2i(Vector2i(a), Vector2i(b - a)).intersection(Rect2i(Vector2i.ZERO, images[0].get_size()))
 	for i in images.size():
-		_save(images[i], "BG-105-%s%s-%s-%d" % [id, "-" + String(prop_id) if prop_id != &"" else "", tag, i])
+		_save(images[i], prefix + "-%s%s-%s-%d" % [id, "-" + String(prop_id) if prop_id != &"" else "", tag, i])
 	var zoom := images[0].get_region(crop)
 	zoom.resize(crop.size.x * 2, crop.size.y * 2, Image.INTERPOLATE_NEAREST)
-	_save(zoom, "BG-105-%s%s-%s-zoom" % [id, "-" + String(prop_id) if prop_id != &"" else "", tag])
+	_save(zoom, prefix + "-%s%s-%s-zoom" % [id, "-" + String(prop_id) if prop_id != &"" else "", tag])
 	print("WET_GROUND %s %s lamp at %s crop %s" % [id, tag, prop.global_position, crop])
+	await _after(images, prop, id, tag)
+
+
+## 子類別的掛鉤：開始推進雨之前（例如修前關掉某個效果），與拍完之後（另外的放大或時刻）。
+func _prepare(_level: Level, _prop: Node2D, _tag: String) -> void:
+	pass
+
+
+func _after(_images: Array[Image], _prop: Node2D, _id: String, _tag: String) -> void:
+	pass
 
 
 func _save(raw: Image, file_name: String) -> void:

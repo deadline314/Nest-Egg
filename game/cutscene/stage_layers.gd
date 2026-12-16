@@ -19,6 +19,7 @@ const KINDS: Dictionary = {
 	"glow": ["pos", "radius", "color"],
 	"sprite": ["path", "pos"],
 	"rain": [],
+	"window_rain": ["windows"],
 	"motes": [],
 	"steam": ["pos"],
 	"grain": [],
@@ -74,6 +75,8 @@ static func create(def: Dictionary, where: String) -> Node2D:
 		"rain":
 			# 一般的雨用和關卡同一套（BG-107，StageRain）；帶 area 的是局部水流（水龍頭、漏水），照原本的畫法。
 			node = _Rain.new(def) if def.has("area") else StageRain.new(def)
+		"window_rain":
+			node = _WindowRain.new(def, where)
 		"motes":
 			node = _Motes.new(def)
 		"steam":
@@ -576,6 +579,46 @@ class _Dial:
 		draw_circle(Vector2.ZERO, _radius + 1.0, Color("1b211d"))
 		draw_circle(Vector2.ZERO, _radius, _color)
 		draw_line(Vector2(0, 0.5), Vector2(0, -_radius * 0.65), _pointer, 1.2, true)
+
+
+## 畫在插畫裡的窗上的雨（BG-108，和關卡的窗同一個著色器）：windows 是玻璃範圍 [[x, y, 寬, 高], ...]（舞台座標）；
+## inside（預設 true＝從室內往外看，看得到窗外的雨與閃電）、rain（雨勢，預設中雨）、wind（預設 -0.18）。
+## 時鐘是自己的（過場時遊戲樹暫停，舞台照常處理）；舞台打閃電時窗外跟著亮。寫錯的窗記錄並略過。
+class _WindowRain:
+	extends Node2D
+	var shared := WindowRain.new_material()
+	var rain := RainLayer.REFERENCE_RAIN
+	var wind := -0.18
+	var _time := 0.0
+
+	func _init(def: Dictionary, where: String) -> void:
+		shared.set_shader_parameter(&"reads_glass", false)
+		rain = StageRain._number(def.get("rain"), RainLayer.REFERENCE_RAIN, 0.0, 1.0)
+		wind = StageRain._number(def.get("wind"), -0.18, -1.0, 1.0)
+		var raw: Variant = def.get("windows")
+		for entry: Variant in raw if raw is Array else []:
+			var rect := StageLayers.rect_of(entry, Rect2())
+			if rect.size.x <= 0.0 or rect.size.y <= 0.0:
+				push_error("[Stage] %s：窗 %s 要寫成 [x, y, 寬, 高]，寬高要大於 0，這扇窗略過" % [where, entry])
+				continue
+			var window := WindowRain.new()
+			window.audible = false
+			window.inside = bool(def.get("inside", true))
+			window.position = rect.position
+			window.size = rect.size
+			window.material = shared
+			add_child(window)
+		_process(0.0)
+
+	func _process(delta: float) -> void:
+		_time += delta
+		WindowRain.set_weather(shared, rain, wind, fposmod(_time, StageRain.CLOCK_WRAP), Settings.get_reduce_ui_motion())
+
+	func set_flash(level: float) -> void:
+		shared.set_shader_parameter(&"flash", level)
+
+	func clock() -> float:
+		return _time
 
 
 ## 雨／局部水流：固定斜線循環使用；隱藏時由舞台停用更新。

@@ -7,7 +7,7 @@ extends Node
 ##   --idle：主角站著不動（只量場景本身），和預設的「邊跑邊打」對照。
 ##   --entry：使用正式轉場的分段建置，記錄建置期間兩個畫面之間的最大間隔。
 ##   --vsync：不關垂直同步，照玩家實際的設定跑（看的是畫面更新穩不穩：每一格隔幾毫秒的分佈 pacing）。
-##   --off=lights,shadows,glow,enemies,weather,props,grounding,kick,haze,hud：關掉某一類東西再量，和全開的結果相減就是那一類的成本
+##   --off=lights,shadows,glow,enemies,weather,window_rain,props,grounding,kick,haze,hud：關掉某一類東西再量，和全開的結果相減就是那一類的成本
 ##     （lights＝所有 2D 光源、shadows＝只關光源的陰影、glow＝泛光與後製、enemies＝敵人不行動也不畫、
 ##      weather＝雨與霧、props＝場景擺設、grounding＝擺設的接地陰影、kick＝擺設被帶動、haze＝遠景霧色、hud＝介面、prefetch＝不預載隔壁區域的貼圖）。
 ## 輸出 <tag>-frame-time.json：每一關的中位數、第 95／99 百分位、最長的一格、超過 16.7／33.3 毫秒的格數與比例、
@@ -19,6 +19,7 @@ const DEFAULT_LEVELS := ["ch1_prologue", "ch1_pawnshop", "ch1_street", "ch1_ware
 ## --off 的類別 → 要藏起來並停止處理的節點（腳本的 class_name）。
 const OFF_KINDS := {
 	"weather": ["RainLayer", "FogLayer", "WetGround"],
+	"window_rain": ["WindowRain"],
 	"props": ["PropNode"],
 	"grounding": ["PropGrounding"],
 	"kick": ["SwayKick"],

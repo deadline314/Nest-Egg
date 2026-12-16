@@ -3628,6 +3628,19 @@
      "mode": "whole"
     }
    ]
+  },
+  "amb_rain_window": {
+   "category": "ambience",
+   "volume_db": 0.0,
+   "variants": [
+    {
+     "pack": "fs_cc0-rain-window",
+     "file": "243781_997601-hq.mp3",
+     "start": 2.0,
+     "max_len": 30.0,
+     "target_db": -26.0
+    }
+   ]
   }
  },
  "music": {

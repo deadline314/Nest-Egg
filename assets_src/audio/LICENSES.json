@@ -568,6 +568,18 @@
    "res://audio/sfx/amb_rain_roof_01.ogg"
   ]
  },
+ "fs_cc0-rain-window": {
+  "title": "Freesound CC0：雨打在窗上",
+  "author": "Freesound 使用者（逐檔作者見 hints.json）",
+  "license": "CC0-1.0",
+  "page": "https://freesound.org/search/?q=rain+on+window&f=license%3A%22Creative+Commons+0%22",
+  "files_used": [
+   "243781_997601-hq.mp3"
+  ],
+  "outputs": [
+   "res://audio/sfx/amb_rain_window_01.ogg"
+  ]
+ },
  "fs_cc0-steps-land": {
   "title": "Freesound CC0：落地與跳躍落地",
   "author": "Freesound 使用者（逐檔作者見 hints.json）",

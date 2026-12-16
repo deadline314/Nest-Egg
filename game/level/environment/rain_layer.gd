@@ -12,7 +12,7 @@ extends Node2D
 ## 「減少介面動態」：沒有陣風、雨勢不起伏、數量降到 REDUCED_MOTION_SCALE、不畫薄紗。
 ## 畫質：低＝沒有遠層、雨幕與薄紗，數量一半；中＝數量 70%。
 ## 雨和世界的接觸（BG-104）：雨停在地表、擋雨面（RainShelter：棚子、雨棚、傘）與水面上；水花、肩頭水花、棚緣滴水走天氣自己的
-## 水滴池（WeatherDroplets）；水窪的漣漪跟著雨勢（PropNode.set_puddle_rain），離開關卡時歸零。
+## 水滴池（WeatherDroplets）；水窪的漣漪跟著雨勢（PropNode.set_puddle_rain）、窗上的雨（WindowRain）跟著雨勢與風，離開關卡時歸零。
 
 const DROPS_SHADER := preload("res://game/level/environment/rain_drops.gdshader")
 const SHEET_SHADER := preload("res://game/level/environment/rain_sheet.gdshader")
@@ -377,6 +377,7 @@ func _update(delta: float) -> void:
 			material.set_shader_parameter(&"stops", _stops)
 			material.set_shader_parameter(&"stop_count", _stop_count)
 	PropNode.set_puddle_rain(amount / REFERENCE_RAIN)
+	WindowRain.set_weather(WindowRain.level_material(), amount, wind_now, clock, _reduce_motion)
 	if _audio != null:
 		_audio.update(delta, amount, wind_now, _player.global_position if is_instance_valid(_player) else Vector2.ZERO, is_instance_valid(_player))
 	_update_contact(delta, amount, view)
@@ -535,6 +536,7 @@ static func _hash01(n: int) -> float:
 
 func _exit_tree() -> void:
 	PropNode.set_puddle_rain(0.0)
+	WindowRain.reset_level()
 
 
 ## 天氣自己的水滴池（測試與量測用）。

@@ -4,7 +4,7 @@
 
 欄位：編號｜時長（秒）｜素材包／檔案｜說明｜目前用在哪些位置
 
-## AMB 環境循環（279）
+## AMB 環境循環（285）
 
 | 編號 | 時長 | 素材包／檔案 | 說明 | 位置 |
 |---|---|---|---|---|
@@ -287,6 +287,12 @@
 | AMB-0330 | 47.0 | fs_cc0-rain-roof／451152_612689-hq.mp3 | rain light on tin roof soft.flac（kyles，47.0 秒） |  |
 | AMB-0331 | 61.5 | fs_cc0-rain-roof／527499_288104-hq.mp3 | Rain on Shed Roof（timothyd4y，61.5 秒） |  |
 | AMB-0332 | 54.5 | fs_cc0-rain-roof／669487_13504080-hq.mp3 | Rain on roofs（xkeril，54.5 秒） |  |
+| AMB-0333 | 76.8 | fs_cc0-rain-window／103652_591891-hq.mp3 | Rain_on_roofwindow_distant_traffic.mp3（palegolas，76.8 秒） |  |
+| AMB-0334 | 65.0 | fs_cc0-rain-window／243781_997601-hq.mp3 | rain against window 2（bastipictures，65.0 秒） | P-AMB-018 |
+| AMB-0335 | 59.8 | fs_cc0-rain-window／360756_5658680-hq.mp3 | Rain drops against window.mp3（dnlburnett，59.8 秒） |  |
+| AMB-0336 | 44.3 | fs_cc0-rain-window／457153_5485475-hq.mp3 | Rain on window（ckjzam，44.3 秒） |  |
+| AMB-0337 | 173.9 | fs_cc0-rain-window／648529_457982-hq.mp3 | RAIN on glass window.wav（nicoproson，173.9 秒） |  |
+| AMB-0338 | 49.1 | fs_cc0-rain-window／81819_280284-hq.mp3 | Silencyo_CC_Rain on Window_Reverberant room_Medium Perspective .aif（silencyo，49.1 秒） |  |
 
 ## ELC 電子與能量（743）
 

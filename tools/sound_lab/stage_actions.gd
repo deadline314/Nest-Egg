@@ -812,7 +812,7 @@ func act_screen(params: Dictionary) -> void:
 
 ## 雨聲與遮蔽（BG-106）：在雨裡依序站在露天、傘下、室內、再回到露天，每段 seconds 秒，最後一聲遠雷、一聲近雷。
 ## rain（雨勢 0～1，預設 0.95 暴雨：大雨層疊在中雨上）、wind（風）、seconds（每段幾秒，預設 4）。
-## 試聽：傘下雨聲略悶並多一層打在傘面的聲音；室內只剩低頻並聽得到屋頂上的雨；遠雷低沉、近雷先爆裂。
+## 試聽：傘下雨聲略悶並多一層打在傘面的聲音；室內只剩低頻並聽得到屋頂上的雨，旁邊的窗上有清楚的雨打玻璃聲（BG-108）；遠雷低沉、近雷先爆裂。
 func act_weather(params: Dictionary) -> void:
 	await arena.build(StringName(_text(params, "zone", "rooftop")), true)
 	var level := arena.level
@@ -843,7 +843,13 @@ func act_weather(params: Dictionary) -> void:
 	var column := clampi(int(arena.player.global_position.x / rain.tile_size), 0, rain.surface_heights.size() - 1)
 	var ground := rain.surface_heights[column]
 	rain.surface_heights[column] = arena.player.global_position.y - 120.0
+	# 室內靠窗（BG-108）：主角旁邊一扇從室內往外看的窗，多一層雨打在玻璃上的聲音。
+	var pane := WindowRain.new()
+	pane.size = Vector2(40.0, 36.0)
+	pane.position = Vector2(-20.0, -100.0)
+	arena.player.add_child(pane)
 	var indoors := await _wait(seconds)
+	pane.queue_free()
 	rain.surface_heights[column] = ground
 	if not indoors or not await _wait(seconds * 0.5):
 		return

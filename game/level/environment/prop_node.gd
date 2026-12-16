@@ -84,6 +84,7 @@ func _ready() -> void:
 			push_warning("[PropNode] %s 蒸汽散布無效，使用預設 2" % data.id)
 		_add_steam_gate()
 	RainShelter.attach_to_prop(self, data.id, size, flip)
+	WindowRain.attach_to_prop(self, data.id, size, flip, tex)
 	if data.has_local_flow():
 		if data.local_flow_valid() and ResourceLoader.exists(data.texture):
 			var flow := LOCAL_FLOW.new()

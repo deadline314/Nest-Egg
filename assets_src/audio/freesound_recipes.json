@@ -921,6 +921,24 @@
    "max_dur": 240.0,
    "min_downloads": 20,
    "max": 6
+  },
+  {
+   "id": "fs_cc0-rain-window",
+   "title": "Freesound CC0：雨打在窗上",
+   "notes": "室內聽到的雨打在玻璃窗上的聲音（天氣線 BG-108 的窗上雨聲）",
+   "queries": [
+    "rain on window",
+    "rain against window",
+    "rain window glass",
+    "rain on glass",
+    "rain window inside"
+   ],
+   "match": "window|glass|pane",
+   "exclude": "thunder|music|song|voice|car|break|shatter|compilation|wiper",
+   "min_dur": 10.0,
+   "max_dur": 240.0,
+   "min_downloads": 20,
+   "max": 6
   }
  ]
 }

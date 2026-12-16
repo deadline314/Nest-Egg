@@ -897,6 +897,58 @@
    ]
   },
   {
+   "id": "P-AMB-018",
+   "domain": "AMB",
+   "kind": "sfx",
+   "target": "amb_rain_window",
+   "name": "環境：雨打在窗上",
+   "where": "室內靠近窗戶時聽到的雨打在玻璃上的聲音",
+   "category": "AMB",
+   "also": [],
+   "dur": [
+    5.0,
+    400.0
+   ],
+   "hint": [
+    "amb_rain"
+   ],
+   "current": [
+    "AMB-0334"
+   ],
+   "candidates": [
+    "AMB-0334",
+    "AMB-0337",
+    "AMB-0319",
+    "AMB-0333",
+    "AMB-0335",
+    "AMB-0336",
+    "AMB-0338",
+    "IMP-0813",
+    "AMB-0084",
+    "AMB-0085",
+    "AMB-0109",
+    "AMB-0111",
+    "AMB-0112",
+    "AMB-0110",
+    "AMB-0113",
+    "AMB-0114",
+    "AMB-0146",
+    "AMB-0147",
+    "AMB-0148",
+    "AMB-0149",
+    "AMB-0150",
+    "AMB-0151",
+    "AMB-0237",
+    "AMB-0238",
+    "AMB-0304",
+    "AMB-0305",
+    "AMB-0307",
+    "AMB-0315",
+    "AMB-0316",
+    "AMB-0317"
+   ]
+  },
+  {
    "id": "P-BGM-001",
    "domain": "BGM",
    "kind": "music",
