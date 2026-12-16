@@ -6,6 +6,11 @@
    "quiet_tiles": 2,
    "foreground_per_screen": 1,
    "moving_per_screen": 2
+  },
+  "ch1_booth_alley": {
+   "quiet_tiles": 2,
+   "foreground_per_screen": 1,
+   "moving_per_screen": 2
   }
  }
 }
