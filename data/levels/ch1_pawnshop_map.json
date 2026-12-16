@@ -106,6 +106,5 @@
     {"id": "pawnshop_kitchen__tear_off_calendar", "x": 100, "y": 14, "support": "wall"}
   ],
   "lamp_fixtures": {"3,14": "bulkhead_wall", "29,15": "bulkhead_wall"},
-  "near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 12, "from": 0, "to": 28}],
   "ground_section": [{"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.4, "from": 0, "to": 34}, {"style": "interior", "start": 14, "min_level": 0.22, "fade_depth": 260, "fade": 0.5, "from": 34, "to": 112, "lip_shadow": 0.7}]
 }

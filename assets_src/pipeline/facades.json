@@ -1618,6 +1618,148 @@
    "texture_scale": 4
   },
   {
+   "id": "street_brick",
+   "light_chance": 0,
+   "light_colors": [
+    [
+     1.0,
+     0.72,
+     0.35
+    ]
+   ],
+   "heights": {
+    "ground": 88,
+    "body": 72,
+    "cap": 24
+   },
+   "pal": {
+    "base": "#4a2a2e",
+    "light": "#8a5248",
+    "dark": "#26141a",
+    "mortar": "#170d12",
+    "tones": [
+     "#4a2a2e",
+     "#55302f",
+     "#432529",
+     "#4e2d31"
+    ],
+    "frame": "#3c3a4c",
+    "frame_light": "#7c7a94",
+    "glass": "#0e1224",
+    "glass_light": "#26325a",
+    "metal": "#5a5e70",
+    "metal_dark": "#363a4a",
+    "accent": "#b0782e",
+    "accent2": "#2c6e86"
+   },
+   "wall": {
+    "kind": "brick",
+    "row_h": 2,
+    "brick_w": 8,
+    "chip": 0.1,
+    "stain": 0.1
+   },
+   "ground": [
+    {
+     "items": [
+      {
+       "t": "door",
+       "cx": 30,
+       "w": 30,
+       "h": 68,
+       "lamp": 1,
+       "hinge": 1
+      },
+      {
+       "t": "meter",
+       "x": 52,
+       "y": 52
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 32,
+       "w": 22,
+       "h": 30,
+       "y": 28,
+       "bars": 1
+      },
+      {
+       "t": "pipe",
+       "x": 2
+      }
+     ],
+     "map_scale": 1
+    },
+    {
+     "items": [
+      {
+       "t": "shutter",
+       "cx": 32,
+       "w": 48,
+       "h": 64
+      }
+     ]
+    },
+    {
+     "items": [],
+     "map_scale": 1
+    }
+   ],
+   "body": [
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 18,
+       "w": 18,
+       "h": 30,
+       "y": 12
+      },
+      {
+       "t": "window",
+       "cx": 46,
+       "w": 18,
+       "h": 30,
+       "y": 12
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 32,
+       "w": 22,
+       "h": 30,
+       "y": 12,
+       "lit": 1
+      }
+     ]
+    },
+    {
+     "items": []
+    }
+   ],
+   "cap": [
+    {
+     "clutter": [
+      {
+       "t": "tank",
+       "x": 14
+      }
+     ]
+    },
+    {
+     "clutter": []
+    }
+   ],
+   "texture_scale": 4
+  },
+  {
    "id": "street_shop",
    "light_chance": 0,
    "light_colors": [
