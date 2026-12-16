@@ -982,6 +982,27 @@
     "saturation": 1.0
    },
    "prompt": "The covered street market of a rainy harbour district on an overcast rainy afternoon, seen as a flat side elevation at street level: a grey weathered two-storey concrete shophouse with barred upper windows and a small air-conditioner box, faded red-and-cream striped canvas awnings over vegetable stalls at the far left edge and faded green-and-cream striped awnings at the far right edge, in the centre third the small service window of the market's stall rental office set into the grey concrete wall: a waist-high worn wooden counter ledge sticking out from the wall, above it a wide empty window opening with a metal roll-up shutter raised to the top, behind it a dim little office with a grey filing shelf and one small warm desk lamp, a short paper notice taped on the wall beside the window, nobody at the window, plain concrete wall below the counter down to the pavement, soft grey-white daylight from an overcast sky, no neon signs and no glowing screens, wet grey pavement with soft reflections in the bottom sixth, steady rain, muted grey blue and stone palette with faded red as the only accent, quiet and ordinary."
+  },
+  {
+   "id": "prologue_harbor_rain",
+   "kind": "scene",
+   "style": "scene",
+   "seed": 4216,
+   "gen": [
+    1536,
+    864
+   ],
+   "px": [
+    1536,
+    864
+   ],
+   "out": "art/environment/scenes/prologue_harbor_rain.webp",
+   "glow": "bulb",
+   "grade": {
+    "brightness": 0.9,
+    "saturation": 1.0
+   },
+   "prompt": "A rainy night in the lower harbour district of a sinking port city, seen as a flat side elevation at street level: on the right third, the old wooden shopfront of a small pawnshop with a deep tiled eave, rain pouring off the eave in thin streams, one wide shop window glowing warm amber from inside with shelves of pawned clocks, radios and umbrellas faintly visible, a dark wooden door with a glass panel beside it, a small hanging shop lantern unlit; on the left two thirds, a wet stone quay with a low iron railing and bollards, black harbour water beyond with soft broken reflections, far across the water a row of tall apartment blocks dissolving into purple rain mist with only a few dim windows, the upper half of the picture is calm dark purple-blue sky and mist with nothing in it, wet ground with long warm reflections of the shop window, steady heavy rain, deep blue and violet night palette, the warm amber window is the only bright warm colour, painted anime background, quiet and lonely."
   }
  ]
 }

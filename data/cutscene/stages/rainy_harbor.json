@@ -2,228 +2,74 @@
  "camera": {
   "pos": [
    320,
-   180
+   330
   ],
   "zoom": 1.0
  },
  "layers": [
   {
    "kind": "gradient",
-   "top": "#070a18",
-   "bottom": "#3a1238",
+   "top": "#16132e",
+   "bottom": "#1a1738",
    "parallax": 0.0
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/backdrop/sky_storm.webp",
+   "path": "res://art/environment/scenes/prologue_harbor_rain.webp",
    "pos": [
-    -704,
-    -30
+    0.0,
+    97.0
    ],
    "scale": 0.5,
-   "parallax": 0.05,
    "filter": "linear",
-   "modulate": [
-    1.5,
-    1.4,
-    1.6,
-    1.0
-   ],
+   "source_width": 1536,
    "glow": false,
-   "source_width": 4096
+   "sky": true
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scenes/prologue_harbor_rain_front.png",
+   "pos": [
+    0.0,
+    97.0
+   ],
+   "scale": 0.5,
+   "filter": "linear",
+   "source_width": 1536,
+   "glow": false
   },
   {
    "kind": "glow",
    "pos": [
-    320,
-    250
+    540.0,
+    449.5
    ],
-   "radius": 260,
-   "color": "#ff2e88",
+   "radius": 70,
+   "color": "#ffb766",
    "intensity": 0.5,
-   "alpha": 0.5,
-   "parallax": 0.1,
-   "additive": true
-  },
-  {
-   "kind": "poly",
-   "points": [
-    [
-     300,
-     250
-    ],
-    [
-     312,
-     -60
-    ],
-    [
-     328,
-     -60
-    ],
-    [
-     340,
-     250
-    ]
-   ],
-   "color": "#0c0a1c",
-   "parallax": 0.2
-  },
-  {
-   "kind": "glow",
-   "pos": [
-    320,
-    -52
-   ],
-   "radius": 18,
-   "color": "#ff3322",
-   "intensity": 2.2,
-   "flicker": 0.6,
-   "parallax": 0.2
-  },
-  {
-   "kind": "sprite",
-   "path": "res://art/environment/backdrop/far_skyline.webp",
-   "pos": [
-    -640,
-    102
-   ],
-   "scale": 0.25,
-   "parallax": 0.35,
-   "filter": "linear",
-   "life": true,
-   "modulate": [
-    1.5,
-    1.5,
-    1.6,
-    1.0
-   ],
-   "source_width": 2560
-  },
-  {
-   "kind": "sprite",
-   "path": "res://art/environment/backdrop/far_skyline.webp",
-   "pos": [
-    0,
-    102
-   ],
-   "scale": 0.25,
-   "parallax": 0.35,
-   "filter": "linear",
-   "life": true,
-   "modulate": [
-    1.5,
-    1.5,
-    1.6,
-    1.0
-   ],
-   "source_width": 2560
-  },
-  {
-   "kind": "sprite",
-   "path": "res://art/environment/backdrop/far_skyline.webp",
-   "pos": [
-    640,
-    102
-   ],
-   "scale": 0.25,
-   "parallax": 0.35,
-   "filter": "linear",
-   "life": true,
-   "modulate": [
-    1.5,
-    1.5,
-    1.6,
-    1.0
-   ],
-   "source_width": 2560
-  },
-  {
-   "kind": "sprite",
-   "path": "res://art/environment/backdrop/mid_buildings.webp",
-   "pos": [
-    -640,
-    72
-   ],
-   "scale": 0.25,
-   "parallax": 0.7,
-   "filter": "linear",
-   "life": true,
-   "modulate": [
-    1.6,
-    1.6,
-    1.8,
-    1.0
-   ],
-   "source_width": 2560
-  },
-  {
-   "kind": "sprite",
-   "path": "res://art/environment/backdrop/mid_buildings.webp",
-   "pos": [
-    0,
-    72
-   ],
-   "scale": 0.25,
-   "parallax": 0.7,
-   "filter": "linear",
-   "life": true,
-   "modulate": [
-    1.6,
-    1.6,
-    1.8,
-    1.0
-   ],
-   "source_width": 2560
-  },
-  {
-   "kind": "sprite",
-   "path": "res://art/environment/backdrop/mid_buildings.webp",
-   "pos": [
-    640,
-    72
-   ],
-   "scale": 0.25,
-   "parallax": 0.7,
-   "filter": "linear",
-   "life": true,
-   "modulate": [
-    1.6,
-    1.6,
-    1.8,
-    1.0
-   ],
-   "source_width": 2560
-  },
-  {
-   "kind": "rect",
-   "rect": [
-    -200,
-    300,
-    1040,
-    200
-   ],
-   "color": "#0e1220"
-  },
-  {
-   "kind": "rect",
-   "rect": [
-    -200,
-    298,
-    1040,
-    3
-   ],
-   "color": "#35e0ff",
-   "intensity": 0.5,
-   "alpha": 0.35
+   "alpha": 0.22,
+   "additive": true,
+   "pulse": 0.35,
+   "pulse_depth": 0.35
   },
   {
    "kind": "rain",
-   "count": 150,
    "depth": "front",
-   "parallax": 1.0,
    "rain": 1.0,
    "opacity": 0.5,
-   "wind": -0.22,
+   "wind": -0.18,
+   "color": "#6a6f9a",
+   "floor": 424.5,
+   "shelters": [
+    {
+     "x": [
+      372.5,
+      768.0
+     ],
+     "top": 228.0,
+     "drip": "edge"
+    }
+   ],
    "gust": 0.7
   }
  ]
