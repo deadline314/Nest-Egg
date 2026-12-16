@@ -58,7 +58,7 @@ var _page_host: Control
 var _portrait: SidePortrait
 var _credits: Label
 var _hint_label: Label
-var _legend_label: Label
+var _legend_label: KeyLegend
 var _message_left := 0.0
 var _open_tween: Tween
 var _page_tween: Tween
@@ -249,7 +249,8 @@ func _build_layout() -> void:
 	# 放大文字時說明比狀態列長：用省略號收尾，不從字的中間切開（完整說明在右側細節）。
 	_hint_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_frame.add_child(_hint_label)
-	_legend_label = UiKit.label("", 9, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_RIGHT)
+	_legend_label = KeyLegend.new()
+	_legend_label.alignment = BoxContainer.ALIGNMENT_END
 	_legend_label.position = Vector2(640 - MARGIN.x - LEGEND_WIDTH, 360 - MARGIN.y - FOOTER_HEIGHT + 4)
 	_legend_label.size = Vector2(LEGEND_WIDTH, 16)
 	_frame.add_child(_legend_label)
@@ -293,7 +294,7 @@ func _legend_template() -> String:
 
 func _refresh_legend() -> void:
 	if _is_open:
-		_legend_label.text = InputBindings.format(_legend_template())
+		_legend_label.template = _legend_template()
 
 
 ## 這個畫面是否由背包鍵開啟（補給點之類由場景物件開啟的畫面覆寫成 false）。

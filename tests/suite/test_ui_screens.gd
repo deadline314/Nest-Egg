@@ -43,6 +43,7 @@ func run() -> void:
 	await _test_side_portrait()
 	await ContextualUiChecks.run(self)
 	await ContextualPriorityChecks.run(self)
+	await preload("res://tests/helpers/hover_coverage_checks.gd").run(self)
 
 
 ## 進入點啟動後一定要出現主選單（預載或資料出錯曾讓 F5 只剩黑畫面）。

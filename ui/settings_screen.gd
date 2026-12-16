@@ -90,6 +90,10 @@ const COPY := {
 	"saved": ["設定自動儲存。劇情語言於下次啟動套用。", "設定は自動保存です。言語は再起動後に反映されます。", "Changes save automatically. Restart to apply the language."],
 	"keys": ["按鍵", "キー設定", "Bindings"],
 	"controller": ["手把", "コントローラー", "Controller"],
+	"audio_tab_hint": ["各類聲音分開調。", "音の種類ごとに音量を調整します。", "Set each kind of sound separately."],
+	"keys_tab_hint": ["改鍵盤與手把的按鍵。", "キーボードとコントローラーの割り当てを変えます。", "Rebind keyboard and controller buttons."],
+	"display_tab_hint": ["畫面、文字、HUD 與動態效果。", "画面・文字・HUD・演出の設定。", "Screen, text, HUD and motion."],
+	"controller_tab_hint": ["瞄準死區、反向與震動。", "照準の遊び・反転・振動。", "Aim deadzone, inversion and vibration."],
 	"hold": ["按住與連按", "長押しと先行入力", "Hold and queue"],
 	"aim_deadzone": ["瞄準死區", "照準のデッドゾーン", "Aim deadzone"],
 	"aim_deadzone_hint": ["忽略右搖桿中心的微小偏移。", "右スティックのわずかなずれを無視します。", "Ignore small movements near the right stick’s center."],
@@ -212,7 +216,9 @@ func _ready() -> void:
 	_tabs.add_child(_build_display_tab())
 	_tabs.add_child(_build_controller_tab())
 	for index in _tabs.get_tab_count():
-		_tabs.set_tab_title(index, _text(["audio", "keys", "display", "controller"][index]))
+		var key: String = ["audio", "keys", "display", "controller"][index]
+		_tabs.set_tab_title(index, _text(key))
+		_tabs.set_tab_tooltip(index, _text(key + "_tab_hint"))
 
 	_status = UiKit.label("", 10, Palette.UI_MUTED)
 	layout.add_child(_status)

@@ -93,13 +93,11 @@ static func follow_row_focus(button: Button, labels: Array[Label], normal_colors
 	button.focus_exited.connect(apply.bind(false))
 
 
-## 按鍵帽：目前裝置的按鍵名稱放進小框。
+## 按鍵帽：目前裝置的按鍵名稱放進小框（和世界提示、各畫面底部的按鍵列同一種）。
 static func keycap(text: String) -> PanelContainer:
-	var cap := PanelContainer.new()
+	var cap := KeyLegend.keycap(text)
 	cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cap.add_theme_stylebox_override(&"panel", _box("key"))
 	cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	cap.add_child(UiKit.caption(text, Palette.UI_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	return cap
 
 

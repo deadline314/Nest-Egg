@@ -265,9 +265,8 @@ func _build(focus_first := true, map_zoom := 1.0, pan_center := Vector2.INF) -> 
 	_detail_scroll = null
 	_scroll_note = null
 	_detail_head = null
+	# 目前是哪一頁由中間亮起的分頁表示，標頭不再重複頁名（同一件資訊只出現一次）。
 	_title.text = _text(["導覽終端", "ナビ端末", "Navigation"])
-	if PAGE_NAMES.has(_page):
-		_title.text += "　" + _text(PAGE_NAMES[_page])
 	_build_tabs()
 	if _page == "quests":
 		_build_quests()

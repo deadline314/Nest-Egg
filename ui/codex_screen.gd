@@ -22,7 +22,7 @@ var _defeat_body: HBoxContainer
 var _replay_page: ReplayPage
 var _tabs: Array[Button] = []
 var _progress: Label
-var _legend: Label
+var _legend: KeyLegend
 var _current_tab := 0
 var _replay_id: StringName = &""
 var _replay_focus: Control
@@ -62,8 +62,12 @@ func _ready() -> void:
 	var tabs := HBoxContainer.new()
 	layout.add_child(tabs)
 	var group := ButtonGroup.new()
-	for title in [ReplayPage.copy("敗北紀錄", "敗北の記録", "Defeats"), ReplayPage.copy("回顧", "回想", "Memories")]:
-		var button := UiKit.button(title, select_tab.bind(_tabs.size()))
+	var tab_copy := [
+		[ReplayPage.copy("敗北紀錄", "敗北の記録", "Defeats"), ReplayPage.copy("每種倒下的方式和躲開它的辦法。", "やられ方ごとの対策。", "Each way you went down, and how to avoid it.")],
+		[ReplayPage.copy("回顧", "回想", "Memories"), ReplayPage.copy("重看看過的過場。", "見たムービーをもう一度見る。", "Rewatch cutscenes you have seen.")],
+	]
+	for entry: Array in tab_copy:
+		var button := UiKit.button(entry[0], select_tab.bind(_tabs.size()), entry[1])
 		button.toggle_mode = true
 		button.button_group = group
 		button.custom_minimum_size.x = 110
@@ -83,13 +87,12 @@ func _ready() -> void:
 	layout.add_child(_replay_page)
 	_replay_page.hide()
 
-	_legend = UiKit.label("", UiKit.FS_BODY, Palette.UI_TEXT)
-	_legend.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_legend = KeyLegend.new()
 	layout.add_child(_legend)
 	InputBindings.bindings_changed.connect(_refresh_legend)
 	_refresh_legend()
 	Story.replay_finished.connect(_on_replay_finished)
-	var back := UiKit.button(ReplayPage.copy("返回", "戻る", "Back"), _close)
+	var back := UiKit.button(ReplayPage.copy("返回", "戻る", "Back"), _close, ReplayPage.copy("關閉圖鑑。", "図鑑を閉じます。", "Close the codex."))
 	back.custom_minimum_size = Vector2(120, 0)
 	layout.add_child(back)
 	if not cards.is_empty():
@@ -117,10 +120,11 @@ func select_tab(index: int) -> void:
 
 
 func _refresh_legend() -> void:
-	_legend.text = InputBindings.format(ReplayPage.copy("{inventory_prev_tab}/{inventory_next_tab} 分頁　{ui_accept} 確認　{ui_cancel} 返回", "{inventory_prev_tab}/{inventory_next_tab} タブ　{ui_accept} 決定　{ui_cancel} 戻る", "{inventory_prev_tab}/{inventory_next_tab} Tabs   {ui_accept} Confirm   {ui_cancel} Back"))
+	var template := ReplayPage.copy("{inventory_prev_tab}/{inventory_next_tab} 分頁　{ui_accept} 確認　{ui_cancel} 返回", "{inventory_prev_tab}/{inventory_next_tab} タブ　{ui_accept} 決定　{ui_cancel} 戻る", "{inventory_prev_tab}/{inventory_next_tab} Tabs   {ui_accept} Confirm   {ui_cancel} Back")
 	if _current_tab == 0:
-		var keys := InputBindings.format("{aim_up}/{aim_down}") if InputBindings.using_gamepad else "PgUp/PgDn"
-		_legend.text += "　" + ReplayPage.copy("%s 詳情", "%s 詳細", "%s Details") % keys
+		var keys := "{aim_up}/{aim_down}" if InputBindings.using_gamepad else "PgUp/PgDn"
+		template += "　" + ReplayPage.copy("%s 詳情", "%s 詳細", "%s Details") % keys
+	_legend.template = template
 
 
 func _start_replay(id: StringName) -> void:
