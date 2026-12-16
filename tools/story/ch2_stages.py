@@ -243,8 +243,13 @@ BOOTH = Stage(
            + booth_return_staging.layers(),
     furniture=(booth_return_staging.SEAT,))
 
-# --- 代收處（S06）：art/environment/scenes/neon_market.webp，疊上關卡裡同一張收款桌 -------------------------
-# 量自立繪：攤位在水面倒影後方，前景濕路面 y≈304～354；演員站在 330，利息站在收款桌後一點（322），桌子畫在他前面。
+# --- 代收處（S06）：art/environment/scenes/market_day_rain.webp，疊上關卡裡同一張收款桌 ---------------------
+# 市集三個舞台和關卡同一個白天雨天的市集（BG-115）：灰色騎樓、紅白與綠白條紋的雨棚、中間一扇關著的鐵捲門留白。
+# 量自立繪：騎樓人行道 y≈294～309，前面是馬路；演員站在路面 330，利息站在收款桌後一點（322），桌子畫在他前面。
+# 白天雨景：底色接立繪最下面一列的濕路面；立繪壓暗一階，白頭髮才分得出來（NE-251）；雨絲用深一點的藍灰，淺色的天光裡才看得到。
+MARKET_SKY = {"kind": "gradient", "top": "#7f848a", "bottom": "#7f848a", "parallax": 0.0}
+MARKET_TONE = "#c9ccd0"
+MARKET_RAIN = {"kind": "rain", "depth": "front", "opacity": 0.32, "color": "#5d6a7a", "rain": 0.45}
 COLLECTION_FLOOR = 330
 COLLECTION_BEHIND = 322
 COLLECTION_CLERK_X = 430
@@ -253,11 +258,8 @@ _COLLECTION_RECEIPT_LAYERS, COLLECTION_RECEIPT_STAMP = collection_receipt_stagin
     _COLLECTION_DESK, COLLECTION_CLERK_X, COLLECTION_BEHIND)
 COLLECTION = Stage(
     "ch2_collection_desk", floor=COLLECTION_FLOOR, scale=2.0, shot=(330, 226, 1.2), floors=(COLLECTION_BEHIND,),
-    layers=({"kind": "gradient", "top": "#0e1648", "bottom": "#0e1648", "parallax": 0.0},
-            background("neon_market", modulate="#c8c0d0"),
-            {"kind": "glow", "pos": [420, 250], "radius": 160, "color": "#ff8a6a", "intensity": 0.6, "additive": True, "alpha": 0.25,
-             "pulse": 0.06, "pulse_depth": 0.2},
-            _COLLECTION_DESK) + _COLLECTION_RECEIPT_LAYERS)
+    layers=(MARKET_SKY, background("market_day_rain", modulate=MARKET_TONE), _COLLECTION_DESK)
+    + _COLLECTION_RECEIPT_LAYERS + (MARKET_RAIN,))
 
 
 
@@ -279,9 +281,10 @@ PAWNSHOP = replace(PAWNSHOP, layers=tuple(
 
 RENT_WINDOW = Stage(
     "ch2_rent_window", floor=rent_window_staging.FLOOR, scale=rent_window_staging.ACTOR_SCALE,
-    shot=(350, 294, 1.15),
-    layers=({"kind": "gradient", "top": "#0e1648", "bottom": "#0e1648", "parallax": 0.0},
-            background("neon_market", modulate="#c8c0d0")) + rent_window_staging.layers(),
+    shot=(345, 251, 1.0),
+    # BG-115：窗口和市集畫在同一張白天的雨景裡；凜和窗口都在二樓的雨遮下，雨下在雨遮外的街上。
+    layers=(MARKET_SKY,) + rent_window_staging.layers()
+    + ({**MARKET_RAIN, "shelters": list(rent_window_staging.RAIN_SHELTERS)},),
     furniture=rent_window_staging.furniture())
 
 # S13（NE-507、NE-508）：帳房換成這一場的佈景——裝卸機、通風窗、鐵柵門、擔架與防水油布；吊燈的暖光有名字，斷電時才關得掉。
@@ -290,14 +293,10 @@ MEDIC_LEDGER = Stage(
     layers=LEDGER.layers[:2] + ({**LEDGER.layers[2], "id": "lamp_glow"},) + medic_transport_staging.layers(),
     furniture=LEDGER.furniture + (medic_transport_staging.CHAIR_SEAT,), light_states=tuple(medic_transport_staging.LIGHT_STATES.items()))
 
-# S05 查核證在市集濕路面上出示；背景中間的公眾攤道保持可見。
+# S05 查核證在市集的路面上出示；背後中間那扇鐵捲門是留白，兩人說話時站在它前面。
 MARKET_PASS = Stage(
     "ch2_market_pass", floor=market_pass_staging.FLOOR, scale=market_pass_staging.ACTOR_SCALE, shot=(337, 243, 1.14),
-    layers=({"kind": "gradient", "top": "#0e1648", "bottom": "#0e1648", "parallax": 0.0},
-            background("neon_market", modulate="#b8b0c3"),
-            {"kind": "glow", "pos": [325, 235], "radius": 160, "color": "#f9c28c", "intensity": 0.52,
-             "additive": True, "alpha": 0.28, "pulse": 0.04, "pulse_depth": 0.12},
-            market_pass_staging.layer(), {"kind": "rain", "depth": "front", "opacity": 0.28}))
+    layers=(MARKET_SKY, background("market_day_rain", modulate=MARKET_TONE), market_pass_staging.layer(), MARKET_RAIN))
 
 # S22 沿用同一屋頂景色，換成遠樓的落腳高度。
 ROOF_WATCHER = replace(derived(

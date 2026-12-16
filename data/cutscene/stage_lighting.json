@@ -332,116 +332,96 @@
    "note": "夜裡的屋頂，雨，主光是天空與城市的冷色散光；左邊樓梯間門口有一盞暖燈。"
   },
   "ch2_collection_desk": {
-   "ambient": "#a06e8e",
+   "ambient": "#aeb4ba",
    "source": {
     "pos": [
-     480,
-     100
+     330,
+     0
     ],
-    "color": "#d0e8d8",
-    "what": "市場上方的大型看板與招牌"
+    "color": "#e4e9ee",
+    "what": "雨天的陰天天光，從騎樓上方的天空散下來"
    },
    "lights": [
     {
      "pos": [
-      480,
-      100
+      330,
+      0
      ],
-     "color": "#d0e8d8",
-     "radius": 480,
-     "energy": 0.35,
+     "color": "#e4e9ee",
+     "radius": 560,
+     "energy": 0.3,
      "role": "key"
     },
     {
      "pos": [
-      300,
-      210
+      396,
+      270
      ],
-     "color": "#ff5a6a",
-     "radius": 220,
+     "color": "#ffd9a0",
+     "radius": 110,
      "energy": 0.35,
-     "role": "rim"
-    }
-   ],
-   "note": "夜市，頭上是成片的霓虹招牌，攤位掛著紅燈籠。"
-  },
-  "ch2_market_pass": {
-   "ambient": "#a06e8e",
-   "source": {
-    "pos": [
-     480,
-     100
-    ],
-    "color": "#d0e8d8",
-    "what": "市場上方的大型看板與招牌"
-   },
-   "lights": [
-    {
-     "pos": [
-      480,
-      100
-     ],
-     "color": "#d0e8d8",
-     "radius": 480,
-     "energy": 0.35,
-     "role": "key"
-    },
-    {
-     "pos": [
-      300,
-      210
-     ],
-     "color": "#ff5a6a",
-     "radius": 220,
-     "energy": 0.35,
-     "role": "rim"
-    }
-   ],
-   "note": "夜市，頭上是成片的霓虹招牌，攤位掛著紅燈籠。"
-  },
-  "ch2_rent_window": {
-   "ambient": "#a06e8e",
-   "source": {
-    "pos": [
-     480,
-     100
-    ],
-    "color": "#d0e8d8",
-    "what": "市場上方的大型看板與招牌"
-   },
-   "lights": [
-    {
-     "pos": [
-      480,
-      100
-     ],
-     "color": "#d0e8d8",
-     "radius": 480,
-     "energy": 0.35,
-     "role": "key"
-    },
-    {
-     "pos": [
-      300,
-      210
-     ],
-     "color": "#ff5a6a",
-     "radius": 220,
-     "energy": 0.35,
-     "role": "rim"
-    },
-    {
-     "pos": [
-      384,
-      226
-     ],
-     "color": "#ffe9c8",
-     "radius": 90,
-     "energy": 0.5,
      "role": "practical"
     }
    ],
-   "note": "夜市，頭上是成片的霓虹招牌，攤位掛著紅燈籠。"
+   "note": "白天下雨的市集（BG-115）：主光是陰天的天光，從上方散下來；沒有霓虹。白頭髮要比天光暗一階（NE-251）。收款桌上的檯燈是近處唯一的暖光。"
+  },
+  "ch2_market_pass": {
+   "ambient": "#aeb4ba",
+   "source": {
+    "pos": [
+     330,
+     0
+    ],
+    "color": "#e4e9ee",
+    "what": "雨天的陰天天光，從騎樓上方的天空散下來"
+   },
+   "lights": [
+    {
+     "pos": [
+      330,
+      0
+     ],
+     "color": "#e4e9ee",
+     "radius": 560,
+     "energy": 0.3,
+     "role": "key"
+    }
+   ],
+   "note": "白天下雨的市集（BG-115）：主光是陰天的天光，從上方散下來；沒有霓虹。白頭髮要比天光暗一階（NE-251）。"
+  },
+  "ch2_rent_window": {
+   "ambient": "#aeb4ba",
+   "source": {
+    "pos": [
+     330,
+     0
+    ],
+    "color": "#e4e9ee",
+    "what": "雨天的陰天天光，從騎樓上方的天空散下來"
+   },
+   "lights": [
+    {
+     "pos": [
+      330,
+      0
+     ],
+     "color": "#e4e9ee",
+     "radius": 560,
+     "energy": 0.3,
+     "role": "key"
+    },
+    {
+     "pos": [
+      370,
+      222
+     ],
+     "color": "#ffe9c8",
+     "radius": 90,
+     "energy": 0.35,
+     "role": "practical"
+    }
+   ],
+   "note": "白天下雨的市集（BG-115）：主光是陰天的天光；窗裡那盞小檯燈（畫在原畫裡）是唯一的暖光，照在櫃台上。沒有霓虹。"
   },
   "ch2_guest_book_room": {
    "ambient": "#9c6a5c",
