@@ -10,13 +10,13 @@
  "layers": [
   {
    "kind": "gradient",
-   "top": "#0e1648",
-   "bottom": "#0e1648",
+   "top": "#7f848a",
+   "bottom": "#7f848a",
    "parallax": 0.0
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scenes/neon_market.webp",
+   "path": "res://art/environment/scenes/market_day_rain.webp",
    "pos": [
     -64,
     -36.0
@@ -24,21 +24,7 @@
    "scale": 0.5,
    "filter": "linear",
    "source_width": 1536,
-   "modulate": "#b8b0c3"
-  },
-  {
-   "kind": "glow",
-   "pos": [
-    325,
-    235
-   ],
-   "radius": 160,
-   "color": "#f9c28c",
-   "intensity": 0.52,
-   "additive": true,
-   "alpha": 0.28,
-   "pulse": 0.04,
-   "pulse_depth": 0.12
+   "modulate": "#c9ccd0"
   },
   {
    "kind": "sprite",
@@ -59,7 +45,9 @@
   {
    "kind": "rain",
    "depth": "front",
-   "opacity": 0.28
+   "opacity": 0.32,
+   "color": "#5d6a7a",
+   "rain": 0.45
   }
  ]
 }

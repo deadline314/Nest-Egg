@@ -940,6 +940,48 @@
     "saturation": 0.9
    },
    "prompt": "Interior of an institutional security checkpoint hall seen from the front: a wide low room with pale grey wall panels and a polished grey floor, a row of waist-high steel turnstiles with frosted glass flaps across the middle, a guard booth with a glass window on the left, a notice board and a wall clock, a security camera under the ceiling, rows of cold white ceiling light panels with one dark, yellow guide lines painted on the floor, orderly, cold and watchful, pale grey and steel blue palette with small teal and red indicator lights."
+  },
+  {
+   "id": "market_day_rain",
+   "kind": "scene",
+   "style": "scene",
+   "seed": 4115,
+   "gen": [
+    1536,
+    864
+   ],
+   "px": [
+    1536,
+    864
+   ],
+   "out": "art/environment/scenes/market_day_rain.webp",
+   "glow": "bulb",
+   "grade": {
+    "brightness": 0.95,
+    "saturation": 1.0
+   },
+   "prompt": "The covered street market of a rainy harbour district on an overcast rainy afternoon, seen as a flat side elevation: a row of grey weathered two-storey concrete shophouses with barred windows, small air-conditioner boxes and a little laundry hanging under the eaves, the ground floor is a row of small market stalls with faded red-and-cream striped canvas awnings on the left and faded green-and-cream striped awnings on the right, wooden counters with crates of vegetables and fish on ice, half-raised roll-up metal shutters, a slack string of unlit red paper lanterns, the centre third of the picture is calm and plain: one closed grey shutter and a bare wet wall with a single small shaded work lamp, the stalls further back are hazy and pale in the rain, soft grey-white daylight from an overcast sky, no neon signs and no glowing screens, wet grey pavement with soft reflections in the bottom fifth, steady rain, muted grey blue and stone palette with faded red as the only accent, quiet and ordinary."
+  },
+  {
+   "id": "market_rent_window",
+   "kind": "scene",
+   "style": "scene",
+   "seed": 4116,
+   "gen": [
+    1536,
+    864
+   ],
+   "px": [
+    1536,
+    864
+   ],
+   "out": "art/environment/scenes/market_rent_window.webp",
+   "glow": "bulb",
+   "grade": {
+    "brightness": 0.95,
+    "saturation": 1.0
+   },
+   "prompt": "The covered street market of a rainy harbour district on an overcast rainy afternoon, seen as a flat side elevation at street level: a grey weathered two-storey concrete shophouse with barred upper windows and a small air-conditioner box, faded red-and-cream striped canvas awnings over vegetable stalls at the far left edge and faded green-and-cream striped awnings at the far right edge, in the centre third the small service window of the market's stall rental office set into the grey concrete wall: a waist-high worn wooden counter ledge sticking out from the wall, above it a wide empty window opening with a metal roll-up shutter raised to the top, behind it a dim little office with a grey filing shelf and one small warm desk lamp, a short paper notice taped on the wall beside the window, nobody at the window, plain concrete wall below the counter down to the pavement, soft grey-white daylight from an overcast sky, no neon signs and no glowing screens, wet grey pavement with soft reflections in the bottom sixth, steady rain, muted grey blue and stone palette with faded red as the only accent, quiet and ordinary."
   }
  ]
 }
