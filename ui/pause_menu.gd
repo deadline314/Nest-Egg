@@ -375,7 +375,8 @@ func _rebuild_status(lines: Array[String]) -> void:
 		var name := UiKit.label(found.get_string(1) if found != null else line, UiKit.FS_CAPTION, UiStyle.color(&"muted"))
 		name.custom_minimum_size.x = 0
 		_status_grid.add_child(name)
-		var value := UiKit.label(found.get_string(2) if found != null else "", UiKit.role_size(&"heading") + 2, UiStyle.color(&"ink"))
+		# 用版面角色的字級（UiKit.label 會把任意字級吸附到 11／標題級，文字放大時會忽大忽小）。
+		var value := UiKit.styled(found.get_string(2) if found != null else "", &"title", UiStyle.color(&"ink"))
 		value.add_theme_font_override(&"font", UiStyle.heavy_font(true))
 		value.custom_minimum_size.x = 0
 		values.append(value)
