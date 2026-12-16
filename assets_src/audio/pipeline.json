@@ -2558,7 +2558,8 @@
      "pack": "oga_amb-rain-loop-1",
      "file": "amb_rain_loop_1.ogg",
      "max_len": 30.0,
-     "target_db": -24.0
+     "target_db": -24.0,
+     "loop_curve": "power"
     }
    ]
   },
@@ -2570,7 +2571,8 @@
      "pack": "oga_rain-loopable",
      "file": "1.ogg",
      "max_len": 26.0,
-     "target_db": -28.0
+     "target_db": -28.0,
+     "loop_curve": "power"
     }
    ]
   },
@@ -2582,7 +2584,8 @@
      "pack": "oga_wind1",
      "file": "wind1.wav",
      "max_len": 30.0,
-     "target_db": -28.0
+     "target_db": -28.0,
+     "loop_curve": "power"
     }
    ]
   },
@@ -2594,7 +2597,8 @@
      "pack": "oga_scifi-city-ambient-loop",
      "file": "busy_cyberworld.ogg",
      "max_len": 29.0,
-     "target_db": -28.0
+     "target_db": -28.0,
+     "loop_curve": "power"
     }
    ]
   },
@@ -2605,7 +2609,8 @@
     {
      "pack": "ia_red-library-machines-1",
      "file": "R03-49-Constant Gas Engine Noise.mp3",
-     "max_len": 30.0
+     "max_len": 30.0,
+     "loop_curve": "power"
     }
    ]
   },
@@ -2617,7 +2622,8 @@
      "pack": "oga_30-cc0-sfx-loops",
      "file": "ambient_01.ogg",
      "max_len": 8.0,
-     "target_db": -28.0
+     "target_db": -28.0,
+     "loop_curve": "power"
     }
    ]
   },
@@ -2629,7 +2635,8 @@
      "pack": "oga_steam-boiler-sound-loop",
      "file": "generator_loop.wav",
      "max_len": 22.0,
-     "target_db": -28.0
+     "target_db": -28.0,
+     "loop_curve": "power"
     }
    ]
   },
@@ -2642,7 +2649,8 @@
      "file": "atmosbasement.mp3_.flac",
      "max_len": 18.0,
      "start": 1.0,
-     "target_db": -30.0
+     "target_db": -30.0,
+     "loop_curve": "power"
     }
    ]
   },
@@ -2823,7 +2831,8 @@
      "start": 2.0,
      "max_len": 30.0,
      "target_db": -22.0,
-     "lowpass": 7000
+     "lowpass": 7000,
+     "loop_curve": "power"
     }
    ]
   },
@@ -2836,7 +2845,8 @@
      "file": "454130_612689-hq.mp3",
      "start": 2.0,
      "max_len": 30.0,
-     "target_db": -26.0
+     "target_db": -26.0,
+     "loop_curve": "power"
     }
    ]
   },
@@ -2850,7 +2860,8 @@
      "start": 2.0,
      "max_len": 30.0,
      "target_db": -28.0,
-     "lowpass": 2500
+     "lowpass": 2500,
+     "loop_curve": "power"
     }
    ]
   },
@@ -3644,7 +3655,8 @@
      "file": "243781_997601-hq.mp3",
      "start": 2.0,
      "max_len": 30.0,
-     "target_db": -26.0
+     "target_db": -26.0,
+     "loop_curve": "power"
     }
    ]
   },
