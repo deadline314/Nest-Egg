@@ -1,29 +1,18 @@
 {
  "camera": {
   "pos": [
-   474,
+   368,
    242
   ],
-  "zoom": 1.16
+  "zoom": 1.1
  },
  "floor": 305,
  "furniture": [
   {
-   "id": "late_window_frame",
-   "kind": "residential_window",
-   "support": "固定在西側室內牆",
-   "rect": [
-    323.33,
-    156.33,
-    171.6,
-    78.87
-   ]
-  },
-  {
    "id": "late_window_side_table",
    "kind": "table",
    "rect": [
-    383.0,
+    290.0,
     244.16,
     27.36,
     60.84
@@ -34,7 +23,7 @@
    "kind": "high_back_chair",
    "plane": "actor",
    "rect": [
-    453.8,
+    341.8,
     218.6,
     57.96,
     86.4
@@ -44,137 +33,21 @@
  "layers": [
   {
    "kind": "gradient",
-   "top": "#86818b",
-   "bottom": "#b3a69b"
+   "top": "#d9d4cc",
+   "bottom": "#b9aa96"
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scenes/clearwater.webp",
+   "path": "res://art/environment/scenes/clearwater_late_window_room.webp",
    "source_width": 1536,
-   "region": [
-    350,
-    181,
-    246,
-    258
-   ],
    "pos": [
-    146,
-    73
+    62,
+    44.37
    ],
-   "scale": 0.9,
+   "scale": 0.39,
    "filter": "linear",
    "glow": false,
-   "modulate": "#99949e"
-  },
-  {
-   "kind": "sprite",
-   "path": "res://art/environment/scenes/clearwater.webp",
-   "source_width": 1536,
-   "region": [
-    350,
-    181,
-    246,
-    258
-   ],
-   "pos": [
-    367.4,
-    73
-   ],
-   "scale": 0.9,
-   "filter": "linear",
-   "glow": false,
-   "modulate": "#99949e"
-  },
-  {
-   "kind": "sprite",
-   "path": "res://art/environment/scenes/clearwater.webp",
-   "source_width": 1536,
-   "region": [
-    350,
-    181,
-    246,
-    258
-   ],
-   "pos": [
-    588.8,
-    73
-   ],
-   "scale": 0.9,
-   "filter": "linear",
-   "glow": false,
-   "modulate": "#99949e"
-  },
-  {
-   "kind": "rect",
-   "rect": [
-    146,
-    296,
-    665,
-    9
-   ],
-   "color": "#7d7380"
-  },
-  {
-   "kind": "sprite",
-   "path": "res://art/environment/scenes/clearwater.webp",
-   "source_width": 1536,
-   "region": [
-    700,
-    797,
-    650,
-    65
-   ],
-   "pos": [
-    146,
-    305
-   ],
-   "scale": 1.03,
-   "filter": "linear",
-   "glow": false,
-   "modulate": "#a39a98"
-  },
-  {
-   "kind": "poly",
-   "points": [
-    [
-     348,
-     305
-    ],
-    [
-     480,
-     305
-    ],
-    [
-     456,
-     361
-    ],
-    [
-     294,
-     361
-    ]
-   ],
-   "color": "#ffdfac",
-   "alpha": 0.31
-  },
-  {
-   "kind": "sprite",
-   "path": "res://art/environment/scene_props/clearwater/clearwater__late_window_shaded.png",
-   "source_width": 522,
-   "region": [
-    0,
-    0,
-    522,
-    240
-   ],
-   "pos": [
-    323,
-    156
-   ],
-   "scale": 0.33,
-   "filter": "linear",
-   "glow": false,
-   "modulate": "#e0d1b3",
-   "furniture_ref": "late_window_frame"
+   "modulate": "#d6d0c8"
   },
   {
    "kind": "sprite",
@@ -187,7 +60,7 @@
     240
    ],
    "pos": [
-    383,
+    290,
     221.12
    ],
    "scale": 0.36,
@@ -208,7 +81,7 @@
     240
    ],
    "pos": [
-    452,
+    340,
     218.60000000000002
    ],
    "scale": 0.36,

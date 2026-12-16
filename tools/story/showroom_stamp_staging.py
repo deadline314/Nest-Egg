@@ -9,6 +9,11 @@ FLOOR = 285
 # 玻璃幕牆的牆腳在演員腳底後面一段（NE-502：原本牆腳和腳底在同一條線，人像貼在玻璃上、沒有地板）。
 WALL_BASE = 262
 SHOT = (325, 247, 1.25)
+# BG-119：畫好的接待大廳（qwen 管線 clearwater_reception）：左邊是白框玻璃幕牆、玻璃雙開門和兩根白柱，早上的光從左邊進來，
+# 地板是會反光的淺色木頭。和晨窗同一棟樓的白牆淺木；門高約凜的 1.4 倍。
+HALL = "res://art/environment/scenes/clearwater_reception.webp"
+HALL_SCALE = 0.45
+HALL_POS = [40, round(WALL_BASE - 617 * HALL_SCALE, 2)]  # 原圖牆腳在 y 617
 RIN_SCALE = 2.19
 # 林與凜站在同一條地面線上：林的身高是凜的 0.89 倍，和看房的兩段（晨光、午後窗邊）一致（NE-496）。
 LIN_SCALE = 2.06
@@ -46,12 +51,10 @@ def definition() -> dict:
         "furniture": [{"id": "reception_chair", "kind": "seat", "rect": SEAT_RECT, "back_x": round(CHAIR_POS[0] + 26 * CHAIR_SCALE, 2)},
                       {"id": "reception_desk", "kind": "counter", "rect": [DESK_POS[0], round(TABLE_Y, 2), round(320 * DESK_SCALE, 2), round(FLOOR - TABLE_Y, 2)], "solid": True, "plane": "back", "exempt": "接待櫃台由程式畫的平塗舞台組成，高度另列重畫清單"}],
         "layers": [
-            dict(kind="gradient", top="#254564", bottom="#385674"),
-            *(dict(kind="sprite", path="res://art/environment/materials/glass_curtain_body.png", pos=[x, -3],
-                   scale=0.8, source_width=384, filter="linear", modulate="#b3b7c0", glow=False)
-              for x in (0, 307.2, 614.4)),
-            dict(kind="rect", rect=[0, WALL_BASE, 940, 200], color="#465b71"),
-            dict(kind="rect", rect=[0, WALL_BASE, 940, 3], color="#688293"),
+            dict(kind="gradient", top="#dfe3e6", bottom="#c9b79c"),
+            # 白牆稍微壓一點；白頭髮靠演員的環境光比牆暗一階分開（NE-251，見 stage_lighting.json）
+            dict(kind="sprite", path=HALL, pos=HALL_POS, scale=HALL_SCALE, source_width=1536, filter="linear",
+                 glow=False, modulate="#d0d2d4"),
             dict(kind="sprite", path=CHAIR_PATH, pos=CHAIR_POS, scale=round(CHAIR_SCALE, 5), source_width=166,
                  filter="linear", glow=False, modulate="#d2c1a5"),
             dict(kind="sprite", path="res://art/environment/scene_props/clearwater/clearwater__reception_desk.png",
