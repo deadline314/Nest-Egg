@@ -278,6 +278,20 @@
    },
    "tip": "清掃兵看到玩家：先閃紅色瞄準線預兆，接著開槍，看預兆音與敵方槍聲"
   },
+  "chr_alert_families": {
+   "name": "敵人發現玩家（人、機械、生物）",
+   "group": "角色",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "alert_humanoid",
+     "alert_machine",
+     "alert_creature"
+    ],
+    "gap": 1.2
+   },
+   "tip": "依序是人形的對講機、機械的上揚掃描、生物的低吼；遊戲裡再小 6 分貝，比預備動作的聲音小（BG-130）"
+  },
   "chr_behave_sniper": {
    "name": "狙擊手出手",
    "group": "角色",

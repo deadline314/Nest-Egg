@@ -9,7 +9,7 @@
 
 | 缺口 | 現況 | 處理 |
 |---|---|---|
-| 敵人發現玩家 | 只有警報引來時有掛點，而且所有敵人都沒填聲音；看到玩家進入戰鬥時完全沒聲音 | BG-130：人形、機械、生物各一組「發現」聲，看到玩家與被警報引來都會響 |
+| 敵人發現玩家 | 只有警報引來時有掛點，而且所有敵人都沒填聲音；看到玩家進入戰鬥時完全沒聲音 | BG-130（完成）：人形、機械、生物各一組「發現」聲，看到玩家與被警報引來都會響；頭目、偽裝箱、電擊犬、探照無人機有腳本自己的登場或發現聲，表上記為「沒有」是刻意的 |
 | 會動的場景部件 | 落水管、人孔蒸氣、冷氣外機、通風扇、閃爍的燈、滴水都只有畫面 | BG-131：部件 id／名稱片段 → 小聲的定點迴圈，資料驅動 |
 | 敵人、NPC、過場演員走路 | 只有玩家有腳步；人形敵人、NPC 與過場演員（劇本 125 次移動）走路都沒聲音，無人機類也沒有飛行聲 | BG-132：人形骨架的腳著地時依地面播腳步（比玩家小），一處掛點涵蓋敵人、NPC 與演員；無人機類用 BG-131 的定點迴圈 |
 | 過場的拿起、放下、坐下 | 51 次拿起 0 次有聲音、43 次放下只有 3 次、21 次機關動作 5 次、蹲坐躺 22 次 0 次 | BG-133：依物品材質與動作自動配聲，劇本已手寫 sfx 的不重複 |
@@ -61,46 +61,46 @@
 | id | 名稱 | 攻擊類型 | 發現 | 預備動作 | 攻擊 | 移動 | 受傷 | 死亡 | 腳本專屬 |
 |---|---|---|---|---|---|---|---|---|---|
 | atropos | 清理隊隊長　裁 | melee | 沒有 | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 沒有 | — |
-| bomber | 自爆蟲 | explosive | 沒有 | 共用（telegraph_explosive，2 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
-| buoy_worm | 浮標蟲 | ranged | 沒有 | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
-| buoy_worm_small | 小浮標蟲 | ranged | 沒有 | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
-| ch1_inspector | 收帳人·督察 | melee | 沒有 | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | dash |
-| ch2_bill_thrower | 收帳人·票據投手 | ranged | 沒有 | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | shot_spread |
-| ch2_escort | 收帳人·押運手 | melee | 沒有 | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | dash |
-| cloud_jelly | 雲母 | beam | 沒有 | 共用（telegraph_beam，5 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
-| cloud_serpent | 雲蛇 | charge | 沒有 | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
-| collector_brute | 收帳人·打手 | melee | 沒有 | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | dash |
-| collector_caller | 收帳人·聯絡員 | support | 沒有 | 共用（telegraph_support，2 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | beep、phone_hangup、phone_pickup |
-| collector_gunner | 收帳人·槍手 | ranged | 沒有 | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | — |
-| collector_heavy | 收帳人·重槍手 | ranged | 沒有 | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy_heavy，2 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | spin、vent |
-| collector_shield | 收帳人·盾手 | charge | 沒有 | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | block |
-| custodian | 看守長 | melee | 沒有 | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
-| drone | 監視蜂 | charge | 沒有 | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
-| elite_grunt | 精銳保全 | ranged | 沒有 | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | — |
-| flamer | 火焰兵 | beam | 沒有 | 共用（telegraph_beam，5 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | flame、ignite |
-| grunt | 天穹保全 | ranged | 沒有 | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | — |
-| heavy_gunner | 重裝機槍手 | ranged | 沒有 | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy_heavy，2 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | spin、vent |
-| insulation_inspector | 絕緣巡檢器 | ranged | 沒有 | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | zap |
+| bomber | 自爆蟲 | explosive | 共用（alert_creature，8 種敵人） | 共用（telegraph_explosive，2 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
+| buoy_worm | 浮標蟲 | ranged | 共用（alert_creature，8 種敵人） | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
+| buoy_worm_small | 小浮標蟲 | ranged | 共用（alert_creature，8 種敵人） | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
+| ch1_inspector | 收帳人·督察 | melee | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | dash |
+| ch2_bill_thrower | 收帳人·票據投手 | ranged | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | shot_spread |
+| ch2_escort | 收帳人·押運手 | melee | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | dash |
+| cloud_jelly | 雲母 | beam | 共用（alert_creature，8 種敵人） | 共用（telegraph_beam，5 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
+| cloud_serpent | 雲蛇 | charge | 共用（alert_creature，8 種敵人） | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
+| collector_brute | 收帳人·打手 | melee | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | dash |
+| collector_caller | 收帳人·聯絡員 | support | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_support，2 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | beep、phone_hangup、phone_pickup |
+| collector_gunner | 收帳人·槍手 | ranged | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | — |
+| collector_heavy | 收帳人·重槍手 | ranged | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy_heavy，2 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | spin、vent |
+| collector_shield | 收帳人·盾手 | charge | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | block |
+| custodian | 看守長 | melee | 共用（alert_machine，9 種敵人） | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
+| drone | 監視蜂 | charge | 共用（alert_machine，9 種敵人） | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
+| elite_grunt | 精銳保全 | ranged | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | — |
+| flamer | 火焰兵 | beam | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_beam，5 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | flame、ignite |
+| grunt | 天穹保全 | ranged | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | — |
+| heavy_gunner | 重裝機槍手 | ranged | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy_heavy，2 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | spin、vent |
+| insulation_inspector | 絕緣巡檢器 | ranged | 共用（alert_machine，9 種敵人） | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | zap |
 | janus | 守門人 | melee | 沒有 | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | beep、block、dash、explosion_small、gate、zap |
 | mimic | 偽裝箱 | charge | 沒有 | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | chomp、rattle |
-| mortar | 天穹擲彈兵 | explosive | 沒有 | 共用（telegraph_explosive，2 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | shot_cannon |
-| pump_inspector | 抽水巡檢器 | melee | 沒有 | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | beep、dash |
-| rail_cannon | 吊軌砲 | ranged | 沒有 | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
+| mortar | 天穹擲彈兵 | explosive | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_explosive，2 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | shot_cannon |
+| pump_inspector | 抽水巡檢器 | melee | 共用（alert_machine，9 種敵人） | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | beep、dash |
+| rail_cannon | 吊軌砲 | ranged | 共用（alert_machine，9 種敵人） | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
 | reclaimer（頭目） | 回收員 RECLAIMER | melee | 沒有 | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | dash、emp、shot_spread |
-| repair_drone | 維修機 | support | 沒有 | 共用（telegraph_support，2 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | pickup |
-| salvage_arm | 打撈臂 | melee | 沒有 | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
+| repair_drone | 維修機 | support | 共用（alert_machine，9 種敵人） | 共用（telegraph_support，2 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | pickup |
+| salvage_arm | 打撈臂 | melee | 共用（alert_creature，8 種敵人） | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
 | searchlight_drone | 探照無人機 | beam | 沒有 | 共用（telegraph_beam，5 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | alarm、beep、power_down |
-| shaft_bat | 井道蝙蝠機 | charge | 沒有 | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
-| shield_rusher | 天穹鎮暴員 | charge | 沒有 | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | block |
+| shaft_bat | 井道蝙蝠機 | charge | 共用（alert_machine，9 種敵人） | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
+| shield_rusher | 天穹鎮暴員 | charge | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | block |
 | shock_hound | 電擊犬 | charge | 沒有 | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | growl、zap |
-| slasher | 切割者 | melee | 沒有 | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | dash |
-| sniper | 狙擊手 | beam | 沒有 | 共用（telegraph_beam，5 種敵人） | 有（shot_enemy_sniper） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | laser_flash |
-| stalker | 迷彩獵手 | melee | 沒有 | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | — |
-| swarm_bee | 蜂群 | charge | 沒有 | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
-| sweeper | 清掃兵 | ranged | 沒有 | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | — |
-| tangle_wire | 纏絲 | melee | 沒有 | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
-| turret | 哨戒砲台 | beam | 沒有 | 共用（telegraph_beam，5 種敵人） | 有（shot_enemy_turret） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
-| wall_gecko | 攀牆者 | charge | 沒有 | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
+| slasher | 切割者 | melee | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | dash |
+| sniper | 狙擊手 | beam | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_beam，5 種敵人） | 有（shot_enemy_sniper） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | laser_flash |
+| stalker | 迷彩獵手 | melee | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | — |
+| swarm_bee | 蜂群 | charge | 共用（alert_machine，9 種敵人） | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
+| sweeper | 清掃兵 | ranged | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | — |
+| tangle_wire | 纏絲 | melee | 共用（alert_creature，8 種敵人） | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
+| turret | 哨戒砲台 | beam | 共用（alert_machine，9 種敵人） | 共用（telegraph_beam，5 種敵人） | 有（shot_enemy_turret） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
+| wall_gecko | 攀牆者 | charge | 共用（alert_creature，8 種敵人） | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
 | warden（頭目） | 監管者 WARDEN | melee | 沒有 | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | explosion、shot_spread |
 | watchdog | 看門狗 | melee | 沒有 | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
 | yong | 阿勇 | melee | 沒有 | 共用（telegraph_melee，15 種敵人） | 共用（shot_enemy，40 種敵人） | 沒有 | 共用（hurt_humanoid，21 種敵人） | 共用（death_humanoid，20 種敵人） | block |

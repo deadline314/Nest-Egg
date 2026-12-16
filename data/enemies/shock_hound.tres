@@ -9,6 +9,7 @@ id = &"shock_hound"
 behavior = ExtResource("2_behavior")
 display_name = "電擊犬"
 creature_skin = "shock_hound"
+relaxed_states = PackedStringArray("prowl")
 attack_category = &"charge"
 hit_material = &"metal"
 body_size = Vector2(24, 14)
