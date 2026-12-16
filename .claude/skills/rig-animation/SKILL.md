@@ -365,3 +365,17 @@ runtime原有limb_zone範圍0.05至0.6，可由來源spec經cut_layers登記到r
 - 抬腳跟的上限取「膝的真缺口為 0」的最大值（凜 `lift` 0.41，膝屈曲 124.5°；0.43 起前膝有真缺口）。用 `rig_joint_audit --poses=run` 量，不看總數只看真缺口。
 - 頭的上下起伏要小於骨盆：胸的週期起伏（`chest_wobble`）和彈簧跟隨撞在同一拍時，頭會比骨盆動得多。`wobble_phase` 錯開（凜 0.75 弧度）就降下來；錯太多（1.0 以上）後肩會開出 1 像素的缺口。
 - 量測：`tools/run_probe.tscn` → `python tools/run_probe.py <json>`（前傾、骨盆與頭的起伏、頭與槍口相對骨盆的擺動、腳跟位置、膝角、支撐腳滑動）；`tools/run_compare.tscn` 錄修前修後並排、`run_compare.py --keyposes` 出觸地、下沉、經過、騰空四張。
+
+## 近戰接點：用遊戲裡真的出招來量、四肢補底層（NE-488、NE-489、NE-533，2026-12-17）
+
+- `rig_joint_audit --action` 只播動作片段，沒有路徑 IK、握點、彈簧，量到的不是玩家看到的。近戰接點一律用逐格姿勢重現：
+  `melee_motion_trace --weapon=<武器> --facing=±1 --poses=<資料夾>` 記下每格 `pose_snapshot()`，再 `rig_joint_audit --replay=<資料夾>/<武器>_<招式>` 原樣套回拍接點。
+  套回後骨頭角度和遊戲差要在 0.01° 內（印 `JOINT_REPLAY_DRIFT`，超過 1° 直接報錯）。用輸入重播會因為呼吸、彈簧的歷史差到 15°，不要用。
+- 補四肢底層：`art_src/characters/rin_joint_underlap/find_holes.py`（從 `motion_atlas --mode=rest` 與 `--mode=melee --every=1` 的輸出找洞）→ `build.py`。
+  - 只長「站姿被上層完全蓋住」的透明像素，站姿拼合逐像素不變；改完一定逐像素比站姿。
+  - 補一輪會在兩片之間圍出新針孔，用 `--again` 再找、再建；長出的形狀做閉運算，避免零散的圓點圍洞。
+  - 前後手共用的貼圖只能補兩邊都蓋住的地方。要補就先分開成兩張（例：`jacket_sleeve_upper_far` 給後手）。
+- Python 柵格化只是估計：它會報 GPU 看不到的輪廓洞，也會漏掉 GPU 的半像素洞。收貨以 GPU 稽核為準。
+- 分類回報：
+  - 遊戲倍率下手腕正中心半透明，但旁邊 1 像素內不透明、放大 3.4 倍是蓋滿的：手腕只有 2 像素寬，是半像素取樣，不是洞。
+  - 站姿就露在外面的輪廓上（前肘、前膝）的 1 像素洞，往下長會改站姿，要換做法（另做掛在骨頭上的底層片）。

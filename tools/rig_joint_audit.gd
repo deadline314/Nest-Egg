@@ -32,6 +32,15 @@ var _action := ""
 ## --poses=run,crouch：預設清單（POSES）只量指定的幾個姿勢（NE-535：改一個動作時不用每次重拍全部）。
 ## --crouch-walk：只量蹲走（NE-534，主角蹲著的速度 60 像素／秒）；預設的姿勢清單不變。
 var _crouch_walk := false
+## --replay=<前綴>：逐格重現在真的遊戲裡錄下的骨架姿勢（melee_motion_trace --poses 錄的 <前綴>_f1.json 與 <前綴>_f-1.json，
+## CharacterRig.pose_snapshot），不經過動畫器；骨架不拿槍（拿近戰武器時遊戲裡也沒有槍）（NE-488）。
+var _replay_prefix := ""
+var _replay := {}  # 面向（1／-1）→ 每格一份姿勢
+## 重現的骨頭角度和遊戲裡錄的最多差幾度（超過 REPLAY_MAX_DRIFT 就不算數，報錯）。
+const REPLAY_MAX_DRIFT := 1.0
+var _replay_drift := 0.0
+var _replay_drift_at := ""
+var _replay_bone_drift := {}
 var _poses: PackedStringArray = PackedStringArray(POSES)
 var _airborne := false
 ## --run-px=<像素／秒>：「run」姿勢的速度（預設 150＝主角滿速）；量小跑段時用，例如 105（NE-481）。
@@ -92,6 +101,7 @@ func _run() -> void:
 		elif arg == "--joint-context": _joint_context = true
 		elif arg.begins_with("--action="): _action = arg.trim_prefix("--action=")
 		elif arg == "--crouch-walk": _crouch_walk = true
+		elif arg.begins_with("--replay="): _replay_prefix = arg.trim_prefix("--replay=").replace("\\", "/")
 		elif arg.begins_with("--poses="): _poses = arg.trim_prefix("--poses=").split(",", false)
 		elif arg == "--airborne": _airborne = true
 		elif arg.begins_with("--run-px="): _run_px = float(arg.trim_prefix("--run-px="))
@@ -131,6 +141,16 @@ func _run() -> void:
 			push_error("[rig_joint_audit] --poses 不認得 %s，可用：%s" % [pose, ", ".join(POSES)])
 			get_tree().quit(1)
 			return
+	if not _replay_prefix.is_empty():
+		for facing in [1, -1]:
+			var path := "%s_f%d.json" % [_replay_prefix, facing]
+			var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
+			if typeof(parsed) != TYPE_ARRAY or (parsed as Array).is_empty():
+				push_error("[rig_joint_audit] --replay 讀不到或是空的：" + path)
+				get_tree().quit(1)
+				return
+			_replay[facing] = parsed
+		frames = mini((_replay[1] as Array).size(), (_replay[-1] as Array).size())
 	if out.is_empty() or frames <= 0 or _zooms.is_empty():
 		push_error("[rig_joint_audit] requires --out and positive --frames")
 		get_tree().quit(1)
@@ -181,7 +201,7 @@ func _run() -> void:
 		alpha_material.shader = alpha_shader
 	var metadata: Array[Dictionary] = []
 	for zoom: float in _zooms:
-		for pose: String in (["crouch_walk"] if _crouch_walk else ["action:" + _action] if not _action.is_empty() else [_only_npc_pose] if not _only_npc_pose.is_empty() else NPC_PERFORMANCES if _npc_performance else ["sit_down", "stand_up"] if _npc_transitions else _poses):
+		for pose: String in (["replay:" + _replay_prefix.get_file()] if not _replay.is_empty() else ["crouch_walk"] if _crouch_walk else ["action:" + _action] if not _action.is_empty() else [_only_npc_pose] if not _only_npc_pose.is_empty() else NPC_PERFORMANCES if _npc_performance else ["sit_down", "stand_up"] if _npc_transitions else _poses):
 			var expected_npc_pose := &"sit" if pose.begins_with("sit") else StringName(pose) if pose in ["lean", "crouch"] + EXTRA_NPC_POSES else &"stand"
 			var expected_npc_loop := StringName(pose.trim_prefix("loop:")) if pose.begins_with("loop:") else &""
 			var viewport := SubViewport.new()
@@ -213,7 +233,7 @@ func _run() -> void:
 							return
 						if _seat_sag >= 0.0 and (_npc_transitions or _npc_performance):
 							(rig.animator as NpcAnimator).seated_sag = _seat_sag
-						rig.set_weapon(str(PREVIEW.SHEET_WEAPONS.get(chars[row], "")))
+						rig.set_weapon("" if not _replay.is_empty() else str(PREVIEW.SHEET_WEAPONS.get(chars[row], "")))
 						if not override_part.is_empty():
 							var found := false
 							for part in rig._parts:
@@ -323,13 +343,18 @@ func _run() -> void:
 					var rig: CharacterRig = entry["rig"]
 					if not _action.is_empty():
 						(entry["input"] as RigInput).action_t = minf(1.0, float(frame) / maxf(1.0, _action_frames()))
-					rig.animate(1.0 / 60.0, entry["input"])
+					if _replay.is_empty():
+						rig.animate(1.0 / 60.0, entry["input"])
+					else:
+						rig.apply_pose_snapshot((_replay[(entry["input"] as RigInput).facing] as Array)[frame])
 					if _npc_performance:
 						var animator := rig.animator as NpcAnimator
 						if not animator._use_npc or animator._pose_now != expected_npc_pose or animator._loop_name != expected_npc_loop:
 							push_error("[rig_joint_audit] %s %s facing=%s frame=%s requested NPC %s/%s, observed %s/%s (active=%s)" % [entry["char"], entry["joint"], entry["facing"], frame, expected_npc_pose, expected_npc_loop, animator._pose_now, animator._loop_name, animator._use_npc])
 							get_tree().quit(1)
 							return
+					if not _replay.is_empty():
+						_measure_replay(rig, (entry["input"] as RigInput).facing, (_replay[(entry["input"] as RigInput).facing] as Array)[frame], "%s/%s" % [entry["joint"], frame])
 					if entry["displaced"] != null:
 						(entry["displaced"] as Node2D).position = entry["original_position"] + Vector2(6.0, 0.0)
 					if rig.weapon_root() != null: rig.weapon_root().visible = false
@@ -384,6 +409,11 @@ func _run() -> void:
 			viewport.queue_free()
 			await get_tree().process_frame
 			print("JOINT_FRAMES ", pose, " zoom=", zoom, " frames=", frames)
+	if not _replay.is_empty():
+		print("JOINT_REPLAY_DRIFT deg=%.3f at %s" % [_replay_drift, _replay_drift_at])
+		print("JOINT_REPLAY_DRIFT_BONES ", JSON.stringify(_replay_bone_drift))
+		if _replay_drift > REPLAY_MAX_DRIFT:
+			push_error("[rig_joint_audit] 重播和遊戲裡的姿勢差 %.2f 度（%s），結果不算數" % [_replay_drift, _replay_drift_at])
 	var f := FileAccess.open(out.path_join("frames.json"), FileAccess.WRITE)
 	f.store_string(JSON.stringify(metadata, "\t"))
 	get_tree().quit()
@@ -391,6 +421,18 @@ func _run() -> void:
 
 ## Read-only first-frame material mapping to locate a measured hole in source pixels.
 ## It never changes the render, alpha threshold, sampling band or checker verdict.
+## 重播出來的骨頭角度和錄的遊戲畫面比（朝左時用 x 軸鏡像回朝右，和 MeleeMotionChecks.sample 同一個算法）。
+func _measure_replay(rig: CharacterRig, facing: int, record: Dictionary, where: String) -> void:
+	var bones: Dictionary = record.get("check", {})
+	for bone: String in bones:
+		var axis := rig.bone(StringName(bone)).global_transform.x
+		var drift := absf(rad_to_deg(angle_difference(Vector2(axis.x * facing, axis.y).angle(), deg_to_rad(float(bones[bone])))))
+		_replay_bone_drift[bone] = maxf(float(_replay_bone_drift.get(bone, 0.0)), drift)
+		if drift > _replay_drift:
+			_replay_drift = drift
+			_replay_drift_at = "%s %s facing=%d" % [where, bone, facing]
+
+
 ## 專屬動作的長度（影格）；讀不到就當作 30 格。
 func _action_frames() -> float:
 	var actions: Variant = RigLibrary.load_json(HumanoidAnimator.ACTIONS_PATH).get("actions", {})

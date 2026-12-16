@@ -19,6 +19,43 @@ func run() -> void:
 	_test_pose_part_attachments()
 	await _test_real_rigs()
 	await _test_part_behaviour()
+	_test_pose_snapshot()
+
+
+## 稽核在另一個骨架上原樣重現遊戲裡的一格（NE-488）：骨頭、肢體網格與握拳的手都要一樣，兩個面向。
+func _test_pose_snapshot() -> void:
+	for facing in [1, -1]:
+		var source := CharacterRig.new()
+		var copy := CharacterRig.new()
+		runner.add_child(source)
+		runner.add_child(copy)
+		source.setup("rin")
+		copy.setup("rin")
+		source.set_weapon("")
+		copy.set_weapon("")
+		var input := RigInput.new()
+		input.facing = facing
+		input.melee_grip = true
+		input.velocity = Vector2(150.0 * facing, 0.0)
+		for i in 40:
+			source.animate(1.0 / 60.0, input)
+		copy.apply_pose_snapshot(source.pose_snapshot())
+		var worst := 0.0
+		for name: StringName in source._bones:
+			worst = maxf(worst, (source.bone(name).global_position - source.global_position).distance_to(copy.bone(name).global_position - copy.global_position))
+		var mesh_gap := 0.0
+		for i in source.limb_meshes().size():
+			var a := source.limb_meshes()[i].deformed_vertices()
+			var b := copy.limb_meshes()[i].deformed_vertices()
+			for v in a.size():
+				mesh_gap = maxf(mesh_gap, a[v].distance_to(b[v]))
+		var hands_same := source._hand_grips.size() == copy._hand_grips.size()
+		for i in source._hand_grips.size():
+			hands_same = hands_same and source._hand_grips[i]["closed"] == copy._hand_grips[i]["closed"] and (source._hand_grips[i]["sprite"] as Sprite2D).texture == (copy._hand_grips[i]["sprite"] as Sprite2D).texture
+		check(copy.facing == facing and worst < 0.001 and mesh_gap < 0.001 and hands_same and source.limb_meshes().size() > 0,
+				"a pose snapshot reproduces the frame on another rig facing %d (bones %.4f px, meshes %.4f px, hands %s)" % [facing, worst, mesh_gap, hands_same])
+		source.queue_free()
+		copy.queue_free()
 
 
 # ---------------------------------------------------------------------------

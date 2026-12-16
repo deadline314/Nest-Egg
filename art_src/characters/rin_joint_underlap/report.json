@@ -1,0 +1,72 @@
+{
+ "armor_jacket_far.png": {
+  "armor_jacket_far.png": {
+   "new_texels": 262,
+   "before": "2d982a9b7a203b3d490ddeb3ce89dc1a0b4f9661df862b875d0ee4958218eef4",
+   "after": "cbd6dc8c7fcd9b81fedfe8a4aa42f5ef9fd255191220cc4bfc09e7bb81c5644d"
+  },
+  "armor_jacket_far_n.png": {
+   "new_texels": 262,
+   "before": "8b345ec5263cd9ceb39041cc6cc6e149b89f313bfb447c619585bc98b7312e52",
+   "after": "1df8781ad90e38d1e20a39396418b97c51ddddd8069b385f79ecffa232c6704a"
+  }
+ },
+ "hand_left.png": {
+  "hand_left.png": {
+   "new_texels": 66,
+   "before": "b4af63255d47fef96d74ec3e5978fe60192ba0d7f8f7d1e2bd2fcd7d391ffca8",
+   "after": "10d4e367dd4a8a7f379334db3146a5bba7b8840114592d71d90c4333b3f3acd6"
+  },
+  "hand_left_n.png": {
+   "new_texels": 66,
+   "before": "894a30010191e95569b031bc03a9c075d6458e313e28c36a69c24c59e573b5cd",
+   "after": "26d38c14bfe188f1d3eaef31420ce6023d74180205915852ec7b05eb8fe34549"
+  }
+ },
+ "jacket_sleeve_lower_far.png": {
+  "jacket_sleeve_lower_far.png": {
+   "new_texels": 641,
+   "before": "24c89b2dbc31eebeefa354ef1cfb66657f445c6a226e1cf883213c2304e45f0f",
+   "after": "b5683d3bef4b841ab8fec1c83ef09c122e3c2456532b253db7d8b3b8d09445aa"
+  },
+  "jacket_sleeve_lower_far_n.png": {
+   "new_texels": 641,
+   "before": "ba0f847e674d777e992cf77943110e99b901ffd03368d44ff5f9335de72f1e43",
+   "after": "ba3b3980886d1fd833925765eebfc8fb1c72125556b24b933a83df7b5896a34b"
+  }
+ },
+ "jacket_sleeve_upper_far.png": {
+  "jacket_sleeve_upper_far.png": {
+   "new_texels": 663,
+   "before": "0050eb8f3b81b1067e3ba14c959a4a3739b128a37d87cabebc44ac35a7346ceb",
+   "after": "772145bad23433fb32e0b2d35b47068db2c472060ac93a4e8d613f13d0563090"
+  },
+  "jacket_sleeve_upper_far_n.png": {
+   "new_texels": 663,
+   "before": "1c49c8d5a58549f627f2a87f59ea221b905785d2f4d57ca13cd5ba637b772697",
+   "after": "204e5b0da405406a08c597f7cf40255b784fdf8367a657a6cfc2d74e008b88f6"
+  }
+ },
+ "pelvis.png": {
+  "pelvis.png": {
+   "new_texels": 52,
+   "before": "f94b6017afbe27453fa80ec378352622ab71908281f172426f475a42b4fa0e4c",
+   "after": "e00b406099c6ba0f4c248e6b44ca45aae8b7b8c804b3e2bf660da75f440779b2"
+  },
+  "pelvis_n.png": {
+   "new_texels": 52,
+   "before": "11ce756c11eeaab10cbd90304664929108636493e781206e8f3dd1fa31588e78",
+   "after": "f2daebd1868e714efe197cf377e28ebbf96010e3ac91cd0207a10d2e1254cf78"
+  },
+  "pelvis_dmg.png": {
+   "new_texels": 54,
+   "before": "46bc0c741c292a2565740e7e3705b843f8b5f4d090daa359b4142883516f0a1c",
+   "after": "56135d61ea1e84ac7e674a72aa9e4a7d0c3c12e6bc32525b12a74a3559edd2c6"
+  },
+  "pelvis_dmg_n.png": {
+   "new_texels": 54,
+   "before": "5d310f79b0b6b7ee5a7d43fe43cd96d30ed8f3e5b8a9801c4cf9dcf891aa8fa2",
+   "after": "90245e321356d87de2a60006796828f8be0179957e0a81f977b27e0a2c2a2fbb"
+  }
+ }
+}

@@ -16,6 +16,8 @@ extends ScenarioBase
 ## （跑步中出招看收招接回跑步、出招後跳看起跳前後 6 格、被打斷看打中後 1～8 格；出招本身的揮擊不算）。
 ## --negative 是故意改壞的對照（檢查要抓得到）：linear 手的路徑每個關鍵點都停住（舊的每段各自緩動）；
 ## grip-off 每格把武器往外推 3 像素；no-hip 拿掉骨盆的轉動。
+## --poses=<資料夾>：每一招每格骨架的姿勢（CharacterRig.pose_snapshot）寫成 <資料夾>/<武器>_<招式>_f<面向>.json，
+##   給 rig_joint_audit --replay 逐格重現、量接點（NE-488）。
 
 const WEAPONS: PackedStringArray = ["blade", "dagger", "glaive", "maul", "whip"]
 const TAIL_FRAMES := 30
@@ -27,6 +29,7 @@ var _out := ""
 var _negative := ""
 var _transitions := false
 var _aim_down := false
+var _poses_dir := ""
 var _dump: Dictionary = {}
 
 
@@ -44,6 +47,9 @@ func _ready() -> void:
 			_transitions = true
 		elif argument == "--aim-down":
 			_aim_down = true
+		elif argument.begins_with("--poses="):
+			_poses_dir = argument.trim_prefix("--poses=").replace("\\", "/")
+			DirAccess.make_dir_recursive_absolute(_poses_dir)
 	_run.call_deferred()
 
 
@@ -130,6 +136,7 @@ func _trace(weapon: WeaponData, set: MeleeSet, id: String) -> Dictionary:
 	var held := player._visual.melee_held()
 	var origin := player.global_position
 	var frames: Array = [MeleeMotionChecks.sample(player, "idle", -1.0, origin, _facing)]
+	var poses: Array = [_snapshot(frames[0])]
 	if not player._start_melee_attack(false):
 		return {"summary": {"weapon": weapon.id, "move": id, "problems": PackedStringArray(["no start"])}, "frames": []}
 	player._melee_attack = set.attack(id, id == set.extension_attack())
@@ -151,6 +158,14 @@ func _trace(weapon: WeaponData, set: MeleeSet, id: String) -> Dictionary:
 		if _negative == "no-hip":
 			frame["bones"]["hip"] = 0.0
 		frames.append(frame)
+		poses.append(_snapshot(frame))
+	if not _poses_dir.is_empty():
+		var file := FileAccess.open("%s/%s_%s_f%d.json" % [_poses_dir, str(weapon.id).trim_prefix("melee_"), id, _facing], FileAccess.WRITE)
+		if file == null:
+			push_error("[melee_motion_trace] 寫不出姿勢檔到 " + _poses_dir)
+		else:
+			file.store_string(JSON.stringify(poses, "", false, true))
+			file.close()
 	var summary := MeleeMotionChecks.summarize(frames)
 	summary["path_stops"] = MeleeMotionChecks.path_stops(attack)
 	summary["weapon"] = weapon.id
@@ -218,6 +233,13 @@ func _measure_transitions() -> void:
 				for i in range(maxi(0, events[0] - 2), mini(frames.size(), events[0] + 10)):
 					series.append(snappedf(float(frames[i][worst["bone"]]), 0.1))
 			print("MELEE_TRANSITION ", JSON.stringify({"weapon": weapon_id, "kind": kind, "first_move": first, "events": events, "worst": worst, "series": series}))
+
+
+## 這一格骨架的姿勢；「check」是遊戲裡這一格量到的骨頭世界角度，重現時用來確認姿勢一樣。
+func _snapshot(frame: Dictionary) -> Dictionary:
+	var record := player._visual.rig.pose_snapshot()
+	record["check"] = frame["bones"]
+	return record
 
 
 func _step(frames: Array) -> void:

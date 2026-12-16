@@ -1,29 +1,29 @@
 {
  "armor_torso": {
-  "new_texels": 1486,
+  "new_texels": 1542,
   "texels_visible_at_rest": 24,
   "files": {
    "torso.png": {
     "before": "b878babcefddc2f75a9b3e3c39b1b497fef97e756bd8bc6fb3e7a9dd44baf100",
-    "after": "06d7b865fdda3d75b735362f3dbec033dda0463320e3c675ff3d439fdc9f1842"
+    "after": "fb766969f2db3a4c4f9e66e0300ab76279c6aa3ef54623cd38a176c525818318"
    },
    "torso_n.png": {
     "before": "a932e7f7fddf9e6191f3a699cf0480226dfe7369662d52f494219dc27c88335d",
-    "after": "5fd5e0b22708067d4be213f693c67dd9c90a63b2d8531acb60154a43a749bfbc"
+    "after": "f992a619e38f2981e2d4993b9f8f87a26812517248aee512f50a607c0d496fc9"
    }
   }
  },
  "torso_dmg": {
-  "new_texels": 1486,
+  "new_texels": 1542,
   "texels_visible_at_rest": 24,
   "files": {
    "torso_dmg.png": {
     "before": "27147059fd9087a4fc63ea3d8e3c7b147ec85e098b468dc1ec12431e568e6ddd",
-    "after": "05653a0df75b39879ae3edb7419b353dc8cd5e2a0eeff532f82d7ec03a4a40c7"
+    "after": "8aca721720f27891359641abe843ed1e83fd3ce97cd4bac6cf78596055586ba4"
    },
    "torso_dmg_n.png": {
     "before": "74648fd1a7bd4e41ca8fac548a82df38271eea32328916f6bd21ecc398aff63c",
-    "after": "361d34febc48f2252dce9655957a107f183a0624c411c23535754840189e14ca"
+    "after": "f907db1ecf3a7831cdaf8241876e7a6fbd93d54b03bde4fca43281d161ef2620"
    }
   }
  },

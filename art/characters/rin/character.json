@@ -392,6 +392,18 @@
         76.0
       ],
       "note": "頸的底層（NE-222）：軀幹脖子的同一塊，掛在頭上；由 art_src/characters/rin_neck_waist_underlap/build.py 產生"
+    },
+    "jacket_sleeve_upper_far": {
+      "file": "parts/jacket_sleeve_upper_far.png",
+      "size": [
+        125,
+        233
+      ],
+      "pivot": [
+        57.72,
+        33.62
+      ],
+      "note": "jacket_sleeve_upper 的同一張，給後手用，才能只在後手被蓋住處補底層（NE-488）；art_src/characters/rin_joint_underlap/build.py"
     }
   },
   "parts": [
@@ -437,7 +449,7 @@
     },
     {
       "name": "jacket_sleeve_back_upper",
-      "texture": "jacket_sleeve_upper",
+      "texture": "jacket_sleeve_upper_far",
       "bone": "arm_back_upper",
       "z": -6,
       "tint": 1.0,

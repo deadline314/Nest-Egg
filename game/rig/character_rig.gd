@@ -493,6 +493,38 @@ func refresh_limbs() -> void:
 		mesh.refresh()
 
 
+## 這一格的姿勢：面向、每根骨頭的本地變換 [轉角, x, y, 縮放x, 縮放y]、每隻手是不是握拳。
+## 稽核用：在另一個骨架上原樣重現遊戲裡的一格（apply_pose_snapshot），不經過動畫器（NE-488）。
+func pose_snapshot() -> Dictionary:
+	var bones := {}
+	for name: StringName in _bones:
+		var b := _bones[name]
+		bones[str(name)] = [b.rotation, b.position.x, b.position.y, b.scale.x, b.scale.y]
+	var hands := {}
+	for entry in _hand_grips:
+		hands[str(entry["bone"])] = bool(entry["closed"])
+	return {"facing": facing, "bones": bones, "hands": hands}
+
+
+## 套回 pose_snapshot 的結果並重算肢體網格；認不得的骨頭或手略過（不同版本的骨架也能比）。
+func apply_pose_snapshot(snapshot: Dictionary) -> void:
+	facing = int(snapshot.get("facing", 1))
+	var bones: Dictionary = snapshot.get("bones", {})
+	for name: String in bones:
+		var b: Bone2D = _bones.get(StringName(name))
+		var v: Array = bones[name]
+		if b == null or v.size() != 5:
+			continue
+		b.rotation = float(v[0])
+		b.position = Vector2(float(v[1]), float(v[2]))
+		b.scale = Vector2(float(v[3]), float(v[4]))
+	var hands: Dictionary = snapshot.get("hands", {})
+	for entry in _hand_grips:
+		if hands.has(str(entry["bone"])):
+			_set_hand_closed(entry, bool(hands[str(entry["bone"])]))
+	refresh_limbs()
+
+
 ## 肢體網格（測試與稽核用）。
 func limb_meshes() -> Array[RigPartMesh]:
 	return _meshes
@@ -1872,13 +1904,17 @@ func _update_hand_grips(input: RigInput) -> void:
 			# 那一格會換成張開的手、握點偏移變 0，手腕跳 2 像素（NE-489）。
 			closed = closed or (second_hand_on_weapon and input.melee_second and not input.dead and (input.action == &"" or input.melee_grip))
 			closed = closed or (input.hand_grip_back and not input.dead)
-		if closed == entry["closed"]:
-			continue
-		var sprite: Sprite2D = entry["sprite"]
-		sprite.texture = entry["grip_texture"] if closed else entry["open_texture"]
-		sprite.offset = -entry["grip_pivot"] if closed else -entry["open_pivot"]
-		sprite.scale = entry["grip_scale"] if closed else entry["open_scale"]
-		entry["closed"] = closed
+		_set_hand_closed(entry, closed)
+
+
+func _set_hand_closed(entry: Dictionary, closed: bool) -> void:
+	if closed == entry["closed"]:
+		return
+	var sprite: Sprite2D = entry["sprite"]
+	sprite.texture = entry["grip_texture"] if closed else entry["open_texture"]
+	sprite.offset = -entry["grip_pivot"] if closed else -entry["open_pivot"]
+	sprite.scale = entry["grip_scale"] if closed else entry["open_scale"]
+	entry["closed"] = closed
 
 
 func _texture_glow_gain(value: Variant, tex_name: String) -> float:
