@@ -36,7 +36,9 @@ func _test_booth_poster_support() -> void:
 		var actual: Rect2 = PropPlacement.resolve(entry, prop, layout)["rect"]
 		check(ScenerySupport.check_prop(entry, prop, actual, layout, walls, entries, dirs).is_empty(), "the complete booth poster rests on the actual visible facade")
 		var old_entry := entry.duplicate()
-		old_entry["y"] = 14
+		# 舊位置的問題是海報上半截伸出牆頂到天空：放在這一欄牆頂下面 2 格（海報 66 像素高，一定伸出去），牆換高換矮都成立。
+		var top_row := int(walls.facade_top[int(entry["x"]) / BackWallGeometry.PANEL_TILES] / layout.tile_size)
+		old_entry["y"] = top_row + 2
 		var old_rect: Rect2 = PropPlacement.resolve(old_entry, prop, layout)["rect"]
 		check(ScenerySupport.check_prop(old_entry, prop, old_rect, layout, walls, entries, dirs) == "prop_wall_missing", "the reported old booth poster position extends into sky and is rejected")
 	check(found, "the real booth poster is included in the wall support regression")
