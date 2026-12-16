@@ -1492,6 +1492,42 @@
 "dur": 54.48,
 "desc": "Rain on roofs（xkeril，54.5 秒）"
 },
+"AMB-0333": {
+"pack": "fs_cc0-rain-window",
+"file": "103652_591891-hq.mp3",
+"dur": 76.83,
+"desc": "Rain_on_roofwindow_distant_traffic.mp3（palegolas，76.8 秒）"
+},
+"AMB-0334": {
+"pack": "fs_cc0-rain-window",
+"file": "243781_997601-hq.mp3",
+"dur": 65.03,
+"desc": "rain against window 2（bastipictures，65.0 秒）"
+},
+"AMB-0335": {
+"pack": "fs_cc0-rain-window",
+"file": "360756_5658680-hq.mp3",
+"dur": 59.78,
+"desc": "Rain drops against window.mp3（dnlburnett，59.8 秒）"
+},
+"AMB-0336": {
+"pack": "fs_cc0-rain-window",
+"file": "457153_5485475-hq.mp3",
+"dur": 44.33,
+"desc": "Rain on window（ckjzam，44.3 秒）"
+},
+"AMB-0337": {
+"pack": "fs_cc0-rain-window",
+"file": "648529_457982-hq.mp3",
+"dur": 173.93,
+"desc": "RAIN on glass window.wav（nicoproson，173.9 秒）"
+},
+"AMB-0338": {
+"pack": "fs_cc0-rain-window",
+"file": "81819_280284-hq.mp3",
+"dur": 49.11,
+"desc": "Silencyo_CC_Rain on Window_Reverberant room_Medium Perspective .aif（silencyo，49.1 秒）"
+},
 "ELC-0001": {
 "pack": "kenney_digital-audio",
 "file": "Audio/highDown.ogg",

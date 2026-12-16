@@ -282,6 +282,7 @@ func _update_lightning(delta: float) -> void:
 		_bolt_time += delta
 		if _bolt_time >= _bolt.duration:
 			_bolt_time = -1.0
+	WindowRain.set_level_flash(lightning_level())  # 室內的窗外跟著天空亮（BG-108）
 	_lightning_gap = maxf(0.0, _lightning_gap - delta)
 	_near_gap = maxf(0.0, _near_gap - delta)
 	var rate := effective_lightning_rate()

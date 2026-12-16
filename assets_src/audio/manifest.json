@@ -7363,6 +7363,24 @@
    "notes": "Freesound CC0 預聽 mp3（128 kbps）；雨打在鐵皮、屋瓦上的聲音（第二章攤道漲水前先響的屋頂層、室內的悶雨）"
   },
   {
+   "id": "fs_cc0-rain-window",
+   "kind": "sfx",
+   "title": "Freesound CC0：雨打在窗上",
+   "author": "Freesound 使用者（逐檔作者見 hints.json）",
+   "license": "CC0-1.0",
+   "page": "https://freesound.org/search/?q=rain+on+window&f=license%3A%22Creative+Commons+0%22",
+   "download": [
+    "https://cdn.freesound.org/previews/243/243781_997601-hq.mp3",
+    "https://cdn.freesound.org/previews/81/81819_280284-hq.mp3",
+    "https://cdn.freesound.org/previews/648/648529_457982-hq.mp3",
+    "https://cdn.freesound.org/previews/103/103652_591891-hq.mp3",
+    "https://cdn.freesound.org/previews/457/457153_5485475-hq.mp3",
+    "https://cdn.freesound.org/previews/360/360756_5658680-hq.mp3"
+   ],
+   "dir": "fs_cc0-rain-window",
+   "notes": "Freesound CC0 預聽 mp3（128 kbps）；室內聽到的雨打在玻璃窗上的聲音（天氣線 BG-108 的窗上雨聲）"
+  },
+  {
    "id": "fs_cc0-shield-break",
    "kind": "sfx",
    "title": "Freesound CC0：護盾與裝甲破碎",

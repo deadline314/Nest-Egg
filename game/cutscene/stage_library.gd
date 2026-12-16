@@ -670,7 +670,11 @@ class Stage:
 
 	## 舞台的閃電（BG-102）：level 0～1、x 是畫面上亮起的位置。只亮天空層（StageLayers 標成 sky 的層），
 	## 遠景與演員畫在它前面，變成背光的剪影；不用全畫面的白色疊層。舞台沒有天空層時什麼都不亮。
+	## 插畫裡的窗（window_rain 圖層）窗外跟著亮（BG-108）。
 	func set_lightning(level: float, x: float) -> void:
+		for layer: Node in back.get_children() + front.get_children():
+			if layer is StageLayers._WindowRain:
+				(layer as StageLayers._WindowRain).set_flash(clampf(level, 0.0, 1.0) if is_finite(level) else 0.0)
 		if not _sky_flash_checked:
 			_sky_flash_checked = true
 			_sky_flash = _create_sky_flash()
