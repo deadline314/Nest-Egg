@@ -871,13 +871,15 @@ def office_stage() -> dict:
 
 
 def office_hand_stage() -> dict:
-    """選擇看清名字時，插入從等候臺讀見的手背細節。"""
+    """選擇看清名字時，插入從等候臺讀見的手背細節。
+
+    BG-122：一張照特寫大小畫的手（qwen 管線 ch3_ye_hand_closeup），背後的會議室糊成只剩顏色與明暗；
+    字是 tools/assets/build_ye_hand_closeup.py 照旁白寫上去的，沿著手背的弧度、有筆壓與褪色。
+    袖口是葉那件深炭灰的拉鍊外套推到小臂、手腕上一圈灰色矽膠環，和同場的葉一樣。"""
     return {"camera": {"pos": [320, 180], "zoom": 1.0}, "layers": [
-        {"kind": "gradient", "top": "#19232b", "bottom": "#313a3e", "parallax": 0.0},
-        {"kind": "sprite", "path": "res://art/environment/scenes/tianqiong_corridor.webp",
-         "pos": [-64, -36.0], "scale": 0.5, "filter": "linear", "source_width": 1536, "modulate": "#55646f"},
-        {"kind": "sprite", "path": "res://art/environment/stages/ch3_ye_handwriting.png", "pos": [360, 143],
-         "scale": 2 / 3, "filter": "linear", "source_width": 900, "centered": True},
+        {"kind": "gradient", "top": "#1d2730", "bottom": "#2c353c", "parallax": 0.0},
+        {"kind": "sprite", "path": "res://art/environment/scenes/ch3_ye_hand_written.webp",
+         "pos": [-64, -58.0], "scale": 0.5, "filter": "linear", "source_width": 1536, "glow": False},
     ]}
 
 
