@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FacadeData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="1_h6sku"]
+
+[resource]
+script = ExtResource("1_h6sku")
+id = &"street_brick"
+display_name = "紅磚樓（暖黃燈，當舖後空地的鄰樓）"
+ground = PackedStringArray("res://art/environment/facades/street_brick_g0.png", "res://art/environment/facades/street_brick_g1.png", "res://art/environment/facades/street_brick_g2.png", "res://art/environment/facades/street_brick_g3.png")
+body = PackedStringArray("res://art/environment/facades/street_brick_b0.png", "res://art/environment/facades/street_brick_b1.png", "res://art/environment/facades/street_brick_b2.png")
+cap = PackedStringArray("res://art/environment/facades/street_brick_cap0.png", "res://art/environment/facades/street_brick_cap1.png")
+ground_height = 88.0
+body_height = 72.0
+cap_height = 24.0
+lights = {"street_brick_g0": Vector3(30, 42, 1)}
+light_color = Color(1, 0.72, 0.35, 1)
