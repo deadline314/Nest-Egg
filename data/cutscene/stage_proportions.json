@@ -236,6 +236,9 @@
   "anchor_phone_booth__phone_booth": {
    "kind": "phone_booth"
   },
+  "anchor_phone_booth__phone_booth_warm": {
+   "kind": "phone_booth"
+  },
   "neon_market__debt_desk": {
    "kind": "table",
    "exempt": "照關卡同一張收款折疊桌的大小（桌面約 0.35H，比一般桌矮），舞台和地圖一致；放大會和地圖對不上"

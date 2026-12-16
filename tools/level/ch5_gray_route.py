@@ -91,7 +91,10 @@ def extend(kit, prior):
     phone.stand(53, PLAZA_PORTAL)
     phone.prop("mezzanine__grating_stairs", 51, dx=11.2)
     phone.prop("anchor_phone_booth__flicker_lamp_post", 14)
-    phone.prop("anchor_phone_booth__phone_booth", 29)
+    # 那場雨延續下來的晚上（SCRIPT_CH06 5 行，BG-123）：和第一章同一條電話亭巷的雨夜光；沒有區段時是預設的亮紫天空。
+    phone.zone(0, "alley_calm")
+    # 第五章這座亭子是暖燈（SCRIPT_CH05 5.11）；第一、二章的電話亭仍是青色，所以用同一座亭子的暖燈版本。
+    phone.prop("anchor_phone_booth__phone_booth_warm", 29)
     # 電話亭亮起暖燈（SCRIPT_CH05 5.11：拿起話筒、把帳的事告訴燈時「雨沒有停，電話亭亮起暖燈」）：
     # 這一座專屬的燈，亭門玻璃後一盞壁燈，暖色；打完那通電話（ch5_ledger_broadcast_requested）才亮，之後一直亮著。
     phone.fixed_lamps({(29, 16): "bulkhead_wall"}, glow=0.5, color="#ffb468", flag="ch5_ledger_broadcast_requested")

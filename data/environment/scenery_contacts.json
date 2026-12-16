@@ -1627,6 +1627,21 @@
       1.0
     ]
   },
+  "anchor_phone_booth__phone_booth_warm": {
+    "spans": [
+      [
+        0.00524,
+        0.98953
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "anchor_phone_booth__poster_wall": {
     "spans": [
       [

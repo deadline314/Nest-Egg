@@ -447,7 +447,7 @@
 			"height": 24.0,
 			"id": "ch5_phone_alley",
 			"layout_path": "res://data/levels/ch5_phone_alley_map.json",
-			"sha256": "fdb388c185c634b734ffbd67546dc36e05655428ee453b66125a04ea3584e0ec",
+			"sha256": "7a2915a29bfbf0c6477ed3859e3fd1c1809ab7b66340554bf0bfc69e0b5987e7",
 			"tile_size": 16.0
 		},
 		{
@@ -492,7 +492,7 @@
 			"height": 24.0,
 			"id": "ch6_harbor_plaza",
 			"layout_path": "res://data/levels/ch6_harbor_plaza_map.json",
-			"sha256": "e7f120accdaeb89495dee5a1a6af55da3a7b6f3f11cff9e34049f3dd0b297409",
+			"sha256": "633a0515e17bc65e9ad80f1e459167fe7b1c3c030a41ab8609fe259fad977771",
 			"tile_size": 16.0
 		},
 		{

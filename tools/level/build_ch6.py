@@ -106,6 +106,9 @@ def plaza():
     room.prop("harbor_plaza__queue_barriers", 41)
     room.prop("harbor_plaza__plaza_screen", 51)
     room.prop("harbor_plaza__freight_lift", 62, dx=-12.55, react="ch6_approach_lift")
+    # 雨夜（SCRIPT_CH06 5、34 行，BG-123）：沒有區段時是預設的亮紫天空。和樓下電話亭巷同一場雨、同一套夜光；
+    # 廣播站那套暴雨光（broadcast_storm）壓得太暗，牆和排隊的人都看不見。
+    room.zone(0, "alley_calm")
     room.features = {"landmark": "廣場喇叭與貨梯", "loop": "貨梯上高架，出口仍可返回電話亭。"}
     return room
 
