@@ -4,7 +4,7 @@
 		"res://data/levels/ch1_booth_alley.tres": {
 			"layout": "res://data/levels/ch1_booth_alley_map.json",
 			"level_sha256": "15d774f20001087d81e2683fe63beb4473537586a8d8cb1a57d2809dc2c801f9",
-			"layout_sha256": "9d7181514a8c7c45cc1bb7a82d729ee0d40a6ca97eebaf1fcb13b99f7ec189d5",
+			"layout_sha256": "9ace19c0941be26d4b3809392c169c413fb7fbf97b9f0563b6a8761f6f2c244b",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__shutter_graffiti.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__shutter_graffiti_n.png": false,
@@ -33,6 +33,9 @@
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe_n.png": false,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe_glow.png": false,
+				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__ac_stack.png": true,
+				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__ac_stack_n.png": false,
+				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__ac_stack_glow.png": false,
 				"res://art/environment/materials/asphalt_body.png": true,
 				"res://art/environment/materials/asphalt_body_n.png": false,
 				"res://art/environment/materials/asphalt_body_glow.png": false,
@@ -697,7 +700,7 @@
 		"res://data/levels/ch1_rooftop.tres": {
 			"layout": "res://data/levels/ch1_rooftop_map.json",
 			"level_sha256": "521e1012941325a6d40bb3b7a95c00c3d7b067d629be05ef024939e34b032a9a",
-			"layout_sha256": "4078dbe65b04ae2c83bbc31042cb9dbc4a08a9fc9ab901c115f00839a887824f",
+			"layout_sha256": "7ec056b3c266052c0383865e3a3fa59f4086292c471cdc9b05adb5f3f8f35cc1",
 			"paths": {
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut_n.png": false,
