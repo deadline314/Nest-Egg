@@ -363,7 +363,7 @@ class Area:
                         continue
                     if not self.solid_below(x, y):
                         problems.append(f'{self.id}: {c!r} 在 ({x},{y}) 腳下沒有地面')
-                    elif y >= HEADROOM and any(g.at(x, y - k) == '#' for k in range(1, HEADROOM)) and c not in ('X',):
+                    elif y >= HEADROOM and any(g.at(x, y - k) == '#' for k in range(1, HEADROOM)) and c not in ('X', 'Ẋ'):
                         problems.append(f'{self.id}: {c!r} 在 ({x},{y}) 頭上沒有淨空')
         problems += self.check_encounters()
         return problems
@@ -1890,7 +1890,14 @@ def build_street():
     # 安全段的兩位街坊（故事線 ST-59）：走到第 27 欄時聊起天，人站在第 29、32 欄。
     # 字元只在第一章的街道用（第三章的 Ⓦ 是等候臺），所以不放進各章共用的 RES，在這裡才登記。
     RES.update({'Ⓕ': 'res://data/npcs/ch1_street_flyer.tres', 'Ⓦ': 'res://data/npcs/ch1_street_worker.tres'})
-    area.res_overrides = {'X': 'res://data/props/ch1_street_secret_wall.tres'}
+    # 街道的裂縫牆是自己的版本（照紫色石牆配色）：地圖字元用 Ẋ，不和保險庫的 X（ch1_secret_wall）同一個字元指兩種東西。
+    for y in range(area.grid.h):
+        for x in range(area.grid.w):
+            if area.grid.at(x, y) == 'X':
+                area.grid.put(x, y, 'Ẋ')
+                area.chars.add('Ẋ')
+    area.chars.discard('X')
+    area.res_overrides = {'Ẋ': 'res://data/props/ch1_street_secret_wall.tres'}
     area.trigger(27, 'ch1_b_street_chatter')
     area.put(29, 51, 'Ⓕ')
     area.put(32, 51, 'Ⓦ')
@@ -2102,7 +2109,7 @@ def main():
         problems += a.check()
         start = next(((x, y) for y in range(a.h) for x in range(a.w) if a.grid.at(x, y) == 'P'), None)
         goals = [(a.grid.at(x, y), (x, y)) for y in range(a.h) for x in range(a.w)
-                 if a.grid.at(x, y) in set(RES) | set(PORTALS) | {'C'} and a.grid.at(x, y) not in ('d', 'a', 'r', 's', 'v', 'W', 'X')]
+                 if a.grid.at(x, y) in set(RES) | set(PORTALS) | {'C'} and a.grid.at(x, y) not in ('d', 'a', 'r', 's', 'v', 'W', 'X', 'Ẋ')]
         problems += _v2_route_checks(a) if hasattr(a, 'legacy_layout') else reachable(a, start, goals)
     if problems:
         print('\n'.join(problems))
