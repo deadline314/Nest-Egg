@@ -32,15 +32,21 @@
   "threshold": 0.08,
   "duty": 0.3,
   "lift": 6.0,
-  "reach": 0.97,
-  "bounce": 1.0,
+  "reach": 1.0,
+  "bounce": 1.2,
   "rise": 0.6,
   "stride_exp": 1.0,
   "stride_floor": 0.4,
   "level": 1.0,
-  "bob_slow": 0.8,
+  "bob_slow": 0.5,
   "flight_from": 0.45,
-  "flight_full": 0.85
+  "flight_full": 0.85,
+  "swing_keys": {
+   "t": [0.0, 0.25, 0.45, 0.65, 0.82, 0.92, 1.0],
+   "x": [-1.0, -0.9, -0.5, -0.08, 0.62, 0.98, 1.0],
+   "lift": [0.0, 0.365, 0.41, 0.28, 0.1, 0.05, 0.0]
+  },
+  "hip_tilt": 0.2
  },
  "crouch": {
   "hip_drop": 8.0,
@@ -69,7 +75,8 @@
    "stride": 36.0,
    "duty": 0.62,
    "lift": 2.0,
-   "bob": 0.3
+   "bob": 0.3,
+   "reach": 0.97
   }
  },
  "air": {
@@ -442,15 +449,19 @@
   "hip_swing": 0.05,
   "chest_counter": 1.4,
   "chest_wobble": 0.035,
-  "wobble_phase": 0.0,
-  "head_hold": 0.9
+  "wobble_phase": 0.75,
+  "head_hold": 0.9,
+  "follow_hz": 3.5,
+  "follow_damp": 0.45,
+  "follow_gain": 0.1,
+  "head_follow": 0.0
  },
  "inertia": {
-  "gain": 0.2,
+  "gain": 0.35,
   "ref_accel": 1600.0,
   "stiffness": 90.0,
   "damping": 11.0,
-  "max": 0.3
+  "max": 0.45
  },
  "land": {
   "gain": 34.0,

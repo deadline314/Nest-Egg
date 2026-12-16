@@ -357,3 +357,11 @@ runtime原有limb_zone範圍0.05至0.6，可由來源spec經cut_layers登記到r
 - 細節與數字在 `design/12-cast-redraw/CROUCH_WALK.md`。動作資料 `crouch.walk`（`hip_drop`、`chest`、`stride`、`duty`、`lift`、`bob`）啟用低姿前進：等高參考＋每步一次的小起伏，身體高度不從腳的 IK 反推；預設空＝舊的蹲走（身體高度從腳反推，起伏 0.15 L）。
 - 量測：`rig_locomotion_report.tscn -- --crouch [--kneel]` 印蹲走起伏與起步停下的單格跳／二階差分／停下上彈；`tools/crouch_walk_probe.tscn` 用真的按鍵（站→蹲→走→停→站），可加 `--out` 拍遊戲倍率與放大的連續影格。`LocomotionSuite._test_crouch_walk` 擋退化。
 - 踩過的坑：步態一啟動就在 `_place_feet` 整個改寫身體高度，跪姿若在步態之前套用，權重還在 0.9 也被蓋掉（持槍蹲著起步一格跳 9 像素）——跪姿要在步態之後、只平移骨盆並依權重內插。停下時步態一關、身體高度改回從腳反推，會先往上彈：步態淡出期間仍用等高參考。跪姿的「最低的腳貼回地面」補償也要乘權重，不然剛混入的那一格就把正在滾動的腳整個貼回去。
+
+## 凜的跑步：後踢、前傾、胸口跟隨（NE-535，2026-12-17）
+
+- 擺動腿用關鍵曲線 `move.swing_keys`（`t` 週期進度、`x` 腳相對骨盆的前後、`lift` 抬高，都是腿長倍數）：腳跟先折到身後再帶膝往前，落地前小腿伸出去。沒寫的角色維持舊的低弧線；格式錯會報錯並退回舊弧線。`move.hip_tilt` 是跑步時骨盆前傾。
+- 胸口與槍跟著身體起伏：`torso.follow_hz`／`follow_damp`／`follow_gain`（彈簧追步伐起伏，差值換成胸以腰為軸的點頭，上限 0.12 弧度），頭反向轉回只留 `head_follow` 比例。`follow_hz` 0＝不啟用。
+- 抬腳跟的上限取「膝的真缺口為 0」的最大值（凜 `lift` 0.41，膝屈曲 124.5°；0.43 起前膝有真缺口）。用 `rig_joint_audit --poses=run` 量，不看總數只看真缺口。
+- 頭的上下起伏要小於骨盆：胸的週期起伏（`chest_wobble`）和彈簧跟隨撞在同一拍時，頭會比骨盆動得多。`wobble_phase` 錯開（凜 0.75 弧度）就降下來；錯太多（1.0 以上）後肩會開出 1 像素的缺口。
+- 量測：`tools/run_probe.tscn` → `python tools/run_probe.py <json>`（前傾、骨盆與頭的起伏、頭與槍口相對骨盆的擺動、腳跟位置、膝角、支撐腳滑動）；`tools/run_compare.tscn` 錄修前修後並排、`run_compare.py --keyposes` 出觸地、下沉、經過、騰空四張。

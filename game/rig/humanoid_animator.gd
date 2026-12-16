@@ -29,6 +29,10 @@ const DROOP_FROM := 0.35
 const WIND_RATE := 3.1
 const WIND_AMOUNT := 0.05
 const WIND_GUST_RATIO := 0.37
+## 胸跟著骨盆起伏前後點頭的上限（弧度，NE-535）。
+const FOLLOW_MAX := 0.12
+## 擺動腳跟踢到最高時腳尖朝下的角度（弧度，NE-535）：小腿接近水平時腳掌跟小腿約成一直線。
+const SWING_TOE_DOWN := 1.25
 const DEFAULT_SPRINGS: Array[Dictionary] = [
 	{"bone": "coat_1", "rest": 0.15, "gain": 0.7},
 	{"bone": "coat_2", "rest": 0.0, "gain": 0.5},
@@ -46,6 +50,10 @@ const DEFAULT_SPRINGS: Array[Dictionary] = [
 ##   foot：腳掌滾動（heel 著地腳尖翹、toe_off 蹬地腳尖壓、droop 抬腳時下垂）；
 ##   torso：骨盆擺動 hip_swing、胸反向 chest_counter、胸的起伏 chest_wobble（wobble_phase 相位）、頭保持穩定 head_hold；
 ##   inertia：慣性前傾（見 InertiaLean）；
+##   move.swing_keys（NE-535，跑步的擺動腳路徑；空＝舊的低弧線；速度比例 0.7 以上才混入，慢跑照舊）：{"t": [前擺段時間 0~1], "x": [前後位置，單位＝步幅的一半，-1＝蹬地點、1＝著地點], "lift": [離地高度，單位＝腿長]}，三組等長、t 由 0 到 1 遞增，用三次曲線內插；骨盆高度仍用原本的弧線算；
+##   move.hip_tilt：跑步時骨盆前傾（弧度，乘速度比例）；
+##   torso.follow_hz／follow_damp／follow_gain／head_follow（NE-535，follow_hz 為 0＝不啟用）：胸的位置用彈簧跟著骨盆的上下起伏
+##     （晚一點到、稍微過頭），差值（像素）乘 follow_gain（弧度／像素）變成胸以腰為軸的前後點頭（上限 0.12 弧度）；頭反向轉回，只留 head_follow 比例（0＝頭不跟著點）。槍與手臂掛在胸上一起起伏，槍口方向仍由瞄準決定；
 ## 空中與落地（NE-192，同樣預設不啟用）：
 ##   air.apex_speed／apex／takeoff：垂直速度的絕對值低於 apex_speed 時在「上升／下落」與「頂點」姿勢之間連續混合（0＝舊的二選一）、起跳後 takeoff.time 秒的蹬地伸展；
 ##   land：落地吸收——gain＝衝擊 1 時彈簧的初速、stiffness／damping、drop＝身體下沉像素、chest＝前傾、legs＝膝蓋彎曲的腿姿（用彈簧所以回彈有過衝）；
@@ -55,9 +63,11 @@ const DEFAULT_MOTION := {
 	"grounding": false,
 	"idle": {"breath_speed": 2.4, "breath_amp": 0.02, "hip_bob": 0.3, "chest": 0.0, "legs": [-0.12, 0.12, 0.2, 0.08], "sway": 0.0, "sway_speed": 1.3, "pin_feet": false, "pin_reach": 0.95, "counter": 0.0, "feet_x": []},
 	"move": {"grounding": false, "stride": 50.0, "swing": 0.8, "knee_bend": 1.2, "knee_base": 0.15, "hip_bounce": 1.4, "chest_lean": 0.12, "threshold": 0.08,
-			"duty": 0.55, "lift": 5.0, "reach": 0.985, "bounce": 0.0, "rise": 0.0, "stride_exp": 0.0, "stride_floor": 0.45, "level": 0.0, "bob_slow": 0.5, "level_from": 0.0, "flight_from": 0.7, "flight_full": 1.0},
+			"duty": 0.55, "lift": 5.0, "reach": 0.985, "bounce": 0.0, "rise": 0.0, "stride_exp": 0.0, "stride_floor": 0.45, "level": 0.0, "bob_slow": 0.5, "level_from": 0.0, "flight_from": 0.7, "flight_full": 1.0,
+			"swing_keys": {}, "hip_tilt": 0.0},
 	"foot": {"droop": 0.25, "heel": 0.0, "toe_off": 0.0},
-	"torso": {"hip_swing": 0.0, "chest_counter": 0.0, "chest_wobble": 0.0, "wobble_phase": 0.0, "head_hold": 0.0},
+	"torso": {"hip_swing": 0.0, "chest_counter": 0.0, "chest_wobble": 0.0, "wobble_phase": 0.0, "head_hold": 0.0,
+			"follow_hz": 0.0, "follow_damp": 0.0, "follow_gain": 0.0, "head_follow": 0.0},
 	"inertia": {"gain": 0.0, "ref_accel": 1600.0, "stiffness": 90.0, "damping": 11.0, "max": 0.3},
 	## squat：沒有單膝跪時（空手、近戰）的雙腳蹲姿另外指定的值，沒寫的沿用 crouch 自己的：
 	##   {"chest": 上身前傾, "hip_drop": 骨盆下降, "legs": [四個角度], "arms": [前上臂, 前前臂, 後上臂, 後前臂]（空手時手臂放在膝上的角度）}。
@@ -171,6 +181,14 @@ var _overlay: Dictionary[StringName, float] = {}
 ## 慣性前傾與面向（翻轉時重置加速度）。
 var _inertia := InertiaLean.new()
 var _lean := 0.0
+var _swing_t := PackedFloat64Array()  # move.swing_keys 載入後的曲線（空＝不啟用）
+var _swing_x := PackedFloat64Array()
+var _swing_lift := PackedFloat64Array()
+var _swing_stops := PackedByteArray()
+var _follow_y := NAN  # 胸跟著骨盆起伏的彈簧（torso.follow_*）
+var _follow_v := 0.0
+var _chest_follow := 0.0
+var _head_follow := 0.0
 var _last_facing := 0
 ## 落腳事件：某隻腳從前擺進入著地的那一格記一次（腳步聲對齊腳掌著地），擁有者用 consume_footfalls() 領走；上限避免沒人領時累積。
 const MAX_PENDING_FOOTFALLS := 4
@@ -227,6 +245,7 @@ var _global_pos: Dictionary[StringName, Vector2] = {}
 func _init(rig: CharacterRig) -> void:
 	_rig = rig
 	_motion = _load_motion(rig.skin_id)
+	_load_swing_keys(rig.skin_id)
 	_crouch_feet = ((_motion["crouch"] as Dictionary)["feet"] as Array).duplicate()
 	for bone_name in rig.bone_order():
 		_angles[bone_name] = HAND_FOLLOWS_FOREARM if bone_name in [&"hand_front", &"hand_back"] else 0.0
@@ -441,6 +460,7 @@ func update(delta: float, input: RigInput) -> void:
 	_hip_offset = _hip_offset.lerp(Vector2(target.get(&"_hip_x", 0.0), target.get(&"_hip_y", 0.0)), blend)
 
 	_update_springs(delta, local_velocity, input)
+	_update_torso_follow(delta)
 	_ground_shift = 0.0
 	_apply_body()
 	_forward_kinematics()
@@ -652,6 +672,7 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 				var bob := GaitShape.body_sag(_cycle, _gait_duty, float(move["bounce"]) * slow, float(move["rise"]) * flight * slow)
 				_gait_bob = 0.0 if is_nan(bob) else bob
 			pose[&"chest"] = float(move["chest_lean"]) * speed_ratio * signf(v.x)
+			pose[&"hip"] = float(move["hip_tilt"]) * minf(speed_ratio, 1.0) * signf(v.x)
 			pose[&"_hip_y"] = 0.0
 		else:
 			var front := sin(_phase)
@@ -714,7 +735,7 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 ## 低姿前進（NE-534，動作資料 crouch.walk）：膝蓋彎著、重心壓低但不坐到腳跟、上身略前傾、小步、腳掌貼地。
 ## 身體高度＝等高參考（腿剛好搆得到步幅的高度）＋由步態相位算出的小起伏（每步一次，最高在支撐腳經過身體下方），
 ## 不由腳的 IK 反推（反推會讓骨盆每步一頓一頓）。欄位：hip_drop 骨盆比站姿低幾像素、chest 上身前傾、stride 步長、
-## duty 踩地比例、lift 抬腳高度、bob 起伏（像素）。沒寫 walk 的角色照舊。
+## duty 踩地比例、lift 抬腳高度、bob 起伏（像素）、reach 腿最長伸到腿長的幾成（沒寫就用 move.reach）。沒寫 walk 的角色照舊。
 func _crouch_walk(delta: float, pose: Dictionary, walk: Dictionary, v: Vector2, speed_ratio: float) -> void:
 	pose[&"_hip_y"] = _finite_or(walk.get("hip_drop"), pose[&"_hip_y"])
 	pose[&"chest"] = _finite_or(walk.get("chest"), pose[&"chest"])
@@ -724,7 +745,7 @@ func _crouch_walk(delta: float, pose: Dictionary, walk: Dictionary, v: Vector2, 
 	_gait_duty = clampf(_finite_or(walk.get("duty"), 0.6), 0.3, 0.8)
 	_gait_amp = minf(stride * _gait_duty * 0.5, _leg_length * 0.75)
 	_gait_lift = maxf(0.0, _finite_or(walk.get("lift"), 2.0))
-	_gait_reach = clampf(float((_motion["move"] as Dictionary)["reach"]), 0.7, 1.0)
+	_gait_reach = clampf(_finite_or(walk.get("reach"), float((_motion["move"] as Dictionary)["reach"])), 0.7, 1.0)
 	_gait_speed_ratio = speed_ratio
 	_cycle = fposmod(_phase / TAU, 1.0)
 	_gait_level = true
@@ -885,7 +906,10 @@ func _set_legs(pose: Dictionary, front_upper: float, front_lower: float, back_up
 func _step_legs(stage_grounded: bool) -> void:
 	var offsets: Array[Vector2] = []
 	var angles: Array[float] = []
+	# 身體高度用原本的低弧線算（NE-535 的擺動腳路徑只改腳畫在哪，不改骨盆高度，跑步的起伏與懸空不變）
+	var low: Array[Vector2] = [Vector2.INF, Vector2.INF]
 	var foot: Dictionary = _motion["foot"]
+	var move_data: Dictionary = _motion["move"]
 	# 慢步減少鞋底滾動，避免過場放大後看見靴尖插進地面。
 	var stage_roll := lerpf(0.25, 1.0, smoothstep(0.25, 0.55, _gait_speed_ratio)) if stage_grounded else 1.0
 	_cycle = fposmod(_phase / TAU, 1.0)
@@ -903,8 +927,19 @@ func _step_legs(stage_grounded: bool) -> void:
 			var t := (p - _gait_duty) / (1.0 - _gait_duty)
 			x = _gait_amp_now * (-1.0 + 2.0 * smoothstep(0.0, 1.0, t))
 			lift = _gait_lift * sin(PI * t)
+			# 跑步的擺動腳（NE-535，move.swing_keys）隨速度從原本的低弧線連續混過去（沒有門檻跳變）。
+			low[i] = Vector2(x, lift)
+			var keyed_w := smoothstep(0.7, 0.95, _gait_speed_ratio) * smoothstep(0.0, 1.0, _gait_w) * float(not _swing_t.is_empty())
+			if keyed_w > 0.0:
+				x = lerpf(x, _gait_amp_now * KeyCurve.sample(_swing_t, _swing_x, _swing_stops, t), keyed_w)
+				lift = lerpf(lift, maxf(lift, _leg_length * KeyCurve.sample(_swing_t, _swing_lift, _swing_stops, t)), keyed_w)
 		offsets.append(Vector2(x, lift))
-		angles.append(GaitShape.foot_angle(p, _gait_duty, lift / maxf(0.1, _gait_lift), foot) * stage_roll)
+		var foot_abs := GaitShape.foot_angle(p, _gait_duty, minf(1.0, lift / maxf(0.1, _gait_lift)), foot) * stage_roll
+		if p >= _gait_duty and not _swing_t.is_empty():
+			# 腳跟往後踢起時腳掌跟著小腿往後下方指（腳尖朝下），不是小腿平放、靴子還站著（NE-535）。
+			var kick_toe := SWING_TOE_DOWN * clampf(lift / maxf(0.1, _leg_length * 0.45), 0.0, 1.0) * smoothstep(0.7, 0.95, _gait_speed_ratio) * smoothstep(0.0, 1.0, _gait_w)
+			foot_abs = maxf(foot_abs, kick_toe)
+		angles.append(foot_abs)
 	_stance_known = _gait_on
 	var floor_sag := GAIT_MIN_SAG if is_nan(_gait_floor) else _gait_floor
 	if _gait_level:
@@ -927,7 +962,12 @@ func _step_legs(stage_grounded: bool) -> void:
 		floor_sag *= gait
 	# 只在移動時落腳的角色，起停時骨盆也要一起淡入淡出，鞋底才不會短暫陷入地面。
 	var blend_shift := not bool(_motion["grounding"])
-	_place_feet(offsets, angles, planted, floor_sag, reach, blend_shift, _land_sag())
+	var drop_offsets: Array[Vector2] = []
+	for i in offsets.size():
+		drop_offsets.append(low[i] if low[i].is_finite() else offsets[i])
+	if _idle_pin_w > 0.0:
+		drop_offsets = offsets
+	_place_feet(offsets, angles, planted, floor_sag, reach, blend_shift, _land_sag(), drop_offsets)
 	if stage_grounded or not _crouch_feet.is_empty():
 		# Both ends of this blend use the same ground: the base pose is planted,
 		# while the gait keeps its authored airborne clearance. Angle blending
@@ -959,10 +999,10 @@ func _pin_feet() -> void:
 ## 兩隻腳用 IK 放到指定位置：offsets 是相對各自髖關節的目標（x＝前後，y＝抬離地面的高度），angles 是腳掌的絕對角度；
 ## 身體下沉量＝兩隻腳都夠得到的最小值，但不低於 floor_sag（可以是負的＝身體上升）；weight 是 IK 結果與原本關節動畫的混合（0~1），
 ## extra_sag 是額外再壓低的像素（落地吸收：腿比夠得到的距離更彎）；blend_shift 為真時身體高度也跟著 weight 從目前的高度混過去（淡入中的待機固定腳用，不然身體先到位、腿還沒到位會陷進地面）。
-func _place_feet(offsets: Array[Vector2], angles: Array[float], weight: float, floor_sag: float, reach_ratio: float, blend_shift := false, extra_sag := 0.0) -> void:
+func _place_feet(offsets: Array[Vector2], angles: Array[float], weight: float, floor_sag: float, reach_ratio: float, blend_shift := false, extra_sag := 0.0, drop_offsets: Array[Vector2] = []) -> void:
 	var reach := _leg_length * reach_ratio
 	var drop := floor_sag
-	for offset in offsets:
+	for offset in (drop_offsets if drop_offsets.size() == offsets.size() else offsets):
 		drop = maxf(drop, _leg_length - offset.y - sqrt(maxf(0.0, reach * reach - offset.x * offset.x)))
 	drop = minf(drop + extra_sag, GROUND_MAX_SHIFT)
 	_ground_shift = lerpf(_ground_shift, drop, weight) if blend_shift else drop
@@ -1232,6 +1272,46 @@ func _update_run_overlay() -> void:
 	_overlay[&"head"] = -(hip_swing + chest) * float(torso["head_hold"])
 
 
+## move.swing_keys → 三條曲線；格式不對就報錯並維持舊的低弧線（不讓跑步壞掉）。
+func _load_swing_keys(skin_id: String) -> void:
+	var keys: Variant = (_motion["move"] as Dictionary).get("swing_keys", {})
+	if typeof(keys) != TYPE_DICTIONARY or (keys as Dictionary).is_empty():
+		return
+	var t: Variant = keys.get("t")
+	var x: Variant = keys.get("x")
+	var lift: Variant = keys.get("lift")
+	var valid := t is Array and x is Array and lift is Array and (t as Array).size() >= 2 			and (x as Array).size() == (t as Array).size() and (lift as Array).size() == (t as Array).size() 			and is_zero_approx(float(t[0])) and is_equal_approx(float(t[-1]), 1.0)
+	for i in range(1, (t as Array).size() if valid else 0):
+		valid = valid and float(t[i]) > float(t[i - 1])
+	if not valid:
+		push_error("[HumanoidAnimator] %s 的 move.swing_keys 需要等長的 t／x／lift，t 由 0 遞增到 1；改用原本的擺動弧線" % skin_id)
+		return
+	_swing_t = PackedFloat64Array(t)
+	_swing_x = PackedFloat64Array(x)
+	_swing_lift = PackedFloat64Array(lift)
+	_swing_stops.resize(_swing_t.size())
+
+
+## 胸跟著骨盆的上下起伏點頭（NE-535，torso.follow_*）：目標是這一格步伐的起伏量，彈簧跟過去，晚一點到、稍微過頭，差值換成胸的轉角；
+## 只在跑步時有（乘 _run_w），停下來就回到 0。頭只留 head_follow 比例的位移（0＝頭不跟，比胸穩）。
+func _update_torso_follow(delta: float) -> void:
+	var torso: Dictionary = _motion["torso"]
+	var hz := float(torso["follow_hz"])
+	if hz <= 0.0 or delta <= 0.0:
+		return
+	# 只跟著步伐的起伏（_gait_bob），不跟整體高度的變化（起步、停下、蹲下時骨盆一次降很多，胸不能被甩開）。
+	var target := _gait_bob * _run_w
+	if is_nan(_follow_y):
+		_follow_y = target
+	var w := TAU * hz
+	var zeta := float(torso["follow_damp"]) if float(torso["follow_damp"]) > 0.0 else 0.5
+	_follow_v += delta * (w * w * (target - _follow_y) - 2.0 * zeta * w * _follow_v)
+	_follow_y += delta * _follow_v
+	_chest_follow = clampf((_follow_y - target) * float(torso["follow_gain"]) * _run_w, -FOLLOW_MAX, FOLLOW_MAX)
+	# 頭把胸的點頭轉回來，只留 head_follow 的比例：跑步時頭比胸穩（槍與肩跟著胸起伏）。
+	_head_follow = -_chest_follow * (1.0 - float(torso["head_follow"]))
+
+
 ## 記下待機站姿（站姿腿角）時兩腳的位置，「腳固定在地上」的待機就釘在這兩點。
 func _record_idle_feet() -> void:
 	var legs: Array = (_motion["idle"] as Dictionary)["legs"]
@@ -1371,6 +1451,11 @@ func _apply_body() -> void:
 	var hip := _rig.bone(&"hip")
 	if hip != null:
 		hip.position = _rig.rest(&"hip") + _hip_offset + Vector2(0.0, _ground_shift)
+	if _chest_follow != 0.0:
+		# 胸以腰為軸前後點一下（不是整塊平移：平移會把腰與頸的接縫拉開）；頭反向轉回來保持穩定。
+		_rig.bone(&"chest").rotation += _chest_follow
+		if _rig.has_bone(&"neck"):
+			_rig.bone(&"neck").rotation += _head_follow
 	for bone_name: StringName in _spring_angle.keys():
 		var bone := _rig.bone(bone_name)
 		if bone != null:
