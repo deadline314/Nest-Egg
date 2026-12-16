@@ -40,7 +40,12 @@ func zone_at(tile: int) -> EnvZone:
 func building_at(tile: int) -> FacadeBuilding:
 	for building in buildings:
 		if building != null and building.index_at(tile) >= 0:
-			return building if building.validate().is_empty() else null  # 寫錯的樓（validate 會報）不蓋，照原本的規則
+			var problems := building.validate()
+			if problems.is_empty():
+				return building
+			# 寫錯的樓不蓋，照原本的規則隨機鋪；記錯誤指出哪一區、哪一棟，不然畫面上只是悄悄變回舊的牆。
+			push_error("[EnvironmentTheme] %s：%s" % [resource_path, "；".join(problems)])
+			return null
 	return null
 
 
