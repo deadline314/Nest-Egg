@@ -67,6 +67,8 @@ STAGES = {
 # 頭髮與臉才不會和窗糊成一片（NE-251；量測：tools/ne251_wake_probe.tscn 的 washed 要低於 5%）。
 STAGE_TONE = {
     'ch1_revival_room': {'modulate': '#b4c6d4', 'glow_alpha': 0.22},
+    # 麵攤（BG-117）：立繪是起霧的淺灰，壓成天亮前的灰藍，攤車燈籠才是唯一的暖光。
+    'ch1_dawn_noodle_stall': {'modulate': '#bcc6dc', 'glow_alpha': 0.18},
 }
 # 地面線（腳底 y）與座位（座面 y；沒有就是 None）。
 FLOOR = {
@@ -78,7 +80,8 @@ FLOOR = {
 # 天氣線 BG-107 對每個舞台調的雨（當時直接改在舞台檔上，NE-500 寫回這裡）。
 RAIN_LAYER = {
     'ch1_rooftop': {'opacity': 0.45},
-    'ch1_dawn_noodle_stall': {'opacity': 0.55, 'rain': 0.3, 'color': '#56677f', 'wind': -0.1},
+    'ch1_dawn_noodle_stall': {'opacity': 0.55, 'rain': 0.3, 'color': '#56677f', 'wind': -0.1,
+                              'shelters': [{'x': [359.8, 493.1], 'top': 177.5, 'drip': 'edge'}]},  # 攤車的鐵皮棚
 }
 FURNITURE = {
     # 屋頂：水塔左邊那個電箱（頂面 y≈200、底邊 y≈232，NE-500 疊格線量）。劇本 C1-03 鷺坐在水塔邊，坐的就是它。
@@ -102,6 +105,9 @@ FURNITURE = {
 # 個別舞台的來源畫布與縮放；廚房採用無烘入壺的立繪，互動道具另層組裝。
 STAGE_ART = {
     'ch1_pawnshop_kitchen': kitchen_staging.BACKGROUND,
+    # BG-117：街、攤車、棚子、燈籠、油紙傘、板凳畫在同一張（tools/assets/build_noodle_stall_set.py）。
+    # 縮放 0.43 讓畫裡矮凳的座面高（55 像素）等於凜坐下的髖高；矮凳座面正好落在 meal_staging 的 BENCH_X、SEAT_Y。
+    'ch1_dawn_noodle_stall': dict(path='dawn_noodle_stall_set.webp', pos=[63.1, -1.0], width=1536, scale=.43),
 }
 # 吧台檯面在立繪裡是 y 178～184 的一條；東西放在中間，不放在後緣（放後緣看起來像浮在檯面後面）。
 COUNTER_Y = 181.5
@@ -186,30 +192,21 @@ def sit_y(stage_id, kind, seat_y):
 
 
 def stall_layers(scale):
-    """宵夜麵攤的立繪只有街道：麵攤、桌子與燈籠用場景專屬物件的貼圖補上。
-    每個物件的邏輯大小（w×h，世界像素，與關卡裡的道具資料一致）乘上演員的縮放就是舞台上的大小；
-    貼圖的解析度各不相同（麵攤 6 倍、其他 10 倍），所以縮放要用「邏輯寬 ÷ 貼圖寬」算，不能寫死倍率。"""
-    from PIL import Image
+    """宵夜麵攤：街、攤車、燈籠、傘、板凳都在整張畫裡（BG-117）；這裡只補會動、會被拿的東西。
+    桌子與碗筷照 meal_staging 的量測（吃麵的手勢對著碗），用拿掉塑膠凳的那份（凳子由立繪裡的木凳負責）；
+    燈籠的暖光微微晃、湯鍋冒一縷熱氣。"""
     d = 'res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__%s.png'
-    disk = os.path.join(ROOT, 'art', 'environment', 'scene_props', 'dawn_noodle_stall', 'dawn_noodle_stall__%s.png')
     floor = FLOOR['ch1_dawn_noodle_stall']
-
-    def sprite(name, x, w, h, lift=0.0):
-        with Image.open(disk % name) as texture:
-            tex_w = texture.width
-        layer = {"kind": "sprite", "path": d % name, "pos": [round(x, 1), round(floor - (h + lift) * scale, 1)],
-                 "scale": round(scale * w / tex_w, 4), "filter": "linear", "glow": True, "source_width": tex_w}
-        if lift > 0.0:
-            layer["support"] = "hang"  # 掛在別的東西上，底邊不在地面線（場景檢查依這個欄位略過落地檢查）
-        return layer
-    # 燈籠（連繩）掛在攤車頂的前緣，下緣高過頭頂（lift 是世界像素，也要乘上縮放）。
-    table = sprite('noodle_bowls_table', meal_staging.TABLE_X, meal_staging.TABLE_WIDTH, meal_staging.TABLE_HEIGHT)
-    # Bowl contacts stay in the frozen 304px source canvas after import/resize.
-    table.update(glow=False, source_width=meal_staging.TABLE_SOURCE_WIDTH,
-                 scale=round(scale * meal_staging.TABLE_WIDTH / meal_staging.TABLE_SOURCE_WIDTH, 4))
-    table.update(id="noodle_table", states={"eaten": {"path": "res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_table_empty.png"}})
-    return [sprite('ali_noodle_cart', 395, 58.1, 66.0), table,
-            sprite('hanging_lantern', 405, 16.9, 33.0, 30.0)] + meal_staging.layers(floor, scale)
+    table = {"kind": "sprite", "id": "noodle_table", "path": d % 'noodle_bowls_table_stage',
+             "pos": [meal_staging.TABLE_X, round(floor - meal_staging.TABLE_HEIGHT * scale, 1)],
+             "scale": round(scale * meal_staging.TABLE_WIDTH / meal_staging.TABLE_SOURCE_WIDTH, 4),
+             "filter": "linear", "glow": False, "source_width": meal_staging.TABLE_SOURCE_WIDTH,
+             # Bowl contacts stay in the frozen 304px source canvas after import/resize.
+             "states": {"eaten": {"path": d % 'noodle_table_empty_stage'}}}
+    lantern = {"kind": "glow", "id": "stall_lantern_light", "pos": [370.5, 203.7], "radius": 24, "color": "#ffb070",
+               "intensity": 0.55, "alpha": 0.3, "additive": True, "flicker": 0.2}
+    steam = {"kind": "steam", "id": "stall_pot_steam", "pos": [413.5, 233.0], "size": [14, 34], "strength": 0.6}
+    return [table, lantern, steam] + meal_staging.layers(floor, scale)
 
 
 def write_stage(stage_id, scene, top, bottom, rain, glow, extra):
@@ -255,13 +252,10 @@ def write_stage(stage_id, scene, top, bottom, rain, glow, extra):
     if extra == 'stall':
         scale = SCALE[stage_id]['rin']
         layers.extend(stall_layers(scale))
-        # 麵攤旁的小板凳：座面在骨盆下方（坐姿的髖高決定它的高度）。
+        # 麵攤旁的矮凳畫在立繪裡；座面在骨盆下方（坐姿的髖高決定它的高度），這裡只登記坐的位置。
         seat = meal_staging.SEAT_Y
         bx = meal_staging.BENCH_X
         furniture.append({"id": "stool", "kind": "seat", "rect": [bx, round(seat, 1), meal_staging.BENCH_WIDTH, round(FLOOR[stage_id] - seat, 1)], "plane": "actor"})
-        layers.append({"kind": "poly", "points": [[bx, seat], [bx + 30, seat], [bx + 30, seat + 3], [bx, seat + 3]], "color": "#6a4a30", "parallax": 1.0})
-        layers.append({"kind": "poly", "points": [[bx + 4, seat + 3], [bx + 7, seat + 3], [bx + 7, FLOOR[stage_id]], [bx + 4, FLOOR[stage_id]]], "color": "#4a3320", "parallax": 1.0})
-        layers.append({"kind": "poly", "points": [[bx + 23, seat + 3], [bx + 26, seat + 3], [bx + 26, FLOOR[stage_id]], [bx + 23, FLOOR[stage_id]]], "color": "#4a3320", "parallax": 1.0})
     if rain:
         layers.append({"kind": "rain", "depth": "front", **RAIN_LAYER.get(stage_id, {'opacity': 0.35})})
     layers.append({"kind": "motes", "count": 24, "color": "#cfe0ff", "opacity": 0.3, "area": [0, 30, 640, 280], "drift": [2, -3], "size": 1.1, "seed": 7})

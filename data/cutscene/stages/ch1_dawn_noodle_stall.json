@@ -16,14 +16,15 @@
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scenes/dawn_noodle_stall.webp",
+   "path": "res://art/environment/scenes/dawn_noodle_stall_set.webp",
    "pos": [
-    -64,
-    -36.0
+    63.1,
+    -1.0
    ],
-   "scale": 0.5,
+   "scale": 0.43,
    "filter": "linear",
-   "source_width": 1536
+   "source_width": 1536,
+   "modulate": "#bcc6dc"
   },
   {
    "kind": "glow",
@@ -35,25 +36,14 @@
    "color": "#cfe0ff",
    "intensity": 0.7,
    "additive": true,
-   "alpha": 0.35,
+   "alpha": 0.18,
    "pulse": 0.06,
    "pulse_depth": 0.2
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__ali_noodle_cart.png",
-   "pos": [
-    395,
-    187.8
-   ],
-   "scale": 0.283,
-   "filter": "linear",
-   "glow": true,
-   "source_width": 349
-  },
-  {
-   "kind": "sprite",
-   "path": "res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_bowls_table.png",
+   "id": "noodle_table",
+   "path": "res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_bowls_table_stage.png",
    "pos": [
     330,
     243.0
@@ -62,25 +52,38 @@
    "filter": "linear",
    "glow": false,
    "source_width": 304,
-   "id": "noodle_table",
    "states": {
     "eaten": {
-     "path": "res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_table_empty.png"
+     "path": "res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_table_empty_stage.png"
     }
    }
   },
   {
-   "kind": "sprite",
-   "path": "res://art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__hanging_lantern.png",
+   "kind": "glow",
+   "id": "stall_lantern_light",
    "pos": [
-    405,
-    192.9
+    370.5,
+    203.7
    ],
-   "scale": 0.17,
-   "filter": "linear",
-   "glow": true,
-   "source_width": 169,
-   "support": "hang"
+   "radius": 24,
+   "color": "#ffb070",
+   "intensity": 0.55,
+   "alpha": 0.3,
+   "additive": true,
+   "flicker": 0.2
+  },
+  {
+   "kind": "steam",
+   "id": "stall_pot_steam",
+   "pos": [
+    413.5,
+    233.0
+   ],
+   "size": [
+    14,
+    34
+   ],
+   "strength": 0.6
   },
   {
    "kind": "sprite",
@@ -133,81 +136,22 @@
    "visible": false
   },
   {
-   "kind": "poly",
-   "points": [
-    [
-     307,
-     276.4
-    ],
-    [
-     337,
-     276.4
-    ],
-    [
-     337,
-     279.4
-    ],
-    [
-     307,
-     279.4
-    ]
-   ],
-   "color": "#6a4a30",
-   "parallax": 1.0
-  },
-  {
-   "kind": "poly",
-   "points": [
-    [
-     311,
-     279.4
-    ],
-    [
-     314,
-     279.4
-    ],
-    [
-     314,
-     300
-    ],
-    [
-     311,
-     300
-    ]
-   ],
-   "color": "#4a3320",
-   "parallax": 1.0
-  },
-  {
-   "kind": "poly",
-   "points": [
-    [
-     330,
-     279.4
-    ],
-    [
-     333,
-     279.4
-    ],
-    [
-     333,
-     300
-    ],
-    [
-     330,
-     300
-    ]
-   ],
-   "color": "#4a3320",
-   "parallax": 1.0
-  },
-  {
    "kind": "rain",
    "depth": "front",
    "opacity": 0.55,
    "rain": 0.3,
    "color": "#56677f",
-   "wind": -0.1
+   "wind": -0.1,
+   "shelters": [
+    {
+     "x": [
+      359.8,
+      493.1
+     ],
+     "top": 177.5,
+     "drip": "edge"
+    }
+   ]
   },
   {
    "kind": "motes",
