@@ -1896,7 +1896,7 @@
   },
   "step_metal": {
    "category": "foley",
-   "volume_db": 0.0,
+   "volume_db": -3.2,
    "variants": [
     {
      "pack": "clips_sfx",
@@ -1910,7 +1910,7 @@
   },
   "step_concrete": {
    "category": "foley",
-   "volume_db": 0.0,
+   "volume_db": 2.3,
    "variants": [
     {
      "pack": "oga_sound-effects-pack",
@@ -1926,11 +1926,12 @@
   },
   "step_wet": {
    "category": "foley",
-   "volume_db": 0.0,
+   "volume_db": -1.3,
    "variants": [
     {
      "pack": "oga_fantozzis-footsteps-grasssand-stone",
-     "file": "Fantozzi-footsteps/ogg/Fantozzi-StoneR1.ogg"
+     "file": "Fantozzi-footsteps/ogg/Fantozzi-StoneR1.ogg",
+     "gain_db": -3.0
     },
     {
      "pack": "oga_fantozzis-footsteps-grasssand-stone",
@@ -1940,7 +1941,7 @@
   },
   "land_metal": {
    "category": "impact",
-   "volume_db": -4.0,
+   "volume_db": -8.9,
    "variants": [
     {
      "pack": "oga_75-cc0-breaking-falling-hit-sfx",
@@ -1950,7 +1951,7 @@
   },
   "land_concrete": {
    "category": "impact",
-   "volume_db": -4.0,
+   "volume_db": 1.6,
    "variants": [
     {
      "pack": "oga_75-cc0-breaking-falling-hit-sfx",
@@ -1960,7 +1961,7 @@
   },
   "land_wet": {
    "category": "impact",
-   "volume_db": -4.0,
+   "volume_db": -0.8,
    "variants": [
     {
      "pack": "oga_fantozzis-footsteps-grasssand-stone",
@@ -1970,7 +1971,7 @@
   },
   "land": {
    "category": "impact",
-   "volume_db": -4.0,
+   "volume_db": -4.7,
    "variants": [
     {
      "pack": "oga_fantozzis-footsteps-grasssand-stone",
@@ -2699,15 +2700,17 @@
     {
      "pack": "clips_sfx",
      "file": "MOV-0505.wav",
-     "max_len": 0.45
+     "max_len": 0.45,
+     "gain_db": -4.1
     },
     {
      "pack": "clips_sfx",
      "file": "MOV-0506.wav",
-     "max_len": 0.45
+     "max_len": 0.45,
+     "gain_db": -0.8
     }
    ],
-   "volume_db": 0.0
+   "volume_db": 2.3
   },
   "step_dirt": {
    "category": "foley",
@@ -2715,12 +2718,14 @@
     {
      "pack": "clips_sfx",
      "file": "MOV-0507.wav",
-     "max_len": 0.45
+     "max_len": 0.45,
+     "gain_db": -5.1
     },
     {
      "pack": "clips_sfx",
      "file": "MOV-0508.wav",
-     "max_len": 0.45
+     "max_len": 0.45,
+     "gain_db": -5.7
     },
     {
      "pack": "clips_sfx",
@@ -2728,7 +2733,7 @@
      "max_len": 0.45
     }
    ],
-   "volume_db": 0.0
+   "volume_db": 0.7
   },
   "land_wood": {
    "category": "impact",
@@ -2736,7 +2741,8 @@
     {
      "pack": "fs_cc0-steps-land",
      "file": "422869_6613468-hq.mp3",
-     "max_len": 0.6
+     "max_len": 0.6,
+     "gain_db": -4.5
     },
     {
      "pack": "fs_cc0-steps-land",
@@ -2744,7 +2750,7 @@
      "max_len": 0.6
     }
    ],
-   "volume_db": -4.0
+   "volume_db": -2.4
   },
   "land_dirt": {
    "category": "impact",
@@ -2755,7 +2761,7 @@
      "max_len": 0.6
     }
    ],
-   "volume_db": -4.0
+   "volume_db": -2.9
   },
   "ch2_radio_static": {
    "category": "foley",
