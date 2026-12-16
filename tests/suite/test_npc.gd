@@ -127,7 +127,8 @@ func _test_cinematic_framing() -> void:
 	check(Story.framing.scope_count() == 1, "PERSON dialogue owns one formal framing scope")
 	check(not npc._prompt.visible and not npc._prompt.reach_check.call(), "active NPC dialogue hides repeat-interact prompt synchronously")
 	var safe := Story.framing.safe_rect()
-	check(Story._layer._portrait.get_rect().position.y >= safe.position.y and Story._layer._text.get_rect().end.y <= safe.end.y, "portrait and subtitles lie within actual safe rect")
+	# 對話框落在下方黑邊上（黑邊上下對稱）：頭像在畫面安全區上緣以下，字幕不超出畫面底。
+	check(Story._layer._portrait.get_rect().position.y >= safe.position.y and Story._layer._text.get_rect().end.y <= safe.end.y + safe.position.y, "portrait and subtitles sit in the dialogue box on the bottom bar")
 	Story.reset_active_presentation()
 	await frames(2)
 	check(not GameplayLock.is_locked() and Story.framing.scope_count() == 0, "interruption restores gameplay and all framing scopes")

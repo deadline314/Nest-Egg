@@ -99,7 +99,10 @@ static func _dialogue(suite: TestSuite) -> void:
 		var safe := CinematicFraming.rect_for(size)
 		layer._layout_cinematic(safe)
 		await suite.frames(2)
-		suite.check(safe.encloses(layer._dialogue_panel.get_rect()) and safe.encloses(layer._text.get_rect()), "dialogue and full body stay in true 21:9 safe rect: %s" % size)
+		var view := Rect2(Vector2.ZERO, size)
+		var panel := layer._dialogue_panel.get_rect()
+		suite.check(view.encloses(panel) and panel.end.y >= view.end.y - 8.0 and panel.position.x >= safe.position.x and panel.end.x <= safe.end.x
+				and panel.encloses(layer._text.get_rect()), "dialogue sits on the bottom bar, inside the screen, with the full body in the box: %s" % size)
 		suite.check(layer._text.get_combined_minimum_size().y <= layer._text.size.y + 0.01 and not layer._text.get_rect().intersects(layer._continue.get_rect()), "120%% body fits without clipping or sharing continue prompt space: %s" % size)
 	var full := layer._text.text
 	var original_lines := lines.duplicate(true)

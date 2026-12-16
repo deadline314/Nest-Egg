@@ -63,6 +63,10 @@ func _ready() -> void:
 	_title_bar.corner_detail = 1
 	_title_bar.content_margin_left = 8.0
 	_title_bar.content_margin_right = 10.0
+	# 上下留內距、字置中：粗體字頂不貼到標題帶上緣。
+	_title_bar.content_margin_top = 2.0
+	_title_bar.content_margin_bottom = 2.0
+	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_title.add_theme_stylebox_override(&"normal", _title_bar)
 	# 粗體的日文字形比中文高一點；標題帶固定高度，各語言版面一樣高、換語言不跳動。
 	_title.custom_minimum_size.y = TITLE_HEIGHT
@@ -125,7 +129,7 @@ func _ready() -> void:
 
 const CUT := 10.0
 ## 標題帶的高度（各語言一致）。
-const TITLE_HEIGHT := 15.0
+const TITLE_HEIGHT := 19.0
 
 
 func _draw() -> void:

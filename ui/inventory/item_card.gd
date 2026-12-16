@@ -180,10 +180,11 @@ func _draw_badge(right_top: Vector2, text: String, color: Color) -> void:
 	var font := UiKit.font()
 	var size_px := UiKit.scaled_size(9)
 	var text_size := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px)
-	var box := Rect2(right_top - Vector2(text_size.x + 8.0, 0.0), Vector2(text_size.x + 8.0, text_size.y + 3.0))
+	# 中文字形比字型的上下緣算出來的大：標籤高度用字級加內距，字用視覺中心置中，筆畫不貼到下緣。
+	var box := Rect2(right_top - Vector2(text_size.x + 8.0, 0.0), Vector2(text_size.x + 8.0, size_px + 6.0))
 	var cut := 3.0
 	draw_colored_polygon(PackedVector2Array([box.position, Vector2(box.end.x, box.position.y), Vector2(box.end.x, box.end.y - cut), Vector2(box.end.x - cut, box.end.y), Vector2(box.position.x, box.end.y)]), color)
-	draw_string(font, Vector2(box.position.x + 4.0, box.position.y + 1.5 + font.get_ascent(size_px)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, UiStyle.color(&"panel"))
+	draw_string(font, Vector2(box.position.x + 4.0, box.get_center().y + size_px * 0.38), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, UiStyle.color(&"panel"))
 
 
 func _icon_size() -> Vector2:

@@ -36,8 +36,7 @@ func _entry_for_slot(loadout: Loadout, slot: int) -> InventoryEntry:
 	entry.card_icon_scale = 1
 	entry.detail_icon_scale = 2
 	if weapon == null:
-		entry.title = Labels.get_text(&"weapon_slot_empty") % (slot + 1)
-		entry.subtitle = Labels.get_text(&"weapon_slot_prompt")
+		# 空欄位只留編號（卡片左邊）；說明放在 Hover 一句話。
 		entry.accent = Palette.UI_MUTED
 		entry.dimmed = true
 		entry.hint = Labels.get_text(&"weapon_slot_help") % Loadout.slot_limit()
@@ -60,10 +59,12 @@ func _entry_for_slot(loadout: Loadout, slot: int) -> InventoryEntry:
 	entry.detail_stats = _stats(loadout, slot, weapon)
 	entry.detail_body = weapon.description_for(Story.language)
 	entry.hint = entry.detail_body
-	entry.action_label = Labels.get_text(&"weapon_active" if is_active else &"weapon_equip")
+	# 拿在手上的武器只由清單上的「手上」標籤表示；沒有可做的動作就不顯示按鈕。
+	if is_active:
+		return entry
+	entry.action_label = Labels.get_text(&"weapon_equip")
 	entry.action_enabled = loadout.can_select(slot)
-	var hint := &"weapon_active_help" if is_active else (&"weapon_equip_help" if entry.action_enabled else &"weapon_ammo_missing_help")
-	entry.action_hint = Labels.get_text(hint)
+	entry.action_hint = Labels.get_text(&"weapon_equip_help" if entry.action_enabled else &"weapon_ammo_missing_help")
 	return entry
 
 

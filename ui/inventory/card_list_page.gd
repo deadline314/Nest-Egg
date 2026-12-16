@@ -102,7 +102,23 @@ func current_hint() -> String:
 	if _selected >= _entries.size():
 		return ""
 	var entry := _entries[_selected]
-	return entry.action_hint if not entry.action_enabled and not entry.action_hint.is_empty() else entry.hint
+	var text := entry.action_hint if not entry.action_enabled and not entry.action_hint.is_empty() else entry.hint
+	# 右欄已經寫了的句子，底部不再寫一次（同一件資訊只出現一次）。
+	return "" if _shown_in_detail(entry, text) else text
+
+
+static func _shown_in_detail(entry: InventoryEntry, text: String) -> bool:
+	var key := _squash(text)
+	if key.is_empty() or key == _squash(entry.detail_body):
+		return true
+	for line in entry.detail_stats:
+		if key == _squash(line):
+			return true
+	return false
+
+
+static func _squash(text: String) -> String:
+	return text.replace(" ", "").replace("\u3000", "").replace("\t", "").strip_edges()
 
 
 func _select(index: int) -> void:

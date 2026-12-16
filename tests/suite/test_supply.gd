@@ -245,7 +245,9 @@ func _test_shop() -> void:
 	page.refresh()
 	check(page.current_hint() == entries[0].action_hint, "a full item announces the carry limit when selected")
 	page.navigate(Vector2i.DOWN)
-	check(page.current_hint() == entries[1].hint, "an available item keeps its effect in the selection hint")
+	# 效果已經寫在右欄時，底部不再重複（同一件資訊只出現一次）。
+	check(page.current_hint() == entries[1].hint or (page.current_hint().is_empty() and CardListPage._shown_in_detail(entries[1], entries[1].hint)),
+		"an available item's effect is shown once, in the detail or the selection hint")
 	check(not page._activate_entry(99) and not page._activate_entry(-1), "out-of-range purchases are ignored")
 	# 離開：背包鍵關閉，遊戲繼續。
 	await runner._press_action(&"inventory")
