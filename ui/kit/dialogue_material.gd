@@ -25,7 +25,7 @@ static func portrait_backing() -> ChamferBox:
 static func nameplate(speaker_color: Color) -> ChamferBox:
 	var box := ChamferBox.make(speaker_color, Color.TRANSPARENT, 6, 0)
 	box.corners = ChamferBox.Corner.TR
-	box.margins(6, 0, 12, 0)
+	box.margins(6, 2, 12, 2)  # 上下留內距：字頂不貼到名牌上緣
 	return box
 
 

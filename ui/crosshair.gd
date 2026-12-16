@@ -26,6 +26,10 @@ var _screen_point := Vector2.ZERO
 var _bloom := 0.0
 
 
+## 選項面板開關時用這個群組通知準星重新判斷可見性。
+const GROUP := &"crosshair"
+
+
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -54,6 +58,7 @@ func _on_dry_fired() -> void:
 
 
 func _enter_tree() -> void:
+	add_to_group(GROUP)
 	EventBus.player_spawned.connect(_bind_player)
 	_bind_player(get_tree().get_first_node_in_group(&"player") as Player)
 
@@ -85,13 +90,14 @@ func _bind_player(player: Player) -> void:
 	_refresh_visibility()
 
 
-## 對話開始會同步暫停世界，因此可見性由事件同步更新。
+## 對話開始會同步暫停世界，因此可見性由事件同步更新；選項面板開著時也藏起來（準星不壓在選項上）。
 func _refresh_visibility() -> void:
 	if not is_inside_tree():
 		hide()
 		return
 	var player := _player()
-	visible = player != null and player.is_inside_tree() and not player.is_dead() and not player.is_noncombat_room() and (player.interaction == null or not player.interaction.active)
+	visible = player != null and player.is_inside_tree() and not player.is_dead() and not player.is_noncombat_room() and (player.interaction == null or not player.interaction.active) \
+		and get_tree().get_first_node_in_group(CutsceneChoicePanel.GROUP) == null
 
 
 func _process(delta: float) -> void:

@@ -486,7 +486,8 @@ func _layout_cinematic(rect: Rect2) -> void:
 	_laying_out = true
 	# 88px 舞台保留區不變。閱讀物件不浪費空頭像欄；大字仍用完整可換行寬度。
 	var height := minf(88.0, rect.size.y * 0.36)
-	var top := rect.end.y - height - 6.0
+	# 對話框落在下方黑邊上（黑邊上下對稱，高度＝安全區上緣），不壓住演員的腳；沒有黑邊時就是畫面底部。
+	var top := rect.end.y + rect.position.y - height - 6.0
 	_dialogue_panel.position = Vector2(rect.position.x + 16, top)
 	_dialogue_panel.size = Vector2(maxf(0, rect.size.x - 32), height)
 	_skip.set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -500,7 +501,8 @@ func _layout_cinematic(rect: Rect2) -> void:
 	var width := maxf(0, rect.end.x - left - 32)
 	_name.position = Vector2(left, top + 7)
 	var plate_w := _name.get_theme_font(&"font").get_string_size(_name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _name.get_theme_font_size(&"font_size")).x + 22.0
-	_name.size = Vector2(minf(maxf(0, width - 128), plate_w), 18)
+	_name.size = Vector2(minf(maxf(0, width - 128), plate_w), 20)
+	_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_name.clip_text = true
 	_portrait_plate.visible = _portrait.visible
 	_portrait_plate.position = _portrait.position - Vector2(2, 2)

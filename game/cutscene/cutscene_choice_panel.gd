@@ -33,6 +33,9 @@ var _note_width := 0.0
 
 func _init(prompt: String, language: String) -> void:
 	add_to_group(GROUP)
+	# 選項開著時準星藏起來；關掉時（離開樹之後）再讓準星重新判斷。
+	tree_entered.connect(_refresh_crosshair)
+	tree_exited.connect(_refresh_crosshair)
 	# 選擇框（NE-512）：大的斜切角、左緣金色重點邊（要做決定＝目標色）、四角角標。
 	var plate := UiTheme.surface(UiStyle.color(&"objective"), Color(UiStyle.color(&"panel"), 1.0), 10)
 	plate.margins(PANEL_PADDING.x * 0.5, PANEL_PADDING.y * 0.5, PANEL_PADDING.x * 0.5, PANEL_PADDING.y * 0.5)
@@ -190,3 +193,10 @@ static func _row_style(fill: Color, line: Color, focused := false) -> StyleBoxFl
 	style.content_margin_top = 4
 	style.content_margin_bottom = 4
 	return style
+
+
+func _refresh_crosshair() -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree != null:
+		# 延後到這一格結束：面板被釋放時也照樣通知。
+		tree.call_group_flags(SceneTree.GROUP_CALL_DEFERRED, Crosshair.GROUP, &"_refresh_visibility")
