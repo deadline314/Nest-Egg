@@ -15,92 +15,136 @@
    "parallax": 0.0
   },
   {
-   "kind": "rect",
-   "rect": [
+   "kind": "sprite",
+   "path": "res://art/environment/scenes/lamp_control_room.webp",
+   "pos": [
     0,
-    16,
-    640,
-    15
+    0
    ],
-   "color": "#172436"
+   "scale": 0.4166666666666667,
+   "source_width": 1536,
+   "filter": "linear",
+   "glow": false
   },
   {
-   "kind": "rect",
-   "rect": [
-    0,
-    31,
-    640,
-    2
+   "kind": "glow",
+   "pos": [
+    219,
+    90
    ],
-   "color": "#32445c"
+   "radius": 260,
+   "color": "#2f8fb0",
+   "intensity": 0.32,
+   "stretch": [
+    1.4,
+    0.8
+   ]
   },
   {
-   "kind": "rect",
-   "rect": [
-    0,
-    304,
-    640,
-    72
+   "kind": "glow",
+   "pos": [
+    220.0,
+    152.5
    ],
-   "color": "#111d2a"
+   "radius": 150,
+   "color": "#ff3434",
+   "intensity": 0.22,
+   "pulse": 0.8,
+   "pulse_depth": 0.5
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scene_props/control_room/control_room__monitor_wall.png",
+   "path": "res://art/environment/scene_props/control_room/control_room__monitor_wall_stage.png",
    "pos": [
-    50,
-    29
+    60,
+    50
    ],
-   "scale": 0.54,
+   "scale": 0.5,
    "filter": "linear",
    "source_width": 637,
    "glow": false,
    "id": "noisy_display",
-   "modulate": "#6f607c"
+   "modulate": "#7d8794",
+   "lighting": "baked"
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scene_props/control_room/control_room__monitor_wall.png",
+   "path": "res://art/environment/scene_props/control_room/control_room__monitor_wall_stage.png",
    "pos": [
-    50,
-    29
+    60,
+    50
    ],
-   "scale": 0.54,
+   "scale": 0.5,
    "filter": "linear",
    "source_width": 637,
    "glow": false,
    "id": "clear_display",
-   "modulate": "#b7d4df",
-   "visible": false
+   "modulate": "#9db6c2",
+   "visible": false,
+   "lighting": "baked"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/control_room/control_room__monitor_wall_stage.png",
+   "pos": [
+    176.5,
+    121.5
+   ],
+   "scale": 0.5,
+   "filter": "linear",
+   "source_width": 637,
+   "glow": false,
+   "region": [
+    233,
+    143,
+    175,
+    122
+   ],
+   "modulate": "#d2c4c4",
+   "lighting": "baked"
+  },
+  {
+   "kind": "glow",
+   "pos": [
+    220.0,
+    152.5
+   ],
+   "radius": 58,
+   "color": "#ff3030",
+   "intensity": 0.2,
+   "pulse": 0.8,
+   "pulse_depth": 0.6
   },
   {
    "kind": "sprite",
    "path": "res://art/environment/scene_props/control_room/control_room__relay_map_display.png",
    "pos": [
-    394,
-    48
+    384,
+    58
    ],
-   "scale": 0.34,
+   "scale": 0.3,
    "filter": "linear",
    "source_width": 585,
    "glow": false,
    "id": "relay_dim",
-   "modulate": "#526575"
+   "modulate": "#526575",
+   "lighting": "baked"
   },
   {
    "kind": "sprite",
    "path": "res://art/environment/scene_props/control_room/control_room__relay_map_display.png",
    "pos": [
-    394,
-    48
+    384,
+    58
    ],
-   "scale": 0.34,
+   "scale": 0.3,
    "filter": "linear",
    "source_width": 585,
    "glow": false,
    "id": "relay_active",
-   "modulate": "#bfdbe6",
-   "visible": false
+   "modulate": "#8fadbd",
+   "visible": false,
+   "lighting": "baked"
   },
   {
    "kind": "sprite",
@@ -113,20 +157,48 @@
    "filter": "linear",
    "source_width": 553,
    "glow": false,
-   "lighting": "physical"
+   "lighting": "physical",
+   "modulate": "#a9b0bc"
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scene_props/control_room/control_room__sos_panel.png",
+   "path": "res://art/environment/scene_props/control_room/control_room__sos_panel_stage.png",
    "pos": [
-    596,
-    95
+    580,
+    114
    ],
    "scale": 0.35,
    "filter": "linear",
    "source_width": 117,
    "glow": false,
-   "id": "call_alarm",
+   "id": "call_alarm"
+  },
+  {
+   "kind": "glow",
+   "id": "call_alarm_lamp",
+   "pos": [
+    601.0,
+    135.0
+   ],
+   "radius": 18,
+   "color": "#ff3b30",
+   "intensity": 1.1,
+   "pulse": 1.1,
+   "pulse_depth": 1.0,
+   "visible": false
+  },
+  {
+   "kind": "glow",
+   "id": "call_alarm_ready",
+   "pos": [
+    601.35,
+    163.0
+   ],
+   "radius": 10,
+   "color": "#3ddc84",
+   "intensity": 0.7,
+   "pulse": 0.0,
+   "pulse_depth": 1.0,
    "visible": false
   }
  ]
