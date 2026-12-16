@@ -10,8 +10,11 @@ const FULL := "full"
 ## 教過一次的提示記在設定檔的這個區段（跟著玩家，不寫進存檔與故事旗標：提示不是劇情進度，也不能當成「教學完成」）。
 const TAUGHT_SECTION := "taught"
 
+## HUD 的版面（NE-512）：corners＝角落儀表（生命左上、武器右下、任務右上）；character＝舊的主角身旁讀數與左下武器欄。
+const LAYOUTS := ["corners", "character"]
 const DEFAULTS := {
 	"default_density": MINIMAL,
+	"hud_layout": "corners",
 	"densities": {
 		MINIMAL: {
 			"timer": false, "credits": "on_change", "lives": "on_change", "items": "on_change", "weapons": "on_change",
@@ -48,6 +51,14 @@ static func density() -> String:
 	return raw if raw is String and (raw == MINIMAL or raw == FULL) else String(_rules()["default_density"])
 
 
+## 測試用：強制版面（"corners"／"character"）；空字串照規則檔。只影響之後才建立的 HUD。
+static var layout_override := ""
+
+
+static func corner_layout() -> bool:
+	return (layout_override if not layout_override.is_empty() else String(_rules()["hud_layout"])) == "corners"
+
+
 static func is_minimal() -> bool:
 	return density() == MINIMAL
 
@@ -70,11 +81,27 @@ static func on_change(key: String) -> bool:
 	return value(key) == "on_change"
 
 
+const RECENT_COMBAT_MS := 4000
+static var _recent_combat_until := 0
+
+
 ## 戰鬥中：有敵人正在交戰。非戰鬥資訊（任務、信用點、看板、路人閒聊）這時候不出現。
 static func in_combat() -> bool:
 	if combat_override >= 0:
 		return combat_override == 1
 	return Music.engaged_enemies() > 0
+
+
+## HUD 用的戰鬥狀態：交戰中，或剛打中敵人／剛受傷的幾秒內（交戰判定還沒成立時，任務列與操作卡也先讓位）。
+static func hud_combat() -> bool:
+	if combat_override >= 0:
+		return combat_override == 1
+	return in_combat() or Time.get_ticks_msec() < _recent_combat_until
+
+
+## 剛打中敵人或剛受傷：之後幾秒也算交戰（敵人還沒發現主角、或剛被打倒時，engaged_enemies 會是 0）。
+static func note_combat() -> void:
+	_recent_combat_until = Time.get_ticks_msec() + RECENT_COMBAT_MS
 
 
 ## 同一件事只教一次：這位玩家看過了嗎（完整模式永遠回傳 false）。
@@ -146,6 +173,11 @@ static func _validated(source: Dictionary, origin: String) -> Dictionary:
 					out[section][key] = v
 				else:
 					push_error("[HudRules] %s %s.%s：必須是不小於 0 的數字。" % [origin, section, key])
+	var layout: Variant = source.get("hud_layout", out["hud_layout"])
+	if layout is String and LAYOUTS.has(layout):
+		out["hud_layout"] = layout
+	else:
+		push_error("[HudRules] %s hud_layout：必須是 corners 或 character。" % origin)
 	var densities: Variant = source.get("densities", {})
 	if not densities is Dictionary:
 		push_error("[HudRules] %s densities：必須是物件。" % origin)

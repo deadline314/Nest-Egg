@@ -6,13 +6,27 @@ static func panel(kind: String) -> ChamferBox:
 	var reading := kind == "object"
 	var body := Color("242429fa") if reading else UiTheme.PANEL_BODY
 	var signal_color := Color("d4ba93") if reading else Palette.CYAN
-	var box := UiTheme.surface(signal_color, body, 6)
+	# NE-512：大的斜切角、左緣重點邊整條（rail_drop）、底色往下漸深。
+	var box := UiTheme.surface(signal_color, body, 10)
+	box.rail_drop = 64.0
 	box.margins(10, 6, 10, 6)
 	return box
 
 
+## 頭像框：切角、掃描線質感、四角青色角標。
 static func portrait_backing() -> ChamferBox:
-	return UiTheme.surface(Color.TRANSPARENT, Color("1a2730"), 3).margins(2, 2, 2, 2)
+	var box := UiTheme.surface(Color.TRANSPARENT, Color("0e1a22"), 6).margins(2, 2, 2, 2)
+	box.scanlines = 0.18
+	box.bracket = Color(Palette.CYAN, 0.85)
+	return box
+
+
+## 名牌：講者顏色的實色底、深色的粗字、右上斜切（NE-512）。
+static func nameplate(speaker_color: Color) -> ChamferBox:
+	var box := ChamferBox.make(speaker_color, Color.TRANSPARENT, 6, 0)
+	box.corners = ChamferBox.Corner.TR
+	box.margins(6, 0, 12, 0)
+	return box
 
 
 ## 名牌只寫講者（閱讀時是物件名稱）；不加「交談／通訊／閱讀」字樣，種類由面板材質與顏色區分。

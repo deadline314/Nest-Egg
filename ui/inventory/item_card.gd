@@ -1,9 +1,9 @@
 class_name ItemCard
 extends Control
-## 背包清單中的一張卡片：像一張當票（右邊是撕線的鋸齒、左邊是印著編號的米白票根與打孔線），圖示、名稱、第二行、右上角斜蓋的橡皮章。
-## 拼貼版面（NE-403、NE-412）：待機時外框微微傾斜（每張方向交錯），選到時轉正、浮起往前、投影拉開並掃過一道光，之後很慢地呼吸；
-## 空欄位是淡的虛線空白票。文字與圖示永遠水平。資料更新時閃一下。動畫只在進行中（或選到後的呼吸）才會逐格重繪，看不到時停止。
-## 點擊範圍跟著畫面上的當票形狀。「減少動態」時直接到位、不呼吸。
+## 背包清單中的一張卡片（NE-512，UI_SYSTEM.md）：深色斜切底（右上、左下 45 度）、左邊一格編號、圖示、名稱、第二行、右上角的狀態籤。
+## 選到時左邊的編號格變成項目顏色的實色塊（反白數字）、外框換成項目顏色，淡淡地鋪亮底色；不傾斜、不呼吸、不掃光。
+## 空欄位是很淡的外框與灰字。資料更新時閃一下。動畫只在進行中才逐格重繪，看不到時停止。
+## 點擊範圍跟著畫面上的斜切外形。「減少動態」時直接到位。
 
 signal hovered(card: ItemCard)
 signal activated(card: ItemCard)
@@ -15,16 +15,10 @@ const SHINE_TIME := 0.45
 const FLASH_TIME := 0.3
 const FILL := Color(0.05, 0.08, 0.12, 0.94)
 const FILL_SELECTED := Color(0.08, 0.15, 0.2, 0.97)
-## 待機時的傾斜（度，依序交錯）、選到時放大多少、呼吸的週期與幅度、撕線鋸齒的大小。
-const TILTS: Array[float] = [-1.4, 1.1, -0.9, 1.5, -1.2, 0.9]
-const ACTIVE_SCALE := 0.02
-const BREATH_PERIOD := 2.8
-const BREATH_SCALE := 0.008
-const TOOTH := 3.0
-const FRAME_INSET := 3.0
-## 左邊米白票根的寬度、徽章橡皮章的傾斜（度）。
+## 外框內縮、斜切大小、左邊編號格的寬度。
+const FRAME_INSET := 2.0
+const CUT := 6.0
 const STUB := 14.0
-const STAMP_TILT := -8.0
 
 var entry: InventoryEntry
 var index := 0
@@ -86,13 +80,10 @@ func _process(delta: float) -> void:
 	if not is_visible_in_tree():
 		set_process(false)
 		return
-	# 選到之後很慢地呼吸（只有這張卡在重畫；看不到或沒選到就停）。
-	var busy := selected
-	if selected:
-		_breath_time += delta
+	var busy := false
 	var target_lift := 1.0 if selected else 0.0
 	if not is_equal_approx(_lift, target_lift):
-		_lift = move_toward(_lift, target_lift, delta / 0.1)
+		_lift = move_toward(_lift, target_lift, delta / UiStyle.duration("snap"))
 		busy = true
 	if _shine >= 0.0:
 		_shine += delta / SHINE_TIME
@@ -113,9 +104,6 @@ func _animate_selection() -> void:
 		_shine = -1.0
 		queue_redraw()
 		return
-	if selected:
-		_shine = 0.0
-		_breath_time = 0.0
 	set_process(true)
 
 
@@ -124,22 +112,16 @@ func _on_visibility_changed() -> void:
 		set_process(true)
 
 
-## 現在畫面上外框的傾斜（弧度）：待機傾斜，選到轉正。
+## 舊拼貼版面的傾斜；新語言一律水平。
 func current_tilt() -> float:
-	return deg_to_rad(TILTS[index % TILTS.size()]) * (1.0 - _lift)
+	return 0.0
 
 
-## 畫面上當票外框的形狀（本地座標），繪製與點擊判斷共用。
+## 畫面上卡片外框的形狀（本地座標），繪製與點擊判斷共用。
 func frame_points() -> PackedVector2Array:
-	var lift := roundf(_lift * LIFT)
-	var rect := Rect2(Vector2(0, LIFT - lift), CARD_SIZE - Vector2(0, LIFT))
-	var breath := sin(_breath_time * TAU / BREATH_PERIOD) * BREATH_SCALE if selected and not Settings.get_reduce_ui_motion() else 0.0
-	var grow := 1.0 + ACTIVE_SCALE * _lift + breath
-	# 外框留 FRAME_INSET 的邊：放大與傾斜之後仍在卡片範圍裡（清單會裁掉超出去的部分）。
-	rect = rect.grow(-FRAME_INSET)
-	var center := rect.get_center()
-	rect = Rect2(center - rect.size * 0.5 * grow, rect.size * grow)
-	return CollageShapes.rotated(CollageShapes.ticket_polygon(rect, TOOTH), center, current_tilt())
+	var rect := Rect2(Vector2.ZERO, CARD_SIZE).grow(-FRAME_INSET)
+	return PackedVector2Array([rect.position, Vector2(rect.end.x - CUT, rect.position.y), Vector2(rect.end.x, rect.position.y + CUT),
+		rect.end, Vector2(rect.position.x + CUT, rect.end.y), Vector2(rect.position.x, rect.end.y - CUT)])
 
 
 func _has_point(point: Vector2) -> bool:
@@ -149,113 +131,59 @@ func _has_point(point: Vector2) -> bool:
 func _draw() -> void:
 	if entry == null:
 		return
-	var lift := roundf(_lift * LIFT)
 	var accent := entry.accent
 	var dim := 0.45 if entry.dimmed else 1.0
-	var border := accent if selected else Color(accent, 0.35 * dim)
-	var rect := Rect2(Vector2(0, LIFT - lift), CARD_SIZE - Vector2(0, LIFT))
+	var rect := Rect2(Vector2.ZERO, CARD_SIZE)
 	var points := frame_points()
-	if entry.dimmed:
-		# 空欄位：淡的虛線空白票（沒有實色票根）；選到時虛線換成項目顏色。
-		draw_colored_polygon(points, Color(FILL, 0.35))
-		_draw_dashed_outline(points, accent if selected else Color(Palette.UI_MUTED, 0.45))
-		_draw_stub(points, true)
-	else:
-		if _lift > 0.0:
-			# 浮起來的投影（跟著浮起的程度變深、往右下拉開）。
-			var shadow := points.duplicate()
-			for i in shadow.size():
-				shadow[i] += Vector2(2.0, 2.0) * _lift
-			draw_colored_polygon(shadow, Color(0, 0, 0, 0.5 * _lift))
-		CollageShapes.draw_shape(self, points, FILL_SELECTED if selected else FILL, border, 2.0 if selected else 1.0)
-		_draw_stub(points, false)
+	var panel := UiStyle.color(&"panel")
+	var fill := Color(panel, 0.5 if entry.dimmed else float(UiStyle.value("frame", "panel_alpha"))).lerp(Color(accent.darkened(0.7), 0.95), 0.35 * _lift)
+	var border := Color(UiStyle.color(&"line"), 0.5 if entry.dimmed else 1.0).lerp(accent, _lift)
+	CollageShapes.draw_shape(self, points, fill, border, 1.0)
+	# 左邊的編號格：選到時變成項目顏色的實色塊、數字反白。
+	var column := PackedVector2Array([points[0], points[0] + Vector2(STUB, 0), Vector2(points[0].x + STUB, rect.end.y), Vector2(points[0].x, rect.end.y)])
+	var clipped := Geometry2D.intersect_polygons(points, column)
+	var stub: PackedVector2Array = clipped[0] if not clipped.is_empty() else column
+	if _lift > 0.0:
+		draw_colored_polygon(stub, Color(accent, _lift))
+	var font := UiKit.font()
+	var number := "%02d" % (index + 1)
+	var number_size := UiKit.scaled_size(8)
+	var number_w := font.get_string_size(number, HORIZONTAL_ALIGNMENT_LEFT, -1, number_size).x
+	var number_color := (Color(UiStyle.color(&"muted"), 0.7 * dim)).lerp(panel, _lift)
+	draw_string(font, Vector2(points[0].x + (STUB - number_w) * 0.5, rect.get_center().y + number_size * 0.35), number, HORIZONTAL_ALIGNMENT_LEFT, -1, number_size, number_color)
 	var icon_origin := rect.position + Vector2(STUB + 4.0, 0) + (ICON_CELL - _icon_size()) * 0.5
 	if entry.icon != null:
 		PixelUi.texture(self, entry.icon, icon_origin.floor(), entry.card_icon_scale, Color(1, 1, 1, dim))
-	var font := UiKit.font()
 	var text_x := rect.position.x + STUB + 4.0 + ICON_CELL.x + 4.0
-	# 標題讓出右上角徽章的位置；放不下時用省略號結尾（英文名稱較長，不能壓到 NEW）。
-	var badge_right := CARD_SIZE.x - (26.0 if entry.ammo_icon != null else 8.0)
+	# 標題讓出右上角狀態籤的位置；放不下時用省略號結尾（英文名稱較長，不能壓到狀態籤）。
+	var badge_right := CARD_SIZE.x - (26.0 if entry.ammo_icon != null else 10.0)
 	var title_right := CARD_SIZE.x - 8.0
 	if not entry.badge.is_empty():
 		var badge_size := UiKit.scaled_size(9)
 		title_right = badge_right - (font.get_string_size(entry.badge, HORIZONTAL_ALIGNMENT_LEFT, -1, badge_size).x + 8.0) - 4.0
 	var title_size := UiKit.scaled_size(12)
 	draw_string(font, Vector2(text_x, rect.position.y + 19.0), fit_text(font, entry.title, title_right - text_x, title_size), HORIZONTAL_ALIGNMENT_LEFT,
-			-1, title_size, Color(accent, dim) if selected else Color(Palette.UI_TEXT, dim))
+			-1, title_size, Color(UiStyle.color(&"ink"), dim))
 	draw_string(font, Vector2(text_x, rect.position.y + 34.0), entry.subtitle, HORIZONTAL_ALIGNMENT_LEFT,
-			CARD_SIZE.x - text_x - 8.0, UiKit.scaled_size(10), Color(Palette.UI_MUTED, dim))
+			CARD_SIZE.x - text_x - 8.0, UiKit.scaled_size(10), Color(UiStyle.color(&"muted"), dim))
 	if entry.ammo_icon != null:
 		var ammo_rect := Rect2(rect.position + Vector2(CARD_SIZE.x - 22.0, CARD_SIZE.y - 26.0), AmmoIcons.CELL * 1.3)
 		draw_texture_rect(entry.ammo_icon, ammo_rect, false, Color(1, 1, 1, dim))
 	if not entry.badge.is_empty():
-		# 有彈種圖示時徽章讓到圖示左邊，兩者不重疊（放大文字時徽章會變高）。
-		_draw_stamp(rect.position + Vector2(badge_right, 6.0), entry.badge, entry.badge_color)
-	if _shine >= 0.0:
-		_draw_shine(rect)
+		_draw_badge(rect.position + Vector2(badge_right, 6.0), entry.badge, entry.badge_color)
 	if _flash > 0.0:
-		draw_rect(rect.grow(-2), Color(1, 1, 1, 0.3 * _flash))
+		draw_colored_polygon(points, Color(1, 1, 1, 0.18 * _flash))
 
 
-## 左邊的米白票根：跟著外框傾斜，右緣一條打孔線、上方一個打孔、印著編號（數字保持水平）。空欄位只畫虛線。
-func _draw_stub(points: PackedVector2Array, blank: bool) -> void:
-	var top_left := points[0]
-	var bottom_left := points[points.size() - 1]
-	var along := (points[1] - points[0]).normalized()
-	var stub := PackedVector2Array([top_left, top_left + along * STUB, bottom_left + along * STUB, bottom_left])
-	var down := bottom_left - top_left
-	var font := UiKit.font()
-	var number := "%02d" % (index + 1)
-	var size_px := UiKit.scaled_size(8)
-	var width := font.get_string_size(number, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x
-	var center := (top_left + bottom_left) * 0.5 + along * STUB * 0.5
-	if blank:
-		draw_dashed_line(top_left + along * STUB, bottom_left + along * STUB, Color(Palette.UI_MUTED, 0.35), 1.0, 2.0)
-		draw_string(font, center + Vector2(-width * 0.5, size_px * 0.9), number, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, Color(Palette.UI_MUTED, 0.7))
-		return
-	draw_colored_polygon(stub, TagButton.PAPER.lerp(Color("fbf6e8"), _lift))
-	var t := 0.12
-	while t < 0.92:
-		var from := top_left + along * STUB + down * t
-		draw_line(from, from + down * 0.05, Color(TagButton.INK, 0.5), 1.0)
-		t += 0.12
-	draw_circle(center - down * 0.22, 2.0, Color(FILL, 0.95))
-	draw_string(font, center + Vector2(-width * 0.5, size_px * 0.9), number, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, TagButton.INK)
-
-
-## 虛線外框（空欄位）。
-func _draw_dashed_outline(points: PackedVector2Array, color: Color) -> void:
-	for i in points.size():
-		draw_dashed_line(points[i], points[(i + 1) % points.size()], color, 1.0, 3.0)
-
-
-## 斜蓋的橡皮章（例如「手上」）：雙線外框、字跟著章斜；右上角對齊 right_top。
-func _draw_stamp(right_top: Vector2, text: String, color: Color) -> void:
+## 狀態籤（例如「手上」）：實色小塊、右下斜切、深色字；右上角對齊 right_top。
+func _draw_badge(right_top: Vector2, text: String, color: Color) -> void:
 	var font := UiKit.font()
 	var size_px := UiKit.scaled_size(9)
 	var text_size := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px)
-	var box := Vector2(text_size.x + 10.0, text_size.y + 4.0)
-	var center := right_top + Vector2(-box.x * 0.5, box.y * 0.5)
-	draw_set_transform(center, deg_to_rad(STAMP_TILT))
-	var rect := Rect2(-box * 0.5, box)
-	var outer := CollageShapes.tag_polygon(rect, 2.0)
-	CollageShapes.draw_shape(self, outer, Color(color, 0.14), Color(color, 0.95), 1.5)
-	CollageShapes.draw_shape(self, CollageShapes.tag_polygon(rect.grow(-2.5), 1.0), Color(0, 0, 0, 0), Color(color, 0.5), 1.0)
-	draw_string(font, Vector2(-text_size.x * 0.5, -text_size.y * 0.5 + font.get_ascent(size_px)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, color)
-	draw_set_transform_matrix(Transform2D.IDENTITY)
-
-
-## 斜向的像素光澤：每兩列一段，由左掃到右。
-func _draw_shine(rect: Rect2) -> void:
-	var sweep := lerpf(-30.0, rect.size.x + 30.0, _shine)
-	var alpha := 0.22 * sin(_shine * PI)
-	var y := 3.0
-	while y < rect.size.y - 3.0:
-		var x := clampf(sweep + y * 0.9, 4.0, rect.size.x - 4.0)
-		var x_end := clampf(sweep + y * 0.9 + 14.0, 4.0, rect.size.x - 4.0)
-		if x_end > x:
-			draw_rect(Rect2(rect.position + Vector2(x, y), Vector2(x_end - x, 2)), Color(1, 1, 1, alpha))
-		y += 2.0
+	var box := Rect2(right_top - Vector2(text_size.x + 8.0, 0.0), Vector2(text_size.x + 8.0, text_size.y + 3.0))
+	var cut := 3.0
+	draw_colored_polygon(PackedVector2Array([box.position, Vector2(box.end.x, box.position.y), Vector2(box.end.x, box.end.y - cut), Vector2(box.end.x - cut, box.end.y), Vector2(box.position.x, box.end.y)]), color)
+	draw_string(font, Vector2(box.position.x + 4.0, box.position.y + 1.5 + font.get_ascent(size_px)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, UiStyle.color(&"panel"))
 
 
 func _icon_size() -> Vector2:

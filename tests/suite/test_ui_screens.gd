@@ -364,8 +364,8 @@ func _test_pause_info() -> void:
 	GameState.deaths = 4
 	menu.open()
 	await frames(2)
-	check(menu._status_label.text.contains("第二章"), "暫停畫面顯示目前章節")
-	check(menu._status_label.text.contains("4"), "暫停畫面顯示回溯次數")
+	check(menu.status_text().contains("第二章"), "暫停畫面顯示目前章節")
+	check(menu.status_text().contains("4"), "暫停畫面顯示回溯次數")
 	check(menu._controls_label.text != "", "暫停畫面顯示操作說明")
 	menu.close()
 	menu.queue_free()
@@ -390,7 +390,7 @@ func _test_pause_language() -> void:
 	await frames(4)
 	check(menu._menu_panel._title_label.text == "Paused" and focused.text == "Map" and focused.has_focus(),
 		"English pause labels retain the original map focus")
-	check(menu._status_label.text.contains("Play time") and menu._controls_label.text.contains("Jump "),
+	check(menu.status_text().contains("Play time") and menu._controls_label.text.contains("Jump "),
 		"English pause progress and controls are localized")
 	check((focused.tooltip_text.begins_with("View ") or focused.tooltip_text.begins_with("Open ")) and
 		menu._menu_hints.text() == focused.tooltip_text, "English map focus hint follows the active device")
@@ -884,8 +884,8 @@ func _test_overwrite_prompt_language() -> void:
 	Story.language = previous_language
 
 
-## 拼貼版面（NE-403）：所有動畫 300 毫秒內完成；連續快速操作以最後一次為準、不殘留傾斜或半透明；
-## 「減少動態」直接到位；點擊範圍跟著畫面上的形狀；文字的節點不轉動；待機時只有選到的那一項在動，看不到就停。
+## 選單項目（NE-403 → NE-512 新語言）：所有動畫 300 毫秒內完成；連續快速操作以最後一次為準、不殘留半透明；
+## 不傾斜、不晃、不呼吸；「減少動態」直接到位；點擊範圍跟著畫面上的斜切形狀；待機時沒有任何項目在動。
 func _test_collage_motion() -> void:
 	var limit := 0.3
 	check(MainMenu.INTRO_DELAY + MainMenu.INTRO_STEP * 4 + TagButton.INTRO_TIME <= limit + 0.0001, "the main menu tags finish bouncing in within 300 ms")
@@ -899,20 +899,19 @@ func _test_collage_motion() -> void:
 	var tags := menu._tags
 	check(tags.size() >= 4, "the main menu builds its options as tags (%d)" % tags.size())
 	for tag in tags:
-		check(absf(rad_to_deg(tag.rotation)) <= 6.01 and is_equal_approx(tag.rotation, tag.current_tilt()) and is_equal_approx(tag.modulate.a, 1.0),
-				"%s: the option text tilts with its tag (at most 6 degrees) and is fully shown after the intro" % tag.text)
-	# NE-412：主要動作是很大的當票，其他選項是不同的實物、不同寬度，正負交替傾斜；焦點順序照清單。
+		check(is_zero_approx(tag.rotation) and is_zero_approx(tag.current_tilt()) and is_equal_approx(tag.modulate.a, 1.0),
+				"%s: the option stays level and is fully shown after the intro" % tag.text)
+	# 主要動作的項目最大，其他選項各有自己的色彩角色；焦點順序照清單。
 	var hero_area := tags[0].size.x * tags[0].size.y
 	var styles := {}
 	for i in tags.size():
 		styles[tags[i].style] = true
 		if i > 0:
 			check(hero_area >= 2.5 * tags[i].size.x * tags[i].size.y, "the main action is at least 2.5 times the area of %s" % tags[i].text)
-			check(signf(tags[i].tilt_degrees) != signf(tags[i - 1].tilt_degrees), "options alternate their tilt (%d)" % i)
 		var below := tags[mini(i + 1, tags.size() - 1)]
 		check(tags[i].get_node(tags[i].focus_neighbor_bottom) == below and tags[i].get_node(tags[i].focus_next) == below, "focus moves down the list in order (%d)" % i)
-	check(tags[0].style == &"ticket" and styles.size() == tags.size(), "each option is a different object, the main action is the ticket (%s)" % [styles.keys()])
-	check(tags[tags.size() - 1].style == &"seal", "only Quit uses the magenta seal")
+	check(tags[0].style == &"ticket" and styles.size() == tags.size(), "each option has its own role, the main action is the ticket (%s)" % [styles.keys()])
+	check(tags[tags.size() - 1].style == &"seal" and tags[tags.size() - 1].role_color() == UiStyle.color(&"danger"), "only Quit uses the danger colour")
 	# 連按：同一格裡焦點連跳三次，最後停在第四張。
 	tags[1].grab_focus()
 	tags[2].grab_focus()
@@ -920,25 +919,18 @@ func _test_collage_motion() -> void:
 	await runner.get_tree().create_timer(0.35).timeout
 	for i in tags.size():
 		var expected := 1.0 if i == 3 else 0.0
-		check(is_equal_approx(tags[i].active_amount(), expected), "after rapid moves only the last focused tag is straight (%d: %.2f)" % [i, tags[i].active_amount()])
-	check(is_zero_approx(tags[3].current_tilt()) and absf(rad_to_deg(tags[0].current_tilt()) - tags[0].tilt_degrees) < 0.01, "the focused tag stands straight and the others are back at their tilt")
-	check(tags[3].z_index > tags[0].z_index and tags[3].scale.x > 1.05, "the focused option grows and comes to the front")
-	# 待機：沒選到的吊牌沒有在跑的動畫；選到的在呼吸，畫面藏起來就停。
+		check(is_equal_approx(tags[i].active_amount(), expected), "after rapid moves only the last focused tag is filled (%d: %.2f)" % [i, tags[i].active_amount()])
+	check(tags[3].z_index > tags[0].z_index and is_equal_approx(tags[3].scale.x, 1.0), "the focused option comes to the front without growing")
+	check(tags[3].get_theme_color(&"font_focus_color") == UiStyle.color(&"panel"), "the focused option's text turns dark over the filled block")
+	# 待機：沒有任何項目在跑動畫（不呼吸）。
 	var idle_quiet := true
 	for i in tags.size():
-		if i != 3:
-			idle_quiet = idle_quiet and (tags[i]._active_tween == null or not tags[i]._active_tween.is_running()) and tags[i]._breath_tween == null
-	check(idle_quiet, "unselected tags do nothing while the menu idles")
-	check(tags[3]._breath_tween != null and tags[3]._breath_tween.is_running(), "the selected tag breathes slowly while idle")
-	menu._main_page.visible = false
-	await frames(2)
-	check(tags[3]._breath_tween == null, "breathing stops when the menu is not on screen")
-	menu._main_page.visible = true
-	await frames(2)
-	# 點擊範圍跟著吊牌的形狀：切掉的角不算，正中間算。
+		idle_quiet = idle_quiet and (tags[i]._active_tween == null or not tags[i]._active_tween.is_running()) and tags[i]._breath_tween == null
+	check(idle_quiet, "no option animates while the menu idles")
+	# 點擊範圍跟著斜切的形狀：切掉的角不算，正中間算。
 	var shape := tags[0].shape_points()
-	check(tags[0]._has_point(tags[0].size * 0.5) and not tags[0]._has_point(Vector2(1, 1)), "a tag only takes clicks inside its drawn shape")
-	check(shape.size() >= 8, "the tag outline is not a plain rectangle (%d points)" % shape.size())
+	check(tags[0]._has_point(tags[0].size * 0.5) and not tags[0]._has_point(Vector2(tags[0].size.x - 2.5, 2.5)), "a tag only takes clicks inside its drawn shape")
+	check(shape.size() >= 6, "the tag outline is chamfered, not a plain rectangle (%d points)" % shape.size())
 	menu.queue_free()
 	await frames(2)
 	# 減少動態：焦點一到就轉正，開場直接顯示。
@@ -957,7 +949,7 @@ func _test_collage_motion() -> void:
 	entry.title = "test"
 	card.setup(entry, 0)
 	await frames(2)
-	check(card._has_point(ItemCard.CARD_SIZE * 0.5) and not card._has_point(Vector2(ItemCard.CARD_SIZE.x - 1.0, 4.0)), "an item card only takes clicks inside its ticket shape")
+	check(card._has_point(ItemCard.CARD_SIZE * 0.5) and not card._has_point(Vector2(ItemCard.CARD_SIZE.x - 3.0, 3.0)), "an item card only takes clicks inside its chamfered shape")
 	check(not card.is_processing(), "an unselected item card does not redraw every frame")
 	card.queue_free()
 	Settings.set_reduce_ui_motion(previous_motion)

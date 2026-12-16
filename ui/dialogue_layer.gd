@@ -207,7 +207,9 @@ func cancel_radio() -> void:
 func _show_line() -> void:
 	var line := _cinematic_lines[_cinematic_index]
 	_name.text = DialogueMaterial.header(_dialogue_kind, _reading_title if not _reading_title.is_empty() else str(line["name"]))
-	_name.add_theme_color_override(&"font_color", line["color"])
+	# 名牌（NE-512）：講者顏色的實色底、深色粗字；寬度只包住名字。
+	_name.add_theme_stylebox_override(&"normal", DialogueMaterial.nameplate(line["color"]))
+	_name.add_theme_color_override(&"font_color", UiStyle.color(&"panel"))
 	_text.show_line(str(line["text"]))
 	_speech.say(line, &"dialogue")
 	_portrait.texture = _portrait_texture(line["portrait"])
@@ -263,7 +265,7 @@ func _next_radio() -> void:
 	if _radio_queue.is_empty():
 		_radio_active = false
 		_radio_fade = create_tween()
-		_radio_fade.tween_property(_radio_root, "modulate:a", 0.0, 0.25)
+		_radio_fade.tween_property(_radio_root, "modulate:a", 0.0, UiStyle.duration("exit"))
 		_radio_fade.tween_callback(_radio_root.set.bind("visible", false))
 		return
 	_radio_active = true
@@ -462,6 +464,7 @@ func _build_cinematic() -> void:
 	_place(_portrait, Control.PRESET_BOTTOM_LEFT, Rect2(24, -PORTRAIT_SIZE - 26.0, PORTRAIT_SIZE, PORTRAIT_SIZE))
 	_cinematic_root.add_child(_portrait)
 	_name = UiKit.label("", 12, Palette.CYAN)
+	_name.add_theme_font_override(&"font", UiStyle.heavy_font())
 	_place(_name, Control.PRESET_BOTTOM_LEFT, Rect2(92, -88, 300, 16))
 	_cinematic_root.add_child(_name)
 	_text = RevealLabel.make(12, Palette.UI_TEXT)
@@ -470,6 +473,8 @@ func _build_cinematic() -> void:
 	_cinematic_root.add_child(_text)
 	_text.minimum_size_changed.connect(func() -> void: _layout_cinematic(_safe_rect))
 	_continue = UiKit.label(_continue_hint(), UiKit.FS_BODY, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_RIGHT)
+	# 按鍵畫成和世界提示一樣的按鍵帽（框在字上，只描邊不蓋字）。
+	_continue.draw.connect(_draw_continue_key.bind(_continue))
 	_place(_continue, Control.PRESET_BOTTOM_RIGHT, Rect2(-40, -26, 20, 14))
 	_cinematic_root.add_child(_continue)
 
@@ -494,7 +499,8 @@ func _layout_cinematic(rect: Rect2) -> void:
 	var left := rect.position.x + (92.0 if _portrait.visible else 32.0)
 	var width := maxf(0, rect.end.x - left - 32)
 	_name.position = Vector2(left, top + 7)
-	_name.size = Vector2(maxf(0, width - 128), 18)
+	var plate_w := _name.get_theme_font(&"font").get_string_size(_name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _name.get_theme_font_size(&"font_size")).x + 22.0
+	_name.size = Vector2(minf(maxf(0, width - 128), plate_w), 18)
 	_name.clip_text = true
 	_portrait_plate.visible = _portrait.visible
 	_portrait_plate.position = _portrait.position - Vector2(2, 2)
@@ -651,8 +657,8 @@ func _slide_radio_in() -> void:
 	_set_radio_slide_offset(-RADIO_SLIDE)
 	_radio_root.modulate.a = 0.0
 	_radio_slide = create_tween().set_parallel(true)
-	_radio_slide.tween_method(_set_radio_slide_offset, -RADIO_SLIDE, 0.0, 0.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_radio_slide.tween_property(_radio_root, "modulate:a", 1.0, 0.15)
+	UiStyle.ease_tween(_radio_slide.tween_method(_set_radio_slide_offset, -RADIO_SLIDE, 0.0, UiStyle.duration("move")), &"out")
+	_radio_slide.tween_property(_radio_root, "modulate:a", 1.0, UiStyle.duration("enter"))
 
 
 ## 以錨點為基準放置控制項（rect 的座標相對於錨點，例如底部錨點時 y 為負值）。
@@ -677,3 +683,21 @@ func radio_hold_ratio() -> float:
 		return -1.0
 	var total := RADIO_HOLD_BASE + _radio_text.text.length() * RADIO_HOLD_PER_CHAR
 	return clampf(_radio_hold / maxf(0.01, total), 0.0, 1.0)
+
+
+## 「Enter 繼續」的 Enter 畫成按鍵帽（標籤右對齊：量出按鍵與動詞的寬度，在按鍵那段描出切角框）。
+func _draw_continue_key(label: Label) -> void:
+	var key := InputBindings.primary_label(&"ui_accept")
+	if not label.text.begins_with(key):
+		return
+	var font := label.get_theme_font(&"font")
+	var size := label.get_theme_font_size(&"font_size")
+	var total := font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	var key_w := font.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	var x := label.size.x - total - 3.0
+	var h := font.get_height(size) + 2.0
+	var y := (label.size.y - h) * 0.5
+	var cut := 3.0
+	var pts := PackedVector2Array([Vector2(x, y), Vector2(x + key_w + 5.0, y), Vector2(x + key_w + 5.0, y + h - cut), Vector2(x + key_w + 5.0 - cut, y + h), Vector2(x, y + h), Vector2(x, y)])
+	label.draw_polyline(pts, UiStyle.keycap_color("edge"), 1.0)
+

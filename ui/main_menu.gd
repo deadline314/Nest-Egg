@@ -2,10 +2,9 @@ class_name MainMenu
 extends Control
 ## 主選單的城市慢鏡、固定導覽列和難度選擇。
 ## 每個選項都有一句重點說明（游標或焦點移上去時顯示在選單下方，同時是 tooltip）。
-## 拼貼版面（NE-403、NE-412）：遊戲名壓在斜切的霓虹招牌底板上；選單群佔左邊約 45%，每個選項是一樣不同的實物
-## （主要動作是很大的米白當票、圖鑑是檔案夾標籤、設定是維修貼紙、離開是洋紅的封條膠帶），左右錯開、正負交替傾斜、互相壓住一角，
-## 選到的轉正、放大、浮到最上面（TagButton）。右邊是主角的骨架立繪站在城市前面；版本號是圓形戳章、操作提示是一條膠帶。
-## 選項與標題的字跟著斜（6 度以內），說明文字水平。開啟時底板切入、選項依序彈入；「減少動態」時直接到位。
+## 版面（NE-512，UI_SYSTEM.md）：左上是粗體遊戲名與中文副標，底下一條重點色底線；選項由上往下排成一列，
+## 主要動作（開始或繼續）最大、字大一級，其他選項一樣寬；離開用危險色。選到時色塊由左鋪滿、字反白（TagButton）。
+## 右邊是主角的骨架立繪站在城市前面；版本號是右下角一行小字。全部水平，開啟時依序淡入並往右滑一小段；「減少動態」時直接到位。
 
 signal start_requested(difficulty: DifficultyData)
 signal quit_requested
@@ -21,20 +20,16 @@ var _continue_button: Button
 const VERSION_TEXT := "DEMO 0.1"
 const CAMERA_SWAY := 56.0
 const CAMERA_PERIOD := 48.0
-const MENU_INK := Color("e9e2ce")
-## 主要動作（當票）的位置大小與傾斜；後面錯位的外文字。
-const HERO := Rect2(22, 122, 214, 58)
-const HERO_TILT := -4.0
-const HERO_GHOST := {"start": "DEPLOY", "resume": "RESUME"}
-## 其他選項依序放的位置與傾斜（度）：左右錯開、正負交替、互相壓住一角。
-const SLOTS: Array[Rect2] = [Rect2(40, 186, 134, 30), Rect2(150, 205, 118, 28), Rect2(54, 231, 110, 26), Rect2(166, 240, 104, 26)]
-const SLOT_TILTS: Array[float] = [3.5, -5.0, 4.5, -3.0]
+## 主要動作的位置大小；其他選項從 LIST_TOP 開始往下排，每列 ROW 大小、間隔 ROW_STEP（遊戲像素）。
+const HERO := Rect2(22, 116, 214, 54)
+const LIST_TOP := 178.0
+const ROW := Vector2(150, 24)
+const ROW_STEP := 28.0
 ## 右邊的主角立繪佔畫面的範圍（錨點：左、上、右、下）。
 const PORTRAIT_ANCHORS := [0.56, 0.15, 0.96, 0.98]
-## 標題：字級（遊戲像素）、底板的位置與大小、錯位副標的字級。
-const TITLE_SIZE := 50
-const TITLE_PLATE := Rect2(14, 22, 312, 92)
-const GHOST_SIZE := 30
+## 標題：字級（遊戲像素）與底線的位置大小。
+const TITLE_SIZE := 44
+const TITLE_PLATE := Rect2(22, 26, 214, 76)
 ## 開場吊牌依序彈入：第一張的延遲與每張之間的間隔（最後一張也要在 300 毫秒內停好）。
 const INTRO_DELAY := 0.03
 const INTRO_STEP := 0.02
@@ -184,28 +179,20 @@ func _build_main_page() -> void:
 	_main_page.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_ui.add_child(_main_page)
 
-	# 招牌底板 → 錯位的大副標（很淡）→ 遊戲名 → 小副標。文字一律水平，只有底板傾斜。
+	# 底線 → 遊戲名（粗窄體）→ 中文副標（重點色）。
 	_title_plate = CollagePlate.new()
 	_title_plate.position = TITLE_PLATE.position
 	_title_plate.size = TITLE_PLATE.size
 	_main_page.add_child(_title_plate)
-	var ghost := UiKit.label(_text("subtitle") if not _text("subtitle").is_empty() else "NEST EGG", GHOST_SIZE, Color(Palette.CYAN, 0.16))
-	ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ghost.position = Vector2(186, 62)
-	_main_page.add_child(ghost)
-	var title := UiKit.label("NEST EGG", TITLE_SIZE, MENU_INK)
-	title.add_theme_font_override(&"font", UiKit.special_font(&"display"))
+	var title := UiKit.label("NEST EGG", TITLE_SIZE, UiStyle.color(&"ink"))
+	title.add_theme_font_override(&"font", UiStyle.heavy_font_at(UiKit.scaled_size(TITLE_SIZE), true))
 	title.position = Vector2(30, 26)
 	_main_page.add_child(title)
-	var subtitle := UiKit.label(_text("subtitle"), UiKit.FS_BODY, Palette.CYAN)
-	subtitle.position = Vector2(36, 92)
+	var subtitle := UiKit.label(_text("subtitle"), UiKit.FS_BODY, UiStyle.color(&"accent"))
+	subtitle.position = Vector2(32, 80)
 	_main_page.add_child(subtitle)
-	# 標題的字跟著招牌底板一起斜（繞底板中心轉）。
-	for label: Control in [ghost, title, subtitle]:
-		label.pivot_offset = TITLE_PLATE.get_center() - label.position
-		label.rotation = deg_to_rad(_title_plate.tilt_degrees)
 
-	# 選項自己擺位置（會轉動，不能放在容器裡）；焦點順序照清單順序明確指定。
+	# 選項自己擺位置（開場會滑入，不放在容器裡）；焦點順序照清單順序明確指定。
 	_menu_list = Control.new()
 	_menu_list.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_menu_list.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -213,17 +200,16 @@ func _build_main_page() -> void:
 	var entries: Array[TagButton] = []
 	if continue_available:
 		# 接續存檔的說明講出會回到哪一章、哪個地點（章節名只在這類地方出現）。
-		_continue_button = _menu_button(_text("resume"), continue_requested.emit, PlaceNames.resume_line(continue_level, Story.language), &"ticket", "resume")
+		_continue_button = _menu_button(_text("resume"), continue_requested.emit, PlaceNames.resume_line(continue_level, Story.language), &"ticket")
 		entries.append(_continue_button)
-	_start_button = _menu_button(_text("start"), _open_difficulty, _text("start_hint"), &"tag" if continue_available else &"ticket", "start")
+	_start_button = _menu_button(_text("start"), _open_difficulty, _text("start_hint"), &"tag" if continue_available else &"ticket")
 	entries.append(_start_button)
 	entries.append(_menu_button(_text("codex"), _open_codex, _text("codex_hint"), &"folder"))
 	entries.append(_menu_button(_text("settings"), _open_settings, _text("settings_hint"), &"sticker"))
 	entries.append(_menu_button(_text("quit"), quit_requested.emit, _text("quit_hint"), &"seal"))
 	for i in entries.size():
 		var tag := entries[i]
-		var slot: Rect2 = HERO if i == 0 else SLOTS[mini(i - 1, SLOTS.size() - 1)]
-		tag.tilt_degrees = HERO_TILT if i == 0 else SLOT_TILTS[mini(i - 1, SLOT_TILTS.size() - 1)]
+		var slot := HERO if i == 0 else Rect2(Vector2(HERO.position.x, LIST_TOP + ROW_STEP * (i - 1)), ROW)
 		tag.custom_minimum_size = slot.size
 		_menu_list.add_child(tag)
 		tag.reset_size()
@@ -231,7 +217,7 @@ func _build_main_page() -> void:
 	_link_focus(entries)
 
 	_hint = UiKit.label("", UiKit.FS_BODY, Palette.UI_MUTED)
-	_hint.position = Vector2(38, 288)
+	_hint.position = Vector2(HERO.position.x + 4.0, LIST_TOP + ROW_STEP * (entries.size() - 1) + 6.0)
 	_hint.size = Vector2(260, 16)
 	_main_page.add_child(_hint)
 	_layout_menu_list.call_deferred()
@@ -247,30 +233,18 @@ func _build_main_page() -> void:
 		notice_panel.add_child(notice)
 
 	_menu_legend = _add_legend(_main_page)
-	_menu_legend.position = Vector2(38, 334)
-	CollageDecal.attach(_menu_legend, &"tape")
+	_menu_legend.position = Vector2(HERO.position.x + 4.0, 334)
 	# 發行版標出收錄範圍，玩家一眼知道這份程式玩到哪一章；存檔也依此分開保存。
 	var edition := CampaignEdition.current()
 	var version_text := VERSION_TEXT if edition.development else "%s　%s" % [edition.version if not edition.version.is_empty() else VERSION_TEXT, edition.title(Story.language)]
-	# 版本號是右下角斜蓋的圓形戳章。
-	var version := UiKit.label(version_text, UiKit.FS_BODY, Palette.CYAN, HORIZONTAL_ALIGNMENT_CENTER)
-	version.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	version.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# 版本號：右下角一行小字。
+	var version := UiKit.label(version_text, UiKit.FS_CAPTION, UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_RIGHT)
 	_main_page.add_child(version)
-	version.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	version.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	version.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	version.offset_left = -76
-	version.offset_top = -60
-	version.offset_right = -18
-	version.offset_bottom = -14
-	version.pivot_offset = Vector2(29, 23)
-	version.rotation = deg_to_rad(-8.0)
-	CollageDecal.attach(version, &"stamp")
+	version.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 10)
 	_build_dev_entry()
 
-	# 開場：底板斜切進來，標題與副標滑入，吊牌依序彈入（全部 300 毫秒內）。
-	UiMotion.stagger_in([title, ghost, subtitle], 0.03, 10.0)
+	# 開場：底線畫出來，標題與副標淡入，選項依序淡入（全部 300 毫秒內）。
+	UiMotion.stagger_in([title, subtitle], 0.03, 10.0)
 	_play_intro()
 
 
@@ -308,8 +282,8 @@ func _build_dev_entry() -> void:
 	_main_page.add_child(_dev_button)
 
 
-## 一個選項：style 決定它是哪一樣實物；當票是主要動作（字比較大、讓出票根、後面錯位的外文字）。
-func _menu_button(text: String, on_pressed: Callable, tooltip: String, style: StringName, ghost := "") -> TagButton:
+## 一個選項：style 決定色彩角色；ticket 是主要動作（字大一級）、seal 是離開（危險色）。
+func _menu_button(text: String, on_pressed: Callable, tooltip: String, style: StringName) -> TagButton:
 	var b := TagButton.new()
 	b.text = text
 	b.tooltip_text = tooltip
@@ -317,19 +291,11 @@ func _menu_button(text: String, on_pressed: Callable, tooltip: String, style: St
 		b.pressed.connect(on_pressed)
 	b.theme_type_variation = &"MenuAction"
 	b.tilt_text = true
-	b.add_theme_color_override(&"font_color", Palette.UI_TEXT)
-	b.add_theme_color_override(&"font_hover_color", MENU_INK)
-	b.add_theme_color_override(&"font_focus_color", MENU_INK)
 	b.style = style
-	match style:
-		&"ticket":
-			b.ghost_text = HERO_GHOST.get(ghost, "")
-			b.text_margin = TagButton.STUB + 12.0
-			b.add_theme_font_size_override(&"font_size", UiKit.scaled_size(UiKit.FS_TITLE))
-		&"sticker":
-			b.text_margin = 24.0
-		&"seal":
-			b.text_margin = 12.0
+	if style == &"ticket":
+		b.text_margin = 22.0
+		b.add_theme_font_override(&"font", UiStyle.heavy_font_at(UiKit.scaled_size(UiKit.FS_TITLE)))
+		b.add_theme_font_size_override(&"font_size", UiKit.scaled_size(UiKit.FS_TITLE))
 	_tags.append(b)
 	_bind_menu_highlight(b)
 	return b
@@ -425,7 +391,7 @@ func _build_difficulty_page() -> void:
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_difficulty_page.add_child(shade)
 
-	var heading := UiKit.with_role_font(UiKit.label(_text("difficulty"), UiKit.FS_TITLE, Palette.CYAN), &"title") as Label
+	var heading := UiKit.heavy(UiKit.label(_text("difficulty"), UiKit.FS_TITLE, Palette.CYAN)) as Label
 	heading.position = Vector2(36, 28)
 	_difficulty_page.add_child(heading)
 	var sub := UiKit.label(_text("difficulty_hint"), UiKit.FS_BODY, Palette.UI_MUTED)

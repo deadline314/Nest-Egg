@@ -84,7 +84,7 @@ func _ready() -> void:
 	column.add_theme_constant_override(&"separation", 8)
 	column.custom_minimum_size = Vector2(CARD_WIDTH, 0)
 
-	column.add_child(UiKit.with_role_font(UiKit.label(record_title(GameState.deaths), UiKit.FS_TITLE, Palette.DANGER, HORIZONTAL_ALIGNMENT_CENTER), &"title"))
+	column.add_child(UiKit.screen_title(record_title(GameState.deaths), Palette.DANGER, HORIZONTAL_ALIGNMENT_CENTER))
 	column.add_child(UiKit.label(_text("failed"), UiKit.FS_BODY, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_CENTER))
 	var note := Story.death_note()
 	if not note.is_empty():
@@ -160,7 +160,7 @@ func _make_file_card() -> Control:
 	var panel := UiPanel.new(_text("codex") % int(_card.get("number", 0)), Palette.WARNING)
 	if bool(_card.get("is_new", false)):
 		panel.body.add_child(UiKit.label(_text("new"), UiKit.FS_BODY, Palette.NEON_YELLOW))
-	var title := UiKit.with_role_font(UiKit.label(str(_card.get("title", "???")), UiKit.FS_TITLE, Palette.UI_TEXT), &"title") as Label
+	var title := UiKit.heavy(UiKit.label(str(_card.get("title", "???")), UiKit.FS_TITLE, Palette.UI_TEXT)) as Label
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.body.add_child(title)
 	var text := UiKit.label(str(_card.get("text", "")), UiKit.FS_BODY, Palette.UI_MUTED)
@@ -188,7 +188,7 @@ func _open_card(card: Control) -> void:
 	card.modulate.a = 0.0
 	var tween := card.create_tween().set_parallel(true)
 	tween.tween_property(card, "scale:y", 1.0, CARD_OPEN_TIME).set_delay(0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(card, "modulate:a", 1.0, 0.12).set_delay(0.25)
+	tween.tween_property(card, "modulate:a", 1.0, UiStyle.duration("enter")).set_delay(UiStyle.duration("emphasis"))
 
 
 ## 進入時的回溯（NE-472）：和死亡重來的轉場同一種語言——冷色、追蹤線、從下往上讓出；減少動態時直接出現、減少閃光時單純淡入。

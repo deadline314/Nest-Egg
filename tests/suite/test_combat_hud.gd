@@ -15,6 +15,7 @@ func run() -> void:
 	await _test_tooltips()
 	await _test_cyber_motion()
 	await _test_reload_prompt_clearance()
+	await _test_corner_instrument_obstacles()
 	await _test_aim_feedback_accessibility()
 	await _test_localized_hud_help()
 	await preload("res://tests/helpers/hud_background_hover_checks.gd").run(self)
@@ -47,8 +48,12 @@ func _test_reload_prompt_clearance() -> void:
 		reserved = bounds_for_ring.call()
 		# The world camera can move while the HUD stays in viewport coordinates.
 		to_world = level.get_viewport().get_canvas_transform().affine_inverse()
-		check(reserved.has_point(to_world * (ring._point + Vector2(-15, 24))),
-				"active reload feedback reserves the same label position")
+		if HudRules.corner_layout():
+			# NE-512：角落儀表已經有換彈進度，準星旁只留弧線、不寫字，也就不必替字留位置。
+			check(not reserved.has_area(), "with corner instruments the reticle shows only the reload arc and reserves no label space")
+		else:
+			check(reserved.has_point(to_world * (ring._point + Vector2(-15, 24))),
+					"active reload feedback reserves the same label position")
 		loadout.set_ammo(slot, loadout.active_weapon().magazine_size, -1)
 		reserved = bounds_for_ring.call()
 		check(not reserved.has_area() and ring._reload_progress == 0.0,
@@ -790,3 +795,27 @@ func _test_radio_crowded_gutter() -> void:
 	Settings.set_ui_text_scale(old_scale)
 	Settings.set_reduce_ui_motion(old_motion)
 	Story.auto_skip = old_skip
+
+
+## 角落儀表（NE-512）：左上生命與右下武器各登記一塊避讓範圍，都留在自己的角落，畫面中央留給世界提示。
+func _test_corner_instrument_obstacles() -> void:
+	HudRules.layout_override = "corners"
+	var level := await start_level(PropsSuite.level_data())
+	await frames(4)
+	var instruments := level.hud.instruments
+	check(instruments != null, "the corner layout builds the instruments")
+	if instruments != null:
+		instruments.presence.poke()
+		instruments.presence.alpha = 1.0
+		var view := level.get_viewport().get_canvas_transform().affine_inverse() * level.get_viewport().get_visible_rect()
+		var owners := 0
+		for owner: Node in PromptLayout._obstacles:
+			if is_instance_valid(owner) and owner.get_parent() == instruments:
+				owners += 1
+				var rect: Rect2 = PromptLayout._obstacles[owner].call()
+				check(rect.has_area() and rect.size.x < view.size.x * 0.5 and rect.size.y < view.size.y * 0.5
+						and not rect.has_point(view.get_center()),
+						"%s keeps to its corner and leaves the centre free" % owner.name)
+		check(owners == HudInstruments.CORNERS.size(), "each corner registers its own obstacle (%d)" % owners)
+	await end_level(level)
+	HudRules.layout_override = ""

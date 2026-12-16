@@ -31,6 +31,8 @@ const FONT_NAMES: Array[String] = [
 ## 字級只用整數倍（像素字體只有整數倍才銳利）。新增畫面只從這三個挑。
 const FS_BODY := 11
 const FS_TITLE := 22
+## 整頁畫面標題的字級（screen_title）。
+const SCREEN_TITLE_SIZE := 24
 const FS_DISPLAY := 33
 const BASE_FONT_SIZE := FS_BODY
 ## 版面角色（NE-422）：字體、字級與字距來自共用的字體階層 Typography（data/ui/typography.json）。
@@ -252,6 +254,19 @@ static func label(text: String, size := BASE_FONT_SIZE, color := Palette.UI_TEXT
 ## 說明小字標籤：地點、計數、分類標題與按鍵提示這類次要資訊，讓內文與標題拉開層級。
 static func caption(text: String, color := Palette.UI_MUTED, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	return _role_label(text, &"caption", color, align)
+
+
+## 整頁畫面的標題（NE-512）：粗窄體、比內文大兩級；一頁只有一個。危險或警示畫面才換顏色。
+static func screen_title(text: String, color := Color.TRANSPARENT, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+	var l := label(text, SCREEN_TITLE_SIZE, UiStyle.color(&"ink") if color.a <= 0.0 else color, align)
+	l.add_theme_font_override(&"font", UiStyle.heavy_font_at(scaled_size(SCREEN_TITLE_SIZE)))
+	return l
+
+
+## 把標籤換成粗窄體（依它現在的字級收字距）：卡片與對話框的標題用，取代舊的標題明體。
+static func heavy(l: Label) -> Label:
+	l.add_theme_font_override(&"font", UiStyle.heavy_font_at(l.get_theme_font_size(&"font_size")))
+	return l
 
 
 ## 段落標題標籤：一頁只給主角（例如選中任務的名稱、目前區域）。

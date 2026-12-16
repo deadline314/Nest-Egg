@@ -65,6 +65,7 @@ const HOLD_RULE_TRANSLATIONS := {
 	],
 }
 
+var instruments: HudInstruments
 var vitals_tag: VitalsTag
 var crosshair: Crosshair
 var ammo_ring: AmmoRing
@@ -210,6 +211,7 @@ func _ready() -> void:
 	for item: Control in [_lives_label, _timer_label, credits_tag, cyber_gauge, boss_bar, weapon_bar]:
 		item.reparent(_framing_edge_root, false)
 	_add_fade("timer", _timer_label)
+	_apply_layout()
 	_add_fade("credits", credits_tag)
 	_add_fade("lives", _lives_label)
 	_add_fade("items", _items_label)
@@ -235,6 +237,9 @@ func _ready() -> void:
 	EventBus.weapon_acquired.connect(weapon_bar.announce)
 	EventBus.toast_dismiss_requested.connect(toast_banner.dismiss_text)
 	EventBus.lives_changed.connect(_on_lives_changed)
+	# 剛打中敵人、剛受傷也算交戰（HudRules.hud_combat），非戰鬥資訊先讓位。
+	EventBus.hit_confirmed.connect(func(_at: Vector2, _killed: bool) -> void: HudRules.note_combat())
+	EventBus.player_health_changed.connect(_note_damage)
 	StoryItems.acquired.connect(_on_story_item_acquired)
 	InputBindings.bindings_changed.connect(_refresh_controls)
 	EventBus.player_cyber_changed.connect(_on_cyber_changed)
@@ -252,9 +257,55 @@ func _ready() -> void:
 		_controls_card.hide()
 
 
+var _last_health := -1
+
+
+func _note_damage(current: int, _maximum: int) -> void:
+	if _last_health >= 0 and current < _last_health:
+		HudRules.note_combat()
+	_last_health = current
+
+
 ## 「同一件事」的記號：開場的操作說明卡是固定的一件，其餘情境提示用原文模板（不分按鍵綁定與語言之外的差別）。
 func _teach_id(template: String) -> String:
 	return CONTROLS_CARD_TAUGHT if template == _hud_text("quick_controls") else "hint/%d" % hash(template)
+
+
+## 角落儀表（NE-512）：生命左上、武器與彈藥右下、任務與通知右上。舊的主角身旁讀數與左下武器欄留在場上（事件、避讓與測試照常），
+## 只是看不見；新武器的操作提示改進右上的拾取紀錄。版面由 data/ui/hud_rules.json 的 hud_layout 決定。
+func _apply_layout() -> void:
+	if not HudRules.corner_layout():
+		return
+	instruments = HudInstruments.new()
+	_framing_edge_root.add_child(instruments)
+	_framing_edge_root.move_child(instruments, 0)
+	# 每個角落各登記一塊（合成一塊會從左上橫跨到右下、蓋滿整個畫面，世界提示就沒地方放）。
+	for corner in HudInstruments.CORNERS:
+		var owner := Node.new()
+		owner.name = "Obstacle_" + corner
+		instruments.add_child(owner)
+		PromptLayout.add_obstacle(owner, _instrument_rect.bind(corner))
+	for legacy: CanvasItem in [vitals_tag, ammo_tray]:
+		legacy.visible = false  # 藏起來不畫（透明度 0 仍會每格繪製）；事件與數值照常更新
+	_lives_label.position = Vector2(12, 52)
+	_layout_controls()
+	EventBus.weapon_acquired.connect(func(_slot: int, hint: String) -> void:
+		if not hint.is_empty():
+			_show_pickup_notice(InputBindings.format(hint)))
+	# 任務列與通知搬到右上：任務列貼右緣，信用點與拾取紀錄排在它下面。
+	quest_guidance.place_top_right()
+	credits_tag.position = Vector2(640.0 - 12.0 - CreditsTag.SIZE.x, 62)
+	pickup_feed.position = Vector2(640.0 - 12.0 - pickup_feed.size.x, 80)
+	_timer_label.position = Vector2(270, 8)
+
+
+func _instrument_rect(corner: String) -> Rect2:
+	if instruments == null or not instruments.is_visible_in_tree():
+		return Rect2()
+	var rect: Rect2 = instruments.occupied_rects().get(corner, Rect2())
+	if not rect.has_area():
+		return Rect2()
+	return get_viewport().get_canvas_transform().affine_inverse() * instruments.get_global_transform_with_canvas() * rect
 
 
 ## 把一個固定元素包進自己的淡出容器（不動元素本身的 modulate，元素自己的讓位淡出照常）。
@@ -281,10 +332,13 @@ func _poke(key: String) -> void:
 
 ## 這一格每個淡出容器的透明度：完整模式常駐；精簡模式只在變動後出現，戰鬥中非戰鬥資訊不出現。
 func _update_fades(delta: float) -> void:
-	var combat := HudRules.in_combat()
+	var combat := HudRules.hud_combat()
 	for fade: Array in _fades:
 		var key: String = fade[0]
 		var holder: Control = fade[1]
+		if key == "weapons" and instruments != null:
+			holder.modulate.a = 0.0  # 角落版面：武器與欄位在右下的儀表裡
+			continue
 		var presence: HudPresence = fade[2]
 		var shown: Variant = HudRules.value(key)
 		var always: bool = (shown is bool and shown) or (shown is String and shown == "always")
@@ -340,6 +394,13 @@ func _layout_controls() -> void:
 	for cap in _hint_caps:
 		width += cap.get_combined_minimum_size().x + 6.0
 	var available := maxf(64.0, minf(280.0, get_viewport().get_visible_rect().size.x - 164.0))
+	if instruments != null:
+		# 角落版面：右下是武器儀表，操作提示改貼左下角。
+		_controls_card.anchor_left = 0.0
+		_controls_card.anchor_right = 0.0
+		_controls_card.offset_left = 12.0
+		_controls_card.offset_right = 12.0 + minf(ceilf(width + 16.0), available)
+		return
 	var left := -minf(ceilf(width + 16.0), available) - 12.0
 	if not is_equal_approx(_controls_card.offset_left, left):
 		_controls_card.offset_left = left
@@ -352,7 +413,7 @@ func _dismiss_controls() -> void:
 		_controls_card.hide()
 	else:
 		_hint_tween = create_tween()
-		_hint_tween.tween_property(_controls_card, "modulate:a", 0.0, 0.35)
+		_hint_tween.tween_property(_controls_card, "modulate:a", 0.0, UiStyle.duration("emphasis"))
 
 
 static func controls_hint() -> String:
@@ -504,7 +565,7 @@ func _process(delta: float) -> void:
 	var dead := level != null and (level.died or (is_instance_valid(level.player) and level.player.is_dead()))
 	if _controls_card.modulate.a > 0.0:
 		var notice_uses_pause := _hint_template.contains("{pause}") and DialogueLayer.radio_visible(true)
-		_controls_card.visible = not _hint_expired and not dead and not get_tree().paused and not Story.is_cinematic_active() and not GameplayLock.is_locked() and not _controls_framed and Music.engaged_enemies() == 0 and not toast_banner.is_showing() and not notice_uses_pause
+		_controls_card.visible = not _hint_expired and not dead and not get_tree().paused and not Story.is_cinematic_active() and not GameplayLock.is_locked() and not _controls_framed and not HudRules.hud_combat() and not toast_banner.is_showing() and not notice_uses_pause
 		if _controls_card.visible:
 			HudRules.mark_taught(_teach_id(_hint_template))
 		if _controls_card.visible and not _controls_dismissing:

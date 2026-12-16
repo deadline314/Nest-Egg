@@ -30,11 +30,10 @@ static func build(font: Font, base_size: int) -> Theme:
 	var pressed := _button_box(BUTTON_SELECTED, Palette.CYAN)
 	pressed.bevel = false
 	t.set_stylebox(&"pressed", &"Button", pressed)
-	# 焦點（NE-511）：細的青色框＋白色四角角標，像儀表的選取框；不是一圈粗白框。
+	# 焦點（NE-512）：細的青色框整圈清楚，底色留給按鈕本身的狀態（停留、按下）；不畫角標。
 	var focus := _button_box(Color(0, 0, 0, 0), Palette.CYAN)
 	focus.fill_fade = 0.0
 	focus.border_fade = 0.0
-	focus.bracket = Palette.WHITE
 	t.set_stylebox(&"focus", &"Button", focus)
 	var disabled := _button_box(Color(0.04, 0.06, 0.08, 0.8), Palette.UI_LINE_OFF)
 	disabled.dashed = true

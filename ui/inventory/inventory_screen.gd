@@ -25,8 +25,8 @@ const LEGEND_WIDTH := 292.0
 ## NE-412：標題底板約是 NE-403 的兩倍；分頁吊牌從一條橫桿垂下來，繩長不同（往下多垂幾像素），開啟時輕輕晃一下再停。
 const TITLE_SIZE := 34
 const TITLE_PLATE_PAD := Vector2(34, 10)
-const TAB_TILTS: Array[float] = [-2.5, 2.0, -1.5, 2.5, -2.0, 1.5]
-const TAB_DROPS: Array[float] = [0.0, 3.0, 1.0, 4.0, 0.0, 2.0]
+const TAB_TILTS: Array[float] = [0.0]
+const TAB_DROPS: Array[float] = [0.0]
 const TAB_HEIGHT := 26.0
 ## 橫桿在分頁上方幾像素。
 const ROD_RISE := 7.0
@@ -205,22 +205,15 @@ func _build_layout() -> void:
 	_root.add_child(_frame)
 	_frame.resized.connect(func() -> void: _frame.pivot_offset = _frame.size * 0.5)
 
-	# 標題放大、壓在斜切的招牌底板上（底板傾斜，字保持水平）。
+	# 標題（NE-512）：粗的窄體大字，左邊一條重點色粗邊、下面一條細線（CollagePlate）。
 	_title_plate = CollagePlate.new()
-	_title_plate.tilt_degrees = -3.0
-	_title_plate.skew = 10.0
-	_title_plate.cut = 8.0
 	_frame.add_child(_title_plate)
-	_title = UiKit.label(_screen_title(), TITLE_SIZE, Palette.CYAN)
-	_title.position = Vector2(MARGIN.x + 4.0, MARGIN.y - 1.0)
+	_title = UiKit.label(_screen_title(), TITLE_SIZE - 8, UiStyle.color(&"ink"))
+	_title.add_theme_font_override(&"font", UiStyle.heavy_font())
+	_title.position = Vector2(MARGIN.x + 8.0, MARGIN.y - 1.0)
 	_frame.add_child(_title)
 
-	# 標題的字跟著底板一起斜。
-	_title.resized.connect(func() -> void:
-		_title.pivot_offset = _title.size * 0.5
-		_title.rotation = deg_to_rad(_title_plate.tilt_degrees))
-
-	# 分頁吊牌掛在一條橫桿上（橫桿畫在吊牌後面）。
+	# 分頁一排斜切的項目，所在的那一頁色塊反白。
 	_rod = Control.new()
 	_rod.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_rod.draw.connect(_draw_rod)
@@ -245,7 +238,6 @@ func _build_layout() -> void:
 	_credits.clip_text = true
 	_credits.mouse_filter = Control.MOUSE_FILTER_PASS
 	_frame.add_child(_credits)
-	CollageDecal.attach(_credits, &"price", Palette.NEON_YELLOW)
 	_portrait = SidePortrait.new()
 	_frame.add_child(_portrait)
 	_layout_side_column()
@@ -272,7 +264,7 @@ func _build_layout() -> void:
 	_root.add_child(_scan)
 
 
-## 分頁是一排吊牌：微微傾斜、目前所在的那一張轉正往前（不取得焦點，和修前一樣只用 Q/E 與滑鼠切換）。
+## 分頁是一排斜切的項目：目前所在的那一頁色塊反白（不取得焦點，和修前一樣只用 Q/E 與滑鼠切換）。
 func _make_tab_button(index: int, width: float) -> TagButton:
 	var button := TagButton.new()
 	button.toggle_mode = false
@@ -283,8 +275,6 @@ func _make_tab_button(index: int, width: float) -> TagButton:
 	button.hang_drop = TAB_DROPS[index % TAB_DROPS.size()]
 	button.custom_minimum_size = Vector2(width, TAB_HEIGHT + button.hang_drop)
 	button.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	button.rod_y = -ROD_RISE
-	button.tilt_degrees = TAB_TILTS[index % TAB_TILTS.size()]
 	button.pressed.connect(func() -> void: select_tab(index))
 	button.mouse_entered.connect(func() -> void: _show_hint(_pages[index].tab_tooltip()))
 	return button
@@ -341,8 +331,8 @@ func _create_pages() -> void:
 ## Counter names can be wider than the bag title, including after text-size changes.
 func _layout_header() -> void:
 	var title_size := _title.get_combined_minimum_size()
-	_title_plate.position = _title.position - TITLE_PLATE_PAD * Vector2(0.5, 0.5) - Vector2(6, 0)
-	_title_plate.size = title_size + TITLE_PLATE_PAD
+	_title_plate.position = _title.position - Vector2(8.0, 0.0)
+	_title_plate.size = title_size + Vector2(8.0, 2.0)
 	if _tab_buttons.is_empty():
 		return
 	_tabs.position.x = maxf(TABS_LEFT, _title.position.x + _title.get_combined_minimum_size().x + 12.0)
@@ -364,13 +354,9 @@ func _layout_header() -> void:
 	_rod.queue_redraw()
 
 
-## 分頁上方的橫桿：一條金屬桿，兩端有固定座。
+## 分頁下方一條細線（舊版的橫桿位置；NE-512 起只是一條分隔線）。
 func _draw_rod() -> void:
-	var y := 2.0
-	_rod.draw_line(Vector2(0, y), Vector2(_rod.size.x, y), Color(Palette.UI_MUTED, 0.75), 2.0)
-	_rod.draw_line(Vector2(0, y - 1.0), Vector2(_rod.size.x, y - 1.0), Color(1, 1, 1, 0.12), 1.0)
-	for x in [2.0, _rod.size.x - 2.0]:
-		_rod.draw_circle(Vector2(x, y), 2.5, Color(Palette.UI_MUTED, 0.9))
+	_rod.draw_line(Vector2(0, _rod.size.y - 1.0), Vector2(_rod.size.x, _rod.size.y - 1.0), Color(UiStyle.color(&"line"), 0.0), 1.0)
 
 
 func _refresh_tab_labels() -> void:
@@ -382,8 +368,8 @@ func _refresh_tab_labels() -> void:
 		button.pinned = selected
 		var alert := _pages[i].tab_has_alert() and not selected
 		button.accent = Palette.MAGENTA if alert else Palette.CYAN
-		button.add_theme_color_override(&"font_color", Palette.CYAN if selected else (Palette.MAGENTA if alert else Palette.UI_MUTED))
-		button.add_theme_color_override(&"font_hover_color", Palette.CYAN)
+		# 目前的分頁色塊鋪滿、字反白（TagButton 自己設）；其他分頁平常是灰字，有新東西是洋紅字。
+		button.idle_text_color = Palette.MAGENTA if alert else Palette.UI_MUTED
 	_layout_header()
 
 
@@ -479,22 +465,16 @@ func _play_open_animation() -> void:
 		_root.modulate.a = 1.0
 		_scan.visible = false
 		return
-	_frame.scale = Vector2(1.0, 0.03)
-	_frame.modulate = Color(1, 1, 1, 0)
-	# 標題底板斜切進來、分頁吊牌依序彈入。
-	_title_plate.intro(0.04)
+	# NE-512：整頁淡入，標題與分頁依序淡入並往右滑一小段；不再壓扁展開、不閃掃描線（動態克制、不過曝）。
+	_frame.scale = Vector2.ONE
+	_frame.modulate = Color.WHITE
+	_scan.visible = false
+	_title_plate.intro(0.0)
 	for i in _tab_buttons.size():
 		_tab_buttons[i].intro(TAB_INTRO_DELAY + TAB_INTRO_STEP * i)
-		_tab_buttons[i].swing(0.0, 1.0 if i % 2 == 0 else -0.8)
 	_root.modulate.a = 0.0
-	_scan.visible = not Settings.get_reduce_flashes()
-	_scan.modulate.a = 1.0
-	_open_tween = create_tween().set_parallel(true)
-	_open_tween.tween_property(_root, "modulate:a", 1.0, 0.1)
-	_open_tween.tween_property(_frame, "scale:y", 1.0, OPEN_TIME).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	_open_tween.tween_property(_frame, "modulate", Color.WHITE, OPEN_TIME + 0.1)
-	_open_tween.tween_property(_scan, "modulate:a", 0.0, OPEN_TIME)
-	_open_tween.chain().tween_callback(func() -> void: _scan.visible = false)
+	_open_tween = create_tween()
+	UiStyle.ease_tween(_open_tween.tween_property(_root, "modulate:a", 1.0, UiStyle.duration("enter")), &"out")
 
 
 func _play_close_animation() -> void:
@@ -502,10 +482,9 @@ func _play_close_animation() -> void:
 	if Settings.get_reduce_ui_motion():
 		_set_open_state(false)
 		return
-	_open_tween = create_tween().set_parallel(true)
-	_open_tween.tween_property(_frame, "scale:y", 0.03, CLOSE_TIME).set_ease(Tween.EASE_IN)
-	_open_tween.tween_property(_root, "modulate:a", 0.0, CLOSE_TIME)
-	_open_tween.chain().tween_callback(func() -> void:
+	_open_tween = create_tween()
+	UiStyle.ease_tween(_open_tween.tween_property(_root, "modulate:a", 0.0, UiStyle.duration("exit")), &"in")
+	_open_tween.tween_callback(func() -> void:
 		if not _is_open:
 			_set_open_state(false))
 

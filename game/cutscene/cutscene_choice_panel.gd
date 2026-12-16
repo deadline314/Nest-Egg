@@ -2,6 +2,8 @@ class_name CutsceneChoicePanel
 extends PanelContainer
 ## Compact presentation of an authored choice. The player still owns all results and cancellation.
 
+## 開著的選項面板都在這個群組：HUD 的任務列看到就讓位（不和選項疊在一起）。
+const GROUP := &"cutscene_choice_panel"
 const INSET := 14.0
 const GAP := 7
 const MIN_WIDTH := 256.0
@@ -30,9 +32,11 @@ var _note_width := 0.0
 
 
 func _init(prompt: String, language: String) -> void:
-	var plate := ChamferBox.make(Color("0d1820"), Color("36505f"), 5)
+	add_to_group(GROUP)
+	# 選擇框（NE-512）：大的斜切角、左緣金色重點邊（要做決定＝目標色）、四角角標。
+	var plate := UiTheme.surface(UiStyle.color(&"objective"), Color(UiStyle.color(&"panel"), 1.0), 10)
 	plate.margins(PANEL_PADDING.x * 0.5, PANEL_PADDING.y * 0.5, PANEL_PADDING.x * 0.5, PANEL_PADDING.y * 0.5)
-	plate.bracket = Color(Palette.CYAN, 0.65)
+	plate.bracket = Color(UiStyle.color(&"objective"), 0.8)
 	add_theme_stylebox_override(&"panel", plate)
 
 	var body := VBoxContainer.new()
@@ -43,6 +47,7 @@ func _init(prompt: String, language: String) -> void:
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_theme_constant_override(&"separation", 5)
 	var title := UiKit.heading(prompt)
+	title.add_theme_font_override(&"font", UiStyle.heavy_font())
 	title.language = language
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(title)
@@ -72,16 +77,12 @@ func add_row(label: String, note: String, action: Callable) -> Button:
 	button.custom_minimum_size = Vector2(0, 22)
 	button.language = _note.language
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	if _row_styles.is_empty():
-		_row_styles[&"normal"] = _row_style(Color("131f29"), Color("253a47"))
-		_row_styles[&"hover"] = _row_style(Color("1a3540"), Color("447580"))
-		_row_styles[&"pressed"] = _row_style(Color("244a55"), Palette.CYAN_DIM)
-		_row_styles[&"focus"] = _row_style(Color.TRANSPARENT, Palette.CYAN, true)
-	for state: StringName in _row_styles:
-		button.add_theme_stylebox_override(state, _row_styles[state])
-	button.add_theme_stylebox_override(&"hover_pressed", _row_styles[&"pressed"])
-	button.add_theme_color_override(&"font_focus_color", Palette.WHITE)
-	button.add_theme_color_override(&"font_hover_color", Palette.WHITE)
+	# 共用的選項列（NE-512）：編號、色條、選到時整列反白。
+	var index := 1
+	for child in rows.get_children():
+		if child is UiButton and not (child as UiButton).choice_index.is_empty():
+			index += 1
+	(button as UiButton).make_choice(index)
 	button.focus_entered.connect(_show_note.bind(note))
 	button.mouse_entered.connect(_show_note.bind(note))
 	button.mouse_exited.connect(_restore_focused_note)
