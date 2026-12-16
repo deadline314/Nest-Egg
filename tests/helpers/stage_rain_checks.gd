@@ -62,6 +62,38 @@ static func run(suite: TestSuite) -> void:
 		found = found or (rain._stops[i].x < 500.0 and rain._stops[i].y > 500.0)
 	suite.check(rain._stop_count == 2 and found, "an umbrella held on stage shelters the rain too")
 	held.free()
+	# 撐開的傘的圖（prop_handling.json 的 rain_shelter）：舞台上用到就自動掛擋雨面。
+	var umbrella := StageLayers.create({"kind": "sprite", "path": "res://art/environment/scene_props/suo_boat/suo_boat__boat_umbrella.png", "pos": [400, 100], "source_width": 324, "scale": 0.2}, "BG-107 umbrella")
+	stage.front.add_child(umbrella)
+	rain._update(FRAME)
+	var covered := false
+	for i in rain._stop_count:
+		covered = covered or (absf(rain._stops[i].x - 400.8) < 0.5 and absf(rain._stops[i].y - 464.0) < 0.5 and absf(rain._stops[i].z - 109.0) < 0.5)
+	suite.check(umbrella.find_children("*", "RainShelter", false, false).size() == 1 and covered, "an open umbrella picture on stage shelters the rain under its canopy")
+	umbrella.free()
+	PropHandling.rules()["test_staged_bad_umbrella.png"] = {"rain_shelter": [{"x": [9, 1], "top": 3}, {"x": [1, 9], "top": 2}]}
+	var spans := PropHandling.rain_shelters({"path": "res://test_staged_bad_umbrella.png"})
+	PropHandling.rules().erase("test_staged_bad_umbrella.png")
+	suite.check(spans.size() == 1 and is_equal_approx(spans[0]["x0"], 1.0), "a broken umbrella shelter span is logged and skipped, the good one kept")
+	# 演員的臉：近層雨絲在臉上淡掉（雨不從臉上劃過）；遠、中層在演員後面，不用。
+	var before := rain.faces().size()
+	var actor := CutsceneActor.new()
+	stage.actors.add_child(actor)
+	actor.setup(&"rain_face", "rin", "", 3.9, "")
+	actor.position = Vector2(300, 300)
+	for i in 3:
+		actor._process(FRAME)
+	rain._update(FRAME)
+	var faces := rain.faces()
+	var head := rain.to_local(actor.rig.bone(&"head").global_position) if actor.rig != null else Vector2.INF
+	var face := faces[faces.size() - 1] if faces.size() > before else Vector4(INF, INF, 0.0, 0.0)
+	suite.check(faces.size() == before + 1 and face.z > 3.0 and Vector2(face.x, face.y).distance_to(head) < face.z and face.y < head.y,
+			"each actor's face is a clear circle around the head for the near rain (%s, head %s)" % [face, head])
+	suite.check(int(rain._materials[2].get_shader_parameter(&"face_count")) == faces.size() and rain._materials[0].get_shader_parameter(&"face_count") == null,
+			"only the near layers in front of the actors keep off faces")
+	actor.visible = false
+	rain._update(FRAME)
+	suite.check(rain.faces().size() == before, "a hidden actor has no face circle")
 	stage.queue_free()
 	# 減少動態：沒有最近的長雨絲、數量少一些。
 	var reduce := Settings.get_reduce_ui_motion()

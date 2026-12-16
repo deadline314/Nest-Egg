@@ -454,6 +454,7 @@ class _Sprite:
 			glow_sprite.self_modulate = LightKit.glow(Color.WHITE, float(def.get("glow_intensity", 1.2)))
 			add_child(glow_sprite)
 		_apply_geometry()
+		_attach_rain_shelters(def)
 		# 擺設資料有一縷縷熱氣（NE-462）：舞台用到同一張道具圖就跟關卡一樣有，不用逐場加。只在預設狀態（例如還沒吃完）顯示。
 		var prop := StageLayers.prop_data_for(path)
 		_wisps = SteamWisp.attach(self, prop)
@@ -467,6 +468,21 @@ class _Sprite:
 					_glow_sprite.material = ArtMotion.stage_material(path, prop, _world_width, ArtMotion.Draw.ADD)
 		if def.get("initial_state", "default") != "default":
 			set_prop_state(def["initial_state"])
+
+	## 撐開的傘（prop_handling.json 的 rain_shelter）：在傘面上掛擋雨面，跟著圖層移動、被拿起來也一樣。
+	func _attach_rain_shelters(def: Dictionary) -> void:
+		var stage_per_source := _world_width / _source_width if _source_width > 0.0 else 0.0
+		for span: Dictionary in PropHandling.rain_shelters(def):
+			var top := source_point(Vector2((span["x0"] + span["x1"]) * 0.5, span["top"]))
+			if not top.is_finite():
+				continue
+			var shelter := RainShelter.new()
+			shelter.name = "RainShelter"
+			shelter.position = top
+			shelter.width = (span["x1"] - span["x0"]) * float(texture.get_width()) / _source_width
+			shelter.drip_mode = RainShelter.DripMode.RIM
+			shelter.drip_drop = span["drip_drop"] * stage_per_source
+			add_child(shelter)
 
 	func set_prop_state(state: String) -> bool:
 		if not supports_prop_state(state):

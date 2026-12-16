@@ -32,11 +32,15 @@ uniform vec4 lights[12];
 uniform vec4 light_colors[12];
 uniform int light_count = 0;
 uniform float lamp_lift = 0.5;
+// 過場舞台上演員的臉（BG-107）：(x, y, 半徑, 0)。在演員前面的近層，雨絲畫到臉上時淡掉，不從臉上劃過。
+uniform vec4 faces[6];
+uniform int face_count = 0;
 
 varying vec2 v_uv;
 varying float v_alpha;
 varying float v_ripple;  // < 0 是雨絲；0～1 是漣漪擴散的進度
 varying vec3 v_tint;
+varying vec2 v_pos;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -113,6 +117,7 @@ void vertex() {
 		vec2 tail = head - direction * drop_length;
 		VERTEX = mix(tail, head, UV.y) + side * (UV.x * 2.0 - 1.0);
 	}
+	v_pos = VERTEX;
 }
 
 void fragment() {
@@ -120,7 +125,14 @@ void fragment() {
 		float edge = 1.0 - abs(v_uv.x * 2.0 - 1.0);
 		float along = mix(0.2, 1.0, v_uv.y);
 		float head = 1.0 + head_boost * smoothstep(0.75, 1.0, v_uv.y);
-		COLOR = vec4(v_tint * head, v_alpha * smoothstep(0.0, 0.7, edge) * along);
+		float clear = 1.0;
+		for (int i = 0; i < 6; i++) {
+			if (i >= face_count) {
+				break;
+			}
+			clear = min(clear, smoothstep(faces[i].z * 0.8, faces[i].z, distance(v_pos, faces[i].xy)));
+		}
+		COLOR = vec4(v_tint * head, v_alpha * smoothstep(0.0, 0.7, edge) * along * clear);
 	} else {
 		float d = length((v_uv - 0.5) * 2.0);
 		float ring = 1.0 - smoothstep(0.0, 0.22, abs(d - mix(0.35, 0.95, v_ripple)));

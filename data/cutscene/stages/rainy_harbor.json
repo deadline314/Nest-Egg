@@ -221,9 +221,10 @@
    "count": 150,
    "depth": "front",
    "parallax": 1.0,
-   "rain": 0.8,
-   "opacity": 0.42,
-   "wind": -0.22
+   "rain": 1.0,
+   "opacity": 0.5,
+   "wind": -0.22,
+   "gust": 0.7
   }
  ]
 }

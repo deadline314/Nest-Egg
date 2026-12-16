@@ -13,6 +13,7 @@ extends Node2D
 ## 遠、中兩層畫在演員後面（舞台前景組裡往下退到所有演員之下），近層與最近的長雨絲在演員前面。
 ## 時鐘是自己的：過場播放時遊戲樹是暫停的，舞台照常處理（Stage 是 PROCESS_MODE_ALWAYS），雨照常下。
 ## 舞台上掛了擋雨面（RainShelter：傘、棚子）時，擋雨面以下不落雨。
+## 演員的臉：在演員前面的近層雨絲畫到臉上時淡掉（最多 MAX_FACES 個演員，依頭的骨頭每影格更新），雨不從臉上劃過。
 ## 「減少介面動態」：沒有陣風、數量 60%、沒有最近的長雨絲。
 
 const SHADER := preload("res://game/level/environment/rain_drops.gdshader")
@@ -25,6 +26,10 @@ const BEHIND_ACTORS_Z := -150
 const CLOCK_WRAP := 600.0
 ## 插畫裡的傘：滴水點在頂邊以下多少（傘緣比傘頂低）。
 const PAINTED_DRIP_DROP := 6.0
+const MAX_FACES := 6
+## 臉的圓：頭的骨頭往頭頂移頭圖釘點高度的這個比例當圓心，半徑是頭圖釘點高度的這個比例（含頭髮）。
+const FACE_LIFT := 0.5
+const FACE_RADIUS := 0.72
 
 var amount := RainLayer.REFERENCE_RAIN
 var wind := -0.18
@@ -46,6 +51,10 @@ var _stop_count := 0
 var _stop_modes := PackedFloat32Array()
 var _drip_drops := PackedFloat32Array()
 var _reduce_motion := false
+var _faces := PackedVector4Array()
+var _face_count := 0
+## 角色外觀 id → 頭圖釘點的高度（骨架座標）；第一次遇到時算一次。
+var _head_sizes := {}
 
 
 func _init(def: Dictionary = {}) -> void:
@@ -89,6 +98,7 @@ static func _number(value: Variant, fallback: float, low: float, high: float) ->
 
 
 func _ready() -> void:
+	_faces.resize(MAX_FACES)
 	var surfaces: ImageTexture = null
 	if is_finite(floor_y):
 		var image := Image.create(1, 1, false, Image.FORMAT_RF)
@@ -167,6 +177,7 @@ func _update(delta: float) -> void:
 	var clock := fposmod(_time, CLOCK_WRAP)
 	var brightness := opacity / LEGACY_OPACITY * clampf(RainLayer.LIGHT_ALPHA_MIN + (1.0 - RainLayer.LIGHT_ALPHA_MIN) * amount / RainLayer.REFERENCE_RAIN, RainLayer.LIGHT_ALPHA_MIN, 1.0)
 	_update_stops()
+	_update_faces()
 	for index in _layers.size():
 		var layer: Dictionary = RainLayer.LAYERS[index]
 		var slant := float(layer["slant"])
@@ -177,6 +188,9 @@ func _update(delta: float) -> void:
 		material.set_shader_parameter(&"alpha", float(layer["alpha"]) * brightness)
 		material.set_shader_parameter(&"stops", _stops)
 		material.set_shader_parameter(&"stop_count", _stop_count)
+		if bool(layer.get("near", false)):
+			material.set_shader_parameter(&"faces", _faces)
+			material.set_shader_parameter(&"face_count", _face_count)
 	_update_drips(delta)
 
 
@@ -229,6 +243,46 @@ func _update_stops() -> void:
 		_stop_modes[_stop_count] = float(shelter.drip_mode)
 		_drip_drops[_stop_count] = shelter.drip_drop
 		_stop_count += 1
+
+
+## 舞台上看得到的演員的臉（這一層雨的座標）：頭的骨頭往頭頂移一點當圓心；沒有骨架（剪影頭像）的不算。
+func _update_faces() -> void:
+	_face_count = 0
+	var stage := get_parent().get_parent() if get_parent() != null else null
+	var actors: Variant = stage.get(&"actors") if stage != null else null
+	if not actors is Node:
+		return
+	var inverse := global_transform.affine_inverse()
+	for actor: Node in (actors as Node).get_children():
+		if _face_count >= MAX_FACES:
+			break
+		if not actor is CutsceneActor or not (actor as CanvasItem).is_visible_in_tree():
+			continue
+		var rig: CharacterRig = (actor as CutsceneActor).rig
+		if rig == null or not rig.has_bone(&"head"):
+			continue
+		var size := _head_size(rig.skin_id)
+		if size <= 0.0:
+			continue
+		var head := rig.bone(&"head").global_transform
+		var center := inverse * (head * Vector2(0.0, -size * FACE_LIFT))
+		var radius := (inverse.basis_xform(head.basis_xform(Vector2(0.0, size * FACE_RADIUS)))).length()
+		_faces[_face_count] = Vector4(center.x, center.y, radius, 0.0)
+		_face_count += 1
+
+
+func _head_size(skin_id: String) -> float:
+	if not _head_sizes.has(skin_id):
+		var skin := RigLibrary.character(skin_id)
+		var head: Variant = (skin.get("textures", {}) as Dictionary).get("head", {})
+		var pivot: Variant = (head as Dictionary).get("pivot") if head is Dictionary else null
+		_head_sizes[skin_id] = RigLibrary.vec2(pivot).y * float(skin.get("texture_scale", 0.25)) if pivot != null else 0.0
+	return float(_head_sizes[skin_id])
+
+
+## 臉的圓（測試用）：(x, y, 半徑) 的前 face_count() 個。
+func faces() -> PackedVector4Array:
+	return _faces.slice(0, _face_count)
 
 
 ## 某一層目前畫幾滴（測試用）。
