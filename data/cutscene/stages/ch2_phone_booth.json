@@ -27,6 +27,53 @@
    "modulate": "#c8d2dc"
   },
   {
+   "kind": "glow",
+   "pos": [
+    429,
+    186
+   ],
+   "radius": 110,
+   "stretch": [
+    1.0,
+    1.3
+   ],
+   "color": "#8fc4d0",
+   "intensity": 0.5,
+   "additive": true,
+   "alpha": 0.45
+  },
+  {
+   "kind": "glow",
+   "pos": [
+    429,
+    298
+   ],
+   "radius": 70,
+   "stretch": [
+    2.2,
+    0.35
+   ],
+   "color": "#8fc4d0",
+   "intensity": 0.5,
+   "additive": true,
+   "alpha": 0.35
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/lamps/lamps__bulkhead_wall.png",
+   "pos": [
+    422,
+    146
+   ],
+   "scale": 0.2,
+   "filter": "linear",
+   "source_width": 69,
+   "glow": true,
+   "lighting": "baked",
+   "modulate": "#8fb4c0",
+   "support": "鎖在鐵捲門旁的牆上"
+  },
+  {
    "kind": "sprite",
    "path": "res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png",
    "pos": [
@@ -36,7 +83,9 @@
    "scale": 0.2492,
    "filter": "linear",
    "source_width": 191,
-   "glow": true
+   "glow": true,
+   "lighting": "baked",
+   "modulate": "#b4c4c8"
   },
   {
    "kind": "glow",
