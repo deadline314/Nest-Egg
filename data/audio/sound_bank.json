@@ -727,7 +727,7 @@
     "res://audio/sfx/step_metal_02.ogg"
    ],
    "pack": "clips_sfx",
-   "volume_db": 0.0
+   "volume_db": -3.2
   },
   "step_concrete": {
    "files": [
@@ -735,7 +735,7 @@
     "res://audio/sfx/step_concrete_02.ogg"
    ],
    "pack": "oga_sound-effects-pack",
-   "volume_db": 0.0
+   "volume_db": 2.3
   },
   "step_wet": {
    "files": [
@@ -743,35 +743,35 @@
     "res://audio/sfx/step_wet_02.ogg"
    ],
    "pack": "oga_fantozzis-footsteps-grasssand-stone",
-   "volume_db": 0.0
+   "volume_db": -1.3
   },
   "land_metal": {
    "files": [
     "res://audio/sfx/land_metal_01.ogg"
    ],
    "pack": "oga_75-cc0-breaking-falling-hit-sfx",
-   "volume_db": -4.0
+   "volume_db": -8.9
   },
   "land_concrete": {
    "files": [
     "res://audio/sfx/land_concrete_01.ogg"
    ],
    "pack": "oga_75-cc0-breaking-falling-hit-sfx",
-   "volume_db": -4.0
+   "volume_db": 1.6
   },
   "land_wet": {
    "files": [
     "res://audio/sfx/land_wet_01.ogg"
    ],
    "pack": "oga_fantozzis-footsteps-grasssand-stone",
-   "volume_db": -4.0
+   "volume_db": -0.8
   },
   "land": {
    "files": [
     "res://audio/sfx/land_01.ogg"
    ],
    "pack": "oga_fantozzis-footsteps-grasssand-stone",
-   "volume_db": -4.0
+   "volume_db": -4.7
   },
   "jump": {
    "files": [
@@ -1132,7 +1132,7 @@
     "res://audio/sfx/step_wood_03.ogg"
    ],
    "pack": "clips_sfx",
-   "volume_db": 0.0
+   "volume_db": 2.3
   },
   "step_dirt": {
    "files": [
@@ -1141,7 +1141,7 @@
     "res://audio/sfx/step_dirt_03.ogg"
    ],
    "pack": "clips_sfx",
-   "volume_db": 0.0
+   "volume_db": 0.7
   },
   "land_wood": {
    "files": [
@@ -1149,14 +1149,14 @@
     "res://audio/sfx/land_wood_02.ogg"
    ],
    "pack": "fs_cc0-steps-land",
-   "volume_db": -4.0
+   "volume_db": -2.4
   },
   "land_dirt": {
    "files": [
     "res://audio/sfx/land_dirt_01.ogg"
    ],
    "pack": "fs_cc0-steps-land",
-   "volume_db": -4.0
+   "volume_db": -2.9
   },
   "lamp_buzz": {
    "files": [
