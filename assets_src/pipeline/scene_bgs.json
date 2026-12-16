@@ -1024,6 +1024,46 @@
     "saturation": 1.0
    },
    "prompt": "A quiet back-street just before dawn after the rain, seen as a flat side elevation at pavement level: pale grey-blue early morning sky and thick mist between low tenement buildings, closed metal shutters of small shops fading into the mist, tangled power cables overhead; standing on the pavement right of centre, small in the picture (about a quarter of the picture height), an old wooden noodle cart on two spoked wheels with a corrugated tin awning on two thin poles, a steaming broth pot and stacked white bowls on the cart, one round red paper lantern hanging from the awning edge glowing soft warm orange with its paper ribs visible, a closed faded rust-red oil-paper umbrella with bamboo ribs hanging upside down from a hook under the awning; two low square wooden stools stand on the pavement left of the cart; the pavement is a wide flat grey stone surface with a low kerb, the wet road in the bottom fifth has scattered puddles reflecting the sky; the lantern is the only warm light, everything else is cool grey-blue mist, the left half of the picture is calm empty misty street, one consistent painted anime background style with the same thin soft linework on the cart, stools and buildings, peaceful and tender."
+  },
+  {
+   "id": "clearwater_reception",
+   "kind": "scene",
+   "style": "scene_day",
+   "seed": 4119,
+   "gen": [
+    1536,
+    864
+   ],
+   "px": [
+    1536,
+    864
+   ],
+   "out": "art/environment/scenes/clearwater_reception.webp",
+   "grade": {
+    "brightness": 1.0,
+    "saturation": 0.95
+   },
+   "prompt": "Interior of the bright ground-floor reception lobby of a luxury retirement community seen from the front as a flat side elevation: on the left third a tall floor-to-ceiling glass front made of slim white-framed panes standing between two square white pillars, a glass double door with long steel handles in the middle of the glass front, a sunlit sky and a few green trees outside the glass, morning sunlight comes in through the glass from the left and lays long pale gold patches across the floor, the centre and right are calm plain smooth white wall with a thin pale wood skirting board, one small framed pale abstract print on the wall and one potted green plant in a white pot near the right edge, a recessed white ceiling with a soft light strip, a polished pale wooden floor with soft reflections of the window, nothing else, everything spotless, calm silent and slightly empty, white pale wood and sky blue palette."
+  },
+  {
+   "id": "clearwater_late_window",
+   "kind": "scene",
+   "style": "scene_day",
+   "seed": 4120,
+   "gen": [
+    1536,
+    864
+   ],
+   "px": [
+    1536,
+    864
+   ],
+   "out": "art/environment/scenes/clearwater_late_window.webp",
+   "grade": {
+    "brightness": 1.0,
+    "saturation": 0.95
+   },
+   "prompt": "Interior of a quiet empty sitting room of a luxury retirement community in the middle of the afternoon, seen from the front as a flat side elevation: smooth white walls and a pale wooden floor, on the left a tall window with white frames and sheer white curtains pulled half open, the low afternoon sun from the left shines through the window at a steep slant and lays one long warm golden band of sunlight with the shadow of the window frame across the floor reaching towards the centre, the right half of the room is in soft cool shade, a thin pale wood skirting board, one small round wall clock, the centre and right are calm plain white wall, no furniture at all, nothing else, everything spotless, calm and still, white pale wood and warm gold palette."
   }
  ]
 }

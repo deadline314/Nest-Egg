@@ -696,28 +696,28 @@
    "note": "白天的診所，天花板日光燈。"
   },
   "ch3_late_window": {
-   "ambient": "#d6cdc2",
+   "ambient": "#ab9f94",
    "source": {
     "pos": [
-     620,
-     120
+     110,
+     150
     ],
-    "color": "#fff0d2",
-    "what": "右邊窗戶照進來的午後陽光"
+    "color": "#ffd59a",
+    "what": "左邊西窗斜照進來的午後陽光"
    },
    "lights": [
     {
      "pos": [
-      620,
-      120
+      110,
+      150
      ],
-     "color": "#fff0d2",
-     "radius": 520,
-     "energy": 0.4,
+     "color": "#ffd59a",
+     "radius": 540,
+     "energy": 0.42,
      "role": "key"
     }
    ],
-   "note": "午後，陽光從右邊大窗斜照進來。"
+   "note": "下午兩點到四點（BG-119）：陽光從左邊的西窗低低斜進來，暖金色、落在地板與椅子上；晨窗的光是從右邊來的白光，早晚看得出不同。"
   },
   "ch3_morning_window": {
    "ambient": "#c4c2be",
@@ -768,28 +768,28 @@
    "note": "白天的辦公大廳，白牆與玻璃。白髮要比玻璃後的窗光暗一階才分得開（NE-251），環境光壓低。"
   },
   "ch3_showroom_reception": {
-   "ambient": "#8fa8c0",
+   "ambient": "#9ea2a6",
    "source": {
     "pos": [
-     160,
-     60
+     90,
+     140
     ],
-    "color": "#b8dcf0",
-    "what": "玻璃帷幕外的天光"
+    "color": "#fff2de",
+    "what": "左邊玻璃幕牆照進來的早上陽光"
    },
    "lights": [
     {
      "pos": [
-      160,
-      60
+      90,
+      140
      ],
-     "color": "#b8dcf0",
-     "radius": 480,
-     "energy": 0.35,
+     "color": "#fff2de",
+     "radius": 520,
+     "energy": 0.38,
      "role": "key"
     }
    ],
-   "note": "玻璃格的接待區，冷色天光。"
+   "note": "晴岸的接待大廳（BG-119）：白天，光從左邊的玻璃幕牆進來，靠玻璃那一側比較亮。白頭髮要比白牆暗一階（NE-251），環境光壓低。"
   },
   "elevator_rise": {
    "ambient": "#8a78b0",

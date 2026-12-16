@@ -36,67 +36,21 @@
  "layers": [
   {
    "kind": "gradient",
-   "top": "#254564",
-   "bottom": "#385674"
+   "top": "#dfe3e6",
+   "bottom": "#c9b79c"
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/materials/glass_curtain_body.png",
+   "path": "res://art/environment/scenes/clearwater_reception.webp",
    "pos": [
-    0,
-    -3
+    40,
+    -15.65
    ],
-   "scale": 0.8,
-   "source_width": 384,
+   "scale": 0.45,
+   "source_width": 1536,
    "filter": "linear",
-   "modulate": "#b3b7c0",
-   "glow": false
-  },
-  {
-   "kind": "sprite",
-   "path": "res://art/environment/materials/glass_curtain_body.png",
-   "pos": [
-    307.2,
-    -3
-   ],
-   "scale": 0.8,
-   "source_width": 384,
-   "filter": "linear",
-   "modulate": "#b3b7c0",
-   "glow": false
-  },
-  {
-   "kind": "sprite",
-   "path": "res://art/environment/materials/glass_curtain_body.png",
-   "pos": [
-    614.4,
-    -3
-   ],
-   "scale": 0.8,
-   "source_width": 384,
-   "filter": "linear",
-   "modulate": "#b3b7c0",
-   "glow": false
-  },
-  {
-   "kind": "rect",
-   "rect": [
-    0,
-    262,
-    940,
-    200
-   ],
-   "color": "#465b71"
-  },
-  {
-   "kind": "rect",
-   "rect": [
-    0,
-    262,
-    940,
-    3
-   ],
-   "color": "#688293"
+   "glow": false,
+   "modulate": "#d0d2d4"
   },
   {
    "kind": "sprite",
