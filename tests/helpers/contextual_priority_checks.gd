@@ -5,8 +5,11 @@ extends RefCounted
 
 static func run(suite: TestSuite) -> void:
 	await _reading_priority(suite)
+	# 這兩段量的是主角身旁的舊讀數（生命牌、彈帶）的避讓幾何；角落儀表版面另有自己的檢查。
+	HudRules.layout_override = "character"
 	await _actual_player_obstacle(suite)
 	await _actual_hud_obstacles(suite)
+	HudRules.layout_override = ""
 
 
 static func _reading_priority(suite: TestSuite) -> void:

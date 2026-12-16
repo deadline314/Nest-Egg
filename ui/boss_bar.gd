@@ -174,13 +174,10 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var font := UiKit.font()
-	# 名牌（NE-511）：危險色三角記號＋名稱，外文小標「TARGET」；右側是血量百分比。三角形讓色盲也分得出是敵方。
+	# 名牌（NE-511）：危險色三角記號＋名稱；右側是血量百分比。三角形讓色盲也分得出是敵方。
 	var danger := UiStyle.color(&"danger")
 	draw_colored_polygon(PackedVector2Array([Vector2(2, 11), Vector2(7, 2), Vector2(12, 11)]), danger)
 	draw_string(font, Vector2(18, 12), _name, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, UiStyle.color(&"ink"))
-	var kicker_font := Typography.font(&"label")
-	var name_w := font.get_string_size(_name, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY).x
-	draw_string(kicker_font, Vector2(24 + name_w, 11), "TARGET", HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.role_size(&"label"), UiStyle.color(&"muted"))
 	var percent := "%d%%" % _displayed_percent()
 	draw_string(font, Vector2(SIZE.x - 4.0 - font.get_string_size(percent, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY).x, 12), percent,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, Palette.UI_MUTED)

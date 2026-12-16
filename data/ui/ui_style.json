@@ -26,6 +26,11 @@
 	"layout": {
 		"margin": 12.0
 	},
+	"type": {
+		"heavy_embolden": 0.7,
+		"heavy_embolden_latin": 0.45,
+		"heavy_condense": 0.86
+	},
 	"motion": {
 		"snap": 0.08,
 		"enter": 0.12,

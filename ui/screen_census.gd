@@ -51,10 +51,17 @@ static func _hud(hud: Hud, out: Array[Dictionary]) -> void:
 	for item: Array in hud.census_items():
 		if _shown(item[1]):
 			_add(out, item[0], item[2], item[3])
-	if hud.vitals_tag != null and hud.vitals_tag.is_visible_in_tree() and hud.vitals_tag.presence.alpha >= VISIBLE_ALPHA:
-		_add(out, "vitals", "readout")
-	if hud.ammo_tray != null and hud.ammo_tray.is_visible_in_tree() and hud.ammo_tray.presence.alpha >= VISIBLE_ALPHA:
-		_add(out, "ammo", "readout")
+	if hud.instruments != null:
+		if _shown(hud.instruments) and hud.instruments.presence.alpha >= VISIBLE_ALPHA:
+			if hud.instruments.max_health > 0:
+				_add(out, "vitals", "readout")
+			if hud.instruments.weapon != null:
+				_add(out, "ammo", "readout")
+	else:
+		if hud.vitals_tag != null and _shown(hud.vitals_tag) and hud.vitals_tag.presence.alpha >= VISIBLE_ALPHA:
+			_add(out, "vitals", "readout")
+		if hud.ammo_tray != null and _shown(hud.ammo_tray) and hud.ammo_tray.presence.alpha >= VISIBLE_ALPHA:
+			_add(out, "ammo", "readout")
 	if hud.toast_banner != null and hud.toast_banner.is_showing():
 		_add(out, "banner", "text")
 	if hud.pickup_feed != null and hud.pickup_feed.is_visible_in_tree():

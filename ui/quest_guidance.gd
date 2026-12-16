@@ -44,6 +44,7 @@ var _world_hash := 0
 var _framing_bottom := INF
 ## 精簡模式（NE-510）：目標列只在進區域、目標改變後出現一陣子，或主角停下不動一會兒時出現。
 var _show_left := 0.0
+var _tracker_origin := TRACKER_POSITION
 var _still := 0.0
 
 
@@ -92,8 +93,15 @@ func _ready() -> void:
 	_on_radio_visibility_changed()
 
 
+## 角落版面（NE-512）：任務列貼右上角，右對齊。
+func place_top_right() -> void:
+	_tracker_origin = Vector2(640.0 - FRAMING_MARGIN - 4.0 - TRACKER_WIDTH, 12.0)
+	_row.position = _tracker_origin
+	_layout_framing(Story.framing.safe_rect())
+
+
 func _layout_framing(rect: Rect2) -> void:
-	_row.position.y = maxf(TRACKER_POSITION.y, rect.position.y + FRAMING_MARGIN)
+	_row.position.y = maxf(_tracker_origin.y, rect.position.y + FRAMING_MARGIN)
 	_framing_bottom = rect.end.y - FRAMING_MARGIN if rect.position.y > 0.0 else INF
 
 
@@ -107,6 +115,9 @@ func _process(delta: float) -> void:
 		return
 	if get_tree().paused:
 		_set_pointer_covered(true)
+		# 過場的選項會暫停世界：任務列直接讓位，不和選項面板疊在一起。
+		if get_tree().get_first_node_in_group(CutsceneChoicePanel.GROUP) != null:
+			_row.modulate.a = 0.0
 		return
 	var radio := DialogueLayer.radio_visible()
 	_time += delta
@@ -123,7 +134,8 @@ func _process(delta: float) -> void:
 		return
 	# 閱讀與戰鬥資訊立刻取得顯示優先權，任務欄回來時才淡入。
 	var row_rect := row_world_rect()
-	yielding = row_rect.has_area() and (PromptLayout.covers(row_rect) or _combat_hud_intersects(row_rect))
+	yielding = (row_rect.has_area() and (PromptLayout.covers(row_rect) or _combat_hud_intersects(row_rect))) \
+			or get_tree().get_first_node_in_group(CutsceneChoicePanel.GROUP) != null
 	_set_pointer_covered(DialogueLayer.radio_visible() or yielding)
 	var target_alpha := 0.0 if yielding else (1.0 if _idle < 5 or not Settings.get_hud_auto_hide() else 0.4)
 	if HudRules.value("objective") == "contextual":
@@ -148,7 +160,7 @@ func _contextual_wanted(delta: float) -> bool:
 
 ## 畫面上正有更重要的事：交戰、講話、互動提示、地名標示。
 func busy() -> bool:
-	if HudRules.in_combat() or TextTraffic.speaker() != 0 or PromptLayout.any_showing():
+	if HudRules.hud_combat() or TextTraffic.speaker() != 0 or PromptLayout.any_showing():
 		return true
 	for marker in get_tree().get_nodes_in_group(LocationMarker.GROUP):
 		if (marker as LocationMarker).is_showing():
@@ -382,13 +394,11 @@ func _enabled(key: String) -> bool:
 	return raw if raw is bool else true
 
 
-## 任務列（NE-511）：全像儀表框（UiStyle.panel），三層字——外文小標「OBJECTIVE」、分類、目標一句；
+## 任務列（NE-511）：全像儀表框（UiStyle.panel），兩層字——分類、目標一句（NE-512 拿掉沒有資訊的外文小標）；
 ## 金色菱形是目標記號。出現時由左往右掃描拉開。
 class ObjectiveRow extends MarginContainer:
-	const KICKER := "OBJECTIVE"
 	var label: Label
 	var _category: Label
-	var _kicker: Label
 	var _copy: VBoxContainer
 	var _accent := Palette.WARNING
 	var reveal := 1.0:
@@ -416,9 +426,6 @@ class ObjectiveRow extends MarginContainer:
 		_category.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_category.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		header.add_child(_category)
-		_kicker = UiKit.styled(KICKER, &"label", UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_RIGHT)
-		_kicker.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		header.add_child(_kicker)
 		label = UiKit.label("", UiKit.FS_BODY, Palette.WHITE)
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

@@ -87,8 +87,3 @@ func _draw() -> void:
 	chip.append(origin)
 	draw_polyline(chip, gold, 1.0)
 	draw_rect(Rect2(origin + Vector2(4, 4), Vector2(2, 2)), gold)
-	# 外文小標：儀表的刻字，拿掉也讀得懂。
-	var kicker_font := Typography.font(&"label")
-	var kicker_size := UiKit.role_size(&"label")
-	var kicker_w := kicker_font.get_string_size("CREDITS", HORIZONTAL_ALIGNMENT_LEFT, -1, kicker_size).x
-	draw_string(kicker_font, Vector2(origin.x - 5.0 - kicker_w, 11), "CREDITS", HORIZONTAL_ALIGNMENT_LEFT, -1, kicker_size, UiStyle.color(&"muted"))

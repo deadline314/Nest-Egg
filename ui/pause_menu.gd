@@ -13,8 +13,10 @@ const COPY := {
 	"title": ["暫停", "ポーズ", "Paused"],
 	"progress": ["目前進度", "現在の進行状況", "Run progress"],
 	"controls": ["操作", "操作", "Controls"],
+	"select": ["選擇", "決定", "Select"],
+	"back": ["返回", "戻る", "Back"],
 	"resume": ["繼續", "再開", "Resume"],
-	"resume_hint": ["回到遊戲", "ゲームに戻ります。", "Return to the game."],
+	"resume_hint": ["", "", ""],
 	"quests": ["任務", "クエスト", "Quests"],
 	"quests_hint": ["查看任務步驟並釘選目標。", "手順を確認して目標を追跡します。", "Review steps and track a quest."],
 	"quests_keyboard": ["查看任務並釘選目標；快捷鍵 {quests}。", "{quests} でクエストを開けます。", "Open quests with {quests}."],
@@ -65,7 +67,13 @@ var _controls_heading: Label
 var _menu_hints: FocusHintBar
 var _resume_button: Button
 var _controls_label: Label
-var _status_label: Label
+## 章節與地點一行；時間、回溯、信用點排成兩欄（NE-512：標籤淡、數值粗的大數字，兩者底部對齊）。
+var _place_label: Label
+var _status_grid: GridContainer
+## 操作說明排成按鍵帽＋動詞的格子；_controls_label 保留純文字（測試與朗讀用），不顯示。
+var _controls_grid: GridContainer
+var _wipe: UiWipe
+var _chrome: _PageChrome
 var _navigation: QuestMapScreen
 var _settings: SettingsScreen
 var _codex: CodexScreen
@@ -91,10 +99,12 @@ func _ready() -> void:
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	_root.add_child(shade)
 
-	var menu := UiPanel.new(_text("title"), Palette.CYAN, "Paused")
-	# 右上留給計時器，放大文字時也保留完整進度面板。
-	menu.position = Vector2(36, 28)
-	menu.custom_minimum_size = Vector2(190, 0)
+	# 整頁版面（NE-512，UI_SYSTEM.md）：左邊導覽欄（外文小標＋粗的大標題＋編號列），右邊內容頁（實色標題帶）、上方刻字、下方按鍵列。
+	_chrome = _PageChrome.new()
+	_root.add_child(_chrome)
+	var menu := UiPanel.new(_text("title"), UiStyle.color(&"accent"), "", UiPanel.LOOK_NAV)
+	menu.position = Vector2(28, 36)
+	menu.custom_minimum_size = Vector2(196, 0)
 	_root.add_child(menu)
 	_menu_panel = menu
 	_resume_button = _add_action("resume", close)
@@ -114,20 +124,38 @@ func _ready() -> void:
 		menu.body.add_child(_skip_button)
 	menu.body.add_child(_add_action("retry", _on_retry))
 	menu.body.add_child(_add_action("menu", _on_menu))
+	var index := 0
+	for child in menu.body.get_children():
+		if child is UiButton:
+			index += 1
+			(child as UiButton).make_nav(index)
 
-	var info := UiPanel.new(_text("progress"), UiStyle.color(&"objective"), "Status")
-	info.position = Vector2(250, 28)
-	info.custom_minimum_size = Vector2(354, 0)
+	var info := UiPanel.new(_text("progress"), UiStyle.color(&"objective"), "", UiPanel.LOOK_PAGE)
+	info.position = Vector2(248, 44)
+	info.custom_minimum_size = Vector2(364, 0)
 	_root.add_child(info)
 	_info_panel = info
-	_status_label = UiKit.label("", UiKit.FS_BODY, Palette.UI_TEXT)
-	info.body.add_child(_status_label)
-	info.body.add_child(UiDivider.new())
-	_controls_heading = UiKit.label(_text("controls"), UiKit.FS_BODY, Palette.CYAN)
+	_place_label = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"ink"))
+	info.body.add_child(_place_label)
+	_status_grid = GridContainer.new()
+	_status_grid.columns = 2
+	_status_grid.add_theme_constant_override(&"h_separation", 16)
+	_status_grid.add_theme_constant_override(&"v_separation", 2)
+	info.body.add_child(_status_grid)
+	_controls_heading = UiKit.styled(_text("controls"), &"heading", UiStyle.color(&"accent"))
+	_controls_heading.add_theme_font_override(&"font", UiStyle.heavy_font())
 	info.body.add_child(_controls_heading)
+	_controls_grid = GridContainer.new()
+	_controls_grid.columns = 2
+	_controls_grid.add_theme_constant_override(&"h_separation", 18)
+	_controls_grid.add_theme_constant_override(&"v_separation", 3)
+	info.body.add_child(_controls_grid)
 	_controls_label = UiKit.label("", UiKit.FS_BODY, Palette.UI_MUTED)
-	_controls_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_controls_label.visible = false
 	info.body.add_child(_controls_label)
+	_root.add_child(_KeyBar.new([[&"ui_accept", _text("select")], [&"ui_cancel", _text("back")]]))
+	_wipe = UiWipe.new()
+	_root.add_child(_wipe)
 	# 鍵盤與手把移動焦點時，在底部顯示同一句說明。
 	_menu_hints = FocusHintBar.attach(_root, FocusHintBar.Placement.BELOW, menu)
 	_root.visible = false
@@ -184,13 +212,18 @@ func _text(key: String) -> String:
 	return COPY[key][_locale_index]
 
 
+## 說明句裡的 {按鍵} 換成目前裝置的按鍵名。
+func _hint(key: String) -> String:
+	return InputBindings.format(_text(key + "_hint"))
+
+
 func _set_display_language() -> void:
 	_locale = Story.language
 	_locale_index = 1 if _locale == "ja" else 2 if _locale == "en" else 0
 
 
 func _add_action(key: String, callback: Callable) -> Button:
-	var button := UiKit.button(_text(key), callback, _text(key + "_hint"))
+	var button := UiKit.button(_text(key), callback, _hint(key))
 	_actions[key] = button
 	return button
 
@@ -205,7 +238,7 @@ func _refresh_language() -> void:
 	for key: String in _actions:
 		var button: Button = _actions[key]
 		button.text = _text(key)
-		button.tooltip_text = _text(key + "_hint")
+		button.tooltip_text = _hint(key)
 	if is_instance_valid(_skip_button):
 		_skip_button.text = _skip_text()
 		_skip_button.tooltip_text = _text("skip_hint")
@@ -223,6 +256,7 @@ func _refresh_retry_copy() -> void:
 
 
 func _on_bindings_changed() -> void:
+	_resume_button.tooltip_text = _hint("resume")
 	_quest_button.tooltip_text = _text("quests_hint") if InputBindings.using_gamepad else InputBindings.format(_text("quests_keyboard"))
 	_map_button.tooltip_text = _text("map_hint") if InputBindings.using_gamepad else InputBindings.format(_text("map_keyboard"))
 	if _root.visible:
@@ -266,6 +300,8 @@ func open() -> void:
 	_refresh_info()
 	_resume_button.grab_focus()
 	UiMotion.stagger_in([_menu_panel, _info_panel], 0.08, 16.0)
+	_wipe.play([_menu_panel, _info_panel] as Array[Control], 0.06)
+	_chrome.replay()
 
 
 func close() -> void:
@@ -302,8 +338,64 @@ func _refresh_info() -> void:
 		_text("deaths") % GameState.deaths,
 		_text("credits") % Progression.credits,
 	]
-	_status_label.text = "\n".join(lines)
+	_place_label.text = lines[0]
+	_rebuild_status(lines.slice(1))
 	_controls_label.text = _controls_text()
+	_rebuild_controls_grid()
+
+
+## 進度欄的全部文字（章節與地點、各列標籤與數值）；測試與朗讀用。
+func status_text() -> String:
+	var parts := PackedStringArray([_place_label.text])
+	for child in _status_grid.get_children():
+		if child is Label and not (child as Label).is_queued_for_deletion():
+			parts.append((child as Label).text)
+	return " ".join(parts)
+
+
+## 「標籤　數值」拆成兩格：標籤小而淡、數值是粗的大數字，底部對齊。
+func _rebuild_status(lines: Array[String]) -> void:
+	for child in _status_grid.get_children():
+		_status_grid.remove_child(child)
+		child.queue_free()
+	var splitter := RegEx.create_from_string("^(.*?)[\\s\u3000]+(\\S+)$")
+	for line in lines:
+		var found := splitter.search(line)
+		var name := UiKit.label(found.get_string(1) if found != null else line, UiKit.FS_BODY, UiStyle.color(&"muted"))
+		name.size_flags_vertical = Control.SIZE_SHRINK_END
+		name.custom_minimum_size.x = 0
+		var value := UiKit.label(found.get_string(2) if found != null else "", UiKit.role_size(&"heading") + 2, UiStyle.color(&"ink"))
+		value.add_theme_font_override(&"font", UiStyle.heavy_font(true))
+		value.custom_minimum_size.x = 0
+		_status_grid.add_child(name)
+		_status_grid.add_child(value)
+
+
+## 操作說明的格子：每一格是按鍵帽＋動詞，按鍵名稱跟著目前裝置。
+func _rebuild_controls_grid() -> void:
+	for child in _controls_grid.get_children():
+		_controls_grid.remove_child(child)
+		child.queue_free()
+	for item in Hud.controls_hint().split("\u3000", false):
+		var cut := item.rfind(" ")
+		var verb := item.substr(0, cut) if cut > 0 else item
+		var key := item.substr(cut + 1) if cut > 0 else ""
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 6)
+		row.add_child(_keycap(key))
+		row.add_child(UiKit.label(verb, UiKit.FS_CAPTION, UiStyle.color(&"muted")))
+		_controls_grid.add_child(row)
+
+
+## 和世界提示同樣的按鍵帽（Keycap 的色彩與切角）。
+static func _keycap(label: String) -> PanelContainer:
+	var cap := PanelContainer.new()
+	var box := ChamferBox.make(UiStyle.keycap_color("fill"), UiStyle.keycap_color("edge"), int(UiStyle.value("keycap", "cut")))
+	box.corners = ChamferBox.Corner.BR
+	box.margins(4, 0, 4, 0)
+	cap.add_theme_stylebox_override(&"panel", box)
+	cap.add_child(UiKit.label(label, UiKit.FS_CAPTION, UiStyle.color(&"ink")))
+	return cap
 
 
 ## 操作提示排成兩欄，項目變多時暫停選單也不會撐滿畫面。
@@ -448,3 +540,61 @@ func _open_navigation(page: String) -> void:
 	_navigation.start_page = page
 	_navigation.closed.connect(func() -> void: _navigation = null)
 	UiOverlay.open(_root, _navigation)
+
+
+## 整頁的外框（NE-512）：上方一條細線（進場時由左往右畫出），不放沒有資訊的刻字。
+class _PageChrome extends Control:
+	## 上方刻字列的線由左往右畫出來（進場的第一步，snap 長度）。
+	var _line := 1.0
+
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		set_anchors_preset(Control.PRESET_FULL_RECT)
+		process_mode = Node.PROCESS_MODE_ALWAYS
+
+	func replay() -> void:
+		if Settings.get_reduce_ui_motion():
+			_line = 1.0
+			queue_redraw()
+			return
+		_line = 0.0
+		var tween := create_tween()
+		tween.tween_method(func(v: float) -> void:
+			_line = v
+			queue_redraw(), 0.0, 1.0, UiStyle.duration("move")).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+	func _draw() -> void:
+		draw_line(Vector2(28, 28), Vector2(28 + 584 * _line, 28), Color(UiStyle.color(&"line"), 0.8), 1.0)
+		draw_rect(Rect2(28, 27, 36, 2), UiStyle.color(&"accent"))
+
+
+## 底部的按鍵列：按鍵帽＋動詞，靠右；鍵鼠與手把跟著換。
+class _KeyBar extends HBoxContainer:
+	var _items: Array
+
+	func _init(items: Array) -> void:
+		_items = items
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_theme_constant_override(&"separation", 6)
+		alignment = BoxContainer.ALIGNMENT_END
+
+	func _ready() -> void:
+		set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+		offset_right = -28
+		offset_bottom = -14
+		offset_left = -260
+		offset_top = -30
+		grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		_build()
+		InputBindings.bindings_changed.connect(_build)
+
+	func _build() -> void:
+		for child in get_children():
+			remove_child(child)
+			child.queue_free()
+		for item: Array in _items:
+			add_child(PauseMenu._keycap(InputBindings.primary_label(item[0])))
+			var verb := UiKit.label(str(item[1]), UiKit.FS_CAPTION, UiStyle.color(&"muted"))
+			verb.custom_minimum_size.x = 0
+			add_child(verb)
+

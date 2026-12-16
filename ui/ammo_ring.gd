@@ -73,7 +73,17 @@ func is_low() -> bool:
 
 
 func _refresh_reload_hint() -> void:
-	_low_reload_hint = "%s 換彈" % InputBindings.code_label(InputBindings.get_code(&"reload", 0))
+	_low_reload_hint = reload_hint_text()
+
+
+## 「R 換彈」：準星旁的低彈提示與角落儀表的空匣帶共用同一句。
+static func reload_hint_text() -> String:
+	return "%s 換彈" % InputBindings.code_label(InputBindings.get_code(&"reload", 0))
+
+
+## 角落儀表（HudRules.corner_layout）已經顯示武器名與換彈進度，準星旁只留弧線與按鍵提示。
+static func _corner_instruments() -> bool:
+	return HudRules.corner_layout()
 
 
 func _reload_label() -> String:
@@ -87,7 +97,7 @@ func _show_low_hint() -> bool:
 func _prompt_obstacle_rect() -> Rect2:
 	if not is_visible_in_tree() or presence.alpha <= 0.01 or not _has_mag:
 		return Rect2()
-	var label := _reload_label() if _reloading else (_low_reload_hint if _show_low_hint() else "")
+	var label := (_reload_label() if not _corner_instruments() else "") if _reloading else (_low_reload_hint if _show_low_hint() else "")
 	if label.is_empty():
 		return Rect2()
 	if label != _measured_label:
@@ -159,9 +169,10 @@ func _draw() -> void:
 	var p := _point
 	if _has_mag and _reloading:
 		_draw_reload_arc(p, _reload_progress, LightKit.glow(Palette.WHITE, 1.6), alpha)
-		var label_alpha := 1.0 if _reduce_pulses else 0.7 + 0.3 * sin(_time * 12.0)
-		_shadowed(p + RELOAD_TEXT_OFFSET, _reload_label(), RELOAD_TEXT_SIZE,
-				Color(LightKit.glow(Palette.WHITE, 1.5), label_alpha * alpha))
+		if not _corner_instruments():
+			var label_alpha := 1.0 if _reduce_pulses else 0.7 + 0.3 * sin(_time * 12.0)
+			_shadowed(p + RELOAD_TEXT_OFFSET, _reload_label(), RELOAD_TEXT_SIZE,
+					Color(LightKit.glow(Palette.WHITE, 1.5), label_alpha * alpha))
 	elif _has_mag and _done_left > 0.0:
 		# Keep the filled arc in place while changing its colour and fading it away.
 		var intensity := lerpf(1.0, 2.2, _flash_scale)
@@ -169,7 +180,7 @@ func _draw() -> void:
 	elif _show_low_hint():
 		_shadowed(p + RELOAD_TEXT_OFFSET, _low_reload_hint, RELOAD_TEXT_SIZE,
 				Color(LightKit.glow(Palette.WARNING, 1.6), 0.8 * alpha))
-	if _name_left > 0.0:
+	if _name_left > 0.0 and not _corner_instruments():
 		var k := minf(1.0, _name_left / 0.3)
 		var offset := -10.0 if _reduce_motion else -10.0 + 3.0 * (1.0 - k)
 		_shadowed(p + Vector2(RADIUS + 5.0, offset), weapon_name, 8, Color(LightKit.glow(weapon_color, 1.4), k * alpha))

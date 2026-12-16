@@ -29,13 +29,13 @@ func set_text(text: String) -> void:
 	queue_redraw()
 
 
-## 出現動畫：從 0.6 倍彈到 1。
+## 出現動畫（NE-512 動態克制）：從 0.9 倍輕輕放到 1 並淡入，長度與曲線讀 UiStyle。
 func pop() -> void:
-	scale = Vector2(0.6, 0.6)
+	scale = Vector2(0.9, 0.9)
 	modulate.a = 0.0
 	var tween := create_tween().set_parallel(true)
-	tween.tween_property(self, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(self, "modulate:a", 1.0, 0.1)
+	UiStyle.ease_tween(tween.tween_property(self, "scale", Vector2.ONE, UiStyle.duration("enter")), &"out")
+	tween.tween_property(self, "modulate:a", 1.0, UiStyle.duration("enter"))
 
 
 func _draw() -> void:

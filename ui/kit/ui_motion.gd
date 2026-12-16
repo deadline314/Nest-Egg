@@ -1,13 +1,14 @@
 class_name UiMotion
 extends RefCounted
-## 介面動態的共用小工具：依序滑入、數字跳動、閃紅。
+## 介面動態的共用小工具：依序滑入、數字跳動、閃紅。長度與曲線一律讀 UiStyle（data/ui/ui_style.json 的 motion）。
 ## 節點在容器裡時先等一個影格讓版面排好，再以排好的位置為基準滑入。
 
-const STEP := 0.06
-const DISTANCE := 20.0
-## 分頁切換的滑入時間與距離（像素）。
-const SLIDE_TIME := 0.14
-const SLIDE_DISTANCE := 14.0
+## 依序進場時用規範的間隔（UiStyle stagger）；滑入距離短，以淡入為主（NE-512：動態克制）。
+const STEP := -1.0
+const DISTANCE := 10.0
+## 分頁切換的滑入時間（規範的 enter，見 slide_time()）與距離（像素）。
+const SLIDE_TIME := 0.12
+const SLIDE_DISTANCE := 10.0
 const HOME_META := &"ui_motion_home"
 const TWEEN_META := &"ui_motion_tween"
 
@@ -16,6 +17,8 @@ const TWEEN_META := &"ui_motion_tween"
 ## 容器內的節點要等容器排好版才知道正確位置（版面是在影格結束時才排），所以先等兩個影格；
 ## 重複呼叫時會先停掉上一次的動畫並回到原位，不會以滑到一半的位置當基準。
 static func stagger_in(nodes: Array, step := STEP, distance := DISTANCE, start_delay := 0.0) -> void:
+	if step < 0.0:
+		step = UiStyle.duration("stagger")
 	if nodes.is_empty():
 		return
 	var first: Control = nodes[0]
@@ -52,8 +55,8 @@ static func stagger_in(nodes: Array, step := STEP, distance := DISTANCE, start_d
 		var tween := n.create_tween().set_parallel(true)
 		n.set_meta(TWEEN_META, tween)
 		var delay := start_delay + float(index) * step
-		tween.tween_property(n, "position", home, 0.2).set_delay(delay).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		tween.tween_property(n, "modulate:a", 1.0, 0.16).set_delay(delay)
+		UiStyle.ease_tween(tween.tween_property(n, "position", home, UiStyle.duration("move")).set_delay(delay), &"out")
+		tween.tween_property(n, "modulate:a", 1.0, UiStyle.duration("enter")).set_delay(delay)
 		index += 1
 
 
@@ -73,7 +76,7 @@ static func slide_in(node: Control, offset: Vector2, seconds := SLIDE_TIME) -> v
 	node.modulate.a = 0.0
 	var tween := node.create_tween().set_parallel(true)
 	node.set_meta(TWEEN_META, tween)
-	tween.tween_property(node, "position", home, seconds).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	UiStyle.ease_tween(tween.tween_property(node, "position", home, seconds), &"out")
 	tween.tween_property(node, "modulate:a", 1.0, seconds * 0.8)
 	tween.chain().tween_callback(_settle.bind(node))
 
