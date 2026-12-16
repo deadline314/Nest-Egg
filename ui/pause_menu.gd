@@ -16,7 +16,7 @@ const COPY := {
 	"select": ["選擇", "決定", "Select"],
 	"back": ["返回", "戻る", "Back"],
 	"resume": ["繼續", "再開", "Resume"],
-	"resume_hint": ["", "", ""],
+	"resume_hint": ["從暫停的地方接著玩。", "止めたところから続けます。", "Pick up where you paused."],
 	"quests": ["任務", "クエスト", "Quests"],
 	"quests_hint": ["查看任務步驟並釘選目標。", "手順を確認して目標を追跡します。", "Review steps and track a quest."],
 	"quests_keyboard": ["查看任務並釘選目標；快捷鍵 {quests}。", "{quests} でクエストを開けます。", "Open quests with {quests}."],
@@ -139,8 +139,8 @@ func _ready() -> void:
 	info.body.add_child(_place_label)
 	_status_grid = GridContainer.new()
 	_status_grid.columns = 2
-	_status_grid.add_theme_constant_override(&"h_separation", 16)
-	_status_grid.add_theme_constant_override(&"v_separation", 2)
+	_status_grid.add_theme_constant_override(&"h_separation", 28)
+	_status_grid.add_theme_constant_override(&"v_separation", -2)
 	info.body.add_child(_status_grid)
 	_controls_heading = UiKit.styled(_text("controls"), &"heading", UiStyle.color(&"accent"))
 	_controls_heading.add_theme_font_override(&"font", UiStyle.heavy_font())
@@ -153,7 +153,15 @@ func _ready() -> void:
 	_controls_label = UiKit.label("", UiKit.FS_BODY, Palette.UI_MUTED)
 	_controls_label.visible = false
 	info.body.add_child(_controls_label)
-	_root.add_child(_KeyBar.new([[&"ui_accept", _text("select")], [&"ui_cancel", _text("back")]]))
+	var keys := KeyLegend.new("{ui_accept} %s　{ui_cancel} %s" % [_text("select"), _text("back")])
+	keys.alignment = BoxContainer.ALIGNMENT_END
+	_root.add_child(keys)
+	keys.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	keys.offset_left = -260
+	keys.offset_top = -22
+	keys.offset_right = -28
+	keys.offset_bottom = -6
+	keys.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_wipe = UiWipe.new()
 	_root.add_child(_wipe)
 	# 鍵盤與手把移動焦點時，在底部顯示同一句說明。
@@ -347,27 +355,31 @@ func _refresh_info() -> void:
 ## 進度欄的全部文字（章節與地點、各列標籤與數值）；測試與朗讀用。
 func status_text() -> String:
 	var parts := PackedStringArray([_place_label.text])
-	for child in _status_grid.get_children():
-		if child is Label and not (child as Label).is_queued_for_deletion():
-			parts.append((child as Label).text)
+	var cells := _status_grid.get_children().filter(func(child: Node) -> bool: return child is Label and not child.is_queued_for_deletion())
+	var columns := _status_grid.columns
+	for i in mini(columns, cells.size()):
+		parts.append("%s %s" % [(cells[i] as Label).text, (cells[i + columns] as Label).text if i + columns < cells.size() else ""])
 	return " ".join(parts)
 
 
-## 「標籤　數值」拆成兩格：標籤小而淡、數值是粗的大數字，底部對齊。
+## 「標籤　數值」排成並排的幾欄：上面是小而淡的標籤，下面是粗的大數字（文字放大時也不把操作表擠出畫面）。
 func _rebuild_status(lines: Array[String]) -> void:
 	for child in _status_grid.get_children():
 		_status_grid.remove_child(child)
 		child.queue_free()
+	_status_grid.columns = maxi(1, lines.size())
 	var splitter := RegEx.create_from_string("^(.*?)[\\s\u3000]+(\\S+)$")
+	var values: Array[Label] = []
 	for line in lines:
 		var found := splitter.search(line)
-		var name := UiKit.label(found.get_string(1) if found != null else line, UiKit.FS_BODY, UiStyle.color(&"muted"))
-		name.size_flags_vertical = Control.SIZE_SHRINK_END
+		var name := UiKit.label(found.get_string(1) if found != null else line, UiKit.FS_CAPTION, UiStyle.color(&"muted"))
 		name.custom_minimum_size.x = 0
+		_status_grid.add_child(name)
 		var value := UiKit.label(found.get_string(2) if found != null else "", UiKit.role_size(&"heading") + 2, UiStyle.color(&"ink"))
 		value.add_theme_font_override(&"font", UiStyle.heavy_font(true))
 		value.custom_minimum_size.x = 0
-		_status_grid.add_child(name)
+		values.append(value)
+	for value in values:
 		_status_grid.add_child(value)
 
 
@@ -382,20 +394,9 @@ func _rebuild_controls_grid() -> void:
 		var key := item.substr(cut + 1) if cut > 0 else ""
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 6)
-		row.add_child(_keycap(key))
+		row.add_child(KeyLegend.keycap(key))
 		row.add_child(UiKit.label(verb, UiKit.FS_CAPTION, UiStyle.color(&"muted")))
 		_controls_grid.add_child(row)
-
-
-## 和世界提示同樣的按鍵帽（Keycap 的色彩與切角）。
-static func _keycap(label: String) -> PanelContainer:
-	var cap := PanelContainer.new()
-	var box := ChamferBox.make(UiStyle.keycap_color("fill"), UiStyle.keycap_color("edge"), int(UiStyle.value("keycap", "cut")))
-	box.corners = ChamferBox.Corner.BR
-	box.margins(4, 0, 4, 0)
-	cap.add_theme_stylebox_override(&"panel", box)
-	cap.add_child(UiKit.label(label, UiKit.FS_CAPTION, UiStyle.color(&"ink")))
-	return cap
 
 
 ## 操作提示排成兩欄，項目變多時暫停選單也不會撐滿畫面。
@@ -566,35 +567,3 @@ class _PageChrome extends Control:
 	func _draw() -> void:
 		draw_line(Vector2(28, 28), Vector2(28 + 584 * _line, 28), Color(UiStyle.color(&"line"), 0.8), 1.0)
 		draw_rect(Rect2(28, 27, 36, 2), UiStyle.color(&"accent"))
-
-
-## 底部的按鍵列：按鍵帽＋動詞，靠右；鍵鼠與手把跟著換。
-class _KeyBar extends HBoxContainer:
-	var _items: Array
-
-	func _init(items: Array) -> void:
-		_items = items
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_theme_constant_override(&"separation", 6)
-		alignment = BoxContainer.ALIGNMENT_END
-
-	func _ready() -> void:
-		set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-		offset_right = -28
-		offset_bottom = -14
-		offset_left = -260
-		offset_top = -30
-		grow_horizontal = Control.GROW_DIRECTION_BEGIN
-		_build()
-		InputBindings.bindings_changed.connect(_build)
-
-	func _build() -> void:
-		for child in get_children():
-			remove_child(child)
-			child.queue_free()
-		for item: Array in _items:
-			add_child(PauseMenu._keycap(InputBindings.primary_label(item[0])))
-			var verb := UiKit.label(str(item[1]), UiKit.FS_CAPTION, UiStyle.color(&"muted"))
-			verb.custom_minimum_size.x = 0
-			add_child(verb)
-

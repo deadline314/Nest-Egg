@@ -7,7 +7,7 @@ var _heading: Label
 var _text: Label
 var _scroll: ScrollContainer
 var _back: Button
-var _legend: Label
+var _legend: KeyLegend
 
 
 func _ready() -> void:
@@ -31,8 +31,7 @@ func _ready() -> void:
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(_text)
-	_legend = UiKit.label("", 9, Palette.UI_MUTED)
-	_legend.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_legend = KeyLegend.new()
 	body.add_child(_legend)
 	_back = UiKit.button("", func() -> void: dismissed.emit())
 	_back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -73,7 +72,7 @@ func scroll(direction: int) -> void:
 
 func _refresh_copy() -> void:
 	_back.text = return_label if not return_label.is_empty() else _copy("返回物品", "アイテムへ戻る", "Back to items")
-	_legend.text = InputBindings.format(_copy("↑↓／滾輪 捲動　{ui_cancel} 返回", "↑↓／ホイール スクロール　{ui_cancel} 戻る", "↑↓ / wheel Scroll　{ui_cancel} Back"))
+	_legend.template = _copy("↑↓／滾輪 捲動　{ui_cancel} 返回", "↑↓／ホイール スクロール　{ui_cancel} 戻る", "↑↓/Wheel Scroll　{ui_cancel} Back")
 
 
 static func _copy(zh: String, ja: String, en: String) -> String:

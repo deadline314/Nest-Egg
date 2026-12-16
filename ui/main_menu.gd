@@ -87,8 +87,8 @@ var _confirm_button: Button
 var _dev_button: Button
 var _cards: Array[UiCard] = []
 var _time := 0.0
-var _menu_legend: Label
-var _difficulty_legend: Label
+var _menu_legend: KeyLegend
+var _difficulty_legend: KeyLegend
 
 
 func _ready() -> void:
@@ -391,11 +391,11 @@ func _build_difficulty_page() -> void:
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_difficulty_page.add_child(shade)
 
-	var heading := UiKit.heavy(UiKit.label(_text("difficulty"), UiKit.FS_TITLE, Palette.CYAN)) as Label
+	var heading := UiKit.screen_title(_text("difficulty"))
 	heading.position = Vector2(36, 28)
 	_difficulty_page.add_child(heading)
 	var sub := UiKit.label(_text("difficulty_hint"), UiKit.FS_BODY, Palette.UI_MUTED)
-	sub.position = Vector2(38, 60)
+	sub.position = Vector2(38, 62)
 	_difficulty_page.add_child(sub)
 
 	var body := VBoxContainer.new()
@@ -429,15 +429,15 @@ static func _text(key: String) -> String:
 	return COPY[key][index]
 
 
-func _add_legend(page: Control) -> Label:
-	var legend := UiKit.label("", UiKit.FS_BODY, Palette.UI_MUTED)
+func _add_legend(page: Control) -> KeyLegend:
+	var legend := KeyLegend.new()
 	page.add_child(legend)
 	return legend
 
 
 func _refresh_legends() -> void:
-	_menu_legend.text = InputBindings.format(_text("menu_controls"))
-	_difficulty_legend.text = InputBindings.format(_text("difficulty_controls"))
+	_menu_legend.template = _text("menu_controls")
+	_difficulty_legend.template = _text("difficulty_controls")
 
 
 func _make_difficulty_card(difficulty: DifficultyData, group: ButtonGroup) -> UiCard:

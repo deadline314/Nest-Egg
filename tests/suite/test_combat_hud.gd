@@ -291,6 +291,7 @@ func _test_banner_kinds() -> void:
 	check(level.hud.toast_banner.is_showing(), "提示用橫幅顯示")
 	check(absf(level.hud.toast_banner.position.x + level.hud.toast_banner.size.x * 0.5 - 320.0) < 3.0, "橫幅水平置中")
 	await _check_pickup_feed(level.hud)
+	await _check_first_document_hint(level.hud)
 	await end_level(level)
 
 
@@ -819,3 +820,27 @@ func _test_corner_instrument_obstacles() -> void:
 		check(owners == HudInstruments.CORNERS.size(), "each corner registers its own obstacle (%d)" % owners)
 	await end_level(level)
 	HudRules.layout_override = ""
+
+
+## 第一次拿到文件或錄音：拾取紀錄在「取得」那行後面多一行「按鍵＋去背包看」；之後的文件不再重複（NE-510）。
+## 直接送取得事件給 HUD，不真的把文件放進存檔（避免旗標留到後面的測試）。
+func _check_first_document_hint(hud: Hud) -> void:
+	HudRules.forget_taught(Hud.INVENTORY_HINT)
+	var picks: Array[StoryItemData] = []
+	for item in StoryItems.catalog():
+		if item.is_collectible():
+			picks.append(item)
+		if picks.size() == 2:
+			break
+	check(picks.size() == 2, "有兩件文件可以測拾取提示")
+	if picks.size() < 2:
+		return
+	var hint := InputBindings.format(HudRules.hint_text(Hud.INVENTORY_HINT))
+	for item in picks:
+		hud._on_story_item_acquired(item)
+		hud.show_toast(StoryItems.acquire_message(item))
+		await frames(2)
+	var lines := hud.pickup_feed.lines()
+	check(not hint.is_empty() and lines.count(hint) == 1 and lines.find(hint) == lines.find(StoryItems.acquire_message(picks[0])) + 1,
+		"第一次取得文件：取得那行後面接一行去背包看的提示，之後不再重複（%s）" % " | ".join(lines))
+	check(HudRules.taught(Hud.INVENTORY_HINT), "提示記為教過")
