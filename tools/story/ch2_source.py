@@ -41,8 +41,8 @@ ROOF_SCALE = 2.2
 ROOF_EGRET_SAG = 0.484  # tools/seat_contact_scan --solve：臀部落在右邊凳子的座面 y=231.6
 
 
-def _roof_cast(fade: float = 1.0, *, cup_shifted: bool = False) -> list[dict]:
-    stage = stage_scene(ROOF_STAGE, x=320, y=212, zoom=1.0, fade_in=fade)
+def _roof_cast(fade: float = 1.0, *, cup_shifted: bool = False, morning: bool = False) -> list[dict]:
+    stage = stage_scene(roof_tea_staging.MORNING_STAGE if morning else ROOF_STAGE, x=320, y=212, zoom=1.0, fade_in=fade)
     if cup_shifted:
         stage["props"] = roof_tea_staging.briefing_props()
     return [stage,
@@ -260,7 +260,7 @@ def _morning(source: ProductionSource):
 
 def _rooftop(source: ProductionSource):
     brief = flag("ch2_brief_done")
-    source.add("ch2_t_s03_tea", "S03", steps=_roof_cast() + roof_tea_staging.slide_cup() + beats(
+    source.add("ch2_t_s03_tea", "S03", steps=_roof_cast(morning=True) + roof_tea_staging.slide_cup() + beats(
         ("egret", "小鬼，坐到裡面來，那塊板凳今天還沒有泡水。"),
         ("rin", "你每次都說今天，這木頭已經腫了。"),
         ("rin", "傘骨斷了，你那邊在漏。"),
@@ -268,7 +268,7 @@ def _rooftop(source: ProductionSource):
         ("rin", "我記著這杯茶，傘不用算。"),
         ("egret", "你還要替雨開一個帳啊？先喝，茶不會等你算完。")),
         when=negate(brief), next_scene="ch2_t_s03_brief", mode="animated")
-    source.add("ch2_t_s03_brief", "S03", steps=_roof_cast(0.25, cup_shifted=True) + roof_tea_staging.show_check_card() + beats(
+    source.add("ch2_t_s03_brief", "S03", steps=_roof_cast(0.25, cup_shifted=True, morning=True) + roof_tea_staging.show_check_card() + beats(
         ("egret", "這張查核證只進得了公眾攤道，後面的帳房歸阿勇管，他是這一帶收帳人的頭。"),
         ("egret", "昨晚盤裡那筆代收款有批號，收據卻不在。去代收處找當天的租攤合約和收款存根。"),
         ("rin", "我先看原本，再聽他們怎麼算。"),
@@ -277,7 +277,7 @@ def _rooftop(source: ProductionSource):
         ("rin", "查完這筆就能結案？"),
         ("egret", "附件對得上才算，光把收帳的人打趴不會長出收據。")),
         when=negate(brief), next_scene="ch2_t_s03_rain", mode="animated")
-    source.add("ch2_t_s03_rain", "S03", steps=_roof_cast(0.25, cup_shifted=True) + beats(
+    source.add("ch2_t_s03_rain", "S03", steps=_roof_cast(0.25, cup_shifted=True, morning=True) + beats(
         ("egret", "你看雨別只看腳下。屋頂先響、雨棚再響，你就知道市場哪條路積水了。"),
         ("rin", "所以你喝茶也在看路。"),
         ("egret", "至少我這杯不用你付保費。")),

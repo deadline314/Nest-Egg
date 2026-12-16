@@ -53,7 +53,7 @@
   {
    "kind": "sprite",
    "id": "water_urn",
-   "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/urn_atlas.png",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/urn_atlas_quiet.png",
    "region": [
     26,
     18,
@@ -75,7 +75,7 @@
   {
    "kind": "sprite",
    "id": "urn_lever",
-   "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/urn_atlas.png",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/urn_atlas_quiet.png",
    "region": [
     1048,
     250,

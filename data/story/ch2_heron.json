@@ -2047,7 +2047,7 @@
    "steps": [
     {
      "do": "scene",
-     "id": "ch2_rooftop_tea",
+     "id": "ch2_rooftop_tea_morning",
      "pos": [
       320,
       212
@@ -2240,7 +2240,7 @@
    "steps": [
     {
      "do": "scene",
-     "id": "ch2_rooftop_tea",
+     "id": "ch2_rooftop_tea_morning",
      "pos": [
       320,
       212
@@ -2531,7 +2531,7 @@
    "steps": [
     {
      "do": "scene",
-     "id": "ch2_rooftop_tea",
+     "id": "ch2_rooftop_tea_morning",
      "pos": [
       320,
       212

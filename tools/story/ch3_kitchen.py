@@ -16,6 +16,7 @@ import kitchen_staging as K
 from build_ch1_story import actor, face, move, pose, say, stage, wait
 
 STAGE = "ch1_pawnshop_kitchen"
+MORNING_STAGE = "ch3_pawnshop_kitchen_morning"  # C00 週日早飯（BG-118）；晚飯 C22 留在夜裡
 FLOOR = 304
 RIN_SCALE, K_SCALE = 3.9, 4.0
 RIN_SEAT_X = 181          # 面向右坐：臀部後緣靠到椅背前緣 x 168（seat_contact_scan 量）
@@ -54,9 +55,10 @@ def _cover_on(bowl):
     return [bowl[0], round(bowl[1] - 150 * K.BOWL_SCALE, 2)]
 
 
-def _scene(props, cast, opening):
+def _scene(props, cast, opening, morning=False):
     x, y, zoom = SHOT
-    first = stage(STAGE, x=x, y=y, zoom=zoom, fade_in=1.0 if opening else 0.25)
+    # 早上的廚房不在 build_ch1_story.FLOOR 表裡，腳底直接給，早晚的鏡頭才一樣
+    first = stage(MORNING_STAGE if morning else STAGE, x=x, y=y, zoom=zoom, fade_in=1.0 if opening else 0.25, feet=FLOOR)
     first["props"] = props
     return [first, *cast]
 
@@ -139,7 +141,7 @@ def _eat(bowl):
 def breakfast(lines):
     """老 K站在桌邊把碗推到凜面前，再走回對面的椅子坐下；凜靠著椅背坐、端碗吃一口。"""
     l = list(lines)
-    return _scene(_meal_props(BOWL_FAR, None), [_rin(), _k(K_PUSH_X, -1)], True) + _play([
+    return _scene(_meal_props(BOWL_FAR, None), [_rin(), _k(K_PUSH_X, -1)], True, morning=True) + _play([
         wait(.4), _push_bowl(), l[0],
         move("k", K_SEAT_X, FLOOR, t=1.0, wait_for=True, then="idle"), face("k", -1),
         pose("k", "sit", pose_reason=K_SIT_REASON, pose_support=K_SIT_SUPPORT), _table(True),
@@ -148,20 +150,20 @@ def breakfast(lines):
 
 
 def breakfast_seated(lines):
-    return _scene(_meal_props(BREAKFAST_BOWL, None, table=True), [_rin(), _k(K_SEAT_X, -1, seated=True)], False) + _play(list(lines))
+    return _scene(_meal_props(BREAKFAST_BOWL, None, table=True), [_rin(), _k(K_SEAT_X, -1, seated=True)], False, morning=True) + _play(list(lines))
 
 
 def breakfast_ask(lines):
     """凜問「你去過上面？」，老 K先把歪掉的壺蓋轉正才回答。"""
     l = list(lines)
-    return _scene(_meal_props(BREAKFAST_BOWL, None, lid=0.22, table=True), [_rin(), _k(K_SEAT_X, -1, seated=True)], False) + _play([
+    return _scene(_meal_props(BREAKFAST_BOWL, None, lid=0.22, table=True), [_rin(), _k(K_SEAT_X, -1, seated=True)], False, morning=True) + _play([
         l[0], _straighten_lid(), *l[1:]])
 
 
 def breakfast_go(lines):
     """燈的通訊後凜起身往後門走；老 K也站起來送她。"""
     l = list(lines)
-    return _scene(_meal_props(BREAKFAST_BOWL, None, table=True), [_rin(), _k(K_SEAT_X, -1, seated=True)], False) + _play([
+    return _scene(_meal_props(BREAKFAST_BOWL, None, table=True), [_rin(), _k(K_SEAT_X, -1, seated=True)], False, morning=True) + _play([
         l[0], pose("rin", "idle"), _table(False), wait(.5), l[1], pose("k", "idle"),
         move("rin", 470, FLOOR, t=1.4, wait_for=True, then="idle"), face("rin", -1), l[2],
     ])

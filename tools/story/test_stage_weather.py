@@ -28,7 +28,9 @@ WEATHER_STAGES = OUTDOOR_RAIN_STAGES | {
     "ch2_medic_transport",  # 只下在打開的鐵門外與通風窗外
     "ch2_collection_desk",  # BG-115：市場白天的雨，收帳桌擺在街上
     "ch2_rent_window",  # BG-115：雨只下在窗口後面的街上
+    "ch2_rooftop_tea_morning",  # BG-118：S03 早上的天台，同一把傘下
 }
+KITCHEN_STAGES = {"ch1_pawnshop_kitchen", "ch3_pawnshop_kitchen_morning"}  # tap_water 是水龍頭的水，不是天氣
 
 
 def rain_layers(stage: dict) -> list[dict]:
@@ -38,7 +40,7 @@ def rain_layers(stage: dict) -> list[dict]:
 def weather_layers(stage_id: str, stage: dict) -> list[dict]:
     return [
         layer for layer in rain_layers(stage)
-        if not (stage_id == "ch1_pawnshop_kitchen" and layer.get("id") == "tap_water")
+        if not (stage_id in KITCHEN_STAGES and layer.get("id") == "tap_water")
     ]
 
 
