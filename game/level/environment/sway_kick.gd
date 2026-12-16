@@ -5,6 +5,7 @@ extends Area2D
 ## （著色器的每實體參數 kick），所以同設定的擺設仍共用同一份材質。
 ## 用有阻尼的彈簧回彈；靜止時不跑每影格更新。擺設沒有碰撞形狀以外的作用：不擋子彈、不影響任何判定。
 ## 「減少動態」開啟時不加這段位移。
+## 玩家穿過時依擺設的材質響一聲碰觸聲（BG-125，PropBrushSounds）；敵人與爆炸不出聲。
 
 const GROUP := &"sway_kick"
 const KICK_PARAM := &"kick"
@@ -30,11 +31,14 @@ var _targets: Array[CanvasItem] = []
 var _push := MIN_PUSH
 var _offset := 0.0
 var _velocity := 0.0
+## 碰觸聲的聲音事件（空＝不出聲）與下一次可以再響的時間（毫秒）。
+var _brush_event: StringName = &""
+var _brush_ready_at := 0
 
 
 ## 掛到會搖的擺設上。targets 是套了搖動材質的圖（本體與自發光層），area 是擺設的範圍（本地座標），
-## amplitude 是擺設資料的風吹幅度。資料不合理時不建立並回傳 null，擺設照常只有風吹。
-static func attach(prop: Node2D, targets: Array[CanvasItem], area: Rect2, amplitude: float) -> SwayKick:
+## amplitude 是擺設資料的風吹幅度；prop_id 決定碰觸聲的材質（空＝不出聲）。資料不合理時不建立並回傳 null，擺設照常只有風吹。
+static func attach(prop: Node2D, targets: Array[CanvasItem], area: Rect2, amplitude: float, prop_id: StringName = &"") -> SwayKick:
 	if prop == null or targets.is_empty() or not is_finite(amplitude) or amplitude <= 0.0 \
 			or not area.size.is_finite() or area.size.x <= 0.0 or area.size.y <= 0.0:
 		push_warning("[SwayKick] %s 的搖動資料無效，只保留原本的風吹" % (prop.name if prop != null else &"（沒有擺設）"))
@@ -43,6 +47,8 @@ static func attach(prop: Node2D, targets: Array[CanvasItem], area: Rect2, amplit
 	kick.name = "SwayKick"
 	kick._targets = targets
 	kick._push = clampf(amplitude * PUSH_SCALE, MIN_PUSH, MAX_OFFSET)
+	if not prop_id.is_empty():
+		kick._brush_event = PropBrushSounds.event_for(prop_id)
 	var shape := RectangleShape2D.new()
 	shape.size = area.size
 	var collision := CollisionShape2D.new()
@@ -83,7 +89,27 @@ func _on_body_entered(body: Node2D) -> void:
 	if absf(speed) < absf(mover.velocity.y) * VERTICAL_SHARE:
 		# 直直往上跳起來或落下來碰到：往離開碰撞處的那一邊盪（BG-113）。
 		speed = absf(mover.velocity.y) * VERTICAL_SHARE * (1.0 if global_position.x + _center().x >= mover.global_position.x else -1.0)
+	if mover.collision_layer & Layers.PLAYER:
+		brush(speed / FULL_SPEED)
 	push(speed / FULL_SPEED)
+
+
+## 玩家穿過的碰觸聲：太輕不響，同一件擺設冷卻時間內不連響。回傳有沒有出聲（測試用）。
+func brush(strength: float) -> bool:
+	if _brush_event.is_empty():
+		return false
+	var volume := PropBrushSounds.volume_for(strength)
+	var now := Time.get_ticks_msec()
+	if is_nan(volume) or now < _brush_ready_at:
+		return false
+	_brush_ready_at = now + PropBrushSounds.cooldown_ms()
+	Sfx.play_event(_brush_event, {"volume_db": volume})
+	return true
+
+
+## 這件擺設的碰觸聲事件（空＝不出聲；測試用）。
+func brush_event() -> StringName:
+	return _brush_event
 
 
 ## 給一次推力：strength 是滿推力的倍數，正值往右。連續觸發會疊加，但位移永遠夾在上限內。

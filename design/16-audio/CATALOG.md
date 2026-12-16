@@ -2156,7 +2156,7 @@
 | IMP-0697 | 0.5 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/bottle-glass-cork-01.wav |  |  |
 | IMP-0698 | 0.6 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/bottle-glass-cork-twist-01.wav |  |  |
 | IMP-0699 | 0.5 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/bottle-glass-uncork-01.wav |  |  |
-| IMP-0700 | 95.5 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/chimes-wood-rattle.wav |  |  |
+| IMP-0700 | 95.5 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/chimes-wood-rattle.wav |  | P-ENV-036 |
 | IMP-0701 | 6.4 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/handsaw-sawing-wood-01.wav |  |  |
 | IMP-0702 | 0.5 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/vial-glass-close-01.wav |  |  |
 | IMP-0703 | 0.3 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/vial-glass-open-01.wav |  |  |
@@ -2772,9 +2772,9 @@
 | MEC-0132 | 1.2 | oga_7-mechanical-clicks-and-buzzes／mechanical/mechanical_clicks-03.flac |  |  |
 | MEC-0133 | 0.5 | oga_7-mechanical-clicks-and-buzzes／mechanical/mechanical_clicks-04.flac |  |  |
 | MEC-0134 | 0.5 | oga_7-mechanical-clicks-and-buzzes／mechanical/mechanical_clicks-05.flac |  |  |
-| MEC-0135 | 0.5 | oga_80-cc0-rpg-sfx／chain_01.ogg |  |  |
-| MEC-0136 | 0.5 | oga_80-cc0-rpg-sfx／chain_02.ogg |  |  |
-| MEC-0137 | 0.9 | oga_80-cc0-rpg-sfx／chain_03.ogg |  |  |
+| MEC-0135 | 0.5 | oga_80-cc0-rpg-sfx／chain_01.ogg |  | P-ENV-035 |
+| MEC-0136 | 0.5 | oga_80-cc0-rpg-sfx／chain_02.ogg |  | P-ENV-035 |
+| MEC-0137 | 0.9 | oga_80-cc0-rpg-sfx／chain_03.ogg |  | P-ENV-035 |
 | MEC-0138 | 0.4 | oga_80-cc0-rpg-sfx／lock_01.ogg |  |  |
 | MEC-0139 | 0.4 | oga_80-cc0-rpg-sfx／lock_02.ogg |  |  |
 | MEC-0140 | 0.3 | oga_80-cc0-rpg-sfx／lock_03.ogg |  |  |
@@ -3156,10 +3156,10 @@
 | MEC-0535 | 2.3 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/metal-knife-scrape-01.wav |  |  |
 | MEC-0536 | 2.5 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/metal-knife-scrape-02.wav |  |  |
 | MEC-0537 | 1.2 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/metal-knife-scrape-03.wav |  |  |
-| MEC-0538 | 0.5 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/plastic-bag-drop-01.wav |  |  |
+| MEC-0538 | 0.5 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/plastic-bag-drop-01.wav |  | P-ENV-033 |
 | MEC-0539 | 0.6 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/plastic-bag-drop-02.wav |  |  |
-| MEC-0540 | 0.7 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/plastic-bag-pickup-01.wav |  |  |
-| MEC-0541 | 0.7 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/plastic-bag-pickup-02.wav |  |  |
+| MEC-0540 | 0.7 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/plastic-bag-pickup-01.wav |  | P-ENV-033 |
+| MEC-0541 | 0.7 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/plastic-bag-pickup-02.wav |  | P-ENV-033 |
 | MEC-0542 | 0.2 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/scissors-close-01.wav |  |  |
 | MEC-0543 | 0.4 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/seax-sheathe-01.wav |  |  |
 | MEC-0544 | 1.0 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/seax-sheathe-02.wav |  |  |
@@ -3681,8 +3681,8 @@
 | MOV-0074 | 0.6 | oga_15-vocal-male-strainhurtpainjump-sounds／slightscream-14.flac |  |  |
 | MOV-0075 | 0.8 | oga_15-vocal-male-strainhurtpainjump-sounds／slightscream-15.flac |  |  |
 | MOV-0076 | 0.7 | oga_different-steps-on-wood-stone-leaves-gravel-and-mud／gravel.ogg |  |  |
-| MOV-0077 | 0.4 | oga_different-steps-on-wood-stone-leaves-gravel-and-mud／leaves01.ogg |  |  |
-| MOV-0078 | 0.5 | oga_different-steps-on-wood-stone-leaves-gravel-and-mud／leaves02.ogg |  |  |
+| MOV-0077 | 0.4 | oga_different-steps-on-wood-stone-leaves-gravel-and-mud／leaves01.ogg |  | P-ENV-034 |
+| MOV-0078 | 0.5 | oga_different-steps-on-wood-stone-leaves-gravel-and-mud／leaves02.ogg |  | P-ENV-034 |
 | MOV-0079 | 0.3 | oga_different-steps-on-wood-stone-leaves-gravel-and-mud／mud02.ogg |  |  |
 | MOV-0080 | 0.3 | oga_different-steps-on-wood-stone-leaves-gravel-and-mud／stone01.ogg |  |  |
 | MOV-0081 | 0.2 | oga_different-steps-on-wood-stone-leaves-gravel-and-mud／wood01.ogg |  |  |
@@ -5010,7 +5010,7 @@
 | OTH-0180 | 16.3 | oga_enemy-sounds／enemy_sounds.ogg |  |  |
 | OTH-0181 | 1.2 | oga_erase-escape／erase_0.wav |  |  |
 | OTH-0182 | 3.2 | oga_error／error_0.ogg |  |  |
-| OTH-0183 | 26.9 | oga_fabric-rustling／rustling.ogg |  |  |
+| OTH-0183 | 26.9 | oga_fabric-rustling／rustling.ogg |  | P-ENV-032、P-ENV-034 |
 | OTH-0184 | 0.6 | oga_fx-pack／Various FX/mp3/fx_1.mp3 |  |  |
 | OTH-0185 | 1.2 | oga_fx-pack／Various FX/mp3/fx_2.mp3 |  |  |
 | OTH-0186 | 0.6 | oga_fx-pack／Various FX/mp3/fx_3.mp3 |  |  |

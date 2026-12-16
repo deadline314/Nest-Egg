@@ -653,6 +653,38 @@ func act_dash(_params: Dictionary) -> void:
 # 機關與場景互動
 # ---------------------------------------------------------------------------
 
+## 會晃的擺設被穿過（BG-125）：每件擺設放在玩家前方，玩家走過去一次、回到起點衝過去一次，聽輕重兩種碰觸聲。
+## props（擺設 id 陣列；scene_props 底下的用「資料夾__名稱」，通用擺設直接寫名稱）。
+func act_brush(params: Dictionary) -> void:
+	for id: Variant in params.get("props", []):
+		for dash: bool in [false, true]:
+			arena.place_player()
+			var data := PropLibrary.find_in(StringName(str(id)), _prop_dirs(str(id)))
+			if data == null:
+				_fail("找不到擺設 %s" % id)
+				return
+			var prop := PropNode.new()
+			prop.setup(data, Vector2(arena.player.global_position.x + 3.0 * LabArena.TILE, LabArena.FLOOR_Y - data.size.y))
+			arena.level._entities.add_child(arena.adopt(prop))
+			if not await _wait(0.3):
+				return
+			arena.hold(&"move_right")
+			if dash:
+				await arena.tap(&"dash")
+			if not await _wait(1.2 if not dash else 0.7):
+				return
+			arena.release(&"move_right")
+			if not await _wait(0.8):
+				return
+			prop.queue_free()
+	await _wait(TAIL_TIME)
+
+
+static func _prop_dirs(id: String) -> PackedStringArray:
+	var pack := id.get_slice("__", 0) if id.contains("__") else ""
+	return PackedStringArray(["res://data/environment/scene_props/" + pack] if not pack.is_empty() else [PropLibrary.DEFAULT_DIR])
+
+
 ## 玩家撥開關，同頻道的閘門打開再放下。switch、gate（data/props 的檔名，預設 switch_a、gate_a）。
 func act_mechanism(params: Dictionary) -> void:
 	var gate := arena.spawn_prop("res://data/props/%s.tres" % _text(params, "gate", "gate_a"), 4.0)

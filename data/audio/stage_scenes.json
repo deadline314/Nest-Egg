@@ -1800,6 +1800,32 @@
     ]
    },
    "tip": "玩家輪流用六把槍連打兩個會還手的敵人，最後一次爆炸、一次重擊；聽自己的槍聲與受傷最清楚、命中其次、敵人的槍聲與叫聲在後面"
+  },
+  "env_brush_soft": {
+   "name": "穿過布料、塑膠、枝葉",
+   "group": "機關",
+   "action": "brush",
+   "params": {
+    "props": [
+     "rain_chase_alley__wet_laundry",
+     "anchor_phone_booth__trash_bags",
+     "clinic__fern_pot"
+    ]
+   },
+   "tip": "每件擺設走過一次、衝過一次：晾衣是布料聲、垃圾袋是塑膠聲、蕨類是枝葉聲；走路比衝刺小聲"
+  },
+  "env_brush_metal": {
+   "name": "碰到吊鏈、吊燈、風鈴",
+   "group": "機關",
+   "action": "brush",
+   "params": {
+    "props": [
+     "dock_warehouse__hoist_chain",
+     "pawnshop_front__hanging_bulb",
+     "sunlit_noodle_stall__wind_chime"
+    ]
+   },
+   "tip": "吊鏈是鏈條聲，吊燈用同一組調高變小，風鈴是一串鈴聲"
   }
  },
  "slots": {
@@ -2463,6 +2489,21 @@
   ],
   "P-AMB-018": [
    "env_weather_cover"
+  ],
+  "P-ENV-032": [
+   "env_brush_soft"
+  ],
+  "P-ENV-033": [
+   "env_brush_soft"
+  ],
+  "P-ENV-034": [
+   "env_brush_soft"
+  ],
+  "P-ENV-035": [
+   "env_brush_metal"
+  ],
+  "P-ENV-036": [
+   "env_brush_metal"
   ]
  }
 }

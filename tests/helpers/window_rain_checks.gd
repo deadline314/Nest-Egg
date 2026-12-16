@@ -149,7 +149,9 @@ static func _check_stage(suite: TestSuite) -> void:
 		await suite.frames(1)
 	var clock: float = layer.call(&"clock")
 	suite.runner.get_tree().paused = true
-	await suite.frames(4)
+	# 等畫面影格，不等物理影格：負載高時一個畫面影格會補跑好幾個物理影格，中間不會處理。
+	for i in 4:
+		await suite.runner.get_tree().process_frame
 	var moving: float = layer.call(&"clock")
 	var diag := "can %s/%s mode %d/%d/%d scale %.2f paused %s" % [layer.can_process(), stage.can_process(), layer.process_mode, layer.get_parent().process_mode, stage.process_mode, Engine.time_scale, suite.runner.get_tree().paused]
 	suite.runner.get_tree().paused = false

@@ -1044,11 +1044,17 @@
   "license": "CC0-1.0",
   "page": "https://opengameart.org/content/80-cc0-rpg-sfx",
   "files_used": [
+   "chain_01.ogg",
+   "chain_02.ogg",
+   "chain_03.ogg",
    "stones_01.ogg",
    "stones_02.ogg",
    "stones_03.ogg"
   ],
   "outputs": [
+   "res://audio/sfx/brush_chain_01.ogg",
+   "res://audio/sfx/brush_chain_02.ogg",
+   "res://audio/sfx/brush_chain_03.ogg",
    "res://audio/sfx/mat_concrete_01.ogg",
    "res://audio/sfx/mat_concrete_02.ogg",
    "res://audio/sfx/mat_concrete_03.ogg"
@@ -1146,6 +1152,20 @@
    "res://audio/sfx/spin_01.ogg"
   ]
  },
+ "oga_different-steps-on-wood-stone-leaves-gravel-and-mud": {
+  "title": "Different steps on wood, stone, leaves, gravel and mud",
+  "author": "?",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+  "files_used": [
+   "leaves01.ogg",
+   "leaves02.ogg"
+  ],
+  "outputs": [
+   "res://audio/sfx/brush_foliage_01.ogg",
+   "res://audio/sfx/brush_foliage_02.ogg"
+  ]
+ },
  "oga_dog-snarl-grunt-grumble": {
   "title": "Dog Snarl Grunt Grumble",
   "author": "?",
@@ -1229,15 +1249,41 @@
    "res://audio/sfx/door_slide_01.ogg"
   ]
  },
+ "oga_fabric-rustling": {
+  "title": "Fabric Rustling",
+  "author": "Iochi Glaucus",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/fabric-rustling",
+  "files_used": [
+   "rustling.ogg"
+  ],
+  "outputs": [
+   "res://audio/sfx/brush_cloth_01.ogg",
+   "res://audio/sfx/brush_cloth_02.ogg",
+   "res://audio/sfx/brush_cloth_03.ogg",
+   "res://audio/sfx/brush_cloth_04.ogg",
+   "res://audio/sfx/brush_foliage_03.ogg"
+  ]
+ },
  "oga_fantasy-sound-effects-tinysized-sfx": {
   "title": "Fantasy Sound Effects (Tinysized SFX)",
   "author": "Vehicle",
   "license": "CC0-1.0",
   "page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
   "files_used": [
-   "sfx-cc0/cloth-pouch-shake-02.wav"
+   "sfx-cc0/chimes-wood-rattle.wav",
+   "sfx-cc0/cloth-pouch-shake-02.wav",
+   "sfx-cc0/plastic-bag-drop-01.wav",
+   "sfx-cc0/plastic-bag-pickup-01.wav",
+   "sfx-cc0/plastic-bag-pickup-02.wav"
   ],
   "outputs": [
+   "res://audio/sfx/brush_chime_01.ogg",
+   "res://audio/sfx/brush_chime_02.ogg",
+   "res://audio/sfx/brush_chime_03.ogg",
+   "res://audio/sfx/brush_plastic_01.ogg",
+   "res://audio/sfx/brush_plastic_02.ogg",
+   "res://audio/sfx/brush_plastic_03.ogg",
    "res://audio/sfx/rattle_01.ogg"
   ]
  },

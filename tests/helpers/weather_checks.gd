@@ -277,7 +277,9 @@ static func _check_level(suite: TestSuite) -> void:
 	await suite.frames(3)
 	var frozen := is_equal_approx(rain._time, time_before) and is_equal_approx(float(rain._materials[RainLayer.NEAR_LAYER].get_shader_parameter(&"clock")), clock_before)
 	suite.runner.get_tree().paused = false
-	await suite.frames(3)
+	# 等畫面影格：負載高時一個畫面影格會補跑好幾個物理影格，雨的時鐘只在畫面影格走。
+	for i in 3:
+		await suite.runner.get_tree().process_frame
 	suite.check(frozen and rain._time > time_before, "the rain freezes while the game is paused and carries on afterwards")
 	suite.check(is_equal_approx(level._lighting.lightning_rate, Weather.lightning_rate(&"ch6_broadcast_outside")) and is_equal_approx(level._lighting.near_lightning_rate, Weather.near_lightning_rate(&"ch6_broadcast_outside")), "the level hands the weather's lightning rates to the lighting")
 	await suite.end_level(level)

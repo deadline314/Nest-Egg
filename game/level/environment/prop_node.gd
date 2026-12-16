@@ -111,7 +111,7 @@ func _ready() -> void:
 		var swaying: Array[CanvasItem] = [sprite]
 		if _glow_sprite != null:
 			swaying.append(_glow_sprite)
-		SwayKick.attach(self, swaying, Rect2(Vector2.ZERO, data.size), kicked)
+		SwayKick.attach(self, swaying, Rect2(Vector2.ZERO, data.size), kicked, data.id)
 	set_process(data.has_glow or data.light_radius > 0.0 or (data.steam and data.steam_wisps.is_empty()))
 	_time = randf() * 10.0
 

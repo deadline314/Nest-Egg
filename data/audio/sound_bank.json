@@ -1792,6 +1792,55 @@
    "pack": "fs_cc0-rain-window",
    "volume_db": 0.0,
    "loop": true
+  },
+  "brush_cloth": {
+   "files": [
+    "res://audio/sfx/brush_cloth_01.ogg",
+    "res://audio/sfx/brush_cloth_02.ogg",
+    "res://audio/sfx/brush_cloth_03.ogg",
+    "res://audio/sfx/brush_cloth_04.ogg"
+   ],
+   "pack": "oga_fabric-rustling",
+   "volume_db": 0.0
+  },
+  "brush_plastic": {
+   "files": [
+    "res://audio/sfx/brush_plastic_01.ogg",
+    "res://audio/sfx/brush_plastic_02.ogg",
+    "res://audio/sfx/brush_plastic_03.ogg"
+   ],
+   "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+   "volume_db": 0.0
+  },
+  "brush_foliage": {
+   "files": [
+    "res://audio/sfx/brush_foliage_01.ogg",
+    "res://audio/sfx/brush_foliage_02.ogg",
+    "res://audio/sfx/brush_foliage_03.ogg"
+   ],
+   "pack": [
+    "oga_different-steps-on-wood-stone-leaves-gravel-and-mud",
+    "oga_fabric-rustling"
+   ],
+   "volume_db": 0.0
+  },
+  "brush_chain": {
+   "files": [
+    "res://audio/sfx/brush_chain_01.ogg",
+    "res://audio/sfx/brush_chain_02.ogg",
+    "res://audio/sfx/brush_chain_03.ogg"
+   ],
+   "pack": "oga_80-cc0-rpg-sfx",
+   "volume_db": 0.0
+  },
+  "brush_chime": {
+   "files": [
+    "res://audio/sfx/brush_chime_01.ogg",
+    "res://audio/sfx/brush_chime_02.ogg",
+    "res://audio/sfx/brush_chime_03.ogg"
+   ],
+   "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+   "volume_db": 0.0
   }
  }
 }

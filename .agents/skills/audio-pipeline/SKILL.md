@@ -39,6 +39,7 @@ description: 把 CC0 音效與音樂換進 Nest Egg 的完整流程：找來源�
 - 原始檔的音量差異很大（-4 到 -43 LUFS），一律經加工標準化，不要直接複製。
 - Firearm Library 是 96 kHz／24 bit 立體聲、5–30 秒；自動找第一發的結果只是參考，用 `inspect_audio.py` 確認後手動指定 `start`／`end`。
 - 缺檔測試用的 id 與路徑要含 `test_audio_`，`tools/run_tests.sh` 才會忽略它們的預期錯誤。
+- `build_audio.py --only` 不會更新 `LICENSES.json`（只有不帶 `--only` 的完整建置才重寫）。只建新音效時，要自己把新素材包與用到的檔案、輸出補進授權登記，否則 AudioSuite 會報「pack 不在授權登記裡」。
 
 ## 實驗室的畫面情境（新增聲音位置時一併處理）
 
