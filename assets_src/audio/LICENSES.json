@@ -835,7 +835,6 @@
    "dishes_02.ogg",
    "glass_01.ogg",
    "glass_02.ogg",
-   "glass_03.ogg",
    "glass_04.ogg",
    "glass_05.ogg"
   ],
@@ -845,7 +844,6 @@
    "res://audio/sfx/mat_glass_02.ogg",
    "res://audio/sfx/mat_glass_03.ogg",
    "res://audio/sfx/mat_glass_04.ogg",
-   "res://audio/sfx/mat_glass_05.ogg",
    "res://audio/sfx/ricochet_01.ogg",
    "res://audio/sfx/ricochet_02.ogg"
   ]
@@ -904,7 +902,6 @@
   "license": "CC0-1.0",
   "page": "https://opengameart.org/content/16-monster-growls",
   "files_used": [
-   "monster.1.ogg",
    "monster.10.ogg",
    "monster.11.ogg",
    "monster.12.ogg",
@@ -918,8 +915,7 @@
    "res://audio/sfx/death_creature_03.ogg",
    "res://audio/sfx/hurt_creature_01.ogg",
    "res://audio/sfx/hurt_creature_02.ogg",
-   "res://audio/sfx/hurt_creature_03.ogg",
-   "res://audio/sfx/hurt_creature_04.ogg"
+   "res://audio/sfx/hurt_creature_03.ogg"
   ]
  },
  "oga_20-sword-sound-effects-attacks-and-clashes": {

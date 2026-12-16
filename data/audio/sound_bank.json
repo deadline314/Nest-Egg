@@ -538,8 +538,7 @@
     "res://audio/sfx/mat_glass_01.ogg",
     "res://audio/sfx/mat_glass_02.ogg",
     "res://audio/sfx/mat_glass_03.ogg",
-    "res://audio/sfx/mat_glass_04.ogg",
-    "res://audio/sfx/mat_glass_05.ogg"
+    "res://audio/sfx/mat_glass_04.ogg"
    ],
    "pack": "oga_100-cc0-sfx",
    "volume_db": 0.0
@@ -681,8 +680,7 @@
    "files": [
     "res://audio/sfx/hurt_creature_01.ogg",
     "res://audio/sfx/hurt_creature_02.ogg",
-    "res://audio/sfx/hurt_creature_03.ogg",
-    "res://audio/sfx/hurt_creature_04.ogg"
+    "res://audio/sfx/hurt_creature_03.ogg"
    ],
    "pack": "oga_16-monster-growls",
    "volume_db": -5.0,
