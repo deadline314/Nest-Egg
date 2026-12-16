@@ -232,11 +232,24 @@ LEDGER_CONTROLS = replace(
 # --- 市集電話亭（S14）：art/environment/scenes/anchor_phone_booth.webp，疊上關卡裡同一座電話亭 --------------
 # 量自立繪：人行道從牆腳 y≈249 到路緣 y≈304，演員與電話亭都站在 292。捲門高約 180（1.5 身高，車庫門），縮放 2.0。
 BOOTH_FLOOR = booth_return_staging.FLOOR
+# 電話亭（BG-121）：亭子是關卡裡同一座（門、把手、玻璃、話機、頂蓋都畫在圖上），用畫裡自己的光呈現，
+# 不然只靠遠處的路燈，亭身會暗到只剩頂燈與玻璃。右半邊鐵捲門旁的牆上一盞壓暗的壁燈，照出牆、濕地與三位街坊的輪廓。
+BOOTH_WALL_LAMP_X = 422
+BOOTH_WALL_LAMP_Y = 146
+_BOOTH_WALL_LAMP = {**prop_layer("lamps", "lamps__bulkhead_wall", BOOTH_WALL_LAMP_X, BOOTH_FLOOR, 2.0, glow=True),
+                    "lighting": "baked", "modulate": "#8fb4c0", "support": "鎖在鐵捲門旁的牆上"}
+_BOOTH_WALL_LAMP["pos"] = [BOOTH_WALL_LAMP_X, BOOTH_WALL_LAMP_Y]
 BOOTH = Stage(
     "ch2_phone_booth", floor=BOOTH_FLOOR, scale=booth_return_staging.SCALE, shot=(300, 196, 1.15),
     layers=({"kind": "gradient", "top": "#05080c", "bottom": "#0c141a", "parallax": 0.0},
             background("anchor_phone_booth", modulate="#c8d2dc"),
-            prop_layer("anchor_phone_booth", "anchor_phone_booth__phone_booth", 150, BOOTH_FLOOR, 2.0, glow=True),
+            {"kind": "glow", "pos": [BOOTH_WALL_LAMP_X + 7, BOOTH_WALL_LAMP_Y + 40], "radius": 110, "stretch": [1.0, 1.3],
+             "color": "#8fc4d0", "intensity": 0.5, "additive": True, "alpha": 0.45},
+            {"kind": "glow", "pos": [BOOTH_WALL_LAMP_X + 7, BOOTH_FLOOR + 6], "radius": 70, "stretch": [2.2, 0.35],
+             "color": "#8fc4d0", "intensity": 0.5, "additive": True, "alpha": 0.35},
+            _BOOTH_WALL_LAMP,
+            {**prop_layer("anchor_phone_booth", "anchor_phone_booth__phone_booth", 150, BOOTH_FLOOR, 2.0, glow=True),
+             "lighting": "baked", "modulate": "#b4c4c8"},
             {"kind": "glow", "pos": [174, 190], "radius": 140, "color": "#7fe0c8", "intensity": 0.8, "additive": True, "alpha": 0.35,
              "pulse": 0.08, "pulse_depth": 0.25},
             {"kind": "rain", "depth": "front", "opacity": 0.3},
