@@ -373,6 +373,7 @@
   },
   "alley": {
    "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
+   "anchor_phone_booth__phone_booth_warm": "電話亭（存檔點，第五章暖燈）",
    "mezzanine__grating_stairs": "通上層的鐵網階梯",
    "sluice_hall__catwalk_section": "屋簷下的檢修走道",
    "basement_door__leaking_pipe": "後巷地下室門口的漏水管",
@@ -383,6 +384,7 @@
   "street": {
    "neon_market__debt_desk": "收帳人在路障擺的收帳桌（第一章街道）",
    "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
+   "anchor_phone_booth__phone_booth_warm": "電話亭（存檔點，第五章暖燈）",
    "pawnshop_front__pawn_sign_street": "當舖門楣上方的招牌",
    "pawnshop_front__hanging_bulb": "小店門口吊著的燈泡（第一章街道）",
    "cables_hang": "倉庫門燈的電線，雨裡會晃（第一章街道碼頭）",
@@ -391,11 +393,13 @@
   },
   "plaza": {
    "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
+   "anchor_phone_booth__phone_booth_warm": "電話亭（存檔點，第五章暖燈）",
    "mezzanine__grating_stairs": "廣場邊通上層的鐵網階梯",
    "sluice_hall__water_level_gauge_tower": "廣場邊的水位計塔（第三章地標）"
   },
   "market": {
    "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
+   "anchor_phone_booth__phone_booth_warm": "電話亭（存檔點，第五章暖燈）",
    "accounting_lobby__contract_stand": "收帳人擺在攤道的簽約台",
    "rooftop__stairwell_hut": "攤道上層的屋頂樓梯間"
   },
@@ -407,6 +411,7 @@
    "ch2_medic_transport__loader_body": "帳房裡的裝卸機（第二章 S13 過場舞台：鷺被長臂掃中的那台）",
    "ch2_medic_transport__vent_window": "帳房牆上的通風窗（第二章 S13 過場舞台）",
    "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
+   "anchor_phone_booth__phone_booth_warm": "電話亭（存檔點，第五章暖燈）",
    "common__unsent_dunning_letters": "暗櫃裡的催收單（劇情收藏）"
   },
   "warehouse": {
@@ -433,12 +438,14 @@
   },
   "office": {
    "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
+   "anchor_phone_booth__phone_booth_warm": "電話亭（存檔點，第五章暖燈）",
    "clinic__gatekeeper_desk": "守門人的櫃台",
    "common__ac_service_hatch": "空調維修口（劇情收藏）",
    "recording_booth__reel_recorder": "原帳辦公室檔案櫃上的錄音機（第四章劇情）"
   },
   "outdoor_works": {
    "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
+   "anchor_phone_booth__phone_booth_warm": "電話亭（存檔點，第五章暖燈）",
    "clinic__public_rate_poster": "夾層通道的宣導海報",
    "harbor_plaza__freight_lift": "廣場貨梯的上層出口",
    "harbor_plaza__lift_control_box": "貨梯控制箱"
@@ -484,6 +491,7 @@
   "anchor_phone_booth__leaning_bicycle": "vehicle",
   "anchor_phone_booth__news_rack": "tall_storage",
   "anchor_phone_booth__phone_booth": "structure",
+  "anchor_phone_booth__phone_booth_warm": "structure",
   "anchor_phone_booth__poster_wall": "wall_decor",
   "anchor_phone_booth__restore_arrow_sign": "floor_sign",
   "anchor_phone_booth__shutter_graffiti": "shutter",

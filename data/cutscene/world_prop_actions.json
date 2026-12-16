@@ -366,7 +366,7 @@
     "scene": "ch5_t_make_ledger_call",
     "level": "res://data/levels/ch5_phone_alley.tres",
     "source": "res://data/npcs/ch5_paymaster_phone.tres",
-    "prop": "anchor_phone_booth__phone_booth",
+    "prop": "anchor_phone_booth__phone_booth_warm",
     "kind": "press",
     "station": [
       -7.0,

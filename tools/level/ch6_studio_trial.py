@@ -7,11 +7,12 @@ TRIAL = "ch6_trial_broadcast_confirmed"
 YARD_SU = "su_canopy"
 BOOTH_SU = "su_booth"
 MONITOR = "trial_monitor"
+BOOTH_SU_X = 22
 
 OBJECTS = (
     ("ⓢ", YARD_SU, "蘇", "broadcast_outside", 53, 19,
      ("和蘇確認錄音室", "Check the booth with Wake", "蘇と録音室を確認する")),
-    ("ⓣ", BOOTH_SU, "蘇", "recording_booth", 22, 19,
+    ("ⓣ", BOOTH_SU, "蘇", "recording_booth", BOOTH_SU_X, 19,
      ("和蘇試音", "Check the microphone with Wake", "蘇とマイクを確認する")),
     ("ⓜ", MONITOR, "試音稿", "recording_booth", 18, 19,
      ("查看試音稿", "Read the rehearsal script", "音声テストの原稿を読む")),
@@ -26,13 +27,17 @@ def extend_canopy(room):
     room.ceiling(49, 54, 14)
     room.zone(49, "ch6_studio_light", blend=5)
     # 雨棚下的白燈（「亮著白燈的錄音室雨棚」）：照原款寫明、發光壓低，不過曝（NE-462）。
-    room.fixed_lamps({(52, 15): "cage_worklight"}, glow=0.45)
+    # BG-123：燈原本在門口（52），蘇站在 53、正好在光錐外，說話時只剩輪廓；燈移到蘇的頭上，光落在她的臉與門口。
+    room.fixed_lamps({(53, 15): "cage_worklight"}, glow=0.45)
     room.features["landmark"] = "水位尺、前庭泵房與亮著白燈的錄音室雨棚。"
 
 
 def extend_booth(room):
     room.zone(0, "ch6_studio_light", blend=5)
     room.grid.put(13, 13, ".")
+    # BG-123：吊燈原本在 24 欄（吸音板上方），蘇站在 22 欄、在光錐外，說話時臉是暗的；吊燈移到她頭上。
+    room.grid.put(24, 13, ".")
+    room.lamp(BOOTH_SU_X, 13)
     room.prop("recording_booth__glass_window", 8, y=15, support="wall")
     room.prop("recording_booth__foam_panels", 24, y=17, support="wall")
     console = dict(y=18, dy=-10, support="prop",
