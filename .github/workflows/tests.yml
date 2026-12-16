@@ -20,10 +20,10 @@ on:
     - cron: "17 * * * *"   # 每小時（錯開整點，避免和別人一起擠）
   workflow_dispatch:
 
-# 同一個分支有新的推送就取消舊的執行。
+# 同一個分支有新的推送時，正在跑的那一次跑完；排隊中的由最新的推送取代。
 concurrency:
   group: tests-${{ github.ref }}-${{ github.event_name == 'schedule' && 'schedule' || 'change' }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   GODOT_VERSION: "4.7.2-stable"
