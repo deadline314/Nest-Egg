@@ -39,6 +39,23 @@ static func rule(layer: Dictionary) -> Dictionary:
 	return {}
 
 
+## 撐開的傘擋雨的範圍（BG-107）：規則的 rain_shelter 是 [{"x": [左, 右], "top": 頂邊, "drip_drop": 傘緣在頂邊下多少}]（原始貼圖像素），
+## 破掉的地方不列。舞台上用到這張圖的圖層（插畫裡的、演員手上的）都掛上擋雨面：下面不落雨、傘緣兩端滴水。寫錯的項目記錄並略過。
+static func rain_shelters(layer: Dictionary) -> Array[Dictionary]:
+	var found: Array[Dictionary] = []
+	var raw: Variant = rule(layer).get("rain_shelter")
+	if raw == null:
+		return found
+	for entry: Variant in raw if raw is Array else [raw]:
+		var span: Variant = entry.get("x") if entry is Dictionary else null
+		if not span is Array or (span as Array).size() != 2 or not StageLayers._finite(span[0]) or not StageLayers._finite(span[1]) \
+				or float(span[0]) >= float(span[1]) or not StageLayers._finite(entry.get("top")) or not StageLayers._finite(entry.get("drip_drop", 0.0)):
+			push_error("[PropHandling] %s 的「%s」rain_shelter 要寫 {\"x\": [左, 右], \"top\": 頂邊, \"drip_drop\": 數字}，現在是 %s，這一段不擋雨" % [PATH, str(layer.get("path", "")).get_file(), entry])
+			continue
+		found.append({"x0": float(span[0]), "x1": float(span[1]), "top": float(entry["top"]), "drip_drop": float(entry.get("drip_drop", 0.0))})
+	return found
+
+
 ## 傘轉了 angle 弧度（舞台座標，0＝直立）是否太斜：撐開的傘面要朝上，收起的傘垂著或斜靠也不能橫躺。
 static func angle_problem(layer: Dictionary, angle: float) -> String:
 	var found := rule(layer)
