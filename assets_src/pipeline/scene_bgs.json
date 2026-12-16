@@ -1003,6 +1003,27 @@
     "saturation": 1.0
    },
    "prompt": "A rainy night in the lower harbour district of a sinking port city, seen as a flat side elevation at street level: on the right third, the old wooden shopfront of a small pawnshop with a deep tiled eave, rain pouring off the eave in thin streams, one wide shop window glowing warm amber from inside with shelves of pawned clocks, radios and umbrellas faintly visible, a dark wooden door with a glass panel beside it, a small hanging shop lantern unlit; on the left two thirds, a wet stone quay with a low iron railing and bollards, black harbour water beyond with soft broken reflections, far across the water a row of tall apartment blocks dissolving into purple rain mist with only a few dim windows, the upper half of the picture is calm dark purple-blue sky and mist with nothing in it, wet ground with long warm reflections of the shop window, steady heavy rain, deep blue and violet night palette, the warm amber window is the only bright warm colour, painted anime background, quiet and lonely."
+  },
+  {
+   "id": "dawn_noodle_stall_cart",
+   "kind": "scene",
+   "style": "scene",
+   "seed": 4117,
+   "gen": [
+    1536,
+    864
+   ],
+   "px": [
+    1536,
+    864
+   ],
+   "out": "art/environment/scenes/dawn_noodle_stall_cart.webp",
+   "glow": "bulb",
+   "grade": {
+    "brightness": 0.95,
+    "saturation": 1.0
+   },
+   "prompt": "A quiet back-street just before dawn after the rain, seen as a flat side elevation at pavement level: pale grey-blue early morning sky and thick mist between low tenement buildings, closed metal shutters of small shops fading into the mist, tangled power cables overhead; standing on the pavement right of centre, small in the picture (about a quarter of the picture height), an old wooden noodle cart on two spoked wheels with a corrugated tin awning on two thin poles, a steaming broth pot and stacked white bowls on the cart, one round red paper lantern hanging from the awning edge glowing soft warm orange with its paper ribs visible, a closed faded rust-red oil-paper umbrella with bamboo ribs hanging upside down from a hook under the awning; two low square wooden stools stand on the pavement left of the cart; the pavement is a wide flat grey stone surface with a low kerb, the wet road in the bottom fifth has scattered puddles reflecting the sky; the lantern is the only warm light, everything else is cool grey-blue mist, the left half of the picture is calm empty misty street, one consistent painted anime background style with the same thin soft linework on the cart, stools and buildings, peaceful and tender."
   }
  ]
 }
