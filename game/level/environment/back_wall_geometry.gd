@@ -105,7 +105,7 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 			for i in floors:
 				y -= facade.body_height
 				parts.append({"rect": Rect2(left, y, panel, facade.body_height), "path": FacadeData.pick(facade.body, building.floors[i][at] if building != null else key + i * 3 + col % 2 + spread)})
-				if building != null:
+				if building != null and not facade.distant:
 					parts[-1]["room"] = fposmod(0.17 + col * 0.61803 + i * 0.37, 1.0)  # 一個模組是一戶，燈一起閃；黃金比例讓會閃的戶沿街平均分散
 			var lamp: Vector3 = facade.lights.get(str(parts[0]["path"]).get_file().get_basename(), Vector3.ZERO)
 			if lamp.z > 0.0:

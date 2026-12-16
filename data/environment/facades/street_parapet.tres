@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FacadeData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="1_h6sku"]
+
+[resource]
+script = ExtResource("1_h6sku")
+id = &"street_parapet"
+display_name = "屋頂的紅磚女兒牆（到腰）"
+ground = PackedStringArray("res://art/environment/facades/street_parapet_g0.png")
+body = PackedStringArray("res://art/environment/facades/street_parapet_b0.png")
+cap = PackedStringArray("res://art/environment/facades/street_parapet_cap0.png")
+low_wall = true
+ground_height = 20.0
+body_height = 72.0
+cap_height = 16.0
