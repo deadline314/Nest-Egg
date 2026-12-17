@@ -7,6 +7,8 @@ extends Control
 
 signal marker_selected(text: String)
 signal area_selected(path: String)
+## 世界地圖上焦點或游標移到某個區域（左欄顯示那個區域的事）。
+signal area_focused(path: String)
 signal connection_selected(path: String, landing: StringName)
 ## 每次重建標記之後發出（畫面用來更新探索百分比等統計）。
 signal refreshed
@@ -354,34 +356,48 @@ func _world_map() -> void:
 	for level_path: String in grid:
 		var data: LevelData = maps.areas[level_path]["data"]
 		name_width = maxf(name_width, UiKit.font().get_string_size("▲ %s ◆" % data.display_name_for(language), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.caption_size()).x)
-	var single_column := minf(name_width + 14.0, WORLD_NODE.x) + 8.0
+	var single_column := minf(name_width + 26.0, WORLD_NODE.x) + 8.0  # 左邊留圖示的位置
 	# 兩行：每行約一半，再留一個字的餘量（中文不一定剛好對半斷開）。
-	var double_column := ceilf(name_width * 0.5) + UiKit.caption_size() + 14.0 + 8.0
+	var double_column := ceilf(name_width * 0.5) + UiKit.caption_size() + 26.0 + 8.0
 	var columns := _grid_span(grid).x
 	var line_height := UiKit.font().get_height(UiKit.caption_size())
 	_wrap_names = false
-	var node_height := WORLD_NODE.y
+	# 文字放大時節點跟著長高，不讓按鈕自己撐開而疊到上下列。
+	var one_line := maxf(WORLD_NODE.y, line_height + 6.0)
+	var node_height := one_line
 	if avail.x / columns < single_column:
-		if avail.x / columns >= double_column:
-			_wrap_names = true
-			node_height = WORLD_NODE.y + line_height
-		else:
-			grid = _fold_grid(grid, maxi(1, floori(avail.x / single_column)))
+		# 兩行仍放不下才折列；折列時名稱也折成兩行，能多排幾欄、少折幾段，上下列才不會擠在一起。
+		_wrap_names = true
+		if avail.x / columns < double_column:
+			grid = _fold_grid(grid, maxi(1, floori(avail.x / double_column)))
+	grid = _compact_rows(grid)
 	var lo := Vector2i(1 << 20, 1 << 20)
 	var hi := Vector2i(-(1 << 20), -(1 << 20))
 	for cell: Vector2i in grid.values():
 		lo = Vector2i(mini(lo.x, cell.x), mini(lo.y, cell.y))
 		hi = Vector2i(maxi(hi.x, cell.x), maxi(hi.y, cell.y))
 	var span := Vector2(hi - lo) + Vector2.ONE
+	var node_width := minf(WORLD_NODE.x, avail.x / span.x - 8)
+	# 節點寬度有上限；最長的名稱（含左邊圖示與兩側留白）放不下一行就折成兩行，不讓按鈕撐寬。
+	if name_width + 26.0 > node_width:
+		_wrap_names = true
+	if _wrap_names:
+		node_height = one_line + line_height
 	var step := Vector2(avail.x / span.x, minf(avail.y / span.y, node_height * 2.4))
 	var top := PAD + (avail.y - step.y * span.y) * 0.5
-	var node := Vector2(minf(WORLD_NODE.x, step.x - 8), node_height)
+	var node := Vector2(node_width, node_height)
 	var centers: Dictionary = {}
 	var occupied: Dictionary = {}
 	for level_path: String in grid:
 		centers[level_path] = Vector2(PAD, top) + (Vector2(grid[level_path] - lo) + Vector2(0.5, 0.5)) * step
 		occupied[grid[level_path]] = true
 	var states := _world_connection_states(centers)
+	# 去過的區域與它相鄰的區域才顯示名字；更遠的先寫「？？？」，不提前講出後面劇情會去的地方。
+	var named: Dictionary = {}
+	for key: Array in states:
+		for side in 2:
+			if state.explored.has(key[side]) or key[side] == player_path:
+				named[key[1 - side]] = true
 	for key: Array in states:
 		var a: String = key[0]
 		var b: String = key[1]
@@ -396,10 +412,11 @@ func _world_map() -> void:
 		for key: String in state.activated:
 			if key.begins_with(level_path + "@"):
 				activated_here = true
-		var area_name := data.display_name_for(language)
+		var shown := known or current or target or named.has(level_path)
+		var area_name := data.display_name_for(language) if shown else "？？？"
 		var label := ("▲ " if current else "◎ " if target else "") + area_name + (" ◆" if activated_here else "")
-		var tooltip := _text(["開啟%s的地圖。", "%sの地図を開きます。", "Open the map for %s."]) % area_name
-		tooltip += _text([" 已探索。", " 探索済み。", " Visited."] if known else [" 尚未探索。", " 未探索。", " Unexplored."])
+		var tooltip := _text(["開啟%s的地圖。", "%sの地図を開きます。", "Open the map for %s."]) % area_name if shown \
+			else _text(["還沒去過的區域。", "まだ行っていないエリアです。", "An area you haven't reached."])
 		if activated_here:
 			tooltip += _text([" 復原點已啟用，無傳送功能。", " 復帰地点は有効です。転送はできません。", " Checkpoint active. No fast travel."])
 		var accent := Palette.MAGENTA if target else Palette.CYAN if current or known else Palette.UI_MUTED
@@ -407,6 +424,13 @@ func _world_map() -> void:
 		if _wrap_names:
 			button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_world_node_style(button, current, target, known)
+		var icon := MapAreaIcon.new()
+		icon.kind = MapAreaIcon.kind_for(data) if shown else &""
+		icon.color = button.get_theme_color(&"font_color")
+		icon.position = Vector2(6, (node.y - MapAreaIcon.SIZE.y) * 0.5)
+		button.add_child(icon)
+		button.focus_entered.connect(area_focused.emit.bind(level_path))
+		button.mouse_entered.connect(area_focused.emit.bind(level_path))
 		button.pressed.connect(area_selected.emit.bind(level_path))
 
 
@@ -551,6 +575,20 @@ static func _grid_span(grid: Dictionary) -> Vector2:
 
 
 ## 欄數超過 columns 時，依欄分段往下折：第二段從右往左排，第三段再從左往右（蛇形），段與段之間空一列。
+## 拿掉沒有任何節點的列（折列留下的間隔、或區域之間的高低落差），上下順序不變，節點才有足夠的高度。
+static func _compact_rows(grid: Dictionary) -> Dictionary:
+	var rows: Array[int] = []
+	for cell: Vector2i in grid.values():
+		if not rows.has(cell.y):
+			rows.append(cell.y)
+	rows.sort()
+	var compact: Dictionary = {}
+	for key: String in grid:
+		var cell: Vector2i = grid[key]
+		compact[key] = Vector2i(cell.x, rows.find(cell.y))
+	return compact
+
+
 static func _fold_grid(grid: Dictionary, columns: int) -> Dictionary:
 	var lo := Vector2i(1 << 20, 1 << 20)
 	var hi := Vector2i(-(1 << 20), -(1 << 20))
@@ -612,18 +650,26 @@ func _clear_direction(level_path: String, edge: Dictionary) -> Vector2i:
 
 
 func _world_node_style(button: Button, current: bool, target: bool, known: bool) -> void:
-	FlatStyle.row(button, target)
-	var normal := StyleBoxFlat.new()
-	normal.content_margin_left = 6
-	normal.content_margin_right = 6
-	normal.bg_color = FlatStyle.ROW_INVERTED_BG if current else Color(0.05, 0.09, 0.12, 0.95)
-	normal.set_border_width_all(1)
-	normal.border_color = Palette.MAGENTA if target else Color(Palette.CYAN_DIM, 0.8) if known else Palette.UI_LINE_OFF
-	for state_name in [&"normal", &"pressed"]:
+	# 和其他面板同一種切角框。所在區域用亮框與 ▲ 標出，不整格塗亮（避免成為全畫面最亮的一塊）。
+	var edge := Palette.MAGENTA if target else Palette.CYAN if current else Color(Palette.CYAN_DIM, 0.8) if known else Palette.UI_LINE_OFF
+	var fill := Color(0.05, 0.13, 0.16, 0.95) if current else Color(0.04, 0.07, 0.1, 0.92)
+	var normal := ChamferBox.make(fill, edge, 5, 2 if current or target else 1).margins(18, 2, 6, 2)
+	normal.corners = ChamferBox.Corner.TR | ChamferBox.Corner.BL
+	var focus := ChamferBox.make(Color(0.07, 0.15, 0.19, 0.96), Palette.WHITE, 5, 2).margins(18, 2, 6, 2)
+	focus.corners = normal.corners
+	for state_name in [&"normal", &"pressed", &"disabled"]:
 		button.add_theme_stylebox_override(state_name, normal)
-	button.add_theme_color_override(&"font_color", FlatStyle.ROW_INVERTED_TEXT if current else Palette.MAGENTA if target else Palette.UI_TEXT if known else Palette.UI_MUTED)
+	for state_name in [&"hover", &"focus", &"hover_pressed"]:
+		button.add_theme_stylebox_override(state_name, focus)
+	var text := Palette.CYAN if current else Palette.MAGENTA if target else Palette.UI_TEXT if known else Palette.UI_MUTED
+	for color_name in [&"font_color", &"font_pressed_color"]:
+		button.add_theme_color_override(color_name, text)
+	for color_name in [&"font_hover_color", &"font_focus_color", &"font_hover_pressed_color"]:
+		button.add_theme_color_override(color_name, Palette.WHITE)
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UiKit.set_text_role(button, &"caption")
+	if button is UiButton:
+		(button as UiButton).show_marker = false  # 左邊是區域圖示；焦點用白框表示
 
 
 # ---------------------------------------------------------------------------
@@ -683,13 +729,18 @@ func _fit_marker(button: Button, center: Vector2, dimensions: Vector2) -> void:
 func _draw() -> void:
 	for i in _lines.size():
 		var color := _line_colors[i]
+		# 可通行＝實線、受阻＝紅色長虛線加 ×、未確認＝淡的點線；不靠顏色也分得出來。
 		if color == WORLD_OPEN:
 			draw_polyline(_lines[i], color, 2.0)
 		else:
 			var points := _lines[i]
-			var length := 6.0 if color == WORLD_BLOCKED else 2.0
+			var blocked := color == WORLD_BLOCKED
 			for index in range(1, points.size()):
-				draw_dashed_line(points[index - 1], points[index], color, 1.0, length)
+				draw_dashed_line(points[index - 1], points[index], color if blocked else Color(color, 0.6), 1.0, 6.0 if blocked else 1.5)
+			if blocked and points.size() >= 2:
+				var mid := points[points.size() / 2 - 1].lerp(points[points.size() / 2], 0.5)
+				draw_line(mid + Vector2(-3, -3), mid + Vector2(3, 3), color, 1.5)
+				draw_line(mid + Vector2(-3, 3), mid + Vector2(3, -3), color, 1.5)
 	if _texture == null:
 		return
 	# 區域外框：未探索的地方只看得到範圍，不洩漏地形與秘密。
