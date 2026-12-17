@@ -81,7 +81,7 @@ def apply_policy(check: bool = False) -> int:
                 changed += 1
                 if not check:
                     indents = [len(m.group(1)) for m in re.finditer(r"^([ ]+)\S", original, re.M)]
-                    path.write_text(json.dumps(data, ensure_ascii=False, indent=min(indents, default=1)) + "\n", encoding="utf-8")
+                    path.write_text(json.dumps(data, ensure_ascii=False, indent=min(indents, default=1)) + "\n", encoding="utf-8", newline="\n")  # Godot writes LF; CRLF here made every import flip the files
     # Keep the original world dimensions of scale-based parallax, including old
     # foreground strips whose widths differ from the standard tile width.
     for path in (ROOT / "data/environment/themes").rglob("*.tres"):
@@ -101,7 +101,7 @@ def apply_policy(check: bool = False) -> int:
         if text != original:
             changed += 1
             if not check:
-                path.write_text(text, encoding="utf-8")
+                path.write_text(text, encoding="utf-8", newline="\n")  # Godot writes LF; CRLF here made every import flip the files
     for image in sorted(ART.rglob("*")):
         if image.suffix.lower() not in {".png", ".webp", ".jpg"}:
             continue
@@ -143,7 +143,7 @@ def apply_policy(check: bool = False) -> int:
         if text != original or not path.exists():
             changed += 1
             if not check:
-                path.write_text(text, encoding="utf-8")
+                path.write_text(text, encoding="utf-8", newline="\n")  # Godot writes LF; CRLF here made every import flip the files
     print(f"Environment import policy: {changed} {'noncompliant' if check else 'updated'} import/metadata files")
     return changed
 
