@@ -44,6 +44,7 @@ const SCENARIOS := {
 	"live_cable": "res://tools/scenarios/live_cable_scenario.gd",
 	"conveyor": "res://tools/scenarios/conveyor_scenario.gd",
 	"crumbling_walkway": "res://tools/scenarios/crumbling_walkway_scenario.gd",
+	"puzzle_room": "res://tools/scenarios/puzzle_room_scenario.gd",
 	"hiding_spot": "res://tools/scenarios/hiding_spot_scenario.gd",
 	"latch_door": "res://tools/scenarios/latch_door_scenario.gd",
 	"combat_talk": "res://tools/scenarios/combat_talk_scenario.gd",

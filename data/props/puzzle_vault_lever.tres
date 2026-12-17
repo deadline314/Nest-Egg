@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MechanismData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/mechanism_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"puzzle_vault_lever"
+kind = 2
+display_name = "儲物間開關"
+localized_names = Dictionary[String, String]({"en": "Storeroom lever", "ja": "物置のレバー"})
+hint = "{interact} 拉下開關：打開底下的儲物間閘門"
+localized_hints = Dictionary[String, String]({"en": "{interact} Pull the lever to open the storeroom gate below", "ja": "{interact} レバーを引いて、下の物置のゲートを開ける"})
+color = Color(1.0, 0.72, 0.28, 1.0)
+channel = &"vault_cache_lever"
