@@ -24,6 +24,14 @@ DOWN = 1.63                                  # 手往桌面伸的方向
 RIN_PALM, K_PALM = [73, 40], [64, 39]
 SHOT = dict(x=312, y=292, zoom=0.9)
 SHOT_HOOK = dict(x=330, y=290, zoom=0.86)      # 拉遠才看得到掛鉤板；再往右就拍到立繪外面
+# 沒有台詞的近景用自己的腳底線（clamp_camera_y：y ≥ feet − 49.7／zoom），台詞鏡頭照舞台地面
+SHOT_RIN = dict(x=392, y=185, zoom=2.8)        # 凜的臉，看著讓到桌子另一頭的老 K（他在畫面左邊外面）
+RIN_FEET = 202
+SHOT_K = dict(x=270, y=190, zoom=2.0)          # 老 K 在等她回答
+K_FEET = 214
+K_KITCHEN_X = -110                             # 往店後的廚房走，出畫面左邊
+SHOT_END = dict(x=360, y=215, zoom=1.6)        # 她一個人抱著帳本站在桌邊
+END_FEET = 246
 
 
 def reach(who, to, time=0.4, hand="front", prop=None, actor_space=False, angle=DOWN, wait_for=True, palm=None):
@@ -49,16 +57,18 @@ def put_down(prop, to):
 
 
 def homecoming(say):
-    """老 K 在桌邊擦標籤 → 凜抱著帳本進門 → 他讓開凳子，問帶傘了嗎 → 她沒有回答、也沒有坐 → 把帳本放到空白標籤下面 →
-    老 K 去替她拿乾外套，停在空著的掛鉤前面。"""
+    """CH4-4「答不出來」（約 50 秒）：老 K 在桌邊擦標籤 → 凜濕著、抱著原帳進門 → 他讓開凳子，問帶傘了嗎 →
+    她看著他，沒有回答（她的近景、他的近景，只有外套滴水的聲音）→ 她把帳本放到空白標籤下面，答的是帳 →
+    他去替她拿乾外套，停在空著的掛鉤前（第二件濕外套不會再掛上去），沒拿外套就說「沒帶就沒帶，先吃飯」，往廚房走 →
+    她把帳本從標籤底下抽回懷裡，站在原地。凜的平常臉就是內容卡要的那種看著他、不說話；老 K 的平常臉是疲倦的等，兩人都不另做表情。"""
     shot = stage("ch4_pawnshop_return", SHOT["x"], SHOT["y"], zoom=SHOT["zoom"], feet=FLOOR)
     return (
         shot, letterbox(),
         dict(actor("old_k", "old_k", K_WORK_X, FLOOR, facing=-1, scale=3.6), layer=0, hands_still=True),
         reach("old_k", TAG_TOP, time=0, hand="back", prop=TAG), hold(TAG, "old_k", "back", TAG_TOP),
-        *(reach("old_k", [x, y], time=0.42) for x, y in ((318, 229), (316, 235), (318, 229), (316, 235))),
-        sfx("door_wood_open", -12), wait(0.3),
-        # 她抱著帳本從右邊的店門進來
+        *(reach("old_k", [x, y], time=0.42) for x, y in ((318, 229), (316, 235)) * 3),
+        sfx("door_wood_open", -12), sfx("shop_bell", -20), wait(0.3),
+        # 她抱著帳本從右邊的店門進來，身上是濕的
         dict(do="prop_move", id=PAPERS, to=[RIN_START_X + PAPERS_HOLD[0], FLOOR + PAPERS_HOLD[1] + 20], time=0),
         dict(actor("rin", "rin", RIN_START_X, FLOOR, facing=-1, scale=3.4), layer=2, hands_still=True),
         dict(do="prop_visible", id=PAPERS, visible=True),
@@ -69,25 +79,43 @@ def homecoming(say):
         # 轉身時標籤跟著帶到身前，再放到桌上
         let_go("old_k", wait_for=False, time=0.15), face("old_k", 1), reach("old_k", [350, 228], time=0.2, hand="back"),
         wait(0.5),
+        sfx("door_wood_close", -16),
         # 標籤放在桌上，他往桌子另一頭站，把凳子讓給她
         reach("old_k", [340, 246], time=0.35, hand="back"), *put_down(TAG, TAG_POS), let_go("old_k", hand="back", wait_for=False),
         move("old_k", K_ASIDE_X, FLOOR, t=0.9), face("old_k", 1),
         wait(0.6),
         say("old_k", "帶傘了嗎？妳把外套脫下來，我拿乾的給妳。"),
-        # 她沒有回答，也沒有坐下
-        wait(2.4),
+        # 她沒有回答，也沒有坐下：她的近景，只聽得到外套滴水；再看他在等
+        cam(**SHOT_RIN, t=0.0, feet=RIN_FEET), sfx("amb_drip", -20),
+        wait(2.8),
+        cam(**SHOT_K, t=0.0, feet=K_FEET),
+        wait(2.0),
+        cam(**SHOT, t=0.0, feet=FLOOR),
+        wait(0.4),
         move("rin", RIN_X, FLOOR, t=0.5),
         reach("rin", [351, 245], time=0.5, hand="back"), *put_down(PAPERS, PAPERS_POS),
-        dict(do="prop_move", id=TAG, to=TAG_ON_PAPERS, time=0.12), let_go("rin", hand="back"),
+        dict(do="prop_move", id=TAG, to=TAG_ON_PAPERS, time=0.12), sfx("foley_paper", -18), let_go("rin", hand="back"),
         wait(0.5),
         say("rin", "我把帳帶回來了。"),
-        wait(1.0),
+        wait(1.6),
         # 他去拿外套：經過她身後，停在掛鉤前，手碰到空著的那支（原本該掛第二件濕外套），放下
         cam(**SHOT_HOOK, t=2.6, feet=FLOOR),
         move("old_k", K_HOOK_X, FLOOR, t=2.6), face("old_k", -1),
         wait(0.5),
-        reach("old_k", EMPTY_HOOK, time=0.7, angle=3.9), wait(1.4), let_go("old_k", time=0.8), wait(1.2),
-        fade(1.0, 1.0),
+        reach("old_k", EMPTY_HOOK, time=0.7, angle=3.9), wait(1.6), let_go("old_k", time=0.8), wait(0.8),
+        # 外套沒拿，他就往廚房走
+        say("old_k", "沒帶就沒帶，先吃飯。"),
+        move("old_k", K_KITCHEN_X, FLOOR, t=4.6, wait_for=False),
+        # 他還在往廚房走，她就把帳本從標籤底下抽回來，抱在懷裡，沒有跟過去
+        wait(2.6),
+        reach("rin", PAPERS_TOP, time=0.5, hand="back", prop=PAPERS),
+        dict(do="prop", id=PAPERS, state="default"), hold(PAPERS, "rin", "back", PAPERS_TOP),
+        dict(do="prop_move", id=TAG, to=TAG_POS, time=0.15), sfx("foley_paper", -20),
+        reach("rin", PAPERS_HOLD, time=0.6, hand="back", actor_space=True),
+        sfx("ch2_sink_rinse", -24),
+        cam(**SHOT_END, t=3.5, feet=END_FEET),
+        wait(4.6),
+        fade(1.0, 1.2),
     )
 
 
