@@ -17,7 +17,7 @@ const TEXT := {
 	&"weapons": ["武器與彈藥", "武器", "Weapons"],
 	&"weapons_help": ["查看彈藥並切換攜帶中的武器", "弾薬を確認して所持武器を切り替える", "Check ammo and switch equipped weapons"],
 	&"weapon_empty": ["沒有武器。", "武器がありません。", "No weapons."],
-	&"weapon_slot_help": ["撿到武器後放在這裡；最多攜帶 %d 把", "拾った武器が入る。最大%d個まで所持できる", "Picked-up weapons go here. Carry up to %d"],
+	&"weapon_slot_help": ["空欄位，最多帶 %d 把武器", "空き枠。武器は%d個まで", "Empty. Carry up to %d weapons"],
 	&"weapon_slot_number": ["欄位 %d", "スロット %d", "Slot %d"],
 	&"weapon_slot_kind": ["%s・欄位 %d", "%s・スロット %d", "%s · Slot %d"],
 	&"weapon_active_badge": ["手上", "装備", "Held"],
