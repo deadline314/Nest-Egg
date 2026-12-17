@@ -438,7 +438,7 @@
 			"height": 24.0,
 			"id": "ch5_pawnshop",
 			"layout_path": "res://data/levels/ch5_pawnshop_map.json",
-			"sha256": "9322a6ed176b8acd9ea8d14f9718c71a2f5fdc56ff385e65b2022f7bc3fdd350",
+			"sha256": "c0abf661fa22b4a2cbc313809dc222e604337f4232634430cee36d7c1945c853",
 			"tile_size": 16.0
 		},
 		{

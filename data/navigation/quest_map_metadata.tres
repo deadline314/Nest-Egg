@@ -5539,7 +5539,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch5_basement_stair.tres": "971ef6b72bb6aa592331295579d5c9faabab4cc44105f8f0429ea628d35abe78",
 "res://data/levels/ch5_gray_path.tres": "c3cca9766c9a9131aaba3de31207e81e803aad55e6f3949bccab1da0997440a7",
 "res://data/levels/ch5_harbor_street.tres": "9244906170307efff1a3c2ba663e55dd3d7cc4235b60ba2839cf3b479f8b74e0",
-"res://data/levels/ch5_pawnshop.tres": "9322a6ed176b8acd9ea8d14f9718c71a2f5fdc56ff385e65b2022f7bc3fdd350",
+"res://data/levels/ch5_pawnshop.tres": "c0abf661fa22b4a2cbc313809dc222e604337f4232634430cee36d7c1945c853",
 "res://data/levels/ch5_phone_alley.tres": "20aa49a6181c47a336444e8e097ad4164fdae7b4eacf851dc0b30d1e14319e6e",
 "res://data/levels/ch5_revival_lounge.tres": "f75761e783dc154a58e26ea02dbab2c432a12b7100ef2a1b30477813854fc9e7",
 "res://data/levels/ch6_ali_homefront.tres": "cb10665fd2c556529db96ce5f16cf51367646206a54e60e03e4b845e64beaba4",

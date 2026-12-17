@@ -1927,6 +1927,15 @@
    "pack": "synth_foley",
    "volume_db": 0.0,
    "note": "NE-562 早上的櫃台：程式合成；見 tools/audio/synth_foley.py"
+  },
+  "drawer_pull": {
+   "files": [
+    "res://audio/sfx/drawer_pull_01.ogg",
+    "res://audio/sfx/drawer_pull_02.ogg"
+   ],
+   "pack": "synth_foley",
+   "volume_db": 0.0,
+   "note": "ST-71 第五章開場：凜在深夜拉開櫃台的抽屜；程式合成，見 tools/audio/synth_foley.py"
   }
  }
 }

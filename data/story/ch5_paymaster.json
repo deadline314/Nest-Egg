@@ -442,6 +442,591 @@
   }
  ],
  "scenes": {
+  "ch5_t_shop_search": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
+     "do": "scene",
+     "id": "ch5_shop_search",
+     "pos": [
+      300.0,
+      215.0
+     ],
+     "zoom": 0.88,
+     "fade": 0.0
+    },
+    {
+     "do": "actor",
+     "id": "old_k",
+     "kind": "old_k",
+     "pos": [
+      150.0,
+      348
+     ],
+     "facing": 1,
+     "scale": 3.6,
+     "weapon": "",
+     "layer": 0,
+     "hands_still": true
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      400.0,
+      348
+     ],
+     "facing": -1,
+     "scale": 3.4,
+     "weapon": "",
+     "layer": 0,
+     "hands_still": true
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 1.4
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "樓下又在滲水，我下去看看。妳先去睡吧。",
+     "ja": "下がまた漏れてる。見てくる。先に寝てろ。",
+     "en": "The basement's leaking again. I'll go look. Get some sleep."
+    },
+    {
+     "do": "face",
+     "id": "old_k",
+     "dir": -1
+    },
+    {
+     "do": "move",
+     "id": "old_k",
+     "to": [
+      0.0,
+      348
+     ],
+     "time": 2.2,
+     "wait": true
+    },
+    {
+     "do": "sfx",
+     "id": "door_steel_open",
+     "volume": -14
+    },
+    {
+     "do": "prop",
+     "id": "basement_door",
+     "state": "open"
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "move",
+     "id": "old_k",
+     "to": [
+      -60.0,
+      348
+     ],
+     "time": 0.9,
+     "wait": true
+    },
+    {
+     "do": "remove",
+     "id": "old_k"
+    },
+    {
+     "do": "sfx",
+     "id": "door_steel_close",
+     "volume": -16
+    },
+    {
+     "do": "prop",
+     "id": "basement_door",
+     "state": "default"
+    },
+    {
+     "do": "camera",
+     "pos": [
+      380.0,
+      178.0
+     ],
+     "zoom": 2.6,
+     "time": 0.0
+    },
+    {
+     "do": "sfx",
+     "id": "step_concrete",
+     "volume": -16
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "sfx",
+     "id": "step_concrete",
+     "volume": -19
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "sfx",
+     "id": "step_concrete",
+     "volume": -22
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "sfx",
+     "id": "step_concrete",
+     "volume": -25
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "sfx",
+     "id": "step_concrete",
+     "volume": -28
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "sfx",
+     "id": "step_concrete",
+     "volume": -31
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "wait",
+     "time": 1.6
+    },
+    {
+     "do": "camera",
+     "pos": [
+      320.0,
+      172.0
+     ],
+     "zoom": 1.9,
+     "time": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      400.0,
+      348
+     ],
+     "time": 0.3,
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      378.0,
+      240.0
+     ],
+     "time": 0.3,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ],
+     "angle": 1.63
+    },
+    {
+     "do": "sfx",
+     "id": "drawer_pull",
+     "volume": -14
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      390.0,
+      240.0
+     ],
+     "time": 0.26,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ],
+     "angle": 1.63
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.18,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      374.0,
+      348
+     ],
+     "time": 0.3,
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      352.0,
+      244.0
+     ],
+     "time": 0.3,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ],
+     "angle": 1.63
+    },
+    {
+     "do": "sfx",
+     "id": "drawer_pull",
+     "volume": -14
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      364.0,
+      244.0
+     ],
+     "time": 0.26,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ],
+     "angle": 1.63
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.18,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      348.0,
+      348
+     ],
+     "time": 0.3,
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      326.0,
+      240.0
+     ],
+     "time": 0.3,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ],
+     "angle": 1.63
+    },
+    {
+     "do": "sfx",
+     "id": "drawer_pull",
+     "volume": -14
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      338.0,
+      240.0
+     ],
+     "time": 0.26,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ],
+     "angle": 1.63
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.18,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      340.0,
+      348
+     ],
+     "time": 0.5,
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      32,
+      70
+     ],
+     "time": 0.35,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ],
+     "space": "prop",
+     "prop": "tag_a"
+    },
+    {
+     "do": "sfx",
+     "id": "foley_paper",
+     "volume": -20
+    },
+    {
+     "do": "prop",
+     "id": "tag_a",
+     "state": "written"
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.2,
+     "wait": true
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      304.0,
+      348
+     ],
+     "time": 0.5,
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      32,
+      70
+     ],
+     "time": 0.35,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ],
+     "space": "prop",
+     "prop": "tag_b"
+    },
+    {
+     "do": "sfx",
+     "id": "foley_paper",
+     "volume": -20
+    },
+    {
+     "do": "prop",
+     "id": "tag_b",
+     "state": "written"
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.2,
+     "wait": true
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      268.0,
+      348
+     ],
+     "time": 0.5,
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      32,
+      70
+     ],
+     "time": 0.35,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ],
+     "space": "prop",
+     "prop": "tag_c"
+    },
+    {
+     "do": "sfx",
+     "id": "foley_paper",
+     "volume": -20
+    },
+    {
+     "do": "prop",
+     "id": "tag_c",
+     "state": "blank"
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.9,
+     "wait": true
+    },
+    {
+     "do": "camera",
+     "pos": [
+      250.0,
+      180.4
+     ],
+     "zoom": 3.0,
+     "time": 1.8
+    },
+    {
+     "do": "wait",
+     "time": 2.6
+    },
+    {
+     "do": "sfx",
+     "id": "mat_metal",
+     "volume": -30
+    },
+    {
+     "do": "wait",
+     "time": 2.2
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 1.4
+    }
+   ],
+   "pose_policy": "supported",
+   "silence_music": true
+  },
   "ch5_t_watch_compare": {
    "mode": "animated",
    "steps": [

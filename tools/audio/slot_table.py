@@ -149,6 +149,7 @@ SFX = [
     ("shop_bell", "ENV", "櫃台銅鈴", "早上的櫃台：客人上門時櫃台上的銅鈴響一下", "ITM", [], {"dur": [0.3, 1.2], "kw": ["bell", "ding", "counter"]}),
     ("ink_stamp", "ENV", "蓋章", "早上的櫃台：收下東西，印章蓋在當票上", "ITM", ["IMP"], {"dur": [0.1, 0.5], "kw": ["stamp", "thud", "paper"]}),
     ("felt_slide", "ENV", "東西在絨布上滑", "早上的櫃台：客人把東西放上墊子，或推回去給客人", "ITM", ["MOV"], {"dur": [0.2, 0.8], "kw": ["slide", "cloth", "felt"]}),
+    ("drawer_pull", "ENV", "拉開木抽屜", "過場演員拉開櫃台、桌子的木抽屜（第五章開場凜翻抽屜）", "ITM", ["MOV"], {"dur": [0.3, 0.9], "kw": ["drawer", "wood", "slide"]}),
     ("ch2_sink_rinse", "ENV", "洗碗池流水", "第二章阿梨家開始沖碗時短暫播放", "OTH", ["AMB"], {"dur": [0.4, 12.0], "kw": ["faucet", "sink", "water"]}),
     ("switch", "ENV", "開關", "撥動機關開關、電源開關", "MEC", [], {"hint": ["switch_lever_button"]}),
     ("gate", "ENV", "閘門", "門閂門升起、遭遇區域封門與開門、淹水坑閘門", "MEC", [], {"hint": ["gate_shutter"]}),

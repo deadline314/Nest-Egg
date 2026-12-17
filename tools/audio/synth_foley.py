@@ -1,4 +1,4 @@
-"""程式合成的櫃台小聲音（NE-562 早上的櫃台）：銅鈴、蓋章、東西在絨布上滑，產生到 assets_src/raw/audio/synth_foley/，再由 pipeline.json 加工。
+"""程式合成的櫃台小聲音（NE-562 早上的櫃台）：銅鈴、蓋章、東西在絨布上滑；ST-71 加上拉開木抽屜，產生到 assets_src/raw/audio/synth_foley/，再由 pipeline.json 加工。
 
 用法：python tools/audio/synth_foley.py [--out 資料夾] [--list] [--register]
 
@@ -51,10 +51,26 @@ def felt_slide(r, n):
     return base.finish(base.place(seconds + 0.05, (rub * swell * grain, 0.0, 1.0), (tail, seconds - 0.04, 0.3)), fade_ms=30.0)
 
 
+def drawer_pull(r, n):
+    """拉開櫃台的木抽屜：卡榫鬆開的一下、木頭對木頭的乾澀摩擦（一頓一頓）、裡面的小東西滾動，拉到底輕輕一碰。"""
+    seconds = 0.42 + 0.08 * n
+    t = base.t_axis(seconds)
+    rub = base.lowpass(base.highpass(r.standard_normal(len(t)), 140.0, 2), 1900.0, 3)
+    chatter = 0.55 + 0.45 * np.abs(np.sin(2 * np.pi * (34.0 + 6.0 * n) * t))   # 木頭卡一下滑一下
+    swell = np.clip(t / 0.05, 0, 1) * np.clip((seconds - t) / 0.06, 0, 1)
+    release = base.modes(r, 0.06, [260.0 * base.jitter(r, 1.0, 0.04), 610.0], [0.025, 0.012], [1.0, 0.4])
+    rattles = [(base.modes(r, 0.05, [2300.0 * base.jitter(r, 1.0, 0.15), 3900.0 * base.jitter(r, 1.0, 0.1)], [0.012, 0.008], [1.0, 0.5]),
+                float(r.uniform(0.1, seconds - 0.08)), float(r.uniform(0.05, 0.12))) for _ in range(3 + n)]
+    stop = base.modes(r, 0.14, [150.0 * base.jitter(r, 1.0, 0.05), 380.0, 820.0], [0.06, 0.035, 0.015], [1.0, 0.45, 0.2])
+    return base.finish(base.place(seconds + 0.16, (release, 0.0, 0.5), (rub * chatter * swell, 0.02, 0.8), *rattles,
+                                  (stop, seconds, 0.9)), fade_ms=30.0)
+
+
 RECIPES = {
     "shop_bell": (1, shop_bell),
     "ink_stamp": (1, ink_stamp),
     "felt_slide": (1, felt_slide),
+    "drawer_pull": (2, drawer_pull),
 }
 
 
