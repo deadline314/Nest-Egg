@@ -5403,7 +5403,7 @@ levels = Dictionary[String, ExtResource("1_fuu4v")]({
 "res://data/levels/level_02.tres": SubResource("Resource_c1k65")
 })
 digests = Dictionary[String, String]({
-"res://data/consumables/med_injector.tres": "0464a1745471706110f2e332dc022765a61177afdb3f3f0116984d8e66e50bb8",
+"res://data/consumables/med_injector.tres": "62dfc5741e425fecfa185f029cc2b854e3218fb13bbc005b697999dd7c019109",
 "res://data/consumables/shield_cell.tres": "deb22cb97db469eb406aeff6abb0751c9727bce6697ddaa4ec4e3d37d862d83b",
 "res://data/enemies/atropos.tres": "eb9327ad119486bc42592a612e85577f7244fc636bf0311a32c13385ad575c7b",
 "res://data/enemies/bomber.tres": "024c4b083d3b3ac43086a77ababf353c201e2044a60a32c8d611a7595785e560",
@@ -5734,22 +5734,22 @@ digests = Dictionary[String, String]({
 "res://data/story_items/rec_wataru_2.tres": "ade8f64b9e6904d989273c16b67384171bd719bb203179d605ba43d6717d2945",
 "res://data/throwables/concrete_chunk.tres": "9b304b80af320bc6b8ec7dee3a17ec48a71173f3dfb9e584640809d34e720bad",
 "res://data/throwables/crate_small.tres": "bad1d161bac1cb1fd31e073c4aecfe960ceea01d56ac616c832dc5b155c7b48f",
-"res://data/throwables/fuel_barrel.tres": "5b856873d923cff4f692d54050c64f6c1ceb2f08774a14d8311ca64b32795286",
+"res://data/throwables/fuel_barrel.tres": "7d7ef4c223d72bdfa3d04d653b983ab8b6d6480e4ec3f21a4ad4d7775055b81d",
 "res://data/throwables/pipe.tres": "6cda9bc1a19842c67e7936d0caaf1b471ae4dcc0ce174b4f3411157837b8f93e",
 "res://data/vehicles/bulwark.tres": "36001ee0e883cf0f7a8bd04a9445abefea73b5cc890de33e855c970ec55a3eec",
 "res://data/weapon_grants/ch1_rifle.tres": "74976ab414d310c32c00652a99106e43d3387ad9fa4d65cec965854c6f36c8e6",
 "res://data/weapon_grants/ch2_shotgun.tres": "b7c87fa698f5396ff5c66b907e53f661e84cd3f3f0006e89ae05c955a2d37e69",
 "res://data/weapon_grants/ch3_laser.tres": "37d6dd717cc15db7d037be5837aa810c6f200d3d965810be87171cea4f1f8a51",
 "res://data/weapon_grants/ch4_railgun.tres": "a4a60e5a470395c40c114336b6252e9e2fe23711edbf70b7742d092ce1c879b5",
-"res://data/weapons/laser.tres": "e53718fd160455430b7b4cc75c81a5555f47dfb6cfe6ecb9d08fb2b3adb36f0f",
+"res://data/weapons/laser.tres": "7efb39c849bba5403e87885f670dc0e8240cc1d7f7883dd4ae6da58b00c9698d",
 "res://data/weapons/launcher.tres": "ff1940311cfac0af76fc95dfe251d81485c3a562adf26afcfc635a5abb8ff906",
 "res://data/weapons/melee/melee_blade.tres": "739d157f220c2f0e794bb638b30bd0e9945b46da7dca1982599560fed8cd0e79",
 "res://data/weapons/melee/melee_dagger.tres": "5aefc6922efaca9abee83f7c24e321ac49ffbcca1fa26932ddf80d983c04d0cb",
 "res://data/weapons/melee/melee_glaive.tres": "f862d1f7185f914c7302f61c414a8ed03c9a4894c882ee935f2de548a31a2f3f",
 "res://data/weapons/melee/melee_maul.tres": "177aed4a1e6af81388230f2213e1e77f6eb279b7f2bbf0931cb545c0bd69ec62",
 "res://data/weapons/melee/melee_whip.tres": "daf784395628b77c2970d232e3e608ed9b834dc5b26aeae89a39bb6da83a98ff",
-"res://data/weapons/railgun.tres": "883b2ca9f16286fb27ebd00f9534a9b3af2192bb0f47679955165c7ada6263c2",
+"res://data/weapons/railgun.tres": "e973ba5f0bbfb853cc5cd1de11f2172c3851b04938f6daf0d319428eed1c0f1b",
 "res://data/weapons/rifle.tres": "3c1b25d6733cfadb4c2faa0b0c68b7503565775874641b4c570516f296d30903",
-"res://data/weapons/smg.tres": "32d5cc703b39e666d575236130870661a4c78dd2fbd0de362964721d5d64bd1b",
-"res://data/weapons/spread.tres": "a375dac6209f2affc2ff50e5faa33999125099588077e0bfe223a1c176d4b61b"
+"res://data/weapons/smg.tres": "70a905e3fe890135e319e2199ce8032a2f50a631cc495ecfc88c13ed66d325b2",
+"res://data/weapons/spread.tres": "9705faf7dce519e476b71849e0b45e3eefa426a4df915f74ea290d428804c62d"
 })
