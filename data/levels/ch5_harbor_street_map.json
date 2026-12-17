@@ -56,6 +56,7 @@
   "props": [
     {"id": "harbor_street__fish_cart", "x": 17, "ground": true},
     {"id": "harbor_street__steam_manhole", "x": 28, "ground": true},
-    {"id": "harbor_street__restore_queue_sign", "x": 46, "ground": true}
+    {"id": "pawnshop_front__pawn_sign_street", "x": 3, "y": 14, "dx": 8, "support": "wall"},
+    {"id": "harbor_street__restore_queue_sign", "x": 48, "dx": 4, "ground": true}
   ]
 }

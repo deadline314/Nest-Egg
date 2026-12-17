@@ -1171,6 +1171,8 @@ localized_prompts = Dictionary[String, String]({
 "en": "{interact} Return to the pawnshop",
 "ja": "{interact} 質屋へ戻る"
 })
+width = 38
+height = 68
 
 [sub_resource type="Resource" id="Resource_5i6kn"]
 script = ExtResource("3_sfgi7")
@@ -4215,7 +4217,7 @@ localized_prompts = Dictionary[String, String]({
 "en": "{interact} Return to the pawnshop",
 "ja": "{interact} 質屋へ戻る"
 })
-width = 32
+width = 38
 height = 68
 
 [sub_resource type="Resource" id="Resource_n2nkm"]
@@ -5460,7 +5462,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch1_vault.tres": "0535f540443905d27fd6524e2b9b869b7862891ce6e40edeae9bef20d982b207",
 "res://data/levels/ch1_warehouse.tres": "bbd27413276d6a059e4c034d94dc34b3d84d13ce2c538838b4555bcace7035dd",
 "res://data/levels/ch2_ali_home.tres": "afcc17be922a00a813d6f0ebc543ff72ce049fbc1e95ce0af67c98d2903cfc28",
-"res://data/levels/ch2_harbor_street.tres": "0bbf6a88779506d22d0c95b7a07cfbc54dc6aa483e2de5c054aae24bbdf83782",
+"res://data/levels/ch2_harbor_street.tres": "ea2a531a1126fbd9b0a32942a32b47656c1dc8e5946de25d4154dc145c846b4b",
 "res://data/levels/ch2_ledger_front.tres": "b26f0487ece6641e62f0684666f688b159f26639b610bbe3936273c895ff1575",
 "res://data/levels/ch2_ledger_office.tres": "55512ae855276070a406e9a1a44d7cce67685b4a8d38d737fe02b1499faa6266",
 "res://data/levels/ch2_loading.tres": "9d7e8bd557e424987ae5f732539609a611a717f4cbe6e3fb12334267d71a6184",
@@ -5495,7 +5497,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch5_basement_archive.tres": "b0b0b8e4a12a61926d81cc67306d93d0203e346d570b991bc7f7cea582002c6d",
 "res://data/levels/ch5_basement_stair.tres": "971ef6b72bb6aa592331295579d5c9faabab4cc44105f8f0429ea628d35abe78",
 "res://data/levels/ch5_gray_path.tres": "56e799f08b425e906800a857631ae97500f509db2508d280af69936d70df4688",
-"res://data/levels/ch5_harbor_street.tres": "0ababd09a5ff3c3b046790837c675ec4514cf51804e491f50f949e4eb420d5b0",
+"res://data/levels/ch5_harbor_street.tres": "4c212f5783f40232102e6d2050e4d1c70bca9cd95c099ebeba749138a6ecb7f6",
 "res://data/levels/ch5_pawnshop.tres": "9322a6ed176b8acd9ea8d14f9718c71a2f5fdc56ff385e65b2022f7bc3fdd350",
 "res://data/levels/ch5_phone_alley.tres": "646333fab8cd4a71fb8938e1425b56f2cfa5faf9b99ca53151e078c54c5f5c0b",
 "res://data/levels/ch5_revival_lounge.tres": "f75761e783dc154a58e26ea02dbab2c432a12b7100ef2a1b30477813854fc9e7",

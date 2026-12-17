@@ -4981,8 +4981,8 @@
 		},
 		"res://data/levels/ch5_harbor_street.tres": {
 			"layout": "res://data/levels/ch5_harbor_street_map.json",
-			"level_sha256": "0ababd09a5ff3c3b046790837c675ec4514cf51804e491f50f949e4eb420d5b0",
-			"layout_sha256": "46b7bb002c7ae5ba1c140151e7911d419e85ee6ba16a9476f399f8e1616acdb4",
+			"level_sha256": "4c212f5783f40232102e6d2050e4d1c70bca9cd95c099ebeba749138a6ecb7f6",
+			"layout_sha256": "e7e2901b0668de7cd109ce8fefdb85933cf949f4aead3ce81bf6d9029f4a35b1",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__fish_cart.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__fish_cart_n.png": false,
@@ -4990,6 +4990,9 @@
 				"res://art/environment/scene_props/harbor_street/harbor_street__steam_manhole.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__steam_manhole_n.png": false,
 				"res://art/environment/scene_props/harbor_street/harbor_street__steam_manhole_glow.png": false,
+				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__pawn_sign.png": true,
+				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__pawn_sign_n.png": false,
+				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__pawn_sign_glow.png": false,
 				"res://art/environment/scene_props/harbor_street/harbor_street__restore_queue_sign.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__restore_queue_sign_n.png": false,
 				"res://art/environment/scene_props/harbor_street/harbor_street__restore_queue_sign_glow.png": false,

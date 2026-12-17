@@ -18,7 +18,8 @@ def configure():
         ("Ⅳ", "hall_street", "harbor_street", "street_hall", "回港區街道", ""),
     ):
         kit.PORTALS[glyph] = dict(
-            id=ident, to=AREA_PATH.format(target), target=arrival, w=32, h=68,
+            id=ident, to=AREA_PATH.format(target), target=arrival,
+            w=38 if glyph == "Ⅱ" else 32, h=68,  # 街上的當舖門和第一、二章街道的當舖門一樣大（BG-124）
             mode=0, style="door", prompt=f"{{interact}} {text}",
             requires=gate, locked=LOCKED if gate else "",
         )
@@ -29,7 +30,7 @@ def configure():
     kit.RES[PEAR_GLYPH] = "res://data/npcs/ch5_pear.tres"
     kit.THEMES.update({
         "harbor_street": ("asphalt", ["shopfront", "shutter_block"], None, 0.12, "sky_storm",
-                          ["harbor_street"]),
+                          ["harbor_street", "pawnshop_front"]),
         # 同一間復原館（NE-462）：和第一、四章一樣的暖色木牆。
         "revival_lounge": ("facility_floor", ["facility_wall"], "lounge_wall", 0.0, "sky_storm",
                            ["revival_lounge"]),
@@ -41,9 +42,21 @@ def _street(ground):
     area.stand(5, "Ⅱ")
     area.stand(10, "P")
     area.stand(51, "Ⅲ")
+    # 混合版（BG-124）：凜進得去的門前是正常大小的樓——當舖（第 5 欄）、當舖後巷口（第 40 欄）、
+    # 復原館與電話亭巷（第 51、54 欄）；其餘是防潮矮牆後、隔一條水道的街邊店面與鐵捲門街屋（這條街原本的兩種樓），只露出上面兩層，上面照舊露出暴雨的天空。
+    # 粉紅亮窗只在最上面一層。第五章當舖在盤點、不做生意（5.01）：招牌照舊掛在門上，門口不擺給客人的傘架。
+    area.buildings = [(0, "street_shop", "03", ["01"], "01"),             # 當舖：櫥窗在左，門前是空牆，樓上是家
+                      (8, "across_shopfront", "00", ["01", "20"], "00"),
+                      (16, "across_shutter_block", "00", ["30", "12"], "00"),
+                      (24, "across_shopfront", "00", ["10", "02"], "00"),
+                      (32, "across_shopfront", "0", ["1", "2"], "0"),
+                      (36, "street_depot", "22", [], "00"),                 # 當舖後巷的巷口：灰牆平房
+                      (44, "across_shutter_block", "0", ["0", "2"], "0"),
+                      (48, "street_slate", "33", [], "01")]                 # 復原館：灰藍灰泥平房，門在第 51 欄，旁邊是電話亭巷口；上面看得到天空
     area.prop("harbor_street__fish_cart", 17)
     area.prop("harbor_street__steam_manhole", 28)
-    area.prop("harbor_street__restore_queue_sign", 46)
+    area.prop("pawnshop_front__pawn_sign_street", 3, y=14, dx=8, support="wall")
+    area.prop("harbor_street__restore_queue_sign", 48, dx=4)              # 排隊牌立在復原館門口
     area.features = {"landmark": "復原服務的排隊牌立在復原館入口外。"}
     return area
 
