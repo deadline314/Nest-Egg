@@ -4821,9 +4821,46 @@
      ]
     },
     {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "front",
+     "to": [
+      318,
+      229
+     ],
+     "time": 0.42,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      64,
+      39
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "front",
+     "to": [
+      316,
+      235
+     ],
+     "time": 0.42,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      64,
+      39
+     ]
+    },
+    {
      "do": "sfx",
      "id": "door_wood_open",
      "volume": -12
+    },
+    {
+     "do": "sfx",
+     "id": "shop_bell",
+     "volume": -20
     },
     {
      "do": "wait",
@@ -4950,6 +4987,11 @@
      "time": 0.5
     },
     {
+     "do": "sfx",
+     "id": "door_wood_close",
+     "volume": -16
+    },
+    {
      "do": "reach",
      "id": "old_k",
      "hand": "back",
@@ -5018,8 +5060,48 @@
      "en": "Did you bring an umbrella? Take off your coat. I’ll get you a dry one."
     },
     {
+     "do": "camera",
+     "pos": [
+      392,
+      185
+     ],
+     "zoom": 2.8,
+     "time": 0.0
+    },
+    {
+     "do": "sfx",
+     "id": "amb_drip",
+     "volume": -20
+    },
+    {
      "do": "wait",
-     "time": 2.4
+     "time": 2.8
+    },
+    {
+     "do": "camera",
+     "pos": [
+      270,
+      190
+     ],
+     "zoom": 2.0,
+     "time": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 2.0
+    },
+    {
+     "do": "camera",
+     "pos": [
+      312,
+      292.8
+     ],
+     "zoom": 0.9,
+     "time": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 0.4
     },
     {
      "do": "move",
@@ -5075,6 +5157,11 @@
      "time": 0.12
     },
     {
+     "do": "sfx",
+     "id": "foley_paper",
+     "volume": -18
+    },
+    {
      "do": "reach",
      "id": "rin",
      "hand": "back",
@@ -5095,7 +5182,7 @@
     },
     {
      "do": "wait",
-     "time": 1.0
+     "time": 1.6
     },
     {
      "do": "camera",
@@ -5143,7 +5230,7 @@
     },
     {
      "do": "wait",
-     "time": 1.4
+     "time": 1.6
     },
     {
      "do": "reach",
@@ -5155,12 +5242,115 @@
     },
     {
      "do": "wait",
-     "time": 1.2
+     "time": 0.8
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "沒帶就沒帶，先吃飯。",
+     "ja": "持ってなかったなら、それでいい。先に飯だ。",
+     "en": "If you didn't, you didn't. Eat first."
+    },
+    {
+     "do": "move",
+     "id": "old_k",
+     "to": [
+      -110,
+      348
+     ],
+     "time": 4.6
+    },
+    {
+     "do": "wait",
+     "time": 2.6
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      44,
+      14
+     ],
+     "time": 0.5,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      73,
+      40
+     ],
+     "space": "prop",
+     "prop": "copied_ledger"
+    },
+    {
+     "do": "prop",
+     "id": "copied_ledger",
+     "state": "default"
+    },
+    {
+     "do": "prop_hold",
+     "id": "copied_ledger",
+     "actor": "rin",
+     "hand": "back",
+     "point": [
+      44,
+      14
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop_move",
+     "id": "blank_tag",
+     "to": [
+      346,
+      265
+     ],
+     "time": 0.15
+    },
+    {
+     "do": "sfx",
+     "id": "foley_paper",
+     "volume": -20
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      -20,
+      -130
+     ],
+     "time": 0.6,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      73,
+      40
+     ],
+     "space": "actor"
+    },
+    {
+     "do": "sfx",
+     "id": "ch2_sink_rinse",
+     "volume": -24
+    },
+    {
+     "do": "camera",
+     "pos": [
+      360,
+      215
+     ],
+     "zoom": 1.6,
+     "time": 3.5
+    },
+    {
+     "do": "wait",
+     "time": 4.6
     },
     {
      "do": "fade",
      "to": 1.0,
-     "time": 1.0
+     "time": 1.2
     }
    ],
    "pose_policy": "supported",
