@@ -87,9 +87,12 @@ def _prop_to(prop: str, to, time: float, wait_for=True) -> dict:
     return dict(do="prop_move", id=prop, to=list(to), time=time, wait=wait_for)
 
 
-def note_steps(note_lines: tuple[str, str]):
-    """門邊看雨 → 走到櫃台 → 拿起便條 → 特寫第一行、第二行 → 收進防水袋 → 鷺來電 → 看了傘桶一眼，沒有拿。"""
-    first, second = note_lines
+RIN_READS = "老 K 的字。"   # 畫面看不出來的只有這件事：是誰寫的。其餘交給特寫
+
+
+def note_steps():
+    """門邊看雨 → 走到櫃台 → 拿起便條 → 特寫第一行（凜認出是老 K 的字）→ 下面那行淡入，不說話 → 收進防水袋 → 鷺來電 →
+    看了傘桶一眼，沒有拿。"""
     return (
         fade(1.0, 0.0),
         stage(STAGE_ID, SHOT_WIDE["x"], SHOT_WIDE["y"], zoom=SHOT_WIDE["zoom"], fade_in=0.0, feet=FLOOR),
@@ -104,10 +107,9 @@ def note_steps(note_lines: tuple[str, str]):
         _reach(NOTE_POS, time=0.6), _reach([74.0, 60.0], time=0.2, prop=NOTE),
         _prop_to(NOTE, NOTE_READ, 0.7), wait(0.5),
         # 特寫：先讀到第一行，往下又是同一句，字更歪
-        _lights("first", 0.6), wait(0.8),
-        say("label", first), wait(0.6),
-        _lights("full", 0.9), wait(1.2),
-        say("label", second), wait(1.4),
+        _lights("first", 0.6), wait(1.6),
+        say("rin", RIN_READS), wait(0.8),
+        _lights("full", 1.2), wait(4.2),
         _lights("counter", 0.6), wait(0.4),
         # 摺好，放進防水袋
         sfx("foley_paper", -12), _prop_to(NOTE, NOTE_INTO_SLEEVE, 0.6), wait(0.2),

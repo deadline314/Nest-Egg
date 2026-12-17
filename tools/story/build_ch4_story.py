@@ -96,8 +96,8 @@ def _living(source, dispatch):
     note_lines = ("櫃台上壓著一張便條，是老 K 的字：「今天下雨，帶傘了嗎？」",
                   "同一張紙的下面，又寫了一次同樣的話，字比較歪。")
     source.add("ch4_t_counter_note", "01", tuple(("label", line) for line in note_lines), mode="animated")
-    # CH4-1 留言條（ST-70）：一進當舖的開場，同兩句便條加上鷺的來電；回訪時櫃台上的便條照舊可以再讀
-    source.add("ch4_t_note_open", "01", steps=ch4_counter_note.note_steps(note_lines), mode="animated", silence_music=True)
+    # CH4-1 留言條（ST-70）：一進當舖的開場，便條特寫自己說話、凜只認出字跡，加上鷺的來電；回訪時櫃台上的便條照舊可以再讀
+    source.add("ch4_t_note_open", "01", steps=ch4_counter_note.note_steps(), mode="animated", silence_music=True)
     dispatch["shift_nurse"] = ["ch4_t_nurse_first", "ch4_t_nurse_signed"]
     source.add("ch4_t_nurse_first", "02", (
         ("shift_nurse", "上週日貨梯泡水，我差點趕不上交班。今天總算準時了。"),

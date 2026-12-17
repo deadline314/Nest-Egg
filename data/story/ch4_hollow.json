@@ -910,39 +910,28 @@
     },
     {
      "do": "wait",
-     "time": 0.8
+     "time": 1.6
     },
     {
      "do": "say",
-     "speaker": "label",
-     "text": "櫃台上壓著一張便條，是老 K 的字：「今天下雨，帶傘了嗎？」",
-     "ja": "カウンターにメモが挟んである。老Kの字だ。「今日は雨。傘は持ったか？」",
-     "en": "A note is pinned under something on the counter, in Old K's handwriting: \"Rain today. Got your umbrella?\""
+     "speaker": "rin",
+     "text": "老 K 的字。",
+     "ja": "老Kの字だ。",
+     "en": "Old K's handwriting."
     },
     {
      "do": "wait",
-     "time": 0.6
+     "time": 0.8
     },
     {
      "do": "fx",
      "kind": "lights",
      "state": "full",
-     "time": 0.9
-    },
-    {
-     "do": "wait",
      "time": 1.2
     },
     {
-     "do": "say",
-     "speaker": "label",
-     "text": "同一張紙的下面，又寫了一次同樣的話，字比較歪。",
-     "ja": "同じ紙の下のほうに、同じ言葉がもう一度書いてある。字は少し傾いている。",
-     "en": "Further down the same sheet, the same words are written again, the letters more crooked."
-    },
-    {
      "do": "wait",
-     "time": 1.4
+     "time": 4.2
     },
     {
      "do": "fx",
