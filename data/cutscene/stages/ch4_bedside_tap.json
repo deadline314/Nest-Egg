@@ -23,18 +23,20 @@
    ],
    "scale": 0.5,
    "filter": "linear",
-   "source_width": 1536
+   "source_width": 1536,
+   "modulate": "#e0e0e0"
   },
   {
    "kind": "sprite",
    "path": "res://art/environment/scenes/nursing_ward_floor_ext.png",
    "pos": [
     -64,
-    396.0
+    316.0
    ],
    "scale": 0.5,
    "filter": "linear",
-   "source_width": 1536
+   "source_width": 1536,
+   "modulate": "#e0e0e0"
   },
   {
    "kind": "rain",

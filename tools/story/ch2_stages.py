@@ -62,10 +62,12 @@ def background(scene: str, modulate: str | None = None) -> dict:
     return layer
 
 
-def floor_extension(scene: str, modulate: str | None = None) -> dict:
+def floor_extension(scene: str, modulate: str | None = None, start_row: int | None = None) -> dict:
     """背景下緣再往下補一段地面（背景最下面 200 列上下翻轉，tools/assets/build_stage_floor_extension.py）：
-    鏡頭要讓腳底在對話框之上，遠景常拍到背景圖底下，補上之後上下黑邊才等高。放在 background() 之後。"""
-    layer = {"kind": "sprite", "path": f"res://art/environment/scenes/{scene}_floor_ext.png", "pos": [-64, -36.0 + 432.0],
+    鏡頭要讓腳底在對話框之上，遠景常拍到背景圖底下，補上之後上下黑邊才等高。放在 background() 之後。
+    start_row：背景最下面是一條平塗的帶子時，延伸圖從背景的這一列開始蓋（建圖時用同一個 --continue-from）。"""
+    top = -36.0 + (432.0 if start_row is None else start_row * 0.5)
+    layer = {"kind": "sprite", "path": f"res://art/environment/scenes/{scene}_floor_ext.png", "pos": [-64, top],
              "scale": 0.5, "filter": "linear", "source_width": 1536}
     if modulate:
         layer["modulate"] = modulate
