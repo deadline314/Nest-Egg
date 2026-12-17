@@ -125,8 +125,8 @@
       ".......................#",
       ".......................#",
       ".................*.....#",
-      ".......*...............#",
       ".......................#",
+      ".......*...............#",
       ".......................#",
       ".......................#",
       "................↞...L..#",
@@ -202,6 +202,8 @@
     {"id": "abandoned_factory__hook_chain", "x": 70, "y": 14, "support": "ceiling", "ceiling_row": 14},
     {"id": "dock_warehouse__wrapped_pallets", "x": 106, "y": 12},
     {"id": "dock_warehouse__wrapped_pallets", "x": 93, "y": 12, "flip": true},
+    {"id": "mezzanine__abandoned_cart", "x": 90, "y": 12, "flip": true},
+    {"id": "common__taped_duty_roster", "x": 92, "y": 9, "dx": 4, "support": "wall"},
     {"id": "mezzanine__hanging_cables", "x": 112, "y": 4, "support": "ceiling", "ceiling_row": 4},
     {"id": "mezzanine__hanging_cables", "x": 49, "y": 22, "support": "ceiling", "ceiling_row": 22},
     {"id": "facility_pipes", "x": 66, "y": 4, "support": "ceiling", "ceiling_row": 4},
@@ -231,5 +233,5 @@
   ],
   "layout_revision": 2,
   "legacy_layout": {"revision": 1, "cell_offset": [0, 32], "cells": {"40,16": [40, 28], "37,16": [37, 28], "28,16": [28, 28], "26,16": [30, 28], "34,16": [34, 28], "22,16": [27, 28], "46,16": [49, 28], "47,16": [47, 28], "72,8": [72, 12], "84,8": [84, 12], "96,8": [96, 12], "70,8": [70, 12], "90,16": [89, 12], "90,8": [90, 12], "65,8": [65, 12], "115,8": [115, 12], "90,6": [90, 6], "52,9": [60, 44], "80,16": [80, 12], "114,16": [114, 28], "118,16": [118, 28], "120,8": [120, 12]}},
-  "lamp_fixtures": {"36,22": "tube_batten", "76,7": "bulkhead_wall", "97,7": "bulkhead_wall", "117,7": "bulkhead_wall", "56,16": {"fixture": "bulkhead_wall", "glow": 0.8, "energy": 0.6, "wall_shadow": false}, "62,15": {"fixture": "bulkhead_wall", "glow": 0.8, "energy": 0.6, "wall_shadow": false}, "107,8": {"fixture": "bulkhead_wall", "glow": 0.8, "energy": 0.6, "wall_shadow": false}, "106,37": "tube_batten"}
+  "lamp_fixtures": {"36,22": "tube_batten", "76,7": "bulkhead_wall", "97,7": "bulkhead_wall", "117,7": "bulkhead_wall", "56,16": {"fixture": "bulkhead_wall", "glow": 0.8, "energy": 0.6, "wall_shadow": false}, "62,15": {"fixture": "bulkhead_wall", "glow": 0.8, "energy": 0.6, "wall_shadow": false}, "107,9": {"fixture": "bulkhead_wall", "glow": 0.8, "energy": 1.0, "radius": 0.6, "wall_shadow": false}, "106,37": "tube_batten"}
 }

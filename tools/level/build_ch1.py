@@ -1196,7 +1196,7 @@ def build_prologue():
     # 射擊線的佈置（BG-20）：每件都對得上「老 K 在店後試當進來的槍」——試貨桌在射擊線、舊靶紙掛牆、
     # 擋彈牆在低靶後面；全部在主角站位之後或牆上，不擋瞄準。
     a.prop('floor_marking', 45)
-    a.prop('pawnshop_front__range_bench', 47)
+    a.prop('pawnshop_front__range_bench', 49, dx=2)   # 桌面在凜的腰（0.55 身高）；擺在第 48 欄的牆柱右邊，靶紙架掛在桌子上方
     a.prop('pawnshop_front__range_target_rack', 50, y=14, support='wall')
     a.prop('pawnshop_front__range_backstop', 60)
     # 訓練器區：橡膠靶、訓練器、衝刺線
@@ -1215,13 +1215,18 @@ def build_prologue():
         a.prop('pawnshop_front__hanging_bulb', x, y=11, support='wall')
     a.prop('radio_workbench__cassette_deck', 27, dy=-31, support='prop', support_id='pawnshop_front__arms_workbench', support_x=26)
     a.prop('revival_lounge__hat_coat_rack', 33, dx=4)   # 站在混凝土台旁的地上，不站在台上
-    a.prop('pawnshop_front__range_bench', 70)
+    a.prop('pawnshop_front__range_bench', 68, dx=8)   # 老 K 身邊；離開第 72 欄的牆柱
     a.prop('pawnshop_front__range_target_rack', 86, y=14, support='wall')
     a.prop('harbor_street__umbrella_stand', 106)
     # 讓試貨區一眼看得出是當舖後面試槍的地方（BG-124）：射擊線邊一座擺著待試槍的槍架，
     # 訓練器那頭一個鎖著收進來還沒試的槍的櫃子。紅磚牆不加水管：兩頭只能斷在牆中間，還會壓到牆上掛的東西。
     a.prop('weapon_racks__guard_rack', 53)
     a.prop('weapon_racks__collector_cabinet', 97)
+    # 成組（BG-124）：老 K 試槍的那一站，腳邊一桶掃起來的彈殼；試貨場盡頭的雜物角，牆上一台抽走火藥煙的換氣扇（會轉），
+    # 下面是寄物箱堆與輪胎。衝刺線那一段（第 99～108 欄）留空。
+    a.prop('pawnshop_front__casing_bucket', 66, y=19, dx=8)   # 地面這一列寫明：第 66 欄上方有高靶平台，不寫會被放到平台上
+    a.prop('pawnshop_front__range_exhaust_fan', 112, y=14, support='wall')   # 0.7 身高、約 1.2 公尺的牆扇，和倉庫那台大的同一張圖
+    a.prop('pawnshop_front__tire_stack', 115)
     # 燈跟著要看的東西走：每一站上方一盞（射擊線、靶與擋彈牆、橡膠靶、訓練器、衝刺線）。原本橡膠靶落在兩盞燈
     # 中間最暗的地方，只剩一塊黑影；一盞燈放在橡膠靶與訓練器中間則兩邊都照不亮。
     for x in (24, 36, 49, 60, 79, 91, 106):
@@ -2070,7 +2075,8 @@ def build_warehouse_pair():
     front.prop('pallet_stack', 4)
     front.prop('mezzanine__abandoned_cart', 112)
     front.prop('forklift', 143)
-    front.prop('abandoned_factory__hook_chain', 123, y=36, support='ceiling')   # 卸貨坑上方的吊鉤
+    front.prop('abandoned_factory__hook_chain', 126, y=36, support='ceiling')   # 卸貨坑上方的吊鉤
+    front.prop('mezzanine__exhaust_fan', 120, y=41, dx=4, support='wall')   # 工作燈右邊高牆上的換氣扇（會轉），被燈照到；燈左邊那片亮牆留著（BG-124）
     back.prop('container_back', 100)
     back.prop('crates_stack', 31)
     back.prop('barrels', 36)
@@ -2083,6 +2089,9 @@ def build_warehouse_pair():
     # 上層走道與中段平台也是一個畫面寬：各要一件會動、一件碰得到的（避開敵人出生點）
     back.prop('dock_warehouse__wrapped_pallets', 106, y=12)               # 走道東段堆上來的貨
     back.prop('dock_warehouse__wrapped_pallets', 93, y=12, flip=True)
+    # 走道東段成組（BG-124）：棧板旁停一台載著工具箱的推車，牆上貼著貨單；鎖場的西段（第 79～88 欄）留空。
+    back.prop('mezzanine__abandoned_cart', 90, y=12, flip=True)   # 從錢幣右邊開始，把手藏在棧板後面
+    back.prop('common__taped_duty_roster', 92, y=9, dx=4, support='wall')
     back.prop('mezzanine__hanging_cables', 112, y=4, support='ceiling')    # 走道兩段之間的缺口上方，不壓到門燈
     back.prop('mezzanine__hanging_cables', 49, y=22, support='ceiling')    # 垂到頭頂，走過會擦到
     front.prop('mezzanine__hanging_cables', 108, y=36, support='ceiling')  # 開關平台頭上，走過會擦到
@@ -2109,7 +2118,7 @@ def build_warehouse_pair():
     # 保險箱平台往上層走道爬的那一段（第 46～66 欄、第 13～28 列）兩邊的燈都照不到，站位與平台邊緣看不見（BG-124）：隔牆兩側的牆上各補一盞。
     CLIMB_LAMP = {'fixture': 'bulkhead_wall', 'glow': 0.8, 'energy': 0.6, 'wall_shadow': False}   # 壓暗；貼著隔牆，不投放大的牆影
     vault_lamps = {(36, 22): 'tube_batten', (76, 7): 'bulkhead_wall', (97, 7): 'bulkhead_wall', (117, 7): 'bulkhead_wall', (56, 16): CLIMB_LAMP, (62, 15): CLIMB_LAMP,
-                   (107, 8): CLIMB_LAMP}   # 走道西段堆貨處的工作燈，貨不再是黑塊
+                   (107, 9): {'fixture': 'bulkhead_wall', 'glow': 0.8, 'energy': 1.0, 'radius': 0.6, 'wall_shadow': False}}   # 走道西段堆貨處的工作燈：光池縮小，貨的頂面照亮、往下漸暗
     for (x, y) in vault_lamps:
         assert back.grid.at(x, y) == '.', f'vault: lamp cell {x},{y} is {back.grid.at(x, y)!r}'
         back.lamp(x, y)

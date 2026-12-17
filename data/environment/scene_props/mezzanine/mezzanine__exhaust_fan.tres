@@ -9,4 +9,7 @@ display_name = "大型換氣扇"
 texture = "res://art/environment/scene_props/mezzanine/mezzanine__exhaust_fan.png"
 has_glow = true
 size = Vector2(75.7, 72)
+spin_region = Rect2(0.12, 0.13, 0.76, 0.8)
+spin_blades = 7
+spin_speed = 0.5
 category = &"scene"

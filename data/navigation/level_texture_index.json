@@ -582,7 +582,7 @@
 		"res://data/levels/ch1_prologue.tres": {
 			"layout": "res://data/levels/ch1_prologue_map.json",
 			"level_sha256": "1221fab3cac29b7f661ece0e05f5bd5786b98ab794cdc46bab081765d08eb4ca",
-			"layout_sha256": "417164bf3a979f20ab2b16fc8b03c075022f86c49fa63298064b8aa5e1325501",
+			"layout_sha256": "286ee72b92386a9ebde0fc97e99ef2a7f96c33624d91eca022dc8d840d2ac40f",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand_n.png": false,
@@ -635,6 +635,12 @@
 				"res://art/environment/scene_props/weapon_racks/weapon_racks__collector_cabinet.png": true,
 				"res://art/environment/scene_props/weapon_racks/weapon_racks__collector_cabinet_n.png": false,
 				"res://art/environment/scene_props/weapon_racks/weapon_racks__collector_cabinet_glow.png": false,
+				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__casing_bucket.png": true,
+				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__casing_bucket_n.png": false,
+				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__casing_bucket_glow.png": false,
+				"res://art/environment/scene_props/mezzanine/mezzanine__exhaust_fan.png": true,
+				"res://art/environment/scene_props/mezzanine/mezzanine__exhaust_fan_n.png": false,
+				"res://art/environment/scene_props/mezzanine/mezzanine__exhaust_fan_glow.png": false,
 				"res://art/environment/materials/concrete_body.png": true,
 				"res://art/environment/materials/concrete_body_n.png": false,
 				"res://art/environment/materials/concrete_body_glow.png": false,
@@ -1139,7 +1145,7 @@
 		"res://data/levels/ch1_vault.tres": {
 			"layout": "res://data/levels/ch1_vault_map.json",
 			"level_sha256": "0535f540443905d27fd6524e2b9b869b7862891ce6e40edeae9bef20d982b207",
-			"layout_sha256": "0190429217ef8c3c548057252c7afa9c7f8e6b08f4be9e62d2a75ffa9d8edc71",
+			"layout_sha256": "469ed8398f99913ea2439f57f24a17e6cb40e9d7cc70c1be8bca425159abbc9b",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__open_container.png": true,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__open_container_n.png": false,
@@ -1183,6 +1189,12 @@
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__hook_chain.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__hook_chain_n.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__hook_chain_glow.png": false,
+				"res://art/environment/scene_props/mezzanine/mezzanine__abandoned_cart.png": true,
+				"res://art/environment/scene_props/mezzanine/mezzanine__abandoned_cart_n.png": false,
+				"res://art/environment/scene_props/mezzanine/mezzanine__abandoned_cart_glow.png": false,
+				"res://art/environment/scene_props/common/common__taped_duty_roster.png": true,
+				"res://art/environment/scene_props/common/common__taped_duty_roster_n.png": false,
+				"res://art/environment/scene_props/common/common__taped_duty_roster_glow.png": false,
 				"res://art/environment/scene_props/mezzanine/mezzanine__hanging_cables.png": true,
 				"res://art/environment/scene_props/mezzanine/mezzanine__hanging_cables_n.png": false,
 				"res://art/environment/scene_props/mezzanine/mezzanine__hanging_cables_glow.png": false,
@@ -1319,7 +1331,7 @@
 		"res://data/levels/ch1_warehouse.tres": {
 			"layout": "res://data/levels/ch1_warehouse_map.json",
 			"level_sha256": "bbd27413276d6a059e4c034d94dc34b3d84d13ce2c538838b4555bcace7035dd",
-			"layout_sha256": "0c9260c2addd65d5cc6276278c693aeb94f160487c714b1b108a5fb7315efa60",
+			"layout_sha256": "60a9dcdede6ed4db870e60f461f7fa7280b91e026f8ac7a1236aebee72c36e84",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock.png": true,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock_n.png": false,
@@ -1369,6 +1381,9 @@
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__hook_chain.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__hook_chain_n.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__hook_chain_glow.png": false,
+				"res://art/environment/scene_props/mezzanine/mezzanine__exhaust_fan.png": true,
+				"res://art/environment/scene_props/mezzanine/mezzanine__exhaust_fan_n.png": false,
+				"res://art/environment/scene_props/mezzanine/mezzanine__exhaust_fan_glow.png": false,
 				"res://art/environment/scene_props/mezzanine/mezzanine__hanging_cables.png": true,
 				"res://art/environment/scene_props/mezzanine/mezzanine__hanging_cables_n.png": false,
 				"res://art/environment/scene_props/mezzanine/mezzanine__hanging_cables_glow.png": false,

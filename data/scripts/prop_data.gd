@@ -66,6 +66,11 @@ const TEXTURE_SCALE := 4
 @export var breathe_region: Rect2 = Rect2()
 @export_range(0.0, 0.25) var breathe_amount: float = 0.04
 @export_range(2.0, 10.0) var breathe_period: float = 3.6
+## 轉動（BG-124）：貼圖裡一圈範圍（通風扇的扇葉）有一道跟著葉片轉的明暗，前面的護網不動。
+## spin_region 是那一圈的外接矩形（UV，寬 0＝不轉）；spin_blades：葉片數（2～12）；spin_speed：每秒幾圈（0.1～3）。
+@export var spin_region: Rect2 = Rect2()
+@export_range(2, 12) var spin_blades: int = 7
+@export_range(0.1, 3.0) var spin_speed: float = 0.6
 ## 只有一小塊會被風吹、被碰到會晃（BG-113）：攤車上的布、燈泡、雨棚的垂邊。最多 4 塊，貼圖 0～1 的範圍，上緣是固定的那一端；
 ## part_sway 是下緣的位移（世界像素）；室內沒有風的寫 0，再寫 nudge：只有被碰到才動。和整件一起搖的 sway 擇一。
 @export var sway_parts: Array[Rect2] = []
@@ -102,6 +107,7 @@ func validate() -> PackedStringArray:
 	if has_local_flow() and not local_flow_valid():
 		problems.append("道具 %s 局部水流 UV 無效" % id)
 	for check: Array in [["熱氣", steam_wisps_problem() if not steam_wisps.is_empty() else ""], ["呼吸", breathe_problem() if breathe_region.size.x > 0.0 else ""],
+			["轉動", spin_problem() if spin_region.size.x > 0.0 else ""],
 			["局部擺動", sway_parts_problem() if not sway_parts.is_empty() else ""], ["動物反應", critter_problem() if critter_range > 0.0 else ""]]:
 		if not str(check[1]).is_empty():
 			problems.append("道具 %s 的%s有問題：%s" % [id, check[0], check[1]])
@@ -164,6 +170,18 @@ func drip_valid() -> bool:
 	if not drip_from.is_finite() or not drip_to.is_finite() or not is_finite(drip_period):
 		return false
 	return unit.has_point(drip_from) and unit.has_point(drip_to) and drip_to.y > drip_from.y 			and drip_period >= LocalDrip.FALL_TIME + LocalDrip.SPLASH_TIME
+
+
+## 轉動的資料問題（空字串＝沒問題）：範圍要在貼圖內、葉片 2～12、每秒 0.1～3 圈。
+func spin_problem() -> String:
+	var r := spin_region
+	if r.position.x < 0.0 or r.position.y < 0.0 or r.end.x > 1.0 or r.end.y > 1.0 or r.size.x <= 0.0 or r.size.y <= 0.0:
+		return "spin_region %s 不在貼圖 0～1 內" % r
+	if spin_blades < 2 or spin_blades > 12:
+		return "spin_blades %d 要在 2～12" % spin_blades
+	if not is_finite(spin_speed) or spin_speed < 0.1 or spin_speed > 3.0:
+		return "spin_speed %s 要在每秒 0.1～3 圈" % spin_speed
+	return ""
 
 
 ## breathe 的資料問題（空字串＝沒問題）：範圍要在貼圖內、幅度 0～0.25、週期 2～10 秒。
