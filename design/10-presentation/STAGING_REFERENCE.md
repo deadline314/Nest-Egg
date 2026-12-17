@@ -47,6 +47,7 @@ H = 1.7 m。下表「出處」欄為原始數值來源。
 | 一般室內天花板 | 2.4–2.7 m | 1.4–1.6H | 【建議】未找到出處；2D 舞台可依構圖再放高，但不應低於 1.25H |
 | 椅座高（餐椅） | 18 in = 457 mm | 0.27H | 【出處】https://planner5d.com/blog/dining-table-height/ |
 | 凳高（標準凳） | 650 mm | 0.38H | 【出處】samsfabrications 同上（來源較弱） |
+| 矮塑膠凳（攤位、病房訪客坐的那種） | 約 380–450 mm | 0.22–0.26H（`low_stool`） | 【建議】市售塑膠矮凳常見高度，未查到單一出處；ST-70 病房的藍色塑膠椅 0.23H |
 | 餐桌面高 | 30 in = 762 mm；另一來源 700–740 mm | 0.41–0.45H | 【出處】planner5d 同上；samsfabrications |
 | 椅座到桌面下緣的大腿空間 | 12 in = 305 mm | 0.18H | 【出處】planner5d / dutchcraftfurniture.com/blogs/news/a-complete-guide-to-dining-table-and-chair-heights |
 | 吧台／櫃檯高 | 42 in = 1067 mm；另一來源 1020–1090 mm | 0.60–0.64H | 【出處】https://plankandbeam.com/blogs/home-inspiration-information/what-height-bar-stool-do-i-need ；samsfabrications |

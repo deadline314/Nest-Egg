@@ -893,7 +893,7 @@
       "hurt": {
         "texture": "head_hurt",
         "path": "art_src/characters/egret/eyes/hurt.png",
-        "sha256": "eb41dc3e81f4b72b5fa0c5020e3a60c835374515145d3f539cb2ce366b9ee81b",
+        "sha256": "ed2a352fc2e4a25283aaa8a6bc7040e39b8bf564502947411179f0cd35a1c93a",
         "mask": [
           [
             [
@@ -933,6 +933,50 @@
           ]
         ],
         "seed": 431
+      },
+      "gentle": {
+        "texture": "head_gentle",
+        "path": "art_src/characters/egret/eyes/gentle.png",
+        "sha256": "e06caf6b3866c81f95e927611d0d205d7840ce2892afe32959ceec9ca077abe0",
+        "mask": [
+          [
+            [
+              468,
+              100
+            ],
+            [
+              490,
+              100
+            ],
+            [
+              490,
+              119
+            ],
+            [
+              468,
+              119
+            ]
+          ],
+          [
+            [
+              468,
+              142
+            ],
+            [
+              499,
+              142
+            ],
+            [
+              499,
+              166
+            ],
+            [
+              468,
+              166
+            ]
+          ]
+        ],
+        "seed": 441
       }
     }
   },

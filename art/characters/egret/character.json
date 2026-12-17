@@ -10,7 +10,8 @@
     "closed_texture": "head_closed",
     "timing": {},
     "expressions": {
-      "hurt": "head_hurt"
+      "hurt": "head_hurt",
+      "gentle": "head_gentle"
     }
   },
   "description": "外觀（skin）定義：textures 是零件圖片的尺寸與支點；parts 是把圖片掛到骨頭上的方式。由 tools/comfyui/cut_layers.py 依分件圖層切出。",
@@ -149,6 +150,18 @@
     },
     "head_hurt": {
       "file": "parts/head_hurt.png",
+      "size": [
+        170,
+        176
+      ],
+      "pivot": [
+        62.0,
+        193.0
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "head_gentle": {
+      "file": "parts/head_gentle.png",
       "size": [
         170,
         176
