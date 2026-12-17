@@ -44,10 +44,7 @@ static func kind_for(id: StringName, features: PackedStringArray = PackedStringA
 	var props: Dictionary = d.get("props", {})
 	var kind := str(props.get(text, props.get(base, "")))
 	if kind.is_empty():
-		for pair: Variant in d.get("keywords", []):
-			if typeof(pair) == TYPE_ARRAY and pair.size() == 2 and ("_" + text).contains("_" + str(pair[0])):
-				kind = str(pair[1])
-				break
+		kind = AudioData.keyword_kind(text, d.get("keywords", []))
 	if kind.is_empty():
 		var by_feature: Dictionary = d.get("features", {})
 		for feature in features:

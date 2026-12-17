@@ -421,6 +421,18 @@
    "fp": "078349d1492a4d0850a0ffd8082d9c452b155d4b",
    "sha1": "0eb3a7812147975e8463e785c9013b0c59ca358a"
   },
+  "audio/sfx/foley_paper_01.ogg": {
+   "fp": "b7fa3c2274d257f5c69883be4cf6766a93638508",
+   "sha1": "76960de06e58095bf40a1cde18872f66eebddb20"
+  },
+  "audio/sfx/foley_paper_02.ogg": {
+   "fp": "e4166639716e66640085a36984cd0721012805cd",
+   "sha1": "599d71f93a133936c7bc9087236bd30d612d2d32"
+  },
+  "audio/sfx/foley_paper_03.ogg": {
+   "fp": "806eab29b7915c8e6deadf3c959c328f6be5b863",
+   "sha1": "b5aab0c7ad2e89d4d3853ccadd3dd3c71786088d"
+  },
   "audio/sfx/gate_01.ogg": {
    "fp": "e76620fdd5e75170107c236c5fc6712adaa29490",
    "sha1": "1bcdbdd5064ad11c9072b76852353320d1966ee7"

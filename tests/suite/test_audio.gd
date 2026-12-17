@@ -31,6 +31,7 @@ func run() -> void:
 	_test_footstep_data()
 	_test_prop_brush()
 	await _test_prop_loops()
+	_test_cutscene_foley()
 	await _test_footsteps_in_play()
 	await _test_melee_weapon_sounds()
 	await _test_zone_signal_and_terrain_surface()
@@ -601,6 +602,25 @@ func _test_footstep_data() -> void:
 
 
 ## 會晃的擺設被玩家穿過的碰觸聲（BG-125）：資料沒錯、名稱歸類對、只有玩家且夠快才響、同一件不連響。
+## 過場演員的小動作聲（BG-133）：道具依材質配聲、表外的不發聲、坐下與起身有衣物聲、站著換姿勢不播。
+func _test_cutscene_foley() -> void:
+	CutsceneFoley.reload_data()
+	var errors := CutsceneFoley.validate(Sfx.has_sound)
+	check(errors.is_empty(), "cutscene foley data has no errors: %s" % ", ".join(errors))
+	var expected := {"hong_letter": "paper", "s11_contract_copy": "paper", "collection_receipt_stamp": "paper", "rin_notebook": "paper",
+			"rin_roof_cup": "ceramic", "ali_lounge_soup_bowl": "ceramic", "kettle": "ceramic", "meal_cover": "ceramic",
+			"chen_raincoat": "cloth", "watcher_black_umbrella": "cloth", "egret_equipment_bag": "cloth", "towel": "cloth",
+			"medic_maintenance_key": "keys", "ali_closing_pear": "", "hong_pen": "", "test_audio_unknown": ""}
+	for id: String in expected:
+		check(CutsceneFoley.kind_for(id) == expected[id], "%s sounds as %s (got %s)" % [id, expected[id], CutsceneFoley.kind_for(id)])
+	check(CutsceneFoley.play_prop("ali_closing_pear") == &"", "a prop that is not in the table stays silent")
+	check(CutsceneFoley.play_prop("hong_letter") == &"foley_paper", "picking up a letter rustles paper")
+	check(CutsceneFoley.play_pose(&"idle", &"sit") == &"brush_cloth" and CutsceneFoley.play_pose(&"sit", &"idle") == &"brush_cloth",
+		"sitting down and getting up rustle clothes")
+	check(CutsceneFoley.play_pose(&"idle", &"listen") == &"" and CutsceneFoley.play_pose(&"sit", &"lie") == &"",
+		"changing between two standing or two low poses makes no sound")
+
+
 ## 會動的場景部件的定點迴圈（BG-131）：資料對得上、最近的部件決定音量、同時發聲的種類有上限、畫面外與過場時不播。
 func _test_prop_loops() -> void:
 	PropLoops.reload_data()

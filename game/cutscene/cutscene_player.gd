@@ -200,6 +200,10 @@ func skip() -> void:
 	_advance_requested = true
 
 
+## 正在執行的步驟的下一步在 _steps 裡的位置（目前這一步是 _step_at - 1）。
+var _step_at := 0
+
+
 func _run() -> void:
 	if not _running or not is_inside_tree():
 		return
@@ -224,6 +228,7 @@ func _run() -> void:
 			push_error("[Cutscene] 場景 %s 第 %d 步的動作「%s」不存在，已略過" % [scene_id, index, kind])
 			continue
 		_current_where = "場景 %s 第 %d 步（%s）" % [scene_id, index, kind]
+		_step_at = index
 		_next_is_say = index < _steps.size() and typeof(_steps[index]) == TYPE_DICTIONARY \
 				and str((_steps[index] as Dictionary).get("do", "")) == "say"
 		await handler.call(step)
@@ -589,8 +594,12 @@ func _do_prop_visible(step: Dictionary) -> void:
 
 
 func _do_prop_release(step: Dictionary) -> void:
-	if _prop_action_node(step) != null and not _stage.release_prop(step["id"]):
+	if _prop_action_node(step) == null:
+		return
+	if not _stage.release_prop(step["id"]):
 		push_error("[Cutscene] %s: prop is not held: %s" % [_current_where, step["id"]])
+	elif not skipping and not _script_sfx_nearby():
+		CutsceneFoley.play_prop(str(step["id"]))
 
 
 func _do_prop_hold(step: Dictionary) -> void:
@@ -603,6 +612,16 @@ func _do_prop_hold(step: Dictionary) -> void:
 	var issue := _stage.hold_prop(step["id"], actor, StringName(step["hand"]), _vec(step["point"], Vector2.INF), bool(step.get("follow_rotation", false)))
 	if not issue.is_empty():
 		push_error("[Cutscene] %s: %s" % [_current_where, issue])
+	elif not _script_sfx_nearby():
+		CutsceneFoley.play_prop(str(step["id"]))
+
+
+## 劇本在這一步的前後一步已經手寫音效時，自動的小動作聲不重複播（BG-133）。
+func _script_sfx_nearby() -> bool:
+	for at in [_step_at - 2, _step_at]:
+		if at >= 0 and at < _steps.size() and typeof(_steps[at]) == TYPE_DICTIONARY and str((_steps[at] as Dictionary).get("do", "")) == "sfx":
+			return true
+	return false
 
 
 func _do_prop_move(step: Dictionary) -> void:
@@ -841,7 +860,10 @@ func _actor_slot(id: StringName, step: Dictionary) -> int:
 func _do_pose(step: Dictionary) -> void:
 	var actor := _need_actor(step)
 	if actor != null:
+		var before := actor.pose
 		actor.set_pose(StringName(str(step.get("pose", "idle"))))
+		if not skipping and not _script_sfx_nearby():
+			CutsceneFoley.play_pose(before, actor.pose)
 		if step.has("loop"):
 			actor.set_loop(StringName(str(step.get("loop", ""))), float(step.get("loop_scale", 1.0)))
 

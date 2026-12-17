@@ -2018,5 +2018,19 @@
   "outputs": [
    "res://audio/sfx/prop_loop_neon_01.ogg"
   ]
+ },
+ "oga_scorchers-foley-sounds": {
+  "title": "Scorchers Foley Sounds",
+  "author": "?",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/scorchers-foley-sounds",
+  "files_used": [
+   "paper_rustling.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/foley_paper_01.ogg",
+   "res://audio/sfx/foley_paper_02.ogg",
+   "res://audio/sfx/foley_paper_03.ogg"
+  ]
  }
 }
