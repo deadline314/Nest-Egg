@@ -113,6 +113,9 @@ static func audit_stages(scenes: Dictionary, stage_def: Callable) -> Array[Dicti
 		var poses: Dictionary = {}  # 演員 id → 目前姿勢
 		var places: Dictionary = {}  # 演員 id → 腳底位置
 		var actor_scales: Dictionary = {}  # 演員 id → 縮放
+		var prop_y: Dictionary = {}  # 舞台道具 id → 目前位置 y（prop_move 會更新）
+		var surfaces: Dictionary = {}  # 舞台道具 id → 支撐面在道具位置下方幾像素（圖層的 surface）
+		var rests: Dictionary = {}  # 演員 id → 撐著他的道具 id（步驟的 rests_on）
 		for step: Dictionary in scene.get("steps", []):
 			var id := str(step.get("id", ""))
 			match str(step.get("do", "")):
@@ -123,24 +126,39 @@ static func audit_stages(scenes: Dictionary, stage_def: Callable) -> Array[Dicti
 					poses.clear()
 					places.clear()
 					actor_scales.clear()
+					rests.clear()
+					_read_stage_supports(def, prop_y, surfaces)
 				"actor":
 					poses[id] = str(step.get("pose", "idle"))
 					# A declared backdrop figure (a person on a far roof) is scenery: not on the stage floor, not actor-sized.
 					if step.get("backdrop", false) == true:
 						continue
+					_track_rest(rests, id, step)
 					if step.has("scale") and stage_id != "":
 						var key := "%s|%s" % [stage_id, step.get("kind", id)]
 						(scales.get_or_add(key, []) as Array).append(float(step["scale"]))
 						actor_scales[id] = float(step["scale"])
-					_check_stage_feet(issues, scene_id, stage_id, floor_lines, str(poses[id]), step.get("pos", null), "演員 %s" % id)
+					_check_actor_feet(issues, scene_id, stage_id, floor_lines, str(poses[id]), step.get("pos", null), "演員 %s" % id, rests.get(id, ""), prop_y, surfaces)
 					_check_stage_contact(issues, scene_id, stage_id, def, "演員 %s" % id, str(poses[id]), step.get("pos", null), places, id, actor_scales)
 				"pose":
 					poses[id] = str(step.get("pose", "idle"))
+					_track_rest(rests, id, step)
 					_check_stage_contact(issues, scene_id, stage_id, def, "演員 %s" % id, str(poses[id]), null, places, id, actor_scales)
 				"move":
-					_check_stage_feet(issues, scene_id, stage_id, floor_lines, str(poses.get(id, "idle")), step.get("to", null), "演員 %s 走到" % id)
+					_track_rest(rests, id, step)
+					_check_actor_feet(issues, scene_id, stage_id, floor_lines, str(poses.get(id, "idle")), step.get("to", null), "演員 %s 走到" % id, rests.get(id, ""), prop_y, surfaces)
 					poses[id] = str(step.get("then", "idle"))  # 走到之後換成 then 的姿勢（播放器的預設是 idle）
 					_check_stage_contact(issues, scene_id, stage_id, def, "演員 %s 走到" % id, str(poses.get(id, "idle")), step.get("to", null), places, id, actor_scales)
+				"prop_move":
+					var to: Variant = step.get("to", null)
+					if not (to is Array and (to as Array).size() >= 2):
+						continue
+					prop_y[id] = float(to[1])
+					# 道具升降時，躺在上面的演員要跟著：量他最後的位置到新的支撐面
+					for rider: String in rests:
+						if rests[rider] == id and places.has(rider):
+							var at: Vector2 = places[rider]
+							_check_actor_feet(issues, scene_id, stage_id, floor_lines, "", [at.x, at.y], "演員 %s（%s 移動後）" % [rider, id], id, prop_y, surfaces)
 	for key: String in scales:
 		var values: Array = scales[key]
 		var low := float(values.min())
@@ -231,6 +249,42 @@ static func stage_floor_lines(def: Dictionary) -> Array[float]:
 			if value is float or value is int:
 				lines.append(float(value))
 	return lines
+
+
+## 舞台圖層的初始位置與宣告的支撐面（例如擔架床墊面在圖層位置下方幾像素：surface）。
+static func _read_stage_supports(def: Dictionary, prop_y: Dictionary, surfaces: Dictionary) -> void:
+	prop_y.clear()
+	surfaces.clear()
+	for layer: Variant in def.get("layers", []):
+		if not (layer is Dictionary):
+			continue
+		var id := str(layer.get("id", ""))
+		var pos: Variant = layer.get("pos", null)
+		if pos is Array and (pos as Array).size() >= 2:
+			prop_y[id] = float(pos[1])
+		if layer.get("surface", null) is float or layer.get("surface", null) is int:
+			surfaces[id] = float(layer["surface"])
+
+
+## 演員步驟寫了 rests_on 就記住撐著他的道具；換成沒寫的姿勢步驟（或重新登場）就清掉，和播放時的遮擋檢查同一套規則。
+static func _track_rest(rests: Dictionary, id: String, step: Dictionary) -> void:
+	if step.has("rests_on"):
+		rests[id] = str(step["rests_on"])
+	elif step.has("pose") or str(step.get("do", "")) == "actor":
+		rests.erase(id)
+
+
+## 有支撐物的演員量到支撐面（不論姿勢），沒有的照舊量到舞台地面。支撐物沒有宣告支撐面就報錯，不默默放過。
+static func _check_actor_feet(issues: Array[Dictionary], scene_id: String, stage_id: String, floor_lines: Array[float], pose: String, pos: Variant,
+		label: String, support: String, prop_y: Dictionary, surfaces: Dictionary) -> void:
+	if support == "":
+		_check_stage_feet(issues, scene_id, stage_id, floor_lines, pose, pos, label)
+		return
+	if not prop_y.has(support) or not surfaces.has(support):
+		_add(issues, WARN, "stage_support", "%s／%s" % [scene_id, stage_id], "%s 寫了 rests_on=%s，但舞台上找不到這個圖層的位置或它的支撐面（surface）" % [label, support])
+		return
+	var surface: Array[float] = [float(prop_y[support]) + float(surfaces[support])]
+	_check_stage_feet(issues, scene_id, stage_id, surface, "", pos, "%s（在 %s 上）" % [label, support])
 
 
 static func _check_stage_feet(issues: Array[Dictionary], scene_id: String, stage_id: String, floor_lines: Array[float], pose: String, pos: Variant, label: String) -> void:

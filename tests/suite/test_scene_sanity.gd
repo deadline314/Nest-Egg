@@ -440,6 +440,22 @@ func _test_stages() -> void:
 	var transported := SceneAudit.audit_stages(transport,resolve)
 	var transported_feet := transported.filter(func(i:Dictionary)->bool:return i["code"]=="stage_feet")
 	check(transported_feet.size()==2 and not str(transported_feet).contains("patient"),"正式dead臥姿搬移不被當直立腳底，同場idle/walk離地仍維持原兩項錯誤")
+	# 躺在升起的擔架上：宣告了支撐物就量到支撐面（擔架位置 + surface），擔架升降時跟著量；沒宣告支撐面的道具要報出來
+	defs["ward"] = {"floor": 300, "layers": [{"id": "cot", "pos": [100, 240], "surface": 4}, {"id": "crate", "pos": [300, 280]}]}
+	var cot_scenes := {"cot": {"mode": "animated", "steps": [
+		{"do": "scene", "id": "ward"},
+		{"do": "actor", "id": "patient", "kind": "egret", "pos": [100, 300], "pose": "lie_hurt"},
+		{"do": "move", "id": "patient", "to": [110, 250], "pose": "lie_pillow", "then": "lie_pillow", "rests_on": "cot"},
+		{"do": "prop_move", "id": "cot", "to": [140, 238]},
+		{"do": "prop_move", "id": "cot", "to": [140, 200]},
+		{"do": "move", "id": "patient", "to": [150, 300], "pose": "lie_hurt", "then": "lie_hurt"},
+		{"do": "move", "id": "sitter", "to": [300, 270], "rests_on": "crate"},
+	]}}
+	var on_cot := SceneAudit.audit_stages(cot_scenes, resolve)
+	var cot_feet := on_cot.filter(func(i: Dictionary) -> bool: return i["code"] == "stage_feet")
+	check(cot_feet.size() == 1 and str(cot_feet).contains("cot 移動後") and str(cot_feet).contains("y=250"),
+			"a patient resting on a raised cot is measured to its mattress, and only the lift that leaves her behind is reported (%s)" % str(cot_feet))
+	check(on_cot.filter(func(i: Dictionary) -> bool: return i["code"] == "stage_support").size() == 1, "rests_on a prop without a declared surface is reported")
 
 
 # ---------------------------------------------------------------------------
