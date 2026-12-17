@@ -385,8 +385,11 @@ def narrate(lines, t=2.4):
     return {"do": "narrate", "lines": lines, "time": t}
 
 
-def title(text, sub, t=2.6, color="#35e0ff"):
-    return {"do": "title", "text": text, "sub": sub, "time": t, "color": color}
+def title(text, sub, t=2.6, color="#35e0ff", x=0.0):
+    step = {"do": "title", "text": text, "sub": sub, "time": t, "color": color}
+    if x:
+        step["x"] = x   # 標題左右移（畫面像素），落在舞台安靜的那一塊
+    return step
 
 
 def letterbox(on=True, t=0.6):
