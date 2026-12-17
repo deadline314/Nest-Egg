@@ -49,7 +49,7 @@ const COPY := {
 	"developer": ["開發工具（F5）", "開発ツール（F5）", "Developer tools (F5)"],
 	"developer_hint": ["音效與打擊感等開發工具", "音響や打撃感の調整ツール。", "Open sound, combat and other development tools."],
 	"difficulty": ["選擇難度", "難易度を選択", "Choose a difficulty"],
-	"difficulty_hint": ["開始後不能中途更換；通關後可以用別的難度重玩。", "開始後は難易度を変更できません。クリア後は別の難易度を選べます。", "Difficulty stays fixed for this run."],
+	"difficulty_hint": ["開始後不能更換難度。", "開始後は難易度を変更できません。", "Difficulty stays fixed for this run."],
 	"confirm": ["出發", "出発", "Start"],
 	"confirm_hint": ["以選擇的難度開始序章", "選んだ難易度で序章を始めます。", "Start the prologue on this difficulty."],
 	"menu_controls": ["{ui_up}/{ui_down} 選擇　{ui_accept} 確認", "{ui_up}/{ui_down} 選択　{ui_accept} 決定", "{ui_up}/{ui_down} Move   {ui_accept} Select"],

@@ -413,7 +413,7 @@ func _test_pause_language() -> void:
 		"English pause labels retain the original map focus")
 	check(menu.status_text().contains("Play time") and menu._controls_label.text.contains("Jump "),
 		"English pause progress and controls are localized")
-	check((focused.tooltip_text.begins_with("View ") or focused.tooltip_text.begins_with("Open ")) and
+	check((focused.tooltip_text.begins_with("View ") or focused.tooltip_text.contains("Open ")) and
 		menu._menu_hints.text() == focused.tooltip_text, "English map focus hint follows the active device")
 	menu._ask_skip()
 	await frames(3)

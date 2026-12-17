@@ -26,8 +26,11 @@ static func run(s: TestSuite) -> void:
 			await s.frames(3)
 			s.check(prompt.retry_button.has_focus(), "destination retry receives focus: " + lang + purpose)
 			s.check(prompt.message.get_visible_line_count() == prompt.message.get_line_count() and prompt.message.get_minimum_size().y <= prompt.message.size.y and prompt.message.size.x <= prompt.size.x, "destination explanation fits without truncation at enlarged text scale: " + lang + purpose)
-			if lang in ["ja", "en"]:
-				s.check(prompt.message.get_line_count() > 1, "long destination explanation actually wraps: " + lang + purpose)
+			# 說明已改成一句；換成三倍長的文字確認仍會換行、不被切掉。
+			prompt.message.text = " ".join(PackedStringArray([prompt.message.text, prompt.message.text, prompt.message.text]))
+			await s.frames(2)
+			s.check(prompt.message.get_line_count() > 1 and prompt.message.get_visible_line_count() == prompt.message.get_line_count(),
+				"long destination explanation wraps without truncation: " + lang + purpose)
 			s.check(prompt.cancel_button.visible == prompt.can_stay, "finished worlds never offer stay: " + lang + purpose)
 			var next := prompt.cancel_button if prompt.can_stay else prompt.retry_button
 			s.check(prompt.retry_button.focus_next == next.get_path(), "destination focus remains among safe actions: " + lang + purpose)

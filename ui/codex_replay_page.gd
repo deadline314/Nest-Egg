@@ -77,7 +77,7 @@ func _ready() -> void:
 	_play = UiKit.button(copy("重看", "もう一度見る", "Rewatch"), _request_selected)
 	detail.body.add_child(_play)
 	if entries.is_empty():
-		var empty := UiKit.label(copy("本輪還沒有可重看的過場。\n看完故事後會收錄在這裡。", "まだ回想できる場面はありません。\n物語で見終えた場面がここに並びます。", "No memories yet in this run.\nFinish a story scene to find it here."), UiKit.FS_BODY, Palette.UI_TEXT)
+		var empty := UiKit.label(copy("看完的過場會收錄在這裡。", "見終えた場面がここに並びます。", "Story scenes you finish appear here."), UiKit.FS_BODY, Palette.UI_TEXT)
 		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		list.add_child(empty)
 		# 「還沒有」由左邊這句和右上的「已收錄 0 段」說過；右側說明欄沒有可重看的項目，整個收起。

@@ -26,7 +26,7 @@ const LEGEND := [
 	["player", ["你的位置", "現在地", "You are here"], ["主角目前在這裡。", "ここが現在地です。", "Your current position."]],
 	["goal", ["追蹤目標", "追跡中の目標", "Tracked goal"], ["前往這裡完成追蹤中的步驟。", "追跡中の目標はここです。", "Go here for the tracked step."]],
 	["exit", ["出入口", "出入口", "Exit"], ["從出入口前往其他區域。", "別のエリアに移動します。", "Leads to another area."]],
-	["checkpoint", ["復原點", "復帰地点", "Checkpoint"], ["實心代表曾備份。到電話亭可再次備份。", "塗りつぶしはバックアップ済みです。電話で再度保存できます。", "A filled marker means you backed up here."]],
+	["checkpoint", ["復原點", "復帰地点", "Checkpoint"], ["實心表示在這裡備份過。", "塗りつぶしはバックアップ済み。", "A filled marker means you backed up here."]],
 	["shop", ["商店", "店", "Shop"], ["在商店查看補給與服務。", "物資やサービスを確認できます。", "Browse supplies and services."]],
 	["pickup", ["拾取點", "アイテム", "Pickup"], ["探索附近後可查看拾取地點。", "探索すると入手場所を確認できます。", "Explore nearby to reveal pickups."]],
 	["gate", ["閘門", "ゲート", "Gate"], ["選擇閘門圖示查看通行條件。", "アイコンを選ぶと通行条件を確認できます。", "Select a gate to see its requirement."]],
@@ -335,7 +335,7 @@ func _build_quests() -> void:
 			else _text(["目前尚無可追蹤的任務。", "追跡できるクエストはありません。", "You have no quests to track."])
 		_wrapped(_list, empty_text, Palette.UI_MUTED)
 		_wrapped(_details, _text(["開啟區域地圖，查看你走過的路與出入口。", "エリアマップで通った道や出入口を確認できます。", "Open the area map to see explored paths and exits."]))
-		_status.text = _text(["使用方向鍵或搖桿選擇，按確認鍵開啟，按返回鍵回上一層。", "方向キーかスティックで項目を選びます。", "Use the arrow keys or stick to move."])
+		_status.text = ""
 		return
 	if not quests.any(func(q: Dictionary) -> bool: return q["id"] == _selected):
 		_selected = quests[0]["id"]
@@ -663,7 +663,7 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 			["zoom_out", _text(["縮小", "縮小", "Zoom out"]), _zoom.bind(0.5), _text(["縮小地圖以查看周圍。", "地図を縮小して周辺を表示します。", "Zoom out to see farther."])],
 			["center", center_label, _here, center_hint],
 			["pan", _text(["平移", "移動", "Pan"]), Callable(),
-				_text(["啟用後用方向鍵平移地圖。", "有効にして方向ボタンで地図を移動します。", "Activate to pan with the direction buttons."])],
+				_text(["開啟後可平移地圖。", "オンにして地図を移動。", "Turn on to pan the map."])],
 		]
 		for entry: Array in controls:
 			var tool := UiKit.button(entry[1], entry[2], entry[3])
@@ -737,7 +737,7 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 	_canvas.connection_selected.connect(_jump_to_connection)
 	_canvas.refreshed.connect(func() -> void: stats.text = _map_stats(world_mode))
 	frame.add_child(_canvas)
-	_status.text = "" if world_mode else _text(["未探索處只顯示外框。選擇圖示查看說明。", "未探索の場所は輪郭だけ表示されます。アイコンで詳細を確認できます。", "Unexplored places show an outline. Select an icon for details."])
+	_status.text = "" if world_mode else _text(["未探索處只顯示外框。", "未探索の場所は輪郭だけ表示されます。", "Unexplored places show an outline."])
 	_canvas.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_canvas.queue_refresh()
 
@@ -814,7 +814,7 @@ func _on_pan_input(event: InputEvent) -> void:
 
 
 func _update_pan_hint() -> void:
-	_status.text = _text(["用方向鍵平移。再按確認或返回結束。", "方向ボタンで移動。決定か戻るで終了。", "Pan with directions. Confirm or go back to stop."]) \
+	_status.text = InputBindings.format(_text(["↑↓←→ 平移　{ui_accept} 結束", "↑↓←→ 移動　{ui_accept} 終了", "↑↓←→ Pan　{ui_accept} Stop"])) \
 		if _pan_button.button_pressed else _pan_button.tooltip_text
 
 

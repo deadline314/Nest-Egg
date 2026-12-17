@@ -5713,7 +5713,7 @@ digests = Dictionary[String, String]({
 "res://data/props/suspended_crate_quiet.tres": "2431afc50ba341923aaa08e7aaed4a3a91553078609ae16a378be2c524c46f91",
 "res://data/props/switch_a.tres": "1808e3468812d85c616eb1ea0945f5a7571e999d04b7f3b5e0cb9962fefb40d7",
 "res://data/props/switch_b.tres": "efbc3ebd232b17b6097e3c7c3e2cc8b0e4c3c61301406272ee1e53adc0fcf136",
-"res://data/shops/ch1_pawn.tres": "58d3f9bfbe641a9ff8639649bfb0a2855ec65fdbfa37ff3ba68efb4dc023d81d",
+"res://data/shops/ch1_pawn.tres": "74dc7a1e827634095f5baabda5e7428c9ad692e81f0b9bffeb2dc4ae3576d5eb",
 "res://data/shops/supply.tres": "ca8aafa1d7ab1724ba725bff81ca95f67f71767be3da51b3547a3fa4dce08b92",
 "res://data/story_items/ch1_data_disk.tres": "d4328b94e0ff19d62f8b250e8528b3017ad6f1db6684802d1839b41f4337b561",
 "res://data/story_items/doc_cargo_manifest.tres": "f863458ab30160eb505942438ef701938b6f8d8a305809919adf0b9dd8c75c2c",

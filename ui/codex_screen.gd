@@ -284,7 +284,7 @@ func _show_detail(card: Dictionary) -> void:
 
 
 func _unlock_hint() -> String:
-	return ReplayPage.copy("以這種方式失敗一次即可解鎖。", "この敗因で一度倒れると解放されます。", "Unlocks the first time this defeats you.")
+	return ReplayPage.copy("被這招打倒一次後解鎖。", "この敗因で一度倒れると解放されます。", "Unlocks the first time this defeats you.")
 
 
 func _unhandled_input(event: InputEvent) -> void:

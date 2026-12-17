@@ -19,6 +19,10 @@ class InstructionTextTest(unittest.TestCase):
         self.assertIn("key_in_sentence", instruction_text.problems(keyed))
         row = instruction_text._entry("ui_copy", "x", "k", "{ui_accept} 確認　{ui_cancel} 返回")
         self.assertEqual(instruction_text.problems(row), [])
+        self.assertTrue(instruction_text._is_key_row("%s↑↓ 選擇　{confirm}　{ui_cancel} 離開"))
+        self.assertFalse(instruction_text._is_key_row("先到泵室，再回來　按 A"))
+        counted = instruction_text._entry("ui_copy", "x", "k", "{inventory_prev_tab}/{inventory_next_tab} 切換分頁，長按 %s 取消")
+        self.assertNotIn("too_long", instruction_text.problems(counted))
 
     def test_no_new_violations(self):
         bad = instruction_text.unexpected(instruction_text.scan())

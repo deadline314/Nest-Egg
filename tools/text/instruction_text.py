@@ -119,7 +119,12 @@ def collect() -> list[dict]:
 
 def _is_key_row(text: str) -> bool:
     """按鍵列範本（「{ui_accept} 確認　{ui_cancel} 返回」）與按鍵帽提示本來就該寫按鍵。"""
-    return text.lstrip("~").startswith("{") or re.match(r"^[A-Za-z0-9/↑↓←→]+ \S{1,6}$", text) is not None
+    if text.lstrip("~").startswith("{") or re.match(r"^[A-Za-z0-9/↑↓←→]+ \S{1,6}$", text):
+        return True
+    # 用全形空白分段、每段都是「按鍵（可帶一個短動詞）」的列，例如「%s↑↓ 選擇　{confirm}　{ui_cancel} 返回」。
+    segments = re.split(r"　+", text.strip())
+    key = r"(?:%s|\{[a-z_]+\}|[A-Za-z0-9/／↑↓←→]|滾輪)+"
+    return len(segments) > 1 and all(re.fullmatch(key + r"(?: \S{1,6})?", part) for part in segments)
 
 
 def problems(entry: dict) -> list[str]:
