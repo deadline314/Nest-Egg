@@ -245,7 +245,9 @@ class ChapterOneLayoutTests(unittest.TestCase):
                 if spawn['id'].startswith('ch1_arena_'):
                     self.assertNotIn(spawn['glyph'], ''.join(area.grid.rows()))
                 else:
-                    self.assertEqual(area.grid.at(nx, ny), spawn['glyph'], (name, spawn))
+                    # 街道的暗牆改用 Ẋ（X 是倉庫深處的牆，兩區共用字元對照時會被當成同一件；BG-124）
+                    glyph = {'X': 'Ẋ'}.get(spawn['glyph'], spawn['glyph']) if name == 'street' else spawn['glyph']
+                    self.assertEqual(area.grid.at(nx, ny), glyph, (name, spawn))
                 self.assertNotIn((nx, ny), occupied, (name, spawn))
                 occupied[nx, ny] = spawn['id']
 
