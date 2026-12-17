@@ -1,0 +1,202 @@
+"""NE-556：掃描玩家看得到的說明類文字，依 design/20-campaign-experience/INSTRUCTION_TEXT.md 標出違規。
+
+用法：
+  python tools/text/instruction_text.py            # 統計（類別 × 規則）
+  python tools/text/instruction_text.py --list     # 列出每一筆違規
+  python tools/text/instruction_text.py --json OUT # 全部說明文字與違規寫成 JSON
+  python tools/text/instruction_text.py --write-baseline  # 把目前的違規記成基準（只在分批改寫後縮小時用）
+
+基準檔記的是「還沒改到」的舊文字；不在基準裡的新違規會讓 test_instruction_text.py 失敗。
+確實需要長句的放 instruction_text_allow.json 並寫理由。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+BASELINE = Path(__file__).with_name("instruction_text_baseline.json")
+ALLOW = Path(__file__).with_name("instruction_text_allow.json")
+
+MAX_ZH = 20  # 中文超過這個字數要有理由（目標 14）
+CJK = re.compile(r"[㐀-鿿]")
+COUNTED = re.compile(r"[㐀-鿿぀-ヿA-Za-z0-9]")
+SEMICOLON = re.compile(r"[；;]")
+OUTCOME = re.compile(r"即可|就能|便能|就可以|就會|就[^，。、；]{0,10}了")
+KEY_NAME = re.compile(r"(?<![A-Za-z])(Enter|Esc|Escape|Tab|Space|Shift|Ctrl|PgUp|PgDn|PageUp|PageDown|LB|RB|LT|RT)(?![A-Za-z])"
+                      r"|空白鍵|左鍵|右鍵|滑鼠|方向鍵|[A-Z]\s?鍵|按\s?[A-Z](?![A-Za-z])|\{[a-z_]+\}")
+SENTENCE_END = re.compile(r"[。！？!?]")
+
+EQUIPMENT_DIRS = ["weapons", "upgrades", "arm_shield", "consumables", "abilities", "throwables", "melee"]
+INTERACTION_DIRS = ["levels", "props", "npcs", "shops", "puzzles", "weapon_grants", "throwables", "navigation"]
+TRES_FIELDS = {"description": "localized_descriptions", "prompt": "localized_prompts", "hint": "localized_hints",
+               "locked_text": "localized_locked_text"}
+UI_DIRS = ["ui", "game", "autoload", "core"]
+# 三語陣列 ["中", "日", "英"] 與 copy("中", "日", "英")
+TRI = re.compile(r'(?:\[|copy\()\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*[\])]')
+LOCALIZED = re.compile(r'"(en|ja)":\s*"((?:[^"\\]|\\.)*)"')
+
+
+def _unescape(text: str) -> str:
+    return text.replace('\\"', '"').replace("\\n", "\n")
+
+
+def _entry(category: str, source: str, key: str, zh: str, ja: str = "", en: str = "") -> dict:
+    return {"category": category, "source": source, "key": key, "zh": zh, "ja": ja, "en": en}
+
+
+def _defeat_hints() -> list[dict]:
+    path = ROOT / "data/codex/defeat_cards.json"
+    cards = json.loads(path.read_text(encoding="utf-8")).get("cards", [])
+    return [_entry("defeat_hint", "data/codex/defeat_cards.json", str(card.get("id")), card.get("hint", ""),
+                   card.get("hint_ja", ""), card.get("hint_en", "")) for card in cards if card.get("hint")]
+
+
+def _tres(dirs: list[str], category: str, fields: list[str]) -> list[dict]:
+    entries = []
+    seen = set()
+    for folder in dirs:
+        for path in sorted((ROOT / "data" / folder).glob("*.tres")):
+            if path in seen:
+                continue
+            seen.add(path)
+            text = path.read_text(encoding="utf-8")
+            for field in fields:
+                found = re.search(r'^%s = "((?:[^"\\]|\\.)*)"' % field, text, re.M)
+                if not found or not CJK.search(found.group(1)):
+                    continue
+                localized = re.search(r"^%s = .*$" % TRES_FIELDS[field], text, re.M)
+                langs = dict(LOCALIZED.findall(localized.group(0))) if localized else {}
+                rel = path.relative_to(ROOT).as_posix()
+                entries.append(_entry(category, rel, field, _unescape(found.group(1)),
+                                      _unescape(langs.get("ja", "")), _unescape(langs.get("en", ""))))
+    return entries
+
+
+def _quests() -> list[dict]:
+    entries = []
+    for path in sorted((ROOT / "data/story").glob("ch*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        rel = path.relative_to(ROOT).as_posix()
+        for quest in data.get("quests", []):
+            for step in quest.get("steps", []):
+                entries.append(_entry("quest_step", rel, "%s/%s" % (quest.get("id"), step.get("id", step.get("complete_flag"))),
+                                      step.get("title", ""), step.get("title_ja", ""), step.get("title_en", "")))
+            if quest.get("reward"):
+                entries.append(_entry("quest_reward", rel, "%s/reward" % quest.get("id"), quest["reward"],
+                                      quest.get("reward_ja", ""), quest.get("reward_en", "")))
+    return entries
+
+
+def _ui_copy() -> list[dict]:
+    entries = []
+    for folder in UI_DIRS:
+        for path in sorted((ROOT / folder).rglob("*.gd")):
+            text = path.read_text(encoding="utf-8")
+            rel = path.relative_to(ROOT).as_posix()
+            for zh, ja, en in TRI.findall(text):
+                zh = _unescape(zh)
+                if not CJK.search(zh):
+                    continue
+                category = "settings_help" if rel.endswith("settings_screen.gd") else "ui_copy"
+                entries.append(_entry(category, rel, zh, zh, _unescape(ja), _unescape(en)))
+    return entries
+
+
+def collect() -> list[dict]:
+    return (_defeat_hints()
+            + _tres(EQUIPMENT_DIRS, "equipment", ["description", "hint"])
+            + _tres(INTERACTION_DIRS, "interaction", ["prompt", "hint", "locked_text"])
+            + _quests()
+            + _ui_copy())
+
+
+def _is_key_row(text: str) -> bool:
+    """按鍵列範本（「{ui_accept} 確認　{ui_cancel} 返回」）與按鍵帽提示本來就該寫按鍵。"""
+    return text.lstrip("~").startswith("{") or re.match(r"^[A-Za-z0-9/↑↓←→]+ \S{1,6}$", text) is not None
+
+
+def problems(entry: dict) -> list[str]:
+    zh = entry["zh"]
+    found = []
+    if SEMICOLON.search(zh) or SEMICOLON.search(entry["ja"]) or ";" in entry["en"]:
+        found.append("semicolon")
+    if len(COUNTED.findall(zh)) > MAX_ZH:
+        found.append("too_long")
+    if len(SENTENCE_END.findall(zh.rstrip("。！？!? \n"))) > 0:
+        found.append("multi_sentence")
+    if OUTCOME.search(zh):
+        found.append("outcome")
+    if not _is_key_row(zh) and KEY_NAME.search(zh):
+        found.append("key_in_sentence")
+    return found
+
+
+def entry_id(entry: dict) -> str:
+    return "%s|%s|%s" % (entry["category"], entry["source"], entry["key"])
+
+
+def scan() -> list[dict]:
+    result = []
+    for entry in collect():
+        entry["problems"] = problems(entry)
+        entry["id"] = entry_id(entry)
+        result.append(entry)
+    return result
+
+
+def _load(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def unexpected(entries: list[dict]) -> list[dict]:
+    """不在基準、也不在允許清單的違規（新寫的或改過卻仍違規的文字）。"""
+    baseline = _load(BASELINE)
+    allow = _load(ALLOW)
+    bad = []
+    for entry in entries:
+        if not entry["problems"]:
+            continue
+        if entry["id"] in allow:
+            continue
+        if baseline.get(entry["id"]) == entry["zh"]:
+            continue
+        bad.append(entry)
+    return bad
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--list", action="store_true")
+    parser.add_argument("--category")
+    parser.add_argument("--json")
+    parser.add_argument("--write-baseline", action="store_true")
+    args = parser.parse_args()
+    entries = scan()
+    if args.category:
+        entries = [e for e in entries if e["category"] == args.category]
+    if args.json:
+        Path(args.json).write_text(json.dumps(entries, ensure_ascii=False, indent=1), encoding="utf-8")
+    if args.write_baseline:
+        BASELINE.write_text(json.dumps({e["id"]: e["zh"] for e in entries if e["problems"]}, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    total = Counter(e["category"] for e in entries)
+    bad = Counter(e["category"] for e in entries if e["problems"])
+    rules = Counter((e["category"], p) for e in entries for p in e["problems"])
+    print("類別\t總數\t違規\t" + "\t".join(["semicolon", "too_long", "multi_sentence", "outcome", "key_in_sentence"]))
+    for category in sorted(total):
+        print("%s\t%d\t%d\t%s" % (category, total[category], bad[category],
+                                  "\t".join(str(rules[(category, r)]) for r in ["semicolon", "too_long", "multi_sentence", "outcome", "key_in_sentence"])))
+    print("合計\t%d\t%d" % (sum(total.values()), sum(bad.values())))
+    if args.list:
+        for e in entries:
+            if e["problems"]:
+                print("%s\t%s\t%s" % (",".join(e["problems"]), e["id"], e["zh"].replace("\n", "⏎")))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
