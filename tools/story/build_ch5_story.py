@@ -26,6 +26,7 @@ from ch1_closure import Binding, Option, ProductionSource, Quest, QuestStep, all
 from chapter_compiler import ChapterSpec, write_chapter, write_documents, write_transactions
 import ch5_fee_story  # noqa: E402
 import ch5_backup_trade  # noqa: E402
+import ch5_shop_search  # noqa: E402
 import json  # noqa: E402
 import ch5_voice_lock  # noqa: E402
 import ch5_bian_coat
@@ -111,6 +112,8 @@ def _inventory(source, dispatch, evidence):
 def build_spec():
     source = ProductionSource(flag_defaults={})
     dispatch = {}
+    # CH5-1 調查現場（ST-71）：一進當舖的開場，老 K 下樓查滲水，凜翻抽屜、翻標籤；對照標籤照舊在關卡裡做
+    source.add("ch5_t_shop_search", "5.01", steps=ch5_shop_search.search_steps(), mode="animated", silence_music=True)
     evidence = _shelf(source, dispatch)
     _inventory(source, dispatch, evidence)
     ch5_fee_story.install(source, dispatch)
@@ -149,7 +152,7 @@ if __name__ == "__main__":
     write_transactions({gray_wages.TRANSACTION: ("ch5_gray_first_wage", -gray_wages.AMOUNT)},
                        ROOT / "data/story_transactions", "ch5.")
     missing = write_chapter(spec, ROOT / f"data/story/{CHAPTER}.json")
-    for stage in (ch5_backup_trade.STAGE, ch5_backup_trade.INSERT):   # 本章自己的過場舞台（格式同第四章：縮排 1、結尾換行）
+    for stage in (ch5_shop_search.STAGE, ch5_backup_trade.STAGE, ch5_backup_trade.INSERT):   # 本章自己的過場舞台（格式同第四章：縮排 1、結尾換行）
         (ROOT / f"data/cutscene/stages/{stage.ident}.json").write_text(
             json.dumps(stage.definition(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     raise SystemExit(int(bool(missing)))

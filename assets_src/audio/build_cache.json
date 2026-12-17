@@ -333,6 +333,14 @@
    "fp": "8359f25779c1f5a10a1a1c4328a74e5cebf2423c",
    "sha1": "37bd475426e5bb3490b0d1a70bf143eb834779e5"
   },
+  "audio/sfx/drawer_pull_01.ogg": {
+   "fp": "0325d823de6d6641bee51d17e0f521b719be2546",
+   "sha1": "8788060e35f912d3bea45eb16a776c2ab689bc09"
+  },
+  "audio/sfx/drawer_pull_02.ogg": {
+   "fp": "8edee1a009831b5e7f48431cc659348838dba97b",
+   "sha1": "b3c69cfc1cb0683a1ea52c6edc84dd8f40ccf489"
+  },
   "audio/sfx/emp_01.ogg": {
    "fp": "ac2223b3090809bb158575fd061762def6faef2f",
    "sha1": "a8f702576b6243dd454cd461f09229169604eac2"

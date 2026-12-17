@@ -3975,6 +3975,25 @@
      "target_db": -26.0
     }
    ]
+  },
+  "drawer_pull": {
+   "category": "foley",
+   "volume_db": 0.0,
+   "note": "ST-71 第五章開場：凜在深夜拉開櫃台的抽屜；程式合成，見 tools/audio/synth_foley.py",
+   "variants": [
+    {
+     "pack": "synth_foley",
+     "file": "drawer_pull_01.wav",
+     "mode": "whole",
+     "target_db": -24.0
+    },
+    {
+     "pack": "synth_foley",
+     "file": "drawer_pull_02.wav",
+     "mode": "whole",
+     "target_db": -24.0
+    }
+   ]
   }
  },
  "music": {

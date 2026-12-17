@@ -48,7 +48,7 @@ def _configure():
                      ["pawnshop_front", "pawnshop_kitchen", "basement_door", "harbor_street", "factory_office", "basement", "radio_workbench"]),
     }
     kit.CURVE = {}
-    kit.STORY = {}
+    kit.STORY = {"pawnshop": {"intro": "ch5_t_shop_search"}}   # CH5-1 調查現場（ST-71）
     kit.placement_id = lambda ident: {"pawnshop": "ch1_pawnshop", "harbor_street": "ch1_street",
                                       "revival_lounge": "ch4_revival_lounge"}.get(ident, f"ch5_{ident}")
     revival.configure()
