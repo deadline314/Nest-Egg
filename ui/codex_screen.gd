@@ -122,7 +122,8 @@ func _refresh_legend() -> void:
 	var template := ReplayPage.copy("{inventory_prev_tab}/{inventory_next_tab} 分頁　{ui_accept} 確認　{ui_cancel} 返回", "{inventory_prev_tab}/{inventory_next_tab} タブ　{ui_accept} 決定　{ui_cancel} 戻る", "{inventory_prev_tab}/{inventory_next_tab} Tabs   {ui_accept} Confirm   {ui_cancel} Back")
 	if _current_tab == 0 and _detail_overflows():
 		var keys := "{aim_up}/{aim_down}" if InputBindings.using_gamepad else "PgUp/PgDn"
-		template += "　" + ReplayPage.copy("%s 捲動說明", "%s 説明をスクロール", "%s Scroll details") % keys
+		# 放在最左：出現或消失時，右邊固定的按鍵不移動。
+		template = ReplayPage.copy("%s 捲動說明", "%s 説明をスクロール", "%s Scroll details") % keys + "　" + template
 	if _legend != null:
 		_legend.template = template
 

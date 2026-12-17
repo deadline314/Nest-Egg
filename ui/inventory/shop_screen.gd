@@ -27,7 +27,7 @@ func _opens_with_key() -> bool:
 
 
 func _legend_template() -> String:
-	var tabs_hint := "　" + Labels.get_text(&"tabs") if _pages.size() > 1 else ""
+	var tabs_hint := Labels.get_text(&"tabs") + "　" if _pages.size() > 1 else ""
 	var key := &"shop_pad" if InputBindings.using_gamepad else &"shop_keys"
 	return Labels.get_text(key) % tabs_hint
 

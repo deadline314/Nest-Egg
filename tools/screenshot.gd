@@ -11,6 +11,7 @@ var _scenario := "all"
 ## --brightness=0..1：拍攝時暫時調整亮度設定（看材質細節用；結束後還原）。-1 代表不動。
 ## --hurtboxes：畫出敵人的部位受擊框（核對判定與畫面是否對齊）。
 var _brightness := -1.0
+var _gamepad := false  # --gamepad：拍照前把目前裝置設成手把，檢查按鍵提示（NE-229）
 var _legacy_exposure := false
 ## --without=節點名稱：spots 情境每個點多拍一張把所有同名節點藏起來的畫面（同一格鏡頭的有／無對照）。
 var _without_node := ""
@@ -60,6 +61,8 @@ func _ready() -> void:
 			CharacterRig.force_rigid_limbs = true  # 角色維持剛體零件（NE-204 修前畫面）
 		elif arg.begins_with("--without="):
 			_without_node = arg.trim_prefix("--without=")
+		elif arg == "--gamepad":
+			_gamepad = true
 		elif arg == "--hurtboxes":
 			Enemy.debug_hurtboxes = true  # 開發檢查：畫出敵人的部位受擊框（黃＝弱點、青＝一般部位）
 		elif arg.begins_with("--text-scale="):
@@ -2780,21 +2783,21 @@ func _run_screens() -> void:
 	var menu := MainMenu.new()
 	add_child(menu)
 	await _wait(1.2)
-	_capture("screens_menu")
+	await _capture("screens_menu")
 	menu._open_difficulty()
 	await _wait(0.9)
-	_capture("screens_difficulty")
+	await _capture("screens_difficulty")
 	menu.queue_free()
 	var settings := SettingsScreen.new()
 	add_child(settings)
 	await _wait(0.4)
 	settings._set_status("音量：整體輸出大小，其他音量都依它換算")
-	_capture("screens_settings")
+	await _capture("screens_settings")
 	settings.queue_free()
 	var codex := CodexScreen.new()
 	add_child(codex)
 	await _wait(0.4)
-	_capture("screens_codex")
+	await _capture("screens_codex")
 	codex.queue_free()
 
 	GameState.start_new_run(GameState.difficulties[1])
@@ -2807,7 +2810,7 @@ func _run_screens() -> void:
 	Progression.credits = 1280
 	level._pause_menu.open()
 	await _wait(0.6)
-	_capture("screens_pause")
+	await _capture("screens_pause")
 	level._pause_menu.close()
 	# 背包：每個分頁各拍一張（文字放大時檢查清單、細節與狀態列）。
 	level._inventory.open()
@@ -2815,7 +2818,7 @@ func _run_screens() -> void:
 	for tab in level._inventory._pages.size():
 		level._inventory.select_tab(tab)
 		await _wait(0.35)
-		_capture("screens_inventory_%d" % tab)
+		await _capture("screens_inventory_%d" % tab)
 	level._inventory.close()
 	await _wait(0.4)
 	# 走真正的死亡流程：主角倒下 → 結算 → 關卡自己開死亡畫面；背景的操作提示與教學看板依死亡狀態收起。
@@ -2827,9 +2830,9 @@ func _run_screens() -> void:
 			death = child
 	if death == null:
 		push_warning("[screenshot] screens：這次死亡走特殊死亡場景，沒有出現死亡畫面")
-	_capture("screens_death_noise")
+	await _capture("screens_death_noise")
 	await _wait(1.0)
-	_capture("screens_death")
+	await _capture("screens_death")
 	level.queue_free()
 	await _settle(4)
 	GameState.kills = 17
@@ -2838,9 +2841,9 @@ func _run_screens() -> void:
 	victory.chapter = &"chapter_01"
 	add_child(victory)
 	await _wait(0.8)
-	_capture("screens_victory_partial")
+	await _capture("screens_victory_partial")
 	await _wait(2.0)
-	_capture("screens_victory")
+	await _capture("screens_victory")
 	victory.queue_free()
 
 
@@ -2991,6 +2994,11 @@ func _settle(frames: int) -> void:
 
 
 func _capture(file_name: String) -> void:
+	if _gamepad and not InputBindings.using_gamepad:
+		# 情境裡模擬的按鍵會把裝置切回鍵盤；拍照前換回手把，等提示重排。
+		InputBindings._set_device(true, 0)
+		await get_tree().process_frame
+		await get_tree().process_frame
 	var image := preload("res://tools/viewport_capture.gd").image(get_viewport())
 	var path := _out_dir.path_join(file_name + ".png")
 	var err := image.save_png(path)
