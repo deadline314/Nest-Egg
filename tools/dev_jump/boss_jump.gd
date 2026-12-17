@@ -103,6 +103,9 @@ func _enter() -> void:
 		await get_tree().process_frame
 	if not is_instance_valid(level):
 		return
+	# 直達沒有走主線，主線目標與方向箭頭指的是別的地方：直達時不顯示。
+	if level.hud != null and level.hud.quest_guidance != null:
+		level.hud.quest_guidance.visible = false
 	var boss := _target()
 	if boss == null:
 		push_error("[BossJump] %s 裡找不到 %s（可能要先寫進場旗標）" % [_fight["level"], _fight[target_key]])
