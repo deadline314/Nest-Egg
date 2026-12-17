@@ -17,7 +17,7 @@
   {
    "kind": "sprite",
    "id": "rent_window_painting",
-   "path": "res://art/environment/scenes/market_rent_window.webp",
+   "path": "res://art/environment/scenes/market_rent_window_set.webp",
    "pos": [
     -40.0,
     -118.90000000000003
@@ -108,9 +108,9 @@
   {
    "kind": "rain",
    "depth": "front",
-   "opacity": 0.32,
-   "color": "#5d6a7a",
-   "rain": 0.45,
+   "opacity": 0.45,
+   "color": "#b9c4cc",
+   "rain": 0.55,
    "shelters": [
     {
      "x": [

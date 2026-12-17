@@ -263,7 +263,13 @@ BOOTH = Stage(
 # 白天雨景：底色接立繪最下面一列的濕路面；立繪壓暗一階，白頭髮才分得出來（NE-251）；雨絲用深一點的藍灰，淺色的天光裡才看得到。
 MARKET_SKY = {"kind": "gradient", "top": "#7f848a", "bottom": "#7f848a", "parallax": 0.0}
 MARKET_TONE = "#c9ccd0"
-MARKET_RAIN = {"kind": "rain", "depth": "front", "opacity": 0.32, "color": "#5d6a7a", "rain": 0.45}
+# 白天的雨是比牆亮的細線（天光從後面打）；暗灰色在灰牆前看不見（BG-115 複審）
+MARKET_RAIN = {"kind": "rain", "depth": "front", "opacity": 0.45, "color": "#b9c4cc", "rain": 0.55}
+# 街景（market_day_rain_set，tools/assets/build_market_day_details.py）的三片帆布棚：棚下不落雨，沿前緣滴水（BG-115 複審）。
+# 原畫座標 (x0, x1, 棚頂 y)，舞台上是 -64 + 0.5x、-36 + 0.5y。
+MARKET_AWNINGS = ((0, 425, 445), (943, 1225, 455), (1235, 1536, 455))
+MARKET_STREET_RAIN = {**MARKET_RAIN, "shelters": [
+    {"x": [-64 + 0.5 * x0, -64 + 0.5 * x1], "top": -36 + 0.5 * top, "drip": "edge"} for x0, x1, top in MARKET_AWNINGS]}
 COLLECTION_FLOOR = 330
 COLLECTION_BEHIND = 322
 COLLECTION_CLERK_X = 430
@@ -272,8 +278,8 @@ _COLLECTION_RECEIPT_LAYERS, COLLECTION_RECEIPT_STAMP = collection_receipt_stagin
     _COLLECTION_DESK, COLLECTION_CLERK_X, COLLECTION_BEHIND)
 COLLECTION = Stage(
     "ch2_collection_desk", floor=COLLECTION_FLOOR, scale=2.0, shot=(330, 226, 1.2), floors=(COLLECTION_BEHIND,),
-    layers=(MARKET_SKY, background("market_day_rain", modulate=MARKET_TONE), _COLLECTION_DESK)
-    + _COLLECTION_RECEIPT_LAYERS + (MARKET_RAIN,))
+    layers=(MARKET_SKY, background("market_day_rain_set", modulate=MARKET_TONE), _COLLECTION_DESK)
+    + _COLLECTION_RECEIPT_LAYERS + (MARKET_STREET_RAIN,))
 
 
 
@@ -312,7 +318,7 @@ MEDIC_LEDGER = Stage(
 # S05 查核證在市集的路面上出示；背後中間那扇鐵捲門是留白，兩人說話時站在它前面。
 MARKET_PASS = Stage(
     "ch2_market_pass", floor=market_pass_staging.FLOOR, scale=market_pass_staging.ACTOR_SCALE, shot=(337, 243, 1.14),
-    layers=(MARKET_SKY, background("market_day_rain", modulate=MARKET_TONE), market_pass_staging.layer(), MARKET_RAIN))
+    layers=(MARKET_SKY, background("market_day_rain_set", modulate=MARKET_TONE), market_pass_staging.layer(), MARKET_STREET_RAIN))
 
 # S22 沿用同一屋頂景色，換成遠樓的落腳高度。
 ROOF_WATCHER = replace(derived(

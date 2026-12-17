@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-PAINTING = ROOT / "art/environment/scenes/market_rent_window.webp"
+PAINTING = ROOT / "art/environment/scenes/market_rent_window_set.webp"  # 先跑 build_market_day_details.py
 OUT = ROOT / "art/environment/scene_props/rent_window_contacts/window_painted_front.png"
 # 前景範圍（含櫃台兩端與下方的牆，底邊到牆腳）與窗洞（窗框內緣，下緣是櫃台面）。量自原畫。
 CHAIR = ROOT / "art/environment/scene_props/control_room/control_room__control_chair.png"
