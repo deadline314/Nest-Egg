@@ -1269,9 +1269,9 @@
     {
      "do": "say",
      "speaker": "egret",
-     "text": "妳好，我是白鷺鷥的那個鷺。",
-     "ja": "こんにちは。鷺です、白鷺の鷺。",
-     "en": "Hello. I'm Egret, like the white bird."
+     "text": "你好，我是鷺。",
+     "ja": "こんにちは、鷺です。",
+     "en": "Hello. I'm Egret."
     },
     {
      "do": "wait",

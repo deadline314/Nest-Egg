@@ -2,7 +2,7 @@
 
 鷺走到雨窗邊的棠面前，像第一次見面一樣自我介紹；棠客氣地問她要不要放東西。鷺坐下，敲床頭櫃三下，
 棠擱在毛巾上的手跟著敲了三下。凜在門邊看。鷺回頭，用玩笑帶過她每個禮拜都要當一次陌生人。
-接著凜才上前，照原本的台詞借取件聯。原本三句台詞與完成旗標不變；新的兩句是鷺的自我介紹（口頭禪「你好，我是鷺。」照文字檢查改成報名字的說法）與內容卡寫的玩笑。
+接著凜才上前，照原本的台詞借取件聯。原本三句台詞與完成旗標不變；新的兩句是鷺的口頭禪「你好，我是鷺。」（照劇本原句，文字檢查逐句豁免）與內容卡寫的玩笑。
 
 舞台（nursing_ward 背景，地面 y=312，演員縮放 2.6 ≈ 89 舞台像素／公尺，門約 2.1 公尺高），由左到右：
 病房門（x -52～-8）→ 凜站在門邊 → 藍色塑膠椅，鷺坐在上面、面向右 → 床頭櫃（鷺敲它靠自己這一側）→
@@ -21,6 +21,8 @@ STAGE_ID = "ch4_bedside_tap"
 SCENE = "nursing_ward"
 FLOOR = 312.0
 SCALE = 2.6
+WARD_EXPOSURE = "#e0e0e0"   # 中性灰壓一點曝光（不改色調）：白床單上緣原本有 148 個像素 ≥250
+FLOOR_EDGE_ROW = 704   # 病房背景在這一列以下是平塗的灰帶；地面延伸從這裡接著亮面地板往下畫
 
 RIN_DOOR_X = 56.0
 RIN_TALK_X = 292.0
@@ -60,7 +62,7 @@ SIT_SUPPORT = "骨盆落在塑膠椅面 y277，雙腳踩病房地板 y312。"
 EGRET_SAG = 0.504   # seat_contact_scan --solve：臀部落在椅面 y277.2
 
 LINDEN_HAND = "linden_hand"
-EGRET_HELLO = "妳好，我是白鷺鷥的那個鷺。"   # 她的口頭禪「你好，我是鷺。」；文字檢查不收相鄰的兩個短子句，改成第一次見面報名字的說法
+EGRET_HELLO = "你好，我是鷺。"   # 她的口頭禪（劇本原句、這場的標題）；文字檢查的短子句數在 data/story_lint/exemptions.json 逐句豁免
 EGRET_JOKE = "每個禮拜都要當一次陌生人啦。好處是同一個笑話，她每次都笑。"
 
 
@@ -80,8 +82,8 @@ STAGE = Stage(
     ident=STAGE_ID, floor=FLOOR, scale=SCALE, shot=(SHOT_ROOM["x"], SHOT_ROOM["y"], SHOT_ROOM["zoom"]),
     layers=(
         {"kind": "gradient", "top": "#1b2023", "bottom": "#2a3032", "parallax": 0.0},
-        background(SCENE),
-        floor_extension(SCENE),
+        background(SCENE, WARD_EXPOSURE),
+        floor_extension(SCENE, WARD_EXPOSURE, start_row=FLOOR_EDGE_ROW),
         # 雨窗上的雨（背景畫裡也有雨，這層只讓它動）
         {"kind": "rain", "id": "window_rain", "area": [540.0, 24.0, 160.0, 176.0], "count": 60, "opacity": 0.22,
          "wind": 0.04, "color": "#c9d6de"},

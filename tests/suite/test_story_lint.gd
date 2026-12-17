@@ -15,6 +15,7 @@ const SPEAKERS := {
 func run() -> void:
 	_test_good_lines_pass()
 	_test_readability()
+	_test_line_exemptions()
 	_test_player_text_catalog()
 	_test_teaching_words()
 	_test_contrast_patterns()
@@ -352,6 +353,20 @@ func _test_story_validation_integration() -> void:
 	check(_has_rule(Story.lint(), "破折號", StoryLint.Level.ERROR), "chapter card text is checked")
 	info["teaser"] = original
 	check(StoryLint.errors_of(Story.lint()).is_empty(), "the chapter card is clean again")
+
+
+func _test_line_exemptions() -> void:
+	# 逐句豁免只認完全相同的句子、只免列出的規則；每筆都要有理由
+	var exempt := StoryLint.exemptions()
+	check(exempt.has("你好，我是鷺。"), "Egret's catchphrase is on the line exemption list")
+	check(StoryLint.readability("你好，我是鷺。", "fixture").is_empty(), "the exempt catchphrase passes as written")
+	check(_has_rule(StoryLint.readability("你好，我是凜。", "fixture"), "短子句數", StoryLint.Level.WARNING),
+			"a different line with the same shape still warns: the rule itself is not relaxed")
+	check(_has_rule(StoryLint.readability("你好。", "fixture"), "短片段", StoryLint.Level.ERROR),
+			"part of an exempt line is not exempt")
+	check(not StoryLint.exemption_problem({"text": "走吧。別問。", "rules": ["短句並列"]}).is_empty(), "an exemption without a reason is rejected")
+	check(not StoryLint.exemption_problem({"text": "走吧。別問。", "reason": "測試"}).is_empty(), "an exemption without rules is rejected")
+	check(StoryLint.exemption_problem({"text": "走吧。別問。", "rules": ["短句並列"], "reason": "測試"}).is_empty(), "a complete exemption is accepted")
 
 
 func _test_readability() -> void:

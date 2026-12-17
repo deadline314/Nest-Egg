@@ -231,6 +231,10 @@ static func bubble_limit(bark: bool, language: String) -> int:
 ## 名稱／數值標籤由呼叫端明確分類，不能用 formal 或講者 id 免除對白檢查。
 ## language：zh 用完整的中文規則；ja／en 見 TRANSLATION_BUBBLE_FACTOR。
 static func readability(text: String, where: String, mode := "text", bark := false, language := StoryLocale.SOURCE_LANGUAGE) -> Array[Dictionary]:
+	return _without_exempt(text, _readability(text, where, mode, bark, language))
+
+
+static func _readability(text: String, where: String, mode: String, bark: bool, language: String) -> Array[Dictionary]:
 	var issues: Array[Dictionary] = []
 	if TRANSLATION_BUBBLE_FACTOR.has(language):
 		if mode == "bubbles":
@@ -280,6 +284,61 @@ static func readability(text: String, where: String, mode := "text", bark := fal
 		if text.length() > cap:
 			issues.append(_issue(Level.WARNING, "氣泡長度", where, "氣泡 %d 字，超過 %d 字：「%s」" % [text.length(), cap, text]))
 	return issues
+
+
+## 逐句豁免（data/story_lint/exemptions.json）：只認完全相同的句子、只免列出的規則，每筆都要有理由。
+const EXEMPTIONS_PATH := "res://data/story_lint/exemptions.json"
+static var _exemptions: Dictionary = {}   # 句子 → 豁免的規則（PackedStringArray）
+static var _exemptions_loaded := false
+
+
+static func _without_exempt(text: String, issues: Array[Dictionary]) -> Array[Dictionary]:
+	if issues.is_empty():
+		return issues
+	var rules: PackedStringArray = exemptions().get(text, PackedStringArray())
+	if rules.is_empty():
+		return issues
+	var kept: Array[Dictionary] = []
+	for issue in issues:
+		if not rules.has(str(issue.get("rule", ""))):
+			kept.append(issue)
+	return kept
+
+
+## 讀豁免清單；檔案不見或格式錯時記錄錯誤（指出哪一筆）並當成沒有豁免，不讓檢查本身壞掉。
+static func exemptions() -> Dictionary:
+	if _exemptions_loaded:
+		return _exemptions
+	_exemptions_loaded = true
+	if not FileAccess.file_exists(EXEMPTIONS_PATH):
+		return _exemptions
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(EXEMPTIONS_PATH))
+	if not data is Dictionary or not (data as Dictionary).get("exemptions") is Array:
+		push_error("[StoryLint] %s 要有 exemptions 陣列" % EXEMPTIONS_PATH)
+		return _exemptions
+	var index := 0
+	for entry: Variant in (data as Dictionary)["exemptions"]:
+		index += 1
+		var problem := exemption_problem(entry)
+		if not problem.is_empty():
+			push_error("[StoryLint] %s 第 %d 筆：%s，已忽略" % [EXEMPTIONS_PATH, index, problem])
+			continue
+		_exemptions[str(entry["text"])] = PackedStringArray(entry["rules"])
+	return _exemptions
+
+
+## 一筆豁免缺什麼（空字串＝完整）：句子、至少一條規則、理由。
+static func exemption_problem(entry: Variant) -> String:
+	if not entry is Dictionary:
+		return "要是物件"
+	var item := entry as Dictionary
+	if str(item.get("text", "")).strip_edges().is_empty():
+		return "沒有 text"
+	if not item.get("rules") is Array or (item["rules"] as Array).is_empty():
+		return "沒有列出豁免的規則（rules）"
+	if str(item.get("reason", "")).strip_edges().is_empty():
+		return "沒有寫理由（reason）"
+	return ""
 
 
 static var _clause_regex: RegEx
