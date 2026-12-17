@@ -39,6 +39,16 @@ var _glow_bases: Array[Color] = []
 ## 用敵人的補光倍率（LightKit.enemy_fill）而不是主角的；敵人的骨架設成 true。
 var use_enemy_fill := false
 var animator: HumanoidAnimator  # 或它的子類別（NpcAnimator）
+## 腳步聲（BG-132）：NAN＝不播（玩家自己領落腳事件播）；敵人、NPC、過場演員設成相對音量，每次腳掌著地依腳下地面播一聲，
+## 離鏡頭中心越遠越小、FOOTSTEP_RANGE 外不播；全場其他角色的腳步每 FOOTSTEP_WINDOW 秒最多 FOOTSTEP_MAX 聲。
+var footstep_db := NAN
+const FOOTSTEP_RANGE := 300.0
+const FOOTSTEP_QUIET_DB := -24.0
+const FOOTSTEP_LOUD_DB := -14.0
+const FOOTSTEP_WINDOW_MS := 200
+const FOOTSTEP_MAX := 3
+static var _recent_steps: PackedInt64Array = PackedInt64Array()
+var _terrain: Terrain
 var facing := 1:
 	set(value):
 		facing = 1 if value >= 0 else -1
@@ -325,6 +335,8 @@ func animate(delta: float, input: RigInput) -> void:
 	_apply_light_cap((LightKit.enemy_light_cap if use_enemy_fill else LightKit.character_light_cap) if use_level_lighting else LightKit.character_light_cap_for(_local_ambient_luma, 1.0))
 	_update_hand_grips(input)
 	animator.update(delta, input)
+	if not is_nan(footstep_db):
+		_play_footfalls()
 	var scene_tree := get_tree()
 	if scene_tree == null or not scene_tree.paused:
 		_update_eye_states(delta, input)
@@ -334,6 +346,38 @@ func animate(delta: float, input: RigInput) -> void:
 		if _flash_left <= 0.0:
 			_skeleton.modulate = Color.WHITE
 			_sync_attachments(_fill)
+
+
+func _play_footfalls() -> void:
+	var steps := animator.consume_footfalls()
+	if steps <= 0:
+		return
+	var near := 1.0
+	var camera := get_viewport().get_camera_2d() if get_viewport() != null else null
+	if camera != null:
+		near = PropLoops.nearness(global_position.distance_to(camera.get_screen_center_position()), FOOTSTEP_RANGE)
+	if near <= 0.02 or not _step_slot_free():
+		return
+	var volume := footstep_db + lerpf(FOOTSTEP_QUIET_DB, FOOTSTEP_LOUD_DB, clampf(animator.gait_speed_ratio(), 0.0, 1.0)) + linear_to_db(near)
+	Footsteps.play(_ground_surface(), &"step", volume)
+
+
+## 全場其他角色的腳步加起來不超過上限（一群敵人一起走不會變成一片雜音）。
+static func _step_slot_free() -> bool:
+	var now := Time.get_ticks_msec()
+	while not _recent_steps.is_empty() and now - _recent_steps[0] > FOOTSTEP_WINDOW_MS:
+		_recent_steps.remove_at(0)
+	if _recent_steps.size() >= FOOTSTEP_MAX:
+		return false
+	_recent_steps.append(now)
+	return true
+
+
+func _ground_surface() -> StringName:
+	if _terrain == null or not is_instance_valid(_terrain):
+		_terrain = get_tree().get_first_node_in_group(&"terrain") as Terrain if is_inside_tree() else null
+	var material: StringName = _terrain.material_id_at(global_position + Vector2(0.0, 4.0)) if _terrain != null else &""
+	return Footsteps.surface_for_material(material)
 
 
 func refresh_weapon_aim(input: RigInput) -> void:

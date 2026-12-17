@@ -735,6 +735,22 @@ func _test_footsteps_in_play() -> void:
 	await physics_frames(6)
 	check(Footsteps.played_count == base, "no footsteps while in the air")
 	await physics_frames(60)
+	# BG-132：人形敵人走路也有腳步（玩家站著不動），遠在畫面外的不播。
+	var guard := spawn(GRUNT_PATH, player.global_position.x / 16.0 + 8.0)
+	guard.rig.animator.consume_footfalls()
+	await physics_frames(10)
+	base = Footsteps.played_count
+	await physics_frames(90)
+	var heard := Footsteps.played_count - base
+	check(not is_nan(guard.rig.footstep_db) and heard >= 1, "a patrolling guard near the player is heard walking (%d)" % heard)
+	guard.queue_free()
+	var far_guard := spawn(GRUNT_PATH, player.global_position.x / 16.0 + 60.0)
+	await physics_frames(10)
+	base = Footsteps.played_count
+	await physics_frames(60)
+	check(Footsteps.played_count == base, "a guard far off screen is not heard (%d)" % (Footsteps.played_count - base))
+	far_guard.queue_free()
+	check(is_nan(player._visual.rig.footstep_db), "the player's rig leaves its footfalls to the player")
 	await end_level(level)
 
 

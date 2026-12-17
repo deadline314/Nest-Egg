@@ -77,6 +77,8 @@ static var debug_hurtboxes := false
 ## 畫面外休眠的總開關（無頭測試等沒有畫面的環境會關閉）。
 static var activation_culling_enabled := true
 
+## 人形敵人的腳步比玩家小（BG-132）。
+const ENEMY_FOOTSTEP_DB := -6.0
 const ALERT_VOICE_REARM := 8.0  ## 放鬆多少秒之後，再進入戰鬥才再出「發現」聲
 
 var data: EnemyData
@@ -376,6 +378,7 @@ func _build_rig() -> void:
 		rig = null
 		return
 	rig.set_weapon(data.rig_weapon)
+	rig.footstep_db = ENEMY_FOOTSTEP_DB
 	# 骨架畫在敵人自身的疊加圖層（預兆線、標記）之下。
 	rig.show_behind_parent = true
 	_rig_input.two_handed = data.rig_two_handed
