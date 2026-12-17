@@ -133,7 +133,7 @@ PORTALS = {
               requires='ch1_lounge_evening_done', locked='阿梨還有話跟你說，聊完再去門外的麵攤。'),
     # 宵夜麵攤
     'Z': dict(id='stall_home', to=AREA('pawnshop_dawn'), target='pawn_front', mode=0, prompt='{interact} 回當舖', style='door', preview='ch1_c14_home',
-              requires='ch1_supper_done', locked='先跟阿梨說好要不要留下、今晚的帳怎麼算。地址不問也沒關係。'),
+              requires='ch1_supper_done', locked='先跟阿梨談好今晚的事。'),
 }
 
 # 序章訓練站（TrainingData）：字元 -> (檔名, 種類, 提示, 前置旗標, 完成旗標, 完成場景, 範圍, 高度, 額外欄位)
@@ -146,7 +146,7 @@ TRAINING = {
     '◉': ('ch1_training_target_high', 1, '{jump} 跳上平台再開槍，試試上面那個靶。', 'ch1_prologue_shot_done', 'ch1_prologue_high_shot_done', 'ch1_p03_high', (22, 60), 56, {}),
     '④': ('ch1_training_area', 0, '到訓練器前面，老 K 會說明怎麼試。', 'ch1_prologue_shot_done', 'ch1_prologue_trainer_reached', 'ch1_p04_intro', (20, 48), 8, {}),
     'Ⓓ': ('ch1_training_dummy', 2, '{melee} 靠近橡膠靶，用近戰打中它。', 'ch1_prologue_trainer_reached', 'ch1_prologue_melee_done', 'ch1_p04_melee', (26, 56), 52, {}),
-    'Ⓣ': ('ch1_training_trainer', 3, '{block} 面向訓練器，亮燈後擋住它的正面攻擊。', 'ch1_prologue_melee_done', 'ch1_prologue_guard_done', 'ch1_p04_guard', (52, 56), 52,
+    'Ⓣ': ('ch1_training_trainer', 3, '{block} 亮燈時擋下正面攻擊', 'ch1_prologue_melee_done', 'ch1_prologue_guard_done', 'ch1_p04_guard', (52, 56), 52,
           {'fail_scene': 'ch1_p04_fall', 'fail_flag': 'ch1_prologue_fall_shown', 'fail_repeat_text': '機器停了，可以重新開始。'}),
     'Ⓛ': ('ch1_training_dash', 4, '{dash} 衝刺穿過訓練線，用走的不算。', 'ch1_prologue_guard_done', 'ch1_prologue_dash_done', 'ch1_p04_dash', (8, 56), 56, {}),
 }

@@ -69,7 +69,9 @@ def _tres(dirs: list[str], category: str, fields: list[str]) -> list[dict]:
                 found = re.search(r'^%s = "((?:[^"\\]|\\.)*)"' % field, text, re.M)
                 if not found or not CJK.search(found.group(1)):
                     continue
-                localized = re.search(r"^%s = .*$" % TRES_FIELDS[field], text, re.M)
+                # 翻譯可能寫成一行，也可能一種語言一行（到「})」為止）；欄位名稱也有 prompt_translations 這種寫法。
+                names = "|".join([TRES_FIELDS[field], field + "_translations"])
+                localized = re.search(r"^(?:%s) = Dictionary.*?\}\)$" % names, text, re.M | re.S)
                 langs = dict(LOCALIZED.findall(localized.group(0))) if localized else {}
                 rel = path.relative_to(ROOT).as_posix()
                 entries.append(_entry(category, rel, field, _unescape(found.group(1)),
@@ -125,7 +127,8 @@ def problems(entry: dict) -> list[str]:
     found = []
     if SEMICOLON.search(zh) or SEMICOLON.search(entry["ja"]) or ";" in entry["en"]:
         found.append("semicolon")
-    if len(COUNTED.findall(zh)) > MAX_ZH:
+    # 按鍵範本與格式符號（{ui_cancel}、%s）在畫面上換成按鍵帽或數字，不算字數。
+    if len(COUNTED.findall(re.sub(r"\{[a-z_]+\}|%[sd]", "", zh))) > MAX_ZH:
         found.append("too_long")
     if len(SENTENCE_END.findall(zh.rstrip("。！？!? \n"))) > 0:
         found.append("multi_sentence")
@@ -141,10 +144,16 @@ def entry_id(entry: dict) -> str:
 
 
 def scan() -> list[dict]:
+    """允許清單：{id: {"zh": 原文, "reason": 理由}}。文字一改就要重新判斷，所以只認完全相同的原文。"""
+    allow = _load(ALLOW)
     result = []
     for entry in collect():
-        entry["problems"] = problems(entry)
         entry["id"] = entry_id(entry)
+        entry["problems"] = problems(entry)
+        allowed = allow.get(entry["id"], {})
+        if entry["problems"] and allowed.get("zh") == entry["zh"]:
+            entry["allowed"] = allowed.get("reason", "")
+            entry["problems"] = []
         result.append(entry)
     return result
 
@@ -156,12 +165,9 @@ def _load(path: Path) -> dict:
 def unexpected(entries: list[dict]) -> list[dict]:
     """不在基準、也不在允許清單的違規（新寫的或改過卻仍違規的文字）。"""
     baseline = _load(BASELINE)
-    allow = _load(ALLOW)
     bad = []
     for entry in entries:
         if not entry["problems"]:
-            continue
-        if entry["id"] in allow:
             continue
         if baseline.get(entry["id"]) == entry["zh"]:
             continue

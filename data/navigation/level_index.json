@@ -69,7 +69,7 @@
 			"height": 24.0,
 			"id": "ch1_stall",
 			"layout_path": "res://data/levels/ch1_stall_map.json",
-			"sha256": "458af9b5fc600614727577606b70ba9114cf08656202141ee2d785810f604bb2",
+			"sha256": "e50a2cb7302cd88db9682ecd72bf08347e95ae476732549837139824907a1349",
 			"tile_size": 16.0
 		},
 		{
@@ -150,7 +150,7 @@
 			"height": 24.0,
 			"id": "ch2_lounge_front",
 			"layout_path": "res://data/levels/ch2_lounge_front_map.json",
-			"sha256": "7e4bd959dffc7f23a322c83b7f1bca4762158d1215324893af3533fbc7c44630",
+			"sha256": "46200d599158278d8312c1f951b867f4c345756ffd07da24337f8e8551b1af7c",
 			"tile_size": 16.0
 		},
 		{
@@ -159,7 +159,7 @@
 			"height": 40.0,
 			"id": "ch2_market",
 			"layout_path": "res://data/levels/ch2_market_map.json",
-			"sha256": "f8ccc2fe5ac0f59c23105eddc2dd0dd16d6d36db0e64e77cbf181e3f18f970ad",
+			"sha256": "0fd1d5817d4020e9b9dcc2795663015ad00eb0849a91a3adc26501721a4e33ce",
 			"tile_size": 16.0
 		},
 		{
@@ -195,7 +195,7 @@
 			"height": 24.0,
 			"id": "ch3_clinic",
 			"layout_path": "res://data/levels/ch3_clinic_map.json",
-			"sha256": "c383381f3c8f86bfce8bacecf9bd7694e78fdfad682b2a45e78dedb06a523a38",
+			"sha256": "ce05be937b8cfb261b19c6f2743030eeee4111a34a7f3979e5f505cdf7e8ffdd",
 			"tile_size": 16.0
 		},
 		{
@@ -204,7 +204,7 @@
 			"height": 24.0,
 			"id": "ch3_gate_hall",
 			"layout_path": "res://data/levels/ch3_gate_hall_map.json",
-			"sha256": "a20abe75d519708a5940929d18475f1de828c81731d2218fa35e6d5209b278dd",
+			"sha256": "8f6aea7df923ea13ede3cfff742d94a8161732ca81d684a74320408e3572e0d4",
 			"tile_size": 16.0
 		},
 		{
@@ -249,7 +249,7 @@
 			"height": 40.0,
 			"id": "ch3_plaza",
 			"layout_path": "res://data/levels/ch3_plaza_map.json",
-			"sha256": "5a99ccaf2cbd1a197e4f96b714bf919b89789dd07c269d3142c9336a1717219b",
+			"sha256": "22f026ab639ae7c38e47de0301aa939333d0d429c9712dbf0597dfbd0a57b8a0",
 			"tile_size": 16.0
 		},
 		{
@@ -258,7 +258,7 @@
 			"height": 42.0,
 			"id": "ch3_pump",
 			"layout_path": "res://data/levels/ch3_pump_map.json",
-			"sha256": "fd342880557ce43f6a49587558447eb90cca2a1c26d02a3169d22b9e5da5fae0",
+			"sha256": "45add5fbb35c39d51c985935cb28faf609abb7813940905b2630529fac3a0fed",
 			"tile_size": 16.0
 		},
 		{
@@ -267,7 +267,7 @@
 			"height": 24.0,
 			"id": "ch3_showroom",
 			"layout_path": "res://data/levels/ch3_showroom_map.json",
-			"sha256": "1d909e2d249a5be4656cd0bf0e26b02f3563d3956be6e5ec0598911870e25ce0",
+			"sha256": "229d7cb7258f0c04dc6093e8fae22e1acbead684f7dc340339a1904d52479247",
 			"tile_size": 16.0
 		},
 		{
@@ -357,7 +357,7 @@
 			"height": 24.0,
 			"id": "ch4_pawnshop",
 			"layout_path": "res://data/levels/ch4_pawnshop_map.json",
-			"sha256": "e055d7f610383e6e249b7a66ca646f6baebef2f95cf7d83b14d0fdfbd44081bb",
+			"sha256": "7cbd45c79931d8572ffd0dae199408ce973948d68c4dde0c2b25de842eab2cb1",
 			"tile_size": 16.0
 		},
 		{

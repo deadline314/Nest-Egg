@@ -113,13 +113,13 @@ PORTALS = {
     'h': dict(id='plaza_street', to=AREA('pawnshop'), target='pawn_front', mode=0, prompt='{interact} 回當舖', style='door'),
     'Ⅰ': dict(id='plaza_pump', to=AREA('pump'), target='pump_plaza', mode=0, prompt='{interact} 走下路到泵室', style='road', w=28, h=44),
     'L': dict(id='plaza_lift', to=AREA('mezzanine'), target='mezz_lift', mode=0, prompt='{interact} 搭貨梯上夾層', style='hidden', w=32, h=56,
-              requires='ch3_freight_ready', locked='貨梯的安全聯鎖還沒解除。先到泵室把水排掉，再回控制箱叫車廂。'),
+              requires='ch3_freight_ready', locked='先到泵室把水排掉。'),
     'Ⅴ': dict(id='plaza_ladder', to=AREA('pump'), target='pump_ladder', mode=0, prompt='{interact} 走外梯到泵室上橋', style='hidden', w=24, h=56,
               requires='ch3_outer_ladder_down', locked='外梯還收著，貨梯接通以後才能從這一側放下來。'),
     # 泵室
     'Ⅱ': dict(id='pump_plaza', to=AREA('plaza'), target='plaza_pump', mode=0, prompt='{interact} 回廣場', style='road', w=28, h=44),
     'Ⅵ': dict(id='pump_ladder', to=AREA('plaza'), target='plaza_ladder', mode=0, prompt='{interact} 走外梯回廣場貨梯', style='door',
-              requires='ch3_outer_ladder_down', locked='外梯收在廣場那一側，貨梯接通後從控制箱旁放下來。'),
+              requires='ch3_outer_ladder_down', locked='外梯要從廣場控制箱旁放下。'),
     # 夾層通道
     'Ⅲ': dict(id='mezz_lift', to=AREA('plaza'), target='plaza_lift', mode=0, prompt='{interact} 搭貨梯回廣場', style='door', w=32, h=56),
     'Ⅳ': dict(id='mezz_clinic', to=AREA('clinic'), target='clinic_mezz', mode=0, prompt='{interact} 進夾層診所', style='door'),
@@ -128,11 +128,11 @@ PORTALS = {
     # 夾層診所
     'm': dict(id='clinic_mezz', to=AREA('mezzanine'), target='mezz_clinic', mode=0, prompt='{interact} 回夾層通道', style='door'),
     'ⅰ': dict(id='clinic_gate', to=AREA('gate_hall'), target='gate_clinic', mode=0, prompt='{interact} 往門禁大廳', style='door',
-              requires='ch3_report_reconciled', locked='門禁大廳要夾層證。先在閱覽桌把三份公開資料核對完。'),
+              requires='ch3_report_reconciled', locked='先在閱覽桌核對三份公開資料。'),
     # 門禁大廳
     'ⅱ': dict(id='gate_clinic', to=AREA('clinic'), target='clinic_gate', mode=0, prompt='{interact} 回診所櫃檯', style='door'),
     'Ⅷ': dict(id='gate_care', to=AREA('mezzanine'), target='mezz_care', mode=0, prompt='{interact} 走護理通道外段回夾層', style='door',
-              requires='ch3_care_passage_open', locked='護理通道的外門還鎖著，門禁工作架停下來才會打開。'),
+              requires='ch3_care_passage_open', locked='先讓門禁工作架停下來。'),
     'ⅲ': dict(id='gate_lift', to=AREA('glass_edge'), target='edge_lift', mode=0, prompt='{interact} 搭邊緣電梯上去', style='door', w=32, h=56,
               requires='ch3_janus_aftercare_done', locked='門禁工作架還擋著邊緣電梯，先讓守門人停下來。'),
     # 玻璃邊緣
@@ -144,7 +144,7 @@ PORTALS = {
     # 晴岸樣品房
     'Ⅹ': dict(id='show_edge', to=AREA('glass_edge'), target='edge_show', mode=0, prompt='{interact} 回玻璃邊緣', style='door'),
     'ⅶ': dict(id='show_hall', to=AREA('office_hall'), target='hall_show', mode=0, prompt='{interact} 往候梯迴廊取回執', style='door',
-              requires='ch3_clearwater_tour_done', locked='先在接待桌確認看房，林小姐會告訴您取件格在哪裡。'),
+              requires='ch3_clearwater_tour_done', locked='先到接待桌登記看房。'),
     # 天穹辦公接待廊
     'Ⅺ': dict(id='hall_show', to=AREA('showroom'), target='show_hall', mode=0, prompt='{interact} 回樣品房', style='door'),
     'Ⅻ': dict(id='hall_edge', to=AREA('glass_edge'), target='edge_hall', mode=0, prompt='{interact} 沿候梯迴廊回玻璃邊緣', style='door'),
