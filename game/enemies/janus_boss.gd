@@ -42,6 +42,11 @@ const FRAME_PIN := Rect2(112, 194, 16, 24)
 ## 純資料類別保留相同 defaults；不讓 Enemy 衍生腳本持有 static 快取。
 const DEFAULTS := JanusConfig.DEFAULTS
 
+## 弱點鎖扣（NE-564）的鋼色：和閘門門框同一套。
+const CLASP_STEEL := Color("3a414b")
+const CLASP_EDGE := Color("66707c")
+const CLASP_DARK := Color("1c2026")
+
 var config: Dictionary = {}
 var shield_misses := 0
 var shield_cracked := false
@@ -682,7 +687,7 @@ func _draw_custom() -> void:
 		var tip := arm + Vector2(f * 22.0, -2.0)
 		draw_line(arm, tip, steel, 3.0)
 		draw_rect(Rect2(tip + Vector2(-3, -3), Vector2(6, 6)), steel.lightened(0.15))
-	draw_rect(Rect2(arm + Vector2(-4, -3), Vector2(8, 6)), _part_color(ARM_LOCK, dark))
+	_draw_clasp(ARM_LOCK, arm, Vector2(8, 6))
 	# 盾架（前方）：完整時是鋼板加警示邊，裂開後有裂痕、顏色變暗。
 	var shield := _part_offset(SHIELD)
 	if _frame_texture != null:
@@ -693,7 +698,7 @@ func _draw_custom() -> void:
 		draw_rect(plate, Color(0.9, 0.7, 0.2, 0.9), false, 1.0)
 		if shield_cracked:
 			draw_polyline(PackedVector2Array([shield + Vector2(-3, -14), shield + Vector2(1, -6), shield + Vector2(-2, 2), shield + Vector2(3, 12)]), dark, 1.0)
-	draw_rect(Rect2(_part_offset(SHIELD_LOCK) + Vector2(-3, -3), Vector2(6, 6)), _part_color(SHIELD_LOCK, dark))
+	_draw_clasp(SHIELD_LOCK, _part_offset(SHIELD_LOCK), Vector2(6, 6))
 	_draw_telegraphs()
 	if _question_left > 0.0 or (_replaying and (fsm.is_in(&"windup") or fsm.is_in(&"act"))):
 		_draw_replay_mark()
@@ -707,22 +712,51 @@ func _draw_frame_piece(region: Rect2, anchor: Vector2, offset: Vector2) -> void:
 	draw_set_transform(Vector2.ZERO)
 
 
-## 打得到的部件：部件本身變亮加一圈細的脈動外框，不畫發光圓點（肩上的臂鎖就在臉旁邊，泛光下圓點會把臉蓋白）。
+## 打得到的部件：外面一圈淡淡的亮環跟著鎖扣的反光一起亮暗（和第一章吊箱「最弱的一環」同一套提示），
+## 不畫發光圓點或方框（肩上的臂鎖就在臉旁邊，泛光下圓點會把臉蓋白）。
 func _draw_open_parts() -> void:
-	var pulse := 0.5 + 0.5 * sin(_anim_time * 10.0)
+	var glow := SuspendedLoad.GLINT_ALPHA * _clasp_glint()
 	for entry in _parts:
 		var box := entry["box"] as Hurtbox
-		if not is_part_open(box.part_id):
-			continue
+		if not is_part_open(box.part_id) or box.part_id in [ARM_LOCK, SHIELD_LOCK]:
+			continue   # 鎖扣自己畫貼身的亮環（_draw_clasp）
 		var size: Vector2 = entry["size"]
-		var rect := Rect2(box.shape_offset() - size * 0.5, size).grow(1.0 + pulse)
-		draw_rect(rect, Color(LightKit.glow(Palette.WARNING, 1.3), 0.35 + 0.4 * pulse), false, 1.0)
+		draw_arc(box.shape_offset(), maxf(size.x, size.y) * 0.5 + 1.5, 0.0, TAU, 20, Color(1.0, 0.86, 0.6, glow * 0.45), 1.0, true)
 
 
-func _part_color(id: StringName, dark: Color) -> Color:
-	if halted:
-		return dark
-	return LightKit.glow(Palette.WARNING, 1.15) if is_part_open(id) else Color(0.72, 0.42, 0.14)
+## 弱點的鎖扣（NE-564）：倒角的鋼片、上面一個鎖環、中間一個鎖孔，和框架同一套鋼色，不是平塗的方塊。
+## 打不到時就是框架的一部分；打得到時鎖環亮起警示色，並和吊箱最弱的一環同一個節奏反光（減少閃爍時只亮不閃）。
+func _draw_clasp(id: StringName, center: Vector2, size: Vector2) -> void:
+	var open := is_part_open(id) and not halted
+	var steel := CLASP_STEEL.darkened(0.45) if halted else CLASP_STEEL
+	var edge := CLASP_EDGE.darkened(0.45) if halted else CLASP_EDGE
+	var hw := size.x * 0.5
+	var hh := size.y * 0.5
+	var c := minf(hw, hh) * 0.45
+	var plate := PackedVector2Array([
+		center + Vector2(-hw + c, -hh), center + Vector2(hw - c, -hh), center + Vector2(hw, -hh + c), center + Vector2(hw, hh - c),
+		center + Vector2(hw - c, hh), center + Vector2(-hw + c, hh), center + Vector2(-hw, hh - c), center + Vector2(-hw, -hh + c)])
+	draw_colored_polygon(plate, steel)
+	plate.append(plate[0])
+	draw_polyline(plate, edge, 0.6, true)
+	var shackle := center + Vector2(0.0, -hh)
+	var ring := hw * 0.55
+	var ring_color := LightKit.glow(Palette.WARNING, 1.15) if open else edge
+	draw_arc(shackle, ring, PI, TAU, 10, ring_color, 1.2, true)
+	draw_circle(center + Vector2(0.0, -0.6), 0.9, CLASP_DARK)
+	draw_line(center + Vector2(0.0, -0.2), center + Vector2(0.0, hh * 0.55), CLASP_DARK, 0.7)
+	if open:
+		var glow := SuspendedLoad.GLINT_ALPHA * _clasp_glint()
+		draw_line(center + Vector2(hw * 0.45, -hh + 0.8), center + Vector2(hw * 0.45, hh - 0.8), Color(1.0, 0.9, 0.68, glow), 1.0)
+		draw_arc(center + Vector2(0.0, -hh * 0.3), hw + 1.2, 0.0, TAU, 16, Color(1.0, 0.86, 0.6, glow * 0.45), 1.0, true)
+
+
+## 鎖扣反光的亮度（0～1）：和吊箱最弱一環同一條曲線與週期；減少閃爍時固定在中間亮度。
+func _clasp_glint() -> float:
+	if Settings.get_reduce_flashes():
+		return 0.6
+	var wave := 0.5 + 0.5 * sin(_anim_time * TAU / SuspendedLoad.GLINT_PERIOD)
+	return wave * wave
 
 
 func _part_offset(id: StringName) -> Vector2:
