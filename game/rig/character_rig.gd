@@ -25,6 +25,8 @@ static var _glow_shared: CanvasItemMaterial
 static var force_rigid_limbs := false
 
 var skin_id := ""
+## 外觀裡標了 carried_shield 的零件（手持盾）只在這個角色拿盾時才建；同一套外觀的其他角色不顯示（NE-475）。setup 之前設定。
+var carried_shield := false
 ## Stage actors have their own full-bright canvas, outside the level's CanvasModulate.
 var use_level_lighting := true
 var _local_ambient_luma := 1.0
@@ -938,6 +940,8 @@ func _build_parts(skin: Dictionary) -> void:
 	var bend_limbs := bool(skin.get("limb_bend", true)) and not force_rigid_limbs
 	for entry: Variant in parts:
 		if typeof(entry) != TYPE_DICTIONARY:
+			continue
+		if entry.get("carried_shield", false) == true and not carried_shield:
 			continue
 		var tex_name := str(entry.get("texture", ""))
 		var bone_name := StringName(str(entry.get("bone", "")))

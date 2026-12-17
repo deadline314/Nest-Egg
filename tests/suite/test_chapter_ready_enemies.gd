@@ -164,30 +164,32 @@ func _test_charge_into_obstacle_dazes() -> void:
 	await end_level(level)
 
 
-## 鎮暴員拿著外觀自帶的手持盾（NE-474）：盾面零件看得到，不再畫成前臂偏折板的長滑軌；暈眩時盾燈熄掉。
-## 押運手外觀沒有手持盾，盾手仍用偏折板（缺美術，見 NE-475）。
+## 鎮暴員與收帳人·盾手都拿著外觀自帶的手持盾（NE-474、NE-475）：盾面零件看得到，不畫前臂偏折板的長滑軌；暈眩時盾燈熄掉。
+## 盾手的擋板只在拿盾的角色身上：同一套外觀的押運手不顯示。
 func _test_riot_shield_is_shown() -> void:
 	await open_level(10.0)
 	var rusher := spawn(RUSHER, 22.0)
 	var shield_collector := spawn(COLLECTOR_SHIELD, 40.0)
+	var escort := spawn("res://data/enemies/ch2_escort.tres", 58.0)
 	await physics_frames(4)
-	var shield := rusher.rig.contact_surface(&"riot_shield") if rusher.rig != null else null
-	check(shield != null and shield.is_visible_in_tree(), "the riot officer shows its own riot shield")
-	check(shield_collector.rig != null and shield_collector.rig.contact_surface(&"riot_shield") == null,
-			"the escort look has no carried shield of its own")
-	var lit_on_guard := false
-	if shield != null:
-		for child in shield.get_children():
-			lit_on_guard = lit_on_guard or (child is CanvasItem and (child as CanvasItem).visible)
-	check(lit_on_guard, "a guarding riot officer's shield lamps are lit")
-	rusher.fsm.transition(&"dazed")
-	await physics_frames(2)
-	var lit := false
-	if shield != null:
-		for child in shield.get_children():
-			lit = lit or (child is CanvasItem and (child as CanvasItem).visible)
-	check(shield != null and not lit, "a dazed riot officer's shield lamps go dark")
+	check(escort.rig != null and escort.rig.contact_surface(&"riot_shield") == null,
+			"the plain escort, which shares the collector's look, carries no shield")
+	for enemy: Enemy in [rusher, shield_collector]:
+		var shield := enemy.rig.contact_surface(&"riot_shield") if enemy.rig != null else null
+		check(shield != null and shield.is_visible_in_tree() and bool(enemy.call(&"uses_carried_shield")),
+				"%s shows its own riot shield instead of the forearm plate" % enemy.data.id)
+		check(shield != null and _shield_lit(shield), "a guarding %s's shield lamps are lit" % enemy.data.id)
+		enemy.fsm.transition(&"dazed")
+		await physics_frames(2)
+		check(shield != null and not _shield_lit(shield), "a dazed %s's shield lamps go dark" % enemy.data.id)
 	await end_level(level)
+
+
+func _shield_lit(shield: Node2D) -> bool:
+	for child in shield.get_children():
+		if child is CanvasItem and (child as CanvasItem).visible:
+			return true
+	return false
 
 
 # ---------------------------------------------------------------------------
