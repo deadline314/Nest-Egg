@@ -149,29 +149,31 @@ CLOSED_DROP_LEAN = 0.04           # 幾乎直立：凜彎腰就握得到傘柄�
 # NE-531：開著的破傘只給電話亭與測試用；S13 用收起的那把。
 UMBRELLA_SCALE = 0.198 * SCALE / 2.0
 UMBRELLA_GRIP = [177.5, 170.0]
-UMBRELLA_RAIN_SHELTER = {'width': round(111 * UMBRELLA_SCALE, 1),
-                         'offset': [round((305.5 - UMBRELLA_GRIP[0]) * UMBRELLA_SCALE, 1), round((40 - UMBRELLA_GRIP[1]) * UMBRELLA_SCALE, 1)],
-                         'drip': 'rim'}
 
 # --- 鷺與搬運的站位（量自 tools/s13_contact_probe：每個接觸都印出「演員站在哪個 x 範圍內手搆得到」，這裡取範圍中間）---
 # 鷺的原點 x=505（站在這裡斷電桿上下兩個位置都搆得到）。仰躺時頭的中心 x≈444（頭頂朝左）、肩 458、臀 490、膝 515、腳 541。
 # 托抱照急救的做法分三步：前面的跪在頭後先托腋下把她扶坐起來（膝蓋跟著彎起來），後面的才搆得到膝窩；兩人再一起起身。
 EGRET_X = 505.0
-HEAD_X = 444.0
-PORTER_FRONT_X = 438.0         # 跪在頭後、在鷺後面（頭靠在他胸口）：腋下 躺 428～448、坐起 411～479、抬起 419～488
-PORTER_REAR_X = 524.0          # 跪在膝旁、在鷺前面：一手托膝窩（躺著 523～526；後手搆不到）
+# 長臂掃中胸口把她往後打退約 0.9 公尺：倒在裝卸機左邊的空地上、通風窗的光落地處（x 400～484），腿不在機身後面（ST-69 複審）
+FALL_DX = -60.0
+EGRET_LIE_X = EGRET_X + FALL_DX
+HEAD_X = EGRET_LIE_X - 61.0
+FEET_X = EGRET_LIE_X + 36.0     # 仰躺時靴尖（下面的量測：腳 541＝原點 +36）
+PORTER_FRONT_X = HEAD_X - 6.0         # 跪在頭後、在鷺後面（頭靠在他胸口）：腋下 躺 428～448、坐起 411～479、抬起 419～488
+PORTER_REAR_X = EGRET_LIE_X + 31.0   # 跪在腳端、在鷺前面：一手托膝窩（lie_hurt 可站 -3～+35，取靠腳那一端，不跪在她腿上）
 # 凜雙膝跪在鷺的頭頂外側（頭頂約在 x 435）、面向她，兩膝兩腳都在她身體外面的地上（前膝約 x 429）。
 # 遠側的手搭在她的肩上（從肩後搭上去，畫在她身體後面；可站 423～473），近側的機械手伸到她頭的上方讓她抓住（404～464）；
 # 凜整個人在鷺後面一層，所以鷺的手包在凜的手腕外面（NE-501 重排）。
-RIN_KNEEL_X = 427.0
-RIN_HELD = [460.0, 262.0]      # 被抓住的那隻手（掌心；腕根在左邊約 6，鷺搆得到）：舉在她頭的上方，她的手從肩膀抬起來斜斜伸上去
+RIN_KNEEL_X = HEAD_X - 17.0
+RIN_HELD = [HEAD_X + 16.0, 262.0]      # 被抓住的那隻手（掌心；腕根在左邊約 6，鷺搆得到）：舉在她頭的上方，她的手從肩膀抬起來斜斜伸上去
 TORSO_SHOULDER_FAR = [200.0, 165.0]   # 軀幹貼圖上肩頭的位置（鷺在 505 時約在舞台 462, 276）
 TORSO_ARMPIT = [150.0, 60.0]
 TORSO_ARMPIT_BACK = [168.0, 34.0]   # 仰躺時另一側腋下（舞台約 449, 279）：跪在頭後的後手搆得到（423～450）
 TORSO_SHOULDER_TOP = [200.0, 50.0]
+TORSO_BELLY = [214.0, 275.0]   # 軀幹貼圖上大衣正面的肚子：倒地後遠側的手按在這裡
 KNEE_HOLD = [130.0, 300.0]     # 仰躺時托在膝蓋上方的大腿下（舞台約 511, 276）：跪在膝旁的後手可站 509～534
 DECK_UNDER_X = HEAD_X - DECK_PILLOW_X * DECK_SCALE      # 枕墊在頭下
-DECK_SIDE_X = 536.0                                     # 先放在她腳邊（右邊）
+DECK_SIDE_X = FEET_X + 30.0                                       # 先放在她腳邊（右邊）
 TARP_PICK_X = 286.0            # 拿桌上油布時站的位置（可站 240～293）
 RIN_WATCH_X = 655.0            # 擔架放在腳邊時，凜退到開著的門口（門框兩根柱子 612～623、687～698 之間）看著，不被門框擋住
 RIN_UMBRELLA_X = 594.0         # 在傘右邊彎腰、面向左握傘柄（可站 568～597），也在這裡遞傘（門框柱子在 612 起，馬尾在身後右邊）
@@ -186,15 +188,15 @@ FRONT_PUSH = -1.0              # 推高把手：前搬運工在把手左邊 1；
 REAR_PULL = 8.5
 FRONT_GRIP_X = DECK_UNDER_X + DECK_LEFT_GRIP[0] * DECK_SCALE + FRONT_LOW_GRIP    # 擔架在她身下時，跪著握低把手的位置
 REAR_GRIP_X = DECK_UNDER_X + DECK_RIGHT_GRIP[0] * DECK_SCALE + REAR_LOW_GRIP
-STRAP_FRONT_X = 470.0          # 站著扣胸前綁帶（架高的床面 x≈477）：可站 450～505
-STRAP_REAR_X = 508.0           # 站著扣骨盆綁帶（x≈505，可站 472～525）、掛裝備袋（x≈535，可站 504～553）
+STRAP_FRONT_X = 470.0 + FALL_DX          # 站著扣胸前綁帶（架高的床面 x≈477）：可站 450～505
+STRAP_REAR_X = 508.0 + FALL_DX           # 站著扣骨盆綁帶（x≈505，可站 472～525）、掛裝備袋（x≈535，可站 504～553）
 STRAP_CHEST_POINT = [DECK_UNDER_X + 258.0 * DECK_SCALE, DECK_HIGH_Y + 26.0 * DECK_SCALE]
 STRAP_HIPS_POINT = [DECK_UNDER_X + 404.0 * DECK_SCALE, DECK_HIGH_Y + 26.0 * DECK_SCALE]
 BAG_POINT = [DECK_UNDER_X + 560.0 * DECK_SCALE, DECK_HIGH_Y + 40.0 * DECK_SCALE]
 FRONT_STAND_X = DECK_UNDER_X + DECK_LEFT_GRIP[0] * DECK_SCALE + FRONT_PUSH   # 擔架架高時站在頭端握把手
-TUCK_X = 512.0                 # 把傘塞進綁帶下：綁帶下的傘在擔架上 x≈504（可站約 473～522）
+TUCK_X = 512.0 + FALL_DX                 # 把傘塞進綁帶下：綁帶下的傘在擔架上 x≈504（可站約 473～522）
 TUCK_POINT = [DECK_UNDER_X + 400.0 * DECK_SCALE, DECK_HIGH_Y + (MATTRESS_TOP + 4.0) * DECK_SCALE]
-REAR_STAND_X = 568.0           # 站在腳端、面向她握右把手（可站 528～573）：上身直立，臉離她的靴子很遠；離床面尾端（558）一個身寬，擔架不橫過他
+REAR_STAND_X = 568.0 + FALL_DX           # 站在腳端、面向她握右把手（可站 528～573）：上身直立，臉離她的靴子很遠；離床面尾端（558）一個身寬，擔架不橫過他
 # 擔架上的人放在床墊面下多深（陷進床墊，床墊正面畫在演員前面、約 7.5 高）：照畫出來的輪廓量，
 # 肩到小腿每一欄都貼住或壓進床墊（tools/s13_contact_probe.gd 的 LIE_CONTACT，s13 測試也檢查）
 EGRET_SINK = 7.4
@@ -202,6 +204,8 @@ EGRET_SINK = 7.4
 # 三個人都在她的另一側；伸過她身體的手臂用 part_layer 排到她前面。
 LAYER = {'porter_front': 0, 'rin': 1, 'porter_rear': 2, 'egret': 3}
 NEAR_ARM = ['arm_front_upper', 'arm_front_lower', 'hand_front']
+# 站在擔架後面伸手過來扣帶子、塞傘：只有前臂與手在她前面，上臂與肩膀（外套）留在她後面（ST-69 複審：上身不能蓋住她的腿）
+REACH_OVER = ['arm_front_lower', 'hand_front']
 # 手掌的方向（舞台座標，0＝朝右、正＝往下轉）：手順著伸過去的方向，掌心才搆得到（手長也算進去）。
 DOWN = 1.45
 DOWN_LEFT = 1.7
@@ -283,23 +287,22 @@ def layers():
         # 鷺的傘：開場拿在她手上，被打倒時掉下、斜靠在裝卸機旁
         sprite('closed_umbrella', CLOSED, CLOSED_REST, CLOSED_SCALE, visible=False, pivot=CLOSED_TIP, support='鷺的手；掉下後傘尖著地斜靠在裝卸機左側'),
         # 舊稿保留：S14 電話亭與測試的開傘
-        sprite('broken_umbrella', UMBRELLA, [550, FLOOR - 247.5 * UMBRELLA_SCALE], UMBRELLA_SCALE, visible=False, front=True,
-               rain_shelter=UMBRELLA_RAIN_SHELTER),
+        sprite('broken_umbrella', UMBRELLA, [550, FLOOR - 247.5 * UMBRELLA_SCALE], UMBRELLA_SCALE, visible=False, front=True),
     )
 
 
 LIGHT_STATES = {
     # 開場：兩盞吊燈、綠檯燈、粉紅小房間、裝卸機的琥珀燈；門關著，門外的雨透過鐵柵看得到一點。
-    'on': {'ambient': '#8a5c52', 'lights': [1.0, 1.0, 0.6, 0.0],
+    'on': {'ambient': '#8a5c52', 'lights': [1.0, 1.0, 0.6, 0.0, 0.4],
            'layers': {'lights_off_bg': 0.0, 'lamp_glow': 1.0, 'loader_beacon': 0.85, 'vent_shaft': 0.3, 'door_glow': 0.0, 'door_rain': 0.45}},
     # 斷電那一下的閃：吊燈半亮
-    'flicker': {'ambient': '#6a4a48', 'lights': [0.5, 1.0, 0.8, 0.0],
+    'flicker': {'ambient': '#6a4a48', 'lights': [0.5, 1.0, 0.8, 0.0, 0.7],
                 'layers': {'lights_off_bg': 0.55, 'lamp_glow': 0.4, 'loader_beacon': 0.2, 'vent_shaft': 0.7}},
     # 熄燈：只剩粉紅小房間、通風窗的冷光、電池檯燈
-    'off': {'ambient': '#3f3036', 'lights': [0.0, 1.0, 1.6, 0.0],
+    'off': {'ambient': '#3f3036', 'lights': [0.0, 1.0, 1.6, 0.0, 1.0],
             'layers': {'lights_off_bg': 1.0, 'lamp_glow': 0.0, 'loader_beacon': 0.0, 'vent_shaft': 0.85, 'door_glow': 0.0, 'door_rain': 0.45}},
     # 鐵柵門拉開：門外的冷藍光和雨一起進來
-    'door': {'ambient': '#3f3640', 'lights': [0.0, 1.0, 1.6, 1.0],
+    'door': {'ambient': '#3f3640', 'lights': [0.0, 1.0, 1.6, 1.0, 1.0],
              'layers': {'lights_off_bg': 1.0, 'lamp_glow': 0.0, 'loader_beacon': 0.0, 'vent_shaft': 0.85, 'door_glow': 0.55, 'door_rain': 1.0,
                         'door_rain_front': 1.0}},
 }
@@ -308,7 +311,7 @@ LIGHT_STATES = {
 # --- 指令小工具 ----------------------------------------------------------------------------------------
 def hand_point(kind):
     # 綁定開手掌的既有不透明中心，不生成或疊加新手。
-    points = {'ch2_greycoat': [75.5, 48.5], 'ch2_medic': [43.5, 47.5], 'rin': [96.5, 37.5]}
+    points = {'ch2_greycoat': [75.5, 48.5], 'ch2_medic': [43.5, 47.5], 'rin': [96.5, 37.5], 'yong': [70.5, 40.5]}   # yong：手掌正中（hand.png 139×82）
     return points[kind]
 
 
@@ -331,6 +334,7 @@ def reach(who, kind, *, to=None, hand='front', prop=None, target_actor=None, par
 
 REASONS = {
     'lie': ('鷺被裝卸機的長臂打中後倒在地上，與玩家 HP/死亡 UI 無關。', '仰躺：背、臀、腳跟貼著帳房地板 y296（或擔架墊面）。'),
+    'lie_hurt': ('鷺被裝卸機的長臂打中後倒在地上，一膝微彎、頭偏一側、一手按著肚子。', '仰躺：背、臀、靴跟貼著帳房地板 y296，彎起的那條腿腳掌踩地。'),
     'lie_pillow': ('鷺仰躺在擔架上，頭枕在枕墊。', '背、臀、腿陷進擔架床墊，頭在枕墊上。'),
     'carried': ('兩名搬運工用肢體托抱把鷺抬離地面約一個手掌。', '上身由前面那人穿過腋下的雙臂與胸口撐著，膝窩掛在後面那人的手臂上。'),
     'kneel': ('凜在鷺的左肩旁單膝跪下看傷。', '前腳掌與後膝、後腳尖都在地板 y296，不跨過鷺。'),
@@ -351,8 +355,10 @@ def pose(who, name, **extra):
     return step
 
 
-def move(who, to, time=1.0, *, pose='walk', then='idle', wait=True, reason=None, support=None, rests_on=None):
+def move(who, to, time=1.0, *, pose='walk', then='idle', wait=True, reason=None, support=None, rests_on=None, facing=None):
     step = dict(do='move', id=who, to=to, time=time, pose=pose, then=then, wait=wait)
+    if facing is not None:
+        step['facing'] = facing   # 往後倒、被打退：身體不轉向移動方向
     if rests_on:
         step['rests_on'] = rests_on   # 躺在哪個舞台物件上（遮擋檢查量身體離它多遠，NE-551）
     held = then if then in REASONS else pose if pose in REASONS else None
@@ -393,6 +399,10 @@ def prop_to(prop_id, to=None, angle=None, time=0.0, wait_for=False, ease=None):
 
 
 # --- 前置：阿勇的結果與取帳 ----------------------------------------------------------------------------
+RIN_START_X = 300.0   # 開場凜在帳桌前（ch2_source 的 Cast）
+FALL_POSE = 'lie_hurt'   # 一膝微彎、頭偏一側（stand>lie_hurt，ST-69 複審）
+# lie_hurt 的骨盆比 lie 往後 4.6（骨架單位）：坐倒時骨盆落到腳跟後面、再往後躺，不往前滑；倒地的落點補回來，身體仍躺在 EGRET_LIE_X
+FALL_ROOT_X = EGRET_LIE_X + (12.6 - 8.0) * SCALE
 CUT_ROUTE = {'flag': 'yong_link_choice', 'equals': 'cut'}
 YONG_CHAIR_X = 172.0   # 面向右坐：臀部後緣靠到椅背（座面左端 x≈156，seat_contact_scan 量）
 CHAIR = 'restraint_chair'
@@ -452,7 +462,7 @@ def escort_steps(route):
         move('xiaowei', [722, FLOOR], 3.4, wait=False),
     ]
     if route == 'keep':
-        steps.append(move('yong', [588, FLOOR], 3.0, wait=False))
+        steps.append(move('yong', [YONG_GATE_X, FLOOR], 3.0, wait=False))   # 取帳那一段從這裡接著講
     steps += [wait(1.6), move('egret', [512, FLOOR], .9), dict(do='face', id='egret', dir=1),
               wait(1.0), move('medic', [722, FLOOR], 1.2),
               dict(do='remove', id='xiaowei'), dict(do='remove', id='medic'),
@@ -470,16 +480,41 @@ def egret_holds_umbrella(x):
             dict(do='prop_hold', id=CLOSED, actor='egret', hand='back', point=CLOSED_HANDLE, follow_rotation=False))
 
 
+KEEP_ROUTE = {'not': CUT_ROUTE}
+YONG_GATE_X = 568.0   # keep 路：阿勇站在裝卸機右端、牆柱前面（牆柱 x591～611 後面不站人），面向凜
+# 取帳那段兩路都有阿勇這個演員（劇本分支只能放移動、轉身、道具與音效，不能各放一個演員）：
+# 開場站在畫面左緣外（鏡頭 372／1.38 看得到 x140～604），cut 路就一直在那裡（綁在畫面外的椅子上，只出聲）；
+# keep 路在開場淡入時移到門邊，講完那句自己出門，走到門外畫面右緣外。
+YONG_OFFSTAGE_X = 60.0
+YONG_OUTSIDE_X = 722.0
+
+
+def _staging_branch(when, steps):
+    """只放走位、轉身、伸手、道具與音效的劇本分支。move 的 then 和劇本「接下一段」同名，分支裡不能帶；
+    then 是 idle 時本來就是預設，直接拿掉。"""
+    return dict(do='branch', when=when, steps=[
+        {k: v for k, v in step.items() if not (k == 'then' and v == 'idle')} for step in steps])
+
+
 def cabinet_opening():
     """取帳：凜在帳桌前背對房間翻帳；鷺拿著傘走向裝卸機，觀眾看得到、凜看不到。
-    阿勇不在畫面裡：cut 路他綁在畫面左緣外的椅子上，keep 路他停在畫面右緣外的門口，那一句從畫面外說。
-    （兩路共用這一段，劇本的分支只能放移動、轉身、道具與音效，不能各放一個演員；導演稿 3.3 的替代做法。）"""
+    cut 路的阿勇綁在畫面左緣外的椅子上，取帳那句從畫面外說。keep 路的阿勇還站在門邊（ST-69：不先走開再回來講話），
+    講完那句才自己拉開鐵柵門出去（cabinet_keep_exit）。演員的安排見 YONG_OFFSTAGE_X。"""
     return (
         lights('on'),
         camera(372, 262, 1.38),
+        _staging_branch(KEEP_ROUTE, [move('yong', [YONG_GATE_X, FLOOR], .05, pose='idle', wait=False)]),
         pose('rin', 'stoop'),
         *egret_holds_umbrella(420.0),
     )
+
+
+def cabinet_keep_exit():
+    """keep 路：阿勇講完取帳那句，轉身拉開鐵柵門出去，門板彈回關上（下一段的門是關著的）。"""
+    return (_staging_branch(KEEP_ROUTE, [
+        wait(.4), *_open_gate('yong', 'yong'),
+        move('yong', [YONG_OUTSIDE_X, FLOOR], 1.0),
+        prop_to(PANEL, PANEL_POS, time=.35, wait_for=True), sfx('gate', -6), wait(.3)]),)
 
 
 def cabinet_walk():
@@ -497,7 +532,7 @@ def fall_opening():
         lights('on'),
         *egret_holds_umbrella(EGRET_X),
         pose('rin', 'stoop'),
-        camera(455, 262, 1.36),
+        camera(455 + FALL_DX * .5, 262, 1.36),
         wait(.9),
         # 拍 1：一手扶機身、一手拉下紅色斷電桿；嗡聲停半拍，長臂的煞車放開往回彈，掃中她的胸口
         reach('egret', '', prop=LEVER, to=LEVER_GRIP, time=.55, angle=0.5),
@@ -510,16 +545,23 @@ def fall_opening():
         reach('egret', '', release=True, time=.12, wait=False),
         dict(do='prop_release', id=CLOSED), reach('egret', '', hand='back', release=True, time=.2, wait=False),
         prop_to(CLOSED, CLOSED_DROPPED, angle=CLOSED_DROP_LEAN, time=.45),
-        # 拍 2：被打退一步、膝軟、坐倒再仰躺；長臂回彈到直立，晃兩下停住；吊燈和機器的燈先閃一下再熄
-        pose('egret', 'lie'),
+        # 拍 2：被打退兩步、膝軟、坐倒再仰躺（stand>lie 的分段倒地：失衡、重心下降、軀幹落地、四肢跟隨）；
+        # 長臂回彈到直立，晃兩下停住；吊燈和機器的燈先閃一下再熄
+        move('egret', [FALL_ROOT_X, FLOOR], .44, pose=FALL_POSE, then=FALL_POSE, wait=False, facing=1,
+             reason='被長臂打中胸口往後倒，落在裝卸機左邊的空地上。', support='背、臀、腳跟落在帳房地板 y296，在通風窗的光裡。'),
+        # 凜聽到撞擊聲：直起身、轉過來（不再彎腰趴在桌上）
+        pose('rin', 'idle'), dict(do='face', id='rin', dir=1),
         prop_to(ARM, angle=-1.25, time=.32, wait_for=True),
         prop_to(ARM, angle=-1.72, time=.3, wait_for=True),
         prop_to(ARM, angle=ARM_STOWED, time=.35),
         sfx('power_down', -4), lights('flicker', .06), wait(.12), lights('on', .05), wait(.1), lights('off', .25),
+        # 四肢跟著落定：遠側的手慢慢按到肚子上，近側的手留在身側
+        reach('egret', '', hand='back', target_actor='egret', part='torso', to=TORSO_BELLY, time=.9, wait=False, angle=DOWN),
         wait(1.4),
         # 拍 3：凜轉身，跑三步，在鷺的頭頂外側雙膝跪下，身體朝右；鏡頭慢推到兩人的低角度近景
-        pose('rin', 'idle'), dict(do='face', id='rin', dir=1), wait(.25),
-        camera(436, 271, 2.05, time=2.8),
+        # 往前一步看清楚，再跑過去
+        move('rin', [RIN_START_X + 18.0, FLOOR], .55, pose='walk'), wait(.3),
+        camera(436 + FALL_DX, 271, 2.05, time=2.8),
         move('rin', [RIN_KNEEL_X, FLOOR], 1.05, pose='run', then='kneel_both',
              reason='跪在倒地的鷺頭頂外側照看她，雙膝著地、腳收在身後，不跨過她。', support='雙膝與腳尖都在帳房地板 y296，在鷺的頭頂左邊。'),
         sfx('step_wood', -10),
@@ -550,7 +592,7 @@ def fall_silence():
     return (
         reach('egret', '', release=True, time=1.0, wait=False), wait(1.0),
         reach('rin', 'rin', release=True, time=1.4, wait=False),
-        camera(430, 273, 2.25, time=4.4),
+        camera(430 + FALL_DX, 273, 2.25, time=4.4),
         wait(4.0),
     )
 
@@ -563,7 +605,7 @@ def fall_clear():
     carry_x = DECK_SIDE_X
     return (
         # 凜放開肩膀，看向門口；鏡頭先拉開，她再站起來
-        reach('rin', 'rin', hand='back', release=True, time=.5), camera(442, 262, 1.3, time=1.2), wait(.6),
+        reach('rin', 'rin', hand='back', release=True, time=.5), camera(442 + FALL_DX * .5, 262, 1.3, time=1.2), wait(.6),
         pose('rin', 'idle'), wait(.6),
         # 拍 8：到帳桌拿防水油布，回來從肩蓋到膝（臉露在外）
         # 站在油布右邊（油布在桌上 x 236～276）彎腰拿：站在它前面時，桌上的油布會疊在她的肩上（NE-551）
@@ -616,22 +658,25 @@ def fall_clear():
         sfx('latch_bolt', -14), wait(.2),
         # 放下後直接起身走開（站起來時還在擔架的範圍裡，腳會被收起的擔架擋住）
         # 前面那人掀開油布摺好，放在一旁
-        move('porter_front', [HEAD_X + 29.0, FLOOR], 1.5, wait=False),
-        move('porter_rear', [PORTER_REAR_X, FLOOR], 1.4),
+        # 站在她頭頂外側與靴尖外側，不站在她身上（ST-69 複審）
+        move('porter_front', [HEAD_X - 36.0, FLOOR], 1.5, wait=False),
+        move('porter_rear', [FEET_X + 24.0, FLOOR], 1.4),   # 她的靴尖與收起的擔架之間
         move('rin', [RIN_WATCH_X, FLOOR], 1.4, wait=False),   # 後面那人走開，凜才往門口退（同時走會在門口撞在一起）
-        dict(do='face', id='porter_front', dir=-1), pose('porter_front', 'stoop'), wait(.5),
-        show(TARP_DRAPED, False), prop_to(TARP_FOLDED, [352.0, FLOOR - png_size('tarp_folded')[1] * TARP_F_SCALE]), show(TARP_FOLDED),
+        dict(do='face', id='porter_front', dir=1), pose('porter_front', 'stoop'), wait(.5),
+        show(TARP_DRAPED, False), prop_to(TARP_FOLDED, [HEAD_X - 70.0, FLOOR - png_size('tarp_folded')[1] * TARP_F_SCALE]), show(TARP_FOLDED),
+        reach('egret', '', hand='back', release=True, time=.5, wait=False),   # 要托起她了：按在肚子上的手放回身側
         sfx('step_dirt', -18), pose('porter_front', 'idle'), wait(.3),
         # 拍 11：兩人就位——前面的跪在她頭後，近側手臂從腋下穿過去、後手托在另一側腋下；後面的跪在膝旁，一手托進膝窩下；
         # 凜退到擔架腳端外看著。前面的點兩次頭。抬起與放下不演（NE-501）：淡出（本段唯一一次），
         # 淡入時擔架已推到她身下、她仰躺在床墊上，兩人跪在頭尾兩端握著低把手。
-        camera(504, 264, 1.6, time=1.3),   # 前搬運工到擔架腳端外的凜都在畫面裡（x 304～704）
+        camera(504 + FALL_DX * .5, 264, 1.6, time=1.3),   # 前搬運工到擔架腳端外的凜都在畫面裡（x 304～704）
+        move('porter_rear', [PORTER_REAR_X, FLOOR], .8, wait=False),   # 從靴尖往前一步，跪到膝旁
         move('porter_front', [PORTER_FRONT_X, FLOOR], 1.1), dict(do='face', id='porter_front', dir=1),
         dict(do='face', id='porter_rear', dir=-1), dict(do='face', id='rin', dir=-1),
         pose('porter_front', 'low_kneel'), pose('porter_rear', 'low_kneel'), wait(1.35),
         # 他跪在她頭後（在她後面一層），近側的手臂從她的腋下穿過來：這隻手臂要畫在她前面，才看得出是托著
         dict(do='part_layer', id='porter_front', parts=NEAR_ARM, over='egret'),
-        dict(do='part_layer', id='porter_rear', parts=NEAR_ARM, over='egret'),   # 扣綁帶、掛袋子的手都伸過她身上，掛完袋子才收回
+        dict(do='part_layer', id='porter_rear', parts=REACH_OVER, over='egret'),   # 扣綁帶、掛袋子的手都伸過她身上，掛完袋子才收回
         reach('porter_front', 'ch2_greycoat', target_actor='egret', part='torso', to=TORSO_ARMPIT, time=.6, wait=False, angle=DOWN),
         reach('porter_front', 'ch2_greycoat', hand='back', target_actor='egret', part='torso', to=TORSO_ARMPIT_BACK, time=.6, angle=DOWN),
         reach('porter_rear', 'ch2_medic', target_actor='egret', part='leg_front_upper', to=KNEE_HOLD, time=.6, angle=DOWN_LEFT),
@@ -643,7 +688,7 @@ def fall_clear():
         reach('porter_front', 'ch2_greycoat', release=True, time=0, wait=False), reach('porter_front', 'ch2_greycoat', hand='back', release=True, time=0, wait=False),
         reach('porter_rear', 'ch2_medic', release=True, time=0, wait=False), wait(.1),
         prop_to(DECK, raised, time=0), show(LEGS_FOLDED, False), show(LEGS),
-        move('egret', [EGRET_X, EGRET_HIGH_Y + EGRET_SINK], .05, pose='lie_pillow', then='lie_pillow',
+        move('egret', [EGRET_LIE_X, EGRET_HIGH_Y + EGRET_SINK], .05, pose='lie_pillow', then='lie_pillow', facing=1,
              reason='鷺仰躺在架高的擔架床墊上，頭枕在枕墊。', support='背、臀、腿陷進擔架床墊（床墊正面畫在她前面），頭在枕墊上。', rests_on=DECK),
         pose('porter_front', 'idle'), pose('porter_rear', 'idle'), wait(1.2),   # 跪姿起身要一秒多，在黑幕裡做完
         move('porter_front', [FRONT_STAND_X, FLOOR], .05, pose='idle', then='idle', wait=False),
@@ -697,7 +742,7 @@ def transport_tail():
         dict(do='gesture', id='porter_rear', name='nod'), wait(.5),
         # 走到擔架中段，把傘塞進綁帶下（擔架已經架高，站著就搆得到）
         dict(do='face', id='porter_rear', dir=-1), move('porter_rear', [TUCK_X, FLOOR], .5), dict(do='face', id='porter_rear', dir=-1),
-        dict(do='part_layer', id='porter_rear', parts=NEAR_ARM, over='egret'),   # 塞傘的手從她身上伸過來
+        dict(do='part_layer', id='porter_rear', parts=REACH_OVER, over='egret'),   # 塞傘的手從她身上伸過來
         reach('porter_rear', 'ch2_medic', to=TUCK_POINT, time=.45, angle=1.0),
         dict(do='prop_release', id=CLOSED), show(CLOSED, False), show(TUCKED), reach('porter_rear', 'ch2_medic', release=True, time=.3),
         dict(do='part_layer', id='porter_rear', parts=NEAR_ARM, over=''),
@@ -729,7 +774,7 @@ def _push(from_x, to_x, time, *, rin=True):
     """擔架、躺在上面的鷺、推拉的兩人（與扶側欄的凜）一起往右移。"""
     dx = to_x - from_x
     steps = [prop_to(DECK, [to_x, DECK_HIGH_Y], time=time, ease='linear'),
-             move('egret', [EGRET_X + (from_x - DECK_UNDER_X) + dx, EGRET_HIGH_Y + EGRET_SINK], time, pose='lie_pillow', then='lie_pillow', wait=False, rests_on=DECK),
+             move('egret', [EGRET_LIE_X + (from_x - DECK_UNDER_X) + dx, EGRET_HIGH_Y + EGRET_SINK], time, pose='lie_pillow', then='lie_pillow', facing=1, wait=False, rests_on=DECK),
              move('porter_front', [to_x + DECK_LEFT_GRIP[0] * DECK_SCALE + FRONT_PUSH, FLOOR], time, wait=False),
              move('porter_rear', [to_x + DECK_RIGHT_GRIP[0] * DECK_SCALE + REAR_PULL, FLOOR], time, wait=not rin)]
     if rin:

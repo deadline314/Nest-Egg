@@ -7,7 +7,7 @@ extends Node2D
 const STAGE_SHADOW_HALF_WIDTH := 11.0
 const STAGE_SHADOW_LYING := 2.4
 const STAGE_SHADOW_SINK := 4.0
-const POSES: PackedStringArray = ["idle", "walk", "run", "crouch", "aim_up", "block", "dead", "jump", "sit", "lean", "squat", "stoop", "wave", "listen", "rest", "kneel", "low_kneel", "kneel_both", "lie", "lie_pillow", "carried", "half_squat"]
+const POSES: PackedStringArray = ["idle", "walk", "run", "crouch", "aim_up", "block", "dead", "jump", "sit", "lean", "squat", "stoop", "wave", "listen", "rest", "kneel", "low_kneel", "kneel_both", "lie", "lie_pillow", "lie_hurt", "carried", "half_squat"]
 const BREATH_PERIOD := 3.2
 
 ## 過場演員與 NPC 走路的腳步（BG-132）：比玩家小，跟著腳下的地面。
@@ -307,7 +307,7 @@ func _advance_stage_actor(delta: float) -> void:
 ## 伸手差一點搆不到時上身可以往前傾多少（弧度）；躺著、靠著、被抬著的人身體有東西托著，不傾。
 const REACH_LEAN := 0.35
 func reach_lean_limit() -> float:
-	return 0.0 if pose in [&"lean", &"rest", &"lie", &"lie_pillow", &"carried", &"dead"] else REACH_LEAN
+	return 0.0 if pose in [&"lean", &"rest", &"lie", &"lie_pillow", &"lie_hurt", &"carried", &"dead"] else REACH_LEAN
 
 
 ## 最後接觸階段不重播動畫；失效/停用演員也不能被最後階段重新啟動。
@@ -327,7 +327,7 @@ func _draw() -> void:
 	if drop < -STAGE_SHADOW_SINK or drop > ContactShadow.MAX_DROP:
 		return
 	var height := clampf(drop / ContactShadow.MAX_DROP, 0.0, 1.0)
-	var half := STAGE_SHADOW_HALF_WIDTH * (STAGE_SHADOW_LYING if pose in [&"dead", &"lie", &"lie_pillow", &"carried"] else 1.0) * lerpf(1.0, ContactShadow.HEIGHT_SHRINK, height)
+	var half := STAGE_SHADOW_HALF_WIDTH * (STAGE_SHADOW_LYING if pose in [&"dead", &"lie", &"lie_pillow", &"lie_hurt", &"carried"] else 1.0) * lerpf(1.0, ContactShadow.HEIGHT_SHRINK, height)
 	var size := Vector2(half * 2.0, half * 2.0 * ContactShadow.FLATTEN)
 	draw_texture_rect(LightKit.soft_texture(), Rect2(Vector2(-half, drop - size.y * 0.5 + 1.0), size), false,
 			Color(0.0, 0.0, 0.0, ContactShadow.BASE_ALPHA * pow(1.0 - height, 1.5)))
@@ -348,7 +348,7 @@ func _apply_pose(velocity: Vector2) -> void:
 	_input.listening = _listen_flag
 	match pose:
 		# 臥、被托抱、半蹲、單膝跪低（膝著地、上身前傾去碰地上的人，NE-507）、雙膝跪（兩膝兩腳都著地、腳收在身後，NE-501）：NPC 動畫器的姿勢，跟坐、靠同一套切換。
-		&"sit", &"lean", &"rest", &"lie", &"lie_pillow", &"carried", &"half_squat", &"low_kneel", &"kneel_both":
+		&"sit", &"lean", &"rest", &"lie", &"lie_pillow", &"lie_hurt", &"carried", &"half_squat", &"low_kneel", &"kneel_both":
 			_input.npc_pose = pose
 		# 單膝跪：空手的跪姿（動作資料 crouch.kneel），和持槍的 crouch 分開寫，過場檢查才分得出來。
 		&"kneel":

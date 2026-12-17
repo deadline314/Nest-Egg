@@ -36,10 +36,48 @@ func run() -> void:
 	_test_guest_book_stage()
 	await _test_guest_book_closing()
 	await _test_market_tea_stall()
+	await _test_s13_routes()
 	preload("res://tests/helpers/radio_tune_checks.gd").run(self)
 	await preload("res://tests/helpers/radio_tune_lifecycle_checks.gd").run(self)
 	Checks.check_staging(self, "chapter 2", "ch2", 26)
 	await _test_chapter_link()
+
+
+## ST-69：取帳與鷺倒下兩路（斷連 cut／保留 keep）各走一次——同樣的旗標與物品、走完只剩回訪、結果只給一次；
+## 搬送播到一半退出（存檔停在取帳之後）再回來，帳櫃接回搬送那一段。keep 路的阿勇講完取帳那句才出門。
+func _test_s13_routes() -> void:
+	var previous_auto := Story.auto_skip
+	var previous_progress := Story.progress_snapshot().filter(Story.has_scene)
+	var spoke := false
+	var keep_exit := false
+	for step: Variant in (Story._scenes.get("ch2_t_s13_cabinet", {}) as Dictionary).get("steps", []):
+		if step is Dictionary and step.get("do") == "say" and step.get("speaker") == "yong":
+			spoke = true
+		elif spoke and step is Dictionary and step.get("do") == "branch" and JSON.stringify(step).contains("\"id\":\"yong\""):
+			keep_exit = true
+	check(keep_exit, "keep 路的阿勇在取帳那句之後才出門，不是先走開再回來講話")
+	Story.auto_skip = true
+	for route: String in ["cut", "keep"]:
+		GameState.start_new_run(GameState.difficulties[1])
+		GameState.set_flag(&"ch2_yong_subdued")
+		GameState.set_flag(&"yong_link_choice", route)
+		var entry := Story.resolve_dispatch(&"ch2_dispatch_cabinet")
+		check(entry == StringName("ch2_t_s13_" + route), "%s 路的帳櫃接到自己的段落（%s）" % [route, entry])
+		check(await Story.play_and_wait(entry, false), "%s 路取帳到搬送整串播得完" % route)
+		check(GameState.has_flag(&"ch2_original_ledger_taken") and GameState.has_flag(&"ch2_egret_transport_done"), "%s 路取帳與搬送的旗標都寫入" % route)
+		for item: StringName in [&"ch2_original_ledger", &"ch2_ali_page", &"ch2_clinic_index"]:
+			check(StoryItems.owns(item), "%s 路拿到 %s" % [route, item])
+		check(Story.resolve_dispatch(&"ch2_dispatch_cabinet") == &"ch2_t_s13_revisit", "%s 路走完後帳櫃只剩回訪" % route)
+		check(not Story.play(&"ch2_t_s13_fall", false), "%s 路搬送不會再播一次" % route)
+	# 搬送途中退出：取帳的結果已經寫入、搬送還沒完成——回來時帳櫃接回搬送
+	GameState.start_new_run(GameState.difficulties[1])
+	GameState.set_flag(&"ch2_yong_subdued")
+	GameState.set_flag(&"ch2_original_ledger_taken")
+	check(Story.resolve_dispatch(&"ch2_dispatch_cabinet") == &"ch2_t_s13_fall", "搬送途中退出再回來，帳櫃接回搬送")
+	check(await Story.play_and_wait(&"ch2_t_s13_fall", false) and GameState.has_flag(&"ch2_egret_transport_done"), "重來的搬送播完並寫入旗標")
+	Story.auto_skip = previous_auto
+	GameState.start_new_run(GameState.difficulties[1])
+	Story.restore_progress(previous_progress)
 
 
 ## 劇情依進度挑段落：鷺（簡報→話題→章末）、對帳桌（缺什麼說什麼→對帳→回訪）、早上的反應依昨晚的宵夜。

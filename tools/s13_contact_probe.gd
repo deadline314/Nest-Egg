@@ -56,7 +56,7 @@ func _ready() -> void:
 	# 仰躺的接觸（NE-501）：畫出來的身體輪廓（CutsceneOutline，手臂以外）每一欄的最低點對承托面。
 	# 地板用 lie；擔架床墊用 lie_pillow，人放在床墊面下 MATTRESS_SINK（陷進床墊，床墊正面畫在演員前面、約 7.5 高）。
 	# 肩到小腿（x 450～538）每一欄：pressed＝壓進 1 以上的比例、gap＝露出的最大空隙、press＝最深壓進多少；頭對枕墊頂（床墊面上方 3.3）。
-	for spec: Array in [[&"lie", 296.0, 0.0], [&"lie_pillow", 271.52, MATTRESS_SINK], [&"lie_pillow", 228.51, MATTRESS_SINK]]:
+	for spec: Array in [[&"lie", 296.0, 0.0], [&"lie_hurt", 296.0, 0.0], [&"lie_pillow", 271.52, MATTRESS_SINK], [&"lie_pillow", 228.51, MATTRESS_SINK]]:
 		var surface: float = spec[1]
 		var lying := _actor("egret", "egret/transport", Vector2(505, surface + float(spec[2])), 1, spec[0], 3.0)
 		var lows := {}

@@ -386,7 +386,7 @@
    "id": "tarp_draped",
    "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__tarp_draped.png",
    "pos": [
-    450.0,
+    390.0,
     277.07954545454544
    ],
    "scale": 0.21022727272727273,
@@ -420,7 +420,7 @@
    "id": "transport_cot",
    "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__cot_deck.png",
    "pos": [
-    536.0,
+    511.0,
     267.69652164663336
    ],
    "scale": 0.19117647058823528,
@@ -632,15 +632,7 @@
    "glow": false,
    "visible": false,
    "depth": "front",
-   "lighting": "physical",
-   "rain_shelter": {
-    "width": 20.9,
-    "offset": [
-     24.1,
-     -24.5
-    ],
-    "drip": "rim"
-   }
+   "lighting": "physical"
   }
  ],
  "light_states": {
@@ -650,7 +642,8 @@
     1.0,
     1.0,
     0.6,
-    0.0
+    0.0,
+    0.4
    ],
    "layers": {
     "lights_off_bg": 0.0,
@@ -667,7 +660,8 @@
     0.5,
     1.0,
     0.8,
-    0.0
+    0.0,
+    0.7
    ],
    "layers": {
     "lights_off_bg": 0.55,
@@ -682,7 +676,8 @@
     0.0,
     1.0,
     1.6,
-    0.0
+    0.0,
+    1.0
    ],
    "layers": {
     "lights_off_bg": 1.0,
@@ -699,6 +694,7 @@
     0.0,
     1.0,
     1.6,
+    1.0,
     1.0
    ],
    "layers": {
