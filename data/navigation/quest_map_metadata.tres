@@ -4006,8 +4006,8 @@ localized_locked_text = Dictionary[String, String]({
 "en": "Pay this wage or use Harbor Street to reach the booth.",
 "ja": "今回の賃金を払うか、港の通りから電話ボックスへ行く。"
 })
-width = 30
-height = 63
+width = 32
+height = 68
 
 [sub_resource type="Resource" id="Resource_rkhqy"]
 script = ExtResource("3_sfgi7")
@@ -4159,8 +4159,8 @@ localized_prompts = Dictionary[String, String]({
 "en": "{interact} Return to the pawnshop basement",
 "ja": "{interact} 質屋の地下室に戻る"
 })
-width = 30
-height = 63
+width = 32
+height = 68
 
 [sub_resource type="Resource" id="Resource_cpklv"]
 script = ExtResource("3_sfgi7")
@@ -4178,8 +4178,8 @@ localized_locked_text = Dictionary[String, String]({
 "en": "Release the latch from the service table side first.",
 "ja": "先に灰道の小机側から留め金を外す。"
 })
-width = 30
-height = 63
+width = 32
+height = 68
 
 [sub_resource type="Resource" id="Resource_017ap"]
 script = ExtResource("7_04qia")
@@ -4249,8 +4249,8 @@ localized_locked_text = Dictionary[String, String]({
 "en": "Settle the offer at the pawnshop first.",
 "ja": "先に質屋で申し出について話をつける。"
 })
-width = 30
-height = 63
+width = 32
+height = 68
 
 [sub_resource type="Resource" id="Resource_14w0c"]
 script = ExtResource("3_sfgi7")
@@ -4401,8 +4401,8 @@ localized_prompts = Dictionary[String, String]({
 "en": "{interact} Return to Harbor Street",
 "ja": "{interact} 港の通りへ戻る"
 })
-width = 30
-height = 63
+width = 32
+height = 68
 
 [sub_resource type="Resource" id="Resource_16vkx"]
 script = ExtResource("3_sfgi7")
@@ -4420,8 +4420,8 @@ localized_locked_text = Dictionary[String, String]({
 "en": "Release the latch from the service table side first.",
 "ja": "先に灰道の小机側から留め金を外す。"
 })
-width = 30
-height = 63
+width = 32
+height = 68
 
 [sub_resource type="Resource" id="Resource_xsmr4"]
 script = ExtResource("3_sfgi7")
@@ -5494,12 +5494,12 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch4_ward_lamp_bay.tres": "833b7d73b8de25d4500126921e68db15e11af3789bd122624f39e9d9e50636d1",
 "res://data/levels/ch4_ward_reception.tres": "011b915c3a28306c8f7703a7ea010c3064aeca2226b9ca67078a479c5848ac75",
 "res://data/levels/ch5_back_alley.tres": "48eb10b7819e24e410b298578ad8225c2c1b2a717057bc01b99122b61b1285d7",
-"res://data/levels/ch5_basement_archive.tres": "b0b0b8e4a12a61926d81cc67306d93d0203e346d570b991bc7f7cea582002c6d",
+"res://data/levels/ch5_basement_archive.tres": "82a1ff873e5e5cf4f700e3d5f8637bd52f840188eb779d8251d2e65826811d33",
 "res://data/levels/ch5_basement_stair.tres": "971ef6b72bb6aa592331295579d5c9faabab4cc44105f8f0429ea628d35abe78",
-"res://data/levels/ch5_gray_path.tres": "56e799f08b425e906800a857631ae97500f509db2508d280af69936d70df4688",
-"res://data/levels/ch5_harbor_street.tres": "4c212f5783f40232102e6d2050e4d1c70bca9cd95c099ebeba749138a6ecb7f6",
+"res://data/levels/ch5_gray_path.tres": "c3cca9766c9a9131aaba3de31207e81e803aad55e6f3949bccab1da0997440a7",
+"res://data/levels/ch5_harbor_street.tres": "9244906170307efff1a3c2ba663e55dd3d7cc4235b60ba2839cf3b479f8b74e0",
 "res://data/levels/ch5_pawnshop.tres": "9322a6ed176b8acd9ea8d14f9718c71a2f5fdc56ff385e65b2022f7bc3fdd350",
-"res://data/levels/ch5_phone_alley.tres": "646333fab8cd4a71fb8938e1425b56f2cfa5faf9b99ca53151e078c54c5f5c0b",
+"res://data/levels/ch5_phone_alley.tres": "20aa49a6181c47a336444e8e097ad4164fdae7b4eacf851dc0b30d1e14319e6e",
 "res://data/levels/ch5_revival_lounge.tres": "f75761e783dc154a58e26ea02dbab2c432a12b7100ef2a1b30477813854fc9e7",
 "res://data/levels/ch6_ali_homefront.tres": "cb10665fd2c556529db96ce5f16cf51367646206a54e60e03e4b845e64beaba4",
 "res://data/levels/ch6_broadcast_outside.tres": "f23a6f51ab155390840bfa0b3ad13520a077848c78c7bb1c16f5d668800764dc",

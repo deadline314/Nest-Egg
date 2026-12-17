@@ -14,8 +14,8 @@ target_level = "res://data/levels/ch5_harbor_street.tres"
 target_portal = &"street_phone"
 prompt = "{interact} 回港區街道"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Return to Harbor Street", "ja": "{interact} 港の通りへ戻る"})
-width = 30
-height = 63
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]
@@ -28,8 +28,8 @@ locked_text = "先從灰道小桌那一側打開回口。"
 localized_locked_text = Dictionary[String, String]({"en": "Release the latch from the service table side first.", "ja": "先に灰道の小机側から留め金を外す。"})
 prompt = "{interact} 從灰道回小桌"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Return to the service table", "ja": "{interact} 灰道の小机に戻る"})
-width = 30
-height = 63
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]

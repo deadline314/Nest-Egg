@@ -13,8 +13,8 @@ target_level = "res://data/levels/ch5_basement_archive.tres"
 target_portal = &"archive_gray"
 prompt = "{interact} 回當舖地下室"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Return to the pawnshop basement", "ja": "{interact} 質屋の地下室に戻る"})
-width = 30
-height = 63
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]
@@ -27,8 +27,8 @@ locked_text = "先從灰道小桌那一側打開回口。"
 localized_locked_text = Dictionary[String, String]({"en": "Release the latch from the service table side first.", "ja": "先に灰道の小机側から留め金を外す。"})
 prompt = "{interact} 從灰道走到電話亭"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Take the passage to the phone booth", "ja": "{interact} 灰道から電話ボックスへ"})
-width = 30
-height = 63
+width = 32
+height = 68
 style = "door"
 
 [resource]

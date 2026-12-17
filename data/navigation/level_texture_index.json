@@ -4748,7 +4748,7 @@
 		},
 		"res://data/levels/ch5_basement_archive.tres": {
 			"layout": "res://data/levels/ch5_basement_archive_map.json",
-			"level_sha256": "b0b0b8e4a12a61926d81cc67306d93d0203e346d570b991bc7f7cea582002c6d",
+			"level_sha256": "82a1ff873e5e5cf4f700e3d5f8637bd52f840188eb779d8251d2e65826811d33",
 			"layout_sha256": "5661bb13dd89e72beb8351174e9379619fbbe943ae3199977bb322a380633b3c",
 			"paths": {
 				"res://art/environment/scene_props/basement_door/basement_door__caged_bulb.png": true,
@@ -4917,7 +4917,7 @@
 		},
 		"res://data/levels/ch5_gray_path.tres": {
 			"layout": "res://data/levels/ch5_gray_path_map.json",
-			"level_sha256": "56e799f08b425e906800a857631ae97500f509db2508d280af69936d70df4688",
+			"level_sha256": "c3cca9766c9a9131aaba3de31207e81e803aad55e6f3949bccab1da0997440a7",
 			"layout_sha256": "f736ca23931bf573c91e83a8f5fc2778a85835b298ed171eb3470ac0343be743",
 			"paths": {
 				"res://art/environment/scene_props/basement_door/basement_door__storage_rack.png": true,
@@ -4981,8 +4981,8 @@
 		},
 		"res://data/levels/ch5_harbor_street.tres": {
 			"layout": "res://data/levels/ch5_harbor_street_map.json",
-			"level_sha256": "4c212f5783f40232102e6d2050e4d1c70bca9cd95c099ebeba749138a6ecb7f6",
-			"layout_sha256": "e7e2901b0668de7cd109ce8fefdb85933cf949f4aead3ce81bf6d9029f4a35b1",
+			"level_sha256": "9244906170307efff1a3c2ba663e55dd3d7cc4235b60ba2839cf3b479f8b74e0",
+			"layout_sha256": "9639bf835d34369748fc32ebcbc908debcb75cc2dee337aae3221c493da61d4c",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__fish_cart.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__fish_cart_n.png": false,
@@ -4996,6 +4996,9 @@
 				"res://art/environment/scene_props/harbor_street/harbor_street__restore_queue_sign.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__restore_queue_sign_n.png": false,
 				"res://art/environment/scene_props/harbor_street/harbor_street__restore_queue_sign_glow.png": false,
+				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe.png": true,
+				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe_n.png": false,
+				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe_glow.png": false,
 				"res://art/environment/materials/asphalt_body.png": true,
 				"res://art/environment/materials/asphalt_body_n.png": false,
 				"res://art/environment/materials/asphalt_body_glow.png": false,
@@ -5232,8 +5235,8 @@
 		},
 		"res://data/levels/ch5_phone_alley.tres": {
 			"layout": "res://data/levels/ch5_phone_alley_map.json",
-			"level_sha256": "646333fab8cd4a71fb8938e1425b56f2cfa5faf9b99ca53151e078c54c5f5c0b",
-			"layout_sha256": "cad19cf4657489500e20d9519b230087eb8dfb5972ae9d9f172ecbc94d51a5ad",
+			"level_sha256": "20aa49a6181c47a336444e8e097ad4164fdae7b4eacf851dc0b30d1e14319e6e",
+			"layout_sha256": "bb7a80c57848f3d5649e6a05c003074d54090584fa8ba3558486f970248a6148",
 			"paths": {
 				"res://art/environment/scene_props/mezzanine/mezzanine__grating_stairs.png": true,
 				"res://art/environment/scene_props/mezzanine/mezzanine__grating_stairs_n.png": false,

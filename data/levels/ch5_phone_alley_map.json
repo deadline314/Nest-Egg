@@ -15,7 +15,7 @@
       "#.................................................",
       "#.................................................",
       "#.................................................",
-      "#.................................................",
+      "#............*....................................",
       "#.................................................",
       "#............................*....................",
       "#.................................................",
@@ -55,10 +55,10 @@
   ],
   "props": [
     {"id": "mezzanine__grating_stairs", "x": 51, "dx": 11.2, "ground": true},
-    {"id": "anchor_phone_booth__flicker_lamp_post", "x": 14, "ground": true},
+    {"id": "anchor_phone_booth__flicker_lamp_post", "x": 17, "ground": true},
     {"id": "anchor_phone_booth__phone_booth_warm", "x": 29, "ground": true},
     {"id": "anchor_phone_booth__news_rack", "x": 34, "ground": true},
     {"id": "anchor_phone_booth__leaning_bicycle", "x": 39, "ground": true}
   ],
-  "lamp_fixtures": {"29,16": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 1.0, "color": "#ffb468", "flag": "ch5_ledger_broadcast_requested"}}
+  "lamp_fixtures": {"29,16": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 1.0, "color": "#ffb468", "flag": "ch5_ledger_broadcast_requested"}, "13,14": {"fixture": "gooseneck_sign", "glow": 0.5, "energy": 0.25}}
 }
