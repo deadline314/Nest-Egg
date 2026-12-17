@@ -644,7 +644,9 @@ func _audit21_scene(scene_id: StringName, shots: Array) -> void:
 			if during and done == at - 1 and not waiting.has(at):
 				waiting[at] = frame
 			# 正在顯示的那一步：台詞打完字才拍；不是台詞（等待、標題、旁白）時等一秒半。
-			var ready := done >= at if not during else (done == at - 1 and (typed or frame - int(waiting.get(at, frame)) >= 90))
+			# frames：不是台詞的那一步等幾格再拍（預設 90；標題要等淡入完、淡出前）
+			var settle := int(shot.get("frames", 90))
+			var ready := done >= at if not during else (done == at - 1 and (typed or frame - int(waiting.get(at, frame)) >= settle))
 			if ready:
 				taken[at] = true
 				Engine.time_scale = 1.0

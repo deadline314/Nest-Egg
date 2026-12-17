@@ -379,7 +379,10 @@ func _build_ui() -> void:
 	_center_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_center_text.modulate.a = 0.0
 	_root.add_child(_center_text)
-	_center_sub = UiKit.label("", UiKit.FS_BODY, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_CENTER)
+	# 副標用亮字加一圈淡淡的暗邊：夜景與霧裡都讀得出來，不加黑底（BG-116）
+	_center_sub = UiKit.with_role_font(UiKit.label("", UiKit.FS_BODY, Palette.UI_TEXT, HORIZONTAL_ALIGNMENT_CENTER), &"display") as Label
+	_center_sub.add_theme_color_override(&"font_outline_color", Color(0.02, 0.02, 0.06, 0.65))
+	_center_sub.add_theme_constant_override(&"outline_size", 4)
 	_center_sub.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_center_sub.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_center_sub.offset_top = 36
@@ -1080,6 +1083,11 @@ func _do_title(step: Dictionary) -> void:
 	_center_text.text = str(step.get("text", ""))
 	_center_text.visible_ratio = 1.0
 	_center_sub.text = str(step.get("sub", ""))
+	# x：標題與副標往左（負）或右移幾個畫面像素，讓字落在舞台安靜的那一塊，不壓到焦點（BG-116）
+	var shift := float(step.get("x", 0.0))
+	for label: Control in [_center_text, _center_sub]:
+		label.offset_left = shift
+		label.offset_right = shift
 	var tween_in := _new_tween().set_parallel(true)
 	tween_in.tween_property(_center_text, "modulate:a", 1.0, TITLE_FADE)
 	tween_in.tween_property(_center_sub, "modulate:a", 1.0, TITLE_FADE)
@@ -1089,6 +1097,9 @@ func _do_title(step: Dictionary) -> void:
 	tween_out.tween_property(_center_text, "modulate:a", 0.0, TITLE_FADE)
 	tween_out.tween_property(_center_sub, "modulate:a", 0.0, TITLE_FADE)
 	await _wait_tween(tween_out)
+	for label: Control in [_center_text, _center_sub]:
+		label.offset_left = 0.0
+		label.offset_right = 0.0
 
 
 func _do_fx(step: Dictionary) -> void:
