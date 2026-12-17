@@ -180,6 +180,12 @@ SFX = [
     ("brush_foliage", "ENV", "擺設碰觸：枝葉", "穿過樹叢、盆栽、花草", "MOV", ["OTH"], {"kw": ["leaves", "leaf", "bush", "foliage", "grass", "rustl"], "dur": [0.2, 3.0]}),
     ("brush_chain", "ENV", "擺設碰觸：鏈條金屬", "碰到吊鏈、掛鍋、鐵門、腳踏車；吊燈與燈籠用同一組調高變小", "MEC", ["ITM"], {"kw": ["chain", "jingle", "clink", "rattle"], "dur": [0.2, 2.0]}),
     ("brush_chime", "ENV", "擺設碰觸：風鈴", "碰到風鈴", "IMP", ["ITM", "UIS"], {"kw": ["chime", "bell", "tinkle"], "dur": [0.3, 3.0]}),
+    # 會動的場景部件的定點迴圈（BG-131，data/audio/prop_loops.json 決定哪個部件用哪一種）
+    ("prop_loop_gutter", "ENV", "部件迴圈：落水管流水", "走近落水管時的流水", "AMB", ["OTH"], {"kw": ["gutter", "water", "drain", "pipe"], "dur": [4.0, 30.0]}),
+    ("prop_loop_steam", "ENV", "部件迴圈：蒸氣嘶聲", "走近冒蒸氣的人孔、排氣口、管線", "AMB", ["MEC"], {"kw": ["steam", "hiss", "vent", "air"], "dur": [2.0, 30.0]}),
+    ("prop_loop_vent", "ENV", "部件迴圈：通風扇", "走近通風扇、通風口", "AMB", ["MEC"], {"kw": ["vent", "fan", "air"], "dur": [2.0, 30.0]}),
+    ("prop_loop_ac", "ENV", "部件迴圈：冷氣外機", "走近冷氣外機", "AMB", ["MEC"], {"kw": ["motor", "fan", "hum"], "dur": [0.5, 30.0]}),
+    ("prop_loop_neon", "ENV", "部件迴圈：霓虹電流聲", "走近霓虹招牌、燈管", "ELC", ["AMB"], {"kw": ["buzz", "electric", "hum", "neon"], "dur": [0.5, 30.0]}),
     # ---- 介面 UIS
     ("ui_move", "UIS", "介面：游標移動", "選單、卡片、清單的游標移動（介面事件 focus）；最常響、最輕", "UIS", [], {"hint": ["ui_menu_move"], "dur": [0.0, 1.0]}),
     ("ui_confirm", "UIS", "介面：確認", "按下按鈕、確認選擇（介面事件 confirm）", "UIS", [], {"hint": ["ui_confirm"], "dur": [0.0, 1.5]}),

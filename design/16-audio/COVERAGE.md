@@ -10,13 +10,13 @@
 | 缺口 | 現況 | 處理 |
 |---|---|---|
 | 敵人發現玩家 | 只有警報引來時有掛點，而且所有敵人都沒填聲音；看到玩家進入戰鬥時完全沒聲音 | BG-130（完成）：人形、機械、生物各一組「發現」聲，看到玩家與被警報引來都會響；頭目、偽裝箱、電擊犬、探照無人機有腳本自己的登場或發現聲，表上記為「沒有」是刻意的 |
-| 會動的場景部件 | 落水管、人孔蒸氣、冷氣外機、通風扇、閃爍的燈、滴水都只有畫面 | BG-131：部件 id／名稱片段 → 小聲的定點迴圈，資料驅動 |
+| 會動的場景部件 | 落水管、人孔蒸氣、冷氣外機、通風扇、閃爍的燈、滴水都只有畫面 | BG-131（完成）：部件 id／名稱片段／部件本身的動態 → 小聲的定點迴圈（data/audio/prop_loops.json） |
 | 敵人、NPC、過場演員走路 | 只有玩家有腳步；人形敵人、NPC 與過場演員（劇本 125 次移動）走路都沒聲音，無人機類也沒有飛行聲 | BG-132：人形骨架的腳著地時依地面播腳步（比玩家小），一處掛點涵蓋敵人、NPC 與演員；無人機類用 BG-131 的定點迴圈 |
 | 過場的拿起、放下、坐下 | 51 次拿起 0 次有聲音、43 次放下只有 3 次、21 次機關動作 5 次、蹲坐躺 22 次 0 次 | BG-133：依物品材質與動作自動配聲，劇本已手寫 sfx 的不重複 |
 | 升降梯、躲藏點 | 升降梯啟動、移動、停靠都沒聲音；躲進、離開躲藏點沒聲音 | BG-134 |
 | 預備動作 | 六種攻擊類型各一個事件（音高與疊層不同），同類型的敵人共用 | 不開票：預備聲要讓玩家分辨「哪一種攻擊要來了」，以攻擊類型分組是對的 |
 | 受傷、死亡 | 依人形、機械、生物三組共用 | 不另開票：頭目有各自腳本的專屬聲；一般敵人靠外形與攻擊聲分辨，受傷聲分組合理 |
-| 區域底聲 | 47 個區域中 pump_drained、warehouse_quay 沒有底聲 | 併入 BG-131 一起補 |
+| 區域底聲 | 47 個區域中 pump_drained、warehouse_quay 沒有底聲 | BG-131（完成）一起補上 |
 
 ## 機關與可互動物（人工整理）
 
@@ -179,7 +179,7 @@
 | plaza | 有（amb_rain、amb_city_night） |
 | plaza_day_rain | 有（amb_rain、amb_city_night） |
 | power_room | 有（amb_generator、amb_machine_room） |
-| pump_drained | 沒有 |
+| pump_drained | 有（amb_drip、amb_machine_room） |
 | pump_room | 有（amb_generator、amb_machine_room） |
 | reception_white | 有（amb_ventilation、amb_machine_room） |
 | reclaimer_arena | 有（amb_wind、amb_machine_room） |
@@ -197,6 +197,6 @@
 | tower_white | 有（amb_ventilation、amb_machine_room） |
 | transfer | 有（amb_city_night、amb_machine_room） |
 | warehouse_interior | 有（amb_rain_light、amb_generator） |
-| warehouse_quay | 沒有 |
+| warehouse_quay | 有（amb_rain_light、amb_wind） |
 
 <!-- auto:end -->

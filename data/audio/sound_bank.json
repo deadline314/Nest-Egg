@@ -1839,6 +1839,51 @@
    ],
    "pack": "oga_fantasy-sound-effects-tinysized-sfx",
    "volume_db": 0.0
+  },
+  "prop_loop_gutter": {
+   "files": [
+    "res://audio/sfx/prop_loop_gutter_01.ogg"
+   ],
+   "pack": "oga_rain-gutter-loop",
+   "volume_db": 0.0,
+   "note": "BG-131 會動的場景部件的定點迴圈（data/audio/prop_loops.json）：落水管流水",
+   "loop": true
+  },
+  "prop_loop_vent": {
+   "files": [
+    "res://audio/sfx/prop_loop_vent_01.ogg"
+   ],
+   "pack": "oga_airvent-loop",
+   "volume_db": 0.0,
+   "note": "BG-131 會動的場景部件的定點迴圈（data/audio/prop_loops.json）：通風扇、排氣口",
+   "loop": true
+  },
+  "prop_loop_steam": {
+   "files": [
+    "res://audio/sfx/prop_loop_steam_01.ogg"
+   ],
+   "pack": "oga_airvent-loop",
+   "volume_db": 0.0,
+   "note": "BG-131 會動的場景部件的定點迴圈（data/audio/prop_loops.json）：人孔與管線的蒸氣嘶聲（通風聲去掉低頻、略升調）",
+   "loop": true
+  },
+  "prop_loop_ac": {
+   "files": [
+    "res://audio/sfx/prop_loop_ac_01.ogg"
+   ],
+   "pack": "oga_motor-sound-effect",
+   "volume_db": 0.0,
+   "note": "BG-131 會動的場景部件的定點迴圈（data/audio/prop_loops.json）：冷氣外機的馬達",
+   "loop": true
+  },
+  "prop_loop_neon": {
+   "files": [
+    "res://audio/sfx/prop_loop_neon_01.ogg"
+   ],
+   "pack": "oga_electric-buzz",
+   "volume_db": 0.0,
+   "note": "BG-131 會動的場景部件的定點迴圈（data/audio/prop_loops.json）：霓虹與燈管的電流聲",
+   "loop": true
   }
  }
 }

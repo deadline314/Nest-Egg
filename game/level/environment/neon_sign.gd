@@ -40,6 +40,7 @@ func _ready() -> void:
 			else Vector2(count * CHAR_STEP + PADDING * 2.0, FONT_SIZE + PADDING * 2.0)
 	_light = LightKit.create_point_light(color, maxf(_size.x, _size.y) * 1.6, 0.9 * intensity)
 	_light.position = _size * 0.5
+	Ambience.prop_loops.add(self, PropLoops.kind_for(&"neon_sign"), _size * 0.5)  # 霓虹的電流聲（BG-131）
 	add_child(_light)
 	_time = randf() * 10.0
 	if count > 1 and randf() < 0.35:

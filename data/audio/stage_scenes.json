@@ -1840,6 +1840,32 @@
     ]
    },
    "tip": "吊鏈是鏈條聲，吊燈用同一組調高變小，風鈴是一串鈴聲"
+  },
+  "env_prop_loops_street": {
+   "name": "走過落水管、蒸氣人孔、霓虹招牌",
+   "group": "環境",
+   "action": "brush",
+   "params": {
+    "props": [
+     "anchor_phone_booth__gutter_downpipe",
+     "harbor_street__steam_manhole",
+     "neon_sign_h"
+    ]
+   },
+   "tip": "每走近一個部件，那個部件的迴圈淡入、走遠淡出；貼著時比腳步小（BG-131）"
+  },
+  "env_prop_loops_machines": {
+   "name": "走過冷氣外機、排氣扇、漏水管",
+   "group": "環境",
+   "action": "brush",
+   "params": {
+    "props": [
+     "ac_unit",
+     "mezzanine__exhaust_fan",
+     "basement_door__leaking_pipe"
+    ]
+   },
+   "tip": "冷氣外機的馬達、排氣扇的風聲、漏水管的滴水（BG-131）"
   }
  },
  "slots": {
@@ -2518,6 +2544,21 @@
   ],
   "P-ENV-036": [
    "env_brush_metal"
+  ],
+  "P-ENV-037": [
+   "env_prop_loops_street"
+  ],
+  "P-ENV-038": [
+   "env_prop_loops_street"
+  ],
+  "P-ENV-039": [
+   "env_prop_loops_machines"
+  ],
+  "P-ENV-040": [
+   "env_prop_loops_machines"
+  ],
+  "P-ENV-041": [
+   "env_prop_loops_street"
   ]
  }
 }

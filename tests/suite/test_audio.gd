@@ -30,6 +30,7 @@ func run() -> void:
 	_test_world_sounds()
 	_test_footstep_data()
 	_test_prop_brush()
+	await _test_prop_loops()
 	await _test_footsteps_in_play()
 	await _test_melee_weapon_sounds()
 	await _test_zone_signal_and_terrain_surface()
@@ -600,6 +601,61 @@ func _test_footstep_data() -> void:
 
 
 ## 會晃的擺設被玩家穿過的碰觸聲（BG-125）：資料沒錯、名稱歸類對、只有玩家且夠快才響、同一件不連響。
+## 會動的場景部件的定點迴圈（BG-131）：資料對得上、最近的部件決定音量、同時發聲的種類有上限、畫面外與過場時不播。
+func _test_prop_loops() -> void:
+	PropLoops.reload_data()
+	var errors := PropLoops.validate(Sfx.has_sound)
+	check(errors.is_empty(), "prop loop data has no errors: %s" % ", ".join(errors))
+	var expected := {&"anchor_phone_booth__gutter_downpipe": &"gutter", &"harbor_street__steam_manhole": &"steam", &"mezzanine__exhaust_fan": &"vent",
+			&"ac_unit": &"ac", &"neon_sign_h": &"neon", &"neon_sign": &"neon", &"basement_door__leaking_pipe": &"drip", &"bowl_steam": &"",
+			&"rain_collecting_barrel": &"", &"test_audio_plain_crate": &""}
+	for id: StringName in expected:
+		check(PropLoops.kind_for(id) == expected[id], "%s loops as %s (got %s)" % [id, expected[id], PropLoops.kind_for(id)])
+	check(PropLoops.kind_for(&"test_audio_basin", PackedStringArray(["drip"])) == &"drip", "a prop that drips gets the drip loop from its own motion")
+	check(PropLoops.kind_for(&"test_audio_pipe", PackedStringArray(["flow"])) == &"gutter", "a prop with running water gets the gutter loop")
+	for id in [&"prop_loop_gutter", &"prop_loop_steam", &"prop_loop_vent", &"prop_loop_ac", &"prop_loop_neon"]:
+		var variants := Sfx.bank().variants(id)
+		check(variants.size() == 1 and variants[0] != null, "%s has one loop file" % id)
+	check(PropLoops.nearness(0.0, 200.0) == 1.0 and PropLoops.nearness(100.0, 200.0) == 0.25 and PropLoops.nearness(250.0, 200.0) == 0.0,
+		"loudness falls off with the square of the distance and is silent past the range")
+	var loops := Ambience.prop_loops
+	var holder := Node2D.new()
+	runner.add_child(holder)
+	var camera := Camera2D.new()
+	holder.add_child(camera)
+	camera.make_current()
+	var spots := {&"gutter": 30.0, &"ac": 60.0, &"steam": 100.0, &"vent": 150.0}
+	for kind: StringName in spots:
+		var emitter := Node2D.new()
+		emitter.position = Vector2(spots[kind], 0.0)
+		holder.add_child(emitter)
+		loops.add(emitter, kind)
+	var far := Node2D.new()
+	far.position = Vector2(5000.0, 0.0)
+	holder.add_child(far)
+	loops.add(far, &"neon")
+	await runner.get_tree().process_frame
+	var gains := loops.target_gains()
+	check(gains.size() == 3 and not gains.has(&"vent"), "only the nearest three kinds sound at once (%s)" % [gains])
+	check(gains.get(&"gutter", 0.0) > gains.get(&"ac", 0.0) and gains.get(&"ac", 0.0) > gains.get(&"steam", 0.0), "the nearer prop is louder (%s)" % [gains])
+	check(not gains.has(&"neon"), "a prop far off screen stays silent")
+	for i in 12:
+		loops._process(0.1)
+	check(loops.is_sounding(&"gutter") and loops.gain(&"gutter") > 0.5, "the nearest loop fades in and plays (%.2f)" % loops.gain(&"gutter"))
+	var mix_owner := Node.new()
+	holder.add_child(mix_owner)
+	Ambience.restrict_layers(mix_owner, &"amb_rain")
+	check(loops.target_gains().is_empty(), "prop loops go quiet while a cutscene restricts the ambience")
+	Ambience.release_layers(mix_owner)
+	var before := loops.emitter_count(&"gutter")
+	holder.queue_free()
+	await runner.get_tree().process_frame
+	check(loops.emitter_count(&"gutter") == before - 1, "a prop that leaves the level is dropped from its loop")
+	for i in 30:
+		loops._process(0.1)
+	check(not loops.is_sounding(&"gutter"), "the loop stops once its prop is gone")
+
+
 func _test_prop_brush() -> void:
 	var errors := PropBrushSounds.validate(Sfx.has_event)
 	check(errors.is_empty(), "prop brush data has no errors: %s" % ", ".join(errors))
