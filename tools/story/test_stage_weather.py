@@ -31,6 +31,7 @@ WEATHER_STAGES = OUTDOOR_RAIN_STAGES | {
     "ch2_rooftop_tea_morning",  # BG-118：S03 早上的天台，同一把傘下
     "ch4_rail_handoff",  # ST-70：工作廊天窗下的雨，只落在欄杆那一段
     "ch4_bedside_tap",  # ST-70：雨只在病房的雨窗裡
+    "ch5_booth_call",  # ST-71：第二章同一條電話亭巷的雨
 }
 KITCHEN_STAGES = {"ch1_pawnshop_kitchen", "ch3_pawnshop_kitchen_morning"}  # tap_water 是水龍頭的水，不是天氣
 

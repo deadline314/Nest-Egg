@@ -47,7 +47,8 @@
 			"folded_tarp": [0.25, 0.42],
 			"bag": [0.12, 0.26],
 			"closed_umbrella": [0.42, 0.68],
-			"open_umbrella": [0.55, 0.95]
+			"open_umbrella": [0.55, 0.95],
+			"handset": [0.09, 0.15]
 		},
 		"props": {
 			"shop_leaning_umbrella": "closed_umbrella",
@@ -75,6 +76,7 @@
 			"clinic_review_slip": "document",
 			"copied_ledger": "document",
 			"offer_sheet": "document",
+			"booth_handset": "handset",
 			"rin_notebook": "document",
 			"hong_letter": "document",
 			"hong_envelope": "document",

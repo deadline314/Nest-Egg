@@ -6350,8 +6350,98 @@
    "mode": "animated",
    "steps": [
     {
-     "do": "world_action",
-     "id": "ch5_phone_hook_press"
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
+     "do": "scene",
+     "id": "ch5_booth_call",
+     "pos": [
+      270.0,
+      248.8
+     ],
+     "zoom": 1.15,
+     "fade": 0.0
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      360.0,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 1.4
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      182.0,
+      292
+     ],
+     "time": 3.2,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "camera",
+     "pos": [
+      196.0,
+      215.3
+     ],
+     "zoom": 2.4,
+     "time": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      9.0,
+      24.0
+     ],
+     "time": 0.5,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ],
+     "space": "prop",
+     "prop": "booth_handset"
+    },
+    {
+     "do": "prop_hold",
+     "id": "booth_handset",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      9.0,
+      24.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop",
+     "id": "booth_phone",
+     "state": "off_hook"
     },
     {
      "do": "sfx",
@@ -6359,9 +6449,55 @@
      "volume": -18
     },
     {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      181.0,
+      186.0
+     ],
+     "time": 0.6,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      172.428,
+      194.8304
+     ],
+     "time": 0.4,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
      "do": "sfx",
      "id": "phone_dial",
      "volume": -24
+    },
+    {
+     "do": "wait",
+     "time": 1.6
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "release": true,
+     "time": 0.4,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.8
     },
     {
      "do": "say",
@@ -6378,6 +6514,19 @@
      "en": "I'll make a note. What do you want me to do first?"
     },
     {
+     "do": "camera",
+     "pos": [
+      186.0,
+      218.2
+     ],
+     "zoom": 2.8,
+     "time": 2.4
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
      "do": "say",
      "speaker": "rin",
      "text": "公開帳本。",
@@ -6385,12 +6534,84 @@
      "en": "Publish the ledger."
     },
     {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "camera",
+     "pos": [
+      196.0,
+      215.3
+     ],
+     "zoom": 2.4,
+     "time": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      165.6996,
+      195.3288
+     ],
+     "time": 0.6,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "prop_release",
+     "id": "booth_handset"
+    },
+    {
+     "do": "prop_move",
+     "id": "booth_handset",
+     "to": [
+      165.6996,
+      190.3448
+     ],
+     "time": 0
+    },
+    {
+     "do": "prop",
+     "id": "booth_phone",
+     "state": "default"
+    },
+    {
      "do": "sfx",
      "id": "phone_hangup",
      "volume": -22
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.4,
+     "wait": true
+    },
+    {
+     "do": "camera",
+     "pos": [
+      270.0,
+      248.8
+     ],
+     "zoom": 1.15,
+     "time": 2.6
+    },
+    {
+     "do": "wait",
+     "time": 2.8
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 1.4
     }
    ],
-   "overlay": true,
+   "pose_policy": "supported",
    "when": {
     "all": [
      {
