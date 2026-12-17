@@ -11387,7 +11387,7 @@
    "scene": "pawnshop_front",
    "seed": 5121,
    "fit": "meters",
-   "height_m": 1.0,
+   "height_m": 1.38,
    "texture_scale": 8,
    "normal": {
     "profile": "pillow"
@@ -11395,12 +11395,34 @@
    "prompt": "A battered steel workbench standing at an indoor firing line seen straight from the front: on the top two open cardboard ammunition boxes, a pair of yellow ear defenders, a clipboard with a pencil-scribbled test sheet, a tin can full of brass shell casings, and a row of small cream paper pawn tags on strings hanging from the front edge, welded angle-iron legs with one leg propped on a brick, proportions about five wide to four tall.",
    "anchor": {
     "size": [
-     37.5,
-     30.0
+     51.8,
+     41.4
     ]
    },
    "new": {
     "display_name": "射擊線的試貨桌",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "pawnshop_front__casing_bucket",
+   "scene": "pawnshop_front",
+   "seed": 6203,
+   "fit": "meters",
+   "height_m": 0.5,
+   "texture_scale": 8,
+   "normal": {
+    "profile": "cylinder"
+   },
+   "prompt": "A single dented galvanised steel bucket seen straight from the front, filled to the brim with hundreds of spent brass pistol shell casings that glint dull gold, a small hand brush with a red wooden handle and a metal dustpan leaning against its right side, a strip of grey duct tape with a pencilled tally on the bucket, scuffed and dusty, the bucket stands on nothing: no floor, no ground patch and no shadow under it, proportions about five wide to four tall.",
+   "anchor": {
+    "size": [
+     22.0,
+     17.5
+    ]
+   },
+   "new": {
+    "display_name": "彈殼桶",
     "category": "scene"
    }
   },

@@ -288,7 +288,8 @@
     {"id": "pallet_stack", "x": 4, "ground": false, "y": 48, "dy": 0.0},
     {"id": "mezzanine__abandoned_cart", "x": 112, "ground": false, "y": 48, "dy": 0.0},
     {"id": "forklift", "x": 143, "ground": false, "y": 48, "dy": 0.0},
-    {"id": "abandoned_factory__hook_chain", "x": 123, "y": 36, "support": "ceiling", "ceiling_row": 36},
+    {"id": "abandoned_factory__hook_chain", "x": 126, "y": 36, "support": "ceiling", "ceiling_row": 36},
+    {"id": "mezzanine__exhaust_fan", "x": 120, "y": 41, "dx": 4, "support": "wall"},
     {"id": "mezzanine__hanging_cables", "x": 108, "y": 36, "support": "ceiling", "ceiling_row": 36}
   ],
   "regions": [

@@ -762,7 +762,9 @@
   "pipe_horizontal": "wall_decor",
   "pipe_vertical": "wall_decor",
   "rooftop__cut_cable_box": "machine",
-  "rooftop__skylight_hatch": "floor_item"
+  "rooftop__skylight_hatch": "floor_item",
+  "pawnshop_front__casing_bucket": "floor_item",
+  "pawnshop_front__range_exhaust_fan": "machine"
  },
  "pending": [
   "ch4",

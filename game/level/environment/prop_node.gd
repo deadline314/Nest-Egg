@@ -61,6 +61,8 @@ func _ready() -> void:
 		sprite.material = sway_material(0.0, data.sway_hang)  # 沒有風，只有被擦過的位移
 	elif data.breathe_region.size.x > 0.0:
 		sprite.material = breathe_material(data)
+	elif data.spin_region.size.x > 0.0:
+		sprite.material = spin_material(data)
 	add_child(sprite)
 	if data.layer == PropData.Layer.FRONT:
 		z_index = WorldLayers.FRONT_PROPS
@@ -175,6 +177,18 @@ static func breathe_material(prop: PropData) -> ShaderMaterial:
 	return motion_material("%s:breathe" % prop.id, preload("res://game/level/environment/breathe.gdshader"), {
 		&"region": Vector4(r.position.x, r.position.y, r.size.x, r.size.y), &"amount": prop.breathe_amount,
 		&"period": prop.breathe_period, &"phase": float(hash(prop.id) % 628) / 100.0})
+
+
+## 轉動的材質（BG-124）：每種擺設一份。資料不對就記錄並保持靜止。
+static func spin_material(prop: PropData) -> ShaderMaterial:
+	var problem := prop.spin_problem()
+	if not problem.is_empty():
+		push_error("[PropNode] %s 的轉動有問題，保持靜止：%s" % [prop.id, problem])
+		return null
+	var r := prop.spin_region
+	return motion_material("%s:spin" % prop.id, preload("res://game/level/environment/spin.gdshader"), {
+		&"region": Vector4(r.position.x, r.position.y, r.size.x, r.size.y), &"blades": float(prop.spin_blades),
+		&"speed": prop.spin_speed, &"phase": float(hash(prop.id) % 628) / 100.0})
 
 
 ## 局部擺動的材質（BG-113）：每種擺設一份，自發光層另一份（同樣的位移、不受光）。資料不對就記錄並保持靜止。
