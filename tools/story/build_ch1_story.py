@@ -113,11 +113,18 @@ STAGE_ART = {
 COUNTER_Y = 181.5
 
 
+def contact_shadow(ident, x, y, half_width, half_height=1.1, color="#16050cb0", visible=False):
+    """東西貼地（或貼檯面）處的扁橢圓接觸陰影。東西拿起來或移走時用 prop_visible 關掉，放下的位置另放一塊。"""
+    shadow = {"kind": "poly", "id": ident} if ident else {"kind": "poly"}
+    shadow.update(color=color, visible=visible, points=[
+        [round(x + half_width * math.cos(i * math.tau / 16), 2), round(y + half_height * math.sin(i * math.tau / 16), 2)]
+        for i in range(16)])
+    return shadow
+
+
 def counter_shadow(ident, x, half_width):
-    """檯面上東西底下的接觸陰影。東西拿起來或移走時用 prop_visible 關掉，放下的位置另放一塊。"""
-    return {"kind": "poly", "id": ident, "color": "#16050cb0", "visible": False, "points": [
-        [round(x + half_width * math.cos(i * math.tau / 16), 2), round(COUNTER_Y - 0.2 + 1.1 * math.sin(i * math.tau / 16), 2)]
-        for i in range(16)]}
+    """檯面上東西底下的接觸陰影。"""
+    return contact_shadow(ident, x, COUNTER_Y - 0.2, half_width)
 
 
 # Crop only the pot above the stove, with its base on the lounge counter.

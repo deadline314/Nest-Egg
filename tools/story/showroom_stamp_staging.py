@@ -1,7 +1,7 @@
 """晴岸接待桌沿用窗格、桌面與核閱文本，在櫃檯蓋收件章。"""
 from __future__ import annotations
 
-from build_ch1_story import actor, stage, wait
+from build_ch1_story import actor, contact_shadow, stage, wait
 from rent_window_staging import ART, PAPER_PATH, PAPER_POINT, PAPER_STATE, STAMP_BASE, STAMP_GRIP
 
 STAGE = "ch3_showroom_reception"
@@ -43,6 +43,23 @@ SIT_REASON = "林小姐請她先坐一下，凜坐在接待桌前的椅子上等
 SIT_SUPPORT = "接待椅座面 y=%.1f、x %.0f～%.0f；雙腳落在展示層地面 y=285。" % (SEAT_Y, SEAT_RECT[0], SEAT_RECT[0] + SEAT_RECT[2])
 
 
+# 椅腳與接待桌落地處的接觸陰影（BG-119）：一圈淡的地面遮蔽加每隻腳底一點深色，腳在 x（量自貼圖底緣）
+FLOOR_SHADE = "#2a1d1450"
+LEG_SHADE = "#21160fc0"
+CHAIR_LEGS_X = (237.0, 278.2)
+DESK_BASE = (343.4, 41.5)   # 接待桌底座中心與半寬
+
+
+def floor_shadows() -> list[dict]:
+    y = FLOOR - 0.3
+    return [
+        contact_shadow(None, sum(CHAIR_LEGS_X) / 2, y, 25.0, 1.8, FLOOR_SHADE, True),
+        *(contact_shadow(None, x, y, 3.4, 0.9, LEG_SHADE, True) for x in CHAIR_LEGS_X),
+        contact_shadow(None, DESK_BASE[0], y, DESK_BASE[1] + 5.0, 2.2, FLOOR_SHADE, True),
+        contact_shadow(None, DESK_BASE[0], y, DESK_BASE[1], 1.1, LEG_SHADE, True),
+    ]
+
+
 def definition() -> dict:
     return {
         "camera": {"pos": list(SHOT[:2]), "zoom": SHOT[2]},
@@ -55,6 +72,7 @@ def definition() -> dict:
             # 白牆稍微壓一點；白頭髮靠演員的環境光比牆暗一階分開（NE-251，見 stage_lighting.json）
             dict(kind="sprite", path=HALL, pos=HALL_POS, scale=HALL_SCALE, source_width=1536, filter="linear",
                  glow=False, modulate="#d0d2d4"),
+            *floor_shadows(),
             dict(kind="sprite", path=CHAIR_PATH, pos=CHAIR_POS, scale=round(CHAIR_SCALE, 5), source_width=166,
                  filter="linear", glow=False, modulate="#d2c1a5"),
             dict(kind="sprite", path="res://art/environment/scene_props/clearwater/clearwater__reception_desk.png",
