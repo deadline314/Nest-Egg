@@ -80,12 +80,18 @@ func add(emitter: Node2D, kind: StringName, offset := Vector2.ZERO) -> void:
 	if kind == &"" or not is_instance_valid(emitter):
 		return
 	var list: Array = _emitters.get(kind, [])
+	for entry: Array in list:
+		if entry[0] == emitter:
+			return
 	list.append([emitter, offset])
 	_emitters[kind] = list
-	emitter.tree_exiting.connect(_remove.bind(emitter, kind), CONNECT_ONE_SHOT)
+	var drop := remove.bind(emitter, kind)
+	if not emitter.tree_exiting.is_connected(drop):
+		emitter.tree_exiting.connect(drop, CONNECT_ONE_SHOT)
 
 
-func _remove(emitter: Node2D, kind: StringName) -> void:
+## 停止登記（例如升降梯停下時）；音量照常淡出。
+func remove(emitter: Node2D, kind: StringName) -> void:
 	var list: Array = _emitters.get(kind, [])
 	for i in range(list.size() - 1, -1, -1):
 		if list[i][0] == emitter:
@@ -146,6 +152,15 @@ static func nearness(distance: float, range_px: float) -> float:
 	return near * near
 
 
+## node 離鏡頭中心的 nearness；沒有鏡頭時當作就在眼前。
+static func nearness_to_camera(node: Node2D, range_px: float) -> float:
+	var viewport := node.get_viewport()
+	var camera := viewport.get_camera_2d() if viewport != null else null
+	if camera == null:
+		return 1.0
+	return nearness(node.global_position.distance_to(camera.get_screen_center_position()), range_px)
+
+
 func _bed_sounds() -> PackedStringArray:
 	var sounds := PackedStringArray()
 	for layer: Variant in Ambience.layers_for(Ambience.current_zone()):
@@ -201,3 +216,7 @@ func is_sounding(kind: StringName) -> bool:
 
 func emitter_count(kind: StringName) -> int:
 	return (_emitters.get(kind, []) as Array).size()
+
+
+func has_emitter(kind: StringName, emitter: Node2D) -> bool:
+	return (_emitters.get(kind, []) as Array).any(func(entry: Array) -> bool: return entry[0] == emitter)

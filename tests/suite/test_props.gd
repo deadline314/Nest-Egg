@@ -1035,9 +1035,14 @@ func _test_hiding_spot() -> void:
 	player.velocity = Vector2.ZERO
 	await physics_frames(4)
 	check(not HidingSpot.conceals(player), "standing inside the alcove does not hide the player")
+	var heard: Array[StringName] = []
+	var listen := func(sound: StringName) -> void: heard.append(sound)
+	Sfx.sound_played.connect(listen)
 	Input.action_press(&"move_down")
 	await physics_frames(4)
+	Sfx.sound_played.disconnect(listen)
 	check(player.is_crouching and HidingSpot.conceals(player) and spot.is_hiding_player(), "crouching behind the curtain hides the player")
+	check(heard.count(HidingSpot.CURTAIN_SOUND) == 1, "slipping behind the curtain rustles the strips once (%s)" % [heard])
 	check(player.is_concealed() and player._visual.modulate.r < 0.7, "the hidden player's neon and light are dimmed")
 
 	# 還沒發現玩家的敵人從面前走過去：看不到、不進入戰鬥。

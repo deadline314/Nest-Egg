@@ -352,10 +352,7 @@ func _play_footfalls() -> void:
 	var steps := animator.consume_footfalls()
 	if steps <= 0:
 		return
-	var near := 1.0
-	var camera := get_viewport().get_camera_2d() if get_viewport() != null else null
-	if camera != null:
-		near = PropLoops.nearness(global_position.distance_to(camera.get_screen_center_position()), FOOTSTEP_RANGE)
+	var near := PropLoops.nearness_to_camera(self, FOOTSTEP_RANGE)
 	if near <= 0.02 or not _step_slot_free():
 		return
 	var volume := footstep_db + lerpf(FOOTSTEP_QUIET_DB, FOOTSTEP_LOUD_DB, clampf(animator.gait_speed_ratio(), 0.0, 1.0)) + linear_to_db(near)

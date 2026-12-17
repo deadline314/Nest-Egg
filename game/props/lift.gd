@@ -5,6 +5,17 @@ extends AnimatableBody2D
 ## 原點在底端平台的頂面中點。
 
 const PLATFORM_THICKNESS := 6.0
+## 聲音（BG-134）：起動與停靠各一聲門閂、移動時馬達迴圈（PropLoops 的 lift 種類）、移動中斷電一聲斷電。
+## 離鏡頭中心越遠越小，SOUND_RANGE 外不播。
+const SOUND_RANGE := 300.0
+const LOOP_KIND := &"lift"
+const START_SOUND := &"latch_bolt"
+const STOP_SOUND := &"latch_bolt"
+const CUT_SOUND := &"power_down"
+## 各聲的音量與音高：[聲音, dB, 音高]（遊戲裡約起動 -36、停靠 -39、斷電 -36、馬達 -42）。
+const START := [START_SOUND, -10.0, 1.0]
+const STOP := [STOP_SOUND, -13.0, 0.82]
+const CUT := [CUT_SOUND, -20.0, 1.0]
 
 enum Phase { WAIT_BOTTOM, UP, WAIT_TOP, DOWN }
 
@@ -81,6 +92,8 @@ func _physics_process(delta: float) -> void:
 	if powered != _powered:
 		_powered = powered
 		queue_redraw()
+		if _moving() and _enabled:
+			_set_running(powered, CUT if not powered else START)
 	if not _enabled or not _powered:
 		return
 	match _phase:
@@ -88,6 +101,7 @@ func _physics_process(delta: float) -> void:
 			_wait_left -= delta
 			if _wait_left <= 0.0:
 				_phase = Phase.UP if _phase == Phase.WAIT_BOTTOM else Phase.DOWN
+				_set_running(true, START)
 		Phase.UP:
 			position.y = maxf(_start_y - _travel, position.y - data.speed * delta)
 			if position.y <= _start_y - _travel + 0.01:
@@ -101,10 +115,28 @@ func _physics_process(delta: float) -> void:
 func _arrive(next: Phase) -> void:
 	_phase = next
 	_wait_left = data.wait_time
+	_set_running(false, STOP)
+
+
+func _moving() -> bool:
+	return _phase == Phase.UP or _phase == Phase.DOWN
+
+
+## 馬達開或停：播 cue 這一聲，移動中登記馬達迴圈、停下就撤掉（迴圈自己淡出）。
+func _set_running(running: bool, cue: Array) -> void:
+	if running:
+		Ambience.prop_loops.add(self, LOOP_KIND)
+	else:
+		Ambience.prop_loops.remove(self, LOOP_KIND)
+	var near := PropLoops.nearness_to_camera(self, SOUND_RANGE)
+	if near > PropLoops.SILENT:
+		Sfx.play(cue[0], cue[1] + linear_to_db(near), 0.03, 0, cue[2])
 
 
 func _on_channel_toggled(channel: StringName, active: bool) -> void:
 	if channel == data.channel and data.channel != &"":
+		if _moving() and _powered and active != _enabled:
+			_set_running(active, START if active else CUT)
 		_enabled = active
 		queue_redraw()
 

@@ -155,11 +155,26 @@ func _test_required_route() -> void:
 	player.global_position = lift.global_position + Vector2(0, -2)
 	player.velocity = Vector2.ZERO
 	var top := lift.global_position.y - lift.data.travel_tiles * 16.0
+	var heard: Array[StringName] = []
+	var listen := func(sound: StringName) -> void: heard.append(sound)
+	Sfx.sound_played.connect(listen)
+	var motor_ran := false
 	for i in 600:
 		await physics_frames(1)
+		motor_ran = motor_ran or Ambience.prop_loops.has_emitter(Lift.LOOP_KIND, lift)
 		if lift.global_position.y <= top + 1.0:
 			break
+	var motor_after_stop := true
+	for i in 30:
+		if lift._phase == Lift.Phase.WAIT_TOP:
+			motor_after_stop = Ambience.prop_loops.has_emitter(Lift.LOOP_KIND, lift)
+			break
+		await physics_frames(1)
+	Sfx.sound_played.disconnect(listen)
 	check(lift.global_position.y <= top + 1.0, "the lift reaches the top")
+	# BG-134：起動、停靠各一聲，移動時馬達迴圈登記、停下就撤掉。
+	check(heard.count(Lift.START_SOUND) >= 2, "the lift clunks when it starts and when it stops (%s)" % [heard])
+	check(motor_ran and not motor_after_stop, "the lift motor hums while it moves and stops at the top (ran %s, still on %s)" % [motor_ran, motor_after_stop])
 	check(absf(player.global_position.x - lift.global_position.x) < 30.0, "the player rides the lift")
 	# 按住跳躍鍵（放開太早只會跳一小段）並往右走。
 	Input.action_press(&"move_right")

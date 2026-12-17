@@ -18,6 +18,9 @@ const SWAY_MAX := 3.0
 const SWAY_DECAY := 2.5
 const SWAY_RATE := 9.0
 const PROMPT_MARGIN := 40.0
+const CURTAIN_SOUND := &"brush_plastic"
+const ENTER_DB := -8.0
+const EXIT_DB := -12.0
 
 const RECESS_TOP := Color("07090d")
 const RECESS_BOTTOM := Color("141a22")
@@ -121,6 +124,9 @@ func _physics_process(delta: float) -> void:
 	var player := _player_ref.get_player(get_tree())
 	var hidden := player != null and player.is_crouching and contains_feet(player.global_position)
 	var changed := hidden != _hidden
+	if changed:
+		# BG-134：鑽進、鑽出條簾各一聲塑膠條摩擦，進去比出來大一點。
+		Sfx.play(CURTAIN_SOUND, ENTER_DB if hidden else EXIT_DB, 0.08)
 	_hidden = hidden
 	# 人穿過簾子時條簾跟著晃；「減少介面動態」時不晃。
 	if player != null and not Settings.get_reduce_ui_motion():
