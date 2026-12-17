@@ -1,0 +1,179 @@
+"""CH5-2 是我想付（ST-71；設計 CUTSCENE_PLAN CH5-2）。
+
+地下室，錨椅旁。凜站在錨椅右邊，老 K 從樓梯口過來，把手擱在椅背上（他在這張椅子上坐過四十次）。
+現有十句台詞照用，順序不變；台詞之間用沒有台詞的近景停住。最後一拍他走到牆邊的桌子，手指壓著贖回附頁，
+鏡頭切到附頁特寫：480,000，受錨者那一欄印著凜的代碼 R-0417，錨人那一欄的代碼和簽名都空著；
+他在特寫上說還沒決定要不要贖回，鏡頭停在空著的那一欄，淡出。
+附頁特寫由 tools/assets/build_ch5_appendix_insert.py 畫（只有代碼與數字，不用翻譯）。
+「只問交換的條件」的短版用同一個舞台：只有那兩句，和同一個附頁收尾。
+
+舞台（basement 背景，演員站在地毯前緣 y=320，演員縮放 2.6；牆邊的桌子是背景畫的，桌腳在後面 y294）。由左到右：
+樓梯口（老 K 起點 x110）→ 錨椅（左緣 x210，椅背在左邊）→ 讀取頭盔的支架 → 凜（x360，面向左）→ 牆邊的桌子（x332～576）。
+台詞鏡頭最多 1.2 倍（腳底線限制下凜的頭才不會被上面的黑邊切掉），更近的都是沒有台詞的近景，另給腳底線。
+"""
+from __future__ import annotations
+
+from build_ch1_story import actor, cam, face, fade, letterbox, move, sfx, stage, wait
+from ch2_stages import Stage, background, floor_extension, prop_layer
+
+STAGE_ID = "ch5_backup_trade"
+INSERT_ID = "ch5_appendix_insert"
+SCENE = "basement"
+FLOOR = 320.0
+SCALE = 2.6
+K_SCALE = round(SCALE * 3.6 / 3.4, 3)   # 老 K 比凜高一點（和當舖同一個比例）
+
+K_START_X = 110.0         # 樓梯口
+CHAIR_X = 210.0           # 錨椅左緣；椅背在左邊，面向右
+K_CHAIR_X = 192.0         # 站在椅背後面，手擱在椅背上
+HELMET_X = 294.0
+RIN_X = 360.0
+K_TABLE_X = 470.0         # 牆邊的桌子前面
+CHAIR_BACK = [222.0, 226.0]        # 椅背上緣（貼圖約 (25, 5)）
+PAPER_POS = [496.0, 229.0]         # 附頁平放在背景的桌面上（第四章同一張平放的紙；樞紐在紙的下緣，落在桌面 y≈229）
+PAPER_PRESS = [506.0, 226.0]
+K_PALM = [64, 39]
+
+# 鏡頭（y 是鏡頭中心）
+SHOT_WIDE = dict(x=300, y=276, zoom=0.95)      # 樓梯、錨椅、凜、牆邊的桌子都在裡面；頭上留得出吊燈下的空間
+SHOT_RIN = dict(x=330, y=280, zoom=1.2)        # 凜說話（錨椅在她左邊）
+SHOT_K = dict(x=230, y=280, zoom=1.2)          # 老 K 說話（錨椅在他右邊）
+SHOT_TWO = dict(x=280, y=282, zoom=1.15)       # 兩個人隔著錨椅
+SHOT_TABLE = dict(x=420, y=282, zoom=1.2)      # 老 K 走到桌邊，凜在左邊
+CLOSE_RIN = dict(x=350, y=195, zoom=2.6)       # 凜的臉（沒有台詞）
+CLOSE_K = dict(x=214, y=184, zoom=2.6)         # 老 K 的臉，手在椅背上（沒有台詞）
+RIN_FEET = 214.0
+K_FEET = 203.0
+
+# 附頁特寫鋪在舞台中間 512×288（同第四章帳本特寫）；錨人那一欄在貼圖 x 660～980、y 470～660。
+# 鏡頭對準欄位中間偏下（貼圖 y 600），整欄才會停在台詞框上面
+INSERT_POS, INSERT_SCALE = (64.0, 36.0), 0.4
+ANCHOR_FOCUS = (INSERT_POS[0] + 820 * INSERT_SCALE, INSERT_POS[1] + 600 * INSERT_SCALE)
+APPENDIX_ART = "res://art/environment/scene_props/ch5_appendix/ch5_appendix__page.png"
+PAPER = "appendix_paper"
+
+STAGE = Stage(
+    ident=STAGE_ID, floor=FLOOR, scale=SCALE, shot=(SHOT_WIDE["x"], SHOT_WIDE["y"], SHOT_WIDE["zoom"]),
+    layers=(
+        {"kind": "gradient", "top": "#141310", "bottom": "#221e18", "parallax": 0.0},
+        background(SCENE),
+        floor_extension(SCENE),
+        # 天花板的吊燈與右邊的煤油暖爐（背景畫裡有，這兩層只讓光微微地晃）
+        {"kind": "glow", "pos": [331.0, 40.0], "radius": 150, "color": "#ffd59a", "intensity": 0.7, "additive": True,
+         "alpha": 0.3, "pulse": 0.04, "pulse_depth": 0.08},
+        {"kind": "glow", "pos": [646.0, 262.0], "radius": 70, "color": "#ff9a4a", "intensity": 0.6, "additive": True,
+         "alpha": 0.35, "pulse": 0.7, "pulse_depth": 0.12},
+        prop_layer(SCENE, "basement__anchor_chair", CHAIR_X, FLOOR, SCALE),
+        prop_layer(SCENE, "basement__anchor_helmet", HELMET_X, FLOOR, SCALE),
+        {"kind": "sprite", "id": PAPER, "path": "res://art/environment/stages/ch4_homecoming_ledger_flat.png", "pos": list(PAPER_POS),
+         "pivot": [48, 84], "scale": 0.21, "source_width": 96, "filter": "linear", "modulate": "#c7b795",
+         "support": "平放在牆邊桌子的桌面上"},
+    ),
+    furniture=({"id": "wall_table", "kind": "table", "rect": [332.0, 229.0, 244.0, 65.0],
+                "support": "背景畫的桌子靠牆，桌腳在後面的地面 y294，比演員站的地毯前緣深"},
+               {"id": "anchor_chair", "kind": "high_back_chair", "rect": [CHAIR_X, round(FLOOR - 39.0 * SCALE, 1), round(31.3 * SCALE, 1), round(39.0 * SCALE, 1)]}),
+)
+
+INSERT = Stage(
+    ident=INSERT_ID, floor=330.0, scale=1.0, shot=(320.0, 180.0, 1.0),
+    layers=(
+        {"kind": "gradient", "top": "#100c08", "bottom": "#241a10", "parallax": 0.0},
+        {"kind": "sprite", "id": "appendix", "path": APPENDIX_ART, "pos": list(INSERT_POS), "scale": INSERT_SCALE,
+         "source_width": 1280, "filter": "linear", "lighting": "baked"},
+        {"kind": "glow", "pos": [200, 60], "radius": 320, "color": "#ffd9a0", "intensity": 0.5, "additive": True, "alpha": 0.14},
+    ),
+)
+
+FACT = "我把妳賣給了讓妳活著的人。葉拿妳的備份當樣本，答應不查這張椅子。"
+DECISION = "我還沒決定要不要贖回。拿回記憶，我就得記得舊椅當時記下的四十次。"
+
+
+def _reach(who, to, time=0.5, wait_for=True, angle=0.0):
+    return dict(do="reach", id=who, hand="front", to=[round(to[0], 1), round(to[1], 1)], time=time, wait=wait_for,
+                angle=angle, contact=K_PALM)
+
+
+def _let_go(who, time=0.5, wait_for=True):
+    return dict(do="reach", id=who, hand="front", release=True, time=time, wait=wait_for)
+
+
+def _open(say_steps_k_at_chair: bool):
+    """淡入地下室：凜在錨椅右邊；老 K 在樓梯口（長版）或已經站在椅背後面（短版）。"""
+    k_x = K_CHAIR_X if say_steps_k_at_chair else K_START_X
+    return (
+        fade(1.0, 0.0),
+        stage(STAGE_ID, SHOT_WIDE["x"], SHOT_WIDE["y"], zoom=SHOT_WIDE["zoom"], fade_in=0.0, feet=FLOOR),
+        dict(actor("old_k", "old_k", k_x, FLOOR, facing=1, scale=K_SCALE), layer=0, hands_still=True),
+        dict(actor("rin", "rin", RIN_X, FLOOR, facing=-1, scale=SCALE), layer=1, hands_still=True),
+        letterbox(), fade(0.0, 1.6), wait(1.6),
+    )
+
+
+def _appendix_ending(say):
+    """老 K 走到牆邊的桌子（從凜身後經過），手指壓著附頁 → 附頁特寫 → 鏡頭停在錨人那一欄，他說還沒決定。"""
+    return (
+        cam(**SHOT_TABLE, t=3.0, feet=FLOOR),
+        move("old_k", K_TABLE_X, FLOOR, t=3.0), face("old_k", 1),
+        _reach("old_k", PAPER_PRESS, time=0.6), sfx("foley_paper", -16),
+        wait(1.0),
+        stage(INSERT_ID, 320, 180, zoom=1.0, fade_in=0.5),
+        wait(1.6),
+        cam(ANCHOR_FOCUS[0], ANCHOR_FOCUS[1], zoom=1.7, t=2.4, wait_for=True),
+        wait(0.4),
+        say("old_k", DECISION),
+        wait(2.6),
+        fade(1.0, 1.6),
+    )
+
+
+def explain_steps(say):
+    """長版（問他為什麼把資料交出去）：十句台詞照原順序。"""
+    return (
+        *_open(False),
+        cam(**SHOT_RIN, t=0.0), wait(0.4),
+        say("rin", "筆記最後一頁是空的。你每次問我的那句，怎麼沒寫？"),
+        cam(**SHOT_K, t=0.0), wait(0.3),
+        say("old_k", "那句不用寫。"),
+        wait(0.6),
+        cam(**CLOSE_RIN, t=0.0, feet=RIN_FEET), wait(2.2),
+        cam(**SHOT_RIN, t=0.0, feet=FLOOR), wait(0.3),
+        say("rin", "椅子的登記我看過了。你拿我的資料換了什麼？"),
+        # 他走到錨椅後面，手擱在椅背上
+        cam(**SHOT_TWO, t=2.0),
+        move("old_k", K_CHAIR_X, FLOOR, t=2.0), face("old_k", 1),
+        _reach("old_k", CHAIR_BACK, time=0.6), sfx("brush_cloth", -22),
+        wait(0.6),
+        say("old_k", FACT),
+        cam(**CLOSE_RIN, t=0.0, feet=RIN_FEET), wait(2.6),
+        cam(**CLOSE_K, t=0.0, feet=K_FEET), wait(1.8),
+        cam(**SHOT_K, t=0.0, feet=FLOOR), wait(0.3),
+        say("old_k", "我不是替妳付。是我想付。"),
+        cam(**SHOT_RIN, t=0.0), wait(0.3),
+        say("rin", "我沒有問你。"),
+        cam(**SHOT_K, t=0.0), wait(0.3),
+        say("old_k", "妳也沒問過。"),
+        # 沒有人說話；他的手離開椅背，她轉向牆邊的桌子
+        cam(**SHOT_WIDE, t=0.0),
+        _let_go("old_k", time=0.6, wait_for=False),
+        wait(1.4), face("rin", 1), wait(1.8),
+        cam(**SHOT_RIN, t=0.0), wait(0.3),
+        say("rin", "你想要我怎麼做？"),
+        cam(**SHOT_K, t=0.0), wait(0.3),
+        say("old_k", "去賺妳的錢。妳自己那一份還要用。"),
+        wait(0.8),
+        *_appendix_ending(say),
+    )
+
+
+def summary_steps(say):
+    """短版（只問交換的條件）：同一個舞台，只有那兩句。"""
+    return (
+        *_open(True),
+        _reach("old_k", CHAIR_BACK, time=0.0),
+        cam(**SHOT_TWO, t=0.0), wait(0.4),
+        say("old_k", FACT),
+        cam(**CLOSE_RIN, t=0.0, feet=RIN_FEET), wait(2.2),
+        cam(**SHOT_WIDE, t=0.0, feet=FLOOR),
+        _let_go("old_k", time=0.6, wait_for=False), wait(0.8), face("rin", 1), wait(0.6),
+        *_appendix_ending(say),
+    )

@@ -1,7 +1,8 @@
 """5.08 separates Old K's explanation from the physical redemption clause."""
 
-from ch1_closure import Binding, Option, Quest, QuestStep, all_of, flag, negate, set_flag
+from ch1_closure import Binding, Option, Quest, QuestStep, all_of, flag, negate, say, set_flag
 from ch5_agreement_layout import APPENDIX, CONFIRMED, OLD_K
+import ch5_backup_trade
 
 EXPLAINED = "ch5_backup_trade_explained"
 CLAUSE_READ = "ch5_redemption_clause_read"
@@ -12,8 +13,8 @@ EXPLAIN = "ch5_t_explain_backup_trade"
 SUMMARY = "ch5_t_summarize_backup_trade"
 READ = "ch5_t_read_redemption_clause"
 
-FACT = ("old_k", "我把妳賣給了讓妳活著的人。葉拿妳的備份當樣本，答應不查這張椅子。")
-DECISION = ("old_k", "我還沒決定要不要贖回。拿回記憶，我就得記得舊椅當時記下的四十次。")
+FACT = ("old_k", ch5_backup_trade.FACT)
+DECISION = ("old_k", ch5_backup_trade.DECISION)
 CLAUSE = (
     ("label", "沈望簽過的原條文寫著，契約一旦成立，不得中止。"),
     ("label", "讀去的記憶存放在天穹帳房。贖回須當事人與錨人同意。"),
@@ -30,19 +31,10 @@ def _old_k(source, dispatch):
                    Option("summary", "只問交換的條件。", SUMMARY, "直接核對他和葉交換的條件。"),
                    Option("leave", "先離開。", None, "可以再回樓梯旁找老 K。"),
                ))
-    source.add(EXPLAIN, "5.08", (
-        ("rin", "筆記最後一頁是空的。你每次問我的那句，怎麼沒寫？"),
-        ("old_k", "那句不用寫。"),
-        ("rin", "椅子的登記我看過了。你拿我的資料換了什麼？"),
-        FACT,
-        ("old_k", "我不是替妳付。是我想付。"),
-        ("rin", "我沒有問你。"),
-        ("old_k", "妳也沒問過。"),
-        ("rin", "你想要我怎麼做？"),
-        ("old_k", "去賺妳的錢。妳自己那一份還要用。"),
-        DECISION,
-    ), when=ready, mode="animated", completion=(set_flag(EXPLAINED),), cancel_on_skip=True)
-    source.add(SUMMARY, "5.08", (FACT, DECISION), when=ready, mode="animated",
+    # CH5-2「是我想付」（ST-71）：地下室錨椅旁的舞台演出，十句台詞照原順序；短版只有那兩句，同一個附頁特寫收尾
+    source.add(EXPLAIN, "5.08", steps=ch5_backup_trade.explain_steps(say), when=ready, mode="animated",
+               completion=(set_flag(EXPLAINED),), cancel_on_skip=True)
+    source.add(SUMMARY, "5.08", steps=ch5_backup_trade.summary_steps(say), when=ready, mode="animated",
                completion=(set_flag(EXPLAINED),), cancel_on_skip=True)
     source.add("ch5_t_backup_clause_hint", "5.08", (
         ("old_k", "贖回的條件，寫在裡面桌上那份附頁。"),

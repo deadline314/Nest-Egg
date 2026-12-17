@@ -1,0 +1,131 @@
+{
+ "camera": {
+  "pos": [
+   300,
+   276
+  ],
+  "zoom": 0.95
+ },
+ "floor": 320.0,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#141310",
+   "bottom": "#221e18",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scenes/basement.webp",
+   "pos": [
+    -64,
+    -36.0
+   ],
+   "scale": 0.5,
+   "filter": "linear",
+   "source_width": 1536
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scenes/basement_floor_ext.png",
+   "pos": [
+    -64,
+    396.0
+   ],
+   "scale": 0.5,
+   "filter": "linear",
+   "source_width": 1536
+  },
+  {
+   "kind": "glow",
+   "pos": [
+    331.0,
+    40.0
+   ],
+   "radius": 150,
+   "color": "#ffd59a",
+   "intensity": 0.7,
+   "additive": true,
+   "alpha": 0.3,
+   "pulse": 0.04,
+   "pulse_depth": 0.08
+  },
+  {
+   "kind": "glow",
+   "pos": [
+    646.0,
+    262.0
+   ],
+   "radius": 70,
+   "color": "#ff9a4a",
+   "intensity": 0.6,
+   "additive": true,
+   "alpha": 0.35,
+   "pulse": 0.7,
+   "pulse_depth": 0.12
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/basement/basement__anchor_chair.png",
+   "pos": [
+    210.0,
+    218.6
+   ],
+   "scale": 0.3255,
+   "filter": "linear",
+   "source_width": 250
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/basement/basement__anchor_helmet.png",
+   "pos": [
+    294.0,
+    242.0
+   ],
+   "scale": 0.26,
+   "filter": "linear",
+   "source_width": 150
+  },
+  {
+   "kind": "sprite",
+   "id": "appendix_paper",
+   "path": "res://art/environment/stages/ch4_homecoming_ledger_flat.png",
+   "pos": [
+    496.0,
+    229.0
+   ],
+   "pivot": [
+    48,
+    84
+   ],
+   "scale": 0.21,
+   "source_width": 96,
+   "filter": "linear",
+   "modulate": "#c7b795",
+   "support": "平放在牆邊桌子的桌面上"
+  }
+ ],
+ "furniture": [
+  {
+   "id": "wall_table",
+   "kind": "table",
+   "rect": [
+    332.0,
+    229.0,
+    244.0,
+    65.0
+   ],
+   "support": "背景畫的桌子靠牆，桌腳在後面的地面 y294，比演員站的地毯前緣深"
+  },
+  {
+   "id": "anchor_chair",
+   "kind": "high_back_chair",
+   "rect": [
+    210.0,
+    218.6,
+    81.4,
+    101.4
+   ]
+  }
+ ]
+}

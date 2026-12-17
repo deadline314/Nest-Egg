@@ -381,6 +381,13 @@
     0.35,
     1.0
    ]
+  },
+  "basement__anchor_chair": {
+   "kind": "high_back_chair"
+  },
+  "basement__anchor_helmet": {
+   "kind": "high_back_chair",
+   "exempt": "讀取頭盔的立架不是家具，沒有通用尺寸；照關卡同一個大小，頭盔在凜的頭附近"
   }
  }
 }

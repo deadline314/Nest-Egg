@@ -1,0 +1,43 @@
+{
+ "camera": {
+  "pos": [
+   320.0,
+   180.0
+  ],
+  "zoom": 1.0
+ },
+ "floor": 330.0,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#100c08",
+   "bottom": "#241a10",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "id": "appendix",
+   "path": "res://art/environment/scene_props/ch5_appendix/ch5_appendix__page.png",
+   "pos": [
+    64.0,
+    36.0
+   ],
+   "scale": 0.4,
+   "source_width": 1280,
+   "filter": "linear",
+   "lighting": "baked"
+  },
+  {
+   "kind": "glow",
+   "pos": [
+    200,
+    60
+   ],
+   "radius": 320,
+   "color": "#ffd9a0",
+   "intensity": 0.5,
+   "additive": true,
+   "alpha": 0.14
+  }
+ ]
+}

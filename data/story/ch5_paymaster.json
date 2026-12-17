@@ -3378,11 +3378,94 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
+     "do": "scene",
+     "id": "ch5_backup_trade",
+     "pos": [
+      300,
+      276
+     ],
+     "zoom": 0.95,
+     "fade": 0.0
+    },
+    {
+     "do": "actor",
+     "id": "old_k",
+     "kind": "old_k",
+     "pos": [
+      110.0,
+      320.0
+     ],
+     "facing": 1,
+     "scale": 2.753,
+     "weapon": "",
+     "layer": 0,
+     "hands_still": true
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      360.0,
+      320.0
+     ],
+     "facing": -1,
+     "scale": 2.6,
+     "weapon": "",
+     "layer": 1,
+     "hands_still": true
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 1.6
+    },
+    {
+     "do": "wait",
+     "time": 1.6
+    },
+    {
+     "do": "camera",
+     "pos": [
+      330,
+      280
+     ],
+     "zoom": 1.2,
+     "time": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
      "do": "say",
      "speaker": "rin",
      "text": "筆記最後一頁是空的。你每次問我的那句，怎麼沒寫？",
      "ja": "手帳の最後のページは空白だった。いつも聞くあの言葉、どうして書かなかったの？",
      "en": "The last page of your notebook is blank. Why didn’t you write down the thing you always ask me?"
+    },
+    {
+     "do": "camera",
+     "pos": [
+      230,
+      280
+     ],
+     "zoom": 1.2,
+     "time": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 0.3
     },
     {
      "do": "say",
@@ -3392,6 +3475,36 @@
      "en": "That one doesn’t need writing down."
     },
     {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "camera",
+     "pos": [
+      350,
+      195
+     ],
+     "zoom": 2.6,
+     "time": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 2.2
+    },
+    {
+     "do": "camera",
+     "pos": [
+      330,
+      280
+     ],
+     "zoom": 1.2,
+     "time": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
      "do": "say",
      "speaker": "rin",
      "text": "椅子的登記我看過了。你拿我的資料換了什麼？",
@@ -3399,8 +3512,53 @@
      "en": "I checked the chair’s registration. What did you trade my data for?"
     },
     {
+     "do": "camera",
+     "pos": [
+      280,
+      282
+     ],
+     "zoom": 1.15,
+     "time": 2.0
+    },
+    {
+     "do": "move",
+     "id": "old_k",
+     "to": [
+      192.0,
+      320.0
+     ],
+     "time": 2.0,
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "old_k",
+     "dir": 1
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "front",
+     "to": [
+      222.0,
+      226.0
+     ],
+     "time": 0.6,
+     "wait": true,
+     "angle": 0.0,
+     "contact": [
+      64,
+      39
+     ]
+    },
+    {
+     "do": "sfx",
+     "id": "brush_cloth",
+     "volume": -22
+    },
+    {
      "do": "wait",
-     "time": 0.35
+     "time": 0.6
     },
     {
      "do": "say",
@@ -3410,11 +3568,63 @@
      "en": "I sold you to the person who let you live. Folio took your backup as a sample and agreed to leave this chair alone."
     },
     {
+     "do": "camera",
+     "pos": [
+      350,
+      195
+     ],
+     "zoom": 2.6,
+     "time": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 2.6
+    },
+    {
+     "do": "camera",
+     "pos": [
+      214,
+      184
+     ],
+     "zoom": 2.6,
+     "time": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 1.8
+    },
+    {
+     "do": "camera",
+     "pos": [
+      230,
+      280
+     ],
+     "zoom": 1.2,
+     "time": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
      "do": "say",
      "speaker": "old_k",
      "text": "我不是替妳付。是我想付。",
      "ja": "払いたくて払った。俺が選んだんだ。",
      "en": "I paid because I wanted to. I made that choice myself."
+    },
+    {
+     "do": "camera",
+     "pos": [
+      330,
+      280
+     ],
+     "zoom": 1.2,
+     "time": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 0.3
     },
     {
      "do": "say",
@@ -3424,8 +3634,17 @@
      "en": "I never asked you to."
     },
     {
+     "do": "camera",
+     "pos": [
+      230,
+      280
+     ],
+     "zoom": 1.2,
+     "time": 0.0
+    },
+    {
      "do": "wait",
-     "time": 0.35
+     "time": 0.3
     },
     {
      "do": "say",
@@ -3435,11 +3654,67 @@
      "en": "You never asked me either."
     },
     {
+     "do": "camera",
+     "pos": [
+      300,
+      276
+     ],
+     "zoom": 0.95,
+     "time": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "front",
+     "release": true,
+     "time": 0.6,
+     "wait": false
+    },
+    {
+     "do": "wait",
+     "time": 1.4
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
+    },
+    {
+     "do": "wait",
+     "time": 1.8
+    },
+    {
+     "do": "camera",
+     "pos": [
+      330,
+      280
+     ],
+     "zoom": 1.2,
+     "time": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
      "do": "say",
      "speaker": "rin",
      "text": "你想要我怎麼做？",
      "ja": "私にどうしてほしいの？",
      "en": "What do you want me to do?"
+    },
+    {
+     "do": "camera",
+     "pos": [
+      230,
+      280
+     ],
+     "zoom": 1.2,
+     "time": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 0.3
     },
     {
      "do": "say",
@@ -3450,7 +3725,84 @@
     },
     {
      "do": "wait",
-     "time": 0.35
+     "time": 0.8
+    },
+    {
+     "do": "camera",
+     "pos": [
+      420,
+      282
+     ],
+     "zoom": 1.2,
+     "time": 3.0
+    },
+    {
+     "do": "move",
+     "id": "old_k",
+     "to": [
+      470.0,
+      320.0
+     ],
+     "time": 3.0,
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "old_k",
+     "dir": 1
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "front",
+     "to": [
+      506.0,
+      226.0
+     ],
+     "time": 0.6,
+     "wait": true,
+     "angle": 0.0,
+     "contact": [
+      64,
+      39
+     ]
+    },
+    {
+     "do": "sfx",
+     "id": "foley_paper",
+     "volume": -16
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "scene",
+     "id": "ch5_appendix_insert",
+     "pos": [
+      320,
+      180
+     ],
+     "zoom": 1.0,
+     "fade": 0.5
+    },
+    {
+     "do": "wait",
+     "time": 1.6
+    },
+    {
+     "do": "camera",
+     "pos": [
+      392.0,
+      276.0
+     ],
+     "zoom": 1.7,
+     "time": 2.4,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.4
     },
     {
      "do": "say",
@@ -3458,9 +3810,18 @@
      "text": "我還沒決定要不要贖回。拿回記憶，我就得記得舊椅當時記下的四十次。",
      "ja": "買い戻すかどうかはまだ決めていない。記憶を取り戻せば、この椅子にあの時までに記録された四十回を思い出すことになる。",
      "en": "I haven’t decided whether to buy the memories back. If I do, I’ll have to remember the forty times this chair had recorded by then."
+    },
+    {
+     "do": "wait",
+     "time": 2.6
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 1.6
     }
    ],
-   "overlay": true,
+   "pose_policy": "supported",
    "when": {
     "all": [
      {
@@ -3489,6 +3850,92 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
+     "do": "scene",
+     "id": "ch5_backup_trade",
+     "pos": [
+      300,
+      276
+     ],
+     "zoom": 0.95,
+     "fade": 0.0
+    },
+    {
+     "do": "actor",
+     "id": "old_k",
+     "kind": "old_k",
+     "pos": [
+      192.0,
+      320.0
+     ],
+     "facing": 1,
+     "scale": 2.753,
+     "weapon": "",
+     "layer": 0,
+     "hands_still": true
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      360.0,
+      320.0
+     ],
+     "facing": -1,
+     "scale": 2.6,
+     "weapon": "",
+     "layer": 1,
+     "hands_still": true
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 1.6
+    },
+    {
+     "do": "wait",
+     "time": 1.6
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "front",
+     "to": [
+      222.0,
+      226.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "angle": 0.0,
+     "contact": [
+      64,
+      39
+     ]
+    },
+    {
+     "do": "camera",
+     "pos": [
+      280,
+      282
+     ],
+     "zoom": 1.15,
+     "time": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
      "do": "say",
      "speaker": "old_k",
      "text": "我把妳賣給了讓妳活著的人。葉拿妳的備份當樣本，答應不查這張椅子。",
@@ -3496,14 +3943,143 @@
      "en": "I sold you to the person who let you live. Folio took your backup as a sample and agreed to leave this chair alone."
     },
     {
+     "do": "camera",
+     "pos": [
+      350,
+      195
+     ],
+     "zoom": 2.6,
+     "time": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 2.2
+    },
+    {
+     "do": "camera",
+     "pos": [
+      300,
+      276
+     ],
+     "zoom": 0.95,
+     "time": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "front",
+     "release": true,
+     "time": 0.6,
+     "wait": false
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "camera",
+     "pos": [
+      420,
+      282
+     ],
+     "zoom": 1.2,
+     "time": 3.0
+    },
+    {
+     "do": "move",
+     "id": "old_k",
+     "to": [
+      470.0,
+      320.0
+     ],
+     "time": 3.0,
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "old_k",
+     "dir": 1
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "front",
+     "to": [
+      506.0,
+      226.0
+     ],
+     "time": 0.6,
+     "wait": true,
+     "angle": 0.0,
+     "contact": [
+      64,
+      39
+     ]
+    },
+    {
+     "do": "sfx",
+     "id": "foley_paper",
+     "volume": -16
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "scene",
+     "id": "ch5_appendix_insert",
+     "pos": [
+      320,
+      180
+     ],
+     "zoom": 1.0,
+     "fade": 0.5
+    },
+    {
+     "do": "wait",
+     "time": 1.6
+    },
+    {
+     "do": "camera",
+     "pos": [
+      392.0,
+      276.0
+     ],
+     "zoom": 1.7,
+     "time": 2.4,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
      "do": "say",
      "speaker": "old_k",
      "text": "我還沒決定要不要贖回。拿回記憶，我就得記得舊椅當時記下的四十次。",
      "ja": "買い戻すかどうかはまだ決めていない。記憶を取り戻せば、この椅子にあの時までに記録された四十回を思い出すことになる。",
      "en": "I haven’t decided whether to buy the memories back. If I do, I’ll have to remember the forty times this chair had recorded by then."
+    },
+    {
+     "do": "wait",
+     "time": 2.6
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 1.6
     }
    ],
-   "overlay": true,
+   "pose_policy": "supported",
    "when": {
     "all": [
      {
