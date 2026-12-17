@@ -5012,9 +5012,9 @@
      "id": "ch5_offer_counter",
      "pos": [
       388.0,
-      184.0
+      226.0
      ],
-     "zoom": 1.8,
+     "zoom": 1.5,
      "fade": 0.0,
      "props": {
       "offer_sheet": {
@@ -5065,9 +5065,9 @@
      "id": "ch5_offer_counter",
      "pos": [
       262.0,
-      184.0
+      226.0
      ],
-     "zoom": 1.8,
+     "zoom": 1.5,
      "fade": 0.0,
      "props": {
       "offer_sheet": {
@@ -5269,9 +5269,9 @@
      "id": "ch5_offer_counter",
      "pos": [
       388.0,
-      184.0
+      226.0
      ],
-     "zoom": 1.8,
+     "zoom": 1.5,
      "fade": 0.0,
      "props": {
       "offer_sheet": {
@@ -5322,9 +5322,9 @@
      "id": "ch5_offer_counter",
      "pos": [
       262.0,
-      184.0
+      226.0
      ],
-     "zoom": 1.8,
+     "zoom": 1.5,
      "fade": 0.0,
      "props": {
       "offer_sheet": {
@@ -5583,9 +5583,9 @@
      "do": "camera",
      "pos": [
       388.0,
-      184.0
+      226.0
      ],
-     "zoom": 1.8,
+     "zoom": 1.5,
      "time": 0.0
     },
     {
@@ -5683,9 +5683,9 @@
      "do": "camera",
      "pos": [
       262.0,
-      184.0
+      226.0
      ],
-     "zoom": 1.8,
+     "zoom": 1.5,
      "time": 0.0
     },
     {

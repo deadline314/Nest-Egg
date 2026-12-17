@@ -34,8 +34,10 @@ DOWN = 1.63
 RIN_PALM, YE_PALM = [73, 40], [64, 39]
 
 SHOT_WIDE = dict(x=320.0, y=290.0, zoom=0.88)   # 店面遠景；腳底在對話框之上（人在櫃台前，腳看得到）
-SHOT_YE = dict(x=262.0, y=184.0, zoom=1.8)     # 說話的人單人中近景（頭到腰，對話框蓋在腰下）；對方在畫外
-SHOT_RIN = dict(x=388.0, y=184.0, zoom=1.8)
+# 說話的人的中景。對話框在下方時，畫面裡每個人胸口以上都要在框的上緣之上（TextBoxPlacement 的檢查），
+# 這兩個人身高約 200，zoom 1.8 時沒有一個鏡頭高度同時放得下頭和框，所以用 1.5、鏡頭中心 226（頭頂離黑邊約 12 像素）
+SHOT_YE = dict(x=262.0, y=226.0, zoom=1.5)
+SHOT_RIN = dict(x=388.0, y=226.0, zoom=1.5)
 TALK_FEET = 210.0
 SHOT_COUNTER = dict(x=296.0, y=196.0, zoom=2.2)  # 沒有台詞：櫃台面、紙和手
 COUNTER_FEET = 219.0
