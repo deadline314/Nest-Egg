@@ -538,11 +538,12 @@ def fall_opening():
         reach('egret', '', prop=LEVER, to=LEVER_GRIP, time=.55, angle=0.5),
         wait(.25),
         prop_to(LEVER, angle=LEVER_DOWN, time=.32, wait_for=True), sfx('switch', -4),
+        # 拉到底就放手（長臂反彈前的半拍），被打中時手已經離開桿子：倒下時手不會還追著桿頭搆
+        reach('egret', '', release=True, time=.3, wait=False),
         wait(.45),
         sfx('mat_metal', -2),
         prop_to(ARM, angle=-3.2, time=.2, wait_for=True),
         sfx('melee_hit_heavy', -6), dict(do='fx', kind='shake', strength=2.5, time=.25),
-        reach('egret', '', release=True, time=.12, wait=False),
         dict(do='prop_release', id=CLOSED), reach('egret', '', hand='back', release=True, time=.2, wait=False),
         prop_to(CLOSED, CLOSED_DROPPED, angle=CLOSED_DROP_LEAN, time=.45),
         # 拍 2：被打退兩步、膝軟、坐倒再仰躺（stand>lie 的分段倒地：失衡、重心下降、軀幹落地、四肢跟隨）；

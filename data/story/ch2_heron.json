@@ -10074,6 +10074,14 @@
      "jitter": 0
     },
     {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "time": 0.3,
+     "wait": false,
+     "release": true
+    },
+    {
      "do": "wait",
      "time": 0.45
     },
@@ -10101,14 +10109,6 @@
      "kind": "shake",
      "strength": 2.5,
      "time": 0.25
-    },
-    {
-     "do": "reach",
-     "id": "egret",
-     "hand": "front",
-     "time": 0.12,
-     "wait": false,
-     "release": true
     },
     {
      "do": "prop_release",
