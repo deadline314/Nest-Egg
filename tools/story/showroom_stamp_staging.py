@@ -60,6 +60,17 @@ def floor_shadows() -> list[dict]:
     ]
 
 
+# 接待桌檯面上的東西（花瓶、書、平板、鈴、卡片）各自落在木頭檯面上的接觸陰影：x 是貼圖裡底部的左右端，檯面在圖高 97
+DESK_TOP_ITEMS = ((28, 47), (51, 99), (134, 223), (229, 250), (255, 278))
+DESK_TOP_SHADE = "#3a2a1a70"
+
+
+def desk_top_shadows() -> list[dict]:
+    y = DESK_POS[1] + 97 * DESK_SCALE + 0.15
+    return [dict(contact_shadow(None, DESK_POS[0] + (a + b) / 2 * DESK_SCALE, y, (b - a) / 2 * DESK_SCALE + 0.8, 0.7, DESK_TOP_SHADE, True),
+                 depth="front", traces="接待桌檯面上的東西落在木頭檯面的接觸陰影（BG-119）") for a, b in DESK_TOP_ITEMS]
+
+
 def definition() -> dict:
     return {
         "camera": {"pos": list(SHOT[:2]), "zoom": SHOT[2]},
@@ -77,7 +88,8 @@ def definition() -> dict:
                  filter="linear", glow=False, modulate="#d2c1a5"),
             dict(kind="sprite", path="res://art/environment/scene_props/clearwater/clearwater__reception_desk.png",
                  pos=DESK_POS, scale=DESK_SCALE, source_width=320, filter="linear", depth="front", glow=False,
-                 modulate="#c8c4ba"),
+                 modulate="#f2ede4"),
+            *desk_top_shadows(),
             dict(kind="sprite", id=PAPER, path=PAPER_PATH, pos=PAPER_POS, scale=PAPER_SCALE,
                  source_width=96, filter="linear", depth="front", glow=False, lighting="physical"),
             dict(kind="sprite", id=MARK, path=ART + "contract_mark.png", pos=[0, 0], scale=PAPER_SCALE,
