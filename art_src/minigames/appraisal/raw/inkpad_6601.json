@@ -1,0 +1,7 @@
+{
+ "prompt": "This is an RGBA image with transparency. Anime cel-shaded illustration in the style of Studio Trigger's Cyberpunk Edgerunners: flat muted colors, bold clean black outlines, hard-edged two-tone shading, one small lit accent at most. A small round brass tin of red ink paste for a stamp, open, seen from the front and a little from above: the inside is a flat smooth vermilion red surface with a few shallow dents from use, the tin's brass rim is dented and tarnished, the round lid leans against its side. A single object on its own, centred, filling about four fifths of the frame, lit from the upper left by a warm desk lamp, no hands, no table, no text, no letters, no numbers, no logo. The image has alpha channel and the background is transparent.",
+ "w": 1216,
+ "h": 832,
+ "steps": 30,
+ "seed": 6601
+}

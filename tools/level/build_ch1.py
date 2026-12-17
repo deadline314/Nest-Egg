@@ -89,6 +89,8 @@ RES = {
     '%': 'res://data/throwables/crate_small.tres',
     'I': 'res://data/throwables/pipe.tres',
     '@': 'res://data/throwables/concrete_chunk.tres',
+    # 小遊戲（NE-562）：資料在 data/minigames/。
+    '⚖': 'res://data/minigames/ch2_pawnshop_appraisal.tres',
 }
 
 # 出入口：字元 -> (id, 目標區域, 目標出入口, 模式, 提示, 鎖住提示, 外觀, 寬, 高)

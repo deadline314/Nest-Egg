@@ -1,0 +1,7 @@
+{
+ "prompt": "This is an RGBA image with transparency. Anime cel-shaded illustration in the style of Studio Trigger's Cyberpunk Edgerunners: flat muted colors, bold clean black outlines, hard-edged two-tone shading, one small lit accent at most. A plain wide gold band ring standing upright on its edge, tilted toward the viewer so both the polished outside and the smooth inside of the band are visible; the inside surface is a broad empty curved band of gold with nothing engraved on it. Rich yellow gold with soft reflections, a few fine scratches on the outside from daily wear, one tiny flat rectangular stamped area on the outside of the band left blank. A single object on its own, centred, filling about four fifths of the frame, lit from the upper left by a warm desk lamp, no hands, no table, no text, no letters, no numbers, no logo. The image has alpha channel and the background is transparent.",
+ "w": 1024,
+ "h": 1024,
+ "steps": 30,
+ "seed": 6301
+}

@@ -197,6 +197,14 @@ def _morning(source: ProductionSource):
     source.add("ch2_t_s01_reaction_left", "S01", (("old_k", "把欠條和回執分開放，別把人家的晚飯當委託。"), ("rin", "我只是不想混在一起。")),
                when=negate(stayed), mode="animated")
     source.add("ch2_t_s01_revisit", "S01", (("old_k", "錢已經對過了，茶在樓上，別讓她等喔。"),), when=settled)
+    # 早上的櫃台（NE-562）：第一次接櫃台前老 K 交代規矩；收了號碼磨過的相機，老 K 回來會說一句。
+    source.add("ch2_t_counter_handoff", "S01", (
+        ("old_k", "我上去一下，櫃台你顧著喔。"),
+        ("old_k", "票對不上的不收，來路說不清的也不收。"),
+        ("rin", "那對得上的呢？"),
+        ("old_k", "對得上，照老規矩借啦。")), mode="bubbles")
+    source.add("ch2_t_counter_camera", "S01", (("old_k", "這號碼是磨過的，報失名單上有喔。"),),
+               when=flag("appraisal_camera", "taken"), mode="bubbles")
 
     # S02 收音機：三個接點、一次調頻、聽完廣播、選擇儲存或關掉。
     repaired = flag("ch2_radio_repaired")
@@ -446,6 +454,11 @@ def _collection_office(source: ProductionSource):
         ("rin", "她現在連茶都拿來借人情。"),
         ("banyan", "她以前最難相處，現在最好說話。以前她總說下回再賠，後來不敢拖了。")),
         when=negate(flag("ch2_banyan_heard")), completion=(set_flag("ch2_banyan_heard"),))
+    # 早上的櫃台（NE-562）：榕伯記得凜早上怎麼處理他的錶。沒接櫃台的人看到原本那句。
+    source.add("ch2_t_s08_banyan_revisit_watch_taken", "S08", (("banyan", "喝茶賒帳我也記著，錶下個月就去贖。"),),
+               when=all_of(flag("ch2_banyan_heard"), flag("appraisal_watch", "taken")))
+    source.add("ch2_t_s08_banyan_revisit_watch_returned", "S08", (("banyan", "錶沒當成，這個月的茶錢我再想辦法。"),),
+               when=all_of(flag("ch2_banyan_heard"), flag("appraisal_watch", "returned")))
     source.add("ch2_t_s08_banyan_revisit", "S08", (("banyan", "喝茶賒帳我也記著，別裝沒聽見。"),), when=flag("ch2_banyan_heard"))
     source.add("ch2_t_s08_screen", "S08", (
         ("shen", "我們先確認一件事：每一份申請，都代表有人還想回家。天穹會繼續讓第二次成為可能。"),
@@ -1090,7 +1103,8 @@ DISPATCH = {
     "ali_market": ["ch2_t_s06_open", "ch2_t_s06_ali_paid_revisit", "ch2_t_s06_ali_revisit"],
     "s06_supper": ["ch2_t_s06_invite_stayed", "ch2_t_s06_invite_left"],
     "rent_window": ["ch2_t_s08_contract", "ch2_t_s08_contract_revisit"],
-    "banyan": ["ch2_t_s08_banyan", "ch2_t_s08_banyan_revisit"],
+    "banyan": ["ch2_t_s08_banyan", "ch2_t_s08_banyan_revisit_watch_taken", "ch2_t_s08_banyan_revisit_watch_returned",
+               "ch2_t_s08_banyan_revisit"],
     "notice": ["ch2_t_s08_screen"],
     "hawker": ["ch2_t_s08_rumor", "ch2_t_s08_rumor_revisit"],
     "ali_home": ["ch2_t_s07_door", "ch2_t_s07_revisit"],
@@ -1164,7 +1178,9 @@ def build_source() -> ProductionSource:
     source.flag_defaults = {"yong_link_choice": "unset", "ali_ledger_action": "unset", "ali_advance_40": 0, "xiaowei_read_count": 0,
                             "xiaowei_yellow_umbrella_recognized": True, "yong_alive": True, "egret_restoration_count": 213,
                             "yong_link_revoked": False, "yong_link_restoration_agreed": False, "ch2_yong_subdued": False,
-                            "ch2_roof_combo_practiced": False}
+                            "ch2_roof_combo_practiced": False,
+                            # 早上的櫃台（NE-562）的結果：taken／returned；沒接櫃台就一直是 unset。
+                            "appraisal_watch": "unset", "appraisal_camera": "unset", "appraisal_ring": "unset"}
     _documents_and_transactions(source)
     _morning(source)
     _rooftop(source)

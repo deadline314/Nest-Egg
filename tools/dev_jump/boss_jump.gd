@@ -7,6 +7,10 @@ extends Node
 ##   --probe：進場後印出頭目與玩家的位置並結束（給自動檢查用）；再加 --out=<絕對路徑.png> 會先存一張畫面。匯出版沒有 tools/，這個入口不存在。
 
 const FIGHTS_PATH := "res://tools/dev_jump/boss_fights.json"
+## 子類別（小遊戲直達）改這三個：清單、清單裡的目標欄位、選單標題。
+var list_path := FIGHTS_PATH
+var target_key := "boss"
+var menu_title := "頭目戰直達（開發用，不寫存檔）"
 const STORY_SETTLE := 1.2
 const TILE := 16.0
 
@@ -21,7 +25,7 @@ var _probe := false
 var _probe_out := ""
 
 
-static func load_fights(path := FIGHTS_PATH) -> Array[Dictionary]:
+static func load_fights(path := FIGHTS_PATH, target := "boss") -> Array[Dictionary]:
 	var list: Array[Dictionary] = []
 	var text := FileAccess.get_file_as_string(path)
 	var parsed: Variant = JSON.parse_string(text) if not text.is_empty() else null
@@ -35,7 +39,7 @@ static func load_fights(path := FIGHTS_PATH) -> Array[Dictionary]:
 			push_error("[BossJump] %s 第 %d 筆不是物件，略過" % [path, index])
 			continue
 		var problems := PackedStringArray()
-		for key in ["id", "name", "level", "boss"]:
+		for key in ["id", "name", "level", target]:
 			if str(entry.get(key, "")).is_empty():
 				problems.append("缺少 %s" % key)
 		if not str(entry.get("level", "")).is_empty() and not ResourceLoader.exists(str(entry["level"])):
@@ -49,7 +53,7 @@ static func load_fights(path := FIGHTS_PATH) -> Array[Dictionary]:
 
 func _ready() -> void:
 	add_child(LightKit.create_environment())
-	fights = load_fights()
+	fights = load_fights(list_path, target_key)
 	var jump := ""
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--jump="):
@@ -99,9 +103,9 @@ func _enter() -> void:
 		await get_tree().process_frame
 	if not is_instance_valid(level):
 		return
-	var boss := _boss()
+	var boss := _target()
 	if boss == null:
-		push_error("[BossJump] %s 裡找不到頭目 %s（可能要先寫進場旗標）" % [_fight["level"], _fight["boss"]])
+		push_error("[BossJump] %s 裡找不到 %s（可能要先寫進場旗標）" % [_fight["level"], _fight[target_key]])
 	else:
 		var approach := float(_fight.get("approach_tiles", 0))
 		if approach > 0.0:
@@ -113,23 +117,31 @@ func _enter() -> void:
 	# 頭目之前的觸發劇情在這段時間內自動略過，之後恢復正常播放。
 	await get_tree().create_timer(STORY_SETTLE).timeout
 	Story.auto_skip = false
+	if boss != null and is_instance_valid(boss):
+		_arrived(boss)
 	if _probe:
 		if not _probe_out.is_empty():
 			await get_tree().create_timer(2.0).timeout
 			await RenderingServer.frame_post_draw
 			preload("res://tools/viewport_capture.gd").image(get_viewport()).save_png(_probe_out)
-		print("BOSS_JUMP %s difficulty=%s boss=%s boss_at=%s player_at=%s" % [_fight["id"], GameState.difficulty.id,
+		print("%s %s difficulty=%s boss=%s boss_at=%s player_at=%s" % [target_key.to_upper() + "_JUMP", _fight["id"], GameState.difficulty.id,
 				boss != null and is_instance_valid(boss), boss.global_position if boss != null and is_instance_valid(boss) else Vector2.INF,
 				level.player.global_position])
 		get_tree().quit(0 if boss != null else 1)
 
 
-func _boss() -> Enemy:
+## 區域載入後要站到前面的東西；小遊戲直達改成找櫃台。
+func _target() -> Node2D:
 	for node in get_tree().get_nodes_in_group(&"enemies"):
 		var enemy := node as Enemy
 		if enemy != null and enemy.data != null and String(enemy.data.id) == str(_fight["boss"]):
 			return enemy
 	return null
+
+
+## 站定之後（頭目戰：不用做什麼，直接打）。
+func _arrived(_target_node: Node2D) -> void:
+	pass
 
 
 ## 死亡後在同一區重來：本輪狀態（旗標、頭目保留的傷勢）不重置。
@@ -162,7 +174,7 @@ func _build_menu() -> void:
 	box.add_theme_constant_override(&"separation", 6)
 	_menu.add_child(box)
 	var title := Label.new()
-	title.text = "頭目戰直達（開發用，不寫存檔）"
+	title.text = menu_title
 	box.add_child(title)
 	_difficulty_option = OptionButton.new()
 	for difficulty in GameState.difficulties:

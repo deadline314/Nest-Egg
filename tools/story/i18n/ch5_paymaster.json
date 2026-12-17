@@ -459,5 +459,29 @@
  "下一章　斷錨": {
   "en": "Next Chapter: Unmooring",
   "ja": "次章　断錨"
+ },
+ "榕伯　手錶續當一個月": {
+  "ja": "榕じい　腕時計　ひと月延長",
+  "en": "Old Banyan — watch, renewed a month"
+ },
+ "榕伯　手錶　退回": {
+  "ja": "榕じい　腕時計　返却",
+  "en": "Old Banyan — watch, handed back"
+ },
+ "相機一台　照保證單收": {
+  "ja": "カメラ一台　保証書どおり預かり",
+  "en": "One camera — taken on the warranty"
+ },
+ "相機一台　號碼磨過，退回": {
+  "ja": "カメラ一台　番号に削り跡、返却",
+  "en": "One camera — serial filed, handed back"
+ },
+ "金戒指一枚　利息當": {
+  "ja": "金の指輪一つ　利息が質入れ",
+  "en": "One gold ring — pawned by Vig"
+ },
+ "金戒指一枚　退回": {
+  "ja": "金の指輪一つ　返却",
+  "en": "One gold ring — handed back"
  }
 }

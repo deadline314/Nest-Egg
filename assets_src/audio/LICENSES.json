@@ -2033,5 +2033,21 @@
    "res://audio/sfx/foley_paper_02.ogg",
    "res://audio/sfx/foley_paper_03.ogg"
   ]
+ },
+ "synth_foley": {
+  "title": "程式合成的櫃台小聲音（銅鈴、蓋章、絨布上滑）",
+  "author": "Nest Egg（tools/audio/synth_foley.py 產生）",
+  "license": "CC0-1.0",
+  "page": "tools/audio/synth_foley.py",
+  "files_used": [
+   "felt_slide_01.wav",
+   "ink_stamp_01.wav",
+   "shop_bell_01.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/felt_slide_01.ogg",
+   "res://audio/sfx/ink_stamp_01.ogg",
+   "res://audio/sfx/shop_bell_01.ogg"
+  ]
  }
 }

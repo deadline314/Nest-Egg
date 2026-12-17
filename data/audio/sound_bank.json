@@ -1903,6 +1903,30 @@
    "volume_db": 0.0,
    "note": "BG-135 飛行無人機的懸停聲（data/audio/prop_loops.json 的 enemies）：通風迴圈去低頻、加速成小旋翼聲",
    "loop": true
+  },
+  "shop_bell": {
+   "files": [
+    "res://audio/sfx/shop_bell_01.ogg"
+   ],
+   "pack": "synth_foley",
+   "volume_db": 0.0,
+   "note": "NE-562 早上的櫃台：程式合成；見 tools/audio/synth_foley.py"
+  },
+  "ink_stamp": {
+   "files": [
+    "res://audio/sfx/ink_stamp_01.ogg"
+   ],
+   "pack": "synth_foley",
+   "volume_db": 0.0,
+   "note": "NE-562 早上的櫃台：程式合成；見 tools/audio/synth_foley.py"
+  },
+  "felt_slide": {
+   "files": [
+    "res://audio/sfx/felt_slide_01.ogg"
+   ],
+   "pack": "synth_foley",
+   "volume_db": 0.0,
+   "note": "NE-562 早上的櫃台：程式合成；見 tools/audio/synth_foley.py"
   }
  }
 }

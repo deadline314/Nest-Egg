@@ -1281,7 +1281,7 @@ static func _is_prop_resource(resource: Resource) -> bool:
 	return resource is BreakableData or resource is MechanismData or resource is CreditPileData \
 			or resource is ShopData or resource is NpcData or resource is PortalData or resource is ThrowableData or resource is TrainingData \
 			or resource is SuspendedLoadData or resource is SteamValveData or resource is LiveCableData or resource is ConveyorData or resource is DecoyRadioData \
-			or resource is CrumblingWalkwayData or resource is HidingSpotData or resource is WeaponGrantData
+			or resource is CrumblingWalkwayData or resource is HidingSpotData or resource is WeaponGrantData or resource is MinigameData
 
 
 ## 生成物在本區域裡固定的鍵（資源 id 加格座標）；地圖資料改版後對不上的鍵會被忽略。
@@ -1389,6 +1389,15 @@ func _create_prop(spawn: Dictionary) -> Node2D:
 		var station := WeaponGrantStation.new()
 		station.configure(grant, cell)
 		return station
+	if resource is MinigameData:
+		var minigame := resource as MinigameData
+		var minigame_problems := minigame.validate()
+		if not minigame_problems.is_empty():
+			push_error("[Level] %s 的小遊戲資料有誤（格 %s），略過：%s" % [data.id, cell, "；".join(minigame_problems)])
+			return null
+		var minigame_station := MinigameStation.new()
+		minigame_station.configure(minigame, cell)
+		return minigame_station
 	if resource is NpcData:
 		var npc := NpcActor.new()
 		npc.configure(resource as NpcData, cell)

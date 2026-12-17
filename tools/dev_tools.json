@@ -18,6 +18,12 @@
    "name": "頭目戰直達",
    "scene": "res://tools/dev_jump/boss_jump.tscn",
    "tip": "選一場頭目戰與難度，直接站到頭目前面打；只在記憶體開一輪，不寫存檔"
+  },
+  {
+   "id": "minigame_jump",
+   "name": "小遊戲直達",
+   "scene": "res://tools/dev_jump/minigame_jump.tscn",
+   "tip": "選一個小遊戲，直接站到它前面打開；只在記憶體開一輪，不寫存檔"
   }
  ],
  "overlays": [
