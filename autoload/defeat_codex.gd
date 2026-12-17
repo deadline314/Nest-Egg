@@ -32,9 +32,9 @@ func _load_cards() -> void:
 			"id": FALLBACK_ID,
 			"title": "未知的敗因", "text": "連自己都不知道發生了什麼事。", "hint": "保持移動，注意預兆。",
 			"title_en": "Unknown Cause", "text_en": "Even you aren't sure what happened.",
-			"hint_en": "Keep moving and watch for attack tells.",
+			"hint_en": "Keep moving and watch for tells.",
 			"title_ja": "不明な敗因", "text_ja": "自分でも何が起きたのかわからない。",
-			"hint_ja": "動き続け、攻撃の前兆に気を配る。",
+			"hint_ja": "動き続け、前兆を見よう。",
 		})
 
 

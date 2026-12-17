@@ -231,7 +231,10 @@ func _test_defeat_card_language() -> void:
 		codex.queue_free()
 		await frames(2)
 	Story.language = "en"
-	await _check_localized_recovery_card(DefeatCodex.unlock(&"yong_baton", "en"))
+	# 攻略已經改短（NE-556），捲動要用一段夠長的敘事句測，確認長內容仍可捲到底。
+	var long_card := DefeatCodex.unlock(&"yong_baton", "en").duplicate()
+	long_card["text"] = (str(long_card["text"]) + " ").repeat(8)
+	await _check_localized_recovery_card(long_card)
 	DefeatCodex.restore_unlocked(old_unlocks)
 	DefeatCodex.persist = old_persist
 	Story.language = old_language
