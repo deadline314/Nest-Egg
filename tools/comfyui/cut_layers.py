@@ -122,6 +122,49 @@ def validate_eye_state_sources(config: dict, source_path: Path, expected_canvas:
     return original, states
 
 
+def validate_expression_sources(config: dict, original: Image.Image) -> dict[str, tuple[str, Image.Image]]:
+    """Held expressions (make_expression.py): {name: (texture name, full-canvas RGBA)}. Like the blink pictures, each may only
+    change RGB inside its own mask boxes; alpha and everything outside stay byte-identical to the original head."""
+    expressions = config.get("expressions", {})
+    if not isinstance(expressions, dict):
+        raise ValueError("spec.eye_states.expressions must be an object")
+    source_pixels = np.array(original)
+    result: dict[str, tuple[str, Image.Image]] = {}
+    for name, meta in expressions.items():
+        field = f"spec.eye_states.expressions.{name}"
+        if not isinstance(meta, dict) or not all(isinstance(meta.get(key), str) and meta[key] for key in ("texture", "path", "sha256")):
+            raise ValueError(f"{field} requires texture, path and sha256")
+        if "/" in meta["texture"] or "\\" in meta["texture"]:
+            raise ValueError(f"{field}.texture must be a plain texture name")
+        boxes = meta.get("mask")
+        if not isinstance(boxes, list) or not boxes:
+            raise ValueError(f"{field}.mask must list at least one polygon")
+        mask = Image.new("L", original.size, 0)
+        for polygon in boxes:
+            if not isinstance(polygon, list) or len(polygon) < 3 or not all(
+                    isinstance(point, list) and len(point) == 2 and all(isinstance(v, (int, float)) and math.isfinite(v) for v in point)
+                    for point in polygon):
+                raise ValueError(f"{field}.mask polygons need at least three finite [x, y] points")
+            ImageDraw.Draw(mask).polygon([(round(x), round(y)) for x, y in polygon], fill=255)
+        inside = np.array(mask) > 0
+        path = Path(meta["path"]).resolve()
+        if not path.is_file():
+            raise ValueError(f"missing expression source: {path}")
+        if sha256(path) != meta["sha256"]:
+            raise ValueError(f"expression source hash mismatch for {name}: {path}")
+        with Image.open(path) as image:
+            if image.mode != "RGBA" or image.size != original.size:
+                raise ValueError(f"expression {name} must be native RGBA {original.size}: {path} got {image.mode} {image.size}")
+            candidate = image.copy()
+        pixels = np.array(candidate)
+        if not np.array_equal(source_pixels[:, :, 3], pixels[:, :, 3]):
+            raise ValueError(f"expression {name} changed source alpha: {path}")
+        if not np.array_equal(source_pixels[~inside], pixels[~inside]):
+            raise ValueError(f"expression {name} changed pixels outside its mask: {path}")
+        result[name] = (meta["texture"], candidate)
+    return result
+
+
 def _resized_premultiplied(source: Image.Image, k: float) -> tuple[np.ndarray, np.ndarray]:
     arr = np.array(source.convert("RGBA")).astype(np.float32)
     pm = arr.copy()
@@ -291,12 +334,14 @@ def main() -> None:
                     raise ValueError(f"{path}: source override requires a known part and full-canvas RGBA of size {canvas}")
     eye_config = spec.get("eye_states")
     eye_sources = None
+    expression_sources: dict = {}
     eye_source_path = None
     if eye_config is not None:
         if "head" not in spec["parts"]:
             raise ValueError("spec.eye_states requires spec.parts.head")
         eye_source_path = overrides.get("head", src_dir / "head.png")
         eye_sources = validate_eye_state_sources(eye_config, eye_source_path)
+        expression_sources = validate_expression_sources(eye_config, eye_sources[0])
     # Reject a stale or malformed registration before creating temporary output.
     for name, part in spec["parts"].items():
         if "crop_phase" in part:
@@ -371,6 +416,18 @@ def main() -> None:
             raise ValueError("spec.eye_states.timing must be an object")
         eye_runtime = {"part": part_name, "half_texture": state_names["half"],
                        "closed_texture": state_names["closed"], "timing": timing}
+        # held expressions: rendered exactly like the blink pictures; the rig holds one instead of blinking (set_expression)
+        if expression_sources:
+            eye_runtime["expressions"] = {}
+        for name, (texture_name, image) in expression_sources.items():
+            if texture_name in textures:
+                raise ValueError(f"spec.eye_states.expressions.{name}.texture collides with an existing texture: {texture_name}")
+            rgba = render_part(image, transforms[part_name] + (precise_pivots[part_name],), k,
+                               crop_phase=spec["parts"][part_name].get("crop_phase"))
+            Image.fromarray(rgba).save(out_parts / f"{texture_name}.png")
+            textures[texture_name] = {"file": f"parts/{texture_name}.png", "size": list(rgba.shape[1::-1]),
+                                      "pivot": list(head_texture["pivot"]), "note": NOTE}
+            eye_runtime["expressions"][name] = texture_name
 
     # ---- pose-specific pieces: spec.pose_parts.<pose>.parts lists part names; <work>/poses/<pose>/<part>.png is that part drawn for the
     # pose (a seated hip and thigh), full canvas and registered on the same joints in bind orientation. The rig shows them instead of the

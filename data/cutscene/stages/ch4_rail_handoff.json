@@ -27,6 +27,18 @@
    "modulate": "#9aa6ad"
   },
   {
+   "kind": "sprite",
+   "path": "res://art/environment/scenes/abandoned_factory_floor_ext.png",
+   "pos": [
+    -64,
+    396.0
+   ],
+   "scale": 0.5,
+   "filter": "linear",
+   "source_width": 1536,
+   "modulate": "#9aa6ad"
+  },
+  {
    "kind": "rain",
    "id": "skylight_rain",
    "area": [

@@ -62,6 +62,16 @@ def background(scene: str, modulate: str | None = None) -> dict:
     return layer
 
 
+def floor_extension(scene: str, modulate: str | None = None) -> dict:
+    """背景下緣再往下補一段地面（背景最下面 200 列上下翻轉，tools/assets/build_stage_floor_extension.py）：
+    鏡頭要讓腳底在對話框之上，遠景常拍到背景圖底下，補上之後上下黑邊才等高。放在 background() 之後。"""
+    layer = {"kind": "sprite", "path": f"res://art/environment/scenes/{scene}_floor_ext.png", "pos": [-64, -36.0 + 432.0],
+             "scale": 0.5, "filter": "linear", "source_width": 1536}
+    if modulate:
+        layer["modulate"] = modulate
+    return layer
+
+
 def prop_layer(scene: str, prop_id: str, x: float, floor: float, scale: float, *, front: bool = False, glow: bool = False) -> dict:
     """關卡擺設貼在舞台上：左緣 x、底邊落在 floor；縮放＝演員縮放 × 世界寬 ÷ 貼圖寬（StageFitAudit 依此核對）。"""
     width, height = prop_size(scene, prop_id)

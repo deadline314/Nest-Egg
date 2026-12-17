@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from build_ch1_story import actor, cam, fade, letterbox, move, pose, sfx, stage, wait
 from ch1_closure import say
-from ch2_stages import ROOT, Stage, background, png_width, prop_layer
+from ch2_stages import ROOT, Stage, background, floor_extension, png_width, prop_layer
 
 STAGE_ID = "ch4_rail_handoff"
 SCENE = "abandoned_factory"
@@ -63,9 +63,10 @@ RIN_TOUCH = [318.0, 320.0]       # 終端落地後，凜的手放在鷺立起來
 TERMINAL, TERMINAL_RED, BADGE, COUNT_CARD = "rail_terminal", "rail_terminal_denied", "office_badge", "count_card"
 TERMINAL_DROPPED = "rail_terminal_dropped"   # 同一張紅色貼圖，掉落後畫在演員前面
 # 鏡頭（y 是鏡頭中心；特寫的 y 都在腳底線限制之上，播放時不會被往下推）
-SHOT_FAR = dict(x=290, y=240, zoom=0.78)      # 開場：整段欄杆、天窗的雨，鷺一個人坐在那裡
+# 背景圖寬 x -64～704、往下補了地面到 y 496：遠景放大不能低於 0.92（x 300 時左右兩邊都還在圖上，上下黑邊等高）
+SHOT_FAR = dict(x=300, y=240, zoom=0.92)      # 開場：整段欄杆、天窗的雨，鷺一個人坐在那裡
 SHOT_EGRET = dict(x=290, y=312, zoom=1.15)    # 慢慢推近到鷺
-SHOT_OPEN = dict(x=300, y=250, zoom=0.9)      # 收尾拉回的遠景
+SHOT_OPEN = dict(x=300, y=250, zoom=0.92)     # 收尾拉回的遠景
 SHOT_WIDE = dict(x=330, y=262, zoom=1.0)      # 凜跑進來
 SHOT_HANDS = dict(x=340, y=312, zoom=1.2)     # 終端在兩人之間
 SHOT_COUNT = SHOT_HANDS                       # 終端螢幕的特寫卡蓋滿這個鏡頭
@@ -112,6 +113,7 @@ STAGE = Stage(
     layers=(
         {"kind": "gradient", "top": "#0d1418", "bottom": "#1a2024", "parallax": 0.0},
         background(SCENE, modulate="#9aa6ad"),
+        floor_extension(SCENE, modulate="#9aa6ad"),
         # 天窗破口漏下來的雨（欄杆左邊，落到地上）
         {"kind": "rain", "id": "skylight_rain", "area": [150.0, -36.0, 70.0, FLOOR + 2.0 + 36.0], "count": 70, "opacity": 0.34,
          "wind": -0.06, "color": "#b9c6cf"},
@@ -167,6 +169,11 @@ def _lights(state, time):
     return dict(do="fx", kind="lights", state=state, time=time)
 
 
+def _face(who, expression):
+    """換鷺的表情（角色外觀的 eye_states.expressions；hurt＝閉眼、嘴抿成一條線，空字串＝她平常的笑）。姿勢不變。"""
+    return dict(pose(who, "slump", pose_reason=SLUMP_REASON, pose_support=SLUMP_SUPPORT), expression=expression)
+
+
 def _look_up(who="egret"):
     """鷺垂著的頭慢慢抬起來看凜，停兩秒多，再垂回去（npc_animations 的 look_up_slow）。"""
     return dict(do="gesture", id=who, name="look_up_slow")
@@ -182,7 +189,7 @@ def handoff_steps():
         stage(STAGE_ID, SHOT_FAR["x"], SHOT_FAR["y"], zoom=SHOT_FAR["zoom"], fade_in=0.0, feet=FLOOR),
         _lights("idle", 0.0),
         dict(actor("egret", "egret", EGRET_X, FLOOR, facing=1, scale=SCALE, pose="slump",
-                   pose_reason=SLUMP_REASON, pose_support=SLUMP_SUPPORT), layer=0, hands_still=True),
+                   pose_reason=SLUMP_REASON, pose_support=SLUMP_SUPPORT), layer=0, hands_still=True, expression="hurt"),
         letterbox(), fade(0.0, 1.8),
         # 只有雨聲：從遠處慢慢推近到垂著頭的鷺
         cam(**SHOT_EGRET, t=7.0), wait(7.4),
@@ -238,12 +245,14 @@ def handoff_steps():
         cam(**SHOT_BADGE, t=1.4),
         _prop_to(BADGE, BADGE_HANDOFF, 1.4),
         wait(0.4),
+        _face("egret", ""),   # 交掛牌這一拍才笑一下
         say("egret", "原帳在樓上。妳自己看。"),
         wait(1.0),
         _grab("rin", BADGE, BADGE_GRIP_RIN, time=0.9), wait(0.3),
         _let_go("egret", time=1.6, wait_for=False),
         wait(0.6),
         _prop_to(BADGE, BADGE_HELD, 1.1),
+        _face("egret", "hurt"),
         wait(1.4),
         # 拉回遠景：兩個人和地上的紅光，天窗的雨一直下
         cam(**SHOT_OPEN, t=4.5), wait(4.8),
