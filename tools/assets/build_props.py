@@ -60,7 +60,7 @@ def render(entries: list[dict]) -> bool:
         jobs.append(job)
     WORK.mkdir(parents=True, exist_ok=True)
     batch = WORK / "batch.json"
-    batch.write_text(json.dumps(jobs, indent=1), encoding="utf-8")
+    batch.write_text(json.dumps(jobs, indent=1), encoding="utf-8", newline="\n")
     result = subprocess.run([GODOT, "--path", str(ROOT), "res://tools/assets/render_model.tscn", "--",
                              f"--batch={batch}"], capture_output=True, text=True)
     print("\n".join(l for l in result.stdout.splitlines() if l.startswith("rendered") or "ERROR" in l))
@@ -158,7 +158,7 @@ def write_new_tres(path: Path, pid: str, new: dict, texture: str, size: tuple[fl
     if new.get("casts_shadow"):
         lines.append("casts_shadow = true")
     lines.append(f'category = &"{new.get("category", "street")}"')
-    path.write_text(text + "\n".join(lines) + "\n", encoding="utf-8")
+    path.write_text(text + "\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def make_aliases(cfg: dict) -> None:
@@ -243,7 +243,7 @@ def process(e: dict, defaults: dict) -> bool:
     if "light_offset" in anchor and old_w > 0 and old_h > 0:
         lx, ly = anchor["light_offset"]
         tres = set_field(tres, "light_offset", f"Vector2({fmt(lx * new_w / old_w)}, {fmt(ly * new_h / old_h)})")
-    tres_path.write_text(tres, encoding="utf-8")
+    tres_path.write_text(tres, encoding="utf-8", newline="\n")
     print(f"ok    {pid:16} {px[0]}x{px[1]}px  size {fmt(new_w)}x{fmt(new_h)}  glow={has_glow}  <- {e['model']}")
     return True
 
@@ -266,7 +266,7 @@ def main() -> int:
             print(f"FAIL  {e.get('id')}: {ex}", file=sys.stderr)
     if not args.only:
         make_aliases(cfg)
-    PIPELINE.write_text(json.dumps(cfg, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")  # remembers new anchors
+    PIPELINE.write_text(json.dumps(cfg, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")  # remembers new anchors
     return 1 if failed else 0
 
 
