@@ -146,3 +146,10 @@ func _test_dev_jump_list() -> void:
 	for entry in entries:
 		var level := load(str(entry["level"])) as LevelData
 		check(level != null, "minigame shortcut %s points to a level" % entry["id"])
+	# 頭目戰直達：每場都把玩家放到頭目前面（兩人在同一個畫面裡），看門狗要站在鏈子搆不到的地方。
+	for fight in BossJump.load_fights():
+		check(float(fight.get("approach_tiles", 0)) > 0.0, "boss shortcut %s places the player in front of the boss" % fight["id"])
+		if fight["id"] == "watchdog":
+			var pattern := BossPattern.load_for(&"watchdog")
+			check(float(fight["approach_tiles"]) * BossJump.TILE > pattern.leash_length + pattern.leash_front,
+					"the watchdog shortcut starts outside the chain's reach")
