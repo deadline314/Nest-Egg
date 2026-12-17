@@ -125,6 +125,12 @@ static func _check_level(suite: TestSuite) -> void:
 	for i in 40:
 		rain._update(FRAME)
 	suite.check(audio != null and audio.weight(&"window") == 0.0, "far from any window the glass sound is gone")
+	# 閃電淡出可能停在極小的殘光（停在哪裡看機器快慢）：離開區域時一樣要真的歸零。
+	WindowRain.set_level_flash(0.6)
+	WindowRain.set_level_flash(0.000001)
+	WindowRain.reset_level()
+	suite.check(WindowRain.level_flash() == 0.0 and float(shared.get_shader_parameter(&"flash")) == 0.0,
+			"leaving an area clears even a faint leftover lightning flash")
 	# 乾的區域：離開下雨的區域時窗上的雨與閃電歸零；乾的區域沒有雨，不會再寫進去。
 	await suite.end_level(level)
 	var left_rain := float(shared.get_shader_parameter(&"rain"))
