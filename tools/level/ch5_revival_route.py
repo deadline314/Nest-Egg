@@ -30,7 +30,7 @@ def configure():
     kit.RES[PEAR_GLYPH] = "res://data/npcs/ch5_pear.tres"
     kit.THEMES.update({
         "harbor_street": ("asphalt", ["shopfront", "shutter_block"], None, 0.12, "sky_storm",
-                          ["harbor_street", "pawnshop_front"]),
+                          ["harbor_street", "pawnshop_front", "anchor_phone_booth"]),
         # 同一間復原館（NE-462）：和第一、四章一樣的暖色木牆。
         "revival_lounge": ("facility_floor", ["facility_wall"], "lounge_wall", 0.0, "sky_storm",
                            ["revival_lounge"]),
@@ -57,6 +57,9 @@ def _street(ground):
     area.prop("harbor_street__steam_manhole", 28)
     area.prop("pawnshop_front__pawn_sign_street", 3, y=14, dx=8, support="wall")
     area.prop("harbor_street__restore_queue_sign", 48, dx=4)              # 排隊牌立在復原館門口
+    # 後巷口那面灰牆不只是一扇門：門上一盞壁燈照著門口與雨，牆的右緣一根落水管在流水。
+    area.prop("anchor_phone_booth__gutter_downpipe", 42, dx=8)
+    area.fixed_lamps({(40, 15): "bulkhead_wall"}, glow=0.5, energy=0.3)
     area.features = {"landmark": "復原服務的排隊牌立在復原館入口外。"}
     return area
 

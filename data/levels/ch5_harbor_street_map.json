@@ -16,7 +16,7 @@
       "#.................................................",
       "#.................................................",
       "#.................................................",
-      "#.................................................",
+      "#.......................................*.........",
       "#.................................................",
       "#.................................................",
       "#.................................................",
@@ -57,6 +57,8 @@
     {"id": "harbor_street__fish_cart", "x": 17, "ground": true},
     {"id": "harbor_street__steam_manhole", "x": 28, "ground": true},
     {"id": "pawnshop_front__pawn_sign_street", "x": 3, "y": 14, "dx": 8, "support": "wall"},
-    {"id": "harbor_street__restore_queue_sign", "x": 48, "dx": 4, "ground": true}
-  ]
+    {"id": "harbor_street__restore_queue_sign", "x": 48, "dx": 4, "ground": true},
+    {"id": "anchor_phone_booth__gutter_downpipe", "x": 42, "dx": 8, "ground": true}
+  ],
+  "lamp_fixtures": {"40,15": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 0.3}}
 }

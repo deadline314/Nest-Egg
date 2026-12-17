@@ -22,8 +22,8 @@ locked_text = "可付本期工錢，或從港區街道前往電話亭。"
 localized_locked_text = Dictionary[String, String]({"en": "Pay this wage or use Harbor Street to reach the booth.", "ja": "今回の賃金を払うか、港の通りから電話ボックスへ行く。"})
 prompt = "{interact} 進灰道"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Enter the service passage", "ja": "{interact} 灰道へ入る"})
-width = 30
-height = 63
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]

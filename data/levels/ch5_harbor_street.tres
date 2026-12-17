@@ -37,8 +37,8 @@ locked_text = "先回當舖談清楚那份要約。"
 localized_locked_text = Dictionary[String, String]({"en": "Settle the offer at the pawnshop first.", "ja": "先に質屋で申し出について話をつける。"})
 prompt = "{interact} 前往電話亭巷"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Go to Phone Booth Alley", "ja": "{interact} 電話ボックス横丁へ"})
-width = 30
-height = 63
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_3"]
