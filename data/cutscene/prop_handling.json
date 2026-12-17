@@ -74,6 +74,7 @@
 			"zheng_meal_slip": "document",
 			"clinic_review_slip": "document",
 			"copied_ledger": "document",
+			"offer_sheet": "document",
 			"rin_notebook": "document",
 			"hong_letter": "document",
 			"hong_envelope": "document",

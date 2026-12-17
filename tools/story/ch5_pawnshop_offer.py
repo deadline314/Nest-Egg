@@ -3,6 +3,7 @@
 from ch1_closure import Binding, Option, Quest, QuestStep, all_of, any_of, flag, item, negate, say, set_flag
 from build_ch1_story import wait
 from ch5_offer_layout import CLAUSE_READ, PAPERS, YE
+import ch5_offer_counter
 
 DECLINED = "ch5_ye_offer_declined"
 ASKED = "ch5_ye_ahan_asked"
@@ -19,6 +20,12 @@ OFFER_LINES = (
 REFUSAL = Option("refuse", "拒絕簽下保密要約", REFUSE, "拒簽後仍由凜保管手上的紀錄。")
 QUESTION = Option("ask_ahan", "問她手背上的名字", ASK, "問葉這個名字對她的意義。")
 LEAVE = Option("leave", "先離開", None, "可以回櫃台再談。")
+DECLINE_LINES = (
+    ("rin", "把表收回去。我會自己決定帳本拿去做什麼。"),
+    ("ye", "我記住妳的答覆了。桌上的文件妳可以再看。"),
+)
+# CH5-3 同一個數字（ST-71）：要約與拒簽在當舖櫃台的舞台上演（tools/story/ch5_offer_counter.py），台詞與選項不變
+OFFER_STEPS = ch5_offer_counter.offer_steps(say, OFFER_LINES)
 
 
 def _negotiation(source, dispatch):
@@ -30,15 +37,12 @@ def _negotiation(source, dispatch):
 
     dispatch[YE] = ["ch5_t_ye_offer_with_ahan", "ch5_t_ye_offer",
                     "ch5_t_ye_revisit_with_ahan", "ch5_t_ye_revisit"]
-    source.add("ch5_t_ye_offer_with_ahan", "5.09", OFFER_LINES,
+    source.add("ch5_t_ye_offer_with_ahan", "5.09", steps=OFFER_STEPS,
                when=all_of(pending, can_ask), options=(REFUSAL, QUESTION, LEAVE),
                cancel_choice_on_back=True)
-    source.add("ch5_t_ye_offer", "5.09", OFFER_LINES,
+    source.add("ch5_t_ye_offer", "5.09", steps=OFFER_STEPS,
                when=pending, options=(REFUSAL, LEAVE), cancel_choice_on_back=True)
-    source.add(REFUSE, "5.09", (
-        ("rin", "把表收回去。我會自己決定帳本拿去做什麼。"),
-        ("ye", "我記住妳的答覆了。桌上的文件妳可以再看。"),
-    ), when=pending, mode="animated", cancel_on_skip=True, completion=(set_flag(DECLINED),))
+    source.add(REFUSE, "5.09", steps=ch5_offer_counter.decline_steps(say, DECLINE_LINES), when=pending, mode="animated", cancel_on_skip=True, completion=(set_flag(DECLINED),))
     source.add("ch5_t_ye_revisit_with_ahan", "5.09", (
         ("ye", "我已經聽過妳的答覆。妳還想問別的嗎？"),
     ), when=all_of(closed, can_ask), options=(QUESTION, LEAVE), cancel_choice_on_back=True)

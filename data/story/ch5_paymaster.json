@@ -4880,11 +4880,103 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "scene",
+     "id": "ch5_offer_counter",
+     "pos": [
+      320.0,
+      291.5
+     ],
+     "zoom": 0.88,
+     "fade": 1.2,
+     "props": {
+      "offer_sheet": {
+       "pos": [
+        305.0,
+        204.0
+       ]
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "ye",
+     "kind": "ye",
+     "pos": [
+      250.0,
+      348
+     ],
+     "facing": 1,
+     "scale": 3.6,
+     "weapon": "",
+     "layer": 2,
+     "hands_still": true
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      400.0,
+      348
+     ],
+     "facing": -1,
+     "scale": 3.4,
+     "weapon": "",
+     "layer": 2,
+     "hands_still": true
+    },
+    {
      "do": "say",
      "speaker": "ye",
      "text": "我給妳 480,000 信用點。妳照常工作，這件事留在我們之間。",
      "ja": "48万クレジットを渡すわ。仕事はいつもどおり。この件は内々に。",
      "en": "I'll offer you 480,000 credits. Keep working as usual, and keep this between us."
+    },
+    {
+     "do": "scene",
+     "id": "ch5_offer_counter",
+     "pos": [
+      388.0,
+      184.0
+     ],
+     "zoom": 1.8,
+     "fade": 0.0,
+     "props": {
+      "offer_sheet": {
+       "pos": [
+        305.0,
+        204.0
+       ]
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "ye",
+     "kind": "ye",
+     "pos": [
+      250.0,
+      348
+     ],
+     "facing": 1,
+     "scale": 3.6,
+     "weapon": "",
+     "layer": 2,
+     "hands_still": true
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      400.0,
+      348
+     ],
+     "facing": -1,
+     "scale": 3.4,
+     "weapon": "",
+     "layer": 2,
+     "hands_still": true
     },
     {
      "do": "say",
@@ -4894,11 +4986,67 @@
      "en": "That's the price of a Far Shore flat. You're paying me to stop asking questions."
     },
     {
+     "do": "scene",
+     "id": "ch5_offer_counter",
+     "pos": [
+      262.0,
+      184.0
+     ],
+     "zoom": 1.8,
+     "fade": 0.0,
+     "props": {
+      "offer_sheet": {
+       "pos": [
+        305.0,
+        204.0
+       ]
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "ye",
+     "kind": "ye",
+     "pos": [
+      250.0,
+      348
+     ],
+     "facing": 1,
+     "scale": 3.6,
+     "weapon": "",
+     "layer": 2,
+     "hands_still": true
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      400.0,
+      348
+     ],
+     "facing": -1,
+     "scale": 3.4,
+     "weapon": "",
+     "layer": 2,
+     "hands_still": true
+    },
+    {
      "do": "say",
      "speaker": "ye",
      "text": "妳是我們最好的樣本。文件在桌上，簽了字今天就能領錢。",
      "ja": "あなたは最高のサンプルよ。書類は机の上。署名すれば今日中に受け取れる。",
      "en": "You're our best sample. The forms are on the desk. Sign them and you can collect the money today."
+    },
+    {
+     "do": "scene",
+     "id": "ch5_offer_insert",
+     "pos": [
+      320.0,
+      198.0
+     ],
+     "zoom": 1.35,
+     "fade": 0.5
     },
     {
      "do": "choice",
@@ -4940,7 +5088,7 @@
      "en": "You're our best sample. The forms are on the desk. Sign them and you can collect the money today."
     }
    ],
-   "overlay": true,
+   "pose_policy": "supported",
    "when": {
     "all": [
      {
@@ -4989,11 +5137,103 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "scene",
+     "id": "ch5_offer_counter",
+     "pos": [
+      320.0,
+      291.5
+     ],
+     "zoom": 0.88,
+     "fade": 1.2,
+     "props": {
+      "offer_sheet": {
+       "pos": [
+        305.0,
+        204.0
+       ]
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "ye",
+     "kind": "ye",
+     "pos": [
+      250.0,
+      348
+     ],
+     "facing": 1,
+     "scale": 3.6,
+     "weapon": "",
+     "layer": 2,
+     "hands_still": true
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      400.0,
+      348
+     ],
+     "facing": -1,
+     "scale": 3.4,
+     "weapon": "",
+     "layer": 2,
+     "hands_still": true
+    },
+    {
      "do": "say",
      "speaker": "ye",
      "text": "我給妳 480,000 信用點。妳照常工作，這件事留在我們之間。",
      "ja": "48万クレジットを渡すわ。仕事はいつもどおり。この件は内々に。",
      "en": "I'll offer you 480,000 credits. Keep working as usual, and keep this between us."
+    },
+    {
+     "do": "scene",
+     "id": "ch5_offer_counter",
+     "pos": [
+      388.0,
+      184.0
+     ],
+     "zoom": 1.8,
+     "fade": 0.0,
+     "props": {
+      "offer_sheet": {
+       "pos": [
+        305.0,
+        204.0
+       ]
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "ye",
+     "kind": "ye",
+     "pos": [
+      250.0,
+      348
+     ],
+     "facing": 1,
+     "scale": 3.6,
+     "weapon": "",
+     "layer": 2,
+     "hands_still": true
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      400.0,
+      348
+     ],
+     "facing": -1,
+     "scale": 3.4,
+     "weapon": "",
+     "layer": 2,
+     "hands_still": true
     },
     {
      "do": "say",
@@ -5003,11 +5243,67 @@
      "en": "That's the price of a Far Shore flat. You're paying me to stop asking questions."
     },
     {
+     "do": "scene",
+     "id": "ch5_offer_counter",
+     "pos": [
+      262.0,
+      184.0
+     ],
+     "zoom": 1.8,
+     "fade": 0.0,
+     "props": {
+      "offer_sheet": {
+       "pos": [
+        305.0,
+        204.0
+       ]
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "ye",
+     "kind": "ye",
+     "pos": [
+      250.0,
+      348
+     ],
+     "facing": 1,
+     "scale": 3.6,
+     "weapon": "",
+     "layer": 2,
+     "hands_still": true
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      400.0,
+      348
+     ],
+     "facing": -1,
+     "scale": 3.4,
+     "weapon": "",
+     "layer": 2,
+     "hands_still": true
+    },
+    {
      "do": "say",
      "speaker": "ye",
      "text": "妳是我們最好的樣本。文件在桌上，簽了字今天就能領錢。",
      "ja": "あなたは最高のサンプルよ。書類は机の上。署名すれば今日中に受け取れる。",
      "en": "You're our best sample. The forms are on the desk. Sign them and you can collect the money today."
+    },
+    {
+     "do": "scene",
+     "id": "ch5_offer_insert",
+     "pos": [
+      320.0,
+      198.0
+     ],
+     "zoom": 1.35,
+     "fade": 0.5
     },
     {
      "do": "choice",
@@ -5039,7 +5335,7 @@
      "en": "You're our best sample. The forms are on the desk. Sign them and you can collect the money today."
     }
    ],
-   "overlay": true,
+   "pose_policy": "supported",
    "when": {
     "all": [
      {
@@ -5059,6 +5355,165 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "scene",
+     "id": "ch5_offer_counter",
+     "pos": [
+      320.0,
+      291.5
+     ],
+     "zoom": 0.88,
+     "fade": 0.4,
+     "props": {
+      "offer_sheet": {
+       "pos": [
+        305.0,
+        204.0
+       ]
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "ye",
+     "kind": "ye",
+     "pos": [
+      250.0,
+      348
+     ],
+     "facing": 1,
+     "scale": 3.6,
+     "weapon": "",
+     "layer": 2,
+     "hands_still": true
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      400.0,
+      348
+     ],
+     "facing": -1,
+     "scale": 3.4,
+     "weapon": "",
+     "layer": 2,
+     "hands_still": true
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "camera",
+     "pos": [
+      296.0,
+      196.4
+     ],
+     "zoom": 2.2,
+     "time": 0.0
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      324.0,
+      348
+     ],
+     "time": 0.7,
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      48.0,
+      60.0
+     ],
+     "time": 0.4,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      73,
+      40
+     ],
+     "space": "prop",
+     "prop": "offer_sheet"
+    },
+    {
+     "do": "prop_hold",
+     "id": "offer_sheet",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      48.0,
+      60.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "sfx",
+     "id": "felt_slide",
+     "volume": -18.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      284.0,
+      198.96
+     ],
+     "time": 0.8,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "prop_release",
+     "id": "offer_sheet"
+    },
+    {
+     "do": "prop_move",
+     "id": "offer_sheet",
+     "to": [
+      284.0,
+      204.0
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.35,
+     "wait": true
+    },
+    {
+     "do": "camera",
+     "pos": [
+      388.0,
+      184.0
+     ],
+     "zoom": 1.8,
+     "time": 0.0
+    },
+    {
      "do": "say",
      "speaker": "rin",
      "text": "把表收回去。我會自己決定帳本拿去做什麼。",
@@ -5066,14 +5521,143 @@
      "en": "Take back the forms. I'll decide what to do with the ledger."
     },
     {
+     "do": "camera",
+     "pos": [
+      296.0,
+      196.4
+     ],
+     "zoom": 2.2,
+     "time": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "reach",
+     "id": "ye",
+     "hand": "front",
+     "to": [
+      48.0,
+      60.0
+     ],
+     "time": 0.4,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      64,
+      39
+     ],
+     "space": "prop",
+     "prop": "offer_sheet"
+    },
+    {
+     "do": "prop_hold",
+     "id": "offer_sheet",
+     "actor": "ye",
+     "hand": "front",
+     "point": [
+      48.0,
+      60.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "sfx",
+     "id": "felt_slide",
+     "volume": -20.0
+    },
+    {
+     "do": "reach",
+     "id": "ye",
+     "hand": "front",
+     "to": [
+      305.0,
+      198.96
+     ],
+     "time": 0.9,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      64,
+      39
+     ]
+    },
+    {
+     "do": "prop_release",
+     "id": "offer_sheet"
+    },
+    {
+     "do": "prop_move",
+     "id": "offer_sheet",
+     "to": [
+      305.0,
+      204.0
+     ],
+     "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "ye",
+     "hand": "front",
+     "release": true,
+     "time": 0.35,
+     "wait": true
+    },
+    {
+     "do": "camera",
+     "pos": [
+      262.0,
+      184.0
+     ],
+     "zoom": 1.8,
+     "time": 0.0
+    },
+    {
      "do": "say",
      "speaker": "ye",
      "text": "我記住妳的答覆了。桌上的文件妳可以再看。",
      "ja": "返事は覚えておくわ。机の書類はまた見てもいい。",
      "en": "I've heard your answer. You can still read the papers on the desk."
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      420.0,
+      348
+     ],
+     "time": 1.4
+    },
+    {
+     "do": "camera",
+     "pos": [
+      296.0,
+      196.4
+     ],
+     "zoom": 2.2,
+     "time": 2.6
+    },
+    {
+     "do": "wait",
+     "time": 2.8
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 1.2
     }
    ],
-   "overlay": true,
+   "pose_policy": "supported",
    "when": {
     "all": [
      {
