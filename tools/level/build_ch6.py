@@ -158,6 +158,12 @@ def overpass():
     # 這一區沒有光影區段（NE-462）：燈具與燈色寫明、發光壓低（原本燈色輪到青與洋紅，燈具一片全白）。
     room.fixed_lamps({(31, 14): "bulkhead_wall", (38, 18): "bulkhead_wall"}, glow=0.45, color="#e9e1d2")
     room.fixed_lamps({(57, 13): "street_head"}, glow=0.4, color="#ffc27a")
+    # 混合版（BG-124）：這是高架上的維修道，橋面旁不會有站在橋面上的街屋；露天那段改成橋下遠處的店面與鐵捲門街屋，
+    # 露出上面三層，上面照舊是暴雨的天空。橋面底下那段是橋墩的混凝土牆，看不到樓。往前庭的門開在廣播站自己的設施外牆上（不動）。
+    room.buildings = [(0, "across_shopfront", "00", ["01", "20", "02"], "00"),
+                      (8, "across_shutter_block", "00", ["30", "12", "00"], "00"),
+                      (16, "across_shopfront", "00000000", ["01020100", "20102010"], "00000000"),
+                      (48, "facility_wall", "01010", ["20120"], "00000")]
     # 地面剖面（NE-462）：鋼板地面上緣和本體一樣亮，路燈下的地面邊緣對比 0.75（門檻 1.00）；和第一章屋頂一樣畫鋼構的剖面。
     room.map_extra = getattr(room, 'map_extra', {})
     room.map_extra["ground_section"] = {"style": "steel", "start": 14, "min_level": 0.16, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5, "lip_shadow": 0.7}
