@@ -12,6 +12,7 @@ from build_ch4 import CHAPTER, POINTS  # noqa: E402
 import ch4_roof_story  # noqa: E402
 from ch4_office_evidence import add_office_evidence  # noqa: E402
 from ch4_pawnshop_return import add_pawnshop_return  # noqa: E402
+import ch4_counter_note  # noqa: E402
 import ch4_ledger_page  # noqa: E402
 import ch4_rail_handoff  # noqa: E402
 from ch4_factory_recording import add_factory_recording  # noqa: E402
@@ -92,10 +93,11 @@ def _opening(source, dispatch):
 def _living(source, dispatch):
     """ST-63：當舖、病房外櫃檯與復原館之間可以看、可以讀、可以不理的東西。不寫旗標、不給物品。"""
     dispatch["counter_note"] = ["ch4_t_counter_note"]
-    source.add("ch4_t_counter_note", "01", (
-        ("label", "櫃台上壓著一張便條，是老 K 的字：「今天下雨，帶傘了嗎？」"),
-        ("label", "同一張紙的下面，又寫了一次同樣的話，字比較歪。"),
-    ), mode="animated")
+    note_lines = ("櫃台上壓著一張便條，是老 K 的字：「今天下雨，帶傘了嗎？」",
+                  "同一張紙的下面，又寫了一次同樣的話，字比較歪。")
+    source.add("ch4_t_counter_note", "01", tuple(("label", line) for line in note_lines), mode="animated")
+    # CH4-1 留言條（ST-70）：一進當舖的開場，同兩句便條加上鷺的來電；回訪時櫃台上的便條照舊可以再讀
+    source.add("ch4_t_note_open", "01", steps=ch4_counter_note.note_steps(note_lines), mode="animated", silence_music=True)
     dispatch["shift_nurse"] = ["ch4_t_nurse_first", "ch4_t_nurse_signed"]
     source.add("ch4_t_nurse_first", "02", (
         ("shift_nurse", "上週日貨梯泡水，我差點趕不上交班。今天總算準時了。"),
@@ -396,7 +398,7 @@ def main():
     spec = build_spec()
     write_documents(spec.source, CHAPTER, ROOT / "data/story_items", 400)
     missing = write_chapter(spec, ROOT / f"data/story/{CHAPTER}.json")
-    for stage in (ch4_rail_handoff.STAGE, ch4_ledger_page.OFFICE, ch4_ledger_page.INSERT):
+    for stage in (ch4_counter_note.STAGE, ch4_rail_handoff.STAGE, ch4_ledger_page.OFFICE, ch4_ledger_page.INSERT):
         write_stage(stage)
     return int(bool(missing))
 

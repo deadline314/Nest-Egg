@@ -224,7 +224,7 @@ def _configure():
     })
     kit.ENEMY_NAMES.update({"b": "切割者", "d": "探照無人機", "Щ": "重裝機槍手", "Ф": "狙擊手", "Ѫ": "鎮暴員", "Ѧ": "擲彈兵"})
     kit.THEMES = THEMES
-    kit.STORY = {}
+    kit.STORY = {"pawnshop": {"intro": "ch4_t_note_open"}}   # CH4-1 留言條（ST-70）
     kit.placement_id = lambda ident: "ch1_pawnshop" if ident == "pawnshop" else f"ch4_{ident}"
 
 

@@ -1134,6 +1134,40 @@
     }
    ],
    "note": "舊廠工作廊，雨天、沒開燈：主光是左上破天窗漏進來的冷灰雨光；終端螢幕與掌墊的青光照在兩人手上，無法復原時換成紅光（light_states）。"
+  },
+  "ch4_counter_note": {
+   "ambient": "#a3a29c",
+   "source": {
+    "pos": [
+     700,
+     180
+    ],
+    "color": "#dfe6ee",
+    "what": "右邊玻璃門透進來的雨天早上天光"
+   },
+   "lights": [
+    {
+     "pos": [
+      700,
+      180
+     ],
+     "color": "#dfe6ee",
+     "radius": 520,
+     "energy": 0.42,
+     "role": "key"
+    },
+    {
+     "pos": [
+      283,
+      76
+     ],
+     "color": "#ffb46a",
+     "radius": 300,
+     "energy": 0.2,
+     "role": "practical"
+    }
+   ],
+   "note": "第四章星期日早上（ST-70 CH4-1）：同第二章那天早上的櫃台，窗外下雨的天光。"
   }
  }
 }

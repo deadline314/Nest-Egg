@@ -781,6 +781,299 @@
    ],
    "overlay": true
   },
+  "ch4_t_note_open": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
+     "do": "scene",
+     "id": "ch4_counter_note",
+     "pos": [
+      300.0,
+      291.5
+     ],
+     "zoom": 0.88,
+     "fade": 0.0
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "counter",
+     "time": 0.0
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      600.0,
+      348
+     ],
+     "facing": 1,
+     "scale": 3.5,
+     "weapon": "",
+     "layer": 2,
+     "hands_still": true
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 1.4
+    },
+    {
+     "do": "wait",
+     "time": 1.6
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      332.0,
+      348
+     ],
+     "time": 2.4,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      316.0,
+      214.0
+     ],
+     "time": 0.6,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      74.0,
+      60.0
+     ],
+     "time": 0.2,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ],
+     "space": "prop",
+     "prop": "counter_note"
+    },
+    {
+     "do": "prop_move",
+     "id": "counter_note",
+     "to": [
+      318.0,
+      196.0
+     ],
+     "time": 0.7,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "first",
+     "time": 0.6
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "櫃台上壓著一張便條，是老 K 的字：「今天下雨，帶傘了嗎？」",
+     "ja": "カウンターにメモが挟んである。老Kの字だ。「今日は雨。傘は持ったか？」",
+     "en": "A note is pinned under something on the counter, in Old K's handwriting: \"Rain today. Got your umbrella?\""
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "full",
+     "time": 0.9
+    },
+    {
+     "do": "wait",
+     "time": 1.2
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "同一張紙的下面，又寫了一次同樣的話，字比較歪。",
+     "ja": "同じ紙の下のほうに、同じ言葉がもう一度書いてある。字は少し傾いている。",
+     "en": "Further down the same sheet, the same words are written again, the letters more crooked."
+    },
+    {
+     "do": "wait",
+     "time": 1.4
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "counter",
+     "time": 0.6
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "sfx",
+     "id": "foley_paper",
+     "volume": -12
+    },
+    {
+     "do": "prop_move",
+     "id": "counter_note",
+     "to": [
+      294.0,
+      196.0
+     ],
+     "time": 0.6,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.2
+    },
+    {
+     "do": "prop_move",
+     "id": "counter_note",
+     "to": [
+      294.0,
+      204.0
+     ],
+     "time": 0.4,
+     "wait": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "counter_note",
+     "visible": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.4,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "sfx",
+     "id": "phone_ring",
+     "volume": -16
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      346.0,
+      162.0
+     ],
+     "time": 0.5,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.2
+    },
+    {
+     "do": "say",
+     "speaker": "egret",
+     "text": "今天週日。病房外櫃檯見。",
+     "ja": "今日は日曜。病棟の外の受付で会おう。",
+     "en": "It's Sunday. Meet me at the desk outside the ward."
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.5,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
+    },
+    {
+     "do": "wait",
+     "time": 2.2
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 1.2
+    }
+   ],
+   "pose_policy": "supported",
+   "silence_music": true
+  },
   "ch4_t_nurse_first": {
    "mode": "animated",
    "steps": [
