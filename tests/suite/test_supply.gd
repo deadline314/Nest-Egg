@@ -337,7 +337,7 @@ func _test_cyber_page_and_checkpoint() -> void:
 	var entries := page._build_entries()
 	check(entries.size() == Progression.ability_catalog().size(), "the page lists every ability")
 	check(not entries[0].action_enabled and entries[0].subtitle.contains("未解鎖"), "locked abilities show the price and a disabled action")
-	check(entries[0].detail_stats.size() == 3 and entries[0].detail_stats[0].contains("耗電"), "details show cost and cooldown")
+	check(entries[0].detail_stats.size() == 2 and entries[0].detail_stats[0].contains("耗電"), "details show cost and cooldown")
 	check(not page._activate_entry(0) and warnings[0] == 1, "unlocking without credits is refused with a warning")
 	Progression.add_credits(1000)
 	check(page._activate_entry(0), "unlocking from the page succeeds")

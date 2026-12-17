@@ -54,7 +54,6 @@ func _entry_for(ability: CyberAbilityData) -> InventoryEntry:
 	entry.detail_stats = PackedStringArray([
 		Labels.get_text(&"cyber_power") % roundi(ability.charge_cost),
 		Labels.get_text(&"cyber_cooldown") % ability.cooldown,
-		Labels.get_text(&"cyber_balance") % Progression.credits,
 	])
 	entry.detail_body = ability.description_for(Story.language)
 	entry.hint = entry.detail_body

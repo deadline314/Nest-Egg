@@ -50,8 +50,9 @@ static func run(suite: TestSuite) -> void:
 		suite.check(before == var_to_bytes([Progression.snapshot(), level.player.consumables.snapshot(), page._selected]), "reading details does not pawn, redeem, spend or change the selected item")
 		page.refresh()
 		await suite.frames(4)
-		var hint := detail.get("_scroll_hint") as Label
-		suite.check(hint != null and hint.is_visible_in_tree(), "refreshing an overflowing entry retains its current reading guidance")
+		# 說明超出面板時，「捲動說明」在畫面底部的按鍵列（和其他按鍵提示同一列）。
+		suite.check(detail.scroll_legend() != "" and shop._legend_label.text.contains(InputBindings.format(detail.scroll_legend())),
+				"refreshing an overflowing entry retains its scroll hint in the key row")
 		var reader := preload("res://ui/inventory/document_reader.gd").new()
 		page.add_child(reader)
 		var document := StoryItems.find(&"ch3_report_p17")

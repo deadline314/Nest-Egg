@@ -293,8 +293,11 @@ func _legend_template() -> String:
 
 
 func _refresh_legend() -> void:
-	if _is_open:
-		_legend_label.template = _legend_template()
+	if not _is_open:
+		return
+	# 目前分頁可以多加一項（例如說明超出面板時的「捲動說明」）。
+	var extra := _pages[_current].legend_extra() if _current >= 0 and _current < _pages.size() else ""
+	_legend_label.template = _legend_template() + ("　" + extra if not extra.is_empty() else "")
 
 
 ## 這個畫面是否由背包鍵開啟（補給點之類由場景物件開啟的畫面覆寫成 false）。
@@ -320,6 +323,7 @@ func _create_pages() -> void:
 		page.bind(_context)
 		page.set_anchors_preset(Control.PRESET_FULL_RECT)
 		page.hint_changed.connect(_on_page_hint.bind(i))
+		page.legend_changed.connect(_refresh_legend)
 		page.visible = false
 		_page_host.add_child(page)
 		_pages.append(page)
@@ -376,6 +380,7 @@ func _refresh_tab_labels() -> void:
 
 func _show_page(index: int, animate: bool) -> void:
 	var page := _pages[index]
+	_refresh_legend.call_deferred()  # 換頁後這一頁的額外按鍵項目跟著換
 	for other in _pages:
 		other.visible = other == page
 	# 自帶角色圖的分頁（角色狀態）用整個寬度，右側欄收起，避免同時出現兩個凜。

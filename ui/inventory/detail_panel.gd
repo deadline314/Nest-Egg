@@ -8,6 +8,8 @@ extends MarginContainer
 
 signal action_pressed
 signal action_hovered(hint: String)
+## 說明是否超出面板（要不要提示可以捲動）改變了。
+signal scroll_needed_changed
 
 const POP_FROM := 0.9
 const POP_TIME := 0.16
@@ -28,7 +30,7 @@ var _empty: Label
 var _content: VBoxContainer
 var _layout: VBoxContainer
 var _scroll: ScrollContainer
-var _scroll_hint: Label
+var _scroll_needed := false
 var _action: Button
 var _tween: Tween
 var _action_hint := ""
@@ -104,9 +106,6 @@ func _ready() -> void:
 	_body.custom_minimum_size = Vector2(BODY_MIN_WIDTH, 0)
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(_body)
-	_scroll_hint = UiKit.caption("", Palette.UI_MUTED)
-	_scroll_hint.hide()
-	_layout.add_child(_scroll_hint)
 
 	_action = UiKit.button("", _on_action, "")
 	_action.custom_minimum_size = Vector2(150, 0)
@@ -114,9 +113,8 @@ func _ready() -> void:
 	_action.focus_mode = Control.FOCUS_NONE
 	_action.mouse_entered.connect(func() -> void: action_hovered.emit(_action_hint))
 	_layout.add_child(_action)
-	ScrollCue.attach(_scroll).overflow_changed.connect(func(below: bool, above: bool) -> void: _scroll_hint.visible = below or above)
-	InputBindings.bindings_changed.connect(_refresh_scroll_hint)
-	_refresh_scroll_hint()
+	# 說明超出面板時，「捲動說明」加進畫面底部的按鍵列（不在面板裡另占一列）。
+	ScrollCue.attach(_scroll).overflow_changed.connect(_on_overflow_changed)
 
 	_empty = UiKit.label("", 11, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_CENTER)
 	_empty.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -178,6 +176,7 @@ func show_entry(entry: InventoryEntry, empty_text := "", animate := true) -> voi
 ## 更新標籤，同時保留選取項目的詳情、捲動位置及焦點。
 func set_tag(text: String) -> void:
 	_tag.text = text
+	_tag.visible = not text.is_empty()  # 沒有種類（例如劇情道具頁的一般道具）就不留空白列
 
 
 func _pop_in() -> void:
@@ -195,9 +194,19 @@ func _pop_in() -> void:
 	_tween.tween_property(_layout, "modulate:a", 1.0, POP_TIME)
 
 
-func _refresh_scroll_hint() -> void:
-	var keys := InputBindings.format("{aim_up}/{aim_down}") if InputBindings.using_gamepad else "PgUp/PgDn"
-	_scroll_hint.text = ("%s 詳細" if Story.language == "ja" else "%s Details" if Story.language == "en" else "%s 詳情") % keys
+func _on_overflow_changed(below: bool, above: bool) -> void:
+	if _scroll_needed == (below or above):
+		return
+	_scroll_needed = below or above
+	scroll_needed_changed.emit()
+
+
+## 說明超出面板時底部按鍵列要加的一項；放得下時是空字串。
+func scroll_legend() -> String:
+	if not _scroll_needed:
+		return ""
+	var keys := "{aim_up}/{aim_down}" if InputBindings.using_gamepad else "PgUp/PgDn"
+	return ("%s 説明をスクロール" if Story.language == "ja" else "%s Scroll details" if Story.language == "en" else "%s 捲動說明") % keys
 
 
 func _unhandled_input(event: InputEvent) -> void:

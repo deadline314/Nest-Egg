@@ -672,7 +672,7 @@ func _test_upgrades_page() -> void:
 	check(mag_index >= 0, "rifle magazine upgrade is listed")
 	var entry := entries[mag_index]
 	check(entry.subtitle.begins_with("¥") and not entry.action_enabled, "unaffordable upgrade shows its price and a disabled action")
-	check(entry.detail_stats.size() >= 2 and entry.detail_stats[1].contains("→"), "upgrade preview shows before and after: %s" % [entry.detail_stats])
+	check(not entry.detail_stats.is_empty() and entry.detail_stats[0].contains("→"), "upgrade preview shows before and after: %s" % [entry.detail_stats])
 	check(not entry.action_hint.is_empty() and not entry.hint.is_empty(), "upgrade has hints")
 	# 錢不夠：被拒絕並提示。
 	check(not page._activate_entry(mag_index) and warnings[0] == 1 and Progression.credits == 0, "insufficient funds are refused with a warning")
@@ -687,10 +687,10 @@ func _test_upgrades_page() -> void:
 	check(page.tab_tooltip().contains("¥"), "tab tooltip shows the credits")
 	var cushion := Progression.find_arm_shield_part(&"cushion_pad")
 	var before := page._arm_preview(cushion, false)
-	check(before[2] == "破盾硬直　0.60\u00a0秒 → 0.42\u00a0秒", "break-stun comparison keeps each duration and unit together")
+	check(before[1] == "破盾硬直　0.60\u00a0秒 → 0.42\u00a0秒", "break-stun comparison keeps each duration and unit together")
 	check(Progression.buy_arm_shield_part(cushion), "the same budget can install the cushion")
 	var installed := page._arm_preview(cushion, true)
-	check(installed[2] == "破盾硬直　0.42\u00a0秒", "installed cushion shows the actual duration with its unit")
+	check(installed[1] == "破盾硬直　0.42\u00a0秒", "installed cushion shows the actual duration with its unit")
 	page.free()
 	await end_level(level)
 

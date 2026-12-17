@@ -85,6 +85,8 @@ const COPY := {
 	"display": ["顯示", "表示", "Display"],
 	"reset": ["恢復預設", "初期設定に戻す", "Reset defaults"],
 	"reset_hint": ["只重設目前分頁", "表示中の項目だけを初期設定に戻します。", "Reset the current tab only."],
+	"reset_confirm": ["確定恢復預設？", "初期設定に戻す？", "Reset this tab?"],
+	"reset_ask": ["再按一次，這一頁調過的值會改回預設。", "もう一度押すと、このページの調整が初期設定に戻ります。", "Press again to replace this tab's changes with defaults."],
 	"controls": ["{inventory_prev_tab}/{inventory_next_tab} 分頁　{ui_cancel} 返回", "{inventory_prev_tab}/{inventory_next_tab} タブ　{ui_cancel} 戻る",
 		"{inventory_prev_tab}/{inventory_next_tab} Tabs   {ui_cancel} Back"],
 	"saved": ["設定自動儲存。劇情語言於下次啟動套用。", "設定は自動保存です。言語は再起動後に反映されます。", "Changes save automatically. Restart to apply the language."],
@@ -131,6 +133,9 @@ var _tabs: TabContainer
 var _shown_tab := 0
 var _status: Label
 var _legend: KeyLegend
+var _reset_button: Button
+## 恢復預設要按兩次：第一次只把按鈕換成問句，焦點或游標離開、換分頁就取消。
+var _reset_armed := false
 var _sliders: Dictionary[StringName, HSlider] = {}
 var _slider_values: Dictionary[StringName, Label] = {}
 var _fullscreen: CheckButton
@@ -205,6 +210,7 @@ func _ready() -> void:
 	_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_tabs.tab_changed.connect(func(tab: int) -> void:
 		_cancel_capture()
+		_disarm_reset()
 		UiCue.fire(&"ui_tab", self)
 		# 新分頁從移動的方向短距離滑入（往右翻＝從右邊進來）。
 		var direction := 1.0 if tab > _shown_tab else -1.0
@@ -227,7 +233,10 @@ func _ready() -> void:
 	var buttons := HBoxContainer.new()
 	buttons.add_theme_constant_override(&"separation", 8)
 	layout.add_child(buttons)
-	buttons.add_child(UiKit.button(_text("reset"), _reset_current_tab, _text("reset_hint")))
+	_reset_button = UiKit.button(_text("reset"), _on_reset_pressed, _text("reset_hint"))
+	_reset_button.focus_exited.connect(_disarm_reset)
+	_reset_button.mouse_exited.connect(_disarm_reset)
+	buttons.add_child(_reset_button)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -908,6 +917,25 @@ func _finish_capture(swapped: StringName) -> void:
 
 
 # ---------------------------------------------------------------------------
+
+func _on_reset_pressed() -> void:
+	if not _reset_armed:
+		_reset_armed = true
+		_reset_button.text = _text("reset_confirm")
+		_reset_button.add_theme_color_override(&"font_color", Palette.WARNING)
+		_set_status(_text("reset_ask"), Palette.WARNING)
+		return
+	_disarm_reset()
+	_reset_current_tab()
+
+
+func _disarm_reset() -> void:
+	if not _reset_armed or _reset_button == null:
+		return
+	_reset_armed = false
+	_reset_button.text = _text("reset")
+	_reset_button.remove_theme_color_override(&"font_color")
+
 
 func _reset_current_tab() -> void:
 	_cancel_capture()

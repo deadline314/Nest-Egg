@@ -733,7 +733,7 @@ func _test_growth_contract() -> void:
 		var offer := page._entry_for(weapon, upgrade)
 		var base_sequence := set.combo()
 		var extended := set.combo(true)
-		check(offer.detail_stats.size() == 4 and offer.detail_stats[1].ends_with(
+		check(offer.detail_stats.size() == 3 and offer.detail_stats[0].ends_with(
 			"%d → %d" % [base_sequence.size(), extended.size()]), "%s upgrade previews the real extra move" % id)
 		var before := Progression.credits
 		check(Progression.buy_upgrade(weapon, upgrade) and Progression.credits == before - upgrade.cost, "%s purchase pays the exact catalog price" % id)
@@ -741,10 +741,10 @@ func _test_growth_contract() -> void:
 		var tuned := Progression.tuned(weapon)
 		check(tuned.fire_interval == weapon.fire_interval and tuned.magazine_size == weapon.magazine_size, "%s unlock is not a passive damage/charge buff" % id)
 		var entry := page._entry_for(tuned, upgrade)
-		check(entry.detail_stats.size() == 4
-			and entry.detail_stats[1].ends_with(str(extended.size()))
-			and entry.detail_stats[2].ends_with("%.1f" % set.damage_per_second(extended))
-			and entry.detail_stats[3].ends_with(str(roundi(set.max_range(extended))))
+		check(entry.detail_stats.size() == 3
+			and entry.detail_stats[0].ends_with(str(extended.size()))
+			and entry.detail_stats[1].ends_with("%.1f" % set.damage_per_second(extended))
+			and entry.detail_stats[2].ends_with(str(roundi(set.max_range(extended))))
 			and not " ".join(entry.detail_stats).contains("→"),
 			"%s installed technique previews the same stats as the expanded playable chain" % id)
 		page.free() # 型錄描述檢查不留下未進 tree 的 UI 節點。
