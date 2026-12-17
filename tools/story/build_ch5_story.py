@@ -120,7 +120,7 @@ def build_spec():
         "老 K 到樓下查滲水。四件舊物都在原位，櫃台抽屜還有格號。",
         "盤點板的第一道滑扣打開。", MATCHED,
         (QuestStep("查看櫃台抽屜的格號。", INDEX, "shelf_index"),
-         QuestStep("比對貨架的標籤，再到盤點板勾出兩張空白標籤。", MATCHED, "inventory_board")),
+         QuestStep("在盤點板勾出貨架上兩張空白標籤。", MATCHED, "inventory_board")),
         completion_requires_steps=True,
     ))
     add_pear_testimony(source, dispatch, CHAPTER)

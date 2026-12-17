@@ -58,7 +58,7 @@ def install(source, dispatch):
         "ch4_roof_transmission", "main", "上屋頂聽燈現在的聲音",
         "原帳辦公室的維修樓梯通到舊廠屋頂，那裡的天線收得到燈的通訊。",
         "聽到電話亭那段舊錄音的來歷。", ROOF_HEARD,
-        (QuestStep("從辦公室沿樓梯上屋頂，找天線旁的收訊箱。", ROOF_HEARD, "roof_lantern"),),
+        (QuestStep("上屋頂找天線旁的收訊箱。", ROOF_HEARD, "roof_lantern"),),
         visible_flags=(LEDGER_SAVED,),
     ))
     source.quests.append(Quest(

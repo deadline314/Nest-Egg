@@ -10,4 +10,4 @@ speed = 78.0
 lead_tiles = 18
 length_tiles = 50
 color = Color(1, 0.18, 0.12, 1)
-hint = "回收燈幕逼近——持續前進"
+hint = "回收燈幕逼近，持續前進。"

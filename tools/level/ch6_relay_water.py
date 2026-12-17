@@ -13,14 +13,14 @@ OBJECTS = (
 )
 PORTALS = (
     ("ⅵ", "relay_recording", "ch6_recording_booth", "recording_relay", "hidden", POWERED,
-     "先讓水位降到白線下，再接通上層備援電源。",
+     "先接通上層備援電源。",
      ("進錄音室", "Enter the recording booth", "録音室に入る")),
     ("ⅶ", "recording_relay", "ch6_broadcast_outside", "relay_recording", "door", "", "",
      ("回廣播站前庭", "Return to the relay yard", "中継所前庭に戻る")),
 )
 LOCK_TEXT = PORTALS[0][6]
-LOCK_COPY = ("Lower the water below the white mark and connect backup power upstairs.",
-             "水位を白線より下げてから、上層の予備電源をつなぐ。")
+LOCK_COPY = ("Connect the backup power upstairs first.",
+             "先に上層の予備電源をつなぐ。")
 THEME = ("facility_floor", ["facility_wall"], "facility_panel", 0.0, "sky_storm",
          ["recording_booth", "broadcast_outside"])
 

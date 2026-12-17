@@ -115,9 +115,9 @@
   "ja": "カウンターの引き出しにある番号表を調べる。",
   "en": "Check the index in the counter drawer."
  },
- "比對貨架的標籤，再到盤點板勾出兩張空白標籤。": {
-  "ja": "棚の札を照合し、棚卸し板で空白の二枚に印を付ける。",
-  "en": "Compare the shelf tags, then mark the two blanks on the inventory board."
+ "在盤點板勾出貨架上兩張空白標籤。": {
+  "ja": "棚卸し板で棚の空白の札二枚に印を付ける。",
+  "en": "Mark the two blank shelf tags on the inventory board."
  },
  "送貨員押來的懷錶。他說遲到二十分鐘會被罵，三年沒有贖回。": {
   "ja": "配達員が質に入れていった懐中時計。遅れて二十分経つと叱られると本人は言っていて、三年間、請け出されていない。",

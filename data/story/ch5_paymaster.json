@@ -132,7 +132,7 @@
      "title_en": "Check the index in the counter drawer."
     },
     {
-     "title": "比對貨架的標籤，再到盤點板勾出兩張空白標籤。",
+     "title": "在盤點板勾出貨架上兩張空白標籤。",
      "complete_flag": "ch5_pawnshop_labels_matched",
      "location": {
       "level": "res://data/levels/ch5_pawnshop.tres",
@@ -141,8 +141,8 @@
        19
       ]
      },
-     "title_ja": "棚の札を照合し、棚卸し板で空白の二枚に印を付ける。",
-     "title_en": "Compare the shelf tags, then mark the two blanks on the inventory board."
+     "title_ja": "棚卸し板で棚の空白の札二枚に印を付ける。",
+     "title_en": "Mark the two blank shelf tags on the inventory board."
     }
    ],
    "completion_requires_steps": true,

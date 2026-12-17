@@ -161,7 +161,7 @@
    "complete_flag": "ch4_roof_radio_heard",
    "steps": [
     {
-     "title": "從辦公室沿樓梯上屋頂，找天線旁的收訊箱。",
+     "title": "上屋頂找天線旁的收訊箱。",
      "complete_flag": "ch4_roof_radio_heard",
      "location": {
       "level": "res://data/levels/ch4_factory_roof.tres",
@@ -170,8 +170,8 @@
        19
       ]
      },
-     "title_ja": "事務室の階段を上がり、屋上のアンテナ横にある受信ボックスを探す。",
-     "title_en": "Take the office stairs to the rooftop and find the receiver by the antennas."
+     "title_ja": "屋上に上がり、アンテナ横の受信ボックスを探す。",
+     "title_en": "Go up to the roof and find the receiver by the antennas."
     }
    ],
    "visible_flags": [

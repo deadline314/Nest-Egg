@@ -128,7 +128,7 @@ PORTALS = {
     # 復原館外的交接櫃
     '↳': dict(id='handoff_arrival', to=AREA('vault'), target='wh_upper', mode=0, prompt='{interact} 返回倉庫上層', style='road', w=24, h=44),
     '↦': dict(id='handoff_lounge', to=AREA('lounge'), target='lounge_handoff', mode=0, prompt='{interact} 進復原館', style='door', w=28, h=72,
-              requires='ch1_handoff_done', locked='先到藍燈櫃把盤交了，回執跟摘要都拿好，再進店。'),
+              requires='ch1_handoff_done', locked='先到藍燈櫃交盤，拿好回執跟摘要。'),
     # 復原館
     '↩': dict(id='lounge_handoff', to=AREA('handoff'), target='handoff_lounge', mode=0, prompt='{interact} 回館外交接櫃', style='door', w=24, h=72),
     'G': dict(id='lounge_exit', to=AREA('stall'), target='', mode=1, prompt='', style='road', w=20, h=44,
@@ -583,26 +583,26 @@ def write_data_files():
             'id = &"ch1_crate"', 'display_name = "貨箱"', 'look = 0', 'hint = "貨箱：打破它，裡面有零錢"', 'max_health = 3',
             'size_tiles = Vector2i(2, 2)', 'color = Color(0.45, 0.4, 0.34, 1.0)', 'credit_drop = 10']),
         'ch1_secret_wall.tres': ('BreakableData', 'res://data/scripts/breakable_data.gd', [
-            'id = &"ch1_secret_wall"', 'display_name = "裂縫牆"', 'look = 3', 'hint = "牆上有裂縫：打破它，後面可能有東西"', 'max_health = 5',
+            'id = &"ch1_secret_wall"', 'display_name = "裂縫牆"', 'look = 3', 'hint = "牆上有裂縫，打破看看。"', 'max_health = 5',
             'size_tiles = Vector2i(1, 3)', 'color = Color(0.3, 0.34, 0.4, 1.0)']),
         # 街道的裂縫牆嵌在地面剖面的紫色石牆裡：照自己的顏色砌塊，不取被剖面蓋住的地形貼圖（BG-124）。
         'ch1_street_secret_wall.tres': ('BreakableData', 'res://data/scripts/breakable_data.gd', [
-            'id = &"ch1_street_secret_wall"', 'display_name = "裂縫牆"', 'look = 3', 'hint = "牆上有裂縫：打破它，後面可能有東西"', 'max_health = 5',
+            'id = &"ch1_street_secret_wall"', 'display_name = "裂縫牆"', 'look = 3', 'hint = "牆上有裂縫，打破看看。"', 'max_health = 5',
             'size_tiles = Vector2i(1, 3)', 'color = Color(0.3, 0.2, 0.38, 1.0)', 'own_color = true']),
         'ch1_switch_a.tres': ('MechanismData', 'res://data/scripts/mechanism_data.gd', [
             'id = &"ch1_switch_a"', 'kind = 2', 'display_name = "水閘開關 A"', 'hint = "{interact} 切換開關：閘 A"',
             'color = Color(0.35, 0.88, 1, 1)', 'channel = &"flood_a"']),
         'ch1_gate_a.tres': ('MechanismData', 'res://data/scripts/mechanism_data.gd', [
-            'id = &"ch1_gate_a"', 'kind = 1', 'display_name = "閘 A"', 'hint = "閘 A：旁邊的開關控制它"',
+            'id = &"ch1_gate_a"', 'kind = 1', 'display_name = "閘 A"', 'hint = "開關就在閘門旁邊。"',
             'color = Color(0.35, 0.88, 1, 1)', 'channel = &"flood_a"', 'size_tiles = Vector2i(1, 13)']),
         'ch1_switch_b.tres': ('MechanismData', 'res://data/scripts/mechanism_data.gd', [
             'id = &"ch1_switch_b"', 'kind = 2', 'display_name = "水閘開關 B"', 'hint = "{interact} 切換開關：閘 B"',
             'color = Color(1, 0.76, 0.29, 1)', 'channel = &"flood_b"']),
         'ch1_gate_b.tres': ('MechanismData', 'res://data/scripts/mechanism_data.gd', [
-            'id = &"ch1_gate_b"', 'kind = 1', 'display_name = "閘 B"', 'hint = "閘 B：開關在高處的平台上"',
+            'id = &"ch1_gate_b"', 'kind = 1', 'display_name = "閘 B"', 'hint = "開關在高處的平台上。"',
             'color = Color(1, 0.76, 0.29, 1)', 'channel = &"flood_b"', 'size_tiles = Vector2i(1, 13)']),
         'ch1_gate_c.tres': ('MechanismData', 'res://data/scripts/mechanism_data.gd', [
-            'id = &"ch1_gate_c"', 'kind = 1', 'display_name = "閘 C"', 'hint = "閘 C：開關是坑底的踏板"',
+            'id = &"ch1_gate_c"', 'kind = 1', 'display_name = "閘 C"', 'hint = "坑底的踏板打開這道閘。"',
             'color = Color(1, 0.35, 0.3, 1)', 'channel = &"flood_c"', 'size_tiles = Vector2i(1, 13)']),
         'ch1_gate_watchdog.tres': ('MechanismData', 'res://data/scripts/mechanism_data.gd', [
             'id = &"ch1_gate_watchdog"', 'kind = 1', 'display_name = "隔牆"', 'hint = "隔牆：打倒看門狗才會升起"',
@@ -1914,7 +1914,7 @@ def _v2_area(old):
         PORTALS[char] = dict(id=portal['id'], to='res://data/levels/' + portal['target_level'] + '.tres',
                             target=portal['target_portal'], requires=portal['requires_flag'], mode=0,
                             prompt=portal.get('prompt', '{interact} 走維修通道'),
-                            locked=portal.get('locked', '維修通道要等你拿到倉庫的資料盤才會開。' if portal['requires_flag'] else ''),
+                            locked=portal.get('locked', '先拿到倉庫的資料盤。' if portal['requires_flag'] else ''),
                             style=portal.get('style', 'door'), w=portal.get('w', 24), h=portal.get('h', 56))
         area.put(*portal['cell'], char)
     return area

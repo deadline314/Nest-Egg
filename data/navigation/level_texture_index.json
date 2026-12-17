@@ -103,7 +103,7 @@
 		},
 		"res://data/levels/ch1_handoff.tres": {
 			"layout": "res://data/levels/ch1_handoff_map.json",
-			"level_sha256": "6e075479593c4624e87b1fd86dcbb7591dda6fa0830b09ff8ec90b4ef54e57c4",
+			"level_sha256": "e7becf1400c33181506a6174e142215b98e4ea3e7f3fd92bdc211bac19953550",
 			"layout_sha256": "54f8a9dc1ee9c26f1937b705c37708dd2f8cba0a57e4fd91075b0bb831e6dc5b",
 			"paths": {
 				"res://art/environment/scene_props/handoff/handoff__commission_cabinet.png": true,
@@ -723,7 +723,7 @@
 		},
 		"res://data/levels/ch1_rooftop.tres": {
 			"layout": "res://data/levels/ch1_rooftop_map.json",
-			"level_sha256": "521e1012941325a6d40bb3b7a95c00c3d7b067d629be05ef024939e34b032a9a",
+			"level_sha256": "9370a22beaba9c90244afde542d168a7e6b46bef8e230b7f5fcdca65dab016d3",
 			"layout_sha256": "7ec056b3c266052c0383865e3a3fa59f4086292c471cdc9b05adb5f3f8f35cc1",
 			"paths": {
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut.png": true,
@@ -923,7 +923,7 @@
 		},
 		"res://data/levels/ch1_street.tres": {
 			"layout": "res://data/levels/ch1_street_map.json",
-			"level_sha256": "3e23bf92e035eb324db9059751365f630d5d4e75291fd3487290fe171e028b90",
+			"level_sha256": "29d401dfbe81e5f482d8ac0ea5808112ec8c39d46e2c468ab725622bee3fceec",
 			"layout_sha256": "a587875bb48bfe4ebf366f4626860b508be359508a33d74439a5c394a3d04244",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall.png": true,
@@ -1144,7 +1144,7 @@
 		},
 		"res://data/levels/ch1_vault.tres": {
 			"layout": "res://data/levels/ch1_vault_map.json",
-			"level_sha256": "0535f540443905d27fd6524e2b9b869b7862891ce6e40edeae9bef20d982b207",
+			"level_sha256": "27a2db5c79546d7c4ee74a9d74f9d215e553a3e14fecc6b7e7a902fd5e7bbd7e",
 			"layout_sha256": "469ed8398f99913ea2439f57f24a17e6cb40e9d7cc70c1be8bca425159abbc9b",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__open_container.png": true,
@@ -1879,7 +1879,7 @@
 		},
 		"res://data/levels/ch2_loading.tres": {
 			"layout": "res://data/levels/ch2_loading_map.json",
-			"level_sha256": "9d7e8bd557e424987ae5f732539609a611a717f4cbe6e3fb12334267d71a6184",
+			"level_sha256": "e7d2f784c594330a4508bce16faa3704843c58febb600518ba7582b66b7d2b20",
 			"layout_sha256": "235fab5e600c83e47976c9ddf0b7fd3aa5d8626fe387c5706796f5abce824a06",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__pole_wire_knot.png": true,
@@ -2111,7 +2111,7 @@
 		},
 		"res://data/levels/ch2_market.tres": {
 			"layout": "res://data/levels/ch2_market_map.json",
-			"level_sha256": "0fd1d5817d4020e9b9dcc2795663015ad00eb0849a91a3adc26501721a4e33ce",
+			"level_sha256": "6336e33b390dbdccc9bb57c2b00bc44e0fef1f8f81a8d5ba78581dea62ba406c",
 			"layout_sha256": "10072758273c52eda2e12aba58a1471d8b743c30ad4f08fb1205cadfcc320634",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk.png": true,
@@ -2847,7 +2847,7 @@
 		},
 		"res://data/levels/ch3_mezzanine.tres": {
 			"layout": "res://data/levels/ch3_mezzanine_map.json",
-			"level_sha256": "7b468491019d99f67cd4f634c2065ecf8bc29df9d0dad76bd421dc7ce2b06046",
+			"level_sha256": "0f97767a9b82eb2f4585c95623ba735178004c21c64c971bbe074ab5b9821ef6",
 			"layout_sha256": "2e3191b0b4522a2fb34c47d9d38fbe3823c82c612da9b03ebdd887c5f87e6131",
 			"paths": {
 				"res://art/environment/scene_props/mezzanine/mezzanine__pipe_manifold.png": true,
@@ -3162,7 +3162,7 @@
 		},
 		"res://data/levels/ch3_plaza.tres": {
 			"layout": "res://data/levels/ch3_plaza_map.json",
-			"level_sha256": "59c2aadbbeb9425f22364add8a67608cd08009f98f4d121d87e99de9f3714030",
+			"level_sha256": "61a7017162b2b9f41e9332537b2966050d42822fee8fc09565e12c8877041d9c",
 			"layout_sha256": "e18e72cb25a4af574d6f64348263042a817045fa7245c9782cc624855dab8e75",
 			"paths": {
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__loudspeaker_pole.png": true,
@@ -3229,7 +3229,7 @@
 		},
 		"res://data/levels/ch3_pump.tres": {
 			"layout": "res://data/levels/ch3_pump_map.json",
-			"level_sha256": "45add5fbb35c39d51c985935cb28faf609abb7813940905b2630529fac3a0fed",
+			"level_sha256": "d455ed530eae7fcbd04e576939d4f0339ca7c354d2db96f3e4e1c7edbec3b5d1",
 			"layout_sha256": "ab30d2f9ec273079d12fe581096506c8216e900f0c8d054fe403ec770ebbe4c0",
 			"paths": {
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__drain_wheel.png": true,
@@ -3399,7 +3399,7 @@
 		},
 		"res://data/levels/ch4_factory_approach.tres": {
 			"layout": "res://data/levels/ch4_factory_approach_map.json",
-			"level_sha256": "7acc33284f01c981001e92a75a387722443f35e7c82a9136aa15e08321f01cd1",
+			"level_sha256": "3f35e2c587aaf5893531842c815bb08442876546af257b0a79f6465ef4cd782c",
 			"layout_sha256": "0d4459f7932014c0a109c4af7fe2fb06b6af1081d00411cbe9ad30d19f001cd8",
 			"paths": {
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__rust_tank.png": true,
@@ -3741,7 +3741,7 @@
 		},
 		"res://data/levels/ch4_factory_office.tres": {
 			"layout": "res://data/levels/ch4_factory_office_map.json",
-			"level_sha256": "d1a43f3b44da3e2db2af9ca47a57da37dda04baa2b725cea90e1f2b77850ac90",
+			"level_sha256": "713a842cc3569554300000b3263b66ba019f0447f1dd19ae8f4206fe6cfba580",
 			"layout_sha256": "d8cbbe11a337500e2fd0095b5782f98f2f76741a957340de31844341bae43783",
 			"paths": {
 				"res://art/environment/scene_props/factory_office/factory_office__desk_with_ledger.png": true,
@@ -4196,7 +4196,7 @@
 		},
 		"res://data/levels/ch4_nursing_ward.tres": {
 			"layout": "res://data/levels/ch4_nursing_ward_map.json",
-			"level_sha256": "37afe6fc05d45e6acf61711da5b9cfafad7628ad76a47e4e6a14727d839df931",
+			"level_sha256": "b68cd600f6f53ef0d6a3d2f764291069c1a3de4c91e88836e5ef6db4c7cfa8e9",
 			"layout_sha256": "5d650481f1a049089fe8df11dd77b7088432a1c819e2860facac0f4f3992c7bb",
 			"paths": {
 				"res://art/environment/scene_props/clinic/clinic__queue_number_display.png": true,
@@ -4587,7 +4587,7 @@
 		},
 		"res://data/levels/ch4_ward_reception.tres": {
 			"layout": "res://data/levels/ch4_ward_reception_map.json",
-			"level_sha256": "19022e041779d344bb4e2828b2e8680de0644d25052a4300a7e24f78b80021df",
+			"level_sha256": "011b915c3a28306c8f7703a7ea010c3064aeca2226b9ca67078a479c5848ac75",
 			"layout_sha256": "8867aadd00fed3d4c3da37adee6b3858b3228a700e5bbb55795938b61b0551fa",
 			"paths": {
 				"res://art/environment/scene_props/clinic/clinic__waiting_chairs.png": true,
@@ -5469,7 +5469,7 @@
 		},
 		"res://data/levels/ch6_broadcast_outside.tres": {
 			"layout": "res://data/levels/ch6_broadcast_outside_map.json",
-			"level_sha256": "3f0f92d377aab218bf2c5f5dc4c74b4d0a17c768c98774892cb7ffbde150fd66",
+			"level_sha256": "f23a6f51ab155390840bfa0b3ad13520a077848c78c7bb1c16f5d668800764dc",
 			"layout_sha256": "ed8b82e0fb188763e68e3d1924b20215ddfb804c9ca5b427993e709c5b6dd118",
 			"paths": {
 				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__antenna_tower.png": true,
