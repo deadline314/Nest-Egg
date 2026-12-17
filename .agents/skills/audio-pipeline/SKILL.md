@@ -71,6 +71,7 @@ description: 把 CC0 音效與音樂換進 Nest Egg 的完整流程：找來源�
 - 程式合成的素材：`python tools/audio/synth_hits.py --register`（產生到 `assets_src/raw/audio/synth_hits/` 並登記素材目錄），配方在檔案裡的 `RECIPES`，同樣的參數位元組相同（`tools/audio/test_synth_hits.py`）；pipeline 的 `layers` 把合成的瞬態疊在 CC0 錄音上。
 - 連射保護：聲音事件或其中一層加 `limit: {count, window}`（window 秒內最多 count 次）；音量隨機用層的 `volume_range`。
 - 響度對齊看最大瞬時響度（`tools/audio/ab_report.py` 的 LUFS-M），不要只看 RMS：低頻多的聲音 RMS 一樣時聽起來小很多。
+- 拿兩個聲音比大小（「比腳步小」「比預備動作小 5 dB」）一律量遊戲裡實際播出來的音量：`python tools/audio/game_level.py 名稱@呼叫端分貝[:匯流排] ...`，它把呼叫端的音量、聲音事件與每一層的音量、音效庫音量、匯流排（環境音預設 0.8、敵人匯流排的低通）都算進去。不要拿音檔本身或只加音效庫音量去比。玩家腳步平常是 -14（只有剛起步時 -24、蹲著再 -8），持續的聲音看 M、短促的看 100 毫秒 RMS。
 - 新舊對照：舊檔放 `tools/sound_lab/compare/<資料夾>/`（有 `.gdignore`，`index.json` 記檔案與當時音量），情境用 `compare` 動作（每組先舊後新、畫面標「舊／新」）；對照圖 `python tools/audio/ab_report.py <設定.json> --out <圖>`。
 - 用 `clip_tool.py export` 切片段會在 `assets_src/audition/` 留預聽檔；只留幾個時 AudioSuite 的「每個素材都有預聽檔」會被啟動而失敗，交付前刪掉或用 `build_candidates.py` 補齊。
 

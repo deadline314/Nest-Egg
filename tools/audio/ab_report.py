@@ -2,7 +2,7 @@
 
 用法：python tools/audio/ab_report.py <對照設定.json> --out <圖.png> [--title 標題]
 
-對照設定是一個清單，每一項 {"label": 名稱, "old": [層...], "new": [層...]}；層是 [音效 id, 分貝]（可加第三個值：匯流排的低通 Hz）（遊戲裡那一層的音量增減，
+對照設定是一個清單，每一項 {"label": 名稱, "old": [層...], "new": [層...]}；層是 [音效 id 或聲音事件名稱, 分貝]（事件會展開成它的每一層，含層的音量）（可加第三個值：匯流排的低通 Hz）（遊戲裡那一層的音量增減，
 例如聲音事件的 volume_db 加上呼叫端的音量），舊的層從 tools/sound_lab/compare/<folder>/ 讀（index.json 記檔案與當時音效庫的音量），
 新的層從 data/audio/sound_bank.json 讀。每一層取第一個變體，依各自的音量疊成遊戲裡實際響的那一聲再量。
 響度列兩種：「有聲部分的 RMS」（加工工具用的尺）與「最大瞬時響度」（EBU R128 的 M，400 毫秒窗、K 加權，比較接近人耳，
@@ -124,7 +124,22 @@ def main() -> int:
         entry = bank[sid]
         return ROOT / entry["files"][0].replace("res://", ""), float(entry.get("volume_db", 0.0))
 
-    rows = cfg["rows"]
+    # 新的層寫聲音事件名稱時，展開成事件的每一層（層的 volume_db、volume_range 中間值都算進去），層上的分貝當作呼叫端的音量；
+    # 量的是遊戲裡實際播出來的大小，不是音檔本身（見 game_level.py）。
+    from game_level import GameLevel
+    level = GameLevel()
+
+    def expand(layers: list) -> list:
+        out = []
+        for layer in layers:
+            if layer[0] in level.events:
+                for sid, gain, _delay, _pitch in level.layers(layer[0], float(layer[1])):
+                    out.append([sid, gain - float(bank[sid].get("volume_db", 0.0))] + list(layer[2:]))
+            else:
+                out.append(layer)
+        return out
+
+    rows = [{**row, "new": expand(row.get("new", [])), "old": expand(row.get("old", [])) if folder is None else row.get("old", [])} for row in cfg["rows"]]
     img = Image.new("RGB", (W, 70 + ROW_H * len(rows)), (18, 20, 26))
     d = ImageDraw.Draw(img)
     f_big, f, f_small = font(22), font(15), font(12)
