@@ -26,6 +26,19 @@
    "source_width": 1536
   },
   {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__loudspeaker_pole.png",
+   "pos": [
+    377,
+    80.0
+   ],
+   "scale": 0.2503,
+   "filter": "linear",
+   "source_width": 183,
+   "glow": true,
+   "support": "立在廣場地磚上；四個號角喇叭在頂上"
+  },
+  {
    "kind": "rain",
    "depth": "front",
    "opacity": 0.3
