@@ -27,6 +27,10 @@
   "drip": {
    "sound": "amb_drip",
    "volume_db": -20.5
+  },
+  "lift": {
+   "sound": "prop_loop_ac",
+   "volume_db": -14.0
   }
  },
  "keywords": [
