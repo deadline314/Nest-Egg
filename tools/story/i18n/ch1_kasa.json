@@ -243,9 +243,9 @@
   "ja": "閲覧用の要約を保存する。",
   "en": "Keep the readable summary."
  },
- "收好回執和待查的摘要。800報酬明天早上再算。": {
-  "ja": "受領証と未確認の要約を持っておく。報酬800は明日の朝に精算する。",
-  "en": "Keep the receipt and the summary of the open entry. The 800 is settled tomorrow morning."
+ "收好回執，800 報酬明早再算。": {
+  "ja": "受領証を持っておく。報酬800は明朝精算。",
+  "en": "Keep the receipt. The 800 is settled tomorrow morning."
  },
  "存下批號 M17 那筆市場帳的摘要": {
   "ja": "バッチM17の市場の記録の要約を残す",
@@ -343,9 +343,9 @@
   "ja": "先に診察室を出る。",
   "en": "Leave the clinic room first."
  },
- "留不留下都能回家。阿梨真的告訴你住址，才會記進本子。": {
-  "ja": "残っても帰っても家には戻れる。住所は梨が実際に教えてくれたときだけ手帳に記す。",
-  "en": "Either way you can go home. Her address only goes in your notebook once Pear actually tells you."
+ "留不留下都能回家，住址要她親口說。": {
+  "ja": "残っても帰っても大丈夫。住所は梨が自分で言ったときだけ記録する。",
+  "en": "Stay or not, you can go home. Her address only goes in the notebook if she tells you."
  },
  "再來一次，沒關係。": {
   "ja": "もう一度でいい。大丈夫。",
@@ -627,9 +627,9 @@
   "ja": "登録が済んだら電話ボックスに登録してください。次からはそこで目覚めます。",
   "en": "Once you're registered, remember to sign up at a phone booth. Next time you'll wake up there."
  },
- "第一章結束。明天早上對回執。": {
-  "ja": "第一章はここまで。明日の朝、受領証を照合する。",
-  "en": "Chapter one is done. Tomorrow morning you check the receipt."
+ "第一章結束，明早對回執。": {
+  "ja": "第一章終了。明朝、受領証を確認する。",
+  "en": "End of chapter one. Check the receipt tomorrow morning."
  },
  "阿梨告訴你之後，把住處和敲門暗號記進本子。": {
   "ja": "梨に教えてもらったら、住まいとノックの合図を手帳に書く。",
@@ -1165,9 +1165,9 @@
   "ja": "灰色の服の人たちがトラックで運んできたんです。装備は台の横にあります。初めての復元なので、まず登録が要ります。",
   "en": "The gray coats brought you in a truck. Your gear's next to the table. This is your first restoration, so you need to register first."
  },
- "練過移動、射擊、近戰、格擋和衝刺。這趟沒有報酬，裝備也不會變。": {
-  "ja": "移動、射撃、近接、防御、ダッシュを一通り練習できる。報酬はなく、装備も変わらない。",
-  "en": "You'll have practiced moving, shooting, melee, blocking and dashing. There's no pay for this, and your gear stays the same."
+ "練過基本動作，這趟沒有報酬。": {
+  "ja": "基本動作を練習した。今回は報酬なし。",
+  "en": "Basic moves practiced. No pay this time."
  },
  "燈": {
   "ja": "灯",
@@ -1329,9 +1329,9 @@
   "ja": "話を最後まで聞いて、住所を書き留める",
   "en": "Hear her out and write down her address"
  },
- "聽完就能出門，報酬等驗收後再對。": {
-  "ja": "話を聞いたら出発できる。報酬は検収のあとで精算する。",
-  "en": "Once you've heard her out you can head out. Pay is settled after inspection."
+ "報酬等驗收後再對。": {
+  "ja": "報酬は検収後に精算する。",
+  "en": "Pay is settled after the delivery is checked."
  },
  "我聽得到。": {
   "ja": "聞こえる。",
@@ -1377,9 +1377,9 @@
   "ja": "装備は台のそばに、茶碗は盆の上にあるよ。先に見ていく？それとも出る？",
   "en": "Your gear is by the table, and the tea cup is on the tray. Want to look first, or leave?"
  },
- "記下她週日不接案。她要見誰，現在還不會知道。": {
-  "ja": "日曜は仕事を受けないと書き留める。誰に会うのかは、まだ分からない。",
-  "en": "Note that she doesn't take Sunday jobs. Who she's seeing, you won't learn yet."
+ "記下她週日不接案。": {
+  "ja": "日曜は依頼を受けないと記録する。",
+  "en": "Note that she takes no jobs on Sundays."
  },
  "記得回來吃飯。": {
   "ja": "戻って飯を食うのを忘れるなよ。",

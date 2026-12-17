@@ -129,7 +129,7 @@ PORTALS = {
     # 復原館外
     'ⅴ': dict(id='lounge_gate', to=AREA('market_gate'), target='gate_lounge', mode=0, prompt='{interact} 回市集入口', style='road', w=28, h=44),
     '↰': dict(id='lounge_service_market', to=AREA('market'), target='market_service_lounge', mode=0,
-              prompt='{interact} 從員工通道回雨棚上層', locked="員工通道要等查核資料從復原館的委託終端送出去才會開。",
+              prompt='{interact} 從員工通道回雨棚上層', locked="先從委託終端送出查核資料。",
               requires='ch2_audit_submitted', style='door', w=32, h=68),
 }
 

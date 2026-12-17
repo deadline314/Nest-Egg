@@ -6,11 +6,8 @@
 script = ExtResource("1")
 id = &"ch2_roof_combo_target"
 kind = 2
-prompt = "連按 {melee} 接重擊"
-prompt_translations = Dictionary[String, String]({
-"en": "Repeat {melee} for a heavy hit",
-"ja": "{melee} を連打して強打"
-})
+prompt = "{melee} 連按接重擊"
+prompt_translations = Dictionary[String, String]({"en": "{melee} Repeat for a heavy hit", "ja": "{melee} 連打で強打"})
 requires_flag = &"ch2_brief_done"
 done_flag = &"ch2_roof_combo_practiced"
 reach = Vector2(26, 56)

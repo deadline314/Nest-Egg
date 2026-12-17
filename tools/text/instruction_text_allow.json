@@ -1,1 +1,14 @@
-{}
+{
+ "settings_help|ui/settings_screen.gd|按新的手把按鈕，長按 %s 0.6 秒或 Esc 取消。": {
+  "reason": "等待新按鍵時按鍵列停用，取消鍵只能寫在句中。",
+  "zh": "按新的手把按鈕，長按 %s 0.6 秒或 Esc 取消。"
+ },
+ "settings_help|ui/settings_screen.gd|按新的按鍵，Esc 或 %s 取消。": {
+  "reason": "等待新按鍵時按鍵列停用，取消鍵只能寫在句中。",
+  "zh": "按新的按鍵，Esc 或 %s 取消。"
+ },
+ "settings_help|ui/settings_screen.gd|鍵盤／滑鼠 %d": {
+  "reason": "按鍵表的欄位標題，不是說明句；「滑鼠」是裝置名稱。",
+  "zh": "鍵盤／滑鼠 %d"
+ }
+}

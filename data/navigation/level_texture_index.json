@@ -829,7 +829,7 @@
 		},
 		"res://data/levels/ch1_stall.tres": {
 			"layout": "res://data/levels/ch1_stall_map.json",
-			"level_sha256": "458af9b5fc600614727577606b70ba9114cf08656202141ee2d785810f604bb2",
+			"level_sha256": "e50a2cb7302cd88db9682ecd72bf08347e95ae476732549837139824907a1349",
 			"layout_sha256": "9b1283cfcd6e1cbd67d5888efdb3c2dadb1ea1e73675e8167ac9b4bd7fcb47c5",
 			"paths": {
 				"res://art/environment/scene_props/common/common__chipped_bowl.png": true,
@@ -2011,7 +2011,7 @@
 		},
 		"res://data/levels/ch2_lounge_front.tres": {
 			"layout": "res://data/levels/ch2_lounge_front_map.json",
-			"level_sha256": "7e4bd959dffc7f23a322c83b7f1bca4762158d1215324893af3533fbc7c44630",
+			"level_sha256": "46200d599158278d8312c1f951b867f4c345756ffd07da24337f8e8551b1af7c",
 			"layout_sha256": "dcf239ec4f381a7bb1bc22dddb71691a15da40cd8636bb872a1ef673f656ecec",
 			"paths": {
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__commission_terminal.png": true,
@@ -2102,7 +2102,7 @@
 		},
 		"res://data/levels/ch2_market.tres": {
 			"layout": "res://data/levels/ch2_market_map.json",
-			"level_sha256": "f8ccc2fe5ac0f59c23105eddc2dd0dd16d6d36db0e64e77cbf181e3f18f970ad",
+			"level_sha256": "0fd1d5817d4020e9b9dcc2795663015ad00eb0849a91a3adc26501721a4e33ce",
 			"layout_sha256": "10072758273c52eda2e12aba58a1471d8b743c30ad4f08fb1205cadfcc320634",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk.png": true,
@@ -2576,7 +2576,7 @@
 		},
 		"res://data/levels/ch3_clinic.tres": {
 			"layout": "res://data/levels/ch3_clinic_map.json",
-			"level_sha256": "c383381f3c8f86bfce8bacecf9bd7694e78fdfad682b2a45e78dedb06a523a38",
+			"level_sha256": "ce05be937b8cfb261b19c6f2743030eeee4111a34a7f3979e5f505cdf7e8ffdd",
 			"layout_sha256": "8d364011ca83ab558f2a13f605a21e789803d7354f4f352001cfd5f44014f728",
 			"paths": {
 				"res://art/environment/scene_props/clinic/clinic__report_cabinet.png": true,
@@ -2664,7 +2664,7 @@
 		},
 		"res://data/levels/ch3_gate_hall.tres": {
 			"layout": "res://data/levels/ch3_gate_hall_map.json",
-			"level_sha256": "a20abe75d519708a5940929d18475f1de828c81731d2218fa35e6d5209b278dd",
+			"level_sha256": "8f6aea7df923ea13ede3cfff742d94a8161732ca81d684a74320408e3572e0d4",
 			"layout_sha256": "fbd7a1bba67d901ac0f5c4a6c0ca7da0ca7e52d230297b5e3ced8419ec654c95",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
@@ -3153,7 +3153,7 @@
 		},
 		"res://data/levels/ch3_plaza.tres": {
 			"layout": "res://data/levels/ch3_plaza_map.json",
-			"level_sha256": "5a99ccaf2cbd1a197e4f96b714bf919b89789dd07c269d3142c9336a1717219b",
+			"level_sha256": "22f026ab639ae7c38e47de0301aa939333d0d429c9712dbf0597dfbd0a57b8a0",
 			"layout_sha256": "e18e72cb25a4af574d6f64348263042a817045fa7245c9782cc624855dab8e75",
 			"paths": {
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__loudspeaker_pole.png": true,
@@ -3220,7 +3220,7 @@
 		},
 		"res://data/levels/ch3_pump.tres": {
 			"layout": "res://data/levels/ch3_pump_map.json",
-			"level_sha256": "fd342880557ce43f6a49587558447eb90cca2a1c26d02a3169d22b9e5da5fae0",
+			"level_sha256": "45add5fbb35c39d51c985935cb28faf609abb7813940905b2630529fac3a0fed",
 			"layout_sha256": "ab30d2f9ec273079d12fe581096506c8216e900f0c8d054fe403ec770ebbe4c0",
 			"paths": {
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__drain_wheel.png": true,
@@ -3311,7 +3311,7 @@
 		},
 		"res://data/levels/ch3_showroom.tres": {
 			"layout": "res://data/levels/ch3_showroom_map.json",
-			"level_sha256": "1d909e2d249a5be4656cd0bf0e26b02f3563d3956be6e5ec0598911870e25ce0",
+			"level_sha256": "229d7cb7258f0c04dc6093e8fae22e1acbead684f7dc340339a1904d52479247",
 			"layout_sha256": "4d5a1b328cf13182d59fe453d864db7ae22a4d802a95912594b1776024c1dac7",
 			"paths": {
 				"res://art/environment/scene_props/clearwater/clearwater__brochure_rack.png": true,
@@ -4263,7 +4263,7 @@
 		},
 		"res://data/levels/ch4_pawnshop.tres": {
 			"layout": "res://data/levels/ch4_pawnshop_map.json",
-			"level_sha256": "e055d7f610383e6e249b7a66ca646f6baebef2f95cf7d83b14d0fdfbd44081bb",
+			"level_sha256": "7cbd45c79931d8572ffd0dae199408ce973948d68c4dde0c2b25de842eab2cb1",
 			"layout_sha256": "dbd89c13823c020553303cdcabad7dd17d285db3c5830250e60e0c939fff5f1e",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,

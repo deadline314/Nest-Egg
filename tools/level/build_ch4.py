@@ -74,7 +74,7 @@ def area_path(area):
 
 PORTALS = {
     "Ⅰ": ("pawn_ward", "ward_reception", "reception_pawn", "走往夾層病房", "ch4_documents_wrapped",
-          "回執還沒包好，先到當舖櫃檯包起來，免得路上淋濕。"),
+          "先到當舖櫃檯包好回執。"),
     "Ⅱ": ("reception_pawn", "pawnshop", "pawn_ward", "回當舖", "", ""),
     "Ⅲ": ("reception_ward", "nursing_ward", "ward_entry", "進安養病房", "ch4_visit_signed",
           "先找外櫃檯旁的鷺簽訪客簿，再進病房。"),

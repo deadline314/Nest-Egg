@@ -6,7 +6,7 @@
 script = ExtResource("1_training_data")
 id = &"ch1_training_trainer"
 kind = 3
-prompt = "{block} 面向訓練器，亮燈後擋住它的正面攻擊。"
+prompt = "{block} 亮燈時擋下正面攻擊"
 requires_flag = &"ch1_prologue_melee_done"
 done_flag = &"ch1_prologue_guard_done"
 done_scene = &"ch1_p04_guard"
