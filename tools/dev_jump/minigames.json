@@ -1,0 +1,6 @@
+{
+ "_說明": "小遊戲直達（開發用，tools/dev_jump/minigame_jump.tscn）。一筆一個：level 是小遊戲所在區域，minigame 是 MinigameData 的 id，approach_tiles 是玩家放在它左邊幾格，flags 是進場前要先寫的旗標（讓它開放）。只在 tools/ 裡，匯出版沒有。",
+ "fights": [
+  {"id": "appraisal", "name": "第二章　早上的櫃台", "level": "res://data/levels/ch2_pawnshop.tres", "minigame": "ch2_pawnshop_appraisal", "approach_tiles": 2, "flags": {"ch2_morning_settled": true}}
+ ]
+}

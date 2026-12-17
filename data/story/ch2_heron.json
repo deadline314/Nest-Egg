@@ -226,6 +226,9 @@
   "yong_link_restoration_agreed": false,
   "ch2_yong_subdued": false,
   "ch2_roof_combo_practiced": false,
+  "appraisal_watch": "unset",
+  "appraisal_camera": "unset",
+  "appraisal_ring": "unset",
   "ch2_morning_settled": false,
   "ch2_radio_repaired": false,
   "sq4_broadcast_heard": false,
@@ -1373,6 +1376,50 @@
    "when": {
     "receipt": "ch1.commission.settled",
     "status": "recorded"
+   }
+  },
+  "ch2_t_counter_handoff": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "old_k",
+     "text": "我上去一下，櫃台你顧著喔。",
+     "ja": "ちょっと上に行ってくる。帳場を頼むよ。",
+     "en": "I'm going upstairs for a bit. Mind the counter."
+    },
+    {
+     "speaker": "old_k",
+     "text": "票對不上的不收，來路說不清的也不收。",
+     "ja": "札が合わないものは受けない。出どころを言えないものも受けない。",
+     "en": "No matching ticket, don't take it. No clear source, don't take it either."
+    },
+    {
+     "speaker": "rin",
+     "text": "那對得上的呢？",
+     "ja": "じゃあ、合うものは？",
+     "en": "And if it matches?"
+    },
+    {
+     "speaker": "old_k",
+     "text": "對得上，照老規矩借啦。",
+     "ja": "合うなら、いつも通りに貸せばいい。",
+     "en": "If it matches, lend the usual way."
+    }
+   ]
+  },
+  "ch2_t_counter_camera": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "old_k",
+     "text": "這號碼是磨過的，報失名單上有喔。",
+     "ja": "この番号は削ってあるね。紛失届の名簿に載ってるよ。",
+     "en": "This serial's been filed down. It's on the stolen list."
+    }
+   ],
+   "when": {
+    "flag": "appraisal_camera",
+    "equals": "taken"
    }
   },
   "ch2_t_s02_intro": {
@@ -5702,6 +5749,56 @@
     }
    ],
    "completion_policy": "main_terminal_results_v1"
+  },
+  "ch2_t_s08_banyan_revisit_watch_taken": {
+   "mode": "animated",
+   "overlay": true,
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "banyan",
+     "text": "喝茶賒帳我也記著，錶下個月就去贖。",
+     "ja": "茶の掛けも覚えてるよ。時計は来月請け出しに行く。",
+     "en": "I remember the tea on credit too. I'll redeem the watch next month."
+    }
+   ],
+   "when": {
+    "all": [
+     {
+      "flag": "ch2_banyan_heard",
+      "equals": true
+     },
+     {
+      "flag": "appraisal_watch",
+      "equals": "taken"
+     }
+    ]
+   }
+  },
+  "ch2_t_s08_banyan_revisit_watch_returned": {
+   "mode": "animated",
+   "overlay": true,
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "banyan",
+     "text": "錶沒當成，這個月的茶錢我再想辦法。",
+     "ja": "時計は質に入らなかった。今月の茶代はどうにかするさ。",
+     "en": "The watch didn't get pawned. I'll find this month's tea money somehow."
+    }
+   ],
+   "when": {
+    "all": [
+     {
+      "flag": "ch2_banyan_heard",
+      "equals": true
+     },
+     {
+      "flag": "appraisal_watch",
+      "equals": "returned"
+     }
+    ]
+   }
   },
   "ch2_t_s08_banyan_revisit": {
    "mode": "animated",
@@ -16430,6 +16527,36 @@
       ]
      },
      "target": "ch2_t_s08_banyan"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch2_banyan_heard",
+        "equals": true
+       },
+       {
+        "flag": "appraisal_watch",
+        "equals": "taken"
+       }
+      ]
+     },
+     "target": "ch2_t_s08_banyan_revisit_watch_taken"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch2_banyan_heard",
+        "equals": true
+       },
+       {
+        "flag": "appraisal_watch",
+        "equals": "returned"
+       }
+      ]
+     },
+     "target": "ch2_t_s08_banyan_revisit_watch_returned"
     },
     {
      "when": {

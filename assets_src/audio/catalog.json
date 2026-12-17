@@ -13890,6 +13890,24 @@
 "dur": 0.63,
 "desc": "grab-item（1bob，0.6 秒）"
 },
+"ITM-0226": {
+"pack": "synth_foley",
+"file": "shop_bell_01.wav",
+"dur": 1.1,
+"desc": "程式合成：櫃台上的小銅鈴：一下清脆的叮，黃銅的不和諧泛音拖一點尾巴，第二下很輕的回彈。"
+},
+"ITM-0227": {
+"pack": "synth_foley",
+"file": "ink_stamp_01.wav",
+"dur": 0.32,
+"desc": "程式合成：木柄印章蓋在桌上的紙：悶的一下（木頭敲桌面）、紙被壓的一聲、橡膠印面離開時很輕的黏。"
+},
+"ITM-0228": {
+"pack": "synth_foley",
+"file": "felt_slide_01.wav",
+"dur": 0.43,
+"desc": "程式合成：東西在絨布墊上滑一小段：柔的摩擦聲，起頭輕、中間最滿、收得快，沒有刮的高音。"
+},
 "MEC-0001": {
 "pack": "kenney_rpg-audio",
 "file": "Audio/creak1.ogg",

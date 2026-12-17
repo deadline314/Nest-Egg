@@ -57,6 +57,7 @@ const SCENARIOS := {
 	"staged_entrance": "res://tools/scenarios/staged_entrance_scenario.gd",
 	"hazard_avoidance": "res://tools/scenarios/hazard_avoidance_scenario.gd",
 	"crate_cover": "res://tools/scenarios/crate_cover_scenario.gd",
+	"minigame": "res://tools/scenarios/minigame_scenario.gd",
 	"timed_challenge": "res://tools/scenarios/timed_challenge_scenario.gd",
 	"flank": "res://tools/scenarios/flank_scenario.gd",
 	"chapter_ready": "res://tools/scenarios/chapter_ready_scenario.gd",

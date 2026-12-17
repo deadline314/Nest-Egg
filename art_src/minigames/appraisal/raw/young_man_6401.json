@@ -1,0 +1,7 @@
+{
+ "prompt": "This is an RGBA image with transparency. Anime cel-shaded illustration in the style of Studio Trigger's Cyberpunk Edgerunners: flat muted colors, bold clean black outlines, hard-edged two-tone shading, one small lit accent at most. Head-and-shoulders portrait, strict side view facing right, of a lean young East Asian man about 24 years old in a rainy cyberpunk harbour city: short messy black hair damp from rain, a thin face with tired eyes looking slightly down, lips pressed together, nervous. He wears an olive work jacket over a grey hoodie, the collar dark with rain. Plain ordinary person, no tattoos, no cybernetics, no jewellery. The head and shoulders fill the frame, the top of the hair near the top edge, shoulders cut at the bottom edge. No text. The image has alpha channel and the background is transparent.",
+ "w": 1024,
+ "h": 1024,
+ "steps": 30,
+ "seed": 6401
+}

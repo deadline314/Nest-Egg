@@ -413,6 +413,10 @@
    "fp": "7387908616406c084f86ea286c13acd869102d16",
    "sha1": "86958b0968a89ae5d9fbacb947678a02b58b6bc6"
   },
+  "audio/sfx/felt_slide_01.ogg": {
+   "fp": "2e8f36afdd1c695935616409b0f01857c4e37fba",
+   "sha1": "b28ede4d99e76dd107787ebb71691315f4546a0e"
+  },
   "audio/sfx/finisher_01.ogg": {
    "fp": "bc2bb8341ae0bcafbaf55382bc4b69b3b71867c6",
    "sha1": "a0339f19bfcb867c61ed495fad20aedd36e7550c"
@@ -628,6 +632,10 @@
   "audio/sfx/ignite_01.ogg": {
    "fp": "4f13a828324f8020c13440b656ccb8b8392667f4",
    "sha1": "f82cd373669dda1c0c04fda61e6672e6ca5b466a"
+  },
+  "audio/sfx/ink_stamp_01.ogg": {
+   "fp": "6d74181a9a13ca4fe79556c588f506045b2474ae",
+   "sha1": "7a41a8e44b7a7d8cfe95d75685864c5840813a08"
   },
   "audio/sfx/jump_01.ogg": {
    "fp": "2fddef5e570bf3e7607afea919931ed51c8df5dd",
@@ -1196,6 +1204,10 @@
   "audio/sfx/ricochet_02.ogg": {
    "fp": "0cf15b4aed85ecb585f1dcc11f4d4e3557e40f79",
    "sha1": "276995d11d3848bb36ffd1f1ad88df0958ab8732"
+  },
+  "audio/sfx/shop_bell_01.ogg": {
+   "fp": "5b8a86bd0c44c6b0b0aa062f23f7fd5ae811c1b6",
+   "sha1": "9f7d221485c59d8dff20e5b176be73f72740dbe4"
   },
   "audio/sfx/shot_cannon_01.ogg": {
    "fp": "e12c7c4b67d1eeec7a41384c3ff342be6d1051d4",

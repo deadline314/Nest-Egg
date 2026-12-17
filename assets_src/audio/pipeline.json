@@ -3936,6 +3936,45 @@
      "loop_curve": "power"
     }
    ]
+  },
+  "shop_bell": {
+   "category": "foley",
+   "volume_db": 0.0,
+   "note": "NE-562 早上的櫃台：程式合成；見 tools/audio/synth_foley.py",
+   "variants": [
+    {
+     "pack": "synth_foley",
+     "file": "shop_bell_01.wav",
+     "mode": "whole",
+     "target_db": -24.0
+    }
+   ]
+  },
+  "ink_stamp": {
+   "category": "foley",
+   "volume_db": 0.0,
+   "note": "NE-562 早上的櫃台：程式合成；見 tools/audio/synth_foley.py",
+   "variants": [
+    {
+     "pack": "synth_foley",
+     "file": "ink_stamp_01.wav",
+     "mode": "whole",
+     "target_db": -20.0
+    }
+   ]
+  },
+  "felt_slide": {
+   "category": "foley",
+   "volume_db": 0.0,
+   "note": "NE-562 早上的櫃台：程式合成；見 tools/audio/synth_foley.py",
+   "variants": [
+    {
+     "pack": "synth_foley",
+     "file": "felt_slide_01.wav",
+     "mode": "whole",
+     "target_db": -26.0
+    }
+   ]
   }
  },
  "music": {

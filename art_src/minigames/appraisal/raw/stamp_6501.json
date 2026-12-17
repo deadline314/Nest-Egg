@@ -1,0 +1,7 @@
+{
+ "prompt": "This is an RGBA image with transparency. Anime cel-shaded illustration in the style of Studio Trigger's Cyberpunk Edgerunners: flat muted colors, bold clean black outlines, hard-edged two-tone shading, one small lit accent at most. A rubber stamp for office paperwork standing upright on its base: a turned wooden handle like a small mushroom, dark varnished brown wood worn pale where fingers hold it, on top of a flat square wooden block whose bottom face is a red rubber pad, smudged with dried red ink at the edges. Seen from the front and a little from above. A single object on its own, centred, filling about four fifths of the frame, lit from the upper left by a warm desk lamp, no hands, no table, no text, no letters, no numbers, no logo. The image has alpha channel and the background is transparent.",
+ "w": 832,
+ "h": 1216,
+ "steps": 30,
+ "seed": 6501
+}

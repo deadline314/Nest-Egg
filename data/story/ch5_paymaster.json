@@ -1337,6 +1337,162 @@
     ]
    }
   },
+  "ch5_t_counter_appraisal_watch_taken": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "榕伯　手錶續當一個月",
+     "ja": "榕じい　腕時計　ひと月延長",
+     "en": "Old Banyan — watch, renewed a month"
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch5_pawnshop_labels_matched",
+      "equals": true
+     },
+     {
+      "flag": "appraisal_watch",
+      "equals": "taken"
+     }
+    ]
+   },
+   "then": "ch5_dispatch_counter_appraisal_camera"
+  },
+  "ch5_t_counter_appraisal_watch_returned": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "榕伯　手錶　退回",
+     "ja": "榕じい　腕時計　返却",
+     "en": "Old Banyan — watch, handed back"
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch5_pawnshop_labels_matched",
+      "equals": true
+     },
+     {
+      "flag": "appraisal_watch",
+      "equals": "returned"
+     }
+    ]
+   },
+   "then": "ch5_dispatch_counter_appraisal_camera"
+  },
+  "ch5_t_counter_appraisal_camera_taken": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "相機一台　照保證單收",
+     "ja": "カメラ一台　保証書どおり預かり",
+     "en": "One camera — taken on the warranty"
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch5_pawnshop_labels_matched",
+      "equals": true
+     },
+     {
+      "flag": "appraisal_camera",
+      "equals": "taken"
+     }
+    ]
+   },
+   "then": "ch5_dispatch_counter_appraisal_ring"
+  },
+  "ch5_t_counter_appraisal_camera_returned": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "相機一台　號碼磨過，退回",
+     "ja": "カメラ一台　番号に削り跡、返却",
+     "en": "One camera — serial filed, handed back"
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch5_pawnshop_labels_matched",
+      "equals": true
+     },
+     {
+      "flag": "appraisal_camera",
+      "equals": "returned"
+     }
+    ]
+   },
+   "then": "ch5_dispatch_counter_appraisal_ring"
+  },
+  "ch5_t_counter_appraisal_ring_taken": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "金戒指一枚　利息當",
+     "ja": "金の指輪一つ　利息が質入れ",
+     "en": "One gold ring — pawned by Vig"
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch5_pawnshop_labels_matched",
+      "equals": true
+     },
+     {
+      "flag": "appraisal_ring",
+      "equals": "taken"
+     }
+    ]
+   },
+   "then": "ch5_dispatch_fee_ledger_page"
+  },
+  "ch5_t_counter_appraisal_ring_returned": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "金戒指一枚　退回",
+     "ja": "金の指輪一つ　返却",
+     "en": "One gold ring — handed back"
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch5_pawnshop_labels_matched",
+      "equals": true
+     },
+     {
+      "flag": "appraisal_ring",
+      "equals": "returned"
+     }
+    ]
+   },
+   "then": "ch5_dispatch_fee_ledger_page"
+  },
   "ch5_t_need_fee_pages": {
    "mode": "animated",
    "steps": [
@@ -4941,6 +5097,36 @@
      "when": {
       "all": [
        {
+        "flag": "ch5_pawnshop_labels_matched",
+        "equals": true
+       },
+       {
+        "flag": "appraisal_watch",
+        "equals": "taken"
+       }
+      ]
+     },
+     "target": "ch5_t_counter_appraisal_watch_taken"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch5_pawnshop_labels_matched",
+        "equals": true
+       },
+       {
+        "flag": "appraisal_watch",
+        "equals": "returned"
+       }
+      ]
+     },
+     "target": "ch5_t_counter_appraisal_watch_returned"
+    },
+    {
+     "when": {
+      "all": [
+       {
         "all": [
          {
           "flag": "ch5_pawnshop_labels_matched",
@@ -4978,6 +5164,123 @@
       ]
      },
      "target": "ch5_t_revisit_fee_ledger"
+    }
+   ]
+  },
+  "ch5_dispatch_fee_ledger_page": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch5_pawnshop_labels_matched",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch5_fee_ledger_read",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch5_fee_ledger_read",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch5_t_read_fee_ledger"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch5_pawnshop_labels_matched",
+        "equals": true
+       },
+       {
+        "flag": "ch5_fee_ledger_read",
+        "equals": true
+       }
+      ]
+     },
+     "target": "ch5_t_revisit_fee_ledger"
+    }
+   ]
+  },
+  "ch5_dispatch_counter_appraisal_camera": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch5_pawnshop_labels_matched",
+        "equals": true
+       },
+       {
+        "flag": "appraisal_camera",
+        "equals": "taken"
+       }
+      ]
+     },
+     "target": "ch5_t_counter_appraisal_camera_taken"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch5_pawnshop_labels_matched",
+        "equals": true
+       },
+       {
+        "flag": "appraisal_camera",
+        "equals": "returned"
+       }
+      ]
+     },
+     "target": "ch5_t_counter_appraisal_camera_returned"
+    }
+   ]
+  },
+  "ch5_dispatch_counter_appraisal_ring": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch5_pawnshop_labels_matched",
+        "equals": true
+       },
+       {
+        "flag": "appraisal_ring",
+        "equals": "taken"
+       }
+      ]
+     },
+     "target": "ch5_t_counter_appraisal_ring_taken"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch5_pawnshop_labels_matched",
+        "equals": true
+       },
+       {
+        "flag": "appraisal_ring",
+        "equals": "returned"
+       }
+      ]
+     },
+     "target": "ch5_t_counter_appraisal_ring_returned"
     }
    ]
   },

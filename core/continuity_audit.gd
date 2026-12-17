@@ -30,6 +30,8 @@ static var _dict_value_re := RegEx.create_from_string(": &\"([^\"]+)\"")
 static var _training_write_re := RegEx.create_from_string("(?:done|fail)_flag = &\"([^\"]+)\"")
 static var _skip_write_re := RegEx.create_from_string("skip_flags = PackedStringArray\\(([^)]*)\\)")
 static var _quoted_re := RegEx.create_from_string("\"([^\"]+)\"")
+## 小遊戲每一回合的結果旗標（MinigameData.rounds[i].flag，玩完時寫入收或退）。
+static var _minigame_round_write_re := RegEx.create_from_string("\"flag\": \"([^\"]+)\"")
 
 
 ## 旗標表：{ 旗標: {"writes": [出處…], "reads": [出處…]} }。
@@ -81,6 +83,9 @@ static func flag_table(scenes: Dictionary, death_tables: Dictionary, text_files:
 		for match in _channel_write_re.search_all(text):
 			for value in _dict_value_re.search_all(match.get_string(1)):
 				_add(table, value.get_string(1), "writes", "%s 的機關頻道" % path)
+		if text.contains("script_class=\"MinigameData\""):
+			for match in _minigame_round_write_re.search_all(text):
+				_add(table, match.get_string(1), "writes", "%s 的回合結果" % path)
 		if path.ends_with(".json"):
 			_add_chapter_rules(table, path, text)
 		if path.ends_with(".gd"):
