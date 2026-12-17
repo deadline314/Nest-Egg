@@ -5220,7 +5220,7 @@
 		},
 		"res://data/levels/ch5_phone_alley.tres": {
 			"layout": "res://data/levels/ch5_phone_alley_map.json",
-			"level_sha256": "7a2915a29bfbf0c6477ed3859e3fd1c1809ab7b66340554bf0bfc69e0b5987e7",
+			"level_sha256": "646333fab8cd4a71fb8938e1425b56f2cfa5faf9b99ca53151e078c54c5f5c0b",
 			"layout_sha256": "cad19cf4657489500e20d9519b230087eb8dfb5972ae9d9f172ecbc94d51a5ad",
 			"paths": {
 				"res://art/environment/scene_props/mezzanine/mezzanine__grating_stairs.png": true,

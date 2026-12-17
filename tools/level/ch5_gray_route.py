@@ -20,7 +20,7 @@ PORTALS = (
     ("Ⅶ", "gray_archive", "basement_archive", "archive_gray", "回當舖地下室", "Return to the pawnshop basement", "質屋の地下室に戻る", "", ""),
     ("Ⅷ", "street_phone", "phone_alley", "phone_street", "前往電話亭巷", "Go to Phone Booth Alley", "電話ボックス横丁へ",
      DECLINED, "先回當舖談清楚那份要約。"),
-    ("Ⅸ", "phone_street", "harbor_street", "street_phone", "回港區街道", "Return to Harbor Street", "港の通りに戻る", "", ""),
+    ("Ⅸ", "phone_street", "harbor_street", "street_phone", "回港區街道", "Return to Harbor Street", "港の通りへ戻る", "", ""),
     ("Ⅹ", "gray_phone", "phone_alley", "phone_gray", "從灰道走到電話亭", "Take the passage to the phone booth", "灰道から電話ボックスへ",
      LATCH, "先從灰道小桌那一側打開回口。"),
     ("Ⅺ", "phone_gray", "gray_path", "gray_phone", "從灰道回小桌", "Return to the service table", "灰道の小机に戻る",

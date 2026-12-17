@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""地圖產生器重跑檢查（NE-453）：不改動工作樹，重跑第一到四章的產生器，逐檔比對輸出和目前的資料。
+"""地圖產生器重跑檢查（NE-453）：不改動工作樹，重跑第一到六章的產生器，逐檔比對輸出和目前的資料。
 
 用法：python tools/level/check_generators.py [ch1 ch3 ...]
 每章在獨立的子程序裡跑；產生器寫進 data/ 的檔案全部改寫到暫存資料夾，repo 一個字都不動。
@@ -15,7 +15,7 @@ import sys
 import tempfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-CHAPTERS = ['ch1', 'ch2', 'ch3', 'ch4']
+CHAPTERS = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6']
 
 # 子程序：把對 data/ 的寫入改到暫存資料夾，寫過的檔案之後的讀取也從暫存讀（產生器寫完會讀回 JSON 驗證）。
 BOOTSTRAP = r'''
