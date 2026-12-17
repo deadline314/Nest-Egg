@@ -296,8 +296,13 @@ func _refresh_legend() -> void:
 	if not _is_open:
 		return
 	# 目前分頁可以多加一項（例如說明超出面板時的「捲動說明」）；放在最左，出現或消失時右邊固定的按鍵不移動。
-	var extra := _pages[_current].legend_extra() if _current >= 0 and _current < _pages.size() else ""
-	_legend_label.template = (extra + "　" if not extra.is_empty() else "") + _legend_template()
+	var page: InventoryPage = _pages[_current] if _current >= 0 and _current < _pages.size() else null
+	var extra := page.legend_extra() if page != null else ""
+	var confirm: Variant = page.confirm_item() if page != null else null
+	var template := _legend_template().replace("{confirm}", Labels.get_text(&"confirm") if confirm == null else str(confirm))
+	# 確認項目拿掉後不留兩個分隔
+	template = template.replace("　　", "　").replace("    ", "  ").strip_edges()
+	_legend_label.template = (extra + "　" if not extra.is_empty() else "") + template
 
 
 ## 這個畫面是否由背包鍵開啟（補給點之類由場景物件開啟的畫面覆寫成 false）。
