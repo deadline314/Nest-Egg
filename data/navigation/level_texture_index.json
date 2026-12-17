@@ -5643,7 +5643,7 @@
 		"res://data/levels/ch6_harbor_plaza.tres": {
 			"layout": "res://data/levels/ch6_harbor_plaza_map.json",
 			"level_sha256": "633a0515e17bc65e9ad80f1e459167fe7b1c3c030a41ab8609fe259fad977771",
-			"layout_sha256": "e1305aabd4c1a31433cd9f48a9fee337955dfed5e7db166b699f1054edabc41e",
+			"layout_sha256": "8dae06287bc97078e4d336abf79a4085f94a2192fcf7758bc5012ce35896e50e",
 			"paths": {
 				"res://art/environment/scene_props/mezzanine/mezzanine__grating_stairs.png": true,
 				"res://art/environment/scene_props/mezzanine/mezzanine__grating_stairs_n.png": false,
@@ -5660,6 +5660,9 @@
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__queue_barriers.png": true,
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__queue_barriers_n.png": false,
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__queue_barriers_glow.png": false,
+				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__flicker_lamp_post.png": true,
+				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__flicker_lamp_post_n.png": false,
+				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__flicker_lamp_post_glow.png": false,
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__plaza_screen.png": true,
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__plaza_screen_n.png": false,
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__plaza_screen_glow.png": false,

@@ -104,11 +104,24 @@ def plaza():
     room.prop("harbor_plaza__plaza_benches", 23)
     room.prop("harbor_plaza__loudspeaker_pole", 30, dx=-3.45)
     room.prop("harbor_plaza__queue_barriers", 41)
+    room.prop("anchor_phone_booth__flicker_lamp_post", 38)  # 排隊的人站在路燈底下（BG-124：矮牆後的樓退遠了，排隊那一段要有自己的光）
     room.prop("harbor_plaza__plaza_screen", 51)
     room.prop("harbor_plaza__freight_lift", 62, dx=-12.55, react="ch6_approach_lift")
     # 雨夜（SCRIPT_CH06 5、34 行，BG-123）：沒有區段時是預設的亮紫天空。和樓下電話亭巷同一場雨、同一套夜光；
     # 廣播站那套暴雨光（broadcast_storm）壓得太暗，牆和排隊的人都看不見。
     room.zone(0, "alley_calm")
+    # 混合版（BG-124）：廣場上沒有開在牆上的門，樓梯、貨梯和廣播喇叭都是獨立的擺設，
+    # 所以整圈是海邊防潮矮牆後、隔一條水道的街邊店面與鐵捲門街屋（這裡原本的兩種樓），只露出上面兩層，
+    # 上面照舊露出暴雨的天空；粉紅亮窗只在最上層。
+    room.buildings = [(0, "across_shopfront", "00", ["01", "20"], "00"),
+                      (8, "across_shutter_block", "00", ["03", "12"], "00"),
+                      (16, "across_shopfront", "00", ["10", "02"], "00"),
+                      (24, "across_shutter_block", "00", ["30", "21"], "00"),
+                      (32, "across_shopfront", "00", ["11", "20"], "00"),
+                      (40, "across_shutter_block", "00", ["03", "21"], "00"),
+                      (48, "across_shopfront", "00", ["01", "22"], "00"),
+                      (56, "across_shutter_block", "00", ["30", "12"], "00"),
+                      (64, "across_shopfront", "0", ["1", "2"], "0")]
     room.features = {"landmark": "廣場喇叭與貨梯", "loop": "貨梯上高架，出口仍可返回電話亭。"}
     return room
 
