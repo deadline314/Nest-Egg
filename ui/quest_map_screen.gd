@@ -7,12 +7,13 @@ extends Control
 signal closed
 const LIST_WIDTH := 200.0
 const INFO_WIDTH := 116.0
+## 篩選標籤的名稱本身就是說明，不另配一句「顯示進行中的任務。」。
 const FILTERS := {
-	"active": [["進行中", "進行中", "Active"], ["顯示進行中的任務。", "進行中のクエストを表示します。", "Show active quests."]],
-	"completed": [["已完成", "完了", "Done"], ["顯示已完成的任務。", "完了したクエストを表示します。", "Show completed quests."]],
-	"all": [["全部", "すべて", "All"], ["顯示全部任務。", "すべてのクエストを表示します。", "Show all quest types."]],
-	"main": [["主線", "メイン", "Main"], ["顯示主線任務。", "メインクエストを表示します。", "Show main quests."]],
-	"side": [["支線", "サブ", "Side"], ["顯示支線任務。", "サブクエストを表示します。", "Show side quests."]],
+	"active": [["進行中", "進行中", "Active"]],
+	"completed": [["已完成", "完了", "Done"]],
+	"all": [["全部", "すべて", "All"]],
+	"main": [["主線", "メイン", "Main"]],
+	"side": [["支線", "サブ", "Side"]],
 }
 const PAGES := ["quests", "region", "world"]
 const PAGE_NAMES := {"quests": ["任務", "クエスト", "Quests"], "region": ["區域地圖", "エリア", "Area"], "world": ["世界地圖", "全体", "World"]}
@@ -31,16 +32,11 @@ const LEGEND := [
 	["gate", ["閘門", "ゲート", "Gate"], ["選擇閘門圖示查看通行條件。", "アイコンを選ぶと通行条件を確認できます。", "Select a gate to see its requirement."]],
 ]
 const WORLD_LEGEND := [
-	["player", "▲", QuestMapCanvas.COLORS["player"], ["你的位置", "現在地", "You are here"],
-		["主角目前在這個區域。", "現在いるエリアです。", "This is your current area."]],
-	["goal", "◎", QuestMapCanvas.COLORS["goal"], ["追蹤目標", "追跡中の目標", "Tracked goal"],
-		["追蹤中的目標位於這個區域。", "追跡中の目標があるエリアです。", "The tracked goal is in this area."]],
-	["open", "━", QuestMapCanvas.WORLD_OPEN, ["可通行", "通行可能", "Open"],
-		["至少一處已發現的出入口可以通行。", "発見した出入口の少なくとも一つを通れます。", "At least one discovered entrance is open."]],
-	["blocked", "┉", QuestMapCanvas.WORLD_BLOCKED, ["受阻", "通行不可", "Blocked"],
-		["已發現的出入口目前受阻。", "発見した出入口は通れません。", "The discovered entrances are blocked."]],
-	["unknown", "…", QuestMapCanvas.WORLD_UNKNOWN, ["尚未確認", "未確認", "Unconfirmed"],
-		["先在區域內靠近出入口。", "エリア内で出入口を探します。", "Explore the area to discover its entrances."]],
+	["player", "▲", QuestMapCanvas.COLORS["player"], ["你的位置", "現在地", "You are here"]],
+	["goal", "◎", QuestMapCanvas.COLORS["goal"], ["追蹤目標", "追跡中の目標", "Tracked goal"]],
+	["open", "━", QuestMapCanvas.WORLD_OPEN, ["可通行", "通行可能", "Open"]],
+	["blocked", "┉", QuestMapCanvas.WORLD_BLOCKED, ["受阻", "通行不可", "Blocked"]],
+	["unknown", "…", QuestMapCanvas.WORLD_UNKNOWN, ["尚未確認", "未確認", "Unconfirmed"]],
 ]
 const SOURCE_MAP_COPY := {
 	"zh": {"center": "回到來源", "marker": "文件來源", "hint": "取得這份文件的地點。", "zoom": "放大來源周圍的地圖。"},
@@ -83,6 +79,8 @@ var _scroll_note: HBoxContainer
 var _scroll_keys: Label
 var _details_overflow := false
 var _detail_head: VBoxContainer
+var _area_info: VBoxContainer
+var _world_focus_pending := false
 var _title: Label
 var _area_caption: Label
 var _tabs: HBoxContainer
@@ -287,7 +285,8 @@ func _build(focus_first := true, map_zoom := 1.0, pan_center := Vector2.INF) -> 
 	else:
 		_build_map(map_zoom, pan_center)
 	_bind_hints(self)
-	if focus_first and not _buttons.is_empty():
+	_world_focus_pending = focus_first and _page == "world"
+	if focus_first and _page != "world" and not _buttons.is_empty():
 		_focus_first.call_deferred()
 
 
@@ -370,7 +369,8 @@ func _build_list_column() -> Control:
 		var text := _text(entry[0])
 		if key in ["active", "completed"]:
 			text = "%s %d" % [text, counts[key]]
-		var button := UiKit.button(text, _filter.bind(key), _text(entry[1]))
+		var button := UiKit.button(text, _filter.bind(key), "")
+		button.focus_entered.connect(func() -> void: _status.text = "")
 		button.toggle_mode = true
 		button.button_pressed = on
 		FlatStyle.chip(button, on)
@@ -494,14 +494,7 @@ func _select(id: String, focus_details := false) -> void:
 		return
 	var status := QuestCatalog.status(quest, GameState.world_flags)
 	var pinned := state.pinned_id == id and status != "completed"
-	var kind_text := _text(["主線任務", "メインクエスト", "Main quest"]) if quest["kind"] == "main" \
-		else _text(["支線任務", "サブクエスト", "Side quest"])
-	var status_text := _text(FILTERS["completed"][0]) if status == "completed" else _text(FILTERS["active"][0])
-	if status == "blocked":
-		status_text = _text(["暫時卡住", "進行不可", "Blocked"])
-	if pinned:
-		status_text += "　·　" + _text(["追蹤中", "追跡中", "Tracking"])
-	_detail_head.add_child(UiKit.caption("%s　／　%s" % [kind_text, status_text], Palette.MAGENTA if pinned else Palette.CYAN))
+	# 主線／支線、進行中／已完成已由左邊的篩選與分組標出，追蹤中在清單列上，卡住有自己的橫幅；標題上方不再重複一行。
 	var title := UiKit.heading(QuestCatalog.display_text(quest, "title"))
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_detail_head.add_child(title)
@@ -521,12 +514,20 @@ func _select(id: String, focus_details := false) -> void:
 		if QuestCatalog.flag_set(GameState.world_flags, str(entry["complete_flag"])):
 			done += 1
 	_details.add_child(FlatStyle.section(_text(["目標　%d／%d", "目標　%d／%d", "Objectives %d/%d"]) % [done, steps.size()]))
+	# 只列已完成的與現在這一步；後面的收成一行，不先講還沒發生的事。劇情要預告的任務在資料標 preview_steps。
+	var preview: bool = quest.get("preview_steps", false) or status == "completed"
+	var hidden := 0
 	for entry: Dictionary in steps:
 		var complete: bool = QuestCatalog.flag_set(GameState.world_flags, str(entry["complete_flag"]))
 		var current := not complete and entry == step
+		if not complete and not current and not preview:
+			hidden += 1
+			continue
 		var prefix := "✓ " if complete else "▶ " if current else "○ "
 		var color := Color(Palette.UI_MUTED, 0.7) if complete else Palette.CYAN if current else Palette.UI_MUTED
 		_wrapped(_details, prefix + QuestCatalog.display_text(entry, "title"), color)
+	if hidden > 0:
+		_wrapped(_details, _text(["還有 %d 步", "残り %d ステップ", "%d more steps"]) % hidden if hidden > 1 else _text(["還有 1 步", "残り 1 ステップ", "1 more step"]), Color(Palette.UI_MUTED, 0.7))
 	if not QuestCatalog.display_text(quest, "reward").is_empty():
 		_details.add_child(FlatStyle.section(_text(["獎勵", "報酬", "Reward"])))
 		_reward = _wrapped(_details, QuestCatalog.display_text(quest, "reward"), Palette.NEON_YELLOW)
@@ -644,6 +645,11 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 	# 先佔一行高，填入統計時版面不會再變一次（避免地圖在同一格重建兩次）。
 	var stats := UiKit.caption(" ")
 	info.add_child(stats)
+	if world_mode:
+		# 焦點所在的區域：名稱、去過沒、有沒有任務。
+		_area_info = VBoxContainer.new()
+		_area_info.add_theme_constant_override(&"separation", 1)
+		info.add_child(_area_info)
 	if not world_mode:
 		var tools := HFlowContainer.new()
 		tools.add_theme_constant_override(&"h_separation", 2)
@@ -676,7 +682,7 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 	info.add_child(FlatStyle.section(_text(legend_heading)))
 	if world_mode:
 		for item: Array in WORLD_LEGEND:
-			_add_map_legend(info, item[0], item[1], item[2], _text(item[3]), _text(item[4]))
+			_add_map_legend(info, item[0], item[1], item[2], _text(item[3]), "")
 	else:
 		for item: Array in LEGEND:
 			var source_marker: bool = showing_source and item[0] == "goal"
@@ -717,12 +723,21 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 		step = quest["steps"].back()
 	_canvas.goal = step.get("location", {}) if reference_location.is_empty() else reference_location
 	_canvas.goal_name = reference_label
-	_canvas.marker_selected.connect(func(text: String) -> void: _status.text = text)
+	if world_mode:
+		_canvas.area_focused.connect(_show_area_info)
+		_canvas.refreshed.connect(func() -> void:
+			if _world_focus_pending:
+				_world_focus_pending = false
+				_focus_world_node()
+			elif is_instance_valid(_area_info) and _area_info.get_child_count() == 0:
+				_show_area_info(player_path), CONNECT_ONE_SHOT)
+	else:
+		_canvas.marker_selected.connect(func(text: String) -> void: _status.text = text)
 	_canvas.area_selected.connect(_jump_to_map)
 	_canvas.connection_selected.connect(_jump_to_connection)
 	_canvas.refreshed.connect(func() -> void: stats.text = _map_stats(world_mode))
 	frame.add_child(_canvas)
-	_status.text = _text(["未探索處只顯示外框。選擇圖示查看說明。", "未探索の場所は輪郭だけ表示されます。アイコンで詳細を確認できます。", "Unexplored places show an outline. Select an icon for details."])
+	_status.text = "" if world_mode else _text(["未探索處只顯示外框。選擇圖示查看說明。", "未探索の場所は輪郭だけ表示されます。アイコンで詳細を確認できます。", "Unexplored places show an outline. Select an icon for details."])
 	_canvas.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_canvas.queue_refresh()
 
@@ -736,9 +751,19 @@ func _add_map_legend(info: Container, id: String, symbol: String, color: Color, 
 	glyph.position = Vector2(5, 1)
 	button.add_child(glyph)
 	info.add_child(button)
-	_buttons.append(button)
 	if not can_hide:
+		# 圖例是對照用的，不是選單：不能聚焦、不能按，焦點留在地圖上；也不畫成一格一格的按鈕。
+		button.focus_mode = Control.FOCUS_NONE
+		button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var plain := StyleBoxEmpty.new()
+		plain.content_margin_left = 8.0  # 留給左邊的符號
+		plain.content_margin_top = 1.0
+		plain.content_margin_bottom = 1.0
+		for state_name in [&"normal", &"hover", &"pressed", &"disabled", &"focus"]:
+			button.add_theme_stylebox_override(state_name, plain)
+		button.add_theme_color_override(&"font_color", Palette.UI_MUTED)
 		return
+	_buttons.append(button)
 	button.toggle_mode = true
 	button.set_pressed_no_signal(not _hidden_marker_kinds.has(id))
 	var update_display := func(shown: bool) -> void:
@@ -854,7 +879,54 @@ func _scroll_key_text() -> String:
 	return InputBindings.format("{aim_up}/{aim_down}") if InputBindings.using_gamepad else "PgUp/PgDn"
 
 
+## 世界地圖：焦點放在所在區域的節點（圖例不拿焦點）。
+func _focus_world_node() -> void:
+	if not is_instance_valid(_canvas):
+		return
+	var owner := get_viewport().gui_get_focus_owner()
+	if owner != null and _canvas.is_ancestor_of(owner):
+		return
+	for marker: Button in _canvas._markers:
+		if is_instance_valid(marker) and marker.get_meta(&"nav_key", "") == "area:" + player_path:
+			marker.grab_focus()
+			return
+	_show_area_info(player_path)
+
+
+func _show_area_info(level_path: String) -> void:
+	if not is_instance_valid(_area_info):
+		return
+	for child in _area_info.get_children():
+		_area_info.remove_child(child)
+		child.queue_free()
+	var data: LevelData = maps.areas.get(level_path, {}).get("data")
+	var visited: bool = state.explored.has(level_path) or level_path == player_path
+	var marker_text := ""
+	for marker: Button in _canvas._markers:
+		if is_instance_valid(marker) and marker.get_meta(&"nav_key", "") == "area:" + level_path:
+			marker_text = marker.text.trim_prefix("▲ ").trim_prefix("◎ ").trim_suffix(" ◆")
+	var name_text := marker_text if not marker_text.is_empty() else data.display_name_for(_display_language) if data != null else ""
+	_area_info.add_child(UiKit.label(name_text, UiKit.FS_BODY, Palette.UI_TEXT))
+	var lines: Array[String] = []
+	if level_path == player_path:
+		lines.append(_text(["▲ 你在這裡", "▲ 現在地", "▲ You are here"]))
+	elif not visited:
+		lines.append(_text(["還沒去過", "未訪問", "Not visited"]))
+	var quest := state.target(catalog, chapter, GameState.world_flags)
+	var step := QuestCatalog.current_step(quest, GameState.world_flags)
+	if not step.is_empty() and str(step.get("location", {}).get("level", "")) == level_path:
+		lines.append("◎ " + QuestCatalog.display_text(quest, "title"))
+	for line in lines:
+		var label := UiKit.caption(line, Palette.MAGENTA if line.begins_with("◎") else Palette.UI_MUTED)
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.custom_minimum_size.x = INFO_WIDTH
+		_area_info.add_child(label)
+
+
 func _focus_first() -> void:
+	if _page == "world":
+		_focus_world_node()
+		return
 	if not _buttons.is_empty() and is_instance_valid(_buttons[0]) and _buttons[0].is_inside_tree():
 		_buttons[0].grab_focus()
 

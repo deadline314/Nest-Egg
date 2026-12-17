@@ -667,11 +667,18 @@ func _test_ui(catalog: QuestCatalog, maps: QuestMapIndex) -> void:
 		await frames(3)
 		check(screen._body.get_global_rect().end.y <= 348, "navigation content fits 640x360 design: %s" % page)
 		for button: Button in screen.find_children("*", "Button", true, false):
-			check(not button.tooltip_text.is_empty(), "navigation button has readable tooltip: %s" % button.text)
+			# 篩選標籤的名稱就是說明；圖例不能聚焦，只是對照。兩者都不配說明句（NE-556 沒有新資訊的說明不顯示）。
+			var self_explaining: bool = str(button.get_meta(&"nav_key", "")).begins_with("filter:") or button.focus_mode == Control.FOCUS_NONE
+			check(self_explaining or not button.tooltip_text.is_empty(), "navigation button has readable tooltip: %s" % button.text)
 		if screen._canvas != null:
 			for marker in screen._canvas._markers:
 				marker.grab_focus()
-				check(screen._status.text == marker.tooltip_text, "focused map marker shows the same text as mouse tooltip: %s" % marker.text)
+				if page == "world":
+					# 世界地圖：焦點所在區域的事寫在左欄，不再重複到底部說明列。
+					var shown := screen._area_info.get_child_count() > 0 and (screen._area_info.get_child(0) as Label).text in marker.text
+					check(shown, "focused world node names its area in the side column: %s" % marker.text)
+				else:
+					check(screen._status.text == marker.tooltip_text, "focused map marker shows the same text as mouse tooltip: %s" % marker.text)
 	screen.show_page("quests", false)
 	await _key(KEY_E)
 	await frames(3)
@@ -785,7 +792,9 @@ func _test_ch2_connections(catalog: QuestCatalog) -> void:
 				"changing marker visibility leaves terrain, center and saved discovery unchanged")
 		screen.show_page("world")
 		await frames(2)
-		check(not _find_legend_button(screen, "blocked").toggle_mode, "world legend describes route states without filtering them")
+		var route_legend := _find_legend_button(screen, "blocked")
+		check(route_legend != null and not route_legend.toggle_mode and route_legend.focus_mode == Control.FOCUS_NONE,
+				"world legend describes route states without filtering them or taking focus")
 		screen.go_back()
 		await frames(3)
 		gate_filter = _find_legend_button(screen, "gate")
@@ -861,7 +870,7 @@ func _test_ch2_connections(catalog: QuestCatalog) -> void:
 
 
 func _find_legend_button(screen: QuestMapScreen, kind: String) -> Button:
-	for button in screen._buttons:
+	for button: Button in screen.find_children("*", "Button", true, false):
 		if button.get_meta(&"nav_key", "") == "legend:" + kind:
 			return button
 	return null
@@ -896,8 +905,9 @@ func _check_pawnshop_label(canvas: QuestMapCanvas) -> void:
 		flags |= TextServer.BREAK_GRAPHEME_BOUND
 	var lines := server.shaped_text_get_line_breaks(shaped, width, 0, flags)
 	server.free_rid(shaped)
-	check(lines.size() == 4 and not marker.text.substr(lines[2], lines[3] - lines[2]).strip_edges().begins_with("）"),
-		"a two-line world marker keeps the closing parenthesis with its name")
+	# 名字放得下一行就不折；折成兩行時括號不能單獨落到第二行開頭。
+	check(lines.size() == 2 or (lines.size() == 4 and not marker.text.substr(lines[2], lines[3] - lines[2]).strip_edges().begins_with("）")),
+		"a world marker keeps the closing parenthesis with its name (%d breaks, width %.0f)" % [lines.size(), width])
 
 
 func _test_completed_pin_label(screen: QuestMapScreen) -> void:
@@ -1394,7 +1404,7 @@ func _test_map_language(screen: QuestMapScreen) -> void:
 		Story.set_language("ja")
 		await _ui_frames(4)
 		node = _find_map_marker(screen._canvas, "area:" + PAWN)
-		check(node != null and node.has_focus() and node.tooltip_text == screen._status.text and node.tooltip_text.contains("の地図を開きます。"),
+		check(node != null and node.has_focus() and node.tooltip_text.contains("の地図を開きます。"),
 			"world map restores the same area marker and its Japanese focus hint")
 		await _joy(JOY_BUTTON_A)
 		await frames(3)
