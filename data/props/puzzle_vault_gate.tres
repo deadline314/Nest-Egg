@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MechanismData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/mechanism_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"puzzle_vault_gate"
+kind = 1
+display_name = "儲物間閘門"
+localized_names = Dictionary[String, String]({"en": "Storeroom gate", "ja": "物置のゲート"})
+hint = "閘門：開關在上面的平台上"
+localized_hints = Dictionary[String, String]({"en": "The lever for this gate is on the ledge above.", "ja": "このゲートのレバーは上の足場にある。"})
+color = Color(1.0, 0.72, 0.28, 1.0)
+channel = &"vault_cache"
+size_tiles = Vector2i(1, 6)

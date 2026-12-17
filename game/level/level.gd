@@ -1250,6 +1250,29 @@ func _spawn_challenges() -> void:
 		var challenge := AreaChallenge.new()
 		challenge.configure(challenge_data, _layout.tile_size)
 		add_child(challenge)
+	# 謎題房（NE-473）：一樣要在還原檢查點之前加進來，解開的狀態才會跟著存檔回來。
+	var switch_channels := {}
+	var mechanism_channels := {}
+	if not data.puzzle_rooms.is_empty():
+		for resource: Variant in data.legend.values():
+			var mechanism := resource as MechanismData
+			if mechanism != null and mechanism.channel != &"":
+				mechanism_channels[mechanism.channel] = true
+				if mechanism.kind == MechanismData.Kind.SWITCH:
+					switch_channels[mechanism.channel] = true
+	for room_data in data.puzzle_rooms:
+		if room_data == null:
+			push_error("[Level] %s 的謎題房有空項目，已略過" % data.id)
+			continue
+		var room_problems := room_data.validate()
+		room_problems.append_array(room_data.channel_problems(switch_channels, mechanism_channels))
+		for problem in room_problems:
+			push_error("[Level] %s：%s" % [data.id, problem])
+		if not room_problems.is_empty():
+			continue
+		var room := PuzzleRoom.new()
+		room.configure(room_data, _layout.tile_size)
+		add_child(room)
 
 
 static func _is_prop_resource(resource: Resource) -> bool:

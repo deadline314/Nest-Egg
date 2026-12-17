@@ -106,6 +106,8 @@ const MAX_CHANNEL_RESULT_FLAGS := 64
 @export var shootable_lamps := false
 ## 這一區的可選小挑戰（NE-410）；空的就沒有。
 @export var challenges: Array[AreaChallengeData] = []
+## 這一區的謎題房（NE-473）：用機關擋住、要想一下順序才過得去的路段；空的就沒有。
+@export var puzzle_rooms: Array[PuzzleRoomData] = []
 ## Horizontal span in authored columns where the camera reveals less of the hall.
 ## The zero vector disables this framing.
 @export var restrained_view_columns := Vector2i.ZERO

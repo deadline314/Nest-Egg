@@ -29,6 +29,7 @@ const HIDING_PATH := "res://data/props/hiding_spot.tres"
 const HIDING_MAP := "res://tests/fixtures/hiding_spot_map.json"
 const LATCH_PATH := "res://data/props/latch_door.tres"
 const LATCH_MAP := "res://tests/fixtures/latch_door_map.json"
+const PUZZLE_MAP := "res://tests/fixtures/puzzle_room_map.json"
 
 
 func run() -> void:
@@ -58,6 +59,7 @@ func run() -> void:
 	_test_weapon_grant_marker()
 	_test_guard_pierce()
 	await _test_weapon_grant_main_routes()
+	await _test_puzzle_room()
 	_test_mechanic_placements()
 	await _test_hazard_avoidance()
 	await _test_steam_blocks_sight()
@@ -1587,6 +1589,141 @@ func _test_latch_door() -> void:
 	check(level.player.global_position.x > door.global_position.x + 8.0, "the player walks straight through the opened shortcut")
 	await end_level(level)
 	GameState.clear_checkpoint()
+
+static func _puzzle_data(solve: Dictionary[StringName, bool]) -> PuzzleRoomData:
+	var room := PuzzleRoomData.new()
+	room.id = &"puzzle_test"
+	room.goal = "打開閘門。"
+	room.localized_goals = {"en": "Open the gate.", "ja": "ゲートを開ける。"}
+	room.hint = "兩個開關都要拉。"
+	room.localized_hints = {"en": "Both levers matter.", "ja": "両方のレバーが必要。"}
+	room.start_cell_x = 5
+	room.end_cell_x = 30
+	room.solve_states = solve
+	room.reset_channel = &"b"
+	room.hint_seconds = 10.0
+	room.reward_credits = 30
+	return room
+
+
+static func _puzzle_level(room: PuzzleRoomData) -> LevelData:
+	var lever_c := MechanismData.new()
+	lever_c.id = &"switch_c"
+	lever_c.kind = MechanismData.Kind.SWITCH
+	lever_c.channel = &"c"
+	var data := LevelData.new()
+	data.id = &"puzzle_room_test"
+	data.layout_path = PUZZLE_MAP
+	data.legend = {"s": load(SWITCH_PATH), "G": load(GATE_PATH), "r": load("res://data/props/switch_b.tres"), "c": lever_c}
+	data.puzzle_rooms = [room]
+	return data
+
+
+## 謎題房：進房提示目標、卡住一段時間才提示方向、達到完成條件才解開並只給一次獎勵、重置開關讓機關回到進房時的樣子、
+## 解開的狀態跟著檢查點；資料不合理時指出是哪一項。
+func _test_puzzle_room() -> void:
+	var bad := PuzzleRoomData.new()
+	bad.end_cell_x = 0
+	bad.hint_seconds = NAN
+	bad.goal = "x"
+	bad.reset_channel = &"a"
+	bad.solve_states = {&"a": true}
+	check(bad.validate().size() >= 4, "a broken range, timing, overlapping reset channel or missing text is reported: %s" % [bad.validate()])
+	var room := _puzzle_data({&"a": true, &"c": true})
+	check(room.validate().is_empty(), "the test puzzle room data is valid: %s" % [room.validate()])
+	var unwired := _puzzle_data({&"zz": true})
+	unwired.open_channel = &"nowhere"
+	var wiring := unwired.channel_problems({&"a": true, &"b": true}, {&"a": true, &"b": true})
+	check(wiring.size() == 2 and wiring[0].contains("puzzle_test") and wiring[0].contains("zz") and wiring[1].contains("nowhere"),
+			"a room whose condition or exit channel has no switch or gate in the area names the room and the channel: %s" % [wiring])
+	# 第一章倉庫深處的儲物間（第一個正式的謎題房）：資料合理、頻道在那一區都接得上。
+	var vault := load("res://data/levels/ch1_vault.tres") as LevelData
+	var vault_switches := {}
+	var vault_channels := {}
+	for resource: Variant in vault.legend.values():
+		if resource is MechanismData and (resource as MechanismData).channel != &"":
+			vault_channels[(resource as MechanismData).channel] = true
+			if (resource as MechanismData).kind == MechanismData.Kind.SWITCH:
+				vault_switches[(resource as MechanismData).channel] = true
+	check(vault.puzzle_rooms.size() == 1, "the chapter-one vault has its storeroom puzzle room")
+	for vault_room in vault.puzzle_rooms:
+		var vault_problems := vault_room.validate()
+		vault_problems.append_array(vault_room.channel_problems(vault_switches, vault_channels))
+		check(vault_problems.is_empty(), "the vault storeroom room data is valid and wired: %s" % [vault_problems])
+	var data := _puzzle_level(room)
+	var toasts: Array[String] = []
+	var record := func(text: String) -> void: toasts.append(text)
+	EventBus.toast_requested.connect(record)
+	var level := await start_level(data)
+	var rooms := runner.get_tree().get_nodes_in_group(PuzzleRoom.GROUP)
+	check(rooms.size() == 1, "the level spawns its puzzle room")
+	if rooms.is_empty():
+		EventBus.toast_requested.disconnect(record)
+		await end_level(level)
+		return
+	var puzzle := rooms[0] as PuzzleRoom
+	var lever_a := _find_at(level, ChannelSwitch, 8) as ChannelSwitch
+	var lever_c := _find_at(level, ChannelSwitch, 12) as ChannelSwitch
+	var reset_lever := _find_at(level, ChannelSwitch, 16) as ChannelSwitch
+	var gate := _find_at(level, Gate, 22) as Gate
+	var player := level.player
+	player.set_physics_process(false)
+
+	# 進房：提示一次目標。
+	player.global_position = Vector2(10.0 * 16.0, 20.0 * 16.0)
+	await physics_frames(3)
+	check(toasts.has(room.goal), "entering the room states its goal once")
+
+	# 只拉一個開關：還沒解開；重置後開關與閘門回到進房時的樣子。
+	lever_a.toggle()
+	await physics_frames(3)
+	check(gate.is_open and not puzzle.is_solved, "one lever alone opens its gate but does not solve the room")
+	reset_lever.toggle()
+	await physics_frames(3)
+	check(not lever_a.active and not gate.is_open and not puzzle.is_solved, "the reset lever puts the levers and gates back as they were on entry")
+
+	# 卡住一段時間才提示方向。
+	check(not puzzle.hint_shown(), "no hint before the player has been stuck for a while")
+	await physics_frames(int(room.hint_seconds * 60.0) + 10)
+	check(puzzle.hint_shown() and toasts.has(room.hint), "after being stuck for the set time the hint appears")
+
+	# 兩個開關都拉：解開、給一次獎勵；再拉重置不會把解開的房間關回去。
+	var before := Progression.credits
+	lever_a.toggle()
+	lever_c.toggle()
+	await physics_frames(3)
+	check(puzzle.is_solved and Progression.credits == before + room.reward_credits, "meeting every condition solves the room and pays once: %d -> %d" % [before, Progression.credits])
+	check(not puzzle.reset(), "a solved room cannot be reset")
+	check(WorldState.capture(runner.get_tree()).get(puzzle.state_key()) == true, "the solved state is part of the checkpoint snapshot")
+
+	# 從檢查點重來：解開的狀態還在，不會再給一次獎勵。
+	GameState.set_checkpoint(Vector2(4.0 * 16.0, 20.0 * 16.0), {}, WorldState.capture(runner.get_tree()))
+	await end_level(level)
+	level = await spawn_level(data)
+	var respawn_credits := Progression.credits
+	puzzle = runner.get_tree().get_nodes_in_group(PuzzleRoom.GROUP)[0] as PuzzleRoom
+	gate = _find_at(level, Gate, 22) as Gate
+	level.player.set_physics_process(false)
+	level.player.global_position = Vector2(10.0 * 16.0, 20.0 * 16.0)
+	await physics_frames(5)
+	check(puzzle.is_solved and gate.is_open and Progression.credits == respawn_credits, "after respawning the room stays solved, its gate stays open and nothing is paid again (solved %s, gate %s, credits %d -> %d)" % [puzzle.is_solved, gate.is_open, respawn_credits, Progression.credits])
+	await end_level(level)
+	GameState.clear_checkpoint()
+
+	# 沒有開關條件的房間：走過終點就算解開。
+	var reach_room := _puzzle_data({})
+	reach_room.reset_channel = &""
+	level = await start_level(_puzzle_level(reach_room))
+	puzzle = runner.get_tree().get_nodes_in_group(PuzzleRoom.GROUP)[0] as PuzzleRoom
+	level.player.set_physics_process(false)
+	level.player.global_position = Vector2(10.0 * 16.0, 20.0 * 16.0)
+	await physics_frames(3)
+	check(not puzzle.is_solved, "a reach-the-end room is not solved while the player is still inside")
+	level.player.global_position = Vector2(32.0 * 16.0, 20.0 * 16.0)
+	await physics_frames(3)
+	check(puzzle.is_solved, "walking past the end solves a room without lever conditions")
+	await end_level(level)
+	EventBus.toast_requested.disconnect(record)
 
 ## 誘餌收音機（NE-404）：射中才播、敵人打不開；範圍內沒發現玩家的敵人走過去盯著看、看不到背後；被打就醒；播完就壞。
 func _test_decoy_radio() -> void:

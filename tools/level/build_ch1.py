@@ -1749,6 +1749,12 @@ def write_level(area, theme_key=None, level_id=None, map_name=None, persist=True
         script = w.ext('res://data/scripts/area_challenge_data.gd', 'Script')
         refs = ', '.join(f'ExtResource("{w.ext(path)}")' for path in challenges)
         res.append(f'challenges = Array[ExtResource("{script}")]([{refs}])')
+    # 謎題房（NE-473）：area.puzzle_rooms 是 data/puzzles/ 底下的資源路徑。
+    puzzle_rooms = getattr(area, 'puzzle_rooms', [])
+    if puzzle_rooms:
+        script = w.ext('res://data/scripts/puzzle_room_data.gd', 'Script')
+        refs = ', '.join(f'ExtResource("{w.ext(path)}")' for path in puzzle_rooms)
+        res.append(f'puzzle_rooms = Array[ExtResource("{script}")]([{refs}])')
     opts.setdefault('death_credit_cap', 250)
     for key, value in opts.items():
         res.append(f'{key} = {value}')
@@ -2114,7 +2120,27 @@ def build_warehouse_pair():
     front.map_extra['locked_checkpoints'] = [{'cell': [x, y], 'flag': 'watchdog_defeated'}
                                              for y in range(front.h) for x in range(gate_x + 1, front.w) if front.grid.at(x, y) == 'C']
     assert front.map_extra['locked_checkpoints'], 'warehouse: the gate-hall booth behind the watchdog partition is missing'
+    _vault_cache_puzzle(back)
     return front, back
+
+
+def _vault_cache_puzzle(back):
+    """第一個謎題房（玩法線 NE-473）：倉庫深處地面大廳的東端，不在主線上（主線走階梯上資料盤與上層走道）。
+    儲物間的開關在離地 7 格的平台上（徒手最多跳 5.5 格），要先射斷吊鏈讓貨箱落地、踩著貨箱（2 格）跳上去；
+    拉下開關，平台底下儲物間的閘門打開，裡面是一支醫療針。平台頭上蓋一層樓板，從上層走道或資料盤後的
+    窄台跳下來只會落在樓板上，碰不到開關。拿到資料盤後的空中再躍搆得到平台，算另一種解法。"""
+    RES.update({'⊶': 'res://data/props/puzzle_vault_lever.tres', '⊷': 'res://data/props/puzzle_vault_gate.tres'})
+    for (x, y) in ((x, y) for y in (36, 37, 38, 39, 40, 41, 42) for x in range(104, 123)):
+        assert back.grid.at(x, y) in ('.', '*'), f'vault puzzle: cell {x},{y} is {back.grid.at(x, y)!r}'
+    back.block(104, 122, 36, 36)        # 樓板：擋住從上面跳下來的路
+    back.block(113, 122, 42, 42)        # 開關平台（同時是儲物間的天花板）
+    back.put(116, 41, '⊶')              # 儲物間開關
+    back.put(113, 48, '⊷')              # 儲物間閘門（6 格高，封住平台底下）
+    back.put(119, 48, 'i')              # 儲物間裡的醫療針（不放信用點：第一章收支比例已經算好；護盾電池全章只放一個，NE-473）
+    back.put(110, 48, '‼')              # 吊在樓板下的貨箱：落地後當墊腳
+    back.puzzle_rooms = ['res://data/puzzles/ch1_vault_cache.tres']
+    # 樓板正下方原本就有一盞燈（第 106 欄）：寫明燈具、不壞不閃，吊著的貨箱和平台才看得清楚。
+    back.fixed_lamps({(106, 37): 'tube_batten'}, existing=True)
 
 
 def _v2_route_checks(area):
@@ -2130,7 +2156,8 @@ def _v2_route_checks(area):
             ('dry', RouteState('dry', mechanisms={'watchdog_gate':True,'flood_a':True,'flood_b':True,'flood_c':False}), [('plate',(123,54))], [('exit',(162,16))]),
             ('flooded', RouteState('flooded', mechanisms={'watchdog_gate':True,'flood_a':True,'flood_b':True,'flood_c':True}), [('exit',(162,16))], [])],
         'vault': [('before_disk', RouteState('before_disk'), [('disk',(40,28)),('handoff',(120,12)),
-                                                           ('street_loop',(116,12)),('secret',(118,28))], [])],
+                                                           ('street_loop',(116,12)),('secret',(118,28))],
+                   [('puzzle_lever',(116,41))])],   # 儲物間開關（NE-473）：不踩貨箱上不去
     }
     problems = []
     for name, state, goals, forbidden in scenarios[area.id]:
