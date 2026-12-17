@@ -1,0 +1,10 @@
+{
+ "prompt": "This is an RGBA image with transparency. Anime cel-shaded prop art in the style of Studio Trigger's Cyberpunk Edgerunners: flat muted colors, bold clean black outlines, hard-edged two-tone shading. A single handheld improvised riot shield seen straight from the front, standing upright, the whole object inside the frame and filling nine tenths of the picture height. It is a tall narrow rectangle cut from a rusty corrugated steel shipping-container door, vertical ribs, the top corners cut off at an angle, the edges bent over and riveted, a strip of dented steel bolted across the middle. A crude orange spray-painted debt collector's mark on the face: one rough circle with a slash through it. Two short horizontal strips of yellow reflective safety tape near the top and the bottom, worn and peeling. Dull grey-brown steel with rust streaks and scuffs, matte not glossy. Uneven rough hand-inked linework, gritty grime. No hands, no person, no handle visible from the front, no text, no glow, no bloom, no ground, no shadow. The image has alpha channel and the background is transparent.",
+ "seed": 47501,
+ "size": [
+  640,
+  1408
+ ],
+ "steps": 25,
+ "model": "Qwen Image 2.1 (tools/comfyui/comfy_api.py)"
+}

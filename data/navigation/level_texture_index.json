@@ -2014,6 +2014,9 @@
 				"res://art/characters/ch2_escort/parts/leg_upper_n.png": true,
 				"res://art/characters/ch2_escort/parts/pelvis.png": true,
 				"res://art/characters/ch2_escort/parts/pelvis_n.png": true,
+				"res://art/characters/ch2_escort/parts/riot_shield.png": true,
+				"res://art/characters/ch2_escort/parts/riot_shield_glow.png": true,
+				"res://art/characters/ch2_escort/parts/riot_shield_n.png": true,
 				"res://art/characters/ch2_escort/parts/torso.png": true,
 				"res://art/characters/ch2_escort/parts/torso_n.png": true
 			}
@@ -2292,6 +2295,9 @@
 				"res://art/characters/ch2_escort/parts/leg_upper_n.png": true,
 				"res://art/characters/ch2_escort/parts/pelvis.png": true,
 				"res://art/characters/ch2_escort/parts/pelvis_n.png": true,
+				"res://art/characters/ch2_escort/parts/riot_shield.png": true,
+				"res://art/characters/ch2_escort/parts/riot_shield_glow.png": true,
+				"res://art/characters/ch2_escort/parts/riot_shield_n.png": true,
 				"res://art/characters/ch2_escort/parts/torso.png": true,
 				"res://art/characters/ch2_escort/parts/torso_n.png": true
 			}
