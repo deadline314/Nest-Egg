@@ -1700,7 +1700,14 @@ func _test_umbrella_handling() -> void:
 		var problems := "；".join(CutsceneChecker.validate(id, scene, speakers)).split("；")
 		var umbrella := Array(problems).filter(func(line: String) -> bool: return line.contains("傘"))
 		check(umbrella.is_empty(), "%s 的傘角度與握點通過檢查：%s" % [id, "；".join(PackedStringArray(umbrella))])
+		var heard: Array[StringName] = []
+		var listen := func(sound: StringName) -> void: heard.append(sound)
+		Sfx.sound_played.connect(listen)
 		await _sample_umbrellas(StringName(id), scene)
+		Sfx.sound_played.disconnect(listen)
+		if id == "ch2_t_s14_quiet":
+			# BG-133：拿起收好的傘與裝備袋，自動配布料聲。
+			check(heard.has(&"brush_cloth"), "%s 拿起傘與袋子有布料聲（%s）" % [id, heard])
 	# 負面：撐開的傘斜 -1.03 弧度（舊排法斜插在長椅上）、握在傘面上，都要被抓到。
 	var tilted := {"steps": [{"do": "scene", "id": "ch2_medic_transport", "props": {"egret_broken_umbrella": {"angle": -1.03}}}]}
 	check("

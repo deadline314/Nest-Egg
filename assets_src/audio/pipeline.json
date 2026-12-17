@@ -3886,6 +3886,40 @@
      "target_db": -34.0
     }
    ]
+  },
+  "foley_paper": {
+   "category": "foley",
+   "volume_db": 0.0,
+   "note": "BG-133 過場拿起、放下紙張類道具（data/audio/cutscene_foley.json）",
+   "variants": [
+    {
+     "pack": "oga_scorchers-foley-sounds",
+     "file": "paper_rustling.wav",
+     "start": 0.58,
+     "end": 0.8999999999999999,
+     "max_len": 0.32,
+     "target_db": -26.0,
+     "fade_out_ms": 60.0
+    },
+    {
+     "pack": "oga_scorchers-foley-sounds",
+     "file": "paper_rustling.wav",
+     "start": 1.22,
+     "end": 1.54,
+     "max_len": 0.32,
+     "target_db": -26.0,
+     "fade_out_ms": 60.0
+    },
+    {
+     "pack": "oga_scorchers-foley-sounds",
+     "file": "paper_rustling.wav",
+     "start": 1.62,
+     "end": 1.9400000000000002,
+     "max_len": 0.32,
+     "target_db": -26.0,
+     "fade_out_ms": 60.0
+    }
+   ]
   }
  },
  "music": {

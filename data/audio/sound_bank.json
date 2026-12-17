@@ -1884,6 +1884,16 @@
    "volume_db": 0.0,
    "note": "BG-131 會動的場景部件的定點迴圈（data/audio/prop_loops.json）：霓虹與燈管的電流聲",
    "loop": true
+  },
+  "foley_paper": {
+   "files": [
+    "res://audio/sfx/foley_paper_01.ogg",
+    "res://audio/sfx/foley_paper_02.ogg",
+    "res://audio/sfx/foley_paper_03.ogg"
+   ],
+   "pack": "oga_scorchers-foley-sounds",
+   "volume_db": 0.0,
+   "note": "BG-133 過場拿起、放下紙張類道具（data/audio/cutscene_foley.json）"
   }
  }
 }

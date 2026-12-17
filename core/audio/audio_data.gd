@@ -49,3 +49,14 @@ static func read_range(value: Variant, fallback := Vector2.ONE) -> Vector2:
 	if low <= 0.0 or high < low:
 		return fallback
 	return Vector2(low, high)
+
+
+## 依 [[名稱片段, 種類], …] 的順序找第一個出現在 id 裡的片段（從底線分段的開頭比對："cup" 對得到 rin_roof_cup，也對得到 cupboard，對不到 teacup）；都沒有回傳空字串。
+static func keyword_kind(id: String, keywords: Variant) -> String:
+	if typeof(keywords) != TYPE_ARRAY:
+		return ""
+	var text := "_" + id
+	for pair: Variant in keywords:
+		if typeof(pair) == TYPE_ARRAY and pair.size() == 2 and text.contains("_" + str(pair[0])):
+			return str(pair[1])
+	return ""

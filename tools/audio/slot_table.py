@@ -145,6 +145,7 @@ SFX = [
     # ---- 機關與場景 ENV
     ("ch2_radio_static", "ENV", "工作檯收音機的雜訊", "凜接錯線或調頻越過刻線時，收音機短暫響一次", "ELC", ["AMB"], {"dur": [0.1, 1.0], "kw": ["radio", "static"]}),
     ("ch2_roof_cup", "ENV", "陶器放下", "第二章的茶杯回到茶箱，或洗好的碗碰到架子", "ITM", [], {"dur": [0.1, 0.9], "kw": ["dishes", "cup", "ceramic"]}),
+    ("foley_paper", "ENV", "過場拿放紙張", "過場演員拿起、放下信、收據、合約、筆記本", "ITM", [], {"dur": [0.15, 0.8], "kw": ["paper", "rustle", "page", "letter"]}),
     ("ch2_sink_rinse", "ENV", "洗碗池流水", "第二章阿梨家開始沖碗時短暫播放", "OTH", ["AMB"], {"dur": [0.4, 12.0], "kw": ["faucet", "sink", "water"]}),
     ("switch", "ENV", "開關", "撥動機關開關、電源開關", "MEC", [], {"hint": ["switch_lever_button"]}),
     ("gate", "ENV", "閘門", "門閂門升起、遭遇區域封門與開門、淹水坑閘門", "MEC", [], {"hint": ["gate_shutter"]}),

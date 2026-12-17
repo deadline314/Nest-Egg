@@ -1,0 +1,182 @@
+{
+ "_說明": "BG-133 過場演員的小動作聲：拿起、放下道具依材質配一聲（id 優先，其次名稱片段，依順序比對；none＝不發聲），坐下、蹲下、躺下與起身配一聲衣物摩擦。音量比對白小。",
+ "kinds": {
+  "paper": {
+   "sound": "foley_paper",
+   "volume_db": -13.0
+  },
+  "ceramic": {
+   "sound": "ch2_roof_cup",
+   "volume_db": -9.0
+  },
+  "cloth": {
+   "sound": "brush_cloth",
+   "volume_db": -10.0
+  },
+  "keys": {
+   "sound": "pickup",
+   "volume_db": -14.0
+  }
+ },
+ "keywords": [
+  [
+   "slip",
+   "paper"
+  ],
+  [
+   "receipt",
+   "paper"
+  ],
+  [
+   "letter",
+   "paper"
+  ],
+  [
+   "envelope",
+   "paper"
+  ],
+  [
+   "contract",
+   "paper"
+  ],
+  [
+   "copy",
+   "paper"
+  ],
+  [
+   "ledger",
+   "paper"
+  ],
+  [
+   "notebook",
+   "paper"
+  ],
+  [
+   "tag",
+   "paper"
+  ],
+  [
+   "pass",
+   "paper"
+  ],
+  [
+   "document",
+   "paper"
+  ],
+  [
+   "photo",
+   "paper"
+  ],
+  [
+   "map",
+   "paper"
+  ],
+  [
+   "note",
+   "paper"
+  ],
+  [
+   "cup",
+   "ceramic"
+  ],
+  [
+   "mug",
+   "ceramic"
+  ],
+  [
+   "bowl",
+   "ceramic"
+  ],
+  [
+   "kettle",
+   "ceramic"
+  ],
+  [
+   "soup",
+   "ceramic"
+  ],
+  [
+   "teapot",
+   "ceramic"
+  ],
+  [
+   "meal_cover",
+   "ceramic"
+  ],
+  [
+   "plate",
+   "ceramic"
+  ],
+  [
+   "dish",
+   "ceramic"
+  ],
+  [
+   "raincoat",
+   "cloth"
+  ],
+  [
+   "coat",
+   "cloth"
+  ],
+  [
+   "towel",
+   "cloth"
+  ],
+  [
+   "cloth",
+   "cloth"
+  ],
+  [
+   "tarp",
+   "cloth"
+  ],
+  [
+   "umbrella",
+   "cloth"
+  ],
+  [
+   "bag",
+   "cloth"
+  ],
+  [
+   "jacket",
+   "cloth"
+  ],
+  [
+   "blanket",
+   "cloth"
+  ],
+  [
+   "scarf",
+   "cloth"
+  ],
+  [
+   "key",
+   "keys"
+  ],
+  [
+   "keys",
+   "keys"
+  ],
+  [
+   "lock",
+   "keys"
+  ],
+  [
+   "coin",
+   "keys"
+  ]
+ ],
+ "props": {},
+ "body": {
+  "sound": "brush_cloth",
+  "volume_db": -12.0,
+  "low_poses": [
+   "sit",
+   "low_kneel",
+   "squat",
+   "lie"
+  ]
+ }
+}

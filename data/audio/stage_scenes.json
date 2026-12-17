@@ -292,6 +292,22 @@
    },
    "tip": "依序是人形的對講機、機械的上揚掃描、生物的低吼；遊戲裡再小 6 分貝，比預備動作的聲音小（BG-130）"
   },
+  "chr_cutscene_foley": {
+   "name": "過場的小動作（紙、杯、布、鑰匙、坐下）",
+   "group": "角色",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "foley_paper",
+     "ch2_roof_cup",
+     "brush_cloth",
+     "pickup",
+     "brush_cloth"
+    ],
+    "gap": 1.0
+   },
+   "tip": "過場演員拿起、放下東西時依材質自動配的聲音，最後一聲是坐下或起身；遊戲裡比這裡小 9～14 分貝，比對白小（BG-133）"
+  },
   "chr_behave_sniper": {
    "name": "狙擊手出手",
    "group": "角色",
@@ -2559,6 +2575,9 @@
   ],
   "P-ENV-041": [
    "env_prop_loops_street"
+  ],
+  "P-ENV-042": [
+   "chr_cutscene_foley"
   ]
  }
 }
