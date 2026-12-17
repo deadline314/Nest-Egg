@@ -1,6 +1,6 @@
 """Draw the close-up of Ye's confidentiality offer for CH5-3 (ST-71): the sheet she lays on the pawnshop counter.
 
-Same table, paper and type as the CH5-2 appendix close-up (tools/assets/build_ch5_appendix_insert.py), so the two
+Same table, paper, type and paper treatment as the CH5-2 appendix close-up (tools/assets/build_ch5_appendix_insert.py), so the two
 pages read as a pair: the same 480,000 in the same large figures. No words, nothing to translate: a header code, the
 figure, and a single column, Rin's (R-0417), with an empty signature line. There is no second party: the money comes
 from the company and only she signs.
@@ -13,23 +13,24 @@ import random
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 import texture_import
-from build_ch5_appendix_insert import FAINT, FONT, H, INK, PAPER, ROOT, RULE, W, _shadow, _table
+from build_ch5_appendix_insert import FAINT, FONT, INK, PAPER, ROOT, RULE, lay_on_table
+from insert_paper import H, W
 
 OUT = ROOT / "art/environment/scene_props/ch5_offer"
 PAGE = (330, 60, 950, 690)
 COLUMN = (430, 850)
 COLUMN_TOP = 476
 FIGURE_FOCUS = (640, 330)   # the 480,000, for the camera (texture pixels)
+TILT = 0.8
+COUNTER_LAMP = dict(center=(640, -120), color=(255, 210, 150), ambient=(104, 84, 66), reach=1250, floor=140)   # 吊燈就在櫃台正上方
 
 
 def page() -> Image.Image:
-    image = _table()
-    _shadow(image, PAGE)
-    draw = ImageDraw.Draw(image)
-    draw.rectangle(PAGE, fill=PAPER)
+    sheet = Image.new("RGB", (W, H), PAPER)
+    draw = ImageDraw.Draw(sheet)
     small = ImageFont.truetype(str(FONT), 22)
     mid = ImageFont.truetype(str(FONT), 34)
     big = ImageFont.truetype(str(FONT), 132)
@@ -51,11 +52,7 @@ def page() -> Image.Image:
     draw.text((x0 + 24, COLUMN_TOP + 14), "R-0417", font=mid, fill=INK)
     draw.line((x0 + 24, COLUMN_TOP + 134, x1 - 24, COLUMN_TOP + 134), fill=INK, width=2)   # signature line, empty
     draw.text((x0 + 24, COLUMN_TOP + 140), "x", font=small, fill=FAINT)
-    # the counter lamp hangs right above: an even pool of light, falling off to the corners
-    light = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(light).ellipse((140, -180, 1140, 820), fill=64)
-    image.paste((255, 214, 150), mask=light.filter(ImageFilter.GaussianBlur(140)))
-    return image
+    return lay_on_table(sheet, PAGE, 9, TILT, COUNTER_LAMP)
 
 
 def main() -> int:

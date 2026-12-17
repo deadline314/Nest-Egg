@@ -1,0 +1,31 @@
+{
+ "camera": {
+  "pos": [
+   320.0,
+   180.0
+  ],
+  "zoom": 1.0
+ },
+ "floor": 330.0,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#0c0806",
+   "bottom": "#1a120c",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "id": "tags_close",
+   "path": "res://art/environment/scene_props/ch5_shop/ch5_shop__tags_close.png",
+   "pos": [
+    64.0,
+    36.0
+   ],
+   "scale": 0.4,
+   "source_width": 1280,
+   "filter": "linear",
+   "lighting": "baked"
+  }
+ ]
+}

@@ -1,6 +1,8 @@
 """Draw the close-up of the memory redemption appendix for CH5-2 (ST-71): the page Old K leaves on the basement table.
 
 1280x720, the page seen from above on the dark table under the hanging lamp, like the chapter four ledger close-up.
+Paper grain, worn edges and the lamp come from insert_paper.py (the chapter four counter note's treatment), graded
+into the basement's warm dark: the lamp hangs to the upper left, so the anchor column sits toward the dim side.
 No words, so nothing to translate: a header code, the redemption fee 480,000 in large type, and two consent columns
 at the bottom. The left column is the recipient's: printed with Rin's code R-0417 (the same code as her row in the
 factory's original ledger) and an empty signature line. The right column is the anchor's: the code is blank and the
@@ -14,40 +16,45 @@ import random
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 import texture_import
+from insert_paper import H, W, drop_shadow, lamp, wood, worn
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "art/environment/scene_props/ch5_appendix"
 FONT = ROOT / "art/fonts/IBMPlexMono-Medium.ttf"
-W, H = 1280, 720
-TABLE = (46, 34, 22)
-PAPER = (226, 218, 194)
+TABLE = (68, 48, 30)                  # 遊戲的調色會把很暗的綠、藍壓到 0：桌面太暗時燈光的漸層會斷成一道斜線
+PAPER = (224, 210, 178)                # 舊的影印紙，偏暖
 RULE = (170, 160, 134)
 INK = (36, 34, 42)
 FAINT = (120, 112, 98)
 PAGE = (250, 40, 1030, 700)
 COLUMNS = ((300, 620), (660, 980))    # recipient, anchor (x0, x1 on the page)
-COLUMN_TOP = 470
-ANCHOR_FOCUS = (820, 560)              # the empty anchor column, for the camera (texture pixels)
+COLUMN_TOP = 400                       # 欄位放高一點：鏡頭停在錨點欄時，簽名線要在對話框上面、畫面又不推出圖外
+ANCHOR_FOCUS = (820, 495)              # the empty anchor column, for the camera (texture pixels)
+TILT = -1.2                            # 放在桌上有點歪（度）
+BASEMENT_LAMP = dict(center=(400, -160), color=(255, 204, 146), ambient=(112, 88, 66), reach=1650, floor=150)
 
 
-def _table() -> Image.Image:
-    image = Image.new("RGB", (W, H), TABLE)
-    draw = ImageDraw.Draw(image)
-    rng = random.Random(480)
-    for _ in range(240):   # wood grain
-        y = rng.randrange(H)
-        shade = rng.randint(-7, 7)
-        draw.line([(0, y), (W, y + rng.randint(-5, 5))], fill=tuple(max(0, c + shade) for c in TABLE), width=rng.randint(1, 3))
-    return image
+def lay_on_table(sheet: Image.Image, box: tuple[int, int, int, int], seed: int, tilt: float, light: dict) -> Image.Image:
+    """紙面（整張畫面大小，內容已經畫在 box 裡）→ 紙纖維與舊紙邊 → 轉歪一點放到桌上、底下一層影子 → 整張受燈光。"""
+    sheet = worn(sheet, box, seed)
+    shape = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shape).rectangle(box, fill=255)
+    center = ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
+    sheet = sheet.rotate(tilt, resample=Image.BICUBIC, center=center)
+    shape = shape.rotate(tilt, resample=Image.BICUBIC, center=center)
+    table = wood(TABLE, seed, (-7, 7))
+    drop_shadow(table, shape)
+    table.paste(sheet, (0, 0), shape)
+    return lamp(table, **light)
 
 
-def _shadow(image: Image.Image, box: tuple[int, int, int, int]) -> None:
-    mask = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(mask).rectangle((box[0] + 12, box[1] + 16, box[2] + 12, box[3] + 16), fill=150)
-    image.paste((10, 7, 4), mask=mask.filter(ImageFilter.GaussianBlur(14)))
+def _staple(draw: ImageDraw.ImageDraw, x: int, y: int) -> None:
+    """左上角的釘書針（2 / 2 是釘在一起的第二頁）：一道亮邊、一道暗邊。"""
+    draw.line((x, y, x + 46, y - 10), fill=(120, 116, 110), width=5)
+    draw.line((x, y - 3, x + 46, y - 13), fill=(214, 210, 200), width=2)
 
 
 def _column(draw: ImageDraw.ImageDraw, x0: int, x1: int, code: str | None, small, mid) -> None:
@@ -65,10 +72,8 @@ def _column(draw: ImageDraw.ImageDraw, x0: int, x1: int, code: str | None, small
 
 
 def page() -> Image.Image:
-    image = _table()
-    _shadow(image, PAGE)
-    draw = ImageDraw.Draw(image)
-    draw.rectangle(PAGE, fill=PAPER)
+    sheet = Image.new("RGB", (W, H), PAPER)
+    draw = ImageDraw.Draw(sheet)
     small = ImageFont.truetype(str(FONT), 22)
     mid = ImageFont.truetype(str(FONT), 34)
     big = ImageFont.truetype(str(FONT), 132)
@@ -76,7 +81,7 @@ def page() -> Image.Image:
     draw.text((300, 78), "SQ-07 / R", font=mid, fill=INK)
     draw.text((980, 84), "2 / 2", font=small, fill=FAINT, anchor="ra")
     draw.line((290, 132, 990, 132), fill=INK, width=3)
-    for y in (172, 204, 236):   # the clause lines above, too small to read at this distance
+    for y in (164, 192, 220):   # the clause lines above, too small to read at this distance
         rng = random.Random(y)
         x = 300
         while x < 960:
@@ -84,18 +89,12 @@ def page() -> Image.Image:
             draw.line((x, y, min(x + length, 980), y), fill=(150, 142, 120), width=6)
             x += length + rng.randint(10, 22)
     # the fee
-    draw.text((640, 340), "480,000", font=big, fill=INK, anchor="mm")
-    draw.line((330, 420, 950, 420), fill=RULE, width=2)
+    draw.text((640, 298), "480,000", font=big, fill=INK, anchor="mm")
+    draw.line((330, 374, 950, 374), fill=RULE, width=2)
     _column(draw, *COLUMNS[0], "R-0417", small, mid)
     _column(draw, *COLUMNS[1], None, small, mid)
-    # lamp light from the top left, falling off toward the anchor column
-    light = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(light).ellipse((-200, -260, 900, 640), fill=70)
-    image.paste((255, 222, 168), mask=light.filter(ImageFilter.GaussianBlur(120)))
-    shade = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(shade).rectangle((900, 0, W, H), fill=70)
-    image.paste((18, 12, 8), mask=shade.filter(ImageFilter.GaussianBlur(160)))
-    return image
+    _staple(draw, PAGE[0] + 22, PAGE[1] + 30)
+    return lay_on_table(sheet, PAGE, 480, TILT, BASEMENT_LAMP)
 
 
 def main() -> int:

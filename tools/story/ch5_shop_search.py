@@ -2,7 +2,9 @@
 
 深夜，店裡只亮著櫃台上的吊燈，門外在下雨。老 K 說樓下又在滲水，打開櫃台後面的鐵門下樓；凜站在櫃台後面聽，
 他的腳步一階一階變小，直到聽不見。她把櫃台的抽屜一格一格拉開，越拉越快；再轉向貨架，把綁在架緣的標籤一張張翻過來：
-前兩張寫著老 K 的字，第三張只剩印好的格線。她捏著那張空白標籤不動，樓下傳來一聲管子的悶響，她放手，淡出。
+前兩張寫著老 K 的字，第三張只剩印好的格線。切到三張標籤的特寫（貨架上只有幾個像素寬，有字和空白要在特寫裡才分得出來；
+tools/assets/build_ch5_tags_insert.py 畫，和第四章的便條同一種紙、同一支藍色原子筆），停一拍，鏡頭慢慢靠向空白的那張；
+再切回她的臉，她慢慢放手，樓下傳來一聲管子的悶響，淡出。
 只有老 K 一句台詞；她在查他，這件事交給動作。之後對照四張標籤、盤點板的部分照舊在關卡裡做。
 """
 from __future__ import annotations
@@ -11,12 +13,17 @@ from dataclasses import replace
 
 from build_ch1_story import actor, cam, face, fade, letterbox, move, sfx, stage, wait
 from ch1_closure import say
-from ch2_stages import derived
+from ch2_stages import Stage, derived
 
 STAGE_ID = "ch5_shop_search"
 FLOOR = 348
 RIN_SCALE, K_SCALE = 3.4, 3.6          # 和第一章店面同一套（櫃台後是第 0 組，櫃台前緣夾在中間）
 ART = "res://art/environment/scene_props/ch5_shop/ch5_shop__tag_%s.png"
+INSERT_ID = "ch5_tags_insert"
+INSERT_ART = "res://art/environment/scene_props/ch5_shop/ch5_shop__tags_close.png"
+INSERT_POS, INSERT_SCALE = (64.0, 36.0), 0.4
+INSERT_RIGHT = INSERT_POS[0] + 1280 * INSERT_SCALE
+BLANK_FOCUS = (INSERT_POS[0] + 950 * INSERT_SCALE, INSERT_POS[1] + 420 * INSERT_SCALE)   # 空白的那張（貼圖 950, 420）
 
 K_X = 150.0               # 櫃台後左邊，靠著往地下室的鐵門
 K_DOOR_X = 0.0            # 走到門口
@@ -59,6 +66,16 @@ STAGE = replace(STAGE, layers=tuple({**layer, "visible": True} if layer.get("id"
                                     for layer in STAGE.layers))
 
 
+INSERT = Stage(
+    ident=INSERT_ID, floor=330.0, scale=1.0, shot=(320.0, 180.0, 1.0),
+    layers=(
+        {"kind": "gradient", "top": "#0c0806", "bottom": "#1a120c", "parallax": 0.0},
+        {"kind": "sprite", "id": "tags_close", "path": INSERT_ART, "pos": list(INSERT_POS), "scale": INSERT_SCALE,
+         "source_width": 1280, "filter": "linear", "lighting": "baked"},
+    ),
+)
+
+
 def _reach(to, time=0.4, prop=None, wait_for=True, angle=None) -> dict:
     step = dict(do="reach", id="rin", hand="front", to=list(to), time=time, wait=wait_for, contact=RIN_PALM)
     if prop:
@@ -91,6 +108,17 @@ def _flip(ident: str, x: float, face_state: str, look: float) -> tuple:
             dict(do="prop", id=ident, state=face_state), wait(look))
 
 
+def _back_to_tag() -> tuple:
+    """從特寫切回店裡（換舞台會清掉演員與道具狀態）：三張都翻成正面，凜站在第三張前面、手捏著它。"""
+    scene = stage(STAGE_ID, SHOT_TAG["x"], SHOT_TAG["y"], zoom=SHOT_TAG["zoom"], fade_in=0.0, feet=TAG_FEET)
+    scene["props"] = {ident: {"state": state} for ident, _x, state in TAGS}
+    return (
+        scene,
+        dict(actor("rin", "rin", TAGS[2][1] + 34.0, FLOOR, facing=-1, scale=RIN_SCALE), layer=0, hands_still=True),
+        _reach(TAG_GRIP, time=0.0, prop="tag_c"),
+    )
+
+
 K_LINE = "樓下又在滲水，我下去看看。妳先去睡吧。"
 
 
@@ -121,11 +149,17 @@ def search_steps():
         # 轉向貨架，把標籤一張張翻過來
         *_flip("tag_a", TAGS[0][1], TAGS[0][2], 1.0), _let_go(0.2),
         *_flip("tag_b", TAGS[1][1], TAGS[1][2], 0.6), _let_go(0.2),
-        *_flip("tag_c", TAGS[2][1], TAGS[2][2], 0.8),
-        # 第三張只剩格線：她慢慢放手，標籤垂回原處，鏡頭推到那張空白和她的臉
+        *_flip("tag_c", TAGS[2][1], TAGS[2][2], 0.5),
+        # 她看到的：三張並排，兩張有他的字，第三張只剩格線；停一拍，靠向空白的那張
+        stage(INSERT_ID, 320, 180, zoom=1.25, fade_in=0.0),   # 1.25：特寫圖（512 寬）剛好填滿畫面
+        wait(1.4),
+        cam(min(BLANK_FOCUS[0], INSERT_RIGHT - 320.0 / 1.6), BLANK_FOCUS[1], zoom=1.6, t=2.4, wait_for=True),   # 不推出圖外
+        wait(0.6),
+        # 切回她的臉：手還捏著那張空白，慢慢放手，標籤垂回原處
+        *_back_to_tag(),
+        wait(0.5),
         _let_go(0.9),
-        cam(**SHOT_TAG, t=1.8, feet=TAG_FEET),
-        wait(2.6),
+        wait(1.6),
         sfx("mat_metal", -30), wait(2.2),    # 樓下的管子悶響一聲，他還在下面
         fade(1.0, 1.4),
     )

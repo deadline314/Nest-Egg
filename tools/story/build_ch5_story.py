@@ -153,7 +153,7 @@ if __name__ == "__main__":
     write_transactions({gray_wages.TRANSACTION: ("ch5_gray_first_wage", -gray_wages.AMOUNT)},
                        ROOT / "data/story_transactions", "ch5.")
     missing = write_chapter(spec, ROOT / f"data/story/{CHAPTER}.json")
-    for stage in (ch5_shop_search.STAGE, ch5_backup_trade.STAGE, ch5_backup_trade.INSERT,
+    for stage in (ch5_shop_search.STAGE, ch5_shop_search.INSERT, ch5_backup_trade.STAGE, ch5_backup_trade.INSERT,
                   ch5_offer_counter.STAGE, ch5_offer_counter.INSERT):   # 本章自己的過場舞台（格式同第四章：縮排 1、結尾換行）
         (ROOT / f"data/cutscene/stages/{stage.ident}.json").write_text(
             json.dumps(stage.definition(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
