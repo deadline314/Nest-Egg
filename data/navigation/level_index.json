@@ -114,7 +114,7 @@
 			"height": 40.0,
 			"id": "ch2_harbor_street",
 			"layout_path": "res://data/levels/ch2_harbor_street_map.json",
-			"sha256": "0bbf6a88779506d22d0c95b7a07cfbc54dc6aa483e2de5c054aae24bbdf83782",
+			"sha256": "ea2a531a1126fbd9b0a32942a32b47656c1dc8e5946de25d4154dc145c846b4b",
 			"tile_size": 16.0
 		},
 		{

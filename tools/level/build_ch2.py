@@ -14,7 +14,8 @@ sys.dont_write_bytecode = True
 import build_ch1 as kit  # noqa: E402
 
 # 第二章的主光、近前景、中景與地面剖面（BG-77）：寫地圖時依區域 id 併進頂層資料。
-DEPTH_EXTRA = {"harbor_street": {"near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 13, "from": 0, "to": 64}, {"anchor": "top", "pieces": ["cables", "lanterns"], "above": 175, "spacing": [140, 320], "from": 0, "to": 64}], "midground": {"pieces": ["vending_machine", "trash_can", "crates_stack", "barrels", "harbor_street__steam_manhole", "harbor_street__fish_cart"], "spacing": [60, 160], "from": 2, "to": 62}, "ground_section": {"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0}}, "market": {"near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 13, "from": 0, "to": 140}, {"anchor": "top", "pieces": ["cables", "lanterns"], "above": 175, "spacing": [140, 320], "from": 0, "to": 140}], "midground": {"pieces": ["vending_machine", "trash_can", "crates_stack", "barrels"], "spacing": [50, 130], "from": 2, "to": 138}, "ground_section": {"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0}}, "market_gate": {"near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 13, "from": 0, "to": 120}, {"anchor": "top", "pieces": ["cables", "lanterns"], "above": 175, "spacing": [140, 320], "from": 0, "to": 120}], "midground": {"pieces": ["vending_machine", "trash_can", "crates_stack", "barrels"], "spacing": [60, 160], "from": 2, "to": 118}, "ground_section": {"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0}}, "loading": {"key_light": {"x": 90, "y": 20, "color": [1.0, 0.66, 0.3], "energy": 0.45, "light_radius": 500, "halo_radius": 170, "halo_alpha": 0.3, "front_wash": 0.04, "shafts": {"count": 3, "angle": 20, "length": 260, "width": 18, "spread": 120}, "occlusion": [0.15, 0.6], "period": 46}, "near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 13, "from": 0, "to": 150}, {"anchor": "top", "pieces": ["cables", "lanterns"], "above": 175, "spacing": [140, 320], "from": 0, "to": 150}], "midground": {"pieces": ["vending_machine", "trash_can", "crates_stack", "barrels"], "spacing": [60, 160], "from": 2, "to": 148}, "ground_section": {"style": "steel", "start": 14, "min_level": 0.26, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0}}, "ledger_office": {"key_light": {"x": 40, "y": 12, "color": [1.0, 0.66, 0.3], "energy": 0.4, "light_radius": 360, "halo_radius": 140, "halo_alpha": 0.3, "front_wash": 0.04, "shafts": {"count": 0}, "occlusion": [0.1, 0.4], "period": 60}, "ground_section": {"style": "interior", "start": 14, "min_level": 0.2, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.0}}}
+# 港區街道沒有中景（BG-124 混合版）：後緣是防潮矮牆、對面的樓在水道另一邊，街上沒有靠得住的牆；凜用得到的三面牆前已經手擺成組。
+DEPTH_EXTRA = {"harbor_street": {"near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 13, "from": 0, "to": 64}, {"anchor": "top", "pieces": ["cables", "lanterns"], "above": 175, "spacing": [140, 320], "from": 0, "to": 64}], "ground_section": {"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0}}, "market": {"near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 13, "from": 0, "to": 140}, {"anchor": "top", "pieces": ["cables", "lanterns"], "above": 175, "spacing": [140, 320], "from": 0, "to": 140}], "midground": {"pieces": ["vending_machine", "trash_can", "crates_stack", "barrels"], "spacing": [50, 130], "from": 2, "to": 138}, "ground_section": {"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0}}, "market_gate": {"near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 13, "from": 0, "to": 120}, {"anchor": "top", "pieces": ["cables", "lanterns"], "above": 175, "spacing": [140, 320], "from": 0, "to": 120}], "midground": {"pieces": ["vending_machine", "trash_can", "crates_stack", "barrels"], "spacing": [60, 160], "from": 2, "to": 118}, "ground_section": {"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0}}, "loading": {"key_light": {"x": 90, "y": 20, "color": [1.0, 0.66, 0.3], "energy": 0.45, "light_radius": 500, "halo_radius": 170, "halo_alpha": 0.3, "front_wash": 0.04, "shafts": {"count": 3, "angle": 20, "length": 260, "width": 18, "spread": 120}, "occlusion": [0.15, 0.6], "period": 46}, "near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 13, "from": 0, "to": 150}, {"anchor": "top", "pieces": ["cables", "lanterns"], "above": 175, "spacing": [140, 320], "from": 0, "to": 150}], "midground": {"pieces": ["vending_machine", "trash_can", "crates_stack", "barrels"], "spacing": [60, 160], "from": 2, "to": 148}, "ground_section": {"style": "steel", "start": 14, "min_level": 0.26, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0}}, "ledger_office": {"key_light": {"x": 40, "y": 12, "color": [1.0, 0.66, 0.3], "energy": 0.4, "light_radius": 360, "halo_radius": 140, "halo_alpha": 0.3, "front_wash": 0.04, "shafts": {"count": 0}, "occlusion": [0.1, 0.4], "period": 60}, "ground_section": {"style": "interior", "start": 14, "min_level": 0.2, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.0}}}
 
 kit.PREFIX = 'ch2'
 kit.CHAPTER = 'ch2_heron'
@@ -91,7 +92,7 @@ PORTALS = {
     # 屋頂
     'T': dict(id='roof_stairs', to=AREA('pawnshop'), target='pawn_stairs', mode=0, prompt='{interact} 下樓', style='hidden', w=24, h=44),
     # 港區街道（安全街段）
-    'h': dict(id='street_home', to=AREA('pawnshop'), target='pawn_front', mode=0, prompt='{interact} 回當舖', style='door'),
+    'h': dict(id='street_home', to=AREA('pawnshop'), target='pawn_front', mode=0, prompt='{interact} 回當舖', style='door', w=38, h=68),   # 和第一章街道的當舖門一樣大（BG-124）
     'm': dict(id='street_market', to=AREA('market_gate'), target='gate_street', mode=0, prompt='{interact} 往市集', style='road', w=28, h=44),
     # 市集入口
     'Ⅰ': dict(id='gate_street', to=AREA('harbor_street'), target='street_market', mode=0, prompt='{interact} 回港區街道', style='road', w=28, h=44),
@@ -138,7 +139,7 @@ THEMES = {
     # 區域 -> (地形材質, 立面清單, 室內牆面貼圖, 鏤空機率, 天空, 道具資料夾)
     'pawnshop': ('concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_haze', ['pawnshop_front', 'pawnshop_kitchen', 'basement_door', 'harbor_street', 'radio_workbench', 'anchor_phone_booth']),
     'rooftop': ('rooftop', ['apartment', 'brick_block'], None, 0.22, 'sky_haze', ['rooftop']),
-    'harbor_street': ('asphalt', ['shopfront', 'apartment', 'shutter_block'], None, 0.22, 'sky_misty_dawn', ['harbor_street', 'anchor_phone_booth']),
+    'harbor_street': ('asphalt', ['shopfront', 'apartment', 'shutter_block'], None, 0.22, 'sky_misty_dawn', ['harbor_street', 'anchor_phone_booth', 'pawnshop_front']),
     'market_gate': ('asphalt', ['market_stall'], None, 0.22, 'sky_haze', ['neon_market', 'anchor_phone_booth', 'harbor_street']),
     'market': ('asphalt', ['market_stall'], None, 0.22, 'sky_haze', ['neon_market', 'harbor_street', 'accounting_lobby', 'rooftop']),
     'ali_home': ('concrete', ['apartment'], 'brick', 0.0, 'sky_storm', ['ali_kitchen']),
@@ -525,6 +526,26 @@ def build_harbor_street():
     a.put(17, 35, 'Ⓚ')
     a.put(37, 35, 'Ⓙ')
     a.put(55, 35, 'Ⓕ')
+    # 混合版（BG-124）：凜進得去、劇情用得到的地方是正常大小的街屋，各佔需要的寬度——當舖（門在第 3 欄）、
+    # 食堂（魚車停在門左邊的空牆前）、電話亭後面的巷口；其他照原本的公寓、店面、鐵捲門街屋，退到街道後緣
+    # 一道到腰的防潮矮牆後面，一樓沉在牆下，只露出上面兩層的窗，上面照修前露出天空。
+    a.buildings = [(0, 'street_shop', '10', ['01'], '01'),                  # 當舖：門在第 3 欄，右邊是櫥窗，樓上是家
+                   (8, 'across_shutter_block', '00', ['03', '21'], '00'),
+                   (16, 'street_market', '10', [], '01'),                    # 食堂：魚車停在門左邊的空牆前；平房，上面看得到天空
+                   (24, 'roof_across_apartment', '0', ['1', '0'], '0'),
+                   (28, 'street_wall', '0', [], '0'),                        # 電話亭後面的巷口
+                   (32, 'roof_across_apartment', '00', ['12', '30'], '00'),
+                   (40, 'across_shopfront', '00', ['01', '22'], '00'),
+                   (48, 'across_shutter_block', '00', ['03', '12'], '00'),
+                   (56, 'roof_across_apartment', '00', ['21', '03'], '00')]
+    # 粉紅的亮窗只放在最上面一層（霧最濃的地方），亮度才和修前的窗一樣，不比修前亮。
+    # 正常大小的牆前成組（BG-124）：當舖門上掛招牌、門邊傘架；食堂門左邊停第一章那台棚子高過頭的魚車
+    # （原本那台小魚車只到凜的胸口）；巷口牆上一根落水管，電話亭站在它前面。
+    a.props = [p for p in a.props if p['id'] != 'harbor_street__fish_cart']
+    a.prop('harbor_street__fish_cart_street', 15)
+    a.prop('pawnshop_front__pawn_sign_street', 3, y=30, dx=10, support='wall')   # 掛在門框上方、整塊在畫面裡
+    a.prop('harbor_street__umbrella_stand', 5, dx=2)
+    a.prop('anchor_phone_booth__gutter_downpipe', 28, dx=2)
     a.features.update(loop='雨棚上層連到市集入口的上層攤道', vertical='街面與雨棚兩層',
                       reward='雨棚上方第 15 列信用點：空中再躍')
     return a
