@@ -15,6 +15,9 @@ var _state := State.DORMANT
 var _time_left := 0.0
 var _warning_step := 0
 var _contact: ContactHitbox
+## 掃到敵人的那一半（資料 sweep_enemy_damage > 0 才有）；這一輪已經挨過的敵人記在 _swept。
+var _enemy_contact: ContactHitbox
+var _swept: Array[HealthComponent] = []
 var _armed := true
 
 
@@ -40,6 +43,12 @@ func _ready() -> void:
 	_contact = ContactHitbox.new()
 	add_child(_contact)
 	_contact.setup(Combat.Team.ENEMY, _profile.sweep_damage, SOURCE, _sector.size, _sector.get_center())
+	if _profile.sweep_enemy_damage > 0:
+		_enemy_contact = ContactHitbox.new()
+		add_child(_enemy_contact)
+		_enemy_contact.setup(Combat.Team.PLAYER, _profile.sweep_enemy_damage, SOURCE, _sector.size, _sector.get_center())
+		_enemy_contact.environmental = true
+		_enemy_contact.spares = _already_swept
 	_set_hazard_live(false)
 	_armed = _profile.channel == &""
 	if not _armed:
@@ -81,6 +90,18 @@ func _stop() -> void:
 func _set_hazard_live(live: bool) -> void:
 	_contact.active = live
 	_contact.set_physics_process(live)
+	if _enemy_contact != null:
+		_swept.clear()
+		_enemy_contact.active = live
+		_enemy_contact.set_physics_process(live)
+
+
+## 同一個敵人身上有好幾個受擊框（身體、頭、胸口）：一輪只算第一個。
+func _already_swept(hurtbox: Hurtbox) -> bool:
+	if hurtbox.health == null or _swept.has(hurtbox.health):
+		return hurtbox.health != null
+	_swept.append(hurtbox.health)
+	return false
 
 
 func _warn() -> void:

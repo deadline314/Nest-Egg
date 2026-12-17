@@ -15,7 +15,8 @@
       "params": {
         "speed": 320,
         "max_distance": 188,
-        "damage": 1
+        "damage": 1,
+        "whiff_stagger": 1.0
       }
     },
     "signal_burst": {
@@ -106,6 +107,19 @@
     "retreat_x": 1416
   },
   "poses": {
-    "recover": "atropos.recover"
+    "recover": "atropos.recover",
+    "whiff": "atropos.overreach",
+    "environment": "atropos.overreach"
+  },
+  "parts": {
+    "chest": {
+      "open": "stagger",
+      "closed": "hidden",
+      "marker": 0.35
+    }
+  },
+  "environment": {
+    "stagger": 1.4,
+    "_doc": "清掃帶掃到他也會失衡（NE-557）。不加字，胸口的橙色標記已經交代。"
   }
 }
