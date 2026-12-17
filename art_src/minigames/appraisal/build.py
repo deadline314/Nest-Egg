@@ -11,7 +11,6 @@ The scene around them is built here too, from numbers and from art already in th
                  border and its shadow, and the green desk lamp's light on the pad (screen pixels 0-640 x 214-360, at 2x)
   paper.webp     paper fibre for the pawn ticket and the ledger pages
   backdrop.webp  the pawnshop interior in the morning (art/environment/scenes/pawnshop_front_morning.webp), blurred
-  lamp.png, bell.png  the green desk lamp and the brass bell cut from the shop's counter prop, so it reads as the same desk
 --check verifies the outputs match what this script would write, without writing.
 """
 import argparse
@@ -32,18 +31,20 @@ APPROVED = {
     "young_customer": ("young_man_6401.png", ROOT / "art/portraits/young_customer.png", 256),
     "stamp": ("stamp_6501.png", ROOT / "art/minigames/appraisal/stamp.png", -256),
     "inkpad": ("inkpad_6601.png", ROOT / "art/minigames/appraisal/inkpad.png", -256),
+    "lamp": ("lamp_6701.png", ROOT / "art/minigames/appraisal/lamp.png", -768),
+    "bell": ("bell_6801.png", ROOT / "art/minigames/appraisal/bell.png", -256),
 }
 OUT = ROOT / "art/minigames/appraisal"
-COUNTER_PROP = ROOT / "art/environment/scene_props/pawnshop_front/pawnshop_front__counter_register.png"
 MORNING = ROOT / "art/environment/scenes/pawnshop_front_morning.webp"
 # Counter layout in screen pixels (640x360), shared with appraisal_screen.gd: COUNTER_TOP, MAT_*, LAMP_AT.
 COUNTER_TOP = 214
 MAT_TOP, MAT_BOTTOM, MAT_X = 232, 318, 200
 MAT_FAR, MAT_NEAR = 236, 272          # pad width at its far and near edge
-LAMP_AT = (34, 196)                    # where the lamp's shade hangs over the counter
+LAMP_AT = (0, 230)                     # the foreground lamp at the left edge: its light pools on the near left of the counter
 SCALE = 2                              # counter.webp is drawn at twice the screen resolution
-# Cut-outs from the counter prop: (left, top, right, bottom), and from which row down only the object's base stays.
-CUTS = {"lamp": ((470, 0, 546, 94), 84, (474, 509)), "bell": ((410, 60, 440, 95), 84, (411, 439))}
+# Parts of a raw image left out of the texture, as fractions of the raw size (left, top, right, bottom): the lamp's right
+# brass finial would poke into the title next to the foreground lamp, and the shade reads the same without it.
+ERASE = {"lamp_6701.png": (0.705, 0.20, 1.0, 0.31)}
 MARGIN = 0.04
 ALPHA_FLOOR = 0.04
 
@@ -51,6 +52,10 @@ ALPHA_FLOOR = 0.04
 def build(raw: Path, portrait_size: int | None) -> Image.Image:
     a = np.asarray(Image.open(raw).convert("RGBA")).astype(np.float32) / 255.0
     a[..., 3] = np.clip((a[..., 3] - ALPHA_FLOOR) / (1.0 - ALPHA_FLOOR), 0.0, 1.0)
+    if raw.name in ERASE:
+        h, w = a.shape[:2]
+        l, t, r, b = ERASE[raw.name]
+        a[round(t * h):round(b * h), round(l * w):round(r * w), 3] = 0.0
     img = Image.fromarray((a * 255.0 + 0.5).astype(np.uint8), "RGBA")
     if portrait_size and portrait_size > 0:
         return img.resize((portrait_size, portrait_size), Image.LANCZOS)
@@ -149,7 +154,7 @@ def counter() -> Image.Image:
         rgb[r] = brass * (0.92 + 0.16 * np.sin(x[0] * 0.011))[:, None]
     for r in range(8, 18):
         rgb[r] *= 0.45 + 0.55 * (r - 8) / 10.0
-    # Light: the green-shaded desk lamp at the back left pools warm light on the pad; the near edge falls off.
+    # Light: the green-shaded foreground lamp at the left edge pools warm light on the near left of the pad; the near edge falls off.
     lx, ly = LAMP_AT[0] * SCALE + 60 * SCALE, (LAMP_AT[1] - COUNTER_TOP) * SCALE + 70 * SCALE
     d2 = ((x - lx) / (260.0 * SCALE)) ** 2 + ((np.arange(h)[:, None] - ly) / (120.0 * SCALE)) ** 2
     pool = np.exp(-d2 * 1.3)
@@ -178,20 +183,10 @@ def backdrop() -> Image.Image:
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
 
 
-def cut(name: str) -> Image.Image:
-    (l, t, r, b), base_row, (bl, br) = CUTS[name]
-    a = np.array(Image.open(COUNTER_PROP).convert("RGBA"))
-    a[base_row:, :bl, 3] = 0
-    a[base_row:, br:, 3] = 0
-    return Image.fromarray(a, "RGBA").crop((l, t, r, b))
-
-
 SCENE = {
     "counter": (counter, OUT / "counter.webp"),
     "paper": (paper, OUT / "paper.webp"),
     "backdrop": (backdrop, OUT / "backdrop.webp"),
-    "lamp": (lambda: cut("lamp"), OUT / "lamp.png"),
-    "bell": (lambda: cut("bell"), OUT / "bell.png"),
 }
 
 

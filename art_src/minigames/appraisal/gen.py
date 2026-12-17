@@ -51,6 +51,16 @@ ENTRIES = {
         "A small round brass tin of red ink paste for a stamp, open, seen from the front and a little from above: "
         "the inside is a flat smooth vermilion red surface with a few shallow dents from use, the tin's brass rim is "
         "dented and tarnished, the round lid leans against its side. A single object"))),
+    # NE-562 第二輪：櫃台上的檯燈與銅鈴照實際比例放大成前景，關卡道具切下來的那兩小塊放大會糊，改生高解析度的同一個東西。
+    "lamp": dict(size=(1024, 1024), seed=6701, prompt=ITEM.replace("lit from the upper left by a warm desk lamp", "lit from the upper right by soft morning daylight from a window").replace("A single object", (
+        "A classic banker's desk lamp seen from the side at eye level: a long half-cylinder shade of dark emerald green "
+        "glass, its inside glowing warm white where the bulb is, a slim brass stem rising from a heavy round brass base, "
+        "a small brass pull chain hanging under the shade. Brass worn darker at the edges, the green glass with one soft "
+        "highlight along its top. A single object"))),
+    "bell": dict(size=(1024, 1024), seed=6801, prompt=ITEM.replace("lit from the upper left by a warm desk lamp", "lit from the upper right by soft morning daylight from a window").replace("A single object", (
+        "A small brass shop counter service bell seen from the front and a little from above: a polished brass dome with "
+        "a small round push button on top, sitting on a dark round wooden base. The brass is a little tarnished, with one "
+        "bright highlight on the dome. A single object"))),
     "young_man": dict(size=(1024, 1024), seed=6401, prompt=(
         "This is an RGBA image with transparency. " + STYLE + " Head-and-shoulders portrait, strict side view facing right, "
         "of a lean young East Asian man about 24 years old in a rainy cyberpunk harbour city: short messy black hair damp "

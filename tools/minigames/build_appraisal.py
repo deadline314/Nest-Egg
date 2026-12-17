@@ -122,7 +122,7 @@ def tres() -> str:
         "id": '&"ch2_pawnshop_appraisal"',
         "game": '&"appraisal"',
         "title": json.dumps("早上的櫃台", ensure_ascii=False),
-        "localized_titles": 'Dictionary[String, String](%s)' % json.dumps({"en": "The morning counter", "ja": "朝の帳場"}, ensure_ascii=False),
+        "localized_titles": 'Dictionary[String, String](%s)' % json.dumps({"en": "Morning counter", "ja": "朝の帳場"}, ensure_ascii=False),
         "prompt": json.dumps("{interact} 顧櫃台", ensure_ascii=False),
         "localized_prompts": 'Dictionary[String, String](%s)' % json.dumps({"en": "{interact} Mind the counter", "ja": "{interact} 帳場に立つ"}, ensure_ascii=False),
         "rounds": "Array[Dictionary](%s)" % json.dumps(CUSTOMERS, ensure_ascii=False),

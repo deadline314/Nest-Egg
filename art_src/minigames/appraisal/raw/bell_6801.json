@@ -1,0 +1,7 @@
+{
+ "prompt": "This is an RGBA image with transparency. Anime cel-shaded illustration in the style of Studio Trigger's Cyberpunk Edgerunners: flat muted colors, bold clean black outlines, hard-edged two-tone shading, one small lit accent at most. A small brass shop counter service bell seen from the front and a little from above: a polished brass dome with a small round push button on top, sitting on a dark round wooden base. The brass is a little tarnished, with one bright highlight on the dome. A single object on its own, centred, filling about four fifths of the frame, lit from the upper right by soft morning daylight from a window, no hands, no table, no text, no letters, no numbers, no logo. The image has alpha channel and the background is transparent.",
+ "w": 1024,
+ "h": 1024,
+ "steps": 30,
+ "seed": 6801
+}
