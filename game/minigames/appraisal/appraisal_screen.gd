@@ -34,16 +34,16 @@ const MIN_READABLE_PX := 7.0               # 字高不到這麼多像素就畫�
 const TICKET_CENTER := Vector2(334, 284)
 const TICKET_SIZE := Vector2(80, 102)
 const TICKET_ANGLE := -0.08
-const STAMP_FOOT := Vector2(40, 320)       # 印章底邊中點
+const STAMP_FOOT := Vector2(56, 330)       # 印章底邊中點：燈座右邊、墊子左下角前面，玩家要看得到
 const STAMP_HEIGHT := 46.0
-const INKPAD_CENTER := Vector2(60, 254)    # 印泥在印章後面，檯燈底下
-const INKPAD_WIDTH := 40.0
+const INKPAD_CENTER := Vector2(56, 254)    # 印泥在印章後面，燈桿與墊子左緣之間
+const INKPAD_WIDTH := 36.0
 ## 檯燈是離鏡頭最近的前景，照實際比例（銀行檯燈高約 38 公分，比客人近）從左緣、上緣與下緣切出去，只看得到燈罩下半與燈桿。
 ## LAMP_STEM 是燈桿在貼圖寬度的位置（0～1），LAMP_STEM_X 是它在畫面上的 x。
 const LAMP_HEIGHT := 560.0
 const LAMP_TOP := -75.0
 const LAMP_STEM := 0.52
-const LAMP_STEM_X := 8.0
+const LAMP_STEM_X := -4.0
 ## 銅鈴寬約 8 公分，放在櫃台遠端。
 const BELL_FOOT := Vector2(384, 226)
 const BELL_WIDTH := 64.0
