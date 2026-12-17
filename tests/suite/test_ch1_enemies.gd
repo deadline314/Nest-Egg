@@ -171,8 +171,9 @@ func _test_boss_display_language() -> void:
 	check(BossPattern.phase_message_for(watchdog.phases[1], "en").contains("shoulder missiles")
 			and BossPattern.phase_message_for(watchdog.phases[2], "ja").contains("鎖が切れた"),
 			"the two watchdog transitions explain their new attacks in the active language")
-	check(BossPattern.phase_message_for(janus.phases[1], "en").contains("scanner reaches farther"),
-			"the original scanner stage explains what changed")
+	check(BossPattern.phase_message_for(janus.phases[1], "en").contains("rewinds")
+			and BossPattern.phase_message_for(janus.phases[1], "ja").contains("巻き戻"),
+			"the gatekeeper's second stage names its new rewind scan in the active language")
 	var yong := BossPattern.load_for(&"yong")
 	check(BossPattern.phase_message_for(yong.phase_list("subdue")[0], "en").contains("orange latch")
 			and BossPattern.phase_message_for(yong.phase_list("disarmed")[0], "ja").contains("蓄電カートリッジ"),

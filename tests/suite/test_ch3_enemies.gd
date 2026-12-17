@@ -32,6 +32,7 @@ func run() -> void:
 	await _test_janus_shield_cracks()
 	await _test_janus_bash_hit_is_not_a_miss()
 	await _test_janus_scan_interrupt()
+	await _test_janus_scan_rewind()
 	await _test_janus_comm_and_backup()
 	await _test_janus_forgetting_loop()
 	await _test_janus_halt_and_pin()
@@ -240,7 +241,13 @@ func _test_janus_data() -> void:
 	var data := load(JANUS_PATH) as EnemyData
 	check(data.validate().is_empty() and data.rig_skin == "janus", "the gatekeeper uses his own character art")
 	check(not data.is_boss and data.credit_value <= 1, "the gatekeeper does not end the level and is not a source of money")
-	for card: StringName in [&"janus_shield_bash", &"janus_scan"]:
+	# 第二階段不只範圍變大：有第一階段沒有的倒帶掃描，預兆夠長，進階段那一句講的是倒帶（NE-558）。
+	var first_moves: Array = pattern.phases[0]["moves"]
+	var second_moves: Array = pattern.phases[1]["moves"]
+	check(not first_moves.has("scan_rewind") and second_moves.has("scan_rewind"), "the rewind scan only appears in the second phase")
+	check(float(pattern.moves[&"scan_rewind"]["telegraph"]) >= 0.5, "the rewind scan is telegraphed for at least half a second")
+	check(str(pattern.phases[1]["enter_toast"]).contains("倒帶"), "the second-phase line names the rewind")
+	for card: StringName in [&"janus_shield_bash", &"janus_scan", &"janus_scan_rewind"]:
 		check(DefeatCodex.has_card(card), "the gatekeeper's %s has a defeat card" % card)
 	check(ResourceLoader.exists(EnemyVfx.PATH % "janus"), "the gatekeeper has his own effects file")
 
@@ -372,6 +379,41 @@ func _test_janus_scan_interrupt() -> void:
 	_janus_hit(janus, &"arm_lock", janus.global_position.x + 60.0, true)
 	await physics_frames(1)
 	check(janus.fsm.is_in(&"yanked"), "a bullet from behind interrupts the scan too")
+	await end_level(level)
+
+
+## 倒帶掃描（NE-558）：預兆兩聲嗶；先是低線往外掃，停一拍換成高線，從最遠端往回掃，回程是另一張敗北卡；
+## 預兆中近戰打臂鎖一樣打斷。
+func _test_janus_scan_rewind() -> void:
+	var janus := await _spawn_janus(JANUS_TILE - 6.0)
+	await wait_state(janus, &"idle", 120)
+	janus.facing = -1
+	_force_move(janus, &"scan_rewind")
+	await physics_frames(3)
+	check(janus.is_part_open(&"arm_lock"), "the arm lock opens while the rewind scan charges")
+	check(not bool(janus.get("_rewind_beeped")), "the second beep waits for the second half of the telegraph")
+	check(await wait_state(janus, &"act", 120), "the rewind scan fires after its telegraph")
+	check(bool(janus.get("_rewind_beeped")), "the second, lower beep sounded before it fired")
+	var strike: BossStrikeArea = janus.get("_strike")
+	var params: Dictionary = janus.pattern.moves[&"scan_rewind"]["params"]
+	check(strike.is_armed() and strike.source_id == &"janus_scan" and is_equal_approx(float(janus.get("_scan_height")), float(params["height"])),
+			"it first sweeps the low line outward")
+	var out_frames := ceili((float(params["sweep_time"]) + float(params["gap"])) * Engine.physics_ticks_per_second) + 8
+	await physics_frames(out_frames)
+	check(janus.fsm.is_in(&"act") and strike.is_armed() and strike.source_id == &"janus_scan_rewind", "then a second line comes back as its own attack (state %s, armed %s, source %s, t %.2f)" % [janus.fsm.current, strike.is_armed(), strike.source_id, janus.fsm.time_in_state])
+	check(is_equal_approx(float(janus.get("_scan_height")), float(params["return_height"])), "the return line is high, so the player ducks it")
+	var far_x := janus.global_position.x - (janus.data.body_size.x * 0.5 + float(params["reach"]))
+	var line_shape := strike.get_child(0) as CollisionShape2D
+	var line_end: float = strike.global_position.x + line_shape.position.x - (line_shape.shape as RectangleShape2D).size.x * 0.5
+	check(absf(line_end - far_x) < 12.0, "the return line starts from the far end (%.0f vs %.0f)" % [line_end, far_x])
+	check(await wait_state(janus, &"recover", 120), "the rewind scan ends in its recovery")
+	await wait_state(janus, &"idle", 200)
+	janus.facing = -1
+	_force_move(janus, &"scan_rewind")
+	await physics_frames(3)
+	_janus_hit(janus, &"arm_lock", janus.global_position.x - 40.0, false)
+	await physics_frames(1)
+	check(janus.fsm.is_in(&"yanked"), "a melee hit on the arm lock interrupts the rewind scan")
 	await end_level(level)
 
 

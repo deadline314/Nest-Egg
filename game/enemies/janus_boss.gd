@@ -9,6 +9,9 @@ extends PatternBoss
 ## 招式（資料 data/bosses/janus.json 的 custom_kinds，這個類別實作）：
 ##   shield_bash  抬盾 1.0 秒、地上畫出前方扇區，往前推撞；撲空（閃開或格擋）時盾鎖露出，有效盾擊撲空 crack_misses 次後盾架裂開
 ##   scan_sweep   掃描臂 0.8 秒畫出一條水平線（低線跳過、高線蹲過）再往外掃；蓄力時近戰打橙色臂鎖會中斷，繞到背後也能用子彈打斷
+##   scan_rewind  第二階段才有的「倒帶」：程式往回跑，低線往外掃完，停一拍換成高線，從最遠端往回掃到臂前；
+##                預兆兩聲嗶（第二聲較低），先亮低線、再亮帶回頭箭頭的高線。跳過低線再蹲、打斷臂鎖、繞背、
+##                或貼近他（回程最晚到）都躲得掉；站在最遠端最危險
 ##   call_backup  背上的通訊器閃 0.8 秒後叫來一台巡檢器（最多 max_backup 台、含頭目同屏最多 max_alive 個）；打壞通訊器就不再增援
 ## 工作架很重，轉身要 turn_delay 秒：撲空或被打斷後繞到背後，就是打通訊器與臂鎖的空檔。
 ## 盾裂、通訊器壞、剩餘穩定度存在故事旗標（重試、死亡與續玩都保留，不重抽已破的部件）；持久世界的損血不另外套用。
@@ -58,6 +61,9 @@ var _bash_from := 0.0
 var _bash_contact := false
 var _scan_extent := 0.0
 var _scan_height := 0.0
+## 倒帶掃描到了回程（高線從最遠端往回）；預兆的第二聲嗶響過了。
+var _scan_back := false
+var _rewind_beeped := false
 var _backups: Array[WeakRef] = []
 var _strike: BossStrikeArea
 var _pin_prompt: WorldPrompt
@@ -139,7 +145,7 @@ func restore_lost_health(_lost: int) -> void:
 
 
 func _implements_kind(kind: StringName) -> bool:
-	return kind in [&"shield_bash", &"scan_sweep", &"call_backup"]
+	return kind in [&"shield_bash", &"scan_sweep", &"scan_rewind", &"call_backup"]
 
 
 # ---------------------------------------------------------------------------
@@ -327,7 +333,7 @@ func _custom_move_usable(id: StringName, kind: StringName) -> bool:
 	match kind:
 		&"shield_bash":
 			return is_target_in_front() and dy < 48.0 and dx <= float(params.get("front_range", 140.0))
-		&"scan_sweep":
+		&"scan_sweep", &"scan_rewind":
 			return is_target_in_front() and dy < 72.0 and dx <= float(params.get("reach", 170.0)) * 1.15
 		&"call_backup":
 			return not comm_broken and _living_backups() < int(params.get("max_backup", 2)) \
@@ -340,12 +346,21 @@ func _custom_windup_enter(kind: StringName) -> void:
 		&"shield_bash":
 			_bash_effective = is_target_in_front()
 			Sfx.play(&"block", -6.0, 0.0, 0, 0.8)
-		&"scan_sweep":
+		&"scan_sweep", &"scan_rewind":
 			_scan_height = _param("height", 8.0)
 			_scan_extent = 0.0
+			_scan_back = false
+			_rewind_beeped = false
 			Sfx.play(&"beep", -8.0)
 		&"call_backup":
 			Sfx.play(&"beep", -6.0, 0.0, 0, 1.3)
+
+
+## 倒帶掃描的第二聲嗶：預兆過半時響，比第一聲低，對應回程的高線。
+func _custom_windup_tick(kind: StringName, _delta: float) -> void:
+	if kind == &"scan_rewind" and not _rewind_beeped and _telegraph_left <= telegraph_seconds(_move_id) * 0.5:
+		_rewind_beeped = true
+		Sfx.play(&"beep", -8.0, 0.0, 0, 0.75)
 
 
 func _custom_act_enter(kind: StringName) -> void:
@@ -358,7 +373,7 @@ func _custom_act_enter(kind: StringName) -> void:
 			velocity.x = facing * _param("speed", 320.0) * _speed()
 			Fx.dust(global_position, 8, 90.0)
 			Sfx.play(&"dash", -4.0)
-		&"scan_sweep":
+		&"scan_sweep", &"scan_rewind":
 			_scan_extent = 0.0
 			_strike.source_id = &"janus_scan"
 			_strike.arm(int(_param("damage", 1)), Vector2(1, 6), _scan_center(0.0))
@@ -373,6 +388,8 @@ func _custom_act_tick(kind: StringName, delta: float) -> void:
 			_bash_tick(delta)
 		&"scan_sweep":
 			_scan_tick()
+		&"scan_rewind":
+			_rewind_tick()
 		_:
 			fsm.transition(&"recover")
 
@@ -411,6 +428,42 @@ func _scan_tick() -> void:
 	if fsm.time_in_state >= sweep + 0.08:
 		_strike.disarm()
 		fsm.transition(&"recover")
+
+
+## 倒帶掃描：低線 sweep_time 秒掃到 reach，停 gap 秒換到 return_height，再用 return_time 秒從最遠端往回掃到臂前。
+## 回程是另一個傷害來源（敗北卡不同）；兩段各自只打一次。
+func _rewind_tick() -> void:
+	var reach := _param("reach", 250.0)
+	var out_time := maxf(0.05, _param("sweep_time", 0.45) / _speed())
+	var gap := _param("gap", 0.35) / _speed()
+	var back_time := maxf(0.05, _param("return_time", 0.5) / _speed())
+	var t := fsm.time_in_state
+	if t < out_time:
+		_scan_extent = reach * t / out_time
+		_strike.reshape(Vector2(maxf(1.0, _scan_extent), 6.0), _scan_center(_scan_extent))
+		return
+	if not _scan_back:
+		_scan_back = true
+		_strike.disarm()
+		_scan_height = _param("return_height", 37.0)
+		_scan_extent = 0.0
+		Sfx.play(&"zap", -8.0, 0.0, 0, 0.8)
+	if t < out_time + gap:
+		return
+	if t >= out_time + gap + back_time + 0.08:
+		_strike.disarm()
+		fsm.transition(&"recover")
+		return
+	_scan_extent = reach * clampf((t - out_time - gap) / back_time, 0.0, 1.0)
+	if not _strike.is_armed():
+		_strike.source_id = &"janus_scan_rewind"
+		_strike.arm(int(_param("damage", 1)), Vector2(1, 6), _rewind_center(reach, 0.0))
+	_strike.reshape(Vector2(maxf(1.0, _scan_extent), 6.0), _rewind_center(reach, _scan_extent))
+
+
+## 回程線段的判定中心：從最遠端 reach 往回 extent。
+func _rewind_center(reach: float, extent: float) -> Vector2:
+	return Vector2(facing * (data.body_size.x * 0.5 + reach - extent * 0.5), -_scan_height)
 
 
 ## 掃描線的判定中心（本地座標）：從身體前緣往外 extent，高度是離地 _scan_height。
@@ -640,6 +693,8 @@ func _draw_custom() -> void:
 	_draw_telegraphs()
 	if _question_left > 0.0 or (_replaying and (fsm.is_in(&"windup") or fsm.is_in(&"act"))):
 		_draw_replay_mark()
+	elif StringName(_move().get("kind", &"")) == &"scan_rewind" and (fsm.is_in(&"windup") or fsm.is_in(&"act")):
+		_draw_screen_text("程式倒帶")
 
 
 func _draw_frame_piece(region: Rect2, anchor: Vector2, offset: Vector2) -> void:
@@ -693,14 +748,51 @@ func _draw_telegraphs() -> void:
 			var start := f * (data.body_size.x * 0.5)
 			var reach := _param("reach", 170.0)
 			if fsm.is_in(&"windup"):
-				var color := Color(LightKit.glow(Palette.DANGER, 0.9 + 1.4 * t), 0.3 + 0.5 * t)
-				var x := 0.0
-				while x < reach:
-					draw_line(Vector2(start + f * x, y), Vector2(start + f * minf(reach, x + 6.0), y), color, 1.0)
-					x += 10.0
-				draw_line(Vector2(start + f * reach, y - 4.0), Vector2(start + f * reach, y + 4.0), color, 1.0)
+				_draw_dashed_scan(start, f, reach, y, Color(LightKit.glow(Palette.DANGER, 0.9 + 1.4 * t), 0.3 + 0.5 * t))
 			else:
 				draw_line(Vector2(start, y), Vector2(start + f * _scan_extent, y), LightKit.glow(Palette.DANGER, 3.0), 2.0)
+		&"scan_rewind":
+			_draw_rewind_telegraph(t, f)
+
+
+## 一條虛線掃描預兆，末端一道短直線標出掃到哪裡。
+func _draw_dashed_scan(start: float, f: float, reach: float, y: float, color: Color) -> void:
+	var x := 0.0
+	while x < reach:
+		draw_line(Vector2(start + f * x, y), Vector2(start + f * minf(reach, x + 6.0), y), color, 1.0)
+		x += 10.0
+	draw_line(Vector2(start + f * reach, y - 4.0), Vector2(start + f * reach, y + 4.0), color, 1.0)
+
+
+## 倒帶掃描：預兆前半亮低線，後半亮高線並在線上畫往回指的小箭頭；出招時低線往外長、高線從最遠端往回長。
+func _draw_rewind_telegraph(t: float, f: float) -> void:
+	var start := f * (data.body_size.x * 0.5)
+	var reach := _param("reach", 250.0)
+	var low := -_param("height", 8.0)
+	var high := -_param("return_height", 37.0)
+	if fsm.is_in(&"windup"):
+		var first := clampf(t * 2.0, 0.0, 1.0)
+		var second := clampf(t * 2.0 - 1.0, 0.0, 1.0)
+		_draw_dashed_scan(start, f, reach, low, Color(LightKit.glow(Palette.DANGER, 0.9 + 1.4 * first), 0.3 + 0.5 * first))
+		if second > 0.0:
+			var back := Color(LightKit.glow(Palette.DANGER, 0.9 + 1.4 * second), 0.25 + 0.55 * second)
+			_draw_dashed_scan(start, f, reach, high, back)
+			var x := reach - 20.0
+			while x > 10.0:
+				var tip := Vector2(start + f * x, high)
+				draw_line(tip, tip + Vector2(f * 4.0, -3.0), back, 1.0)
+				draw_line(tip, tip + Vector2(f * 4.0, 3.0), back, 1.0)
+				x -= 40.0
+		return
+	var hot := LightKit.glow(Palette.DANGER, 3.0)
+	if not _scan_back:
+		draw_line(Vector2(start, low), Vector2(start + f * _scan_extent, low), hot, 2.0)
+	elif _scan_extent <= 0.0:
+		# 換高度的那一拍：最遠端的短直線閃一下，回程從那裡開始。
+		var blink := Color(hot, 0.4 + 0.6 * float(int(_anim_time * 16.0) % 2))
+		draw_line(Vector2(start + f * reach, high - 5.0), Vector2(start + f * reach, high + 5.0), blink, 2.0)
+	else:
+		draw_line(Vector2(start + f * reach, high), Vector2(start + f * (reach - _scan_extent), high), hot, 2.0)
 
 
 ## 地上的扇區（壓扁的半扇形）：從腳前往外 reach，前緣比根部寬，看得出是一整片會被推到的範圍。
@@ -718,5 +810,10 @@ func _draw_replay_mark() -> void:
 	var font := ThemeDB.fallback_font
 	var color := LightKit.glow(Palette.WARNING, 1.5)
 	draw_string(font, head + Vector2(-4, 0), "?", HORIZONTAL_ALIGNMENT_CENTER, 8.0, 14, color)
+	_draw_screen_text("程式重播")
+
+
+## 工作架背上的小螢幕：遺忘迴圈的狀態（重播、倒帶）。
+func _draw_screen_text(text: String) -> void:
 	var screen := _part_offset(COMM) + Vector2(-float(facing) * 2.0 - 14.0, -24.0)
-	draw_string(font, screen, "程式重播", HORIZONTAL_ALIGNMENT_LEFT, -1.0, 7, Color(color, 0.9))
+	draw_string(ThemeDB.fallback_font, screen, text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 7, Color(LightKit.glow(Palette.WARNING, 1.5), 0.9))

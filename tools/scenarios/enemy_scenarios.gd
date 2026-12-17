@@ -80,6 +80,7 @@ const SCENARIOS := {
 	"hurt_parts": "res://tools/scenarios/hurt_parts_scenario.gd",
 	"boss_hit_parts": "res://tools/scenarios/boss_hit_parts_scenario.gd",
 	"atropos_overreach": "res://tools/scenarios/atropos_overreach_scenario.gd",
+	"janus_rewind": "res://tools/scenarios/janus_rewind_scenario.gd",
 	"watchdog_fight": "res://tools/scenarios/watchdog_fight_scenario.gd",
 	"watchdog_moves": "res://tools/scenarios/watchdog_moves_scenario.gd",
 	"watchdog_rhythm": "res://tools/scenarios/watchdog_rhythm_scenario.gd",
