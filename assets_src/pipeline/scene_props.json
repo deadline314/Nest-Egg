@@ -12741,6 +12741,55 @@
      16.0
     ]
    }
+  },
+  {
+   "id": "abandoned_factory__gallery_railing",
+   "scene": "abandoned_factory",
+   "seed": 7312,
+   "fit": "meters",
+   "texture_scale": 6,
+   "prompt": "A section of fixed steel safety railing along the edge of an industrial walkway seen straight from the side: two horizontal round handrails painted safety yellow with the paint chipped to bare grey steel and orange rust at the joints, three thin square steel posts, each standing directly on the bare floor on its own small square foot plate with four hex bolts, open empty space under the lowest rail with nothing between the posts at floor level, no platform, no base box, no kick plate, grime and dried water streaks, proportions about five wide to two tall.",
+   "anchor": {
+    "size": [
+     72.0,
+     32.0
+    ]
+   },
+   "height_m": 1.05,
+   "new": {
+    "display_name": "工作廊的固定欄杆",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "abandoned_factory__rail_terminal",
+   "scene": "abandoned_factory",
+   "seed": 4198,
+   "fit": "meters",
+   "texture_scale": 8,
+   "glow": [
+    {
+     "hue": [
+      160,
+      210
+     ],
+     "smin": 0.25,
+     "vmin": 0.7,
+     "soft": 1.2
+    }
+   ],
+   "prompt": "A small rugged restoration terminal clamped onto a square steel railing post seen from the front: a scuffed grey metal box with rounded corners and two steel clamp bands, a small dark screen glowing pale cyan near the top, below it a flat palm plate with a thin ring of tiny cyan lights, a printed white cloud logo, a short black cable looping into the post, scratches and grime, proportions about two wide to three tall.",
+   "anchor": {
+    "size": [
+     12.0,
+     18.0
+    ]
+   },
+   "height_m": 1.25,
+   "new": {
+    "display_name": "欄杆上的復原終端",
+    "category": "scene"
+   }
   }
  ]
 }

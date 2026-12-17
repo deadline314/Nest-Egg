@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compile the Hollow Shell opening, including location-linked investigation steps."""
+import json
 from pathlib import Path
 import sys
 
@@ -11,6 +12,8 @@ from build_ch4 import CHAPTER, POINTS  # noqa: E402
 import ch4_roof_story  # noqa: E402
 from ch4_office_evidence import add_office_evidence  # noqa: E402
 from ch4_pawnshop_return import add_pawnshop_return  # noqa: E402
+import ch4_ledger_page  # noqa: E402
+import ch4_rail_handoff  # noqa: E402
 from ch4_factory_recording import add_factory_recording  # noqa: E402
 from ch1_closure import Binding, Option, ProductionSource, Quest, QuestStep, all_of, flag, grant, negate, say, set_flag  # noqa: E402
 from build_ch1_story import sfx, wait  # noqa: E402
@@ -277,13 +280,9 @@ def _work_lane(source, dispatch):
 
 
 def _cleanup_battle(source, dispatch):
-    dispatch["egret_at_rail"] = ["ch4_t_egret_handoff"]
-    source.add("ch4_t_egret_handoff", "10", (
-        ("rin", "妳把手給我。我先拿終端接上。"),
-        ("factory_terminal", "無法執行復原。"),
-        ("egret", "原帳在樓上。妳自己看。"),
-    ), when=all_of(flag(ATROPOS_MID), negate(flag(EGRET_GONE))), mode="animated",
-        completion=(set_flag(TERMINAL_DENIED), set_flag(EGRET_GONE)), silence_music=True)
+    # CH4-3 前半：欄杆旁的舞台演出（ST-70）；觸發、完成旗標與靜音和原本的疊加對話相同
+    ch4_rail_handoff.add_rail_handoff(source, dispatch, when=all_of(flag(ATROPOS_MID), negate(flag(EGRET_GONE))),
+                                      completion=(set_flag(TERMINAL_DENIED), set_flag(EGRET_GONE)))
     dispatch["office_release"] = ["ch4_t_work_retreat"]
     source.add("ch4_t_work_retreat", "11", (
         ("lamp", "清理隊長退進工作廊了。辦公室的門開了。"),
@@ -397,7 +396,15 @@ def main():
     spec = build_spec()
     write_documents(spec.source, CHAPTER, ROOT / "data/story_items", 400)
     missing = write_chapter(spec, ROOT / f"data/story/{CHAPTER}.json")
+    for stage in (ch4_rail_handoff.STAGE, ch4_ledger_page.OFFICE, ch4_ledger_page.INSERT):
+        write_stage(stage)
     return int(bool(missing))
+
+
+def write_stage(stage):
+    """本章自己的過場舞台；格式同第二章（縮排 1、結尾換行）。"""
+    path = ROOT / f"data/cutscene/stages/{stage.ident}.json"
+    path.write_text(json.dumps(stage.definition(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

@@ -12,7 +12,7 @@ const SAY_BASE := 1.0
 const SAY_PER_CHAR := 0.08
 const FX_KINDS: PackedStringArray = ["shake", "flash", "lightning", "noise", "tint", "rain", "vignette", "lights"]
 const STYLES: PackedStringArray = ["normal", "whisper", "shout", "noise"]
-const SUPPORTED_POSES: PackedStringArray = ["sit", "lean", "squat", "stoop", "crouch", "kneel", "dead", "lie", "lie_pillow", "lie_hurt", "carried", "half_squat", "low_kneel", "kneel_both"]
+const SUPPORTED_POSES: PackedStringArray = ["sit", "lean", "squat", "stoop", "crouch", "kneel", "dead", "lie", "lie_pillow", "lie_hurt", "slump", "carried", "half_squat", "low_kneel", "kneel_both"]
 ## 戰鬥用的姿勢：過場不用（NE-503）。凜的 crouch 是持槍單膝跪；過場要撿東西用 stoop、蹲下用 squat。
 const COMBAT_POSES := {"crouch": "持槍單膝跪，撿東西改用 stoop、蹲下改用 squat", "aim_up": "朝上瞄準", "block": "格擋架勢", "jump": "跳躍"}
 
@@ -60,7 +60,7 @@ const HEAD_MARGIN := 2.0
 ## 坐在高處腳垂下來約 0.8H；蹲、跪約 0.7H；倒地只剩身體的厚度。沒列的姿勢當成站立。
 ## 畫面會停下來讓觀眾看的步驟：構圖檢查在這些步驟（與場景結束時）進行。
 const SETTLED_STEPS: PackedStringArray = ["say", "wait", "narrate", "choice", "title"]
-const POSE_HEIGHT := {"sit": 0.8, "crouch": 0.7, "squat": 0.7, "stoop": 0.8, "kneel": 0.7, "lean": 0.95, "dead": 0.3, "lie": 0.3, "lie_pillow": 0.3, "lie_hurt": 0.3, "carried": 0.45, "half_squat": 0.85, "low_kneel": 0.6, "kneel_both": 0.6}
+const POSE_HEIGHT := {"sit": 0.8, "crouch": 0.7, "squat": 0.7, "stoop": 0.8, "kneel": 0.7, "lean": 0.95, "dead": 0.3, "lie": 0.3, "lie_pillow": 0.3, "lie_hurt": 0.3, "slump": 0.55, "carried": 0.45, "half_squat": 0.85, "low_kneel": 0.6, "kneel_both": 0.6}
 ## 這些步驟需要先有舞台。
 const NEEDS_STAGE: PackedStringArray = ["camera", "actor", "pose", "gesture", "move", "face", "remove", "prop", "reach", "prop_move", "prop_hold", "prop_release", "prop_visible", "part_layer"]
 
@@ -415,7 +415,7 @@ const CENTRE_CLEAR_RATIO := 0.2
 
 
 ## 姿勢要的橫向寬度（相對於站立身寬）：靠、坐、蹲的身體比站著寬。
-const POSE_WIDTH := {"lean": 1.4, "sit": 1.5, "squat": 1.3, "half_squat": 1.2, "crouch": 1.3, "kneel": 1.3, "low_kneel": 1.4, "kneel_both": 1.4, "stoop": 1.2, "lie": 3.0, "lie_hurt": 3.0}
+const POSE_WIDTH := {"lean": 1.4, "sit": 1.5, "squat": 1.3, "half_squat": 1.2, "crouch": 1.3, "kneel": 1.3, "low_kneel": 1.4, "kneel_both": 1.4, "stoop": 1.2, "lie": 3.0, "lie_hurt": 3.0, "slump": 1.9}
 
 
 ## 停下來的演員有沒有落在舞台宣告的不能停留區間（blocked，NE-551，LAYER_ORDER.md §3.3）。回傳說明（空＝沒有）。
