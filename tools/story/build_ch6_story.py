@@ -15,6 +15,7 @@ from ch6_relay_water_story import add_relay_water  # noqa: E402
 from ch6_rain_route_story import add_rain_route  # noqa: E402
 from ch6_studio_trial import PEOPLE  # noqa: E402
 from ch6_studio_trial_story import add_studio_trial  # noqa: E402
+import ch6_plaza_speaker  # noqa: E402
 from ch1_closure import Binding, Option, ProductionSource, Quest, QuestStep, all_of, flag, negate, say, set_flag  # noqa: E402
 from chapter_compiler import ChapterSpec, write_chapter  # noqa: E402
 
@@ -48,9 +49,14 @@ def build_spec():
     source.add("ch6_t_wait_for_request", "6.01", (
         ("label", "廣場喇叭在待機。先用電話亭聯絡燈。"),
     ), when=negate(flag(REQUEST)))
-    source.add(OFFER, "6.01", (
-        ("su", "我是蘇，負責這裡的播報。妳到橋頭等白燈亮，我請人把高架放下來。"),
-        ("rin", "原帳在我身上。哪些能播，到前庭再對。從貨梯過去嗎？"),
+    # CH6-1 念名單的聲音（ST-72）：廣場喇叭下的舞台；前四句是擴寫，後兩句是原本的台詞（tools/story/ch6_plaza_speaker.py）
+    source.add(OFFER, "6.01", steps=ch6_plaza_speaker.offer_steps(
+        say,
+        names=(("su", "還在等回覆的名字，今天再念一次。"), ("su", "陳海生、周美蘭、林兆安。你們的家人來過。")),
+        recognise=("rin", "是收音機裡那個人。"),
+        lamp=("lamp", "老 K 今天在櫃檯後面睡著了。我在店裡看著。"),
+        offer=(("su", "我是蘇，負責這裡的播報。妳到橋頭等白燈亮，我請人把高架放下來。"),
+               ("rin", "原帳在我身上。哪些能播，到前庭再對。從貨梯過去嗎？")),
     ), when=ready, options=(
         Option("follow", "從貨梯上高架。", AGREEMENT, "打開廣場的維修貨梯。"),
         Option("leave", "先留在廣場。", None, "稍後可以再接入喇叭。"),
@@ -90,4 +96,8 @@ def build_spec():
 
 if __name__ == "__main__":
     missing = write_chapter(build_spec(), ROOT / f"data/story/{CHAPTER}.json")
+    import json
+    for stage in (ch6_plaza_speaker.STAGE,):   # 本章自己的過場舞台（格式同第五章：縮排 1、結尾換行）
+        (ROOT / f"data/cutscene/stages/{stage.ident}.json").write_text(
+            json.dumps(stage.definition(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     raise SystemExit(int(bool(missing)))

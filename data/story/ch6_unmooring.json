@@ -304,11 +304,170 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "scene",
+     "id": "ch6_plaza_speaker",
+     "pos": [
+      360,
+      244
+     ],
+     "zoom": 0.95,
+     "fade": 1.6
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      500,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true
+    },
+    {
+     "do": "wait",
+     "time": 2.0
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "還在等回覆的名字，今天再念一次。",
+     "ja": "まだ返事を待っている名前を、今日ももう一度読み上げます。",
+     "en": "The names still waiting for a reply. I'll read them again today."
+    },
+    {
+     "do": "scene",
+     "id": "ch6_plaza_speaker",
+     "pos": [
+      548,
+      108
+     ],
+     "zoom": 2.2,
+     "fade": 0.4
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      500,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "陳海生、周美蘭、林兆安。你們的家人來過。",
+     "ja": "陳海生、周美蘭、林兆安。あなたがたのご家族が訪ねてきました。",
+     "en": "Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families came by."
+    },
+    {
+     "do": "wait",
+     "time": 1.4
+    },
+    {
+     "do": "scene",
+     "id": "ch6_plaza_speaker",
+     "pos": [
+      520,
+      212.4
+     ],
+     "zoom": 2.2,
+     "fade": 0.4
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      500,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "是收音機裡那個人。",
+     "ja": "ラジオの、あの人だ。",
+     "en": "It's the woman from the radio."
+    },
+    {
+     "do": "wait",
+     "time": 1.2
+    },
+    {
+     "do": "say",
+     "speaker": "lamp",
+     "text": "老 K 今天在櫃檯後面睡著了。我在店裡看著。",
+     "ja": "老K、今日はカウンターの奥で寝ちゃった。店で見てる。",
+     "en": "Old K fell asleep behind the counter today. I'm keeping an eye on him at the shop."
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "scene",
+     "id": "ch6_plaza_speaker",
+     "pos": [
+      548,
+      108
+     ],
+     "zoom": 2.2,
+     "fade": 0.4
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      500,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true
+    },
+    {
      "do": "say",
      "speaker": "su",
      "text": "我是蘇，負責這裡的播報。妳到橋頭等白燈亮，我請人把高架放下來。",
      "ja": "蘇よ。ここの放送を担当してる。橋のたもとで白い灯が点くまで待って。高架を下ろしてもらう。",
      "en": "I'm Wake. I handle the broadcasts here. Wait for the white light at the bridgehead. I'll have them lower the overpass."
+    },
+    {
+     "do": "scene",
+     "id": "ch6_plaza_speaker",
+     "pos": [
+      520,
+      212.4
+     ],
+     "zoom": 2.2,
+     "fade": 0.4
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      500,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true
     },
     {
      "do": "say",
@@ -347,7 +506,7 @@
      "en": "I have the original. We'll agree on what can be aired at the yard. Is the freight lift the way across?"
     }
    ],
-   "overlay": true,
+   "pose_policy": "supported",
    "when": {
     "all": [
      {

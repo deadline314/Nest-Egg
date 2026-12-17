@@ -2,8 +2,12 @@
  "_doc": "由 python tools/story/vo_script.py ch6_unmooring 產生，不要手改。每一句：[音檔名, 中文, 日文, 英文, 語氣]（design/23-dialogue-voice §3）。",
  "scenes": {
   "ch6_t_offer_approach": [
-   ["ch6_t_offer_approach_01","我是蘇，負責這裡的播報。妳到橋頭等白燈亮，我請人把高架放下來。","蘇よ。ここの放送を担当してる。橋のたもとで白い灯が点くまで待って。高架を下ろしてもらう。","I'm Wake. I handle the broadcasts here. Wait for the white light at the bridgehead. I'll have them lower the overpass.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_offer_approach_02","原帳在我身上。哪些能播，到前庭再對。從貨梯過去嗎？","原本は私が持ってる。何を放送できるか前庭で確認しよう。荷物用リフトから渡るの？","I have the original. We'll agree on what can be aired at the yard. Is the freight lift the way across?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+   ["ch6_t_offer_approach_01","還在等回覆的名字，今天再念一次。","まだ返事を待っている名前を、今日ももう一度読み上げます。","The names still waiting for a reply. I'll read them again today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_offer_approach_02","陳海生、周美蘭、林兆安。你們的家人來過。","陳海生、周美蘭、林兆安。あなたがたのご家族が訪ねてきました。","Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families came by.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_offer_approach_03","是收音機裡那個人。","ラジオの、あの人だ。","It's the woman from the radio.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_offer_approach_04","老 K 今天在櫃檯後面睡著了。我在店裡看著。","老K、今日はカウンターの奥で寝ちゃった。店で見てる。","Old K fell asleep behind the counter today. I'm keeping an eye on him at the shop.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_offer_approach_05","我是蘇，負責這裡的播報。妳到橋頭等白燈亮，我請人把高架放下來。","蘇よ。ここの放送を担当してる。橋のたもとで白い灯が点くまで待って。高架を下ろしてもらう。","I'm Wake. I handle the broadcasts here. Wait for the white light at the bridgehead. I'll have them lower the overpass.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_offer_approach_06","原帳在我身上。哪些能播，到前庭再對。從貨梯過去嗎？","原本は私が持ってる。何を放送できるか前庭で確認しよう。荷物用リフトから渡るの？","I have the original. We'll agree on what can be aired at the yard. Is the freight lift the way across?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch6_t_confirm_approach": [
    ["ch6_t_confirm_approach_01","高架放下了。貨梯門上的白燈亮著。上面看得到線路，下面也走得到前庭。","高架は下ろした。貨物用エレベーターの扉の白いランプが点いている。上からは配線が見える。下からも前庭へ行ける。","The overpass is down. The white light over the freight lift door is on. You can see the wiring from up top, and the lower way reaches the forecourt too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

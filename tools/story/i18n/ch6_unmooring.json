@@ -518,5 +518,21 @@
  "回到控制台，確認是否轉接來電。": {
   "en": "Return to the control panel and decide whether to forward the call.",
   "ja": "制御盤に戻り、着信を転送するか決める。"
+ },
+ "還在等回覆的名字，今天再念一次。": {
+  "en": "The names still waiting for a reply. I'll read them again today.",
+  "ja": "まだ返事を待っている名前を、今日ももう一度読み上げます。"
+ },
+ "陳海生、周美蘭、林兆安。你們的家人來過。": {
+  "en": "Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families came by.",
+  "ja": "陳海生、周美蘭、林兆安。あなたがたのご家族が訪ねてきました。"
+ },
+ "是收音機裡那個人。": {
+  "en": "It's the woman from the radio.",
+  "ja": "ラジオの、あの人だ。"
+ },
+ "老 K 今天在櫃檯後面睡著了。我在店裡看著。": {
+  "en": "Old K fell asleep behind the counter today. I'm keeping an eye on him at the shop.",
+  "ja": "老K、今日はカウンターの奥で寝ちゃった。店で見てる。"
  }
 }
