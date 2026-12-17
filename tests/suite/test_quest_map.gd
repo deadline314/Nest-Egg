@@ -30,6 +30,7 @@ func _run_all() -> void:
 	maps.load_chapter(&"ch1_kasa")
 	_test_real_maps(maps)
 	_test_area_languages()
+	_test_world_names_need_a_seen_door()
 	_test_state(catalog, maps)
 	_test_sparse_restore(catalog, maps)
 	_test_saved_area_revision_index()
@@ -1416,6 +1417,18 @@ func _test_map_language(screen: QuestMapScreen) -> void:
 	Story.set_language(previous)
 	screen.show_page("quests", false)
 	await _ui_frames(4)
+
+
+## 世界地圖只替看過那扇門的相鄰區域寫名字；還沒看到的出口後面是「？？？」（NE-223：不提前露出後面章節的地點）。
+func _test_world_names_need_a_seen_door() -> void:
+	var here := "here"
+	var states := {["here", "open"]: QuestMapCanvas.WORLD_OPEN, ["blocked", "here"]: QuestMapCanvas.WORLD_BLOCKED,
+			["here", "unseen"]: QuestMapCanvas.WORLD_UNKNOWN, ["far", "open"]: QuestMapCanvas.WORLD_OPEN}
+	var named := QuestMapCanvas.named_neighbors(states, {}, here)
+	check(named.has("open") and named.has("blocked") and not named.has("unseen") and not named.has("far"),
+		"world map names neighbours behind a seen door only (%s)" % [named.keys()])
+	named = QuestMapCanvas.named_neighbors(states, {"open": {}}, here)
+	check(named.has("far"), "an explored area names the neighbours it has seen doors to")
 
 
 func _find_map_marker(canvas: QuestMapCanvas, key: String) -> Button:

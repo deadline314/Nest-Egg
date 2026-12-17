@@ -17,6 +17,7 @@ const COLORS := {"player": Palette.CYAN, "exit": Palette.UI_TEXT, "checkpoint": 
 const WORLD_OPEN := Color(Palette.CYAN_DIM, 0.95)
 const WORLD_BLOCKED := Color(Palette.DANGER, 0.9)
 const WORLD_UNKNOWN := Color(Palette.UI_LINE_OFF, 0.9)
+const WORLD_BREAK_BG := Color(0.01, 0.03, 0.05)
 const EDGE := Color(0.37, 0.84, 0.93)
 const ROCK := Color(0.07, 0.22, 0.27)
 const PAD := 10.0
@@ -392,12 +393,7 @@ func _world_map() -> void:
 		centers[level_path] = Vector2(PAD, top) + (Vector2(grid[level_path] - lo) + Vector2(0.5, 0.5)) * step
 		occupied[grid[level_path]] = true
 	var states := _world_connection_states(centers)
-	# 去過的區域與它相鄰的區域才顯示名字；更遠的先寫「？？？」，不提前講出後面劇情會去的地方。
-	var named: Dictionary = {}
-	for key: Array in states:
-		for side in 2:
-			if state.explored.has(key[side]) or key[side] == player_path:
-				named[key[1 - side]] = true
+	var named := named_neighbors(states, state.explored, player_path)
 	for key: Array in states:
 		var a: String = key[0]
 		var b: String = key[1]
@@ -432,6 +428,19 @@ func _world_map() -> void:
 		button.focus_entered.connect(area_focused.emit.bind(level_path))
 		button.mouse_entered.connect(area_focused.emit.bind(level_path))
 		button.pressed.connect(area_selected.emit.bind(level_path))
+
+
+## 去過的區域，以及看過通往它的門的相鄰區域才顯示名字；其餘寫「？？？」。
+## 只算看過的門（可通行或受阻）：還沒看到的出口若也算相鄰，後面章節才會去的地方（例如天亮後的當舖）會提前露出來。
+static func named_neighbors(states: Dictionary, explored: Dictionary, player_path: String) -> Dictionary:
+	var named: Dictionary = {}
+	for key: Array in states:
+		if states[key] == WORLD_UNKNOWN:
+			continue
+		for side in 2:
+			if explored.has(key[side]) or key[side] == player_path:
+				named[key[1 - side]] = true
+	return named
 
 
 ## Only discovered portals contribute to the link's color. A second route can
@@ -652,10 +661,11 @@ func _clear_direction(level_path: String, edge: Dictionary) -> Vector2i:
 func _world_node_style(button: Button, current: bool, target: bool, known: bool) -> void:
 	# 和其他面板同一種切角框。所在區域用亮框與 ▲ 標出，不整格塗亮（避免成為全畫面最亮的一塊）。
 	var edge := Palette.MAGENTA if target else Palette.CYAN if current else Color(Palette.CYAN_DIM, 0.8) if known else Palette.UI_LINE_OFF
-	var fill := Color(0.05, 0.13, 0.16, 0.95) if current else Color(0.04, 0.07, 0.1, 0.92)
+	# 底色不透明：連線畫在節點底下，半透明會讓虛線隱約穿過區域名稱。
+	var fill := Color(0.05, 0.13, 0.16) if current else Color(0.04, 0.07, 0.1)
 	var normal := ChamferBox.make(fill, edge, 5, 2 if current or target else 1).margins(18, 2, 6, 2)
 	normal.corners = ChamferBox.Corner.TR | ChamferBox.Corner.BL
-	var focus := ChamferBox.make(Color(0.07, 0.15, 0.19, 0.96), Palette.WHITE, 5, 2).margins(18, 2, 6, 2)
+	var focus := ChamferBox.make(Color(0.07, 0.15, 0.19), Palette.WHITE, 5, 2).margins(18, 2, 6, 2)
 	focus.corners = normal.corners
 	for state_name in [&"normal", &"pressed", &"disabled"]:
 		button.add_theme_stylebox_override(state_name, normal)
@@ -737,10 +747,16 @@ func _draw() -> void:
 			var blocked := color == WORLD_BLOCKED
 			for index in range(1, points.size()):
 				draw_dashed_line(points[index - 1], points[index], color if blocked else Color(color, 0.6), 1.0, 6.0 if blocked else 1.5)
-			if blocked and points.size() >= 2:
-				var mid := points[points.size() / 2 - 1].lerp(points[points.size() / 2], 0.5)
-				draw_line(mid + Vector2(-3, -3), mid + Vector2(3, 3), color, 1.5)
-				draw_line(mid + Vector2(-3, 3), mid + Vector2(3, -3), color, 1.5)
+	# 受阻的 × 在所有連線之後畫，並墊一小塊底色：相鄰區域之間的縫很窄，常和別條路線共用，
+	# 不然 × 會被後畫的線蓋過、和穿過的線糊在一起。
+	for i in _lines.size():
+		var points := _lines[i]
+		if _line_colors[i] != WORLD_BLOCKED or points.size() < 2:
+			continue
+		var mid := points[points.size() / 2 - 1].lerp(points[points.size() / 2], 0.5)
+		draw_circle(mid, 5.5, WORLD_BREAK_BG)
+		draw_line(mid + Vector2(-3.5, -3.5), mid + Vector2(3.5, 3.5), WORLD_BLOCKED, 2.0)
+		draw_line(mid + Vector2(-3.5, 3.5), mid + Vector2(3.5, -3.5), WORLD_BLOCKED, 2.0)
 	if _texture == null:
 		return
 	# 區域外框：未探索的地方只看得到範圍，不洩漏地形與秘密。
