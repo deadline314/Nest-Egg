@@ -18,6 +18,7 @@ static func run(s: TestSuite) -> void:
 	empty.select_tab(1)
 	await s.frames(2)
 	s.check(empty._replay_page.entries.is_empty() and empty._replay_page._play.disabled, "回顧空清單不洩漏未看過故事，也沒有可啟動的按鈕")
+	s.check(not empty._replay_page._play.is_visible_in_tree(), "回顧空清單只留左邊一句說明，右側說明欄收起")
 	empty.queue_free()
 	await s.frames(2)
 	Story._completed[OPENING] = true

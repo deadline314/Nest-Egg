@@ -80,8 +80,9 @@ func _ready() -> void:
 		var empty := UiKit.label(copy("本輪還沒有可重看的過場。\n看完故事後會收錄在這裡。", "まだ回想できる場面はありません。\n物語で見終えた場面がここに並びます。", "No memories yet in this run.\nFinish a story scene to find it here."), UiKit.FS_BODY, Palette.UI_TEXT)
 		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		list.add_child(empty)
-		_title.text = copy("尚未收錄", "記録はありません", "No memories yet")
+		# 「還沒有」由左邊這句和右上的「已收錄 0 段」說過；右側說明欄沒有可重看的項目，整個收起。
 		_play.disabled = true
+		detail.visible = false
 	else:
 		_select(0)
 
