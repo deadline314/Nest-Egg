@@ -175,6 +175,11 @@ func play_gesture(gesture_name: StringName, hold_until_release := false) -> bool
 	return rig != null and rig.animator is NpcAnimator and (rig.animator as NpcAnimator).play_gesture(gesture_name, hold_until_release)
 
 
+## 換成固定表情（角色外觀 eye_states.expressions 裡的名稱；空字串＝回到平常）。沒有骨架或沒有這個表情時回傳 false。
+func set_expression(expression_name: StringName) -> bool:
+	return rig != null and rig.set_expression(expression_name)
+
+
 ## 提早結束正在做的指定手勢（從目前位置收回）。
 func release_gesture() -> void:
 	if rig != null and rig.animator is NpcAnimator:

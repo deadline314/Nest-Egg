@@ -2240,10 +2240,10 @@
      "do": "scene",
      "id": "ch4_rail_handoff",
      "pos": [
-      290,
-      288.3
+      300,
+      298.0
      ],
-     "zoom": 0.78,
+     "zoom": 0.92,
      "fade": 0.0
     },
     {
@@ -2267,7 +2267,8 @@
      "pose_reason": "清理戰打到一半，鷺被打倒，坐在地上背靠固定欄杆，起不來。",
      "pose_support": "臀部與大腿貼著廠房地板 y352，背靠欄杆；近側腳掌踩地、遠側腿伸直靴跟著地。",
      "layer": 0,
-     "hands_still": true
+     "hands_still": true,
+     "expression": "hurt"
     },
     {
      "do": "letterbox",
@@ -2761,6 +2762,14 @@
      "time": 0.4
     },
     {
+     "do": "pose",
+     "id": "egret",
+     "pose": "slump",
+     "pose_reason": "清理戰打到一半，鷺被打倒，坐在地上背靠固定欄杆，起不來。",
+     "pose_support": "臀部與大腿貼著廠房地板 y352，背靠欄杆；近側腳掌踩地、遠側腿伸直靴跟著地。",
+     "expression": ""
+    },
+    {
      "do": "say",
      "speaker": "egret",
      "text": "原帳在樓上。妳自己看。",
@@ -2812,6 +2821,14 @@
      "wait": true
     },
     {
+     "do": "pose",
+     "id": "egret",
+     "pose": "slump",
+     "pose_reason": "清理戰打到一半，鷺被打倒，坐在地上背靠固定欄杆，起不來。",
+     "pose_support": "臀部與大腿貼著廠房地板 y352，背靠欄杆；近側腳掌踩地、遠側腿伸直靴跟著地。",
+     "expression": "hurt"
+    },
+    {
      "do": "wait",
      "time": 1.4
     },
@@ -2819,9 +2836,9 @@
      "do": "camera",
      "pos": [
       300,
-      296.8
+      298.0
      ],
-     "zoom": 0.9,
+     "zoom": 0.92,
      "time": 4.5
     },
     {

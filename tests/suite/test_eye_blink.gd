@@ -18,6 +18,7 @@ func run() -> void:
 	_test_blink_sequence_and_duration(STEP_120)
 	_test_safe_inputs()
 	await _test_character_rig_eye_states()
+	_test_held_expression()
 
 
 func _new_blink(skin := "rin", config: Dictionary = {}) -> Variant:
@@ -274,6 +275,35 @@ func _test_character_rig_eye_states() -> void:
 	check(talking_count > idle_count, "talking input increases CharacterRig blink frequency (%d idle, %d talking)" % [idle_count, talking_count])
 	_free_rig(idle)
 	_free_rig(talking)
+
+
+## eye_states.expressions：演出時固定一張臉（鷺受傷閉眼抿嘴），期間不眨眼；清掉後回到眨眼；壞掉的表情只略過那一個。
+func _test_held_expression() -> void:
+	var config := _valid_eye_config()
+	config["expressions"] = {"hurt": "head_closed_test", "broken": "pelvis"}
+	var skin := RigLibrary.character("rin")
+	var closed_def: Dictionary = skin["textures"][str(skin["eye_states"]["closed_texture"])].duplicate(true)
+	var rig := _rig_with_eye_states("rin", config, {"head_closed_test": closed_def})
+	check(rig._expressions.has(&"hurt") and not rig._expressions.has(&"broken"), "a valid expression loads and a wrong-size one is skipped alone")
+	check(not rig.set_expression(&"missing") and rig._expression == &"", "an unknown expression leaves the face alone")
+	if rig._eye_part != null and rig.set_expression(&"hurt"):
+		var held: Texture2D = rig._expressions[&"hurt"]
+		var input := RigInput.new()
+		var stayed := true
+		for i in 120:
+			rig.animate(STEP_60, input)
+			stayed = stayed and rig._eye_part.texture == held
+		check(stayed and rig._eye_state == OPEN, "a held expression stays on the head and pauses blinking")
+		rig.set_expression(&"")
+		check(rig._eye_part.texture == rig._eye_open_texture, "clearing the expression returns the normal open head")
+		var blinked := false
+		for i in 120:
+			rig.animate(STEP_60, input)
+			blinked = blinked or rig._eye_state != OPEN
+		check(blinked, "blinking resumes after the expression is cleared")
+	else:
+		check(false, "set_expression applies a loaded expression")
+	_free_rig(rig)
 
 
 func _valid_eye_config() -> Dictionary:

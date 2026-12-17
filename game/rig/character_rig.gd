@@ -96,6 +96,9 @@ var _eye_open_glow: Texture2D
 var _eye_half_glow: Texture2D
 var _eye_closed_glow: Texture2D
 var _eye_state: StringName = &"open"
+## 演出用的固定表情（character.json eye_states.expressions：名稱→頭部貼圖）；_expression 不是空的時候不眨眼，頭一直是那張。
+var _expressions: Dictionary = {}
+var _expression: StringName = &""
 var _part_tints: PackedFloat32Array = PackedFloat32Array()
 var _dissolve_material: ShaderMaterial
 ## 零件與武器共用的受光材質（每盞光有亮度上限、不被補光倍率放大；NE-213）。
@@ -1535,6 +1538,8 @@ func _setup_eye_states(skin: Dictionary) -> void:
 	_eye_half_glow = null
 	_eye_closed_glow = null
 	_eye_state = &"open"
+	_expressions = {}
+	_expression = &""
 	if not skin.has("eye_states"):
 		return
 	var config: Variant = skin["eye_states"]
@@ -1656,6 +1661,38 @@ func _setup_eye_states(skin: Dictionary) -> void:
 	_eye_part.texture = _eye_open_texture
 	if _eye_glow != null:
 		_eye_glow.texture = _eye_open_glow
+	_load_expressions(config, textures, expected_size, expected_pivot, normal_required)
+
+
+## eye_states.expressions：{表情名稱: 貼圖名稱}。貼圖和眨眼圖一樣要與頭同尺寸、同支點、有法線；頭有發光層的角色不支援（沒有對應的發光圖）。
+## 壞掉的那一個記錄警告後略過，其他照常。
+func _load_expressions(config: Dictionary, textures: Dictionary, expected_size: Vector2i, expected_pivot: Vector2, normal_required: bool) -> void:
+	var value: Variant = config.get("expressions", {})
+	if typeof(value) != TYPE_DICTIONARY:
+		_eye_warning("eye_states.expressions", "expected a dictionary of expression name to texture name")
+		return
+	for expression_name: Variant in value:
+		var field := "eye_states.expressions.%s" % expression_name
+		if _eye_glow != null:
+			_eye_warning(field, "the head has a glow layer and expressions have none; skipping")
+			continue
+		var texture := _load_eye_state_texture(textures, str(value[expression_name]), expected_size, expected_pivot, field, normal_required)
+		if texture != null:
+			_expressions[StringName(str(expression_name))] = texture
+
+
+## 換成指定的固定表情（空字串＝回到平常、照常眨眼）。沒有這個表情時回傳 false，頭不變。
+func set_expression(expression_name: StringName) -> bool:
+	if expression_name == &"":
+		_expression = &""
+		if _eye_part != null:
+			_eye_part.texture = {&"half": _eye_half_texture, &"closed": _eye_closed_texture}.get(_eye_state, _eye_open_texture)
+		return true
+	if _eye_part == null or not _expressions.has(expression_name):
+		return false
+	_expression = expression_name
+	_eye_part.texture = _expressions[expression_name]
+	return true
 
 
 func _valid_eye_metadata(definition: Dictionary, expected_size: Vector2i, expected_pivot: Vector2, field: String) -> bool:
@@ -1773,7 +1810,7 @@ func _eye_warning(field: String, reason: String) -> void:
 
 
 func _update_eye_states(delta: float, input: RigInput) -> void:
-	if _eye_blink == null or _eye_part == null:
+	if _eye_blink == null or _eye_part == null or _expression != &"":
 		return
 	var state: StringName = _eye_blink.update(delta, input.talking, input.dead)
 	if state == _eye_state:

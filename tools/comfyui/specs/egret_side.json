@@ -888,7 +888,53 @@
         468,
         118
       ]
-    ]
+    ],
+    "expressions": {
+      "hurt": {
+        "texture": "head_hurt",
+        "path": "art_src/characters/egret/eyes/hurt.png",
+        "sha256": "eb41dc3e81f4b72b5fa0c5020e3a60c835374515145d3f539cb2ce366b9ee81b",
+        "mask": [
+          [
+            [
+              463,
+              89
+            ],
+            [
+              497,
+              89
+            ],
+            [
+              497,
+              119
+            ],
+            [
+              463,
+              119
+            ]
+          ],
+          [
+            [
+              463,
+              136
+            ],
+            [
+              498,
+              136
+            ],
+            [
+              498,
+              166
+            ],
+            [
+              463,
+              166
+            ]
+          ]
+        ],
+        "seed": 431
+      }
+    }
   },
   "seam_checks": {
     "allow": {
