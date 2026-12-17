@@ -10,29 +10,29 @@
   "en": "Wait for him to commit, then get around him."
  },
  "grab": {
-  "text": "他張開雙手了。閃開或跳上維修架。",
+  "text": "他張開雙手了，閃開或跳上維修架。",
   "ja": "腕を広げた。避けるか、足場に跳び上がろう。",
   "en": "His arms are open. Dodge or jump onto the catwalk."
  },
  "rope": {
-  "text": "繩圈貼地掃過。跳起來。",
+  "text": "繩圈貼地掃過，跳起來。",
   "ja": "縄が足元を払う。跳び越えよう。",
   "en": "The loop sweeps low. Jump over it."
  },
  "smoke": {
-  "text": "薄霧在地面散開。沿腳步聲判斷位置。",
+  "text": "薄霧散開，聽腳步聲找他。",
   "ja": "霧が床を覆う。足音で位置をつかもう。",
   "en": "Mist spreads along the floor. Listen for footsteps."
  },
  "block": {
-  "text": "他盯住下層。從另一層越過。",
+  "text": "他盯住下層，從另一層越過。",
   "ja": "下の通路を見張っている。上から回ろう。",
   "en": "He's watching the lower lane. Go over it."
  },
  "held": {
-  "text": "按住或連按 {interact} 掙脫。",
-  "ja": "{interact} を長押しするか連打して振りほどく。",
-  "en": "Hold or tap {interact} repeatedly to break free."
+  "text": "{interact} 按住或連按掙脫",
+  "ja": "{interact} 長押しか連打で振りほどく",
+  "en": "{interact} Hold or mash to break free"
  },
  "carried": {
   "text": "他把妳帶回巷口。",
@@ -45,17 +45,17 @@
   "en": "Wait for him to step back, then try again."
  },
  "evaded": {
-  "text": "躲開了。等他站穩再走。",
+  "text": "躲開了，等他站穩再走。",
   "ja": "かわした。立て直すのを待とう。",
   "en": "You got past him. Wait for his next move."
  },
  "second": {
-  "text": "他換了站位。可以改走高處。",
+  "text": "他換了站位，改走高處。",
   "ja": "立ち位置を変えた。今度は上を通れる。",
   "en": "He's changed position. Try the upper lane."
  },
  "leaving": {
-  "text": "他退開了。查看梯口的外套。",
+  "text": "他退開了，查看梯口的外套。",
   "ja": "男は引いた。階段口のコートを調べよう。",
   "en": "He backed away. Check the coat by the stairs."
  }

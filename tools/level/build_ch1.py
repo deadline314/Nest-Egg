@@ -812,7 +812,7 @@ def _build_street_v1():
     a.encounter('高台', 76, 86, [(78, 'g', 15), (84, 'g')])
     # 格擋（x=84～90）
     a.trigger(82, 'ch1_g06_tip_slide')
-    a.hint(86, '等子彈快到了再按 {block} 舉盾，子彈會彈回去。')
+    a.hint(86, '{block} 子彈快到時舉盾彈回')
     a.block(88, 88, 18, 19)
     a.encounter('格擋', 89, 90, [(90, 'k')])
     # 鎖場「街心」（x=92～118）：兩層平台與一架無人機，增援一名槍手
@@ -824,7 +824,7 @@ def _build_street_v1():
     a.stand(121, 'i')
     # 近戰與高路（x=122～147）
     a.trigger(120, 'ch1_g06_tip_blade')
-    a.hint(123, '敵人頭上亮青色菱形，就按 {melee} 收掉他，還能補子彈。')
+    a.hint(123, '{melee} 收掉頭上亮青色菱形的敵人')
     a.block(127, 128, 18, 19)
     a.encounter('近戰', 124, 140, [(133, 'b'), (138, 'g')])
     a.platform(122, 125, 16)
@@ -900,7 +900,7 @@ def build_booth_alley():
     a.stand(6, 'P')
     a.stand(26, 'C')
     a.stand(29, 'ⓥ')
-    a.hint(22, '按 {interact} 在電話亭備份，死了會從最近的電話亭醒來。')
+    a.hint(22, '{interact} 在電話亭備份')
     a.stand(18, 'c')
     a.stand(44, 'c')
     a.stand(36, 'p')
@@ -2282,9 +2282,9 @@ def main():
     by_id = {a.id: a for a in areas}
     write_level(by_id['prologue'], display_name='巢蛋當舖（試貨）', skip_portal='&"prologue_exit"',
                 skip_flags='PackedStringArray("ch1_prologue_skipped", "ch1_prologue_exit")', skip_label='"略過序章"',
-                skip_note='"略過的話會直接回店裡吃晚飯，第一個目標照樣給你。練過的動作都算數，沒練到的可以在暫停選單的操作說明裡看。"',
+                skip_note='"直接回店裡吃晚飯，操作說明在暫停選單。"',
                 skip_label_i18n='Dictionary[String, String]({"ja": "序章をスキップ", "en": "Skip prologue"})',
-                skip_note_i18n='Dictionary[String, String]({"ja": "店に戻って夕食になり、最初の目標もそのまま受け取れる。練習した操作はそのまま残り、まだの分はポーズ画面の操作説明で確認できる。", "en": "Return to the shop for supper. You still get your first objective. Anything you practiced counts, and the rest is under Controls in the pause menu."})')
+                skip_note_i18n='Dictionary[String, String]({"ja": "店に戻って夕食へ。操作説明はポーズ画面にある。", "en": "Return to the shop for dinner. Controls are in the pause menu."})')
     write_level(by_id['pawnshop'], show_card=True, display_name='當舖')
     write_level(by_id['rooftop'])
     write_level(by_id['street'])

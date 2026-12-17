@@ -84,7 +84,7 @@ func _test_traversal_hints() -> void:
 		for hint: Dictionary in (_layouts[id] as LevelLayout).hints:
 			kept.append(str(hint["text"]).get_slice("，", 0))
 	kept.sort()
-	var expected := PackedStringArray(["按 {interact} 在電話亭備份", "敵人頭上亮青色菱形", "等子彈快到了再按 {block} 舉盾"])
+	var expected := PackedStringArray(["{block} 子彈快到時舉盾彈回", "{interact} 在電話亭備份", "{melee} 收掉頭上亮青色菱形的敵人"])
 	expected.sort()
 	check(kept == expected, "chapter one keeps only the three boards the level cannot teach: %s" % kept)
 

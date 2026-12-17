@@ -24,6 +24,16 @@ class InstructionTextTest(unittest.TestCase):
         counted = instruction_text._entry("ui_copy", "x", "k", "{inventory_prev_tab}/{inventory_next_tab} 切換分頁，長按 %s 取消")
         self.assertNotIn("too_long", instruction_text.problems(counted))
 
+    def test_every_player_text_source_is_read(self):
+        # 每一種來源至少讀到一句：改掃描方式時漏掉整個來源（例如背包提示、頭目提示、教學看板）會在這裡失敗。
+        sources = {e["source"] for e in instruction_text.collect()}
+        for expected in ["data/ui/ui_hints.json", "data/bosses/yong.json", "data/encounters/ch5_stair_avoidance_text.json",
+                         "data/weapons/melee/melee_dagger.tres", "data/melee/mono_dagger.json", "data/levels/ch1_street.tres",
+                         "data/levels/ch1_prologue.tres", "data/challenges/ch2_loading_unseen.tres", "data/difficulty/assist.tres",
+                         "data/minigames/ch2_pawnshop_appraisal.tres", "data/props/ch1_training_trainer.tres"]:
+            self.assertIn(expected, sources)
+        self.assertNotIn("data/levels/level_01.tres", {e["source"] for e in instruction_text.collect() if e["category"] == "tutorial"})
+
     def test_no_new_violations(self):
         bad = instruction_text.unexpected(instruction_text.scan())
         report = "\n".join("%s  %s  %s" % (",".join(e["problems"]), e["id"], e["zh"]) for e in bad)

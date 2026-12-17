@@ -153,7 +153,7 @@ legend = Dictionary[String, Resource]({
 "Ⓕ": ExtResource("21_ch1_street_flyer"),
 "Ⓦ": ExtResource("22_ch1_street_worker")
 })
-hints = PackedStringArray("等子彈快到了再按 {block} 舉盾，子彈會彈回去。", "敵人頭上亮青色菱形，就按 {melee} 收掉他，還能補子彈。")
+hints = PackedStringArray("{block} 子彈快到時舉盾彈回", "{melee} 收掉頭上亮青色菱形的敵人")
 chapter = &"ch1_kasa"
 persistent_world = true
 show_chapter_card = false

@@ -6,7 +6,7 @@
 			"height": 24.0,
 			"id": "ch1_booth_alley",
 			"layout_path": "res://data/levels/ch1_booth_alley_map.json",
-			"sha256": "15d774f20001087d81e2683fe63beb4473537586a8d8cb1a57d2809dc2c801f9",
+			"sha256": "1c2033dd7f71eea8e40214de179087fd1423929c166126c000fb02296d1784f2",
 			"tile_size": 16.0
 		},
 		{
@@ -51,7 +51,7 @@
 			"height": 24.0,
 			"id": "ch1_prologue",
 			"layout_path": "res://data/levels/ch1_prologue_map.json",
-			"sha256": "1221fab3cac29b7f661ece0e05f5bd5786b98ab794cdc46bab081765d08eb4ca",
+			"sha256": "fc3734c062337e6da55e9dbe11ddfabd9d517a44111519bc1078fa1e4bbe792b",
 			"tile_size": 16.0
 		},
 		{
@@ -78,7 +78,7 @@
 			"height": 56.0,
 			"id": "ch1_street",
 			"layout_path": "res://data/levels/ch1_street_map.json",
-			"sha256": "a5747e73efc63d70b2168dcd36913c9815ce865096dda1f432a80e254c8dbd1b",
+			"sha256": "3e23bf92e035eb324db9059751365f630d5d4e75291fd3487290fe171e028b90",
 			"tile_size": 16.0
 		},
 		{
@@ -222,7 +222,7 @@
 			"height": 40.0,
 			"id": "ch3_mezzanine",
 			"layout_path": "res://data/levels/ch3_mezzanine_map.json",
-			"sha256": "33c5d862f007ddc2b32f86754f9024440fdea5facb0503aaf6d33e015211db8e",
+			"sha256": "7b468491019d99f67cd4f634c2065ecf8bc29df9d0dad76bd421dc7ce2b06046",
 			"tile_size": 16.0
 		},
 		{
@@ -249,7 +249,7 @@
 			"height": 40.0,
 			"id": "ch3_plaza",
 			"layout_path": "res://data/levels/ch3_plaza_map.json",
-			"sha256": "22f026ab639ae7c38e47de0301aa939333d0d429c9712dbf0597dfbd0a57b8a0",
+			"sha256": "59c2aadbbeb9425f22364add8a67608cd08009f98f4d121d87e99de9f3714030",
 			"tile_size": 16.0
 		},
 		{
