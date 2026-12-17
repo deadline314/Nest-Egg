@@ -19,9 +19,16 @@ const MAX_FALL_SPEED := 720.0
 ## 吊著時的輕微擺動（世界像素、每秒弧度）；「減少動態」時不擺。
 const SWAY_PIXELS := 0.8
 const SWAY_RATE := 1.3
-## 鬆開後留在上面的那一截鏈條甩動的幅度（弧度）與衰減。
-const SNAP_SWING := 0.5
-const SNAP_SECONDS := 1.4
+## 鬆開後留在原處的鏈條甩動的幅度（弧度）、擺速與衰減。
+const SNAP_SWING := 0.35
+const SNAP_RATE := 3.4
+const SNAP_SECONDS := 2.6
+## 謎題房卡住時的第一層提示（nudge）：多晃幾像素、鏈條響一下、最弱那一環反光，持續秒數。
+const NUDGE_PIXELS := 3.0
+const NUDGE_SECONDS := 2.2
+## 最弱那一環（貨箱上方第一環）的磨損反光：週期與亮度（克制，0 過曝）。
+const GLINT_PERIOD := 3.2
+const GLINT_ALPHA := 0.45
 const PROMPT_REACH := 96.0
 const HURTBOX_PADDING := 3.0
 const SHADOW_ALPHA := 0.34
@@ -43,6 +50,7 @@ var _drop := 0.0  # 貨箱底部目前離地多高（像素）
 var _fall_speed := 0.0
 var _time := 0.0
 var _snap := 0.0
+var _nudge := 0.0
 var _cargo: Node2D
 var _shape_node: CollisionShape2D
 var _chain: _Chain
@@ -147,6 +155,14 @@ func _on_released(_info: DamageInfo) -> void:
 
 
 ## 鬆開鏈條開始往下掉。已經掉了就不做事。
+## 謎題房卡住時的第一層提示（不出字）：多晃一下、鏈條響、最弱那一環亮一下。只在還吊著時有用。
+func nudge() -> void:
+	if state != State.HANGING:
+		return
+	_nudge = 1.0
+	Sfx.play(&"brush_chain", -4.0)
+
+
 func release() -> void:
 	if state != State.HANGING:
 		return
@@ -174,6 +190,8 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	if _nudge > 0.0:
+		_nudge = move_toward(_nudge, 0.0, delta / NUDGE_SECONDS)
 	if _snap > 0.0:
 		_snap = move_toward(_snap, 0.0, delta / SNAP_SECONDS)
 		_chain.queue_redraw()
@@ -184,7 +202,9 @@ func _process(delta: float) -> void:
 
 
 func _place_cargo() -> void:
-	var sway := sin(_time * SWAY_RATE + float(cell.x)) * SWAY_PIXELS if state == State.HANGING and not Settings.get_reduce_ui_motion() else 0.0
+	var sway := 0.0
+	if state == State.HANGING and not Settings.get_reduce_ui_motion():
+		sway = sin(_time * SWAY_RATE + float(cell.x)) * (SWAY_PIXELS + _nudge * NUDGE_PIXELS)
 	_cargo.position = Vector2(sway, -_drop)
 	_chain.queue_redraw()
 	_shadow.queue_redraw()
@@ -215,8 +235,9 @@ func _land(with_effects: bool) -> void:
 	Fx.dust(global_position, 9, size_px.x)
 	Fx.impact(global_position, Vector2.UP, Palette.TERRAIN_TOP, 8)
 	Feel.shake_strength(4.0, 0.22, Vector2.DOWN, global_position)
-	Sfx.play(&"crate_break", -1.0)
-	Sfx.play(&"land", -2.0)
+	# 貨箱沒有破：木頭砸地的重響，不是打碎的聲音。
+	Sfx.play(&"mat_wood", 2.0)
+	Sfx.play(&"land_concrete", -2.0)
 	EventBus.world_noise.emit(global_position, 1.0)
 	landed.emit(self)
 
@@ -274,12 +295,13 @@ class _Chain:
 			return
 		var top := -host._anchor_height
 		var hanging := host.state == SuspendedLoad.State.HANGING
-		var bottom := -host._drop - host.size_px.y + 2.0 if hanging else top + minf(SuspendedLoad.CHAIN_MAX_LENGTH * 0.45, host._anchor_height * 0.4)
+		# 斷的是貨箱上方那一環：鬆開後整條鏈留在原處，只少最下面一環。
+		var bottom := -host._drop - host.size_px.y + 2.0 if hanging else -host._hang_height - host.size_px.y - 4.0
 		var length := bottom - top
 		if length <= 1.0:
 			return
 		# 吊著：鏈條下端跟著貨箱的輕微擺動；鬆開後：留下的那一截甩幾下。
-		var angle := -atan2(host._cargo.position.x, length) if hanging else sin(host._time * 9.0) * SuspendedLoad.SNAP_SWING * host._snap
+		var angle := -atan2(host._cargo.position.x, length) if hanging else sin(host._time * SuspendedLoad.SNAP_RATE) * SuspendedLoad.SNAP_SWING * host._snap
 		draw_set_transform(Vector2(0.0, top), angle)
 		var chain_length := minf(length, SuspendedLoad.CHAIN_MAX_LENGTH)
 		var cable := length - chain_length
@@ -292,6 +314,11 @@ class _Chain:
 			draw_texture_rect_region(texture, Rect2(-SuspendedLoad.CHAIN_WIDTH * 0.5, cable, SuspendedLoad.CHAIN_WIDTH, chain_length), source)
 		else:
 			draw_line(Vector2(0.0, cable), Vector2(0.0, length), Color("3d4a5a"), 2.0)
+		if hanging:
+			# 最弱的那一環：磨亮的一小道，慢慢閃；卡住提示時亮一下。
+			var glint := 0.5 + 0.5 * sin(host._time * TAU / SuspendedLoad.GLINT_PERIOD)
+			var alpha := SuspendedLoad.GLINT_ALPHA * glint * glint + host._nudge * 0.4
+			draw_line(Vector2(-2.0, length - 7.0), Vector2(2.0, length - 4.0), Color(1.0, 0.86, 0.6, minf(alpha, 0.85)), 1.0)
 		draw_set_transform(Vector2.ZERO)
 
 

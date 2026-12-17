@@ -17,6 +17,7 @@ func run() -> void:
 	await settle(30)
 	player = level.player
 	player.health.setup(999, 0.0)
+	AimInput.set_virtual_gamepad(player, true)  # 瞄準不跟著真的滑鼠游標跑（鏡頭會往瞄準方向偏）
 	level._next_story_trigger = level._layout.story_triggers.size()
 	for node in get_tree().get_nodes_in_group(&"enemies"):
 		node.queue_free()
@@ -53,10 +54,19 @@ func run() -> void:
 	Input.action_release(&"move_right")
 	await wait(0.4)
 	capture("NE-473-puzzle-0-enter")
-	print("PUZZLE enter: goal_shown=%s" % toasts.has(room.data.goal_for(Story.language)))
-	if not toasts.has(room.data.goal_for(Story.language)):
+	print("PUZZLE enter: toasts=%s" % [toasts])
+	if not toasts.is_empty():
 		failures += 1
-		push_error("[PuzzleRoomScenario] 進房應該提示目標")
+		push_error("[PuzzleRoomScenario] 進房不該跳字：%s" % [toasts])
+
+	# 卡住：先是吊箱晃一下、鏈條最弱那一環亮一下（不出字）。
+	room.set(&"_stuck", room.data.hint_seconds - 0.05)
+	await wait(0.5)
+	capture("NE-473-puzzle-0b-cue")
+	print("PUZZLE cue: cue_shown=%s hint_shown=%s toasts=%s" % [room.cue_shown(), room.hint_shown(), toasts])
+	if not room.cue_shown() or room.hint_shown():
+		failures += 1
+		push_error("[PuzzleRoomScenario] 卡住時應該先有世界裡的提示、還沒有文字")
 
 	# 從地面往平台跳：跳不上去（平台離地 7 格）。
 	player.global_position = Vector2(111.5 * TILE, floor_y)
@@ -78,8 +88,16 @@ func run() -> void:
 		if crate.state == SuspendedLoad.State.LANDED:
 			break
 		await get_tree().physics_frame
-	await wait(0.4)
+	await wait(0.25)
 	capture("NE-473-puzzle-2-crate-down")
+	# 落地後再打它：打不壞、推不動。
+	var landed_at := crate.global_position
+	crate.hurtbox.receive(DamageInfo.create(5, Combat.Team.PLAYER, &"puzzle_room_scenario"))
+	await wait(0.2)
+	print("PUZZLE landed crate: state=%s hurtbox=%s moved=%s" % [crate.state, crate.hurtbox.enabled, crate.global_position - landed_at])
+	if crate.state != SuspendedLoad.State.LANDED or crate.global_position != landed_at:
+		failures += 1
+		push_error("[PuzzleRoomScenario] 落地的貨箱不該被打壞或推走")
 
 	# 踩上貨箱，再往右跳上平台。
 	player.global_position = Vector2(110.0 * TILE, crate.global_position.y - crate.size_px.y - 1.0)
