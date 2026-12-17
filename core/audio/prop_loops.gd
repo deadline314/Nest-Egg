@@ -202,7 +202,8 @@ func _apply(kind: StringName, gain: float) -> void:
 			return
 	var spec: Dictionary = (data().get("kinds", {}) as Dictionary).get(String(kind), {})
 	player.volume_db = float(spec.get("volume_db", -10.0)) + linear_to_db(gain)
-	if not player.playing:
+	# 結束程序時不再開聲（同 UiSound）：停掉之後下一次更新也不能把它叫回來。
+	if not player.playing and AudioRelease.allows_playback():
 		player.play()
 		# 和單發音效一樣回報「響了」：音效實驗室與量測工具只聽 Sfx.sound_played（同 UiSound）
 		Sfx.sound_played.emit(StringName(str(spec.get("sound", ""))))
@@ -226,6 +227,15 @@ func _make_player(kind: StringName) -> AudioStreamPlayer:
 	add_child(player)
 	_players[kind] = player
 	return player
+
+
+## 全部停掉並歸零（結束程序時由 Ambience.stop_all 呼叫）：迴圈掛在常駐的環境音節點下，不隨關卡釋放，
+## 不停掉的話程序結束時還在播，Ogg 串流會被當成沒回收。部件登記保留，之後照常依遠近淡入。
+func stop_all() -> void:
+	for player: AudioStreamPlayer in _players.values():
+		if is_instance_valid(player):
+			player.stop()
+	_gains.clear()
 
 
 ## 測試與量測用：某一種目前的音量比例、是否正在播放。
