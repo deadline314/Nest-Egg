@@ -6,27 +6,27 @@
  "kinds": {
   "gutter": {
    "sound": "prop_loop_gutter",
-   "volume_db": -10.0
+   "volume_db": -22.0
   },
   "steam": {
    "sound": "prop_loop_steam",
-   "volume_db": -9.0
+   "volume_db": -17.5
   },
   "vent": {
    "sound": "prop_loop_vent",
-   "volume_db": -10.0
+   "volume_db": -18.5
   },
   "ac": {
    "sound": "prop_loop_ac",
-   "volume_db": -11.0
+   "volume_db": -18.5
   },
   "neon": {
    "sound": "prop_loop_neon",
-   "volume_db": -9.0
+   "volume_db": -17.5
   },
   "drip": {
    "sound": "amb_drip",
-   "volume_db": -8.0
+   "volume_db": -20.5
   }
  },
  "keywords": [
