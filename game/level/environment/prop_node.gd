@@ -103,6 +103,7 @@ func _ready() -> void:
 			push_warning("[PropNode] %s 滴水資料無效（出水口要在承接面上方、都在貼圖範圍內），保留靜態圖" % data.id)
 	if data.critter_range > 0.0:
 		PropCritter.attach(self, sprite, data)
+	_register_loop()
 	var kicked := 0.0
 	if sprite.material != null:  # 資料寫錯時沒有材質，維持靜止
 		kicked = data.sway if data.sway > 0.0 else data.nudge if data.nudge > 0.0 else data.part_sway if not data.sway_parts.is_empty() else 0.0
@@ -205,6 +206,16 @@ static func motion_material(key: String, shader: Shader, parameters: Dictionary)
 static func _sync_motion() -> void:
 	for material: ShaderMaterial in _motion_materials.values():
 		material.set_shader_parameter(&"motion", 0.0 if Settings.get_reduce_ui_motion() else 1.0)
+
+
+## 會動的部件（落水管、蒸氣、冷氣外機、通風扇、霓虹、滴水）登記定點迴圈；哪個部件用哪一種見 data/audio/prop_loops.json（BG-131）。
+func _register_loop() -> void:
+	var features := PackedStringArray()
+	if data.has_local_flow():
+		features.append("flow")
+	if data.has_drip():
+		features.append("drip")
+	Ambience.prop_loops.add(self, PropLoops.kind_for(data.id, features), data.size * 0.5)
 
 
 func _scale_for(tex: Texture2D) -> Vector2:

@@ -1969,5 +1969,54 @@
   "outputs": [
    "res://audio/music/calm_freight.ogg"
   ]
+ },
+ "oga_rain-gutter-loop": {
+  "title": "Rain in the Gutter Loop",
+  "author": "?",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/rain-gutter-loop",
+  "files_used": [
+   "rain-gutter-loop_0.mp3"
+  ],
+  "outputs": [
+   "res://audio/sfx/prop_loop_gutter_01.ogg"
+  ]
+ },
+ "oga_airvent-loop": {
+  "title": "Airvent Loop",
+  "author": "Longor",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/airvent-loop",
+  "files_used": [
+   "airvent-large-loop.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/prop_loop_steam_01.ogg",
+   "res://audio/sfx/prop_loop_vent_01.ogg"
+  ]
+ },
+ "oga_motor-sound-effect": {
+  "title": "Motor Sound Effect",
+  "author": "EZduzziteh",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/motor-sound-effect",
+  "files_used": [
+   "motor_looping_0.mp3"
+  ],
+  "outputs": [
+   "res://audio/sfx/prop_loop_ac_01.ogg"
+  ]
+ },
+ "oga_electric-buzz": {
+  "title": "Electric Buzz",
+  "author": "?",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/electric-buzz",
+  "files_used": [
+   "buzz_0.ogg"
+  ],
+  "outputs": [
+   "res://audio/sfx/prop_loop_neon_01.ogg"
+  ]
  }
 }

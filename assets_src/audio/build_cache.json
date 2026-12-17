@@ -1065,6 +1065,26 @@
    "fp": "07a6d70831b8403b705fa4e9bfe565655493e82b",
    "sha1": "994c1475e1504c1e25e1bfbec55f27382176cc1c"
   },
+  "audio/sfx/prop_loop_ac_01.ogg": {
+   "fp": "b53c252c61b3cad0a536cef0f17a650501448bd1",
+   "sha1": "e66d9b8580c6fea17ee78f52e8aad0b9aba7616c"
+  },
+  "audio/sfx/prop_loop_gutter_01.ogg": {
+   "fp": "d1896f412e62bd5e2979803b744d5e05e26fa871",
+   "sha1": "c9f2abb0451660b3d7a69cc29d2385b35df6e95f"
+  },
+  "audio/sfx/prop_loop_neon_01.ogg": {
+   "fp": "1c3b424ae1e564351bcfe02b0db2ae2297415ec9",
+   "sha1": "218d8a357a6eb7360c16cdf30dba99cfd8eb1737"
+  },
+  "audio/sfx/prop_loop_steam_01.ogg": {
+   "fp": "b030d862e4dd0aac5d34f6f7b2faf833861880c7",
+   "sha1": "70161c1d5cd77aff1b697a90f1a6e51068360bb8"
+  },
+  "audio/sfx/prop_loop_vent_01.ogg": {
+   "fp": "e2e29c509f2dcc29ad58d593c69db5894c072867",
+   "sha1": "3f1383e2d7a68f8cd119c7c5a9430fe0378ff8c9"
+  },
   "audio/sfx/rattle_01.ogg": {
    "fp": "2431e159e5ca51d62a4af417340a63d4a28468a0",
    "sha1": "a88e5a85a15ef710f3af3f453bd23170d0e083d1"

@@ -419,6 +419,26 @@
     "sound": "amb_city_night",
     "volume_db": -6
    }
+  ],
+  "pump_drained": [
+   {
+    "sound": "amb_drip",
+    "volume_db": -8
+   },
+   {
+    "sound": "amb_machine_room",
+    "volume_db": -18
+   }
+  ],
+  "warehouse_quay": [
+   {
+    "sound": "amb_rain_light",
+    "volume_db": -8
+   },
+   {
+    "sound": "amb_wind",
+    "volume_db": -12
+   }
   ]
  }
 }

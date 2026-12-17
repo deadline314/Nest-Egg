@@ -21,6 +21,8 @@ var _only_sound: StringName = &""
 var _mix_owner: Node
 ## 天氣接手的環境音（BG-106，WeatherAudio）：依光影區段播放時略過它們，雨聲與風聲改跟著雨勢與遮蔽走。
 var _weather_owned := PackedStringArray()
+## 會動的場景部件的定點迴圈（BG-131）：部件在 _ready 時登記。
+var prop_loops: PropLoops
 
 
 func _ready() -> void:
@@ -29,6 +31,9 @@ func _ready() -> void:
 		var layer := CrossfadePlayer.new(BUS)
 		add_child(layer)
 		_layers.append(layer)
+	prop_loops = PropLoops.new()
+	prop_loops.name = "PropLoops"
+	add_child(prop_loops)
 	load_data()
 	EventBus.zone_changed.connect(set_zone)
 

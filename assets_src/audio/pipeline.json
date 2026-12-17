@@ -3809,6 +3809,83 @@
      "max_len": 1.2
     }
    ]
+  },
+  "prop_loop_gutter": {
+   "category": "ambience",
+   "volume_db": 0.0,
+   "note": "BG-131 會動的場景部件的定點迴圈（data/audio/prop_loops.json）：落水管流水",
+   "variants": [
+    {
+     "pack": "oga_rain-gutter-loop",
+     "file": "rain-gutter-loop_0.mp3",
+     "start": 8.0,
+     "max_len": 12.0,
+     "target_db": -30.0,
+     "loop_curve": "power"
+    }
+   ]
+  },
+  "prop_loop_vent": {
+   "category": "ambience",
+   "volume_db": 0.0,
+   "note": "BG-131 會動的場景部件的定點迴圈（data/audio/prop_loops.json）：通風扇、排氣口",
+   "variants": [
+    {
+     "pack": "oga_airvent-loop",
+     "file": "airvent-large-loop.wav",
+     "max_len": 7.4,
+     "target_db": -30.0,
+     "loop_curve": "power"
+    }
+   ]
+  },
+  "prop_loop_steam": {
+   "category": "ambience",
+   "volume_db": 0.0,
+   "note": "BG-131 會動的場景部件的定點迴圈（data/audio/prop_loops.json）：人孔與管線的蒸氣嘶聲（通風聲去掉低頻、略升調）",
+   "variants": [
+    {
+     "pack": "oga_airvent-loop",
+     "file": "airvent-large-loop.wav",
+     "max_len": 7.4,
+     "highpass": 1800,
+     "rate": 1.12,
+     "target_db": -32.0,
+     "loop_curve": "power"
+    }
+   ]
+  },
+  "prop_loop_ac": {
+   "category": "ambience",
+   "volume_db": 0.0,
+   "note": "BG-131 會動的場景部件的定點迴圈（data/audio/prop_loops.json）：冷氣外機的馬達",
+   "variants": [
+    {
+     "pack": "oga_motor-sound-effect",
+     "file": "motor_looping_0.mp3",
+     "mode": "loop",
+     "max_len": 0.99,
+     "loop_blend_ms": 150.0,
+     "target_db": -32.0
+    }
+   ]
+  },
+  "prop_loop_neon": {
+   "category": "ambience",
+   "volume_db": 0.0,
+   "note": "BG-131 會動的場景部件的定點迴圈（data/audio/prop_loops.json）：霓虹與燈管的電流聲",
+   "variants": [
+    {
+     "pack": "oga_electric-buzz",
+     "file": "buzz_0.ogg",
+     "mode": "loop",
+     "start": 0.15,
+     "end": 1.05,
+     "max_len": 0.9,
+     "loop_blend_ms": 150.0,
+     "target_db": -34.0
+    }
+   ]
   }
  },
  "music": {

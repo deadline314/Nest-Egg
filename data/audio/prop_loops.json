@@ -1,0 +1,118 @@
+{
+ "_說明": "會動的場景部件的定點迴圈（BG-131）。kinds：聲音種類 → 音效庫的迴圈 id 與貼著部件時的音量（比腳步小，走近才注意到）。部件用哪一種：props（部件 id 完全相同，值為 none 表示不發聲）優先，其次 keywords（依序比對 id 裡以底線分開的名稱片段），再其次 features（部件本身的動態：flow＝流水、drip＝滴水）；都沒有就不發聲。食物的熱氣不算蒸氣。range：離鏡頭中心多遠以內聽得到（像素）；max_voices：同時發聲的種類上限；同一種聲音只佔一個聲道，跟著最近的那一個部件。區域的環境底聲已經在播同一個聲音時略過，過場限制環境音時全部靜音。",
+ "range": 230.0,
+ "max_voices": 3,
+ "slew": 2.5,
+ "kinds": {
+  "gutter": {
+   "sound": "prop_loop_gutter",
+   "volume_db": -10.0
+  },
+  "steam": {
+   "sound": "prop_loop_steam",
+   "volume_db": -9.0
+  },
+  "vent": {
+   "sound": "prop_loop_vent",
+   "volume_db": -10.0
+  },
+  "ac": {
+   "sound": "prop_loop_ac",
+   "volume_db": -11.0
+  },
+  "neon": {
+   "sound": "prop_loop_neon",
+   "volume_db": -9.0
+  },
+  "drip": {
+   "sound": "amb_drip",
+   "volume_db": -8.0
+  }
+ },
+ "keywords": [
+  [
+   "downpipe",
+   "gutter"
+  ],
+  [
+   "gutter",
+   "gutter"
+  ],
+  [
+   "drainpipe",
+   "gutter"
+  ],
+  [
+   "steam_manhole",
+   "steam"
+  ],
+  [
+   "manhole",
+   "steam"
+  ],
+  [
+   "fan",
+   "vent"
+  ],
+  [
+   "exhaust",
+   "steam"
+  ],
+  [
+   "chimney",
+   "steam"
+  ],
+  [
+   "cooling_valve",
+   "steam"
+  ],
+  [
+   "steam_pipe",
+   "steam"
+  ],
+  [
+   "ac_stack",
+   "ac"
+  ],
+  [
+   "ac_unit",
+   "ac"
+  ],
+  [
+   "aircon",
+   "ac"
+  ],
+  [
+   "condenser",
+   "ac"
+  ],
+  [
+   "vent",
+   "vent"
+  ],
+  [
+   "air_duct",
+   "vent"
+  ],
+  [
+   "neon",
+   "neon"
+  ],
+  [
+   "leak",
+   "drip"
+  ],
+  [
+   "drip",
+   "drip"
+  ]
+ ],
+ "features": {
+  "flow": "gutter",
+  "drip": "drip"
+ },
+ "props": {
+  "neon_sign": "neon",
+  "rain_collecting_barrel": "none"
+ }
+}
