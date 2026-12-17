@@ -212,6 +212,20 @@ def build_rooftop():
     a.stand(12, ROOF_PRACTICE)
     a.stand(40, 'ⓔ')
     a.features = {'landmark': '破傘下的茶座（x=38）：雨量屏在遠處亮著'}
+    # 和第一章同一個屋頂（BG-124）：後緣一道到腰的女兒牆，對街的樓退到牆後、一樓沉在牆下。黃昏的雨裡對街的窗是這區的顏色，
+    # 所以不放第一章那面沒有窗的防火牆，每棟多露一層窗；樓梯間後面的天空與水箱房照第一章。
+    a.buildings = [(0, 'roof_across_brick', '000', ['135', '513', '351', '135'], '000'),
+                   (12, 'street_parapet', '00', [], '00'),
+                   (20, 'roof_across_apartment', '0', ['1', '2', '1', '3'], '0'),
+                   (24, 'roof_across_brick', '00', ['35', '13', '51', '35'], '00'),
+                   (32, 'roof_across_apartment', '0', ['4', '2', '1', '2'], '0'),
+                   (36, 'roof_across_apartment', '00', ['44', '21', '12', '30'], '00'),
+                   (44, 'roof_across_apartment', '00', ['44', '12', '21', '12'], '00'),
+                   (52, 'street_brick', '01', [], '10'),   # 水箱房：門、站在冷氣機座上那段開一扇小窗與落水管，通風帽在窗那段的壓頂上
+                   (60, 'roof_across_brick', '000', ['315', '153', '531'], '000')]
+    # 樓梯間後面那段女兒牆不留一整片素面磚（BG-124）：冷氣機旁接一個電箱，地上一扇採光窗蓋。
+    a.prop('rooftop__cut_cable_box', 17, dx=4)
+    a.prop('rooftop__skylight_hatch', 19)
     return a
 
 
