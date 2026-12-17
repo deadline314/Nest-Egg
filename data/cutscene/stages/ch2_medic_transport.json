@@ -430,6 +430,7 @@
    "visible": false,
    "depth": "front",
    "lighting": "physical",
+   "surface": 3.82,
    "support": "提著時在兩名搬運工的掌心；放下時在收起的腳架上；架高時在張開的腳架上"
   },
   {

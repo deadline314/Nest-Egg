@@ -272,7 +272,8 @@ def layers():
         # cut 路綁阿勇的木椅（在演員後面）
         sprite('restraint_chair', 'restraint_chair', CHAIR_POS, CHAIR_SCALE, visible=False),
         # 擔架：床面在鷺與後搬運工之間；腳架掛在床面下（收起／張開兩種，換的那一下有卡榫聲）
-        sprite('cot_deck', DECK, [DECK_SIDE_X, DECK_LOW_Y], DECK_SCALE, visible=False, front=True,
+        # surface：床墊面在床面位置下方幾像素；躺在上面的演員（rests_on）由場景稽核量到這裡，床面升降時跟著走
+        sprite('cot_deck', DECK, [DECK_SIDE_X, DECK_LOW_Y], DECK_SCALE, visible=False, front=True, surface=round(MATTRESS_TOP * DECK_SCALE, 2),
                support='提著時在兩名搬運工的掌心；放下時在收起的腳架上；架高時在張開的腳架上'),
         sprite('cot_legs_folded', LEGS_FOLDED, [0, 0], FOLDED_SCALE, visible=False, front=True, parent_prop=DECK,
                anchor=[340.0, DECK_BOTTOM - 1.5 / DECK_SCALE], pivot=[276.5, 0.0]),
