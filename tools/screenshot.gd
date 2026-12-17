@@ -55,6 +55,14 @@ func _ready() -> void:
 		elif arg == "--font=pixel":
 			UiKit.style_override = "pixel"  # 介面字型改回像素字（NE-215 修前畫面；不改使用者的設定檔）
 			UiKit.apply_font_style()
+		elif arg.begins_with("--font-body="):
+			UiKit.body_override["zh"] = arg.trim_prefix("--font-body=")  # 換字型比較（NE-555）：繁中與英文內文改用這個字檔
+			UiKit.apply_font_style()
+		elif arg.begins_with("--font-body-ja="):
+			UiKit.body_override["ja"] = arg.trim_prefix("--font-body-ja=")
+			UiKit.apply_font_style()
+		elif arg.begins_with("--lang="):
+			Story.set_language(arg.trim_prefix("--lang="))  # 只改這次執行的語言，不寫設定檔
 		elif arg == "--legacy-exposure":
 			_legacy_exposure = true  # 修正前的曝光設定：玩家的光固定 0.75、泛光不限亮度（NE-213 修前畫面）
 		elif arg == "--rigid":
@@ -196,6 +204,10 @@ func _run() -> void:
 		return
 	if _scenario == "screens":
 		await _run_screens()
+		get_tree().quit()
+		return
+	if _scenario == "fonts":
+		await _run_fonts()
 		get_tree().quit()
 		return
 	if _scenario == "flow":
@@ -2776,6 +2788,62 @@ func _run_cutscene() -> void:
 	_capture("cutscene_title")
 	player.skip()
 	await _settle(4)
+
+
+## 換字型比較（NE-555）：長台詞的對話框、HUD、背包詳情、暫停選單各拍一張；配 --font-body=、--lang= 比較不同字型與語言。
+func _run_fonts() -> void:
+	var lines := {
+		"zh": "水位又上來了。鷺等一下來，有差事——先把鞋帶綁好，0420 號貨櫃別碰。",
+		"ja": "水位がまた上がってきた。鷺がもうすぐ来る、仕事だ——靴ひもを結んでおけ。0420番のコンテナには触るな。",
+		"en": "The water's rising again. Egret's on her way with a job. Tie your laces, and keep off container 0420.",
+	}
+	# 讀檔與排版時間：同一段三語台詞，用全新的字檔物件量（不吃快取）。
+	var japanese := Story.language == "ja"
+	var path: String = UiKit.body_override.get("ja" if japanese else "zh",
+		UiKit.JAPANESE_BODY_PATH if japanese else UiKit.FONT_STYLES["smooth"]["path"])
+	var started := Time.get_ticks_usec()
+	var face := FontFile.new()
+	face.data = FileAccess.get_file_as_bytes(path)
+	var paragraph := TextParagraph.new()
+	for line: String in lines.values():
+		paragraph.add_string(line, face, 16)
+	paragraph.get_size()
+	print("[fonts] %s  %.2f MB  讀檔與排版 %.1f ms" % [path.get_file(), face.data.size() / 1048576.0,
+		(Time.get_ticks_usec() - started) / 1000.0])
+	var cutscene := CutscenePlayer.new()
+	add_child(cutscene)
+	cutscene.play(&"shot", {"steps": [
+		{"do": "scene", "id": "rainy_harbor", "fade": 0.3},
+		{"do": "actor", "id": "k", "portrait": "res://art/portraits/old_k.png", "pos": [330, 292], "facing": -1, "scale": 1.6},
+		{"do": "say", "speaker": "old_k", "text": lines.get(Story.language, lines["zh"])},
+	]})
+	await _wait(6.0)  # 等整句打完
+	await _capture("fonts_dialogue")
+	cutscene.skip()
+	cutscene.queue_free()
+	await _settle(4)
+	GameState.start_new_run(GameState.difficulties[1])
+	var level := Level.new()
+	level.configure(load(LEVEL_PATH))
+	add_child(level)
+	await _settle(20)
+	for node in get_tree().get_nodes_in_group(&"enemies"):
+		node.queue_free()
+	for weapon_id in ["rifle", "spread"]:
+		level.player.loadout.equip(load("res://data/weapons/%s.tres" % weapon_id))
+	GameState.run_time = 187.4
+	Progression.credits = 1280
+	await _wait(1.0)
+	await _capture("fonts_hud")
+	level._inventory.open()
+	await _wait(0.5)
+	await _capture("fonts_bag")
+	level._inventory.close()
+	await _wait(0.4)
+	level._pause_menu.open()
+	await _wait(0.6)
+	await _capture("fonts_pause")
+	level._pause_menu.close()
 
 
 ## 各介面畫面：主選單、難度、設定、圖鑑、暫停、背包各分頁、死亡、結算。

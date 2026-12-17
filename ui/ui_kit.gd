@@ -46,6 +46,8 @@ const TEXT_SIZE_META := &"ui_base_font_size"
 static var _theme: Theme
 ## 工具與測試用：不為空時強制用這個樣式（不讀也不寫設定檔，截圖比較字型時不會把使用者的設定改掉）。
 static var style_override := ""
+## 工具用（NE-555 換字型比較）：不為空時平滑內文改用這個字檔，鍵是 "zh"（繁中與英文）或 "ja"；可以是專案外的絕對路徑。
+static var body_override: Dictionary[String, String] = {}
 ## 公開的字型是一層 FontVariation：切換樣式時只換它的 base_font，所有已經拿著它的控制項、繪圖節點立刻跟著換。
 static var _font: FontVariation
 static var _special_fonts: Dictionary[StringName, FontVariation] = {}
@@ -117,6 +119,8 @@ static func _load_font(style: String) -> Font:
 	var entry: Dictionary = FONT_STYLES.get(style, FONT_STYLES[DEFAULT_FONT_STYLE])
 	var pixel: bool = entry["pixel"]
 	var path: String = JAPANESE_BODY_PATH if not pixel and _font_language == "ja" else entry["path"]
+	if not pixel:
+		path = body_override.get("ja" if _font_language == "ja" else "zh", path)
 	if _body_fonts.has(path):
 		return _body_fonts[path]
 	var fallback: Font = _system_font() if pixel else _smooth_fallback()
@@ -124,7 +128,8 @@ static func _load_font(style: String) -> Font:
 	if face == null:
 		push_warning("UiKit: 介面字型載入失敗（%s），使用備援字型。" % path)
 		return fallback
-	face.fallbacks = [fallback]
+	if face != fallback:  # 內文就是備援字檔本身時（換字型比較會用到），沿用它自己的系統字型備援
+		face.fallbacks = [fallback]
 	_body_fonts[path] = face
 	return face
 
