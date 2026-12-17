@@ -546,6 +546,11 @@ func _audit21(plan_path: String) -> void:
 		return
 	for entry: Variant in plan:
 		if entry is Dictionary and Story._scenes.has(str(entry.get("id", ""))):
+			# 計畫可帶 flags（{旗標: 值}），走劇本分支用（例如 S13 的 cut／keep 路）
+			var flags: Variant = entry.get("flags", {})
+			if flags is Dictionary:
+				for flag: Variant in flags:
+					GameState.set_flag(StringName(str(flag)), flags[flag], false)
 			await _audit21_scene(StringName(str(entry["id"])), entry.get("shots", []))
 
 
@@ -628,7 +633,11 @@ func _audit21_scene(scene_id: StringName, shots: Array) -> void:
 	cutscene.play(scene_id, Story._scenes[String(scene_id)])
 	var taken := {}
 	var waiting := {}
-	Engine.time_scale = 2.0
+	# --realtime：照正常速度播、每句打完字後停留到讀得完才換下一句（錄影用，搭配 Godot 的 --write-movie）。
+	var realtime := OS.get_cmdline_user_args().has("--realtime")
+	var fast := 1.0 if realtime else 2.0
+	var held := -1.0
+	Engine.time_scale = fast
 	# 長的過場（S13 搬運約兩分鐘）在高更新率下 9000 格不夠，後半拍不到；上限放寬，過場自己播完就停。
 	for frame in 600000:
 		if not is_instance_valid(cutscene) or not cutscene._running:
@@ -655,9 +664,17 @@ func _audit21_scene(scene_id: StringName, shots: Array) -> void:
 				var name := "a21-%s-%03d" % [scene_id, at]
 				capture(name)
 				print("AUDIT21 %s cam=%s zoom=%.2f actors=%s props=%s" % [name, cutscene.cam_pos, cutscene.cam_zoom, JSON.stringify(_audit21_actors(cutscene)), JSON.stringify(_audit21_props(cutscene))])
-				Engine.time_scale = 2.0
-		if typed:
+				Engine.time_scale = fast
+		if typed and realtime:
+			# 打完字後停 1.2 秒，再每個字 0.07 秒（以遊戲時間算，錄影的固定幀率下也一樣長）
+			held = maxf(held, 0.0) + get_process_delta_time()
+			if held >= 1.2 + 0.07 * cutscene._dialogue._text.text.length():
+				cutscene._advance_requested = true
+				held = -1.0
+		elif typed:
 			cutscene._advance_requested = true
+		else:
+			held = -1.0
 		if is_instance_valid(cutscene._choice) and cutscene._chosen < 0:
 			cutscene._chosen = 0
 		await get_tree().process_frame

@@ -1024,9 +1024,10 @@ FORMAL_FRAMES = {
     # S13（導演稿 CH02_S13_DIRECTION）：cut 路的阿勇綁在帳桌左邊的椅子上；keep 路的阿勇站著，之後跟到門口。
     "ch2_t_s13_cut": Frame(MEDIC_LEDGER, _S13_CUT_CAST, True, ((0, medic_transport_staging.medic_opening(keep=False)),)),
     "ch2_t_s13_keep": Frame(MEDIC_LEDGER, _S13_KEEP_CAST, True, ((0, medic_transport_staging.medic_opening(keep=True)),)),
-    # 取帳：凜在帳桌前背對房間翻帳，鷺拿著傘走向裝卸機；阿勇在畫面外（cut 綁在左邊椅子上、keep 停在右邊門口）。
-    "ch2_t_s13_cabinet": Frame(MEDIC_LEDGER, (Cast("rin", 300, -1, layer=medic_transport_staging.LAYER["rin"]), Cast("egret", 420, 1, kind="egret/transport", layer=medic_transport_staging.LAYER["egret"])), cues=(
-        (0, medic_transport_staging.cabinet_opening()), (1, medic_transport_staging.cabinet_walk()))),
+    # 取帳：凜在帳桌前背對房間翻帳，鷺拿著傘走向裝卸機；cut 路阿勇綁在畫面外左邊的椅子上，keep 路他站在門邊講完那句才出門。
+    "ch2_t_s13_cabinet": Frame(MEDIC_LEDGER, (Cast("rin", 300, -1, layer=medic_transport_staging.LAYER["rin"]), Cast("egret", 420, 1, kind="egret/transport", layer=medic_transport_staging.LAYER["egret"]),
+                                                Cast("yong", medic_transport_staging.YONG_OFFSTAGE_X, -1, layer=2)), cues=(
+        (0, medic_transport_staging.cabinet_opening()), (1, medic_transport_staging.cabinet_walk()), (4, medic_transport_staging.cabinet_keep_exit()))),
     # 鷺去關裝卸機被長臂打倒；凜跪在她肩旁；灰衣人用肢體托抱把她抬上擔架，推出鐵柵門。
     "ch2_t_s13_fall": Frame(MEDIC_LEDGER, (
         Cast("rin", 300, -1, layer=medic_transport_staging.LAYER["rin"], hands_still=True), Cast("egret", medic_transport_staging.EGRET_X, 1, kind="egret/transport", layer=medic_transport_staging.LAYER["egret"], hands_still=True)),

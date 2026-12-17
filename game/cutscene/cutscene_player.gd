@@ -994,7 +994,10 @@ func _move_job(reference: WeakRef, id: StringName, step: Dictionary) -> void:
 			cancel()
 		return
 	var target := _vec(step.get("to"), actor.position)
-	if absf(target.x - actor.position.x) > .5:
+	# facing：被打退、往後倒時身體不轉向（ST-69）；沒寫就面向移動方向
+	if step.has("facing"):
+		actor.face(1 if int(step["facing"]) >= 0 else -1)
+	elif absf(target.x - actor.position.x) > .5:
 		actor.face(1 if target.x > actor.position.x else -1)
 	actor.set_pose(move_pose)
 	if passive_pose >= 0:
