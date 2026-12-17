@@ -34,7 +34,9 @@ SENTENCE_END = re.compile(r"[。！？!?]")
 EQUIPMENT_DIRS = ["weapons", "upgrades", "arm_shield", "consumables", "abilities", "throwables", "melee"]
 INTERACTION_DIRS = ["levels", "props", "npcs", "shops", "puzzles", "weapon_grants", "throwables", "navigation"]
 TRES_FIELDS = {"description": "localized_descriptions", "prompt": "localized_prompts", "hint": "localized_hints",
-               "locked_text": "localized_locked_text"}
+               "locked_text": "localized_locked_text", "goal": "localized_goals", "skip_note": "skip_note_i18n",
+               "latch_blocked_text": "localized_latch_blocked_text", "start_text": "localized_start_text",
+               "clear_text": "localized_clear_text", "fail_repeat_text": "localized_fail_repeat_text"}
 UI_DIRS = ["ui", "game", "autoload", "core"]
 # 三語陣列 ["中", "日", "英"] 與 copy("中", "日", "英")
 TRI = re.compile(r'(?:\[|copy\()\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*[\])]')
@@ -60,7 +62,7 @@ def _tres(dirs: list[str], category: str, fields: list[str]) -> list[dict]:
     entries = []
     seen = set()
     for folder in dirs:
-        for path in sorted((ROOT / "data" / folder).glob("*.tres")):
+        for path in sorted((ROOT / "data" / folder).rglob("*.tres")):
             if path in seen:
                 continue
             seen.add(path)
@@ -76,6 +78,20 @@ def _tres(dirs: list[str], category: str, fields: list[str]) -> list[dict]:
                 rel = path.relative_to(ROOT).as_posix()
                 entries.append(_entry(category, rel, field, _unescape(found.group(1)),
                                       _unescape(langs.get("ja", "")), _unescape(langs.get("en", ""))))
+    return entries
+
+
+def _level_boards() -> list[dict]:
+    """關卡的教學看板（hints 是字串陣列，一行一塊看板）。舊的雨夜關卡 level_0N 只有開發版進得去，不算。"""
+    entries = []
+    for path in sorted((ROOT / "data/levels").glob("*.tres")):
+        if path.stem.startswith("level_0"):
+            continue
+        found = re.search(r'^hints = PackedStringArray\((.*)\)$', path.read_text(encoding="utf-8"), re.M)
+        rel = path.relative_to(ROOT).as_posix()
+        for i, text in enumerate(re.findall(r'"((?:[^"\\]|\\.)*)"', found.group(1) if found else "")):
+            if CJK.search(text):
+                entries.append(_entry("tutorial", rel, "hints/%d" % i, _unescape(text)))
     return entries
 
 
@@ -109,11 +125,45 @@ def _ui_copy() -> list[dict]:
     return entries
 
 
+def _json_fields(pattern: str, category: str, fields: str) -> list[dict]:
+    """JSON 資料裡的提示（fields 是欄位名稱的正規式）：欄位 x 的翻譯寫在 x_ja、x_en；
+    或寫成 {"text"/"zh": 中, "ja": 日, "en": 英} 的小物件。"""
+    entries = []
+    for path in sorted(ROOT.glob(pattern)):
+        rel = path.relative_to(ROOT).as_posix()
+        stack = [("", json.loads(path.read_text(encoding="utf-8")))]
+        while stack:
+            where, node = stack.pop()
+            if isinstance(node, list):
+                stack.extend(("%s/%d" % (where, i), child) for i, child in enumerate(node))
+                continue
+            if not isinstance(node, dict):
+                continue
+            for key, value in node.items():
+                if isinstance(value, (dict, list)):
+                    stack.append(("%s/%s" % (where, key), value))
+                elif re.fullmatch(fields, key) and isinstance(value, str) and CJK.search(value):
+                    ja = node.get(key + "_ja", node.get("ja", "")) if key not in ("text", "zh") else node.get("ja", "")
+                    en = node.get(key + "_en", node.get("en", "")) if key not in ("text", "zh") else node.get("en", "")
+                    entries.append(_entry(category, rel, "%s/%s" % (where, key), value, str(ja), str(en)))
+    return sorted(entries, key=lambda e: e["key"])
+
+
 def collect() -> list[dict]:
     return (_defeat_hints()
             + _tres(EQUIPMENT_DIRS, "equipment", ["description", "hint"])
+            + _json_fields("data/melee/*.json", "equipment", "hint")
             + _tres(INTERACTION_DIRS, "interaction", ["prompt", "hint", "locked_text"])
+            + _tres(["minigames"], "interaction", ["prompt"])
+            + _json_fields("data/bosses/*.json", "interaction", r"[a-z_]*(?:hint|prompt|toast)|unlock_text")
+            + _json_fields("data/encounters/*_text.json", "interaction", "text")
+            + _tres(["props"], "interaction", ["latch_blocked_text", "start_text", "clear_text", "fail_repeat_text"])
+            + _level_boards()
+            + _tres(["levels"], "tutorial", ["skip_note"])
             + _quests()
+            + _tres(["challenges"], "quest_step", ["goal", "start_text", "clear_text", "fail_repeat_text"])
+            + _json_fields("data/ui/ui_hints.json", "ui_copy", "zh")
+            + _tres(["difficulty"], "settings_help", ["description"])
             + _ui_copy())
 
 

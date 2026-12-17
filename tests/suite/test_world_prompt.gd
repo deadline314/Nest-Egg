@@ -74,7 +74,7 @@ func _test_chapter_one_hint_language() -> void:
 	var source := booth.hints[0]
 	var en := HintSign.localized_text(source, "en")
 	var ja := HintSign.localized_text(source, "ja")
-	check(en.begins_with("Press {interact}") and ja.contains("電話ボックスで {interact}"), "the authored booth hint has two translations with live input tokens")
+	check(en.begins_with("{interact} ") and ja.begins_with("{interact} ") and en != source and ja != source, "the authored booth hint has two translations with live input tokens")
 	check(HintSign.localized_text(source, "zh") == source and HintSign.localized_text("An older sign", "ja") == "An older sign", "default and uncatalogued hint text remain usable")
 
 

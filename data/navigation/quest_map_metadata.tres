@@ -66,7 +66,7 @@ billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
 skip_flags = PackedStringArray()
 story_triggers = PackedStringArray()
-hints = PackedStringArray("按 {interact} 在電話亭備份，死了會從最近的電話亭醒來。")
+hints = PackedStringArray("{interact} 在電話亭備份")
 layout_path = "res://data/levels/ch1_booth_alley_map.json"
 
 [sub_resource type="Resource" id="Resource_rr1u8"]
@@ -837,7 +837,7 @@ billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
 skip_flags = PackedStringArray()
 story_triggers = PackedStringArray("ch1_b_street_in", "ch1_b_street_chatter", "ch1_g06_lamp", "ch1_g06_tip_slide", "ch1_g06_tip_blade", "ch1_g06_tip_collector", "ch1_g06_clear")
-hints = PackedStringArray("等子彈快到了再按 {block} 舉盾，子彈會彈回去。", "敵人頭上亮青色菱形，就按 {melee} 收掉他，還能補子彈。")
+hints = PackedStringArray("{block} 子彈快到時舉盾彈回", "{melee} 收掉頭上亮青色菱形的敵人")
 layout_path = "res://data/levels/ch1_street_map.json"
 
 [sub_resource type="Resource" id="Resource_3nxth"]
@@ -2382,7 +2382,7 @@ billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch3_clearwater"
 skip_flags = PackedStringArray()
 story_triggers = PackedStringArray()
-hints = PackedStringArray("上方的維修豎井通到泵室管線廊，貨梯接通後才開。")
+hints = PackedStringArray("上方豎井通泵室管線廊，貨梯接通後才開。")
 layout_path = "res://data/levels/ch3_mezzanine_map.json"
 
 [sub_resource type="Resource" id="Resource_ogpun"]
@@ -2671,7 +2671,7 @@ billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch3_clearwater"
 skip_flags = PackedStringArray()
 story_triggers = PackedStringArray()
-hints = PackedStringArray("維修盒要等水位降到低線才拿得到。", "沿纜輪維修道往上走，看得到貨梯、外梯和泵室的入口。")
+hints = PackedStringArray("維修盒要等水位降到低線才拿得到。", "沿纜輪維修道往上，通往貨梯、外梯和泵室。")
 layout_path = "res://data/levels/ch3_plaza_map.json"
 
 [sub_resource type="Resource" id="Resource_7k3pb"]
@@ -5448,15 +5448,15 @@ digests = Dictionary[String, String]({
 "res://data/enemies/warden.tres": "f948897bc6c2619bdeeacf3a99590167c92706bb058110ade6d8ecd3933e46e7",
 "res://data/enemies/watchdog.tres": "4d390c7976a7777ba8e3a9df96a651b4fdf71350f670284aa16dd25669409518",
 "res://data/enemies/yong.tres": "154283d88ccef1f3075eeea1d61ba09a1bcc8fbb4e20a8d7eed5bcb3635c4424",
-"res://data/levels/ch1_booth_alley.tres": "15d774f20001087d81e2683fe63beb4473537586a8d8cb1a57d2809dc2c801f9",
+"res://data/levels/ch1_booth_alley.tres": "1c2033dd7f71eea8e40214de179087fd1423929c166126c000fb02296d1784f2",
 "res://data/levels/ch1_handoff.tres": "6e075479593c4624e87b1fd86dcbb7591dda6fa0830b09ff8ec90b4ef54e57c4",
 "res://data/levels/ch1_lounge.tres": "68a487198e300cb3f86443ccf2ad3c587fae059f1e714c6949f2968b7513bbc0",
 "res://data/levels/ch1_pawnshop.tres": "3070f384f5cbaea760d09cdbcaf3a699f1982d9eec3d9371f34df7ca913843ba",
 "res://data/levels/ch1_pawnshop_dawn.tres": "87338966b065bf096311664ce86ecf22868e096e582e8d76b19139ee5c13d834",
-"res://data/levels/ch1_prologue.tres": "1221fab3cac29b7f661ece0e05f5bd5786b98ab794cdc46bab081765d08eb4ca",
+"res://data/levels/ch1_prologue.tres": "fc3734c062337e6da55e9dbe11ddfabd9d517a44111519bc1078fa1e4bbe792b",
 "res://data/levels/ch1_rooftop.tres": "521e1012941325a6d40bb3b7a95c00c3d7b067d629be05ef024939e34b032a9a",
 "res://data/levels/ch1_stall.tres": "e50a2cb7302cd88db9682ecd72bf08347e95ae476732549837139824907a1349",
-"res://data/levels/ch1_street.tres": "a5747e73efc63d70b2168dcd36913c9815ce865096dda1f432a80e254c8dbd1b",
+"res://data/levels/ch1_street.tres": "3e23bf92e035eb324db9059751365f630d5d4e75291fd3487290fe171e028b90",
 "res://data/levels/ch1_vault.tres": "0535f540443905d27fd6524e2b9b869b7862891ce6e40edeae9bef20d982b207",
 "res://data/levels/ch1_warehouse.tres": "bbd27413276d6a059e4c034d94dc34b3d84d13ce2c538838b4555bcace7035dd",
 "res://data/levels/ch2_ali_home.tres": "afcc17be922a00a813d6f0ebc543ff72ce049fbc1e95ce0af67c98d2903cfc28",
@@ -5472,10 +5472,10 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch3_clinic.tres": "ce05be937b8cfb261b19c6f2743030eeee4111a34a7f3979e5f505cdf7e8ffdd",
 "res://data/levels/ch3_gate_hall.tres": "8f6aea7df923ea13ede3cfff742d94a8161732ca81d684a74320408e3572e0d4",
 "res://data/levels/ch3_glass_edge.tres": "957ce11b4acd6c0a7d7bf28cddf781e0f7ae974483e404f4f4a9c957180424d9",
-"res://data/levels/ch3_mezzanine.tres": "33c5d862f007ddc2b32f86754f9024440fdea5facb0503aaf6d33e015211db8e",
+"res://data/levels/ch3_mezzanine.tres": "7b468491019d99f67cd4f634c2065ecf8bc29df9d0dad76bd421dc7ce2b06046",
 "res://data/levels/ch3_office_hall.tres": "c1d480af6d5a5411e87b3d9b8bba4407af704d21ce48017f7996f628a49c3336",
 "res://data/levels/ch3_pawnshop.tres": "40eb822a1092b0aa58720687704f58318b3a45d5b59a716f146da4eb788b1c73",
-"res://data/levels/ch3_plaza.tres": "22f026ab639ae7c38e47de0301aa939333d0d429c9712dbf0597dfbd0a57b8a0",
+"res://data/levels/ch3_plaza.tres": "59c2aadbbeb9425f22364add8a67608cd08009f98f4d121d87e99de9f3714030",
 "res://data/levels/ch3_pump.tres": "45add5fbb35c39d51c985935cb28faf609abb7813940905b2630529fac3a0fed",
 "res://data/levels/ch3_showroom.tres": "229d7cb7258f0c04dc6093e8fae22e1acbead684f7dc340339a1904d52479247",
 "res://data/levels/ch4_factory_approach.tres": "7acc33284f01c981001e92a75a387722443f35e7c82a9136aa15e08321f01cd1",
@@ -5747,11 +5747,11 @@ digests = Dictionary[String, String]({
 "res://data/weapon_grants/ch4_railgun.tres": "a4a60e5a470395c40c114336b6252e9e2fe23711edbf70b7742d092ce1c879b5",
 "res://data/weapons/laser.tres": "7efb39c849bba5403e87885f670dc0e8240cc1d7f7883dd4ae6da58b00c9698d",
 "res://data/weapons/launcher.tres": "ff1940311cfac0af76fc95dfe251d81485c3a562adf26afcfc635a5abb8ff906",
-"res://data/weapons/melee/melee_blade.tres": "739d157f220c2f0e794bb638b30bd0e9945b46da7dca1982599560fed8cd0e79",
-"res://data/weapons/melee/melee_dagger.tres": "5aefc6922efaca9abee83f7c24e321ac49ffbcca1fa26932ddf80d983c04d0cb",
-"res://data/weapons/melee/melee_glaive.tres": "f862d1f7185f914c7302f61c414a8ed03c9a4894c882ee935f2de548a31a2f3f",
-"res://data/weapons/melee/melee_maul.tres": "177aed4a1e6af81388230f2213e1e77f6eb279b7f2bbf0931cb545c0bd69ec62",
-"res://data/weapons/melee/melee_whip.tres": "daf784395628b77c2970d232e3e608ed9b834dc5b26aeae89a39bb6da83a98ff",
+"res://data/weapons/melee/melee_blade.tres": "5234b71636140f5b49e61b4e1a5a472bb81aa4fdb632445bf9abeb795c85e123",
+"res://data/weapons/melee/melee_dagger.tres": "d54efc9a49675c353493472a218f8cad9d64410642dabf85a8cb0fb8c348678a",
+"res://data/weapons/melee/melee_glaive.tres": "351c28842a61ea8031e69ecc84cc8416e67fd9077428cc410d3a3a9f21018873",
+"res://data/weapons/melee/melee_maul.tres": "eed4cc53919e4daa15b79e942c83595146372821b1d7d5b114d5dd0c4879564e",
+"res://data/weapons/melee/melee_whip.tres": "e74eefdc3f3cf51f334d00f10fa0461d14f8941d1c2b17e8c52e176ce5a1f586",
 "res://data/weapons/railgun.tres": "e973ba5f0bbfb853cc5cd1de11f2172c3851b04938f6daf0d319428eed1c0f1b",
 "res://data/weapons/rifle.tres": "3c1b25d6733cfadb4c2faa0b0c68b7503565775874641b4c570516f296d30903",
 "res://data/weapons/smg.tres": "70a905e3fe890135e319e2199ce8032a2f50a631cc495ecfc88c13ed66d325b2",

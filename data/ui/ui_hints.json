@@ -3,9 +3,9 @@
 	"hints": {
 		"inventory_first_document": {
 			"when": "第一次取得文件或錄音時，接在拾取通知後面多一行",
-			"zh": "按 {inventory} 打開背包，拿到的文件都在裡面。",
-			"ja": "{inventory} でバッグを開くと、手に入れた書類が読める。",
-			"en": "Press {inventory} to open your bag. Any papers you pick up are in there."
+			"zh": "{inventory} 打開背包查看",
+			"ja": "{inventory} バッグを開いて確認",
+			"en": "{inventory} Open your bag to read it"
 		}
 	}
 }

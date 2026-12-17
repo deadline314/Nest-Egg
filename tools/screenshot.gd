@@ -310,6 +310,10 @@ func _run() -> void:
 		await _run_props()
 		get_tree().quit()
 		return
+	if _scenario == "hint_boards":
+		await _run_hint_boards()
+		get_tree().quit()
+		return
 	if _scenario == "block":
 		await _run_block()
 		get_tree().quit()
@@ -1224,6 +1228,30 @@ func _run_inventory() -> void:
 	var portrait: HdPortrait = (inventory._pages[inventory.page_index(StatusPage)] as StatusPage)._portrait
 	print("PORTRAIT logical=%s target=%s stretch=%s image=%s" % [portrait.size, portrait._viewport.size, get_viewport().get_stretch_transform().get_scale(), get_viewport().get_texture().get_image().get_size()])
 	inventory.close()
+
+
+## 教學看板（NE-556）：第一章每塊看板各拍一張，玩家站在看板旁、文字展開後。
+func _run_hint_boards() -> void:
+	Story.auto_skip = true  # 進區域時的無線電先略過，看板是最低優先、有人講話時不展開
+	GameState.start_new_run(GameState.difficulties[1])
+	for path in ["res://data/levels/ch1_booth_alley.tres", "res://data/levels/ch1_street.tres"]:
+		var level := Level.new()
+		level.configure(load(path))
+		add_child(level)
+		await _settle(20)
+		for node in get_tree().get_nodes_in_group(&"enemies"):
+			node.queue_free()
+		var signs := level.find_children("*", "HintSign", true, false)
+		for i in signs.size():
+			Story._layer.cancel_radio()
+			level.player.global_position = (signs[i] as Node2D).global_position + Vector2(-28.0, 0.0)
+			level_camera_snap()
+			await _wait(0.3)
+			Story._layer.cancel_radio()
+			await _wait(1.6)
+			_capture("hint_board_%s_%d" % [path.get_file().get_basename(), i])
+		level.queue_free()
+		await _settle(4)
 
 
 ## 劇情道具：開場過場結束後取得委託單的提示、擊敗頭目取得資料碎片的提示、四個道具圖示。

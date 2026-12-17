@@ -27,14 +27,6 @@
     "en": "Sweepers ahead. Stay behind the crates, lean out to shoot, then duck back.",
     "ja": "この先に清掃兵がいる。箱の陰から顔を出して撃ち、撃ったら引っ込む。"
   },
-  "等子彈快到了再按 {block} 舉盾，子彈會彈回去。": {
-    "en": "Wait until the bullet's almost on you, then raise your shield with {block}. It bounces back.",
-    "ja": "弾が届く直前に {block} で盾を上げると、弾が跳ね返る。"
-  },
-  "敵人頭上亮青色菱形，就按 {melee} 收掉他，還能補子彈。": {
-    "en": "When a cyan diamond lights up over an enemy, press {melee} to finish them and get ammo back.",
-    "ja": "敵の頭上に青いひし形が出たら {melee} でとどめ。弾も戻ってくる。"
-  },
   "前面是碼頭倉庫，看門狗睡在大廳深處，走進去再決定要不要叫醒牠。": {
     "en": "Dock warehouse ahead. The Watchdog is asleep deeper inside.",
     "ja": "この先は埠頭倉庫。番犬はホールの奥で眠っています。"
@@ -42,10 +34,6 @@
   "往斜下瞄，看清楚落腳的地方。": {
     "en": "Aim down and ahead. See where you'll land.",
     "ja": "斜め下を狙って、着地する場所をよく見て。"
-  },
-  "按 {interact} 在電話亭備份，死了會從最近的電話亭醒來。": {
-    "en": "Press {interact} at a booth to back up. You revive at your latest booth.",
-    "ja": "電話ボックスで {interact} を押してバックアップ。最後に使ったボックスで復活します。"
   },
   "大廳深處有看門狗。你死了，牠身上的傷也不會好。": {
     "en": "The watchdog is deep in the hall. If you die, its wounds don't heal.",
@@ -86,5 +74,25 @@
   "拿到盤後，在空中再按一次 {jump} 跳上高台。掉下來也沒關係，這裡可以重跳。": {
     "en": "After you get the disk, press {jump} again in midair to reach the ledge. If you fall, you land back here and can try again.",
     "ja": "ディスクを取ったら、空中でもう一度 {jump} で高台へ。落ちてもここに戻るから、またやり直せる。"
+  },
+  "{interact} 在電話亭備份": {
+    "en": "{interact} Back up at the phone booth",
+    "ja": "{interact} 電話ボックスで保存"
+  },
+  "{block} 子彈快到時舉盾彈回": {
+    "en": "{block} Raise the shield just before a bullet hits",
+    "ja": "{block} 弾が届く直前に盾で弾き返す"
+  },
+  "{melee} 收掉頭上亮青色菱形的敵人": {
+    "en": "{melee} Finish an enemy with a cyan diamond overhead",
+    "ja": "{melee} 頭上に青いひし形が出た敵にとどめ"
+  },
+  "上方豎井通泵室管線廊，貨梯接通後才開。": {
+    "en": "The shaft above leads to the pump-room pipe gallery. It opens once the freight lift runs.",
+    "ja": "上の縦穴はポンプ室の配管通路へ。貨物エレベーターがつながると開く。"
+  },
+  "沿纜輪維修道往上，通往貨梯、外梯和泵室。": {
+    "en": "Climb the pulley service path to the freight lift, outer stairs and pump room.",
+    "ja": "滑車の整備通路を上ると、貨物エレベーター、外階段、ポンプ室へ。"
   }
 }
