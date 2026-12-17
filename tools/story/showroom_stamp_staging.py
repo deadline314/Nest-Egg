@@ -17,6 +17,8 @@ HALL_POS = [40, round(WALL_BASE - 617 * HALL_SCALE, 2)]  # 原圖牆腳在 y 617
 RIN_SCALE = 2.19
 # 林與凜站在同一條地面線上：林的身高是凜的 0.89 倍，和看房的兩段（晨光、午後窗邊）一致（NE-496）。
 LIN_SCALE = 2.06
+# 林小姐站在接待桌後面：腳底比桌子底緣往後（畫面上往上）3 像素，鞋子落在內縮的踢腳後面，不從桌底露出來。
+LIN_Y = FLOOR - 3
 DESK_SCALE = 34.5 * RIN_SCALE / 276
 DESK_POS = [300, FLOOR - 276 * DESK_SCALE]
 TABLE_Y = DESK_POS[1] + 95 * DESK_SCALE
@@ -107,7 +109,7 @@ def steps() -> list[dict]:
         actor("rin", "rin", RIN_SEAT_X, FLOOR, facing=1, scale=RIN_SCALE, pose="sit", seat_sag=RIN_SAG,
               pose_reason=SIT_REASON, pose_support=SIT_SUPPORT),
         # 收件章放回原處時在她身前（原本 351 正好在章的上方，手肘往後翻，NE-502）；蓋章的三個點都在可伸範圍內（323～366）。
-        actor("lin", "lin", 362, FLOOR, facing=-1, scale=LIN_SCALE),
+        actor("lin", "lin", 362, LIN_Y, facing=-1, scale=LIN_SCALE),
         dict(touch, space="prop", prop=STAMP, to=STAMP_GRIP),
         dict(do="prop_hold", id=STAMP, actor="lin", hand="front", point=STAMP_GRIP),
         dict(touch, to=HOVER),
