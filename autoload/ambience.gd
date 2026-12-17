@@ -145,6 +145,8 @@ func layer_player(index: int) -> CrossfadePlayer:
 func stop_all(fade := 0.0) -> void:
 	for layer in _layers:
 		layer.stop(fade)
+	if is_instance_valid(prop_loops):
+		prop_loops.stop_all()
 
 
 func _stream_for(sound: StringName) -> AudioStream:

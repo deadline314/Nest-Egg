@@ -30,6 +30,10 @@ func _run() -> void:
 	_check(Ambience.playing_layers()>0,"ordinary runtime accepts its original ambience layers")
 	# 介面音效有自己的發聲位（BG-110）：結束時還在播的通知聲也要一起停掉、放開串流。
 	_check(UiSound.play(&"ui_notify"),"ordinary runtime accepts an interface sound on its own voices")
+	# 部件迴圈（霓虹電流聲等）掛在常駐的環境音節點下，不隨關卡釋放：結束時也要停掉。
+	var neon := PropLoops.kind_for(&"neon_sign")
+	Ambience.prop_loops._apply(neon,1.0)
+	_check(Ambience.prop_loops.is_sounding(neon),"ordinary runtime accepts a prop loop")
 	await get_tree().create_timer(0.05,true,false,true).timeout
 	if DisplayServer.get_name() != "headless":
 		preload("res://tools/viewport_capture.gd").image(get_viewport()).save_png(_out.path_join("menu.png"))
@@ -49,6 +53,8 @@ func _run() -> void:
 		ui_playing += 1 if is_instance_valid(player) and player.playing else 0
 	_trace["stopped"]["ui"]=ui_playing
 	_check(ui_playing==0,"real Main quit has stopped interface sounds before the delayed request")
+	_trace["stopped"]["prop_loop"]=Ambience.prop_loops.is_sounding(neon)
+	_check(not Ambience.prop_loops.is_sounding(neon),"real Main quit has stopped prop loops before the delayed request")
 	var late := Sfx._play_voice(&"ui_error",-12.0,1.0,100)
 	_trace["late_effect_accepted"]=late
 	_check(not late,"terminal quit refuses a deferred effect after stopping its voices")
@@ -61,6 +67,8 @@ func _run() -> void:
 	Ambience.set_zone(&"rooftop")
 	_trace["late_ambience_layers"]=Ambience.playing_layers()
 	_check(Ambience.playing_layers()==0,"terminal quit refuses deferred ambience after stopping its owner")
+	Ambience.prop_loops._apply(neon,1.0)
+	_check(not Ambience.prop_loops.is_sounding(neon),"terminal quit refuses a deferred prop loop")
 	DirAccess.make_dir_recursive_absolute(_out)
 	FileAccess.open(_out.path_join("result.json"),FileAccess.WRITE).store_string(JSON.stringify({"checks":_checks,"failures":_issues,"trace":_trace},"  "))
 
