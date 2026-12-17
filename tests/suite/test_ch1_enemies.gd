@@ -15,6 +15,7 @@ func run() -> void:
 	_test_data()
 	await _test_watchdog_flow()
 	await _test_inspector_restores_visual_armor()
+	await _test_inspector_grab()
 	_test_watchdog_pattern_data()
 	_test_boss_display_language()
 	await _test_boss_combat_notices()
@@ -39,7 +40,7 @@ func run() -> void:
 
 
 func _test_data() -> void:
-	check_enemy_data(ALL, [&"sweeper_shot", &"sweeper_contact", &"collector_shot", &"collector_gunner_contact", &"collector_brute_contact", &"watchdog_contact", &"ch1_inspector_contact"])
+	check_enemy_data(ALL, [&"sweeper_shot", &"sweeper_contact", &"collector_shot", &"collector_gunner_contact", &"collector_brute_contact", &"watchdog_contact", &"ch1_inspector_contact", &"ch1_inspector_grab"])
 	for path in ALL:
 		var data := load(path) as EnemyData
 		check(CharacterSounds.name_for(data.id, &"death") != &"", "%s has a death sound through its profile" % data.id)
@@ -92,6 +93,52 @@ func _test_watchdog_flow() -> void:
 	check(defeated.is_empty(), "defeating the watchdog does not end the level")
 	EventBus.mechanism_toggled.disconnect(on_toggle)
 	EventBus.boss_defeated.disconnect(on_defeated)
+	await end_level(level)
+
+
+## 督察的揪領子（NE-561）：只在玩家貼著他時出；預兆夠長；抓到就拖過來推開（格擋擋不住），
+## 預兆中退出範圍就抓空、收招硬直；預兆中打頭會打斷。
+func _test_inspector_grab() -> void:
+	await open_level(48.0)
+	var inspector := spawn(INSPECTOR_PATH, 50.0) as Enemy
+	var player := level.player
+	player.health.setup(20, 0.0)
+	var params := (load(INSPECTOR_PATH) as EnemyData).behavior_params
+	check(float(params.get("grab_telegraph", 0.0)) >= 0.5, "the collar grab is telegraphed for at least half a second")
+	check(DefeatCodex.has_card(StringName(str(params.get("grab_source", "")))), "the collar grab has its own defeat card")
+	check((inspector.call(&"_grab_info", player) as DamageInfo).bypass_guard, "blocking does not stop a grab")
+	# 一、站著不動：被抓、拖過去、推開。
+	player.global_position = Vector2(inspector.global_position.x - 30.0, inspector.global_position.y)
+	var before := player.health.current
+	check(await wait_state(inspector, &"grab_windup", 180), "standing next to him draws the collar grab")
+	check(await wait_state(inspector, &"shove", 120), "standing still gets him a grip and a shove")
+	await physics_frames(2)
+	check(player.health.current == before - int(params["grab_damage"]), "the shove costs %d health (%d -> %d)" % [int(params["grab_damage"]), before, player.health.current])
+	await wait_state(inspector, &"patrol", 240)
+	# 二、預兆中往後退出範圍：抓空，收招硬直。
+	inspector.set(&"_grab_cooldown", 0.0)
+	await physics_frames(30)
+	player.global_position = Vector2(inspector.global_position.x + inspector.facing * 30.0, inspector.global_position.y)
+	check(await wait_state(inspector, &"grab_windup", 240), "he winds up the grab again when the player is close")
+	player.global_position.x = inspector.global_position.x + inspector.facing * 120.0
+	before = player.health.current
+	check(await wait_state(inspector, &"recover", 120), "backing out of reach makes him grab air and stagger in recovery")
+	check(player.health.current == before, "the whiffed grab does no damage")
+	await wait_state(inspector, &"patrol", 240)
+	# 三、預兆中打頭：縮手，取消。
+	inspector.set(&"_grab_cooldown", 0.0)
+	player.global_position = Vector2(inspector.global_position.x + inspector.facing * 30.0, inspector.global_position.y)
+	check(await wait_state(inspector, &"grab_windup", 240), "a third windup for the head-shot check")
+	var head: Hurtbox
+	for child in inspector.hurtbox.get_children():
+		if child is Hurtbox and (child as Hurtbox).part_id == &"head":
+			head = child
+	var info := DamageInfo.create(1, Combat.Team.PLAYER, &"test")
+	info.is_projectile = true
+	info.ignore_invulnerability = true
+	check(head != null and head.receive(info) == Hurtbox.Result.DAMAGED, "the head can be shot during the windup")
+	await physics_frames(1)
+	check(inspector.fsm.is_in(&"recover"), "a head shot during the windup cancels the grab")
 	await end_level(level)
 
 
