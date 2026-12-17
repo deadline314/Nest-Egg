@@ -295,9 +295,9 @@ func _legend_template() -> String:
 func _refresh_legend() -> void:
 	if not _is_open:
 		return
-	# 目前分頁可以多加一項（例如說明超出面板時的「捲動說明」）。
+	# 目前分頁可以多加一項（例如說明超出面板時的「捲動說明」）；放在最左，出現或消失時右邊固定的按鍵不移動。
 	var extra := _pages[_current].legend_extra() if _current >= 0 and _current < _pages.size() else ""
-	_legend_label.template = _legend_template() + ("　" + extra if not extra.is_empty() else "")
+	_legend_label.template = (extra + "　" if not extra.is_empty() else "") + _legend_template()
 
 
 ## 這個畫面是否由背包鍵開啟（補給點之類由場景物件開啟的畫面覆寫成 false）。

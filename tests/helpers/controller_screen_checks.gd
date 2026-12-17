@@ -244,7 +244,7 @@ static func _check_bag(suite: TestSuite) -> void:
 	InputBindings.set_code(&"inventory", 0, KEY_O)
 	bag.open()
 	await suite.frames(3)
-	suite.check(bag._legend_label.text.begins_with("O "), "改鍵後背包提示顯示新的按鍵（%s）" % bag._legend_label.text)
+	suite.check(bag._legend_label.text.contains("　O "), "改鍵後背包提示顯示新的按鍵（%s）" % bag._legend_label.text)
 	bag.close()
 	InputBindings.set_code(&"inventory", 0, original)
 	await suite.frames(3)
