@@ -105,7 +105,7 @@ def generate(e: dict, cfg: dict, size: tuple[float, float], regen: bool) -> Path
         refs.append(str(rp))
     out = qwen(prompt, w=gw, h=gh, steps=want["steps"], seed=want["seed"], prefix=f"_gen_{pid}", images=refs, reuse=not regen)
     Image.open(out[0]).convert("RGBA").save(path)
-    meta.write_text(json.dumps(want, ensure_ascii=False, indent=1), encoding="utf-8")
+    meta.write_text(json.dumps(want, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     print(f"gen   {pid:18} {gw}x{gh}  seed {want['seed']}")
     return path
 
@@ -311,7 +311,7 @@ def process(e: dict, cfg: dict, regen: bool, no_gen: bool) -> bool:
         tres = set_field(tres, "light_offset", f"Vector2({fmt(lx * new_w / old_w)}, {fmt(ly * new_h / old_h)})")
     for key, value in (e.get("data") or {}).items():
         tres = set_field(tres, key, value if isinstance(value, str) else json.dumps(value))
-    tres_path.write_text(tres, encoding="utf-8")
+    tres_path.write_text(tres, encoding="utf-8", newline="\n")
     print(f"ok    {pid:18} {px[0]}x{px[1]}px  size {fmt(new_w)}x{fmt(new_h)}  glow={has_glow}")
     return True
 
@@ -357,12 +357,12 @@ def main() -> int:
             failed += 0 if process(e, cfg, args.regen, args.no_gen) else 1
         except ComfyFailure as ex:  # the server stays broken after every retry: stop instead of failing every remaining entry
             print(f"STOP  {e.get('id')}: {ex}", file=sys.stderr)
-            PIPELINE.write_text(json.dumps(raw, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            PIPELINE.write_text(json.dumps(raw, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
             return 2
         except Exception as ex:  # one bad entry must not block the rest
             failed += 1
             print(f"FAIL  {e.get('id')}: {ex}", file=sys.stderr)
-        PIPELINE.write_text(json.dumps(raw, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")  # remembers anchors
+        PIPELINE.write_text(json.dumps(raw, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")  # remembers anchors
     # aliases (the see-through front trees) reuse a tree's picture; their size follows the tree's new proportions
     made = {e["id"] for e in entries}
     aliases = [a for a in json.loads((ROOT / "assets_src" / "pipeline" / "props.json").read_text(encoding="utf-8")).get("aliases", []) if a["of"] in made]
