@@ -1201,7 +1201,7 @@ def build_prologue():
     for x in (16, 62, 82, 100):
         a.prop('pawnshop_front__hanging_bulb', x, y=11, support='wall')
     a.prop('radio_workbench__cassette_deck', 27, dy=-31, support='prop', support_id='pawnshop_front__arms_workbench', support_x=26)
-    a.prop('revival_lounge__hat_coat_rack', 30)
+    a.prop('revival_lounge__hat_coat_rack', 33, dx=4)   # 站在混凝土台旁的地上，不站在台上
     a.prop('pawnshop_front__range_bench', 70)
     a.prop('pawnshop_front__range_target_rack', 86, y=14, support='wall')
     a.prop('harbor_street__umbrella_stand', 106)

@@ -98,7 +98,7 @@
     {"id": "pawnshop_front__hanging_bulb", "x": 82, "y": 11, "support": "wall"},
     {"id": "pawnshop_front__hanging_bulb", "x": 100, "y": 11, "support": "wall"},
     {"id": "radio_workbench__cassette_deck", "x": 27, "dy": -31, "support": "prop", "support_id": "pawnshop_front__arms_workbench", "support_x": 26, "ground": true},
-    {"id": "revival_lounge__hat_coat_rack", "x": 30, "ground": true},
+    {"id": "revival_lounge__hat_coat_rack", "x": 33, "dx": 4, "ground": true},
     {"id": "pawnshop_front__range_bench", "x": 70, "ground": true},
     {"id": "pawnshop_front__range_target_rack", "x": 86, "y": 14, "support": "wall"},
     {"id": "harbor_street__umbrella_stand", "x": 106, "ground": true},
