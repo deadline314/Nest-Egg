@@ -317,7 +317,7 @@ class ChapterOneLayoutTests(unittest.TestCase):
         chain = next(p for p in warehouse if p['id']=='dock_warehouse__hoist_chain')
         self.assertEqual(chain['ceiling_row'], 36)
         vault = kit._map_extra(areas['vault'])['props']
-        floors = {p['id']:p['y']+1 for p in vault}
+        floors = {p['id']:p['y']+1 for p in vault if p['x'] in (33, 46, 62)}   # 原本就在保險箱平台上的那幾件
         self.assertEqual(floors['dock_warehouse__wrapped_pallets'], 29)
         self.assertEqual(floors['dock_warehouse__rotating_beacon'], 29)
         self.assertEqual(floors['dock_warehouse__searchlight_post'], 17)
