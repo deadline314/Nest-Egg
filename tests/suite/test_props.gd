@@ -1593,15 +1593,16 @@ func _test_latch_door() -> void:
 static func _puzzle_data(solve: Dictionary[StringName, bool]) -> PuzzleRoomData:
 	var room := PuzzleRoomData.new()
 	room.id = &"puzzle_test"
-	room.goal = "打開閘門。"
-	room.localized_goals = {"en": "Open the gate.", "ja": "ゲートを開ける。"}
 	room.hint = "兩個開關都要拉。"
 	room.localized_hints = {"en": "Both levers matter.", "ja": "両方のレバーが必要。"}
 	room.start_cell_x = 5
 	room.end_cell_x = 30
 	room.solve_states = solve
 	room.reset_channel = &"b"
+	room.cue_group = MechanismSwitch.GROUP
+	room.recovery = PuzzleRoomData.Recovery.RESET_SWITCH
 	room.hint_seconds = 10.0
+	room.text_hint_seconds = 5.0
 	room.reward_credits = 30
 	return room
 
@@ -1625,10 +1626,18 @@ func _test_puzzle_room() -> void:
 	var bad := PuzzleRoomData.new()
 	bad.end_cell_x = 0
 	bad.hint_seconds = NAN
-	bad.goal = "x"
+	bad.hint = "x"
 	bad.reset_channel = &"a"
 	bad.solve_states = {&"a": true}
-	check(bad.validate().size() >= 4, "a broken range, timing, overlapping reset channel or missing text is reported: %s" % [bad.validate()])
+	var bad_problems := "；".join(bad.validate())
+	check(bad.validate().size() >= 5 and bad_problems.contains("cue_group") and bad_problems.contains("recovery"),
+			"a broken range, timing, overlapping reset channel, missing translation, missing world cue or missing dead-end rule is reported: %s" % bad_problems)
+	var stays := _puzzle_data({&"a": true})
+	stays.recovery = PuzzleRoomData.Recovery.PARTS_STAY
+	check("".join(stays.validate()).contains("recovery_note"), "a room that keeps its parts must say why they cannot be lost")
+	stays.reset_channel = &""
+	stays.recovery = PuzzleRoomData.Recovery.RESET_SWITCH
+	check("".join(stays.validate()).contains("reset_channel"), "a room that relies on a reset switch must name its channel")
 	var room := _puzzle_data({&"a": true, &"c": true})
 	check(room.validate().is_empty(), "the test puzzle room data is valid: %s" % [room.validate()])
 	var unwired := _puzzle_data({&"zz": true})
@@ -1669,10 +1678,10 @@ func _test_puzzle_room() -> void:
 	var player := level.player
 	player.set_physics_process(false)
 
-	# 進房：提示一次目標。
+	# 進房：不跳字（目標由房裡的東西與機關自己的提示交代）。
 	player.global_position = Vector2(10.0 * 16.0, 20.0 * 16.0)
 	await physics_frames(3)
-	check(toasts.has(room.goal), "entering the room states its goal once")
+	check(toasts.is_empty(), "entering the room shows no text: %s" % [toasts])
 
 	# 只拉一個開關：還沒解開；重置後開關與閘門回到進房時的樣子。
 	lever_a.toggle()
@@ -1682,10 +1691,13 @@ func _test_puzzle_room() -> void:
 	await physics_frames(3)
 	check(not lever_a.active and not gate.is_open and not puzzle.is_solved, "the reset lever puts the levers and gates back as they were on entry")
 
-	# 卡住一段時間才提示方向。
-	check(not puzzle.hint_shown(), "no hint before the player has been stuck for a while")
+	# 卡住一段時間：先是房裡的開關亮一下（不出字），再過一段時間才出一句文字。
+	check(not puzzle.hint_shown() and not puzzle.cue_shown(), "no hint before the player has been stuck for a while")
 	await physics_frames(int(room.hint_seconds * 60.0) + 10)
-	check(puzzle.hint_shown() and toasts.has(room.hint), "after being stuck for the set time the hint appears")
+	check(puzzle.cue_shown() and not puzzle.hint_shown() and float(lever_c.get(&"_nudge")) > 0.0,
+			"after the set time the levers in the room light up first, without text")
+	await physics_frames(int(room.text_hint_seconds * 60.0) + 10)
+	check(puzzle.hint_shown() and toasts.has(room.hint), "only after the second wait does the one-line hint appear")
 
 	# 兩個開關都拉：解開、給一次獎勵；再拉重置不會把解開的房間關回去。
 	var before := Progression.credits
@@ -1713,6 +1725,8 @@ func _test_puzzle_room() -> void:
 	# 沒有開關條件的房間：走過終點就算解開。
 	var reach_room := _puzzle_data({})
 	reach_room.reset_channel = &""
+	reach_room.recovery = PuzzleRoomData.Recovery.PARTS_STAY
+	reach_room.recovery_note = "沒有會用掉的東西。"
 	level = await start_level(_puzzle_level(reach_room))
 	puzzle = runner.get_tree().get_nodes_in_group(PuzzleRoom.GROUP)[0] as PuzzleRoom
 	level.player.set_physics_process(false)
@@ -1724,6 +1738,76 @@ func _test_puzzle_room() -> void:
 	check(puzzle.is_solved, "walking past the end solves a room without lever conditions")
 	await end_level(level)
 	EventBus.toast_requested.disconnect(record)
+	await _test_vault_cache_no_dead_end()
+
+
+## 第一章倉庫的儲物間（NE-473）不會卡死：落地的貨箱打不壞、推不動、留在開關下方；檢查點（存檔與死亡重生共用）還原後
+## 貨箱仍在地上、房間沒解開時還能上去；解開之後回來，房間、閘門與貨箱都保持原樣。
+func _test_vault_cache_no_dead_end() -> void:
+	GameState.start_new_run(GameState.difficulties[1])
+	var vault := load("res://data/levels/ch1_vault.tres") as LevelData
+	var level := await start_level(vault)
+	var crate := _vault_crate()
+	check(crate != null and crate.is_hanging(), "the storeroom crate hangs at column 110")
+	if crate == null:
+		await end_level(level)
+		return
+	var spot := crate.global_position
+	crate.nudge()
+	check(float(crate.get(&"_nudge")) > 0.0, "the hanging crate can be nudged as the room's first hint")
+	crate.release()
+	for i in 90:
+		await physics_frames(1)
+		if not crate.is_hanging() and crate.drop_height() <= 0.0:
+			break
+	check(crate.state == SuspendedLoad.State.LANDED, "the shot crate lands")
+	await physics_frames(2)
+	var shape := crate.get_child(0) as CollisionShape2D
+	crate.release()  # 再打一次：已經落地就不做事
+	await physics_frames(2)
+	check(crate.state == SuspendedLoad.State.LANDED and not crate.hurtbox.enabled and crate is StaticBody2D and not shape.disabled
+			and crate.global_position == spot,
+			"the landed crate cannot be shot apart or pushed: it stays a solid block under the ledge (hurtbox %s, solid %s, moved %s)"
+			% [crate.hurtbox.enabled, not shape.disabled, crate.global_position - spot])
+	# 倉庫是持久區域：死亡或離開時把世界狀態存進本輪（存檔也存這一份）。
+	level.call(&"_save_area_state", 0.0)
+	await end_level(level)
+	level = await spawn_level(vault)
+	crate = _vault_crate()
+	var room := runner.get_tree().get_nodes_in_group(PuzzleRoom.GROUP)[0] as PuzzleRoom
+	check(crate != null and crate.state == SuspendedLoad.State.LANDED and not room.is_solved,
+			"after dying or leaving and coming back the crate is still on the floor and the room is still open to solve")
+	# 解開後回來：房間、閘門、貨箱都保持原樣。
+	var lever: MechanismSwitch
+	var gate: Gate
+	for node in runner.get_tree().get_nodes_in_group(WorldState.GROUP):
+		if node is MechanismSwitch and (node as MechanismSwitch).data.channel == &"vault_cache_lever":
+			lever = node
+		elif node is Gate and (node as Gate).data.channel == &"vault_cache":
+			gate = node
+	lever.toggle()
+	await physics_frames(3)
+	check(room.is_solved and gate.is_open, "pulling the lever solves the room and opens the gate")
+	level.call(&"_save_area_state", 0.0)
+	await end_level(level)
+	level = await spawn_level(vault)
+	await physics_frames(3)
+	room = runner.get_tree().get_nodes_in_group(PuzzleRoom.GROUP)[0] as PuzzleRoom
+	crate = _vault_crate()
+	gate = null
+	for node in runner.get_tree().get_nodes_in_group(WorldState.GROUP):
+		if node is Gate and (node as Gate).data.channel == &"vault_cache":
+			gate = node
+	check(room.is_solved and gate != null and gate.is_open and crate.state == SuspendedLoad.State.LANDED,
+			"coming back after solving keeps the room solved, the gate open and the crate on the floor")
+	await end_level(level)
+
+
+func _vault_crate() -> SuspendedLoad:
+	for node in runner.get_tree().get_nodes_in_group(SuspendedLoad.GROUP):
+		if (node as SuspendedLoad).cell.x == 110:
+			return node
+	return null
 
 ## 誘餌收音機（NE-404）：射中才播、敵人打不開；範圍內沒發現玩家的敵人走過去盯著看、看不到背後；被打就醒；播完就壞。
 func _test_decoy_radio() -> void:

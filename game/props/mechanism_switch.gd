@@ -4,9 +4,11 @@ extends Area2D
 ## 互動式開關基底：玩家站在範圍內按互動鍵切換。子類別決定切換後發生什麼（頻道或電力）。
 ## 狀態（開／關）存進檢查點。原點在底邊中點。
 
+const GROUP := &"mechanism_switches"
 const TOGGLE_COOLDOWN := 0.35
 const REACH := Vector2(28, 36)
 const PROMPT_RADIUS := 60.0
+const NUDGE_SECONDS := 1.6
 
 var data: MechanismData
 var cell := Vector2i.ZERO
@@ -16,6 +18,8 @@ var active := false
 var _player_in_range := false
 var _cooldown := 0.0
 var _time := 0.0
+## 謎題房的第一層提示：狀態燈亮一下再慢慢退（1＝剛提示）。
+var _nudge := 0.0
 var _prompt: WorldPrompt
 ## 開、關兩張貼圖（拉桿方向不同）；讀不到時是 null，改用簡單畫法。
 var _art_on: Sprite2D
@@ -58,6 +62,7 @@ func _ready() -> void:
 		_prompt.offset = Vector2(0, -REACH.y - 8.0)
 		add_child(_prompt)
 	add_to_group(WorldState.GROUP)
+	add_to_group(GROUP)
 	Story.framing.register_target(self)
 
 
@@ -72,6 +77,7 @@ func interaction_available() -> bool:
 
 func _physics_process(delta: float) -> void:
 	_time += delta
+	_nudge = maxf(0.0, _nudge - delta / NUDGE_SECONDS)
 	_cooldown = maxf(0.0, _cooldown - delta)
 	if _player_in_range and _cooldown <= 0.0 and Input.is_action_just_pressed(&"interact") \
 			and Story.framing.is_interaction_target(self):
@@ -87,6 +93,11 @@ func toggle() -> void:
 	_refresh_prompt()
 	Fx.burst(global_position + Vector2(0, -REACH.y * 0.6), data.color, 8, 90.0, 0.3)
 	Sfx.play(&"switch", -3.0)
+
+
+## 謎題房卡住時的第一層提示（不出字）：狀態燈亮一下。
+func nudge() -> void:
+	_nudge = 1.0
 
 
 func _hint_text() -> String:
@@ -136,7 +147,7 @@ func restore_state(state: Variant) -> void:
 func _draw() -> void:
 	var blink_lamp := 1.4 if Settings.get_reduce_flashes() else 1.4 + 0.5 * sin(_time * 4.0)
 	if _art_on != null and _art_off != null:
-		draw_rect(_status_rect(), LightKit.glow(_status_color(), blink_lamp if active else 0.6))
+		draw_rect(_status_rect(), LightKit.glow(_status_color(), (blink_lamp if active else 0.6) + _nudge * 0.6))
 		return
 	draw_rect(Rect2(-7, -14, 14, 14), Palette.TERRAIN_EDGE)
 	draw_rect(Rect2(-7, -14, 14, 14), Palette.TERRAIN_TOP, false, 1.0)
