@@ -1,0 +1,34 @@
+{
+ "camera": {
+  "pos": [
+   360,
+   244
+  ],
+  "zoom": 0.95
+ },
+ "floor": 296,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#070b14",
+   "bottom": "#0d1420",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scenes/harbor_plaza.webp",
+   "pos": [
+    -64,
+    -36.0
+   ],
+   "scale": 0.5,
+   "filter": "linear",
+   "source_width": 1536
+  },
+  {
+   "kind": "rain",
+   "depth": "front",
+   "opacity": 0.3
+  }
+ ]
+}
