@@ -760,7 +760,9 @@
   "weapon_racks__collector_cabinet": "tall_storage",
   "mezzanine__abandoned_cart": "vehicle",
   "pipe_horizontal": "wall_decor",
-  "pipe_vertical": "wall_decor"
+  "pipe_vertical": "wall_decor",
+  "rooftop__cut_cable_box": "machine",
+  "rooftop__skylight_hatch": "floor_item"
  },
  "pending": [
   "ch4",

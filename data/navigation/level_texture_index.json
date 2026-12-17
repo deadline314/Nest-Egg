@@ -2450,7 +2450,7 @@
 		"res://data/levels/ch2_rooftop.tres": {
 			"layout": "res://data/levels/ch2_rooftop_map.json",
 			"level_sha256": "a6201d13122063e8aa39317cfebc3624af1f0b22f15af142ba0955623bc0e1ab",
-			"layout_sha256": "63ef2c9e5fb50f646b02904b33c6e1ee4ecb74efb466fed51a5f449b707d1879",
+			"layout_sha256": "a6b8f2c5f87749a332054c6c782a0b751cf2cee90cfcbbf20df0ec618b7eebb5",
 			"paths": {
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut_n.png": false,
@@ -2479,6 +2479,12 @@
 				"res://art/environment/scene_props/rooftop/rooftop__rope_coil_hook.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__rope_coil_hook_n.png": false,
 				"res://art/environment/scene_props/rooftop/rooftop__rope_coil_hook_glow.png": false,
+				"res://art/environment/scene_props/rooftop/rooftop__cut_cable_box.png": true,
+				"res://art/environment/scene_props/rooftop/rooftop__cut_cable_box_n.png": false,
+				"res://art/environment/scene_props/rooftop/rooftop__cut_cable_box_glow.png": false,
+				"res://art/environment/scene_props/rooftop/rooftop__skylight_hatch.png": true,
+				"res://art/environment/scene_props/rooftop/rooftop__skylight_hatch_n.png": false,
+				"res://art/environment/scene_props/rooftop/rooftop__skylight_hatch_glow.png": false,
 				"res://art/environment/materials/rooftop_body.png": true,
 				"res://art/environment/materials/rooftop_body_n.png": false,
 				"res://art/environment/materials/rooftop_body_glow.png": false,
