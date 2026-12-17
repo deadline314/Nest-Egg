@@ -79,7 +79,8 @@ var _actions: HFlowContainer
 var _reward: Label
 var _detail_scroll: ScrollContainer
 ## 細節較長時，操作列尾端說明怎麼往下讀（手把聚焦在按鈕上，內文本身沒有焦點）。
-var _scroll_note: Label
+var _scroll_note: HBoxContainer
+var _scroll_keys: Label
 var _details_overflow := false
 var _detail_head: VBoxContainer
 var _title: Label
@@ -194,6 +195,15 @@ func _refresh_footer() -> void:
 		var prompt := _footer.get_child(index)
 		_footer.remove_child(prompt)
 		prompt.queue_free()
+	# 說明超出時，「捲動說明」和其他按鍵提示放在同一列。
+	_scroll_note = FlatStyle.prompt(&"", _text(["捲動說明", "説明をスクロール", "Scroll details"]), Callable(),
+		_text(["說明比面板長，可以往下捲動。", "説明が長いのでスクロールできます。", "The details are longer than the panel."]))
+	var keys := FlatStyle.keycap(_scroll_key_text())
+	_scroll_keys = keys.get_child(0) as Label
+	_scroll_note.add_child(keys)
+	_scroll_note.move_child(keys, 0)
+	_scroll_note.visible = _details_overflow and _page == "quests"
+	_footer.add_child(_scroll_note)
 	_footer.add_child(FlatStyle.prompt(&"ui_accept", _text(["選擇", "選択", "Select"]), Callable(),
 		_text(["確認目前選取的項目。", "選んでいる項目を決定します。", "Select the focused item."])))
 	_footer.add_child(FlatStyle.prompt(&"ui_cancel", _text(["返回", "戻る", "Back"]), go_back,
@@ -263,10 +273,14 @@ func _build(focus_first := true, map_zoom := 1.0, pan_center := Vector2.INF) -> 
 	_actions = null
 	_reward = null
 	_detail_scroll = null
-	_scroll_note = null
+	_details_overflow = false  # 新的說明區塊超出時會再通知
+	if is_instance_valid(_scroll_note):
+		_scroll_note.visible = false
 	_detail_head = null
 	# 目前是哪一頁由中間亮起的分頁表示，標頭不再重複頁名（同一件資訊只出現一次）。
 	_title.text = _text(["導覽終端", "ナビ端末", "Navigation"])
+	# 地圖頁的側欄與世界地圖節點已寫出所在區域，右上角只在任務頁顯示。
+	_area_caption.visible = _page == "quests"
 	_build_tabs()
 	if _page == "quests":
 		_build_quests()
@@ -499,9 +513,6 @@ func _select(id: String, focus_details := false) -> void:
 	if status == "blocked":
 		_details.add_child(SlantBanner.new(QuestCatalog.display_text(quest, "blocked_reason"), Palette.WARNING))
 		_wrapped(_details, QuestCatalog.display_text(quest, "suggestion"))
-	elif status != "completed":
-		# 現在要做的那一件事用斜切橫幅（範本 B），一眼看到下一步。
-		_details.add_child(SlantBanner.new("▶ " + QuestCatalog.display_text(step, "title"), Palette.MAGENTA if pinned else Palette.CYAN))
 	_details.add_child(FlatStyle.section(_text(["背景", "背景", "Background"])))
 	_wrapped(_details, QuestCatalog.display_text(quest, "background"), Color(Palette.UI_TEXT, 0.85))
 	var steps: Array = quest["steps"]
@@ -536,10 +547,6 @@ func _select(id: String, focus_details := false) -> void:
 		jump.set_meta(&"nav_key", "action:destination")
 		FlatStyle.chip(jump)
 		_actions.add_child(jump)
-	_scroll_note = UiKit.caption(ScrollCue.instruction(_display_language))
-	_scroll_note.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_scroll_note.visible = _details_overflow
-	_actions.add_child(_scroll_note)
 	_link_actions()
 	_bind_hints(_details)
 	_bind_hints(_actions)
@@ -550,7 +557,7 @@ func _select(id: String, focus_details := false) -> void:
 func _on_details_overflow(below: bool, above: bool) -> void:
 	_details_overflow = below or above
 	if is_instance_valid(_scroll_note):
-		_scroll_note.visible = _details_overflow
+		_scroll_note.visible = _details_overflow and _page == "quests"
 
 
 func _pin(id: String) -> void:
@@ -624,9 +631,12 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 		area_caption = _text(["本章區域", "この章のエリア", "Chapter areas"])
 		if not chapter.is_empty():
 			area_caption = str(Story.chapter_info(StringName(chapter)).get("title", area_caption))
-	info.add_child(UiKit.caption(area_caption, Palette.CYAN))
 	var heading_text := data.display_name_for(_display_language) if data != null else _text(["尚未載入區域", "エリア未読込", "Area unavailable"])
-	var heading := UiKit.heading(_text(PAGE_NAMES["world"]) if world_mode else heading_text)
+	if world_mode:
+		heading_text = area_caption  # 分頁已寫「世界地圖」，標題改寫這一章的名字
+	else:
+		info.add_child(UiKit.caption(area_caption, Palette.CYAN))
+	var heading := UiKit.heading(heading_text)
 	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	# 自動換行的標題先知道欄寬；否則第一次排版以零寬逐字換行，地圖會在同一格多重建一次。
 	heading.custom_minimum_size.x = INFO_WIDTH
@@ -835,8 +845,13 @@ func _bind_hints(node: Node) -> void:
 
 func _refresh_prompts() -> void:
 	FlatStyle.refresh_prompts(self)
-	if is_instance_valid(_scroll_note):
-		_scroll_note.text = ScrollCue.instruction(_display_language)
+	if is_instance_valid(_scroll_keys):
+		_scroll_keys.text = _scroll_key_text()
+
+
+func _scroll_key_text() -> String:
+	# 和背包、圖鑑同一種寫法。
+	return InputBindings.format("{aim_up}/{aim_down}") if InputBindings.using_gamepad else "PgUp/PgDn"
 
 
 func _focus_first() -> void:
