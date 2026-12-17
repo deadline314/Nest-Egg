@@ -1,6 +1,6 @@
 """The optional durable chapter-ending call through the actual street booth."""
 
-from build_ch1_story import sfx
+import ch5_booth_call
 from ch1_closure import Binding, Option, Quest, QuestStep, all_of, flag, negate, say, set_flag
 
 OFFER_SETTLED = "ch5_ye_offer_declined"
@@ -23,15 +23,12 @@ def install(source, dispatch, chapter):
         Option("call", "把帳的事告訴燈。", COMPLETE, "約好怎麼讓其他人看到帳本。"),
         Option("leave", "先離開電話亭。", None, "可以隨時回來打給燈。"),
     ), cancel_choice_on_back=True)
-    source.add(COMPLETE, "5.11", steps=(
-        dict(do="world_action", id="ch5_phone_hook_press"),
-        sfx("phone_pickup", -18),
-        sfx("phone_dial", -24),
-        say("rin", "誰在付錢，復原到底要付什麼，我們都查到了。簽字的人，總該知道自己簽了什麼。"),
-        say("lamp", "我會記下來。妳要我先做什麼？"),
-        say("rin", "公開帳本。"),
-        sfx("phone_hangup", -22),
-    ), when=ready, mode="animated", cancel_on_skip=True, completion=(set_flag(CALL_REQUESTED),))
+    # CH5-4 公開帳本（ST-71）：在電話亭巷的舞台上演，凜拿起話筒（tools/story/ch5_booth_call.py），台詞不變
+    source.add(COMPLETE, "5.11", steps=ch5_booth_call.call_steps(say, (
+        ("rin", "誰在付錢，復原到底要付什麼，我們都查到了。簽字的人，總該知道自己簽了什麼。"),
+        ("lamp", "我會記下來。妳要我先做什麼？"),
+        ("rin", "公開帳本。"),
+    )), when=ready, mode="animated", cancel_on_skip=True, completion=(set_flag(CALL_REQUESTED),))
     source.add("ch5_t_ledger_call_revisit", "5.11", (
         ("lamp", "妳說的我記下來了。資料先收好，我去找能播出去的地方。"),
     ), when=flag(CALL_REQUESTED), mode="animated")

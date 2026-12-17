@@ -28,6 +28,7 @@ import ch5_fee_story  # noqa: E402
 import ch5_backup_trade  # noqa: E402
 import ch5_shop_search  # noqa: E402
 import ch5_offer_counter  # noqa: E402
+import ch5_booth_call  # noqa: E402
 import json  # noqa: E402
 import ch5_voice_lock  # noqa: E402
 import ch5_bian_coat
@@ -154,7 +155,7 @@ if __name__ == "__main__":
                        ROOT / "data/story_transactions", "ch5.")
     missing = write_chapter(spec, ROOT / f"data/story/{CHAPTER}.json")
     for stage in (ch5_shop_search.STAGE, ch5_shop_search.INSERT, ch5_backup_trade.STAGE, ch5_backup_trade.INSERT,
-                  ch5_offer_counter.STAGE, ch5_offer_counter.INSERT):   # 本章自己的過場舞台（格式同第四章：縮排 1、結尾換行）
+                  ch5_offer_counter.STAGE, ch5_offer_counter.INSERT, ch5_booth_call.STAGE):   # 本章自己的過場舞台（格式同第四章：縮排 1、結尾換行）
         (ROOT / f"data/cutscene/stages/{stage.ident}.json").write_text(
             json.dumps(stage.definition(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     raise SystemExit(int(bool(missing)))
