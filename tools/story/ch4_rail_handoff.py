@@ -47,8 +47,9 @@ EGRET_PALM = [298.0, 316.0]                       # 鷺的手按掌墊的地方�
 TERM_ON_POST = [356.0, 288.0]                     # 夾在 x366 的立柱側面
 TERM_AT_HAND = [EGRET_PALM[0] - (TERM_PLATE[0] - TERM_PIVOT[0]) * TERM_SCALE,
                 EGRET_PALM[1] - (TERM_PLATE[1] - TERM_PIVOT[1]) * TERM_SCALE]
-TERM_ON_FLOOR = [331.0, FLOOR - 8.0 - TERM_PIVOT[1] * TERM_SCALE + 2.0]   # 從凜手上滑落，斜靠在兩人腳邊的地上
-TERM_DROPPED_ANGLE = -0.22
+# 從凜手上掉下來，仰躺在兩人膝前的地上（畫在演員前面，落地看得見）；躺平後高度是機身寬的一半
+TERM_ON_FLOOR = [312.0, FLOOR + 6.0 - TERM_TEX_W * TERM_SCALE * 0.5]
+TERM_DROPPED_ANGLE = -1.45
 
 # 掛牌（common 的員工掛牌 54×130，支點在中心）：從鷺外套裡拿出來，遞到兩人中間
 BADGE_POCKET = [268.0, 318.0]    # 外套內袋（胸口下方）
@@ -57,10 +58,20 @@ BADGE_HELD = [RIN_X - 22.0, FLOOR - 48.0]
 BADGE_GRIP_EGRET = [27.0, 10.0]   # 鷺捏著掛繩的扣環
 BADGE_GRIP_RIN = [27.0, 72.0]     # 凜接住卡片
 
-TERMINAL, TERMINAL_RED, BADGE = "rail_terminal", "rail_terminal_denied", "office_badge"
-SHOT_OPEN = dict(x=300, y=250, zoom=0.9)      # 開場：先看到整段欄杆、天窗的雨，鷺一個人
-SHOT_WIDE = dict(x=330, y=262, zoom=1.0)
-SHOT_HANDS = dict(x=340, y=300, zoom=1.2)
+RIN_TOUCH = [318.0, 320.0]       # 終端落地後，凜的手放在鷺立起來的膝蓋上（她跪在靴子前，搆不到肩）
+
+TERMINAL, TERMINAL_RED, BADGE, COUNT_CARD = "rail_terminal", "rail_terminal_denied", "office_badge", "count_card"
+TERMINAL_DROPPED = "rail_terminal_dropped"   # 同一張紅色貼圖，掉落後畫在演員前面
+# 鏡頭（y 是鏡頭中心；特寫的 y 都在腳底線限制之上，播放時不會被往下推）
+SHOT_FAR = dict(x=290, y=240, zoom=0.78)      # 開場：整段欄杆、天窗的雨，鷺一個人坐在那裡
+SHOT_EGRET = dict(x=290, y=312, zoom=1.15)    # 慢慢推近到鷺
+SHOT_OPEN = dict(x=300, y=250, zoom=0.9)      # 收尾拉回的遠景
+SHOT_WIDE = dict(x=330, y=262, zoom=1.0)      # 凜跑進來
+SHOT_HANDS = dict(x=340, y=312, zoom=1.2)     # 終端在兩人之間
+SHOT_COUNT = SHOT_HANDS                       # 終端螢幕的特寫卡蓋滿這個鏡頭
+SHOT_FACES = dict(x=305, y=325, zoom=1.8)     # 轉紅之後：推到兩人臉的高度
+SHOT_FLOOR = dict(x=315, y=330, zoom=2.2)     # 終端落地：低一點、近一點，看得到地板
+SHOT_BADGE = dict(x=300, y=328, zoom=2.0)     # 手與掛牌
 
 SLUMP_REASON = "清理戰打到一半，鷺被打倒，坐在地上背靠固定欄杆，起不來。"
 SLUMP_SUPPORT = "臀部與大腿貼著廠房地板 y352，背靠欄杆；近側腳掌踩地、遠側腿伸直靴跟著地。"
@@ -68,11 +79,22 @@ KNEEL_REASON = "凜雙膝跪在鷺的靴子前、上身前傾，把終端捧到�
 KNEEL_SUPPORT = "兩膝與兩腳腳尖都在廠房地板 y352。"
 
 
-def _terminal(prop_id: str, art: str, visible: bool) -> dict:
-    return {"kind": "sprite", "id": prop_id, "path": f"res://art/environment/scene_props/{SCENE}/{art}.png",
+def _terminal(prop_id: str, art: str, visible: bool, front: bool = False) -> dict:
+    layer = {"kind": "sprite", "id": prop_id, "path": f"res://art/environment/scene_props/{SCENE}/{art}.png",
             "pos": [round(TERM_ON_POST[0], 2), round(TERM_ON_POST[1], 2)], "scale": round(TERM_SCALE, 4), "filter": "linear",
             "source_width": TERM_TEX_W, "region": [round(v, 2) for v in TERM_REGION], "pivot": [round(v, 2) for v in TERM_PIVOT],
             "glow": True, "visible": visible, "support": "夾在欄杆柱子側面，之後落在地上"}   # 在兩人後面：鷺按掌墊的手、凜握著的手都畫在機身前
+    if front:
+        layer["depth"] = "front"
+    return layer
+
+
+def _count_card() -> dict:
+    """終端螢幕的特寫（tools/assets/build_ch4_terminal_insert.py）：剛好蓋滿 SHOT_COUNT，畫在演員前面，平常透明。"""
+    zoom = SHOT_COUNT["zoom"]
+    return {"kind": "sprite", "id": COUNT_CARD, "path": "res://art/environment/scene_props/ch4_terminal/ch4_terminal__count.png",
+            "source_width": 1280, "filter": "linear", "pos": [SHOT_COUNT["x"] - 320.0 / zoom, SHOT_COUNT["y"] - 180.0 / zoom],
+            "scale": 0.5 / zoom, "lighting": "baked", "depth": "front"}
 
 
 def _badge() -> dict:
@@ -98,17 +120,21 @@ STAGE = Stage(
         prop_layer(SCENE, "abandoned_factory__gallery_railing", RAIL_X, RAIL_FLOOR, SCALE),
         _terminal(TERMINAL, "abandoned_factory__rail_terminal", True),
         _terminal(TERMINAL_RED, "abandoned_factory__rail_terminal_denied", False),
+        _terminal(TERMINAL_DROPPED, "abandoned_factory__rail_terminal_denied", False, front=True),
         {"kind": "glow", "id": "terminal_glow", "pos": TERM_ON_POST, "radius": 46, "color": "#7fe3ee", "intensity": 0.7,
          "additive": True, "alpha": 0.35, "pulse": 0.5, "pulse_depth": 0.25},
         {"kind": "glow", "id": "terminal_glow_red", "pos": TERM_ON_FLOOR, "radius": 46, "color": "#ff5a5a",
          "intensity": 0.7, "additive": True, "alpha": 0.0},
         _badge(),
+        _count_card(),
     ),
     # 燈光（stage_lighting.json 的三盞：天窗的冷光、終端的青光、終端的紅光）：idle 待機、reading 掌墊亮起、denied 轉紅
+    # count：同一個讀取中的燈，加上螢幕特寫卡
     light_states=(
-        ("idle", {"lights": [1.0, 0.6, 0.0], "layers": {"terminal_glow": 0.35, "terminal_glow_red": 0.0}}),
-        ("reading", {"lights": [1.0, 1.3, 0.0], "layers": {"terminal_glow": 0.8, "terminal_glow_red": 0.0}}),
-        ("denied", {"lights": [1.0, 0.0, 1.0], "layers": {"terminal_glow": 0.0, "terminal_glow_red": 0.55}}),
+        ("idle", {"lights": [1.0, 0.6, 0.0], "layers": {"terminal_glow": 0.35, "terminal_glow_red": 0.0, COUNT_CARD: 0.0}}),
+        ("reading", {"lights": [1.0, 1.3, 0.0], "layers": {"terminal_glow": 0.8, "terminal_glow_red": 0.0, COUNT_CARD: 0.0}}),
+        ("count", {"lights": [1.0, 1.3, 0.0], "layers": {"terminal_glow": 0.8, "terminal_glow_red": 0.0, COUNT_CARD: 1.0}}),
+        ("denied", {"lights": [1.0, 0.0, 1.0], "layers": {"terminal_glow": 0.0, "terminal_glow_red": 0.55, COUNT_CARD: 0.0}}),
     ),
     furniture=({"id": "gallery_railing", "kind": "guard_rail",
                 "rect": [RAIL_X, RAIL_FLOOR - 31.5 * SCALE, 96.6 * SCALE, 31.5 * SCALE]},),
@@ -141,24 +167,32 @@ def _lights(state, time):
     return dict(do="fx", kind="lights", state=state, time=time)
 
 
+def _look_up(who="egret"):
+    """鷺垂著的頭慢慢抬起來看凜，停兩秒多，再垂回去（npc_animations 的 look_up_slow）。"""
+    return dict(do="gesture", id=who, name="look_up_slow")
+
+
 def handoff_steps():
-    """鷺倒在欄杆旁 → 凜跑進來跪下 →「妳把手給我」→ 凜從立柱取下終端，捧到鷺手邊，鷺按上掌墊 → 燈開口數次數 →
-    終端轉紅、無法復原 → 燈停住 → 鷺推開凜的手，終端滑落地上 → 鷺從外套裡拿出掛牌遞給凜 →「原帳在樓上。妳自己看。」→ 凜接過來。"""
+    """鷺倒在欄杆旁 → 凜跑進來跪下 →「妳把手給我」→ 凜從立柱取下終端，捧到鷺手邊，鷺按上掌墊 → 燈開口數次數（螢幕特寫）→
+    終端轉紅、無法復原 → 推到兩人臉的高度停住 → 再按一次又轉紅 → 鷺推開凜的手，終端落地（地上的近景）→ 凜的手放到鷺膝上 →
+    鷺抬頭，從外套裡拿出掛牌遞給凜（手與掛牌的近景）→「原帳在樓上。妳自己看。」→ 凜接過來 → 拉回遠景。"""
     return (
         # 先蓋黑再換舞台：鷺在淡入前就坐好，不會等畫面亮了才冒出來
         fade(1.0, 0.0),
-        stage(STAGE_ID, SHOT_OPEN["x"], SHOT_OPEN["y"], zoom=SHOT_OPEN["zoom"], fade_in=0.0, feet=FLOOR),
+        stage(STAGE_ID, SHOT_FAR["x"], SHOT_FAR["y"], zoom=SHOT_FAR["zoom"], fade_in=0.0, feet=FLOOR),
         _lights("idle", 0.0),
         dict(actor("egret", "egret", EGRET_X, FLOOR, facing=1, scale=SCALE, pose="slump",
                    pose_reason=SLUMP_REASON, pose_support=SLUMP_SUPPORT), layer=0, hands_still=True),
         letterbox(), fade(0.0, 1.8),
-        # 只有雨聲：鏡頭慢慢推近坐在欄杆旁的鷺
-        cam(**SHOT_WIDE, t=3.6), wait(3.8),
-        # 凜從右邊跑進來，看清楚之後放慢，走到鷺腳邊跪下
+        # 只有雨聲：從遠處慢慢推近到垂著頭的鷺
+        cam(**SHOT_EGRET, t=7.0), wait(7.4),
+        # 腳步聲先到；切回較寬的鏡頭，凜從右邊跑進來，看清楚之後放慢，走到鷺腳邊跪下
         dict(actor("rin", "rin", RIN_START_X, FLOOR, facing=-1, scale=SCALE), layer=2, hands_still=True),
+        cam(**SHOT_WIDE, t=0.0),
         dict(move("rin", RIN_X + 70.0, FLOOR, t=1.5), pose="run"),
         move("rin", RIN_X, FLOOR, t=1.4),
-        pose("rin", "kneel_both", pose_reason=KNEEL_REASON, pose_support=KNEEL_SUPPORT), wait(1.0),
+        pose("rin", "kneel_both", pose_reason=KNEEL_REASON, pose_support=KNEEL_SUPPORT), wait(0.6),
+        _look_up(), wait(1.0),
         cam(**SHOT_HANDS, t=2.2),
         say("rin", "妳把手給我。我先拿終端接上。"),
         wait(0.5),
@@ -168,36 +202,49 @@ def handoff_steps():
         _prop_to(TERMINAL, TERM_AT_HAND, 1.3),
         _reach("egret", EGRET_PALM, time=1.6),
         sfx("beep", -20), _lights("reading", 0.5),
-        wait(1.6),
+        wait(1.2),
+        # 螢幕的特寫：燈照習慣數次數，螢幕上就是那個數字
+        cam(**SHOT_COUNT, t=0.0), _lights("count", 0.25), wait(0.6),
         say("lamp", "這是第兩百一十……"),
-        # 螢幕轉紅；沒有成功音
+        wait(0.4),
+        _lights("reading", 0.25), wait(0.3),
+        # 回到兩人之間：螢幕轉紅；沒有成功音
         _show(TERMINAL_RED), _show(TERMINAL, False), _lights("denied", 0.15),
         say("factory_terminal", "無法執行復原。"),
-        wait(1.8),
+        # 推到兩人臉的高度，停住，誰都不說話
+        cam(**SHOT_FACES, t=2.4), wait(4.6),
         # 凜不放手，再按一次：螢幕亮回青色一下，又轉紅
         _reach("egret", [EGRET_PALM[0] - 1.0, EGRET_PALM[1] - 4.0], time=0.4), _reach("egret", EGRET_PALM, time=0.3, wait_for=False),
         _show(TERMINAL), _show(TERMINAL_RED, False), _lights("reading", 0.2), wait(0.9),
         _show(TERMINAL_RED), _show(TERMINAL, False), _lights("denied", 0.15),
-        wait(2.6),
-        # 鷺把手抽回來，推開凜捧著終端的手；終端從凜手上滑落到地上
+        wait(2.2),
+        # 鷺把手抽回來，推開凜捧著終端的手；終端從凜手上掉到地上（地上的近景，金屬落地聲）
         _reach("egret", [EGRET_PALM[0] + 6.0, EGRET_PALM[1] + 5.0], time=0.35, wait_for=False),
         _let_go("rin", time=0.5, wait_for=False),
         _prop_to(TERMINAL, TERM_ON_FLOOR, 0.0, wait_for=False),
-        dict(_prop_to(TERMINAL_RED, TERM_ON_FLOOR, 0.3), angle=TERM_DROPPED_ANGLE),
+        _prop_to(TERMINAL_DROPPED, TERM_AT_HAND, 0.0, wait_for=False), _show(TERMINAL_DROPPED), _show(TERMINAL_RED, False),
+        cam(**SHOT_FLOOR, t=0.0),
+        dict(_prop_to(TERMINAL_DROPPED, TERM_ON_FLOOR, 0.3), angle=TERM_DROPPED_ANGLE),
+        sfx("land_metal", -8),
         _let_go("egret", time=0.9),
         wait(1.4),
-        # 從外套裡拿出掛牌，遞給凜
+        # 拉開一點：凜的手從終端移到鷺的膝上
+        cam(**SHOT_HANDS, t=1.6),
+        _reach("rin", RIN_TOUCH, time=1.0), wait(1.2),
+        # 鷺抬起頭，從外套裡拿出掛牌，遞給凜（手與掛牌的近景）
+        _look_up(), wait(1.0),
         _reach("egret", [BADGE_POCKET[0] + 1.0, BADGE_POCKET[1] - 3.0], time=1.0), _show(BADGE),
         _grab("egret", BADGE, BADGE_GRIP_EGRET, time=0.2), wait(0.3),
+        cam(**SHOT_BADGE, t=1.4),
         _prop_to(BADGE, BADGE_HANDOFF, 1.4),
         wait(0.4),
         say("egret", "原帳在樓上。妳自己看。"),
-        wait(1.2),
+        wait(1.0),
         _grab("rin", BADGE, BADGE_GRIP_RIN, time=0.9), wait(0.3),
         _let_go("egret", time=1.6, wait_for=False),
         wait(0.6),
         _prop_to(BADGE, BADGE_HELD, 1.1),
-        wait(1.6),
+        wait(1.4),
         # 拉回遠景：兩個人和地上的紅光，天窗的雨一直下
         cam(**SHOT_OPEN, t=4.5), wait(4.8),
         fade(1.0, 2.5),

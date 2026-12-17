@@ -2251,10 +2251,10 @@
      "do": "scene",
      "id": "ch4_rail_handoff",
      "pos": [
-      300,
-      296.8
+      290,
+      288.3
      ],
-     "zoom": 0.9,
+     "zoom": 0.78,
      "fade": 0.0
     },
     {
@@ -2293,15 +2293,15 @@
     {
      "do": "camera",
      "pos": [
-      330,
-      302.3
+      290,
+      312
      ],
-     "zoom": 1.0,
-     "time": 3.6
+     "zoom": 1.15,
+     "time": 7.0
     },
     {
      "do": "wait",
-     "time": 3.8
+     "time": 7.4
     },
     {
      "do": "actor",
@@ -2316,6 +2316,15 @@
      "weapon": "",
      "layer": 2,
      "hands_still": true
+    },
+    {
+     "do": "camera",
+     "pos": [
+      330,
+      302.3
+     ],
+     "zoom": 1.0,
+     "time": 0.0
     },
     {
      "do": "move",
@@ -2347,13 +2356,22 @@
     },
     {
      "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "gesture",
+     "id": "egret",
+     "name": "look_up_slow"
+    },
+    {
+     "do": "wait",
      "time": 1.0
     },
     {
      "do": "camera",
      "pos": [
       340,
-      310.6
+      312
      ],
      "zoom": 1.2,
      "time": 2.2
@@ -2432,7 +2450,26 @@
     },
     {
      "do": "wait",
-     "time": 1.6
+     "time": 1.2
+    },
+    {
+     "do": "camera",
+     "pos": [
+      340,
+      312
+     ],
+     "zoom": 1.2,
+     "time": 0.0
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "count",
+     "time": 0.25
+    },
+    {
+     "do": "wait",
+     "time": 0.6
     },
     {
      "do": "say",
@@ -2440,6 +2477,20 @@
      "text": "這是第兩百一十……",
      "ja": "これで二百十……",
      "en": "That makes two hundred and…"
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "reading",
+     "time": 0.25
+    },
+    {
+     "do": "wait",
+     "time": 0.3
     },
     {
      "do": "prop_visible",
@@ -2465,8 +2516,17 @@
      "en": "Revival cannot be performed."
     },
     {
+     "do": "camera",
+     "pos": [
+      305,
+      325
+     ],
+     "zoom": 1.8,
+     "time": 2.4
+    },
+    {
      "do": "wait",
-     "time": 1.8
+     "time": 4.6
     },
     {
      "do": "reach",
@@ -2530,7 +2590,7 @@
     },
     {
      "do": "wait",
-     "time": 2.6
+     "time": 2.2
     },
     {
      "do": "reach",
@@ -2556,22 +2616,56 @@
      "do": "prop_move",
      "id": "rail_terminal",
      "to": [
-      331.0,
-      323.86
+      312.0,
+      341.88
      ],
      "time": 0.0,
      "wait": false
     },
     {
      "do": "prop_move",
-     "id": "rail_terminal_denied",
+     "id": "rail_terminal_dropped",
      "to": [
-      331.0,
-      323.86
+      297.84,
+      307.21
+     ],
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "rail_terminal_dropped",
+     "visible": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "rail_terminal_denied",
+     "visible": false
+    },
+    {
+     "do": "camera",
+     "pos": [
+      315,
+      330
+     ],
+     "zoom": 2.2,
+     "time": 0.0
+    },
+    {
+     "do": "prop_move",
+     "id": "rail_terminal_dropped",
+     "to": [
+      312.0,
+      341.88
      ],
      "time": 0.3,
      "wait": true,
-     "angle": -0.22
+     "angle": -1.45
+    },
+    {
+     "do": "sfx",
+     "id": "land_metal",
+     "volume": -8
     },
     {
      "do": "reach",
@@ -2584,6 +2678,40 @@
     {
      "do": "wait",
      "time": 1.4
+    },
+    {
+     "do": "camera",
+     "pos": [
+      340,
+      312
+     ],
+     "zoom": 1.2,
+     "time": 1.6
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      318.0,
+      320.0
+     ],
+     "time": 1.0,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 1.2
+    },
+    {
+     "do": "gesture",
+     "id": "egret",
+     "name": "look_up_slow"
+    },
+    {
+     "do": "wait",
+     "time": 1.0
     },
     {
      "do": "reach",
@@ -2621,6 +2749,15 @@
      "time": 0.3
     },
     {
+     "do": "camera",
+     "pos": [
+      300,
+      328
+     ],
+     "zoom": 2.0,
+     "time": 1.4
+    },
+    {
      "do": "prop_move",
      "id": "office_badge",
      "to": [
@@ -2643,7 +2780,7 @@
     },
     {
      "do": "wait",
-     "time": 1.2
+     "time": 1.0
     },
     {
      "do": "reach",
@@ -2687,7 +2824,7 @@
     },
     {
      "do": "wait",
-     "time": 1.6
+     "time": 1.4
     },
     {
      "do": "camera",
