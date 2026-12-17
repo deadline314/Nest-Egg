@@ -710,6 +710,7 @@ func _spawn_static_entities() -> void:
 				lamp.use_fixture(placed_spec["id"], _lamp_supports(lamp, _scenery_walls))
 				lamp.dead = false
 				lamp.lit_flag = placed_spec["flag"]
+				lamp.emergency = placed_spec["emergency"]
 				lamp.wall_shadow = placed_spec["wall_shadow"]
 		else:
 			lamp.color = [Palette.CYAN, Palette.MAGENTA, Palette.NEON_YELLOW][i % 3]
@@ -726,6 +727,7 @@ func _spawn_static_entities() -> void:
 				lamp.glow_scale = float(free_spec["glow"])
 				lamp.use_fixture(free_spec["id"], supports)
 				lamp.lit_flag = free_spec["flag"]
+				lamp.emergency = free_spec["emergency"]
 				lamp.wall_shadow = free_spec["wall_shadow"]
 			else:
 				lamp.use_fixture(LampFixtures.pick(PackedStringArray(), supports, i, 0), supports)
@@ -2299,7 +2301,7 @@ func _lamp_fixture_overrides() -> Dictionary:
 	for key: Variant in raw:
 		var parts := str(key).split(",")
 		var spec: Variant = raw[key]
-		var entry := {"id": StringName(str(spec)), "glow": 1.0, "energy": 1.0, "radius": 1.0, "color": null, "flag": &"", "wall_shadow": true}
+		var entry := {"id": StringName(str(spec)), "glow": 1.0, "energy": 1.0, "radius": 1.0, "color": null, "flag": &"", "wall_shadow": true, "emergency": false}
 		if typeof(spec) == TYPE_DICTIONARY:
 			entry["id"] = StringName(str((spec as Dictionary).get("fixture", "")))
 			for field: String in ["glow", "energy", "radius"]:
@@ -2308,6 +2310,7 @@ func _lamp_fixture_overrides() -> Dictionary:
 			# 燈色（"#rrggbb"）：只用在不在任何光影區段裡的燈（區段裡的燈照區段的燈色）。
 			entry["flag"] = StringName(str((spec as Dictionary).get("flag", "")))
 			entry["wall_shadow"] = (spec as Dictionary).get("wall_shadow", true) != false
+			entry["emergency"] = (spec as Dictionary).get("emergency", false) == true
 			var hex := str((spec as Dictionary).get("color", ""))
 			if not hex.is_empty():
 				if Color.html_is_valid(hex):

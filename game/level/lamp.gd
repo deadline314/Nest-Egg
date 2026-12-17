@@ -95,6 +95,8 @@ var _glow: Sprite2D
 var _power_threshold := randf_range(0.1, 0.95)
 ## 劇情旗標（NE-462）：有寫時，這個旗標成立前燈是熄的，成立的那一刻亮起來（例如打電話時亭子裡的燈）。
 var lit_flag: StringName = &""
+## 緊急照明（NE-563）：電池式，所在位置有電時不亮、斷電才亮，不跟著光影設定的燈光比例走。
+var emergency := false
 ## 這盞燈投不投牆上的影子（WallShadows）；地圖的 lamp_fixtures 可以逐盞關掉。
 var wall_shadow := true
 var _gate := 1.0
@@ -416,6 +418,8 @@ func light_at(point: Vector2) -> float:
 func _process(delta: float) -> void:
 	_time += delta
 	var gate := LightKit.power_gate(LightKit.lamp_power, _power_threshold)
+	if emergency:
+		gate = 0.0 if PowerGrid.is_powered(self) else 1.0
 	if lit_flag != &"" and not GameState.has_flag(lit_flag):
 		gate = 0.0
 	if not is_equal_approx(gate, _gate):

@@ -1846,6 +1846,12 @@ func _test_mezz_storeroom() -> void:
 	var door := parts["door"] as Gate
 	await physics_frames(30)
 	check(not door.is_open, "with power the storeroom door is locked")
+	var emergency: Lamp
+	for node in level.find_children("*", "Lamp", true, false):
+		if (node as Lamp).emergency:
+			emergency = node
+	check(emergency != null and emergency.light_at(emergency.global_position) == 0.0,
+			"the storeroom's battery emergency light stays dark while the power is on")
 	var hurtbox: Hurtbox
 	for child in breaker.get_children():
 		if child is Hurtbox:
@@ -1861,6 +1867,11 @@ func _test_mezz_storeroom() -> void:
 	check(breaker.active and door.is_open and is_equal_approx(lift.global_position.y, held) and is_instance_valid(breaker),
 			"shooting the breaker cuts the power: the door opens and the lift holds still (%.1f -> %.1f)" % [held, lift.global_position.y])
 	check(not room.is_solved, "cutting the power alone does not solve the room")
+	check(emergency != null and emergency.light_at(emergency.global_position) > 0.0,
+			"cutting the power turns the storeroom's emergency light on")
+	var shadows := door.find_children("*", "LightOccluder2D", false, false)
+	check(shadows.size() == 1 and not (shadows[0] as LightOccluder2D).visible,
+			"the open door casts no shadow, so the emergency light reaches the shaft through the doorway")
 	# 復電時有人站在門口：門不關、人不會卡進門板；人離開門口才關上。
 	var player := level.player
 	player.global_position = door.global_position + Vector2(0, -1)
