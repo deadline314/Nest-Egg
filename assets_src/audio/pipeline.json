@@ -3920,6 +3920,22 @@
      "fade_out_ms": 60.0
     }
    ]
+  },
+  "prop_loop_drone": {
+   "category": "ambience",
+   "volume_db": 0.0,
+   "note": "BG-135 飛行無人機的懸停聲（data/audio/prop_loops.json 的 enemies）：通風迴圈去低頻、加速成小旋翼聲",
+   "variants": [
+    {
+     "pack": "oga_airvent-loop",
+     "file": "airvent-large-loop.wav",
+     "max_len": 7.4,
+     "highpass": 900,
+     "rate": 1.5,
+     "target_db": -30.0,
+     "loop_curve": "power"
+    }
+   ]
   }
  },
  "music": {

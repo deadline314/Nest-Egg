@@ -187,6 +187,7 @@ SFX = [
     ("prop_loop_vent", "ENV", "部件迴圈：通風扇", "走近通風扇、通風口", "AMB", ["MEC"], {"kw": ["vent", "fan", "air"], "dur": [2.0, 30.0]}),
     ("prop_loop_ac", "ENV", "部件迴圈：冷氣外機", "走近冷氣外機", "AMB", ["MEC"], {"kw": ["motor", "fan", "hum"], "dur": [0.5, 30.0]}),
     ("prop_loop_neon", "ENV", "部件迴圈：霓虹電流聲", "走近霓虹招牌、燈管", "ELC", ["AMB"], {"kw": ["buzz", "electric", "hum", "neon"], "dur": [0.5, 30.0]}),
+    ("prop_loop_drone", "ENV", "無人機懸停聲", "飛行無人機飛著時的小旋翼聲，走近才聽得到", "ELC", ["AMB"], {"kw": ["drone", "rotor", "whir", "hover", "fan"], "dur": [0.5, 30.0]}),
     # ---- 介面 UIS
     ("ui_move", "UIS", "介面：游標移動", "選單、卡片、清單的游標移動（介面事件 focus）；最常響、最輕", "UIS", [], {"hint": ["ui_menu_move"], "dur": [0.0, 1.0]}),
     ("ui_confirm", "UIS", "介面：確認", "按下按鈕、確認選擇（介面事件 confirm）", "UIS", [], {"hint": ["ui_confirm"], "dur": [0.0, 1.5]}),

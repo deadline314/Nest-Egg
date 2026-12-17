@@ -1,5 +1,5 @@
 {
- "_說明": "會動的場景部件的定點迴圈（BG-131）。kinds：聲音種類 → 音效庫的迴圈 id 與貼著部件時的音量（比腳步小，走近才注意到）。部件用哪一種：props（部件 id 完全相同，值為 none 表示不發聲）優先，其次 keywords（依序比對 id 裡以底線分開的名稱片段），再其次 features（部件本身的動態：flow＝流水、drip＝滴水）；都沒有就不發聲。食物的熱氣不算蒸氣。range：離鏡頭中心多遠以內聽得到（像素）；max_voices：同時發聲的種類上限；同一種聲音只佔一個聲道，跟著最近的那一個部件。區域的環境底聲已經在播同一個聲音時略過，過場限制環境音時全部靜音。",
+ "_說明": "會動的場景部件的定點迴圈（BG-131）。kinds：聲音種類 → 音效庫的迴圈 id 與貼著部件時的音量（比腳步小，走近才注意到）。部件用哪一種：props（部件 id 完全相同，值為 none 表示不發聲）優先，其次 keywords（依序比對 id 裡以底線分開的名稱片段），再其次 features（部件本身的動態：flow＝流水、drip＝滴水）；都沒有就不發聲。食物的熱氣不算蒸氣。range：離鏡頭中心多遠以內聽得到（像素）；max_voices：同時發聲的種類上限；同一種聲音只佔一個聲道，跟著最近的那一個部件。區域的環境底聲已經在播同一個聲音時略過，過場限制環境音時全部靜音。 enemies：敵人 id → 種類（BG-135 飛行無人機的懸停聲，擊落時停止）。",
  "range": 230.0,
  "max_voices": 3,
  "slew": 2.5,
@@ -31,6 +31,10 @@
   "lift": {
    "sound": "prop_loop_ac",
    "volume_db": -14.0
+  },
+  "drone": {
+   "sound": "prop_loop_drone",
+   "volume_db": -14.5
   }
  },
  "keywords": [
@@ -118,5 +122,10 @@
  "props": {
   "neon_sign": "neon",
   "rain_collecting_barrel": "none"
+ },
+ "enemies": {
+  "drone": "drone",
+  "repair_drone": "drone",
+  "searchlight_drone": "drone"
  }
 }

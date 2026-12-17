@@ -56,6 +56,13 @@ static func kind_for(id: StringName, features: PackedStringArray = PackedStringA
 	return result
 
 
+## 敵人的迴圈種類（例如飛行無人機的懸停聲；&"" 表示沒有）：data 的 enemies 依敵人 id 指定。
+static func enemy_kind(enemy_id: StringName) -> StringName:
+	var d := data()
+	var kind := str((d.get("enemies", {}) as Dictionary).get(String(enemy_id), ""))
+	return StringName(kind) if (d.get("kinds", {}) as Dictionary).has(kind) else &""
+
+
 ## 資料檢查：每一種的聲音都在音效庫裡，關鍵字與動態都指到存在的種類。
 static func validate(has_sound: Callable) -> PackedStringArray:
 	var errors := PackedStringArray()
@@ -67,7 +74,7 @@ static func validate(has_sound: Callable) -> PackedStringArray:
 	for pair: Variant in d.get("keywords", []):
 		if typeof(pair) != TYPE_ARRAY or pair.size() != 2 or not kinds.has(str(pair[1])):
 			errors.append("%s 的關鍵字 %s 沒有對到存在的種類" % [PATH, pair])
-	for source: Dictionary in [d.get("features", {}), d.get("props", {})]:
+	for source: Dictionary in [d.get("features", {}), d.get("props", {}), d.get("enemies", {})]:
 		for key: String in source.keys():
 			if str(source[key]) != String(NONE) and not kinds.has(str(source[key])):
 				errors.append("%s 的「%s」對到不存在的種類「%s」" % [PATH, key, source[key]])

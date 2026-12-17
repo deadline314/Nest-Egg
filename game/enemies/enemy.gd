@@ -167,6 +167,8 @@ func _ready() -> void:
 		add_child(enabler)
 	_setup_states()
 	vfx = EnemyVfx.load_for(String(data.id))
+	# BG-135：飛行無人機的懸停聲（哪種敵人用哪一種迴圈寫在 data/audio/prop_loops.json 的 enemies）。
+	Ambience.prop_loops.add(self, PropLoops.enemy_kind(data.id), Vector2(0.0, -data.body_size.y * 0.5))
 	if fsm.current == &"":
 		push_warning("[Enemy] %s 沒有啟動狀態機。" % data.id)
 
@@ -931,6 +933,7 @@ func _on_died(info: DamageInfo) -> void:
 		Fx.burst(center, Palette.CYAN, 24, 240.0, 0.5)
 	Feel.play(&"enemy_kill", {"targets": [self, info.attacker_feedback_target() if info != null else null]})
 	CharacterSounds.play(data.id, &"death")
+	Ambience.prop_loops.remove(self, PropLoops.enemy_kind(data.id))
 	if by_player:
 		_note_kill()
 		EventBus.enemy_killed.emit(data.id, by_finisher)

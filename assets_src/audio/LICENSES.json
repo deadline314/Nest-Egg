@@ -1991,6 +1991,7 @@
    "airvent-large-loop.wav"
   ],
   "outputs": [
+   "res://audio/sfx/prop_loop_drone_01.ogg",
    "res://audio/sfx/prop_loop_steam_01.ogg",
    "res://audio/sfx/prop_loop_vent_01.ogg"
   ]
