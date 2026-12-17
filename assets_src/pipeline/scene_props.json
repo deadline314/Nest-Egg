@@ -6,7 +6,8 @@
   "dark_text": "Anime cel-shaded game prop in the style of Studio Trigger's Cyberpunk Edgerunners: flat colour areas, bold clean dark outlines, hard-edged two-tone cel shading with a bright cool-white rim light on the lit edges, natural local colours (rust brown, steel grey, faded red, teal, warm yellow) kept clearly lighter than a dark navy night background, small neon cyan and magenta accents, straight-on orthographic side elevation with no perspective, one single object centered, no ground, no cast shadow, any writing exactly as specified in the description.",
   "day": "Anime cel-shaded game prop in the style of Studio Trigger's Cyberpunk Edgerunners, painted for a bright sunlit daytime scene: flat colour areas, bold clean dark outlines, hard-edged two-tone cel shading with a soft warm gold rim light on the lit edges, bright clean light colours (white, cream, pale grey, soft gold, sky blue, fresh green), straight-on orthographic side elevation with no perspective, one single object centered, no ground, no cast shadow, no text.",
   "day_text": "Anime cel-shaded game prop in the style of Studio Trigger's Cyberpunk Edgerunners, painted for a bright sunlit daytime scene: flat colour areas, bold clean dark outlines, hard-edged two-tone cel shading with a soft warm gold rim light on the lit edges, bright clean light colours (white, cream, pale grey, soft gold, sky blue, fresh green), straight-on orthographic side elevation with no perspective, one single object centered, no ground, no cast shadow, any writing exactly as specified in the description.",
-  "indoor": "Anime cel-shaded game prop in the style of Studio Trigger's Cyberpunk Edgerunners: flat colour areas, bold clean dark outlines, hard-edged two-tone cel shading with a bright cool-white rim light on the lit edges, natural local colours kept bright and clearly readable against a dim room, straight-on orthographic side elevation with no perspective, one single object centered, no ground, no cast shadow, no text."
+  "indoor": "Anime cel-shaded game prop in the style of Studio Trigger's Cyberpunk Edgerunners: flat colour areas, bold clean dark outlines, hard-edged two-tone cel shading with a bright cool-white rim light on the lit edges, natural local colours kept bright and clearly readable against a dim room, straight-on orthographic side elevation with no perspective, one single object centered, no ground, no cast shadow, no text.",
+  "day_painted": "Soft painted anime background art like a bright slice-of-life film, matching a sunlit modern showroom: clean thin outlines, gentle painted gradients and soft shading, warm daylight from the upper left, light natural colours (warm white, cream, pale oak, soft grey, brass), straight-on orthographic front elevation with no perspective, one single object centered, no floor, no shadow on the floor, any writing exactly as specified in the description."
  },
  "defaults": {
   "texture_scale": 6,
@@ -1361,11 +1362,11 @@
   {
    "id": "clearwater__reception_desk",
    "scene": "clearwater",
-   "seed": 8527,
+   "seed": 8528,
    "fit": "meters",
-   "style": "day_text",
+   "style": "day_painted",
    "texture_scale": 8,
-   "prompt": "A white reception desk seen from the front with a rounded front panel and a pale wood top, a small brass nameplate with the Chinese characters 林, a vase with three white flowers, a thin tablet screen, a neat fan of glossy brochures, a small bell, a tiny stack of pastel cards, proportions about two wide to one tall.",
+   "prompt": "The same reception desk with the same size, outline and objects in the same places, repainted as a real showroom reception counter: a thick pale oak countertop slab with a visible rounded front edge and fine straight wood grain, the front panel in warm white lacquer divided by thin vertical pale oak strips into three panels, a small brushed silver logo of a single wave line centered on the middle panel, a recessed dark grey kick plate along the bottom, soft shading that darkens gently toward the bottom; on the countertop the white vase with three white flowers, the books, the thin tablet screen, the small brass nameplate with the Chinese character 林, the small brass bell and the stack of pastel cards, each object resting on the wood with its own small soft shadow on the countertop.",
    "anchor": {
     "size": [
      69.0,
@@ -1376,7 +1377,14 @@
    "new": {
     "display_name": "林小姐的接待桌",
     "category": "scene"
-   }
+   },
+   "refs": [
+    "art/environment/scene_props/clearwater/clearwater__reception_desk.png"
+   ],
+   "gen": [
+    896,
+    768
+   ]
   },
   {
    "id": "clearwater__window_chair",
