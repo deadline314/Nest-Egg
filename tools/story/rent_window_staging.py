@@ -13,7 +13,7 @@ FLOOR = 340.0
 ACTOR_SCALE = 2.4
 # BG-115：窗口畫在白天雨景的市集裡（market_rent_window，1536×864）。縮放讓右邊的門約 1.1 倍身高、
 # 櫃台約 0.6 倍身高（一公尺）；街上的人踩在人行道中間（原畫 y=706）。
-PAINTING = "res://art/environment/scenes/market_rent_window.webp"
+PAINTING = "res://art/environment/scenes/market_rent_window_set.webp"  # BG-115 複審：偏藍綠、補了燈籠（build_market_day_details.py）
 PAINT_SCALE = 0.65
 PAINT_POS = [-40.0, FLOOR - 706 * PAINT_SCALE]
 FRONT_RECT = (556, 440, 934, 700)  # 與 tools/assets/build_rent_window_painted.py 相同

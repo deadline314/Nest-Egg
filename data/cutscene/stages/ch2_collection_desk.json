@@ -16,7 +16,7 @@
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scenes/market_day_rain.webp",
+   "path": "res://art/environment/scenes/market_day_rain_set.webp",
    "pos": [
     -64,
     -36.0
@@ -92,9 +92,35 @@
   {
    "kind": "rain",
    "depth": "front",
-   "opacity": 0.32,
-   "color": "#5d6a7a",
-   "rain": 0.45
+   "opacity": 0.45,
+   "color": "#b9c4cc",
+   "rain": 0.55,
+   "shelters": [
+    {
+     "x": [
+      -64.0,
+      148.5
+     ],
+     "top": 186.5,
+     "drip": "edge"
+    },
+    {
+     "x": [
+      407.5,
+      548.5
+     ],
+     "top": 191.5,
+     "drip": "edge"
+    },
+    {
+     "x": [
+      553.5,
+      704.0
+     ],
+     "top": 191.5,
+     "drip": "edge"
+    }
+   ]
   }
  ],
  "floors": [
