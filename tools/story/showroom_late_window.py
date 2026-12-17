@@ -1,7 +1,7 @@
 """C16 晚窗：凜把座椅從西曬的光帶移到內側。"""
 from __future__ import annotations
 
-from build_ch1_story import actor, face, move, stage, wait
+from build_ch1_story import actor, contact_shadow, face, move, stage, wait
 
 STAGE = "ch3_late_window"
 FLOOR = 305
@@ -38,6 +38,28 @@ def _furniture(ident: str, kind: str, pos: list, scale: float, bounds: tuple[int
                                                    (right - left) * scale, (bottom - top) * scale)])
 
 
+# 椅腳與邊桌落地處的接觸陰影（BG-119）。椅子被拖走時原位的陰影關掉、拖到的位置另一組打開
+FLOOR_SHADE = "#2a1d1450"
+LEG_SHADE = "#21160fc0"
+CHAIR_LEGS_X = (351.5, 397.2)   # 椅子在原位時兩隻腳的 x（量自貼圖底緣）
+TABLE_BASE = (303.85, 11.0)     # 邊桌圓座的中心與半寬
+
+
+def _chair_shadows(prefix: str, shift: float, visible: bool) -> list[dict]:
+    y = FLOOR - 0.3
+    legs = [x + shift for x in CHAIR_LEGS_X]
+    return [contact_shadow(f"{prefix}_floor", sum(legs) / 2, y, 27.0, 1.8, FLOOR_SHADE, visible),
+            *(contact_shadow(f"{prefix}_leg{i}", x, y, 3.4, 0.9, LEG_SHADE, visible) for i, x in enumerate(legs))]
+
+
+REST_SHADOWS = _chair_shadows("late_window_chair_shadow", 0.0, True)
+SHADE_SHADOWS = _chair_shadows("late_window_chair_shadow_pulled", CHAIR_PULL, False)
+
+
+def _show(shadows: list[dict], visible: bool) -> list[dict]:
+    return [dict(do="prop_visible", id=s["id"], visible=visible) for s in shadows]
+
+
 def definition() -> dict:
     return {
         "camera": {"pos": list(SHOT[:2]), "zoom": SHOT[2]},
@@ -51,6 +73,10 @@ def definition() -> dict:
             # 白牆稍微壓一點；白頭髮靠演員的環境光比牆暗一階分開（NE-251，見 stage_lighting.json）
             dict(kind="sprite", path=ROOM, source_width=1536, pos=ROOM_POS, scale=ROOM_SCALE,
                  filter="linear", glow=False, modulate="#d6d0c8"),
+            contact_shadow(None, TABLE_BASE[0], FLOOR - 0.3, TABLE_BASE[1] + 4.0, 1.8, FLOOR_SHADE, True),
+            contact_shadow(None, TABLE_BASE[0], FLOOR - 0.3, TABLE_BASE[1], 1.0, LEG_SHADE, True),
+            *REST_SHADOWS,
+            *SHADE_SHADOWS,
             dict(kind="sprite", path=ART + CHAIR_SOURCE, source_width=CHAIR_WIDTH,
                  region=TABLE_REGION, pos=TABLE_POS, scale=CHAIR_SCALE, filter="linear", glow=False,
                  modulate="#d2c1a5", furniture_ref="late_window_side_table"),
@@ -75,7 +101,9 @@ def move_chair() -> list[dict]:
              contact=[96.5, 37.5], angle=2.25, time=0.35, wait=True),
         dict(move("rin", RIN_FINISH_X, FLOOR, t=PULL_TIME, wait_for=False), wait=False),
         face("rin", -1),
+        *_show(REST_SHADOWS, False),   # 拖動時椅腳離地一點，原位陰影先收掉
         dict(do="prop_move", id=CHAIR, to=CHAIR_SHADE, time=PULL_TIME, wait=True),
+        *_show(SHADE_SHADOWS, True),
         dict(do="sfx", id="mat_wood", volume=-18.0, jitter=0.0),
         wait(0.16),
         dict(do="reach", id="rin", hand="front", release=True, time=0.28, wait=True),

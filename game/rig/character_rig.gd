@@ -614,6 +614,8 @@ func _apply_stage_glow() -> void:
 				_glow_bases.append((node as CanvasItem).self_modulate)
 	# 暗的舞台收得更多（熄燈的帳房環境光亮度約 0.2 → 0.52；一般室內約 0.4 → 0.83）：視線留在受光的臉與手上，不被鞋底的洋紅搶走。
 	var k := stage_glow_scale * clampf(0.2 + 1.6 * _local_ambient_luma, 0.45, 1.0)
+	# 白天的舞台也收：加法的發光疊在受光的飾條上會爆成純色（晴岸大廳 BG-119）；環境光 0.4 以下不變。
+	k *= clampf(1.0 - 2.5 * (_local_ambient_luma - 0.4), 0.35, 1.0)
 	for i in _glow_items.size():
 		if is_instance_valid(_glow_items[i]):
 			var base := _glow_bases[i]

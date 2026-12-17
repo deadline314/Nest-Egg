@@ -5354,6 +5354,21 @@
      "dir": -1
     },
     {
+     "do": "prop_visible",
+     "id": "late_window_chair_shadow_floor",
+     "visible": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "late_window_chair_shadow_leg0",
+     "visible": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "late_window_chair_shadow_leg1",
+     "visible": false
+    },
+    {
      "do": "prop_move",
      "id": "late_window_chair",
      "to": [
@@ -5362,6 +5377,21 @@
      ],
      "time": 1.1,
      "wait": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "late_window_chair_shadow_pulled_floor",
+     "visible": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "late_window_chair_shadow_pulled_leg0",
+     "visible": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "late_window_chair_shadow_pulled_leg1",
+     "visible": true
     },
     {
      "do": "sfx",
