@@ -31,7 +31,7 @@ func run() -> void:
 		await finish()
 		return
 	var auto_skip := Story.auto_skip
-	Story._scenes[LAMP_SCENE] = {"mode": "bubbles", "bark": true, "lines": [{"speaker": "lamp", "text": "鍊子斷了，牠要衝過來了！"}]}
+	Story._scenes[LAMP_SCENE] = {"mode": "bubbles", "bark": true, "lines": [{"speaker": "lamp", "text": "鍊子斷了，牠要衝過來了。"}]}
 	Story._scenes[RIN_SCENE] = {"mode": "bubbles", "bark": true, "lines": [{"speaker": "rin", "text": "撞到了，就是現在。"}]}
 	_dog.pattern.phases[2]["enter_scene"] = StringName(LAMP_SCENE)
 	var crash_scene := _dog.pattern.crash_scene

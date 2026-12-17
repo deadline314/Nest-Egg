@@ -26,13 +26,22 @@ MAX_ZH = 20  # 中文超過這個字數要有理由（目標 14）
 CJK = re.compile(r"[㐀-鿿]")
 COUNTED = re.compile(r"[㐀-鿿぀-ヿA-Za-z0-9]")
 SEMICOLON = re.compile(r"[；;]")
-OUTCOME = re.compile(r"即可|就能|便能|就可以|就會|就[^，。、；]{0,10}了")
+OUTCOME = re.compile(r"即可|就能|便能|就可以|就會|才能|才會|就[^，。、；]{0,10}了")
+# 故事線提示掃描（ST-66）的句型，併進同一個檢查：
+STEPS = re.compile(r"先[^。；！？]{1,24}再")  # 「先……再……」一句兩個動作
+EXCLAIM = re.compile(r"[！!—]")  # 驚嘆號、破折號
+LABEL = re.compile(r"[：＝]")  # 「油桶：……」像標籤或條目
+LIST3 = re.compile(r"[^，。；：、]+、[^，。；：、]+、")  # 一個子句串三項以上
+ASIDE = re.compile(r"[（(]")  # 括號補說明
+# 標籤、清單、括號只管提示類：介面的「典當：%s」「改裝（¥%d）」「音量、按鍵、顯示」是數值標籤與選單，本來就該這樣寫。
+HINT_CATEGORIES = {"interaction", "tutorial", "defeat_hint", "quest_step", "quest_reward"}
+RULES = ["semicolon", "too_long", "multi_sentence", "outcome", "key_in_sentence", "two_steps", "exclaim", "label", "aside"]
 KEY_NAME = re.compile(r"(?<![A-Za-z])(Enter|Esc|Escape|Tab|Space|Shift|Ctrl|PgUp|PgDn|PageUp|PageDown|LB|RB|LT|RT)(?![A-Za-z])"
                       r"|空白鍵|左鍵|右鍵|滑鼠|方向鍵|[A-Z]\s?鍵|按\s?[A-Z](?![A-Za-z])|\{[a-z_]+\}")
 SENTENCE_END = re.compile(r"[。！？!?]")
 
 EQUIPMENT_DIRS = ["weapons", "upgrades", "arm_shield", "consumables", "abilities", "throwables", "melee"]
-INTERACTION_DIRS = ["levels", "props", "npcs", "shops", "puzzles", "weapon_grants", "throwables", "navigation"]
+INTERACTION_DIRS = ["levels", "props", "npcs", "shops", "puzzles", "weapon_grants", "throwables"]  # navigation 是關卡資料的產生副本，不重複算
 TRES_FIELDS = {"description": "localized_descriptions", "prompt": "localized_prompts", "hint": "localized_hints",
                "locked_text": "localized_locked_text", "goal": "localized_goals", "skip_note": "skip_note_i18n",
                "latch_blocked_text": "localized_latch_blocked_text", "start_text": "localized_start_text",
@@ -67,17 +76,21 @@ def _tres(dirs: list[str], category: str, fields: list[str]) -> list[dict]:
                 continue
             seen.add(path)
             text = path.read_text(encoding="utf-8")
-            for field in fields:
-                found = re.search(r'^%s = "((?:[^"\\]|\\.)*)"' % field, text, re.M)
-                if not found or not CJK.search(found.group(1)):
-                    continue
-                # 翻譯可能寫成一行，也可能一種語言一行（到「})」為止）；欄位名稱也有 prompt_translations 這種寫法。
-                names = "|".join([TRES_FIELDS[field], field + "_translations"])
-                localized = re.search(r"^(?:%s) = Dictionary.*?\}\)$" % names, text, re.M | re.S)
-                langs = dict(LOCALIZED.findall(localized.group(0))) if localized else {}
-                rel = path.relative_to(ROOT).as_posix()
-                entries.append(_entry(category, rel, field, _unescape(found.group(1)),
-                                      _unescape(langs.get("ja", "")), _unescape(langs.get("en", ""))))
+            rel = path.relative_to(ROOT).as_posix()
+            # 一個檔可能有好幾段資源（例如每個出入口各一段），每段都有自己的欄位與翻譯：逐段讀。
+            sections = re.split(r"^\[(?:sub_)?resource\b.*$", text, flags=re.M)
+            for index, section in enumerate(sections):
+                for field in fields:
+                    found = re.search(r'^%s = "((?:[^"\\]|\\.)*)"' % field, section, re.M)
+                    if not found or not CJK.search(found.group(1)):
+                        continue
+                    # 翻譯可能寫成一行，也可能一種語言一行（到「})」為止）；欄位名稱也有 prompt_translations 這種寫法。
+                    names = "|".join([TRES_FIELDS[field], field + "_translations"])
+                    localized = re.search(r"^(?:%s) = Dictionary.*?\}\)$" % names, section, re.M | re.S)
+                    langs = dict(LOCALIZED.findall(localized.group(0))) if localized else {}
+                    key = field if index == len(sections) - 1 else "%s#%d" % (field, index)
+                    entries.append(_entry(category, rel, key, _unescape(found.group(1)),
+                                          _unescape(langs.get("ja", "")), _unescape(langs.get("en", ""))))
     return entries
 
 
@@ -189,8 +202,18 @@ def problems(entry: dict) -> list[str]:
         found.append("multi_sentence")
     if OUTCOME.search(zh):
         found.append("outcome")
-    if not _is_key_row(zh) and KEY_NAME.search(zh):
+    key_row = _is_key_row(zh)
+    if not key_row and KEY_NAME.search(zh):
         found.append("key_in_sentence")
+    if STEPS.search(zh):
+        found.append("two_steps")
+    if EXCLAIM.search(zh):
+        found.append("exclaim")
+    if entry["category"] in HINT_CATEGORIES and not key_row:
+        if LABEL.search(zh):
+            found.append("label")
+        if LIST3.search(zh) or ASIDE.search(zh):
+            found.append("aside")
     return found
 
 
@@ -247,10 +270,10 @@ def main() -> int:
     total = Counter(e["category"] for e in entries)
     bad = Counter(e["category"] for e in entries if e["problems"])
     rules = Counter((e["category"], p) for e in entries for p in e["problems"])
-    print("類別\t總數\t違規\t" + "\t".join(["semicolon", "too_long", "multi_sentence", "outcome", "key_in_sentence"]))
+    print("類別\t總數\t違規\t" + "\t".join(RULES))
     for category in sorted(total):
         print("%s\t%d\t%d\t%s" % (category, total[category], bad[category],
-                                  "\t".join(str(rules[(category, r)]) for r in ["semicolon", "too_long", "multi_sentence", "outcome", "key_in_sentence"])))
+                                  "\t".join(str(rules[(category, r)]) for r in RULES)))
     print("合計\t%d\t%d" % (sum(total.values()), sum(bad.values())))
     if args.list:
         for e in entries:

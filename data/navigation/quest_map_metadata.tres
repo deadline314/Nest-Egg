@@ -80,10 +80,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 復元館に入る"
 })
 requires_flag = &"ch1_handoff_done"
-locked_text = "先到藍燈櫃把盤交了，回執跟摘要都拿好，再進店。"
+locked_text = "先到藍燈櫃交盤，拿好回執跟摘要。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Drop the disk in the blue locker and take the receipt and summary before going inside.",
-"ja": "先に青いロッカーへディスクを入れて、控えと要約を受け取ってから店に入ろう。"
+"en": "Drop the disk at the blue locker and take the receipt and summary.",
+"ja": "青いロッカーにディスクを預け、受領証と要約を受け取る。"
 })
 width = 28
 height = 72
@@ -562,10 +562,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 保守通路へ"
 })
 requires_flag = &"ledger_disk_obtained"
-locked_text = "維修通道要等你拿到倉庫的資料盤才會開。"
+locked_text = "先拿到倉庫的資料盤。"
 localized_locked_text = Dictionary[String, String]({
-"en": "The service passage opens once you have the warehouse data disk.",
-"ja": "整備通路は、倉庫のデータディスクを手に入れてから開く。"
+"en": "Get the warehouse data disk first.",
+"ja": "先に倉庫のデータディスクを手に入れる。"
 })
 height = 56
 
@@ -748,7 +748,7 @@ display_name = "遭遇：路障"
 script = ExtResource("14_xqojo")
 id = &"ch1_street_secret_wall"
 look = 3
-hint = "牆上有裂縫：打破它，後面可能有東西"
+hint = "牆上有裂縫，打破看看。"
 size_tiles = Vector2i(1, 3)
 
 [sub_resource type="Resource" id="Resource_arwtu"]
@@ -762,10 +762,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 保守通路へ"
 })
 requires_flag = &"ledger_disk_obtained"
-locked_text = "維修通道要等你拿到倉庫的資料盤才會開。"
+locked_text = "先拿到倉庫的資料盤。"
 localized_locked_text = Dictionary[String, String]({
-"en": "The service passage opens once you have the warehouse data disk.",
-"ja": "整備通路は、倉庫のデータディスクを手に入れてから開く。"
+"en": "Get the warehouse data disk first.",
+"ja": "先に倉庫のデータディスクを手に入れる。"
 })
 height = 56
 
@@ -780,10 +780,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 保守通路へ"
 })
 requires_flag = &"ledger_disk_obtained"
-locked_text = "維修通道要等你拿到倉庫的資料盤才會開。"
+locked_text = "先拿到倉庫的資料盤。"
 localized_locked_text = Dictionary[String, String]({
-"en": "The service passage opens once you have the warehouse data disk.",
-"ja": "整備通路は、倉庫のデータディスクを手に入れてから開く。"
+"en": "Get the warehouse data disk first.",
+"ja": "先に倉庫のデータディスクを手に入れる。"
 })
 height = 56
 
@@ -870,7 +870,7 @@ style = "road"
 script = ExtResource("14_xqojo")
 id = &"ch1_secret_wall"
 look = 3
-hint = "牆上有裂縫：打破它，後面可能有東西"
+hint = "牆上有裂縫，打破看看。"
 size_tiles = Vector2i(1, 3)
 
 [sub_resource type="Resource" id="Resource_8sncd"]
@@ -915,10 +915,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 保守通路へ"
 })
 requires_flag = &"ledger_disk_obtained"
-locked_text = "維修通道要等你拿到倉庫的資料盤才會開。"
+locked_text = "先拿到倉庫的資料盤。"
 localized_locked_text = Dictionary[String, String]({
-"en": "The service passage opens once you have the warehouse data disk.",
-"ja": "整備通路は、倉庫のデータディスクを手に入れてから開く。"
+"en": "Get the warehouse data disk first.",
+"ja": "先に倉庫のデータディスクを手に入れる。"
 })
 height = 56
 
@@ -1026,7 +1026,7 @@ script = ExtResource("16_fvipl")
 id = &"ch1_gate_a"
 kind = 1
 display_name = "閘 A"
-hint = "閘 A：旁邊的開關控制它"
+hint = "開關就在閘門旁邊。"
 
 [sub_resource type="Resource" id="Resource_nehd2"]
 script = ExtResource("4_kb2ry")
@@ -1046,21 +1046,21 @@ script = ExtResource("16_fvipl")
 id = &"ch1_gate_b"
 kind = 1
 display_name = "閘 B"
-hint = "閘 B：開關在高處的平台上"
+hint = "開關在高處的平台上。"
 
 [sub_resource type="Resource" id="Resource_i47w8"]
 script = ExtResource("16_fvipl")
 id = &"ch1_gate_c"
 kind = 1
 display_name = "閘 C"
-hint = "閘 C：開關是坑底的踏板"
+hint = "坑底的踏板打開這道閘。"
 
 [sub_resource type="Resource" id="Resource_8av78"]
 script = ExtResource("16_fvipl")
 id = &"ch1_gate_watchdog"
 kind = 1
 display_name = "隔牆"
-hint = "打倒看門狗，前方的隔牆才會升起。"
+hint = "隔牆由看門狗守著，打倒牠。"
 
 [sub_resource type="Resource" id="Resource_libxf"]
 script = ExtResource("7_04qia")
@@ -1242,7 +1242,7 @@ layout_path = "res://data/levels/ch2_harbor_street_map.json"
 script = ExtResource("14_xqojo")
 id = &"ch1_secret_wall"
 look = 3
-hint = "牆上有裂縫：打破它，後面可能有東西"
+hint = "牆上有裂縫，打破看看。"
 size_tiles = Vector2i(1, 3)
 
 [sub_resource type="Resource" id="Resource_naubm"]
@@ -1434,10 +1434,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 北棟の搬入扉から入る"
 })
 requires_flag = &"ch2_market_reconciled"
-locked_text = "貨門要看核對過的卸貨批號，三張紙在作業桌對完才行。"
+locked_text = "先在作業桌對完三張卸貨單。"
 localized_locked_text = Dictionary[String, String]({
-"en": "The cargo door needs a checked unloading batch number. Match the three papers at the work table first.",
-"ja": "搬入口には照合済みの荷下ろし番号が要る。作業台で三枚の紙を照合してから。"
+"en": "Match the three unloading slips at the work table first.",
+"ja": "先に作業台で3枚の荷下ろし票を照合する。"
 })
 width = 28
 height = 56
@@ -1453,10 +1453,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 雨よけ伝いに公設市場通りの上層へ戻る"
 })
 requires_flag = &"ch2_market_contact_done"
-locked_text = "先去代收處問這筆代收款，問完再來查帳。"
+locked_text = "先去代收處問這筆代收款。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Ask about this collection at the collection desk first, then come back to check the books.",
-"ja": "先に代理徴収所でこの徴収について聞いて、それから帳簿を調べに来よう。"
+"en": "Ask about this collection at the collection desk first.",
+"ja": "先に代理徴収所でこの徴収金のことを聞く。"
 })
 width = 28
 style = "road"
@@ -1626,10 +1626,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 雨よけ裏の搬入口へ"
 })
 requires_flag = &"ch2_market_contact_done"
-locked_text = "先去代收處問這筆代收款，問完再來查帳。"
+locked_text = "先去代收處問這筆代收款。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Ask about this collection at the collection desk first, then come back to check the books.",
-"ja": "先に代理徴収所でこの徴収について聞いて、それから帳簿を調べに来よう。"
+"en": "Ask about this collection at the collection desk first.",
+"ja": "先に代理徴収所でこの徴収金のことを聞く。"
 })
 width = 28
 style = "road"
@@ -1693,10 +1693,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 雨よけ伝いに搬入口の上層へ"
 })
 requires_flag = &"ch2_market_contact_done"
-locked_text = "先去代收處問這筆代收款，問完再來查帳。"
+locked_text = "先去代收處問這筆代收款。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Ask about this collection at the collection desk first, then come back to check the books.",
-"ja": "先に代理徴収所でこの徴収について聞いて、それから帳簿を調べに来よう。"
+"en": "Ask about this collection at the collection desk first.",
+"ja": "先に代理徴収所でこの徴収金のことを聞く。"
 })
 width = 28
 style = "road"
@@ -2093,7 +2093,7 @@ id = &"ch3_zhi"
 script = ExtResource("14_xqojo")
 id = &"ch3_clinic_cracked_partition"
 look = 3
-hint = "牆上有裂縫：打破它，後面可能有東西"
+hint = "牆上有裂縫，打破看看。"
 size_tiles = Vector2i(3, 10)
 
 [sub_resource type="Resource" id="Resource_jgsxu"]
@@ -2348,10 +2348,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 保守用の縦坑を下りてポンプ室へ"
 })
 requires_flag = &"ch3_freight_ready"
-locked_text = "豎井的防水閘和貨梯連動，先把水排掉、讓貨梯接通。"
+locked_text = "先把水排掉，讓貨梯接通。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Drain the water and restore freight lift power to open the shaft.",
-"ja": "排水して貨物リフトの電源を戻すと縦坑が開く。"
+"en": "Drain the water and restore the freight lift first.",
+"ja": "先に排水して貨物リフトをつなぐ。"
 })
 
 [sub_resource type="Resource" id="Resource_fa4dp"]
@@ -2610,10 +2610,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 外はしごでポンプ室の上の橋へ"
 })
 requires_flag = &"ch3_outer_ladder_down"
-locked_text = "外梯還收著，貨梯接通以後才能從這一側放下來。"
+locked_text = "外梯還收著，先接通貨梯。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Restore freight lift power to lower the outside ladder from here.",
-"ja": "貨物リフトの電源を戻せば、ここから外はしごを下ろせる。"
+"en": "The outside ladder is up. Restore the freight lift first.",
+"ja": "外階段は収納中。先に貨物リフトをつなぐ。"
 })
 height = 56
 style = "hidden"
@@ -2725,10 +2725,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 保守用の縦坑を上って中二階へ"
 })
 requires_flag = &"ch3_freight_ready"
-locked_text = "豎井的防水閘和貨梯連動，先把水排掉、讓貨梯接通。"
+locked_text = "先把水排掉，讓貨梯接通。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Drain the water and restore freight lift power to open the shaft.",
-"ja": "排水して貨物リフトの電源を戻すと縦坑が開く。"
+"en": "Drain the water and restore the freight lift first.",
+"ja": "先に排水して貨物リフトをつなぐ。"
 })
 
 [sub_resource type="Resource" id="Resource_f4sx7"]
@@ -2902,10 +2902,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 整備用の足場から荷さばき場へ入る"
 })
 requires_flag = &"ch4_loader_rail_released"
-locked_text = "先從貨門進去，再放開廠內的維修棘輪。"
+locked_text = "維修棘輪在廠內，從貨門進去放開。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Enter by the loading door, then release the maintenance catch inside.",
-"ja": "搬入口から入り、中の整備用留め具を外す。"
+"en": "The maintenance catch is inside. Go in by the loading door to release it.",
+"ja": "整備用留め具は中にある。搬入口から入って外す。"
 })
 width = 32
 height = 68
@@ -3205,7 +3205,7 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 整備階段で屋上へ"
 })
 requires_flag = &"ch4_original_ledger_saved"
-locked_text = "先在辦公桌核對原帳，再從樓梯回程。"
+locked_text = "先在辦公桌核對原帳。"
 localized_locked_text = Dictionary[String, String]({
 "en": "Check the original ledger at the desk first.",
 "ja": "先に机の原簿を確認する。"
@@ -3579,10 +3579,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 病棟東側のベッドへ"
 })
 requires_flag = &"ch4_lamp_mic_requested"
-locked_text = "先在屋頂聽過燈的通訊，再帶話筒來。"
+locked_text = "先上屋頂聽燈的通訊。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Listen to Wick on the roof, then bring his microphone.",
-"ja": "屋上で灯の通信を聞いてからマイクを持ってくる。"
+"en": "Listen to Wick on the roof first.",
+"ja": "先に屋上で灯の通信を聞く。"
 })
 width = 32
 height = 68
@@ -3839,10 +3839,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 療養病棟へ入る"
 })
 requires_flag = &"ch4_visit_signed"
-locked_text = "先找外櫃檯旁的鷺簽訪客簿，再進病房。"
+locked_text = "先請鷺在外櫃檯簽訪客簿。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Sign in with Egret at reception before entering the ward.",
-"ja": "病棟に入る前に受付の鷺のところで面会簿に署名する。"
+"en": "Sign the visitor book with Egret at reception first.",
+"ja": "先に受付で鷺と面会簿に署名する。"
 })
 width = 32
 height = 68
@@ -3877,10 +3877,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 連絡路で復元館へ向かう"
 })
 requires_flag = &"ch4_collection_slip_saved"
-locked_text = "先在床頭櫃拿到公用取件聯，再去復原館找阿梨。"
+locked_text = "先在床頭櫃拿公用取件聯。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Take the collection slip from the bedside cabinet, then meet Pear at Restoration Hall.",
-"ja": "枕元の棚で受取票を手に入れてから、復元館の梨に会う。"
+"en": "Take the collection slip from the bedside cabinet first.",
+"ja": "先に枕元の棚で受取票を取る。"
 })
 width = 32
 height = 68
@@ -4611,10 +4611,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 録音室に入る"
 })
 requires_flag = &"ch6_relay_powered"
-locked_text = "先讓水位降到白線下，再接通上層備援電源。"
+locked_text = "先接通上層備援電源。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Lower the water below the white mark and connect backup power upstairs.",
-"ja": "水位を白線より下げてから、上層の予備電源をつなぐ。"
+"en": "Connect the backup power upstairs first.",
+"ja": "先に上層の予備電源をつなぐ。"
 })
 width = 30
 height = 63
@@ -5041,7 +5041,7 @@ display_name = "老K的語音留言"
 script = ExtResource("14_xqojo")
 id = &"cracked_wall"
 look = 3
-hint = "牆上有裂縫：打破它，後面可能有東西"
+hint = "牆上有裂縫，打破看看。"
 size_tiles = Vector2i(1, 4)
 
 [sub_resource type="Resource" id="Resource_10drd"]
@@ -5128,7 +5128,7 @@ script = ExtResource("16_fvipl")
 id = &"gate_custodian"
 kind = 1
 display_name = "轉運站閘門"
-hint = "轉運站閘門：打倒看守長才會打開"
+hint = "閘門由看守長守著，打倒他。"
 
 [sub_resource type="Resource" id="Resource_0twtj"]
 script = ExtResource("5_4mrjh")
@@ -5205,7 +5205,7 @@ script = ExtResource("16_fvipl")
 id = &"gate_a"
 kind = 1
 display_name = "閘門"
-hint = "閘門：找到同色的開關才能打開"
+hint = "找同色的開關。"
 
 [sub_resource type="Resource" id="Resource_bt2rx"]
 script = ExtResource("12_tnruj")
@@ -5217,7 +5217,7 @@ script = ExtResource("16_fvipl")
 id = &"gate_b"
 kind = 1
 display_name = "閘門"
-hint = "藍色閘門：找到藍色的開關才能打開"
+hint = "找藍色的開關。"
 
 [sub_resource type="Resource" id="Resource_0me72"]
 script = ExtResource("16_fvipl")
@@ -5229,7 +5229,7 @@ hint = "{interact} 切換開關：打開藍色的閘門"
 script = ExtResource("14_xqojo")
 id = &"barrel"
 look = 1
-hint = "油桶：打爆會連敵人帶你一起炸，保持距離"
+hint = "拉開距離再打爆油桶。"
 size_tiles = Vector2i(1, 2)
 
 [sub_resource type="Resource" id="Resource_iqn0j"]
@@ -5261,7 +5261,7 @@ size_tiles = Vector2i(1, 4)
 script = ExtResource("14_xqojo")
 id = &"cracked_wall"
 look = 3
-hint = "牆上有裂縫：打破它，後面可能有東西"
+hint = "牆上有裂縫，打破看看。"
 size_tiles = Vector2i(1, 4)
 
 [sub_resource type="Resource" id="Resource_sa2ek"]
@@ -5451,48 +5451,48 @@ digests = Dictionary[String, String]({
 "res://data/enemies/watchdog.tres": "4d390c7976a7777ba8e3a9df96a651b4fdf71350f670284aa16dd25669409518",
 "res://data/enemies/yong.tres": "154283d88ccef1f3075eeea1d61ba09a1bcc8fbb4e20a8d7eed5bcb3635c4424",
 "res://data/levels/ch1_booth_alley.tres": "1c2033dd7f71eea8e40214de179087fd1423929c166126c000fb02296d1784f2",
-"res://data/levels/ch1_handoff.tres": "6e075479593c4624e87b1fd86dcbb7591dda6fa0830b09ff8ec90b4ef54e57c4",
+"res://data/levels/ch1_handoff.tres": "e7becf1400c33181506a6174e142215b98e4ea3e7f3fd92bdc211bac19953550",
 "res://data/levels/ch1_lounge.tres": "68a487198e300cb3f86443ccf2ad3c587fae059f1e714c6949f2968b7513bbc0",
 "res://data/levels/ch1_pawnshop.tres": "3070f384f5cbaea760d09cdbcaf3a699f1982d9eec3d9371f34df7ca913843ba",
 "res://data/levels/ch1_pawnshop_dawn.tres": "87338966b065bf096311664ce86ecf22868e096e582e8d76b19139ee5c13d834",
 "res://data/levels/ch1_prologue.tres": "fc3734c062337e6da55e9dbe11ddfabd9d517a44111519bc1078fa1e4bbe792b",
-"res://data/levels/ch1_rooftop.tres": "521e1012941325a6d40bb3b7a95c00c3d7b067d629be05ef024939e34b032a9a",
+"res://data/levels/ch1_rooftop.tres": "9370a22beaba9c90244afde542d168a7e6b46bef8e230b7f5fcdca65dab016d3",
 "res://data/levels/ch1_stall.tres": "e50a2cb7302cd88db9682ecd72bf08347e95ae476732549837139824907a1349",
-"res://data/levels/ch1_street.tres": "3e23bf92e035eb324db9059751365f630d5d4e75291fd3487290fe171e028b90",
-"res://data/levels/ch1_vault.tres": "0535f540443905d27fd6524e2b9b869b7862891ce6e40edeae9bef20d982b207",
+"res://data/levels/ch1_street.tres": "29d401dfbe81e5f482d8ac0ea5808112ec8c39d46e2c468ab725622bee3fceec",
+"res://data/levels/ch1_vault.tres": "27a2db5c79546d7c4ee74a9d74f9d215e553a3e14fecc6b7e7a902fd5e7bbd7e",
 "res://data/levels/ch1_warehouse.tres": "bbd27413276d6a059e4c034d94dc34b3d84d13ce2c538838b4555bcace7035dd",
 "res://data/levels/ch2_ali_home.tres": "afcc17be922a00a813d6f0ebc543ff72ce049fbc1e95ce0af67c98d2903cfc28",
 "res://data/levels/ch2_harbor_street.tres": "ea2a531a1126fbd9b0a32942a32b47656c1dc8e5946de25d4154dc145c846b4b",
 "res://data/levels/ch2_ledger_front.tres": "b26f0487ece6641e62f0684666f688b159f26639b610bbe3936273c895ff1575",
 "res://data/levels/ch2_ledger_office.tres": "55512ae855276070a406e9a1a44d7cce67685b4a8d38d737fe02b1499faa6266",
-"res://data/levels/ch2_loading.tres": "9d7e8bd557e424987ae5f732539609a611a717f4cbe6e3fb12334267d71a6184",
+"res://data/levels/ch2_loading.tres": "e7d2f784c594330a4508bce16faa3704843c58febb600518ba7582b66b7d2b20",
 "res://data/levels/ch2_lounge_front.tres": "46200d599158278d8312c1f951b867f4c345756ffd07da24337f8e8551b1af7c",
-"res://data/levels/ch2_market.tres": "0fd1d5817d4020e9b9dcc2795663015ad00eb0849a91a3adc26501721a4e33ce",
+"res://data/levels/ch2_market.tres": "6336e33b390dbdccc9bb57c2b00bc44e0fef1f8f81a8d5ba78581dea62ba406c",
 "res://data/levels/ch2_market_gate.tres": "20d246058b5fd54557a20622521fb887f416458c4d2b4e4e2d5266e284b00f19",
 "res://data/levels/ch2_pawnshop.tres": "687b07cc52d55d94bf8293c6ccedd3698ebffb2004272241da9ef63c2fddbc5b",
 "res://data/levels/ch2_rooftop.tres": "a6201d13122063e8aa39317cfebc3624af1f0b22f15af142ba0955623bc0e1ab",
 "res://data/levels/ch3_clinic.tres": "ce05be937b8cfb261b19c6f2743030eeee4111a34a7f3979e5f505cdf7e8ffdd",
 "res://data/levels/ch3_gate_hall.tres": "8f6aea7df923ea13ede3cfff742d94a8161732ca81d684a74320408e3572e0d4",
 "res://data/levels/ch3_glass_edge.tres": "957ce11b4acd6c0a7d7bf28cddf781e0f7ae974483e404f4f4a9c957180424d9",
-"res://data/levels/ch3_mezzanine.tres": "7b468491019d99f67cd4f634c2065ecf8bc29df9d0dad76bd421dc7ce2b06046",
+"res://data/levels/ch3_mezzanine.tres": "0f97767a9b82eb2f4585c95623ba735178004c21c64c971bbe074ab5b9821ef6",
 "res://data/levels/ch3_office_hall.tres": "c1d480af6d5a5411e87b3d9b8bba4407af704d21ce48017f7996f628a49c3336",
 "res://data/levels/ch3_pawnshop.tres": "40eb822a1092b0aa58720687704f58318b3a45d5b59a716f146da4eb788b1c73",
-"res://data/levels/ch3_plaza.tres": "59c2aadbbeb9425f22364add8a67608cd08009f98f4d121d87e99de9f3714030",
-"res://data/levels/ch3_pump.tres": "45add5fbb35c39d51c985935cb28faf609abb7813940905b2630529fac3a0fed",
+"res://data/levels/ch3_plaza.tres": "61a7017162b2b9f41e9332537b2966050d42822fee8fc09565e12c8877041d9c",
+"res://data/levels/ch3_pump.tres": "d455ed530eae7fcbd04e576939d4f0339ca7c354d2db96f3e4e1c7edbec3b5d1",
 "res://data/levels/ch3_showroom.tres": "229d7cb7258f0c04dc6093e8fae22e1acbead684f7dc340339a1904d52479247",
-"res://data/levels/ch4_factory_approach.tres": "7acc33284f01c981001e92a75a387722443f35e7c82a9136aa15e08321f01cd1",
+"res://data/levels/ch4_factory_approach.tres": "3f35e2c587aaf5893531842c815bb08442876546af257b0a79f6465ef4cd782c",
 "res://data/levels/ch4_factory_cleaning.tres": "30ecb61418fc80b44b5980f21696d77f2be0a035bc650c982584fcd18c7aa57f",
 "res://data/levels/ch4_factory_loading.tres": "5d5559d682244dcf3a2e8220eaff05e119b4cb92564c32cd5d95b8d280900cbb",
-"res://data/levels/ch4_factory_office.tres": "d1a43f3b44da3e2db2af9ca47a57da37dda04baa2b725cea90e1f2b77850ac90",
+"res://data/levels/ch4_factory_office.tres": "713a842cc3569554300000b3263b66ba019f0447f1dd19ae8f4206fe6cfba580",
 "res://data/levels/ch4_factory_relay.tres": "b6d2a9a770356ba2cd51d34ee753a11ab40706e3ec478c9555d237f8e8f547ff",
 "res://data/levels/ch4_factory_roof.tres": "a73c66c9a3f2daccb8b0dc4a6dcf85af0a658222a8468b59cf6d7b6780637e6c",
 "res://data/levels/ch4_factory_safety.tres": "907f732bcf170ce04dc2876b744d8eedfa950cd193c17b8c5277bb37639d7f51",
 "res://data/levels/ch4_factory_work.tres": "11ac1dceea1b83966675f077ed13a9686bff03a8a2754d780179a86678aaa6b0",
-"res://data/levels/ch4_nursing_ward.tres": "37afe6fc05d45e6acf61711da5b9cfafad7628ad76a47e4e6a14727d839df931",
+"res://data/levels/ch4_nursing_ward.tres": "b68cd600f6f53ef0d6a3d2f764291069c1a3de4c91e88836e5ef6db4c7cfa8e9",
 "res://data/levels/ch4_pawnshop.tres": "6fbb58f9616d0ac014928df992e8dbd65e1ccce03d8e5b34d9a9ef0ce0ca92fc",
 "res://data/levels/ch4_revival_lounge.tres": "925367361f2f22ef11738b83b4df97c05eab309794727730af421d79ac3dc616",
 "res://data/levels/ch4_ward_lamp_bay.tres": "833b7d73b8de25d4500126921e68db15e11af3789bd122624f39e9d9e50636d1",
-"res://data/levels/ch4_ward_reception.tres": "19022e041779d344bb4e2828b2e8680de0644d25052a4300a7e24f78b80021df",
+"res://data/levels/ch4_ward_reception.tres": "011b915c3a28306c8f7703a7ea010c3064aeca2226b9ca67078a479c5848ac75",
 "res://data/levels/ch5_back_alley.tres": "48eb10b7819e24e410b298578ad8225c2c1b2a717057bc01b99122b61b1285d7",
 "res://data/levels/ch5_basement_archive.tres": "b0b0b8e4a12a61926d81cc67306d93d0203e346d570b991bc7f7cea582002c6d",
 "res://data/levels/ch5_basement_stair.tres": "971ef6b72bb6aa592331295579d5c9faabab4cc44105f8f0429ea628d35abe78",
@@ -5502,7 +5502,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch5_phone_alley.tres": "646333fab8cd4a71fb8938e1425b56f2cfa5faf9b99ca53151e078c54c5f5c0b",
 "res://data/levels/ch5_revival_lounge.tres": "f75761e783dc154a58e26ea02dbab2c432a12b7100ef2a1b30477813854fc9e7",
 "res://data/levels/ch6_ali_homefront.tres": "cb10665fd2c556529db96ce5f16cf51367646206a54e60e03e4b845e64beaba4",
-"res://data/levels/ch6_broadcast_outside.tres": "3f0f92d377aab218bf2c5f5dc4c74b4d0a17c768c98774892cb7ffbde150fd66",
+"res://data/levels/ch6_broadcast_outside.tres": "f23a6f51ab155390840bfa0b3ad13520a077848c78c7bb1c16f5d668800764dc",
 "res://data/levels/ch6_broadcast_overpass.tres": "7b2153ae31dfafc0755fd4da0b658de506cda599c4ffb6824a4491c71a5ca40e",
 "res://data/levels/ch6_harbor_plaza.tres": "633a0515e17bc65e9ad80f1e459167fe7b1c3c030a41ab8609fe259fad977771",
 "res://data/levels/ch6_rain_chase_alley.tres": "aae0abf3c0608eae87942e32a8be33405af85f7290c51d20e7c3bdf67b99526e",
@@ -5656,19 +5656,19 @@ digests = Dictionary[String, String]({
 "res://data/npcs/nurse.tres": "e9848a827dce068c7d53ed27859fb026fd4f320a1749dc919103b51ec95ce562",
 "res://data/npcs/repairman_chen.tres": "14a981cb9b6d75ca8abcb09921e6135c2f65d0cfa94226175e7fcbc1e92e3d45",
 "res://data/npcs/resident.tres": "c8f2b16c66771daffd3532cda401d0fa9dd989a607012652f4cfe71a23c8cd94",
-"res://data/props/barrel.tres": "e8e924cce6d9d32c79adde8d6e8e8935d786eca49afa6ebc304e96f646f43bd0",
+"res://data/props/barrel.tres": "f55a492a007bfc4b31e855beeadd343cef42c77384ab5d391602bf12d1118b63",
 "res://data/props/ch1_crate.tres": "a3a531b6ff155b875c462c669642ff20484d057f430450d6d02027d9788ee1bb",
 "res://data/props/ch1_enc_street_blockade.tres": "1da4786edc5a025eb2d36a7806f76b01643b5218d4627d7bae47d27e0c2580c7",
 "res://data/props/ch1_enc_street_plaza.tres": "bcb1fb2c0be0c713f4086270e81330bfd3471135df0b018f16e7484cbb990d67",
 "res://data/props/ch1_enc_warehouse_vault.tres": "8237b32dc4eba3a7e43302e5068c177c1c8d02e060e24523a4d5df29c49ad630",
 "res://data/props/ch1_enc_warehouse_walkway.tres": "8aa595df34beea32f0b5b6222db68317abae263efe281091053282e905a03a07",
 "res://data/props/ch1_flood_pit.tres": "4af6ea42a7d84d48b7f367814d8bead324fa13f13a57b7a8603954bf9553874e",
-"res://data/props/ch1_gate_a.tres": "1cb8aa343f372f6c4de992ff25df98db10756bba850b8d2f25a409cf50d0d91d",
-"res://data/props/ch1_gate_b.tres": "50c49e2b4b5ca4b79efa71e289f2adb6745e50cc40b6eab5cad8c5a9fbc14310",
-"res://data/props/ch1_gate_c.tres": "e104ab39adb0017e66eb98598bfc6c5802f285254bcce80fc5b2511e475ed617",
-"res://data/props/ch1_gate_watchdog.tres": "4f5a30b41adc8b2dd33887667d16c55e30a8807c4ecc3dc9aa483bc87ad2d2d4",
-"res://data/props/ch1_secret_wall.tres": "81ec1e38419a28e5fce73bed97584cef540e9a0f8349899e52a175403a56ecfd",
-"res://data/props/ch1_street_secret_wall.tres": "8d67abff71c352b99cc44301244d21595bc893075f15a428555aef9627c93968",
+"res://data/props/ch1_gate_a.tres": "fa4d52df33a06b391167d02d920686b1ad03bd9380e3e6daf5c665724d36572c",
+"res://data/props/ch1_gate_b.tres": "5b235032949fffde8ebab72137cb40f16191dae9b9ad81034efda6ce868c724e",
+"res://data/props/ch1_gate_c.tres": "83ac1b595f9d3038431ec9ffedf7d2fa6d484baf2c40be41465a209c7cd0c991",
+"res://data/props/ch1_gate_watchdog.tres": "9bc0cf0025db0c16a54d24dce72b1cedc1d7280ad8a83b3d1f8bd6583673e05a",
+"res://data/props/ch1_secret_wall.tres": "3b3e843247318bbd1b03e2d32f9aa2bd382e56068c2cb1eb5347a5997c61875e",
+"res://data/props/ch1_street_secret_wall.tres": "e7d9a48d4afd53d871d4474c077c0c569c81e7b915a71296a3f9b1d8217bca2e",
 "res://data/props/ch1_switch_a.tres": "dbd31470329a6631056063082506c19cc6653f81844fcbbc5d3384d6a97a2ded",
 "res://data/props/ch1_switch_b.tres": "84d80c4e216d8e976e80d76e211f70e47eecca7ef7c87579dfe2930edf76e4ab",
 "res://data/props/ch1_training_area.tres": "643feec870f7c03ea621fa2021afc10b31578f21828c8bb3340502ad7d4d0c8c",
@@ -5681,7 +5681,7 @@ digests = Dictionary[String, String]({
 "res://data/props/ch1_training_trainer.tres": "45e02608c73f82694b7ae4872025b492989633739b27ea43fe72b1c5dae695dd",
 "res://data/props/ch1_training_workbench.tres": "a99c4ba2c37196b35050159605fa8644941bc003c20e9bee70ea23edd4741776",
 "res://data/props/ch2_roof_combo_target.tres": "d87f89878f03405b200085dea5b2c63a38e4e09b8866f3fab05c5d6dbc4b9867",
-"res://data/props/ch3_clinic_cracked_partition.tres": "80a60cd6a2d5fe72b0dc2de07e36bb9ab1ce62556087fa7519f80e44cfb77641",
+"res://data/props/ch3_clinic_cracked_partition.tres": "24079cf03fcf6522096566ec5a879a0e012d22f1a39265b5f8313a2709d715a9",
 "res://data/props/ch4_arena_cover.tres": "da93e94388e91f95243aabd6ceecc0672a66cc47ee8c673a9e04f4c4066c6466",
 "res://data/props/ch4_arena_lower_sweep.tres": "24be121e48f0000b96d60c1a76c049f3b2a7a68a5516b457ce344a51d763a265",
 "res://data/props/ch4_arena_upper_sweep.tres": "853e9d28325911577c8b6d45b84fe1906860cae2ccb32d2ad15d416646fe6cd0",
@@ -5690,7 +5690,7 @@ digests = Dictionary[String, String]({
 "res://data/props/ch4_upper_sweep.tres": "714fc2bc7b857a637cd0dc7f5e2be4363166d59a5cdf746be42c288dba6e2438",
 "res://data/props/ch4_work_test_cover.tres": "30b2f6cf8ed0fcd3132e5d61def38f1de0333299d7fa08f201d052797619d5b0",
 "res://data/props/conveyor.tres": "2a146638fb96a3aaab8cec03cf75f3cd27cfa0f0eb163fbc33727942a9c5c1af",
-"res://data/props/cracked_wall.tres": "dfa3048aaf3553adf889a944c5b987a6768e947b00f0643d8227e47567691136",
+"res://data/props/cracked_wall.tres": "558bdcd14f8553435b87d2a066a306a2d05f881c8da4bac52352dce15cbf56a9",
 "res://data/props/crate.tres": "5286ff437abc89ee6a56dc52e26cd446d71150413d314814696c3082c14eef33",
 "res://data/props/credits_large.tres": "3219f488733a09b8e1e8d6ebe21e41e72decc2dbef5d0c34162b8b32983beee7",
 "res://data/props/credits_maintenance.tres": "8b33daa0acd1cf168bde59d1e3eaeebc310e8bebe3024efb6b48f36dbadab84f",
@@ -5698,9 +5698,9 @@ digests = Dictionary[String, String]({
 "res://data/props/crumbling_walkway.tres": "de1d14e4ca0fca804522a0ef04c4438b478e32157884072cdb594a3b6bbc1f1f",
 "res://data/props/decoy_radio.tres": "9d26791a8293f233cf1503caf14d071c6e03525c59df47887e0d634821c7738f",
 "res://data/props/decoy_radio_quiet.tres": "23729300c971c43ce408a237c3c135fef63a84b5da9ada8a10680759775e3015",
-"res://data/props/gate_a.tres": "05305505a02f54f35e3c5c0ff5af66b327798273ee343e42d47653bcddd40385",
-"res://data/props/gate_b.tres": "70851f44619ca0089969737ae45f18fb488204f48ab762e0205ecf1f4d37ce0f",
-"res://data/props/gate_custodian.tres": "a54aca54f187d24a1288424c30cec73745d1611e9b1c111c41c08fe8135950a0",
+"res://data/props/gate_a.tres": "284a35c86a9948692b2ff5ffbe888f0ba2896f2c2cb064f9b90f79f375d5023d",
+"res://data/props/gate_b.tres": "a395484433aef0d6355437da96a76329ec8e02f834b7a244a283d6593e489309",
+"res://data/props/gate_custodian.tres": "f323ba6437eefca4f09d8cdbbbef17776752d90c85d39a1c10acc6eaeb4c8a98",
 "res://data/props/glass_wall.tres": "79719bd8844dfaabca37fa85970c3c72e24bfd1b41b6ab999ff8e84980a6247b",
 "res://data/props/hiding_spot.tres": "0064f3f4566d04615cbca984f6c51797b9b856531e70e2cceb8e5ecbcde85c7c",
 "res://data/props/latch_door.tres": "c3d9ade59bdcb217786e417454cb48d16a75db8f121d665f8dc8db9552367520",
@@ -5712,7 +5712,7 @@ digests = Dictionary[String, String]({
 "res://data/props/power_switch.tres": "9fd1a552ffb107ac0a98dcd233977bae0224c461b775cd7f9670512ec76a4cd8",
 "res://data/props/puzzle_vault_gate.tres": "c0e4cf3527bd33a19168f705dfcf3582ebff8742ad5356d97fcdd9dad14dec59",
 "res://data/props/puzzle_vault_lever.tres": "0d8efa397b4424cad8c0c195da2e4be561dfd45ce8c6b7e98e6ec52cf4ad79c4",
-"res://data/props/recycle_curtain.tres": "c34f4a92d19c0b72be4edfb49dc90e24d541b85fea695b2f83b0785bdbd92195",
+"res://data/props/recycle_curtain.tres": "0536626f4f6f0fb254244a9da9150755a5d2dac5e8dfa4705f91472e19415fa4",
 "res://data/props/steam_valve.tres": "f19a06fc3514643aa5c792c26e1a81d87fac74b6118e9699070031b53aa0ee5a",
 "res://data/props/suspended_crate.tres": "fe1269e2bd150339942105d4319b3055cb46569fd766f36aff24256c5d69589f",
 "res://data/props/suspended_crate_low.tres": "8c8129f488b32da5a87eea9f6e8705952094f17cf7182b206c2e35ac80703828",

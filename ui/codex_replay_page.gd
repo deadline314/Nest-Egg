@@ -118,4 +118,4 @@ func _request_selected() -> void:
 
 
 func show_failure(reading := false) -> void:
-	_description.text = copy("請先讀完目前的對話，再回來重看。", "今の会話を読み終えてから、回想してください。", "Finish the current conversation before rewatching.") if reading else copy("目前無法重看，請稍後再試。", "今は回想できません。後でもう一度お試しください。", "This scene cannot be replayed right now. Try again later.")
+	_description.text = copy("對話進行中，暫時不能重看。", "今の会話を読み終えてから、回想してください。", "Finish the current conversation before rewatching.") if reading else copy("目前無法重看，請稍後再試。", "今は回想できません。後でもう一度お試しください。", "This scene cannot be replayed right now. Try again later.")

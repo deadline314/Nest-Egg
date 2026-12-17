@@ -763,9 +763,9 @@
   "ja": "電話ボックスの古い録音の由来を聞く。",
   "en": "Learn where the booth's old recording came from."
  },
- "從辦公室沿樓梯上屋頂，找天線旁的收訊箱。": {
-  "ja": "事務室の階段を上がり、屋上のアンテナ横にある受信ボックスを探す。",
-  "en": "Take the office stairs to the rooftop and find the receiver by the antennas."
+ "上屋頂找天線旁的收訊箱。": {
+  "ja": "屋上に上がり、アンテナ横の受信ボックスを探す。",
+  "en": "Go up to the roof and find the receiver by the antennas."
  },
  "替燈把話筒帶到母親床邊": {
   "ja": "灯のマイクを母親の枕元に届ける",

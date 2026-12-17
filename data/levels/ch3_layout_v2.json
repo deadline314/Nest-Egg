@@ -25,7 +25,7 @@
       "portals": [
         {"id": "pump_shaft", "glyph": "⇑", "cell": [4, 15], "target_level": "ch3_mezzanine", "target_portal": "mezz_shaft",
          "requires_flag": "ch3_freight_ready", "prompt": "{interact} 爬維修豎井到夾層",
-         "locked": "豎井的防水閘和貨梯連動，先把水排掉、讓貨梯接通。", "style": "door", "w": 24, "h": 44}
+         "locked": "先把水排掉，讓貨梯接通。", "style": "door", "w": 24, "h": 44}
       ],
       "capability_targets": {"41,7": {"ability": "air_jump", "flag": "ledger_disk_obtained"}}
     },
@@ -43,7 +43,7 @@
       "portals": [
         {"id": "mezz_shaft", "glyph": "⇓", "cell": [74, 15], "target_level": "ch3_pump", "target_portal": "pump_shaft",
          "requires_flag": "ch3_freight_ready", "prompt": "{interact} 沿維修豎井下到泵室管線廊",
-         "locked": "豎井的防水閘和貨梯連動，先把水排掉、讓貨梯接通。", "style": "door", "w": 24, "h": 44}
+         "locked": "先把水排掉，讓貨梯接通。", "style": "door", "w": 24, "h": 44}
       ],
       "capability_targets": {"57,7": {"ability": "air_jump", "flag": "ledger_disk_obtained"}}
     }

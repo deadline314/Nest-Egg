@@ -115,7 +115,7 @@ PORTALS = {
     'L': dict(id='plaza_lift', to=AREA('mezzanine'), target='mezz_lift', mode=0, prompt='{interact} 搭貨梯上夾層', style='hidden', w=32, h=56,
               requires='ch3_freight_ready', locked='先到泵室把水排掉。'),
     'Ⅴ': dict(id='plaza_ladder', to=AREA('pump'), target='pump_ladder', mode=0, prompt='{interact} 走外梯到泵室上橋', style='hidden', w=24, h=56,
-              requires='ch3_outer_ladder_down', locked='外梯還收著，貨梯接通以後才能從這一側放下來。'),
+              requires='ch3_outer_ladder_down', locked='外梯還收著，先接通貨梯。'),
     # 泵室
     'Ⅱ': dict(id='pump_plaza', to=AREA('plaza'), target='plaza_pump', mode=0, prompt='{interact} 回廣場', style='road', w=28, h=44),
     'Ⅵ': dict(id='pump_ladder', to=AREA('plaza'), target='plaza_ladder', mode=0, prompt='{interact} 走外梯回廣場貨梯', style='door',

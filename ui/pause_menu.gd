@@ -32,7 +32,7 @@ const COPY := {
 	"restart": ["重新開始區域", "エリアの最初から再開", "Restart area"],
 	"restart_hint": ["尚未啟用檢查點。", "チェックポイントがありません。", "No checkpoint yet."],
 	"menu": ["回主選單", "メインメニューに戻る", "Main menu"],
-	"menu_hint": ["先保存進度再回主選單。", "進行状況を保存してメニューに戻ります。", "Saves progress, then returns to the menu."],
+	"menu_hint": ["保存後回主選單。", "進行状況を保存してメニューに戻ります。", "Saves progress, then returns to the menu."],
 	"time": ["遊玩時間　%s", "プレイ時間　%s", "Play time  %s"],
 	"deaths": ["回溯次數　%d", "リトライ　%d", "Retries  %d"],
 	"credits": ["信用點　　%d", "クレジット　%d", "Credits  %d"],

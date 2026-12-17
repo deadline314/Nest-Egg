@@ -31,7 +31,7 @@
       "enter_toast": "槍臂壞了，換肩上的飛彈了。", "enter_toast_ja": "銃腕が壊れた。次は肩のミサイルだ。", "enter_toast_en": "Gun arm's busted. Now it's the shoulder missiles."},
     {"until": 0.0, "moves": ["rampage", "lunge_twice", "bark", "missiles", "pounce"], "speed": 1.25, "cooldown_scale": 0.75, "armored": true, "leashed": false, "weapon": "", "hide_parts": ["turret"],
       "shift_time": 1.8, "shift_pose": "strain",
-      "enter_toast": "鍊子斷了，牠要衝過來了！", "enter_toast_ja": "鎖が切れた！突っ込んでくる！", "enter_toast_en": "The chain snapped! It's coming for you!"}
+      "enter_toast": "鍊子斷了，牠要衝過來了。", "enter_toast_ja": "鎖が切れた！突っ込んでくる！", "enter_toast_en": "The chain snapped! It's coming for you!"}
   ],
   "habits": {
     "close_range": 72,

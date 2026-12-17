@@ -105,7 +105,7 @@ PORTALS = {
     'Ⅴ': dict(id='market_gate', to=AREA('market_gate'), target='gate_market', mode=0, prompt='{interact} 回市集入口', style='road', w=28, h=44),
     'Ⅵ': dict(id='market_stairs', to=AREA('ali_home'), target='home_stairs', mode=0, prompt='{interact} 走後樓外梯', style='door'),
     'Ⅶ': dict(id='market_cargo', to=AREA('loading'), target='loading_market', mode=0, prompt='{interact} 往雨棚背面的貨道', style='road', w=28, h=44,
-              requires='ch2_market_contact_done', locked='先去代收處問這筆代收款，問完再來查帳。'),
+              requires='ch2_market_contact_done', locked='先去代收處問這筆代收款。'),
     'Ⅷ': dict(id='market_sc1', to=AREA('loading'), target='loading_sc1', mode=0, prompt='{interact} 走橋梯捷徑到裝卸間', style='door',
               requires='ch2_sc1_open', locked='橋梯收在上面，要從裝卸間那一側放下來。'),
     # 阿梨的小廚房
@@ -115,7 +115,7 @@ PORTALS = {
     'Ⅺ': dict(id='loading_sc1', to=AREA('market'), target='market_sc1', mode=0, prompt='{interact} 走橋梯回代收處', style='hidden', w=32, h=56,
               requires='ch2_sc1_open', locked='橋梯還收著，旁邊的拉桿可以放下來。'),
     'Ⅻ': dict(id='loading_ledger', to=AREA('ledger_front'), target='front_loading', mode=0, prompt='{interact} 進北棟貨門', style='door', w=28, h=56,
-              requires='ch2_market_reconciled', locked='貨門要看核對過的卸貨批號，三張紙在作業桌對完才行。'),
+              requires='ch2_market_reconciled', locked='先在作業桌對完三張卸貨單。'),
     # 帳房前室
     'ⅰ': dict(id='front_loading', to=AREA('loading'), target='loading_ledger', mode=0, prompt='{interact} 回裝卸間', style='door', w=28, h=56),
     'ⅱ': dict(id='front_office', to=AREA('ledger_office'), target='office_front', mode=0, prompt='{interact} 進二樓帳房', style='door', w=28, h=56,
