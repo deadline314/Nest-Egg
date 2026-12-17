@@ -1604,7 +1604,8 @@ def write_theme(area, theme_key):
         body = [f'script = ExtResource("{zone_script}")', f'from_tile = {start}', f'material = ExtResource("{surface_ref}")',
                 f'facades = Array[ExtResource("{facade_script}")]([{facade_refs}])']
         if wall:
-            scale = 8 if wall in ('facility_panel', 'hangar_wall', 'steel_plate', 'wood_panel', 'kitchen_green_panel', 'lounge_wall') else 4
+            # 區域可以自己指定內牆貼圖的縮放（area.interior_scale，BG-124）；數字越大，磚和板越小。
+            scale = getattr(area, 'interior_scale', None) or (8 if wall in ('facility_panel', 'hangar_wall', 'steel_plate', 'wood_panel', 'kitchen_green_panel', 'lounge_wall') else 4)
             body += [f'interior = "res://art/environment/materials/{wall}_body.png"', f'interior_scale = {scale}']
         body += [f'hole_chance = {zone_holes}', f'label = "{area.name}"']
         zones.append(w.sub(body))
