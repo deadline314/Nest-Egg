@@ -617,7 +617,13 @@
         ],
         "inset": 0
       }
-    ]
+    ],
+    "close_fill": {
+      "parts": [
+        "torso"
+      ],
+      "radius": 5
+    }
   },
   "stages": [
     {
