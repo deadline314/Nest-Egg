@@ -986,7 +986,91 @@
     },
     {
      "do": "wait",
-     "time": 0.8
+     "time": 0.5
+    },
+    {
+     "do": "scene",
+     "id": "ch5_tags_insert",
+     "pos": [
+      320,
+      180
+     ],
+     "zoom": 1.25,
+     "fade": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 1.4
+    },
+    {
+     "do": "camera",
+     "pos": [
+      376.0,
+      204.0
+     ],
+     "zoom": 1.6,
+     "time": 2.4,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "scene",
+     "id": "ch5_shop_search",
+     "pos": [
+      250.0,
+      180.4
+     ],
+     "zoom": 3.0,
+     "fade": 0.0,
+     "props": {
+      "tag_a": {
+       "state": "written"
+      },
+      "tag_b": {
+       "state": "written"
+      },
+      "tag_c": {
+       "state": "blank"
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      268.0,
+      348
+     ],
+     "facing": -1,
+     "scale": 3.4,
+     "weapon": "",
+     "layer": 0,
+     "hands_still": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      32,
+      70
+     ],
+     "time": 0.0,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ],
+     "space": "prop",
+     "prop": "tag_c"
+    },
+    {
+     "do": "wait",
+     "time": 0.5
     },
     {
      "do": "reach",
@@ -997,17 +1081,8 @@
      "wait": true
     },
     {
-     "do": "camera",
-     "pos": [
-      250.0,
-      180.4
-     ],
-     "zoom": 3.0,
-     "time": 1.8
-    },
-    {
      "do": "wait",
-     "time": 2.6
+     "time": 1.6
     },
     {
      "do": "sfx",
@@ -4378,8 +4453,8 @@
     {
      "do": "camera",
      "pos": [
-      392.0,
-      276.0
+      387.7647058823529,
+      234.0
      ],
      "zoom": 1.7,
      "time": 2.4,
@@ -4636,8 +4711,8 @@
     {
      "do": "camera",
      "pos": [
-      392.0,
-      276.0
+      387.7647058823529,
+      234.0
      ],
      "zoom": 1.7,
      "time": 2.4,

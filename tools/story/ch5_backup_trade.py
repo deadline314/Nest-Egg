@@ -48,7 +48,11 @@ K_FEET = 203.0
 # 附頁特寫鋪在舞台中間 512×288（同第四章帳本特寫）；錨人那一欄在貼圖 x 660～980、y 470～660。
 # 鏡頭對準欄位中間偏下（貼圖 y 600），整欄才會停在台詞框上面
 INSERT_POS, INSERT_SCALE = (64.0, 36.0), 0.4
-ANCHOR_FOCUS = (INSERT_POS[0] + 820 * INSERT_SCALE, INSERT_POS[1] + 600 * INSERT_SCALE)
+ANCHOR_FOCUS = (INSERT_POS[0] + 820 * INSERT_SCALE, INSERT_POS[1] + 495 * INSERT_SCALE)   # 錨點欄（build_ch5_appendix_insert.ANCHOR_FOCUS）
+ANCHOR_ZOOM = 1.7
+# 鏡頭停在空著的錨點欄，但不推出特寫圖外（21:9 畫幅：看得到 640×274 的 1/zoom）
+ANCHOR_CAM = (min(ANCHOR_FOCUS[0], INSERT_POS[0] + 1280 * INSERT_SCALE - 320.0 / ANCHOR_ZOOM),
+              min(ANCHOR_FOCUS[1], INSERT_POS[1] + 720 * INSERT_SCALE - 137.0 / ANCHOR_ZOOM))
 APPENDIX_ART = "res://art/environment/scene_props/ch5_appendix/ch5_appendix__page.png"
 PAPER = "appendix_paper"
 
@@ -80,7 +84,6 @@ INSERT = Stage(
         {"kind": "gradient", "top": "#100c08", "bottom": "#241a10", "parallax": 0.0},
         {"kind": "sprite", "id": "appendix", "path": APPENDIX_ART, "pos": list(INSERT_POS), "scale": INSERT_SCALE,
          "source_width": 1280, "filter": "linear", "lighting": "baked"},
-        {"kind": "glow", "pos": [200, 60], "radius": 320, "color": "#ffd9a0", "intensity": 0.5, "additive": True, "alpha": 0.14},
     ),
 )
 
@@ -118,7 +121,7 @@ def _appendix_ending(say):
         wait(1.0),
         stage(INSERT_ID, 320, 180, zoom=1.0, fade_in=0.5),
         wait(1.6),
-        cam(ANCHOR_FOCUS[0], ANCHOR_FOCUS[1], zoom=1.7, t=2.4, wait_for=True),
+        cam(ANCHOR_CAM[0], ANCHOR_CAM[1], zoom=ANCHOR_ZOOM, t=2.4, wait_for=True),
         wait(0.4),
         say("old_k", DECISION),
         wait(2.6),

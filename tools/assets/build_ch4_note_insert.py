@@ -10,13 +10,13 @@ Usage: python tools/assets/build_ch4_note_insert.py
 """
 from __future__ import annotations
 
-import random
 import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import texture_import
+from insert_paper import handwrite, lamp, wood, worn
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "art/environment/scene_props/ch4_note"
@@ -31,31 +31,8 @@ LAMP = (255, 214, 160)        # 櫃台燈（左上）
 TILT = 2.6                    # 便條擺得有點歪（度）
 
 
-def _desk() -> Image.Image:
-    image = Image.new("RGB", (W, H), WOOD)
-    draw = ImageDraw.Draw(image)
-    rng = random.Random(4)
-    for _ in range(240):
-        y = rng.randrange(H)
-        shade = rng.randint(-9, 7)
-        draw.line([(0, y), (W, y + rng.randint(-5, 5))], fill=tuple(max(0, c + shade) for c in WOOD), width=rng.randint(1, 3))
-    return image
-
-
 NOTE_BOX = (290, 60, 990, 660)
 CURL = 86   # 右下角捲起來的大小
-
-
-def _paper_grain(seed: int) -> Image.Image:
-    """紙纖維：亮暗的細點加很淡的短纖維，乘在紙面上（255＝不變）。"""
-    rng = random.Random(seed)
-    grain = Image.effect_noise((W, H), 40).point(lambda v: min(255, 226 + (v - 128) // 4))
-    draw = ImageDraw.Draw(grain)
-    for _ in range(700):
-        x, y = rng.randrange(W), rng.randrange(H)
-        length, slope = rng.randint(5, 18), rng.uniform(-1.2, 1.2)
-        draw.line([(x, y), (x + length, y + length * slope)], fill=rng.choice((206, 250)), width=1)
-    return grain.filter(ImageFilter.GaussianBlur(0.6))
 
 
 def _sheet() -> tuple[Image.Image, Image.Image]:
@@ -63,11 +40,7 @@ def _sheet() -> tuple[Image.Image, Image.Image]:
     box = NOTE_BOX
     sheet = Image.new("RGB", (W, H), NOTE)
     ImageDraw.Draw(sheet).rectangle((box[0], box[1], box[2], box[1] + 64), fill=NOTE_GLUE)
-    sheet = Image.composite(sheet, Image.new("RGB", (W, H), (0, 0, 0)), _paper_grain(11))
-    edge = Image.new("L", (W, H), 0)   # 紙邊受光少一點、也比較舊
-    ImageDraw.Draw(edge).rectangle((box[0] + 26, box[1] + 26, box[2] - 26, box[3] - 26), fill=255)
-    edge = edge.filter(ImageFilter.GaussianBlur(26)).point(lambda v: 205 + v * 50 // 255)
-    sheet = Image.composite(sheet, Image.new("RGB", (W, H), (0, 0, 0)), edge)
+    sheet = worn(sheet, box, 11)
     shape = Image.new("L", (W, H), 0)
     ImageDraw.Draw(shape).polygon((box[:2], (box[2], box[1]), (box[2], box[3] - CURL), (box[2] - CURL, box[3]), (box[0], box[3])), fill=255)
     return sheet, shape
@@ -116,43 +89,9 @@ def _wear(image: Image.Image) -> None:
     draw.arc((cx - r + 6, cy - r + 6, cx + r - 6, cy + r - 6), 0, 360, fill=(120, 96, 56, 30), width=2)
 
 
-def _light(image: Image.Image) -> Image.Image:
-    """櫃台燈從左上照下來：亮處偏暖，往右下暗掉。乘在整張圖上（紙、墨水、木頭都一樣受光）。"""
-    light = Image.new("L", (W, H), 0)
-    draw = ImageDraw.Draw(light)
-    for radius in range(1300, 0, -25):
-        draw.ellipse((260 - radius, -60 - radius, 260 + radius, -60 + radius), fill=max(0, 255 - radius * 255 // 1300))
-    light = light.filter(ImageFilter.GaussianBlur(30))
-    tint = Image.composite(Image.new("RGB", (W, H), LAMP), Image.new("RGB", (W, H), (120, 104, 96)), light)
-    multiplied = Image.eval(Image.merge("RGB", [Image.eval(a, lambda v: v) for a in image.split()]), lambda v: v)
-    from PIL import ImageChops
-    lit = ImageChops.multiply(multiplied, tint)
-    return Image.composite(lit, Image.new("RGB", (W, H), (0, 0, 0)), light.point(lambda v: 150 + v * 105 // 255))
-
-
 def _write(image: Image.Image, origin: tuple[float, float], size: int, shake: float, drift: float, seed: int,
            retrace: int = -1) -> None:
-    """一個字一個字蓋上去：細原子筆線、字的大小與基線不齊、往右斜；shake 越大抖得越兇，drift 是整行往下斜。"""
-    rng = random.Random(seed)
-    font = ImageFont.truetype(str(FONT), size)
-    x, y = origin
-    for index, char in enumerate(TEXT):
-        box = size * 2
-        glyph = Image.new("L", (box, box), 0)
-        pen = ImageDraw.Draw(glyph)
-        pen.text((size // 2, size // 2), char, font=font, fill=235)
-        if index == retrace:   # 這個字描了兩次，第二次沒對準
-            pen.text((size // 2 + 3, size // 2 + 2), char, font=font, fill=150)
-        shear = 0.18 + rng.uniform(-0.05, 0.08) * (1 + shake)
-        glyph = glyph.transform(glyph.size, Image.AFFINE, (1, shear, -shear * size, 0, 1, 0), resample=Image.BICUBIC)
-        glyph = glyph.rotate(rng.uniform(-4, 4) + rng.uniform(-12, 12) * shake, resample=Image.BICUBIC)
-        scale = 1.0 + rng.uniform(-0.08, 0.1) + rng.uniform(-0.12, 0.18) * shake
-        glyph = glyph.resize((int(glyph.width * scale), int(glyph.height * scale)), Image.BICUBIC)
-        glyph = glyph.filter(ImageFilter.GaussianBlur(0.6))
-        jitter = rng.uniform(-3, 3) + rng.uniform(-9, 9) * shake
-        image.paste(INK, (int(x - size / 2), int(y - size / 2 + jitter + drift * index)), glyph)
-        advance = 0.55 if char in "，？" else 0.9
-        x += size * advance * scale + rng.uniform(-2, 4) + rng.uniform(-2, 9) * shake
+    handwrite(image, TEXT, ImageFont.truetype(str(FONT), size), INK, origin, size, shake, drift, seed, retrace)
 
 
 def build() -> tuple[Image.Image, Image.Image, Image.Image]:
@@ -166,9 +105,9 @@ def build() -> tuple[Image.Image, Image.Image, Image.Image]:
         _wear(page)
         page_shape = shape.copy()
         _curl(page, page_shape)
-        desk = _desk()
+        desk = wood(WOOD, 4)
         placed = _place(desk, page, page_shape)
-        images.append(_light(desk))
+        images.append(lamp(desk, color=LAMP))
     return images[0], images[1], placed
 
 
