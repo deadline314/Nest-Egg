@@ -35,6 +35,8 @@ func _ready() -> void:
 	margin.add_theme_constant_override(&"margin_left", 2)
 	_scroll.add_child(margin)
 	margin.add_child(_list)
+	# 清單可捲動時上下緣漸隱，最後一張卡片的字不會被硬切一半。
+	ScrollFade.wrap(_scroll)
 	_detail = DetailPanel.new()
 	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -97,6 +99,19 @@ func activate() -> void:
 	if _entries.is_empty():
 		return
 	_run_action(_selected)
+
+
+## 按鍵列的確認動詞和詳情面板的動作按鈕一致（「改裝（¥120）」→「改裝」）；不能做時變暗，沒有動作時不顯示。
+func confirm_item() -> Variant:
+	var entry: InventoryEntry = _entries[_selected] if _selected >= 0 and _selected < _entries.size() else null
+	if entry == null or entry.action_label.is_empty():
+		return ""
+	var verb := entry.action_label
+	for mark in ["（", " ("]:
+		var cut := verb.find(mark)
+		if cut > 0:
+			verb = verb.substr(0, cut)
+	return ("" if entry.action_enabled else KeyLegend.DIM_MARK) + "{ui_accept} " + verb.strip_edges()
 
 
 func legend_extra() -> String:
@@ -173,3 +188,4 @@ func _apply_selection(previous: int, animate: bool) -> void:
 	if previous != _selected or previous < 0:
 		_on_selection_changed(previous, _selected)
 	hint_changed.emit(current_hint())
+	legend_changed.emit()  # 確認的動詞跟著選中的項目

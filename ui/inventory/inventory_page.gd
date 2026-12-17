@@ -64,6 +64,11 @@ func current_hint() -> String:
 	return ""
 
 
+## 底部按鍵列「確認」那一項（KeyLegend 範本寫法）：null 表示用預設的「確認」，空字串表示這一頁按確認不會做事。
+func confirm_item() -> Variant:
+	return null
+
+
 ## 底部按鍵列要多加的項目（KeyLegend 範本寫法；沒有則為空字串）。
 func legend_extra() -> String:
 	return ""

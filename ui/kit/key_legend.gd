@@ -4,9 +4,12 @@ extends HBoxContainer
 ## 範本沿用 InputBindings.format 的寫法，項目之間用全形空白或兩個以上半形空白分開，例如
 ## "{ui_up}/{ui_down} 選擇　{ui_accept} 確認"；每項第一個空白前是按鍵，後面是動詞。
 ## 按鍵只有一個動作（例如 {ui_cancel} 返回）的項目可以用滑鼠點，等同按下那個鍵；畫面因此不必再放重複的「返回」按鈕。
+## 按鍵前加「~」表示目前不能用（例如錢不夠時的「~{ui_accept} 改裝」）：這一項變暗、不能點，位置不變。
 
 const _ITEM_SPLIT := "　|\\s{2,}"
 const _SINGLE_ACTION := "^\\{(\\w+)\\}$"
+const DIM_MARK := "~"
+const DIM_ALPHA := 0.4
 
 ## 目前的範本（不含按鍵名稱）；設定後立刻重排。
 var template := "":
@@ -45,7 +48,7 @@ func _on_device_changed(_gamepad: bool, _device: int) -> void:
 func items() -> Array[PackedStringArray]:
 	var result: Array[PackedStringArray] = []
 	for item in _raw_items():
-		result.append(PackedStringArray([InputBindings.format(item[0]), item[1]]))
+		result.append(PackedStringArray([InputBindings.format(item[0].trim_prefix(DIM_MARK)), item[1]]))
 	return result
 
 
@@ -87,13 +90,16 @@ func _rebuild() -> void:
 		var item := HBoxContainer.new()
 		item.add_theme_constant_override(&"separation", get_theme_constant(&"separation"))
 		item.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		item.add_child(keycap(InputBindings.format(raw[0])))
+		var dimmed := raw[0].begins_with(DIM_MARK)
+		item.add_child(keycap(InputBindings.format(raw[0].trim_prefix(DIM_MARK))))
 		if not raw[1].is_empty():
 			var verb := UiKit.label(raw[1], UiKit.FS_CAPTION, UiStyle.color(&"muted"))
 			verb.custom_minimum_size.x = 0
 			item.add_child(verb)
 		var action := single_action(raw[0])
-		if action != &"":
+		if dimmed:
+			item.modulate.a = DIM_ALPHA
+		elif action != &"":
 			item.mouse_filter = Control.MOUSE_FILTER_STOP
 			item.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 			item.gui_input.connect(_on_item_input.bind(action))

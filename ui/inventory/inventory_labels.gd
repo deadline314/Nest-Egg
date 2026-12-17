@@ -7,10 +7,12 @@ const TEXT := {
 	&"credits": ["信用點　¥%d", "クレジット ¥%d", "Credits ¥%d"],
 	&"credits_help": ["商店、改裝、義體與典當使用的信用點", "購入、改造、義体、質入れに使うクレジット", "Credits for purchases, upgrades, cyberware and pawning"],
 	# 按鍵列的順序和其他畫面一致：分頁 → 選擇 → 確認 → 返回／關閉（返回固定在最右）。
-	&"bag_keys": ["%s　↑↓ 選擇　{ui_accept} 確認　{inventory} 關閉", "%s　↑↓ 選択　{ui_accept} 決定　{inventory} 閉じる", "%s  ↑↓ Select  {ui_accept} OK  {inventory} Close"],
-	&"bag_pad": ["%s　{ui_accept} 確認　{ui_cancel} 返回", "%s　{ui_accept} 決定　{ui_cancel} 戻る", "%s  {ui_accept} OK  {ui_cancel} Back"],
-	&"shop_keys": ["%s↑↓ 選擇　{ui_accept} 確認　{ui_cancel} 離開", "%s↑↓ 選択　{ui_accept} 決定　{ui_cancel} 閉じる", "%s↑↓ Select  {ui_accept} OK  {ui_cancel} Close"],
-	&"shop_pad": ["%s{ui_accept} 確認　{ui_cancel} 返回", "%s{ui_accept} 決定　{ui_cancel} 戻る", "%s{ui_accept} OK  {ui_cancel} Back"],
+	# {confirm} 由目前分頁換成選中項目的動詞（例如「改裝」），沒有動作時整項拿掉。
+	&"bag_keys": ["%s　↑↓ 選擇　{confirm}　{inventory} 關閉", "%s　↑↓ 選択　{confirm}　{inventory} 閉じる", "%s  ↑↓ Select  {confirm}  {inventory} Close"],
+	&"bag_pad": ["%s　{confirm}　{ui_cancel} 返回", "%s　{confirm}　{ui_cancel} 戻る", "%s  {confirm}  {ui_cancel} Back"],
+	&"shop_keys": ["%s↑↓ 選擇　{confirm}　{ui_cancel} 離開", "%s↑↓ 選択　{confirm}　{ui_cancel} 閉じる", "%s↑↓ Select  {confirm}  {ui_cancel} Close"],
+	&"shop_pad": ["%s{confirm}　{ui_cancel} 返回", "%s{confirm}　{ui_cancel} 戻る", "%s{confirm}  {ui_cancel} Back"],
+	&"confirm": ["{ui_accept} 確認", "{ui_accept} 決定", "{ui_accept} OK"],
 	&"tabs": ["{inventory_prev_tab}/{inventory_next_tab} 分頁", "{inventory_prev_tab}/{inventory_next_tab} 切替", "{inventory_prev_tab}/{inventory_next_tab} Tabs"],
 	&"weapons": ["武器與彈藥", "武器", "Weapons"],
 	&"weapons_help": ["查看彈藥並切換攜帶中的武器", "弾薬を確認して所持武器を切り替える", "Check ammo and switch equipped weapons"],
