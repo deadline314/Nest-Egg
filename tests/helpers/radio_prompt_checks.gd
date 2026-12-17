@@ -13,6 +13,9 @@ static func run(s: TestSuite) -> void:
 		s.runner.add_child(prompt)
 		await s.frames(3)
 		s.check(prompt.retry_button.has_focus() and prompt.cancel_button.visible, "radio recovery offers retry and cancel with focus: " + lang)
+		# 說明已改成一句；換成三倍長的文字確認仍會換行、不被切掉。
+		prompt._message.text = " ".join(PackedStringArray([prompt._message.text, prompt._message.text, prompt._message.text]))
+		await s.frames(2)
 		s.check(prompt._message.get_line_count() > 1 and prompt._message.get_visible_line_count() == prompt._message.get_line_count(), "radio failure explanation wraps without truncation: " + lang)
 		var retries := [0]
 		prompt.retry_requested.connect(func() -> void: retries[0] += 1)

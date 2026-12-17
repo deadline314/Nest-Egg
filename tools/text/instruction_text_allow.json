@@ -10,5 +10,21 @@
  "settings_help|ui/settings_screen.gd|鍵盤／滑鼠 %d": {
   "reason": "按鍵表的欄位標題，不是說明句；「滑鼠」是裝置名稱。",
   "zh": "鍵盤／滑鼠 %d"
+ },
+ "ui_copy|game/cutscene/local_replay/flood_memory.gd|老 K「妳現在答不了。我來按吧。」": {
+  "reason": "回憶裡的台詞，兩句是說話的節奏，不是操作說明。",
+  "zh": "老 K「妳現在答不了。我來按吧。」"
+ },
+ "ui_copy|game/cutscene/local_replay/last_sunday.gd|鷺　下層是妳要給訪客看的紙。我把我的信放上面，只要妳想看再拿。": {
+  "reason": "回憶裡的台詞（信件內容），不是操作說明。",
+  "zh": "鷺　下層是妳要給訪客看的紙。我把我的信放上面，只要妳想看再拿。"
+ },
+ "ui_copy|game/vehicles/vehicle.gd|搭乘 %s（{interact} 離開）": {
+  "reason": "載具橫幅：載具名稱加括號裡的按鍵提示，本身就是按鍵列。",
+  "zh": "搭乘 %s（{interact} 離開）"
+ },
+ "ui_copy|ui/controller_recovery_prompt.gd|重新接上手把，或改用鍵盤與滑鼠。": {
+  "reason": "「鍵盤與滑鼠」是裝置名稱，不是要玩家按的鍵。",
+  "zh": "重新接上手把，或改用鍵盤與滑鼠。"
  }
 }

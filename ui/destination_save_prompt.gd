@@ -53,14 +53,14 @@ func _focus() -> void:
 func _body() -> String:
 	match purpose:
 		"ending":
-			return _copy("本章的完成記錄尚未保存。請重試保存，成功後再進入結算。", "この章の完了記録を保存できませんでした。保存を再試行してください。成功後にリザルトへ進みます。", "This chapter's completion has not been saved. Retry saving to continue to the results.")
+			return _copy("本章完成記錄沒存到，重試後進入結算。", "章の完了記録は未保存。再試行後にリザルトへ。", "Chapter completion was not saved. Retry to see the results.")
 		"respawn":
-			return _copy("復原進度尚未保存。原存檔仍保留，請重試保存後再復原。", "復元後の進行状況を保存できませんでした。元のセーブデータは保持されています。保存を再試行して復元を続けてください。", "Your revival could not be saved. Your original save is intact. Retry saving to continue.")
+			return _copy("復原沒存到，原存檔還在。", "復元は未保存。元のセーブは無事です。", "Your revival was not saved. Your original save is intact.")
 		"chapter":
-			return _copy("下一章的進度尚未保存。原存檔仍保留，請重試保存後再繼續。", "次の章の進行状況を保存できませんでした。元のセーブデータは保持されています。保存を再試行して先へ進んでください。", "The next chapter could not be saved. Your original save is intact. Retry saving to continue.")
+			return _copy("下一章沒存到，原存檔還在。", "次の章は未保存。元のセーブは無事です。", "The next chapter was not saved. Your original save is intact.")
 		"retry":
-			return _copy("回溯進度尚未保存。目前區域與原存檔都保留，可以重試保存或留在這裡。", "チェックポイントへの復帰を保存できませんでした。現在のエリアと元のセーブデータは保持されています。再試行するか、このエリアに留まれます。", "Your checkpoint return could not be saved. Your current area and original save are intact. Retry, or stay here.")
-	return _copy("區域進度尚未保存。目前區域與原存檔都保留，可以重試保存或留在這裡。", "エリアの進行状況を保存できませんでした。現在のエリアと元のセーブデータは保持されています。再試行するか、このエリアに留まれます。", "The area entry could not be saved. Your current area and original save are intact. Retry, or stay here.")
+			return _copy("回溯沒存到，目前區域與原存檔都還在。", "復帰は未保存。現在のエリアと元のセーブは無事です。", "Your checkpoint return was not saved. Your area and original save are intact.")
+	return _copy("區域沒存到，目前區域與原存檔都還在。", "エリアは未保存。現在のエリアと元のセーブは無事です。", "The area entry was not saved. Your area and original save are intact.")
 
 static func _copy(zh: String, ja: String, en: String) -> String:
 	return ja if Story.language == "ja" else (en if Story.language == "en" else zh)

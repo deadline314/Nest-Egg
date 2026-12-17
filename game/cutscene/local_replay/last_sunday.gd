@@ -21,7 +21,7 @@ const COPY := {
 	"lever": ["走到門栓前，從安全臺打開員工捷徑。", "At the catch, open the staff shortcut from the safe platform.", "安全台の側から留め金を引き、職員用の近道を開ける。"],
 	"lever_prompt": ["{interact} 拉開 SC7 門栓", "{interact} Pull the SC7 catch", "{interact} SC7 の留め金を引く"],
 	"egret_factory": ["鷺　我先把回去的門開給凜看。", "Egret  I’ll open the way back so Rin can see it.", "鷺　凜に分かるように、帰り道の扉を先に開けておく。"],
-	"factory_exit": ["往前穿過員工門，就能回到辦公室。", "Go through the staff door to return to the office.", "職員用の扉を抜けて事務室へ戻る。"],
+	"factory_exit": ["穿過員工門回辦公室。", "Go through the staff door to the office.", "職員用の扉を抜けて事務室へ戻る。"],
 	"factory_exit_prompt": ["{interact} 穿過員工門", "{interact} Go through the staff door", "{interact} 職員用の扉を通る"],
 	"move": ["{move_left}／{move_right} 移動", "{move_left} / {move_right} Move", "{move_left}／{move_right} 移動"],
 	"skip": ["{ui_cancel} 略過並返回", "{ui_cancel} Skip and return", "{ui_cancel} スキップして戻る"],

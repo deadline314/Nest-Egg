@@ -30,6 +30,12 @@ static func run(suite: TestSuite) -> void:
 	suite.check(detail._body.text == page._entries[page._selected].detail_body and detail._action.text == page._entries[page._selected].action_label, "bounded pawn details retain original full text, price and action")
 	var scrolls := detail.find_children("*", "ScrollContainer", true, false)
 	suite.check(scrolls.size() == 1, "long pawn details expose one bounded reading region")
+	# 真實的典當說明在 120% 字級也放得下（NE-556 改短後），不顯示捲動提示；捲動改用加長的同一筆說明驗證。
+	suite.check(detail.scroll_legend() == "", "real pawn details fit without a scroll hint at large text")
+	var long_entry: InventoryEntry = page._entries[page._selected]
+	long_entry.detail_body = (long_entry.detail_body + "\n").repeat(12)
+	detail.show_entry(long_entry, "", false)
+	await suite.frames(4)
 	if scrolls.size() == 1:
 		var scroll := scrolls[0] as ScrollContainer
 		var before := var_to_bytes([Progression.snapshot(), level.player.consumables.snapshot(), page._selected])
@@ -48,11 +54,14 @@ static func run(suite: TestSuite) -> void:
 		axis.axis_value = 0.0
 		Input.parse_input_event(axis)
 		suite.check(before == var_to_bytes([Progression.snapshot(), level.player.consumables.snapshot(), page._selected]), "reading details does not pawn, redeem, spend or change the selected item")
+		# 說明超出面板時，「捲動說明」在畫面底部的按鍵列（和其他按鍵提示同一列）；換回放得下的說明就拿掉。
+		var scroll_hint := InputBindings.format(detail.scroll_legend())
+		suite.check(scroll_hint != "" and shop._legend_label.text.contains(scroll_hint),
+				"an overflowing entry shows its scroll hint in the key row")
 		page.refresh()
 		await suite.frames(4)
-		# 說明超出面板時，「捲動說明」在畫面底部的按鍵列（和其他按鍵提示同一列）。
-		suite.check(detail.scroll_legend() != "" and shop._legend_label.text.contains(InputBindings.format(detail.scroll_legend())),
-				"refreshing an overflowing entry retains its scroll hint in the key row")
+		suite.check(detail.scroll_legend() == "" and not shop._legend_label.text.contains(scroll_hint),
+				"refreshing back to details that fit drops the scroll hint from the key row")
 		var reader := preload("res://ui/inventory/document_reader.gd").new()
 		page.add_child(reader)
 		var document := StoryItems.find(&"ch3_report_p17")
