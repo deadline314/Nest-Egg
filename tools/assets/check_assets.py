@@ -5,6 +5,7 @@ Usage: python tools/assets/check_assets.py
 Fails (exit 1) when
   - art/environment grows past TOTAL_LIMIT_MB or a single file passes FILE_LIMIT_MB,
   - a pipeline entry uses a source asset that has no licence record (or a non-CC0 one) in assets_src/LICENSES.json,
+    unless the source is art another pipeline entry generated locally (its prompt and seed are on record),
   - assets_src/pipeline/grade_master.json (the one place that retunes all art, NE-66) is invalid,
   - a prop in data/environment (shared or scene pack) has no normal map, or claims a glow layer that is missing.
 Prints the largest files so the next thing to shrink is obvious.
@@ -43,6 +44,16 @@ def pipeline_sources() -> list[tuple[str, str]]:
                 for field in ("source", "model"):
                     if field in e:
                         found.append((f"{path.name}:{e.get('id', '?')}", e[field]))
+    return found
+
+
+def generated_outputs() -> set[str]:
+    """Art a pipeline generated locally (prompt and seed on record); a derived pipeline may use it as its source."""
+    found = set()
+    for path in sorted(PIPELINE.glob("*.json")):
+        for entries in json.loads(path.read_text(encoding="utf-8")).values():
+            if isinstance(entries, list):
+                found.update(e["out"] for e in entries if isinstance(e, dict) and "out" in e and "prompt" in e and "seed" in e)
     return found
 
 
@@ -95,7 +106,10 @@ def main() -> int:
         if s / 1048576 > FILE_LIMIT_MB:
             problems.append(f"{p.relative_to(ROOT).as_posix()} is {s / 1048576:.2f} MB (limit {FILE_LIMIT_MB} MB)")
     licenses = json.loads(LICENSES.read_text(encoding="utf-8")) if LICENSES.exists() else {}
+    generated = generated_outputs()
     for where, source in pipeline_sources():
+        if source in generated:
+            continue
         record = licenses.get(source)
         if record is None:
             problems.append(f"{where}: source '{source}' has no licence record (run fetch_assets.py)")

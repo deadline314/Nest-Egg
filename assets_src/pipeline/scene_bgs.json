@@ -240,6 +240,12 @@
    "kind": "scene",
    "style": "scene",
    "seed": 5655,
+   "models": [
+     "qwen-image-2.1-UC-int8_convrot.safetensors",
+     "qwen3vl_8b_int8_convrot.safetensors",
+     "qwen_image_2.1_vae_bf16.safetensors"
+   ],
+   "ticket": "BG-11",
    "gen": [
     1536,
     864
