@@ -24,6 +24,8 @@ func run() -> void:
 	await _test_warden_core_origin()
 	await _test_visible_heads_are_hittable()
 	await _test_atropos_head_shot()
+	await _test_atropos_overreach()
+	await _test_atropos_swept()
 	await _test_watchdog_head_shot()
 	await _test_core_hit_along_path()
 	await _test_hit_feedback_at_contact()
@@ -481,6 +483,90 @@ func _test_atropos_head_shot() -> void:
 	var ignored := await _shot(boss, head + Vector2(140, 0), head)
 	check(ignored.is_empty() and boss.health.current == held_health,
 			"Atropos's story-locked phase also protects the head")
+	await end_level(level)
+
+
+## 裁（NE-557）：突刺撲空會往前踉蹌、失衡約一秒，胸口的弱點這段時間打開（傷害加倍）；突刺打中玩家就照常收招。
+func _test_atropos_overreach() -> void:
+	await open_level(10.0)
+	var boss := spawn(ATROPOS_PATH, 45.0) as PatternBoss
+	await physics_frames(2)
+	boss.call(&"_wake")
+	check(await wait_state(boss, &"idle", 240), "Atropos finishes his intro")
+	var whiff := float(boss.pattern.moves[&"lane_lunge"]["params"]["whiff_stagger"])
+	check(whiff >= 0.8 and whiff <= 1.4, "Atropos's whiff stagger is about one second (%.2f)" % whiff)
+	await _atropos_lunge(boss)
+	check(boss.fsm.is_in(&"yanked") and boss.get(&"_stagger_pose") == &"whiff" and boss.is_part_open(&"chest"),
+			"a lunge that misses the player leaves Atropos off balance with the chest open (state %s, pose %s)" % [boss.fsm.current, boss.get(&"_stagger_pose")])
+	var chest := _part(boss, &"chest")
+	check(chest != null and chest.damage_scale >= 2.0, "the open chest takes double damage")
+	if chest != null:
+		var ordinary := roundi((load(PISTOL_SHOT_PATH) as ProjectileSpec).damage)
+		var at := chest.center()
+		var hits := await _shot(boss, at + Vector2(140.0, 0.0), at)  # 從背後打：前面是測試場地的掩體牆
+		check(hits.size() == 1 and hits[0][0] == &"chest" and hits[0][1] > ordinary,
+				"a shot at his chest while he is off balance is a weak hit: %s (ordinary %d)" % [hits, ordinary])
+	await physics_frames(roundi(whiff * 0.75 * 60.0) - 25)
+	check(boss.fsm.is_in(&"yanked"), "the stagger lasts long enough to punish")
+	await physics_frames(roundi((whiff * 0.5 + 0.1) * 60.0))
+	check(not boss.fsm.is_in(&"yanked") and not boss.is_part_open(&"chest"), "after the stagger the chest closes again")
+	# 打中：玩家站在突刺路線上。
+	boss.global_position.x = 45.0 * 16.0
+	boss.velocity = Vector2.ZERO
+	boss.fsm.transition(&"idle")
+	place_player(41.0)
+	await physics_frames(2)  # 搬位置後讓碰撞狀態（貼牆）更新
+	var before := level.player.health.current
+	await _atropos_lunge(boss)
+	check(level.player.health.current < before and not boss.fsm.is_in(&"yanked"),
+			"a lunge that hits the player does not stagger Atropos (player %d -> %d, state %s)" % [before, level.player.health.current, boss.fsm.current])
+	await end_level(level)
+
+
+func _atropos_lunge(boss: PatternBoss) -> void:
+	boss.facing = -1
+	boss.set(&"_move_id", &"lane_lunge")
+	boss.call(&"_plan_lunge")
+	boss.fsm.transition(&"act")
+	for i in 120:
+		if not boss.fsm.is_in(&"act"):
+			break
+		await physics_frames(1)
+
+
+func _part(boss: PatternBoss, id: StringName) -> Hurtbox:
+	for box: Hurtbox in boss.hurtbox.parts:
+		if box.part_id == id:
+			return box
+	return null
+
+
+## 清掃帶（NE-557）：工作廊的白線生效那一下也掃到裁，算環境機關傷害——受傷、倒地，一輪只挨一次。
+func _test_atropos_swept() -> void:
+	await open_level(10.0)
+	var boss := spawn(ATROPOS_PATH, 45.0) as PatternBoss
+	await physics_frames(2)
+	boss.call(&"_wake")
+	check(await wait_state(boss, &"idle", 240), "Atropos finishes his intro")
+	var profile := load("res://data/props/ch4_arena_lower_sweep.tres") as MechanismData
+	check(profile.sweep_enemy_damage > 0, "the arena sweep is set to hit enemies")
+	var lane := FactorySweepLane.new()
+	lane.configure(profile, 16)
+	lane.position = Vector2(45.0 * 16.0, FLOOR_Y)
+	level._entities.add_child(lane)
+	await physics_frames(2)
+	# 他正在預兆一輪轟炸時被掃倒：落點圈跟著取消，不留在地上。
+	boss.set(&"_marks", PackedVector2Array([boss.global_position + Vector2(-60, 0)]))
+	var before := boss.health.current
+	lane.call(&"_set_hazard_live", true)
+	await physics_frames(2)
+	var after := boss.health.current
+	check(after < before and boss.fsm.is_in(&"yanked") and boss.get(&"_stagger_pose") == &"environment",
+			"the sweep hurts Atropos and knocks him off balance (%d -> %d, state %s)" % [before, after, boss.fsm.current])
+	check((boss.get(&"_marks") as PackedVector2Array).is_empty(), "knocking Atropos down cancels the missile marks he was telegraphing")
+	await physics_frames(8)
+	check(boss.health.current == after, "one sweep hits Atropos once (%d -> %d)" % [after, boss.health.current])
+	lane.call(&"_set_hazard_live", false)
 	await end_level(level)
 
 

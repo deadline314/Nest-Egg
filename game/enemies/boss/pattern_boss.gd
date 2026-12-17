@@ -65,6 +65,8 @@ var _anchor := Vector2.ZERO
 ## 招式執行中的暫存：撲咬終點、是否會撞到鍊子盡頭、點射剩餘、飛彈落點、跳壓落點。
 var _lunge_end_x := 0.0
 var _lunge_hits_leash := false
+## 撲咬出招那一刻玩家的血量：撲完沒有少就是撲空（閃開、跳過或擋下）。-1＝沒有玩家。
+var _lunge_target_health := -1
 var _burst_left := 0
 ## 點射的瞄準方向：預兆最後 lock 秒鎖定（紅線變亮不再跟著玩家），之後每發都沿這條線，玩家看到鎖定就能跳開或舉盾。
 var _aim_dir := Vector2.RIGHT
@@ -421,6 +423,7 @@ func telegraph_seconds(move_id: StringName) -> float:
 func _windup_enter() -> void:
 	velocity.x = 0.0
 	_break_hits = 0
+	_marks.clear()
 	_face_target()
 	_start_telegraph(telegraph_seconds(_move_id))
 	match StringName(_move()["kind"]):
@@ -455,6 +458,7 @@ func _act_enter() -> void:
 	match StringName(_move()["kind"]):
 		&"lunge":
 			velocity.x = signf(_lunge_end_x - global_position.x) * _param("speed", 320.0) * _speed()
+			_lunge_target_health = _target_health()
 			Fx.dust(global_position, 8, 90.0)
 			Sfx.play(&"dash", -4.0)
 		&"burst":
@@ -588,11 +592,36 @@ func _lunge_tick(delta: float) -> void:
 		if crash > 0.0 and (_lunge_crashes or is_on_wall()):
 			_crash(crash)
 			return
+		# 撲空會失衡（whiff_stagger 秒，例如裁的突刺）：往前踉蹌，打開只在硬直時露出的弱點。撞到鍊子盡頭照舊被扯回。
+		var whiff := _param("whiff_stagger", 0.0)
+		if whiff > 0.0 and not _lunge_hits_leash and lunge_missed():
+			_overreach(whiff)
+			return
 		# 撞到鍊子盡頭被扯回；或這招本身撲完會失衡（stagger_on_end，例如第三階段的連撲）。
 		fsm.transition(&"yanked" if _lunge_hits_leash or bool(_params().get("stagger_on_end", false)) else &"recover")
 		return
 	var speed := _param("speed", 320.0) * _speed()
 	velocity.x = direction * minf(speed, remaining / maxf(delta, 0.0001))
+
+
+## 這一次撲咬有沒有撲空：玩家的血量沒有比出招時少（沒有玩家也算撲空）。
+func lunge_missed() -> bool:
+	var now := _target_health()
+	return _lunge_target_health < 0 or now < 0 or now >= _lunge_target_health
+
+
+func _target_health() -> int:
+	var target := _target()
+	var hp := target.get(&"health") as HealthComponent if target != null else null
+	return hp.current if hp != null else -1
+
+
+## 撲空：煞不住往前踉蹌一步，硬直 seconds 秒（姿勢鍵 whiff）。
+func _overreach(seconds: float) -> void:
+	velocity.x = facing * _param("whiff_slide", 60.0)
+	Fx.dust(global_position + Vector2(facing * data.body_size.x * 0.4, 0.0), 6, 60.0)
+	Sfx.play(&"land_concrete", -10.0)
+	_queue_stagger(seconds, &"whiff")
 
 
 ## 衝撞撞上硬東西：震動、火花，暈 seconds 秒、背部電源打開。
@@ -788,6 +817,8 @@ func _rush_tick(delta: float) -> void:
 ## 被鍊子扯回（或跳壓落地）的硬直：往後退一小段、背部電源打開。
 func _yanked_enter() -> void:
 	_staggered = true
+	# 預兆中被打倒，這一輪轟炸就取消了：落點圈不留在地上。
+	_marks.clear()
 	# 撞暈與被環境機關打倒是另一種硬直：不是鍊子扯回（鍊子不繃緊、不再往後彈、之後不退回狗屋）。
 	var queued := _queued_stagger > 0.0
 	if queued:
@@ -1367,12 +1398,14 @@ func _draw_open_parts() -> void:
 		var at := box.shape_offset()
 		if str(pattern.parts_open.get(id, "always")) == "always":
 			continue
-		_draw_open_part_marker(at, pulse)
+		_draw_open_part_marker(at, pulse, float(pattern.parts_marker.get(id, 1.0)))
 
 
-func _draw_open_part_marker(at: Vector2, pulse: float) -> void:
-	draw_circle(at, 5.0 + pulse * 2.0, Color(LightKit.glow(Palette.WARNING, 2.6), 0.45))
-	draw_arc(at, 8.0 + pulse * 2.0, 0.0, TAU, 20, LightKit.glow(Palette.WARNING, 3.0), 1.5)
+## strength：資料 parts.<id>.marker，調暗時同時縮小，泛光不蓋掉部位周圍的姿勢。
+func _draw_open_part_marker(at: Vector2, pulse: float, strength := 1.0) -> void:
+	var size := lerpf(0.55, 1.0, strength)
+	draw_circle(at, (5.0 + pulse * 2.0) * size, Color(LightKit.glow(Palette.WARNING, maxf(1.0, 2.6 * strength)), 0.45 * strength))
+	draw_arc(at, (8.0 + pulse * 2.0) * size, 0.0, TAU, 20, LightKit.glow(Palette.WARNING, maxf(1.0, 3.0 * strength)), 1.5)
 
 
 ## 骨架載入失敗時的程式繪製：一塊機甲身體與發光的眼睛。

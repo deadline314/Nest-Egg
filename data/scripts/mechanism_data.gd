@@ -77,6 +77,8 @@ enum Kind {
 @export_range(0.1, 2.0, 0.05) var sweep_live_seconds := 0.22
 @export_range(0.5, 10.0, 0.05) var sweep_rest_seconds := 2.5
 @export_range(1, 4) var sweep_damage := 1
+## 掃到敵人（含頭目）的傷害，算環境機關傷害（頭目會依資料倒地）；每個敵人每一輪只挨一次。0＝不掃敵人。
+@export_range(0, 20) var sweep_enemy_damage := 0
 ## Optional flag for precisely the cover marked to be erased in this sector.
 @export var sweep_clear_flag: StringName = &""
 
@@ -157,7 +159,7 @@ func validate() -> PackedStringArray:
 				problems.append("%s 的清掃生效需介於 0.1 至 2 秒" % id)
 			if not is_finite(sweep_rest_seconds) or sweep_rest_seconds < 0.5 or sweep_rest_seconds > 10.0:
 				problems.append("%s 的清掃間隔需介於 0.5 至 10 秒" % id)
-			if sweep_damage < 1 or sweep_damage > 4 or size_tiles.x > 20 or size_tiles.y > 5:
+			if sweep_damage < 1 or sweep_damage > 4 or sweep_enemy_damage < 0 or sweep_enemy_damage > 20 or size_tiles.x > 20 or size_tiles.y > 5:
 				problems.append("%s 的清掃範圍或傷害超出安全數值" % id)
 		Kind.LIFT:
 			if travel_tiles < 1 or speed <= 0.0:

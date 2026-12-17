@@ -66,6 +66,8 @@ var unlock_text := ""
 var _unlock_messages: Dictionary[String, String] = {}
 ## 部位 id → 硬直時是否關閉（例如被扯回時槍臂垂下，不擋住背部）。
 var parts_close_in_stagger: Dictionary = {}
+## 部位 id → 打開時橙色標記的亮度（0.2～1；1＝原本的亮度）。貼在人形身上的部位要調暗，泛光才不會蓋掉姿勢。
+var parts_marker: Dictionary = {}
 ## 部位 id → 從第幾階段起不存在（例如槍臂被打壞後藏起來、打不到）；0＝一直都在。
 var parts_gone_from: Dictionary = {}
 ## 環境機關（吊掛貨箱、通電纜線等 DamageInfo.environmental 的傷害）打中時的硬直秒數；0＝不硬直（只受傷）。
@@ -176,6 +178,7 @@ func _apply(source: Dictionary, where: String) -> void:
 			parts_closed[StringName(str(id))] = closed
 			parts_close_in_stagger[StringName(str(id))] = entry is Dictionary and bool((entry as Dictionary).get("close_in_stagger", false))
 			parts_gone_from[StringName(str(id))] = maxi(0, int((entry as Dictionary).get("gone_from_phase", 0))) if entry is Dictionary else 0
+			parts_marker[StringName(str(id))] = clampf(float((entry as Dictionary).get("marker", 1.0)), 0.2, 1.0) if entry is Dictionary else 1.0
 	var poses: Variant = source.get("poses", {})
 	if poses is Dictionary:
 		for state: Variant in poses:

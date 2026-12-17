@@ -3450,6 +3450,97 @@
         }
       ]
     },
+    "atropos.overreach": {
+      "duration": 1.0,
+      "skip_ik": true,
+      "blend": 18,
+      "keys": [
+        {
+          "t": 0,
+          "bones": {
+            "arm_front_upper": -1.2,
+            "arm_front_lower": -0.36,
+            "hand_front": 1.4,
+            "arm_back_upper": 0.14,
+            "arm_back_lower": -0.63,
+            "hand_back": 1.4,
+            "leg_front_upper": -0.49,
+            "leg_front_lower": 0.82,
+            "foot_front": -0.33,
+            "leg_back_upper": 0.33,
+            "leg_back_lower": 0.41,
+            "foot_back": -0.41,
+            "chest": 0.22,
+            "head": -0.11
+          },
+          "hip_y": 2.52,
+          "hip_x": 2.3
+        },
+        {
+          "t": 0.28,
+          "bones": {
+            "arm_front_upper": -0.55,
+            "arm_front_lower": -0.15,
+            "hand_front": 1.4,
+            "arm_back_upper": 0.62,
+            "arm_back_lower": -0.3,
+            "hand_back": 1.4,
+            "leg_front_upper": -0.78,
+            "leg_front_lower": 1.05,
+            "foot_front": -0.3,
+            "leg_back_upper": 0.5,
+            "leg_back_lower": 0.35,
+            "foot_back": -0.2,
+            "chest": 0.48,
+            "head": 0.16
+          },
+          "hip_y": 5.4,
+          "hip_x": 3.6
+        },
+        {
+          "t": 0.72,
+          "bones": {
+            "arm_front_upper": -0.4,
+            "arm_front_lower": -0.2,
+            "hand_front": 1.4,
+            "arm_back_upper": 0.48,
+            "arm_back_lower": -0.35,
+            "hand_back": 1.4,
+            "leg_front_upper": -0.72,
+            "leg_front_lower": 1.0,
+            "foot_front": -0.28,
+            "leg_back_upper": 0.44,
+            "leg_back_lower": 0.36,
+            "foot_back": -0.22,
+            "chest": 0.42,
+            "head": 0.12
+          },
+          "hip_y": 5.0,
+          "hip_x": 3.2
+        },
+        {
+          "t": 1,
+          "bones": {
+            "arm_front_upper": -0.2,
+            "arm_front_lower": -0.3,
+            "hand_front": 1.4,
+            "arm_back_upper": 0.2,
+            "arm_back_lower": -0.35,
+            "hand_back": 1.4,
+            "leg_front_upper": -0.55,
+            "leg_front_lower": 0.8,
+            "foot_front": -0.25,
+            "leg_back_upper": 0.3,
+            "leg_back_lower": 0.4,
+            "foot_back": -0.3,
+            "chest": 0.28,
+            "head": 0.06
+          },
+          "hip_y": 3.6,
+          "hip_x": 2.2
+        }
+      ]
+    },
     "atropos.recover": {
       "duration": 0.38,
       "skip_ik": true,
