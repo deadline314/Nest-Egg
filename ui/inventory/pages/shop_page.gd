@@ -46,7 +46,7 @@ func _entry_for(item: ConsumableData) -> InventoryEntry:
 	entry.subtitle = Labels.get_text(&"shop_offer") % [item.price, bag.count(item.id), item.max_carry]
 	entry.dimmed = not reason.is_empty()
 	entry.detail_tag = Labels.get_text(&"stock")
-	entry.detail_stats = PackedStringArray([Labels.get_text(&"shop_owned") % [bag.count(item.id), item.max_carry], Labels.get_text(&"credits") % Progression.credits])
+	entry.detail_stats = PackedStringArray([Labels.get_text(&"shop_owned") % [bag.count(item.id), item.max_carry]])  # 信用點在右上角
 	entry.detail_body = item.description_for(Story.language)
 	entry.hint = item.description_for(Story.language)
 	entry.action_label = Labels.get_text(&"shop_buy") % item.price

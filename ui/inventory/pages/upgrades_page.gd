@@ -73,7 +73,6 @@ func _arm_entry_for(part: ArmShieldPartData) -> InventoryEntry:
 ## 裝上前後的格擋數值（已裝上時只顯示目前數值）。
 func _arm_preview(part: ArmShieldPartData, owned: bool) -> PackedStringArray:
 	var lines := PackedStringArray()
-	lines.append(Labels.get_text(&"credits") % Progression.credits)
 	var tuning: PlayerTuning = context.player.tuning if context != null and context.is_valid() else null
 	var installed := Progression.owned_arm_shield_parts()
 	var before := GuardStats.build(tuning, installed)
@@ -130,7 +129,6 @@ func _entry_for(weapon: WeaponData, upgrade: WeaponUpgradeData) -> InventoryEntr
 ## 改裝前後的數值對照（已改裝時只顯示目前數值）。
 func _preview(weapon: WeaponData, upgrade: WeaponUpgradeData, owned: bool) -> PackedStringArray:
 	var lines := PackedStringArray()
-	lines.append(Labels.get_text(&"credits") % Progression.credits)
 	if upgrade.effect == WeaponUpgradeData.Effect.MELEE_TECHNIQUE:
 		lines.append_array(_technique_preview(weapon, upgrade, owned))
 		return lines
@@ -178,9 +176,9 @@ static func _diff(label: String, before: String, after: String, owned: bool) -> 
 	return "%s　%s" % [label, before] if owned else "%s　%s → %s" % [label, before, after]
 
 
-## The first row is the wallet. The next row shows this modification's main effect.
+## 第一列是這項改裝的主要效果（信用點只在右上角顯示一次，不重複寫進詳情）。
 static func _effect_hint(entry: InventoryEntry) -> String:
-	return entry.detail_stats[1] if entry.detail_stats.size() > 1 else entry.detail_body
+	return entry.detail_stats[0] if not entry.detail_stats.is_empty() else entry.detail_body
 
 
 func _block_result(reflects: bool) -> String:

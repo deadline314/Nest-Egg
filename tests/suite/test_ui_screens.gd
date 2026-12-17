@@ -301,6 +301,7 @@ func _test_codex() -> void:
 	var view := codex.get_viewport_rect()
 	check(view.encloses(codex._legend.get_global_rect()) and view.encloses(back.get_global_rect()), "the longest real unlocked guide keeps the legend (with its clickable back key) inside the page")
 	check(codex._detail_hint.text == "攻略　" + str(definitions[longest]["hint"]), "long defeat guidance retains its complete authored text")
+	check(codex._legend.text.contains("捲動說明") == codex._detail_overflows(), "the scroll hint appears only when the guide overflows its panel")
 	var detail := codex._detail_hint.get_parent().get_parent() as ScrollContainer
 	if detail != null:
 		for i in 8:
@@ -316,6 +317,7 @@ func _test_codex() -> void:
 	codex._first_card.grab_focus()
 	await frames(3)
 	check(detail != null and detail.scroll_vertical == 0, "changing the selected card resets its reading position")
+	check(codex._detail_overflows() or not codex._legend.text.contains("捲動說明"), "a guide that fits shows no scroll hint")
 	var wheel_point := wall.get_global_rect().get_center()
 	var motion := InputEventMouseMotion.new()
 	motion.position = wheel_point
@@ -585,7 +587,18 @@ func _test_story_language_preference() -> void:
 	Settings.save_now()
 	Settings.use_storage(Settings.storage_path())
 	check(Settings.get_story_language() == "ja", "the saved choice is read from disk")
-	screen._reset_current_tab()
+	# 恢復預設是設定頁唯一的按鈕：鍵盤與手把的焦點往下走得到；按第一次只問，第二次才重設。
+	screen._tabs.current_tab = 0
+	await frames(2)
+	var last_slider := screen._sliders.values().back() as Control
+	check(last_slider.find_valid_focus_neighbor(SIDE_BOTTOM) == screen._reset_button, "focus moves down from the last setting to the reset button")
+	screen._tabs.current_tab = 2
+	await frames(2)
+	screen._reset_button.grab_focus()
+	screen._reset_button.pressed.emit()
+	check(screen._reset_armed and screen._reset_button.text != "恢復預設" and Settings.get_story_language() == "ja",
+			"the first reset press only asks and changes nothing")
+	screen._reset_button.pressed.emit()
 	check(Settings.get_story_language() == str(ProjectSettings.get_setting("nest_egg/story/language", StoryLocale.SOURCE_LANGUAGE)),
 			"display reset restores the project's story language preference")
 	screen.close()

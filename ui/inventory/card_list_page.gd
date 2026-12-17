@@ -40,6 +40,7 @@ func _ready() -> void:
 	_detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_detail.action_pressed.connect(activate)
 	_detail.action_hovered.connect(func(hint: String) -> void: hint_changed.emit(hint))
+	_detail.scroll_needed_changed.connect(func() -> void: legend_changed.emit())
 	row.add_child(_detail)
 
 
@@ -96,6 +97,10 @@ func activate() -> void:
 	if _entries.is_empty():
 		return
 	_run_action(_selected)
+
+
+func legend_extra() -> String:
+	return _detail.scroll_legend() if _detail != null else ""
 
 
 func current_hint() -> String:

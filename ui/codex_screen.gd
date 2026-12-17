@@ -120,10 +120,18 @@ func select_tab(index: int) -> void:
 
 func _refresh_legend() -> void:
 	var template := ReplayPage.copy("{inventory_prev_tab}/{inventory_next_tab} 分頁　{ui_accept} 確認　{ui_cancel} 返回", "{inventory_prev_tab}/{inventory_next_tab} タブ　{ui_accept} 決定　{ui_cancel} 戻る", "{inventory_prev_tab}/{inventory_next_tab} Tabs   {ui_accept} Confirm   {ui_cancel} Back")
-	if _current_tab == 0:
+	if _current_tab == 0 and _detail_overflows():
 		var keys := "{aim_up}/{aim_down}" if InputBindings.using_gamepad else "PgUp/PgDn"
-		template += "　" + ReplayPage.copy("%s 詳情", "%s 詳細", "%s Details") % keys
-	_legend.template = template
+		template += "　" + ReplayPage.copy("%s 捲動說明", "%s 説明をスクロール", "%s Scroll details") % keys
+	if _legend != null:
+		_legend.template = template
+
+
+func _detail_overflows() -> bool:
+	if _detail_scroll == null:
+		return false
+	var bar := _detail_scroll.get_v_scroll_bar()
+	return bar.max_value > bar.page + 0.5
 
 
 func _start_replay(id: StringName) -> void:
@@ -224,6 +232,8 @@ func _build_detail() -> Control:
 	text.add_theme_constant_override(&"separation", 6)
 	_detail_scroll.add_child(text)
 	ScrollCue.attach(_detail_scroll)
+	# 說明放得下時不顯示「捲動說明」；內容長度一變就重排按鍵列。
+	_detail_scroll.get_v_scroll_bar().changed.connect(_refresh_legend)
 	_detail_number = UiKit.label("", UiKit.FS_BODY, Palette.UI_MUTED)
 	text.add_child(_detail_number)
 	_detail_title = UiKit.heavy(UiKit.label("", UiKit.FS_TITLE, Palette.UI_TEXT)) as Label

@@ -6,6 +6,8 @@ extends Control
 
 ## 目前選取（或滑鼠指到）的項目的一句說明；背包畫面底部說明列顯示它。
 signal hint_changed(text: String)
+## 這一頁要在底部按鍵列多加的項目改變了（例如詳情說明超出面板，要提示可以捲動）。
+signal legend_changed
 
 const Labels := preload("res://ui/inventory/inventory_labels.gd")
 
@@ -59,6 +61,11 @@ func activate() -> void:
 
 ## 目前選取項目的一句說明（沒有則為空字串）。
 func current_hint() -> String:
+	return ""
+
+
+## 底部按鍵列要多加的項目（KeyLegend 範本寫法；沒有則為空字串）。
+func legend_extra() -> String:
 	return ""
 
 

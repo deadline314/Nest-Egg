@@ -53,6 +53,7 @@ func _entry_for(item: StoryItemData) -> InventoryEntry:
 	entry.detail_icon = ItemIcons.item_hd(item.icon)
 	entry.card_icon_scale = 1
 	entry.detail_icon_scale = 3
+	# 這一頁就是劇情道具：一般道具不再寫「劇情道具」，只有文件、錄音標出種類。
 	var kind := _kind_name(item)
 	entry.subtitle = kind
 	if StoryItems.is_new(item.id):
@@ -65,7 +66,7 @@ func _entry_for(item: StoryItemData) -> InventoryEntry:
 	var collectible := item.is_collectible()
 	if collectible:
 		var chapter_title := str(Story.chapter_info(item.chapter).get("title", ""))
-		entry.detail_tag = "%s　%s" % [kind, chapter_title] if not chapter_title.is_empty() else kind
+		entry.detail_tag = chapter_title if kind.is_empty() else ("%s　%s" % [kind, chapter_title] if not chapter_title.is_empty() else kind)
 		entry.detail_stats = PackedStringArray([Labels.get_text(&"story_chapter_count") %
 				[StoryItems.collected_count(item.chapter), StoryItems.collectible_total(item.chapter)]])
 	if not text.is_empty():
@@ -84,7 +85,7 @@ static func _kind_name(item: StoryItemData) -> String:
 			return Labels.get_text(&"story_document")
 		StoryItemData.Category.RECORDING:
 			return Labels.get_text(&"story_recording")
-	return Labels.get_text(&"story_key_item")
+	return ""
 
 
 func _on_selection_changed(previous: int, _current: int) -> void:

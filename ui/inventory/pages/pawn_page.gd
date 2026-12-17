@@ -69,8 +69,7 @@ func _redeem_entry(item: ConsumableData) -> InventoryEntry:
 	entry.detail_tag = Labels.get_text(&"redeem")
 	entry.detail_stats = PackedStringArray([
 		Labels.get_text(&"redeem_cost") % [cost, Progression.pawn_value(item)],
-		Labels.get_text(&"shop_owned") % [context.player.consumables.count(item.id), item.max_carry],
-		Labels.get_text(&"credits") % Progression.credits])
+		Labels.get_text(&"shop_owned") % [context.player.consumables.count(item.id), item.max_carry]])  # 信用點在右上角
 	entry.detail_body = Labels.get_text(&"redeem_rule")
 	entry.hint = Labels.get_text(&"redeem_hint") % [cost, item.display_name_for(Story.language)]
 	entry.action_label = Labels.get_text(&"redeem_action") % cost
