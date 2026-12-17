@@ -240,7 +240,12 @@ func _test_enemy_data() -> void:
 		for state: Variant in data.rig_actions.keys():
 			check(actions.has(str(data.rig_actions[state])), "%s: state %s plays an action that exists (%s)" % [file, state, data.rig_actions[state]])
 		if data.behavior != null:
-			var source := (data.behavior as GDScript).source_code
+			# 狀態可以定義在父腳本（例如督察繼承打手的撲斬）。
+			var source := ""
+			var script := data.behavior as GDScript
+			while script != null:
+				source += script.source_code
+				script = script.get_base_script() as GDScript
 			for state: Variant in data.rig_actions.keys():
 				check(source.contains('&"%s"' % str(state)), "%s: the behaviour has a state named %s" % [file, state])
 	check(found >= 5, "several enemies have rig actions (%d)" % found)

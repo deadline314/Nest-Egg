@@ -77,7 +77,11 @@ def script_sounds(res_path: str) -> list[str]:
     path = ROOT / res_path.replace("res://", "")
     if not path.exists():
         return []
-    return sorted(set(re.findall(r'Sfx\.play\w*\(&"(\w+)"', path.read_text(encoding="utf-8"))))
+    text = path.read_text(encoding="utf-8")
+    # 以路徑繼承另一支行為腳本（extends "res://…"）時，父腳本的聲音也算。
+    parent = re.match(r'extends\s+"(res://[^"]+)"', text)
+    inherited = script_sounds(parent.group(1)) if parent else []
+    return sorted(set(re.findall(r'Sfx\.play\w*\(&"(\w+)"', text)) | set(inherited))
 
 
 def cell(name: str, counts: Counter, total_kind: str) -> str:
