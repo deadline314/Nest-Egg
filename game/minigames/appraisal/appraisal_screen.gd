@@ -38,10 +38,17 @@ const STAMP_FOOT := Vector2(40, 320)       # 印章底邊中點
 const STAMP_HEIGHT := 46.0
 const INKPAD_CENTER := Vector2(60, 254)    # 印泥在印章後面，檯燈底下
 const INKPAD_WIDTH := 40.0
-const LAMP_FOOT := Vector2(46, 222)
-const LAMP_SCALE := 0.75
+## 檯燈是離鏡頭最近的前景，照實際比例（銀行檯燈高約 38 公分，比客人近）從左緣、上緣與下緣切出去，只看得到燈罩下半與燈桿。
+## LAMP_STEM 是燈桿在貼圖寬度的位置（0～1），LAMP_STEM_X 是它在畫面上的 x。
+const LAMP_HEIGHT := 560.0
+const LAMP_TOP := -75.0
+const LAMP_STEM := 0.52
+const LAMP_STEM_X := 8.0
+## 銅鈴寬約 8 公分，放在櫃台遠端。
 const BELL_FOOT := Vector2(384, 226)
-const BELL_SCALE := 0.8
+const BELL_WIDTH := 64.0
+## 標題在燈罩右邊、客人頭像左邊；放不下（英文字距寬）就縮小字。
+const TITLE_AT := Vector2(172, 26)
 const PUSH_ZONE := Rect2(246, 222, 40, 34)  # 墊子靠客人那一側：把東西往這裡推回去
 const PUSH_TOWARD := Vector2(70, -60)       # 推回去：從墊子中間往客人那邊（櫃台遠端）滑
 const PORTRAIT := Rect2(404, 22, 212, 212)
@@ -51,6 +58,7 @@ const LINE_BOX := Rect2(420, 240, 206, 70)
 const LOUPE_CENTER := Vector2(176, 138)
 const LOUPE_RADIUS := 100.0
 const NOTE_BOX := Rect2(70, 268, 250, 56)
+const NOTE_CLEARANCE := 4.0
 const LEDGER_BOX := Rect2(104, 54, 432, 240)
 const LOUPE_SEGMENTS := 48
 ## 帳本與票上的手寫字用哪一個字型角色；介面線定案手寫字型後改這裡。
@@ -554,8 +562,41 @@ func wrap(font: Font, line: String, px: int, width: float) -> PackedStringArray:
 			if lines.size() <= count or limit >= width:
 				break
 			limit = minf(width, limit * 1.06)
+		if lines.size() == 2:
+			lines = _break_at_pause(tokens, widths, width, lines)
 	_wrapped[key] = lines
 	return lines
+
+
+## 兩行時，能在逗號或句號後斷就在那裡斷（兩邊都放得下、離平均斷點不到半行），不從詞中間切開。
+func _break_at_pause(tokens: PackedStringArray, widths: PackedFloat32Array, width: float, fallback: PackedStringArray) -> PackedStringArray:
+	var total := 0.0
+	for w in widths:
+		total += w
+	var best := -1
+	var best_gap := total / 4.0
+	var used := 0.0
+	for i in tokens.size() - 1:
+		used += widths[i]
+		var token := tokens[i].strip_edges()
+		if token.is_empty() or not "、，,；。！？.!?".contains(token.right(1)):
+			continue
+		if used > width or total - used > width:
+			continue
+		var gap := absf(used - total * 0.5)
+		if gap < best_gap:
+			best_gap = gap
+			best = i
+	if best < 0:
+		return fallback
+	var first := ""
+	var second := ""
+	for i in tokens.size():
+		if i <= best:
+			first += tokens[i]
+		else:
+			second += tokens[i]
+	return PackedStringArray([first.strip_edges(), second.strip_edges()])
 
 
 func _greedy(tokens: PackedStringArray, widths: PackedFloat32Array, limit: float) -> PackedStringArray:
@@ -614,6 +655,18 @@ static func _tokens(line: String) -> PackedStringArray:
 # --- 幾何（畫面與滑鼠命中共用） --------------------------------------------------
 
 ## 整體圖在櫃台上的位置：照實物寬度放，底邊貼著墊子。
+## 凜的一句放在放大鏡下方；壓到桌上的東西就往下移到它下面，下面放不下再移到它左邊。
+static func note_block(size: Vector2, item: Rect2) -> Rect2:
+	var block := Rect2(Vector2(LOUPE_CENTER.x - size.x * 0.5, NOTE_BOX.position.y + 6.0), size)
+	var avoid := item.grow(NOTE_CLEARANCE)
+	if not block.intersects(avoid):
+		return block
+	var below := Rect2(Vector2(block.position.x, avoid.end.y), size)
+	if below.end.y <= NOTE_BOX.end.y + 14.0:
+		return below
+	return Rect2(Vector2(maxf(6.0, avoid.position.x - size.x), block.position.y), size)
+
+
 func item_rect() -> Rect2:
 	var size := Vector2(1, 1) if _item_tex == null else Vector2(_item_tex.get_size())
 	var width := float((_round.get("item", {}) as Dictionary).get("width_cm", 5.0)) * PX_PER_CM
@@ -721,12 +774,12 @@ class _Stage:
 		_draw_customer()
 		_draw_light()
 		_draw_tex(s.art("counter"), Rect2(0, COUNTER_TOP, 640, 360 - COUNTER_TOP), Color.WHITE)
-		_draw_sprite(s.art("lamp"), LAMP_FOOT, LAMP_SCALE)
-		_draw_sprite(s.art("bell"), BELL_FOOT, BELL_SCALE)
+		_draw_bell()
 		_draw_inkpad()
 		_draw_ticket()
 		_draw_item()
 		_draw_stamp()
+		_draw_lamp()
 		if zoom > 0.0:
 			draw_rect(Rect2(0, COUNTER_TOP, 640, 360 - COUNTER_TOP), Color(0.01, 0.012, 0.02, 0.72 * zoom))
 		_draw_title(open)
@@ -757,12 +810,17 @@ class _Stage:
 		var kicker := Typography.font(&"kicker")
 		var kicker_size := UiKit.role_size(&"kicker")
 		var title: String = s.data.title_for(s._language)
-		_shadowed_line(kicker, Vector2(24, 26), title, kicker_size, Color(UiStyle.color(&"ink"), 0.9 * open))
-		if s.phase != Phase.LEDGER:
-			var body := Typography.font(&"body")
-			var count: String = s.text("round") % [s.customer + 1, s.data.rounds.size()]
-			var w := kicker.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, kicker_size).x
-			_shadowed_line(body, Vector2(32 + w, 26), count, UiKit.role_size(&"body"), Color(UiStyle.color(&"muted"), open))
+		var body := Typography.font(&"body")
+		var count: String = s.text("round") % [s.customer + 1, s.data.rounds.size()] if s.phase != Phase.LEDGER else ""
+		var count_width := body.get_string_size(count, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.role_size(&"body")).x if not count.is_empty() else 0.0
+		var room := PORTRAIT.position.x - 10.0 - TITLE_AT.x - count_width - 8.0
+		var size := kicker_size
+		while size > kicker_size * 0.6 and kicker.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > room:
+			size -= 1
+		_shadowed_line(kicker, TITLE_AT, title, size, Color(UiStyle.color(&"ink"), 0.9 * open))
+		if not count.is_empty():
+			var w := kicker.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+			_shadowed_line(body, TITLE_AT + Vector2(w + 8.0, 0.0), count, UiKit.role_size(&"body"), Color(UiStyle.color(&"muted"), open))
 
 	# --- 客人 ---
 
@@ -838,6 +896,19 @@ class _Stage:
 			return
 		var size := Vector2(tex.get_size()) * scale
 		draw_texture_rect(tex, Rect2(foot - Vector2(size.x * 0.5, size.y), size), false, modulate)
+
+	func _draw_lamp() -> void:
+		var tex := screen.art("lamp")
+		if tex == null:
+			return
+		var size := Vector2(LAMP_HEIGHT * float(tex.get_width()) / float(tex.get_height()), LAMP_HEIGHT)
+		draw_texture_rect(tex, Rect2(Vector2(LAMP_STEM_X - size.x * LAMP_STEM, LAMP_TOP), size), false)
+
+	func _draw_bell() -> void:
+		var tex := screen.art("bell")
+		if tex == null:
+			return
+		_draw_sprite(tex, BELL_FOOT, BELL_WIDTH / float(tex.get_width()))
 
 	func _draw_inkpad() -> void:
 		var tex := screen.art("inkpad")
@@ -1209,11 +1280,16 @@ class _Stage:
 		var px := UiKit.role_size(&"heading")
 		var shown := clampf((s.phase_time() - 0.2) / 0.25, 0.0, 1.0)
 		var rows := s.wrap(body, note, px, NOTE_BOX.size.x)
-		var y := NOTE_BOX.position.y + px + 8.0
+		var line_height := px + 5.0
+		var block_width := 0.0
+		for row in rows:
+			block_width = maxf(block_width, body.get_string_size(row, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
+		var block := AppraisalScreen.note_block(Vector2(block_width, rows.size() * line_height), s.item_rect())
+		var y := block.position.y + px
 		for row in rows:
 			var w := body.get_string_size(row, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
-			_shadowed_line(body, Vector2(LOUPE_CENTER.x - w * 0.5, y), row, px, Color(RIN_TINT, shown))
-			y += px + 5.0
+			_shadowed_line(body, Vector2(block.get_center().x - w * 0.5, y), row, px, Color(RIN_TINT, shown))
+			y += line_height
 
 	# --- 帳本 ---
 

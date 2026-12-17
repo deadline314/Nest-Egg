@@ -1,0 +1,7 @@
+{
+ "prompt": "This is an RGBA image with transparency. Anime cel-shaded illustration in the style of Studio Trigger's Cyberpunk Edgerunners: flat muted colors, bold clean black outlines, hard-edged two-tone shading, one small lit accent at most. A classic banker's desk lamp seen from the side at eye level: a long half-cylinder shade of dark emerald green glass, its inside glowing warm white where the bulb is, a slim brass stem rising from a heavy round brass base, a small brass pull chain hanging under the shade. Brass worn darker at the edges, the green glass with one soft highlight along its top. A single object on its own, centred, filling about four fifths of the frame, lit from the upper right by soft morning daylight from a window, no hands, no table, no text, no letters, no numbers, no logo. The image has alpha channel and the background is transparent.",
+ "w": 1024,
+ "h": 1024,
+ "steps": 30,
+ "seed": 6701
+}
