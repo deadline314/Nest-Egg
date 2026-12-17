@@ -30,7 +30,7 @@ EGRET_PROPS = ("egret_equipment_bag", "egret_closed_umbrella")
 
 RIN_START, RIN_AT = 360.0, 182.0  # 從巷子右邊走過來，停在亭子前、面向話機（話筒在手臂內）
 RIN_PALM = [73, 40]
-EAR = [RIN_AT - 1.0, 186.0]       # 握話筒的手在耳朵下面，聽筒貼著耳朵、不擋臉（面向左；錄影量的）
+EAR = [RIN_AT + 3.0, 189.0]       # 手在耳後、下顎線後面，聽筒貼著耳朵；鏡頭這一側的臉（嘴、眼睛）不被擋（面向左）
 
 SHOT_WIDE = dict(x=270.0, y=196.0, zoom=1.15)
 SHOT_CALL = dict(x=196.0, y=196.0, zoom=2.4)     # 她和話機：頭、話筒、撥號盤
