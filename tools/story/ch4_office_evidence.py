@@ -1,6 +1,7 @@
 """Office evidence and an optional factory recording for Hollow Shell."""
 
 from ch1_closure import Option, Quest, QuestStep, all_of, flag, grant, item, negate, set_flag
+from ch4_ledger_page import ledger_steps
 
 LEDGER_DOCUMENT = "ch4_original_ledger_copy"
 OFFICE_OPEN = "ch4_office_access"
@@ -37,10 +38,9 @@ def add_office_evidence(source, dispatch):
     source.add("ch4_t_ledger_needs_slip", "12", (
         ("rin", "沒有病房的取件聯，我不知道原帳裡是哪一批。"),
     ), when=all_of(flag(OFFICE_OPEN), negate(item(WARD_SLIP))))
-    source.add("ch4_t_ledger_page", "12", (
-        ("rin", "受錨者是我，付這筆的人欄位卻遮住了。"),
-        ("lamp", "錨人會替受錨者分擔復原的代價。這張表只寫當時的耗損，寫的人把名字藏了。"),
-    ), when=all_of(can_read, negate(flag(LEDGER_READ))), mode="animated", completion=(set_flag(LEDGER_READ),))
+    # CH4-3 後半：辦公室遠景與帳本特寫（ST-70，ch4_ledger_page）
+    source.add("ch4_t_ledger_page", "12", steps=ledger_steps(),
+               when=all_of(can_read, negate(flag(LEDGER_READ))), mode="animated", completion=(set_flag(LEDGER_READ),))
     source.add("ch4_t_ledger_read_again", "12", (
         ("rin", "這一頁的數字連著塗黑的欄位。我想把原樣保留下來。"),
     ), when=all_of(can_read, flag(LEDGER_READ), negate(flag(LEDGER_SAVED))), options=(

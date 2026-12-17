@@ -1,0 +1,55 @@
+{
+ "camera": {
+  "pos": [
+   320.0,
+   180.0
+  ],
+  "zoom": 1.0
+ },
+ "floor": 330.0,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#141414",
+   "bottom": "#24201a",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scenes/factory_office.webp",
+   "pos": [
+    -64,
+    -36.0
+   ],
+   "scale": 0.5,
+   "filter": "linear",
+   "source_width": 1536
+  },
+  {
+   "kind": "window_rain",
+   "windows": [
+    [
+     262.0,
+     106.0,
+     208.0,
+     58.0
+    ]
+   ],
+   "inside": true
+  },
+  {
+   "kind": "glow",
+   "pos": [
+    222.0,
+    146.0
+   ],
+   "radius": 90,
+   "color": "#ffcf8a",
+   "intensity": 0.8,
+   "additive": true,
+   "alpha": 0.45,
+   "pulse": 0.05,
+   "pulse_depth": 0.1
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "camera": {
+  "pos": [
+   320.0,
+   180.0
+  ],
+  "zoom": 1.0
+ },
+ "floor": 330.0,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#120c08",
+   "bottom": "#2a1c12",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "id": "ledger",
+   "path": "res://art/environment/scene_props/ch4_ledger/ch4_ledger__cover.png",
+   "pos": [
+    64.0,
+    36.0
+   ],
+   "scale": 0.4,
+   "source_width": 1280,
+   "filter": "linear",
+   "lighting": "baked",
+   "states": {
+    "page": {
+     "path": "res://art/environment/scene_props/ch4_ledger/ch4_ledger__page.png"
+    }
+   }
+  },
+  {
+   "kind": "glow",
+   "pos": [
+    250,
+    70
+   ],
+   "radius": 320,
+   "color": "#ffd9a0",
+   "intensity": 0.5,
+   "additive": true,
+   "alpha": 0.16
+  }
+ ]
+}

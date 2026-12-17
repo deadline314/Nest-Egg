@@ -1950,11 +1950,219 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
+     "do": "scene",
+     "id": "ch4_rail_handoff",
+     "pos": [
+      300,
+      296.8
+     ],
+     "zoom": 0.9,
+     "fade": 0.0
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "idle",
+     "time": 0.0
+    },
+    {
+     "do": "actor",
+     "id": "egret",
+     "kind": "egret",
+     "pos": [
+      300.0,
+      352.0
+     ],
+     "facing": 1,
+     "scale": 2.6,
+     "weapon": "",
+     "pose": "slump",
+     "pose_reason": "清理戰打到一半，鷺被打倒，坐在地上背靠固定欄杆，起不來。",
+     "pose_support": "臀部與大腿貼著廠房地板 y352，背靠欄杆；近側腳掌踩地、遠側腿伸直靴跟著地。",
+     "layer": 0,
+     "hands_still": true
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 1.8
+    },
+    {
+     "do": "camera",
+     "pos": [
+      330,
+      302.3
+     ],
+     "zoom": 1.0,
+     "time": 3.6
+    },
+    {
+     "do": "wait",
+     "time": 3.8
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      720.0,
+      352.0
+     ],
+     "facing": -1,
+     "scale": 2.6,
+     "weapon": "",
+     "layer": 2,
+     "hands_still": true
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      418.0,
+      352.0
+     ],
+     "time": 1.5,
+     "wait": true,
+     "pose": "run"
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      348.0,
+      352.0
+     ],
+     "time": 1.4,
+     "wait": true
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "kneel_both",
+     "pose_reason": "凜雙膝跪在鷺的靴子前、上身前傾，把終端捧到她手邊，不跨過她。",
+     "pose_support": "兩膝與兩腳腳尖都在廠房地板 y352。"
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "camera",
+     "pos": [
+      340,
+      310.6
+     ],
+     "zoom": 1.2,
+     "time": 2.2
+    },
+    {
      "do": "say",
      "speaker": "rin",
      "text": "妳把手給我。我先拿終端接上。",
      "ja": "手を貸して。端末をつなぐ。",
      "en": "Give me your hand. I'll connect the terminal."
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "space": "prop",
+     "prop": "rail_terminal",
+     "to": [
+      92.0,
+      80.0
+     ],
+     "time": 0.8,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 0.2
+    },
+    {
+     "do": "prop_move",
+     "id": "rail_terminal_denied",
+     "to": [
+      297.84,
+      307.21
+     ],
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "prop_move",
+     "id": "rail_terminal",
+     "to": [
+      297.84,
+      307.21
+     ],
+     "time": 1.3,
+     "wait": true
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "to": [
+      298.0,
+      316.0
+     ],
+     "time": 1.6,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "sfx",
+     "id": "beep",
+     "volume": -20
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "reading",
+     "time": 0.5
+    },
+    {
+     "do": "wait",
+     "time": 1.6
+    },
+    {
+     "do": "say",
+     "speaker": "lamp",
+     "text": "這是第兩百一十……",
+     "ja": "これで二百十……",
+     "en": "That makes two hundred and…"
+    },
+    {
+     "do": "prop_visible",
+     "id": "rail_terminal_denied",
+     "visible": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "rail_terminal",
+     "visible": false
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "denied",
+     "time": 0.15
     },
     {
      "do": "say",
@@ -1964,14 +2172,250 @@
      "en": "Revival cannot be performed."
     },
     {
+     "do": "wait",
+     "time": 1.8
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "to": [
+      297.0,
+      312.0
+     ],
+     "time": 0.4,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "to": [
+      298.0,
+      316.0
+     ],
+     "time": 0.3,
+     "wait": false,
+     "angle": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "rail_terminal",
+     "visible": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "rail_terminal_denied",
+     "visible": false
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "reading",
+     "time": 0.2
+    },
+    {
+     "do": "wait",
+     "time": 0.9
+    },
+    {
+     "do": "prop_visible",
+     "id": "rail_terminal_denied",
+     "visible": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "rail_terminal",
+     "visible": false
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "denied",
+     "time": 0.15
+    },
+    {
+     "do": "wait",
+     "time": 2.6
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "to": [
+      304.0,
+      321.0
+     ],
+     "time": 0.35,
+     "wait": false,
+     "angle": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.5,
+     "wait": false
+    },
+    {
+     "do": "prop_move",
+     "id": "rail_terminal",
+     "to": [
+      331.0,
+      323.86
+     ],
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "prop_move",
+     "id": "rail_terminal_denied",
+     "to": [
+      331.0,
+      323.86
+     ],
+     "time": 0.3,
+     "wait": true,
+     "angle": -0.22
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "release": true,
+     "time": 0.9,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 1.4
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "to": [
+      269.0,
+      315.0
+     ],
+     "time": 1.0,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "office_badge",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "space": "prop",
+     "prop": "office_badge",
+     "to": [
+      27.0,
+      10.0
+     ],
+     "time": 0.2,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "prop_move",
+     "id": "office_badge",
+     "to": [
+      304.0,
+      310.0
+     ],
+     "time": 1.4,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
      "do": "say",
      "speaker": "egret",
      "text": "原帳在樓上。妳自己看。",
      "ja": "原簿は上にある。自分の目で見て。",
      "en": "The original ledger is upstairs. Look for yourself."
+    },
+    {
+     "do": "wait",
+     "time": 1.2
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "space": "prop",
+     "prop": "office_badge",
+     "to": [
+      27.0,
+      72.0
+     ],
+     "time": 0.9,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "front",
+     "release": true,
+     "time": 1.6,
+     "wait": false
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "prop_move",
+     "id": "office_badge",
+     "to": [
+      326.0,
+      304.0
+     ],
+     "time": 1.1,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 1.6
+    },
+    {
+     "do": "camera",
+     "pos": [
+      300,
+      296.8
+     ],
+     "zoom": 0.9,
+     "time": 4.5
+    },
+    {
+     "do": "wait",
+     "time": 4.8
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 2.5
     }
    ],
-   "overlay": true,
+   "pose_policy": "supported",
    "silence_music": true,
    "when": {
     "all": [
@@ -2147,6 +2591,81 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "scene",
+     "id": "ch4_ledger_office",
+     "pos": [
+      320,
+      180
+     ],
+     "zoom": 1.0,
+     "fade": 1.2
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "camera",
+     "pos": [
+      300,
+      172
+     ],
+     "zoom": 1.3,
+     "time": 3.6
+    },
+    {
+     "do": "wait",
+     "time": 3.8
+    },
+    {
+     "do": "sfx",
+     "id": "foley_paper",
+     "volume": -12
+    },
+    {
+     "do": "scene",
+     "id": "ch4_ledger_insert",
+     "pos": [
+      320,
+      180
+     ],
+     "zoom": 1.0,
+     "fade": 0.5
+    },
+    {
+     "do": "wait",
+     "time": 1.4
+    },
+    {
+     "do": "sfx",
+     "id": "foley_paper",
+     "volume": -10
+    },
+    {
+     "do": "prop",
+     "id": "ledger",
+     "state": "page"
+    },
+    {
+     "do": "wait",
+     "time": 1.6
+    },
+    {
+     "do": "camera",
+     "pos": [
+      424.0,
+      190.0
+     ],
+     "zoom": 1.6,
+     "time": 2.0,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
      "do": "say",
      "speaker": "rin",
      "text": "受錨者是我，付這筆的人欄位卻遮住了。",
@@ -2154,14 +2673,27 @@
      "en": "I'm listed as the recipient. The person who paid for this is blacked out."
     },
     {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
      "do": "say",
      "speaker": "lamp",
      "text": "錨人會替受錨者分擔復原的代價。這張表只寫當時的耗損，寫的人把名字藏了。",
      "ja": "錨人は受け手に代わって復元の代償を一部負う。この表は当時の消耗だけを記していて、名前は伏せてある。",
      "en": "An anchor shares the recipient's cost of restoration. This page records the depletion at the time. Whoever wrote it hid the name."
+    },
+    {
+     "do": "wait",
+     "time": 2.4
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 1.5
     }
    ],
-   "overlay": true,
+   "pose_policy": "supported",
    "when": {
     "all": [
      {

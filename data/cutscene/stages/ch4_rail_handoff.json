@@ -1,0 +1,217 @@
+{
+ "camera": {
+  "pos": [
+   330,
+   262
+  ],
+  "zoom": 1.0
+ },
+ "floor": 352.0,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#0d1418",
+   "bottom": "#1a2024",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scenes/abandoned_factory.webp",
+   "pos": [
+    -64,
+    -36.0
+   ],
+   "scale": 0.5,
+   "filter": "linear",
+   "source_width": 1536,
+   "modulate": "#9aa6ad"
+  },
+  {
+   "kind": "rain",
+   "id": "skylight_rain",
+   "area": [
+    150.0,
+    -36.0,
+    70.0,
+    390.0
+   ],
+   "count": 70,
+   "opacity": 0.34,
+   "wind": -0.06,
+   "color": "#b9c6cf"
+  },
+  {
+   "kind": "motes",
+   "id": "skylight_mist",
+   "count": 16,
+   "color": "#cfdbe4",
+   "opacity": 0.22,
+   "area": [
+    140,
+    200,
+    110,
+    150
+   ],
+   "drift": [
+    -1,
+    6
+   ],
+   "size": 1.2
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/abandoned_factory/abandoned_factory__gallery_railing.png",
+   "pos": [
+    190.0,
+    260.1
+   ],
+   "scale": 0.4338,
+   "filter": "linear",
+   "source_width": 579
+  },
+  {
+   "kind": "sprite",
+   "id": "rail_terminal",
+   "path": "res://art/environment/scene_props/abandoned_factory/abandoned_factory__rail_terminal.png",
+   "pos": [
+    356.0,
+    288.0
+   ],
+   "scale": 0.3257,
+   "filter": "linear",
+   "source_width": 99,
+   "region": [
+    0.0,
+    0.0,
+    99.0,
+    136.0
+   ],
+   "pivot": [
+    49.5,
+    68.0
+   ],
+   "glow": true,
+   "visible": true,
+   "support": "夾在欄杆柱子側面，之後落在地上"
+  },
+  {
+   "kind": "sprite",
+   "id": "rail_terminal_denied",
+   "path": "res://art/environment/scene_props/abandoned_factory/abandoned_factory__rail_terminal_denied.png",
+   "pos": [
+    356.0,
+    288.0
+   ],
+   "scale": 0.3257,
+   "filter": "linear",
+   "source_width": 99,
+   "region": [
+    0.0,
+    0.0,
+    99.0,
+    136.0
+   ],
+   "pivot": [
+    49.5,
+    68.0
+   ],
+   "glow": true,
+   "visible": false,
+   "support": "夾在欄杆柱子側面，之後落在地上"
+  },
+  {
+   "kind": "glow",
+   "id": "terminal_glow",
+   "pos": [
+    356.0,
+    288.0
+   ],
+   "radius": 46,
+   "color": "#7fe3ee",
+   "intensity": 0.7,
+   "additive": true,
+   "alpha": 0.35,
+   "pulse": 0.5,
+   "pulse_depth": 0.25
+  },
+  {
+   "kind": "glow",
+   "id": "terminal_glow_red",
+   "pos": [
+    331.0,
+    323.8553535353535
+   ],
+   "radius": 46,
+   "color": "#ff5a5a",
+   "intensity": 0.7,
+   "additive": true,
+   "alpha": 0.0
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/common/common__staff_badge.png",
+   "pos": [
+    268.0,
+    318.0
+   ],
+   "scale": 0.1637,
+   "filter": "linear",
+   "source_width": 54,
+   "id": "office_badge",
+   "visible": false,
+   "depth": "front",
+   "pivot": [
+    27.0,
+    65.0
+   ],
+   "support": "收在鷺的外套裡，之後拿在兩人手上"
+  }
+ ],
+ "light_states": {
+  "idle": {
+   "lights": [
+    1.0,
+    0.6,
+    0.0
+   ],
+   "layers": {
+    "terminal_glow": 0.35,
+    "terminal_glow_red": 0.0
+   }
+  },
+  "reading": {
+   "lights": [
+    1.0,
+    1.3,
+    0.0
+   ],
+   "layers": {
+    "terminal_glow": 0.8,
+    "terminal_glow_red": 0.0
+   }
+  },
+  "denied": {
+   "lights": [
+    1.0,
+    0.0,
+    1.0
+   ],
+   "layers": {
+    "terminal_glow": 0.0,
+    "terminal_glow_red": 0.55
+   }
+  }
+ },
+ "furniture": [
+  {
+   "id": "gallery_railing",
+   "kind": "guard_rail",
+   "rect": [
+    190.0,
+    260.1,
+    251.16,
+    81.9
+   ]
+  }
+ ]
+}
