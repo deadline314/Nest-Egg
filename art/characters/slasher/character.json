@@ -21,12 +21,12 @@
     "torso": {
       "file": "parts/torso.png",
       "size": [
-        186,
-        286
+        191,
+        292
       ],
       "pivot": [
         101.01,
-        258.41
+        264.41
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
