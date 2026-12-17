@@ -67,6 +67,13 @@ def build(kit):
     alley.prop("basement_door__voice_lock", POINT[1], y=16, support="wall",
               react="ch5_voice_lock_status")
     alley.prop("basement_door__caged_bulb", 43, y=14, support="wall")
+    # 混合版（BG-124）：後巷窄，維修架的托架、漏水管、聲音鎖和籠燈都掛在牆上，所以整條是正常大小的平房牆，
+    # 上面照舊看得到天空。用當舖後面那兩棟鄰樓（紅磚樓、灰藍灰泥樓）和一面鐵捲門灰牆：
+    # 門前都是空牆（往港區街道第 4 欄、當舖後門第 30 欄、地下室樓梯第 47 欄），聲音鎖掛在空牆上。
+    alley.buildings = [(0, "street_brick", "331", [], "010"),      # 回港區街道的門
+                       (12, "street_slate", "13323", [], "01010"),  # 維修架後面：鐵窗、空牆、捲門；當舖後門在第 30 欄
+                       (32, "street_depot", "01", [], "00"),        # 「小心地滑」牌後面的鐵捲門
+                       (40, "street_brick", "331", [], "010")]      # 聲音鎖與籠燈的空牆、地下室樓梯的門、一扇鐵窗
     alley.features = {
         "landmark": "聲音鎖在隊尾的籠燈下。",
         "loop": "後巷可通往當舖後門和港區街道。",
