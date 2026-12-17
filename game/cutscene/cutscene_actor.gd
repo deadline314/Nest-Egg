@@ -10,6 +10,8 @@ const STAGE_SHADOW_SINK := 4.0
 const POSES: PackedStringArray = ["idle", "walk", "run", "crouch", "aim_up", "block", "dead", "jump", "sit", "lean", "squat", "stoop", "wave", "listen", "rest", "kneel", "low_kneel", "kneel_both", "lie", "lie_pillow", "carried", "half_squat"]
 const BREATH_PERIOD := 3.2
 
+## 過場演員與 NPC 走路的腳步（BG-132）：比玩家小，跟著腳下的地面。
+const FOOTSTEP_DB := -6.0
 var actor_id: StringName = &""
 ## 劇本裡講話的人（章節 speakers 的 id）：說這個人的台詞時，這個演員會點頭比手勢。沒有指定就用 actor_id。
 var speaker_id: StringName = &""
@@ -67,6 +69,7 @@ func setup(id: StringName, kind: String, portrait_path: String, unit_scale: floa
 			# 過場放大後發光層收斂（縮放 1 不變，1.9 約 0.83，3.4 約 0.62）；鞋底的光保留，不比臉亮。
 			rig.stage_glow_scale = clampf(1.15 / sqrt(maxf(unit_scale, 0.01)), 0.5, 1.0)
 			rig.set_weapon(weapon)
+			rig.footstep_db = FOOTSTEP_DB
 			_input.two_handed = weapon != ""
 			return true
 		rig.queue_free()

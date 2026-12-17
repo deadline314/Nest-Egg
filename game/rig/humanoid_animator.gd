@@ -1299,6 +1299,11 @@ func is_stepping() -> bool:
 	return _gait_on and _gait_w > 0.5
 
 
+## 目前步伐相對跑步速度的比例（0＝站著、1＝全速跑），腳步聲的大小用。
+func gait_speed_ratio() -> float:
+	return _gait_speed_ratio
+
+
 ## 領走自上次呼叫以來的落腳次數（每隻腳著地一次）。
 func consume_footfalls() -> int:
 	var count := _footfalls
