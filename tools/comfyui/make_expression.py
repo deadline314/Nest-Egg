@@ -8,7 +8,8 @@ The blink pictures (make_eye_states.py) only move the eyelid; a scene sometimes 
      prompt; a finished job is reused, so only the first run needs the GPU.
   2. every changed blob larger than a few pixels (eye, mouth) becomes part of the mask, as boxes grown by 3 px,
      unless the spec already has a reviewed mask for this expression.
-  3. <work>/eyes/<name>.png = 07_refined/head.png with only the pixels inside the mask replaced, alpha untouched;
+  3. <work>/eyes/<name>.png = 07_refined/head.png with only the pixels inside the mask replaced (not the 2 px next to
+     transparency, so the outline stays the original), alpha untouched;
      its hash goes into the spec. cut_layers renders it like the blink pictures (texture eye_states.expressions.<name>.texture).
 Look at <work>/eyes/<name>_review.png (open | expression, mask outlined) before building the textures.
 """
@@ -29,6 +30,10 @@ EXPRESSIONS = {
              "Close the eye completely: the eyelid is shut, a single dark downward-curved lash line where the eye was. "
              "Close the mouth: the lips are pressed together in a flat, tired line, no teeth showing, no smile, the corner of the mouth "
              "level, the jaw relaxed. Same skin tone, same line weight and shading. Keep the hair, ear, scar, neck and outline exactly unchanged."),
+    "gentle": (441, "head_gentle",
+               "Make the expression gentle and tender: the upper eyelid lowered halfway, a soft look downward, the eye still open. "
+               "Close the mouth into a small, soft, closed-lip smile, one corner raised slightly, no teeth showing. "
+               "Same skin tone, same line weight and shading. Keep the hair, ear, scar, neck and outline exactly unchanged."),
 }
 RGBA = ("This is an RGBA image with transparency. ", " The image has alpha channel and the background is transparent.")
 MIN_BLOB = 80   # eye and mouth are hundreds of pixels; stray hair-tip changes are a few dozen and stay untouched
@@ -89,7 +94,10 @@ def main() -> None:
     canvas = Image.new("L", (head.shape[1], head.shape[0]), 0)
     for polygon in polygons:
         ImageDraw.Draw(canvas).polygon([(round(x), round(y)) for x, y in polygon], fill=255)
-    mask = (np.asarray(canvas) > 0) & (head[:, :, 3] > 0)
+    # the silhouette outline is the original's: the 2 px band next to transparency keeps its pixels (Qwen paints its
+    # backdrop there and drops the dark line where the grin used to reach the profile)
+    interior = cv2.erode((head[:, :, 3] > 127).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    mask = (np.asarray(canvas) > 0) & interior
     out = head.copy()
     out[y0:y1, x0:x1, :3] = np.where(mask[y0:y1, x0:x1, None], edit, head[y0:y1, x0:x1, :3])
     target = eyes / f"{args.name}.png"

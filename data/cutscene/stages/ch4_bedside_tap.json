@@ -1,0 +1,133 @@
+{
+ "camera": {
+  "pos": [
+   320,
+   258
+  ],
+  "zoom": 0.92
+ },
+ "floor": 312.0,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#1b2023",
+   "bottom": "#2a3032",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scenes/nursing_ward.webp",
+   "pos": [
+    -64,
+    -36.0
+   ],
+   "scale": 0.5,
+   "filter": "linear",
+   "source_width": 1536
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scenes/nursing_ward_floor_ext.png",
+   "pos": [
+    -64,
+    396.0
+   ],
+   "scale": 0.5,
+   "filter": "linear",
+   "source_width": 1536
+  },
+  {
+   "kind": "rain",
+   "id": "window_rain",
+   "area": [
+    540.0,
+    24.0,
+    160.0,
+    176.0
+   ],
+   "count": 60,
+   "opacity": 0.22,
+   "wind": 0.04,
+   "color": "#c9d6de"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/gate_hall/gate_hall__desk_stool.png",
+   "pos": [
+    355.0,
+    277.2
+   ],
+   "scale": 0.1857,
+   "filter": "linear",
+   "source_width": 140
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/nursing_ward/nursing_ward__bedside_locker.png",
+   "pos": [
+    388.0,
+    226.2
+   ],
+   "scale": 0.325,
+   "filter": "linear",
+   "source_width": 192
+  },
+  {
+   "kind": "sprite",
+   "id": "linden_body",
+   "path": "res://art/environment/scene_props/ch4_ward/ch4_ward__linden_body.png",
+   "pos": [
+    490.0,
+    189.8
+   ],
+   "scale": 0.1625,
+   "filter": "linear",
+   "source_width": 448,
+   "support": "坐在自己的椅子上，椅腳與鞋底都在病房地板 y312"
+  },
+  {
+   "kind": "sprite",
+   "id": "linden_hand",
+   "path": "res://art/environment/scene_props/ch4_ward/ch4_ward__linden_hand.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.1625,
+   "filter": "linear",
+   "source_width": 87,
+   "pivot": [
+    78.3,
+    16.7
+   ],
+   "parent_prop": "linden_body",
+   "anchor": [
+    270.3,
+    428.7
+   ],
+   "support": "擱在腿上的毛巾上，手腕接著前臂"
+  }
+ ],
+ "furniture": [
+  {
+   "id": "visitor_stool",
+   "kind": "low_stool",
+   "rect": [
+    355.0,
+    277.2,
+    26.0,
+    34.8
+   ]
+  },
+  {
+   "id": "bedside_locker",
+   "kind": "table",
+   "rect": [
+    388.0,
+    256.0,
+    62.4,
+    56.0
+   ]
+  }
+ ]
+}

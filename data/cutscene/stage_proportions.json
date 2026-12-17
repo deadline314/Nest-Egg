@@ -23,6 +23,10 @@
    0.3,
    0.4
   ],
+  "low_stool": [
+   0.22,
+   0.26
+  ],
   "bar_stool": [
    0.43,
    0.48
@@ -197,7 +201,8 @@
   "stool",
   "bar_stool",
   "treatment_bed",
-  "floor_cushion"
+  "floor_cushion",
+  "low_stool"
  ],
  "props": {
   "radio_workbench__worn_stool": {
@@ -366,6 +371,16 @@
   },
   "common__staff_badge": {
    "kind": "id_badge"
+  },
+  "gate_hall__desk_stool": {
+   "kind": "low_stool"
+  },
+  "nursing_ward__bedside_locker": {
+   "kind": "table",
+   "body": [
+    0.35,
+    1.0
+   ]
   }
  }
 }

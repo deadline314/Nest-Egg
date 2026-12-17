@@ -15,6 +15,7 @@ from ch4_pawnshop_return import add_pawnshop_return  # noqa: E402
 import ch4_counter_note  # noqa: E402
 import ch4_ledger_page  # noqa: E402
 import ch4_rail_handoff  # noqa: E402
+import ch4_bedside_tap  # noqa: E402
 from ch4_factory_recording import add_factory_recording  # noqa: E402
 from ch1_closure import Binding, Option, ProductionSource, Quest, QuestStep, all_of, flag, grant, negate, say, set_flag  # noqa: E402
 from build_ch1_story import sfx, wait  # noqa: E402
@@ -119,11 +120,8 @@ def _living(source, dispatch):
 
 def _ward(source, dispatch):
     dispatch["linden"] = ["ch4_t_linden_meet", "ch4_t_linden_revisit"]
-    source.add("ch4_t_linden_meet", "03", (
-        ("linden", "妳要放東西嗎？先放這張桌子，我右手拿得比較穩。"),
-        ("rin", "我是凜。我在查轉介的事，想借妳床頭櫃裡那張公用的取件聯。"),
-        ("linden", "它收在下層。護士在走廊跟窗邊留了開法，妳可以去看看。"),
-    ), when=negate(flag(CONSENT)), completion=(set_flag(CONSENT),))
+    # CH4-2 你好，我是鷺（ST-70）：病房舞台演出，原本三句台詞與完成旗標不變
+    ch4_bedside_tap.add_bedside(source, when=negate(flag(CONSENT)), completion=(set_flag(CONSENT),))
     source.add("ch4_t_linden_revisit", "03", (
         ("linden", "公用的紙放在下層，上層放的是我自己的東西。"),
     ), when=flag(CONSENT), mode="animated")
@@ -398,7 +396,7 @@ def main():
     spec = build_spec()
     write_documents(spec.source, CHAPTER, ROOT / "data/story_items", 400)
     missing = write_chapter(spec, ROOT / f"data/story/{CHAPTER}.json")
-    for stage in (ch4_counter_note.STAGE, ch4_rail_handoff.STAGE, ch4_ledger_page.OFFICE, ch4_ledger_page.INSERT):
+    for stage in (ch4_counter_note.STAGE, ch4_bedside_tap.STAGE, ch4_rail_handoff.STAGE, ch4_ledger_page.OFFICE, ch4_ledger_page.INSERT):
         write_stage(stage)
     return int(bool(missing))
 
