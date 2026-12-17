@@ -1138,6 +1138,10 @@ def build_lounge():
     a.prop('revival_lounge__menu_board', 38, y=14)
     a.prop('revival_lounge__corner_plant_string_lights', 40)
     a.prop('revival_lounge__hat_coat_rack', 46)
+    # 六項第 3 項（BG-124）：每個畫面寬一件自己會動、一件碰到會動。進門的座位旁一台冒熱氣的餐車（給休息的人吃），
+    # 吧台另一頭多一組圓桌凳（凳子被撞到會晃）。
+    a.prop('revival_lounge__meal_cart', 13)
+    a.prop('revival_lounge__round_table_stools', 35)
     a.prop('revival_lounge__neon_glass_sign', 10, y=13)
     for x in (10, 24, 38, 50):
         a.lamp(x, 11)
@@ -1192,6 +1196,19 @@ def build_prologue():
     a.prop('pawnshop_front__trainer_power_cart', 94)
     a.prop('floor_marking', 101)
     a.prop('pawnshop_front__crate_pile', 112)
+    # 六項第 3 項（BG-124）：店裡與試貨區每個畫面寬一件自己會動、一件碰到會動——天花板垂下來的燈泡（晃）、
+    # 工作桌上收音機的燈（閃）、櫃台邊掛外套的衣帽架與試貨區的長凳、靶架（碰到會動），後門邊一個傘桶。
+    for x in (16, 62, 82, 100):
+        a.prop('pawnshop_front__hanging_bulb', x, y=11, support='wall')
+    a.prop('radio_workbench__cassette_deck', 27, dy=-31, support='prop', support_id='pawnshop_front__arms_workbench', support_x=26)
+    a.prop('revival_lounge__hat_coat_rack', 30)
+    a.prop('pawnshop_front__range_bench', 70)
+    a.prop('pawnshop_front__range_target_rack', 86, y=14, support='wall')
+    a.prop('harbor_street__umbrella_stand', 106)
+    # 讓試貨區一眼看得出是當舖後面試槍的地方（BG-124）：射擊線邊一座擺著待試槍的槍架，
+    # 訓練器那頭一個鎖著收進來還沒試的槍的櫃子。紅磚牆不加水管：兩頭只能斷在牆中間，還會壓到牆上掛的東西。
+    a.prop('weapon_racks__guard_rack', 53)
+    a.prop('weapon_racks__collector_cabinet', 97)
     # 燈跟著要看的東西走：每一站上方一盞（射擊線、靶與擋彈牆、橡膠靶、訓練器、衝刺線）。原本橡膠靶落在兩盞燈
     # 中間最暗的地方，只剩一塊黑影；一盞燈放在橡膠靶與訓練器中間則兩邊都照不亮。
     for x in (24, 36, 49, 60, 79, 91, 106):
@@ -1534,10 +1551,10 @@ THEMES = {
     'rooftop': ('rooftop', ['apartment', 'brick_block'], None, 0.22, 'sky_storm', ['rooftop']),
     'street': ('asphalt', ['shopfront', 'apartment', 'shutter_block'], None, 0.22, 'sky_storm', ['harbor_street', 'neon_market', 'night_harbor', 'pawnshop_front']),
     'booth_alley': ('asphalt', ['shutter_block', 'apartment'], None, 0.22, 'sky_storm', ['anchor_phone_booth', 'rain_chase_alley']),
-    'warehouse': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['dock_warehouse']),
-    'vault': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['dock_warehouse']),
+    'warehouse': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['dock_warehouse', 'abandoned_factory', 'mezzanine', 'sluice_hall']),
+    'vault': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['dock_warehouse', 'abandoned_factory', 'mezzanine', 'sluice_hall']),
     'lounge': ('facility_floor', ['facility_wall'], 'lounge_wall', 0.0, 'sky_storm', ['revival_lounge']),   # 牆照過場舞台：暖色木牆（NE-462）
-    'prologue': ('prologue_concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_storm', ['pawnshop_front', 'pawnshop_kitchen', 'harbor_street']),
+    'prologue': ('prologue_concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_storm', ['pawnshop_front', 'pawnshop_kitchen', 'harbor_street', 'radio_workbench', 'revival_lounge', 'weapon_racks']),
     'handoff': ('asphalt', ['facility_wall', 'shutter_block'], None, 0.22, 'sky_storm', ['clinic', 'revival_lounge', 'harbor_street', 'handoff']),
     'stall': ('asphalt', ['shopfront', 'shutter_block'], None, 0.22, 'sky_misty_dawn', ['dawn_noodle_stall']),
 }
@@ -1991,6 +2008,16 @@ def build_street():
     return area
 
 
+def pipe_ends(area, runs, low_row):
+    """沿牆兩條橫管的兩頭各接一段直管往上轉出畫面，不斷在牆中間（BG-124）。runs 是 (起欄, 終欄)；
+    終欄寫 None 表示那頭本來就收進別的東西後面（倉庫的直立輸送道），不再接直管。直管下緣對齊下面那條橫管。"""
+    width = 6.7   # pipe_vertical 的寬
+    for start, end in runs:
+        area.prop('pipe_vertical', start, y=low_row, support='wall')
+        if end is not None:
+            area.prop('pipe_vertical', end - 1, y=low_row, dx=16 - width, support='wall')
+
+
 def build_warehouse_pair():
     front, back = _build_warehouse_pair_v1()
     front, back = _v2_area(front), _v2_area(back)
@@ -2004,6 +2031,56 @@ def build_warehouse_pair():
     # 字元只在這裡用（MAP_GLYPHS.md）；之後每章一把，各用自己的字元。
     RES['⇶'] = 'res://data/weapon_grants/ch1_rifle.tres'
     back.put(10, 48, '⇶')
+    # 六項第 3 項（BG-124）：每個畫面寬一件自己會動、一件碰到會動。貨與搬運：地上一落一落包膜的棧板（走過膜會被帶動），
+    # 閘門邊與大廳裡的旋轉警示燈，平台底下垂著吊鏈。第 52～56 欄（看門狗的吊掛貨箱）照舊不放。
+    for i, x in enumerate((29, 40, 60, 80, 94, 108, 130, 150)):
+        front.prop('dock_warehouse__wrapped_pallets', x, flip=i % 2 == 1)
+    front.prop('dock_warehouse__hoist_chain', 28, y=36)
+    front.prop('dock_warehouse__hoist_chain', 44, y=36)   # 「吊車下」：貨櫃上方垂著的吊鏈
+    for x in (72, 88, 104, 140, 158):
+        front.prop('dock_warehouse__rotating_beacon', x)
+    for i, x in enumerate((14, 54, 74, 94, 114)):
+        back.prop('dock_warehouse__wrapped_pallets', x, flip=i % 2 == 0)
+    back.prop('dock_warehouse__hoist_chain', 30, y=30)    # 保險箱平台底下
+    back.prop('dock_warehouse__hoist_chain', 88, y=14)    # 上層走道底下，爬上去的路上看得到
+    for x in (12, 76, 97, 120):
+        back.prop('dock_warehouse__rotating_beacon', x)
+    # 倉庫是貨與搬運的地方（BG-124）：牆不再是一整片同樣的板子——高處開氣窗（外面在下雨、會閃電）、沿牆走水管、
+    # 立柱漆著淹水刻度；貨靠牆堆（棧板、箱、桶、貨櫃），搬運的設備停在貨旁（手推車、堆高機、吊鉤、門式吊車、輸送帶）。
+    # 全部在背景層，不動碰撞與打鬥的動線。
+    for x in (20, 76, 128):
+        front.prop('window_rain', x, y=40, support='wall')   # 站在地上抬頭看得到（畫面只有約 11 列高）
+    for x in (60, 64, 68, 100, 104, 108, 148, 152, 156):
+        for y in (39, 40):
+            front.prop('pipe_horizontal', x, y=y, support='wall')
+    pipe_ends(front, ((60, 72), (100, None), (148, 160)), 40)   # 第 100 段右端收進輸送道後面
+    for x in (36, 162):
+        front.prop('sluice_hall__pillar_stencil', x)
+    front.prop('pallet_stack', 4)
+    front.prop('mezzanine__abandoned_cart', 112)
+    front.prop('forklift', 143)
+    front.prop('abandoned_factory__hook_chain', 123, y=36, support='ceiling')   # 卸貨坑上方的吊鉤
+    back.prop('container_back', 100)
+    back.prop('crates_stack', 31)
+    back.prop('barrels', 36)
+    back.prop('pallet_stack', 108)
+    back.prop('abandoned_factory__broken_conveyor', 21)
+    back.prop('gantry_crane', 82)
+    back.prop('abandoned_factory__power_panel', 44)
+    back.prop('sluice_hall__maintenance_locker', 18)
+    back.prop('abandoned_factory__hook_chain', 70, y=14, support='ceiling')   # 上層走道底下
+    # 上層走道與中段平台也是一個畫面寬：各要一件會動、一件碰得到的（避開敵人出生點）
+    back.prop('dock_warehouse__wrapped_pallets', 106, y=12)               # 走道東段堆上來的貨
+    back.prop('dock_warehouse__wrapped_pallets', 93, y=12, flip=True)
+    back.prop('mezzanine__hanging_cables', 112, y=4, support='ceiling')    # 走道兩段之間的缺口上方，不壓到門燈
+    back.prop('mezzanine__hanging_cables', 49, y=22, support='ceiling')    # 垂到頭頂，走過會擦到
+    front.prop('mezzanine__hanging_cables', 108, y=36, support='ceiling')  # 開關平台頭上，走過會擦到
+    for x in (66, 70, 100, 104):
+        back.prop('facility_pipes', x, y=4)
+    for x in (8, 12, 30, 34, 38, 88, 92):
+        for y in (40, 41):
+            back.prop('pipe_horizontal', x, y=y, support='wall')
+    pipe_ends(back, ((8, 16), (30, 42), (88, 96)), 41)
     front.features.update(vertical='保留水位閘門，通過後爬升至貨道頂部')
     # 補光（NE-462）：四處暗到看不見牆與地形輪廓的地方，各放一盞說得通的燈（燈具照倉庫的燈風格挑：吊燈、日光燈、工作燈、壁燈、警示燈），
     # 亮度和其他燈一樣，不調整區的亮度。前廳第 40 欄的吊燈是壞的（燈風格的壞燈機率），綠色貨櫃上留一盞工人的燈；
@@ -2018,7 +2095,10 @@ def build_warehouse_pair():
     back.features.update(loop='上層維修門回港區街道；原交接出口仍保留', vertical='入口、資料盤平台、上層走道')
     # 補光（NE-462）：倉庫深處的燈都在第 37 列，資料盤所在的保險箱平台（第 29 列）與上層走道（第 13 列，鎖場）照不到：
     # 保險箱天花板下一盞日光燈、走道後牆三盞壁燈；燈具寫明、不壞不閃（見 Level._lamp_fixture_overrides）。
-    vault_lamps = {(36, 22): 'tube_batten', (76, 7): 'bulkhead_wall', (97, 7): 'bulkhead_wall', (117, 7): 'bulkhead_wall'}
+    # 保險箱平台往上層走道爬的那一段（第 46～66 欄、第 13～28 列）兩邊的燈都照不到，站位與平台邊緣看不見（BG-124）：隔牆兩側的牆上各補一盞。
+    CLIMB_LAMP = {'fixture': 'bulkhead_wall', 'glow': 0.8, 'energy': 0.6, 'wall_shadow': False}   # 壓暗；貼著隔牆，不投放大的牆影
+    vault_lamps = {(36, 22): 'tube_batten', (76, 7): 'bulkhead_wall', (97, 7): 'bulkhead_wall', (117, 7): 'bulkhead_wall', (56, 16): CLIMB_LAMP, (62, 15): CLIMB_LAMP,
+                   (107, 8): CLIMB_LAMP}   # 走道西段堆貨處的工作燈，貨不再是黑塊
     for (x, y) in vault_lamps:
         assert back.grid.at(x, y) == '.', f'vault: lamp cell {x},{y} is {back.grid.at(x, y)!r}'
         back.lamp(x, y)
@@ -2093,14 +2173,18 @@ def _map_extra(area):
             source_key = f'{prop["id"]}:{prop["x"]}'
             prop.update(area.prop_overrides.get(source_key, {}))
             if prop.get('support') == 'ceiling':
-                original = next(p for p in area.legacy_props if p['id'] == prop['id'] and p['x'] == prop['x'])
-                if 'ceiling_row' in original:
+                # 轉換後才加的擺設（BG-124）本來就是新座標，沒有舊版可對。
+                original = next((p for p in area.legacy_props if p['id'] == prop['id'] and p['x'] == prop['x']), None)
+                if original is not None and 'ceiling_row' in original:
                     prop['ceiling_row'] = original['ceiling_row'] + area.legacy_layout['cell_offset'][1]
+                elif original is None and 'y' in prop:
+                    prop['ceiling_row'] = prop['y']   # 寫明的是天花板或平台底下第一個空列
             if not prop.get('ground', False):
                 continue
             ident = prop['id']
             folder = ident.split('__', 1)[0]
-            path = os.path.join(ROOT, 'data/environment/scene_props', folder, ident + '.tres')
+            path = os.path.join(ROOT, 'data/environment/scene_props', folder, ident + '.tres') if '__' in ident \
+                else os.path.join(ROOT, 'data/environment/props', ident + '.tres')   # 共用擺設沒有資料夾前綴
             with open(path, encoding='utf-8') as source:
                 text = source.read()
             match = re.search(r'^size\s*=\s*Vector2\(([^,]+),\s*([^\)]+)\)', text, re.MULTILINE)

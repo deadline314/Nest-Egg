@@ -358,6 +358,7 @@
   "pawnshop": {
    "basement_door__locked_iron_door": "當舖後面通地下室的門（第五章劇情）",
    "harbor_street__umbrella_stand": "後門門口的傘架",
+   "revival_lounge__hat_coat_rack": "櫃台邊掛外套的衣帽架（BG-124）",
    "anchor_phone_booth__gutter_downpipe": "後空地鄰樓牆上的落水管（BG-124）",
    "anchor_phone_booth__trash_bags": "後空地鐵捲門前等收的垃圾袋（BG-124）",
    "anchor_phone_booth__leaning_bicycle": "鄰居靠在後空地牆邊的腳踏車（BG-124）",
@@ -366,7 +367,9 @@
    "clinic__fern_pot": "鄰居放在後空地牆邊的盆栽（BG-124）",
    "basement__fee_ledger": "第五章盤點用的手續費帳本",
    "factory_office__scattered_papers": "第五章盤點時散在地上的紙",
-   "recording_booth__script_sheets": "第五章葉的稿子"
+   "recording_booth__script_sheets": "第五章葉的稿子",
+   "weapon_racks__guard_rack": "射擊線邊擺著待試的槍（BG-124）",
+   "weapon_racks__collector_cabinet": "鎖著收進來還沒試的槍（BG-124）"
   },
   "alley": {
    "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
@@ -407,7 +410,17 @@
    "common__unsent_dunning_letters": "暗櫃裡的催收單（劇情收藏）"
   },
   "warehouse": {
-   "harbor_street__pole_wire_knot": "裝卸間外的電線桿"
+   "harbor_street__pole_wire_knot": "裝卸間外的電線桿",
+   "pallet_stack": "靠牆堆的棧板（BG-124：貨與搬運）",
+   "crates_stack": "靠牆堆的貨箱（BG-124）",
+   "barrels": "靠牆排的油桶（BG-124）",
+   "container_back": "倉庫深處堆著的貨櫃（BG-124）",
+   "facility_pipes": "上層走道頂上的管線（BG-124）",
+   "window_rain": "倉庫高牆上的氣窗，外面在下雨（BG-124、BG-108）",
+   "gantry_crane": "吊貨櫃的門式吊車（BG-124）",
+   "forklift": "停在棧板旁的堆高機（BG-124）",
+   "pipe_horizontal": "沿牆走的水管（BG-124）",
+   "pipe_vertical": "沿牆水管兩頭往上轉進天花板的直管（BG-124）"
   },
   "bar": {
    "common__name_cubby_shelf": "復原館外醒來的人的寄放架",
@@ -655,6 +668,7 @@
   "pawnshop_kitchen__tear_off_calendar": "wall_decor",
   "pawnshop_kitchen__water_urn": "floor_item",
   "radio_workbench__pegboard_tools": "wall_decor",
+  "radio_workbench__cassette_deck": "small_item",
   "radio_workbench__radio_open_bench": "table",
   "radio_workbench__worn_stool": "seat",
   "rain_chase_alley__ac_stack": "machine",
@@ -678,6 +692,7 @@
   "revival_lounge__commission_terminal": "tall_storage",
   "revival_lounge__corner_plant_string_lights": "plant",
   "revival_lounge__hat_coat_rack": "tall_storage",
+  "revival_lounge__meal_cart": "table",
   "revival_lounge__jukebox": "tall_storage",
   "revival_lounge__menu_board": "wall_decor",
   "revival_lounge__neon_glass_sign": "wall_decor",
@@ -722,7 +737,22 @@
   "yong_hideout__teller_cage": "counter",
   "yong_hideout__toy_corner": "small_item",
   "yong_hideout__xiaowei_bed": "bed",
-  "yong_hideout__xiaowei_chair_umbrella": "seat"
+  "yong_hideout__xiaowei_chair_umbrella": "seat",
+  "pallet_stack": "floor_item",
+  "crates_stack": "floor_item",
+  "barrels": "floor_item",
+  "container_back": "structure",
+  "facility_pipes": "wall_decor",
+  "window_rain": "wall_decor",
+  "gantry_crane": "machine",
+  "forklift": "vehicle",
+  "sluice_hall__pillar_stencil": "structure",
+  "abandoned_factory__hook_chain": "hanging",
+  "weapon_racks__guard_rack": "tall_storage",
+  "weapon_racks__collector_cabinet": "tall_storage",
+  "mezzanine__abandoned_cart": "vehicle",
+  "pipe_horizontal": "wall_decor",
+  "pipe_vertical": "wall_decor"
  },
  "pending": [
   "ch4",

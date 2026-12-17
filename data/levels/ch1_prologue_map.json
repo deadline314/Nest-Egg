@@ -92,6 +92,17 @@
     {"id": "pawnshop_front__tire_stack", "x": 82, "ground": true},
     {"id": "pawnshop_front__trainer_power_cart", "x": 94, "ground": true},
     {"id": "floor_marking", "x": 101, "ground": true},
-    {"id": "pawnshop_front__crate_pile", "x": 112, "ground": true}
+    {"id": "pawnshop_front__crate_pile", "x": 112, "ground": true},
+    {"id": "pawnshop_front__hanging_bulb", "x": 16, "y": 11, "support": "wall"},
+    {"id": "pawnshop_front__hanging_bulb", "x": 62, "y": 11, "support": "wall"},
+    {"id": "pawnshop_front__hanging_bulb", "x": 82, "y": 11, "support": "wall"},
+    {"id": "pawnshop_front__hanging_bulb", "x": 100, "y": 11, "support": "wall"},
+    {"id": "radio_workbench__cassette_deck", "x": 27, "dy": -31, "support": "prop", "support_id": "pawnshop_front__arms_workbench", "support_x": 26, "ground": true},
+    {"id": "revival_lounge__hat_coat_rack", "x": 30, "ground": true},
+    {"id": "pawnshop_front__range_bench", "x": 70, "ground": true},
+    {"id": "pawnshop_front__range_target_rack", "x": 86, "y": 14, "support": "wall"},
+    {"id": "harbor_street__umbrella_stand", "x": 106, "ground": true},
+    {"id": "weapon_racks__guard_rack", "x": 53, "ground": true},
+    {"id": "weapon_racks__collector_cabinet", "x": 97, "ground": true}
   ]
 }

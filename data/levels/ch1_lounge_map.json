@@ -62,6 +62,8 @@
     {"id": "revival_lounge__menu_board", "x": 38, "y": 14, "support": "wall"},
     {"id": "revival_lounge__corner_plant_string_lights", "x": 40, "ground": true},
     {"id": "revival_lounge__hat_coat_rack", "x": 46, "ground": true},
+    {"id": "revival_lounge__meal_cart", "x": 13, "ground": true},
+    {"id": "revival_lounge__round_table_stools", "x": 35, "ground": true},
     {"id": "revival_lounge__neon_glass_sign", "x": 10, "y": 13, "support": "wall"}
   ]
 }

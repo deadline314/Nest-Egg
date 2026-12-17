@@ -105,7 +105,8 @@ static func has_ceiling(layout: LevelLayout, rect: Rect2) -> bool:
 	if absf(row * layout.tile_size - rect.position.y) > TOLERANCE:
 		return false
 	for x in range(floori(rect.position.x / layout.tile_size), ceili(rect.end.x / layout.tile_size)):
-		if layout.cell(x, row - 1) != "#" or layout.cell(x, row) == "#":
+		# 走道（=）的底面也吊得住東西：鏈條、吊鉤掛在上層走道下（BG-124）
+		if not layout.cell(x, row - 1) in ["#", "="] or layout.cell(x, row) in ["#", "="]:
 			return false
 	return true
 
