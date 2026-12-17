@@ -88,16 +88,18 @@
   "props": [
     {"id": "anchor_phone_booth__phone_booth", "x": 30, "ground": false, "y": 35, "dy": 0.0},
     {"id": "harbor_street__umbrella_vending", "x": 9, "ground": false, "y": 35, "dy": 0.0},
-    {"id": "harbor_street__fish_cart", "x": 18, "ground": false, "y": 35, "dy": 0.0},
     {"id": "anchor_phone_booth__news_rack", "x": 37, "ground": false, "y": 35, "dy": 0.0},
     {"id": "harbor_street__parked_scooter", "x": 46, "ground": false, "y": 35, "dy": 0.0},
     {"id": "harbor_street__steam_manhole", "x": 52, "ground": false, "y": 35, "dy": 0.0},
-    {"id": "harbor_street__restore_queue_sign", "x": 57, "ground": false, "y": 35, "dy": 0.0}
+    {"id": "harbor_street__restore_queue_sign", "x": 57, "ground": false, "y": 35, "dy": 0.0},
+    {"id": "harbor_street__fish_cart_street", "x": 15, "ground": false, "y": 35, "dy": 0.0},
+    {"id": "pawnshop_front__pawn_sign_street", "x": 3, "y": 30, "dx": 10, "support": "wall"},
+    {"id": "harbor_street__umbrella_stand", "x": 5, "dx": 2, "ground": false, "y": 35, "dy": 0.0},
+    {"id": "anchor_phone_booth__gutter_downpipe", "x": 28, "dx": 2, "ground": false, "y": 35, "dy": 0.0}
   ],
   "layout_revision": 2,
   "legacy_layout": {"revision": 1, "cell_offset": [0, 16], "cells": {}},
   "capability_targets": {"27,15": {"ability": "air_jump", "flag": "ledger_disk_obtained"}},
   "near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 13, "from": 0, "to": 64}, {"anchor": "top", "pieces": ["cables", "lanterns"], "above": 175, "spacing": [140, 320], "from": 0, "to": 64}],
-  "midground": {"pieces": ["vending_machine", "trash_can", "crates_stack", "barrels", "harbor_street__steam_manhole", "harbor_street__fish_cart"], "spacing": [60, 160], "from": 2, "to": 62},
   "ground_section": {"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0}
 }
