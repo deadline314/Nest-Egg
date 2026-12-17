@@ -1,0 +1,30 @@
+"""NE-556：新寫或改過的說明文字違反說明文字規範就失敗（舊文字在基準檔裡，分批改寫後移出）。"""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import instruction_text  # noqa: E402
+
+
+class InstructionTextTest(unittest.TestCase):
+    def test_rules_catch_the_examples(self):
+        sample = instruction_text._entry("ui_copy", "x", "k", "左右調頻率、上下調細調，讓亮的波形疊上暗的那條；對準後穩住一下就收到了。")
+        self.assertIn("semicolon", instruction_text.problems(sample))
+        self.assertIn("too_long", instruction_text.problems(sample))
+        self.assertIn("outcome", instruction_text.problems(sample))
+        good = instruction_text._entry("ui_copy", "x", "k", "把兩條波形疊在一起，穩住。")
+        self.assertEqual(instruction_text.problems(good), [])
+        keyed = instruction_text._entry("ui_copy", "x", "k", "按 E 搭乘。")
+        self.assertIn("key_in_sentence", instruction_text.problems(keyed))
+        row = instruction_text._entry("ui_copy", "x", "k", "{ui_accept} 確認　{ui_cancel} 返回")
+        self.assertEqual(instruction_text.problems(row), [])
+
+    def test_no_new_violations(self):
+        bad = instruction_text.unexpected(instruction_text.scan())
+        report = "\n".join("%s  %s  %s" % (",".join(e["problems"]), e["id"], e["zh"]) for e in bad)
+        self.assertEqual(bad, [], "新的說明文字違反 design/20-campaign-experience/INSTRUCTION_TEXT.md：\n" + report)
+
+
+if __name__ == "__main__":
+    unittest.main()
