@@ -1,19 +1,27 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=17 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Resource" path="res://data/props/credits_small.tres" id="2_credits_small"]
-[ext_resource type="Resource" path="res://data/props/live_cable.tres" id="3_live_cable"]
-[ext_resource type="Resource" path="res://data/props/decoy_radio_quiet.tres" id="4_decoy_radio_quiet"]
-[ext_resource type="Resource" path="res://data/enemies/pump_inspector.tres" id="5_pump_inspector"]
-[ext_resource type="Resource" path="res://data/enemies/insulation_inspector.tres" id="6_insulation_inspector"]
-[ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="7_portal_data"]
-[ext_resource type="Resource" path="res://data/npcs/ch3_notice_terminal.tres" id="8_ch3_notice_terminal"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="9_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/transfer.tres" id="10_transfer"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch3_mezzanine.tres" id="11_ch3_mezzanine"]
+[ext_resource type="Resource" path="res://data/consumables/med_injector.tres" id="3_med_injector"]
+[ext_resource type="Resource" path="res://data/props/live_cable.tres" id="4_live_cable"]
+[ext_resource type="Resource" path="res://data/props/decoy_radio_quiet.tres" id="5_decoy_radio_quiet"]
+[ext_resource type="Resource" path="res://data/enemies/pump_inspector.tres" id="6_pump_inspector"]
+[ext_resource type="Resource" path="res://data/enemies/insulation_inspector.tres" id="7_insulation_inspector"]
+[ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="8_portal_data"]
+[ext_resource type="Resource" path="res://data/props/mezz_storeroom_lift.tres" id="9_mezz_storeroom_lift"]
+[ext_resource type="Resource" path="res://data/props/mezz_storeroom_cabinet.tres" id="10_mezz_storeroom_cabinet"]
+[ext_resource type="Resource" path="res://data/props/mezz_storeroom_breaker.tres" id="11_mezz_storeroom_breaker"]
+[ext_resource type="Resource" path="res://data/npcs/ch3_notice_terminal.tres" id="12_ch3_notice_terminal"]
+[ext_resource type="Resource" path="res://data/props/mezz_storeroom_cabinet_door.tres" id="13_mezz_storeroom_cabinet_door"]
+[ext_resource type="Resource" path="res://data/props/mezz_storeroom_door.tres" id="14_mezz_storeroom_door"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="15_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/transfer.tres" id="16_transfer"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch3_mezzanine.tres" id="17_ch3_mezzanine"]
+[ext_resource type="Script" path="res://data/scripts/puzzle_room_data.gd" id="18_puzzle_room_data"]
+[ext_resource type="Resource" path="res://data/puzzles/ch3_mezz_storeroom.tres" id="19_ch3_mezz_storeroom"]
 
 [sub_resource type="Resource" id="Resource_0"]
-script = ExtResource("7_portal_data")
+script = ExtResource("8_portal_data")
 id = &"mezz_lift"
 target_level = "res://data/levels/ch3_plaza.tres"
 target_portal = &"plaza_lift"
@@ -24,7 +32,7 @@ height = 56
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]
-script = ExtResource("7_portal_data")
+script = ExtResource("8_portal_data")
 id = &"mezz_clinic"
 target_level = "res://data/levels/ch3_clinic.tres"
 target_portal = &"clinic_mezz"
@@ -33,7 +41,7 @@ localized_prompts = Dictionary[String, String]({"en": "{interact} Enter the Mezz
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]
-script = ExtResource("7_portal_data")
+script = ExtResource("8_portal_data")
 id = &"mezz_care"
 target_level = "res://data/levels/ch3_gate_hall.tres"
 target_portal = &"gate_care"
@@ -45,7 +53,7 @@ localized_prompts = Dictionary[String, String]({"en": "{interact} Take the outer
 style = "door"
 
 [sub_resource type="Resource" id="Resource_3"]
-script = ExtResource("7_portal_data")
+script = ExtResource("8_portal_data")
 id = &"mezz_shaft"
 target_level = "res://data/levels/ch3_pump.tres"
 target_portal = &"pump_shaft"
@@ -59,10 +67,10 @@ height = 44
 style = "door"
 
 [sub_resource type="Resource" id="Resource_4"]
-script = ExtResource("9_lighting_zone")
+script = ExtResource("15_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("10_transfer")
+profile = ExtResource("16_transfer")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -73,23 +81,31 @@ tile_size = 16
 height = 40
 legend = Dictionary[String, Resource]({
 "c": ExtResource("2_credits_small"),
-"φ": ExtResource("3_live_cable"),
-"ϛ": ExtResource("4_decoy_radio_quiet"),
-"Ж": ExtResource("5_pump_inspector"),
-"Ш": ExtResource("6_insulation_inspector"),
+"i": ExtResource("3_med_injector"),
+"φ": ExtResource("4_live_cable"),
+"ϛ": ExtResource("5_decoy_radio_quiet"),
+"Ж": ExtResource("6_pump_inspector"),
+"Ш": ExtResource("7_insulation_inspector"),
 "Ⅲ": SubResource("Resource_0"),
 "Ⅳ": SubResource("Resource_1"),
 "Ⅶ": SubResource("Resource_2"),
 "⇓": SubResource("Resource_3"),
-"ⓝ": ExtResource("8_ch3_notice_terminal")
+"⇳": ExtResource("9_mezz_storeroom_lift"),
+"⊞": ExtResource("10_mezz_storeroom_cabinet"),
+"⌁": ExtResource("11_mezz_storeroom_breaker"),
+"ⓝ": ExtResource("12_ch3_notice_terminal"),
+"⧈": ExtResource("13_mezz_storeroom_cabinet_door"),
+"⧉": ExtResource("14_mezz_storeroom_door")
 })
 hints = PackedStringArray("上方豎井通泵室管線廊，貨梯接通後才開。")
 chapter = &"ch3_clearwater"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("11_ch3_mezzanine")
+environment = ExtResource("17_ch3_mezzanine")
 layout_path = "res://data/levels/ch3_mezzanine_map.json"
-lighting_zones = Array[ExtResource("9_lighting_zone")]([SubResource("Resource_4")])
+lighting_zones = Array[ExtResource("15_lighting_zone")]([SubResource("Resource_4")])
 intro_scene = &"ch3_c03_arrive"
+channel_done_flags = Dictionary[StringName, StringName]({&"mezz_storeroom_cabinet": &"ch3_mezz_storeroom_open"})
 story_triggers = PackedStringArray()
+puzzle_rooms = Array[ExtResource("18_puzzle_room_data")]([ExtResource("19_ch3_mezz_storeroom")])
 death_credit_cap = 250

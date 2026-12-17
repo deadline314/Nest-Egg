@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MechanismData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/mechanism_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"mezz_storeroom_cabinet"
+kind = 2
+display_name = "備品櫃"
+localized_names = Dictionary[String, String]({"en": "Spares cabinet", "ja": "備品棚"})
+hint = "{interact} 拉開櫃門"
+localized_hints = Dictionary[String, String]({"en": "{interact} Open the cabinet", "ja": "{interact} 棚の扉を開ける"})
+color = Color(1.0, 0.72, 0.28, 1.0)
+channel = &"mezz_storeroom_cabinet"

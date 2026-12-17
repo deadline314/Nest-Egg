@@ -701,6 +701,9 @@ static func needs_ground(res: Resource) -> bool:
 		return (res as EnemyData).uses_gravity
 	if res is ConsumableData or res is StoryItemData or res is CreditPileData or res is WeaponData or res is WeaponGrantData:
 		return false
+	# 射得到的開關可以掛在牆上，用電線管吊在天花板下（NE-563）；上方找不到天花板時遊戲會指出是哪一個開關。
+	if res is MechanismData and (res as MechanismData).shootable:
+		return false
 	return true
 
 

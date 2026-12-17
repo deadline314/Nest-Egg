@@ -17,6 +17,7 @@ var active := false
 
 var _player_in_range := false
 var _cooldown := 0.0
+var _revealed := false
 var _time := 0.0
 ## 謎題房的第一層提示：狀態燈亮一下再慢慢退（1＝剛提示）。
 var _nudge := 0.0
@@ -61,9 +62,27 @@ func _ready() -> void:
 		_prompt.interaction_owner = self
 		_prompt.offset = Vector2(0, -REACH.y - 8.0)
 		add_child(_prompt)
+	if data.shootable:
+		_add_hurtbox()
 	add_to_group(WorldState.GROUP)
 	add_to_group(GROUP)
 	Story.framing.register_target(self)
+
+
+## 射得到的開關（MechanismData.shootable）：玩家的子彈、近戰或爆炸打中箱體就切換；打不壞，每一下都補回去。
+func _add_hurtbox() -> void:
+	var health := HealthComponent.new()
+	add_child(health)
+	health.setup(1000, 0.0)
+	health.damaged.connect(func(_info: DamageInfo) -> void:
+		health.heal(1000)
+		if _cooldown <= 0.0:
+			toggle())
+	var rect := _art_rect()
+	var hurtbox := Hurtbox.new()
+	add_child(hurtbox)
+	hurtbox.setup(Combat.Team.ENEMY, health, rect.size, rect.get_center())
+	hurtbox.hit_material = &"metal"
 
 
 func preview_available() -> bool:
@@ -90,9 +109,29 @@ func toggle() -> void:
 	active = not active
 	_sync_art()
 	_apply(active, false)
+	if active and not _revealed and data.reveal_rect.has_area():
+		_reveal()
 	_refresh_prompt()
 	Fx.burst(global_position + Vector2(0, -REACH.y * 0.6), data.color, 8, 90.0, 0.3)
 	Sfx.play(&"switch", -3.0)
+
+
+## 第一次打開時鏡頭拉遠、框住 data.reveal_rect 一下再回來（每次進場一次；不存檔，重新進場會再看一次）。
+func _reveal() -> void:
+	_revealed = true
+	var camera := get_viewport().get_camera_2d() as LevelCamera
+	if camera == null:
+		return
+	var grid := PowerGrid.of(self)
+	var tile := float(grid.tile_size) if grid != null else 16.0
+	var rect := Rect2(Vector2(data.reveal_rect.position) * tile, Vector2(data.reveal_rect.size) * tile)
+	var view := get_viewport_rect().size / camera.tuning.zoom
+	var scale := minf(1.0, minf(view.x / rect.size.x, view.y / rect.size.y))
+	if not camera.acquire_presentation_focus(self, rect.get_center(), scale):
+		return
+	await get_tree().create_timer(data.reveal_seconds).timeout
+	if is_instance_valid(camera):
+		camera.release_presentation_focus(self)
 
 
 ## 謎題房卡住時的第一層提示（不出字）：狀態燈亮一下。

@@ -30,10 +30,20 @@ SECRET_WALL = 'X'
 TALL_SECRET_WALL = '▦'
 # 升降梯（NE-460）：站上去自動上下往返；第三章廣場的維修升降台第一次出現。
 MAINTENANCE_LIFT = '⇕'
+# 夾層的斷電停梯謎題房（NE-563）：維修升降梯、射得到的電箱、備品櫃的開關與櫃門。
+STOREROOM_LIFT = '⇳'
+STOREROOM_BREAKER = '⌁'
+STOREROOM_CABINET = '⊞'
+STOREROOM_CABINET_DOOR = '⧈'
+STOREROOM_DOOR = '⧉'
 MECHANISMS = {DECOY_RADIO: 'res://data/props/decoy_radio.tres', DECOY_RADIO_QUIET: 'res://data/props/decoy_radio_quiet.tres', LIVE_CABLE: 'res://data/props/live_cable.tres',
               STEAM_VALVE: 'res://data/props/steam_valve.tres', LATCH_DOOR: 'res://data/props/latch_door.tres',
               TALL_SECRET_WALL: 'res://data/props/ch3_clinic_cracked_partition.tres',
-              MAINTENANCE_LIFT: 'res://data/props/lift_plaza.tres'}
+              MAINTENANCE_LIFT: 'res://data/props/lift_plaza.tres',
+              STOREROOM_LIFT: 'res://data/props/mezz_storeroom_lift.tres', STOREROOM_BREAKER: 'res://data/props/mezz_storeroom_breaker.tres',
+              STOREROOM_CABINET: 'res://data/props/mezz_storeroom_cabinet.tres',
+              STOREROOM_CABINET_DOOR: 'res://data/props/mezz_storeroom_cabinet_door.tres',
+              STOREROOM_DOOR: 'res://data/props/mezz_storeroom_door.tres'}
 
 # ---------------------------------------------------------------------------
 # 人物與可調查物件：字元 -> 資料檔（台詞由劇本的分派場景依進度挑選，見 tools/story/ch3_source.py）
@@ -169,7 +179,8 @@ THEMES = {
 
 # 劇情接點：進場劇情與機關頻道。
 STORY = {
-    'mezzanine': dict(intro='ch3_c03_arrive'),
+    # 備品櫃拉開（NE-563）：備品室的燈之後一直亮著。
+    'mezzanine': dict(intro='ch3_c03_arrive', done={'mezz_storeroom_cabinet': 'ch3_mezz_storeroom_open'}),
     'glass_edge': dict(intro='ch3_c13_arrive'),
     # 守門人戰由戰鬥組製作：門禁裝置停機（拔掉維修插銷）時啟動這個頻道，關卡寫入停機旗標；之後守門人坐回櫃檯（C12）。
     'gate_hall': dict(durable=True, done={'ch3_janus_down': 'ch3_janus_disabled'}),
@@ -587,15 +598,51 @@ def build_mezzanine():
     # 步道底下那盞離鏡頭近，燈具糊成一團白（過曝）：兩盞都壓低燈具發光與光量。
     a.fixed_lamps({(46, 25): 'tube_batten'}, glow=0.2, energy=0.75, existing=True)
     a.fixed_lamps({(50, 31): 'bulkhead_wall'}, glow=0.5, energy=0.75)   # 壁燈掛在步道下的牆上（不立桿），和上方的日光燈分開
+    _storeroom_puzzle(a)
     a.features.update(vertical='維修帶、照護步道與天花板上的豎井廊三層', reward='豎井廊上方第 7 列信用點：空中再躍',
                       loop='貨梯口旁的豎井往上、豎井廊右端下到泵室管線廊，再經外梯或下路回廣場')
     return a
 
 
+def _storeroom_puzzle(a):
+    """斷電停梯謎題房（NE-563）：夾層下層的天花板實心區（第 16～23 列）挖出維修備品室與梯井。
+    備品室地面離夾層地面 14 格，比空中再躍的上界（10 格）高，只有維修升降梯上得去；門口的鎖與升降梯接在同一個電箱上：
+    一斷電鎖解開、升降梯也停在原地。門口用斷電即開的電磁鎖門，不用雷射柵：雷射柵固定亮滅循環，碰到只扣血，
+    趁熄滅的空檔或挨一下都穿得過去，謎題就不成立。電箱掛在梯井口旁的牆上，要在升降梯停在門口時從梯子上射它。
+    備品室和上面的豎井廊之間留兩列實心（第 16～17 列），不會變成繞過貨梯條件的近路；B5 電話亭（22）與公告終端（32）在房外。"""
+    for (x, y) in [(x, y) for x in range(24, 35) for y in range(16, 24)] + [(x, y) for x in range(24, 27) for y in (36, 37)]:
+        assert a.grid.at(x, y) == '#', f'storeroom puzzle: cell {x},{y} is {a.grid.at(x, y)!r}'
+    for x in range(23, 36):
+        assert a.grid.at(x, 35) != '#' and a.grid.at(x, 36) == '#', f'storeroom puzzle: floor at {x},35 is {a.grid.at(x, 35)!r} over {a.grid.at(x, 36)!r}'
+    a.clear(24, 26, 18, 23)             # 梯井：穿過下層天花板，頂端第 17 列還是實心
+    a.clear(27, 34, 18, 21)             # 備品室（四列高），地面是第 22～23 列
+    a.clear(27, 27, 23, 23)             # 梯井口右下角削掉一格：停在門口往下瞄電箱時，子彈不會打在備品室地板的角上
+    a.clear(24, 26, 36, 37)             # 升降梯底下的空槽：停在底端時台面和地板齊平（同廣場的維修升降台）
+    a.put(25, 35, STOREROOM_LIFT)       # 行程 14 格：從夾層地面升到備品室門口
+    # 升降梯控制箱（電箱）掛在梯井口右下方的牆上，離地 8 格、用電線管吊在天花板下：鏡頭只看得到腳下 3 格、頭上 8 格，
+    # 擺在地面的話站在頂端門口時看不到、只能盲射；這個高度從地面往上看、從門口往下瞄都看得到，子彈也穿得過梯井口。
+    # 底下不墊平台：站得上去就能就地斷電再跳進門口。
+    a.put(28, 28, STOREROOM_BREAKER)
+    a.put(27, 21, STOREROOM_DOOR)       # 門口的電磁鎖門：有電鎖著、斷電就開（逃生門常見的斷電即開）
+    a.put(30, 21, STOREROOM_CABINET)    # 備品櫃的開關
+    a.put(33, 21, STOREROOM_CABINET_DOOR)
+    a.put(34, 21, 'i')                  # 櫃裡的醫療針（第三章沒有收支比例的檢查；和第一章的儲物間同一種獎勵）
+    a.puzzle_rooms = ['res://data/puzzles/ch3_mezz_storeroom.tres']
+    # 備品室的燈：拉開櫃門之前是暗的，之後一直亮著，從夾層地面看得到天花板上多了一格亮窗。
+    a.fixed_lamps({(31, 18): 'tube_batten'}, glow=0.6, energy=0.8, flag='ch3_mezz_storeroom_open')
+    # 路線檢查不會模擬升降梯：把整段行程宣告成「升降梯在動時站得上去」的支撐。
+    a.route_platform('storeroom_lift', (24, 26, 21, 35), mechanism='mezz_storeroom_lift')
+    # 斷電時升降梯停在原地、當成一塊平台：停在離地 8 格（第 28 列台面）還跳得進門口（也算解法：要算準停的高度）；
+    # 停在離地 3 格（第 33 列台面）就差 11 格，跳不上去。
+    a.route_platform('storeroom_lift_held_mid', (24, 26, 28, 28), mechanism='mezz_storeroom_lift_held_mid')
+    a.route_platform('storeroom_lift_held_low', (24, 26, 33, 33), mechanism='mezz_storeroom_lift_held_low')
+
+
 def route_checks(a):
     """各區的明確路線快照（只是格子近似，不代替真玩家輸入）。"""
     start = next(((x, y) for y in range(a.h) for x in range(a.w) if a.grid.at(x, y) == 'P'), None)
-    lifts = {'plaza_maintenance_lift': True} if a.id == 'plaza' else None
+    mezz_lift = {'mezz_storeroom_lift': False, 'mezz_storeroom_lift_held_mid': False, 'mezz_storeroom_lift_held_low': False}
+    lifts = {'plaza_maintenance_lift': True} if a.id == 'plaza' else (mezz_lift if a.id == 'mezzanine' else None)
     normal = kit.RouteState('normal', mechanisms=lifts)
     late = kit.RouteState('air_jump_bound', jump_tiles=10, mechanisms=lifts)
     scenarios = {
@@ -603,8 +650,14 @@ def route_checks(a):
                    [('reward', (31, 15))]), (late, [('reward', (31, 15))], [])],
         'pump': [(normal, [('wheel', (30, 28)), ('panel', (64, 35)), ('ladder', (76, 28)), ('shaft', (4, 15))], [('reward', (41, 7))]),
                  (late, [('reward', (41, 7))], [])],
-        'mezzanine': [(normal, [('booth', (22, 35)), ('clinic', (76, 35)), ('care', (66, 35)), ('shaft', (74, 15))], [('reward', (57, 7))]),
-                      (late, [('reward', (57, 7))], [])],
+        'mezzanine': [(normal, [('booth', (22, 35)), ('clinic', (76, 35)), ('care', (66, 35)), ('shaft', (74, 15))],
+                       [('reward', (57, 7)), ('storeroom', (31, 21))]),
+                      (late, [('reward', (57, 7))], [('storeroom', (31, 21))]),   # 備品室（NE-563）：空中再躍也上不去
+                      (kit.RouteState('storeroom_lift', mechanisms={**mezz_lift, 'mezz_storeroom_lift': True}), [('storeroom', (31, 21))], []),
+                      (kit.RouteState('lift_held_mid', jump_tiles=10, mechanisms={**mezz_lift, 'mezz_storeroom_lift_held_mid': True}),
+                       [('storeroom', (31, 21))], []),
+                      (kit.RouteState('lift_held_low', jump_tiles=10, mechanisms={**mezz_lift, 'mezz_storeroom_lift_held_low': True}),
+                       [], [('storeroom', (31, 21))])],
     }
     problems = []
     for state, goals, forbidden in scenarios.get(a.id, []):
@@ -657,7 +710,7 @@ def main():
             a.encounter(name, x0, x1, [(m[0], m[1], m[2] + dy) if len(m) > 2 else m for m in members])
     problems = []
     for a in areas:
-        problems += a.check(flying=('d', MAINTENANCE_LIFT) + HANGING)   # 升降台停在空的槽上，腳下本來就沒有地面
+        problems += a.check(flying=('d', MAINTENANCE_LIFT, STOREROOM_LIFT, STOREROOM_BREAKER) + HANGING)   # 升降台停在空的槽上，腳下本來就沒有地面
         start = next(((x, y) for y in range(a.h) for x in range(a.w) if a.grid.at(x, y) == 'P'), None)
         goals = [(a.grid.at(x, y), (x, y)) for y in range(a.h) for x in range(a.w)
                  if a.grid.at(x, y) in (set(kit.RES) - set(HANGING)) | set(PORTALS) | {'C'}]  # 吊軌上的敵人不用走得到

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MechanismData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/mechanism_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"mezz_storeroom_lift"
+kind = 0
+display_name = "維修升降梯"
+localized_names = Dictionary[String, String]({"en": "Service lift", "ja": "整備用昇降台"})
+color = Color(1.0, 0.76, 0.29, 1.0)
+size_tiles = Vector2i(3, 1)
+travel_tiles = 14
+speed = 50.0
+wait_time = 1.2

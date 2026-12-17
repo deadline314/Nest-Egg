@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MechanismData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/mechanism_data.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/lighting/blackout_emergency.tres" id="2_emergency"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"mezz_storeroom_breaker"
+kind = 3
+display_name = "備品室電箱"
+localized_names = Dictionary[String, String]({"en": "Storeroom breaker", "ja": "備品室の配電箱"})
+color = Color(0.35, 0.88, 1.0, 1.0)
+channel = &"mezz_storeroom_power"
+shootable = true
+power_range_tiles = Vector2i(4, 6)
+blackout_profile = ExtResource("2_emergency")
+reveal_rect = Rect2i(22, 16, 14, 22)

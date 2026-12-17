@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PuzzleRoomData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/puzzle_room_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ch3_mezz_storeroom"
+hint = "留意斷電時什麼會停。"
+localized_hints = Dictionary[String, String]({"en": "Watch what stops when the power goes.", "ja": "電源が落ちたら、何が止まるか見てみよう。"})
+cue_group = &"mechanism_switches"
+recovery = 2
+recovery_note = "電箱在升降梯整段行程與夾層地面都射得到，再射一次電就回來、升降梯從原地繼續跑；用到的東西不會不見，停錯高度也不會卡死。"
+start_cell_x = 23
+end_cell_x = 35
+solve_states = Dictionary[StringName, bool]({&"mezz_storeroom_cabinet": true})
+open_channel = &"mezz_storeroom"
+hint_seconds = 45.0
+text_hint_seconds = 30.0
+reward_credits = 0
