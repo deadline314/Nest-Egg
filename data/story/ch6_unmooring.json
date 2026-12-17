@@ -318,7 +318,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      500,
+      350,
       296
      ],
      "facing": 1,
@@ -341,10 +341,10 @@
      "do": "scene",
      "id": "ch6_plaza_speaker",
      "pos": [
-      548,
+      400,
       108
      ],
-     "zoom": 2.2,
+     "zoom": 2.8,
      "fade": 0.4
     },
     {
@@ -352,7 +352,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      500,
+      350,
       296
      ],
      "facing": 1,
@@ -375,8 +375,8 @@
      "do": "scene",
      "id": "ch6_plaza_speaker",
      "pos": [
-      520,
-      212.4
+      372,
+      228
      ],
      "zoom": 2.2,
      "fade": 0.4
@@ -386,7 +386,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      500,
+      350,
       296
      ],
      "facing": 1,
@@ -420,10 +420,10 @@
      "do": "scene",
      "id": "ch6_plaza_speaker",
      "pos": [
-      548,
+      400,
       108
      ],
-     "zoom": 2.2,
+     "zoom": 2.8,
      "fade": 0.4
     },
     {
@@ -431,7 +431,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      500,
+      350,
       296
      ],
      "facing": 1,
@@ -450,8 +450,8 @@
      "do": "scene",
      "id": "ch6_plaza_speaker",
      "pos": [
-      520,
-      212.4
+      372,
+      228
      ],
      "zoom": 2.2,
      "fade": 0.4
@@ -461,7 +461,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      500,
+      350,
       296
      ],
      "facing": 1,

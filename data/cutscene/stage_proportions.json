@@ -55,6 +55,10 @@
    2.0,
    3.0
   ],
+  "loudspeaker_pole": [
+   1.6,
+   2.6
+  ],
   "hanging_lantern": [
    0.15,
    0.35
@@ -388,6 +392,9 @@
   "basement__anchor_helmet": {
    "kind": "high_back_chair",
    "exempt": "讀取頭盔的立架不是家具，沒有通用尺寸；照關卡同一個大小，頭盔在凜的頭附近"
+  },
+  "harbor_plaza__loudspeaker_pole": {
+   "kind": "loudspeaker_pole"
   }
  }
 }

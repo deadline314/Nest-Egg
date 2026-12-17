@@ -7,24 +7,27 @@
 from __future__ import annotations
 
 from build_ch1_story import actor, stage, wait
-from ch2_stages import Stage, background
+from ch2_stages import Stage, background, prop_layer
 
 STAGE_ID = "ch6_plaza_speaker"
 FLOOR = 296          # 廣場地磚（原畫 y≈664；前面 318 以下是路緣和馬路）
 SCALE = 2.0
-SPEAKER = (550, 84)  # 右邊那根掛著四個喇叭的燈柱（原畫 1228, 240）
-RIN_X = 500          # 站在喇叭柱前面一點、面向它
+POLE_X = 377         # 擴音喇叭桿（關卡同一件，四個號角喇叭）的左緣，中心 400；離背景裡畫的那根燈柱（x≈550）夠遠，近景不會兩根疊在一起
+RIN_X = 350          # 站在喇叭桿左邊、面向它
 PAUSES = (2.0, 1.4, 1.2, 1.0)  # 開頭只有雨聲的廣場、念完名字、認出聲音、燈說完
 
 STAGE = Stage(
     STAGE_ID, floor=FLOOR, scale=SCALE, shot=(360, 244, 0.95),
     layers=({"kind": "gradient", "top": "#070b14", "bottom": "#0d1420", "parallax": 0.0},
             background("harbor_plaza"),
+            {**prop_layer("harbor_plaza", "harbor_plaza__loudspeaker_pole", POLE_X, FLOOR, SCALE, glow=True),
+             "support": "立在廣場地磚上；四個號角喇叭在頂上"},
             {"kind": "rain", "depth": "front", "opacity": 0.3}))
 
 SHOT_WIDE = dict(x=360, y=244, zoom=0.95)                     # 夜裡下雨的廣場，凜很小，站在喇叭柱前
-SHOT_SPEAKER = dict(x=548, y=108, zoom=2.2, feet=120)          # 雨裡的四個喇叭（腳不在畫面裡）
-SHOT_RIN = dict(x=520, y=210, zoom=2.2, feet=235)              # 凜抬頭聽，喇叭柱在她身後
+SHOT_SPEAKER = dict(x=400, y=108, zoom=2.8, feet=120)          # 雨裡的四個號角喇叭，右邊路燈的光掃到喇叭口；凜在畫面下方外面
+# 凜的中景：對話框在下方時胸口以上要在框的上緣之上（TextBoxPlacement），所以鏡頭中心不低於 地面 − 49/zoom − 0.45 身高
+SHOT_RIN = dict(x=372, y=228, zoom=2.2, feet=235)              # 凜在聽，喇叭桿在她旁邊
 
 
 def _shot(shot: dict, fade: float) -> list[dict]:
