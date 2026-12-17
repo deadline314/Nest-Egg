@@ -39,6 +39,7 @@ static var _level_material: ShaderMaterial
 static var _table: Dictionary = {}
 static var _table_loaded := false
 static var _level_flash := 0.0
+const FLASH_FLOOR := 0.001  # 低於這個亮度的閃光看不出來，當作 0
 
 
 func _ready() -> void:
@@ -102,9 +103,13 @@ static func set_weather(target: ShaderMaterial, rain: float, wind: float, clock:
 
 
 ## 關卡的閃電（天空的亮度 0～1）：只有變了才寫。
+## 看不出來的殘光直接算 0，並用完全相等判斷有沒有變：用「約等於」的話，淡出停在 0.000001 時
+## 歸零會被當成沒變而略過，離開下雨區域後窗上還留著一點閃光（快慢不同的機器上時有時無）。
 static func set_level_flash(level: float) -> void:
 	level = clampf(level, 0.0, 1.0) if is_finite(level) else 0.0
-	if is_equal_approx(level, _level_flash):
+	if level < FLASH_FLOOR:
+		level = 0.0
+	if level == _level_flash:
 		return
 	_level_flash = level
 	level_material().set_shader_parameter(&"flash", level)
