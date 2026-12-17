@@ -77,7 +77,10 @@
         "mark_double"
       ],
       "speed": 1.22,
-      "armored": false
+      "armored": false,
+      "enter_toast": "紅圈會連落兩輪。",
+      "enter_toast_ja": "赤い円が二度続けて落ちてくる。",
+      "enter_toast_en": "The red circles now land twice in a row."
     }
   ],
   "habits": {

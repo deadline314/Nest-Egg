@@ -73,6 +73,8 @@ func _on_arena_flag(id: StringName, value: Variant) -> void:
 	if id == DEPARTED and value == true and fsm.is_in(&"work_hold") and _has_living_player():
 		health.floor_health = 1
 		_apply_phase(pattern.phase_for(_health_ratio(), phase_set), false)
+		# 中場演出已經是轉換的停頓；這裡補上一句第二階段變了什麼（重新讀檔時不重播）。
+		_say(StringName(current_phase().get("enter_scene", &"")), BossPattern.phase_message_for(current_phase(), Story.language))
 		hurtbox.enabled = true
 		if contact != null:
 			contact.active = true

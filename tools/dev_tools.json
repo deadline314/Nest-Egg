@@ -12,6 +12,12 @@
    "name": "打擊感實驗室",
    "scene": "res://tools/feel_lab/feel_lab.tscn",
    "tip": "重生敵人與材質靶、換武器、反覆測同一個命中回饋與聲音事件"
+  },
+  {
+   "id": "boss_jump",
+   "name": "頭目戰直達",
+   "scene": "res://tools/dev_jump/boss_jump.tscn",
+   "tip": "選一場頭目戰與難度，直接站到頭目前面打；只在記憶體開一輪，不寫存檔"
   }
  ],
  "overlays": [

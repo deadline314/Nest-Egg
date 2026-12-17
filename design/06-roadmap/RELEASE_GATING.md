@@ -14,6 +14,7 @@
 | 直接播過場 | `godot --path . res://tools/cutscene_watch.tscn -- --scene=<id>[,<id>]` | 在 `tools/`，匯出版沒有 | d1ceb2349 |
 | 深度疊圖（每個東西在角色的哪一側、不能停留的區間） | 除錯版按 F7（`autoload/dev_menu.gd` 依 `tools/dev_tools.json` 的 overlays 載入 `tools/occlusion/depth_overlay.gd`） | 按鍵只在除錯版處理；疊圖登記與腳本都在 `tools/`，匯出版讀不到就什麼都不做 | NE-553 |
 | 遮擋檢查工具 | `godot --path . res://tools/occlusion_probe.tscn -- …`、`tools/run_occlusion.py` | 在 `tools/`，匯出版沒有 | NE-550～552 |
+| 頭目戰直達（選頭目與難度直接開打，不寫存檔） | 除錯版 F5 →「頭目戰直達」；`godot --path . res://tools/dev_jump/boss_jump.tscn -- --jump=<id>`（清單 `tools/dev_jump/boss_fights.json`） | 在 `tools/`，匯出版沒有；F5 選單只在除錯版 | NE-253 |
 | 舊示範關卡 | `data/levels/level_01.tres`、`level_02.tres`（開發用的關卡入口） | **上線前要確認**：正式選單與章節流程進不去，或從匯出排除 | 舊資料 |
 
 ## 上線前逐項確認

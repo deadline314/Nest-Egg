@@ -1,0 +1,9 @@
+{
+ "_說明": "頭目戰直達（開發用，tools/dev_jump/boss_jump.tscn）。一筆一場：level 是頭目所在區域，boss 是 EnemyData 的 id，approach_tiles 是玩家放在頭目左邊幾格（0＝不移動，用區域的起點），flags 是進場前要先寫的旗標。只在 tools/ 裡，匯出版沒有。",
+ "fights": [
+  {"id": "watchdog", "name": "第一章　看門狗", "level": "res://data/levels/ch1_warehouse.tres", "boss": "watchdog", "approach_tiles": 18},
+  {"id": "yong", "name": "第二章　阿勇", "level": "res://data/levels/ch2_ledger_office.tres", "boss": "yong", "approach_tiles": 0},
+  {"id": "janus", "name": "第三章　守門人 JANUS", "level": "res://data/levels/ch3_gate_hall.tres", "boss": "janus", "approach_tiles": 12},
+  {"id": "atropos", "name": "第四章　阿特洛波斯", "level": "res://data/levels/ch4_factory_cleaning.tres", "boss": "atropos", "approach_tiles": 10}
+ ]
+}
