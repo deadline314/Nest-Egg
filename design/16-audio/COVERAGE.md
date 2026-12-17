@@ -155,6 +155,7 @@
 | alley_calm | 有（amb_rain、amb_city_night） |
 | basement_amber | 有（amb_drip、amb_generator） |
 | blackout | 有（amb_machine_room、amb_drip） |
+| blackout_emergency | 有（amb_machine_room、amb_drip） |
 | broadcast_storm | 有（amb_rain、amb_wind） |
 | ch4_loading_bay | 有（amb_generator、amb_ventilation） |
 | ch6_studio_light | 有（amb_ventilation） |

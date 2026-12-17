@@ -33,6 +33,14 @@ enum Kind {
 ## 開關與閘門的連動頻道（也用於電力開關的區域 id）。
 ## Sweep lanes with a channel start disarmed and follow their encounter controller.
 @export var channel: StringName = &""
+## 開關（SWITCH、POWER_SWITCH）也能用射擊、近戰或爆炸切換，像蒸汽閥一樣打不壞（NE-563：從升降梯上射地面的電箱）。
+@export var shootable := false
+## 開關第一次打開時，鏡頭拉遠框住這一塊（地圖格，含起點）給玩家看它動了什麼（NE-563：在地面斷電時，看到上面的門開了、
+## 腳下的升降梯停了）。空的＝不看。拉遠的倍率由框的大小決定，最多拉到平常的 0.4 倍。
+@export var reveal_rect := Rect2i()
+@export_range(0.5, 5.0, 0.1) var reveal_seconds := 2.4
+## 斷電即開的電磁鎖門（只對 GATE，NE-563）：所在位置有電時鎖著，斷電就打開；不看 channel、不存進世界狀態，一律跟著電力走。
+@export var power_lock := false
 ## 大小（格）：閘門是寬×高，升降梯是寬×1。
 @export var size_tiles := Vector2i(1, 4)
 ## 競技場閘門（只對 GATE）：平常打開，所屬 channel 的鎖場遭遇開始時放下、結束時升起；不存進世界狀態（重生時一定是打開的，不會把人關在裡面）。
@@ -118,8 +126,10 @@ func validate() -> PackedStringArray:
 		problems.append("機關缺少 id")
 	match kind:
 		Kind.GATE, Kind.SWITCH:
-			if channel == &"" and not is_latch_door():
+			if channel == &"" and not is_latch_door() and not power_lock:
 				problems.append("%s 是閘門或開關，必須指定 channel" % id)
+			if power_lock and (kind != Kind.GATE or arena_gate or is_latch_door() or channel != &""):
+				problems.append("%s 是電磁鎖門，只能是一般閘門、不接 channel（開關跟著電力走）" % id)
 			if latch_side != 0 and kind != Kind.GATE:
 				problems.append("%s 不是閘門，不能設門閂（latch_side）" % id)
 			if is_latch_door():
@@ -164,6 +174,10 @@ func validate() -> PackedStringArray:
 		Kind.LIFT:
 			if travel_tiles < 1 or speed <= 0.0:
 				problems.append("%s 的升降梯行程與速度必須大於 0" % id)
+	if reveal_rect.has_area() and kind not in [Kind.SWITCH, Kind.POWER_SWITCH]:
+		problems.append("%s 不是開關，不能設 reveal_rect" % id)
+	if shootable and kind not in [Kind.SWITCH, Kind.POWER_SWITCH]:
+		problems.append("%s 不是開關，不能設 shootable" % id)
 	if size_tiles.x < 1 or size_tiles.y < 1:
 		problems.append("%s 的大小必須至少 1×1 格" % id)
 	return problems

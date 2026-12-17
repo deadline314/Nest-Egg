@@ -24,6 +24,9 @@ const BOLT_PHASE := 0.3
 ## 門簾一片的高度（世界像素）：door_openings.py 切出的門簾每片 35 貼圖像素，貼圖每世界像素 10。
 const SLAT_PX := 3.5
 
+## 電磁鎖門判斷「有人站在門口」的左右餘裕（像素，含人的半寬）。
+const DOORWAY_CLEARANCE := 10.0
+
 var data: MechanismData
 var cell := Vector2i.ZERO
 var is_open := false
@@ -34,6 +37,7 @@ var _openness := 0.0
 var _shape_node: CollisionShape2D
 var _prompt: WorldPrompt
 var _time := 0.0
+var _power_seen := false
 ## 捲門板的貼圖（依閘門大小平鋪，開門時高度跟著縮）；讀不到時是 null，改用簡單畫法。
 var _art: Sprite2D
 var _player_ref := PlayerRef.new()
@@ -107,17 +111,41 @@ func _ready() -> void:
 	if data.arena_gate:
 		# 競技場閘門：重生與重新進場時一定是打開的，不存進世界狀態。
 		_set_open(true, true)
+	elif data.power_lock:
+		pass   # 電磁鎖門跟著電力走（_process），不存進世界狀態
 	else:
 		add_to_group(WorldState.GROUP)
 
 
 func _process(delta: float) -> void:
 	_time += delta
+	if data.power_lock:
+		_follow_power()
 	var target := 1.0 if is_open else 0.0
 	if not is_equal_approx(_openness, target) or not is_open:
 		_openness = move_toward(_openness, target, SLIDE_SPEED * delta)
 		_place_parts()
 		queue_redraw()
+
+
+## 電磁鎖門（NE-563）：斷電即開（逃生門的常見設計）。進場第一次判斷不出聲，之後每次開關都有門的聲音。
+func _follow_power() -> void:
+	var unlocked := not PowerGrid.is_powered(self)
+	# 復電時有人站在門口：門先不關，等人離開門口再關（不夾人、不把人關進牆裡）。
+	if not unlocked and is_open and _power_seen and _player_in_doorway():
+		return
+	if unlocked != is_open or not _power_seen:
+		_set_open(unlocked, not _power_seen)
+		_power_seen = true
+
+
+func _player_in_doorway() -> bool:
+	var player := _player_ref.get_player(get_tree())
+	if player == null:
+		return false
+	var feet := player.global_position
+	return absf(feet.x - global_position.x) < _size.x * 0.5 + DOORWAY_CLEARANCE and feet.y > global_position.y - _size.y - 1.0 \
+			and feet.y < global_position.y + DOORWAY_CLEARANCE
 
 
 # ---------------------------------------------------------------------------
@@ -199,6 +227,8 @@ func _set_open(open: bool, silent: bool) -> void:
 		_prompt.enabled = not open
 	if _lamp_light != null:
 		_lamp_light.color = Palette.NEON_YELLOW if open else Palette.DANGER
+		# 電磁鎖門：門楣紅燈是鎖的電，斷電就熄（不換黃燈）。
+		_lamp_light.visible = not (open and data.power_lock)
 	if silent or Settings.get_reduce_ui_motion():
 		_openness = 1.0 if open else 0.0
 		_place_parts()
@@ -397,7 +427,10 @@ func _draw_state() -> void:
 	var c := Vector2(0.0, housing.position.y + housing.size.y * 0.5)
 	var r := Vector2(2.6, 1.3)
 	var color := Palette.NEON_YELLOW if is_open else Palette.DANGER.darkened(0.1)
-	draw_rect(Rect2(c - r, r * 2.0), LightKit.glow(color, 1.5))
+	if is_open and data.power_lock:
+		draw_rect(Rect2(c - r, r * 2.0), Palette.DANGER.darkened(0.75))   # 斷電：紅燈熄了
+	else:
+		draw_rect(Rect2(c - r, r * 2.0), LightKit.glow(color, 1.5))
 	if is_open:
 		var bob := 0.0 if Settings.get_reduce_ui_motion() else 0.6 * sin(_time * 2.2)
 		var y := housing.end.y + 3.5 + bob

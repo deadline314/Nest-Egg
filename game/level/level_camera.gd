@@ -33,6 +33,10 @@ const RESTRAINED_MAX_LOOK_REDUCTION := 38.0
 const RESTRAINED_THREAT_RANGE := 300.0
 
 ## 目前用的構圖數值；換一組（例如依情境）直接指定即可，下一個物理影格生效。
+## 演出拉遠視野：最多拉到平常的幾倍，與平滑速度。
+const MIN_VIEW_SCALE := 0.4
+const VIEW_SCALE_SPEED := 4.0
+
 var tuning: CameraTuning = CameraTuning.profile()
 var _shake_reader := Callable()
 var _zoom_reader := Callable()
@@ -64,6 +68,9 @@ var _noise := FastNoiseLite.new()
 var _noise_time := 0.0
 var _presentation_owner: WeakRef
 var _presentation_point := Vector2.ZERO
+## 演出時的視野倍率（1＝平常；小於 1 拉遠）。_view_scale 平滑追著它，演出結束再平滑回到 1。
+var _presentation_scale := 1.0
+var _view_scale := 1.0
 var _presentation_mode: ProcessMode
 
 
@@ -163,6 +170,8 @@ func _physics_process(delta: float) -> void:
 		var owner: Object = _presentation_owner.get_ref()
 		if is_instance_valid(owner):
 			global_position = global_position.lerp(_presentation_point, 1.0 - exp(-6.0 * maxf(0.0, delta)))
+			_view_scale = lerpf(_view_scale, _presentation_scale, 1.0 - exp(-VIEW_SCALE_SPEED * maxf(0.0, delta)))
+			zoom = Vector2.ONE * tuning.zoom * _view_scale
 			force_update_scroll()
 			return
 		_release_presentation_focus()
@@ -210,16 +219,20 @@ func _physics_process(delta: float) -> void:
 	offset = (_kick + shake_offset) * screen_scale
 	rotation = SHAKE_ROTATION_PER_PX * shake_offset.length() * _noise.get_noise_2d(_noise_time, 100.0) * 2.0
 	position_smoothing_speed = tuning.smoothing_speed
-	zoom = Vector2.ONE * tuning.zoom * (1.0 + _pulse_amount(delta))
+	_view_scale = lerpf(_view_scale, 1.0, 1.0 - exp(-VIEW_SCALE_SPEED * maxf(0.0, delta)))
+	zoom = Vector2.ONE * tuning.zoom * _view_scale * (1.0 + _pulse_amount(delta))
 
 
 ## A temporary presentation owns only camera framing; gameplay, zoom and tuning
 ## stay with their existing owners. Another caller cannot release this scope.
-func acquire_presentation_focus(owner: Object, point: Vector2) -> bool:
+## view_scale < 1 pulls the view out for the presentation (e.g. a switch showing what it opened far away);
+## it eases in and, after release, eases back to the normal zoom.
+func acquire_presentation_focus(owner: Object, point: Vector2, view_scale := 1.0) -> bool:
 	if not is_instance_valid(owner) or not point.is_finite() or (_presentation_owner != null and is_instance_valid(_presentation_owner.get_ref())):
 		return false
 	_presentation_owner = weakref(owner)
 	_presentation_point = point
+	_presentation_scale = clampf(view_scale, MIN_VIEW_SCALE, 1.0) if is_finite(view_scale) else 1.0
 	_presentation_mode = process_mode
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	return true

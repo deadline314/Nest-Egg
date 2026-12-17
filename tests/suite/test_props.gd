@@ -1739,6 +1739,7 @@ func _test_puzzle_room() -> void:
 	await end_level(level)
 	EventBus.toast_requested.disconnect(record)
 	await _test_vault_cache_no_dead_end()
+	await _test_mezz_storeroom()
 
 
 ## 第一章倉庫的儲物間（NE-473）不會卡死：落地的貨箱打不壞、推不動、留在開關下方；檢查點（存檔與死亡重生共用）還原後
@@ -1801,6 +1802,104 @@ func _test_vault_cache_no_dead_end() -> void:
 	check(room.is_solved and gate != null and gate.is_open and crate.state == SuspendedLoad.State.LANDED,
 			"coming back after solving keeps the room solved, the gate open and the crate on the floor")
 	await end_level(level)
+
+
+## 第三章夾層的斷電停梯謎題房（NE-563）：資料合理、接線完整；掛牆電箱射得到也打不壞；有電時門鎖著、斷電就開、
+## 升降梯停在原地，再射一次電回來、門鎖上、升降梯從原地繼續；只斷電不算解開，拉開備品櫃才算，旗標點亮備品室的燈，
+## 重新進場仍是解開的、門跟著電力走（不存開關狀態）。
+func _test_mezz_storeroom() -> void:
+	var lock_on_switch := MechanismData.new()
+	lock_on_switch.id = &"bad_lock"
+	lock_on_switch.kind = MechanismData.Kind.SWITCH
+	lock_on_switch.channel = &"x"
+	lock_on_switch.power_lock = true
+	var shoot_gate := MechanismData.new()
+	shoot_gate.id = &"bad_shoot"
+	shoot_gate.kind = MechanismData.Kind.GATE
+	shoot_gate.channel = &"x"
+	shoot_gate.shootable = true
+	check(not lock_on_switch.validate().is_empty() and not shoot_gate.validate().is_empty(),
+			"a power lock outside a gate, or a shootable gate, is reported: %s %s" % [lock_on_switch.validate(), shoot_gate.validate()])
+	GameState.start_new_run(GameState.difficulties[1])
+	var mezz := load("res://data/levels/ch3_mezzanine.tres") as LevelData
+	var switches := {}
+	var channels := {}
+	for resource: Variant in mezz.legend.values():
+		if resource is MechanismData and (resource as MechanismData).channel != &"":
+			channels[(resource as MechanismData).channel] = true
+			if (resource as MechanismData).kind == MechanismData.Kind.SWITCH:
+				switches[(resource as MechanismData).channel] = true
+	check(mezz.puzzle_rooms.size() == 1, "the chapter-three mezzanine has its storeroom puzzle room")
+	for room_data in mezz.puzzle_rooms:
+		var problems := room_data.validate()
+		problems.append_array(room_data.channel_problems(switches, channels))
+		check(problems.is_empty(), "the mezzanine storeroom room data is valid and wired: %s" % [problems])
+	var level := await start_level(mezz)
+	var parts := _storeroom_parts(level)
+	check(parts.size() == 5, "the mezzanine spawns the storeroom room, lift, breaker, cabinet and door: %s" % [parts.keys()])
+	if parts.size() != 5:
+		await end_level(level)
+		return
+	var room := parts["room"] as PuzzleRoom
+	var lift := parts["lift"] as Lift
+	var breaker := parts["breaker"] as MechanismSwitch
+	var door := parts["door"] as Gate
+	await physics_frames(30)
+	check(not door.is_open, "with power the storeroom door is locked")
+	var hurtbox: Hurtbox
+	for child in breaker.get_children():
+		if child is Hurtbox:
+			hurtbox = child
+	check(hurtbox != null, "the breaker can be shot")
+	if hurtbox == null:
+		await end_level(level)
+		return
+	hurtbox.receive(DamageInfo.create(3, Combat.Team.PLAYER, &"test"))
+	await physics_frames(3)
+	var held := lift.global_position.y
+	await physics_frames(30)
+	check(breaker.active and door.is_open and is_equal_approx(lift.global_position.y, held) and is_instance_valid(breaker),
+			"shooting the breaker cuts the power: the door opens and the lift holds still (%.1f -> %.1f)" % [held, lift.global_position.y])
+	check(not room.is_solved, "cutting the power alone does not solve the room")
+	# 復電時有人站在門口：門不關、人不會卡進門板；人離開門口才關上。
+	var player := level.player
+	player.global_position = door.global_position + Vector2(0, -1)
+	player.velocity = Vector2.ZERO
+	await physics_frames(30)
+	hurtbox.receive(DamageInfo.create(3, Combat.Team.PLAYER, &"test"))
+	await physics_frames(10)
+	check(not breaker.active and door.is_open and player.global_position.distance_to(door.global_position) < 12.0,
+			"restoring power with the player in the doorway leaves the door open and the player where they stood (open %s, moved %s)"
+			% [door.is_open, player.global_position - door.global_position])
+	player.global_position = door.global_position + Vector2(64, -1)
+	await physics_frames(10)
+	check(not door.is_open, "once the player leaves the doorway the door locks again")
+	(parts["cabinet"] as MechanismSwitch).toggle()
+	await physics_frames(3)
+	check(room.is_solved and GameState.get_flag(&"ch3_mezz_storeroom_open") == true, "opening the spares cabinet solves the room and lights the storeroom")
+	level.call(&"_save_area_state", 0.0)
+	await end_level(level)
+	level = await spawn_level(mezz)
+	await physics_frames(5)
+	parts = _storeroom_parts(level)
+	check(parts.size() == 5 and (parts["room"] as PuzzleRoom).is_solved and not (parts["door"] as Gate).is_open,
+			"coming back keeps the room solved and the door follows the restored power")
+	await end_level(level)
+
+
+func _storeroom_parts(level: Level) -> Dictionary:
+	var parts := {}
+	for node in runner.get_tree().get_nodes_in_group(PuzzleRoom.GROUP):
+		if (node as PuzzleRoom).data.id == &"ch3_mezz_storeroom":
+			parts["room"] = node
+	for node in level.find_children("*", "", true, false):
+		if node is Lift and (node as Lift).data.id == &"mezz_storeroom_lift":
+			parts["lift"] = node
+		elif node is MechanismSwitch and (node as MechanismSwitch).data.id in [&"mezz_storeroom_breaker", &"mezz_storeroom_cabinet"]:
+			parts["breaker" if (node as MechanismSwitch).data.id == &"mezz_storeroom_breaker" else "cabinet"] = node
+		elif node is Gate and (node as Gate).data != null and (node as Gate).data.id == &"mezz_storeroom_door":
+			parts["door"] = node
+	return parts
 
 
 func _vault_crate() -> SuspendedLoad:

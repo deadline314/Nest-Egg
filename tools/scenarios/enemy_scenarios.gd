@@ -45,6 +45,7 @@ const SCENARIOS := {
 	"conveyor": "res://tools/scenarios/conveyor_scenario.gd",
 	"crumbling_walkway": "res://tools/scenarios/crumbling_walkway_scenario.gd",
 	"puzzle_room": "res://tools/scenarios/puzzle_room_scenario.gd",
+	"mezz_storeroom": "res://tools/scenarios/mezz_storeroom_scenario.gd",
 	"hiding_spot": "res://tools/scenarios/hiding_spot_scenario.gd",
 	"latch_door": "res://tools/scenarios/latch_door_scenario.gd",
 	"combat_talk": "res://tools/scenarios/combat_talk_scenario.gd",

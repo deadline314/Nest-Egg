@@ -163,6 +163,16 @@
     "volume_db": -12
    }
   ],
+  "blackout_emergency": [
+   {
+    "sound": "amb_machine_room",
+    "volume_db": -14
+   },
+   {
+    "sound": "amb_drip",
+    "volume_db": -12
+   }
+  ],
   "alarm": [
    {
     "sound": "amb_machine_room",
