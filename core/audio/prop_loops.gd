@@ -125,11 +125,10 @@ func _process(delta: float) -> void:
 ## 每一種現在該有多大聲：最近、在畫面裡的部件的遠近；只留最近的 max_voices 種，其他歸零。
 func target_gains() -> Dictionary:
 	var result := {}
-	var camera := get_viewport().get_camera_2d() if get_viewport() != null else null
-	if camera == null or Ambience.restricted_sound() != &"":
+	if Ambience.restricted_sound() != &"":
 		return result
-	var centre := camera.get_screen_center_position()
-	var visible := Rect2(centre - get_viewport().get_visible_rect().size * 0.5 / camera.zoom, get_viewport().get_visible_rect().size / camera.zoom)
+	# 部件可能在別的 SubViewport（音效實驗室）：用部件所在畫面的鏡頭量，不是這個節點的。
+	var views := {}  # Viewport → [鏡頭中心, 看得到的範圍]；沒有鏡頭時是空陣列
 	var bed := _bed_sounds()
 	var range_px := float(data().get("range", 230.0))
 	var kinds: Dictionary = data().get("kinds", {})
@@ -141,9 +140,15 @@ func target_gains() -> Dictionary:
 			var emitter: Node2D = entry[0]
 			if not is_instance_valid(emitter) or not emitter.is_visible_in_tree():
 				continue
+			var viewport := emitter.get_viewport()
+			if not views.has(viewport):
+				views[viewport] = _view_of(viewport)
+			var view: Array = views[viewport]
+			if view.is_empty():
+				continue
 			var at: Vector2 = emitter.to_global(entry[1])
-			if visible.grow(8.0).has_point(at):
-				best = maxf(best, nearness(at.distance_to(centre), range_px))
+			if (view[1] as Rect2).grow(8.0).has_point(at):
+				best = maxf(best, nearness(at.distance_to(view[0]), range_px))
 		if best > 0.0:
 			result[kind] = best
 	var ordered := result.keys()
@@ -151,6 +156,16 @@ func target_gains() -> Dictionary:
 	for kind: StringName in ordered.slice(int(data().get("max_voices", 3))):
 		result.erase(kind)
 	return result
+
+
+## 畫面的鏡頭中心與看得到的範圍；沒有鏡頭時是空陣列。
+static func _view_of(viewport: Viewport) -> Array:
+	var camera := viewport.get_camera_2d() if viewport != null else null
+	if camera == null:
+		return []
+	var centre := camera.get_screen_center_position()
+	var size := viewport.get_visible_rect().size / camera.zoom
+	return [centre, Rect2(centre - size * 0.5, size)]
 
 
 ## 距離 distance（像素）的部件聽起來有多近（0～1）：平方衰減，到 range_px 歸零。
@@ -189,6 +204,8 @@ func _apply(kind: StringName, gain: float) -> void:
 	player.volume_db = float(spec.get("volume_db", -10.0)) + linear_to_db(gain)
 	if not player.playing:
 		player.play()
+		# 和單發音效一樣回報「響了」：音效實驗室與量測工具只聽 Sfx.sound_played（同 UiSound）
+		Sfx.sound_played.emit(StringName(str(spec.get("sound", ""))))
 
 
 func _make_player(kind: StringName) -> AudioStreamPlayer:
