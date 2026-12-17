@@ -87,17 +87,16 @@ func _ready() -> void:
 	layout.add_child(_replay_page)
 	_replay_page.hide()
 
+	# 按鍵列在右下（和暫停頁一樣）；「{ui_cancel} 返回」可以點，不再另放返回按鈕。
 	_legend = KeyLegend.new()
+	_legend.size_flags_horizontal = Control.SIZE_SHRINK_END
 	layout.add_child(_legend)
 	InputBindings.bindings_changed.connect(_refresh_legend)
 	_refresh_legend()
 	Story.replay_finished.connect(_on_replay_finished)
-	var back := UiKit.button(ReplayPage.copy("返回", "戻る", "Back"), _close, ReplayPage.copy("關閉圖鑑。", "図鑑を閉じます。", "Close the codex."))
-	back.custom_minimum_size = Vector2(120, 0)
-	layout.add_child(back)
 	if not cards.is_empty():
 		_show_detail(cards[0])
-	var focus_target := _first_card if _first_card != null else back
+	var focus_target: Control = _first_card if _first_card != null else _tabs[0]
 	focus_target.grab_focus.call_deferred()
 	_tabs[0].button_pressed = true
 
@@ -211,7 +210,8 @@ func _apply_wall_focus_layout(scroll: ScrollContainer, view_size: Vector2, minim
 
 
 func _build_detail() -> Control:
-	var panel := UiPanel.new(ReplayPage.copy("詳情", "詳細", "Details"), Palette.WARNING)
+	# 卡片編號與名稱就在面板裡，不另放「詳情」標題（沒有資訊的小標）。
+	var panel := UiPanel.new("", Palette.WARNING)
 	panel.custom_minimum_size = Vector2(DETAIL_WIDTH, 0)
 	panel.body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_detail_scroll = ScrollContainer.new()

@@ -52,8 +52,6 @@ const COPY := {
 	"difficulty_hint": ["開始後不能中途更換；通關後可以用別的難度重玩。", "開始後は難易度を変更できません。クリア後は別の難易度を選べます。", "Difficulty stays fixed for this run."],
 	"confirm": ["出發", "出発", "Start"],
 	"confirm_hint": ["以選擇的難度開始序章", "選んだ難易度で序章を始めます。", "Start the prologue on this difficulty."],
-	"back": ["返回", "戻る", "Back"],
-	"back_hint": ["回到主選單", "メインメニューに戻ります。", "Return to the main menu."],
 	"menu_controls": ["{ui_up}/{ui_down} 選擇　{ui_accept} 確認", "{ui_up}/{ui_down} 選択　{ui_accept} 決定", "{ui_up}/{ui_down} Move   {ui_accept} Select"],
 	"difficulty_controls": ["{ui_left}/{ui_right} 選難度　{ui_accept} 確認　{ui_cancel} 返回",
 		"{ui_left}/{ui_right} 難易度を選択　{ui_accept} 決定　{ui_cancel} 戻る",
@@ -418,10 +416,13 @@ func _build_difficulty_page() -> void:
 	_confirm_button = UiKit.button(_text("confirm"), _on_start, _text("confirm_hint"))
 	_confirm_button.custom_minimum_size = Vector2(150, 26)
 	buttons.add_child(_confirm_button)
-	var back := UiKit.button(_text("back"), _on_back, _text("back_hint"))
-	back.custom_minimum_size = Vector2(110, 26)
-	buttons.add_child(back)
-	_difficulty_legend = _add_legend(body)
+	# 「返回」只在按鍵列出現一次（可以點），不再另放返回按鈕。
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	buttons.add_child(spacer)
+	_difficulty_legend = _add_legend(buttons)
+	_difficulty_legend.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 
 static func _text(key: String) -> String:

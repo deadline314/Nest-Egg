@@ -70,6 +70,7 @@ func _init(prompt: String, language: String) -> void:
 	_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_footer.add_theme_constant_override(&"separation", 4)
 	_footer.add_child(_note)
+	KeyLegend.attach_key(_back_hint, &"ui_cancel", true)  # 次要動作：按鍵帽暗一階
 	_footer.add_child(_back_hint)
 	body.add_child(_footer)
 	minimum_size_changed.connect(_fit.call_deferred)

@@ -388,6 +388,7 @@ func _build_ui() -> void:
 	_dialogue = CutsceneDialogue.new()
 	_root.add_child(_dialogue)
 	_skip_hint = UiKit.label("", UiKit.FS_BODY, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_RIGHT)
+	KeyLegend.attach_key(_skip_hint, &"ui_cancel", true)  # 和「繼續」同樣的按鍵帽，暗一階
 	_refresh_skip_hint()
 	_skip_hint.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	_skip_hint.offset_left = -110
