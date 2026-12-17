@@ -299,7 +299,7 @@ func _test_codex() -> void:
 	await frames(3)
 	var back := codex._legend.get_parent().get_children().back() as Control
 	var view := codex.get_viewport_rect()
-	check(view.encloses(codex._legend.get_global_rect()) and view.encloses(back.get_global_rect()), "the longest real unlocked guide keeps the legend and return inside the page")
+	check(view.encloses(codex._legend.get_global_rect()) and view.encloses(back.get_global_rect()), "the longest real unlocked guide keeps the legend (with its clickable back key) inside the page")
 	check(codex._detail_hint.text == "攻略　" + str(definitions[longest]["hint"]), "long defeat guidance retains its complete authored text")
 	var detail := codex._detail_hint.get_parent().get_parent() as ScrollContainer
 	if detail != null:
@@ -309,7 +309,9 @@ func _test_codex() -> void:
 			down.pressed = true
 			codex._unhandled_input(down)
 			await frames(1)
-	var at_end := detail != null and detail.scroll_vertical > 0 and detail.get_v_scroll_bar().value + detail.get_v_scroll_bar().page >= detail.get_v_scroll_bar().max_value - 1
+	# 指南放得下就不必捲；放不下時 PageDown 要捲到底。
+	var bar_d := detail.get_v_scroll_bar() if detail != null else null
+	var at_end := bar_d != null and (bar_d.max_value <= bar_d.page or (detail.scroll_vertical > 0 and bar_d.value + bar_d.page >= bar_d.max_value - 1))
 	check(at_end and codex._detail_hint.get_global_rect().end.y <= detail.get_global_rect().end.y + 1, "PageDown reaches the end of the real guide without cropping or shrinking text")
 	codex._first_card.grab_focus()
 	await frames(3)
@@ -351,8 +353,21 @@ func _test_codex() -> void:
 		check(codex._detail_title.text == "？？？", "未解鎖的卡片顯示剪影，不洩漏內容")
 	var closed := [false]
 	codex.closed.connect(func() -> void: closed[0] = true)
-	codex._close()
-	check(closed[0], "圖鑑可以關閉")
+	# 沒有另外的返回按鈕：按鍵列的「{ui_cancel} 返回」可以用滑鼠點。
+	var back_item: Control = null
+	for item: Control in codex._legend.get_children():
+		if item.mouse_filter == Control.MOUSE_FILTER_STOP and (item.get_child(0).get_child(0) as Label).text == InputBindings.primary_label(&"ui_cancel"):
+			back_item = item
+	check(back_item != null and back_item.mouse_default_cursor_shape == Control.CURSOR_POINTING_HAND, "the codex legend's back key is clickable")
+	if back_item != null:
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = false
+		back_item.gui_input.emit(click)
+		await frames(3)
+	check(closed[0], "clicking the back key in the legend closes the codex")
+	if not closed[0]:
+		codex._close()
 	DefeatCodex.restore_unlocked(previous_unlocks)
 	await frames(2)
 	Settings.set_ui_text_scale(previous_scale)

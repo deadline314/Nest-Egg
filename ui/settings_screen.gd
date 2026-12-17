@@ -85,8 +85,8 @@ const COPY := {
 	"display": ["顯示", "表示", "Display"],
 	"reset": ["恢復預設", "初期設定に戻す", "Reset defaults"],
 	"reset_hint": ["只重設目前分頁", "表示中の項目だけを初期設定に戻します。", "Reset the current tab only."],
-	"back": ["返回", "戻る", "Back"],
-	"back_hint": ["設定已自動儲存", "設定は自動的に保存されます。", "Changes are saved automatically."],
+	"controls": ["{inventory_prev_tab}/{inventory_next_tab} 分頁　{ui_cancel} 返回", "{inventory_prev_tab}/{inventory_next_tab} タブ　{ui_cancel} 戻る",
+		"{inventory_prev_tab}/{inventory_next_tab} Tabs   {ui_cancel} Back"],
 	"saved": ["設定自動儲存。劇情語言於下次啟動套用。", "設定は自動保存です。言語は再起動後に反映されます。", "Changes save automatically. Restart to apply the language."],
 	"keys": ["按鍵", "キー設定", "Bindings"],
 	"controller": ["手把", "コントローラー", "Controller"],
@@ -130,6 +130,7 @@ var _tabs: TabContainer
 ## 目前顯示的分頁（決定下一次切換時內容從哪一邊滑入）。
 var _shown_tab := 0
 var _status: Label
+var _legend: KeyLegend
 var _sliders: Dictionary[StringName, HSlider] = {}
 var _slider_values: Dictionary[StringName, Label] = {}
 var _fullscreen: CheckButton
@@ -227,8 +228,14 @@ func _ready() -> void:
 	buttons.add_theme_constant_override(&"separation", 8)
 	layout.add_child(buttons)
 	buttons.add_child(UiKit.button(_text("reset"), _reset_current_tab, _text("reset_hint")))
-	var back := UiKit.button(_text("back"), close, _text("back_hint"))
-	buttons.add_child(back)
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	buttons.add_child(spacer)
+	# 和其他畫面一樣的按鍵列；「{ui_cancel} 返回」可以點，不再另放返回按鈕。
+	_legend = KeyLegend.new(_text("controls"))
+	_legend.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	buttons.add_child(_legend)
 
 	_bind_hints(_tabs)
 	InputBindings.bindings_changed.connect(_refresh_bindings)

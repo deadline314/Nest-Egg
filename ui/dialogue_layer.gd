@@ -451,6 +451,7 @@ func _build_cinematic() -> void:
 	_dialogue_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_cinematic_root.add_child(_dialogue_panel)
 	_skip = UiKit.label(UiKit.cinematic_skip_hint(Story.language), UiKit.FS_BODY, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_RIGHT)
+	KeyLegend.attach_key(_skip, &"ui_cancel", true)  # 次要動作：框暗一階
 	_cinematic_root.add_child(_skip)
 	_portrait_plate = Panel.new()
 	_portrait_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -474,7 +475,7 @@ func _build_cinematic() -> void:
 	_text.minimum_size_changed.connect(func() -> void: _layout_cinematic(_safe_rect))
 	_continue = UiKit.label(_continue_hint(), UiKit.FS_BODY, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_RIGHT)
 	# 按鍵畫成和世界提示一樣的按鍵帽（框在字上，只描邊不蓋字）。
-	_continue.draw.connect(_draw_continue_key.bind(_continue))
+	KeyLegend.attach_key(_continue, &"ui_accept")
 	_place(_continue, Control.PRESET_BOTTOM_RIGHT, Rect2(-40, -26, 20, 14))
 	_cinematic_root.add_child(_continue)
 
@@ -630,6 +631,9 @@ func _build_radio() -> void:
 	_radio_continue.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_radio_continue.visible = false
 	_radio_continue.text = _continue_hint()
+	_radio_continue.add_theme_font_override(&"font", KeyLegend.spaced_font())
+	_radio_continue.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_radio_continue.draw.connect(_draw_radio_key.bind(_radio_continue))
 	column.add_child(_radio_continue)
 
 
@@ -688,18 +692,6 @@ func radio_hold_ratio() -> float:
 
 
 ## 「Enter 繼續」的 Enter 畫成按鍵帽（標籤右對齊：量出按鍵與動詞的寬度，在按鍵那段描出切角框）。
-func _draw_continue_key(label: Label) -> void:
-	var key := InputBindings.primary_label(&"ui_accept")
-	if not label.text.begins_with(key):
-		return
-	var font := label.get_theme_font(&"font")
-	var size := label.get_theme_font_size(&"font_size")
-	var total := font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
-	var key_w := font.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
-	var x := label.size.x - total - 3.0
-	var h := font.get_height(size) + 2.0
-	var y := (label.size.y - h) * 0.5
-	var cut := 3.0
-	var pts := PackedVector2Array([Vector2(x, y), Vector2(x + key_w + 5.0, y), Vector2(x + key_w + 5.0, y + h - cut), Vector2(x + key_w + 5.0 - cut, y + h), Vector2(x, y + h), Vector2(x, y)])
-	label.draw_polyline(pts, UiStyle.keycap_color("edge"), 1.0)
+func _draw_radio_key(label: Label) -> void:
+	KeyLegend.outline_key(label, &"pause" if _front_dismissible() else &"ui_accept", _front_dismissible())
 
