@@ -22,6 +22,10 @@ const SHIELD := &"shield"
 const SHIELD_LOCK := &"shield_lock"
 const ARM_LOCK := &"arm_lock"
 const COMM := &"comm"
+## 掃描光束的亮度（兩個階段同一個強度）：本體看得清楚、泛光只在線的兩三倍寬內，不過曝。
+const SCAN_GLOW := 1.4
+## 背上螢幕的字離頭上「！」至少這麼遠。
+const MARK_CLEARANCE := 5.0
 ## 工作架停住後，玩家要站在插銷多近才拔得到。
 const PIN_REACH := Vector2(30.0, 40.0)
 const FADE_TIME := 1.2
@@ -750,7 +754,7 @@ func _draw_telegraphs() -> void:
 			if fsm.is_in(&"windup"):
 				_draw_dashed_scan(start, f, reach, y, Color(LightKit.glow(Palette.DANGER, 0.9 + 1.4 * t), 0.3 + 0.5 * t))
 			else:
-				draw_line(Vector2(start, y), Vector2(start + f * _scan_extent, y), LightKit.glow(Palette.DANGER, 3.0), 2.0)
+				draw_line(Vector2(start, y), Vector2(start + f * _scan_extent, y), LightKit.glow(Palette.DANGER, SCAN_GLOW), 2.0)
 		&"scan_rewind":
 			_draw_rewind_telegraph(t, f)
 
@@ -784,7 +788,7 @@ func _draw_rewind_telegraph(t: float, f: float) -> void:
 				draw_line(tip, tip + Vector2(f * 4.0, 3.0), back, 1.0)
 				x -= 40.0
 		return
-	var hot := LightKit.glow(Palette.DANGER, 3.0)
+	var hot := LightKit.glow(Palette.DANGER, SCAN_GLOW)
 	if not _scan_back:
 		draw_line(Vector2(start, low), Vector2(start + f * _scan_extent, low), hot, 2.0)
 	elif _scan_extent <= 0.0:
@@ -814,6 +818,15 @@ func _draw_replay_mark() -> void:
 
 
 ## 工作架背上的小螢幕：遺忘迴圈的狀態（重播、倒帶）。
+## 字避開頭上預兆的「！」（畫在 x＝0），他站在畫面邊時往畫面內夾，不被切掉（玩家靠這行字讀招）。
 func _draw_screen_text(text: String) -> void:
+	var font := ThemeDB.fallback_font
+	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 7).x
 	var screen := _part_offset(COMM) + Vector2(-float(facing) * 2.0 - 14.0, -24.0)
-	draw_string(ThemeDB.fallback_font, screen, text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 7, Color(LightKit.glow(Palette.WARNING, 1.5), 0.9))
+	screen.x = maxf(screen.x, MARK_CLEARANCE) if facing < 0 else minf(screen.x, -MARK_CLEARANCE - width)
+	var view := get_canvas_transform().affine_inverse() * get_viewport_rect()
+	var left := to_local(view.position).x + 2.0
+	var right := to_local(view.end).x - 2.0 - width
+	if left <= right:
+		screen.x = clampf(screen.x, left, right)
+	draw_string(font, screen, text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 7, Color(LightKit.glow(Palette.WARNING, 1.5), 0.9))
