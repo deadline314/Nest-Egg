@@ -1894,6 +1894,15 @@
    "pack": "oga_scorchers-foley-sounds",
    "volume_db": 0.0,
    "note": "BG-133 過場拿起、放下紙張類道具（data/audio/cutscene_foley.json）"
+  },
+  "prop_loop_drone": {
+   "files": [
+    "res://audio/sfx/prop_loop_drone_01.ogg"
+   ],
+   "pack": "oga_airvent-loop",
+   "volume_db": 0.0,
+   "note": "BG-135 飛行無人機的懸停聲（data/audio/prop_loops.json 的 enemies）：通風迴圈去低頻、加速成小旋翼聲",
+   "loop": true
   }
  }
 }

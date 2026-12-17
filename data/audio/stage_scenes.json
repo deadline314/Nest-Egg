@@ -292,6 +292,21 @@
    },
    "tip": "依序是人形的對講機、機械的上揚掃描、生物的低吼；遊戲裡再小 6 分貝，比預備動作的聲音小（BG-130）"
   },
+  "chr_telegraph_support": {
+   "name": "支援型的預備音與其他預備音",
+   "group": "角色",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "telegraph_support",
+     "telegraph_ranged",
+     "telegraph_beam",
+     "telegraph_melee"
+    ],
+    "gap": 1.2
+   },
+   "tip": "依序是支援型（維修機接光束、聯絡員回報）、遠程、光束、近戰的預備音；支援型在遠程與光束之間、比近戰小（BG-135）"
+  },
   "chr_cutscene_foley": {
    "name": "過場的小動作（紙、杯、布、鑰匙、坐下）",
    "group": "角色",
@@ -381,6 +396,18 @@
     "lift": 80
    },
    "tip": "探照無人機懸在玩家上方，光束照到玩家：嗶聲越來越急，圓環填滿後拉警報"
+  },
+  "chr_behave_drone": {
+   "name": "無人機飛近（懸停聲）",
+   "group": "角色",
+   "action": "enemy_behave",
+   "params": {
+    "enemy": "drone",
+    "seconds": 10,
+    "distance": 10,
+    "lift": 60
+   },
+   "tip": "無人機從畫面外飛近：小旋翼的懸停聲由小變大，比腳步小；同時有好幾台時只跟最近的一台（BG-135）"
   },
   "chr_hurt_grunt": {
    "name": "清掃兵受傷（人形）",
@@ -2578,6 +2605,9 @@
   ],
   "P-ENV-042": [
    "chr_cutscene_foley"
+  ],
+  "P-ENV-043": [
+   "chr_behave_drone"
   ]
  }
 }

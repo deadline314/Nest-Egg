@@ -631,6 +631,9 @@ func _test_prop_loops() -> void:
 			&"rain_collecting_barrel": &"", &"test_audio_plain_crate": &""}
 	for id: StringName in expected:
 		check(PropLoops.kind_for(id) == expected[id], "%s loops as %s (got %s)" % [id, expected[id], PropLoops.kind_for(id)])
+	for enemy_id: StringName in [&"drone", &"repair_drone", &"searchlight_drone"]:
+		check(PropLoops.enemy_kind(enemy_id) == &"drone", "%s hovers with the drone loop" % enemy_id)
+	check(PropLoops.enemy_kind(&"grunt") == &"" and PropLoops.enemy_kind(&"insulation_inspector") == &"", "walkers and rail-mounted machines have no hover loop")
 	check(PropLoops.kind_for(&"test_audio_basin", PackedStringArray(["drip"])) == &"drip", "a prop that drips gets the drip loop from its own motion")
 	check(PropLoops.kind_for(&"test_audio_pipe", PackedStringArray(["flow"])) == &"gutter", "a prop with running water gets the gutter loop")
 	for id in [&"prop_loop_gutter", &"prop_loop_steam", &"prop_loop_vent", &"prop_loop_ac", &"prop_loop_neon"]:
@@ -770,6 +773,13 @@ func _test_footsteps_in_play() -> void:
 	await physics_frames(60)
 	check(Footsteps.played_count == base, "a guard far off screen is not heard (%d)" % (Footsteps.played_count - base))
 	far_guard.queue_free()
+	# BG-135：飛行無人機飛著時有懸停聲，被擊落就撤掉。
+	var drone := spawn("res://data/enemies/drone.tres", player.global_position.x / 16.0 + 6.0, player.global_position.y - 48.0)
+	await physics_frames(2)
+	check(Ambience.prop_loops.has_emitter(&"drone", drone), "a flying drone hums while it is up")
+	drone.hurtbox.receive(lethal())
+	await physics_frames(2)
+	check(not Ambience.prop_loops.has_emitter(&"drone", drone), "a drone that is shot down stops humming")
 	check(is_nan(player._visual.rig.footstep_db), "the player's rig leaves its footfalls to the player")
 	await end_level(level)
 
