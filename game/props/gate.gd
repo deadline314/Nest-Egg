@@ -35,6 +35,7 @@ var _size := Vector2(16, 64)
 ## 0 = 關閉、1 = 完全打開（動畫用）。
 var _openness := 0.0
 var _shape_node: CollisionShape2D
+var _occluder: LightOccluder2D
 var _prompt: WorldPrompt
 var _time := 0.0
 var _power_seen := false
@@ -84,12 +85,12 @@ func _ready() -> void:
 	_shape_node.shape = shape
 	_shape_node.position = Vector2(0, -_size.y * 0.5)
 	add_child(_shape_node)
-	var occluder := LightOccluder2D.new()
+	_occluder = LightOccluder2D.new()
 	var polygon := OccluderPolygon2D.new()
 	polygon.polygon = PackedVector2Array([Vector2(-_size.x * 0.5, -_size.y), Vector2(_size.x * 0.5, -_size.y), Vector2(_size.x * 0.5, 0), Vector2(-_size.x * 0.5, 0)])
-	occluder.occluder = polygon
-	LightKit.mark_shadow_occluder(occluder)
-	add_child(occluder)
+	_occluder.occluder = polygon
+	LightKit.mark_shadow_occluder(_occluder)
+	add_child(_occluder)
 	var hint := data.hint_for(Story.language)
 	if not hint.is_empty():
 		_prompt = WorldPrompt.new()
@@ -279,9 +280,8 @@ func _build_look() -> void:
 		_curtain.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 		_curtain.region_enabled = true
 		_bar = _part_sprite(_parts["bar"], "BottomBar")
-	# 捲軸箱蓋在門簾上面（門簾捲進去）。
+	# 捲軸箱蓋在門簾上面（門簾捲進去）：同樣墊在門自己畫的東西後面、靠加入順序疊在門簾上，門楣的燈畫在箱上才看得到。
 	_housing = _part_sprite(_parts["housing"], "Housing")
-	_housing.show_behind_parent = false
 	_lamp_light = LightKit.create_point_light(Palette.DANGER, 30.0, 0.55, false)
 	_lamp_light.position = Vector2(0.0, -_size.y + HOUSING_H + 2.0)
 	add_child(_lamp_light)
@@ -304,6 +304,9 @@ func _housing_rect() -> Rect2:
 
 ## 依開度擺零件：捲門的門簾從捲軸箱底往下鋪到底部橫桿；門閂門的閂先滑開，門板再整片升進門楣。
 func _place_parts() -> void:
+	# 門開到底就不擋光：門洞後面的燈照得出來（NE-563：斷電時門洞是一塊亮的開口）。
+	if _occluder != null:
+		_occluder.visible = _openness < 0.98
 	if _parts.is_empty():
 		return
 	var t := smoothstep(0.0, 1.0, _openness)

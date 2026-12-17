@@ -630,6 +630,9 @@ def _storeroom_puzzle(a):
     a.puzzle_rooms = ['res://data/puzzles/ch3_mezz_storeroom.tres']
     # 備品室的燈：拉開櫃門之前是暗的，之後一直亮著，從夾層地面看得到天花板上多了一格亮窗。
     a.fixed_lamps({(31, 18): 'tube_batten'}, glow=0.6, energy=0.8, flag='ch3_mezz_storeroom_open')
+    # 門口內側的電池式緊急照明：有電時不亮，斷電才亮。斷電時門洞變成一塊亮的開口，光從門洞落進梯井，
+    # 從地面第一次斷電時一眼看得出「門開了」（有電時是暗的門板加門楣紅燈）。
+    a.fixed_lamps({(28, 18): 'bulkhead_wall'}, glow=0.5, energy=0.7, emergency=True)
     # 路線檢查不會模擬升降梯：把整段行程宣告成「升降梯在動時站得上去」的支撐。
     a.route_platform('storeroom_lift', (24, 26, 21, 35), mechanism='mezz_storeroom_lift')
     # 斷電時升降梯停在原地、當成一塊平台：停在離地 8 格（第 28 列台面）還跳得進門口（也算解法：要算準停的高度）；

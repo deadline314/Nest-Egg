@@ -291,10 +291,11 @@ class Area:
     def lamp(self, x, y):
         self.grid.put(x, y, '*')
 
-    def fixed_lamps(self, lamps, glow=1.0, energy=1.0, existing=False, color=None, flag=None, wall_shadow=True):
+    def fixed_lamps(self, lamps, glow=1.0, energy=1.0, existing=False, color=None, flag=None, wall_shadow=True, emergency=False):
         """補光用的燈（NE-462）：{(欄, 列): 燈具 id}。燈具寫進地圖（lamp_fixtures），遊戲裡不會是壞燈、不佔輪流換款的序號；
         glow／energy 小於 1 時壓低燈具的發光與光量（燈離鏡頭近、會過曝的時候）。existing＝那一格已經有燈，只指定款式。
-        wall_shadow=False：這盞燈不投牆上的影子（裝在牆上、緊貼走道的燈，影子離人很遠又放得很大）。"""
+        wall_shadow=False：這盞燈不投牆上的影子（裝在牆上、緊貼走道的燈，影子離人很遠又放得很大）。
+        emergency=True：電池式緊急照明，所在位置有電時不亮、斷電才亮（NE-563）。"""
         for (x, y), fixture in lamps.items():
             if not existing:
                 assert self.grid.at(x, y) == '.', f'{self.id}: lamp cell {x},{y} is {self.grid.at(x, y)!r}'
@@ -302,7 +303,10 @@ class Area:
             else:
                 assert self.grid.at(x, y) == '*', f'{self.id}: no lamp at {x},{y} to restyle (cell is {self.grid.at(x, y)!r})'
             self.map_extra = getattr(self, 'map_extra', {})
-            spec = fixture if glow >= 1.0 and energy >= 1.0 and color is None and flag is None and wall_shadow else {'fixture': fixture, 'glow': glow, 'energy': energy}
+            spec = fixture if glow >= 1.0 and energy >= 1.0 and color is None and flag is None and wall_shadow and not emergency \
+                else {'fixture': fixture, 'glow': glow, 'energy': energy}
+            if emergency:
+                spec['emergency'] = True
             if not wall_shadow:
                 spec['wall_shadow'] = False
             if color is not None:

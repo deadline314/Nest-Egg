@@ -54,6 +54,14 @@ func run() -> void:
 	_expect(room.cue_shown() and not room.hint_shown(), "卡住時應該先有世界裡的提示、還沒有文字")
 	room.set(&"_stuck", 0.0)
 
+	# 有電時用第一次斷電的同一個框拍一張（並排比較）：暗的門板加門楣紅燈。
+	var camera := get_viewport().get_camera_2d() as LevelCamera
+	var reveal := Rect2(Vector2(breaker.data.reveal_rect.position) * TILE, Vector2(breaker.data.reveal_rect.size) * TILE)
+	var reveal_view := get_viewport().get_visible_rect().size / camera.tuning.zoom
+	camera.acquire_presentation_focus(self, reveal.get_center(), minf(1.0, minf(reveal_view.x / reveal.size.x, reveal_view.y / reveal.size.y)))
+	await wait(1.6)
+	capture("NE-563-1a-powered-reveal")
+	camera.release_presentation_focus(self)
 	# 停錯高度：升降梯在地面時射電箱，梯子停在地面，門開了也上不去。
 	await _wait_lift_at(LIFT_BOTTOM_Y)
 	_shoot(breaker)
