@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TerrainMaterialData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/terrain_material_data.gd" id="1_bathf"]
+
+[resource]
+script = ExtResource("1_bathf")
+id = &"bath_floor"
+texture_scale = 8
+display_name = "當舖浴室地板"
+body = "res://art/environment/materials/facility_floor_body.png"
+top = "res://art/environment/materials/facility_floor_top.png"
+side = "res://art/environment/materials/facility_floor_side.png"
+edge_color = Color(0.6, 0.57, 0.5, 0.35)

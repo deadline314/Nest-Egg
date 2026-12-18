@@ -28,7 +28,8 @@
   "dark_brick": "concrete",
   "wood_panel": "wood",
   "poured_concrete": "concrete",
-  "poured_concrete_warm": "concrete"
+  "poured_concrete_warm": "concrete",
+  "bath_floor": "concrete"
  },
  "default": {
   "step": "",
