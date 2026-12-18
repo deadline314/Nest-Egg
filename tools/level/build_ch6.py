@@ -274,13 +274,15 @@ def relay():
     room.prop("broadcast_outside__studio_door", 50, react="ch6_recording_door")
     room.stand(11, "⇑")   # 上屋頂的維修樓梯門，開在廣播站的外牆上（BG-136）
     room.stand(48, "⤈")   # 屋頂的檢修梯沿廣播站外牆垂下來
-    # B10 電話亭（BG-138，劇本 6.12）：高架下來進前庭，天線塔過去就是告示燈下的公告欄與電話亭；和前幾章同一座亭子。
+    # B10 電話亭（BG-138，劇本 6.12）：站房外牆上門與機櫃門之間沒有東西的牆面（第 18.9～20.4 欄，機櫃門與通風百葉之間）立電話亭，
+    # 頭上一盞鵝頸告示燈；和前幾章同一座亭子。門與機櫃門都要完整露出來；這段牆比亭子窄一點，亭子讓開機櫃門、右緣蓋到通風百葉的邊。
+    # 公告欄放不進同一段牆，立在上屋頂的樓梯門旁邊（不擋門），遮到一部分通風百葉。
     # 接線、試話與登記是 NE-572，這裡只放場地與掛點。
-    room.prop("harbor_plaza__notice_board_plaza", 17)
-    room.prop("anchor_phone_booth__phone_booth", 19, dx=4)   # 亭門對著告示燈的光錐
-    room.fixed_lamps({(19, 14): "gooseneck_sign"}, glow=0.3, energy=0.25)   # 告示燈：照著公告欄與亭門
-    room.map_extra["b10_anchors"] = {"booth": [19, 19], "notice_lamp": [19, 14], "notice_board": [17, 19],
-                                     "checkpoint": [22, 19]}
+    room.prop("anchor_phone_booth__phone_booth", 19, dx=3)   # 離開左邊的機櫃門；右邊稍微蓋到通風百葉的邊
+    room.fixed_lamps({(19, 14): "gooseneck_sign"}, glow=0.3, energy=0.2)   # 告示燈：照著亭門
+    room.prop("harbor_plaza__notice_board_plaza", 12, dx=8)
+    room.map_extra["b10_anchors"] = {"booth": [19, 19], "notice_lamp": [19, 14], "notice_board": [12, 19],
+                                     "checkpoint": [21, 19]}
     water.extend_forecourt(room)
     room.features = {"landmark": "水位尺與前庭泵房", "loop": "乾台與前庭地面相通，入口可原路退回高架。"}
     return room
