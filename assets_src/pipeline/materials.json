@@ -673,6 +673,44 @@
     "per_row": 6
    },
    "normal_strength": 8.0
+  },
+  {
+   "id": "bath_tile",
+   "tile_world": 48,
+   "grade": {
+    "brightness": 1.0,
+    "saturation": 1.0,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   },
+   "normal_strength": 6.0,
+   "_note": "BG-137 第六章當舖浴室的牆：米白方磚、一排鼠尾草綠的腰帶磚，對齊 pawnshop_bathroom 背景圖；壓低明度，夜裡人物比牆亮",
+   "cel": {
+    "kind": "plates",
+    "pal": {
+     "ink": "#1c1a14",
+     "tones": [
+      "#7d785f",
+      "#78735b",
+      "#827d64",
+      "#7a755d"
+     ],
+     "light": "#c4be9e",
+     "accent": "#5a7350"
+    },
+    "cols": 6,
+    "rows": 6,
+    "rivets": false,
+    "scratches": 0,
+    "gap": 0.35,
+    "bevel": 0.4,
+    "stripe": 3
+   }
   }
  ]
 }

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
+[ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="3_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/pawnshop_warm.tres" id="4_pawnshop_warm"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch6_pawnshop_bath.tres" id="5_ch6_pawnshop_bath"]
+
+[sub_resource type="Resource" id="Resource_0"]
+script = ExtResource("2_portal_data")
+id = &"bath_pawnshop"
+target_level = "res://data/levels/ch6_pawnshop.tres"
+target_portal = &"pawnshop_bath"
+prompt = "{interact} 回廚房"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Back to the kitchen", "ja": "{interact} 台所に戻る"})
+width = 30
+height = 63
+style = "door"
+
+[sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("3_lighting_zone")
+start_tile = 0
+blend_tiles = 6
+profile = ExtResource("4_pawnshop_warm")
+
+[resource]
+script = ExtResource("1_level_data")
+id = &"ch6_pawnshop_bath"
+display_name = "當舖浴室"
+tile_size = 16
+height = 24
+legend = Dictionary[String, Resource]({
+"⍇": SubResource("Resource_0")
+})
+hints = PackedStringArray()
+chapter = &"ch6_unmooring"
+persistent_world = true
+show_chapter_card = false
+environment = ExtResource("5_ch6_pawnshop_bath")
+layout_path = "res://data/levels/ch6_pawnshop_bath_map.json"
+lighting_zones = Array[ExtResource("3_lighting_zone")]([SubResource("Resource_1")])
+story_triggers = PackedStringArray()
+death_credit_cap = 250

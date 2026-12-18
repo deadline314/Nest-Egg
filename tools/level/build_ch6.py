@@ -6,6 +6,7 @@ import argparse
 
 import build_ch1 as kit
 import ch6_control_station as control
+import ch6_pawnshop_night as home
 import ch6_relay_water as water
 import ch6_rain_route as rain
 import ch6_studio_trial as studio
@@ -44,6 +45,7 @@ PORTALS = (
      ("爬檢修梯上屋頂", "Climb the service ladder to the roof", "点検梯子で屋上へ")),
     *water.PORTALS,
     *rain.PORTALS,
+    *home.PORTALS,
 )
 OBJECTS = (
     ("Ⓢ", "plaza_intercom", "廣場廣播喇叭", "harbor_plaza", 30, 19,
@@ -60,6 +62,8 @@ OBJECTS = (
 POINTS = {name: (room, x, row) for _, name, _, room, x, row, _ in OBJECTS}
 THEMES = {
     "rain_chase_alley": rain.THEME,
+    "pawnshop": home.SHOP_THEME,
+    "pawnshop_bath": home.BATH_THEME,
     # 阿梨家門廊（NE-462）：原本沒有室內牆、畫成引擎預設的紫灰面板。紅磚在這裡（沒有光影區段、亮）會比人還搶眼，
     # 用壓低明度與彩度的磚（basement_brick），暖色的門廊燈在上面才看得出來。
     "ali_homefront": (rain.THEME[0], rain.THEME[1], "basement_brick", *rain.THEME[3:]),
@@ -94,6 +98,7 @@ def configure():
     LOCKS.update(rain.LOCKS)
     LOCKS[ROOF_LOCK] = ("Things in the rain alley are still unsettled.", "雨の路地の件がまだ片づいていない。")
     LOCKS[LADDER_LOCK] = ("The service ladder is locked from the roof side.", "点検梯子は屋上側から鍵がかかっている。")
+    LOCKS[home.HOME_LOCK] = home.HOME_LOCK_COPY
     for glyph, name, target, mate, style, gate, locked, (zh, en, ja) in PORTALS:
         PROMPTS[zh] = (en, ja)
         kit.PORTALS[glyph] = dict(id=name, to=f"res://data/levels/{target}.tres", target=mate,
@@ -118,6 +123,7 @@ def plaza():
     room = kit.Area("harbor_plaza", "港區廣場（廣播前）", 68, GROUND)
     room.stand(4, "ⅰ")
     room.stand(8, "P")
+    room.stand(11, "⌂")   # 回當舖（BG-137）：樓梯旁，和下樓回電話亭巷同一側
     room.stand(62, "ⅱ")
     room.prop("mezzanine__grating_stairs", 2, dx=11.2, flip=True)
     room.prop("harbor_plaza__hot_drink_kiosk", 14)
@@ -291,7 +297,8 @@ def main():
     rain.extend_yard(yard)
     studio.extend_booth(booth)
     control.extend_booth(booth)
-    areas = [plaza(), overpass(), yard, booth, rain.rain_alley(kit, GROUND), rain.porch(kit, GROUND), roof()]
+    areas = [plaza(), overpass(), yard, booth, rain.rain_alley(kit, GROUND), rain.porch(kit, GROUND), roof(),
+             home.pawnshop(kit), home.bathroom(kit)]
     for area in areas:
         for glyph, _, _, room, col, row, _ in OBJECTS:
             if room == area.id:

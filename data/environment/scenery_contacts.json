@@ -5720,6 +5720,25 @@
       1.0
     ]
   },
+  "pawnshop_bathroom__grab_bar": {
+    "spans": [
+      [
+        0.03365,
+        0.15385
+      ],
+      [
+        0.84615,
+        0.96635
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "pawnshop_bathroom__heat_lamp_rack": {
     "spans": [
       [
