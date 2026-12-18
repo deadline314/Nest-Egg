@@ -75,7 +75,7 @@ THEMES = {
     "broadcast_roof": ("rooftop", ["facility_wall"], None, 0.0, "sky_storm",
                        ["broadcast_roof", "rooftop", "broadcast_outside"]),
     "broadcast_outside": ("concrete", ["facility_wall"], "clad_steel", 0.10, "sky_storm",
-                          ["broadcast_outside", "harbor_plaza", "sluice_hall", "abandoned_factory"]),
+                          ["broadcast_outside", "harbor_plaza", "sluice_hall", "abandoned_factory", "anchor_phone_booth"]),
 }
 
 
@@ -268,6 +268,13 @@ def relay():
     room.prop("broadcast_outside__studio_door", 50, react="ch6_recording_door")
     room.stand(11, "⇑")   # 上屋頂的維修樓梯門，開在廣播站的外牆上（BG-136）
     room.stand(48, "⤈")   # 屋頂的檢修梯沿廣播站外牆垂下來
+    # B10 電話亭（BG-138，劇本 6.12）：高架下來進前庭，天線塔過去就是告示燈下的公告欄與電話亭；和前幾章同一座亭子。
+    # 接線、試話與登記是 NE-572，這裡只放場地與掛點。
+    room.prop("harbor_plaza__notice_board_plaza", 17)
+    room.prop("anchor_phone_booth__phone_booth", 19, dx=4)   # 亭門對著告示燈的光錐
+    room.fixed_lamps({(19, 14): "gooseneck_sign"}, glow=0.3, energy=0.25)   # 告示燈：照著公告欄與亭門
+    room.map_extra["b10_anchors"] = {"booth": [19, 19], "notice_lamp": [19, 14], "notice_board": [17, 19],
+                                     "checkpoint": [22, 19]}
     water.extend_forecourt(room)
     room.features = {"landmark": "水位尺與前庭泵房", "loop": "乾台與前庭地面相通，入口可原路退回高架。"}
     return room
