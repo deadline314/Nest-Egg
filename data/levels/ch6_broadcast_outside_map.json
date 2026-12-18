@@ -15,7 +15,7 @@
       "#................................................#",
       "#................................................#",
       "#......................................*.........#",
-      "#.................................................",
+      "#..................*..............................",
       "#.................................................",
       "#............................................ⓟ.ⅷ..",
       "#............................ⓓ..........=========.",
@@ -60,9 +60,12 @@
     {"id": "broadcast_outside__pump_hut", "x": 42, "y": 19, "support": "ground"},
     {"id": "broadcast_outside__lamp_mast", "x": 47, "y": 19, "support": "ground"},
     {"id": "broadcast_outside__studio_door", "x": 50, "react": "ch6_recording_door", "ground": true},
+    {"id": "harbor_plaza__notice_board_plaza", "x": 17, "ground": true},
+    {"id": "anchor_phone_booth__phone_booth", "x": 19, "dx": 4, "ground": true},
     {"id": "broadcast_outside__cooling_valve", "x": 28, "y": 19, "support": "ground", "react": "ch6_diversion_wheel"},
     {"id": "sluice_hall__release_console", "x": 35, "y": 18, "support": "ground", "react": "ch6_drain_indicator"},
     {"id": "abandoned_factory__power_panel", "x": 45, "y": 16, "support": "ground", "react": "ch6_backup_indicator"}
   ],
-  "lamp_fixtures": {"39,13": {"fixture": "street_head", "glow": 0.4, "energy": 1.0, "color": "#dfe8f2"}, "53,15": {"fixture": "cage_worklight", "glow": 0.45, "energy": 1.0}}
+  "lamp_fixtures": {"19,14": {"fixture": "gooseneck_sign", "glow": 0.3, "energy": 0.25}, "39,13": {"fixture": "street_head", "glow": 0.4, "energy": 1.0, "color": "#dfe8f2"}, "53,15": {"fixture": "cage_worklight", "glow": 0.45, "energy": 1.0}},
+  "b10_anchors": {"booth": [19, 19], "notice_lamp": [19, 14], "notice_board": [17, 19], "checkpoint": [22, 19]}
 }
