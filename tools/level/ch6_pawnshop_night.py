@@ -31,7 +31,8 @@ SPOTS = {
 GROUND = 20
 SHOP_THEME = ("concrete", ["shopfront", "brick_block"], "brick", 0.0, "sky_storm",
               ["pawnshop_front", "pawnshop_kitchen", "basement_door", "harbor_street", "radio_workbench", "revival_lounge"])
-BATH_THEME = ("facility_floor", ["facility_wall"], "bath_tile", 0.0, "sky_storm",
+# 浴室地板用設施地板的貼圖，但上緣的亮邊是和磁磚、填縫相稱的暗米灰（設施地板的青色亮邊像霓虹燈條）。
+BATH_THEME = ("bath_floor", ["facility_wall"], "bath_tile", 0.0, "sky_storm",
               ["pawnshop_bathroom", "guest_book_room", "pawnshop_kitchen"])
 
 

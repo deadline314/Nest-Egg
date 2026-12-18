@@ -3,14 +3,14 @@
 [ext_resource type="Script" path="res://data/scripts/environment_theme.gd" id="1_environment_theme"]
 [ext_resource type="Script" path="res://data/scripts/env_zone.gd" id="2_env_zone"]
 [ext_resource type="Script" path="res://data/scripts/backdrop_layer.gd" id="3_backdrop_layer"]
-[ext_resource type="Resource" path="res://data/environment/materials/facility_floor.tres" id="4_facility_floor"]
+[ext_resource type="Resource" path="res://data/environment/materials/bath_floor.tres" id="4_bath_floor"]
 [ext_resource type="Resource" path="res://data/environment/facades/facility_wall.tres" id="5_facility_wall"]
 [ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="6_facade_data"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_env_zone")
 from_tile = 0
-material = ExtResource("4_facility_floor")
+material = ExtResource("4_bath_floor")
 facades = Array[ExtResource("6_facade_data")]([ExtResource("5_facility_wall")])
 interior = "res://art/environment/materials/bath_tile_body.png"
 interior_scale = 12
