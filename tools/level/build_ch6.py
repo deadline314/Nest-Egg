@@ -19,6 +19,10 @@ GROUND = 20
 WITNESS = "ch6_su_approach_confirmed"
 REQUEST = "ch5_ledger_broadcast_requested"
 LOCK_TEXT = "先到廣場喇叭和蘇確認維修路線。"
+# H19 屋頂（BG-136）：先用雨巷安全尾聲的旗標開門與檢修梯；入口的留線／轉接條件與戰後才開的檢修梯由 NE-567 換掉。
+ROOF_GATE = "ch6_ali_rain_arrival_resolved"
+ROOF_LOCK = "雨巷那邊的事還沒了結。"
+LADDER_LOCK = "檢修梯從屋頂那一側鎖著。"
 PORTALS = (
     ("ⅰ", "plaza_phone", "ch5_phone_alley", "phone_plaza", "hidden", "", "",
      ("回電話亭巷", "Return to Phone Booth Alley", "電話ボックス横丁に戻る")),
@@ -30,6 +34,14 @@ PORTALS = (
      ("進廣播站前庭", "Enter the relay yard", "中継所前庭に入る")),
     ("ⅴ", "relay_overpass", "ch6_broadcast_overpass", "overpass_relay", "door", "", "",
      ("回高架維修道", "Return to the maintenance overpass", "高架の保守路に戻る")),
+    ("⇑", "relay_roof", "ch6_broadcast_roof", "roof_relay", "door", ROOF_GATE, ROOF_LOCK,
+     ("上屋頂", "Take the stairs to the roof", "屋上へ上がる")),
+    ("⇓", "roof_relay", "ch6_broadcast_outside", "relay_roof", "hidden", "", "",
+     ("下樓回前庭", "Go down to the relay yard", "中継所前庭へ下りる")),
+    ("⤉", "roof_ladder", "ch6_broadcast_outside", "relay_ladder", "hidden", ROOF_GATE, LADDER_LOCK,
+     ("爬檢修梯下去", "Climb down the service ladder", "点検梯子で下りる")),
+    ("⤈", "relay_ladder", "ch6_broadcast_roof", "roof_ladder", "ladder", ROOF_GATE, LADDER_LOCK,
+     ("爬檢修梯上屋頂", "Climb the service ladder to the roof", "点検梯子で屋上へ")),
     *water.PORTALS,
     *rain.PORTALS,
 )
@@ -59,6 +71,9 @@ THEMES = {
     "broadcast_overpass": ("steel_plate", ["facility_wall", "shutter_block"], "pier_concrete", 0.0, "sky_storm",
                            ["harbor_plaza", "sluice_hall", "broadcast_outside"]),
     # 廣播站前庭（NE-462）：雨棚下是廣播站本身的外牆，用調暗的鋼板外包；原本是病房的櫃板（主題預設）。
+    # 廣播站屋頂 H19（BG-136）：屋頂地面與第一章屋頂同一種；四周沒有更高的樓，只有暴雨的天空。
+    "broadcast_roof": ("rooftop", ["facility_wall"], None, 0.0, "sky_storm",
+                       ["broadcast_roof", "rooftop", "broadcast_outside"]),
     "broadcast_outside": ("concrete", ["facility_wall"], "clad_steel", 0.10, "sky_storm",
                           ["broadcast_outside", "harbor_plaza", "sluice_hall", "abandoned_factory"]),
 }
@@ -77,11 +92,16 @@ def configure():
                        "先に広場のスピーカーで蘇と保守路を確認する。")
     LOCKS[water.LOCK_TEXT] = water.LOCK_COPY
     LOCKS.update(rain.LOCKS)
+    LOCKS[ROOF_LOCK] = ("Things in the rain alley are still unsettled.", "雨の路地の件がまだ片づいていない。")
+    LOCKS[LADDER_LOCK] = ("The service ladder is locked from the roof side.", "点検梯子は屋上側から鍵がかかっている。")
     for glyph, name, target, mate, style, gate, locked, (zh, en, ja) in PORTALS:
         PROMPTS[zh] = (en, ja)
         kit.PORTALS[glyph] = dict(id=name, to=f"res://data/levels/{target}.tres", target=mate,
                                   mode=0, style=style, w=30, h=63, prompt=f"{{interact}} {zh}",
                                   requires=gate, locked=locked)
+    # 檢修梯：屋頂那一端只留互動範圍，畫面是收起上鎖的梯子擺設（⤉）；前庭那一端沿廣播站外牆爬上去（⤈）。
+    for glyph in ("⤉", "⤈"):
+        kit.PORTALS[glyph].update(w=20, h=40 if glyph == "⤉" else 152)
     for glyph, name, label, _, _, _, (zh, en, ja) in OBJECTS:
         key = f"{PREFIX}_{name}"
         TRANSLATIONS[zh] = (en, ja)
@@ -123,6 +143,71 @@ def plaza():
                       (56, "across_shutter_block", "00", ["30", "12"], "00"),
                       (64, "across_shopfront", "0", ["1", "2"], "0")]
     room.features = {"landmark": "廣場喇叭與貨梯", "loop": "貨梯上高架，出口仍可返回電話亭。"}
+    return room
+
+
+def roof():
+    """H19 廣播站屋頂（BG-136，劇本 6.06）：只做場地；棘的戰鬥是 NE-560，入口、結算與檢修梯開關是 NE-567。"""
+    room = kit.Area("broadcast_roof", "廣播站屋頂", 86, GROUND)
+    # 廣播站是這一帶最高的樓：四周只有到腰的女兒牆和暴雨的天空（背景圖也是這樣）。
+    room.buildings = [(0, "street_parapet", "0" * 22, [], "0" * 22)]
+    # 門外：樓梯間、安全重試點與避雨棚都在門這一側；從這裡看得到前面兩段屋脊和低處的天線座。
+    room.prop("broadcast_roof__stairwell_hut", 1)
+    room.stand(3, "⇓")
+    room.stand(6, "C")
+    room.stand(8, "P")
+    room.prop("broadcast_roof__storm_shelter", 8)
+    # 兩段屋脊掩體（及腰，跳得過）與中間低處的天線座。
+    # 屋脊是灌漿的混凝土（模板縫、繫筋孔與鏽水痕、排水孔、線槽），一端有矮一階的踏面；朝帆布棚那一面帶暖光。
+    room.block(15, 15, 19, 19)
+    room.block(16, 19, 18, 19)
+    room.region(15, 19, 18, 19, "poured_concrete")
+    room.region(15, 16, 18, 19, "poured_concrete_warm")
+    room.prop("broadcast_roof__puddle_warm", 12)      # 屋脊根部、帆布棚燈下的積水
+    # 屋頂的探照燈柱（前庭同款的燈桿，照得遠一點的冷光）：門外一支、增援樓梯旁一支，照出屋脊的側面與地面輪廓。
+    room.prop("broadcast_roof__flood_mast", 13)
+    room.prop("broadcast_roof__flood_mast", 57)
+    room.block(22, 26, 19, 19)
+    room.region(22, 26, 19, 19, "steel_plate")       # 天線座是鋼板墊座
+    room.prop("broadcast_roof__guy_mast", 23, y=18, support="ground")
+    room.prop("broadcast_roof__lightning_mast", 26, y=18, support="ground")
+    room.prop("broadcast_roof__magnet_coil", 28)          # 天線節點：磁吸引雷（NE-560）
+    # 中段檢修通道：棘守在維修台（發電機組）旁；低處是乾踏板，上面一條側道。
+    room.platform(31, 34, 18)
+    room.platform(40, 43, 18)
+    room.prop("broadcast_roof__puddle_red", 35, y=GROUND - 1, support="ground")       # 乾踏板之間的低處積水，映著天線的紅燈
+    room.platform(31, 46, 15)
+    room.prop("broadcast_roof__generator_unit", 36, y=GROUND - 1, support="ground")
+    room.prop("broadcast_roof__exhaust_vent", 44, y=GROUND - 1, support="ground")
+    room.block(48, 52, 18, 19)
+    room.block(53, 53, 19, 19)
+    room.region(48, 53, 18, 19, "poured_concrete")
+    room.prop("broadcast_roof__roof_dish", 48, y=17, support="ground")
+    # 增援的樓梯：從屋頂邊緣看得見地爬上來。
+    room.prop("broadcast_roof__reinforcement_stairs", 54)
+    # 戰後從內側打開的檢修梯，下到廣播站前庭（NE-567 換成戰後才開）。
+    room.stand(59, "⤉")
+    room.prop("broadcast_roof__ladder_head", 59, dx=4.8)   # 屋頂這一側收起、上鎖的檢修梯（NE-567 戰後打開）
+    # 角落的玻璃隔間：護欄、底座上的錨椅、後方照護出口（另一座樓梯間）。
+    room.prop("broadcast_roof__roof_railing", 61)
+    room.block(66, 71, 19, 19)
+    room.region(66, 71, 19, 19, "steel_plate")       # 錨椅的底座
+    room.prop("broadcast_roof__puddle_door", 77)      # 照護出口門燈前的積水
+    room.prop("broadcast_roof__glass_dome_chair", 68, y=18, support="ground")
+    room.prop("broadcast_roof__stairwell_hut", 73, flip=True)
+    # 護欄外的安全站點：斷開復原連線（NE-560），不在戰區裡。
+    room.prop("broadcast_roof__roof_railing", 78)
+    room.prop("broadcast_roof__sparking_box", 83)
+    room.zone(0, "alley_calm")
+    room.map_extra = getattr(room, "map_extra", {})
+    # 給 NE-560／NE-567 的掛點（欄、列）：戰區、棘、增援進場、天線節點、母親、照護出口、斷線站點。
+    room.map_extra["roof_anchors"] = {
+        "retry": [6, GROUND - 1], "arena": [12, 58], "ji_post": [37, GROUND - 1],
+        "reinforcement_stair": [55, GROUND - 1], "antenna_node": [29, GROUND - 1],
+        "mother_chair": [69, 18], "care_exit": [75, GROUND - 1], "disconnect_station": [83, GROUND - 1],
+    }
+    room.features = {"landmark": "角落玻璃罩下的錨椅與拉線桅桿", "loop": "屋頂門下樓回前庭；戰後檢修梯直通前庭。",
+                     "vertical": "地面掩體、乾踏板與上方側道三層。"}
     return room
 
 
@@ -181,6 +266,8 @@ def relay():
     room.prop("broadcast_outside__pump_hut", 42, y=GROUND - 1, support="ground")
     room.prop("broadcast_outside__lamp_mast", 47, y=GROUND - 1, support="ground")
     room.prop("broadcast_outside__studio_door", 50, react="ch6_recording_door")
+    room.stand(11, "⇑")   # 上屋頂的維修樓梯門，開在廣播站的外牆上（BG-136）
+    room.stand(48, "⤈")   # 屋頂的檢修梯沿廣播站外牆垂下來
     water.extend_forecourt(room)
     room.features = {"landmark": "水位尺與前庭泵房", "loop": "乾台與前庭地面相通，入口可原路退回高架。"}
     return room
@@ -197,7 +284,7 @@ def main():
     rain.extend_yard(yard)
     studio.extend_booth(booth)
     control.extend_booth(booth)
-    areas = [plaza(), overpass(), yard, booth, rain.rain_alley(kit, GROUND), rain.porch(kit, GROUND)]
+    areas = [plaza(), overpass(), yard, booth, rain.rain_alley(kit, GROUND), rain.porch(kit, GROUND), roof()]
     for area in areas:
         for glyph, _, _, room, col, row, _ in OBJECTS:
             if room == area.id:

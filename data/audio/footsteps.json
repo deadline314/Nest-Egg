@@ -26,7 +26,9 @@
   "kitchen_green_panel": "wood",
   "lounge_wall": "wood",
   "dark_brick": "concrete",
-  "wood_panel": "wood"
+  "wood_panel": "wood",
+  "poured_concrete": "concrete",
+  "poured_concrete_warm": "concrete"
  },
  "default": {
   "step": "",

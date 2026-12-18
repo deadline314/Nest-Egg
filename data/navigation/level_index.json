@@ -474,7 +474,7 @@
 			"height": 24.0,
 			"id": "ch6_broadcast_outside",
 			"layout_path": "res://data/levels/ch6_broadcast_outside_map.json",
-			"sha256": "f23a6f51ab155390840bfa0b3ad13520a077848c78c7bb1c16f5d668800764dc",
+			"sha256": "b6724e4076e665f681fafb2b2bbb9eceea3488bd1c3f00a815dc3a5c8cc13696",
 			"tile_size": 16.0
 		},
 		{
@@ -484,6 +484,15 @@
 			"id": "ch6_broadcast_overpass",
 			"layout_path": "res://data/levels/ch6_broadcast_overpass_map.json",
 			"sha256": "7b2153ae31dfafc0755fd4da0b658de506cda599c4ffb6824a4491c71a5ca40e",
+			"tile_size": 16.0
+		},
+		{
+			"chapter": "ch6_unmooring",
+			"file": "ch6_broadcast_roof.tres",
+			"height": 24.0,
+			"id": "ch6_broadcast_roof",
+			"layout_path": "res://data/levels/ch6_broadcast_roof_map.json",
+			"sha256": "031b354fccd5674ce21f588bcf05116d2e6129f65f1f3e92650cd7aa5628c511",
 			"tile_size": 16.0
 		},
 		{

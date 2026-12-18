@@ -8,6 +8,7 @@ AREA_NAMES = {
     "廣播站高架維修道": {"en": "Broadcast Maintenance Overpass", "ja": "放送局の高架保守路"},
     "港區廣場（廣播前）": {"en": "Harbor Plaza (Before the Broadcast)", "ja": "港の広場（放送前）"},
     "廣播站錄音室": {"en": "Broadcast Recording Booth", "ja": "放送局の録音室"},
+    "廣播站屋頂": {"en": "Broadcast Station Roof", "ja": "放送局の屋上"},
     '灰道換班廊': {"en":"Service Passage", "ja":"灰道の引継ぎ廊下"},
     '地下室樓梯口': {"en": "Basement Landing", "ja": "地下階段の踊り場"},
     '當舖後巷': {"en": "Pawnshop Back Alley", "ja": "質屋の裏路地"},
