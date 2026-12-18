@@ -54,6 +54,16 @@
     "loop": "後門往市集路口，前門接外街及屋簷。"
    },
    "encounters": []
+  },
+  "broadcast_roof": {
+   "combat": false,
+   "group": "broadcast_roof",
+   "features": {
+    "landmark": "角落玻璃罩下的錨椅與拉線桅桿",
+    "loop": "屋頂門下樓回前庭；戰後檢修梯直通前庭。",
+    "vertical": "地面掩體、乾踏板與上方側道三層。"
+   },
+   "encounters": []
   }
  },
  "curve": {}

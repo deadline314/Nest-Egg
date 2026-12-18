@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"broadcast_roof__flood_mast"
+display_name = "屋頂的探照燈柱（照整片屋面）"
+texture = "res://art/environment/scene_props/broadcast_outside/broadcast_outside__lamp_mast.png"
+light_energy = 1.1
+light_radius = 240
+light_color = Color(0.72, 0.84, 1.0, 1)
+glow_life = true
+flicker = 0.08
+light_offset = Vector2(12.7, 7.2)
+has_glow = true
+glow_intensity = 0.5
+size = Vector2(25.3, 120)
+category = &"scene"

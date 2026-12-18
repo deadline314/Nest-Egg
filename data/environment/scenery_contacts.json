@@ -2422,6 +2422,111 @@
       1.0
     ]
   },
+  "broadcast_roof__ladder_head": {
+    "spans": [
+      [
+        0.45122,
+        0.53659
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "broadcast_roof__reinforcement_stairs": {
+    "spans": [
+      [
+        0.35549,
+        0.53757
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "broadcast_roof__flood_mast": {
+    "spans": [
+      [
+        0.06579,
+        0.94737
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "broadcast_roof__puddle_door": {
+    "spans": [
+      [
+        0.0625,
+        0.93542
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.01041667,
+      0.025,
+      0.99166667,
+      1.0
+    ]
+  },
+  "broadcast_roof__puddle_red": {
+    "spans": [
+      [
+        0.06458,
+        0.94167
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.01041667,
+      0.025,
+      0.99166667,
+      1.0
+    ]
+  },
+  "broadcast_roof__puddle_warm": {
+    "spans": [
+      [
+        0.06042,
+        0.9375
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.01041667,
+      0.025,
+      0.99166667,
+      1.0
+    ]
+  },
+  "broadcast_roof__stairwell_hut": {
+    "spans": [
+      [
+        0.00237,
+        0.97393
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "clearwater__brochure_rack": {
     "spans": [
       [

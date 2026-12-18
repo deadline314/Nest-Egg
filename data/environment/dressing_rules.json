@@ -352,7 +352,8 @@
   "ch6_broadcast_overpass": "outdoor_works",
   "ch6_harbor_plaza": "plaza",
   "ch6_rain_chase_alley": "alley",
-  "ch6_recording_booth": "studio"
+  "ch6_recording_booth": "studio",
+  "ch6_broadcast_roof": "outdoor_works"
  },
  "also": {
   "pawnshop": {
@@ -764,7 +765,22 @@
   "rooftop__cut_cable_box": "machine",
   "rooftop__skylight_hatch": "floor_item",
   "pawnshop_front__casing_bucket": "floor_item",
-  "pawnshop_front__range_exhaust_fan": "machine"
+  "pawnshop_front__range_exhaust_fan": "machine",
+  "broadcast_roof__stairwell_hut": "structure",
+  "broadcast_roof__storm_shelter": "structure",
+  "broadcast_roof__flood_mast": "pole",
+  "broadcast_roof__guy_mast": "pole",
+  "broadcast_roof__lightning_mast": "pole",
+  "broadcast_roof__magnet_coil": "machine",
+  "broadcast_roof__exhaust_vent": "machine",
+  "broadcast_roof__roof_dish": "structure",
+  "broadcast_roof__glass_dome_chair": "structure",
+  "broadcast_roof__sparking_box": "machine",
+  "broadcast_roof__puddle_warm": "decal",
+  "broadcast_roof__puddle_red": "decal",
+  "broadcast_roof__puddle_door": "decal",
+  "broadcast_roof__ladder_head": "structure",
+  "broadcast_roof__reinforcement_stairs": "structure"
  },
  "pending": [
   "ch4",

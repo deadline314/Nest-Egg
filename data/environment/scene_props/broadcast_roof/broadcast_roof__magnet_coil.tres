@@ -14,5 +14,6 @@ flicker = 0.2
 glow_life = true
 light_offset = Vector2(21.4, 8.4)
 has_glow = true
+glow_intensity = 1.0
 size = Vector2(42.8, 84)
 category = &"scene"
