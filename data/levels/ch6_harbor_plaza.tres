@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
@@ -33,6 +33,20 @@ height = 63
 style = "hidden"
 
 [sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("2_portal_data")
+id = &"plaza_pawnshop"
+target_level = "res://data/levels/ch6_pawnshop.tres"
+target_portal = &"pawnshop_plaza"
+requires_flag = &"ch6_control_call_decided"
+locked_text = "廣播站那邊還沒處理完。"
+localized_locked_text = Dictionary[String, String]({"en": "The broadcast station still needs you.", "ja": "放送局の用事がまだ済んでいない。"})
+prompt = "{interact} 回當舖"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Go back to the pawnshop", "ja": "{interact} 質屋に戻る"})
+width = 30
+height = 63
+style = "hidden"
+
+[sub_resource type="Resource" id="Resource_3"]
 script = ExtResource("4_lighting_zone")
 start_tile = 0
 blend_tiles = 12
@@ -48,6 +62,7 @@ height = 24
 legend = Dictionary[String, Resource]({
 "ⅰ": SubResource("Resource_0"),
 "ⅱ": SubResource("Resource_1"),
+"⌂": SubResource("Resource_2"),
 "Ⓢ": ExtResource("3_ch6_plaza_intercom")
 })
 hints = PackedStringArray()
@@ -56,6 +71,6 @@ persistent_world = true
 show_chapter_card = true
 environment = ExtResource("6_ch6_harbor_plaza")
 layout_path = "res://data/levels/ch6_harbor_plaza_map.json"
-lighting_zones = Array[ExtResource("4_lighting_zone")]([SubResource("Resource_2")])
+lighting_zones = Array[ExtResource("4_lighting_zone")]([SubResource("Resource_3")])
 story_triggers = PackedStringArray()
 death_credit_cap = 250

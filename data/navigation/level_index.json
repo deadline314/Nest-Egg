@@ -501,7 +501,25 @@
 			"height": 24.0,
 			"id": "ch6_harbor_plaza",
 			"layout_path": "res://data/levels/ch6_harbor_plaza_map.json",
-			"sha256": "633a0515e17bc65e9ad80f1e459167fe7b1c3c030a41ab8609fe259fad977771",
+			"sha256": "3a6b69ecc350d12fd9768f6d8673c3d53ad8a9dec3593762f2b576cb1f5a9aaf",
+			"tile_size": 16.0
+		},
+		{
+			"chapter": "ch6_unmooring",
+			"file": "ch6_pawnshop.tres",
+			"height": 24.0,
+			"id": "ch6_pawnshop",
+			"layout_path": "res://data/levels/ch6_pawnshop_map.json",
+			"sha256": "fef0fbbd3799e51bfc22367a24bffbdd21be8afdc39d2087540003ebb5399a31",
+			"tile_size": 16.0
+		},
+		{
+			"chapter": "ch6_unmooring",
+			"file": "ch6_pawnshop_bath.tres",
+			"height": 24.0,
+			"id": "ch6_pawnshop_bath",
+			"layout_path": "res://data/levels/ch6_pawnshop_bath_map.json",
+			"sha256": "5c4f1ac09f636496e1b194b0c644bbb013ea10b797612d2ed79c706877951c47",
 			"tile_size": 16.0
 		},
 		{

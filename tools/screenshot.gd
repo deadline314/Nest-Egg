@@ -2405,6 +2405,7 @@ func _run_bubbles() -> void:
 	await _settle(4)
 
 
+## 室內有天花板的區域（BG-137）在第六段寫從第幾列往下找地面（例如 place:ch6_pawnshop_bath:20:tub::12），不然會站到屋頂上。
 ## 場景檢查截圖（NE-210）：--scenario=place:關卡id:欄[:標籤[:enemies]]——把主角放在那一欄的地表上拍一張，隱藏介面；最後一段寫 enemies 就保留敵人（凍結不動）。
 func _run_place() -> void:
 	var parts := _scenario.split(":")
@@ -2415,6 +2416,7 @@ func _run_place() -> void:
 	var tile := int(parts[2])
 	var tag := parts[3] if parts.size() > 3 else str(tile)
 	var keep_enemies := parts.size() > 4 and parts[4] == "enemies"
+	var from_row := int(parts[5]) if parts.size() > 5 else 0
 	GameState.start_new_run(GameState.difficulties[1])
 	var level := Level.new()
 	level.configure(load("res://data/levels/%s.tres" % level_id))
@@ -2428,7 +2430,7 @@ func _run_place() -> void:
 		else:
 			node.queue_free()
 	var layout: LevelLayout = level._layout
-	level.player.global_position = Vector2(tile * layout.tile_size + 8.0, layout.floor_below(tile, 0) - 2.0)
+	level.player.global_position = Vector2(tile * layout.tile_size + 8.0, layout.floor_below(tile, from_row) - 2.0)
 	level.player.velocity = Vector2.ZERO
 	level_camera_snap()
 	await _settle(40)
