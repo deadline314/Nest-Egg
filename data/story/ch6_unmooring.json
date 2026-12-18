@@ -1622,7 +1622,90 @@
        "visible": true
       }
      },
+     "pos": [
+      320.0,
+      180.0
+     ],
+     "zoom": 1.0,
      "fade": 0.15
+    },
+    {
+     "do": "wait",
+     "time": 3.2
+    },
+    {
+     "do": "scene",
+     "id": "ch6_lamp_control_room",
+     "props": {
+      "relay_dim": {
+       "visible": false
+      },
+      "relay_active": {
+       "visible": true
+      },
+      "noisy_display": {
+       "visible": false
+      },
+      "clear_display": {
+       "visible": true
+      },
+      "call_alarm": {
+       "visible": true
+      },
+      "call_alarm_lamp": {
+       "visible": true
+      },
+      "call_alarm_ready": {
+       "visible": true
+      }
+     },
+     "pos": [
+      225.0,
+      150.0
+     ],
+     "zoom": 2.2,
+     "fade": 0.8
+    },
+    {
+     "do": "wait",
+     "time": 2.8
+    },
+    {
+     "do": "scene",
+     "id": "ch6_lamp_control_room",
+     "props": {
+      "relay_dim": {
+       "visible": false
+      },
+      "relay_active": {
+       "visible": true
+      },
+      "noisy_display": {
+       "visible": false
+      },
+      "clear_display": {
+       "visible": true
+      },
+      "call_alarm": {
+       "visible": true
+      },
+      "call_alarm_lamp": {
+       "visible": true
+      },
+      "call_alarm_ready": {
+       "visible": true
+      }
+     },
+     "pos": [
+      507.0,
+      156.0
+     ],
+     "zoom": 2.4,
+     "fade": 0.8
+    },
+    {
+     "do": "wait",
+     "time": 1.6
     },
     {
      "do": "say",
@@ -1632,11 +1715,130 @@
      "en": "Someone's waiting outside my place. I want Rin to come over. Can you reach her?"
     },
     {
+     "do": "wait",
+     "time": 1.6
+    },
+    {
+     "do": "scene",
+     "id": "ch6_lamp_control_room",
+     "props": {
+      "relay_dim": {
+       "visible": false
+      },
+      "relay_active": {
+       "visible": true
+      },
+      "noisy_display": {
+       "visible": false
+      },
+      "clear_display": {
+       "visible": true
+      },
+      "call_alarm": {
+       "visible": true
+      },
+      "call_alarm_lamp": {
+       "visible": true
+      },
+      "call_alarm_ready": {
+       "visible": true
+      }
+     },
+     "pos": [
+      472.0,
+      108.0
+     ],
+     "zoom": 2.6,
+     "fade": 0.8
+    },
+    {
+     "do": "wait",
+     "time": 3.6
+    },
+    {
+     "do": "scene",
+     "id": "ch6_lamp_control_room",
+     "props": {
+      "relay_dim": {
+       "visible": false
+      },
+      "relay_active": {
+       "visible": true
+      },
+      "noisy_display": {
+       "visible": false
+      },
+      "clear_display": {
+       "visible": true
+      },
+      "call_alarm": {
+       "visible": true
+      },
+      "call_alarm_lamp": {
+       "visible": true
+      },
+      "call_alarm_ready": {
+       "visible": true
+      }
+     },
+     "pos": [
+      315.0,
+      236.0
+     ],
+     "zoom": 2.0,
+     "fade": 0.8
+    },
+    {
+     "do": "wait",
+     "time": 1.8
+    },
+    {
      "do": "say",
      "speaker": "lamp",
      "text": "臨時線只有一條欸。電話接給凜，蘇那邊的監聽就得停。",
      "ja": "仮設の回線は一本しかないんだよね。電話を凛に回したら、蘇のほうの監視は止めるしかない。",
      "en": "There's only one temporary line, okay? If I put the call through to Rin, Su's monitor feed has to stop."
+    },
+    {
+     "do": "wait",
+     "time": 2.6
+    },
+    {
+     "do": "scene",
+     "id": "ch6_lamp_control_room",
+     "props": {
+      "relay_dim": {
+       "visible": false
+      },
+      "relay_active": {
+       "visible": true
+      },
+      "noisy_display": {
+       "visible": false
+      },
+      "clear_display": {
+       "visible": true
+      },
+      "call_alarm": {
+       "visible": true
+      },
+      "call_alarm_lamp": {
+       "visible": true
+      },
+      "call_alarm_ready": {
+       "visible": true
+      }
+     },
+     "pos": [
+      320.0,
+      180.0
+     ],
+     "zoom": 1.0,
+     "fade": 0.8
+    },
+    {
+     "do": "wait",
+     "time": 2.0
     },
     {
      "do": "choice",

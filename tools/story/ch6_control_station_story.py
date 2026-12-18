@@ -1,6 +1,6 @@
 """Scene 6.04 keeps diagnostics local and resolves the incoming call once."""
 
-from build_ch1_story import sfx
+from build_ch1_story import sfx, wait
 from ch1_closure import Option, Quest, QuestStep, all_of, flag, negate, say, set_flag
 from ch6_control_station import OBJECT, STAGE
 from ch6_studio_trial import TRIAL
@@ -13,6 +13,41 @@ FORWARD = "ch6_t_relay_ali_call"
 KEEP = "ch6_t_keep_relay_feed"
 # 來電時求救面板的紅燈（一閃一閃）和綠燈亮起來；面板本身一直在牆上（BG-120）
 ALARM_ON = dict(call_alarm=True, call_alarm_lamp=True, call_alarm_ready=True)
+
+
+# CH6-2 只有一條線（ST-72；CUTSCENE_PLAN CH6-2，約 40 秒）：燈的控制室，從他的位子看設備。
+# 燈沒有角色骨架，這一場是他的視角：監看牆的紅色警示、求救面板在閃（阿梨來電）、中繼圖上唯一一條線、
+# 他的麥克風和飲料罐（燈說話），最後回到整間控制室出選項。
+# 選項前只能有舞台、台詞和登記過的停頓（data/story_contracts/ch6.json 這一場的 waits，位置和秒數要一致）。
+CALL_PROPS = {
+    "relay_dim": {"visible": False}, "relay_active": {"visible": True},
+    "noisy_display": {"visible": False}, "clear_display": {"visible": True},
+    **{key: {"visible": True} for key in ALARM_ON},
+}
+ROOM = (320.0, 180.0, 1.0)          # 整間控制室
+ALERT_WALL = (225.0, 150.0, 2.2)    # 監看牆中間那格紅色警示
+SOS_PANEL = (507.0, 156.0, 2.4)     # 右牆的求救面板（紅燈在閃、綠燈亮）；鏡頭推到背景圖右緣為止，面板在畫面右三分之一
+RELAY_MAP = (472.0, 108.0, 2.6)     # 中繼圖：港區只剩一條接通的線
+CONSOLE = (315.0, 236.0, 2.0)       # 燈的通訊台：麥克風和一罐飲料
+HOLDS = (3.2, 2.8, 1.6, 1.6, 3.6, 1.8, 2.6, 2.0)
+
+
+def _shot(shot, fade=0.8):
+    x, y, zoom = shot
+    return dict(do="scene", id=STAGE, props=CALL_PROPS, pos=[x, y], zoom=zoom, fade=fade)
+
+
+def _decision_steps():
+    return (
+        _shot(ROOM, 0.15), wait(HOLDS[0]),
+        _shot(ALERT_WALL), wait(HOLDS[1]),
+        _shot(SOS_PANEL), wait(HOLDS[2]),
+        say("ali", "有人等在我家外面。我想請凜過來，你能找到她嗎？"), wait(HOLDS[3]),
+        _shot(RELAY_MAP), wait(HOLDS[4]),
+        _shot(CONSOLE), wait(HOLDS[5]),
+        say("lamp", "臨時線只有一條欸。電話接給凜，蘇那邊的監聽就得停。"), wait(HOLDS[6]),
+        _shot(ROOM), wait(HOLDS[7]),
+    )
 
 
 def _visibility(**values):
@@ -54,15 +89,7 @@ def add_control_station(source, dispatch, request):
         ("label", "先和蘇確認室內試音，控制室才接得到監聽訊號。"),
     ), when=negate(trial), mode="animated")
     source.add(DIAGNOSTICS, "6.04", steps=_diagnostic_steps(), when=ready, mode="animated")
-    source.add(CHOICE, "6.04", steps=(
-        dict(do="scene", id=STAGE, props={
-            "relay_dim": {"visible": False}, "relay_active": {"visible": True},
-            "noisy_display": {"visible": False}, "clear_display": {"visible": True},
-            **{key: {"visible": True} for key in ALARM_ON},
-        }, fade=.15),
-        say("ali", "有人等在我家外面。我想請凜過來，你能找到她嗎？"),
-        say("lamp", "臨時線只有一條欸。電話接給凜，蘇那邊的監聽就得停。"),
-    ), when=ready, options=(
+    source.add(CHOICE, "6.04", steps=_decision_steps(), when=ready, options=(
         Option("forward", "把電話轉給凜", FORWARD, "暫停監聽，讓凜直接收到來電。"),
         Option("keep", "守住監聽線", KEEP, "讓蘇接著試音。這通電話不會轉接。"),
         Option("leave", "暫不做決定", None, "保持來電與監聽的目前狀態。"),
