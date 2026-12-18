@@ -534,5 +534,130 @@
  "老 K 今天在櫃檯後面睡著了。我在店裡看著。": {
   "en": "Old K fell asleep behind the counter today. I'm keeping an eye on him at the shop.",
   "ja": "老K、今日はカウンターの奥で寝ちゃった。店で見てる。"
+ },
+ "我是這裡的守衛長。請先離開樓梯，天線旁邊沒有護欄。": {
+  "ja": "ここの守衛長です。まず階段から離れてください。アンテナの横には手すりがありません。",
+  "en": "I'm head of security here. Please step off the stairs first. There's no railing by the antenna.",
+  "note": "6.06 棘：有禮、照程序，第一次見到凜"
+ },
+ "椅子坐著誰？我從這裡看得到她。": {
+  "ja": "あの椅子に座ってるのは誰？ ここから見えてる。",
+  "en": "Who's in that chair? I can see her from here.",
+  "note": "6.06 凜：看見錨椅上的母親"
+ },
+ "她是我母親。第二，請妳退到門外。": {
+  "ja": "私の母です。二つ目に、扉の外まで下がってください。",
+  "en": "She's my mother. Second, please step back outside the door.",
+  "note": "6.06 棘：「第二」接他前一句的第一個請求（離開樓梯），照逐條指示的口氣"
+ },
+ "媽，這次我自己按。妳先坐好。": {
+  "ja": "母さん、今度は自分で押すよ。座ってて。",
+  "en": "Ma, I'll press it myself this time. You stay seated.",
+  "note": "6.06 棘第二次倒下，自己按掉復原"
+ },
+ "我把檢修梯打開。站內的人可以從那邊上來。": {
+  "ja": "点検はしごを開けておく。局の中の人はそこから上がってこられる。",
+  "en": "I'll open the service ladder. People inside the station can come up that way.",
+  "note": "6.06 戰後，凜從內側打開檢修梯"
+ },
+ "經過覆核的名單已經念完，收到的人可以在廣場問帳。": {
+  "ja": "確認済みの名簿は読み終えました。受け取った方は、広場で帳簿についてお尋ねください。",
+  "en": "The verified list has been read in full. Anyone who received it can ask about their account at the plaza.",
+  "note": "6.07 蘇（留線）：喇叭播報，平穩"
+ },
+ "後兩頁沒有播出去。我晚一點重排時段，先把剛才能聽到的那段留下來。": {
+  "ja": "最後の二ページは放送されませんでした。あとで枠を組み直します。まずは、さっき届いた部分を残しておきます。",
+  "en": "The last two pages didn't go out. I'll reschedule a slot later. For now I'm keeping the part that could be heard.",
+  "note": "6.07 蘇（轉接）：喇叭播報，只說能證實的事"
+ },
+ "妳還要排下去嗎？剛才廣播念了復原的費用。": {
+  "ja": "まだ並ぶの？ さっきの放送で、復元の費用を読み上げてたよ。",
+  "en": "You're still going to wait in line? The broadcast just read out what restoration costs.",
+  "note": "6.07 凜問排隊的女人"
+ },
+ "我知道。我還是要。": {
+  "ja": "わかってます。それでも受けたいんです。",
+  "en": "I know. I still want it.",
+  "note": "6.07 排隊的女人：「要」是要復原；不爭辯，只是回答"
+ },
+ "回廣場核對播出結果，再到已登記的電話亭。": {
+  "ja": "広場で放送の結果を確かめてから、登録済みの電話ボックスへ行く。",
+  "en": "Check the broadcast result at the plaza, then go to a registered phone booth.",
+  "note": "6.07 目標"
+ },
+ "來話署名是沈望。這通電話由舊線轉入。": {
+  "ja": "発信者の署名は沈望。この通話は旧回線から転送されています。",
+  "en": "The caller is signed Shen Wang. This call is coming in over an old line.",
+  "note": "6.08 接線提示"
+ },
+ "來找我。": {
+  "ja": "会いに来て。",
+  "en": "Come find me.",
+  "note": "6.08 沈望：只有這一句"
+ },
+ "我知道她聽到了。我要先回當舖。": {
+  "ja": "聞いてたのはわかってる。先に質屋へ戻る。",
+  "en": "I know she heard it. I'm going back to the pawnshop first.",
+  "note": "6.08 凜掛電話前"
+ },
+ "在電話亭接聽沈望的來電，再回當舖。": {
+  "ja": "電話ボックスで沈望からの着信に出てから、質屋へ戻る。",
+  "en": "Answer Shen Wang's call at a phone booth, then go back to the pawnshop.",
+  "note": "6.08 目標"
+ },
+ "我還拿得動毛巾。凳子替我推近一點，這地太滑喔。": {
+  "ja": "タオルぐらい、まだ持てるぞ。腰掛けをもう少し寄せてくれ。この床は滑りすぎる。",
+  "en": "I can still hold a towel. Push the stool a little closer for me. This floor's too slippery.",
+  "note": "6.09 老 K：要面子，但說得出需要什麼"
+ },
+ "凳子在你手邊。你想我扶你時再叫我。": {
+  "ja": "腰掛けは手元にあるよ。支えてほしくなったら呼んで。",
+  "en": "The stool's by your hand. Call me when you want me to hold you steady.",
+  "note": "6.09 凜：讓他自己決定"
+ },
+ "袖口翻過來，我才伸得進去。妳小時候也要我這樣弄。": {
+  "ja": "袖口を返してくれ。でないと腕が通らん。お前も小さい頃、こうしてくれってせがんだもんだ。",
+  "en": "Turn the cuff out, or I can't get my arm through. You used to make me do that for you when you were little.",
+  "note": "6.09 老 K：還記得凜小時候"
+ },
+ "聽老 K 說需要什麼，再到浴室幫他。": {
+  "ja": "老Kに何が要るか聞いてから、浴室で手を貸す。",
+  "en": "Hear what Old K needs, then help him in the bathroom.",
+  "note": "6.09 目標"
+ },
+ "你是誰家的孩子？": {
+  "ja": "どこの家の子だい？",
+  "en": "Whose kid are you?",
+  "note": "6.10 老 K 認不得凜"
+ },
+ "隔壁的。我常來。": {
+  "ja": "隣の子。よく来てるよ。",
+  "en": "From next door. I come by a lot.",
+  "note": "6.10 凜：不糾正他"
+ },
+ "那妳以後進門就坐一下，我還有一壺水。": {
+  "ja": "なら、これからは来たら少し座っていきな。やかんにまだ水がある。",
+  "en": "Then whenever you come in, sit a while. I've still got a pot of water.",
+  "note": "6.10 老 K：把她當鄰居的孩子招呼"
+ },
+ "回櫃台確認老 K 安全，陪他坐一會兒。": {
+  "ja": "カウンターで老Kが無事か確かめて、しばらく一緒に座る。",
+  "en": "Make sure Old K is safe at the counter, and sit with him a while.",
+  "note": "6.10 目標"
+ },
+ "帽沿寫著桐，我知道我曾有一個丈夫。我想知道這頂帽子該送到哪張床。": {
+  "ja": "つばに「桐」と書いてあります。私に夫がいたことは、知っています。この帽子をどのベッドに届ければいいのか、知りたいんです。",
+  "en": "The brim says Paulownia. I know I once had a husband. I want to know which bed this hat should go to.",
+  "note": "6.11 SQ4 蘇：桐的英文名照 CHARACTERS.md 的提案 Paulownia"
+ },
+ "我先核對名冊。見到他以後要不要去，妳可以再決定。": {
+  "ja": "まず名簿を照合する。見つかったあと行くかどうかは、そのとき決めればいい。",
+  "en": "I'll check the roster first. Whether you go once I've found him is your call to make later.",
+  "note": "6.11 SQ4 凜"
+ },
+ "依帽沿的名字去診所對帳。": {
+  "ja": "帽子のつばの名前で、診療所の記録を照合する。",
+  "en": "Check the clinic records against the name on the hat brim.",
+  "note": "6.11 SQ4 支線目標"
  }
 }
