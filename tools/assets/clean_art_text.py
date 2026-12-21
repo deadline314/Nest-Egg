@@ -6,7 +6,7 @@
 配方：assets_src/pipeline/text_cleanup.json。每張貼圖記原圖的雜湊與所在的 commit（原圖從 git 取，不另存一份），
 steps 依序做：polys 是貼圖座標，加上 seed、prompt（模型重畫）、
 copy_from（平整的面，從同一張圖搬）、
-smooth（素面上的小字，用周圍的顏色補平）、scribble（紙上的字換成不成字的筆劃）或 neon（霓虹字改幾劃）；做完把遮罩、模型輸出與結果的雜湊寫回 record。
+smooth（素面上的小字，用周圍的顏色補平）、scribble（紙上的字換成不成字的筆劃）、strokes（清乾淨的紙上照原來的行補淡線）或 neon（霓虹字改幾劃）；做完把遮罩、模型輸出與結果的雜湊寫回 record。
 --preview 只把結果放進資料夾，不寫貼圖；--step 做到那一步為止（一次看一張）。
 法線照原本的產生方式（配方的 profile，沒寫是 pillow）重算，只換掉有變的像素；遮罩壓到自發光就停下來。
 """
@@ -129,6 +129,33 @@ def rub_out(rgb: np.ndarray, erase: np.ndarray, keep: np.ndarray, light: bool) -
     return result
 
 
+def pen(points: np.ndarray, width: float, shape: tuple[int, int]) -> np.ndarray:
+    """沿著一串點畫一筆，回傳每個像素的濃淡（0～1）；放大八倍畫再縮回來，邊緣才平順。"""
+    page = np.zeros((shape[0] * 8, shape[1] * 8), np.uint8)
+    cv2.polylines(page, [(points * 8).round().astype(np.int32)], False, 255, max(6, round(width * 8)), cv2.LINE_AA)
+    return cv2.resize(page, shape[::-1], interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
+
+
+def strokes(picture: np.ndarray, step: dict) -> np.ndarray:
+    """清乾淨之後變空的紙：照原來的行，補上不成字的淡線。lines 是每一段的起訖點，直的、斜的都可以；width 是粗細，strength 是濃淡，wave 是起伏的幅度。"""
+    options = {"width": 1.0, "strength": 0.5, "wave": 0.4, **step["strokes"]}
+    soft = np.zeros(picture.shape[:2], np.float32)
+    for x0, y0, x1, y1 in options["lines"]:
+        length = float(np.hypot(x1 - x0, y1 - y0))
+        if length < 1.0:
+            raise SystemExit(f"[text_cleanup] {step['name']}: line {[x0, y0, x1, y1]} has no length")
+        along = np.arange(0.0, length + 0.5, 0.5)
+        wave = (np.sin(along * 0.83 + x0) + 0.7 * np.sin(along * 1.47 + y0) + 0.8 * np.sin(along * 0.31 + x1)) * options["wave"]
+        ux, uy = (x1 - x0) / length, (y1 - y0) / length
+        points = np.stack([x0 + ux * along - uy * wave, y0 + uy * along + ux * wave], axis=1)
+        soft = np.maximum(soft, pen(points, options["width"], soft.shape))
+    soft = (soft * options["strength"])[..., None]
+    result = picture.copy()
+    result[..., :3] = (picture[..., :3] * (1 - soft) + np.array(options["colour"], np.float32) * soft + 0.5).clip(0, 255).astype(np.uint8)
+    step["record"] = {"pixels_sha256": sha(result.tobytes())}
+    return result
+
+
 def scribble(picture: np.ndarray, step: dict) -> np.ndarray:
     """紙上的假字換成不成字的筆劃：找出範圍裡的墨跡，照字距併成一段一段，擦回紙色，再用同樣的墨色畫一條一樣長的線。
 
@@ -169,10 +196,8 @@ def scribble(picture: np.ndarray, step: dict) -> np.ndarray:
         spine = cv2.blur(np.array(spine, np.float32).reshape(1, -1), (15, 1), borderType=cv2.BORDER_REPLICATE).ravel()
         along = np.arange(x1 - x0 + 1)
         wave = (np.sin(along * 0.83 + x0) + 0.7 * np.sin(along * 1.47 + ys.min()) + 0.8 * np.sin(along * 0.31 + x1)) * min(height * 0.045, 0.45)
-        points = np.stack([np.arange(x0, x1 + 1) + 0.5, spine + wave + 0.5], axis=1) * 8
-        page = np.zeros((area.shape[0] * 8, area.shape[1] * 8), np.uint8)
-        cv2.polylines(page, [points.round().astype(np.int32)], False, 255, max(6, round(height * 8 * 0.12)), cv2.LINE_AA)
-        stroke = cv2.resize(page, area.shape[::-1], interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
+        points = np.stack([np.arange(x0, x1 + 1) + 0.5, spine + wave + 0.5], axis=1)
+        stroke = pen(points, height * 0.12, area.shape)
         new = stroke > soft
         soft[new], colour[new] = stroke[new], shade
     soft = (soft * options["strength"] * area)[..., None]
@@ -263,6 +288,8 @@ def main() -> int:
                 shine = copy(shine, dict(step), 4)
         elif "neon" in step:
             picture, shine = neon([picture, shine], step)
+        elif "strokes" in step:
+            picture = strokes(picture, step)
         elif "scribble" in step:
             picture = scribble(picture, step)
         elif step.get("smooth"):

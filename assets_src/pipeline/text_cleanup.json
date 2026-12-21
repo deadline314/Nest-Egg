@@ -99,6 +99,126 @@
      }
     },
     {
+     "name": "paper_lines",
+     "strokes": {
+      "colour": [
+       74,
+       62,
+       52
+      ],
+      "width": 1.5,
+      "strength": 0.5,
+      "wave": 0.16,
+      "lines": [
+       [
+        52,
+        62,
+        52,
+        91.9
+       ],
+       [
+        52,
+        96.9,
+        52,
+        133.9
+       ],
+       [
+        52,
+        138.9,
+        52,
+        182
+       ],
+       [
+        71,
+        62,
+        71,
+        107.5
+       ],
+       [
+        71,
+        112.5,
+        71,
+        156.7
+       ],
+       [
+        71,
+        161.7,
+        71,
+        182
+       ],
+       [
+        92,
+        62,
+        92,
+        85.9
+       ],
+       [
+        92,
+        90.9,
+        92,
+        129.1
+       ],
+       [
+        92,
+        134.1,
+        92,
+        182
+       ],
+       [
+        113,
+        62,
+        113,
+        118.3
+       ],
+       [
+        113,
+        123.3,
+        113,
+        143.5
+       ],
+       [
+        113,
+        148.5,
+        113,
+        182
+       ],
+       [
+        142,
+        64,
+        142,
+        96.8
+       ],
+       [
+        142,
+        101.8,
+        142,
+        133.0
+       ],
+       [
+        142,
+        138.0,
+        142,
+        162
+       ],
+       [
+        155,
+        64,
+        155,
+        101.1
+       ],
+       [
+        155,
+        106.1,
+        155,
+        152
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "8d303a58eb6384b8e6d11de5fd033a7455d2c7e4febfdc8984f796fc87379e8d"
+     }
+    },
+    {
      "name": "pink_poster",
      "seed": 139,
      "polys": [
@@ -154,8 +274,8 @@
      "prompt": "Remove the lettering from the small faded pink poster. Those places become the plain faded pink background of the poster. Keep the brown figure and everything else unchanged.",
      "record": {
       "mask_sha256": "ea64d8b4e5fa45ef137b50b80caadc22341f616ef577e4eefa0fd642bf07a02c",
-      "raw_sha256": "3b9ae41c3b395c1c15163a0bc1e4c60b3b303f844753de221b9a64f3f4fad9ed",
-      "pixels_sha256": "cd15a293e5d8af61947d32fbd1709a8fd708121552ecfb69d93bf0ac9e36f3cc"
+      "raw_sha256": "ab55c804870b24b1a850eb098f2c14c90666b267d6b0971697718cb3e081818a",
+      "pixels_sha256": "395faf24f8bbed5c3c5be7b74220ba44dfbfd494289d53c8a19ea10930be3b54"
      }
     },
     {
@@ -182,7 +302,52 @@
       ]
      ],
      "record": {
-      "pixels_sha256": "e35b55af7718c4d2887c6f3de90454df966d7199d8f8935c3a4d25fb21d0663a"
+      "pixels_sha256": "1524aec39983c1aadd578af5acf37daef0b84effa89ecc1a04f2fc085d47ff8c"
+     }
+    },
+    {
+     "name": "pink_poster_smear",
+     "smooth": true,
+     "polys": [
+      [
+       [
+        185,
+        61
+       ],
+       [
+        205,
+        61
+       ],
+       [
+        205,
+        66
+       ],
+       [
+        185,
+        66
+       ]
+      ],
+      [
+       [
+        190,
+        104
+       ],
+       [
+        202,
+        104
+       ],
+       [
+        202,
+        107
+       ],
+       [
+        190,
+        107
+       ]
+      ]
+     ],
+     "record": {
+      "pixels_sha256": "c80cfc4cfd33ebace89147eaf2403ce1c6fa0b464bd1ac9c07772dd2922f7e3a"
      }
     },
     {
@@ -245,13 +410,13 @@
       ]
      ],
      "record": {
-      "pixels_sha256": "05c9723d5075cb960f93f030108c528d1729dc229d12d4ff7bf2bf7df64495e1"
+      "pixels_sha256": "c4f034b0de3bbe3150b696f94b59713d068e304d7dad8e072f5fefaf1299d232"
      }
     }
    ],
    "result_sha256": {
-    "harbor_plaza__notice_board_plaza.png": "dec3a4a6f37e77907733a85f11da658c13b9334120ca1273c8d22946632073d8",
-    "harbor_plaza__notice_board_plaza_n.png": "133bc0ca641a90ce0867ead5ecdb3fd7785207d3261577947efc3d56469aedc1"
+    "harbor_plaza__notice_board_plaza.png": "d5bfc766977b9ebff1f2c37e0bd2c16347ef9bd8c99b21864191dfe87bf97604",
+    "harbor_plaza__notice_board_plaza_n.png": "ea7c8cd6e61e63300400844f4e3fdeb27741b3e444facf8f8e2eadb3ca30d005"
    }
   },
   "basement__name_list_board": {
@@ -1770,11 +1935,150 @@
       "words": 0,
       "pixels_sha256": "50e895fe42fae5c7f7919c8ce1f894b312ff2b0d534e3e66b9c67ccadde5e6e5"
      }
+    },
+    {
+     "name": "big_zero",
+     "smooth": true,
+     "polys": [
+      [
+       [
+        84,
+        82
+       ],
+       [
+        83,
+        88
+       ],
+       [
+        82,
+        94
+       ],
+       [
+        79,
+        99
+       ],
+       [
+        76,
+        104
+       ],
+       [
+        72,
+        108
+       ],
+       [
+        67,
+        111
+       ],
+       [
+        61,
+        112
+       ],
+       [
+        56,
+        113
+       ],
+       [
+        51,
+        112
+       ],
+       [
+        45,
+        111
+       ],
+       [
+        40,
+        108
+       ],
+       [
+        36,
+        104
+       ],
+       [
+        33,
+        99
+       ],
+       [
+        30,
+        94
+       ],
+       [
+        29,
+        88
+       ],
+       [
+        28,
+        82
+       ],
+       [
+        29,
+        76
+       ],
+       [
+        30,
+        70
+       ],
+       [
+        33,
+        65
+       ],
+       [
+        36,
+        60
+       ],
+       [
+        40,
+        56
+       ],
+       [
+        45,
+        53
+       ],
+       [
+        51,
+        52
+       ],
+       [
+        56,
+        51
+       ],
+       [
+        61,
+        52
+       ],
+       [
+        67,
+        53
+       ],
+       [
+        72,
+        56
+       ],
+       [
+        76,
+        60
+       ],
+       [
+        79,
+        65
+       ],
+       [
+        82,
+        70
+       ],
+       [
+        83,
+        76
+       ]
+      ]
+     ],
+     "record": {
+      "pixels_sha256": "2423961fddebb16df21762b11c4fdbdc19126e2303479ef87e11041ba8b0e741"
+     }
     }
    ],
    "result_sha256": {
-    "pawnshop_kitchen__tear_off_calendar.png": "48e24ea44ec1cce56d193524cd32a0a48b76fbfe4c1495b4dfcc284a9e14d1af",
-    "pawnshop_kitchen__tear_off_calendar_n.png": "9a556b54de103e93ed290d0e53e27eb0a39cbdbf81a9a69e9416c9651fd49566"
+    "pawnshop_kitchen__tear_off_calendar.png": "2dab36bb26dc4983cb2c9869c731ba0b0e47760132911d1f4da8cd236802dfa9",
+    "pawnshop_kitchen__tear_off_calendar_n.png": "c490fb79307de677c627cd385f533f31f86669fe304de385b8df7203dbbe5434"
    }
   },
   "recording_booth__script_sheets": {
@@ -2122,12 +2426,43 @@
      "record": {
       "pixels_sha256": "14254cde66ca4bfdc294bedd4c53074c460820f95a80599b8d5860e2c08d7f8d"
      }
+    },
+    {
+     "name": "bie_stub",
+     "copy_from": [
+      -5,
+      0
+     ],
+     "polys": [
+      [
+       [
+        106,
+        159
+       ],
+       [
+        107,
+        159
+       ],
+       [
+        107,
+        161
+       ],
+       [
+        106,
+        161
+       ]
+      ]
+     ],
+     "glow": true,
+     "record": {
+      "pixels_sha256": "7bb8098dad9841982eaeec2b8d882d66d8e7ff3eef3f4de37cfaaaaf50e3f186"
+     }
     }
    ],
    "result_sha256": {
-    "basement_door__locked_iron_door.png": "e3b36cceeecdf008caa53eaa6dae7b41884c5752c785f3d251306bbfdca13bf4",
-    "basement_door__locked_iron_door_glow.png": "974ce2bd1e92527773501a825c6c7367e462037a4635daa6f69aceeed6c662ea",
-    "basement_door__locked_iron_door_n.png": "78d72e0501c84670e82b0fc2f0017d19eba636c55e8e7817e3debbc10086d9e7"
+    "basement_door__locked_iron_door.png": "3791bc1a2675ded6d4941b22bf5a99de281277e1f27e86e3c9c847c7c45958b0",
+    "basement_door__locked_iron_door_glow.png": "a15734b447eb13d79a18c3d6be92a9c279a64a29cc9f29b83c1cdc7f5c40a204",
+    "basement_door__locked_iron_door_n.png": "b5f4a03ca4b4a20a17410c5e69defaa4f59e9ddd9db2af2bee7e99b8a4de3b24"
    }
   },
   "basement_door__locked_iron_door_unlit": {
@@ -2164,10 +2499,220 @@
      "record": {
       "pixels_sha256": "24437a93ed0ad809f95a74a80491193a58239bde26492bbd466e89ad2b12cd0d"
      }
+    },
+    {
+     "name": "bie_stub",
+     "copy_from": [
+      -5,
+      0
+     ],
+     "polys": [
+      [
+       [
+        106,
+        159
+       ],
+       [
+        107,
+        159
+       ],
+       [
+        107,
+        161
+       ],
+       [
+        106,
+        161
+       ]
+      ]
+     ],
+     "record": {
+      "pixels_sha256": "7687f39653494fc7bbf24fb2165dd0a5d739947f97fb1a3ba91d16a73345357b"
+     }
     }
    ],
    "result_sha256": {
-    "basement_door__locked_iron_door_unlit.png": "881dba0cd8b16aee8c5041e0b9b33a0bd73cfe1fe8a823a35f66606b1f693350"
+    "basement_door__locked_iron_door_unlit.png": "895e00275fed244e45d41e75db96c3225630ca06be7d63ab243187dd6fd575b3"
+   }
+  },
+  "pawnshop_front__wall_instruments": {
+   "texture": "art/environment/scene_props/pawnshop_front/pawnshop_front__wall_instruments.png",
+   "source_sha256": "507f3168a83839c3f213a0c22ccbef970234813fc2ea14c15d951be3dcb87006",
+   "source_commit": "f5eb15413bd6",
+   "steps": [
+    {
+     "name": "ticket",
+     "scribble": {
+      "ink": 6,
+      "least": 9999,
+      "flat": true,
+      "line": 60,
+      "edge": 5
+     },
+     "polys": [
+      [
+       [
+        8,
+        59
+       ],
+       [
+        27,
+        51
+       ],
+       [
+        36,
+        80
+       ],
+       [
+        16,
+        88
+       ]
+      ]
+     ],
+     "record": {
+      "words": 0,
+      "pixels_sha256": "b8d2b958a9b3dc11a21733da9bbb7493d56e9db6f2d3ac929c75191fe866a6be"
+     }
+    },
+    {
+     "name": "ticket_lines",
+     "strokes": {
+      "colour": [
+       70,
+       52,
+       62
+      ],
+      "width": 0.9,
+      "strength": 0.55,
+      "wave": 0.2,
+      "lines": [
+       [
+        15,
+        65,
+        23.5,
+        61.5
+       ],
+       [
+        14.5,
+        69.5,
+        25.5,
+        65.2
+       ],
+       [
+        17.5,
+        71.5,
+        26,
+        68.2
+       ],
+       [
+        19,
+        74.5,
+        28.5,
+        70.8
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "1a1e0d084803b3dc744223c26f03e96bb3455dedafaa89fdc660d7dddbcffa40"
+     }
+    },
+    {
+     "name": "ticket_red",
+     "strokes": {
+      "colour": [
+       214,
+       48,
+       84
+      ],
+      "width": 1.6,
+      "strength": 0.7,
+      "wave": 0.4,
+      "lines": [
+       [
+        17.5,
+        84.5,
+        34.5,
+        78
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "4073eecd2b826e32e09c4675f931e5b25c26fa8b2115fad9ccf8e8d31e96bd95"
+     }
+    }
+   ],
+   "result_sha256": {
+    "pawnshop_front__wall_instruments.png": "b05aad963d4a5d13d49af245375e6238987ee03912b0017266c44a314112d798",
+    "pawnshop_front__wall_instruments_n.png": "70219ece096b177d4796d71e82435dd4e9e5d9f7cafe15af1ae2772e46898f85"
+   }
+  },
+  "pawnshop_front__casing_bucket": {
+   "texture": "art/environment/scene_props/pawnshop_front/pawnshop_front__casing_bucket.png",
+   "source_sha256": "641473f2335e88ab03ccb6368173d7a8cf3880e9e4ec74b501dc0b3371fe1a64",
+   "source_commit": "f5eb15413bd6",
+   "steps": [
+    {
+     "name": "label",
+     "smooth": true,
+     "polys": [
+      [
+       [
+        86,
+        37
+       ],
+       [
+        92,
+        36
+       ],
+       [
+        92,
+        45
+       ],
+       [
+        86,
+        46
+       ]
+      ]
+     ],
+     "record": {
+      "pixels_sha256": "ca9046808407f72dc9ec825890ebdaf6fbd9f883b29487b88fc64453bbf45e15"
+     }
+    },
+    {
+     "name": "label_lines",
+     "strokes": {
+      "colour": [
+       52,
+       58,
+       68
+      ],
+      "width": 1.0,
+      "strength": 0.75,
+      "wave": 0.2,
+      "lines": [
+       [
+        87,
+        40.5,
+        92,
+        39.3
+       ],
+       [
+        87,
+        44.5,
+        91,
+        43.6
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "73d1cc7eb3c30db3fce92ff9bc9f163ba70419f944ef8b7dd6579681e98ab740"
+     }
+    }
+   ],
+   "profile": "cylinder",
+   "result_sha256": {
+    "pawnshop_front__casing_bucket.png": "1f9f65a5b5e0ffea3d7eb424c35973b05f018f830a6a0a98ea15585f6557ae02",
+    "pawnshop_front__casing_bucket_n.png": "d94d1ebf53f8ae95f84d474113e0c00c7d4319a610583356f9e894145b40bf62"
    }
   }
  }

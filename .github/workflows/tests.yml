@@ -69,6 +69,13 @@ jobs:
         if: steps.gate.outputs.skip != 'true'
         run: python3 -B tools/story/test_vo_script.py
 
+      # BG-139：新圖或改過的圖要有人放大讀過字並登記；沒用到的假字圖不能直接放進關卡。
+      - name: Check that the writing on every picture has been read
+        if: steps.gate.outputs.skip != 'true'
+        run: |
+          python3 -B tools/assets/test_text_review.py
+          python3 -B tools/assets/text_review.py
+
       # NE-280: retain audio, Wayland, accessibility and both renderers.
       # Save a verified engine before game tests so cancellation does not lose a build.
       - name: Restore the repaired Godot editor

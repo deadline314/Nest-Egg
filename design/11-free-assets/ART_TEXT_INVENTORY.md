@@ -1,6 +1,6 @@
 # 美術文字清查清單
 
-> 票：BG-139 第二輪。規則見 [ART_TEXT.md](ART_TEXT.md)。清查日期 2026-12-21，每張圖都放大讀過。
+> 票：BG-139 第二輪。規則見 [ART_TEXT.md](ART_TEXT.md)。清查日期 2026-12-21，範圍是 `art/` 底下除了 `guides/`（開發用的對位圖）以外的每一張圖。
 
 判定四種：**正確**（留著）、**假字或錯字**（要修）、**太小讀不出來**（放到最大也看不出是字，建議順手改成線條）、**線條，非文字**（不修）。欄位寫的是那個區域裡第一個出現的位置。
 
@@ -8,17 +8,11 @@
 
 ## 一、要修，依建議順序
 
-共 45 張有假字或錯字、7 張太小讀不出來。全部是裝飾，沒有非讀不可的字，都不用改關卡資料。沒寫處理方式的，一律改成同位置、同顏色的短線條。
+還有 44 張有假字或錯字、6 張太小讀不出來。全部是裝飾，沒有非讀不可的字，都不用改關卡資料。沒寫處理方式的，一律改成同位置、同顏色的短線條，不留大片空白。過場背景正在一場一場換成從關卡照的，所以只當過場背景用的立繪排到最後：換完還有人引用的再修，沒人引用的移到第五節。
 
 ### 第 1 批：當舖（每一章都看得到）
 
-| 圖檔 | 用在哪裡 | 字的內容 | 判定 | 處理 |
-|---|---|---|---|---|
-| `art/environment/scenes/pawnshop_front.webp` | 過場舞台 ch1_pawnshop_front、ch4_pawnshop_return、ch5_offer_counter、ch5_shop_search | 吊著的木匾兩行假字；約 14 張價目紙條、左上相框一行假字 | 假字或錯字 | 匾額和紙條改成線條；匾上要不要由遊戲畫字，請主線決定 |
-| `art/environment/scenes/pawnshop_front_morning.webp` | 過場舞台 ch2_pawnshop_counter、ch4_counter_note | 同上（早晨版） | 假字或錯字 |  |
-| `art/environment/scene_props/pawnshop_front/pawnshop_front__wall_instruments.png` | ch1_pawnshop 第 46 欄；ch2_pawnshop 第 46 欄；ch3_pawnshop 第 46 欄；ch4_pawnshop 第 46 欄；ch5_pawnshop 第 46 欄；ch6_pawnshop 第 46 欄 | 吉他掛的當票，約 8 行假字 | 假字或錯字 |  |
-| `art/environment/stages/old_k_shop.webp` | 過場舞台 old_k_shop | 窗外 3 塊發光招牌假字；屋內箱子、紙張是線條 | 假字或錯字 | 招牌改成色塊 |
-| `art/environment/scene_props/pawnshop_front/pawnshop_front__casing_bucket.png` | ch1_prologue 第 66 欄 | 桶緣標籤 | 太小讀不出來 |  |
+部件都修完了，見第二節；過場背景在最後一批。
 
 ### 第 2 批：復原館
 
@@ -41,7 +35,7 @@
 | `art/environment/scene_props/harbor_street/harbor_street__umbrella_vending.png` | ch2_harbor_street 第 9 欄 | 機身 6 張貼紙假字、假商標 | 假字或錯字 |  |
 | `art/environment/scene_props/rooftop/rooftop__rusty_water_tank.png` | ch1_rooftop 第 44 欄；ch2_rooftop 第 44 欄 | 桶身白漆殘字像「E」 | 假字或錯字 | 抹成掉漆 |
 | `art/environment/scene_props/clinic/clinic__quote_plaque.png` | ch1_handoff 第 26 欄 | 「讓每個人都有第二次。」對；下面簽名讀成「讓每一款」 | 假字或錯字 | 只清簽名 |
-| `art/environment/props/vending_machine.png` | level_01 第 67 欄；level_02 第 147 欄；ch2_market；ch1_street；ch2_market_gate；ch2_loading；ch3_glass_edge | 罐身 | 太小讀不出來 |  |
+| `art/environment/props/vending_machine.png` | level_01 第 67 欄；level_02 第 147 欄；ch2_loading；ch2_market_gate；ch3_glass_edge；ch2_market；ch1_street | 罐身 | 太小讀不出來 |  |
 | `art/environment/scene_props/suo_boat/suo_boat__boat_umbrella.png` | 過場舞台 ch2_rooftop_watcher | 吊牌 | 太小讀不出來 |  |
 
 ### 第 4 批：市場與阿麗家
@@ -55,7 +49,6 @@
 | `art/environment/scene_props/neon_market/neon_market__tv_stack_stall.png` | ch2_market_gate 第 35 欄 | 四張標價牌假字 | 假字或錯字 |  |
 | `art/environment/scene_props/accounting_lobby/accounting_lobby__contract_stand.png` | ch2_market 第 56 欄 | 兩個簽名欄下的小字是假字（簽名本身是線條） | 假字或錯字 |  |
 | `art/environment/scene_props/ali_kitchen/ali_kitchen__recipe_notes.png` | ch2_ali_home 第 40 欄 | 票根與照片裡的招牌是假字；其餘是線條 | 假字或錯字 |  |
-| `art/environment/scenes/market_day_rain_set.webp` | 過場舞台 ch2_collection_desk、ch2_market_pass | 兩張紅色海報、春聯 | 太小讀不出來 |  |
 
 ### 第 5 批：倉庫與帳房
 
@@ -71,7 +64,6 @@
 
 | 圖檔 | 用在哪裡 | 字的內容 | 判定 | 處理 |
 |---|---|---|---|---|
-| `art/environment/scenes/clinic.webp` | 過場舞台 ch3_clinic_counter | 牆上告示「?店?」與假圖示；門牌一個假符號 | 假字或錯字 |  |
 | `art/environment/scene_props/clearwater/clearwater__brochure_rack.png` | ch3_showroom 第 10 欄 | 三本簡介的標題與小字是假字 | 假字或錯字 |  |
 | `art/environment/scene_props/clearwater/clearwater__sun_chart_notes.png` | ch3_showroom 第 32 欄 | 整頁假手寫字（「老K」對）；方位左右都寫 E | 假字或錯字 | 字改線條，「老K」留下，方位字拿掉 |
 | `art/environment/scene_props/clinic/clinic__public_rate_poster.png` | ch3_mezzanine 第 70 欄 | 「錨人耗損輕微」「3%」對；標題下一行細字與底部小牌是假字 | 假字或錯字 |  |
@@ -95,7 +87,17 @@
 | `art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__gas_heater.png` | ch6_pawnshop_bath 第 26 欄 | 銘牌假英文 | 假字或錯字 |  |
 | `art/environment/scene_props/recording_booth/recording_booth__mixing_console.png` | ch6_recording_booth 第 17 欄 | 便條三行假字 | 假字或錯字 |  |
 | `art/environment/scene_props/mezzanine/mezzanine__grating_stairs.png` | ch5_phone_alley 第 51 欄；ch6_harbor_plaza 第 2 欄 | 貼紙 | 太小讀不出來 |  |
-| `art/environment/scenes/flood_street.webp` | 過場：淹水回憶 | 兩側約 10 塊招牌假字 | 假字或錯字 |  |
+
+### 第 8 批：只當過場背景用的立繪，等過場線
+
+| 圖檔 | 用在哪裡 | 字的內容 | 判定 | 處理 |
+|---|---|---|---|---|
+| `art/environment/scenes/pawnshop_front.webp` | 過場舞台 ch1_pawnshop_front、ch4_pawnshop_return、ch5_offer_counter、ch5_shop_search | 吊著的木匾兩行假字；約 14 張價目紙條、左上相框一行假字 | 假字或錯字 | 等過場線 |
+| `art/environment/scenes/pawnshop_front_morning.webp` | 過場舞台 ch2_pawnshop_counter、ch4_counter_note | 同上（早晨版） | 假字或錯字 | 等過場線 |
+| `art/environment/stages/old_k_shop.webp` | 過場舞台 old_k_shop | 窗外 3 塊發光招牌假字；屋內箱子、紙張是線條 | 假字或錯字 | 等過場線 |
+| `art/environment/scenes/market_day_rain_set.webp` | 過場舞台 ch2_collection_desk、ch2_market_pass | 兩張紅色海報、春聯 | 太小讀不出來 | 等過場線 |
+| `art/environment/scenes/clinic.webp` | 過場舞台 ch3_clinic_counter | 牆上告示「?店?」與假圖示；門牌一個假符號 | 假字或錯字 | 等過場線 |
+| `art/environment/scenes/flood_street.webp` | 過場：淹水回憶 | 兩側約 10 塊招牌假字 | 假字或錯字 | 等過場線 |
 
 ## 二、已經修好
 
@@ -113,6 +115,8 @@
 | `art/environment/scene_props/recording_booth/recording_booth__script_sheets.png` | 線條 |
 | `art/environment/scene_props/pawnshop_front/pawnshop_front__pawn_sign.png` | 「什麼都收，不收命」 |
 | `art/environment/scene_props/basement_door/basement_door__locked_iron_door.png` | 「漏水，別開」 |
+| `art/environment/scene_props/pawnshop_front/pawnshop_front__wall_instruments.png` | 線條 |
+| `art/environment/scene_props/pawnshop_front/pawnshop_front__casing_bucket.png` | 線條 |
 
 ## 三、正確，保留
 
@@ -221,6 +225,7 @@
 | `art/characters/zhi/parts/torso.png` | 識別證 |
 | `art/characters/sweeper/parts/torso.png` | 條碼 |
 | `art/environment/scene_props/ch5_appendix/ch5_appendix__sheet.png` | 桌上那張附約 |
+| `art/characters/wataru/parts/hand.png` | 手背紗布上的摺痕 |
 
 ## 五、目前沒有任何關卡、過場或介面用到
 
@@ -267,10 +272,8 @@
 
 ## 六、防止再發生
 
-提議一份登記加一支檢查，不動授權表與場景包的格式：
-
-- 登記放 `assets_src/pipeline/text_review.json`，一張圖一列：路徑、圖檔雜湊、判定（無字／字正確／線條）、字的內容。法線與自發光圖不登記，跟著主圖走。
-- 檢查接在 CI 現有的 Python 檢查後面：遊戲用得到的圖不在登記裡，或雜湊和登記的不同，就不通過，並印出是哪一張。
-- 改了圖或加了新圖的人，放大讀過之後用同一支工具登記那一張。工具一次只收一張，並且要寫判定，不能整批更新雜湊。
-- 還沒修的圖先標「待修」，檢查只列出張數；清單修完後待修必須是零。
+- 登記在 `assets_src/pipeline/text_review.json`，一張圖一列：路徑、圖檔雜湊、判定（無字／字正確／線條／待修／沒用到）、字的內容。法線與自發光圖不登記，跟著主圖走。
+- `python tools/assets/text_review.py` 檢查，CI 每次都跑：有圖不在登記裡、雜湊和登記的不同，或第五節的假字圖被放進關卡或過場，就不通過，並印出是哪一張。
+- 改了圖或加了新圖的人，放大讀過之後用同一支工具登記那一張（`--record <路徑> --verdict <判定> --text "圖上的字"`）。工具一次只收一張，並且要寫判定，不能整批更新雜湊。
+- 還沒修的圖標「待修」，檢查只列出張數；清單修完後待修必須是零。
 - 新圖做好時的規則寫進 `free-asset-pipeline` 與 `scene-staging`：提示詞要求不含文字；驗收時放大逐字讀。
