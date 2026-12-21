@@ -1,0 +1,258 @@
+{
+  "note": "清掉貼圖上假字的配方與紀錄；工具 tools/assets/clean_art_text.py（BG-139）",
+  "textures": {
+    "harbor_plaza__plaza_screen": {
+      "texture": "art/environment/scene_props/harbor_plaza/harbor_plaza__plaza_screen.png",
+      "source_sha256": "e23100df2dc957a5ac61a52c6e3b5cf555de89bcf23b0cadf6276459f34922b8",
+      "source_commit": "550d93cdbd7b",
+      "steps": [
+        {
+          "name": "panel",
+          "polys": [
+            [
+              [
+                276,
+                46
+              ],
+              [
+                376,
+                46
+              ],
+              [
+                376,
+                377
+              ],
+              [
+                276,
+                377
+              ]
+            ]
+          ],
+          "copy_from": [
+            150,
+            0
+          ],
+          "record": {
+            "pixels_sha256": "a0f998434d0ca7a88519bf823f9ff8c96e16739f09c36174076be32a6eccd160"
+          }
+        }
+      ],
+      "result_sha256": {
+        "harbor_plaza__plaza_screen.png": "fdf957df2a9428ebe0f8c8bbd0372b11d0c10ed82a3aa7a1fd60b07531162da1",
+        "harbor_plaza__plaza_screen_n.png": "a4b6f1298d3ddb9dbcf0163f5130cd9d5769bdac8f456e49ae7418f2f91faed4"
+      }
+    },
+    "harbor_plaza__notice_board_plaza": {
+      "texture": "art/environment/scene_props/harbor_plaza/harbor_plaza__notice_board_plaza.png",
+      "source_sha256": "289e6b7960521b4baf834daca3c0d566c1eac3307f064d949e9c8ae69552ab72",
+      "source_commit": "550d93cdbd7b",
+      "scale": 4,
+      "steps": [
+        {
+          "name": "paper",
+          "seed": 139,
+          "polys": [
+            [
+              [
+                43,
+                59
+              ],
+              [
+                163,
+                59
+              ],
+              [
+                163,
+                137
+              ],
+              [
+                160,
+                152
+              ],
+              [
+                151,
+                164
+              ],
+              [
+                138,
+                165
+              ],
+              [
+                133,
+                182
+              ],
+              [
+                124,
+                188
+              ],
+              [
+                43,
+                186
+              ]
+            ]
+          ],
+          "prompt": "Remove all the black brush writing and the dotted line from the big sheet of old cream paper. The sheet becomes blank aged paper with the same cream colour, soft gradient, stains and torn edges. Keep everything else unchanged.",
+          "record": {
+            "mask_sha256": "8b06f5cc5c26084eced50cbabc85097027fdd681d71c48eaef1e3c7eb8bcca04",
+            "raw_sha256": "0ea6f6c71975dd2a756c69c78fcb4c537b58a02c8f832543b72235334e57a623",
+            "pixels_sha256": "a659be006465b91d84d57399819fbf063b20a02983476eeccdd141ff6e1c61d2"
+          }
+        },
+        {
+          "name": "pink_poster",
+          "seed": 139,
+          "polys": [
+            [
+              [
+                184,
+                60
+              ],
+              [
+                207,
+                60
+              ],
+              [
+                207,
+                67
+              ],
+              [
+                198,
+                71
+              ],
+              [
+                196,
+                83
+              ],
+              [
+                184,
+                83
+              ]
+            ],
+            [
+              [
+                183,
+                84
+              ],
+              [
+                194,
+                84
+              ],
+              [
+                204,
+                96
+              ],
+              [
+                203,
+                108
+              ],
+              [
+                183,
+                108
+              ]
+            ]
+          ],
+          "prompt": "Remove the lettering from the small faded pink poster. Those places become the plain faded pink background of the poster. Keep the brown figure and everything else unchanged.",
+          "record": {
+            "mask_sha256": "ea64d8b4e5fa45ef137b50b80caadc22341f616ef577e4eefa0fd642bf07a02c",
+            "raw_sha256": "3b9ae41c3b395c1c15163a0bc1e4c60b3b303f844753de221b9a64f3f4fad9ed",
+            "pixels_sha256": "cd15a293e5d8af61947d32fbd1709a8fd708121552ecfb69d93bf0ac9e36f3cc"
+          }
+        },
+        {
+          "name": "pink_poster_line",
+          "smooth": true,
+          "polys": [
+            [
+              [
+                184,
+                106
+              ],
+              [
+                214,
+                106
+              ],
+              [
+                214,
+                107
+              ],
+              [
+                184,
+                107
+              ]
+            ]
+          ],
+          "record": {
+            "pixels_sha256": "e35b55af7718c4d2887c6f3de90454df966d7199d8f8935c3a4d25fb21d0663a"
+          }
+        },
+        {
+          "name": "wave_poster",
+          "smooth": true,
+          "polys": [
+            [
+              [
+                189,
+                118
+              ],
+              [
+                210,
+                123
+              ],
+              [
+                210,
+                128
+              ],
+              [
+                188,
+                122
+              ]
+            ],
+            [
+              [
+                217,
+                124
+              ],
+              [
+                234,
+                129
+              ],
+              [
+                233,
+                134
+              ],
+              [
+                216,
+                130
+              ]
+            ],
+            [
+              [
+                177,
+                167
+              ],
+              [
+                211,
+                175
+              ],
+              [
+                210,
+                182
+              ],
+              [
+                176,
+                176
+              ]
+            ]
+          ],
+          "record": {
+            "pixels_sha256": "05c9723d5075cb960f93f030108c528d1729dc229d12d4ff7bf2bf7df64495e1"
+          }
+        }
+      ],
+      "result_sha256": {
+        "harbor_plaza__notice_board_plaza.png": "dec3a4a6f37e77907733a85f11da658c13b9334120ca1273c8d22946632073d8",
+        "harbor_plaza__notice_board_plaza_n.png": "133bc0ca641a90ce0867ead5ecdb3fd7785207d3261577947efc3d56469aedc1"
+      }
+    }
+  }
+}
