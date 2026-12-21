@@ -23,15 +23,14 @@ func targets() -> Array[Dictionary]:
 	return entries
 
 
-## 頭目一進場就會撲、會走，量的是站著的樣子：生成後一下子就停住移動與出招。
+## 頭目一進場就會撲、會走，量的是站著的樣子：用畏縮的暫停擋住移動與出招，身體照常每格更新。
+## 不能整個停掉物理更新：可能停在他第一次更新之前，還沒擺出站姿、沒轉身、沒套敵人補光，量到的是黑影。
 func _spawn_foe(level: Level, position: Vector2, path := "res://data/enemies/grunt.tres") -> Enemy:
 	var enemy := super._spawn_foe(level, position, path)
 	if enemy != null:
-		get_tree().create_timer(0.05).timeout.connect(func() -> void:
-			if is_instance_valid(enemy):
-				enemy.velocity = Vector2.ZERO
-				enemy.global_position = position
-				enemy.set_physics_process(false))
+		if enemy is PatternBoss:
+			enemy.fsm.transition(&"idle")  # 頭目開場是沉睡（看門狗會趴著），量醒著站好的樣子
+		enemy._flinch_left = INF
 	return enemy
 
 
