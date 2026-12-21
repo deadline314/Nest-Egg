@@ -6,9 +6,10 @@
 配方：assets_src/pipeline/text_cleanup.json。每張貼圖記原圖的雜湊與所在的 commit（原圖從 git 取，不另存一份），
 steps 依序做：polys 是貼圖座標，加上 seed、prompt（模型重畫）、
 copy_from（平整的面，從同一張圖搬）、
-smooth（素面上的小字，用周圍的顏色補平）、scribble（紙上的字換成不成字的筆劃）、strokes（清乾淨的紙上照原來的行補淡線）或 neon（霓虹字改幾劃）；做完把遮罩、模型輸出與結果的雜湊寫回 record。
+smooth（素面上的小字，用周圍的顏色補平）、fill（小牌子整塊塗成牌子自己的底色）、scribble（紙上的字換成不成字的筆劃）、strokes（清乾淨的紙上照原來的行補淡線）或 neon（霓虹字改幾劃）；做完把遮罩、模型輸出與結果的雜湊寫回 record。
 --preview 只把結果放進資料夾，不寫貼圖；--step 做到那一步為止（一次看一張）。
-法線照原本的產生方式（配方的 profile，沒寫是 pillow）重算，只換掉有變的像素；normal_of 是和另一張共用法線；遮罩壓到自發光就停下來。
+法線照原本的產生方式（配方的 profile，沒寫是 pillow）重算，只換掉有變的像素；normal_of 是和另一張共用法線；
+normal_drift 給當時參數略有不同的舊法線，只加上前後的差；遮罩壓到自發光就停下來。
 """
 from __future__ import annotations
 
@@ -107,6 +108,19 @@ def smooth(picture: np.ndarray, step: dict) -> np.ndarray:
     result = picture.copy()
     filled = cv2.inpaint(np.ascontiguousarray(picture[..., :3]), area.astype(np.uint8), 3, cv2.INPAINT_TELEA)
     result[area, :3] = filled[area]
+    step["record"] = {"pixels_sha256": sha(result.tobytes())}
+    return result
+
+
+def fill(picture: np.ndarray, step: dict) -> np.ndarray:
+    """幾像素高的牌子、吊牌：每個範圍塗成自己的底色。fill 是亮度的百分位：75 取最亮的四分之一（淺底深字），25 取最暗的四分之一（深底亮字）。"""
+    result = picture.copy()
+    grey = cv2.cvtColor(np.ascontiguousarray(picture[..., :3]), cv2.COLOR_RGB2GRAY)
+    for poly in step["polys"]:
+        area = area_of([poly], picture.shape[:2])
+        shade = np.percentile(grey[area], step["fill"])
+        base = area & (grey >= shade if step["fill"] >= 50 else grey <= shade)
+        result[area, :3] = np.median(picture[base][:, :3], axis=0).round()
     step["record"] = {"pixels_sha256": sha(result.tobytes())}
     return result
 
@@ -248,13 +262,18 @@ def neon(layers: list[np.ndarray], step: dict) -> list[np.ndarray]:
     return result
 
 
-def rebuilt_normal(before: np.ndarray, after: np.ndarray, stored: np.ndarray, label: str, profile: str) -> np.ndarray:
+def rebuilt_normal(before: np.ndarray, after: np.ndarray, stored: np.ndarray, label: str, profile: str,
+                   drift: bool = False) -> np.ndarray:
     from qwen_matte import normal_map
 
     def build(picture: np.ndarray) -> np.ndarray:
         return (normal_map(picture.astype(np.float32) / 255.0, profile=profile) * 255.0 + 0.5).clip(0, 255).astype(np.uint8)
     old, new = build(before), build(after)
     solid = before[..., 3] > 127
+    if drift:  # 當時的參數和現在差一點：只把前後的差加到原本的法線上
+        if np.median(np.abs(old[solid].astype(int) - stored[solid])) > 6:
+            raise SystemExit(f"[text_cleanup] {label}: the stored normal map is too far from the {profile} profile to add a difference to")
+        return (stored.astype(int) + new - old).clip(0, 255).astype(np.uint8)
     if np.abs(old[solid].astype(int) - stored[solid]).max() > 2:
         raise SystemExit(f"[text_cleanup] {label}: the stored normal map was not made with the {profile} profile, set the right one in the recipe")
     changed = (old != new).any(axis=2)
@@ -294,10 +313,11 @@ def main() -> int:
                 shine = strokes(shine, dict(step))
         elif "scribble" in step:
             picture = scribble(picture, step)
-        elif step.get("smooth"):
-            picture = smooth(picture, step)
+        elif step.get("smooth") or "fill" in step:
+            clean = fill if "fill" in step else smooth
+            picture = clean(picture, step)
             if step.get("glow"):
-                shine = smooth(shine, dict(step))
+                shine = clean(shine, dict(step))
         else:
             picture = edit(picture, step, entry["scale"], f"{args.id}_{step['name']}", work)
         if step["name"] == args.step:
@@ -312,7 +332,8 @@ def main() -> int:
     if "normal_of" in entry:  # 換燈色的第二張沿用第一張的法線：先清第一張
         made[normal] = rgba(texture.with_name(f"{entry['normal_of']}_n.png").read_bytes())
     elif normal.exists():  # 從原本那張算起，重跑幾次結果都一樣
-        made[normal] = rebuilt_normal(before, picture, rgba(committed(entry, normal)), args.id, entry.get("profile", "pillow"))
+        made[normal] = rebuilt_normal(before, picture, rgba(committed(entry, normal)), args.id,
+                                     entry.get("profile", "pillow"), entry.get("normal_drift", False))
     folder = args.preview or texture.parent
     folder.mkdir(parents=True, exist_ok=True)
     for path, layer in made.items():
