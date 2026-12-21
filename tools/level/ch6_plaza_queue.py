@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / "story"))
 import ch6_plaza_speaker as scene  # noqa: E402
+from ch6_broadcast_result import NURSE, SETTLED, TALK, WOMAN  # noqa: E402
 
 TILE = 16
 POLE_COL = 30
@@ -22,6 +23,10 @@ REACTIONS = {"queue_worker": "chin_up", "queue_hawker": "nod", "queue_nurse": "c
 
 # 蹲下抱頭時往旁邊讓的關卡像素：小販面向蹲著的護理師，原地蹲下膝蓋會疊到她身上。
 DUCK_ASIDE = {"queue_hawker": -8.0}
+
+
+# 公告播完以前，隊伍裡沒有人能搭話；播完以後只有排隊的女人回答凜（劇本 6.07）。
+TALKS = {NURSE: dict(speaker=WOMAN, prompt="{interact} 和排隊的女人說話", talks=[(TALK, 0, 0, {"requires_flag": SETTLED})])}
 
 
 def _hand_rests(person):
@@ -49,6 +54,7 @@ def register(kit, prefix):
                              facing=person.get("facing", -1), pose=person.get("pose"), loop=person.get("loop", ""),
                              bystander=True, start_phase=person["phase"], offset_x=x - (col + 0.5) * TILE, duck_offset_x=DUCK_ASIDE.get(person["ident"], 0.0),
                              hand_rests=_hand_rests(person))
+        kit.NPCS[key].update(TALKS.get(person["ident"], {}))
         kit.REACTIONS[key] = [dict(gesture=REACTIONS[person["ident"]])]
         kit.RES[glyph] = f"res://data/npcs/{key}.tres"
         placed.append((glyph, col))

@@ -39,6 +39,7 @@ TRANSLATIONS = {
     "看失物招領箱": ("Look in the lost-and-found box", "落とし物箱をのぞく"),
     "和利息說話": ("Talk to Vig", "利息と話す"),
     "和小薇說話": ("Talk to Vee", "小薇と話す"),
+    "和排隊的女人說話": ("Talk to the woman in line", "列に並ぶ女性と話す"),
     "和小販說話": ("Talk to the hawker", "物売りと話す"),
     "和林小姐說話": ("Talk to Ms. Lin", "林さんと話す"),
     "和榕伯說話": ("Talk to Old Banyan", "榕じいと話す"),

@@ -72,6 +72,24 @@
   "ch6_t_ali_protective_arrival": [
    ["ch6_t_ali_protective_arrival_01","她走的時候留了這把傘。她想先安靜一下。","出るときにこの傘を置いていった。今は少し静かに過ごしたいそう。","She left this umbrella when she went out. She wants some quiet for now.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
    ["ch6_t_ali_protective_arrival_02","等她想見人了，我再來。","会う気になったら、また来る。","I'll come back when she's ready to see someone.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_broadcast_result_complete": [
+   ["ch6_t_broadcast_result_complete_01","經過覆核的名單已經念完，收到的人可以在廣場問帳。","確認済みの名簿は読み終えました。受け取った方は、広場で帳簿についてお尋ねください。","The verified list has been read in full. Anyone who received it can ask about their account at the plaza.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_broadcast_result_interrupted": [
+   ["ch6_t_broadcast_result_interrupted_01","後兩頁沒有播出去。我晚一點重排時段，先把剛才能聽到的那段留下來。","最後の二ページは放送されませんでした。あとで枠を組み直します。まずは、さっき届いた部分を残しておきます。","The last two pages didn't go out. I'll reschedule a slot later. For now I'm keeping the part that could be heard.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_broadcast_result_interrupted_02","以下是同意公開的名字。每筆記錄後面都有復原費，也有誰替他付。","公開に同意した方の名前を読み上げます。どの記録にも、復元の費用と、それを誰が払ったかが続きます。","These are the names of those who agreed to be made public. After each entry comes the restoration fee, and who paid it for them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_broadcast_result_complete_again": [
+   ["ch6_t_broadcast_result_complete_again_01","經過覆核的名單已經念完，收到的人可以在廣場問帳。","確認済みの名簿は読み終えました。受け取った方は、広場で帳簿についてお尋ねください。","The verified list has been read in full. Anyone who received it can ask about their account at the plaza.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_broadcast_result_interrupted_again": [
+   ["ch6_t_broadcast_result_interrupted_again_01","後兩頁沒有播出去。我晚一點重排時段，先把剛才能聽到的那段留下來。","最後の二ページは放送されませんでした。あとで枠を組み直します。まずは、さっき届いた部分を残しておきます。","The last two pages didn't go out. I'll reschedule a slot later. For now I'm keeping the part that could be heard.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_broadcast_result_interrupted_again_02","以下是同意公開的名字。每筆記錄後面都有復原費，也有誰替他付。","公開に同意した方の名前を読み上げます。どの記録にも、復元の費用と、それを誰が払ったかが続きます。","These are the names of those who agreed to be made public. After each entry comes the restoration fee, and who paid it for them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_broadcast_result_queue": [
+   ["ch6_t_broadcast_result_queue_01","妳還要排下去嗎？剛才廣播念了復原的費用。","まだ並ぶの？ さっきの放送で、復元の費用を読み上げてたよ。","You're still going to wait in line? The broadcast just read out what restoration costs.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_broadcast_result_queue_02","我知道。我還是要。","わかってます。それでも受けたいんです。","I know. I still want it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ]
  }
 }

@@ -31,3 +31,11 @@ CH6-0029	ch6_t_ali_at_eaves_01	rin	過場	ch6_t_ali_at_eaves	阿梨家樓梯下�
 CH6-0030	ch6_t_ali_at_eaves_02	ali	過場	ch6_t_ali_at_eaves	阿梨家樓梯下，凜輕聲問阿梨要陪到哪；阿梨有點怕但很堅持，聲音小。	害怕	2	一般	一般	陳述		推定	先陪我到亮的路口。我自己拿傘。
 CH6-0031	ch6_t_ali_protective_arrival_01	鄰居	過場	ch6_t_ali_protective_arrival	阿梨家門口，鄰居低聲說阿梨已經走了；凜輕聲回答。	平靜	2	輕聲	一般	陳述		推定	她走的時候留了這把傘。她想先安靜一下。
 CH6-0032	ch6_t_ali_protective_arrival_02	rin	過場	ch6_t_ali_protective_arrival	阿梨家門口，鄰居低聲說阿梨已經走了；凜輕聲回答。	平靜	2	輕聲	一般	陳述		推定	等她想見人了，我再來。
+CH6-0033	ch6_t_broadcast_result_complete_01	蘇	過場	ch6_t_broadcast_result_complete	廣播後的港區廣場，蘇在喇叭裡用播報員平平的口氣報播出結果，只說能證實的事；凜問排隊的女人，語氣小心；女人回答得平靜，不爭辯。	平靜	2	一般	一般	陳述		推定	經過覆核的名單已經念完，收到的人可以在廣場問帳。
+CH6-0034	ch6_t_broadcast_result_interrupted_01	蘇	過場	ch6_t_broadcast_result_interrupted	廣播後的港區廣場，蘇在喇叭裡用播報員平平的口氣報播出結果，只說能證實的事；凜問排隊的女人，語氣小心；女人回答得平靜，不爭辯。	平靜	2	一般	一般	陳述		推定	後兩頁沒有播出去。我晚一點重排時段，先把剛才能聽到的那段留下來。
+CH6-0035	ch6_t_broadcast_result_interrupted_02	蘇	過場	ch6_t_broadcast_result_interrupted	廣播後的港區廣場，蘇在喇叭裡用播報員平平的口氣報播出結果，只說能證實的事；凜問排隊的女人，語氣小心；女人回答得平靜，不爭辯。	平靜	2	一般	一般	陳述		推定	以下是同意公開的名字。每筆記錄後面都有復原費，也有誰替他付。
+CH6-0036	ch6_t_broadcast_result_complete_again_01	蘇	過場	ch6_t_broadcast_result_complete_again	廣播後的港區廣場，蘇在喇叭裡用播報員平平的口氣報播出結果，只說能證實的事；凜問排隊的女人，語氣小心；女人回答得平靜，不爭辯。	平靜	2	一般	一般	陳述		推定	經過覆核的名單已經念完，收到的人可以在廣場問帳。
+CH6-0037	ch6_t_broadcast_result_interrupted_again_01	蘇	過場	ch6_t_broadcast_result_interrupted_again	廣播後的港區廣場，蘇在喇叭裡用播報員平平的口氣報播出結果，只說能證實的事；凜問排隊的女人，語氣小心；女人回答得平靜，不爭辯。	平靜	2	一般	一般	陳述		推定	後兩頁沒有播出去。我晚一點重排時段，先把剛才能聽到的那段留下來。
+CH6-0038	ch6_t_broadcast_result_interrupted_again_02	蘇	過場	ch6_t_broadcast_result_interrupted_again	廣播後的港區廣場，蘇在喇叭裡用播報員平平的口氣報播出結果，只說能證實的事；凜問排隊的女人，語氣小心；女人回答得平靜，不爭辯。	平靜	2	一般	一般	陳述		推定	以下是同意公開的名字。每筆記錄後面都有復原費，也有誰替他付。
+CH6-0039	ch6_t_broadcast_result_queue_01	rin	過場	ch6_t_broadcast_result_queue	廣播後的港區廣場，蘇在喇叭裡用播報員平平的口氣報播出結果，只說能證實的事；凜問排隊的女人，語氣小心；女人回答得平靜，不爭辯。	平靜	2	一般	一般	陳述		推定	妳還要排下去嗎？剛才廣播念了復原的費用。
+CH6-0040	ch6_t_broadcast_result_queue_02	排隊的女人	過場	ch6_t_broadcast_result_queue	廣播後的港區廣場，蘇在喇叭裡用播報員平平的口氣報播出結果，只說能證實的事；凜問排隊的女人，語氣小心；女人回答得平靜，不爭辯。	平靜	2	一般	一般	陳述		推定	我知道。我還是要。

@@ -25,6 +25,7 @@ LOCK_TEXT = "先到廣場喇叭和蘇確認維修路線。"
 ROOF_GATE = "ch6_ali_rain_arrival_resolved"
 ROOF_LOCK = "雨巷那邊的事還沒了結。"
 LADDER_LOCK = "檢修梯從屋頂那一側鎖著。"
+BOARD_COL = 51         # 廣場大螢幕（廣播牌）的左緣
 PORTALS = (
     ("ⅰ", "plaza_phone", "ch5_phone_alley", "phone_plaza", "hidden", "", "",
      ("回電話亭巷", "Return to Phone Booth Alley", "電話ボックス横丁に戻る")),
@@ -51,6 +52,10 @@ PORTALS = (
 OBJECTS = (
     ("Ⓢ", "plaza_intercom", "廣場廣播喇叭", "harbor_plaza", 30, 19,
      ("聯絡廣播站", "Call the broadcast station", "放送局に連絡する")),
+    ("ⓚ", "plaza_board", "廣場廣播牌", "harbor_plaza", 54, 19,
+     ("看廣播牌", "Read the broadcast board", "放送ボードを見る")),
+    ("ⓙ", "plaza_sheet", "牆上的公共稿", "harbor_plaza", 48, 19,
+     ("看公共稿", "Read the public sheet", "公開原稿を見る")),
     ("ⓐ", "relay_signal", "高架線況表", "broadcast_overpass", 34, 15,
      ("查看中繼站線況", "Read the relay signal", "中継の信号を確認する")),
     ("ⓖ", "yard_gauge", "前庭水位尺", "broadcast_outside", 24, 19,
@@ -139,7 +144,13 @@ def plaza(people):
     room.prop("harbor_plaza__loudspeaker_pole", queue.POLE_COL, dx=-3.45)
     room.prop("harbor_plaza__hot_drink_kiosk", 36)
     room.prop("harbor_plaza__plaza_benches", 42)
-    room.prop("harbor_plaza__plaza_screen", 51)
+    # 廣播牌（NE-568）：沿用廣場大螢幕，面板先熄著，播出去的頁才亮（data/environment/prop_reactions.json）；旁邊的公告欄釘公共稿。
+    room.prop("harbor_plaza__notice_board_plaza", 47, dx=4)
+    room.prop("harbor_plaza__plaza_screen", BOARD_COL)
+    for name, dx, react in (("screen_panes", 14.2, None), ("screen_page_1", 14.2, "ch6_board_page_1"),
+                            ("screen_pages_2_3", 45.4, "ch6_board_pages_2_3")):
+        room.prop(f"harbor_plaza__{name}", BOARD_COL, dx=dx, dy=-20.7, ground=True, support="prop",
+                  support_id="harbor_plaza__plaza_screen", support_x=BOARD_COL, support_dy=63.3, **({"react": react} if react else {}))
     room.prop("harbor_plaza__freight_lift", 62, dx=-12.55, react="ch6_approach_lift")
     # 雨夜（SCRIPT_CH06 5、34 行，BG-123）：沒有區段時是預設的亮紫天空。和樓下電話亭巷同一場雨、同一套夜光；
     # 廣播站那套暴雨光（broadcast_storm）壓得太暗，牆和排隊的人都看不見。

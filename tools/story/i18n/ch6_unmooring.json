@@ -754,5 +754,19 @@
   "ja": "放送局を通るとき、B10で通話を試して登録する。",
   "en": "When you pass the broadcast station, test the phone at B10 and register it.",
   "note": "6.12 目標"
- }
+ },
+ "以下是同意公開的名字。每筆記錄後面都有復原費，也有誰替他付。": {"en": "These are the names of those who agreed to be made public. After each entry comes the restoration fee, and who paid it for them.", "ja": "公開に同意した方の名前を読み上げます。どの記録にも、復元の費用と、それを誰が払ったかが続きます。", "note": "6.03 蘇的播報稿開頭；6.07 轉接時喇叭重播已播出的那段，平穩"},
+ "廣播牌還在待播，三頁都空著。": {"en": "The board is still waiting to go on air. All three pages are blank.", "ja": "放送ボードはまだ待機中。三ページとも空のまま。"},
+ "三頁名單都播出去了。": {"en": "All three pages of the list went out.", "ja": "名簿は三ページとも放送された。"},
+ "牌子上只有播出去的第一頁。": {"en": "The board shows only the first page, the one that went out.", "ja": "ボードには、放送された一ページ目だけが出ている。"},
+ "第一格是姓名，本人同意才念。": {"en": "The first box is the name. It is read only if that person agrees.", "ja": "一つ目の欄は名前。本人が同意したときだけ読む。"},
+ "第二格是復原費。": {"en": "The second box is the restoration fee.", "ja": "二つ目の欄は復元の費用。"},
+ "第三格是誰替他付。": {"en": "The third box is who paid it for them.", "ja": "三つ目の欄は、それを払った人。"},
+ "空著的格子，本人還沒同意公開。": {"en": "An empty box means that person has not agreed to make it public.", "ja": "空いている欄は、本人がまだ公開に同意していない。"},
+ "旁邊釘著播出去的三頁。": {"en": "The three pages that went out are pinned beside it.", "ja": "横に、放送された三ページが留めてある。"},
+ "旁邊只釘著播出去的第一頁。": {"en": "Only the first page, the one that went out, is pinned beside it.", "ja": "横には、放送された一ページ目だけが留めてある。"},
+ "核對播出結果": {"en": "Check the broadcast result", "ja": "放送の結果を確かめる"},
+ "屋頂的事結束了。蘇在廣場的喇叭裡報這次播出的結果。": {"en": "The business on the roof is over. Wake is giving the broadcast result over the plaza speaker.", "ja": "屋上の件は片づいた。蘇が広場のスピーカーで放送の結果を伝えている。"},
+ "播出結果已確認。": {"en": "The broadcast result is confirmed.", "ja": "放送の結果を確認した。"},
+ "回廣場聽蘇的公告。": {"en": "Return to the plaza and listen to Wake's announcement.", "ja": "広場に戻り、蘇の知らせを聞く。"}
 }

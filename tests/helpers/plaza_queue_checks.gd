@@ -146,9 +146,9 @@ static func _check_behaviour(s: TestSuite, level: Level, people: Array[NpcActor]
 		if npc.awareness.is_cowering() != npc.data.hand_rests.is_empty() or npc._actor.facing != npc.data.facing:
 			bad.append("%s cowering=%s" % [npc.data.id, npc.awareness.is_cowering()])
 	s.check(bad.is_empty(), "gunfire makes the free-handed duck; the others keep hold of what they carry: %s" % bad)
-	# 之後給台詞的人（第二步的排隊的女人）一有話說，就變回可以交談的人。
-	var talk := NpcTalk.new()
-	talk.scene = &"ch6_t_approach_revisit"
-	middle.data = middle.data.duplicate() as NpcData
-	middle.data.talks = [talk]
-	s.check(not middle.is_silent() and people[0].is_silent(), "someone in line can be given a line to say later")
+	# 公告播完（6.07）以後，只有排隊的女人可以搭話，其他人照舊安靜。
+	var had: bool = GameState.has_flag(&"ch6_broadcast_settled")
+	GameState.set_flag(&"ch6_broadcast_settled", true, false)
+	var talkers := people.filter(func(npc: NpcActor) -> bool: return not npc.is_silent())
+	s.check(talkers == [middle] and middle.data.id == &"ch6_queue_nurse", "after the announcement only the woman in line answers: %d" % talkers.size())
+	GameState.set_flag(&"ch6_broadcast_settled", had, false)

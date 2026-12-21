@@ -1,14 +1,19 @@
 class_name StagePlateScenario
 extends ScenarioBase
 ## 照過場的背景（StagePlates）：開那一區，藏起人、雨、介面與擺設本體（光和影子留著），把 rect 那一塊照下來存成舞台的圖，並更新指紋。
-## 用法（原生 Forward+）：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --size=1920x1080 --scenario=stage_plate
+## 用法（原生 Forward+）：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --size=3840x2160 --scenario=stage_plate（過場近景會放大到 2.2 倍以上，照小了牆會比人糊）
 
 const WEBP_QUALITY := 0.93
+## 屋頂信標照格子明滅，照相時會剛好只亮一半：照的時候讓它一直亮。
+const BEACON_BLINK := "step(0.0, sin(TIME * beacon_rate * 6.2831 + h * 20.0))"
 
 
 func run() -> void:
 	GameState.start_new_run(GameState.difficulties[1])
 	Story.auto_skip = true
+	var windows := LightKit.window_life_material().shader
+	_expect_blink(windows.code.contains(BEACON_BLINK))
+	windows.code = windows.code.replace(BEACON_BLINK, "1.0")
 	var file: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(StagePlates.DATA_PATH))
 	for id: String in file["plates"]:
 		await _shoot(id, file["plates"][id])
@@ -56,3 +61,9 @@ func _shoot(id: String, entry: Dictionary) -> void:
 	entry["source"] = StagePlates.fingerprint(data)
 	print("STAGE_PLATE %s %s %s" % [id, image.get_size(), entry["source"]])
 	await finish()
+
+
+func _expect_blink(found: bool) -> void:
+	if not found:
+		failures += 1
+		push_error("[StagePlate] window_life.gdshader 的信標明滅改寫過，照片裡的信標可能只亮一半")

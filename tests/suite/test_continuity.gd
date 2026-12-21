@@ -8,6 +8,9 @@ const BOOTH_AREA := "res://data/levels/ch1_booth_alley.tres"
 const STALL_AREA := "res://data/levels/ch1_stall.tres"
 const SEEN_FLAG := &"ch1_first_death_done"
 
+## 已經有人讀、寫的人還沒做的旗標：{旗標: 會寫它的票}。
+const WRITTEN_LATER := {"ch6_roof_resolved": "NE-567 屋頂結算"}
+
 
 func run() -> void:
 	var previous_auto := Story.auto_skip
@@ -126,6 +129,12 @@ func _any(list: PackedStringArray, needle: String) -> bool:
 func _test_real_data() -> void:
 	var view := Story.audit_data()
 	var table := ContinuityAudit.flag_table(view["scenes"], view["death"], ContinuityAudit.read_text_files())
+	# 讀的人先做好、寫的人在還沒做的票裡：先當成有人寫。寫的人做好了就會提醒把這一列刪掉。
+	for flag: String in WRITTEN_LATER:
+		var entry: Dictionary = table.get(flag, {"writes": [], "reads": []})
+		check(entry["writes"].is_empty() and not entry["reads"].is_empty(),
+				"%s 已經有人寫（或沒有人讀），把它從 WRITTEN_LATER 刪掉" % flag)
+		(entry["writes"] as Array).append(WRITTEN_LATER[flag])
 	var result := ContinuityAudit.flag_problems(table)
 	var errors: PackedStringArray = result["errors"]
 	for message in errors:

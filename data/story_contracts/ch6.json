@@ -639,6 +639,104 @@
           }
         ]
       }
+    },
+    {
+      "id": "ch6_t_broadcast_result_complete",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_plaza_intercom.tres",
+      "levels": [
+        "res://data/levels/ch6_harbor_plaza.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_roof_resolved",
+              "equals": true
+            },
+            {
+              "flag": "ch6_control_call_decided",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_broadcast_settled",
+                "equals": true
+              }
+            },
+            {
+              "not": {
+                "flag": "ali_call_relayed",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_broadcast_complete",
+            "value": true
+          },
+          {
+            "kind": "flag",
+            "id": "ch6_broadcast_settled",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_broadcast_result_interrupted",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_plaza_intercom.tres",
+      "levels": [
+        "res://data/levels/ch6_harbor_plaza.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_roof_resolved",
+              "equals": true
+            },
+            {
+              "flag": "ch6_control_call_decided",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_broadcast_settled",
+                "equals": true
+              }
+            },
+            {
+              "flag": "ali_call_relayed",
+              "equals": true
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_broadcast_complete",
+            "value": false
+          },
+          {
+            "kind": "flag",
+            "id": "ch6_broadcast_settled",
+            "value": true
+          }
+        ]
+      }
     }
   ]
 }

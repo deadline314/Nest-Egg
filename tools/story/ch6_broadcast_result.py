@@ -1,0 +1,166 @@
+"""6.07 隊伍還在（NE-568）：屋頂的事結束後，蘇在廣場喇叭裡報這次播出的結果；廣播牌、牆上的公共稿和排隊的女人。
+
+控制室留了線：三頁都播完。電話轉給了凜：只播出第一頁，喇叭重播那一段，然後停在「播出中斷，待續」。
+公告整段聽完才一次寫入兩個旗標（SETTLED＝有結果了、COMPLETE＝三頁都播完）；中途離開什麼都不寫，回來可以重聽。
+廣播牌與公共稿只畫播出去的頁（tools/assets/build_ch6_broadcast_insert.py）；圖上只有編號與格子，文字都在字幕裡。
+舞台、隊伍和鏡頭沿用 CH6-1（ch6_plaza_speaker.py）。
+"""
+from __future__ import annotations
+
+from build_ch1_story import cam, fade, letterbox, sfx, stage, wait
+from ch1_closure import Quest, QuestStep, all_of, flag, negate, say, set_flag
+from ch2_stages import Stage
+import ch6_plaza_speaker as plaza
+from ch6_control_station_story import DECIDED, RELAYED
+
+ROOF = "ch6_roof_resolved"             # 屋頂的事已結束：只由 NE-567 寫，這裡只讀
+SETTLED = "ch6_broadcast_settled"      # 公告聽完，播出有結果了
+COMPLETE = "ch6_broadcast_complete"    # true＝三頁都播完；false＝播出中斷，待續
+INTERCOM, BOARD, SHEET, NURSE = "plaza_intercom", "plaza_board", "plaza_sheet", "queue_nurse"
+TALK = "ch6_t_broadcast_result_queue"
+WOMAN = "queue_woman"                  # 名牌只寫「排隊的女人」；人就是 CH6-1 隊伍裡蹲著的那一位
+
+ART = "res://art/environment/scene_props/ch6_broadcast/ch6_broadcast__%s_%d.png"
+INSERT_POS, INSERT_SCALE = (0.0, 0.0), 0.5     # 1280×720 鋪滿 640×360 的舞台
+INSERT_VIEW = (320.0, 187.0, 0.87)             # 欄號到最後一列都落在上黑邊和對話框之間
+
+
+def _insert(ident: str, name: str, states: tuple[int, ...]) -> Stage:
+    first, *others = states
+    return Stage(ident=ident, floor=330.0, scale=1.0, shot=INSERT_VIEW, layers=(
+        {"kind": "gradient", "top": "#04050c", "bottom": "#04050c", "parallax": 0.0},
+        {"kind": "sprite", "id": name, "path": ART % (name, first), "pos": list(INSERT_POS), "scale": INSERT_SCALE,
+         "source_width": 1280, "filter": "linear", "lighting": "baked",
+         "states": {f"pages_{count}": {"path": ART % (name, count)} for count in others}},
+    ))
+
+
+BOARD_STAGE = _insert("ch6_broadcast_board", "board", (0, 1, 2, 3))
+SHEET_STAGE = _insert("ch6_public_sheet", "sheet", (0, 1, 3))
+
+
+def _close(insert: Stage, name: str, pages: int, fade_in: float = 0.4) -> dict:
+    scene = stage(insert.ident, *INSERT_VIEW, fade_in=fade_in)
+    if pages:
+        scene["props"] = {name: {"state": f"pages_{pages}"}}
+    return scene
+
+
+def _light_page(count: int) -> tuple[dict, ...]:
+    return ({"do": "prop", "id": "board", "state": f"pages_{count}"}, sfx("switch", -20.0))
+
+
+def _speaker() -> list[dict]:
+    return plaza._shot(plaza.SHOT_SPEAKER, 0.8)
+
+
+def _complete_steps() -> tuple[dict, ...]:
+    """喇叭：名單念完了 → 廣播牌三頁一頁一頁亮起來 → 廣場上的隊伍沒有散。"""
+    return (
+        *_speaker(), letterbox(), wait(1.0),
+        say("su", "經過覆核的名單已經念完，收到的人可以在廣場問帳。"),
+        _close(BOARD_STAGE, "board", 0), wait(0.6),
+        *_light_page(1), wait(0.7), *_light_page(2), wait(0.7), *_light_page(3), wait(1.4),
+        *plaza._shot(plaza.SHOT_WIDE, 0.8), wait(2.2),
+        fade(1.0, 0.8),
+    )
+
+
+def _interrupted_steps() -> tuple[dict, ...]:
+    """喇叭：後兩頁沒播 → 廣播牌只亮第一頁，喇叭重播那一段，雜訊切斷 → 播出中斷，待續 → 隊伍沒有散。"""
+    return (
+        *_speaker(), letterbox(), wait(1.0),
+        say("su", "後兩頁沒有播出去。我晚一點重排時段，先把剛才能聽到的那段留下來。"),
+        _close(BOARD_STAGE, "board", 0), wait(0.6),
+        *_light_page(1), wait(0.5),
+        say("su", "以下是同意公開的名字。每筆記錄後面都有復原費，也有誰替他付。"),
+        sfx("ch2_radio_static", -6.0), wait(1.6),
+        say("label", "播出中斷，待續"),
+        *plaza._shot(plaza.SHOT_WIDE, 0.8), wait(2.2),
+        fade(1.0, 0.8),
+    )
+
+
+SHOT_ASK = dict(x=165, y=237, zoom=2.0, feet=235)     # 蹲著的兩個人胸口以上都在對話框上面
+ASK_X = 126.0          # 凜蹲在隊伍前面，和蹲著的女人平視
+
+
+def _queue_steps() -> tuple[dict, ...]:
+    """凜蹲到她面前、手擱在自己膝上問；女人先抬頭看她，再回答。"""
+    scene, rin, *people = plaza._shot(SHOT_ASK, 0.6)
+    people = [{**step, "speaker": WOMAN} if step["do"] == "actor" and step["id"] == NURSE else step for step in people]
+    return (
+        scene, {**rin, "pos": [ASK_X, plaza.FLOOR], "hands_still": True, "pose": "squat",
+                "pose_reason": "和蹲著的人平視說話", "pose_support": "雙腳踩在廣場地面"},
+        *(dict(do="reach", id="rin", hand=hand, space="actor", to=[-at[0], at[1]], time=0.0, wait=True) for hand, at in plaza.KNEES.items()),
+        *people, letterbox(), wait(0.8),
+        say("rin", "妳還要排下去嗎？剛才廣播念了復原的費用。"),
+        dict(do="gesture", id=NURSE, name="chin_up"), wait(0.4),
+        say(WOMAN, "我知道。我還是要。"),
+        wait(1.8),
+        fade(1.0, 0.8),
+    )
+
+
+def _reading(insert: Stage, name: str, pages: int, *lines: str) -> tuple[dict, ...]:
+    return (_close(insert, name, pages), wait(0.4), *(say("label", line) for line in lines))
+
+
+COLUMNS = ("第一格是姓名，本人同意才念。", "第二格是復原費。", "第三格是誰替他付。", "空著的格子，本人還沒同意公開。")
+GUIDE_HEAD, GUIDE_ROWS, PAGES_SPOT = (190.0, 120.0), (190.0, 162.0), (384.0, 150.0)
+
+
+def _sheet_steps(pages: int, beside: str = "") -> tuple[dict, ...]:
+    """公共稿：先看欄位對照的三格，再看空格是什麼；有播出去的頁就把鏡頭帶過去。"""
+    steps = [_close(SHEET_STAGE, "sheet", pages), wait(0.4), cam(*GUIDE_HEAD, zoom=1.7, t=1.0, wait_for=True),
+             *(say("label", line) for line in COLUMNS[:3]), cam(*GUIDE_ROWS, zoom=1.7, t=0.8, wait_for=True), say("label", COLUMNS[3])]
+    if beside:
+        steps += [cam(*PAGES_SPOT, zoom=1.25, t=1.2, wait_for=True), say("label", beside)]
+    return tuple(steps)
+
+
+def add_broadcast_result(source, dispatch):
+    roof, decided, relayed = flag(ROOF), flag(DECIDED), flag(RELAYED)
+    settled, complete = flag(SETTLED), flag(COMPLETE)
+    pending = (roof, decided, negate(settled))
+    source.speakers[WOMAN] = {"name": "排隊的女人", "name_en": "Woman in Line", "name_ja": "列に並ぶ女性", "color": "#cfc8b8",
+                              "portrait": "res://art/portraits/nurse.png"}
+
+    source.add("ch6_t_broadcast_result_complete", "6.07", steps=_complete_steps(), mode="animated",
+               when=all_of(*pending, negate(relayed)), completion=(set_flag(COMPLETE), set_flag(SETTLED)), cancel_on_skip=True)
+    source.add("ch6_t_broadcast_result_interrupted", "6.07", steps=_interrupted_steps(), mode="animated",
+               when=all_of(*pending, relayed), completion=(set_flag(COMPLETE, False), set_flag(SETTLED)), cancel_on_skip=True)
+    source.add("ch6_t_broadcast_result_complete_again", "6.07", steps=_complete_steps(), mode="animated",
+               when=all_of(settled, complete))
+    source.add("ch6_t_broadcast_result_interrupted_again", "6.07", steps=_interrupted_steps(), mode="animated",
+               when=all_of(settled, negate(complete)))
+    source.add("ch6_t_broadcast_result_undecided", "6.07", (("label", "回到控制台，確認是否轉接來電。"),), mode="animated",
+               when=all_of(roof, negate(decided)))
+    dispatch[INTERCOM] = ["ch6_t_broadcast_result_complete_again", "ch6_t_broadcast_result_interrupted_again",
+                          "ch6_t_broadcast_result_complete", "ch6_t_broadcast_result_interrupted",
+                          "ch6_t_broadcast_result_undecided", *dispatch[INTERCOM]]
+
+    source.add("ch6_t_board_complete", "6.07", steps=_reading(BOARD_STAGE, "board", 3, "三頁名單都播出去了。"),
+               mode="animated", when=all_of(settled, complete))
+    source.add("ch6_t_board_interrupted", "6.07", steps=_reading(BOARD_STAGE, "board", 1, "播出中斷，待續", "牌子上只有播出去的第一頁。"),
+               mode="animated", when=all_of(settled, negate(complete)))
+    source.add("ch6_t_board_waiting", "6.07", steps=_reading(BOARD_STAGE, "board", 0, "廣播牌還在待播，三頁都空著。"),
+               mode="animated", when=negate(settled))
+    dispatch[BOARD] = ["ch6_t_board_complete", "ch6_t_board_interrupted", "ch6_t_board_waiting"]
+
+    source.add("ch6_t_sheet_complete", "6.07", steps=_sheet_steps(3, "旁邊釘著播出去的三頁。"),
+               mode="animated", when=all_of(settled, complete))
+    source.add("ch6_t_sheet_interrupted", "6.07", steps=_sheet_steps(1, "旁邊只釘著播出去的第一頁。"),
+               mode="animated", when=all_of(settled, negate(complete)))
+    source.add("ch6_t_sheet_waiting", "6.07", steps=_sheet_steps(0), mode="animated", when=negate(settled))
+    dispatch[SHEET] = ["ch6_t_sheet_complete", "ch6_t_sheet_interrupted", "ch6_t_sheet_waiting"]
+
+    source.add(TALK, "6.07", steps=_queue_steps(), mode="animated", when=settled)
+
+    source.quests.append(Quest(
+        "ch6_broadcast_result", "main", "核對播出結果",
+        "屋頂的事結束了。蘇在廣場的喇叭裡報這次播出的結果。",
+        "播出結果已確認。", SETTLED,
+        (QuestStep("回廣場聽蘇的公告。", SETTLED, INTERCOM),),
+        visible_flags=(ROOF,), completion_requires_steps=True,
+    ))

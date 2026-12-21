@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / "tools/level"))
 
 from build_ch6 import CHAPTER, POINTS, REQUEST, WITNESS  # noqa: E402
 from build_ch1_story import sfx  # noqa: E402
+from ch6_broadcast_result import BOARD_STAGE, ROOF, SHEET_STAGE, add_broadcast_result  # noqa: E402
 from ch6_control_station_story import add_control_station  # noqa: E402
 from ch6_relay_water_story import add_relay_water  # noqa: E402
 from ch6_rain_route_story import add_rain_route  # noqa: E402
@@ -91,13 +92,14 @@ def build_spec():
     add_studio_trial(source, dispatch, REQUEST)
     add_control_station(source, dispatch, REQUEST)
     add_rain_route(source, dispatch)
-    return ChapterSpec(CHAPTER_INFO, source, "ch6", dispatch, POINTS)
+    add_broadcast_result(source, dispatch)
+    return ChapterSpec(CHAPTER_INFO, source, "ch6", dispatch, POINTS, flag_defaults={ROOF: False})
 
 
 if __name__ == "__main__":
     missing = write_chapter(build_spec(), ROOT / f"data/story/{CHAPTER}.json")
     import json
-    for stage in (ch6_plaza_speaker.STAGE,):   # 本章自己的過場舞台（格式同第五章：縮排 1、結尾換行）
+    for stage in (ch6_plaza_speaker.STAGE, BOARD_STAGE, SHEET_STAGE):   # 本章自己的過場舞台（格式同第五章：縮排 1、結尾換行）
         (ROOT / f"data/cutscene/stages/{stage.ident}.json").write_text(
             json.dumps(stage.definition(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     raise SystemExit(int(bool(missing)))

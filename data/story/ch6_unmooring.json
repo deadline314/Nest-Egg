@@ -35,9 +35,17 @@
    "color": "#d5c991",
    "portrait": "res://art/portraits/system.png",
    "formal": true
+  },
+  "queue_woman": {
+   "name": "排隊的女人",
+   "name_en": "Woman in Line",
+   "name_ja": "列に並ぶ女性",
+   "color": "#cfc8b8",
+   "portrait": "res://art/portraits/nurse.png"
   }
  },
  "flag_defaults": {
+  "ch6_roof_resolved": false,
   "ch6_su_approach_confirmed": false,
   "ch6_yard_gauge_read": false,
   "ch6_relay_water_diverted": false,
@@ -48,7 +56,9 @@
   "ali_call_relayed": false,
   "ch6_control_call_decided": false,
   "ch6_ali_rain_arrived_on_time": false,
-  "ch6_ali_rain_arrival_resolved": false
+  "ch6_ali_rain_arrival_resolved": false,
+  "ch6_broadcast_complete": false,
+  "ch6_broadcast_settled": false
  },
  "transactions": {},
  "derived_flags": {},
@@ -278,6 +288,39 @@
    "blocked_reason_en": "Call forwarding has not been confirmed in the control room.",
    "suggestion_ja": "制御盤に戻り、着信を転送するか決める。",
    "suggestion_en": "Return to the control panel and decide whether to forward the call."
+  },
+  {
+   "id": "ch6_broadcast_result",
+   "kind": "main",
+   "title": "核對播出結果",
+   "background": "屋頂的事結束了。蘇在廣場的喇叭裡報這次播出的結果。",
+   "reward": "播出結果已確認。",
+   "complete_flag": "ch6_broadcast_settled",
+   "steps": [
+    {
+     "title": "回廣場聽蘇的公告。",
+     "complete_flag": "ch6_broadcast_settled",
+     "location": {
+      "level": "res://data/levels/ch6_harbor_plaza.tres",
+      "cell": [
+       30,
+       19
+      ]
+     },
+     "title_ja": "広場に戻り、蘇の知らせを聞く。",
+     "title_en": "Return to the plaza and listen to Wake's announcement."
+    }
+   ],
+   "visible_flags": [
+    "ch6_roof_resolved"
+   ],
+   "completion_requires_steps": true,
+   "title_ja": "放送の結果を確かめる",
+   "title_en": "Check the broadcast result",
+   "background_ja": "屋上の件は片づいた。蘇が広場のスピーカーで放送の結果を伝えている。",
+   "background_en": "The business on the roof is over. Wake is giving the broadcast result over the plaza speaker.",
+   "reward_ja": "放送の結果を確認した。",
+   "reward_en": "The broadcast result is confirmed."
   }
  ],
  "scenes": {
@@ -2950,9 +2993,2356 @@
     ]
    }
   },
+  "ch6_t_broadcast_result_complete": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_plaza_speaker",
+     "pos": [
+      400,
+      108
+     ],
+     "zoom": 2.8,
+     "fade": 0.8
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      350,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "layer": 3
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "經過覆核的名單已經念完，收到的人可以在廣場問帳。",
+     "ja": "確認済みの名簿は読み終えました。受け取った方は、広場で帳簿についてお尋ねください。",
+     "en": "The verified list has been read in full. Anyone who received it can ask about their account at the plaza."
+    },
+    {
+     "do": "scene",
+     "id": "ch6_broadcast_board",
+     "pos": [
+      320.0,
+      187.0
+     ],
+     "zoom": 0.87,
+     "fade": 0.4
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "prop",
+     "id": "board",
+     "state": "pages_1"
+    },
+    {
+     "do": "sfx",
+     "id": "switch",
+     "volume": -20.0
+    },
+    {
+     "do": "wait",
+     "time": 0.7
+    },
+    {
+     "do": "prop",
+     "id": "board",
+     "state": "pages_2"
+    },
+    {
+     "do": "sfx",
+     "id": "switch",
+     "volume": -20.0
+    },
+    {
+     "do": "wait",
+     "time": 0.7
+    },
+    {
+     "do": "prop",
+     "id": "board",
+     "state": "pages_3"
+    },
+    {
+     "do": "sfx",
+     "id": "switch",
+     "volume": -20.0
+    },
+    {
+     "do": "wait",
+     "time": 1.4
+    },
+    {
+     "do": "scene",
+     "id": "ch6_plaza_speaker",
+     "pos": [
+      321,
+      238
+     ],
+     "zoom": 0.85,
+     "fade": 0.8,
+     "props": {
+      "watcher_black_umbrella": {
+       "visible": true
+      },
+      "chen_raincoat": {
+       "visible": true
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      350,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "layer": 3
+    },
+    {
+     "do": "actor",
+     "id": "queue_worker",
+     "kind": "night_worker",
+     "pos": [
+      82,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "loop": "yawn",
+     "phase": 1.0,
+     "layer": 0
+    },
+    {
+     "do": "actor",
+     "id": "queue_hawker",
+     "kind": "ch2_hawker",
+     "pos": [
+      123,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 5.6,
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "queue_nurse",
+     "kind": "nurse",
+     "pos": [
+      171,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "pose": "squat",
+     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
+     "pose_support": "兩腳踩在廣場地磚上，後面的人把傘撐在她頭上。",
+     "phase": 2.9,
+     "layer": 2
+    },
+    {
+     "do": "reach",
+     "id": "queue_nurse",
+     "hand": "front",
+     "space": "actor",
+     "to": [
+      -13.0,
+      -33.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "reach",
+     "id": "queue_nurse",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      -16.0,
+      -34.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "actor",
+     "id": "queue_umbrella",
+     "kind": "resident",
+     "pos": [
+      205,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 4.2,
+     "layer": 0
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "watcher_black_umbrella",
+     "to": [
+      177.0,
+      226.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "watcher_black_umbrella",
+     "actor": "queue_umbrella",
+     "hand": "front",
+     "point": [
+      177.0,
+      226.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      -24.0,
+      -88.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "actor",
+     "id": "queue_last",
+     "kind": "harbor_lamplighter_demo",
+     "pos": [
+      250,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 3.5,
+     "layer": 1
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "chen_raincoat",
+     "to": [
+      41.0,
+      34.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "chen_raincoat",
+     "actor": "queue_last",
+     "hand": "front",
+     "point": [
+      41.0,
+      34.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      10.0,
+      -64.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      3.0,
+      -62.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 2.2
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.8
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_roof_resolved",
+      "equals": true
+     },
+     {
+      "flag": "ch6_control_call_decided",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_broadcast_settled",
+       "equals": true
+      }
+     },
+     {
+      "not": {
+       "flag": "ali_call_relayed",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_broadcast_complete",
+     "value": true
+    },
+    {
+     "kind": "flag",
+     "id": "ch6_broadcast_settled",
+     "value": true
+    }
+   ],
+   "cancel_on_skip": true,
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_broadcast_result_interrupted": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_plaza_speaker",
+     "pos": [
+      400,
+      108
+     ],
+     "zoom": 2.8,
+     "fade": 0.8
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      350,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "layer": 3
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "後兩頁沒有播出去。我晚一點重排時段，先把剛才能聽到的那段留下來。",
+     "ja": "最後の二ページは放送されませんでした。あとで枠を組み直します。まずは、さっき届いた部分を残しておきます。",
+     "en": "The last two pages didn't go out. I'll reschedule a slot later. For now I'm keeping the part that could be heard."
+    },
+    {
+     "do": "scene",
+     "id": "ch6_broadcast_board",
+     "pos": [
+      320.0,
+      187.0
+     ],
+     "zoom": 0.87,
+     "fade": 0.4
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "prop",
+     "id": "board",
+     "state": "pages_1"
+    },
+    {
+     "do": "sfx",
+     "id": "switch",
+     "volume": -20.0
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "以下是同意公開的名字。每筆記錄後面都有復原費，也有誰替他付。",
+     "ja": "公開に同意した方の名前を読み上げます。どの記録にも、復元の費用と、それを誰が払ったかが続きます。",
+     "en": "These are the names of those who agreed to be made public. After each entry comes the restoration fee, and who paid it for them."
+    },
+    {
+     "do": "sfx",
+     "id": "ch2_radio_static",
+     "volume": -6.0
+    },
+    {
+     "do": "wait",
+     "time": 1.6
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "播出中斷，待續",
+     "ja": "放送中断・続きあり",
+     "en": "Broadcast interrupted, to be continued"
+    },
+    {
+     "do": "scene",
+     "id": "ch6_plaza_speaker",
+     "pos": [
+      321,
+      238
+     ],
+     "zoom": 0.85,
+     "fade": 0.8,
+     "props": {
+      "watcher_black_umbrella": {
+       "visible": true
+      },
+      "chen_raincoat": {
+       "visible": true
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      350,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "layer": 3
+    },
+    {
+     "do": "actor",
+     "id": "queue_worker",
+     "kind": "night_worker",
+     "pos": [
+      82,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "loop": "yawn",
+     "phase": 1.0,
+     "layer": 0
+    },
+    {
+     "do": "actor",
+     "id": "queue_hawker",
+     "kind": "ch2_hawker",
+     "pos": [
+      123,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 5.6,
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "queue_nurse",
+     "kind": "nurse",
+     "pos": [
+      171,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "pose": "squat",
+     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
+     "pose_support": "兩腳踩在廣場地磚上，後面的人把傘撐在她頭上。",
+     "phase": 2.9,
+     "layer": 2
+    },
+    {
+     "do": "reach",
+     "id": "queue_nurse",
+     "hand": "front",
+     "space": "actor",
+     "to": [
+      -13.0,
+      -33.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "reach",
+     "id": "queue_nurse",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      -16.0,
+      -34.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "actor",
+     "id": "queue_umbrella",
+     "kind": "resident",
+     "pos": [
+      205,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 4.2,
+     "layer": 0
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "watcher_black_umbrella",
+     "to": [
+      177.0,
+      226.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "watcher_black_umbrella",
+     "actor": "queue_umbrella",
+     "hand": "front",
+     "point": [
+      177.0,
+      226.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      -24.0,
+      -88.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "actor",
+     "id": "queue_last",
+     "kind": "harbor_lamplighter_demo",
+     "pos": [
+      250,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 3.5,
+     "layer": 1
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "chen_raincoat",
+     "to": [
+      41.0,
+      34.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "chen_raincoat",
+     "actor": "queue_last",
+     "hand": "front",
+     "point": [
+      41.0,
+      34.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      10.0,
+      -64.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      3.0,
+      -62.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 2.2
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.8
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_roof_resolved",
+      "equals": true
+     },
+     {
+      "flag": "ch6_control_call_decided",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_broadcast_settled",
+       "equals": true
+      }
+     },
+     {
+      "flag": "ali_call_relayed",
+      "equals": true
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_broadcast_complete",
+     "value": false
+    },
+    {
+     "kind": "flag",
+     "id": "ch6_broadcast_settled",
+     "value": true
+    }
+   ],
+   "cancel_on_skip": true,
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_broadcast_result_complete_again": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_plaza_speaker",
+     "pos": [
+      400,
+      108
+     ],
+     "zoom": 2.8,
+     "fade": 0.8
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      350,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "layer": 3
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "經過覆核的名單已經念完，收到的人可以在廣場問帳。",
+     "ja": "確認済みの名簿は読み終えました。受け取った方は、広場で帳簿についてお尋ねください。",
+     "en": "The verified list has been read in full. Anyone who received it can ask about their account at the plaza."
+    },
+    {
+     "do": "scene",
+     "id": "ch6_broadcast_board",
+     "pos": [
+      320.0,
+      187.0
+     ],
+     "zoom": 0.87,
+     "fade": 0.4
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "prop",
+     "id": "board",
+     "state": "pages_1"
+    },
+    {
+     "do": "sfx",
+     "id": "switch",
+     "volume": -20.0
+    },
+    {
+     "do": "wait",
+     "time": 0.7
+    },
+    {
+     "do": "prop",
+     "id": "board",
+     "state": "pages_2"
+    },
+    {
+     "do": "sfx",
+     "id": "switch",
+     "volume": -20.0
+    },
+    {
+     "do": "wait",
+     "time": 0.7
+    },
+    {
+     "do": "prop",
+     "id": "board",
+     "state": "pages_3"
+    },
+    {
+     "do": "sfx",
+     "id": "switch",
+     "volume": -20.0
+    },
+    {
+     "do": "wait",
+     "time": 1.4
+    },
+    {
+     "do": "scene",
+     "id": "ch6_plaza_speaker",
+     "pos": [
+      321,
+      238
+     ],
+     "zoom": 0.85,
+     "fade": 0.8,
+     "props": {
+      "watcher_black_umbrella": {
+       "visible": true
+      },
+      "chen_raincoat": {
+       "visible": true
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      350,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "layer": 3
+    },
+    {
+     "do": "actor",
+     "id": "queue_worker",
+     "kind": "night_worker",
+     "pos": [
+      82,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "loop": "yawn",
+     "phase": 1.0,
+     "layer": 0
+    },
+    {
+     "do": "actor",
+     "id": "queue_hawker",
+     "kind": "ch2_hawker",
+     "pos": [
+      123,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 5.6,
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "queue_nurse",
+     "kind": "nurse",
+     "pos": [
+      171,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "pose": "squat",
+     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
+     "pose_support": "兩腳踩在廣場地磚上，後面的人把傘撐在她頭上。",
+     "phase": 2.9,
+     "layer": 2
+    },
+    {
+     "do": "reach",
+     "id": "queue_nurse",
+     "hand": "front",
+     "space": "actor",
+     "to": [
+      -13.0,
+      -33.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "reach",
+     "id": "queue_nurse",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      -16.0,
+      -34.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "actor",
+     "id": "queue_umbrella",
+     "kind": "resident",
+     "pos": [
+      205,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 4.2,
+     "layer": 0
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "watcher_black_umbrella",
+     "to": [
+      177.0,
+      226.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "watcher_black_umbrella",
+     "actor": "queue_umbrella",
+     "hand": "front",
+     "point": [
+      177.0,
+      226.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      -24.0,
+      -88.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "actor",
+     "id": "queue_last",
+     "kind": "harbor_lamplighter_demo",
+     "pos": [
+      250,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 3.5,
+     "layer": 1
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "chen_raincoat",
+     "to": [
+      41.0,
+      34.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "chen_raincoat",
+     "actor": "queue_last",
+     "hand": "front",
+     "point": [
+      41.0,
+      34.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      10.0,
+      -64.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      3.0,
+      -62.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 2.2
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.8
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_broadcast_settled",
+      "equals": true
+     },
+     {
+      "flag": "ch6_broadcast_complete",
+      "equals": true
+     }
+    ]
+   }
+  },
+  "ch6_t_broadcast_result_interrupted_again": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_plaza_speaker",
+     "pos": [
+      400,
+      108
+     ],
+     "zoom": 2.8,
+     "fade": 0.8
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      350,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "layer": 3
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "後兩頁沒有播出去。我晚一點重排時段，先把剛才能聽到的那段留下來。",
+     "ja": "最後の二ページは放送されませんでした。あとで枠を組み直します。まずは、さっき届いた部分を残しておきます。",
+     "en": "The last two pages didn't go out. I'll reschedule a slot later. For now I'm keeping the part that could be heard."
+    },
+    {
+     "do": "scene",
+     "id": "ch6_broadcast_board",
+     "pos": [
+      320.0,
+      187.0
+     ],
+     "zoom": 0.87,
+     "fade": 0.4
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "prop",
+     "id": "board",
+     "state": "pages_1"
+    },
+    {
+     "do": "sfx",
+     "id": "switch",
+     "volume": -20.0
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "以下是同意公開的名字。每筆記錄後面都有復原費，也有誰替他付。",
+     "ja": "公開に同意した方の名前を読み上げます。どの記録にも、復元の費用と、それを誰が払ったかが続きます。",
+     "en": "These are the names of those who agreed to be made public. After each entry comes the restoration fee, and who paid it for them."
+    },
+    {
+     "do": "sfx",
+     "id": "ch2_radio_static",
+     "volume": -6.0
+    },
+    {
+     "do": "wait",
+     "time": 1.6
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "播出中斷，待續",
+     "ja": "放送中断・続きあり",
+     "en": "Broadcast interrupted, to be continued"
+    },
+    {
+     "do": "scene",
+     "id": "ch6_plaza_speaker",
+     "pos": [
+      321,
+      238
+     ],
+     "zoom": 0.85,
+     "fade": 0.8,
+     "props": {
+      "watcher_black_umbrella": {
+       "visible": true
+      },
+      "chen_raincoat": {
+       "visible": true
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      350,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "layer": 3
+    },
+    {
+     "do": "actor",
+     "id": "queue_worker",
+     "kind": "night_worker",
+     "pos": [
+      82,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "loop": "yawn",
+     "phase": 1.0,
+     "layer": 0
+    },
+    {
+     "do": "actor",
+     "id": "queue_hawker",
+     "kind": "ch2_hawker",
+     "pos": [
+      123,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 5.6,
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "queue_nurse",
+     "kind": "nurse",
+     "pos": [
+      171,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "pose": "squat",
+     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
+     "pose_support": "兩腳踩在廣場地磚上，後面的人把傘撐在她頭上。",
+     "phase": 2.9,
+     "layer": 2
+    },
+    {
+     "do": "reach",
+     "id": "queue_nurse",
+     "hand": "front",
+     "space": "actor",
+     "to": [
+      -13.0,
+      -33.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "reach",
+     "id": "queue_nurse",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      -16.0,
+      -34.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "actor",
+     "id": "queue_umbrella",
+     "kind": "resident",
+     "pos": [
+      205,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 4.2,
+     "layer": 0
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "watcher_black_umbrella",
+     "to": [
+      177.0,
+      226.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "watcher_black_umbrella",
+     "actor": "queue_umbrella",
+     "hand": "front",
+     "point": [
+      177.0,
+      226.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      -24.0,
+      -88.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "actor",
+     "id": "queue_last",
+     "kind": "harbor_lamplighter_demo",
+     "pos": [
+      250,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 3.5,
+     "layer": 1
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "chen_raincoat",
+     "to": [
+      41.0,
+      34.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "chen_raincoat",
+     "actor": "queue_last",
+     "hand": "front",
+     "point": [
+      41.0,
+      34.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      10.0,
+      -64.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      3.0,
+      -62.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 2.2
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.8
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_broadcast_settled",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_broadcast_complete",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch6_t_broadcast_result_undecided": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "回到控制台，確認是否轉接來電。",
+     "ja": "制御盤に戻り、着信を転送するか決める。",
+     "en": "Return to the control panel and decide whether to forward the call."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_roof_resolved",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_control_call_decided",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch6_t_board_complete": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_broadcast_board",
+     "pos": [
+      320.0,
+      187.0
+     ],
+     "zoom": 0.87,
+     "fade": 0.4,
+     "props": {
+      "board": {
+       "state": "pages_3"
+      }
+     }
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "三頁名單都播出去了。",
+     "ja": "名簿は三ページとも放送された。",
+     "en": "All three pages of the list went out."
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_broadcast_settled",
+      "equals": true
+     },
+     {
+      "flag": "ch6_broadcast_complete",
+      "equals": true
+     }
+    ]
+   }
+  },
+  "ch6_t_board_interrupted": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_broadcast_board",
+     "pos": [
+      320.0,
+      187.0
+     ],
+     "zoom": 0.87,
+     "fade": 0.4,
+     "props": {
+      "board": {
+       "state": "pages_1"
+      }
+     }
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "播出中斷，待續",
+     "ja": "放送中断・続きあり",
+     "en": "Broadcast interrupted, to be continued"
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "牌子上只有播出去的第一頁。",
+     "ja": "ボードには、放送された一ページ目だけが出ている。",
+     "en": "The board shows only the first page, the one that went out."
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_broadcast_settled",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_broadcast_complete",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch6_t_board_waiting": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_broadcast_board",
+     "pos": [
+      320.0,
+      187.0
+     ],
+     "zoom": 0.87,
+     "fade": 0.4
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "廣播牌還在待播，三頁都空著。",
+     "ja": "放送ボードはまだ待機中。三ページとも空のまま。",
+     "en": "The board is still waiting to go on air. All three pages are blank."
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "not": {
+     "flag": "ch6_broadcast_settled",
+     "equals": true
+    }
+   }
+  },
+  "ch6_t_sheet_complete": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_public_sheet",
+     "pos": [
+      320.0,
+      187.0
+     ],
+     "zoom": 0.87,
+     "fade": 0.4,
+     "props": {
+      "sheet": {
+       "state": "pages_3"
+      }
+     }
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "camera",
+     "pos": [
+      190.0,
+      120.0
+     ],
+     "zoom": 1.7,
+     "time": 1.0,
+     "wait": true
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "第一格是姓名，本人同意才念。",
+     "ja": "一つ目の欄は名前。本人が同意したときだけ読む。",
+     "en": "The first box is the name. It is read only if that person agrees."
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "第二格是復原費。",
+     "ja": "二つ目の欄は復元の費用。",
+     "en": "The second box is the restoration fee."
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "第三格是誰替他付。",
+     "ja": "三つ目の欄は、それを払った人。",
+     "en": "The third box is who paid it for them."
+    },
+    {
+     "do": "camera",
+     "pos": [
+      190.0,
+      162.0
+     ],
+     "zoom": 1.7,
+     "time": 0.8,
+     "wait": true
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "空著的格子，本人還沒同意公開。",
+     "ja": "空いている欄は、本人がまだ公開に同意していない。",
+     "en": "An empty box means that person has not agreed to make it public."
+    },
+    {
+     "do": "camera",
+     "pos": [
+      384.0,
+      150.0
+     ],
+     "zoom": 1.25,
+     "time": 1.2,
+     "wait": true
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "旁邊釘著播出去的三頁。",
+     "ja": "横に、放送された三ページが留めてある。",
+     "en": "The three pages that went out are pinned beside it."
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_broadcast_settled",
+      "equals": true
+     },
+     {
+      "flag": "ch6_broadcast_complete",
+      "equals": true
+     }
+    ]
+   }
+  },
+  "ch6_t_sheet_interrupted": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_public_sheet",
+     "pos": [
+      320.0,
+      187.0
+     ],
+     "zoom": 0.87,
+     "fade": 0.4,
+     "props": {
+      "sheet": {
+       "state": "pages_1"
+      }
+     }
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "camera",
+     "pos": [
+      190.0,
+      120.0
+     ],
+     "zoom": 1.7,
+     "time": 1.0,
+     "wait": true
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "第一格是姓名，本人同意才念。",
+     "ja": "一つ目の欄は名前。本人が同意したときだけ読む。",
+     "en": "The first box is the name. It is read only if that person agrees."
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "第二格是復原費。",
+     "ja": "二つ目の欄は復元の費用。",
+     "en": "The second box is the restoration fee."
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "第三格是誰替他付。",
+     "ja": "三つ目の欄は、それを払った人。",
+     "en": "The third box is who paid it for them."
+    },
+    {
+     "do": "camera",
+     "pos": [
+      190.0,
+      162.0
+     ],
+     "zoom": 1.7,
+     "time": 0.8,
+     "wait": true
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "空著的格子，本人還沒同意公開。",
+     "ja": "空いている欄は、本人がまだ公開に同意していない。",
+     "en": "An empty box means that person has not agreed to make it public."
+    },
+    {
+     "do": "camera",
+     "pos": [
+      384.0,
+      150.0
+     ],
+     "zoom": 1.25,
+     "time": 1.2,
+     "wait": true
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "旁邊只釘著播出去的第一頁。",
+     "ja": "横には、放送された一ページ目だけが留めてある。",
+     "en": "Only the first page, the one that went out, is pinned beside it."
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_broadcast_settled",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_broadcast_complete",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch6_t_sheet_waiting": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_public_sheet",
+     "pos": [
+      320.0,
+      187.0
+     ],
+     "zoom": 0.87,
+     "fade": 0.4
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "camera",
+     "pos": [
+      190.0,
+      120.0
+     ],
+     "zoom": 1.7,
+     "time": 1.0,
+     "wait": true
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "第一格是姓名，本人同意才念。",
+     "ja": "一つ目の欄は名前。本人が同意したときだけ読む。",
+     "en": "The first box is the name. It is read only if that person agrees."
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "第二格是復原費。",
+     "ja": "二つ目の欄は復元の費用。",
+     "en": "The second box is the restoration fee."
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "第三格是誰替他付。",
+     "ja": "三つ目の欄は、それを払った人。",
+     "en": "The third box is who paid it for them."
+    },
+    {
+     "do": "camera",
+     "pos": [
+      190.0,
+      162.0
+     ],
+     "zoom": 1.7,
+     "time": 0.8,
+     "wait": true
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "空著的格子，本人還沒同意公開。",
+     "ja": "空いている欄は、本人がまだ公開に同意していない。",
+     "en": "An empty box means that person has not agreed to make it public."
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "not": {
+     "flag": "ch6_broadcast_settled",
+     "equals": true
+    }
+   }
+  },
+  "ch6_t_broadcast_result_queue": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_plaza_speaker",
+     "pos": [
+      165,
+      237
+     ],
+     "zoom": 2.0,
+     "fade": 0.6,
+     "props": {
+      "watcher_black_umbrella": {
+       "visible": true
+      },
+      "chen_raincoat": {
+       "visible": true
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      126.0,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "layer": 3,
+     "pose": "squat",
+     "pose_reason": "和蹲著的人平視說話",
+     "pose_support": "雙腳踩在廣場地面"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "space": "actor",
+     "to": [
+      13.0,
+      -33.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      16.0,
+      -34.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "actor",
+     "id": "queue_worker",
+     "kind": "night_worker",
+     "pos": [
+      82,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "loop": "yawn",
+     "phase": 1.0,
+     "layer": 0
+    },
+    {
+     "do": "actor",
+     "id": "queue_hawker",
+     "kind": "ch2_hawker",
+     "pos": [
+      123,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 5.6,
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "queue_nurse",
+     "kind": "nurse",
+     "pos": [
+      171,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "pose": "squat",
+     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
+     "pose_support": "兩腳踩在廣場地磚上，後面的人把傘撐在她頭上。",
+     "phase": 2.9,
+     "layer": 2,
+     "speaker": "queue_woman"
+    },
+    {
+     "do": "reach",
+     "id": "queue_nurse",
+     "hand": "front",
+     "space": "actor",
+     "to": [
+      -13.0,
+      -33.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "reach",
+     "id": "queue_nurse",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      -16.0,
+      -34.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "actor",
+     "id": "queue_umbrella",
+     "kind": "resident",
+     "pos": [
+      205,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 4.2,
+     "layer": 0
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "watcher_black_umbrella",
+     "to": [
+      177.0,
+      226.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "watcher_black_umbrella",
+     "actor": "queue_umbrella",
+     "hand": "front",
+     "point": [
+      177.0,
+      226.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      -24.0,
+      -88.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "actor",
+     "id": "queue_last",
+     "kind": "harbor_lamplighter_demo",
+     "pos": [
+      250,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 3.5,
+     "layer": 1
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "chen_raincoat",
+     "to": [
+      41.0,
+      34.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "chen_raincoat",
+     "actor": "queue_last",
+     "hand": "front",
+     "point": [
+      41.0,
+      34.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      10.0,
+      -64.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      3.0,
+      -62.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "妳還要排下去嗎？剛才廣播念了復原的費用。",
+     "ja": "まだ並ぶの？ さっきの放送で、復元の費用を読み上げてたよ。",
+     "en": "You're still going to wait in line? The broadcast just read out what restoration costs."
+    },
+    {
+     "do": "gesture",
+     "id": "queue_nurse",
+     "name": "chin_up"
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "say",
+     "speaker": "queue_woman",
+     "text": "我知道。我還是要。",
+     "ja": "わかってます。それでも受けたいんです。",
+     "en": "I know. I still want it."
+    },
+    {
+     "do": "wait",
+     "time": 1.8
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.8
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "flag": "ch6_broadcast_settled",
+    "equals": true
+   }
+  },
   "ch6_dispatch_plaza_intercom": {
    "mode": "dispatch",
    "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_broadcast_settled",
+        "equals": true
+       },
+       {
+        "flag": "ch6_broadcast_complete",
+        "equals": true
+       }
+      ]
+     },
+     "target": "ch6_t_broadcast_result_complete_again"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_broadcast_settled",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch6_broadcast_complete",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_broadcast_result_interrupted_again"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_roof_resolved",
+          "equals": true
+         },
+         {
+          "flag": "ch6_control_call_decided",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_broadcast_settled",
+           "equals": true
+          }
+         },
+         {
+          "not": {
+           "flag": "ali_call_relayed",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_broadcast_complete",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch6_broadcast_settled",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_broadcast_result_complete"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_roof_resolved",
+          "equals": true
+         },
+         {
+          "flag": "ch6_control_call_decided",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_broadcast_settled",
+           "equals": true
+          }
+         },
+         {
+          "flag": "ali_call_relayed",
+          "equals": true
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_broadcast_settled",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_broadcast_result_interrupted"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_roof_resolved",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch6_control_call_decided",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_broadcast_result_undecided"
+    },
     {
      "when": {
       "flag": "ch6_su_approach_confirmed",
@@ -3708,6 +6098,98 @@
       ]
      },
      "target": "ch6_t_ali_porch_choice"
+    }
+   ]
+  },
+  "ch6_dispatch_plaza_board": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_broadcast_settled",
+        "equals": true
+       },
+       {
+        "flag": "ch6_broadcast_complete",
+        "equals": true
+       }
+      ]
+     },
+     "target": "ch6_t_board_complete"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_broadcast_settled",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch6_broadcast_complete",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_board_interrupted"
+    },
+    {
+     "when": {
+      "not": {
+       "flag": "ch6_broadcast_settled",
+       "equals": true
+      }
+     },
+     "target": "ch6_t_board_waiting"
+    }
+   ]
+  },
+  "ch6_dispatch_plaza_sheet": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_broadcast_settled",
+        "equals": true
+       },
+       {
+        "flag": "ch6_broadcast_complete",
+        "equals": true
+       }
+      ]
+     },
+     "target": "ch6_t_sheet_complete"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_broadcast_settled",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch6_broadcast_complete",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_sheet_interrupted"
+    },
+    {
+     "when": {
+      "not": {
+       "flag": "ch6_broadcast_settled",
+       "equals": true
+      }
+     },
+     "target": "ch6_t_sheet_waiting"
     }
    ]
   }

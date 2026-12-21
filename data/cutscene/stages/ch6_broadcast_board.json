@@ -1,0 +1,42 @@
+{
+ "camera": {
+  "pos": [
+   320.0,
+   187.0
+  ],
+  "zoom": 0.87
+ },
+ "floor": 330.0,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#04050c",
+   "bottom": "#04050c",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "id": "board",
+   "path": "res://art/environment/scene_props/ch6_broadcast/ch6_broadcast__board_0.png",
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "scale": 0.5,
+   "source_width": 1280,
+   "filter": "linear",
+   "lighting": "baked",
+   "states": {
+    "pages_1": {
+     "path": "res://art/environment/scene_props/ch6_broadcast/ch6_broadcast__board_1.png"
+    },
+    "pages_2": {
+     "path": "res://art/environment/scene_props/ch6_broadcast/ch6_broadcast__board_2.png"
+    },
+    "pages_3": {
+     "path": "res://art/environment/scene_props/ch6_broadcast/ch6_broadcast__board_3.png"
+    }
+   }
+  }
+ ]
+}
