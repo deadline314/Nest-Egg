@@ -2714,6 +2714,1481 @@
     "pawnshop_front__casing_bucket.png": "1f9f65a5b5e0ffea3d7eb424c35973b05f018f830a6a0a98ea15585f6557ae02",
     "pawnshop_front__casing_bucket_n.png": "d94d1ebf53f8ae95f84d474113e0c00c7d4319a610583356f9e894145b40bf62"
    }
+  },
+  "anchor_phone_booth__phone_booth": {
+   "texture": "art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png",
+   "source_sha256": "d85791b56a451f42baa056324623862b6b7f4eab2bf0e29ba994a44139f5cc1e",
+   "source_commit": "954810244",
+   "steps": [
+    {
+     "name": "door_plate",
+     "polys": [
+      [
+       [
+        86,
+        95
+       ],
+       [
+        105,
+        95
+       ],
+       [
+        105,
+        101
+       ],
+       [
+        86,
+        101
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "228d2886b563d43c06dd65e6e4eef8121c15e9b9e44aac95a366422f30131271"
+     }
+    },
+    {
+     "name": "door_plate_lines",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       30,
+       38,
+       46
+      ],
+      "width": 1.1,
+      "strength": 0.75,
+      "wave": 0.1,
+      "lines": [
+       [
+        87.5,
+        97.3,
+        104.5,
+        97.3
+       ],
+       [
+        90,
+        100.4,
+        101.5,
+        100.4
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "95d11fa2ff0ceafe7577c467561024e3df9bacf4c04e8a25d7ea932a49c51a7b"
+     }
+    }
+   ],
+   "result_sha256": {
+    "anchor_phone_booth__phone_booth.png": "b7fe0052d053d3f46ee505c24ecae588abc360ca2cc630f3b14979366637ee09",
+    "anchor_phone_booth__phone_booth_n.png": "fcd07b30d91f839e49175eaa849cf229c468b59f62b59635b0306290edbb42ba"
+   }
+  },
+  "anchor_phone_booth__phone_booth_warm": {
+   "texture": "art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_warm.png",
+   "source_sha256": "d868a9a9095f8e7dd33bc9ce224fe607965e6ccbe2db564e92c3dbefe2422177",
+   "source_commit": "954810244",
+   "steps": [
+    {
+     "name": "door_plate",
+     "polys": [
+      [
+       [
+        86,
+        95
+       ],
+       [
+        105,
+        95
+       ],
+       [
+        105,
+        101
+       ],
+       [
+        86,
+        101
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "5a3adfd0ccd7da35f3e5719ad9f5671c0a732e7238ec92dba8748ef8dde048d2"
+     }
+    },
+    {
+     "name": "door_plate_lines",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       30,
+       38,
+       46
+      ],
+      "width": 1.1,
+      "strength": 0.75,
+      "wave": 0.1,
+      "lines": [
+       [
+        87.5,
+        97.3,
+        104.5,
+        97.3
+       ],
+       [
+        90,
+        100.4,
+        101.5,
+        100.4
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "b3d1743eb60a92b102963af8ad7f521e0558424629b38611a94afdd54ba300da"
+     }
+    }
+   ],
+   "normal_of": "anchor_phone_booth__phone_booth",
+   "result_sha256": {
+    "anchor_phone_booth__phone_booth_warm.png": "9dd285c79c4ec14dfcefe141496dfaf9df091e11a86c5342e0510707bec92ba1",
+    "anchor_phone_booth__phone_booth_warm_n.png": "fcd07b30d91f839e49175eaa849cf229c468b59f62b59635b0306290edbb42ba"
+   }
+  },
+  "revival_lounge__menu_board": {
+   "texture": "art/environment/scene_props/revival_lounge/revival_lounge__menu_board.png",
+   "source_sha256": "fda00d1efd202f23ac94d8d5177168b1917a5037ea597b5dd348df02054bbe34",
+   "source_commit": "954810244",
+   "steps": [
+    {
+     "name": "items",
+     "polys": [
+      [
+       [
+        28,
+        92
+       ],
+       [
+        81,
+        92
+       ],
+       [
+        81,
+        201
+       ],
+       [
+        28,
+        201
+       ]
+      ]
+     ],
+     "scribble": {
+      "line": 60,
+      "least": 3,
+      "light": true,
+      "gap": 3,
+      "ink": 20
+     },
+     "record": {
+      "words": 7,
+      "pixels_sha256": "94f47279cc7a590501c6bdcb37a0b86660852c2b42535783923ec9d8bcb8fb08"
+     }
+    },
+    {
+     "name": "prices",
+     "polys": [
+      [
+       [
+        118,
+        92
+       ],
+       [
+        138,
+        92
+       ],
+       [
+        138,
+        201
+       ],
+       [
+        118,
+        201
+       ]
+      ]
+     ],
+     "scribble": {
+      "line": 60,
+      "least": 3,
+      "light": true,
+      "gap": 3,
+      "ink": 20
+     },
+     "record": {
+      "words": 7,
+      "pixels_sha256": "362228440f12bbfb1384db4126c495e5abaedd2e0d6aa7f46a8a03fae2f2233e"
+     }
+    }
+   ],
+   "result_sha256": {
+    "revival_lounge__menu_board.png": "053dbb96506994bdd1c5d7e3242cb82249f0a127662301cc5c3f8cd8b2bed2f6",
+    "revival_lounge__menu_board_n.png": "47739bedb6ba4160f8a1efaf12ab8f1efae6d2015db1d6672716165b48ee8de9"
+   }
+  },
+  "revival_lounge__meal_cart": {
+   "texture": "art/environment/scene_props/revival_lounge/revival_lounge__meal_cart.png",
+   "source_sha256": "83d36b67886973c6206bc420cfe7fde7bbc74e785f454c37c5e0fbb3b1e011e9",
+   "source_commit": "954810244",
+   "steps": [
+    {
+     "name": "paper",
+     "polys": [
+      [
+       [
+        126,
+        161
+       ],
+       [
+        137,
+        163
+       ],
+       [
+        131,
+        194
+       ],
+       [
+        120,
+        194
+       ]
+      ],
+      [
+       [
+        147,
+        164
+       ],
+       [
+        158,
+        165
+       ],
+       [
+        154,
+        195
+       ],
+       [
+        143,
+        195
+       ]
+      ]
+     ],
+     "scribble": {
+      "line": 60,
+      "least": 9999,
+      "ink": 8,
+      "edge": 5,
+      "reach": 9,
+      "flat": true
+     },
+     "record": {
+      "words": 0,
+      "pixels_sha256": "2acf02315a2b15b0927aa7c34265299cd17e0c391846e9b41b3693464e668a94"
+     }
+    },
+    {
+     "name": "title",
+     "polys": [
+      [
+       [
+        128,
+        154
+       ],
+       [
+        143,
+        155
+       ],
+       [
+        142,
+        160
+       ],
+       [
+        127,
+        159
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "539b9e3ec67d56136fac212881756cfc6f22e3b5940c106bfd6f2b2a5a3e362b"
+     }
+    },
+    {
+     "name": "paper_lines",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       74,
+       68,
+       80
+      ],
+      "width": 1.1,
+      "strength": 0.75,
+      "wave": 0.3,
+      "lines": [
+       [
+        129.5,
+        157,
+        141,
+        158.6
+       ],
+       [
+        128.6,
+        164.5,
+        125.6,
+        176
+       ],
+       [
+        124.6,
+        180,
+        121.8,
+        191
+       ],
+       [
+        133.6,
+        165,
+        130.4,
+        178
+       ],
+       [
+        129.4,
+        182,
+        127.2,
+        192
+       ],
+       [
+        152,
+        167,
+        148.6,
+        180
+       ],
+       [
+        147.8,
+        184,
+        145.8,
+        193
+       ],
+       [
+        156.6,
+        166.5,
+        153.4,
+        179
+       ],
+       [
+        152.4,
+        183,
+        150.4,
+        192
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "d58c448ad07e964cc7cf05c869af3b8c07233b61be74ea56ad718362799260b4"
+     }
+    }
+   ],
+   "result_sha256": {
+    "revival_lounge__meal_cart.png": "bba5c2eb19d1fd85ad7af8eede7dee54ab020514304a440770f875fe2214c345",
+    "revival_lounge__meal_cart_n.png": "48aec7069f0942368bb871e854ff5d6af63114f3a0ee94a685557f9ebdac80ee"
+   }
+  },
+  "guest_book_room__guest_book_table": {
+   "texture": "art/environment/scene_props/guest_book_room/guest_book_room__guest_book_table.png",
+   "source_sha256": "822144c763c43c4476e78a9790e5886cbb801eb3d8585fa74fb442ec27eff62d",
+   "source_commit": "954810244",
+   "steps": [
+    {
+     "name": "left_page",
+     "polys": [
+      [
+       [
+        216,
+        12
+       ],
+       [
+        262,
+        4
+       ],
+       [
+        277,
+        9
+       ],
+       [
+        273,
+        26
+       ],
+       [
+        262,
+        25
+       ],
+       [
+        240,
+        23
+       ],
+       [
+        237,
+        21
+       ],
+       [
+        222,
+        20
+       ]
+      ],
+      [
+       [
+        193,
+        51
+       ],
+       [
+        200,
+        41
+       ],
+       [
+        235,
+        39
+       ],
+       [
+        234,
+        44
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "557110662f3ab44fb95809d5c69cac741360b2c5700ee51a3c01d8fd0ecac236"
+     }
+    },
+    {
+     "name": "right_page",
+     "polys": [
+      [
+       [
+        296,
+        11
+       ],
+       [
+        330,
+        11
+       ],
+       [
+        365,
+        13
+       ],
+       [
+        372,
+        55
+       ],
+       [
+        350,
+        51
+       ],
+       [
+        320,
+        43
+       ],
+       [
+        291,
+        38
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "185474bce1ba847da249370812ca41742408d156d29b819493a3556fea3a63de"
+     }
+    },
+    {
+     "name": "page_lines",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       140,
+       124,
+       120
+      ],
+      "width": 1.0,
+      "strength": 0.6,
+      "wave": 0.35,
+      "lines": [
+       [
+        220,
+        12.5,
+        268,
+        7.5
+       ],
+       [
+        222,
+        17.5,
+        262,
+        14.5
+       ],
+       [
+        242,
+        20.5,
+        270,
+        19.5
+       ],
+       [
+        199,
+        45,
+        232,
+        42
+       ],
+       [
+        196,
+        49,
+        226,
+        46
+       ],
+       [
+        299,
+        13.3,
+        352,
+        18.6
+       ],
+       [
+        298,
+        17.2,
+        358,
+        23.2
+       ],
+       [
+        297,
+        21.1,
+        346,
+        26.0
+       ],
+       [
+        296,
+        25.0,
+        360,
+        31.4
+       ],
+       [
+        295,
+        28.9,
+        355,
+        34.9
+       ],
+       [
+        294,
+        32.8,
+        340,
+        37.4
+       ],
+       [
+        322,
+        39.6,
+        366,
+        44.0
+       ],
+       [
+        326,
+        44.0,
+        368,
+        48.2
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "ecef5664da844a9b745b53fd7bbf8eb84cd1acc2cf9da7b5fb76734a37d1e008"
+     }
+    }
+   ],
+   "result_sha256": {
+    "guest_book_room__guest_book_table.png": "b1f7b44e2281147f643e5dae33333fa72fe2aa6a9b7de91cc46a2c57f308842a",
+    "guest_book_room__guest_book_table_n.png": "179db36427d0e0ac2f9a74fbaf602d7bb8eb79d5e4b0e672bbf488429cce0f3e"
+   }
+  },
+  "revival_lounge__bar_counter": {
+   "texture": "art/environment/scene_props/revival_lounge/revival_lounge__bar_counter.png",
+   "source_sha256": "49fa2cfeb10343d0740eee86e6c96168ba48194b8300184d5ac6ed63683a7233",
+   "source_commit": "954810244",
+   "steps": [
+    {
+     "name": "side_board",
+     "polys": [
+      [
+       [
+        711,
+        164
+       ],
+       [
+        732,
+        164
+       ],
+       [
+        732,
+        201
+       ],
+       [
+        711,
+        201
+       ]
+      ]
+     ],
+     "scribble": {
+      "line": 60,
+      "least": 9999,
+      "light": true,
+      "ink": 9,
+      "edge": 5,
+      "flat": true
+     },
+     "record": {
+      "words": 0,
+      "pixels_sha256": "2985c8485e853c7628479bd41e504f16a54868522dff274bf43405758cea1997"
+     }
+    },
+    {
+     "name": "board_lines",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       96,
+       96,
+       98
+      ],
+      "width": 1.0,
+      "strength": 0.7,
+      "wave": 0.3,
+      "lines": [
+       [
+        711,
+        166,
+        727,
+        166
+       ],
+       [
+        712,
+        173,
+        724,
+        173
+       ],
+       [
+        711,
+        180,
+        729,
+        180
+       ],
+       [
+        713,
+        187,
+        723,
+        187
+       ],
+       [
+        712,
+        194,
+        727,
+        194
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "2a67e138a22697249153bfa4ec727c5948c350a6159f6191a53ab18940324964"
+     }
+    }
+   ],
+   "result_sha256": {
+    "revival_lounge__bar_counter.png": "5d207ca8b27ad610de21935994052969e2a70aae9f76220f22345a49d4c92e48",
+    "revival_lounge__bar_counter_n.png": "3ebae3e6c6ca4c86de01c809ca599a09fd3f81f50bdde19fa313338b5b2eac73"
+   }
+  },
+  "radio_workbench__radio_open_bench": {
+   "texture": "art/environment/scene_props/radio_workbench/radio_workbench__radio_open_bench.png",
+   "source_sha256": "e08bbff564830d239eddb0893a3467c873f864342d52c1fa4625ee8aed724946",
+   "source_commit": "954810244",
+   "steps": [
+    {
+     "name": "dial",
+     "polys": [
+      [
+       [
+        131,
+        116
+       ],
+       [
+        129,
+        109
+       ],
+       [
+        132,
+        108
+       ],
+       [
+        135,
+        109
+       ],
+       [
+        133,
+        116
+       ]
+      ],
+      [
+       [
+        134,
+        131
+       ],
+       [
+        134,
+        135
+       ],
+       [
+        132,
+        135
+       ],
+       [
+        130,
+        135
+       ],
+       [
+        130,
+        131
+       ]
+      ],
+      [
+       [
+        127,
+        129
+       ],
+       [
+        124,
+        133
+       ],
+       [
+        123,
+        131
+       ],
+       [
+        122,
+        130
+       ],
+       [
+        125,
+        128
+       ]
+      ],
+      [
+       [
+        135,
+        113
+       ],
+       [
+        136,
+        109
+       ],
+       [
+        139,
+        110
+       ],
+       [
+        141,
+        112
+       ],
+       [
+        138,
+        115
+       ]
+      ],
+      [
+       [
+        139,
+        116
+       ],
+       [
+        142,
+        113
+       ],
+       [
+        144,
+        115
+       ],
+       [
+        145,
+        117
+       ],
+       [
+        140,
+        119
+       ]
+      ],
+      [
+       [
+        141,
+        120
+       ],
+       [
+        145,
+        119
+       ],
+       [
+        145,
+        122
+       ],
+       [
+        145,
+        124
+       ],
+       [
+        141,
+        123
+       ]
+      ],
+      [
+       [
+        140,
+        125
+       ],
+       [
+        145,
+        126
+       ],
+       [
+        144,
+        128
+       ],
+       [
+        142,
+        130
+       ],
+       [
+        139,
+        127
+       ]
+      ],
+      [
+       [
+        138,
+        128
+       ],
+       [
+        141,
+        132
+       ],
+       [
+        139,
+        133
+       ],
+       [
+        136,
+        134
+       ],
+       [
+        135,
+        130
+       ]
+      ],
+      [
+       [
+        125,
+        127
+       ],
+       [
+        122,
+        130
+       ],
+       [
+        120,
+        128
+       ],
+       [
+        119,
+        126
+       ],
+       [
+        124,
+        125
+       ]
+      ],
+      [
+       [
+        123,
+        123
+       ],
+       [
+        119,
+        124
+       ],
+       [
+        119,
+        122
+       ],
+       [
+        119,
+        119
+       ],
+       [
+        123,
+        120
+       ]
+      ],
+      [
+       [
+        124,
+        119
+       ],
+       [
+        119,
+        117
+       ],
+       [
+        120,
+        115
+       ],
+       [
+        122,
+        113
+       ],
+       [
+        125,
+        116
+       ]
+      ],
+      [
+       [
+        126,
+        115
+       ],
+       [
+        123,
+        112
+       ],
+       [
+        125,
+        110
+       ],
+       [
+        128,
+        109
+       ],
+       [
+        129,
+        113
+       ]
+      ]
+     ],
+     "smooth": true,
+     "glow": true,
+     "record": {
+      "pixels_sha256": "2e96d862d18e8693c9720cbbda6e33e069584b913f4e4857809b066aa9008bea"
+     }
+    },
+    {
+     "name": "dial_ticks",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       112,
+       62,
+       30
+      ],
+      "width": 1.1,
+      "strength": 0.85,
+      "wave": 0,
+      "lines": [
+       [
+        132.0,
+        111.4,
+        132.0,
+        108.5
+       ],
+       [
+        137.5,
+        112.17,
+        138.6,
+        110.27
+       ],
+       [
+        141.53,
+        116.2,
+        143.43,
+        115.1
+       ],
+       [
+        142.3,
+        121.7,
+        145.2,
+        121.7
+       ],
+       [
+        141.53,
+        127.2,
+        143.43,
+        128.3
+       ],
+       [
+        137.5,
+        131.23,
+        138.6,
+        133.13
+       ],
+       [
+        132.0,
+        132.0,
+        132.0,
+        134.9
+       ],
+       [
+        122.47,
+        127.2,
+        120.57,
+        128.3
+       ],
+       [
+        121.7,
+        121.7,
+        118.8,
+        121.7
+       ],
+       [
+        122.47,
+        116.2,
+        120.57,
+        115.1
+       ],
+       [
+        126.5,
+        112.17,
+        125.4,
+        110.27
+       ]
+      ]
+     },
+     "glow": true,
+     "record": {
+      "pixels_sha256": "d9e031a51dc7ac2aa70a42407eab133f85c070cf8fd992df60cb460c8a54ea97"
+     }
+    }
+   ],
+   "result_sha256": {
+    "radio_workbench__radio_open_bench.png": "ebbd0bd23447d26b95d19c1cff5014fdf1f11a1a04ce2299bc45ac63084f0d4d",
+    "radio_workbench__radio_open_bench_glow.png": "c7cb49ef8046e8df2f4b7feaf9a0860c5bae8980d9b56fa598e2becda8cfc78f",
+    "radio_workbench__radio_open_bench_n.png": "3d28103fe2e0c641c5ee87b7232bcf87535cb6033e8e9eff92f117babe90ab3c"
+   }
+  },
+  "radio_workbench__cassette_deck": {
+   "texture": "art/environment/scene_props/radio_workbench/radio_workbench__cassette_deck.png",
+   "source_sha256": "bde370ec43ed0211c017399203dd041ee537a5c490626abb76fa5e2a807768ea",
+   "source_commit": "954810244",
+   "steps": [
+    {
+     "name": "meter",
+     "polys": [
+      [
+       [
+        217,
+        143
+       ],
+       [
+        222,
+        143
+       ],
+       [
+        222,
+        147
+       ],
+       [
+        217,
+        147
+       ]
+      ],
+      [
+       [
+        221,
+        142
+       ],
+       [
+        226,
+        142
+       ],
+       [
+        226,
+        146
+       ],
+       [
+        221,
+        146
+       ]
+      ],
+      [
+       [
+        224,
+        140
+       ],
+       [
+        231,
+        140
+       ],
+       [
+        231,
+        144
+       ],
+       [
+        224,
+        144
+       ]
+      ],
+      [
+       [
+        230,
+        140
+       ],
+       [
+        238,
+        140
+       ],
+       [
+        238,
+        143
+       ],
+       [
+        230,
+        143
+       ]
+      ],
+      [
+       [
+        238,
+        141
+       ],
+       [
+        242,
+        141
+       ],
+       [
+        242,
+        146
+       ],
+       [
+        238,
+        146
+       ]
+      ],
+      [
+       [
+        239,
+        146
+       ],
+       [
+        243,
+        146
+       ],
+       [
+        243,
+        150
+       ],
+       [
+        239,
+        150
+       ]
+      ],
+      [
+       [
+        231,
+        137
+       ],
+       [
+        235,
+        137
+       ],
+       [
+        235,
+        140
+       ],
+       [
+        231,
+        140
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "2d8a7d59a9d1ed0fad145100e0d5d7dd4554d36844356590c321cca75b1ffe0b"
+     }
+    },
+    {
+     "name": "meter_ticks",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       40,
+       66,
+       70
+      ],
+      "width": 1.0,
+      "strength": 0.8,
+      "wave": 0,
+      "lines": [
+       [
+        238.83,
+        146.66,
+        240.56,
+        145.41
+       ],
+       [
+        234.91,
+        143.74,
+        235.87,
+        141.92
+       ],
+       [
+        230.0,
+        142.7,
+        230.0,
+        140.67
+       ],
+       [
+        225.09,
+        143.74,
+        224.13,
+        141.92
+       ],
+       [
+        221.17,
+        146.66,
+        219.44,
+        145.41
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "0ec7c4395807d546a390401ab2c6541fab1715ed5558f4fe4e4886311767b8a3"
+     }
+    }
+   ],
+   "result_sha256": {
+    "radio_workbench__cassette_deck.png": "11d5c5aa5df28d5927023e6fcd221640ad892e08191fa5983e830d715e949737",
+    "radio_workbench__cassette_deck_n.png": "1ee43bb86dbdf26a33463775462bf29f9edd0c2385783ab9ad748458aeee27aa"
+   }
+  },
+  "basement_door__storage_rack": {
+   "texture": "art/environment/scene_props/basement_door/basement_door__storage_rack.png",
+   "source_sha256": "38a5b8b5ab7d7ddc50c05335e433d984f7daa797469ee189e56d4bccf32be9fd",
+   "source_commit": "954810244",
+   "steps": [
+    {
+     "name": "box_stamps",
+     "polys": [
+      [
+       [
+        136,
+        38
+       ],
+       [
+        144,
+        38
+       ],
+       [
+        144,
+        45
+       ],
+       [
+        136,
+        45
+       ]
+      ],
+      [
+       [
+        171,
+        69
+       ],
+       [
+        182,
+        69
+       ],
+       [
+        182,
+        79
+       ],
+       [
+        171,
+        79
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "7e04f626269511ff5bf6f4452ec11dfec72da0c185683253c606da3439306f11"
+     }
+    },
+    {
+     "name": "box_stamp_red",
+     "polys": [
+      [
+       [
+        187,
+        138
+       ],
+       [
+        196,
+        138
+       ],
+       [
+        196,
+        149
+       ],
+       [
+        187,
+        149
+       ]
+      ]
+     ],
+     "copy_from": [
+      -12,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "5dc4042f285d765e4875c52bbdc6f3394e8a9ef1f5cee65be22910882a2acb0c"
+     }
+    },
+    {
+     "name": "box_lines",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       88,
+       70,
+       56
+      ],
+      "width": 1,
+      "strength": 0.7,
+      "wave": 0.1,
+      "lines": [
+       [
+        137.5,
+        40.5,
+        142.5,
+        40.5
+       ],
+       [
+        137.5,
+        43,
+        141,
+        43
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "89d3f7fdab04f20ac7efdeae7380d46a51472f40a2d738840adba4de3fe40b5c"
+     }
+    },
+    {
+     "name": "box_lines_dark",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       52,
+       42,
+       38
+      ],
+      "width": 1.2,
+      "strength": 0.75,
+      "wave": 0.1,
+      "lines": [
+       [
+        173,
+        71.5,
+        180.5,
+        71.5
+       ],
+       [
+        173,
+        74.3,
+        179,
+        74.3
+       ],
+       [
+        173,
+        77,
+        180,
+        77
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "a3f5fd692958d7e27e1cdc891368ce29089e1804f911ca4edb745526ad01b967"
+     }
+    },
+    {
+     "name": "box_lines_red",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       96,
+       56,
+       48
+      ],
+      "width": 1.1,
+      "strength": 0.6,
+      "wave": 0.1,
+      "lines": [
+       [
+        189,
+        142,
+        195,
+        142
+       ],
+       [
+        189,
+        145.2,
+        193.5,
+        145.2
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "f4ac1d3b33751b41f4fa1464af7478997f9226a80d6df4e29d56332c3f3856a1"
+     }
+    }
+   ],
+   "result_sha256": {
+    "basement_door__storage_rack.png": "76912a6d8f27893592c69c4853519002580b7dae084b07b717c31364eb31305f",
+    "basement_door__storage_rack_n.png": "e2791b694770cea6d00dac427fd739ee9ccfab0d93b91feecebaaa3ed7f44497"
+   }
+  },
+  "pawnshop_bathroom__shaving_shelf": {
+   "texture": "art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__shaving_shelf.png",
+   "source_sha256": "1e441182c2abc405e7c7e955e57665a9f00d5468d8eaa5f1dc2e521a007ad3a8",
+   "source_commit": "954810244",
+   "steps": [
+    {
+     "name": "tin",
+     "polys": [
+      [
+       [
+        256,
+        151
+       ],
+       [
+        296,
+        151
+       ],
+       [
+        296,
+        164
+       ],
+       [
+        256,
+        164
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "36be8bbc683abca6df1ea41624e8c3a3120665934b33b5027de6579fd4a582b5"
+     }
+    }
+   ],
+   "result_sha256": {
+    "pawnshop_bathroom__shaving_shelf.png": "cfe5028054051555cd2f1dcf9bdd1f7aa0e006d1ee7c8c171ffc605717f9e197",
+    "pawnshop_bathroom__shaving_shelf_n.png": "0eabaac2d1667060aef38ae7713be784fac691abeff11e76492d0570e9cfd220"
+   }
   }
  }
 }

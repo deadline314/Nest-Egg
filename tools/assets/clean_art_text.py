@@ -8,7 +8,7 @@ steps 依序做：polys 是貼圖座標，加上 seed、prompt（模型重畫）
 copy_from（平整的面，從同一張圖搬）、
 smooth（素面上的小字，用周圍的顏色補平）、scribble（紙上的字換成不成字的筆劃）、strokes（清乾淨的紙上照原來的行補淡線）或 neon（霓虹字改幾劃）；做完把遮罩、模型輸出與結果的雜湊寫回 record。
 --preview 只把結果放進資料夾，不寫貼圖；--step 做到那一步為止（一次看一張）。
-法線照原本的產生方式（配方的 profile，沒寫是 pillow）重算，只換掉有變的像素；遮罩壓到自發光就停下來。
+法線照原本的產生方式（配方的 profile，沒寫是 pillow）重算，只換掉有變的像素；normal_of 是和另一張共用法線；遮罩壓到自發光就停下來。
 """
 from __future__ import annotations
 
@@ -290,10 +290,14 @@ def main() -> int:
             picture, shine = neon([picture, shine], step)
         elif "strokes" in step:
             picture = strokes(picture, step)
+            if step.get("glow"):  # 會發光的面板：自發光圖上也有同樣的字，照樣處理
+                shine = strokes(shine, dict(step))
         elif "scribble" in step:
             picture = scribble(picture, step)
         elif step.get("smooth"):
             picture = smooth(picture, step)
+            if step.get("glow"):
+                shine = smooth(shine, dict(step))
         else:
             picture = edit(picture, step, entry["scale"], f"{args.id}_{step['name']}", work)
         if step["name"] == args.step:
@@ -305,7 +309,9 @@ def main() -> int:
     if shine is not glow_before:
         made[glow] = shine
     normal = texture.with_name(texture.stem + "_n.png")
-    if normal.exists():  # 從原本那張算起，重跑幾次結果都一樣
+    if "normal_of" in entry:  # 換燈色的第二張沿用第一張的法線：先清第一張
+        made[normal] = rgba(texture.with_name(f"{entry['normal_of']}_n.png").read_bytes())
+    elif normal.exists():  # 從原本那張算起，重跑幾次結果都一樣
         made[normal] = rebuilt_normal(before, picture, rgba(committed(entry, normal)), args.id, entry.get("profile", "pillow"))
     folder = args.preview or texture.parent
     folder.mkdir(parents=True, exist_ok=True)
