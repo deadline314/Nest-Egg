@@ -34,5 +34,6 @@ neon_colors = PackedColorArray(0.40,1.0,0.80,1)
 neon_energy = 0.5
 character_floor = 0.55
 enemy_fill_scale = 1.5
+creature_floor = 0.75
 rim_color = Color(0.45,1.0,0.8,1)
 rim_energy = 0.35

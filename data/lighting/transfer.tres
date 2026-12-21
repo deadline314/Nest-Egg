@@ -33,5 +33,6 @@ lamp_style = SubResource("LampStyle_1")
 neon_colors = PackedColorArray(0.8,1.0,0.9,1)
 neon_energy = 0.4
 character_floor = 0.3
+creature_floor = 0.55
 rim_color = Color(0.9,1.0,0.95,1)
 rim_energy = 0.35
