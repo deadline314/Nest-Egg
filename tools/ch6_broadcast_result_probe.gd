@@ -110,7 +110,7 @@ func _refuse_result_save(store: RunSaveStore, scene: StringName) -> bool:
 func _look(name: String) -> void:
 	if DisplayServer.get_name() == "headless":
 		return
-	_level.player.global_position = Vector2(985, 320)
+	_level.player.global_position = Vector2(930, 320)
 	await get_tree().create_timer(4.5, true, false, true).timeout
 	var image := preload("res://tools/viewport_capture.gd").image(get_viewport())
 	_check(image.save_png(_out_dir.path_join("plaza-%s-%s.png" % [_outcome, name])) == OK, "captured the board: " + name)

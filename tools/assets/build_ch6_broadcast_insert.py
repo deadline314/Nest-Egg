@@ -6,7 +6,8 @@ its owner has not agreed to make public. A page that did not go on air is never 
 
 Outputs
 - close-ups (1280x720): the board with 0-3 pages lit; the pinned sheet with the column guide and the aired pages
-- level overlays for the existing plaza screen: the dark panes, page 1, pages 2-3 (harbor_plaza scene pack)
+- level overlays (harbor_plaza scene pack): dark panes, page 1 and pages 2-3 for the plaza screen; the column guide and the
+  same pages for the wooden notice board. They cover the made-up writing in the two existing textures.
 
 Usage: python tools/assets/build_ch6_broadcast_insert.py
 """
@@ -186,6 +187,35 @@ def public_sheet(aired: int) -> Image.Image:
     return insert_paper.lamp(image, center=(420, -80), color=(226, 232, 238), ambient=(96, 100, 128), floor=165)
 
 
+# 木製公告欄的板面（harbor_plaza__notice_board_plaza.png 262×336 裡的位置）；原本貼的紙整面換成公共稿
+NOTICE_PANEL = (26, 47, 240, 200)
+NOTICE_SCALE = 2
+
+
+def notice_overlays() -> dict[str, Image.Image]:
+    """疊在現有木製公告欄上：整面板子與欄位對照、第一頁、第二三頁（同一個範圍，各自透明）。"""
+    size = tuple((NOTICE_PANEL[i + 2] - NOTICE_PANEL[i]) * NOTICE_SCALE for i in (0, 1))
+    felt = Image.new("RGB", size, (47, 62, 54))
+    ImageDraw.Draw(felt).rectangle((0, 0, size[0], 20), fill=(28, 42, 44))   # 屋簷的影子
+    base = Image.composite(felt, Image.new("RGB", size, (0, 0, 0)), insert_paper.paper_grain(68).resize(size)).convert("RGBA")
+
+    def pin(image: Image.Image, sheet: Image.Image, at: tuple[int, int], angle: float) -> None:
+        turned = sheet.convert("RGBA").rotate(angle, expand=True, resample=Image.BICUBIC)
+        shade = Image.new("RGBA", turned.size, (12, 18, 18, 255))
+        image.paste(shade, (at[0] + 3, at[1] + 4), turned)
+        image.paste(turned, at, turned)
+        cx = at[0] + turned.width // 2
+        ImageDraw.Draw(image).ellipse((cx - 5, at[1] + 3, cx + 5, at[1] + 13), fill=(150, 44, 40, 255))
+
+    guide = _guide().resize((190, 186), Image.LANCZOS)
+    pin(base, guide, (10, 50), 1.0)
+    out = {"notice_sheet": base, "notice_page_1": Image.new("RGBA", size), "notice_pages_2_3": Image.new("RGBA", size)}
+    for page, (name, at, angle) in enumerate((("notice_page_1", (208, 34), -1.5), ("notice_pages_2_3", (316, 44), 1.2),
+                                              ("notice_pages_2_3", (262, 164), -0.8))):
+        pin(out[name], _page_sheet(page, (204, 260)).resize((98, 124), Image.LANCZOS), at, angle)
+    return out
+
+
 def level_overlays() -> dict[str, Image.Image]:
     """疊在現有廣場大螢幕上的面板：熄著的三格、第一頁、第二三頁（大小照原圖的面板）。"""
     left, top, right, bottom = SCREEN_PANEL
@@ -216,6 +246,9 @@ def main() -> int:
         board(lit).save(OUT / f"ch6_broadcast__board_{lit}.png")
     for aired in (0, 1, 3):
         public_sheet(aired).save(OUT / f"ch6_broadcast__sheet_{aired}.png")
+    for name, image in notice_overlays().items():
+        image.save(PACK / f"harbor_plaza__{name}.png")
+        Image.new("RGB", image.size, (128, 128, 255)).save(PACK / f"harbor_plaza__{name}_n.png")
     for name, image in level_overlays().items():
         image.save(PACK / f"harbor_plaza__{name}.png")
         Image.new("RGB", image.size, (128, 128, 255)).save(PACK / f"harbor_plaza__{name}_n.png")   # 平的玻璃面
