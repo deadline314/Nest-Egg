@@ -2480,7 +2480,32 @@ func _test_midground_and_haze() -> void:
 			if floor_y != INF and mist.layout.cell(column, int(floor_y / mist.layout.tile_size) - 1) == LevelBuilder.SOLID:
 				in_rock += 1
 	check(in_rock == 0, "ground mist never lies inside solid ground (%d spots)" % in_rock)
-	mist.free()
+	# 鏡頭左緣剛過格線、兩邊地面高度不同時，會剩下不到 0.1 像素寬的色帶，引擎切不出三角形。
+	# 霧層要略過這一條；沒略過時輸出會多一行「Invalid polygon data」，測試腳本把它算成失敗。
+	var view := SubViewport.new()
+	view.size = Vector2i(640, 360)
+	runner.add_child(view)
+	view.add_child(mist)
+	var tile := float(mist.layout.tile_size)
+	var sliver_found := false
+	for row in range(2, mist.layout.height - 2):
+		var from_y := row * tile
+		for column in range(1, mist.layout.width):
+			var floor_before := mist._floor_at((column - 0.5) * tile, from_y)
+			if floor_before == INF or is_equal_approx(floor_before, mist._floor_at((column + 0.5) * tile, from_y)):
+				continue
+			view.canvas_transform = Transform2D(0.0, Vector2(-(column * tile - 0.001), -(from_y + FogLayer.FLOOR_SEARCH_ABOVE - view.size.y * 0.5)))
+			var left := (view.canvas_transform.affine_inverse() * Vector2.ZERO).x
+			sliver_found = Geometry2D.triangulate_polygon(PackedVector2Array([Vector2(left, floor_before - FogLayer.BAND_HEIGHT),
+					Vector2(column * tile, floor_before - FogLayer.BAND_HEIGHT), Vector2(column * tile, floor_before), Vector2(left, floor_before)])).is_empty()
+			if sliver_found:
+				break
+		if sliver_found:
+			break
+	check(sliver_found, "the test camera leaves a ground mist band too thin for the engine to triangulate")
+	mist.queue_redraw()
+	await frames(3)
+	view.queue_free()
 	var checked := 0
 	for level_data: LevelData in ResourceCatalog.load_dir("res://data/levels", LevelData, "EnvironmentSuite"):
 		var spec: Variant = level_data.load_layout_value("midground")

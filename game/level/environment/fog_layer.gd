@@ -5,6 +5,8 @@ extends Node2D
 ## 霧團是邊緣淡出的柔光，不是實心圓。
 
 const BAND_HEIGHT := 70.0
+## 色帶窄於這個寬度就不畫：鏡頭邊緣剛過格線時會留下不到 0.1 像素的一條，引擎切不出三角形而報錯。
+const MIN_BAND_WIDTH := 1.0
 const BLOBS := 7
 ## 光源染色的影響距離與染色程度、光源清單的更新間隔（秒）。
 const TINT_RANGE := 240.0
@@ -73,7 +75,7 @@ func _draw() -> void:
 		var floor_here := _floor_at(minf(x, right), from_y) if x < right else INF
 		if x >= right or not is_equal_approx(floor_here, run_floor):
 			var run_end := minf(x, right)
-			if run_floor != INF and run_end > run_start:
+			if run_floor != INF and run_end - run_start >= MIN_BAND_WIDTH:
 				draw_polygon(PackedVector2Array([Vector2(run_start, run_floor - BAND_HEIGHT), Vector2(run_end, run_floor - BAND_HEIGHT),
 						Vector2(run_end, run_floor), Vector2(run_start, run_floor)]), PackedColorArray([clear, clear, solid, solid]))
 			run_start = run_end
