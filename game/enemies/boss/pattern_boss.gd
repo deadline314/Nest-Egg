@@ -759,8 +759,8 @@ func _slam_tick() -> void:
 		fsm.transition(&"recover")
 
 
-## 對判定區裡的玩家受擊框造成一次傷害；回傳 hit、blocked（被盾或完美格擋擋下）或 whiff。
-func _strike_player(center: Vector2, size: Vector2, amount: int, source: StringName, knock: float) -> StringName:
+## 對判定區裡的玩家受擊框造成一次傷害（unblockable＝電流這類擋不住的）；回傳 hit、blocked（被盾或完美格擋擋下）或 whiff。
+func _strike_player(center: Vector2, size: Vector2, amount: int, source: StringName, knock: float, unblockable := false) -> StringName:
 	_slam_query.size = size
 	_slam_params.shape = _slam_query
 	_slam_params.transform = Transform2D(0.0, center)
@@ -775,6 +775,7 @@ func _strike_player(center: Vector2, size: Vector2, amount: int, source: StringN
 		var info := DamageInfo.create(maxi(1, amount), Combat.Team.ENEMY, source, Vector2((side if side != 0.0 else float(facing)) * knock, -60.0))
 		info.origin = _center()
 		info.attacker = weakref(self)
+		info.bypass_guard = unblockable
 		match box.receive(info):
 			Hurtbox.Result.DAMAGED:
 				return &"hit"
@@ -1356,7 +1357,7 @@ func _draw_leash_mark(edge: Vector2, side: float) -> void:
 func _draw_lunge_path(t: float) -> void:
 	var from := Vector2(0, -2)
 	var to := Vector2(_lunge_end_x - global_position.x, -2)
-	var color := Color(LightKit.glow(Palette.DANGER, 1.2 + 1.2 * t), 0.25 + 0.5 * t)
+	var color := Color(LightKit.glow(Palette.DANGER, 1.0 + 0.4 * t), 0.25 + 0.45 * t)
 	draw_line(from, from.lerp(to, minf(1.0, t * 1.6)), color, 2.0)
 	if _lunge_hits_leash or _lunge_crashes:
 		var front := to + Vector2(facing * _param("front", data.body_size.x * 0.5), 0) if _lunge_crashes else to

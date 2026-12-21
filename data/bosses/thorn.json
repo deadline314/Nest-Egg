@@ -8,9 +8,34 @@
     "yanked": "thorn.kneel",
     "crash": "thorn.kneel",
     "whiff": "thorn.shove_miss",
-    "flinch": "thorn.flinch"
+    "flinch": "thorn.flinch",
+    "hop_ready": "thorn.hop_ready",
+    "shock": "thorn.shock"
   },
+  "custom_kinds": [
+    "storm"
+  ],
   "moves": {
+    "storm": {
+      "kind": "storm",
+      "telegraph": 0.6,
+      "recover": 1.0,
+      "weight": 1.0,
+      "repeat": true,
+      "pose_windup": "thorn.clamp",
+      "pose_act": "thorn.call",
+      "params": {
+        "rings": 3,
+        "spacing": 40,
+        "radius": 20,
+        "ring_gap": 0.4,
+        "fuse": 1.2,
+        "damage": 2,
+        "shock_share": 0.1,
+        "shock_stagger": 2.2,
+        "source": "thorn_bolt"
+      }
+    },
     "shove": {
       "kind": "lunge",
       "telegraph": 0.8,
@@ -38,6 +63,7 @@
     {
       "until": 0.0,
       "moves": [
+        "storm",
         "shove"
       ],
       "speed": 1.0
@@ -47,12 +73,15 @@
     "close_range": 40,
     "far_range": 200,
     "close": [
+      "storm",
       "shove"
     ],
     "mid": [
+      "storm",
       "shove"
     ],
     "far": [
+      "storm",
       "shove"
     ]
   },
@@ -79,6 +108,21 @@
     "walk": 46,
     "run": 92,
     "run_from": 144,
-    "reach": 110
+    "reach": 110,
+    "storm_tiles": [
+      12,
+      47
+    ],
+    "storm_first": 10,
+    "storm_every": 14,
+    "storm_stand_left": 26,
+    "storm_stand_right": 22,
+    "coil_prop": "broadcast_roof__magnet_coil",
+    "lamp_prop": "broadcast_roof__flood_mast",
+    "terminals": [
+      [2, 60],
+      [40.8, 60]
+    ],
+    "clamp_health": 9
   }
 }

@@ -28,6 +28,8 @@ var flip := false
 
 var _glow_sprite: Sprite2D
 var _light: PointLight2D
+## 供電倍率：別的東西搶電時調低（NE-560：線圈召雷時，屋頂的探照燈慢慢暗到四成）；1＝平常。燈光與發光層一起變。
+var supply := 1.0
 var _time := 0.0
 var _steam_timer := 0.0
 var _steam_spread := 2.0
@@ -325,9 +327,9 @@ func _process(delta: float) -> void:
 			_steam_timer = STEAM_INTERVAL * randf_range(0.7, 1.4)
 			Fx.steam(steam_world_position(Vector2(randf_range(-_steam_spread, _steam_spread), 0.0)))
 	var gate := LightKit.power_gate(LightKit.lamp_power, _power_threshold) * LightKit.emissive_scale if data.light_radius > 0.0 else 1.0
-	var flick := 1.0
+	var flick := supply
 	if data.flicker > 0.0:
-		flick = 1.0 - data.flicker * (0.5 + 0.5 * sin(_time * 29.0) * sin(_time * 6.7))
+		flick *= 1.0 - data.flicker * (0.5 + 0.5 * sin(_time * 29.0) * sin(_time * 6.7))
 	if _light != null:
 		_light.enabled = gate > 0.0
 		_light.energy = data.light_energy * flick * gate

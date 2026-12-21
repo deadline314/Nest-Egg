@@ -9,7 +9,7 @@ const PISTOL := "res://data/projectiles/pistol_shot.tres"
 const TILE := 16.0
 
 var _boss: PatternBoss
-var _track: PackedStringArray = ["frame,beat,state,x,vx,floor,knee_front,knee_back,player_x,player_y,player_hp,screen_x,screen_y"]
+var _track: PackedStringArray = ["frame,beat,state,x,vx,floor,knee_front,knee_back,player_x,player_y,player_hp,screen_x,screen_y,cpu_ms,gpu_ms"]
 var _beat := "start"
 var _hop_left := 0.0
 
@@ -36,8 +36,23 @@ func run() -> void:
 	if level.hud != null and level.hud.quest_guidance != null:
 		level.hud.quest_guidance.visible = false
 	await wait(TITLE_CARD_TIME)
+	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 	get_tree().physics_frame.connect(_record)
 
+	await _play()
+	get_tree().physics_frame.disconnect(_record)
+	_release()
+	for action: StringName in [&"aim_right", &"aim_left", &"aim_down", &"aim_up"]:
+		Input.action_release(action)
+	var file := FileAccess.open(out_dir.path_join("track.csv"), FileAccess.WRITE)
+	file.store_string("\n".join(_track))
+	file.close()
+	Story.auto_skip = false
+	await finish()
+
+
+## 要演的一輪；另一段短片換掉這一支。
+func _play() -> void:
 	_beat = "enter"
 	await _go(21.0)
 	await _hold(1.6)
@@ -76,29 +91,21 @@ func run() -> void:
 	_beat = "home"
 	await _pass_to(21.0)
 	await _hold(6.0)
-	get_tree().physics_frame.disconnect(_record)
-	_release()
-	for action: StringName in [&"aim_right", &"aim_left", &"aim_down", &"aim_up"]:
-		Input.action_release(action)
-	var file := FileAccess.open(out_dir.path_join("track.csv"), FileAccess.WRITE)
-	file.store_string("\n".join(_track))
-	file.close()
-	Story.auto_skip = false
-	await finish()
 
 
 func _record() -> void:
 	if not is_instance_valid(_boss):
 		return
-	var aim := (_boss.hurtbox.center() - player.muzzle_position()).normalized()
+	var aim := (_aim_at() - player.muzzle_position()).normalized()
 	for pair: Array in [[&"aim_right", aim.x], [&"aim_left", -aim.x], [&"aim_down", aim.y], [&"aim_up", -aim.y]]:
 		if float(pair[1]) > 0.01:
 			Input.action_press(pair[0], float(pair[1]))
 		else:
 			Input.action_release(pair[0])
 	var screen := _boss.get_global_transform_with_canvas().origin
-	_track.append("%d,%s,%s,%.2f,%.2f,%d,%.3f,%.3f,%.2f,%.1f,%d,%.0f,%.0f" % [Engine.get_process_frames(), _beat, "flinch" if float(_boss.get("_flinch_left")) > 0.0 else String(_boss.fsm.current),
-			_boss.global_position.x, _boss.velocity.x, int(_boss.is_on_floor()), _knee("front"), _knee("back"), player.global_position.x, player.global_position.y, player.health.current, screen.x, screen.y])
+	_track.append("%d,%s,%s,%.2f,%.2f,%d,%.3f,%.3f,%.2f,%.1f,%d,%.0f,%.0f,%.2f,%.2f" % [Engine.get_process_frames(), _beat, "flinch" if float(_boss.get("_flinch_left")) > 0.0 else String(_boss.fsm.current),
+			_boss.global_position.x, _boss.velocity.x, int(_boss.is_on_floor()), _knee("front"), _knee("back"), player.global_position.x, player.global_position.y, player.health.current, screen.x, screen.y,
+			(Performance.get_monitor(Performance.TIME_PROCESS) + Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)) * 1000.0, RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid())])
 
 
 func _knee(side: String) -> float:
@@ -159,13 +166,18 @@ func _blocked(side: float) -> bool:
 	return not player.get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
 
 
+## 準星對著哪裡。
+func _aim_at() -> Vector2:
+	return _boss.hurtbox.center()
+
+
 ## 傷害 1、衝擊力 9 的一發：看反應用，不會把他打倒。
 func _shoot() -> void:
 	var origin := player.global_position + Vector2(0, -28)
 	var shot := (load(PISTOL) as ProjectileSpec).duplicate() as ProjectileSpec
 	shot.damage = 1
 	shot.knockback = 800.0
-	ProjectilePool.spawn(shot, origin, (_boss.hurtbox.center() + Vector2(0, -6) - origin).normalized(), Combat.Team.PLAYER)
+	ProjectilePool.spawn(shot, origin, (_aim_at() + Vector2(0, -6) - origin).normalized(), Combat.Team.PLAYER)
 
 
 func _until(state: StringName, seconds: float) -> void:

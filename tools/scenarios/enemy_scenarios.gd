@@ -94,6 +94,7 @@ const SCENARIOS := {
 	"yong_moves": "res://tools/scenarios/yong_moves_scenario.gd",
 	"yong_fight": "res://tools/scenarios/yong_fight_scenario.gd",
 	"thorn_fight": "res://tools/scenarios/thorn_fight_scenario.gd",
+	"thorn_storm": "res://tools/scenarios/thorn_storm_scenario.gd",
 	"ch2_market_enemies": "res://tools/scenarios/ch2_market_enemies_scenario.gd",
 	"throwables": "res://tools/scenarios/throwables_scenario.gd",
 	"throwables_ch1": "res://tools/scenarios/throwables_ch1_scenario.gd",

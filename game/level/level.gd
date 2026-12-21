@@ -454,6 +454,11 @@ func _build_entry() -> void:
 		_begin_death_reactions.call_deferred()
 
 
+## 讓天氣打一次閃電（頭目戰的主雷用）；間隔與亮度上限照天氣的規則，太近就回傳 false、什麼都不做。
+func strike_lightning(kind := LightningBolt.Kind.NEAR) -> bool:
+	return _lighting != null and _lighting.strike(kind)
+
+
 func _process(delta: float) -> void:
 	if _initialization_complete and not _finished and is_instance_valid(player) and not player.is_dead():
 		GameState.run_time += delta

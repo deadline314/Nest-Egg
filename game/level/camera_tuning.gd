@@ -26,6 +26,8 @@ const FIELDS := {
 	"above_watch_range": [140.0, 0.0, 400.0],
 	"above_max_lift": [32.0, 0.0, 120.0],
 	"above_margin": [20.0, 0.0, 80.0],
+	"below_watch_range": [120.0, 0.0, 400.0],
+	"below_margin": [14.0, 0.0, 80.0],
 	"fall_look_speed": [4.0, 0.1, 30.0],
 	"smoothing_speed": [7.0, 0.5, 60.0],
 	"retreat_look_max": [0.0, 0.0, 48.0],
@@ -66,6 +68,9 @@ var rear_margin: float
 var above_watch_range: float
 var above_max_lift: float
 var above_margin: float
+## 主角站在比頭目高 below_watch_range 以內的地方時，頭目腳下的地面加 below_margin 要留在畫面裡（上限同 down_look_max；0＝關閉）。
+var below_watch_range: float
+var below_margin: float
 ## 震動與後座的幅度是在這個倍率下調的；倍率改了以後換算，讓畫面上的晃動幅度不變。
 var shake_reference_zoom: float
 ## 往下看（NE-256：拉近後腳下只看得到約 3 格，落差的落點在畫面外）：
