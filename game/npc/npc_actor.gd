@@ -563,7 +563,7 @@ func _shows_object_marker() -> bool:
 func _draw() -> void:
 	var marks := _marks_visible()
 	if data.kind == NpcData.Kind.OBJECT:
-		if marks and _shows_object_marker():
+		if marks and not _talking and _shows_object_marker():
 			_draw_object_marker()
 		return
 	# 還沒說過話：頭上有個對話泡泡。沒有任何外觀時畫一個站著的記號。

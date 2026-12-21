@@ -34,13 +34,6 @@ func build_chunks(bounds: Rect2) -> void:
 		x += CHUNK_WIDTH
 
 
-## 內容變了：重畫每一塊。
-func redraw_chunks() -> void:
-	for child in get_children():
-		if child is _Chunk:
-			child.queue_redraw()
-
-
 ## 子類別覆寫：只繪製落在 rect 內的內容（座標為本節點的區域座標）。
 @abstract func _draw_chunk(canvas: CanvasItem, rect: Rect2) -> void
 

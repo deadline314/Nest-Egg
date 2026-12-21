@@ -8,9 +8,13 @@ from portal_translations import LOCKS
 
 # 回當舖的門要等劇本 6.08 接過沈望的來電才開（旗標由 tools/story/ch6_shen_call.py 寫）。
 # 門鎖著的時候可能是廣播站的事還沒完，也可能是電話還沒接，所以提示只說外面的事還沒做完，要做什麼看任務目標。
+ARRIVE = "ch6_t_home_arrive"
 HOME_GATE = "ch6_shen_call_answered"
 HOME_LOCK = "外面的事還沒做完。"
 LOCKS[HOME_LOCK] = ("There's still something to do out here.", "外の用事がまだ残っている。")
+# 街道和後巷的當舖門：人就站在屋外，說「外面的事」不順，所以另寫一句。
+STREET_LOCK = "事情還沒辦完，先不回當舖。"
+LOCKS[STREET_LOCK] = ("There's still something left to do. The pawnshop can wait.", "まだ用が残っている。質屋に戻るのは後だ。")
 PORTALS = (
     ("⌂", "plaza_pawnshop", "ch6_pawnshop", "pawnshop_plaza", "hidden", HOME_GATE, HOME_LOCK,
      ("回當舖", "Go back to the pawnshop", "質屋に戻る")),
@@ -45,7 +49,7 @@ CARED = "ch6_bath_care_done"
 OBJECTS = (
     ("㊀", "old_k_shop", "老 K", "pawnshop", 64, 19, ("和老 K 說話", "Talk to Old K", "老Kと話す")),
     ("㊁", "old_k_after", "老 K", "pawnshop", 65, 19, ("和老 K 說話", "Talk to Old K", "老Kと話す")),
-    ("㊂", "bath_call", "浴室門邊", "pawnshop", 105, 19, ("等老 K 叫妳", "Wait for Old K to call", "老Kに呼ばれるのを待つ")),
+    ("㊂", "bath_call", "浴室門邊", "pawnshop", 105, 19, ("等老 K 出聲", "Wait for Old K to call", "老Kに呼ばれるのを待つ")),
     ("㊃", "bath_stool", "浴室的凳子", "pawnshop_bath", 10, 19, ("把凳子移到扶手下", "Move the stool under the rail", "腰掛けを手すりの下に移す")),
     ("㊄", "bath_rack", "掛著乾衣與浴巾的架子", "pawnshop_bath", 16, 19,
      ("把乾衣和浴巾移到扶手旁", "Move the dry clothes and towel beside the rail", "着替えとタオルを手すりのそばに移す")),
@@ -68,7 +72,7 @@ BACK_DOOR = 23    # 後門：和第五章的當舖同一欄
 
 def night_door(arrival):
     """第五章的當舖門後來的樣子（build_ch1.write_portal 的 later）：arrival 是夜裡這一間的哪一扇門。"""
-    return dict(flag=NIGHT_FROM, to="res://data/levels/ch6_pawnshop.tres", target=arrival, requires=HOME_GATE, locked=HOME_LOCK)
+    return dict(flag=NIGHT_FROM, to="res://data/levels/ch6_pawnshop.tres", target=arrival, requires=HOME_GATE, locked=STREET_LOCK)
 
 
 SHOP_THEME = ("concrete", ["shopfront", "brick_block"], "brick", 0.0, "sky_storm",

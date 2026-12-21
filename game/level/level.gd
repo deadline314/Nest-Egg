@@ -947,10 +947,10 @@ func _spawn_props() -> void:
 			node.modulate = Midground.hand_tint_for(prop, area_main, key_color)
 		taken.append(rect)
 		if str(entry.get("support", "ground")) == "ground":
-			var move := PropReaction.move_of(str(entry.get("react", "")))
-			_prop_grounding.add_prop(prop, rect, bool(placed["flip"]), move.get("flag", &""), false)
-			if not move.is_empty():
-				_prop_grounding.add_prop(prop, Rect2(rect.position + (move["offset"] as Vector2), rect.size), bool(placed["flip"]), move["flag"], true)
+			if PropReaction.move_of(str(entry.get("react", ""))).is_empty():
+				_prop_grounding.add_prop(prop, rect, bool(placed["flip"]))
+			else:
+				node.add_child(PropGrounding.Carried.new(prop, bool(placed["flip"])))
 		# 依劇情旗標換樣子的擺設（NE-240）：地圖的道具項目寫 "react": "<反應 id>"。
 		if entry.has("react"):
 			PropReaction.attach(node, str(entry["react"]), prop.size, bool(placed["flip"]))

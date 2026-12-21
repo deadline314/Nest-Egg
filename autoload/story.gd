@@ -464,6 +464,9 @@ func validate() -> PackedStringArray:
 		var lines: Array = scene.get("lines", [])
 		var limit := _line_limit(mode, scene)
 		problems.append_array(StoryReactions.validate_variants(scene_id, scene, limit, _speakers))
+		# 進到某個地方只記一件事、沒有人說話的場景：要寫明 results，漏寫台詞的照樣報錯。
+		if lines.is_empty() and mode == String(MODE_BUBBLES) and not StoryOutcomes.operations(scene).is_empty():
+			continue
 		if lines.is_empty():
 			problems.append("場景 %s 沒有任何台詞" % scene_id)
 		elif lines.size() > limit:

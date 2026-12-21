@@ -204,7 +204,9 @@ func _region_map() -> void:
 				symbol = SYMBOLS[kind]
 				color = COLORS[kind]
 		var portal := marker.get("resource") as PortalData
-		var destination := _destination_name(marker) if portal != null else ""
+		if portal != null:
+			portal = portal.current(flags)  # 後來改通別處的門（PortalData.later）照現在通往的地方標
+		var destination := _destination_name(portal)
 		var can_open_map := false
 		if portal != null:
 			if not QuestMapIndex.portal_is_open(portal, flags):
@@ -327,8 +329,7 @@ static func _solid(layout: LevelLayout, x: int, y: int) -> bool:
 	return terrain == "#" or terrain == "="
 
 
-func _destination_name(marker: Dictionary) -> String:
-	var portal := marker.get("resource") as PortalData
+func _destination_name(portal: PortalData) -> String:
 	if portal == null or not maps.areas.has(portal.target_level):
 		return ""
 	return (maps.areas[portal.target_level]["data"] as LevelData).display_name_for(language)

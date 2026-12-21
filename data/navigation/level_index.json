@@ -393,7 +393,7 @@
 			"height": 24.0,
 			"id": "ch5_back_alley",
 			"layout_path": "res://data/levels/ch5_back_alley_map.json",
-			"sha256": "c0169c4ce408476def45a479493f1b570fb5ba2f95437ad040d5a4935e387cc9",
+			"sha256": "828137fa91308368fe5468d2c49965554f51187e254cbc41b5a8f36218bf9089",
 			"tile_size": 16.0
 		},
 		{
@@ -429,7 +429,7 @@
 			"height": 24.0,
 			"id": "ch5_harbor_street",
 			"layout_path": "res://data/levels/ch5_harbor_street_map.json",
-			"sha256": "d510243abb0baa0a6fd09d97b81accba08dec039948b7e9088957a15fc6b0ab9",
+			"sha256": "ccc9eb49426644f814638862cbdd21619925c572ce115ba8b7a3f40beb9246e8",
 			"tile_size": 16.0
 		},
 		{
@@ -510,7 +510,7 @@
 			"height": 24.0,
 			"id": "ch6_pawnshop",
 			"layout_path": "res://data/levels/ch6_pawnshop_map.json",
-			"sha256": "97b91f58c94330dfa0477379a8a81e3e9e108f83ae0f854eaf4a249343aec346",
+			"sha256": "d9eed51eb3132b63193e904c84d05e0bf0c2a0a061f8a9c5c2fc777ccea36a75",
 			"tile_size": 16.0
 		},
 		{

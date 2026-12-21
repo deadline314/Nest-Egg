@@ -78,32 +78,16 @@
   "ch6_broadcast_complete": false,
   "ch6_broadcast_settled": false,
   "ch6_shen_call_answered": false,
+  "ch6_home_visited": false,
   "ch6_bath_asked": false,
   "ch6_bath_stool_set": false,
   "ch6_bath_clothes_set": false,
   "ch6_bath_resting": false,
-  "ch6_home_visited": false,
   "ch6_bath_ready": false,
   "ch6_bath_waiting": false
  },
  "transactions": {},
  "derived_flags": {
-  "ch6_home_visited": {
-   "any": [
-    {
-     "flag": "ch6_bath_asked",
-     "equals": true
-    },
-    {
-     "flag": "ch6_bath_stool_set",
-     "equals": true
-    },
-    {
-     "flag": "ch6_bath_clothes_set",
-     "equals": true
-    }
-   ]
-  },
   "ch6_bath_ready": {
    "all": [
     {
@@ -470,7 +454,7 @@
   {
    "id": "ch6_bath_care",
    "kind": "main",
-   "title": "浴室的板凳",
+   "title": "浴室的凳子",
    "background": "老 K 說浴室那張凳子會滑，他想自己來。",
    "reward": "老 K 換好乾衣服，先回店裡了。",
    "complete_flag": "ch6_bath_care_done",
@@ -5552,11 +5536,11 @@
       {
        "id": "leave",
        "text": "先掛上。",
-       "explanation": "電話會繼續響，可以再回來接。",
+       "explanation": "電話會繼續響。",
        "ja": "いったん切る。",
        "en": "Hang up for now.",
-       "explanation_ja": "電話は鳴り続ける。あとで戻って出られる。",
-       "explanation_en": "The phone keeps ringing. You can come back and answer it."
+       "explanation_ja": "電話は鳴り続ける。",
+       "explanation_en": "The phone keeps ringing."
       }
      ],
      "cancel_choice_on_back": true,
@@ -5864,6 +5848,21 @@
     "equals": true
    }
   },
+  "ch6_t_home_arrive": {
+   "mode": "bubbles",
+   "lines": [],
+   "when": {
+    "flag": "ch6_shen_call_answered",
+    "equals": true
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_home_visited",
+     "value": true
+    }
+   ]
+  },
   "ch6_t_bath_ask": {
    "mode": "animated",
    "steps": [
@@ -5921,6 +5920,10 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "world_action",
+     "id": "bath_stool_haul"
+    },
+    {
      "do": "say",
      "speaker": "label",
      "text": "凳子放在扶手下面，四隻腳都踩穩了。",
@@ -5956,6 +5959,10 @@
   "ch6_t_bath_rack": {
    "mode": "animated",
    "steps": [
+    {
+     "do": "world_action",
+     "id": "bath_rack_haul"
+    },
     {
      "do": "say",
      "speaker": "label",
@@ -6027,11 +6034,11 @@
       {
        "id": "leave",
        "text": "再看看浴室。",
-       "explanation": "放好的東西都會留著。",
+       "explanation": "先走開，等一下再扶他。",
        "ja": "もう少し浴室を見る。",
        "en": "Look around the bathroom again.",
-       "explanation_ja": "置いたものはそのまま残る。",
-       "explanation_en": "Everything stays where you put it."
+       "explanation_ja": "いったん離れて、あとで支える。",
+       "explanation_en": "Step away, and help him in a moment."
       }
      ],
      "cancel_choice_on_back": true,
@@ -6472,10 +6479,10 @@
      "do": "scene",
      "id": "ch6_pawnshop_bath",
      "pos": [
-      508.0,
-      242.0
+      535.0,
+      226.0
      ],
-     "zoom": 2.6,
+     "zoom": 1.8,
      "fade": 0.0
     },
     {
@@ -6511,24 +6518,24 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      482.0,
+      565.0,
       292
      ],
-     "facing": 1,
+     "facing": -1,
      "scale": 2.0,
      "weapon": "",
      "hands_still": true,
-     "pose": "half_squat",
-     "pose_reason": "蹲低一點，跟他的手一樣高。",
-     "pose_support": "兩腳踩在凳子前的地磚上。"
+     "pose": "stoop",
+     "pose_reason": "他坐著，袖口在她腰的高度，彎下來才拉得到。",
+     "pose_support": "兩腳踩在凳子後面的地磚上。"
     },
     {
      "do": "reach",
      "id": "k",
      "hand": "front",
      "to": [
-      500.0,
-      236.0
+      520.0,
+      240.0
      ],
      "time": 0.0,
      "wait": true
@@ -6538,8 +6545,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      86,
-      146
+      24,
+      140
      ],
      "time": 0.0,
      "wait": true,
@@ -6574,8 +6581,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      92,
-      128
+      28,
+      122
      ],
      "time": 0.6,
      "wait": true,
@@ -6598,8 +6605,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      70,
-      148
+      22,
+      142
      ],
      "time": 0.5,
      "wait": true,
@@ -6621,16 +6628,8 @@
      "wait": true
     },
     {
-     "do": "reach",
-     "id": "k",
-     "hand": "front",
-     "release": true,
-     "time": 0.5,
-     "wait": true
-    },
-    {
      "do": "wait",
-     "time": 1.0
+     "time": 1.2
     },
     {
      "do": "fade",

@@ -3984,10 +3984,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 質屋へ戻る"
 })
 requires_flag = &"ch6_shen_call_answered"
-locked_text = "外面的事還沒做完。"
+locked_text = "事情還沒辦完，先不回當舖。"
 localized_locked_text = Dictionary[String, String]({
-"en": "There's still something to do out here.",
-"ja": "外の用事がまだ残っている。"
+"en": "There's still something left to do. The pawnshop can wait.",
+"ja": "まだ用が残っている。質屋に戻るのは後だ。"
 })
 width = 30
 height = 64
@@ -4281,10 +4281,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 質屋へ戻る"
 })
 requires_flag = &"ch6_shen_call_answered"
-locked_text = "外面的事還沒做完。"
+locked_text = "事情還沒辦完，先不回當舖。"
 localized_locked_text = Dictionary[String, String]({
-"en": "There's still something to do out here.",
-"ja": "外の用事がまだ残っている。"
+"en": "There's still something left to do. The pawnshop can wait.",
+"ja": "まだ用が残っている。質屋に戻るのは後だ。"
 })
 width = 38
 height = 68
@@ -5861,11 +5861,11 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch4_revival_lounge.tres": "925367361f2f22ef11738b83b4df97c05eab309794727730af421d79ac3dc616",
 "res://data/levels/ch4_ward_lamp_bay.tres": "833b7d73b8de25d4500126921e68db15e11af3789bd122624f39e9d9e50636d1",
 "res://data/levels/ch4_ward_reception.tres": "011b915c3a28306c8f7703a7ea010c3064aeca2226b9ca67078a479c5848ac75",
-"res://data/levels/ch5_back_alley.tres": "c0169c4ce408476def45a479493f1b570fb5ba2f95437ad040d5a4935e387cc9",
+"res://data/levels/ch5_back_alley.tres": "828137fa91308368fe5468d2c49965554f51187e254cbc41b5a8f36218bf9089",
 "res://data/levels/ch5_basement_archive.tres": "82a1ff873e5e5cf4f700e3d5f8637bd52f840188eb779d8251d2e65826811d33",
 "res://data/levels/ch5_basement_stair.tres": "971ef6b72bb6aa592331295579d5c9faabab4cc44105f8f0429ea628d35abe78",
 "res://data/levels/ch5_gray_path.tres": "c3cca9766c9a9131aaba3de31207e81e803aad55e6f3949bccab1da0997440a7",
-"res://data/levels/ch5_harbor_street.tres": "d510243abb0baa0a6fd09d97b81accba08dec039948b7e9088957a15fc6b0ab9",
+"res://data/levels/ch5_harbor_street.tres": "ccc9eb49426644f814638862cbdd21619925c572ce115ba8b7a3f40beb9246e8",
 "res://data/levels/ch5_pawnshop.tres": "c0abf661fa22b4a2cbc313809dc222e604337f4232634430cee36d7c1945c853",
 "res://data/levels/ch5_phone_alley.tres": "fdf21e4892c60d5adc475cb94f5281dfd85c5310aefdc442286b4dba398fc708",
 "res://data/levels/ch5_revival_lounge.tres": "f75761e783dc154a58e26ea02dbab2c432a12b7100ef2a1b30477813854fc9e7",
@@ -5874,7 +5874,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch6_broadcast_overpass.tres": "7b2153ae31dfafc0755fd4da0b658de506cda599c4ffb6824a4491c71a5ca40e",
 "res://data/levels/ch6_broadcast_roof.tres": "031b354fccd5674ce21f588bcf05116d2e6129f65f1f3e92650cd7aa5628c511",
 "res://data/levels/ch6_harbor_plaza.tres": "a820153b5baf707fc7f23a5dab6c6e1639fd75a692827a72ed4556aaea5bd7f4",
-"res://data/levels/ch6_pawnshop.tres": "97b91f58c94330dfa0477379a8a81e3e9e108f83ae0f854eaf4a249343aec346",
+"res://data/levels/ch6_pawnshop.tres": "d9eed51eb3132b63193e904c84d05e0bf0c2a0a061f8a9c5c2fc777ccea36a75",
 "res://data/levels/ch6_pawnshop_bath.tres": "f294386aaeebad5d830149108e107c9b20e0c767ad589aaa2bba13647dab09fb",
 "res://data/levels/ch6_rain_chase_alley.tres": "0867ebe3bc9845dd5a4703a88febc573de958db736821e301d2d33e9486a333b",
 "res://data/levels/ch6_recording_booth.tres": "ab2895b634be7386e555cdd151e40ad28ebcabc9a3e1f4613c666018db527cc6",
@@ -6011,7 +6011,7 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch5_ye_offer_papers.tres": "dd94f743354847dc5c7a2b889e221cb5d15a7da9a4846a6bcb11ea8288912c6d",
 "res://data/npcs/ch6_ali_eaves_door.tres": "6a814905c3578298419c5fef47bb210496bd66b2f19a217b3613b4ee8285d27c",
 "res://data/npcs/ch6_ali_porch_note.tres": "251c486b0a47c299cd034b48d36bd0302b19715af764caa37b5909688782a8d7",
-"res://data/npcs/ch6_bath_call.tres": "6ccfcb3a3293123c17e92708646ddbab84f09112e12f10ad40d095f69ee9e44d",
+"res://data/npcs/ch6_bath_call.tres": "6a06102fe2c30a76f32eebbf6c093987f9cfe51570effb25ecc029654075b870",
 "res://data/npcs/ch6_bath_rack.tres": "939f62d927839fc702461ae6181cfcd6a5f3f2a5eacab7d0e676e3a2fd0f8fac",
 "res://data/npcs/ch6_bath_stool.tres": "d14d5e0213494eda515e320d60cf7e2a084f970d9dd2d3859d9636ec60a32374",
 "res://data/npcs/ch6_control_link.tres": "8c312d18224f57b79a11a35a292bef19bdb42bd67880a15331ed6953f6e0be6a",

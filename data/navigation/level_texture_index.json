@@ -4660,7 +4660,7 @@
 		},
 		"res://data/levels/ch5_back_alley.tres": {
 			"layout": "res://data/levels/ch5_back_alley_map.json",
-			"level_sha256": "c0169c4ce408476def45a479493f1b570fb5ba2f95437ad040d5a4935e387cc9",
+			"level_sha256": "828137fa91308368fe5468d2c49965554f51187e254cbc41b5a8f36218bf9089",
 			"layout_sha256": "ca5339d0bf55dd73ac901a37f2e7b87401dc462c9e4307ec5a604c32777a7a87",
 			"paths": {
 				"res://art/environment/scene_props/basement_door/basement_door__leaking_pipe.png": true,
@@ -4987,7 +4987,7 @@
 		},
 		"res://data/levels/ch5_harbor_street.tres": {
 			"layout": "res://data/levels/ch5_harbor_street_map.json",
-			"level_sha256": "d510243abb0baa0a6fd09d97b81accba08dec039948b7e9088957a15fc6b0ab9",
+			"level_sha256": "ccc9eb49426644f814638862cbdd21619925c572ce115ba8b7a3f40beb9246e8",
 			"layout_sha256": "9639bf835d34369748fc32ebcbc908debcb75cc2dee337aae3221c493da61d4c",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__fish_cart.png": true,
@@ -5872,7 +5872,7 @@
 		},
 		"res://data/levels/ch6_pawnshop.tres": {
 			"layout": "res://data/levels/ch6_pawnshop_map.json",
-			"level_sha256": "97b91f58c94330dfa0477379a8a81e3e9e108f83ae0f854eaf4a249343aec346",
+			"level_sha256": "d9eed51eb3132b63193e904c84d05e0bf0c2a0a061f8a9c5c2fc777ccea36a75",
 			"layout_sha256": "db21d638e4f23d88769c282b4cadecdb078053ec13dc7e2befba82adb9174a88",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,

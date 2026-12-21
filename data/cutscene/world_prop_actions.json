@@ -1,4 +1,43 @@
 {
+  "bath_stool_haul": {
+    "scene": "ch6_t_bath_stool",
+    "level": "res://data/levels/ch6_pawnshop_bath.tres",
+    "source": "res://data/npcs/ch6_bath_stool.tres",
+    "prop": "pawnshop_bathroom__bath_stool_basin",
+    "reaction": "ch6_bath_stool",
+    "kind": "haul",
+    "station": [
+      -7,
+      18
+    ],
+    "facing": 1,
+    "crouch": true,
+    "lean": 1.1,
+    "hand_angle": 45,
+    "grip": [
+      1.6,
+      2.4
+    ]
+  },
+  "bath_rack_haul": {
+    "scene": "ch6_t_bath_rack",
+    "level": "res://data/levels/ch6_pawnshop_bath.tres",
+    "source": "res://data/npcs/ch6_bath_rack.tres",
+    "prop": "pawnshop_bathroom__heat_lamp_rack",
+    "reaction": "ch6_bath_rack",
+    "kind": "haul",
+    "station": [
+      -10,
+      51
+    ],
+    "facing": 1,
+    "lean": 0.5,
+    "hand_angle": 20,
+    "grip": [
+      1.0,
+      17.0
+    ]
+  },
   "handoff_insert": {
     "scene": "ch1_t_handoff_accept",
     "level": "res://data/levels/ch1_handoff.tres",

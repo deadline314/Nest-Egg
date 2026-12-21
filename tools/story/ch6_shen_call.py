@@ -13,7 +13,7 @@ from ch6_broadcast_result import SETTLED
 import ch5_booth_call as booth
 
 ANSWERED = "ch6_shen_call_answered"    # 沈望的來電已接（整通聽完）
-HOME = "ch6_home_visited"              # 回到當舖並開始做事（ch6_bath_care.py 推得）：「回當舖」的目標做到這裡為止
+HOME = "ch6_home_visited"              # 第一次走進夜裡的當舖（ch6_bath_care.py 寫）：「回當舖」的目標到這裡完成
 PHONE = "booth_call"
 OFFER, CALL, REVISIT = "ch6_t_shen_call_offer", "ch6_t_shen_call", "ch6_t_shen_call_revisit"
 NOTICE = "line_notice"
@@ -67,7 +67,7 @@ def add_shen_call(source, dispatch, chapter):
     waiting = all_of(flag(SETTLED), negate(flag(ANSWERED)))
     source.add(OFFER, "6.08", steps=_offer_steps(), when=waiting, options=(
         Option("answer", "接聽來電。", CALL, "把電話接進來。"),
-        Option("leave", "先掛上。", None, "電話會繼續響，可以再回來接。"),
+        Option("leave", "先掛上。", None, "電話會繼續響。"),
     ), cancel_choice_on_back=True)
     source.add(CALL, "6.08", steps=_call_steps(), when=waiting, mode="animated",
                completion=(set_flag(ANSWERED),), cancel_on_skip=True)

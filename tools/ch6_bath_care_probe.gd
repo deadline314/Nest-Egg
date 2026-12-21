@@ -10,7 +10,8 @@ const STOOL_SET := &"ch6_bath_stool_set"
 const CLOTHES_SET := &"ch6_bath_clothes_set"
 const CARE := &"ch6_t_bath_care"
 const OLD_K := [&"ch6_old_k_shop", &"ch6_old_k_after", &"ch6_old_k_bath", &"ch6_old_k_rest"]
-const DOOR_TEXT := "外面的事還沒做完。"
+const ARRIVED := &"ch6_home_visited"
+const DOOR_TEXT := "事情還沒辦完，先不回當舖。"
 
 
 func _write() -> void:
@@ -19,6 +20,7 @@ func _write() -> void:
 		GameState.set_flag(flag)
 	GameState.set_flag(RELAYED, not _keep)
 	GameState.set_flag(COMPLETE, _keep)
+	GameState.set_flag(&"ch6_ali_rain_arrival_resolved", not _keep)   # 轉給阿梨那一路已經走完
 	_finish_chapter_five()
 	StoryItems.acquire(ORIGINAL)
 	var store := _main.get("_run_store") as RunSaveStore
@@ -26,27 +28,35 @@ func _write() -> void:
 	_check(store.write(fixture, true), "prepared a test save in the back alley before the call")
 	if not await _resume_to(ALLEY):
 		return
-	_check_door(&"alley_pawnshop", false)
+	await _check_door(&"alley_pawnshop", false)
 	if not await _portal(&"alley_street", STREET):
 		return
-	_check_door(&"street_pawn", false)
+	await _check_door(&"street_pawn", false)
 	GameState.set_flag(ANSWERED)
-	_check_door(&"street_pawn", true)
+	await _check_door(&"street_pawn", true)
+	_check(not GameState.has_flag(ARRIVED), "she is not home yet")
 	_check_goals("completed", "active")
-	if not await _portal(&"street_pawn", NIGHT_SHOP) or not await _portal(&"pawnshop_back", ALLEY):
+	if not await _portal(&"street_pawn", NIGHT_SHOP):
 		return
-	_check_door(&"alley_pawnshop", true)
+	await _settle(12)
+	_check(GameState.has_flag(ARRIVED) and store.read()["story"]["flags"].get(String(ARRIVED)) == true and not Story.is_cinematic_active(),
+			"walking in is coming home, saved and without a scene")
+	_check_goals("completed", "completed")
+	_check_home_quests("active", "hidden")
+	await _check_exit(&"pawnshop_plaza", PLAZA, "出門回港區廣場")
+	await _check_exit(&"pawnshop_back", ALLEY, "前往當舖後巷")
+	if not await _portal(&"pawnshop_back", ALLEY):
+		return
+	await _check_door(&"alley_pawnshop", true)
 	if not await _portal(&"alley_pawnshop", NIGHT_SHOP):
 		return
 	_check_old_k(&"ch6_old_k_shop")
-	_check_goals("completed", "active")
 	await _snap(&"ch6_old_k_shop", "shop")
 	if _keep:
 		await _prepare([&"ch6_bath_rack", &"ch6_bath_stool"])
 	else:
 		await _service(&"ch6_old_k_shop")
 		_check(_played.has("ch6_t_bath_ask"), "Old K says what he needs first")
-		_check_goals("completed", "completed")
 		await _prepare([&"ch6_bath_stool", &"ch6_bath_rack"])
 	_check_goals("completed", "completed")
 	_check_home_quests("active", "hidden")
@@ -88,7 +98,7 @@ func _prepare(order: Array) -> void:
 		return
 	_check_moved(false, false)
 	_check_old_k(&"")
-	await _service(order[0])
+	await _haul(order[0])
 	if not await _portal(&"bath_pawnshop", NIGHT_SHOP):
 		return
 	_check_old_k(&"ch6_old_k_shop")
@@ -97,10 +107,54 @@ func _prepare(order: Array) -> void:
 	_check_moved(GameState.has_flag(STOOL_SET), GameState.has_flag(CLOTHES_SET))
 	_check(GameState.has_flag(STOOL_SET) != GameState.has_flag(CLOTHES_SET) and not _object(order[0]).is_present(),
 			"what was put in place stays there after leaving")
-	await _service(order[1])
+	await _haul(order[1])
 	_check_moved(true, true)
 	await _settle(40)
 	_check_old_k(&"ch6_old_k_bath")
+
+
+## 搬一件東西：手一直扶著、東西一路跟著人走，到定位才放手；中途放棄就回到原位。
+func _haul(id: StringName) -> void:
+	var prop := _reaction(String(id)).get_parent() as PropNode
+	var home := prop.position.x
+	var offset := _reaction(String(id)).carry_offset().x
+	var seen := {"moves": 0, "far": 0.0, "back": false, "last": home, "shots": 0}
+	var watch := func() -> void:
+		var action := _level.player._visual.interaction_action
+		if action == null or action.phase != "haul":
+			return
+		if prop.position.x < seen["last"] - 0.01:
+			seen["back"] = true
+		if prop.position.x > seen["last"] + 0.01:
+			seen["moves"] += 1
+		seen["last"] = prop.position.x
+		seen["far"] = maxf(seen["far"], action.contact_error)
+		if DisplayServer.get_name() != "headless" and (prop.position.x - home) / offset > 0.02 + 0.3 * seen["shots"]:
+			seen["shots"] += 1
+			_capture("haul-%s-%s-%d" % [_outcome, id, seen["shots"]])
+	var give_up := func() -> void:
+		var action := _level.player._visual.interaction_action
+		if action != null and action.phase == "haul" and prop.position.x > home + offset * 0.4:
+			Story.skip_cinematic()
+	get_tree().process_frame.connect(give_up)
+	await _service(id, [], &"", Vector2(-7, 0), false)
+	get_tree().process_frame.disconnect(give_up)
+	await _settle(12)
+	_check(is_equal_approx(prop.position.x, home) and not GameState.has_flag(_reaction(String(id))._move["flag"]) and _object(id).is_present(),
+			"%s goes back when she gives up halfway" % id)
+	get_tree().process_frame.connect(watch)
+	await _service(id)
+	get_tree().process_frame.disconnect(watch)
+	_check(seen["moves"] > 10 and not seen["back"] and is_equal_approx(prop.position.x, home + offset),
+			"%s travels with her to its place (%d steps): %s" % [id, seen["moves"], prop.position.x - home])
+	_check(seen["far"] <= WorldPropAction.CONTACT_TOLERANCE, "her hand stays on %s all the way: %.2f" % [id, seen["far"]])
+
+
+func _reaction(id: String) -> PropReaction:
+	for node: Node in _level.find_children("*", "PropReaction", true, false):
+		if (node as PropReaction).reaction_id == id:
+			return node
+	return null
 
 
 func _rest() -> bool:
@@ -156,6 +210,41 @@ func _check_door(id: StringName, open: bool) -> void:
 	var door := _level._portals[id] as Portal
 	_check(door.data.target_level == NIGHT_SHOP and door.is_open() == open and door.data.locked_text_for("zh") == DOOR_TEXT,
 			"%s leads to the night shop, open: %s" % [id, open])
+	_check_map()
+	await _stand_at(door)
+	if not open:
+		_check(not door.try_use(), "%s stays shut and says why" % id)
+		await _settle(20)
+	_capture("door-%s-%s-%s" % [_outcome, id, "open" if open else "locked"])
+
+
+## 出門前就看得到會走到哪裡。
+func _check_exit(id: StringName, destination: String, prompt: String) -> void:
+	var door := _level._portals[id] as Portal
+	_check(door.data.target_level == destination and door.data.prompt == "{interact} " + prompt, "%s says where it goes: %s" % [id, door.data.prompt])
+	_check_map()
+	await _stand_at(door)
+	_capture("door-%s-%s-open" % [_outcome, id])
+
+
+func _stand_at(door: Portal) -> void:
+	_level.player.global_position = door.global_position + Vector2(70, 0)   # 剛從這扇門進來的話，要先離開門才會再出現提示
+	await _settle(20)
+	_level.player.global_position = door.global_position
+	await _settle(90)
+
+
+## 地圖上這一區通往哪裡，和真的門一致。
+func _check_map() -> void:
+	var path := _level.data.resource_path
+	var chapter := &"ch6_unmooring" if path.get_file().begins_with("ch6_") else &"ch5_paymaster"
+	var shown := {}
+	for marker: Dictionary in QuestMapIndex.for_chapter(chapter).areas[path]["markers"]:
+		if marker["resource"] is PortalData:
+			var exit := (marker["resource"] as PortalData).current(GameState.world_flags)
+			shown[exit.id] = exit.target_level
+	var differs := shown.keys().filter(func(id: StringName) -> bool: return (_level._portals[id] as Portal).data.target_level != shown[id])
+	_check(not shown.is_empty() and differs.is_empty(), "the map of %s agrees with its %d doors: %s" % [_level.data.id, shown.size(), differs])
 
 
 ## 老 K 同一時間只在一個地方。

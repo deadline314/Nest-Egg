@@ -10,6 +10,8 @@ extends RefCounted
 ## pose 是扶完之後人物的姿勢（例如 sit）。人物換姿勢時手跟著那根骨頭下來；演出只換姿勢與面向，旗標仍由保存成功後的結果寫入。
 ## place（拿起、沖洗、放好，ST-19）：手到擺設的 pick 點拿起一件只用來呈現的東西（texture／width／grip，例如一只碗），
 ## 繞著 pick 點做 scrub_loops 圈小動作（scrub 是橢圓半徑，往上繞；0 圈就是直接拿起），再放到 drop 點、放手。不需要擺設的反應物件，也不動任何物品。
+## haul（搬東西，NE-570）：手扶住擺設的 grip 點，推著它走到反應資料 move 的位置再放手；擺設與接地陰影沿路跟著走。
+## 旗標由整段對話結束後寫入，中途取消時擺設回到原位。lean：矮的東西搆不到時上身最多往前彎多少（弧度），crouch：蹲低走。
 ## press：掌心按下擺設的 button 點再收手，只呈現已啟動的互動。
 ## press with required=true cancels the scene when contact fails, before its durable result.
 ## inspect：從目前一側走到可安全蹲下的位置，查看原互動來源，不移動對方或碰道具。
@@ -19,6 +21,9 @@ const TABLE := "res://data/cutscene/world_prop_actions.json"
 const CONTACT_TOLERANCE := 0.25
 const MAX_APPROACH := 64.0
 const APPROACH_SPEED := 28.0
+const HAUL_SPEED := 40.0
+const MAX_HAUL := 192.0
+const MAX_LEAN := 1.1
 const MAX_SECONDS := 20.0
 
 static var _table: Dictionary = {}
@@ -82,7 +87,7 @@ static func problem(id: Variant, scene: String, overlay: Variant) -> String:
 		return "world_action requires a named action in an overlay scene"
 	var spec := definition(id)
 	if spec.is_empty() or (spec.get("scene") != scene and spec.get("also_scene") != scene) \
-			or spec.get("kind") not in ["insert", "take_paper", "turn", "support", "place", "press", "inspect"]:
+			or spec.get("kind") not in ["insert", "take_paper", "turn", "support", "place", "press", "inspect", "haul"]:
 		return "world_action is missing or belongs to another scene"
 	if spec.has("required") and (spec["kind"] != "press" or not spec["required"] is bool):
 		return "world_action required must be a boolean on a press"
@@ -110,6 +115,13 @@ static func problem(id: Variant, scene: String, overlay: Variant) -> String:
 	var points: Array[String] = ["station"]
 	if spec["kind"] == "press":
 		points.append("button")
+	if spec["kind"] == "haul":
+		points.append("grip")
+		var move := PropReaction.move_of(spec["reaction"])
+		if move.is_empty() or move["offset"].y != 0.0 or signf(move["offset"].x) != float(spec["facing"]) or absf(move["offset"].x) > MAX_HAUL:
+			return "world_action haul requires a level move of at most %d pixels in the facing direction" % MAX_HAUL
+		if typeof(spec.get("lean", 0.0)) not in [TYPE_INT, TYPE_FLOAT] or not (float(spec.get("lean", 0.0)) >= 0.0 and float(spec.get("lean", 0.0)) <= MAX_LEAN):
+			return "world_action haul lean must be from 0 to %.1f" % MAX_LEAN
 	if spec["kind"] == "insert":
 		points.append_array(["grip", "tip"])
 		if not spec.get("texture") is String or not spec["texture"].begins_with("res://art/items/world/") or not ResourceLoader.exists(spec["texture"]):
@@ -220,7 +232,7 @@ func start(id: String, player: Player, scene: String) -> bool:
 	_reaction = weakref(reaction) if reaction != null else null
 	_start_position = player.global_position
 	_station = prop.to_global(Vector2(_spec["station"][0], _spec["station"][1]))
-	if not route_clear(player, _station):
+	if not route_clear(player, _station) or (_spec["kind"] == "haul" and not route_clear(player, _station + reaction.carry_offset(), _station, MAX_HAUL)):
 		return _fail("world action approach is blocked or unsupported", &"route")
 	player.velocity = Vector2.ZERO
 	if _spec["kind"] == "insert":
@@ -248,6 +260,9 @@ func start(id: String, player: Player, scene: String) -> bool:
 		_sequence = turn_sequence(int(_spec.get("strokes", 1)), float(_spec.get("stall", 1.0)))
 	elif _spec["kind"] == "press":
 		_sequence = [{"id": "approach"}, {"id": "press", "time": 0.42}, {"id": "release", "time": 0.32}]
+	elif _spec["kind"] == "haul":
+		_sequence = [{"id": "approach"}, {"id": "reach", "time": 0.4}, {"id": "haul", "time": absf(reaction.carry_offset().x) / HAUL_SPEED + 0.4},
+			{"id": "release", "time": 0.35}]
 	else:
 		if not reaction._paper_shown:
 			return _fail("world action has no receipt at the outlet")
@@ -255,7 +270,7 @@ func start(id: String, player: Player, scene: String) -> bool:
 		_sequence = [{"id":"approach"}, {"id":"feed", "time":0.1}, {"id":"take", "time":0.5},
 			{"id":"pull", "time":0.3}, {"id":"stow", "time":0.65}, {"id":"release", "time":0.35}]
 	_enter_phase()
-	_frame_camera(player, prop.global_position.x + prop.data.size.x * 0.5)
+	_frame_camera(player, prop.global_position.x + prop.data.size.x * 0.5 + (reaction.carry_offset().x if reaction != null else 0.0))
 	return true
 
 
@@ -269,11 +284,14 @@ func _frame_camera(player: Player, subject_x: float) -> void:
 
 
 ## Static preflight, once per action. Never move the paused body through a wall or gap.
-static func route_clear(player: Player, station: Vector2) -> bool:
-	if not station.is_finite() or absf(station.y - player.global_position.y) > 1.0 or absf(station.x - player.global_position.x) > MAX_APPROACH:
+## from：從哪裡走過去，沒給就是玩家現在的位置；reach：最遠多少。
+static func route_clear(player: Player, station: Vector2, from := Vector2.INF, reach := MAX_APPROACH) -> bool:
+	if from == Vector2.INF:
+		from = player.global_position
+	if not station.is_finite() or absf(station.y - from.y) > 1.0 or absf(station.x - from.x) > reach:
 		return false
-	var motion := Vector2(station.x - player.global_position.x, 0.0)
-	if player.test_move(player.global_transform, motion, null, 0.001, false):
+	var motion := Vector2(station.x - from.x, 0.0)
+	if player.test_move(Transform2D(player.global_rotation, from), motion, null, 0.001, false):
 		return false
 	var space := player.get_world_2d().direct_space_state
 	var samples := maxi(1, ceili(absf(motion.x) / 4.0))
@@ -281,7 +299,7 @@ static func route_clear(player: Player, station: Vector2) -> bool:
 	query.collision_mask = Layers.SOLID
 	query.exclude = [player.get_rid()]
 	for i in samples + 1:
-		var foot := player.global_position + motion * (float(i) / samples)
+		var foot := from + motion * (float(i) / samples)
 		query.from = foot + Vector2(0, -0.5)
 		query.to = foot + Vector2(0, 1.0)
 		var hit := space.intersect_ray(query)
@@ -295,6 +313,7 @@ func before_frame(input: RigInput, delta: float) -> void:
 	input.hand_grip_front = false
 	if _spec.get("crouch", false):
 		input.crouching = not done and phase not in ["approach", "release"]
+		input.crouch_walking = input.crouching and phase == "haul"
 	if done:
 		return
 	var player := _live_player()
@@ -326,6 +345,14 @@ func before_frame(input: RigInput, delta: float) -> void:
 		if absf(_station.x - _start_position.x) > 0.01:
 			input.facing = 1 if _station.x > _start_position.x else -1
 			input.aim_dir = Vector2(input.facing, 0)
+	elif phase == "haul":
+		var t := clampf(_elapsed / _duration, 0.0, 1.0)
+		var share := smoothstep(0.0, 1.0, t)
+		reaction.carry_to(share)
+		player.global_position = _station + reaction.carry_offset() * share
+		input.velocity.x = reaction.carry_offset().x * 6.0 * t * (1.0 - t) / _duration
+		input.run_speed = player.tuning.run_speed
+		input.hand_grip_front = true
 	elif phase == "feed" and reaction != null:
 		reaction.presentation_tick(dt)
 	elif _inspection_facing == 0:
@@ -352,13 +379,13 @@ func after_frame(rig: CharacterRig) -> void:
 			_fail("world action contact is unavailable")
 			return
 		var target := _from_hand.lerp(goal, eased)
-		if phase in ["turn", "recoil", "lower", "scrub"]:
-			target = goal  # 沿輪緣走、跟著人物的肩膀下來，不是直線內插
+		if phase in ["turn", "recoil", "lower", "scrub", "haul"]:
+			target = goal  # 沿輪緣走、跟著人物的肩膀下來、跟著擺設移動，不是直線內插
 		elif phase == "regrip":
 			target += Vector2(0.0, -1.5 * sin(PI * eased))  # 鬆手回到起點時微微抬起，不在輪緣上拖
 		var weight := 1.0 - eased if phase == "release" else 1.0
 		var angle := hand_angle()
-		var placed := rig.place_hand(&"front", target, angle, weight)
+		var placed := rig.place_hand(&"front", target, angle, weight, null, float(_spec.get("lean", 0.0)))
 		_last_hand = rig.hand_contact_global(&"front")
 		contact_error = _last_hand.distance_to(target)
 		if phase != "release" and t >= 1.0 and (not placed or contact_error > CONTACT_TOLERANCE):
@@ -408,7 +435,7 @@ func after_frame(rig: CharacterRig) -> void:
 		Sfx.play(&"switch", -12.0)
 	elif phase == "recoil":
 		Sfx.play(&"empty", -6.0)
-	elif phase == "lower":
+	elif phase in ["lower", "haul"]:
 		contacts_completed += 1
 	elif phase == "lift":
 		if is_instance_valid(_disk):
@@ -462,9 +489,11 @@ func _goal(player: Player, reaction: PropReaction) -> Vector2:
 		"take": return reaction.paper_tip_global()
 		"steady", "lower": return support_global()
 		"press": return _prop_point("button")
+		"haul": return _prop_point("grip")
 		"pick", "lift": return _prop_point("pick")
 		"scrub": return _prop_point("pick") + _scrub_offset(clampf(_elapsed / _duration, 0.0, 1.0))
 		"place": return _prop_point("drop")
+		"reach" when _spec["kind"] == "haul": return _prop_point("grip")
 		"reach", "regrip": return rim_global(float(_spec["sweep"][0])) if _spec["kind"] == "turn" else support_global()
 		"turn": return rim_global(_turn_angle(smoothstep(0.0, 1.0, clampf(_elapsed / _duration, 0.0, 1.0))))
 		"recoil": return rim_global(lerpf(_turn_angle(1.0), _turn_angle(1.0) - signf(float(_spec["sweep"][1]) - float(_spec["sweep"][0])) * RECOIL_DEGREES,
@@ -503,6 +532,7 @@ func close() -> void:
 	if is_instance_valid(player) and is_instance_valid(player._visual) and is_instance_valid(player._visual.rig):
 		if _spec.get("crouch", false) and player._visual.interaction_action == self:
 			player._visual._interaction_input.crouching = false
+			player._visual._interaction_input.crouch_walking = false
 			player._visual._interaction_input.hand_grip_front = false
 		if is_instance_valid(_disk): player._visual.rig.unbind_attachment(_disk)
 		if is_instance_valid(_paper): player._visual.rig.unbind_attachment(_paper)
@@ -513,6 +543,8 @@ func close() -> void:
 	var reaction := _live_reaction()
 	if reaction != null and is_instance_valid(_carrier):
 		reaction.return_paper(_carrier)
+	if reaction != null and _spec.get("kind") == "haul":
+		reaction.carry_to(-1.0)
 	if is_instance_valid(_carrier):
 		_carrier.queue_free()
 	_carrier = null

@@ -466,21 +466,15 @@
   }
  },
  "ch6_bath_stool": {
-  "swap": {
+  "move": {
    "flag": "ch6_bath_stool_set",
-   "prop": "pawnshop_bathroom__bath_stool_basin",
-   "pack": "res://data/environment/scene_props/pawnshop_bathroom",
-   "offset": [160, 0],
-   "moves": true
+   "offset": [160, 0]
   }
  },
  "ch6_bath_rack": {
-  "swap": {
+  "move": {
    "flag": "ch6_bath_clothes_set",
-   "prop": "pawnshop_bathroom__heat_lamp_rack",
-   "pack": "res://data/environment/scene_props/pawnshop_bathroom",
-   "offset": [26, 0],
-   "moves": true
+   "offset": [26, 0]
   }
  }
 }

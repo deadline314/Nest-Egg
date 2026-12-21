@@ -38,6 +38,7 @@ func _run_all() -> void:
 	_test_offscreen_layout_metadata()
 	_test_guidance_metadata()
 	await _test_terrain_cache(catalog, maps)
+	await _test_canvas_follows_later_doors()
 	await _test_ui(catalog, maps)
 	await _test_world_chapter_titles(catalog)
 	await _test_ch2_connections(catalog)
@@ -582,6 +583,36 @@ func _test_terrain_cache(catalog: QuestCatalog, maps: QuestMapIndex) -> void:
 	check(canvas.builds == 3 and QuestMapCanvas._cache.size() == 1, "reloading the same map index invalidates its cached geometry")
 	canvas.queue_free()
 	await frames(2)
+
+
+## 後來改通別處的門（NE-570）：換了以後，小地圖不再寫舊的目的地，也不能點過去。
+func _test_canvas_follows_later_doors() -> void:
+	var maps := QuestMapIndex.for_chapter(&"ch5_paymaster")
+	for pair: Array in [["ch5_back_alley", &"alley_pawnshop"], ["ch5_harbor_street", &"street_pawn"]]:
+		var path := "res://data/levels/%s.tres" % pair[0]
+		var markers: Array[Dictionary] = maps.areas[path]["markers"]
+		var index := markers.find_custom(func(marker: Dictionary) -> bool: return marker["resource"] is PortalData and marker["resource"].id == pair[1])
+		var state := QuestMapState.new()
+		state.reveal(path, [markers[index]["cell"]])
+		for later: bool in [false, true]:
+			var canvas := QuestMapCanvas.new()
+			canvas.maps = maps
+			canvas.state = state
+			canvas.path = path
+			canvas.pan_center = Vector2(markers[index]["cell"])
+			canvas.flags = {"ch5_ledger_broadcast_requested": later, "ch6_shen_call_answered": later}
+			canvas.size = Vector2(480, 270)
+			runner.get_tree().root.add_child(canvas)
+			canvas.refresh()
+			var opened: Array[String] = []
+			canvas.connection_selected.connect(func(target: String, _landing: StringName) -> void: opened.append(target))
+			var button := canvas._markers.filter(func(found: Button) -> bool: return found.get_meta(&"nav_key", "") == "marker:%d" % index)
+			check(button.size() == 1, "%s is on the map" % pair[1])
+			if button.size() == 1:
+				button[0].pressed.emit()
+			check(opened == ([] if later else ["res://data/levels/ch5_pawnshop.tres"] as Array[String]), "%s opens the map it really leads to (later: %s): %s" % [pair[1], later, opened])
+			canvas.queue_free()
+	await frames(1)
 
 
 func _cache_canvas(maps: QuestMapIndex, state: QuestMapState) -> QuestMapCanvas:

@@ -94,7 +94,7 @@ def configure():
     """登記第六章的出入口、物件與人物；回傳廣場隊伍的站位。"""
     kit.PREFIX = PREFIX
     kit.CHAPTER = CHAPTER
-    kit.STORY = {}
+    kit.STORY = {"pawnshop": {"intro": home.ARRIVE}}   # 第一次進門：記下回到當舖（NE-570）
     kit.CURVE = {}
     kit.NPCS = {}
     kit.RES = {}
