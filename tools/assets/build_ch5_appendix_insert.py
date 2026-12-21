@@ -57,29 +57,41 @@ def _staple(draw: ImageDraw.ImageDraw, x: int, y: int) -> None:
     draw.line((x, y - 3, x + 46, y - 13), fill=(214, 210, 200), width=2)
 
 
-def _column(draw: ImageDraw.ImageDraw, x0: int, x1: int, code: str | None, small, mid) -> None:
+def _label(draw: ImageDraw.ImageDraw, at, text: str, font, fill, far: bool, anchor: str = "la") -> None:
+    """Small print. From across the room it would blur into broken characters, so there it is a plain stroke."""
+    if not far:
+        draw.text(at, text, font=font, fill=fill, anchor=anchor)
+        return
+    x0, y0, x1, y1 = draw.textbbox(at, text, font=font, anchor=anchor)
+    draw.line((x0, (y0 + y1) / 2, x1, (y0 + y1) / 2), fill=fill, width=max(6, (y1 - y0) // 3))
+
+
+def _column(draw: ImageDraw.ImageDraw, x0: int, x1: int, code: str | None, small, mid, far: bool) -> None:
     """One consent column: a ruled box, the printed party code (or a blank field) and an empty signature line."""
     draw.rectangle((x0, COLUMN_TOP, x1, COLUMN_TOP + 190), outline=RULE, width=3)
     draw.line((x0, COLUMN_TOP + 56, x1, COLUMN_TOP + 56), fill=RULE, width=2)
     if code:
-        draw.text((x0 + 24, COLUMN_TOP + 14), code, font=mid, fill=INK)
+        _label(draw, (x0 + 24, COLUMN_TOP + 14), code, mid, INK, far)
     else:
-        draw.text((x0 + 24, COLUMN_TOP + 14), "A-", font=mid, fill=INK)
+        _label(draw, (x0 + 24, COLUMN_TOP + 14), "A-", mid, INK, far)
         draw.line((x0 + 76, COLUMN_TOP + 44, x0 + 220, COLUMN_TOP + 44), fill=FAINT, width=2)   # the code was never filled in
     draw.line((x0 + 24, COLUMN_TOP + 150, x1 - 24, COLUMN_TOP + 150), fill=INK, width=2)        # signature line, empty
-    draw.text((x0 + 24, COLUMN_TOP + 158), "x", font=small, fill=FAINT)
+    _label(draw, (x0 + 24, COLUMN_TOP + 158), "x", small, FAINT, far)
     draw.rectangle((x1 - 70, COLUMN_TOP + 74, x1 - 24, COLUMN_TOP + 120), outline=RULE, width=2)    # date box, empty
 
 
-def page() -> Image.Image:
+SHEET_WIDTH = 156
+
+
+def _printed(far: bool = False) -> Image.Image:
     sheet = Image.new("RGB", (W, H), PAPER)
     draw = ImageDraw.Draw(sheet)
     small = ImageFont.truetype(str(FONT), 22)
     mid = ImageFont.truetype(str(FONT), 34)
     big = ImageFont.truetype(str(FONT), 132)
     # header: form code and a ruled band, like the factory ledger
-    draw.text((300, 78), "SQ-07 / R", font=mid, fill=INK)
-    draw.text((980, 84), "2 / 2", font=small, fill=FAINT, anchor="ra")
+    _label(draw, (300, 78), "SQ-07 / R", mid, INK, far)
+    _label(draw, (980, 84), "2 / 2", small, FAINT, far, anchor="ra")
     draw.line((290, 132, 990, 132), fill=INK, width=3)
     for y in (164, 192, 220):   # the clause lines above, too small to read at this distance
         rng = random.Random(y)
@@ -89,12 +101,23 @@ def page() -> Image.Image:
             draw.line((x, y, min(x + length, 980), y), fill=(150, 142, 120), width=6)
             x += length + rng.randint(10, 22)
     # the fee
-    draw.text((640, 298), "480,000", font=big, fill=INK, anchor="mm")
+    _label(draw, (640, 298), "480,000", big, INK, far, anchor="mm")   # kept for the close-up: the wide shots must not give it away
     draw.line((330, 374, 950, 374), fill=RULE, width=2)
-    _column(draw, *COLUMNS[0], "R-0417", small, mid)
-    _column(draw, *COLUMNS[1], None, small, mid)
+    _column(draw, *COLUMNS[0], "R-0417", small, mid, far)
+    _column(draw, *COLUMNS[1], None, small, mid, far)
     _staple(draw, PAGE[0] + 22, PAGE[1] + 30)
-    return lay_on_table(sheet, PAGE, 480, TILT, BASEMENT_LAMP)
+    return sheet
+
+
+def page() -> Image.Image:
+    return lay_on_table(_printed(), PAGE, 480, TILT, BASEMENT_LAMP)
+
+
+def sheet_on_ledger() -> Image.Image:
+    """The same page seen from across the room: clipped over the open ledger on the basement desk."""
+    sheet = _printed(far=True).crop(PAGE)
+    ImageDraw.Draw(sheet).rectangle((0, 0, sheet.width - 1, sheet.height - 1), outline=INK, width=8)
+    return sheet.resize((SHEET_WIDTH, round(sheet.height * SHEET_WIDTH / sheet.width)), Image.LANCZOS)
 
 
 def main() -> int:
@@ -103,7 +126,10 @@ def main() -> int:
         return 1
     OUT.mkdir(parents=True, exist_ok=True)
     page().save(OUT / "ch5_appendix__page.png")
-    print(f"wrote {OUT.relative_to(ROOT).as_posix()}/ch5_appendix__page.png")
+    sheet = sheet_on_ledger()
+    sheet.save(OUT / "ch5_appendix__sheet.png")
+    Image.new("RGB", sheet.size, (128, 128, 255)).save(OUT / "ch5_appendix__sheet_n.png")
+    print(f"wrote {OUT.relative_to(ROOT).as_posix()}/ch5_appendix__page.png and ch5_appendix__sheet.png")
     return 0
 
 

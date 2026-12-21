@@ -11,6 +11,17 @@
    ],
    "path": "res://art/environment/stages/ch6_harbor_plaza.webp",
    "source": "193f547d046121ff"
+  },
+  "ch5_basement_archive": {
+   "level": "ch5_basement_archive",
+   "rect": [
+    440,
+    160,
+    384,
+    216
+   ],
+   "path": "res://art/environment/stages/ch5_basement_archive.webp",
+   "source": "0efe7f3107d2ad61"
   }
  }
 }

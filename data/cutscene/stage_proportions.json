@@ -393,6 +393,22 @@
    "kind": "high_back_chair",
    "exempt": "讀取頭盔的立架不是家具，沒有通用尺寸；照關卡同一個大小，頭盔在凜的頭附近"
   },
+  "basement__notebook_desk": {
+   "kind": "table",
+   "exempt": "照關卡同一張小書桌的大小（桌面約 0.28H，比一般桌矮），貼圖高度含檯燈"
+  },
+  "basement__fee_ledger": {
+   "kind": "notebook",
+   "exempt": "照關卡同一個大小：立著翻開的大帳本，比一般筆記本高"
+  },
+  "basement__cash_envelopes": {
+   "kind": "notebook",
+   "exempt": "照關卡同一個大小：一疊鈔票和信封，比一般筆記本高"
+  },
+  "basement__kerosene_heater": {
+   "kind": "low_table",
+   "exempt": "煤油暖爐沒有通用尺寸；照關卡同一個大小（約 0.4H）"
+  },
   "harbor_plaza__loudspeaker_pole": {
    "kind": "loudspeaker_pole"
   },

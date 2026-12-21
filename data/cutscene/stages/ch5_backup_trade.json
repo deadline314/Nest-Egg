@@ -1,68 +1,54 @@
 {
  "camera": {
   "pos": [
-   300,
-   276
+   480,
+   206
   ],
-  "zoom": 0.95
+  "zoom": 0.7
  },
  "floor": 320.0,
  "layers": [
   {
    "kind": "gradient",
-   "top": "#141310",
-   "bottom": "#221e18",
+   "top": "#000000",
+   "bottom": "#000000",
    "parallax": 0.0
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scenes/basement.webp",
+   "path": "res://art/environment/stages/ch5_basement_archive.webp",
    "pos": [
-    -64,
-    -36.0
+    -60.4,
+    -96.0
    ],
-   "scale": 0.5,
+   "scale": 0.65,
    "filter": "linear",
    "source_width": 1536
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scenes/basement_floor_ext.png",
+   "path": "res://art/environment/scene_props/basement/basement__notebook_desk.png",
    "pos": [
-    -64,
-    396.0
+    -81.2,
+    253.7
    ],
-   "scale": 0.5,
+   "scale": 0.26,
    "filter": "linear",
-   "source_width": 1536
+   "source_width": 206,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
   },
   {
-   "kind": "glow",
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/basement/basement__cash_envelopes.png",
    "pos": [
-    331.0,
-    40.0
+    -81.2,
+    247.2
    ],
-   "radius": 150,
-   "color": "#ffd59a",
-   "intensity": 0.7,
-   "additive": true,
-   "alpha": 0.3,
-   "pulse": 0.04,
-   "pulse_depth": 0.08
-  },
-  {
-   "kind": "glow",
-   "pos": [
-    646.0,
-    262.0
-   ],
-   "radius": 70,
-   "color": "#ff9a4a",
-   "intensity": 0.6,
-   "additive": true,
-   "alpha": 0.35,
-   "pulse": 0.7,
-   "pulse_depth": 0.12
+   "scale": 0.1628,
+   "filter": "linear",
+   "source_width": 369,
+   "support": "放在那張桌子上，和關卡同一個位置"
   },
   {
    "kind": "sprite",
@@ -73,50 +59,117 @@
    ],
    "scale": 0.3255,
    "filter": "linear",
-   "source_width": 250
+   "source_width": 250,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
   },
   {
    "kind": "sprite",
    "path": "res://art/environment/scene_props/basement/basement__anchor_helmet.png",
    "pos": [
-    294.0,
+    334.8,
     242.0
    ],
    "scale": 0.26,
    "filter": "linear",
-   "source_width": 150
+   "source_width": 150,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/basement/basement__kerosene_heater.png",
+   "pos": [
+    501.2,
+    261.5
+   ],
+   "scale": 0.217,
+   "filter": "linear",
+   "source_width": 248,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/basement/basement__notebook_desk.png",
+   "pos": [
+    792.4,
+    253.7
+   ],
+   "scale": 0.26,
+   "filter": "linear",
+   "source_width": 206,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/basement/basement__notebook_desk.png",
+   "pos": [
+    626.0,
+    253.7
+   ],
+   "scale": 0.26,
+   "filter": "linear",
+   "source_width": 206,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/basement/basement__fee_ledger.png",
+   "pos": [
+    626.0,
+    247.2
+   ],
+   "scale": 0.1631,
+   "filter": "linear",
+   "source_width": 279,
+   "support": "放在那張桌子上，和關卡同一個位置"
+  },
+  {
+   "kind": "glow",
+   "pos": [
+    230.0,
+    31.0
+   ],
+   "radius": 130,
+   "color": "#ffd59a",
+   "intensity": 0.6,
+   "additive": true,
+   "alpha": 0.22,
+   "pulse": 0.04,
+   "pulse_depth": 0.1
+  },
+  {
+   "kind": "glow",
+   "pos": [
+    528.2,
+    300.0
+   ],
+   "radius": 60,
+   "color": "#ff9a4a",
+   "intensity": 0.5,
+   "additive": true,
+   "alpha": 0.3,
+   "pulse": 0.7,
+   "pulse_depth": 0.15
   },
   {
    "kind": "sprite",
    "id": "appendix_paper",
-   "path": "res://art/environment/stages/ch4_homecoming_ledger_flat.png",
+   "path": "res://art/environment/scene_props/ch5_appendix/ch5_appendix__sheet.png",
    "pos": [
-    496.0,
-    229.0
+    627.5,
+    251.4
    ],
-   "pivot": [
-    48,
-    84
-   ],
-   "scale": 0.21,
-   "source_width": 96,
+   "scale": 0.2436,
+   "source_width": 156,
    "filter": "linear",
-   "modulate": "#c7b795",
-   "support": "平放在牆邊桌子的桌面上"
+   "support": "立在小桌子的桌面上，靠著翻開的帳本"
   }
  ],
  "furniture": [
-  {
-   "id": "wall_table",
-   "kind": "table",
-   "rect": [
-    332.0,
-    229.0,
-    244.0,
-    65.0
-   ],
-   "support": "背景畫的桌子靠牆，桌腳在後面的地面 y294，比演員站的地毯前緣深"
-  },
   {
    "id": "anchor_chair",
    "kind": "high_back_chair",

@@ -10,11 +10,11 @@
 """
 from __future__ import annotations
 
-import json
 from math import pi
 
 from build_ch1_story import actor, stage, wait
-from ch2_stages import ROOT, Stage, prop_layer, prop_size
+from ch2_stages import Stage
+from level_set import LevelSet
 
 STAGE_ID = "ch6_plaza_speaker"
 FLOOR = 296          # 廣場地面（關卡的走道線）
@@ -22,7 +22,6 @@ SCALE = 2.0          # 演員縮放，也是關卡像素 → 舞台的倍率
 POLE_X = 400         # 擴音喇叭桿的中心；關卡的座標以這根桿子對齊
 POLE = "harbor_plaza__loudspeaker_pole"
 LEVEL_ID = "ch6_harbor_plaza"
-TILE = 16
 RIN_X = 350          # 站在喇叭桿左邊、面向它
 # 復原隊伍：五個人面向左邊的申請亭，間距約三分之一個身高；看得到的那幾個人每個鏡頭都在同一個位置。
 # 圖層組只有四組，凜用最前面一組，相鄰的人用不同組。phase 讓每個人的呼吸和小動作不同拍。
@@ -51,27 +50,12 @@ QUEUE = (
 PAUSES = (2.0, 1.4, 1.2, 1.0)  # 開頭只有雨聲的廣場、念完名字、認出聲音、燈說完
 
 
-def _set() -> list[dict]:
-    """關卡的背景照片和擺設，換成舞台座標（人和喇叭桿的距離跟關卡一樣）。"""
-    plate = json.loads((ROOT / "data/cutscene/stage_plates.json").read_text(encoding="utf-8"))["plates"][LEVEL_ID]
-    props = json.loads((ROOT / f"data/levels/{LEVEL_ID}_map.json").read_text(encoding="utf-8"))["props"]
-    left, _, width, _ = plate["rect"]
-    at = {prop["id"]: prop["x"] * TILE + prop.get("dx", 0) for prop in props}
-    pole = at[POLE] + prop_size("harbor_plaza", POLE)[0] / 2
-    layers = [{"kind": "sprite", "path": plate["path"], "pos": [round(POLE_X + (left - pole) * SCALE, 1), -36.0],
-               "scale": 0.5, "filter": "linear", "source_width": 1536}]
-    for prop in props:
-        scene = prop["id"].split("__")[0]
-        if left < at[prop["id"]] + prop_size(scene, prop["id"])[0] and at[prop["id"]] < left + width:
-            layers.append({**prop_layer(scene, prop["id"], POLE_X + (at[prop["id"]] - pole) * SCALE, FLOOR, SCALE, glow=True),
-                           "support": "立在廣場地面上，和關卡同一個位置"})
-    return layers
-
+SET = LevelSet(LEVEL_ID, floor=FLOOR, scale=SCALE, anchor=POLE, anchor_x=POLE_X, centered=True)
 
 STAGE = Stage(
     STAGE_ID, floor=FLOOR, scale=SCALE, shot=(321, 238, 0.85),
     layers=({"kind": "gradient", "top": "#04041a", "bottom": "#000000", "parallax": 0.0},
-            *_set(),
+            *SET.layers(-36.0),
             {"kind": "sprite", "id": UMBRELLA, "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__broken_umbrella.png",
              "source_width": 364, "pos": [144, 155], "scale": UMBRELLA_SCALE, "filter": "linear", "visible": False,
              "depth": "front", "support": "排隊的人撐在手上"},

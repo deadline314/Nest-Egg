@@ -35,8 +35,7 @@
    "scale": 0.3119,
    "filter": "linear",
    "source_width": 1024,
-   "glow": true,
-   "support": "立在廣場地面上，和關卡同一個位置"
+   "support": "放在地面上，和關卡同一個位置"
   },
   {
    "kind": "sprite",
@@ -49,7 +48,7 @@
    "filter": "linear",
    "source_width": 259,
    "glow": true,
-   "support": "立在廣場地面上，和關卡同一個位置"
+   "support": "放在地面上，和關卡同一個位置"
   },
   {
    "kind": "sprite",
@@ -62,7 +61,7 @@
    "filter": "linear",
    "source_width": 74,
    "glow": true,
-   "support": "立在廣場地面上，和關卡同一個位置"
+   "support": "放在地面上，和關卡同一個位置"
   },
   {
    "kind": "sprite",
@@ -75,7 +74,7 @@
    "filter": "linear",
    "source_width": 183,
    "glow": true,
-   "support": "立在廣場地面上，和關卡同一個位置"
+   "support": "放在地面上，和關卡同一個位置"
   },
   {
    "kind": "sprite",
@@ -88,7 +87,7 @@
    "filter": "linear",
    "source_width": 349,
    "glow": true,
-   "support": "立在廣場地面上，和關卡同一個位置"
+   "support": "放在地面上，和關卡同一個位置"
   },
   {
    "kind": "sprite",
