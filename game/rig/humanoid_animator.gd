@@ -61,7 +61,8 @@ const DEFAULT_MOTION := {
 	"crouch": {"hip_drop": 8.0, "hip": 0.0, "chest": 0.18, "legs": [-1.25, 2.05, -0.55, 1.85], "feet": [], "kneel": {}, "squat": {}, "walk": {}},
 	# 空手時手臂怎麼垂、怎麼擺：hang＝[前上臂, 前前臂, 後上臂, 後前臂]（弧度；負的往前）。前手垂在身側、後手略往前，
 	# 兩隻手臂的角度不能一樣，否則站著時會並排在同一側，看起來像一邊長了兩隻手。swing＝滿速時上臂前後擺的幅度，停下來就不擺。
-	"arms": {"hang": [0.02, -0.18, -0.2, -0.28], "swing": 0.38},
+	# run_bend：跑起來時手肘再多彎多少（弧度），走路不彎；0＝跑步也垂著手（原本的樣子）。
+	"arms": {"hang": [0.02, -0.18, -0.2, -0.28], "swing": 0.38, "run_bend": 0.0},
 	"air": {"rise": {"chest": 0.05, "legs": [-0.95, 1.4, 0.35, 0.7]}, "fall": {"chest": -0.05, "legs": [-0.35, 0.45, 0.45, 0.25]},
 			"apex": {"chest": 0.0, "legs": [-0.6, 0.9, 0.4, 0.5]}, "apex_speed": 0.0, "takeoff": {"time": 0.0, "chest": 0.0, "legs": [0.0, 0.0, 0.0, 0.0]}},
 	"dash": {"forward": {"chest": 0.38, "legs": [-1.0, 0.6, 0.85, 1.0]}, "back": {"chest": -0.22, "legs": [0.5, 0.9, -0.7, 0.4]}, "hip_drop": 0.0},
@@ -1486,7 +1487,7 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 		else:
 			var hang := _arm_hang()
 			_set_rotation(&"arm_front_upper", hang[0] + sin(_phase) * _arm_swing(input))
-			_set_rotation(&"arm_front_lower", hang[1])
+			_set_rotation(&"arm_front_lower", hang[1] - _arm_run_bend(input))
 			_set_rotation(&"hand_front", HAND_FOLLOWS_FOREARM)
 	else:
 		if firearm_weight > 0.0 and not _guard_firearm_stow.is_empty():
@@ -1519,7 +1520,7 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 				var far_forward := float(_global_pos[&"leg_front_upper"].x) - float(_global_pos[&"arm_back_upper"].x)
 				far_hang.x = -asin(clampf(far_forward / far_reach, -0.6, 0.6)) - FAR_ARM_ELBOW * 0.5 - float(_global_angle.get(_rig.parent_of(&"arm_back_upper"), 0.0))
 			_set_rotation(&"arm_back_upper", far_hang.x + far_swing)
-			_set_rotation(&"arm_back_lower", far_hang.y)
+			_set_rotation(&"arm_back_lower", far_hang.y - _arm_run_bend(input))
 			_set_rotation(&"hand_back", HAND_FOLLOWS_FOREARM)
 	if guard_pose > 0.0 and _rig.has_bone(&"hand_back"):
 		var shoulder: Vector2 = _global_pos.get(&"arm_back_upper", anchor_point)
@@ -1864,6 +1865,11 @@ static func _brace_pair(source: Dictionary, defaults: Dictionary, key: String, s
 ## 空手時上臂的擺幅：跟著水平速度從 0 增加到 arms.swing（半速就擺滿），站著不擺。
 func _arm_swing(input: RigInput) -> float:
 	return float((_motion["arms"] as Dictionary).get("swing", 0.0)) * clampf(absf(input.velocity.x) / maxf(1.0, input.run_speed) * 2.0, 0.0, 1.0)
+
+
+## 空手跑步時手肘多彎的角度：半速（走路）以下不彎，接近滿速時到 arms.run_bend。
+func _arm_run_bend(input: RigInput) -> float:
+	return float((_motion["arms"] as Dictionary)["run_bend"]) * smoothstep(0.5, 0.9, absf(input.velocity.x) / maxf(1.0, input.run_speed))
 
 
 ## 兩段骨頭的 IK：手肘朝下彎，目標超出臂長時手臂伸直指向目標。hand_angle 為手部最終角度（骨架空間）。
