@@ -251,12 +251,19 @@ func _run() -> void:
 	await _finish()
 
 
-## 登場：不花時間、只決定人一出現時在哪裡、手上拿著什麼的步驟。
+## 登場：不花時間、只決定人一出現時在哪裡、手上拿著什麼的步驟。走路、開門、換姿勢、說話都不算，照舊等淡入完。
 static func _is_entrance(step: Variant) -> bool:
 	if not step is Dictionary:
 		return false
 	var kind := str(step.get("do", ""))
-	return kind in ["actor", "prop_hold"] or (kind == "reach" and is_zero_approx(float(step.get("time", 1.0))))
+	match kind:
+		"actor", "prop_hold":
+			return true
+		"reach":
+			return is_zero_approx(float(step.get("time", 1.0)))
+		"letterbox":
+			return not bool(step.get("wait", false))   # 不等待的黑邊步驟什麼都不做，不能擋在人登場之前
+	return false
 
 
 

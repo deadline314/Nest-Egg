@@ -220,8 +220,8 @@ def basement_light(wait):
     """CH1-3 的結尾：老 K 從廚房到店面，解開櫃台左邊地下室門的鍊子下樓；凜跟到店面，看著門縫的光，掏出本子。"""
     return [
         _stage(0.4, {"basement_door": {"state": "default"}}, shot=(300, 291, 0.88)),
-        _actor("k", "old_k", 660, -1, 0, speaker="old_k"),
-        _move("k", 52, 2.0),
+        _actor("k", "old_k", 710, -1, 0, speaker="old_k"),  # 整個人在畫面外（右緣 664）：淡入時不能露出半個身體站著等
+        _move("k", 52, 2.16),
         _reach("k", (40, 232), time=0.4, angle=3.14),  # 解開門上的鍊子
         {"do": "sfx", "id": "door_locked", "volume": -14},
         _release("k", time=0.3),
@@ -231,8 +231,8 @@ def basement_light(wait):
         {"do": "remove", "id": "k"},
         {"do": "prop", "id": "basement_door", "state": "lit"},
         {"do": "sfx", "id": "door_steel_close", "volume": -14},
-        _actor("rin", "rin", 660, -1, 2, speaker="rin", pose="idle"),
-        _move("rin", 170, 1.6),
+        _actor("rin", "rin", 710, -1, 2, speaker="rin", pose="idle"),
+        _move("rin", 170, 1.76),
         wait(0.8),  # 看著門縫的光
         *take_out_notebook((161.0, 211.0)),
         *write_in_notebook(((158.0, 207.0), (155.0, 209.0))),

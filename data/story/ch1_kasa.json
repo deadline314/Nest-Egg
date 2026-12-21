@@ -7391,7 +7391,7 @@
      "id": "k",
      "kind": "old_k",
      "pos": [
-      660,
+      710,
       348
      ],
      "facing": -1,
@@ -7407,7 +7407,7 @@
       52,
       348
      ],
-     "time": 2.0,
+     "time": 2.16,
      "wait": true,
      "pose": "walk",
      "then": "idle"
@@ -7478,7 +7478,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      660,
+      710,
       348
      ],
      "facing": -1,
@@ -7495,7 +7495,7 @@
       170,
       348
      ],
-     "time": 1.6,
+     "time": 1.76,
      "wait": true,
      "pose": "walk",
      "then": "idle"

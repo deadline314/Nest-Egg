@@ -26,7 +26,7 @@ FLOOR_EDGE_ROW = 704   # 病房背景在這一列以下是平塗的灰帶；地�
 
 RIN_DOOR_X = 56.0
 RIN_TALK_X = 292.0
-EGRET_START_X = -40.0
+EGRET_START_X = -64.0  # 整個人在畫面外（左緣 -28）：淡入時不能露出半個身體
 EGRET_STAND_X = 352.0     # 站在塑膠椅左邊，對著棠自我介紹
 EGRET_SEAT_X = 368.0      # 坐在塑膠椅上（骨盆在椅面中間）
 STOOL_X = EGRET_SEAT_X - 13.0
@@ -143,11 +143,11 @@ def bedside_steps():
         stage(STAGE_ID, SHOT_ROOM["x"], SHOT_ROOM["y"], zoom=SHOT_ROOM["zoom"], fade_in=0.0, feet=FLOOR),
         dict(actor("egret", "egret", EGRET_START_X, FLOOR, facing=1, scale=SCALE, seat_sag=EGRET_SAG),
              layer=1, hands_still=True, expression="gentle"),
-        dict(actor("rin", "rin", EGRET_START_X - 40.0, FLOOR, facing=1, scale=SCALE), layer=0, hands_still=True),
+        dict(actor("rin", "rin", EGRET_START_X - 16.0, FLOOR, facing=1, scale=SCALE), layer=0, hands_still=True),
         letterbox(), fade(0.0, 1.6), wait(0.8),
         # 鷺先進門，一路走到雨窗邊；凜跟進來，停在門邊
         cam(**SHOT_WALK, t=4.4),
-        move("egret", EGRET_STAND_X, FLOOR, t=4.2, wait_for=False),
+        move("egret", EGRET_STAND_X, FLOOR, t=4.46, wait_for=False),
         wait(0.6),
         move("rin", RIN_DOOR_X, FLOOR, t=1.6),
         wait(1.0),

@@ -965,14 +965,14 @@ func _test_story_integration() -> void:
 func _test_entrance_during_reveal() -> void:
 	var person := {"do": "actor", "id": "a", "kind": "resident", "pos": [200, 290]}
 	var other := person.merged({"id": "b", "pos": [300, 290], "phase": 3.0}, true)
-	var scene := {"mode": "animated", "steps": [{"do": "scene", "id": "test_room", "fade": 1.0}, person, other, {"do": "wait", "time": 0.5}]}
+	var scene := {"mode": "animated", "steps": [{"do": "scene", "id": "test_room", "fade": 1.0}, {"do": "letterbox", "on": true}, person, other, {"do": "wait", "time": 0.5}]}
 	check(CutsceneChecker.validate("test_entrance", scene, _speakers()).is_empty(), "actors with an idle offset pass the checker")
 	var bad := {"mode": "animated", "steps": [{"do": "scene", "id": "test_room"}, person.merged({"phase": -1}, true)]}
 	check(not CutsceneChecker.validate("test_entrance", bad, _speakers()).is_empty(), "a negative idle offset is reported")
 	var player := _play(&"test_entrance", scene, 1.0)
 	for i in 3:
 		await runner.get_tree().process_frame
-	check(player._actors.size() == 2 and player._fade.color.a > 0.5 and player.steps_run == 3, "both actors stand on the stage before the picture has faded in (alpha %.2f, steps %d)" % [player._fade.color.a, player.steps_run])
+	check(player._actors.size() == 2 and player._fade.color.a > 0.5 and player.steps_run == 4, "both actors stand on the stage before the picture has faded in (alpha %.2f, steps %d)" % [player._fade.color.a, player.steps_run])
 	if player._actors.size() == 2:
 		check(not is_equal_approx((player._actors[&"a"] as CutsceneActor)._t, (player._actors[&"b"] as CutsceneActor)._t), "the second actor's idle motion runs ahead of the first")
 	player.speed = 40.0
@@ -981,6 +981,34 @@ func _test_entrance_during_reveal() -> void:
 
 func _test_real_data() -> void:
 	check(Story.validate().is_empty(), "所有章節劇本（含動畫場景）通過檢查")
+	var walk_ins := 0
+	for id: String in Story._scenes:
+		var steps: Array = Story._scenes[id].get("steps", [])
+		for index in steps.size():
+			if steps[index]["do"] == "scene":
+				walk_ins += _check_walk_ins(id, steps, index)
+	check(walk_ins > 0, "找得到淡入後走動的演員（%d 個）" % walk_ins)
+
+
+## 淡入時演員已經在場上：接著要走進來的人，起點不能卡在畫面邊緣露出半個身體。回傳檢查了幾個人。
+func _check_walk_ins(id: String, steps: Array, scene_index: int) -> int:
+	var shot: Dictionary = steps[scene_index]
+	var half_shot := 320.0 / float(shot.get("zoom", 1.0))
+	var centre := float((shot.get("pos", [320.0, 0.0]) as Array)[0])
+	var checked := 0
+	var index := scene_index + 1
+	while index < steps.size() and CutscenePlayer._is_entrance(steps[index]):
+		var step: Dictionary = steps[index]
+		index += 1
+		if step["do"] != "actor":
+			continue
+		var next_own := steps.slice(index).filter(func(later: Dictionary) -> bool: return later["do"] == "scene" or (later.get("id") == step["id"] and later["do"] in ["move", "actor", "remove"]))
+		if next_own.is_empty() or next_own[0]["do"] != "move":
+			continue
+		checked += 1
+		var from_edge := absf(absf(float(step["pos"][0]) - centre) - half_shot)
+		check(from_edge >= 11.0 * float(step.get("scale", 1.0)), "%s：「%s」走進來之前不能在畫面邊緣露出半個身體（離邊緣 %.0f）" % [id, step["id"], from_edge])
+	return checked
 
 
 ## 疊加演出（直接蓋在遊戲畫面上）、數字計數器、道具貼圖的自發光層。

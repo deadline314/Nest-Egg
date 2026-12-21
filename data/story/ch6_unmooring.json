@@ -326,7 +326,7 @@
      "id": "queue_worker",
      "kind": "night_worker",
      "pos": [
-      70,
+      82,
       296
      ],
      "facing": -1,
@@ -341,7 +341,7 @@
      "id": "queue_hawker",
      "kind": "ch2_hawker",
      "pos": [
-      108,
+      123,
       296
      ],
      "facing": 1,
@@ -355,7 +355,7 @@
      "id": "queue_nurse",
      "kind": "nurse",
      "pos": [
-      149,
+      171,
       296
      ],
      "facing": -1,
@@ -368,11 +368,35 @@
      "layer": 2
     },
     {
+     "do": "reach",
+     "id": "queue_nurse",
+     "hand": "front",
+     "space": "actor",
+     "to": [
+      -13.0,
+      -33.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "reach",
+     "id": "queue_nurse",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      -16.0,
+      -34.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
      "do": "actor",
      "id": "queue_umbrella",
      "kind": "resident",
      "pos": [
-      182,
+      205,
       296
      ],
      "facing": -1,
@@ -429,31 +453,17 @@
     },
     {
      "do": "actor",
-     "id": "queue_lamplighter",
+     "id": "queue_last",
      "kind": "harbor_lamplighter_demo",
      "pos": [
-      214,
-      296
-     ],
-     "facing": -1,
-     "scale": 2.0,
-     "weapon": "",
-     "phase": 7.5,
-     "layer": 1
-    },
-    {
-     "do": "actor",
-     "id": "queue_last",
-     "kind": "ch2_window_clerk",
-     "pos": [
-      262,
+      250,
       296
      ],
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
      "phase": 3.5,
-     "layer": 2
+     "layer": 1
     },
     {
      "do": "reach",
@@ -590,31 +600,17 @@
     },
     {
      "do": "actor",
-     "id": "queue_lamplighter",
+     "id": "queue_last",
      "kind": "harbor_lamplighter_demo",
      "pos": [
-      214,
-      296
-     ],
-     "facing": -1,
-     "scale": 2.0,
-     "weapon": "",
-     "phase": 7.5,
-     "layer": 1
-    },
-    {
-     "do": "actor",
-     "id": "queue_last",
-     "kind": "ch2_window_clerk",
-     "pos": [
-      262,
+      250,
       296
      ],
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
      "phase": 3.5,
-     "layer": 2
+     "layer": 1
     },
     {
      "do": "reach",
@@ -758,31 +754,17 @@
     },
     {
      "do": "actor",
-     "id": "queue_lamplighter",
+     "id": "queue_last",
      "kind": "harbor_lamplighter_demo",
      "pos": [
-      214,
-      296
-     ],
-     "facing": -1,
-     "scale": 2.0,
-     "weapon": "",
-     "phase": 7.5,
-     "layer": 1
-    },
-    {
-     "do": "actor",
-     "id": "queue_last",
-     "kind": "ch2_window_clerk",
-     "pos": [
-      262,
+      250,
       296
      ],
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
      "phase": 3.5,
-     "layer": 2
+     "layer": 1
     },
     {
      "do": "reach",
