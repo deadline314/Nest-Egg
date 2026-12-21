@@ -42,10 +42,27 @@
    "name_ja": "列に並ぶ女性",
    "color": "#cfc8b8",
    "portrait": "res://art/portraits/nurse.png"
+  },
+  "shen": {
+   "name": "沈望",
+   "color": "#e8e0d0",
+   "portrait": "res://art/portraits/ch2_shen.png",
+   "formal": true,
+   "name_en": "Shen Wang",
+   "name_ja": "沈望"
+  },
+  "line_notice": {
+   "name": "接線提示",
+   "name_en": "Line Notice",
+   "name_ja": "回線案内",
+   "color": "#a9b4c8",
+   "portrait": "res://art/portraits/system.png",
+   "formal": true
   }
  },
  "flag_defaults": {
   "ch6_roof_resolved": false,
+  "ch6_bath_care_done": false,
   "ch6_su_approach_confirmed": false,
   "ch6_yard_gauge_read": false,
   "ch6_relay_water_diverted": false,
@@ -58,7 +75,8 @@
   "ch6_ali_rain_arrived_on_time": false,
   "ch6_ali_rain_arrival_resolved": false,
   "ch6_broadcast_complete": false,
-  "ch6_broadcast_settled": false
+  "ch6_broadcast_settled": false,
+  "ch6_shen_call_answered": false
  },
  "transactions": {},
  "derived_flags": {},
@@ -321,6 +339,72 @@
    "background_en": "The business on the roof is over. Wake is giving the broadcast result over the plaza speaker.",
    "reward_ja": "放送の結果を確認した。",
    "reward_en": "The broadcast result is confirmed."
+  },
+  {
+   "id": "ch6_booth_call",
+   "kind": "main",
+   "title": "接聽電話亭的來電",
+   "background": "播出的結果出來後，電話亭巷的電話響了。",
+   "reward": "沈望的來電已接聽。",
+   "complete_flag": "ch6_shen_call_answered",
+   "steps": [
+    {
+     "title": "在電話亭接聽沈望的來電，再回當舖。",
+     "complete_flag": "ch6_shen_call_answered",
+     "location": {
+      "level": "res://data/levels/ch6_harbor_plaza.tres",
+      "cell": [
+       4,
+       19
+      ]
+     },
+     "title_ja": "電話ボックスで沈望からの着信に出てから、質屋へ戻る。",
+     "title_en": "Answer Shen Wang's call at a phone booth, then go back to the pawnshop."
+    }
+   ],
+   "visible_flags": [
+    "ch6_broadcast_settled"
+   ],
+   "completion_requires_steps": true,
+   "title_ja": "電話ボックスの着信に出る",
+   "title_en": "Answer the Booth Phone",
+   "background_ja": "放送の結果が出たあと、電話ボックスの路地で電話が鳴りだした。",
+   "background_en": "After the broadcast result came in, the phone in the phone alley started ringing.",
+   "reward_ja": "沈望からの電話に出た。",
+   "reward_en": "Shen Wang's call has been answered."
+  },
+  {
+   "id": "ch6_go_home",
+   "kind": "main",
+   "title": "回當舖",
+   "background": "沈望的電話接完了，凜要先回當舖。",
+   "reward": "凜已回到當舖。",
+   "complete_flag": "ch6_bath_care_done",
+   "steps": [
+    {
+     "title": "從港區廣場回當舖。",
+     "complete_flag": "ch6_bath_care_done",
+     "location": {
+      "level": "res://data/levels/ch6_pawnshop.tres",
+      "cell": [
+       71,
+       19
+      ]
+     },
+     "title_ja": "港区広場から質屋に戻る。",
+     "title_en": "Go back to the pawnshop from Harbor Plaza."
+    }
+   ],
+   "visible_flags": [
+    "ch6_shen_call_answered"
+   ],
+   "completion_requires_steps": true,
+   "title_ja": "質屋に戻る",
+   "title_en": "Back to the Pawnshop",
+   "background_ja": "沈望との電話が終わった。凜はまず質屋に戻る。",
+   "background_en": "The call with Shen Wang is over. Rin is going back to the pawnshop first.",
+   "reward_ja": "凜は質屋に戻った。",
+   "reward_en": "Rin is back at the pawnshop."
   }
  ],
  "scenes": {
@@ -5213,6 +5297,446 @@
     "equals": true
    }
   },
+  "ch6_t_shen_call_offer": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch5_booth_call",
+     "pos": [
+      196.0,
+      215.3
+     ],
+     "zoom": 2.4,
+     "fade": 0.4
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "lamp_on",
+     "time": 0.0
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      182.0,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      9.0,
+      24.0
+     ],
+     "time": 0.5,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ],
+     "space": "prop",
+     "prop": "booth_handset"
+    },
+    {
+     "do": "prop_visible",
+     "id": "booth_handset",
+     "visible": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "booth_handset",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      9.0,
+      24.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop",
+     "id": "booth_phone",
+     "state": "off_hook"
+    },
+    {
+     "do": "sfx",
+     "id": "phone_pickup",
+     "volume": -18
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      185.0,
+      189.0
+     ],
+     "time": 0.6,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "say",
+     "speaker": "line_notice",
+     "text": "來話署名是沈望。這通電話由舊線轉入。",
+     "ja": "発信者の署名は沈望。この通話は旧回線から転送されています。",
+     "en": "The caller is signed Shen Wang. This call is coming in over an old line."
+    },
+    {
+     "do": "choice",
+     "text": "來話署名是沈望。這通電話由舊線轉入。",
+     "default": "leave",
+     "options": [
+      {
+       "id": "answer",
+       "text": "接聽來電。",
+       "explanation": "把電話接進來。",
+       "target": "ch6_t_shen_call",
+       "ja": "電話に出る。",
+       "en": "Answer the call.",
+       "explanation_ja": "電話をつなぐ。",
+       "explanation_en": "Put the call through."
+      },
+      {
+       "id": "leave",
+       "text": "先掛上。",
+       "explanation": "電話會繼續響，可以再回來接。",
+       "ja": "いったん切る。",
+       "en": "Hang up for now.",
+       "explanation_ja": "電話は鳴り続ける。あとで戻って出られる。",
+       "explanation_en": "The phone keeps ringing. You can come back and answer it."
+      }
+     ],
+     "cancel_choice_on_back": true,
+     "ja": "発信者の署名は沈望。この通話は旧回線から転送されています。",
+     "en": "The caller is signed Shen Wang. This call is coming in over an old line."
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_broadcast_settled",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_shen_call_answered",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch6_t_shen_call": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch5_booth_call",
+     "pos": [
+      196.0,
+      215.3
+     ],
+     "zoom": 2.4,
+     "fade": 0.0
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "lamp_on",
+     "time": 0.0
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      182.0,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "prop",
+     "id": "booth_phone",
+     "state": "off_hook"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      9.0,
+      24.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ],
+     "space": "prop",
+     "prop": "booth_handset"
+    },
+    {
+     "do": "prop_visible",
+     "id": "booth_handset",
+     "visible": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "booth_handset",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      9.0,
+      24.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      185.0,
+      189.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 1.4
+    },
+    {
+     "do": "say",
+     "speaker": "shen",
+     "text": "來找我。",
+     "ja": "会いに来て。",
+     "en": "Come find me."
+    },
+    {
+     "do": "camera",
+     "pos": [
+      186.0,
+      216.9
+     ],
+     "zoom": 2.6,
+     "time": 2.0
+    },
+    {
+     "do": "wait",
+     "time": 1.6
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      168.0,
+      212.0
+     ],
+     "time": 0.7,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "我知道她聽到了。我要先回當舖。",
+     "ja": "聞いてたのはわかってる。先に質屋へ戻る。",
+     "en": "I know she heard it. I'm going back to the pawnshop first."
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "camera",
+     "pos": [
+      196.0,
+      215.3
+     ],
+     "zoom": 2.4,
+     "time": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      165.6996,
+      195.3288
+     ],
+     "time": 0.6,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "prop_release",
+     "id": "booth_handset"
+    },
+    {
+     "do": "prop_visible",
+     "id": "booth_handset",
+     "visible": false
+    },
+    {
+     "do": "prop_move",
+     "id": "booth_handset",
+     "to": [
+      165.6996,
+      190.3448
+     ],
+     "time": 0
+    },
+    {
+     "do": "prop",
+     "id": "booth_phone",
+     "state": "default"
+    },
+    {
+     "do": "sfx",
+     "id": "phone_hangup",
+     "volume": -22
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.4,
+     "wait": true
+    },
+    {
+     "do": "camera",
+     "pos": [
+      196.0,
+      202.9
+     ],
+     "zoom": 1.5,
+     "time": 1.6
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
+    },
+    {
+     "do": "wait",
+     "time": 1.8
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.8
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_broadcast_settled",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_shen_call_answered",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_shen_call_answered",
+     "value": true
+    }
+   ],
+   "cancel_on_skip": true,
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_shen_call_revisit": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "這是上一通來電的紀錄。",
+     "ja": "前の着信の記録だ。",
+     "en": "This is the record of the last call."
+    },
+    {
+     "do": "say",
+     "speaker": "line_notice",
+     "text": "來話署名是沈望。這通電話由舊線轉入。",
+     "ja": "発信者の署名は沈望。この通話は旧回線から転送されています。",
+     "en": "The caller is signed Shen Wang. This call is coming in over an old line."
+    },
+    {
+     "do": "say",
+     "speaker": "shen",
+     "text": "來找我。",
+     "ja": "会いに来て。",
+     "en": "Come find me."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch6_shen_call_answered",
+    "equals": true
+   }
+  },
   "ch6_dispatch_plaza_intercom": {
    "mode": "dispatch",
    "routes": [
@@ -6190,6 +6714,35 @@
       }
      },
      "target": "ch6_t_sheet_waiting"
+    }
+   ]
+  },
+  "ch6_dispatch_booth_call": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "flag": "ch6_shen_call_answered",
+      "equals": true
+     },
+     "target": "ch6_t_shen_call_revisit"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_broadcast_settled",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch6_shen_call_answered",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_shen_call_offer"
     }
    ]
   }

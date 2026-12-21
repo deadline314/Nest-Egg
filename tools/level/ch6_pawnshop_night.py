@@ -5,11 +5,11 @@
 這裡只留場地，並把 6.09 要用的位置寫在 SPOTS（止滑凳、乾衣與浴巾、扶手、屏風）。
 """
 
-# 回當舖的門要等劇本 6.08 接過沈望的來電才開；那個旗標由 NE-569 寫，現在先用控制室的決定（6.04）擋住，
-# 讓第六章前半回不了家（燈說老 K 在櫃台後面睡著了，店裡還沒有人物與互動）。
-HOME_GATE = "ch6_control_call_decided"
-HOME_LOCK = "廣播站那邊還沒處理完。"
-HOME_LOCK_COPY = ("The broadcast station still needs you.", "放送局の用事がまだ済んでいない。")
+# 回當舖的門要等劇本 6.08 接過沈望的來電才開（旗標由 tools/story/ch6_shen_call.py 寫）。
+# 門鎖著的時候可能是廣播站的事還沒完，也可能是電話還沒接，所以提示只說外面的事還沒做完，要做什麼看任務目標。
+HOME_GATE = "ch6_shen_call_answered"
+HOME_LOCK = "外面的事還沒做完。"
+HOME_LOCK_COPY = ("There's still something to do out here.", "外の用事がまだ残っている。")
 PORTALS = (
     ("⌂", "plaza_pawnshop", "ch6_pawnshop", "pawnshop_plaza", "hidden", HOME_GATE, HOME_LOCK,
      ("回當舖", "Go back to the pawnshop", "質屋に戻る")),

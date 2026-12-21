@@ -1133,7 +1133,7 @@
   "art/environment/scene_props/ch5_appendix/ch5_appendix__page.png": {"sha": "c4f8f16f7e4e759a", "verdict": "ok", "text": "SQ-07 / R、480,000、R-0417、A-"},
   "art/environment/scene_props/ch5_appendix/ch5_appendix__sheet.png": {"sha": "bd8b0abb9ba1f11a", "verdict": "lines", "text": "桌上那張附約"},
   "art/environment/scene_props/ch5_call/ch5_call__booth_off_hook.png": {"sha": "9e18a8de7bd4b6cd", "verdict": "lines", "text": "門楣鐵牌：兩道短線"},
-  "art/environment/scene_props/ch5_call/ch5_call__handset.png": {"sha": "b58a68595f45d354", "verdict": "none"},
+  "art/environment/scene_props/ch5_call/ch5_call__handset.png": {"sha": "aa1ad3ae727fe4b4", "verdict": "none"},
   "art/environment/scene_props/ch5_offer/ch5_offer__page.png": {"sha": "e6109f9f892e87a0", "verdict": "ok", "text": "C-09 / R、480,000、R-0417"},
   "art/environment/scene_props/ch5_shop/ch5_shop__tag_back.png": {"sha": "f76f30a640eae174", "verdict": "none"},
   "art/environment/scene_props/ch5_shop/ch5_shop__tag_blank.png": {"sha": "e03baff09b54f27c", "verdict": "lines", "text": "空白吊牌的線條"},

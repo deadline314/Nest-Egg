@@ -148,7 +148,7 @@ func target_gains() -> Dictionary:
 				continue
 			var at: Vector2 = emitter.to_global(entry[1])
 			if (view[1] as Rect2).grow(8.0).has_point(at):
-				best = maxf(best, nearness(at.distance_to(view[0]), range_px))
+				best = maxf(best, nearness(at.distance_to(view[0]), float((kinds.get(String(kind), {}) as Dictionary).get("range", range_px))))
 		if best > 0.0:
 			result[kind] = best
 	var ordered := result.keys()

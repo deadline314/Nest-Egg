@@ -737,6 +737,41 @@
           }
         ]
       }
+    },
+    {
+      "id": "ch6_t_shen_call",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch5_paymaster_phone.tres",
+      "levels": [
+        "res://data/levels/ch5_phone_alley.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_broadcast_settled",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_shen_call_answered",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_shen_call_answered",
+            "value": true
+          }
+        ]
+      }
     }
   ]
 }

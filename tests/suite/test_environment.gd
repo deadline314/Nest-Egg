@@ -1034,6 +1034,23 @@ func _test_training_art() -> void:
 	TrainingArt.clear_cache()
 
 
+## 來電的電話亭（NE-569）：沒有來電時燈熄著、沒有聲音；來電時燈亮、鈴聲跟著亭子；接過就都停。
+func _check_booth_ring(holder: Node2D) -> void:
+	var calls := &"ch6_broadcast_settled"
+	var answered := &"ch6_shen_call_answered"
+	for flag: StringName in [calls, answered]:
+		GameState.set_flag(flag, false, false)
+	var booth := PropReaction.attach(holder, "ch6_booth_ring", Vector2(23.8, 75.0))
+	var rings := func() -> bool: return Ambience.prop_loops.has_emitter(&"phone", booth)
+	check(booth != null and not booth._lamp_lit() and not booth._light.visible and not rings.call(), "a booth without a call is dark and quiet")
+	GameState.set_flag(calls, true, false)
+	check(booth._lamp_lit() and booth._light.visible and rings.call(), "the incoming call lights the telephone and rings from the booth")
+	GameState.set_flag(answered, true, false)
+	check(not booth._lamp_lit() and not booth._light.visible and not rings.call(), "answering stops the light and the ringing")
+	for flag: StringName in [calls, answered]:
+		GameState.set_flag(flag, false, false)
+
+
 ## 擺設依劇情旗標換樣子（NE-240）：交接櫃的燈依交盤進度換色；玩家在場時回執才一格一格送出來，
 ## 進關卡時旗標已成立就直接是結果、不重播；回執被拿走就不見；不存在的反應回傳 null，擺設照常。
 func _test_prop_reaction() -> void:
@@ -1047,6 +1064,7 @@ func _test_prop_reaction() -> void:
 	var holder := Node2D.new()
 	runner.add_child(holder)
 	_check_pump_panel_lamp(holder)
+	_check_booth_ring(holder)
 	var size := Vector2(19.5, 57.0)
 	var reaction := PropReaction.attach(holder, "handoff_cabinet", size)
 	check(reaction != null, "the handoff cabinet reaction is defined")

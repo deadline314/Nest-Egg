@@ -20,12 +20,16 @@ ROOT = Path(__file__).resolve().parents[2]
 BOOTH = ROOT / "art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_warm.png"
 OUT = ROOT / "art/environment/scene_props/ch5_call"
 HANDSET_BOX = (54, 190, 73, 237)   # 話筒在亭子貼圖裡的範圍（左邊掛著的那支；右邊是掛鉤與話機，下面是玻璃的橫框）
-DARK = 150                         # 比背板暗的就是話筒（背板被燈照成暖橘，亮度約 180；話筒邊緣混了背板色也算進來）
+DARK = 150                         # 補空位用的寬範圍：話筒、它的邊緣和落在背板上的影子，一起補掉才不留輪廓
+BODY = 36                          # 拿在手上的只有話筒本身；影子和背板都比它亮，切進來手上會多一塊方形的牆
+HIDDEN = 6                         # 話筒口下面被玻璃的橫框擋住的幾列，照話筒口最寬的那一列補回來
+MOUTH_ROW = 44
+ROUNDED = {0: 2, 1: 1}             # 補完的下端最下面兩列，左右各收幾個像素
 
 
-def _is_handset(pixel: tuple[int, int, int, int]) -> bool:
+def _is_handset(pixel: tuple[int, int, int, int], limit: int = DARK) -> bool:
     r, g, b, a = pixel
-    return a > 200 and (r * 299 + g * 587 + b * 114) // 1000 < DARK
+    return a > 200 and (r * 299 + g * 587 + b * 114) // 1000 < limit
 
 
 def _lifted(image: Image.Image, booth: Image.Image) -> Image.Image:
@@ -42,11 +46,21 @@ def _lifted(image: Image.Image, booth: Image.Image) -> Image.Image:
 
 def build(booth: Image.Image) -> tuple[Image.Image, Image.Image]:
     """回傳（話筒，摘下話筒的亭子）。"""
-    handset = booth.crop(HANDSET_BOX)
+    seen = booth.crop(HANDSET_BOX)
+    handset = Image.new("RGBA", (seen.width, seen.height + HIDDEN))
+    handset.paste(seen, (0, 0))
+    mouth = seen.crop((0, MOUTH_ROW, seen.width, MOUTH_ROW + 1))
+    for row in range(MOUTH_ROW, handset.height):
+        handset.paste(mouth, (0, row))
     pixels = handset.load()
     for y in range(handset.height):
+        # 從中線往兩側連著的才是話筒，旁邊零星的深色是影子
+        dark = "".join("x" if _is_handset(pixels[x, y], BODY) else " " for x in range(handset.width))
+        middle = handset.width // 2
+        body = list(range(len(dark[:middle].rstrip("x")), middle + len(dark[middle:].split(" ")[0]))) if dark[middle] == "x" else []
+        cut = ROUNDED.get(handset.height - 1 - y, 0)
         for x in range(handset.width):
-            if not _is_handset(pixels[x, y]):
+            if x not in body[cut:len(body) - cut]:
                 pixels[x, y] = (0, 0, 0, 0)
     return handset, _lifted(booth, booth)
 

@@ -487,5 +487,37 @@
  "金戒指一枚　退回": {
   "ja": "金の指輪一つ　返却",
   "en": "One gold ring — handed back"
+ },
+ "接聽電話亭的來電": {
+  "ja": "電話ボックスの着信に出る",
+  "en": "Answer the Booth Phone"
+ },
+ "播出的結果出來後，電話亭巷的電話響了。": {
+  "ja": "放送の結果が出たあと、電話ボックスの路地で電話が鳴りだした。",
+  "en": "After the broadcast result came in, the phone in the phone alley started ringing."
+ },
+ "沈望的來電已接聽。": {
+  "ja": "沈望からの電話に出た。",
+  "en": "Shen Wang's call has been answered."
+ },
+ "在電話亭接聽沈望的來電，再回當舖。": {
+  "ja": "電話ボックスで沈望からの着信に出てから、質屋へ戻る。",
+  "en": "Answer Shen Wang's call at a phone booth, then go back to the pawnshop."
+ },
+ "回當舖": {
+  "ja": "質屋に戻る",
+  "en": "Back to the Pawnshop"
+ },
+ "沈望的電話接完了，凜要先回當舖。": {
+  "ja": "沈望との電話が終わった。凜はまず質屋に戻る。",
+  "en": "The call with Shen Wang is over. Rin is going back to the pawnshop first."
+ },
+ "凜已回到當舖。": {
+  "ja": "凜は質屋に戻った。",
+  "en": "Rin is back at the pawnshop."
+ },
+ "從港區廣場回當舖。": {
+  "ja": "港区広場から質屋に戻る。",
+  "en": "Go back to the pawnshop from Harbor Plaza."
  }
 }

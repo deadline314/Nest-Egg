@@ -14,6 +14,7 @@ from ch6_broadcast_result import BOARD_STAGE, ROOF, SHEET_STAGE, add_broadcast_r
 from ch6_control_station_story import add_control_station  # noqa: E402
 from ch6_relay_water_story import add_relay_water  # noqa: E402
 from ch6_rain_route_story import add_rain_route  # noqa: E402
+import ch6_shen_call  # noqa: E402
 from ch6_studio_trial import PEOPLE  # noqa: E402
 from ch6_studio_trial_story import add_studio_trial  # noqa: E402
 import ch6_plaza_speaker  # noqa: E402
@@ -93,7 +94,9 @@ def build_spec():
     add_control_station(source, dispatch, REQUEST)
     add_rain_route(source, dispatch)
     add_broadcast_result(source, dispatch)
-    return ChapterSpec(CHAPTER_INFO, source, "ch6", dispatch, POINTS, flag_defaults={ROOF: False})
+    ch6_shen_call.add_shen_call(source, dispatch, CHAPTER)
+    return ChapterSpec(CHAPTER_INFO, source, "ch6", dispatch, {**POINTS, **ch6_shen_call.POINTS},
+                       flag_defaults={ROOF: False, ch6_shen_call.CARED: False})
 
 
 if __name__ == "__main__":

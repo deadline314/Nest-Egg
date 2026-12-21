@@ -501,7 +501,7 @@
 			"height": 24.0,
 			"id": "ch6_harbor_plaza",
 			"layout_path": "res://data/levels/ch6_harbor_plaza_map.json",
-			"sha256": "7748b96ff52edc00123cc0fafc079687305be42fcfd4b95972dec76dc7f296c8",
+			"sha256": "a820153b5baf707fc7f23a5dab6c6e1639fd75a692827a72ed4556aaea5bd7f4",
 			"tile_size": 16.0
 		},
 		{

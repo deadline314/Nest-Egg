@@ -4921,11 +4921,11 @@ localized_prompts = Dictionary[String, String]({
 "en": "{interact} Go back to the pawnshop",
 "ja": "{interact} 質屋に戻る"
 })
-requires_flag = &"ch6_control_call_decided"
-locked_text = "廣播站那邊還沒處理完。"
+requires_flag = &"ch6_shen_call_answered"
+locked_text = "外面的事還沒做完。"
 localized_locked_text = Dictionary[String, String]({
-"en": "The broadcast station still needs you.",
-"ja": "放送局の用事がまだ済んでいない。"
+"en": "There's still something to do out here.",
+"ja": "外の用事がまだ残っている。"
 })
 width = 30
 height = 63
@@ -5782,7 +5782,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch6_broadcast_outside.tres": "aba6c1d38660759b691c01a2d9d41a1e9b398a3980758e816dd350656ef51c48",
 "res://data/levels/ch6_broadcast_overpass.tres": "7b2153ae31dfafc0755fd4da0b658de506cda599c4ffb6824a4491c71a5ca40e",
 "res://data/levels/ch6_broadcast_roof.tres": "031b354fccd5674ce21f588bcf05116d2e6129f65f1f3e92650cd7aa5628c511",
-"res://data/levels/ch6_harbor_plaza.tres": "7748b96ff52edc00123cc0fafc079687305be42fcfd4b95972dec76dc7f296c8",
+"res://data/levels/ch6_harbor_plaza.tres": "a820153b5baf707fc7f23a5dab6c6e1639fd75a692827a72ed4556aaea5bd7f4",
 "res://data/levels/ch6_pawnshop.tres": "4d3859bd7b5c4a024346fe6693378a00d807f0ec224666232a9c22fbac3c8b10",
 "res://data/levels/ch6_pawnshop_bath.tres": "a6c761215e9f4583c12cb5767506a57e72a8c744ee2fe1d34198c848f73ef988",
 "res://data/levels/ch6_rain_chase_alley.tres": "0867ebe3bc9845dd5a4703a88febc573de958db736821e301d2d33e9486a333b",
@@ -5909,7 +5909,7 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch5_guitar.tres": "b6aa9c61a33633d44aa7a35ce00d47599e7db4c7d68e7b03477deb9496e87870",
 "res://data/npcs/ch5_inventory_board.tres": "7a3f3194fc900123ecf2cea6caeb67a848f5cd42ef61d8a4f13c486d5f5b21f0",
 "res://data/npcs/ch5_life_notebook.tres": "68de3ab19c8a3a959a33156277a31ce36ed9968eadddb41dddca093bd0401ca6",
-"res://data/npcs/ch5_paymaster_phone.tres": "4f5609e64951fd2b8f345d1feaf38233232231f90fd62ee7bd4bc2a7aaac9e1b",
+"res://data/npcs/ch5_paymaster_phone.tres": "a3e23b5e4d1c04d2efd02c436d8e4f884beb17006e43d283b914e253f4250253",
 "res://data/npcs/ch5_pear.tres": "3c7e2a42019e10fa0e23e05261948b257c42e88151c1ab387ca6f4b4fac105d5",
 "res://data/npcs/ch5_raincoat.tres": "763a9edd8bb44aed5cb2eefd38fcad3117dc6e26b0c2536cdc077b826b7152c5",
 "res://data/npcs/ch5_redemption_appendix.tres": "db50578278d17e77d67a765450e9e37ab05bc301edaf901602ad622841a83790",

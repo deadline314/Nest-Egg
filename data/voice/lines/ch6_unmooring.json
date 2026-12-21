@@ -90,6 +90,17 @@
   "ch6_t_broadcast_result_queue": [
    ["ch6_t_broadcast_result_queue_01","妳還要排下去嗎？剛才廣播念了復原的費用。","まだ並ぶの？ さっきの放送で、復元の費用を読み上げてたよ。","You're still going to wait in line? The broadcast just read out what restoration costs.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_broadcast_result_queue_02","我知道。我還是要。","わかってます。それでも受けたいんです。","I know. I still want it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_shen_call_offer": [
+   ["ch6_t_shen_call_offer_01","來話署名是沈望。這通電話由舊線轉入。","発信者の署名は沈望。この通話は旧回線から転送されています。","The caller is signed Shen Wang. This call is coming in over an old line.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
+  "ch6_t_shen_call": [
+   ["ch6_t_shen_call_01","來找我。","会いに来て。","Come find me.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
+   ["ch6_t_shen_call_02","我知道她聽到了。我要先回當舖。","聞いてたのはわかってる。先に質屋へ戻る。","I know she heard it. I'm going back to the pawnshop first.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
+  "ch6_t_shen_call_revisit": [
+   ["ch6_t_shen_call_revisit_01","來話署名是沈望。這通電話由舊線轉入。","発信者の署名は沈望。この通話は旧回線から転送されています。","The caller is signed Shen Wang. This call is coming in over an old line.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
+   ["ch6_t_shen_call_revisit_02","來找我。","会いに来て。","Come find me.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
   ]
  }
 }

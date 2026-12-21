@@ -31,6 +31,8 @@ OBJECTS = {
     "gray_wage_notice": ("▧", "basement_archive", 52, "本期交班單", "查看本期工錢", "Read the wage notice", "今回の賃金を確認する"),
     "gray_return_latch": ("⊞", "gray_path", 46, "回口滑扣", "打開回口滑扣", "Release the return latch", "帰り口の留め金を外す"),
 }
+# 第六章的來電（NE-569）：播出結算後，同一座亭子的話筒接到第六章的那一通；接過之後只有回讀。
+LATER_TALKS = {"paymaster_phone": [("ch6_dispatch_booth_call", 0, 0, {"requires_flag": "ch6_broadcast_settled"})]}
 POINTS = {name: (room, x, GROUND - 1) for name, (_, room, x, _, _, _, _) in OBJECTS.items()}
 
 
@@ -55,7 +57,7 @@ def configure(kit, npc_prompts, portal_prompts, portal_locks):
     for name, (glyph, _, _, label, zh, en, ja) in OBJECTS.items():
         npc_prompts[zh] = (en, ja)
         kit.NPCS[f"ch5_{name}"] = dict(name=label, speaker="label", rig="", loop="", facing=1,
-                                      kind=1, prompt=f"{{interact}} {zh}", talks=[(f"ch5_dispatch_{name}", 0)])
+                                      kind=1, prompt=f"{{interact}} {zh}", talks=[(f"ch5_dispatch_{name}", 0), *LATER_TALKS.get(name, [])])
         kit.RES[glyph] = f"res://data/npcs/ch5_{name}.tres"
     kit.THEMES.update({
         # 地下的檢修廊（NE-462）：原本沿用病房的櫃板牆（只是主題的預設，和地點不合），換成灰色的磚牆（灰道）。
@@ -94,7 +96,7 @@ def extend(kit, prior):
     # 那場雨延續下來的晚上（SCRIPT_CH06 5 行，BG-123）：和第一章同一條電話亭巷的雨夜光；沒有區段時是預設的亮紫天空。
     phone.zone(0, "alley_calm")
     # 第五章這座亭子是暖燈（SCRIPT_CH05 5.11）；第一、二章的電話亭仍是青色，所以用同一座亭子的暖燈版本。
-    phone.prop("anchor_phone_booth__phone_booth_warm", 29)
+    phone.prop("anchor_phone_booth__phone_booth_warm", 29, react="ch6_booth_ring")   # 第六章播出結算後響起來（NE-569）
     # 電話亭亮起暖燈（SCRIPT_CH05 5.11：拿起話筒、把帳的事告訴燈時「雨沒有停，電話亭亮起暖燈」）：
     # 這一座專屬的燈，亭門玻璃後一盞壁燈，暖色；打完那通電話（ch5_ledger_broadcast_requested）才亮，之後一直亮著。
     phone.fixed_lamps({(29, 16): "bulkhead_wall"}, glow=0.5, color="#ffb468", flag="ch5_ledger_broadcast_requested")

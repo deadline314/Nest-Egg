@@ -39,3 +39,8 @@ CH6-0037	ch6_t_broadcast_result_interrupted_again_01	蘇	過場	ch6_t_broadcast_
 CH6-0038	ch6_t_broadcast_result_interrupted_again_02	蘇	過場	ch6_t_broadcast_result_interrupted_again	廣播後的港區廣場，蘇在喇叭裡用播報員平平的口氣報播出結果，只說能證實的事；凜問排隊的女人，語氣小心；女人回答得平靜，不爭辯。	平靜	2	一般	一般	陳述		推定	以下是同意公開的名字。每筆記錄後面都有復原費，也有誰替他付。
 CH6-0039	ch6_t_broadcast_result_queue_01	rin	過場	ch6_t_broadcast_result_queue	廣播後的港區廣場，蘇在喇叭裡用播報員平平的口氣報播出結果，只說能證實的事；凜問排隊的女人，語氣小心；女人回答得平靜，不爭辯。	平靜	2	一般	一般	陳述		推定	妳還要排下去嗎？剛才廣播念了復原的費用。
 CH6-0040	ch6_t_broadcast_result_queue_02	排隊的女人	過場	ch6_t_broadcast_result_queue	廣播後的港區廣場，蘇在喇叭裡用播報員平平的口氣報播出結果，只說能證實的事；凜問排隊的女人，語氣小心；女人回答得平靜，不爭辯。	平靜	2	一般	一般	陳述		推定	我知道。我還是要。
+CH6-0041	ch6_t_shen_call_offer_01	接線提示	過場	ch6_t_shen_call_offer	夜裡的電話亭，接線提示是冷冷的系統聲；沈望只說三個字，低、不急；凜壓住情緒，話短，掛電話前就決定先回家。	緊張	2	一般	快	陳述		推定	來話署名是沈望。這通電話由舊線轉入。
+CH6-0042	ch6_t_shen_call_01	沈望	過場	ch6_t_shen_call	夜裡的電話亭，接線提示是冷冷的系統聲；沈望只說三個字，低、不急；凜壓住情緒，話短，掛電話前就決定先回家。	緊張	2	一般	快	陳述		推定	來找我。
+CH6-0043	ch6_t_shen_call_02	rin	過場	ch6_t_shen_call	夜裡的電話亭，接線提示是冷冷的系統聲；沈望只說三個字，低、不急；凜壓住情緒，話短，掛電話前就決定先回家。	緊張	2	一般	快	陳述		推定	我知道她聽到了。我要先回當舖。
+CH6-0044	ch6_t_shen_call_revisit_01	接線提示	過場	ch6_t_shen_call_revisit	夜裡的電話亭，接線提示是冷冷的系統聲；沈望只說三個字，低、不急；凜壓住情緒，話短，掛電話前就決定先回家。	緊張	2	一般	快	陳述		推定	來話署名是沈望。這通電話由舊線轉入。
+CH6-0045	ch6_t_shen_call_revisit_02	沈望	過場	ch6_t_shen_call_revisit	夜裡的電話亭，接線提示是冷冷的系統聲；沈望只說三個字，低、不急；凜壓住情緒，話短，掛電話前就決定先回家。	緊張	2	一般	快	陳述		推定	來找我。

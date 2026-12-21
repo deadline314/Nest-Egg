@@ -17,6 +17,7 @@ from ch5_offer_layout import POINTS as OFFER_POINTS  # noqa: E402
 from ch5_pawnshop_offer import install as install_offer  # noqa: E402
 import ch5_gray_wages as gray_wages  # noqa: E402
 import ch5_ledger_call  # noqa: E402
+import ch6_shen_call  # noqa: E402
 from ch5_gray_route import POINTS as GRAY_ROUTE_POINTS  # noqa: E402
 from build_ch5 import CHAPTER, POINTS  # noqa: E402
 from ch5_pear_testimony import add_pear_testimony  # noqa: E402
@@ -138,6 +139,8 @@ def build_spec():
     install_offer(source, dispatch, CHAPTER)
     gray_wages.install(source, dispatch, CHAPTER)
     ch5_ledger_call.install(source, dispatch, CHAPTER)
+    # 第六章的來電（NE-569）：電話亭巷屬於第五章，目標在這一章也要看得到
+    source.quests.extend(ch6_shen_call.guidance("ch5", ch5_ledger_call.BOOTH, ch6_shen_call.ALLEY_STAIRS))
     spec = ChapterSpec(CHAPTER_INFO, source, "ch5", dispatch,
                        {**POINTS, "pear": PEAR, ch5_voice_lock.SOURCE: VOICE_LOCK_POINT,
                         ch5_bian_coat.COAT: COAT_POINT})
@@ -145,6 +148,7 @@ def build_spec():
     spec.quest_locations.update(AGREEMENT_POINTS)
     spec.quest_locations.update(OFFER_POINTS)
     spec.quest_locations.update(GRAY_ROUTE_POINTS)
+    spec.quest_locations.update(ch6_shen_call.ALLEY_POINTS)
     return spec
 
 

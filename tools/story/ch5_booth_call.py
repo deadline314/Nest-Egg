@@ -68,7 +68,8 @@ STAGE = Stage(
         {"kind": "glow", "id": LAMP_LIGHT[1], "pos": [WALL_LAMP[0], FLOOR + 3], "radius": 90, "stretch": [1.8, 0.2], "color": "#ffb468",
          "intensity": 0.6, "additive": True},
         {"kind": "sprite", "id": HANDSET, "path": HANDSET_ART, "pos": list(HANDSET_HOME), "scale": BOOTH_SCALE,
-         "pivot": HANDSET_PIVOT, "source_width": 19, "filter": "linear", "support": "掛在話機左邊的掛鉤上；拿起來貼在耳邊"},
+         "pivot": HANDSET_PIVOT, "source_width": 19, "filter": "linear", "support": "掛在話機左邊的掛鉤上；拿起來貼在耳邊",
+         "visible": False},      # 掛著的時候是亭子圖上畫好的那支，拿起來才換成這一支
         {"kind": "rain", "depth": "front", "opacity": 0.38, "rain": 0.7, "floor": FLOOR},
     ),
     light_states=(
@@ -93,6 +94,57 @@ def _let_go(hand="front", time=0.3) -> dict:
     return dict(do="reach", id="rin", hand=hand, release=True, time=time, wait=True)
 
 
+def pick_up() -> tuple:
+    """從掛鉤上拿起話筒，貼到耳邊。"""
+    return (
+        _reach(HANDSET_GRIP, time=0.5, prop=HANDSET),
+        dict(do="prop_visible", id=HANDSET, visible=True),
+        dict(do="prop_hold", id=HANDSET, actor="rin", hand="front", point=HANDSET_GRIP, follow_rotation=False),
+        dict(do="prop", id=BOOTH, state="off_hook"),
+        sfx("phone_pickup", -18),
+        _reach(EAR, time=0.6),
+    )
+
+
+def holding() -> tuple:
+    """話筒已經拿在耳邊（接著上一段）。"""
+    return (
+        dict(do="prop", id=BOOTH, state="off_hook"),
+        _reach(HANDSET_GRIP, time=0.0, prop=HANDSET),
+        dict(do="prop_visible", id=HANDSET, visible=True),
+        dict(do="prop_hold", id=HANDSET, actor="rin", hand="front", point=HANDSET_GRIP, follow_rotation=False),
+        _reach(EAR, time=0.0),
+    )
+
+
+def move_hand(to, time: float) -> dict:
+    """拿著話筒的手移到舞台上的一點。"""
+    return _reach(to, time=time)
+
+
+def hang_up() -> tuple:
+    """把話筒掛回去，手放下。"""
+    return (
+        _reach([HANDSET_HOME[0], HANDSET_HOME[1] + (HANDSET_GRIP[1] - HANDSET_PIVOT[1]) * BOOTH_SCALE], time=0.6),
+        dict(do="prop_release", id=HANDSET),
+        dict(do="prop_visible", id=HANDSET, visible=False),
+        dict(do="prop_move", id=HANDSET, to=list(HANDSET_HOME), time=0),
+        dict(do="prop", id=BOOTH, state="default"),
+        sfx("phone_hangup", -22),
+        _let_go("front", 0.4),
+    )
+
+
+def at_the_phone(shot: dict, fade_in: float = 0.4) -> tuple:
+    """凜已經站在話機前（第六章的來電，NE-569）：同一座亭子、同一個站位，亭門的壁燈從第五章起一直亮著。"""
+    return (
+        stage(STAGE_ID, shot["x"], shot["y"], zoom=shot["zoom"], fade_in=fade_in, feet=CALL_FEET),
+        _lights("lamp_on", 0.0),
+        dict(actor("rin", "rin", RIN_AT, FLOOR, facing=-1, scale=SCALE), hands_still=True),
+        letterbox(),
+    )
+
+
 def call_steps(say, lines) -> tuple:
     (rin1_who, rin1), (lamp_who, lamp), (rin2_who, rin2) = lines
     return (
@@ -106,11 +158,7 @@ def call_steps(say, lines) -> tuple:
         wait(0.5),
         # 拿起話筒、貼到耳邊；另一隻手撥號
         cam(**SHOT_CALL, t=0.0, feet=CALL_FEET),
-        _reach(HANDSET_GRIP, time=0.5, prop=HANDSET),
-        dict(do="prop_hold", id=HANDSET, actor="rin", hand="front", point=HANDSET_GRIP, follow_rotation=False),
-        dict(do="prop", id=BOOTH, state="off_hook"),
-        sfx("phone_pickup", -18),
-        _reach(EAR, time=0.6),
+        *pick_up(),
         _reach(DIAL, time=0.4, hand="back"),
         sfx("phone_dial", -24), wait(1.6),
         _let_go("back", 0.4),
@@ -123,12 +171,7 @@ def call_steps(say, lines) -> tuple:
         wait(0.8),
         # 掛回去
         cam(**SHOT_CALL, t=0.0, feet=CALL_FEET),
-        _reach([HANDSET_HOME[0], HANDSET_HOME[1] + (HANDSET_GRIP[1] - HANDSET_PIVOT[1]) * BOOTH_SCALE], time=0.6),
-        dict(do="prop_release", id=HANDSET),
-        dict(do="prop_move", id=HANDSET, to=list(HANDSET_HOME), time=0),
-        dict(do="prop", id=BOOTH, state="default"),
-        sfx("phone_hangup", -22),
-        _let_go("front", 0.4),
+        *hang_up(),
         # 拉遠：她站在雨裡的亭子旁，亭門上的壁燈亮起來
         cam(**SHOT_WIDE, t=2.6, feet=WIDE_FEET),
         wait(0.6),

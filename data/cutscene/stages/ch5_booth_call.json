@@ -154,7 +154,8 @@
    ],
    "source_width": 19,
    "filter": "linear",
-   "support": "掛在話機左邊的掛鉤上；拿起來貼在耳邊"
+   "support": "掛在話機左邊的掛鉤上；拿起來貼在耳邊",
+   "visible": false
   },
   {
    "kind": "rain",

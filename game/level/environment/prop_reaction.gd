@@ -3,7 +3,8 @@ extends Node2D
 ## 擺設依劇情旗標改變樣子（NE-240）：狀態燈換色、吐出一張紙。掛在 PropNode 底下，
 ## 由關卡地圖的道具項目用 "react": "<id>" 指定，內容寫在 data/environment/prop_reactions.json：
 ##   lamp：{at（在擺設圖上的比例位置）、radius、light_radius、light_energy、light_at、states[{flag, color, pulse}]}，
-##         states 由前往後看，旗標成立的最後一個勝出；第一個不寫 flag，是預設狀態。
+##         states 由前往後看，旗標成立的最後一個勝出；第一個不寫 flag，是預設狀態。狀態不寫 color＝燈熄著；
+##         loop＝這個狀態要發出的定點迴圈（data/audio/prop_loops.json 的 kinds，例如電話亭的來電鈴聲）。
 ##   paper：{at、width、length、feed_seconds、show_flag、hide_flag}，show_flag 成立後紙從出紙口慢慢送出來，
 ##         hide_flag 成立（被拿走）就不見。
 ##   swap：{flag、prop、pack、align、offset、sound}，flag 成立時整件擺設換成另一件（收起的梯子換成放下的、關著的配電盤換成打開的）。
@@ -28,6 +29,7 @@ var _lamp: Dictionary = {}
 var _lamp_at := Vector2.ZERO
 var _lamp_flip := false
 var _lamp_state: Dictionary = {}
+var _loop: StringName = &""
 var _light: PointLight2D
 var _paper: Dictionary = {}
 var _paper_at := Vector2.ZERO
@@ -179,6 +181,8 @@ func _refresh(live: bool) -> void:
 				_lamp_state = state
 		if _light != null:
 			_light.color = _lamp_color()
+			_light.visible = _lamp_lit()
+		_set_loop(StringName(str(_lamp_state.get("loop", ""))))
 	if not _paper.is_empty():
 		var hide_flag := str(_paper.get("hide_flag", ""))
 		var shown := GameState.has_flag(StringName(str(_paper["show_flag"]))) and (hide_flag.is_empty() or not GameState.has_flag(StringName(hide_flag)))
@@ -222,6 +226,19 @@ func _refresh(live: bool) -> void:
 ## 目前是不是換成另一件了（測試與工具用）。
 func is_swapped() -> bool:
 	return _swapped
+
+
+## 狀態燈的迴圈聲：換狀態時換掉，沒有就停（音量照遠近，由 PropLoops 管）。
+func _set_loop(kind: StringName) -> void:
+	if kind == _loop:
+		return
+	Ambience.prop_loops.remove(self, _loop)
+	_loop = kind
+	Ambience.prop_loops.add(self, _loop, _lamp_at)
+
+
+func _lamp_lit() -> bool:
+	return _lamp_state.has("color")
 
 
 func _needs_process() -> bool:
@@ -312,7 +329,7 @@ func _lamp_color() -> Color:
 func _draw() -> void:
 	if not _dial.is_empty():
 		_draw_dial()
-	if not _lamp_state.is_empty():
+	if _lamp_lit():
 		var color := _lamp_color()
 		var radius := float(_lamp.get("radius", 1.4))
 		var pulse_seconds := float(_lamp_state.get("pulse", 0.0))
