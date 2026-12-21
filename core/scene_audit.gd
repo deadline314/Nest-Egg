@@ -70,15 +70,17 @@ static func audit_links(datas: Dictionary, layouts: Dictionary) -> Array[Diction
 	for path: String in datas:
 		var data := datas[path] as LevelData
 		for spawn in (layouts[path] as LevelLayout).spawns:
-			var portal := spawn["resource"] as PortalData
-			if portal == null or portal.is_locked_door() or portal.target_portal == &"":
+			if not spawn["resource"] is PortalData:
 				continue
-			var other := _find_portal(layouts.get(portal.target_level) as LevelLayout, portal.target_portal)
-			var where := "%s %s" % [data.id, _cell_text(spawn["cell"])]
-			if other == null:
-				_add(issues, ERROR, "portal_link", where, "出入口 %s 的另一端 %s（%s）不存在" % [portal.id, portal.target_portal, portal.target_level])
-			elif portal.style == "ladder" and other.style == "ladder" and portal.height != other.height:
-				_add(issues, WARN, "ladder_pair", where, "梯子 %s 高 %d，另一端 %s 高 %d：兩端看起來不是同一條梯子" % [portal.id, portal.height, other.id, other.height])
+			for portal in (spawn["resource"] as PortalData).versions():
+				if portal.is_locked_door() or portal.target_portal == &"":
+					continue
+				var other := _find_portal(layouts.get(portal.target_level) as LevelLayout, portal.target_portal)
+				var where := "%s %s" % [data.id, _cell_text(spawn["cell"])]
+				if other == null:
+					_add(issues, ERROR, "portal_link", where, "出入口 %s 的另一端 %s（%s）不存在" % [portal.id, portal.target_portal, portal.target_level])
+				elif portal.style == "ladder" and other.style == "ladder" and portal.height != other.height:
+					_add(issues, WARN, "ladder_pair", where, "梯子 %s 高 %d，另一端 %s 高 %d：兩端看起來不是同一條梯子" % [portal.id, portal.height, other.id, other.height])
 	return issues
 
 

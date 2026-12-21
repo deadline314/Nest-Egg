@@ -32,6 +32,9 @@ static func _check_props(s: TestSuite, label: String, plate: Dictionary, level: 
 	for entry in level.load_props():
 		var prop := PropLibrary.find_in(StringName(entry["id"]), dirs)
 		var left := float(entry["x"]) * 16.0 + float(entry.get("dx", 0.0))
+		var move := PropReaction.move_of(str(entry.get("react", "")))   # 照的時候已經搬走的擺設（plates 的 flags）
+		if not move.is_empty() and plate.get("flags", []).has(String(move["flag"])):
+			left += (move["offset"] as Vector2).x
 		if not entry.get("ground", false) or left >= rect.end.x or left + prop.size.x <= rect.position.x:
 			continue
 		seen += 1

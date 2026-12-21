@@ -168,9 +168,11 @@ func scope_report(level_dir := "res://data/levels") -> Dictionary:
 		if next != null and not includes_level(next):
 			endings.append(level.resource_path)
 		for value: Resource in level.legend.values():
-			var portal := value as PortalData
-			if portal != null and not portal.target_level.is_empty() and ResourceLoader.exists(portal.target_level) and not includes_level(load(portal.target_level) as LevelData):
-				blocked_exits += 1
+			if not value is PortalData:
+				continue
+			for portal in (value as PortalData).versions():
+				if not portal.target_level.is_empty() and ResourceLoader.exists(portal.target_level) and not includes_level(load(portal.target_level) as LevelData):
+					blocked_exits += 1
 	var first := load(first_level) as LevelData if ResourceLoader.exists(first_level) else null
 	return {"id": id, "title": title(), "version": version, "through": String(through), "development": development, "chapters": chapters,
 			"included_levels": included, "excluded_levels": excluded, "endings": endings, "blocked_exits": blocked_exits,

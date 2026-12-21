@@ -783,5 +783,25 @@
  "這是上一通來電的紀錄。": {
   "ja": "前の着信の記録だ。",
   "en": "This is the record of the last call."
- }
+ },
+ "浴室的板凳": {"ja": "浴室の腰掛け", "en": "The Bathroom Stool", "note": "6.09 NE-570"},
+ "老 K 說浴室那張凳子會滑，他想自己來。": {"ja": "老Kが、浴室の腰掛けは滑ると言う。自分でやりたいらしい。", "en": "Old K says the bathroom stool slips. He wants to manage by himself.", "note": "6.09 NE-570"},
+ "老 K 換好乾衣服，先回店裡了。": {"ja": "老Kは乾いた服に着替えて、先に店へ戻った。", "en": "Old K has changed into dry clothes and gone back to the shop.", "note": "6.09 NE-570"},
+ "陪老 K 坐一會兒": {"ja": "老Kとしばらく座る", "en": "Sit with Old K", "note": "6.09 NE-570"},
+ "老 K 換好衣服，先回店裡了。": {"ja": "老Kは着替えて、先に店へ戻った。", "en": "Old K has changed and gone back to the shop.", "note": "6.09 NE-570"},
+ "老 K 坐穩了，凜陪他坐了一會兒。": {"ja": "老Kは落ち着いて座り、凜はしばらくそばにいた。", "en": "Old K is sitting safely, and Rin stayed with him a while.", "note": "6.09 NE-570"},
+ "老 K 扶著工作桌的桌角，說浴室那張凳子會滑。": {"ja": "老Kは作業台の角につかまって、浴室の腰掛けが滑ると言う。", "en": "Old K holds on to the corner of the workbench and says the stool in the bathroom slips.", "note": "6.09 NE-570"},
+ "老 K 還扶著桌角。浴室的凳子和乾衣還沒放好。": {"ja": "老Kはまだ台の角につかまっている。浴室の腰掛けと着替えの用意がまだだ。", "en": "Old K is still holding the corner of the bench. The stool and dry clothes in the bathroom aren't ready yet.", "note": "6.09 NE-570"},
+ "凳子放在扶手下面，四隻腳都踩穩了。": {"ja": "腰掛けを手すりの下に置いた。四本の脚はどれもぐらつかない。", "en": "The stool is under the handrail. All four legs sit firm.", "note": "6.09 NE-570"},
+ "乾衣和浴巾在扶手旁邊，坐著就拿得到。": {"ja": "着替えとタオルは手すりの横。座ったまま手が届く。", "en": "The dry clothes and towel are beside the rail, in reach from the stool.", "note": "6.09 NE-570"},
+ "老 K 自己走過來了，一手抓著扶手。": {"ja": "老Kは自分で歩いてきて、片手で手すりにつかまっている。", "en": "Old K has walked over by himself. He holds the rail with one hand.", "note": "6.09 NE-570"},
+ "照他說的幫他。": {"ja": "言われたとおりに手を貸す。", "en": "Help him the way he asks.", "note": "6.09 NE-570"},
+ "陪他坐下，換好乾衣服。": {"ja": "座るのに付き添い、着替えを手伝う。", "en": "Stay with him while he sits down and changes.", "note": "6.09 NE-570"},
+ "先讓他歇一會兒。": {"ja": "少し休ませる。", "en": "Let him rest for a while.", "note": "6.09 NE-570"},
+ "乾衣留在扶手旁，到廚房等他叫。": {"ja": "着替えは手すりのそばに置いたまま、台所で呼ばれるのを待つ。", "en": "Leave the dry clothes by the rail and wait in the kitchen for him to call.", "note": "6.09 NE-570"},
+ "再看看浴室。": {"ja": "もう少し浴室を見る。", "en": "Look around the bathroom again.", "note": "6.09 NE-570"},
+ "放好的東西都會留著。": {"ja": "置いたものはそのまま残る。", "en": "Everything stays where you put it.", "note": "6.09 NE-570"},
+ "老 K 先坐下來歇著。到廚房等他叫。": {"ja": "老Kは先に座って休む。台所で呼ばれるのを待とう。", "en": "Old K sits down to rest first. Wait in the kitchen for him to call.", "note": "6.09 NE-570"},
+ "老 K 還在歇。到廚房等他叫。": {"ja": "老Kはまだ休んでいる。台所で呼ばれるのを待とう。", "en": "Old K is still resting. Wait in the kitchen for him to call.", "note": "6.09 NE-570"},
+ "老 K 在浴室裡喊了一聲，他歇好了。": {"ja": "浴室から老Kの声がした。もう休めたようだ。", "en": "Old K calls out from the bathroom. He has rested enough.", "note": "6.09 NE-570"}
 }

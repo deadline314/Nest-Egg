@@ -1724,6 +1724,7 @@
   "art/environment/stages/ch5_basement_archive.webp": {"sha": "0636837615123375", "verdict": "none"},
   "art/environment/stages/ch5_phone_alley.webp": {"sha": "4880e0e2f56a99db", "verdict": "none"},
   "art/environment/stages/ch6_harbor_plaza.webp": {"sha": "7f2007299c6cfcdf", "verdict": "lines", "text": "窗下方塊是冷氣機"},
+  "art/environment/stages/ch6_pawnshop_bath.webp": {"sha": "75ff2c8f6b08b3bc", "verdict": "none"},
   "art/environment/stages/flood_memory_child.png": {"sha": "148c03ed0e09af0d", "verdict": "none"},
   "art/environment/stages/hangar_red.webp": {"sha": "2065128747f919a7", "verdict": "none"},
   "art/environment/stages/old_k_shop.webp": {"sha": "6bb6931d1955f068", "verdict": "pending", "text": "等過場線：窗外 3 塊發光招牌假字；屋內箱子、紙張是線條"},

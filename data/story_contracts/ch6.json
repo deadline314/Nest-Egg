@@ -772,6 +772,200 @@
           }
         ]
       }
+    },
+    {
+      "id": "ch6_t_bath_ask",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_old_k_shop.tres",
+      "levels": [
+        "res://data/levels/ch6_pawnshop.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_shen_call_answered",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_bath_asked",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_bath_asked",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_bath_stool",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_bath_stool.tres",
+      "levels": [
+        "res://data/levels/ch6_pawnshop_bath.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_shen_call_answered",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_bath_stool_set",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_bath_stool_set",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_bath_rack",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_bath_rack.tres",
+      "levels": [
+        "res://data/levels/ch6_pawnshop_bath.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_shen_call_answered",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_bath_clothes_set",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_bath_clothes_set",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_bath_care",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_old_k_bath.tres",
+      "levels": [
+        "res://data/levels/ch6_pawnshop_bath.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_bath_stool_set",
+              "equals": true
+            },
+            {
+              "flag": "ch6_bath_clothes_set",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_bath_care_done",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_bath_care_done",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_bath_rest",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_old_k_bath.tres",
+      "levels": [
+        "res://data/levels/ch6_pawnshop_bath.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "flag": "ch6_bath_waiting",
+          "equals": true
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_bath_resting",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_bath_called",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_bath_call.tres",
+      "levels": [
+        "res://data/levels/ch6_pawnshop.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "flag": "ch6_bath_resting",
+          "equals": true
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_bath_resting",
+            "value": false
+          }
+        ]
+      }
     }
   ]
 }

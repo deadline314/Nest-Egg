@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=9 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
@@ -8,8 +8,11 @@
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_portal_data")
 id = &"street_pawn"
-target_level = "res://data/levels/ch5_pawnshop.tres"
-target_portal = &"pawn_street"
+target_level = "res://data/levels/ch6_pawnshop.tres"
+target_portal = &"pawnshop_plaza"
+requires_flag = &"ch6_shen_call_answered"
+locked_text = "外面的事還沒做完。"
+localized_locked_text = Dictionary[String, String]({"en": "There's still something to do out here.", "ja": "外の用事がまだ残っている。"})
 prompt = "{interact} 回當舖"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Return to the pawnshop", "ja": "{interact} 質屋へ戻る"})
 width = 38
@@ -17,6 +20,19 @@ height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("2_portal_data")
+id = &"street_pawn"
+target_level = "res://data/levels/ch5_pawnshop.tres"
+target_portal = &"pawn_street"
+prompt = "{interact} 回當舖"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Return to the pawnshop", "ja": "{interact} 質屋へ戻る"})
+width = 38
+height = 68
+style = "door"
+later_flag = &"ch5_ledger_broadcast_requested"
+later = SubResource("Resource_0")
+
+[sub_resource type="Resource" id="Resource_2"]
 script = ExtResource("2_portal_data")
 id = &"street_hall"
 target_level = "res://data/levels/ch5_revival_lounge.tres"
@@ -27,7 +43,7 @@ width = 32
 height = 68
 style = "door"
 
-[sub_resource type="Resource" id="Resource_2"]
+[sub_resource type="Resource" id="Resource_3"]
 script = ExtResource("2_portal_data")
 id = &"street_phone"
 target_level = "res://data/levels/ch5_phone_alley.tres"
@@ -41,7 +57,7 @@ width = 32
 height = 68
 style = "door"
 
-[sub_resource type="Resource" id="Resource_3"]
+[sub_resource type="Resource" id="Resource_4"]
 script = ExtResource("2_portal_data")
 id = &"street_back"
 target_level = "res://data/levels/ch5_back_alley.tres"
@@ -60,10 +76,10 @@ localized_names = Dictionary[String, String]({"en": "Harbor Street", "ja": "港�
 tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
-"Ⅱ": SubResource("Resource_0"),
-"Ⅲ": SubResource("Resource_1"),
-"Ⅷ": SubResource("Resource_2"),
-"⇲": SubResource("Resource_3")
+"Ⅱ": SubResource("Resource_1"),
+"Ⅲ": SubResource("Resource_2"),
+"Ⅷ": SubResource("Resource_3"),
+"⇲": SubResource("Resource_4")
 })
 hints = PackedStringArray()
 chapter = &"ch5_paymaster"

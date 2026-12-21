@@ -101,6 +101,11 @@
   "ch6_t_shen_call_revisit": [
    ["ch6_t_shen_call_revisit_01","來話署名是沈望。這通電話由舊線轉入。","発信者の署名は沈望。この通話は旧回線から転送されています。","The caller is signed Shen Wang. This call is coming in over an old line.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
    ["ch6_t_shen_call_revisit_02","來找我。","会いに来て。","Come find me.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
+  "ch6_t_bath_care": [
+   ["ch6_t_bath_care_01","我還拿得動毛巾。凳子替我推近一點，這地太滑喔。","タオルぐらい、まだ持てるぞ。腰掛けをもう少し寄せてくれ。この床は滑りすぎる。","I can still hold a towel. Push the stool a little closer for me. This floor's too slippery.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_bath_care_02","凳子在你手邊。你想我扶你時再叫我。","腰掛けは手元にあるよ。支えてほしくなったら呼んで。","The stool's by your hand. Call me when you want me to hold you steady.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_bath_care_03","袖口翻過來，我才伸得進去。妳小時候也要我這樣弄。","袖口を返してくれ。でないと腕が通らん。お前も小さい頃、こうしてくれってせがんだもんだ。","Turn the cuff out, or I can't get my arm through. You used to make me do that for you when you were little.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ]
  }
 }

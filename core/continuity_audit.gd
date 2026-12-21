@@ -375,7 +375,8 @@ static func level_model(datas: Dictionary, layouts: Dictionary, scenes: Dictiona
 		for spawn in layout.spawns:
 			var res := spawn["resource"] as Resource
 			if res is PortalData and not (res as PortalData).is_locked_door():
-				portals.append({"to": (res as PortalData).target_level, "requires": str((res as PortalData).requires_flag)})
+				for portal in (res as PortalData).versions():
+					portals.append({"to": portal.target_level, "requires": str(portal.requires_flag)})
 			elif res is NpcData:
 				for talk in (res as NpcData).talks:
 					if talk != null:

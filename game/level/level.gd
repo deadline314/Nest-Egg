@@ -947,7 +947,10 @@ func _spawn_props() -> void:
 			node.modulate = Midground.hand_tint_for(prop, area_main, key_color)
 		taken.append(rect)
 		if str(entry.get("support", "ground")) == "ground":
-			_prop_grounding.add_prop(prop, rect, bool(placed["flip"]))
+			var move := PropReaction.move_of(str(entry.get("react", "")))
+			_prop_grounding.add_prop(prop, rect, bool(placed["flip"]), move.get("flag", &""), false)
+			if not move.is_empty():
+				_prop_grounding.add_prop(prop, Rect2(rect.position + (move["offset"] as Vector2), rect.size), bool(placed["flip"]), move["flag"], true)
 		# 依劇情旗標換樣子的擺設（NE-240）：地圖的道具項目寫 "react": "<反應 id>"。
 		if entry.has("react"):
 			PropReaction.attach(node, str(entry["react"]), prop.size, bool(placed["flip"]))
@@ -1313,7 +1316,7 @@ func _create_prop(spawn: Dictionary) -> Node2D:
 	var cell: Vector2i = spawn["cell"]
 	if resource is PortalData:
 		var portal := Portal.new()
-		portal.configure(resource as PortalData, cell)
+		portal.configure((resource as PortalData).current(), cell)
 		portal.area_id = String(data.id)
 		return portal
 	if resource is BreakableData:

@@ -24,6 +24,9 @@ func run() -> void:
 
 
 func _shoot(id: String, entry: Dictionary) -> void:
+	GameState.start_new_run(GameState.difficulties[1])
+	for flag: String in entry.get("flags", []):
+		GameState.set_flag(StringName(flag))   # 這場戲時那一區的樣子（例如架子已經搬到扶手旁，暖燈跟著過去）
 	var data := load("res://data/levels/%s.tres" % entry["level"]) as LevelData
 	level = Level.new()
 	level.configure(data)
@@ -39,6 +42,7 @@ func _shoot(id: String, entry: Dictionary) -> void:
 		if not node is PostProcess:
 			(node as CanvasLayer).hide()
 	for prop in get_tree().get_nodes_in_group(PropNode.GROUP):
+		prop.set_process(false)   # 不再冒新的蒸氣：照下來會變成牆上一團不動的煙
 		for part in prop.get_children():
 			if part is Sprite2D:
 				(part as Sprite2D).hide()

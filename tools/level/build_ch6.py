@@ -64,6 +64,7 @@ OBJECTS = (
     *studio.OBJECTS,
     *control.OBJECTS,
     *rain.OBJECTS,
+    *home.OBJECTS,
 )
 POINTS = {name: (room, x, row) for _, name, _, room, x, row, _ in OBJECTS}
 THEMES = {
@@ -105,7 +106,6 @@ def configure():
     LOCKS.update(rain.LOCKS)
     LOCKS[ROOF_LOCK] = ("Things in the rain alley are still unsettled.", "雨の路地の件がまだ片づいていない。")
     LOCKS[LADDER_LOCK] = ("The service ladder is locked from the roof side.", "点検梯子は屋上側から鍵がかかっている。")
-    LOCKS[home.HOME_LOCK] = home.HOME_LOCK_COPY
     for glyph, name, target, mate, style, gate, locked, (zh, en, ja) in PORTALS:
         PROMPTS[zh] = (en, ja)
         kit.PORTALS[glyph] = dict(id=name, to=f"res://data/levels/{target}.tres", target=mate,
@@ -123,6 +123,7 @@ def configure():
             kit.NPCS[key].update(speaker="su", rig="su", kind=0, **studio.PEOPLE[name])
         if name == rain.DOOR:
             kit.NPCS[key].update(start_locked_locally=True, spawn_requires_flag=rain.KNOWN, spawn_unless_flag=rain.ARRIVED)
+        kit.NPCS[key].update(home.STATES.get(name, {}))
         kit.RES[glyph] = f"res://data/npcs/{key}.tres"
     return queue.register(kit, PREFIX)
 

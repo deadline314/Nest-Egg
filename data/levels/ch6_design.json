@@ -70,7 +70,7 @@
    "group": "pawnshop",
    "features": {
     "landmark": "櫃台的黃燈照到漏水桶，前門邊掛著濕外套。",
-    "loop": "前門回港區廣場，廚房最右的門進浴室。"
+    "loop": "前門回港區廣場，後門通當舖後巷，廚房最右的門進浴室。"
    },
    "encounters": []
   },
@@ -78,7 +78,7 @@
    "combat": false,
    "group": "pawnshop_bath",
    "features": {
-    "landmark": "浴缸前的止滑凳與掛著乾衣、浴巾的架子。",
+    "landmark": "浴缸前牆上的扶手，還有掛著乾衣、浴巾的架子。",
     "loop": "從原門回廚房。"
    },
    "encounters": []

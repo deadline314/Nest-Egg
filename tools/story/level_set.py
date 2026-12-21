@@ -46,18 +46,21 @@ class LevelSet:
                 return self.x(self._left(prop))
         raise ValueError(f"{self.plate['level']}：第 {column} 欄沒有擺設 {ident}")
 
-    def layers(self, plate_top: float) -> list[dict]:
-        """背景照片（上緣放在 plate_top）和照片範圍裡站在地上的每件擺設。"""
-        left, _, width, _ = self.plate["rect"]
+    def layers(self, plate_top: float, walls: bool = False) -> list[dict]:
+        """背景照片（上緣放在 plate_top）和照片範圍裡站在地上的每件擺設；walls＝掛在牆上的（窗、扶手、層架）也放。"""
+        left, plate_y, width, _ = self.plate["rect"]
         out = [{"kind": "sprite", "path": self.plate["path"], "pos": [self.x(left), plate_top],
                 "scale": round(width * self.scale / PLATE_WIDTH, 4), "filter": "linear", "source_width": int(PLATE_WIDTH)}]
         for prop in self.props:
             start = self._left(prop)
-            if not prop.get("ground") or start >= left + width or start + self._size(prop["id"])[0] <= left:
+            hung = walls and prop.get("support") == "wall"
+            if not (prop.get("ground") or hung) or start >= left + width or start + self._size(prop["id"])[0] <= left:
                 continue
             scene = prop["id"].split("__")[0]
             glow = _res_path(PROP_ART % (scene, prop["id"] + "_glow")).exists()
             on_prop = prop.get("support") == "prop"
-            layer = prop_layer(scene, prop["id"], self.x(start), self.floor + prop.get("dy", 0) * self.scale, self.scale, glow=glow)
-            out.append({**layer, "support": f"放在{'那張桌子' if on_prop else '地面'}上，和關卡同一個位置"})
+            base = plate_top + ((prop["y"] + 1) * TILE - plate_y) * self.scale if hung else self.floor
+            layer = prop_layer(scene, prop["id"], self.x(start), base + prop.get("dy", 0) * self.scale, self.scale, glow=glow)
+            place = "釘在牆上" if hung else f"放在{'那張桌子' if on_prop else '地面'}上"
+            out.append({**layer, "support": f"{place}，和關卡同一個位置"})
         return out

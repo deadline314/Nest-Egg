@@ -13,7 +13,7 @@ from ch6_broadcast_result import SETTLED
 import ch5_booth_call as booth
 
 ANSWERED = "ch6_shen_call_answered"    # 沈望的來電已接（整通聽完）
-CARED = "ch6_bath_care_done"           # 浴室照護完成：只由 NE-570 寫，這裡只讀（「回當舖」的目標做到這裡為止）
+HOME = "ch6_home_visited"              # 回到當舖並開始做事（ch6_bath_care.py 推得）：「回當舖」的目標做到這裡為止
 PHONE = "booth_call"
 OFFER, CALL, REVISIT = "ch6_t_shen_call_offer", "ch6_t_shen_call", "ch6_t_shen_call_revisit"
 NOTICE = "line_notice"
@@ -23,8 +23,8 @@ CHEST = [booth.RIN_AT - 14.0, 212.0]    # 聽完把話筒從耳邊放下，拿�
 SHOT_AFTER = dict(x=196.0, y=184.0, zoom=1.5)   # 掛上以後退開一點，她和亮著暖燈的亭子
 
 # 任務目標只看玩家所在區域屬於哪一章；電話亭巷是第五章的區域、廣場是第六章的，所以兩章各放一份，地點用各自走得到的那一端。
-PLAZA_STAIRS, HOME = "plaza_stairs", "pawnshop_front_door"
-POINTS = {PLAZA_STAIRS: ("harbor_plaza", 4, 19), HOME: ("pawnshop", 71, 19)}
+PLAZA_STAIRS, SHOP = "plaza_stairs", "old_k_shop"      # 回當舖要找的是老 K（build_ch6.POINTS）
+POINTS = {PLAZA_STAIRS: ("harbor_plaza", 4, 19)}
 ALLEY_STAIRS = "alley_plaza_stairs"
 ALLEY_POINTS = {ALLEY_STAIRS: ("phone_alley", 53, 19)}
 
@@ -53,8 +53,8 @@ def guidance(prefix: str, phone: str, way_home: str) -> tuple[Quest, Quest]:
               (QuestStep("在電話亭接聽沈望的來電，再回當舖。", ANSWERED, phone),),
               visible_flags=(SETTLED,), completion_requires_steps=True),
         Quest(f"{prefix}_go_home", "main", "回當舖",
-              "沈望的電話接完了，凜要先回當舖。", "凜已回到當舖。", CARED,
-              (QuestStep("從港區廣場回當舖。", CARED, way_home),),
+              "沈望的電話接完了，凜要先回當舖。", "凜已回到當舖。", HOME,
+              (QuestStep("從港區廣場回當舖。", HOME, way_home),),
               visible_flags=(ANSWERED,), completion_requires_steps=True),
     )
 
@@ -74,4 +74,4 @@ def add_shen_call(source, dispatch, chapter):
     source.add(REVISIT, "6.08", (("label", "這是上一通來電的紀錄。"), NOTICE_LINE, SHEN_LINE),
                when=flag(ANSWERED), mode="animated")
     dispatch[PHONE] = [REVISIT, OFFER]
-    source.quests.extend(guidance("ch6", PLAZA_STAIRS, HOME))
+    source.quests.extend(guidance("ch6", PLAZA_STAIRS, SHOP))

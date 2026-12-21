@@ -306,8 +306,8 @@ func _on_world_noise(world_position: Vector2, loudness: float) -> void:
 
 
 func _face_player() -> void:
-	if _actor == null or data.kind != NpcData.Kind.PERSON:
-		return
+	if _actor == null or data.kind != NpcData.Kind.PERSON or not data.hand_rests.is_empty():
+		return  # 手扶著扶手、撐著傘的人不轉身：手的位置不跟著翻，轉過去手臂會反折到背後（NE-570）
 	var player := get_tree().get_first_node_in_group(&"player") as Node2D
 	if player != null and absf(player.global_position.x - global_position.x) > 4.0:
 		_actor.face(1 if player.global_position.x > global_position.x else -1)

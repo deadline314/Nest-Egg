@@ -446,6 +446,54 @@
   },
   "anchor_phone_booth__leaning_bicycle": {
    "kind": "bicycle"
+  },
+  "pawnshop_bathroom__bath_stool_basin": {
+   "kind": "stool"
+  },
+  "pawnshop_bathroom__slippers_mat": {
+   "kind": "crate"
+  },
+  "pawnshop_bathroom__laundry_basket": {
+   "kind": "crate"
+  },
+  "pawnshop_bathroom__clawfoot_tub": {
+   "kind": "low_table",
+   "exempt": "浴缸沒有通用尺寸；照關卡同一個大小（約 0.44H，含水龍頭）"
+  },
+  "pawnshop_bathroom__sink_mirror": {
+   "kind": "counter",
+   "exempt": "洗手台連著牆上的鏡子；照關卡同一個大小（約 0.88H）"
+  },
+  "pawnshop_bathroom__shaving_shelf": {
+   "kind": "crate"
+  },
+  "pawnshop_bathroom__heat_lamp_rack": {
+   "kind": "shelf",
+   "exempt": "掛衣架，頂上連著暖燈；照關卡同一個大小（約 0.88H）"
+  },
+  "pawnshop_bathroom__grab_bar": {
+   "kind": "guard_rail",
+   "exempt": "牆上的橫扶手，貼圖高度只有桿子本身；照關卡同一個大小"
+  },
+  "pawnshop_bathroom__frosted_bath_window": {
+   "kind": "residential_window",
+   "exempt": "浴室的小窗；照關卡同一個大小（約 0.47H）"
+  },
+  "pawnshop_bathroom__gas_heater": {
+   "kind": "vending",
+   "exempt": "掛在牆上的瓦斯熱水器；照關卡同一個大小（約 0.52H）"
+  },
+  "guest_book_room__folding_screen": {
+   "kind": "shelf",
+   "exempt": "屏風；照關卡同一個大小（約 0.93H，站著只露出頭頂）"
+  },
+  "door_parts__wood_frame": {
+   "kind": "door",
+   "exempt": "關卡的出入口門框（約 1.09H）；照關卡同一個大小"
+  },
+  "door_parts__wood_leaf": {
+   "kind": "door",
+   "exempt": "關卡的出入口門板；照關卡同一個大小"
   }
  }
 }

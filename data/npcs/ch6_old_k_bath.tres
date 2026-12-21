@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/npc_data.gd" id="1_npc_data"]
+[ext_resource type="Script" path="res://data/scripts/npc_talk.gd" id="2_npc_talk"]
+[ext_resource type="Script" path="res://data/scripts/npc_hand_rest.gd" id="3_npc_hand_rest"]
+
+[sub_resource type="Resource" id="Resource_0"]
+script = ExtResource("2_npc_talk")
+scene = &"ch6_dispatch_old_k_bath"
+
+[sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("3_npc_hand_rest")
+hand = &"front"
+at = Vector2(-5, -35)
+angle = 3.14
+
+[resource]
+script = ExtResource("1_npc_data")
+id = &"ch6_old_k_bath"
+display_name = "老 K"
+speaker = "old_k"
+rig_id = "old_k"
+spawn_requires_flag = &"ch6_bath_waiting"
+loop = &""
+facing = -1
+prompt = "{interact} 和老 K 說話"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Talk to Old K", "ja": "{interact} 老Kと話す"})
+talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])
+bystander = true
+hand_rests = Array[ExtResource("3_npc_hand_rest")]([SubResource("Resource_1")])
+offset_x = 4

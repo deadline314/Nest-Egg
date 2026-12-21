@@ -1,0 +1,268 @@
+{
+ "camera": {
+  "pos": [
+   540.0,
+   214.0
+  ],
+  "zoom": 2.0
+ },
+ "floor": 292,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#0c0a0a",
+   "bottom": "#0c0a0a",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/stages/ch6_pawnshop_bath.webp",
+   "pos": [
+    -128.0,
+    -148.0
+   ],
+   "scale": 0.5833,
+   "filter": "linear",
+   "source_width": 1536
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__slippers_mat.png",
+   "pos": [
+    0.0,
+    259.0
+   ],
+   "scale": 0.1803,
+   "filter": "linear",
+   "source_width": 1024,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__laundry_basket.png",
+   "pos": [
+    64.0,
+    253.0
+   ],
+   "scale": 0.1668,
+   "filter": "linear",
+   "source_width": 271,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/guest_book_room/guest_book_room__folding_screen.png",
+   "pos": [
+    256.0,
+    184.0
+   ],
+   "scale": 0.2498,
+   "filter": "linear",
+   "source_width": 654,
+   "support": "放在地面上，和關卡同一個位置",
+   "depth": "front",
+   "traces": "關卡裡同一座屏風；這場他在屏風後面換衣服"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__sink_mirror.png",
+   "pos": [
+    128.0,
+    190.0
+   ],
+   "scale": 0.2491,
+   "filter": "linear",
+   "source_width": 171,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__shaving_shelf.png",
+   "pos": [
+    128.0,
+    122.0
+   ],
+   "scale": 0.1431,
+   "filter": "linear",
+   "source_width": 685,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__heat_lamp_rack.png",
+   "pos": [
+    436.0,
+    190.0
+   ],
+   "scale": 0.2491,
+   "filter": "linear",
+   "source_width": 167,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__grab_bar.png",
+   "pos": [
+    480.0,
+    218.0
+   ],
+   "scale": 0.25,
+   "filter": "linear",
+   "source_width": 208,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__bath_stool_basin.png",
+   "pos": [
+    512.0,
+    256.0
+   ],
+   "scale": 0.167,
+   "filter": "linear",
+   "source_width": 267,
+   "support": "放在地面上，和關卡同一個位置",
+   "id": "bath_stool"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__clawfoot_tub.png",
+   "pos": [
+    608.0,
+    241.0
+   ],
+   "scale": 0.2497,
+   "filter": "linear",
+   "source_width": 398,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__frosted_bath_window.png",
+   "pos": [
+    672.0,
+    142.0
+   ],
+   "scale": 0.2,
+   "filter": "linear",
+   "source_width": 189,
+   "glow": true,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__gas_heater.png",
+   "pos": [
+    704.0,
+    168.0
+   ],
+   "scale": 0.2,
+   "filter": "linear",
+   "source_width": 117,
+   "glow": true,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__bath_stool_basin.png",
+   "pos": [
+    512.0,
+    256.0
+   ],
+   "scale": 0.167,
+   "filter": "linear",
+   "source_width": 267,
+   "support": "放在地面上，和關卡同一個位置",
+   "id": "bath_stool_front",
+   "depth": "front",
+   "visible": false,
+   "traces": "同一張凳子：凜跪在凳子旁推的時候，凳子在她前面"
+  },
+  {
+   "kind": "steam",
+   "pos": [
+    680.0,
+    254.0
+   ],
+   "size": [
+    34,
+    58
+   ],
+   "strength": 0.4,
+   "support": "浴缸裡的熱水"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    -37.4,
+    180.1,
+    42.0,
+    106.0
+   ],
+   "color": "#1a120e",
+   "traces": "門洞裡面的暗處，和關卡的門一樣"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/door_parts/door_parts__wood_frame.png",
+   "pos": [
+    -46.0,
+    166.0
+   ],
+   "scale": 0.1875,
+   "source_width": 320,
+   "filter": "linear",
+   "support": "裝在門洞上，和關卡同一扇門"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/door_parts/door_parts__wood_leaf.png",
+   "pos": [
+    -37.4,
+    180.1
+   ],
+   "scale": 0.1875,
+   "source_width": 224,
+   "filter": "linear",
+   "support": "裝在門洞上，和關卡同一扇門",
+   "id": "bath_door_leaf"
+  },
+  {
+   "kind": "sprite",
+   "id": "towel",
+   "path": "res://art/environment/scene_props/pawnshop_front_contacts/towel.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.0458,
+   "source_width": 480,
+   "filter": "linear",
+   "states": {
+    "hanging": {
+     "path": "res://art/environment/scene_props/pawnshop_front_contacts/towel_hanging.png"
+    },
+    "used": {
+     "path": "res://art/environment/scene_props/pawnshop_front_contacts/towel_used.png"
+    }
+   },
+   "visible": false,
+   "support": "凜手上的浴巾"
+  }
+ ],
+ "furniture": [
+  {
+   "id": "bath_stool_seat",
+   "kind": "stool",
+   "plane": "actor",
+   "rect": [
+    512.0,
+    260.2,
+    30.0,
+    31.80000000000001
+   ]
+  }
+ ]
+}

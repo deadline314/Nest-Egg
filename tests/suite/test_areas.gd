@@ -15,6 +15,7 @@ var _toasts: Array[String] = []
 func run() -> void:
 	_test_portal_data()
 	_test_localized_portal_data()
+	_test_portal_with_later_destination()
 	_test_flags()
 	_test_fixture_parse()
 	await _test_entry_and_walk()
@@ -87,6 +88,30 @@ func _test_portal_data() -> void:
 	bad.width = 2
 	bad.locked_text = ""
 	check(bad.validate().size() >= 2, "a portal without id and with a missing target is reported: %s" % [bad.validate()])
+
+
+## 同一扇門後來通往別的地方（NE-570）：第五章時照舊進第五章的當舖；第六章開始後進夜裡的當舖，接過沈望的來電才開。
+func _test_portal_with_later_destination() -> void:
+	for pair: Array in [["ch5_back_alley", &"alley_pawnshop"], ["ch5_harbor_street", &"street_pawn"]]:
+		var data := load("res://data/levels/%s.tres" % pair[0]) as LevelData
+		var door: PortalData
+		for resource: Resource in data.legend.values():
+			if resource is PortalData and resource.id == pair[1]:
+				door = resource
+		check(door != null and door.validate().is_empty() and door.versions().size() == 2, "%s has a pawnshop door with two valid destinations" % pair[0])
+		var before := door.current({})
+		check(before == door and before.target_level.ends_with("/ch5_pawnshop.tres") and before.requires_flag == &"",
+				"%s: in chapter five the door leads to the chapter five shop as before" % pair[0])
+		var after := door.current({"ch5_ledger_broadcast_requested": true})
+		check(after.target_level.ends_with("/ch6_pawnshop.tres") and after.requires_flag == &"ch6_shen_call_answered",
+				"%s: from chapter six on the same door leads to the night shop, once the call is answered" % pair[0])
+	var half := PortalData.new()
+	half.id = &"test_half"
+	half.later_flag = &"some_flag"
+	check(half.current({"some_flag": true}) == half and half.validate().size() == 1, "a door with a switch flag but no second destination is reported and keeps working")
+	half.later = PortalData.new()
+	half.later.id = &"other"
+	check(half.validate().size() == 1, "the second destination has to keep the id of the door")
 
 
 func _test_localized_portal_data() -> void:

@@ -23,7 +23,7 @@ const BODY_ALPHA_HIGH := 0.6
 const CORE_ALPHA := 0.5
 const TALL_HEIGHT := 64.0
 
-## 每筆 { "rect": Rect2（世界座標）, "alpha": float }。
+## 每筆 { "rect": Rect2（世界座標）, "alpha": float }；會依旗標搬走的擺設另有 "flag"、"when"（旗標是這個值時才畫）。
 var _shadows: Array[Dictionary] = []
 
 
@@ -74,12 +74,21 @@ func _init() -> void:
 	z_index = Z
 
 
+func _ready() -> void:
+	GameState.flag_changed.connect(_on_flag_changed)
+
+
 ## 登記一件站在地上的擺設；回傳有沒有加上陰影。要在 build_chunks 之前呼叫。
-func add_prop(prop: PropData, rect: Rect2, flip := false) -> bool:
+## flag 有寫時，陰影只在旗標等於 when 的時候畫：旗標成立後搬到別處的擺設，兩個位置各登記一次。
+func add_prop(prop: PropData, rect: Rect2, flip := false, flag: StringName = &"", when := false) -> bool:
 	if prop != null and not (rect.position.is_finite() and rect.size.is_finite()):
 		push_warning("[PropGrounding] 擺設 %s 的擺放範圍無效，不畫接地陰影" % prop.id)
 		return false
 	var prints := footprints(prop, rect, flip)
+	if flag != &"":
+		for entry in prints:
+			entry["flag"] = flag
+			entry["when"] = when
 	_shadows.append_array(prints)
 	return not prints.is_empty()
 
@@ -99,9 +108,16 @@ func shadow_rects() -> Array[Rect2]:
 func _draw_chunk(canvas: CanvasItem, rect: Rect2) -> void:
 	var soft := LightKit.soft_texture()
 	for shadow in _shadows:
+		if shadow.has("flag") and GameState.has_flag(shadow["flag"]) != bool(shadow["when"]):
+			continue
 		var area: Rect2 = shadow["rect"]
 		# 跨區塊的陰影只由中心所在的那一塊畫，不會重疊成兩倍深。
 		var center := area.get_center().x
 		if center < rect.position.x or center >= rect.end.x:
 			continue
 		canvas.draw_texture_rect(soft, area, false, Color(0.0, 0.0, 0.0, float(shadow["alpha"])))
+
+
+func _on_flag_changed(flag: StringName, _value: Variant) -> void:
+	if _shadows.any(func(shadow: Dictionary) -> bool: return shadow.get("flag", &"") == flag):
+		redraw_chunks()

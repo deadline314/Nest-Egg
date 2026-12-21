@@ -1,5 +1,5 @@
 {
- "_說明": "從關卡照出來的過場背景（NE-568）：過場演在關卡裡的地方時，背景用同一區的牆、天空、地面與光照下來，不另外找一張圖。rect 是關卡像素 [x, y, 寬, 高]（16:9）；人、雨和擺設本體不在圖裡（擺設另外用舞台圖層放上去，留著它們的光和影子）。改了那一區的牆、光影或擺設位置就重照：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --size=3840x2160 --scenario=stage_plate；source 是照的時候那一區資料的指紋，測試會比對。",
+ "_說明": "從關卡照出來的過場背景（NE-568）：過場演在關卡裡的地方時，背景用同一區的牆、天空、地面與光照下來，不另外找一張圖。rect 是關卡像素 [x, y, 寬, 高]（16:9）；人、雨和擺設本體不在圖裡（擺設另外用舞台圖層放上去，留著它們的光和影子）。改了那一區的牆、光影或擺設位置就重照：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --size=3840x2160 --scenario=stage_plate；flags 是照的時候要成立的旗標（可省略），source 是照的時候那一區資料的指紋，測試會比對。",
  "plates": {
   "ch6_harbor_plaza": {
    "level": "ch6_harbor_plaza",
@@ -33,6 +33,21 @@
    ],
    "path": "res://art/environment/stages/ch5_basement_archive.webp",
    "source": "931926f19008b8e2"
+  },
+  "ch6_pawnshop_bath": {
+   "level": "ch6_pawnshop_bath",
+   "flags": [
+    "ch6_bath_stool_set",
+    "ch6_bath_clothes_set"
+   ],
+   "rect": [
+    0,
+    100,
+    448,
+    252
+   ],
+   "path": "res://art/environment/stages/ch6_pawnshop_bath.webp",
+   "source": "c9ba109fe2281cc6"
   }
  }
 }

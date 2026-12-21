@@ -1691,6 +1691,46 @@ STORY = {
 }
 
 
+def write_portal(w, p):
+    """一扇門的資料（PORTALS 的一筆）；later 是某個旗標成立後改用的內容，只寫和原本不同的欄位，加上 flag。"""
+    portal_script = w.ext('res://data/scripts/portal_data.gd', 'Script')
+    body = [f'script = ExtResource("{portal_script}")', f'id = &"{p["id"]}"']
+    if p['to']:
+        body.append(f'target_level = "{p["to"]}"')
+        if p.get('target'):
+            body.append(f'target_portal = &"{p["target"]}"')
+    if p.get('local_replay'):
+        body.append(f'local_replay = "{p["local_replay"]}"')
+    if p.get('requires'):
+        body.append(f'requires_flag = &"{p["requires"]}"')
+    if p.get('locked'):
+        body.append(f'locked_text = "{p["locked"]}"')
+        translations = localized_lock(p["locked"])
+        if translations:
+            body.append(f'localized_locked_text = Dictionary[String, String]({json.dumps(translations, ensure_ascii=False)})')
+    if p['mode']:
+        body.append(f'mode = {p["mode"]}')
+    if p.get('prompt'):
+        body.append(f'prompt = "{p["prompt"]}"')
+        translations = localized_portal_prompt(p["prompt"])
+        if translations:
+            body.append(f'localized_prompts = Dictionary[String, String]({json.dumps(translations, ensure_ascii=False)})')
+    if p.get('preview'):
+        body.append(f'cinematic_preview_scene = &"{p["preview"]}"')
+    if p.get('w'):
+        body.append(f'width = {p["w"]}')
+    if p.get('h'):
+        body.append(f'height = {p["h"]}')
+    body.append(f'style = "{p.get("style", "door")}"')
+    if p.get('look'):
+        body.append(f'look = &"{p["look"]}"')
+    if p.get('later'):
+        later = p['later']
+        follow = write_portal(w, {**p, 'later': None, **later})
+        body += [f'later_flag = &"{later["flag"]}"', f'later = SubResource("{follow}")']
+    return w.sub(body)
+
+
 def write_level(area, theme_key=None, level_id=None, map_name=None, persist=True, lighting_events=(), **opts):
     """輸出一個區域的地圖、環境主題與 LevelData。level_id／map_name 不同於區域 id 時共用地圖（天亮的當舖）。"""
     level_id = level_id or area.id
@@ -1706,39 +1746,7 @@ def write_level(area, theme_key=None, level_id=None, map_name=None, persist=True
         elif c in DYN_RES:
             legend.append(f'"{c}": ExtResource("{w.ext(DYN_RES[c])}")')
         elif c in PORTALS:
-            p = PORTALS[c]
-            portal_script = w.ext('res://data/scripts/portal_data.gd', 'Script')
-            body = [f'script = ExtResource("{portal_script}")', f'id = &"{p["id"]}"']
-            if p['to']:
-                body.append(f'target_level = "{p["to"]}"')
-                if p.get('target'):
-                    body.append(f'target_portal = &"{p["target"]}"')
-            if p.get('local_replay'):
-                body.append(f'local_replay = "{p["local_replay"]}"')
-            if p.get('requires'):
-                body.append(f'requires_flag = &"{p["requires"]}"')
-            if p.get('locked'):
-                body.append(f'locked_text = "{p["locked"]}"')
-                translations = localized_lock(p["locked"])
-                if translations:
-                    body.append(f'localized_locked_text = Dictionary[String, String]({json.dumps(translations, ensure_ascii=False)})')
-            if p['mode']:
-                body.append(f'mode = {p["mode"]}')
-            if p.get('prompt'):
-                body.append(f'prompt = "{p["prompt"]}"')
-                translations = localized_portal_prompt(p["prompt"])
-                if translations:
-                    body.append(f'localized_prompts = Dictionary[String, String]({json.dumps(translations, ensure_ascii=False)})')
-            if p.get('preview'):
-                body.append(f'cinematic_preview_scene = &"{p["preview"]}"')
-            if p.get('w'):
-                body.append(f'width = {p["w"]}')
-            if p.get('h'):
-                body.append(f'height = {p["h"]}')
-            body.append(f'style = "{p.get("style", "door")}"')
-            if p.get('look'):
-                body.append(f'look = &"{p["look"]}"')
-            sid = w.sub(body)
+            sid = write_portal(w, PORTALS[c])
             legend.append(f'"{c}": SubResource("{sid}")')
     zone_script = w.ext('res://data/scripts/lighting_zone.gd', 'Script')
     zone_ids = []

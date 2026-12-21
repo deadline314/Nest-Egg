@@ -63,6 +63,7 @@
  "flag_defaults": {
   "ch6_roof_resolved": false,
   "ch6_bath_care_done": false,
+  "ch6_counter_care_done": false,
   "ch6_su_approach_confirmed": false,
   "ch6_yard_gauge_read": false,
   "ch6_relay_water_diverted": false,
@@ -76,10 +77,70 @@
   "ch6_ali_rain_arrival_resolved": false,
   "ch6_broadcast_complete": false,
   "ch6_broadcast_settled": false,
-  "ch6_shen_call_answered": false
+  "ch6_shen_call_answered": false,
+  "ch6_bath_asked": false,
+  "ch6_bath_stool_set": false,
+  "ch6_bath_clothes_set": false,
+  "ch6_bath_resting": false,
+  "ch6_home_visited": false,
+  "ch6_bath_ready": false,
+  "ch6_bath_waiting": false
  },
  "transactions": {},
- "derived_flags": {},
+ "derived_flags": {
+  "ch6_home_visited": {
+   "any": [
+    {
+     "flag": "ch6_bath_asked",
+     "equals": true
+    },
+    {
+     "flag": "ch6_bath_stool_set",
+     "equals": true
+    },
+    {
+     "flag": "ch6_bath_clothes_set",
+     "equals": true
+    }
+   ]
+  },
+  "ch6_bath_ready": {
+   "all": [
+    {
+     "flag": "ch6_bath_stool_set",
+     "equals": true
+    },
+    {
+     "flag": "ch6_bath_clothes_set",
+     "equals": true
+    }
+   ]
+  },
+  "ch6_bath_waiting": {
+   "all": [
+    {
+     "flag": "ch6_bath_stool_set",
+     "equals": true
+    },
+    {
+     "flag": "ch6_bath_clothes_set",
+     "equals": true
+    },
+    {
+     "not": {
+      "flag": "ch6_bath_resting",
+      "equals": true
+     }
+    },
+    {
+     "not": {
+      "flag": "ch6_bath_care_done",
+      "equals": true
+     }
+    }
+   ]
+  }
+ },
  "quests": [
   {
    "id": "ch6_approach_relay",
@@ -379,15 +440,15 @@
    "title": "回當舖",
    "background": "沈望的電話接完了，凜要先回當舖。",
    "reward": "凜已回到當舖。",
-   "complete_flag": "ch6_bath_care_done",
+   "complete_flag": "ch6_home_visited",
    "steps": [
     {
      "title": "從港區廣場回當舖。",
-     "complete_flag": "ch6_bath_care_done",
+     "complete_flag": "ch6_home_visited",
      "location": {
       "level": "res://data/levels/ch6_pawnshop.tres",
       "cell": [
-       71,
+       64,
        19
       ]
      },
@@ -405,6 +466,72 @@
    "background_en": "The call with Shen Wang is over. Rin is going back to the pawnshop first.",
    "reward_ja": "凜は質屋に戻った。",
    "reward_en": "Rin is back at the pawnshop."
+  },
+  {
+   "id": "ch6_bath_care",
+   "kind": "main",
+   "title": "浴室的板凳",
+   "background": "老 K 說浴室那張凳子會滑，他想自己來。",
+   "reward": "老 K 換好乾衣服，先回店裡了。",
+   "complete_flag": "ch6_bath_care_done",
+   "steps": [
+    {
+     "title": "聽老 K 說需要什麼，再到浴室幫他。",
+     "complete_flag": "ch6_bath_care_done",
+     "location": {
+      "level": "res://data/levels/ch6_pawnshop_bath.tres",
+      "cell": [
+       19,
+       19
+      ]
+     },
+     "title_ja": "老Kに何が要るか聞いてから、浴室で手を貸す。",
+     "title_en": "Hear what Old K needs, then help him in the bathroom."
+    }
+   ],
+   "visible_flags": [
+    "ch6_home_visited"
+   ],
+   "completion_requires_steps": true,
+   "title_ja": "浴室の腰掛け",
+   "title_en": "The Bathroom Stool",
+   "background_ja": "老Kが、浴室の腰掛けは滑ると言う。自分でやりたいらしい。",
+   "background_en": "Old K says the bathroom stool slips. He wants to manage by himself.",
+   "reward_ja": "老Kは乾いた服に着替えて、先に店へ戻った。",
+   "reward_en": "Old K has changed into dry clothes and gone back to the shop."
+  },
+  {
+   "id": "ch6_counter_care",
+   "kind": "main",
+   "title": "陪老 K 坐一會兒",
+   "background": "老 K 換好衣服，先回店裡了。",
+   "reward": "老 K 坐穩了，凜陪他坐了一會兒。",
+   "complete_flag": "ch6_counter_care_done",
+   "steps": [
+    {
+     "title": "回櫃台確認老 K 安全，陪他坐一會兒。",
+     "complete_flag": "ch6_counter_care_done",
+     "location": {
+      "level": "res://data/levels/ch6_pawnshop.tres",
+      "cell": [
+       65,
+       19
+      ]
+     },
+     "title_ja": "カウンターで老Kが無事か確かめて、しばらく一緒に座る。",
+     "title_en": "Make sure Old K is safe at the counter, and sit with him a while."
+    }
+   ],
+   "visible_flags": [
+    "ch6_bath_care_done"
+   ],
+   "completion_requires_steps": true,
+   "title_ja": "老Kとしばらく座る",
+   "title_en": "Sit with Old K",
+   "background_ja": "老Kは着替えて、先に店へ戻った。",
+   "background_en": "Old K has changed and gone back to the shop.",
+   "reward_ja": "老Kは落ち着いて座り、凜はしばらくそばにいた。",
+   "reward_en": "Old K is sitting safely, and Rin stayed with him a while."
   }
  ],
  "scenes": {
@@ -5737,6 +5864,964 @@
     "equals": true
    }
   },
+  "ch6_t_bath_ask": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "老 K 扶著工作桌的桌角，說浴室那張凳子會滑。",
+     "ja": "老Kは作業台の角につかまって、浴室の腰掛けが滑ると言う。",
+     "en": "Old K holds on to the corner of the workbench and says the stool in the bathroom slips."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_shen_call_answered",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_bath_asked",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_bath_asked",
+     "value": true
+    }
+   ],
+   "cancel_on_skip": true,
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_bath_ask_revisit": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "老 K 還扶著桌角。浴室的凳子和乾衣還沒放好。",
+     "ja": "老Kはまだ台の角につかまっている。浴室の腰掛けと着替えの用意がまだだ。",
+     "en": "Old K is still holding the corner of the bench. The stool and dry clothes in the bathroom aren't ready yet."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch6_bath_asked",
+    "equals": true
+   }
+  },
+  "ch6_t_bath_stool": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "凳子放在扶手下面，四隻腳都踩穩了。",
+     "ja": "腰掛けを手すりの下に置いた。四本の脚はどれもぐらつかない。",
+     "en": "The stool is under the handrail. All four legs sit firm."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_shen_call_answered",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_bath_stool_set",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_bath_stool_set",
+     "value": true
+    }
+   ],
+   "cancel_on_skip": true,
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_bath_rack": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "乾衣和浴巾在扶手旁邊，坐著就拿得到。",
+     "ja": "着替えとタオルは手すりの横。座ったまま手が届く。",
+     "en": "The dry clothes and towel are beside the rail, in reach from the stool."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_shen_call_answered",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_bath_clothes_set",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_bath_clothes_set",
+     "value": true
+    }
+   ],
+   "cancel_on_skip": true,
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_bath_offer": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "老 K 自己走過來了，一手抓著扶手。",
+     "ja": "老Kは自分で歩いてきて、片手で手すりにつかまっている。",
+     "en": "Old K has walked over by himself. He holds the rail with one hand."
+    },
+    {
+     "do": "choice",
+     "text": "老 K 自己走過來了，一手抓著扶手。",
+     "default": "leave",
+     "options": [
+      {
+       "id": "care",
+       "text": "照他說的幫他。",
+       "explanation": "陪他坐下，換好乾衣服。",
+       "target": "ch6_t_bath_care",
+       "ja": "言われたとおりに手を貸す。",
+       "en": "Help him the way he asks.",
+       "explanation_ja": "座るのに付き添い、着替えを手伝う。",
+       "explanation_en": "Stay with him while he sits down and changes."
+      },
+      {
+       "id": "rest",
+       "text": "先讓他歇一會兒。",
+       "explanation": "乾衣留在扶手旁，到廚房等他叫。",
+       "target": "ch6_t_bath_rest",
+       "ja": "少し休ませる。",
+       "en": "Let him rest for a while.",
+       "explanation_ja": "着替えは手すりのそばに置いたまま、台所で呼ばれるのを待つ。",
+       "explanation_en": "Leave the dry clothes by the rail and wait in the kitchen for him to call."
+      },
+      {
+       "id": "leave",
+       "text": "再看看浴室。",
+       "explanation": "放好的東西都會留著。",
+       "ja": "もう少し浴室を見る。",
+       "en": "Look around the bathroom again.",
+       "explanation_ja": "置いたものはそのまま残る。",
+       "explanation_en": "Everything stays where you put it."
+      }
+     ],
+     "cancel_choice_on_back": true,
+     "ja": "老Kは自分で歩いてきて、片手で手すりにつかまっている。",
+     "en": "Old K has walked over by himself. He holds the rail with one hand."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch6_bath_waiting",
+    "equals": true
+   }
+  },
+  "ch6_t_bath_care": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
+     "do": "scene",
+     "id": "ch6_pawnshop_bath",
+     "pos": [
+      540.0,
+      214.0
+     ],
+     "zoom": 2.0,
+     "fade": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "bath_stool",
+     "visible": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "bath_stool_front",
+     "visible": true
+    },
+    {
+     "do": "prop_move",
+     "id": "bath_stool_front",
+     "to": [
+      532.0,
+      256.0
+     ],
+     "time": 0
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      494.0,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "speaker": "old_k",
+     "hands_still": true
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      587.0,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      506.0,
+      221.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 0.8
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "我還拿得動毛巾。凳子替我推近一點，這地太滑喔。",
+     "ja": "タオルぐらい、まだ持てるぞ。腰掛けをもう少し寄せてくれ。この床は滑りすぎる。",
+     "en": "I can still hold a towel. Push the stool a little closer for me. This floor's too slippery."
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      561.0,
+      292
+     ],
+     "time": 0.8,
+     "wait": true
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "kneel",
+     "pose_reason": "單膝跪在凳子旁，把它推到老 K 手邊。",
+     "pose_support": "一腳和一膝在浴缸前的地磚上。"
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      560.0,
+      258.2
+     ],
+     "time": 0.5,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "sfx",
+     "id": "felt_slide",
+     "volume": -20
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      540.0,
+      258.2
+     ],
+     "time": 0.8,
+     "wait": false,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "prop_move",
+     "id": "bath_stool_front",
+     "to": [
+      512.0,
+      256.0
+     ],
+     "time": 0.8,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.3,
+     "wait": true
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "凳子在你手邊。你想我扶你時再叫我。",
+     "ja": "腰掛けは手元にあるよ。支えてほしくなったら呼んで。",
+     "en": "The stool's by your hand. Call me when you want me to hold you steady."
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.6
+    },
+    {
+     "do": "scene",
+     "id": "ch6_pawnshop_bath",
+     "pos": [
+      190.0,
+      202.9
+     ],
+     "zoom": 1.5,
+     "fade": 0.0
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      282.0,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "speaker": "old_k",
+     "hands_still": true
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      216.0,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true
+    },
+    {
+     "do": "prop_move",
+     "id": "towel",
+     "to": [
+      219.0,
+      220.6
+     ],
+     "time": 0
+    },
+    {
+     "do": "prop_visible",
+     "id": "towel",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "space": "prop",
+     "prop": "towel",
+     "to": [
+      240,
+      30
+     ],
+     "time": 0.0,
+     "wait": true,
+     "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "towel",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      240,
+      30
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 0.8
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "camera",
+     "pos": [
+      246.0,
+      216.9
+     ],
+     "zoom": 2.6,
+     "time": 1.2
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      244.0,
+      208.0
+     ],
+     "time": 0.7,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "space": "prop",
+     "prop": "towel",
+     "to": [
+      400,
+      30
+     ],
+     "time": 0.8,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "prop_release",
+     "id": "towel"
+    },
+    {
+     "do": "prop_hold",
+     "id": "towel",
+     "actor": "k",
+     "hand": "front",
+     "point": [
+      400,
+      30
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.4,
+     "wait": true
+    },
+    {
+     "do": "sfx",
+     "id": "brush_cloth",
+     "volume": -18
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      284.0,
+      222.0
+     ],
+     "time": 0.8,
+     "wait": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "towel",
+     "visible": false
+    },
+    {
+     "do": "prop_release",
+     "id": "towel"
+    },
+    {
+     "do": "camera",
+     "pos": [
+      190.0,
+      202.9
+     ],
+     "zoom": 1.5,
+     "time": 1.4
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "sfx",
+     "id": "brush_cloth",
+     "volume": -20
+    },
+    {
+     "do": "wait",
+     "time": 1.4
+    },
+    {
+     "do": "sfx",
+     "id": "brush_cloth",
+     "volume": -22
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.6
+    },
+    {
+     "do": "scene",
+     "id": "ch6_pawnshop_bath",
+     "pos": [
+      508.0,
+      242.0
+     ],
+     "zoom": 2.6,
+     "fade": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "bath_stool_front",
+     "visible": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "bath_stool",
+     "visible": true
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      527.0,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "speaker": "old_k",
+     "hands_still": true,
+     "pose": "sit",
+     "seat_sag": 0.328,
+     "pose_reason": "換好衣服，坐在扶手下的凳子上。",
+     "pose_support": "坐在凳子座面上，兩腳踩著地磚。"
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      482.0,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "pose": "half_squat",
+     "pose_reason": "蹲低一點，跟他的手一樣高。",
+     "pose_support": "兩腳踩在凳子前的地磚上。"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      500.0,
+      236.0
+     ],
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      86,
+      146
+     ],
+     "time": 0.0,
+     "wait": true,
+     "grip": true,
+     "space": "part",
+     "target_actor": "k",
+     "part": "arm_front_upper"
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 0.8
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "袖口翻過來，我才伸得進去。妳小時候也要我這樣弄。",
+     "ja": "袖口を返してくれ。でないと腕が通らん。お前も小さい頃、こうしてくれってせがんだもんだ。",
+     "en": "Turn the cuff out, or I can't get my arm through. You used to make me do that for you when you were little."
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      92,
+      128
+     ],
+     "time": 0.6,
+     "wait": true,
+     "grip": true,
+     "space": "part",
+     "target_actor": "k",
+     "part": "arm_front_upper"
+    },
+    {
+     "do": "sfx",
+     "id": "brush_cloth",
+     "volume": -20
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      70,
+      148
+     ],
+     "time": 0.5,
+     "wait": true,
+     "grip": true,
+     "space": "part",
+     "target_actor": "k",
+     "part": "arm_front_upper"
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.4,
+     "wait": true
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "release": true,
+     "time": 0.5,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.6
+    },
+    {
+     "do": "scene",
+     "id": "ch6_pawnshop_bath",
+     "pos": [
+      190.0,
+      202.9
+     ],
+     "zoom": 1.5,
+     "fade": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "bath_door_leaf",
+     "visible": false
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      96.0,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "speaker": "old_k",
+     "hands_still": true
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      184.0,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 0.8
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "move",
+     "id": "k",
+     "to": [
+      24.0,
+      292
+     ],
+     "time": 2.4,
+     "wait": true
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      11.0,
+      214.0
+     ],
+     "time": 0.6,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 1.2
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 1.0
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_bath_stool_set",
+      "equals": true
+     },
+     {
+      "flag": "ch6_bath_clothes_set",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_bath_care_done",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_bath_care_done",
+     "value": true
+    }
+   ],
+   "cancel_on_skip": true,
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_bath_rest": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "老 K 先坐下來歇著。到廚房等他叫。",
+     "ja": "老Kは先に座って休む。台所で呼ばれるのを待とう。",
+     "en": "Old K sits down to rest first. Wait in the kitchen for him to call."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch6_bath_waiting",
+    "equals": true
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_bath_resting",
+     "value": true
+    }
+   ],
+   "cancel_on_skip": true,
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_bath_resting": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "老 K 還在歇。到廚房等他叫。",
+     "ja": "老Kはまだ休んでいる。台所で呼ばれるのを待とう。",
+     "en": "Old K is still resting. Wait in the kitchen for him to call."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch6_bath_resting",
+    "equals": true
+   }
+  },
+  "ch6_t_bath_called": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "老 K 在浴室裡喊了一聲，他歇好了。",
+     "ja": "浴室から老Kの声がした。もう休めたようだ。",
+     "en": "Old K calls out from the bathroom. He has rested enough."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch6_bath_resting",
+    "equals": true
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_bath_resting",
+     "value": false
+    }
+   ],
+   "cancel_on_skip": true,
+   "completion_policy": "main_terminal_results_v1"
+  },
   "ch6_dispatch_plaza_intercom": {
    "mode": "dispatch",
    "routes": [
@@ -6743,6 +7828,145 @@
       ]
      },
      "target": "ch6_t_shen_call_offer"
+    }
+   ]
+  },
+  "ch6_dispatch_old_k_shop": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "flag": "ch6_bath_asked",
+      "equals": true
+     },
+     "target": "ch6_t_bath_ask_revisit"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_shen_call_answered",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_bath_asked",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_bath_asked",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_bath_ask"
+    }
+   ]
+  },
+  "ch6_dispatch_bath_stool": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_shen_call_answered",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_bath_stool_set",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_bath_stool_set",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_bath_stool"
+    }
+   ]
+  },
+  "ch6_dispatch_bath_rack": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_shen_call_answered",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_bath_clothes_set",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_bath_clothes_set",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_bath_rack"
+    }
+   ]
+  },
+  "ch6_dispatch_old_k_bath": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "flag": "ch6_bath_waiting",
+      "equals": true
+     },
+     "target": "ch6_t_bath_offer"
+    }
+   ]
+  },
+  "ch6_dispatch_old_k_rest": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "flag": "ch6_bath_resting",
+      "equals": true
+     },
+     "target": "ch6_t_bath_resting"
+    }
+   ]
+  },
+  "ch6_dispatch_bath_call": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "flag": "ch6_bath_resting",
+      "equals": true
+     },
+     "target": "ch6_t_bath_called"
     }
    ]
   }

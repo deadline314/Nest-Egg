@@ -1,5 +1,7 @@
 """Build the rain alley and a returnable landing beyond the voice lock."""
 
+from ch6_pawnshop_night import night_door
+
 GROUND = 20
 LOCK = "ch5_basement_voice_unlocked"
 OBJECT = "◈"
@@ -33,6 +35,7 @@ def configure(kit):
         kit.PORTALS[glyph] = dict(id=ident, to=f"res://data/levels/ch5_{area}.tres",
                                   target=reciprocal, mode=0, style="door", w=30, h=64,
                                   prompt=f"{{interact}} {label}", requires=flag, locked=lock)
+    kit.PORTALS["⇵"]["later"] = night_door("pawnshop_back")
     kit.NPCS["ch5_voice_lock"] = dict(
         name="聲音鎖", speaker="label", rig="", loop="", facing=-1, kind=1,
         prompt="{interact} 操作聲音鎖", talks=[("ch5_dispatch_voice_lock", 0)],

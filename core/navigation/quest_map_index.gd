@@ -155,11 +155,19 @@ func source_location(id: StringName) -> Dictionary:
 	return {}
 
 
-func edges(path: String) -> Array[Dictionary]:
+## 一區現在通往別區的出口；後來改通別處的門（PortalData.later）給的是 flags 當下的那一份。
+func edges(path: String, flags: Dictionary = GameState.world_flags) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for marker: Dictionary in areas.get(path, {}).get("markers", []):
-		if marker["kind"] == "exit" and areas.has(marker["resource"].target_level):
-			result.append(marker)
+		if marker["kind"] != "exit":
+			continue
+		var portal := (marker["resource"] as PortalData).current(flags)
+		if not areas.has(portal.target_level):
+			continue
+		if portal != marker["resource"]:
+			marker = marker.duplicate()
+			marker["resource"] = portal
+		result.append(marker)
 	return result
 
 
@@ -171,7 +179,7 @@ func next_exit(from: String, to: String, flags: Dictionary, allow_locked := fals
 	var first: Dictionary = {from: {}}
 	while not queue.is_empty():
 		var path: String = queue.pop_front()
-		for marker in edges(path):
+		for marker in edges(path, flags):
 			var portal := marker["resource"] as PortalData
 			if not allow_locked and not portal_is_open(portal, flags):
 				continue
@@ -192,7 +200,7 @@ static func portal_is_open(portal: PortalData, flags: Dictionary) -> bool:
 func marker_text(marker: Dictionary, flags: Dictionary, language := StoryLocale.SOURCE_LANGUAGE) -> String:
 	var resource: Resource = marker.get("resource")
 	if resource is PortalData:
-		var portal := resource as PortalData
+		var portal := (resource as PortalData).current(flags)
 		if not portal_is_open(portal, flags):
 			return portal.locked_text_for(language)
 		var target: LevelData = areas.get(portal.target_level, {}).get("data")

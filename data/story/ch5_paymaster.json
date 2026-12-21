@@ -479,11 +479,11 @@
    "title": "回當舖",
    "background": "沈望的電話接完了，凜要先回當舖。",
    "reward": "凜已回到當舖。",
-   "complete_flag": "ch6_bath_care_done",
+   "complete_flag": "ch6_home_visited",
    "steps": [
     {
      "title": "從港區廣場回當舖。",
-     "complete_flag": "ch6_bath_care_done",
+     "complete_flag": "ch6_home_visited",
      "location": {
       "level": "res://data/levels/ch5_phone_alley.tres",
       "cell": [

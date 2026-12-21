@@ -41,6 +41,24 @@ enum Mode {
 ## 這一扇門的外觀（data/environment/door_looks.json 的 looks id）；空白＝依區域（DoorLooks.for_area）。
 ## 寫錯的 id 會記錄位置並退回區域的外觀（NE-462：帳房的家屬出口是過場舞台上那扇加鍊子的鐵柵門）。
 @export var look: StringName = &""
+## 同一扇門後來通往別的地方（NE-570：第六章起，街道與後巷的當舖門通往夜裡的當舖）：later_flag 成立後整扇門改用 later 的內容
+## （目的地、鎖與提示），later 的 id 要和這一扇相同，自己不能再有 later。門在進區時就選定，所以 later_flag 要在別的區域寫入。
+@export var later_flag: StringName = &""
+@export var later: PortalData
+
+
+## 依旗標決定現在是哪一份內容。flags 是本輪旗標（GameState.world_flags）。
+func current(flags: Dictionary = GameState.world_flags) -> PortalData:
+	var key := String(later_flag)
+	return later if later != null and flags.get(key, GameState.flag_defaults.get(key, false)) else self
+
+
+## 這扇門一輪裡可能的每一份內容，給檢查用：每個目的地都要存在、走得回來。
+func versions() -> Array[PortalData]:
+	var result: Array[PortalData] = [self]
+	if later != null:
+		result.append(later)
+	return result
 
 
 func is_locked_door() -> bool:
@@ -81,6 +99,13 @@ func validate() -> PackedStringArray:
 			problems.append("出入口 %s 沒有目標區域，也沒有鎖住的提示文字" % id)
 	elif not ResourceLoader.exists(target_level):
 		problems.append("出入口 %s 的目標區域不存在：%s" % [id, target_level])
+	if (later == null) != (later_flag == &""):
+		problems.append("出入口 %s 的 later 與 later_flag 要一起寫" % id)
+	elif later != null:
+		if later.id != id or later.later != null:
+			problems.append("出入口 %s 的 later 要用同一個 id，而且不能再換一次" % id)
+		else:
+			problems.append_array(later.validate())
 	if width < 8 or height < 8:
 		problems.append("出入口 %s 的尺寸太小（%dx%d）" % [id, width, height])
 	return problems

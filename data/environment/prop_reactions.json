@@ -464,5 +464,23 @@
    "show_flag": "sq9_badge_asked",
    "hide_flag": "sq9_badge_found"
   }
+ },
+ "ch6_bath_stool": {
+  "swap": {
+   "flag": "ch6_bath_stool_set",
+   "prop": "pawnshop_bathroom__bath_stool_basin",
+   "pack": "res://data/environment/scene_props/pawnshop_bathroom",
+   "offset": [160, 0],
+   "moves": true
+  }
+ },
+ "ch6_bath_rack": {
+  "swap": {
+   "flag": "ch6_bath_clothes_set",
+   "prop": "pawnshop_bathroom__heat_lamp_rack",
+   "pack": "res://data/environment/scene_props/pawnshop_bathroom",
+   "offset": [26, 0],
+   "moves": true
+  }
  }
 }

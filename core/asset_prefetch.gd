@@ -100,7 +100,8 @@ class NeighborWarmup:
 
 	func _init(data: LevelData) -> void:
 		var seen: Dictionary[String, bool] = {}
-		for resource in data.legend.values():
+		for entry in data.legend.values():
+			var resource: Resource = (entry as PortalData).current() if entry is PortalData else entry
 			if resource is PortalData and not resource.target_level.is_empty() and not seen.has(resource.target_level):
 				seen[resource.target_level] = true
 				targets.append(resource.target_level)

@@ -10,7 +10,7 @@ const LEVEL_FIELDS := [&"id", &"chapter", &"display_name", &"localized_names", &
 const MARKER_FIELDS := {
 	&"PortalData": [&"id", &"target_level", &"target_portal", &"mode", &"prompt", &"localized_prompts",
 		&"requires_flag", &"locked_text", &"localized_locked_text", &"style", &"width", &"height",
-		&"cinematic_preview_scene"],
+		&"cinematic_preview_scene", &"later_flag"],
 	&"MechanismData": [&"id", &"kind", &"display_name", &"hint", &"arena_gate", &"lock_combat_area"],
 	&"BreakableData": [&"id", &"look", &"size_tiles", &"hint"],
 	&"NpcData": [&"id"],
@@ -52,6 +52,8 @@ func _marker_projection(resource: Resource, placeholder: Resource) -> Resource:
 	var marker: Resource = script.new()
 	for field: StringName in MARKER_FIELDS[script.get_global_name()]:
 		marker.set(field, resource.get(field))
+	if resource is PortalData and resource.later != null:
+		(marker as PortalData).later = _marker_projection(resource.later, placeholder)
 	return marker
 
 
@@ -92,4 +94,6 @@ static func _fields(resource: Resource, names: Array) -> Dictionary:
 	var values := {}
 	for field: StringName in names:
 		values[field] = resource.get(field)
+	if resource is PortalData and resource.later != null:
+		values[&"later"] = _fields(resource.later, names)
 	return values

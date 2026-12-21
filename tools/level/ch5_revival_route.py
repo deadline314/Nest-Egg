@@ -1,6 +1,7 @@
 """Scene 5.03's walkable quay and Restoration Hall."""
 
 import build_ch1 as kit
+from ch6_pawnshop_night import night_door
 
 LEDGER_COMPARED = "ch5_fee_ledger_compared"
 PEAR = ("revival_lounge", 38, 19)
@@ -23,6 +24,7 @@ def configure():
             mode=0, style="door", prompt=f"{{interact}} {text}",
             requires=gate, locked=LOCKED if gate else "",
         )
+    kit.PORTALS["Ⅱ"]["later"] = night_door("pawnshop_plaza")
     kit.NPCS["ch5_pear"] = dict(
         name="阿梨", speaker="ali", rig="ali", loop="wipe_hands", facing=-1,
         prompt="{interact} 和阿梨說話", talks=[("ch5_dispatch_pear", 0)],

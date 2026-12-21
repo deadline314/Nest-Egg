@@ -9,7 +9,7 @@ extends Node2D
 ##         hide_flag 成立（被拿走）就不見。
 ##   swap：{flag、prop、pack、align、offset、sound}，flag 成立時整件擺設換成另一件（收起的梯子換成放下的、關著的配電盤換成打開的）。
 ##         prop 是另一件擺設的 id、pack 是它所在的資料夾；align＝"bottom"（預設，兩件都站在同一條底邊）或 "top"（掛在同一個高度往下延伸）。
-##         sound 可省略，玩家在場時放下才播放。兩件預設靠左對齊；offset＝[x, y] 再位移幾個世界像素（打開的門板往左多出一塊時，把箱體對回原位）。
+##         moves＝true 是同一件擺設被搬到 offset 那麼遠的地方，接地陰影跟著搬。sound 可省略，玩家在場時放下才播放。兩件預設靠左對齊；offset＝[x, y] 再位移幾個世界像素（打開的門板往左多出一塊時，把箱體對回原位）。
 ##   presence：{show_flag、hide_flag}（至少一個），整件擺設只在 show_flag 成立（沒寫就當成立）且 hide_flag 未成立時看得到
 ##         （送到才出現的湯壺、撿起就不見的識別證；BG-81）。這種擺設不要用地面支撐，接地陰影不會跟著藏。
 ##   dial：{at、length、from_deg、to_deg、flag、turn_seconds、color}，一根開度指針；flag 成立時從 from_deg 慢慢轉到 to_deg
@@ -361,6 +361,16 @@ func _place(value: Variant, flip: bool) -> Vector2:
 	if flip:
 		at.x = 1.0 - at.x
 	return at * _size
+
+
+## 這個反應會把擺設搬到旁邊時（swap.moves）回傳 { flag, offset }，不會搬就回傳空的；接地陰影照這個跟著搬。
+static func move_of(reaction_id: String) -> Dictionary:
+	if reaction_id.is_empty():
+		return {}
+	var swap: Variant = _spec(reaction_id).get("swap")
+	if not swap is Dictionary or not bool(swap.get("moves", false)):
+		return {}
+	return {"flag": StringName(str(swap.get("flag", ""))), "offset": _offset(swap.get("offset"))}
 
 
 ## 世界像素的位移；不是兩個數字就當成不位移。
