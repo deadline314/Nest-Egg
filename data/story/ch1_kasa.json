@@ -632,7 +632,7 @@
    "background_ja": "この仕事の報酬で、晴岸のページにまた一行書き足せる。データディスクは倉庫の金庫の中。今夜はマーケットが封鎖されているので、灯が波止場の道を案内する。",
    "background_en": "This job's pay means one more line on the Far Shore page. The data disk is in the warehouse safe. The market is closed off tonight, so Wick will guide you along the docks.",
    "reward_ja": "手に入れたら、復元館の外の受け渡しロッカーで検収を受ける。",
-   "reward_en": "Once you have it, take it to the drop locker outside the Restoration Bar for inspection.",
+   "reward_en": "Once you have it, take it to the drop locker outside the Restoration Hall for inspection.",
    "blocked_reason_ja": "まだ仕事の説明を聞き終えていない。",
    "blocked_reason_en": "You haven't heard the full job yet.",
    "suggestion_ja": "屋上で鷺を探し、帰りの段取りを聞こう。",
@@ -697,7 +697,7 @@
    "title_ja": "資料ディスクを館外の引き渡しロッカーに預ける",
    "title_en": "Hand the data disc over at the outside handover locker",
    "background_ja": "倉庫の上の出口から出れば復元館の外に出る。ロッカーはディスクを受け取ると受領証を出す。明日の朝、それで精算する。",
-   "background_en": "The warehouse's upper exit leads out by the Restoration Bar. The locker gives a receipt for the disk, and you settle the money with it tomorrow morning.",
+   "background_en": "The warehouse's upper exit leads out by the Restoration Hall. The locker gives a receipt for the disk, and you settle the money with it tomorrow morning.",
    "reward_ja": "受領証を持っておく。報酬800は明朝精算。",
    "reward_en": "Keep the receipt. The 800 is settled tomorrow morning.",
    "blocked_reason_ja": "まだ実物の資料ディスクを受け取っていない。",
@@ -2042,7 +2042,7 @@
      "speaker": "egret",
      "text": "拿到就從倉庫上層的出口走，那條路直通復原館外面的交接櫃，不用抱著盤再闖一次路障。",
      "ja": "取ったら倉庫の上の出口から出な。その道は復元館の外の受け渡しロッカーに直結してる。ディスク抱えてもう一度封鎖を抜けなくていい。",
-     "en": "Once you have it, leave by the warehouse's upper exit. That road runs straight to the drop locker outside the Restoration Bar, so you don't have to carry the disk back through the roadblock."
+     "en": "Once you have it, leave by the warehouse's upper exit. That road runs straight to the drop locker outside the Restoration Hall, so you don't have to carry the disk back through the roadblock."
     },
     {
      "do": "say",

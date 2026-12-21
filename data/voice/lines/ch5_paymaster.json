@@ -45,7 +45,7 @@
   ],
   "ch5_t_confirm_fee": [
    ["ch5_t_confirm_fee_01","我一直以為那一成是保費。老 K 把它留在店裡，還寫了我的名字。","あの一割は保険料だと思ってた。Kはここに貯めて、私の名前まで書いておいたんだ。","I always thought that ten percent was an insurance premium. Old K kept it here and put my name on it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch5_t_confirm_fee_02","我還不知道誰付了復原帳。阿梨看過灰衣人付錢，我去問她。","復元の代金を払ったのは誰だろう。阿梨は灰色のコートの人が払うのを見てる。聞いてみよう。","I still need to find out who paid for the restorations. Pear saw the person in the gray coat pay. I’ll ask her.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch5_t_confirm_fee_02","我還不知道誰付了復原帳。阿梨看過灰衣人付錢，我去問她。","復元の代金を払ったのは誰だろう。梨は灰色のコートの人が払うのを見てる。聞いてみよう。","I still need to find out who paid for the restorations. Pear saw the person in the gray coat pay. I’ll ask her.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_pear_wait": [
    ["ch5_t_pear_wait_01","當舖那兩份單據對完了再來，我幫妳找日期。","質屋の書類二枚を照らし合わせてから来て。日付はそれから探してあげる。","Compare those two slips from the pawnshop first, then come back. I'll find the dates for you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
@@ -108,11 +108,11 @@
    ["ch5_t_voice_lock_contact_01","還有人在問帳本。聽說是做廣播的，我還沒問到她叫什麼。","帳簿のことを聞いて回ってる人がいる。ラジオ関係らしいけど、名前はまだ聞けてない。","Someone else is asking about the ledger. I heard she's in radio, but I haven't caught her name.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_read_bian_coat": [
-   ["ch5_t_read_bian_coat_01","外套裡縫著必安。旁邊的收件章，和阿梨留下的那枚一樣。","内側に「必安」と縫ってある。横の受領印は、阿梨が見せてくれたのと同じだ。","The name Bian is sewn inside. That receiving stamp beside it matches the one Pear showed me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_read_bian_coat_01","外套裡縫著必安。旁邊的收件章，和阿梨留下的那枚一樣。","内側に「必安」と縫ってある。横の受領印は、梨が見せてくれたのと同じだ。","The name Bian is sewn inside. That receiving stamp beside it matches the one Pear showed me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch5_t_read_bian_coat_02","他把外套留在梯口，手上的委託到這裡就結束了。","彼は階段にコートを置いていった。引き受けていた仕事も、ここまでだ。","He left his coat by the stairs. Whatever job he was on ends here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_read_bian_coat_with_cloth": [
-   ["ch5_t_read_bian_coat_with_cloth_01","外套裡縫著必安。旁邊的收件章，和阿梨留下的那枚一樣。","内側に「必安」と縫ってある。横の受領印は、阿梨が見せてくれたのと同じだ。","The name Bian is sewn inside. That receiving stamp beside it matches the one Pear showed me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_read_bian_coat_with_cloth_01","外套裡縫著必安。旁邊的收件章，和阿梨留下的那枚一樣。","内側に「必安」と縫ってある。横の受領印は、梨が見せてくれたのと同じだ。","The name Bian is sewn inside. That receiving stamp beside it matches the one Pear showed me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch5_t_read_bian_coat_with_cloth_02","他把外套留在梯口，手上的委託到這裡就結束了。","彼は階段にコートを置いていった。引き受けていた仕事も、ここまでだ。","He left his coat by the stairs. Whatever job he was on ends here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch5_t_read_bian_coat_with_cloth_03","我帶來的灰布也有同一道補縫。我先把布角收好。","持ってきた布切れにも同じ縫い直しがある。これはしまっておこう。","The cloth I brought has the same mending stitch. I’ll keep the swatch with me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],

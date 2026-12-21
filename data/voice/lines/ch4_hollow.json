@@ -209,7 +209,7 @@
    ["ch4_t_ask_linden_letter_02","我今天不想聽太多。妳先念她寫了要找哪些人。","今日はあまりたくさん聞けない。あの人が誰を訪ねてほしいと書いたか、そこだけ読んで。","I can only listen to a little today. Just read me the names she wrote down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_read_linden_letter": [
-   ["ch4_t_read_linden_letter_01","如果妳想聽我的事，可以找市集的榕伯、復原館的阿梨。","私のことを聞きたくなったら、市場の榕じいか、復原館の阿梨を訪ねて。","If you want to hear about me, find Old Banyan at the market or Pear at the Restoration Bar.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_read_linden_letter_01","如果妳想聽我的事，可以找市集的榕伯、復原館的阿梨。","私のことを聞きたくなったら、市場の榕じいか、復元館の梨を訪ねて。","If you want to hear about me, find Old Banyan at the market or Pear at the Restoration Hall.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch4_t_read_linden_letter_02","也可以去當舖找老 K，或問那天替妳辦入院的護理員。","質屋の老Kか、あの日に入院の手続きをした看護師にも聞けるよ。","You can also ask Old K at the pawnshop, or the nurse who admitted you that day.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch4_t_read_linden_letter_03","我沒有要他們說一樣的事。","みんなに同じことを話してほしいわけじゃない。","I don’t expect them to tell you the same story.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],

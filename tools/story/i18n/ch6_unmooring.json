@@ -665,9 +665,9 @@
   "en": "You're blocking the door. Let me have a look outside.",
   "note": "6.06 棘的母親（先斷線時）：不知道擋在前面的是兒子，語氣平常"
  },
- "通過屋頂，在棘的兩條命之間決定是否斷開連線。": {
-  "ja": "屋上を抜ける。棘の二つの命のあいだで、リンクを切るかどうか決める。",
-  "en": "Get across the roof. Between Thorn's two lives, decide whether to cut the link.",
+ "通過屋頂，決定要不要斷開棘的復原連線。": {
+  "ja": "屋上を抜ける。棘の復元リンクを切るかどうか決める。",
+  "en": "Get across the roof. Decide whether to cut Thorn's restoration link.",
   "note": "6.06 目標"
  },
  "斷開棘的復原連線": {

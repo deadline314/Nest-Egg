@@ -4201,8 +4201,8 @@
      "do": "say",
      "speaker": "ward_letter",
      "text": "如果妳想聽我的事，可以找市集的榕伯、復原館的阿梨。",
-     "ja": "私のことを聞きたくなったら、市場の榕じいか、復原館の阿梨を訪ねて。",
-     "en": "If you want to hear about me, find Old Banyan at the market or Pear at the Restoration Bar."
+     "ja": "私のことを聞きたくなったら、市場の榕じいか、復元館の梨を訪ねて。",
+     "en": "If you want to hear about me, find Old Banyan at the market or Pear at the Restoration Hall."
     },
     {
      "do": "say",

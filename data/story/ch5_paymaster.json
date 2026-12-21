@@ -2365,7 +2365,7 @@
      "do": "say",
      "speaker": "rin",
      "text": "我還不知道誰付了復原帳。阿梨看過灰衣人付錢，我去問她。",
-     "ja": "復元の代金を払ったのは誰だろう。阿梨は灰色のコートの人が払うのを見てる。聞いてみよう。",
+     "ja": "復元の代金を払ったのは誰だろう。梨は灰色のコートの人が払うのを見てる。聞いてみよう。",
      "en": "I still need to find out who paid for the restorations. Pear saw the person in the gray coat pay. I’ll ask her."
     }
    ],
@@ -3287,7 +3287,7 @@
      "do": "say",
      "speaker": "rin",
      "text": "外套裡縫著必安。旁邊的收件章，和阿梨留下的那枚一樣。",
-     "ja": "内側に「必安」と縫ってある。横の受領印は、阿梨が見せてくれたのと同じだ。",
+     "ja": "内側に「必安」と縫ってある。横の受領印は、梨が見せてくれたのと同じだ。",
      "en": "The name Bian is sewn inside. That receiving stamp beside it matches the one Pear showed me."
     },
     {
@@ -3339,7 +3339,7 @@
      "do": "say",
      "speaker": "rin",
      "text": "外套裡縫著必安。旁邊的收件章，和阿梨留下的那枚一樣。",
-     "ja": "内側に「必安」と縫ってある。横の受領印は、阿梨が見せてくれたのと同じだ。",
+     "ja": "内側に「必安」と縫ってある。横の受領印は、梨が見せてくれたのと同じだ。",
      "en": "The name Bian is sewn inside. That receiving stamp beside it matches the one Pear showed me."
     },
     {
