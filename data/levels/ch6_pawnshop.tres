@@ -45,6 +45,7 @@ profile = ExtResource("5_pawnshop_warm")
 script = ExtResource("1_level_data")
 id = &"ch6_pawnshop"
 display_name = "當舖（雨夜）"
+localized_names = Dictionary[String, String]({"en": "Pawnshop (Rainy Night)", "ja": "質屋（雨の夜）"})
 tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({

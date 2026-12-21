@@ -50,6 +50,8 @@ AREA_NAMES = {
     "當舖（天亮）": {"en": "Pawnshop (Dawn)", "ja": "質屋（夜明け）"},
     "當舖（早上）": {"en": "Pawnshop (Morning)", "ja": "質屋（朝）"},
     "當舖（週日）": {"en": "Pawnshop (Sunday)", "ja": "質屋（日曜）"},
+    "當舖（雨夜）": {"en": "Pawnshop (Rainy Night)", "ja": "質屋（雨の夜）"},
+    "當舖浴室": {"en": "Pawnshop Bathroom", "ja": "質屋の浴室"},
     "碼頭倉庫": {"en": "Dock Warehouse", "ja": "埠頭の倉庫"},
     "門禁大廳": {"en": "Access Hall", "ja": "入退館ホール"},
     "阿梨的小廚房": {"en": "Pear's Kitchen", "ja": "梨の台所"},
