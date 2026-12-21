@@ -5655,7 +5655,7 @@
 		"res://data/levels/ch6_broadcast_roof.tres": {
 			"layout": "res://data/levels/ch6_broadcast_roof_map.json",
 			"level_sha256": "031b354fccd5674ce21f588bcf05116d2e6129f65f1f3e92650cd7aa5628c511",
-			"layout_sha256": "61993b146e48c4a8db76902e9ae7d40f6b20688172b6914ac22b36b0b5f08509",
+			"layout_sha256": "76c36babdb8f4a5fb6b76d8c793fcc409b469d7b6ada9ff9fabf5bdbb56ffb91",
 			"paths": {
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut_n.png": false,

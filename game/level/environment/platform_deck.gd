@@ -43,9 +43,11 @@ var _tile: int
 var _layout: LevelLayout
 var _theme: EnvironmentTheme
 var _material_boundaries := PackedFloat32Array()
+## 地圖的材質覆蓋區（格子範圍與材質）：走道落在裡面就整塊用那個材質，例如木踏板。
+var _regions: Array[Dictionary] = []
 
 
-func build(layout: LevelLayout, theme: EnvironmentTheme, walls: BackWallGeometry, decks: Array[Rect2]) -> void:
+func build(layout: LevelLayout, theme: EnvironmentTheme, walls: BackWallGeometry, decks: Array[Rect2], regions: Array[Dictionary] = []) -> void:
 	_layout = layout
 	_tile = layout.tile_size
 	_theme = theme
@@ -54,7 +56,12 @@ func build(layout: LevelLayout, theme: EnvironmentTheme, walls: BackWallGeometry
 		for zone in _theme.zones:
 			if zone != null:
 				_material_boundaries.append(float(zone.from_tile * _tile))
-		_material_boundaries.sort()
+	_regions = regions
+	for region in regions:
+		var cells: Rect2i = region["rect"]
+		_material_boundaries.append(float(cells.position.x * _tile))
+		_material_boundaries.append(float(cells.end.x * _tile))
+	_material_boundaries.sort()
 	_decks_by_chunk.clear()
 	_supports_by_chunk.clear()
 	for deck in decks:
@@ -115,6 +122,9 @@ func _draw_deck_face(canvas: CanvasItem, span: Vector2, y: float, texture_for: C
 	var width := span.y - span.x
 	var zone := _theme.zone_at(floori(left / _tile)) if _theme != null else null
 	var material: TerrainMaterialData = zone.material if zone != null else null
+	var own := _region_material(Vector2i(floori(left / _tile), floori(y / _tile)))
+	if own != null:
+		material = own
 	var trim := STEEL_EDGE
 	_band(canvas, left, y, width, DECK_DEPTH, STEEL_EDGE)
 	if material != null:
@@ -125,9 +135,22 @@ func _draw_deck_face(canvas: CanvasItem, span: Vector2, y: float, texture_for: C
 		if material.edge_color.a > 0.0:
 			trim = trim.lerp(Color(material.edge_color, 1.0), 0.27)
 	_band(canvas, left, y + DECK_DEPTH - 1.0, width, 1.0, trim)
+	if own != null:
+		# 不是鋼走道：下面的立面也用同一種材質，不畫鋼梁。
+		var body: Texture2D = texture_for.call(own.body)
+		var face := Rect2(left, y + DECK_DEPTH, width, BEAM_DEPTH - DECK_DEPTH - 1.0)
+		canvas.draw_texture_rect_region(body, face, Rect2(face.position * own.effective_body_scale(), face.size * own.effective_body_scale()))
+		return
 	_band(canvas, left, y + DECK_DEPTH, width, BEAM_DEPTH - DECK_DEPTH - 2.0, STEEL)
 	_band(canvas, left, y + DECK_DEPTH + 2.0, width, BEAM_DEPTH - DECK_DEPTH - 4.0, STEEL_DARK)
 	_band(canvas, left, y + BEAM_DEPTH - 2.0, width, 1.0, STEEL)
+
+
+func _region_material(cell: Vector2i) -> TerrainMaterialData:
+	for region in _regions:
+		if (region["rect"] as Rect2i).has_point(cell):
+			return region["material"]
+	return null
 
 
 func _draw_end(canvas: CanvasItem, deck: Rect2, joins_solid: bool, left: bool) -> void:

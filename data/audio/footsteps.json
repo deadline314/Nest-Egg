@@ -27,6 +27,7 @@
   "lounge_wall": "wood",
   "dark_brick": "concrete",
   "wood_panel": "wood",
+  "dry_board": "wood",
   "poured_concrete": "concrete",
   "poured_concrete_warm": "concrete",
   "bath_floor": "concrete"

@@ -13,7 +13,9 @@
     "shock": "thorn.shock"
   },
   "custom_kinds": [
-    "storm"
+    "storm",
+    "whip",
+    "discharge"
   ],
   "moves": {
     "storm": {
@@ -41,7 +43,7 @@
       "telegraph": 0.8,
       "recover": 0.55,
       "weight": 1.0,
-      "repeat": true,
+      "repeat": false,
       "pose_windup": "thorn.shove_ready",
       "pose_act": "thorn.shove",
       "params": {
@@ -54,8 +56,45 @@
         "crash_stagger": 1.4,
         "whiff_stagger": 1.0,
         "whiff_slide": 70,
+        "line_glow": 1.4,
         "parry_stagger": 1.4,
         "source": "thorn_shove"
+      }
+    },
+    "whip": {
+      "kind": "whip",
+      "telegraph": 1.1,
+      "recover": 1.2,
+      "weight": 1.0,
+      "repeat": false,
+      "pose_windup": "thorn.whip",
+      "pose_act": "thorn.whip_throw",
+      "pose_recover": "thorn.whip_drag",
+      "params": {
+        "radius": 18,
+        "near": 56,
+        "reach": 230,
+        "live": 0.5,
+        "damage": 1,
+        "source": "thorn_whip"
+      }
+    },
+    "discharge": {
+      "kind": "discharge",
+      "telegraph": 0.9,
+      "recover": 0.8,
+      "weight": 1.0,
+      "repeat": true,
+      "pose_windup": "thorn.discharge",
+      "pose_act": "thorn.discharge_open",
+      "pose_recover": "thorn.discharge_open",
+      "params": {
+        "near": 44,
+        "hold": 1.2,
+        "radius": 52,
+        "damage": 1,
+        "knockback": 240,
+        "source": "thorn_discharge"
       }
     }
   },
@@ -64,7 +103,9 @@
       "until": 0.0,
       "moves": [
         "storm",
-        "shove"
+        "shove",
+        "whip",
+        "discharge"
       ],
       "speed": 1.0
     }
@@ -78,11 +119,19 @@
     ],
     "mid": [
       "storm",
-      "shove"
+      "shove",
+      "whip"
     ],
     "far": [
       "storm",
-      "shove"
+      "shove",
+      "whip"
+    ],
+    "hugged": [
+      "discharge"
+    ],
+    "after_stagger": [
+      "whip"
     ]
   },
   "parts": {
@@ -123,6 +172,14 @@
       [2, 60],
       [40.8, 60]
     ],
-    "clamp_health": 9
+    "clamp_health": 9,
+    "water_tiles": [
+      [12, 12],
+      [27, 30],
+      [35, 39],
+      [44, 46]
+    ],
+    "water_live": 1.2,
+    "water_damage": 2
   }
 }

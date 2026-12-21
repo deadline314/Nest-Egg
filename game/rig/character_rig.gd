@@ -727,13 +727,13 @@ func body_point(height01: float, spread := 6.0) -> Vector2:
 	return global_position + Vector2(randf_range(-spread, spread), -h * clampf(height01, 0.0, 1.0))
 
 
-## 受擊閃白（HDR，會帶一點泛光）。strength 0~1：輕擊用較弱的閃白。
-func flash(strength := 1.0) -> void:
+## 受擊閃白（HDR，會帶一點泛光）。strength 0~1：輕擊用較弱的閃白。tint：不是受擊的閃光換一種顏色，例如身上帶電。
+func flash(strength := 1.0, tint := Color.WHITE) -> void:
 	if _skeleton == null:
 		return
 	_flash_left = FLASH_TIME
 	var level := lerpf(1.0, FLASH_BRIGHTNESS, clampf(strength, 0.0, 1.0) * Settings.flash_scale())
-	_skeleton.modulate = Color(level, level, level, 1)
+	_skeleton.modulate = Color(level * tint.r, level * tint.g, level * tint.b, 1)
 	_sync_attachments(_fill)
 
 

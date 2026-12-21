@@ -9,7 +9,7 @@ const PISTOL := "res://data/projectiles/pistol_shot.tres"
 const TILE := 16.0
 
 var _boss: PatternBoss
-var _track: PackedStringArray = ["frame,beat,state,x,vx,floor,knee_front,knee_back,player_x,player_y,player_hp,screen_x,screen_y,cpu_ms,gpu_ms"]
+var _track: PackedStringArray = ["frame,beat,state,x,vx,floor,knee_front,knee_back,player_x,player_y,player_hp,screen_x,screen_y,cpu_ms,gpu_ms,move,boss_hp"]
 var _beat := "start"
 var _hop_left := 0.0
 
@@ -103,9 +103,9 @@ func _record() -> void:
 		else:
 			Input.action_release(pair[0])
 	var screen := _boss.get_global_transform_with_canvas().origin
-	_track.append("%d,%s,%s,%.2f,%.2f,%d,%.3f,%.3f,%.2f,%.1f,%d,%.0f,%.0f,%.2f,%.2f" % [Engine.get_process_frames(), _beat, "flinch" if float(_boss.get("_flinch_left")) > 0.0 else String(_boss.fsm.current),
+	_track.append("%d,%s,%s,%.2f,%.2f,%d,%.3f,%.3f,%.2f,%.1f,%d,%.0f,%.0f,%.2f,%.2f,%s,%d" % [Engine.get_process_frames(), _beat, "flinch" if float(_boss.get("_flinch_left")) > 0.0 else String(_boss.fsm.current),
 			_boss.global_position.x, _boss.velocity.x, int(_boss.is_on_floor()), _knee("front"), _knee("back"), player.global_position.x, player.global_position.y, player.health.current, screen.x, screen.y,
-			(Performance.get_monitor(Performance.TIME_PROCESS) + Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)) * 1000.0, RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid())])
+			(Performance.get_monitor(Performance.TIME_PROCESS) + Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)) * 1000.0, RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid()), _boss.current_move(), _boss.health.current])
 
 
 func _knee(side: String) -> float:

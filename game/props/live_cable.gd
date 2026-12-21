@@ -16,12 +16,9 @@ const CABLE_COLOR := Color("2b323d")
 const CABLE_EDGE := Color("7d8a9c")
 ## 吊著時偶爾冒火花的間隔（秒）。
 const SPARK_EVERY := Vector2(0.6, 1.6)
-## 通電時沿水面放電弧的間隔（秒），以及水面的高度（觸電範圍只在腳底附近，跳起來就碰不到）。
-const ARC_EVERY := 0.07
-const WATER_HEIGHT := 3.0
-const SHOCK_HEIGHT := 7.0
-const WATER_COLOR := Color(0.32, 0.5, 0.62, 0.7)
-const LIVE_COLOR := Color(0.55, 0.9, 1.0)
+const ARC_EVERY := LiveWater.ARC_EVERY
+const SHOCK_HEIGHT := LiveWater.SHOCK_HEIGHT
+const LIVE_COLOR := LiveWater.LIVE_COLOR
 const HURTBOX_SIZE := Vector2(10.0, 22.0)
 const PROMPT_REACH := 150.0
 
@@ -34,11 +31,15 @@ var hurtbox: Hurtbox
 var _anchor_height := 96.0
 var _left := 0.0
 var _spark_in := 1.0
-var _arc_in := 0.0
 var _time := 0.0
 var _drop := 0.0  # 斷掉後電纜下端掉到哪裡（0＝還吊著，1＝落在水面）
-var _hit_players: ContactHitbox
-var _hit_enemies: ContactHitbox
+var water: LiveWater
+var _hit_players: ContactHitbox:
+	get:
+		return water.hit_players
+var _hit_enemies: ContactHitbox:
+	get:
+		return water.hit_enemies
 var _prompt: WorldPrompt
 var _player_ref := PlayerRef.new()
 
@@ -64,11 +65,10 @@ func _ready() -> void:
 	add_child(hurtbox)
 	hurtbox.setup(Combat.Team.ENEMY, health, HURTBOX_SIZE, Vector2(0.0, -_cable_bottom() - HURTBOX_SIZE.y * 0.5 + 6.0))
 	hurtbox.hit_material = &"metal"
-	# 兩個陣營各一個觸電範圍：一個打玩家、一個打敵人。只在通電時啟用。
-	var shock := Vector2(data.water_width, SHOCK_HEIGHT)
-	var offset := Vector2(0.0, -SHOCK_HEIGHT * 0.5)
-	_hit_players = _make_shock(Combat.Team.ENEMY, shock, offset)
-	_hit_enemies = _make_shock(Combat.Team.PLAYER, shock, offset)
+	water = LiveWater.new()
+	water.show_behind_parent = true
+	add_child(water)
+	water.setup(data.water_width, data.damage, data.source_id)
 	var hint := data.hint_for(Story.language)
 	if not hint.is_empty():
 		_prompt = WorldPrompt.new()
@@ -77,17 +77,6 @@ func _ready() -> void:
 		_prompt.reach_check = _prompt_in_reach
 		add_child(_prompt)
 	_spark_in = randf_range(SPARK_EVERY.x, SPARK_EVERY.y)
-
-
-func _make_shock(team: Combat.Team, size: Vector2, offset: Vector2) -> ContactHitbox:
-	var box := ContactHitbox.new()
-	add_child(box)
-	box.setup(team, data.damage, data.source_id, size, offset)
-	box.knockback_override = Vector2(40.0, -160.0)
-	box.bypass_guard = true  # 水裡的電流擋不住
-	box.environmental = true
-	box.active = false
-	return box
 
 
 func _prompt_in_reach() -> bool:
@@ -108,7 +97,7 @@ func is_live() -> bool:
 
 ## 觸電範圍在世界座標的矩形（測試與量測用）。
 func shock_rect() -> Rect2:
-	return Rect2(global_position + Vector2(-data.water_width * 0.5, -SHOCK_HEIGHT), Vector2(data.water_width, SHOCK_HEIGHT))
+	return water.rect()
 
 
 ## 剪斷電纜：開始掉進水裡。已經斷了就不做事；回傳有沒有剪斷。
@@ -123,8 +112,7 @@ func cut() -> bool:
 	Fx.sparks(global_position + Vector2(0.0, -_anchor_height + 4.0), LIVE_COLOR, 8, 160.0, 0.35)
 	Sfx.play(&"zap", -6.0)
 	EventBus.world_noise.emit(global_position, 0.6)
-	# 預警一開始就讓敵人知道別踩進來（NE-408）；腳底剛好在水面上，所以範圍往下多留一點。
-	HazardZones.register(self, shock_rect().grow_individual(0.0, 0.0, 0.0, 2.0))
+	water.warn()
 	return true
 
 
@@ -143,15 +131,8 @@ func _process(delta: float) -> void:
 			if _left <= 0.0:
 				_go_live()
 		State.LIVE:
-			_left -= delta
-			_arc_in -= delta
-			if _arc_in <= 0.0:
-				_arc_in = ARC_EVERY * (2.5 if Settings.get_reduce_flashes() else 1.0)
-				var half := data.water_width * 0.5
-				var x := randf_range(-half, half - 16.0)
-				Fx.arc(global_position + Vector2(x, -1.0), global_position + Vector2(x + randf_range(10.0, 26.0), -1.0), LIVE_COLOR, 0.12, 1.2, 0.3, 0)
-			if _left <= 0.0:
-				_spend()
+			if not water.is_live():
+				state = State.SPENT
 		State.SPENT:
 			set_process(false)
 	queue_redraw()
@@ -159,39 +140,16 @@ func _process(delta: float) -> void:
 
 func _go_live() -> void:
 	state = State.LIVE
-	_left = data.live_seconds
 	_drop = 1.0
-	_hit_players.active = true
-	_hit_enemies.active = true
+	water.go_live(data.live_seconds)
 	Fx.flash_light(global_position + Vector2(0.0, -8.0), LIVE_COLOR, data.water_width * 0.8, 1.2, data.live_seconds, data.live_seconds * 0.6)
 	Sfx.play(&"zap", -1.0)
 	electrified.emit(self)
 
 
-func _spend() -> void:
-	state = State.SPENT
-	_hit_players.active = false
-	_hit_enemies.active = false
-	HazardZones.unregister(self)
-
-
-func _exit_tree() -> void:
-	HazardZones.unregister(self)
-
-
 func _draw() -> void:
 	if data == null:
 		return
-	var half := data.water_width * 0.5
-	# 積水：一條低矮的水面，通電時發亮並抖動。
-	var water := WATER_COLOR
-	if state == State.LIVE:
-		var pulse := 0.5 if Settings.get_reduce_flashes() else 0.5 + 0.5 * sin(_time * 40.0)
-		water = WATER_COLOR.lerp(Color(LIVE_COLOR, 0.8), 0.35 + 0.35 * pulse)
-	elif state == State.WARNING:
-		water = WATER_COLOR.lerp(Color(LIVE_COLOR, 0.7), 0.25 + 0.25 * sin(_time * 25.0))
-	draw_texture_rect(LightKit.soft_texture(), Rect2(-half * 1.08, -WATER_HEIGHT * 1.4, half * 2.16, WATER_HEIGHT * 2.8), false, water)
-	draw_line(Vector2(-half * 0.85, -WATER_HEIGHT * 0.6), Vector2(half * 0.85, -WATER_HEIGHT * 0.6), Color(0.8, 0.95, 1.0, 0.3), 1.0)  # 水面反光
 	# 電纜：吊點固定，下端在吊著時輕輕晃，斷了之後落到水面並蜷在水裡。
 	var top := Vector2(0.0, -_anchor_height)
 	var conduit := _anchor_height - CABLE_MAX

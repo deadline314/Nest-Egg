@@ -203,6 +203,8 @@ def roof():
     # 中段檢修通道：棘守在維修台（發電機組）旁；低處是乾踏板，上面一條側道。
     room.platform(31, 34, 18)
     room.platform(40, 43, 18)
+    room.region(31, 34, 18, 18, "dry_board")         # 墊高的木踏板：不導電，和鋼側道、積水看起來就不同（NE-560）
+    room.region(40, 43, 18, 18, "dry_board")
     room.prop("broadcast_roof__puddle_red", 35, y=GROUND - 1, support="ground")       # 乾踏板之間的低處積水，映著天線的紅燈
     room.platform(31, 46, 15)
     room.prop("broadcast_roof__generator_unit", 36, y=GROUND - 1, support="ground")

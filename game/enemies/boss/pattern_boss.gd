@@ -1357,7 +1357,9 @@ func _draw_leash_mark(edge: Vector2, side: float) -> void:
 func _draw_lunge_path(t: float) -> void:
 	var from := Vector2(0, -2)
 	var to := Vector2(_lunge_end_x - global_position.x, -2)
-	var color := Color(LightKit.glow(Palette.DANGER, 1.0 + 0.4 * t), 0.25 + 0.45 * t)
+	# line_glow：最亮時的倍率；場地很暗的頭目調低一點，線才不會比人還亮。
+	var glow := _param("line_glow", 2.4)
+	var color := Color(LightKit.glow(Palette.DANGER, lerpf(minf(1.2, glow), glow, t)), 0.25 + 0.5 * t)
 	draw_line(from, from.lerp(to, minf(1.0, t * 1.6)), color, 2.0)
 	if _lunge_hits_leash or _lunge_crashes:
 		var front := to + Vector2(facing * _param("front", data.body_size.x * 0.5), 0) if _lunge_crashes else to

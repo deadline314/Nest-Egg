@@ -574,6 +574,40 @@
    "normal_strength": 9.0
   },
   {
+   "id": "dry_board",
+   "tile_world": 48,
+   "grade": {
+    "brightness": 1.0,
+    "saturation": 1.0,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   },
+   "cel": {
+    "kind": "wood_panel",
+    "pal": {
+     "ink": "#2a1c12",
+     "tones": [
+      "#8a6a45",
+      "#94734c",
+      "#7f6140",
+      "#9c7b53"
+     ],
+     "light": "#d2b285",
+     "rail": "#6b4f33"
+    },
+    "boards": 6,
+    "grain": 5,
+    "knot": 0.5,
+    "rail": 0.62
+   },
+   "normal_strength": 9.0
+  },
+  {
    "id": "kitchen_green_panel",
    "tile_world": 48,
    "grade": {

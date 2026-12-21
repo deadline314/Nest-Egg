@@ -1,10 +1,9 @@
 class_name ThornStorm
 extends Node2D
-## 棘召雷時在屋頂上的東西（NE-560 第 2 步）：線圈塔兩側的端子、他拋過去的夾子與銅纜、依序亮起的雷圈、落雷、主雷，
-## 以及跟著變暗的探照燈、往上升的低鳴與掉在地上的鑰匙。什麼時候召、打中誰、他自己觸電，由 ThornBoss 決定，這裡只通知。
+## 棘召雷時在屋頂上的東西（NE-560 第 2 步）：線圈塔兩側的端子、依序亮起的雷圈、落雷、主雷，以及跟著變暗的探照燈、往上升的低鳴
+## 與掉在地上的鑰匙；夾子與銅纜是 ThornCable，電進了屋頂之後是 ThornWater。什麼時候召、打中誰、他自己觸電，由 ThornBoss 決定，這裡只通知。
 ## 整場共用這一個節點：雷圈是固定長度的陣列，電弧、火花與閃光走 Fx 的物件池，戰鬥中不建立節點。
 
-signal clamp_broken
 ## 一個圈打下來了（point 是那裡的地面）。
 signal struck(point: Vector2)
 ## 主雷打在桿頂；grounded＝夾子還夾著，電從銅纜進了屋頂。
@@ -18,20 +17,13 @@ const RING_SEGMENTS := 28
 const SKY := 230.0
 const SHEEN_TIME := 0.5
 const BOLT_COLOR := Color(0.62, 0.86, 1.0)
-## 夾子可以打的橙光：和胸口弱點同一個意思，比預警黃更偏橙，紅圈亮著時也分得出來。
-const CLAMP_GLOW := Color(1.15, 0.56, 0.16)
-const COPPER := Color("8a5434")
-const COPPER_EDGE := Color("c98a56")
-const IRON := Color("8f97a6")
-const IRON_DARK := Color("363c49")
-const BRASS := Color("c2a15a")
-const CABLE_POINTS := 14
-const CLAMP_SIZE := Vector2(18.0, 18.0)
+const COPPER_EDGE := ThornCable.COPPER_EDGE
+const IRON := ThornCable.IRON
+const IRON_DARK := ThornCable.IRON_DARK
+const BRASS := ThornCable.BRASS
 ## 拋出的時間點（佔預兆的比例）：手擺到前面時離手，到 BITE 時咬上端子。
 const RELEASE := 0.45
 const BITE := 0.8
-## 收回銅纜的速度（像素／秒）。
-const REEL_SPEED := 150.0
 ## 每個圈的短音比前一個高三個半音；閉著眼也數得出第幾個。
 const TONE := &"telegraph"
 const TONE_BASE := 2.0
@@ -39,13 +31,8 @@ const TONE_STEP := 1.189
 const HUM := &"amb_generator"
 const HUM_DB := -13.0
 
-enum Clamp { STOWED, HAND, FLYING, BITING, LOOSE, REELING }
-
-var clamp_state: Clamp = Clamp.STOWED
-## 夾在哪一側的端子：-1 左、1 右。
-var clamp_side := 1
-var hurtbox: Hurtbox
-var health: HealthComponent
+## 桿尾的銅纜與夾子；和甩纜共用同一條。
+var cable: ThornCable
 ## 鑰匙掉在地上的位置；還在他身上時是 Vector2.INF。
 var keys_at := Vector2.INF
 
@@ -69,12 +56,6 @@ var _main_done := true
 var _sheen := PackedFloat32Array()
 
 var _throw_t := 0.0
-var _clamp_at := Vector2.ZERO
-var _clamp_velocity := Vector2.ZERO
-var _released_from := Vector2.ZERO
-var _shake := 0.0
-var _pulse_run := -1.0
-var _spark_in := 0.0
 var _anim := 0.0
 var _keys_velocity := Vector2.ZERO
 var _keys_falling := false
@@ -82,11 +63,9 @@ var _keys_falling := false
 var _circle := PackedVector2Array()
 var _line := PackedVector2Array()
 var _arc_line := PackedVector2Array()
-var _cable := PackedVector2Array()
 var _ray := PhysicsRayQueryParameters2D.new()
-## 不受光的那一層：雷圈、水痕、鑰匙的反光；夾子的橙光要在所有人前面，另外一層。
+## 不受光的那一層：雷圈、水痕、鑰匙的反光。
 var _glow: Node2D
-var _front: Node2D
 var _hum: AudioStreamPlayer
 
 
@@ -99,30 +78,18 @@ func _init() -> void:
 	for i in RING_SEGMENTS + 1:
 		_circle.append(Vector2.from_angle(TAU * i / RING_SEGMENTS - PI * 0.5) * Vector2(1.0, RING_FLAT))
 	_line.resize(RING_SEGMENTS + 1)
-	_cable.resize(CABLE_POINTS)
 
 
 ## 找出線圈塔、兩側的端子與探照燈。少了線圈塔或端子就記錄是哪個欄位並回傳 false：這一場照打，只是他不召雷。
-func setup(boss: ThornBoss, hooks: Dictionary) -> bool:
+func setup(boss: ThornBoss, p_cable: ThornCable, hooks: Dictionary) -> bool:
 	_boss = boss
+	cable = p_cable
 	global_position = Vector2.ZERO
 	var file := "data/bosses/%s.json" % boss.data.id
-	health = HealthComponent.new()
-	add_child(health)
-	var durability := int(hooks.get("clamp_health", 0)) if hooks.get("clamp_health") is float or hooks.get("clamp_health") is int else 0
-	if durability <= 0:
-		push_error("[ThornStorm] %s 的 hooks.clamp_health 要是大於 0 的整數（目前 %s），改用 9" % [file, hooks.get("clamp_health")])
-		durability = 9
-	health.setup(durability, 0.0)
-	hurtbox = Hurtbox.new()
-	add_child(hurtbox)
-	hurtbox.setup(Combat.Team.ENEMY, health, CLAMP_SIZE)
-	hurtbox.hit_material = &"metal"
-	hurtbox.enabled = false
-	hurtbox.hit_received.connect(_on_clamp_hit)
-	health.died.connect(func(_info: DamageInfo) -> void: _break_clamp())
-	_glow = _layer(0, _draw_glow)
-	_front = _layer(WorldLayers.ABOVE_CHARACTERS - z_index, _draw_front)
+	_glow = Node2D.new()
+	LightKit.mark_emissive(_glow)
+	_glow.draw.connect(_draw_glow)
+	add_child(_glow)
 	_build_hum()
 	var coil_id := StringName(str(hooks.get("coil_prop", "")))
 	var lamp_id := StringName(str(hooks.get("lamp_prop", "")))
@@ -152,15 +119,6 @@ func setup(boss: ThornBoss, hooks: Dictionary) -> bool:
 	return true
 
 
-func _layer(z: int, draw_call: Callable) -> Node2D:
-	var node := Node2D.new()
-	node.z_index = z
-	LightKit.mark_emissive(node)
-	node.draw.connect(draw_call)
-	add_child(node)
-	return node
-
-
 func _build_hum() -> void:
 	var variants := Sfx.bank().variants(HUM)
 	if variants.is_empty():
@@ -182,10 +140,6 @@ func coil_x() -> float:
 
 func terminal(side: int) -> Vector2:
 	return _terminals[0 if side < 0 else 1]
-
-
-func clamp_point() -> Vector2:
-	return _clamp_at
 
 
 func is_calling() -> bool:
@@ -215,11 +169,9 @@ func _main_time() -> float:
 
 ## 預兆開始：夾子在手上，燈開始變暗。side 是要夾的那一側端子。
 func begin(side: int) -> void:
-	clamp_side = side
-	clamp_state = Clamp.HAND
-	health.setup(health.max_health, 0.0)
+	cable.side = side
+	cable.take()
 	_throw_t = 0.0
-	_pulse_run = -1.0
 	_dimming = true
 	_main_done = false
 	_time = -1.0
@@ -231,17 +183,13 @@ func begin(side: int) -> void:
 ## 預兆的進度 0～1：手擺到前面時離手，飛過線圈塔前面，咬上另一側的端子。
 func throw_progress(t: float) -> void:
 	_throw_t = clampf(t, 0.0, 1.0)
-	if clamp_state == Clamp.HAND and _throw_t >= RELEASE:
-		clamp_state = Clamp.FLYING
-		_released_from = _clamp_at
+	if cable.state == ThornCable.State.HAND and _throw_t >= RELEASE:
+		cable.throw(terminal(cable.side), 14.0)
 		Sfx.play(&"melee_swing", -8.0, 0.05, 0, 0.8)
-	if clamp_state == Clamp.FLYING and _throw_t >= BITE:
-		clamp_state = Clamp.BITING
-		_clamp_at = terminal(clamp_side)
-		hurtbox.global_position = _clamp_at
-		hurtbox.enabled = true
-		Sfx.play(&"latch_bolt", 2.0, 0.0, 1, 1.15)
-		Fx.sparks(_clamp_at, Palette.WARNING, 4, 110.0, 0.25)
+	if cable.state == ThornCable.State.FLYING:
+		cable.fly(inverse_lerp(RELEASE, BITE, _throw_t))
+		if _throw_t >= BITE:
+			cable.bite(terminal(cable.side))
 
 
 ## 圈從 from（玩家腳下）往夾子排過去，每 gap 秒亮一個，亮起 fuse 秒後落雷；最後一個打完再 fuse 秒是主雷。
@@ -250,9 +198,9 @@ func call_down(from: Vector2, count: int, spacing: float, radius: float, gap: fl
 	_gap = maxf(0.1, gap)
 	_fuse = maxf(0.3, fuse)
 	_radius = radius
-	var direction := signf(terminal(clamp_side).x - from.x)
+	var direction := signf(terminal(cable.side).x - from.x)
 	if direction == 0.0:
-		direction = -float(clamp_side)
+		direction = -float(cable.side)
 	var x := _open_x(from, direction)
 	for i in _count:
 		_rings[i] = _surface(x + direction * spacing * i, from.y)
@@ -316,9 +264,9 @@ func _land_bolt(index: int) -> void:
 
 func _main_bolt() -> void:
 	var tip := _boss.mast_tip()
-	var grounded := clamp_state == Clamp.BITING
+	var grounded := holds()
 	_dimming = false
-	hurtbox.enabled = false
+	cable.hurtbox.enabled = false
 	if Settings.get_reduce_flashes():
 		Fx.arc(tip + Vector2(8.0, -SKY), tip, Color(BOLT_COLOR, 0.6), 0.25, 2.0, 0.02, 0)
 	else:
@@ -326,35 +274,21 @@ func _main_bolt() -> void:
 		Fx.flash_light(tip, BOLT_COLOR, 80.0, 0.7, 0.18)
 	Feel.shake_strength(3.5, 0.2)
 	if grounded:
-		_pulse_run = 0.0
+		cable.run_pulse()
 	main_struck.emit(grounded)
 
 
-## 收回夾子（收招、被打斷、倒下都會走到這裡）；沒打掉的損傷不留到下一次。
-func finish() -> void:
+## 收掉這一次（收招、被打斷、倒下都會走到這裡）：燈亮回來、圈不再打。
+func finish(reel_delay := 0.0) -> void:
 	_dimming = false
 	_main_done = true
 	_count = 0
-	hurtbox.enabled = false
-	if clamp_state != Clamp.STOWED:
-		clamp_state = Clamp.REELING
+	cable.reel(reel_delay)
 
 
-func _on_clamp_hit(_info: DamageInfo) -> void:
-	_shake = 1.0
-	Fx.sparks(_clamp_at, Palette.WARNING, 3, 130.0, 0.2)
-
-
-func _break_clamp() -> void:
-	if clamp_state != Clamp.BITING:
-		return
-	clamp_state = Clamp.LOOSE
-	hurtbox.enabled = false
-	_clamp_velocity = Vector2(clamp_side * 60.0, -150.0)
-	Fx.sparks(_clamp_at, Palette.WARNING, 8, 200.0, 0.35)
-	Sfx.play(&"parry", 2.0, 0.0, 2, 1.35)
-	Feel.shake_strength(2.5, 0.12)
-	clamp_broken.emit()
+## 夾子還夾著：主雷會從銅纜進屋頂。
+func holds() -> bool:
+	return cable.state == ThornCable.State.BITING
 
 
 ## 鑰匙從腰上掉下來，之後留在地上。
@@ -381,19 +315,11 @@ func _process(delta: float) -> void:
 	if is_instance_valid(_coil):
 		_coil.supply = 1.0 + 0.7 * _dim
 	_update_hum()
-	_shake = move_toward(_shake, 0.0, delta * 6.0)
 	for i in MAX_RINGS:
 		_sheen[i] = maxf(0.0, _sheen[i] - delta)
-	if _pulse_run >= 0.0:
-		_pulse_run += delta / 0.2
-		if _pulse_run >= 1.0:
-			_pulse_run = -1.0
-			Fx.arc(_clamp_at, Vector2(_clamp_at.x + clamp_side * 6.0, _boss.global_position.y), BOLT_COLOR, 0.14, 1.8, 0.2, 1)
-	_move_clamp(delta)
 	_move_keys(delta)
 	queue_redraw()
 	_glow.queue_redraw()
-	_front.queue_redraw()
 
 
 func _update_hum() -> void:
@@ -409,31 +335,6 @@ func _update_hum() -> void:
 	_hum.pitch_scale = 0.8 + 0.25 * _dim + 0.75 * rise
 	if not _hum.playing:
 		_hum.play()
-
-
-func _move_clamp(delta: float) -> void:
-	match clamp_state:
-		Clamp.STOWED:
-			_clamp_at = _boss.cable_root()
-		Clamp.HAND:
-			_clamp_at = _boss.hand_point()
-		Clamp.FLYING:
-			var t := clampf(inverse_lerp(RELEASE, BITE, _throw_t), 0.0, 1.0)
-			_clamp_at = _released_from.lerp(terminal(clamp_side), t) + Vector2(0.0, -14.0 * sin(t * PI))
-		Clamp.REELING:
-			var home := _boss.cable_root()
-			_clamp_at = _clamp_at.move_toward(home, REEL_SPEED * delta)
-			if _clamp_at.distance_to(home) < 3.0:
-				clamp_state = Clamp.STOWED
-		Clamp.LOOSE:
-			var floor_y := _boss.global_position.y - 3.0
-			if _clamp_at.y < floor_y or _clamp_velocity.y < 0.0:
-				_clamp_velocity.y += 700.0 * delta
-				_clamp_at += _clamp_velocity * delta
-				if _clamp_at.y >= floor_y:
-					_clamp_at.y = floor_y
-					_clamp_velocity = Vector2.ZERO
-					Sfx.play(&"land_metal", -4.0, 0.05, 0, 1.4)
 
 
 func _move_keys(delta: float) -> void:
@@ -460,9 +361,6 @@ func _draw() -> void:
 	if _coil != null:
 		for i in 2:
 			_draw_terminal(_terminals[i], -1.0 if i == 0 else 1.0)
-	if clamp_state != Clamp.STOWED:
-		_draw_cable()
-		_draw_clamp()
 	if keys_at != Vector2.INF:
 		_draw_keys()
 
@@ -473,41 +371,6 @@ func _draw_terminal(at: Vector2, side: float) -> void:
 	for i in 3:
 		draw_line(at + Vector2(-side * (4.5 - i * 1.8), -1.4), at + Vector2(-side * (4.5 - i * 1.8), 3.0), IRON, 1.0)
 	draw_line(at + Vector2(-side * 0.6, 0.6), at + Vector2(side * 3.0, 0.2), COPPER_EDGE, 1.8)
-
-
-## 從他背後的桿尾垂到夾子；離得越遠垂得越少，掉下來時整條攤在地上。
-func _draw_cable() -> void:
-	var from := _boss.cable_root()
-	var reach := absf(_clamp_at.x - from.x)
-	var sag := clampf(22.0 - reach * 0.16, 4.0, 18.0)
-	var floor_y := _boss.global_position.y - 1.0
-	for i in CABLE_POINTS:
-		var t := float(i) / (CABLE_POINTS - 1)
-		var point := from.lerp(_clamp_at, t) + Vector2(0.0, sag * 4.0 * t * (1.0 - t))
-		if clamp_state == Clamp.LOOSE:
-			point.y = minf(floor_y, point.y + 10.0 * sin(t * PI))
-		_cable[i] = Vector2(point.x, minf(point.y, floor_y))
-	draw_polyline(_cable, COPPER, 1.8)
-	draw_polyline(_cable, COPPER_EDGE, 0.6)
-
-
-## 夾子：上下兩片帶齒的鉗口、後面兩根把手與彈簧。損傷越多鉗口張得越開。
-func _draw_clamp() -> void:
-	var side := float(clamp_side)
-	var wear := 1.0 - float(health.current) / maxf(1.0, health.max_health)
-	var open := 0.16 + 0.34 * wear if clamp_state == Clamp.BITING else 0.5
-	var angle := (PI if side > 0.0 else 0.0) if clamp_state in [Clamp.BITING, Clamp.HAND] else _anim * 9.0 * float(clamp_state == Clamp.FLYING)
-	var at := _clamp_at + Vector2(side * 4.0, sin(_anim * 70.0) * _shake * 1.2)
-	for jaw: float in [-1.0, 1.0]:
-		draw_set_transform(at, angle + jaw * open * 0.5)
-		draw_line(Vector2(-6.0, jaw * 2.4), Vector2(0.0, jaw * 0.6), IRON_DARK, 2.0)
-		draw_line(Vector2(0.0, jaw * 0.6), Vector2(6.0, jaw * 1.8), IRON, 2.0)
-		for tooth in 3:
-			var x := 1.8 + tooth * 1.7
-			draw_line(Vector2(x, jaw * 1.4), Vector2(x + 0.5, jaw * 0.3), IRON, 0.8)
-	draw_set_transform(at, angle)
-	draw_circle(Vector2.ZERO, 1.5, BRASS)
-	draw_set_transform(Vector2.ZERO)
 
 
 ## 鑰匙圈與三把長短不同的鑰匙，攤在地上。
@@ -545,16 +408,6 @@ func _draw_ring(at: Vector2, t: float) -> void:
 	for i in steps + 1:
 		_arc_line[i] = at + _circle[i] * (_radius - 4.5)
 	_glow.draw_polyline(_arc_line, Color(LightKit.glow(Palette.DANGER, 1.12), 0.9), 2.0)
-
-
-func _draw_front() -> void:
-	if clamp_state == Clamp.BITING and hurtbox.enabled:
-		var at := _clamp_at + Vector2(clamp_side * 2.0, 0.0)
-		var pulse := 0.5 + 0.5 * sin(_anim * 9.0)
-		_front.draw_arc(at, 8.0 + pulse, 0.0, TAU, 24, Color(CLAMP_GLOW, 0.65 + 0.3 * pulse), 1.4)
-	if _pulse_run >= 0.0:
-		var point := _cable[clampi(int(_pulse_run * (CABLE_POINTS - 1)), 0, CABLE_POINTS - 1)]
-		_front.draw_circle(point, 1.6, LightKit.glow(BOLT_COLOR, 1.2))
 
 
 func _exit_tree() -> void:

@@ -2,7 +2,7 @@ class_name ThornBoss
 extends PatternBoss
 ## 廣播站屋頂的守衛長棘（NE-560，設計見 design/15-combat-feel/BOSS_THORN.md）。招式、時間與數值在 data/bosses/thorn.json；
 ## 這裡只有他自己的習慣：站在出場的位置守著身後的椅子，只用走與跑兩段速度，跨得上兩格以內的東西，肩撞把人往門的方向推，
-## 每隔一段時間離開中段去線圈塔召雷（場上的圈、夾子與燈在 ThornStorm）。
+## 每隔一段時間離開中段去線圈塔召雷（場上的圈與燈在 ThornStorm，積水在 ThornWater）；離得遠就甩纜（ThornWhip），貼著他太久就放電（ThornDischarge）。
 
 const TILE := 16.0
 ## 起跳多留的高度，與離東西多遠就起跳（跑步時跳到兩格高要 0.17 秒，太晚跳會先貼到牆上）。
@@ -19,6 +19,8 @@ const STORM_ARRIVE := 2.0
 const KEYS_STEP_DB := -24.0
 const KEYS_HIT_DB := -13.0
 const KEYS_HIT_REST := 0.22
+## 沒有招可用、又不能連用同一招時，多等這麼久就放寬。
+const REPEAT_AFTER := 1.2
 
 ## 守的範圍與最遠會走到的範圍（世界座標的左右界）。
 var _ground := Vector2.ZERO
@@ -42,6 +44,16 @@ var _fall_speed := 0.0
 var _weak_mark: Node2D
 var _step_ray := PhysicsRayQueryParameters2D.new()
 var storm: ThornStorm
+var cable: ThornCable
+var water: ThornWater
+var whip: ThornWhip
+var discharge: ThornDischarge
+## 玩家貼著他站了多久。
+var _hug := 0.0
+## 剛觸電完站起來：先甩纜把距離拉開。
+var _after_stagger := false
+var _whip_time := 0.0
+var _whip_hit := false
 ## 場地的東西找得到才召雷。
 var _storm_ready := false
 var _storm_wait := 10.0
@@ -267,24 +279,49 @@ func _yanked_exit() -> void:
 # ---------------------------------------------------------------------------
 
 func _implements_kind(kind: StringName) -> bool:
-	return kind == &"storm"
+	return kind == &"storm" or kind == &"whip" or kind == &"discharge"
 
 
 func _wake() -> void:
-	if not _awake and storm == null and _knows_storm():
-		storm = ThornStorm.new()
-		add_child(storm)
-		_storm_ready = storm.setup(self, pattern.hooks)
-		storm.struck.connect(_on_bolt)
-		storm.main_struck.connect(_on_main_bolt)
+	if not _awake and cable == null:
+		_set_the_roof()
 	super._wake()
 
 
+## 他用得到的東西一次放好，之後戰鬥中不再建立節點。
+func _set_the_roof() -> void:
+	cable = ThornCable.new()
+	add_child(cable)
+	cable.setup(self, pattern.hooks)
+	discharge = ThornDischarge.new()
+	add_child(discharge)
+	discharge.setup(self)
+	whip = ThornWhip.new()
+	add_child(whip)
+	whip.setup(self, cable)
+	if not _knows_storm():
+		return
+	storm = ThornStorm.new()
+	add_child(storm)
+	_storm_ready = storm.setup(self, cable, pattern.hooks)
+	storm.struck.connect(_on_bolt)
+	storm.main_struck.connect(_on_main_bolt)
+	water = ThornWater.new()
+	add_child(water)
+	if _storm_ready:
+		water.setup(self, pattern.hooks, _anchor.y)
+
+
 func _knows_storm() -> bool:
+	return _move_of(&"storm") != &""
+
+
+## 這一種招式的 id；資料裡沒有就是空的。
+func _move_of(kind: StringName) -> StringName:
 	for id: StringName in pattern.moves:
-		if StringName(pattern.moves[id]["kind"]) == &"storm":
-			return true
-	return false
+		if StringName(pattern.moves[id]["kind"]) == kind:
+			return id
+	return &""
 
 
 func _in_storm() -> bool:
@@ -317,19 +354,41 @@ func _tick_storm_late(delta: float) -> void:
 		_storm_wait = 6.0
 
 
-func _custom_move_usable(_id: StringName, _kind: StringName) -> bool:
+func _custom_move_usable(id: StringName, kind: StringName) -> bool:
 	var target := _target()
+	match kind:
+		&"whip":
+			return target != null and not storm_due() and _whip_reaches(target, pattern.moves[id]["params"])
+		&"discharge":
+			# 該召雷了就先召雷，貼著他的人在召雷途中照樣會被電開；不然玩家一直貼著，雷就永遠召不出來。
+			return is_on_floor() and not storm_due() and _hug >= float((pattern.moves[id]["params"] as Dictionary).get("hold", 1.2))
 	return target != null and storm_due() and is_on_floor() and absf(_storm_stand(target) - global_position.x) <= STORM_ARRIVE + 1.0
 
 
-func _custom_windup_enter(_kind: StringName) -> void:
+func _custom_windup_enter(kind: StringName) -> void:
 	_running = false
+	if kind == &"whip":
+		whip.begin(_param("radius", 18.0), _param("reach", 230.0))
+		return
+	if kind == &"discharge":
+		discharge.begin(telegraph_seconds(_move_id), _param("radius", 52.0))
+		return
 	_storm_late = 0.0
 	facing = -_storm_side
 	storm.begin(-_storm_side)
 
 
-func _custom_windup_tick(_kind: StringName, _delta: float) -> void:
+func _custom_windup_tick(kind: StringName, delta: float) -> void:
+	if kind == &"whip":
+		whip.spin(_windup_progress(), _target())
+		if not whip.locked:
+			facing = 1 if whip.mark.x >= global_position.x else -1
+		return
+	if kind == &"discharge":
+		if discharge.advance(delta):
+			_discharge_strike()
+			fsm.transition(&"act")
+		return
 	facing = -_storm_side
 	storm.throw_progress(_windup_progress())
 
@@ -339,7 +398,17 @@ func _windup_progress() -> float:
 
 
 ## 圈的間隔與引信跟著同一個難度倍率。
-func _custom_act_enter(_kind: StringName) -> void:
+func _custom_act_enter(kind: StringName) -> void:
+	if kind == &"whip":
+		_whip_time = 0.0
+		_whip_hit = false
+		whip.release()
+		return
+	if kind == &"discharge":
+		if discharge.is_warning():  # 預兆的計時先到：在這一格放掉
+			discharge.advance(10.0)
+			_discharge_strike()
+		return
 	storm.throw_progress(1.0)
 	var ease_factor := telegraph_seconds(_move_id) / maxf(0.01, float(_move()["telegraph"]))
 	var target := _target()
@@ -347,9 +416,97 @@ func _custom_act_enter(_kind: StringName) -> void:
 			_param("radius", 20.0), _param("ring_gap", 0.4) * ease_factor, _param("fuse", 1.2) * ease_factor)
 
 
-func _custom_act_tick(_kind: StringName, delta: float) -> void:
+func _custom_act_tick(kind: StringName, delta: float) -> void:
 	velocity.x = 0.0
-	storm.advance(delta)
+	match kind:
+		&"whip":
+			_whip_tick(delta)
+		&"discharge":
+			if fsm.time_in_state >= 0.12:
+				fsm.transition(&"recover")
+		_:
+			_shock_the_hugger(delta)
+			storm.advance(delta)
+
+
+# ---------------------------------------------------------------------------
+# 甩纜
+# ---------------------------------------------------------------------------
+
+## 中遠距離才甩；護欄外的人不管，側道上的人打得到。
+func _whip_reaches(target: Node2D, params: Dictionary) -> bool:
+	var dx := absf(target.global_position.x - global_position.x)
+	return is_on_floor() and dx >= float(params.get("near", 56.0)) and dx <= float(params.get("reach", 230.0)) \
+			and target.global_position.x <= _limit.y and absf(target.global_position.y - global_position.y) <= 100.0
+
+
+## 甩纜與肩撞都不越過護欄。
+func far_limit() -> float:
+	return _limit.y
+
+
+## 飛過去、落地打一下，躺在地上的線帶電一小段時間（跳過去就沒事），再拖回來。
+func _whip_tick(delta: float) -> void:
+	_whip_time += delta
+	if cable.state == ThornCable.State.FLYING:
+		cable.fly(_whip_time / ThornWhip.FLIGHT)
+		if _whip_time < ThornWhip.FLIGHT:
+			return
+		whip.land()
+		_whip_strike(Rect2(whip.mark - Vector2(_param("radius", 18.0), 26.0), Vector2(_param("radius", 18.0) * 2.0, 28.0)), 120.0)
+		return
+	if _whip_time >= ThornWhip.FLIGHT + _param("live", 0.5):
+		whip.finish()
+		fsm.transition(&"recover")
+		return
+	_whip_strike(cable.ground_run(), 60.0)
+
+
+func _whip_strike(area: Rect2, knock: float) -> void:
+	if _whip_hit:
+		return  # 一次甩纜最多打中一下
+	_whip_hit = _strike_player(area.get_center(), area.size, int(_param("damage", 1)), StringName(str(_params().get("source", "thorn_whip"))), knock, true) == &"hit"
+
+
+# ---------------------------------------------------------------------------
+# 放電
+# ---------------------------------------------------------------------------
+
+func _tick_hug(delta: float) -> void:
+	var target := _target()
+	var id := _move_of(&"discharge")
+	if target == null or id == &"" or not _awake or fsm.is_in(&"yanked") or fsm.is_in(&"intro") or discharge.is_warning():
+		_hug = 0.0
+		return
+	var near := float((pattern.moves[id]["params"] as Dictionary).get("near", 44.0))
+	var away := target.global_position - global_position
+	_hug = _hug + delta if absf(away.x) <= near and absf(away.y) <= 56.0 else 0.0
+
+
+## 召雷時他舉著手不能換招，但貼著他太久照樣放電。
+func _shock_the_hugger(delta: float) -> void:
+	if discharge.is_warning():
+		if discharge.advance(delta):
+			_discharge_strike()
+		return
+	var id := _move_of(&"discharge")
+	if id == &"":
+		return
+	var seconds := telegraph_seconds(id)
+	if _hug >= float((pattern.moves[id]["params"] as Dictionary).get("hold", 1.2)) and storm.main_in() > seconds + 0.15:
+		discharge.begin(seconds, float((pattern.moves[id]["params"] as Dictionary).get("radius", 52.0)))
+
+
+func _discharge_strike() -> void:
+	_hug = 0.0
+	var params: Dictionary = pattern.moves[_move_of(&"discharge")]["params"]
+	var radius := float(params.get("radius", 52.0))
+	_strike_player(global_position + Vector2(0.0, -radius * 0.6), Vector2(radius * 2.0 - 8.0, radius * 1.2), int(params.get("damage", 1)),
+			StringName(str(params.get("source", "thorn_discharge"))), float(params.get("knockback", 240.0)), true)
+
+
+func body_center() -> Vector2:
+	return _center()
 
 
 ## 落雷打在圈裡，從圈的地面一直到天上都算；格擋擋不住。
@@ -365,7 +522,8 @@ func _on_main_bolt(grounded: bool) -> void:
 	_storm_wait = _storm_every
 	if grounded:
 		Sfx.play(&"thunder_near", -7.0, 0.04, 2)
-		storm.finish()
+		water.ground(cable.at, 0.2)  # 電沿著銅纜跑 0.2 秒，從夾子進屋頂
+		storm.finish(0.35)
 		fsm.transition(&"recover")
 		return
 	# 整個屋頂亮一下只留給第一次觸電
@@ -377,6 +535,7 @@ func _on_main_bolt(grounded: bool) -> void:
 
 func _shocked() -> void:
 	storm.finish()
+	_after_stagger = true
 	Fx.arc(mast_tip(), global_position + Vector2(facing * 3.0, -2.0), ThornStorm.BOLT_COLOR, 0.3, 1.8, 0.12, 0)
 	Fx.smoke(hand_point(), 3, 4.0, 0.8, 8.0)
 	_drop_keys()
@@ -448,8 +607,38 @@ func _physics_process(delta: float) -> void:
 		_hop_prep = 0.0
 	if storm != null and storm.is_calling() and not _in_storm():
 		storm.finish()  # 倒下、被打斷：燈亮回來，圈與夾子收掉
+	if cable != null:
+		_clear_loose_ends(delta)
 	if _awake and not _in_storm():
 		_storm_wait = maxf(0.0, _storm_wait - delta)
+
+
+## 招式中途離開（倒下、被打斷）時，甩到一半的線與放到一半的電都收掉。
+func _clear_loose_ends(delta: float) -> void:
+	var kind := StringName(_move().get("kind", &"")) if fsm.is_in(&"windup") or fsm.is_in(&"act") else &""
+	if kind != &"whip" and (whip.is_showing() or cable.state == ThornCable.State.SPINNING or cable.state == ThornCable.State.LYING):
+		whip.finish()
+	if kind != &"discharge" and kind != &"storm":
+		discharge.cancel()
+	_tick_hug(delta)
+
+
+## 貼著他太久先放電；剛觸電完先甩纜。
+func habit_bands() -> PackedStringArray:
+	var bands := super.habit_bands()
+	if _after_stagger:
+		bands.insert(0, "after_stagger")
+	bands.insert(0, "hugged")
+	return bands
+
+
+func choose_move() -> StringName:
+	var choice := super.choose_move()
+	if choice != &"":
+		_after_stagger = false
+	elif fsm.time_in_state > idle_cooldown() + REPEAT_AFTER:
+		_last_move = &""  # 剛用過的那一招是唯一用得上的：等一拍還是用
+	return choice
 
 
 func _on_damaged(info: DamageInfo) -> void:
@@ -485,6 +674,8 @@ func _update_rig_action() -> void:
 		_rig_input.action_t = 1.0 - _hop_prep / HOP_PREP
 	elif _in_storm():
 		_rig_input.action_t = _storm_pose_t()
+	elif fsm.is_in(&"windup") and StringName(_move().get("kind", &"")) == &"whip":
+		_rig_input.action_t = _windup_progress()  # 手跟著纜頭轉
 
 
 func _draw_open_parts() -> void:
@@ -511,4 +702,9 @@ func _rig_state(input: RigInput) -> void:
 ## 第一次倒下之後會再站起來（第 6 步）；在那之前倒下就是這一場結束，人留在原地，沒有爆炸。
 func _play_death() -> void:
 	_weak_mark.visible = false
+	if cable != null:
+		whip.finish()
+		discharge.cancel()
+	if water != null:
+		water.stop()
 	EventBus.boss_bar_closed.emit()

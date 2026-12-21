@@ -1,0 +1,152 @@
+class_name LiveWater
+extends Node2D
+## 一灘會通電的積水：平靜 → 預警（水面閃動，敵人開始避開）→ 通電（站在水裡的人不分敵我觸電，跳起來就不會，格擋擋不住）→ 平靜。
+## 什麼時候預警、通多久由使用它的東西決定：斷電纜（NE-400）與第六章廣播站屋頂（NE-560）。
+## 原點在水面中央的地面上；觸電範圍和畫出來的水面一樣寬。
+
+enum State { CALM, WARNING, LIVE }
+
+## 通電時沿水面放電弧的間隔（秒），以及水面的高度（觸電範圍只在腳底附近，跳起來就碰不到）。
+const ARC_EVERY := 0.07
+const WATER_HEIGHT := 3.0
+const SHOCK_HEIGHT := 7.0
+const WATER_COLOR := Color(0.32, 0.5, 0.62, 0.7)
+const LIVE_COLOR := Color(0.55, 0.9, 1.0)
+## 大片的水面看得進去多深。
+const DEPTH := 8.0
+
+var state: State = State.CALM
+var width := 0.0
+var hit_players: ContactHitbox
+var hit_enemies: ContactHitbox
+## 大片的水面：畫出清楚的水線、看得進去的水色與漂動的倒影，不靠光暈暗示範圍。
+var open_surface := false
+## 還沒通電時水面有多不安（0～1）：兩端的水邊抖得多厲害。
+var unrest := 0.0
+
+var _left := 0.0
+var _arc_in := 0.0
+var _time := 0.0
+var _edge := PackedVector2Array()
+var _fill := PackedVector2Array()
+var _shade := PackedColorArray()
+var _ripple := PackedVector2Array()
+
+
+## spares：回傳 true 的受擊框不受傷（例如穿絕緣靴的人）。
+func setup(p_width: float, damage: int, source: StringName, spares := Callable()) -> void:
+	_ripple.resize(9)
+	width = p_width
+	hit_players = _make_shock(Combat.Team.ENEMY, damage, source, spares)
+	hit_enemies = _make_shock(Combat.Team.PLAYER, damage, source, spares)
+
+
+func _make_shock(team: Combat.Team, damage: int, source: StringName, spares: Callable) -> ContactHitbox:
+	var box := ContactHitbox.new()
+	add_child(box)
+	box.setup(team, damage, source, Vector2(width, SHOCK_HEIGHT), Vector2(0.0, -SHOCK_HEIGHT * 0.5))
+	box.knockback_override = Vector2(40.0, -160.0)
+	box.bypass_guard = true  # 水裡的電流擋不住
+	box.environmental = true
+	box.active = false
+	box.spares = spares
+	return box
+
+
+## 觸電範圍在世界座標的矩形（測試與量測用）。
+func rect() -> Rect2:
+	return Rect2(global_position + Vector2(-width * 0.5, -SHOCK_HEIGHT), Vector2(width, SHOCK_HEIGHT))
+
+
+func is_live() -> bool:
+	return state == State.LIVE
+
+
+## 預警一開始就讓敵人知道別踩進來（NE-408）；腳底剛好在水面上，所以範圍往下多留一點。
+func warn() -> void:
+	state = State.WARNING
+	HazardZones.register(self, rect().grow_individual(0.0, 0.0, 0.0, 2.0))
+
+
+func go_live(seconds: float) -> void:
+	state = State.LIVE
+	_left = seconds
+	_arc_in = 0.0
+	hit_players.active = true
+	hit_enemies.active = true
+
+
+func calm() -> void:
+	state = State.CALM
+	unrest = 0.0
+	hit_players.active = false
+	hit_enemies.active = false
+	HazardZones.unregister(self)
+	queue_redraw()
+
+
+func _exit_tree() -> void:
+	HazardZones.unregister(self)
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	if state == State.LIVE:
+		_left -= delta
+		_arc_in -= delta
+		if _arc_in <= 0.0:
+			_arc_in = ARC_EVERY * (2.5 if Settings.get_reduce_flashes() else 1.0)
+			var half := width * 0.5
+			var x := randf_range(-half, half - 16.0)
+			Fx.arc(global_position + Vector2(x, -1.0), global_position + Vector2(x + randf_range(10.0, 26.0), -1.0), LIVE_COLOR, 0.12, 1.2, 0.3, 0)
+		if _left <= 0.0:
+			calm()
+	if state != State.CALM or open_surface:
+		queue_redraw()
+
+
+func _draw() -> void:
+	var half := width * 0.5
+	var water := WATER_COLOR
+	if state == State.LIVE:
+		var pulse := 0.5 if Settings.get_reduce_flashes() else 0.5 + 0.5 * sin(_time * 40.0)
+		water = WATER_COLOR.lerp(Color(LIVE_COLOR, 0.8), 0.35 + 0.35 * pulse)
+	elif state == State.WARNING:
+		water = WATER_COLOR.lerp(Color(LIVE_COLOR, 0.7), 0.25 + 0.25 * sin(_time * 25.0))
+	if open_surface:
+		_draw_open_surface(half, water)
+		return
+	draw_texture_rect(LightKit.soft_texture(), Rect2(-half * 1.08, -WATER_HEIGHT * 1.4, half * 2.16, WATER_HEIGHT * 2.8), false, water)
+	draw_line(Vector2(-half * 0.85, -WATER_HEIGHT * 0.6), Vector2(half * 0.85, -WATER_HEIGHT * 0.6), Color(0.8, 0.95, 1.0, 0.3), 1.0)  # 水面反光
+
+
+## 積在凹處的一片水：地面那條亮邊在這裡斷開，換成一條水線，下面看得進去一點，有慢慢漂的倒影；快通電時兩端的水線先抖。
+func _draw_open_surface(half: float, water: Color) -> void:
+	const STEPS := 24
+	var live := state == State.LIVE
+	var calm_flashes := Settings.get_reduce_flashes()
+	_edge.resize(STEPS + 1)
+	_fill.resize((STEPS + 1) * 2)
+	_shade.resize((STEPS + 1) * 2)
+	var top := Color(water, 0.95).darkened(0.0 if live else 0.25)
+	for i in STEPS + 1:
+		var x := lerpf(-half, half, float(i) / STEPS)
+		var from_end := half - absf(x)
+		var shiver := unrest * maxf(0.0, 1.0 - from_end / 30.0) * sin(_time * 38.0 + x * 1.7) * 1.6
+		if live:
+			shiver = sin(_time * 46.0 + x * 0.9) * (0.3 if calm_flashes else 0.9)
+		_edge[i] = Vector2(x, -0.6 - absf(shiver))
+		_fill[i] = _edge[i]
+		_shade[i] = top
+		# 底下的弧：中間深、兩端淺，越往下越看不清。
+		_fill[(STEPS + 1) * 2 - 1 - i] = Vector2(x, 0.6 + DEPTH * sqrt(maxf(0.0, 1.0 - pow(x / half, 2.0))))
+		_shade[(STEPS + 1) * 2 - 1 - i] = Color(top.darkened(0.45), 0.35)
+	draw_polygon(_fill, _shade)
+	for row in 3:
+		var y := 2.4 + row * 2.3
+		var reach := half * (0.82 - row * 0.2)
+		var drift := sin(_time * 0.8 + row * 1.9) * 5.0
+		for i in 9:
+			_ripple[i] = Vector2(drift + lerpf(-reach, reach, i / 8.0), y + sin(_time * 1.6 + i * 1.3 + row * 2.0) * 0.7)
+		draw_polyline(_ripple, Color(0.7, 0.88, 1.0, (0.42 if live else 0.26) - row * 0.07), 0.8)
+	draw_polyline(_edge, Color(0.74, 0.92, 1.0, 0.75 if state == State.CALM and unrest <= 0.0 else 0.95), 1.0)

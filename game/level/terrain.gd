@@ -53,7 +53,7 @@ func build(layout: LevelLayout, theme: EnvironmentTheme = null, regions: Array[D
 		var top := Rect2(rect.position, Vector2(rect.size.x, 6.0))
 		_platform_rects.append(top)
 		platform_body.add_child(_make_shape(top, true))
-	_platform_decks.build(layout, theme, wall_geometry, _platform_rects)
+	_platform_decks.build(layout, theme, wall_geometry, _platform_rects, _regions)
 	build_chunks(Rect2(Vector2.ZERO, layout.pixel_size()))
 	# 亮邊自成一層，自發光；本體的頂面線改由它負責。
 	var edges := TerrainEdges.new()
@@ -166,7 +166,7 @@ func _resolve_regions(raw: Array[Dictionary]) -> Array[Dictionary]:
 		var id := str(entry.get("material", ""))
 		var path := "res://data/environment/materials/%s.tres" % id
 		var material: TerrainMaterialData = load(path) as TerrainMaterialData if ResourceLoader.exists(path) else null
-		if material == null or not (entry.has("x0") and entry.has("x1") and entry.has("y0") and entry.has("y1")):
+		if material == null or not (entry.has("x0") and entry.has("x1") and entry.has("y0") and entry.has("y1")) or int(entry["x1"]) < int(entry["x0"]) or int(entry["y1"]) < int(entry["y0"]):
 			push_warning("[Terrain] 材質覆蓋區無效（material=%s），已略過：%s" % [id, entry])
 			continue
 		var x0 := int(entry["x0"])

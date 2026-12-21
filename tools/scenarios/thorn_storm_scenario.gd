@@ -22,7 +22,7 @@ func _play() -> void:
 	await _pass_to(34.0)
 	_at_clamp = true
 	for i in 14:
-		if not thorn.storm.hurtbox.enabled:
+		if not thorn.cable.hurtbox.enabled:
 			break
 		_shoot()
 		await _hold(0.11)
@@ -44,7 +44,7 @@ func _play() -> void:
 
 
 func _aim_at() -> Vector2:
-	return (_boss as ThornBoss).storm.clamp_point() + Vector2(0, 6) if _at_clamp else super._aim_at()
+	return (_boss as ThornBoss).cable.at + Vector2(0, 6) if _at_clamp else super._aim_at()
 
 
 ## 不等十幾秒的間隔：現在就去召雷，等到他舉起手。

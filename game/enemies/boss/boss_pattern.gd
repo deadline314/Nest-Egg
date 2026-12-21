@@ -7,8 +7,9 @@ const DIR := "res://data/bosses/%s.json"
 ## 程式提供的招式種類；新頭目先用資料組合這些，真的需要新動作才加種類（PatternBoss._act_* 對應）。
 ## 頭目專屬的動作由子類別實作，資料用 custom_kinds 宣告（見 custom_kinds）。
 const KINDS: Array[StringName] = [&"lunge", &"burst", &"bark", &"missiles", &"pounce", &"slam", &"fan", &"rush"]
-## 距離帶與兩個情境帶：after_yank（剛被鍊子扯回）、marked（玩家身上的標記到 marked_stacks 層）、pad（玩家帶著標記走向亮著的地墊）。
-const BANDS: Array[String] = ["close", "mid", "far", "after_yank", "marked", "pad"]
+## 距離帶與情境帶：after_yank（剛被鍊子扯回）、marked（玩家身上的標記到 marked_stacks 層）、pad（玩家帶著標記走向亮著的地墊）、
+## hugged（玩家貼著牠站太久）、after_stagger（剛從硬直站起來）；最後兩個由子類別判斷。
+const BANDS: Array[String] = ["close", "mid", "far", "after_yank", "marked", "pad", "hugged", "after_stagger"]
 const DEFAULT_SET := "default"
 const MIN_TELEGRAPH := 0.5
 ## 階段轉換的預設停頓（秒）；階段資料的 shift_time 可以改。
