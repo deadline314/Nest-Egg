@@ -1,7 +1,7 @@
 """Draw the plaza broadcast board and the public sheet of scene 6.07 (NE-568).
 
 Codes, numbers and marks only, so nothing needs translating. The three pages are the ledger's batch 17
-(build_ch4_ledger_insert.py), five rows each: a filled mark is a field that was read out, an open one is a field
+(build_ch4_ledger_insert.py), five rows each: a ticked box is a field that was read out, an empty one is a field
 its owner has not agreed to make public. A page that did not go on air is never drawn.
 
 Outputs
@@ -49,14 +49,18 @@ def _font(size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(FONT), size)
 
 
+def _mark(draw: ImageDraw.ImageDraw, x: float, y: float, size: float, public: bool, ink, line: int) -> None:
+    """One field: a ticked box is public, an empty box is not. The same on the screen and on paper; a solid bar
+    on white paper would read as blacked out, the opposite of what it means."""
+    draw.rectangle((x, y - size / 2, x + size, y + size / 2), outline=tuple(round(c * 0.6) for c in ink) if sum(ink) > 380 else ink, width=line)
+    if public:
+        draw.line(((x + size * 0.16, y - size * 0.06), (x + size * 0.44, y + size * 0.26), (x + size * 1.04, y - size * 0.62)),
+                  fill=ink, width=max(2, round(size * 0.24)), joint="curve")
+
+
 def _marks(draw: ImageDraw.ImageDraw, x: float, y: float, step: float, size: float, fields, ink, line: int) -> None:
     for column, public in enumerate(fields):
-        left = x + column * step
-        box = (left, y - size / 2, left + size, y + size / 2)
-        if public:
-            draw.rectangle(box, fill=ink)
-        else:
-            draw.rectangle(box, outline=tuple(c // 2 for c in ink), width=line)
+        _mark(draw, x + column * step, y, size, public, ink, line)
 
 
 def draw_page(draw: ImageDraw.ImageDraw, box, page: int, ink=LIT, heads: bool = True) -> None:
@@ -159,8 +163,7 @@ def _guide() -> Image.Image:
         y = 240 + row * 58
         for column, public in enumerate(fields):
             cx = 78 + column * 134
-            box = (cx - 34, y - 16, cx + 34, y + 16)
-            draw.rectangle(box, fill=INK if public else None, outline=INK if public else (128, 122, 116), width=3)
+            _mark(draw, cx - 18, y, 36, public, INK, 3)
         draw.line((20, y + 29, 410, y + 29), fill=(178, 170, 146), width=2)
     return sheet
 
