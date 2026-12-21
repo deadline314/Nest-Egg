@@ -12,7 +12,7 @@
 
 ## 一、要修，依建議順序
 
-還有 66 張有假字或錯字、9 張太小讀不出來。全部是裝飾，沒有非讀不可的字，都不用改關卡資料。沒寫處理方式的，一律改成同位置、同顏色的短線條，不留大片空白。過場背景正在一場一場換成從關卡照的，所以只當過場背景用的立繪排到最後：換完還有人引用的再修，沒人引用的移到第五節。
+還有 69 張有假字或錯字、8 張太小讀不出來。全部是裝飾，沒有非讀不可的字，都不用改關卡資料。沒寫處理方式的，一律改成同位置、同顏色的短線條，不留大片空白。過場背景正在一場一場換成從關卡照的，所以只當過場背景用的立繪排到最後：換完還有人引用的再修，沒人引用的移到第五節。
 
 ### 第 1 批：當舖（每一章都看得到）
 
@@ -106,7 +106,7 @@
 | `art/environment/scene_props/broadcast_outside/broadcast_outside__pump_hut.png` | ch6_broadcast_outside 第 42 欄 | 門牌假英文與反寫的 S | 假字或錯字 |  |
 | `art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__gas_heater.png` | ch6_pawnshop_bath 第 26 欄 | 銘牌假英文 | 假字或錯字 |  |
 | `art/environment/scene_props/recording_booth/recording_booth__mixing_console.png` | ch6_recording_booth 第 17 欄 | 便條三行假字 | 假字或錯字 |  |
-| `art/environment/scene_props/mezzanine/mezzanine__grating_stairs.png` | ch5_phone_alley 第 51 欄；ch6_harbor_plaza 第 2 欄 | 貼紙 | 太小讀不出來 |  |
+| `art/environment/scene_props/mezzanine/mezzanine__grating_stairs.png` | ch5_phone_alley 第 51 欄；ch6_harbor_plaza 第 2 欄 | 黃、紅兩張貼紙上像字的塊 | 假字或錯字 |  |
 | `art/environment/scene_props/recording_booth/recording_booth__reel_recorder.png` | ch4_factory_office 第 34 欄；ch6_recording_booth 第 26 欄 | 錶頭裡的假字母 | 假字或錯字 |  |
 | `art/environment/scene_props/abandoned_factory/abandoned_factory__cleaner_gear_case.png` | ch4_factory_loading 第 60 欄；ch4_factory_safety 第 14 欄 | 頭盔上一行假字母 | 假字或錯字 |  |
 | `art/environment/scene_props/rain_chase_alley/rain_chase_alley__shortcut_gate.png` | ch6_rain_chase_alley 第 67 欄 | 箭頭右邊飄著一團藍色塗痕 | 假字或錯字 | 把那團塗痕擦掉，箭頭不動 |
@@ -115,6 +115,8 @@
 | `art/environment/scene_props/control_room/control_room__relay_map_display.png` | 過場舞台 ch6_lamp_control_room | 畫面上有假字 | 假字或錯字 |  |
 | `art/environment/props/terminal_holo.png` | level_02 第 421 欄；過場舞台 terminal_room | 畫面上有假字 | 假字或錯字 |  |
 | `art/environment/scene_props/training_range/training_range__light_gate.png` | 訓練場的感應門 | 吊牌上的假字 | 假字或錯字 |  |
+| `art/environment/scene_props/broadcast_roof/broadcast_roof__magnet_coil.png` | ch6_broadcast_roof 第 28 欄 | 底座黃牌上一個像 4 又不成字的符號 | 假字或錯字 |  |
+| `art/environment/scene_props/broadcast_roof/broadcast_roof__generator_unit.png` | ch6_broadcast_roof 第 36 欄 | 控制面板白標籤上的假字；圓錶裡的小記號 | 假字或錯字 |  |
 
 ### 第 8 批：只當過場背景用的立繪，等過場線
 
@@ -217,7 +219,6 @@
 | `art/environment/scene_props/rin_notebook/rin_notebook__page_800_struck.png` | 27,400 | 過場舞台 rin_notebook_insert |
 | `art/environment/scene_props/rin_notebook/rin_notebook__page_blank.png` | 800 | 過場舞台 rin_notebook_insert |
 | `art/environment/scene_props/control_room/control_room__sos_panel_stage.png` | 「求救來電」 | 過場舞台 ch6_lamp_control_room |
-| `art/environment/scene_props/broadcast_roof/broadcast_roof__magnet_coil.png` | 「4」 | ch6_broadcast_roof 第 28 欄 |
 
 ## 四、線條，非文字，不修
 
