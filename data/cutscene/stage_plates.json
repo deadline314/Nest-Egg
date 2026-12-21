@@ -10,7 +10,18 @@
     216
    ],
    "path": "res://art/environment/stages/ch6_harbor_plaza.webp",
-   "source": "12ba1c1ff9cd8f88"
+   "source": "bf07141bf509677e"
+  },
+  "ch5_phone_alley": {
+   "level": "ch5_phone_alley",
+   "rect": [
+    224,
+    96,
+    512,
+    288
+   ],
+   "path": "res://art/environment/stages/ch5_phone_alley.webp",
+   "source": "4f27534e22b2ab5b"
   },
   "ch5_basement_archive": {
    "level": "ch5_basement_archive",
@@ -21,7 +32,7 @@
     216
    ],
    "path": "res://art/environment/stages/ch5_basement_archive.webp",
-   "source": "0efe7f3107d2ad61"
+   "source": "931926f19008b8e2"
   }
  }
 }

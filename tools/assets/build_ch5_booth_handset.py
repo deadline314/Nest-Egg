@@ -28,21 +28,27 @@ def _is_handset(pixel: tuple[int, int, int, int]) -> bool:
     return a > 200 and (r * 299 + g * 587 + b * 114) // 1000 < DARK
 
 
+def _lifted(image: Image.Image, booth: Image.Image) -> Image.Image:
+    """摘掉話筒的空位：話筒加外面一圈像素都補成左邊的背板，不留輪廓。image 是亭子本身或它的發光層。"""
+    x0, y0, x1, y1 = HANDSET_BOX
+    out = image.copy()
+    src, dst, seen = image.load(), out.load(), booth.load()
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            if any(_is_handset(seen[nx, y]) for nx in (x - 1, x, x + 1) if x0 <= nx < x1):
+                dst[x, y] = src[x0 - 1, y]
+    return out
+
+
 def build(booth: Image.Image) -> tuple[Image.Image, Image.Image]:
     """回傳（話筒，摘下話筒的亭子）。"""
-    x0, y0, x1, y1 = HANDSET_BOX
-    handset = Image.new("RGBA", (x1 - x0, y1 - y0), (0, 0, 0, 0))
-    off_hook = booth.copy()
-    src, dst, cut = booth.load(), off_hook.load(), handset.load()
-    for y in range(y0, y1):
-        fill = src[x0 - 1, y]   # 話筒左邊的背板
-        for x in range(x0, x1):
-            if _is_handset(src[x, y]):
-                cut[x - x0, y - y0] = src[x, y]
-            # 摘掉以後的空位：話筒加外面一圈像素都補成背板，不留輪廓
-            if any(_is_handset(src[nx, y]) for nx in (x - 1, x, x + 1) if x0 <= nx < x1):
-                dst[x, y] = fill
-    return handset, off_hook
+    handset = booth.crop(HANDSET_BOX)
+    pixels = handset.load()
+    for y in range(handset.height):
+        for x in range(handset.width):
+            if not _is_handset(pixels[x, y]):
+                pixels[x, y] = (0, 0, 0, 0)
+    return handset, _lifted(booth, booth)
 
 
 def main() -> int:
@@ -50,12 +56,16 @@ def main() -> int:
         print(f"missing {BOOTH.relative_to(ROOT).as_posix()}", file=sys.stderr)
         return 1
     OUT.mkdir(parents=True, exist_ok=True)
-    handset, off_hook = build(Image.open(BOOTH).convert("RGBA"))
+    booth = Image.open(BOOTH).convert("RGBA")
+    handset, off_hook = build(booth)
     if handset.getbbox() is None:
         print(f"no handset pixels in {HANDSET_BOX} of {BOOTH.name}", file=sys.stderr)
         return 1
     handset.save(OUT / "ch5_call__handset.png")
     off_hook.save(OUT / "ch5_call__booth_off_hook.png")
+    # 亭子的窗光（發光層）也要有摘下話筒的一張，不然一拿起話筒窗子就暗下來
+    glow = Image.open(BOOTH.with_name(BOOTH.stem + "_glow.png")).convert("RGBA").resize(booth.size, Image.LANCZOS)
+    _lifted(glow, booth).save(OUT / "ch5_call__booth_off_hook_glow.png")
     print(f"wrote handset {handset.getbbox()} and off-hook booth to {OUT.relative_to(ROOT).as_posix()}")
     return 0
 

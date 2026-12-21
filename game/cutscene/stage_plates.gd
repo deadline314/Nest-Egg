@@ -14,7 +14,7 @@ static func entries() -> Dictionary:
 	return parsed["plates"]
 
 
-## 決定那一區長相的資料：地形、擺設、立面主題、光影、色彩腳本。人物和出入口改了不算。
+## 決定那一區長相的資料：地形、擺設、燈具、立面主題、光影、色彩腳本。人物和出入口改了不算。
 static func fingerprint(level: LevelData) -> String:
 	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(level.layout_path))
 	var solid := RegEx.create_from_string("[^#=]")
@@ -22,6 +22,7 @@ static func fingerprint(level: LevelData) -> String:
 	for segment: Array in layout["segments"]:
 		ground.append(segment.map(func(row: String) -> String: return solid.sub(row, ".", true)))
 	var parts := PackedStringArray([JSON.stringify(ground), JSON.stringify(layout.get("props", [])),
+			JSON.stringify(layout.get("lamp_fixtures", {})),
 			FileAccess.get_file_as_string(level.environment.resource_path).replace("\r", ""), str(ColorScript.entry_for(level.id))])
 	for zone in level.lighting_zones:
 		parts.append("%d %s" % [zone.start_tile, FileAccess.get_file_as_string(zone.profile.resource_path).replace("\r", "")])

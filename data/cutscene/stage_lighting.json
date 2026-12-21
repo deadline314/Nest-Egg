@@ -1316,48 +1316,48 @@
    "note": "第五章葉的要約（ST-71 CH5-3）：同第一章晚上的店面，櫃台上的吊燈照著櫃台面上的紙；右邊門窗外下雨，透進藍色霓虹。"
   },
   "ch5_booth_call": {
-   "ambient": "#5a7080",
+   "ambient": "#7c7898",
    "source": {
     "pos": [
-     30,
-     30
+     174,
+     200
     ],
-    "color": "#bfe8e0",
-    "what": "左上的路燈"
+    "color": "#ffd59a",
+    "what": "亭子裡的暖燈"
    },
    "lights": [
     {
      "pos": [
-      30,
-      30
+      174,
+      200
      ],
-     "color": "#bfe8e0",
-     "radius": 520,
-     "energy": 0.4,
+     "color": "#ffd59a",
+     "radius": 320,
+     "energy": 0.5,
      "role": "key"
     },
     {
      "pos": [
-      174,
-      190
+      -205,
+      70
      ],
-     "color": "#ffc890",
-     "radius": 240,
-     "energy": 0.5,
-     "role": "practical"
+     "color": "#cfe0e8",
+     "radius": 420,
+     "energy": 0.3,
+     "role": "fill"
     },
     {
      "pos": [
-      429,
-      170
+      166,
+      166
      ],
-     "color": "#9fd0dc",
+     "color": "#ffb468",
      "radius": 220,
-     "energy": 0.3,
+     "energy": 0.4,
      "role": "practical"
     }
    ],
-   "note": "第五章章末打給燈（ST-71 CH5-4）：同第二章的電話亭巷，亭子換成暖燈的版本（BG-121 同一張），亭裡的暖光照在站在亭邊的凜臉上；左上路燈與右邊壓暗的壁燈不變。"
+   "note": "關卡的電話亭巷（NE-575）：背景照片裡已經有光，這裡只照演員。主光是亭子裡的暖燈，照在站在亭邊的凜臉上；左邊的路燈補一點冷光；掛上話筒後亭門的壁燈亮起來（舞台的 light_states）。"
   },
   "ch6_plaza_speaker": {
    "ambient": "#988fac",

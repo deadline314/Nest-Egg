@@ -1,20 +1,20 @@
 """CH5-4 公開帳本（ST-71；設計 CUTSCENE_PLAN CH5-4）：第五章章末，凜在雨裡的電話亭巷打給燈，約 30 秒。
 
 她不再一個人扛：拒絕了要約以後，她走進雨裡的巷子，拿起話筒、撥號，把查到的事告訴燈，最後只說「公開帳本。」掛上。
-現有台詞照用。舞台沿用第二章的電話亭巷（BG-121 同一張），亭子換成暖燈那一版；第二章那一場鷺的袋子和傘拿掉。
+現有台詞照用。舞台就是關卡的電話亭巷（NE-575）：背景從那一區照下來，路燈、亭子、報架和腳踏車照關卡的位置。
+掛上話筒後亭門那盞壁燈亮起來，和關卡一樣（地圖的 lamp_fixtures：ch5_ledger_broadcast_requested 成立後一直亮著）。
 話筒從亭子的貼圖裡剪出來（tools/assets/build_ch5_booth_handset.py）：拿起時亭子換成摘下話筒的那一張，掛回去再換回來。
 """
 from __future__ import annotations
 
-from dataclasses import replace
-
 from build_ch1_story import actor, cam, fade, letterbox, move, sfx, stage, wait
-from ch2_stages import derived
+from ch2_stages import Stage, prop_layer
+from level_set import LevelSet
 
 STAGE_ID = "ch5_booth_call"
 FLOOR = 292
-SCALE = 2.0                       # 同第二章這個舞台
-BOOTH_ART = "res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_warm.png"
+SCALE = 2.0                       # 演員縮放，也是關卡像素 → 舞台的倍率
+BOOTH_PROP = "anchor_phone_booth__phone_booth_warm"
 OFF_HOOK_ART = "res://art/environment/scene_props/ch5_call/ch5_call__booth_off_hook.png"
 HANDSET_ART = "res://art/environment/scene_props/ch5_call/ch5_call__handset.png"
 BOOTH_POS, BOOTH_SCALE = (150.0, 142.0), 0.2492
@@ -26,35 +26,60 @@ HANDSET_GRIP = [9.0, 24.0]        # 握在話筒中間
 DIAL = [BOOTH_POS[0] + 90 * BOOTH_SCALE, BOOTH_POS[1] + 212 * BOOTH_SCALE]   # 撥號盤
 HANDSET = "booth_handset"
 BOOTH = "booth_phone"
-EGRET_PROPS = ("egret_equipment_bag", "egret_closed_umbrella")
+SET = LevelSet("ch5_phone_alley", floor=FLOOR, scale=SCALE, anchor=BOOTH_PROP, anchor_x=BOOTH_POS[0])
+PLATE_TOP = FLOOR - (320 - SET.plate["rect"][1]) * SCALE      # 關卡的地面在 y 320
+# 亭門上的壁燈：關卡第 29 欄第 16 列那一盞，光從燈罩中間出來
+WALL_LAMP = (SET.x(29 * 16 + 8), FLOOR - (320 - 257) * SCALE)
+LAMP_OFF, LAMP_ON = "booth_lamp_off", "booth_lamp_on"
+LAMP_LIGHT = ("booth_lamp_glow", "booth_lamp_spill")
 
 RIN_START, RIN_AT = 360.0, 182.0  # 從巷子右邊走過來，停在亭子前、面向話機（話筒在手臂內）
 RIN_PALM = [73, 40]
 EAR = [RIN_AT + 3.0, 189.0]       # 手在耳後、下顎線後面，聽筒貼著耳朵；鏡頭這一側的臉（嘴、眼睛）不被擋（面向左）
 
-SHOT_WIDE = dict(x=270.0, y=196.0, zoom=1.15)
+SHOT_WIDE = dict(x=182.0, y=164.0, zoom=0.64)     # 整條巷子：左邊路燈、中間亭子、右邊報架和腳踏車，矮房子上面是夜空
+WIDE_FEET = 231.0                 # 全景沒有台詞，地面可以低一點，多露出夜空
 SHOT_CALL = dict(x=196.0, y=196.0, zoom=2.4)     # 她和話機：頭、話筒、撥號盤
 CALL_FEET = 236.0
-SHOT_PUSH = dict(x=186.0, y=196.0, zoom=2.8)     # 「公開帳本。」時慢慢推近（再近的話，對話框會把鏡頭推到她旁邊）
+SHOT_PUSH = dict(x=186.0, y=196.0, zoom=2.6)     # 「公開帳本。」時慢慢推近（再近，背景會比人糊）
 
 
-def _layers(base: tuple[dict, ...]) -> tuple[dict, ...]:
-    """第二章的電話亭巷：亭子換成暖燈的版本並可以摘下話筒；拿掉鷺的袋子和傘；多一支話筒。"""
-    layers = []
-    for layer in base:
-        if layer.get("id") in EGRET_PROPS:
-            continue
-        if str(layer.get("path", "")).endswith("anchor_phone_booth__phone_booth.png"):
-            layer = {**layer, "id": BOOTH, "path": BOOTH_ART, "states": {"off_hook": {"path": OFF_HOOK_ART}}}
-        layers.append(layer)
-    layers.append({"kind": "sprite", "id": HANDSET, "path": HANDSET_ART, "pos": list(HANDSET_HOME), "scale": BOOTH_SCALE,
-                   "pivot": HANDSET_PIVOT, "source_width": 19, "filter": "linear",
-                   "support": "掛在話機左邊的掛鉤上；拿起來貼在耳邊"})
-    return tuple(layers)
+def _booth(layer: dict) -> dict:
+    """關卡那座亭子；話筒拿起來時換成摘下話筒的那一張。"""
+    if not str(layer.get("path", "")).endswith(f"/{BOOTH_PROP}.png"):
+        return layer
+    return {**layer, "id": BOOTH, "states": {"off_hook": {"path": OFF_HOOK_ART}}}
 
 
-STAGE = derived(STAGE_ID, "ch2_phone_booth", (), scale=SCALE, shot=(SHOT_WIDE["x"], SHOT_WIDE["y"], SHOT_WIDE["zoom"]))
-STAGE = replace(STAGE, layers=_layers(STAGE.layers))
+def _wall_lamp(ident: str, **extra) -> dict:
+    layer = prop_layer("lamps", "lamps__bulkhead_wall", 0, 0, SCALE)
+    return {**layer, "id": ident, "pos": [round(WALL_LAMP[0] - 6.9, 1), round(WALL_LAMP[1] - 13.5, 1)],
+            "support": "鎖在亭門上，和關卡同一盞", **extra}
+
+
+STAGE = Stage(
+    ident=STAGE_ID, floor=FLOOR, scale=SCALE, shot=(SHOT_WIDE["x"], SHOT_WIDE["y"], SHOT_WIDE["zoom"]),
+    layers=(
+        {"kind": "gradient", "top": "#02021a", "bottom": "#000000", "parallax": 0.0},
+        *(_booth(layer) for layer in SET.layers(PLATE_TOP)),
+        _wall_lamp(LAMP_OFF, modulate="#5c5e6c"),      # 熄著：和關卡一樣是暗的燈罩
+        _wall_lamp(LAMP_ON, glow=True, lighting="baked"),
+        {"kind": "glow", "id": LAMP_LIGHT[0], "pos": list(WALL_LAMP), "radius": 75, "color": "#ffb468", "intensity": 0.7, "additive": True},
+        {"kind": "glow", "id": LAMP_LIGHT[1], "pos": [WALL_LAMP[0], FLOOR + 3], "radius": 90, "stretch": [1.8, 0.2], "color": "#ffb468",
+         "intensity": 0.6, "additive": True},
+        {"kind": "sprite", "id": HANDSET, "path": HANDSET_ART, "pos": list(HANDSET_HOME), "scale": BOOTH_SCALE,
+         "pivot": HANDSET_PIVOT, "source_width": 19, "filter": "linear", "support": "掛在話機左邊的掛鉤上；拿起來貼在耳邊"},
+        {"kind": "rain", "depth": "front", "opacity": 0.38, "rain": 0.7, "floor": FLOOR},
+    ),
+    light_states=(
+        ("before", {"lights": [1.0, 1.0, 0.0], "layers": {LAMP_ON: 0.0, LAMP_LIGHT[0]: 0.0, LAMP_LIGHT[1]: 0.0}}),
+        ("lamp_on", {"lights": [1.0, 1.0, 1.0], "layers": {LAMP_ON: 1.0, LAMP_LIGHT[0]: 0.35, LAMP_LIGHT[1]: 0.25}}),
+    ),
+)
+
+
+def _lights(state: str, time: float) -> dict:
+    return dict(do="fx", kind="lights", state=state, time=time)
 
 
 def _reach(to, time=0.5, prop=None, hand="front", wait_for=True) -> dict:
@@ -72,7 +97,8 @@ def call_steps(say, lines) -> tuple:
     (rin1_who, rin1), (lamp_who, lamp), (rin2_who, rin2) = lines
     return (
         fade(1.0, 0.0),
-        stage(STAGE_ID, SHOT_WIDE["x"], SHOT_WIDE["y"], zoom=SHOT_WIDE["zoom"], fade_in=0.0, feet=FLOOR),
+        stage(STAGE_ID, SHOT_WIDE["x"], SHOT_WIDE["y"], zoom=SHOT_WIDE["zoom"], fade_in=0.0, feet=WIDE_FEET),
+        _lights("before", 0.0),
         dict(actor("rin", "rin", RIN_START, FLOOR, facing=-1, scale=SCALE), hands_still=True),
         letterbox(), fade(0.0, 1.4),
         # 雨裡走到亭子前
@@ -103,8 +129,10 @@ def call_steps(say, lines) -> tuple:
         dict(do="prop", id=BOOTH, state="default"),
         sfx("phone_hangup", -22),
         _let_go("front", 0.4),
-        # 拉遠：她站在雨裡的亭子旁
-        cam(**SHOT_WIDE, t=2.6, feet=FLOOR),
+        # 拉遠：她站在雨裡的亭子旁，亭門上的壁燈亮起來
+        cam(**SHOT_WIDE, t=2.6, feet=WIDE_FEET),
+        wait(0.6),
+        _lights("lamp_on", 0.5),
         wait(2.8),
         fade(1.0, 1.4),
     )

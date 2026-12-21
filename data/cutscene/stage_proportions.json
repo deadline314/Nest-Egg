@@ -198,6 +198,14 @@
   "id_badge": [
    0.08,
    0.2
+  ],
+  "bicycle": [
+   0.52,
+   0.65
+  ],
+  "news_rack": [
+   0.7,
+   0.85
   ]
  },
  "seat_kinds": [
@@ -432,6 +440,12 @@
   "anchor_phone_booth__flicker_lamp_post": {
    "kind": "street_lamp",
    "exempt": "舊式矮路燈（1.76H），照關卡同一個大小"
+  },
+  "anchor_phone_booth__news_rack": {
+   "kind": "news_rack"
+  },
+  "anchor_phone_booth__leaning_bicycle": {
+   "kind": "bicycle"
   }
  }
 }

@@ -6380,11 +6380,17 @@
      "do": "scene",
      "id": "ch5_booth_call",
      "pos": [
-      270.0,
-      248.8
+      182.0,
+      164.0
      ],
-     "zoom": 1.15,
+     "zoom": 0.64,
      "fade": 0.0
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "before",
+     "time": 0.0
     },
     {
      "do": "actor",
@@ -6539,9 +6545,9 @@
      "do": "camera",
      "pos": [
       186.0,
-      218.2
+      216.9
      ],
-     "zoom": 2.8,
+     "zoom": 2.6,
      "time": 2.4
     },
     {
@@ -6617,11 +6623,21 @@
     {
      "do": "camera",
      "pos": [
-      270.0,
-      248.8
+      182.0,
+      164.0
      ],
-     "zoom": 1.15,
+     "zoom": 0.64,
      "time": 2.6
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "lamp_on",
+     "time": 0.5
     },
     {
      "do": "wait",
