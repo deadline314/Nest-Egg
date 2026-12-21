@@ -4,6 +4,7 @@
 規則（遊戲端見 core/story_locale.gd）：
 - 「text」的譯文放在同一個字典的 ja／en；其他可見欄位 K（選項的 explanation 等）放在 K_ja／K_en。
 - narrate.lines 的字串依原索引放在同長 lines_ja／lines_en 陣列；每個位置獨立檢查譯文型別。
+- 兩章以上都會出現的句子（例如同一個目標放在兩章的任務清單）只寫在 i18n/shared.json，不各抄一份。
 - 對照表以中文原文為鍵：原文改了就視為缺譯，產生器列出具體場景與位置，遊戲退回英文，再退回中文。
 - 雙關句在對照表標 "transcreate": true，輸出時保留標記（三種語言各自重寫，不逐字翻）。
 - 對照表格式：{"<中文>": {"ja": "...", "en": "...", "transcreate": true?, "note": "給譯者的說明（不輸出）"}}
@@ -44,6 +45,11 @@ def load_table(path: Path) -> dict:
         if not isinstance(entry, dict):
             raise ValueError(f"{path}: 「{zh}」的譯文要是物件")
     return data
+
+
+def chapter_table(chapter: str) -> dict:
+    """一章用的對照表：各章共用的句子（shared.json）加上這一章自己的。"""
+    return {**load_table(table_path("shared")), **load_table(table_path(chapter))}
 
 
 def _localized_key(field: str, lang: str) -> str:
@@ -156,7 +162,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     document = json.loads(Path(args.missing).read_text(encoding="utf-8"))
     chapter = str(document.get("chapter", {}).get("id", Path(args.missing).stem))
-    table = load_table(Path(args.table) if args.table else table_path(chapter))
+    table = load_table(Path(args.table)) if args.table else chapter_table(chapter)
     print(json.dumps(missing_strings(document, table), ensure_ascii=False, indent=1))
     return 0
 

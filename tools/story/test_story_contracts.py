@@ -11,6 +11,20 @@ from build_ch2_story import spec
 from build_ch4_story import build_spec as hollow_spec
 from chapter_compiler import compile_chapter, CompileError
 
+def shared_quest_problems(chapters):
+    """同一個目標放在兩章的任務清單時（完成旗標相同），除了任務 id 和各章自己的地點，其餘要一模一樣。"""
+    seen, problems = {}, []
+    for chapter in chapters:
+        for quest in chapter["quests"]:
+            body = copy.deepcopy(quest)
+            ident = body.pop("id")
+            for step in body["steps"]:
+                step.pop("location", None)
+            first, expected = seen.setdefault(body["complete_flag"], (ident, body))
+            problems += [f"{ident} 和 {first} 的 {key} 不一致" for key in sorted({*body, *expected}) if body.get(key) != expected.get(key)]
+    return problems
+
+
 class StoryContracts(unittest.TestCase):
     def setUp(self):
         self.records = contracts.load_records()
@@ -21,6 +35,17 @@ class StoryContracts(unittest.TestCase):
             "res://data/story/ch1_kasa.json", "res://data/story/ch2_heron.json")]
         self.assertEqual(len(originals), 56)   # ST-65 加了第二章小委託的三筆
         contracts.validate_generated(self.chapter["scenes"],"res://data/story/ch2_heron.json",self.records)
+
+    def test_a_goal_listed_in_two_chapters_is_the_same_goal(self):
+        chapters = [json.loads(path.read_text(encoding="utf-8")) for path in sorted((contracts.ROOT / "data/story").glob("*.json"))]
+        chapters = [chapter for chapter in chapters if "quests" in chapter]
+        self.assertEqual(shared_quest_problems(chapters), [])
+        quests = {quest["id"]: quest for chapter in chapters for quest in chapter["quests"]}
+        for ident, twin in (("ch5_booth_call", "ch6_booth_call"), ("ch5_go_home", "ch6_go_home")):
+            for key, value in (("background", "x"), ("title_ja", "x"), ("visible_flags", [])):
+                changed = copy.deepcopy([{"quests": [quests[ident]]}, {"quests": [quests[twin]]}])
+                changed[1]["quests"][0][key] = value
+                self.assertEqual(shared_quest_problems(changed), [f"{twin} 和 {ident} 的 {key} 不一致"])
 
     def test_hollow_collection_publishes_the_document_with_its_progress(self):
         source = "res://data/story/ch4_hollow.json"

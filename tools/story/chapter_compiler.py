@@ -7,7 +7,7 @@
 - quests：任務步驟的真實地點（區域 id, 欄, 列），沒有地點的任務不發布。
 - important_radio：顯示時凍結世界、等玩家確認的通訊（其餘通訊照常邊玩邊看）。
 - transactions：交易引用（金額在 data/story_transactions/*.tres）。
-- 譯文：tools/story/i18n/<章節>.json（見 story_i18n.py）。
+- 譯文：tools/story/i18n/<章節>.json；兩章以上共用的句子寫在 shared.json（見 story_i18n.py）。
 
 規則同第一章：段落的 when 成為前置條件；結果只在整段播完時一起生效；有選項的段落成為疊加動畫，略過時套用不做不可逆決定的預設。
 """
@@ -301,7 +301,7 @@ def _check_lines(scenes: dict):
 def write_chapter(spec: ChapterSpec, out_path: Path) -> list[str]:
     """轉譯、補上譯文並寫檔；回傳缺譯位置（不擋輸出，遊戲端退回英文再退回中文）。"""
     document = compile_chapter(spec)
-    missing = story_i18n.apply(document, story_i18n.load_table(story_i18n.table_path(spec.chapter["id"])))
+    missing = story_i18n.apply(document, story_i18n.chapter_table(spec.chapter["id"]))
     os.makedirs(out_path.parent, exist_ok=True)
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(document, f, ensure_ascii=False, indent=1)
