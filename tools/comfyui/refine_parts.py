@@ -18,6 +18,8 @@ spec["refine"] (every key is optional):
   inpaint    [{"part": p, "poly": [[x, y], ...], "flat": true}]  repaint a polygon of the part from the colours around it (flat: one
                                                       flat colour, the median of the cloth around it), alpha unchanged: something
                                                       that belongs to another part was painted onto this one (an earring on the neck under the head)
+             {..., "material_point": [x, y]}          paint with the colour of one reviewed opaque pixel instead: a shade that was cut off
+                                                      along the outline of the arm in front of it gets its own soft edge back
   underlap   [{"part": p, "under": q, "poly": [[x, y], ...], "inset": 2}]  grow part p into the polygon, only where part q covers it (q's
                                                       outline pulled in by `inset` px), with the colour of p's nearest pixel. Two parts of
                                                       different groups only touch: the neck under the head, the shin inside the boot and the
@@ -36,6 +38,8 @@ spec["refine"] (every key is optional):
   fill_holes {"parts": [...], "max_area": N}         paint enclosed transparent holes smaller than N px (default 200) from the colours around them:
                                                       a sliver between two outlines would show the background as a bright dot (check_parts.py lists them)
   magenta_specks {"parts": [...], "max_area": N}     delete tiny magenta fringe flecks on the listed parts
+  keep_hue   [{"part": p, "hue": [lo, hi], "min_sat": S, "grow": N}]  keep only what lies within N px of the part's own colour (degrees): a copper
+                                                      cable masked over dark trousers brings scraps of them along its edge
   white_specks {"parts": [...], "max_area": N}       same for tiny near-white flecks (only use on dark parts)
   trim_spikes {"parts": [...], "radius": N}          cut off outline features thinner than about 2N px (a lace tip, a strap end): on screen
                                                       they are less than a pixel wide and show up as a detached speck next to the part
@@ -129,6 +133,17 @@ def vertical_fill(L: np.ndarray, region: np.ndarray, max_run: int, blur: float) 
     return int(done.sum())
 
 
+def material_at(layer: np.ndarray, entry: dict, where: str) -> np.ndarray:
+    """RGB of the reviewed opaque pixel entry["material_point"] of this part."""
+    point = entry["material_point"]
+    if not isinstance(point, list) or len(point) != 2 or any(type(value) not in (int, float) or not np.isfinite(value) for value in point):
+        raise ValueError(f"{where}: material_point requires two finite source-pixel coordinates")
+    px, py = (int(round(value)) for value in point)
+    if not (0 <= px < layer.shape[1] and 0 <= py < layer.shape[0]) or layer[py, px, 3] <= 127:
+        raise ValueError(f"{where}: material_point is outside this part's opaque material: {point}")
+    return layer[py, px, :3].copy()
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--spec", required=True)
@@ -196,7 +211,9 @@ def main() -> None:
             box = L[y0:y1, x0:x1]
             unknown = (m[y0:y1, x0:x1] > 0) | (box[:, :, 3] == 0)
             painted = cv2.inpaint(np.ascontiguousarray(box[:, :, :3]), unknown.astype(np.uint8) * 255, 5, cv2.INPAINT_TELEA)
-            if e.get("flat"):  # cel-shaded cloth is a flat colour: the median of the cloth around the polygon, without its dark outline
+            if "material_point" in e:
+                painted[:] = material_at(L, e, f"inpaint {e['part']}")
+            elif e.get("flat"):  # cel-shaded cloth is a flat colour: the median of the cloth around the polygon, without its dark outline
                 ring = (cv2.dilate(m[y0:y1, x0:x1], ell(12)) > 0) & ~unknown
                 near = box[:, :, :3][ring].astype(float)
                 if len(near):
@@ -212,13 +229,7 @@ def main() -> None:
         own = L[:, :, 3] > 127
         material = None
         if "material_point" in e:
-            point = e["material_point"]
-            if not isinstance(point, list) or len(point) != 2 or any(type(value) not in (int, float) or not np.isfinite(value) for value in point):
-                raise ValueError(f"underlap {e['part']}: material_point requires two finite source-pixel coordinates")
-            px, py = (int(round(value)) for value in point)
-            if not (0 <= px < W and 0 <= py < H) or not own[py, px]:
-                raise ValueError(f"underlap {e['part']}: material_point is outside this part's opaque material: {point}")
-            material = L[py, px, :3].copy()
+            material = material_at(L, e, f"underlap {e['part']}")
         cover = ndimage.binary_fill_holes(cv2.morphologyEx(cover.astype(np.uint8), cv2.MORPH_CLOSE, ell(4)) > 0)  # lace loops and finger gaps would punch the overlap
         grow = (m > 0) & ~own & (cv2.erode(cover.astype(np.uint8), ell(e.get("inset", 2))) > 0)
         if own.any() and grow.any():
@@ -229,6 +240,15 @@ def main() -> None:
                 L[:, :, :3][grow] = material
             L[:, :, 3][grow] = 255
         print(f"  underlap {e['part']} under {e['under']}: +{int(grow.sum())} px")
+
+    for e in cfg.get("keep_hue", []):
+        L = layers[e["part"]]
+        hsv = cv2.cvtColor(L[:, :, :3], cv2.COLOR_RGB2HSV)
+        hue = hsv[:, :, 0].astype(int) * 2
+        own = (L[:, :, 3] > 0) & (hue >= e["hue"][0]) & (hue <= e["hue"][1]) & (hsv[:, :, 1] >= e.get("min_sat", 80))
+        stray = (L[:, :, 3] > 0) & (cv2.dilate(own.astype(np.uint8), ell(e.get("grow", 2))) == 0)
+        L[:, :, 3][stray] = 0
+        print(f"  keep_hue {e['part']}: removed {int(stray.sum())} px")
 
     ec = cfg.get("magenta_specks")
     if ec:  # tiny magenta flecks (hair / jacket fringe that Qwen dragged onto neighbouring parts)

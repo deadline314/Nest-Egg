@@ -1,0 +1,194 @@
+[
+  {
+    "step": "textures",
+    "seconds": 4.1,
+    "outputs": [
+      "art\\characters\\thorn\\character.json",
+      "art\\rigs\\thorn.json",
+      "art\\characters\\thorn\\parts",
+      "art\\portraits\\thorn.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 15.9,
+    "outputs": [
+      "art\\characters\\thorn\\parts"
+    ]
+  },
+  {
+    "step": "import",
+    "seconds": 16.5,
+    "outputs": [
+      ".godot"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 4.0,
+    "outputs": [
+      "art\\characters\\thorn\\character.json",
+      "art\\rigs\\thorn.json",
+      "art\\characters\\thorn\\parts",
+      "art\\portraits\\thorn.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 9.1,
+    "outputs": [
+      "art\\characters\\thorn\\parts"
+    ]
+  },
+  {
+    "step": "import",
+    "seconds": 11.8,
+    "outputs": [
+      ".godot"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 4.0,
+    "outputs": [
+      "art\\characters\\thorn\\character.json",
+      "art\\rigs\\thorn.json",
+      "art\\characters\\thorn\\parts",
+      "art\\portraits\\thorn.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 9.2,
+    "outputs": [
+      "art\\characters\\thorn\\parts"
+    ]
+  },
+  {
+    "step": "import",
+    "seconds": 12.0,
+    "outputs": [
+      ".godot"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 4.0,
+    "outputs": [
+      "art\\characters\\thorn\\character.json",
+      "art\\rigs\\thorn.json",
+      "art\\characters\\thorn\\parts",
+      "art\\portraits\\thorn.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 9.2,
+    "outputs": [
+      "art\\characters\\thorn\\parts"
+    ]
+  },
+  {
+    "step": "import",
+    "seconds": 11.9,
+    "outputs": [
+      ".godot"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 4.0,
+    "outputs": [
+      "art\\characters\\thorn\\character.json",
+      "art\\rigs\\thorn.json",
+      "art\\characters\\thorn\\parts",
+      "art\\portraits\\thorn.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 9.2,
+    "outputs": [
+      "art\\characters\\thorn\\parts"
+    ]
+  },
+  {
+    "step": "import",
+    "seconds": 12.3,
+    "outputs": [
+      ".godot"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 4.0,
+    "outputs": [
+      "art\\characters\\thorn\\character.json",
+      "art\\rigs\\thorn.json",
+      "art\\characters\\thorn\\parts",
+      "art\\portraits\\thorn.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 9.2,
+    "outputs": [
+      "art\\characters\\thorn\\parts"
+    ]
+  },
+  {
+    "step": "import",
+    "seconds": 11.8,
+    "outputs": [
+      ".godot"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 4.0,
+    "outputs": [
+      "art\\characters\\thorn\\character.json",
+      "art\\rigs\\thorn.json",
+      "art\\characters\\thorn\\parts",
+      "art\\portraits\\thorn.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 9.1,
+    "outputs": [
+      "art\\characters\\thorn\\parts"
+    ]
+  },
+  {
+    "step": "import",
+    "seconds": 11.5,
+    "outputs": [
+      ".godot"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 4.0,
+    "outputs": [
+      "art\\characters\\thorn\\character.json",
+      "art\\rigs\\thorn.json",
+      "art\\characters\\thorn\\parts",
+      "art\\portraits\\thorn.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 9.2,
+    "outputs": [
+      "art\\characters\\thorn\\parts"
+    ]
+  },
+  {
+    "step": "import",
+    "seconds": 11.2,
+    "outputs": [
+      ".godot"
+    ]
+  }
+]

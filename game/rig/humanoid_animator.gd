@@ -403,6 +403,7 @@ func update(delta: float, input: RigInput) -> void:
 		_inertia.reset(local_velocity.x)  # 翻轉面向時速度的正負號會變，不能當成加速度
 		if _last_facing != 0:
 			reset_springs()
+			_kick_springs("turn", 1.0)  # 只有在 events 寫了 turn 的擺動（掛在身上的纜線、鑰匙）會甩，其他照舊從靜止開始
 		_last_facing = input.facing
 	elif jumped:
 		reset_springs()
@@ -1187,7 +1188,7 @@ static func spring_problem(entry: Dictionary) -> String:
 
 
 ## 會注入擺動的一次性事件。
-const SPRING_EVENTS: PackedStringArray = ["jump", "land", "dash", "hurt", "stop"]
+const SPRING_EVENTS: PackedStringArray = ["jump", "land", "dash", "hurt", "stop", "turn"]
 ## 急停：在地上跑到滿速的這個比例以上，速度又降到這個比例以下，算一次急停（強度＝原本的速度比例）。
 const STOP_ARM_RATIO := 0.6
 const STOP_DONE_RATIO := 0.12

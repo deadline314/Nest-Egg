@@ -1,4 +1,41 @@
 {
-  "holes": [[425, 630, 552, 1180]],
-  "why": "The far leg and boot (front of the trousers, x 427-549, y 633-1176). The rig draws the far leg from the near one, so no part holds these pixels. Looked at on 2026-12-21."
+  "holes": [
+    [
+      425,
+      555,
+      552,
+      1180
+    ],
+    [
+      298,
+      575,
+      318,
+      606
+    ],
+    [
+      335,
+      1110,
+      339,
+      1121
+    ],
+    [
+      327,
+      704,
+      330,
+      716
+    ],
+    [
+      286,
+      668,
+      290,
+      678
+    ],
+    [
+      306,
+      659,
+      309,
+      665
+    ]
+  ],
+  "why": "Box 1: the far leg and boot and the front strip of the trousers it stands behind (the rig draws the far leg from the near one, so no part holds these pixels). Box 2: the last bit of the cable up to the belt; it hangs from the mast and swings, so it cannot also stay tied to the belt. Box 3: a corner of the boot's ankle disc that stuck out behind the boot when the foot turned. Boxes 4-6: dark scraps of trousers and pole between the cable's coils that swung along with it. Looked at on 2026-12-21."
 }

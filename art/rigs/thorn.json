@@ -1,0 +1,241 @@
+{
+  "id": "thorn",
+  "description": "人形骨架（7.5 頭身版）。座標單位為世界像素，原點在腳底，面向右（+X），Y 軸向下；骨頭靜止時沿 +Y 延伸。長度由立繪量出（由 tools/comfyui/cut_layers.py 依分件圖層切出）。",
+  "bones": [
+    {
+      "name": "hip",
+      "parent": "",
+      "pos": [
+        0.0,
+        -30.79
+      ]
+    },
+    {
+      "name": "chest",
+      "parent": "hip",
+      "pos": [
+        -0.76,
+        -7.79
+      ]
+    },
+    {
+      "name": "neck",
+      "parent": "chest",
+      "pos": [
+        -0.97,
+        -14.5
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "pos": [
+        0.0,
+        -0.32
+      ]
+    },
+    {
+      "name": "arm_back_upper",
+      "parent": "chest",
+      "pos": [
+        -3.31,
+        -10.98
+      ]
+    },
+    {
+      "name": "arm_back_lower",
+      "parent": "arm_back_upper",
+      "pos": [
+        0.0,
+        10.56
+      ]
+    },
+    {
+      "name": "hand_back",
+      "parent": "arm_back_lower",
+      "pos": [
+        0.0,
+        10.38
+      ]
+    },
+    {
+      "name": "arm_front_upper",
+      "parent": "chest",
+      "pos": [
+        -2.71,
+        -10.98
+      ]
+    },
+    {
+      "name": "arm_front_lower",
+      "parent": "arm_front_upper",
+      "pos": [
+        0.0,
+        10.56
+      ]
+    },
+    {
+      "name": "hand_front",
+      "parent": "arm_front_lower",
+      "pos": [
+        0.0,
+        10.38
+      ]
+    },
+    {
+      "name": "leg_back_upper",
+      "parent": "hip",
+      "pos": [
+        -0.7,
+        0.0
+      ]
+    },
+    {
+      "name": "leg_back_lower",
+      "parent": "leg_back_upper",
+      "pos": [
+        0.0,
+        14.11
+      ]
+    },
+    {
+      "name": "foot_back",
+      "parent": "leg_back_lower",
+      "pos": [
+        0.0,
+        12.98
+      ]
+    },
+    {
+      "name": "leg_front_upper",
+      "parent": "hip",
+      "pos": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "leg_front_lower",
+      "parent": "leg_front_upper",
+      "pos": [
+        0.0,
+        14.11
+      ]
+    },
+    {
+      "name": "foot_front",
+      "parent": "leg_front_lower",
+      "pos": [
+        0.0,
+        12.98
+      ]
+    },
+    {
+      "name": "mast",
+      "parent": "chest",
+      "pos": [
+        -8.28,
+        -4.87
+      ]
+    },
+    {
+      "name": "mast_top",
+      "parent": "mast",
+      "pos": [
+        -2.71,
+        -20.35
+      ]
+    },
+    {
+      "name": "cable",
+      "parent": "mast",
+      "pos": [
+        1.19,
+        11.15
+      ]
+    },
+    {
+      "name": "keys",
+      "parent": "hip",
+      "pos": [
+        2.22,
+        -5.41
+      ]
+    }
+  ],
+  "springs": [
+    {
+      "bone": "cable",
+      "rest": 0.0,
+      "gain": 0.14,
+      "stiffness": 70,
+      "damping": 9,
+      "min": -0.18,
+      "max": 0.2,
+      "events": {
+        "stop": -1.5,
+        "land": -1.4,
+        "jump": 0.9,
+        "dash": 1.2,
+        "hurt": 1.3,
+        "turn": 1.6
+      },
+      "wind": 0.0
+    },
+    {
+      "bone": "keys",
+      "rest": 0.0,
+      "gain": 0.25,
+      "stiffness": 90,
+      "damping": 8,
+      "min": -0.5,
+      "max": 0.5,
+      "wind": 0.0,
+      "events": {
+        "stop": -3.6,
+        "land": -2.6,
+        "jump": 1.6,
+        "dash": 2.2,
+        "hurt": 3.0,
+        "turn": 3.8
+      }
+    },
+    {
+      "id": "cable_end",
+      "warp": {
+        "part": "cable",
+        "from": [
+          89.0,
+          135.0
+        ],
+        "to": [
+          76.0,
+          229.0
+        ],
+        "width": 12.0
+      },
+      "gain": 0.3,
+      "stiffness": 60,
+      "damping": 7,
+      "min": -0.45,
+      "max": 0.5,
+      "wind": 0.6,
+      "events": {
+        "stop": -2.4,
+        "land": -2.4,
+        "jump": 1.4,
+        "dash": 1.8,
+        "hurt": 2.2,
+        "turn": 2.8
+      }
+    }
+  ],
+  "weapon_anchor": {
+    "bone": "chest",
+    "pos": [
+      -1.91,
+      -10.38
+    ],
+    "reach": 11.75
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "id": "thorn",
+  "display_name": "棘",
+  "rig": "res://art/rigs/thorn.json",
+  "texture_scale": 0.05411,
+  "scale": 1.0,
+  "eye_states": {
+    "part": "head",
+    "half_texture": "head_half",
+    "closed_texture": "head_closed",
+    "timing": {}
+  },
+  "description": "外觀（skin）定義：textures 是零件圖片的尺寸與支點；parts 是把圖片掛到骨頭上的方式。由 tools/comfyui/cut_layers.py 依分件圖層切出。",
+  "textures": {
+    "pelvis": {
+      "file": "parts/pelvis.png",
+      "size": [
+        265,
+        255
+      ],
+      "pivot": [
+        134.0,
+        136.0
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "belt": {
+      "file": "parts/belt.png",
+      "size": [
+        250,
+        66
+      ],
+      "pivot": [
+        119.0,
+        127.0
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "torso": {
+      "file": "parts/torso.png",
+      "size": [
+        316,
+        405
+      ],
+      "pivot": [
+        170.0,
+        373.0
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "collar": {
+      "file": "parts/collar.png",
+      "size": [
+        145,
+        82
+      ],
+      "pivot": [
+        87.0,
+        357.0
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "head": {
+      "file": "parts/head.png",
+      "size": [
+        169,
+        181
+      ],
+      "pivot": [
+        50.0,
+        199.0
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "leg_upper": {
+      "file": "parts/leg_upper.png",
+      "size": [
+        239,
+        393
+      ],
+      "pivot": [
+        126.52,
+        118.56
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "leg_lower": {
+      "file": "parts/leg_lower.png",
+      "size": [
+        156,
+        299
+      ],
+      "pivot": [
+        89.27,
+        12.03
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "foot": {
+      "file": "parts/foot.png",
+      "size": [
+        184,
+        130
+      ],
+      "pivot": [
+        52.0,
+        55.0
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "arm_upper": {
+      "file": "parts/arm_upper.png",
+      "size": [
+        180,
+        283
+      ],
+      "pivot": [
+        92.83,
+        77.06
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "arm_lower": {
+      "file": "parts/arm_lower.png",
+      "size": [
+        142,
+        208
+      ],
+      "pivot": [
+        70.09,
+        15.36
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "hand": {
+      "file": "parts/hand.png",
+      "size": [
+        149,
+        100
+      ],
+      "pivot": [
+        29.19,
+        46.71
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "mast_pole": {
+      "file": "parts/mast_pole.png",
+      "size": [
+        109,
+        598
+      ],
+      "pivot": [
+        61.0,
+        119.0
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "mast_insulators": {
+      "file": "parts/mast_insulators.png",
+      "size": [
+        96,
+        214
+      ],
+      "pivot": [
+        81.0,
+        308.0
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "mast_tip": {
+      "file": "parts/mast_tip.png",
+      "size": [
+        64,
+        98
+      ],
+      "pivot": [
+        70.0,
+        382.0
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "keys": {
+      "file": "parts/keys.png",
+      "size": [
+        43,
+        114
+      ],
+      "pivot": [
+        21.0,
+        6.0
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "armband": {
+      "file": "parts/armband.png",
+      "size": [
+        160,
+        90
+      ],
+      "pivot": [
+        80.81,
+        -67.2
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "cable": {
+      "file": "parts/cable.png",
+      "size": [
+        103,
+        234
+      ],
+      "pivot": [
+        57.0,
+        13.0
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "head_half": {
+      "file": "parts/head_half.png",
+      "size": [
+        169,
+        181
+      ],
+      "pivot": [
+        50.0,
+        199.0
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "head_closed": {
+      "file": "parts/head_closed.png",
+      "size": [
+        169,
+        181
+      ],
+      "pivot": [
+        50.0,
+        199.0
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    }
+  },
+  "parts": [
+    {
+      "name": "arm_back_upper",
+      "texture": "arm_upper",
+      "bone": "arm_back_upper",
+      "z": -7,
+      "tint": 0.8
+    },
+    {
+      "name": "arm_back_lower",
+      "texture": "arm_lower",
+      "bone": "arm_back_lower",
+      "z": -7,
+      "tint": 0.8
+    },
+    {
+      "name": "hand_back",
+      "texture": "hand",
+      "bone": "hand_back",
+      "z": -6,
+      "tint": 0.8
+    },
+    {
+      "name": "leg_back_upper",
+      "texture": "leg_upper",
+      "bone": "leg_back_upper",
+      "z": -5,
+      "tint": 0.8
+    },
+    {
+      "name": "leg_back_lower",
+      "texture": "leg_lower",
+      "bone": "leg_back_lower",
+      "z": -5,
+      "tint": 0.8
+    },
+    {
+      "name": "foot_back",
+      "texture": "foot",
+      "bone": "foot_back",
+      "z": -5,
+      "tint": 0.8
+    },
+    {
+      "name": "mast_pole",
+      "texture": "mast_pole",
+      "bone": "mast",
+      "z": -4
+    },
+    {
+      "name": "mast_insulators",
+      "texture": "mast_insulators",
+      "bone": "mast",
+      "z": -3
+    },
+    {
+      "name": "mast_tip",
+      "texture": "mast_tip",
+      "bone": "mast",
+      "z": -2
+    },
+    {
+      "name": "pelvis",
+      "texture": "pelvis",
+      "bone": "hip",
+      "z": 0
+    },
+    {
+      "name": "torso",
+      "texture": "torso",
+      "bone": "chest",
+      "z": 1
+    },
+    {
+      "name": "cable",
+      "texture": "cable",
+      "bone": "cable",
+      "z": 2
+    },
+    {
+      "name": "leg_front_upper",
+      "texture": "leg_upper",
+      "bone": "leg_front_upper",
+      "z": 3
+    },
+    {
+      "name": "leg_front_lower",
+      "texture": "leg_lower",
+      "bone": "leg_front_lower",
+      "z": 3
+    },
+    {
+      "name": "foot_front",
+      "texture": "foot",
+      "bone": "foot_front",
+      "z": 3
+    },
+    {
+      "name": "belt",
+      "texture": "belt",
+      "bone": "hip",
+      "z": 4
+    },
+    {
+      "name": "head",
+      "texture": "head",
+      "bone": "head",
+      "z": 5
+    },
+    {
+      "name": "keys",
+      "texture": "keys",
+      "bone": "keys",
+      "z": 5
+    },
+    {
+      "name": "collar",
+      "texture": "collar",
+      "bone": "chest",
+      "z": 6
+    },
+    {
+      "name": "arm_front_upper",
+      "texture": "arm_upper",
+      "bone": "arm_front_upper",
+      "z": 8
+    },
+    {
+      "name": "arm_front_lower",
+      "texture": "arm_lower",
+      "bone": "arm_front_lower",
+      "z": 8
+    },
+    {
+      "name": "armband",
+      "texture": "armband",
+      "bone": "arm_front_upper",
+      "z": 9
+    },
+    {
+      "name": "hand_front",
+      "texture": "hand",
+      "bone": "hand_front",
+      "z": 10
+    }
+  ]
+}

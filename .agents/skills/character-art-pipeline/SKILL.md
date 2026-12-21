@@ -267,3 +267,12 @@ preserve_source_alpha為true時，close_fill與fill_holes沿既有局部inpaint�
 內部切口出現亮線時，先固定來源、姿勢、光照與時間，比較法線開／關和剛體／網格四組。確認是分件法線各自把內部切線當外輪廓後，才以同一來源座標重建相鄰法線；不以裁掉衣物、關法線或補大塊底層掩蓋。保留diffuse／alpha、pivot與非目標法線的hash。配方可登記normal_rebuilds腳本清單：先跑原paint_normals，再按順序執行登記腳本，最後import。全部路徑先驗為art_src/characters內現存.py；空名稱、錯型別、越界或執行失敗均停止。未登記沿原流程。回歸：python tools/comfyui/test_normal_rebuilds.py。
 
 若已核對的關節彎曲範圍需要不同於預設，在來源spec登記limb_zone；cut_layers原樣寫入rig，不能手改匯出檔，否則重建會遺失。只接受runtime原有範圍0.05至0.6的有限數值；布林值、文字與非有限值在任何輸出前拒絕。省略不新增欄位，不改其他角色。回歸：python tools/comfyui/test_limb_zone.py，預設對照為固定原輸出，不能以當前HEAD自我比較。資料可重建仍須全接點及全彩驗收。
+
+## 進引擎後才看得到的切件問題（NE-566，2026-12-21）
+
+- 掛在別的東西上的細件（纜線、繩子）切下來會夾著底下衣料的碎片，一擺動就露餡。`refine.keep_hue: [{"part", "hue": [低, 高], "min_sat", "grow"}]` 只留下該材質的色相。
+- `refine.inpaint` 補到不同材質的邊界時，用 `"material_point": [x, y]` 指定要用哪一塊的顏色。
+- 頭在抬起或倒地時會露出領子後面：在上身多留一小截頸部的皮膚，頭只蓋到領子上緣。
+- 腳踝的圓蓋不要大過靴筒，否則轉腳時會從靴子後面突出來。
+- 身上會甩的配件在 `springs`／`sway` 寫 `events`；`turn` 是轉身的餘勢，沒寫就照舊從靜止開始。停下時間用數字量，要在兩秒內。
+- 量可讀性時，先確定敵人已經更新過至少一格再停住；停太早會量到沒有補光的站姿，數字會偏暗。

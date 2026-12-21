@@ -97,7 +97,8 @@ def main() -> None:
         edits[name] = np.asarray(Image.open(made).convert("RGB").resize((side, side), Image.LANCZOS))
 
     x0, y0, x1, y1 = box
-    polygon = state.get("eye_mask") or eye_polygon(head[y0:y1, x0:x1, :3], edits["closed"], head[y0:y1, x0:x1, 3] > 127, box)
+    # against the picture that was edited, not the cut head: a collar cut off as its own part would be the largest difference
+    polygon = state.get("eye_mask") or eye_polygon(np.asarray(base.crop(box).convert("RGB")), edits["closed"], head[y0:y1, x0:x1, 3] > 127, box)
     canvas = Image.new("L", (head.shape[1], head.shape[0]), 0)  # rasterised exactly like cut_layers.validate_eye_state_sources
     ImageDraw.Draw(canvas).polygon([(round(x), round(y)) for x, y in polygon], fill=255)
     mask = (np.asarray(canvas) > 0) & (head[:, :, 3] > 0)
