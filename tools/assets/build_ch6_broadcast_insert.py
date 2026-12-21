@@ -40,9 +40,8 @@ PANE = (3, 8, 20)
 EDGE = (46, 66, 92)
 BAR = (20, 92, 214)
 LIT = (190, 232, 255)
-# 現有廣場大螢幕的面板（harbor_plaza__plaza_screen.png 698×504 裡的位置）與兩條分隔線
+# 現有廣場大螢幕的面板（harbor_plaza__plaza_screen.png 698×504 裡的位置）；面板整面蓋住原圖，三頁等寬
 SCREEN_PANEL = (85, 43, 608, 380)
-SCREEN_SPLITS = (272, 405)
 
 
 def _font(size: int) -> ImageFont.FreeTypeFont:
@@ -220,10 +219,10 @@ def notice_overlays() -> dict[str, Image.Image]:
 
 
 def level_overlays() -> dict[str, Image.Image]:
-    """疊在現有廣場大螢幕上的面板：熄著的三格、第一頁、第二三頁（大小照原圖的面板）。"""
+    """疊在現有廣場大螢幕上的面板：熄著的三格、第一頁、第二三頁（合起來是原圖面板的大小）。"""
     left, top, right, bottom = SCREEN_PANEL
     size = (right - left, bottom - top)
-    edges = (0, SCREEN_SPLITS[0] - left, SCREEN_SPLITS[1] - left, size[0])
+    edges = [round(size[0] * i / 3) for i in range(4)]
     dark = Image.new("RGB", size, PANE)
     for x in edges[1:3]:
         ImageDraw.Draw(dark).line((x, 0, x, size[1]), fill=EDGE, width=3)
@@ -234,7 +233,7 @@ def level_overlays() -> dict[str, Image.Image]:
         draw = ImageDraw.Draw(image)
         for page in pages:
             draw_page(draw, (edges[page] - box[0] + 6, 6, edges[page + 1] - box[0] - 6, size[1] - 6), page, heads=False)
-            if edges[page] > box[0]:
+            if page:
                 draw.line((edges[page] - box[0], 0, edges[page] - box[0], size[1]), fill=EDGE, width=3)
         out[name] = image
     return out

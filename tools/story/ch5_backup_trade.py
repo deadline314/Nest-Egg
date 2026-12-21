@@ -50,7 +50,7 @@ SHOT_RIN = dict(x=342, y=280, zoom=1.2)        # 凜說話（錨椅和頭盔在�
 SHOT_K = dict(x=262, y=280, zoom=1.2)          # 老 K 說話（錨椅在他右邊）
 SHOT_TWO = dict(x=300, y=282, zoom=1.15)       # 兩個人隔著錨椅
 SHOT_TABLE = dict(x=520, y=282, zoom=1.2)      # 老 K 走到桌邊，凜在左邊，中間是暖爐
-CLOSE_RIN = dict(x=394, y=195, zoom=2.6)       # 凜的臉（沒有台詞）
+CLOSE_RIN = dict(x=425, y=208, zoom=2.1)       # 凜的臉（沒有台詞）；帶到前面的頭盔與背後暖爐的光
 CLOSE_K = dict(x=214, y=184, zoom=2.6)         # 老 K 的臉，手在椅背上（沒有台詞）
 RIN_FEET = 214.0
 K_FEET = 203.0

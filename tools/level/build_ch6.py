@@ -151,7 +151,7 @@ def plaza(people):
                   support_id="harbor_plaza__notice_board_plaza", support_x=47, support_dy=25, **({"react": react} if react else {}))
     room.prop("harbor_plaza__plaza_screen", BOARD_COL)
     for name, dx, react in (("screen_panes", 14.2, None), ("screen_page_1", 14.2, "ch6_board_page_1"),
-                            ("screen_pages_2_3", 45.4, "ch6_board_pages_2_3")):
+                            ("screen_pages_2_3", 43.2, "ch6_board_pages_2_3")):
         room.prop(f"harbor_plaza__{name}", BOARD_COL, dx=dx, dy=-20.7, ground=True, support="prop",
                   support_id="harbor_plaza__plaza_screen", support_x=BOARD_COL, support_dy=63.3, **({"react": react} if react else {}))
     room.prop("harbor_plaza__freight_lift", 62, dx=-12.55, react="ch6_approach_lift")
