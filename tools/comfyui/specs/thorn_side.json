@@ -1,0 +1,3317 @@
+{
+  "description": "棘（thorn）的分件規格：由 field_spec.py 產生後手動拆出桅桿（銅尖／礙子／鋼管）、接地線（線圈／線尾）、鑰匙與隊長臂章。被擋住的底層用原立繪加遮罩局部編輯補（stages[].mask），遮罩外逐位元組不變。",
+  "id": "thorn",
+  "display_name": "棘",
+  "scale": 1.0,
+  "height": 64.0,
+  "seam": 12,
+  "illustration_px_per_wp": 18.48,
+  "tex_px_per_wp": 18.48,
+  "ground_y": 1203,
+  "joints": {
+    "hip": [
+      429,
+      634
+    ],
+    "neck": [
+      397,
+      222
+    ],
+    "head": [
+      397,
+      216
+    ],
+    "head_top": [
+      405,
+      20
+    ],
+    "waist": [
+      415,
+      490
+    ],
+    "shoulder": [
+      365,
+      287
+    ],
+    "elbow": [
+      374,
+      482
+    ],
+    "palm": [
+      428,
+      666
+    ],
+    "fingertip": [
+      436,
+      776
+    ],
+    "knee": [
+      410,
+      894
+    ],
+    "ankle": [
+      380,
+      1132
+    ],
+    "toe": [
+      508,
+      1172
+    ],
+    "mast_root": [
+      262,
+      400
+    ],
+    "mast_end": [
+      290,
+      870
+    ],
+    "mast_tip": [
+      212,
+      24
+    ],
+    "cable_root": [
+      284,
+      606
+    ],
+    "cable_end": [
+      303,
+      822
+    ],
+    "keys_root": [
+      470,
+      534
+    ],
+    "keys_end": [
+      468,
+      636
+    ]
+  },
+  "groups": {
+    "band": {
+      "sam": [],
+      "outline": [
+        [
+          292,
+          386
+        ],
+        [
+          305,
+          374
+        ],
+        [
+          320,
+          365
+        ],
+        [
+          340,
+          357
+        ],
+        [
+          360,
+          354
+        ],
+        [
+          380,
+          354
+        ],
+        [
+          400,
+          356
+        ],
+        [
+          420,
+          361
+        ],
+        [
+          440,
+          369
+        ],
+        [
+          447,
+          375
+        ],
+        [
+          445,
+          389
+        ],
+        [
+          443,
+          400
+        ],
+        [
+          443,
+          412
+        ],
+        [
+          444,
+          422
+        ],
+        [
+          442,
+          433
+        ],
+        [
+          437,
+          434
+        ],
+        [
+          432,
+          427
+        ],
+        [
+          420,
+          422
+        ],
+        [
+          400,
+          419
+        ],
+        [
+          380,
+          416
+        ],
+        [
+          360,
+          417
+        ],
+        [
+          340,
+          421
+        ],
+        [
+          318,
+          429
+        ],
+        [
+          305,
+          439
+        ],
+        [
+          305,
+          446
+        ],
+        [
+          303,
+          445
+        ],
+        [
+          300,
+          440
+        ],
+        [
+          297,
+          423
+        ],
+        [
+          293,
+          400
+        ]
+      ],
+      "warm": 22,
+      "ink": 3,
+      "fill_small": 700
+    },
+    "keys": {
+      "sam": [],
+      "outline": [
+        [
+          470,
+          531
+        ],
+        [
+          473,
+          532
+        ],
+        [
+          474,
+          550
+        ],
+        [
+          478,
+          551
+        ],
+        [
+          486,
+          556
+        ],
+        [
+          489,
+          564
+        ],
+        [
+          488,
+          573
+        ],
+        [
+          486,
+          580
+        ],
+        [
+          488,
+          584
+        ],
+        [
+          488,
+          588
+        ],
+        [
+          484,
+          593
+        ],
+        [
+          485,
+          601
+        ],
+        [
+          482,
+          603
+        ],
+        [
+          480,
+          602
+        ],
+        [
+          481,
+          613
+        ],
+        [
+          480,
+          634
+        ],
+        [
+          477,
+          636
+        ],
+        [
+          475,
+          635
+        ],
+        [
+          474,
+          622
+        ],
+        [
+          470,
+          627
+        ],
+        [
+          469,
+          637
+        ],
+        [
+          466,
+          639
+        ],
+        [
+          463,
+          637
+        ],
+        [
+          463,
+          618
+        ],
+        [
+          461,
+          616
+        ],
+        [
+          463,
+          600
+        ],
+        [
+          463,
+          592
+        ],
+        [
+          459,
+          583
+        ],
+        [
+          456,
+          577
+        ],
+        [
+          452,
+          570
+        ],
+        [
+          452,
+          561
+        ],
+        [
+          456,
+          554
+        ],
+        [
+          461,
+          550
+        ],
+        [
+          467,
+          550
+        ],
+        [
+          467,
+          533
+        ]
+      ]
+    },
+    "cable": {
+      "sam": [],
+      "outline": [
+        [
+          318,
+          564
+        ],
+        [
+          322,
+          580
+        ],
+        [
+          306,
+          606
+        ],
+        [
+          312,
+          652
+        ],
+        [
+          322,
+          680
+        ],
+        [
+          329,
+          700
+        ],
+        [
+          329,
+          722
+        ],
+        [
+          319,
+          736
+        ],
+        [
+          316,
+          770
+        ],
+        [
+          312,
+          800
+        ],
+        [
+          306,
+          828
+        ],
+        [
+          296,
+          826
+        ],
+        [
+          300,
+          790
+        ],
+        [
+          303,
+          760
+        ],
+        [
+          298,
+          756
+        ],
+        [
+          250,
+          756
+        ],
+        [
+          226,
+          700
+        ],
+        [
+          228,
+          660
+        ],
+        [
+          258,
+          616
+        ],
+        [
+          284,
+          608
+        ],
+        [
+          294,
+          590
+        ]
+      ],
+      "warm": 22,
+      "fill_small": 40,
+      "ink": 5
+    },
+    "mast": {
+      "sam": [],
+      "outline": [
+        [
+          170,
+          5
+        ],
+        [
+          245,
+          5
+        ],
+        [
+          245,
+          100
+        ],
+        [
+          262,
+          108
+        ],
+        [
+          267,
+          150
+        ],
+        [
+          272,
+          205
+        ],
+        [
+          274,
+          228
+        ],
+        [
+          266,
+          247
+        ],
+        [
+          264,
+          252
+        ],
+        [
+          260,
+          261
+        ],
+        [
+          257,
+          266
+        ],
+        [
+          255,
+          273
+        ],
+        [
+          253,
+          282
+        ],
+        [
+          251,
+          291
+        ],
+        [
+          249,
+          301
+        ],
+        [
+          247,
+          316
+        ],
+        [
+          250,
+          332
+        ],
+        [
+          253,
+          343
+        ],
+        [
+          257,
+          363
+        ],
+        [
+          261,
+          385
+        ],
+        [
+          265,
+          402
+        ],
+        [
+          270,
+          410
+        ],
+        [
+          278,
+          440
+        ],
+        [
+          285,
+          470
+        ],
+        [
+          289,
+          500
+        ],
+        [
+          291,
+          560
+        ],
+        [
+          293,
+          600
+        ],
+        [
+          291,
+          609
+        ],
+        [
+          287,
+          620
+        ],
+        [
+          287,
+          634
+        ],
+        [
+          290,
+          656
+        ],
+        [
+          294,
+          692
+        ],
+        [
+          297,
+          716
+        ],
+        [
+          299,
+          752
+        ],
+        [
+          302,
+          800
+        ],
+        [
+          308,
+          860
+        ],
+        [
+          310,
+          885
+        ],
+        [
+          260,
+          885
+        ],
+        [
+          267,
+          860
+        ],
+        [
+          260,
+          790
+        ],
+        [
+          255,
+          752
+        ],
+        [
+          245,
+          625
+        ],
+        [
+          241,
+          560
+        ],
+        [
+          218,
+          297
+        ],
+        [
+          170,
+          297
+        ]
+      ],
+      "complete": {
+        "stage": "U",
+        "occluders": [
+          "cable"
+        ],
+        "stage_silhouette": true,
+        "near": 200,
+        "gap_grow": 8,
+        "edge_trim": 1,
+        "keep_rim": false,
+        "painted_only": true
+      }
+    },
+    "arm": {
+      "sam": [],
+      "outline": [
+        [
+          277,
+          285
+        ],
+        [
+          280,
+          272
+        ],
+        [
+          287,
+          258
+        ],
+        [
+          297,
+          245
+        ],
+        [
+          310,
+          233
+        ],
+        [
+          325,
+          224
+        ],
+        [
+          340,
+          218
+        ],
+        [
+          354,
+          214
+        ],
+        [
+          370,
+          213
+        ],
+        [
+          388,
+          216
+        ],
+        [
+          407,
+          227
+        ],
+        [
+          427,
+          247
+        ],
+        [
+          437,
+          266
+        ],
+        [
+          447,
+          292
+        ],
+        [
+          449,
+          305
+        ],
+        [
+          444,
+          316
+        ],
+        [
+          443,
+          326
+        ],
+        [
+          443,
+          340
+        ],
+        [
+          445,
+          351
+        ],
+        [
+          445,
+          363
+        ],
+        [
+          444,
+          374
+        ],
+        [
+          446,
+          378
+        ],
+        [
+          444,
+          389
+        ],
+        [
+          442,
+          400
+        ],
+        [
+          442,
+          412
+        ],
+        [
+          443,
+          422
+        ],
+        [
+          441,
+          430
+        ],
+        [
+          438,
+          432
+        ],
+        [
+          438,
+          438
+        ],
+        [
+          435,
+          450
+        ],
+        [
+          435,
+          457
+        ],
+        [
+          438,
+          463
+        ],
+        [
+          442,
+          472
+        ],
+        [
+          441,
+          480
+        ],
+        [
+          437,
+          492
+        ],
+        [
+          442,
+          503
+        ],
+        [
+          444,
+          517
+        ],
+        [
+          448,
+          543
+        ],
+        [
+          449,
+          567
+        ],
+        [
+          449,
+          609
+        ],
+        [
+          458,
+          612
+        ],
+        [
+          459,
+          620
+        ],
+        [
+          459,
+          657
+        ],
+        [
+          462,
+          662
+        ],
+        [
+          461,
+          672
+        ],
+        [
+          468,
+          683
+        ],
+        [
+          476,
+          700
+        ],
+        [
+          477,
+          720
+        ],
+        [
+          480,
+          741
+        ],
+        [
+          478,
+          747
+        ],
+        [
+          473,
+          750
+        ],
+        [
+          470,
+          748
+        ],
+        [
+          468,
+          761
+        ],
+        [
+          463,
+          769
+        ],
+        [
+          453,
+          780
+        ],
+        [
+          443,
+          781
+        ],
+        [
+          436,
+          780
+        ],
+        [
+          427,
+          783
+        ],
+        [
+          420,
+          780
+        ],
+        [
+          417,
+          775
+        ],
+        [
+          410,
+          777
+        ],
+        [
+          402,
+          771
+        ],
+        [
+          400,
+          767
+        ],
+        [
+          396,
+          766
+        ],
+        [
+          388,
+          762
+        ],
+        [
+          385,
+          754
+        ],
+        [
+          387,
+          744
+        ],
+        [
+          388,
+          731
+        ],
+        [
+          386,
+          720
+        ],
+        [
+          385,
+          701
+        ],
+        [
+          386,
+          686
+        ],
+        [
+          383,
+          681
+        ],
+        [
+          384,
+          676
+        ],
+        [
+          368,
+          648
+        ],
+        [
+          363,
+          642
+        ],
+        [
+          366,
+          636
+        ],
+        [
+          353,
+          612
+        ],
+        [
+          341,
+          587
+        ],
+        [
+          332,
+          564
+        ],
+        [
+          326,
+          543
+        ],
+        [
+          318,
+          523
+        ],
+        [
+          312,
+          507
+        ],
+        [
+          310,
+          493
+        ],
+        [
+          310,
+          472
+        ],
+        [
+          305,
+          455
+        ],
+        [
+          304,
+          443
+        ],
+        [
+          300,
+          437
+        ],
+        [
+          298,
+          420
+        ],
+        [
+          294,
+          400
+        ],
+        [
+          292,
+          386
+        ],
+        [
+          290,
+          380
+        ],
+        [
+          288,
+          370
+        ],
+        [
+          288,
+          361
+        ],
+        [
+          289,
+          350
+        ],
+        [
+          287,
+          341
+        ],
+        [
+          283,
+          332
+        ],
+        [
+          280,
+          322
+        ],
+        [
+          277,
+          312
+        ],
+        [
+          276,
+          300
+        ]
+      ],
+      "complete": {
+        "stage": "A",
+        "occluders": [
+          "band"
+        ],
+        "stage_silhouette": true,
+        "near": 200,
+        "trim": 3,
+        "gap_grow": 8,
+        "edge_trim": 1,
+        "keep_rim": true,
+        "painted_only": true
+      }
+    },
+    "leg_far": {
+      "sam": [],
+      "y": [
+        894,
+        1216
+      ],
+      "outline": [
+        [
+          482,
+          860
+        ],
+        [
+          479,
+          880
+        ],
+        [
+          471,
+          900
+        ],
+        [
+          464,
+          920
+        ],
+        [
+          465,
+          935
+        ],
+        [
+          460,
+          950
+        ],
+        [
+          460,
+          970
+        ],
+        [
+          462,
+          990
+        ],
+        [
+          457,
+          1002
+        ],
+        [
+          440,
+          1008
+        ],
+        [
+          438,
+          1035
+        ],
+        [
+          433,
+          1070
+        ],
+        [
+          430,
+          1095
+        ],
+        [
+          432,
+          1115
+        ],
+        [
+          441,
+          1125
+        ],
+        [
+          459,
+          1142
+        ],
+        [
+          479,
+          1155
+        ],
+        [
+          496,
+          1162
+        ],
+        [
+          506,
+          1172
+        ],
+        [
+          560,
+          1180
+        ],
+        [
+          560,
+          860
+        ]
+      ]
+    },
+    "collar": {
+      "sam": [],
+      "outline": [
+        [
+          332,
+          134
+        ],
+        [
+          340,
+          135
+        ],
+        [
+          350,
+          136
+        ],
+        [
+          360,
+          139
+        ],
+        [
+          380,
+          147
+        ],
+        [
+          400,
+          157
+        ],
+        [
+          420,
+          170
+        ],
+        [
+          440,
+          183
+        ],
+        [
+          459,
+          196
+        ],
+        [
+          466,
+          203
+        ],
+        [
+          471,
+          212
+        ],
+        [
+          459,
+          212
+        ],
+        [
+          455,
+          207
+        ],
+        [
+          440,
+          200
+        ],
+        [
+          420,
+          189
+        ],
+        [
+          400,
+          178
+        ],
+        [
+          380,
+          167
+        ],
+        [
+          360,
+          158
+        ],
+        [
+          345,
+          152
+        ],
+        [
+          331,
+          150
+        ]
+      ]
+    },
+    "head": {
+      "sam": [],
+      "outline": [
+        [
+          322,
+          0
+        ],
+        [
+          535,
+          0
+        ],
+        [
+          535,
+          196
+        ],
+        [
+          459,
+          196
+        ],
+        [
+          440,
+          183
+        ],
+        [
+          420,
+          170
+        ],
+        [
+          400,
+          157
+        ],
+        [
+          380,
+          147
+        ],
+        [
+          360,
+          139
+        ],
+        [
+          350,
+          136
+        ],
+        [
+          340,
+          135
+        ],
+        [
+          332,
+          134
+        ],
+        [
+          322,
+          134
+        ]
+      ]
+    },
+    "body": {
+      "sam": [],
+      "rest": true,
+      "complete": {
+        "stage": "U",
+        "occluders": [
+          "arm",
+          "band",
+          "keys",
+          "cable"
+        ],
+        "near": 260,
+        "trim": 6,
+        "gap_grow": 16,
+        "edge_trim": 1,
+        "check_removed": [
+          332,
+          654,
+          502,
+          786
+        ],
+        "keep_rim": true,
+        "stage_silhouette": true,
+        "painted_only": true
+      },
+      "rest_gap": 0
+    }
+  },
+  "parts": {
+    "pelvis": {
+      "group": "body",
+      "from": "waist",
+      "to": "hip",
+      "mode": "upright",
+      "pivot": "hip",
+      "y": [
+        510,
+        622
+      ],
+      "unclaimed": [
+        622,
+        741
+      ],
+      "caps": [
+        {
+          "joint": "hip",
+          "radius": 107,
+          "feather": 1.5
+        }
+      ],
+      "uses": [
+        {
+          "name": "pelvis",
+          "bone": "hip",
+          "z": 0
+        }
+      ]
+    },
+    "belt": {
+      "group": "body",
+      "from": "waist",
+      "to": "hip",
+      "mode": "upright",
+      "pivot": "hip",
+      "y": [
+        500,
+        580
+      ],
+      "uses": [
+        {
+          "name": "belt",
+          "bone": "hip",
+          "z": 4
+        }
+      ]
+    },
+    "torso": {
+      "group": "body",
+      "from": "waist",
+      "to": "neck",
+      "mode": "upright",
+      "pivot": "waist",
+      "y": [
+        0,
+        510
+      ],
+      "uses": [
+        {
+          "name": "torso",
+          "bone": "chest",
+          "z": 1
+        }
+      ]
+    },
+    "collar": {
+      "group": "collar",
+      "from": "waist",
+      "to": "neck",
+      "mode": "upright",
+      "pivot": "waist",
+      "uses": [
+        {
+          "name": "collar",
+          "bone": "chest",
+          "z": 6
+        }
+      ]
+    },
+    "head": {
+      "group": "head",
+      "from": "head",
+      "to": "head_top",
+      "mode": "upright",
+      "pivot": "head",
+      "uses": [
+        {
+          "name": "head",
+          "bone": "head",
+          "z": 5
+        }
+      ]
+    },
+    "leg_upper": {
+      "group": "body",
+      "from": "hip",
+      "to": "knee",
+      "mode": "bone",
+      "y": [
+        634,
+        894
+      ],
+      "front_line": {
+        "far": "leg_far"
+      },
+      "caps": [
+        {
+          "joint": "hip",
+          "radius": 109,
+          "feather": 6
+        }
+      ],
+      "uses": [
+        {
+          "name": "leg_back_upper",
+          "bone": "leg_back_upper",
+          "z": -5,
+          "tint": 0.8
+        },
+        {
+          "name": "leg_front_upper",
+          "bone": "leg_front_upper",
+          "z": 3
+        }
+      ]
+    },
+    "leg_lower": {
+      "group": "body",
+      "from": "knee",
+      "to": "ankle",
+      "mode": "bone",
+      "y": [
+        894,
+        1146
+      ],
+      "end_disc": "foot",
+      "caps": [
+        {
+          "joint": "ankle",
+          "radius": 34,
+          "feather": 1.5
+        }
+      ],
+      "uses": [
+        {
+          "name": "leg_back_lower",
+          "bone": "leg_back_lower",
+          "z": -5,
+          "tint": 0.8
+        },
+        {
+          "name": "leg_front_lower",
+          "bone": "leg_front_lower",
+          "z": 3
+        }
+      ]
+    },
+    "foot": {
+      "group": "body",
+      "from": "ankle",
+      "to": "toe",
+      "mode": "upright",
+      "pivot": "ankle",
+      "y": [
+        1124,
+        3000
+      ],
+      "caps": [
+        {
+          "joint": "ankle",
+          "radius": 61,
+          "feather": 6
+        }
+      ],
+      "uses": [
+        {
+          "name": "foot_back",
+          "bone": "foot_back",
+          "z": -5,
+          "tint": 0.8
+        },
+        {
+          "name": "foot_front",
+          "bone": "foot_front",
+          "z": 3
+        }
+      ]
+    },
+    "arm_upper": {
+      "group": "arm",
+      "from": "shoulder",
+      "to": "elbow",
+      "mode": "bone",
+      "y": [
+        0,
+        479
+      ],
+      "uses": [
+        {
+          "name": "arm_back_upper",
+          "bone": "arm_back_upper",
+          "z": -7,
+          "tint": 0.8
+        },
+        {
+          "name": "arm_front_upper",
+          "bone": "arm_front_upper",
+          "z": 8
+        }
+      ]
+    },
+    "arm_lower": {
+      "group": "arm",
+      "from": "elbow",
+      "to": "palm",
+      "mode": "bone",
+      "y": [
+        479,
+        654
+      ],
+      "uses": [
+        {
+          "name": "arm_back_lower",
+          "bone": "arm_back_lower",
+          "z": -7,
+          "tint": 0.8
+        },
+        {
+          "name": "arm_front_lower",
+          "bone": "arm_front_lower",
+          "z": 8
+        }
+      ]
+    },
+    "hand": {
+      "group": "arm",
+      "from": "palm",
+      "to": "fingertip",
+      "mode": "hand",
+      "pivot": "palm",
+      "y": [
+        654,
+        3000
+      ],
+      "uses": [
+        {
+          "name": "hand_back",
+          "bone": "hand_back",
+          "z": -6,
+          "tint": 0.8
+        },
+        {
+          "name": "hand_front",
+          "bone": "hand_front",
+          "z": 10
+        }
+      ]
+    },
+    "mast_pole": {
+      "group": "mast",
+      "from": "mast_root",
+      "to": "mast_end",
+      "mode": "upright",
+      "pivot": "mast_root",
+      "uses": [
+        {
+          "name": "mast_pole",
+          "bone": "mast",
+          "z": -4
+        }
+      ],
+      "y": [
+        293,
+        3000
+      ]
+    },
+    "mast_insulators": {
+      "group": "mast",
+      "from": "mast_root",
+      "to": "mast_end",
+      "mode": "upright",
+      "pivot": "mast_root",
+      "uses": [
+        {
+          "name": "mast_insulators",
+          "bone": "mast",
+          "z": -3
+        }
+      ],
+      "y": [
+        104,
+        293
+      ]
+    },
+    "mast_tip": {
+      "group": "mast",
+      "from": "mast_root",
+      "to": "mast_end",
+      "mode": "upright",
+      "pivot": "mast_root",
+      "uses": [
+        {
+          "name": "mast_tip",
+          "bone": "mast",
+          "z": -2
+        }
+      ],
+      "y": [
+        0,
+        104
+      ]
+    },
+    "keys": {
+      "group": "keys",
+      "from": "keys_root",
+      "to": "keys_end",
+      "mode": "upright",
+      "pivot": "keys_root",
+      "uses": [
+        {
+          "name": "keys",
+          "bone": "keys",
+          "z": 5
+        }
+      ]
+    },
+    "armband": {
+      "group": "band",
+      "from": "shoulder",
+      "to": "elbow",
+      "mode": "bone",
+      "uses": [
+        {
+          "name": "armband",
+          "bone": "arm_front_upper",
+          "z": 9
+        }
+      ]
+    },
+    "cable": {
+      "group": "cable",
+      "from": "cable_root",
+      "to": "cable_end",
+      "mode": "upright",
+      "pivot": "cable_root",
+      "uses": [
+        {
+          "name": "cable",
+          "bone": "cable",
+          "z": 2
+        }
+      ]
+    }
+  },
+  "glow": {},
+  "bones": [
+    {
+      "name": "hip",
+      "parent": "",
+      "from": "ground_hip"
+    },
+    {
+      "name": "chest",
+      "parent": "hip",
+      "at": "waist"
+    },
+    {
+      "name": "neck",
+      "parent": "chest",
+      "at": "neck"
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "at": "head"
+    },
+    {
+      "name": "arm_back_upper",
+      "parent": "chest",
+      "at": "shoulder",
+      "dx": -0.6,
+      "tip": "elbow"
+    },
+    {
+      "name": "arm_back_lower",
+      "parent": "arm_back_upper",
+      "tip": "palm"
+    },
+    {
+      "name": "hand_back",
+      "parent": "arm_back_lower",
+      "tip": "fingertip"
+    },
+    {
+      "name": "arm_front_upper",
+      "parent": "chest",
+      "at": "shoulder",
+      "dx": 0.0,
+      "tip": "elbow"
+    },
+    {
+      "name": "arm_front_lower",
+      "parent": "arm_front_upper",
+      "tip": "palm"
+    },
+    {
+      "name": "hand_front",
+      "parent": "arm_front_lower",
+      "tip": "fingertip"
+    },
+    {
+      "name": "leg_back_upper",
+      "parent": "hip",
+      "at": "hip",
+      "dx": -0.7,
+      "tip": "knee"
+    },
+    {
+      "name": "leg_back_lower",
+      "parent": "leg_back_upper",
+      "tip": "ankle"
+    },
+    {
+      "name": "foot_back",
+      "parent": "leg_back_lower"
+    },
+    {
+      "name": "leg_front_upper",
+      "parent": "hip",
+      "at": "hip",
+      "dx": 0.0,
+      "tip": "knee"
+    },
+    {
+      "name": "leg_front_lower",
+      "parent": "leg_front_upper",
+      "tip": "ankle"
+    },
+    {
+      "name": "foot_front",
+      "parent": "leg_front_lower"
+    },
+    {
+      "name": "mast",
+      "parent": "chest",
+      "at": "mast_root"
+    },
+    {
+      "name": "mast_top",
+      "parent": "mast",
+      "at": "mast_tip"
+    },
+    {
+      "name": "cable",
+      "parent": "mast",
+      "at": "cable_root"
+    },
+    {
+      "name": "keys",
+      "parent": "hip",
+      "at": "keys_root"
+    }
+  ],
+  "weapon_anchor": {
+    "bone": "chest",
+    "from": "waist",
+    "to": "shoulder",
+    "dx": 0.8,
+    "dy": 0.6,
+    "reach": 11.75
+  },
+  "stages": [
+    {
+      "name": "A",
+      "from": null,
+      "seed": 56601,
+      "mask": {
+        "polys": [
+          [
+            [
+              282,
+              318
+            ],
+            [
+              462,
+              318
+            ],
+            [
+              462,
+              462
+            ],
+            [
+              290,
+              462
+            ],
+            [
+              284,
+              400
+            ]
+          ]
+        ]
+      },
+      "prompt": "Remove the orange armband from the near upper arm. The sleeve underneath is the same plain slate blue-grey cloth as the sleeve above and below it, running through without a seam, with a few thin ink fold lines and one flat darker shadow along the back edge. Flat matte colour, hard-edged two-tone shading and bold black ink outlines exactly like the rest of the drawing. Everything else stays exactly unchanged."
+    },
+    {
+      "name": "P",
+      "from": null,
+      "seed": 56602,
+      "mask": {
+        "polys": [
+          [
+            [
+              325,
+              175
+            ],
+            [
+              302,
+              185
+            ],
+            [
+              283,
+              199
+            ],
+            [
+              264,
+              221
+            ],
+            [
+              271,
+              232
+            ],
+            [
+              265,
+              241
+            ],
+            [
+              254,
+              246
+            ],
+            [
+              266,
+              250
+            ],
+            [
+              267,
+              254
+            ],
+            [
+              251,
+              321
+            ],
+            [
+              260,
+              345
+            ],
+            [
+              265,
+              381
+            ],
+            [
+              289,
+              467
+            ],
+            [
+              292,
+              488
+            ],
+            [
+              289,
+              491
+            ],
+            [
+              289,
+              530
+            ],
+            [
+              307,
+              581
+            ],
+            [
+              330,
+              628
+            ],
+            [
+              330,
+              840
+            ],
+            [
+              520,
+              840
+            ],
+            [
+              530,
+              638
+            ],
+            [
+              500,
+              500
+            ],
+            [
+              470,
+              507
+            ],
+            [
+              465,
+              491
+            ],
+            [
+              463,
+              449
+            ],
+            [
+              471,
+              431
+            ],
+            [
+              471,
+              400
+            ],
+            [
+              475,
+              386
+            ],
+            [
+              475,
+              372
+            ],
+            [
+              469,
+              360
+            ],
+            [
+              476,
+              324
+            ],
+            [
+              476,
+              295
+            ],
+            [
+              469,
+              261
+            ],
+            [
+              459,
+              237
+            ],
+            [
+              445,
+              217
+            ],
+            [
+              405,
+              183
+            ],
+            [
+              368,
+              171
+            ]
+          ]
+        ]
+      },
+      "prompt": "Remove the man's near arm entirely: sleeve, orange armband, elbow patch, glove and hand are gone. No arm, no sleeve, no hand and no opening are drawn there. What was behind it is painted in: the side of the slate blue-grey tunic as plain closed cloth from the shoulder down to the belt, the khaki shoulder strap continuing down the side of the chest, the brown leather belt running straight around the waist, and the black trouser hip and thigh as one smooth plain surface. The side of the chest is one broad flat area of cloth with only two or three short folds at the armpit and above the belt. Flat matte colour, hard-edged two-tone shading and bold black ink outlines exactly like the rest of the drawing. Everything else stays exactly unchanged."
+    },
+    {
+      "name": "K",
+      "from": "P",
+      "seed": 56603,
+      "mask": {
+        "polys": [
+          [
+            [
+              436,
+              556
+            ],
+            [
+              504,
+              556
+            ],
+            [
+              516,
+              600
+            ],
+            [
+              512,
+              670
+            ],
+            [
+              430,
+              670
+            ],
+            [
+              426,
+              600
+            ]
+          ],
+          [
+            [
+              456,
+              506
+            ],
+            [
+              484,
+              506
+            ],
+            [
+              484,
+              560
+            ],
+            [
+              456,
+              560
+            ]
+          ]
+        ]
+      },
+      "prompt": "Remove the ring of keys and its metal hook. Behind it the brown leather belt, the short dark cloth loop on the belt and one smooth plain black trouser front continue, with nothing hanging on them. Flat matte colour, hard-edged two-tone shading and bold black ink outlines exactly like the rest of the drawing. Everything else stays exactly unchanged."
+    },
+    {
+      "name": "C",
+      "from": "K",
+      "seed": 56604,
+      "mask": {
+        "polys": [
+          [
+            [
+              310,
+              554
+            ],
+            [
+              293,
+              560
+            ],
+            [
+              280,
+              575
+            ],
+            [
+              252,
+              593
+            ],
+            [
+              233,
+              611
+            ],
+            [
+              216,
+              612
+            ],
+            [
+              216,
+              642
+            ],
+            [
+              206,
+              668
+            ],
+            [
+              204,
+              701
+            ],
+            [
+              216,
+              738
+            ],
+            [
+              216,
+              790
+            ],
+            [
+              272,
+              819
+            ],
+            [
+              279,
+              835
+            ],
+            [
+              289,
+              845
+            ],
+            [
+              303,
+              849
+            ],
+            [
+              319,
+              844
+            ],
+            [
+              330,
+              850
+            ],
+            [
+              346,
+              762
+            ],
+            [
+              345,
+              740
+            ],
+            [
+              355,
+              720
+            ],
+            [
+              355,
+              709
+            ],
+            [
+              343,
+              676
+            ],
+            [
+              340,
+              560
+            ],
+            [
+              334,
+              565
+            ],
+            [
+              322,
+              556
+            ]
+          ]
+        ]
+      },
+      "prompt": "Remove the coil of braided copper cable entirely, every loop and the hanging end. Behind it the dark steel pole continues straight down in one piece with its long highlight, the khaki strap ends on the pole, the back edge of the black trousers and the belt continue, and the rest is empty transparent background. Flat matte colour, hard-edged two-tone shading and bold black ink outlines exactly like the rest of the drawing. Everything else stays exactly unchanged."
+    },
+    {
+      "name": "T",
+      "from": "C",
+      "seed": 56605,
+      "mask": {
+        "polys": [
+          [
+            [
+              268,
+              285
+            ],
+            [
+              300,
+              222
+            ],
+            [
+              350,
+              206
+            ],
+            [
+              400,
+              218
+            ],
+            [
+              436,
+              262
+            ],
+            [
+              446,
+              330
+            ],
+            [
+              470,
+              370
+            ],
+            [
+              488,
+              440
+            ],
+            [
+              486,
+              494
+            ],
+            [
+              306,
+              496
+            ],
+            [
+              290,
+              450
+            ],
+            [
+              266,
+              350
+            ]
+          ]
+        ],
+        "guide": [
+          {
+            "poly": [
+              [
+                256,
+                326
+              ],
+              [
+                266,
+                348
+              ],
+              [
+                272,
+                370
+              ],
+              [
+                281,
+                390
+              ],
+              [
+                288,
+                402
+              ],
+              [
+                297,
+                420
+              ],
+              [
+                306,
+                440
+              ],
+              [
+                314,
+                464
+              ],
+              [
+                322,
+                498
+              ],
+              [
+                290,
+                498
+              ],
+              [
+                268,
+                400
+              ]
+            ],
+            "color": [
+              50,
+              61,
+              70
+            ]
+          },
+          {
+            "line": [
+              [
+                273,
+                318
+              ],
+              [
+                275,
+                328
+              ],
+              [
+                279,
+                338
+              ],
+              [
+                284,
+                348
+              ],
+              [
+                290,
+                358
+              ]
+            ],
+            "width": 2,
+            "color": [
+              36,
+              43,
+              49
+            ]
+          }
+        ]
+      },
+      "prompt": "The man has no near arm in this drawing. Repaint the side of his slate blue-grey tunic: a flat, straight-sided rib cage in one plain colour that goes straight down from the armpit into the belt. The khaki strap comes over the shoulder and stops at the front of the armpit; below that the cloth is plain and there is no strap across the ribs. Only three short thin fold lines just above the belt. A darker flat shade with one clean edge runs down along the back. There is no arm, no sleeve, no stump, no round shoulder shape and no diagonal crease on the chest. Flat matte colour, hard-edged two-tone shading and bold black ink outlines exactly like the rest of the drawing. Everything else stays exactly unchanged."
+    },
+    {
+      "name": "V",
+      "from": "T",
+      "seed": 56607,
+      "mask": {
+        "polys": [
+          [
+            [
+              430,
+              336
+            ],
+            [
+              466,
+              346
+            ],
+            [
+              456,
+              480
+            ],
+            [
+              430,
+              514
+            ],
+            [
+              400,
+              519
+            ],
+            [
+              380,
+              523
+            ],
+            [
+              362,
+              529
+            ],
+            [
+              330,
+              500
+            ],
+            [
+              312,
+              480
+            ],
+            [
+              316,
+              450
+            ],
+            [
+              336,
+              430
+            ],
+            [
+              380,
+              390
+            ]
+          ],
+          [
+            [
+              288,
+              476
+            ],
+            [
+              348,
+              476
+            ],
+            [
+              348,
+              512
+            ],
+            [
+              334,
+              526
+            ],
+            [
+              302,
+              528
+            ],
+            [
+              296,
+              506
+            ]
+          ]
+        ],
+        "guide": [
+          {
+            "poly": [
+              [
+                442,
+                364
+              ],
+              [
+                430,
+                480
+              ],
+              [
+                326,
+                484
+              ],
+              [
+                312,
+                480
+              ],
+              [
+                316,
+                450
+              ],
+              [
+                340,
+                428
+              ],
+              [
+                390,
+                394
+              ]
+            ],
+            "color": [
+              79,
+              93,
+              104
+            ]
+          },
+          {
+            "poly": [
+              [
+                286,
+                474
+              ],
+              [
+                322,
+                474
+              ],
+              [
+                332,
+                530
+              ],
+              [
+                296,
+                530
+              ]
+            ],
+            "color": [
+              52,
+              63,
+              72
+            ]
+          },
+          {
+            "poly": [
+              [
+                322,
+                474
+              ],
+              [
+                350,
+                474
+              ],
+              [
+                350,
+                514
+              ],
+              [
+                331,
+                528
+              ]
+            ],
+            "color": [
+              79,
+              93,
+              104
+            ]
+          },
+          {
+            "poly": [
+              [
+                432,
+                372
+              ],
+              [
+                446,
+                369
+              ],
+              [
+                452,
+                392
+              ],
+              [
+                454,
+                440
+              ],
+              [
+                456,
+                478
+              ],
+              [
+                428,
+                478
+              ]
+            ],
+            "color": [
+              79,
+              93,
+              104
+            ]
+          },
+          {
+            "line": [
+              [
+                457.5,
+                328
+              ],
+              [
+                455.5,
+                334
+              ],
+              [
+                453,
+                340
+              ],
+              [
+                450.5,
+                346
+              ],
+              [
+                447.5,
+                352
+              ],
+              [
+                443.5,
+                359
+              ],
+              [
+                437.5,
+                369
+              ],
+              [
+                429,
+                385
+              ],
+              [
+                419,
+                405
+              ],
+              [
+                407,
+                435
+              ],
+              [
+                396,
+                470
+              ],
+              [
+                388,
+                500
+              ],
+              [
+                384,
+                540
+              ]
+            ],
+            "width": 11,
+            "color": [
+              14,
+              13,
+              12
+            ]
+          },
+          {
+            "line": [
+              [
+                457.5,
+                328
+              ],
+              [
+                455.5,
+                334
+              ],
+              [
+                453,
+                340
+              ],
+              [
+                450.5,
+                346
+              ],
+              [
+                447.5,
+                352
+              ],
+              [
+                443.5,
+                359
+              ],
+              [
+                437.5,
+                369
+              ],
+              [
+                429,
+                385
+              ],
+              [
+                419,
+                405
+              ],
+              [
+                407,
+                435
+              ],
+              [
+                396,
+                470
+              ],
+              [
+                388,
+                500
+              ],
+              [
+                384,
+                540
+              ]
+            ],
+            "width": 8,
+            "color": [
+              107,
+              96,
+              80
+            ]
+          },
+          {
+            "line": [
+              [
+                458.5,
+                328.3
+              ],
+              [
+                456.5,
+                334.3
+              ],
+              [
+                454,
+                340.3
+              ],
+              [
+                451.5,
+                346.3
+              ],
+              [
+                448.5,
+                352.3
+              ],
+              [
+                444.5,
+                359.3
+              ],
+              [
+                438.5,
+                369.3
+              ],
+              [
+                430,
+                385.3
+              ],
+              [
+                420,
+                405.3
+              ],
+              [
+                408,
+                435.3
+              ],
+              [
+                397,
+                470.3
+              ],
+              [
+                389,
+                500.3
+              ],
+              [
+                385,
+                540.3
+              ]
+            ],
+            "width": 6,
+            "color": [
+              155,
+              141,
+              117
+            ]
+          },
+          {
+            "line": [
+              [
+                462,
+                366
+              ],
+              [
+                450,
+                376
+              ],
+              [
+                438,
+                382
+              ]
+            ],
+            "width": 1,
+            "color": [
+              34,
+              40,
+              46
+            ]
+          },
+          {
+            "line": [
+              [
+                456,
+                388
+              ],
+              [
+                446,
+                398
+              ],
+              [
+                430,
+                408
+              ]
+            ],
+            "width": 1,
+            "color": [
+              34,
+              40,
+              46
+            ]
+          }
+        ]
+      },
+      "prompt": "Redraw the roughly sketched khaki canvas strap on the side of the slate blue-grey tunic as part of the finished drawing: one flat strap that comes down the chest and runs down the ribs and goes in behind the top edge of the belt, even width, thin black ink line on both sides, flat khaki with a darker lower edge. The tunic cloth around it is plain with a few short thin fold lines at the front of the strap. Flat matte colour, hard-edged two-tone shading and bold black ink outlines exactly like the rest of the drawing. Everything else stays exactly unchanged."
+    },
+    {
+      "name": "U",
+      "from": "V",
+      "seed": 56616,
+      "mask": {
+        "polys": [
+          [
+            [
+              436,
+              520
+            ],
+            [
+              506,
+              520
+            ],
+            [
+              512,
+              606
+            ],
+            [
+              424,
+              612
+            ],
+            [
+              430,
+              540
+            ]
+          ]
+        ]
+      },
+      "prompt": "Repaint the front of the wide brown leather belt and the top of the black trousers under it: the belt runs level and unbroken with one thin ink line along its lower edge that joins the edge on both sides, and below it is plain matte black trouser cloth. No metal, no keys, no highlights, no sparkle. Flat matte colour, hard-edged two-tone shading and bold black ink outlines exactly like the rest of the drawing. Everything else stays exactly unchanged."
+    }
+  ],
+  "refine": {
+    "defringe": {
+      "width": 2
+    },
+    "speckle": 600,
+    "smooth_alpha": {
+      "parts": [
+        "pelvis",
+        "torso",
+        "head",
+        "leg_upper",
+        "leg_lower",
+        "foot",
+        "arm_upper",
+        "arm_lower",
+        "hand",
+        "mast_insulators",
+        "mast_tip",
+        "keys",
+        "armband",
+        "collar",
+        "belt"
+      ],
+      "sigma": 1.0
+    },
+    "fill_holes": {
+      "parts": [
+        "pelvis",
+        "torso",
+        "leg_upper",
+        "leg_lower",
+        "foot",
+        "arm_upper",
+        "arm_lower",
+        "hand",
+        "head"
+      ],
+      "max_area": 800
+    },
+    "underlap": [
+      {
+        "part": "head",
+        "under": "collar",
+        "poly": [
+          [
+            340,
+            132
+          ],
+          [
+            350,
+            133
+          ],
+          [
+            360,
+            136
+          ],
+          [
+            380,
+            144
+          ],
+          [
+            400,
+            154
+          ],
+          [
+            420,
+            167
+          ],
+          [
+            440,
+            180
+          ],
+          [
+            459,
+            193
+          ],
+          [
+            440,
+            200
+          ],
+          [
+            420,
+            189
+          ],
+          [
+            400,
+            178
+          ],
+          [
+            380,
+            167
+          ],
+          [
+            360,
+            158
+          ],
+          [
+            345,
+            152
+          ]
+        ],
+        "material_point": [
+          372,
+          142
+        ],
+        "inset": 0
+      },
+      {
+        "part": "mast_insulators",
+        "under": "torso",
+        "inset": 0,
+        "poly": [
+          [
+            262,
+            240
+          ],
+          [
+            274,
+            240
+          ],
+          [
+            262,
+            275
+          ],
+          [
+            258,
+            305
+          ],
+          [
+            246,
+            305
+          ],
+          [
+            252,
+            275
+          ]
+        ]
+      },
+      {
+        "part": "mast_pole",
+        "under": "torso",
+        "inset": 0,
+        "poly": [
+          [
+            245,
+            290
+          ],
+          [
+            258,
+            290
+          ],
+          [
+            256,
+            330
+          ],
+          [
+            268,
+            380
+          ],
+          [
+            290,
+            440
+          ],
+          [
+            300,
+            500
+          ],
+          [
+            286,
+            500
+          ],
+          [
+            262,
+            400
+          ],
+          [
+            246,
+            330
+          ]
+        ]
+      }
+    ],
+    "erase": [
+      {
+        "part": "arm_upper",
+        "poly": [
+          [
+            446,
+            371
+          ],
+          [
+            443,
+            386
+          ],
+          [
+            439,
+            402
+          ],
+          [
+            435,
+            417
+          ],
+          [
+            438,
+            433
+          ],
+          [
+            450,
+            433
+          ],
+          [
+            450,
+            371
+          ]
+        ]
+      },
+      {
+        "part": "belt",
+        "poly": [
+          [
+            308,
+            542
+          ],
+          [
+            342,
+            540
+          ],
+          [
+            358,
+            532
+          ],
+          [
+            372,
+            527
+          ],
+          [
+            385,
+            521
+          ],
+          [
+            402,
+            518
+          ],
+          [
+            430,
+            513
+          ],
+          [
+            490,
+            509
+          ],
+          [
+            528,
+            506
+          ],
+          [
+            566,
+            506
+          ],
+          [
+            566,
+            480
+          ],
+          [
+            308,
+            480
+          ]
+        ]
+      },
+      {
+        "part": "belt",
+        "poly": [
+          [
+            308,
+            574
+          ],
+          [
+            345,
+            571
+          ],
+          [
+            370,
+            564
+          ],
+          [
+            395,
+            558
+          ],
+          [
+            420,
+            553
+          ],
+          [
+            445,
+            551
+          ],
+          [
+            495,
+            551
+          ],
+          [
+            524,
+            552
+          ],
+          [
+            534,
+            558
+          ],
+          [
+            566,
+            559
+          ],
+          [
+            566,
+            600
+          ],
+          [
+            308,
+            600
+          ]
+        ]
+      }
+    ],
+    "inpaint": [
+      {
+        "part": "leg_upper",
+        "poly": [
+          [
+            300,
+            500
+          ],
+          [
+            566,
+            500
+          ],
+          [
+            566,
+            561
+          ],
+          [
+            534,
+            560
+          ],
+          [
+            524,
+            554
+          ],
+          [
+            495,
+            553
+          ],
+          [
+            445,
+            553
+          ],
+          [
+            420,
+            555
+          ],
+          [
+            395,
+            560
+          ],
+          [
+            370,
+            566
+          ],
+          [
+            345,
+            573
+          ],
+          [
+            308,
+            576
+          ]
+        ],
+        "flat": true
+      },
+      {
+        "part": "leg_upper",
+        "poly": [
+          [
+            374,
+            750
+          ],
+          [
+            460,
+            750
+          ],
+          [
+            460,
+            800
+          ],
+          [
+            400,
+            800
+          ],
+          [
+            374,
+            780
+          ]
+        ],
+        "flat": true
+      },
+      {
+        "part": "leg_upper",
+        "poly": [
+          [
+            450,
+            584
+          ],
+          [
+            462,
+            584
+          ],
+          [
+            462,
+            608
+          ],
+          [
+            450,
+            608
+          ]
+        ],
+        "flat": true
+      },
+      {
+        "part": "pelvis",
+        "poly": [
+          [
+            450,
+            584
+          ],
+          [
+            462,
+            584
+          ],
+          [
+            462,
+            608
+          ],
+          [
+            450,
+            608
+          ]
+        ],
+        "flat": true
+      },
+      {
+        "part": "leg_upper",
+        "poly": [
+          [
+            460,
+            634
+          ],
+          [
+            480,
+            634
+          ],
+          [
+            480,
+            654
+          ],
+          [
+            460,
+            654
+          ]
+        ],
+        "flat": true
+      },
+      {
+        "part": "pelvis",
+        "poly": [
+          [
+            460,
+            634
+          ],
+          [
+            480,
+            634
+          ],
+          [
+            480,
+            654
+          ],
+          [
+            460,
+            654
+          ]
+        ],
+        "flat": true
+      }
+    ]
+  },
+  "dialog_portrait": {
+    "box": [
+      241,
+      12,
+      524,
+      295
+    ],
+    "out": "art/portraits/thorn.png",
+    "size": 256
+  },
+  "springs": [
+    {
+      "bone": "cable",
+      "rest": 0.0,
+      "gain": 0.12,
+      "stiffness": 70,
+      "damping": 9,
+      "min": -0.12,
+      "max": 0.16
+    },
+    {
+      "bone": "keys",
+      "rest": 0.0,
+      "gain": 0.25,
+      "stiffness": 90,
+      "damping": 8,
+      "min": -0.35,
+      "max": 0.35
+    }
+  ],
+  "sway": [
+    {
+      "id": "cable_end",
+      "part": "cable",
+      "from": [
+        316,
+        728
+      ],
+      "to": [
+        303,
+        822
+      ],
+      "width": 12,
+      "gain": 0.3,
+      "stiffness": 60,
+      "damping": 7,
+      "min": -0.35,
+      "max": 0.4
+    }
+  ],
+  "preserve_source_alpha": true
+}

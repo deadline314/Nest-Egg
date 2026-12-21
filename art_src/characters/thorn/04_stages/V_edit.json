@@ -1,0 +1,19 @@
+{
+  "source": "T.png",
+  "source_sha256": "dbcce6e5ff88e6f1846e3304aaa043f2a6bff3739624210e8cfd4fe33b6ca0f4",
+  "mask": "V_mask.png",
+  "mask_sha256": "de1878ac6cb2aca2485edeb78ef85b23d17c4a34a98ddfbf85eb73e92c472d8c",
+  "guide": "V_guide.png",
+  "guide_sha256": "231b5527d3e2807c1d64bf94538ae141f446be7bb58aea38daadde992392b4de",
+  "box": [
+    288,
+    336,
+    467,
+    530
+  ],
+  "pixels": 20648,
+  "seed": 56607,
+  "raw_sha256": "4d0cc9565685b2ddd68a17ee38cd50c28ce4ec630ab86d2651d4202e9ceb4840",
+  "result_sha256": "7aa1f943b0a4123d71e9c71ca3c9c5d224e9b4105df420816659bf605e8b932c",
+  "prompt": "Redraw the roughly sketched khaki canvas strap on the side of the slate blue-grey tunic as part of the finished drawing: one flat strap that comes down the chest and runs down the ribs and goes in behind the top edge of the belt, even width, thin black ink line on both sides, flat khaki with a darker lower edge. The tunic cloth around it is plain with a few short thin fold lines at the front of the strap. Flat matte colour, hard-edged two-tone shading and bold black ink outlines exactly like the rest of the drawing. Everything else stays exactly unchanged."
+}

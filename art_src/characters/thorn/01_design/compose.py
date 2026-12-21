@@ -1,4 +1,4 @@
-"""Build base_rgba.png: design_s25613 with two repaired areas (sleeve stain, porcelain shine) taken from its edit design_s25614.
+"""Build adopted_rgba.png: design_s25613 with two repaired areas (sleeve stain, porcelain shine) taken from its edit design_s25614.
 
     D:/ComfyUI/.venv/Scripts/python.exe art_src/characters/thorn/01_design/compose.py
 
@@ -53,5 +53,5 @@ result = source.copy()
 result[mask, :3] = np.clip(np.round(patch[mask]), 0, 255).astype(np.uint8)
 result[mask, 3] = alpha[mask]
 assert (result[~mask] == source[~mask]).all()
-Image.fromarray(result).save(HERE.parent / "base_rgba.png")
-print(f"base_rgba.png: {int(mask.sum())} px repaired, the rest s25613")
+Image.fromarray(result).save(HERE / "adopted_rgba.png")
+print(f"adopted_rgba.png: {int(mask.sum())} px repaired, the rest s25613")

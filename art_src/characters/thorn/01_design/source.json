@@ -1,0 +1,14 @@
+{
+  "source": "art_src/characters/thorn/01_design/adopted_rgba.png",
+  "sha256": "ce4cfce3d8fc3c05bf0500dc9ed2d49374ff8bcb03ebc173e70dfe1ad352adc0",
+  "dimensions": [
+    832,
+    1216
+  ],
+  "provider": "Qwen Image 2.1（本機）",
+  "artifact": "design_s25613.png + design_s25614.png，compose.py",
+  "seed": null,
+  "model_job": null,
+  "description": "守衛長棘的定稿立繪（使用者 2026-12-21 同意）。s25613 為主，兩處修補取自 s25614。",
+  "portrait": "art/portraits/thorn.png"
+}

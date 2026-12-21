@@ -1,0 +1,17 @@
+{
+  "source": "P.png",
+  "source_sha256": "527ef2703aea5ced9f41b4b5d342abcaf284c234c682162b39616e01c085a933",
+  "mask": "K_mask.png",
+  "mask_sha256": "6f757a4df27d2d4b2280dfe4c0fdb7995dddd956cd039aff168c379bd1e18856",
+  "box": [
+    426,
+    506,
+    517,
+    671
+  ],
+  "pixels": 11137,
+  "seed": 56603,
+  "raw_sha256": "4d187421464c0ac96dc8bcfcd86ee4607d527242d34c7d382ab5cf6c90263d8e",
+  "result_sha256": "bccf9d35caf45a2d8b9ea45b1f48403b008574a16424aa26e8b7b12c7d070b06",
+  "prompt": "Remove the ring of keys and its metal hook. Behind it the brown leather belt, the short dark cloth loop on the belt and one smooth plain black trouser front continue, with nothing hanging on them. Flat matte colour, hard-edged two-tone shading and bold black ink outlines exactly like the rest of the drawing. Everything else stays exactly unchanged."
+}

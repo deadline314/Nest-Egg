@@ -13,6 +13,11 @@ Outputs (in --work):
 How a pixel gets its part: SAM masks give the group (hand, arm, holster, jacket, hair, boot, head, body); groups hidden by
 something in front of them are completed by Qwen (the gap only); limb groups are then cut at the joints (spec.cuts).
 
+groups.<name>.outline: [[x, y], ...] takes a hand-drawn polygon instead of a mask; with "warm": 22 only its copper / orange pixels,
+    and with "ink": 3 also the dark line drawn round them (within 3 px): left behind, it stays on the pole as wisps when the cable swings.
+groups.<name>.fill_small: 60 fills enclosed holes up to that many px in the group's mask.
+stages[].mask: a masked local edit of the source picture, see masked_stage(); preferred for hidden layers (nothing outside the mask changes).
+
 groups.<name>.points (NE-218): {"pos": [[x, y], ...], "neg": [[x, y], ...]} picks the group with SAM point prompts instead of (or on top of)
 its text prompts; groups.<name>.rest: true gives it every picture pixel no earlier group took. "sam" may then be an empty list.
 
@@ -272,6 +277,67 @@ def write_grey_composite(rgba: np.ndarray, destination: Path) -> None:
     background.convert("RGB").save(destination)
 
 
+def draw_guide(picture: np.ndarray, marks: list) -> np.ndarray:
+    """A rough sketch over the picture: {"poly": [[x, y], ...], "color": [r, g, b]} or {"line": [...], "width": w, "color": ...}, in order."""
+    sketch = picture.copy()
+    for mark in marks:
+        shape = np.zeros(picture.shape[:2], np.uint8)
+        points = np.array(mark.get("poly") or mark["line"], np.float32)
+        if "poly" in mark:
+            cv2.fillPoly(shape, [np.round(points * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
+        else:
+            cv2.polylines(shape, [np.round(points * 16).astype(np.int32)], False, 255, int(mark["width"]), cv2.LINE_AA, 4)
+        weight = shape[:, :, None] / 255.0
+        sketch[:, :, :3] = np.round(sketch[:, :, :3] * (1 - weight) + np.array(mark["color"]) * weight).astype(np.uint8)
+    return sketch
+
+
+def masked_stage(stage: dict, source: Path, target: Path, visible: dict, character: str, qwen) -> None:
+    """stages[].mask: {"groups": ["arm"], "grow": 10, "polys": [[[x, y], ...]], "keep": ["head"]} redraws only that area of the source
+    picture (a masked local edit); every pixel outside it stays byte-identical to the source. Let the mask reach well past the thing it
+    removes (grow 20 or more, or a plain polygon): a mask in the thing's own shape is filled with something of that shape. Writes <stage>.png, <stage>_mask.png and
+    <stage>_edit.json (what is needed to repeat it: source, mask and result hashes, seed, box, prompt).
+    "guide": [marks] sketches the change inside the mask first (draw_guide) and edits that: the model copies what it sees inside the mask,
+    so words alone do not move a strap or take a hard edge away."""
+    from comfy_api import paste_masked
+    cfg = stage["mask"]
+    with Image.open(source) as image:
+        original = np.array(image.convert("RGBA"))
+    area = np.zeros(original.shape[:2], bool)
+    for name in cfg.get("groups", []):
+        area |= visible[name]
+    area = dilate(area, cfg.get("grow", 24))
+    drawn = np.zeros(area.shape, np.uint8)
+    for poly in cfg.get("polys", []):
+        cv2.fillPoly(drawn, [np.array(poly, np.int32)], 1)
+    area |= drawn > 0
+    for name in cfg.get("keep", []):
+        area &= ~visible[name]
+    if not area.any():
+        raise ValueError(f"stage {stage['name']}: the mask is empty")
+    mask_path = target.with_name(f"{stage['name']}_mask.png")
+    Image.fromarray(area.astype(np.uint8) * 255).save(mask_path)
+    reference = source
+    if cfg.get("guide"):
+        reference = target.with_name(f"{stage['name']}_guide.png")
+        Image.fromarray(paste_masked(original, draw_guide(original, cfg["guide"]), area)).save(reference)
+    seed = stage.get("seed", 51)
+    made = Path(qwen("This is an RGBA image with transparency. " + stage["prompt"] + " The image has alpha channel and the background is transparent.",
+                     images=[str(reference)], seed=seed, prefix=f"{character}_stage_{stage['name']}", resolution=0, mask=str(mask_path))[0])
+    with Image.open(made) as image:
+        if image.mode != "RGBA" or image.size != (area.shape[1], area.shape[0]):
+            raise ValueError(f"stage {stage['name']} masked output {made}: expected RGBA {area.shape[::-1]}, got {image.mode} {image.size}")
+        edited = np.array(image)
+    Image.fromarray(paste_masked(original, edited, area)).save(target)
+    ys, xs = np.nonzero(area)
+    digest = lambda path: hashlib.sha256(Path(path).read_bytes()).hexdigest()  # noqa: E731
+    target.with_name(f"{stage['name']}_edit.json").write_text(json.dumps({
+        "source": source.name, "source_sha256": digest(source), "mask": mask_path.name, "mask_sha256": digest(mask_path),
+        **({"guide": reference.name, "guide_sha256": digest(reference)} if reference != source else {}),
+        "box": [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1], "pixels": int(area.sum()), "seed": seed,
+        "raw_sha256": digest(made), "result_sha256": digest(target), "prompt": stage["prompt"]}, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--spec", required=True)
@@ -321,6 +387,7 @@ def main() -> None:
     # ---- visible group masks (first group in spec order wins) -------------------------------------------------
     order = list(spec["groups"].keys())
     V: dict[str, np.ndarray] = {}
+    outlines: dict[str, np.ndarray] = {}
     taken = np.zeros((H, W), bool)
     for name in order:
         g = spec["groups"][name]
@@ -337,7 +404,18 @@ def main() -> None:
         if "outline" in g:
             reviewed = np.zeros((H, W), np.uint8)
             cv2.fillPoly(reviewed, [np.array(g["outline"], np.int32)], 1)
+            outlines[name] = reviewed > 0
             m = (reviewed > 0) & alpha
+            if "warm" in g:  # inside the outline only the pixels this much redder than blue (a copper cable in front of a grey pole)
+                warm = m & (rgb[:, :, 0].astype(int) - rgb[:, :, 2] > g["warm"])
+                copper = cv2.morphologyEx(warm.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))) > 0
+                near = dilate(copper, 1)
+                if g.get("ink"):
+                    near |= dilate(copper, g["ink"]) & (rgb[:, :, :3].max(axis=2) < 48)
+                m &= near
+        if "fill_small" in g:  # enclosed holes up to this many px belong to the thing itself (a mask that skipped a crease), not to what is behind it
+            lab_, n_ = ndimage.label(~m)
+            m = m | np.isin(lab_, 1 + np.nonzero(ndimage.sum_labels(~m, lab_, np.arange(1, n_ + 1)) <= g["fill_small"])[0])
         for p in g.get("minus", []):
             m &= ~M[p]
         if "y" in g:  # a group that SAM over-segments (a knee pad that swallows the whole shin) can be clipped to a pixel-row range
@@ -373,6 +451,12 @@ def main() -> None:
         if not sp_.exists() or (args.redo_stage and st["name"] in args.redo_stage.split(",")):
             src = prev_path if st.get("from") is None else sdir / f"{st['from']}.png"
             t0 = time.time()
+            if "mask" in st:
+                masked_stage(st, src, sp_, V, spec["id"], qwen)
+                with Image.open(sp_) as stage_image:
+                    stage_rgba[st["name"]] = np.array(stage_image)
+                print(f"stage {st['name']} (masked): {time.time() - t0:.0f}s")
+                continue
             made = qwen("This is an RGBA image with transparency. " + st["prompt"] + " The image has alpha channel and the background is transparent.",
                         images=[str(src)], seed=st.get("seed", 51), prefix=f"{spec['id']}_stage_{st['name']}", w=W, h=H,
                         resolution=st.get("resolution", 1024))[0]
@@ -409,11 +493,17 @@ def main() -> None:
             "source-alpha-v1", group_key, hashlib.sha256(rgba.tobytes()).hexdigest(),
             {name: hashlib.sha256(arr.tobytes()).hexdigest() for name, arr in sorted(stage_rgba.items())},
         ], sort_keys=True).encode("utf8")).hexdigest()
+    masked_stages = {st["name"] for st in spec.get("stages", []) if "mask" in st}
+    base_key = group_key
     complete: dict[str, np.ndarray] = {}  # group -> full-canvas RGBA
     for name in order:
         g = spec["groups"][name]
         done = gdir / f"{name}.png"
         key_file = gdir / f"{name}.key"
+        stage_name = g.get("complete", {}).get("stage")
+        # a masked stage is redrawn often while its mask is tuned: a group filled from it follows the picture, not only the spec
+        group_key = base_key if stage_name not in masked_stages else hashlib.sha256(
+            base_key.encode("utf8") + stage_rgba[stage_name].tobytes()).hexdigest()
         vis_rgba = masked_rgba(rgb, V[name], rgba[:, :, 3] if preserve_alpha else None)
         if "complete" not in g or args.no_complete or (only is not None and name not in only and done.exists()):
             if "complete" in g and not args.no_complete and done.exists() and (only is None or name not in only):
@@ -468,6 +558,10 @@ def main() -> None:
             core = V[name] & ~dilate(occ, c["trim"]) if c.get("trim") else V[name]
             gap = solid & dilate(occ, c.get("gap_grow", 14)) & ~others & ~core & dilate(core, c.get("near", 120))
             final = largest_blobs(cv2.morphologyEx((core | gap).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8)) > 0)
+            if c.get("painted_only"):  # closing the 7 px gaps also fills narrow notches of the outline, with the colour hidden under clear pixels
+                final &= alpha | (stage_rgba[c["stage"]][:, :, 3] > coverage_cutoff)
+                if name in outlines:  # and never past the reviewed outline of the group itself (the shirt beside a sleeve is not sleeve)
+                    final &= outlines[name]
             color = np.where(core[:, :, None], rgb, stage_rgba[c["stage"]][:, :, :3])
             coverage = np.where(core, rgba[:, :, 3], stage_rgba[c["stage"]][:, :, 3]) if preserve_alpha else None
             holes = ndimage.binary_fill_holes(final) & ~final  # enclosed gaps (a tool handle the SAM mask skipped): fill them from the stage picture

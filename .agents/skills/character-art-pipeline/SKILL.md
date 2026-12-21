@@ -76,7 +76,7 @@ texture_scale = 1 / tex_px_per_wp
 - 舊 RGB-only 編輯 job key 與此工作流版本分開；文生圖 key 不變。只重跑本次受影響編輯，不自動覆寫既有定稿。離線回歸：`python tools/comfyui/test_cache_options.py`；實際 Load→Join→Save 真節點測試另列，不冒充模型生成驗收。
 - 編輯 latent 由第一張參考圖決定，`w`／`h` 不決定編輯輸出。`resolution>0` 依約 resolution² 面積保持比例，再取 32 倍數；`resolution=0` 以原參考尺寸取 32 倍數。保存 requested 與 actual 尺寸，分件坐標依 actual 驗證。不可因此重採樣原定稿來配錯誤的 spec。
 - Load→Join→Save 的浮點與 uint8 回存可能讓部分 alpha 相差 1；這不是接縫通過容差，也不代表可修改原圖。要保存未編輯區的來源四通道，直接以原 RGBA／原尺寸硬遮罩合成並驗證輸出，不能用模型「保持不變」的提示詞或節點回存代替 byte-exact 檢查。
-- 目前 Qwen 2.1 編碼器沒有 mask、depth、edge 或 keypoint socket。通用 mask sampling／final composite 必須確認實際 graph 相容並實測；參考圖輪廓與官方 local edit 範例不代表硬幾何約束。沒有安裝相容 control checkpoint 時不得聲稱有 ControlNet 控制。參考 alpha 保留、生成 alpha、分件所有權、動態與人体品質仍逐關驗收。
+- 目前 Qwen 2.1 編碼器沒有 mask、depth、edge 或 keypoint socket；局部遮罩走取樣端（`comfy_api.qwen(mask=…)` 只在遮罩內取樣，`paste_masked` 再把遮罩外換回原圖），見第 4 節。通用 mask sampling／final composite 必須確認實際 graph 相容並實測；參考圖輪廓與官方 local edit 範例不代表硬幾何約束。沒有安裝相容 control checkpoint 時不得聲稱有 ControlNet 控制。參考 alpha 保留、生成 alpha、分件所有權、動態與人体品質仍逐關驗收。
 
 **保留來源半透明邊緣**：新角色可在 spec 明確設定 `preserve_source_alpha: true`。分群／切口仍是所有權遮罩，但可見像素保留原 RGBA，隱藏補全取實際階段圖／補全圖的 alpha，接點 feather 乘在既有 alpha 上；不把全部可見像素改成 255。缺省或 `false` 維持舊輸出，不自動重建已批准角色。此模式也保留來源中的微弱雜點，啟用前須審查黑／灰／白底、按既有清理規則處理明確雜點，不能把全圖 alpha 閾值化當作品質修復。來源模式的完成群組快取綁定目前來源與階段圖的 RGBA 雜湊，拒絕無鍵或舊二值快取；`--only` 仍明確保留未選群組的既有零件。離線回歸：`python tools/comfyui/test_source_alpha.py`。這不代替人體、所有權、接縫與實際場景驗收。
 
@@ -123,6 +123,15 @@ texture_scale = 1 / tex_px_per_wp
 - `<work>/overrides/*.png` 是最終遊戲尺寸的覆蓋圖，由 build_character 套用。部件名稱、RGBA 格式與新切出 PNG 尺寸都須吻合；不符時，在替換既有遊戲 PNG、骨架與外觀資料前停止，錯誤指向實際來源路徑。不得警告後略過、繼續交付混合版本。
 - 用獨立暫存目錄從相同來源重跑 refine → damage → cut，與候選交付逐件比對 PNG、character.json 和骨架資料；資料相等和影像檔案相等分開記錄。normal／Godot 匯入／Forward+ 外觀另驗，不把 CPU 可重現結果當成動畫或人體驗收。
 - 離線回歸：`python tools/comfyui/test_mask_delivery.py`；此檢查不載入模型、不使用 GPU。它驗證局部發布、相依重算、來源覆蓋與拒絕無效輸入時保留交付。全角色及全動作驗收仍交給 rig-animation。
+
+**被擋住的底層用原立繪的遮罩編輯補**：`stages[].mask` 只重畫定稿的一塊，遮罩外逐位元組不變，不用另生一張圖再去對。鍵值：`groups`（要拿掉的群組）、`grow`、`polys`、`keep`（不可碰的群組）、`guide`（草圖）。每次輸出 `<stage>_mask.png` 與 `<stage>_edit.json`（來源、遮罩、原始輸出、結果的雜湊，種子，範圍，提示詞）。棘（NE-566）試出來的規則：
+
+- 遮罩要比拿掉的東西大一圈（`grow` 24 以上，或直接畫簡單的多邊形）。貼著輪廓的遮罩會讓模型照那個形狀再畫一個出來。
+- 一次拿掉一樣東西，前一張的結果當下一張的來源；一次一張，放大看過才往下。
+- 光靠文字移不動帶子、也去不掉遮罩裡已有的邊：模型會照抄遮罩裡看到的東西。這時用 `guide` 先把要的形狀和顏色粗略畫上去再編輯；接頭對準原圖可見處的中心與寬度，草圖的端點放在遮罩外。
+- 遮罩的邊不要停在明暗交界上，會留下一條直邊。
+- 群組補全搭配 `painted_only: true`：原圖和階段圖都透明的地方不補，避免窄縫被填上透明像素底下的雜色。
+- 補全後看 `05_groups` 的成品，不是只看階段圖；再跑原位重組檢查。隱藏的帶子、線條若從前面部件的縫隙露出來而定稿沒有，就改走向。
 
 ## 5. 遊戲貼圖、法線與匯入
 

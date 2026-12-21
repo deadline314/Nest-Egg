@@ -1,0 +1,17 @@
+{
+  "source": "base_rgba.png",
+  "source_sha256": "ce4cfce3d8fc3c05bf0500dc9ed2d49374ff8bcb03ebc173e70dfe1ad352adc0",
+  "mask": "P_mask.png",
+  "mask_sha256": "dac6e7f4f5f4dcc9d60aca191473605de3964ef1d1b7b5e2eee77c25254a47fe",
+  "box": [
+    251,
+    171,
+    531,
+    841
+  ],
+  "pixels": 131092,
+  "seed": 56602,
+  "raw_sha256": "93c940c0f3517ead423eb01eedcad9a05152eaaf89c652290cceceac1fb4ef7b",
+  "result_sha256": "527ef2703aea5ced9f41b4b5d342abcaf284c234c682162b39616e01c085a933",
+  "prompt": "Remove the man's near arm entirely: sleeve, orange armband, elbow patch, glove and hand are gone. No arm, no sleeve, no hand and no opening are drawn there. What was behind it is painted in: the side of the slate blue-grey tunic as plain closed cloth from the shoulder down to the belt, the khaki shoulder strap continuing down the side of the chest, the brown leather belt running straight around the waist, and the black trouser hip and thigh as one smooth plain surface. The side of the chest is one broad flat area of cloth with only two or three short folds at the armpit and above the belt. Flat matte colour, hard-edged two-tone shading and bold black ink outlines exactly like the rest of the drawing. Everything else stays exactly unchanged."
+}

@@ -1,6 +1,6 @@
 # 守衛長棘（thorn）立繪來源
 
-目前候選：`../base_rgba.png` = `design_s25613.png`，加上兩處取自 `design_s25614.png` 的修補（`compose.py`）。等使用者看過才算定稿。
+定稿：`adopted_rgba.png` = `design_s25613.png`，加上兩處取自 `design_s25614.png` 的修補（`compose.py`）。使用者 2026-12-21 同意（「可以，往下做」）。`source.json` 記雜湊，建置時由它發布成 `../base_rgba.png`。
 
 重跑（Qwen Image 2.1，原生 RGBA，832×1216；同提示詞、同種子會沿用已完成的結果）：
 

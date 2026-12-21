@@ -1,0 +1,19 @@
+{
+  "source": "C.png",
+  "source_sha256": "a23421c7dfd45b65f542702b2a524495cf12dba3b9ea8d70659bd01b6f7324b9",
+  "mask": "T_mask.png",
+  "mask_sha256": "50b4448a4b119a94fcee72b17815636a19e9de1d3f8fc155b719a0a846ce19b6",
+  "guide": "T_guide.png",
+  "guide_sha256": "292eab2a5750339e1b98b46f66d0f91d3fadc5bfe2368fce6d82635ca35cd74d",
+  "box": [
+    266,
+    206,
+    489,
+    497
+  ],
+  "pixels": 50281,
+  "seed": 56605,
+  "raw_sha256": "036880deb20ec935460c0f5648531dcc3607af8af4793b74f9a2b2281df40e4a",
+  "result_sha256": "dbcce6e5ff88e6f1846e3304aaa043f2a6bff3739624210e8cfd4fe33b6ca0f4",
+  "prompt": "The man has no near arm in this drawing. Repaint the side of his slate blue-grey tunic: a flat, straight-sided rib cage in one plain colour that goes straight down from the armpit into the belt. The khaki strap comes over the shoulder and stops at the front of the armpit; below that the cloth is plain and there is no strap across the ribs. Only three short thin fold lines just above the belt. A darker flat shade with one clean edge runs down along the back. There is no arm, no sleeve, no stump, no round shoulder shape and no diagonal crease on the chest. Flat matte colour, hard-edged two-tone shading and bold black ink outlines exactly like the rest of the drawing. Everything else stays exactly unchanged."
+}

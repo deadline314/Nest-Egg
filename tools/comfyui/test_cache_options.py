@@ -70,6 +70,54 @@ class CacheOptionsTest(unittest.TestCase):
         self.assertEqual(graph["6"]["inputs"]["latent_image"], ["4", 2])
         self.assertEqual(graph["4"]["inputs"]["resolution"], 0)
 
+    def test_masked_edit_samples_the_reference_latent_inside_the_mask_only(self):
+        reference, mask, small = (self.out / name for name in ("reference.png", "mask.png", "small.png"))
+        Image.new("RGBA", (64, 32), "green").save(reference)
+        Image.new("L", (64, 32), 255).save(mask)
+        Image.new("L", (32, 32), 255).save(small)
+        with patch.object(comfy_api, "upload", side_effect=lambda p: Path(p).name):
+            comfy_api.qwen("remove", seed=8, prefix="edit", images=[reference], resolution=0)
+            comfy_api.qwen("remove", seed=8, prefix="edit", images=[reference], resolution=0, mask=mask)
+            self.assertEqual(len(self.graphs), 2)  # the mask is part of the job's identity
+            graph = self.graphs[-1]
+            self.assertEqual(graph["6"]["inputs"]["latent_image"], ["MS", 0])
+            self.assertEqual(graph["MS"]["inputs"], {"samples": ["ME", 0], "mask": ["M", 0]})
+            self.assertEqual(graph["ME"]["inputs"]["pixels"], ["A0", 0])
+            for bad in ({"mask": small, "resolution": 0}, {"mask": mask, "resolution": 1024}):
+                with self.assertRaises(ValueError):
+                    comfy_api.qwen("remove", seed=8, images=[reference], **bad)
+
+    def test_paste_keeps_every_byte_outside_the_mask(self):
+        import numpy as np
+        original = np.arange(4 * 4 * 4, dtype=np.uint8).reshape(4, 4, 4)
+        edited, mask = 255 - original, np.zeros((4, 4), bool)
+        mask[1, 2] = True
+        result = comfy_api.paste_masked(original, edited, mask)
+        self.assertTrue((result[~mask] == original[~mask]).all() and (result[1, 2] == edited[1, 2]).all())
+
+    def test_masked_stage_edits_the_sketch_but_pastes_onto_the_source(self):
+        import numpy as np
+        from make_parts import masked_stage
+        source, target = self.out / "source.png", self.out / "V.png"
+        Image.new("RGBA", (64, 32), (10, 20, 30, 255)).save(source)
+        seen = {}
+
+        def fake(_prompt, images, **options):
+            seen.update(options, reference=np.array(Image.open(images[0])))
+            Image.new("RGBA", (64, 32), (200, 0, 0, 255)).save(self.out / "raw.png")
+            return [str(self.out / "raw.png")]
+
+        square = [[8, 8], [23, 8], [23, 23], [8, 23]]
+        stage = {"name": "V", "prompt": "strap", "seed": 3, "mask": {"polys": [square], "guide": [{"poly": [[0, 0], [63, 0], [63, 31], [0, 31]], "color": [0, 99, 0]}]}}
+        masked_stage(stage, source, target, {}, "who", fake)
+        result = np.array(Image.open(target))
+        self.assertEqual(seen["reference"][12, 12].tolist(), [0, 99, 0, 255])  # sketched inside the mask
+        self.assertEqual(seen["reference"][2, 2].tolist(), [10, 20, 30, 255])  # not outside it
+        self.assertEqual(result[12, 12].tolist(), [200, 0, 0, 255])
+        self.assertEqual(int((result[:, :, 0] == 200).sum()), 16 * 16)
+        record = json.loads((self.out / "V_edit.json").read_text(encoding="utf8"))
+        self.assertEqual((record["box"], record["guide"], record["seed"]), ([8, 8, 24, 24], "V_guide.png", 3))
+
     def test_all_reference_slots_restore_load_image_alpha(self):
         references = [self.out / "rgba.png", self.out / "rgb.png"]
         Image.new("RGBA", (32, 64), (90, 100, 120, 64)).save(references[0])

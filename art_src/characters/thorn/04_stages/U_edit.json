@@ -1,0 +1,17 @@
+{
+  "source": "V.png",
+  "source_sha256": "7aa1f943b0a4123d71e9c71ca3c9c5d224e9b4105df420816659bf605e8b932c",
+  "mask": "U_mask.png",
+  "mask_sha256": "29ffb210fa477826dcbe0dc51bf4143ad85f53cd0048a8a3efbae2156642cee5",
+  "box": [
+    424,
+    520,
+    513,
+    613
+  ],
+  "pixels": 7352,
+  "seed": 56616,
+  "raw_sha256": "5dfc1c1768b617f3979bdef3d791dd4eb9b1edd952cbb0d51078d2881c3d09df",
+  "result_sha256": "5a3b22071b44436a7cb49423bab80840785143dc6be388d93bbe432a5d40627f",
+  "prompt": "Repaint the front of the wide brown leather belt and the top of the black trousers under it: the belt runs level and unbroken with one thin ink line along its lower edge that joins the edge on both sides, and below it is plain matte black trouser cloth. No metal, no keys, no highlights, no sparkle. Flat matte colour, hard-edged two-tone shading and bold black ink outlines exactly like the rest of the drawing. Everything else stays exactly unchanged."
+}

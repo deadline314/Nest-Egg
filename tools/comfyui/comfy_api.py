@@ -119,18 +119,20 @@ def run(graph, name, retries=None):
     raise ComfyFailure(comfy_guard.record_failure(name, reasons))
 
 
-def _job_key(prompt, w, h, steps, seed, resolution, images):
+def _job_key(prompt, w, h, steps, seed, resolution, images, mask=None):
     """Everything that decides the picture (same key = same image), so a finished job is never generated twice."""
     refs = [hashlib.sha1(Path(p).read_bytes()).hexdigest() for p in images]
     inputs = [QWEN_UNET, prompt, w, h, steps, seed, resolution, refs]
     if refs:
         inputs.append("reference-rgba-v1")  # RGB-only edit jobs cannot satisfy the restored alpha contract.
+    if mask is not None:
+        inputs += ["latent-mask-v1", hashlib.sha1(Path(mask).read_bytes()).hexdigest()]
     blob = json.dumps(inputs, ensure_ascii=False)
     return hashlib.sha1(blob.encode("utf-8")).hexdigest()
 
 
 def qwen(prompt, w=1024, h=1024, steps=25, seed=None, prefix="qwen", images=(), resolution=1024, retries=4, reuse=True,
-         cache_device="cpu", cache_dtype="default"):
+         cache_device="cpu", cache_dtype="default", mask=None):
     """Text-to-image, or edit mode when reference images (local paths) are given.
 
     Intel Arc occasionally returns an all-black (NaN) image; it is detected and regenerated with seed+1.
@@ -139,13 +141,23 @@ def qwen(prompt, w=1024, h=1024, steps=25, seed=None, prefix="qwen", images=(), 
     cache_device="off" recomputes the reference prefix instead of retaining its
     KV cache in RAM. It trades sampling speed for memory; it does not unload
     model weights. The defaults preserve existing generation and cache keys.
+    mask (local path, white = redraw) makes it a masked local edit of the first reference: sampling starts from that picture's own latent and
+    only the white area is redrawn. Needs resolution=0 and a reference whose sides are multiples of 32, so that mask, latent and picture line
+    up. The decoder still touches every pixel a little: paste the white area back onto the original yourself (paste_masked).
     """
+    if mask is not None:
+        from PIL import Image
+        if not images or resolution != 0:
+            raise ValueError("a masked edit needs a reference image and resolution=0")
+        with Image.open(images[0]) as reference, Image.open(mask) as area:
+            if reference.size != area.size or any(side % 32 for side in reference.size):
+                raise ValueError(f"mask {mask} {area.size} and reference {images[0]} {reference.size} need the same size, in multiples of 32")
     if cache_device not in ("auto", "gpu", "cpu", "off"):
         raise ValueError(f"Unsupported Qwen cache device: {cache_device!r}")
     if cache_dtype not in ("default", "int8", "int4"):
         raise ValueError(f"Unsupported Qwen cache dtype: {cache_dtype!r}")
     from PIL import Image
-    key = _job_key(prompt, w, h, steps, seed, resolution, images) if seed is not None else None
+    key = _job_key(prompt, w, h, steps, seed, resolution, images, mask) if seed is not None else None
     if key and (cache_device, cache_dtype) != ("cpu", "default"):
         key = hashlib.sha1(json.dumps([key, cache_device, cache_dtype]).encode("utf-8")).hexdigest()
     meta = OUT / f"{prefix}.job.json"
@@ -156,6 +168,7 @@ def qwen(prompt, w=1024, h=1024, steps=25, seed=None, prefix="qwen", images=(), 
             return cached
     comfy_guard.ensure_server()  # reference images are uploaded before the first job is queued
     names = [upload(p) for p in images]
+    mask_name = upload(mask) if mask is not None else None
     paths = []
     for attempt in range(retries):
         s = (seed if seed is not None else random.randint(0, 2**31)) + attempt
@@ -182,6 +195,11 @@ def qwen(prompt, w=1024, h=1024, steps=25, seed=None, prefix="qwen", images=(), 
             # Edit mode: sample on the latent sized like the first reference image.
             g["6"]["inputs"]["latent_image"] = ["4", 2]
             del g["5"]
+        if mask_name:
+            g["M"] = {"class_type": "LoadImageMask", "inputs": {"image": mask_name, "channel": "red"}}
+            g["ME"] = {"class_type": "VAEEncode", "inputs": {"pixels": ["A0", 0], "vae": ["3", 0]}}
+            g["MS"] = {"class_type": "SetLatentNoiseMask", "inputs": {"samples": ["ME", 0], "mask": ["M", 0]}}
+            g["6"]["inputs"]["latent_image"] = ["MS", 0]
         paths = run(g, prefix)
         if Image.open(paths[0]).getextrema()[0] != (0, 0):
             if key:
@@ -189,3 +207,12 @@ def qwen(prompt, w=1024, h=1024, steps=25, seed=None, prefix="qwen", images=(), 
             return paths
         print(f"  black output, retry {attempt + 1}", flush=True)
     return paths
+
+
+def paste_masked(original, edited, mask):
+    """The masked edit as RGBA: `edited` inside the mask, `original` byte for byte outside it (all four channels). Arrays of one size."""
+    if original.shape != edited.shape or original.shape[:2] != mask.shape or original.shape[2] != 4:
+        raise ValueError(f"masked edit sizes differ: {original.shape}, {edited.shape}, {mask.shape}")
+    result = original.copy()
+    result[mask] = edited[mask]
+    return result

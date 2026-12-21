@@ -1,0 +1,17 @@
+{
+  "source": "base_rgba.png",
+  "source_sha256": "ce4cfce3d8fc3c05bf0500dc9ed2d49374ff8bcb03ebc173e70dfe1ad352adc0",
+  "mask": "A_mask.png",
+  "mask_sha256": "5948d1d84de5c4f9758951b5a9331282b8a48eb1c0832da6ea863a95626e463b",
+  "box": [
+    282,
+    318,
+    463,
+    463
+  ],
+  "pixels": 25849,
+  "seed": 56601,
+  "raw_sha256": "bc6478635960c428c59df5ae902ac5b4b57060d6029f20eb8215e7e300aaec6a",
+  "result_sha256": "66a561df873a52dd0f3d4a4171c75f1bf434bacc02cd28b8a780fad8839191c6",
+  "prompt": "Remove the orange armband from the near upper arm. The sleeve underneath is the same plain slate blue-grey cloth as the sleeve above and below it, running through without a seam, with a few thin ink fold lines and one flat darker shadow along the back edge. Flat matte colour, hard-edged two-tone shading and bold black ink outlines exactly like the rest of the drawing. Everything else stays exactly unchanged."
+}

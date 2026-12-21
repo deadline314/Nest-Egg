@@ -1,0 +1,17 @@
+{
+  "source": "K.png",
+  "source_sha256": "bccf9d35caf45a2d8b9ea45b1f48403b008574a16424aa26e8b7b12c7d070b06",
+  "mask": "C_mask.png",
+  "mask_sha256": "9c2d6ebf54ed791f1938fac910cfd4da60b49b60d00c6f140fd72ba019cddc46",
+  "box": [
+    204,
+    554,
+    356,
+    851
+  ],
+  "pixels": 32518,
+  "seed": 56604,
+  "raw_sha256": "54639136802fbf64eb7973a005d4786366520cbac762d516f6359cd985422a52",
+  "result_sha256": "a23421c7dfd45b65f542702b2a524495cf12dba3b9ea8d70659bd01b6f7324b9",
+  "prompt": "Remove the coil of braided copper cable entirely, every loop and the hanging end. Behind it the dark steel pole continues straight down in one piece with its long highlight, the khaki strap ends on the pole, the back edge of the black trousers and the belt continue, and the rest is empty transparent background. Flat matte colour, hard-edged two-tone shading and bold black ink outlines exactly like the rest of the drawing. Everything else stays exactly unchanged."
+}
