@@ -1378,6 +1378,32 @@ NPCS = {
 }
 
 
+def _bystander_lines(w, n):
+    """排隊、等人的路人（NE-568）：手上的東西、起始拍子、站位微調；沒有這些欄位的人不多寫任何一行。"""
+    lines = ['bystander = true'] if n.get('bystander') else []
+    if n.get('hand_rests'):
+        script = w.ext('res://data/scripts/npc_hand_rest.gd', 'Script')
+        rests = []
+        for rest in n['hand_rests']:
+            body = [f'script = ExtResource("{script}")', f'hand = &"{rest["hand"]}"', 'at = Vector2(%g, %g)' % tuple(rest['at'])]
+            if rest.get('angle'):
+                body.append(f'angle = {rest["angle"]:.6g}')
+            if 'contact' in rest:
+                body.append('contact = Vector2(%g, %g)' % tuple(rest['contact']))
+            if 'texture' in rest:
+                texture = w.ext(rest['texture'], 'Texture2D')
+                body += [f'texture = ExtResource("{texture}")', 'grip = Vector2(%g, %g)' % tuple(rest['grip']),
+                         f'texture_scale = {rest["texture_scale"]:g}']
+            if 'region' in rest:
+                body.append('region = Rect2(%g, %g, %g, %g)' % tuple(rest['region']))
+            rests.append(w.sub(body))
+        lines.append(f'hand_rests = Array[ExtResource("{script}")]([' + ', '.join(f'SubResource("{x}")' for x in rests) + '])')
+    for field in ('start_phase', 'offset_x'):
+        if n.get(field):
+            lines.append(f'{field} = {n[field]:g}')
+    return lines
+
+
 def write_npc_files():
     os.makedirs(NPC_DIR, exist_ok=True)
     for ident, n in NPCS.items():
@@ -1434,6 +1460,7 @@ def write_npc_files():
         lines.append(f'talks = Array[ExtResource("{talk_script}")]([' + ', '.join(f'SubResource("{x}")' for x in subs) + '])')
         if reaction_subs:
             lines.append(f'reactions = Array[ExtResource("{reaction_script}")]([' + ', '.join(f'SubResource("{x}")' for x in reaction_subs) + '])')
+        lines += _bystander_lines(w, n)
         with open(os.path.join(NPC_DIR, f'{ident}.tres'), 'w', encoding='utf-8', newline='\n') as f:
             f.write(w.render(lines))
 

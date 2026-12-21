@@ -1,11 +1,16 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=11 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
 [ext_resource type="Resource" path="res://data/npcs/ch6_plaza_intercom.tres" id="3_ch6_plaza_intercom"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="4_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/alley_calm.tres" id="5_alley_calm"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch6_harbor_plaza.tres" id="6_ch6_harbor_plaza"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_queue_worker.tres" id="4_ch6_queue_worker"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_queue_hawker.tres" id="5_ch6_queue_hawker"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_queue_nurse.tres" id="6_ch6_queue_nurse"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_queue_umbrella.tres" id="7_ch6_queue_umbrella"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_queue_last.tres" id="8_ch6_queue_last"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="9_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/alley_calm.tres" id="10_alley_calm"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch6_harbor_plaza.tres" id="11_ch6_harbor_plaza"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_portal_data")
@@ -47,10 +52,10 @@ height = 63
 style = "hidden"
 
 [sub_resource type="Resource" id="Resource_3"]
-script = ExtResource("4_lighting_zone")
+script = ExtResource("9_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("5_alley_calm")
+profile = ExtResource("10_alley_calm")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -63,14 +68,19 @@ legend = Dictionary[String, Resource]({
 "ⅰ": SubResource("Resource_0"),
 "ⅱ": SubResource("Resource_1"),
 "⌂": SubResource("Resource_2"),
-"Ⓢ": ExtResource("3_ch6_plaza_intercom")
+"Ⓢ": ExtResource("3_ch6_plaza_intercom"),
+"㈠": ExtResource("4_ch6_queue_worker"),
+"㈡": ExtResource("5_ch6_queue_hawker"),
+"㈢": ExtResource("6_ch6_queue_nurse"),
+"㈣": ExtResource("7_ch6_queue_umbrella"),
+"㈤": ExtResource("8_ch6_queue_last")
 })
 hints = PackedStringArray()
 chapter = &"ch6_unmooring"
 persistent_world = true
 show_chapter_card = true
-environment = ExtResource("6_ch6_harbor_plaza")
+environment = ExtResource("11_ch6_harbor_plaza")
 layout_path = "res://data/levels/ch6_harbor_plaza_map.json"
-lighting_zones = Array[ExtResource("4_lighting_zone")]([SubResource("Resource_3")])
+lighting_zones = Array[ExtResource("9_lighting_zone")]([SubResource("Resource_3")])
 story_triggers = PackedStringArray()
 death_credit_cap = 250

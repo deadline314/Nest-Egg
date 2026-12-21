@@ -79,9 +79,10 @@ func _ready() -> void:
 		return
 	for problem in data.validate():
 		push_error("[NpcActor] 格 %s：%s" % [cell, problem])
-	if data.talks.is_empty():
+	if data.talks.is_empty() and not data.bystander:
 		queue_free()
 		return
+	position.x += data.offset_x
 	collision_layer = 0
 	collision_mask = Layers.PLAYER
 	monitorable = false
@@ -105,9 +106,10 @@ func _ready() -> void:
 	_prompt.interaction_owner = self
 	add_child(_prompt)
 	PromptLayout.add_obstacle(self, prompt_obstacle_rect)
-	var light := LightKit.create_point_light(Palette.NEON_YELLOW if data.kind == NpcData.Kind.PERSON else Palette.CYAN, 56.0, 0.35, false)
-	light.position = Vector2(0, -24)
-	add_child(light)
+	if not data.bystander:  # 補光是「這個人可以找」的記號；路人只吃場景的光
+		var light := LightKit.create_point_light(Palette.NEON_YELLOW if data.kind == NpcData.Kind.PERSON else Palette.CYAN, 56.0, 0.35, false)
+		light.position = Vector2(0, -24)
+		add_child(light)
 	add_to_group(WorldState.GROUP)
 	add_to_group(GROUP)
 	Story.framing.register_target(self)
@@ -218,9 +220,42 @@ func _build_visual() -> void:
 	_actor.set_pose(data.current_pose(GameState.has_flag))
 	_actor.set_loop(data.loop, data.loop_scale)
 	_actor.face(data.facing)
+	_rest_hands()
+	_actor.warm_up(data.start_phase)
 	if data.kind == NpcData.Kind.PERSON and not rig_id.is_empty():
 		awareness = NpcAwareness.new(_actor, data)
 		EventBus.world_noise.connect(_on_world_noise)
+
+
+## 把手放到資料指定的位置，手上的東西掛在同一點、畫在手的正後面（NpcHandRest）。
+func _rest_hands() -> void:
+	if data.hand_rests.is_empty() or _actor.rig == null:
+		return
+	_actor.set_idle_actions(false, true)  # 手有事的人不做撥頭髮、揉脖子這類小動作
+	for rest in data.hand_rests:
+		if not _actor.set_hand_target(rest.reach_step()):
+			push_error("[NpcActor] %s 格 %s 的 %s 手放不到 %s，改用原本的站姿。" % [data.id, cell, rest.hand, rest.at])
+			continue
+		if rest.texture == null:
+			continue
+		var held := Sprite2D.new()
+		held.name = "Held_%s" % rest.hand
+		held.texture = rest.texture
+		held.region_enabled = rest.region.has_area()
+		held.region_rect = rest.region
+		held.centered = false
+		held.offset = -rest.grip
+		held.scale = Vector2.ONE * rest.texture_scale
+		held.position = rest.at
+		held.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		held.z_index = _actor.rig.hand_draw_z(rest.hand) - 1
+		_actor.add_child(held)
+		_actor.rig.bind_attachment(held)
+
+
+## 路人現在沒有話可說：不顯示提示與泡泡，也不轉身。
+func is_silent() -> bool:
+	return data.bystander and current_talk_index() < 0
 
 
 func _physics_process(delta: float) -> void:
@@ -228,7 +263,7 @@ func _physics_process(delta: float) -> void:
 	_cooldown = maxf(0.0, _cooldown - delta)
 	_refresh_combat_prompt()
 	if _actor != null and data.kind == NpcData.Kind.PERSON:
-		_actor.set_listening(_player_in_range and not _talking and (awareness == null or not awareness.is_cowering()))
+		_actor.set_listening(_player_in_range and not _talking and not is_silent() and (awareness == null or not awareness.is_cowering()))
 	if awareness != null:
 		var player := get_tree().get_first_node_in_group(&"player") as Node2D
 		if awareness.step(delta, global_position, player.global_position if player != null else Vector2.INF, _talking):
@@ -239,12 +274,14 @@ func _physics_process(delta: float) -> void:
 			_actor.set_loop(data.loop if working else &"", data.loop_scale)
 			if working and _actor.facing != data.facing:
 				_actor.face(data.facing)
-		if look != 0 and not _talking:
+		if data.bystander:
+			pass  # 排隊的人聽到聲響只縮一下，不離開自己的方向
+		elif look != 0 and not _talking:
 			_actor.face(look)
 		elif _looking and not _player_in_range:
 			_actor.face(data.facing)  # 看完聲音來源，轉回原本的方向
 		_looking = look != 0
-	if _player_in_range and (awareness == null or awareness.look_direction() == 0 or _talking):
+	if _player_in_range and not is_silent() and (awareness == null or awareness.look_direction() == 0 or _talking):
 		_face_player()
 	if _player_in_range:
 		if _cooldown <= 0.0 and not _talking and not get_tree().paused and Input.is_action_just_pressed(&"interact") \
@@ -289,7 +326,7 @@ func preview_available() -> bool:
 
 
 func _prompt_available() -> bool:
-	return _present and _player_in_range and not _talking and is_instance_valid(_prompt_player) and not _prompt_player.is_dead() \
+	return _present and _player_in_range and not _talking and not is_silent() and is_instance_valid(_prompt_player) and not _prompt_player.is_dead() \
 			and _prompt_player.state != Player.State.MOUNTED and not _prompt_player.is_on_phone()
 
 
@@ -477,7 +514,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if Pickup.resolve_player(body) != null:
 		_prompt_player = Pickup.resolve_player(body)
 		_player_in_range = true
-		if data.kind != NpcData.Kind.OBJECT:
+		if data.kind != NpcData.Kind.OBJECT and not data.bystander:
 			Music.set_safe(self, true)  # 場景人物旁是安全區，背景音樂放輕
 
 
@@ -488,7 +525,7 @@ func _on_body_exited(body: Node2D) -> void:
 
 
 func _shows_first_talk_cue() -> bool:
-	return data.kind == NpcData.Kind.PERSON and talk_count == 0 and not _talking
+	return data.kind == NpcData.Kind.PERSON and talk_count == 0 and not _talking and not is_silent()
 
 
 func _refresh_talk_cue() -> void:

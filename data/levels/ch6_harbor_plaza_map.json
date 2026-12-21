@@ -20,7 +20,7 @@
       "#.................................................",
       "#.................................................",
       "#.................................................",
-      "#...ⅰ...P..⌂..................Ⓢ...................",
+      "#...ⅰ...P..⌂........㈠㈡.㈢㈣㈤....Ⓢ...................",
       "##################################################",
       "##################################################",
       "##################################################",
@@ -55,11 +55,12 @@
   ],
   "props": [
     {"id": "mezzanine__grating_stairs", "x": 2, "dx": 11.2, "flip": true, "ground": true},
-    {"id": "harbor_plaza__hot_drink_kiosk", "x": 14, "ground": true},
-    {"id": "harbor_plaza__plaza_benches", "x": 23, "ground": true},
+    {"id": "harbor_plaza__queue_barriers", "x": 15, "dx": 9, "ground": true},
+    {"id": "harbor_plaza__apply_kiosk", "x": 18, "ground": true},
+    {"id": "anchor_phone_booth__flicker_lamp_post", "x": 26, "dx": 9.5, "ground": true},
     {"id": "harbor_plaza__loudspeaker_pole", "x": 30, "dx": -3.45, "ground": true},
-    {"id": "harbor_plaza__queue_barriers", "x": 41, "ground": true},
-    {"id": "anchor_phone_booth__flicker_lamp_post", "x": 38, "ground": true},
+    {"id": "harbor_plaza__hot_drink_kiosk", "x": 36, "ground": true},
+    {"id": "harbor_plaza__plaza_benches", "x": 42, "ground": true},
     {"id": "harbor_plaza__plaza_screen", "x": 51, "ground": true},
     {"id": "harbor_plaza__freight_lift", "x": 62, "dx": -12.55, "react": "ch6_approach_lift", "ground": true}
   ]

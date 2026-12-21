@@ -7,6 +7,7 @@ import argparse
 import build_ch1 as kit
 import ch6_control_station as control
 import ch6_pawnshop_night as home
+import ch6_plaza_queue as queue
 import ch6_relay_water as water
 import ch6_rain_route as rain
 import ch6_studio_trial as studio
@@ -84,6 +85,7 @@ THEMES = {
 
 
 def configure():
+    """登記第六章的出入口、物件與人物；回傳廣場隊伍的站位。"""
     kit.PREFIX = PREFIX
     kit.CHAPTER = CHAPTER
     kit.STORY = {}
@@ -117,20 +119,26 @@ def configure():
         if name == rain.DOOR:
             kit.NPCS[key].update(start_locked_locally=True, spawn_requires_flag=rain.KNOWN, spawn_unless_flag=rain.ARRIVED)
         kit.RES[glyph] = f"res://data/npcs/{key}.tres"
+    return queue.register(kit, PREFIX)
 
 
-def plaza():
+def plaza(people):
     room = kit.Area("harbor_plaza", "港區廣場（廣播前）", 68, GROUND)
     room.stand(4, "ⅰ")
     room.stand(8, "P")
     room.stand(11, "⌂")   # 回當舖（BG-137）：樓梯旁，和下樓回電話亭巷同一側
     room.stand(62, "ⅱ")
     room.prop("mezzanine__grating_stairs", 2, dx=11.2, flip=True)
-    room.prop("harbor_plaza__hot_drink_kiosk", 14)
-    room.prop("harbor_plaza__plaza_benches", 23)
-    room.prop("harbor_plaza__loudspeaker_pole", 30, dx=-3.45)
-    room.prop("harbor_plaza__queue_barriers", 41)
-    room.prop("anchor_phone_booth__flicker_lamp_post", 38)  # 排隊的人站在路燈底下（BG-124：矮牆後的樓退遠了，排隊那一段要有自己的光）
+    # 復原隊伍（NE-568）：和 CH6-1 過場同一側、同一批人。從樓梯走過來先看到「復原申請排隊 →」的牌子，
+    # 再是申請亭、往右排的五個人，隊尾之後是路燈和喇叭桿；圍欄在人的後面。
+    room.prop("harbor_plaza__queue_barriers", 15, dx=9)   # 柱腳落在人與人之間
+    room.prop("harbor_plaza__apply_kiosk", 18)
+    for glyph, col in people:
+        room.stand(col, glyph)
+    room.prop("anchor_phone_booth__flicker_lamp_post", 26, dx=9.5)  # 排隊的人站在路燈底下（BG-124：矮牆後的樓退遠了，排隊那一段要有自己的光）
+    room.prop("harbor_plaza__loudspeaker_pole", queue.POLE_COL, dx=-3.45)
+    room.prop("harbor_plaza__hot_drink_kiosk", 36)
+    room.prop("harbor_plaza__plaza_benches", 42)
     room.prop("harbor_plaza__plaza_screen", 51)
     room.prop("harbor_plaza__freight_lift", 62, dx=-12.55, react="ch6_approach_lift")
     # 雨夜（SCRIPT_CH06 5、34 行，BG-123）：沒有區段時是預設的亮紫天空。和樓下電話亭巷同一場雨、同一套夜光；
@@ -292,14 +300,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="validate walkway reachability without writing output")
     options = parser.parse_args()
-    configure()
+    people = configure()
     yard = relay()
     booth = water.recording_booth(kit, GROUND)
     studio.extend_canopy(yard)
     rain.extend_yard(yard)
     studio.extend_booth(booth)
     control.extend_booth(booth)
-    areas = [plaza(), overpass(), yard, booth, rain.rain_alley(kit, GROUND), rain.porch(kit, GROUND), roof(),
+    areas = [plaza(people), overpass(), yard, booth, rain.rain_alley(kit, GROUND), rain.porch(kit, GROUND), roof(),
              home.pawnshop(kit), home.bathroom(kit)]
     for area in areas:
         for glyph, _, _, room, col, row, _ in OBJECTS:

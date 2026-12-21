@@ -11,6 +11,9 @@ const OBJECT_PROMPT := {"zh": "{interact} 看一下%s", "ja": "{interact} %sを�
 ## 附近有敵人在戰鬥時取代交談提示的說明（NE-432）：人物與調查點共用。
 const COMBAT_PROMPT := {"zh": "有敵人盯著你，打倒或甩掉他們再來聊", "ja": "敵に見つかってる。倒すか振り切ってから話そう", "en": "Someone's onto you. Beat them or shake them off, then talk"}
 
+## 站位微調的上限：半格。
+const MAX_OFFSET := 8.0
+
 @export var id: StringName = &"npc"
 @export var kind: Kind = Kind.PERSON
 @export var display_name: String = "路人"
@@ -40,6 +43,15 @@ const COMBAT_PROMPT := {"zh": "有敵人盯著你，打倒或甩掉他們再來�
 @export var spawn_requires_flag: StringName = &""
 ## 消失條件：這個旗標成立就不在地圖上（空白＝不限）；例如阿梨收店後館內就沒有她。
 @export var spawn_unless_flag: StringName = &""
+## 有自己的位置與事情、不找人說話的路人（NE-568：排隊的人）。沒有可說的話時沒有提示與對話泡泡，也不轉身面向玩家，
+## 只做走近的短反應；對話清單可以是空的，也可以等旗標成立後才開口。
+@export var bystander := false
+## 一直擱著或拿著東西的手（見 NpcHandRest）。
+@export var hand_rests: Array[NpcHandRest] = []
+## 登場前先讓待機動作走幾秒：站在一起的人才不會同一個拍子。
+@export var start_phase := 0.0
+## 站位微調（像素，半格以內）：人與人的間距不必是整格。
+@export var offset_x := 0.0
 ## 對話清單（見 NpcTalk）。
 @export var talks: Array[NpcTalk] = []
 ## 走近時的短反應（見 NpcReaction，NE-240）：不開口、不鎖操作，初見、回訪、凜死過之後、劇情前後可以不同。
@@ -108,7 +120,7 @@ func validate() -> PackedStringArray:
 		problems.append("場景人物缺少 id")
 	if display_name.is_empty():
 		problems.append("人物 %s 缺少名稱" % id)
-	if talks.is_empty():
+	if talks.is_empty() and not bystander:
 		problems.append("人物 %s 沒有任何對話" % id)
 	if facing != -1 and facing != 1:
 		problems.append("人物 %s 的面向必須是 -1 或 1" % id)
@@ -118,6 +130,21 @@ func validate() -> PackedStringArray:
 		problems.append("人物 %s 的工作循環「%s」不存在（art/rigs/npc_animations.json 的 loops）" % [id, loop])
 	if loop_scale <= 0.0 or loop_scale > 3.0:
 		problems.append("人物 %s 的 loop_scale 必須在 0~3 之間" % id)
+	if start_phase < 0.0 or start_phase > CutsceneActor.MAX_PHASE:
+		problems.append("人物 %s 的 start_phase 必須在 0~%d 秒之間" % [id, int(CutsceneActor.MAX_PHASE)])
+	if absf(offset_x) > MAX_OFFSET:
+		problems.append("人物 %s 的站位微調不能超過半格（%d 像素），請改地圖上的格子" % [id, int(MAX_OFFSET)])
+	var used: Array[StringName] = []
+	for rest in hand_rests:
+		if rest == null:
+			problems.append("人物 %s 的手部清單有空項目" % id)
+			continue
+		problems.append_array(rest.validate(id))
+		if used.has(rest.hand):
+			problems.append("人物 %s 的 %s 手登記了兩次" % [id, rest.hand])
+		used.append(rest.hand)
+		if not bystander:
+			problems.append("人物 %s 的手固定在 %s，但他會轉身面向玩家；要一起設定 bystander" % [id, rest.at])
 	var gestures: Variant = RigLibrary.load_json(NpcAnimator.DATA_PATH).get("gestures", {})
 	for reaction in reactions:
 		if reaction == null:

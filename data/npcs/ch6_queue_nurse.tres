@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/npc_data.gd" id="1_npc_data"]
+[ext_resource type="Script" path="res://data/scripts/npc_talk.gd" id="2_npc_talk"]
+[ext_resource type="Script" path="res://data/scripts/npc_reaction.gd" id="3_npc_reaction"]
+[ext_resource type="Script" path="res://data/scripts/npc_hand_rest.gd" id="4_npc_hand_rest"]
+
+[sub_resource type="Resource" id="Resource_0"]
+script = ExtResource("3_npc_reaction")
+gesture = &"chin_up"
+
+[sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("4_npc_hand_rest")
+hand = &"front"
+at = Vector2(-6.5, -16.5)
+
+[sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("4_npc_hand_rest")
+hand = &"back"
+at = Vector2(-8, -17)
+
+[resource]
+script = ExtResource("1_npc_data")
+id = &"ch6_queue_nurse"
+display_name = "排隊的女人"
+speaker = "resident"
+rig_id = "nurse"
+pose = &"squat"
+loop = &""
+facing = -1
+prompt = ""
+talks = Array[ExtResource("2_npc_talk")]([])
+reactions = Array[ExtResource("3_npc_reaction")]([SubResource("Resource_0")])
+bystander = true
+hand_rests = Array[ExtResource("4_npc_hand_rest")]([SubResource("Resource_1"), SubResource("Resource_2")])
+start_phase = 2.9
+offset_x = -2.5

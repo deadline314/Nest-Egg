@@ -40,6 +40,7 @@ func run() -> void:
 	await preload("res://tests/helpers/interaction_holster_checks.gd").run(self)
 	_test_reaction_selection()
 	await _test_awareness()
+	await preload("res://tests/helpers/plaza_queue_checks.gd").run(self)
 	_remove_test_scenes()
 	Story.auto_skip = true
 
@@ -415,7 +416,7 @@ func _test_data() -> void:
 				var translated := npc.prompt_text(language)
 				check(translated.begins_with("{interact} ") and translated != npc.prompt
 					and npc.localized_prompts.has(language), "localized trigger names the real action: %s %s" % [file, language])
-		check(npc.pick_talk(0, Story.was_seen) >= 0, "npc has a first conversation: %s" % file)
+		check(npc.bystander or npc.pick_talk(0, Story.was_seen) >= 0, "npc has a first conversation: %s" % file)
 		for talk in npc.talks:
 			check(Story.has_scene(talk.scene), "npc talk scene exists: %s -> %s" % [file, talk.scene])
 			# 人物與有獎勵的互動維持鎖操作。可重播的無獎勵物件才可以播公告。
