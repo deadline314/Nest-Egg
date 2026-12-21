@@ -32,6 +32,7 @@ const SCENARIOS := {
 	"rain_look": "res://tools/scenarios/rain_look_scenario.gd",
 	"npc_look": "res://tools/scenarios/npc_look_scenario.gd",
 	"plaza_queue": "res://tools/scenarios/plaza_queue_scenario.gd",
+	"stage_plate": "res://tools/scenarios/stage_plate_scenario.gd",
 	"rain_contact": "res://tools/scenarios/rain_contact_scenario.gd",
 	"wet_ground": "res://tools/scenarios/wet_ground_scenario.gd",
 	"window_rain": "res://tools/scenarios/window_rain_scenario.gd",

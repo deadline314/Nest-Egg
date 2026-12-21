@@ -52,6 +52,8 @@ const MAX_OFFSET := 8.0
 @export var start_phase := 0.0
 ## 站位微調（像素，半格以內）：人與人的間距不必是整格。
 @export var offset_x := 0.0
+## 蹲下抱頭時往旁邊讓幾像素（正＝往右）：排隊時和旁邊的人不擠在一起；站起來回到原位。
+@export var duck_offset_x := 0.0
 ## 對話清單（見 NpcTalk）。
 @export var talks: Array[NpcTalk] = []
 ## 走近時的短反應（見 NpcReaction，NE-240）：不開口、不鎖操作，初見、回訪、凜死過之後、劇情前後可以不同。
@@ -132,6 +134,8 @@ func validate() -> PackedStringArray:
 		problems.append("人物 %s 的 loop_scale 必須在 0~3 之間" % id)
 	if start_phase < 0.0 or start_phase > CutsceneActor.MAX_PHASE:
 		problems.append("人物 %s 的 start_phase 必須在 0~%d 秒之間" % [id, int(CutsceneActor.MAX_PHASE)])
+	if absf(duck_offset_x) > MAX_OFFSET:
+		problems.append("人物 %s 蹲下時讓開的距離不能超過 %d 像素" % [id, int(MAX_OFFSET)])
 	if absf(offset_x) > MAX_OFFSET:
 		problems.append("人物 %s 的站位微調不能超過半格（%d 像素），請改地圖上的格子" % [id, int(MAX_OFFSET)])
 	var used: Array[StringName] = []

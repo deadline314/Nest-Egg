@@ -328,6 +328,9 @@ def main():
     for room in areas:
         room.grid.write(room.id, (kit.LEVEL_DIR, f"{PREFIX}_{room.id}_map.json"), kit._map_extra(room))
         activity = {"traversal_resource": rain.SPEC} if room.id == "rain_chase_alley" else {}
+        if room.id == "harbor_plaza":
+            # 隊伍到喇叭桿這一段鏡頭少往前看：凜面向喇叭時隊尾仍在畫面裡，過場結束回來的第一格就看得到（NE-568）。
+            activity["restrained_view_columns"] = "Vector2i(14, 36)"
         kit.write_level(room, show_card=room.id == "harbor_plaza", **activity)
 
 

@@ -92,6 +92,26 @@ static func _check_props(s: TestSuite, level: Level, pole_x: float) -> void:
 		sides[str(entry["id"]).trim_prefix("harbor_plaza__")] = float(entry["x"]) * 16.0 + float(entry.get("dx", 0.0))
 	s.check(sides.get("queue_barriers", INF) < sides.get("apply_kiosk", -INF) and sides["apply_kiosk"] < pole_x,
 			"the barriers and the application booth are left of the speaker pole: %s" % sides)
+	# 過場的舞台就是這個廣場：背景是照這一區拍的、之後沒改過；照片範圍裡的每件擺設離喇叭桿一樣遠。
+	var plate: Dictionary = StagePlates.entries().get("ch6_harbor_plaza", {})
+	s.check(plate.get("source", "") == StagePlates.fingerprint(level.data),
+			"the cutscene plate was shot from the plaza as it is now, run the stage_plate scenario again: %s" % StagePlates.fingerprint(level.data))
+	var staged := {}
+	for layer: Dictionary in StageLibrary.definition(&"ch6_plaza_speaker")["layers"]:
+		staged[str(layer.get("path", "")).get_file().get_basename()] = float((layer.get("pos", [0, 0]) as Array)[0])
+	s.check(staged.has(str(plate["path"]).get_file().get_basename()), "the opening is staged in front of the plate of the plaza")
+	var moved := PackedStringArray()
+	var span := Vector2(plate["rect"][0], float(plate["rect"][0]) + float(plate["rect"][2]))
+	var seen := 0
+	for prop in level.get_tree().get_nodes_in_group(PropNode.GROUP):
+		var left: float = (prop as PropNode).global_position.x
+		if not level.is_ancestor_of(prop) or left + (prop as PropNode).data.size.x <= span.x or left >= span.y:
+			continue
+		seen += 1
+		var id := String((prop as PropNode).data.id)
+		if absf(float(staged.get(id, INF)) - SCENE_POLE_X - (left - pole_x) * 2.0) > 0.2:
+			moved.append("%s %s" % [id, staged.get(id)])
+	s.check(seen >= 5 and moved.is_empty(), "booth, lamp, barriers and kiosk stand where they stand in the plaza (%d seen): %s" % [seen, moved])
 
 
 static func _check_behaviour(s: TestSuite, level: Level, people: Array[NpcActor]) -> void:

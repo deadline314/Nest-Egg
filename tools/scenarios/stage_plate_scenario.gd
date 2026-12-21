@@ -1,0 +1,58 @@
+class_name StagePlateScenario
+extends ScenarioBase
+## 照過場的背景（StagePlates）：開那一區，藏起人、雨、介面與擺設本體（光和影子留著），把 rect 那一塊照下來存成舞台的圖，並更新指紋。
+## 用法（原生 Forward+）：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --size=1920x1080 --scenario=stage_plate
+
+const WEBP_QUALITY := 0.93
+
+
+func run() -> void:
+	GameState.start_new_run(GameState.difficulties[1])
+	Story.auto_skip = true
+	var file: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(StagePlates.DATA_PATH))
+	for id: String in file["plates"]:
+		await _shoot(id, file["plates"][id])
+	var out := FileAccess.open(StagePlates.DATA_PATH, FileAccess.WRITE)
+	out.store_string(JSON.stringify(file, " ", false).replace(".0,", ",").replace(".0\n", "\n") + "\n")
+	out.close()
+	print("STAGE_PLATE failures=%d" % failures)
+
+
+func _shoot(id: String, entry: Dictionary) -> void:
+	var data := load("res://data/levels/%s.tres" % entry["level"]) as LevelData
+	level = Level.new()
+	level.configure(data)
+	add_child(level)
+	await settle(30)
+	level._lighting._lightning_gap = 1.0e9
+	await wait(TITLE_CARD_TIME)
+	level._entities.hide()
+	for node: CanvasItem in [level._rain, level._wet_ground]:
+		if is_instance_valid(node):
+			node.hide()
+	for node in level.find_children("*", "CanvasLayer", true, false):
+		if not node is PostProcess:
+			(node as CanvasLayer).hide()
+	for prop in get_tree().get_nodes_in_group(PropNode.GROUP):
+		for part in prop.get_children():
+			if part is Sprite2D:
+				(part as Sprite2D).hide()
+	var rect := StageLayers.rect_of(entry["rect"])
+	var camera := Camera2D.new()
+	camera.position = rect.get_center()
+	camera.zoom = Vector2.ONE * (get_viewport().get_visible_rect().size.x / rect.size.x)
+	level.add_child(camera)
+	level.camera.position_smoothing_enabled = false
+	camera.make_current()
+	# 邊角壓暗與色差是整個畫面的效果，不能印在背景上。
+	for effect: StringName in [&"vignette", &"aberration", &"grain"]:
+		level._post._material.set_shader_parameter(effect, 0.0)
+	await wait(1.0)
+	var image := preload("res://tools/viewport_capture.gd").image(get_viewport())
+	image.convert(Image.FORMAT_RGB8)
+	if image.save_webp(ProjectSettings.globalize_path(entry["path"]), true, WEBP_QUALITY) != OK:
+		failures += 1
+		push_error("[StagePlate] 存不了 %s" % entry["path"])
+	entry["source"] = StagePlates.fingerprint(data)
+	print("STAGE_PLATE %s %s %s" % [id, image.get_size(), entry["source"]])
+	await finish()

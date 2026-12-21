@@ -83,4 +83,5 @@ environment = ExtResource("11_ch6_harbor_plaza")
 layout_path = "res://data/levels/ch6_harbor_plaza_map.json"
 lighting_zones = Array[ExtResource("9_lighting_zone")]([SubResource("Resource_3")])
 story_triggers = PackedStringArray()
+restrained_view_columns = Vector2i(14, 36)
 death_credit_cap = 250

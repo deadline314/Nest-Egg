@@ -1,0 +1,16 @@
+{
+ "_說明": "從關卡照出來的過場背景（NE-568）：過場演在關卡裡的地方時，背景用同一區的牆、天空、地面與光照下來，不另外找一張圖。rect 是關卡像素 [x, y, 寬, 高]（16:9）；人、雨和擺設本體不在圖裡（擺設另外用舞台圖層放上去，留著它們的光和影子）。改了那一區的牆、光影或擺設位置就重照：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --size=1920x1080 --scenario=stage_plate；source 是照的時候那一區資料的指紋，測試會比對。",
+ "plates": {
+  "ch6_harbor_plaza": {
+   "level": "ch6_harbor_plaza",
+   "rect": [
+    256,
+    154,
+    384,
+    216
+   ],
+   "path": "res://art/environment/stages/ch6_harbor_plaza.webp",
+   "source": "b7e363dc07c142f3"
+  }
+ }
+}

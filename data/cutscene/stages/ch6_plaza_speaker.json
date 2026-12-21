@@ -1,24 +1,24 @@
 {
  "camera": {
   "pos": [
-   360,
-   244
+   321,
+   238
   ],
-  "zoom": 0.95
+  "zoom": 0.85
  },
  "floor": 296,
  "layers": [
   {
    "kind": "gradient",
-   "top": "#070b14",
-   "bottom": "#0d1420",
+   "top": "#04041a",
+   "bottom": "#000000",
    "parallax": 0.0
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scenes/harbor_plaza.webp",
+   "path": "res://art/environment/stages/ch6_harbor_plaza.webp",
    "pos": [
-    -64,
+    -64.0,
     -36.0
    ],
    "scale": 0.5,
@@ -27,16 +27,68 @@
   },
   {
    "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__queue_barriers.png",
+   "pos": [
+    -78.0,
+    236.0
+   ],
+   "scale": 0.3119,
+   "filter": "linear",
+   "source_width": 1024,
+   "glow": true,
+   "support": "立在廣場地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__apply_kiosk.png",
+   "pos": [
+    0.0,
+    164.0
+   ],
+   "scale": 0.2494,
+   "filter": "linear",
+   "source_width": 259,
+   "glow": true,
+   "support": "立在廣場地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__flicker_lamp_post.png",
+   "pos": [
+    275.0,
+    92.0
+   ],
+   "scale": 0.3324,
+   "filter": "linear",
+   "source_width": 74,
+   "glow": true,
+   "support": "立在廣場地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
    "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__loudspeaker_pole.png",
    "pos": [
-    377,
+    377.1,
     80.0
    ],
    "scale": 0.2503,
    "filter": "linear",
    "source_width": 183,
    "glow": true,
-   "support": "立在廣場地磚上；四個號角喇叭在頂上"
+   "support": "立在廣場地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__hot_drink_kiosk.png",
+   "pos": [
+    576.0,
+    158.0
+   ],
+   "scale": 0.3335,
+   "filter": "linear",
+   "source_width": 349,
+   "glow": true,
+   "support": "立在廣場地面上，和關卡同一個位置"
   },
   {
    "kind": "sprite",
@@ -77,7 +129,10 @@
   {
    "kind": "rain",
    "depth": "front",
-   "opacity": 0.3
+   "opacity": 0.38,
+   "rain": 0.95,
+   "wind": 0.3,
+   "floor": 296
   }
  ]
 }

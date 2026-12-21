@@ -20,6 +20,9 @@ NAMES = {"queue_worker": "排隊的工人", "queue_hawker": "排隊的攤販", "
 REACTIONS = {"queue_worker": "chin_up", "queue_hawker": "nod", "queue_nurse": "chin_up",
              "queue_umbrella": "nod", "queue_last": "chin_up"}
 
+# 蹲下抱頭時往旁邊讓的關卡像素：小販面向蹲著的護理師，原地蹲下膝蓋會疊到她身上。
+DUCK_ASIDE = {"queue_hawker": -8.0}
+
 
 def _hand_rests(person):
     rests = []
@@ -44,7 +47,7 @@ def register(kit, prefix):
         col = int(x // TILE)
         kit.NPCS[key] = dict(name=NAMES[person["ident"]], speaker="resident", rig=person["kind"], prompt="", talks=[],
                              facing=person.get("facing", -1), pose=person.get("pose"), loop=person.get("loop", ""),
-                             bystander=True, start_phase=person["phase"], offset_x=x - (col + 0.5) * TILE,
+                             bystander=True, start_phase=person["phase"], offset_x=x - (col + 0.5) * TILE, duck_offset_x=DUCK_ASIDE.get(person["ident"], 0.0),
                              hand_rests=_hand_rests(person))
         kit.REACTIONS[key] = [dict(gesture=REACTIONS[person["ident"]])]
         kit.RES[glyph] = f"res://data/npcs/{key}.tres"

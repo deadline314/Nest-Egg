@@ -307,10 +307,10 @@
      "do": "scene",
      "id": "ch6_plaza_speaker",
      "pos": [
-      360,
-      244
+      321,
+      238
      ],
-     "zoom": 0.95,
+     "zoom": 0.85,
      "fade": 1.6,
      "props": {
       "watcher_black_umbrella": {
@@ -320,6 +320,20 @@
        "visible": true
       }
      }
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      350,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "layer": 3
     },
     {
      "do": "actor",
@@ -524,20 +538,6 @@
      "wait": true
     },
     {
-     "do": "actor",
-     "id": "rin",
-     "kind": "rin",
-     "pos": [
-      350,
-      296
-     ],
-     "facing": 1,
-     "scale": 2.0,
-     "weapon": "",
-     "hands_still": true,
-     "layer": 3
-    },
-    {
      "do": "wait",
      "time": 2.0
     },
@@ -597,6 +597,20 @@
        "visible": true
       }
      }
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      350,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "layer": 3
     },
     {
      "do": "actor",
@@ -669,20 +683,6 @@
      ],
      "time": 0.0,
      "wait": true
-    },
-    {
-     "do": "actor",
-     "id": "rin",
-     "kind": "rin",
-     "pos": [
-      350,
-      296
-     ],
-     "facing": 1,
-     "scale": 2.0,
-     "weapon": "",
-     "hands_still": true,
-     "layer": 3
     },
     {
      "do": "say",
@@ -754,6 +754,20 @@
     },
     {
      "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      350,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "layer": 3
+    },
+    {
+     "do": "actor",
      "id": "queue_last",
      "kind": "harbor_lamplighter_demo",
      "pos": [
@@ -823,20 +837,6 @@
      ],
      "time": 0.0,
      "wait": true
-    },
-    {
-     "do": "actor",
-     "id": "rin",
-     "kind": "rin",
-     "pos": [
-      350,
-      296
-     ],
-     "facing": 1,
-     "scale": 2.0,
-     "weapon": "",
-     "hands_still": true,
-     "layer": 3
     },
     {
      "do": "say",

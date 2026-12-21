@@ -67,6 +67,7 @@ description: 做或修改 Nest Egg 的關卡佈景、過場動畫舞台與場景
 - 舞台是 BG-11 場景立繪（1536×864）縮成 0.5 倍鋪滿（`pos [-64, -36]`），座標範圍約 −64..704 × −36..396；對話框在畫面下緣約 22%，腳底要落在畫面約 70% 以上。
 - 圖層種類：gradient、sprite、glow、poly、rain、motes、grain…（`StageLayers`）；`depth: back|front`：back 在所有演員之下、front 在其上。
 - **腳底線 `FLOOR`、演員縮放 `SCALE`、坐姿的髖高 `HIP_SIT`**：先從立繪裡量參考物（門、櫃台、欄杆、桌椅）定出 H，再定演員縮放（同一舞台上的人縮放一致）；坐姿腳底 y = 座面 + (坐姿髖高 − 骨盆半高) × 縮放（`sit_y`）。
+- **從關卡走進去的過場要是同一個地方（NE-568）**：先拍過場與關卡同一景並排看，牆、色調、旁邊的東西要認得出來。背景在 `data/cutscene/stage_plates.json` 登記，用 `--scenario=stage_plate` 從那一區照下來（不含人、雨、擺設），擺設照關卡地圖的位置放上去（範例 `tools/story/ch6_plaza_speaker.py`）；關卡改了指紋就對不上，測試會要求重照。
 - 補在立繪上的場景專屬物件（`art/environment/scene_props/`）：縮放 = `actor_scale × 邏輯寬 ÷ 貼圖寬`（邏輯大小是 `data/props` 的世界像素）；吊掛物（燈籠）掛在支撐物上，`lift` 也要乘縮放。
 - 演員的圖層：`CutscenePlayer` 每個演員佔一組 z（`WorldLayers.stage_actor_z`，後登場的在前面，actor 步驟的 `layer` 可指定），最多 `MAX_STAGE_ACTORS` 個。
 

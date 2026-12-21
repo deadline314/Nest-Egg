@@ -395,6 +395,27 @@
   },
   "harbor_plaza__loudspeaker_pole": {
    "kind": "loudspeaker_pole"
+  },
+  "harbor_plaza__queue_barriers": {
+   "kind": "guard_rail"
+  },
+  "harbor_plaza__apply_kiosk": {
+   "kind": "vending"
+  },
+  "harbor_plaza__hot_drink_kiosk": {
+   "kind": "vending",
+   "exempt": "有屋簷的小攤亭，比販賣機高一點；照關卡同一個大小"
+  },
+  "harbor_plaza__plaza_benches": {
+   "kind": "seat",
+   "body": [
+    0.4,
+    1.0
+   ]
+  },
+  "anchor_phone_booth__flicker_lamp_post": {
+   "kind": "street_lamp",
+   "exempt": "舊式矮路燈（1.76H），照關卡同一個大小"
   }
  }
 }

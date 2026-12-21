@@ -20,6 +20,8 @@ const COWER_WINDOW := 6.0
 const COWER_QUIET := 3.0
 ## 轉頭看聲音來源維持幾秒。
 const LOOK_HOLD := 2.5
+## 蹲下時往旁邊讓開、站起來回到原位花幾秒（和換姿勢同時）。
+const DUCK_ASIDE_TIME := 0.3
 ## 低於這個大小的聲響只會轉頭看。
 const STARTLE_LOUDNESS := 0.5
 const STARTLE_GESTURE := &"flinch"
@@ -132,6 +134,7 @@ func _cower() -> void:
 	cowers += 1
 	_actor.set_loop(&"", 1.0)
 	_actor.set_pose(&"squat")
+	_step_aside(_data.duck_offset_x if _data != null else 0.0)
 	_cover_started = _actor.play_gesture(COWER_GESTURE, true)
 
 
@@ -142,6 +145,12 @@ func _stand_up() -> void:
 	if _data != null:
 		_actor.set_pose(_data.current_pose(GameState.has_flag))
 		_actor.set_loop(_data.loop, _data.loop_scale)
+	_step_aside(0.0)
+
+
+func _step_aside(x: float) -> void:
+	if not is_equal_approx(_actor.position.x, x):
+		_actor.create_tween().tween_property(_actor, "position:x", x, DUCK_ASIDE_TIME).set_trans(Tween.TRANS_SINE)
 
 
 ## 檢查點狀態（只存 once 反應做過沒有；蹲著、轉頭這些暫時的狀態不存）。
