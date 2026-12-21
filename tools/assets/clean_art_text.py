@@ -134,9 +134,9 @@ def scribble(picture: np.ndarray, step: dict) -> np.ndarray:
 
     ink：比旁邊的紙暗多少才算墨跡；gap：相隔幾像素以內併成同一段；細長的格線（line 像素以上）留著不擦；
     reach：比筆劃寬、比陰影窄的尺寸，大片的影子不算墨跡；least：少於幾像素的碎點只擦不畫；edge：擦的範圍比墨跡寬多少（3＝左右各一像素，字旁邊有白邊用 5）；
-    light：深色底上的亮字；neutral：只認沒有顏色的墨，紅筆圈留著。
+    light：深色底上的亮字；neutral：只認沒有顏色的墨，紅筆圈留著；flat：整張紙同一個顏色時直接補紙色（上緣有反光、旁邊有東西壓著時用）。
     """
-    options = {"ink": 24, "gap": 3, "line": 13, "reach": 7, "least": 4, "edge": 3, "light": False, "neutral": False, "strength": 0.8, **step["scribble"]}
+    options = {"ink": 24, "gap": 3, "line": 13, "reach": 7, "least": 4, "edge": 3, "light": False, "neutral": False, "flat": False, "strength": 0.8, **step["scribble"]}
     area = area_of(step["polys"], picture.shape[:2])
     rgb = np.ascontiguousarray(picture[..., :3])
     grey = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
@@ -155,7 +155,11 @@ def scribble(picture: np.ndarray, step: dict) -> np.ndarray:
     count, labels, stats, _ = cv2.connectedComponentsWithStats(joined, connectivity=8)
     words = [i for i in range(1, count) if int(ink[labels == i].sum()) >= options["least"]]
     erase = area & (cv2.dilate(ink, np.ones((options["edge"], options["edge"]), np.uint8)) > 0)  # 沒併成一段的碎點也擦掉
-    rubbed = rub_out(rgb, erase, keep, options["light"])
+    if options["flat"]:
+        rubbed = rgb.copy()
+        rubbed[erase] = np.median(rgb[area & ~erase], axis=0)
+    else:
+        rubbed = rub_out(rgb, erase, keep, options["light"])
     soft, colour = np.zeros(area.shape, np.float32), rubbed.astype(np.float32)
     for i in words:
         ys, xs = np.nonzero((labels == i) & (ink > 0))

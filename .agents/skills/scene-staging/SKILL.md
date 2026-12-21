@@ -152,6 +152,7 @@ description: 做或修改 Nest Egg 的關卡佈景、過場動畫舞台與場景
 4. 資料產生器改完重新產生：`python3 tools/story/build_ch1_story.py`、`python3 tools/level/build_ch1.py`（輸出有 diff 才提交；`__pycache__` 不要提交）。
 5. 跑檢查：`GODOT=… tools/run_tests_changed.sh`（`LayerOrderSuite`、`CutsceneSuite`、`Chapter1MapSuite`、`ChapterCutscenesSuite`）。
 6. **看畫面**：`godot --path . res://tools/screenshot.tscn -- --out=<資料夾> --scenario=cutscenes:<場景 id>`（過場）或 `--scenario=spots:<關卡檔>:<名稱>`（關卡）；放大檢查接觸線、前後遮擋、比例。需要有顯示環境。
+   放大時順便讀字（BG-139）：部件、舞台背景與角色身上的每一處字都要讀得通；假字、錯字、反寫的字不能進畫面。放進「目前沒用到」的圖之前先查 `design/11-free-assets/ART_TEXT_INVENTORY.md` 有沒有標假字。
 7. 修前修後截圖並排，存到 `pm/<專案>/images/`。
 8. 學到的新規則、新尺寸、新的坑補進這份 skill 與參考文件。
 

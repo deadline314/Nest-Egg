@@ -1,258 +1,2174 @@
 {
-  "note": "清掉貼圖上假字的配方與紀錄；工具 tools/assets/clean_art_text.py（BG-139）",
-  "textures": {
-    "harbor_plaza__plaza_screen": {
-      "texture": "art/environment/scene_props/harbor_plaza/harbor_plaza__plaza_screen.png",
-      "source_sha256": "e23100df2dc957a5ac61a52c6e3b5cf555de89bcf23b0cadf6276459f34922b8",
-      "source_commit": "550d93cdbd7b",
-      "steps": [
-        {
-          "name": "panel",
-          "polys": [
-            [
-              [
-                276,
-                46
-              ],
-              [
-                376,
-                46
-              ],
-              [
-                376,
-                377
-              ],
-              [
-                276,
-                377
-              ]
-            ]
-          ],
-          "copy_from": [
-            150,
-            0
-          ],
-          "record": {
-            "pixels_sha256": "a0f998434d0ca7a88519bf823f9ff8c96e16739f09c36174076be32a6eccd160"
-          }
-        }
-      ],
-      "result_sha256": {
-        "harbor_plaza__plaza_screen.png": "fdf957df2a9428ebe0f8c8bbd0372b11d0c10ed82a3aa7a1fd60b07531162da1",
-        "harbor_plaza__plaza_screen_n.png": "a4b6f1298d3ddb9dbcf0163f5130cd9d5769bdac8f456e49ae7418f2f91faed4"
-      }
-    },
-    "harbor_plaza__notice_board_plaza": {
-      "texture": "art/environment/scene_props/harbor_plaza/harbor_plaza__notice_board_plaza.png",
-      "source_sha256": "289e6b7960521b4baf834daca3c0d566c1eac3307f064d949e9c8ae69552ab72",
-      "source_commit": "550d93cdbd7b",
-      "scale": 4,
-      "steps": [
-        {
-          "name": "paper",
-          "seed": 139,
-          "polys": [
-            [
-              [
-                43,
-                59
-              ],
-              [
-                163,
-                59
-              ],
-              [
-                163,
-                137
-              ],
-              [
-                160,
-                152
-              ],
-              [
-                151,
-                164
-              ],
-              [
-                138,
-                165
-              ],
-              [
-                133,
-                182
-              ],
-              [
-                124,
-                188
-              ],
-              [
-                43,
-                186
-              ]
-            ]
-          ],
-          "prompt": "Remove all the black brush writing and the dotted line from the big sheet of old cream paper. The sheet becomes blank aged paper with the same cream colour, soft gradient, stains and torn edges. Keep everything else unchanged.",
-          "record": {
-            "mask_sha256": "8b06f5cc5c26084eced50cbabc85097027fdd681d71c48eaef1e3c7eb8bcca04",
-            "raw_sha256": "0ea6f6c71975dd2a756c69c78fcb4c537b58a02c8f832543b72235334e57a623",
-            "pixels_sha256": "a659be006465b91d84d57399819fbf063b20a02983476eeccdd141ff6e1c61d2"
-          }
-        },
-        {
-          "name": "pink_poster",
-          "seed": 139,
-          "polys": [
-            [
-              [
-                184,
-                60
-              ],
-              [
-                207,
-                60
-              ],
-              [
-                207,
-                67
-              ],
-              [
-                198,
-                71
-              ],
-              [
-                196,
-                83
-              ],
-              [
-                184,
-                83
-              ]
-            ],
-            [
-              [
-                183,
-                84
-              ],
-              [
-                194,
-                84
-              ],
-              [
-                204,
-                96
-              ],
-              [
-                203,
-                108
-              ],
-              [
-                183,
-                108
-              ]
-            ]
-          ],
-          "prompt": "Remove the lettering from the small faded pink poster. Those places become the plain faded pink background of the poster. Keep the brown figure and everything else unchanged.",
-          "record": {
-            "mask_sha256": "ea64d8b4e5fa45ef137b50b80caadc22341f616ef577e4eefa0fd642bf07a02c",
-            "raw_sha256": "3b9ae41c3b395c1c15163a0bc1e4c60b3b303f844753de221b9a64f3f4fad9ed",
-            "pixels_sha256": "cd15a293e5d8af61947d32fbd1709a8fd708121552ecfb69d93bf0ac9e36f3cc"
-          }
-        },
-        {
-          "name": "pink_poster_line",
-          "smooth": true,
-          "polys": [
-            [
-              [
-                184,
-                106
-              ],
-              [
-                214,
-                106
-              ],
-              [
-                214,
-                107
-              ],
-              [
-                184,
-                107
-              ]
-            ]
-          ],
-          "record": {
-            "pixels_sha256": "e35b55af7718c4d2887c6f3de90454df966d7199d8f8935c3a4d25fb21d0663a"
-          }
-        },
-        {
-          "name": "wave_poster",
-          "smooth": true,
-          "polys": [
-            [
-              [
-                189,
-                118
-              ],
-              [
-                210,
-                123
-              ],
-              [
-                210,
-                128
-              ],
-              [
-                188,
-                122
-              ]
-            ],
-            [
-              [
-                217,
-                124
-              ],
-              [
-                234,
-                129
-              ],
-              [
-                233,
-                134
-              ],
-              [
-                216,
-                130
-              ]
-            ],
-            [
-              [
-                177,
-                167
-              ],
-              [
-                211,
-                175
-              ],
-              [
-                210,
-                182
-              ],
-              [
-                176,
-                176
-              ]
-            ]
-          ],
-          "record": {
-            "pixels_sha256": "05c9723d5075cb960f93f030108c528d1729dc229d12d4ff7bf2bf7df64495e1"
-          }
-        }
-      ],
-      "result_sha256": {
-        "harbor_plaza__notice_board_plaza.png": "dec3a4a6f37e77907733a85f11da658c13b9334120ca1273c8d22946632073d8",
-        "harbor_plaza__notice_board_plaza_n.png": "133bc0ca641a90ce0867ead5ecdb3fd7785207d3261577947efc3d56469aedc1"
-      }
+ "note": "清掉貼圖上假字的配方與紀錄；工具 tools/assets/clean_art_text.py（BG-139）",
+ "textures": {
+  "harbor_plaza__plaza_screen": {
+   "texture": "art/environment/scene_props/harbor_plaza/harbor_plaza__plaza_screen.png",
+   "source_sha256": "e23100df2dc957a5ac61a52c6e3b5cf555de89bcf23b0cadf6276459f34922b8",
+   "source_commit": "550d93cdbd7b",
+   "steps": [
+    {
+     "name": "panel",
+     "polys": [
+      [
+       [
+        276,
+        46
+       ],
+       [
+        376,
+        46
+       ],
+       [
+        376,
+        377
+       ],
+       [
+        276,
+        377
+       ]
+      ]
+     ],
+     "copy_from": [
+      150,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "a0f998434d0ca7a88519bf823f9ff8c96e16739f09c36174076be32a6eccd160"
+     }
     }
+   ],
+   "result_sha256": {
+    "harbor_plaza__plaza_screen.png": "fdf957df2a9428ebe0f8c8bbd0372b11d0c10ed82a3aa7a1fd60b07531162da1",
+    "harbor_plaza__plaza_screen_n.png": "a4b6f1298d3ddb9dbcf0163f5130cd9d5769bdac8f456e49ae7418f2f91faed4"
+   }
+  },
+  "harbor_plaza__notice_board_plaza": {
+   "texture": "art/environment/scene_props/harbor_plaza/harbor_plaza__notice_board_plaza.png",
+   "source_sha256": "289e6b7960521b4baf834daca3c0d566c1eac3307f064d949e9c8ae69552ab72",
+   "source_commit": "550d93cdbd7b",
+   "scale": 4,
+   "steps": [
+    {
+     "name": "paper",
+     "seed": 139,
+     "polys": [
+      [
+       [
+        43,
+        59
+       ],
+       [
+        163,
+        59
+       ],
+       [
+        163,
+        137
+       ],
+       [
+        160,
+        152
+       ],
+       [
+        151,
+        164
+       ],
+       [
+        138,
+        165
+       ],
+       [
+        133,
+        182
+       ],
+       [
+        124,
+        188
+       ],
+       [
+        43,
+        186
+       ]
+      ]
+     ],
+     "prompt": "Remove all the black brush writing and the dotted line from the big sheet of old cream paper. The sheet becomes blank aged paper with the same cream colour, soft gradient, stains and torn edges. Keep everything else unchanged.",
+     "record": {
+      "mask_sha256": "8b06f5cc5c26084eced50cbabc85097027fdd681d71c48eaef1e3c7eb8bcca04",
+      "raw_sha256": "0ea6f6c71975dd2a756c69c78fcb4c537b58a02c8f832543b72235334e57a623",
+      "pixels_sha256": "a659be006465b91d84d57399819fbf063b20a02983476eeccdd141ff6e1c61d2"
+     }
+    },
+    {
+     "name": "pink_poster",
+     "seed": 139,
+     "polys": [
+      [
+       [
+        184,
+        60
+       ],
+       [
+        207,
+        60
+       ],
+       [
+        207,
+        67
+       ],
+       [
+        198,
+        71
+       ],
+       [
+        196,
+        83
+       ],
+       [
+        184,
+        83
+       ]
+      ],
+      [
+       [
+        183,
+        84
+       ],
+       [
+        194,
+        84
+       ],
+       [
+        204,
+        96
+       ],
+       [
+        203,
+        108
+       ],
+       [
+        183,
+        108
+       ]
+      ]
+     ],
+     "prompt": "Remove the lettering from the small faded pink poster. Those places become the plain faded pink background of the poster. Keep the brown figure and everything else unchanged.",
+     "record": {
+      "mask_sha256": "ea64d8b4e5fa45ef137b50b80caadc22341f616ef577e4eefa0fd642bf07a02c",
+      "raw_sha256": "3b9ae41c3b395c1c15163a0bc1e4c60b3b303f844753de221b9a64f3f4fad9ed",
+      "pixels_sha256": "cd15a293e5d8af61947d32fbd1709a8fd708121552ecfb69d93bf0ac9e36f3cc"
+     }
+    },
+    {
+     "name": "pink_poster_line",
+     "smooth": true,
+     "polys": [
+      [
+       [
+        184,
+        106
+       ],
+       [
+        214,
+        106
+       ],
+       [
+        214,
+        107
+       ],
+       [
+        184,
+        107
+       ]
+      ]
+     ],
+     "record": {
+      "pixels_sha256": "e35b55af7718c4d2887c6f3de90454df966d7199d8f8935c3a4d25fb21d0663a"
+     }
+    },
+    {
+     "name": "wave_poster",
+     "smooth": true,
+     "polys": [
+      [
+       [
+        189,
+        118
+       ],
+       [
+        210,
+        123
+       ],
+       [
+        210,
+        128
+       ],
+       [
+        188,
+        122
+       ]
+      ],
+      [
+       [
+        217,
+        124
+       ],
+       [
+        234,
+        129
+       ],
+       [
+        233,
+        134
+       ],
+       [
+        216,
+        130
+       ]
+      ],
+      [
+       [
+        177,
+        167
+       ],
+       [
+        211,
+        175
+       ],
+       [
+        210,
+        182
+       ],
+       [
+        176,
+        176
+       ]
+      ]
+     ],
+     "record": {
+      "pixels_sha256": "05c9723d5075cb960f93f030108c528d1729dc229d12d4ff7bf2bf7df64495e1"
+     }
+    }
+   ],
+   "result_sha256": {
+    "harbor_plaza__notice_board_plaza.png": "dec3a4a6f37e77907733a85f11da658c13b9334120ca1273c8d22946632073d8",
+    "harbor_plaza__notice_board_plaza_n.png": "133bc0ca641a90ce0867ead5ecdb3fd7785207d3261577947efc3d56469aedc1"
+   }
+  },
+  "basement__name_list_board": {
+   "texture": "art/environment/scene_props/basement/basement__name_list_board.png",
+   "source_sha256": "6d4949192b2d33b7b6d6b666da5488a2a5f94eb1722c3293f87a5e1c89e524b0",
+   "source_commit": "550d93cdbd7b",
+   "steps": [
+    {
+     "name": "cards",
+     "scribble": {
+      "gap": 7,
+      "ink": 14,
+      "line": 60
+     },
+     "polys": [
+      [
+       [
+        63,
+        68
+       ],
+       [
+        121,
+        68
+       ],
+       [
+        121,
+        84
+       ],
+       [
+        63,
+        84
+       ]
+      ],
+      [
+       [
+        63,
+        87
+       ],
+       [
+        121,
+        87
+       ],
+       [
+        121,
+        97
+       ],
+       [
+        63,
+        97
+       ]
+      ],
+      [
+       [
+        63,
+        134
+       ],
+       [
+        121,
+        134
+       ],
+       [
+        121,
+        150
+       ],
+       [
+        63,
+        150
+       ]
+      ],
+      [
+       [
+        63,
+        153
+       ],
+       [
+        121,
+        153
+       ],
+       [
+        121,
+        162
+       ],
+       [
+        63,
+        162
+       ]
+      ],
+      [
+       [
+        63,
+        199
+       ],
+       [
+        120,
+        199
+       ],
+       [
+        120,
+        215
+       ],
+       [
+        63,
+        215
+       ]
+      ],
+      [
+       [
+        63,
+        218
+       ],
+       [
+        120,
+        218
+       ],
+       [
+        120,
+        227
+       ],
+       [
+        63,
+        227
+       ]
+      ],
+      [
+       [
+        63,
+        254
+       ],
+       [
+        119,
+        254
+       ],
+       [
+        119,
+        269
+       ],
+       [
+        63,
+        269
+       ]
+      ],
+      [
+       [
+        63,
+        272
+       ],
+       [
+        119,
+        272
+       ],
+       [
+        119,
+        280
+       ],
+       [
+        63,
+        280
+       ]
+      ],
+      [
+       [
+        64,
+        308
+       ],
+       [
+        120,
+        308
+       ],
+       [
+        120,
+        321
+       ],
+       [
+        64,
+        321
+       ]
+      ],
+      [
+       [
+        64,
+        325
+       ],
+       [
+        120,
+        325
+       ],
+       [
+        120,
+        332
+       ],
+       [
+        64,
+        332
+       ]
+      ]
+     ],
+     "record": {
+      "words": 10,
+      "pixels_sha256": "90244e5aaddc753d7ae75c923e13eefee0092a5df333daa3ccb17885be401cf2"
+     }
+    }
+   ],
+   "result_sha256": {
+    "basement__name_list_board.png": "a2d38b3ee8c47968eb33789ec9e1ef98dff13e7a903d000cdff3ba3f280d1f82",
+    "basement__name_list_board_n.png": "42a714819b67bb0a6dd225449b3ffa2857648b2132dfa2ca4b4595cf751b7151"
+   }
+  },
+  "basement__notebook_desk": {
+   "texture": "art/environment/scene_props/basement/basement__notebook_desk.png",
+   "source_sha256": "39675620e13d44ddeec67a86cca23545564e1cbcfb912a6cb149261b8e8fb2bd",
+   "source_commit": "550d93cdbd7b",
+   "steps": [
+    {
+     "name": "gutter",
+     "scribble": {
+      "gap": 4,
+      "ink": 12,
+      "line": 60,
+      "least": 999
+     },
+     "polys": [
+      [
+       [
+        98,
+        100
+       ],
+       [
+        103,
+        100
+       ],
+       [
+        103,
+        111
+       ],
+       [
+        98,
+        111
+       ]
+      ]
+     ],
+     "record": {
+      "words": 0,
+      "pixels_sha256": "0004a64fff036d62d842a61fd5f26e76e254e20763a04e2736c7a07924bc110c"
+     }
+    },
+    {
+     "name": "line_1",
+     "scribble": {
+      "gap": 4,
+      "ink": 12,
+      "line": 60,
+      "least": 3
+     },
+     "polys": [
+      [
+       [
+        79,
+        100
+       ],
+       [
+        97,
+        100
+       ],
+       [
+        97,
+        105
+       ],
+       [
+        79,
+        105
+       ]
+      ],
+      [
+       [
+        104,
+        100
+       ],
+       [
+        113,
+        100
+       ],
+       [
+        113,
+        105
+       ],
+       [
+        104,
+        105
+       ]
+      ]
+     ],
+     "record": {
+      "words": 2,
+      "pixels_sha256": "570201ecf889a0302b778299f2a52bb8a07ac3f0d6c47de2681dbbe8cd1df361"
+     }
+    },
+    {
+     "name": "line_2",
+     "scribble": {
+      "gap": 4,
+      "ink": 12,
+      "line": 60,
+      "least": 3
+     },
+     "polys": [
+      [
+       [
+        79,
+        106
+       ],
+       [
+        97,
+        106
+       ],
+       [
+        97,
+        111
+       ],
+       [
+        79,
+        111
+       ]
+      ],
+      [
+       [
+        104,
+        106
+       ],
+       [
+        132,
+        106
+       ],
+       [
+        132,
+        111
+       ],
+       [
+        104,
+        111
+       ]
+      ]
+     ],
+     "record": {
+      "words": 2,
+      "pixels_sha256": "7c09598455900bea8e72b8895b464ee6a4737e69d8b05c0bc1ca1264f8bc3ceb"
+     }
+    }
+   ],
+   "result_sha256": {
+    "basement__notebook_desk.png": "1766b7b1217ca26438841d5098e3c9c19c90e90f62f635e9a9e2f5924922e21b",
+    "basement__notebook_desk_n.png": "449c6f13ca313ff96776c4e148ff39958fa25ba0ba646cfa4e3dd2f13a434591"
+   }
+  },
+  "basement__fee_ledger": {
+   "texture": "art/environment/scene_props/basement/basement__fee_ledger.png",
+   "source_sha256": "3e51f3cb2e66d16d7e0d54390d5476e1bdacc361a47b99d5b8ba6c8012bfcda3",
+   "source_commit": "550d93cdbd7b",
+   "steps": [
+    {
+     "name": "headers",
+     "scribble": {
+      "gap": 3,
+      "ink": 20,
+      "line": 60,
+      "least": 3
+     },
+     "polys": [
+      [
+       [
+        46,
+        14
+       ],
+       [
+        55,
+        14
+       ],
+       [
+        55,
+        18
+       ],
+       [
+        46,
+        18
+       ]
+      ],
+      [
+       [
+        66,
+        13
+       ],
+       [
+        74,
+        13
+       ],
+       [
+        74,
+        17
+       ],
+       [
+        66,
+        17
+       ]
+      ],
+      [
+       [
+        85,
+        12
+       ],
+       [
+        93,
+        12
+       ],
+       [
+        93,
+        16
+       ],
+       [
+        85,
+        16
+       ]
+      ],
+      [
+       [
+        99,
+        11
+       ],
+       [
+        107,
+        11
+       ],
+       [
+        107,
+        15
+       ],
+       [
+        99,
+        15
+       ]
+      ],
+      [
+       [
+        119,
+        13
+       ],
+       [
+        126,
+        14
+       ],
+       [
+        126,
+        18
+       ],
+       [
+        119,
+        17
+       ]
+      ],
+      [
+       [
+        149,
+        15
+       ],
+       [
+        152,
+        15
+       ],
+       [
+        152,
+        18
+       ],
+       [
+        149,
+        19
+       ]
+      ],
+      [
+       [
+        167,
+        12
+       ],
+       [
+        175,
+        12
+       ],
+       [
+        175,
+        16
+       ],
+       [
+        167,
+        16
+       ]
+      ],
+      [
+       [
+        183,
+        12
+       ],
+       [
+        191,
+        12
+       ],
+       [
+        191,
+        16
+       ],
+       [
+        183,
+        16
+       ]
+      ],
+      [
+       [
+        205,
+        12
+       ],
+       [
+        213,
+        12
+       ],
+       [
+        213,
+        16
+       ],
+       [
+        205,
+        16
+       ]
+      ],
+      [
+       [
+        228,
+        12
+       ],
+       [
+        236,
+        12
+       ],
+       [
+        236,
+        16
+       ],
+       [
+        228,
+        16
+       ]
+      ]
+     ],
+     "record": {
+      "words": 10,
+      "pixels_sha256": "637711488b0eb05315522be4c3c5c50a61822cfecdc51da29f42edf138c58106"
+     }
+    },
+    {
+     "name": "first_row",
+     "scribble": {
+      "gap": 3,
+      "ink": 18,
+      "line": 60,
+      "least": 3
+     },
+     "polys": [
+      [
+       [
+        46,
+        21
+       ],
+       [
+        55,
+        21
+       ],
+       [
+        55,
+        25
+       ],
+       [
+        46,
+        25
+       ]
+      ],
+      [
+       [
+        66,
+        20
+       ],
+       [
+        74,
+        20
+       ],
+       [
+        74,
+        24
+       ],
+       [
+        66,
+        24
+       ]
+      ],
+      [
+       [
+        86,
+        19
+       ],
+       [
+        94,
+        19
+       ],
+       [
+        94,
+        23
+       ],
+       [
+        86,
+        23
+       ]
+      ],
+      [
+       [
+        119,
+        21
+       ],
+       [
+        127,
+        22
+       ],
+       [
+        127,
+        25
+       ],
+       [
+        119,
+        25
+       ]
+      ],
+      [
+       [
+        149,
+        22
+       ],
+       [
+        153,
+        22
+       ],
+       [
+        153,
+        24
+       ],
+       [
+        149,
+        24
+       ]
+      ],
+      [
+       [
+        168,
+        19
+       ],
+       [
+        177,
+        19
+       ],
+       [
+        177,
+        23
+       ],
+       [
+        168,
+        23
+       ]
+      ],
+      [
+       [
+        205,
+        19
+       ],
+       [
+        213,
+        19
+       ],
+       [
+        213,
+        23
+       ],
+       [
+        205,
+        23
+       ]
+      ],
+      [
+       [
+        229,
+        19
+       ],
+       [
+        237,
+        19
+       ],
+       [
+        237,
+        23
+       ],
+       [
+        229,
+        23
+       ]
+      ]
+     ],
+     "record": {
+      "words": 8,
+      "pixels_sha256": "64d47cc4133e39e59b44345138d6352899e758e1ca51949855025941210dc9d8"
+     }
+    },
+    {
+     "name": "numbers",
+     "scribble": {
+      "gap": 2,
+      "ink": 34,
+      "line": 9,
+      "least": 3
+     },
+     "polys": [
+      [
+       [
+        46,
+        27
+       ],
+       [
+        56,
+        27
+       ],
+       [
+        53,
+        137
+       ],
+       [
+        42,
+        137
+       ]
+      ],
+      [
+       [
+        65,
+        26
+       ],
+       [
+        75,
+        26
+       ],
+       [
+        73,
+        135
+       ],
+       [
+        63,
+        135
+       ]
+      ],
+      [
+       [
+        85,
+        25
+       ],
+       [
+        95,
+        25
+       ],
+       [
+        94,
+        134
+       ],
+       [
+        83,
+        134
+       ]
+      ],
+      [
+       [
+        118,
+        27
+       ],
+       [
+        129,
+        27
+       ],
+       [
+        126,
+        135
+       ],
+       [
+        116,
+        135
+       ]
+      ],
+      [
+       [
+        147,
+        27
+       ],
+       [
+        156,
+        27
+       ],
+       [
+        156,
+        135
+       ],
+       [
+        148,
+        135
+       ]
+      ],
+      [
+       [
+        166,
+        25
+       ],
+       [
+        178,
+        25
+       ],
+       [
+        182,
+        134
+       ],
+       [
+        170,
+        134
+       ]
+      ],
+      [
+       [
+        203,
+        25
+       ],
+       [
+        215,
+        25
+       ],
+       [
+        217,
+        134
+       ],
+       [
+        205,
+        134
+       ]
+      ],
+      [
+       [
+        227,
+        25
+       ],
+       [
+        239,
+        25
+       ],
+       [
+        242,
+        134
+       ],
+       [
+        230,
+        134
+       ]
+      ]
+     ],
+     "record": {
+      "words": 112,
+      "pixels_sha256": "930498df556bc27f4e2ee3f597d5884c96ef0ae0a3af0aa6b353afd43c3d7203"
+     }
+    }
+   ],
+   "result_sha256": {
+    "basement__fee_ledger.png": "8bad1aac30a520a59247f918be45fcd1941b827087c03d7ca5bdf7c2495d7ba0",
+    "basement__fee_ledger_n.png": "e06ff92f9e73986f19caa7cc51625091bd7fe721578310a4dbaf7e3cba5b62cf"
+   }
+  },
+  "harbor_plaza__hot_drink_kiosk": {
+   "texture": "art/environment/scene_props/harbor_plaza/harbor_plaza__hot_drink_kiosk.png",
+   "source_sha256": "f503b5d9f5bf17e95abadcb89e16da395b14a2c6c9d34185d595dca3fbc5d8c6",
+   "source_commit": "550d93cdbd7b",
+   "steps": [
+    {
+     "name": "menu_title",
+     "scribble": {
+      "line": 60,
+      "least": 3,
+      "gap": 3,
+      "ink": 12,
+      "flat": true
+     },
+     "polys": [
+      [
+       [
+        265,
+        167
+       ],
+       [
+        289,
+        167
+       ],
+       [
+        289,
+        174
+       ],
+       [
+        265,
+        174
+       ]
+      ],
+      [
+       [
+        265,
+        176
+       ],
+       [
+        289,
+        176
+       ],
+       [
+        289,
+        180
+       ],
+       [
+        265,
+        180
+       ]
+      ]
+     ],
+     "record": {
+      "words": 2,
+      "pixels_sha256": "829f2b49a6de0523d4c656ee9a82020bbc117913bac835d7411fceb0fa69a0ee"
+     }
+    }
+   ],
+   "result_sha256": {
+    "harbor_plaza__hot_drink_kiosk.png": "371b45e435dda8fa5deb66e8be97e9e19f0c1008ca715963d6c27c326870bea1",
+    "harbor_plaza__hot_drink_kiosk_n.png": "f49e2c8caff1973b223c646f57c0d4d8e428e3e44ef10f773054b4f4ff0c0de8"
+   }
+  },
+  "anchor_phone_booth__news_rack": {
+   "texture": "art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__news_rack.png",
+   "source_sha256": "ab70f86bd16471d00ed7577fec2f86db097e07d3d3e121d7c91795d11cd19f45",
+   "source_commit": "550d93cdbd7b",
+   "steps": [
+    {
+     "name": "lid",
+     "scribble": {
+      "line": 60,
+      "least": 3,
+      "gap": 4,
+      "ink": 6,
+      "reach": 9
+     },
+     "polys": [
+      [
+       [
+        181,
+        21
+       ],
+       [
+        266,
+        21
+       ],
+       [
+        266,
+        34
+       ],
+       [
+        181,
+        34
+       ]
+      ]
+     ],
+     "record": {
+      "words": 1,
+      "pixels_sha256": "9f22d30169ebf3c7b9c10fb136d04edd417a6ec284e990708f1500eb1520aabe"
+     }
+    },
+    {
+     "name": "cyan_bar",
+     "scribble": {
+      "line": 60,
+      "least": 3,
+      "gap": 4,
+      "ink": 12,
+      "light": true
+     },
+     "polys": [
+      [
+       [
+        77,
+        168
+       ],
+       [
+        96,
+        168
+       ],
+       [
+        96,
+        175
+       ],
+       [
+        77,
+        175
+       ]
+      ],
+      [
+       [
+        111,
+        167
+       ],
+       [
+        143,
+        167
+       ],
+       [
+        143,
+        176
+       ],
+       [
+        111,
+        176
+       ]
+      ]
+     ],
+     "record": {
+      "words": 3,
+      "pixels_sha256": "6febca34ae75e4cb80be295ea9e3df547a1d8c9299c3e612176856117985842b"
+     }
+    },
+    {
+     "name": "sub_headline",
+     "scribble": {
+      "line": 60,
+      "least": 3,
+      "gap": 3,
+      "ink": 14,
+      "reach": 11
+     },
+     "polys": [
+      [
+       [
+        147,
+        166
+       ],
+       [
+        244,
+        166
+       ],
+       [
+        244,
+        174
+       ],
+       [
+        147,
+        174
+       ]
+      ]
+     ],
+     "record": {
+      "words": 1,
+      "pixels_sha256": "1c7a96acde6b12003802713818a99954eab8015fbd8aee4188e5b05499aa4b92"
+     }
+    },
+    {
+     "name": "second_line",
+     "scribble": {
+      "line": 60,
+      "least": 3,
+      "gap": 3,
+      "ink": 14
+     },
+     "polys": [
+      [
+       [
+        112,
+        223
+       ],
+       [
+        251,
+        223
+       ],
+       [
+        251,
+        230
+       ],
+       [
+        112,
+        230
+       ]
+      ]
+     ],
+     "record": {
+      "words": 2,
+      "pixels_sha256": "215c75b8d8d7bac04ab3c9449c79c5dfc2aa3be73f9724520478c6339d8dbd87"
+     }
+    },
+    {
+     "name": "paper_top",
+     "scribble": {
+      "line": 60,
+      "least": 3,
+      "gap": 3,
+      "ink": 14
+     },
+     "polys": [
+      [
+       [
+        91,
+        128
+       ],
+       [
+        122,
+        128
+       ],
+       [
+        122,
+        133
+       ],
+       [
+        91,
+        133
+       ]
+      ],
+      [
+       [
+        226,
+        130
+       ],
+       [
+        243,
+        130
+       ],
+       [
+        243,
+        134
+       ],
+       [
+        226,
+        134
+       ]
+      ]
+     ],
+     "record": {
+      "words": 2,
+      "pixels_sha256": "fb68b7486c2807e5ea3c69bf55a5d6c11ac5e4941697104230ccfe919d9e1d5b"
+     }
+    },
+    {
+     "name": "photo_corner",
+     "scribble": {
+      "line": 60,
+      "least": 3,
+      "gap": 3,
+      "ink": 14
+     },
+     "polys": [
+      [
+       [
+        215,
+        179
+       ],
+       [
+        239,
+        179
+       ],
+       [
+        239,
+        189
+       ],
+       [
+        215,
+        189
+       ]
+      ]
+     ],
+     "record": {
+      "words": 1,
+      "pixels_sha256": "a79e10b40177803e1edf733245c4ddce17d03738a48b4065b2803361171a86f9"
+     }
+    },
+    {
+     "name": "magazine",
+     "smooth": true,
+     "polys": [
+      [
+       [
+        328,
+        62
+       ],
+       [
+        355,
+        62
+       ],
+       [
+        355,
+        70
+       ],
+       [
+        328,
+        70
+       ]
+      ]
+     ],
+     "record": {
+      "pixels_sha256": "37f64295dfc7865325cb27946e5f7c4debdbd8c591f21cd9a7d206b84339adb1"
+     }
+    },
+    {
+     "name": "magazine_corner",
+     "smooth": true,
+     "polys": [
+      [
+       [
+        336,
+        133
+       ],
+       [
+        344,
+        133
+       ],
+       [
+        344,
+        138
+       ],
+       [
+        336,
+        138
+       ]
+      ]
+     ],
+     "record": {
+      "pixels_sha256": "33e1ec03855219c1a525f31db9f8b5373f08ef7db8096305759c106024fcc4d6"
+     }
+    }
+   ],
+   "result_sha256": {
+    "anchor_phone_booth__news_rack.png": "08efcc39577b1529fe7dec32aea345f1320137c341dd6a5451bd9b224fb81a73",
+    "anchor_phone_booth__news_rack_n.png": "ea85cb7c7c005985369d48337a404f6ba58e0a5e551ce4ad3dcdb3f3b502b5ae"
+   }
+  },
+  "pawnshop_kitchen__water_urn": {
+   "texture": "art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__water_urn.png",
+   "source_sha256": "907224cf90a80e0a2c763c35d18226e52e6b0098e3e0b6168cd28164dbe97151",
+   "source_commit": "550d93cdbd7b",
+   "steps": [
+    {
+     "name": "tag",
+     "scribble": {
+      "line": 60,
+      "least": 3,
+      "gap": 3,
+      "ink": 24
+     },
+     "polys": [
+      [
+       [
+        218,
+        82
+       ],
+       [
+        233,
+        82
+       ],
+       [
+        233,
+        92
+       ],
+       [
+        218,
+        92
+       ]
+      ],
+      [
+       [
+        222,
+        93
+       ],
+       [
+        238,
+        93
+       ],
+       [
+        238,
+        103
+       ],
+       [
+        222,
+        103
+       ]
+      ],
+      [
+       [
+        226,
+        104
+       ],
+       [
+        241,
+        104
+       ],
+       [
+        241,
+        111
+       ],
+       [
+        226,
+        111
+       ]
+      ],
+      [
+       [
+        230,
+        113
+       ],
+       [
+        246,
+        113
+       ],
+       [
+        246,
+        125
+       ],
+       [
+        230,
+        125
+       ]
+      ]
+     ],
+     "record": {
+      "words": 3,
+      "pixels_sha256": "be862baba2d479523878105856623efbcd5b432b2ac069882e37f430038a34ef"
+     }
+    }
+   ],
+   "profile": "cylinder",
+   "result_sha256": {
+    "pawnshop_kitchen__water_urn.png": "f9434a0749d6a5bfe533b5a850097622ad13360ddc4bc434c45444f1c43b3292",
+    "pawnshop_kitchen__water_urn_n.png": "1d2eb375a6d452a2692d7fc3bba3363d1373ed1de3ef421b79686f03ed323769"
+   }
+  },
+  "pawnshop_kitchen__tear_off_calendar": {
+   "texture": "art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar.png",
+   "source_sha256": "2830610ecfc4fff5144b59e1033af9c27548295a844ec3555b645b87ac332bbd",
+   "source_commit": "550d93cdbd7b",
+   "steps": [
+    {
+     "name": "weekdays",
+     "scribble": {
+      "line": 60,
+      "least": 3,
+      "gap": 2,
+      "ink": 20
+     },
+     "polys": [
+      [
+       [
+        22,
+        115
+       ],
+       [
+        97,
+        115
+       ],
+       [
+        97,
+        119
+       ],
+       [
+        22,
+        119
+       ]
+      ]
+     ],
+     "record": {
+      "words": 6,
+      "pixels_sha256": "bfea0086b692a9740ac429fb929459b12278078b2d424946327bae602a3c9383"
+     }
+    },
+    {
+     "name": "numbers",
+     "scribble": {
+      "line": 60,
+      "least": 3,
+      "gap": 2,
+      "ink": 30,
+      "neutral": true
+     },
+     "polys": [
+      [
+       [
+        24,
+        122
+       ],
+       [
+        101,
+        122
+       ],
+       [
+        101,
+        129
+       ],
+       [
+        24,
+        129
+       ]
+      ],
+      [
+       [
+        24,
+        136
+       ],
+       [
+        101,
+        136
+       ],
+       [
+        101,
+        142
+       ],
+       [
+        24,
+        142
+       ]
+      ],
+      [
+       [
+        24,
+        147
+       ],
+       [
+        101,
+        147
+       ],
+       [
+        101,
+        154
+       ],
+       [
+        24,
+        154
+       ]
+      ],
+      [
+       [
+        24,
+        158
+       ],
+       [
+        101,
+        158
+       ],
+       [
+        101,
+        165
+       ],
+       [
+        24,
+        165
+       ]
+      ],
+      [
+       [
+        28,
+        169
+       ],
+       [
+        72,
+        169
+       ],
+       [
+        72,
+        175
+       ],
+       [
+        28,
+        175
+       ]
+      ]
+     ],
+     "record": {
+      "words": 23,
+      "pixels_sha256": "7111997e581d0d24571d276974d89d3191ccb0a3f5110f7df61fd1864aee2151"
+     }
+    },
+    {
+     "name": "small_mark",
+     "scribble": {
+      "line": 60,
+      "least": 999,
+      "gap": 2,
+      "ink": 30,
+      "reach": 11
+     },
+     "polys": [
+      [
+       [
+        75,
+        54
+       ],
+       [
+        84,
+        54
+       ],
+       [
+        84,
+        63
+       ],
+       [
+        75,
+        63
+       ]
+      ]
+     ],
+     "record": {
+      "words": 0,
+      "pixels_sha256": "50e895fe42fae5c7f7919c8ce1f894b312ff2b0d534e3e66b9c67ccadde5e6e5"
+     }
+    }
+   ],
+   "result_sha256": {
+    "pawnshop_kitchen__tear_off_calendar.png": "48e24ea44ec1cce56d193524cd32a0a48b76fbfe4c1495b4dfcc284a9e14d1af",
+    "pawnshop_kitchen__tear_off_calendar_n.png": "9a556b54de103e93ed290d0e53e27eb0a39cbdbf81a9a69e9416c9651fd49566"
+   }
+  },
+  "recording_booth__script_sheets": {
+   "texture": "art/environment/scene_props/recording_booth/recording_booth__script_sheets.png",
+   "source_sha256": "893ac8332f936e42d1186f9673fd8950b27b510ef35b981fef198ec8f712be0e",
+   "source_commit": "550d93cdbd7b",
+   "steps": [
+    {
+     "name": "names",
+     "scribble": {
+      "line": 60,
+      "least": 3,
+      "gap": 2,
+      "ink": 24,
+      "neutral": true,
+      "edge": 5,
+      "flat": true
+     },
+     "polys": [
+      [
+       [
+        17,
+        98
+       ],
+       [
+        73,
+        98
+       ],
+       [
+        73,
+        111
+       ],
+       [
+        80,
+        114
+       ],
+       [
+        84,
+        116
+       ],
+       [
+        90,
+        118
+       ],
+       [
+        100,
+        121
+       ],
+       [
+        108,
+        123
+       ],
+       [
+        112,
+        125
+       ],
+       [
+        119,
+        128
+       ],
+       [
+        126,
+        131
+       ],
+       [
+        134,
+        133
+       ],
+       [
+        138,
+        136
+       ],
+       [
+        146,
+        139
+       ],
+       [
+        158,
+        144
+       ],
+       [
+        164,
+        146
+       ],
+       [
+        170,
+        148
+       ],
+       [
+        170,
+        157
+       ],
+       [
+        100,
+        160
+       ],
+       [
+        17,
+        162
+       ]
+      ],
+      [
+       [
+        80,
+        97
+       ],
+       [
+        146,
+        97
+       ],
+       [
+        146,
+        126
+       ],
+       [
+        141,
+        124
+       ],
+       [
+        136,
+        122
+       ],
+       [
+        130,
+        120
+       ],
+       [
+        124,
+        118
+       ],
+       [
+        118,
+        116
+       ],
+       [
+        108,
+        112
+       ],
+       [
+        100,
+        109
+       ],
+       [
+        92,
+        107
+       ],
+       [
+        87,
+        105
+       ],
+       [
+        84,
+        104
+       ],
+       [
+        80,
+        102
+       ]
+      ],
+      [
+       [
+        151,
+        112
+       ],
+       [
+        168,
+        112
+       ],
+       [
+        168,
+        132
+       ],
+       [
+        165,
+        131
+       ],
+       [
+        158,
+        129
+       ],
+       [
+        151,
+        126
+       ]
+      ]
+     ],
+     "record": {
+      "words": 64,
+      "pixels_sha256": "d30b9521e7b8f8d3d5f0fcde180427c68189c53c8eb47264f0fcfe131128602e"
+     }
+    }
+   ],
+   "result_sha256": {
+    "recording_booth__script_sheets.png": "61eab3c3d8a1d5cb455c9a4c5327f835c7611d7c2d1678ea26b160b2e131f1d8",
+    "recording_booth__script_sheets_n.png": "6a6d20cd9226bbc91feec39232edaf7bd8d4920014e3879e8d8ef369cc78a544"
+   }
+  },
+  "pawnshop_front__pawn_sign": {
+   "texture": "art/environment/scene_props/pawnshop_front/pawnshop_front__pawn_sign.png",
+   "source_sha256": "1ca7b6a66fbdcbd3b4b6ad1beacddcac137d2e77228c4cceb796891fd9f59b65",
+   "source_commit": "550d93cdbd7b",
+   "steps": [
+    {
+     "name": "mo_to_me",
+     "neon": {
+      "core": [
+       225,
+       170,
+       90
+      ],
+      "learn": [
+       80,
+       118,
+       300,
+       184
+      ],
+      "width": 3.8,
+      "strokes": [
+       [
+        [
+         158.5,
+         154.8
+        ],
+        [
+         147,
+         161.6
+        ],
+        [
+         160,
+         164.2
+        ]
+       ],
+       [
+        [
+         169.5,
+         157.2
+        ],
+        [
+         149.5,
+         172.5
+        ],
+        [
+         176,
+         172.3
+        ]
+       ],
+       [
+        [
+         171.5,
+         163.5
+        ],
+        [
+         179,
+         175
+        ]
+       ]
+      ]
+     },
+     "polys": [
+      [
+       [
+        143,
+        155
+       ],
+       [
+        152,
+        154
+       ],
+       [
+        156,
+        152
+       ],
+       [
+        168,
+        154
+       ],
+       [
+        181,
+        155
+       ],
+       [
+        187,
+        168
+       ],
+       [
+        187,
+        184
+       ],
+       [
+        141,
+        184
+       ],
+       [
+        142,
+        165
+       ]
+      ]
+     ],
+     "record": {
+      "pixels_sha256": [
+       "504b7c01f70d6dc388072b0396bfe4c43c6da6263afb29b52b50b199d71a69bb",
+       "95961f2228b2247921b259731d8471845009f6b3441aa82f82287ef48eba384a"
+      ]
+     }
+    }
+   ],
+   "result_sha256": {
+    "pawnshop_front__pawn_sign.png": "8859db9c6035ca1aae1dc5f8067945b22d67d00310b23aab0eea1f7c46ed8033",
+    "pawnshop_front__pawn_sign_glow.png": "96398d1feb3ae0a6c77aa3df2914f153e4e6f86c12ed114bf291012fe9dfd38b",
+    "pawnshop_front__pawn_sign_n.png": "8bd909336966be7cc6ef31e8fde4f425daac2ece1b7911b7c1ca1a90a301270a"
+   }
+  },
+  "basement_door__locked_iron_door": {
+   "texture": "art/environment/scene_props/basement_door/basement_door__locked_iron_door.png",
+   "source_sha256": "9f31ec7580a080a627f90f26c9ea9e76737ee8e596d4b44c199f6126e75a9757",
+   "source_commit": "550d93cdbd7b",
+   "steps": [
+    {
+     "name": "bie_nub",
+     "copy_from": [
+      -5,
+      0
+     ],
+     "polys": [
+      [
+       [
+        103,
+        158
+       ],
+       [
+        106,
+        158
+       ],
+       [
+        106,
+        162
+       ],
+       [
+        103,
+        162
+       ]
+      ]
+     ],
+     "glow": true,
+     "record": {
+      "pixels_sha256": "14254cde66ca4bfdc294bedd4c53074c460820f95a80599b8d5860e2c08d7f8d"
+     }
+    }
+   ],
+   "result_sha256": {
+    "basement_door__locked_iron_door.png": "e3b36cceeecdf008caa53eaa6dae7b41884c5752c785f3d251306bbfdca13bf4",
+    "basement_door__locked_iron_door_glow.png": "974ce2bd1e92527773501a825c6c7367e462037a4635daa6f69aceeed6c662ea",
+    "basement_door__locked_iron_door_n.png": "78d72e0501c84670e82b0fc2f0017d19eba636c55e8e7817e3debbc10086d9e7"
+   }
+  },
+  "basement_door__locked_iron_door_unlit": {
+   "texture": "art/environment/scene_props/basement_door/basement_door__locked_iron_door_unlit.png",
+   "source_sha256": "06c7556f7faa2998570b0b383490644f7fda98a6dca9f6d612d257d36825b9c9",
+   "source_commit": "550d93cdbd7b",
+   "steps": [
+    {
+     "name": "bie_nub",
+     "copy_from": [
+      -5,
+      0
+     ],
+     "polys": [
+      [
+       [
+        103,
+        158
+       ],
+       [
+        106,
+        158
+       ],
+       [
+        106,
+        162
+       ],
+       [
+        103,
+        162
+       ]
+      ]
+     ],
+     "record": {
+      "pixels_sha256": "24437a93ed0ad809f95a74a80491193a58239bde26492bbd466e89ad2b12cd0d"
+     }
+    }
+   ],
+   "result_sha256": {
+    "basement_door__locked_iron_door_unlit.png": "881dba0cd8b16aee8c5041e0b9b33a0bd73cfe1fe8a823a35f66606b1f693350"
+   }
   }
+ }
 }
