@@ -31,6 +31,15 @@
   "ch2_t_s01_revisit": [
    ["ch2_t_s01_revisit_01","錢已經對過了，茶在樓上，別讓她等喔。","金は照合済みだよ。お茶は2階にある。待たせるんじゃないよ。","The money's checked. The tea's upstairs. Don't keep her waiting.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch2_t_counter_handoff": [
+   ["ch2_t_counter_handoff_01","我上去一下，櫃台你顧著喔。","ちょっと上に行ってくる。帳場を頼むよ。","I'm going upstairs for a bit. Mind the counter.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_counter_handoff_02","票對不上的不收，來路說不清的也不收。","札が合わないものは受けない。出どころを言えないものも受けない。","No matching ticket, don't take it. No clear source, don't take it either.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_counter_handoff_03","那對得上的呢？","じゃあ、合うものは？","And if it matches?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch2_t_counter_handoff_04","對得上，照老規矩借啦。","合うなら、いつも通りに貸せばいい。","If it matches, lend the usual way.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_t_counter_camera": [
+   ["ch2_t_counter_camera_01","這號碼是磨過的，報失名單上有喔。","この番号は削ってあるね。紛失届の名簿に載ってるよ。","This serial's been filed down. It's on the stolen list.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch2_t_s02_intro": [
    ["ch2_t_s02_intro_01","這臺還有電，喇叭為什麼沒聲音？","まだ電気は来てる。なのに、スピーカーから音が出ないのはなぜ？","It still has power. Why isn't the speaker making any sound?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_s02_intro_02","上次摔到接線鬆了，零件盒有同一款接頭。你要修就拿，別拿槍託敲喔。","前に落としたとき、配線が緩んだんだ。部品箱に同じ型のコネクタがあるから、直すなら持っていきな。銃床で叩くんじゃないよ。","It came loose when it fell last time. The parts box has the same connector, so take one if you're fixing it. And don't whack it with your rifle butt.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
@@ -216,6 +225,12 @@
    ["ch2_t_s08_banyan_01","我賣涼茶賣到這把年紀，鷺年輕時把我攤子打翻，賠了三倍，還先付十年的茶錢。","わしはこの年まで涼茶を売ってきた。鷺が若い頃にわしの屋台をひっくり返して、弁償に三倍払い、さらに十年分のお茶代まで先払いしたんじゃ。","I've sold cooling tea all my life. When Egret was young, she knocked over my stall, paid three times the damages, and even prepaid ten years of tea money.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
    ["ch2_t_s08_banyan_02","她現在連茶都拿來借人情。","今じゃ、お茶まで人情の貸し借りに使ってるね。","Now she even uses tea to call in favors.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
    ["ch2_t_s08_banyan_03","她以前最難相處，現在最好說話。以前她總說下回再賠，後來不敢拖了。","昔は一番手を焼いた子なのに、今は一番話が通じる。昔は『次に払う』が口癖だったが、もう先延ばしにはしなくなった。","She used to be the hardest to deal with, and now she's the easiest to talk to. She always said she'd pay next time, but she stopped putting it off.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
+  ],
+  "ch2_t_s08_banyan_revisit_watch_taken": [
+   ["ch2_t_s08_banyan_revisit_watch_taken_01","喝茶賒帳我也記著，錶下個月就去贖。","茶の掛けも覚えてるよ。時計は来月請け出しに行く。","I remember the tea on credit too. I'll redeem the watch next month.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
+  ],
+  "ch2_t_s08_banyan_revisit_watch_returned": [
+   ["ch2_t_s08_banyan_revisit_watch_returned_01","錶沒當成，這個月的茶錢我再想辦法。","時計は質に入らなかった。今月の茶代はどうにかするさ。","The watch didn't get pawned. I'll find this month's tea money somehow.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
   ],
   "ch2_t_s08_banyan_revisit": [
    ["ch2_t_s08_banyan_revisit_01","喝茶賒帳我也記著，別裝沒聽見。","茶の掛けも覚えてるよ。聞こえないふりはするんじゃない。","I've written down the tea on credit too, so don't pretend you didn't hear.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]

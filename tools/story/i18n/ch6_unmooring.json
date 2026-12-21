@@ -16,7 +16,7 @@
   "ja": "次章　日照"
  },
  "廣場喇叭在待機。先用電話亭聯絡燈。": {
-  "en": "The plaza speaker is on standby. Call Lamp from the phone booth first.",
+  "en": "The plaza speaker is on standby. Call Wick from the phone booth first.",
   "ja": "広場のスピーカーは待機中だ。先に電話ボックスから灯に連絡しよう。"
  },
  "我是蘇，負責這裡的播報。妳到橋頭等白燈亮，我請人把高架放下來。": {
@@ -64,7 +64,7 @@
   "ja": "港の広場から中継所へ"
  },
  "燈已轉告公開帳本的請託。蘇在廣場的喇叭等凜。": {
-  "en": "Lamp passed on the request. Wake is waiting on the plaza speaker.",
+  "en": "Wick passed on the request. Wake is waiting on the plaza speaker.",
   "ja": "灯が帳簿公開の頼みを伝えた。蘇が広場のスピーカーで凛を待っている。"
  },
  "已到中繼站前庭，確認水位。": {
@@ -332,7 +332,7 @@
   "ja": "家の外で誰かが待ってる。凜に来てほしい。連絡できる？"
  },
  "臨時線只有一條欸。電話接給凜，蘇那邊的監聽就得停。": {
-  "en": "There's only one temporary line, okay? If I put the call through to Rin, Su's monitor feed has to stop.",
+  "en": "There's only one temporary line, okay? If I put the call through to Rin, Wake's monitor feed has to stop.",
   "ja": "仮設の回線は一本しかないんだよね。電話を凛に回したら、蘇のほうの監視は止めるしかない。"
  },
  "把電話轉給凜": {
@@ -392,7 +392,7 @@
   "ja": "制御室の来電を確認する"
  },
  "從錄音室接上燈的監聽畫面，再決定要怎麼處理來電。": {
-  "en": "Connect to Lamp's monitor feed from the booth and decide what to do with the call.",
+  "en": "Connect to Wick's monitor feed from the booth and decide what to do with the call.",
   "ja": "録音室から灯の監聴画面に接続し、来電をどう扱うか決める。"
  },
  "已保存來電的去向。": {
@@ -460,8 +460,8 @@
   "ja": "まず明るい角まで一緒に来て。傘は自分で持つ。"
  },
  "鄰居在門燈下等著，手上有阿梨留下的傘。要聽她轉話嗎？": {
-  "en": "A neighbor is waiting beneath the light with Ali's umbrella. Would you like to hear her message?",
-  "ja": "街灯の下に、アーリーの傘を持った近所の人が待っている。伝言を聞く？"
+  "en": "A neighbor is waiting beneath the light with Pear's umbrella. Would you like to hear her message?",
+  "ja": "街灯の下に、梨の傘を持った近所の人が待っている。伝言を聞く？"
  },
  "聽鄰居轉話": {
   "en": "Hear the neighbor's message",
@@ -488,19 +488,19 @@
   "ja": "会う気になったら、また来る。"
  },
  "阿梨自己拿著傘，往亮著燈的路口走。後門已經打開。": {
-  "en": "Ali took her umbrella to the lit corner. The rear door is open.",
-  "ja": "アーリーは自分で傘を持って明るい角へ向かった。裏口は開いている。"
+  "en": "Pear took her umbrella to the lit corner. The rear door is open.",
+  "ja": "梨は自分で傘を持って明るい角へ向かった。裏口は開いている。"
  },
  "傘留在門燈下。阿梨會自己決定何時見人，後門可以走。": {
-  "en": "The umbrella waits under the porch light. Ali will decide when to see people. You can use the rear door.",
-  "ja": "傘は玄関灯の下にある。人に会う時期はアーリーが決める。裏口から先へ進める。"
+  "en": "The umbrella waits under the porch light. Pear will decide when to see people. You can use the rear door.",
+  "ja": "傘は玄関灯の下にある。人に会う時期は梨が決める。裏口から先へ進める。"
  },
  "沿雨巷找阿梨": {
-  "en": "Find Ali through the rain",
-  "ja": "雨の路地でアーリーを探す"
+  "en": "Find Pear through the rain",
+  "ja": "雨の路地で梨を探す"
  },
  "燈把電話接給凜。從前庭去市集外街，沿路找熟悉的屋號。": {
-  "en": "Lamp forwarded the call. Leave the relay yard for the market side street and look for the right door.",
+  "en": "Wick forwarded the call. Leave the relay yard for the market side street and look for the right door.",
   "ja": "灯が電話を凜につないだ。前庭から市場の外通りに出て、家の番地を探そう。"
  },
  "收到門廊的回覆，可以沿市集路口返回。": {
@@ -659,5 +659,100 @@
   "ja": "帽子のつばの名前で、診療所の記録を照合する。",
   "en": "Check the clinic records against the name on the hat brim.",
   "note": "6.11 SQ4 支線目標"
+ },
+ "你擋著門了，讓我看一眼外面。": {
+  "ja": "ドアの前に立ってるわよ。ちょっと外を見せてちょうだい。",
+  "en": "You're blocking the door. Let me have a look outside.",
+  "note": "6.06 棘的母親（先斷線時）：不知道擋在前面的是兒子，語氣平常"
+ },
+ "通過屋頂，在棘的兩條命之間決定是否斷開連線。": {
+  "ja": "屋上を抜ける。棘の二つの命のあいだで、リンクを切るかどうか決める。",
+  "en": "Get across the roof. Between Thorn's two lives, decide whether to cut the link.",
+  "note": "6.06 目標"
+ },
+ "斷開棘的復原連線": {
+  "ja": "棘の復元リンクを切る",
+  "en": "Cut Thorn's restoration link",
+  "note": "6.06 斷線箱的選項"
+ },
+ "拒絕復原": {
+  "ja": "復元を拒否する",
+  "en": "Refuse restoration",
+  "note": "6.06 棘自己按下的按鈕"
+ },
+ "鑰匙在我身上。": {
+  "ja": "鍵は私が持っています。",
+  "en": "I have the key.",
+  "note": "6.06 棘（BOSS_THORN.md 第 6 節）：沒有鑰匙去碰斷線箱時，照程序告知"
+ },
+ "這串裡有斷線箱的鑰匙。": {
+  "ja": "この束に、遮断箱の鍵がある。",
+  "en": "One of these keys opens the cutoff box.",
+  "note": "6.06 凜（BOSS_THORN.md 第 6 節）：撿起棘掉的鑰匙"
+ },
+ "椅子讀了她一次，他就站起來了。": {
+  "ja": "椅子が母親を一度読み取ったら、あいつが立ち上がった。",
+  "en": "The chair read her once, and he got back up.",
+  "note": "6.06 凜（BOSS_THORN.md 第 6 節）：看見棘第一次倒下後爬起來"
+ },
+ "他把電導到那個夾子上。": {
+  "ja": "あのクランプに電気を流してる。",
+  "en": "He's running the current into that clamp.",
+  "note": "6.06 凜（BOSS_THORN.md 第 10 節）：兩次召雷都沒打掉夾子時的提示"
+ },
+ "播出中斷，待續": {
+  "ja": "放送中断・続きあり",
+  "en": "Broadcast interrupted, to be continued",
+  "note": "6.07 廣播牌（轉接）"
+ },
+ "接聽來電": {
+  "ja": "電話に出る",
+  "en": "Answer the call",
+  "note": "6.08 話筒的選項"
+ },
+ "看看老 K": {
+  "ja": "老Kの様子を見る",
+  "en": "Check on Old K",
+  "note": "6.10 主動靠近的選項"
+ },
+ "她不吃紅蘿蔔。我每次都切得很細，她每次都挑出來，一根不剩。": {
+  "ja": "あの子はにんじんを食べない。毎回細かく刻むのに、毎回よけるんだ。ひとつ残らずな。",
+  "en": "She doesn't eat carrots. I cut them up fine every time, and every time she picks them out, every last one.",
+  "note": "6.10 M6 老 K 的記憶：和第五章舊椅筆記「她不吃紅蘿蔔」是同一件事，用字要對得上"
+ },
+ "他們把床收回去了。我想先找一處能讓她睡整晚的地方。": {
+  "ja": "ベッドを取り上げられた。まずは、母さんが朝まで眠れる場所を探したい。",
+  "en": "They took her bed back. First I want to find somewhere she can sleep through the night.",
+  "note": "6.11 SQ5 燈：她＝他的母親"
+ },
+ "我先去問灰道安養處。等他們答應，我再回來問你。": {
+  "ja": "先に灰道の療養所に聞いてくる。受けてくれるなら、戻ってきてどうするか聞く。",
+  "en": "I'll ask the care home on the service passage first. If they say yes, I'll come back and ask you.",
+  "note": "6.11 SQ5 凜：灰道照第五章的譯法 service passage"
+ },
+ "她今晚可以在外側休息。真要換地方，我會把她用得上的東西交給接手的人。": {
+  "ja": "今夜は外側で休んでいただけます。本当に移ることになったら、お使いのものは引き継ぐ方にお渡しします。",
+  "en": "She can rest on the outer side tonight. If she really does have to move, I'll hand the things she uses to whoever takes over.",
+  "note": "6.11 SQ5 當班照護者"
+ },
+ "先問燈母親今晚住哪裡。": {
+  "ja": "まず、母親が今夜どこで休むのか灯に聞く。",
+  "en": "First, ask Wick where his mother is staying tonight.",
+  "note": "6.11 SQ5 支線目標"
+ },
+ "廣播站外的電話已接通。妳到亭子試話後，這裡就能列進妳的港區線路。": {
+  "ja": "放送局の外の電話がつながりました。ボックスで通話を試していただければ、ここを港区の回線に加えられます。",
+  "en": "The phone outside the broadcast station is connected. Once you test it at the booth, it can be added to your harbor lines.",
+  "note": "6.12 送達確認"
+ },
+ "我記得位置了。在廣場看見雙白燈，就走高架過來。": {
+  "ja": "場所は覚えた。広場で白い灯が二つ見えたら、高架を渡ってくる。",
+  "en": "I'll remember where it is. When I see the twin white lights from the plaza, I'll come over on the overpass.",
+  "note": "6.12 凜"
+ },
+ "經過廣播站時，到 B10 試話並登記。": {
+  "ja": "放送局を通るとき、B10で通話を試して登録する。",
+  "en": "When you pass the broadcast station, test the phone at B10 and register it.",
+  "note": "6.12 目標"
  }
 }

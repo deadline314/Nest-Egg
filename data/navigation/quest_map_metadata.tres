@@ -4477,7 +4477,7 @@ localized_prompts = Dictionary[String, String]({
 requires_flag = &"ch5_ledger_broadcast_requested"
 locked_text = "先在電話亭聯絡燈，確認公開帳本的請託。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Call Lamp about publishing the ledger first.",
+"en": "Call Wick about publishing the ledger first.",
 "ja": "先に電話ボックスから灯に帳簿公開を頼む。"
 })
 width = 30
@@ -4579,8 +4579,8 @@ localized_prompts = Dictionary[String, String]({
 requires_flag = &"ch6_ali_rain_arrival_resolved"
 locked_text = "先在亮處確認阿梨的回覆。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Confirm Ali's reply at the lit porch first.",
-"ja": "まず明るい玄関先でアーリーの返事を確認する。"
+"en": "Confirm Pear's reply at the lit porch first.",
+"ja": "まず明るい玄関先で梨の返事を確認する。"
 })
 width = 30
 height = 63
@@ -4598,8 +4598,8 @@ localized_prompts = Dictionary[String, String]({
 requires_flag = &"ch6_ali_rain_arrived_on_time"
 locked_text = "便門依阿梨的回覆開放。"
 localized_locked_text = Dictionary[String, String]({
-"en": "The eaves gate opens after Ali responds.",
-"ja": "アーリーの返事のあとで勝手口が開く。"
+"en": "The eaves gate opens after Pear responds.",
+"ja": "梨の返事のあとで勝手口が開く。"
 })
 width = 30
 height = 63
@@ -4610,8 +4610,8 @@ script = ExtResource("1_fuu4v")
 id = &"ch6_ali_homefront"
 display_name = "阿梨家門廊"
 localized_names = Dictionary[String, String]({
-"en": "Ali's Porch",
-"ja": "アーリーの玄関先"
+"en": "Pear's Porch",
+"ja": "梨の玄関先"
 })
 height = 24
 legend = Dictionary[String, Resource]({
@@ -4674,7 +4674,7 @@ localized_prompts = Dictionary[String, String]({
 requires_flag = &"ali_call_relayed"
 locked_text = "先從錄音室接到燈轉來的電話。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Receive the forwarded call from Lamp in the booth first.",
+"en": "Receive the forwarded call from Wick in the booth first.",
 "ja": "まず録音室で灯からの転送電話を受ける。"
 })
 width = 30
@@ -5076,8 +5076,8 @@ localized_prompts = Dictionary[String, String]({
 requires_flag = &"ch6_ali_rain_arrived_on_time"
 locked_text = "沿乾台到便門應聲，先和阿梨確認去哪裡。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Reach the eaves gate and ask Ali where she wants to go.",
-"ja": "乾いた足場から勝手口に行き、どこへ向かうかアーリーに尋ねる。"
+"en": "Reach the eaves gate and ask Pear where she wants to go.",
+"ja": "乾いた足場から勝手口に行き、どこへ向かうか梨に尋ねる。"
 })
 width = 30
 height = 63
@@ -5104,8 +5104,8 @@ localized_prompts = Dictionary[String, String]({
 requires_flag = &"ch6_ali_rain_arrival_resolved"
 locked_text = "後門在阿梨回覆後才開放。"
 localized_locked_text = Dictionary[String, String]({
-"en": "The rear door opens after Ali responds.",
-"ja": "アーリーの返事のあとで裏口が開く。"
+"en": "The rear door opens after Pear responds.",
+"ja": "梨の返事のあとで裏口が開く。"
 })
 width = 30
 height = 63
@@ -5740,16 +5740,16 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch5_gray_path.tres": "c3cca9766c9a9131aaba3de31207e81e803aad55e6f3949bccab1da0997440a7",
 "res://data/levels/ch5_harbor_street.tres": "9244906170307efff1a3c2ba663e55dd3d7cc4235b60ba2839cf3b479f8b74e0",
 "res://data/levels/ch5_pawnshop.tres": "c0abf661fa22b4a2cbc313809dc222e604337f4232634430cee36d7c1945c853",
-"res://data/levels/ch5_phone_alley.tres": "20aa49a6181c47a336444e8e097ad4164fdae7b4eacf851dc0b30d1e14319e6e",
+"res://data/levels/ch5_phone_alley.tres": "fdf21e4892c60d5adc475cb94f5281dfd85c5310aefdc442286b4dba398fc708",
 "res://data/levels/ch5_revival_lounge.tres": "f75761e783dc154a58e26ea02dbab2c432a12b7100ef2a1b30477813854fc9e7",
-"res://data/levels/ch6_ali_homefront.tres": "cb10665fd2c556529db96ce5f16cf51367646206a54e60e03e4b845e64beaba4",
-"res://data/levels/ch6_broadcast_outside.tres": "b6724e4076e665f681fafb2b2bbb9eceea3488bd1c3f00a815dc3a5c8cc13696",
+"res://data/levels/ch6_ali_homefront.tres": "2c128d632c9341a425f017301d6d0c69405e0b89af82482e23416655458de73f",
+"res://data/levels/ch6_broadcast_outside.tres": "aba6c1d38660759b691c01a2d9d41a1e9b398a3980758e816dd350656ef51c48",
 "res://data/levels/ch6_broadcast_overpass.tres": "7b2153ae31dfafc0755fd4da0b658de506cda599c4ffb6824a4491c71a5ca40e",
 "res://data/levels/ch6_broadcast_roof.tres": "031b354fccd5674ce21f588bcf05116d2e6129f65f1f3e92650cd7aa5628c511",
 "res://data/levels/ch6_harbor_plaza.tres": "3a6b69ecc350d12fd9768f6d8673c3d53ad8a9dec3593762f2b576cb1f5a9aaf",
 "res://data/levels/ch6_pawnshop.tres": "4d3859bd7b5c4a024346fe6693378a00d807f0ec224666232a9c22fbac3c8b10",
 "res://data/levels/ch6_pawnshop_bath.tres": "a6c761215e9f4583c12cb5767506a57e72a8c744ee2fe1d34198c848f73ef988",
-"res://data/levels/ch6_rain_chase_alley.tres": "aae0abf3c0608eae87942e32a8be33405af85f7290c51d20e7c3bdf67b99526e",
+"res://data/levels/ch6_rain_chase_alley.tres": "0867ebe3bc9845dd5a4703a88febc573de958db736821e301d2d33e9486a333b",
 "res://data/levels/ch6_recording_booth.tres": "ab2895b634be7386e555cdd151e40ad28ebcabc9a3e1f4613c666018db527cc6",
 "res://data/levels/level_01.tres": "6b109a1b34342be8f6b81e1b35e2d54bbb1e6c87b8925dfd9f751b3a338496b1",
 "res://data/levels/level_02.tres": "cd5ad8eba8b2c06952c230489dcf8909066cab6e311a65ed0960bb5701c53df5",

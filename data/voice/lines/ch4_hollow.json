@@ -29,6 +29,10 @@
   "ch4_t_reception_return": [
    ["ch4_t_reception_return_01","妳可以直接走訪客入口，棠坐在雨窗旁邊。","面会者用の入口から入って。棠は雨の当たる窓の横に座ってるよ。","Use the visitor entrance. Linden's sitting by the rain-streaked window.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch4_t_note_open": [
+   ["ch4_t_note_open_01","老 K 的字。","老Kの字だ。","Old K's handwriting.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_note_open_02","今天週日。病房外櫃檯見。","今日は日曜。病棟の外の受付で会おう。","It's Sunday. Meet me at the desk outside the ward.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch4_t_nurse_first": [
    ["ch4_t_nurse_first_01","上週日貨梯泡水，我差點趕不上交班。今天總算準時了。","先週の日曜は貨物エレベーターが水に浸かって、交代に遅れるところだった。今日はやっと間に合った。","Last Sunday the freight lift flooded and I nearly missed my shift. Today I'm finally on time.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch4_t_nurse_first_02","病房裡床頭燈是暖色的那幾床，才可以探訪。","病室では、枕元の灯りが暖かい色のベッドだけ面会できます。","In the ward, only the beds with a warm bedside lamp are open to visitors.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
@@ -42,9 +46,11 @@
    ["ch4_c_timed_done_01","比清掃線快了幾秒。下次別再拿自己去賭時間。","清掃線より数秒速かったな。次は自分を賭けて時間と勝負するなよ。","A few seconds ahead of the sweep line. Next time, don't bet yourself against the clock.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_linden_meet": [
-   ["ch4_t_linden_meet_01","妳要放東西嗎？先放這張桌子，我右手拿得比較穩。","何か置くの？　この机に置いてね。右手の方がしっかり持てるの。","Do you need to set something down? Use this table. My right hand is steadier.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch4_t_linden_meet_02","我是凜。我在查轉介的事，想借妳床頭櫃裡那張公用的取件聯。","私は凛。転院のことを調べてるの。枕元の棚にある公開用の受取票を借りてもいい？","I'm Rin. I'm looking into the referrals. Could I borrow the public slip from your bedside cabinet?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch4_t_linden_meet_03","它收在下層。護士在走廊跟窗邊留了開法，妳可以去看看。","下の段に入ってる。廊下と窓のそばに看護師さんが開け方を残してくれたから、見てきて。","It's in the bottom drawer. The nurses left how to open it in the hall and by the window. Go take a look.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch4_t_linden_meet_01","你好，我是鷺。","こんにちは、鷺です。","Hello. I'm Egret.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_linden_meet_02","妳要放東西嗎？先放這張桌子，我右手拿得比較穩。","何か置くの？　この机に置いてね。右手の方がしっかり持てるの。","Do you need to set something down? Use this table. My right hand is steadier.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_linden_meet_03","每個禮拜都要當一次陌生人啦。好處是同一個笑話，她每次都笑。","毎週一回は他人になるんだよ。おかげで同じ冗談で、毎回笑ってくれる。","Once a week I get to be a stranger. Upside is, she laughs at the same joke every time.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_linden_meet_04","我是凜。我在查轉介的事，想借妳床頭櫃裡那張公用的取件聯。","私は凛。転院のことを調べてるの。枕元の棚にある公開用の受取票を借りてもいい？","I'm Rin. I'm looking into the referrals. Could I borrow the public slip from your bedside cabinet?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_linden_meet_05","它收在下層。護士在走廊跟窗邊留了開法，妳可以去看看。","下の段に入ってる。廊下と窓のそばに看護師さんが開け方を残してくれたから、見てきて。","It's in the bottom drawer. The nurses left how to open it in the hall and by the window. Go take a look.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_linden_revisit": [
    ["ch4_t_linden_revisit_01","公用的紙放在下層，上層放的是我自己的東西。","公開用の紙は下の段よ。上の段には私の物が入ってるの。","The public form is in the bottom drawer. I keep my things in the top one.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
@@ -147,7 +153,8 @@
   ],
   "ch4_t_egret_handoff": [
    ["ch4_t_egret_handoff_01","妳把手給我。我先拿終端接上。","手を貸して。端末をつなぐ。","Give me your hand. I'll connect the terminal.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch4_t_egret_handoff_02","原帳在樓上。妳自己看。","原簿は上にある。自分の目で見て。","The original ledger is upstairs. Look for yourself.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch4_t_egret_handoff_02","這是第兩百一十……","これで二百十……","That makes two hundred and…",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"trailing"}],
+   ["ch4_t_egret_handoff_03","原帳在樓上。妳自己看。","原簿は上にある。自分の目で見て。","The original ledger is upstairs. Look for yourself.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_work_retreat": [
    ["ch4_t_work_retreat_01","清理隊長退進工作廊了。辦公室的門開了。","清掃隊長は作業廊に退きました。事務室の扉が開きました。","The cleanup captain's pulled back into the work corridor. The office door is open.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
@@ -202,7 +209,7 @@
    ["ch4_t_ask_linden_letter_02","我今天不想聽太多。妳先念她寫了要找哪些人。","今日はあまりたくさん聞けない。あの人が誰を訪ねてほしいと書いたか、そこだけ読んで。","I can only listen to a little today. Just read me the names she wrote down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_read_linden_letter": [
-   ["ch4_t_read_linden_letter_01","如果妳想聽我的事，可以找市集的榕伯、復原館的阿梨。","私のことを聞きたくなったら、市場の榕じいか、復原館の阿梨を訪ねて。","If you want to hear about me, find Old Banyan at the market or Ali at the Restoration Bar.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_read_linden_letter_01","如果妳想聽我的事，可以找市集的榕伯、復原館的阿梨。","私のことを聞きたくなったら、市場の榕じいか、復原館の阿梨を訪ねて。","If you want to hear about me, find Old Banyan at the market or Pear at the Restoration Bar.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch4_t_read_linden_letter_02","也可以去當舖找老 K，或問那天替妳辦入院的護理員。","質屋の老Kか、あの日に入院の手続きをした看護師にも聞けるよ。","You can also ask Old K at the pawnshop, or the nurse who admitted you that day.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch4_t_read_linden_letter_03","我沒有要他們說一樣的事。","みんなに同じことを話してほしいわけじゃない。","I don’t expect them to tell you the same story.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
@@ -246,7 +253,8 @@
   ],
   "ch4_t_homecoming": [
    ["ch4_t_homecoming_01","帶傘了嗎？妳把外套脫下來，我拿乾的給妳。","傘は持ってたか？　上着を脱ぎな。乾いたのを持ってきてやる。","Did you bring an umbrella? Take off your coat. I’ll get you a dry one.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch4_t_homecoming_02","我把帳帶回來了。","帳簿を持って帰った。","I brought the ledger back.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch4_t_homecoming_02","我把帳帶回來了。","帳簿を持って帰った。","I brought the ledger back.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_homecoming_03","沒帶就沒帶，先吃飯。","持ってなかったなら、それでいい。先に飯だ。","If you didn't, you didn't. Eat first.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_homecoming_reminder": [
    ["ch4_t_homecoming_reminder_01","原帳還在我身上。明天再好好看看店裡的標籤跟帳冊。","元帳はまだ手元にある。明日、店の札と帳簿をちゃんと見てみよう。","I still have the ledger with me. Tomorrow I'll take a good look at the tags and books in here.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

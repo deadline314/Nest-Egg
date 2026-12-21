@@ -447,7 +447,7 @@
 			"height": 24.0,
 			"id": "ch5_phone_alley",
 			"layout_path": "res://data/levels/ch5_phone_alley_map.json",
-			"sha256": "20aa49a6181c47a336444e8e097ad4164fdae7b4eacf851dc0b30d1e14319e6e",
+			"sha256": "fdf21e4892c60d5adc475cb94f5281dfd85c5310aefdc442286b4dba398fc708",
 			"tile_size": 16.0
 		},
 		{
@@ -465,7 +465,7 @@
 			"height": 24.0,
 			"id": "ch6_ali_homefront",
 			"layout_path": "res://data/levels/ch6_ali_homefront_map.json",
-			"sha256": "cb10665fd2c556529db96ce5f16cf51367646206a54e60e03e4b845e64beaba4",
+			"sha256": "2c128d632c9341a425f017301d6d0c69405e0b89af82482e23416655458de73f",
 			"tile_size": 16.0
 		},
 		{
@@ -474,7 +474,7 @@
 			"height": 24.0,
 			"id": "ch6_broadcast_outside",
 			"layout_path": "res://data/levels/ch6_broadcast_outside_map.json",
-			"sha256": "b6724e4076e665f681fafb2b2bbb9eceea3488bd1c3f00a815dc3a5c8cc13696",
+			"sha256": "aba6c1d38660759b691c01a2d9d41a1e9b398a3980758e816dd350656ef51c48",
 			"tile_size": 16.0
 		},
 		{
@@ -528,7 +528,7 @@
 			"height": 24.0,
 			"id": "ch6_rain_chase_alley",
 			"layout_path": "res://data/levels/ch6_rain_chase_alley_map.json",
-			"sha256": "aae0abf3c0608eae87942e32a8be33405af85f7290c51d20e7c3bdf67b99526e",
+			"sha256": "0867ebe3bc9845dd5a4703a88febc573de958db736821e301d2d33e9486a333b",
 			"tile_size": 16.0
 		},
 		{

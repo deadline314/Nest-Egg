@@ -5241,7 +5241,7 @@
 		},
 		"res://data/levels/ch5_phone_alley.tres": {
 			"layout": "res://data/levels/ch5_phone_alley_map.json",
-			"level_sha256": "20aa49a6181c47a336444e8e097ad4164fdae7b4eacf851dc0b30d1e14319e6e",
+			"level_sha256": "fdf21e4892c60d5adc475cb94f5281dfd85c5310aefdc442286b4dba398fc708",
 			"layout_sha256": "bb7a80c57848f3d5649e6a05c003074d54090584fa8ba3558486f970248a6148",
 			"paths": {
 				"res://art/environment/scene_props/mezzanine/mezzanine__grating_stairs.png": true,
@@ -5399,7 +5399,7 @@
 		},
 		"res://data/levels/ch6_ali_homefront.tres": {
 			"layout": "res://data/levels/ch6_ali_homefront_map.json",
-			"level_sha256": "cb10665fd2c556529db96ce5f16cf51367646206a54e60e03e4b845e64beaba4",
+			"level_sha256": "2c128d632c9341a425f017301d6d0c69405e0b89af82482e23416655458de73f",
 			"layout_sha256": "3816a254940ca18fde98068b099a2e859678adea69fd17069d40ca26fffbdacb",
 			"paths": {
 				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__ali_window.png": true,
@@ -5478,7 +5478,7 @@
 		},
 		"res://data/levels/ch6_broadcast_outside.tres": {
 			"layout": "res://data/levels/ch6_broadcast_outside_map.json",
-			"level_sha256": "b6724e4076e665f681fafb2b2bbb9eceea3488bd1c3f00a815dc3a5c8cc13696",
+			"level_sha256": "aba6c1d38660759b691c01a2d9d41a1e9b398a3980758e816dd350656ef51c48",
 			"layout_sha256": "b2f2ee6baf3fadd952bb5e6508d6185745438f57c0c23f06544e24493321773c",
 			"paths": {
 				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__antenna_tower.png": true,
@@ -6093,7 +6093,7 @@
 		},
 		"res://data/levels/ch6_rain_chase_alley.tres": {
 			"layout": "res://data/levels/ch6_rain_chase_alley_map.json",
-			"level_sha256": "aae0abf3c0608eae87942e32a8be33405af85f7290c51d20e7c3bdf67b99526e",
+			"level_sha256": "0867ebe3bc9845dd5a4703a88febc573de958db736821e301d2d33e9486a333b",
 			"layout_sha256": "8f36083932373d2fec2cb0466b221503eec7695b7d48989eac3027c0236b4d13",
 			"paths": {
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__catwalk_section.png": true,

@@ -51,7 +51,7 @@
   ],
   "ch6_t_control_decision": [
    ["ch6_t_control_decision_01","有人等在我家外面。我想請凜過來，你能找到她嗎？","家の外で誰かが待ってる。凜に来てほしい。連絡できる？","Someone's waiting outside my place. I want Rin to come over. Can you reach her?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch6_t_control_decision_02","臨時線只有一條欸。電話接給凜，蘇那邊的監聽就得停。","仮設の回線は一本しかないんだよね。電話を凛に回したら、蘇のほうの監視は止めるしかない。","There's only one temporary line, okay? If I put the call through to Rin, Su's monitor feed has to stop.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_control_decision_02","臨時線只有一條欸。電話接給凜，蘇那邊的監聽就得停。","仮設の回線は一本しかないんだよね。電話を凛に回したら、蘇のほうの監視は止めるしかない。","There's only one temporary line, okay? If I put the call through to Rin, Wake's monitor feed has to stop.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_relay_ali_call": [
    ["ch6_t_relay_ali_call_01","阿梨在家門口等妳，想請妳過去一趟。","梨が家の前で待ってる。ちょっと来てほしいって。","Pear's waiting outside her door. She'd like you to come over.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

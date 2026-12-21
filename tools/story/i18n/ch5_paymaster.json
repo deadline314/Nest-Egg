@@ -156,7 +156,7 @@
  "左頁的 720 是實領。請再看報酬和手續費。": {"en": "The 720 on the left is the net payment. Check the gross payment and the fee again.", "ja": "左の720は差引受取額。報酬と手数料の欄をもう一度見てみよう。"},
  "右頁的 52,000 是歷年累計。請再看每單撥入的比例。": {"en": "The 52,000 on the right is the amount accumulated over the years. Check the share from each job.", "ja": "右の52,000はこれまでの累計額。依頼ごとの積立割合を見直そう。"},
  "我一直以為那一成是保費。老 K 把它留在店裡，還寫了我的名字。": {"en": "I always thought that ten percent was an insurance premium. Old K kept it here and put my name on it.", "ja": "あの一割は保険料だと思ってた。Kはここに貯めて、私の名前まで書いておいたんだ。"},
- "我還不知道誰付了復原帳。阿梨看過灰衣人付錢，我去問她。": {"en": "I still need to find out who paid for the restorations. Ali saw the person in the gray coat pay. I’ll ask her.", "ja": "復元の代金を払ったのは誰だろう。阿梨は灰色のコートの人が払うのを見てる。聞いてみよう。"},
+ "我還不知道誰付了復原帳。阿梨看過灰衣人付錢，我去問她。": {"en": "I still need to find out who paid for the restorations. Pear saw the person in the gray coat pay. I’ll ask her.", "ja": "復元の代金を払ったのは誰だろう。阿梨は灰色のコートの人が払うのを見てる。聞いてみよう。"},
  "第二道滑扣已開。總帳寫著按單存給凜的手續費。": {"en": "The second latch is open. The ledger records fees set aside for Rin from each job.", "ja": "二つ目の留め金が外れている。帳簿には、依頼ごとに凜のために積み立てた手数料がある。"},
  "核對櫃台的舊收據和存款總帳。": {"en": "Compare the old receipt and deposit ledger on the counter.", "ja": "カウンターの古い領収書と積立帳を照合する。"},
  "第一道滑扣鬆開後，凜發現收據和總帳蓋著同一個當舖章。": {"en": "After opening the first latch, Rin found that the receipt and the ledger bear the same pawnshop stamp.", "ja": "一つ目の留め金を外した凜は、領収書と積立帳に同じ質屋の印を見つけた。"},
@@ -227,7 +227,7 @@
  "聽燈轉述誰也在找帳本。": {"ja": "ほかに誰が帳簿を探しているか聞く。", "en": "Hear who else is looking for the ledger."},
  "還有人在問帳本。聽說是做廣播的，我還沒問到她叫什麼。": {"ja": "帳簿のことを聞いて回ってる人がいる。ラジオ関係らしいけど、名前はまだ聞けてない。", "en": "Someone else is asking about the ledger. I heard she's in radio, but I haven't caught her name."},
  "外套裡縫著必安。旁邊的收件章，和阿梨留下的那枚一樣。": {
-  "en": "The name Bian is sewn inside. That receiving stamp beside it matches the one Ali showed me.",
+  "en": "The name Bian is sewn inside. That receiving stamp beside it matches the one Pear showed me.",
   "ja": "内側に「必安」と縫ってある。横の受領印は、阿梨が見せてくれたのと同じだ。"
  },
  "他把外套留在梯口，手上的委託到這裡就結束了。": {

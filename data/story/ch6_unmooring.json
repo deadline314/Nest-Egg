@@ -95,7 +95,7 @@
    "title_ja": "港の広場から中継所へ",
    "title_en": "Reach the relay from Harbor Plaza",
    "background_ja": "灯が帳簿公開の頼みを伝えた。蘇が広場のスピーカーで凛を待っている。",
-   "background_en": "Lamp passed on the request. Wake is waiting on the plaza speaker.",
+   "background_en": "Wick passed on the request. Wake is waiting on the plaza speaker.",
    "reward_ja": "中継所の前庭に着き、水位を確認した。",
    "reward_en": "Reached the relay yard and checked the water level."
   },
@@ -233,7 +233,7 @@
    "title_ja": "制御室の来電を確認する",
    "title_en": "Check the control-room call",
    "background_ja": "録音室から灯の監聴画面に接続し、来電をどう扱うか決める。",
-   "background_en": "Connect to Lamp's monitor feed from the booth and decide what to do with the call.",
+   "background_en": "Connect to Wick's monitor feed from the booth and decide what to do with the call.",
    "reward_ja": "来電の転送先を保存した。",
    "reward_en": "Call routing saved."
   },
@@ -268,10 +268,10 @@
    ],
    "blocked_reason": "尚未在控制室確認轉接。",
    "suggestion": "回到控制台，確認是否轉接來電。",
-   "title_ja": "雨の路地でアーリーを探す",
-   "title_en": "Find Ali through the rain",
+   "title_ja": "雨の路地で梨を探す",
+   "title_en": "Find Pear through the rain",
    "background_ja": "灯が電話を凜につないだ。前庭から市場の外通りに出て、家の番地を探そう。",
-   "background_en": "Lamp forwarded the call. Leave the relay yard for the market side street and look for the right door.",
+   "background_en": "Wick forwarded the call. Leave the relay yard for the market side street and look for the right door.",
    "reward_ja": "玄関先で返事を受け取った。市場の角を通って戻れる。",
    "reward_en": "The porch reply is recorded. Return via the market corner.",
    "blocked_reason_ja": "制御室で転送がまだ確認されていない。",
@@ -290,7 +290,7 @@
      "speaker": "label",
      "text": "廣場喇叭在待機。先用電話亭聯絡燈。",
      "ja": "広場のスピーカーは待機中だ。先に電話ボックスから灯に連絡しよう。",
-     "en": "The plaza speaker is on standby. Call Lamp from the phone booth first."
+     "en": "The plaza speaker is on standby. Call Wick from the phone booth first."
     }
    ],
    "when": {
@@ -2166,7 +2166,7 @@
      "speaker": "lamp",
      "text": "臨時線只有一條欸。電話接給凜，蘇那邊的監聽就得停。",
      "ja": "仮設の回線は一本しかないんだよね。電話を凛に回したら、蘇のほうの監視は止めるしかない。",
-     "en": "There's only one temporary line, okay? If I put the call through to Rin, Su's monitor feed has to stop."
+     "en": "There's only one temporary line, okay? If I put the call through to Rin, Wake's monitor feed has to stop."
     },
     {
      "do": "wait",
@@ -2255,7 +2255,7 @@
      ],
      "cancel_choice_on_back": true,
      "ja": "仮設の回線は一本しかないんだよね。電話を凛に回したら、蘇のほうの監視は止めるしかない。",
-     "en": "There's only one temporary line, okay? If I put the call through to Rin, Su's monitor feed has to stop."
+     "en": "There's only one temporary line, okay? If I put the call through to Rin, Wake's monitor feed has to stop."
     }
    ],
    "pose_policy": "supported",
@@ -2753,8 +2753,8 @@
      "do": "say",
      "speaker": "label",
      "text": "鄰居在門燈下等著，手上有阿梨留下的傘。要聽她轉話嗎？",
-     "ja": "街灯の下に、アーリーの傘を持った近所の人が待っている。伝言を聞く？",
-     "en": "A neighbor is waiting beneath the light with Ali's umbrella. Would you like to hear her message?"
+     "ja": "街灯の下に、梨の傘を持った近所の人が待っている。伝言を聞く？",
+     "en": "A neighbor is waiting beneath the light with Pear's umbrella. Would you like to hear her message?"
     },
     {
      "do": "choice",
@@ -2782,8 +2782,8 @@
       }
      ],
      "cancel_choice_on_back": true,
-     "ja": "街灯の下に、アーリーの傘を持った近所の人が待っている。伝言を聞く？",
-     "en": "A neighbor is waiting beneath the light with Ali's umbrella. Would you like to hear her message?"
+     "ja": "街灯の下に、梨の傘を持った近所の人が待っている。伝言を聞く？",
+     "en": "A neighbor is waiting beneath the light with Pear's umbrella. Would you like to hear her message?"
     }
    ],
    "overlay": true,
@@ -2873,8 +2873,8 @@
      "do": "say",
      "speaker": "label",
      "text": "阿梨自己拿著傘，往亮著燈的路口走。後門已經打開。",
-     "ja": "アーリーは自分で傘を持って明るい角へ向かった。裏口は開いている。",
-     "en": "Ali took her umbrella to the lit corner. The rear door is open."
+     "ja": "梨は自分で傘を持って明るい角へ向かった。裏口は開いている。",
+     "en": "Pear took her umbrella to the lit corner. The rear door is open."
     }
    ],
    "overlay": true,
@@ -2914,8 +2914,8 @@
      "do": "say",
      "speaker": "label",
      "text": "傘留在門燈下。阿梨會自己決定何時見人，後門可以走。",
-     "ja": "傘は玄関灯の下にある。人に会う時期はアーリーが決める。裏口から先へ進める。",
-     "en": "The umbrella waits under the porch light. Ali will decide when to see people. You can use the rear door."
+     "ja": "傘は玄関灯の下にある。人に会う時期は梨が決める。裏口から先へ進める。",
+     "en": "The umbrella waits under the porch light. Pear will decide when to see people. You can use the rear door."
     }
    ],
    "overlay": true,

@@ -29,11 +29,11 @@ PORTALS = (
      "後門在阿梨回覆後才開放。", ("從市集路口回門廊", "Return to the porch from the market corner", "市場の角から玄関先へ")),
 )
 LOCKS = {
-    "先從錄音室接到燈轉來的電話。": ("Receive the forwarded call from Lamp in the booth first.", "まず録音室で灯からの転送電話を受ける。"),
-    "沿乾台到便門應聲，先和阿梨確認去哪裡。": ("Reach the eaves gate and ask Ali where she wants to go.", "乾いた足場から勝手口に行き、どこへ向かうかアーリーに尋ねる。"),
-    "便門依阿梨的回覆開放。": ("The eaves gate opens after Ali responds.", "アーリーの返事のあとで勝手口が開く。"),
-    "先在亮處確認阿梨的回覆。": ("Confirm Ali's reply at the lit porch first.", "まず明るい玄関先でアーリーの返事を確認する。"),
-    "後門在阿梨回覆後才開放。": ("The rear door opens after Ali responds.", "アーリーの返事のあとで裏口が開く。"),
+    "先從錄音室接到燈轉來的電話。": ("Receive the forwarded call from Wick in the booth first.", "まず録音室で灯からの転送電話を受ける。"),
+    "沿乾台到便門應聲，先和阿梨確認去哪裡。": ("Reach the eaves gate and ask Pear where she wants to go.", "乾いた足場から勝手口に行き、どこへ向かうか梨に尋ねる。"),
+    "便門依阿梨的回覆開放。": ("The eaves gate opens after Pear responds.", "梨の返事のあとで勝手口が開く。"),
+    "先在亮處確認阿梨的回覆。": ("Confirm Pear's reply at the lit porch first.", "まず明るい玄関先で梨の返事を確認する。"),
+    "後門在阿梨回覆後才開放。": ("The rear door opens after Pear responds.", "梨の返事のあとで裏口が開く。"),
 }
 OBJECTS = (
     ("ⓥ", START, "雨棚下的路標", "rain_chase_alley", 12, 19,

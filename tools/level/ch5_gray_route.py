@@ -46,7 +46,7 @@ def configure(kit, npc_prompts, portal_prompts, portal_locks):
                                   mode=0, style="door", w=32, h=68, prompt=f"{{interact}} {zh}",  # 和港區街道其他門一樣大（BG-124）
                                   requires=gate, locked=locked)
     portal_prompts[PLAZA_PROMPT] = ("Take the stairs to Harbor Plaza", "階段で港の広場へ")
-    portal_locks[PLAZA_LOCK] = ("Call Lamp about publishing the ledger first.",
+    portal_locks[PLAZA_LOCK] = ("Call Wick about publishing the ledger first.",
                                 "先に電話ボックスから灯に帳簿公開を頼む。")
     kit.PORTALS[PLAZA_PORTAL] = dict(
         id="phone_plaza", to="res://data/levels/ch6_harbor_plaza.tres", target="plaza_phone",
