@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/enemies/thorn_boss.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"thorn"
+behavior = ExtResource("2")
+display_name = "守衛長　棘"
+localized_names = Dictionary[String, String]({"en": "Guard Captain Thorn", "ja": "守衛長 棘"})
+attack_category = &"melee"
+hit_material = &"armor"
+body_size = Vector2(21, 52)
+color = Color(0.80, 0.70, 0.42, 1.0)
+max_health = 90
+move_speed = 46.0
+contact_damage = 0
+attack_range = 220.0
+detect_range = 320.0
+attack_cooldown = 1.3
+telegraph_time = 0.8
+knockback_scale = 0.0
+poise = 55.0
+flinch_time = 0.25
+armor_states = PackedStringArray("windup", "act", "yanked")
+hurt_parts = Array[Dictionary]([{"id": "head", "bone": "head", "offset": Vector2(0.25, -4.75), "size": Vector2(10, 10), "mult": 1.0}, {"id": "chest", "bone": "chest", "offset": Vector2(1, -5), "size": Vector2(16, 16), "mult": 2.0}])
+health_drop_chance = 0.0
+finish_health_ratio = 0.0
+credit_value = 0
+rig_skin = "thorn"
+rig_weapon = ""
+rig_two_handed = false

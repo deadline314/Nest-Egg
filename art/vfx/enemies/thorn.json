@@ -1,0 +1,47 @@
+{
+ "description": "thorn 的專屬特效（EnemyVfx 讀取；欄位說明見 game/enemies/enemy_vfx.gd）。碼頭工人的厚雨衣：受擊只有幾點火花，倒下時濺起屋頂的雨水，不爆炸。",
+ "step": {
+  "every": 30,
+  "dust": 1,
+  "spread": 18,
+  "shake": 0.0
+ },
+ "hit": {
+  "color": "#ffb86a",
+  "amount": 5,
+  "speed": 150,
+  "light": 0.5
+ },
+ "death": {
+  "bursts": [
+   {
+    "kind": "steam",
+    "color": "#9fb4c4",
+    "amount": 6,
+    "speed": 60,
+    "life": 0.5
+   }
+  ],
+  "light": {
+   "color": "#9fb4c4",
+   "radius": 48,
+   "energy": 0.4,
+   "time": 0.25
+  },
+  "shake": 3.0,
+  "hitstop": 0.05,
+  "extras": [
+   "dust"
+  ]
+ },
+ "states": {
+  "act": {
+   "at": "feet",
+   "dust": 4
+  },
+  "yanked": {
+   "at": "feet",
+   "dust": 4
+  }
+ }
+}

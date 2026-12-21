@@ -27,7 +27,7 @@
     "lift": 8,
     "reach": 0.995,
     "stride_exp": 1.0,
-    "stride_floor": 0.63,
+    "stride_floor": 0.6,
     "bounce": 1.2,
     "rise": 0.7,
     "level": 1,

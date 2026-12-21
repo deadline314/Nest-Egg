@@ -1,0 +1,84 @@
+{
+  "_doc": "守衛長棘（第六章廣播站屋頂，NE-560）的打法。設計見 design/15-combat-feel/BOSS_THORN.md；hooks 的欄號對應 ch6_broadcast_roof 的地圖，速度是每秒像素。",
+  "bar_name": "守衛長　棘",
+  "bar_name_en": "THORN",
+  "bar_name_ja": "守衛長　棘",
+  "wake_range": 280,
+  "poses": {
+    "yanked": "thorn.kneel",
+    "crash": "thorn.kneel",
+    "whiff": "thorn.shove_miss",
+    "flinch": "thorn.flinch"
+  },
+  "moves": {
+    "shove": {
+      "kind": "lunge",
+      "telegraph": 0.8,
+      "recover": 0.55,
+      "weight": 1.0,
+      "repeat": true,
+      "pose_windup": "thorn.shove_ready",
+      "pose_act": "thorn.shove",
+      "params": {
+        "speed": 300,
+        "max_distance": 150,
+        "until_wall": true,
+        "damage": 1,
+        "knockback": 220, "push_time": 0.25,
+        "follow": 24,
+        "crash_stagger": 1.4,
+        "whiff_stagger": 1.0,
+        "whiff_slide": 70,
+        "parry_stagger": 1.4,
+        "source": "thorn_shove"
+      }
+    }
+  },
+  "phases": [
+    {
+      "until": 0.0,
+      "moves": [
+        "shove"
+      ],
+      "speed": 1.0
+    }
+  ],
+  "habits": {
+    "close_range": 40,
+    "far_range": 200,
+    "close": [
+      "shove"
+    ],
+    "mid": [
+      "shove"
+    ],
+    "far": [
+      "shove"
+    ]
+  },
+  "parts": {
+    "head": {
+      "open": "always",
+      "closed": "armor"
+    },
+    "chest": {
+      "open": "tag:kneeling",
+      "closed": "hidden",
+      "marker": 0.35
+    }
+  },
+  "hooks": {
+    "ground_tiles": [
+      22,
+      46
+    ],
+    "limit_tiles": [
+      15,
+      59
+    ],
+    "walk": 46,
+    "run": 92,
+    "run_from": 144,
+    "reach": 110
+  }
+}

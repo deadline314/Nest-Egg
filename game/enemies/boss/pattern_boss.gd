@@ -88,6 +88,7 @@ var _retreat_left := 0.0
 var _slam_result: StringName = &""
 var _slam_done := false
 var _slam_query := RectangleShape2D.new()
+var _slam_params := PhysicsShapeQueryParameters2D.new()
 ## 衝向地點的目標 x。
 var _rush_x := 0.0
 ## 收招時間（進入收招時依結果與階段算好）；硬直秒數（0＝依招式資料）。
@@ -283,28 +284,34 @@ func _intro_tick(_delta: float) -> void:
 ## 待機：玩家在地盤外就退回錨點（狗屋），否則慢慢靠近；等冷卻結束依習慣選招。
 func _idle_tick(delta: float) -> void:
 	_face_target()
-	var speed := data.move_speed * IDLE_SPEED_SCALE * _speed()
 	var target := _target()
-	var desired := 0.0
 	if _retreat_left > 0.0:
 		# 被扯回後退回狗屋喘口氣，這段時間不出招。
 		_retreat_left -= delta
 		var back := _anchor.x - global_position.x
+		var speed := data.move_speed * IDLE_SPEED_SCALE * _speed()
 		velocity.x = move_toward(velocity.x, signf(back) * speed * 1.6 if absf(back) > HOME_TOLERANCE else 0.0, IDLE_ACCEL * delta)
 		fsm.time_in_state = 0.0
 		return
-	if target != null and is_leashed() and not _within_leash(target.global_position.x):
-		var home := _anchor.x - global_position.x
-		desired = signf(home) * speed if absf(home) > HOME_TOLERANCE else 0.0
-	elif target != null and absf(target.global_position.x - global_position.x) > pattern.close_range:
-		desired = facing * speed
-	velocity.x = move_toward(velocity.x, _leash_velocity(desired), IDLE_ACCEL * delta)
+	var desired := _leash_velocity(_idle_speed(target))  # 先算完再寫 velocity.x：子類別可能在裡面起跳，寫在同一行會把 velocity.y 蓋回去
+	velocity.x = move_toward(velocity.x, desired, IDLE_ACCEL * delta)
 	if target == null or fsm.time_in_state < idle_cooldown():
 		return
 	var choice := choose_move()
 	if choice != &"":
 		_move_id = choice
 		fsm.transition(&"windup")
+
+
+## 待機時想用的速度（正負是方向）。子類別有自己的站位習慣與步速時覆寫。
+func _idle_speed(target: Node2D) -> float:
+	var speed := data.move_speed * IDLE_SPEED_SCALE * _speed()
+	if target != null and is_leashed() and not _within_leash(target.global_position.x):
+		var home := _anchor.x - global_position.x
+		return signf(home) * speed if absf(home) > HOME_TOLERANCE else 0.0
+	if target != null and absf(target.global_position.x - global_position.x) > pattern.close_range:
+		return facing * speed
+	return 0.0
 
 
 ## 兩招之間在待機等多久：冷卻 × 難度 × 階段的 cooldown_scale ÷ 階段速度。
@@ -755,13 +762,12 @@ func _slam_tick() -> void:
 ## 對判定區裡的玩家受擊框造成一次傷害；回傳 hit、blocked（被盾或完美格擋擋下）或 whiff。
 func _strike_player(center: Vector2, size: Vector2, amount: int, source: StringName, knock: float) -> StringName:
 	_slam_query.size = size
-	var params := PhysicsShapeQueryParameters2D.new()
-	params.shape = _slam_query
-	params.transform = Transform2D(0.0, center)
-	params.collision_mask = Layers.PLAYER_HURTBOX
-	params.collide_with_areas = true
-	params.collide_with_bodies = false
-	for hit in get_world_2d().direct_space_state.intersect_shape(params, 4):
+	_slam_params.shape = _slam_query
+	_slam_params.transform = Transform2D(0.0, center)
+	_slam_params.collision_mask = Layers.PLAYER_HURTBOX
+	_slam_params.collide_with_areas = true
+	_slam_params.collide_with_bodies = false
+	for hit in get_world_2d().direct_space_state.intersect_shape(_slam_params, 4):
 		var box := hit.get("collider") as Hurtbox
 		if box == null:
 			continue

@@ -106,6 +106,8 @@ func _enter() -> void:
 	# 直達沒有走主線，主線目標與方向箭頭指的是別的地方：直達時不顯示。
 	if level.hud != null and level.hud.quest_guidance != null:
 		level.hud.quest_guidance.visible = false
+	if _target() == null:
+		spawn_unplaced(level, _fight)
 	var boss := _target()
 	if boss == null:
 		push_error("[BossJump] %s 裡找不到 %s（可能要先寫進場旗標）" % [_fight["level"], _fight[target_key]])
@@ -131,6 +133,25 @@ func _enter() -> void:
 				boss != null and is_instance_valid(boss), boss.global_position if boss != null and is_instance_valid(boss) else Vector2.INF,
 				level.player.global_position])
 		get_tree().quit(0 if boss != null else 1)
+
+
+## 還沒放進正式地圖的頭目（清單的 spawn、spawn_anchor）：直達時才生成在地圖資料登記的位置，正式關卡看不到他。
+static func spawn_unplaced(into: Level, fight: Dictionary) -> Enemy:
+	var path := str(fight.get("spawn", ""))
+	if path.is_empty():
+		return null
+	var enemy_data := (load(path) if ResourceLoader.exists(path) else null) as EnemyData
+	var anchors: Variant = into.data.load_layout_value("roof_anchors")
+	var cell: Variant = (anchors as Dictionary).get(str(fight.get("spawn_anchor", ""))) if anchors is Dictionary else null
+	if enemy_data == null or not (cell is Array and (cell as Array).size() == 2):
+		push_error("[BossJump] %s 的 spawn「%s」或 spawn_anchor「%s」在 %s 裡找不到，這一場沒有頭目" % [fight.get("id", "?"), path, fight.get("spawn_anchor", ""), into.data.resource_path])
+		return null
+	var enemy: Enemy = into.call(&"_create_enemy", enemy_data)
+	if enemy == null:
+		return null
+	enemy.position = Vector2(float(cell[0]) + 0.5, float(cell[1]) + 1.0) * TILE
+	(into.get("_entities") as Node).add_child(enemy)
+	return enemy
 
 
 ## 區域載入後要站到前面的東西；小遊戲直達改成找櫃台。
