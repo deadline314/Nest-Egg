@@ -164,15 +164,39 @@ func _test_storm_ground() -> void:
 ## 玩家站在側道上時，他的腳與腳下的地面要在畫面裡；在地上跳起來鏡頭不往下。
 func _test_floor_in_view() -> void:
 	_boss._storm_wait = 1000.0
+	var cooldown := _boss.data.attack_cooldown
+	_boss.data.attack_cooldown = 1000.0  # 這一段只看鏡頭，不讓他把人撞下踏板
 	_boss.global_position = Vector2(37.5 * TILE, FLOOR)
 	_level.player.teleport_to(Vector2(40.0 * TILE, 240.0))
 	await physics_frames(150)
 	var camera := _level.player.get_viewport().get_camera_2d() as LevelCamera
-	var bottom := camera.get_screen_center_position().y + camera.get_viewport_rect().size.y * 0.5 / camera.zoom.y
-	check(absf(_level.player.global_position.y - 240.0) < 2.0 and bottom >= FLOOR + 8.0, "from the catwalk the roof under his feet is in view (bottom edge %.0f)" % bottom)
+	var half := camera.get_viewport_rect().size.y * 0.5 / camera.zoom.y
+	AimInput.set_virtual_gamepad(_level.player, true)  # 準星的位置由測試決定，不看這台機器的滑鼠停在哪
+	for aim: StringName in [&"aim_down", &"aim_right", &"aim_up"]:
+		Input.action_press(aim)
+		await physics_frames(60)
+		var bottom := camera.get_screen_center_position().y + half
+		check(absf(_level.player.global_position.y - 240.0) < 2.0 and bottom >= FLOOR + 8.0, "from the catwalk the roof under his feet is in view with %s (bottom edge %.0f)" % [aim, bottom])
+		Input.action_release(aim)
+	Input.action_press(&"jump")
+	var spare := INF
+	for i in 50:
+		await physics_frames(1)
+		spare = minf(spare, _level.player.global_position.y - 46.0 - (camera.get_screen_center_position().y - half))
+	Input.action_release(&"jump")
+	check(spare > 8.0, "a jump from the catwalk keeps her head in view (%.0f px to spare)" % spare)
+	# 矮的踏板（高 32）平瞄本來就看得到他腳下，往上瞄也不能把那塊地抬出去。
+	_level.player.teleport_to(Vector2(41.5 * TILE, FLOOR - 32.0))
+	Input.action_press(&"aim_up")
+	await physics_frames(90)
+	var low := camera.get_screen_center_position().y + half
+	check(absf(_level.player.global_position.y - (FLOOR - 32.0)) < 2.0 and low >= FLOOR + 8.0, "from the low boards the roof under his feet stays in view while aiming up (bottom edge %.0f)" % low)
+	Input.action_release(&"aim_up")
+	AimInput.set_virtual_gamepad(_level.player, false)
 	_place(33.0)
 	await physics_frames(60)
-	check(is_zero_approx(camera._floor_goal), "on the same roof the camera does not look down")
+	check(camera._floor_goal <= 0.0, "on the same roof the camera does not look down")
+	_boss.data.attack_cooldown = cooldown
 
 
 ## 找不到線圈塔：記錄是哪個欄位，這一場照打，只是不召雷。

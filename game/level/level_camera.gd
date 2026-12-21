@@ -28,6 +28,8 @@ const LEDGE_MIN_DROP := 24.0
 const LEDGE_MARGIN := 12.0
 ## 背後的敵人和主角高度差超過這個值就不算（在別層樓）。
 const REAR_SCAN_HEIGHT := 160.0
+## 主角頭頂到腳底（46）加上畫面上緣血條的高度與鏡頭追上跳躍的延遲（世界像素）。
+const HEAD_ROOM := 76.0
 const RESTRAINED_VIEW_MARGIN := 80.0
 const RESTRAINED_MAX_LOOK_REDUCTION := 38.0
 const RESTRAINED_THREAT_RANGE := 300.0
@@ -60,7 +62,7 @@ var _lift_goal := 0.0
 var _lift := 0.0
 ## 站在落差邊緣時往下看的量（_peek 平滑追 _peek_goal）與已經站定多久。
 var _peek_goal := 0.0
-## 頭目站在比主角低的地方時往下看的量（_floor_look 平滑追 _floor_goal）。
+## 頭目站在比主角低的地方時，鏡頭至少要往下看的量（_floor_look 平滑追 _floor_goal）；負值＝還可以往上抬這麼多。
 var _floor_goal := 0.0
 var _floor_look := 0.0
 var _peek := 0.0
@@ -259,9 +261,12 @@ func _release_presentation_focus() -> void:
 
 
 func _desired_position() -> Vector2:
-	# 往下看的三個來源（瞄準下方、站在邊緣、下落）加起來有上限；往上瞄不受影響。頭目的腳底至少要看得到，不再往上加。
-	var down := minf(maxf(maxf(_aim_look.y, 0.0) + _peek + _fall_look, _floor_look), tuning.down_look_max)
-	return Vector2(target.global_position.x + _look + _aim_look.x + _retreat_follow_x(), _anchor_y + tuning.vertical_offset + down + minf(_aim_look.y, 0.0) - _lift)
+	# 往下看的三個來源（瞄準下方、站在邊緣、下落）加起來有上限；往上瞄不受影響。
+	var look := minf(maxf(_aim_look.y, 0.0) + _peek + _fall_look, tuning.down_look_max) + minf(_aim_look.y, 0.0)
+	# 頭目的腳底至少要看得到，往上瞄也一樣；但不能把主角自己推出去：跳起來時先讓出頭頂到畫面上緣（含血條）的位置。
+	var head_room := target.global_position.y - (_anchor_y + tuning.vertical_offset - get_viewport_rect().size.y * 0.5 / tuning.zoom) - HEAD_ROOM
+	look = maxf(look, minf(_floor_look, minf(head_room, tuning.down_look_max)))
+	return Vector2(target.global_position.x + _look + _aim_look.x + _retreat_follow_x(), _anchor_y + tuning.vertical_offset + look - _lift)
 
 
 ## 速度除以平滑速率是鏡頭追蹤的位移延遲。後退時補回一部分，讓落點較早入鏡。
@@ -331,12 +336,13 @@ func _rear_forward_room() -> float:
 ## 一次走訪敵人，更新兩種構圖需求：
 ##   _rear_room——背後 rear_watch_range 內、同一層、正在交戰的敵人要留在畫面裡所需看到的距離；
 ##   _lift_goal——畫面左右範圍內、站在較高處（above_watch_range 以內）的敵人，頭頂要留在畫面裡所需的上抬量（上限 above_max_lift）；
-##   _floor_goal——主角站在高處時，醒著的頭目腳下的地面加 below_margin 要留在畫面裡：地上的預兆看不到就不公平（NE-560）。頭目跳在空中時維持原本的量。
+##   _floor_goal——主角站在高處時，醒著的頭目腳下的地面加 below_margin 要留在畫面裡：地上的預兆看不到就不公平（NE-560）。頭目或主角跳在空中時維持原本的量。
 func _scan_threats() -> void:
 	_rear_room = 0.0
 	_lift_goal = 0.0
 	_engaged_nearby = false
-	var floor_goal := 0.0
+	# 沒有這種頭目時，等於往上瞄到底也不受限。
+	var floor_goal := -0.5 * tuning.aim_look
 	if not is_instance_valid(target) or not is_inside_tree():
 		return
 	var facing := _facing()
@@ -361,9 +367,8 @@ func _scan_threats() -> void:
 			_lift_goal = maxf(_lift_goal, rise + height + tuning.above_margin - above_visible)
 		var boss := enemy as PatternBoss
 		if tuning.below_watch_range > 0.0 and boss != null and boss.is_awake() and absf(delta.x) <= view.x + tuning.look_ahead:
-			# 用鏡頭的落腳高度算，在地上跳起來不會讓鏡頭往下。
 			var drop := boss.global_position.y - _anchor_y
-			if not boss.is_on_floor():
+			if not boss.is_on_floor() or not _is_grounded():
 				floor_goal = maxf(floor_goal, _floor_goal)
 			elif drop > 0.0 and drop <= tuning.below_watch_range:
 				floor_goal = maxf(floor_goal, drop + tuning.below_margin - below_visible())
