@@ -68,6 +68,7 @@ func run() -> void:
 	await preload("res://tests/helpers/dialogue_trigger_edge_checks.gd").run(self)
 	preload("res://tests/helpers/stage_prop_state_checks.gd").run(self)
 	preload("res://tests/helpers/story_batch_preflight_checks.gd").run(self)
+	await _test_entrance_during_reveal()
 	_test_story_condition_boundary()
 	_test_story_fact_boundary()
 	_test_story_derived_boundary()
@@ -958,6 +959,24 @@ func _test_story_integration() -> void:
 	Story.scene_started.disconnect(on_started)
 	Story._scenes.erase("test_anim_scene")
 	Story.auto_skip = previous_auto
+
+
+## 換場景淡入時，演員在畫面變亮前就在場上（不是淡入完才冒出來），後面的步驟仍等淡入完；phase 讓同時登場的人待機不同拍。
+func _test_entrance_during_reveal() -> void:
+	var person := {"do": "actor", "id": "a", "kind": "resident", "pos": [200, 290]}
+	var other := person.merged({"id": "b", "pos": [300, 290], "phase": 3.0}, true)
+	var scene := {"mode": "animated", "steps": [{"do": "scene", "id": "test_room", "fade": 1.0}, person, other, {"do": "wait", "time": 0.5}]}
+	check(CutsceneChecker.validate("test_entrance", scene, _speakers()).is_empty(), "actors with an idle offset pass the checker")
+	var bad := {"mode": "animated", "steps": [{"do": "scene", "id": "test_room"}, person.merged({"phase": -1}, true)]}
+	check(not CutsceneChecker.validate("test_entrance", bad, _speakers()).is_empty(), "a negative idle offset is reported")
+	var player := _play(&"test_entrance", scene, 1.0)
+	for i in 3:
+		await runner.get_tree().process_frame
+	check(player._actors.size() == 2 and player._fade.color.a > 0.5 and player.steps_run == 3, "both actors stand on the stage before the picture has faded in (alpha %.2f, steps %d)" % [player._fade.color.a, player.steps_run])
+	if player._actors.size() == 2:
+		check(not is_equal_approx((player._actors[&"a"] as CutsceneActor)._t, (player._actors[&"b"] as CutsceneActor)._t), "the second actor's idle motion runs ahead of the first")
+	player.speed = 40.0
+	check(await _wait_finished(&"test_entrance"), "the scene still waits for the fade and finishes")
 
 
 func _test_real_data() -> void:

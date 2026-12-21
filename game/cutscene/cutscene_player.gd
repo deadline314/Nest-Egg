@@ -55,6 +55,8 @@ var _root: Control
 var _dialogue: CutsceneDialogue
 var _fade: ColorRect
 var _initial_cover_pending := false
+## 換場景的淡入：畫面一開始變亮，人就要在場上。淡入進行中先執行緊接著的登場步驟，其他步驟等淡入完才開始（總長不變）。
+var _reveal: Tween
 var _tint: ColorRect
 var _flash: ColorRect
 ## 舞台的閃電（BG-102）：和關卡同一套時間結構，只亮舞台的天空層；-1＝沒有在閃。
@@ -227,6 +229,11 @@ func _run() -> void:
 		if not handler.is_valid():
 			push_error("[Cutscene] 場景 %s 第 %d 步的動作「%s」不存在，已略過" % [scene_id, index, kind])
 			continue
+		if _reveal != null and not _is_entrance(step):
+			await _wait_tween(_reveal)
+			_reveal = null
+			if not _running or not is_inside_tree():
+				return
 		_current_where = "場景 %s 第 %d 步（%s）" % [scene_id, index, kind]
 		_step_at = index
 		_next_is_say = index < _steps.size() and typeof(_steps[index]) == TYPE_DICTIONARY \
@@ -239,7 +246,17 @@ func _run() -> void:
 				_steps.insert(index + offset, _pending_steps[offset])
 			_pending_steps.clear()
 		steps_run += 1
+	if _reveal != null:
+		await _wait_tween(_reveal)
 	await _finish()
+
+
+## 登場：不花時間、只決定人一出現時在哪裡、手上拿著什麼的步驟。
+static func _is_entrance(step: Variant) -> bool:
+	if not step is Dictionary:
+		return false
+	var kind := str(step.get("do", ""))
+	return kind in ["actor", "prop_hold"] or (kind == "reach" and is_zero_approx(float(step.get("time", 1.0))))
 
 
 
@@ -787,7 +804,11 @@ func _do_scene(step: Dictionary) -> void:
 	var fade_value: Variant = step.get("fade", 0.5 if _fade.color.a > 0.5 else 0.0)
 	var fade_in := float(fade_value)
 	if fade_in > 0.0:
-		await _do_fade({"to": 0.0, "time": fade_in})
+		# 後面接著人登場才先放行；沒有人登場的場景照舊在這一步等淡入完。
+		if _step_at < _steps.size() and _is_entrance(_steps[_step_at]):
+			_reveal = _start_fade({"to": 0.0, "time": fade_in})
+		else:
+			await _do_fade({"to": 0.0, "time": fade_in})
 	elif reveal_initial and step.has("fade") and typeof(fade_value) in [TYPE_INT, TYPE_FLOAT] and fade_in == 0.0:
 		_fade.color.a = 0.0
 
@@ -848,6 +869,8 @@ func _do_actor(step: Dictionary) -> void:
 		_actors[id].queue_free()
 	_actors[id] = actor
 	_stage.actors.add_child(actor)
+	if step.has("phase"):
+		actor.warm_up(float(step["phase"]))
 
 
 ## 演員用的圖層組：每個演員佔自己的一組，兩個人重疊（走過、並肩）時零件不會互相穿插。
@@ -1201,6 +1224,12 @@ func _do_wait(step: Dictionary) -> void:
 
 
 func _do_fade(step: Dictionary) -> void:
+	var tween := _start_fade(step)
+	if bool(step.get("wait", true)):
+		await _wait_tween(tween)
+
+
+func _start_fade(step: Dictionary) -> Tween:
 	# A scripted fade owns the cover once it starts, including when it keeps it opaque.
 	_initial_cover_pending = false
 	var color := StageLayers.color_of(step.get("color", "#000000"))
@@ -1209,8 +1238,7 @@ func _do_fade(step: Dictionary) -> void:
 	_fade.color = Color(color, _fade.color.a)
 	var tween := _new_tween()
 	tween.tween_property(_fade, "color:a", target, time)
-	if bool(step.get("wait", true)):
-		await _wait_tween(tween)
+	return tween
 
 
 func _do_transition(step: Dictionary) -> void:

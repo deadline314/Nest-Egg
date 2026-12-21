@@ -659,6 +659,10 @@ static func _check_step(where: String, kind: String, step: Dictionary, defined: 
 				var shade: Variant = step["shade"]
 				if typeof(shade) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(shade)) or float(shade) < 0.1 or float(shade) > 1.0:
 					problems.append("%s 的 shade 必須是 0.1..1 的數字（遠景人物變暗的程度）" % where)
+			if step.has("phase"):
+				var phase: Variant = step["phase"]
+				if typeof(phase) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(phase)) or float(phase) < 0.0 or float(phase) > CutsceneActor.MAX_PHASE:
+					problems.append("%s 的 phase 必須是 0..%d 的數字（登場前待機動作先走幾秒）" % [where, int(CutsceneActor.MAX_PHASE)])
 			for key: String in ["fidget", "hands_still"]:
 				if step.has(key) and typeof(step[key]) != TYPE_BOOL:
 					problems.append("%s 的 %s 必須是 true 或 false" % [where, key])

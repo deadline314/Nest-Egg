@@ -9,6 +9,8 @@ const STAGE_SHADOW_LYING := 2.4
 const STAGE_SHADOW_SINK := 4.0
 const POSES: PackedStringArray = ["idle", "walk", "run", "crouch", "aim_up", "block", "dead", "jump", "sit", "lean", "squat", "stoop", "wave", "listen", "rest", "kneel", "low_kneel", "kneel_both", "lie", "lie_pillow", "lie_hurt", "slump", "carried", "half_squat"]
 const BREATH_PERIOD := 3.2
+const MAX_PHASE := 10.0
+const WARM_UP_STEP := 0.1
 
 ## 過場演員與 NPC 走路的腳步（BG-132）：比玩家小，跟著腳下的地面。
 const FOOTSTEP_DB := -6.0
@@ -275,6 +277,14 @@ func _process(delta: float) -> void:
 	_stage_move_render_credit = 0.0
 	if step_delta > 0.0 or credit == 0.0:
 		_advance_stage_actor(step_delta)
+
+
+## 登場前先讓待機動作走 seconds 秒（actor 步驟的 phase）：同時登場的一群人，呼吸、重心與小動作才不會同一個拍子。
+func warm_up(seconds: float) -> void:
+	if rig == null:
+		return
+	for i in ceili(clampf(seconds, 0.0, MAX_PHASE) / WARM_UP_STEP):
+		_advance_stage_actor(WARM_UP_STEP)
 
 
 func _advance_stage_actor(delta: float) -> void:

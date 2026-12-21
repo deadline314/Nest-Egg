@@ -369,7 +369,7 @@ func _local_choice_step(id: String, scenes: Dictionary, sources: Dictionary) -> 
 	for i in steps.size():
 		if not steps[i] is Dictionary:
 			return {}
-		if i < steps.size() - 1 and steps[i].get("do") not in ["scene", "actor", "say"]:
+		if i < steps.size() - 1 and steps[i].get("do") not in ["scene", "actor", "say", "reach", "prop_hold"]:
 			var waits: Dictionary = rule.get("waits", {})
 			var duration: Variant = steps[i].get("time")
 			if steps[i].get("do") != "wait" or not waits.has(str(i)) or not typeof(duration) in [TYPE_INT, TYPE_FLOAT] or duration != waits[str(i)]:

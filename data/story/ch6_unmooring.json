@@ -311,7 +311,207 @@
       244
      ],
      "zoom": 0.95,
-     "fade": 1.6
+     "fade": 1.6,
+     "props": {
+      "watcher_black_umbrella": {
+       "visible": true
+      },
+      "chen_raincoat": {
+       "visible": true
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "queue_worker",
+     "kind": "night_worker",
+     "pos": [
+      70,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "loop": "yawn",
+     "phase": 1.0,
+     "layer": 0
+    },
+    {
+     "do": "actor",
+     "id": "queue_hawker",
+     "kind": "ch2_hawker",
+     "pos": [
+      108,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 5.6,
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "queue_nurse",
+     "kind": "nurse",
+     "pos": [
+      149,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "pose": "squat",
+     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
+     "pose_support": "兩腳踩在廣場地磚上，後面的人把傘撐在她頭上。",
+     "phase": 2.9,
+     "layer": 2
+    },
+    {
+     "do": "actor",
+     "id": "queue_umbrella",
+     "kind": "resident",
+     "pos": [
+      182,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 4.2,
+     "layer": 0
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "watcher_black_umbrella",
+     "to": [
+      177.0,
+      226.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "watcher_black_umbrella",
+     "actor": "queue_umbrella",
+     "hand": "front",
+     "point": [
+      177.0,
+      226.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_umbrella",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      -24.0,
+      -88.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "actor",
+     "id": "queue_lamplighter",
+     "kind": "harbor_lamplighter_demo",
+     "pos": [
+      214,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 7.5,
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "queue_last",
+     "kind": "ch2_window_clerk",
+     "pos": [
+      262,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 3.5,
+     "layer": 2
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "chen_raincoat",
+     "to": [
+      41.0,
+      34.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "chen_raincoat",
+     "actor": "queue_last",
+     "hand": "front",
+     "point": [
+      41.0,
+      34.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      10.0,
+      -64.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      3.0,
+      -62.0
+     ],
+     "time": 0.0,
+     "wait": true
     },
     {
      "do": "actor",
@@ -324,7 +524,8 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "hands_still": true
+     "hands_still": true,
+     "layer": 3
     },
     {
      "do": "wait",
@@ -358,7 +559,8 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "hands_still": true
+     "hands_still": true,
+     "layer": 3
     },
     {
      "do": "say",
@@ -379,7 +581,98 @@
       228
      ],
      "zoom": 2.2,
-     "fade": 0.4
+     "fade": 0.4,
+     "props": {
+      "chen_raincoat": {
+       "visible": true
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "queue_lamplighter",
+     "kind": "harbor_lamplighter_demo",
+     "pos": [
+      214,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 7.5,
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "queue_last",
+     "kind": "ch2_window_clerk",
+     "pos": [
+      262,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 3.5,
+     "layer": 2
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "chen_raincoat",
+     "to": [
+      41.0,
+      34.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "chen_raincoat",
+     "actor": "queue_last",
+     "hand": "front",
+     "point": [
+      41.0,
+      34.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      10.0,
+      -64.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      3.0,
+      -62.0
+     ],
+     "time": 0.0,
+     "wait": true
     },
     {
      "do": "actor",
@@ -392,7 +685,8 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "hands_still": true
+     "hands_still": true,
+     "layer": 3
     },
     {
      "do": "say",
@@ -437,7 +731,8 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "hands_still": true
+     "hands_still": true,
+     "layer": 3
     },
     {
      "do": "say",
@@ -454,7 +749,98 @@
       228
      ],
      "zoom": 2.2,
-     "fade": 0.4
+     "fade": 0.4,
+     "props": {
+      "chen_raincoat": {
+       "visible": true
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "queue_lamplighter",
+     "kind": "harbor_lamplighter_demo",
+     "pos": [
+      214,
+      296
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 7.5,
+     "layer": 1
+    },
+    {
+     "do": "actor",
+     "id": "queue_last",
+     "kind": "ch2_window_clerk",
+     "pos": [
+      262,
+      296
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "phase": 3.5,
+     "layer": 2
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "prop",
+     "prop": "chen_raincoat",
+     "to": [
+      41.0,
+      34.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "prop_hold",
+     "id": "chen_raincoat",
+     "actor": "queue_last",
+     "hand": "front",
+     "point": [
+      41.0,
+      34.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "front",
+     "contact": [
+      75.5,
+      40.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "space": "actor",
+     "to": [
+      10.0,
+      -64.0
+     ],
+     "angle": 1.5707963267948966
+    },
+    {
+     "do": "reach",
+     "id": "queue_last",
+     "hand": "back",
+     "space": "actor",
+     "to": [
+      3.0,
+      -62.0
+     ],
+     "time": 0.0,
+     "wait": true
     },
     {
      "do": "actor",
@@ -467,7 +853,8 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "hands_still": true
+     "hands_still": true,
+     "layer": 3
     },
     {
      "do": "say",

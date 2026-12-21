@@ -39,6 +39,42 @@
    "support": "立在廣場地磚上；四個號角喇叭在頂上"
   },
   {
+   "kind": "sprite",
+   "id": "watcher_black_umbrella",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__broken_umbrella.png",
+   "source_width": 364,
+   "pos": [
+    121,
+    155
+   ],
+   "scale": 0.235,
+   "filter": "linear",
+   "visible": false,
+   "depth": "front",
+   "support": "排隊的人撐在手上"
+  },
+  {
+   "kind": "sprite",
+   "id": "chen_raincoat",
+   "path": "res://art/environment/scene_props/guest_book_contacts/chen_soup_props.png",
+   "source_width": 128,
+   "region": [
+    0,
+    0,
+    82,
+    48
+   ],
+   "pos": [
+    261,
+    222
+   ],
+   "scale": 0.28,
+   "filter": "linear",
+   "visible": false,
+   "depth": "front",
+   "support": "隊尾的人抱在胸前"
+  },
+  {
    "kind": "rain",
    "depth": "front",
    "opacity": 0.3

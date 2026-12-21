@@ -263,7 +263,7 @@ def validate_generated(scenes, source, records):
         if not isinstance(steps, list) or not 1 <= len(steps) <= 64 or not all(isinstance(step, dict) for step in steps) or steps[-1].get("do") != "choice" or scene.get("results") or scene.get("set_flags") or scene.get("transfer_items") or scene.get("then"):
             raise ValueError(f"{where}: expected result-free original choice")
         for i, step in enumerate(steps[:-1]):
-            if step.get("do") not in ("scene", "actor", "say") and not (step.get("do") == "wait" and str(i) in rule.get("waits", {}) and type(step.get("time")) in (int, float) and step["time"] == rule["waits"][str(i)]):
+            if step.get("do") not in ("scene", "actor", "say", "reach", "prop_hold") and not (step.get("do") == "wait" and str(i) in rule.get("waits", {}) and type(step.get("time")) in (int, float) and step["time"] == rule["waits"][str(i)]):
                 raise ValueError(f"{where}/steps/{i}: unsupported choice prefix")
         choice = steps[-1]
         if choice.get("default") != rule["default"] or len(choice.get("options", [])) != len(rule["options"]):
