@@ -3,7 +3,7 @@ extends Node2D
 ## 用法：godot --path . res://tools/font_compare.tscn -- --out=/絕對路徑.png --a=res://art/fonts/Cubic_11.ttf --b=res://art/fonts/NotoSansTC-Regular-subset.ttf [--sizes=11,13,14]
 
 const SAMPLES: Array[String] = [
-	"老 K：水位又上來了。鷺等一下來，有差事。",
+	"老K：水位又上來了。鷺等一下來，有差事。",
 	"{E} 上屋頂　信用點 1,240　醫療針 ×2　護盾電池 ×1",
 	"復原館：欠著。下次來，記得帶傘。",
 	"The quick brown fox 0123456789 — 水位 3.2 m",

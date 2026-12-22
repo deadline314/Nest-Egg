@@ -25,7 +25,7 @@
   ],
   "ch1_b_roof": [
    ["ch1_b_roof_01","小鬼，妳遲到三分鐘。","お嬢、三分遅刻。","You're three minutes late, kid.",{"emotion":"tease","intensity":2,"volume":"normal","pace":"normal","contour":"statement","note":"先虧人，帶笑"}],
-   ["ch1_b_roof_02","老 K 在吃飯。","老Kが飯を食ってる。","Old K is eating.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"一句帶過，懶得解釋"}],
+   ["ch1_b_roof_02","老K在吃飯。","老Kが飯を食ってる。","Old K is eating.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"一句帶過，懶得解釋"}],
    ["ch1_b_roof_03","那老頭永遠在吃飯。","あの爺さん、いつも飯食ってるな。","That old man is always eating.",{"emotion":"tease","intensity":2,"volume":"normal","pace":"normal","contour":"statement","note":"笑著抱怨老頭子"}]
   ],
   "ch1_t_egret_2": [
@@ -151,7 +151,7 @@
   ],
   "ch1_t_egret_1": [
    ["ch1_t_egret_1_01","小鬼，碼頭倉庫的保險箱裡有一片資料盤。今晚拿出來，八百是妳的。","お嬢、波止場の倉庫の金庫にデータディスクが一枚ある。今夜取ってきたら、八百はあんたのだ。","Kid, there's a data disk in the safe at the dock warehouse. Bring it out tonight and eight hundred's yours.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"fast","contour":"statement","note":"先叫小鬼，講得輕快，重點不漏"}],
-   ["ch1_t_egret_1_02","七百二。一成是老 K 的。","七百二十。一割は老Kの分だ。","Seven-twenty. Ten percent's Old K's.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"馬上就算好了"}],
+   ["ch1_t_egret_1_02","七百二。一成是老K的。","七百二十。一割は老Kの分だ。","Seven-twenty. Ten percent's Old K's.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"馬上就算好了"}],
    ["ch1_t_egret_1_03","大廳養了一隻看門狗，保全機甲，脾氣比我還差。","ホールに番犬がいる。警備の機甲でね、あたしより気が短い。","There's a Watchdog in the hall. Security mech. Worse temper than me.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"fast","contour":"statement","note":"輕描淡寫說危險"}],
    ["ch1_t_egret_1_04","拿到從樓上的出口走，會通到復原館後面。外面有個交接櫃，放進去就好，別抱著盤到處跑。","取ったら上の出口から出な。復元館の裏に出る。外に受け渡しロッカーがあるから、そこに入れりゃ終わり。抱えてうろうろするんじゃないよ。","Once you've got it, take the upstairs exit. It lets out behind the Restoration Hall. There's a drop locker outside. Put it in there, and don't go running around town with it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"statement","note":"交代路線，一口氣講完"}],
    ["ch1_t_egret_1_05","誰要的？","誰の依頼？","Who wants it?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"隨口問"}],
@@ -379,7 +379,7 @@
    ["ch1_c09_wake_06","你聲音跟電話亭那個好像。","電話ボックスの声、お前に似てるな。","You sound like the phone booth.",{"emotion":"neutral","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"起疑"}],
    ["ch1_c09_wake_07","港區的男生聲音都長這樣啦。","港の男子なんてみんなこんな声だって。","All the boys down here sound like this.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"開玩笑躲開"}],
    ["ch1_c09_wake_08","建檔免費，下次開始就要扣錢了。還有……多少會忘掉一點東西。","登録はタダ、次からはお金を引かれる。あと……ちょっとずつ、何か忘れるんだ。","The file's free. After this they take a fee each time. And... you lose a little. Things you remember.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"前面照念，後面變小聲"}],
-   ["ch1_c09_wake_09","我有保單。老 K 弄的。","保険がある。老Kが入れてくれた。","I've got a policy. Old K set it up.",{"emotion":"cold","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"理所當然"}],
+   ["ch1_c09_wake_09","我有保單。老K弄的。","保険がある。老Kが入れてくれた。","I've got a policy. Old K set it up.",{"emotion":"cold","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"理所當然"}],
    ["ch1_c09_wake_10","保單？這邊只寫妳可以過，沒寫誰付的。","保険？　ここには通ったとしか書いてない。誰が払ってるかは出てないよ。","A policy? All it says here is you're cleared. It doesn't say who's paying.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"看著畫面，有點奇怪"}],
    ["ch1_c09_wake_11","他就愛買便宜的。我的槍呢？","あいつ、安いのばっかり買うから。私の銃は？","He always buys the cheap one. Where's my gun?",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"嫌他，已經下床找東西"}]
   ],
@@ -392,7 +392,7 @@
    ["ch1_t_clinic_backup_missing_02","街上有電話亭，進去按一下就好。拜託去按一下。","通りに電話ボックスがあるから、入って押すだけ。お願いだから押してきて。","There's a phone booth on the street. Just go in and press the button. Please go press the button.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"有點求她"}]
   ],
   "ch1_c14_home": [
-   ["ch1_c14_home_01","老 K！水壺都燒乾了。","老K！　やかん、空焚きだぞ。","Old K! The kettle's boiled dry.",{"emotion":"tired","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"累了，一進門就看到壺空了"}],
+   ["ch1_c14_home_01","老K！水壺都燒乾了。","老K！　やかん、空焚きだぞ。","Old K! The kettle's boiled dry.",{"emotion":"tired","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"累了，一進門就看到壺空了"}],
    ["ch1_c14_home_02","喔，回來啦。我想說給妳燒壺水。","おお、帰ったか。湯を沸かしといてやろうと思ってな。","Oh, you're back. I was going to have some hot water ready for you.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"有點慌，用小事蓋過去"}],
    ["ch1_c14_home_03","燒多久了？你手給我看。","いつからつけてた？　手、見せて。","How long's it been on? Let me see your hands.",{"emotion":"tense","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"先關火，再抓他的手看"}],
    ["ch1_c14_home_04","沒燙到啦。妳看妳，全身都濕的。","火傷なんかしとらん。お前こそ、ずぶ濡れじゃないか。","I didn't burn myself. Look at you, you're soaked through.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"把手抽回去，換他念她"}],

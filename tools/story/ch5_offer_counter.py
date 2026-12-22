@@ -19,7 +19,7 @@ from ch2_stages import Stage, derived
 STAGE_ID = "ch5_offer_counter"
 INSERT_ID = "ch5_offer_insert"
 FLOOR = 348
-RIN_SCALE, YE_SCALE = 3.4, 3.6        # 葉和第三章辦公室一樣與老 K 同一個縮放
+RIN_SCALE, YE_SCALE = 3.4, 3.6        # 葉和第三章辦公室一樣與老K同一個縮放
 SHEET = "offer_sheet"
 SHEET_ART = "res://art/environment/stages/ch4_homecoming_ledger_flat.png"   # 平放在櫃台上的紙（第四章、CH5-2 同一張）
 SHEET_SCALE = 0.21

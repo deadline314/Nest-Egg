@@ -304,7 +304,7 @@ func _check_map() -> void:
 	_check(not shown.is_empty() and differs.is_empty(), "the map of %s agrees with its %d doors: %s" % [_level.data.id, shown.size(), differs])
 
 
-## 老 K 同一時間只在一個地方。
+## 老K同一時間只在一個地方。
 func _check_old_k(expected: StringName) -> void:
 	var here := OLD_K.filter(func(id: StringName) -> bool: return _object(id) != null and _object(id).is_present())
 	_check(here == ([] if expected == &"" else [expected]), "Old K in %s: %s" % [_level.data.id, here])
@@ -329,7 +329,7 @@ func _check_home_quests(care: String, counter: String) -> void:
 	_check(states == [care, counter], "home goals: %s" % [states])
 
 
-## 有畫面時拍下老 K 站或坐的樣子（手有沒有碰到桌角、扶手、凳子）。
+## 有畫面時拍下老K站或坐的樣子（手有沒有碰到桌角、扶手、凳子）。
 func _snap(id: StringName, name: String) -> void:
 	if DisplayServer.get_name() == "headless":
 		return

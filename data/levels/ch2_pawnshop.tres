@@ -26,7 +26,7 @@ style = "door"
 [sub_resource type="Resource" id="Resource_1"]
 script = ExtResource("2_portal_data")
 id = &"pawn_basement"
-locked_text = "地下室的門鎖著，老 K 說裡面在漏水。"
+locked_text = "地下室的門鎖著，老K說裡面在漏水。"
 localized_locked_text = Dictionary[String, String]({"en": "The basement is locked. Old K says there's a leak.", "ja": "地下室は施錠中。老Kによると中で水が漏れている。"})
 prompt = "{interact} 地下室"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Basement", "ja": "{interact} 地下室"})
@@ -40,7 +40,7 @@ id = &"pawn_stairs"
 target_level = "res://data/levels/ch2_rooftop.tres"
 target_portal = &"roof_stairs"
 requires_flag = &"ch2_morning_settled"
-locked_text = "昨晚的報酬還沒跟老 K 對完。"
+locked_text = "昨晚的報酬還沒跟老K對完。"
 localized_locked_text = Dictionary[String, String]({"en": "You haven't finished settling last night's pay with Old K.", "ja": "昨夜の報酬を老Kとまだ精算し終えていない。"})
 prompt = "{interact} 上屋頂"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Go to the rooftop", "ja": "{interact} 屋上へ上がる"})

@@ -1,5 +1,5 @@
 extends ScenarioBase
-## 截圖情境（NE-540）：聲音實驗室的「角色說話」分頁，自動輪播中拍兩張（燈的通訊、老 K 的對話）。
+## 截圖情境（NE-540）：聲音實驗室的「角色說話」分頁，自動輪播中拍兩張（燈的通訊、老K的對話）。
 ## 用法：screenshot.tscn -- --out=<資料夾> --scenario=sound_lab_voice
 
 func run() -> void:

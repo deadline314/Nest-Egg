@@ -219,11 +219,11 @@
   "ja": "受領証は手元にある。要約はあとで戻って残せる。",
   "en": "You keep the receipt. You can come back to save the summary."
  },
- "回廚房吃老 K 這次免收的晚飯": {
+ "回廚房吃老K這次免收的晚飯": {
   "ja": "台所に戻り、老Kのおごりの夕飯を食べる。",
   "en": "Have dinner in the kitchen. Old K's treat."
  },
- "回櫃台，聽老 K 說明復原服務": {
+ "回櫃台，聽老K說明復原服務": {
   "ja": "カウンターで老Kに復元の説明を聞く。",
   "en": "Ask Old K about restoration at the counter."
  },
@@ -283,7 +283,7 @@
   "ja": "引き渡しロッカーから検収の受領証を取り出す",
   "en": "Take the receipt from the handover locker."
  },
- "從麵攤回當舖，和老 K 說話": {
+ "從麵攤回當舖，和老K說話": {
   "ja": "麺屋台から質屋に戻り、老Kと話す",
   "en": "Go to the pawnshop and talk to Old K."
  },
@@ -491,11 +491,11 @@
   "ja": "会計は未精算のまま。また選べる。",
   "en": "The tab stays unsettled. You can choose again."
  },
- "老 K 今天收了一批靶和訓練器，要你幫忙試。試完晚飯在廚房保溫，鷺說有份差事。": {
+ "老K今天收了一批靶和訓練器，要你幫忙試。試完晚飯在廚房保溫，鷺說有份差事。": {
   "ja": "今日、老Kが的と訓練器具をまとめて引き取った。試すのを手伝ってほしいそうだ。試し終えたら夕飯は台所で保温してある。鷺が仕事の話があると言っていた。",
   "en": "Old K took in a batch of targets and training gear today and wants you to test them. Once you're done, dinner is keeping warm in the kitchen. Egret says there's a job."
  },
- "老 K 在吃飯。": {
+ "老K在吃飯。": {
   "ja": "老Kが飯を食ってる。",
   "en": "Old K is eating."
  },
@@ -571,7 +571,7 @@
   "ja": "懐中時計の札を読む",
   "en": "Read the pocket watch's tag"
  },
- "讀老 K 留下的四張標籤": {
+ "讀老K留下的四張標籤": {
   "ja": "老Kが残した四つの札を読む",
   "en": "Read the four tags Old K left behind"
  },
@@ -583,7 +583,7 @@
   "ja": "レインコートの札を読む",
   "en": "Read the raincoat's tag"
  },
- "貨架上有沒賣出的舊物，老 K 還記得它們在等誰。": {
+ "貨架上有沒賣出的舊物，老K還記得它們在等誰。": {
   "ja": "棚には売れずに残った古物がある。老Kは、それぞれが誰を待っているのかまだ覚えている。",
   "en": "Unsold old goods sit on the shelves. Old K still remembers who each one is waiting for."
  },
@@ -595,7 +595,7 @@
   "ja": "上層を戻り、館外のロッカーで引き渡す。",
   "en": "Use the high route. Hand off at the hall locker."
  },
- "跟老 K 收尾，從旁邊的門回店裡": {
+ "跟老K收尾，從旁邊的門回店裡": {
   "ja": "老Kと話をまとめ、脇のドアから店内へ戻る",
   "en": "Finish with Old K. Return by the side door."
  },
@@ -691,7 +691,7 @@
   "ja": "倉庫の上の出口から出れば復元館の外に出る。ロッカーはディスクを受け取ると受領証を出す。明日の朝、それで精算する。",
   "en": "The warehouse's upper exit leads out by the Restoration Hall. The locker gives a receipt for the disk, and you settle the money with it tomorrow morning."
  },
- "鷺帶來碼頭的差事。老 K 已留晚飯，吃完再上屋頂聽簡報。": {
+ "鷺帶來碼頭的差事。老K已留晚飯，吃完再上屋頂聽簡報。": {
   "ja": "鷺が埠頭の仕事を持ってきた。老Kが夕飯を取っておいてくれた。食べてから屋上で説明を聞こう。",
   "en": "Egret has a job at the docks. Old K saved your dinner. Eat first, then go up to the roof for the briefing."
  },
@@ -1043,7 +1043,7 @@
   "ja": "お嬢、波止場の倉庫の金庫にデータディスクが一枚ある。今夜取ってきたら、八百はあんたのだ。",
   "en": "Kid, there's a data disk in the safe at the dock warehouse. Bring it out tonight and eight hundred's yours."
  },
- "七百二。一成是老 K 的。": {
+ "七百二。一成是老K的。": {
   "ja": "七百二十。一割は老Kの分だ。",
   "en": "Seven-twenty. Ten percent's Old K's."
  },
@@ -1507,7 +1507,7 @@
   "ja": "登録はタダ、次からはお金を引かれる。あと……ちょっとずつ、何か忘れるんだ。",
   "en": "The file's free. After this they take a fee each time. And... you lose a little. Things you remember."
  },
- "我有保單。老 K 弄的。": {
+ "我有保單。老K弄的。": {
   "ja": "保険がある。老Kが入れてくれた。",
   "en": "I've got a policy. Old K set it up."
  },
@@ -1883,7 +1883,7 @@
   "ja": "もうスピーカーの話はやめてよ。",
   "en": "Can we stop talking about the speaker?"
  },
- "老 K！水壺都燒乾了。": {
+ "老K！水壺都燒乾了。": {
   "ja": "老K！　やかん、空焚きだぞ。",
   "en": "Old K! The kettle's boiled dry."
  },
@@ -1927,7 +1927,7 @@
   "ja": "凛のメモ：今のところ27,400。まだもらっていない金は数えない。",
   "en": "Rin's note: 27,400 saved so far. Money I haven't been paid yet doesn't count."
  },
- "老 K 說要下樓看漏水。水聲停了很久，他還沒上來。": {
+ "老K說要下樓看漏水。水聲停了很久，他還沒上來。": {
   "ja": "老Kは水漏れを見てくると言って下りていった。水の音はとっくに止まったのに、まだ上がってこない。",
   "en": "Old K said he was going down to look at a leak. The dripping stopped a long time ago. He still hasn't come back up."
  },

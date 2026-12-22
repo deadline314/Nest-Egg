@@ -215,7 +215,7 @@
   ],
   "ch4_t_read_linden_letter": [
    ["ch4_t_read_linden_letter_01","想聽我的事，去找市集的榕伯，他一定會講我打翻他攤子。復原館有個阿梨，湯好喝。","あたしのことが聞きたくなったら、市場の榕じいのところへ。屋台をひっくり返した話を必ずする。復元館には梨って子がいる。スープがうまい。","If you ever want to hear about me, go see Old Banyan at the market. He'll tell you how I knocked over his stall. There's a girl named Pear at the Restoration Hall. Good soup.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch4_t_read_linden_letter_02","當舖的老 K 嘴很硬，妳要多問兩次。還有一個，是那天幫妳辦住院的護理員。","質屋の老Kは口が堅いから、二、三回聞くこと。あと一人は、入院の手続きをしてくれた看護師さん。","Old K at the pawnshop won't talk, so ask him more than once. And there's the nurse who checked you in that day.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_read_linden_letter_02","當舖的老K嘴很硬，妳要多問兩次。還有一個，是那天幫妳辦住院的護理員。","質屋の老Kは口が堅いから、二、三回聞くこと。あと一人は、入院の手続きをしてくれた看護師さん。","Old K at the pawnshop won't talk, so ask him more than once. And there's the nurse who checked you in that day.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch4_t_read_linden_letter_03","他們講的一定都不一樣。妳挑喜歡的信。","みんな、言うことがばらばらのはず。好きなのを信じな。","They'll all tell it differently. Believe the one you like.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_note_linden_witnesses": [

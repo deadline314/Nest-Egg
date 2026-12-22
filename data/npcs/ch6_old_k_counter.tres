@@ -10,14 +10,14 @@ scene = &"ch6_dispatch_old_k_counter"
 [resource]
 script = ExtResource("1_npc_data")
 id = &"ch6_old_k_counter"
-display_name = "老 K"
+display_name = "老K"
 speaker = "old_k"
 rig_id = "old_k_robe"
 spawn_requires_flag = &"ch6_counter_care_done"
 pose = &"slump"
 loop = &""
 facing = 1
-prompt = "{interact} 看看老 K"
+prompt = "{interact} 看看老K"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Check on Old K", "ja": "{interact} 老Kの様子を見る"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])
 bystander = true

@@ -323,7 +323,7 @@
    "complete_flag": "ch2_brief_done",
    "steps": [
     {
-     "title": "在櫃台和老 K 核對報酬。",
+     "title": "在櫃台和老K核對報酬。",
      "complete_flag": "ch2_morning_settled",
      "location": {
       "level": "res://data/levels/ch2_pawnshop.tres",
@@ -1041,7 +1041,7 @@
       {
        "id": "later",
        "text": "等一下再對帳。",
-       "explanation": "先不結算，之後再找老 K。",
+       "explanation": "先不結算，之後再找老K。",
        "ja": "あとで帳簿を照合する。",
        "en": "Check the books later.",
        "explanation_ja": "今は精算せず、後で老Kを訪ねる。",
@@ -3594,7 +3594,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我回去了，老 K 會一直熱飯。",
+     "text": "我回去了，老K會一直熱飯。",
      "ja": "帰る。老Kが飯を温め直し続けるから。",
      "en": "I'm going. Old K'll just keep reheating dinner."
     },
@@ -5757,7 +5757,7 @@
     {
      "do": "say",
      "speaker": "banyan",
-     "text": "那錶我下個月就去贖。跟老 K 說，別給我賣了。",
+     "text": "那錶我下個月就去贖。跟老K說，別給我賣了。",
      "ja": "あの時計は来月請け出しに行く。老Kに、売るなと言っといてくれ。",
      "en": "I'll come get that watch next month. Tell Old K not to go selling it on me."
     }

@@ -62,8 +62,8 @@ def _chair(source, dispatch):
         ("rin", "不知道要對哪一批。……左邊桌上有張搬運的單子。"),
     ), when=all_of(pending, negate(verified)), mode="animated")
     source.add(COMPARE, "5.06", (
-        ("label", "第十七批次。登記錨人是老 K，受錨者是凜。"),
-        ("rin", "……是老 K。"),
+        ("label", "第十七批次。登記錨人是老K，受錨者是凜。"),
+        ("rin", "……是老K。"),
         ("rin", "……椅墊都坐凹了。"),
     ), when=ready, mode="animated", completion=(grant(ANCHOR_RECORD), set_flag(ANCHOR_CONFIRMED)),
         cancel_on_skip=True)
@@ -97,8 +97,8 @@ def install(source, dispatch, chapter):
         source.bindings[name] = Binding("object", chapter, f"res://data/npcs/ch5_{name}.tres")
     source.documents[ANCHOR_RECORD] = {
         "name": "錨椅登記",
-        "description": "座椅登記老 K 為錨人，凜為受錨者。",
-        "body": "座椅讀取板記著第十七批次，老 K 為登記錨人，凜為受錨者。這一頁抄自座椅讀取板。舊廠原帳的遮蔽欄位照樣保留。",
+        "description": "座椅登記老K為錨人，凜為受錨者。",
+        "body": "座椅讀取板記著第十七批次，老K為登記錨人，凜為受錨者。這一頁抄自座椅讀取板。舊廠原帳的遮蔽欄位照樣保留。",
         "icon": "doc_stub",
         "source_actor": "ch5_anchor_chair",
     }

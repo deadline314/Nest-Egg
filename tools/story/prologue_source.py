@@ -1,9 +1,9 @@
 """ST-16 序章「雨裡的燈」：依 design/13-story-v2/PROLOGUE_SCRIPT.md 的 P01～P06 寫成遊戲劇本。
 
 與製作稿的差異（配合實際機制，意思不變）：
-- 製作稿的試貨是「借訓練槍、刀」；遊戲沒有借用裝備的存檔投影，改成用凜自己的槍與徒手近戰試老 K 剛收的靶與訓練器，
+- 製作稿的試貨是「借訓練槍、刀」；遊戲沒有借用裝備的存檔投影，改成用凜自己的槍與徒手近戰試老K剛收的靶與訓練器，
   台詞把「試這把槍」改成「試這批器材」。不發槍、不改裝備、不給錢。
-- P06 的收膠帶、扣門扣與關燈三個小互動併入和老 K 收尾的對話；鷺的聯絡在收尾對話裡用電話說。
+- P06 的收膠帶、扣門扣與關燈三個小互動併入和老K收尾的對話；鷺的聯絡在收尾對話裡用電話說。
 - 練習倒地由訓練站處理：訓練器打中只會停機並補回生命，不會死亡、不計死亡次數、不扣錢、不碰初次建檔。
 本檔只產生資料，由 ch1_runtime_backend.py 合進 data/story/ch1_kasa.json。
 """
@@ -45,7 +45,7 @@ def _p01():
         # 21:9 遮幅（ST-22）：腳底在對話框頂（y≈232）之上、頭頂在上黑邊（y≈43）之下，人在畫面上約 3 倍。
         # 演員用這個舞台量過的縮放、鏡頭拉遠到 0.88（ST-10）：人在畫面上一樣大，但櫃台回到約 0.65 個身高；
         # 直接把人縮到 2.9 的話櫃台會高到胸口以上。
-        # 走位照 CH01_STAGING_REQUESTS.md（NE-500，shop_staging.prologue_shop）：老 K 在櫃台後擦手、凜進門甩雨、掏本子寫數字、「保單」之後老 K 停手。
+        # 走位照 CH01_STAGING_REQUESTS.md（NE-500，shop_staging.prologue_shop）：老K在櫃台後擦手、凜進門甩雨、掏本子寫數字、「保單」之後老K停手。
         *shop_staging.prologue_shop(say, legacy.wait, legacy.fade),
     ]
     return {"mode": "animated", "pose_policy": "supported", "budget": 40.0, "steps": legacy.spaced(steps)}
@@ -67,7 +67,7 @@ def build():
         ("note", "晴岸住宅目錄：日照區邊緣住宅，標價480,000信用點。看房須預約，目錄不代表已經購屋。"),
         ("note", "凜的手記：目前存了27,400。還沒拿到的錢不算。"),
         ("rin", "窗戶真大。"))}
-    # 拿到工具後老 K 跟到後面的白線外看試貨（見 build_ch1.py 的站位），P03～P04 的話改成邊練邊說的氣泡。
+    # 拿到工具後老K跟到後面的白線外看試貨（見 build_ch1.py 的站位），P03～P04 的話改成邊練邊說的氣泡。
     s["ch1_p02_tool"] = {"mode": "bubbles", "lines": lines(("rin", "就這個？"))}
     # P03：射擊線。
     s["ch1_p03_range"] = {"mode": "bubbles", "lines": lines(
@@ -92,11 +92,11 @@ def build():
         ("rin", "墊子捲起來了，不算。"),
         ("old_k", "好，不算。燈亮了再舉盾喔。"))}
     s["ch1_p04_guard"] = {"mode": "bubbles", "lines": lines(("rin", "看吧，擋到了。"))}
-    # 老 K 已回櫃台，凜可邊走邊讀收尾。
+    # 老K已回櫃台，凜可邊走邊讀收尾。
     s["ch1_p04_dash"] = {"mode": "radio", "lines": lines(
         ("rin", "靶框鬆了，那根桿子太長，其他可以賣。"),
         ("old_k", "好啦好啦，我寫上去。妳過來櫃台，有張單子給妳看。"))}
-    # P05：服務單與老 K 的說明；依剛才是否真的被訓練器打停而分兩種收尾。
+    # P05：服務單與老K的說明；依剛才是否真的被訓練器打停而分兩種收尾。
     service = [
         ("rin", "上面寫復原會忘東西。這個我的保單有包嗎？"),
         ("old_k", "有啦有啦。那是寫給別人看的，跟妳沒關係喔。"),
@@ -136,7 +136,7 @@ def build():
     def step(title, done_flag, x, y=19):
         return {"title": title, "complete_flag": done_flag, "location": {"level": LEVEL, "cell": [x, y]}}
     quest = {"id": "ch1_prologue", "kind": "main", "title": "試完器材，回店吃飯",
-             "background": "老 K 今天收了一批靶和訓練器，要你幫忙試。試完晚飯在廚房保溫，鷺說有份差事。",
+             "background": "老K今天收了一批靶和訓練器，要你幫忙試。試完晚飯在廚房保溫，鷺說有份差事。",
              "reward": "練過基本動作，這趟沒有報酬。",
              "complete_flag": "ch1_prologue_exit",
              "steps": [step("看看工作桌上今天要試的器材", "ch1_prologue_bench_done", 24),
@@ -145,8 +145,8 @@ def build():
                        step("試橡膠靶的近戰手感", "ch1_prologue_melee_done", 79),
                        step("試訓練器的正面防禦", "ch1_prologue_guard_done", 90),
                        step("試地上的衝刺訓練線", "ch1_prologue_dash_done", 103),
-                       step("回櫃台，聽老 K 說明復原服務", "ch1_prologue_service_heard", 38),
-                       step("跟老 K 收尾，從旁邊的門回店裡", "ch1_prologue_exit", 40)]}
+                       step("回櫃台，聽老K說明復原服務", "ch1_prologue_service_heard", 38),
+                       step("跟老K收尾，從旁邊的門回店裡", "ch1_prologue_exit", 40)]}
     defaults = {name: False for name in (
         "ch1_prologue_bench_done", "ch1_prologue_jump_done", "ch1_prologue_range_reached", "ch1_prologue_shot_done", "ch1_prologue_high_shot_done",
         "ch1_prologue_trainer_reached", "ch1_prologue_melee_done", "ch1_prologue_guard_done", "ch1_prologue_dash_done", "ch1_prologue_fall_shown",

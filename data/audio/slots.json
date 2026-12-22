@@ -3198,7 +3198,7 @@
    "kind": "music",
    "target": "safe_pawnshop",
    "name": "安全區：當鋪",
-   "where": "老 K 舖子與當鋪區段（pawnshop_warm）整段",
+   "where": "老K舖子與當鋪區段（pawnshop_warm）整段",
    "category": "MUS",
    "also": [],
    "use": [

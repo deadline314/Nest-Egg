@@ -274,7 +274,7 @@ def _documents(source):
     source.documents = {
         "ch1_delivery_receipt": {
             "name": "交盤驗收回執", "icon": "doc_stub", "description": "原盤已由委託方驗收。次晨核對800報酬與80抽成，預計淨額720。",
-            "body": "委託：碼頭保險箱資料盤取回。實體已驗收，原盤由委託方保管。報酬800信用點，次晨核對。一成抽成由老 K 依既有約定處理；預計凜淨額720，尚未入帳。閱覽授權限市場修繕代收批號M17與付款附件，非原盤持有權。"},
+            "body": "委託：碼頭保險箱資料盤取回。實體已驗收，原盤由委託方保管。報酬800信用點，次晨核對。一成抽成由老K依既有約定處理；預計凜淨額720，尚未入帳。閱覽授權限市場修繕代收批號M17與付款附件，非原盤持有權。"},
         "ch1_market_summary": {
             "name": "市場M17待查摘要", "icon": "doc_log", "description": "這筆代收缺付款附件。它是待查記錄，不能直接當作待付結論。",
             "body": "市場修繕代收批號為M17，記錄本金為200信用點。本期利息為20信用點，代收簿記載待收120信用點，但付款附件缺失。以上為待查記錄，不等於合法待付結論。須在市集代收處找同批收據、租攤合約與代收簿核對；本頁無法證明已付金額。查核安排與額外報酬次晨另行說明。"},
@@ -342,7 +342,7 @@ def _opening(source):
         binding="dinner", mode="bubbles", completion=(transaction("ch1.daily_dinner"), set_flag("ch1_dinner_done")), staging="凜挑紅蘿蔔；段尾真0交易收據與吃飯完成同存，不以flag冒充已有收據。")
     source.add("ch1_t_egret_1", "F01", (
         ("egret", "小鬼，碼頭倉庫的保險箱裡有一片資料盤。今晚拿出來，八百是妳的。"),
-        ("rin", "七百二。一成是老 K 的。"),
+        ("rin", "七百二。一成是老K的。"),
         ("egret", "大廳養了一隻看門狗，保全機甲，脾氣比我還差。"),
         ("egret", "拿到從樓上的出口走，會通到復原館後面。外面有個交接櫃，放進去就好，別抱著盤到處跑。"),
         ("rin", "誰要的？"),
@@ -618,7 +618,7 @@ def _clinic_and_home(source):
         {"do": "camera", "pos": [316, 205], "zoom": 1.4, "time": 1.0},
         say("lamp", "建檔免費，下次開始就要扣錢了。還有……多少會忘掉一點東西。"),
         {"do": "fx", "kind": "noise", "time": 0.4},
-        say("rin", "我有保單。老 K 弄的。"),
+        say("rin", "我有保單。老K弄的。"),
         say("lamp", "保單？這邊只寫妳可以過，沒寫誰付的。"),
         say("rin", "他就愛買便宜的。我的槍呢？"),
     ]
@@ -644,7 +644,7 @@ def _clinic_and_home(source):
         {"do": "actor", "id": "rin", "kind": "rin", "pos": [575, 304], "facing": -1, "scale": 3.9, "pose": "idle", "layer": 1},
         {"do": "actor", "id": "k", "kind": "old_k", "speaker": "old_k", "pos": [145, 304], "facing": -1, "scale": 4.0, "pose": "idle", "layer": 0},
         {"do": "move", "id": "rin", "to": [330, 304], "time": 2.0, "wait": True, "then": "idle"},
-        say("rin", "老 K！水壺都燒乾了。"),
+        say("rin", "老K！水壺都燒乾了。"),
     ]
     home_steps.extend(kitchen.close_stove())
     home_steps.extend(beats(
@@ -653,12 +653,12 @@ def _clinic_and_home(source):
         ("old_k", "我再去裝一壺，妳坐著。")))
     home_steps.extend(kitchen.fill_kettle())
     # ST-68（CUTSCENE_PLAN.md CH1-3）：問完「你什麼時候回來的」之後不收回到對帳，留一段沉默；
-    # 老 K 下樓看漏水，凜接過燒水的事。地下室的門與門縫的光、凜翻本子是過場線的舞台需求（CH01_STAGING_REQUESTS.md）。
+    # 老K下樓看漏水，凜接過燒水的事。地下室的門與門縫的光、凜翻本子是過場線的舞台需求（CH01_STAGING_REQUESTS.md）。
     home_steps.extend(beats(("old_k", "妳什麼時候回來的？"), ("rin", "……剛剛啊。火是我關的。")))
     home_steps.extend([{"do": "wait", "time": 1.2}])
     home_steps.extend(beats(("old_k", "我知道啊，考妳的。"), ("old_k", "地下室又在滴水，我下去看看。妳先睡喔。"),
         ("rin", "以後水我燒。")))
-    # NE-500：地下室的門和關卡一樣在店面櫃台的左邊。老 K 從廚房走回店面、解開鍊子下樓；凜跟到店面看著門縫的光，
+    # NE-500：地下室的門和關卡一樣在店面櫃台的左邊。老K從廚房走回店面、解開鍊子下樓；凜跟到店面看著門縫的光，
     # 翻開本子寫 800、劃掉、旁邊寫「明早」（字太小，用本子的特寫），最後一格同時看得到她的臉與門縫。
     try:
         from . import shop_staging
@@ -794,8 +794,8 @@ def _quests(source):
         return QuestStep(title, complete_flag, binding)
 
     source.quests = [
-        Quest("ch1_meet_egret", "main", "吃完飯，上屋頂找鷺", "鷺帶來碼頭的差事。老 K 已留晚飯，吃完再上屋頂聽簡報。", "報酬等驗收後再對。", "ch1_heard_brief",
-            (step("回廚房吃老 K 這次免收的晚飯", "ch1_dinner_done", "dinner"), step("上屋頂聽鷺的完整簡報", "ch1_heard_brief", "brief"))),
+        Quest("ch1_meet_egret", "main", "吃完飯，上屋頂找鷺", "鷺帶來碼頭的差事。老K已留晚飯，吃完再上屋頂聽簡報。", "報酬等驗收後再對。", "ch1_heard_brief",
+            (step("回廚房吃老K這次免收的晚飯", "ch1_dinner_done", "dinner"), step("上屋頂聽鷺的完整簡報", "ch1_heard_brief", "brief"))),
         Quest("ch1_take_disk", "main", "到碼頭倉庫取回資料盤", "這趟的報酬能讓晴岸那頁再多記一筆。資料盤在倉庫保險箱裡，市集今晚封路，燈會帶你走碼頭。", "拿到後送去復原館外的交接櫃驗收。", "ledger_disk_obtained",
             (step("擊倒看門狗，打開倉庫隔牆", "watchdog_defeated", "watchdog"),
              step("打開水閘，確認浮橋還在", "ch1_flood_gate_open", "flood"), step("打開保險箱，取出資料盤", "ledger_disk_obtained", "disk_pickup")),
@@ -807,11 +807,11 @@ def _quests(source):
             (step("進復原館，和吧臺的阿梨說話", "ch1_met_ali", "ali_lounge"), step("問阿梨怎麼還沒回家", "ch1_lounge_evening_done", "ali_lounge"),
              step("到麵攤決定要不要留下", "ch1_supper_done", "ali_stall")), ("ch1_handoff_done",), ("ch1_handoff_done",), "還沒決定要不要留下。", "到麵攤找阿梨。錢不夠可以先欠著。"),
         Quest("ch1_go_home", "main", "回當舖，把回執收好", "很晚了，當舖的燈還亮著。", "第一章結束，明早對回執。", "ch1_complete",
-            (step("從麵攤回當舖，和老 K 說話", "ch1_home_done", "home"), step("把回執收好，結束今晚", "ch1_complete", "home")),
+            (step("從麵攤回當舖，和老K說話", "ch1_home_done", "home"), step("把回執收好，結束今晚", "ch1_complete", "home")),
             ("ch1_supper_done",), ("ch1_supper_done",), "還沒跟阿梨道別。", "先到麵攤找阿梨。"),
         Quest("ch1_next_morning", "main", "明早核對回執與市集附件", "原盤已交，摘要顯示代收缺付款附件。鷺約好明早核對800報酬與80抽成。", "淨額720只在次晨確認後入帳。", "ch2_previous_job_settled",
             (step("次晨在當舖核對交盤回執與報酬", "ch2_previous_job_settled", "next_morning"),), ("ch1_complete",), ("ch1_complete",), "這個版本尚未包含第二章。", "第一章進度已保存；待正式第二章入口繼續。"),
-        Quest("sq8_ch1_labels", "side", "讀老 K 留下的四張標籤", "貨架上有沒賣出的舊物，老 K 還記得它們在等誰。", "四張標籤都記下了，東西仍留在當舖。", "sq8_first_labels_done",
+        Quest("sq8_ch1_labels", "side", "讀老K留下的四張標籤", "貨架上有沒賣出的舊物，老K還記得它們在等誰。", "四張標籤都記下了，東西仍留在當舖。", "sq8_first_labels_done",
             tuple(step(f"讀{label}的標籤", f"ch1_label_{name}_seen", f"label_{name}") for name, label in (("watch", "懷錶"), ("guitar", "吉他"), ("raincoat", "雨衣"), ("fare", "船錢罐"))), ("ch1_labels_started",)),
         Quest("sq2_ch1_sunday", "side", "問鷺為什麼留著週日", "鷺今晚不一起去，也沒說要去哪裡。", "記下她週日不接案。", "asked_egret_sunday",
             (step("在屋頂問鷺今晚與週日的事", "asked_egret_sunday", "brief"),), ("ch1_sunday_accepted",), ("ch1_heard_brief",), "還沒有聽差事。", "先聽簡報，之後可選擇追問。"),

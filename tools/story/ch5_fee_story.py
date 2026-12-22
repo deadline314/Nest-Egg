@@ -25,7 +25,7 @@ def _register_read(source, dispatch, binding, read, lines):
     source.add(revisit, "5.02", lines, when=all_of(unlocked, flag(read)), mode="animated")
 
 
-# 第二章早上的櫃台（NE-562）：凜那天早上寫進老 K 帳本的三行，翻總帳時先看到，接著是原本的總帳頁。
+# 第二章早上的櫃台（NE-562）：凜那天早上寫進老K帳本的三行，翻總帳時先看到，接著是原本的總帳頁。
 # 三個結果旗標一起寫，所以三行一起出現；沒接櫃台的人第一個分派沒有路，直接翻到原本的總帳頁。
 # 總帳頁是 cancel_on_skip 的收尾（不能再接別的場景），所以三行放在前面。
 COUNTER_LINES = (

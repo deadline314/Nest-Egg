@@ -41,7 +41,7 @@
   "pawnshop_front__trainer_power_cart": {"should": false, "react": false, "why": "整車電瓶，重，擦過不會晃"},
   "revival_lounge__bottle_wall_shelf": {"should": false, "react": false, "why": "釘在牆上的酒架，燈已有微閃"},
   "rooftop__rain_collecting_barrel": {"should": true, "react": false, "why": "水：水柱已經在流；一桶水很重，擦過不會晃"},
-  "pawnshop_kitchen__lunch_left_for_today": {"should": true, "react": false, "why": "熱：老 K 剛留的飯菜，蓋子邊一縷熱氣（原本畫死在圖上）"},
+  "pawnshop_kitchen__lunch_left_for_today": {"should": true, "react": false, "why": "熱：老K剛留的飯菜，蓋子邊一縷熱氣（原本畫死在圖上）"},
   "pawnshop_front__tag_shelf": {"should": false, "react": false, "why": "標籤在遊戲裡不到兩個像素，動了也看不出來"},
   "pawnshop_front__tag_wall": {"should": false, "react": false, "why": "標籤在遊戲裡不到兩個像素，動了也看不出來"},
   "rooftop__folding_chairs_boxes": {"should": true, "react": true, "why": "風：蓋在紙箱上的藍帆布"},

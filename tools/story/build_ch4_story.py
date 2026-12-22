@@ -95,7 +95,7 @@ def _opening(source, dispatch):
 def _living(source, dispatch):
     """ST-63：當舖、病房外櫃檯與復原館之間可以看、可以讀、可以不理的東西。不寫旗標、不給物品。"""
     dispatch["counter_note"] = ["ch4_t_counter_note"]
-    note_lines = ("櫃台上壓著一張便條，是老 K 的字：「今天下雨，帶傘了嗎？」",
+    note_lines = ("櫃台上壓著一張便條，是老K的字：「今天下雨，帶傘了嗎？」",
                   "同一張紙的下面，又寫了一次同樣的話，字比較歪。")
     source.add("ch4_t_counter_note", "01", tuple(("label", line) for line in note_lines), mode="animated")
     # CH4-1 留言條（ST-70）：一進當舖的開場，便條特寫自己說話、凜只認出字跡，加上鷺的來電；回訪時櫃台上的便條照舊可以再讀
@@ -338,7 +338,7 @@ def build_spec():
         "ch4_ward_visit", "main", "帶回執去安養病房探訪棠",
         "鷺在夾層病房外等凜，兩人約好先核對回執。",
         "訪客可以進入安養病房。", CONSENT,
-        (QuestStep("請老 K 把回執裝進防水袋。", WRAPPED, "old_k"),
+        (QuestStep("請老K把回執裝進防水袋。", WRAPPED, "old_k"),
          QuestStep("去外櫃檯找鷺簽訪客簿。", SIGNED, "egret"),
          QuestStep("到雨窗旁問棠能不能借取件聯。", CONSENT, "linden")),
     ))

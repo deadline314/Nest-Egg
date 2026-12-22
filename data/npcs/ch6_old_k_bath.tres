@@ -17,13 +17,13 @@ angle = 3.14
 [resource]
 script = ExtResource("1_npc_data")
 id = &"ch6_old_k_bath"
-display_name = "老 K"
+display_name = "老K"
 speaker = "old_k"
 rig_id = "old_k"
 spawn_requires_flag = &"ch6_bath_waiting"
 loop = &""
 facing = -1
-prompt = "{interact} 和老 K 說話"
+prompt = "{interact} 和老K說話"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Talk to Old K", "ja": "{interact} 老Kと話す"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])
 bystander = true

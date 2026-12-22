@@ -64,7 +64,7 @@ def _long_breath(text: str) -> bool:
 
 
 # Names whose reading is fixed in the pronunciation table (VOICE_SCRIPT_GUIDE.md §6).
-FIXED_READINGS = ("老 K",)
+FIXED_READINGS = ("老K",)
 
 
 def _visual_only(text: str) -> bool:
@@ -82,7 +82,7 @@ CATEGORIES: "OrderedDict[str, tuple[str, object]]" = OrderedDict([
     ("written", ("書面語、翻譯腔的詞", lambda t, s: any(w in t for w in WRITTEN_WORDS))),
     ("feeling", ("直接講出自己的情緒", lambda t, s: bool(FEELING.search(t)))),
     ("ledger_echo", ("凜把話收成「記著／記下／記住」", lambda t, s: s == "rin" and bool(re.search(r"記(著|下|住)", t)))),
-    ("voice_rule", ("角色設定裡不會說的話（凜：我需要、幫我；老 K：對不起）", lambda t, s: (s == "rin" and bool(re.search(r"我需要|幫我", t))) or (s == "old_k" and "對不起" in t))),
+    ("voice_rule", ("角色設定裡不會說的話（凜：我需要、幫我；老K：對不起）", lambda t, s: (s == "rin" and bool(re.search(r"我需要|幫我", t))) or (s == "old_k" and "對不起" in t))),
     ("long_breath", ("一口氣唸不完（一行超過 40 字或一個子句超過 20 字）", lambda t, s: _long_breath(t))),
     ("visual_only", ("要看字才知道怎麼唸（數字、字母、括號、引號）", lambda t, s: _visual_only(t))),
 ])

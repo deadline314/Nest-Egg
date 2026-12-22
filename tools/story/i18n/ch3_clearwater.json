@@ -63,11 +63,11 @@
   "ja": "主路に通電すれば、かごを呼び下ろせます。",
   "en": "The main has power, so the car can come down."
  },
- "之後再找老 K 確認出門。": {
+ "之後再找老K確認出門。": {
   "ja": "後で老Kを探して、出発を確認する。",
   "en": "Find Old K later and confirm you're heading out."
  },
- "之後再找老 K。": {
+ "之後再找老K。": {
   "ja": "後で老Kを探す。",
   "en": "Look for Old K later."
  },
@@ -119,7 +119,7 @@
   "ja": "ラックを停止する（報酬100クレジット）。",
   "en": "Shut down the rack for 100 credits."
  },
- "側門開了一道縫，老 K 把來客卡收起來，走到葉的桌前。": {
+ "側門開了一道縫，老K把來客卡收起來，走到葉的桌前。": {
   "ja": "側扉が少し開き、老Kは来客カードをしまって葉の机へ向かった。",
   "en": "The side door opened a crack. Old K pocketed his visitor card and walked to Folio's desk."
  },
@@ -271,7 +271,7 @@
   "ja": "受け取り棚は空になり、受付票はもうノートにしまってあります。",
   "en": "The pickup slot is empty. The receipt is already in my notes."
  },
- "取回執的路上看見老 K 走進葉的辦公室。": {
+ "取回執的路上看見老K走進葉的辦公室。": {
   "ja": "受領票を取りに行く途中、老Kが葉の事務室に入るのを見かける。",
   "en": "On your way to get the receipt, you see Old K walk into Folio's office."
  },
@@ -287,7 +287,7 @@
   "ja": "今日聞いたことだけ記録し、オフィスには踏み込まない。",
   "en": "Note only what you heard today. Don't go into the office."
  },
- "只記房間提案，不簽約、不扣款。老 K 仍可親自改選。": {
+ "只記房間提案，不簽約、不扣款。老K仍可親自改選。": {
   "ja": "部屋の提案だけを記録し、契約も引き落としもありません。老Kは自分で選び直すこともできます。",
   "en": "Only the room proposal is recorded, with no contract and no charge. Old K can still change the choice himself."
  },
@@ -347,11 +347,11 @@
   "ja": "名簿では、紹介完了は院区の移動だけ、月末も基準を満たす。もう一度選んで。",
   "en": "The roster says a completed referral is only a campus change. They still meet the standard. Choose again."
  },
- "告訴鷺老 K 交過備份。": {
+ "告訴鷺老K交過備份。": {
   "ja": "鷺に、老Kがバックアップを渡していたと伝える。",
   "en": "Tell Egret that Old K handed over a backup."
  },
- "和老 K 吃完早飯，確認出門。": {
+ "和老K吃完早飯，確認出門。": {
   "ja": "老Kと朝食を済ませ、出発を確認する。",
   "en": "Finish breakfast and tell Old K you're leaving."
  },
@@ -363,7 +363,7 @@
   "ja": "ファイル見出しの「錨人（アンカー）消耗症」について聞く。",
   "en": "Ask about 'Anchor Attrition Syndrome.'"
  },
- "問老 K 去過上面沒有。": {
+ "問老K去過上面沒有。": {
   "ja": "老Kに上に行ったことがあるか聞く。",
   "en": "Ask Old K whether he's ever been up there."
  },
@@ -659,7 +659,7 @@
   "ja": "林さんが受領印を押し、内覧に手付金は不要です。",
   "en": "Ms. Lin stamps it as received, and viewing a flat does not require a deposit."
  },
- "查清老 K 在辦公廊做什麼": {
+ "查清老K在辦公廊做什麼": {
   "ja": "老Kが事務廊下で何をしているか確かめる。",
   "en": "Find out what Old K is doing in the office corridor."
  },
@@ -1691,7 +1691,7 @@
   "ja": "受領書はエレベーター前に。お部屋はどれもそのままですので、もう一度ご覧になっても。",
   "en": "Your receipt's in the elevator lobby. The rooms are all still here, if you'd like another look."
  },
- "……老 K？": {
+ "……老K？": {
   "ja": "……老K？",
   "en": "...Old K?"
  },
@@ -1867,7 +1867,7 @@
   "ja": "どこに？",
   "en": "Where?"
  },
- "鷺姐，老 K 今天也在上面。他把我的備份給了天穹的人。": {
+ "鷺姐，老K今天也在上面。他把我的備份給了天穹的人。": {
   "ja": "鷺さん、老Kも今日、上にいた。私のバックアップを、天穹のやつに渡してた。",
   "en": "Egret, Old K was up there today, too. He gave my backup to Skydome."
  },
@@ -1954,5 +1954,13 @@
  "這是一個月的量。妳別拿去算自己的。": {
   "ja": "これは一か月ぶんよ。自分に当てはめて計算しないこと。",
   "en": "That's one month's worth. Don't go doing the math on yourself."
+ },
+ "盤子旁邊立著一張紙牌：「今天的」。": {
+  "ja": "皿の横に札が立ててある。「今日の」。",
+  "en": "A little card stands beside the plate: \"Today's.\""
+ },
+ "……以前沒寫過這個。": {
+  "ja": "……前はこんなの書いてなかった。",
+  "en": "...He never used to label it."
  }
 }

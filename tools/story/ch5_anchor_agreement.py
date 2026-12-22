@@ -25,11 +25,11 @@ CLAUSE = (
 def _old_k(source, dispatch):
     ready = all_of(flag(CONFIRMED), negate(flag(EXPLAINED)))
     dispatch[OLD_K] = ["ch5_t_backup_revisit", "ch5_t_backup_clause_hint", OFFER]
-    source.add(OFFER, "5.08", (("rin", "老 K。……椅子我看到了。"),),
+    source.add(OFFER, "5.08", (("rin", "老K。……椅子我看到了。"),),
                when=ready, cancel_choice_on_back=True, options=(
-                   Option("explain", "問他為什麼把資料交出去。", EXPLAIN, "聽老 K 說明備份交易。"),
+                   Option("explain", "問他為什麼把資料交出去。", EXPLAIN, "聽老K說明備份交易。"),
                    Option("summary", "只問交換的條件。", SUMMARY, "直接核對他和葉交換的條件。"),
-                   Option("leave", "先離開。", None, "可以再回樓梯旁找老 K。"),
+                   Option("leave", "先離開。", None, "可以再回樓梯旁找老K。"),
                ))
     # CH5-2「是我想付」（ST-71）：地下室錨椅旁的舞台演出，十句台詞照原順序；短版只有那兩句，同一個附頁特寫收尾
     source.add(EXPLAIN, "5.08", steps=ch5_backup_trade.explain_steps(say), when=ready, mode="animated",
@@ -65,9 +65,9 @@ def install(source, dispatch, chapter):
     _appendix(source, dispatch)
     source.quests.append(Quest(
         "ch5_anchor_agreement", "main", "問清交易，讀完贖回附頁",
-        "錨椅的登記已核對。老 K 回到樓梯旁，桌上有一份贖回附頁。",
+        "錨椅的登記已核對。老K回到樓梯旁，桌上有一份贖回附頁。",
         "記下備份交換與贖回條件，等待本人同意。", CLAUSE_READ,
-        (QuestStep("到地下室樓梯旁向老 K 問備份交易。", EXPLAINED, OLD_K),
+        (QuestStep("到地下室樓梯旁向老K問備份交易。", EXPLAINED, OLD_K),
          QuestStep("在檯燈下的桌上讀記憶贖回附頁。", CLAUSE_READ, APPENDIX)),
         visible_flags=(CONFIRMED,), completion_requires_steps=True,
     ))

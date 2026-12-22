@@ -103,7 +103,7 @@ const FORESHADOWING := {
 const REQUIRED_DETAILS := [
 	["第一章開場，航在咳嗽之間哼一段沒有歌詞的旋律", "scene:prologue", "嗯嗯嗯"],
 	["麵攤阿婆提到停雨", "scene:npc_ahpo_2", "停雨"],
-	["麵攤阿婆提到老 K 十年前", "scene:npc_ahpo_2", "十年前"],
+	["麵攤阿婆提到老K十年前", "scene:npc_ahpo_2", "十年前"],
 	["設施內右臂震動、畫面出雜訊", "scene:radio_arm", "雜訊"],
 	["結尾雨停", "scene:epilogue", "停了"],
 	["第二章夾層區，牆內有很輕的哭聲", "scene:c2_radio_wall", "牆裡有人在哭"],
@@ -214,7 +214,7 @@ func _test_voices() -> void:
 	check(rin > 0.0 and rin < 12.0, "rin speaks in very short lines (average %.1f)" % rin)
 	check(float(average.call("mei")) > rin * 1.5, "mei talks clearly more than rin (%.1f vs %.1f)" % [average.call("mei"), rin])
 	check(float(average.call("warden")) > rin * 1.5, "the warden talks clearly more than rin (%.1f)" % average.call("warden"))
-	# 老 K 的毛病：句尾拖「喔」，而且常問手。
+	# 老K的毛病：句尾拖「喔」，而且常問手。
 	var old_k_text := ""
 	for id: String in Story.scene_ids():
 		for entry: Variant in Story._scene_text_lines(Story._scenes[id]):

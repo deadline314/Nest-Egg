@@ -85,7 +85,7 @@ EXTRA_DERIVED = {
 WORLD_FLAGS = ("ch1_street_route_open", "watchdog_defeated", "ch1_flood_gate_open", "ledger_disk_obtained")
 # 章節資訊：章末卡的下一步提示，與結算畫面說明這一版收錄到哪裡（進度已保存，不偽裝成已有第二章）。
 CHAPTER_EXTRA = {
-    "teaser": "老 K 說要下樓看漏水。水聲停了很久，他還沒上來。",
+    "teaser": "老K說要下樓看漏水。水聲停了很久，他還沒上來。",
     "release_note": "進度已保存。",
 }
 # 一般死亡依本輪累計次數選序列；初次建檔已計入第一次死亡，之後首次回電話亭就用第二次的簡化版。
@@ -748,7 +748,7 @@ def compile_document():
     speakers = copy.deepcopy(legacy.SPEAKERS)
     speakers.update(copy.deepcopy(source.speakers))
     speakers.update(copy.deepcopy(prologue_source.SPEAKERS))
-    # 凜與老 K 的名牌原本只寫在舊稿（chapter_01.json）；正式第一章自己帶，三語名牌才有地方放（ST-2）。
+    # 凜與老K的名牌原本只寫在舊稿（chapter_01.json）；正式第一章自己帶，三語名牌才有地方放（ST-2）。
     speakers.setdefault("rin", {"name": "凜", "color": "#ff3fa4", "portrait": "res://art/portraits/rin.png"})
     speakers.setdefault("old_k", {"name": "老K", "color": "#ffd23f", "portrait": "res://art/portraits/old_k.png"})
     derived = copy.deepcopy(source.derived_flags)

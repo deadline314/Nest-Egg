@@ -197,7 +197,7 @@
    "complete_flag": "ch3_clinic_access",
    "steps": [
     {
-     "title": "和老 K 吃完早飯，確認出門。",
+     "title": "和老K吃完早飯，確認出門。",
      "complete_flag": "ch3_departure_done",
      "location": {
       "level": "res://data/levels/ch3_pawnshop.tres",
@@ -459,8 +459,8 @@
   {
    "id": "ch3_k_office",
    "kind": "main",
-   "title": "查清老 K 在辦公廊做什麼",
-   "background": "取回執的路上看見老 K 走進葉的辦公室。",
+   "title": "查清老K在辦公廊做什麼",
+   "background": "取回執的路上看見老K走進葉的辦公室。",
    "reward": "知道他今天上來的原因。",
    "complete_flag": "ch3_trade_overheard",
    "steps": [
@@ -1071,7 +1071,7 @@
      "options": [
       {
        "id": "ask",
-       "text": "問老 K 去過上面沒有。",
+       "text": "問老K去過上面沒有。",
        "explanation": "可以不問，主線照樣進行。",
        "target": "ch3_t_c00_ask",
        "ja": "老Kに上に行ったことがあるか聞く。",
@@ -1092,7 +1092,7 @@
       {
        "id": "later",
        "text": "先在店裡看看。",
-       "explanation": "之後再找老 K 確認出門。",
+       "explanation": "之後再找老K確認出門。",
        "ja": "まず店の中を見てみる。",
        "en": "Look around the shop first.",
        "explanation_ja": "後で老Kを探して、出発を確認する。",
@@ -5476,13 +5476,13 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "只記房間提案，不簽約、不扣款。老 K 仍可親自改選。",
+     "text": "只記房間提案，不簽約、不扣款。老K仍可親自改選。",
      "ja": "部屋の提案だけを記録し、契約も引き落としもありません。老Kは自分で選び直すこともできます。",
      "en": "Only the room proposal is recorded, with no contract and no charge. Old K can still change the choice himself."
     },
     {
      "do": "choice",
-     "text": "只記房間提案，不簽約、不扣款。老 K 仍可親自改選。",
+     "text": "只記房間提案，不簽約、不扣款。老K仍可親自改選。",
      "default": "none",
      "options": [
       {
@@ -5927,7 +5927,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "側門開了一道縫，老 K 把來客卡收起來，走到葉的桌前。",
+     "text": "側門開了一道縫，老K把來客卡收起來，走到葉的桌前。",
      "ja": "側扉が少し開き、老Kは来客カードをしまって葉の机へ向かった。",
      "en": "The side door opened a crack. Old K pocketed his visitor card and walked to Folio's desk."
     },
@@ -5944,7 +5944,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……老 K？",
+     "text": "……老K？",
      "ja": "……老K？",
      "en": "...Old K?"
     },
@@ -8671,7 +8671,7 @@
       {
        "id": "wait",
        "text": "先吃飯，等一下再收。",
-       "explanation": "之後再找老 K。",
+       "explanation": "之後再找老K。",
        "ja": "まず食べて、後で片付ける。",
        "en": "Eat first, put it away later.",
        "explanation_ja": "後で老Kを探す。",
@@ -8697,6 +8697,26 @@
      }
     ]
    }
+  },
+  "ch3_t_lunch_plate": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "盤子旁邊立著一張紙牌：「今天的」。",
+     "ja": "皿の横に札が立ててある。「今日の」。",
+     "en": "A little card stands beside the plate: \"Today's.\""
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "……以前沒寫過這個。",
+     "ja": "……前はこんなの書いてなかった。",
+     "en": "...He never used to label it."
+    }
+   ],
+   "overlay": true
   },
   "ch3_t_c22_done": {
    "mode": "animated",
@@ -8803,7 +8823,7 @@
      "options": [
       {
        "id": "tell",
-       "text": "告訴鷺老 K 交過備份。",
+       "text": "告訴鷺老K交過備份。",
        "explanation": "說出今天在辦公廊聽到的。",
        "target": "ch3_t_c23_tell",
        "ja": "鷺に、老Kがバックアップを渡していたと伝える。",
@@ -8857,7 +8877,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "鷺姐，老 K 今天也在上面。他把我的備份給了天穹的人。",
+     "text": "鷺姐，老K今天也在上面。他把我的備份給了天穹的人。",
      "ja": "鷺さん、老Kも今日、上にいた。私のバックアップを、天穹のやつに渡してた。",
      "en": "Egret, Old K was up there today, too. He gave my backup to Skydome."
     },
@@ -9157,6 +9177,15 @@
       "equals": "unset"
      },
      "target": "ch3_t_c22_room_unset"
+    }
+   ]
+  },
+  "ch3_dispatch_lunch_plate": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {},
+     "target": "ch3_t_lunch_plate"
     }
    ]
   },

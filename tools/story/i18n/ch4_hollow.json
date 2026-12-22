@@ -83,7 +83,7 @@
   "ja": "療養病棟に面会に入れる。",
   "en": "Visitors can enter the care ward."
  },
- "請老 K 把回執裝進防水袋。": {
+ "請老K把回執裝進防水袋。": {
   "ja": "老Kに受領証を防水袋に入れてもらう。",
   "en": "Ask Old K to wrap the receipt."
  },
@@ -447,7 +447,7 @@
   "ja": "病棟の側窓のベッド脇にマイクを置き、灯の伝言を録音する。",
   "en": "Set the microphone by the bed next to the ward's side window so Wick can record a message."
  },
- "和老 K 談原帳。": {
+ "和老K談原帳。": {
   "ja": "老Kに元帳のことを話す。",
   "en": "Talk to Old K about the ledger."
  },
@@ -471,15 +471,15 @@
   "ja": "工場の元帳には、署名を隠された記録が一件残っていた。",
   "en": "One entry in the factory ledger has its signature covered."
  },
- "老 K 已知道凜把原帳帶了回來。": {
+ "老K已知道凜把原帳帶了回來。": {
   "ja": "凛が元帳を持ち帰ったと老Kに伝えた。",
   "en": "Old K knows Rin brought the ledger back."
  },
- "在當舖把原帳交代給老 K。": {
+ "在當舖把原帳交代給老K。": {
   "ja": "質屋で老Kに元帳のことを伝える。",
   "en": "Tell Old K about the ledger at the pawnshop."
  },
- "櫃台上壓著一張便條，是老 K 的字：「今天下雨，帶傘了嗎？」": {
+ "櫃台上壓著一張便條，是老K的字：「今天下雨，帶傘了嗎？」": {
   "ja": "カウンターにメモが挟んである。老Kの字だ。「今日は雨。傘は持ったか？」",
   "en": "A note is pinned under something on the counter, in Old K's handwriting: \"Rain today. Got your umbrella?\""
  },
@@ -803,7 +803,7 @@
   "ja": "あたしのことが聞きたくなったら、市場の榕じいのところへ。屋台をひっくり返した話を必ずする。復元館には梨って子がいる。スープがうまい。",
   "en": "If you ever want to hear about me, go see Old Banyan at the market. He'll tell you how I knocked over his stall. There's a girl named Pear at the Restoration Hall. Good soup."
  },
- "當舖的老 K 嘴很硬，妳要多問兩次。還有一個，是那天幫妳辦住院的護理員。": {
+ "當舖的老K嘴很硬，妳要多問兩次。還有一個，是那天幫妳辦住院的護理員。": {
   "ja": "質屋の老Kは口が堅いから、二、三回聞くこと。あと一人は、入院の手続きをしてくれた看護師さん。",
   "en": "Old K at the pawnshop won't talk, so ask him more than once. And there's the nurse who checked you in that day."
  },

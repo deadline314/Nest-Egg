@@ -1,13 +1,13 @@
 """第三章早飯（C00）與晚飯（C22）在當舖廚房餐桌的演出（NE-502）。
 
-劇本（design/13-story-v2/SCRIPT_CH03.md）：早飯「老 K把飯往桌中推」「凜坐在有靠背的椅上」「老 K把壺蓋轉正」；
-晚飯「老 K拿布擦她椅背」「揭留飯蓋」「端碗坐下」「把壺蓋放正」「兩人各有動作後，老 K走到門邊再問一次」。
+劇本（design/13-story-v2/SCRIPT_CH03.md）：早飯「老K把飯往桌中推」「凜坐在有靠背的椅上」「老K把壺蓋轉正」；
+晚飯「老K拿布擦她椅背」「揭留飯蓋」「端碗坐下」「把壺蓋放正」「兩人各有動作後，老K走到門邊再問一次」。
 台詞不在這裡改，這裡只排站位、坐姿與手和道具的接觸。劇本的雨具桶沒有做：廚房立繪唯一的空牆在後門右邊的暗處，
-放在那裡整段動作會落在畫面邊緣的黑暗裡；第二次問傘改成老 K走到後門邊、手搭門框再問。
+放在那裡整段動作會落在畫面邊緣的黑暗裡；第二次問傘改成老K走到後門邊、手搭門框再問。
 
 量自廚房立繪（舞台座標）：近側餐椅座面 y≈238、x 165～221，椅背立柱在 x≈163；對面餐椅座面 y≈238、x 330～386；
 桌面 y≈190.75、x 200～350，桌上畫好的馬克杯在 x 280～300；後門 x 531～606。
-坐姿的骨盆最低點落在座面上（場景檢查的坐姿規則）：凜縮放 3.9、seat_sag 0.495；老 K的外套骨盆垂得較低，seat_sag 0.30。
+坐姿的骨盆最低點落在座面上（場景檢查的坐姿規則）：凜縮放 3.9、seat_sag 0.495；老K的外套骨盆垂得較低，seat_sag 0.30。
 站位取 tools/s13_contact_probe.tscn --queries 量出的「手搆得到」範圍中間。
 """
 from __future__ import annotations
@@ -39,7 +39,7 @@ BOWL_RIM_LEFT = [22, 42]
 BOWL_RIM_RIGHT = [256, 42]
 COVER_FOOT = [139, 140]   # 倒扣的碗轉了 180 度後，碗底圈在最上面
 DOOR_FRAME = [604, 180]
-BOWL_FAR = [K.BOWL_POS[0] + 54, K.BOWL_POS[1]]   # 碗原本在桌子中間偏老 K那側（馬克杯前）
+BOWL_FAR = [K.BOWL_POS[0] + 54, K.BOWL_POS[1]]   # 碗原本在桌子中間偏老K那側（馬克杯前）
 BREAKFAST_BOWL = list(K.BOWL_POS)                 # 推到凜面前
 
 
@@ -72,7 +72,7 @@ def _rin(x=RIN_SEAT_X, facing=1, seated=True):
 def _k(x, facing, seated=False):
     extra = dict(pose="sit", pose_reason=K_SIT_REASON, pose_support=K_SIT_SUPPORT) if seated else {}
     return actor("k", "old_k", x, FLOOR, facing=facing, scale=K_SCALE, speaker="old_k", weapon="", seat_sag=K_SAG,
-                 **extra) | {"layer": 0}  # 老 K從凜身後走過去
+                 **extra) | {"layer": 0}  # 老K從凜身後走過去
 
 
 def _play(items):
@@ -106,7 +106,7 @@ def _meal_props(bowl, cover, lid=0.0, table=False):
 
 
 def _push_bowl():
-    """老 K站在桌邊把飯碗往凜那邊推：手扣碗的右緣，碗滑到凜面前，手跟著碗走。"""
+    """老K站在桌邊把飯碗往凜那邊推：手扣碗的右緣，碗滑到凜面前，手跟著碗走。"""
     return [
         K.reach("k", "front", "meal_bowl", BOWL_RIM_RIGHT, angle=1.13, time=.4),
         dict(do="prop_move", id="meal_bowl", to=list(BREAKFAST_BOWL), time=.6, wait=False, ease="linear"),
@@ -139,7 +139,7 @@ def _eat(bowl):
 
 # ---------------------------------------------------------------- C00 早飯
 def breakfast(lines):
-    """老 K站在桌邊把碗推到凜面前，再走回對面的椅子坐下；凜靠著椅背坐、端碗吃一口。"""
+    """老K站在桌邊把碗推到凜面前，再走回對面的椅子坐下；凜靠著椅背坐、端碗吃一口。"""
     l = list(lines)
     return _scene(_meal_props(BOWL_FAR, None), [_rin(), _k(K_PUSH_X, -1)], True, morning=True) + _play([
         wait(.4), _push_bowl(), l[0],
@@ -154,14 +154,14 @@ def breakfast_seated(lines):
 
 
 def breakfast_ask(lines):
-    """凜問「你去過上面？」，老 K先把歪掉的壺蓋轉正才回答。"""
+    """凜問「你去過上面？」，老K先把歪掉的壺蓋轉正才回答。"""
     l = list(lines)
     return _scene(_meal_props(BREAKFAST_BOWL, None, lid=0.22, table=True), [_rin(), _k(K_SEAT_X, -1, seated=True)], False, morning=True) + _play([
         l[0], _straighten_lid(), *l[1:]])
 
 
 def breakfast_go(lines):
-    """燈的通訊後凜起身往後門走；老 K也站起來送她。"""
+    """燈的通訊後凜起身往後門走；老K也站起來送她。"""
     l = list(lines)
     return _scene(_meal_props(BREAKFAST_BOWL, None, table=True), [_rin(), _k(K_SEAT_X, -1, seated=True)], False, morning=True) + _play([
         l[0], pose("rin", "idle"), _table(False), wait(.5), l[1], pose("k", "idle"),
@@ -171,7 +171,7 @@ def breakfast_go(lines):
 
 # ---------------------------------------------------------------- C22 晚飯
 def supper_door(lines):
-    """凜從後門進來；老 K在椅背後擦椅背問第一次傘；凜在桌前揭開倒扣的碗，坐下端碗；老 K把壺蓋放正再問診所。"""
+    """凜從後門進來；老K在椅背後擦椅背問第一次傘；凜在桌前揭開倒扣的碗，坐下端碗；老K把壺蓋放正再問診所。"""
     l = list(lines)
     chair_back = [163, 196]
     cover_rest_grip = _at(K.COVER_REST, COVER_PIVOT, COVER_FOOT, K.COVER_SCALE, flipped=True)
@@ -205,7 +205,7 @@ def supper_seated(lines, k_x=K_TABLE_X):
 
 
 def supper_second(lines):
-    """兩人各有動作之後，老 K走到後門口看一眼外面，手搭著門框回頭再問一次；說「好」時手還搭在門框上。"""
+    """兩人各有動作之後，老K走到後門口看一眼外面，手搭著門框回頭再問一次；說「好」時手還搭在門框上。"""
     l = list(lines)
     return _scene(_meal_props(K.BOWL_POS, list(K.COVER_REST), table=True), [_rin(), _k(K_TABLE_X, -1)], False) + _play([
         move("k", K_DOOR_X, FLOOR, t=1.6, wait_for=True, then="idle"),

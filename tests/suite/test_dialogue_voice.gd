@@ -229,7 +229,7 @@ func _test_reveal_keeps_line_breaks() -> void:
 	check(label._fx.rise == 0.0 and label._fx.fade == 0.0, "reduce motion turns off the rise and the fade")
 	Settings.set_reduce_ui_motion(before)
 	# 句尾黏住的字：可見字數跟著說話的時鐘走，最後一個字出現前不會提早露出。
-	var joined := "聽老 K 說需要什麼，再到浴室幫他。"
+	var joined := "聽老K說需要什麼，再到浴室幫他。"
 	label.show_line(joined)
 	speech.begin(joined, "", VoiceTone.new(), &"dialogue", {"setting_speed": 1, "language": "zh"})
 	var steps_match := true

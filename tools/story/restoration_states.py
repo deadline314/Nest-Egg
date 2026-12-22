@@ -30,7 +30,7 @@ STATES = [
     # 知道有人在付，不知道是誰
     {"when": flag("ch4_original_ledger_read"), "counter": LEDGER_COUNTER,
      "sequences": _screens("……歡迎回來。", "回來就好。", "masked")},
-    # 知道是老 K
+    # 知道是老K
     {"when": flag("ch5_anchor_identity_confirmed"), "counter": ANCHOR_COUNTER,
      "sequences": _screens("……凜。", "……我在。", "named")},
 ]

@@ -7,7 +7,7 @@ from __future__ import annotations
 # 店面的舞台物件（NE-500，ST-68 的舞台需求）。尺寸一律用「演員縮放 × 世界尺寸 ÷ 貼圖寬」。
 SHOP_SCALE = 3.4
 SP = "res://art/environment/scene_props/"
-# 櫃台前緣：從立繪裁下來、夾在演員之間（actor_slot 1）。老 K 用第 0 組站在櫃台後，凜用第 2 組站在櫃台前。
+# 櫃台前緣：從立繪裁下來、夾在演員之間（actor_slot 1）。老K用第 0 組站在櫃台後，凜用第 2 組站在櫃台前。
 # 預設不顯示，只有需要「人在櫃台後」的段落打開（其他段落沿用原本的站位）。
 SHOP_COUNTER_FRONT = {
     "kind": "sprite", "id": "shop_counter_front", "path": "res://art/environment/scenes/pawnshop_front.webp",
@@ -15,7 +15,7 @@ SHOP_COUNTER_FRONT = {
     "lighting": "baked", "actor_slot": 1, "visible": False,
 }
 # 地下室的門：和關卡一樣在櫃台左邊（關卡 x=42、櫃台 x=52），貼著後牆站在櫃台後那一層的地面（y≈336）。
-# 平常關著、沒有光；老 K 下樓時打開（open），關上後門縫透出暖光（lit）。門用最後一組圖層（3），人走進門洞時被門框擋住。
+# 平常關著、沒有光；老K下樓時打開（open），關上後門縫透出暖光（lit）。門用最後一組圖層（3），人走進門洞時被門框擋住。
 SHOP_DOOR_SCALE = round(SHOP_SCALE * 33.6 / 249.0, 5)
 SHOP_BASEMENT_DOOR = {
     "kind": "sprite", "id": "basement_door", "path": SP + "basement_door/basement_door__locked_iron_door_unlit.png",
@@ -24,7 +24,7 @@ SHOP_BASEMENT_DOOR = {
                "open": {"path": SP + "basement_door/basement_door__iron_doorway_open.png"}},
     "support": "後牆上的門框，站在櫃台後那一層的地面 y=336",
 }
-# 傘桶：店門內側、櫃台右端旁（凜出門會經過它）。其中一把收起的黑傘歪著，老 K 從櫃台後伸手扶正。
+# 傘桶：店門內側、櫃台右端旁（凜出門會經過它）。其中一把收起的黑傘歪著，老K從櫃台後伸手扶正。
 SHOP_STAND_SCALE = round(SHOP_SCALE * 14.9 / 120.0, 5)
 SHOP_UMBRELLA_STAND = {
     "kind": "sprite", "id": "shop_umbrella_stand", "path": SP + "harbor_street/harbor_street__umbrella_stand.png",
@@ -61,7 +61,7 @@ def shop_front_layers():
 SHOP_FLOOR = 348
 RIN_SCALE = 3.4
 K_SCALE = 3.6
-# 21:9 下人在框內最多推到 0.92（老 K 的頭頂 y≈145 要在上黑邊之下、凜的腳 y=348 要在對話框之上）。
+# 21:9 下人在框內最多推到 0.92（老K的頭頂 y≈145 要在上黑邊之下、凜的腳 y=348 要在對話框之上）。
 SHOT_WIDE = (320, 290, 0.88)
 SHOT_COUNTER = (285, 292, 0.92)   # 再往左會拍到立繪左緣外面
 
@@ -130,7 +130,7 @@ def put_away_notebook(at=NOTEBOOK_AT_CHEST):
 
 
 def prologue_shop(say, wait, fade):
-    """PRO-1 雨裡的燈：凜進門甩雨、回頭看門扣；走到櫃台前掏本子寫數字；老 K 在櫃台後擦手、探頭看本子；「保單」那句之後他擦手的動作停住。"""
+    """PRO-1 雨裡的燈：凜進門甩雨、回頭看門扣；走到櫃台前掏本子寫數字；老K在櫃台後擦手、探頭看本子；「保單」那句之後他擦手的動作停住。"""
     return [
         _stage(1.0, {"shop_counter_front": {"visible": True}, "shop_leaning_umbrella": {"angle": SHOP_UMBRELLA_LEAN}}),
         _actor("k", "old_k", 175, 1, 0, speaker="old_k", loop="wipe_hands"),
@@ -178,7 +178,7 @@ def _handle_at(angle):
 
 
 def umbrella_at_the_door(say, wait, fade):
-    """CH1-1 帶傘了嗎：凜往門口走、經過傘桶不看；老 K 在櫃台後問；凜在門口回頭；出門後老 K 伸手把歪掉的傘扶正。"""
+    """CH1-1 帶傘了嗎：凜往門口走、經過傘桶不看；老K在櫃台後問；凜在門口回頭；出門後老K伸手把歪掉的傘扶正。"""
     return [
         _stage(1.0, {"shop_counter_front": {"visible": True}, "shop_leaning_umbrella": {"angle": SHOP_UMBRELLA_LEAN}}),
         _actor("k", "old_k", 175, 1, 0, speaker="old_k", loop="wipe_hands"),
@@ -198,7 +198,7 @@ def umbrella_at_the_door(say, wait, fade):
         _move("rin", 720, 0.9),
         {"do": "remove", "id": "rin"},
         {"do": "sfx", "id": "door_wood_close", "volume": -12},
-        # 最後只剩老 K：他看著傘桶，從櫃台後伸手把歪掉的那把扶正。
+        # 最後只剩老K：他看著傘桶，從櫃台後伸手把歪掉的那把扶正。
         {"do": "pose", "id": "k", "pose": "idle", "loop": ""},
         _move("k", 464, 1.2),
         {"do": "face", "id": "k", "dir": 1},
@@ -217,7 +217,7 @@ def umbrella_at_the_door(say, wait, fade):
 
 
 def basement_light(wait):
-    """CH1-3 的結尾：老 K 從廚房到店面，解開櫃台左邊地下室門的鍊子下樓；凜跟到店面，看著門縫的光，掏出本子。"""
+    """CH1-3 的結尾：老K從廚房到店面，解開櫃台左邊地下室門的鍊子下樓；凜跟到店面，看著門縫的光，掏出本子。"""
     return [
         _stage(0.4, {"basement_door": {"state": "default"}}, shot=(300, 291, 0.88)),
         _actor("k", "old_k", 710, -1, 0, speaker="old_k"),  # 整個人在畫面外（右緣 664）：淡入時不能露出半個身體站著等

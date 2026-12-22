@@ -1,6 +1,6 @@
 class_name CharactersSuite
 extends TestSuite
-## 新增的角色骨架外觀（NE-44）：老 K、芽、航、回收員，以及狙擊手、火焰兵、重裝機槍手。
+## 新增的角色骨架外觀（NE-44）：老K、芽、航、回收員，以及狙擊手、火焰兵、重裝機槍手。
 ## 驗收重點：外觀定義與規格一致（尺寸、支點）、零件圖／發光層／法線都在且尺寸正確、
 ## 肢體確實畫到下一個關節（對位）、動畫與裝甲脫落正常、髮色與服裝和頭像一致。
 
@@ -11,7 +11,7 @@ const COMBATANTS: Array[String] = ["reclaimer", "sniper", "flamer", "heavy_gunne
 const BREAKABLE: Array[String] = ["reclaimer", "sniper", "flamer", "heavy_gunner", "mei"]
 const NEW_WEAPONS: Array[String] = ["sniper", "flamethrower"]
 ## 規格基準（Q 版人形骨架的零件尺寸與支點）；凜已改用 7.5 頭身的專屬骨架，不再是基準。
-## 零件依序在這幾個角色裡找規格：老 K 有基本零件與衣襬、回收員有裝甲、芽有後髮。
+## 零件依序在這幾個角色裡找規格：老K有基本零件與衣襬、回收員有裝甲、芽有後髮。
 const REFERENCES: Array[String] = ["old_k", "reclaimer", "mei"]
 const REQUIRED_PARTS: Array[String] = ["head", "torso", "pelvis", "arm_upper", "arm_lower", "hand", "leg_upper", "leg_lower", "foot"]
 ## 肢體零件要畫到下一個關節（規格書的「子關節」）：貼圖 → 從畫布左上角算起的位置。

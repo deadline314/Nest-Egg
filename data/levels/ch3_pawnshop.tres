@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
@@ -6,10 +6,11 @@
 [ext_resource type="Resource" path="res://data/npcs/ch3_shop_radio.tres" id="4_ch3_shop_radio"]
 [ext_resource type="Resource" path="res://data/npcs/ch3_unsigned_record.tres" id="5_ch3_unsigned_record"]
 [ext_resource type="Resource" path="res://data/npcs/ch3_old_k.tres" id="6_ch3_old_k"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="7_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/rooftop.tres" id="8_rooftop"]
-[ext_resource type="Resource" path="res://data/lighting/pawnshop_warm.tres" id="9_pawnshop_warm"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch3_pawnshop.tres" id="10_ch3_pawnshop"]
+[ext_resource type="Resource" path="res://data/npcs/ch3_lunch_plate.tres" id="7_ch3_lunch_plate"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="8_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/rooftop.tres" id="9_rooftop"]
+[ext_resource type="Resource" path="res://data/lighting/pawnshop_warm.tres" id="10_pawnshop_warm"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch3_pawnshop.tres" id="11_ch3_pawnshop"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_portal_data")
@@ -17,7 +18,7 @@ id = &"pawn_front"
 target_level = "res://data/levels/ch3_plaza.tres"
 target_portal = &"plaza_street"
 requires_flag = &"ch3_departure_done"
-locked_text = "早飯還沒吃完，跟老 K 說一聲再出門。"
+locked_text = "早飯還沒吃完，跟老K說一聲再出門。"
 localized_locked_text = Dictionary[String, String]({"en": "You haven't finished breakfast. Tell Old K before you head out.", "ja": "朝ご飯がまだ。老Kに声をかけてから出かけよう。"})
 prompt = "{interact} 出門去廣場貨梯"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Go to the plaza freight lift", "ja": "{interact} 広場の貨物リフトへ"})
@@ -26,7 +27,7 @@ style = "door"
 [sub_resource type="Resource" id="Resource_1"]
 script = ExtResource("2_portal_data")
 id = &"pawn_basement"
-locked_text = "地下室的門鎖著，老 K 說裡面在漏水。"
+locked_text = "地下室的門鎖著，老K說裡面在漏水。"
 localized_locked_text = Dictionary[String, String]({"en": "The basement is locked. Old K says there's a leak.", "ja": "地下室は施錠中。老Kによると中で水が漏れている。"})
 prompt = "{interact} 地下室"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Basement", "ja": "{interact} 地下室"})
@@ -35,16 +36,16 @@ height = 48
 style = "hidden"
 
 [sub_resource type="Resource" id="Resource_2"]
-script = ExtResource("7_lighting_zone")
+script = ExtResource("8_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("8_rooftop")
+profile = ExtResource("9_rooftop")
 
 [sub_resource type="Resource" id="Resource_3"]
-script = ExtResource("7_lighting_zone")
+script = ExtResource("8_lighting_zone")
 start_tile = 30
 blend_tiles = 6
-profile = ExtResource("9_pawnshop_warm")
+profile = ExtResource("10_pawnshop_warm")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -59,15 +60,16 @@ legend = Dictionary[String, Resource]({
 "Ⓜ": ExtResource("3_ch3_old_k_kitchen"),
 "Ⓡ": ExtResource("4_ch3_shop_radio"),
 "ⓜ": ExtResource("5_ch3_unsigned_record"),
-"ⓞ": ExtResource("6_ch3_old_k")
+"ⓞ": ExtResource("6_ch3_old_k"),
+"㊍": ExtResource("7_ch3_lunch_plate")
 })
 hints = PackedStringArray()
 chapter = &"ch3_clearwater"
 persistent_world = true
 show_chapter_card = true
-environment = ExtResource("10_ch3_pawnshop")
+environment = ExtResource("11_ch3_pawnshop")
 layout_path = "res://data/levels/ch3_pawnshop_map.json"
-lighting_zones = Array[ExtResource("7_lighting_zone")]([SubResource("Resource_2"), SubResource("Resource_3")])
+lighting_zones = Array[ExtResource("8_lighting_zone")]([SubResource("Resource_2"), SubResource("Resource_3")])
 story_triggers = PackedStringArray()
 complete_on_flag = &"ch3_shore_closed"
 next_level = "res://data/levels/ch4_pawnshop.tres"

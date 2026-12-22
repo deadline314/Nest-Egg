@@ -676,7 +676,7 @@ func _test_actor_slot_furniture() -> void:
 	var ok := {"steps": [front, {"do": "actor", "id": "k", "kind": "old_k", "pos": [175, 348], "layer": 0},
 			{"do": "actor", "id": "rin", "kind": "rin", "pos": [320, 348], "layer": 2}]}
 	check(not "
-".join(CutsceneChecker.validate("slot_ok", ok, _speakers())).contains("同一組圖層"), "老 K 在櫃台後（第 0 組）、凜在櫃台前（第 2 組）通過")
+".join(CutsceneChecker.validate("slot_ok", ok, _speakers())).contains("同一組圖層"), "老K在櫃台後（第 0 組）、凜在櫃台前（第 2 組）通過")
 	var clash := {"steps": [front, {"do": "actor", "id": "k", "kind": "old_k", "pos": [175, 348], "layer": 0},
 			{"do": "actor", "id": "rin", "kind": "rin", "pos": [320, 348]}]}
 	check("

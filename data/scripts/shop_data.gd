@@ -7,7 +7,7 @@ extends Resource
 @export var display_name: String = "補給點"
 @export var localized_names: Dictionary[String, String] = {}
 @export var stock: Array[ConsumableData] = []
-## 收購與贖回（老 K 的當舖）：加一個「典當」分頁，把身上的補給換錢，之後可以加利息贖回。
+## 收購與贖回（老K的當舖）：加一個「典當」分頁，把身上的補給換錢，之後可以加利息贖回。
 @export var pawn := false
 ## 工作檯：加一個「改裝」分頁，花錢改裝攜帶中的武器。
 @export var workbench := false

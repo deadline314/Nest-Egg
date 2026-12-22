@@ -23,7 +23,7 @@ CHEST = [booth.RIN_AT - 14.0, 212.0]    # 聽完把話筒從耳邊放下，拿�
 SHOT_AFTER = dict(x=196.0, y=184.0, zoom=1.5)   # 掛上以後退開一點，她和亮著暖燈的亭子
 
 # 任務目標只看玩家所在區域屬於哪一章；電話亭巷是第五章的區域、廣場是第六章的，所以兩章各放一份，地點用各自走得到的那一端。
-PLAZA_STAIRS, SHOP = "plaza_stairs", "old_k_shop"      # 回當舖要找的是老 K（build_ch6.POINTS）
+PLAZA_STAIRS, SHOP = "plaza_stairs", "old_k_shop"      # 回當舖要找的是老K（build_ch6.POINTS）
 POINTS = {PLAZA_STAIRS: ("harbor_plaza", 4, 19)}
 ALLEY_STAIRS = "alley_plaza_stairs"
 ALLEY_POINTS = {ALLEY_STAIRS: ("phone_alley", 53, 19)}

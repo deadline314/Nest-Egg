@@ -1,4 +1,5 @@
 """NE-556：新寫或改過的說明文字違反說明文字規範就失敗（舊文字在基準檔裡，分批改寫後移出）。"""
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -33,6 +34,20 @@ class InstructionTextTest(unittest.TestCase):
                          "data/minigames/ch2_pawnshop_appraisal.tres", "data/props/ch1_training_trainer.tres"]:
             self.assertIn(expected, sources)
         self.assertNotIn("data/levels/level_01.tres", {e["source"] for e in instruction_text.collect() if e["category"] == "tutorial"})
+
+    def test_old_k_is_written_without_spaces(self):
+        # 「老K」前後都不留空格；同一個名字兩種寫法會出現在同一個畫面上。
+        root = Path(__file__).resolve().parents[2]
+        spaced = re.compile(r"老 +K|老K +[\u3400-\u9fff，。、！？：；「」]")
+        self.assertTrue(spaced.search("找老 K 說話") and spaced.search("和老K 說話") and not spaced.search("找老K說話"))
+        bad = []
+        for folder in ("data", "ui", "game", "autoload", "core", "tools/story", "tools/level", "tools/assets"):
+            for path in sorted((root / folder).rglob("*")):
+                if path.suffix in (".json", ".tres", ".gd", ".tscn", ".py", ".tsv", ".csv"):
+                    for number, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                        if spaced.search(line):
+                            bad.append(f"{path.relative_to(root).as_posix()}:{number}  {line.strip()[:80]}")
+        self.assertEqual(bad, [], "「老K」中間和後面不留空格：\n" + "\n".join(bad))
 
     def test_no_new_violations(self):
         bad = instruction_text.unexpected(instruction_text.scan())

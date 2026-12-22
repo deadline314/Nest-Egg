@@ -1,10 +1,10 @@
-"""6.10 隔壁的（NE-571，過場規劃的 CH6-4）：照護完回到店裡，老 K 拿著抹布走向櫃台，扶著桌沿滑坐到地上，問凜是誰家的孩子。
+"""6.10 隔壁的（NE-571，過場規劃的 CH6-4）：照護完回到店裡，老K拿著抹布走向櫃台，扶著桌沿滑坐到地上，問凜是誰家的孩子。
 
 分兩段：FALL 只有動作，看完或略過都接到 TALK 的同一段對答；TALK 看完或略過才寫 COUNTER_DONE。中途離開什麼都不寫，
-老 K 還站在店裡，可以重來。寫了以後他坐在櫃台邊（關卡的 old_k_counter），只能談現在的狀況，不會再跌一次。
+老K還站在店裡，可以重來。寫了以後他坐在櫃台邊（關卡的 old_k_counter），只能談現在的狀況，不會再跌一次。
 舞台就是關卡的店面（從那一區照下來），擺設讀地圖的位置；擋路的凳子搬開的位置和關卡一樣（prop_reactions.json 的 ch6_counter_stool）。
 
-之後廚房砧板上的紅蘿蔔可以看，給的是老 K 的第六段記憶（M6）；第五章讀過他筆記上同一件事的，凜會認出來。
+之後廚房砧板上的紅蘿蔔可以看，給的是老K的第六段記憶（M6）；第五章讀過他筆記上同一件事的，凜會認出來。
 """
 from __future__ import annotations
 
@@ -64,7 +64,7 @@ STAGE = Stage(
         *(_placed(layer) for layer in SET.layers(PLATE_TOP, walls=True)),
         dict(kind="sprite", id=RAG, path=rag_art.TOWEL, pos=[0, 0], scale=RAG_SCALE, source_width=rag_art.SOURCE[0],
              filter="linear", states=rag_art.STATES, depth="front",
-             traces="老 K 手上的抹布；掉在他靠鏡頭這一側的地上", support="老 K 手上的抹布，之後掉在地上"),
+             traces="老K手上的抹布；掉在他靠鏡頭這一側的地上", support="老K手上的抹布，之後掉在地上"),
     ),
     furniture=(dict(id="counter_edge", kind="counter", rect=[90.0, EDGE[1], 210.0, FLOOR - EDGE[1]],
                     exempt="當舖矮櫃台的桌面；照關卡同一個大小（約 0.34H），上面還有收銀機和檯燈"),),
@@ -140,7 +140,7 @@ def _bend() -> tuple:
 def _kneel() -> tuple:
     return (
         face("rin", -1),
-        pose("rin", "kneel_both", pose_reason="跪到老 K 跟前，看著他。", pose_support="兩膝跪在店裡的地板上，他的靴子前面。"), wait(1.0),
+        pose("rin", "kneel_both", pose_reason="跪到老K跟前，看著他。", pose_support="兩膝跪在店裡的地板上，他的靴子前面。"), wait(1.0),
         _reach("rin", KNEE, 0.5, angle=2.8),
     )
 
@@ -156,7 +156,7 @@ def talk_steps() -> tuple[dict, ...]:
         stage(STAGE_ID, SHOT_TALK["x"], SHOT_TALK["y"], zoom=SHOT_TALK["zoom"], fade_in=0.0, feet=FEET),
         _stool(), *_rag(rag_art.USED, RAG_FLOOR),
         _k(K_DOWN, 1, pose="slump", pose_reason=SIT_REASON, pose_support=SIT_SUPPORT),
-        _rin(RIN_KNEEL, -1, pose="kneel_both", pose_reason="跪到老 K 跟前，看著他。", pose_support="兩膝跪在店裡的地板上，他的靴子前面。"),
+        _rin(RIN_KNEEL, -1, pose="kneel_both", pose_reason="跪到老K跟前，看著他。", pose_support="兩膝跪在店裡的地板上，他的靴子前面。"),
         _reach("rin", KNEE, 0.0, angle=2.8),
         letterbox(), wait(0.8),
         _look_up(), wait(0.4), _look_up("rin"), wait(0.8),
@@ -175,8 +175,8 @@ def talk_steps() -> tuple[dict, ...]:
 
 def add_counter_fall(source, dispatch) -> None:
     pending = all_of(flag(CARED), negate(flag(COUNTER_DONE)))
-    source.add("ch6_t_counter_fall_offer", "6.10", (("label", "老 K 拿著一條抹布，站在架子前面。"),), when=pending, options=(
-        Option("look", "看看老 K", FALL, "留在店裡，看他走去櫃台。"),
+    source.add("ch6_t_counter_fall_offer", "6.10", (("label", "老K拿著一條抹布，站在架子前面。"),), when=pending, options=(
+        Option("look", "看看老K", FALL, "留在店裡，看他走去櫃台。"),
         Option("leave", "先忙別的", None, "等一下再回來看他。"),
     ), cancel_choice_on_back=True)
     source.add(FALL, "6.10", steps=fall_steps(), when=pending, mode="animated", next_scene=TALK, skip_then="play")
@@ -184,11 +184,11 @@ def add_counter_fall(source, dispatch) -> None:
     dispatch["old_k_after"] = ["ch6_t_counter_fall_offer"]
 
     settled = flag(COUNTER_DONE)
-    source.add(NOW, "6.10", (("label", "老 K 靠著櫃台坐著，呼吸很平穩。"),), when=settled, mode="animated")
+    source.add(NOW, "6.10", (("label", "老K靠著櫃台坐著，呼吸很平穩。"),), when=settled, mode="animated")
     dispatch["old_k_counter"] = [NOW]
 
     memory = say("old_k", "她不吃紅蘿蔔喔。我切得很細，她還是挑得出來，一根都不剩。")
-    source.add(CARROT_KNOWN, "6.10", steps=[memory, say("label", "凜在老 K 的筆記上讀過這件事。")],
+    source.add(CARROT_KNOWN, "6.10", steps=[memory, say("label", "凜在老K的筆記上讀過這件事。")],
                when=all_of(settled, flag(CARROT_NOTE)), mode="animated")
     source.add(CARROT, "6.10", steps=[memory], when=settled, mode="animated")
     dispatch["carrot_board"] = [CARROT_KNOWN, CARROT]

@@ -12,7 +12,7 @@ def add_ward_letter(source, dispatch, consent: str, collected: str):
     source.documents[WITNESS_NOTE] = {
         "name": "棠同意抄下的名單", "icon": "doc_stub", "source_actor": "ch4_cabinet",
         "description": "凜在棠同意後，抄下信裡可以去問的四個地方。",
-        "body": "市集可以問榕伯，復原館可以找阿梨。當舖可以問老 K，病房可以找當天替棠辦入院的護理員。原信留在棠手邊。",
+        "body": "市集可以問榕伯，復原館可以找阿梨。當舖可以問老K，病房可以找當天替棠辦入院的護理員。原信留在棠手邊。",
     }
 
     available = all_of(flag(consent), flag(collected))
@@ -26,7 +26,7 @@ def add_ward_letter(source, dispatch, consent: str, collected: str):
     ), cancel_choice_on_back=True)
     source.add("ch4_t_read_linden_letter", "15", (
         ("ward_letter", "想聽我的事，去找市集的榕伯，他一定會講我打翻他攤子。復原館有個阿梨，湯好喝。"),
-        ("ward_letter", "當舖的老 K 嘴很硬，妳要多問兩次。還有一個，是那天幫妳辦住院的護理員。"),
+        ("ward_letter", "當舖的老K嘴很硬，妳要多問兩次。還有一個，是那天幫妳辦住院的護理員。"),
         ("ward_letter", "他們講的一定都不一樣。妳挑喜歡的信。"),
     ), when=available, options=(
         Option("note", "把四個地方抄進自己的筆記。", "ch4_t_note_linden_witnesses", "信留在棠的床頭櫃。", when=negate(flag(WITNESS_NOTED))),

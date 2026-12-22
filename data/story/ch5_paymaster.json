@@ -115,7 +115,7 @@
    "id": "ch5_blank_labels",
    "kind": "main",
    "title": "對照貨架，找出兩張空白標籤",
-   "background": "老 K 到樓下查滲水。四件舊物都在原位，櫃台抽屜還有格號。",
+   "background": "老K到樓下查滲水。四件舊物都在原位，櫃台抽屜還有格號。",
    "reward": "盤點板的第一道滑扣打開。",
    "complete_flag": "ch5_pawnshop_labels_matched",
    "steps": [
@@ -288,12 +288,12 @@
    "id": "ch5_anchor_agreement",
    "kind": "main",
    "title": "問清交易，讀完贖回附頁",
-   "background": "錨椅的登記已核對。老 K 回到樓梯旁，桌上有一份贖回附頁。",
+   "background": "錨椅的登記已核對。老K回到樓梯旁，桌上有一份贖回附頁。",
    "reward": "記下備份交換與贖回條件，等待本人同意。",
    "complete_flag": "ch5_redemption_clause_read",
    "steps": [
     {
-     "title": "到地下室樓梯旁向老 K 問備份交易。",
+     "title": "到地下室樓梯旁向老K問備份交易。",
      "complete_flag": "ch5_backup_trade_explained",
      "location": {
       "level": "res://data/levels/ch5_basement_archive.tres",
@@ -2775,7 +2775,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "付錢的人，還是沒寫。……老 K 會不會知道？",
+     "text": "付錢的人，還是沒寫。……老K會不會知道？",
      "ja": "払った人は、やっぱり書いてない。……老Kなら知ってるかな。",
      "en": "Still doesn't say who paid. ...Would Old K know?"
     }
@@ -2972,7 +2972,7 @@
       {
        "id": "replay",
        "text": "重聽門廊錄音。",
-       "explanation": "重播老 K 的提問與凜的回答。",
+       "explanation": "重播老K的提問與凜的回答。",
        "target": "ch5_t_voice_lock_recording",
        "ja": "玄関先の録音を聞き直す。",
        "en": "Replay the porch recording.",
@@ -3229,7 +3229,7 @@
       {
        "id": "replay",
        "text": "重聽門廊錄音。",
-       "explanation": "重播老 K 的提問與凜的回答。",
+       "explanation": "重播老K的提問與凜的回答。",
        "target": "ch5_t_voice_lock_recording",
        "ja": "玄関先の録音を聞き直す。",
        "en": "Replay the porch recording.",
@@ -3867,14 +3867,14 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "第十七批次。登記錨人是老 K，受錨者是凜。",
+     "text": "第十七批次。登記錨人是老K，受錨者是凜。",
      "ja": "第十七便の登録は、錨人が老K、受錨者が凛。",
      "en": "Batch Seventeen lists Old K as anchor and Rin as recipient."
     },
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……是老 K。",
+     "text": "……是老K。",
      "ja": "……老Kだ。",
      "en": "...It's Old K."
     },
@@ -4078,19 +4078,19 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "老 K。……椅子我看到了。",
+     "text": "老K。……椅子我看到了。",
      "ja": "老K。……椅子、見たよ。",
      "en": "Old K. ...I saw the chair."
     },
     {
      "do": "choice",
-     "text": "老 K。……椅子我看到了。",
+     "text": "老K。……椅子我看到了。",
      "default": "leave",
      "options": [
       {
        "id": "explain",
        "text": "問他為什麼把資料交出去。",
-       "explanation": "聽老 K 說明備份交易。",
+       "explanation": "聽老K說明備份交易。",
        "target": "ch5_t_explain_backup_trade",
        "ja": "なぜ資料を渡したのか聞く。",
        "en": "Ask why he handed over the backup.",
@@ -4110,7 +4110,7 @@
       {
        "id": "leave",
        "text": "先離開。",
-       "explanation": "可以再回樓梯旁找老 K。",
+       "explanation": "可以再回樓梯旁找老K。",
        "ja": "いったん離れる。",
        "en": "Leave for now.",
        "explanation_ja": "階段そばの老Kにはまた話しかけられる。",
@@ -6646,7 +6646,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "燈，是老 K。一直都是他在付。簽名的那些人，有誰知道嗎？",
+     "text": "燈，是老K。一直都是他在付。簽名的那些人，有誰知道嗎？",
      "ja": "灯、老Kだった。ずっとあいつが払ってた。署名した人たち、誰か知ってるのかな。",
      "en": "Wick, it's Old K. It's been him paying all along. All those people who sign. Do any of them know?"
     },

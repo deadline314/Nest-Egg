@@ -565,12 +565,12 @@
    "id": "ch6_bath_care",
    "kind": "main",
    "title": "浴室的凳子",
-   "background": "老 K 說浴室那張凳子會滑，他想自己來。",
-   "reward": "老 K 換好乾衣服，先回店裡了。",
+   "background": "老K說浴室那張凳子會滑，他想自己來。",
+   "reward": "老K換好乾衣服，先回店裡了。",
    "complete_flag": "ch6_bath_care_done",
    "steps": [
     {
-     "title": "聽老 K 說需要什麼，再到浴室幫他。",
+     "title": "聽老K說需要什麼，再到浴室幫他。",
      "complete_flag": "ch6_bath_care_done",
      "location": {
       "level": "res://data/levels/ch6_pawnshop_bath.tres",
@@ -597,13 +597,13 @@
   {
    "id": "ch6_counter_care",
    "kind": "main",
-   "title": "陪老 K 坐一會兒",
-   "background": "老 K 換好衣服，先回店裡了。",
-   "reward": "老 K 坐穩了，凜陪他坐了一會兒。",
+   "title": "陪老K坐一會兒",
+   "background": "老K換好衣服，先回店裡了。",
+   "reward": "老K坐穩了，凜陪他坐了一會兒。",
    "complete_flag": "ch6_counter_care_done",
    "steps": [
     {
-     "title": "回櫃台確認老 K 安全，陪他坐一會兒。",
+     "title": "回櫃台確認老K安全，陪他坐一會兒。",
      "complete_flag": "ch6_counter_care_done",
      "location": {
       "level": "res://data/levels/ch6_pawnshop.tres",
@@ -1166,7 +1166,7 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "店裡的線我一直聽著喔。老 K 在打呼，妳放心。",
+     "text": "店裡的線我一直聽著喔。老K在打呼，妳放心。",
      "ja": "店の回線、ずっと聴いてるからね。老K、いびきかいてる。大丈夫。",
      "en": "I've got the shop line open the whole time. Old K's snoring. He's fine."
     },
@@ -6328,7 +6328,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "老 K 扶著工作桌的桌角，說浴室那張凳子會滑。",
+     "text": "老K扶著工作桌的桌角，說浴室那張凳子會滑。",
      "ja": "老Kは作業台の角につかまって、浴室の腰掛けが滑ると言う。",
      "en": "Old K holds on to the corner of the workbench and says the stool in the bathroom slips."
     }
@@ -6364,7 +6364,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "老 K 還扶著桌角。浴室的凳子和乾衣還沒放好。",
+     "text": "老K還扶著桌角。浴室的凳子和乾衣還沒放好。",
      "ja": "老Kはまだ台の角につかまっている。浴室の腰掛けと着替えの用意がまだだ。",
      "en": "Old K is still holding the corner of the bench. The stool and dry clothes in the bathroom aren't ready yet."
     }
@@ -6494,13 +6494,13 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "老 K 自己走過來了，一手抓著扶手。",
+     "text": "老K自己走過來了，一手抓著扶手。",
      "ja": "老Kは自分で歩いてきて、片手で手すりにつかまっている。",
      "en": "Old K has walked over by himself. He holds the rail with one hand."
     },
     {
      "do": "choice",
-     "text": "老 K 自己走過來了，一手抓著扶手。",
+     "text": "老K自己走過來了，一手抓著扶手。",
      "default": "leave",
      "options": [
       {
@@ -6655,7 +6655,7 @@
      "do": "pose",
      "id": "rin",
      "pose": "kneel",
-     "pose_reason": "單膝跪在凳子旁，把它推到老 K 手邊。",
+     "pose_reason": "單膝跪在凳子旁，把它推到老K手邊。",
      "pose_support": "一腳和一膝在浴缸前的地磚上。"
     },
     {
@@ -7284,7 +7284,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "老 K 先坐下來歇著。到廚房等他叫。",
+     "text": "老K先坐下來歇著。到廚房等他叫。",
      "ja": "老Kは先に座って休む。台所で呼ばれるのを待とう。",
      "en": "Old K sits down to rest first. Wait in the kitchen for him to call."
     }
@@ -7310,7 +7310,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "老 K 還在歇。到廚房等他叫。",
+     "text": "老K還在歇。到廚房等他叫。",
      "ja": "老Kはまだ休んでいる。台所で呼ばれるのを待とう。",
      "en": "Old K is still resting. Wait in the kitchen for him to call."
     }
@@ -7327,7 +7327,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "老 K 在浴室裡喊了一聲，他歇好了。",
+     "text": "老K在浴室裡喊了一聲，他歇好了。",
      "ja": "浴室から老Kの声がした。もう休めたようだ。",
      "en": "Old K calls out from the bathroom. He has rested enough."
     }
@@ -7353,18 +7353,18 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "老 K 拿著一條抹布，站在架子前面。",
+     "text": "老K拿著一條抹布，站在架子前面。",
      "ja": "老Kは布巾を手に、棚の前に立っている。",
      "en": "Old K stands in front of the shelves with a cloth in his hand."
     },
     {
      "do": "choice",
-     "text": "老 K 拿著一條抹布，站在架子前面。",
+     "text": "老K拿著一條抹布，站在架子前面。",
      "default": "leave",
      "options": [
       {
        "id": "look",
-       "text": "看看老 K",
+       "text": "看看老K",
        "explanation": "留在店裡，看他走去櫃台。",
        "target": "ch6_t_counter_fall",
        "ja": "老Kの様子を見る",
@@ -7822,7 +7822,7 @@
      "do": "pose",
      "id": "rin",
      "pose": "kneel_both",
-     "pose_reason": "跪到老 K 跟前，看著他。",
+     "pose_reason": "跪到老K跟前，看著他。",
      "pose_support": "兩膝跪在店裡的地板上，他的靴子前面。"
     },
     {
@@ -7937,7 +7937,7 @@
      "hands_still": true,
      "jacket_off_flag": "ch6_jacket_hung",
      "pose": "kneel_both",
-     "pose_reason": "跪到老 K 跟前，看著他。",
+     "pose_reason": "跪到老K跟前，看著他。",
      "pose_support": "兩膝跪在店裡的地板上，他的靴子前面。"
     },
     {
@@ -8131,7 +8131,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "老 K 靠著櫃台坐著，呼吸很平穩。",
+     "text": "老K靠著櫃台坐著，呼吸很平穩。",
      "ja": "老Kはカウンターにもたれて座っている。呼吸は落ち着いている。",
      "en": "Old K sits against the counter, breathing evenly."
     }
@@ -8155,7 +8155,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "凜在老 K 的筆記上讀過這件事。",
+     "text": "凜在老K的筆記上讀過這件事。",
      "ja": "凛は老Kのノートでこのことを読んでいる。",
      "en": "Rin has read about this in Old K's notes."
     }

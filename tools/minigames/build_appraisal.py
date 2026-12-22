@@ -27,7 +27,7 @@ WATCH = {
     "portrait": "res://art/portraits/banyan.png",
     "opening": L("老樣子，這只錶再當一個月。", "いつも通り、この時計をもうひと月頼む。", "Same as always. Another month on this watch."),
     "item": {"name": L("機械錶", "機械式腕時計", "Wristwatch"), "image": "res://art/minigames/appraisal/watch.png", "width_cm": 4.4},
-    "ticket": {"header": L("老 K 當舖　當票", "K質店　質札", "Old K's Pawn — ticket"), "lines": [
+    "ticket": {"header": L("老K當舖　當票", "K質店　質札", "Old K's Pawn — ticket"), "lines": [
         {"label": L("品名", "品名", "Item"), "value": L("機械錶", "腕時計", "Wristwatch")},
         {"label": L("刻字", "刻印", "Engraving"), "value": L("給阿榕", "榕へ", "For Banyan")},
         {"label": L("期限", "期限", "Term"), "value": L("一個月", "ひと月", "One month")}]},
@@ -45,7 +45,7 @@ WATCH = {
     "outcomes": {
         "taken": {"line": L("下個月我再來贖。", "来月また請け出しに来る。", "I'll be back for it next month."),
                   "ledger": L("榕伯　手錶續當一個月", "榕じい　腕時計　ひと月延長", "Old Banyan — watch, renewed a month")},
-        "returned": {"line": L("連老 K 的店也不收了。", "Kの店まで受けてくれんのか。", "Even Old K's place won't take it now."),
+        "returned": {"line": L("連老K的店也不收了。", "Kの店まで受けてくれんのか。", "Even Old K's place won't take it now."),
                      "ledger": L("榕伯　手錶　退回", "榕じい　腕時計　返却", "Old Banyan — watch, handed back")},
     },
 }
@@ -104,9 +104,9 @@ RING = {
     ],
     "flag": "appraisal_ring",
     "outcomes": {
-        "taken": {"line": L("老 K 的店還是好說話。", "Kの店はやっぱり話が早い。", "Old K's place is still easy to deal with."),
+        "taken": {"line": L("老K的店還是好說話。", "Kの店はやっぱり話が早い。", "Old K's place is still easy to deal with."),
                   "ledger": L("金戒指一枚　利息當", "金の指輪一つ　利息が質入れ", "One gold ring — pawned by Vig")},
-        "returned": {"line": L("老 K 的店越來越挑了。", "Kの店もずいぶん選り好みするようになった。", "Old K's place is getting picky."),
+        "returned": {"line": L("老K的店越來越挑了。", "Kの店もずいぶん選り好みするようになった。", "Old K's place is getting picky."),
                      "ledger": L("金戒指一枚　退回", "金の指輪一つ　返却", "One gold ring — handed back")},
     },
 }

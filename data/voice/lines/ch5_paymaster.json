@@ -72,7 +72,7 @@
    ["ch5_t_pear_review_dates_01","每次都是他。……誰拿錢給他的？","毎回あいつだ。……誰があいつに金を渡してる？","It's him every time. ...Who gives him the money?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch5_t_pear_review_ledger": [
-   ["ch5_t_pear_review_ledger_01","付錢的人，還是沒寫。……老 K 會不會知道？","払った人は、やっぱり書いてない。……老Kなら知ってるかな。","Still doesn't say who paid. ...Would Old K know?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+   ["ch5_t_pear_review_ledger_01","付錢的人，還是沒寫。……老K會不會知道？","払った人は、やっぱり書いてない。……老Kなら知ってるかな。","Still doesn't say who paid. ...Would Old K know?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch5_t_pear_review": [
    ["ch5_t_pear_review_01","三張。先看哪張？","三枚。どれから見よう？","Three of them. Which one first?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
@@ -140,7 +140,7 @@
    ["ch5_t_anchor_needs_record_01","不知道要對哪一批。……左邊桌上有張搬運的單子。","どの便と照らせばいいのか分からない。……左の机に、運び屋の伝票がある。","I don't know which batch to look for. ...There's a hauling slip on the table to the left.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_anchor_record": [
-   ["ch5_t_anchor_record_01","……是老 K。","……老Kだ。","...It's Old K.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_anchor_record_01","……是老K。","……老Kだ。","...It's Old K.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch5_t_anchor_record_02","……椅墊都坐凹了。","……座面が、へこんでる。","...The seat's all worn down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_anchor_life_blank": [
@@ -150,7 +150,7 @@
    ["ch5_t_anchor_life_notebook_01","是他的字。……在寫我？","あいつの字だ。……私のこと？","That's his writing. ...Is this about me?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch5_t_ask_backup_trade": [
-   ["ch5_t_ask_backup_trade_01","老 K。……椅子我看到了。","老K。……椅子、見たよ。","Old K. ...I saw the chair.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch5_t_ask_backup_trade_01","老K。……椅子我看到了。","老K。……椅子、見たよ。","Old K. ...I saw the chair.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_explain_backup_trade": [
    ["ch5_t_explain_backup_trade_01","筆記最後一頁是空的。你每天問我的那句，怎麼沒寫？","ノートの最後、空だった。毎日私に聞くあれ、なんで書いてないの？","The last page of your notebook's empty. That thing you ask me every day. Why isn't it in there?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
@@ -239,7 +239,7 @@
    ["ch5_t_offer_ledger_call_01","電話還通。……要從哪裡講起？","電話は生きてる。……どこから話せばいい？","It's got a dial tone. ...Where do I even start?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch5_t_make_ledger_call": [
-   ["ch5_t_make_ledger_call_01","燈，是老 K。一直都是他在付。簽名的那些人，有誰知道嗎？","灯、老Kだった。ずっとあいつが払ってた。署名した人たち、誰か知ってるのかな。","Wick, it's Old K. It's been him paying all along. All those people who sign. Do any of them know?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch5_t_make_ledger_call_01","燈，是老K。一直都是他在付。簽名的那些人，有誰知道嗎？","灯、老Kだった。ずっとあいつが払ってた。署名した人たち、誰か知ってるのかな。","Wick, it's Old K. It's been him paying all along. All those people who sign. Do any of them know?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch5_t_make_ledger_call_02","好，鷺姐，我……啊。……凜。妳要我做什麼？","うん、鷺さん、僕……あ。……凛。僕は何をすればいい？","Okay, Egret, I'll... oh. ...Rin. What do you need me to do?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch5_t_make_ledger_call_03","把帳本給大家看。","帳簿を、みんなに見せる。","Show everybody the ledger.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],

@@ -37,8 +37,8 @@ RES = {
     'b': 'res://data/enemies/collector_brute.tres',
     'd': 'res://data/enemies/drone.tres',
     'w': 'res://data/enemies/watchdog.tres',
-    'V': 'res://data/shops/ch1_pawn.tres',      # 老 K 的櫃台（買補給、典當、改裝）
-    'n': 'res://data/npcs/ch1_old_k.tres',      # 場景人物（ST-12）：老 K、鷺、阿梨（復原館、麵攤各一份）
+    'V': 'res://data/shops/ch1_pawn.tres',      # 老K的櫃台（買補給、典當、改裝）
+    'n': 'res://data/npcs/ch1_old_k.tres',      # 場景人物（ST-12）：老K、鷺、阿梨（復原館、麵攤各一份）
     'E': 'res://data/npcs/ch1_egret.tres',
     'Y': 'res://data/npcs/ch1_ali_lounge.tres',
     'Q': 'res://data/npcs/ch1_ali_stall.tres',
@@ -50,7 +50,7 @@ RES = {
     'ⓕ': 'res://data/npcs/ch1_label_fare.tres',
     '⒰': 'res://data/npcs/ch1_umbrella_stand.tres',
     'ⓥ': 'res://data/npcs/ch1_lamp_voice.tres',
-    # 序章（ST-16）：試貨區的老 K、住宅目錄與復原服務單；訓練站見 TRAINING
+    # 序章（ST-16）：試貨區的老K、住宅目錄與復原服務單；訓練站見 TRAINING
     'ⓚ': 'res://data/npcs/ch1_old_k_prologue.tres',
     'ⓑ': 'res://data/npcs/ch1_old_k_backyard.tres',
     'ⓒ': 'res://data/npcs/ch1_old_k_counter.tres',
@@ -103,7 +103,7 @@ PORTALS = {
     'F': dict(id='pawn_front', to=AREA('street'), target='street_home', mode=0, prompt='{interact} 出門', style='door',
               requires='ch1_heard_brief', locked='鷺在屋頂等你，先上去。'),
     'S': dict(id='pawn_stairs', to=AREA('rooftop'), target='roof_stairs', mode=0, prompt='{interact} 上屋頂', style='ladder', w=20, h=152,
-              requires='ch1_dinner_done', locked='老 K 在等你吃晚飯。'),
+              requires='ch1_dinner_done', locked='老K在等你吃晚飯。'),
     # 鐵門的圖就是擺設 basement_door__locked_iron_door，出入口只留互動範圍，不再疊一個門框。
     'K': dict(id='pawn_basement', to='', target='', mode=0, prompt='{interact} 地下室', locked='地下室正在漏水，請別開門。', style='hidden', w=32, h=48),
     # 屋頂
@@ -124,7 +124,7 @@ PORTALS = {
               requires='ledger_disk_obtained', locked='盤還在保險箱裡，拿了再走上層通道。'),
     # 序章：試完器材後從工作桌旁的門回店裡吃晚飯（略過序章也從這裡走）
     '⇥': dict(id='prologue_exit', to=AREA('pawnshop'), target='pawn_front', mode=0, prompt='{interact} 回店裡吃晚飯', style='door', w=28, h=56,
-              requires='ch1_prologue_exit', locked='器材還沒試完，試完再找老 K。'),
+              requires='ch1_prologue_exit', locked='器材還沒試完，試完再找老K。'),
     # 復原館外的交接櫃
     '↳': dict(id='handoff_arrival', to=AREA('vault'), target='wh_upper', mode=0, prompt='{interact} 返回倉庫上層', style='road', w=24, h=44),
     '↦': dict(id='handoff_lounge', to=AREA('lounge'), target='lounge_handoff', mode=0, prompt='{interact} 進復原館', style='door', w=28, h=72,
@@ -141,12 +141,12 @@ PORTALS = {
 # 序章訓練站（TrainingData）：字元 -> (檔名, 種類, 提示, 前置旗標, 完成旗標, 完成場景, 範圍, 高度, 額外欄位)
 # 種類：0 走到、1 子彈打靶、2 近戰打靶、3 訓練器（格擋）、4 衝刺穿線。提示都是一句完整的話，按鍵依玩家設定顯示。
 TRAINING = {
-    '①': ('ch1_training_workbench', 0, '走到工作桌前，老 K 會說明今天要試什麼。', '', 'ch1_prologue_bench_done', 'ch1_p02_talk', (20, 40), 8, {}),
+    '①': ('ch1_training_workbench', 0, '走到工作桌前，老K會說明今天要試什麼。', '', 'ch1_prologue_bench_done', 'ch1_p02_talk', (20, 40), 8, {}),
     '②': ('ch1_training_platform', 0, '{jump} 跳上搬貨台，工具就放在上面。', 'ch1_prologue_bench_done', 'ch1_prologue_jump_done', 'ch1_p02_tool', (24, 10), 8, {}),
-    '③': ('ch1_training_range', 0, '到後面的射擊線，老 K 會說明要試什麼。', 'ch1_prologue_jump_done', 'ch1_prologue_range_reached', 'ch1_p03_range', (20, 48), 8, {}),
+    '③': ('ch1_training_range', 0, '到後面的射擊線，老K會說明要試什麼。', 'ch1_prologue_jump_done', 'ch1_prologue_range_reached', 'ch1_p03_range', (20, 48), 8, {}),
     '◎': ('ch1_training_target', 1, '{shoot} 瞄準低處的靶開一槍。', 'ch1_prologue_range_reached', 'ch1_prologue_shot_done', 'ch1_p03_hit', (22, 60), 56, {}),
     '◉': ('ch1_training_target_high', 1, '{jump} 跳上平台再開槍，試試上面那個靶。', 'ch1_prologue_shot_done', 'ch1_prologue_high_shot_done', 'ch1_p03_high', (22, 60), 56, {}),
-    '④': ('ch1_training_area', 0, '到訓練器前面，老 K 會說明怎麼試。', 'ch1_prologue_shot_done', 'ch1_prologue_trainer_reached', 'ch1_p04_intro', (20, 48), 8, {}),
+    '④': ('ch1_training_area', 0, '到訓練器前面，老K會說明怎麼試。', 'ch1_prologue_shot_done', 'ch1_prologue_trainer_reached', 'ch1_p04_intro', (20, 48), 8, {}),
     'Ⓓ': ('ch1_training_dummy', 2, '{melee} 靠近橡膠靶，用近戰打中它。', 'ch1_prologue_trainer_reached', 'ch1_prologue_melee_done', 'ch1_p04_melee', (26, 56), 52, {}),
     'Ⓣ': ('ch1_training_trainer', 3, '{block} 亮燈時擋下正面攻擊', 'ch1_prologue_melee_done', 'ch1_prologue_guard_done', 'ch1_p04_guard', (52, 56), 52,
           {'fail_scene': 'ch1_p04_fall', 'fail_flag': 'ch1_prologue_fall_shown', 'fail_repeat_text': '機器停了，可以重新開始。'}),
@@ -660,11 +660,11 @@ def pawnshop_shell(a, lot=None):
     a.block(79, 79, 10, 16)       # 店面與廚房之間
     # 店面（NE-462 重做，對齊過場舞台 ch1_pawnshop_front）：深色木牆、兩側到頂的押品架、中間一條長木櫃台與黃銅收銀機，前門在右。
     # 進門左手的押品牆貼滿手寫標籤（懷錶、雨衣都在架上，船錢罐擺在牆頂），中間是鎖著的地下室門與牆上的舊樂器，
-    # 櫃台上掛老 K 的規矩「什麼都收，不收命」；右邊是改槍工作檯（上方掛工具板）、另一面押品架、接漏水的桶與寄物箱，
+    # 櫃台上掛老K的規矩「什麼都收，不收命」；右邊是改槍工作檯（上方掛工具板）、另一面押品架、接漏水的桶與寄物箱，
     # 傘桶在櫃台與前門之間、往前門的路上（禾的規矩：借傘不用還）。
     a.prop('pawnshop_front__tag_wall', 33)
     a.prop('pawnshop_front__fare_jar', 37, dy=-100, support='prop', support_id='pawnshop_front__tag_wall', support_x=33)
-    # 地下室的鐵門在櫃台左端的後牆（對齊過場舞台；第一章結尾老 K 從廚房走回店面，從這扇門下去）。
+    # 地下室的鐵門在櫃台左端的後牆（對齊過場舞台；第一章結尾老K從廚房走回店面，從這扇門下去）。
     a.prop('basement_door__locked_iron_door', 42)
     a.prop('pawnshop_front__wall_instruments', 46, y=16, support='wall')
     a.prop('pawnshop_front__counter_register', 52)
@@ -680,7 +680,7 @@ def pawnshop_shell(a, lot=None):
     for x in (36, 54, 62, 73):
         a.lamp(x, 13)
     a.platform(12, 17, 16)
-    # 後空地（NE-462）：店後老 K 試當進來的槍的地方（序章的射擊線就在這裡）。左端是沙包擋彈牆（可以打破的貨箱擺在它前面），
+    # 後空地（NE-462）：店後老K試當進來的槍的地方（序章的射擊線就在這裡）。左端是沙包擋彈牆（可以打破的貨箱擺在它前面），
     # 右邊一疊舊輪胎；擋彈牆上方與後門上各一盞壁燈，夜裡看得到院子與單向平台。第一到五章都用這個空間，各章沒有在後空地放自己的東西。
     a.prop('pawnshop_front__range_backstop', 3)
     # 後空地背後的鄰樓一棟一棟排（BG-114/BG-124）：原本紅磚的顏色與暖黃窗光，一棟一種窗；擋彈牆後面是空牆，
@@ -712,7 +712,7 @@ def build_pawnshop():
     pawnshop_shell(a)
     # 店面
     a.stand(40, 'P')
-    # 老 K 留著的四件舊物：架上的懷錶與雨衣、牆上的吉他、門邊的船錢罐，各自一張標籤（可選支線）。
+    # 老K留著的四件舊物：架上的懷錶與雨衣、牆上的吉他、門邊的船錢罐，各自一張標籤（可選支線）。
     a.stand(34, 'ⓦ')
     a.stand(36, 'ⓡ')
     a.stand(48, 'ⓖ')
@@ -734,7 +734,7 @@ def build_pawnshop():
     # 廚房 x=80～110：晚飯在入口，樓梯在最右
     a.trigger(82, 'ch1_b_dinner')
     a.stand(86, 'n')
-    # 找老 K、上屋頂找鷺由任務列與人物的互動提示帶路，不另立告示牌（BG-22）。
+    # 找老K、上屋頂找鷺由任務列與人物的互動提示帶路，不另立告示牌（BG-22）。
     a.stand(108, 'S')
     a.features = {'landmark': '當舖招牌與櫃台收銀機（x=52～64）：進門就看得到', 'reward': '兩處信用點（x=15 後空地的單向平台下、x=67 店面）'}
     return a
@@ -1200,7 +1200,7 @@ def build_prologue():
     a.put(65, 14, '◉')
     # 漏水桶放在射擊線外（NE-462：原本在試貨桌與擋彈牆之間，子彈會從桶上飛過）。
     a.prop('pawnshop_front__leak_bucket', 43)
-    # 射擊線的佈置（BG-20）：每件都對得上「老 K 在店後試當進來的槍」——試貨桌在射擊線、舊靶紙掛牆、
+    # 射擊線的佈置（BG-20）：每件都對得上「老K在店後試當進來的槍」——試貨桌在射擊線、舊靶紙掛牆、
     # 擋彈牆在低靶後面；全部在主角站位之後或牆上，不擋瞄準。
     a.prop('floor_marking', 45)
     a.prop('pawnshop_front__range_bench', 49, dx=2)   # 桌面在凜的腰（0.55 身高）；擺在第 48 欄的牆柱右邊，靶紙架掛在桌子上方
@@ -1222,14 +1222,14 @@ def build_prologue():
         a.prop('pawnshop_front__hanging_bulb', x, y=11, support='wall')
     a.prop('radio_workbench__cassette_deck', 27, dy=-31, support='prop', support_id='pawnshop_front__arms_workbench', support_x=26)
     a.prop('revival_lounge__hat_coat_rack', 33, dx=4)   # 站在混凝土台旁的地上，不站在台上
-    a.prop('pawnshop_front__range_bench', 68, dx=8)   # 老 K 身邊；離開第 72 欄的牆柱
+    a.prop('pawnshop_front__range_bench', 68, dx=8)   # 老K身邊；離開第 72 欄的牆柱
     a.prop('pawnshop_front__range_target_rack', 86, y=14, support='wall')
     a.prop('harbor_street__umbrella_stand', 106)
     # 讓試貨區一眼看得出是當舖後面試槍的地方（BG-124）：射擊線邊一座擺著待試槍的槍架，
     # 訓練器那頭一個鎖著收進來還沒試的槍的櫃子。紅磚牆不加水管：兩頭只能斷在牆中間，還會壓到牆上掛的東西。
     a.prop('weapon_racks__guard_rack', 53)
     a.prop('weapon_racks__collector_cabinet', 97)
-    # 成組（BG-124）：老 K 試槍的那一站，腳邊一桶掃起來的彈殼；試貨場盡頭的雜物角，牆上一台抽走火藥煙的換氣扇（會轉），
+    # 成組（BG-124）：老K試槍的那一站，腳邊一桶掃起來的彈殼；試貨場盡頭的雜物角，牆上一台抽走火藥煙的換氣扇（會轉），
     # 下面是寄物箱堆與輪胎。衝刺線那一段（第 99～108 欄）留空。
     a.prop('pawnshop_front__casing_bucket', 66, y=19, dx=8)   # 地面這一列寫明：第 66 欄上方有高靶平台，不寫會被放到平台上
     a.prop('pawnshop_front__range_exhaust_fan', 112, y=14, support='wall')   # 0.7 身高、約 1.2 公尺的牆扇，和倉庫那台大的同一張圖
@@ -1318,7 +1318,7 @@ NPC_DIR = os.path.join(ROOT, 'data', 'npcs')
 # 欄位對應 NpcReaction：gesture（art/rigs/npc_animations.json 的 gestures）、max_talks（0＝初見）、min_talks（1＝回訪）、
 # min_deaths（凜死過之後）、requires_flag／unless_flag、once。
 REACTIONS = {
-    # 老 K：初見抬頭招呼；吃過晚飯後點個頭；回訪時揮手要她別杵著；凜死過之後揉後頸（擔心又說不出口）
+    # 老K：初見抬頭招呼；吃過晚飯後點個頭；回訪時揮手要她別杵著；凜死過之後揉後頸（擔心又說不出口）
     'ch1_old_k': [dict(gesture='greet', max_talks=0), dict(gesture='nod', requires_flag='ch1_dinner_done'),
                   dict(gesture='dismiss', min_talks=1),
                   dict(gesture='dismiss', requires_flag='ch1_ledger_checked', once=True),
@@ -1338,7 +1338,7 @@ NPCS = {
                          prompt='{interact} 查看帳冊箱的鎖', talks=[('ch1_dispatch_ledger_box', 0)], spawn_unless_flag='ch1_supper_done'),
     'ch1_pump_service': dict(name='抽水機外殼', speaker='label', rig='', loop='', facing=1, kind=1,
                            prompt='{interact} 查看抽水機外殼', talks=[('ch1_dispatch_pump_service', 0)], spawn_requires_flag='watchdog_defeated', spawn_unless_flag='ch1_pump_case_reset'),
-    'ch1_old_k': dict(name='老 K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=-1, prompt='{interact} 和老 K 說話',
+    'ch1_old_k': dict(name='老K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=-1, prompt='{interact} 和老K說話',
                       talks=[('ch1_t_oldk_1', 0), ('ch1_t_oldk_2', 1), ('ch1_t_oldk_d1', 1, 1), ('ch1_t_oldk_d4', 1, 4)]),
     'ch1_egret': dict(name='鷺', speaker='egret', rig='egret', pose='lean', loop='yawn', facing=-1, prompt='{interact} 聽鷺說差事',
                       talks=[('ch1_dispatch_brief', 0)]),
@@ -1360,14 +1360,14 @@ NPCS = {
                            talks=[('ch1_dispatch_label_fare', 0)]),
     'ch1_umbrella_stand': dict(name='傘桶', speaker='label', rig='', loop='', facing=1, kind=1, prompt='{interact} 看傘桶',
                                talks=[('ch1_t_umbrella_stand', 0), ('ch1_t_umbrella_stand_revisit', 1)]),
-    # 序章：老 K 在店後的櫃台邊等你試完；住宅目錄與服務單是自願閱讀的紙本。
-    'ch1_old_k_prologue': dict(name='老 K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=1, prompt='{interact} 和老 K 說話',
+    # 序章：老K在店後的櫃台邊等你試完；住宅目錄與服務單是自願閱讀的紙本。
+    'ch1_old_k_prologue': dict(name='老K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=1, prompt='{interact} 和老K說話',
                                talks=[('ch1_dispatch_prologue_old_k', 0)], spawn_unless_flag='ch1_prologue_jump_done'),
-    # 老 K 的站位跟著練習走（旗標由訓練站當場寫入，淡入淡出換位）：拿到工具後到店後的白線外看試貨，
+    # 老K的站位跟著練習走（旗標由訓練站當場寫入，淡入淡出換位）：拿到工具後到店後的白線外看試貨，
     # P03～P04 的話是邊練邊說的氣泡；試完衝刺回櫃台說明服務單、收尾。
-    'ch1_old_k_backyard': dict(name='老 K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=-1, prompt='{interact} 和老 K 說話',
+    'ch1_old_k_backyard': dict(name='老K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=-1, prompt='{interact} 和老K說話',
                                talks=[('ch1_p_k_backyard', 0)], spawn_requires_flag='ch1_prologue_jump_done', spawn_unless_flag='ch1_prologue_dash_done'),
-    'ch1_old_k_counter': dict(name='老 K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=1, prompt='{interact} 和老 K 說話',
+    'ch1_old_k_counter': dict(name='老K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=1, prompt='{interact} 和老K說話',
                               talks=[('ch1_dispatch_prologue_old_k', 0)], spawn_requires_flag='ch1_prologue_dash_done'),
     'ch1_prologue_catalog': dict(name='住宅目錄', speaker='note', rig='', loop='', facing=1, kind=1, prompt='{interact} 翻開住宅目錄',
                                  talks=[('ch1_p02_catalog', 0)]),

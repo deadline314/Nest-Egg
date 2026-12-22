@@ -19,7 +19,7 @@ extends Resource
 @export var requires_flag: StringName = &""
 ## 這個旗標成立就收起來（例如那個早上已經過去）；空白代表不收。
 @export var unless_flag: StringName = &""
-## 第一次打開前播的劇情（例如老 K 交代規矩）；播過就不再播。空白代表直接打開。
+## 第一次打開前播的劇情（例如老K交代規矩）；播過就不再播。空白代表直接打開。
 @export var intro_scene: StringName = &""
 ## 玩完後依序試播的劇情；每一段自己的條件（讀結果旗標）決定播不播。
 @export var after_scenes: Array[StringName] = []

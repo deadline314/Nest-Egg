@@ -1,7 +1,7 @@
 class_name MinigameScenario
 extends ScenarioBase
-## 早上的櫃台（NE-562）：第二章當舖，站到櫃台前開始：老 K 交代規矩，三位客人各細看一處再決定，翻開帳本，闔上後老 K 說一句。
-## 拍：交代規矩、客人上門、細看錶背刻字、蓋章、客人回話、相機號碼、推回去、戒指內圈、帳本、老 K 的一句。印出寫進的結果旗標。
+## 早上的櫃台（NE-562）：第二章當舖，站到櫃台前開始：老K交代規矩，三位客人各細看一處再決定，翻開帳本，闔上後老K說一句。
+## 拍：交代規矩、客人上門、細看錶背刻字、蓋章、客人回話、相機號碼、推回去、戒指內圈、帳本、老K的一句。印出寫進的結果旗標。
 ## 結果旗標沒寫、或中途有東西沒畫出來就記錯誤。--lang=zh|ja|en 換語言。
 ## 用法（原生 Forward+）：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=minigame [--lang=ja]
 
@@ -66,7 +66,7 @@ func run() -> void:
 	await wait(0.9)
 	capture("NE-562-%s-4-reply" % lang)
 	await _next(screen)
-	# 第二位：相機，看頂蓋號碼，還是收下（老 K 之後會說一句）。
+	# 第二位：相機，看頂蓋號碼，還是收下（老K之後會說一句）。
 	screen.look(0)
 	await wait(0.9)
 	capture("NE-562-%s-5-serial" % lang)

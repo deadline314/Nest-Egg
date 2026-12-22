@@ -2297,7 +2297,7 @@ func _exposure_stats(hidden: Image, shown: Image, flat: Image, rect: Rect2i) -> 
 	return {"clipped": float(clipped) / maxf(1.0, float(changed)), "halo": float(changed) / maxf(1.0, float(changed_flat)), "luma": luma_sum / maxf(1.0, float(changed)), "peak": peak, "format": shown.get_format()}
 
 
-## 老 K 的櫃台（NE-216）：在當舖櫃台旁開啟，依序拍「買補給」「典當」「贖回」「改裝」四個分頁。
+## 老K的櫃台（NE-216）：在當舖櫃台旁開啟，依序拍「買補給」「典當」「贖回」「改裝」四個分頁。
 func _run_pawn() -> void:
 	Story.auto_skip = true
 	GameState.start_new_run(GameState.difficulties[1])
@@ -2796,7 +2796,7 @@ func _run_cutscenes(only: String) -> void:
 		await _settle(4)
 
 
-## 過場動畫範例：雨夜沉港舞台、凜（骨架）與老 K（剪影）、對話框、標題卡。
+## 過場動畫範例：雨夜沉港舞台、凜（骨架）與老K（剪影）、對話框、標題卡。
 func _run_cutscene() -> void:
 	var scene := {"steps": [
 		{"do": "scene", "id": "rainy_harbor", "fade": 0.3},
@@ -2885,7 +2885,7 @@ func _run_fonts() -> void:
 	await _wait(1.0)
 	# 任務列：最容易剩一兩個字換行的兩句目標。
 	var row_top := 110.0
-	for id: String in ["聽老 K 說需要什麼，再到浴室幫他。", "回櫃台確認老 K 安全，陪他坐一會兒。"]:
+	for id: String in ["聽老K說需要什麼，再到浴室幫他。", "回櫃台確認老K安全，陪他坐一會兒。"]:
 		var row := QuestGuidance.ObjectiveRow.new()
 		row.theme = UiKit.theme()
 		row.custom_minimum_size = Vector2(QuestGuidance.TRACKER_WIDTH, 0)

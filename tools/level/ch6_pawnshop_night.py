@@ -35,36 +35,36 @@ NIGHT_FROM = "ch5_ledger_broadcast_requested"
 SPOTS = {
     "door_frame": 4,      # 鏡頭守在門框
     "screen": 12,         # 屏風：門與洗手台這一側看不到它後面，照護動作留在它內側
-    "rail": 19,           # 扶手：浴缸前的牆上，約老 K 腰高
+    "rail": 19,           # 扶手：浴缸前的牆上，約老K腰高
     "stool": 10,          # 止滑凳原本的位置：洗手台前；搬到第 20 欄，扶手下、浴缸前
     "rack": 16,           # 掛著乾衣與浴巾的架子原本的位置；搬到扶手左邊
 }
 GROUND = 20
-# 6.09 的旗標：tools/story/ch6_bath_care.py 寫，這裡決定老 K 在哪一間、什麼東西還能動。
+# 6.09 的旗標：tools/story/ch6_bath_care.py 寫，這裡決定老K在哪一間、什麼東西還能動。
 STOOL_SET, CLOTHES_SET = "ch6_bath_stool_set", "ch6_bath_clothes_set"
 READY = "ch6_bath_ready"          # 推得的旗標：凳子和乾衣都放好了
-WAITING = "ch6_bath_waiting"      # 推得的旗標：都放好了，老 K 在浴室等凜扶他（還沒照護、也沒有在歇）
-RESTING = "ch6_bath_resting"      # 老 K 想先歇一會兒
+WAITING = "ch6_bath_waiting"      # 推得的旗標：都放好了，老K在浴室等凜扶他（還沒照護、也沒有在歇）
+RESTING = "ch6_bath_resting"      # 老K想先歇一會兒
 CARED = "ch6_bath_care_done"
-COUNTER_DONE = "ch6_counter_care_done"   # 6.10 陪老 K 坐過：tools/story/ch6_counter_fall.py 寫（NE-571）
+COUNTER_DONE = "ch6_counter_care_done"   # 6.10 陪老K坐過：tools/story/ch6_counter_fall.py 寫（NE-571）
 JACKET_HUNG = "ch6_jacket_hung"   # 凜把濕外套掛在門邊（可做可不做）；掛著的時候她在店裡和浴室都不穿外套
 JACKET_ROOMS = ("pawnshop", "pawnshop_bath")
 OBJECTS = (
-    ("㊀", "old_k_shop", "老 K", "pawnshop", 64, 19, ("和老 K 說話", "Talk to Old K", "老Kと話す")),
-    ("㊁", "old_k_after", "老 K", "pawnshop", 65, 19, ("看看老 K", "Check on Old K", "老Kの様子を見る")),
-    ("㊈", "old_k_counter", "老 K", "pawnshop", 59, 19, ("看看老 K", "Check on Old K", "老Kの様子を見る")),
+    ("㊀", "old_k_shop", "老K", "pawnshop", 64, 19, ("和老K說話", "Talk to Old K", "老Kと話す")),
+    ("㊁", "old_k_after", "老K", "pawnshop", 65, 19, ("看看老K", "Check on Old K", "老Kの様子を見る")),
+    ("㊈", "old_k_counter", "老K", "pawnshop", 59, 19, ("看看老K", "Check on Old K", "老Kの様子を見る")),
     ("㊉", "carrot_board", "砧板上的紅蘿蔔", "pawnshop", 95, 19, ("看看紅蘿蔔", "Look at the carrots", "にんじんを見る")),
-    ("㊂", "bath_call", "浴室門邊", "pawnshop", 105, 19, ("等老 K 出聲", "Wait for Old K to call", "老Kに呼ばれるのを待つ")),
+    ("㊂", "bath_call", "浴室門邊", "pawnshop", 105, 19, ("等老K出聲", "Wait for Old K to call", "老Kに呼ばれるのを待つ")),
     ("㊃", "bath_stool", "浴室的凳子", "pawnshop_bath", 10, 19, ("把凳子移到扶手下", "Move the stool under the rail", "腰掛けを手すりの下に移す")),
     ("㊄", "bath_rack", "掛著乾衣與浴巾的架子", "pawnshop_bath", 16, 19,
      ("把乾衣和浴巾移到扶手旁", "Move the dry clothes and towel beside the rail", "着替えとタオルを手すりのそばに移す")),
-    ("㊅", "old_k_bath", "老 K", "pawnshop_bath", 19, 19, ("和老 K 說話", "Talk to Old K", "老Kと話す")),
+    ("㊅", "old_k_bath", "老K", "pawnshop_bath", 19, 19, ("和老K說話", "Talk to Old K", "老Kと話す")),
     ("㊇", "jacket_rack", "門邊的衣帽架", "pawnshop", 76, 19, ("把濕外套掛起來", "Hang up your wet jacket", "濡れた上着を掛ける")),
-    ("㊆", "old_k_rest", "老 K", "pawnshop_bath", 20, 19, ("和老 K 說話", "Talk to Old K", "老Kと話す")),
+    ("㊆", "old_k_rest", "老K", "pawnshop_bath", 20, 19, ("和老K說話", "Talk to Old K", "老Kと話す")),
 )
 OLD_K_DRY = "old_k_robe"          # 換上乾衣以後的外觀
 _OLD_K = dict(speaker="old_k", rig="old_k", kind=0, bystander=True)
-# 老 K 同一時間只在一個地方：店裡扶著工作桌角 → 浴室扶著扶手（想歇就坐在凳子上）→ 照護完先回店裡。
+# 老K同一時間只在一個地方：店裡扶著工作桌角 → 浴室扶著扶手（想歇就坐在凳子上）→ 照護完先回店裡。
 STATES = {
     "old_k_shop": dict(_OLD_K, facing=-1, pose="stoop", offset_x=-3.0, hand_rests=[dict(hand="front", at=[-7, -23], angle=2.4)], spawn_unless_flag=READY),
     "old_k_after": dict(_OLD_K, rig=OLD_K_DRY, facing=-1, loop="wipe_hands", spawn_requires_flag=CARED, spawn_unless_flag=COUNTER_DONE),
@@ -103,7 +103,7 @@ def pawnshop(kit):
     room.stand(108, "⍐")    # 廚房最右：第一章是上屋頂的樓梯，第六章是浴室的門
     # 回家先把濕外套掛在門邊（6.09 第一句）：前門內側的衣帽架。
     room.prop("revival_lounge__hat_coat_rack", 76, react="ch6_jacket_rack")
-    # 工作桌前的凳子擋在櫃台右端旁邊：6.10 凜把它推開，老 K 才有地方坐。
+    # 工作桌前的凳子擋在櫃台右端旁邊：6.10 凜把它推開，老K才有地方坐。
     room.prop("radio_workbench__worn_stool_alone", 61, dx=10, react="ch6_counter_stool")
     # 廚房爐子左邊的矮桌：切好的紅蘿蔔（6.10 之後的第六段記憶）。
     room.prop("pawnshop_kitchen__carrot_board", 94)
@@ -123,7 +123,7 @@ def pawnshop(kit):
 def bathroom(kit):
     room = kit.Area("pawnshop_bath", "當舖浴室", 28, GROUND, indoor=True)
     room.ceiling(1, 26, 11)
-    room.interior_scale = 12   # 方磚約老 K 身高的十分之一（一般浴室磁磚 15 公分）
+    room.interior_scale = 12   # 方磚約老K身高的十分之一（一般浴室磁磚 15 公分）
     room.stand(3, "⍇")
     room.stand(6, "P")
     room.prop("pawnshop_bathroom__slippers_mat", 4)

@@ -16,7 +16,7 @@ const COPY := {
 	"high_path": ["扶欄走到乾臺，再沿店燈下樓。", "Follow the rail to the dry landing, then go down toward the shop light.", "手すりを伝って乾いた踊り場へ。店の明かりを目印に下りる。"],
 	"read_path": ["當舖的椅子在前面。", "The pawnshop chair is up ahead.", "質屋の椅子はこの先だ。"],
 	"read": ["把凜放上座椅，確認身分讀取。", "Set Rin on the chair and confirm the identity read.", "凛を椅子に座らせ、身元の読み取りを確認する。"],
-	"testimony": ["老 K「妳現在答不了。我來按吧。」", "Old K: “You can't answer now. I'll press it for you.”", "老K「今は答えられないな。俺が押すよ。」"],
+	"testimony": ["老K「妳現在答不了。我來按吧。」", "Old K: “You can't answer now. I'll press it for you.”", "老K「今は答えられないな。俺が押すよ。」"],
 	"return": ["{interact} 回到地下室", "{interact} Return to the basement", "{interact} 地下室へ戻る"],
 	"walk": ["{move_left}／{move_right} 移動", "{move_left} / {move_right} Move", "{move_left}／{move_right} 移動"],
 	"take_low": ["{move_right} 沿低街", "{move_right} Take the low street", "{move_right} 低地を進む"],

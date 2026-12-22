@@ -25,7 +25,7 @@ def install(source, dispatch, chapter):
     ), cancel_choice_on_back=True)
     # CH5-4 公開帳本（ST-71）：在電話亭巷的舞台上演，凜拿起話筒（tools/story/ch5_booth_call.py），台詞不變
     source.add(COMPLETE, "5.11", steps=ch5_booth_call.call_steps(say, (
-        ("rin", "燈，是老 K。一直都是他在付。簽名的那些人，有誰知道嗎？"),
+        ("rin", "燈，是老K。一直都是他在付。簽名的那些人，有誰知道嗎？"),
         ("lamp", "好，鷺姐，我……啊。……凜。妳要我做什麼？"),
         ("rin", "把帳本給大家看。"),
     )), when=ready, mode="animated", cancel_on_skip=True, completion=(set_flag(CALL_REQUESTED),))

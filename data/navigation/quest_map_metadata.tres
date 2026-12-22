@@ -224,7 +224,7 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 屋上へ上がる"
 })
 requires_flag = &"ch1_dinner_done"
-locked_text = "老 K 在等你吃晚飯。"
+locked_text = "老K在等你吃晚飯。"
 localized_locked_text = Dictionary[String, String]({
 "en": "Old K is waiting for you to eat dinner.",
 "ja": "老Kが夕飯を待っている。"
@@ -363,7 +363,7 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 屋上へ上がる"
 })
 requires_flag = &"ch1_dinner_done"
-locked_text = "老 K 在等你吃晚飯。"
+locked_text = "老K在等你吃晚飯。"
 localized_locked_text = Dictionary[String, String]({
 "en": "Old K is waiting for you to eat dinner.",
 "ja": "老Kが夕飯を待っている。"
@@ -469,7 +469,7 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 店に戻って夕食をとる"
 })
 requires_flag = &"ch1_prologue_exit"
-locked_text = "器材還沒試完，試完再找老 K。"
+locked_text = "器材還沒試完，試完再找老K。"
 localized_locked_text = Dictionary[String, String]({
 "en": "You haven't finished testing the gear. Find Old K when you're done.",
 "ja": "道具の試しがまだ終わっていない。終わったら老Kのところへ。"
@@ -1912,7 +1912,7 @@ localized_prompts = Dictionary[String, String]({
 "en": "{interact} Basement",
 "ja": "{interact} 地下室"
 })
-locked_text = "地下室的門鎖著，老 K 說裡面在漏水。"
+locked_text = "地下室的門鎖著，老K說裡面在漏水。"
 localized_locked_text = Dictionary[String, String]({
 "en": "The basement is locked. Old K says there's a leak.",
 "ja": "地下室は施錠中。老Kによると中で水が漏れている。"
@@ -1932,7 +1932,7 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 屋上へ上がる"
 })
 requires_flag = &"ch2_morning_settled"
-locked_text = "昨晚的報酬還沒跟老 K 對完。"
+locked_text = "昨晚的報酬還沒跟老K對完。"
 localized_locked_text = Dictionary[String, String]({
 "en": "You haven't finished settling last night's pay with Old K.",
 "ja": "昨夜の報酬を老Kとまだ精算し終えていない。"
@@ -2526,7 +2526,7 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 広場の貨物リフトへ"
 })
 requires_flag = &"ch3_departure_done"
-locked_text = "早飯還沒吃完，跟老 K 說一聲再出門。"
+locked_text = "早飯還沒吃完，跟老K說一聲再出門。"
 localized_locked_text = Dictionary[String, String]({
 "en": "You haven't finished breakfast. Tell Old K before you head out.",
 "ja": "朝ご飯がまだ。老Kに声をかけてから出かけよう。"
@@ -2540,7 +2540,7 @@ localized_prompts = Dictionary[String, String]({
 "en": "{interact} Basement",
 "ja": "{interact} 地下室"
 })
-locked_text = "地下室的門鎖著，老 K 說裡面在漏水。"
+locked_text = "地下室的門鎖著，老K說裡面在漏水。"
 localized_locked_text = Dictionary[String, String]({
 "en": "The basement is locked. Old K says there's a leak.",
 "ja": "地下室は施錠中。老Kによると中で水が漏れている。"
@@ -3725,7 +3725,7 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 一晩休んで第五章を始める"
 })
 requires_flag = &"ch4_pawnshop_homecoming_seen"
-locked_text = "帶回來的原帳還沒跟老 K 談完。"
+locked_text = "帶回來的原帳還沒跟老K談完。"
 localized_locked_text = Dictionary[String, String]({
 "en": "You haven't finished talking with Old K about the ledger you brought back.",
 "ja": "持ち帰った原簿のことを、まだ老Kと話し終えていない。"

@@ -3,7 +3,7 @@
     python tools/assets/compose_care_props.py
 
 revival_lounge__hat_coat_rack_jacket：門邊的衣帽架掛上凜的外套（角色身上那件外套的零件）。
-pawnshop_bathroom__heat_lamp_rack_wet：老 K 換好以後的架子——毛巾和睡袍拿走，掛著他的濕外套。
+pawnshop_bathroom__heat_lamp_rack_wet：老K換好以後的架子——毛巾和睡袍拿走，掛著他的濕外套。
 radio_workbench__worn_stool_alone：木凳與靠墊那張圖只留凳子（凜把凳子提走時，旁邊的油壺不能跟著飄起來）。
 濕外套的底圖（wet_coat.png）是唯一生成的一張，來源記在 art_src/characters/old_k_robe/source.json。
 """

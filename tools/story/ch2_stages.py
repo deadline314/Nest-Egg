@@ -307,7 +307,7 @@ def derived(ident: str, base: str, extra: tuple[dict, ...], scale: float, shot: 
 
 # --- 當舖櫃臺（S01）：沿用第一章的 ch1_pawnshop_front，櫃臺上多一條乾毛巾（tools/story/towel_staging.py） ---------
 PAWNSHOP = derived("ch2_pawnshop_counter", "ch1_pawnshop_front", tuple(towel_staging.layers()), scale=3.5, shot=(300, 290, 0.88))
-# 和第一章同一套（NE-500）：櫃台前緣從立繪裁下來夾在演員之間（第 1 組），老 K 用第 0 組站在櫃台後，凜用第 2 組站在櫃台前；
+# 和第一章同一套（NE-500）：櫃台前緣從立繪裁下來夾在演員之間（第 1 組），老K用第 0 組站在櫃台後，凜用第 2 組站在櫃台前；
 # 傘桶裡那把收起的傘照第一章歪著。
 PAWNSHOP = replace(PAWNSHOP, layers=tuple(
     {**layer, "visible": True} if layer.get("id") == "shop_counter_front"

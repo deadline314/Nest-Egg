@@ -17,6 +17,6 @@ kind = 1
 spawn_requires_flag = &"ch6_bath_resting"
 loop = &""
 facing = 1
-prompt = "{interact} 等老 K 出聲"
+prompt = "{interact} 等老K出聲"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Wait for Old K to call", "ja": "{interact} 老Kに呼ばれるのを待つ"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

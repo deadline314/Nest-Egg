@@ -1,8 +1,8 @@
-"""ST-19 S01 當舖櫃臺的乾毛巾：老 K 把毛巾沿櫃臺推給凜，凜拿起來按一下頭髮再放回櫃臺。
+"""ST-19 S01 當舖櫃臺的乾毛巾：老K把毛巾沿櫃臺推給凜，凜拿起來按一下頭髮再放回櫃臺。
 
 只是演出：毛巾是舞台上的一件擺設，不是物品，不影響結算。座標都是舞台座標（ch1_pawnshop_front 的櫃臺頂面 y=207），
-握點是毛巾貼圖的原圖像素。重建舞台時毛巾回到老 K 手邊，接續的段落用 rest_steps() 把它直接放回凜那側。
-老 K 比早飯那場更靠近凜，讓前手在整段移動中都搆得到毛巾。
+握點是毛巾貼圖的原圖像素。重建舞台時毛巾回到老K手邊，接續的段落用 rest_steps() 把它直接放回凜那側。
+老K比早飯那場更靠近凜，讓前手在整段移動中都搆得到毛巾。
 """
 from __future__ import annotations
 
@@ -13,16 +13,16 @@ USED = "used"
 STATES = {state: {"path": TOWEL.replace("towel.png", f"towel_{state}.png")} for state in (HANGING, USED)}
 SOURCE = (480, 132)          # 毛巾原圖大小（像素）
 WORLD_WIDTH = 11.0           # 摺好的毛巾寬約 30 公分（世界像素，主角身高 58）
-ACTOR_SCALE = 3.5            # 老 K 3.6、凜 3.4，櫃臺上的東西用兩人之間的縮放
+ACTOR_SCALE = 3.5            # 老K 3.6、凜 3.4，櫃臺上的東西用兩人之間的縮放
 COUNTER_TOP = 203            # 櫃台前緣（shop_counter_front）的上緣；毛巾放在它後面的檯面上，再低就會被前緣吃掉一半
 SCALE = round(ACTOR_SCALE * WORLD_WIDTH / SOURCE[0], 4)
 HEIGHT = SOURCE[1] * SCALE
 REST_Y = round(COUNTER_TOP - HEIGHT + 1.5, 1)   # 布底邊略壓在頂面上，不浮空
 K_X = 229                    # 最後一格仍搆得到，前臂不用離開毛巾
-START_X = K_X + 8            # 毛巾一開始放在老 K 手邊
+START_X = K_X + 8            # 毛巾一開始放在老K手邊
 PUSHED_X = 268               # 推過去以後
 RETURNED_X = 274             # 凜擦完放回自己這側
-K_GRIP = [80, 30]            # 老 K 的掌心按在毛巾左端
+K_GRIP = [80, 30]            # 老K的掌心按在毛巾左端
 RIN_GRIP = [240, 30]         # 凜捏住毛巾中間；抖開後布從這裡往後垂
 NAPE = [30, 150]             # 凜頭部貼圖上的後頸（head.png 168×199）：前臂從下巴下面過，不擋臉；布蓋在馬尾上
 TAIL = [22, 190]             # 再往下順一段馬尾
@@ -47,7 +47,7 @@ def _look(state: str) -> dict:
 
 
 def push_steps() -> list[dict]:
-    """老 K 張開手掌按在毛巾左端，毛巾沿櫃臺滑到凜那邊、掌心跟著走，再收手。
+    """老K張開手掌按在毛巾左端，毛巾沿櫃臺滑到凜那邊、掌心跟著走，再收手。
     他的骨架沒有握拳的手，所以不用拿起（prop_hold），而是讓手停在毛巾上（space=prop 的接觸會跟著擺設移動）。"""
     return [
         _reach("k", space="prop", prop="towel", to=K_GRIP, time=.4),

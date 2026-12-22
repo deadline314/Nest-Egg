@@ -135,7 +135,7 @@ func _test_the_reaction_table() -> void:
 			mei_scenes += 1
 			check(str(lines[0]["speaker"]) == "mei" and text.contains("沒有"), "eight deaths: %s has mei asking and rin answering" % id)
 	check(mei_scenes >= 4, "eight deaths changes several of mei's radios (%d)" % mei_scenes)
-	# 15：老 K 少一句碎念，只剩「你臉色很差」。
+	# 15：老K少一句碎念，只剩「你臉色很差」。
 	for id in [&"radio_mech", &"radio_last", &"c2_radio_k1", &"c2_radio_k2"]:
 		if not Story.has_scene(id):
 			continue

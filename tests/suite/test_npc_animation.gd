@@ -451,7 +451,7 @@ func _spring_offset_after(fps: int) -> float:
 
 
 func _test_garment_hems_swing() -> void:
-	# NE-221：老 K 的大衣下襬與阿婆的圍裙掛在彈簧骨上，走動時要真的擺動，站定後回到原位。
+	# NE-221：老K的大衣下襬與阿婆的圍裙掛在彈簧骨上，走動時要真的擺動，站定後回到原位。
 	for skin: String in ["old_k", "ah_po"]:
 		var rig := CharacterRig.new()
 		runner.get_tree().root.add_child(rig)

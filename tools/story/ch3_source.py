@@ -89,8 +89,8 @@ DOCUMENTS = {
         "name": "接待收件回執", "icon": "doc_stub", "description": "風控接待收下月報17查核件的回執。只確認收件，不是答覆。",
         "body": "風控接待收件：月報17查核件。收件人：風控接待。本回執只確認收件，回覆走原發布端。"},
     "ch3_trade_note": {
-        "name": "凜的談話記錄", "icon": "doc_log", "description": "凜在候梯迴廊記下的談話：老 K 交過她的備份，換了條件，沒問她。",
-        "body": "老 K 對葉說：備份是他交的，條件是停掉危險的派案；他沒讓我看。葉說資料在天穹保管，交付人是他。價碼、原因與協議全文都沒聽到。"},
+        "name": "凜的談話記錄", "icon": "doc_log", "description": "凜在候梯迴廊記下的談話：老K交過她的備份，換了條件，沒問她。",
+        "body": "老K對葉說：備份是他交的，條件是停掉危險的派案；他沒讓我看。葉說資料在天穹保管，交付人是他。價碼、原因與協議全文都沒聽到。"},
 }
 
 # 任務步驟的真實格位（人物或物件站的那一格；區域 id 對應 data/levels/ch3_<區域>.tres）。
@@ -109,6 +109,7 @@ DISPATCH = {
     "old_k": ["ch3_t_c00_breakfast", "ch3_t_c00_choice", "ch3_t_c00_revisit"],
     "supper": ["ch3_t_c22_door", "ch3_t_c22_note", "ch3_t_c22_revisit"],
     "c22_room": ["ch3_t_c22_room_set", "ch3_t_c22_room_unset"],
+    "lunch_plate": ["ch3_t_lunch_plate"],
     "m3": ["ch3_t_m3_record", "ch3_t_m3_revisit"],
     "call": ["ch3_t_c23_quiet_day", "ch3_t_c23_call", "ch3_t_c23_invite", "ch3_t_c23_revisit"],
     "control_box": ["ch3_t_c01_box", "ch3_t_c02_call_early", "ch3_t_c02_call", "ch3_t_c02_box_revisit"],
@@ -245,9 +246,9 @@ def _morning(source: ProductionSource):
         next_scene="ch3_t_c00_choice")
     source.add("ch3_t_c00_choice", "C00", steps=ch3_kitchen.breakfast_seated((("old_k", "東西有沒有帶？要走講一聲喔。"),)),
                when=negate(departed), options=(
-                   _opt("ask", "問老 K 去過上面沒有。", "ch3_t_c00_ask", "可以不問，主線照樣進行。"),
+                   _opt("ask", "問老K去過上面沒有。", "ch3_t_c00_ask", "可以不問，主線照樣進行。"),
                    _opt("go", "確認出門去廣場貨梯。", "ch3_t_c00_go", "燈會先說貨梯的狀況。"),
-                   _opt("later", "先在店裡看看。", None, "之後再找老 K 確認出門。")))
+                   _opt("later", "先在店裡看看。", None, "之後再找老K確認出門。")))
     source.add("ch3_t_c00_ask", "C00", steps=ch3_kitchen.breakfast_ask((
         ("rin", "你去過上面嗎？"),
         ("old_k", "做生意嘛，哪裡沒去過。……蛋吃掉，不要留在碗底。"))),
@@ -745,7 +746,7 @@ def _showroom(source: ProductionSource):
     choices = tuple(
         _opt(room, f"把{name}記作提案。", "ch3_t_c16_proposed", "林小姐把提案寫在看房卡上，這不算預留名額。",
              when=measured[room], intent=(set_flag("room_choice", room),)) for room, name, _lines, _note in ROOMS)
-    source.add("ch3_t_c16_propose", "C16", (("label", "只記房間提案，不簽約、不扣款。老 K 仍可親自改選。"),),
+    source.add("ch3_t_c16_propose", "C16", (("label", "只記房間提案，不簽約、不扣款。老K仍可親自改選。"),),
                when=negate(flag("sq3_room_proposal_done")),
                options=choices + (_opt("none", "三間我先記差別，今天不填房間。", "ch3_t_c16_none", "房間提案留空。"),))
     source.add("ch3_t_c16_proposed", "C16", (
@@ -781,7 +782,7 @@ def _showroom(source: ProductionSource):
 # S3 天穹辦公接待廊：C18 取回執、C19 手背的字（SQ7-G2）、C20 交易、C21 回去的路
 # ---------------------------------------------------------------------------
 # 正式過場（偷聽戲）的分鏡規則，參考與取捨見 design/13-story-v2/CH03_OFFICE_STAGING.md：
-# 1. 先用全景交代誰在哪：凜在門外走廊、老 K 與葉在玻璃會議室裡，門縫透出光。
+# 1. 先用全景交代誰在哪：凜在門外走廊、老K與葉在玻璃會議室裡，門縫透出光。
 # 2. 室內的談話用「隔著玻璃」的鏡頭：窗框與玻璃反光畫在演員前面，台詞用低語（灰字、慢速），字幕一律保留。
 # 3. 每兩三句切回凜的反應鏡頭；情緒放在聽的人身上，不放在說的人身上。
 # 4. 談話中段讓玩家選：忍住聽完、伸手推門（燈叫住她）或先退開；退開後回等候臺從中段接著聽，不重播前半。
@@ -810,7 +811,7 @@ OFFICE_BLOCKED = [
        "reason": "玻璃牆的直框（畫在室內的人前面）：直框不能壓在人的身體中線上"} for x in (186, 306.5, 418.5)),
 ]
 OFFICE_CAST = {"rin": (580, OFFICE_FLOOR, 2.95), "old_k": (245, OFFICE_INSIDE, 2.4), "ye": (360, OFFICE_INSIDE, 2.4)}
-OFFICE_K_LEAVING = 222  # 老 K 轉身往他進來的那一側走一步就停：葉對著他的背回話，他再走出去（原本繞到葉背後，她對著空椅說話）
+OFFICE_K_LEAVING = 222  # 老K轉身往他進來的那一側走一步就停：葉對著他的背回話，他再走出去（原本繞到葉背後，她對著空椅說話）
 # 鏡頭：(x, y, 縮放, 這個鏡頭裡最低的腳底線)。x 的範圍讓畫面不超出立繪；室內鏡頭讓凜留在畫面外（她不在這個鏡頭裡）。
 OFFICE_SHOTS = {
     "wide": (330, 243.5, 0.88, OFFICE_FLOOR),
@@ -930,7 +931,7 @@ def _office(source: ProductionSource):
     half = flag("ch3_trade_half_heard")
     listened = flag("ch3_trade_listened")
     say_ = beats
-    # C18：全景交代位置。凜在門外拿回執，老 K 從會議室另一頭走進來；鏡頭再推到凜身上。
+    # C18：全景交代位置。凜在門外拿回執，老K從會議室另一頭走進來；鏡頭再推到凜身上。
     arrival = _shot("wide", "rin", "ye", fade=1.0)
     arrival[0]["props"] = {"ye_clear_umbrella": {"visible": False}}
     source.add("ch3_t_c18_box", "C18", steps=[
@@ -940,9 +941,9 @@ def _office(source: ProductionSource):
         dict(stage_actor("old_k", "old_k", -60, OFFICE_INSIDE, facing=1, scale=OFFICE_CAST["old_k"][2], speaker="old_k", weapon=""),
              ground=OFFICE_INSIDE),
         dict(stage_move("old_k", OFFICE_CAST["old_k"][0], OFFICE_INSIDE, t=3.2), wait=False),
-        *say_(("label", "側門開了一道縫，老 K 把來客卡收起來，走到葉的桌前。")),
+        *say_(("label", "側門開了一道縫，老K把來客卡收起來，走到葉的桌前。")),
         _pan("rin", t=1.6),
-        *say_(("rin", "……老 K？")),
+        *say_(("rin", "……老K？")),
         stage_pose("rin", "listen"),
         _hear("lamp", "欸？他不是在顧店嗎？")],
         when=negate(receipt), mode="animated",
@@ -1014,7 +1015,7 @@ def _office(source: ProductionSource):
         stage_pose("rin", "listen"),
         *say_(("rin", "……我知道。"))],
         when=all_of(half, negate(listened)), mode="animated", next_scene="ch3_t_c20_rest")
-    # C20 後半：協議與月報異議。葉提到異議時推近，老 K 說要回去時凜退開一步，最後停在凜身上。
+    # C20 後半：協議與月報異議。葉提到異議時推近，老K說要回去時凜退開一步，最後停在凜身上。
     source.add("ch3_t_c20_rest", "C20", steps=[
         *_shot("inside", "old_k", "ye", "rin", fade=0.25, rin_pose="listen"),
         _hear("ye", "你要的條件，我們執行了。她沒有同意過，這也寫在紀錄裡。"),
@@ -1105,7 +1106,9 @@ def _evening(source: ProductionSource):
     source.add("ch3_t_c22_note", "C22", steps=ch3_kitchen.supper_note((("label", "交易的記錄還夾在筆記內頁。"),)),
                when=all_of(twice, negate(supper)), options=(
                    _opt("note", "把交易記錄先收進筆記內頁。", "ch3_t_c22_done", "不在飯桌上說辦公廊的事。"),
-                   _opt("wait", "先吃飯，等一下再收。", None, "之後再找老 K。")))
+                   _opt("wait", "先吃飯，等一下再收。", None, "之後再找老K。")))
+    # 餐桌上的盤子縮回正常大小以後，紙牌上的字要靠近才讀得到
+    source.add("ch3_t_lunch_plate", "C22", (("label", "盤子旁邊立著一張紙牌：「今天的」。"), ("rin", "……以前沒寫過這個。")), mode="animated")
     source.add("ch3_t_c22_done", "C22", (("rin", "……飯很好吃。"),),
                mode="animated", completion=(set_flag("ch3_home_supper_done"),))
     source.add("ch3_t_c22_revisit", "C22", (("old_k", "碗放著我洗。妳今天話好少喔。"),), when=supper)
@@ -1120,11 +1123,11 @@ def _evening(source: ProductionSource):
         ("egret", "……轉存。講得跟存錢一樣。那八個人的帳在別的地方，我們要去找那一本。"),
         ("rin", "在哪？")),
         when=all_of(supper, negate(call)), options=(
-            _opt("tell", "告訴鷺老 K 交過備份。", "ch3_t_c23_tell", "說出今天在辦公廊聽到的。"),
+            _opt("tell", "告訴鷺老K交過備份。", "ch3_t_c23_tell", "說出今天在辦公廊聽到的。"),
             _opt("report", "先只說報表。", "ch3_t_c23_report", "辦公廊的事先留在筆記裡。"),
             _opt("later", "等一下再回鷺。", None, "之後可以再接通訊。")))
     source.add("ch3_t_c23_tell", "C23", (
-        ("rin", "鷺姐，老 K 今天也在上面。他把我的備份給了天穹的人。"),
+        ("rin", "鷺姐，老K今天也在上面。他把我的備份給了天穹的人。"),
         ("rin", "他說別讓我知道。"),
         ("egret", "……妳先別罵他，也別信他。等我回來，我們一起去問他。")),
         mode="animated", completion=(set_flag("ch3_told_egret_trade"), set_flag("ch3_egret_call_heard")), next_scene="ch3_t_c23_invite")
@@ -1152,7 +1155,7 @@ def _evening(source: ProductionSource):
 def _quests(source: ProductionSource):
     q = source.quests
     q.append(Quest("ch3_clinic", "main", "到夾層診所查月報十七", "北棟帳房的原帳裡只有索引，月報十七的原表在夾層診所。", "公開核閱號Q17。", "ch3_clinic_access", (
-        QuestStep("和老 K 吃完早飯，確認出門。", "ch3_departure_done", "old_k"),
+        QuestStep("和老K吃完早飯，確認出門。", "ch3_departure_done", "old_k"),
         QuestStep("查看廣場的貨梯控制箱。", "ch3_interlock_seen", "control_box"),
         QuestStep("在泵室上橋轉排水輪，把水排到低線。", "ch3_pump_low", "drain_wheel"),
         QuestStep("在泵室配電盤關掉浸水支路，接通主路。", "ch3_lift_powered", "branch_panel"),
@@ -1174,7 +1177,7 @@ def _quests(source: ProductionSource):
         QuestStep("看過至少一扇展示窗，向林小姐確認看完。", "ch3_clearwater_tour_done", "lin"),
         QuestStep("在候梯迴廊的取件格拿回執。", "ch3_petition_receipt_taken", "petition_box")),
         visible_flags=("ch3_janus_aftercare_done",)))
-    q.append(Quest("ch3_k_office", "main", "查清老 K 在辦公廊做什麼", "取回執的路上看見老 K 走進葉的辦公室。", "知道他今天上來的原因。", "ch3_trade_overheard", (
+    q.append(Quest("ch3_k_office", "main", "查清老K在辦公廊做什麼", "取回執的路上看見老K走進葉的辦公室。", "知道他今天上來的原因。", "ch3_trade_overheard", (
         QuestStep("在等候臺看葉手背上的習慣。", "ye_handwriting_seen", "bench"),
         QuestStep("聽完門縫裡的談話，記進筆記。", "ch3_trade_overheard", "bench")),
         visible_flags=("ch3_k_at_office_seen",)))

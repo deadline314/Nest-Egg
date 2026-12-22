@@ -261,7 +261,7 @@ MUSIC = [
     ("calm_arena", "平靜：回收員戰場", "回收員戰場（reclaimer_arena）頭目出現之前", {"use": ["tense", "lab"]}),
     ("safe_booth", "安全區：電話亭與場景人物", "玩家站在電話亭或場景人物旁（沒有戰鬥時）", {"use": ["safe", "emotional"]}),
     ("safe_clinic", "安全區：診所", "診所區段（clinic_ward）整段", {"use": ["safe"]}),
-    ("safe_pawnshop", "安全區：當鋪", "老 K 舖子與當鋪區段（pawnshop_warm）整段", {"use": ["safe"]}),
+    ("safe_pawnshop", "安全區：當鋪", "老K舖子與當鋪區段（pawnshop_warm）整段", {"use": ["safe"]}),
     ("combat_alleys", "戰鬥 A", "玩家附近有敵人進入戰鬥（三首輪流之一）", {"use": ["combat"]}),
     ("combat_dungeon", "戰鬥 B", "戰鬥曲（三首輪流之二）", {"use": ["combat"]}),
     ("combat_robotic", "戰鬥 C", "戰鬥曲（三首輪流之三）", {"use": ["combat"]}),

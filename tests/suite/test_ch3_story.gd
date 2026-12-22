@@ -1,7 +1,7 @@
 class_name Chapter3StorySuite
 extends TestSuite
 ## 第三章「晴岸」（ST-21）：共同的地圖與劇本規則（出入口、人物入口、任務標記、正式過場），加上本章的劇情規則：
-## 診所要索引才開始、閱覽桌缺什麼說什麼、守門人停機由機關頻道寫入、傍晚老 K 換到廚房、章末旗標結束本章。
+## 診所要索引才開始、閱覽桌缺什麼說什麼、守門人停機由機關頻道寫入、傍晚老K換到廚房、章末旗標結束本章。
 ## 整章依序推進用 tools/ch3_flow_probe.tscn（完整路線與只走主線兩種）驗；這裡只放快速、穩定的資料與規則檢查。
 
 const AREAS: PackedStringArray = ["pawnshop", "plaza", "pump", "mezzanine", "clinic", "gate_hall", "glass_edge", "showroom", "office_hall"]
@@ -247,7 +247,7 @@ func _test_office_movement() -> void:
 	check(old_k_walks == 3, "the office keeps Old K's entrance and both return walks")
 
 
-## 關卡接點：守門人停機的頻道、要扶他坐好才開的電梯、傍晚換到廚房的老 K、診所門要核對完成。
+## 關卡接點：守門人停機的頻道、要扶他坐好才開的電梯、傍晚換到廚房的老K、診所門要核對完成。
 func _test_level_hooks() -> void:
 	var gate: LevelData = _datas.get("gate_hall")
 	check(gate != null and gate.channel_done_flags.get(&"ch3_janus_down", &"") == &"ch3_janus_disabled", "the gatekeeper fight writes the disabled flag through a level channel")

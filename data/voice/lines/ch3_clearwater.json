@@ -293,7 +293,7 @@
    ["ch3_t_c17_revisit_01","回執在候梯廊。窗戶都還在，您想再看一下也可以。","受領書はエレベーター前に。お部屋はどれもそのままですので、もう一度ご覧になっても。","Your receipt's in the elevator lobby. The rooms are all still here, if you'd like another look.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c18_box": [
-   ["ch3_t_c18_box_01","……老 K？","……老K？","...Old K?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_c18_box_01","……老K？","……老K？","...Old K?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch3_t_c18_box_02","欸？他不是在顧店嗎？","え？　店番してるんじゃないの？","Huh? Isn't he watching the shop?",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"rhetorical"}]
   ],
   "ch3_t_c19_watch": [
@@ -369,6 +369,9 @@
    ["ch3_t_c22_second_03","你也吃。","食べなよ、老K。","You eat too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c22_second_04","好好好。……頭髮去擦一擦喔。","ああ、ああ。……髪、拭いとけよ。","All right, all right. ...Go dry your hair.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch3_t_lunch_plate": [
+   ["ch3_t_lunch_plate_01","……以前沒寫過這個。","……前はこんなの書いてなかった。","...He never used to label it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch3_t_c22_done": [
    ["ch3_t_c22_done_01","……飯很好吃。","……ご飯、おいしい。","...It's good. The food.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
@@ -383,7 +386,7 @@
    ["ch3_t_c23_call_05","在哪？","どこに？","Where?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch3_t_c23_tell": [
-   ["ch3_t_c23_tell_01","鷺姐，老 K 今天也在上面。他把我的備份給了天穹的人。","鷺さん、老Kも今日、上にいた。私のバックアップを、天穹のやつに渡してた。","Egret, Old K was up there today, too. He gave my backup to Skydome.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c23_tell_01","鷺姐，老K今天也在上面。他把我的備份給了天穹的人。","鷺さん、老Kも今日、上にいた。私のバックアップを、天穹のやつに渡してた。","Egret, Old K was up there today, too. He gave my backup to Skydome.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c23_tell_02","他說別讓我知道。","私には言うなって。","He told them not to let me find out.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c23_tell_03","……妳先別罵他，也別信他。等我回來，我們一起去問他。","……まだ怒鳴るんじゃない、信じるのもなしだ。あたしが戻ったら、一緒に聞きに行こう。","...Don't yell at him yet. Don't believe him yet, either. Wait till I'm back. We'll go ask him together.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],

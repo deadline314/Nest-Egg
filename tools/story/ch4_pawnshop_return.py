@@ -7,8 +7,8 @@ LEDGER = "ch4_original_ledger_copy"
 ROOF_HEARD = "ch4_roof_radio_heard"
 HEARD = "ch4_pawnshop_homecoming_seen"
 
-# 回到當舖（NE-502；設計 CUTSCENE_PLAN CH4-4「答不出來」）。人物比例和第一章的店面相同（凜 3.4、老 K 3.6），桌高 0.43 倍身高。
-# 桌子 x 110～374、桌面 y 264.5；老 K 在桌子後面（第 0 組），桌凳第 1 組，凜在桌子右端前面（第 2 組）。
+# 回到當舖（NE-502；設計 CUTSCENE_PLAN CH4-4「答不出來」）。人物比例和第一章的店面相同（凜 3.4、老K 3.6），桌高 0.43 倍身高。
+# 桌子 x 110～374、桌面 y 264.5；老K在桌子後面（第 0 組），桌凳第 1 組，凜在桌子右端前面（第 2 組）。
 FLOOR = 348
 K_WORK_X = 346          # 在桌邊擦標籤的位置（桌子右端、凳子旁）
 K_ASIDE_X = 250         # 讓出凳子那一側
@@ -25,9 +25,9 @@ RIN_PALM, K_PALM = [73, 40], [64, 39]
 SHOT = dict(x=312, y=292, zoom=0.9)
 SHOT_HOOK = dict(x=330, y=290, zoom=0.86)      # 拉遠才看得到掛鉤板；再往右就拍到立繪外面
 # 沒有台詞的近景用自己的腳底線（clamp_camera_y：y ≥ feet − 49.7／zoom），台詞鏡頭照舞台地面
-SHOT_RIN = dict(x=392, y=185, zoom=2.8)        # 凜的臉，看著讓到桌子另一頭的老 K（他在畫面左邊外面）
+SHOT_RIN = dict(x=392, y=185, zoom=2.8)        # 凜的臉，看著讓到桌子另一頭的老K（他在畫面左邊外面）
 RIN_FEET = 202
-SHOT_K = dict(x=270, y=190, zoom=2.0)          # 老 K 在等她回答
+SHOT_K = dict(x=270, y=190, zoom=2.0)          # 老K在等她回答
 K_FEET = 214
 K_KITCHEN_X = -110                             # 往店後的廚房走，出畫面左邊
 SHOT_END = dict(x=360, y=215, zoom=1.6)        # 她一個人抱著帳本站在桌邊
@@ -57,10 +57,10 @@ def put_down(prop, to):
 
 
 def homecoming(say):
-    """CH4-4「答不出來」（約 50 秒）：老 K 在桌邊擦標籤 → 凜濕著、抱著原帳進門 → 他讓開凳子，問帶傘了嗎 →
+    """CH4-4「答不出來」（約 50 秒）：老K在桌邊擦標籤 → 凜濕著、抱著原帳進門 → 他讓開凳子，問帶傘了嗎 →
     她看著他，沒有回答（她的近景、他的近景，只有外套滴水的聲音）→ 她把帳本放到空白標籤下面，答的是帳 →
     他去替她拿乾外套，停在空著的掛鉤前（第二件濕外套不會再掛上去），沒拿外套就說「沒帶就沒帶，先吃飯」，往廚房走 →
-    她把帳本從標籤底下抽回懷裡，站在原地。凜的平常臉就是內容卡要的那種看著他、不說話；老 K 的平常臉是疲倦的等，兩人都不另做表情。"""
+    她把帳本從標籤底下抽回懷裡，站在原地。凜的平常臉就是內容卡要的那種看著他、不說話；老K的平常臉是疲倦的等，兩人都不另做表情。"""
     shot = stage("ch4_pawnshop_return", SHOT["x"], SHOT["y"], zoom=SHOT["zoom"], feet=FLOOR)
     return (
         shot, letterbox(),
@@ -127,7 +127,7 @@ def add_pawnshop_return(source, dispatch):
         (("old_k", "回來啦？怎麼這麼晚，湯都熱三次了。鷺呢？"),),
         when=all_of(may_return, negate(flag(HEARD))),
         options=(
-            Option("sit", "和老 K 談原帳。", "ch4_t_homecoming",
+            Option("sit", "和老K談原帳。", "ch4_t_homecoming",
                    "在當舖把廠房的原帳交代清楚。"),
             Option("later", "待會再談。", None, "可以先在店裡歇一下。"),
         ),
@@ -146,7 +146,7 @@ def add_pawnshop_return(source, dispatch):
     source.quests.append(Quest(
         "ch4_homecoming", "main", "把原帳帶回當舖",
         "工廠原帳留下了一筆遮住簽名的紀錄。",
-        "老 K 已知道凜把原帳帶了回來。", HEARD,
-        (QuestStep("在當舖把原帳交代給老 K。", HEARD, "old_k"),),
+        "老K已知道凜把原帳帶了回來。", HEARD,
+        (QuestStep("在當舖把原帳交代給老K。", HEARD, "old_k"),),
         visible_flags=(ROOF_HEARD,),
     ))

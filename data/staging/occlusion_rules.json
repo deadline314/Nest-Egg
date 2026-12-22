@@ -270,7 +270,7 @@
    "scene": "ch6_t_bath_care",
    "actor": "k",
    "occluder": "pos=[256.0, 184.0]",
-   "reason": "NE-570：老 K 在屏風後面換衣服，只露出頭頂；鏡頭照規則停在屏風外側。",
+   "reason": "NE-570：老K在屏風後面換衣服，只露出頭頂；鏡頭照規則停在屏風外側。",
    "ticket": "NE-570",
    "fingerprint": "863267aa2ad8"
   },

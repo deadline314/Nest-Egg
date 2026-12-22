@@ -36,7 +36,7 @@ def install(source, dispatch, chapter):
         (("rin", "裡面有錄音。……是我們家門口？"),), when=ready,
         options=(
             Option("answer", "回答門鎖。", "ch5_t_voice_lock_reply", "選一句話對話筒說。"),
-            Option("replay", "重聽門廊錄音。", "ch5_t_voice_lock_recording", "重播老 K 的提問與凜的回答。"),
+            Option("replay", "重聽門廊錄音。", "ch5_t_voice_lock_recording", "重播老K的提問與凜的回答。"),
             Option("hint", "請燈給提示。", "ch5_t_voice_lock_hint_first", "從第一個提示開始。"),
             Option("leave", "先離開。", None, "門鎖留在原位。"),
         ),
@@ -71,7 +71,7 @@ def install(source, dispatch, chapter):
         "ch5_t_voice_lock_hint_second", "5.04",
         (("lamp", "就是他問妳帶傘沒，妳很敷衍的那句啦。"),),
         when=ready, options=(
-            Option("replay", "重聽門廊錄音。", "ch5_t_voice_lock_recording", "重播老 K 的提問與凜的回答。"),
+            Option("replay", "重聽門廊錄音。", "ch5_t_voice_lock_recording", "重播老K的提問與凜的回答。"),
             Option("leave", "我先想一下。", None, "可以回門鎖重聽。"),
         ), cancel_choice_on_back=True,
     )

@@ -224,11 +224,11 @@
    "kind": "main",
    "title": "把原帳帶回當舖",
    "background": "工廠原帳留下了一筆遮住簽名的紀錄。",
-   "reward": "老 K 已知道凜把原帳帶了回來。",
+   "reward": "老K已知道凜把原帳帶了回來。",
    "complete_flag": "ch4_pawnshop_homecoming_seen",
    "steps": [
     {
-     "title": "在當舖把原帳交代給老 K。",
+     "title": "在當舖把原帳交代給老K。",
      "complete_flag": "ch4_pawnshop_homecoming_seen",
      "location": {
       "level": "res://data/levels/ch4_pawnshop.tres",
@@ -260,7 +260,7 @@
    "complete_flag": "ch4_linden_visit_confirmed",
    "steps": [
     {
-     "title": "請老 K 把回執裝進防水袋。",
+     "title": "請老K把回執裝進防水袋。",
      "complete_flag": "ch4_documents_wrapped",
      "location": {
       "level": "res://data/levels/ch4_pawnshop.tres",
@@ -770,7 +770,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "櫃台上壓著一張便條，是老 K 的字：「今天下雨，帶傘了嗎？」",
+     "text": "櫃台上壓著一張便條，是老K的字：「今天下雨，帶傘了嗎？」",
      "ja": "カウンターにメモが挟んである。老Kの字だ。「今日は雨。傘は持ったか？」",
      "en": "A note is pinned under something on the counter, in Old K's handwriting: \"Rain today. Got your umbrella?\""
     },
@@ -4257,7 +4257,7 @@
     {
      "do": "say",
      "speaker": "ward_letter",
-     "text": "當舖的老 K 嘴很硬，妳要多問兩次。還有一個，是那天幫妳辦住院的護理員。",
+     "text": "當舖的老K嘴很硬，妳要多問兩次。還有一個，是那天幫妳辦住院的護理員。",
      "ja": "質屋の老Kは口が堅いから、二、三回聞くこと。あと一人は、入院の手続きをしてくれた看護師さん。",
      "en": "Old K at the pawnshop won't talk, so ask him more than once. And there's the nurse who checked you in that day."
     },
@@ -4695,7 +4695,7 @@
      "options": [
       {
        "id": "sit",
-       "text": "和老 K 談原帳。",
+       "text": "和老K談原帳。",
        "explanation": "在當舖把廠房的原帳交代清楚。",
        "target": "ch4_t_homecoming",
        "ja": "老Kに元帳のことを話す。",

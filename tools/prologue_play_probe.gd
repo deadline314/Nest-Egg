@@ -316,7 +316,7 @@ func _run() -> void:
 	if _stop_if(&"ch1_prologue_dash_done"):
 		return
 	await _finish_story()
-	# P05→P06：回櫃台和老 K 說話兩次，從旁邊的門回店裡。
+	# P05→P06：回櫃台和老K說話兩次，從旁邊的門回店裡。
 	var old_k := _npc(&"ch1_old_k_counter")
 	_check(old_k.is_present() and not _npc(&"ch1_old_k_backyard").is_present(), "Old K is back at the counter after the dash")
 	await _interact_with_counter(old_k)

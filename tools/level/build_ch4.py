@@ -33,7 +33,7 @@ POINTS = {
     "ward_scarf": ("nursing_ward", 35, 17),
 }
 PEOPLE = {
-    "old_k": ("老 K", "old_k", "wipe_hands"),
+    "old_k": ("老K", "old_k", "wipe_hands"),
     "egret": ("鷺", "egret", "glance"),
     "ali": ("阿梨", "ali", "wipe_hands"),
     "egret_at_rail": ("鷺", "egret", ""),
@@ -155,14 +155,14 @@ def _configure():
     kit.PORTALS["⟹"] = dict(
         id="pawnshop_next_day", to="res://data/levels/ch5_pawnshop.tres", target="", mode=0,
         style="hidden", w=32, h=44, prompt="{interact} 休息到隔天，開始第五章",
-        requires="ch4_pawnshop_homecoming_seen", locked="帶回來的原帳還沒跟老 K 談完。",
+        requires="ch4_pawnshop_homecoming_seen", locked="帶回來的原帳還沒跟老K談完。",
     )
     for glyph in ("⟱", "⇣"):
         kit.PORTALS[glyph]["style"] = "hidden"
     prompts = {
         "original_ledger": "核對原帳",
         "archive_recorder": "查看第三十一版錄音",
-        "old_k": "和老 K 說話",
+        "old_k": "和老K說話",
         "egret": "和鷺說話",
         "linden": "和棠說話",
         "desk_demo": "看桌緣示範",

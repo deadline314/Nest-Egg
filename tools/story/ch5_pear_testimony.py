@@ -60,7 +60,7 @@ def _review(source):
         ("dates", "看阿梨的交班日期", "看看店章的日期。",
          "每次都是他。……誰拿錢給他的？"),
         ("ledger", "看舊帳裡的搬運費", "看看原帳留下的記號。",
-         "付錢的人，還是沒寫。……老 K 會不會知道？"),
+         "付錢的人，還是沒寫。……老K會不會知道？"),
     )
     options = []
     for short_id, text, explanation, line in evidence:

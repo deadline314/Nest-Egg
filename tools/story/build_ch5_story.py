@@ -115,7 +115,7 @@ def _inventory(source, dispatch, evidence):
 def build_spec():
     source = ProductionSource(flag_defaults={})
     dispatch = {}
-    # CH5-1 調查現場（ST-71）：一進當舖的開場，老 K 下樓查滲水，凜翻抽屜、翻標籤；對照標籤照舊在關卡裡做
+    # CH5-1 調查現場（ST-71）：一進當舖的開場，老K下樓查滲水，凜翻抽屜、翻標籤；對照標籤照舊在關卡裡做
     source.add("ch5_t_shop_search", "5.01", steps=ch5_shop_search.search_steps(), mode="animated", silence_music=True)
     evidence = _shelf(source, dispatch)
     _inventory(source, dispatch, evidence)
@@ -125,7 +125,7 @@ def build_spec():
     })
     source.quests.append(Quest(
         "ch5_blank_labels", "main", "對照貨架，找出兩張空白標籤",
-        "老 K 到樓下查滲水。四件舊物都在原位，櫃台抽屜還有格號。",
+        "老K到樓下查滲水。四件舊物都在原位，櫃台抽屜還有格號。",
         "盤點板的第一道滑扣打開。", MATCHED,
         (QuestStep("查看櫃台抽屜的格號。", INDEX, "shelf_index"),
          QuestStep("在盤點板勾出貨架上兩張空白標籤。", MATCHED, "inventory_board")),

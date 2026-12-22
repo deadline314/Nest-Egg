@@ -1651,7 +1651,7 @@ func _test_prologue() -> void:
 	level.player.state = Player.State.NORMAL
 	check(GameState.has_flag(&"ch1_prologue_dash_done"), "dashing across the line completes the dash practice")
 	check(_npc_present(level, &"ch1_old_k_counter") and not _npc_present(level, &"ch1_old_k_backyard"), "after the dash Old K is back at the counter for the service sheet")
-	# 老 K：先說明復原服務（剛才真的被打停，接「機器停下來」那兩句），再收尾交到第一章的第一個目標。
+	# 老K：先說明復原服務（剛才真的被打停，接「機器停下來」那兩句），再收尾交到第一章的第一個目標。
 	check(Story.resolve_dispatch(&"ch1_dispatch_prologue_old_k") == &"ch1_p05_service_fall", "Old K explains the service with the practice-fall lines after a real fall")
 	Story.play(&"ch1_dispatch_prologue_old_k")
 	await frames(6)

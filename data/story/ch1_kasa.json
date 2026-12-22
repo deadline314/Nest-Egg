@@ -4,7 +4,7 @@
   "title": "第一章　傘",
   "subtitle": "沉港市・下層港區",
   "end_title": "第一章　傘　完",
-  "teaser": "老 K 說要下樓看漏水。水聲停了很久，他還沒上來。",
+  "teaser": "老K說要下樓看漏水。水聲停了很久，他還沒上來。",
   "release_note": "進度已保存。",
   "languages": [
    "zh",
@@ -409,7 +409,7 @@
    "id": "ch1_prologue",
    "kind": "main",
    "title": "試完器材，回店吃飯",
-   "background": "老 K 今天收了一批靶和訓練器，要你幫忙試。試完晚飯在廚房保溫，鷺說有份差事。",
+   "background": "老K今天收了一批靶和訓練器，要你幫忙試。試完晚飯在廚房保溫，鷺說有份差事。",
    "reward": "練過基本動作，這趟沒有報酬。",
    "complete_flag": "ch1_prologue_exit",
    "steps": [
@@ -492,7 +492,7 @@
      "title_en": "Test the dash training line on the ground"
     },
     {
-     "title": "回櫃台，聽老 K 說明復原服務",
+     "title": "回櫃台，聽老K說明復原服務",
      "complete_flag": "ch1_prologue_service_heard",
      "location": {
       "level": "res://data/levels/ch1_prologue.tres",
@@ -505,7 +505,7 @@
      "title_en": "Ask Old K about restoration at the counter."
     },
     {
-     "title": "跟老 K 收尾，從旁邊的門回店裡",
+     "title": "跟老K收尾，從旁邊的門回店裡",
      "complete_flag": "ch1_prologue_exit",
      "location": {
       "level": "res://data/levels/ch1_prologue.tres",
@@ -529,12 +529,12 @@
    "id": "ch1_meet_egret",
    "kind": "main",
    "title": "吃完飯，上屋頂找鷺",
-   "background": "鷺帶來碼頭的差事。老 K 已留晚飯，吃完再上屋頂聽簡報。",
+   "background": "鷺帶來碼頭的差事。老K已留晚飯，吃完再上屋頂聽簡報。",
    "reward": "報酬等驗收後再對。",
    "complete_flag": "ch1_heard_brief",
    "steps": [
     {
-     "title": "回廚房吃老 K 這次免收的晚飯",
+     "title": "回廚房吃老K這次免收的晚飯",
      "complete_flag": "ch1_dinner_done",
      "location": {
       "level": "res://data/levels/ch1_pawnshop.tres",
@@ -781,7 +781,7 @@
    "complete_flag": "ch1_complete",
    "steps": [
     {
-     "title": "從麵攤回當舖，和老 K 說話",
+     "title": "從麵攤回當舖，和老K說話",
      "complete_flag": "ch1_home_done",
      "location": {
       "level": "res://data/levels/ch1_pawnshop_dawn.tres",
@@ -829,8 +829,8 @@
   {
    "id": "sq8_ch1_labels",
    "kind": "side",
-   "title": "讀老 K 留下的四張標籤",
-   "background": "貨架上有沒賣出的舊物，老 K 還記得它們在等誰。",
+   "title": "讀老K留下的四張標籤",
+   "background": "貨架上有沒賣出的舊物，老K還記得它們在等誰。",
    "reward": "四張標籤都記下了，東西仍留在當舖。",
    "complete_flag": "sq8_first_labels_done",
    "steps": [
@@ -1154,7 +1154,7 @@
     },
     {
      "speaker": "rin",
-     "text": "老 K 在吃飯。",
+     "text": "老K在吃飯。",
      "ja": "老Kが飯を食ってる。",
      "en": "Old K is eating."
     },
@@ -2022,7 +2022,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "七百二。一成是老 K 的。",
+     "text": "七百二。一成是老K的。",
      "ja": "七百二十。一割は老Kの分だ。",
      "en": "Seven-twenty. Ten percent's Old K's."
     },
@@ -6598,7 +6598,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我有保單。老 K 弄的。",
+     "text": "我有保單。老K弄的。",
      "ja": "保険がある。老Kが入れてくれた。",
      "en": "I've got a policy. Old K set it up."
     },
@@ -6840,7 +6840,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "老 K！水壺都燒乾了。",
+     "text": "老K！水壺都燒乾了。",
      "ja": "老K！　やかん、空焚きだぞ。",
      "en": "Old K! The kettle's boiled dry."
     },

@@ -61,16 +61,16 @@ NPC_CHARS = {
     'ⓛ': 'ch3_lin', 'Ⓐ': 'ch3_window_morning', 'Ⓑ': 'ch3_window_quiet', 'Ⓤ': 'ch3_window_late',
     'ⓧ': 'ch3_petition_box', 'Ⓦ': 'ch3_waiting_bench',
     # ST-61：廣場與泵室的街坊與告示，兩處秘密空間的紙條。
-    'Ⓝ': 'ch3_plaza_nurse', 'Ⓧ': 'ch3_plaza_notice', 'Ⓨ': 'ch3_pump_locker', 'Ⓩ': 'ch3_clinic_cups', 'Ⓥ': 'ch3_office_vent',
+    '㊍': 'ch3_lunch_plate', 'Ⓝ': 'ch3_plaza_nurse', 'Ⓧ': 'ch3_plaza_notice', 'Ⓨ': 'ch3_pump_locker', 'Ⓩ': 'ch3_clinic_cups', 'Ⓥ': 'ch3_office_vent',
     '☘': 'ch3_lost_badge',   # 小委託：卡在泵室上橋的識別證（ST-65）
 }
 
 # 人物（kind 0）有骨架外觀；物件（kind 1）只有互動提示。
 P, O = 0, 1
 NPCS = {
-    'ch3_old_k': dict(name='老 K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=1, prompt='{interact} 和老 K 說話',
+    'ch3_old_k': dict(name='老K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=1, prompt='{interact} 和老K說話',
                       talks=[('ch3_dispatch_old_k', 0)], spawn_unless_flag='ch3_trade_overheard'),
-    'ch3_old_k_kitchen': dict(name='老 K', speaker='old_k', rig='old_k', loop='stir', facing=-1, prompt='{interact} 和老 K 吃飯',
+    'ch3_old_k_kitchen': dict(name='老K', speaker='old_k', rig='old_k', loop='stir', facing=-1, prompt='{interact} 和老K吃飯',
                               talks=[('ch3_dispatch_supper', 0)], spawn_requires_flag='ch3_trade_overheard'),
     'ch3_unsigned_record': dict(name='未署名的記錄', speaker='label', kind=O, prompt='{interact} 翻貨架上的未署名記錄',
                                 talks=[('ch3_dispatch_m3', 0)], spawn_requires_flag='m3_available'),
@@ -85,6 +85,7 @@ NPCS = {
                     talks=[('ch3_dispatch_zhi', 0)]),
     'ch3_public_report': dict(name='公開報表', speaker='label', kind=O, prompt='{interact} 翻閱桌上的公開報表', talks=[('ch3_dispatch_report', 0)]),
     'ch3_register_cabinet': dict(name='門邊閱覽櫃', speaker='label', kind=O, prompt='{interact} 查追蹤名冊', talks=[('ch3_dispatch_register', 0)]),
+    'ch3_lunch_plate': dict(name='桌上的飯菜', speaker='label', kind=O, prompt='{interact} 看桌上的飯菜', talks=[('ch3_dispatch_lunch_plate', 0)]),
     'ch3_nursing_board': dict(name='護理輪班表', speaker='label', kind=O, prompt='{interact} 看玻璃板上的輪班表', talks=[('ch3_dispatch_roster', 0)]),
     'ch3_deposit_drawer': dict(name='寄存櫃', speaker='label', kind=O, prompt='{interact} 打開寄存櫃', talks=[('ch3_dispatch_drawer', 0)]),
     'ch3_reading_desk': dict(name='閱覽桌', speaker='label', kind=O, prompt='{interact} 在閱覽桌核對三份資料', talks=[('ch3_dispatch_reconcile', 0)]),
@@ -117,8 +118,8 @@ NPCS = {
 PORTALS = {
     # 當舖
     'F': dict(id='pawn_front', to=AREA('plaza'), target='plaza_street', mode=0, prompt='{interact} 出門去廣場貨梯', style='door',
-              requires='ch3_departure_done', locked='早飯還沒吃完，跟老 K 說一聲再出門。'),
-    'K': dict(id='pawn_basement', to='', target='', mode=0, prompt='{interact} 地下室', locked='地下室的門鎖著，老 K 說裡面在漏水。', style='hidden', w=32, h=48),
+              requires='ch3_departure_done', locked='早飯還沒吃完，跟老K說一聲再出門。'),
+    'K': dict(id='pawn_basement', to='', target='', mode=0, prompt='{interact} 地下室', locked='地下室的門鎖著，老K說裡面在漏水。', style='hidden', w=32, h=48),
     # 廣場貨梯
     'h': dict(id='plaza_street', to=AREA('pawnshop'), target='pawn_front', mode=0, prompt='{interact} 回當舖', style='door'),
     'Ⅰ': dict(id='plaza_pump', to=AREA('pump'), target='pump_plaza', mode=0, prompt='{interact} 走下路到泵室', style='road', w=28, h=44),
@@ -232,6 +233,7 @@ def build_pawnshop():
     a.stand(50, 'ⓞ')
     a.stand(66, 'Ⓡ')
     a.stand(74, 'F')
+    a.stand(90, '㊍')   # 餐桌上那盤「今天的」飯菜（擺設在 pawnshop_shell 第 91 欄）
     a.stand(93, 'Ⓜ')
     a.features = {'landmark': '櫃台與廚房的飯桌（x=50、x=93）：出門前與回家後的兩頓飯'}
     return a

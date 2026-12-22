@@ -38,7 +38,7 @@ NPC_CHARS = {
 # 人物可交談；調查目標可選擇有固定骨架的外觀。既有配角的外觀缺口列在 NE-267。
 P, O = 0, 1
 NPCS = {
-    'ch2_old_k': dict(name='老 K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=1, prompt='{interact} 和老 K 說話',
+    'ch2_old_k': dict(name='老K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=1, prompt='{interact} 和老K說話',
                       talks=[('ch2_dispatch_old_k', 0)]),
     'ch2_radio': dict(name='工作檯的收音機', speaker='label', kind=O, prompt='{interact} 看看工作檯的收音機', talks=[('ch2_dispatch_radio', 0)]),
     'ch2_egret': dict(name='鷺', speaker='egret', rig='egret', pose='lean', loop='yawn', facing=-1, prompt='{interact} 和鷺說話',
@@ -87,8 +87,8 @@ PORTALS = {
     'F': dict(id='pawn_front', to=AREA('harbor_street'), target='street_home', mode=0, prompt='{interact} 出門', style='door',
               requires='ch2_brief_done', locked='鷺在屋頂茶座等你，查核證在她那裡。'),
     'S': dict(id='pawn_stairs', to=AREA('rooftop'), target='roof_stairs', mode=0, prompt='{interact} 上屋頂', style='ladder', w=20, h=152,
-              requires='ch2_morning_settled', locked='昨晚的報酬還沒跟老 K 對完。'),
-    'K': dict(id='pawn_basement', to='', target='', mode=0, prompt='{interact} 地下室', locked='地下室的門鎖著，老 K 說裡面在漏水。', style='hidden', w=32, h=48),
+              requires='ch2_morning_settled', locked='昨晚的報酬還沒跟老K對完。'),
+    'K': dict(id='pawn_basement', to='', target='', mode=0, prompt='{interact} 地下室', locked='地下室的門鎖著，老K說裡面在漏水。', style='hidden', w=32, h=48),
     # 屋頂
     'T': dict(id='roof_stairs', to=AREA('pawnshop'), target='pawn_stairs', mode=0, prompt='{interact} 下樓', style='hidden', w=24, h=44),
     # 港區街道（安全街段）
@@ -184,7 +184,7 @@ COMBAT_ZONES = {
 # ---------------------------------------------------------------------------
 
 def build_pawnshop():
-    """H1 當舖，隔天早上：老 K 在櫃台結算（S01），工作檯的收音機可以修（S02），樓梯上屋頂找鷺。"""
+    """H1 當舖，隔天早上：老K在櫃台結算（S01），工作檯的收音機可以修（S02），樓梯上屋頂找鷺。"""
     a = Area('pawnshop', '當舖（早上）', 112, 20, indoor=True)
     kit.pawnshop_shell(a, lot=kit.PAWNSHOP_LOT_DAY)
     kit.dress_pawnshop_lot(a, 'anchor_phone_booth__gutter_downpipe', 'anchor_phone_booth__trash_bags',
@@ -192,7 +192,7 @@ def build_pawnshop():
     a.stand(40, 'P')
     a.stand(43, 'K')
     a.stand(50, 'ⓞ')
-    a.stand(53, '⚖')   # 早上的櫃台（NE-562）：收銀機那張櫃台前，老 K 與收音機之間
+    a.stand(53, '⚖')   # 早上的櫃台（NE-562）：收銀機那張櫃台前，老K與收音機之間
     a.stand(56, 'V')
     a.stand(61, 'Ⓡ')
     # 凜修的那台收音機（BG-40）：拆開的收音機放在自己的小檯上，緊挨著工作檯，互動點就在它旁邊；

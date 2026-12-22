@@ -1,7 +1,7 @@
 class_name RestorationRecord
 extends HBoxContainer
 ## 死亡畫面的復原紀錄（ST-77）：累計次數，和一格寫著是誰付的紙條。
-## 第四章翻過原帳以後紙條是塗黑的（和原帳那一列一樣）；第五章看過椅子以後寫著老 K 的名字。畫面不解釋。
+## 第四章翻過原帳以後紙條是塗黑的（和原帳那一列一樣）；第五章看過椅子以後寫著老K的名字。畫面不解釋。
 
 const MASKED := "masked"
 const NAMED := "named"

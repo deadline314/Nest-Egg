@@ -140,7 +140,7 @@
    ["ch2_t_s22_greycoat_01","對面屋頂有個人，一直看我們。","向かいの屋根に誰かいる。ずっとこっち見てる。","There's somebody on the roof over there. He keeps looking at us.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s22_greycoat_02","嗯，他從下午就在了。別指。","うん、昼からいるよ。指さすんじゃない。","Mm. He's been there since the afternoon. Don't point.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s22_greycoat_03","市場後門通了，可以直接走回當舖。上面那條還沒好，明天要從廣場走。","市場の裏口が通れるようになったから、質屋までまっすぐ帰れるよ。上の道はまだだから、明日は広場から行って。","The market's back gate is open, so you can walk straight home. The upper route's not ready yet. Go by the plaza tomorrow.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s22_greycoat_04","我回去了，老 K 會一直熱飯。","帰る。老Kが飯を温め直し続けるから。","I'm going. Old K'll just keep reheating dinner.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s22_greycoat_04","我回去了，老K會一直熱飯。","帰る。老Kが飯を温め直し続けるから。","I'm going. Old K'll just keep reheating dinner.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s22_greycoat_05","杯子裡還有半口。","あと半口残ってる。","There's half a sip left in that cup.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s22_revisit": [
@@ -227,7 +227,7 @@
    ["ch2_t_s08_banyan_03","那時候她脾氣壞得很。這幾年客氣了，我反而不習慣。","あの頃はひどい癇癪持ちでなあ。ここ何年か、やけに丁寧で、かえって落ち着かん。","Back then she had a terrible temper. These last few years she's gotten polite. I can't get used to it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
   ],
   "ch2_t_s08_banyan_revisit_watch_taken": [
-   ["ch2_t_s08_banyan_revisit_watch_taken_01","那錶我下個月就去贖。跟老 K 說，別給我賣了。","あの時計は来月請け出しに行く。老Kに、売るなと言っといてくれ。","I'll come get that watch next month. Tell Old K not to go selling it on me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
+   ["ch2_t_s08_banyan_revisit_watch_taken_01","那錶我下個月就去贖。跟老K說，別給我賣了。","あの時計は来月請け出しに行く。老Kに、売るなと言っといてくれ。","I'll come get that watch next month. Tell Old K not to go selling it on me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
   ],
   "ch2_t_s08_banyan_revisit_watch_returned": [
    ["ch2_t_s08_banyan_revisit_watch_returned_01","錶不收就不收嘛。……茶還是要喝的。","時計がだめならしょうがない。……茶は飲んでいきな。","Won't take the watch, fine, don't take it. ...You still ought to have some tea.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]

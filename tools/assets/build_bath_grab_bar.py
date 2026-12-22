@@ -1,4 +1,4 @@
-"""BG-137：當舖浴室的扶手（劇本 6.09：老 K 扶著扶手換衣）。
+"""BG-137：當舖浴室的扶手（劇本 6.09：老K扶著扶手換衣）。
 
 浴室道具包裡沒有扶手，照同一包的畫法（深色描邊、兩階明暗、左上受光）畫一支鉻色橫桿與兩個圓形壁座。
 畫在 8 倍世界尺寸（和浴缸、洗手台同一個比例），世界尺寸寫在 PropData。重跑結果相同。
@@ -13,7 +13,7 @@ from qwen_matte import normal_map
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__grab_bar.png"
 K = 8                       # 每個世界像素幾個圖素（和浴缸同比例）
-W, H = 26 * K, 5 * K        # 世界 26×5：約老 K 半個身寬，離地約腰高
+W, H = 26 * K, 5 * K        # 世界 26×5：約老K半個身寬，離地約腰高
 INK = (28, 26, 22, 255)
 METAL, METAL_LIT, METAL_DARK = (150, 156, 160, 255), (214, 220, 222, 255), (92, 96, 102, 255)
 MOUNT, MOUNT_LIT = (120, 112, 98, 255), (176, 166, 146, 255)

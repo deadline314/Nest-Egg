@@ -426,7 +426,7 @@ func _test_player_text_catalog() -> void:
 	check(PlayerTextAudit._button_caption(button, button.find("繼續")), "nested default text is a button caption")
 	check(not PlayerTextAudit._button_caption(button, button.find("提示")), "button tooltip is still prose")
 	var quest_entries: Array[Dictionary] = []
-	PlayerTextAudit._json({"quests": [{"title": "去。", "background": "上面。下面。", "reward": "獎勵十信用點。", "blocked_reason": "閘門尚未開啟。", "suggestion": "先去找老 K。", "steps": [{"title": "走。"}]}]}, "fixture", "", quest_entries)
+	PlayerTextAudit._json({"quests": [{"title": "去。", "background": "上面。下面。", "reward": "獎勵十信用點。", "blocked_reason": "閘門尚未開啟。", "suggestion": "先去找老K。", "steps": [{"title": "走。"}]}]}, "fixture", "", quest_entries)
 	check(quest_entries.size() == 6, "future quest descriptions, rewards, blockers, suggestions and step titles are catalogued")
 	check(quest_entries.filter(func(entry: Dictionary) -> bool: return entry.kind == "label").is_empty(), "quest action titles cannot bypass sentence readability as labels")
 	check(not PlayerTextAudit.lint(quest_entries).is_empty(), "fragmented future quest objectives fail the same rules")

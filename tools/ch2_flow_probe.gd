@@ -64,7 +64,7 @@ func _carry_ch1_results() -> void:
 ## 從當舖的早上推到屋頂章末，沿途檢查旗標、帳務、物品與任務；不結束程序（跨章探針接著用）。
 func _play_chapter() -> void:
 	var credits := Progression.credits
-	# H1 當舖：進場的一句話，老 K 結算七百二十，修收音機（先接錯一次）。
+	# H1 當舖：進場的一句話，老K結算七百二十，修收音機（先接錯一次）。
 	await _enter("pawnshop")
 	_check(_object(&"ch2_old_k") != null and _object(&"ch2_old_k").is_present(), "Old K waits at the counter in the morning")
 	await _talk(&"ch2_old_k", ["settle"])

@@ -178,7 +178,7 @@ def _morning(source: ProductionSource):
         ("old_k", "老規矩，我八十，妳七百二。")),
         when=negate(settled), options=(
             _opt("settle", "核對三欄後確認結算。", "ch2_t_s01_settled", "報酬800，抽80，實拿720。只結這一次。"),
-            _opt("later", "等一下再對帳。", None, "先不結算，之後再找老 K。")))
+            _opt("later", "等一下再對帳。", None, "先不結算，之後再找老K。")))
     source.add("ch2_t_s01_settled", "S01", (
         ("rin", "一成買保單，算便宜了。"),
         ("old_k", "……先吃早餐啦。"),
@@ -197,7 +197,7 @@ def _morning(source: ProductionSource):
     source.add("ch2_t_s01_reaction_left", "S01", (("old_k", "外面的麵不吃，回來又翻我的鍋子。"), ("rin", "我就聞一下。")),
                when=negate(stayed), mode="animated")
     source.add("ch2_t_s01_revisit", "S01", (("old_k", "她在樓上泡茶了，快上去。"),), when=settled)
-    # 早上的櫃台（NE-562）：第一次接櫃台前老 K 交代規矩；收了號碼磨過的相機，老 K 回來會說一句。
+    # 早上的櫃台（NE-562）：第一次接櫃台前老K交代規矩；收了號碼磨過的相機，老K回來會說一句。
     source.add("ch2_t_counter_handoff", "S01", (
         ("old_k", "我上去收衣服，櫃台妳顧一下喔。"),
         ("old_k", "票對不上的不收。講不清楚哪來的，也不收。"),
@@ -349,7 +349,7 @@ def _rooftop(source: ProductionSource):
         ("egret", "嗯，他從下午就在了。別指。"),
         ("lamp", "市場後門通了，可以直接走回當舖。上面那條還沒好，明天要從廣場走。"))
     closing_lines = beats(
-        ("rin", "我回去了，老 K 會一直熱飯。"),
+        ("rin", "我回去了，老K會一直熱飯。"),
         ("egret", "杯子裡還有半口。"))
     reframe = dict(do="camera", pos=[320, 220], zoom=1.08, time=0.55, wait=True)
     source.add("ch2_t_s22_greycoat", "S22", steps=(
@@ -455,7 +455,7 @@ def _collection_office(source: ProductionSource):
         ("banyan", "那時候她脾氣壞得很。這幾年客氣了，我反而不習慣。")),
         when=negate(flag("ch2_banyan_heard")), completion=(set_flag("ch2_banyan_heard"),))
     # 早上的櫃台（NE-562）：榕伯記得凜早上怎麼處理他的錶。沒接櫃台的人看到原本那句。
-    source.add("ch2_t_s08_banyan_revisit_watch_taken", "S08", (("banyan", "那錶我下個月就去贖。跟老 K 說，別給我賣了。"),),
+    source.add("ch2_t_s08_banyan_revisit_watch_taken", "S08", (("banyan", "那錶我下個月就去贖。跟老K說，別給我賣了。"),),
                when=all_of(flag("ch2_banyan_heard"), flag("appraisal_watch", "taken")))
     source.add("ch2_t_s08_banyan_revisit_watch_returned", "S08", (("banyan", "錶不收就不收嘛。……茶還是要喝的。"),),
                when=all_of(flag("ch2_banyan_heard"), flag("appraisal_watch", "returned")))
@@ -1008,7 +1008,7 @@ FORMAL_FRAMES = {
         ((0, rent_window_staging.opening_steps()), (2, rent_window_staging.stamp_steps()))),
     "ch2_t_s08_contract_revisit": Frame(RENT_WINDOW, (Cast("rin", 290, 1),), True,
         ((0, rent_window_staging.opening_steps(revisit=True)),)),
-    # S01：老 K 把乾毛巾推過櫃臺，說「頭髮先擦乾」，凜拿起來按一下頭髮再回話。
+    # S01：老K把乾毛巾推過櫃臺，說「頭髮先擦乾」，凜拿起來按一下頭髮再回話。
     "ch2_t_s01_settle": Frame(PAWNSHOP, _PAWNSHOP_CAST, True, ((0, tuple(towel_staging.push_steps())), (1, tuple(towel_staging.wipe_steps())))),
     "ch2_t_s01_settled": Frame(PAWNSHOP, _PAWNSHOP_CAST, cues=_TOWEL_RESTS),
     "ch2_t_s01_reaction": Frame(PAWNSHOP, _PAWNSHOP_CAST, cues=_TOWEL_RESTS),
@@ -1135,7 +1135,7 @@ DISPATCH = {
 def _quests(source: ProductionSource):
     q = source.quests
     q.append(Quest("ch2_settle", "main", "核對昨晚的委託報酬", "盤驗收過了，報酬還要對一下。", "淨額720信用點。", "ch2_brief_done", (
-        QuestStep("在櫃台和老 K 核對報酬。", "ch2_morning_settled", "old_k"),
+        QuestStep("在櫃台和老K核對報酬。", "ch2_morning_settled", "old_k"),
         QuestStep("上屋頂向鷺拿查核證。", "ch2_brief_done", "egret"))))
     q.append(Quest("ch2_reconcile", "main", "查清市集重複的利息", "代收帳少了付款附件，要找原始的證據。", "找到原帳的位置。", "ch2_market_reconciled", (
         QuestStep("出示查核證，進市集的公眾攤道。", "ch2_gate_checked", "patroller"),
