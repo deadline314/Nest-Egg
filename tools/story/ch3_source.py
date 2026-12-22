@@ -27,7 +27,7 @@ from ch1_closure import beats  # noqa: E402
 CHAPTER = {
     "id": "ch3_clearwater", "title": "第三章　晴岸", "subtitle": "夾層診所・玻璃邊緣",
     "end_title": "第三章　晴岸　完",
-    "teaser": "下一章：空殼。一週後的週日，到夾層病房外櫃檯找鷺。",
+    "teaser": "鷺要帶凜去見一個人。下禮拜天，她應該會在那裡。",
     "release_note": "進度已保存。",
 }
 
@@ -234,30 +234,30 @@ def _morning(source: ProductionSource):
     departed = flag("ch3_departure_done")
     heard = flag("ch3_breakfast_heard")
     source.add("ch3_t_c00_breakfast", "C00", steps=ch3_kitchen.breakfast((
-        ("old_k", "先吃完喔，昨晚那杯茶不能算一頓。"),
-        ("rin", "我今天去夾層診所，月報十七還沒查。"),
-        ("old_k", "帳在這裡也能算，別去上面。那邊的規矩跟市場不一樣。"),
-        ("rin", "副本裡沒有原表，我不能一直拿猜的對帳。"),
-        ("rin", "查完我想看晴岸，至少知道那筆錢要買什麼。"),
-        ("old_k", "別替我把房間訂下來喔，我還沒說要住。"),
-        ("rin", "我只是去看看窗戶。"))),
+        ("old_k", "吃完再走。昨天晚上那杯茶不算飯喔。"),
+        ("rin", "我去診所一趟，看個表。"),
+        ("old_k", "上面那邊……有什麼好看的。妳要表，叫鷺去拿嘛。"),
+        ("rin", "她禮拜天不上工。"),
+        ("rin", "看完順便去晴岸看房子。就看一下。"),
+        ("old_k", "妳別給我簽什麼東西喔。"),
+        ("rin", "看窗戶又不用簽名。"))),
         when=all_of(negate(departed), negate(heard)), mode="animated", completion=(set_flag("ch3_breakfast_heard"),),
         next_scene="ch3_t_c00_choice")
-    source.add("ch3_t_c00_choice", "C00", steps=ch3_kitchen.breakfast_seated((("old_k", "索引帶上了嗎？要出門就說一聲。"),)),
+    source.add("ch3_t_c00_choice", "C00", steps=ch3_kitchen.breakfast_seated((("old_k", "東西有沒有帶？要走講一聲喔。"),)),
                when=negate(departed), options=(
                    _opt("ask", "問老 K 去過上面沒有。", "ch3_t_c00_ask", "可以不問，主線照樣進行。"),
                    _opt("go", "確認出門去廣場貨梯。", "ch3_t_c00_go", "燈會先說貨梯的狀況。"),
                    _opt("later", "先在店裡看看。", None, "之後再找老 K 確認出門。")))
     source.add("ch3_t_c00_ask", "C00", steps=ch3_kitchen.breakfast_ask((
-        ("rin", "你去過上面？"),
-        ("old_k", "做生意的人都得跑幾個地方。妳把該看的紙看完，就回來吃飯。"))),
+        ("rin", "你去過上面嗎？"),
+        ("old_k", "做生意嘛，哪裡沒去過。……蛋吃掉，不要留在碗底。"))),
         when=negate(departed), mode="animated", next_scene="ch3_t_c00_choice")
     source.add("ch3_t_c00_go", "C00", steps=ch3_kitchen.breakfast_go((
-        ("lamp", "廣場的貨梯上得了夾層，可是入口那支水尺還亮紅燈。你到了我再對聯鎖圖。"),
-        ("rin", "我先去廣場貨梯，查完診所的報表。"),
-        ("rin", "然後再去看晴岸。"))),
+        ("lamp", "廣場那台貨梯可以上去。可是它現在亮紅燈，等妳到了我們再看。"),
+        ("rin", "又壞了？"),
+        ("rin", "今天一定要上去。"))),
         when=negate(departed), mode="animated", completion=(set_flag("ch3_departure_done"),))
-    source.add("ch3_t_c00_revisit", "C00", (("old_k", "索引夾好了就走，回來先吃，紙別放到鍋上喔。"),), when=departed)
+    source.add("ch3_t_c00_revisit", "C00", (("old_k", "要去就快去，早去早回喔。"),), when=departed)
 
 
 # ---------------------------------------------------------------------------
@@ -273,24 +273,24 @@ def _freight(source: ProductionSource):
     ladder = flag("ch3_outer_ladder_down")
     # 廣場與泵室為什麼泡水、誰在等貨梯（ST-61）：排完水、貨梯通電後內容會變。不寫旗標、不給物品。
     source.add("ch3_t_plaza_nurse", "C01", (
-        ("shift_nurse", "我是夾層診所的早班護理員。貨梯泡水停了，我上不去交班。"),
+        ("shift_nurse", "妳也要上去？別等了，泡水停了。我交班已經遲到四十分鐘。"),
         ("rin", "外梯呢？"),
-        ("shift_nurse", "外梯的鎖扣連著貨梯，水不退，鎖就不會開。"),
-        ("shift_nurse", "我的識別證也掉了，大概掉在泵室的上橋。沒有它，我進不了護理內門。")),
+        ("shift_nurse", "跟貨梯鎖在一起，水不退就打不開。"),
+        ("shift_nurse", "我剛剛還跑去泵室看，結果識別證掉在上面的橋。今天真的是……沒有那張我進不了門。")),
         when=negate(ready), completion=(set_flag("sq9_badge_asked"),))
-    source.add("ch3_t_plaza_nurse_revisit", "C01", (("shift_nurse", "泵室在右邊的上橋過去。聽說泵改成手動以後，就沒人去轉了。"),), when=negate(ready))
-    source.add("ch3_t_plaza_nurse_ready", "C01", (("shift_nurse", "貨梯通了，我得趕去交班。芷姐一個人顧了整晚。"),), when=ready)
+    source.add("ch3_t_plaza_nurse_revisit", "C01", (("shift_nurse", "泵室在右邊，走上面的橋。以前有人排班去轉的，現在都沒人了。"),), when=negate(ready))
+    source.add("ch3_t_plaza_nurse_ready", "C01", (("shift_nurse", "通了！是妳轉的？謝謝，芷姐一個人撐一整晚了。"),), when=ready)
     # 小委託（ST-65）：到泵室上橋找回護理員的識別證，還給她。找東西，不開槍；可以放著不做。
     badge_found, badge_back = flag("sq9_badge_found"), flag("sq9_badge_returned")
     source.add("ch3_t_sq9_badge", "C02", (
         ("label", "上橋的欄杆邊卡著一張識別證，照片上是廣場那位早班護理員。"),
-        ("rin", "我先收著，等一下還給她。")), when=negate(badge_found), completion=(set_flag("sq9_badge_found"),))
+        ("rin", "照片比本人兇。")), when=negate(badge_found), completion=(set_flag("sq9_badge_found"),))
     source.add("ch3_t_sq9_return", "C01", (
-        ("rin", "妳的識別證，卡在泵室上橋的欄杆邊。"),
-        ("shift_nurse", "就是這張！我還以為要補辦三天。"),
-        ("shift_nurse", "這點錢你收著。芷姐說過，幫忙的人不能讓他白跑。")),
+        ("rin", "妳的。卡在欄杆上。"),
+        ("shift_nurse", "啊！補辦要三天欸，我剛剛差點哭出來。"),
+        ("shift_nurse", "這個妳拿著。芷姐規定的，不能讓人白跑。")),
         when=all_of(badge_found, negate(badge_back)), completion=(set_flag("sq9_badge_returned"), transaction("ch3.sq9_badge")))
-    source.add("ch3_t_sq9_after", "C01", (("shift_nurse", "識別證掛好了。今天總算能準時進內門。"),), when=badge_back, mode="animated")
+    source.add("ch3_t_sq9_after", "C01", (("shift_nurse", "掛脖子上了，掉不了了。"),), when=badge_back, mode="animated")
     source.add("ch3_t_plaza_notice", "C01", (
         ("label", "廣場公告：集水槽夜間漲水，貨梯的安全聯鎖已啟動，暫停載運。"),
         ("label", "下面釘著一張手寫的紙：泵室改成手動以後，誰有空誰去轉一下排水輪。")), when=negate(ready))
@@ -309,31 +309,31 @@ def _freight(source: ProductionSource):
         ("label", "維修口貼著一張工作單：辦公內門上方的出風口太吵，請改成靜音。"),
         ("label", "下面有人用鉛筆補了一句：改好以後太安靜了，門縫裡的話聽得一清二楚。")))
     # 第一次撿到切割雷射時播一次（泵室上橋的維修推車；玩法線的武器取得資料指到這個場景）
-    source.add("ch3_laser_pickup", "C02", (("rin", "切管子用的雷射，對巡檢器也有用。"),), mode="bubbles")
-    source.add("ch3_b_c02_upper_route", "C02", (("rin", "從矮臺跳得上去，走上面乾的橋，巡檢器碰不到我。"),),
+    source.add("ch3_laser_pickup", "C02", (("rin", "切管子的。切別的應該也行。"),), mode="bubbles")
+    source.add("ch3_b_c02_upper_route", "C02", (("rin", "上面那條橋是乾的。跳得上去。"),),
                when=negate(low), mode="bubbles")
     source.add("ch3_t_c01_box", "C01", (
         ("panel", "集水槽水位過高，貨梯安全聯鎖未解除。沿右側上橋去排水泵室。"),
-        ("rin", "梯子沒壞，是下面還泡著水。"),
-        ("lamp", "先看水尺，水位降到紅線下面才能送電。")),
+        ("rin", "所以是底下泡水。"),
+        ("lamp", "對，旁邊有支水尺。退到紅線下面，它才肯動。")),
         when=negate(chart), mode="animated", completion=(set_flag("ch3_interlock_seen"),))
     source.add("ch3_t_c02_call_early", "C02", (("panel", "水位尚未到安全線，請先排水，再關閉浸水支路。"),),
                when=all_of(chart, negate(all_of(low, isolated, powered))))
     source.add("ch3_t_c02_call", "C02", (
-        ("rin", "水退了，支路也關了，我把車廂叫下來。"),
-        ("lamp", "車廂沿著導軌下來了。外梯的鎖扣也鬆開了，在控制箱右邊。")),
+        ("rin", "好了，下來。"),
+        ("lamp", "下來了下來了。欸，旁邊外梯的鎖也開了。")),
         when=all_of(low, isolated, powered, negate(ready)), mode="animated", completion=(set_flag("ch3_freight_ready"),))
     source.add("ch3_t_c02_box_revisit", "C02", (("panel", "貨梯已接通，可以搭乘到夾層。"),), when=ready)
-    source.add("ch3_t_c01_gauge", "C01", (("rin", "紅線在車廂底下。"), ("rin", "排水輪在對面，從上橋過去。"),), when=negate(low))
+    source.add("ch3_t_c01_gauge", "C01", (("rin", "還差一截。"), ("rin", "輪子在對面啊。"),), when=negate(low))
     source.add("ch3_t_c01_gauge_low", "C01", (("label", "水位已經退到低線，浮標停在綠色刻度上。"),), when=low)
     source.add("ch3_t_c02_ladder_locked", "C02", (("label", "外梯的鎖扣還連著貨梯聯鎖，車廂停穩後才放得下來。"),), when=negate(ready))
     source.add("ch3_t_c02_ladder", "C02", (
-        ("rin", "我把靠廣場這一頭的平臺梯放下來。"),
-        ("lamp", "外梯放好了，回程不用再繞泵室。")),
+        ("rin", "放這裡，下次就不用繞了。"),
+        ("lamp", "妳剛剛是不是笑了一下？")),
         when=all_of(ready, negate(ladder)), mode="animated", completion=(set_flag("ch3_outer_ladder_down"),))
     source.add("ch3_t_c02_ladder_revisit", "C02", (("label", "外梯兩端都接在平臺上，可以直接走到泵室上橋。"),), when=ladder)
 
-    source.add("ch3_t_c02_wheel", "C02", (("lamp", "先把水導進旁邊的蓄水槽，水尺到低線才放開車廂。"),),
+    source.add("ch3_t_c02_wheel", "C02", (("lamp", "把水引去旁邊那個蓄水槽，讓它退到低線就好。"),),
                when=negate(low), options=(
                    _opt("drain", "把輪轉向蓄水槽那一側。", "ch3_t_c02_drained", "水會改道流進蓄水槽。"),
                    _opt("back", "把輪轉向主槽那一側。", "ch3_t_c02_wheel_wrong", "主槽已經滿了。"),
@@ -344,7 +344,7 @@ def _freight(source: ProductionSource):
                mode="animated", next_scene="ch3_t_c02_wheel")
     source.add("ch3_t_c02_drained", "C02", steps=[dict(do="world_action", id="pump_wheel_drain"), *beats(
         ("label", "水流改道進了蓄水槽，主槽的浮標落到低線，下槽的照明亮了。"),
-        ("lamp", "水位到低線了。去下槽的乾地，把泡水的支路關掉。"))],
+        ("lamp", "到了到了。再來是下面，把泡過水的那條支路關掉。"))],
         mode="animated", completion=(set_flag("ch3_pump_low"),))
     source.add("ch3_t_c02_wheel_revisit", "C02", (("label", "排水輪鎖在蓄水槽那一側，主槽維持低水位。"),), when=low)
 
@@ -355,15 +355,15 @@ def _freight(source: ProductionSource):
                    _opt("main", "關掉標著主路的開關。", "ch3_t_c02_panel_wrong", "主路接的是貨梯。"),
                    _opt("leave", "先不動配電盤。", None, "之後可以再來。")))
     source.add("ch3_t_c02_panel_wrong", "C02", (
-        ("lamp", "支路是泡水那條，主路在上橋。你關的是主路，先把它推回去，再關支路。"),),
+        ("lamp", "啊，那條是貨梯的。推回去推回去，要關的是泡水那條。"),),
         mode="animated", next_scene="ch3_t_c02_panel")
-    source.add("ch3_t_c02_isolated", "C02", (("lamp", "你關的是支路，不是整座泵。現在可以接通主路了。"),),
+    source.add("ch3_t_c02_isolated", "C02", (("lamp", "對，就是它。現在把主路打開。"),),
                mode="animated", completion=(set_flag("ch3_wet_branch_isolated"),), next_scene="ch3_t_c02_power")
     source.add("ch3_t_c02_power", "C02", (("label", "支路已隔離。接通貨梯主路後，回控制箱就能叫車廂。"),),
                when=all_of(isolated, negate(powered)), options=(
                    _opt("power", "接通貨梯主路。", "ch3_t_c02_powered", "主路有電，車廂才叫得下來。"),
                    _opt("leave", "等一下再接。", None, "之後可以再來。")))
-    source.add("ch3_t_c02_powered", "C02", (("lamp", "主路有電了。回廣場的控制箱叫車廂。"),),
+    source.add("ch3_t_c02_powered", "C02", (("lamp", "有電了！回廣場，把貨梯叫下來。"),),
                mode="animated", completion=(set_flag("ch3_lift_powered"),))
     source.add("ch3_t_c02_panel_revisit", "C02", (("label", "浸水支路關著，貨梯主路通電中。"),), when=powered)
 
@@ -374,16 +374,16 @@ def _freight(source: ProductionSource):
 
 def _mezzanine(source: ProductionSource):
     source.add("ch3_c03_arrive", "C03", (
-        ("rin", "診所的招牌朝著走廊裡面，背對港區。"),
-        ("lamp", "對，從貨梯口往右走，先找診所的公開櫃檯。")),
+        ("rin", "招牌怎麼裝在裡面？"),
+        ("lamp", "因為從港區來的人，它沒打算招呼吧。櫃檯在右邊。")),
         mode="bubbles", completion=(set_flag("ch3_mezzanine_reached"),))
     cut = flag("yong_link_choice", "cut")
     source.add("ch3_t_c03_notice_cut", "C03", (
         ("label", "市場收款批號轉介回執：父女連結已撤銷，兩人完成安全離場，未讀取。"),
-        ("rin", "這筆不是診所月報，不能混成同一個人。")), when=cut, mode="animated")
+        ("rin", "……阿勇他們也在上面。")), when=cut, mode="animated")
     source.add("ch3_t_c03_notice_keep", "C03", (
         ("label", "市場收款批號轉介回執：連結維修暫停，兩人完成安全離場，既有讀取一次，未恢復。"),
-        ("rin", "這筆不是診所月報，不能混成同一個人。")), when=negate(cut), mode="animated")
+        ("rin", "……阿勇他們也在上面。")), when=negate(cut), mode="animated")
 
 
 # ---------------------------------------------------------------------------
@@ -398,75 +398,75 @@ def _clinic(source: ProductionSource):
     reconciled = flag("ch3_report_reconciled")
     # 第一次見芷姐是正式過場（ST-21）：診所公開櫃檯的舞台，凜在櫃檯前、芷姐在櫃檯後；接著的追問留在同一個畫面上。
     source.add("ch3_t_c04_counter", "C04", steps=[*_clinic_staged((
-        ("rin", "代收說費用照月報十七，我來看原始公開表。"),
-        ("zhi", "我是這班的護士芷姐。十七是月份批號，不是你的診斷號。"),
-        ("zhi", "市場那筆錯收結案了，你的查核權還在。能看的是去掉姓名的統計，病歷不行。"),
-        ("rin", "我只對同一批的數字。")), opening=True),
+        ("rin", "市集收錢都照你們的月報十七。我要看。"),
+        ("zhi", "小聲點，有人在睡。我姓芷，叫芷姐就好。查核證？"),
+        ("zhi", "能看的是統計，上面只有編號。病歷不行，跟我吵也不行。"),
+        ("rin", "我看數字就好。")), opening=True),
         *_clinic_review_handoff(),
-        *beats(("zhi", "報表在桌上，輪班表在工作廊，名冊在門邊閱覽櫃。三份都用編號，日期要一起對。"),
+        *beats(("zhi", "報表在桌上，輪班表在工作廊，名冊在門邊的櫃子。看完放回去。"),
                ("label", "核閱異議處理報酬180信用點，由診所公開查核帳支付，三份證據確認後結算。"))],
         when=all_of(negate(access), item("ch2_clinic_index")), mode="animated",
         completion=(set_flag("ch3_clinic_access"), grant("ch3_review_slip")), next_scene="ch3_t_c04_after")
-    source.add("ch3_t_c04_after", "C04", steps=_clinic_staged((("zhi", "有問題拿編號來問，我能解釋轉介欄。有人正在休息，裡面的門今天不開。"),)),
+    source.add("ch3_t_c04_after", "C04", steps=_clinic_staged((("zhi", "看不懂再問我。裡面那扇門今天不開，別去敲。"),)),
                options=(
                    _opt("disease", "問檔案標頭的「錨人耗損症」。", "ch3_t_c04_disease", "可以不問，不影響主線。"),
                    _opt("go", "先去看三份資料。", None, "三份可以照任意順序看。")))
     source.add("ch3_t_c04_disease", "C04", steps=_clinic_staged((
-        ("rin", "這是復原的人生病，還是付帳的人？"),
-        ("zhi", "這一冊追蹤的是錨人的記憶與生活能力，不是受錨者的新身體。"),
-        ("rin", "我先查這份總表。"))), mode="animated")
-    source.add("ch3_t_c04_no_index", "C04", (("zhi", "月報要用索引查。索引在北棟帳房的帳櫃裡，拿到再來找我。"),),
+        ("rin", "「錨人耗損症」？生病的是醒來的那個？"),
+        ("zhi", "是等他醒來的那個。先忘記鑰匙放哪，再來是家裡有誰。"),
+        ("rin", "……總表在哪？"))), mode="animated")
+    source.add("ch3_t_c04_no_index", "C04", (("zhi", "沒有索引我找不到。北棟帳房的帳櫃裡有，拿來再說。"),),
                when=all_of(negate(access), negate(item("ch2_clinic_index"))))
-    source.add("ch3_t_c04_revisit", "C04", (("zhi", "先看月份與編號，有一份缺了就從原櫃再印。"),), when=access)
-    source.add("ch3_t_c08_zhi_revisit", "C08", (("zhi", "你的異議拿到回執了，發布那張表的人還沒回。三張紙都留著，別只拿十一那一格去說。"),),
+    source.add("ch3_t_c04_revisit", "C04", (("zhi", "紙不見了就再印一張，別用猜的。"),), when=access)
+    source.add("ch3_t_c08_zhi_revisit", "C08", (("zhi", "上面還沒回。三張紙都收好，少一張他們就會說妳算錯。"),),
                when=reconciled)
 
     source.add("ch3_t_c05_locked", "C05", (("label", "閱覽的資料要先到芷姐的櫃檯取核閱號。"),), when=negate(access))
     source.add("ch3_t_c05_report", "C05", (
         ("label", "月報十七：觀察期一到三十日，同批錨人100名，編號R17-001到R17-100。"),
         ("label", "公開結論：達持續護理標準三名，公開耗損比例百分之三。"),
-        ("lamp", "先看頁尾，大字那一格之外還有註記。"),
+        ("lamp", "欸，看最下面。字好小。"),
         ("label", "頁尾註記：另有八個編號列為轉存，不計入護理人數。"),
         ("label", "轉存去向寫著帳房，追蹤狀態另見護理表，沒有治療完成的證明。"),
-        ("rin", "大字寫三，下面排掉八個編號。"),
-        ("rin", "它們排去哪裡了？"),
-        ("lamp", "先找同批的追蹤欄看看。")),
+        ("rin", "上面寫三個人，下面藏了八個。"),
+        ("rin", "那這八個去哪了？"),
+        ("lamp", "護理的人應該有另一張表。去問芷姐？")),
         when=all_of(access, negate(report)), options=(
             _opt("save", "儲存公開頁的副本。", "ch3_t_c05_saved", "副本可以在筆記裡重看。"),
             _opt("leave", "先放回桌上。", None, "之後可以再來。")))
-    source.add("ch3_t_c05_saved", "C05", (("rin", "公開頁存好了，三那一格先不算數。"),),
+    source.add("ch3_t_c05_saved", "C05", (("rin", "三個人。……誰信。"),),
                mode="animated", completion=(set_flag("ch3_public_report_taken"), grant("ch3_report_p17")))
     source.add("ch3_t_c05_revisit", "C05", (("label", "公開報表P17：同批100名，公開3名，8個編號列轉存。副本已存。"),), when=report)
 
     source.add("ch3_t_c06_board", "C06", (
         ("label", "護理表N17：月報十七同批，三十日白班與晚班的追蹤，統計單位是不同編號的人。"),
         ("label", "白班有11個編號：R17-001、004、009，加上轉存的那8個。"),
-        ("rin", "公開頁算了三個人，還有八個被轉存。"),
+        ("rin", "那八個都在這裡，每天有人餵飯。"),
         ("label", "晚班也是同樣11個編號。交班檢視共22次，11名在三十日仍需持續護理。"),
-        ("lamp", "用編號把重複的去掉，再看轉出去那八個是不是還算在這個月。")),
+        ("lamp", "白天晚上會重複喔。同一個編號算一個人就好。")),
         when=all_of(access, negate(roster)), options=(
             _opt("eleven", "照不同編號計：11名。", "ch3_t_c06_saved", "兩班重複的編號只算一次。"),
             _opt("twentytwo", "照兩班加總：22名。", "ch3_t_c06_wrong", "把每一次交班都算成一個人。"),
             _opt("leave", "先離開輪班表。", None, "之後可以再來。")))
     source.add("ch3_t_c06_wrong", "C06", (("label", "同一編號出現在兩班，請計不同編號。目前是11名，再選一次。"),),
                mode="animated", next_scene="ch3_t_c06_board")
-    source.add("ch3_t_c06_saved", "C06", (("rin", "兩班各十一筆，二十二次不是二十二個人。"),),
+    source.add("ch3_t_c06_saved", "C06", (("rin", "十一個。"),),
                mode="animated", completion=(set_flag("ch3_nursing_roster_taken"), grant("ch3_roster_n17")))
     source.add("ch3_t_c06_revisit", "C06", (("label", "輪班表N17：11個不同編號，兩班合計22次。副本已存。"),), when=roster)
 
     source.add("ch3_t_c07_register", "C07", (
         ("label", "名冊T17：母群是一日建檔的同批100名，換院不移出本月母群。"),
         ("label", "本站持續護理三名。轉介仍追蹤八名，月底仍達持續護理標準。"),
-        ("rin", "報表說不計，名冊卻寫還在追蹤。"),
+        ("rin", "桌上那張說這八個不算。你們這本還在記。"),
         ("label", "轉介完成只代表院區轉介，不是治癒，也不是中止記憶耗損。"),
-        ("zhi", "換病房的是人，月份沒有跟著換。我能證明這八個還在同批，但對外那頁不是我核發的。")),
+        ("zhi", "我早上才幫其中一個剪指甲。……外面那張不是我寫的。")),
         when=all_of(access, negate(register)), options=(
             _opt("save", "儲存名冊的副本。", "ch3_t_c07_saved", "副本可以在筆記裡重看。"),
             _opt("ask", "問轉存帳房是什麼。", "ch3_t_c07_ask", "可以不問，不影響主線。"),
             _opt("leave", "先離開閱覽櫃。", None, "之後可以再來。")))
-    source.add("ch3_t_c07_ask", "C07", (("zhi", "統計交給中央帳房留存，這個櫃檯沒有中央原帳。"),),
+    source.add("ch3_t_c07_ask", "C07", (("zhi", "就是把人換到別的病房，數字搬到別人的帳上。帳在中央，我也沒看過。"),),
                mode="animated", next_scene="ch3_t_c07_register")
-    source.add("ch3_t_c07_saved", "C07", (("rin", "八個人還在同一批，名冊我存下來了。"),),
+    source.add("ch3_t_c07_saved", "C07", (("rin", "這本我印走了。"),),
                mode="animated", completion=(set_flag("ch3_followup_register_taken"), grant("ch3_register_t17")))
     source.add("ch3_t_c07_revisit", "C07", (("label", "名冊T17：母群100名，轉介仍追蹤8名。副本已存。"),), when=register)
 
@@ -498,16 +498,16 @@ def _clinic(source: ProductionSource):
     source.add("ch3_t_c08_excluded_wrong", "C08", (("label", "名冊寫轉介完成只是換院區，月底仍達護理標準。再選一次。"),),
                mode="animated", next_scene="ch3_t_c08_excluded")
     source.add("ch3_t_c08_result", "C08", (
-        ("rin", "同一批一百個人，有十一個仍需要護理。"),
-        ("rin", "公開那頁只算三個，另外八個被寫成轉存。"),
-        ("zhi", "你對出的是這一批的比例，別當成每死一次就少十一。護理表也別拿去替你的帳簽名。"),
-        ("rin", "我沒有個人原帳，先把這八個補回去。"),
-        ("lamp", "月報這裡又排掉人。你現在有異議證據，還沒有中央原帳。"),
-        ("rin", "我要先問誰負責那張公開表。"),
+        ("rin", "一百個人裡面，十一個。"),
+        ("rin", "他們寫三個。"),
+        ("zhi", "這是一個月的。別拿去算妳死一次會怎樣，不是這樣算的。"),
+        ("rin", "我沒有在算我。"),
+        ("lamp", "……凜，這個可以申請異議。三張都有了。"),
+        ("rin", "要交給誰？"),
         ("label", "異議回執：三處核閱一致，公開3%與追蹤11%不一致，已要求原發布端回覆。"),
-        ("zhi", "這張只開側通道和邊緣電梯，去那邊的接待廊能投遞異議。"),
-        ("rin", "這又不是職員證。"),
-        ("zhi", "對，護理內門還是鎖的。晴岸的展示接待也在邊緣層，參觀不等於入住。")),
+        ("zhi", "這張拿著，可以走側門搭邊緣電梯，去上面的接待廊投。"),
+        ("rin", "裡面那扇也能開？"),
+        ("zhi", "不能。別試。……上面就是晴岸，妳鞋子擦一擦。")),
         mode="animated", completion=(set_flag("ch3_report_reconciled"), transaction("ch3.report_reconciled"),
                                      grant("ch3_petition_receipt"), grant("ch3_mezz_pass")))
     source.add("ch3_t_c08_revisit", "C08", (("label", "三處核對已提交，異議回執在筆記裡。下一步是門禁大廳。"),), when=reconciled)
@@ -517,28 +517,28 @@ def _clinic(source: ProductionSource):
     held = flag("sq7_ahan_recording_held")
     source.add("ch3_t_c09_drawer", "C09", (
         ("label", "第三個抽屜的帶盒標著：錄音者阿翰，寄存。家屬尋人錄音，可聽片頭，帶出要登記。"),
-        ("rin", "這卷有名字，卻沒有收件人。"),
-        ("zhi", "阿翰留下給家屬找回線索，片頭同意公開。你想聽就放這臺，不要當月報附件。")),
+        ("rin", "這個阿翰，沒有人來拿嗎？"),
+        ("zhi", "他說家裡的人會來。前面那段他說誰都可以聽。")),
         when=all_of(access, negate(heard)), options=(
             _opt("play", "播放片頭。", "ch3_t_c09_play", "聽完可以決定借不借。"),
             _opt("leave", "把抽屜關上。", None, "之後可以再來。")))
     source.add("ch3_t_c09_play", "C09", (
-        ("ahan", "我是阿翰，你哥哥。哪天妳想不起我，就先聽我把名字說完。"),
-        ("ahan", "妳以前會替我留一盞燈。我把這句錄下來，不要妳裝作記得，只想讓妳有一條路找我。"),
-        ("rin", "他連對方可能忘掉都預先錄好了。"),
-        ("zhi", "你聽見的是他給人的話，別替收件人答應。要帶走我開借出單，找到本人再還。")),
+        ("ahan", "是我阿翰，妳哥。想不起來也沒關係，妳坐著聽就好。"),
+        ("ahan", "妳小時候會等我下播，燈開著，人已經睡歪了。今天換我開著，妳慢慢來。"),
+        ("rin", "……她忘了？"),
+        ("zhi", "所以沒有人來。……妳在外面跑，要是遇到了，幫我拿給她。")),
         mode="animated", completion=(set_flag("sq7_ahan_clip_heard"),), next_scene="ch3_t_c09_lend")
-    source.add("ch3_t_c09_lend", "C09", (("zhi", "要借出，還是留在櫃裡？"),), options=(
+    source.add("ch3_t_c09_lend", "C09", (("zhi", "要帶走嗎？要簽借出單。"),), options=(
         _opt("lend", "登記借出這卷錄音。", "ch3_t_c09_borrowed", "找到收件人再歸還，不能賣也不能當。"),
         _opt("keep", "先留在第三個抽屜。", "ch3_t_c09_kept", "下次想借再找芷姐。")))
     source.add("ch3_t_c09_borrowed", "C09", (
-        ("rin", "借出單我簽。"),
-        ("zhi", "拿去找收件人可以，不能賣掉，也別把它交到公開報表裡。")),
+        ("rin", "簽哪裡？"),
+        ("zhi", "這裡。別拿去當喔，我知道妳家開什麼店。")),
         mode="animated", completion=(set_flag("sq7_ahan_recording_held"), grant("ch3_ahan_tape"), transaction("ch3.sq7_tape")))
     source.add("ch3_t_c09_kept", "C09", (
-        ("rin", "名字我看見了，先留在這裡。"),
-        ("zhi", "下次來還在第三個抽屜，想借再找我。")), mode="animated")
-    source.add("ch3_t_c09_lend_again", "C09", (("zhi", "阿翰那卷還在第三個抽屜，要借出嗎？"),),
+        ("rin", "我怕弄丟。"),
+        ("zhi", "那就先放著。第三個抽屜，沒人會動。")), mode="animated")
+    source.add("ch3_t_c09_lend_again", "C09", (("zhi", "阿翰那卷還在。改變主意了？"),),
                when=all_of(heard, negate(held)), options=(
                    _opt("lend", "登記借出這卷錄音。", "ch3_t_c09_borrowed", "找到收件人再歸還。"),
                    _opt("keep", "還是先留著。", None, "抽屜關上。")))
@@ -554,41 +554,41 @@ def _gate_hall(source: ProductionSource):
     disabled = flag("ch3_janus_disabled")
     aftercare = flag("ch3_janus_aftercare_done")
     source.add("ch3_t_c10_scan", "C10", (
-        ("janus", "請問您有預約嗎？證件放在臺上，我替您核對。"),
-        ("rin", "公開查核完成了，護士給了這張。"),
-        ("zhi", "這張有效，讓她過邊緣電梯。"),
-        ("janus", "對不起，我這裡還沒核對完，請您先不要走。"),
+        ("janus", "您好，請問您有預約嗎？"),
+        ("rin", "有。護士給我的。"),
+        ("zhi", "老賈，讓她過，我開的。"),
+        ("janus", "對不起，我這裡查不到您。不好意思，請您先不要走。對不起。"),
         ("label", "工作架的螢幕反覆顯示：昨日日程，查無Q17。機械夾閘合上了。"),
-        ("zhi", "他記不得新日程，工作架卻一直把拒絕通行當命令。別打人，把外面的門禁架停下。"),
-        ("zhi", "診所委託你把它停下來，停機回執一出來就付一百信用點。"),
-        ("lamp", "盾架擋正面，掃描臂蓄力時可以打斷。背上的通訊器在架子外側，停它就沒有增援。"),
-        ("rin", "我停機器，證件放這裡，你不用再問同一遍。"),
-        ("janus", "不好意思，請站回等待線。")),
+        ("zhi", "他記不住今天。那個架子一直叫他擋，他就一直擋。……別打他，把架子停掉。"),
+        ("zhi", "算診所委託妳的，一百。拜託。"),
+        ("lamp", "正面有盾，打不動。他手臂亮起來的時候打手臂。背後那個通訊器會叫人，也要關掉。"),
+        ("rin", "證件我放這裡。你不用找了。"),
+        ("janus", "不好意思，請您站回等待線後面。")),
         when=negate(intro), mode="animated", completion=(set_flag("ch3_janus_intro_seen"),))
     source.add("ch3_t_c10_hint", "C10", (
-        ("lamp", "打發橙光的部件就好。他撞空三次盾會裂，繞到背後關掉通訊器就不會叫人。"),),
+        ("lamp", "打亮橘燈的地方。讓他撞空三次，盾就會裂。通訊器在背後。"),),
         when=all_of(intro, negate(disabled)))
     source.add("ch3_t_c10_revisit", "C10", (("label", "門禁閘已經斷電，綠燈常亮，閘門開著。"),), when=disabled)
     # 戰鬥中的短句與首次敗北提示（戰鬥組在對應時機播放）。
-    source.add("ch3_c11_bark_sorry", "C11", (("janus", "不好意思，我重新核對。"),), mode="radio")
-    source.add("ch3_c11_bark_repeat", "C11", (("rin", "他會重複，先看蓄力。"),), mode="radio")
+    source.add("ch3_c11_bark_sorry", "C11", (("janus", "對不起，我再查一次。"),), mode="radio")
+    source.add("ch3_c11_bark_repeat", "C11", (("rin", "不要再道歉了。"),), mode="radio")
     source.add("ch3_c11_defeat_hint", "C11", (
-        ("lamp", "看他蓄力，再打斷橙色的掃描臂。"),
-        ("lamp", "盾擊撲空三次會裂盾，繞到背後停掉通訊器就沒有增援。"),), mode="radio")
+        ("lamp", "手臂亮橘燈就打手臂，別打他。"),
+        ("lamp", "讓他撞空三次，盾會裂。背後的通訊器關掉就不會叫人。"),), mode="radio")
 
     # 扶椅是凜自己的動作（WorldPropAction 的 support）：說完「你先坐」，手扶住守門人的肩膀，他坐回櫃檯旁的凳子時手跟著下來。
     source.add("ch3_t_c12_aftercare", "C12", steps=[*beats(
         ("janus", "謝謝光臨，歡迎您再來。"),
-        ("rin", "你先坐，門已經開了。")),
+        ("rin", "你坐一下。門開了。")),
         dict(do="world_action", id="janus_sit_support"), *beats(
-        ("zhi", "現在休息，我把牌子放到桌上。"),
+        ("zhi", "老賈，休息了。牌子我幫妳放桌上。"),
         ("janus", "請問您有預約嗎？"),
-        ("zhi", "這一筆我核過了，你不用再站起來。"),
-        ("zhi", "側路開了，邊緣電梯也是你的證能去的範圍。帶回市場的紙別弄丟。"))],
+        ("zhi", "有，她有預約。妳坐。"),
+        ("zhi", "去吧，電梯在那邊。……他以前記得每一個客人的名字。"))],
         when=all_of(disabled, negate(aftercare)), mode="animated",
         completion=(set_flag("ch3_janus_aftercare_done"), set_flag("ch3_care_passage_open"), set_flag("m3_available"),
                     transaction("ch3.gate_disabled"), grant("ch3_gate_receipt")))
-    source.add("ch3_t_c12_revisit", "C12", (("janus", "請先在等待線後面，我替您核對。"), ("zhi", "他今天不用再站起來了。")),
+    source.add("ch3_t_c12_revisit", "C12", (("janus", "您好，請問您有預約嗎？"), ("zhi", "有啦，有預約。喝口水。")),
                when=aftercare, mode="animated")
 
 
@@ -599,7 +599,7 @@ def _gate_hall(source: ProductionSource):
 def _memory(source: ProductionSource):
     source.add("ch3_t_m3_record", "M3", (
         ("label", "她談價的時候，指尖總在桌邊敲三下。我提醒過她，她說這樣才能把數字記穩。"),
-        ("rin", "這人一直記我的小動作，卻不寫自己是誰。")),
+        ("rin", "……我有敲桌子嗎？")),
         when=all_of(flag("m3_available"), negate(flag("m3_seen"))), mode="animated", completion=(set_flag("m3_seen"),))
     source.add("ch3_t_m3_revisit", "M3", (("label", "未署名的記錄夾回貨架，紙角有一道摺痕。"),), when=flag("m3_seen"))
 
@@ -610,19 +610,19 @@ def _memory(source: ProductionSource):
 
 def _glass_edge(source: ProductionSource):
     source.add("ch3_c13_arrive", "C13", (
-        ("rin", "這裡的光，照到地上是暖的。"),
-        ("lamp", "你在玻璃內側，外面住宅還沒開。")),
+        ("rin", "地板是熱的。"),
+        ("lamp", "妳站在太陽裡面欸。")),
         mode="bubbles", completion=(set_flag("ch3_sunlight_reached"),))
     paused = flag("ch3_sunlight_pause_seen")
     source.add("ch3_t_c13_pause", "C13", (
-        ("rin", "原來沒有雨的時候，影子會落得這麼清楚。"),
-        ("lamp", "先看夠，診所的紙又不會跑掉。")),
+        ("rin", "我有影子。"),
+        ("lamp", "多站一下啦。紙又不會跑掉。")),
         when=negate(paused), mode="animated", completion=(set_flag("ch3_sunlight_pause_seen"),))
-    source.add("ch3_t_c13_revisit", "C13", (("rin", "今天還有光，我先看這一頁。"),), when=paused)
+    source.add("ch3_t_c13_revisit", "C13", (("rin", "再五分鐘。"),), when=paused)
     source.add("ch3_t_c14_view", "C14", (
         ("label", "塔頂花園的遠景：白髮的年長女人撐著白傘，照看盆栽。旁邊的椅子被植栽擋住。"),
-        ("rin", "晴天還撐白傘，是怕光還是怕花被曬？"),
-        ("lamp", "從這裡看不清，我不替她答。接待桌在展示門裡面。")), mode="animated")
+        ("rin", "沒下雨，她撐傘幹嘛？"),
+        ("lamp", "怕曬黑？上面的人好奇怪。……接待桌在門裡面。")), mode="animated")
 
 
 # ---------------------------------------------------------------------------
@@ -631,21 +631,21 @@ def _glass_edge(source: ProductionSource):
 
 ROOMS = (
     ("morning", "A 晨窗", (
-        ("rin", "早上先照到椅背，老 K 起來時就能看見。"),
-        ("rin", "窗臺也放得下一個碗。"),
-        ("lin", "這間偏晨光，上午八到十點最亮，下午有遮陰。您先試坐，不用只看我那張圖。")),
+        ("rin", "他五點就起來了，坐這裡剛好。"),
+        ("rin", "窗臺還可以放碗。"),
+        ("lin", "八點到十點最亮。下午就陰了，睡午覺剛好。")),
      "A 晨窗量過了：早上最亮，下午有遮陰。"),
     ("quiet", "B 靜窗", (
-        ("rin", "窗不對主路，吃飯時大概不用一直聽車。"),
-        ("lin", "這間少直曬，靠反光也很亮。安靜有人喜歡，也有人睡不著。"),
-        ("rin", "他在店裡連滴水都聽得出。"),
-        ("rin", "先寫下來，他喜不喜歡還不知道。")),
+        ("rin", "好安靜。"),
+        ("lin", "太陽不會直接進來。喜歡的很喜歡，也有人說太靜了，睡不著。"),
+        ("rin", "他聽得出哪個水龍頭在滴。"),
+        ("rin", "太安靜，他會去找東西修。")),
      "B 靜窗量過了：這間少有直射的陽光，路上的聲音也比較低。"),
     ("late", "C 晚窗", (
-        ("rin", "下午才亮，他忙完貨架也能坐一下。"),
-        ("rin", "我把椅子靠裡，別讓光直接照眼睛。"),
-        ("lin", "這間下午兩到四點最亮，夏天更要用遮陽板。他還沒坐過這張椅子吧？"),
-        ("rin", "還沒有，我先留一個提案。")),
+        ("rin", "下午才有太陽。他下午都在睡覺。"),
+        ("rin", "椅子往裡面一點，才不會刺眼。"),
+        ("lin", "您父親……知道您今天來嗎？"),
+        ("rin", "他叫我不要簽名。")),
      "C 晚窗量過了：這間下午最亮，夏天要用遮陽板。"),
 )
 
@@ -707,23 +707,23 @@ def _showroom(source: ProductionSource):
     measured = {room: flag(f"room_{room}_measured") for room, _name, _lines, _note in ROOMS}
     any_measured = any_of(*measured.values())
     source.add("ch3_t_c15_welcome", "C15", (
-        ("lin", "不好意思，雨具可以先放在門旁，地上才不會滑。您沒帶傘，我替您拿張擦水布。"),
-        ("rin", "不用替我找傘，我來看晴岸的房。"),
-        ("lin", "我是晴岸的林小姐，負責這層樣品房。這裡是展示，不是入住，您可以先坐一下。"),
-        ("rin", "這張是診所的異議回執，不是購房申請。"),
-        ("rin", "這張我要先投到相鄰的天穹接待廊。")),
+        ("lin", "不好意思，您……頭髮濕了。我拿條毛巾給您，好嗎？"),
+        ("rin", "不用。我來看房子。"),
+        ("lin", "好的，敝姓林。三間樣品房都開著，您隨意看，椅子也可以坐。"),
+        ("rin", "真的可以坐？"),
+        ("rin", "啊，還有這張，要給隔壁天穹的。")),
         when=negate(started), options=(
             _opt("post", "把異議回執放進公文格投遞。", "ch3_t_c15_posted", "林小姐蓋收件章，看房不用先交訂金。"),
             _opt("later", "先不投遞。", None, "之後可以再來。")))
     source.add("ch3_t_c15_posted", "C15", steps=[*showroom_stamp_staging.steps(), *beats(
-        ("lin", "您的查核文件下午會轉給風控接待，跟看房是兩回事。看房也不用先交訂金。"),
-        ("rin", "三間都寫四十八萬，差的是窗？"),
-        ("lin", "三間都是四十八萬，差在朝向、日照時間和安不安靜。入住要本人看過，今天我不請您簽。")),
+        ("lin", "下午會送過去。跟看房沒有關係，也不用先付訂金，您放心。"),
+        ("rin", "三間都四十八萬？差在哪？"),
+        ("lin", "窗戶。早上有太陽的、下午有太陽的，還有一間很安靜。")),
         stage_pose("rin", "idle"), stage_wait(0.5), *beats(
-        ("lin", "您可以量窗臺、試坐，記下想帶誰再來。也可以今天先不選。"),
-        ("rin", "我替老 K 先算算，他老嫌店裡光太少。"))],
+        ("lin", "您是自己住嗎？"),
+        ("rin", "我爸。……他在店裡看單子都要湊到燈泡下面。"))],
         mode="animated", completion=(set_flag("ch3_clearwater_tour_started"), grant("ch3_tour_card")))
-    source.add("ch3_t_c15_hub", "C15", (("lin", "三間都看完了嗎？想記提案、問別的，或先離開都可以。"),),
+    source.add("ch3_t_c15_hub", "C15", (("lin", "看得怎麼樣？不急的。"),),
                when=all_of(started, negate(done)), options=(
                    _opt("propose", "把看過的一間記作房間提案。", "ch3_dispatch_proposal", "只記下提案，不簽約，也不扣款。", when=any_measured),
                    _opt("ask", "問林小姐每天在這裡的事。", "ch3_t_c17_ask", "想多知道再問，不影響主線。", when=negate(flag("ch3_lin_asked"))),
@@ -749,29 +749,29 @@ def _showroom(source: ProductionSource):
                when=negate(flag("sq3_room_proposal_done")),
                options=choices + (_opt("none", "三間我先記差別，今天不填房間。", "ch3_t_c16_none", "房間提案留空。"),))
     source.add("ch3_t_c16_proposed", "C16", (
-        ("rin", "這間先算一個提案。"),
-        ("lin", "我把提案寫在您的看房卡上，這不算預留名額。")),
+        ("rin", "這間。先寫這間。"),
+        ("lin", "我寫在您的卡上。不是預訂，您隨時可以改。")),
         mode="animated", completion=(set_flag("sq3_room_proposal_done"), transaction("ch3.sq3_room")))
     source.add("ch3_t_c16_repropose", "C16", (("label", "改提案只換看房卡上的房名，沒有新的獎勵。"),),
                when=flag("sq3_room_proposal_done"),
                options=tuple(_opt(o.id, o.text, "ch3_t_c16_reproposed", "只換卡上的房名。", when=o.when, intent=o.intent) for o in choices)
                + (_opt("keep", "不改了。", None, "提案維持原樣。"),))
-    source.add("ch3_t_c16_reproposed", "C16", (("lin", "好的，我只換看房卡上的房名，其他內容都不變。"),), mode="animated")
+    source.add("ch3_t_c16_reproposed", "C16", (("lin", "好的，換好了。大家都會改很多次。"),), mode="animated")
     source.add("ch3_t_c16_none", "C16", (
-        ("rin", "三間的差別我都看了。"),
-        ("lin", "可以，下次帶本人坐過再決定。")), mode="animated")
+        ("rin", "我選不出來。"),
+        ("lin", "那帶他來坐坐看吧。椅子我不會動。")), mode="animated")
 
     source.add("ch3_t_c17_ask", "C17", (
-        ("rin", "有人太安靜睡不著，妳每天都聽這些？"),
-        ("lin", "我每天開展示窗，椅子有沒有挪過，我都知道。有些人怕的是忽然什麼聲音都沒了。"),
-        ("rin", "我只想到漏水算壞，沒想到聲音也算。"),
-        ("lin", "您可以把這一句帶回去問，但不用現在替他回答。")),
+        ("rin", "妳住這裡嗎？"),
+        ("lin", "我？沒有、沒有。我住港區，搭第一班貨梯上來。……這些椅子，我一張都沒坐過。"),
+        ("rin", "現在又沒人。"),
+        ("lin", "不好意思，真的不行。……窗邊那張，很軟嗎？")),
         mode="animated", completion=(set_flag("ch3_lin_asked"),))
     source.add("ch3_t_c17_leave", "C17", (
-        ("lin", "不好意思，您的公文回執在候梯廊的取件格。從那邊回電梯，比再走展示房近。"),
-        ("rin", "好，我去取件格拿。")),
+        ("lin", "不好意思，您的回執送到候梯廊了，在取件格裡。從那邊搭電梯也比較近。"),
+        ("rin", "好。……椅子很軟。")),
         mode="animated", completion=(set_flag("ch3_clearwater_tour_done"),))
-    source.add("ch3_t_c17_revisit", "C17", (("lin", "回執在候梯廊的取件格。三扇窗都還在，想再量隨時可以。"),), when=done,
+    source.add("ch3_t_c17_revisit", "C17", (("lin", "回執在候梯廊。窗戶都還在，您想再看一下也可以。"),), when=done,
                options=(
                    _opt("propose", "調整房間提案。", "ch3_dispatch_proposal", "只記提案，不簽約。", when=any_measured),
                    _opt("leave", "先這樣。", None, "結束對話。")))
@@ -942,9 +942,9 @@ def _office(source: ProductionSource):
         dict(stage_move("old_k", OFFICE_CAST["old_k"][0], OFFICE_INSIDE, t=3.2), wait=False),
         *say_(("label", "側門開了一道縫，老 K 把來客卡收起來，走到葉的桌前。")),
         _pan("rin", t=1.6),
-        *say_(("rin", "他叫我別上來，自己卻在這裡。")),
+        *say_(("rin", "……老 K？")),
         stage_pose("rin", "listen"),
-        _hear("lamp", "我只知道你那張公文送到了，裡面的約不是我排的。")],
+        _hear("lamp", "欸？他不是在顧店嗎？")],
         when=negate(receipt), mode="animated",
         completion=(set_flag("ch3_petition_receipt_taken"), set_flag("ch3_k_at_office_seen"), grant("ch3_intake_receipt")),
         next_scene="ch3_t_c19_watch")
@@ -959,8 +959,8 @@ def _office(source: ProductionSource):
         stage_pose("ye", "idle", loop=""),
         stage_wait(0.5),
         *_shot("rin", "old_k", "ye", "rin", rin_pose="listen"),
-        *say_(("rin", "她先在手上補字，才繼續談。")),
-        _hear("lamp", "那是她的習慣，為什麼這樣，我也不知道。")],
+        *say_(("rin", "她在手上寫什麼？")),
+        _hear("lamp", "不知道。她每次開會前都會寫。")],
         when=all_of(receipt, negate(seen)), mode="animated", completion=(set_flag("ye_handwriting_seen"),),
         next_scene="ch3_t_c19_choice")
     source.add("ch3_t_c19_choice", "C19", steps=[
@@ -975,27 +975,27 @@ def _office(source: ProductionSource):
         return [stage_scene(OFFICE_HAND_STAGE, fade_in=0.25),
                 *say_(("label", "葉的手背上寫著一行字：「他叫阿翰。你愛他。」")),
                 *_shot("rin", "old_k", "ye", "rin", rin_pose="listen"),
-                *say_(("rin", "她把一個名字寫在身上，像怕它不見。"), ("rin", last_line))]
-    source.add("ch3_t_c19_read_tape", "C19", steps=read_name("抽屜那捲也寫阿翰，我還沒有問過她。"),
+                *say_(("rin", "「他叫阿翰。」……要寫在手上才記得？"), ("rin", last_line))]
+    source.add("ch3_t_c19_read_tape", "C19", steps=read_name("抽屜那卷錄音，也是阿翰。"),
                when=all_of(flag("sq7_ahan_clip_heard"), negate(name_seen)), mode="animated",
                completion=(set_flag("sq7_ye_name_seen"), transaction("ch3.sq7_name")), next_scene="ch3_t_c19_choice")
-    source.add("ch3_t_c19_read_new", "C19", steps=read_name("這個名字我收好了。"),
+    source.add("ch3_t_c19_read_new", "C19", steps=read_name("是誰啊。"),
                when=all_of(negate(flag("sq7_ahan_clip_heard")), negate(name_seen)), mode="animated",
                completion=(set_flag("sq7_ye_name_seen"), transaction("ch3.sq7_name")), next_scene="ch3_t_c19_choice")
 
     # C20 前半：條件與交付。室內兩句、凜的反應、室內兩句，最後一句推近再切回凜。
     source.add("ch3_t_c20_trade", "C20", steps=[
         *_shot("inside", "old_k", "ye", "rin", fade=0.25, rin_pose="listen"),
-        _hear("old_k", "妳收了她那份備份，我不是來賣第二次。你們排外勤前，先看清她會碰到什麼。"),
-        _hear("ye", "資料在天穹保管，交付人是你。這一點沒有改。"),
+        _hear("old_k", "備份我給妳了。我不是來賣第二次的。"),
+        _hear("ye", "資料由天穹保管，交付人是你。這一點沒有改。"),
         *_shot("rin", "old_k", "ye", "rin", rin_pose="listen"),
         stage_wait(0.9),
         *_shot("inside", "old_k", "ye", "rin", rin_pose="listen"),
-        _hear("old_k", "妳上次答應的條件，不是讓她一直去換命。我今天要妳把危險的派案停掉。"),
-        _hear("ye", "樣本要活著，研究才有意義。我可以撤掉清理區的排案，不能答應所有街上都安全。"),
+        _hear("old_k", "妳答應過我她會好好的。她這個月死幾次了，妳那邊有數字，妳唸給我聽。"),
+        _hear("ye", "……樣本要活著，研究才有意義。清理區的派案，我可以撤。街上的事，我保證不了。"),
         stage_cam(260, 250, 1.2, t=1.8, wait_for=False, feet=OFFICE_INSIDE),
         stage_wait(0.6),
-        _hear("old_k", "她不知道那份資料是我交的，妳別把這個拿到她面前。"),
+        _hear("old_k", "她不知道是我給的。妳別跟她講。"),
         *_shot("rin", "old_k", "ye", "rin"),
         stage_wait(1.1)],
         when=all_of(seen, negate(half)), mode="animated", completion=(set_flag("ch3_trade_half_heard"),),
@@ -1003,55 +1003,55 @@ def _office(source: ProductionSource):
     # 中段的選擇：情緒先給玩家表達（推門會被燈叫住，不懲罰）；退開後回等候臺從這裡接著聽。
     source.add("ch3_t_c20_middle", "C20", steps=[
         *_shot("rin", "old_k", "ye", "rin", fade=0.25),
-        *say_(("rin", "原來那份資料是他親手交出去的。"))],
+        *say_(("rin", "……是他給的。"))],
         when=all_of(half, negate(listened)), options=(
             _opt("stay", "忍住，聽他們說完。", "ch3_t_c20_rest", "躲在等候臺，他們不會發現你。"),
             _opt("door", "伸手推門。", "ch3_t_c20_hold", "想進去當面問，燈會先叫住你。"),
             _opt("leave", "先退開，晚點再回來聽。", None, "之後回等候臺，從這裡接著聽。")))
     source.add("ch3_t_c20_hold", "C20", steps=[
         *_shot("rin", "old_k", "ye", "rin", fade=0.25),
-        _hear("lamp", "現在推門，他們會換一套說法。你要聽的是他們以為沒人在時說的話。"),
+        _hear("lamp", "凜。凜，等一下。妳進去，他就不會講了。"),
         stage_pose("rin", "listen"),
-        *say_(("rin", "我知道，我先聽完再說。"))],
+        *say_(("rin", "……我知道。"))],
         when=all_of(half, negate(listened)), mode="animated", next_scene="ch3_t_c20_rest")
     # C20 後半：協議與月報異議。葉提到異議時推近，老 K 說要回去時凜退開一步，最後停在凜身上。
     source.add("ch3_t_c20_rest", "C20", steps=[
         *_shot("inside", "old_k", "ye", "rin", fade=0.25, rin_pose="listen"),
-        _hear("ye", "你把資料交來，換的條件也已經執行。這件事她沒有同意過。"),
-        _hear("old_k", "我知道她沒答應，我沒讓她看。"),
+        _hear("ye", "你要的條件，我們執行了。她沒有同意過，這也寫在紀錄裡。"),
+        _hear("old_k", "我知道啦。單子我自己簽的，沒給她看。"),
         *_shot("rin", "old_k", "ye", "rin", rin_pose="listen"),
         stage_wait(0.8),
         {"do": "branch", "requires_flag": "sq7_ye_name_seen",
          "steps": [stage_say("rin", "她手背上記著要記得的人，說到我卻只說樣本。")], "else_steps": []},
         *_shot("inside", "old_k", "ye", "rin", rin_pose="listen"),
-        _hear("ye", "那就先履行眼前的條件。你守原協議，我保留既有安排，別讓她碰這份協議。"),
-        _hear("old_k", "不要再把她送到會死的地方。"),
+        _hear("ye", "那就照原來的協議。你不提，紀錄上也不會有人提。"),
+        _hear("old_k", "不要再叫她去會死的地方。……我求妳。"),
         _pan("ye", t=1.6, wait_for=False),
         stage_wait(0.4),
-        _hear("ye", "我剛收到一份月報異議。有人把排除欄對出來了，你家那位也會對紙。"),
+        _hear("ye", "剛送來一份月報的異議，寫得很仔細。是她寫的？"),
         *_shot("rin", "old_k", "ye", "rin", rin_pose="listen"),
         stage_wait(0.7),
-        _hear("old_k", "這張妳回妳的，我回去跟她說。"),
+        _hear("old_k", "她寫字就那樣，一筆一筆的。……她來過？"),
         dict(stage_move("old_k", OFFICE_K_LEAVING, OFFICE_INSIDE, t=0.7), wait=False),
         stage_move("rin", OFFICE_RIN_ASIDE, OFFICE_FLOOR, t=0.8),
         stage_face("rin", 1),
         stage_pose("rin", "idle"),
-        _hear("ye", "回覆只能走收件人，不替你撤。"),
+        _hear("ye", "下午送來的。也許還在樓上看房子。"),
         stage_face("old_k", -1),
         dict(stage_move("old_k", -60, OFFICE_INSIDE, t=3.0), wait=False),
         stage_wait(1.4)],
         when=all_of(half, negate(listened)), mode="animated", completion=(set_flag("ch3_trade_listened"),), next_scene="ch3_t_c20_react")
     source.add("ch3_t_c20_react", "C20", steps=[
         *_shot("rin", "ye", "rin", fade=0.25, rin_pose="aside"),
-        *say_(("rin", "他拿我的備份談條件，回家卻只說吃飯。"),
-              ("lamp", "我只聽到交付跟條件，價碼和原因都沒講。那份協議我手上沒有。"),
-              ("rin", "我現在不問他，先把今天聽到的記下來。"))],
+        *say_(("rin", "他早上還叫我把蛋吃掉。"),
+              ("lamp", "……凜。他沒說是為什麼。"),
+              ("rin", "嗯。……筆給我。啊，我自己有。"))],
         when=all_of(listened, negate(traded)), options=(
             _opt("record", "把聽到的談話記進筆記。", "ch3_t_c20_recorded", "只記今天聽到的，不闖進辦公室。"),
             _opt("later", "先站一下再記。", None, "之後回等候臺確認記錄。")))
     source.add("ch3_t_c20_recorded", "C20", steps=[
         *_shot("rin", "ye", "rin", fade=0.25, rin_pose="aside"),
-        *say_(("rin", "我收起筆記，從候梯廊回去。")),
+        *say_(("rin", "走了。他要是先到家，會找我。")),
         stage_pose("rin", "idle"),
         stage_face("rin", 1),
         stage_move("rin", 760, OFFICE_FLOOR, t=1.8)],
@@ -1063,9 +1063,9 @@ def _office(source: ProductionSource):
         _opt("read", "看清葉留在手背上的那一行。", "ch3_dispatch_c19_read", "剛才沒看清的話，可以再看一次。", when=negate(name_seen)),
         _opt("leave", "從候梯迴廊回去。", None, "回當舖吃飯。")))
     source.add("ch3_t_c21_route", "C21", (
-        ("lamp", "貨梯跟外廊都通了，搭邊緣電梯從廣場回家。交通終端還沒開，我先接步行路標。"),
-        ("rin", "那張護理表能不能傳回去？"),
-        ("lamp", "你存的副本在筆記裡，原表還在診所。先回當舖吃飯吧。")),
+        ("lamp", "搭邊緣電梯下去就是廣場。……妳還好嗎？"),
+        ("rin", "那八個人的表，還在我這裡吧？"),
+        ("lamp", "在。……先回去吃飯吧，他應該煮好了。")),
         mode="animated", completion=(set_flag("ch3_l2_route_announced"),))
 
 
@@ -1077,70 +1077,70 @@ def _evening(source: ProductionSource):
     traded = flag("ch3_trade_overheard")
     supper = flag("ch3_home_supper_done")
     source.add("ch3_t_c22_door", "C22", steps=ch3_kitchen.supper_door((
-        ("old_k", "回來了喔，帶傘了嗎？"),
-        ("rin", "沒有，貨梯那邊淋了一點。"),
-        ("rin", "今天這張的字，怎麼抖得這麼厲害？"),
-        ("old_k", "紙受潮了，筆寫不太出來。先把飯端出來，別連鍋也算進帳。"),
-        ("old_k", "診所那張紙看到了？"),
-        ("rin", "公開那頁跟護理表對不上，我有異議回執。"),
-        ("old_k", "晴岸也看了？"),
-        ("rin", "看了樣品房，沒有簽約。"))),
+        ("old_k", "回來啦？帶傘了嗎？"),
+        ("rin", "沒帶。淋了一點。"),
+        ("rin", "……你今天寫的字好抖。"),
+        ("old_k", "紙受潮啦。快坐，今天有魚。"),
+        ("old_k", "上面……好玩嗎？"),
+        ("rin", "地板是熱的。"),
+        ("old_k", "喔。還有呢？"),
+        ("rin", "沒有了。我沒簽名。"))),
         when=all_of(traded, negate(supper), negate(flag("ch3_umbrella_asked_twice"))), mode="animated",
         next_scene="ch3_dispatch_c22_room")
     source.add("ch3_t_c22_room_set", "C22", steps=ch3_kitchen.supper_seated((
-        ("rin", "窗我先留提案，還沒當你答應。"),
-        ("old_k", "有空再說，飯先吃喔。"))),
+        ("rin", "我看了一間，有太陽。你要不要去坐坐看？"),
+        ("old_k", "有空再說啦。魚趁熱。"))),
         when=negate(flag("room_choice", "unset")), mode="animated", next_scene="ch3_t_c22_second")
     source.add("ch3_t_c22_room_unset", "C22", steps=ch3_kitchen.supper_seated((
-        ("rin", "幾扇窗不一樣，我先沒填房間。"),
-        ("old_k", "有空再說，飯先吃喔。"))),
+        ("rin", "三間我選不出來。你要不要自己去看？"),
+        ("old_k", "有空再說啦。魚趁熱。"))),
         when=flag("room_choice", "unset"), mode="animated", next_scene="ch3_t_c22_second")
     twice = flag("ch3_umbrella_asked_twice")
     source.add("ch3_t_c22_second", "C22", steps=ch3_kitchen.supper_second((
         ("old_k", "帶傘了嗎？"),
-        ("rin", "剛才我說沒有。"),
-        ("rin", "下次要不要帶，等出門再問。"),
-        ("old_k", "好，那就等出門的時候再問。飯還熱著，今天先吃吧。"))),
+        ("rin", "……沒帶。"),
+        ("rin", "你也吃。"),
+        ("old_k", "好好好。……頭髮去擦一擦喔。"))),
         when=negate(supper), mode="animated", completion=(set_flag("ch3_umbrella_asked_twice"),), next_scene="ch3_t_c22_note")
     source.add("ch3_t_c22_note", "C22", steps=ch3_kitchen.supper_note((("label", "交易的記錄還夾在筆記內頁。"),)),
                when=all_of(twice, negate(supper)), options=(
                    _opt("note", "把交易記錄先收進筆記內頁。", "ch3_t_c22_done", "不在飯桌上說辦公廊的事。"),
                    _opt("wait", "先吃飯，等一下再收。", None, "之後再找老 K。")))
-    source.add("ch3_t_c22_done", "C22", (("rin", "先吃飯，紙收好了。"),),
+    source.add("ch3_t_c22_done", "C22", (("rin", "……飯很好吃。"),),
                mode="animated", completion=(set_flag("ch3_home_supper_done"),))
-    source.add("ch3_t_c22_revisit", "C22", (("old_k", "碗洗過放左邊喔，索引別壓在水壺下面。"),), when=supper)
+    source.add("ch3_t_c22_revisit", "C22", (("old_k", "碗放著我洗。妳今天話好少喔。"),), when=supper)
 
     call = flag("ch3_egret_call_heard")
     agreed = flag("ch3_next_sunday_agreed")
     source.add("ch3_t_c23_quiet_day", "C23", (("label", "鷺說過今天不接案，傍晚才會聯絡。先回家吃飯。"),), when=negate(supper))
     source.add("ch3_t_c23_call", "C23", (
-        ("egret", "今天我不接案啦，就問一句，月報查到了沒？"),
-        ("rin", "同批一百人，實際要護理的有十一個，公開只算三個。"),
-        ("rin", "轉出去那八個被排掉了。"),
-        ("egret", "這張證明他們少算了人，卻看不出讀取記在哪。中央帳本不在公開櫃，我要真正那本。"),
-        ("rin", "轉存欄我不猜了，要原本那張。")),
+        ("egret", "小鬼，我今天放假喔。就問一句，查到了沒？"),
+        ("rin", "一百個人裡面有十一個要人照顧。他們寫三個。"),
+        ("rin", "剩下八個，說是「轉存」。"),
+        ("egret", "……轉存。講得跟存錢一樣。那八個人的帳在別的地方，我們要去找那一本。"),
+        ("rin", "在哪？")),
         when=all_of(supper, negate(call)), options=(
             _opt("tell", "告訴鷺老 K 交過備份。", "ch3_t_c23_tell", "說出今天在辦公廊聽到的。"),
             _opt("report", "先只說報表。", "ch3_t_c23_report", "辦公廊的事先留在筆記裡。"),
             _opt("later", "等一下再回鷺。", None, "之後可以再接通訊。")))
     source.add("ch3_t_c23_tell", "C23", (
-        ("rin", "我聽到老 K 承認，以前把我的備份交給了葉。"),
-        ("rin", "他們有條件，價錢我沒聽到。"),
-        ("egret", "他承認了交易，原因還沒說清。先拿原帳再問。")),
+        ("rin", "鷺姐，老 K 今天也在上面。他把我的備份給了天穹的人。"),
+        ("rin", "他說別讓我知道。"),
+        ("egret", "……妳先別罵他，也別信他。等我回來，我們一起去問他。")),
         mode="animated", completion=(set_flag("ch3_told_egret_trade"), set_flag("ch3_egret_call_heard")), next_scene="ch3_t_c23_invite")
-    source.add("ch3_t_c23_report", "C23", (("egret", "小鬼，今晚講得夠細了，還沒說的就先留在你本子裡。"),),
+    source.add("ch3_t_c23_report", "C23", (("egret", "妳聲音怪怪的。……好，不想講就不要講。"),),
                mode="animated", completion=(set_flag("ch3_egret_call_heard"),), next_scene="ch3_t_c23_invite")
     source.add("ch3_t_c23_invite", "C23", (
-        ("egret", "下個週日到夾層病房外櫃檯找我。我先走我熟的轉介路，你帶三張副本與異議回執。"),
-        ("rin", "你不是週日不接案？"),
-        ("egret", "我那天本來就去見一個人，見完再一起查。")),
+        ("egret", "下禮拜天，到夾層病房外面的櫃檯找我。那三張紙帶著。"),
+        ("rin", "妳禮拜天不是有事？"),
+        ("egret", "她就在那裡。……帶妳去給她看看。")),
         when=all_of(call, negate(agreed)), options=(
             _opt("agree", "下週日先去病房外櫃檯核對轉介。", "ch3_t_c23_agreed", "確認後本章結束。"),
             _opt("later", "先收好，回頭確認。", None, "之後可以再接通訊確認。")))
     source.add("ch3_t_c23_agreed", "C23", (
-        ("rin", "副本我會帶著。"),
-        ("egret", "來之前吃飯，別把查帳當晚餐。"),
-        ("lamp", "日期我記成下個週日，病房先只標外櫃檯，裡面能不能進到時候再看。")),
+        ("rin", "要穿什麼？"),
+        ("egret", "穿乾的。"),
+        ("lamp", "下禮拜天，病房外面的櫃檯。我記起來了。")),
         mode="animated", completion=(set_flag("ch3_next_sunday_agreed"), set_flag("ch3_shore_closed")))
     source.add("ch3_t_c23_revisit", "C23", (("label", "通訊器的日期記在下一個週日：夾層病房外櫃檯。"),), when=agreed)
 
