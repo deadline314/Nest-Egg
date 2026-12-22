@@ -505,7 +505,7 @@
   "note": "戰鬥中，抬頭看見"
  },
  "ch1_rifle_pickup_01": {
-  "text": "裡面還有子彈，借一下。",
+  "text": "裡面還有子彈，借我用一下。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -559,7 +559,7 @@
   "note": "看懂了，語氣平淡"
  },
  "ch1_g10_pit_02": {
-  "text": "嗯。水要漲滿，門才會開。……就是，要死一次。",
+  "text": "嗯。水漲滿之後門才會打開。……就是，妳要先死一次。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1297,7 +1297,7 @@
   "note": "不勉強"
  },
  "ch1_b_stall_01": {
-  "text": "還熱的，要坐嗎？",
+  "text": "現在還是熱的，要坐嗎？",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1549,7 +1549,7 @@
   "note": "故意講得很可惜"
  },
  "ch1_t_supper_leave_revisit_paid200_01": {
-  "text": "還不回去？人家要等到睡著了。",
+  "text": "還不回去？人家都要等到睡著了。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "normal",
@@ -2035,7 +2035,7 @@
   "note": "不想多講"
  },
  "ch1_t_egret_sunday_01": {
-  "text": "妳接了別的工作？",
+  "text": "妳有接了別的工作？",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2044,7 +2044,7 @@
   "note": "試探"
  },
  "ch1_t_egret_sunday_02": {
-  "text": "去看一個人。禮拜天我也不接活，先跟妳講。",
+  "text": "我要去看一個人。禮拜天我也不接工作，先跟妳講。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "soft",
@@ -2854,7 +2854,7 @@
   "note": "把單子抽走"
  },
  "ch1_p06_call_01": {
-  "text": "小鬼，我在妳家屋頂。有個工作給妳，吃飽再上來。",
+  "text": "小鬼，我在妳家屋頂。有個工作給妳做，吃飽之後再上來。",
   "emotion": "tease",
   "intensity": 2,
   "volume": "normal",

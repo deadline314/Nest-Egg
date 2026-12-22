@@ -313,7 +313,7 @@ def _rooftop(source: ProductionSource):
         ("rin", "妳每次不想講就叫我喝茶。")),
         when=sunday_asked_ch1, completion=(set_flag("sq2_sunday_heard"), transaction("ch2.sq2_sunday")), mode="animated", next_scene="ch2_t_egret_hub")
     source.add("ch2_t_s04_new", "S04", (
-        ("rin", "妳每個禮拜天都不接活，在幹嘛？"),
+        ("rin", "妳每個禮拜天都不接工作，都在幹嘛？"),
         ("egret", "一個脾氣很好的人。"),
         ("rin", "妳欠人家錢？"),
         ("egret", "欠可多了。以前我摔東西，她就去倒水給我。現在換我去坐著，讓她嫌我吵。"),

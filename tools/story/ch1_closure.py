@@ -482,7 +482,7 @@ def _evening(source):
 
 def _supper_choice(source):
     undecided = all_of(flag("ch1_lounge_evening_done"), negate(flag("ch1_supper_done")), flag("ch1_supper_choice", "unset"))
-    source.add("ch1_b_stall", "F06", (("ali", "還熱的，要坐嗎？"),), binding="ali_stall", mode="bubbles", when=undecided)
+    source.add("ch1_b_stall", "F06", (("ali", "現在還是熱的，要坐嗎？"),), binding="ali_stall", mode="bubbles", when=undecided)
     for ordered in (True, False):
         suffix = "ordered" if ordered else "none"
         account_line = ("妳留下來，那兩百也算我的。我一個人吃麵很無聊。" if ordered
@@ -547,7 +547,7 @@ def _leave(source):
     source.add("ch1_t_supper_return", "F06", (("rin", "等一下，我想想。"),
         ("ali", "慢慢想，麵糊了而已。")), binding="ali_stall", when=flag("ch1_supper_can_rechoose"),
         completion=(set_flag("ch1_supper_choice", "unset"),), staging="明確返回後恢復操作；不可逆結果發生後本場不可用。")
-    for state, line in (("paid200", "還不回去？人家要等到睡著了。"),
+    for state, line in (("paid200", "還不回去？人家都要等到睡著了。"),
                         ("owed200", "收好了。走啦，很晚了。"),
                         ("none", "還在啊？早點回去。")):
         source.add(f"ch1_t_supper_leave_revisit_{state}", "F07", (("ali", line),), binding="ali_stall",
@@ -680,8 +680,8 @@ def _optional(source):
         options=(Option("ask", "問今晚與週日的事", "ch1_t_egret_sunday", "不影響今晚的差事。", intent=(set_flag("ch1_sunday_accepted"),)),
                  Option("return", "先去做差事", None, "之後還可以再問。")))
     source.add("ch1_t_egret_sunday", "O01", (
-        ("rin", "妳接了別的工作？"),
-        ("egret", "去看一個人。禮拜天我也不接活，先跟妳講。"),
+        ("rin", "妳有接了別的工作？"),
+        ("egret", "我要去看一個人。禮拜天我也不接工作，先跟妳講。"),
         ("rin", "每個禮拜天？"),
         ("egret", "每個。人家肯讓我坐旁邊，總不能坐到一半接妳電話吧。"),
         ("rin", "誰啊？"),

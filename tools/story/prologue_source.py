@@ -112,7 +112,7 @@ def build():
         ("note", "電話亭的確認紀錄用來查找最近的備份與接應位置；地圖上的標記不代表已經辦妥登記。"))}
     # P06：收尾與鷺的聯絡，交到第一章的第一個目標。
     s["ch1_p06_call"] = {"mode": "dialogue", "completion_policy": "main_terminal_results_v1", "results": done("ch1_prologue_done", "ch1_prologue_exit"), "lines": lines(
-        ("egret", "小鬼，我在妳家屋頂。有個工作給妳，吃飽再上來。"),
+        ("egret", "小鬼，我在妳家屋頂。有個工作給妳做，吃飽之後再上來。"),
         ("rin", "妳就不能走一次正門？"),
         # 收尾兩句併成一句（ST-16 鎖定壓縮）：走側門由門上的提示與任務目標接手。
         ("old_k", "叫她也下來吃啦，飯煮太多了喔。"))}

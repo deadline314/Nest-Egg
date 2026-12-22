@@ -1780,9 +1780,9 @@
    "lines": [
     {
      "speaker": "rin",
-     "text": "裡面還有子彈，借一下。",
-     "ja": "まだ弾が入ってる。借りるぞ。",
-     "en": "Still loaded. I'll borrow this."
+     "text": "裡面還有子彈，借我用一下。",
+     "ja": "まだ弾が入ってる。ちょっと借りるぞ。",
+     "en": "Still loaded. Let me borrow this."
     }
    ]
   },
@@ -1833,9 +1833,9 @@
     },
     {
      "speaker": "lamp",
-     "text": "嗯。水要漲滿，門才會開。……就是，要死一次。",
-     "ja": "うん。扉を開けるには水を満たさなきゃ。……つまり、一回死ぬってこと。",
-     "en": "Yeah. The gate only opens when the pit's full. So... you'd have to die once."
+     "text": "嗯。水漲滿之後門才會打開。……就是，妳要先死一次。",
+     "ja": "うん。水がいっぱいになったら扉が開くよ。……つまり、先に一回死なないとだめ。",
+     "en": "Yeah. Once the pit's full, the gate opens. So... you have to die first."
     }
    ],
    "freeze": true
@@ -4230,7 +4230,7 @@
    "lines": [
     {
      "speaker": "ali",
-     "text": "還熱的，要坐嗎？",
+     "text": "現在還是熱的，要坐嗎？",
      "ja": "まだ熱いよ。座る？",
      "en": "Still hot. You sitting?"
     }
@@ -5448,7 +5448,7 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "還不回去？人家要等到睡著了。",
+     "text": "還不回去？人家都要等到睡著了。",
      "ja": "まだ帰らないの？　待ってる人が寝ちゃうよ。",
      "en": "Still here? Whoever's waiting up is going to fall asleep."
     }
@@ -7905,14 +7905,14 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "妳接了別的工作？",
-     "ja": "別の仕事？",
-     "en": "You got another job?"
+     "text": "妳有接了別的工作？",
+     "ja": "別の仕事、受けたの？",
+     "en": "You took another job?"
     },
     {
      "do": "say",
      "speaker": "egret",
-     "text": "去看一個人。禮拜天我也不接活，先跟妳講。",
+     "text": "我要去看一個人。禮拜天我也不接工作，先跟妳講。",
      "ja": "人に会いに行く。日曜も仕事は受けないから、言っとくよ。",
      "en": "Going to see somebody. And I don't work Sundays, so you know."
     },
@@ -10026,9 +10026,9 @@
    "lines": [
     {
      "speaker": "egret",
-     "text": "小鬼，我在妳家屋頂。有個工作給妳，吃飽再上來。",
-     "ja": "お嬢、あんたんちの屋上にいるよ。仕事があるから、食ったら上がっといで。",
-     "en": "Kid, I'm on your roof. Got a job. Eat first, then come up."
+     "text": "小鬼，我在妳家屋頂。有個工作給妳做，吃飽之後再上來。",
+     "ja": "お嬢、あんたんちの屋上にいるよ。あんたに仕事がある。食い終わったら上がっといで。",
+     "en": "Kid, I'm on your roof. I've got a job for you. Finish eating, then come up."
     },
     {
      "speaker": "rin",

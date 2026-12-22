@@ -979,9 +979,9 @@
   "ja": "上にもいる。",
   "en": "Up there too."
  },
- "裡面還有子彈，借一下。": {
-  "ja": "まだ弾が入ってる。借りるぞ。",
-  "en": "Still loaded. I'll borrow this."
+ "裡面還有子彈，借我用一下。": {
+  "ja": "まだ弾が入ってる。ちょっと借りるぞ。",
+  "en": "Still loaded. Let me borrow this."
  },
  "看門狗在大廳最裡面，好像在睡。": {
   "ja": "番犬はホールの一番奥。寝てるっぽい。",
@@ -1003,9 +1003,9 @@
   "ja": "踏み板は穴の底か。踏んだら頭まで水が来る。",
   "en": "The plate's at the bottom. If I stand on it, the water goes over my head."
  },
- "嗯。水要漲滿，門才會開。……就是，要死一次。": {
-  "ja": "うん。扉を開けるには水を満たさなきゃ。……つまり、一回死ぬってこと。",
-  "en": "Yeah. The gate only opens when the pit's full. So... you'd have to die once."
+ "嗯。水漲滿之後門才會打開。……就是，妳要先死一次。": {
+  "ja": "うん。水がいっぱいになったら扉が開くよ。……つまり、先に一回死なないとだめ。",
+  "en": "Yeah. Once the pit's full, the gate opens. So... you have to die first."
  },
  "我死了，門會關回去嗎？": {
   "ja": "私が死んだら、扉は閉まる？",
@@ -1279,7 +1279,7 @@
   "ja": "鍋は洗ったよ。屋台はすぐ外。",
   "en": "Pot's washed. The noodle stall's right outside."
  },
- "還熱的，要坐嗎？": {
+ "現在還是熱的，要坐嗎？": {
   "ja": "まだ熱いよ。座る？",
   "en": "Still hot. You sitting?"
  },
@@ -1387,7 +1387,7 @@
   "ja": "ゆっくりどうぞ。麺がのびるだけだから。",
   "en": "Take your time. The noodles just get soggy."
  },
- "還不回去？人家要等到睡著了。": {
+ "還不回去？人家都要等到睡著了。": {
   "ja": "まだ帰らないの？　待ってる人が寝ちゃうよ。",
   "en": "Still here? Whoever's waiting up is going to fall asleep."
  },
@@ -1719,9 +1719,9 @@
   "ja": "よし、紙はしまえ。飯が冷めるぞ。",
   "en": "All right, put that away. Food's getting cold."
  },
- "小鬼，我在妳家屋頂。有個工作給妳，吃飽再上來。": {
-  "ja": "お嬢、あんたんちの屋上にいるよ。仕事があるから、食ったら上がっといで。",
-  "en": "Kid, I'm on your roof. Got a job. Eat first, then come up."
+ "小鬼，我在妳家屋頂。有個工作給妳做，吃飽之後再上來。": {
+  "ja": "お嬢、あんたんちの屋上にいるよ。あんたに仕事がある。食い終わったら上がっといで。",
+  "en": "Kid, I'm on your roof. I've got a job for you. Finish eating, then come up."
  },
  "妳就不能走一次正門？": {
   "ja": "一回くらい玄関から入れないの？",
@@ -1751,11 +1751,11 @@
   "ja": "今夜は用があってね、付き合えない。一人で平気だろ？",
   "en": "I've got something tonight. Can't come along. You'll manage?"
  },
- "妳接了別的工作？": {
-  "ja": "別の仕事？",
-  "en": "You got another job?"
+ "妳有接了別的工作？": {
+  "ja": "別の仕事、受けたの？",
+  "en": "You took another job?"
  },
- "去看一個人。禮拜天我也不接活，先跟妳講。": {
+ "我要去看一個人。禮拜天我也不接工作，先跟妳講。": {
   "ja": "人に会いに行く。日曜も仕事は受けないから、言っとくよ。",
   "en": "Going to see somebody. And I don't work Sundays, so you know."
  },

@@ -561,7 +561,7 @@ def build():
     lines_scene('ch1_k_vault', 'bubbles', [('rin', "保險箱前面站了人。")], bark=True)
     lines_scene('ch1_k_walkway', 'bubbles', [('rin', "上面也有。")], bark=True)
     # 第一次撿到武器時播一次（玩法線的武器取得資料指到這些場景，NE-433）
-    lines_scene('ch1_rifle_pickup', 'bubbles', [('rin', "裡面還有子彈，借一下。")], bark=True)
+    lines_scene('ch1_rifle_pickup', 'bubbles', [('rin', "裡面還有子彈，借我用一下。")], bark=True)
 
     # 倉庫：看門狗、水位謎、保險箱（都是廣播或氣泡）
     lines_scene('ch1_g07_dog', 'radio', [
@@ -574,7 +574,7 @@ def build():
     ])
     lines_scene('ch1_g10_pit', 'radio', [
         ('rin', "踏板在坑底。踩住它，水會淹過我的頭。"),
-        ('lamp', "嗯。水要漲滿，門才會開。……就是，要死一次。"),
+        ('lamp', "嗯。水漲滿之後門才會打開。……就是，妳要先死一次。"),
     ])
     lines_scene('ch1_g10_pit2', 'radio', [
         ('rin', "我死了，門會關回去嗎？"),

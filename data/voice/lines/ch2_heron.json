@@ -109,7 +109,7 @@
    ["ch2_t_s04_asked_07","妳每次不想講就叫我喝茶。","言いたくないと、いつもそれだ。","You always say that when you don't want to talk.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s04_new": [
-   ["ch2_t_s04_new_01","妳每個禮拜天都不接活，在幹嘛？","毎週日曜、仕事も受けないで何してんの？","You never work Sundays. What do you do?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch2_t_s04_new_01","妳每個禮拜天都不接工作，都在幹嘛？","毎週日曜、仕事も受けないで何してんの？","You never work Sundays. What do you do?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_s04_new_02","一個脾氣很好的人。","気のいい人だよ。","Somebody with a sweet temper.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s04_new_03","妳欠人家錢？","金でも借りてんの？","You owe them money?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_s04_new_04","欠可多了。以前我摔東西，她就去倒水給我。現在換我去坐著，讓她嫌我吵。","借りだらけさ。昔はあたしが物を投げると、水を汲んできてくれた。今はあたしが行って座って、うるさいって言われてる。","I owe her plenty. I used to throw things, and she'd go get me a glass of water. Now I go sit there, and she tells me I'm noisy.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
@@ -159,6 +159,15 @@
   ],
   "ch2_b_caller_seen": [
    ["ch2_b_caller_seen_01","拿話筒的那個，看到誰就報給帳房。","受話器を持ってるあいつ、見た人間を片っ端から帳場に知らせてる。","The one with the handset reports everyone he sees to the ledger office.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_call_1": [
+   ["ch2_b_call_1_01","喂，帳房嗎？市場口有個白頭髮的。","もしもし、帳場か？市場の入口に白い髪のがいる。","Hello, ledger office? There's a white-haired one at the market gate.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_call_2": [
+   ["ch2_b_call_2_01","對，又看到了。往你們那邊走。","ああ、また見かけた。そっちへ向かってる。","Yeah, seen again. Heading your way.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
+  "ch2_b_call_cut": [
+   ["ch2_b_call_cut_01","喂？喂，聽得到嗎？","もしもし？おい、聞こえるか？","Hello? Hey, can you hear me?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch2_b_named_1": [
    ["ch2_b_named_1_01","他把我的樣子報給帳房了。","私の見た目を帳場に知らせたな。","He just gave the ledger office my description.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
