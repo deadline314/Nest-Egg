@@ -108,10 +108,8 @@ PROMPTS = {
 LOCKS = {
     '先核對錨椅旁的登記記錄。': ("Check the registration record beside the chair first.", "先に椅子のそばの登録記録を照合する。"),
     '先回答牆邊的聲音鎖。': ("Answer the voice lock by the wall first.", "先に壁の声紋錠に答える。"),
-    '先到當舖的盤點板核對舊收據和存款總帳。': (
-        "Compare the old receipt and deposit ledger at the pawnshop board first.",
-        "先に質屋の棚卸し板で古い領収書と積立帳を照合する。"),
-    "帶回來的原帳還沒跟老K談完。": ("You haven't finished talking with Old K about the ledger you brought back.", "持ち帰った原簿のことを、まだ老Kと話し終えていない。"),
+    "還不能走，店裡還有地方沒照到。": ("Not yet. There are corners of the shop the lamp hasn't reached.", "まだ行けない。店の中に、明かりの届いていない所がある。"),
+    "帶回來的原帳還沒跟老K 談完。": ("You haven't finished talking with Old K about the ledger you brought back.", "持ち帰った原簿のことを、まだ老Kと話し終えていない。"),
     "先在辦公桌核對原帳。": ("Check the original ledger at the desk first.", "先に机の原簿を確認する。"),
     "先在舊廠辦公室核對原帳。": ("Check the original ledger in the factory office first.", "先に旧工場の事務室で原簿を確認する。"),
     "先上屋頂聽燈的通訊。": ("Listen to Wick on the roof first.", "先に屋上で灯の通信を聞く。"),

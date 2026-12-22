@@ -403,6 +403,7 @@ func _build_entry() -> void:
 		menu_requested.emit.call_deferred()
 		return
 	_spawn_traversal_trial()
+	_spawn_lamp_search()
 	await _entry_checkpoint()
 
 	_tokens = AttackTokens.new(data.attack_caps)
@@ -1549,6 +1550,17 @@ func _create_enemy(enemy_data: EnemyData) -> Enemy:
 		return null
 	enemy.configure(enemy_data)
 	return enemy
+
+
+func _spawn_lamp_search() -> void:
+	if data.lamp_search.is_empty():
+		return
+	var search := LampSearch.new()
+	search.name = "LampSearch"
+	if not search.configure(data.lamp_search, player, data.chapter == LampSearch.CHAPTER):
+		search.free()
+		return
+	add_child(search)
 
 
 func _spawn_traversal_trial() -> void:

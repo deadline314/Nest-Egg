@@ -5094,8 +5094,8 @@
 		},
 		"res://data/levels/ch5_pawnshop.tres": {
 			"layout": "res://data/levels/ch5_pawnshop_map.json",
-			"level_sha256": "6cb2742263ec59a86315d7a1c12e88b5a9d71ea012f31952daa5380911326d52",
-			"layout_sha256": "3f854169c049b214a5b05e41b3ac22009fb62f1ffcd76901e2952800cd49ee66",
+			"level_sha256": "1ed44995f50cd2086d5c0fd7332bc56dc5fdfc65d0fef8cdbf928fa35db2c04c",
+			"layout_sha256": "9cf24cfee0bda2e6dac08fb8804371e1a2970262e4d08adf7ad9b583a212c132",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall_n.png": false,
@@ -5166,12 +5166,6 @@
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_glow.png": false,
-				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__range_tally_board.png": true,
-				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__range_tally_board_n.png": false,
-				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__range_tally_board_glow.png": false,
-				"res://art/environment/scene_props/factory_office/factory_office__scattered_papers.png": true,
-				"res://art/environment/scene_props/factory_office/factory_office__scattered_papers_n.png": false,
-				"res://art/environment/scene_props/factory_office/factory_office__scattered_papers_glow.png": false,
 				"res://art/environment/scene_props/basement/basement__fee_ledger.png": true,
 				"res://art/environment/scene_props/basement/basement__fee_ledger_n.png": false,
 				"res://art/environment/scene_props/basement/basement__fee_ledger_glow.png": false,
@@ -5938,7 +5932,7 @@
 		},
 		"res://data/levels/ch6_pawnshop.tres": {
 			"layout": "res://data/levels/ch6_pawnshop_map.json",
-			"level_sha256": "180726a4f0b723fe509412ad9743bc35fe408ab3b179839138e8b88ca2836be8",
+			"level_sha256": "9501b02a48ea55e2fca00381dc7acf7729af3f7a7e78ede1bb298a1d85b273f2",
 			"layout_sha256": "eded0ce0f9798496f6c03275de5ecd57c96c3dc1059b7fbdbbbfe216286dd167",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,

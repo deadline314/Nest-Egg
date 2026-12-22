@@ -2,7 +2,7 @@
 
 from build_ch1_story import sfx, wait
 from ch1_closure import Binding, Option, Quest, QuestStep, all_of, flag, negate, say, set_flag
-from ch5_fee_story import COMPARED as FEE_COMPARED
+from ch5_fee_layout import LEDGER_OPENED as FEE_COMPARED
 from ch5_pear_testimony import DATES as DATES_CONFIRMED
 
 OPEN = "ch5_basement_voice_unlocked"

@@ -1,33 +1,14 @@
-"""Playable 5.02, comparing the old receipt with the historical fee ledger."""
+"""5.02 的總帳：移燈照出櫃台磨亮的那一段、推開後攤開的那一頁（NE-586），之後可以回櫃台再翻。"""
 
-from ch1_closure import Option, Quest, QuestStep, all_of, flag, negate, set_flag
-from ch5_fee_layout import FIRST_CATCH
+from build_ch1_story import sfx, wait
+from ch1_closure import all_of, flag, say
+from ch5_fee_layout import LEDGER_OPENED
 
-RECEIPT_READ = "ch5_fee_receipt_read"
-LEDGER_READ = "ch5_fee_ledger_read"
-COMPARED = "ch5_fee_ledger_compared"
-RECEIPT = (
-    ("label", "這張當舖收據寫著，委託報酬是 800，扣除手續費 80，實領 720。"),
-)
-LEDGER = (
-    ("label", "總帳寫著每單撥入 10%，歷年累計 52,000 信用點，留給凜。"),
-    ("rin", "跟收據上同一個章。"),
-)
+PAGE = "總帳攤在常翻的那一頁：每單撥入 10%，歷年累計 52,000 信用點，留給凜。"
 
 
-def _register_read(source, dispatch, binding, read, lines):
-    scene = f"ch5_t_read_{binding}"
-    revisit = f"ch5_t_revisit_{binding}"
-    unlocked = flag(FIRST_CATCH)
-    dispatch[binding] = [scene, revisit]
-    source.add(scene, "5.02", lines, when=all_of(unlocked, negate(flag(read))),
-               mode="animated", cancel_on_skip=True, completion=(set_flag(read),))
-    source.add(revisit, "5.02", lines, when=all_of(unlocked, flag(read)), mode="animated")
-
-
-# 第二章早上的櫃台（NE-562）：凜那天早上寫進老K帳本的三行，翻總帳時先看到，接著是原本的總帳頁。
+# 第二章早上的櫃台（NE-562）：凜那天早上寫進老K 帳本的三行，事後再翻總帳時先看到，接著是總帳頁。
 # 三個結果旗標一起寫，所以三行一起出現；沒接櫃台的人第一個分派沒有路，直接翻到原本的總帳頁。
-# 總帳頁是 cancel_on_skip 的收尾（不能再接別的場景），所以三行放在前面。
 COUNTER_LINES = (
     ("appraisal_watch", {"taken": "榕伯　手錶續當一個月", "returned": "榕伯　手錶　退回"}),
     ("appraisal_camera", {"taken": "相機一台　照保證單收", "returned": "相機一台　號碼磨過，退回"}),
@@ -36,7 +17,7 @@ COUNTER_LINES = (
 
 
 def _register_counter_lines(source, dispatch):
-    unlocked = flag(FIRST_CATCH)
+    unlocked = flag(LEDGER_OPENED)
     for index, (result, lines) in enumerate(COUNTER_LINES):
         last = index + 1 == len(COUNTER_LINES)
         follow = "ch5_dispatch_fee_ledger_page" if last else f"ch5_dispatch_counter_{COUNTER_LINES[index + 1][0]}"
@@ -55,44 +36,16 @@ def _register_counter_lines(source, dispatch):
 
 
 def install(source, dispatch):
-    _register_read(source, dispatch, "fee_receipt", RECEIPT_READ, RECEIPT)
-    _register_read(source, dispatch, "fee_ledger", LEDGER_READ, LEDGER)
+    dispatch["fee_ledger"] = ["ch5_t_revisit_fee_ledger"]
+    source.add("ch5_t_revisit_fee_ledger", "5.02", (("label", PAGE),), when=flag(LEDGER_OPENED), mode="animated")
     _register_counter_lines(source, dispatch)
-    ready = all_of(flag(FIRST_CATCH), flag(RECEIPT_READ), flag(LEDGER_READ), negate(flag(COMPARED)))
-    dispatch["inventory_board"][:0] = ["ch5_t_fee_compared", "ch5_t_choose_fee", "ch5_t_need_fee_pages"]
-    source.add("ch5_t_need_fee_pages", "5.02", (
-        ("rin", "左邊有收據，右邊有本帳。先翻完。"),
-    ), when=all_of(flag(FIRST_CATCH), negate(all_of(flag(RECEIPT_READ), flag(LEDGER_READ)))),
-        mode="animated")
-    source.add("ch5_t_choose_fee", "5.02", (
-        ("label", "舊收據和總帳蓋著同一個當舖章。"),
-        ("rin", "八百抽八十。……那八十，都到哪去了？"),
-    ), when=ready, cancel_choice_on_back=True, options=(
-        Option("gross", "每單的報酬都存了進去。", "ch5_t_fee_check_receipt", "核對收據的報酬和實領。"),
-        Option("fee_share", "每單的一成都存進同一本帳。", "ch5_t_confirm_fee", "比較收據的手續費與總帳的比例。"),
-        Option("live_balance", "總帳寫的是我現在的餘額。", "ch5_t_fee_check_ledger", "核對總帳的累計欄。"),
-        Option("leave", "先離開。", None, "單據會留在櫃台。"),
-    ))
-    source.add("ch5_t_fee_check_receipt", "5.02", (
-        ("label", "左頁的 720 是實領。請再看報酬和手續費。"),
-    ), when=ready, mode="animated")
-    source.add("ch5_t_fee_check_ledger", "5.02", (
-        ("label", "右頁的 52,000 是歷年累計。請再看每單撥入的比例。"),
-    ), when=ready, mode="animated")
-    source.add("ch5_t_confirm_fee", "5.02", (
-        ("rin", "五萬二。……全寫我的名字。"),
-        ("rin", "那就沒有保費了。……阿梨的吧台誰都坐過，去問她。"),
-    ), when=ready, mode="animated", cancel_on_skip=True, completion=(set_flag(COMPARED),))
-    source.add("ch5_t_fee_compared", "5.02", (
-        ("label", "第二道滑扣已開。總帳寫著按單存給凜的手續費。"),
-    ), when=flag(COMPARED), mode="animated")
-
-    source.quests.append(Quest(
-        "ch5_fee_ledger", "main", "核對櫃台的舊收據和存款總帳。",
-        "第一道滑扣鬆開後，凜發現收據和總帳蓋著同一個當舖章。",
-        "記下手續費存給凜的來歷。", COMPARED,
-        (QuestStep("查看櫃台左邊的舊委託收據。", RECEIPT_READ, "fee_receipt"),
-         QuestStep("查看櫃台右邊的手續費存款總帳。", LEDGER_READ, "fee_ledger"),
-         QuestStep("回盤點板核對兩份單據。", COMPARED, "inventory_board")),
-        visible_flags=(FIRST_CATCH,), completion_requires_steps=True,
-    ))
+    # 第一次打開：早上寫過三行的人先看到那三行，接著就是留給她的那一頁
+    source.add("ch5_t_confirm_fee", "5.02", steps=(
+        *({"do": "branch", "when": {"flag": result, "equals": value}, "steps": [say("label", text)]}
+          for result, lines in COUNTER_LINES for value, text in lines.items()),
+        sfx("foley_paper", -18), wait(0.3),
+        say("label", PAGE),
+        wait(0.5),
+        say("rin", "五萬二。……全寫我的名字。"),
+        say("rin", "那就沒有保費了。……阿梨的吧台誰都坐過，去問她。"),
+    ), mode="animated")

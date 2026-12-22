@@ -8,12 +8,13 @@ PEAR = ("revival_lounge", 38, 19)
 PEAR_GLYPH = "ⓟ"
 PAWN_EXIT = ("Ⅰ", 77)
 AREA_PATH = "res://data/levels/ch5_{}.tres"
-LOCKED = "先到當舖的盤點板核對舊收據和存款總帳。"
+SHOP_SEARCHED = "ch5_shop_searched"
+LOCKED = "還不能走，店裡還有地方沒照到。"
 
 
 def configure():
     for glyph, ident, target, arrival, text, gate in (
-        ("Ⅰ", "pawn_street", "harbor_street", "street_pawn", "前往港區街道", LEDGER_COMPARED),
+        ("Ⅰ", "pawn_street", "harbor_street", "street_pawn", "前往港區街道", SHOP_SEARCHED),
         ("Ⅱ", "street_pawn", "pawnshop", "pawn_street", "回當舖", ""),
         ("Ⅲ", "street_hall", "revival_lounge", "hall_street", "進復原館", ""),
         ("Ⅳ", "hall_street", "harbor_street", "street_hall", "回港區街道", ""),

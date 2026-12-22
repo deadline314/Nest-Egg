@@ -1,0 +1,76 @@
+{
+ "description": "第五章「把燈移過去」（NE-586）：當舖跳電，凜提著電池燈換地方掛。at 都是世界像素；views 的 at 對準貨架與樂器圖上原本就畫好的小標籤；hooks 的 at 是燈泡的位置，style 是 hook（掛在鉤子上）或 stand（擺在檯面上）。閱讀的字由遊戲畫，三種語言都要有。第六章的當舖用同一份資料，只顯示燈留在哪裡。",
+ "columns": [0, 112],
+ "start": "bench",
+ "hooks": {
+  "bench": {"at": [966, 266], "style": "hook"},
+  "shelf_left": {"at": [521, 254], "style": "hook"},
+  "shelf_top": {"at": [566, 233], "style": "hook"},
+  "shelf_ladder": {"at": [628, 283], "style": "hook"},
+  "door": {"at": [712, 300], "style": "hook"},
+  "counter": {"at": [838, 297], "style": "stand"},
+  "post": {"at": [1173, 284], "style": "hook"}
+ },
+ "views": {
+  "watch": {
+   "at": [555, 256],
+   "kind": "blank",
+   "number": "01",
+   "found": "ch5_pawnshop_watch_read",
+   "text": {
+    "zh": ["送貨員的懷錶，明天來拿", "懷錶，明天來拿", "懷錶，明天", "懷錶"],
+    "en": ["Courier's watch, back tomorrow", "Watch, back tomorrow", "Watch, tomorrow", "Watch"],
+    "ja": ["配達員の時計、明日取りに来る", "時計、明日取りに来る", "時計、明日", "時計"]
+   },
+   "scene": "ch5_t_watch_pressed"
+  },
+  "raincoat": {
+   "at": [577, 282],
+   "kind": "blank",
+   "number": "03",
+   "found": "ch5_pawnshop_raincoat_read",
+   "text": {
+    "zh": ["舊雨衣，替人擋過一次水", "舊雨衣，擋過水", "雨衣，擋過水", "雨衣"],
+    "en": ["Raincoat, kept the water off once", "Raincoat, kept water off", "Raincoat, water", "Raincoat"],
+    "ja": ["古い雨合羽、人を水から守った", "雨合羽、水から守った", "雨合羽、水", "雨合羽"]
+   },
+   "scene": "ch5_t_raincoat_pressed"
+  },
+  "fare": {
+   "at": [597, 214],
+   "kind": "ink",
+   "number": "04",
+   "text": {"zh": ["船錢，留給", "回不來的人"], "en": ["Fare, for those", "who can't come back"], "ja": ["渡し賃。戻れない", "人のために"]}
+  },
+  "guitar": {"at": [741, 236], "kind": "ink", "number": "02", "text": {"zh": ["押來時已經", "沒有弦"], "en": ["Came in", "without strings"], "ja": ["預かった時から", "弦がない"]}},
+  "heights": {
+   "at": [1152, 284],
+   "kind": "post",
+   "lift": 62,
+   "text": {"zh": ["十二歲", "十歲", "八歲", "六歲"], "en": ["Age 12", "Age 10", "Age 8", "Age 6"], "ja": ["十二歳", "十歳", "八歳", "六歳"]}
+  }
+ },
+ "page": {
+  "at": [924, 290],
+  "kind": "ledger",
+  "lift": 58,
+  "text": {
+   "zh": ["凜|10%", "凜|10%", "凜|10%", "累計|52,000"],
+   "en": ["Rin|10%", "Rin|10%", "Rin|10%", "Total|52,000"],
+   "ja": ["凛|10%", "凛|10%", "凛|10%", "累計|52,000"]
+  }
+ },
+ "rim": {"from": 832, "to": 931, "y": 303, "worn": [908, 921]},
+ "path": {"from": 828, "to": 704, "y": 320},
+ "scenes": {"dark": "ch5_b_power_out", "sways": "ch5_b_lamp_sways", "both": "ch5_t_lift_catch", "opened": "ch5_t_confirm_fee", "path": "ch5_b_worn_floor"},
+ "prompts": {
+  "take": {"zh": "{interact} 拿燈", "en": "{interact} Take the lamp", "ja": "{interact} ランプを取る"},
+  "hook": {"zh": "{interact} 把燈掛在這裡", "en": "{interact} Hang the lamp here", "ja": "{interact} ランプをここに掛ける"},
+  "stand": {"zh": "{interact} 把燈放在這裡", "en": "{interact} Set the lamp here", "ja": "{interact} ランプをここに置く"},
+  "push": {"zh": "{interact} 推開磨亮的那一段", "en": "{interact} Push the worn stretch", "ja": "{interact} 磨り減った縁を押す"}
+ },
+ "writes": {
+  "labels": ["ch5_pawnshop_index_read", "ch5_pawnshop_guitar_read", "ch5_pawnshop_fare_read", "ch5_pawnshop_labels_matched"],
+  "ledger": ["ch5_fee_receipt_read", "ch5_fee_ledger_read", "ch5_fee_ledger_compared"]
+ }
+}

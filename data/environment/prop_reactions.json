@@ -331,31 +331,6 @@
       "pack": "res://data/environment/scene_props/clearwater"
     }
   },
- "ch5_inventory_latch": {
-  "lamp": {
-   "at": [
-    0.78,
-    0.76
-   ],
-   "radius": 0.85,
-   "states": [
-    {
-     "color": "#5e4641",
-     "pulse": 0
-    },
-    {
-     "flag": "ch5_pawnshop_labels_matched",
-     "color": "#cf9458",
-     "pulse": 0
-    },
-    {
-     "flag": "ch5_fee_ledger_compared",
-     "color": "#57bb91",
-     "pulse": 0
-    }
-   ]
-  }
- },
  "ch5_voice_lock_status": {"lamp": {"at": [0.68, 0.32], "radius": 0.72, "states": [{"color": "#382f38", "pulse": 0}, {"flag": "ch5_pear_dates_confirmed", "color": "#d99b4c", "pulse": 0}, {"flag": "ch5_basement_voice_unlocked", "color": "#5fbfae", "pulse": 0}]}},
  "ch6_board_page_1": {"presence": {"show_flag": "ch6_broadcast_settled"}},
  "ch6_board_pages_2_3": {"presence": {"show_flag": "ch6_broadcast_complete"}},

@@ -18,16 +18,12 @@ from npc_prompt_translations import TRANSLATIONS
 
 CHAPTER = "ch5_paymaster"
 GROUND = 20
-OBJECTS = {
-    "watch": ("ⓦ", 34, "懷錶的標籤", "讀懷錶的標籤"),
-    "raincoat": ("ⓡ", 37, "雨衣的標籤", "讀雨衣的標籤"),
-    "fare": ("ⓕ", 45, "船錢罐的標籤", "讀船錢罐的標籤"),
-    "guitar": ("ⓖ", 48, "吉他的標籤", "讀吉他的標籤"),
-    "shelf_index": ("ⓘ", 52, "抽屜格號", "查看抽屜格號"),
-    "inventory_board": ("ⓑ", 56, "盤點板", "核對空白標籤"),
-}
-OBJECTS = fee_layout.with_fee_objects(OBJECTS)
+OBJECTS = fee_layout.FEE_OBJECTS
 POINTS = {ident: ("pawnshop", x, GROUND - 1) for ident, (_, x, _, _) in OBJECTS.items()}
+# 移燈找痕跡（NE-586）的任務目標：工作檯上的燈、貨架、櫃台
+LAMP_POINTS = {"lamp_bench": ("pawnshop", 60, GROUND - 1), "lamp_shelf": ("pawnshop", 35, GROUND - 1),
+               "lamp_counter": ("pawnshop", 56, GROUND - 1)}
+LAMP_SEARCH = "res://data/lamp_search/pawnshop.json"
 
 
 def _configure():
@@ -83,10 +79,8 @@ def main():
     for glyph, x, _, _ in OBJECTS.values():
         area.stand(x, glyph)
 
-    # Put the inventory board at an existing lit, reachable section of the counter.
-    area.prop("pawnshop_front__range_tally_board", POINTS["inventory_board"][1], y=16, support="wall")
     fee_layout.stage_counter(area)
-    area.features = {"landmark": "櫃台黃燈下的格號和盤點板。"}
+    area.features = {"landmark": "掛在貨架旁的電池燈，光照到哪裡就看得到哪裡。"}
     areas = stair.extend(kit, alley.join(kit, revival.areas(area, GROUND)))
     anchor_layout.furnish(areas)
     archive = next(room for room in areas if room.id == "basement_archive")
@@ -107,7 +101,8 @@ def main():
     kit.write_design(areas)
     for room in areas:
         room.grid.write(room.id, (kit.LEVEL_DIR, f"ch5_{room.id}_map.json"), kit._map_extra(room))
-        kit.write_level(room, show_card=room.id == "pawnshop", **stair.options(room.id))
+        kit.write_level(room, show_card=room.id == "pawnshop",
+                        lamp_search=LAMP_SEARCH if room.id == "pawnshop" else "", **stair.options(room.id))
 
 
 if __name__ == "__main__":

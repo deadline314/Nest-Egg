@@ -21,15 +21,17 @@
  },
  "speakers": {},
  "flag_defaults": {
-  "ch5_pawnshop_watch_read": false,
-  "ch5_pawnshop_guitar_read": false,
-  "ch5_pawnshop_raincoat_read": false,
-  "ch5_pawnshop_fare_read": false,
   "ch5_pawnshop_index_read": false,
+  "ch5_pawnshop_guitar_read": false,
+  "ch5_pawnshop_fare_read": false,
   "ch5_pawnshop_labels_matched": false,
   "ch5_fee_receipt_read": false,
   "ch5_fee_ledger_read": false,
   "ch5_fee_ledger_compared": false,
+  "ch5_lamp_taken": false,
+  "ch5_pawnshop_watch_read": false,
+  "ch5_pawnshop_raincoat_read": false,
+  "ch5_lamp_hook": "unset",
   "ch5_pear_dates_confirmed": false,
   "ch5_basement_voice_unlocked": false,
   "ch5_bian_coat_identified": false,
@@ -44,51 +46,82 @@
   "ch5_gray_first_wage_paid": false,
   "ch5_gray_return_unlatched": false,
   "ch5_inspection_notice_read": false,
-  "ch5_ledger_broadcast_requested": false
+  "ch5_ledger_broadcast_requested": false,
+  "ch5_shop_searched": false
  },
  "transactions": {
   "ch5.gray_path.first_wage": {
    "resource": "res://data/story_transactions/ch5_gray_first_wage.tres"
   }
  },
- "derived_flags": {},
+ "derived_flags": {
+  "ch5_shop_searched": {
+   "all": [
+    {
+     "flag": "ch5_pawnshop_labels_matched",
+     "equals": true
+    },
+    {
+     "flag": "ch5_fee_ledger_compared",
+     "equals": true
+    }
+   ]
+  }
+ },
  "quests": [
+  {
+   "id": "ch5_blank_labels",
+   "kind": "main",
+   "title": "用電池燈照貨架上的標籤",
+   "background": "老K 到樓下查漏水，店裡跳電了，只剩工作檯上那盞裝電池的燈。",
+   "reward": "看出哪兩張標籤的字不見了。",
+   "complete_flag": "ch5_pawnshop_labels_matched",
+   "steps": [
+    {
+     "title": "拿起工作檯旁那盞電池燈。",
+     "complete_flag": "ch5_lamp_taken",
+     "location": {
+      "level": "res://data/levels/ch5_pawnshop.tres",
+      "cell": [
+       60,
+       19
+      ]
+     },
+     "title_ja": "作業台のそばの電池ランプを取る。",
+     "title_en": "Pick up the battery lamp by the workbench."
+    },
+    {
+     "title": "把燈掛在貨架四周，照出字不見的標籤。",
+     "complete_flag": "ch5_pawnshop_labels_matched",
+     "location": {
+      "level": "res://data/levels/ch5_pawnshop.tres",
+      "cell": [
+       35,
+       19
+      ]
+     },
+     "title_ja": "棚のまわりにランプを掛け、字の消えた札を照らし出す。",
+     "title_en": "Hang the lamp around the shelf and find the tags with no writing."
+    }
+   ],
+   "completion_requires_steps": true,
+   "title_ja": "電池ランプで棚の札を照らす",
+   "title_en": "Light the shelf tags with the battery lamp",
+   "background_ja": "老Kは下の階へ水漏れを見に行った。店は停電で、残っている明かりは作業台の電池ランプだけだ。",
+   "background_en": "Old K went downstairs to check a leak. The shop has lost power, and only the battery lamp at the workbench is still on.",
+   "reward_ja": "どの二枚の札から字が消えたのか分かる。",
+   "reward_en": "You see which two tags have lost their writing."
+  },
   {
    "id": "ch5_fee_ledger",
    "kind": "main",
-   "title": "核對櫃台的舊收據和存款總帳。",
-   "background": "第一道滑扣鬆開後，凜發現收據和總帳蓋著同一個當舖章。",
-   "reward": "記下手續費存給凜的來歷。",
+   "title": "用電池燈照櫃台",
+   "background": "老K 每晚都在櫃台後面記帳，卻從來不讓凜看那一本。",
+   "reward": "知道手續費存到哪裡去了。",
    "complete_flag": "ch5_fee_ledger_compared",
    "steps": [
     {
-     "title": "查看櫃台左邊的舊委託收據。",
-     "complete_flag": "ch5_fee_receipt_read",
-     "location": {
-      "level": "res://data/levels/ch5_pawnshop.tres",
-      "cell": [
-       54,
-       19
-      ]
-     },
-     "title_ja": "カウンター左の古い依頼の領収書を読む。",
-     "title_en": "Read the old commission receipt on the left side of the counter."
-    },
-    {
-     "title": "查看櫃台右邊的手續費存款總帳。",
-     "complete_flag": "ch5_fee_ledger_read",
-     "location": {
-      "level": "res://data/levels/ch5_pawnshop.tres",
-      "cell": [
-       58,
-       19
-      ]
-     },
-     "title_ja": "カウンター右の手数料の積立帳を読む。",
-     "title_en": "Read the fee deposit ledger on the right side of the counter."
-    },
-    {
-     "title": "回盤點板核對兩份單據。",
+     "title": "把燈放在櫃台上，找出他常摸的地方。",
      "complete_flag": "ch5_fee_ledger_compared",
      "location": {
       "level": "res://data/levels/ch5_pawnshop.tres",
@@ -97,63 +130,20 @@
        19
       ]
      },
-     "title_ja": "棚卸し板に戻り、二つの書類を照合する。",
-     "title_en": "Return to the inventory board to compare the two records."
+     "title_ja": "ランプをカウンターに置き、老Kがよく触る場所を探す。",
+     "title_en": "Set the lamp on the counter and find the spot he touches most."
     }
    ],
    "visible_flags": [
-    "ch5_pawnshop_labels_matched"
+    "ch5_lamp_taken"
    ],
    "completion_requires_steps": true,
-   "title_ja": "カウンターの古い領収書と積立帳を照合する。",
-   "title_en": "Compare the old receipt and deposit ledger on the counter.",
-   "background_ja": "一つ目の留め金を外した凜は、領収書と積立帳に同じ質屋の印を見つけた。",
-   "background_en": "After opening the first latch, Rin found that the receipt and the ledger bear the same pawnshop stamp.",
-   "reward_ja": "凜への手数料の積み立てを記録する。",
-   "reward_en": "Record how the fees were set aside for Rin."
-  },
-  {
-   "id": "ch5_blank_labels",
-   "kind": "main",
-   "title": "對照貨架，找出兩張空白標籤",
-   "background": "老K到樓下查滲水。四件舊物都在原位，櫃台抽屜還有格號。",
-   "reward": "盤點板的第一道滑扣打開。",
-   "complete_flag": "ch5_pawnshop_labels_matched",
-   "steps": [
-    {
-     "title": "查看櫃台抽屜的格號。",
-     "complete_flag": "ch5_pawnshop_index_read",
-     "location": {
-      "level": "res://data/levels/ch5_pawnshop.tres",
-      "cell": [
-       52,
-       19
-      ]
-     },
-     "title_ja": "カウンターの引き出しにある番号表を調べる。",
-     "title_en": "Check the index in the counter drawer."
-    },
-    {
-     "title": "在盤點板勾出貨架上兩張空白標籤。",
-     "complete_flag": "ch5_pawnshop_labels_matched",
-     "location": {
-      "level": "res://data/levels/ch5_pawnshop.tres",
-      "cell": [
-       56,
-       19
-      ]
-     },
-     "title_ja": "棚卸し板で棚の空白の札二枚に印を付ける。",
-     "title_en": "Mark the two blank shelf tags on the inventory board."
-    }
-   ],
-   "completion_requires_steps": true,
-   "title_ja": "棚を照合し、空白になった二枚の札を見つける。",
-   "title_en": "Check the shelf and find the two tags that went blank.",
-   "background_ja": "老Kは水漏れを調べに階下へ。四つの品は元の場所にあり、番号表はカウンターの引き出しにある。",
-   "background_en": "Old K went downstairs to check a leak. The four items are still in place, and their index is in the counter drawer.",
-   "reward_ja": "棚卸し板の一つ目の留め金が開く。",
-   "reward_en": "The first catch on the inventory board opens."
+   "title_ja": "電池ランプでカウンターを照らす",
+   "title_en": "Light the counter with the battery lamp",
+   "background_ja": "老Kは毎晩カウンターの奥で帳面をつけるが、その一冊だけは凛に見せたことがない。",
+   "background_en": "Old K writes in a ledger behind the counter every night, and he has never let Rin see it.",
+   "reward_ja": "手数料がどこに積まれていたか分かる。",
+   "reward_en": "You learn where the fees have been going."
   },
   {
    "id": "ch5_pear_testimony",
@@ -1199,647 +1189,102 @@
    "pose_policy": "supported",
    "silence_music": true
   },
-  "ch5_t_watch_compare": {
-   "mode": "animated",
-   "steps": [
+  "ch5_b_power_out": {
+   "mode": "bubbles",
+   "lines": [
     {
-     "do": "say",
-     "speaker": "label",
-     "text": "懷錶的標籤只剩「取回日」的格線。",
-     "ja": "懐中時計の札には「引取日」の枠だけが残っている。",
-     "en": "Only the empty box marked “Collection date” remains on the pocket watch’s tag."
-    },
-    {
-     "do": "say",
      "speaker": "rin",
-     "text": "這張我以前抄過。",
-     "ja": "これ、前に書き写したやつだ。",
-     "en": "I copied this one down once."
+     "text": "跳電了。",
+     "ja": "停電だ。",
+     "en": "The power's out."
     },
     {
-     "do": "say",
-     "speaker": "label",
-     "text": "送貨員押來的懷錶。他說遲到二十分鐘會被罵，三年沒有贖回。",
-     "ja": "配達員が質に入れていった懐中時計。遅れて二十分経つと叱られると本人は言っていて、三年間、請け出されていない。",
-     "en": "Pocket watch pawned by a courier. He says he'll get scolded if he's twenty minutes late. Not redeemed in three years."
+     "speaker": "rin",
+     "text": "工作檯那盞是裝電池的，還亮著。",
+     "ja": "作業台のは電池式だから、まだ点いてる。",
+     "en": "The one at the workbench runs on a battery. It's still on."
     }
-   ],
-   "overlay": true,
-   "when": {
-    "flag": "ch1_label_watch_seen",
-    "equals": true
-   }
+   ]
   },
-  "ch5_t_watch_revisit": {
+  "ch5_b_lamp_sways": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "拿在手上一直晃，要找地方掛。",
+     "ja": "手に持つと揺れる。どこかに掛けよう。",
+     "en": "It keeps swinging in my hand. I need somewhere to hang it."
+    }
+   ]
+  },
+  "ch5_b_worn_floor": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "地板都磨白了，一路到地下室門口。",
+     "ja": "床が白く擦れてる。地下室の入り口まで、ずっと。",
+     "en": "The floor's worn pale, all the way to the basement door."
+    }
+   ]
+  },
+  "ch5_t_watch_pressed": {
    "mode": "animated",
    "steps": [
     {
-     "do": "say",
-     "speaker": "label",
-     "text": "懷錶的標籤只剩「取回日」的格線。",
-     "ja": "懐中時計の札には「引取日」の枠だけが残っている。",
-     "en": "Only the empty box marked “Collection date” remains on the pocket watch’s tag."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "flag": "ch5_pawnshop_watch_read",
-    "equals": true
-   }
-  },
-  "ch5_t_watch": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "懷錶的標籤只剩「取回日」的格線。",
-     "ja": "懐中時計の札には「引取日」の枠だけが残っている。",
-     "en": "Only the empty box marked “Collection date” remains on the pocket watch’s tag."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "all": [
-     {
-      "not": {
-       "flag": "ch1_label_watch_seen",
-       "equals": true
-      }
+     "do": "branch",
+     "when": {
+      "flag": "ch1_label_watch_seen",
+      "equals": true
      },
-     {
-      "not": {
-       "flag": "ch5_pawnshop_watch_read",
-       "equals": true
-      }
-     }
-    ]
-   },
-   "results": [
-    {
-     "kind": "flag",
-     "id": "ch5_pawnshop_watch_read",
-     "value": true
-    }
-   ],
-   "cancel_on_skip": true,
-   "completion_policy": "main_terminal_results_v1"
-  },
-  "ch5_t_guitar_compare": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "吉他仍寫著「押來時已經沒有弦」。",
-     "ja": "ギターの札には今も「預かった時点で弦なし」とある。",
-     "en": "The guitar’s tag still says, “It had no strings when it was pawned.”"
-    },
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "這張我以前抄過。",
-     "ja": "これ、前に書き写したやつだ。",
-     "en": "I copied this one down once."
-    },
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "押來時已經沒有弦。主人說，彈的人不在了。",
-     "ja": "質入れされたときには、もう弦がなかった。持ち主いわく、弾いていた人がもういない。",
-     "en": "It was pawned without strings. The owner says the person who played it is gone."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "flag": "ch1_label_guitar_seen",
-    "equals": true
-   }
-  },
-  "ch5_t_guitar_revisit": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "吉他仍寫著「押來時已經沒有弦」。",
-     "ja": "ギターの札には今も「預かった時点で弦なし」とある。",
-     "en": "The guitar’s tag still says, “It had no strings when it was pawned.”"
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "flag": "ch5_pawnshop_guitar_read",
-    "equals": true
-   }
-  },
-  "ch5_t_guitar": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "吉他仍寫著「押來時已經沒有弦」。",
-     "ja": "ギターの札には今も「預かった時点で弦なし」とある。",
-     "en": "The guitar’s tag still says, “It had no strings when it was pawned.”"
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "all": [
-     {
-      "not": {
-       "flag": "ch1_label_guitar_seen",
-       "equals": true
-      }
-     },
-     {
-      "not": {
-       "flag": "ch5_pawnshop_guitar_read",
-       "equals": true
-      }
-     }
-    ]
-   },
-   "results": [
-    {
-     "kind": "flag",
-     "id": "ch5_pawnshop_guitar_read",
-     "value": true
-    }
-   ],
-   "cancel_on_skip": true,
-   "completion_policy": "main_terminal_results_v1"
-  },
-  "ch5_t_raincoat_compare": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "雨衣上的別針孔還在，原來那行字磨掉了。",
-     "ja": "雨合羽の札にはピンの穴が残っている。元の文字は擦り切れている。",
-     "en": "The raincoat’s tag still has a pinhole. The writing has worn away."
-    },
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "這張我以前抄過。",
-     "ja": "これ、前に書き写したやつだ。",
-     "en": "I copied this one down once."
-    },
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "碼頭舊雨衣。主人說，這件曾替另一個人擋過水。",
-     "ja": "埠頭の古いレインコート。持ち主によると、かつては別の人のために雨を防いでいたという。",
-     "en": "Old dock raincoat. The owner says it once kept another person dry."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "flag": "ch1_label_raincoat_seen",
-    "equals": true
-   }
-  },
-  "ch5_t_raincoat_revisit": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "雨衣上的別針孔還在，原來那行字磨掉了。",
-     "ja": "雨合羽の札にはピンの穴が残っている。元の文字は擦り切れている。",
-     "en": "The raincoat’s tag still has a pinhole. The writing has worn away."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "flag": "ch5_pawnshop_raincoat_read",
-    "equals": true
-   }
-  },
-  "ch5_t_raincoat": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "雨衣上的別針孔還在，原來那行字磨掉了。",
-     "ja": "雨合羽の札にはピンの穴が残っている。元の文字は擦り切れている。",
-     "en": "The raincoat’s tag still has a pinhole. The writing has worn away."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "all": [
-     {
-      "not": {
-       "flag": "ch1_label_raincoat_seen",
-       "equals": true
-      }
-     },
-     {
-      "not": {
-       "flag": "ch5_pawnshop_raincoat_read",
-       "equals": true
-      }
-     }
-    ]
-   },
-   "results": [
-    {
-     "kind": "flag",
-     "id": "ch5_pawnshop_raincoat_read",
-     "value": true
-    }
-   ],
-   "cancel_on_skip": true,
-   "completion_policy": "main_terminal_results_v1"
-  },
-  "ch5_t_fare_compare": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "船錢罐底還寫著「留給回不來的人」。",
-     "ja": "船賃の瓶の底には今も「帰れない人のために」と書いてある。",
-     "en": "On the bottom of the ferry-fare jar, it still reads, “For those who can’t come back.”"
-    },
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "這張我以前抄過。",
-     "ja": "これ、前に書き写したやつだ。",
-     "en": "I copied this one down once."
-    },
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "船錢，留給回不來的人渡河用的。",
-     "ja": "渡し賃。戻ってこられなかった人が川を渡るために残しておくもの。",
-     "en": "The Fare. Kept for those who never came back, to pay their way across the river."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "flag": "ch1_label_fare_seen",
-    "equals": true
-   }
-  },
-  "ch5_t_fare_revisit": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "船錢罐底還寫著「留給回不來的人」。",
-     "ja": "船賃の瓶の底には今も「帰れない人のために」と書いてある。",
-     "en": "On the bottom of the ferry-fare jar, it still reads, “For those who can’t come back.”"
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "flag": "ch5_pawnshop_fare_read",
-    "equals": true
-   }
-  },
-  "ch5_t_fare": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "船錢罐底還寫著「留給回不來的人」。",
-     "ja": "船賃の瓶の底には今も「帰れない人のために」と書いてある。",
-     "en": "On the bottom of the ferry-fare jar, it still reads, “For those who can’t come back.”"
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "all": [
-     {
-      "not": {
-       "flag": "ch1_label_fare_seen",
-       "equals": true
-      }
-     },
-     {
-      "not": {
-       "flag": "ch5_pawnshop_fare_read",
-       "equals": true
-      }
-     }
-    ]
-   },
-   "results": [
-    {
-     "kind": "flag",
-     "id": "ch5_pawnshop_fare_read",
-     "value": true
-    }
-   ],
-   "cancel_on_skip": true,
-   "completion_policy": "main_terminal_results_v1"
-  },
-  "ch5_t_read_index": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "抽屜格號：01 懷錶、02 吉他、03 雨衣、04 船錢罐。",
-     "ja": "引き出しの番号表：01 懐中時計、02 ギター、03 雨合羽、04 船賃の瓶。",
-     "en": "Drawer index: 01 pocket watch, 02 guitar, 03 raincoat, 04 ferry-fare jar."
-    },
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "把空白的那兩格勾起來，等客人回來認字。東西先留在架上。",
-     "ja": "空欄の二つに印を。持ち主が戻ったら確かめてもらう。品物は棚に置いたまま。",
-     "en": "Mark both blanks. Let the owners identify their tags when they come back. Keep everything on the shelf."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "not": {
-     "flag": "ch5_pawnshop_index_read",
-     "equals": true
-    }
-   },
-   "results": [
-    {
-     "kind": "flag",
-     "id": "ch5_pawnshop_index_read",
-     "value": true
-    }
-   ],
-   "cancel_on_skip": true,
-   "completion_policy": "main_terminal_results_v1"
-  },
-  "ch5_t_revisit_index": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "抽屜格號：01 懷錶、02 吉他、03 雨衣、04 船錢罐。",
-     "ja": "引き出しの番号表：01 懐中時計、02 ギター、03 雨合羽、04 船賃の瓶。",
-     "en": "Drawer index: 01 pocket watch, 02 guitar, 03 raincoat, 04 ferry-fare jar."
-    },
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "把空白的那兩格勾起來，等客人回來認字。東西先留在架上。",
-     "ja": "空欄の二つに印を。持ち主が戻ったら確かめてもらう。品物は棚に置いたまま。",
-     "en": "Mark both blanks. Let the owners identify their tags when they come back. Keep everything on the shelf."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "flag": "ch5_pawnshop_index_read",
-    "equals": true
-   }
-  },
-  "ch5_t_need_index": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "抽屜裡應該有格號表。",
-     "ja": "引き出しに棚の番号表があるはず。",
-     "en": "There should be a list of shelf numbers in the drawer."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "not": {
-     "flag": "ch5_pawnshop_index_read",
-     "equals": true
-    }
-   }
-  },
-  "ch5_t_need_labels": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "還有幾張沒看。",
-     "ja": "まだ見てない札がある。",
-     "en": "There's a few tags I haven't looked at."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "not": {
-     "all": [
+     "steps": [
       {
-       "flag": "ch5_pawnshop_index_read",
-       "equals": true
-      },
-      {
-       "any": [
-        {
-         "flag": "ch1_label_watch_seen",
-         "equals": true
-        },
-        {
-         "flag": "ch5_pawnshop_watch_read",
-         "equals": true
-        }
-       ]
-      },
-      {
-       "any": [
-        {
-         "flag": "ch1_label_guitar_seen",
-         "equals": true
-        },
-        {
-         "flag": "ch5_pawnshop_guitar_read",
-         "equals": true
-        }
-       ]
-      },
-      {
-       "any": [
-        {
-         "flag": "ch1_label_raincoat_seen",
-         "equals": true
-        },
-        {
-         "flag": "ch5_pawnshop_raincoat_read",
-         "equals": true
-        }
-       ]
-      },
-      {
-       "any": [
-        {
-         "flag": "ch1_label_fare_seen",
-         "equals": true
-        },
-        {
-         "flag": "ch5_pawnshop_fare_read",
-         "equals": true
-        }
-       ]
+       "do": "say",
+       "speaker": "old_k",
+       "text": "他說明天來，那就留到明天喔。",
+       "ja": "明日来ると言ったんだ。なら明日まで取っとく。",
+       "en": "He said he'd come tomorrow. So I'll keep it till tomorrow."
       }
      ]
-    }
-   }
-  },
-  "ch5_t_choose_labels": {
-   "mode": "animated",
-   "steps": [
+    },
     {
      "do": "say",
      "speaker": "rin",
-     "text": "他連袖口破掉都要寫。……這兩張，怎麼是空的？",
-     "ja": "袖口の破れまで書く人なのに。……この二枚、なんで空っぽなんだ？",
-     "en": "He writes down every frayed cuff. ...Why are these two empty?"
-    },
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "哪兩張標籤變成了空白？",
-     "ja": "どの二枚の札が空白になった？",
-     "en": "Which two tags went blank?"
-    },
-    {
-     "do": "choice",
-     "text": "哪兩張標籤變成了空白？",
-     "default": "leave",
-     "options": [
-      {
-       "id": "watch_guitar",
-       "text": "懷錶和吉他",
-       "explanation": "核對第 01、02 格。",
-       "target": "ch5_t_wrong_labels",
-       "ja": "懐中時計とギター",
-       "en": "Pocket watch and guitar",
-       "explanation_ja": "01 と 02 を照合する。",
-       "explanation_en": "Check slots 01 and 02."
-      },
-      {
-       "id": "watch_raincoat",
-       "text": "懷錶和雨衣",
-       "explanation": "核對第 01、03 格。",
-       "target": "ch5_t_lift_catch",
-       "ja": "懐中時計と雨合羽",
-       "en": "Pocket watch and raincoat",
-       "explanation_ja": "01 と 03 を照合する。",
-       "explanation_en": "Check slots 01 and 03."
-      },
-      {
-       "id": "raincoat_fare",
-       "text": "雨衣和船錢罐",
-       "explanation": "核對第 03、04 格。",
-       "target": "ch5_t_wrong_labels",
-       "ja": "雨合羽と船賃の瓶",
-       "en": "Raincoat and ferry-fare jar",
-       "explanation_ja": "03 と 04 を照合する。",
-       "explanation_en": "Check slots 03 and 04."
-      },
-      {
-       "id": "leave",
-       "text": "先離開",
-       "explanation": "可以再看格號或標籤。",
-       "ja": "いったん離れる",
-       "en": "Step away",
-       "explanation_ja": "番号表や札を見直せる。",
-       "explanation_en": "You can reread the index or the tags."
-      }
-     ],
-     "cancel_choice_on_back": true,
-     "ja": "どの二枚の札が空白になった？",
-     "en": "Which two tags went blank?"
+     "text": "字沒了。……底下壓了好幾層，一次比一次短。",
+     "ja": "字がない。……下に跡が何重にも残ってる。書くたびに短くなってる。",
+     "en": "The writing's gone. ...There are layers pressed underneath, each one shorter."
     }
    ],
-   "overlay": true,
-   "when": {
-    "all": [
-     {
-      "all": [
-       {
-        "flag": "ch5_pawnshop_index_read",
-        "equals": true
-       },
-       {
-        "any": [
-         {
-          "flag": "ch1_label_watch_seen",
-          "equals": true
-         },
-         {
-          "flag": "ch5_pawnshop_watch_read",
-          "equals": true
-         }
-        ]
-       },
-       {
-        "any": [
-         {
-          "flag": "ch1_label_guitar_seen",
-          "equals": true
-         },
-         {
-          "flag": "ch5_pawnshop_guitar_read",
-          "equals": true
-         }
-        ]
-       },
-       {
-        "any": [
-         {
-          "flag": "ch1_label_raincoat_seen",
-          "equals": true
-         },
-         {
-          "flag": "ch5_pawnshop_raincoat_read",
-          "equals": true
-         }
-        ]
-       },
-       {
-        "any": [
-         {
-          "flag": "ch1_label_fare_seen",
-          "equals": true
-         },
-         {
-          "flag": "ch5_pawnshop_fare_read",
-          "equals": true
-         }
-        ]
-       }
-      ]
+   "overlay": true
+  },
+  "ch5_t_raincoat_pressed": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "branch",
+     "when": {
+      "flag": "ch1_label_raincoat_seen",
+      "equals": true
      },
-     {
-      "not": {
-       "flag": "ch5_pawnshop_labels_matched",
-       "equals": true
+     "steps": [
+      {
+       "do": "say",
+       "speaker": "old_k",
+       "text": "擋過一次就夠啦。",
+       "ja": "一度防げば十分さ。",
+       "en": "It did once. That's enough."
       }
-     }
-    ]
-   }
-  },
-  "ch5_t_wrong_labels": {
-   "mode": "animated",
-   "steps": [
+     ]
+    },
     {
      "do": "say",
      "speaker": "rin",
-     "text": "不對，格號對不上。",
-     "ja": "違う、番号が合わない。",
-     "en": "No. The numbers don't match."
+     "text": "這張也是，寫到最後只剩兩個字。",
+     "ja": "これもだ。最後は品物の名前しか書いてない。",
+     "en": "This one too. By the end he only wrote what it was."
     }
    ],
-   "overlay": true,
-   "completion_policy": "main_terminal_results_v1"
+   "overlay": true
   },
   "ch5_t_lift_catch": {
    "mode": "animated",
@@ -1850,217 +1295,9 @@
      "text": "懷錶跟雨衣。……他不會忘記寫的。",
      "ja": "懐中時計と、レインコート。……書き忘れるような人じゃない。",
      "en": "The watch and the raincoat. ...He'd never forget to write one."
-    },
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "第一道滑扣鬆開了。",
-     "ja": "一つ目の留め金が外れた。",
-     "en": "The first catch slid open."
-    },
-    {
-     "do": "sfx",
-     "id": "switch",
-     "volume": -14
     }
    ],
-   "overlay": true,
-   "when": {
-    "all": [
-     {
-      "all": [
-       {
-        "flag": "ch5_pawnshop_index_read",
-        "equals": true
-       },
-       {
-        "any": [
-         {
-          "flag": "ch1_label_watch_seen",
-          "equals": true
-         },
-         {
-          "flag": "ch5_pawnshop_watch_read",
-          "equals": true
-         }
-        ]
-       },
-       {
-        "any": [
-         {
-          "flag": "ch1_label_guitar_seen",
-          "equals": true
-         },
-         {
-          "flag": "ch5_pawnshop_guitar_read",
-          "equals": true
-         }
-        ]
-       },
-       {
-        "any": [
-         {
-          "flag": "ch1_label_raincoat_seen",
-          "equals": true
-         },
-         {
-          "flag": "ch5_pawnshop_raincoat_read",
-          "equals": true
-         }
-        ]
-       },
-       {
-        "any": [
-         {
-          "flag": "ch1_label_fare_seen",
-          "equals": true
-         },
-         {
-          "flag": "ch5_pawnshop_fare_read",
-          "equals": true
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "not": {
-       "flag": "ch5_pawnshop_labels_matched",
-       "equals": true
-      }
-     }
-    ]
-   },
-   "results": [
-    {
-     "kind": "flag",
-     "id": "ch5_pawnshop_labels_matched",
-     "value": true
-    }
-   ],
-   "cancel_on_skip": true,
-   "completion_policy": "main_terminal_results_v1"
-  },
-  "ch5_t_labels_matched": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "01 懷錶和 03 雨衣已勾記，第一道滑扣已開。",
-     "ja": "01 懐中時計と 03 雨合羽は確認済み。一つ目の留め金は開いた。",
-     "en": "01 Pocket watch and 03 Raincoat are marked. The first catch is open."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "flag": "ch5_pawnshop_labels_matched",
-    "equals": true
-   }
-  },
-  "ch5_t_read_fee_receipt": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "這張當舖收據寫著，委託報酬是 800，扣除手續費 80，實領 720。",
-     "ja": "質屋の領収書には、依頼の報酬が800、手数料が80、差引受取額が720とある。",
-     "en": "The pawnshop receipt lists an 800-credit job, an 80-credit fee, and a net payment of 720."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "all": [
-     {
-      "flag": "ch5_pawnshop_labels_matched",
-      "equals": true
-     },
-     {
-      "not": {
-       "flag": "ch5_fee_receipt_read",
-       "equals": true
-      }
-     }
-    ]
-   },
-   "results": [
-    {
-     "kind": "flag",
-     "id": "ch5_fee_receipt_read",
-     "value": true
-    }
-   ],
-   "cancel_on_skip": true,
-   "completion_policy": "main_terminal_results_v1"
-  },
-  "ch5_t_revisit_fee_receipt": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "這張當舖收據寫著，委託報酬是 800，扣除手續費 80，實領 720。",
-     "ja": "質屋の領収書には、依頼の報酬が800、手数料が80、差引受取額が720とある。",
-     "en": "The pawnshop receipt lists an 800-credit job, an 80-credit fee, and a net payment of 720."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "all": [
-     {
-      "flag": "ch5_pawnshop_labels_matched",
-      "equals": true
-     },
-     {
-      "flag": "ch5_fee_receipt_read",
-      "equals": true
-     }
-    ]
-   }
-  },
-  "ch5_t_read_fee_ledger": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "總帳寫著每單撥入 10%，歷年累計 52,000 信用點，留給凜。",
-     "ja": "積立帳には、依頼ごとに10％、累計52,000クレジットを凜のために取り分けたとある。",
-     "en": "The ledger lists 10% from each job and a running total of 52,000 credits, set aside for Rin."
-    },
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "跟收據上同一個章。",
-     "ja": "受領証と同じ判子だ。",
-     "en": "Same stamp as the receipt."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "all": [
-     {
-      "flag": "ch5_pawnshop_labels_matched",
-      "equals": true
-     },
-     {
-      "not": {
-       "flag": "ch5_fee_ledger_read",
-       "equals": true
-      }
-     }
-    ]
-   },
-   "results": [
-    {
-     "kind": "flag",
-     "id": "ch5_fee_ledger_read",
-     "value": true
-    }
-   ],
-   "cancel_on_skip": true,
-   "completion_policy": "main_terminal_results_v1"
+   "overlay": true
   },
   "ch5_t_revisit_fee_ledger": {
    "mode": "animated",
@@ -2068,30 +1305,15 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "總帳寫著每單撥入 10%，歷年累計 52,000 信用點，留給凜。",
-     "ja": "積立帳には、依頼ごとに10％、累計52,000クレジットを凜のために取り分けたとある。",
-     "en": "The ledger lists 10% from each job and a running total of 52,000 credits, set aside for Rin."
-    },
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "跟收據上同一個章。",
-     "ja": "受領証と同じ判子だ。",
-     "en": "Same stamp as the receipt."
+     "text": "總帳攤在常翻的那一頁：每單撥入 10%，歷年累計 52,000 信用點，留給凜。",
+     "ja": "積立帳は、よく開くページで開いていた。依頼ごとに10％、累計52,000クレジットを凛のために取り分けてある。",
+     "en": "The ledger falls open at a well-used page: 10% set aside from each job, 52,000 credits in all, kept for Rin."
     }
    ],
    "overlay": true,
    "when": {
-    "all": [
-     {
-      "flag": "ch5_pawnshop_labels_matched",
-      "equals": true
-     },
-     {
-      "flag": "ch5_fee_ledger_read",
-      "equals": true
-     }
-    ]
+    "flag": "ch5_fee_ledger_compared",
+    "equals": true
    }
   },
   "ch5_t_counter_appraisal_watch_taken": {
@@ -2109,7 +1331,7 @@
    "when": {
     "all": [
      {
-      "flag": "ch5_pawnshop_labels_matched",
+      "flag": "ch5_fee_ledger_compared",
       "equals": true
      },
      {
@@ -2135,7 +1357,7 @@
    "when": {
     "all": [
      {
-      "flag": "ch5_pawnshop_labels_matched",
+      "flag": "ch5_fee_ledger_compared",
       "equals": true
      },
      {
@@ -2161,7 +1383,7 @@
    "when": {
     "all": [
      {
-      "flag": "ch5_pawnshop_labels_matched",
+      "flag": "ch5_fee_ledger_compared",
       "equals": true
      },
      {
@@ -2187,7 +1409,7 @@
    "when": {
     "all": [
      {
-      "flag": "ch5_pawnshop_labels_matched",
+      "flag": "ch5_fee_ledger_compared",
       "equals": true
      },
      {
@@ -2213,7 +1435,7 @@
    "when": {
     "all": [
      {
-      "flag": "ch5_pawnshop_labels_matched",
+      "flag": "ch5_fee_ledger_compared",
       "equals": true
      },
      {
@@ -2239,7 +1461,7 @@
    "when": {
     "all": [
      {
-      "flag": "ch5_pawnshop_labels_matched",
+      "flag": "ch5_fee_ledger_compared",
       "equals": true
      },
      {
@@ -2250,207 +1472,125 @@
    },
    "then": "ch5_dispatch_fee_ledger_page"
   },
-  "ch5_t_need_fee_pages": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "左邊有收據，右邊有本帳。先翻完。",
-     "ja": "左に受領証、右に帳簿。先に全部見よう。",
-     "en": "Receipt on the left, ledger on the right. I should go through both first."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "all": [
-     {
-      "flag": "ch5_pawnshop_labels_matched",
-      "equals": true
-     },
-     {
-      "not": {
-       "all": [
-        {
-         "flag": "ch5_fee_receipt_read",
-         "equals": true
-        },
-        {
-         "flag": "ch5_fee_ledger_read",
-         "equals": true
-        }
-       ]
-      }
-     }
-    ]
-   }
-  },
-  "ch5_t_choose_fee": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "舊收據和總帳蓋著同一個當舖章。",
-     "ja": "古い領収書と積立帳には、同じ質屋の印がある。",
-     "en": "The receipt and the ledger carry the same pawnshop stamp."
-    },
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "八百抽八十。……那八十，都到哪去了？",
-     "ja": "八百から八十。……その八十、どこに行ってたんだ？",
-     "en": "Eighty out of eight hundred. ...Where did all those eighties go?"
-    },
-    {
-     "do": "choice",
-     "text": "八百抽八十。……那八十，都到哪去了？",
-     "default": "leave",
-     "options": [
-      {
-       "id": "gross",
-       "text": "每單的報酬都存了進去。",
-       "explanation": "核對收據的報酬和實領。",
-       "target": "ch5_t_fee_check_receipt",
-       "ja": "依頼の報酬は、毎回全額が積み立てられた。",
-       "en": "The full payment from every job went in.",
-       "explanation_ja": "領収書の報酬額と差引受取額を見比べる。",
-       "explanation_en": "Compare the gross and net payments on the receipt."
-      },
-      {
-       "id": "fee_share",
-       "text": "每單的一成都存進同一本帳。",
-       "explanation": "比較收據的手續費與總帳的比例。",
-       "target": "ch5_t_confirm_fee",
-       "ja": "依頼ごとに一割が、同じ帳簿に積み立てられた。",
-       "en": "One tenth of each job went into the same account.",
-       "explanation_ja": "領収書の手数料と積立帳の割合を比べる。",
-       "explanation_en": "Compare the fee on the receipt with the ledger’s rate."
-      },
-      {
-       "id": "live_balance",
-       "text": "總帳寫的是我現在的餘額。",
-       "explanation": "核對總帳的累計欄。",
-       "target": "ch5_t_fee_check_ledger",
-       "ja": "積立帳に書いてあるのは、私の今の残高だ。",
-       "en": "The ledger shows my current balance.",
-       "explanation_ja": "積立帳の累計欄を確認する。",
-       "explanation_en": "Check the running total in the ledger."
-      },
-      {
-       "id": "leave",
-       "text": "先離開。",
-       "explanation": "單據會留在櫃台。",
-       "ja": "いったん離れる。",
-       "en": "Leave for now.",
-       "explanation_ja": "書類はカウンターに残る。",
-       "explanation_en": "The papers will stay on the counter."
-      }
-     ],
-     "cancel_choice_on_back": true,
-     "ja": "八百から八十。……その八十、どこに行ってたんだ？",
-     "en": "Eighty out of eight hundred. ...Where did all those eighties go?"
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "all": [
-     {
-      "flag": "ch5_pawnshop_labels_matched",
-      "equals": true
-     },
-     {
-      "flag": "ch5_fee_receipt_read",
-      "equals": true
-     },
-     {
-      "flag": "ch5_fee_ledger_read",
-      "equals": true
-     },
-     {
-      "not": {
-       "flag": "ch5_fee_ledger_compared",
-       "equals": true
-      }
-     }
-    ]
-   }
-  },
-  "ch5_t_fee_check_receipt": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "左頁的 720 是實領。請再看報酬和手續費。",
-     "ja": "左の720は差引受取額。報酬と手数料の欄をもう一度見てみよう。",
-     "en": "The 720 on the left is the net payment. Check the gross payment and the fee again."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "all": [
-     {
-      "flag": "ch5_pawnshop_labels_matched",
-      "equals": true
-     },
-     {
-      "flag": "ch5_fee_receipt_read",
-      "equals": true
-     },
-     {
-      "flag": "ch5_fee_ledger_read",
-      "equals": true
-     },
-     {
-      "not": {
-       "flag": "ch5_fee_ledger_compared",
-       "equals": true
-      }
-     }
-    ]
-   },
-   "completion_policy": "main_terminal_results_v1"
-  },
-  "ch5_t_fee_check_ledger": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "右頁的 52,000 是歷年累計。請再看每單撥入的比例。",
-     "ja": "右の52,000はこれまでの累計額。依頼ごとの積立割合を見直そう。",
-     "en": "The 52,000 on the right is the amount accumulated over the years. Check the share from each job."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "all": [
-     {
-      "flag": "ch5_pawnshop_labels_matched",
-      "equals": true
-     },
-     {
-      "flag": "ch5_fee_receipt_read",
-      "equals": true
-     },
-     {
-      "flag": "ch5_fee_ledger_read",
-      "equals": true
-     },
-     {
-      "not": {
-       "flag": "ch5_fee_ledger_compared",
-       "equals": true
-      }
-     }
-    ]
-   },
-   "completion_policy": "main_terminal_results_v1"
-  },
   "ch5_t_confirm_fee": {
    "mode": "animated",
    "steps": [
+    {
+     "do": "branch",
+     "when": {
+      "flag": "appraisal_watch",
+      "equals": "taken"
+     },
+     "steps": [
+      {
+       "do": "say",
+       "speaker": "label",
+       "text": "榕伯　手錶續當一個月",
+       "ja": "榕じい　腕時計　ひと月延長",
+       "en": "Old Banyan — watch, renewed a month"
+      }
+     ]
+    },
+    {
+     "do": "branch",
+     "when": {
+      "flag": "appraisal_watch",
+      "equals": "returned"
+     },
+     "steps": [
+      {
+       "do": "say",
+       "speaker": "label",
+       "text": "榕伯　手錶　退回",
+       "ja": "榕じい　腕時計　返却",
+       "en": "Old Banyan — watch, handed back"
+      }
+     ]
+    },
+    {
+     "do": "branch",
+     "when": {
+      "flag": "appraisal_camera",
+      "equals": "taken"
+     },
+     "steps": [
+      {
+       "do": "say",
+       "speaker": "label",
+       "text": "相機一台　照保證單收",
+       "ja": "カメラ一台　保証書どおり預かり",
+       "en": "One camera — taken on the warranty"
+      }
+     ]
+    },
+    {
+     "do": "branch",
+     "when": {
+      "flag": "appraisal_camera",
+      "equals": "returned"
+     },
+     "steps": [
+      {
+       "do": "say",
+       "speaker": "label",
+       "text": "相機一台　號碼磨過，退回",
+       "ja": "カメラ一台　番号に削り跡、返却",
+       "en": "One camera — serial filed, handed back"
+      }
+     ]
+    },
+    {
+     "do": "branch",
+     "when": {
+      "flag": "appraisal_ring",
+      "equals": "taken"
+     },
+     "steps": [
+      {
+       "do": "say",
+       "speaker": "label",
+       "text": "金戒指一枚　利息當",
+       "ja": "金の指輪一つ　利息が質入れ",
+       "en": "One gold ring — pawned by Vig"
+      }
+     ]
+    },
+    {
+     "do": "branch",
+     "when": {
+      "flag": "appraisal_ring",
+      "equals": "returned"
+     },
+     "steps": [
+      {
+       "do": "say",
+       "speaker": "label",
+       "text": "金戒指一枚　退回",
+       "ja": "金の指輪一つ　返却",
+       "en": "One gold ring — handed back"
+      }
+     ]
+    },
+    {
+     "do": "sfx",
+     "id": "foley_paper",
+     "volume": -18
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "總帳攤在常翻的那一頁：每單撥入 10%，歷年累計 52,000 信用點，留給凜。",
+     "ja": "積立帳は、よく開くページで開いていた。依頼ごとに10％、累計52,000クレジットを凛のために取り分けてある。",
+     "en": "The ledger falls open at a well-used page: 10% set aside from each job, 52,000 credits in all, kept for Rin."
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
     {
      "do": "say",
      "speaker": "rin",
@@ -2466,55 +1606,7 @@
      "en": "So there was never any premium. ...Everybody sits at Pear's counter sooner or later. I'll ask her."
     }
    ],
-   "overlay": true,
-   "when": {
-    "all": [
-     {
-      "flag": "ch5_pawnshop_labels_matched",
-      "equals": true
-     },
-     {
-      "flag": "ch5_fee_receipt_read",
-      "equals": true
-     },
-     {
-      "flag": "ch5_fee_ledger_read",
-      "equals": true
-     },
-     {
-      "not": {
-       "flag": "ch5_fee_ledger_compared",
-       "equals": true
-      }
-     }
-    ]
-   },
-   "results": [
-    {
-     "kind": "flag",
-     "id": "ch5_fee_ledger_compared",
-     "value": true
-    }
-   ],
-   "cancel_on_skip": true,
-   "completion_policy": "main_terminal_results_v1"
-  },
-  "ch5_t_fee_compared": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "第二道滑扣已開。總帳寫著按單存給凜的手續費。",
-     "ja": "二つ目の留め金が外れている。帳簿には、依頼ごとに凜のために積み立てた手数料がある。",
-     "en": "The second latch is open. The ledger records fees set aside for Rin from each job."
-    }
-   ],
-   "overlay": true,
-   "when": {
-    "flag": "ch5_fee_ledger_compared",
-    "equals": true
-   }
+   "overlay": true
   },
   "ch5_t_pear_wait": {
    "mode": "animated",
@@ -6871,484 +5963,6 @@
     "equals": true
    }
   },
-  "ch5_dispatch_watch": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {
-      "flag": "ch1_label_watch_seen",
-      "equals": true
-     },
-     "target": "ch5_t_watch_compare"
-    },
-    {
-     "when": {
-      "flag": "ch5_pawnshop_watch_read",
-      "equals": true
-     },
-     "target": "ch5_t_watch_revisit"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "all": [
-         {
-          "not": {
-           "flag": "ch1_label_watch_seen",
-           "equals": true
-          }
-         },
-         {
-          "not": {
-           "flag": "ch5_pawnshop_watch_read",
-           "equals": true
-          }
-         }
-        ]
-       },
-       {
-        "not": {
-         "flag": "ch5_pawnshop_watch_read",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch5_t_watch"
-    }
-   ]
-  },
-  "ch5_dispatch_guitar": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {
-      "flag": "ch1_label_guitar_seen",
-      "equals": true
-     },
-     "target": "ch5_t_guitar_compare"
-    },
-    {
-     "when": {
-      "flag": "ch5_pawnshop_guitar_read",
-      "equals": true
-     },
-     "target": "ch5_t_guitar_revisit"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "all": [
-         {
-          "not": {
-           "flag": "ch1_label_guitar_seen",
-           "equals": true
-          }
-         },
-         {
-          "not": {
-           "flag": "ch5_pawnshop_guitar_read",
-           "equals": true
-          }
-         }
-        ]
-       },
-       {
-        "not": {
-         "flag": "ch5_pawnshop_guitar_read",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch5_t_guitar"
-    }
-   ]
-  },
-  "ch5_dispatch_raincoat": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {
-      "flag": "ch1_label_raincoat_seen",
-      "equals": true
-     },
-     "target": "ch5_t_raincoat_compare"
-    },
-    {
-     "when": {
-      "flag": "ch5_pawnshop_raincoat_read",
-      "equals": true
-     },
-     "target": "ch5_t_raincoat_revisit"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "all": [
-         {
-          "not": {
-           "flag": "ch1_label_raincoat_seen",
-           "equals": true
-          }
-         },
-         {
-          "not": {
-           "flag": "ch5_pawnshop_raincoat_read",
-           "equals": true
-          }
-         }
-        ]
-       },
-       {
-        "not": {
-         "flag": "ch5_pawnshop_raincoat_read",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch5_t_raincoat"
-    }
-   ]
-  },
-  "ch5_dispatch_fare": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {
-      "flag": "ch1_label_fare_seen",
-      "equals": true
-     },
-     "target": "ch5_t_fare_compare"
-    },
-    {
-     "when": {
-      "flag": "ch5_pawnshop_fare_read",
-      "equals": true
-     },
-     "target": "ch5_t_fare_revisit"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "all": [
-         {
-          "not": {
-           "flag": "ch1_label_fare_seen",
-           "equals": true
-          }
-         },
-         {
-          "not": {
-           "flag": "ch5_pawnshop_fare_read",
-           "equals": true
-          }
-         }
-        ]
-       },
-       {
-        "not": {
-         "flag": "ch5_pawnshop_fare_read",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch5_t_fare"
-    }
-   ]
-  },
-  "ch5_dispatch_shelf_index": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {
-      "all": [
-       {
-        "not": {
-         "flag": "ch5_pawnshop_index_read",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch5_pawnshop_index_read",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch5_t_read_index"
-    },
-    {
-     "when": {
-      "flag": "ch5_pawnshop_index_read",
-      "equals": true
-     },
-     "target": "ch5_t_revisit_index"
-    }
-   ]
-  },
-  "ch5_dispatch_inventory_board": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {
-      "flag": "ch5_fee_ledger_compared",
-      "equals": true
-     },
-     "target": "ch5_t_fee_compared"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "flag": "ch5_pawnshop_labels_matched",
-        "equals": true
-       },
-       {
-        "flag": "ch5_fee_receipt_read",
-        "equals": true
-       },
-       {
-        "flag": "ch5_fee_ledger_read",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch5_fee_ledger_compared",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch5_t_choose_fee"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "flag": "ch5_pawnshop_labels_matched",
-        "equals": true
-       },
-       {
-        "not": {
-         "all": [
-          {
-           "flag": "ch5_fee_receipt_read",
-           "equals": true
-          },
-          {
-           "flag": "ch5_fee_ledger_read",
-           "equals": true
-          }
-         ]
-        }
-       }
-      ]
-     },
-     "target": "ch5_t_need_fee_pages"
-    },
-    {
-     "when": {
-      "flag": "ch5_pawnshop_labels_matched",
-      "equals": true
-     },
-     "target": "ch5_t_labels_matched"
-    },
-    {
-     "when": {
-      "not": {
-       "flag": "ch5_pawnshop_index_read",
-       "equals": true
-      }
-     },
-     "target": "ch5_t_need_index"
-    },
-    {
-     "when": {
-      "not": {
-       "all": [
-        {
-         "flag": "ch5_pawnshop_index_read",
-         "equals": true
-        },
-        {
-         "any": [
-          {
-           "flag": "ch1_label_watch_seen",
-           "equals": true
-          },
-          {
-           "flag": "ch5_pawnshop_watch_read",
-           "equals": true
-          }
-         ]
-        },
-        {
-         "any": [
-          {
-           "flag": "ch1_label_guitar_seen",
-           "equals": true
-          },
-          {
-           "flag": "ch5_pawnshop_guitar_read",
-           "equals": true
-          }
-         ]
-        },
-        {
-         "any": [
-          {
-           "flag": "ch1_label_raincoat_seen",
-           "equals": true
-          },
-          {
-           "flag": "ch5_pawnshop_raincoat_read",
-           "equals": true
-          }
-         ]
-        },
-        {
-         "any": [
-          {
-           "flag": "ch1_label_fare_seen",
-           "equals": true
-          },
-          {
-           "flag": "ch5_pawnshop_fare_read",
-           "equals": true
-          }
-         ]
-        }
-       ]
-      }
-     },
-     "target": "ch5_t_need_labels"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "all": [
-         {
-          "flag": "ch5_pawnshop_index_read",
-          "equals": true
-         },
-         {
-          "any": [
-           {
-            "flag": "ch1_label_watch_seen",
-            "equals": true
-           },
-           {
-            "flag": "ch5_pawnshop_watch_read",
-            "equals": true
-           }
-          ]
-         },
-         {
-          "any": [
-           {
-            "flag": "ch1_label_guitar_seen",
-            "equals": true
-           },
-           {
-            "flag": "ch5_pawnshop_guitar_read",
-            "equals": true
-           }
-          ]
-         },
-         {
-          "any": [
-           {
-            "flag": "ch1_label_raincoat_seen",
-            "equals": true
-           },
-           {
-            "flag": "ch5_pawnshop_raincoat_read",
-            "equals": true
-           }
-          ]
-         },
-         {
-          "any": [
-           {
-            "flag": "ch1_label_fare_seen",
-            "equals": true
-           },
-           {
-            "flag": "ch5_pawnshop_fare_read",
-            "equals": true
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "not": {
-         "flag": "ch5_pawnshop_labels_matched",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch5_t_choose_labels"
-    }
-   ]
-  },
-  "ch5_dispatch_fee_receipt": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {
-      "all": [
-       {
-        "all": [
-         {
-          "flag": "ch5_pawnshop_labels_matched",
-          "equals": true
-         },
-         {
-          "not": {
-           "flag": "ch5_fee_receipt_read",
-           "equals": true
-          }
-         }
-        ]
-       },
-       {
-        "not": {
-         "flag": "ch5_fee_receipt_read",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch5_t_read_fee_receipt"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "flag": "ch5_pawnshop_labels_matched",
-        "equals": true
-       },
-       {
-        "flag": "ch5_fee_receipt_read",
-        "equals": true
-       }
-      ]
-     },
-     "target": "ch5_t_revisit_fee_receipt"
-    }
-   ]
-  },
   "ch5_dispatch_fee_ledger": {
    "mode": "dispatch",
    "routes": [
@@ -7356,7 +5970,7 @@
      "when": {
       "all": [
        {
-        "flag": "ch5_pawnshop_labels_matched",
+        "flag": "ch5_fee_ledger_compared",
         "equals": true
        },
        {
@@ -7371,7 +5985,7 @@
      "when": {
       "all": [
        {
-        "flag": "ch5_pawnshop_labels_matched",
+        "flag": "ch5_fee_ledger_compared",
         "equals": true
        },
        {
@@ -7384,43 +5998,8 @@
     },
     {
      "when": {
-      "all": [
-       {
-        "all": [
-         {
-          "flag": "ch5_pawnshop_labels_matched",
-          "equals": true
-         },
-         {
-          "not": {
-           "flag": "ch5_fee_ledger_read",
-           "equals": true
-          }
-         }
-        ]
-       },
-       {
-        "not": {
-         "flag": "ch5_fee_ledger_read",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch5_t_read_fee_ledger"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "flag": "ch5_pawnshop_labels_matched",
-        "equals": true
-       },
-       {
-        "flag": "ch5_fee_ledger_read",
-        "equals": true
-       }
-      ]
+      "flag": "ch5_fee_ledger_compared",
+      "equals": true
      },
      "target": "ch5_t_revisit_fee_ledger"
     }
@@ -7431,43 +6010,8 @@
    "routes": [
     {
      "when": {
-      "all": [
-       {
-        "all": [
-         {
-          "flag": "ch5_pawnshop_labels_matched",
-          "equals": true
-         },
-         {
-          "not": {
-           "flag": "ch5_fee_ledger_read",
-           "equals": true
-          }
-         }
-        ]
-       },
-       {
-        "not": {
-         "flag": "ch5_fee_ledger_read",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch5_t_read_fee_ledger"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "flag": "ch5_pawnshop_labels_matched",
-        "equals": true
-       },
-       {
-        "flag": "ch5_fee_ledger_read",
-        "equals": true
-       }
-      ]
+      "flag": "ch5_fee_ledger_compared",
+      "equals": true
      },
      "target": "ch5_t_revisit_fee_ledger"
     }
@@ -7480,7 +6024,7 @@
      "when": {
       "all": [
        {
-        "flag": "ch5_pawnshop_labels_matched",
+        "flag": "ch5_fee_ledger_compared",
         "equals": true
        },
        {
@@ -7495,7 +6039,7 @@
      "when": {
       "all": [
        {
-        "flag": "ch5_pawnshop_labels_matched",
+        "flag": "ch5_fee_ledger_compared",
         "equals": true
        },
        {
@@ -7515,7 +6059,7 @@
      "when": {
       "all": [
        {
-        "flag": "ch5_pawnshop_labels_matched",
+        "flag": "ch5_fee_ledger_compared",
         "equals": true
        },
        {
@@ -7530,7 +6074,7 @@
      "when": {
       "all": [
        {
-        "flag": "ch5_pawnshop_labels_matched",
+        "flag": "ch5_fee_ledger_compared",
         "equals": true
        },
        {
