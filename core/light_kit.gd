@@ -4,6 +4,7 @@ extends RefCounted
 ## 光源一律使用加法混合（ADD），不需整體壓暗畫面，維持遊戲可讀性。
 
 const TEXTURE_SIZE := 128
+const LIGHT_GRADIENT_POINTS := 24
 ## 發光倍率的上限（敵人預兆的警示光最亮到 3.5）。
 const HDR_PEAK_MAX := 3.5
 const DEFAULT_GLOW_THRESHOLD := 1.0
@@ -32,6 +33,7 @@ const POWER_RAMP := 0.1
 const LIGHT_HEIGHT := 140.0
 
 static var _soft_texture: GradientTexture2D
+static var _light_texture: GradientTexture2D
 ## 角色（骨架零件）的補光倍率，由 LightingController 依環境光與區段的 character_floor 更新。
 ## 環境光很暗時把角色零件的亮度往上補，確保玩家與敵人永遠有最低可讀亮度。
 static var character_fill := 1.0
@@ -79,6 +81,27 @@ static func soft_texture() -> GradientTexture2D:
 	return _soft_texture
 
 
+## 點光源用的光暈（BG-141）：照出來的亮度和 soft_texture 一樣，但開根號後分給顏色與透明度兩邊（引擎把兩者相乘）。
+## 光源貼圖只有 8 位元：全放在透明度時，光池最外圈會從 0 直接跳一階，暗處的牆與天空上看得到一圈圈的弧線。
+static func light_texture() -> GradientTexture2D:
+	if _light_texture == null:
+		var source := soft_texture().gradient
+		var gradient := Gradient.new()
+		gradient.remove_point(1)
+		for i in LIGHT_GRADIENT_POINTS + 1:
+			# 越靠外圈點越密：開根號的曲線在接近零的地方最陡。
+			var at := 1.0 - pow(1.0 - float(i) / LIGHT_GRADIENT_POINTS, 2.0)
+			var level := sqrt(source.sample(at).a)
+			if i == 0:
+				gradient.set_offset(0, 0.0)
+				gradient.set_color(0, Color(level, level, level, level))
+			else:
+				gradient.add_point(at, Color(level, level, level, level))
+		_light_texture = soft_texture().duplicate()
+		_light_texture.gradient = gradient
+	return _light_texture
+
+
 ## 光錐貼圖：頂點在貼圖中心、朝 +X 照出去的光錐（槍燈用）。cone_degrees 是整個光錐的張角。
 ## 頂點附近刻意是暗的（拿燈的人自己不會被照到過曝），往外先變亮再隨距離變暗；兩側邊緣柔和。
 ## 同一個張角共用同一張貼圖（以 2 度為一級）。
@@ -97,7 +120,8 @@ static func cone_texture(cone_degrees: float) -> ImageTexture:
 			var across := absf(offset.angle())
 			var side := 1.0 - smoothstep(half * CONE_SOFT_EDGE, half, across)
 			var along := smoothstep(CONE_APEX_DARK, CONE_APEX_FULL, distance) * pow(clampf(1.0 - distance, 0.0, 1.0), 1.3)
-			image.set_pixel(x, y, Color(1, 1, 1, side * along))
+			var level := sqrt(side * along)  # 分給顏色與透明度，理由同 light_texture
+			image.set_pixel(x, y, Color(level, level, level, level))
 	var texture := ImageTexture.create_from_image(image)
 	_cone_textures[step] = texture
 	return texture
@@ -116,8 +140,30 @@ const SCENE_LIGHTS := &"scene_lights"
 ## 朝某個方向照的光（槍燈）的群組與它記在光源上的資料。
 const AIMED_LIGHTS := &"aimed_lights"
 const SHADOW_OCCLUDERS := &"light_shadow_occluders"
+## 開槍、爆炸、電光這些一閃就滅的光（共用光源池）：影子在亮著的那幾格跟著它走。
+const FLASH_LIGHTS := &"flash_lights"
+const FLASH_MIN_ENERGY := 0.12
 const META_REACH := &"aimed_reach"
 const META_HALF_ANGLE := &"aimed_half_angle"
+
+
+## 把特效容器裡的光源池登記成閃光（關卡綁定特效容器之後呼叫一次）。
+static func mark_flashes(container: Node) -> void:
+	for node: Node in container.get_children():
+		if node is PointLight2D:
+			node.add_to_group(FLASH_LIGHTS)
+
+
+## 目前最亮的閃光；沒有就是 null。
+static func brightest_flash(tree: SceneTree) -> PointLight2D:
+	var best: PointLight2D = null
+	var energy := FLASH_MIN_ENERGY
+	for node: Node in tree.get_nodes_in_group(FLASH_LIGHTS):
+		var light := node as PointLight2D
+		if light != null and light.enabled and light.energy > energy and light.is_visible_in_tree():
+			energy = light.energy
+			best = light
+	return best
 
 
 ## Register the renderer's actual polygon; group membership follows the node's lifetime.
@@ -164,7 +210,7 @@ const META_WANTS_SHADOW := &"wants_shadow"
 ## managed = false 的光源不受預算管理（玩家自己的光、戰鬥特效的光源池）。
 static func create_point_light(color: Color, radius: float, energy: float, shadows := false, managed := true) -> PointLight2D:
 	var light := PointLight2D.new()
-	light.texture = soft_texture()
+	light.texture = light_texture()
 	light.texture_scale = maxf(0.05, radius * 2.0 / TEXTURE_SIZE)
 	light.color = color
 	light.energy = energy

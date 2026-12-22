@@ -98,14 +98,13 @@ func shadow_rects() -> Array[Rect2]:
 
 
 func _draw_chunk(canvas: CanvasItem, rect: Rect2) -> void:
-	var soft := LightKit.soft_texture()
 	for shadow in _shadows:
 		var area: Rect2 = shadow["rect"]
 		# 跨區塊的陰影只由中心所在的那一塊畫，不會重疊成兩倍深。
 		var center := area.get_center().x
 		if center < rect.position.x or center >= rect.end.x:
 			continue
-		canvas.draw_texture_rect(soft, area, false, Color(0.0, 0.0, 0.0, float(shadow["alpha"])))
+		canvas.draw_texture_rect(ShadowPaint.contact_texture(), area, false, Color(ShadowPaint.TINT, float(shadow["alpha"])))
 
 
 ## 會被搬走的擺設自己的接地陰影：掛在擺設底下，畫法和整區的一樣。
@@ -121,4 +120,4 @@ class Carried:
 
 	func _draw() -> void:
 		for shadow in _prints:
-			draw_texture_rect(LightKit.soft_texture(), shadow["rect"], false, Color(0.0, 0.0, 0.0, float(shadow["alpha"])))
+			draw_texture_rect(ShadowPaint.contact_texture(), shadow["rect"], false, Color(ShadowPaint.TINT, float(shadow["alpha"])))

@@ -472,6 +472,7 @@ class Stage:
 
 	func _actor_entered(node: Node) -> void:
 		if node is CutsceneActor:
+			node.stage_lights = _local_lights
 			# Production builds the rig before entering; fixtures may set it up later.
 			var callback := _actor_visual_entered.bind(node)
 			if not node.child_entered_tree.is_connected(callback):

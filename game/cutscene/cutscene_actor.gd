@@ -7,6 +7,8 @@ extends Node2D
 const STAGE_SHADOW_HALF_WIDTH := 11.0
 const STAGE_SHADOW_LYING := 2.4
 const STAGE_SHADOW_SINK := 4.0
+## 身體貼著地面的姿勢：影子是整個身體一片，不分兩隻腳。
+const LYING_POSES: Array[StringName] = [&"dead", &"lie", &"lie_pillow", &"lie_hurt", &"carried"]
 const POSES: PackedStringArray = ["idle", "walk", "run", "crouch", "aim_up", "block", "dead", "jump", "sit", "lean", "squat", "stoop", "wave", "listen", "rest", "kneel", "low_kneel", "kneel_both", "lie", "lie_pillow", "lie_hurt", "slump", "carried", "half_squat"]
 const BREATH_PERIOD := 3.2
 const MAX_PHASE := 10.0
@@ -35,6 +37,12 @@ var _settle_synced := false
 var _settle_wait := 0
 var facing := 1
 var rig: CharacterRig
+## 舞台自己的燈（影子往背光側拖）；由舞台在演員進場時交進來。
+var stage_lights: Array[PointLight2D] = []
+var _shadow_spans := PackedVector3Array([Vector3.ZERO])
+var _shadow_feet := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
+var _drawn_lean := Vector2.ZERO
+var _drawn_feet := Vector2.ZERO
 var _input := RigInput.new()
 var _portrait: Sprite2D
 var _t := 0.0
@@ -318,7 +326,7 @@ func _advance_stage_actor(delta: float) -> void:
 			_reaches[0].apply(self, 0.0)  # 後手可能讓上身傾了，前手照新的肩膀位置再對一次
 	elif _portrait != null:
 		_portrait.position.y = -32.0 + sin(_t * TAU / BREATH_PERIOD) * 0.8
-	if position != _last_position or pose != _shadow_pose:
+	if position != _last_position or pose != _shadow_pose or _shadow_changed():
 		_shadow_pose = pose
 		queue_redraw()
 	_last_position = position
@@ -339,8 +347,8 @@ func refresh_bound_contacts() -> void:
 		reach.refresh_binding(self)
 
 
-## 舞台上的接觸陰影（只有登記了地面線的舞台才畫）：落在演員正下方的地面線上，離地越高越小越淡；倒地時較寬。
-## 關卡裡的人物不走這裡，由 ContactShadow 依實際地形處理。
+## 舞台上腳下的影子（只有登記了地面線的舞台才畫）：和關卡同一套畫法（ShadowPaint）——每隻腳一片深影、整個身體一片淡影，
+## 加上往舞台燈光背面拖出去的一道；離地越高越散越淡。關卡裡的人物由 ContactShadow 依實際地形處理。
 func _draw() -> void:
 	if is_nan(ground_y) or scale.y <= 0.0:
 		return
@@ -348,10 +356,46 @@ func _draw() -> void:
 	if drop < -STAGE_SHADOW_SINK or drop > ContactShadow.MAX_DROP:
 		return
 	var height := clampf(drop / ContactShadow.MAX_DROP, 0.0, 1.0)
-	var half := STAGE_SHADOW_HALF_WIDTH * (STAGE_SHADOW_LYING if pose in [&"dead", &"lie", &"lie_pillow", &"lie_hurt", &"carried"] else 1.0) * lerpf(1.0, ContactShadow.HEIGHT_SHRINK, height)
-	var size := Vector2(half * 2.0, half * 2.0 * ContactShadow.FLATTEN)
-	draw_texture_rect(LightKit.soft_texture(), Rect2(Vector2(-half, drop - size.y * 0.5 + 1.0), size), false,
-			Color(0.0, 0.0, 0.0, ContactShadow.BASE_ALPHA * pow(1.0 - height, 1.5)))
+	var lying := pose in LYING_POSES
+	var half := STAGE_SHADOW_HALF_WIDTH * (STAGE_SHADOW_LYING if lying else 1.0) * lerpf(1.0, ContactShadow.HEIGHT_SPREAD, height)
+	var strength := pow(1.0 - height, 1.5)
+	var grounded := clampf(1.0 - absf(drop) / ContactShadow.LIFT_FADE, 0.0, 1.0)
+	_shadow_spans[0] = Vector3(-half - ShadowPaint.MAX_LEAN, half + ShadowPaint.MAX_LEAN, drop)
+	var lean := _stage_lean()
+	if lean.y > 0.0:
+		ShadowPaint.streak(self, 0.0, signf(lean.x) * half + lean.x, _shadow_spans, ContactShadow.LEAN_ALPHA * lean.y * grounded)
+	var feet := not lying and pose != &"sit" and ShadowPaint.feet_of(rig, self, _shadow_feet)
+	ShadowPaint.patch(self, -half, half, _shadow_spans, (lerpf(ContactShadow.BASE_ALPHA, ContactShadow.BODY_ALPHA, grounded) if feet else ContactShadow.BASE_ALPHA) * strength)
+	if feet:
+		for foot in _shadow_feet:
+			ShadowPaint.patch(self, foot.x - ShadowPaint.FOOT_HALF, foot.x + ShadowPaint.FOOT_HALF, _shadow_spans,
+					ContactShadow.BASE_ALPHA * grounded * ShadowPaint.foot_weight(foot.y))
+
+
+## 站在原地換腳、舞台的燈變亮變暗時，影子也要跟著重畫。
+func _shadow_changed() -> bool:
+	if is_nan(ground_y):
+		return false
+	var lean := _stage_lean()
+	var changed := not lean.is_equal_approx(_drawn_lean)
+	_drawn_lean = lean
+	if ShadowPaint.feet_of(rig, self, _shadow_feet):
+		var feet := _shadow_feet[0] + _shadow_feet[1]
+		changed = changed or feet.distance_squared_to(_drawn_feet) > 0.25
+		if changed:
+			_drawn_feet = feet
+	return changed
+
+
+## 舞台上最亮的那盞燈把影子拖向哪裡（舞台的燈由 StageLibrary 交進來；沒有燈的舞台只有腳下的影子）。
+func _stage_lean() -> Vector2:
+	var best := Vector2.ZERO
+	for light in stage_lights:
+		if is_instance_valid(light) and light.enabled:
+			var pull := ShadowPaint.lean(light.position, light.texture_scale * LightKit.TEXTURE_SIZE * 0.5, light.energy, Vector2(position.x, ground_y))
+			if pull.y > best.y:
+				best = pull
+	return best
 
 
 func _apply_pose(velocity: Vector2) -> void:

@@ -4,7 +4,9 @@ extends RefCounted
 
 const DECK_DEPTH := 4.0
 const BEAM_DEPTH := 12.0
-const SHADOW_DEPTH := 17.0
+## 平台把光擋住，下方貼著背牆的地方暗下來：多深（像素）、最深的地方多暗。只畫在真的有背牆的範圍。
+const UNDER_DEPTH := 34.0
+const UNDER_ALPHA := 0.62
 const MOUNT_REACH := 14.0
 const MOUNT_INSET := 11.0
 const SUPPORT_SPACING := 76.0
@@ -41,6 +43,7 @@ var _decks_by_chunk: Dictionary[int, Array] = {}
 var _supports_by_chunk: Dictionary[int, Array] = {}
 var _tile: int
 var _layout: LevelLayout
+var _walls: BackWallGeometry
 var _theme: EnvironmentTheme
 var _material_boundaries := PackedFloat32Array()
 ## 地圖的材質覆蓋區（格子範圍與材質）：走道落在裡面就整塊用那個材質，例如木踏板。
@@ -49,6 +52,7 @@ var _regions: Array[Dictionary] = []
 
 func build(layout: LevelLayout, theme: EnvironmentTheme, walls: BackWallGeometry, decks: Array[Rect2], regions: Array[Dictionary] = []) -> void:
 	_layout = layout
+	_walls = walls
 	_tile = layout.tile_size
 	_theme = theme
 	_material_boundaries.clear()
@@ -73,6 +77,7 @@ func build(layout: LevelLayout, theme: EnvironmentTheme, walls: BackWallGeometry
 
 
 func draw_supports(canvas: CanvasItem, area: Rect2) -> void:
+	_shade_under(canvas, area)
 	for support: Support in _supports_by_chunk.get(_chunk_at(area.position.x), []):
 		match support.kind:
 			SupportKind.WALL:
@@ -83,12 +88,23 @@ func draw_supports(canvas: CanvasItem, area: Rect2) -> void:
 				_draw_post(canvas, support)
 
 
+## 平台底下的暗處：從鋼梁下緣往下漸漸散開，兩端也散開；下方很近的地方就有地面時跟著變淺。
+func _shade_under(canvas: CanvasItem, area: Rect2) -> void:
+	if _walls == null:
+		return
+	for deck: Rect2 in _decks_by_chunk.get(_chunk_at(area.position.x), []):
+		var top := deck.position.y + BEAM_DEPTH - 1.0
+		var band := Rect2(deck.position.x, top, deck.size.x, UNDER_DEPTH).intersection(area)
+		for wall in _walls.support_rects:
+			if wall.intersects(band):
+				ShadowPaint.shade(canvas, Vector3(deck.position.x, deck.end.x, top), UNDER_DEPTH, wall.intersection(area), UNDER_ALPHA)
+
+
 func draw_decks(canvas: CanvasItem, area: Rect2, texture_for: Callable) -> void:
 	for full: Rect2 in _decks_by_chunk.get(_chunk_at(area.position.x), []):
 		var left := maxf(area.position.x, full.position.x)
 		var right := minf(area.end.x, full.end.x)
 		var y := full.position.y
-		_band(canvas, left, y + BEAM_DEPTH, right - left, SHADOW_DEPTH - BEAM_DEPTH, CONTACT_SHADOW)
 		_band(canvas, left, y, right - left, BEAM_DEPTH, OUTLINE)
 		_draw_material_faces(canvas, left, right, y, texture_for)
 		var first_module := maxi(1, ceili((left - full.position.x - 1.0) / MODULE_SPACING))

@@ -22,6 +22,13 @@ var _theme: EnvironmentTheme
 var _material_textures: Dictionary[String, Texture2D] = {}
 ## 材質覆蓋區：{ "rect": Rect2i（格）, "material": TerrainMaterialData }。例如貨櫃、天花板用不同於區段的材質。
 var _regions: Array[Dictionary] = []
+## 這張地圖有自己的地面剖面（GroundSection）：由它畫走道下方，不另外補光。
+var has_ground_section := false
+## 牆腳與天花板下緣的暗處：背牆接到地面、天花板的地方光照不進去（像素與最深的不透明度）。
+const FOOT_DEPTH := 14.0
+const FOOT_ALPHA := 0.4
+const CEILING_DEPTH := 26.0
+const CEILING_ALPHA := 0.5
 
 
 func build(layout: LevelLayout, theme: EnvironmentTheme = null, regions: Array[Dictionary] = []) -> void:
@@ -55,6 +62,11 @@ func build(layout: LevelLayout, theme: EnvironmentTheme = null, regions: Array[D
 		platform_body.add_child(_make_shape(top, true))
 	_platform_decks.build(layout, theme, wall_geometry, _platform_rects, _regions)
 	build_chunks(Rect2(Vector2.ZERO, layout.pixel_size()))
+	if not has_ground_section:
+		var face := GroundFace.new()
+		face.name = "GroundFace"
+		add_child(face)
+		face.build(self, _solid_rects, Rect2(Vector2.ZERO, layout.pixel_size()), _tile)
 	# 亮邊自成一層，自發光；本體的頂面線改由它負責。
 	var edges := TerrainEdges.new()
 	edges.name = "Edges"
@@ -115,6 +127,7 @@ func _make_occluder(rect: Rect2) -> LightOccluder2D:
 
 
 func _draw_chunk(canvas: CanvasItem, area: Rect2) -> void:
+	_shade_room_edges(canvas, area)
 	_platform_decks.draw_supports(canvas, area)
 	if _theme != null and not _theme.zones.is_empty():
 		_draw_themed_chunk(canvas, area)
@@ -133,6 +146,48 @@ func _draw_chunk(canvas: CanvasItem, area: Rect2) -> void:
 			x += _tile * 2.0
 		canvas.draw_rect(rect, Palette.TERRAIN_EDGE, false, 1.0)
 	_platform_decks.draw_decks(canvas, area, _material_texture)
+
+
+## 背牆接到實心地面與天花板的那一條暗下來，房間才有深度。只畫在有背牆的地方；露天沒有牆就沒有。
+func _shade_room_edges(canvas: CanvasItem, area: Rect2) -> void:
+	if wall_geometry == null:
+		return
+	var walls: Array[Rect2] = []
+	for wall in wall_geometry.support_rects:
+		var seen := wall.intersection(area)
+		if seen.has_area():
+			walls.append(seen)
+	for full in _solid_rects:
+		var rect := full.intersection(area)
+		if not rect.has_area():
+			continue
+		if is_equal_approx(rect.position.y, full.position.y):
+			for run in _open_runs(rect, int(full.position.y / _tile) - 1):
+				for wall in walls:
+					ShadowPaint.shade(canvas, Vector3(run.x, run.y, full.position.y), -FOOT_DEPTH, wall, FOOT_ALPHA, false)
+		if is_equal_approx(rect.end.y, full.end.y):
+			for run in _open_runs(rect, int(full.end.y / _tile)):
+				for wall in walls:
+					ShadowPaint.shade(canvas, Vector3(run.x, run.y, full.end.y), CEILING_DEPTH, wall, CEILING_ALPHA, false)
+
+
+## piece 的左右範圍裡，第 row 列不是實心的連續段（起點 x、終點 x）。
+func _open_runs(piece: Rect2, row: int) -> Array[Vector2]:
+	var runs: Array[Vector2] = []
+	var start := -1.0
+	var x := piece.position.x
+	while x < piece.end.x:
+		var column := int(floor(x / _tile))
+		var open := row >= 0 and row < _layout.height and not _is_solid(column, row)
+		if open and start < 0.0:
+			start = x
+		elif not open and start >= 0.0:
+			runs.append(Vector2(start, x))
+			start = -1.0
+		x = minf(float(column + 1) * _tile, piece.end.x)
+	if start >= 0.0:
+		runs.append(Vector2(start, piece.end.x))
+	return runs
 
 
 # ---------------------------------------------------------------------------

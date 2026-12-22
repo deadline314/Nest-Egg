@@ -279,7 +279,7 @@ func _build_entry() -> void:
 	# 牆上的影子畫在背牆與牆面裝飾之上、擺設與角色之下。
 	var wall_shadows := WallShadows.new()
 	wall_shadows.name = "WallShadows"
-	wall_shadows.setup(_scenery_walls.support_rects)
+	wall_shadows.setup(_scenery_walls.support_rects, _layout)
 	_world.add_child(wall_shadows)
 	scenery_start = _world.get_child_count()
 	await _spawn_props()
@@ -291,6 +291,7 @@ func _build_entry() -> void:
 	terrain.z_index = WorldLayers.TERRAIN
 	_world.add_child(terrain)
 	terrain.wall_geometry = back_wall.geometry
+	terrain.has_ground_section = data.load_layout_value("ground_section") != null
 	terrain.build(_layout, data.environment, data.load_regions())
 	_spawn_ground_section()
 	_world.add_child(_prop_grounding)
@@ -318,6 +319,7 @@ func _build_entry() -> void:
 	fx.z_index = WorldLayers.FX
 	_world.add_child(fx)
 	Fx.bind_container(fx)
+	LightKit.mark_flashes(fx)
 
 	_spawn_atmosphere()
 	_foreground = ForegroundLayer.new()

@@ -23,6 +23,8 @@ uniform float pulse_aberration = 0.0;
 uniform float pulse_vignette = 0.0;
 
 const float CONTRAST_PIVOT = 0.3;
+// 暗部保留多少直線壓暗的狠勁：0＝最柔，1＝和直線一樣會切成純黑。
+const float TOE_BITE = 0.4;
 // 鮮豔到多少開始保留飽和度、多少完全保留；太暗的像素（接近黑）不算鮮豔。
 const float VIVID_FROM = 0.45;
 const float VIVID_TO = 0.7;
@@ -83,9 +85,11 @@ void fragment() {
 
 	vec3 color;
 	vec2 shift = centered * (aberration + pulse_aberration) * edge;
-	color.r = texture(screen_tex, uv + shift).r;
-	color.g = texture(screen_tex, uv).g;
-	color.b = texture(screen_tex, uv - shift).b;
+	color = texture(screen_tex, uv).rgb;
+	if (aberration + pulse_aberration > 0.0) {
+		color.r = texture(screen_tex, uv + shift).r;
+		color.b = texture(screen_tex, uv - shift).b;
+	}
 
 	float luma = dot(color, vec3(0.2126, 0.7152, 0.0722));
 	// 區域的降飽和只作用在場景（BG-78）：本來就很鮮豔的顏色（危險預兆的紅、主角的霓虹與頭髮、敵人的識別色、互動標記）
@@ -104,7 +108,12 @@ void fragment() {
 	if (peak > GAMEPLAY_PEAK) {
 		color *= mix(1.0, GAMEPLAY_PEAK / peak, keep * danger_hue(shown));
 	}
-	color = max((color - vec3(CONTRAST_PIVOT)) * contrast + vec3(CONTRAST_PIVOT), vec3(0.0));
+	// 對比（BG-141）：亮部照直線拉開；比支點暗的用同一個斜率的曲線往黑靠近，永遠不會到零。
+	// 直線會把線性值約 0.05 以下（螢幕上還看得見的深灰）全部切成純黑，平台下方、柱子旁與地板就變成一整塊黑。
+	vec3 lifted = (color - vec3(CONTRAST_PIVOT)) * contrast + vec3(CONTRAST_PIVOT);
+	vec3 toe = CONTRAST_PIVOT * pow(clamp(color / CONTRAST_PIVOT, vec3(0.0), vec3(1.0)), vec3(contrast));
+	toe = mix(toe, max(lifted, vec3(0.0)), TOE_BITE);
+	color = mix(toe, lifted, step(vec3(CONTRAST_PIVOT), color));
 	// 陰影／亮部的色調同樣大半不套在鮮豔的顏色上（冷藍或青綠的區域不會把紅色預兆推成洋紅或灰）。
 	color *= mix(mix(shadow_tint, highlight_tint, smoothstep(0.05, 0.6, luma)), vec3(1.0), keep * VIVID_TINT_SPARE);
 

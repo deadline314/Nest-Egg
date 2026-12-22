@@ -27,6 +27,9 @@ func run() -> void:
 	await _test_level_without_environment()
 	_test_chapter_one()
 	await _test_contact_shadow()
+	_test_shadow_lean()
+	_test_ground_face()
+	_test_wall_shadow_floors()
 	await _test_prop_grounding()
 	await _test_sway_kick()
 	await _test_key_light()
@@ -883,7 +886,7 @@ func _test_kettle_steam_anchor() -> void:
 	await _motion_process_frames(2)
 
 
-## 角色腳下的接觸陰影（BG-29）：落在實際的支撐面上；離地越高越小；太高或腳下沒有地就不畫；
+## 角色腳下的接觸陰影（BG-29）：落在實際的支撐面上；離地越高越散越淡；太高或腳下沒有地就不畫；
 ## 站在邊緣時不懸空；上層有地板時不穿到下一層。
 func _test_contact_shadow() -> void:
 	var world := Node2D.new()
@@ -903,8 +906,8 @@ func _test_contact_shadow() -> void:
 	body.position = Vector2(100.0, 40.0)
 	await physics_frames(3)
 	var raised := shadow.world_rect()
-	check(shadow.is_cast() and raised.size.x < grounded.size.x - 2.0 and is_equal_approx(raised.position.y, grounded.position.y),
-			"jumping keeps the shadow on the same floor but smaller")
+	check(shadow.is_cast() and raised.size.x > grounded.size.x + 1.0 and shadow._strength < 0.8 and is_equal_approx(raised.position.y, grounded.position.y),
+			"jumping keeps the shadow on the same floor, wider and fainter")
 	body.position = Vector2(100.0, 100.0 - ContactShadow.MAX_DROP - 20.0)
 	await physics_frames(3)
 	check(not shadow.is_cast(), "no shadow when the floor is farther than the maximum drop")
@@ -934,15 +937,73 @@ func _test_contact_shadow() -> void:
 	world.add_child(light)
 	ContactShadow._lights_frame = -1
 	shadow._light_timer = 0.0
-	await physics_frames(3)
-	check(shadow._shift < 0.0, "a nearby right-hand scene light shifts contact shadow left")
+	await physics_frames(20)
+	check(shadow._shift < 0.0 and shadow._shift_alpha > 0.0, "a nearby right-hand scene light shifts contact shadow left")
 	light.enabled = false
 	shadow._light_timer = 0.0
-	await physics_frames(3)
+	await physics_frames(20)
 	check(is_zero_approx(shadow._shift), "a disabled scene light no longer shifts the contact shadow")
+	# 開槍與爆炸的閃光：亮著的那幾格影子立刻跟著它走，滅了就回去。
+	light.add_to_group(LightKit.FLASH_LIGHTS)
+	light.remove_from_group(LightKit.SCENE_LIGHTS)
+	light.position = body.position + Vector2(-40.0, -20.0)
+	light.enabled = true
+	await physics_frames(2)
+	check(shadow._shift > 0.0, "a flash on the left throws the shadow to the right at once")
+	light.enabled = false
+	await physics_frames(20)
+	check(is_zero_approx(shadow._shift), "the shadow of a flash is gone with the flash")
+	# 台階：每一階畫在自己的高度，往背光側拖出去的影子不會懸在缺口上。
+	var step := _shadow_floor(world, Rect2(200.0, 112.0, 60.0, 16.0))
+	body.position = Vector2(196.0, 100.0)
+	shadow.half_width = 12.0
+	await physics_frames(3)
+	check(shadow._spans.size() == 2 and is_equal_approx(shadow._spans[1].z - shadow._spans[0].z, 12.0), "on a step each part of the shadow lies on its own surface")
+	step.queue_free()
 	upper.queue_free()
 	lower.queue_free()
 	world.queue_free()
+
+
+## 牆上的影子只落在投影的人站的那塊地板上（BG-141）：每一格記著底下最近的地面，平台那一格看到的是下一層。
+func _test_wall_shadow_floors() -> void:
+	var layout := LevelLayout.new()
+	layout.rows = PackedStringArray(["....", ".==.", "....", "####"])
+	layout.width = 4
+	layout.height = 4
+	var image := WallShadows.floor_map(layout).get_image()
+	check(image.get_size() == Vector2i(4, 4), "the floor map has one pixel per map cell")
+	check(is_equal_approx(image.get_pixel(1, 0).r, 16.0) and is_equal_approx(image.get_pixel(0, 0).r, 48.0), "above a platform the floor is the platform, beside it the ground")
+	check(is_equal_approx(image.get_pixel(1, 1).r, 48.0) and is_equal_approx(image.get_pixel(1, 2).r, 48.0), "under a platform the floor is the ground below")
+	check(WallShadows.floor_map(null).get_image().get_pixel(0, 0).r >= WallShadows.NO_FLOOR, "without a map nothing cuts the shadows")
+
+
+## 燈越低影子拖得越長，正上方的燈不拖，照不到或在腳下的燈沒有影子。
+## 走道下方的補光：環境越亮補得越少、亮材質補得比暗材質少；光源貼圖攤成兩個通道後亮度不變。
+func _test_ground_face() -> void:
+	check(GroundFace.fill_for(0.1) > GroundFace.fill_for(0.4) and is_zero_approx(GroundFace.fill_for(0.8)), "the ground front is lifted only where the zone is dark")
+	var gains: Array[float] = []
+	for level: float in [0.15, 0.6]:
+		var image := Image.create_empty(16, 16, false, Image.FORMAT_RGBA8)
+		image.fill(Color(level, level, level))
+		gains.append(GroundFace.gain_for("test://%s" % level, ImageTexture.create_from_image(image)))
+	check(gains[0] > gains[1] * 5.0 and gains[0] <= GroundFace.MAX_GAIN, "a bright floor material is lifted far less than a dark one: %s" % [gains])
+	var light := LightKit.light_texture().gradient
+	var soft := LightKit.soft_texture().gradient
+	for at: float in [0.0, 0.25, 0.5, 0.8, 0.95]:
+		var sampled := light.sample(at)
+		check(absf(sampled.r * sampled.a - soft.sample(at).a) < 0.02, "a light keeps its brightness at %.2f of its reach" % at)
+
+
+func _test_shadow_lean() -> void:
+	var feet := Vector2(0.0, 0.0)
+	var overhead := ShadowPaint.lean(Vector2(0.0, -80.0), 200.0, 1.0, feet)
+	var side := ShadowPaint.lean(Vector2(-60.0, -80.0), 200.0, 1.0, feet)
+	var low := ShadowPaint.lean(Vector2(-60.0, -40.0), 200.0, 1.0, feet)
+	check(is_zero_approx(overhead.x) and overhead.y > 0.0, "a lamp straight above leaves the shadow at the feet")
+	check(side.x > 5.0 and low.x > side.x and low.x <= ShadowPaint.MAX_LEAN, "a lower lamp throws a longer shadow away from it")
+	check(ShadowPaint.lean(Vector2(0.0, -300.0), 200.0, 1.0, feet) == Vector2.ZERO and ShadowPaint.lean(Vector2(10.0, 30.0), 200.0, 1.0, feet) == Vector2.ZERO,
+			"a lamp out of reach or below the feet throws no shadow")
 
 
 func _shadow_floor(parent: Node2D, rect: Rect2) -> StaticBody2D:
@@ -1694,8 +1755,7 @@ func _test_wall_shadows() -> void:
 		carried.energy = 0.6
 		shadows._since_scan = 0.0
 		shadows._process(0.0)
-		var viewport := runner.get_viewport()
-		var at := viewport.get_final_transform() * viewport.get_canvas_transform() * carried.global_position / Vector2(viewport.size)
+		var at := carried.global_position
 		var value: Vector4 = shadows._material.get_shader_parameter(WallShadows.LIGHT_PARAMS[carried_index])
 		check(Vector2(value.x, value.y).is_equal_approx(at) and is_equal_approx(value.w, 0.5),
 				"光源移動與明暗改變時，牆影參數不會留在上一格")

@@ -6,6 +6,8 @@ extends Node2D
 ## 做法：會投影的東西另外畫進一張低解析度的輪廓圖（同一個世界、同一個鏡頭，只看得到標了 CASTER_LAYER 的東西），
 ## 這個節點把背牆的範圍再畫一次，用著色器依每盞燈往回取樣輪廓圖，把牆乘暗。
 ## 不在角色身上掛遮光體：那樣角色會被自己的影子蓋住，側視畫面裡影子也會變成橫掃整面牆的黑色楔形。
+## 影子踩在投影的人站的那塊地板上（BG-141）：每一格底下的地面高度存成一張小圖，著色器用它擋掉穿過平台、樓板或浮在半空的部分。
+## 開槍與爆炸的閃光（LightKit.FLASH_LIGHTS）在亮著的那幾格佔一個名額，影子跟著它短暫跳出來。
 ## 影子在牆那一層，不會畫在角色自己身上，也不會蓋住子彈、特效與介面。腳下的接觸陰影（ContactShadow）照舊。
 ##
 ## 誰會投影：加入 CASTER_GROUP 的節點（ContactShadow.attach 會自動加：有接觸陰影的角色就有牆上的影子）。
@@ -30,7 +32,9 @@ const SHADOW_REACH := 1.35
 const OWN_RADIUS := 16.0
 ## 一盞正常亮度的燈在暗處的影子有多深；所有影子疊起來最多把牆壓暗多少。環境越亮影子越淡（著色器依環境光調整）。
 const LIGHT_DARK := 0.85
-const MAX_DARK := 0.82
+const MAX_DARK := 0.72
+## 影子最多偏離人多遠（像素）；再遠就看不出是誰的影子。
+const MAX_OFFSET := 36.0
 ## 亮度多少算「正常亮度」；太暗的燈不算（影子看不見）。
 const FULL_ENERGY := 1.2
 const MIN_ENERGY := 0.08
@@ -53,6 +57,9 @@ var suspended := false:
 		_refresh_state()
 
 var _rects: Array[Rect2] = []
+var _layout: LevelLayout
+## 沒有地面的格子記成這個高度。
+const NO_FLOOR := 1.0e6
 var _viewport: SubViewport
 var _material: ShaderMaterial
 ## 著色器裡每盞燈的參數名稱。
@@ -74,8 +81,10 @@ var _flagged: Dictionary[int, int] = {}
 
 
 ## walls＝背牆實際蓋住的範圍（世界座標，BackWallGeometry.support_rects）。沒有背牆的關卡不會有任何影子。
-func setup(walls: Array[Rect2]) -> void:
+## layout＝地圖的格子（每一格底下的地面在哪裡）；沒有給就不擋（工具與測試用）。
+func setup(walls: Array[Rect2], layout: LevelLayout = null) -> void:
 	_rects = walls
+	_layout = layout
 
 
 func _ready() -> void:
@@ -89,9 +98,33 @@ func _ready() -> void:
 	_material.set_shader_parameter(&"near_boost", NEAR_BOOST)
 	_material.set_shader_parameter(&"max_dark", MAX_DARK)
 	_material.set_shader_parameter(&"light_dark", LIGHT_DARK)
+	_material.set_shader_parameter(&"max_offset", MAX_OFFSET)
+	_material.set_shader_parameter(&"own_radius", OWN_RADIUS)
+	_material.set_shader_parameter(&"tile", float(_layout.tile_size) if _layout != null else 16.0)
+	_material.set_shader_parameter(&"floors", floor_map(_layout))
 	material = _material
 	Settings.display_changed.connect(_apply_quality)
 	_apply_quality()
+
+
+## 每一格底下最近的地面高度（世界 y）。平台本身那一格算平台下方：看到的是下一層的地面。
+static func floor_map(layout: LevelLayout) -> ImageTexture:
+	var width := maxi(1, layout.width) if layout != null else 1
+	var height := maxi(1, layout.height) if layout != null else 1
+	var data := PackedFloat32Array()
+	data.resize(width * height)
+	data.fill(NO_FLOOR)
+	if layout != null:
+		for x in width:
+			var surface := NO_FLOOR
+			for y in range(height - 1, -1, -1):
+				var cell := layout.cell(x, y)
+				if cell == LevelBuilder.SOLID:
+					surface = float(y * layout.tile_size)
+				data[y * width + x] = surface
+				if cell == LevelBuilder.PLATFORM:
+					surface = float(y * layout.tile_size)
+	return ImageTexture.create_from_image(Image.create_from_data(width, height, false, Image.FORMAT_RF, data.to_byte_array()))
 
 
 ## 目前有幾盞燈在投影（測試與量測用）。
@@ -162,8 +195,6 @@ func _process(delta: float) -> void:
 	if _viewport.size != size:
 		_viewport.size = size
 		_material.set_shader_parameter(&"texel", Vector2.ONE / Vector2(size))
-		_material.set_shader_parameter(&"aspect", screen.x / screen.y)
-		_material.set_shader_parameter(&"own_radius", OWN_RADIUS * to_screen.get_scale().y / screen.y)
 	_frame += 1
 	var now := Time.get_ticks_usec()
 	# delta 為零是保持畫面時的同步要求；相機縮放改變也必須立即重畫。
@@ -175,24 +206,26 @@ func _process(delta: float) -> void:
 		_drawn_scale = to_screen.get_scale()
 		_last_draw_usec = now
 	_material.set_shader_parameter(&"shift", (to_screen.origin - _drawn_origin) / screen)
+	_material.set_shader_parameter(&"to_uv", to_screen.get_scale() / screen)
 	_since_scan += delta
 	if _since_scan >= RESCAN:
 		_since_scan = 0.0
 		_flag_casters()
 		_choose_lights(to_screen, screen)
+	# 閃光只亮幾格，等不到下一次整理：每一格都看，有的話佔最後一個名額。
+	var flash := LightKit.brightest_flash(get_tree())
 	var count := 0
-	var pixel_scale := to_screen.get_scale().y
 	for index in _limit:
-		var light := _chosen[index]
+		var light := flash if flash != null and index == _limit - 1 else _chosen[index]
 		if light == null or not is_instance_valid(light) or not light.is_inside_tree() or not light.enabled or not light.is_visible_in_tree():
 			continue
 		if light.energy <= MIN_ENERGY:
 			continue
 		var strength := clampf(light.energy / FULL_ENERGY, 0.0, 1.0)
-		var at := to_screen * light.global_position / screen
+		var at := light.global_position
 		var reach := float(light.get_meta(LightKit.META_REACH, 0.0))
 		var radius := reach if reach > 0.0 else light.texture_scale * LightKit.TEXTURE_SIZE * 0.5
-		_material.set_shader_parameter(LIGHT_PARAMS[count], Vector4(at.x, at.y, radius * SHADOW_REACH * pixel_scale / screen.y, strength))
+		_material.set_shader_parameter(LIGHT_PARAMS[count], Vector4(at.x, at.y, radius * SHADOW_REACH, strength))
 		if light.is_in_group(LightKit.AIMED_LIGHTS):
 			var aim := Vector2.from_angle(light.global_rotation)
 			_material.set_shader_parameter(CONE_PARAMS[count], Vector4(aim.x, aim.y, float(light.get_meta(LightKit.META_HALF_ANGLE, PI)), 0.0))
