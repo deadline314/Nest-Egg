@@ -59,6 +59,15 @@ const DEFAULT_SPRINGS: Array[Dictionary] = [
 ##   land：落地吸收——gain＝衝擊 1 時彈簧的初速、stiffness／damping、drop＝身體下沉像素、chest＝前傾、legs＝膝蓋彎曲的腿姿（用彈簧所以回彈有過衝）；
 ##   dash.hip_drop：衝刺時身體壓低；impulse：起跳／落地／衝刺／受擊時對衣襬與頭髮彈簧注入的角速度（乘上各彈簧自己的 gain）；idle.pin_feet／pin_reach／feet_x／counter：待機時腳固定在地上、feet_x＝兩腳（前腳、後腳）離骨盆的前後距離像素（空陣列＝用 legs 的站姿腿角算出來的位置）、骨盆左右微移讓膝蓋彎曲（重心轉移）、pin_reach 是站姿腿長比例、counter 是胸的反向補償。
 const MOTION_PATH := "res://art/motion/%s.json"
+const DEATH_SETTLE_FROM := 0.6  # 倒下進行到這個比例才開始把懸著的身體往地面收
+const DEATH_SETS := "res://art/rigs/death_sets.json"
+# 共用倒法（death.keys.set）躺到地面之後小小彈一次就停：秒數，以及輕擊與重擊彈多高（像素）。
+const DEATH_BOUNCE_TIME := 0.14
+const DEATH_BOUNCE := Vector2(1.6, 3.5)
+# 同一種倒法、不同的人：倒下時間與手腳角度各差一點，不會整排動作一模一樣。
+const DEATH_VARY_TIME := 0.07
+const DEATH_VARY_LIMBS := {&"arm_front_upper": 0.22, &"arm_back_upper": 0.22, &"arm_front_lower": 0.16, &"arm_back_lower": 0.16, &"leg_front_lower": 0.14, &"leg_back_lower": 0.14}
+const DEATH_HEAVY_FORCE := 0.5  # 力道到這裡就算重擊，改用 death.keys.heavy 寫的那一套
 const DEFAULT_MOTION := {
 	"grounding": false,
 	"idle": {"breath_speed": 2.4, "breath_amp": 0.02, "hip_bob": 0.3, "chest": 0.0, "legs": [-0.12, 0.12, 0.2, 0.08], "sway": 0.0, "sway_speed": 1.3, "pin_feet": false, "pin_reach": 0.95, "counter": 0.0, "feet_x": []},
@@ -161,6 +170,7 @@ var _hurt_scale := 1.0
 var _hurt_dir := 1.0
 var _death_dir := 1.0
 var _death_force := 0.0
+var _death_seed := 0.0  # 每具身體自己的一個數，倒法的個體差異由它算出
 var _death_time := 0.0
 var _death_air_limit := INF
 var _death_touched_ground := false
@@ -259,6 +269,7 @@ var _global_pos: Dictionary[StringName, Vector2] = {}
 
 func _init(rig: CharacterRig) -> void:
 	_rig = rig
+	_death_seed = float(rig.get_instance_id() % 6283) * 0.001
 	_motion = _shared_motion(rig.skin_id)
 	_load_swing_keys(rig.skin_id)
 	_crouch_feet = ((_motion["crouch"] as Dictionary)["feet"] as Array).duplicate()
@@ -871,21 +882,44 @@ func _advance_death(delta: float, input: RigInput) -> void:
 ## 每一種是一串關鍵姿勢：{"duration": 秒, "frames": [{"t": 0~1, "hip_y": 骨盆下沉, "hip_x": 骨盆前後移, "bones": {骨頭: 角度}}, ...]}，
 ## 依序是失衡、重心下降、軀幹落地、四肢跟隨、停止；相鄰兩格之間平滑內插，某一格沒寫的骨頭沿用它上一次出現的角度。
 ## 力道大的一擊倒得比較快（和舊的倒法同一個倍率）。沒有這份資料的角色維持原本的倒法。
+## 寫成 {"set": 名稱} 就用 DEATH_SETS 裡共用的那一套，秒數沒寫時用角色自己的 death.duration；再寫 "heavy": 名稱，被重擊打倒時就換成那一套。
 func _death_keys() -> Dictionary:
 	var keys: Variant = (_motion["death"] as Dictionary).get("keys", {})
 	if typeof(keys) != TYPE_DICTIONARY:
 		return {}
+	if (keys as Dictionary).has("set"):
+		var id := str((keys as Dictionary)["set"])
+		if _death_force >= DEATH_HEAVY_FORCE:
+			id = str((keys as Dictionary).get("heavy", id))
+		var shared: Variant = (RigLibrary.load_json(DEATH_SETS).get("sets", {}) as Dictionary).get(id)
+		if not shared is Dictionary:
+			RigLibrary.report_once("death_set:" + id, "[HumanoidAnimator] %s: death.keys.set「%s」不在 %s，改用原本的倒法。" % [MOTION_PATH % _rig.skin_id, id, DEATH_SETS])
+			return {}
+		keys = shared
 	var chosen: Variant = (keys as Dictionary).get("prone" if _death_dir < 0.0 else "supine", {})
 	if typeof(chosen) != TYPE_DICTIONARY or typeof((chosen as Dictionary).get("frames")) != TYPE_ARRAY or ((chosen as Dictionary)["frames"] as Array).size() < 2:
 		return {}
 	return chosen
 
 
+## 倒地從開始到躺定（含落地那一下小彈）要多久（秒）；屍體溶解與淡出等這段時間過了才開始（EnemyVfx、Enemy）。
+func fall_time() -> float:
+	return _death_duration() + (DEATH_BOUNCE_TIME if _death_is_shared() else 0.0)
+
+
 ## 這次倒地從開始到躺定要多久（秒）。
 func _death_duration() -> float:
 	var keyed := _death_keys()
-	var base := float(keyed.get("duration", 0.9)) if not keyed.is_empty() else float(_motion["death"]["duration"])
+	var base := float(keyed.get("duration", _motion["death"]["duration"]))
+	if _death_is_shared():
+		base *= 1.0 + DEATH_VARY_TIME * sin(_death_seed)
 	return base * lerpf(1.0, DEATH_FORCE_TIME, _death_force)
+
+
+## 用的是共用倒法（不是角色自己寫的關鍵格）。
+func _death_is_shared() -> bool:
+	var keys: Variant = (_motion["death"] as Dictionary).get("keys", {})
+	return keys is Dictionary and (keys as Dictionary).has("set")
 
 
 func _death_keyed_pose(pose: Dictionary, keyed: Dictionary) -> void:
@@ -909,6 +943,12 @@ func _death_keyed_pose(pose: Dictionary, keyed: Dictionary) -> void:
 			continue
 		var rest := HAND_FOLLOWS_FOREARM if bone_name in [&"hand_front", &"hand_back"] else 0.0
 		pose[bone_name] = lerp_angle(rest if is_nan(a) else a, rest if is_nan(b) else b, w)
+	if _death_is_shared():
+		var salt := 1.0
+		for bone_name: StringName in DEATH_VARY_LIMBS:
+			salt += 1.7
+			if pose.has(bone_name):
+				pose[bone_name] = float(pose[bone_name]) + float(DEATH_VARY_LIMBS[bone_name]) * sin(_death_seed * 3.0 + salt) * smoothstep(0.0, 0.5, t)
 
 
 ## 某根骨頭在第 index 格（或更早的格）最後一次寫下的角度；從來沒寫過就回傳 NAN。
@@ -1402,7 +1442,7 @@ func _reach_leg(upper: StringName, lower: StringName, foot: StringName, target: 
 	_rig.bone(foot).rotation = angle_difference(lower_global, foot_angle)
 
 
-## 倒下的身體不陷進地裡：倒下途中只把陷進去的部分往上推，倒完（姿勢到位）後整個貼地躺平。
+## 倒下的身體不陷進地裡：陷進去的部分隨時往上推；還懸著的部分在倒下後段逐漸降到地面，倒完時整個貼地躺平。
 func _rest_corpse() -> void:
 	var low := -INF
 	for bone_name in _rig.bone_order():
@@ -1412,9 +1452,12 @@ func _rest_corpse() -> void:
 	# rest_height（動作資料）：躺定時最低的骨頭離腳底地面多高，也就是身體厚度的一半；負值＝沒設定，用舊的固定值（相對腳踝高度）。
 	var rest_height := _death_rest_height()
 	var target := -rest_height if rest_height >= 0.0 else _ground_y - CORPSE_THICKNESS
-	var settled := _death_time >= _death_duration() * 1.05
 	var shift := target - low
-	_ground_shift = shift if settled else minf(0.0, shift)
+	# 還懸著的距離在倒下後段逐漸補上：腿長的角色骨盆降得不夠，等躺定才補會一格掉下一大截。
+	_ground_shift = shift if shift < 0.0 else shift * smoothstep(DEATH_SETTLE_FROM, 1.0, _death_time / maxf(0.05, _death_duration()))
+	if _death_is_shared():
+		var landed := clampf((_death_time - _death_duration()) / DEATH_BOUNCE_TIME, 0.0, 1.0)
+		_ground_shift -= lerpf(DEATH_BOUNCE.x, DEATH_BOUNCE.y, _death_force) * sin(PI * landed)
 	_apply_body()
 	_forward_kinematics()
 

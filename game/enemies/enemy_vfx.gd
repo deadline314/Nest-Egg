@@ -213,8 +213,10 @@ func _start_dissolve(host: Node, rig: CharacterRig, def: Dictionary) -> void:
 	var width := float(def.get("edge", 0.1))
 	var tween := host.create_tween()
 	var last := [0.0]
-	if float(def.get("delay", 0.0)) > 0.0:
-		tween.tween_interval(float(def["delay"]))
+	# 躺平之後才燒：倒得慢的敵人不能還在半空就散掉。
+	var delay := maxf(float(def.get("delay", 0.0)), rig.fall_time())
+	if delay > 0.0:
+		tween.tween_interval(delay)
 	tween.tween_method(func(v: float) -> void:
 		if not is_instance_valid(rig):
 			return

@@ -26,10 +26,12 @@
     "head": 0.13
   },
   "death": {
-    "duration": 0.48,
+    "duration": 0.66,
     "rotation": -1.56,
     "drop": 21.0,
     "hip_x": -4.5,
-    "ease": "in_cubic"
-  }
+    "ease": "in_cubic",
+    "keys": {"set": "buckle", "heavy": "thrown"},
+    "rest_height": 4
+ }
 }

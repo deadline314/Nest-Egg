@@ -77,6 +77,9 @@ const ACTIVATION_MARGIN := 120.0
 ## 瞄準玩家身體中心的高度偏移。
 const TARGET_HEIGHT := 24.0
 const RIG_DEATH_TIME := 0.9
+const CORPSE_REST := 0.3  # 躺平後再留這麼久才淡出
+const CORPSE_FADE := 0.4
+const CORPSE_GONE := 1.8  # 從倒下到完全消失最久這麼長：倒得慢的敵人躺著的時間短一點，但一定躺平才淡出
 ## 護盾最多疊幾層（每層擋掉一次攻擊；爆炸與終結技無視護盾）。
 const MAX_SHIELD := 3
 ## 被警報引來（raise_alert）時：偵測範圍的倍率與巡邏移動的速度倍率；抵達警報地點附近就停止聚集。
@@ -546,12 +549,17 @@ func _on_defeated(_info: DamageInfo) -> void:
 	pass
 
 
+## 倒下多久之後開始淡出（秒）。
+static func corpse_time(fall_time: float) -> float:
+	return maxf(fall_time, clampf(fall_time + CORPSE_REST, RIG_DEATH_TIME, CORPSE_GONE - CORPSE_FADE))
+
+
 func _play_death() -> void:
 	_death_tween = create_tween()
 	if rig != null:
 		# 骨架角色：倒地動畫播完後淡出。
-		_death_tween.tween_interval(RIG_DEATH_TIME)
-		_death_tween.tween_property(self, "modulate:a", 0.0, 0.4)
+		_death_tween.tween_interval(corpse_time(rig.fall_time()))
+		_death_tween.tween_property(self, "modulate:a", 0.0, CORPSE_FADE)
 		_register_corpse()
 	elif data.hit_style == "stall":
 		# 飛行機墜落：打轉、往下掉、淡出。

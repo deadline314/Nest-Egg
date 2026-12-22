@@ -95,7 +95,7 @@
   "head_max": 0.3
  },
  "death": {
-  "duration": 0.4,
+  "duration": 0.62,
   "rotation": -1.5,
   "drop": 20,
   "hip_x": -5,
@@ -114,7 +114,9 @@
    2.0,
    -1.2,
    1.9
-  ]
+  ],
+  "keys": {"set": "thrown"},
+  "rest_height": 4
  },
  "npc": {
   "stand": {},

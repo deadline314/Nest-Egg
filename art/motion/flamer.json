@@ -95,7 +95,7 @@
   "head_max": 0.3
  },
  "death": {
-  "duration": 0.7,
+  "duration": 0.85,
   "rotation": 0.9,
   "drop": 18,
   "hip_x": -2,
@@ -115,7 +115,9 @@
    -1.3,
    0.3
   ],
-  "fold_keep": 1.0
+  "fold_keep": 1.0,
+  "keys": {"set": "kneel"},
+  "rest_height": 4
  },
  "npc": {
   "stand": {},

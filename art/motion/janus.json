@@ -93,7 +93,7 @@
   "head_max": 0.3
  },
  "death": {
-  "duration": 0.45,
+  "duration": 0.8,
   "rotation": -1.56,
   "drop": 21.0,
   "hip_x": -6.0,
@@ -112,7 +112,9 @@
    2.0,
    -1.2,
    1.9
-  ]
+  ],
+  "keys": {"set": "buckle", "heavy": "thrown"},
+  "rest_height": 4
  },
  "npc": {
   "stand": {

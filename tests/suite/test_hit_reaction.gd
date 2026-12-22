@@ -27,6 +27,8 @@ func run() -> void:
 	await _test_hurt_direction()
 	await _test_player_hurt_direction()
 	await _test_death_direction_and_force()
+	_test_every_body_lies_down()
+	_test_shared_fall_bounces_once_and_varies()
 	await _test_player_death_direction_and_force()
 	await _test_player_death_on_ledge()
 	await _test_corpse_cap()
@@ -387,6 +389,85 @@ func _test_armor_still_flies_off() -> void:
 
 
 const HEAD_ENEMIES := ["grunt", "elite_grunt", "sniper", "stalker", "slasher", "flamer", "shield_rusher", "heavy_gunner"]
+
+
+## 每個人形敵人被打倒後都要躺平（頭和骨盆貼近地面），倒下途中身體不能一格跳一大段。
+func _test_every_body_lies_down() -> void:
+	var skins := {}
+	for file in DirAccess.get_files_at("res://data/enemies"):
+		var data := load("res://data/enemies/" + file.trim_suffix(".remap")) as EnemyData
+		if data != null and not data.rig_skin.is_empty():
+			skins[data.rig_skin] = true
+	check(skins.size() > 10, "the humanoid enemies are found (%d)" % skins.size())
+	for skin: String in skins:
+		for case: Vector2 in [Vector2(1, 0), Vector2(-1, 0), Vector2(1, 1), Vector2(-1, 1)]:
+			var from_front := case.x > 0.0
+			var rig := CharacterRig.new()
+			runner.add_child(rig)
+			var input := RigInput.new()
+			input.on_floor = true
+			input.aim_dir = Vector2.RIGHT
+			if rig.setup(skin):
+				rig.animate(1.0 / 60.0, input)
+				input.dead = true
+				input.death_dir = case.x
+				input.death_force = case.y
+				var previous := rig.bone(&"hip").global_position.y
+				var jump := 0.0
+				for i in 90:
+					rig.animate(1.0 / 60.0, input)
+					var now := rig.bone(&"hip").global_position.y
+					jump = maxf(jump, absf(now - previous))
+					previous = now
+				var side := "front" if from_front else "back"
+				check(-previous < 13.0 and -rig.bone(&"head").global_position.y < 13.0, "%s lies flat after a hit from the %s (hip %.0f, head %.0f px up)" % [skin, side, -previous, -rig.bone(&"head").global_position.y])
+				var animator := rig.animator as HumanoidAnimator
+				if animator._death_is_shared():
+					animator._death_seed = PI * 0.5  # 個體差異裡倒得最慢的一具
+					var fall := animator.fall_time()
+					var fade_from := Enemy.corpse_time(fall)
+					check(fade_from >= fall and fade_from + Enemy.CORPSE_FADE <= Enemy.CORPSE_GONE + 0.001, "%s fades only after it lies flat and is gone in time (falls %.2f s, fades from %.2f s)" % [skin, fall, fade_from])
+				check(jump < 6.0, "%s falls without a jump after a hit from the %s (%.1f px in one frame)" % [skin, side, jump])
+			rig.free()
+
+
+## 共用倒法：落地後只彈一次、彈完停住；兩個人不會倒得一模一樣；重擊換成被打飛的那一套。
+func _test_shared_fall_bounces_once_and_varies() -> void:
+	var arms: Array[float] = []
+	var knees: Array[float] = []
+	for seed_force: Vector2 in [Vector2(0.4, 0.0), Vector2(2.2, 0.0), Vector2(0.4, 1.0)]:
+		var rig := CharacterRig.new()
+		runner.add_child(rig)
+		var input := RigInput.new()
+		input.on_floor = true
+		if rig.setup("enforcer"):
+			var animator := rig.animator as HumanoidAnimator
+			animator._death_seed = seed_force.x
+			input.dead = true
+			input.death_dir = 1.0
+			input.death_force = seed_force.y
+			var rises := 0
+			var rising := false
+			var previous := INF
+			for i in 90:
+				rig.animate(1.0 / 60.0, input)
+				var now := rig.bone(&"hip").global_position.y
+				if animator._death_time > animator._death_duration() * 0.95:
+					if now < previous - 0.05 and not rising:
+						rises += 1
+						rising = true
+					elif now > previous + 0.05:
+						rising = false
+				previous = now
+				if i == 10:
+					knees.append(rig.bone(&"leg_front_lower").rotation)
+			check(rises == 1, "the body bounces once after it lands, force %.0f (%d)" % [seed_force.y, rises])
+			arms.append(rig.bone(&"arm_front_upper").rotation)
+		rig.free()
+	check(arms.size() == 3, "all three falls played")
+	if arms.size() == 3:
+		check(absf(arms[0] - arms[1]) > 0.05, "two people end with their arms in slightly different places")
+		check(absf(knees[0] - knees[2]) > 0.3, "a heavy hit throws the body instead of buckling the knees (%.2f, %.2f)" % [knees[0], knees[2]])
 
 
 func _test_player_death_direction_and_force() -> void:

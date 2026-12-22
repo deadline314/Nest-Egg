@@ -778,6 +778,11 @@ func _apply_light_cap(cap: float) -> void:
 		_dissolve_material.set_shader_parameter("light_cap", cap)
 
 
+## 倒下到躺定要多久（秒）；不是人形骨架就是 0。
+func fall_time() -> float:
+	return (animator as HumanoidAnimator).fall_time() if animator is HumanoidAnimator else 0.0
+
+
 ## 燒融：零件依世界座標的雜訊逐塊燒掉，邊緣發出炭火的光（art/shaders/dissolve.gdshader）。progress 0→1；
 ## rise＞0 火從腳往上燒、＜0 從頭往下燒、0 沒有方向。發光層與武器隨進度淡出。回傳 false 代表沒有可以燒的零件。
 func set_dissolve(progress: float, edge_color := Color("ff7a1a"), rise := 0.0, edge_width := 0.1) -> bool:

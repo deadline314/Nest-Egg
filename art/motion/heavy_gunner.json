@@ -115,7 +115,9 @@
    -1.2,
    1.9
   ],
-  "fold_keep": 0.8
+  "fold_keep": 0.8,
+  "keys": {"set": "kneel"},
+  "rest_height": 4
  },
  "npc": {
   "stand": {},

@@ -20,10 +20,12 @@
     "head": 0.18
   },
   "death": {
-    "duration": 0.55,
+    "duration": 0.6,
     "rotation": -1.52,
     "drop": 20.0,
     "hip_x": -4.0,
-    "ease": "in_cubic"
-  }
+    "ease": "in_cubic",
+    "keys": {"set": "thrown"},
+    "rest_height": 4
+ }
 }

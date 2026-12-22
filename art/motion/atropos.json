@@ -160,6 +160,7 @@
       -1.2,
       1.9
     ],
+    "keys": {"set": "kneel"},
     "rest_height": 3
   },
   "npc": {
