@@ -1334,7 +1334,8 @@
    "params": {
     "attacks": 2,
     "target": true,
-    "weapon": "melee/melee_glaive"
+    "weapon": "melee/melee_glaive",
+    "distance": 3.2
    },
    "tip": "離子戰戟的 2 段連段打在靶上，聽最後一段的重擊"
   },

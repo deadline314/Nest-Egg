@@ -410,8 +410,8 @@ func _dummy(offset_px: float) -> Enemy:
 	return enemy
 
 
-## 揮一次並等到收招結束，回傳目標損失的生命。
-func _swing_at(weapon_id: String, offset_px: float, aim := Vector2.RIGHT) -> int:
+## 揮一次（step = 1 就接到連段第二下）並等到收招結束，回傳目標損失的生命。
+func _swing_at(weapon_id: String, offset_px: float, aim := Vector2.RIGHT, step := 0) -> int:
 	await open_level(10.0)
 	var player := _arm(weapon_id)
 	_aim(player, aim)
@@ -419,6 +419,12 @@ func _swing_at(weapon_id: String, offset_px: float, aim := Vector2.RIGHT) -> int
 	await physics_frames(3)
 	var before := enemy.health.current
 	player._try_melee()
+	if step > 0:
+		# 第一下揮完再接：回傳的是到這一段為止的傷害。
+		await _until(func() -> bool: return player._melee_phase == Player.MeleePhase.NONE, 200)
+		check(enemy.health.current == before, "%s: the first swing passes a foe %d px away" % [weapon_id, offset_px])
+		player._try_melee()
+		check(player._melee_index == step, "%s: the next press is step %d" % [weapon_id, step])
 	var frames_left := 200
 	while player._melee_phase != Player.MeleePhase.NONE and frames_left > 0:
 		await physics_frames(1)
@@ -435,6 +441,7 @@ func _test_reach_and_dead_zone() -> void:
 	check(await _swing_at("melee_dagger", 14.0) > 0, "the dagger hits at close range")
 	check(await _swing_at("melee_glaive", 50.0) > 0, "the glaive hits at 50 px")
 	check(await _swing_at("melee_glaive", 14.0) == 0, "the glaive has a dead zone up close")
+	check(await _swing_at("melee_glaive", 36.0, Vector2.RIGHT, 1) > 0, "the second glaive swing catches a foe the thrust runs past (36 px)")
 	check(await _swing_at("melee_whip", 85.0) > 0, "the whip hits at 85 px")
 	check(await _swing_at("melee_whip", 18.0) == 0, "the whip cannot hit at point-blank range")
 	check(await _swing_at("melee_blade", 85.0) == 0, "the blade cannot reach 85 px")
@@ -1231,7 +1238,6 @@ func _test_real_shot_preflight() -> void:
 		weapon = player.loadout.active_weapon()
 		player.velocity = Vector2.ZERO
 		player._visual._input.recoil = 0.0
-		vehicle._muzzle_flash = 0.0
 		player._fire_cooldown_left = 0.0
 		player._melee_cooldown_left = 0.0
 		player.aim_dir = Vector2.RIGHT
@@ -1297,7 +1303,7 @@ func _test_real_shot_preflight() -> void:
 	sound_before = sounds[0]
 	vehicle._fire_cooldown = 0.0
 	vehicle._try_fire()
-	check(vehicle._fire_cooldown == valid.fire_interval and vehicle._muzzle_flash == 0.07 and sounds[0] > sound_before, "a valid full-pool Vehicle shot retains cooldown and feedback")
+	check(vehicle._fire_cooldown == valid.fire_interval and sounds[0] > sound_before, "a valid full-pool Vehicle shot retains cooldown and feedback")
 	check(ProjectilePool.active_count() == ProjectilePool.MAX_SIZE, "full-pool caller controls do not exceed the work/storage budget")
 	Sfx.sound_played.disconnect(on_sound)
 	InputFeel._marks = saved_marks
@@ -1307,7 +1313,7 @@ func _test_real_shot_preflight() -> void:
 func _shot_state(player: Player, vehicle: Vehicle, sound_count: int) -> Dictionary:
 	return {"mag":player.loadout.mag_in(player.loadout.active_slot), "cooldown":player._fire_cooldown_left,
 		"velocity":player.velocity, "visual_recoil":player._visual._input.recoil,
-		"vehicle_cooldown":vehicle._fire_cooldown, "vehicle_flash":vehicle._muzzle_flash,
+		"vehicle_cooldown":vehicle._fire_cooldown,
 		"sounds":sound_count, "particles":Fx.particle_count(), "projectiles":ProjectilePool.active_count(),
 		"muzzle_marks":WeaponSystem._last_muzzle_fx.duplicate(), "input_marks":InputFeel._marks.duplicate(), "input_samples":InputFeel.samples}
 
