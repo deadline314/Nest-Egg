@@ -12,7 +12,7 @@ import math
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 HERE = Path(__file__).parent
@@ -45,10 +45,31 @@ def shrink(pixels: np.ndarray, size: tuple[int, int]) -> Image.Image:
     return Image.fromarray(np.dstack([np.clip(rgb, 0, 255), small * 255]).round().astype(np.uint8), "RGBA")
 
 
+def name_board() -> Image.Image:
+    """The job list the cleanup captain holds: a scuffed slab with rubber corners. The rows are only strokes, never writing."""
+    s = 4
+    art = Image.new("RGBA", (96 * s, 72 * s))
+    pen = ImageDraw.Draw(art)
+    box = lambda x0, y0, x1, y1: (x0 * s, y0 * s, x1 * s, y1 * s)
+    pen.rounded_rectangle(box(3, 4, 93, 68), 9 * s, fill=(46, 48, 52, 255), outline=(20, 20, 23, 255), width=2 * s)
+    for x, y in ((2, 3), (76, 3), (2, 53), (76, 53)):
+        pen.rounded_rectangle(box(x, y, x + 18, y + 16), 7 * s, fill=(30, 30, 34, 255))
+    pen.line([(8 * s, 6 * s), (88 * s, 6 * s)], fill=(104, 106, 110, 255), width=s)
+    pen.rounded_rectangle(box(11, 12, 85, 60), 4 * s, fill=(150, 112, 62, 255), outline=(16, 15, 15, 255), width=2 * s)
+    for i, wide in enumerate((46, 58, 40, 54)):
+        y = 20 + i * 10
+        pen.rounded_rectangle(box(18, y, 22, y + 4), s, fill=(66, 42, 20, 255))
+        pen.rounded_rectangle(box(27, y, 27 + wide - 8, y + 4), 2 * s, fill=(66, 42, 20, 255))
+    pen.line([(62 * s, 13 * s), (83 * s, 34 * s)], fill=(186, 148, 92, 255), width=s)
+    pen.line([(9 * s, 63 * s), (30 * s, 66 * s)], fill=(88, 90, 94, 255), width=s)
+    return art.resize((96, 72), Image.LANCZOS)
+
+
 def main() -> None:
     spec = json.loads((HERE / "sheet.json").read_text(encoding="utf-8"))
     sheets = {name: Image.open(HERE / name) for name in spec["sheets"]}
     parts, table, x, y, row = [], {}, PAD, PAD, 0
+    drawn = {"name_board": (name_board(), [48.0, 66.0], 11)}
     for name, piece in spec["pieces"].items():
         left, top, right, bottom = piece["box"]
         scale = piece["length"] * PIXELS_PER_UNIT / math.dist(piece["grip"], piece["tip"])
@@ -60,6 +81,12 @@ def main() -> None:
         table[name] = {"region": [x, y, *size], "grip": [round((piece["grip"][0] - left) * scale, 2), round((piece["grip"][1] - top) * scale, 2)],
                        "length": piece["length"]}
         x, row = x + size[0] + PAD, max(row, size[1])
+    for name, (art, grip, length) in drawn.items():
+        if x + art.width + PAD > WIDTH:
+            x, y, row = PAD, y + row + PAD, 0
+        parts.append((art, (x, y)))
+        table[name] = {"region": [x, y, *art.size], "grip": grip, "length": length}
+        x, row = x + art.width + PAD, max(row, art.height)
     atlas = Image.new("RGBA", (WIDTH, y + row + PAD))
     for art, at in parts:
         atlas.paste(art, at)

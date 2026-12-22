@@ -16,6 +16,7 @@ func run() -> void:
 	await _test_boss()
 	await _test_boss_poses()
 	await _test_gives_way()
+	await _test_minions_step_aside()
 	EnemyEntrance.enabled = false
 
 
@@ -129,6 +130,7 @@ func _test_boss() -> void:
 			await physics_frames(12)
 			Input.action_release(&"move_right")
 			check(absf(level.player.global_position.x - stood) < 1.0, "the player stands and watches (%.1f, state %d, watching %s, playing %s)" % [level.player.global_position.x - stood, level.player.state, level.player._watching, boss.entrance != null and boss.entrance.playing])
+			check(level.player.aim_dir.dot(level.player.aim_origin().direction_to(boss.global_position)) > 0.8, "she looks at who is coming in, wherever the mouse is (%s)" % level.player.aim_dir)
 			var skip := InputEventAction.new()
 			skip.action = &"ui_cancel"
 			skip.pressed = true
@@ -162,6 +164,8 @@ func _test_gives_way() -> void:
 		level.camera.snap_to_target()
 		var boss := _meet(WATCHDOG, 20.0)
 		check(await _wait_playing(boss, true, 90) and level.player.is_watching(), "the watchdog holds the stage")
+		await physics_frames(20)
+		check(level.player.health.is_invulnerable() and not level.player.health.shows_invulnerability(), "she is kept safe without flickering")
 		if by_story:
 			EventBus.cinematic_started.emit()
 		else:
@@ -170,3 +174,19 @@ func _test_gives_way() -> void:
 		check(not level.player.is_watching(), "the player can move again (%s)" % ("a scene starts" if by_story else "the boss is gone"))
 		check(level.camera._presentation_owner == null or level.camera._presentation_owner.get_ref() == null, "the camera is free for the scene")
 		await end_level(level)
+
+
+## 追進來的小兵不能站在主角身上看頭目登場（使用者看到紅外套槍手和凜疊在一起）。
+func _test_minions_step_aside() -> void:
+	await open_level(10.0)
+	level.camera.snap_to_target()
+	var chasers: Array[Enemy] = [spawn("res://data/enemies/collector_gunner.tres", 10.2), spawn(SWEEPER, 9.6)]
+	var boss := _meet(WATCHDOG, 20.0) as PatternBoss
+	check(await _wait_playing(boss, true, 90), "the watchdog makes an entrance with others around")
+	await physics_frames(75)
+	for other in chasers:
+		var gap := absf(other.global_position.x - level.player.global_position.x)
+		check(gap >= Enemy.GIVE_WAY_GAP - 4.0 and gap < 120.0, "%s stands aside (%.0f px away)" % [other.data.id, gap])
+		check(not other.is_telegraphing(), "%s holds its fire" % other.data.id)
+	check(boss._stake.global_position.distance_to(boss._leash_ring()) < PatternBoss.STAKE_HEIGHT + 4.0 and boss._stake.global_position.x == boss._anchor.x, "the chain is locked to the stake in the floor")
+	await end_level(level)

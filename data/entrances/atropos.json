@@ -6,6 +6,7 @@
  "grace": 0.5,
  "poses": [[0.0, "atropos.meet"], [2.3, "atropos.activate"], [3.3, "atropos.brace"]],
  "face": [[0.0, "away"], [1.75, "player"]],
+ "held": {"piece": "name_board", "until": 1.85, "strike": [0.6, 1.05]},
  "sounds": [[0.6, "ui_type", -8.0], [1.1, "foley_paper", -8.0], [2.5, "melee_blade_idle", -3.0], [3.4, "mat_armor", -7.0]],
  "camera": [[0.0, 0.75, 1.0], [1.6, 0.65, 0.95], [3.6, 0.5, 1.0]]
 }

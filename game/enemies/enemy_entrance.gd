@@ -10,10 +10,12 @@ extends Node
 ##   face      [[秒, "player" 或 "away"], …]
 ##   sounds    [[秒, 音效, 音量], …]
 ##   shakes    [[秒, 像素, 秒數], …]
+##   held      手上拿著的板子，見 entrance_board.gd
 ##   camera    foe 是一個數字：鏡頭往牠偏幾分之幾；boss 是 [[秒, 0 主角 到 1 頭目, 鏡頭倍率], …]
 
 signal ended
 
+const Board := preload("res://game/enemies/entrance_board.gd")
 const DIR := "res://data/entrances"
 const PATH := DIR + "/%s.json"
 const SEEN := "met_enemy_%s"
@@ -45,6 +47,7 @@ var _pose: StringName = &""
 var _pose_at := 0.0
 var _grace_left := 0.0
 var _hint: CanvasLayer
+var _board: Node2D
 
 
 ## 這種敵人有登場、這份存檔還沒看過（頭目每次都有，看過之後播短版）就掛上去。
@@ -109,6 +112,9 @@ static func problem_in(raw: Variant) -> String:
 	var path: Array = raw.get("path", [])
 	if not path.is_empty() and (path[-1][1] != 0.0 or path[-1][2] != 0.0):
 		return "path 最後一筆要回到 0, 0"
+	var held: Variant = raw.get("held", {"until": 0.0, "strike": [0.0, 0.0]})
+	if not held is Dictionary or not held.get("until") is float or not held.get("strike") is Array or held["strike"].size() != 2:
+		return "held 要有 until 與 strike 兩個秒數"
 	return ""
 
 
@@ -228,13 +234,15 @@ func _start(from: float) -> void:
 	if spec["kind"] == "boss":
 		var player := enemy._target() as Player
 		if player != null:
-			player.set_watching(true)
+			player.set_watching(true, enemy)
 		var camera := _camera()
 		if camera != null:
 			camera.acquire_presentation_focus(self, camera.dialogue_point(_player_x(), _post.y))
 		_hush(float(spec["length"]) - from + HUSH_TAIL)
 		if from <= 0.0:
 			_show_hint()
+	if spec.has("held") and from < float(spec["held"]["until"]) and enemy.rig != null:
+		_board = Board.put_in(enemy.rig, spec["held"])
 	# 短版從中間開始：之前的站位與姿勢直接到位，聲音不補播。
 	for track: String in TRACKS:
 		var rows: Array = spec.get(track, [])
@@ -257,7 +265,7 @@ func _play(delta: float) -> void:
 		enemy.health.grant_invulnerability(delta * 2.0)
 	var player := enemy._target() as Player
 	if player != null:
-		player.health.grant_invulnerability(SAFE_TAIL)
+		player.health.grant_invulnerability(SAFE_TAIL, false)
 	_read_rows("poses", func(row: Array) -> void:
 		_pose = StringName(str(row[1]))
 		_pose_at = float(row[0]))
@@ -269,6 +277,8 @@ func _play(delta: float) -> void:
 	enemy.facing = -toward if away else toward
 	_read_rows("sounds", func(row: Array) -> void: Sfx.play(StringName(str(row[1])), float(row[2])))
 	_read_rows("shakes", func(row: Array) -> void: EventBus.screen_shake.emit(float(row[1]), float(row[2]), Vector2.ZERO, enemy.global_position))
+	if _board != null:
+		_board.time = time
 	_move(delta, toward)
 	enemy._act_out(_pose, pose_time(), delta)
 	_aim_camera()
@@ -344,6 +354,9 @@ func _release() -> void:
 	if _on_stage != null and _on_stage.get_ref() == self:
 		_on_stage = null
 		_quiet_until = Time.get_ticks_msec() + int(BREATHER * 1000.0)
+	if _board != null:
+		_board.queue_free()
+		_board = null
 	if _hint != null:
 		_hint.queue_free()
 		_hint = null

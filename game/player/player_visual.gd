@@ -853,7 +853,7 @@ func _process(delta: float) -> void:
 	_squash = _squash.lerp(Vector2.ONE, minf(1.0, SQUASH_RECOVERY * delta))
 	scale = _squash
 	# 受傷無敵期間閃爍（衝刺／終結技的無敵不閃爍）。
-	var blinking := player.health != null and player.health.is_invulnerable() \
+	var blinking := player.health != null and player.health.shows_invulnerability() \
 			and player.state == Player.State.NORMAL and int(_time * 20.0) % 2 == 0
 	modulate.a = 0.4 if blinking else 1.0
 	if _materialize_left > 0.0:

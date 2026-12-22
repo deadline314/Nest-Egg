@@ -14,6 +14,7 @@ const PHASE_SHIFT_TIME := BossPattern.DEFAULT_SHIFT_TIME
 const CHAIN_SNAP_AT := 0.45
 ## 鍊斷之後項圈上垂著的那一截（像素）。
 const CHAIN_STUB := 16.0
+const STAKE_HEIGHT := 24.0
 const IDLE_ACCEL := 400.0
 const IDLE_SPEED_SCALE := 0.45
 ## 錨點附近多近算「回到狗屋」。
@@ -61,6 +62,8 @@ var _last_move: StringName = &""
 var _yanked_recently := false
 var _staggered := false
 var _anchor := Vector2.ZERO
+var _stake: Sprite2D
+var _ring_shake := 0.0
 ## 招式執行中的暫存：撲咬終點、是否會撞到鍊子盡頭、點射剩餘、飛彈落點、跳壓落點。
 var _lunge_end_x := 0.0
 var _lunge_hits_leash := false
@@ -1044,6 +1047,7 @@ func _armored_part_guard(_info: DamageInfo) -> Hurtbox.Guard:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
+	_tick_stake(delta)
 	if pattern == null or _dying:
 		return
 	var move := _move_id if fsm.is_in(&"windup") or fsm.is_in(&"act") else &""
@@ -1310,14 +1314,40 @@ func _draw_overlay() -> void:
 
 ## 鍊子：從錨點（狗屋）到脖子；鬆的時候下垂、拉直時發亮。地上的黃黑警示線標出鍊子的盡頭。
 func _draw_leash(straining := false) -> void:
-	var start := to_local(_anchor + Vector2(0, -10))
+	var start := to_local(_leash_ring())
 	var end := to_local(_chain_end())
 	var slack := 0.0 if straining else clampf(1.0 - start.distance_to(end) / maxf(1.0, pattern.leash_length + 40.0), 0.0, 1.0)
-	var taut := straining or (fsm.is_in(&"yanked") and _yanked_recently)
+	var staged := entrance != null and entrance.playing
+	var taut := straining or (entrance.pose() == &"yanked" if staged else fsm.is_in(&"yanked") and _yanked_recently)
+	if taut and _ring_shake <= 0.0:
+		_ring_shake = 1.0
 	# 拉直時燒得發燙但不洗白（NE-484：太亮會在胸前畫出一條全白的線）。
 	GearArt.draw_chain(self, start, end, 46.0 * slack, Color(1.5, 1.05, 0.7) if taut else Color.WHITE)
 	for side: float in [-1.0, 1.0]:
 		_draw_leash_mark(to_local(Vector2(_anchor.x + side * pattern.leash_length, global_position.y)), side)
+
+
+## 鍊子鎖在地上那根鐵樁的環上；扯到底時整根跟著晃，鍊子的這一頭也跟著動。
+func _leash_ring() -> Vector2:
+	return _anchor + Vector2(0.0, -STAKE_HEIGHT).rotated(_ring_tilt())
+
+
+func _ring_tilt() -> float:
+	return sin(_ring_shake * 42.0) * 0.2 * _ring_shake * _ring_shake
+
+
+func _tick_stake(delta: float) -> void:
+	if pattern == null or pattern.leash_length <= 0.0:
+		return
+	if _stake == null:
+		_stake = GearArt.sprite(&"stake", STAKE_HEIGHT)
+		_stake.top_level = true
+		_stake.show_behind_parent = true
+		add_child(_stake)
+		move_child(_stake, 0)
+		_stake.global_position = _anchor + Vector2(0.0, 1.0)
+	_ring_shake = maxf(0.0, _ring_shake - delta * 1.6)
+	_stake.rotation = _ring_tilt()
 
 
 ## 鍊斷之後：項圈上垂著一小截斷鍊（提醒牠已經不受地盤限制）。

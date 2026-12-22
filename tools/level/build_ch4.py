@@ -515,6 +515,8 @@ def _factory_cleaning():
     area.prop("hazard_sign", 85, y=14, support="wall")
     for x in (10, 26, 47, 64, 86):
         area.lamp(x, 5)
+    # 清理隊長核對名單的地方立著一盞工地燈（NE-577）：沒有它，深色工作服和後面的牆一樣暗
+    area.fixed_lamps({(68, GROUND - 5): "tripod_flood"}, glow=0.4, energy=0.7)
     area.features = {"landmark": "鷺所在的固定上層欄杆。", "vertical": "工作帶上層保有可到達的支撐。",
                      "loop": "可退回清掃工作帶。"}
     return area

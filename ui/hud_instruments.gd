@@ -119,7 +119,7 @@ func _process(delta: float) -> void:
 			presence.poke()
 	var low := max_health > 0 and float(health) / float(max_health) <= LOW_RATIO
 	var hold := HudRules.hud_combat() or low or reloading or (mag_size > 0 and mag == 0)
-	var hidden := health <= 0 and max_health > 0
+	var hidden := (health <= 0 and max_health > 0) or (is_instance_valid(player) and player.is_watching())  # 頭目登場時站著看，不能操作，也不擋住人
 	var always := not HudRules.is_minimal() or not Settings.get_hud_auto_hide()
 	var before := presence.alpha
 	presence.update(delta, hold, not always, hidden)

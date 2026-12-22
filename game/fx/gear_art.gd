@@ -31,6 +31,21 @@ static func fit(canvas: CanvasItem, id: StringName, rect: Rect2, tint := Color.W
 		canvas.draw_texture_rect_region(_texture, rect, piece["region"], tint)
 
 
+## 當成一個節點用：握點在原點，高 height（像素）。要自己轉動、要排在別人後面的零件用這個。
+static func sprite(id: StringName, height: float) -> Sprite2D:
+	var node := Sprite2D.new()
+	var piece := _piece(id)
+	if piece.is_empty():
+		return node
+	node.texture = _texture
+	node.region_enabled = true
+	node.region_rect = piece["region"]
+	node.centered = false
+	node.offset = -(piece["grip"] as Vector2)
+	node.scale = Vector2.ONE * height / float((piece["region"] as Rect2).size.y)
+	return node
+
+
 ## 握點到前端的長度（像素）；沒有這個零件時是 0。
 static func length(id: StringName) -> float:
 	return float(_piece(id).get("length", 0.0))

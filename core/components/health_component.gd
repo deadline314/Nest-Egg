@@ -18,6 +18,8 @@ var is_dead: bool = false
 var floor_health: int = 0
 
 var _invulnerable_left: float = 0.0
+## 不顯示在外觀上的保護（登場演出，NE-577）。
+var _guarded_left: float = 0.0
 
 
 func setup(p_max_health: int, p_invulnerability_time: float) -> void:
@@ -35,14 +37,23 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _invulnerable_left > 0.0:
 		_invulnerable_left = maxf(0.0, _invulnerable_left - delta)
+	_guarded_left = maxf(0.0, _guarded_left - delta)
 
 
 func is_invulnerable() -> bool:
+	return _invulnerable_left > 0.0 or _guarded_left > 0.0
+
+
+## 無敵要不要讓外觀閃爍：受傷後要，演出的保護不要。
+func shows_invulnerability() -> bool:
 	return _invulnerable_left > 0.0
 
 
-func grant_invulnerability(seconds: float) -> void:
-	_invulnerable_left = maxf(_invulnerable_left, seconds)
+func grant_invulnerability(seconds: float, shown := true) -> void:
+	if shown:
+		_invulnerable_left = maxf(_invulnerable_left, seconds)
+	else:
+		_guarded_left = maxf(_guarded_left, seconds)
 
 
 func can_take_damage(info: DamageInfo = null) -> bool:
