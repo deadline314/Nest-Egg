@@ -4178,7 +4178,7 @@
      "duration": 0.4,
      "skip_ik": true,
      "air_legs": true,
-     "land_kick": 22.0,
+     "land_kick": 34.0,
      "blend": 60,
      "interp": "cubic",
      "sharpness": 60,
@@ -4199,7 +4199,7 @@
        }
       },
       {
-       "t": 0.36,
+       "t": 0.32,
        "stop": true,
        "hip_x": 2.0,
        "hip_y": -1.0,
@@ -4214,42 +4214,45 @@
        }
       },
       {
-       "t": 0.46,
+       "t": 0.45,
        "bones": {
-        "hip": 0.2,
-        "leg_front_upper": -0.95,
-        "leg_front_lower": 0.35,
-        "leg_back_upper": -0.45,
-        "leg_back_lower": 0.55
+        "hip": -0.2,
+        "chest": -0.15,
+        "head": 0.1,
+        "leg_front_upper": -0.9,
+        "leg_front_lower": 1.7,
+        "leg_back_upper": 0.5,
+        "leg_back_lower": 1.35
        }
       },
       {
-       "t": 0.53,
+       "t": 0.52,
        "stop": true,
-       "hip_x": -1.0,
+       "hip_x": 4.0,
        "hip_y": 1.0,
        "bones": {
-        "chest": 0.62,
-        "head": -0.42,
-        "leg_front_upper": -0.95,
-        "leg_front_lower": 0.35,
-        "leg_back_upper": -0.45,
-        "leg_back_lower": 0.55
+        "hip": -0.12,
+        "chest": 0.78,
+        "head": -0.35,
+        "leg_front_upper": -1.35,
+        "leg_front_lower": 1.45,
+        "leg_back_upper": 0.5,
+        "leg_back_lower": 0.95
        }
       },
       {
-       "t": 0.82,
+       "t": 0.77,
        "stop": true,
-       "hip_x": -1.0,
+       "hip_x": 4.0,
        "hip_y": 1.0,
        "bones": {
-        "hip": 0.2,
-        "chest": 0.6,
-        "head": -0.42,
-        "leg_front_upper": -0.95,
-        "leg_front_lower": 0.35,
-        "leg_back_upper": -0.45,
-        "leg_back_lower": 0.55
+        "hip": -0.1,
+        "chest": 0.8,
+        "head": -0.2,
+        "leg_front_upper": -1.35,
+        "leg_front_lower": 1.45,
+        "leg_back_upper": 0.5,
+        "leg_back_lower": 0.95
        }
       },
       {
@@ -4265,10 +4268,10 @@
         "arm_front_lower": -0.3,
         "arm_back_upper": 0.2,
         "arm_back_lower": -0.25,
-        "leg_front_upper": -0.45,
-        "leg_front_lower": 0.35,
-        "leg_back_upper": 0.2,
-        "leg_back_lower": 0.3
+        "leg_front_upper": -1.05,
+        "leg_front_lower": 1.0,
+        "leg_back_upper": 0.25,
+        "leg_back_lower": 0.75
        }
       }
      ]

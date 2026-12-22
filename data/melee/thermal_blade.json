@@ -710,12 +710,13 @@
    "trail": {
     "radius": 28,
     "arc": 190,
-    "life": 0.1,
+    "life": 0.08,
     "width": 3.4,
     "brightness": 1.8,
     "afterimage": true,
     "color": "#ff8c3a",
-    "style": "arc"
+    "style": "arc",
+    "edge_width": 4.5
    },
    "sounds": {
     "swing": "melee_blade_swing_a",
@@ -743,30 +744,17 @@
      "stop": true
     },
     {
-     "t": 0.29,
+     "t": 0.3,
      "angle": -2.0,
      "reach": 9.8,
-     "tilt": -1.75,
+     "tilt": -1.78,
      "stop": true
     },
     {
-     "t": 0.39,
-     "angle": -2.05,
-     "reach": 9.8,
-     "tilt": -1.8,
-     "stop": true
-    },
-    {
-     "t": 0.46,
-     "angle": -0.9,
-     "reach": 11.8,
-     "tilt": -0.6
-    },
-    {
-     "t": 0.52,
-     "angle": 0.3,
-     "reach": 12.4,
-     "tilt": 0.2
+     "t": 0.5,
+     "angle": -0.35,
+     "reach": 12.3,
+     "tilt": -0.25
     },
     {
      "t": 0.58,
@@ -776,11 +764,24 @@
      "stop": true
     },
     {
-     "t": 0.82,
-     "angle": 0.78,
-     "reach": 12.2,
-     "tilt": 0.28,
+     "t": 0.68,
+     "angle": 0.8,
+     "reach": 10.8,
+     "tilt": 0.42,
      "stop": true
+    },
+    {
+     "t": 0.79,
+     "angle": 1.75,
+     "reach": 7.5,
+     "tilt": 0.45,
+     "stop": true
+    },
+    {
+     "t": 0.88,
+     "angle": 1.3,
+     "reach": 7.5,
+     "tilt": -0.6
     },
     {
      "t": 1.0,

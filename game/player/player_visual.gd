@@ -49,6 +49,12 @@ const EDGE_GLOW := 0.5
 const EDGE_SUBSTEPS := 4
 const EDGE_NARROW := 0.8
 const EDGE_FADE := 1.6
+## 招式資料寫了 trail.edge_width（像素）就改成貼著刃尖的細刀光：只留最近幾筆（弧短、很快消失），比殘影清楚一點（NE-237）。
+const EDGE_THIN_SAMPLES := 3
+const EDGE_THIN_ALPHA := 0.85
+const EDGE_THIN_GLOW := 0.75
+const EDGE_THIN_WHITE := 0.35  # 往白色混多少：刀光是反光，不是一條色帶
+const EDGE_THIN_SUBSTEPS := 10  # 刀快時兩筆之間轉 70 度，切細一點弧線才沒有折角
 ## 電話亭撥號：專屬動作名稱、話筒的手持外觀，以及動作進度中「拿起話筒」與「掛上話筒」的時間點（話筒只在這段期間在手上）。
 const PHONE_ACTION := &"rin.phone_call"
 const HANDSET_VISUAL := "handset"
@@ -895,7 +901,8 @@ func _record_edge() -> void:
 	var tip := _melee_held.tip_point().distance_to(hold.origin)
 	var outer := hold.origin + along * clampf(span.y, 0.0, tip)
 	# 只畫刃的外側一段（最快的那一截），不是整把刀掃過的面。
-	var inner := hold.origin + along * clampf(lerpf(span.x, span.y, EDGE_BAND), 0.0, tip)
+	var thin := float(_edge_trail.get("edge_width", 0.0))
+	var inner := hold.origin + along * clampf(span.y - thin if thin > 0.0 else lerpf(span.x, span.y, EDGE_BAND), 0.0, tip)
 	var last := (_edge_head - 1 + EDGE_SAMPLES) % EDGE_SAMPLES
 	if _edge_count > 0 and _edge_outer[last].distance_to(outer) < EDGE_MIN_STEP:
 		return
@@ -904,7 +911,7 @@ func _record_edge() -> void:
 	_edge_grip[_edge_head] = hold.origin
 	_edge_age[_edge_head] = 0.0
 	_edge_head = (_edge_head + 1) % EDGE_SAMPLES
-	_edge_count = mini(_edge_count + 1, EDGE_SAMPLES)
+	_edge_count = mini(_edge_count + 1, EDGE_THIN_SAMPLES if thin > 0.0 else EDGE_SAMPLES)
 	_edge_tick = Engine.get_physics_frames()
 	queue_redraw()
 
@@ -928,7 +935,11 @@ func _draw_edge() -> void:
 		return
 	var life := maxf(0.01, float(_edge_trail.get("life", 0.1)))
 	var glow := minf(float(_edge_trail.get("brightness", 1.7)), MeleeData.TRAIL_BRIGHTNESS_MAX)
-	var tint := LightKit.glow(Color.from_string(str(_edge_trail.get("color", "")), Palette.CYAN), glow * EDGE_GLOW)
+	var thin := _edge_trail.has("edge_width")
+	var color := Color.from_string(str(_edge_trail.get("color", "")), Palette.CYAN)
+	var tint := LightKit.glow(color.lerp(Color.WHITE, EDGE_THIN_WHITE) if thin else color, glow * (EDGE_THIN_GLOW if thin else EDGE_GLOW))
+	var alpha := EDGE_THIN_ALPHA if thin else EDGE_ALPHA
+	var substeps := EDGE_THIN_SUBSTEPS if thin else EDGE_SUBSTEPS
 	var offset := drawn_offset()
 	var head := 1.0 - (drawn_fraction() if _edge_tick == Engine.get_physics_frames() else 1.0)
 	var length := maxf(0.01, float(_edge_count - 1) - head)
@@ -937,19 +948,19 @@ func _draw_edge() -> void:
 		var newer := (older + 1) % EDGE_SAMPLES
 		var end := 1.0 - head if i == 1 else 1.0
 		# 兩格之間刃是繞著握把轉過去的：照角度與長度內插切成幾小段，拖尾才是弧線而不是折線。
-		for j in EDGE_SUBSTEPS:
+		for j in substeps:
 			for side in 2:
-				var weight := end * float(j + side) / EDGE_SUBSTEPS
+				var weight := end * float(j + side) / substeps
 				var back := clampf((float(i) - weight - head) / length, 0.0, 1.0)
 				var fade := pow(1.0 - back, EDGE_FADE) * clampf(1.0 - lerpf(_edge_age[older], _edge_age[newer], weight) / life, 0.0, 1.0)
 				var outer := _edge_point(_edge_outer, older, newer, weight)
 				var inner := outer.lerp(_edge_point(_edge_inner, older, newer, weight), pow(1.0 - back, EDGE_NARROW))
 				_edge_quad[side] = to_local(outer + offset)
 				_edge_quad[3 - side] = to_local(inner + offset)
-				_edge_colors[side] = Color(tint, EDGE_ALPHA * fade * Settings.flash_scale())
+				_edge_colors[side] = Color(tint, alpha * fade * Settings.flash_scale())
 				_edge_colors[3 - side] = Color(tint, 0.0)
 			# 刃翻轉時四邊形會交叉、刺擊時會塌成一條線：直接畫成兩個三角形（不經三角化），太小就不畫。
-			if absf((_edge_quad[1] - _edge_quad[3]).cross(_edge_quad[2] - _edge_quad[0])) < EDGE_MIN_AREA / EDGE_SUBSTEPS:
+			if absf((_edge_quad[1] - _edge_quad[3]).cross(_edge_quad[2] - _edge_quad[0])) < EDGE_MIN_AREA / substeps:
 				continue
 			draw_primitive(_edge_quad, _edge_colors, PackedVector2Array())
 
