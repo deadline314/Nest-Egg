@@ -661,6 +661,7 @@
   "art/environment/backdrop/mid_buildings.webp": {"sha": "88214c98cdcd8fb2", "verdict": "none", "read": "whole"},
   "art/environment/backdrop/mid_buildings_steel.webp": {"sha": "10be3e2669a56336", "verdict": "none", "read": "whole"},
   "art/environment/backdrop/near_foreground.png": {"sha": "b90985d78943031e", "verdict": "none", "read": "whole"},
+  "art/environment/backdrop/plaza_queue_far.png": {"sha": "a393d88fc14d0212", "verdict": "lines", "read": "marks"},
   "art/environment/backdrop/sky_blue_clouds.webp": {"sha": "9cc91bc3c718a90b", "verdict": "none", "read": "whole"},
   "art/environment/backdrop/sky_dawn.webp": {"sha": "2c000f11a7b5efca", "verdict": "none", "read": "whole"},
   "art/environment/backdrop/sky_haze.webp": {"sha": "a82b21bb14a6cda6", "verdict": "none", "read": "whole"},

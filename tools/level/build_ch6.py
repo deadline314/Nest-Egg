@@ -150,6 +150,8 @@ def configure():
 
 # 廣播站前庭的雙白燈，從廣場的天際線就看得見（劇本 6.12；BG-138）。
 STATION_LAMPS = "res://art/environment/scene_props/broadcast_outside/broadcast_outside__lamp_mast.png"
+# 高架上望見的廣場與復原隊伍（NE-568），由 art_src/environment/overpass_plaza_view 的腳本從關卡裡的隊伍做成。
+PLAZA_VIEW = "res://art/environment/backdrop/plaza_queue_far.png"
 
 
 def plaza(people):
@@ -304,8 +306,10 @@ def overpass():
     room.fixed_lamps({(57, 13): "street_head"}, glow=0.4, color="#ffc27a")
     # 混合版（BG-124）：這是高架上的維修道，橋面旁不會有站在橋面上的街屋；露天那段改成橋下遠處的店面與鐵捲門街屋，
     # 露出上面三層，上面照舊是暴雨的天空。橋面底下那段是橋墩的混凝土牆，看不到樓。往前庭的門開在廣播站自己的設施外牆上（不動）。
+    # 第 8～15 欄是兩棟街屋之間的空隙，望下去是遠處的廣場：復原隊伍還在排（NE-568）。
+    room.landmarks = [(PLAZA_VIEW, 247, 207, 0.12, 5, 510)]
     room.buildings = [(0, "across_shopfront", "00", ["01", "20", "02"], "00"),
-                      (8, "across_shutter_block", "00", ["30", "12", "00"], "00"),
+                      (8, "street_parapet", "00", [], "00"),
                       (16, "across_shopfront", "00000000", ["01020100", "20102010"], "00000000"),
                       (48, "station_wall", "03102", ["01302"], "00100")]
     # 地面剖面（NE-462）：鋼板地面上緣和本體一樣亮，路燈下的地面邊緣對比 0.75（門檻 1.00）；和第一章屋頂一樣畫鋼構的剖面。
