@@ -193,6 +193,7 @@ def paint_bricks(t: Tile, p: dict) -> None:
     rows, per = int(p.get("rows", 12)), int(p.get("per_row", 6))
     bh, bw = t.px / rows, t.px / per
     mortar = p.get("mortar", 0.55) * u
+    edge = p.get("edge", 0.5)  # how strongly each brick is lit on top and dark below; low = a calm wall behind people
     t.fill(pal["ink"], 80)
     for r in range(rows):
         shift = bw / 2 if r % 2 else 0
@@ -200,7 +201,7 @@ def paint_bricks(t: Tile, p: dict) -> None:
             x0, y0 = c * bw - shift + mortar / 2, r * bh + mortar / 2
             x1, y1 = x0 + bw - mortar, y0 + bh - mortar
             base = t.rng.choice(pal["tones"])
-            t.bevel_rect(x0, y0, x1, y1, base, mix(base, pal["light"], 0.5), mul(base, 0.6), 0.6 * u, None, 0, 150)
+            t.bevel_rect(x0, y0, x1, y1, base, mix(base, pal["light"], edge), mul(base, 1.0 - 0.8 * edge), p.get("bevel", 0.6) * u, None, 0, 150)
             if t.rng.random() < p.get("chip", 0.25):  # chipped corner: a dark notch
                 t.poly([(x1, y1), (x1 - 1.6 * u, y1), (x1, y1 - 1.2 * u)], pal["ink"], 90)
             if t.rng.random() < p.get("stain", 0.18):

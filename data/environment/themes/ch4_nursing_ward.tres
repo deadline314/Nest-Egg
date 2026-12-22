@@ -13,7 +13,7 @@ from_tile = 0
 material = ExtResource("4_facility_floor")
 facades = Array[ExtResource("6_facade_data")]([ExtResource("5_facility_wall")])
 interior = "res://art/environment/materials/ward_wall_body.png"
-interior_scale = 8
+interior_scale = 4
 hole_chance = 0.0
 label = "安養病房"
 

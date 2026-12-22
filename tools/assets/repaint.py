@@ -171,6 +171,8 @@ def regrade(layers: list, spec: dict) -> list:
     picture, glow = layers
     shape = picture.shape[:2]
     area = _polys(shape, spec["polys"]) if spec.get("polys") else np.ones(shape)
+    if glow is not None and glow.shape[:2] == shape:  # 會發光的地方是燈，不是殘邊
+        area = area * (glow[..., 3] <= 16)
     hsv = cv2.cvtColor(np.ascontiguousarray(picture[..., :3]), cv2.COLOR_RGB2HSV_FULL).astype(float)
     hue, saturation = hsv[..., 0] * 360 / 255, hsv[..., 1] / 255
     low, high = spec["hue"]

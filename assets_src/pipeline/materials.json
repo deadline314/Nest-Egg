@@ -162,7 +162,7 @@
   },
   {
    "id": "brick",
-   "tile_world": 48,
+   "tile_world": 96,
    "grade": {
     "brightness": 1.0,
     "saturation": 1.0,
@@ -177,19 +177,25 @@
    "cel": {
     "kind": "bricks",
     "pal": {
-     "ink": "#17100f",
+     "ink": "#2c2322",
      "tones": [
-      "#5e4440",
-      "#6a4d47",
-      "#533b38",
-      "#735650"
+      "#5a4642",
+      "#614c47",
+      "#53403d",
+      "#675049"
      ],
-     "light": "#bd9c92"
+     "light": "#a58d85"
     },
-    "rows": 12,
-    "per_row": 6
+    "rows": 24,
+    "per_row": 12,
+    "mortar": 0.5,
+    "edge": 0.28,
+    "bevel": 0.4,
+    "stain": 0,
+    "chip": 0.05
    },
-   "normal_strength": 8.0
+   "normal_strength": 8.0,
+   "texture_scale": 4
   },
   {
    "id": "container_blue",
@@ -389,7 +395,8 @@
     "rows": 2,
     "mullion": 1.2
    },
-   "normal_strength": 8.0
+   "normal_strength": 8.0,
+   "texture_scale": 4
   },
   {
    "id": "grate",
@@ -483,7 +490,8 @@
     "gap": 0.6,
     "bevel": 0.7
    },
-   "normal_strength": 8.0
+   "normal_strength": 8.0,
+   "texture_scale": 4
   },
   {
    "id": "old_metal",
@@ -682,7 +690,7 @@
   },
   {
    "id": "dark_brick",
-   "tile_world": 48,
+   "tile_world": 96,
    "grade": {
     "brightness": 1.0,
     "saturation": 1.0,
@@ -697,19 +705,25 @@
    "cel": {
     "kind": "bricks",
     "pal": {
-     "ink": "#0f0807",
+     "ink": "#1a1110",
      "tones": [
-      "#3a1f1a",
-      "#43241e",
-      "#331b17",
-      "#4a2a22"
+      "#3b2723",
+      "#432c27",
+      "#35231f",
+      "#48302a"
      ],
-     "light": "#7d4a3c"
+     "light": "#75564c"
     },
-    "rows": 12,
-    "per_row": 6
+    "rows": 24,
+    "per_row": 12,
+    "mortar": 0.5,
+    "edge": 0.28,
+    "bevel": 0.4,
+    "stain": 0,
+    "chip": 0.05
    },
-   "normal_strength": 8.0
+   "normal_strength": 8.0,
+   "texture_scale": 4
   },
   {
    "id": "bath_tile",
@@ -783,7 +797,8 @@
     "scratches": 0,
     "gap": 0.5,
     "bevel": 0.4
-   }
+   },
+   "texture_scale": 4
   },
   {
    "id": "ward_wall",
@@ -818,7 +833,8 @@
     "scratches": 2,
     "gap": 0.6,
     "bevel": 0.4
-   }
+   },
+   "texture_scale": 4
   },
   {
    "id": "maintenance_wall",
@@ -854,7 +870,8 @@
     "gap": 0.7,
     "bevel": 0.6,
     "rivet_inset": 3
-   }
+   },
+   "texture_scale": 4
   }
  ]
 }

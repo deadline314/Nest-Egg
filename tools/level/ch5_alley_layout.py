@@ -21,7 +21,7 @@ PORTALS = {
 }
 THEMES = {
     "back_alley": ("concrete", ["shutter_block", "brick_block"], "brick", 0.0,
-                  "sky_storm_steel", ["basement_door", "harbor_street"]),
+                  "sky_storm_steel", ["basement_door", "harbor_street", "rain_chase_alley"]),
     "basement_stair": ("concrete", ["facility_wall"], "basement_brick", 0.0,
                        "sky_storm_steel", ["basement_door"]),
 }
@@ -67,6 +67,7 @@ def build(kit):
     for segment in ((12, 16, 18), (18, 22, 16), (23, 29, 14), (31, 35, 16), (37, 40, 18)):
         alley.platform(*segment)
     alley.prop("basement_door__leaking_pipe", 20, y=16, support="wall")
+    alley.prop("rain_chase_alley__pallet_pile", 24, y=19)   # 漏水的牆管旁沒人收的棧板（BG-140）
     alley.prop("basement_door__wet_floor_sign", 36)
     alley.prop("basement_door__voice_lock", POINT[1], y=16, support="wall",
               react="ch5_voice_lock_status")

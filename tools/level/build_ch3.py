@@ -169,7 +169,7 @@ THEMES = {
     # 廣場的背景（NE-462 室外背景第二區）：白天小雨的港區廣場自己的立面（公家辦事處、倉庫、騎樓），照公眾攤道的做法。
     'plaza': ('plaza_asphalt', ['plaza_square'], None, 0.22, 'sky_haze', ['harbor_plaza', 'sluice_hall', 'harbor_street']),
     'pump': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['sluice_hall', 'control_room', 'mezzanine']),
-    'mezzanine': ('steel_plate', ['facility_wall'], 'maintenance_wall', 0.0, 'sky_storm_steel', ['mezzanine', 'anchor_phone_booth', 'clinic']),
+    'mezzanine': ('steel_plate', ['facility_wall'], 'maintenance_wall', 0.0, 'sky_storm_steel', ['mezzanine', 'anchor_phone_booth', 'clinic', 'basement_door']),
     'clinic': ('facility_floor', ['facility_wall'], 'hightech_wall', 0.0, 'sky_storm_steel', ['clinic', 'nursing_ward', 'control_room']),
     'gate_hall': ('facility_floor', ['facility_wall'], 'hightech_wall', 0.0, 'sky_storm_steel', ['gate_hall', 'clinic', 'anchor_phone_booth']),
     # 玻璃邊緣以上是日照區：晴天的天空、玻璃帷幕的牆面，雨只在玻璃外面（關卡 rain=false）。
@@ -322,6 +322,7 @@ def _build_mezzanine_v1():
     a.platform(41, 58, 14)
     a.platform(59, 61, 17)
     a.prop('mezzanine__hanging_cables', 48, support='ceiling', ceiling_row=8)
+    a.prop('basement_door__fuse_box', 46, y=17, support='wall')   # 維修層還在用的舊電箱，蓋子早就關不上（BG-140）
     a.prop('mezzanine__exhaust_fan', 52, support='ceiling', ceiling_row=8)
     a.stand(66, 'Ⅶ')
     a.prop('clinic__public_rate_poster', 70, y=15, support='wall')

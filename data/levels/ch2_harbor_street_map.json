@@ -95,6 +95,7 @@
     {"id": "harbor_street__fish_cart_street", "x": 15, "ground": false, "y": 35, "dy": 0.0},
     {"id": "pawnshop_front__pawn_sign_street", "x": 3, "y": 30, "dx": 10, "support": "wall"},
     {"id": "harbor_street__umbrella_stand", "x": 5, "dx": 2, "ground": false, "y": 35, "dy": 0.0},
+    {"id": "flood_street__sandbag_wall", "x": 21, "y": 35},
     {"id": "anchor_phone_booth__gutter_downpipe", "x": 28, "dx": 2, "ground": false, "y": 35, "dy": 0.0}
   ],
   "layout_revision": 2,

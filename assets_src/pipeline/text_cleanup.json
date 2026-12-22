@@ -21514,11 +21514,61 @@
      "record": {
       "pixels_sha256": "145a115e5af187f1ac01375ed8c412f41a8040b999d4e63f9d6e183a62572ef4"
      }
+    },
+    {
+     "name": "legs",
+     "polys": [],
+     "paint": {
+      "kind": "cutout",
+      "polys": [
+       [
+        [
+         0,
+         176.4
+        ],
+        [
+         340,
+         176.4
+        ],
+        [
+         340,
+         264
+        ],
+        [
+         0,
+         264
+        ]
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "4412902f6d2ba0fdff71faf685edd47979cadd50823a4cfbbbc9103b17a05d05"
+     }
+    },
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "f211d636d216cc1a054b5fa45ef449b399cfbf15b2e4bc6248e36f128d22fddf"
+     }
     }
    ],
    "result_sha256": {
-    "factory_office__bulletin_board.png": "087b0cb9f6e03ac50dbfce0af3e6aa4fd0a9bb7f4828684fcffb9f8edb9cd750",
-    "factory_office__bulletin_board_n.png": "0cec08f6d99c6750b04ffc41fcedf0af341c44c8c9f0eb315e634709f88e8ab9"
+    "factory_office__bulletin_board.png": "a72b71baddfcccf779f3bb420901f9b3b382dda15f53bf8d1bd99f72cd63ed9c",
+    "factory_office__bulletin_board_n.png": "d997e49ae5a1ec21eb8c8a05fd64bb3b87c9728107cb96e3d9751c07c810bf20"
    }
   },
   "broadcast_outside__cable_reel": {
@@ -24022,7 +24072,905 @@
    ],
    "result_sha256": {
     "pawnshop_kitchen__carrot_board.png": "8650f4867846a70cf55b154fc97a2eefbb77cf2658f17c8b5890e8bef9d3dd25",
-    "pawnshop_kitchen__carrot_board_n.png": "1539c4de8390e48cdb3c974f6ebfd3cde2ade8979e3073ddd650235c46bdaa66"
+    "pawnshop_kitchen__carrot_board_n.png": "dc684d1556148b652627f43e474c1d06e1f505f65962e1951d96fc5f8edc55b1"
+   }
+  },
+  "gantry_crane": {
+   "texture": "art/environment/props/gantry_crane.png",
+   "source_sha256": "7135de0840f7f836164339b9283222fb9b4e68236b5c66b7d8682b62fc5802c0",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "3f31ba46116c61a1396af7b26abbc9db86147443518abfe561041b8e8e51272a"
+     }
+    }
+   ],
+   "result_sha256": {
+    "gantry_crane.png": "e02fa6db91026792ef336c39fac396c450f72d08ebca1a281004539ecbc5dbb5",
+    "gantry_crane_n.png": "bab419466559582c55af0ed317edcbf4bd4006cfedc78fb04afeb056f88ac63d"
+   }
+  },
+  "broadcast_roof__roof_railing": {
+   "texture": "art/environment/scene_props/broadcast_roof/broadcast_roof__roof_railing.png",
+   "source_sha256": "be8e25fd76691c4ca5666d36d07a21e2ef7c018d8a44960de506c8062d655122",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "b1048ae0676ce9d04cba7cfc7a14f8ad607f292dd90faa56a26bf42512f3f285"
+     }
+    }
+   ],
+   "result_sha256": {
+    "broadcast_roof__roof_railing.png": "817c90ccbc01f8e03b764c320103b65ee1dd9f0c9f5166a19ae35b644d5b2392",
+    "broadcast_roof__roof_railing_n.png": "6abf92b28c83ff5224a3fe9bbe92638ea8850bc10d90a314525bdd433fa189dc"
+   }
+  },
+  "crane_arm": {
+   "texture": "art/environment/props/crane_arm.png",
+   "source_sha256": "46db2aa9e26d4d5cdfcbd17c174a90e6dd4642819a41fc1c5cb03f3ba84b7fe1",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "e9758cc41058bd77fad5a4a780e570a12e40a7ec92260b00ba9b70bd62e8f754"
+     }
+    }
+   ],
+   "result_sha256": {
+    "crane_arm.png": "1f2f360b33f95b7cb8756aab0f8b27ece01d75d6e94769f4174ae5937fd47e06",
+    "crane_arm_n.png": "9be43714a69e49f43fb6d33aafdcb9739aaa143e39b10015a38af8070f720d84"
+   }
+  },
+  "harbor_plaza__outer_ladder_up": {
+   "texture": "art/environment/scene_props/harbor_plaza/harbor_plaza__outer_ladder_up.png",
+   "source_sha256": "a44f9c5b004615216ec7a888229f4b63b9c6338d54479b46183245b3b648b7be",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "6e6b73641483f1181adc70faad5bb01d92c54aa1030390e73f79f17915112e81"
+     }
+    }
+   ],
+   "result_sha256": {
+    "harbor_plaza__outer_ladder_up.png": "58774fc88fa7f71868fa7b947c05a5dcb6bc528c23b2bb3ba204d7835f7d37ab",
+    "harbor_plaza__outer_ladder_up_n.png": "e9231c19a4ef3d204e15224c04e85e58ebf8876afa148ca6ab1eda998ea3283f"
+   }
+  },
+  "sluice_hall__hydraulic_piston": {
+   "texture": "art/environment/scene_props/sluice_hall/sluice_hall__hydraulic_piston.png",
+   "source_sha256": "16c36e8cd207674dd552a1fbd4826db2e98253d454eacc18db4dee263cb0f194",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "44a24ffe9ab481082a51620573eaeb0bfd537e32cf616b384014a4d78d098522"
+     }
+    }
+   ],
+   "result_sha256": {
+    "sluice_hall__hydraulic_piston.png": "187c649ac11d3fdec8e5142e79af06aa79fa8a1868f2ae18f5d6617089a32380",
+    "sluice_hall__hydraulic_piston_n.png": "9326bceb6e136d1768e3d29837749e2e4715f5fcc24434c36f94ad9620d47abd"
+   }
+  },
+  "broadcast_outside__antenna_tower": {
+   "texture": "art/environment/scene_props/broadcast_outside/broadcast_outside__antenna_tower.png",
+   "source_sha256": "19e558d9c402adb8d0c4598bd2c6e4875c753443fdfea4d6dfb7dd959459b312",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "61f0e95cde7698b773f11d1f57e2a6e6347bf5c5c7449cc497dc244e28796646"
+     }
+    }
+   ],
+   "result_sha256": {
+    "broadcast_outside__antenna_tower.png": "520d13660cde11bdbba0e88e3c5ab3419010d1c8e055decb3df7b96045ebbf4a",
+    "broadcast_outside__antenna_tower_n.png": "ab86cb5860478e448c61a3d53e645893ed3a3a6c0e26230694952feb871d1fe0"
+   }
+  },
+  "vent_stack": {
+   "texture": "art/environment/props/vent_stack.png",
+   "source_sha256": "0098e21eeedf51addea009a3a0c4f043ea351642be102be697f29d2acc1ef6c5",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "245c3c6c42053b9419d6b84fa7f9ef412e815bc563d75d3a46dc0863453dea51"
+     }
+    }
+   ],
+   "result_sha256": {
+    "vent_stack.png": "08f53785e35b29a4918338f0cab6f3c71c0ced89c11b4b86b10b241fc4366979",
+    "vent_stack_n.png": "ea500ffa2c352b6978d6f0f8ad5b3173cf5d1e79323bdf7cabf43393718a6257"
+   }
+  },
+  "water_tower": {
+   "texture": "art/environment/props/water_tower.png",
+   "source_sha256": "e1e46593d28dd6761d873575c9ccb69321f494b130142c8f6d3cdc210f90f9a2",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "6058834583ebd012e1dac2b37da2333b3a1520c59babeacb4b4ddc0d0fbc0b9e"
+     }
+    }
+   ],
+   "result_sha256": {
+    "water_tower.png": "f6aab21e613a8aa27a00ca19bff9ef0dce77ed00aab18a45a17bb3ecf1084d2d",
+    "water_tower_n.png": "1231c55ceaa1a1f2f671745f79e20b6b82228926ce2be645d0e39ad2336271af"
+   }
+  },
+  "dock_warehouse__hoist_chain": {
+   "texture": "art/environment/scene_props/dock_warehouse/dock_warehouse__hoist_chain.png",
+   "source_sha256": "e883df60135a238240dad5d35660a8f1317279ee586f6e9849cbcd18591ab986",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "893e19397760f43ccfe8081ee9ff5005121feaeaabfc307ac4d5c34319dd3e4b"
+     }
+    }
+   ],
+   "result_sha256": {
+    "dock_warehouse__hoist_chain.png": "28d80f941576e5b0c78798c0934353563c24d982f7c98e0f038a3bf2ef6c0edb",
+    "dock_warehouse__hoist_chain_n.png": "1d88a480555c07c1cb82a534b8dab33d54900113960aa8c7d76232f8c571ef70"
+   }
+  },
+  "worker_hut": {
+   "texture": "art/environment/props/worker_hut.png",
+   "source_sha256": "461a62dfe936f25db409f6f9ee97a26b0ad6b7bf5619856ba8327988d5a7b1c2",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "7b6f31cb7fa73474c2990b31fa2bd3b68039fb0685b6675d0a52f24aea179804"
+     }
+    }
+   ],
+   "result_sha256": {
+    "worker_hut.png": "b88409dca165a8b440721bf2a14feed45009fc056dbd486d757932640203ca62",
+    "worker_hut_n.png": "c610f7fc863d8b189fb9d8c301f8ff95eeb542eb98daaf17c7d3cddcff7fe6de"
+   }
+  },
+  "basement_door__voice_lock": {
+   "texture": "art/environment/scene_props/basement_door/basement_door__voice_lock.png",
+   "source_sha256": "5771e53d31e0c63de6795bc976bae816139b5d52272fe82a0f977175cbb68637",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "5e2cb487fd11f36386f4e4d834988a75c03ddb0f6da70d9e1d51d7a247a1e220"
+     }
+    }
+   ],
+   "result_sha256": {
+    "basement_door__voice_lock.png": "55b5101da74e5a4011ef03d7823d870e644ad97195b850587435a87e2b88a45f",
+    "basement_door__voice_lock_n.png": "d105205d497a511e5a39aae5c13dc018e9be5bea0080741266f0b3b46e5a13a7"
+   }
+  },
+  "broadcast_roof__guy_mast": {
+   "texture": "art/environment/scene_props/broadcast_roof/broadcast_roof__guy_mast.png",
+   "source_sha256": "f68ec23434f68e25a9895b2bcb198c6b978ed0bab384f3a440ed77d5bfe53556",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "b47054614d1e4e2436fe92aa57af9fa1a8defb3715c4b08d193d1b9c9861123c"
+     }
+    }
+   ],
+   "result_sha256": {
+    "broadcast_roof__guy_mast.png": "c61132d8dce41a7203a0d3216a3fac27cce16c73388913a1ce51a47c85b30d33",
+    "broadcast_roof__guy_mast_n.png": "2116af8cf169a26ff9ef414303129aedb978c0d810c07ffdfb62a0201ae6696e"
+   }
+  },
+  "abandoned_factory__broken_conveyor": {
+   "texture": "art/environment/scene_props/abandoned_factory/abandoned_factory__broken_conveyor.png",
+   "source_sha256": "f449e44d568012354f91f9e1d627b68ed59834138014d08fe86edbda69b6383e",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "c3a0b946bc4758c4bc0bbaa7edaa6b1b401ac4a85bb6bafc4273e018de9b9ac4"
+     }
+    }
+   ],
+   "result_sha256": {
+    "abandoned_factory__broken_conveyor.png": "9fad6cb12f74f7181c2c7127535d3260db29cf6f899410808488d9a579a314b4",
+    "abandoned_factory__broken_conveyor_n.png": "625bd419fe735f536bf35589855e8be5f06847848c17f743eb2759309389deeb"
+   }
+  },
+  "gate_door": {
+   "texture": "art/environment/props/gate_door.png",
+   "source_sha256": "e5e2d189e5569bbccac369220b3515ab345276c9918e1a6b2018c14c5f055b68",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "c0ab28359b10f8b2ad0cc635e3a4576d52936c61c79adb6a8cb9a4b63f7562e9"
+     }
+    }
+   ],
+   "result_sha256": {
+    "gate_door.png": "59f3f3e72aad911f12c2f2d4e80d5e1aae57ad695213ac2de26837df3ed02a9b",
+    "gate_door_n.png": "8b16778bc9b839577c9e1610253407ca0fe51bbe4ef81eb75f6d5102d54d8b92"
+   }
+  },
+  "antenna": {
+   "texture": "art/environment/props/antenna.png",
+   "source_sha256": "31ba3e28c90847ae5f8a31cd3962dad8e3e72ea8c8ee02d19b9d8a5fc3496ea0",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "853222232d33975746b35f12b5db1fead970f6dbb38d11073d0ba9e832ff5292"
+     }
+    }
+   ],
+   "result_sha256": {
+    "antenna.png": "e8b4159e9e98cc7b7328b55530be9200a692dd889c23c6535578d178b7eb8ab5",
+    "antenna_n.png": "c42f67fc44805223604aa94e48a868d56216e6912a41fff7f6cc426c71b4c414"
+   }
+  },
+  "broadcast_outside__lamp_mast": {
+   "texture": "art/environment/scene_props/broadcast_outside/broadcast_outside__lamp_mast.png",
+   "source_sha256": "a46b90ac2efd3d767777a804f468f5d730fe9cbc8b9100980007c42b28b2f4e2",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "e14cfedd894241f547e6d968d7b5f36fff563278dd504582d29a480480778a01"
+     }
+    }
+   ],
+   "result_sha256": {
+    "broadcast_outside__lamp_mast.png": "e062490435243230f7b0b3c724d72c052fc8832db546da6461863c7ac5fc7b49",
+    "broadcast_outside__lamp_mast_n.png": "8a541c61852ff31b700481433f782855952b97609b4ca262f721d5cf668a6ea5"
+   }
+  },
+  "gate_hall__camera_mast": {
+   "texture": "art/environment/scene_props/gate_hall/gate_hall__camera_mast.png",
+   "source_sha256": "1c207bc5b911eceabdcda4bbe4ff868330566708e8392fbd25269571fce531f4",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "6bd36b2b27f6a14ef443476ebacb42a78683f36c875b5abd15286deeaf8bb0b4"
+     }
+    }
+   ],
+   "result_sha256": {
+    "gate_hall__camera_mast.png": "b637aa56111d66a7e565a3f5350f85a88fed87bc5e078f972d91ae406e8429ab",
+    "gate_hall__camera_mast_n.png": "17ff5ab5bc065f846c6ff2125505bfa4ecab97d3e988e26f098bc3f8897f45a4"
+   }
+  },
+  "sluice_hall__catwalk_section": {
+   "texture": "art/environment/scene_props/sluice_hall/sluice_hall__catwalk_section.png",
+   "source_sha256": "6f6572ec3a96d47c3295710b28aa29658f464c48e1db069c5e32b0fb41c08719",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "9c0e04a455c6fd38844c72d3cf01c99920c2c1108658f9db6a4a553faf4e4816"
+     }
+    }
+   ],
+   "result_sha256": {
+    "sluice_hall__catwalk_section.png": "c0f96d1e255e4b9b86a6eb894769ef09baa01e0bff2459ac9f1bab35317784d2",
+    "sluice_hall__catwalk_section_n.png": "012ae55d265213a38e6b9a8187b30de00257d93f9b7c52636b8b80d964017ad4"
+   }
+  },
+  "fire_escape": {
+   "texture": "art/environment/props/fire_escape.png",
+   "source_sha256": "720e40bccba8397eedf65848388cd712402e196d4b15a0976a15b9cd12ec17c4",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "db0ec0adc1cf4cbc099f5fb01e815de4a04f37414c0127133cc5e3fc55939c74"
+     }
+    }
+   ],
+   "result_sha256": {
+    "fire_escape.png": "d07da934108837f32b69326ac711a8057c0e709c90ecdba8f43f04ecf5e4bdf9",
+    "fire_escape_n.png": "811365b8903ef8b0e2675244e80e1ce7a185cb016f8b1f52accc128db59cab2d"
+   }
+  },
+  "clothesline": {
+   "texture": "art/environment/props/clothesline.png",
+   "source_sha256": "bbebfa13d889665feb4f5e28b5529b52122be24ba59da79f5d243cdcfebf1d23",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "ba6e84062b98fb1dd467fe954387812c2cd747e94141226c314e2da2e073fc25"
+     }
+    }
+   ],
+   "result_sha256": {
+    "clothesline.png": "70ce2af251a2ed45f0c36649f2f0f9b8ec8a6606ce977be3cc319affb78c6903",
+    "clothesline_n.png": "46e10dd8397013efecfefa707ac79d6b82cced1a15bc630ad9aeaa0aba2af295"
+   }
+  },
+  "nursing_ward__folded_wheelchair": {
+   "texture": "art/environment/scene_props/nursing_ward/nursing_ward__folded_wheelchair.png",
+   "source_sha256": "90294378428fcc95ccce61b5e93c563c7d73952da458b07762cda95dbc7bacb8",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "384d245b0670655558ee167cdd3a99d30641299f9bc179c2235d57e19e9fbe9d"
+     }
+    }
+   ],
+   "result_sha256": {
+    "nursing_ward__folded_wheelchair.png": "c6c333712416b1f9f43a15ee1e1c9a2394ecea49820f60ec7a6da351868b8017",
+    "nursing_ward__folded_wheelchair_n.png": "8a6d82bb1412513b0f22cc1bc52203848e961164a166c09569ff8c0a4d754280"
+   }
+  },
+  "rain_chase_alley__wall_pipe_run": {
+   "texture": "art/environment/scene_props/rain_chase_alley/rain_chase_alley__wall_pipe_run.png",
+   "source_sha256": "8807c26d697e33031f3346d6fc4597c07963c224e71aae1b22973f38e2c44213",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "3320410d3b8aa087c33d3cd407e18988afb7f20a8a2d21700a21c28a155d822d"
+     }
+    }
+   ],
+   "result_sha256": {
+    "rain_chase_alley__wall_pipe_run.png": "6d85f8655bceb8ccb223d9e3cdd7dd21e2f2ce84a48c4e5fdc697d7b0dc81626",
+    "rain_chase_alley__wall_pipe_run_n.png": "26f3c88e35d72299e5c05e5aab9f89e516528f4dff94237d389aa8f8b361e6c5"
+   }
+  },
+  "basement_door__junk_pile": {
+   "texture": "art/environment/scene_props/basement_door/basement_door__junk_pile.png",
+   "source_sha256": "385ddf5d19a9d21f555678b509396c046a87ff2022c9f5f1029c9be9f3da7b0d",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "ae70a65a1c06f04caec8688d183f2f772129b1d5658941dd11d669cae3f68fce"
+     }
+    }
+   ],
+   "result_sha256": {
+    "basement_door__junk_pile.png": "84a8aa857d5795321179365d3eb20e3420d4047f1dc9d66ec8b18fdf628816cb",
+    "basement_door__junk_pile_n.png": "75fd2fd575e5ac4d28347902854fa39f04caa485af02d8be20eb061a2b51ac35"
+   }
+  },
+  "flood_street__sandbag_wall": {
+   "texture": "art/environment/scene_props/flood_street/flood_street__sandbag_wall.png",
+   "source_sha256": "502022bb93e7c3bd191d663ae792f7b82ae18a1ae2697b10fb19b9b599f04a1a",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "8c13d16982e69436c320ba51b1ce42ec22b8a2fd565f810346da37861b6985ba"
+     }
+    }
+   ],
+   "result_sha256": {
+    "flood_street__sandbag_wall.png": "ca2aa75b34b4593b083e71aa42b699dec5f9940825941299cdbe5c07e0e81808",
+    "flood_street__sandbag_wall_n.png": "95521e010373505a4a5c3b6cd328cdf998f10484d15a83376a88647b325de48c"
+   }
+  },
+  "rain_chase_alley__pallet_pile": {
+   "texture": "art/environment/scene_props/rain_chase_alley/rain_chase_alley__pallet_pile.png",
+   "source_sha256": "3967b2bfac11064997257998d67af8ac6b6f39ddadd82e05ca31cb0d6b249cdb",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "stamp",
+     "polys": [
+      [
+       [
+        240,
+        89
+       ],
+       [
+        258,
+        89
+       ],
+       [
+        258,
+        110
+       ],
+       [
+        240,
+        110
+       ]
+      ]
+     ],
+     "copy_from": [
+      1,
+      23
+     ],
+     "record": {
+      "pixels_sha256": "574fff4c141631e55b08cb7ff192bc30e75b9b352a0b4ebbc99bdd3aa2a18f5c"
+     }
+    },
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "fc7db6b01e85253badb3cc725908b60855a27abbf591bcee77367bd30bac3e6f"
+     }
+    }
+   ],
+   "result_sha256": {
+    "rain_chase_alley__pallet_pile.png": "806a948dfbfbfd694fcdcdf32bf4b9a6f4bf1f14510bbe380f47e784a963ba65",
+    "rain_chase_alley__pallet_pile_n.png": "74cd186582b3fa781b2bf7a84874bca9a6a4ee641c9877ed5c8fc56e01a234b1"
+   }
+  },
+  "factory_office__toppled_chair": {
+   "texture": "art/environment/scene_props/factory_office/factory_office__toppled_chair.png",
+   "source_sha256": "251f2a96f32e217fa1b96f7a0ce1e47efc19da1501412f48fa8ee8f57ee09813",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "e2c842228f8d952ec97fb9b1a95ca36f96003cfe45f7b159bf7f034d48bdc536"
+     }
+    }
+   ],
+   "result_sha256": {
+    "factory_office__toppled_chair.png": "87ba8e225a5e0192a6031301454396790f6457ef0c24ef237f8b00d5bc1b7d8b",
+    "factory_office__toppled_chair_n.png": "67703c42f199d498b7e840cc2335e0bebd807d23c87bcfe2cf75ef6195907136"
+   }
+  },
+  "basement_door__fuse_box": {
+   "texture": "art/environment/scene_props/basement_door/basement_door__fuse_box.png",
+   "source_sha256": "550ba860f2e2b792d2a0c3ee141528fa696e00158055ecab3b0c64929cf41760",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "9053f343e7f82de44016e8576bc4b71a6bd7a902b89b2f3731719b386adf49f6"
+     }
+    }
+   ],
+   "result_sha256": {
+    "basement_door__fuse_box.png": "adb312d7c041574e248115b07e1284440061f9701ac8c0022b4e1921a9df1cb9",
+    "basement_door__fuse_box_n.png": "80a05cee4a45cd96afea8a756d3898d5b8e0dbfd390438ec6e8f2c77ebe4e3d2"
+   }
+  },
+  "harbor_plaza__plaza_bins": {
+   "texture": "art/environment/scene_props/harbor_plaza/harbor_plaza__plaza_bins.png",
+   "source_sha256": "4012668386def3325ca53e83070e0c3d8432d49127c38e147d9dff9fac4b0f58",
+   "source_commit": "163dd8167",
+   "steps": [
+    {
+     "name": "rim",
+     "polys": [],
+     "paint": {
+      "kind": "regrade",
+      "hue": [
+       250,
+       346
+      ],
+      "smin": 0.16,
+      "tone": [
+       72,
+       78,
+       84
+      ]
+     },
+     "record": {
+      "pixels_sha256": "8bdd051fc14b8b3ac952c38eb29e1e6f07c8543a7fda0919e495086350497701"
+     }
+    }
+   ],
+   "result_sha256": {
+    "harbor_plaza__plaza_bins.png": "f75619512fbfd2cd6ea1afdd4830ab3c7a8d9d1141a528386aab20778f47b1ee",
+    "harbor_plaza__plaza_bins_n.png": "acee073bd1064217e56ce8f85ff330373c4adea3e1fd8f79029821d7b4bacfbb"
    }
   }
  }

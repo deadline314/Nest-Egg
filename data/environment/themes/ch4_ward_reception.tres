@@ -13,7 +13,7 @@ from_tile = 0
 material = ExtResource("4_facility_floor")
 facades = Array[ExtResource("6_facade_data")]([ExtResource("5_facility_wall")])
 interior = "res://art/environment/materials/ward_wall_body.png"
-interior_scale = 8
+interior_scale = 4
 hole_chance = 0.0
 label = "病房外櫃檯"
 
@@ -57,4 +57,4 @@ script = ExtResource("1_environment_theme")
 zones = Array[ExtResource("2_env_zone")]([SubResource("Resource_0")])
 backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3")])
 sky = SubResource("Resource_4")
-extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/clinic", "res://data/environment/scene_props/mezzanine")
+extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/clinic", "res://data/environment/scene_props/mezzanine", "res://data/environment/scene_props/nursing_ward")

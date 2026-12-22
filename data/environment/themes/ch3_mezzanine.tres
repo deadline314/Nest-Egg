@@ -14,7 +14,7 @@ from_tile = 0
 material = ExtResource("7_mezzanine_steel_plate")
 facades = Array[ExtResource("6_facade_data")]([ExtResource("5_facility_wall")])
 interior = "res://art/environment/materials/maintenance_wall_body.png"
-interior_scale = 8
+interior_scale = 4
 hole_chance = 0.0
 label = "夾層通道"
 
@@ -24,7 +24,7 @@ from_tile = 20
 material = ExtResource("4_steel_plate")
 facades = Array[ExtResource("6_facade_data")]([ExtResource("5_facility_wall")])
 interior = "res://art/environment/materials/maintenance_wall_body.png"
-interior_scale = 8
+interior_scale = 4
 hole_chance = 0.0
 label = "夾層通道"
 
@@ -68,4 +68,4 @@ script = ExtResource("1_environment_theme")
 zones = Array[ExtResource("2_env_zone")]([SubResource("Resource_0"), SubResource("Resource_1")])
 backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4")])
 sky = SubResource("Resource_5")
-extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/mezzanine", "res://data/environment/scene_props/anchor_phone_booth", "res://data/environment/scene_props/clinic")
+extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/mezzanine", "res://data/environment/scene_props/anchor_phone_booth", "res://data/environment/scene_props/clinic", "res://data/environment/scene_props/basement_door")

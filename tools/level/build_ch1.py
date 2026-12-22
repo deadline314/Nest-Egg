@@ -154,6 +154,19 @@ TRAINING = {
 }
 
 
+# 只有貼圖、沒有材質檔的內牆：一個世界像素畫幾點。沒列的是 4（鋼板與橋墩，一塊 1.4～1.9 公尺）。
+BARE_WALL_SCALE = {'basement_brick': 8, 'gray_brick': 8}
+
+
+def material_scale(ident):
+    """內牆貼圖一個世界像素畫幾點：材質檔的 texture_scale；牆上一塊磚才會是真的磚的大小。"""
+    path = os.path.join(ROOT, 'data', 'environment', 'materials', f'{ident}.tres')
+    if not os.path.exists(path):
+        return BARE_WALL_SCALE.get(ident, 4)
+    with open(path, encoding='utf-8') as handle:
+        return int(re.search(r'^texture_scale = (\d+)', handle.read(), re.M)[1])
+
+
 def write_training_files():
     for glyph, (name, kind, prompt, requires, done, scene, reach, height, extra) in TRAINING.items():
         w = TresWriter('TrainingData', 'res://data/scripts/training_data.gd')
@@ -1636,8 +1649,8 @@ def write_theme(area, theme_key):
         body = [f'script = ExtResource("{zone_script}")', f'from_tile = {start}', f'material = ExtResource("{surface_ref}")',
                 f'facades = Array[ExtResource("{facade_script}")]([{facade_refs}])']
         if wall:
-            # 區域可以自己指定內牆貼圖的縮放（area.interior_scale，BG-124）；數字越大，磚和板越小。
-            scale = getattr(area, 'interior_scale', None) or (8 if wall in ('facility_panel', 'hangar_wall', 'steel_plate', 'wood_panel', 'kitchen_green_panel', 'lounge_wall', 'glass_curtain', 'hightech_wall', 'ward_wall', 'maintenance_wall') else 4)
+            # 內牆貼圖的縮放就是材質自己的 texture_scale，磚和板才會是畫的時候定的大小；區域要別的大小再自己寫 area.interior_scale（BG-124、BG-140）。
+            scale = getattr(area, 'interior_scale', None) or material_scale(wall)
             body += [f'interior = "res://art/environment/materials/{wall}_body.png"', f'interior_scale = {scale}']
         body += [f'hole_chance = {zone_holes}', f'label = "{area.name}"']
         zones.append(w.sub(body))

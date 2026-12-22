@@ -1576,7 +1576,7 @@
 		"res://data/levels/ch2_harbor_street.tres": {
 			"layout": "res://data/levels/ch2_harbor_street_map.json",
 			"level_sha256": "ea2a531a1126fbd9b0a32942a32b47656c1dc8e5946de25d4154dc145c846b4b",
-			"layout_sha256": "1995ebf047814089ca1b3f14799e5572fccc91698558d6d77cd2ac35c4893d6a",
+			"layout_sha256": "5d0e68a76259ec085afa061c862158ea6192790da484ef88394425bff8e03216",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_n.png": false,
@@ -1605,6 +1605,9 @@
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand_n.png": false,
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand_glow.png": false,
+				"res://art/environment/scene_props/flood_street/flood_street__sandbag_wall.png": true,
+				"res://art/environment/scene_props/flood_street/flood_street__sandbag_wall_n.png": false,
+				"res://art/environment/scene_props/flood_street/flood_street__sandbag_wall_glow.png": false,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe_n.png": false,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe_glow.png": false,
@@ -1770,7 +1773,7 @@
 		"res://data/levels/ch2_ledger_office.tres": {
 			"layout": "res://data/levels/ch2_ledger_office_map.json",
 			"level_sha256": "55512ae855276070a406e9a1a44d7cce67685b4a8d38d737fe02b1499faa6266",
-			"layout_sha256": "7e8f58e54fc91962532861f992508a9393a73de1cc3b1169ac54c7cc2ea3fdcf",
+			"layout_sha256": "45bc4437881fef324b20209b2d9bd0794a070d486fe3b6d49600083e904747f7",
 			"paths": {
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__xiaowei_bed.png": true,
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__xiaowei_bed_n.png": false,
@@ -2185,7 +2188,7 @@
 		"res://data/levels/ch2_market_gate.tres": {
 			"layout": "res://data/levels/ch2_market_gate_map.json",
 			"level_sha256": "20d246058b5fd54557a20622521fb887f416458c4d2b4e4e2d5266e284b00f19",
-			"layout_sha256": "f61fc5146a32ff8e950040b82e2aabd7184be91f62ae69b15a91d8e017441e49",
+			"layout_sha256": "f5d9c306c7c5ace54519455c1112c7b4bdf3ca7e2a390bdbc5fa24d40efe120e",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__cut_lock_gate.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__cut_lock_gate_n.png": false,
@@ -2193,6 +2196,9 @@
 				"res://art/environment/scene_props/neon_market/neon_market__tv_stack_stall.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__tv_stack_stall_n.png": false,
 				"res://art/environment/scene_props/neon_market/neon_market__tv_stack_stall_glow.png": false,
+				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__pallet_pile.png": true,
+				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__pallet_pile_n.png": false,
+				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__pallet_pile_glow.png": false,
 				"res://art/environment/scene_props/neon_market/neon_market__produce_stall.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__produce_stall_n.png": false,
 				"res://art/environment/scene_props/neon_market/neon_market__produce_stall_glow.png": false,
@@ -2854,7 +2860,7 @@
 		"res://data/levels/ch3_mezzanine.tres": {
 			"layout": "res://data/levels/ch3_mezzanine_map.json",
 			"level_sha256": "6fda33a21edb48e58a6157cb220cf566a356a8f2a2d8bc0218e6c4f3896c1cf9",
-			"layout_sha256": "1177b59a486d3892c2de01fa3baccbda9cd1e5637ea91fcfb57c141729596ef0",
+			"layout_sha256": "780bb799f1843565f95f31e26d627ce5bffaae44c704d4caeb53351fd3f6edd6",
 			"paths": {
 				"res://art/environment/scene_props/mezzanine/mezzanine__pipe_manifold.png": true,
 				"res://art/environment/scene_props/mezzanine/mezzanine__pipe_manifold_n.png": false,
@@ -2868,6 +2874,9 @@
 				"res://art/environment/scene_props/mezzanine/mezzanine__hanging_cables.png": true,
 				"res://art/environment/scene_props/mezzanine/mezzanine__hanging_cables_n.png": false,
 				"res://art/environment/scene_props/mezzanine/mezzanine__hanging_cables_glow.png": false,
+				"res://art/environment/scene_props/basement_door/basement_door__fuse_box.png": true,
+				"res://art/environment/scene_props/basement_door/basement_door__fuse_box_n.png": false,
+				"res://art/environment/scene_props/basement_door/basement_door__fuse_box_glow.png": false,
 				"res://art/environment/scene_props/mezzanine/mezzanine__exhaust_fan.png": true,
 				"res://art/environment/scene_props/mezzanine/mezzanine__exhaust_fan_n.png": false,
 				"res://art/environment/scene_props/mezzanine/mezzanine__exhaust_fan_glow.png": false,
@@ -3559,7 +3568,7 @@
 		"res://data/levels/ch4_factory_cleaning.tres": {
 			"layout": "res://data/levels/ch4_factory_cleaning_map.json",
 			"level_sha256": "30ecb61418fc80b44b5980f21696d77f2be0a035bc650c982584fcd18c7aa57f",
-			"layout_sha256": "540427afdbe552fa9ae3c5852b58c4e4e714b6cbe6d78a517b37e864af8554b7",
+			"layout_sha256": "df90b9647d6f7861ba5c69a3346f9f52a8b2f6fc8e2115715aebce50050f1cae",
 			"paths": {
 				"res://art/environment/props/floor_marking.png": true,
 				"res://art/environment/props/floor_marking_n.png": false,
@@ -3567,6 +3576,12 @@
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__press_machine.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__press_machine_n.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__press_machine_glow.png": false,
+				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__wall_pipe_run.png": true,
+				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__wall_pipe_run_n.png": false,
+				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__wall_pipe_run_glow.png": false,
+				"res://art/environment/scene_props/basement_door/basement_door__junk_pile.png": true,
+				"res://art/environment/scene_props/basement_door/basement_door__junk_pile_n.png": false,
+				"res://art/environment/scene_props/basement_door/basement_door__junk_pile_glow.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__power_panel.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__power_panel_n.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__power_panel_glow.png": false,
@@ -3748,7 +3763,7 @@
 		"res://data/levels/ch4_factory_office.tres": {
 			"layout": "res://data/levels/ch4_factory_office_map.json",
 			"level_sha256": "713a842cc3569554300000b3263b66ba019f0447f1dd19ae8f4206fe6cfba580",
-			"layout_sha256": "f0a3bab5c3a6fc7eabee8f6cc47561c5de1a5e7bb8911eb9c3bb9e12c4cb8ac3",
+			"layout_sha256": "8f74254d42494e2ac588f96641694853e5b043e7947b3d3699f69e9a925209a4",
 			"paths": {
 				"res://art/environment/scene_props/factory_office/factory_office__desk_with_ledger.png": true,
 				"res://art/environment/scene_props/factory_office/factory_office__desk_with_ledger_n.png": false,
@@ -3759,6 +3774,9 @@
 				"res://art/environment/scene_props/factory_office/factory_office__bulletin_board.png": true,
 				"res://art/environment/scene_props/factory_office/factory_office__bulletin_board_n.png": false,
 				"res://art/environment/scene_props/factory_office/factory_office__bulletin_board_glow.png": false,
+				"res://art/environment/scene_props/factory_office/factory_office__toppled_chair.png": true,
+				"res://art/environment/scene_props/factory_office/factory_office__toppled_chair_n.png": false,
+				"res://art/environment/scene_props/factory_office/factory_office__toppled_chair_glow.png": false,
 				"res://art/environment/scene_props/factory_office/factory_office__filing_cabinet.png": true,
 				"res://art/environment/scene_props/factory_office/factory_office__filing_cabinet_n.png": false,
 				"res://art/environment/scene_props/factory_office/factory_office__filing_cabinet_glow.png": false,
@@ -4594,7 +4612,7 @@
 		"res://data/levels/ch4_ward_reception.tres": {
 			"layout": "res://data/levels/ch4_ward_reception_map.json",
 			"level_sha256": "011b915c3a28306c8f7703a7ea010c3064aeca2226b9ca67078a479c5848ac75",
-			"layout_sha256": "8c5d500c5efeadb6f38ddf94140aacf6e65b76999429d29b190348bbb5d81634",
+			"layout_sha256": "8dcd330d9ae17f3de31649017335710f836a5bc6656386234b8b6bdd249a77b7",
 			"paths": {
 				"res://art/environment/scene_props/clinic/clinic__waiting_chairs.png": true,
 				"res://art/environment/scene_props/clinic/clinic__waiting_chairs_n.png": false,
@@ -4605,6 +4623,9 @@
 				"res://art/environment/scene_props/clinic/clinic__reading_desk.png": true,
 				"res://art/environment/scene_props/clinic/clinic__reading_desk_n.png": false,
 				"res://art/environment/scene_props/clinic/clinic__reading_desk_glow.png": false,
+				"res://art/environment/scene_props/nursing_ward/nursing_ward__folded_wheelchair.png": true,
+				"res://art/environment/scene_props/nursing_ward/nursing_ward__folded_wheelchair_n.png": false,
+				"res://art/environment/scene_props/nursing_ward/nursing_ward__folded_wheelchair_glow.png": false,
 				"res://art/environment/scene_props/clinic/clinic__fern_pot.png": true,
 				"res://art/environment/scene_props/clinic/clinic__fern_pot_n.png": false,
 				"res://art/environment/scene_props/clinic/clinic__fern_pot_glow.png": false,
@@ -4661,11 +4682,14 @@
 		"res://data/levels/ch5_back_alley.tres": {
 			"layout": "res://data/levels/ch5_back_alley_map.json",
 			"level_sha256": "30c9486ac1b4767d6ffeb6ba0c0eae87932bd5dd0ce60200a69005a6f7553353",
-			"layout_sha256": "8197bbc53fbd75d5b481ba52525631b85a36aeb68d15db9fcfad4aa433bbd6d7",
+			"layout_sha256": "bdf9640b04cbc593d957a20177b377784de166f62b107365b862ec5b73249e6a",
 			"paths": {
 				"res://art/environment/scene_props/basement_door/basement_door__leaking_pipe.png": true,
 				"res://art/environment/scene_props/basement_door/basement_door__leaking_pipe_n.png": false,
 				"res://art/environment/scene_props/basement_door/basement_door__leaking_pipe_glow.png": false,
+				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__pallet_pile.png": true,
+				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__pallet_pile_n.png": false,
+				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__pallet_pile_glow.png": false,
 				"res://art/environment/scene_props/basement_door/basement_door__wet_floor_sign.png": true,
 				"res://art/environment/scene_props/basement_door/basement_door__wet_floor_sign_n.png": false,
 				"res://art/environment/scene_props/basement_door/basement_door__wet_floor_sign_glow.png": false,

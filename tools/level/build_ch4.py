@@ -119,14 +119,15 @@ THEMES = {
     "pawnshop": ("concrete", ["shopfront", "brick_block"], "brick", 0.0, "sky_haze",   # 依劇情時段換天空（畫面線 e18ba7215）
                  ["pawnshop_front", "pawnshop_kitchen", "basement_door", "harbor_street", "radio_workbench",
                   "anchor_phone_booth", "clinic"]),
-    "ward_reception": ("facility_floor", ["facility_wall"], "ward_wall", 0.0, "sky_storm_steel", ["clinic", "mezzanine"]),
+    "ward_reception": ("facility_floor", ["facility_wall"], "ward_wall", 0.0, "sky_storm_steel", ["clinic", "mezzanine", "nursing_ward"]),
     "nursing_ward": ("facility_floor", ["facility_wall"], "ward_wall", 0.0, "sky_storm_steel", ["nursing_ward", "clinic"]),
     "revival_lounge": ("facility_floor", ["facility_wall"], "lounge_wall", 0.0, "sky_storm_steel", ["revival_lounge"]),   # 同一間復原館：和第一章一樣的暖色木牆（NE-462）
     # 廠外和屋頂是同一片舊工業區（NE-462）：原本的鐵捲門樓與倉庫立面滿牆彩色圓窗，像公寓區；換成屋頂那套廠房立面。
     "factory_approach": ("asphalt", ["factory_roof"], "hangar_wall", 0.19, "sky_storm_steel",
                          ["abandoned_factory", "factory_office"]),
     "factory_relay": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm_steel", ["abandoned_factory"]),
-    "factory_cleaning": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm_steel", ["abandoned_factory", "factory_office"]),
+    "factory_cleaning": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm_steel",
+                         ["abandoned_factory", "factory_office", "rain_chase_alley", "basement_door"]),
     # 舊廠的原帳辦公室（NE-462）：原本是診所的灰色櫃板加青色燈條，看起來像病房；換成上漆的綠色木板牆，對上色彩表的灰綠（#46504a）。
     "factory_office": ("facility_floor", ["facility_wall"], "kitchen_green_panel", 0.0, "sky_storm_steel", ["factory_office", "recording_booth"]),
     "factory_work": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm_steel", ["abandoned_factory", "factory_office"]),
@@ -256,6 +257,7 @@ def _reception():
     area.prop("clinic__waiting_chairs", 13)
     area.prop("clinic__reception_window", 23, y=15, support="wall")
     area.prop("clinic__reading_desk", 23)
+    area.prop("nursing_ward__folded_wheelchair", 29)   # 推來就沒有人來接回去的輪椅（BG-140）
     area.prop("clinic__fern_pot", 37)
     area.prop("clinic__water_dispenser", 39)
     return area
@@ -503,6 +505,9 @@ def _factory_cleaning():
     area.stand(42, "⏛", row=13)
     area.prop("floor_marking", 16, y=GROUND - 1)
     area.prop("abandoned_factory__press_machine", 30, y=GROUND - 1)
+    # 平台底下的牆管一直在滴，桶子和拖把就放在底下，沒有人來修（BG-140）
+    area.prop("rain_chase_alley__wall_pipe_run", 49, y=GROUND - 1, support="wall")
+    area.prop("basement_door__junk_pile", 47, y=GROUND - 1)
     area.prop("abandoned_factory__power_panel", 76, y=16, support="wall")
     area.prop("hazard_sign", 85, y=14, support="wall")
     for x in (10, 26, 47, 64, 86):
@@ -522,6 +527,7 @@ def _factory_office():
     area.prop("factory_office__desk_with_ledger", 20)
     area.prop("factory_office__stopped_clock", 24, y=12, support="wall")
     area.prop("factory_office__bulletin_board", 28, y=14, support="wall")
+    area.prop("factory_office__toppled_chair", 25)   # 輪子掉了的椅子，人走了就沒再扶正（BG-140）
     area.prop("factory_office__filing_cabinet", 34)
     area.prop("recording_booth__reel_recorder", 34, y=GROUND - 4, dx=-2, dy=6,
               support="prop", support_id="factory_office__filing_cabinet", support_x=34)

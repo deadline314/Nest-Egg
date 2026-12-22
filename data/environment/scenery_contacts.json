@@ -3609,20 +3609,16 @@
   "factory_office__bulletin_board": {
     "spans": [
       [
-        0.0,
-        0.04706
-      ],
-      [
-        0.95,
-        1.0
+        0.02941,
+        0.96176
       ]
     ],
-    "bottom_margin": 0.0,
+    "bottom_margin": 0.32954545,
     "bounds": [
+      0.01470588,
       0.0,
-      0.0,
-      1.0,
-      1.0
+      0.97058824,
+      0.67045455
     ]
   },
   "factory_office__desk_with_ledger": {
