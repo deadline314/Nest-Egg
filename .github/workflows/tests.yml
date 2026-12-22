@@ -138,42 +138,44 @@ jobs:
           key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('project.godot', '**/*.import') }}
           restore-keys: godot-import-${{ env.GODOT_VERSION }}-
 
+      # 匯入成功後，每一項檢查都要跑完：前面一項失敗不能把後面的失敗蓋住。
       - name: Import the project
+        id: import
         if: steps.gate.outputs.skip != 'true'
         run: |
           "$GODOT" --headless --editor --quit || true
           "$GODOT" --headless --editor --quit || true
 
       - name: Check independent single and concurrent texture allocations
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 5
         run: python3 tools/run_texture_threads.py --godot "$GODOT" --output "${{ runner.temp }}/texture-workers"
 
       - name: Check controller probe storage isolation with an existing save
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 5
         run: python3 tools/run_controller_storage.py --godot "$GODOT" --output "${{ runner.temp }}/controller-storage"
 
       - name: Check actual positional audio mixing
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 3
         run: |
           python3 tools/godot_audio/run_audio_load.py --engine "$GODOT" --output "${{ runner.temp }}/audio-load" --cases 8 --seconds 12
 
       - name: Check durable handoff NPC completion and cold read
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 10
         run: |
           python3 tools/run_handoff_completion.py --godot "$GODOT" --output "${{ runner.temp }}/handoff-completion"
 
       - name: Check the chapter-four save chain and its cold continue
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 45
         run: |
           python3 tools/run_ch4_save_chain.py --godot "$GODOT" --output "${{ runner.temp }}/ch4-save-chain"
 
       - name: Check chapter-two patroller results and cold reads
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 20
         run: |
           python3 tools/story/test_chapter_completion_policies.py
@@ -182,88 +184,88 @@ jobs:
           python3 tools/run_patroller_completion.py --godot "$GODOT" --output "${{ runner.temp }}/patroller-completion"
 
       - name: Check chapter-two evidence items and original cold reads
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 35
         run: |
           python3 tools/story/test_ch2_rent_window_staging.py
           python3 tools/run_ch2_evidence_completion.py --godot "$GODOT" --output "${{ runner.temp }}/ch2-evidence-completion"
 
       - name: Check original chapter-two reading and bridge completion
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 45
         run: |
           python3 tools/run_ch2_reading_completion.py --godot "$GODOT" --output "${{ runner.temp }}/ch2-reading-completion"
 
       - name: Check finite story ownership and damaged-metadata recovery
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 45
         run: |
           python3 tools/run_story_marker_completion.py --godot "$GODOT" --output "${{ runner.temp }}/story-marker-completion"
 
       - name: Check original terminal home ownership and cold chapter completion
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 25
         run: |
           python3 tools/run_home_completion.py --godot "$GODOT" --output "${{ runner.temp }}/home-completion"
 
       - name: Check actual checkpoint recording ownership and cold redial
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 30
         run: |
           python3 tools/run_recording_completion.py --godot "$GODOT" --output "${{ runner.temp }}/recording-completion"
 
       - name: Check optional Sunday choice and cold continuation
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 15
         run: |
           python3 tools/test_runtime_probe.py
           python3 tools/run_sunday_choice.py --godot "$GODOT" --output "${{ runner.temp }}/sunday-choice"
 
       - name: Check voice continuation and original pending-primary cold reads
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 20
         run: |
           python3 tools/run_voice_completion.py --godot "$GODOT" --output "${{ runner.temp }}/voice-completion"
 
       - name: Check Ali results and original pending-primary cold reads
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 20
         run: |
           python3 tools/run_ali_completion.py --godot "$GODOT" --output "${{ runner.temp }}/ali-completion"
 
       - name: Check original greeting source after authored NPC departure
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 5
         run: |
           python3 tools/run_bubble_source.py --godot "$GODOT" --output "${{ runner.temp }}/bubble-source"
 
       - name: Check original reception results and pending-name cold reads
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 20
         run: |
           python3 tools/run_reception_completion.py --godot "$GODOT" --output "${{ runner.temp }}/reception-completion"
 
       - name: Check original supper results and pending-primary cold reads
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 20
         run: |
           python3 tools/run_supper_completion.py --godot "$GODOT" --output "${{ runner.temp }}/supper-completion"
           python3 tools/run_supper_repeat.py --godot "$GODOT" --output "${{ runner.temp }}/supper-repeat"
 
       - name: Check original greeting state after committed supper
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 5
         run: python3 tools/run_bubble_state.py --godot "$GODOT" --output "${{ runner.temp }}/bubble-state"
 
       - name: Check first-clinic results and original pending cold reads
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 30
         run: |
           python3 tools/run_clinic_completion.py --godot "$GODOT" --output "${{ runner.temp }}/clinic-completion"
           python3 tools/run_clinic_actions.py --godot "$GODOT" --output "${{ runner.temp }}/clinic-actions"
 
       - name: Check original tutorial counter results and cold reads
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 30
         run: |
           python3 tools/story/test_completion_policies.py
@@ -271,22 +273,22 @@ jobs:
           python3 tools/run_prologue_completion.py --godot "$GODOT" --output "${{ runner.temp }}/prologue-completion"
 
       - name: Check actual training results, refused writes and cold reads
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 45
         run: python3 tools/run_training_completion.py --godot "$GODOT" --output "${{ runner.temp }}/training-completion"
 
       - name: Check durable prologue skip routes and original cold reads
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 15
         run: python3 tools/run_skip_completion.py --godot "$GODOT" --output "${{ runner.temp }}/skip-completion"
 
       - name: Check original world-channel results and interrupted cold reads
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 30
         run: python3 tools/run_channel_completion.py --godot "$GODOT" --output "${{ runner.temp }}/channel-completion"
 
       - name: Check original nonlethal actions and exact cold reads
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 20
         run: |
           python3 tools/level/test_level_kit.py
@@ -297,13 +299,13 @@ jobs:
           python3 tools/run_nonlethal_completion.py --action isolation --godot "$GODOT" --output "${{ runner.temp }}/isolation-completion"
 
       - name: Check terminal audio admission and delayed playback
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         timeout-minutes: 5
         run: python3 tools/run_audio_shutdown.py --godot "$GODOT" --output "${{ runner.temp }}/audio-shutdown"
 
       - name: Run all tests (parallel)
         timeout-minutes: 45
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         env:
           LOG_DIR: ${{ runner.temp }}/test-logs
         run: |
@@ -311,7 +313,7 @@ jobs:
           tools/run_tests_parallel.sh
 
       - name: Reject DummyTexture exit leaks in complete game logs
-        if: steps.gate.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.import.outcome == 'success' }}
         run: python3 tools/check_dummy_texture_exit.py "${{ runner.temp }}/test-logs"
 
       - name: Upload the test logs
