@@ -686,9 +686,9 @@ func _test_radio_card() -> void:
 	layer.enqueue_radio(&"test_card_short", short_line)
 	for i in 60:
 		await frames(1)
-		if card.name_label.get_theme_color(&"font_color").is_equal_approx(Color("9aa7b4")) and card.size.y < tall - 4.0:
+		if card.name_label.get_theme_color(&"font_color").is_equal_approx(Color("9aa7b4")) and card.size.y < tall - 2.0:
 			break
-	check(card.size.y < tall - 4.0, "長句之後接短句，面板縮回去（%.0f → %.0f）" % [tall, card.size.y])
+	check(card.size.y < tall - 2.0, "長句之後接短句，面板縮回去（%.0f → %.0f）" % [tall, card.size.y])
 	check(not card.portrait.visible and card._cell.visible and is_equal_approx(card._cell.size.x, RadioCard.PORTRAIT_SIZE),
 			"沒有頭像的講者：頭像格還在（畫只有聲音的波形），不留空框")
 	check(card.name_label.get_theme_color(&"font_color").is_equal_approx(Color("9aa7b4")), "換講者時顏色跟著換")

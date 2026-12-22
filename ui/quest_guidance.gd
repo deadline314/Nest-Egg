@@ -433,6 +433,7 @@ class ObjectiveRow extends MarginContainer:
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.max_lines_visible = 3
+		label.add_theme_constant_override(&"line_spacing", -2)  # 兩行是同一個目標，靠近一點
 		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		_copy.add_child(label)
 

@@ -55,6 +55,8 @@ static func build(font: Font, base_size: int) -> Theme:
 	t.set_color(&"font_color", &"TooltipLabel", Palette.UI_TEXT)
 	t.set_font_size(&"font_size", &"TooltipLabel", base_size)
 	t.set_color(&"font_color", &"Label", Palette.UI_TEXT)
+	# 行高已含備援字型的留白（字級的 1.45 倍），不再加引擎預設的 3 像素，換行才像同一句話。
+	t.set_constant(&"line_spacing", &"Label", 0)
 
 	_menu_actions(t)
 	_row_cards(t)
