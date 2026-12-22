@@ -30,6 +30,7 @@ func run() -> void:
 	_test_shadow_lean()
 	_test_ground_face()
 	_test_wall_shadow_floors()
+	_test_opaque_cover()
 	await _test_removed_prop_shadow()
 	await _test_prop_grounding()
 	await _test_sway_kick()
@@ -997,6 +998,19 @@ func _test_removed_prop_shadow() -> void:
 	GameState.set_flag(&"ch6_lamp_bed_moved", false, false)
 	GameState.set_flag(&"ali_call_relayed", relayed_before, false)
 	await end_level(level)
+
+
+## 被牆與地面完全蓋住的遠景不畫（NE-581）：上下相接的牆當成一整塊，地圖以外一律照畫。
+func _test_opaque_cover() -> void:
+	var layout := LevelLayout.new()
+	layout.rows = PackedStringArray(["........", "........", "........", "########"])
+	layout.width = 8
+	layout.height = 4
+	var walls: Array[Rect2] = [Rect2(0.0, 24.0, 64.0, 40.0), Rect2(0.0, 0.0, 64.0, 24.0)]
+	var cover := OpaqueCover.new(layout, walls)
+	check(not cover.open_rect(Rect2(4.0, 4.0, 56.0, 56.0)).has_area(), "nothing behind a closed wall is drawn")
+	check(cover.open_rect(Rect2(32.0, 0.0, 64.0, 64.0)) == Rect2(64.0, 0.0, 32.0, 48.0), "only the part beside the wall and above the ground is drawn")
+	check(cover.open_rect(Rect2(-8.0, 0.0, 40.0, 40.0)).position.x < 0.0, "outside the map the backdrop stays")
 
 
 ## 牆上的影子只落在投影的人站的那塊地板上（BG-141）：每一格記著底下最近的地面，平台那一格看到的是下一層。

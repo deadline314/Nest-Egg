@@ -15,6 +15,7 @@ const HAZE_HEIGHT := 230.0
 const HAZE_COLOR := Color(1.1, 0.6, 1.5)
 ## 遠閃（BG-102）：天空最多往閃電色加亮這麼多（WEATHER.md 3.5：45%），閃電色同光影控制器。
 const SKY_FLASH_PEAK := 0.45
+const CLIP_MARGIN := 8.0
 const SKY_FLASH_SHADER := preload("res://game/level/environment/sky_flash.gdshader")
 
 
@@ -38,11 +39,22 @@ static var _white_texture: ImageTexture
 
 ## 白天的室外（主題的 daytime）：遠方的巨塔換白天的配色。要在加入場景樹之前指定。
 var daytime := false
+## 地圖上被牆與地面蓋住的範圍（關卡在牆蓋好之後交進來）；null＝不裁，整張都畫。
+var cover: OpaqueCover:
+	set(value):
+		cover = value
+		_clip = Rect2(INF, INF, 0.0, 0.0)
+		RenderingServer.canvas_item_set_clip(get_canvas_item(), value != null)
+		RenderingServer.canvas_item_set_custom_rect(get_canvas_item(), value != null, Rect2())
+## 目前裁到的範圍（世界座標；空的＝完全看不到，整個不畫）。
+var _clip := Rect2(INF, INF, 0.0, 0.0)
 
 
 func _ready() -> void:
 	z_as_relative = false
 	z_index = BACKGROUND_Z
+	# 所有東西都移動完、開始畫之前才裁：鏡頭震動、傳送與暫停中的畫面都對得上。
+	RenderingServer.frame_pre_draw.connect(_clip_to_view)
 	var sky_layer := _add_layer(0.0, _Sky.new(), false)
 	_add_photo_sky()
 	if _sky_flash == null:
@@ -64,6 +76,23 @@ func _ready() -> void:
 			_add_layer(0.16, _Traffic.new(), true)
 	Settings.display_changed.connect(_refresh_haze)
 	_refresh_haze()
+
+
+## 遠景只畫沒被牆與地面蓋住的那一塊（NE-581）：多留一格，鏡頭移動時邊緣不會露白。
+func _clip_to_view() -> void:
+	if cover == null or not is_inside_tree():
+		return
+	var viewport := get_viewport()
+	var inverse := viewport.get_canvas_transform().affine_inverse()
+	var open := cover.open_rect((inverse * viewport.get_visible_rect()).grow(CLIP_MARGIN))
+	if open != _clip:
+		_clip = open
+		RenderingServer.canvas_item_set_custom_rect(get_canvas_item(), true, open)
+
+
+## 這一格遠景實際畫的範圍（測試與量測用）；沒有裁時是無限大。
+func drawn_rect() -> Rect2:
+	return _clip
 
 
 ## 霧色是體積效果：低畫質不畫（漂移照常）。

@@ -22,6 +22,7 @@ const GLASS_COLOR := Color("0d1424")
 const SHUTTER_COLOR := Color("272c31")
 
 var _tile := 16
+var _layout: LevelLayout
 var _seed := 1
 var _columns := 0
 var _rows := 0
@@ -65,6 +66,7 @@ static func interior_from_layout(raw: Variant, tile: int, where: String) -> Arra
 
 func setup(layout: LevelLayout, p_seed := 1, theme: EnvironmentTheme = null) -> void:
 	_tile = layout.tile_size
+	_layout = layout
 	_seed = p_seed
 	_theme = theme
 	z_index = WorldLayers.BACK_WALL
@@ -155,6 +157,23 @@ func _draw_chunk(canvas: CanvasItem, rect: Rect2) -> void:
 			_draw_interior(canvas, col, rect)
 
 
+## 牆面埋在實心地形裡的那幾列不畫（NE-581）：地形會整個蓋住，畫了只是多算一次燈光。
+func _above_ground(cell: Rect2) -> Rect2:
+	while cell.size.y > 0.0 and _solid_row(cell, cell.position.y + 0.5):
+		var next := (floorf(cell.position.y / _tile) + 1.0) * _tile
+		cell = Rect2(cell.position.x, next, cell.size.x, cell.end.y - next)
+	while cell.size.y > 0.0 and _solid_row(cell, cell.end.y - 0.5):
+		cell.size.y = (ceilf(cell.end.y / _tile) - 1.0) * _tile - cell.position.y
+	return cell
+
+
+func _solid_row(cell: Rect2, y: float) -> bool:
+	for x in range(floori(cell.position.x / _tile), ceili(cell.end.x / _tile)):
+		if _layout.cell(x, floori(y / _tile)) != LevelBuilder.SOLID:
+			return false
+	return true
+
+
 func _draw_interior(canvas: CanvasItem, col: int, rect: Rect2) -> void:
 	var panel := float(_tile * PANEL_TILES)
 	var zone := _zone_of_col(col)
@@ -164,8 +183,8 @@ func _draw_interior(canvas: CanvasItem, col: int, rect: Rect2) -> void:
 	for row in _rows:
 		if _holes[row * _columns + col] == 1:
 			continue
-		var cell := Rect2(col * panel, row * panel, panel, panel).intersection(rect)
-		if cell.size.x <= 0.0:
+		var cell := _above_ground(Rect2(col * panel, row * panel, panel, panel).intersection(rect))
+		if not cell.has_area():
 			continue
 		if texture != null:
 			var texture_scale := float(zone.interior_scale)

@@ -13,6 +13,9 @@ var _level: Level
 
 
 func _ready() -> void:
+	# 自己的設定檔：--quality 不會寫進玩家真正的設定。
+	Settings.use_storage("user://render-probe-settings.cfg")
+	Settings.set_light_quality(LightQuality.Tier.HIGH)
 	for arg in OS.get_cmdline_user_args():
 		var value := arg.get_slice("=", 1)
 		match arg.get_slice("=", 0):
