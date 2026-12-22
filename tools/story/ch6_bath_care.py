@@ -152,7 +152,7 @@ def _stool_steps() -> tuple:
         _k(K_RAIL, 1), _rin(RIN_STOOL + 26.0, -1),
         _reach("k", RAIL_HOLD, 0.0),
         letterbox(), fade(0.0, 0.8), wait(0.6),
-        say("old_k", "我還拿得動毛巾。凳子替我推近一點，這地太滑喔。"),
+        say("old_k", "毛巾我自己拿。凳子……凳子過來一點，這地會滑喔。"),
         move("rin", RIN_STOOL, FLOOR, t=0.8),
         pose("rin", "kneel", pose_reason="單膝跪在凳子旁，把它推到老 K 手邊。", pose_support="一腳和一膝在浴缸前的地磚上。"), wait(0.5),
         _reach("rin", [far + grip[0], grip[1]], 0.5), wait(0.5),
@@ -161,7 +161,7 @@ def _stool_steps() -> tuple:
         dict(do="prop_move", id=STOOL_FRONT, to=[near, top], time=0.8, wait=True), wait(0.5),
         _let_go("rin"),
         pose("rin", "idle"), wait(0.6),
-        say("rin", "凳子在你手邊。你想我扶你時再叫我。"), wait(0.3),
+        say("rin", "這樣？要扶就講一聲。"), wait(0.3),
         fade(1.0, 0.6),
     )
 
@@ -204,7 +204,7 @@ def _cuff_steps() -> tuple:
         _reach("k", WRIST, 0.0, angle=3.0), _reach("k", K_KNEE, 0.0, hand="back", angle=2.4),
         cuff([70, 186], 0.0),
         letterbox(), fade(0.0, 0.8), wait(0.5),
-        say("old_k", "袖口翻過來，我才伸得進去。妳小時候也要我這樣弄。"),
+        say("old_k", "袖口幫我翻一下。……妳小時候都卡在裡面，卡住就哭。"),
         cuff([68, 150], 0.6), sfx("brush_cloth", -20), wait(0.5),
         cuff([70, 184], 0.5), wait(0.5),
         _let_go("rin", time=0.4), wait(1.2),

@@ -6222,9 +6222,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "我還拿得動毛巾。凳子替我推近一點，這地太滑喔。",
-     "ja": "タオルぐらい、まだ持てるぞ。腰掛けをもう少し寄せてくれ。この床は滑りすぎる。",
-     "en": "I can still hold a towel. Push the stool a little closer for me. This floor's too slippery."
+     "text": "毛巾我自己拿。凳子……凳子過來一點，這地會滑喔。",
+     "ja": "手拭いは自分で持つ。腰掛け……腰掛けをもうちょい寄せてくれ、床が滑るぞ。",
+     "en": "I'll hold my own towel. The stool... bring the stool a little closer. Floor's slippery."
     },
     {
      "do": "move",
@@ -6320,9 +6320,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "凳子在你手邊。你想我扶你時再叫我。",
-     "ja": "腰掛けは手元にあるよ。支えてほしくなったら呼んで。",
-     "en": "The stool's by your hand. Call me when you want me to hold you steady."
+     "text": "這樣？要扶就講一聲。",
+     "ja": "このくらい？　支えがいるなら言って。",
+     "en": "Like this? Say so if you want a hand."
     },
     {
      "do": "wait",
@@ -6672,9 +6672,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "袖口翻過來，我才伸得進去。妳小時候也要我這樣弄。",
-     "ja": "袖口を返してくれ。でないと腕が通らん。お前も小さい頃、こうしてくれってせがんだもんだ。",
-     "en": "Turn the cuff out, or I can't get my arm through. You used to make me do that for you when you were little."
+     "text": "袖口幫我翻一下。……妳小時候都卡在裡面，卡住就哭。",
+     "ja": "袖口を返してくれ。……お前も小さい頃、よく中で引っかかって泣いとった。",
+     "en": "Turn that cuff out for me. ...When you were little you'd get stuck in there and cry."
     },
     {
      "do": "reach",
@@ -7571,8 +7571,8 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "你是誰家的孩子？",
-     "ja": "どこの家の子だい？",
+     "text": "妳是誰家的孩子？",
+     "ja": "お前、どこの家の子だ？",
      "en": "Whose kid are you?"
     },
     {
@@ -7611,9 +7611,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "那妳以後進門就坐一下，我還有一壺水。",
-     "ja": "なら、これからは来たら少し座っていきな。やかんにまだ水がある。",
-     "en": "Then whenever you come in, sit a while. I've still got a pot of water."
+     "text": "這麼晚了還在外面跑。……帶傘了嗎？",
+     "ja": "こんな遅くに出歩いて。……傘は持ったか？",
+     "en": "Out running around this late. ...Did you bring an umbrella?"
     },
     {
      "do": "wait",
@@ -7733,9 +7733,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "她不吃紅蘿蔔。我每次都切得很細，她每次都挑出來，一根不剩。",
-     "ja": "あの子はにんじんを食べない。毎回細かく刻むのに、毎回よけるんだ。ひとつ残らずな。",
-     "en": "She doesn't eat carrots. I cut them up fine every time, and every time she picks them out, every last one."
+     "text": "她不吃紅蘿蔔喔。我切得很細，她還是挑得出來，一根都不剩。",
+     "ja": "あの子は人参を食わん。細かく刻んでも、ちゃんとより分ける。一本残らずだ。",
+     "en": "She won't eat carrots. I cut them up so fine, and she still picks out every last one."
     },
     {
      "do": "say",
@@ -7765,9 +7765,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "她不吃紅蘿蔔。我每次都切得很細，她每次都挑出來，一根不剩。",
-     "ja": "あの子はにんじんを食べない。毎回細かく刻むのに、毎回よけるんだ。ひとつ残らずな。",
-     "en": "She doesn't eat carrots. I cut them up fine every time, and every time she picks them out, every last one."
+     "text": "她不吃紅蘿蔔喔。我切得很細，她還是挑得出來，一根都不剩。",
+     "ja": "あの子は人参を食わん。細かく刻んでも、ちゃんとより分ける。一本残らずだ。",
+     "en": "She won't eat carrots. I cut them up so fine, and she still picks out every last one."
     }
    ],
    "overlay": true,
