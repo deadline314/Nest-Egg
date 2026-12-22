@@ -74,14 +74,14 @@ class MusicMetadataTest(unittest.TestCase):
 
     def test_a_cached_partial_build_also_refreshes_provenance(self):
         paths = {'PIPELINE': self.root / 'pipeline.json', 'MANIFEST': self.root / 'manifest.json',
-                 'BANK': self.root / 'bank.json', 'CACHE': self.root / 'cache.json',
+                 'BANK': self.root / 'bank.json', 'LICENSES': self.root / 'licenses.json', 'CACHE': self.root / 'cache.json',
                  'RAW': self.root / 'raw', 'MUSIC_DIR': self.root / 'audio/music', 'SFX_DIR': self.root / 'audio/sfx'}
         for key, value in paths.items():
             p = patch.object(build, key, value)
             p.start()
             self.addCleanup(p.stop)
         paths['PIPELINE'].write_text(json.dumps(self.pipeline))
-        packs = [{'id': key, 'dir': key, **value} for key, value in self.sources.items()]
+        packs = [{'id': key, 'dir': key, 'author': 'A', 'license': 'CC0-1.0', 'page': 'https://example.test', **value} for key, value in self.sources.items()]
         paths['MANIFEST'].write_text(json.dumps({'packs': packs}))
         paths['BANK'].write_text(json.dumps({'sounds': {}}))
         cache = build.BuildCache(paths['CACHE'], read=True, write=True)
@@ -98,6 +98,7 @@ class MusicMetadataTest(unittest.TestCase):
         expected = copy.deepcopy(self.music)
         expected['tracks']['victory_sting'].update(pack='chosen', title='Chosen title')
         self.assertEqual(json.loads(self.music_path.read_text()), expected)
+        self.assertIn('chosen', json.loads(paths['LICENSES'].read_text(encoding='utf-8')))
 
 
 if __name__ == '__main__':

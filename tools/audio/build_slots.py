@@ -127,6 +127,12 @@ def candidates_for(slot: dict, assets: dict, hints: dict, current: list, previou
     return result
 
 
+def kept_pick(planned: str, before: str, now: str) -> str:
+    """使用者填的「預計使用」要不要留：已經套用過的挑選（和換掉前的目前素材相同），換了新聲音就清掉，否則套用工具會把舊的換回來。"""
+    ids = lambda text: re.findall(r"[A-Z]{3}-\d{4}", text)
+    return "" if planned and ids(planned) == ids(before) != ids(now) else planned
+
+
 def write_md(slots: list, assets: dict) -> None:
     old = {}
     if PLACEMENTS.exists():
@@ -135,7 +141,7 @@ def write_md(slots: list, assets: dict) -> None:
             if m:
                 cells = [c.strip() for c in line.strip().strip("|").split("|")]
                 if len(cells) >= 6:
-                    old[m.group(1)] = (cells[4], cells[5])
+                    old[m.group(1)] = (cells[4], cells[5], cells[3])
     lines = [
         "# 音訊位置清單", "",
         "遊戲裡每一個會響的**位置**（`P-` 開頭）目前用哪些**素材**（`GUN-0001` 這種編號，見 [CATALOG.md](CATALOG.md)）。",
@@ -154,8 +160,9 @@ def write_md(slots: list, assets: dict) -> None:
             continue
         lines += [f"## {label}（{domain}）", "", "| 位置 | 名稱 | 遊戲裡的位置 | 目前素材 | 預計使用 | 手動放入 | 備選素材 |", "|---|---|---|---|---|---|---|"]
         for s in rows:
-            planned, manual = old.get(s["id"], ("", "[ ]"))
+            planned, manual, before = old.get(s["id"], ("", "[ ]", ""))
             current = "、".join(s["current"]) if s["current"] else "（合成音）" if s["kind"] == "sfx" else "（無）"
+            planned = kept_pick(planned, before, current)
             cell = lambda text: str(text).replace("|", "／")
             lines.append(f'| {s["id"]} | {cell(s["name"])} | {cell(s["where"])} | {current} | {planned} | {manual or "[ ]"} | {"、".join(s["candidates"])} |')
         lines.append("")

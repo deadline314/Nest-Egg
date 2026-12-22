@@ -119,6 +119,25 @@ class OnlyFlagTest(unittest.TestCase):
             build.main()
         self.assertNotEqual(raised.exception.code, 0)
 
+    def test_the_license_registry_can_be_worked_out_without_the_raw_files(self):
+        pipeline = {"sfx": {"gun": {"variants": [{"pack": "a", "file": "1.wav"}]},
+                            "hit": {"variants": [{"layers": [{"pack": "a", "file": "2.wav"}, {"pack": "b", "file": "3.wav"}]}]},
+                            "burst": {"variants": [{"pack": "b", "file": "4.wav", "split": 3}]}},
+                    "music": {"theme": {"pack": "c", "file": "t.ogg"}}}
+        bank = {"sounds": {"gun": {"files": ["gun_01", "gun_02"]}, "hit": {"files": ["hit_01"]}, "burst": {"files": ["burst_01", "burst_02"]}}}
+        used = build.all_uses(pipeline, bank)
+        self.assertEqual(set(used["a"]["outputs"]), {"gun_01", "gun_02", "hit_01"}, "a padded variant comes from the first one")
+        self.assertEqual(set(used["b"]["files"]), {"3.wav", "4.wav"})
+        self.assertEqual(set(used["b"]["outputs"]), {"hit_01", "burst_01", "burst_02"})
+        self.assertEqual(used["c"]["outputs"], [build.MUSIC_RES + "theme.ogg"])
+
+    def test_only_removes_leftovers_of_the_named_sounds(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for name in ("shot_01.ogg", "shot_02.ogg", "shot_02_x125.ogg", "shot_big_01.ogg", "step_01.ogg"):
+                (Path(folder) / name).touch()
+            stale = build.stale_outputs(Path(folder), ["shot"], {"shot_01.ogg"})
+        self.assertEqual([p.name for p in stale], ["shot_02.ogg", "shot_02_x125.ogg"])
+
 
 if __name__ == "__main__":
     unittest.main()

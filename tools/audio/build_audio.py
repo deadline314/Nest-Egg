@@ -1,7 +1,8 @@
 """依 assets_src/audio/pipeline.json 把原始 CC0 素材加工成遊戲用的音訊檔（NE-155）。
 
 用法：python tools/audio/build_audio.py [--only ID ...] [--force] [--check] [--report]
-  --only    只重建指定的音效 id／曲目 id（後面一定要給 id，不給會報錯，避免誤變成全部重做）
+  --only    只重建指定的音效 id／曲目 id（後面一定要給 id，不給會報錯，避免誤變成全部重做）；其他 id 的原始檔不在也沒關係，
+            授權登記與快取只更新這幾個 id，少掉的變體會刪檔
   --force   不看建置快取，全部重新編碼（預設來源、參數、工具都沒變的輸出會略過，檔案位元組完全不動）
   --adopt   指紋對得上的輸出檔，就算位元組和快取記的不同也直接採用、不重做（換電腦或編碼器版本後只差編碼雜訊時用，之後仍是增量）
   --check   只檢查（來源檔存在、授權已登記、輸出規格），不寫任何檔案
@@ -26,6 +27,7 @@
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -161,6 +163,55 @@ def clip_origins(files) -> list:
     by_file = {f'{c["id"]}.wav': c for c in load_json(clips_path).get("clips", [])} if clips_path.exists() else {}
     return [{"file": f, "pack": by_file[f]["parent_pack"], "source_file": by_file[f]["parent_file"], "start": by_file[f]["start"], "end": by_file[f]["end"]}
             for f in sorted(files) if f in by_file]
+
+
+def license_registry(manifest: dict, used: dict) -> dict:
+    """授權登記：每個用到的素材包、檔案與輸出。"""
+    registry = {}
+    for pack, info in sorted(used.items()):
+        meta = manifest[pack]
+        registry[pack] = {"title": meta["title"], "author": meta["author"], "license": meta["license"],
+                          "page": meta["page"], "files_used": sorted(set(info["files"])), "outputs": sorted(set(info["outputs"]))}
+        origins = clip_origins(registry[pack]["files_used"]) if meta.get("local") else []
+        if origins:  # 擷取的片段：授權沿用原檔，登記每個用到的片段衍生自哪個素材包與檔案
+            registry[pack]["derived_from"] = origins
+    return registry
+
+
+def all_uses(pipeline: dict, bank: dict) -> dict:
+    """不讀原始檔，從加工清單與音效庫推出每個素材包用到的檔案與輸出（--only 更新授權登記用）。
+    變體和輸出檔依序對應；split 與補變體讓輸出比變體多時，多的那幾個算在來源裡（split 是該檔，補變體是第一個變體）。"""
+    used: dict = {}
+
+    def note(pack: str, file: str, output: str) -> None:
+        entry = used.setdefault(pack, {"files": [], "outputs": []})
+        entry["files"].append(file)
+        entry["outputs"].append(output)
+
+    for sound_id, item in pipeline.get("sfx", {}).items():
+        variants = item["variants"]
+        outputs = bank["sounds"].get(sound_id, {}).get("files", [])
+        if any(v.get("split") for v in variants):
+            split = [v for v in variants if v.get("split")]
+            if len(variants) != len(split) or len({v["pack"] for v in split}) != 1:
+                raise BuildError(f"{sound_id}：split 混了不同素材包，請跑不帶 --only 的完整建置來更新授權登記")
+            for v in split:
+                for output in outputs:
+                    note(v["pack"], v["file"], output)
+            continue
+        for n, output in enumerate(outputs):
+            variant = variants[n] if n < len(variants) else variants[0]
+            for layer in variant.get("layers", [variant]):
+                note(layer["pack"], layer["file"], output)
+    for track_id, item in pipeline.get("music", {}).items():
+        note(item["pack"], item["file"], f"{MUSIC_RES}{track_id}.ogg")
+    return used
+
+
+def stale_outputs(folder: Path, sound_ids, wanted: set) -> list[Path]:
+    """指定音效 id 底下、這次沒有再產生的舊檔（變體變少或不再做加速版）。"""
+    pattern = re.compile(r"(.+)_\d{2}(?:_x\d+)?\.ogg")
+    return [p for p in sorted(folder.glob("*.ogg")) if p.name not in wanted and (m := pattern.fullmatch(p.name)) and m.group(1) in sound_ids]
 
 
 def source_path(manifest_dirs: dict, pack: str, file: str) -> Path:
@@ -344,6 +395,8 @@ def main() -> int:
     wanted_sfx, wanted_music = set(), set()
     built_music = []
     for sound_id, item in pipeline.get("sfx", {}).items():
+        if args.only and sound_id not in args.only:
+            continue
         outputs, packs = [], []
         speeds = [float(s) for s in item.get("speeds", [])]  # 加速變體的倍率（音高不變）；沒寫就不做
         speed_outputs: dict = {str(s): [] for s in speeds}
@@ -366,8 +419,6 @@ def main() -> int:
                 for speed, speed_name in speed_names.items():
                     wanted_sfx.add(speed_name)
                     speed_outputs[str(speed)].append(SFX_RES + speed_name)
-                if args.only and sound_id not in args.only:
-                    continue
                 base_path = SFX_DIR / out_name
                 base_fp = cache.fingerprint(cache.job_payload(job))
                 speed_fps = {speed: cache.fingerprint(cache.job_payload(job, speed)) for speed in speed_names}
@@ -413,9 +464,13 @@ def main() -> int:
                 entry.pop("speed_files", None)
             if item.get("category") == "ambience" or item.get("loop"):
                 entry["loop"] = True
+            else:
+                entry.pop("loop", None)
             bank["sounds"][sound_id] = entry
 
     for track_id, item in pipeline.get("music", {}).items():
+        if args.only and track_id not in args.only:
+            continue
         out_name = f"{track_id}.ogg"
         wanted_music.add(out_name)
         try:
@@ -424,8 +479,6 @@ def main() -> int:
             spec.update(pipeline.get("defaults", {}).get("music", {}))
             spec.update({k: v for k, v in item.items() if k not in ("pack", "file")})
             note_use(item["pack"], item["file"], MUSIC_RES + out_name)
-            if args.only and track_id not in args.only:
-                continue
             fp = cache.fingerprint({"src": cache.source_digest(src), "spec": spec})
             stale = not cache.fresh(MUSIC_DIR / out_name, fp)
             if not stale and not args.report:
@@ -450,6 +503,12 @@ def main() -> int:
         print(f"檢查完成，{failures} 個失敗" if args.check else f"已重建指定項目，{failures} 個失敗")
         if args.check:
             return 1 if failures else 0
+        if persist and not failures:
+            for path in stale_outputs(SFX_DIR, args.only, wanted_sfx):
+                path.unlink()
+                path.with_name(path.name + ".import").unlink(missing_ok=True)
+                cache.outputs.pop(path.relative_to(ROOT).as_posix(), None)
+                print(f"刪除舊輸出 {path.relative_to(ROOT)}")
     else:
         # 清掉不再被 pipeline 引用的舊輸出與音效庫項目。
         for folder, wanted in ((SFX_DIR, wanted_sfx), (MUSIC_DIR, wanted_music)):
@@ -470,15 +529,9 @@ def main() -> int:
         cache.save()
         BANK.write_text(json.dumps(bank, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         sync_music_metadata(pipeline, manifest, built_music)
-        if not args.only:
-            registry = {}
-            for pack, info in sorted(used.items()):
-                meta = manifest[pack]
-                registry[pack] = {"title": meta["title"], "author": meta["author"], "license": meta["license"],
-                                  "page": meta["page"], "files_used": sorted(info["files"]), "outputs": sorted(set(info["outputs"]))}
-                if meta.get("local"):  # 擷取的片段：授權沿用原檔，登記每個用到的片段衍生自哪個素材包與檔案
-                    registry[pack]["derived_from"] = clip_origins(info["files"])
-            LICENSES.write_text(json.dumps(registry, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        if not (args.only and failures):
+            used = all_uses(pipeline, bank) if args.only else used
+            LICENSES.write_text(json.dumps(license_registry(manifest, used), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if not args.check:
         print(f"增量建置：重做 {rebuilt} 個、沒更動略過 {skipped} 個" + ("（--force）" if args.force else ""))
     print(f"完成：{len(wanted_sfx)} 個音效檔、{len(wanted_music)} 首曲目、{len(used)} 個素材包，{failures} 個失敗")

@@ -41,7 +41,7 @@ description: 把 CC0 音效與音樂換進 Nest Egg 的完整流程：找來源�
 - 原始檔的音量差異很大（-4 到 -43 LUFS），一律經加工標準化，不要直接複製。
 - Firearm Library 是 96 kHz／24 bit 立體聲、5–30 秒；自動找第一發的結果只是參考，用 `inspect_audio.py` 確認後手動指定 `start`／`end`。
 - 缺檔測試用的 id 與路徑要含 `test_audio_`，`tools/run_tests.sh` 才會忽略它們的預期錯誤。
-- `build_audio.py --only` 不會更新 `LICENSES.json`（只有不帶 `--only` 的完整建置才重寫）。只建新音效時，要自己把新素材包與用到的檔案、輸出補進授權登記，否則 AudioSuite 會報「pack 不在授權登記裡」。
+- `build_audio.py --only <id>…` 只需要這幾個 id 的原始檔，會一起更新授權登記、快取並刪掉少掉的變體；其他素材包沒下載也能換單一聲音。
 
 ## 實驗室的畫面情境（新增聲音位置時一併處理）
 
@@ -76,8 +76,14 @@ description: 把 CC0 音效與音樂換進 Nest Egg 的完整流程：找來源�
 - 新舊對照：舊檔放 `tools/sound_lab/compare/<資料夾>/`（有 `.gdignore`，`index.json` 記檔案與當時音量），情境用 `compare` 動作（每組先舊後新、畫面標「舊／新」）；對照圖 `python tools/audio/ab_report.py <設定.json> --out <圖>`。
 - 用 `clip_tool.py export` 切片段會在 `assets_src/audition/` 留預聽檔；只留幾個時 AudioSuite 的「每個素材都有預聽檔」會被啟動而失敗，交付前刪掉或用 `build_candidates.py` 補齊。
 
+## 電子與機械聲（NE-576）
+
+- `python tools/audio/synth_devices.py --register` 合成燈管、霓虹、旋翼、近戰武器待機、伺服、警報、電話、能量武器與換彈。這些聲音本來就是電流和馬達，照發聲原理做：市電 60 Hz、嗡聲在 120 Hz 的倍數，開關先有接點再有電流。
+- 會連續重播或被打斷的聲音先查程式裡的間隔再定長度（狙擊閃爍 0.3 秒、無人機最快 0.09 秒、整通電話 1.1 秒）；上限寫在 `test_synth_hits.py` 的 `longest`。
+- 合成迴圈本身頭尾就相接，加工清單用 `"mode": "raw", "fade_in_ms": 0, "fade_out_ms": 0`。用 `loop` 會修剪掉幾毫秒，接縫反而斷掉。
+
 ## 介面音效（BG-110）
 
 - 介面元件呼叫 UI 線的 `UiCue.fire(&"ui_…")`（事件表 `data/ui/ui_cues.json`）；`data/audio/ui_sounds.json` 有同名事件就由 `UiSound` 播：走「介面」匯流排（設定裡的「介面」音量）與自己的 8 個發聲位，音量、音高範圍、發聲上限寫在這份資料。`Sfx.play(&"ui_…")` 也會轉到 `UiSound`。
-- 整套由 `python tools/audio/synth_ui.py --register` 合成（同一個主音 880 Hz、純律音程、同一種音色）；改配方後重跑，素材目錄的時長與說明會跟著更新。
+- 整套由 `python tools/audio/synth_contacts.py --register` 合成：每個操作先有同一種實體觸點，確認、通知、任務才加機器的低音；改配方後重跑，素材目錄的時長與說明會跟著更新。上一版的純音在 `synth_ui.py`，留作備選。
 - 進場類的聲音不比介面規範的動態長（0.08、0.12、0.18、0.30 秒）；最響的介面聲比戰鬥命中小一階（約 -30 對 -23 LUFS-M）。

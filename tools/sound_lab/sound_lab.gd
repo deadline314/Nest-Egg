@@ -7,6 +7,7 @@ extends Node
 ## 音樂與環境音（曲目、狀態、迴圈接縫、交叉淡化）、混音（匯流排音量、音量表、發聲數、缺檔）、角色說話。
 ## 預聽檔要先產生：python tools/audio/build_candidates.py（沒有時會提示，不會崩潰）。
 
+const SYNTH_PREFIX := "程式合成："
 const SYNC_INTERVAL := 1.0
 ## 音樂預聽檔只有原曲的前幾秒（tools/audio/build_candidates.py 的 MUSIC_MAX）。
 const MUSIC_PREVIEW_SECONDS := 60.0
@@ -308,6 +309,11 @@ func asset_title(asset_id: String) -> String:
 	var a := catalog.asset(asset_id)
 	var source := catalog.asset(str(a["parent"])) if a.has("parent") else a
 	var desc := str(source.get("desc", ""))
+	if desc.begins_with(SYNTH_PREFIX):  # 合成素材的說明是「名稱：做法」，標題只放名稱
+		var name_only := desc.trim_prefix(SYNTH_PREFIX)
+		for mark in ["：", "，", "（", "。"]:
+			name_only = name_only.get_slice(mark, 0)
+		return name_only + "（合成）"
 	return desc.get_slice(", ", 0).get_slice(" (", 0).left(48) if not desc.is_empty() else str(source.get("file", asset_id)).get_file().get_basename()
 
 

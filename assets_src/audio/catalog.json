@@ -5435,6 +5435,240 @@
 "dur": 0.42,
 "desc": "程式合成：敵人的能量護盾被打破：上滑的充能音一閃，接著明亮的碎裂與次低頻，0.4 秒內結束。"
 },
+"ELC-0778": {
+"pack": "synth_devices",
+"file": "lamp_loop_01.wav",
+"dur": 8.0,
+"desc": "程式合成：日光燈：120 Hz 的安定器嗡聲與諧波，燈管的細嘶聲跟著電流一明一暗，偶爾一下劈啪。"
+},
+"ELC-0779": {
+"pack": "synth_devices",
+"file": "neon_loop_01.wav",
+"dur": 9.0,
+"desc": "程式合成：霓虹燈管：變壓器的 120 Hz 帶很多諧波，亮度不穩時整個抖一下，接頭有零星電弧。"
+},
+"ELC-0780": {
+"pack": "synth_devices",
+"file": "blade_loop_01.wav",
+"dur": 6.0,
+"desc": "程式合成：熱能長刀：線圈的低嗡，刀身把空氣烤出來的熱氣聲慢慢翻動。"
+},
+"ELC-0781": {
+"pack": "synth_devices",
+"file": "dagger_loop_01.wav",
+"dur": 6.0,
+"desc": "程式合成：單分子匕首：極細的高頻弦鳴，幾條音靠得很近，慢慢拍動。"
+},
+"ELC-0782": {
+"pack": "synth_devices",
+"file": "glaive_loop_01.wav",
+"dur": 6.0,
+"desc": "程式合成：離子戰戟：平穩的離子嘶聲疊在 120 Hz 電流上，每秒一兩個小電弧。"
+},
+"ELC-0783": {
+"pack": "synth_devices",
+"file": "whip_loop_01.wav",
+"dur": 6.0,
+"desc": "程式合成：單分子鞭：繃緊的細線在抖，音不準、會打拍子。"
+},
+"ELC-0784": {
+"pack": "synth_devices",
+"file": "lock_charge_01.wav",
+"dur": 0.27,
+"desc": "程式合成：狙擊瞄準：細的高頻充上去，斷掉，剩一個很短的點。瞄準時每 0.3 秒響一次，整段不能更長。"
+},
+"ELC-0785": {
+"pack": "synth_devices",
+"file": "lock_charge_02.wav",
+"dur": 0.27,
+"desc": "程式合成：狙擊瞄準：細的高頻充上去，斷掉，剩一個很短的點。瞄準時每 0.3 秒響一次，整段不能更長。"
+},
+"ELC-0786": {
+"pack": "synth_devices",
+"file": "lock_charge_03.wav",
+"dur": 0.27,
+"desc": "程式合成：狙擊瞄準：細的高頻充上去，斷掉，剩一個很短的點。瞄準時每 0.3 秒響一次，整段不能更長。"
+},
+"ELC-0787": {
+"pack": "synth_devices",
+"file": "sensor_beep_01.wav",
+"dur": 0.15,
+"desc": "程式合成：無人機感測器：工業蜂鳴片的單音，從塑膠殼裡傳出來，偏悶。快鎖定時 0.09 秒一次，所以很短。"
+},
+"ELC-0788": {
+"pack": "synth_devices",
+"file": "sensor_beep_02.wav",
+"dur": 0.15,
+"desc": "程式合成：無人機感測器：工業蜂鳴片的單音，從塑膠殼裡傳出來，偏悶。快鎖定時 0.09 秒一次，所以很短。"
+},
+"ELC-0789": {
+"pack": "synth_devices",
+"file": "sensor_beep_03.wav",
+"dur": 0.15,
+"desc": "程式合成：無人機感測器：工業蜂鳴片的單音，從塑膠殼裡傳出來，偏悶。快鎖定時 0.09 秒一次，所以很短。"
+},
+"ELC-0790": {
+"pack": "synth_devices",
+"file": "two_tone_alarm_01.wav",
+"dur": 1.1,
+"desc": "程式合成：老喇叭放出來的雙音警報：高、低、高、低，喇叭破了一點。"
+},
+"ELC-0791": {
+"pack": "synth_devices",
+"file": "shock_01.wav",
+"dur": 0.42,
+"desc": "程式合成：電擊打進身體：先一下爆開，電弧跟著 120 Hz 抖，底下有一下悶震。"
+},
+"ELC-0792": {
+"pack": "synth_devices",
+"file": "shock_02.wav",
+"dur": 0.42,
+"desc": "程式合成：電擊打進身體：先一下爆開，電弧跟著 120 Hz 抖，底下有一下悶震。"
+},
+"ELC-0793": {
+"pack": "synth_devices",
+"file": "shock_03.wav",
+"dur": 0.42,
+"desc": "程式合成：電擊打進身體：先一下爆開，電弧跟著 120 Hz 抖，底下有一下悶震。"
+},
+"ELC-0794": {
+"pack": "synth_devices",
+"file": "shock_04.wav",
+"dur": 0.42,
+"desc": "程式合成：電擊打進身體：先一下爆開，電弧跟著 120 Hz 抖，底下有一下悶震。"
+},
+"ELC-0795": {
+"pack": "synth_devices",
+"file": "gas_ignite_01.wav",
+"dur": 0.62,
+"desc": "程式合成：點火：壓電打火兩下，瓦斯「噗」地燒起來。"
+},
+"ELC-0796": {
+"pack": "synth_devices",
+"file": "gas_ignite_02.wav",
+"dur": 0.62,
+"desc": "程式合成：點火：壓電打火兩下，瓦斯「噗」地燒起來。"
+},
+"ELC-0797": {
+"pack": "synth_devices",
+"file": "gas_ignite_03.wav",
+"dur": 0.62,
+"desc": "程式合成：點火：壓電打火兩下，瓦斯「噗」地燒起來。"
+},
+"ELC-0798": {
+"pack": "synth_devices",
+"file": "body_overclock_01.wav",
+"dur": 0.95,
+"desc": "程式合成：義體過載：馬達一路拉到高轉，血液衝上來的悶聲蓋過去。"
+},
+"ELC-0799": {
+"pack": "synth_devices",
+"file": "relay_ready_01.wav",
+"dur": 0.42,
+"desc": "程式合成：能力就緒：繼電器扣上，電流亮起來一下就穩住。"
+},
+"ELC-0800": {
+"pack": "synth_devices",
+"file": "relay_ready_02.wav",
+"dur": 0.42,
+"desc": "程式合成：能力就緒：繼電器扣上，電流亮起來一下就穩住。"
+},
+"ELC-0801": {
+"pack": "synth_devices",
+"file": "breaker_off_01.wav",
+"dur": 1.7,
+"desc": "程式合成：停電：斷路器跳開，變壓器的嗡聲往下掉，風扇自己慢慢停。"
+},
+"ELC-0802": {
+"pack": "synth_devices",
+"file": "breaker_on_01.wav",
+"dur": 1.3,
+"desc": "程式合成：復電：開關扳上去，變壓器起振，隔一下燈管跟著亮。"
+},
+"ELC-0803": {
+"pack": "synth_devices",
+"file": "pulse_wave_01.wav",
+"dur": 1.1,
+"desc": "程式合成：電磁脈衝：線圈放電的一下爆裂，低頻推出去，周圍的電器劈啪跳。"
+},
+"ELC-0804": {
+"pack": "synth_devices",
+"file": "pulse_wave_02.wav",
+"dur": 1.1,
+"desc": "程式合成：電磁脈衝：線圈放電的一下爆裂，低頻推出去，周圍的電器劈啪跳。"
+},
+"ELC-0805": {
+"pack": "synth_devices",
+"file": "pay_phone_key_01.wav",
+"dur": 0.13,
+"desc": "程式合成：投幣電話按鍵：彈簧鍵按到底，話筒裡一個短雙音。撥號時 0.09 秒一顆，所以不留尾巴。"
+},
+"ELC-0806": {
+"pack": "synth_devices",
+"file": "pay_phone_key_02.wav",
+"dur": 0.13,
+"desc": "程式合成：投幣電話按鍵：彈簧鍵按到底，話筒裡一個短雙音。撥號時 0.09 秒一顆，所以不留尾巴。"
+},
+"ELC-0807": {
+"pack": "synth_devices",
+"file": "pay_phone_key_03.wav",
+"dur": 0.13,
+"desc": "程式合成：投幣電話按鍵：彈簧鍵按到底，話筒裡一個短雙音。撥號時 0.09 秒一顆，所以不留尾巴。"
+},
+"ELC-0808": {
+"pack": "synth_devices",
+"file": "handset_murmur_01.wav",
+"dur": 0.27,
+"desc": "程式合成：話筒裡的錄音：窄頻的線路聲，裡面有人說了兩三個音，聽不出內容。0.26 秒後就掛電話，不能更長。"
+},
+"ELC-0809": {
+"pack": "synth_devices",
+"file": "handset_murmur_02.wav",
+"dur": 0.27,
+"desc": "程式合成：話筒裡的錄音：窄頻的線路聲，裡面有人說了兩三個音，聽不出內容。0.26 秒後就掛電話，不能更長。"
+},
+"ELC-0810": {
+"pack": "synth_devices",
+"file": "rail_shot_01.wav",
+"dur": 0.85,
+"desc": "程式合成：軌道砲：電容放電的爆裂，彈體擦過導軌的金屬撕裂，空氣合起來的一下低頻。"
+},
+"ELC-0811": {
+"pack": "synth_devices",
+"file": "rail_shot_02.wav",
+"dur": 0.85,
+"desc": "程式合成：軌道砲：電容放電的爆裂，彈體擦過導軌的金屬撕裂，空氣合起來的一下低頻。"
+},
+"ELC-0812": {
+"pack": "synth_devices",
+"file": "rail_shot_03.wav",
+"dur": 0.85,
+"desc": "程式合成：軌道砲：電容放電的爆裂，彈體擦過導軌的金屬撕裂，空氣合起來的一下低頻。"
+},
+"ELC-0813": {
+"pack": "synth_devices",
+"file": "cutter_shot_01.wav",
+"dur": 0.44,
+"desc": "程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。"
+},
+"ELC-0814": {
+"pack": "synth_devices",
+"file": "cutter_shot_02.wav",
+"dur": 0.44,
+"desc": "程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。"
+},
+"ELC-0815": {
+"pack": "synth_devices",
+"file": "cutter_shot_03.wav",
+"dur": 0.44,
+"desc": "程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。"
+},
+"ELC-0816": {
+"pack": "synth_devices",
+"file": "cutter_shot_04.wav",
+"dur": 0.44,
+"desc": "程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。"
+},
 "EXP-0001": {
 "pack": "kenney_sci-fi-sounds",
 "file": "Audio/explosionCrunch_000.ogg",
@@ -17411,6 +17645,78 @@
 "dur": 0.17,
 "desc": "程式合成：機械敵人受傷：伺服馬達的短促卡頓（180～260 Hz 的方波斷成 3～5 截）加繼電器的喀，代替原本的法術音。"
 },
+"MEC-0702": {
+"pack": "synth_devices",
+"file": "rotor_loop_01.wav",
+"dur": 8.0,
+"desc": "程式合成：四顆小旋翼：槳葉頻率各差一點，懸停時慢慢互相追，加上風切。"
+},
+"MEC-0703": {
+"pack": "synth_devices",
+"file": "maul_loop_01.wav",
+"dur": 6.0,
+"desc": "程式合成：液壓錘：泵浦低轉，齒輪的倍頻很輕，油壓在管子裡走。"
+},
+"MEC-0704": {
+"pack": "synth_devices",
+"file": "servo_charge_01.wav",
+"dur": 0.5,
+"desc": "程式合成：出招預兆：關節馬達繃緊，轉速一路拉高，到頂卡住。"
+},
+"MEC-0705": {
+"pack": "synth_devices",
+"file": "servo_charge_02.wav",
+"dur": 0.5,
+"desc": "程式合成：出招預兆：關節馬達繃緊，轉速一路拉高，到頂卡住。"
+},
+"MEC-0706": {
+"pack": "synth_devices",
+"file": "servo_charge_03.wav",
+"dur": 0.5,
+"desc": "程式合成：出招預兆：關節馬達繃緊，轉速一路拉高，到頂卡住。"
+},
+"MEC-0707": {
+"pack": "synth_devices",
+"file": "barrel_pass_01.wav",
+"dur": 0.12,
+"desc": "程式合成：機槍預轉：一根槍管轉過去的一下。遊戲會越播越密，所以單一聲要短，馬達只有一小段上揚。"
+},
+"MEC-0708": {
+"pack": "synth_devices",
+"file": "barrel_pass_02.wav",
+"dur": 0.12,
+"desc": "程式合成：機槍預轉：一根槍管轉過去的一下。遊戲會越播越密，所以單一聲要短，馬達只有一小段上揚。"
+},
+"MEC-0709": {
+"pack": "synth_devices",
+"file": "barrel_pass_03.wav",
+"dur": 0.12,
+"desc": "程式合成：機槍預轉：一根槍管轉過去的一下。遊戲會越播越密，所以單一聲要短，馬達只有一小段上揚。"
+},
+"MEC-0710": {
+"pack": "synth_devices",
+"file": "barrel_pass_04.wav",
+"dur": 0.12,
+"desc": "程式合成：機槍預轉：一根槍管轉過去的一下。遊戲會越播越密，所以單一聲要短，馬達只有一小段上揚。"
+},
+"MEC-0711": {
+"pack": "synth_devices",
+"file": "panel_switch_01.wav",
+"dur": 0.26,
+"desc": "程式合成：機台按鈕：按到底一下、彈簧推回來一下，後面是薄鐵箱。"
+},
+"MEC-0712": {
+"pack": "synth_devices",
+"file": "panel_switch_02.wav",
+"dur": 0.26,
+"desc": "程式合成：機台按鈕：按到底一下、彈簧推回來一下，後面是薄鐵箱。"
+},
+"MEC-0713": {
+"pack": "synth_devices",
+"file": "panel_switch_03.wav",
+"dur": 0.26,
+"desc": "程式合成：機台按鈕：按到底一下、彈簧推回來一下，後面是薄鐵箱。"
+},
 "MLE-0001": {
 "pack": "kenney_rpg-audio",
 "file": "Audio/chop.ogg",
@@ -28291,6 +28597,72 @@
 "start": 1.2755,
 "end": 1.57
 },
+"RLD-0087": {
+"pack": "synth_devices",
+"file": "cell_out_01.wav",
+"dur": 0.36,
+"desc": "程式合成：能量匣退出：卡榫解開，殘壓洩掉，匣子滑出來。"
+},
+"RLD-0088": {
+"pack": "synth_devices",
+"file": "cell_out_02.wav",
+"dur": 0.36,
+"desc": "程式合成：能量匣退出：卡榫解開，殘壓洩掉，匣子滑出來。"
+},
+"RLD-0089": {
+"pack": "synth_devices",
+"file": "cell_in_01.wav",
+"dur": 0.34,
+"desc": "程式合成：能量匣推入：滑進去，卡到底，接點通電嗡一下。"
+},
+"RLD-0090": {
+"pack": "synth_devices",
+"file": "cell_in_02.wav",
+"dur": 0.34,
+"desc": "程式合成：能量匣推入：滑進去，卡到底，接點通電嗡一下。"
+},
+"RLD-0091": {
+"pack": "synth_devices",
+"file": "cell_charge_01.wav",
+"dur": 0.4,
+"desc": "程式合成：能量匣充滿：電容往上充，到頂時接點扣上。"
+},
+"RLD-0092": {
+"pack": "synth_devices",
+"file": "cell_charge_02.wav",
+"dur": 0.4,
+"desc": "程式合成：能量匣充滿：電容往上充，到頂時接點扣上。"
+},
+"RLD-0093": {
+"pack": "synth_devices",
+"file": "dead_trigger_01.wav",
+"dur": 0.15,
+"desc": "程式合成：沒電：扳機的接點扣到底，繼電器跳一下又放開，沒有電流。"
+},
+"RLD-0094": {
+"pack": "synth_devices",
+"file": "dead_trigger_02.wav",
+"dur": 0.15,
+"desc": "程式合成：沒電：扳機的接點扣到底，繼電器跳一下又放開，沒有電流。"
+},
+"RLD-0095": {
+"pack": "synth_devices",
+"file": "dead_trigger_03.wav",
+"dur": 0.15,
+"desc": "程式合成：沒電：扳機的接點扣到底，繼電器跳一下又放開，沒有電流。"
+},
+"RLD-0096": {
+"pack": "synth_devices",
+"file": "energy_wake_01.wav",
+"dur": 0.42,
+"desc": "程式合成：拿出能量武器：機匣扣好，線圈低低地醒過來。"
+},
+"RLD-0097": {
+"pack": "synth_devices",
+"file": "energy_wake_02.wav",
+"dur": 0.42,
+"desc": "程式合成：拿出能量武器：機匣扣好，線圈低低地醒過來。"
+},
 "UIS-0001": {
 "pack": "kenney_interface-sounds",
 "file": "Audio/back_001.ogg",
@@ -31031,6 +31403,234 @@
 "file": "ui_type_char_04.wav",
 "dur": 0.03,
 "desc": "程式合成：文字逐字出現（不是角色說話，是系統文字、終端機）：8 毫秒的細點，四個變體輪流。"
+},
+"UIS-0541": {
+"pack": "synth_contacts",
+"file": "key_focus_01.wav",
+"dur": 0.03,
+"desc": "程式合成：游標移到另一個選項：很輕的一下觸點，30 毫秒內；四個變體，連續移動不會一直是同一個聲音。"
+},
+"UIS-0542": {
+"pack": "synth_contacts",
+"file": "key_focus_02.wav",
+"dur": 0.03,
+"desc": "程式合成：游標移到另一個選項：很輕的一下觸點，30 毫秒內；四個變體，連續移動不會一直是同一個聲音。"
+},
+"UIS-0543": {
+"pack": "synth_contacts",
+"file": "key_focus_03.wav",
+"dur": 0.03,
+"desc": "程式合成：游標移到另一個選項：很輕的一下觸點，30 毫秒內；四個變體，連續移動不會一直是同一個聲音。"
+},
+"UIS-0544": {
+"pack": "synth_contacts",
+"file": "key_focus_04.wav",
+"dur": 0.03,
+"desc": "程式合成：游標移到另一個選項：很輕的一下觸點，30 毫秒內；四個變體，連續移動不會一直是同一個聲音。"
+},
+"UIS-0545": {
+"pack": "synth_contacts",
+"file": "key_confirm_01.wav",
+"dur": 0.1,
+"desc": "程式合成：確認：觸點按到底，後面一點機器的低音；兩個變體。"
+},
+"UIS-0546": {
+"pack": "synth_contacts",
+"file": "key_confirm_02.wav",
+"dur": 0.1,
+"desc": "程式合成：確認：觸點按到底，後面一點機器的低音；兩個變體。"
+},
+"UIS-0547": {
+"pack": "synth_contacts",
+"file": "key_back_01.wav",
+"dur": 0.08,
+"desc": "程式合成：返回／取消：同一個觸點放開，比確認輕，沒有低音；兩個變體。"
+},
+"UIS-0548": {
+"pack": "synth_contacts",
+"file": "key_back_02.wav",
+"dur": 0.08,
+"desc": "程式合成：返回／取消：同一個觸點放開，比確認輕，沒有低音；兩個變體。"
+},
+"UIS-0549": {
+"pack": "synth_contacts",
+"file": "key_deny_01.wav",
+"dur": 0.16,
+"desc": "程式合成：不能用：按鍵卡住的兩下悶響，沒有高頻。"
+},
+"UIS-0550": {
+"pack": "synth_contacts",
+"file": "key_panel_open_01.wav",
+"dur": 0.18,
+"desc": "程式合成：開面板：卡榫鬆開，薄金屬滑出來，到底輕輕一扣；180 毫秒，和面板的動態一樣長。"
+},
+"UIS-0551": {
+"pack": "synth_contacts",
+"file": "key_panel_close_01.wav",
+"dur": 0.15,
+"desc": "程式合成：關面板：薄金屬收回去，扣上；比打開短，結尾低一點。"
+},
+"UIS-0552": {
+"pack": "synth_contacts",
+"file": "key_tab_01.wav",
+"dur": 0.07,
+"desc": "程式合成：切換分頁：棘輪翻一格的兩下；三個變體。"
+},
+"UIS-0553": {
+"pack": "synth_contacts",
+"file": "key_tab_02.wav",
+"dur": 0.07,
+"desc": "程式合成：切換分頁：棘輪翻一格的兩下；三個變體。"
+},
+"UIS-0554": {
+"pack": "synth_contacts",
+"file": "key_tab_03.wav",
+"dur": 0.07,
+"desc": "程式合成：切換分頁：棘輪翻一格的兩下；三個變體。"
+},
+"UIS-0555": {
+"pack": "synth_contacts",
+"file": "key_toggle_on_01.wav",
+"dur": 0.07,
+"desc": "程式合成：開關打開：小撥桿扳上，先輕後重。"
+},
+"UIS-0556": {
+"pack": "synth_contacts",
+"file": "key_toggle_off_01.wav",
+"dur": 0.07,
+"desc": "程式合成：開關關掉：小撥桿扳下，先重後輕，低一點。"
+},
+"UIS-0557": {
+"pack": "synth_contacts",
+"file": "key_slider_01.wav",
+"dur": 0.03,
+"desc": "程式合成：滑桿每一格：旋鈕的細格；四個變體依序亮一點，拖動時聽得出往上或往下。"
+},
+"UIS-0558": {
+"pack": "synth_contacts",
+"file": "key_slider_02.wav",
+"dur": 0.03,
+"desc": "程式合成：滑桿每一格：旋鈕的細格；四個變體依序亮一點，拖動時聽得出往上或往下。"
+},
+"UIS-0559": {
+"pack": "synth_contacts",
+"file": "key_slider_03.wav",
+"dur": 0.03,
+"desc": "程式合成：滑桿每一格：旋鈕的細格；四個變體依序亮一點，拖動時聽得出往上或往下。"
+},
+"UIS-0560": {
+"pack": "synth_contacts",
+"file": "key_slider_04.wav",
+"dur": 0.03,
+"desc": "程式合成：滑桿每一格：旋鈕的細格；四個變體依序亮一點，拖動時聽得出往上或往下。"
+},
+"UIS-0561": {
+"pack": "synth_contacts",
+"file": "key_value_tick_01.wav",
+"dur": 0.03,
+"desc": "程式合成：數值跳動：計數輪轉一格，比滑桿更輕更短；三個變體。"
+},
+"UIS-0562": {
+"pack": "synth_contacts",
+"file": "key_value_tick_02.wav",
+"dur": 0.03,
+"desc": "程式合成：數值跳動：計數輪轉一格，比滑桿更輕更短；三個變體。"
+},
+"UIS-0563": {
+"pack": "synth_contacts",
+"file": "key_value_tick_03.wav",
+"dur": 0.03,
+"desc": "程式合成：數值跳動：計數輪轉一格，比滑桿更輕更短；三個變體。"
+},
+"UIS-0564": {
+"pack": "synth_contacts",
+"file": "key_notify_low_01.wav",
+"dur": 0.26,
+"desc": "程式合成：一般提示：機器的一聲低音，前面一下很輕的觸點。"
+},
+"UIS-0565": {
+"pack": "synth_contacts",
+"file": "key_notify_01.wav",
+"dur": 0.3,
+"desc": "程式合成：通知：同一個低音兩聲。"
+},
+"UIS-0566": {
+"pack": "synth_contacts",
+"file": "key_notify_high_01.wav",
+"dur": 0.3,
+"desc": "程式合成：重要通知：更低、更粗的三聲，間隔短。"
+},
+"UIS-0567": {
+"pack": "synth_contacts",
+"file": "key_quest_update_01.wav",
+"dur": 0.3,
+"desc": "程式合成：任務更新：紙帶印出一行，切一下，最後一聲低音。"
+},
+"UIS-0568": {
+"pack": "synth_contacts",
+"file": "key_pickup_01.wav",
+"dur": 0.14,
+"desc": "程式合成：拾取物品：東西落進腰包，布料一下、扣件一下；三個變體。"
+},
+"UIS-0569": {
+"pack": "synth_contacts",
+"file": "key_pickup_02.wav",
+"dur": 0.14,
+"desc": "程式合成：拾取物品：東西落進腰包，布料一下、扣件一下；三個變體。"
+},
+"UIS-0570": {
+"pack": "synth_contacts",
+"file": "key_pickup_03.wav",
+"dur": 0.14,
+"desc": "程式合成：拾取物品：東西落進腰包，布料一下、扣件一下；三個變體。"
+},
+"UIS-0571": {
+"pack": "synth_contacts",
+"file": "key_weapon_switch_01.wav",
+"dur": 0.12,
+"desc": "程式合成：武器欄切換：槍機輕碰一下，金屬比其他介面聲重；三個變體。"
+},
+"UIS-0572": {
+"pack": "synth_contacts",
+"file": "key_weapon_switch_02.wav",
+"dur": 0.12,
+"desc": "程式合成：武器欄切換：槍機輕碰一下，金屬比其他介面聲重；三個變體。"
+},
+"UIS-0573": {
+"pack": "synth_contacts",
+"file": "key_weapon_switch_03.wav",
+"dur": 0.12,
+"desc": "程式合成：武器欄切換：槍機輕碰一下，金屬比其他介面聲重；三個變體。"
+},
+"UIS-0574": {
+"pack": "synth_contacts",
+"file": "key_save_01.wav",
+"dur": 0.27,
+"desc": "程式合成：存檔：老磁碟的讀寫頭走幾格，最後扣一下。"
+},
+"UIS-0575": {
+"pack": "synth_contacts",
+"file": "key_type_char_01.wav",
+"dur": 0.03,
+"desc": "程式合成：系統文字逐字出現：終端機的鍵帽，極輕；四個變體。"
+},
+"UIS-0576": {
+"pack": "synth_contacts",
+"file": "key_type_char_02.wav",
+"dur": 0.03,
+"desc": "程式合成：系統文字逐字出現：終端機的鍵帽，極輕；四個變體。"
+},
+"UIS-0577": {
+"pack": "synth_contacts",
+"file": "key_type_char_03.wav",
+"dur": 0.03,
+"desc": "程式合成：系統文字逐字出現：終端機的鍵帽，極輕；四個變體。"
+},
+"UIS-0578": {
+"pack": "synth_contacts",
+"file": "key_type_char_04.wav",
+"dur": 0.03,
+"desc": "程式合成：系統文字逐字出現：終端機的鍵帽，極輕；四個變體。"
 },
 "VOX-0001": {
 "pack": "kenney_sci-fi-sounds",

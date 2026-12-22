@@ -450,9 +450,10 @@
     "amb_electrical_buzz"
    ],
    "current": [
-    "OTH-0342"
+    "ELC-0778"
    ],
    "candidates": [
+    "ELC-0778",
     "OTH-0342",
     "AMB-0001",
     "AMB-0002",
@@ -501,9 +502,10 @@
     400.0
    ],
    "current": [
-    "AMB-0258"
+    "ELC-0780"
    ],
    "candidates": [
+    "ELC-0780",
     "AMB-0258",
     "AMB-0212",
     "AMB-0220",
@@ -552,9 +554,10 @@
     400.0
    ],
    "current": [
-    "AMB-0266"
+    "ELC-0781"
    ],
    "candidates": [
+    "ELC-0781",
     "AMB-0266",
     "AMB-0265",
     "AMB-0122",
@@ -603,9 +606,10 @@
     400.0
    ],
    "current": [
-    "ELC-0273"
+    "ELC-0782"
    ],
    "candidates": [
+    "ELC-0782",
     "AMB-0099",
     "AMB-0212",
     "ELC-0266",
@@ -654,9 +658,10 @@
     400.0
    ],
    "current": [
-    "AMB-0095"
+    "MEC-0703"
    ],
    "candidates": [
+    "MEC-0703",
     "AMB-0095",
     "AMB-0212",
     "AMB-0222",
@@ -705,9 +710,10 @@
     400.0
    ],
    "current": [
-    "AMB-0095"
+    "ELC-0783"
    ],
    "candidates": [
+    "ELC-0783",
     "AMB-0095",
     "ELC-0303",
     "AMB-0078",
@@ -4921,9 +4927,16 @@
     "electric_zap_arc"
    ],
    "current": [
-    "VOX-0294"
+    "ELC-0791",
+    "ELC-0792",
+    "ELC-0793",
+    "ELC-0794"
    ],
    "candidates": [
+    "ELC-0791",
+    "ELC-0792",
+    "ELC-0793",
+    "ELC-0794",
     "VOX-0294",
     "ELC-0278",
     "ELC-0052",
@@ -5083,9 +5096,14 @@
     "fire_flame_loop"
    ],
    "current": [
-    "RLD-0086"
+    "ELC-0795",
+    "ELC-0796",
+    "ELC-0797"
    ],
    "candidates": [
+    "ELC-0795",
+    "ELC-0796",
+    "ELC-0797",
     "RLD-0086",
     "AMB-0128",
     "AMB-0006",
@@ -5164,9 +5182,16 @@
     "servo_motor"
    ],
    "current": [
-    "AMB-0095"
+    "MEC-0707",
+    "MEC-0708",
+    "MEC-0709",
+    "MEC-0710"
    ],
    "candidates": [
+    "MEC-0707",
+    "MEC-0708",
+    "MEC-0709",
+    "MEC-0710",
     "AMB-0095",
     "MEC-0089",
     "MEC-0090",
@@ -5326,9 +5351,14 @@
     "beeps_terminal"
    ],
    "current": [
-    "ELC-0070"
+    "MEC-0704",
+    "MEC-0705",
+    "MEC-0706"
    ],
    "candidates": [
+    "MEC-0704",
+    "MEC-0705",
+    "MEC-0706",
     "ELC-0070",
     "ELC-0051",
     "UIS-0001",
@@ -5407,11 +5437,14 @@
     "beeps_terminal"
    ],
    "current": [
-    "ELC-0016",
-    "ELC-0015",
-    "ELC-0018"
+    "ELC-0787",
+    "ELC-0788",
+    "ELC-0789"
    ],
    "candidates": [
+    "ELC-0787",
+    "ELC-0788",
+    "ELC-0789",
     "ELC-0016",
     "ELC-0015",
     "ELC-0018",
@@ -5492,9 +5525,10 @@
     "alarm"
    ],
    "current": [
-    "ELC-0383"
+    "ELC-0790"
    ],
    "candidates": [
+    "ELC-0790",
     "ELC-0258",
     "ELC-0235",
     "ELC-0236",
@@ -5570,9 +5604,14 @@
     "beeps_terminal"
    ],
    "current": [
-    "ELC-0072"
+    "ELC-0784",
+    "ELC-0785",
+    "ELC-0786"
    ],
    "candidates": [
+    "ELC-0784",
+    "ELC-0785",
+    "ELC-0786",
     "ELC-0072",
     "ELC-0090",
     "ELC-0155",
@@ -5995,9 +6034,14 @@
     "switch_lever_button"
    ],
    "current": [
-    "MEC-0211"
+    "MEC-0711",
+    "MEC-0712",
+    "MEC-0713"
    ],
    "candidates": [
+    "MEC-0711",
+    "MEC-0712",
+    "MEC-0713",
     "MEC-0211",
     "MEC-0013",
     "MEC-0015",
@@ -6112,9 +6156,10 @@
     "emp_power_down_up"
    ],
    "current": [
-    "ELC-0271"
+    "ELC-0801"
    ],
    "candidates": [
+    "ELC-0801",
     "ELC-0271",
     "ELC-0272",
     "ELC-0290",
@@ -6170,9 +6215,10 @@
     "emp_power_down_up"
    ],
    "current": [
-    "ELC-0272"
+    "ELC-0802"
    ],
    "candidates": [
+    "ELC-0802",
     "ELC-0272",
     "ELC-0271",
     "ELC-0290",
@@ -6228,9 +6274,12 @@
     "emp_power_down_up"
    ],
    "current": [
-    "ELC-0274"
+    "ELC-0803",
+    "ELC-0804"
    ],
    "candidates": [
+    "ELC-0803",
+    "ELC-0804",
     "ELC-0274",
     "ELC-0266",
     "ELC-0083",
@@ -6287,9 +6336,10 @@
     "emp_power_down_up"
    ],
    "current": [
-    "ELC-0713"
+    "ELC-0798"
    ],
    "candidates": [
+    "ELC-0798",
     "ELC-0713",
     "ELC-0041",
     "ELC-0032",
@@ -6348,9 +6398,12 @@
     "beeps_terminal"
    ],
    "current": [
-    "ELC-0714"
+    "ELC-0799",
+    "ELC-0800"
    ],
    "candidates": [
+    "ELC-0799",
+    "ELC-0800",
     "ELC-0714",
     "ELC-0645",
     "ELC-0646",
@@ -6720,9 +6773,10 @@
     "terminal_beeps"
    ],
    "current": [
-    "ELC-0755"
+    "ELC-0805"
    ],
    "candidates": [
+    "ELC-0805",
     "ELC-0755",
     "ELC-0720",
     "ELC-0716",
@@ -6782,9 +6836,10 @@
     "terminal_beeps"
    ],
    "current": [
-    "ELC-0756"
+    "ELC-0806"
    ],
    "candidates": [
+    "ELC-0806",
     "ELC-0756",
     "ELC-0720",
     "ELC-0716",
@@ -6844,9 +6899,10 @@
     "terminal_beeps"
    ],
    "current": [
-    "ELC-0757"
+    "ELC-0807"
    ],
    "candidates": [
+    "ELC-0807",
     "ELC-0757",
     "ELC-0720",
     "ELC-0716",
@@ -6905,9 +6961,12 @@
     "amb_electrical_buzz"
    ],
    "current": [
-    "ELC-0739"
+    "ELC-0808",
+    "ELC-0809"
    ],
    "candidates": [
+    "ELC-0808",
+    "ELC-0809",
     "AMB-0121",
     "ELC-0746",
     "ELC-0715",
@@ -8425,9 +8484,10 @@
     30.0
    ],
    "current": [
-    "ELC-0265"
+    "ELC-0779"
    ],
    "candidates": [
+    "ELC-0779",
     "ELC-0265",
     "AMB-0097",
     "AMB-0098",
@@ -8545,9 +8605,10 @@
     30.0
    ],
    "current": [
-    "AMB-0208"
+    "MEC-0702"
    ],
    "candidates": [
+    "MEC-0702",
     "AMB-0208",
     "AMB-0071",
     "AMB-0072",
@@ -11099,11 +11160,16 @@
     "ui_menu_move"
    ],
    "current": [
-    "UIS-0508",
-    "UIS-0509",
-    "UIS-0510"
+    "UIS-0541",
+    "UIS-0542",
+    "UIS-0543",
+    "UIS-0544"
    ],
    "candidates": [
+    "UIS-0541",
+    "UIS-0542",
+    "UIS-0543",
+    "UIS-0544",
     "UIS-0508",
     "UIS-0509",
     "UIS-0510",
@@ -11156,9 +11222,12 @@
     "ui_confirm"
    ],
    "current": [
-    "UIS-0511"
+    "UIS-0545",
+    "UIS-0546"
    ],
    "candidates": [
+    "UIS-0545",
+    "UIS-0546",
     "UIS-0511",
     "UIS-0015",
     "UIS-0016",
@@ -11209,9 +11278,12 @@
     "ui_cancel"
    ],
    "current": [
-    "UIS-0512"
+    "UIS-0547",
+    "UIS-0548"
    ],
    "candidates": [
+    "UIS-0547",
+    "UIS-0548",
     "UIS-0512",
     "UIS-0001",
     "UIS-0002",
@@ -11262,9 +11334,10 @@
     "ui_error"
    ],
    "current": [
-    "UIS-0513"
+    "UIS-0549"
    ],
    "candidates": [
+    "UIS-0549",
     "UIS-0513",
     "UIS-0023",
     "UIS-0024",
@@ -11315,9 +11388,10 @@
     "ui_confirm"
    ],
    "current": [
-    "UIS-0514"
+    "UIS-0550"
    ],
    "candidates": [
+    "UIS-0550",
     "UIS-0514",
     "UIS-0015",
     "UIS-0016",
@@ -11367,9 +11441,10 @@
     "ui_cancel"
    ],
    "current": [
-    "UIS-0515"
+    "UIS-0551"
    ],
    "candidates": [
+    "UIS-0551",
     "UIS-0515",
     "UIS-0011",
     "UIS-0012",
@@ -11419,11 +11494,14 @@
     "ui_menu_move"
    ],
    "current": [
-    "UIS-0516",
-    "UIS-0517",
-    "UIS-0518"
+    "UIS-0552",
+    "UIS-0553",
+    "UIS-0554"
    ],
    "candidates": [
+    "UIS-0552",
+    "UIS-0553",
+    "UIS-0554",
     "UIS-0516",
     "UIS-0517",
     "UIS-0518",
@@ -11473,9 +11551,10 @@
     "ui_confirm"
    ],
    "current": [
-    "UIS-0519"
+    "UIS-0555"
    ],
    "candidates": [
+    "UIS-0555",
     "UIS-0519",
     "UIS-0015",
     "UIS-0017",
@@ -11525,9 +11604,10 @@
     "ui_cancel"
    ],
    "current": [
-    "UIS-0520"
+    "UIS-0556"
    ],
    "candidates": [
+    "UIS-0556",
     "UIS-0520",
     "UIS-0001",
     "UIS-0002",
@@ -11577,12 +11657,16 @@
     "ui_menu_move"
    ],
    "current": [
-    "UIS-0521",
-    "UIS-0522",
-    "UIS-0523",
-    "UIS-0524"
+    "UIS-0557",
+    "UIS-0558",
+    "UIS-0559",
+    "UIS-0560"
    ],
    "candidates": [
+    "UIS-0557",
+    "UIS-0558",
+    "UIS-0559",
+    "UIS-0560",
     "UIS-0521",
     "UIS-0522",
     "UIS-0523",
@@ -11632,11 +11716,14 @@
     "ui_menu_move"
    ],
    "current": [
-    "UIS-0525",
-    "UIS-0526",
-    "UIS-0527"
+    "UIS-0561",
+    "UIS-0562",
+    "UIS-0563"
    ],
    "candidates": [
+    "UIS-0561",
+    "UIS-0562",
+    "UIS-0563",
     "UIS-0525",
     "UIS-0526",
     "UIS-0527",
@@ -11686,9 +11773,10 @@
     "ui_confirm"
    ],
    "current": [
-    "UIS-0528"
+    "UIS-0564"
    ],
    "candidates": [
+    "UIS-0564",
     "UIS-0528",
     "UIS-0015",
     "UIS-0016",
@@ -11738,9 +11826,10 @@
     "ui_confirm"
    ],
    "current": [
-    "UIS-0529"
+    "UIS-0565"
    ],
    "candidates": [
+    "UIS-0565",
     "UIS-0529",
     "UIS-0015",
     "UIS-0016",
@@ -11790,9 +11879,10 @@
     "ui_confirm"
    ],
    "current": [
-    "UIS-0530"
+    "UIS-0566"
    ],
    "candidates": [
+    "UIS-0566",
     "UIS-0530",
     "UIS-0015",
     "UIS-0016",
@@ -11842,9 +11932,10 @@
     "ui_confirm"
    ],
    "current": [
-    "UIS-0531"
+    "UIS-0567"
    ],
    "candidates": [
+    "UIS-0567",
     "UIS-0531",
     "UIS-0015",
     "UIS-0016",
@@ -11896,10 +11987,14 @@
     "pickup_coin_item"
    ],
    "current": [
-    "UIS-0532",
-    "UIS-0533"
+    "UIS-0568",
+    "UIS-0569",
+    "UIS-0570"
    ],
    "candidates": [
+    "UIS-0568",
+    "UIS-0569",
+    "UIS-0570",
     "UIS-0532",
     "UIS-0533",
     "UIS-0001",
@@ -11951,10 +12046,14 @@
     "ui_menu_move"
    ],
    "current": [
-    "UIS-0534",
-    "UIS-0535"
+    "UIS-0571",
+    "UIS-0572",
+    "UIS-0573"
    ],
    "candidates": [
+    "UIS-0571",
+    "UIS-0572",
+    "UIS-0573",
     "UIS-0534",
     "UIS-0535",
     "UIS-0096",
@@ -12004,9 +12103,10 @@
     "ui_confirm"
    ],
    "current": [
-    "UIS-0536"
+    "UIS-0574"
    ],
    "candidates": [
+    "UIS-0574",
     "UIS-0536",
     "UIS-0015",
     "UIS-0016",
@@ -12056,12 +12156,16 @@
     "ui_menu_move"
    ],
    "current": [
-    "UIS-0537",
-    "UIS-0538",
-    "UIS-0539",
-    "UIS-0540"
+    "UIS-0575",
+    "UIS-0576",
+    "UIS-0577",
+    "UIS-0578"
    ],
    "candidates": [
+    "UIS-0575",
+    "UIS-0576",
+    "UIS-0577",
+    "UIS-0578",
     "UIS-0537",
     "UIS-0538",
     "UIS-0539",
@@ -12530,9 +12634,14 @@
     "gunshot_railgun"
    ],
    "current": [
-    "ELC-0011"
+    "ELC-0810",
+    "ELC-0811",
+    "ELC-0812"
    ],
    "candidates": [
+    "ELC-0810",
+    "ELC-0811",
+    "ELC-0812",
     "ELC-0011",
     "ELC-0246",
     "EXP-0006",
@@ -12614,9 +12723,16 @@
     "gunshot_energy"
    ],
    "current": [
-    "ELC-0082"
+    "ELC-0813",
+    "ELC-0814",
+    "ELC-0815",
+    "ELC-0816"
    ],
    "candidates": [
+    "ELC-0813",
+    "ELC-0814",
+    "ELC-0815",
+    "ELC-0816",
     "ELC-0080",
     "ELC-0081",
     "ELC-0082",
@@ -14302,9 +14418,12 @@
     "emp_power_down_up"
    ],
    "current": [
-    "RLD-0080"
+    "RLD-0087",
+    "RLD-0088"
    ],
    "candidates": [
+    "RLD-0087",
+    "RLD-0088",
     "RLD-0080",
     "ELC-0070",
     "ELC-0071",
@@ -14381,9 +14500,12 @@
     "beeps_terminal"
    ],
    "current": [
-    "RLD-0081"
+    "RLD-0089",
+    "RLD-0090"
    ],
    "candidates": [
+    "RLD-0089",
+    "RLD-0090",
     "RLD-0081",
     "AMB-0001",
     "AMB-0002",
@@ -14460,9 +14582,12 @@
     "emp_power_down_up"
    ],
    "current": [
-    "RLD-0082"
+    "RLD-0091",
+    "RLD-0092"
    ],
    "candidates": [
+    "RLD-0091",
+    "RLD-0092",
     "RLD-0082",
     "ELC-0034",
     "ELC-0037",
@@ -14703,9 +14828,14 @@
     "ui_error"
    ],
    "current": [
-    "MEC-0348"
+    "RLD-0093",
+    "RLD-0094",
+    "RLD-0095"
    ],
    "candidates": [
+    "RLD-0093",
+    "RLD-0094",
+    "RLD-0095",
     "MEC-0348",
     "UIS-0022",
     "UIS-0027",
@@ -14942,9 +15072,12 @@
     "beeps_terminal"
    ],
    "current": [
-    "RLD-0082"
+    "RLD-0096",
+    "RLD-0097"
    ],
    "candidates": [
+    "RLD-0096",
+    "RLD-0097",
     "RLD-0082",
     "ELC-0024",
     "ELC-0155",

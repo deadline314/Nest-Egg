@@ -165,15 +165,25 @@
     2.0
    ],
    "choke_ms": 70,
-   "volume_db": 3.0,
+   "volume_db": 5.5,
    "variants": [
     {
-     "pack": "kenney_digital-audio",
-     "file": "Audio/laser9.ogg",
-     "max_len": 1.3
+     "pack": "synth_devices",
+     "file": "rail_shot_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "rail_shot_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "rail_shot_03.wav",
+     "mode": "whole"
     }
    ],
-   "min_variants": 2
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "shot_laser": {
    "category": "gun",
@@ -183,15 +193,30 @@
     2.0
    ],
    "choke_ms": 70,
-   "volume_db": 2.0,
+   "volume_db": 3.2,
    "variants": [
     {
-     "pack": "kenney_sci-fi-sounds",
-     "file": "Audio/laserLarge_002.ogg",
-     "max_len": 0.6
+     "pack": "synth_devices",
+     "file": "cutter_shot_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "cutter_shot_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "cutter_shot_03.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "cutter_shot_04.wav",
+     "mode": "whole"
     }
    ],
-   "min_variants": 2
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "shot_cannon": {
    "category": "gun",
@@ -431,33 +456,54 @@
   },
   "reload_start_energy": {
    "category": "foley",
-   "volume_db": -2.0,
+   "volume_db": 1.3,
    "variants": [
     {
-     "pack": "clips_sfx",
-     "file": "RLD-0080.wav"
+     "pack": "synth_devices",
+     "file": "cell_out_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "cell_out_02.wav",
+     "mode": "whole"
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "reload_mid_energy": {
    "category": "foley",
-   "volume_db": -2.0,
+   "volume_db": 3.6,
    "variants": [
     {
-     "pack": "clips_sfx",
-     "file": "RLD-0081.wav"
+     "pack": "synth_devices",
+     "file": "cell_in_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "cell_in_02.wav",
+     "mode": "whole"
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "reload_done_energy": {
    "category": "foley",
-   "volume_db": -4.0,
+   "volume_db": 0.2,
    "variants": [
     {
-     "pack": "clips_sfx",
-     "file": "RLD-0082.wav"
+     "pack": "synth_devices",
+     "file": "cell_charge_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "cell_charge_02.wav",
+     "mode": "whole"
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "empty_ballistic": {
    "category": "foley",
@@ -481,13 +527,25 @@
   },
   "empty_energy": {
    "category": "foley",
-   "volume_db": 0.0,
+   "volume_db": 2.7,
    "variants": [
     {
-     "pack": "oga_87-clickety-clips",
-     "file": "click5.wav"
+     "pack": "synth_devices",
+     "file": "dead_trigger_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "dead_trigger_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "dead_trigger_03.wav",
+     "mode": "whole"
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "equip_ballistic": {
    "category": "foley",
@@ -511,13 +569,20 @@
   },
   "equip_energy": {
    "category": "foley",
-   "volume_db": -6.0,
+   "volume_db": -3.9,
    "variants": [
     {
-     "pack": "clips_sfx",
-     "file": "RLD-0082.wav"
+     "pack": "synth_devices",
+     "file": "energy_wake_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "energy_wake_02.wav",
+     "mode": "whole"
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "melee_swing": {
    "category": "foley",
@@ -677,20 +742,17 @@
   },
   "melee_blade_idle": {
    "category": "ambience",
-   "volume_db": 0.0,
+   "volume_db": -8.3,
    "variants": [
     {
-     "pack": "oga_seamless-energy-emission-loop",
-     "file": "movingshield_sound.ogg",
-     "mode": "loop",
-     "start": 0.0,
-     "end": 3.0,
-     "max_len": 3.0,
-     "loop_blend_ms": 200.0,
-     "target_db": -32.0,
-     "lowpass": 600
+     "pack": "synth_devices",
+     "file": "blade_loop_01.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0,
+     "fade_out_ms": 0.0
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "melee_dagger_swing_a": {
    "category": "foley",
@@ -771,20 +833,17 @@
   },
   "melee_dagger_idle": {
    "category": "ambience",
-   "volume_db": 0.0,
+   "volume_db": -9.5,
    "variants": [
     {
-     "pack": "oga_steam-whistle",
-     "file": "steamwhistle_0.wav",
-     "mode": "loop",
-     "start": 0.05,
-     "end": 2.0,
-     "max_len": 3.0,
-     "loop_blend_ms": 200.0,
-     "target_db": -32.0,
-     "highpass": 1500
+     "pack": "synth_devices",
+     "file": "dagger_loop_01.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0,
+     "fade_out_ms": 0.0
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "melee_glaive_swing_a": {
    "category": "foley",
@@ -864,19 +923,17 @@
   },
   "melee_glaive_idle": {
    "category": "ambience",
-   "volume_db": 0.0,
+   "volume_db": -3.8,
    "variants": [
     {
-     "pack": "oga_electricity-game-sound-pack",
-     "file": "recharge.wav",
-     "mode": "loop",
-     "start": 1.0,
-     "end": 4.0,
-     "max_len": 3.0,
-     "loop_blend_ms": 200.0,
-     "target_db": -32.0
+     "pack": "synth_devices",
+     "file": "glaive_loop_01.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0,
+     "fade_out_ms": 0.0
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "melee_maul_swing_a": {
    "category": "foley",
@@ -999,20 +1056,17 @@
   },
   "melee_maul_idle": {
    "category": "ambience",
-   "volume_db": 0.0,
+   "volume_db": -3.6,
    "variants": [
     {
-     "pack": "oga_defect-motor-loop",
-     "file": "fan_interval.wav",
-     "mode": "loop",
-     "start": 0.0,
-     "end": 3.0,
-     "max_len": 3.0,
-     "loop_blend_ms": 200.0,
-     "target_db": -32.0,
-     "lowpass": 800
+     "pack": "synth_devices",
+     "file": "maul_loop_01.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0,
+     "fade_out_ms": 0.0
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "melee_whip_swing_a": {
    "category": "foley",
@@ -1087,20 +1141,17 @@
   },
   "melee_whip_idle": {
    "category": "ambience",
-   "volume_db": 0.0,
+   "volume_db": -4.6,
    "variants": [
     {
-     "pack": "oga_defect-motor-loop",
-     "file": "fan_interval.wav",
-     "mode": "loop",
-     "start": 0.0,
-     "end": 3.0,
-     "max_len": 3.0,
-     "loop_blend_ms": 200.0,
-     "target_db": -32.0,
-     "highpass": 1800
+     "pack": "synth_devices",
+     "file": "whip_loop_01.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0,
+     "fade_out_ms": 0.0
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "finisher": {
    "category": "impact",
@@ -1996,13 +2047,25 @@
   },
   "switch": {
    "category": "foley",
-   "volume_db": 0.0,
+   "volume_db": 1.3,
    "variants": [
     {
-     "pack": "oga_mechanical-sounds",
-     "file": "squeakyclick2.wav"
+     "pack": "synth_devices",
+     "file": "panel_switch_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "panel_switch_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "panel_switch_03.wav",
+     "mode": "whole"
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "gate": {
    "category": "foley",
@@ -2129,58 +2192,75 @@
   },
   "power_down": {
    "category": "foley",
-   "volume_db": 0.0,
+   "volume_db": -1.3,
    "variants": [
     {
-     "pack": "oga_electricity-game-sound-pack",
-     "file": "powerdown.wav",
-     "max_len": 1.3,
-     "target_db": -18.0
+     "pack": "synth_devices",
+     "file": "breaker_off_01.wav",
+     "mode": "whole",
+     "max_len": 1.8
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "power_up": {
    "category": "foley",
-   "volume_db": 0.0,
+   "volume_db": -1.1,
    "variants": [
     {
-     "pack": "oga_electricity-game-sound-pack",
-     "file": "powerup.wav",
-     "max_len": 1.0,
-     "target_db": -18.0
+     "pack": "synth_devices",
+     "file": "breaker_on_01.wav",
+     "mode": "whole",
+     "max_len": 1.8
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "emp": {
    "category": "explosion",
-   "volume_db": -2.0,
+   "volume_db": -4.4,
    "variants": [
     {
-     "pack": "oga_electricity-game-sound-pack",
-     "file": "shieldhit.wav",
-     "max_len": 1.2
+     "pack": "synth_devices",
+     "file": "pulse_wave_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "pulse_wave_02.wav",
+     "mode": "whole"
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "overclock": {
    "category": "foley",
-   "volume_db": 0.0,
+   "volume_db": 1.5,
    "variants": [
     {
-     "pack": "clips_sfx",
-     "file": "ELC-0713.wav"
+     "pack": "synth_devices",
+     "file": "body_overclock_01.wav",
+     "mode": "whole"
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "ability_ready": {
    "category": "ui",
-   "volume_db": -2.0,
+   "volume_db": -0.3,
    "variants": [
     {
-     "pack": "clips_sfx",
-     "file": "ELC-0714.wav"
+     "pack": "synth_devices",
+     "file": "relay_ready_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "relay_ready_02.wav",
+     "mode": "whole"
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "pickup": {
    "category": "ui",
@@ -2252,53 +2332,81 @@
   },
   "telegraph": {
    "category": "ui",
-   "volume_db": -2.0,
+   "volume_db": -2.3,
    "variants": [
     {
-     "pack": "kenney_sci-fi-sounds",
-     "file": "Audio/forceField_000.ogg",
-     "max_len": 0.5
+     "pack": "synth_devices",
+     "file": "servo_charge_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "servo_charge_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "servo_charge_03.wav",
+     "mode": "whole"
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "beep": {
    "category": "ui",
-   "volume_db": -4.0,
-   "variants": [
-    {
-     "pack": "kenney_digital-audio",
-     "file": "Audio/pepSound2.ogg"
-    },
-    {
-     "pack": "kenney_digital-audio",
-     "file": "Audio/pepSound1.ogg"
-    },
-    {
-     "pack": "kenney_digital-audio",
-     "file": "Audio/pepSound4.ogg"
-    }
-   ]
-  },
-  "alarm": {
-   "category": "foley",
-   "volume_db": -2.0,
-   "variants": [
-    {
-     "pack": "oga_50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav",
-     "file": "50-Free-SciFi-SFX-blacklodgegames.com/blg_warning_alarm_02.wav"
-    }
-   ]
-  },
-  "laser_flash": {
-   "category": "foley",
    "volume_db": 0.0,
    "variants": [
     {
-     "pack": "kenney_sci-fi-sounds",
-     "file": "Audio/forceField_002.ogg",
-     "max_len": 0.5
+     "pack": "synth_devices",
+     "file": "sensor_beep_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "sensor_beep_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "sensor_beep_03.wav",
+     "mode": "whole"
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
+  },
+  "alarm": {
+   "category": "foley",
+   "volume_db": 1.1,
+   "variants": [
+    {
+     "pack": "synth_devices",
+     "file": "two_tone_alarm_01.wav",
+     "mode": "whole"
+    }
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
+  },
+  "laser_flash": {
+   "category": "foley",
+   "volume_db": 0.8,
+   "variants": [
+    {
+     "pack": "synth_devices",
+     "file": "lock_charge_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "lock_charge_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "lock_charge_03.wav",
+     "mode": "whole"
+    }
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "flame": {
    "category": "ambience",
@@ -2312,27 +2420,53 @@
    ]
   },
   "ignite": {
-   "category": "ambience",
-   "volume_db": 0.0,
+   "category": "foley",
+   "volume_db": -1.6,
    "variants": [
     {
-     "pack": "clips_sfx",
-     "file": "RLD-0086.wav",
-     "max_len": 30.0
+     "pack": "synth_devices",
+     "file": "gas_ignite_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "gas_ignite_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "gas_ignite_03.wav",
+     "mode": "whole"
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "spin": {
    "category": "foley",
-   "volume_db": 0.0,
+   "volume_db": 3.5,
    "variants": [
     {
-     "pack": "oga_defect-motor-loop",
-     "file": "fan_interval.wav",
-     "max_len": 0.4,
-     "target_db": -24.0
+     "pack": "synth_devices",
+     "file": "barrel_pass_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "barrel_pass_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "barrel_pass_03.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "barrel_pass_04.wav",
+     "mode": "whole"
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "vent": {
    "category": "foley",
@@ -2381,14 +2515,30 @@
   },
   "zap": {
    "category": "impact",
-   "volume_db": -2.0,
+   "volume_db": -4.7,
    "variants": [
     {
-     "pack": "oga_electricity-game-sound-pack",
-     "file": "death_1.wav",
-     "max_len": 0.5
+     "pack": "synth_devices",
+     "file": "shock_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "shock_02.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "shock_03.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "shock_04.wav",
+     "mode": "whole"
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "rattle": {
    "category": "foley",
@@ -2475,47 +2625,66 @@
   },
   "phone_voice": {
    "category": "foley",
-   "volume_db": 0.0,
+   "volume_db": 1.3,
    "variants": [
     {
-     "pack": "fs_cc0-phone-dial",
-     "file": "455412_7193358-hq.mp3"
+     "pack": "synth_devices",
+     "file": "handset_murmur_01.wav",
+     "mode": "whole"
+    },
+    {
+     "pack": "synth_devices",
+     "file": "handset_murmur_02.wav",
+     "mode": "whole"
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "ui_move": {
    "category": "ui",
-   "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "volume_db": -1.3,
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_focus_01.wav",
-     "mode": "whole",
+     "pack": "synth_contacts",
+     "file": "key_focus_01.wav",
+     "mode": "raw",
      "fade_in_ms": 0.0
     },
     {
-     "pack": "synth_ui",
-     "file": "ui_focus_02.wav",
-     "mode": "whole",
+     "pack": "synth_contacts",
+     "file": "key_focus_02.wav",
+     "mode": "raw",
      "fade_in_ms": 0.0
     },
     {
-     "pack": "synth_ui",
-     "file": "ui_focus_03.wav",
-     "mode": "whole",
+     "pack": "synth_contacts",
+     "file": "key_focus_03.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0
+    },
+    {
+     "pack": "synth_contacts",
+     "file": "key_focus_04.wav",
+     "mode": "raw",
      "fade_in_ms": 0.0
     }
    ]
   },
   "ui_confirm": {
    "category": "ui",
-   "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "volume_db": -0.5,
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_confirm_01.wav",
+     "pack": "synth_contacts",
+     "file": "key_confirm_01.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    },
+    {
+     "pack": "synth_contacts",
+     "file": "key_confirm_02.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     }
@@ -2523,12 +2692,18 @@
   },
   "ui_cancel": {
    "category": "ui",
-   "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "volume_db": 0.4,
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_back_01.wav",
+     "pack": "synth_contacts",
+     "file": "key_back_01.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    },
+    {
+     "pack": "synth_contacts",
+     "file": "key_back_02.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     }
@@ -2536,12 +2711,12 @@
   },
   "ui_error": {
    "category": "ui",
-   "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "volume_db": -2.0,
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_deny_01.wav",
+     "pack": "synth_contacts",
+     "file": "key_deny_01.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     }
@@ -2653,46 +2828,53 @@
   },
   "lamp_buzz": {
    "category": "ambience",
-   "volume_db": 0.0,
+   "volume_db": -4.0,
    "variants": [
     {
-     "pack": "oga_unleeched-sound-effects-pack",
-     "file": "flourescent-lights.wav",
-     "mode": "loop",
-     "start": 3.5,
-     "end": 6.5,
-     "max_len": 3.0,
-     "loop_blend_ms": 200.0,
-     "target_db": -30.0
+     "pack": "synth_devices",
+     "file": "lamp_loop_01.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0,
+     "fade_out_ms": 0.0
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "phone_dial": {
    "category": "foley",
    "variants": [
     {
-     "pack": "clips_sfx",
-     "file": "ELC-0755.wav"
+     "pack": "synth_devices",
+     "file": "pay_phone_key_01.wav",
+     "mode": "whole"
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py",
+   "volume_db": 2.4
   },
   "phone_dial2": {
    "category": "foley",
    "variants": [
     {
-     "pack": "clips_sfx",
-     "file": "ELC-0756.wav"
+     "pack": "synth_devices",
+     "file": "pay_phone_key_02.wav",
+     "mode": "whole"
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py",
+   "volume_db": 2.2
   },
   "phone_dial3": {
    "category": "foley",
    "variants": [
     {
-     "pack": "clips_sfx",
-     "file": "ELC-0757.wav"
+     "pack": "synth_devices",
+     "file": "pay_phone_key_03.wav",
+     "mode": "whole"
     }
-   ]
+   ],
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py",
+   "volume_db": 2.1
   },
   "step_wood": {
    "category": "foley",
@@ -3357,11 +3539,11 @@
   "ui_panel_open": {
    "category": "ui",
    "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_panel_open_01.wav",
+     "pack": "synth_contacts",
+     "file": "key_panel_open_01.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     }
@@ -3369,12 +3551,12 @@
   },
   "ui_panel_close": {
    "category": "ui",
-   "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "volume_db": 1.1,
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_panel_close_01.wav",
+     "pack": "synth_contacts",
+     "file": "key_panel_close_01.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     }
@@ -3382,24 +3564,24 @@
   },
   "ui_tab": {
    "category": "ui",
-   "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "volume_db": 1.4,
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_tab_01.wav",
+     "pack": "synth_contacts",
+     "file": "key_tab_01.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     },
     {
-     "pack": "synth_ui",
-     "file": "ui_tab_02.wav",
+     "pack": "synth_contacts",
+     "file": "key_tab_02.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     },
     {
-     "pack": "synth_ui",
-     "file": "ui_tab_03.wav",
+     "pack": "synth_contacts",
+     "file": "key_tab_03.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     }
@@ -3407,12 +3589,12 @@
   },
   "ui_toggle_on": {
    "category": "ui",
-   "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "volume_db": 2.2,
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_toggle_on_01.wav",
+     "pack": "synth_contacts",
+     "file": "key_toggle_on_01.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     }
@@ -3420,12 +3602,12 @@
   },
   "ui_toggle_off": {
    "category": "ui",
-   "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "volume_db": 2.9,
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_toggle_off_01.wav",
+     "pack": "synth_contacts",
+     "file": "key_toggle_off_01.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     }
@@ -3433,30 +3615,30 @@
   },
   "ui_slider": {
    "category": "ui",
-   "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "volume_db": 2.9,
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_slider_01.wav",
+     "pack": "synth_contacts",
+     "file": "key_slider_01.wav",
      "mode": "raw",
      "fade_in_ms": 0.0
     },
     {
-     "pack": "synth_ui",
-     "file": "ui_slider_02.wav",
+     "pack": "synth_contacts",
+     "file": "key_slider_02.wav",
      "mode": "raw",
      "fade_in_ms": 0.0
     },
     {
-     "pack": "synth_ui",
-     "file": "ui_slider_03.wav",
+     "pack": "synth_contacts",
+     "file": "key_slider_03.wav",
      "mode": "raw",
      "fade_in_ms": 0.0
     },
     {
-     "pack": "synth_ui",
-     "file": "ui_slider_04.wav",
+     "pack": "synth_contacts",
+     "file": "key_slider_04.wav",
      "mode": "raw",
      "fade_in_ms": 0.0
     }
@@ -3464,24 +3646,24 @@
   },
   "ui_value": {
    "category": "ui",
-   "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "volume_db": 1.1,
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_value_tick_01.wav",
+     "pack": "synth_contacts",
+     "file": "key_value_tick_01.wav",
      "mode": "raw",
      "fade_in_ms": 0.0
     },
     {
-     "pack": "synth_ui",
-     "file": "ui_value_tick_02.wav",
+     "pack": "synth_contacts",
+     "file": "key_value_tick_02.wav",
      "mode": "raw",
      "fade_in_ms": 0.0
     },
     {
-     "pack": "synth_ui",
-     "file": "ui_value_tick_03.wav",
+     "pack": "synth_contacts",
+     "file": "key_value_tick_03.wav",
      "mode": "raw",
      "fade_in_ms": 0.0
     }
@@ -3489,12 +3671,12 @@
   },
   "ui_notify_low": {
    "category": "ui",
-   "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "volume_db": 2.3,
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_notify_low_01.wav",
+     "pack": "synth_contacts",
+     "file": "key_notify_low_01.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     }
@@ -3502,12 +3684,12 @@
   },
   "ui_notify": {
    "category": "ui",
-   "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "volume_db": 1.2,
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_notify_01.wav",
+     "pack": "synth_contacts",
+     "file": "key_notify_01.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     }
@@ -3515,12 +3697,12 @@
   },
   "ui_notify_high": {
    "category": "ui",
-   "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "volume_db": 2.1,
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_notify_high_01.wav",
+     "pack": "synth_contacts",
+     "file": "key_notify_high_01.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     }
@@ -3528,12 +3710,12 @@
   },
   "ui_quest": {
    "category": "ui",
-   "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "volume_db": 1.7,
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_quest_update_01.wav",
+     "pack": "synth_contacts",
+     "file": "key_quest_update_01.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     }
@@ -3541,18 +3723,24 @@
   },
   "ui_pickup": {
    "category": "ui",
-   "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "volume_db": 3.7,
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_pickup_01.wav",
+     "pack": "synth_contacts",
+     "file": "key_pickup_01.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     },
     {
-     "pack": "synth_ui",
-     "file": "ui_pickup_02.wav",
+     "pack": "synth_contacts",
+     "file": "key_pickup_02.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    },
+    {
+     "pack": "synth_contacts",
+     "file": "key_pickup_03.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     }
@@ -3560,18 +3748,24 @@
   },
   "ui_weapon_switch": {
    "category": "ui",
-   "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "volume_db": -0.3,
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_weapon_switch_01.wav",
+     "pack": "synth_contacts",
+     "file": "key_weapon_switch_01.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     },
     {
-     "pack": "synth_ui",
-     "file": "ui_weapon_switch_02.wav",
+     "pack": "synth_contacts",
+     "file": "key_weapon_switch_02.wav",
+     "mode": "whole",
+     "fade_in_ms": 0.0
+    },
+    {
+     "pack": "synth_contacts",
+     "file": "key_weapon_switch_03.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     }
@@ -3579,12 +3773,12 @@
   },
   "ui_save": {
    "category": "ui",
-   "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "volume_db": 1.7,
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_save_01.wav",
+     "pack": "synth_contacts",
+     "file": "key_save_01.wav",
      "mode": "whole",
      "fade_in_ms": 0.0
     }
@@ -3592,30 +3786,30 @@
   },
   "ui_type": {
    "category": "ui",
-   "volume_db": 0.0,
-   "note": "BG-110：程式合成的介面音效；見 tools/audio/synth_ui.py",
+   "volume_db": 2.0,
+   "note": "NE-576：程式合成；見 tools/audio/synth_contacts.py",
    "variants": [
     {
-     "pack": "synth_ui",
-     "file": "ui_type_char_01.wav",
+     "pack": "synth_contacts",
+     "file": "key_type_char_01.wav",
      "mode": "raw",
      "fade_in_ms": 0.0
     },
     {
-     "pack": "synth_ui",
-     "file": "ui_type_char_02.wav",
+     "pack": "synth_contacts",
+     "file": "key_type_char_02.wav",
      "mode": "raw",
      "fade_in_ms": 0.0
     },
     {
-     "pack": "synth_ui",
-     "file": "ui_type_char_03.wav",
+     "pack": "synth_contacts",
+     "file": "key_type_char_03.wav",
      "mode": "raw",
      "fade_in_ms": 0.0
     },
     {
-     "pack": "synth_ui",
-     "file": "ui_type_char_04.wav",
+     "pack": "synth_contacts",
+     "file": "key_type_char_04.wav",
      "mode": "raw",
      "fade_in_ms": 0.0
     }
@@ -3872,18 +4066,15 @@
   },
   "prop_loop_neon": {
    "category": "ambience",
-   "volume_db": 0.0,
-   "note": "BG-131 會動的場景部件的定點迴圈（data/audio/prop_loops.json）：霓虹與燈管的電流聲",
+   "volume_db": -4.6,
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py",
    "variants": [
     {
-     "pack": "oga_electric-buzz",
-     "file": "buzz_0.ogg",
-     "mode": "loop",
-     "start": 0.15,
-     "end": 1.05,
-     "max_len": 0.9,
-     "loop_blend_ms": 150.0,
-     "target_db": -34.0
+     "pack": "synth_devices",
+     "file": "neon_loop_01.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0,
+     "fade_out_ms": 0.0
     }
    ]
   },
@@ -3923,17 +4114,15 @@
   },
   "prop_loop_drone": {
    "category": "ambience",
-   "volume_db": 0.0,
-   "note": "BG-135 飛行無人機的懸停聲（data/audio/prop_loops.json 的 enemies）：通風迴圈去低頻、加速成小旋翼聲",
+   "volume_db": -4.5,
+   "note": "NE-576：程式合成；見 tools/audio/synth_devices.py",
    "variants": [
     {
-     "pack": "oga_airvent-loop",
-     "file": "airvent-large-loop.wav",
-     "max_len": 7.4,
-     "highpass": 900,
-     "rate": 1.5,
-     "target_db": -30.0,
-     "loop_curve": "power"
+     "pack": "synth_devices",
+     "file": "rotor_loop_01.wav",
+     "mode": "raw",
+     "fade_in_ms": 0.0,
+     "fade_out_ms": 0.0
     }
    ]
   },

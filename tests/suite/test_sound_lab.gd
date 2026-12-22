@@ -298,6 +298,9 @@ func _test_lab() -> void:
 ".join(_list_texts(tab._current_list))
 	check(plain_slot != "" and plain_text.contains(plain_id) and plain_text.contains(str(lab.catalog.asset(plain_id)["file"]).get_file()), "the current list shows the id and the file name in full")
 	tab.select_slot("P-WPN-001")
+	lab.catalog.assets["GUN-9992"] = {"pack": "synth_devices", "file": "test_audio.wav", "dur": 0.5, "desc": "程式合成：軌道砲：電容放電，彈體擦過導軌。"}
+	check(lab.asset_title("GUN-9992") == "軌道砲（合成）", "a synthesised sound shows its short name (%s)" % lab.asset_title("GUN-9992"))
+	lab.catalog.assets.erase("GUN-9992")
 	lab.catalog.assets["GUN-9991"] = {"pack": "clips_sfx", "file": "GUN-9991.wav", "dur": 0.5, "parent": "GUN-0031", "start": 1.0, "end": 1.5}
 	check(lab.asset_line("GUN-9991").contains("擷取自 GUN-0031") and lab.asset_detail("GUN-9991").contains("1.00–1.50") and lab.asset_detail("GUN-9991").contains("A_42P.wav"), "a clip is described by its source asset and range")
 	check(lab.asset_detail("GUN-0000").contains("找不到") and lab.asset_detail("GUN-0031").contains("A_42P.wav"), "unknown ids are said to be missing and normal assets show their file")

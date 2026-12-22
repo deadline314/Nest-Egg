@@ -42,11 +42,6 @@
   "page": "assets_src/audio/clips.json",
   "files_used": [
    "AMB-0314.wav",
-   "ELC-0713.wav",
-   "ELC-0714.wav",
-   "ELC-0755.wav",
-   "ELC-0756.wav",
-   "ELC-0757.wav",
    "GUN-0383.wav",
    "GUN-0384.wav",
    "GUN-0386.wav",
@@ -72,7 +67,6 @@
    "RLD-0083.wav",
    "RLD-0084.wav",
    "RLD-0085.wav",
-   "RLD-0086.wav",
    "VOX-0758.wav",
    "VOX-0759.wav",
    "VOX-0760.wav",
@@ -82,10 +76,8 @@
    "VOX-0764.wav"
   ],
   "outputs": [
-   "res://audio/sfx/ability_ready_01.ogg",
    "res://audio/sfx/death_player_01.ogg",
    "res://audio/sfx/equip_ballistic_01.ogg",
-   "res://audio/sfx/equip_energy_01.ogg",
    "res://audio/sfx/flame_01.ogg",
    "res://audio/sfx/hurt_01.ogg",
    "res://audio/sfx/hurt_02.ogg",
@@ -93,22 +85,14 @@
    "res://audio/sfx/hurt_heavy_01.ogg",
    "res://audio/sfx/hurt_heavy_02.ogg",
    "res://audio/sfx/hurt_heavy_03.ogg",
-   "res://audio/sfx/ignite_01.ogg",
-   "res://audio/sfx/overclock_01.ogg",
-   "res://audio/sfx/phone_dial2_01.ogg",
-   "res://audio/sfx/phone_dial3_01.ogg",
-   "res://audio/sfx/phone_dial_01.ogg",
-   "res://audio/sfx/reload_done_energy_01.ogg",
    "res://audio/sfx/reload_done_pistol_01.ogg",
    "res://audio/sfx/reload_done_rifle_01.ogg",
    "res://audio/sfx/reload_done_shotgun_01.ogg",
    "res://audio/sfx/reload_done_smg_01.ogg",
-   "res://audio/sfx/reload_mid_energy_01.ogg",
    "res://audio/sfx/reload_mid_pistol_01.ogg",
    "res://audio/sfx/reload_mid_rifle_01.ogg",
    "res://audio/sfx/reload_mid_shotgun_01.ogg",
    "res://audio/sfx/reload_mid_smg_01.ogg",
-   "res://audio/sfx/reload_start_energy_01.ogg",
    "res://audio/sfx/reload_start_pistol_01.ogg",
    "res://audio/sfx/reload_start_rifle_01.ogg",
    "res://audio/sfx/reload_start_shotgun_01.ogg",
@@ -140,41 +124,6 @@
     "source_file": "Audio/thrusterFire_000.ogg",
     "start": 0.0,
     "end": 2.4837
-   },
-   {
-    "file": "ELC-0713.wav",
-    "pack": "fs_cc0-overload",
-    "source_file": "676451_5672786-hq.mp3",
-    "start": 0.7285,
-    "end": 1.5082
-   },
-   {
-    "file": "ELC-0714.wav",
-    "pack": "fs_cc0-ability-ready",
-    "source_file": "575541_5452388-hq.mp3",
-    "start": 0.0,
-    "end": 0.7766
-   },
-   {
-    "file": "ELC-0755.wav",
-    "pack": "fs_cc0-phone-dial",
-    "source_file": "646540_7813-hq.mp3",
-    "start": 0.0,
-    "end": 0.1814
-   },
-   {
-    "file": "ELC-0756.wav",
-    "pack": "fs_cc0-phone-dial",
-    "source_file": "646540_7813-hq.mp3",
-    "start": 0.3737,
-    "end": 0.5694
-   },
-   {
-    "file": "ELC-0757.wav",
-    "pack": "fs_cc0-phone-dial",
-    "source_file": "646540_7813-hq.mp3",
-    "start": 0.69,
-    "end": 0.88
    },
    {
     "file": "GUN-0383.wav",
@@ -352,13 +301,6 @@
     "end": 2.285
    },
    {
-    "file": "RLD-0086.wav",
-    "pack": "fs_cc0-gun-handling",
-    "source_file": "171211_1769769-hq.mp3",
-    "start": 1.2755,
-    "end": 1.57
-   },
-   {
     "file": "VOX-0758.wav",
     "pack": "oga_female-hurt-grunts-groans",
     "source_file": "female_hurt_grunts_groans_1.ogg",
@@ -494,18 +436,6 @@
   ],
   "outputs": [
    "res://audio/sfx/ch2_sink_rinse_01.ogg"
-  ]
- },
- "fs_cc0-phone-dial": {
-  "title": "Freesound CC0：撥號音、忙線音與電話雜音",
-  "author": "Freesound 使用者（逐檔作者見 hints.json）",
-  "license": "CC0-1.0",
-  "page": "https://freesound.org/search/?q=phone+dial&f=license%3A%22Creative+Commons+0%22",
-  "files_used": [
-   "455412_7193358-hq.mp3"
-  ],
-  "outputs": [
-   "res://audio/sfx/phone_voice_01.ogg"
   ]
  },
  "fs_cc0-phone-handset": {
@@ -691,25 +621,6 @@
    "res://audio/music/safe_pawnshop.ogg"
   ]
  },
- "kenney_digital-audio": {
-  "title": "Kenney Digital Audio",
-  "author": "Kenney (kenney.nl)",
-  "license": "CC0-1.0",
-  "page": "https://kenney.nl/assets/digital-audio",
-  "files_used": [
-   "Audio/laser9.ogg",
-   "Audio/pepSound1.ogg",
-   "Audio/pepSound2.ogg",
-   "Audio/pepSound4.ogg"
-  ],
-  "outputs": [
-   "res://audio/sfx/beep_01.ogg",
-   "res://audio/sfx/beep_02.ogg",
-   "res://audio/sfx/beep_03.ogg",
-   "res://audio/sfx/shot_railgun_01.ogg",
-   "res://audio/sfx/shot_railgun_02.ogg"
-  ]
- },
  "kenney_impact-sounds": {
   "title": "Kenney Impact Sounds",
   "author": "Kenney (kenney.nl)",
@@ -754,18 +665,11 @@
   "license": "CC0-1.0",
   "page": "https://kenney.nl/assets/sci-fi-sounds",
   "files_used": [
-   "Audio/forceField_000.ogg",
-   "Audio/forceField_002.ogg",
-   "Audio/laserLarge_000.ogg",
-   "Audio/laserLarge_002.ogg"
+   "Audio/laserLarge_000.ogg"
   ],
   "outputs": [
-   "res://audio/sfx/laser_flash_01.ogg",
    "res://audio/sfx/shot_cannon_01.ogg",
-   "res://audio/sfx/shot_cannon_02.ogg",
-   "res://audio/sfx/shot_laser_01.ogg",
-   "res://audio/sfx/shot_laser_02.ogg",
-   "res://audio/sfx/telegraph_01.ogg"
+   "res://audio/sfx/shot_cannon_02.ogg"
   ]
  },
  "kistol_catmint": {
@@ -986,18 +890,6 @@
    "res://audio/sfx/player_hit_05.ogg"
   ]
  },
- "oga_50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav": {
-  "title": "50 Free SciFi SoundFX - 192kHz, 64-bit 24,576kbps WAV",
-  "author": "blacklodgegames",
-  "license": "CC0-1.0",
-  "page": "https://opengameart.org/content/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav",
-  "files_used": [
-   "50-Free-SciFi-SFX-blacklodgegames.com/blg_warning_alarm_02.wav"
-  ],
-  "outputs": [
-   "res://audio/sfx/alarm_01.ogg"
-  ]
- },
  "oga_75-cc0-breaking-falling-hit-sfx": {
   "title": "75 CC0 breaking / falling / hit sfx",
   "author": "?",
@@ -1062,13 +954,11 @@
   "license": "CC0-1.0",
   "page": "https://opengameart.org/content/87-clickety-clips",
   "files_used": [
-   "click5.wav",
    "click57.wav",
    "click8.wav"
   ],
   "outputs": [
    "res://audio/sfx/empty_ballistic_01.ogg",
-   "res://audio/sfx/empty_energy_01.ogg",
    "res://audio/sfx/equip_heavy_01.ogg"
   ]
  },
@@ -1096,6 +986,19 @@
   "outputs": [
    "res://audio/sfx/melee_dagger_swing_a_01.ogg",
    "res://audio/sfx/melee_dagger_swing_b_01.ogg"
+  ]
+ },
+ "oga_airvent-loop": {
+  "title": "Airvent Loop",
+  "author": "Longor",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/airvent-loop",
+  "files_used": [
+   "airvent-large-loop.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/prop_loop_steam_01.ogg",
+   "res://audio/sfx/prop_loop_vent_01.ogg"
   ]
  },
  "oga_amb-rain-loop-1": {
@@ -1132,20 +1035,6 @@
   ],
   "outputs": [
    "res://audio/sfx/chomp_01.ogg"
-  ]
- },
- "oga_defect-motor-loop": {
-  "title": "(defect) motor loop",
-  "author": "?",
-  "license": "CC0-1.0",
-  "page": "https://opengameart.org/content/defect-motor-loop",
-  "files_used": [
-   "fan_interval.wav"
-  ],
-  "outputs": [
-   "res://audio/sfx/melee_maul_idle_01.ogg",
-   "res://audio/sfx/melee_whip_idle_01.ogg",
-   "res://audio/sfx/spin_01.ogg"
   ]
  },
  "oga_different-steps-on-wood-stone-leaves-gravel-and-mud": {
@@ -1213,24 +1102,16 @@
   "page": "https://opengameart.org/content/electricity-game-sound-pack",
   "files_used": [
    "charge.wav",
-   "death_1.wav",
    "hit.wav",
-   "powerdown.wav",
    "powerup.wav",
-   "recharge.wav",
    "shieldhit.wav"
   ],
   "outputs": [
-   "res://audio/sfx/emp_01.ogg",
    "res://audio/sfx/melee_glaive_hit_01.ogg",
    "res://audio/sfx/melee_glaive_hit_heavy_01.ogg",
-   "res://audio/sfx/melee_glaive_idle_01.ogg",
    "res://audio/sfx/melee_glaive_swing_a_01.ogg",
    "res://audio/sfx/melee_glaive_swing_b_01.ogg",
-   "res://audio/sfx/melee_glaive_swing_heavy_01.ogg",
-   "res://audio/sfx/power_down_01.ogg",
-   "res://audio/sfx/power_up_01.ogg",
-   "res://audio/sfx/zap_01.ogg"
+   "res://audio/sfx/melee_glaive_swing_heavy_01.ogg"
   ]
  },
  "oga_elevatordoor": {
@@ -1346,8 +1227,7 @@
    "lightclunk1.wav",
    "lightclunk2.wav",
    "mechanical1.wav",
-   "mechanical2.wav",
-   "squeakyclick2.wav"
+   "mechanical2.wav"
   ],
   "outputs": [
    "res://audio/sfx/reload_done_heavy_01.ogg",
@@ -1355,8 +1235,7 @@
    "res://audio/sfx/reload_mid_heavy_01.ogg",
    "res://audio/sfx/reload_mid_heavy_02.ogg",
    "res://audio/sfx/reload_start_heavy_01.ogg",
-   "res://audio/sfx/reload_start_heavy_02.ogg",
-   "res://audio/sfx/switch_01.ogg"
+   "res://audio/sfx/reload_start_heavy_02.ogg"
   ]
  },
  "oga_metal-impact-sounds": {
@@ -1400,6 +1279,18 @@
    "res://audio/sfx/melee_swing_heavy_01.ogg"
   ]
  },
+ "oga_motor-sound-effect": {
+  "title": "Motor Sound Effect",
+  "author": "EZduzziteh",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/motor-sound-effect",
+  "files_used": [
+   "motor_looping_0.mp3"
+  ],
+  "outputs": [
+   "res://audio/sfx/prop_loop_ac_01.ogg"
+  ]
+ },
  "oga_old-elevator-door": {
   "title": "old elevator door",
   "author": "?",
@@ -1433,7 +1324,19 @@
    "radio_noise_loop.wav"
   ],
   "outputs": [
-   "res://audio/sfx/audio/sfx/ch2_radio_static_01.ogg"
+   "res://audio/sfx/ch2_radio_static_01.ogg"
+  ]
+ },
+ "oga_rain-gutter-loop": {
+  "title": "Rain in the Gutter Loop",
+  "author": "?",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/rain-gutter-loop",
+  "files_used": [
+   "rain-gutter-loop_0.mp3"
+  ],
+  "outputs": [
+   "res://audio/sfx/prop_loop_gutter_01.ogg"
   ]
  },
  "oga_rain-loopable": {
@@ -1460,16 +1363,18 @@
    "res://audio/sfx/amb_city_night_01.ogg"
   ]
  },
- "oga_seamless-energy-emission-loop": {
-  "title": "Seamless Energy Emission Loop",
-  "author": "zeroisnotnull",
+ "oga_scorchers-foley-sounds": {
+  "title": "Scorchers Foley Sounds",
+  "author": "?",
   "license": "CC0-1.0",
-  "page": "https://opengameart.org/content/seamless-energy-emission-loop",
+  "page": "https://opengameart.org/content/scorchers-foley-sounds",
   "files_used": [
-   "movingshield_sound.ogg"
+   "paper_rustling.wav"
   ],
   "outputs": [
-   "res://audio/sfx/melee_blade_idle_01.ogg"
+   "res://audio/sfx/foley_paper_01.ogg",
+   "res://audio/sfx/foley_paper_02.ogg",
+   "res://audio/sfx/foley_paper_03.ogg"
   ]
  },
  "oga_sound-effects-pack": {
@@ -1533,18 +1438,6 @@
    "res://audio/sfx/vent_01.ogg",
    "res://audio/sfx/vent_02.ogg",
    "res://audio/sfx/vent_03.ogg"
-  ]
- },
- "oga_steam-whistle": {
-  "title": "Steam whistle",
-  "author": "bart",
-  "license": "CC0-1.0",
-  "page": "https://opengameart.org/content/steam-whistle",
-  "files_used": [
-   "steamwhistle_0.wav"
-  ],
-  "outputs": [
-   "res://audio/sfx/melee_dagger_idle_01.ogg"
   ]
  },
  "oga_swish-bamboo-stick-weapon-swhoshes": {
@@ -1629,11 +1522,9 @@
   "license": "CC0-1.0",
   "page": "https://opengameart.org/content/unleeched-sound-effects-pack",
   "files_used": [
-   "flourescent-lights.wav",
    "leech-bite.wav"
   ],
   "outputs": [
-   "res://audio/sfx/lamp_buzz_01.ogg",
    "res://audio/sfx/melee_hit_01.ogg"
   ]
  },
@@ -1695,6 +1586,246 @@
   ],
   "outputs": [
    "res://audio/music/menu_dark.ogg"
+  ]
+ },
+ "synth_contacts": {
+  "title": "程式合成的實體觸點介面音效（終端機鍵帽、撥桿、紙帶）",
+  "author": "Nest Egg（tools/audio/synth_contacts.py 產生）",
+  "license": "CC0-1.0",
+  "page": "tools/audio/synth_contacts.py",
+  "files_used": [
+   "key_back_01.wav",
+   "key_back_02.wav",
+   "key_confirm_01.wav",
+   "key_confirm_02.wav",
+   "key_deny_01.wav",
+   "key_focus_01.wav",
+   "key_focus_02.wav",
+   "key_focus_03.wav",
+   "key_focus_04.wav",
+   "key_notify_01.wav",
+   "key_notify_high_01.wav",
+   "key_notify_low_01.wav",
+   "key_panel_close_01.wav",
+   "key_panel_open_01.wav",
+   "key_pickup_01.wav",
+   "key_pickup_02.wav",
+   "key_pickup_03.wav",
+   "key_quest_update_01.wav",
+   "key_save_01.wav",
+   "key_slider_01.wav",
+   "key_slider_02.wav",
+   "key_slider_03.wav",
+   "key_slider_04.wav",
+   "key_tab_01.wav",
+   "key_tab_02.wav",
+   "key_tab_03.wav",
+   "key_toggle_off_01.wav",
+   "key_toggle_on_01.wav",
+   "key_type_char_01.wav",
+   "key_type_char_02.wav",
+   "key_type_char_03.wav",
+   "key_type_char_04.wav",
+   "key_value_tick_01.wav",
+   "key_value_tick_02.wav",
+   "key_value_tick_03.wav",
+   "key_weapon_switch_01.wav",
+   "key_weapon_switch_02.wav",
+   "key_weapon_switch_03.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/ui_cancel_01.ogg",
+   "res://audio/sfx/ui_cancel_02.ogg",
+   "res://audio/sfx/ui_confirm_01.ogg",
+   "res://audio/sfx/ui_confirm_02.ogg",
+   "res://audio/sfx/ui_error_01.ogg",
+   "res://audio/sfx/ui_move_01.ogg",
+   "res://audio/sfx/ui_move_02.ogg",
+   "res://audio/sfx/ui_move_03.ogg",
+   "res://audio/sfx/ui_move_04.ogg",
+   "res://audio/sfx/ui_notify_01.ogg",
+   "res://audio/sfx/ui_notify_high_01.ogg",
+   "res://audio/sfx/ui_notify_low_01.ogg",
+   "res://audio/sfx/ui_panel_close_01.ogg",
+   "res://audio/sfx/ui_panel_open_01.ogg",
+   "res://audio/sfx/ui_pickup_01.ogg",
+   "res://audio/sfx/ui_pickup_02.ogg",
+   "res://audio/sfx/ui_pickup_03.ogg",
+   "res://audio/sfx/ui_quest_01.ogg",
+   "res://audio/sfx/ui_save_01.ogg",
+   "res://audio/sfx/ui_slider_01.ogg",
+   "res://audio/sfx/ui_slider_02.ogg",
+   "res://audio/sfx/ui_slider_03.ogg",
+   "res://audio/sfx/ui_slider_04.ogg",
+   "res://audio/sfx/ui_tab_01.ogg",
+   "res://audio/sfx/ui_tab_02.ogg",
+   "res://audio/sfx/ui_tab_03.ogg",
+   "res://audio/sfx/ui_toggle_off_01.ogg",
+   "res://audio/sfx/ui_toggle_on_01.ogg",
+   "res://audio/sfx/ui_type_01.ogg",
+   "res://audio/sfx/ui_type_02.ogg",
+   "res://audio/sfx/ui_type_03.ogg",
+   "res://audio/sfx/ui_type_04.ogg",
+   "res://audio/sfx/ui_value_01.ogg",
+   "res://audio/sfx/ui_value_02.ogg",
+   "res://audio/sfx/ui_value_03.ogg",
+   "res://audio/sfx/ui_weapon_switch_01.ogg",
+   "res://audio/sfx/ui_weapon_switch_02.ogg",
+   "res://audio/sfx/ui_weapon_switch_03.ogg"
+  ]
+ },
+ "synth_devices": {
+  "title": "程式合成的電子與機械聲（燈管、能量武器、伺服、電話、警報）",
+  "author": "Nest Egg（tools/audio/synth_devices.py 產生）",
+  "license": "CC0-1.0",
+  "page": "tools/audio/synth_devices.py",
+  "files_used": [
+   "barrel_pass_01.wav",
+   "barrel_pass_02.wav",
+   "barrel_pass_03.wav",
+   "barrel_pass_04.wav",
+   "blade_loop_01.wav",
+   "body_overclock_01.wav",
+   "breaker_off_01.wav",
+   "breaker_on_01.wav",
+   "cell_charge_01.wav",
+   "cell_charge_02.wav",
+   "cell_in_01.wav",
+   "cell_in_02.wav",
+   "cell_out_01.wav",
+   "cell_out_02.wav",
+   "cutter_shot_01.wav",
+   "cutter_shot_02.wav",
+   "cutter_shot_03.wav",
+   "cutter_shot_04.wav",
+   "dagger_loop_01.wav",
+   "dead_trigger_01.wav",
+   "dead_trigger_02.wav",
+   "dead_trigger_03.wav",
+   "energy_wake_01.wav",
+   "energy_wake_02.wav",
+   "gas_ignite_01.wav",
+   "gas_ignite_02.wav",
+   "gas_ignite_03.wav",
+   "glaive_loop_01.wav",
+   "handset_murmur_01.wav",
+   "handset_murmur_02.wav",
+   "lamp_loop_01.wav",
+   "lock_charge_01.wav",
+   "lock_charge_02.wav",
+   "lock_charge_03.wav",
+   "maul_loop_01.wav",
+   "neon_loop_01.wav",
+   "panel_switch_01.wav",
+   "panel_switch_02.wav",
+   "panel_switch_03.wav",
+   "pay_phone_key_01.wav",
+   "pay_phone_key_02.wav",
+   "pay_phone_key_03.wav",
+   "pulse_wave_01.wav",
+   "pulse_wave_02.wav",
+   "rail_shot_01.wav",
+   "rail_shot_02.wav",
+   "rail_shot_03.wav",
+   "relay_ready_01.wav",
+   "relay_ready_02.wav",
+   "rotor_loop_01.wav",
+   "sensor_beep_01.wav",
+   "sensor_beep_02.wav",
+   "sensor_beep_03.wav",
+   "servo_charge_01.wav",
+   "servo_charge_02.wav",
+   "servo_charge_03.wav",
+   "shock_01.wav",
+   "shock_02.wav",
+   "shock_03.wav",
+   "shock_04.wav",
+   "two_tone_alarm_01.wav",
+   "whip_loop_01.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/ability_ready_01.ogg",
+   "res://audio/sfx/ability_ready_02.ogg",
+   "res://audio/sfx/alarm_01.ogg",
+   "res://audio/sfx/beep_01.ogg",
+   "res://audio/sfx/beep_02.ogg",
+   "res://audio/sfx/beep_03.ogg",
+   "res://audio/sfx/emp_01.ogg",
+   "res://audio/sfx/emp_02.ogg",
+   "res://audio/sfx/empty_energy_01.ogg",
+   "res://audio/sfx/empty_energy_02.ogg",
+   "res://audio/sfx/empty_energy_03.ogg",
+   "res://audio/sfx/equip_energy_01.ogg",
+   "res://audio/sfx/equip_energy_02.ogg",
+   "res://audio/sfx/ignite_01.ogg",
+   "res://audio/sfx/ignite_02.ogg",
+   "res://audio/sfx/ignite_03.ogg",
+   "res://audio/sfx/lamp_buzz_01.ogg",
+   "res://audio/sfx/laser_flash_01.ogg",
+   "res://audio/sfx/laser_flash_02.ogg",
+   "res://audio/sfx/laser_flash_03.ogg",
+   "res://audio/sfx/melee_blade_idle_01.ogg",
+   "res://audio/sfx/melee_dagger_idle_01.ogg",
+   "res://audio/sfx/melee_glaive_idle_01.ogg",
+   "res://audio/sfx/melee_maul_idle_01.ogg",
+   "res://audio/sfx/melee_whip_idle_01.ogg",
+   "res://audio/sfx/overclock_01.ogg",
+   "res://audio/sfx/phone_dial2_01.ogg",
+   "res://audio/sfx/phone_dial3_01.ogg",
+   "res://audio/sfx/phone_dial_01.ogg",
+   "res://audio/sfx/phone_voice_01.ogg",
+   "res://audio/sfx/phone_voice_02.ogg",
+   "res://audio/sfx/power_down_01.ogg",
+   "res://audio/sfx/power_up_01.ogg",
+   "res://audio/sfx/prop_loop_drone_01.ogg",
+   "res://audio/sfx/prop_loop_neon_01.ogg",
+   "res://audio/sfx/reload_done_energy_01.ogg",
+   "res://audio/sfx/reload_done_energy_02.ogg",
+   "res://audio/sfx/reload_mid_energy_01.ogg",
+   "res://audio/sfx/reload_mid_energy_02.ogg",
+   "res://audio/sfx/reload_start_energy_01.ogg",
+   "res://audio/sfx/reload_start_energy_02.ogg",
+   "res://audio/sfx/shot_laser_01.ogg",
+   "res://audio/sfx/shot_laser_02.ogg",
+   "res://audio/sfx/shot_laser_03.ogg",
+   "res://audio/sfx/shot_laser_04.ogg",
+   "res://audio/sfx/shot_railgun_01.ogg",
+   "res://audio/sfx/shot_railgun_02.ogg",
+   "res://audio/sfx/shot_railgun_03.ogg",
+   "res://audio/sfx/spin_01.ogg",
+   "res://audio/sfx/spin_02.ogg",
+   "res://audio/sfx/spin_03.ogg",
+   "res://audio/sfx/spin_04.ogg",
+   "res://audio/sfx/switch_01.ogg",
+   "res://audio/sfx/switch_02.ogg",
+   "res://audio/sfx/switch_03.ogg",
+   "res://audio/sfx/telegraph_01.ogg",
+   "res://audio/sfx/telegraph_02.ogg",
+   "res://audio/sfx/telegraph_03.ogg",
+   "res://audio/sfx/zap_01.ogg",
+   "res://audio/sfx/zap_02.ogg",
+   "res://audio/sfx/zap_03.ogg",
+   "res://audio/sfx/zap_04.ogg"
+  ]
+ },
+ "synth_foley": {
+  "title": "程式合成的櫃台小聲音（銅鈴、蓋章、絨布上滑、拉抽屜）",
+  "author": "Nest Egg（tools/audio/synth_foley.py 產生）",
+  "license": "CC0-1.0",
+  "page": "tools/audio/synth_foley.py",
+  "files_used": [
+   "drawer_pull_01.wav",
+   "drawer_pull_02.wav",
+   "felt_slide_01.wav",
+   "ink_stamp_01.wav",
+   "shop_bell_01.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/drawer_pull_01.ogg",
+   "res://audio/sfx/drawer_pull_02.ogg",
+   "res://audio/sfx/felt_slide_01.ogg",
+   "res://audio/sfx/ink_stamp_01.ogg",
+   "res://audio/sfx/shop_bell_01.ogg"
   ]
  },
  "synth_hits": {
@@ -1846,82 +1977,6 @@
    "res://audio/sfx/player_hit_heavy_03.ogg"
   ]
  },
- "synth_ui": {
-  "title": "程式合成的介面音效（同一個主音與音色的一整套）",
-  "author": "Nest Egg（tools/audio/synth_ui.py 產生）",
-  "license": "CC0-1.0",
-  "page": "tools/audio/synth_ui.py",
-  "files_used": [
-   "ui_back_01.wav",
-   "ui_confirm_01.wav",
-   "ui_deny_01.wav",
-   "ui_focus_01.wav",
-   "ui_focus_02.wav",
-   "ui_focus_03.wav",
-   "ui_notify_01.wav",
-   "ui_notify_high_01.wav",
-   "ui_notify_low_01.wav",
-   "ui_panel_close_01.wav",
-   "ui_panel_open_01.wav",
-   "ui_pickup_01.wav",
-   "ui_pickup_02.wav",
-   "ui_quest_update_01.wav",
-   "ui_save_01.wav",
-   "ui_slider_01.wav",
-   "ui_slider_02.wav",
-   "ui_slider_03.wav",
-   "ui_slider_04.wav",
-   "ui_tab_01.wav",
-   "ui_tab_02.wav",
-   "ui_tab_03.wav",
-   "ui_toggle_off_01.wav",
-   "ui_toggle_on_01.wav",
-   "ui_type_char_01.wav",
-   "ui_type_char_02.wav",
-   "ui_type_char_03.wav",
-   "ui_type_char_04.wav",
-   "ui_value_tick_01.wav",
-   "ui_value_tick_02.wav",
-   "ui_value_tick_03.wav",
-   "ui_weapon_switch_01.wav",
-   "ui_weapon_switch_02.wav"
-  ],
-  "outputs": [
-   "res://audio/sfx/ui_cancel_01.ogg",
-   "res://audio/sfx/ui_confirm_01.ogg",
-   "res://audio/sfx/ui_error_01.ogg",
-   "res://audio/sfx/ui_move_01.ogg",
-   "res://audio/sfx/ui_move_02.ogg",
-   "res://audio/sfx/ui_move_03.ogg",
-   "res://audio/sfx/ui_notify_01.ogg",
-   "res://audio/sfx/ui_notify_high_01.ogg",
-   "res://audio/sfx/ui_notify_low_01.ogg",
-   "res://audio/sfx/ui_panel_close_01.ogg",
-   "res://audio/sfx/ui_panel_open_01.ogg",
-   "res://audio/sfx/ui_pickup_01.ogg",
-   "res://audio/sfx/ui_pickup_02.ogg",
-   "res://audio/sfx/ui_quest_01.ogg",
-   "res://audio/sfx/ui_save_01.ogg",
-   "res://audio/sfx/ui_slider_01.ogg",
-   "res://audio/sfx/ui_slider_02.ogg",
-   "res://audio/sfx/ui_slider_03.ogg",
-   "res://audio/sfx/ui_slider_04.ogg",
-   "res://audio/sfx/ui_tab_01.ogg",
-   "res://audio/sfx/ui_tab_02.ogg",
-   "res://audio/sfx/ui_tab_03.ogg",
-   "res://audio/sfx/ui_toggle_off_01.ogg",
-   "res://audio/sfx/ui_toggle_on_01.ogg",
-   "res://audio/sfx/ui_type_01.ogg",
-   "res://audio/sfx/ui_type_02.ogg",
-   "res://audio/sfx/ui_type_03.ogg",
-   "res://audio/sfx/ui_type_04.ogg",
-   "res://audio/sfx/ui_value_01.ogg",
-   "res://audio/sfx/ui_value_02.ogg",
-   "res://audio/sfx/ui_value_03.ogg",
-   "res://audio/sfx/ui_weapon_switch_01.ogg",
-   "res://audio/sfx/ui_weapon_switch_02.ogg"
-  ]
- },
  "tad_since-2-a-m": {
   "title": "Since 2 A.M.",
   "author": "TAD",
@@ -1968,90 +2023,6 @@
   ],
   "outputs": [
    "res://audio/music/calm_freight.ogg"
-  ]
- },
- "oga_rain-gutter-loop": {
-  "title": "Rain in the Gutter Loop",
-  "author": "?",
-  "license": "CC0-1.0",
-  "page": "https://opengameart.org/content/rain-gutter-loop",
-  "files_used": [
-   "rain-gutter-loop_0.mp3"
-  ],
-  "outputs": [
-   "res://audio/sfx/prop_loop_gutter_01.ogg"
-  ]
- },
- "oga_airvent-loop": {
-  "title": "Airvent Loop",
-  "author": "Longor",
-  "license": "CC0-1.0",
-  "page": "https://opengameart.org/content/airvent-loop",
-  "files_used": [
-   "airvent-large-loop.wav"
-  ],
-  "outputs": [
-   "res://audio/sfx/prop_loop_drone_01.ogg",
-   "res://audio/sfx/prop_loop_steam_01.ogg",
-   "res://audio/sfx/prop_loop_vent_01.ogg"
-  ]
- },
- "oga_motor-sound-effect": {
-  "title": "Motor Sound Effect",
-  "author": "EZduzziteh",
-  "license": "CC0-1.0",
-  "page": "https://opengameart.org/content/motor-sound-effect",
-  "files_used": [
-   "motor_looping_0.mp3"
-  ],
-  "outputs": [
-   "res://audio/sfx/prop_loop_ac_01.ogg"
-  ]
- },
- "oga_electric-buzz": {
-  "title": "Electric Buzz",
-  "author": "?",
-  "license": "CC0-1.0",
-  "page": "https://opengameart.org/content/electric-buzz",
-  "files_used": [
-   "buzz_0.ogg"
-  ],
-  "outputs": [
-   "res://audio/sfx/prop_loop_neon_01.ogg"
-  ]
- },
- "oga_scorchers-foley-sounds": {
-  "title": "Scorchers Foley Sounds",
-  "author": "?",
-  "license": "CC0-1.0",
-  "page": "https://opengameart.org/content/scorchers-foley-sounds",
-  "files_used": [
-   "paper_rustling.wav"
-  ],
-  "outputs": [
-   "res://audio/sfx/foley_paper_01.ogg",
-   "res://audio/sfx/foley_paper_02.ogg",
-   "res://audio/sfx/foley_paper_03.ogg"
-  ]
- },
- "synth_foley": {
-  "title": "程式合成的櫃台小聲音（銅鈴、蓋章、絨布上滑、拉抽屜）",
-  "author": "Nest Egg（tools/audio/synth_foley.py 產生）",
-  "license": "CC0-1.0",
-  "page": "tools/audio/synth_foley.py",
-  "files_used": [
-   "drawer_pull_01.wav",
-   "drawer_pull_02.wav",
-   "felt_slide_01.wav",
-   "ink_stamp_01.wav",
-   "shop_bell_01.wav"
-  ],
-  "outputs": [
-   "res://audio/sfx/drawer_pull_01.ogg",
-   "res://audio/sfx/drawer_pull_02.ogg",
-   "res://audio/sfx/felt_slide_01.ogg",
-   "res://audio/sfx/ink_stamp_01.ogg",
-   "res://audio/sfx/shop_bell_01.ogg"
   ]
  }
 }

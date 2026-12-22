@@ -14,6 +14,7 @@ import hashlib
 import json
 import shutil
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -74,12 +75,16 @@ class Store:
         return kept
 
     def match(self, ids: list[str]) -> dict[str, float]:
-        out = {}
-        for sound in ids or list(self.sounds):
-            out[sound] = self.gap(sound)
-            self.sounds[sound]["match_db"] = out[sound]
+        out = self.gaps(ids or list(self.sounds))
+        for sound, gap in out.items():
+            self.sounds[sound]["match_db"] = gap
         self.save()
         return out
+
+    def gaps(self, ids: list[str]) -> dict[str, float]:
+        """量測都在等 ffmpeg，同時跑幾個。"""
+        with ThreadPoolExecutor(4) as pool:
+            return dict(zip(ids, pool.map(self.gap, ids)))
 
     def gap(self, sound: str) -> float:
         return round(loudness(self.current(sound)) - loudness(self.old(sound)), 1)
@@ -87,6 +92,8 @@ class Store:
     def problems(self) -> list[str]:
         out = []
         expected = {"index.json", ".gdignore"}
+        ready = [s for s in self.sounds if s in self.bank and all(p.exists() for p in self.old(s))]
+        gaps = self.gaps(ready)
         for sound, entry in self.sounds.items():
             expected.update(entry["files"])
             missing = [p.name for p in self.old(sound) if not p.exists()]
@@ -96,8 +103,8 @@ class Store:
                 out.append(f"{sound}：舊檔不見了：{'、'.join(missing)}")
             elif [digest(p) for p in self.old(sound)] == [digest(p) for p in self.current(sound)]:
                 out.append(f"{sound}：和現在的聲音一樣，還沒換掉")
-            elif abs(self.gap(sound) - float(entry["match_db"])) > TOLERANCE_DB:
-                out.append(f"{sound}：音量沒有對齊（記 {entry['match_db']}，量到 {self.gap(sound)}），重跑 match {sound}")
+            elif abs(gaps[sound] - float(entry["match_db"])) > TOLERANCE_DB:
+                out.append(f"{sound}：音量沒有對齊（記 {entry['match_db']}，量到 {gaps[sound]}），重跑 match {sound}")
         if self.dir.exists():
             out += [f"{p.name}：沒有被 index.json 用到" for p in sorted(self.dir.iterdir()) if p.name not in expected]
         return out

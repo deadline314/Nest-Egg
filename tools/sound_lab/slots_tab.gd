@@ -423,7 +423,7 @@ func _previews(ids: PackedStringArray) -> Array[AudioStream]:
 
 
 func _assets_note(ids: Array) -> String:
-	return "" if ids.is_empty() else lab.asset_title(str(ids[0])) + ("（共 %d 個素材）" % ids.size() if ids.size() > 1 else "")
+	return "" if ids.is_empty() else lab.asset_title(str(ids[0])) + ("，共 %d 個素材" % ids.size() if ids.size() > 1 else "")
 
 
 func _assets_tip(ids: Array) -> String:

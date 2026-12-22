@@ -12827,7 +12827,7 @@
   {
    "id": "synth_foley",
    "kind": "sfx",
-   "title": "程式合成的櫃台小聲音（銅鈴、蓋章、絨布上滑）",
+   "title": "程式合成的櫃台小聲音（銅鈴、蓋章、絨布上滑、拉抽屜）",
    "author": "Nest Egg（tools/audio/synth_foley.py 產生）",
    "license": "CC0-1.0",
    "page": "tools/audio/synth_foley.py",
@@ -12835,6 +12835,30 @@
    "dir": "synth_foley",
    "local": true,
    "notes": "本專案用程式合成，無第三方素材；執行 python tools/audio/synth_foley.py --register 重新產生（位元組相同），不下載。"
+  },
+  {
+   "id": "synth_devices",
+   "kind": "sfx",
+   "title": "程式合成的電子與機械聲（燈管、能量武器、伺服、電話、警報）",
+   "author": "Nest Egg（tools/audio/synth_devices.py 產生）",
+   "license": "CC0-1.0",
+   "page": "tools/audio/synth_devices.py",
+   "download": [],
+   "dir": "synth_devices",
+   "local": true,
+   "notes": "本專案用程式合成，無第三方素材；執行 python tools/audio/synth_devices.py --register 重新產生（位元組相同），不下載。"
+  },
+  {
+   "id": "synth_contacts",
+   "kind": "sfx",
+   "title": "程式合成的實體觸點介面音效（終端機鍵帽、撥桿、紙帶）",
+   "author": "Nest Egg（tools/audio/synth_contacts.py 產生）",
+   "license": "CC0-1.0",
+   "page": "tools/audio/synth_contacts.py",
+   "download": [],
+   "dir": "synth_contacts",
+   "local": true,
+   "notes": "本專案用程式合成，無第三方素材；執行 python tools/audio/synth_contacts.py --register 重新產生（位元組相同），不下載。"
   }
  ]
 }

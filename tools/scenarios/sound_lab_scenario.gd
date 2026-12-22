@@ -43,6 +43,16 @@ func run() -> void:
 	await wait(0.2)
 	capture("lab_redo_details")
 	slots.list.set_show(SoundLabSlotList.Show.ALL)
+	# 新舊對照：換過的位置，切到舊的那一邊播放中。
+	slots._result_tabs.current_tab = 0
+	slots.open_slot("P-WPN-006")
+	slots.play_active_in_stage()
+	await wait(0.6)
+	lab.dock.stop()
+	slots.deck.play("old")
+	await wait(0.12)
+	capture("lab_old_new")
+	slots.deck.stop()
 	# 情境：手槍換彈執行中，時間軸展開。
 	lab.tabs.current_tab = lab.tabs.get_tab_idx_from_control(lab.scenes_tab)
 	lab.scenes_tab.select_scene("wpn_reload_pistol")

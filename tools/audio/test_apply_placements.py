@@ -14,6 +14,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import apply_placements as ap  # noqa: E402
+import build_slots  # noqa: E402
 
 HEADER = "| 位置 | 名稱 | 遊戲裡的位置 | 目前素材 | 預計使用 | 手動放入 | 備選素材 |\n|---|---|---|---|---|---|---|\n"
 
@@ -183,6 +184,12 @@ class ApplyPlacementsTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("error", json.loads(out.strip().splitlines()[-1]))
         self.assertFalse(json.loads(result_file.read_text(encoding="utf-8"))["ok"])
+
+    def test_a_pick_that_was_already_applied_is_cleared_once_the_sound_is_replaced(self):
+        self.assertEqual(build_slots.kept_pick("GUN-0001", "GUN-0001", "GUN-0009"), "", "applied before, replaced now")
+        self.assertEqual(build_slots.kept_pick("GUN-0002", "GUN-0001", "GUN-0009"), "GUN-0002", "still waiting to be applied")
+        self.assertEqual(build_slots.kept_pick("GUN-0001", "GUN-0001", "GUN-0001"), "GUN-0001", "nothing changed")
+        self.assertEqual(build_slots.kept_pick("MUS-0001@45", "MUS-0001", "MUS-0002"), "")
 
 
 if __name__ == "__main__":

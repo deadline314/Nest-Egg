@@ -102,7 +102,7 @@
 | AMB-0092 | 1.7 | oga_dark-ambiences／dark_ambiences/ambience-3.wav |  [peak-clip heuristic flag] |  |
 | AMB-0093 | 1.4 | oga_dark-ambiences／dark_ambiences/ambience-4.wav |  |  |
 | AMB-0094 | 3.4 | oga_dark-ambiences／dark_ambiences/ambience-5.wav |  |  |
-| AMB-0095 | 3.0 | oga_defect-motor-loop／fan_interval.wav |  | P-CHR-015、P-AMB-013、P-AMB-014 |
+| AMB-0095 | 3.0 | oga_defect-motor-loop／fan_interval.wav |  |  |
 | AMB-0096 | 20.1 | oga_dripping-water-loop／atmosbasement.mp3_.flac |  | P-AMB-008 |
 | AMB-0097 | 0.5 | oga_electricity-game-sound-pack／crackleelectricityloop.wav | electric loop |  |
 | AMB-0098 | 1.0 | oga_electricity-game-sound-pack／shieldloop.wav | electric loop |  |
@@ -162,7 +162,7 @@
 | AMB-0205 | 1.6 | oga_50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav／50-Free-SciFi-SFX-blacklodgegames.com/blg_background_water_pipes_01.wav |  |  |
 | AMB-0206 | 1.3 | oga_7-ghast-sounds／ghast - StarNinjas/ghast_fireball.1.ogg |  |  |
 | AMB-0207 | 1.4 | oga_air-woosh-move／air_move.wav |  | P-WPN-047、P-WPN-048 |
-| AMB-0208 | 7.5 | oga_airvent-loop／airvent-large-loop.wav |  | P-ENV-038、P-ENV-039、P-ENV-043 |
+| AMB-0208 | 7.5 | oga_airvent-loop／airvent-large-loop.wav |  | P-ENV-038、P-ENV-039 |
 | AMB-0209 | 29.9 | oga_amb-outside-1／amb_outdoor1_loop.wav |  |  |
 | AMB-0210 | 733.0 | oga_amb-rain-loop-2／amb_rain2.ogg |  |  |
 | AMB-0211 | 22.2 | oga_ambient-horror／ambient_horror.wav |  |  |
@@ -212,7 +212,7 @@
 | AMB-0255 | 5.0 | oga_sci-fi-sounds／Audio/thrusterFire_002.ogg |  |  |
 | AMB-0256 | 5.0 | oga_sci-fi-sounds／Audio/thrusterFire_003.ogg |  |  |
 | AMB-0257 | 5.0 | oga_sci-fi-sounds／Audio/thrusterFire_004.ogg |  |  |
-| AMB-0258 | 5.2 | oga_seamless-energy-emission-loop／movingshield_sound.ogg |  | P-AMB-010 |
+| AMB-0258 | 5.2 | oga_seamless-energy-emission-loop／movingshield_sound.ogg |  |  |
 | AMB-0259 | 4.2 | oga_short-wind-sound／short wind sound.wav |  |  |
 | AMB-0260 | 71.0 | oga_sound-effects-pack／Ambience/earthquake.wav |  |  |
 | AMB-0261 | 4.0 | oga_sound-effects-pack／Ambience/loopable-ticking-clock.wav |  |  |
@@ -220,7 +220,7 @@
 | AMB-0263 | 5.1 | oga_sound-effects-pack／Technology/record_player_loop.wav |  |  |
 | AMB-0264 | 48.6 | oga_space-winds／space-wind_0.mp3 |  |  |
 | AMB-0265 | 2.3 | oga_steam-whistle／steam_whistle.wav |  |  |
-| AMB-0266 | 2.1 | oga_steam-whistle／steamwhistle_0.wav |  | P-AMB-011 |
+| AMB-0266 | 2.1 | oga_steam-whistle／steamwhistle_0.wav |  |  |
 | AMB-0267 | 7.1 | oga_steamboat-engine-sound／steamboat_engine.wav |  |  |
 | AMB-0268 | 10.0 | oga_tiny-naval-battle-sounds-set／qubodup-NavalBattleSoundSet-cc0/BattleShipMovementAmbient.wav |  |  |
 | AMB-0269 | 10.0 | oga_tiny-naval-battle-sounds-set／qubodup-NavalBattleSoundSet-cc0/ogg/BattleShipMovementAmbient.ogg |  |  |
@@ -294,7 +294,7 @@
 | AMB-0337 | 173.9 | fs_cc0-rain-window／648529_457982-hq.mp3 | RAIN on glass window.wav（nicoproson，173.9 秒） |  |
 | AMB-0338 | 49.1 | fs_cc0-rain-window／81819_280284-hq.mp3 | Silencyo_CC_Rain on Window_Reverberant room_Medium Perspective .aif（silencyo，49.1 秒） |  |
 
-## ELC 電子與能量（743）
+## ELC 電子與能量（782）
 
 | 編號 | 時長 | 素材包／檔案 | 說明 | 位置 |
 |---|---|---|---|---|
@@ -308,14 +308,14 @@
 | ELC-0008 | 1.0 | kenney_digital-audio／Audio/laser6.ogg |  |  |
 | ELC-0009 | 0.9 | kenney_digital-audio／Audio/laser7.ogg |  |  |
 | ELC-0010 | 1.0 | kenney_digital-audio／Audio/laser8.ogg |  |  |
-| ELC-0011 | 1.0 | kenney_digital-audio／Audio/laser9.ogg |  | P-WPN-006 |
+| ELC-0011 | 1.0 | kenney_digital-audio／Audio/laser9.ogg |  |  |
 | ELC-0012 | 0.8 | kenney_digital-audio／Audio/lowDown.ogg |  |  |
 | ELC-0013 | 0.6 | kenney_digital-audio／Audio/lowRandom.ogg |  |  |
 | ELC-0014 | 1.0 | kenney_digital-audio／Audio/lowThreeTone.ogg |  |  |
-| ELC-0015 | 0.5 | kenney_digital-audio／Audio/pepSound1.ogg |  | P-CHR-018 |
-| ELC-0016 | 0.6 | kenney_digital-audio／Audio/pepSound2.ogg |  | P-CHR-018 |
+| ELC-0015 | 0.5 | kenney_digital-audio／Audio/pepSound1.ogg |  |  |
+| ELC-0016 | 0.6 | kenney_digital-audio／Audio/pepSound2.ogg |  |  |
 | ELC-0017 | 0.4 | kenney_digital-audio／Audio/pepSound3.ogg |  |  |
-| ELC-0018 | 0.6 | kenney_digital-audio／Audio/pepSound4.ogg |  | P-CHR-018 |
+| ELC-0018 | 0.6 | kenney_digital-audio／Audio/pepSound4.ogg |  |  |
 | ELC-0019 | 0.6 | kenney_digital-audio／Audio/pepSound5.ogg |  |  |
 | ELC-0020 | 0.5 | kenney_digital-audio／Audio/phaserDown1.ogg |  |  |
 | ELC-0021 | 0.3 | kenney_digital-audio／Audio/phaserDown2.ogg |  |  |
@@ -367,9 +367,9 @@
 | ELC-0067 | 5.0 | kenney_sci-fi-sounds／Audio/engineCircular_002.ogg | 5s engine loops |  |
 | ELC-0068 | 5.0 | kenney_sci-fi-sounds／Audio/engineCircular_003.ogg |  |  |
 | ELC-0069 | 5.0 | kenney_sci-fi-sounds／Audio/engineCircular_004.ogg |  |  |
-| ELC-0070 | 0.9 | kenney_sci-fi-sounds／Audio/forceField_000.ogg | force field hit | P-CHR-017 |
+| ELC-0070 | 0.9 | kenney_sci-fi-sounds／Audio/forceField_000.ogg | force field hit |  |
 | ELC-0071 | 0.9 | kenney_sci-fi-sounds／Audio/forceField_001.ogg | force field hit |  |
-| ELC-0072 | 1.0 | kenney_sci-fi-sounds／Audio/forceField_002.ogg | force field hit | P-CHR-020 |
+| ELC-0072 | 1.0 | kenney_sci-fi-sounds／Audio/forceField_002.ogg | force field hit |  |
 | ELC-0073 | 1.0 | kenney_sci-fi-sounds／Audio/forceField_003.ogg |  |  |
 | ELC-0074 | 0.9 | kenney_sci-fi-sounds／Audio/forceField_004.ogg |  |  |
 | ELC-0075 | 0.6 | kenney_sci-fi-sounds／Audio/impactMetal_000.ogg |  |  |
@@ -379,7 +379,7 @@
 | ELC-0079 | 0.4 | kenney_sci-fi-sounds／Audio/impactMetal_004.ogg |  |  |
 | ELC-0080 | 0.7 | kenney_sci-fi-sounds／Audio/laserLarge_000.ogg | Kenney laser (large) - fairly clean sci-fi | P-WPN-008 |
 | ELC-0081 | 0.7 | kenney_sci-fi-sounds／Audio/laserLarge_001.ogg | Kenney laser (large) - fairly clean sci-fi |  |
-| ELC-0082 | 0.7 | kenney_sci-fi-sounds／Audio/laserLarge_002.ogg | Kenney laser (large) - fairly clean sci-fi | P-WPN-007 |
+| ELC-0082 | 0.7 | kenney_sci-fi-sounds／Audio/laserLarge_002.ogg | Kenney laser (large) - fairly clean sci-fi |  |
 | ELC-0083 | 0.7 | kenney_sci-fi-sounds／Audio/laserLarge_003.ogg | Kenney laser (large) - fairly clean sci-fi |  |
 | ELC-0084 | 0.7 | kenney_sci-fi-sounds／Audio/laserLarge_004.ogg |  |  |
 | ELC-0085 | 0.2 | kenney_sci-fi-sounds／Audio/laserRetro_000.ogg |  |  |
@@ -562,16 +562,16 @@
 | ELC-0262 | 21.0 | oga_doomsday-laser-cannon-sound-effect／doomsday_laser_cannon_long.wav |  |  |
 | ELC-0263 | 11.5 | oga_doomsday-laser-cannon-sound-effect／doomsday_laser_cannon_midium_.wav |  |  |
 | ELC-0264 | 3.5 | oga_doomsday-laser-cannon-sound-effect／doomsday_laser_cannon_short.wav |  |  |
-| ELC-0265 | 1.1 | oga_electric-buzz／buzz_0.ogg |  | P-ENV-041 |
+| ELC-0265 | 1.1 | oga_electric-buzz／buzz_0.ogg |  |  |
 | ELC-0266 | 4.1 | oga_electricity-game-sound-pack／charge.wav | charge-up, pair with a heavy shot for railgun | P-WPN-054 |
 | ELC-0267 | 8.1 | oga_electricity-game-sound-pack／chargestart.wav | charge-up, pair with a heavy shot for railgun |  |
 | ELC-0268 | 0.3 | oga_electricity-game-sound-pack／groundhit.wav | energy shield/ground hit |  |
 | ELC-0269 | 2.2 | oga_electricity-game-sound-pack／hit.wav | energy shield/ground hit | P-WPN-055 |
 | ELC-0270 | 2.1 | oga_electricity-game-sound-pack／killconfirmed.wav |  |  |
-| ELC-0271 | 2.0 | oga_electricity-game-sound-pack／powerdown.wav |  | P-ENV-003 |
-| ELC-0272 | 2.1 | oga_electricity-game-sound-pack／powerup.wav |  | P-WPN-052、P-WPN-053、P-ENV-004 |
-| ELC-0273 | 6.6 | oga_electricity-game-sound-pack／recharge.wav |  | P-AMB-012 |
-| ELC-0274 | 1.6 | oga_electricity-game-sound-pack／shieldhit.wav | energy shield | P-WPN-056、P-ENV-005 |
+| ELC-0271 | 2.0 | oga_electricity-game-sound-pack／powerdown.wav |  |  |
+| ELC-0272 | 2.1 | oga_electricity-game-sound-pack／powerup.wav |  | P-WPN-052、P-WPN-053 |
+| ELC-0273 | 6.6 | oga_electricity-game-sound-pack／recharge.wav |  |  |
+| ELC-0274 | 1.6 | oga_electricity-game-sound-pack／shieldhit.wav | energy shield | P-WPN-056 |
 | ELC-0275 | 0.8 | oga_electricity-game-sound-pack／teleport_1.wav |  |  |
 | ELC-0276 | 6.4 | oga_electricity-game-sound-pack／turbo.wav |  |  |
 | ELC-0277 | 0.2 | oga_electricity-sound-effects-0／continuousspark.wav | spark |  |
@@ -646,7 +646,7 @@
 | ELC-0380 | 1.3 | oga_50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav／50-Free-SciFi-SFX-blacklodgegames.com/blg_energy_field_16.wav |  |  |
 | ELC-0381 | 1.9 | oga_50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav／50-Free-SciFi-SFX-blacklodgegames.com/blg_low_bass_wobble.wav |  |  |
 | ELC-0382 | 1.7 | oga_50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav／50-Free-SciFi-SFX-blacklodgegames.com/blg_warning_alarm_01.wav |  |  |
-| ELC-0383 | 0.8 | oga_50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav／50-Free-SciFi-SFX-blacklodgegames.com/blg_warning_alarm_02.wav |  | P-CHR-019 |
+| ELC-0383 | 0.8 | oga_50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav／50-Free-SciFi-SFX-blacklodgegames.com/blg_warning_alarm_02.wav |  |  |
 | ELC-0384 | 16.7 | oga_7-space-sounds／7 Space Sounds_1.mp3 |  |  |
 | ELC-0385 | 1.8 | oga_alertmenu-effect／alert-beep_0.mp3 |  |  |
 | ELC-0386 | 2.4 | oga_atmospheric-interaction-sound-pack／krank_sounds/space/anchor_action.wav |  |  |
@@ -976,8 +976,8 @@
 | ELC-0710 | 1.9 | fs_cc0-overload／647977_10403690-hq.mp3 | 8-Bit Coin Or Power Up FX For Retro Video Games（Cloud-10，1.9 秒） |  |
 | ELC-0711 | 3.1 | fs_cc0-overload／676451_5672786-hq.mp3 | Anime Charge Sound.wav（TheLittleCrow，3.1 秒） |  |
 | ELC-0712 | 1.8 | fs_cc0-overload／701702_7862587-hq.mp3 | laser-charge.wav（StavSounds，1.8 秒） |  |
-| ELC-0713 | 0.8 | clips_sfx／ELC-0713.wav | 擷取自 ELC-0711 的 0.73–1.51 秒（Anime Charge Sound.wav（TheLittleCrow，3.1 秒）） | P-ENV-006 |
-| ELC-0714 | 0.8 | clips_sfx／ELC-0714.wav | 擷取自 ELC-0649 的 0.00–0.78 秒（notification1（Tissman，1.7 秒）） | P-ENV-007 |
+| ELC-0713 | 0.8 | clips_sfx／ELC-0713.wav | 擷取自 ELC-0711 的 0.73–1.51 秒（Anime Charge Sound.wav（TheLittleCrow，3.1 秒）） |  |
+| ELC-0714 | 0.8 | clips_sfx／ELC-0714.wav | 擷取自 ELC-0649 的 0.00–0.78 秒（notification1（Tissman，1.7 秒）） |  |
 | ELC-0715 | 6.9 | fs_cc0-phone-dial／119849_1990690-hq.mp3 | Phone_Turnon_DialTone_Fadeout.aif（kbnevel，6.9 秒） |  |
 | ELC-0716 | 0.3 | fs_cc0-phone-dial／125099_339378-hq.mp3 | SFX DTMF 01.wav（Oddworld，0.3 秒） |  |
 | ELC-0717 | 0.3 | fs_cc0-phone-dial／125100_339378-hq.mp3 | SFX DTMF 02.wav（Oddworld，0.3 秒） |  |
@@ -1002,7 +1002,7 @@
 | ELC-0736 | 13.8 | fs_cc0-phone-dial／448210_6253486-hq.mp3 | Dialing on a phone with buttons（florianreichelt，13.8 秒） |  |
 | ELC-0737 | 4.0 | fs_cc0-phone-dial／455409_7193358-hq.mp3 | Phone Off-Hook Tone.wav（AnthonyRamirez，4.0 秒） |  |
 | ELC-0738 | 10.0 | fs_cc0-phone-dial／455410_7193358-hq.mp3 | Dial Tone.wav（AnthonyRamirez，10.0 秒） |  |
-| ELC-0739 | 10.0 | fs_cc0-phone-dial／455412_7193358-hq.mp3 | Busy Tone.wav（AnthonyRamirez，10.0 秒） | P-ENV-016 |
+| ELC-0739 | 10.0 | fs_cc0-phone-dial／455412_7193358-hq.mp3 | Busy Tone.wav（AnthonyRamirez，10.0 秒） |  |
 | ELC-0740 | 4.4 | fs_cc0-phone-dial／456398_8031303-hq.mp3 | PHONE DIALING（SamuelGremaud，4.4 秒） |  |
 | ELC-0741 | 0.1 | fs_cc0-phone-dial／459460_7872308-hq.mp3 | Beeps - cell phone answer chirp.wav（jodybruchon，0.1 秒） |  |
 | ELC-0742 | 1.7 | fs_cc0-phone-dial／466832_9159316-hq.mp3 | Phone Dial（Breviceps，1.7 秒） |  |
@@ -1018,9 +1018,9 @@
 | ELC-0752 | 4.5 | fs_cc0-phone-dial／770125_11133212-hq.mp3 | dial_tone（Anonio82，4.5 秒） |  |
 | ELC-0753 | 7.0 | fs_cc0-phone-dial／800659_11133212-hq.mp3 | dial_tone2（Anonio82，7.0 秒） |  |
 | ELC-0754 | 6.0 | fs_cc0-phone-dial／80355_220011-hq.mp3 | dial_tone.wav（hyderpotter，6.0 秒） |  |
-| ELC-0755 | 0.2 | clips_sfx／ELC-0755.wav | 擷取自 ELC-0751 的 0.00–0.18 秒：Beep1（Android Keypad Dialing.mp3（dangerbabe，3.8 秒）） | P-ENV-013 |
-| ELC-0756 | 0.2 | clips_sfx／ELC-0756.wav | 擷取自 ELC-0751 的 0.37–0.57 秒：Beep2（Android Keypad Dialing.mp3（dangerbabe，3.8 秒）） | P-ENV-014 |
-| ELC-0757 | 0.2 | clips_sfx／ELC-0757.wav | 擷取自 ELC-0751 的 0.69–0.88 秒：Beep2（Android Keypad Dialing.mp3（dangerbabe，3.8 秒）） | P-ENV-015 |
+| ELC-0755 | 0.2 | clips_sfx／ELC-0755.wav | 擷取自 ELC-0751 的 0.00–0.18 秒：Beep1（Android Keypad Dialing.mp3（dangerbabe，3.8 秒）） |  |
+| ELC-0756 | 0.2 | clips_sfx／ELC-0756.wav | 擷取自 ELC-0751 的 0.37–0.57 秒：Beep2（Android Keypad Dialing.mp3（dangerbabe，3.8 秒）） |  |
+| ELC-0757 | 0.2 | clips_sfx／ELC-0757.wav | 擷取自 ELC-0751 的 0.69–0.88 秒：Beep2（Android Keypad Dialing.mp3（dangerbabe，3.8 秒）） |  |
 | ELC-0758 | 1.0 | fs_cc0-ability-ready／172631_71257-hq.mp3 | Power Up Charge [Remix of LegoLunatic's Charged laser 151243]（qubodup，1.0 秒） |  |
 | ELC-0759 | 0.7 | fs_cc0-ability-ready／187404_635158-hq.mp3 | robot_ready（mazk1985，0.7 秒） |  |
 | ELC-0760 | 1.1 | fs_cc0-ability-ready／368651_6512973-hq.mp3 | Game Powerup（Jofae，1.1 秒） |  |
@@ -1041,6 +1041,45 @@
 | ELC-0775 | 0.2 | synth_hits／shield_deflect_03.wav | 程式合成：敵人的能量護盾擋下一發：低沉的「嗡」（220→140 Hz 帶快速顫音）加短劈啪，聽得出是護盾吃掉、不是打到身體。 | P-HIT-026 |
 | ELC-0776 | 0.4 | synth_hits／shield_pop_01.wav | 程式合成：敵人的能量護盾被打破：上滑的充能音一閃，接著明亮的碎裂與次低頻，0.4 秒內結束。 | P-HIT-027 |
 | ELC-0777 | 0.4 | synth_hits／shield_pop_02.wav | 程式合成：敵人的能量護盾被打破：上滑的充能音一閃，接著明亮的碎裂與次低頻，0.4 秒內結束。 | P-HIT-027 |
+| ELC-0778 | 8.0 | synth_devices／lamp_loop_01.wav | 程式合成：日光燈：120 Hz 的安定器嗡聲與諧波，燈管的細嘶聲跟著電流一明一暗，偶爾一下劈啪。 | P-AMB-009 |
+| ELC-0779 | 9.0 | synth_devices／neon_loop_01.wav | 程式合成：霓虹燈管：變壓器的 120 Hz 帶很多諧波，亮度不穩時整個抖一下，接頭有零星電弧。 | P-ENV-041 |
+| ELC-0780 | 6.0 | synth_devices／blade_loop_01.wav | 程式合成：熱能長刀：線圈的低嗡，刀身把空氣烤出來的熱氣聲慢慢翻動。 | P-AMB-010 |
+| ELC-0781 | 6.0 | synth_devices／dagger_loop_01.wav | 程式合成：單分子匕首：極細的高頻弦鳴，幾條音靠得很近，慢慢拍動。 | P-AMB-011 |
+| ELC-0782 | 6.0 | synth_devices／glaive_loop_01.wav | 程式合成：離子戰戟：平穩的離子嘶聲疊在 120 Hz 電流上，每秒一兩個小電弧。 | P-AMB-012 |
+| ELC-0783 | 6.0 | synth_devices／whip_loop_01.wav | 程式合成：單分子鞭：繃緊的細線在抖，音不準、會打拍子。 | P-AMB-014 |
+| ELC-0784 | 0.3 | synth_devices／lock_charge_01.wav | 程式合成：狙擊瞄準：細的高頻充上去，斷掉，剩一個很短的點。瞄準時每 0.3 秒響一次，整段不能更長。 | P-CHR-020 |
+| ELC-0785 | 0.3 | synth_devices／lock_charge_02.wav | 程式合成：狙擊瞄準：細的高頻充上去，斷掉，剩一個很短的點。瞄準時每 0.3 秒響一次，整段不能更長。 | P-CHR-020 |
+| ELC-0786 | 0.3 | synth_devices／lock_charge_03.wav | 程式合成：狙擊瞄準：細的高頻充上去，斷掉，剩一個很短的點。瞄準時每 0.3 秒響一次，整段不能更長。 | P-CHR-020 |
+| ELC-0787 | 0.1 | synth_devices／sensor_beep_01.wav | 程式合成：無人機感測器：工業蜂鳴片的單音，從塑膠殼裡傳出來，偏悶。快鎖定時 0.09 秒一次，所以很短。 | P-CHR-018 |
+| ELC-0788 | 0.1 | synth_devices／sensor_beep_02.wav | 程式合成：無人機感測器：工業蜂鳴片的單音，從塑膠殼裡傳出來，偏悶。快鎖定時 0.09 秒一次，所以很短。 | P-CHR-018 |
+| ELC-0789 | 0.1 | synth_devices／sensor_beep_03.wav | 程式合成：無人機感測器：工業蜂鳴片的單音，從塑膠殼裡傳出來，偏悶。快鎖定時 0.09 秒一次，所以很短。 | P-CHR-018 |
+| ELC-0790 | 1.1 | synth_devices／two_tone_alarm_01.wav | 程式合成：老喇叭放出來的雙音警報：高、低、高、低，喇叭破了一點。 | P-CHR-019 |
+| ELC-0791 | 0.4 | synth_devices／shock_01.wav | 程式合成：電擊打進身體：先一下爆開，電弧跟著 120 Hz 抖，底下有一下悶震。 | P-CHR-012 |
+| ELC-0792 | 0.4 | synth_devices／shock_02.wav | 程式合成：電擊打進身體：先一下爆開，電弧跟著 120 Hz 抖，底下有一下悶震。 | P-CHR-012 |
+| ELC-0793 | 0.4 | synth_devices／shock_03.wav | 程式合成：電擊打進身體：先一下爆開，電弧跟著 120 Hz 抖，底下有一下悶震。 | P-CHR-012 |
+| ELC-0794 | 0.4 | synth_devices／shock_04.wav | 程式合成：電擊打進身體：先一下爆開，電弧跟著 120 Hz 抖，底下有一下悶震。 | P-CHR-012 |
+| ELC-0795 | 0.6 | synth_devices／gas_ignite_01.wav | 程式合成：點火：壓電打火兩下，瓦斯「噗」地燒起來。 | P-CHR-014 |
+| ELC-0796 | 0.6 | synth_devices／gas_ignite_02.wav | 程式合成：點火：壓電打火兩下，瓦斯「噗」地燒起來。 | P-CHR-014 |
+| ELC-0797 | 0.6 | synth_devices／gas_ignite_03.wav | 程式合成：點火：壓電打火兩下，瓦斯「噗」地燒起來。 | P-CHR-014 |
+| ELC-0798 | 0.9 | synth_devices／body_overclock_01.wav | 程式合成：義體過載：馬達一路拉到高轉，血液衝上來的悶聲蓋過去。 | P-ENV-006 |
+| ELC-0799 | 0.4 | synth_devices／relay_ready_01.wav | 程式合成：能力就緒：繼電器扣上，電流亮起來一下就穩住。 | P-ENV-007 |
+| ELC-0800 | 0.4 | synth_devices／relay_ready_02.wav | 程式合成：能力就緒：繼電器扣上，電流亮起來一下就穩住。 | P-ENV-007 |
+| ELC-0801 | 1.7 | synth_devices／breaker_off_01.wav | 程式合成：停電：斷路器跳開，變壓器的嗡聲往下掉，風扇自己慢慢停。 | P-ENV-003 |
+| ELC-0802 | 1.3 | synth_devices／breaker_on_01.wav | 程式合成：復電：開關扳上去，變壓器起振，隔一下燈管跟著亮。 | P-ENV-004 |
+| ELC-0803 | 1.1 | synth_devices／pulse_wave_01.wav | 程式合成：電磁脈衝：線圈放電的一下爆裂，低頻推出去，周圍的電器劈啪跳。 | P-ENV-005 |
+| ELC-0804 | 1.1 | synth_devices／pulse_wave_02.wav | 程式合成：電磁脈衝：線圈放電的一下爆裂，低頻推出去，周圍的電器劈啪跳。 | P-ENV-005 |
+| ELC-0805 | 0.1 | synth_devices／pay_phone_key_01.wav | 程式合成：投幣電話按鍵：彈簧鍵按到底，話筒裡一個短雙音。撥號時 0.09 秒一顆，所以不留尾巴。 | P-ENV-013 |
+| ELC-0806 | 0.1 | synth_devices／pay_phone_key_02.wav | 程式合成：投幣電話按鍵：彈簧鍵按到底，話筒裡一個短雙音。撥號時 0.09 秒一顆，所以不留尾巴。 | P-ENV-014 |
+| ELC-0807 | 0.1 | synth_devices／pay_phone_key_03.wav | 程式合成：投幣電話按鍵：彈簧鍵按到底，話筒裡一個短雙音。撥號時 0.09 秒一顆，所以不留尾巴。 | P-ENV-015 |
+| ELC-0808 | 0.3 | synth_devices／handset_murmur_01.wav | 程式合成：話筒裡的錄音：窄頻的線路聲，裡面有人說了兩三個音，聽不出內容。0.26 秒後就掛電話，不能更長。 | P-ENV-016 |
+| ELC-0809 | 0.3 | synth_devices／handset_murmur_02.wav | 程式合成：話筒裡的錄音：窄頻的線路聲，裡面有人說了兩三個音，聽不出內容。0.26 秒後就掛電話，不能更長。 | P-ENV-016 |
+| ELC-0810 | 0.8 | synth_devices／rail_shot_01.wav | 程式合成：軌道砲：電容放電的爆裂，彈體擦過導軌的金屬撕裂，空氣合起來的一下低頻。 | P-WPN-006 |
+| ELC-0811 | 0.8 | synth_devices／rail_shot_02.wav | 程式合成：軌道砲：電容放電的爆裂，彈體擦過導軌的金屬撕裂，空氣合起來的一下低頻。 | P-WPN-006 |
+| ELC-0812 | 0.8 | synth_devices／rail_shot_03.wav | 程式合成：軌道砲：電容放電的爆裂，彈體擦過導軌的金屬撕裂，空氣合起來的一下低頻。 | P-WPN-006 |
+| ELC-0813 | 0.4 | synth_devices／cutter_shot_01.wav | 程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。 | P-WPN-007 |
+| ELC-0814 | 0.4 | synth_devices／cutter_shot_02.wav | 程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。 | P-WPN-007 |
+| ELC-0815 | 0.4 | synth_devices／cutter_shot_03.wav | 程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。 | P-WPN-007 |
+| ELC-0816 | 0.4 | synth_devices／cutter_shot_04.wav | 程式合成：雷射：光束點著的一下，燒灼聲跟著電流抖，馬上收掉；沒有往下滑的「啾」。 | P-WPN-007 |
 
 ## EXP 爆炸（116）
 
@@ -2639,7 +2678,7 @@
 | ITM-0229 | 0.6 | synth_foley／drawer_pull_01.wav | 程式合成：拉開櫃台的木抽屜：卡榫鬆開的一下、木頭對木頭的乾澀摩擦（一頓一頓）、裡面的小東西滾動，拉到底輕輕一碰。 | P-ENV-047 |
 | ITM-0230 | 0.7 | synth_foley／drawer_pull_02.wav | 程式合成：拉開櫃台的木抽屜：卡榫鬆開的一下、木頭對木頭的乾澀摩擦（一頓一頓）、裡面的小東西滾動，拉到底輕輕一碰。 | P-ENV-047 |
 
-## MEC 機械與機關（682）
+## MEC 機械與機關（694）
 
 | 編號 | 時長 | 素材包／檔案 | 說明 | 位置 |
 |---|---|---|---|---|
@@ -2853,7 +2892,7 @@
 | MEC-0208 | 0.6 | oga_mechanical-sounds／mechanical2.wav |  | P-WPN-026 |
 | MEC-0209 | 0.8 | oga_mechanical-sounds／rattle1.wav |  |  |
 | MEC-0210 | 0.4 | oga_mechanical-sounds／squeakyclick1.wav |  |  |
-| MEC-0211 | 0.6 | oga_mechanical-sounds／squeakyclick2.wav |  | P-ENV-001 |
+| MEC-0211 | 0.6 | oga_mechanical-sounds／squeakyclick2.wav |  |  |
 | MEC-0212 | 0.1 | oga_mechanical-sounds／typewriter.wav |  |  |
 | MEC-0213 | 0.7 | oga_metal-interactions／metal_interactions/metal_button_press1.wav |  |  |
 | MEC-0214 | 0.8 | oga_metal-interactions／metal_interactions/metal_button_press2.wav |  |  |
@@ -2971,7 +3010,7 @@
 | MEC-0345 | 0.5 | oga_87-clickety-clips／click47.wav |  |  |
 | MEC-0346 | 0.3 | oga_87-clickety-clips／click48.wav |  |  |
 | MEC-0347 | 0.3 | oga_87-clickety-clips／click49.wav |  |  |
-| MEC-0348 | 0.5 | oga_87-clickety-clips／click5.wav |  | P-WPN-033 |
+| MEC-0348 | 0.5 | oga_87-clickety-clips／click5.wav |  |  |
 | MEC-0349 | 0.3 | oga_87-clickety-clips／click50.wav |  |  |
 | MEC-0350 | 0.3 | oga_87-clickety-clips／click51.wav |  |  |
 | MEC-0351 | 0.5 | oga_87-clickety-clips／click52.wav |  |  |
@@ -3325,6 +3364,18 @@
 | MEC-0699 | 0.2 | synth_hits／servo_glitch_02.wav | 程式合成：機械敵人受傷：伺服馬達的短促卡頓（180～260 Hz 的方波斷成 3～5 截）加繼電器的喀，代替原本的法術音。 | P-CHR-005 |
 | MEC-0700 | 0.2 | synth_hits／servo_glitch_03.wav | 程式合成：機械敵人受傷：伺服馬達的短促卡頓（180～260 Hz 的方波斷成 3～5 截）加繼電器的喀，代替原本的法術音。 | P-CHR-005 |
 | MEC-0701 | 0.2 | synth_hits／servo_glitch_04.wav | 程式合成：機械敵人受傷：伺服馬達的短促卡頓（180～260 Hz 的方波斷成 3～5 截）加繼電器的喀，代替原本的法術音。 | P-CHR-005 |
+| MEC-0702 | 8.0 | synth_devices／rotor_loop_01.wav | 程式合成：四顆小旋翼：槳葉頻率各差一點，懸停時慢慢互相追，加上風切。 | P-ENV-043 |
+| MEC-0703 | 6.0 | synth_devices／maul_loop_01.wav | 程式合成：液壓錘：泵浦低轉，齒輪的倍頻很輕，油壓在管子裡走。 | P-AMB-013 |
+| MEC-0704 | 0.5 | synth_devices／servo_charge_01.wav | 程式合成：出招預兆：關節馬達繃緊，轉速一路拉高，到頂卡住。 | P-CHR-017 |
+| MEC-0705 | 0.5 | synth_devices／servo_charge_02.wav | 程式合成：出招預兆：關節馬達繃緊，轉速一路拉高，到頂卡住。 | P-CHR-017 |
+| MEC-0706 | 0.5 | synth_devices／servo_charge_03.wav | 程式合成：出招預兆：關節馬達繃緊，轉速一路拉高，到頂卡住。 | P-CHR-017 |
+| MEC-0707 | 0.1 | synth_devices／barrel_pass_01.wav | 程式合成：機槍預轉：一根槍管轉過去的一下。遊戲會越播越密，所以單一聲要短，馬達只有一小段上揚。 | P-CHR-015 |
+| MEC-0708 | 0.1 | synth_devices／barrel_pass_02.wav | 程式合成：機槍預轉：一根槍管轉過去的一下。遊戲會越播越密，所以單一聲要短，馬達只有一小段上揚。 | P-CHR-015 |
+| MEC-0709 | 0.1 | synth_devices／barrel_pass_03.wav | 程式合成：機槍預轉：一根槍管轉過去的一下。遊戲會越播越密，所以單一聲要短，馬達只有一小段上揚。 | P-CHR-015 |
+| MEC-0710 | 0.1 | synth_devices／barrel_pass_04.wav | 程式合成：機槍預轉：一根槍管轉過去的一下。遊戲會越播越密，所以單一聲要短，馬達只有一小段上揚。 | P-CHR-015 |
+| MEC-0711 | 0.3 | synth_devices／panel_switch_01.wav | 程式合成：機台按鈕：按到底一下、彈簧推回來一下，後面是薄鐵箱。 | P-ENV-001 |
+| MEC-0712 | 0.3 | synth_devices／panel_switch_02.wav | 程式合成：機台按鈕：按到底一下、彈簧推回來一下，後面是薄鐵箱。 | P-ENV-001 |
+| MEC-0713 | 0.3 | synth_devices／panel_switch_03.wav | 程式合成：機台按鈕：按到底一下、彈簧推回來一下，後面是薄鐵箱。 | P-ENV-001 |
 
 ## MLE 近戰揮擊（275）
 
@@ -5174,7 +5225,7 @@
 | OTH-0339 | 23.4 | oga_time-slow／time_stop_0.mp3 |  |  |
 | OTH-0340 | 5.0 | oga_typing-soundeffect／typing_0.ogg |  |  |
 | OTH-0341 | 5.2 | oga_ufo-beam／Beam.ogg |  |  |
-| OTH-0342 | 28.9 | oga_unleeched-sound-effects-pack／flourescent-lights.wav |  | P-AMB-009 |
+| OTH-0342 | 28.9 | oga_unleeched-sound-effects-pack／flourescent-lights.wav |  |  |
 | OTH-0343 | 0.5 | oga_unleeched-sound-effects-pack／key-collect.wav |  |  |
 | OTH-0344 | 2.6 | oga_unleeched-sound-effects-pack／leech-screech1.wav |  |  |
 | OTH-0345 | 2.6 | oga_unleeched-sound-effects-pack／leech-screech2.wav |  |  |
@@ -5224,7 +5275,7 @@
 | OTH-0389 | 0.8 | oga_zipper／zipper-1_0.ogg |  |  |
 | OTH-0390 | 10.2 | fs_cc0-kitchen-faucet／126040_2258946-hq.mp3 | Faucet In Sink（mhtaylor67，10.2 秒） | P-ENV-021 |
 
-## RLD 槍械操作（76）
+## RLD 槍械操作（87）
 
 | 編號 | 時長 | 素材包／檔案 | 說明 | 位置 |
 |---|---|---|---|---|
@@ -5297,15 +5348,26 @@
 | RLD-0077 | 0.1 | clips_sfx／RLD-0077.wav | 擷取自 RLD-0013 的 0.09–0.21 秒：手槍退彈（handgun reload [peak-clip heuristic flag]） | P-WPN-013 |
 | RLD-0078 | 0.2 | clips_sfx／RLD-0078.wav | 擷取自 RLD-0013 的 0.57–0.78 秒：手槍裝彈（handgun reload [peak-clip heuristic flag]） | P-WPN-014 |
 | RLD-0079 | 0.3 | clips_sfx／RLD-0079.wav | 擷取自 RLD-0013 的 1.02–1.35 秒：手槍上膛（handgun reload [peak-clip heuristic flag]） | P-WPN-015 |
-| RLD-0080 | 0.3 | clips_sfx／RLD-0080.wav | 擷取自 RLD-0068 的 0.00–0.29 秒：步槍退彈（Rifle-or-shotgun-reload.wav（MaximBomba，3.1 秒）） | P-WPN-016、P-WPN-019、P-WPN-028 |
-| RLD-0081 | 0.3 | clips_sfx／RLD-0081.wav | 擷取自 RLD-0068 的 0.57–0.92 秒：步槍裝子彈（Rifle-or-shotgun-reload.wav（MaximBomba，3.1 秒）） | P-WPN-017、P-WPN-020、P-WPN-029 |
-| RLD-0082 | 0.7 | clips_sfx／RLD-0082.wav | 擷取自 RLD-0068 的 1.27–1.95 秒：步槍上膛（Rifle-or-shotgun-reload.wav（MaximBomba，3.1 秒）） | P-WPN-018、P-WPN-021、P-WPN-030、P-WPN-036 |
+| RLD-0080 | 0.3 | clips_sfx／RLD-0080.wav | 擷取自 RLD-0068 的 0.00–0.29 秒：步槍退彈（Rifle-or-shotgun-reload.wav（MaximBomba，3.1 秒）） | P-WPN-016、P-WPN-019 |
+| RLD-0081 | 0.3 | clips_sfx／RLD-0081.wav | 擷取自 RLD-0068 的 0.57–0.92 秒：步槍裝子彈（Rifle-or-shotgun-reload.wav（MaximBomba，3.1 秒）） | P-WPN-017、P-WPN-020 |
+| RLD-0082 | 0.7 | clips_sfx／RLD-0082.wav | 擷取自 RLD-0068 的 1.27–1.95 秒：步槍上膛（Rifle-or-shotgun-reload.wav（MaximBomba，3.1 秒）） | P-WPN-018、P-WPN-021 |
 | RLD-0083 | 0.2 | clips_sfx／RLD-0083.wav | 擷取自 RLD-0052 的 0.19–0.39 秒：霰彈退彈（ak47 reload sound.mp3（GFL7，3.1 秒）） | P-WPN-022、P-WPN-034 |
 | RLD-0084 | 0.2 | clips_sfx／RLD-0084.wav | 擷取自 RLD-0052 的 1.12–1.33 秒：霰彈裝彈（ak47 reload sound.mp3（GFL7，3.1 秒）） | P-WPN-023 |
 | RLD-0085 | 0.3 | clips_sfx／RLD-0085.wav | 擷取自 RLD-0052 的 2.00–2.29 秒：霰彈上膛（ak47 reload sound.mp3（GFL7，3.1 秒）） | P-WPN-024 |
-| RLD-0086 | 0.3 | clips_sfx／RLD-0086.wav | 擷取自 RLD-0043 的 1.28–1.57 秒（Dry Fire（brianhanson2nd，3.1 秒）） | P-CHR-014 |
+| RLD-0086 | 0.3 | clips_sfx／RLD-0086.wav | 擷取自 RLD-0043 的 1.28–1.57 秒（Dry Fire（brianhanson2nd，3.1 秒）） |  |
+| RLD-0087 | 0.4 | synth_devices／cell_out_01.wav | 程式合成：能量匣退出：卡榫解開，殘壓洩掉，匣子滑出來。 | P-WPN-028 |
+| RLD-0088 | 0.4 | synth_devices／cell_out_02.wav | 程式合成：能量匣退出：卡榫解開，殘壓洩掉，匣子滑出來。 | P-WPN-028 |
+| RLD-0089 | 0.3 | synth_devices／cell_in_01.wav | 程式合成：能量匣推入：滑進去，卡到底，接點通電嗡一下。 | P-WPN-029 |
+| RLD-0090 | 0.3 | synth_devices／cell_in_02.wav | 程式合成：能量匣推入：滑進去，卡到底，接點通電嗡一下。 | P-WPN-029 |
+| RLD-0091 | 0.4 | synth_devices／cell_charge_01.wav | 程式合成：能量匣充滿：電容往上充，到頂時接點扣上。 | P-WPN-030 |
+| RLD-0092 | 0.4 | synth_devices／cell_charge_02.wav | 程式合成：能量匣充滿：電容往上充，到頂時接點扣上。 | P-WPN-030 |
+| RLD-0093 | 0.1 | synth_devices／dead_trigger_01.wav | 程式合成：沒電：扳機的接點扣到底，繼電器跳一下又放開，沒有電流。 | P-WPN-033 |
+| RLD-0094 | 0.1 | synth_devices／dead_trigger_02.wav | 程式合成：沒電：扳機的接點扣到底，繼電器跳一下又放開，沒有電流。 | P-WPN-033 |
+| RLD-0095 | 0.1 | synth_devices／dead_trigger_03.wav | 程式合成：沒電：扳機的接點扣到底，繼電器跳一下又放開，沒有電流。 | P-WPN-033 |
+| RLD-0096 | 0.4 | synth_devices／energy_wake_01.wav | 程式合成：拿出能量武器：機匣扣好，線圈低低地醒過來。 | P-WPN-036 |
+| RLD-0097 | 0.4 | synth_devices／energy_wake_02.wav | 程式合成：拿出能量武器：機匣扣好，線圈低低地醒過來。 | P-WPN-036 |
 
-## UIS 介面（540）
+## UIS 介面（578）
 
 | 編號 | 時長 | 素材包／檔案 | 說明 | 位置 |
 |---|---|---|---|---|
@@ -5816,39 +5878,77 @@
 | UIS-0505 | 0.4 | oga_ui-click-sounds-sci-fi／sfx_ui_click_6.mp3 |  |  |
 | UIS-0506 | 0.2 | oga_ui-click-sounds-sci-fi／sfx_ui_click_7.mp3 |  |  |
 | UIS-0507 | 0.2 | oga_ui-click-sounds-sci-fi／sfx_ui_click_8.mp3 |  |  |
-| UIS-0508 | 0.0 | synth_ui／ui_focus_01.wav | 程式合成：游標移到另一個選項：25 毫秒的高音短點，最常響、最輕；三個變體只差一點點音高，連續移動不單調也不搶戲。 | P-UIS-001 |
-| UIS-0509 | 0.0 | synth_ui／ui_focus_02.wav | 程式合成：游標移到另一個選項：25 毫秒的高音短點，最常響、最輕；三個變體只差一點點音高，連續移動不單調也不搶戲。 | P-UIS-001 |
-| UIS-0510 | 0.0 | synth_ui／ui_focus_03.wav | 程式合成：游標移到另一個選項：25 毫秒的高音短點，最常響、最輕；三個變體只差一點點音高，連續移動不單調也不搶戲。 | P-UIS-001 |
-| UIS-0511 | 0.1 | synth_ui／ui_confirm_01.wav | 程式合成：確認：主音往上到五度的兩個音（90 毫秒），乾淨、肯定。 | P-UIS-002 |
-| UIS-0512 | 0.1 | synth_ui／ui_back_01.wav | 程式合成：返回／取消：從五度往下到主音（80 毫秒），和確認同音色、方向相反，比確認小一點、暗一點。 | P-UIS-003 |
-| UIS-0513 | 0.2 | synth_ui／ui_deny_01.wav | 程式合成：不能用：低八度的兩下悶響（不刺耳的「嗯嗯」），沒有高頻；讓人知道「這個不行」但不像警報。 | P-UIS-004 |
-| UIS-0514 | 0.2 | synth_ui／ui_panel_open_01.wav | 程式合成：開面板：向上的濾波掃頻（數位的「刷」）加一聲主音，180 毫秒（不超過面板的動態 0.18 秒）。 | P-UIS-005 |
-| UIS-0515 | 0.1 | synth_ui／ui_panel_close_01.wav | 程式合成：關面板：向下的掃頻，比開的短（140 毫秒）、尾端收進主音的低八度。 | P-UIS-006 |
-| UIS-0516 | 0.1 | synth_ui／ui_tab_01.wav | 程式合成：切換分頁：短促的雙點擊加一個三度的短音（60 毫秒），像換了一頁資料。 | P-UIS-007 |
-| UIS-0517 | 0.1 | synth_ui／ui_tab_02.wav | 程式合成：切換分頁：短促的雙點擊加一個三度的短音（60 毫秒），像換了一頁資料。 | P-UIS-007 |
-| UIS-0518 | 0.1 | synth_ui／ui_tab_03.wav | 程式合成：切換分頁：短促的雙點擊加一個三度的短音（60 毫秒），像換了一頁資料。 | P-UIS-007 |
-| UIS-0519 | 0.1 | synth_ui／ui_toggle_on_01.wav | 程式合成：開關打開：兩個上行的短點（主音 → 八度）。 | P-UIS-008 |
-| UIS-0520 | 0.1 | synth_ui／ui_toggle_off_01.wav | 程式合成：開關關掉：兩個下行的短點（八度 → 主音）。 | P-UIS-009 |
-| UIS-0521 | 0.0 | synth_ui／ui_slider_01.wav | 程式合成：滑桿每一格：15 毫秒的細點；四個變體依序略高，拖動時聽得出往上或往下。 | P-UIS-010 |
-| UIS-0522 | 0.0 | synth_ui／ui_slider_02.wav | 程式合成：滑桿每一格：15 毫秒的細點；四個變體依序略高，拖動時聽得出往上或往下。 | P-UIS-010 |
-| UIS-0523 | 0.0 | synth_ui／ui_slider_03.wav | 程式合成：滑桿每一格：15 毫秒的細點；四個變體依序略高，拖動時聽得出往上或往下。 | P-UIS-010 |
-| UIS-0524 | 0.0 | synth_ui／ui_slider_04.wav | 程式合成：滑桿每一格：15 毫秒的細點；四個變體依序略高，拖動時聽得出往上或往下。 | P-UIS-010 |
-| UIS-0525 | 0.0 | synth_ui／ui_value_tick_01.wav | 程式合成：數值跳動（金錢、彈藥、經驗數字滾動）：12 毫秒的極短點，連續觸發由發聲上限擋住；三個變體輪流。 | P-UIS-011 |
-| UIS-0526 | 0.0 | synth_ui／ui_value_tick_02.wav | 程式合成：數值跳動（金錢、彈藥、經驗數字滾動）：12 毫秒的極短點，連續觸發由發聲上限擋住；三個變體輪流。 | P-UIS-011 |
-| UIS-0527 | 0.0 | synth_ui／ui_value_tick_03.wav | 程式合成：數值跳動（金錢、彈藥、經驗數字滾動）：12 毫秒的極短點，連續觸發由發聲上限擋住；三個變體輪流。 | P-UIS-011 |
-| UIS-0528 | 0.3 | synth_ui／ui_notify_low_01.wav | 程式合成：一般提示（低重要性）：一聲柔和的五度鐘音，0.3 秒。 | P-UIS-012 |
-| UIS-0529 | 0.3 | synth_ui／ui_notify_01.wav | 程式合成：通知（一般）：主音、五度兩聲，0.3 秒；比低重要性的多一聲。 | P-UIS-013 |
-| UIS-0530 | 0.3 | synth_ui／ui_notify_high_01.wav | 程式合成：重要通知：主音、三度、五度三聲上行，最後一聲疊一點數位閃爍，0.3 秒；整套裡最醒目，但不比戰鬥聲大。 | P-UIS-014 |
-| UIS-0531 | 0.3 | synth_ui／ui_quest_update_01.wav | 程式合成：任務更新：資料串流的快速琶音（主音、二度、三度、五度、八度）加收尾長音，0.3 秒。 | P-UIS-015 |
-| UIS-0532 | 0.1 | synth_ui／ui_pickup_01.wav | 程式合成：拾取物品：上行的三度加八度短亮音（0.15 秒），比確認亮、比通知短。 | P-UIS-016 |
-| UIS-0533 | 0.1 | synth_ui／ui_pickup_02.wav | 程式合成：拾取物品：上行的三度加八度短亮音（0.15 秒），比確認亮、比通知短。 | P-UIS-016 |
-| UIS-0534 | 0.1 | synth_ui／ui_weapon_switch_01.wav | 程式合成：換武器（介面）：數位的「喀」加很短的伺服滑音，0.12 秒；兩個變體。 | P-UIS-017 |
-| UIS-0535 | 0.1 | synth_ui／ui_weapon_switch_02.wav | 程式合成：換武器（介面）：數位的「喀」加很短的伺服滑音，0.12 秒；兩個變體。 | P-UIS-017 |
-| UIS-0536 | 0.3 | synth_ui／ui_save_01.wav | 程式合成：存檔：一串很快的資料寫入點（8 下、越來越輕），最後一聲主音確認，0.3 秒。 | P-UIS-018 |
-| UIS-0537 | 0.0 | synth_ui／ui_type_char_01.wav | 程式合成：文字逐字出現（不是角色說話，是系統文字、終端機）：8 毫秒的細點，四個變體輪流。 | P-UIS-019 |
-| UIS-0538 | 0.0 | synth_ui／ui_type_char_02.wav | 程式合成：文字逐字出現（不是角色說話，是系統文字、終端機）：8 毫秒的細點，四個變體輪流。 | P-UIS-019 |
-| UIS-0539 | 0.0 | synth_ui／ui_type_char_03.wav | 程式合成：文字逐字出現（不是角色說話，是系統文字、終端機）：8 毫秒的細點，四個變體輪流。 | P-UIS-019 |
-| UIS-0540 | 0.0 | synth_ui／ui_type_char_04.wav | 程式合成：文字逐字出現（不是角色說話，是系統文字、終端機）：8 毫秒的細點，四個變體輪流。 | P-UIS-019 |
+| UIS-0508 | 0.0 | synth_ui／ui_focus_01.wav | 程式合成：游標移到另一個選項：25 毫秒的高音短點，最常響、最輕；三個變體只差一點點音高，連續移動不單調也不搶戲。 |  |
+| UIS-0509 | 0.0 | synth_ui／ui_focus_02.wav | 程式合成：游標移到另一個選項：25 毫秒的高音短點，最常響、最輕；三個變體只差一點點音高，連續移動不單調也不搶戲。 |  |
+| UIS-0510 | 0.0 | synth_ui／ui_focus_03.wav | 程式合成：游標移到另一個選項：25 毫秒的高音短點，最常響、最輕；三個變體只差一點點音高，連續移動不單調也不搶戲。 |  |
+| UIS-0511 | 0.1 | synth_ui／ui_confirm_01.wav | 程式合成：確認：主音往上到五度的兩個音（90 毫秒），乾淨、肯定。 |  |
+| UIS-0512 | 0.1 | synth_ui／ui_back_01.wav | 程式合成：返回／取消：從五度往下到主音（80 毫秒），和確認同音色、方向相反，比確認小一點、暗一點。 |  |
+| UIS-0513 | 0.2 | synth_ui／ui_deny_01.wav | 程式合成：不能用：低八度的兩下悶響（不刺耳的「嗯嗯」），沒有高頻；讓人知道「這個不行」但不像警報。 |  |
+| UIS-0514 | 0.2 | synth_ui／ui_panel_open_01.wav | 程式合成：開面板：向上的濾波掃頻（數位的「刷」）加一聲主音，180 毫秒（不超過面板的動態 0.18 秒）。 |  |
+| UIS-0515 | 0.1 | synth_ui／ui_panel_close_01.wav | 程式合成：關面板：向下的掃頻，比開的短（140 毫秒）、尾端收進主音的低八度。 |  |
+| UIS-0516 | 0.1 | synth_ui／ui_tab_01.wav | 程式合成：切換分頁：短促的雙點擊加一個三度的短音（60 毫秒），像換了一頁資料。 |  |
+| UIS-0517 | 0.1 | synth_ui／ui_tab_02.wav | 程式合成：切換分頁：短促的雙點擊加一個三度的短音（60 毫秒），像換了一頁資料。 |  |
+| UIS-0518 | 0.1 | synth_ui／ui_tab_03.wav | 程式合成：切換分頁：短促的雙點擊加一個三度的短音（60 毫秒），像換了一頁資料。 |  |
+| UIS-0519 | 0.1 | synth_ui／ui_toggle_on_01.wav | 程式合成：開關打開：兩個上行的短點（主音 → 八度）。 |  |
+| UIS-0520 | 0.1 | synth_ui／ui_toggle_off_01.wav | 程式合成：開關關掉：兩個下行的短點（八度 → 主音）。 |  |
+| UIS-0521 | 0.0 | synth_ui／ui_slider_01.wav | 程式合成：滑桿每一格：15 毫秒的細點；四個變體依序略高，拖動時聽得出往上或往下。 |  |
+| UIS-0522 | 0.0 | synth_ui／ui_slider_02.wav | 程式合成：滑桿每一格：15 毫秒的細點；四個變體依序略高，拖動時聽得出往上或往下。 |  |
+| UIS-0523 | 0.0 | synth_ui／ui_slider_03.wav | 程式合成：滑桿每一格：15 毫秒的細點；四個變體依序略高，拖動時聽得出往上或往下。 |  |
+| UIS-0524 | 0.0 | synth_ui／ui_slider_04.wav | 程式合成：滑桿每一格：15 毫秒的細點；四個變體依序略高，拖動時聽得出往上或往下。 |  |
+| UIS-0525 | 0.0 | synth_ui／ui_value_tick_01.wav | 程式合成：數值跳動（金錢、彈藥、經驗數字滾動）：12 毫秒的極短點，連續觸發由發聲上限擋住；三個變體輪流。 |  |
+| UIS-0526 | 0.0 | synth_ui／ui_value_tick_02.wav | 程式合成：數值跳動（金錢、彈藥、經驗數字滾動）：12 毫秒的極短點，連續觸發由發聲上限擋住；三個變體輪流。 |  |
+| UIS-0527 | 0.0 | synth_ui／ui_value_tick_03.wav | 程式合成：數值跳動（金錢、彈藥、經驗數字滾動）：12 毫秒的極短點，連續觸發由發聲上限擋住；三個變體輪流。 |  |
+| UIS-0528 | 0.3 | synth_ui／ui_notify_low_01.wav | 程式合成：一般提示（低重要性）：一聲柔和的五度鐘音，0.3 秒。 |  |
+| UIS-0529 | 0.3 | synth_ui／ui_notify_01.wav | 程式合成：通知（一般）：主音、五度兩聲，0.3 秒；比低重要性的多一聲。 |  |
+| UIS-0530 | 0.3 | synth_ui／ui_notify_high_01.wav | 程式合成：重要通知：主音、三度、五度三聲上行，最後一聲疊一點數位閃爍，0.3 秒；整套裡最醒目，但不比戰鬥聲大。 |  |
+| UIS-0531 | 0.3 | synth_ui／ui_quest_update_01.wav | 程式合成：任務更新：資料串流的快速琶音（主音、二度、三度、五度、八度）加收尾長音，0.3 秒。 |  |
+| UIS-0532 | 0.1 | synth_ui／ui_pickup_01.wav | 程式合成：拾取物品：上行的三度加八度短亮音（0.15 秒），比確認亮、比通知短。 |  |
+| UIS-0533 | 0.1 | synth_ui／ui_pickup_02.wav | 程式合成：拾取物品：上行的三度加八度短亮音（0.15 秒），比確認亮、比通知短。 |  |
+| UIS-0534 | 0.1 | synth_ui／ui_weapon_switch_01.wav | 程式合成：換武器（介面）：數位的「喀」加很短的伺服滑音，0.12 秒；兩個變體。 |  |
+| UIS-0535 | 0.1 | synth_ui／ui_weapon_switch_02.wav | 程式合成：換武器（介面）：數位的「喀」加很短的伺服滑音，0.12 秒；兩個變體。 |  |
+| UIS-0536 | 0.3 | synth_ui／ui_save_01.wav | 程式合成：存檔：一串很快的資料寫入點（8 下、越來越輕），最後一聲主音確認，0.3 秒。 |  |
+| UIS-0537 | 0.0 | synth_ui／ui_type_char_01.wav | 程式合成：文字逐字出現（不是角色說話，是系統文字、終端機）：8 毫秒的細點，四個變體輪流。 |  |
+| UIS-0538 | 0.0 | synth_ui／ui_type_char_02.wav | 程式合成：文字逐字出現（不是角色說話，是系統文字、終端機）：8 毫秒的細點，四個變體輪流。 |  |
+| UIS-0539 | 0.0 | synth_ui／ui_type_char_03.wav | 程式合成：文字逐字出現（不是角色說話，是系統文字、終端機）：8 毫秒的細點，四個變體輪流。 |  |
+| UIS-0540 | 0.0 | synth_ui／ui_type_char_04.wav | 程式合成：文字逐字出現（不是角色說話，是系統文字、終端機）：8 毫秒的細點，四個變體輪流。 |  |
+| UIS-0541 | 0.0 | synth_contacts／key_focus_01.wav | 程式合成：游標移到另一個選項：很輕的一下觸點，30 毫秒內；四個變體，連續移動不會一直是同一個聲音。 | P-UIS-001 |
+| UIS-0542 | 0.0 | synth_contacts／key_focus_02.wav | 程式合成：游標移到另一個選項：很輕的一下觸點，30 毫秒內；四個變體，連續移動不會一直是同一個聲音。 | P-UIS-001 |
+| UIS-0543 | 0.0 | synth_contacts／key_focus_03.wav | 程式合成：游標移到另一個選項：很輕的一下觸點，30 毫秒內；四個變體，連續移動不會一直是同一個聲音。 | P-UIS-001 |
+| UIS-0544 | 0.0 | synth_contacts／key_focus_04.wav | 程式合成：游標移到另一個選項：很輕的一下觸點，30 毫秒內；四個變體，連續移動不會一直是同一個聲音。 | P-UIS-001 |
+| UIS-0545 | 0.1 | synth_contacts／key_confirm_01.wav | 程式合成：確認：觸點按到底，後面一點機器的低音；兩個變體。 | P-UIS-002 |
+| UIS-0546 | 0.1 | synth_contacts／key_confirm_02.wav | 程式合成：確認：觸點按到底，後面一點機器的低音；兩個變體。 | P-UIS-002 |
+| UIS-0547 | 0.1 | synth_contacts／key_back_01.wav | 程式合成：返回／取消：同一個觸點放開，比確認輕，沒有低音；兩個變體。 | P-UIS-003 |
+| UIS-0548 | 0.1 | synth_contacts／key_back_02.wav | 程式合成：返回／取消：同一個觸點放開，比確認輕，沒有低音；兩個變體。 | P-UIS-003 |
+| UIS-0549 | 0.2 | synth_contacts／key_deny_01.wav | 程式合成：不能用：按鍵卡住的兩下悶響，沒有高頻。 | P-UIS-004 |
+| UIS-0550 | 0.2 | synth_contacts／key_panel_open_01.wav | 程式合成：開面板：卡榫鬆開，薄金屬滑出來，到底輕輕一扣；180 毫秒，和面板的動態一樣長。 | P-UIS-005 |
+| UIS-0551 | 0.1 | synth_contacts／key_panel_close_01.wav | 程式合成：關面板：薄金屬收回去，扣上；比打開短，結尾低一點。 | P-UIS-006 |
+| UIS-0552 | 0.1 | synth_contacts／key_tab_01.wav | 程式合成：切換分頁：棘輪翻一格的兩下；三個變體。 | P-UIS-007 |
+| UIS-0553 | 0.1 | synth_contacts／key_tab_02.wav | 程式合成：切換分頁：棘輪翻一格的兩下；三個變體。 | P-UIS-007 |
+| UIS-0554 | 0.1 | synth_contacts／key_tab_03.wav | 程式合成：切換分頁：棘輪翻一格的兩下；三個變體。 | P-UIS-007 |
+| UIS-0555 | 0.1 | synth_contacts／key_toggle_on_01.wav | 程式合成：開關打開：小撥桿扳上，先輕後重。 | P-UIS-008 |
+| UIS-0556 | 0.1 | synth_contacts／key_toggle_off_01.wav | 程式合成：開關關掉：小撥桿扳下，先重後輕，低一點。 | P-UIS-009 |
+| UIS-0557 | 0.0 | synth_contacts／key_slider_01.wav | 程式合成：滑桿每一格：旋鈕的細格；四個變體依序亮一點，拖動時聽得出往上或往下。 | P-UIS-010 |
+| UIS-0558 | 0.0 | synth_contacts／key_slider_02.wav | 程式合成：滑桿每一格：旋鈕的細格；四個變體依序亮一點，拖動時聽得出往上或往下。 | P-UIS-010 |
+| UIS-0559 | 0.0 | synth_contacts／key_slider_03.wav | 程式合成：滑桿每一格：旋鈕的細格；四個變體依序亮一點，拖動時聽得出往上或往下。 | P-UIS-010 |
+| UIS-0560 | 0.0 | synth_contacts／key_slider_04.wav | 程式合成：滑桿每一格：旋鈕的細格；四個變體依序亮一點，拖動時聽得出往上或往下。 | P-UIS-010 |
+| UIS-0561 | 0.0 | synth_contacts／key_value_tick_01.wav | 程式合成：數值跳動：計數輪轉一格，比滑桿更輕更短；三個變體。 | P-UIS-011 |
+| UIS-0562 | 0.0 | synth_contacts／key_value_tick_02.wav | 程式合成：數值跳動：計數輪轉一格，比滑桿更輕更短；三個變體。 | P-UIS-011 |
+| UIS-0563 | 0.0 | synth_contacts／key_value_tick_03.wav | 程式合成：數值跳動：計數輪轉一格，比滑桿更輕更短；三個變體。 | P-UIS-011 |
+| UIS-0564 | 0.3 | synth_contacts／key_notify_low_01.wav | 程式合成：一般提示：機器的一聲低音，前面一下很輕的觸點。 | P-UIS-012 |
+| UIS-0565 | 0.3 | synth_contacts／key_notify_01.wav | 程式合成：通知：同一個低音兩聲。 | P-UIS-013 |
+| UIS-0566 | 0.3 | synth_contacts／key_notify_high_01.wav | 程式合成：重要通知：更低、更粗的三聲，間隔短。 | P-UIS-014 |
+| UIS-0567 | 0.3 | synth_contacts／key_quest_update_01.wav | 程式合成：任務更新：紙帶印出一行，切一下，最後一聲低音。 | P-UIS-015 |
+| UIS-0568 | 0.1 | synth_contacts／key_pickup_01.wav | 程式合成：拾取物品：東西落進腰包，布料一下、扣件一下；三個變體。 | P-UIS-016 |
+| UIS-0569 | 0.1 | synth_contacts／key_pickup_02.wav | 程式合成：拾取物品：東西落進腰包，布料一下、扣件一下；三個變體。 | P-UIS-016 |
+| UIS-0570 | 0.1 | synth_contacts／key_pickup_03.wav | 程式合成：拾取物品：東西落進腰包，布料一下、扣件一下；三個變體。 | P-UIS-016 |
+| UIS-0571 | 0.1 | synth_contacts／key_weapon_switch_01.wav | 程式合成：武器欄切換：槍機輕碰一下，金屬比其他介面聲重；三個變體。 | P-UIS-017 |
+| UIS-0572 | 0.1 | synth_contacts／key_weapon_switch_02.wav | 程式合成：武器欄切換：槍機輕碰一下，金屬比其他介面聲重；三個變體。 | P-UIS-017 |
+| UIS-0573 | 0.1 | synth_contacts／key_weapon_switch_03.wav | 程式合成：武器欄切換：槍機輕碰一下，金屬比其他介面聲重；三個變體。 | P-UIS-017 |
+| UIS-0574 | 0.3 | synth_contacts／key_save_01.wav | 程式合成：存檔：老磁碟的讀寫頭走幾格，最後扣一下。 | P-UIS-018 |
+| UIS-0575 | 0.0 | synth_contacts／key_type_char_01.wav | 程式合成：系統文字逐字出現：終端機的鍵帽，極輕；四個變體。 | P-UIS-019 |
+| UIS-0576 | 0.0 | synth_contacts／key_type_char_02.wav | 程式合成：系統文字逐字出現：終端機的鍵帽，極輕；四個變體。 | P-UIS-019 |
+| UIS-0577 | 0.0 | synth_contacts／key_type_char_03.wav | 程式合成：系統文字逐字出現：終端機的鍵帽，極輕；四個變體。 | P-UIS-019 |
+| UIS-0578 | 0.0 | synth_contacts／key_type_char_04.wav | 程式合成：系統文字逐字出現：終端機的鍵帽，極輕；四個變體。 | P-UIS-019 |
 
 ## VOX 人聲與生物（739）
 
@@ -6147,7 +6247,7 @@
 | VOX-0291 | 0.6 | oga_dog-snarl-grunt-grumble／dog/dog-growl.flac |  | P-CHR-009 |
 | VOX-0292 | 0.6 | oga_dog-snarl-grunt-grumble／dog/dog-grumble.flac |  | P-CHR-009 |
 | VOX-0293 | 0.7 | oga_dog-snarl-grunt-grumble／dog/dog-snarl.flac |  | P-CHR-009 |
-| VOX-0294 | 1.7 | oga_electricity-game-sound-pack／death_1.wav |  | P-CHR-012 |
+| VOX-0294 | 1.7 | oga_electricity-game-sound-pack／death_1.wav |  |  |
 | VOX-0295 | 12.9 | oga_female-hurt-grunts-groans／female_hurt_grunts_groans_1.ogg |  |  |
 | VOX-0296 | 49.7 | oga_grunts-male-death-and-pain／death pain grunts.wav |  |  |
 | VOX-0297 | 34.6 | oga_hungry-ghoul／hungry-ghoul_0.ogg |  |  |
