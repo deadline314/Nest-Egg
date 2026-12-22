@@ -1,7 +1,7 @@
 """5.01 把燈移過去（NE-586；設計 DULL_BEATS 第三節）：店裡跳電，凜提著電池燈換地方掛，靠光的角度找痕跡。
 
 玩法在 game/props/lamp_search.gd，內容在 data/lamp_search/pawnshop.json；結果旗標由那裡寫，這裡只有她說的話與任務。
-標籤和櫃台先做哪一邊都可以，兩邊都看到了街道的門才開（衍生旗標）。第一章讀過那張標籤的人，會想起老K 當時說的那一句。
+標籤和櫃台先做哪一邊都可以，兩邊都看到了街道的門才開（衍生旗標）。第一章讀過那張標籤的人，會想起老K當時說的那一句。
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ DERIVED = {"ch5_shop_searched": all_of(flag(MATCHED), flag(LEDGER_OPENED))}
 DEFAULTS = {**{name: False for name in (*SPEC["writes"]["labels"], *SPEC["writes"]["ledger"], TAKEN,
                                         *(view["found"] for view in SPEC["views"].values() if "found" in view))},
             HOOK: "unset"}
-# 標籤 -> (第一章老K 說過的話, 凜這次說的)
+# 標籤 -> (第一章老K說過的話, 凜這次說的)
 PRESSED = {
     "watch": ("他說明天來，那就留到明天喔。", "字沒了。……底下壓了好幾層，一次比一次短。"),
     "raincoat": ("擋過一次就夠啦。", "這張也是，寫到最後只剩兩個字。"),
@@ -41,13 +41,13 @@ def install(source):
     source.add("ch5_t_lift_catch", "5.01", (("rin", "懷錶跟雨衣。……他不會忘記寫的。"),), mode="animated")
     source.quests.extend((
         Quest("ch5_blank_labels", "main", "用電池燈照貨架上的標籤",
-              "老K 到樓下查漏水，店裡跳電了，只剩工作檯上那盞裝電池的燈。",
+              "老K到樓下查漏水，店裡跳電了，只剩工作檯上那盞裝電池的燈。",
               "看出哪兩張標籤的字不見了。", MATCHED,
               (QuestStep("拿起工作檯旁那盞電池燈。", TAKEN, "lamp_bench"),
                QuestStep("把燈掛在貨架四周，照出字不見的標籤。", MATCHED, "lamp_shelf")),
               completion_requires_steps=True),
         Quest("ch5_fee_ledger", "main", "用電池燈照櫃台",
-              "老K 每晚都在櫃台後面記帳，卻從來不讓凜看那一本。",
+              "老K每晚都在櫃台後面記帳，卻從來不讓凜看那一本。",
               "知道手續費存到哪裡去了。", LEDGER_OPENED,
               (QuestStep("把燈放在櫃台上，找出他常摸的地方。", LEDGER_OPENED, "lamp_counter"),),
               visible_flags=(TAKEN,), completion_requires_steps=True),

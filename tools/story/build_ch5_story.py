@@ -47,7 +47,7 @@ CHAPTER_INFO = {
 def build_spec():
     source = ProductionSource(flag_defaults={})
     dispatch = {}
-    # CH5-1 調查現場（ST-71）：一進當舖的開場，老K 下樓查滲水，凜翻抽屜、翻標籤；店裡接著跳電，移燈找痕跡在關卡裡做（NE-586）
+    # CH5-1 調查現場（ST-71）：一進當舖的開場，老K下樓查滲水，凜翻抽屜、翻標籤；店裡接著跳電，移燈找痕跡在關卡裡做（NE-586）
     source.add("ch5_t_shop_search", "5.01", steps=ch5_shop_search.search_steps(), mode="animated", silence_music=True)
     ch5_lamp_search.install(source)
     ch5_fee_story.install(source, dispatch)

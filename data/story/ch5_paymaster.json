@@ -73,7 +73,7 @@
    "id": "ch5_blank_labels",
    "kind": "main",
    "title": "用電池燈照貨架上的標籤",
-   "background": "老K 到樓下查漏水，店裡跳電了，只剩工作檯上那盞裝電池的燈。",
+   "background": "老K到樓下查漏水，店裡跳電了，只剩工作檯上那盞裝電池的燈。",
    "reward": "看出哪兩張標籤的字不見了。",
    "complete_flag": "ch5_pawnshop_labels_matched",
    "steps": [
@@ -116,7 +116,7 @@
    "id": "ch5_fee_ledger",
    "kind": "main",
    "title": "用電池燈照櫃台",
-   "background": "老K 每晚都在櫃台後面記帳，卻從來不讓凜看那一本。",
+   "background": "老K每晚都在櫃台後面記帳，卻從來不讓凜看那一本。",
    "reward": "知道手續費存到哪裡去了。",
    "complete_flag": "ch5_fee_ledger_compared",
    "steps": [
