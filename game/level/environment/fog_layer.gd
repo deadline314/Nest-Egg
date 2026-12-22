@@ -7,6 +7,9 @@ extends Node2D
 const BAND_HEIGHT := 70.0
 ## 色帶窄於這個寬度就不畫：鏡頭邊緣剛過格線時會留下不到 0.1 像素的一條，引擎切不出三角形而報錯。
 const MIN_BAND_WIDTH := 1.0
+## 地面斷掉的那一端（屋頂邊緣、坑口）色帶用這麼長淡出；旁邊是牆，或只是矮一點的台階就不淡。
+const END_FADE := 56.0
+const LOW_STEP := 32.0
 const BLOBS := 7
 ## 光源染色的影響距離與染色程度、光源清單的更新間隔（秒）。
 const TINT_RANGE := 240.0
@@ -63,18 +66,20 @@ func _draw() -> void:
 	var band_alpha := clampf(0.16 * density, 0.0, 1.0)
 	var clear := Color(color, 0.0)
 	var solid := Color(color, band_alpha)
-	# 色帶：同一個地面高度的相鄰欄合成一塊。
+	# 色帶：同一個地面高度的相鄰欄合成一塊。兩側多看 END_FADE，剛出畫面的斷口才不會讓淡出突然跳掉。
 	var step := float(layout.tile_size) if layout != null else right - left
-	var run_start := left
-	var run_floor := _floor_at(left, from_y)
-	var x := (floorf(left / step) + 1.0) * step if layout != null else left + step  # 對齊格子，霧才不會伸進旁邊的實心牆
-	while x <= right + step:
-		var floor_here := _floor_at(minf(x, right), from_y) if x < right else INF
-		if x >= right or not is_equal_approx(floor_here, run_floor):
-			var run_end := minf(x, right)
+	var from_x := floorf((left - END_FADE) / step) * step if layout != null else left  # 對齊格子，霧才不會伸進旁邊的實心牆
+	var to_x := right + END_FADE if layout != null else right
+	var run_start := from_x
+	var run_floor := _floor_at(from_x, from_y)
+	var x := from_x + step
+	while x <= to_x + step:
+		var floor_here := _floor_at(x, from_y) if x < to_x else INF
+		if x >= to_x or not is_equal_approx(floor_here, run_floor):
+			var run_end := minf(x, to_x)
 			if run_floor != INF and run_end - run_start >= MIN_BAND_WIDTH:
-				draw_polygon(PackedVector2Array([Vector2(run_start, run_floor - BAND_HEIGHT), Vector2(run_end, run_floor - BAND_HEIGHT),
-						Vector2(run_end, run_floor), Vector2(run_start, run_floor)]), PackedColorArray([clear, clear, solid, solid]))
+				_draw_band(run_start, run_end, run_floor, clear, solid,
+						_drops_off(run_start - 1.0, run_floor, from_y), x < to_x and _drops_off(run_end + 1.0, run_floor, from_y))
 			run_start = run_end
 			run_floor = floor_here
 		x += step
@@ -89,6 +94,34 @@ func _draw() -> void:
 		var radius := 40.0 + (i % 4) * 12.0
 		draw_texture_rect(soft, Rect2(blob - Vector2(radius, radius * BLOB_FLATTEN), Vector2(radius * 2.0, radius * 2.0 * BLOB_FLATTEN)), false,
 				Color(_tinted(blob), clampf(BLOB_ALPHA * density, 0.0, 1.0)))
+
+
+## 一塊色帶：往上淡掉；地面斷掉的那一端再往外淡掉，不留垂直的硬邊。
+func _draw_band(from_x: float, to_x: float, floor_y: float, clear: Color, solid: Color, fade_left: bool, fade_right: bool) -> void:
+	var fade := minf(END_FADE, (to_x - from_x) * 0.5)
+	var inner_left := from_x + fade if fade_left else from_x
+	var inner_right := to_x - fade if fade_right else to_x
+	if fade_left:
+		_draw_strip(from_x, inner_left, floor_y, clear, clear, solid)
+	if inner_right - inner_left >= MIN_BAND_WIDTH:
+		_draw_strip(inner_left, inner_right, floor_y, clear, solid, solid)
+	if fade_right:
+		_draw_strip(inner_right, to_x, floor_y, clear, solid, clear)
+
+
+func _draw_strip(from_x: float, to_x: float, floor_y: float, top: Color, left_color: Color, right_color: Color) -> void:
+	draw_polygon(PackedVector2Array([Vector2(from_x, floor_y - BAND_HEIGHT), Vector2(to_x, floor_y - BAND_HEIGHT),
+			Vector2(to_x, floor_y), Vector2(from_x, floor_y)]), PackedColorArray([top, top, right_color, left_color]))
+
+
+## 站在 floor_y 的地面上，隔壁 world_x 那一欄是不是空的（往下掉很多或沒有底）；是牆、矮台階或地圖外就不是。
+func _drops_off(world_x: float, floor_y: float, from_y: float) -> bool:
+	if layout == null:
+		return false
+	var column := int(floor(world_x / layout.tile_size))
+	if column < 0 or column >= layout.width or layout.cell(column, int(floor_y / layout.tile_size) - 1) == LevelBuilder.SOLID:
+		return false
+	return _floor_at(world_x, from_y) - floor_y > LOW_STEP
 
 
 ## world_x 這一欄的地面高度（世界 y）：從 from_y 往下第一個實心格的頂面；沒有就回傳 INF。

@@ -2665,6 +2665,23 @@ func _test_midground_and_haze() -> void:
 			if floor_y != INF and mist.layout.cell(column, int(floor_y / mist.layout.tile_size) - 1) == LevelBuilder.SOLID:
 				in_rock += 1
 	check(in_rock == 0, "ground mist never lies inside solid ground (%d spots)" % in_rock)
+	# 屋頂邊緣的霧要淡出；矮台階與牆邊不用（BG-141）。
+	var roof := FogLayer.new()
+	roof.layout = LevelBuilder.parse(load("res://data/levels/ch1_rooftop.tres") as LevelData)
+	var size := float(roof.layout.tile_size)
+	var open_ends := 0
+	var wrong := 0
+	for column in range(1, roof.layout.width - 1):
+		var here := roof._floor_at((column + 0.5) * size, 0.0)
+		if here == INF:
+			continue
+		for side: int in [-1, 1]:
+			var beside: float = (column + side + 0.5) * size
+			var gap: bool = roof._floor_at(beside, 0.0) - here > FogLayer.LOW_STEP and roof.layout.cell(column + side, int(here / size) - 1) != LevelBuilder.SOLID
+			open_ends += int(gap)
+			wrong += int(roof._drops_off(beside, here, 0.0) != gap)
+	check(open_ends > 0 and wrong == 0, "ground mist fades where the roof ends (%d ends, %d wrong)" % [open_ends, wrong])
+	roof.free()
 	# 鏡頭左緣剛過格線、兩邊地面高度不同時，會剩下不到 0.1 像素寬的色帶，引擎切不出三角形。
 	# 霧層要略過這一條；沒略過時輸出會多一行「Invalid polygon data」，測試腳本把它算成失敗。
 	var view := SubViewport.new()
