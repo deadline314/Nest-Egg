@@ -1398,6 +1398,9 @@ func _test_dash_and_air_links() -> void:
 	for id in LINKED_WEAPONS:
 		await open_level(10.0)
 		var player := _arm(id)
+		# 按鍵緩衝平常用真實時間；電腦很忙時一格拖很久，按鍵會先過期。
+		player.melee.commands.set_script(preload("res://tests/helpers/melee_physics_clock.gd"))
+		player.melee.commands.player = player
 		var set := MeleeData.set_of(_weapon(id))
 		await physics_frames(3)
 		# 閃避一開始就按近戰：閃避先走，尾段才出手，出的是閃避接攻擊那一招；之後接連段第二下。

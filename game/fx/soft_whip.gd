@@ -36,9 +36,11 @@ const MAX_PAYOUT := 1.2
 const KINK_TURN := 0.2
 const KINK_EASE := 0.6
 const ZIGZAG_TURN := 0.4
-const ROOT_WIDTH := 1.8
-const TIP_WIDTH := 0.6
-const INK := Color(0.05, 0.03, 0.08, 0.85)
+const ROOT_WIDTH := 0.95
+const TIP_WIDTH := 0.5  ## 再細就不到一個螢幕像素，線會斷
+const INK := Color(0.05, 0.03, 0.08, 0.4)
+const INK_WIDTH := 0.4  # 描邊比鞭身寬多少（兩側合計）
+const BODY_DARKEN := 0.45  # 鞭身比武器色暗多少，只讓中間那條細線亮
 
 ## 節點不會低於這條線（世界座標 y）：鞭子拖在地上，不鑽進地板。
 var floor_y := INF
@@ -215,7 +217,7 @@ func _solve_bend(damping: float, softness: float) -> void:
 		_pos[j + 1] = c - impulse * 0.5
 
 
-## 畫在 CanvasItem 上（節點是世界座標，to_local 把它換到畫布自己的座標）：深色描邊、武器色的鞭身由粗到細、較亮的芯。
+## 畫在 CanvasItem 上（節點是世界座標，to_local 把它換到畫布自己的座標）：淡淡的深色邊、壓暗的鞭身由粗到細、中間一條亮線。
 func draw(canvas: CanvasItem, to_local: Transform2D, tint: Color, glow: float, fraction := 1.0) -> void:
 	if not _laid:
 		return
@@ -225,18 +227,18 @@ func draw(canvas: CanvasItem, to_local: Transform2D, tint: Color, glow: float, f
 			_shown_from[i] = _pos[i]
 	for i in NODES:
 		_points[i] = to_local * _shown_from[i].lerp(_pos[i], fraction)
-	var body := LightKit.glow(tint, glow)
+	var body := LightKit.glow(tint.darkened(BODY_DARKEN), glow)
 	# 芯只比鞭身亮一點：鞭身會甩過頭頂，芯太白會被算成頭髮過曝。
 	var core := LightKit.glow(tint.lerp(Color.WHITE, 0.3), glow)
 	for i in range(1, NODES):
 		var t := float(i) / float(NODES - 1)
 		var width := lerpf(ROOT_WIDTH, TIP_WIDTH, t)
-		canvas.draw_line(_points[i - 1], _points[i], INK, width + 1.2)
+		canvas.draw_line(_points[i - 1], _points[i], INK, width + INK_WIDTH)
 	for i in range(1, NODES):
 		var t := float(i) / float(NODES - 1)
 		var width := lerpf(ROOT_WIDTH, TIP_WIDTH, t)
 		canvas.draw_line(_points[i - 1], _points[i], body, width)
-		canvas.draw_line(_points[i - 1], _points[i], core, maxf(0.5, width * 0.35))
+		canvas.draw_line(_points[i - 1], _points[i], core, maxf(TIP_WIDTH, width * 0.35))
 
 
 ## 第一次拿出來：從出線口垂直垂下（太長的部分攤在地上）。
