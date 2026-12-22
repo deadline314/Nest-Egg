@@ -9416,9 +9416,9 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "燈的母親已經住進灰道安養處。",
-     "ja": "灯の母親は灰道の療養所に入った。",
-     "en": "Wick's mother has moved into the care home on the service passage."
+     "text": "轉床辦好了。燈的母親今晚就住進灰道安養處。",
+     "ja": "手続きは済んだ。灯の母親は今夜から灰道の療養所に入る。",
+     "en": "The transfer is done. Wick's mother moves into the care home on the service passage tonight."
     },
     {
      "do": "sfx",
@@ -9430,7 +9430,8 @@
    "when": {
     "flag": "ch6_lamp_bed_moved",
     "equals": true
-   }
+   },
+   "completion_policy": "main_terminal_results_v1"
   },
   "ch6_t_bed_kept_revisit": {
    "mode": "animated",
@@ -9477,25 +9478,8 @@
    "mode": "animated",
    "steps": [
     {
-     "do": "sfx",
-     "id": "phone_pickup",
-     "volume": -18
-    },
-    {
      "do": "wait",
-     "time": 0.3
-    },
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "轉床辦好了。燈的母親今晚就住進灰道安養處。",
-     "ja": "手続きは済んだ。灯の母親は今夜から灰道の療養所に入る。",
-     "en": "The transfer is done. Wick's mother moves into the care home on the service passage tonight."
-    },
-    {
-     "do": "sfx",
-     "id": "phone_hangup",
-     "volume": -22
+     "time": 0.2
     }
    ],
    "overlay": true,
@@ -9543,8 +9527,8 @@
    "on_failure": {
     "insufficient_credits": "ch6_t_bed_insufficient"
    },
-   "cancel_on_skip": true,
-   "completion_policy": "main_terminal_results_v1"
+   "then": "ch6_t_bed_moved",
+   "completion_policy": "main_source_results_continuation_v1"
   },
   "ch6_t_bed_insufficient": {
    "mode": "animated",

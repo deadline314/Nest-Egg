@@ -2,6 +2,7 @@
 
 轉接過的存檔，芸的床位被收回；留線的存檔床還在，只讀出現況，沒有轉床。燈和芸都不入鏡：燈在電話那一頭，芸睡在簾子後面。
 問過、照護者答應、查到床位、轉床各自保存。轉床付的是凜身上的信用點，扣款和新床位一起寫入；取消、錢不夠或存不進去都留在原處。
+PAY 只扣款、不說話：扣成了才接「轉床辦好了」（DONE，之後再打也是這一段）；錢不夠直接接 INSUFFICIENT，不拿起話筒。
 價格 PRICE 是暫定的，依據在 design/13-story-v2/CH06_SECOND_HALF.md 第 6 題；台詞、收據和扣款都從這裡產生。
 """
 from __future__ import annotations
@@ -17,7 +18,7 @@ ASKED = "ch6_lamp_bed_asked"            # 問過燈
 AGREED = "ch6_lamp_bed_care_agreed"     # 當班照護者答應交接
 FOUND = "ch6_lamp_bed_found"            # 灰道安養處有床、也查到價目
 PHONE, CAREGIVER = "bed_phone", "bed_caregiver"
-OFFER, PAY, INSUFFICIENT = "ch6_t_bed_offer", "ch6_t_bed_pay", "ch6_t_bed_insufficient"
+OFFER, PAY, DONE, INSUFFICIENT = "ch6_t_bed_offer", "ch6_t_bed_pay", "ch6_t_bed_moved", "ch6_t_bed_insufficient"
 RECEIPT = "ch6_bed_transfer_receipt"
 TRANSACTION = "ch6.lamp.bed_transfer"
 TRANSACTION_FILE = "ch6_lamp_bed_transfer"
@@ -48,7 +49,7 @@ def add_lamp_bed(source, dispatch) -> None:
     dispatch[PHONE] = []
 
     def phone(ident, lines, when, **extra):
-        # 選項是打電話之前的決定，選了付款才拿起話筒。
+        # 選項是打電話之前的決定，付得出來才拿起話筒。
         steps = tuple(beats(*lines)) if "options" in extra else (*PICK_UP, *beats(*lines), *HANG_UP)
         source.add(ident, "6.11", steps=steps, when=when, mode=extra.pop("mode", "animated"), **extra)
         dispatch[PHONE].append(ident)
@@ -65,10 +66,10 @@ def add_lamp_bed(source, dispatch) -> None:
         Option("pay", f"支付 {PRICE} 信用點。", PAY, "把燈的母親轉到灰道安養處。"),
         Option("later", "先不轉床。", None, "她繼續在病房外側休息，有人照看。"),
     ), cancel_choice_on_back=True)
-    phone("ch6_t_bed_moved", (("label", "燈的母親已經住進灰道安養處。"),), moved, reference_items=(RECEIPT,))
+    phone(DONE, (("label", "轉床辦好了。燈的母親今晚就住進灰道安養處。"),), moved, reference_items=(RECEIPT,))
     phone("ch6_t_bed_kept_revisit", KEPT_LINES, all_of(asked, kept))
-    source.add(PAY, "6.11", steps=(*PICK_UP, *beats(("label", "轉床辦好了。燈的母親今晚就住進灰道安養處。")), *HANG_UP), when=ready, mode="animated", cancel_on_skip=True,
-               completion=(transaction(TRANSACTION), grant(RECEIPT), set_flag(MOVED)))
+    source.add(PAY, "6.11", steps=(wait(0.2),), when=ready, mode="animated",
+               completion=(transaction(TRANSACTION), grant(RECEIPT), set_flag(MOVED)), next_scene=DONE)
     source.add(INSUFFICIENT, "6.11", (("label", "凜身上的信用點不夠。燈的母親今晚繼續在病房外側休息。"),), when=ready, mode="animated")
 
     source.add("ch6_t_bed_caregiver", "6.11", (("caregiver", "今晚先睡外面這床，沒有人會來趕。要搬的話，東西我幫她收好。"),),

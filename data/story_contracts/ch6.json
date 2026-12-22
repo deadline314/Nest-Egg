@@ -840,7 +840,22 @@
             "id": "ch6_jacket_hung",
             "value": true
           }
-        ]
+        ],
+        "repeatable": true,
+        "repeat_condition": {
+          "all": [
+            {
+              "flag": "ch6_shen_call_answered",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_jacket_hung",
+                "equals": true
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1324,9 +1339,9 @@
       ],
       "role": "boundary",
       "rule": {
-        "policy": "main_terminal_results_v1",
+        "policy": "main_source_results_continuation_v1",
         "mode": "animated",
-        "then": "",
+        "then": "ch6_t_bed_moved",
         "when": {
           "all": [
             {
@@ -1371,6 +1386,30 @@
             "value": true
           }
         ]
+      }
+    },
+    {
+      "id": "ch6_t_bed_moved",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_bed_phone.tres",
+      "levels": [
+        "res://data/levels/ch6_ward_reception.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "flag": "ch6_lamp_bed_moved",
+          "equals": true
+        },
+        "operations": [],
+        "repeatable": true,
+        "repeat_condition": {
+          "flag": "ch6_lamp_bed_moved",
+          "equals": true
+        }
       }
     },
     {

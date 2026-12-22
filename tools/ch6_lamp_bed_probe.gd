@@ -80,7 +80,7 @@ func _find_and_move(store: RunSaveStore) -> void:
 	_check(not GameState.has_flag(MOVED) and Progression.credits == PRICE - 1, "putting it off changes nothing")
 	_check(Story.price_of(BED_PAY) == PRICE and Story.price_of(BED_OFFER) == 0, "the choice knows the price it lists")
 	await _service(BED_PHONE, ["pay"])
-	_check(_played.has("ch6_t_bed_insufficient") and not GameState.has_flag(MOVED) and Progression.credits == PRICE - 1 and not StoryItems.owns(BED_RECEIPT),
+	_check(_played.has("ch6_t_bed_insufficient") and not _played.has("ch6_t_bed_moved") and not GameState.has_flag(MOVED) and Progression.credits == PRICE - 1 and not StoryItems.owns(BED_RECEIPT),
 			"without enough credits she stays where she is")
 	_check_bed(true)
 	Progression.credits = PRICE + 250

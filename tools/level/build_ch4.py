@@ -257,11 +257,11 @@ def _reception():
     area.stand(43, "Ⅵ")
     area.stand(49, "Ⅶ")
     area.prop("clinic__waiting_chairs", 13)
-    area.prop("clinic__reception_window", 23, y=15, support="wall")
-    area.prop("clinic__reading_desk", 23)
+    area.prop("clinic__reception_window", 21)   # 照護者（27）站在櫃台旁邊，螢幕不在她的臉後面
     area.prop("nursing_ward__folded_wheelchair", 29)   # 推來就沒有人來接回去的輪椅（BG-140）
     area.prop("clinic__fern_pot", 37)
     area.prop("clinic__water_dispenser", 39)
+    area.prop("clinic__reading_desk", 46)
     return area
 
 

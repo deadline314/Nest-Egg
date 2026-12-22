@@ -556,7 +556,7 @@
   "clinic__queue_number_display": "wall_decor",
   "clinic__quote_plaque": "wall_decor",
   "clinic__reading_desk": "table",
-  "clinic__reception_window": "counter",
+  "clinic__reception_window": "structure",
   "clinic__report_cabinet": "tall_storage",
   "clinic__waiting_chairs": "seat",
   "clinic__water_dispenser": "appliance",

@@ -111,6 +111,8 @@ def _rule_valid(role, rule):
         return False
     if not isinstance(rule["policy"], str) or rule["policy"] not in POLICIES or not isinstance(rule["then"], str) or rule["then"] and not _id(rule["then"]):
         return False
+    if bool(rule["then"]) == (rule["policy"] == "main_terminal_results_v1"):
+        return False   # 有接續的要用 continuation 規則，沒有接續的用 terminal；配錯時遊戲會停在這一段、存不進去
     if "mode" in rule and rule["mode"] not in ("animated", "dialogue", "bubbles"):
         return False
     if "flag" in rule and (not isinstance(rule["flag"], str) or rule["flag"] and not _id(rule["flag"])) or "repeatable" in rule and not isinstance(rule["repeatable"], bool):

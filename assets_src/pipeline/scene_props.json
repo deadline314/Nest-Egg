@@ -10232,15 +10232,18 @@
      "soft": 1.5
     }
    ],
+   "data": {
+    "glow_intensity": 0.7
+   },
    "texture_scale": 8,
    "prompt": "A clinic registration counter seen from the front: a pale grey counter with a sliding glass window panel and a small curved metal slot tray at the bottom, behind the glass an empty chair and a computer monitor with a pale blue screen, a sign with the Chinese word 掛號 above it, a small bell and a pen on a chain, cold fluorescent shine, proportions about six wide to five tall.",
    "anchor": {
     "size": [
-     64.8,
-     54.0
+     113.4,
+     94.5
     ]
    },
-   "height_m": 1.8,
+   "height_m": 3.15,
    "new": {
     "display_name": "掛號窗口",
     "category": "scene"

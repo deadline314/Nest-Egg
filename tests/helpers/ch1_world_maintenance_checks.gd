@@ -140,12 +140,15 @@ static func _switch_and_pump_select_one_target(s: TestSuite) -> void:
 	level.player.global_position = gate_switch.global_position + Vector2(1.0, 0.0)
 	await s.physics_frames(8)
 	# 互動提示選誰是每個畫出來的影格算一次（CinematicFraming.interaction_prompt_target）；負載高時好幾個物理影格
-	# 會擠在同一個畫出來的影格裡，只等物理影格會讀到搬家前選好的對象。再等兩個畫出來的影格。
-	await s.frames(2)
+	# 會擠在同一個畫出來的影格裡，會讀到搬家前選好的對象。等到選中的是閘門，最多等 60 個畫出來的影格。
+	var waited := 0
+	while waited < 60 and not (gate_switch._prompt._player_near() and not pump._prompt._player_near()):
+		await s.frames(1)
+		waited += 1
 	Story.reset_active_presentation(&"maintenance_overlap_ready")
 	Story.auto_skip = false
 	s.check(gate_switch._player_in_range and pump.interaction_available(), "the actual switch and pump interaction ranges overlap")
-	s.check(gate_switch._prompt._player_near() and not pump._prompt._player_near(), "only the gate advertises the shared key in the overlap")
+	s.check(gate_switch._prompt._player_near() and not pump._prompt._player_near(), "only the gate advertises the shared key in the overlap (after %d drawn frames, selected: %s)" % [waited, Story.framing.interaction_prompt_target()])
 	await s.runner.get_tree().create_timer(0.2).timeout
 	s.check(gate_switch._prompt._alpha > 0.9, "the original gate prompt has faded in before the player moves")
 	await s.runner._press_action(&"interact")

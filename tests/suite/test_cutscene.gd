@@ -60,6 +60,7 @@ func run() -> void:
 	await preload("res://tests/helpers/kitchen_choreography_checks.gd").run(self)
 	await _test_pawnshop_towel_contact()
 	_test_paid_choice_lists_balance()
+	await _test_bed_payment_checks_credits_first()
 	await preload("res://tests/helpers/s13_transport_checks.gd").run(self)
 	preload("res://tests/helpers/stage_prop_parent_checks.gd").run(self)
 	preload("res://tests/helpers/stage_prop_hold_checks.gd").run(self)
@@ -1877,3 +1878,44 @@ func _test_paid_choice_lists_balance() -> void:
 	check(player._option_note({"explanation": "E", "target": ""}) == "E", "an option that costs nothing keeps its own line")
 	player.free()
 	Progression.credits = before
+
+
+## 轉床：錢不夠時聽不到「轉床辦好了」，什麼都不動；帶夠錢回來還能付（NE-573）。
+func _test_bed_payment_checks_credits_first() -> void:
+	const PAY := &"ch6_t_bed_pay"
+	const PAID := &"ch6_t_bed_moved"
+	const SHORT := &"ch6_t_bed_insufficient"
+	const RECEIPT := &"ch6_bed_transfer_receipt"
+	var previous_auto := Story.auto_skip
+	var previous_flags := GameState.world_flags.duplicate(true)
+	var previous_items := StoryItems.snapshot()
+	var previous_progress := Progression.snapshot()
+	var previous_seen := Story.progress_snapshot()
+	Progression.reset_run()
+	Story.auto_skip = true
+	for flag: StringName in [&"ch6_lamp_bed_asked", &"ali_call_relayed", &"ch6_lamp_bed_found", &"ch6_lamp_bed_care_agreed"]:
+		GameState.set_flag(flag, true, false)
+	GameState.set_flag(&"ch6_lamp_bed_moved", false, false)
+	var played: Array[StringName] = []
+	var note := func(id: StringName, _mode: StringName) -> void: played.append(id)
+	Story.scene_started.connect(note)
+	var price := Story.price_of(PAY)
+	check(price > 0 and not str(Story.scene_lines(PAY)).contains("辦好"), "the line that takes the credits does not claim the transfer is done")
+	Progression.credits = price - 1
+	for attempt in 2:
+		played.clear()
+		check(Story.play(PAY, false), "try %d: she tries to pay" % attempt)
+		await frames(6)
+		check(played == [PAY, SHORT], "try %d: only the shortfall is heard: %s" % [attempt, played])
+		check(Progression.credits == price - 1 and not GameState.has_flag(&"ch6_lamp_bed_moved") and not StoryItems.owns(RECEIPT), "try %d: credits, bed and bag are untouched" % attempt)
+	Progression.credits = price
+	played.clear()
+	check(Story.play(PAY, false), "with enough credits she can pay after being refused")
+	await frames(6)
+	check(played == [PAY, PAID] and Progression.credits == 0 and GameState.has_flag(&"ch6_lamp_bed_moved") and StoryItems.owns(RECEIPT), "the transfer is announced once it is paid: %s" % [played])
+	Story.scene_started.disconnect(note)
+	Story.auto_skip = previous_auto
+	GameState.world_flags = previous_flags
+	StoryItems.restore(previous_items)
+	Progression.restore(previous_progress, false)
+	Story.restore_progress(previous_seen)
