@@ -1,13 +1,11 @@
 class_name BossBar
 extends Control
-## 頭目血條：名牌 + 分段血條 + 階段刻度。登場時從中間往兩側展開，跨過階段刻度時閃一下。
+## 頭目血條：名牌 + 分段血條 + 階段刻度。登場時淡入，跨過階段刻度時閃一下。
 ## 接收比例、名稱與階段刻度，無須持有頭目物件。
 
 const SIZE := Vector2(320, 30)
 const SEGMENTS := 24
-const OPEN_TIME := 0.5
 const FLASH_TIME := 0.35
-const CLOSE_TIME := 0.3
 const BAR_TOP := 16.0
 const BAR_HEIGHT := 7.0
 const DEFAULT_PHASE_MARKS: PackedFloat64Array = [0.5]
@@ -104,18 +102,11 @@ func open(display_name: String, start_ratio := 1.0) -> void:
 	visible = true
 	_kill_tween()
 	if Settings.get_reduce_ui_motion():
-		scale = Vector2.ONE
 		modulate.a = 1.0
-	elif Settings.get_reduce_flashes():
-		scale = Vector2.ONE
+	else:
 		modulate.a = 0.0
 		_tween = create_tween()
-		_tween.tween_property(self, "modulate:a", 1.0, OPEN_TIME)
-	else:
-		scale = Vector2(0.04, 1.0)
-		modulate.a = 1.0
-		_tween = create_tween()
-		_tween.tween_property(self, "scale:x", 1.0, OPEN_TIME).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		UiStyle.ease_tween(_tween.tween_property(self, "modulate:a", 1.0, UiStyle.duration("emphasis")), &"out")
 	queue_redraw()
 
 
@@ -137,7 +128,7 @@ func close() -> void:
 		hide()
 		return
 	_tween = create_tween()
-	_tween.tween_property(self, "modulate:a", 0.0, CLOSE_TIME)
+	UiStyle.ease_tween(_tween.tween_property(self, "modulate:a", 0.0, UiStyle.duration("exit")), &"in")
 	_tween.tween_callback(func() -> void: visible = false)
 
 
@@ -172,7 +163,7 @@ func _quiet_feedback() -> bool:
 
 func _sync_display() -> void:
 	if Settings.get_reduce_ui_motion() and _tween != null and _tween.is_running():
-		_tween.custom_step(OPEN_TIME + CLOSE_TIME)
+		_tween.custom_step(UiStyle.duration("emphasis") + UiStyle.duration("exit"))
 	var quiet := _quiet_feedback()
 	_bar.set_pulse(visible and not quiet and _ratio <= 0.2 and _ratio > 0.0)
 	if quiet:

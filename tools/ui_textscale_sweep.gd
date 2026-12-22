@@ -56,7 +56,7 @@ func _run() -> void:
 	await _frames(4)
 	station._open()
 	# 用實際時間等開啟動畫（淡入與掃描線）跑完：GPU 很快時 30 影格不到動畫長度，會拍到半透明的過渡畫面。
-	await get_tree().create_timer(InventoryScreen.OPEN_TIME + 0.4, true, false, true).timeout
+	await get_tree().create_timer(UiStyle.duration("enter") + 0.4, true, false, true).timeout
 	await _frames(2)
 	await _capture("shop", station._screen)
 	print("UI_TEXTSCALE_SWEEP issues=", _issues.size())

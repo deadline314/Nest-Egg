@@ -11,8 +11,6 @@ signal action_hovered(hint: String)
 ## 說明是否超出面板（要不要提示可以捲動）改變了。
 signal scroll_needed_changed
 
-const POP_FROM := 0.9
-const POP_TIME := 0.16
 const FADE_FROM := 0.35
 const BODY_MIN_WIDTH := 180.0
 const PLATE := Vector2(92, 76)
@@ -135,7 +133,7 @@ func _draw() -> void:
 	draw_polyline_colors(PackedVector2Array([Vector2(0.5, 0), Vector2(0.5, size.y)]), PackedColorArray([line, Color(line, 0.0)]), 1.0)
 
 
-## 顯示一個項目；animate = true 時圖示彈出、內容淡入。entry 為 null 時顯示 empty_text。
+## 顯示一個項目；animate = true 時內容淡入。entry 為 null 時顯示 empty_text。
 func show_entry(entry: InventoryEntry, empty_text := "", animate := true) -> void:
 	_empty.text = empty_text
 	_empty.visible = entry == null
@@ -178,15 +176,11 @@ func _pop_in() -> void:
 	if _tween != null and _tween.is_valid():
 		_tween.kill()
 	if Settings.get_reduce_ui_motion():
-		_plate.scale = Vector2.ONE
 		_layout.modulate.a = 1.0
 		return
-	_plate.pivot_offset = PLATE * 0.5
-	_plate.scale = Vector2.ONE * POP_FROM
 	_layout.modulate.a = FADE_FROM
-	_tween = create_tween().set_parallel(true)
-	_tween.tween_property(_plate, "scale", Vector2.ONE, POP_TIME).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_tween.tween_property(_layout, "modulate:a", 1.0, POP_TIME)
+	_tween = create_tween()
+	UiStyle.ease_tween(_tween.tween_property(_layout, "modulate:a", 1.0, UiStyle.duration("enter")), &"out")
 
 
 func _on_overflow_changed(below: bool, above: bool) -> void:

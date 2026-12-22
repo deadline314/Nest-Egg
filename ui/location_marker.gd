@@ -9,14 +9,9 @@ extends CanvasLayer
 
 signal finished
 
-## 第一次到訪：細軌畫出、地名淡入、第二行淡入、停留、淡出（秒）。
-const RAIL_TIME := 0.28
-const NAME_DELAY := 0.12
-const NAME_TIME := 0.5
-const SUB_DELAY := 0.22
+## 第一次到訪：細軌畫出、地名淡入、第二行淡入、停留、淡出。淡入淡出的長度照介面規範（UiStyle.duration）；這裡只有停留的秒數。
 const HOLD_FIRST := 2.8
 const HOLD_REVISIT := 1.4
-const FADE_OUT := 0.9
 ## 地名淡入時從外側滑進來的距離（畫面像素）。
 const SLIDE := 6.0
 ## 版面（畫面像素）：外緣和同一側的操作說明對齊（hud.gd 的操作說明離畫面邊 12、上緣離底邊 34），
@@ -158,21 +153,23 @@ func _ready() -> void:
 
 func _start() -> void:
 	var still := Settings.get_reduce_ui_motion()
+	var fade := UiStyle.duration("emphasis")
+	var delay := UiStyle.duration("enter")
 	_tween = create_tween()
 	_tween.set_pause_mode(Tween.TWEEN_PAUSE_STOP)
 	_tween.set_parallel(true)
 	if still:
 		_set_rail(1.0)
-		_tween.tween_method(_set_text, 0.0, 1.0, NAME_TIME)
+		_tween.tween_method(_set_text, 0.0, 1.0, fade)
 		if _sub_label.visible:
-			_tween.tween_method(_set_sub, 0.0, 1.0, NAME_TIME)
+			_tween.tween_method(_set_sub, 0.0, 1.0, fade)
 	else:
-		_tween.tween_method(_set_rail, 0.0, 1.0, RAIL_TIME).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-		_tween.tween_method(_set_text, 0.0, 1.0, NAME_TIME).set_delay(NAME_DELAY).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		_tween.tween_method(_set_rail, 0.0, 1.0, fade).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		_tween.tween_method(_set_text, 0.0, 1.0, fade).set_delay(delay).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 		if _sub_label.visible:
-			_tween.tween_method(_set_sub, 0.0, 1.0, NAME_TIME).set_delay(NAME_DELAY + SUB_DELAY)
+			_tween.tween_method(_set_sub, 0.0, 1.0, fade).set_delay(delay * 2.0)
 	_tween.chain().tween_interval(HOLD_REVISIT if revisit else HOLD_FIRST)
-	_tween.chain().tween_method(_set_envelope, 1.0, 0.0, FADE_OUT).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+	_tween.chain().tween_method(_set_envelope, 1.0, 0.0, fade).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 	_tween.chain().tween_callback(_done)
 
 
@@ -211,8 +208,13 @@ func _apply_alpha() -> void:
 
 ## 從出現到釋放要多久（秒，不含暫停的時間）。
 func lifetime() -> float:
-	var appear := NAME_DELAY + NAME_TIME + (SUB_DELAY if not revisit and not secondary.is_empty() else 0.0)
-	return maxf(appear, RAIL_TIME) + (HOLD_REVISIT if revisit else HOLD_FIRST) + FADE_OUT
+	return appear_seconds() + (HOLD_REVISIT if revisit else HOLD_FIRST) + UiStyle.duration("emphasis")
+
+
+## 從出現到每一行都看得清楚要多久（秒）。
+func appear_seconds() -> float:
+	var delay := UiStyle.duration("enter")
+	return UiStyle.duration("emphasis") + delay * (2.0 if not revisit and not secondary.is_empty() else 1.0)
 
 
 ## 目前可見的程度（工具與測試用）：地名淡入的程度乘上整體淡出。

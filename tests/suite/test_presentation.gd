@@ -181,7 +181,7 @@ func _test_marker() -> void:
 	check(marker._sub_label.visible and marker._name_label.get_theme_font(&"font") == Typography.font(&"title")
 		and marker._sub_label.get_theme_font(&"font") == Typography.font(&"label"), "第一次到訪有第二行；地名用畫面標題、第二行用外文標籤的字體")
 	check(marker._slider.position.x < 0.0, "地名從左邊滑入")
-	await runner.get_tree().create_timer(LocationMarker.NAME_DELAY + LocationMarker.NAME_TIME + 0.2).timeout
+	await runner.get_tree().create_timer(marker.appear_seconds() + 0.2).timeout
 	check(marker.presentation_alpha() > 0.99 and is_zero_approx(marker._slider.position.x), "淡入後停在原位")
 	check(PromptLayout._obstacles.has(marker) and marker.prompt_obstacle_rect().has_area(), "顯示中的標示讓世界提示避開")
 	# 判讀優先：玩家站進標示的範圍時，標示淡到很低；離開後恢復。

@@ -268,7 +268,7 @@ static func _actual_hud_obstacles(suite: TestSuite) -> void:
 	card.place_name = "碼頭倉庫"
 	card.secondary = "DOCK WAREHOUSE"
 	suite.runner.add_child(card)
-	await suite.runner.get_tree().create_timer(LocationMarker.NAME_DELAY + LocationMarker.NAME_TIME + 0.1).timeout
+	await suite.runner.get_tree().create_timer(card.appear_seconds() + 0.1).timeout
 	var card_id := card.get_instance_id()
 	var card_rect := card.prompt_obstacle_rect()
 	var card_screen := card.get_viewport().get_canvas_transform() * card_rect

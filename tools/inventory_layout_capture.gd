@@ -64,10 +64,10 @@ func _run() -> void:
 	Progression.add_credits(1280)
 	var inventory: InventoryScreen = level._inventory
 	inventory.open()
-	await _wait(InventoryScreen.OPEN_TIME + 0.4)
+	await _wait(UiStyle.duration("enter") + 0.4)
 	for tab in inventory._pages.size():
 		inventory.select_tab(tab)
-		await _wait(InventoryScreen.PAGE_SLIDE_TIME + 0.3)
+		await _wait(UiStyle.duration("enter") + 0.3)
 		await _capture("tab%d" % tab, inventory)
 	inventory.close()
 	await _wait(0.5)
@@ -86,7 +86,7 @@ func _run() -> void:
 	level._entities.add_child(station)
 	await _frames(4)
 	station._open()
-	await _wait(InventoryScreen.OPEN_TIME + 0.4)
+	await _wait(UiStyle.duration("enter") + 0.4)
 	await _capture("shop", station._screen)
 	print("INVENTORY_LAYOUT issues=%d" % _issues.size())
 	for issue in _issues:

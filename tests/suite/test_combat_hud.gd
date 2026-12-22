@@ -114,12 +114,12 @@ func _test_boss_bar() -> void:
 	check(not bar.is_open(), "沒有頭目時血條不顯示")
 	EventBus.boss_started.emit("測試頭目", 100)
 	await frames(2)
-	check(bar.is_open() and bar.scale.x < 1.0, "頭目登場時血條從中間開始展開")
+	check(bar.is_open() and bar.modulate.a < 1.0, "頭目登場時血條淡入")
 	for i in 90:
 		await runner.get_tree().physics_frame
-		if bar.scale.x >= 0.99:
+		if bar.modulate.a >= 0.99:
 			break
-	check(bar.scale.x >= 0.99, "展開完成後是完整寬度")
+	check(bar.modulate.a >= 0.99 and bar.scale == Vector2.ONE, "淡入後完整顯示")
 	EventBus.boss_health_changed.emit(70, 100)
 	check(is_equal_approx(bar.ratio(), 0.7) and bar._flash == 0.0, "還沒跨過刻度時不閃")
 	EventBus.boss_health_changed.emit(49, 100)
@@ -159,7 +159,7 @@ func _test_boss_bar_accessibility() -> void:
 	Settings.set_reduce_ui_motion(false)
 	Settings.set_reduce_flashes(false)
 	EventBus.boss_started.emit("測試頭目", 100)
-	check(bar.scale.x < 1.0, "normal mode still starts the boss bar animation")
+	check(bar.modulate.a < 1.0 and bar.scale == Vector2.ONE, "normal mode still starts the boss bar animation")
 	Settings.set_reduce_ui_motion(true)
 	check(bar.visible and bar.scale == Vector2.ONE and bar.modulate.a == 1.0,
 			"switching reduced motion on finishes an active opening animation")

@@ -8,10 +8,7 @@ extends CanvasLayer
 signal opened
 signal closed
 
-const OPEN_TIME := 0.24
-const CLOSE_TIME := 0.1
-const PAGE_SLIDE := 22.0
-const PAGE_SLIDE_TIME := 0.15
+const PAGE_SLIDE := 10.0
 const MESSAGE_TIME := 2.4
 const MARGIN := Vector2(24, 10)
 const HEADER_HEIGHT := 34.0
@@ -405,8 +402,9 @@ func _show_page(index: int, animate: bool) -> void:
 		page.position.x = PAGE_SLIDE
 		page.modulate.a = 0.0
 		_page_tween = create_tween().set_parallel(true)
-		_page_tween.tween_property(page, "position:x", 0.0, PAGE_SLIDE_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		_page_tween.tween_property(page, "modulate:a", 1.0, PAGE_SLIDE_TIME)
+		var slide := UiStyle.duration("enter")
+		UiStyle.ease_tween(_page_tween.tween_property(page, "position:x", 0.0, slide), &"out")
+		_page_tween.tween_property(page, "modulate:a", 1.0, slide)
 	_show_hint(page.current_hint())
 
 
