@@ -23425,6 +23425,652 @@
     "broadcast_roof__generator_unit.png": "cb727ba78144d2210942214d0a1c57e4548b265a45802ba54d11db7fe6dacf56",
     "broadcast_roof__generator_unit_n.png": "d5861b764c021ced2e1fd6c4edc7bcffa4e923b4c26bfbf19a4f1695d85696f3"
    }
+  },
+  "market_rent_window_set": {
+   "texture": "art/environment/scenes/market_rent_window_set.webp",
+   "source_sha256": "3cda184677117e502d9d4250e25ca710baecc6b42ff1c98d4c0e3d99cad9ed48",
+   "source_commit": "d02d1d307",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        400,
+        513
+       ],
+       [
+        407,
+        513
+       ],
+       [
+        407,
+        546
+       ],
+       [
+        400,
+        546
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "a429cb2aa510f0fdc810c77d69ede4d5636f72277ab4adf5cec71847b2d9d668"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        880,
+        473
+       ],
+       [
+        913,
+        473
+       ],
+       [
+        913,
+        515
+       ],
+       [
+        880,
+        515
+       ]
+      ]
+     ],
+     "fill": 70,
+     "record": {
+      "pixels_sha256": "c9a71eff049e8ab4b4fe8abe23f27dbd92da2632db5c4e60b2347a5a3bfe73f4"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       104,
+       116,
+       112
+      ],
+      "width": 1.3,
+      "strength": 0.75,
+      "wave": 0.3,
+      "lines": [
+       [
+        882,
+        476,
+        907,
+        476
+       ],
+       [
+        882,
+        481,
+        907,
+        481
+       ],
+       [
+        882,
+        486,
+        905,
+        486
+       ],
+       [
+        882,
+        491,
+        902,
+        491
+       ],
+       [
+        882,
+        498,
+        905,
+        498
+       ],
+       [
+        882,
+        502,
+        911,
+        502
+       ],
+       [
+        882,
+        507,
+        894,
+        507
+       ],
+       [
+        882,
+        512,
+        907,
+        512
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "235cd5773208b091bea0358e80d53bdea3b2c47b28ee99c782a3dc024607e822"
+     }
+    }
+   ],
+   "result_sha256": {
+    "market_rent_window_set.webp": "a003da01674defcf19ef0b0b33b4a5bef185af665ebfd8c42669eae96934aaea"
+   }
+  },
+  "terminal_room": {
+   "texture": "art/environment/stages/terminal_room.webp",
+   "source_sha256": "83c3a7a8aaec54067c0377b37c65a80da3dfb8737ce74a21250975d4af53ba7c",
+   "source_commit": "d02d1d307",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        80,
+        58
+       ],
+       [
+        88,
+        58
+       ],
+       [
+        108,
+        72
+       ],
+       [
+        108,
+        80
+       ],
+       [
+        100,
+        78
+       ],
+       [
+        80,
+        66
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "9a7d00863a5d05aafea5533abf54c30057f4d45785bf829c1a968ad43a009359"
+     }
+    }
+   ],
+   "result_sha256": {
+    "terminal_room.webp": "cef0e6f6f2c81d4fdaa54398b1f3d4e8e8ca050894e6fd86493dc1e2c81fdfe7"
+   }
+  },
+  "old_k_shop_dawn": {
+   "texture": "art/environment/stages/old_k_shop_dawn.webp",
+   "source_sha256": "dacb30d3010782e18a6ad1c92075087ad607f3dfad3e077907e71c2530149ba1",
+   "source_commit": "d02d1d307",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        417,
+        261
+       ],
+       [
+        451,
+        261
+       ],
+       [
+        451,
+        299
+       ],
+       [
+        417,
+        299
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "29a9ee2a5f1dad9fc3344f5771793d6e561f07e8fc43102970807ca696900b5c"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       48,
+       62,
+       70
+      ],
+      "width": 1.3,
+      "strength": 0.6,
+      "wave": 0.3,
+      "lines": [
+       [
+        421,
+        267,
+        438,
+        267
+       ],
+       [
+        421,
+        276,
+        448,
+        276
+       ],
+       [
+        421,
+        282,
+        446,
+        282
+       ],
+       [
+        421,
+        288,
+        449,
+        288
+       ],
+       [
+        421,
+        294,
+        436,
+        294
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "b6aecff140b35d078a12d56bb0a20d940bb9d9b9537addc50adafa378918a264"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        423,
+        311
+       ],
+       [
+        430,
+        311
+       ],
+       [
+        430,
+        361
+       ],
+       [
+        423,
+        361
+       ]
+      ]
+     ],
+     "fill": 70,
+     "record": {
+      "pixels_sha256": "7af553a9c7ffe30eaa68fb565feace8143d0fb96e7299f2fa8ebda7cf4c16b3e"
+     }
+    },
+    {
+     "name": "text_4",
+     "polys": [
+      [
+       [
+        440,
+        351
+       ],
+       [
+        445,
+        351
+       ],
+       [
+        445,
+        356
+       ],
+       [
+        440,
+        356
+       ]
+      ],
+      [
+       [
+        430,
+        309
+       ],
+       [
+        434,
+        309
+       ],
+       [
+        434,
+        313
+       ],
+       [
+        430,
+        313
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "2f04bb69196778bde48f9bc3fd60ac32c4bbc719b8c7aeefa6c6e6424ee3fc38"
+     }
+    },
+    {
+     "name": "text_5",
+     "polys": [
+      [
+       [
+        1364,
+        202
+       ],
+       [
+        1387,
+        187
+       ],
+       [
+        1387,
+        200
+       ],
+       [
+        1364,
+        214
+       ]
+      ],
+      [
+       [
+        1364,
+        221
+       ],
+       [
+        1392,
+        199
+       ],
+       [
+        1392,
+        223
+       ],
+       [
+        1364,
+        239
+       ]
+      ]
+     ],
+     "fill": 60,
+     "record": {
+      "pixels_sha256": "1b398e79b2569705b5da19dfb01897e7b94988a3f4c873695bc9db2daf14f8a9"
+     }
+    },
+    {
+     "name": "text_6",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       62,
+       60,
+       56
+      ],
+      "width": 1.4,
+      "strength": 0.7,
+      "wave": 0.3,
+      "lines": [
+       [
+        1366,
+        208,
+        1384,
+        197.5
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "37c6b327fe9f173bd16e6227b07738ccd0db861ef1824b58185b4daeb02ae471"
+     }
+    },
+    {
+     "name": "text_7",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       62,
+       60,
+       56
+      ],
+      "width": 1.8,
+      "strength": 0.7,
+      "wave": 0.3,
+      "lines": [
+       [
+        1366,
+        226,
+        1391,
+        210
+       ],
+       [
+        1366,
+        233,
+        1380,
+        224
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "a106221519d872013fcb4f9d83e725501a5f302a5da8c1aae8af8fb693c09b74"
+     }
+    },
+    {
+     "name": "text_8",
+     "polys": [
+      [
+       [
+        1431,
+        321
+       ],
+       [
+        1440,
+        321
+       ],
+       [
+        1440,
+        340
+       ],
+       [
+        1431,
+        340
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "94d1d8bd6dfea4a10be8f375cf0fdbe5d14770de599d481056b918eb4305e30f"
+     }
+    },
+    {
+     "name": "text_9",
+     "polys": [
+      [
+       [
+        1428,
+        376
+       ],
+       [
+        1443,
+        371
+       ],
+       [
+        1443,
+        388
+       ],
+       [
+        1428,
+        394
+       ]
+      ]
+     ],
+     "fill": 40,
+     "record": {
+      "pixels_sha256": "17f338a045926f2dd412cd54105c93f47763f657495832f409d3f65d1ae837b9"
+     }
+    },
+    {
+     "name": "text_10",
+     "polys": [
+      [
+       [
+        941,
+        196
+       ],
+       [
+        949,
+        196
+       ],
+       [
+        949,
+        209
+       ],
+       [
+        941,
+        209
+       ]
+      ],
+      [
+       [
+        941,
+        213
+       ],
+       [
+        951,
+        213
+       ],
+       [
+        951,
+        230
+       ],
+       [
+        941,
+        230
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "e3d3116463041aac41bdce03de2fb514ac076b2d6b58d6c20abe3041d29728b3"
+     }
+    },
+    {
+     "name": "text_11",
+     "polys": [
+      [
+       [
+        958,
+        302
+       ],
+       [
+        993,
+        302
+       ],
+       [
+        993,
+        314
+       ],
+       [
+        958,
+        314
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "5ffb51561d52365ea7b589ab938ecd104af1f7327fba1a7e52ca35c2a6cce9b3"
+     }
+    },
+    {
+     "name": "text_12",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       70,
+       74,
+       86
+      ],
+      "width": 1.3,
+      "strength": 0.65,
+      "wave": 0.3,
+      "lines": [
+       [
+        961,
+        305.5,
+        990,
+        305.5
+       ],
+       [
+        961,
+        310.5,
+        982,
+        310.5
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "a36c6ca2ca2e0fc25e1ca107b933b6c3172cfab8acded0e8aa94874ebf984bea"
+     }
+    },
+    {
+     "name": "text_13",
+     "polys": [
+      [
+       [
+        1043,
+        403
+       ],
+       [
+        1053,
+        403
+       ],
+       [
+        1053,
+        431
+       ],
+       [
+        1043,
+        431
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "ae9f2deda34a119a5ae1f9060a68787fdee03754d0dfb73480f01288d1fda14d"
+     }
+    },
+    {
+     "name": "text_14",
+     "polys": [
+      [
+       [
+        745,
+        205
+       ],
+       [
+        793,
+        205
+       ],
+       [
+        793,
+        219
+       ],
+       [
+        745,
+        219
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "1d9c4e4d05d6e6dc77dafa2935ccc9501618d96f4c93f03239050ca519425612"
+     }
+    }
+   ],
+   "result_sha256": {
+    "old_k_shop_dawn.webp": "6077eb05c0a3f4f530fd8313a530757a288fc53eea10f3a863a18162ec003650"
+   }
   }
  }
 }

@@ -163,7 +163,6 @@
 | `art/environment/scene_props/neon_market/neon_market__tv_stack_stall.png` | 線條 |
 | `art/environment/scene_props/accounting_lobby/accounting_lobby__contract_stand.png` | 線條 |
 | `art/environment/scene_props/ali_kitchen/ali_kitchen__recipe_notes.png` | 線條 |
-| `art/environment/scene_props/rent_window_contacts/window_painted_front.png` | 線條 |
 | `art/environment/scene_props/dock_warehouse/dock_warehouse__float_drum_crate.png` | 無 |
 | `art/environment/scene_props/dock_warehouse/dock_warehouse__wrapped_pallets.png` | 無 |
 | `art/environment/scene_props/mezzanine/mezzanine__exhaust_fan.png` | 無 |
@@ -217,7 +216,6 @@
 | `art/environment/scene_props/basement_door/basement_door__grey_coat_on_steps.png` | 必安 | ch5_basement_stair 第 29 欄 |
 | `art/environment/scene_props/ch5_shop/ch5_shop__tags_close.png` | 懷錶 3/12、雨衣 5/04 | 過場舞台 ch5_tags_insert |
 | `art/environment/scene_props/pawnshop_front/pawnshop_front__fare_jar.png` | 船錢 | ch1_pawnshop 第 37 欄；ch2_pawnshop 第 37 欄；ch3_pawnshop 第 37 欄；ch4_pawnshop 第 37 欄；ch5_pawnshop 第 37 欄；ch6_pawnshop 第 37 欄 |
-| `art/environment/scenes/ch3_ye_hand_written.webp` | 他叫阿翰。你愛他。 | 過場舞台 ch3_ye_hand_detail |
 | `art/items/icons/old_k_order.png` | K- |  |
 | `art/environment/props/crayon_drawing.png` | 姐姐跟我 | level_02 第 188 欄 |
 | `art/environment/props/height_marks.png` | 01–16 |  |
@@ -302,6 +300,8 @@
 | `art/environment/scene_props/tower_garden/tower_garden__notebook_lectern.png` | 她喜歡茉莉。不要問她昨天的事；早上先開窗。 |  |
 | `art/environment/scene_props/yong_hideout/yong_hideout__teller_cage.png` | 還款 | ch2_ledger_office 第 46 欄 |
 | `art/environment/scene_props/yong_hideout/yong_hideout__toy_corner.png` | 積木 P、N、Y（另一塊只露出一個弧形） | ch2_ledger_office 第 60 欄 |
+| `art/environment/scenes/ch3_ye_hand_written.webp` | 他叫阿翰。你愛他。 | 過場舞台 ch3_ye_hand_detail |
+| `art/environment/stages/ch3_ye_handwriting.png` | 他叫阿翰。你愛他。 |  |
 
 ## 四、線條，非文字，不修
 
@@ -329,18 +329,6 @@
 | `art/environment/props/bus_stop.png` | 紙張、標籤、貼紙上的線條 |
 | `art/environment/props/graffiti.png` | 紙張、標籤、貼紙上的線條 |
 | `art/environment/props/noodle_stall.png` | 紙張、標籤、貼紙上的線條 |
-| `art/environment/stages/terminal_room.webp` | 紙張、標籤、貼紙上的線條 |
-| `art/environment/stages/old_k_shop_dawn.webp` | 箱子壓印、牆上紙張 |
-| `art/environment/stages/transfer_corridor.webp` | 身高刻度線、門上告示 |
-| `art/environment/scenes/factory_office.webp` | 告示板、牆上紙張 |
-| `art/environment/scenes/nursing_ward.webp` | 佈告欄、告示 |
-| `art/environment/scenes/market_rent_window_set.webp` | 牆上公告 |
-| `art/environment/scenes/revival_lounge.webp` | 牆上告示、菜單、酒標 |
-| `art/environment/scenes/pawnshop_kitchen_contacts.png` | 月曆（點） |
-| `art/environment/scenes/pawnshop_kitchen_morning.webp` | 月曆（點） |
-| `art/environment/scenes/yong_hideout.webp` | 書背、火柴盒 |
-| `art/environment/scenes/yong_hideout_lights_off.webp` | 同上（熄燈版） |
-| `art/environment/scenes/lamp_control_room.webp` | 配電箱標籤 |
 | `art/characters/nurse/parts/torso.png` | 識別證 |
 | `art/characters/sweeper/parts/torso.png` | 條碼 |
 | `art/environment/scene_props/ch5_appendix/ch5_appendix__sheet.png` | 桌上那張附約 |
@@ -400,6 +388,30 @@
 | `art/environment/scene_props/mezzanine/mezzanine__hanging_cables.png` | ch1_vault 第 112 欄；ch1_warehouse 第 108 欄；ch3_mezzanine 第 48 欄 |
 | `art/environment/scene_props/revival_lounge/revival_lounge__round_table_stools.png` | ch1_lounge 第 14 欄；ch2_lounge_front 第 30 欄；ch4_revival_lounge 第 16 欄；ch5_revival_lounge 第 16 欄 |
 | `art/environment/scene_props/rooftop/rooftop__rain_collecting_barrel.png` | ch1_rooftop 第 34 欄；ch2_rooftop 第 34 欄；ch4_factory_roof 第 11 欄 |
+| `art/environment/scenes/abandoned_factory.webp` | 過場舞台 ch4_rail_handoff |
+| `art/environment/scenes/ali_kitchen.webp` | 過場舞台 ch1_pawnshop_kitchen、ch1_revival_lounge、ch2_guest_book_room |
+| `art/environment/scenes/basement.webp` | 過場舞台 ch1_pawnshop_front、ch2_pawnshop_counter、ch4_counter_note |
+| `art/environment/scenes/control_room.webp` | 過場舞台 ch6_lamp_control_room |
+| `art/environment/scenes/factory_office.webp` | 過場舞台 ch4_ledger_office |
+| `art/environment/scenes/lamp_control_room.webp` | 過場舞台 ch6_lamp_control_room |
+| `art/environment/scenes/market_rent_window.webp` | 過場舞台 ch2_rent_window |
+| `art/environment/scenes/market_rent_window_set.webp` | 過場舞台 ch2_rent_window |
+| `art/environment/scenes/nursing_ward.webp` | 過場舞台 ch4_bedside_tap |
+| `art/environment/scenes/pawnshop_kitchen_contacts.png` | 過場舞台 ch1_pawnshop_kitchen、ch3_pawnshop_kitchen_morning |
+| `art/environment/scenes/pawnshop_kitchen_morning.webp` | 過場舞台 ch3_pawnshop_kitchen_morning |
+| `art/environment/scenes/prologue_harbor_rain.webp` | 過場舞台 rainy_harbor |
+| `art/environment/scenes/prologue_harbor_rain_front.png` | 過場舞台 rainy_harbor |
+| `art/environment/scenes/recording_booth.webp` |  |
+| `art/environment/scenes/revival_lounge.webp` | 過場舞台 ch1_revival_lounge |
+| `art/environment/scenes/school_terminal.webp` |  |
+| `art/environment/scenes/tianqiong_corridor.webp` | 過場舞台 ch3_office_hall |
+| `art/environment/scenes/yong_hideout.webp` | 過場舞台 ch2_ledger_controls、ch2_ledger_dispute、ch2_ledger_office |
+| `art/environment/scenes/yong_hideout_lights_off.webp` | 過場舞台 ch2_medic_transport |
+| `art/environment/stages/ch4_homecoming_ledger_flat.png` | 過場舞台 ch4_pawnshop_return、ch5_offer_counter |
+| `art/environment/stages/old_k_shop_dawn.webp` | 過場舞台 old_k_shop_dawn |
+| `art/environment/stages/terminal_room.webp` | 過場舞台 terminal_room |
+| `art/environment/stages/transfer_corridor.webp` | 過場舞台 transfer_corridor |
+| `art/environment/scene_props/rent_window_contacts/window_painted_front.png` | 過場舞台 ch2_rent_window |
 
 ## 五、目前沒有任何關卡、過場或介面用到
 
@@ -422,6 +434,20 @@
 | `art/environment/scene_props/mezzanine/mezzanine__service_door.png` | 「夾層維修 非工作人員 禁止進入」對；門上綠燈牌像缺筆的「5」 | 假字，沒有用到 |
 | `art/environment/scene_props/nightmare_arena/nightmare_arena__crooked_tree.png` | 樹上掛的紙條寫滿假字 | 假字，沒有用到 |
 | `art/environment/scene_props/school_terminal/school_terminal__child_umbrella_pegs.png` | 傘上名牌的假字 | 假字，沒有用到 |
+| `art/environment/scenes/dawn_noodle_stall.webp` | 招牌假字 | 假字，沒有用到 |
+| `art/environment/scenes/dock_warehouse.webp` | 貨櫃上的假字 | 假字，沒有用到 |
+| `art/environment/scenes/gate_hall.webp` | 門牌假字 | 假字，沒有用到 |
+| `art/environment/scenes/harbor_plaza.webp` | 招牌假字 | 假字，沒有用到 |
+| `art/environment/scenes/harbor_street.webp` | 招牌假字 | 假字，沒有用到 |
+| `art/environment/scenes/market_day_rain.webp` | 兩側紅紙的假字 | 假字，沒有用到 |
+| `art/environment/scenes/mezzanine.webp` | 小牌子 | 假字，沒有用到 |
+| `art/environment/scenes/neon_market.webp` | 招牌假字 | 假字，沒有用到 |
+| `art/environment/scenes/nightmare_arena.webp` | 月曆上的假數字 | 假字，沒有用到 |
+| `art/environment/scenes/pawnshop_front_extended.webp` | 招牌假字 | 假字，沒有用到 |
+| `art/environment/scenes/rain_chase_alley.webp` | 招牌假字 | 假字，沒有用到 |
+| `art/environment/scenes/sluice_hall.webp` | 水位尺的假數字 | 假字，沒有用到 |
+| `art/environment/scenes/sunlit_district.webp` | 牆上的小記號 | 假字，沒有用到 |
+| `art/environment/scenes/suo_boat.webp` | 牌子背面的「7」 | 假字，沒有用到 |
 
 ## 六、防止再發生
 

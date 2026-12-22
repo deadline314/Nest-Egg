@@ -362,7 +362,10 @@ def main() -> int:
     folder = args.preview or texture.parent
     folder.mkdir(parents=True, exist_ok=True)
     for path, layer in made.items():
-        Image.fromarray(layer).save(folder / path.name, optimize=True)
+        if path.suffix == ".webp":  # 過場背景是有損的 webp：重存的品質比原本高，沒改到的地方看不出差別
+            Image.fromarray(layer).convert("RGBA" if (layer[..., 3] < 255).any() else "RGB").save(folder / path.name, quality=95, method=6)
+        else:
+            Image.fromarray(layer).save(folder / path.name, optimize=True)
     if not args.preview:
         if args.step:
             print("[text_cleanup] warning: --step without --preview wrote a partly cleaned texture")
