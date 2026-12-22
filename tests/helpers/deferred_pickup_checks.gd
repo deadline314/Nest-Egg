@@ -189,8 +189,9 @@ static func _rewards(s: EnemySuiteBase) -> void:
 		s.check(Progression.credits == before + 17, "two pickup notifications award enemy credits only once")
 	enemy.data.credit_value = 0
 	player.health.current = 1
-	SupplyDrops._streak = 50  # 一定掉
-	enemy._try_drop(false)
+	SupplyDrops._streak = 50
+	while SupplyDrops._streak != 0:  # 機率有上限，掉了才歸零
+		enemy._try_drop(false)
 	await s.frames(2)
 	drops = _pickups(owner)
 	s.check(drops.size() == 1 and drops[0] is HealthPickup and absf(drops[0].rest_position().x - 700) <= 30.0, "a hurt player gets exactly one repair beside the enemy")

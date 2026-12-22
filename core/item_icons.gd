@@ -25,6 +25,7 @@ const PORTRAIT_LAYERS: Array[StringName] = [&"hair_back", &"body", &"head", &"he
 
 
 static var _world_cache: Dictionary[String, Dictionary] = {}
+static var _world_scales: Dictionary = {}
 
 
 ## 消耗品與劇情道具的圖示（32×32）。
@@ -55,6 +56,7 @@ static func world(key: String) -> Dictionary:
 		if base != null:
 			var glow_path := WORLD_DIR.path_join(key + "_glow.png")
 			result = {"base": base, "glow": load(glow_path) as Texture2D if ResourceLoader.exists(glow_path) else null}
+			result["scale"] = _world_scale(key)
 			result["placed"] = ResourceLoader.exists(WORLD_DIR.path_join(key + "_n.png"))
 			if result["placed"]:
 				result["base"] = LitTextures.load_texture(base_path)
@@ -62,6 +64,22 @@ static func world(key: String) -> Dictionary:
 				result["outline"] = _world_outline(base)
 	_world_cache[key] = result
 	return result
+
+
+## 這張小圖畫多大的倍率；資料壞掉或寫錯時記錄並照原本大小畫。
+static func _world_scale(key: String) -> float:
+	var path := WORLD_DIR.path_join("sizes.json")
+	if _world_scales.is_empty():
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+		var listed: Variant = parsed.get("scale") if parsed is Dictionary else null
+		if not listed is Dictionary:
+			push_error("[ItemIcons] 讀不到 %s 的 scale，地上的東西照原本大小畫。" % path)
+		_world_scales = listed if listed is Dictionary and not (listed as Dictionary).is_empty() else {"": 1.0}
+	var value: Variant = _world_scales.get(key, 1.0)
+	if not value is float or value <= 0.0 or value > 1.0:
+		push_error("[ItemIcons] %s/scale/%s 要是 0 到 1 之間的數字，現在是 %s，照原本大小畫。" % [path, key, value])
+		return 1.0
+	return value
 
 
 ## 貼著輪廓的細線（半個世界像素寬），每張小圖只建一次、之後共用；不是整件發光。

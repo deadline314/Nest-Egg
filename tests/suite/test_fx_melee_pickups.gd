@@ -62,6 +62,7 @@ func run() -> void:
 	await _test_pickup_collect()
 	await preload("res://tests/helpers/deferred_pickup_checks.gd").run(self)
 	await preload("res://tests/helpers/supply_drop_checks.gd").run(self)
+	await preload("res://tests/helpers/hand_over_checks.gd").run(self)
 	await _test_explosion_budget()
 
 
@@ -103,6 +104,13 @@ func _test_pickup_outline() -> void:
 func _test_placed_pickup() -> void:
 	var flyer := ItemIcons.world("doc_flyer")
 	check(flyer.get("placed", false) and flyer["base"] is CanvasTexture and not flyer.has("outline"), "the leaflet on the street is lit by lamps and has no contour")
+	var listed: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://art/items/world/sizes.json"))["scale"]
+	for key: String in listed:
+		var sprite := ItemIcons.world(key)
+		check(not sprite.is_empty() and is_equal_approx(sprite["scale"], listed[key]), "%s has a size and a picture" % key)
+	for key: String in ["credits_small", "credits_large", "ammo_box", "repair_pack"]:
+		var used := (ItemIcons.world(key)["base"] as Texture2D).get_image().get_used_rect()
+		check(used.size.x * ItemIcons.WORLD_SIZE.x / 96.0 * float(ItemIcons.world(key)["scale"]) <= 11.0, "%s stays small enough to pick up with one hand" % key)
 	check(not ItemIcons.world("credits_small")["placed"], "ordinary pickups keep their contour and float")
 	var pickup := CollectiblePickup.new()
 	pickup.configure(load("res://data/story_items/doc_echo_flyer.tres") as StoryItemData)

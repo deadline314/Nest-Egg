@@ -1,0 +1,23 @@
+{
+ "description": "地上的東西畫多大（NE-578）：小圖原本占 24×24 世界像素，這裡是縮小的倍率，沒寫的照原本大小（長槍、長刀）。凜的頭寬約 9，一片信用晶片約 7。",
+ "scale": {
+  "credits_small": 0.34,
+  "credits_large": 0.42,
+  "ammo_box": 0.5,
+  "repair_pack": 0.5,
+  "med_injector": 0.45,
+  "shield_cell": 0.45,
+  "ch1_data_disk": 0.42,
+  "ch1_grey_cloth": 0.5,
+  "recording": 0.5,
+  "pistol": 0.55,
+  "melee_dagger": 0.75,
+  "doc_flyer": 0.6,
+  "doc_log": 0.55,
+  "doc_news": 0.6,
+  "doc_notice": 0.55,
+  "doc_stub": 0.45,
+  "document": 0.6,
+  "plug_hand_over": 0.62
+ }
+}

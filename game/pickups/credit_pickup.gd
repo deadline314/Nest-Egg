@@ -30,8 +30,6 @@ func _ready() -> void:
 	super._ready()
 	if cell != Vector2i(-1, -1):
 		add_to_group(WorldState.GROUP)
-	if _tossed:
-		scale = Vector2.ONE * TOSS_SCALE  # 一次散出好幾堆，每一堆小一點
 	if paid_by != &"":
 		Progression.story_transaction_committed.connect(func(id: StringName) -> void: _homing = _homing or id == paid_by)
 
@@ -72,7 +70,7 @@ func _fx_kind() -> StringName:
 	return &"credit"
 
 
-## 大堆信用點（40 以上）用整疊金幣的小圖，其餘用三枚一疊。
+## 一大筆是綁成一疊的信用晶片，其餘是一片。
 const LARGE_PILE_VALUE := 30
 
 

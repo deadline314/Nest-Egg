@@ -61,6 +61,7 @@ static func _in_level(s: EnemySuiteBase) -> void:
 	player.loadout.set_ammo(player.loadout.active_slot, 3, 0)
 	s.check(SupplyDrops.needs(player).keys() == [&"ammo"], "an empty magazine pouch asks for ammo")
 	var boss := s.spawn("res://data/enemies/warden.tres", 60.0)
+	boss.set_physics_process(false)  # 只看掉落，不讓它打人
 	boss._try_drop(false)
 	await s.physics_frames(2)
 	var piles: Array[Pickup] = []
@@ -71,7 +72,7 @@ static func _in_level(s: EnemySuiteBase) -> void:
 		elif node is AmmoPickup:
 			ammo = node
 	var total := piles.reduce(func(sum: int, pile: CreditPickup) -> int: return sum + pile.value, 0) as int
-	s.check(piles.size() >= 6 and total == boss.data.credit_value, "a boss scatters many piles that add up to its credits (%d piles, %d)" % [piles.size(), total])
+	s.check(piles.size() <= 3 and total == boss.data.credit_value, "a boss leaves at most three piles that add up to its credits (%d piles, %d)" % [piles.size(), total])
 	s.check(ammo != null and ammo.rest_position() != ammo.position, "a boss always leaves the supply she needs; a save records where it lands")
 	await s.physics_frames(40)
 	for pile in piles + ([ammo] if ammo != null else []):
@@ -96,6 +97,7 @@ static func _story_money(s: EnemySuiteBase, level: Level, player: Player) -> voi
 		if node is CreditPickup:
 			node.free()
 	var janus := s.spawn("res://data/enemies/grunt.tres", 60.0)
+	janus.set_physics_process(false)  # 只看掉落，不讓它打人
 	janus.data = janus.data.duplicate()
 	janus.data.story_credits = &"ch3_gate_disabled"
 	var payment := load("res://data/story_transactions/ch3_gate_disabled.tres") as StoryTransactionData
@@ -104,10 +106,10 @@ static func _story_money(s: EnemySuiteBase, level: Level, player: Player) -> voi
 	await s.physics_frames(40)
 	var piles := func() -> Array[Node]: return (level._entities.get_children() + level.get_children()).filter(func(node: Node) -> bool: return node is CreditPickup and node.paid_by == payment.id)
 	var shown: Array[Node] = piles.call()
-	s.check(shown.size() == 8 and shown.reduce(func(sum: int, pile: CreditPickup) -> int: return sum + pile.value, 0) == payment.credits_delta, "the money the story pays is on the ground (%d piles)" % shown.size())
+	s.check(shown.size() == 3 and shown.reduce(func(sum: int, pile: CreditPickup) -> int: return sum + pile.value, 0) == payment.credits_delta, "the money the story pays is on the ground (%d piles)" % shown.size())
 	player.teleport_to(shown[0].global_position)
 	await s.physics_frames(20)
-	s.check(piles.call().size() == 8 and Progression.credits == before, "it cannot be picked up before the story settles it")
+	s.check(piles.call().size() == 3 and Progression.credits == before, "it cannot be picked up before the story settles it")
 	s.check(level._capture_loose().all(func(entry: Dictionary) -> bool: return entry["kind"] != "credit"), "a save does not turn it into real money")
 	player.teleport_to(player.global_position + Vector2(-300.0, 0.0))
 	Progression.apply_story_transaction(payment)

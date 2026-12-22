@@ -18,6 +18,8 @@ extends CharacterBody2D
 ## 原點位於腳底。
 
 ## 敵人的槍口火焰比玩家的同一種槍小一些（畫面上同時有好幾個在開火），拋殼口在槍口後面幾像素。
+## 頭目登場時，其他人離主角至少這麼遠（世界像素，約兩個肩寬）。
+const GIVE_WAY_GAP := 56.0
 const ENEMY_FLASH := 0.8
 const CASING_PORT := 9.0
 ## 雷射瞄準最遠照到哪裡；面罩在頭骨起點的前方與上方幾像素（身高 40 像素時）。
@@ -57,8 +59,8 @@ const BODY_KICK_DECAY := 4.0
 const BODY_WOBBLE_HZ := 55.0
 const STALL_DROP := 70.0
 ## 掉落的信用點：每一堆大約多少，最多散成幾堆。
-const CREDITS_PER_PILE := 12.0
-const MAX_CREDIT_PILES := 8
+const CREDITS_PER_PILE := 30.0
+const MAX_CREDIT_PILES := 3
 ## 值這麼多錢以上的（頭目與小頭目），主角缺東西時一定掉一份補給。
 const SURE_SUPPLY_VALUE := 40
 ## 飛行機墜落：旋轉的弧度、往下掉的像素與時間。
@@ -149,6 +151,9 @@ var _vfx_state: StringName = &""
 var _gravity: float = 900.0
 var _flash_left := 0.0
 var _stun_left := 0.0
+## 被叫停（hush_for）：站直等著，不是暈眩；離玩家太近的往自己那一側退開。
+var _hushed := false
+var _give_way := 0
 ## 畏縮剩餘秒數、累積的衝擊力（韌性條），以及剛反應完不再被打斷的保護時間。
 var _flinch_left := 0.0
 var _death_tween: Tween
@@ -457,7 +462,7 @@ func _drive_rig(delta: float) -> void:
 	_rig_input.on_floor = is_on_floor() or not data.uses_gravity
 	_rig_input.facing = facing
 	_rig_input.aim_dir = _rig_aim()
-	_rig_input.staggered = _stun_left > 0.0
+	_rig_input.staggered = _stun_left > 0.0 and not _hushed
 	_rig_input.relaxed = _alert_left <= 0.0 and data.relaxed_states.has(String(fsm.current))
 	_rig_input.ready_yields = is_telegraphing()  # 開始瞄準就把手讓出來，預警的雷射不會跟著晃
 	_rig_input.ready_brace = telegraph_progress() if is_telegraphing() else 0.0
@@ -636,9 +641,9 @@ func _physics_process(delta: float) -> void:
 		velocity.y = minf(velocity.y + _gravity * delta, MAX_FALL_SPEED)
 	if _stun_left > 0.0:
 		_stun_left -= delta
-		velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
+		velocity.x = move_toward(velocity.x, _giving_way(), 600.0 * delta)
 		if not data.uses_gravity:
-			velocity = velocity.move_toward(Vector2.ZERO, 600.0 * delta)
+			velocity = velocity.move_toward(Vector2(_giving_way(), 0.0), 600.0 * delta)
 	elif _flinch_left > 0.0:
 		# 畏縮：動作暫停（預兆與狀態計時一起停），之後從原處繼續。
 		_flinch_left -= delta
@@ -862,11 +867,30 @@ func hush_for(seconds: float) -> void:
 		_telegraph_left = 0.0
 		_on_stunned()
 	_stun_left = seconds
+	_hushed = true
+
+
+## 頭目登場時，追進來的人不能站在主角身上（NE-577）：退到隔開一個人的距離；背後是牆就換邊。
+func _giving_way() -> float:
+	var target := _target()
+	if not _hushed or target == null:
+		return 0.0
+	var gap := global_position.x - target.global_position.x
+	if absf(gap) >= GIVE_WAY_GAP:
+		_give_way = 0
+		return 0.0
+	if _give_way == 0:
+		_give_way = 1 if gap > 0.0 else -1
+	elif is_on_wall() and get_wall_normal().x * _give_way < 0.0:
+		_give_way = -_give_way
+	facing = _give_way
+	return _give_way * maxf(60.0, data.move_speed)
 
 
 ## 讓敵人暈眩（停止 AI）。
 func stun(seconds: float) -> void:
 	_stun_left = maxf(_stun_left, seconds)
+	_hushed = false
 	_telegraph_left = 0.0
 	_on_stunned()
 

@@ -24,6 +24,14 @@ const OUTLINE_REST := 0.72
 const OUTLINE_NEAR := 1.0
 const OUTLINE_PULSE := 0.18
 const OUTLINE_FADE_SPEED := 5.0
+## 東西小，靠底下一小片柔光讓人注意到；走近時亮一點。
+const POOL_SIZE := Vector2(22.0, 6.0)
+const POOL_REST := 0.18
+const POOL_NEAR := 0.4
+## 掉在暗處時東西本身也要看得到：不受場景光的底圖疊這麼多。
+const BODY_LIFT := 0.4
+## 撿起時小圖收進手裡的時間。
+const TAKE_TIME := 0.16
 
 var _time := 0.0
 var _retry_left := RETRY_INTERVAL
@@ -39,7 +47,6 @@ var _player_ref := PlayerRef.new()
 ## 每一個的時間與高度不同，才不會排成一列飛出去。
 const TOSS_TIME := Vector2(0.34, 0.6)
 const TOSS_HEIGHT := Vector2(12.0, 38.0)
-const TOSS_SCALE := 0.72
 const TOSS_DROP := 320.0
 ## 落點比玩家最後站穩的地方低這麼多，就當作撿不到，改落在玩家那邊。
 const TOSS_TOO_LOW := 160.0
@@ -155,6 +162,10 @@ func _fly(delta: float) -> void:
 	global_position = global_position.move_toward(player.global_position if drawn else _toss_to, (_magnet_speed if drawn else 120.0) * delta)
 
 
+func _landed() -> bool:
+	return not _tossed or _toss_time >= _toss_duration
+
+
 ## 玩家現在用得到才會自己靠過去；用不到就留在地上。
 func _wanted(_player: Player) -> bool:
 	return true
@@ -202,6 +213,7 @@ func _draw_world_sprite(key: String) -> bool:
 	_placed = sprite.get("placed", false)
 	if sprite.is_empty():
 		return false
+	draw_set_transform_matrix(_icon_transform())
 	draw_texture_rect(sprite["base"], Rect2(Vector2(-ItemIcons.WORLD_SIZE.x * 0.5, -ItemIcons.WORLD_SIZE.y * 0.5 - 4.0), ItemIcons.WORLD_SIZE), false)
 	return true
 
@@ -231,9 +243,36 @@ func outline_strength() -> float:
 	return level
 
 
+## 照這張小圖的倍率縮小，底邊留在原來的高度。
+func _icon_transform() -> Transform2D:
+	var k: float = _world_sprite.get("scale", 1.0)
+	return Transform2D(0.0, Vector2(k, k), 0.0, _hover() + Vector2(0.0, 8.0 * (1.0 - k)))
+
+
+## 撿起的東西收進她手裡，不是原地消失。
+func _take_into_hand() -> void:
+	var player := _player_ref.get_player(get_tree())
+	if _world_sprite.is_empty() or player == null:
+		return
+	var icon := Sprite2D.new()
+	icon.texture = _world_sprite["base"]
+	var k: float = _world_sprite["scale"] * ItemIcons.WORLD_SIZE.x / icon.texture.get_width()
+	icon.scale = Vector2(k, k)
+	icon.z_index = z_index
+	get_parent().add_child(icon)
+	icon.global_position = to_global(_icon_transform() * Vector2(0.0, -4.0))
+	var from := icon.global_position
+	var tween := icon.create_tween().set_parallel()
+	tween.tween_method(func(t: float) -> void:
+		if is_instance_valid(player):
+			icon.global_position = from.lerp(player.global_position + Vector2(0.0, -26.0), t * t), 0.0, 1.0, TAKE_TIME)
+	tween.tween_property(icon, "scale", icon.scale * 0.5, TAKE_TIME)
+	tween.chain().tween_callback(icon.queue_free)
+
+
 ## 小圖目前的位置：一般拾取物上下浮動；擺在地上的東西（ItemIcons.world 的 placed）底邊貼著地面不動。
 func _hover() -> Vector2:
-	return Vector2(0, -8 + (0.0 if _placed else sin(_time * BOB_SPEED) * BOB_HEIGHT))
+	return Vector2(0, -8 + (0.0 if _placed else (sin(_time * BOB_SPEED) - 1.0) * BOB_HEIGHT * 0.5))
 
 
 ## 圖上發光印刷的亮度：擺在地上的東西沒有輪廓可以提醒，改成玩家靠近時印刷慢慢變亮。
@@ -264,6 +303,7 @@ func complete_collection() -> void:
 	if _collection_finished or is_queued_for_deletion():
 		return
 	_collection_finished = true
+	_take_into_hand()
 	PickupFx.collect(global_position + Vector2(0, -8), _fx_color(), _fx_kind())
 	Sfx.play(&"pickup", -6.0)
 	set_deferred(&"monitoring", false)
@@ -284,14 +324,21 @@ static func resolve_player(body: Node) -> Player:
 	return null
 
 
-## Emission never includes the reflective item body.
+## Emission leaves out the reflective item body, except a faint lift for loot lying in the dark.
 class _Emission:
 	extends Node2D
 	var pickup: Pickup
 
 	func _draw() -> void:
-		draw_set_transform(pickup._hover())
 		var sprite := pickup._world_sprite
+		if not pickup._placed and pickup._landed():
+			var pool := pickup._fx_color()
+			pool.a = lerpf(POOL_REST, POOL_NEAR, pickup._near)
+			draw_texture_rect(LightKit.soft_texture(), Rect2(Vector2(0.0, -1.0) - POOL_SIZE * 0.5, POOL_SIZE), false, pool)
+		if sprite.is_empty():
+			draw_set_transform(pickup._hover())
+		else:
+			draw_set_transform_matrix(pickup._icon_transform())
 		if not sprite.is_empty():
 			var base: Texture2D = sprite["base"]
 			var size := ItemIcons.WORLD_SIZE
@@ -303,6 +350,8 @@ class _Emission:
 				# 顏色帶一點物品自己的色調，不是每件都同一圈淺藍白。
 				var tint := Color(0.62, 0.85, 0.88).lerp(pickup._fx_color().lightened(0.4), 0.25)
 				draw_texture_rect(outline, Rect2(origin - pad, size + pad * 2.0), false, Color(tint, pickup.outline_strength()))
+			if not pickup._placed:
+				draw_texture_rect(base, Rect2(origin, size), false, Color(1.0, 1.0, 1.0, BODY_LIFT))
 			var glow: Texture2D = sprite["glow"]
 			if glow != null:
 				draw_texture_rect(glow, Rect2(origin, size), false, pickup._print_glow())
