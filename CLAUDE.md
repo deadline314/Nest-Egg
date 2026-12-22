@@ -14,9 +14,10 @@
 - 引擎：Godot 4.7（Forward+、HDR 2D）
 - 測試（無頭冒煙測試，輸出有腳本錯誤也算失敗）：
   - 平常用：`GODOT=/path/to/godot tools/run_tests_changed.sh`——依 git 更動挑出受影響的測試套件（`tools/select_tests.py`）再平行跑；只改文件或票就不跑
-  - 完整平行：`GODOT=/path/to/godot tools/run_tests_parallel.sh`（核心數 + 2 個程序，約 4 分鐘）；`--only=套件1,套件2` 指定套件
+  - 完整平行：`GODOT=/path/to/godot tools/run_tests_parallel.sh`（CI 用核心數 + 2 個程序，自己的電腦預設 3 個）；`--only=套件1,套件2` 指定套件
   - 循序跑全部：`GODOT=/path/to/godot tools/run_tests.sh`
   - 已知失敗清單在 `tests/known_failures.txt`：只有「新的失敗」讓平行測試與 CI 不通過；修好一項就從清單刪掉
+- 使用者會同時用這台電腦：測試與截圖都在背景跑。會開視窗的 Godot 一律經過 `python tools/comfyui/gpu_lock.py -- <命令>`（看不見的桌面、低優先權、不出聲），不直接開；要給人看或玩才設 `NEST_EGG_FOREGROUND=1`
 - 截圖：`godot --path . res://tools/screenshot.tscn -- --out=<絕對路徑> [--scenario=<名稱>]`
 
 ## 3. 工作流程

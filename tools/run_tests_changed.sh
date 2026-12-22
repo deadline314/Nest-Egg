@@ -2,7 +2,7 @@
 # 只跑「有更動到的範圍」的測試（平常開發、每張票交付前用這個）。
 # 用法：GODOT=/path/to/godot tools/run_tests_changed.sh [基準，預設 origin/main]
 # 依 git 的更動（相對基準的提交、未提交的修改、新檔案）挑出受影響的測試套件（tools/select_tests.py），
-# 再用 tools/run_tests_parallel.sh 平行跑；受影響的探針（tools/run_*.py，CI 的真實流程檢查）也一起跑（PROBE_JOBS 個同時，預設 4）。只改文件或票時沒有測試要跑。
+# 再用 tools/run_tests_parallel.sh 平行跑；受影響的探針（tools/run_*.py，CI 的真實流程檢查）也一起跑（PROBE_JOBS 個同時，預設 3）。只改文件或票時沒有測試要跑。
 # 挑選工具出錯（git 失敗、基準不存在、Python 當掉）時以失敗結束，不會當成「沒有測試要跑」。
 # 完整測試由 CI 負責（每小時＋每次推送，見 .github/workflows/tests.yml），也可以隨時用 tools/run_tests_parallel.sh 跑全部。
 set -uo pipefail
@@ -72,7 +72,7 @@ source tools/bounded_run.sh
 trap 'for job in $(jobs -p); do kill_tree "$job"; done; stop_bounded_children; exit 130' INT TERM HUP
 if [ -n "$PROBES" ]; then
 	PROBE_DIR="$(mktemp -d)"
-	JOBS="${PROBE_JOBS:-4}"
+	JOBS="${PROBE_JOBS:-3}"
 	echo "受影響的探針（$JOBS 個同時跑，紀錄在 $PROBE_DIR）：$PROBES"
 	run_probe() {
 		local runner="$1" name

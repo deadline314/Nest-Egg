@@ -2,7 +2,7 @@
 # 平行執行完整測試：把測試套件分成幾組，各組用獨立的 Godot 程序同時跑，總時間約等於最慢的那一組。
 # 用法：GODOT=/path/to/godot tools/run_tests_parallel.sh [--only=套件1,套件2,...] [組數]
 #   不給 --only 就跑全部；main 是開頭那一大段流程測試。平常開發用 tools/run_tests_changed.sh（只跑有更動到的範圍）。
-#   組數預設是 CPU 核心數 + 2（測試大多在等遊戲時間，不吃滿 CPU）；也可以用環境變數 SHARDS 指定。
+#   組數：CI 是 CPU 核心數 + 2；自己的電腦預設 3，優先權又比一般程式低，不影響前台使用。要快就給組數或環境變數 SHARDS。
 # 同一台電腦一次只跑一批（tools/test_run_lock.sh）：別的 worktree 正在跑時會排隊，等待時間不算在結果的時間裡。
 # 每組用自己的使用者資料夾（XDG_DATA_HOME／APPDATA），不會互相覆蓋存檔；套件的耗時記在 .godot/suite_times.txt，
 # 下次依耗時平均分組（第一次用預設估計）。輸出判斷與 run_tests.sh 相同（tools/test_filters.sh）。
@@ -23,7 +23,8 @@ for arg in "$@"; do
 	esac
 done
 CORES="$(nproc 2>/dev/null || echo 4)"
-SHARDS="${POSITIONAL[0]:-${SHARDS:-$((CORES + 2))}}"
+[ -n "${CI:-}" ] && DEFAULT_SHARDS=$((CORES + 2)) || DEFAULT_SHARDS=3
+SHARDS="${POSITIONAL[0]:-${SHARDS:-$DEFAULT_SHARDS}}"
 TIMES_FILE=".godot/suite_times.txt"
 DEFAULT_SECONDS=25
 DEFAULT_MAIN_SECONDS=240

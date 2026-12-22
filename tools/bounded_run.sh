@@ -51,7 +51,7 @@ run_bounded() {
 	local log="$1"
 	shift
 	local max_bytes=$((BOUNDED_LOG_MB * 1024 * 1024))
-	"$@" > "$log" 2>&1 &
+	nice -n 10 "$@" > "$log" 2>&1 &   # 讓出 CPU 給正在用這台電腦的人；Windows 上子程序也會是低於一般的優先權
 	local pid=$!
 	BOUNDED_PIDS+=("$pid")
 	local waited=0 reason=""
