@@ -896,7 +896,7 @@ def _guest_book(source: ProductionSource):
 # NE-530：坐著的 x 讓臀部後緣靠到右椅椅背（舞台 back_x），不是坐在座位前段；坐深讓臀部剛好落在座面上（seat_contact_scan --solve 量測）。
 # 坐深依各自的腿長在正式舞台上量：臀底要落在右椅座面上，不浮空也不陷進去。
 _SEATED_GUESTS = {
-    "S19": ("chen", "guest_chen", "ch2_t_s19_band", "ch2_t_s19_done", "坐下和阿梨談今晚想要的那一碗湯。", 0.367, 424.0),
+    "S19": ("chen", "guest_chen", "ch2_t_s19_band", "ch2_t_s19_done", "坐下和阿梨談今晚想要的那一碗湯。", 0.373, 424.0),
     "S20": ("hong", "guest_hong", "ch2_t_s20_letter", "ch2_t_s20_done", "坐下把想寫給朋友的話說完。", 0.432, 423.5),
 }
 
@@ -929,7 +929,7 @@ def _guest_book_frames(source: ProductionSource):
                                 pose="idle" if ident == "ch2_t_s18_ticket" else "sit",
                                 pose_reason="坐下和阿梨談今晚的晚飯。" if ident != "ch2_t_s18_ticket" else None,
                                 pose_support=support if ident != "ch2_t_s18_ticket" else None)
-            guest["seat_sag"] = 0.291
+            guest["seat_sag"] = 0.298
             cast.append(guest)
             cast[0]["props"] = guest_ticket_staging.initial(placing=ident == "ch2_t_s18_ticket")
             if ident == "ch2_t_s18_ticket":
@@ -995,8 +995,8 @@ _COLLECTION_TO_RIN = (_COLLECTION_CAST[0], replace(_COLLECTION_CAST[1], facing=-
 _COLLECTION_WORK_TO_RIN = (_COLLECTION_WORK_CAST[0], replace(_COLLECTION_WORK_CAST[1], facing=-1), _COLLECTION_WORK_CAST[2])
 _LEDGER_CAST = (Cast("rin", 250, 1), Cast("yong", 440, -1), Cast("xiaowei", 490, -1))
 # S13 的演員圖層（最多 4 組）：凜 0（和救護員共用，兩人不會重疊）、阿勇 1、鷺 2、小薇 3（從鷺前面走過）。
-_S13_KEEP_CAST = (Cast("rin", 250, 1, layer=0), Cast("yong", 440, -1, layer=1), Cast("xiaowei", 490, -1, layer=3))
-_S13_CUT_CAST = (Cast("rin", 250, -1, layer=0), Cast("yong", medic_transport_staging.YONG_CHAIR_X, 1, pose="sit", layer=1, seat_sag=0.353,
+_S13_KEEP_CAST = (Cast("rin", 250, 1, layer=0), Cast("yong", 440, -1, layer=1, breath="tense"), Cast("xiaowei", 490, -1, layer=3))
+_S13_CUT_CAST = (Cast("rin", 250, -1, layer=0), Cast("yong", medic_transport_staging.YONG_CHAIR_X, 1, pose="sit", layer=1, seat_sag=0.369, breath="tense",
                                               pose_reason=medic_transport_staging.REASONS["sit"][0],
                                               pose_support=medic_transport_staging.REASONS["sit"][1]),
                  Cast("xiaowei", 430, -1, layer=3))
@@ -1022,9 +1022,9 @@ FORMAL_FRAMES = {
         cues=((0, (dict(do="branch", when=flag("ali_advance_40", 40), steps=list(COLLECTION_RECEIPT_STAMP),
                        else_steps=[]),)),)),
     "ch2_t_s11_intro": Frame(LEDGER_DISPUTE, (
-        Cast("egret", 161, 1), Cast("rin", ledger_dispute_staging.RIN_X, 1), Cast("yong", 409, -1)),
+        Cast("egret", 161, 1), Cast("rin", ledger_dispute_staging.RIN_X, 1), Cast("yong", 409, -1, breath="tense")),
         True, ((1, ledger_dispute_staging.place_papers(LEDGER_DISPUTE.floor)),)),
-    "ch2_t_s11_xiaowei": Frame(LEDGER_XIAOWEI, (Cast("rin", 225, 1), Cast("yong", 384, 1)), True, (
+    "ch2_t_s11_xiaowei": Frame(LEDGER_XIAOWEI, (Cast("rin", 225, 1), Cast("yong", 384, 1, breath="tense")), True, (
         (0, (ledger_xiaowei_actor(),)),
         (2, (dict(do="face", id="yong", dir=-1),)),
         (4, (dict(do="camera", pos=[398,255], zoom=1.17, time=0.45, wait=True),)),
@@ -1043,7 +1043,7 @@ FORMAL_FRAMES = {
         (0, medic_transport_staging.cabinet_opening()), (1, medic_transport_staging.cabinet_walk()), (4, medic_transport_staging.cabinet_keep_exit()))),
     # 鷺去關裝卸機被長臂打倒；凜跪在她肩旁；灰衣人用肢體托抱把她抬上擔架，推出鐵柵門。
     "ch2_t_s13_fall": Frame(MEDIC_LEDGER, (
-        Cast("rin", 300, -1, layer=medic_transport_staging.LAYER["rin"], hands_still=True), Cast("egret", medic_transport_staging.EGRET_X, 1, kind="egret/transport", layer=medic_transport_staging.LAYER["egret"], hands_still=True)),
+        Cast("rin", 300, -1, layer=medic_transport_staging.LAYER["rin"], hands_still=True, breath="tense"), Cast("egret", medic_transport_staging.EGRET_X, 1, kind="egret/transport", layer=medic_transport_staging.LAYER["egret"], hands_still=True)),
         cues=((0, medic_transport_staging.fall_opening()), (1, medic_transport_staging.fall_grip()),
               (2, medic_transport_staging.fall_silence()), (3, medic_transport_staging.fall_clear()))),
 }

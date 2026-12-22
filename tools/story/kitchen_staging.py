@@ -34,6 +34,7 @@ DIAL = background_point(546, 486)
 URN_POS = [470, 304]
 OUTLET = [URN_POS[0] + (60 - 500) * URN_SCALE, URN_POS[1] + (700 - 1269) * URN_SCALE]
 FILL_ACTOR_X = 365
+CARRY = (25, -122)  # 提著壺走：手垂在身前、手肘微彎；人轉身時跟著換到另一側
 KETTLE_GRIP = [350, 200]
 LID_GRIP = [1380, 430]
 LEVER_GRIP = [1091, 340]
@@ -132,7 +133,7 @@ def fill_kettle():
         reach("k", "front", "kettle", KETTLE_GRIP),
         dict(do="prop_hold", id="kettle", actor="k", hand="front", point=KETTLE_GRIP),
         reach("k", "front", space="actor", to=[-20, -195], time=.25),
-        reach("k", "front", space="actor", to=[25, -170], time=.45),
+        reach("k", "front", space="actor", to=[-CARRY[0], CARRY[1]], time=.45),
         dict(do="face", id="k", dir=1),
         dict(do="move", id="k", to=[FILL_ACTOR_X, 304], time=1.8, wait=True, then="idle"),
         dict(do="face", id="rin", dir=1),
@@ -155,7 +156,7 @@ def fill_kettle():
         dict(do="prop_visible", id="kettle_water", visible=False),
         release("k", "back"),
         dict(do="pose", id="k", pose="idle"),
-        reach("k", "front", space="actor", to=[25, -170], time=1.2),
+        reach("k", "front", space="actor", to=list(CARRY), time=1.2),
         dict(do="face", id="k", dir=-1),
         dict(do="move", id="k", to=[200, 304], time=1.1, wait=True, then="idle"),
         dict(do="face", id="k", dir=1),

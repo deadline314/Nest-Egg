@@ -558,7 +558,8 @@ func _test_posture_cycle(low_pose: StringName) -> void:
 					(series[bone] as Array[float]).append(rig.bone(bone).rotation)
 			if t >= 3.5:
 				hips.append(rig.bone(&"hip").global_position.y)
-				chests.append(rig.bone(&"chest").rotation)
+				# 上身前傾＝骨盆、腰椎、胸椎三段加起來（NE-585）
+				chests.append(rig.bone(&"hip").rotation + rig.bone(&"chest").rotation + rig.bone(SoftBody.UPPER_CHEST).rotation)
 		var worst := 0.0
 		var where := ""
 		for bone in watched:

@@ -7,7 +7,7 @@
 
 量自廚房立繪（舞台座標）：近側餐椅座面 y≈238、x 165～221，椅背立柱在 x≈163；對面餐椅座面 y≈238、x 330～386；
 桌面 y≈190.75、x 200～350，桌上畫好的馬克杯在 x 280～300；後門 x 531～606。
-坐姿的骨盆最低點落在座面上（場景檢查的坐姿規則）：凜縮放 3.9、seat_sag 0.50；老 K的外套骨盆垂得較低，seat_sag 0.30。
+坐姿的骨盆最低點落在座面上（場景檢查的坐姿規則）：凜縮放 3.9、seat_sag 0.495；老 K的外套骨盆垂得較低，seat_sag 0.30。
 站位取 tools/s13_contact_probe.tscn --queries 量出的「手搆得到」範圍中間。
 """
 from __future__ import annotations
@@ -20,10 +20,10 @@ MORNING_STAGE = "ch3_pawnshop_kitchen_morning"  # C00 週日早飯（BG-118）�
 FLOOR = 304
 RIN_SCALE, K_SCALE = 3.9, 4.0
 RIN_SEAT_X = 181          # 面向右坐：臀部後緣靠到椅背前緣 x 168（seat_contact_scan 量）
-RIN_SAG = 0.50
+RIN_SAG = 0.495
 K_SEAT_X = 358            # 面向左坐在對面的椅子、背靠椅背前緣 x 384；扶得到壺蓋（坐著 244～372）
 K_PUSH_X = 275            # 推碗時站在桌邊：碗從 300 推到凜面前，兩端都搆得到
-K_SAG = 0.305   # seat_contact_scan --solve 0.303；待機呼吸讓臀部上下約 0.3，取略深一點
+K_SAG = 0.305   # seat_contact_scan --solve 0.310
 K_TABLE_X = 360           # 晚飯站在桌子右端外（不和桌腳疊在一起），扶得到壺蓋（248～369）
 K_CHAIR_X = 150           # 椅背左邊擦椅背（145～197）
 K_DOOR_X = 575            # 站在後門口，手搭右邊門框（約 559～653）

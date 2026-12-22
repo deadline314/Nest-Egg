@@ -858,6 +858,7 @@ func _do_actor(step: Dictionary) -> void:
 	actor.face(int(step.get("facing", 1)))
 	actor.set_pose(StringName(str(step.get("pose", "idle"))))
 	_apply_expression(actor, step)
+	_apply_breath(actor, step)
 	if step.has("seat_sag"):
 		actor.configure_seat(step["seat_sag"])
 	# Distant figures (far roofs, crowds) read as background: darken the whole actor, not the stage light.
@@ -904,6 +905,7 @@ func _do_pose(step: Dictionary) -> void:
 		if step.has("loop"):
 			actor.set_loop(StringName(str(step.get("loop", ""))), float(step.get("loop_scale", 1.0)))
 		_apply_expression(actor, step)
+		_apply_breath(actor, step)
 
 
 ## actor／pose 步驟可帶 "expression"：換成角色的固定表情（例如受傷時閉眼、嘴抿著），空字串＝回到平常。沒寫就不動。
@@ -913,6 +915,12 @@ func _apply_expression(actor: CutsceneActor, step: Dictionary) -> void:
 	var expression_name := StringName(str(step["expression"]))
 	if not actor.set_expression(expression_name):
 		push_warning("[Cutscene] %s: %s 沒有表情 %s，維持原本的臉" % [_current_where, actor.actor_id, expression_name])
+
+
+## actor／pose 步驟可帶 "breath"：指定呼吸方式（art/rigs/body_model.json 的 breath.styles，例如 tense），空字串＝依姿勢與表情自動。沒寫就不動。
+func _apply_breath(actor: CutsceneActor, step: Dictionary) -> void:
+	if step.has("breath"):
+		actor.set_breath(StringName(str(step["breath"])))
 
 
 ## 兩個人疊在一起的戲（托人、扶人、抓手腕）：整個人一組的圖層不夠時，把指定的零件排到另一個演員前面。
@@ -944,8 +952,15 @@ func _set_talkers(speaker_id: StringName) -> void:
 		var actor := _actors[id] as CutsceneActor
 		if is_instance_valid(actor):
 			var talks := speaker_id != &"" and (actor.speaker_id == speaker_id or id == speaker_id)
-			actor.set_talking(talks)
+			actor.set_talking(talks, talks and _someone_in_reach(actor))
 			actor.set_listening(speaker_id != &"" and not talks)
+
+
+func _someone_in_reach(actor: CutsceneActor) -> bool:
+	for other: Variant in _actors.values():
+		if other != actor and is_instance_valid(other) and (other as CutsceneActor).visible and actor.faces_within_reach(other):
+			return true
+	return false
 
 
 func _do_face(step: Dictionary) -> void:

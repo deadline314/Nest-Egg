@@ -206,18 +206,18 @@ func _test_loading_guard() -> void:
 		var rig := guard._actor.rig
 		var front := rig.bone(&"foot_front")
 		var back := rig.bone(&"foot_back")
-		var chest := rig.bone(&"chest")
+		var ribs := rig.bone(SoftBody.RIBS)
 		for step in 36:
 			guard._actor._process(1.0 / 60.0)
 		var feet := [front.global_position, back.global_position]
-		var initial_breath := chest.rotation
+		var initial_breath := ribs.position
 		level.player.global_position = guard.global_position + Vector2(-28, 0)
 		guard._face_player()
 		for step in 80:
 			guard._actor._process(1.0 / 60.0)
 		check(guard._actor.facing == guard.data.facing and guard.awareness == null,
 				"a resting guard does not greet, turn or react to the player")
-		check(absf(chest.rotation - initial_breath) > 0.0001
+		check(ribs.position.distance_to(initial_breath) > 0.0001
 				and front.global_position.distance_to(feet[0]) < 0.01 and back.global_position.distance_to(feet[1]) < 0.01,
 				"the chest breathes while both boots stay planted")
 	var supported := false

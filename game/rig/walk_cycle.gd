@@ -1,0 +1,71 @@
+class_name WalkCycle
+extends RefCounted
+## 走路的一步（NE-585，純函式，不碰骨架）：腳跟著地 → 踩平 → 腳跟離地、以腳尖蹬 → 前擺。
+## 舊的走路腳掌全程放平，腳踝要搆到步幅兩端只能把整個骨盆壓低，所以人物一直屈著兩膝走。
+## 人的做法是讓腳掌滾動：前腳用腳跟、後腳用腳尖著地，腳踝被抬高，骨盆就不必下沉。
+## 相位 p 是一隻腳自己的週期（0＝腳跟著地，duty＝腳尖離地，之後前擺）。長度單位由呼叫端的 leg（髖到踝）決定。
+
+const DEFAULTS := {"stride": 1.6, "speed_at": 1.55, "stride_exp": 0.5, "stride_range": [0.7, 2.1], "max_speed": 2.9,
+	"duty": 0.62, "front": 0.46, "reach": 0.985, "lift": 0.05, "heel": -0.3, "toe_off": 0.6,
+	"flat_from": 0.1, "rise_from": 0.42, "ball": 0.22, "pelvis": 0.035, "shoulder": 0.05, "lean": 0.03, "arm": 0.3, "elbow": 0.22}
+
+var tune: Dictionary = {}
+
+
+func setup(skin_id: String) -> void:
+	var source := SoftBody.tuning("walk", skin_id)
+	for key: String in DEFAULTS:
+		tune[key] = SoftBody.numbers(source, key, DEFAULTS[key], "walk", skin_id) if DEFAULTS[key] is Array else SoftBody.number(source, key, DEFAULTS[key], "walk", skin_id)
+	tune["duty"] = clampf(tune["duty"], 0.52, 0.8)
+
+
+## 這個速度算走路（超過就交給小跑）。speed 與 leg 用同一個長度單位。
+func is_walk(speed: float, leg: float) -> bool:
+	return absf(speed) <= float(tune["max_speed"]) * leg
+
+
+## 一個週期（左右各一步）走多遠：走得越快步子越大，慢慢走是小步，不是慢動作的大步。
+func stride(speed: float, leg: float) -> float:
+	var span: Array = tune["stride_range"]
+	var ratio := absf(speed) / maxf(0.01, float(tune["speed_at"]) * leg)
+	return leg * clampf(float(tune["stride"]) * pow(ratio, float(tune["stride_exp"])), float(span[0]), float(span[1]))
+
+
+## 腳踝相對髖關節的位置與腳掌角度：x 前後、y 離地多高（鞋底滾動抬高的也算）、z 腳掌絕對角度（正＝腳尖下壓）。
+func foot(p: float, stride_length: float, leg: float, ankle: float) -> Vector3:
+	var duty: float = tune["duty"]
+	var travel := stride_length * duty
+	# 小步慢走時腳掌滾得少、抬得低，不會像在踏樓梯
+	var size := clampf(stride_length / (float(tune["stride"]) * leg), 0.4, 1.0)
+	var heel := float(tune["heel"]) * size
+	var toe_off := float(tune["toe_off"]) * size
+	var front := float(tune["front"]) * travel
+	if p < duty:
+		var angle: float = heel * (1.0 - smoothstep(0.0, float(tune["flat_from"]), p)) + toe_off * _push(p, duty)
+		return _rolled(front - travel * p / duty, angle, leg, ankle)
+	var t := (p - duty) / (1.0 - duty)
+	var from := _rolled(front - travel, toe_off, leg, ankle)
+	var to := _rolled(front, heel, leg, ankle)
+	# 離地與著地時腳的速度接上踩地段的速度，不會在換腳那一格突然改變方向
+	var slope := -travel * (1.0 - duty) / duty
+	var x := _hermite(from.x, to.x, slope, t)
+	var clear := float(tune["lift"]) * size * leg * sin(PI * t)
+	return Vector3(x, lerpf(from.y, to.y, smoothstep(0.0, 1.0, t)) + clear, toe_off * (1.0 - smoothstep(0.1, 0.8, t)) + heel * smoothstep(0.6, 1.0, t))
+
+
+func _push(p: float, duty: float) -> float:
+	var t := clampf((p - float(tune["rise_from"])) / maxf(0.01, duty - float(tune["rise_from"])), 0.0, 1.0)
+	return t * t * (2.0 - t)
+
+
+## 腳掌繞著地點（腳跟或腳尖）轉 angle 之後，腳踝在哪裡；flat_x 是放平時的腳踝位置。
+func _rolled(flat_x: float, angle: float, leg: float, ankle: float) -> Vector3:
+	var pivot := (float(tune["ball"]) if angle > 0.0 else -float(tune["ball"]) * 0.45) * leg
+	var arm := Vector2(-pivot, -ankle).rotated(angle)
+	return Vector3(flat_x + pivot + arm.x, -arm.y - ankle, angle)
+
+
+static func _hermite(a: float, b: float, slope: float, t: float) -> float:
+	var t2 := t * t
+	var t3 := t2 * t
+	return (2.0 * t3 - 3.0 * t2 + 1.0) * a + (t3 - 2.0 * t2 + t) * slope + (3.0 * t2 - 2.0 * t3) * b + (t3 - t2) * slope

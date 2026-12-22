@@ -1,0 +1,257 @@
+class_name BodyMotionSuite
+extends TestSuite
+## 過場與 NPC 的連續身體（NE-585）：靜止時和原畫一樣、呼吸只動胸腹不抬整個人、站坐換姿勢時腳不滑、坐著時手碰到大腿、
+## 走路骨盆不下沉且踩地的腳跟著地面走、彎腰時骨盆一起轉且沒有超過關節範圍；主角與敵人的骨架不變；資料寫錯時退回安全值。
+
+const SKINS: Array[String] = ["rin", "old_k", "mei", "wataru", "ah_po", "nurse"]
+const DT := 1.0 / 60.0
+
+
+func run() -> void:
+	_test_only_npcs()
+	_test_rest_shape()
+	_test_breathing()
+	_test_styles()
+	_test_feet_and_hands()
+	_test_bending()
+	_test_near_hands()
+	_test_close_talk()
+	_test_turning()
+	_test_walk_curve()
+	_test_walking()
+
+
+func _rig(skin: String, kind := "npc") -> CharacterRig:
+	var rig := CharacterRig.new()
+	runner.get_tree().root.add_child(rig)
+	check(rig.setup(skin, kind), "%s builds as %s" % [skin, kind])
+	rig.set_weapon("")
+	return rig
+
+
+func _input(posture := &"stand") -> RigInput:
+	var input := RigInput.new()
+	input.two_handed = false
+	input.npc_pose = posture
+	return input
+
+
+func _run(rig: CharacterRig, input: RigInput, seconds: float) -> void:
+	for i in roundi(seconds / DT):
+		rig.animate(DT, input)
+
+
+func _at(rig: CharacterRig, bone: StringName) -> Vector2:
+	return rig.to_local(rig.bone(bone).global_position)
+
+
+func _test_only_npcs() -> void:
+	for skin in SKINS:
+		var rig := _rig(skin)
+		check(rig.has_soft_body() and rig.body_meshes().size() >= 2, "%s has a continuous body as an npc" % skin)
+		rig.free()
+	var fighter := _rig("rin", "humanoid")
+	check(not fighter.has_soft_body() and not fighter.has_bone(SoftBody.UPPER_CHEST), "the player's combat skeleton is unchanged")
+	fighter.free()
+
+
+func _test_rest_shape() -> void:
+	for skin in SKINS:
+		var rig := _rig(skin)
+		var worst := 0.0
+		for mesh in rig.body_meshes():
+			var rest := mesh.rest_vertices()
+			var now := mesh.deformed_vertices()
+			for i in rest.size():
+				worst = maxf(worst, rest[i].distance_to(now[i]))
+		check(worst < 0.02, "%s looks like the art before anything moves (%.3f px)" % [skin, worst])
+		rig.free()
+
+
+## 呼吸：肚子與胸口有起伏，骨盆不跟著上下，腳不動；兩個人不同步。
+func _test_breathing() -> void:
+	var phases: Array[float] = []
+	for skin in SKINS:
+		var rig := _rig(skin)
+		var input := _input()
+		input.npc_still = true
+		_run(rig, input, 1.0)
+		var belly := Vector2(INF, -INF)
+		var hip := Vector2(INF, -INF)
+		var slide := 0.0
+		var foot := _at(rig, &"foot_front")
+		for i in 360:
+			rig.animate(DT, input)
+			var b := rig.bone(SoftBody.BELLY).position.x
+			var h := rig.bone(&"hip").position.y
+			belly = Vector2(minf(belly.x, b), maxf(belly.y, b))
+			hip = Vector2(minf(hip.x, h), maxf(hip.y, h))
+			slide = maxf(slide, foot.distance_to(_at(rig, &"foot_front")))
+		var swell := belly.y - belly.x
+		check(swell > 0.15, "%s breathes with the belly (%.2f px)" % [skin, swell])
+		check(hip.y - hip.x < 0.45, "%s does not bob as a whole (%.2f px)" % [skin, hip.y - hip.x])
+		check(slide < 0.12, "%s stands on the same spot while breathing and shifting weight (%.2f px)" % [skin, slide])
+		phases.append(rig.bone(SoftBody.BELLY).position.x - rig.rest(SoftBody.BELLY).x)
+		rig.free()
+	phases.sort()
+	check(phases[-1] - phases[0] > 0.05, "people in one scene do not breathe in step")
+
+
+func _test_styles() -> void:
+	var styles := BodyMotion.breath_styles()
+	for style: String in ["calm", "tense", "hurt", "winded", "asleep"]:
+		check(styles.has(style), "breath style exists: %s" % style)
+	var rig := _rig("old_k")
+	var body := BodyMotion.new()
+	body.setup(rig)
+	check(body.style_for(&"no_such_style", &"", &"") == &"calm", "an unknown breath style falls back to calm")
+	check(body.style_for(&"", &"lie_hurt", &"") == &"hurt", "a hurt pose breathes hurt")
+	for i in 240:
+		body.breathe(DT, &"calm", 1.0, 0.0, 0.0, 160.0)
+	check(body.exertion > 0.9, "running makes a person breathe hard")
+	for i in 900:
+		body.breathe(DT, &"calm", 1.0, 0.0, 0.0, 0.0)
+	check(body.exertion < 0.05, "and it settles after a rest")
+	rig.free()
+
+
+## 站→坐：腳不沉進地板、最後踩平，坐著時手貼著大腿。
+func _test_feet_and_hands() -> void:
+	for skin in SKINS:
+		var rig := _rig(skin)
+		var input := _input()
+		input.npc_still = true
+		_run(rig, input, 1.0)
+		var floor_y := _at(rig, &"foot_front").y
+		var highest := 0.0
+		input.npc_pose = &"sit"
+		for i in 150:
+			rig.animate(DT, input)
+			highest = maxf(highest, maxf(_at(rig, &"foot_front").y, _at(rig, &"foot_back").y) - floor_y)
+		check(highest < 0.3, "%s never sinks a foot into the floor while sitting down (%.2f px)" % [skin, highest])
+		check(absf(_at(rig, &"foot_front").y - floor_y) < 0.2, "%s ends with the foot on the floor" % skin)
+		var hip := _at(rig, &"leg_front_upper")
+		var knee := _at(rig, &"leg_front_lower")
+		var hand := _at(rig, &"hand_front")
+		var away := hand.distance_to(Geometry2D.get_closest_point_to_segment(hand, hip, knee)) / hip.distance_to(knee)
+		check(away < 0.45, "%s rests a hand on the thigh when seated (%.2f thigh)" % [skin, away])
+		rig.free()
+
+
+func _test_bending() -> void:
+	for skin in SKINS:
+		var rig := _rig(skin)
+		var input := _input(&"stoop")
+		_run(rig, input, 2.0)
+		check(rig.bone(&"hip").rotation > 0.25, "%s bends from the hips, not only the waist" % skin)
+		for bone: StringName in [&"chest", SoftBody.UPPER_CHEST, &"neck", &"head"]:
+			var angle := wrapf(rig.bone(bone).rotation, -PI, PI)
+			check(angle > -0.6 and angle < 0.9, "%s %s stays within a human range (%.2f)" % [skin, bone, angle])
+		var points: Dictionary[StringName, Vector2] = {}
+		for bone_name in rig.bone_order():
+			points[bone_name] = _at(rig, bone_name)
+		var support := BodyMass.support(points)
+		var mass := BodyMass.center(points).x
+		check(mass > support.x and mass < support.y, "%s keeps the weight over the feet while bending (%.1f in %.1f~%.1f)" % [skin, mass, support.x, support.y])
+		rig.free()
+
+
+## 踩平的腳相對身體等速往後＝對地面不滑；一步首尾相接。
+## 手放在身前很近的地方：上臂不折到背後，上身也不往後仰成挺胸；人轉身時，跟著身體的手換到另一側。
+func _test_near_hands() -> void:
+	for skin in SKINS:
+		var rig := _rig(skin)
+		var input := _input()
+		_run(rig, input, 1.0)
+		var chain: Array = HumanoidAnimator.ARM_CHAINS[0]
+		var reach := rig.rest(chain[1]).length() + rig.rest(chain[2]).length()
+		var shoulder := _at(rig, chain[0])
+		for at: Vector2 in [Vector2(0.3, 0.45), Vector2(0.25, 0.1)]:
+			rig.animate(DT, input)
+			var chest := rig.bone(&"chest").rotation
+			rig.place_hand(&"front", rig.to_global(shoulder + at * reach), 0.0, 1.0, null, 0.35)
+			check(rig.bone(chain[0]).rotation < NpcAnimator.SHOULDER_BACK + 0.12, "%s keeps the elbow from folding behind the back (%.2f)" % [skin, rig.bone(chain[0]).rotation])
+			check(absf(rig.bone(&"chest").rotation - chest) <= NpcAnimator.LEAN_AWAY + 0.001, "%s does not throw the chest out to make room" % skin)
+		rig.free()
+	var hand := CutsceneReach.new(&"front")
+	hand.configure({"to": [20, -90], "space": "actor", "angle": 0.4, "time": 0.0})
+	hand.turn_around()
+	check(is_equal_approx(hand.target.x, 20.0), "a carried thing waits for the body to turn")
+	hand.follow_turn(0.0)
+	check(is_equal_approx(hand._to_target.x, -20.0) and is_equal_approx(hand._to_angle, PI - 0.4), "a carried thing changes sides with the person")
+
+
+## 面前就站著人的時候，說話的手勢不往前指。
+func _test_close_talk() -> void:
+	var seen := {}
+	for close: bool in [true, false]:
+		var rig := _rig("old_k")
+		var input := _input()
+		input.talking = true
+		input.npc_close = close
+		var used := {}
+		for i in 5400:
+			rig.animate(DT, input)
+			used[(rig.animator as NpcAnimator)._life._last_gesture] = true
+		seen[close] = used.has(&"point")
+		rig.free()
+	check(not seen[true] and seen[false], "nobody points into the face of a person right in front of them")
+
+
+## 原地轉身：翻面那一格腳還踩在原地，之後一腳一腳踏過去，不滑、不跳。
+func _test_turning() -> void:
+	for skin in SKINS:
+		var rig := _rig(skin)
+		var input := _input()
+		input.npc_still = true
+		_run(rig, input, 2.5)
+		var last := [rig.bone(&"foot_front").global_position, rig.bone(&"foot_back").global_position]
+		input.facing = -1
+		var jump := 0.0
+		for i in 60:
+			rig.animate(DT, input)
+			for f in 2:
+				var at: Vector2 = rig.bone([&"foot_front", &"foot_back"][f]).global_position
+				jump = maxf(jump, at.distance_to(last[f]))
+				last[f] = at
+		check(jump < 1.3, "%s turns without a foot jumping (%.2f px in a frame)" % [skin, jump])
+		check((last[0] as Vector2).x < (last[1] as Vector2).x, "%s ends with the front foot in front" % skin)
+		rig.free()
+
+
+func _test_walk_curve() -> void:
+	var walk := WalkCycle.new()
+	walk.setup("rin")
+	var leg := 26.0
+	var length := walk.stride(40.0, leg)
+	var step := walk.foot(0.2, length, leg, 5.0)
+	var next := walk.foot(0.3, length, leg, 5.0)
+	check(absf((step.x - next.x) - length * 0.1) < 0.02, "a flat foot stays with the ground")
+	check(walk.foot(0.0, length, leg, 5.0).distance_to(walk.foot(0.9999, length, leg, 5.0)) < 0.1, "the step closes")
+	check(walk.foot(0.0, length, leg, 5.0).z < -0.1 and walk.foot(0.6, length, leg, 5.0).z > 0.2, "heel first, off the toe")
+
+
+func _test_walking() -> void:
+	for skin in SKINS:
+		var rig := _rig(skin)
+		var input := _input()
+		_run(rig, input, 0.5)
+		var stand := _at(rig, &"hip").y
+		input.velocity = Vector2(1.3 * absf(stand), 0.0)  # 走路的速度跟著腿長
+		input.stage_grounded = true
+		_run(rig, input, 1.0)
+		check(rig.animator._walking and rig.animator._gait_w >= 1.0, "%s walks with planted feet, whatever the combat motion data says" % skin)
+		var lowest := 0.0
+		for i in 120:
+			rig.animate(DT, input)
+			lowest = maxf(lowest, _at(rig, &"hip").y - stand)
+		check(lowest < 0.09 * absf(stand), "%s walks upright (hips drop %.2f px)" % [skin, lowest])
+		input.velocity = Vector2.ZERO
+		var jump := 0.0
+		var last := _at(rig, &"foot_front")
+		for i in 60:
+			rig.animate(DT, input)
+			jump = maxf(jump, last.distance_to(_at(rig, &"foot_front")))
+			last = _at(rig, &"foot_front")
+		check(jump < 2.2, "%s stops without a foot jumping (%.2f px in a frame)" % [skin, jump])
+		rig.free()

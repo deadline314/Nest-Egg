@@ -16,6 +16,8 @@ const WARM_UP_STEP := 0.1
 
 ## 過場演員與 NPC 走路的腳步（BG-132）：比玩家小，跟著腳下的地面。
 const FOOTSTEP_DB := -6.0
+const CLOSE_ARMS := 1.7  ## 兩人的站位相距幾條手臂以內算貼近（含對方半個身體）
+
 var actor_id: StringName = &""
 ## 劇本裡講話的人（章節 speakers 的 id）：說這個人的台詞時，這個演員會點頭比手勢。沒有指定就用 actor_id。
 var speaker_id: StringName = &""
@@ -196,6 +198,11 @@ func set_expression(expression_name: StringName) -> bool:
 	return rig != null and rig.set_expression(expression_name)
 
 
+## 指定呼吸方式（空字串＝依姿勢、表情與剛才有沒有跑自動決定）；名稱不存在時由 BodyMotion 記錄並照平靜的呼吸。
+func set_breath(style: StringName) -> void:
+	_input.npc_breath = style
+
+
 ## 提早結束正在做的指定手勢（從目前位置收回）。
 func release_gesture() -> void:
 	if rig != null and rig.animator is NpcAnimator:
@@ -239,8 +246,18 @@ func set_hand_target(step: Dictionary, binding: StagePropBinding = null) -> bool
 
 
 ## 說話中（點頭與手勢）。
-func set_talking(value: bool) -> void:
+func set_talking(value: bool, close := false) -> void:
 	_input.talking = value
+	_input.npc_close = close
+
+
+## 對方是不是就在面前、手一伸直就會碰到。
+func faces_within_reach(other: CutsceneActor) -> bool:
+	if rig == null or not rig.has_bone(&"hand_front"):
+		return false
+	var arm := (rig.rest(&"arm_front_lower").length() + rig.rest(&"hand_front").length() * 1.6) * absf(rig.global_scale.x)
+	var gap := (other.global_position.x - global_position.x) * facing
+	return gap > 0.0 and gap < arm * CLOSE_ARMS
 
 
 func hand_targets_active() -> bool:
@@ -277,7 +294,11 @@ func set_listening(value: bool) -> void:
 
 
 func face(direction: int) -> void:
+	var before := facing
 	facing = 1 if direction >= 0 else -1
+	if facing != before:
+		for reach: CutsceneReach in _reaches:
+			reach.turn_around()
 	if _portrait != null:
 		_portrait.flip_h = facing < 0
 
@@ -322,8 +343,7 @@ func _advance_stage_actor(delta: float) -> void:
 		rig.animate(delta, _input)
 		for reach: CutsceneReach in _reaches:
 			reach.apply(self, delta * reach_speed)
-		if _reaches[0].active() and _reaches[1].active():
-			_reaches[0].apply(self, 0.0)  # 後手可能讓上身傾了，前手照新的肩膀位置再對一次
+		_match_both_hands()
 	elif _portrait != null:
 		_portrait.position.y = -32.0 + sin(_t * TAU / BREATH_PERIOD) * 0.8
 	if position != _last_position or pose != _shadow_pose or _shadow_changed():
@@ -345,6 +365,13 @@ func refresh_bound_contacts() -> void:
 		return
 	for reach: CutsceneReach in _reaches:
 		reach.refresh_binding(self)
+	_match_both_hands()
+
+
+## 後手可能讓上身傾了，前手照新的肩膀位置再對一次。
+func _match_both_hands() -> void:
+	if _reaches[0].active() and _reaches[1].active():
+		_reaches[0].apply(self, 0.0)
 
 
 ## 舞台上腳下的影子（只有登記了地面線的舞台才畫）：和關卡同一套畫法（ShadowPaint）——每隻腳一片深影、整個身體一片淡影，

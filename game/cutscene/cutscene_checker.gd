@@ -635,6 +635,13 @@ static func _check_stage(where: String, id: StringName) -> PackedStringArray:
 	return StageLibrary.validate(id)
 
 
+static func _check_breath(where: String, step: Dictionary) -> PackedStringArray:
+	var style := str(step.get("breath", ""))
+	if style.is_empty() or BodyMotion.breath_styles().has(style):
+		return []
+	return ["%s 的呼吸「%s」不存在（可用：%s）" % [where, style, ", ".join(BodyMotion.breath_styles())]]
+
+
 static func _check_step(where: String, kind: String, step: Dictionary, defined: Dictionary[String, bool]) -> PackedStringArray:
 	var problems := PackedStringArray()
 	match kind:
@@ -652,6 +659,7 @@ static func _check_step(where: String, kind: String, step: Dictionary, defined: 
 				problems.append("%s 的角色外觀「%s」不存在，也沒有可用的頭像" % [where, skin])
 			if step.has("pose") and not CutsceneActor.POSES.has(str(step["pose"])):
 				problems.append("%s 的動作「%s」不存在" % [where, step["pose"]])
+			problems.append_array(_check_breath(where, step))
 
 			if step.has("backdrop") and not step["backdrop"] is bool:
 				problems.append("%s 的 backdrop 必須是 true 或 false（遠處建物上的背景人物）" % where)
@@ -682,6 +690,8 @@ static func _check_step(where: String, kind: String, step: Dictionary, defined: 
 				problems.append("%s 的手勢「%s」不存在（art/rigs/npc_animations.json 的 gestures）" % [where, step.get("name", "")])
 			if kind == "pose" and not CutsceneActor.POSES.has(str(step.get("pose", ""))):
 				problems.append("%s 的動作「%s」不存在" % [where, step.get("pose", "")])
+			if kind == "pose":
+				problems.append_array(_check_breath(where, step))
 			if kind == "move" and step.has("pose") and not CutsceneActor.POSES.has(str(step["pose"])):
 				problems.append("%s 的動作「%s」不存在" % [where, step["pose"]])
 			if kind == "remove":

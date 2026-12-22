@@ -440,6 +440,7 @@ func update(delta: float, input: RigInput) -> void:
 		if _last_facing != 0:
 			reset_springs()
 			_kick_springs("turn", 1.0)  # 只有在 events 寫了 turn 的擺動（掛在身上的纜線、鑰匙）會甩，其他照舊從靜止開始
+			_on_turned()
 		_last_facing = input.facing
 	elif jumped:
 		reset_springs()
@@ -484,7 +485,7 @@ func update(delta: float, input: RigInput) -> void:
 	# A braced guard uses the same planted targets when still and the normal stance/swing cycle when moving.
 	var can_pin := floor_pose and ground_idle and not input.crouching and _idle_on and not input.staggered \
 			and (not input.blocking or bool(_motion["block"]["plant_feet"]))
-	_gait_w = move_toward(_gait_w, 1.0 if _gait_on and floor_pose else 0.0, GAIT_BLEND_SPEED * delta)
+	_gait_w = move_toward(_gait_w, 1.0 if _gait_on and floor_pose else 0.0, _gait_blend_speed() * delta)
 	_idle_pin_w = move_toward(_idle_pin_w, 1.0 if can_pin else 0.0, GAIT_BLEND_SPEED * delta)
 	_gait_amp_now = lerpf(_gait_amp_now, _gait_amp if _gait_on else 0.0, 1.0 - exp(-10.0 * delta))
 	if floor_pose:
@@ -1370,7 +1371,7 @@ func _reach_leg(upper: StringName, lower: StringName, foot: StringName, target: 
 func _rest_corpse() -> void:
 	var low := -INF
 	for bone_name in _rig.bone_order():
-		if _spring_angle.has(bone_name):
+		if _spring_angle.has(bone_name) or not _global_pos.has(bone_name):
 			continue  # 頭髮與衣襬的彈簧骨垂在身體下面時，不能把整個身體墊高
 		low = maxf(low, _global_pos[bone_name].y)
 	# rest_height（動作資料）：躺定時最低的骨頭離腳底地面多高，也就是身體厚度的一半；負值＝沒設定，用舊的固定值（相對腳踝高度）。
@@ -1420,6 +1421,15 @@ func has_flight() -> bool:
 	return _has_grounded_gait() and float((_motion["move"] as Dictionary)["duty"]) < WALK_DUTY
 
 
+## 剛翻面的那一格；人形不另外處理（NPC 會把腳踏過去）。
+func _on_turned() -> void:
+	pass
+
+
+func _gait_blend_speed() -> float:
+	return GAIT_BLEND_SPEED
+
+
 ## 移動可單獨啟用落腳 IK，讓待機保有原來的站姿。
 func _has_grounded_gait() -> bool:
 	return bool(_motion["grounding"]) or bool((_motion["move"] as Dictionary)["grounding"])
@@ -1458,7 +1468,7 @@ func _plant_feet(delta: float) -> void:
 
 
 func _apply_body() -> void:
-	for bone_name: StringName in _angles.keys():
+	for bone_name: StringName in _angles:
 		var b := _rig.bone(bone_name)
 		if b != null:
 			b.rotation = _angles[bone_name] + _overlay.get(bone_name, 0.0)
@@ -1470,7 +1480,7 @@ func _apply_body() -> void:
 		_rig.bone(&"chest").rotation += _chest_follow
 		if _rig.has_bone(&"neck"):
 			_rig.bone(&"neck").rotation += _head_follow
-	for bone_name: StringName in _spring_angle.keys():
+	for bone_name: StringName in _spring_angle:
 		var bone := _rig.bone(bone_name)
 		if bone != null:
 			bone.rotation += _spring_angle[bone_name]
@@ -1792,6 +1802,14 @@ func place_hand(which: StringName, target: Vector2, hand_angle: float, weight :=
 		var shoulder: Vector2 = _global_pos[chain[0]]
 		wrist = shoulder + (wrist - shoulder).limit_length(upper + lower - LEAN_MARGIN)
 		distance = wrist.distance_to(shoulder)
+	elif lean_limit > 0.0:
+		var away := _lean_for_elbow(chain[0], wrist, lean_limit)
+		if away != 0.0:
+			_rig.bone(&"chest").rotation += away * blend
+			if _rig.has_bone(&"neck"):
+				_rig.bone(&"neck").rotation -= away * blend * LEAN_NECK_SHARE
+			_forward_kinematics()
+			distance = wrist.distance_to(_global_pos[chain[0]])
 	# 拒絕 IK 自動夾住而假裝接觸；保持兩段骨長，也避免完全打直的奇異點。
 	if distance > upper + lower - 0.01 or distance < absf(upper - lower) + 0.01:
 		return false
@@ -1810,7 +1828,7 @@ func place_hand(which: StringName, target: Vector2, hand_angle: float, weight :=
 const LEAN_MARGIN := 0.05
 const LEAN_NECK_SHARE := 0.5
 func _lean_to_reach(shoulder_bone: StringName, wrist: Vector2, reach: float, limit: float) -> float:
-	if _rig.parent_of(shoulder_bone) != &"chest" or not _global_pos.has(&"chest"):
+	if not _global_pos.has(&"chest") or not _hangs_from(shoulder_bone, &"chest"):
 		return 0.0
 	var pivot: Vector2 = _global_pos[&"chest"]
 	var to_shoulder: Vector2 = _global_pos[shoulder_bone] - pivot
@@ -1825,6 +1843,18 @@ func _lean_to_reach(shoulder_bone: StringName, wrist: Vector2, reach: float, lim
 	var between := to_shoulder.angle_to(to_wrist)
 	var lean := signf(between) * (absf(between) - acos(maxf(need, -1.0)))
 	return lean if absf(lean) <= limit else 0.0
+
+
+## 手要放的地方讓上臂往後折過頭時，上身讓開多少；預設不讓。
+func _lean_for_elbow(_shoulder_bone: StringName, _wrist: Vector2, _limit: float) -> float:
+	return 0.0
+
+
+func _hangs_from(bone_name: StringName, ancestor: StringName) -> bool:
+	var parent := _rig.parent_of(bone_name)
+	while parent != &"" and parent != ancestor:
+		parent = _rig.parent_of(parent)
+	return parent == ancestor
 
 
 ## 雙手近戰武器的後手握點；保留原本的可達範圍判斷。

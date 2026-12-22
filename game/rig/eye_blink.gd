@@ -95,6 +95,12 @@ func update(delta: float, talking: bool, disabled: bool = false) -> StringName:
 	return _state
 
 
+## Starts one blink right away (a gaze shift); the regular timer starts over after it.
+func blink_now() -> void:
+	if not _blinking:
+		_time_to_next = 0.0
+
+
 ## Restarts the seeded sequence, so reset() reproduces the same timing.
 func reset() -> void:
 	_rng.seed = hash("eye-blink:%s:%d" % [_skin, _seed])

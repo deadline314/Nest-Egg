@@ -20,6 +20,8 @@ var _from_angle := 0.0
 var _to_angle := 0.0
 var _elapsed := 0.0
 var _actor_space := false
+var _from_turns := false  ## 轉身了、還沒跟著骨架換邊的起點與終點
+var _to_turns := false
 var _binding: StagePropBinding
 var _binding_angle := 0.0
 var _contact_offset: Variant = null
@@ -91,6 +93,8 @@ static func problem(step: Dictionary) -> String:
 
 
 func configure(step: Dictionary, actor_position := Vector2.ZERO) -> void:
+	_from_turns = _from_turns and weight > 0.0
+	_to_turns = _from_turns and step.get("release", false)
 	_published = false
 	_binding = null
 	_duration = float(step.get("time", DEFAULT_TIME))
@@ -121,6 +125,7 @@ func configure(step: Dictionary, actor_position := Vector2.ZERO) -> void:
 
 
 func apply(actor: CutsceneActor, delta: float) -> void:
+	follow_turn(0.0 if _actor_space else actor.position.x)
 	var parent := actor.get_parent() as Node2D
 	if _binding != null:
 		var point := _binding.stage_point(parent)
@@ -190,6 +195,26 @@ func complete() -> bool:
 	return _published and _elapsed >= _duration and weight == _wanted
 
 
+## 人轉身時，跟著身體的手（拿著的東西）一起換到另一側，不會留在背後。
+## 等骨架翻面的那一格（下一次套用）才換，不會先換手再轉身。
+func turn_around() -> void:
+	if _actor_space:
+		_from_turns = not _from_turns
+		_to_turns = not _to_turns
+
+
+## axis：人在目標那個座標系裡的 x。
+func follow_turn(axis: float) -> void:
+	if _from_turns:
+		_from_target.x = 2.0 * axis - _from_target.x
+		_from_angle = PI - _from_angle
+	if _to_turns:
+		_to_target.x = 2.0 * axis - _to_target.x
+		_to_angle = PI - _to_angle
+	_from_turns = false
+	_to_turns = false
+
+
 func keep_with_body(actor_position: Vector2) -> void:
 	if not _actor_space:
 		target -= actor_position
@@ -199,4 +224,5 @@ func keep_with_body(actor_position: Vector2) -> void:
 	_to_target = target
 	_from_angle = angle
 	_to_angle = angle
+	_to_turns = _from_turns
 	_elapsed = _duration

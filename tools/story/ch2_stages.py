@@ -103,6 +103,7 @@ class Cast:
     ground: float | None = None  # 可走動的另一條地面線。坐姿起點另用 floor。
     layer: int | None = None     # 演員圖層組（數字大的在前）；沒給照登場順序
     seat_sag: float | None = None  # 坐姿的下沉（tools/seat_contact_scan --solve 量出，臀部落在座面上）
+    breath: str | None = None      # 指定呼吸方式（art/rigs/body_model.json 的 breath.styles：tense、winded、hurt…）；沒給由姿勢與表情決定
     hands_still: bool = False      # True：說話時也不比手勢，只點頭（手上有事或很重的戲）
 
 
@@ -145,6 +146,8 @@ class Stage:
                 step["layer"] = member.layer
             if member.seat_sag is not None:
                 step["seat_sag"] = member.seat_sag
+            if member.breath is not None:
+                step["breath"] = member.breath
             if member.hands_still:
                 step["hands_still"] = True
             steps.append(step)

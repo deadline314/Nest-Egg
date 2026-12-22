@@ -665,9 +665,9 @@ def morning_window_stage() -> dict:
         "layers": [
             {"kind": "sprite", "path": "res://art/environment/scenes/clearwater.webp",
              "pos": [0, 0], "scale": 0.5, "filter": "linear", "source_width": 1536, "modulate": "#ced2d4"},
-            {"kind": "rect", "rect": [579, 250, 36, 1], "color": "#77756a"},
-            {"kind": "rect", "id": MORNING_RULER, "rect": [579, 246, 36, 4], "color": "#e9d49c"},
-            *({"kind": "rect", "rect": [581 + tick * 4, 250 - height, 1, height], "color": "#776149"}
+            {"kind": "rect", "rect": [591, 250, 36, 1], "color": "#77756a"},
+            {"kind": "rect", "id": MORNING_RULER, "rect": [591, 246, 36, 4], "color": "#e9d49c"},
+            *({"kind": "rect", "rect": [593 + tick * 4, 250 - height, 1, height], "color": "#776149"}
               for tick, height in enumerate((2, 1) * 4 + (2,))),
         ],
     }
@@ -678,13 +678,13 @@ def _morning_window(lines) -> list[dict]:
                        contact=[96.5, 37.5], angle=0.8, time=0.38, wait=True)
     return [
         stage_scene(MORNING_STAGE, *MORNING_RULER_SHOT, fade_in=0.25, feet=MORNING_FLOOR),
-        stage_actor("rin", "rin", 574, MORNING_FLOOR, facing=1, scale=2.4),
+        stage_actor("rin", "rin", 566, MORNING_FLOOR, facing=1, scale=2.4),
         *beats(lines[0]),
         stage_pose("rin", "squat", pose_reason="凜蹲低量窗臺", pose_support="雙腳踩在展示房的地面"),
         stage_wait(0.5),
-        dict(ruler_touch, to=[584, 247]),
+        dict(ruler_touch, to=[597, 247]),
         stage_wait(0.16),
-        dict(ruler_touch, to=[600, 247]),
+        dict(ruler_touch, to=[613, 247]),
         *beats(lines[1]),
         dict(do="reach", id="rin", hand="front", release=True, time=0.3, wait=True),
         stage_scene(MORNING_STAGE, *MORNING_SHOT, fade_in=0.0, feet=MORNING_FLOOR),

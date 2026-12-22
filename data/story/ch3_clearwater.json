@@ -731,7 +731,7 @@
      "facing": 1,
      "scale": 3.9,
      "weapon": "",
-     "seat_sag": 0.5,
+     "seat_sag": 0.495,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
@@ -1032,7 +1032,7 @@
      "facing": 1,
      "scale": 3.9,
      "weapon": "",
-     "seat_sag": 0.5,
+     "seat_sag": 0.495,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
@@ -1156,7 +1156,7 @@
      "facing": 1,
      "scale": 3.9,
      "weapon": "",
-     "seat_sag": 0.5,
+     "seat_sag": 0.495,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
@@ -1277,7 +1277,7 @@
      "facing": 1,
      "scale": 3.9,
      "weapon": "",
-     "seat_sag": 0.5,
+     "seat_sag": 0.495,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
@@ -4994,7 +4994,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      574,
+      566,
       305
      ],
      "facing": 1,
@@ -5033,7 +5033,7 @@
      "time": 0.38,
      "wait": true,
      "to": [
-      584,
+      597,
       247
      ]
     },
@@ -5055,7 +5055,7 @@
      "time": 0.38,
      "wait": true,
      "to": [
-      600,
+      613,
       247
      ]
     },
@@ -7827,7 +7827,7 @@
      "facing": -1,
      "scale": 3.9,
      "weapon": "",
-     "seat_sag": 0.5,
+     "seat_sag": 0.495,
      "speaker": "rin",
      "layer": 1
     },
@@ -8239,7 +8239,7 @@
      "facing": 1,
      "scale": 3.9,
      "weapon": "",
-     "seat_sag": 0.5,
+     "seat_sag": 0.495,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
@@ -8334,7 +8334,7 @@
      "facing": 1,
      "scale": 3.9,
      "weapon": "",
-     "seat_sag": 0.5,
+     "seat_sag": 0.495,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
@@ -8427,7 +8427,7 @@
      "facing": 1,
      "scale": 3.9,
      "weapon": "",
-     "seat_sag": 0.5,
+     "seat_sag": 0.495,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
@@ -8624,7 +8624,7 @@
      "facing": 1,
      "scale": 3.9,
      "weapon": "",
-     "seat_sag": 0.5,
+     "seat_sag": 0.495,
      "speaker": "rin",
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",

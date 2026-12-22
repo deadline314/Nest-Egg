@@ -60,7 +60,8 @@ static func readiness(s: TestSuite, animator_script: Script = null) -> void:
 		if animation.posture_progress() == 1.0 and animation._trans_t >= 0.0:
 			handoff_seen = true
 			s.check(not animation.call("posture_ready", &"stand"), "completed main rise still waits for actual foot-IK handoff")
-	s.check(handoff_seen, "real rise exercises post-progress foot-IK handoff")
+	# 連續身體站著時腳也一直踩住，沒有「IK 交回腿角度」這一段（NE-585）
+	s.check(handoff_seen or a.rig.has_soft_body(), "real rise exercises post-progress foot-IK handoff")
 	s.check(animation.call("posture_ready", &"stand"), "actual completed stand becomes ready")
 	a._input.two_handed = true
 	a._process(1.0 / 60.0)

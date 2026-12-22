@@ -655,8 +655,10 @@ def fall_clear():
         # 拍 10：擔架低放（腳架收著，輪子著地），放在她腳邊
         # 兩人一邊跪下一邊把擔架放低，手扣在把手上跟著它往下
         pose('porter_front', 'low_kneel'), pose('porter_rear', 'low_kneel'),
-        prop_to(DECK, deck_side, time=1.3, wait_for=True), wait(.3),
-        reach('porter_front', 'ch2_greycoat', hand='back', release=True, time=.5, wait=False), reach('porter_rear', 'ch2_medic', release=True, time=.5),
+        prop_to(DECK, deck_side, time=1.3, wait_for=False), wait(.85),
+        # 前面那人背對擔架跪下，手往身後只搆得到這麼低：快著地時先鬆手
+        reach('porter_front', 'ch2_greycoat', hand='back', release=True, time=.5, wait=False), wait(.75),
+        reach('porter_rear', 'ch2_medic', release=True, time=.5),
         sfx('latch_bolt', -14), wait(.2),
         # 放下後直接起身走開（站起來時還在擔架的範圍裡，腳會被收起的擔架擋住）
         # 前面那人掀開油布摺好，放在一旁

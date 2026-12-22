@@ -48,6 +48,8 @@ var _nod_next := 0.0
 var _fidget_next := 0.0
 var _glance_body := 0.0
 var _was_talking := false
+const CLOSE_EXPANSE := 0.65  ## 面前一臂之內有人時，手勢收小
+var _close := false  ## 面前一臂之內有人
 var _inhale_t := -1.0
 var _settle_t := -1.0
 var _spring_x: Dictionary[StringName, float] = {}
@@ -145,6 +147,7 @@ func step(delta: float, context: Dictionary) -> Dictionary:
 	_time += delta
 	var posture := StringName(str(context.get("posture", "stand")))
 	var talking := bool(context.get("talking", false))
+	_close = bool(context.get("close", false))
 	var listening := bool(context.get("listening", false)) and not talking
 	var busy := bool(context.get("busy", false))
 	var bones: Dictionary = {}
@@ -304,7 +307,8 @@ func _play(player: NpcGesture, section: String, posture: StringName, carry: Dict
 		var gesture_name := StringName(str(key))
 		var def := _gesture_def(gesture_name)
 		var weight: Variant = (vocab as Dictionary)[key]
-		if def.is_empty() or typeof(weight) not in [TYPE_INT, TYPE_FLOAT] or float(weight) <= 0.0 or not _allows(def, posture):
+		if def.is_empty() or typeof(weight) not in [TYPE_INT, TYPE_FLOAT] or float(weight) <= 0.0 or not _allows(def, posture) \
+				or (_close and bool(def.get("far", false))):
 			continue
 		var w := float(weight) * (0.35 if gesture_name == _last_gesture and (vocab as Dictionary).size() > 1 else 1.0)
 		names.append(gesture_name)
@@ -326,6 +330,8 @@ func _play(player: NpcGesture, section: String, posture: StringName, carry: Dict
 	_last_gesture = chosen
 	_hands_kind = section
 	var expanse := float(cfg.get("expanse", 1.0)) if typeof(cfg.get("expanse", 1.0)) in [TYPE_INT, TYPE_FLOAT] else 1.0
+	if _close:
+		expanse *= CLOSE_EXPANSE
 	player.start(chosen, _gesture_def(chosen), _rng, _speed(section), expanse * _rng.randf_range(0.8, 1.1), carry, player.velocity() if not carry.is_empty() else {})
 	return true
 

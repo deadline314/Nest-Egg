@@ -97,8 +97,8 @@ def _release(ident, hand="front", time=0.35):
 
 
 # 凜拿本子：遠側的手在胸前拿著本子，近側的手在本子上寫（面向左，站在櫃台前 x=300 時）。
-NOTEBOOK_AT_CHEST = (311.0, 211.0)
-PEN_STROKES = ((308.0, 207.0), (305.0, 209.5))
+NOTEBOOK_AT_CHEST = (302.0, 212.0)
+PEN_STROKES = ((299.0, 208.0), (296.0, 210.5))
 
 
 def take_out_notebook(at=NOTEBOOK_AT_CHEST):
@@ -234,8 +234,8 @@ def basement_light(wait):
         _actor("rin", "rin", 710, -1, 2, speaker="rin", pose="idle"),
         _move("rin", 170, 1.76),
         wait(0.8),  # 看著門縫的光
-        *take_out_notebook((161.0, 211.0)),
-        *write_in_notebook(((158.0, 207.0), (155.0, 209.0))),
+        *take_out_notebook((152.0, 212.0)),
+        *write_in_notebook(((149.0, 208.0), (146.0, 210.0))),
     ]
 
 

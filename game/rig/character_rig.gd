@@ -23,6 +23,8 @@ static var ANIMATORS: Dictionary = {"humanoid": HumanoidAnimator, "npc": NpcAnim
 static var _glow_shared: CanvasItemMaterial
 ## 開發工具與測試用：true 時新建的角色全部維持剛體零件（不做關節網格），用來並排比較修正前後。
 static var force_rigid_limbs := false
+## 量測用：NPC 也不用連續身體，照原本的零件組（和新的做法比較每格成本與畫面）。
+static var force_plain_body := false
 
 var skin_id := ""
 ## 外觀裡標了 carried_shield 的零件（手持盾）只在這個角色拿盾時才建；同一套外觀的其他角色不顯示（NE-475）。setup 之前設定。
@@ -84,6 +86,10 @@ var _active_pose_set: StringName = &""
 var _pose_rest_snapshot: Dictionary[StringName, Transform2D] = {}
 ## 做成可彎曲網格的肢體零件（RigPartMesh；也在 _parts 裡）：每格動畫之後依骨頭姿勢重算關節附近的頂點。
 var _meshes: Array[RigPartMesh] = []
+## 連續的身體（NE-585）：只有 NPC 動畫器的人形有；null＝舊的剛體軀幹（主角與敵人的戰鬥骨架）。
+var _soft_body: SoftBody
+var _body_meshes: Array[RigBodyMesh] = []
+var _rest_at: Dictionary[StringName, Vector2] = {}  ## 骨頭 → 靜止時在骨架上的位置
 var _hand_grips: Array[Dictionary] = []
 ## 後手這一格有沒有握到近戰武器的桿子（動畫器算完手臂後寫入，下一格換成握拳的手）。
 var second_hand_on_weapon := false
@@ -152,13 +158,19 @@ func setup(p_skin_id: String, animator_kind := "") -> bool:
 	facing = facing
 	_light_material = ShaderMaterial.new()
 	_light_material.shader = LIGHT_SHADER
-	_build_skeleton(skeleton_def)
-	_build_parts(skin)
-	_build_pose_parts(skin)
 	var kind := animator_kind if animator_kind != "" else str(skin.get("animator", "humanoid"))
 	if not ANIMATORS.has(kind):
 		push_warning("[CharacterRig] %s 的 animator「%s」沒有登記（有：%s），改用人形動畫器。" % [skin_id, kind, ", ".join(ANIMATORS.keys())])
 		kind = "humanoid"
+	var soft := kind == "npc" and not force_rigid_limbs and not force_plain_body and SoftBody.suits(skeleton_def)
+	_build_skeleton(SoftBody.extend(skeleton_def, skin_id) if soft else skeleton_def)
+	if soft:
+		_soft_body = SoftBody.new()
+		_soft_body.setup(_rest_at, skin_id)
+	_build_parts(skin)
+	_build_pose_parts(skin)
+	for mesh in _body_meshes:
+		mesh.bind(_skeleton)
 	animator = (ANIMATORS[kind] as GDScript).new(self)
 	_valid = true
 	return true
@@ -190,6 +202,26 @@ func parent_of(name: StringName) -> StringName:
 
 func bone_order() -> Array[StringName]:
 	return _order
+
+
+## 軀幹是不是連續的身體（有胸椎、肩胛與呼吸骨頭）。
+func has_soft_body() -> bool:
+	return _soft_body != null
+
+
+func body_meshes() -> Array[RigBodyMesh]:
+	return _body_meshes
+
+
+## 現在固定著的表情（空＝平常）。
+func expression() -> StringName:
+	return _expression
+
+
+## 眨一下眼：人把視線移開時常會同時眨眼。閉眼中或沒有眨眼圖的外觀不做事。
+func blink() -> void:
+	if _eye_blink != null:
+		_eye_blink.blink_now()
 
 
 ## 站立時持槍基準點（武器掛點）離腳底的高度（世界像素）；瞄準的起點用它，準星才和手上的槍同高。
@@ -958,6 +990,7 @@ func _build_skeleton(definition: Dictionary) -> void:
 		parent_node.add_child(b)
 		_bones[bone_name] = b
 		_rest[bone_name] = pos
+		_rest_at[bone_name] = pos + _rest_at.get(parent_name, Vector2.ZERO)
 		_parent[bone_name] = parent_name
 		_order.append(bone_name)
 	var springs: Variant = definition.get("springs", [])
@@ -1020,7 +1053,9 @@ func _build_parts(skin: Dictionary) -> void:
 		var part_pos := RigLibrary.vec2(entry.get("offset"))
 		var part_rot := float(entry.get("rotation", 0.0))
 		var part: CanvasItem = null
-		if bend_limbs and is_zero_approx(part_rot) and not (bone_name in [&"hip", &"chest"] and tex_name.begins_with("armor_")):
+		if _soft_body != null:
+			part = _make_body_mesh(bone_name, part_name, texture, glow_texture, size, pivot, Transform2D(part_rot, Vector2.ONE * _texture_scale, 0.0, part_pos), glow_tint)
+		if part == null and bend_limbs and is_zero_approx(part_rot) and not (bone_name in [&"hip", &"chest"] and tex_name.begins_with("armor_")):
 			part = _make_limb_mesh(bone_name, texture, glow_texture, size, pivot, part_pos, glow_tint, bool(entry.get("root_attach", false)), StringName(str(entry.get("bend_partner", ""))))
 		if part == null:
 			part = _make_sprite(texture, glow_texture, pivot, part_pos, part_rot, glow_tint)
@@ -1044,7 +1079,7 @@ func _build_parts(skin: Dictionary) -> void:
 					"grip_texture": LitTextures.load_texture(grip_path, Vector2i(RigLibrary.vec2(grip_def.get("size")))),
 					"grip_pivot": RigLibrary.vec2(grip_def.get("pivot")), "open_scale": (part as Sprite2D).scale,
 					"grip_scale": Vector2.ONE * float(grip_scale), "offset": offset, "closed": false})
-		target_bone.add_child(part)
+		(_skeleton if part is RigBodyMesh else target_bone).add_child(part)
 		if int(entry.get("armor_order", 0)) > 0:
 			armor_entries.append([int(entry["armor_order"]), part])
 		if bool(entry.get("under", false)):
@@ -1164,7 +1199,7 @@ func _build_pose_parts(skin: Dictionary) -> void:
 			var base_bone := StringName(str(base_def.get("bone", "")))
 			var is_mesh := alternative.has("mesh")
 			var alternative_bone := StringName(str(alternative.get("bone", "")))
-			if base_bone == &"" or base_part.get_parent() != _bones.get(base_bone) or (not is_mesh and alternative_bone != base_bone):
+			if base_bone == &"" or _host_bone(base_part) != _bones.get(base_bone) or (not is_mesh and alternative_bone != base_bone):
 				failure = "slot '%s' must resolve to its existing base bone '%s'" % [slot_name, base_bone]
 				break
 			if is_mesh and (typeof(alternative["mesh"]) != TYPE_DICTIONARY or alternative.has("offset") or alternative.has("rotation")):
@@ -1196,13 +1231,14 @@ func _build_pose_parts(skin: Dictionary) -> void:
 			if size.x <= 0 or size.y <= 0 or pivot.x < 0.0 or pivot.y < 0.0 or pivot.x > float(size.x) or pivot.y > float(size.y):
 				failure = "texture '%s' has an invalid native size or out-of-canvas pivot" % texture_key
 				break
-			var offset := (base_part as Node2D).position
+			var base_frame := (base_part as RigBodyMesh).frame if base_part is RigBodyMesh else (base_part as Node2D).transform
+			var offset := base_frame.origin
 			if alternative.has("offset"):
 				if not _pose_numeric_pair(alternative["offset"], false):
 					failure = "slot '%s' offset must be a finite pair" % slot_name
 					break
 				offset = Vector2(float(alternative["offset"][0]), float(alternative["offset"][1]))
-			var rotation := (base_part as Node2D).rotation
+			var rotation := base_frame.get_rotation()
 			if alternative.has("rotation"):
 				if typeof(alternative["rotation"]) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(alternative["rotation"])):
 					failure = "slot '%s' rotation must be finite" % slot_name
@@ -1291,9 +1327,13 @@ func _build_pose_parts(skin: Dictionary) -> void:
 			if item.has("mesh"):
 				alternate = _make_pose_mesh(item["mesh"], item["texture"], item["glow"], float(item["tint"]))
 			else:
-				var sprite := _make_sprite(item["texture"], item["glow"], item["pivot"], item["offset"], item["rotation"], float(item["tint"]))
-				sprite.scale = Vector2.ONE * float(item["texture_scale"])
-				alternate = sprite
+				if _soft_body != null:
+					alternate = _make_body_mesh(StringName(_host_bone(base_part).name), String(slot_name), item["texture"], item["glow"], Vector2(item["size"]), item["pivot"],
+							Transform2D(float(item["rotation"]), Vector2.ONE * float(item["texture_scale"]), 0.0, item["offset"]), float(item["tint"]))
+				if alternate == null:
+					var sprite := _make_sprite(item["texture"], item["glow"], item["pivot"], item["offset"], item["rotation"], float(item["tint"]))
+					sprite.scale = Vector2.ONE * float(item["texture_scale"])
+					alternate = sprite
 			alternate.name = "Pose_%s__%s" % [pose_key, slot_name]
 			alternate.material = _light_material
 			if alternate is Polygon2D: alternate.set_instance_shader_parameter(&"mesh_normal_basis", true)
@@ -1303,8 +1343,10 @@ func _build_pose_parts(skin: Dictionary) -> void:
 			if item.has("mesh"):
 				_skeleton.add_child(alternate)
 				_configure_pose_mesh_bones(alternate as Polygon2D, item["mesh"])
+			elif alternate is RigBodyMesh:
+				_skeleton.add_child(alternate)
 			else:
-				(base_part.get_parent() as Node).add_child(alternate)
+				_host_bone(base_part).add_child(alternate)
 			(_pose_slots[slot_name]["alternatives"] as Dictionary)[pose_key] = alternate
 			_parts.append(alternate)
 			_part_tints.append(float(item["tint"]))
@@ -1943,6 +1985,26 @@ func _make_sprite(texture: Texture2D, glow_texture: Texture2D, pivot: Vector2, p
 	return sprite
 
 
+## 零件在資料裡掛的那根骨頭；連續的身體零件實際掛在骨架底下，從它自己的紀錄拿。
+static func _host_bone(part: CanvasItem) -> Bone2D:
+	return (part as RigBodyMesh).host if part is RigBodyMesh else part.get_parent() as Bone2D
+
+
+## 骨盆、胸上的零件與裙襬做成連續的身體網格（NE-585）；其他零件回傳 null，照原本的做法建。
+func _make_body_mesh(bone_name: StringName, part_name: String, texture: Texture2D, glow_texture: Texture2D, size: Vector2, pivot: Vector2, frame: Transform2D, glow_tint: float) -> RigBodyMesh:
+	var skirt := SoftBody.skirt_of(part_name) if _parent.get(bone_name, &"") == &"hip" and bone_name == &"coat_1" else SoftBody.NONE
+	if bone_name != &"hip" and bone_name != &"chest" and skirt == SoftBody.NONE:
+		return null
+	var mesh := RigBodyMesh.new()
+	if not mesh.setup_body(texture, size, pivot, _bones[bone_name], frame, _soft_body, _rest_at, _bones, skirt):
+		mesh.free()
+		return null
+	if glow_texture != null:
+		mesh.set_glow(glow_texture, _glow_material(), Color(GLOW_INTENSITY * glow_tint, GLOW_INTENSITY * glow_tint, GLOW_INTENSITY * glow_tint, 1.0))
+	_body_meshes.append(mesh)
+	return mesh
+
+
 ## 肢體零件（上臂、前臂、大腿、小腿）靠近關節時做成可彎曲的網格，回傳 null＝這個零件維持剛體（不是肢體、碰不到關節、骨架沒有成對的上下段）。
 func _make_limb_mesh(bone_name: StringName, texture: Texture2D, glow_texture: Texture2D, size: Vector2, pivot: Vector2, part_pos: Vector2, glow_tint: float, attach_root := false, bend_partner: StringName = &"") -> RigPartMesh:
 	var limb := _limb_of(bone_name)
@@ -2018,20 +2080,26 @@ static func _glow_material() -> CanvasItemMaterial:
 	return _glow_shared
 
 
+static func _part_transform(part: CanvasItem) -> Transform2D:
+	return (part as RigBodyMesh).anchor_transform() if part is RigBodyMesh else (part as Node2D).global_transform
+
+
 func _spawn_debris(part: CanvasItem) -> void:
 	if _armor_debris:
 		var offset: Vector2 = (part as RigPartMesh).pivot_offset if part is RigPartMesh else (part as Sprite2D).offset
 		var texture: Texture2D = (part as RigPartMesh).texture if part is RigPartMesh else (part as Sprite2D).texture
-		var debris := RigDebris.spawn(texture, part.global_transform, offset, Vector2(BREAK_IMPULSE.x * -facing * randf_range(0.6, 1.2), BREAK_IMPULSE.y * randf_range(0.8, 1.2)), part.self_modulate, _fill, _light_cap, part.light_mask)
+		var debris := RigDebris.spawn(texture, _part_transform(part), offset, Vector2(BREAK_IMPULSE.x * -facing * randf_range(0.6, 1.2), BREAK_IMPULSE.y * randf_range(0.8, 1.2)), part.self_modulate, _fill, _light_cap, part.light_mask)
 		if debris != null and not Fx.add_world_node(debris):
 			debris.cancel()
-		Fx.burst(part.global_position, Palette.ARMOR, 6, 120.0, 0.3)
+		Fx.burst(_part_transform(part).origin, Palette.ARMOR, 6, 120.0, 0.3)
 	else:
 		Fx.cloth_tear(_cloth_debris_origin(part), facing)
 
 
 ## Pose mesh alternatives live at Skeleton origin; resolve them back to their logical part's bone anchor.
 func _cloth_debris_origin(part: CanvasItem) -> Vector2:
+	if part is RigBodyMesh:
+		return _part_transform(part).origin
 	if not part is Polygon2D or part is RigPartMesh or part.get_parent() != _skeleton:
 		return part.global_position
 	for slot_name: StringName in _pose_slots:

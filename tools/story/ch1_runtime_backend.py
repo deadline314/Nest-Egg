@@ -734,6 +734,9 @@ def compile_document():
     _attach_topics(source, scenes, dispatch_phases)
     scenes.update(_dispatchers(source, scenes, dispatch_phases))
     _stage_talks(scenes)
+    # 死了十一分鐘剛醒過來，還在喘；同一鏡頭的其他段落照平常呼吸
+    scenes["ch1_c09_wake"]["steps"] = [dict(step, breath="winded") if step.get("do") == "actor" and step.get("id") == "rin" else step
+                                       for step in scenes["ch1_c09_wake"]["steps"]]
     for order, (ident, title) in enumerate(REPLAY_TITLES.items()):
         if ident not in scenes:
             raise CompileError(f"圖鑑回看：場景不存在 {ident}")

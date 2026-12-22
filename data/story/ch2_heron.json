@@ -7391,7 +7391,8 @@
      "facing": -1,
      "scale": 1.9,
      "weapon": "",
-     "speaker": "yong"
+     "speaker": "yong",
+     "breath": "tense"
     },
     {
      "do": "say",
@@ -8188,7 +8189,8 @@
      "facing": 1,
      "scale": 1.9,
      "weapon": "",
-     "speaker": "yong"
+     "speaker": "yong",
+     "breath": "tense"
     },
     {
      "do": "actor",
@@ -8684,7 +8686,8 @@
      "pose_reason": "阿勇被固定帶綁在帳桌左邊的椅子上。",
      "pose_support": "臀部在椅面，兩腳踩在地板 y296。",
      "layer": 1,
-     "seat_sag": 0.353
+     "seat_sag": 0.369,
+     "breath": "tense"
     },
     {
      "do": "actor",
@@ -9030,7 +9033,8 @@
      "scale": 1.9,
      "weapon": "",
      "speaker": "yong",
-     "layer": 1
+     "layer": 1,
+     "breath": "tense"
     },
     {
      "do": "actor",
@@ -9953,6 +9957,7 @@
      "weapon": "",
      "speaker": "rin",
      "layer": 1,
+     "breath": "tense",
      "hands_still": true
     },
     {
@@ -10952,7 +10957,7 @@
      "do": "prop_move",
      "id": "transport_cot",
      "time": 1.3,
-     "wait": true,
+     "wait": false,
      "to": [
       511.0,
       267.7
@@ -10960,7 +10965,7 @@
     },
     {
      "do": "wait",
-     "time": 0.3
+     "time": 0.85
     },
     {
      "do": "reach",
@@ -10969,6 +10974,10 @@
      "time": 0.5,
      "wait": false,
      "release": true
+    },
+    {
+     "do": "wait",
+     "time": 0.75
     },
     {
      "do": "reach",
@@ -13704,7 +13713,7 @@
      "weapon": "",
      "speaker": "zheng",
      "pose": "idle",
-     "seat_sag": 0.291
+     "seat_sag": 0.298
     },
     {
      "do": "wait",
@@ -14060,7 +14069,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚的晚飯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.291
+     "seat_sag": 0.298
     },
     {
      "do": "say",
@@ -14129,7 +14138,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚的晚飯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.291
+     "seat_sag": 0.298
     },
     {
      "do": "say",
@@ -14249,7 +14258,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚的晚飯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.291
+     "seat_sag": 0.298
     },
     {
      "do": "say",
@@ -14318,7 +14327,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚的晚飯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.291
+     "seat_sag": 0.298
     },
     {
      "do": "say",
@@ -14408,7 +14417,7 @@
      "weapon": "",
      "speaker": "chen",
      "pose": "idle",
-     "seat_sag": 0.367
+     "seat_sag": 0.373
     },
     {
      "do": "wait",
@@ -14532,7 +14541,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚想要的那一碗湯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.367
+     "seat_sag": 0.373
     },
     {
      "do": "say",
@@ -14590,7 +14599,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚想要的那一碗湯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.367
+     "seat_sag": 0.373
     },
     {
      "do": "say",
@@ -14710,7 +14719,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚想要的那一碗湯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.367
+     "seat_sag": 0.373
     },
     {
      "do": "say",
@@ -14773,7 +14782,7 @@
      "pose": "sit",
      "pose_reason": "坐下和阿梨談今晚想要的那一碗湯。",
      "pose_support": "右椅座面 x=377.75～442.75、y=209；雙腳落在地板 y=265.5。",
-     "seat_sag": 0.367
+     "seat_sag": 0.373
     },
     {
      "do": "camera",

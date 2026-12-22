@@ -83,11 +83,15 @@ var npc_loop: StringName = &""
 var npc_loop_scale := 1.0
 var talking := false
 var listening := false
+## 呼吸方式（art/rigs/body_model.json 的 breath.styles）；空＝依姿勢、表情與剛才有沒有跑自動決定。
+var npc_breath: StringName = &""
 var waving := false
 ## 沒事時做角色自己的小動作（撥頭髮、揉脖子…）。關卡裡的人物做；過場的演員預設不做（NE-501），要做才開。
 var npc_fidget := true
 ## 手不動：不做小動作，說話時也只點頭、不比手勢（手上有事或很重的戲）。
 var npc_still := false
+## 面前就站著人（一臂之內）：說話不挑手會伸到對方身上的手勢。
+var npc_close := false
 
 ## 一次性事件（擁有者在那一影格設定，動畫器讀完由擁有者清掉）：起跳、落地（衝擊 0~1；0＝沒有落地）、衝刺開始。
 var jumped := false
