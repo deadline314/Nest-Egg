@@ -12,7 +12,7 @@
 
 ## 一、要修，依建議順序
 
-還有 58 張有假字或錯字、5 張太小讀不出來。全部是裝飾，沒有非讀不可的字，都不用改關卡資料。沒寫處理方式的，一律改成同位置、同顏色的短線條，不留大片空白。過場背景正在一場一場換成從關卡照的，所以只當過場背景用的立繪排到最後：換完還有人引用的再修，沒人引用的移到第五節。
+還有 49 張有假字或錯字、3 張太小讀不出來。全部是裝飾，沒有非讀不可的字，都不用改關卡資料。沒寫處理方式的，一律改成同位置、同顏色的短線條，不留大片空白。過場背景正在一場一場換成從關卡照的，所以只當過場背景用的立繪排到最後：換完還有人引用的再修，沒人引用的移到第五節。
 
 ### 第 1 批：當舖（每一章都看得到）
 
@@ -32,17 +32,6 @@
 
 | 圖檔 | 用在哪裡 | 字的內容 | 判定 | 處理 |
 |---|---|---|---|---|
-| `art/environment/scene_props/neon_market/neon_market__ad_pillar.png` | ch2_market 第 112 欄 | 燈箱下方兩行假字 | 假字或錯字 |  |
-| `art/environment/scene_props/neon_market/neon_market__permit_board.png` | ch2_market 第 38 欄 | 「攤位許可」對；右側號碼 12 12 T 7 7 7 7 1 沒有道理 | 假字或錯字 | 號碼格抹成空白牌 |
-| `art/environment/scene_props/neon_market/neon_market__produce_stall.png` | ch2_market_gate 第 62 欄；ch2_market 第 104 欄 | 價目牌假手寫字 | 假字或錯字 |  |
-| `art/environment/scene_props/neon_market/neon_market__tea_urn.png` | ch2_market 第 73 欄 | 紙條假字 | 假字或錯字 |  |
-| `art/environment/scene_props/neon_market/neon_market__tv_stack_stall.png` | ch2_market_gate 第 35 欄 | 四張標價牌假字 | 假字或錯字 |  |
-| `art/environment/scene_props/accounting_lobby/accounting_lobby__contract_stand.png` | ch2_market 第 56 欄 | 兩個簽名欄下的小字是假字（簽名本身是線條） | 假字或錯字 |  |
-| `art/environment/scene_props/ali_kitchen/ali_kitchen__recipe_notes.png` | ch2_ali_home 第 40 欄 | 票根與照片裡的招牌是假字；其餘是線條 | 假字或錯字 |  |
-| `art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_bowls_table.png` | ch1_stall 第 26 欄 | 醬油瓶標籤上像字的筆劃 | 太小讀不出來 | 和過場那張是同一瓶醬油，一起修 |
-| `art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_table_empty_stage.png` | 過場舞台 ch1_dawn_noodle_stall | 醬油瓶標籤上像字的筆劃 | 太小讀不出來 |  |
-| `art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_bowls_table_stage.png` | 過場舞台 ch1_dawn_noodle_stall | 醬料瓶標籤的假字 | 假字或錯字 |  |
-| `art/environment/scene_props/rent_window_contacts/window_painted_front.png` | 過場舞台 ch2_rent_window | 窗上一排排像字母的筆畫 | 假字或錯字 |  |
 
 ### 第 5 批：倉庫與帳房
 
@@ -209,6 +198,17 @@
 | `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__news_rack.png` | 「降雨量創新高」 |
 | `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__restore_arrow_sign.png` | 「復原室 25」 |
 | `art/environment/scene_props/rooftop/rooftop__folding_chairs_boxes.png` | 無 |
+| `art/environment/scene_props/neon_market/neon_market__permit_board.png` | 攤位許可 |
+| `art/environment/scene_props/neon_market/neon_market__ad_pillar.png` | 無 |
+| `art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_bowls_table.png` | 無 |
+| `art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_table_empty_stage.png` | 無 |
+| `art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_bowls_table_stage.png` | 無 |
+| `art/environment/scene_props/neon_market/neon_market__produce_stall.png` | 線條 |
+| `art/environment/scene_props/neon_market/neon_market__tea_urn.png` | 線條 |
+| `art/environment/scene_props/neon_market/neon_market__tv_stack_stall.png` | 線條 |
+| `art/environment/scene_props/accounting_lobby/accounting_lobby__contract_stand.png` | 線條 |
+| `art/environment/scene_props/ali_kitchen/ali_kitchen__recipe_notes.png` | 線條 |
+| `art/environment/scene_props/rent_window_contacts/window_painted_front.png` | 線條 |
 
 ## 三、正確，保留
 
