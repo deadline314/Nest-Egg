@@ -20,11 +20,11 @@ import ch5_booth_call as booth
 PHONE, BOARD, DELIVERY = "b10_phone", "b10_notice", "b10_delivery"
 KEPT, FORWARDED, TEST = "ch6_t_b10_notice_kept", "ch6_t_b10_notice_forwarded", "ch6_t_b10_test"
 NOTICE = "delivery_notice"
-NOTICE_LINE = (NOTICE, "廣播站外的電話已接通。試打一通，就會登記進你的港區線路。")   # 只剩公告欄用
+NOTICE_LINE = (NOTICE, "廣播站外的電話已接通。試打一通，就會登記進你的港區線路。")   # 公告欄用
 CLERK = "relay_clerk"
 # 氣泡一次最多 30 字
-KEPT_LINES = (("lamp", "廣播站外面那支電話通了。"), ("lamp", "不急。妳下次路過打一通，我幫妳記進線路。"))
-FORWARDED_LINES = ((CLERK, "港區那位？外面那支電話通了。"), (CLERK, "燈要我轉告的，他現在不方便打。"),
+KEPT_LINES = (("lamp", "廣播站外面那支電話通了。"), ("lamp", "不急啦，妳下次路過打一通，我就幫妳記進去。"))
+FORWARDED_LINES = ((CLERK, "港區那位？外面那支電話通了。"), (CLERK, "燈叫我跟妳說一聲，他現在不方便打。"),
                    (CLERK, "妳路過再打一通，我幫妳登記。"))
 
 STAGE_ID = "ch6_b10_booth"
@@ -82,7 +82,7 @@ def add_b10_line(source, dispatch) -> None:
 
     source.add("ch6_t_b10_not_connected", "6.12", steps=(
         sfx("phone_pickup", -18), wait(0.3),
-        say("label", "話筒裡沒有聲音，這座電話亭還沒接上線。"), sfx("phone_hangup", -22),
+        say("rin", "……沒聲音，這支還沒接上。"), sfx("phone_hangup", -22),
         say("label", "電話亭巷的那一座可以打電話。從高架回港區廣場，再走樓梯下去。"),
     ), when=negate(flag(CONNECTED)), mode="animated")
     source.add(TEST, "6.12", steps=_test_steps(), when=all_of(flag(CONNECTED), negate(flag(REGISTERED))), mode="animated",
@@ -91,7 +91,7 @@ def add_b10_line(source, dispatch) -> None:
 
     source.add("ch6_t_b10_board_connected", "6.12", (NOTICE_LINE,),
                when=all_of(flag(CONNECTED), negate(flag(REGISTERED))), mode="animated")
-    source.add("ch6_t_b10_board_registered", "6.12", (("label", "廣播站外的電話亭已經列進凜的港區線路。"),),
+    source.add("ch6_t_b10_board_registered", "6.12", ((NOTICE, "廣播站外的電話亭已登記進你的港區線路。"),),
                when=flag(REGISTERED), mode="animated")
     dispatch[BOARD] = ["ch6_t_b10_board_registered", "ch6_t_b10_board_connected"]
 

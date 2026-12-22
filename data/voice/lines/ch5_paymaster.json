@@ -6,44 +6,26 @@
    ["ch5_t_shop_search_02","說好要一起去問他的。","一緒に聞きに行くって、言ったのに。","We were supposed to ask him together.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch5_t_shop_search_03","……每次都說在漏水。","……いっつも、水漏れって言う。","...It's always a leak.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
-  "ch5_t_watch_compare": [
-   ["ch5_t_watch_compare_01","這張我以前抄過。","これ、前に書き写したやつだ。","I copied this one down once.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  "ch5_b_power_out": [
+   ["ch5_b_power_out_01","跳電了。","停電だ。","The power's out.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_b_power_out_02","工作檯那盞是裝電池的，還亮著。","作業台のは電池式だから、まだ点いてる。","The one at the workbench runs on a battery. It's still on.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
-  "ch5_t_guitar_compare": [
-   ["ch5_t_guitar_compare_01","這張我以前抄過。","これ、前に書き写したやつだ。","I copied this one down once.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  "ch5_b_lamp_sways": [
+   ["ch5_b_lamp_sways_01","拿在手上一直晃，要找地方掛。","手に持つと揺れる。どこかに掛けよう。","It keeps swinging in my hand. I need somewhere to hang it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
-  "ch5_t_raincoat_compare": [
-   ["ch5_t_raincoat_compare_01","這張我以前抄過。","これ、前に書き写したやつだ。","I copied this one down once.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  "ch5_b_worn_floor": [
+   ["ch5_b_worn_floor_01","地板都磨白了，一路到地下室門口。","床が白く擦れてる。地下室の入り口まで、ずっと。","The floor's worn pale, all the way to the basement door.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
-  "ch5_t_fare_compare": [
-   ["ch5_t_fare_compare_01","這張我以前抄過。","これ、前に書き写したやつだ。","I copied this one down once.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  "ch5_t_watch_pressed": [
+   ["ch5_t_watch_pressed_01","他說明天來，那就留到明天喔。","明日来ると言ったんだ。なら明日まで取っとく。","He said he'd come tomorrow. So I'll keep it till tomorrow.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_watch_pressed_02","字沒了。……底下壓了好幾層，一次比一次短。","字がない。……下に跡が何重にも残ってる。書くたびに短くなってる。","The writing's gone. ...There are layers pressed underneath, each one shorter.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
-  "ch5_t_need_index": [
-   ["ch5_t_need_index_01","抽屜裡應該有格號表。","引き出しに棚の番号表があるはず。","There should be a list of shelf numbers in the drawer.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
-  ],
-  "ch5_t_need_labels": [
-   ["ch5_t_need_labels_01","還有幾張沒看。","まだ見てない札がある。","There's a few tags I haven't looked at.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
-  ],
-  "ch5_t_choose_labels": [
-   ["ch5_t_choose_labels_01","他連袖口破掉都要寫。……這兩張，怎麼是空的？","袖口の破れまで書く人なのに。……この二枚、なんで空っぽなんだ？","He writes down every frayed cuff. ...Why are these two empty?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
-  ],
-  "ch5_t_wrong_labels": [
-   ["ch5_t_wrong_labels_01","不對，格號對不上。","違う、番号が合わない。","No. The numbers don't match.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  "ch5_t_raincoat_pressed": [
+   ["ch5_t_raincoat_pressed_01","擋過一次就夠啦。","一度防げば十分さ。","It did once. That's enough.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_raincoat_pressed_02","這張也是，寫到最後只剩兩個字。","これもだ。最後は品物の名前しか書いてない。","This one too. By the end he only wrote what it was.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_lift_catch": [
    ["ch5_t_lift_catch_01","懷錶跟雨衣。……他不會忘記寫的。","懐中時計と、レインコート。……書き忘れるような人じゃない。","The watch and the raincoat. ...He'd never forget to write one.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
-  ],
-  "ch5_t_read_fee_ledger": [
-   ["ch5_t_read_fee_ledger_01","跟收據上同一個章。","受領証と同じ判子だ。","Same stamp as the receipt.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
-  ],
-  "ch5_t_revisit_fee_ledger": [
-   ["ch5_t_revisit_fee_ledger_01","跟收據上同一個章。","受領証と同じ判子だ。","Same stamp as the receipt.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
-  ],
-  "ch5_t_need_fee_pages": [
-   ["ch5_t_need_fee_pages_01","左邊有收據，右邊有本帳。先翻完。","左に受領証、右に帳簿。先に全部見よう。","Receipt on the left, ledger on the right. I should go through both first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
-  ],
-  "ch5_t_choose_fee": [
-   ["ch5_t_choose_fee_01","八百抽八十。……那八十，都到哪去了？","八百から八十。……その八十、どこに行ってたんだ？","Eighty out of eight hundred. ...Where did all those eighties go?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch5_t_confirm_fee": [
    ["ch5_t_confirm_fee_01","五萬二。……全寫我的名字。","五万二千。……全部、私の名前だ。","Fifty-two thousand. ...All of it under my name.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],

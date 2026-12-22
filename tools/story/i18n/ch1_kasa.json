@@ -243,7 +243,7 @@
   "ja": "報酬800、明日の朝に照合。元のディスクは依頼主が保管する。",
   "en": "Pays 800, checked tomorrow morning. The original disk goes to the client."
  },
- "外面的水又漲了，走路看著點喔。": {
+ "外面的水又漲了，走路看路喔。": {
   "ja": "外はまた水が上がってるぞ。足元に気をつけてな。",
   "en": "The water's up again out there. Watch your step."
  },
@@ -979,7 +979,7 @@
   "ja": "上にもいる。",
   "en": "Up there too."
  },
- "還上著膛。借一下。": {
+ "裡面還有子彈，借一下。": {
   "ja": "まだ弾が入ってる。借りるぞ。",
   "en": "Still loaded. I'll borrow this."
  },
@@ -1003,7 +1003,7 @@
   "ja": "踏み板は穴の底か。踏んだら頭まで水が来る。",
   "en": "The plate's at the bottom. If I stand on it, the water goes over my head."
  },
- "嗯。門要開，水就得漲滿。……就是，得死一次。": {
+ "嗯。水要漲滿，門才會開。……就是，要死一次。": {
   "ja": "うん。扉を開けるには水を満たさなきゃ。……つまり、一回死ぬってこと。",
   "en": "Yeah. The gate only opens when the pit's full. So... you'd have to die once."
  },
@@ -1191,7 +1191,7 @@
   "ja": "ちょっと座ったら行く。",
   "en": "Just for a minute."
  },
- "復原餐一百二，有湯有肉有麵包。酒八十。走的時候再一起算。": {
+ "復原餐一百二，有湯有肉有麵包，酒八十。走的時候再一起算。": {
   "ja": "復元定食が百二十、スープと肉とパンつき。お酒は八十。お代は帰るときにまとめてね。",
   "en": "The restoration meal's one-twenty. Soup, meat, bread. Drinks are eighty. Pay for it all when you leave."
  },
@@ -1275,11 +1275,11 @@
   "ja": "聞いたら話す？",
   "en": "Would you tell me if I did?"
  },
- "鍋子洗好了。麵攤就在外面。": {
+ "鍋子洗好了，麵攤就在外面。": {
   "ja": "鍋は洗ったよ。屋台はすぐ外。",
   "en": "Pot's washed. The noodle stall's right outside."
  },
- "還熱的。坐嗎？": {
+ "還熱的，要坐嗎？": {
   "ja": "まだ熱いよ。座る？",
   "en": "Still hot. You sitting?"
  },
@@ -1307,7 +1307,7 @@
   "ja": "知ってる。だからお腹すいてないか聞いてるの。",
   "en": "I know. That's why I'm asking if you're hungry."
  },
- "麵不用了。家裡有人等門。": {
+ "麵不用了，家裡有人在等。": {
   "ja": "麺はいい。家で待ってるのがいる。",
   "en": "No noodles. Somebody's waiting up for me."
  },
@@ -1387,7 +1387,7 @@
   "ja": "ゆっくりどうぞ。麺がのびるだけだから。",
   "en": "Take your time. The noodles just get soggy."
  },
- "還不回去？等門的人要睡著了。": {
+ "還不回去？人家要等到睡著了。": {
   "ja": "まだ帰らないの？　待ってる人が寝ちゃうよ。",
   "en": "Still here? Whoever's waiting up is going to fall asleep."
  },
@@ -1415,7 +1415,7 @@
   "ja": "一杯だけ？",
   "en": "Just the one bowl?"
  },
- "一人一半。筷子自己拿。": {
+ "一人一半，筷子自己拿。": {
   "ja": "半分こ。お箸は自分で取って。",
   "en": "Half each. Get your own chopsticks."
  },
@@ -1575,7 +1575,7 @@
   "ja": "まだ鍵がかかってる。",
   "en": "Still locked."
  },
- "燈亮了。水閘還是沒動。": {
+ "燈亮了，水閘還是沒動。": {
   "ja": "ランプはついた。水門は動かないまま。",
   "en": "Light's on. Gate still hasn't moved."
  },
@@ -1587,7 +1587,7 @@
   "ja": "また晴岸の家の計算か。あそこは昇降機だけで二回乗り換えだぞ。",
   "en": "Counting for that Clearwater place again? It's two elevators just to get up there."
  },
- "四十八萬，我有兩萬七千四了。那裡下午有太陽，你衣服才乾得了。": {
+ "四十八萬，我有兩萬七千四了。那裡下午有太陽，你衣服才會乾。": {
   "ja": "四十八万のうち、二万七千四百まで貯めた。あそこなら午後に日が入る。洗濯物も乾くだろ。",
   "en": "It's four hundred and eighty thousand, and I've got twenty-seven four. It gets sun in the afternoon. Your laundry might actually dry."
  },
@@ -1631,7 +1631,7 @@
   "ja": "はいはい。先に下のを撃つんだぞ。",
   "en": "All right, all right. Hit the low one first."
  },
- "鉸鏈是新換的。你又被騙了。": {
+ "鉸鏈是新換的，你又被騙了。": {
   "ja": "蝶番だけ新品だ。また騙されたな。",
   "en": "Somebody swapped the hinge. You got ripped off again."
  },
@@ -1651,7 +1651,7 @@
   "ja": "これもぐらつく。",
   "en": "This one wobbles too."
  },
- "刀也試試。巷子窄，槍轉不過來的。": {
+ "刀也試試。巷子窄，槍轉不過來。": {
   "ja": "刃物も試しな。路地は狭い、銃は振り回せんぞ。",
   "en": "Try the knife too. You can't swing a gun around in an alley."
  },
@@ -1719,7 +1719,7 @@
   "ja": "よし、紙はしまえ。飯が冷めるぞ。",
   "en": "All right, put that away. Food's getting cold."
  },
- "小鬼，我在妳家屋頂。有個差事，吃飽再上來。": {
+ "小鬼，我在妳家屋頂。有個工作給妳，吃飽再上來。": {
   "ja": "お嬢、あんたんちの屋上にいるよ。仕事があるから、食ったら上がっといで。",
   "en": "Kid, I'm on your roof. Got a job. Eat first, then come up."
  },
@@ -1751,7 +1751,7 @@
   "ja": "今夜は用があってね、付き合えない。一人で平気だろ？",
   "en": "I've got something tonight. Can't come along. You'll manage?"
  },
- "妳有別的活？": {
+ "妳接了別的工作？": {
   "ja": "別の仕事？",
   "en": "You got another job?"
  },

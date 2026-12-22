@@ -17,7 +17,7 @@ def add_relay_water(source, dispatch, gauge):
 
     dispatch["yard_gauge"].insert(0, "ch6_t_yard_gauge_safe")
     source.add("ch6_t_yard_gauge_safe", "6.02", (
-        ("rin", "退到白線下面了。接電。"),
+        ("rin", "退到白線下面了，接電吧。"),
     ), when=all_of(gauge_read, lowered), mode="animated")
 
     dispatch["relay_diverter"] = [missing_gauge, "ch6_t_diverter_revisit", "ch6_t_relay_divert"]

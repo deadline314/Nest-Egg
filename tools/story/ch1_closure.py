@@ -434,7 +434,7 @@ def _ali_meeting(source):
             when=all_of(flag("ch1_handoff_done"), negate(flag("ch1_met_ali")), negate(flag("ch1_ali_reception_selected")), condition), next_scene="ch1_t_ali_1",
             staging="按實際服務事實挑一組問候；阿梨只知凜回答，不知錨人或戰鬥次數。")
     source.add("ch1_t_ali_1", "F04", (
-        ("ali", "復原餐一百二，有湯有肉有麵包。酒八十。走的時候再一起算。"),),
+        ("ali", "復原餐一百二，有湯有肉有麵包，酒八十。走的時候再一起算。"),),
         binding="ali_lounge", when=all_of(flag("ch1_handoff_done"), negate(flag("ch1_met_ali")), negate(flag("ch1_ali_reception_selected"))),
         options=(Option("order", "湯和酒我都要，合計200", "ch1_t_ali_order", "現在不扣錢。走之前可以付清、留欠條，或接受今晚的招待。"),
                  Option("sit", "先只坐一下", "ch1_t_ali_sit", "沒點餐酒，就不會欠200。"),
@@ -476,13 +476,13 @@ def _evening(source):
         when=all_of(flag("ch1_met_ali"), flag("ch1_first_death_done"), account("open200")))
     source.add("ch1_t_ali_late_topic", "F05", (("rin", "妳不問我這麼晚在外面幹嘛？"),
         ("ali", "問了妳會講嗎？")), binding="ali_lounge", when=flag("ch1_met_ali"))
-    source.add("ch1_t_ali_evening_revisit", "F05", (("ali", "鍋子洗好了。麵攤就在外面。"),),
+    source.add("ch1_t_ali_evening_revisit", "F05", (("ali", "鍋子洗好了，麵攤就在外面。"),),
         binding="ali_lounge", when=all_of(flag("ch1_lounge_evening_done"), negate(flag("ch1_supper_done"))))
 
 
 def _supper_choice(source):
     undecided = all_of(flag("ch1_lounge_evening_done"), negate(flag("ch1_supper_done")), flag("ch1_supper_choice", "unset"))
-    source.add("ch1_b_stall", "F06", (("ali", "還熱的。坐嗎？"),), binding="ali_stall", mode="bubbles", when=undecided)
+    source.add("ch1_b_stall", "F06", (("ali", "還熱的，要坐嗎？"),), binding="ali_stall", mode="bubbles", when=undecided)
     for ordered in (True, False):
         suffix = "ordered" if ordered else "none"
         account_line = ("妳留下來，那兩百也算我的。我一個人吃麵很無聊。" if ordered
@@ -508,7 +508,7 @@ def _leave(source):
     unpaid_leave = all_of(flag("ch1_supper_choice", "leave"), negate(flag("ch1_supper_done")), account("open200"))
     back = Option("rechoose", "回去想一下", "ch1_t_supper_return", "還沒付錢、簽欠條或接受招待，可以重選。", when=flag("ch1_supper_can_rechoose"))
     source.add("ch1_t_supper_leave_options", "F07", (
-        ("rin", "麵不用了。家裡有人等門。"),
+        ("rin", "麵不用了，家裡有人在等。"),
         ("ali", "好啊，那我吃兩人份。")), binding="ali_stall", when=unpaid_leave,
         options=(Option("pay", "確認支付200信用點", "ch1_t_supper_pay", "付清今晚的餐酒再回家。錢不夠就不會扣。"),
                  Option("defer", "保留200欠條，先回家", "ch1_t_supper_tab_confirm", "現在不扣錢，也不算利息，之後自己付清。"), back),
@@ -547,7 +547,7 @@ def _leave(source):
     source.add("ch1_t_supper_return", "F06", (("rin", "等一下，我想想。"),
         ("ali", "慢慢想，麵糊了而已。")), binding="ali_stall", when=flag("ch1_supper_can_rechoose"),
         completion=(set_flag("ch1_supper_choice", "unset"),), staging="明確返回後恢復操作；不可逆結果發生後本場不可用。")
-    for state, line in (("paid200", "還不回去？等門的人要睡著了。"),
+    for state, line in (("paid200", "還不回去？人家要等到睡著了。"),
                         ("owed200", "收好了。走啦，很晚了。"),
                         ("none", "還在啊？早點回去。")):
         source.add(f"ch1_t_supper_leave_revisit_{state}", "F07", (("ali", line),), binding="ali_stall",
@@ -560,7 +560,7 @@ def _stay(source):
         suffix = "" if ordered else "_none"
         host_lines = (("rin", "那兩百真的不用？"),
                       ("ali", "我很少請人，妳不要一直問。")) if ordered else (
-                      ("rin", "就一碗？"), ("ali", "一人一半。筷子自己拿。"))
+                      ("rin", "就一碗？"), ("ali", "一人一半，筷子自己拿。"))
         source.add(f"ch1_t_supper_host{suffix}_prompt", "F08", host_lines, binding="ali_stall",
             when=all_of(stay, account("open200" if ordered else "none"), negate(flag("ch1_supper_host_accepted"))),
             options=(Option("accept", "接受今晚的招待" if ordered else "接受這碗麵", f"ch1_t_supper_stay_host{suffix}",
@@ -680,7 +680,7 @@ def _optional(source):
         options=(Option("ask", "問今晚與週日的事", "ch1_t_egret_sunday", "不影響今晚的差事。", intent=(set_flag("ch1_sunday_accepted"),)),
                  Option("return", "先去做差事", None, "之後還可以再問。")))
     source.add("ch1_t_egret_sunday", "O01", (
-        ("rin", "妳有別的活？"),
+        ("rin", "妳接了別的工作？"),
         ("egret", "去看一個人。禮拜天我也不接活，先跟妳講。"),
         ("rin", "每個禮拜天？"),
         ("egret", "每個。人家肯讓我坐旁邊，總不能坐到一半接妳電話吧。"),
@@ -775,7 +775,7 @@ def _world_maintenance(source):
         options=(Option("reset", "扶正機殼的開關。", "ch1_t_pump_reset", "只排掉機殼裡的積水，水坑和水閘不會變。"),
                  Option("later", "先保持原狀。", None, "不影響去保險箱，回來還能修。")))
     source.add("ch1_t_pump_reset", "O06", steps=[dict(do="world_action", id="pump_case_reset"),
-        say("rin", "燈亮了。水閘還是沒動。")], binding="pump_service", mode="animated",
+        say("rin", "燈亮了，水閘還是沒動。")], binding="pump_service", mode="animated",
         when=needs_service, completion=(set_flag("ch1_pump_case_reset"),))
 
 

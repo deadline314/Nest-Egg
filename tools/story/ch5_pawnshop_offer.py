@@ -19,7 +19,7 @@ OFFER_LINES = (
 )
 REFUSAL = Option("refuse", "拒絕簽下保密要約", REFUSE, "拒簽後仍由凜保管手上的紀錄。")
 QUESTION = Option("ask_ahan", "問她手背上的名字", ASK, "問葉這個名字對她的意義。")
-LEAVE = Option("leave", "先離開", None, "可以回櫃台再談。")
+LEAVE = Option("leave", "先離開", None, "可以再到工作桌找葉談。")
 DECLINE_LINES = (
     ("rin", "拿回去。有人叫我不要亂簽名。"),
     ("ye", "明白了。我會照實回報。"),

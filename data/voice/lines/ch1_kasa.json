@@ -11,7 +11,7 @@
   "ch1_t_oldk_2": [
    ["ch1_t_oldk_2_01","記得回來吃飯。","戻って飯を食うのを忘れるなよ。","Don't forget to come back and eat.",{"emotion":"warm","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"背對著她說，像每天都講"}],
    ["ch1_t_oldk_2_02","知道啦。","分かってるって。","I know, I know.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"fast","contour":"statement","note":"有點不耐煩，但會答應"}],
-   ["ch1_t_oldk_2_03","外面的水又漲了，走路看著點喔。","外はまた水が上がってるぞ。足元に気をつけてな。","The water's up again out there. Watch your step.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"slow","contour":"statement","note":"叮嚀，句尾拖「喔」"}]
+   ["ch1_t_oldk_2_03","外面的水又漲了，走路看路喔。","外はまた水が上がってるぞ。足元に気をつけてな。","The water's up again out there. Watch your step.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"slow","contour":"statement","note":"叮嚀，句尾拖「喔」"}]
   ],
   "ch1_t_oldk_d1": [
    ["ch1_t_oldk_d1_01","…又死了？","……また死んだのか？","...Dead again?",{"emotion":"sad","intensity":1,"volume":"soft","pace":"slow","contour":"question","note":"停一下才問，不想問又忍不住"}],
@@ -108,7 +108,7 @@
    ["ch1_k_walkway_01","上面也有。","上にもいる。","Up there too.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement","note":"戰鬥中，抬頭看見"}]
   ],
   "ch1_rifle_pickup": [
-   ["ch1_rifle_pickup_01","還上著膛。借一下。","まだ弾が入ってる。借りるぞ。","Still loaded. I'll borrow this.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"很實際，像在清點"}]
+   ["ch1_rifle_pickup_01","裡面還有子彈，借一下。","まだ弾が入ってる。借りるぞ。","Still loaded. I'll borrow this.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"很實際，像在清點"}]
   ],
   "ch1_g07_dog": [
    ["ch1_g07_dog_01","看門狗在大廳最裡面，好像在睡。","番犬はホールの一番奥。寝てるっぽい。","The Watchdog's at the far end of the hall. Looks like it's asleep.",{"emotion":"tense","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"壓低聲音報位置"}],
@@ -120,7 +120,7 @@
   ],
   "ch1_g10_pit": [
    ["ch1_g10_pit_01","踏板在坑底。踩住它，水會淹過我的頭。","踏み板は穴の底か。踏んだら頭まで水が来る。","The plate's at the bottom. If I stand on it, the water goes over my head.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"看懂了，語氣平淡"}],
-   ["ch1_g10_pit_02","嗯。門要開，水就得漲滿。……就是，得死一次。","うん。扉を開けるには水を満たさなきゃ。……つまり、一回死ぬってこと。","Yeah. The gate only opens when the pit's full. So... you'd have to die once.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"確認，盡量講得平常"}]
+   ["ch1_g10_pit_02","嗯。水要漲滿，門才會開。……就是，要死一次。","うん。扉を開けるには水を満たさなきゃ。……つまり、一回死ぬってこと。","Yeah. The gate only opens when the pit's full. So... you'd have to die once.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"確認，盡量講得平常"}]
   ],
   "ch1_g10_pit2": [
    ["ch1_g10_pit2_01","我死了，門會關回去嗎？","私が死んだら、扉は閉まる？","If I die, does the gate close again?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"確認，平淡"}],
@@ -222,7 +222,7 @@
    ["ch1_t_ali_meet_unknown_02","坐一下就走。","ちょっと座ったら行く。","Just for a minute.",{"emotion":"tired","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"只想坐一下"}]
   ],
   "ch1_t_ali_1": [
-   ["ch1_t_ali_1_01","復原餐一百二，有湯有肉有麵包。酒八十。走的時候再一起算。","復元定食が百二十、スープと肉とパンつき。お酒は八十。お代は帰るときにまとめてね。","The restoration meal's one-twenty. Soup, meat, bread. Drinks are eighty. Pay for it all when you leave.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"報價，像平常做生意"}]
+   ["ch1_t_ali_1_01","復原餐一百二，有湯有肉有麵包，酒八十。走的時候再一起算。","復元定食が百二十、スープと肉とパンつき。お酒は八十。お代は帰るときにまとめてね。","The restoration meal's one-twenty. Soup, meat, bread. Drinks are eighty. Pay for it all when you leave.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"報價，像平常做生意"}]
   ],
   "ch1_t_ali_order": [
    ["ch1_t_ali_order_01","都要。","両方。","Both.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"點餐，實際"}],
@@ -267,10 +267,10 @@
    ["ch1_t_ali_late_topic_02","問了妳會講嗎？","聞いたら話す？","Would you tell me if I did?",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"看穿她"}]
   ],
   "ch1_t_ali_evening_revisit": [
-   ["ch1_t_ali_evening_revisit_01","鍋子洗好了。麵攤就在外面。","鍋は洗ったよ。屋台はすぐ外。","Pot's washed. The noodle stall's right outside.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"不勉強"}]
+   ["ch1_t_ali_evening_revisit_01","鍋子洗好了，麵攤就在外面。","鍋は洗ったよ。屋台はすぐ外。","Pot's washed. The noodle stall's right outside.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"不勉強"}]
   ],
   "ch1_b_stall": [
-   ["ch1_b_stall_01","還熱的。坐嗎？","まだ熱いよ。座る？","Still hot. You sitting?",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"招呼"}]
+   ["ch1_b_stall_01","還熱的，要坐嗎？","まだ熱いよ。座る？","Still hot. You sitting?",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"招呼"}]
   ],
   "ch1_t_supper_choice_ordered": [
    ["ch1_t_supper_choice_ordered_01","要回去了？還是吃一碗再走？麵我請。","もう帰る？　それとも一杯食べてく？　麺はおごり。","Heading home? Or a bowl first? Noodles are on me.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"把選擇交回給她"}],
@@ -284,7 +284,7 @@
    ["ch1_t_supper_choice_none_03","我知道啊。所以才問妳餓不餓。","知ってる。だからお腹すいてないか聞いてるの。","I know. That's why I'm asking if you're hungry.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"笑出來"}]
   ],
   "ch1_t_supper_leave_options": [
-   ["ch1_t_supper_leave_options_01","麵不用了。家裡有人等門。","麺はいい。家で待ってるのがいる。","No noodles. Somebody's waiting up for me.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"有點不自在"}],
+   ["ch1_t_supper_leave_options_01","麵不用了，家裡有人在等。","麺はいい。家で待ってるのがいる。","No noodles. Somebody's waiting up for me.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"有點不自在"}],
    ["ch1_t_supper_leave_options_02","好啊，那我吃兩人份。","いいよ、二人前いただくから。","Fine by me. I get both halves.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"不讓她覺得虧欠"}]
   ],
   "ch1_t_supper_pay": [
@@ -322,7 +322,7 @@
    ["ch1_t_supper_return_02","慢慢想，麵糊了而已。","ゆっくりどうぞ。麺がのびるだけだから。","Take your time. The noodles just get soggy.",{"emotion":"tease","intensity":1,"volume":"soft","pace":"slow","contour":"statement","note":"故意講得很可惜"}]
   ],
   "ch1_t_supper_leave_revisit_paid200": [
-   ["ch1_t_supper_leave_revisit_paid200_01","還不回去？等門的人要睡著了。","まだ帰らないの？　待ってる人が寝ちゃうよ。","Still here? Whoever's waiting up is going to fall asleep.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"趕她"}]
+   ["ch1_t_supper_leave_revisit_paid200_01","還不回去？人家要等到睡著了。","まだ帰らないの？　待ってる人が寝ちゃうよ。","Still here? Whoever's waiting up is going to fall asleep.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"趕她"}]
   ],
   "ch1_t_supper_leave_revisit_owed200": [
    ["ch1_t_supper_leave_revisit_owed200_01","收好了。走啦，很晚了。","しまったよ。ほら、もう遅いから。","Got it put away. Go on, it's late.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"趕她"}]
@@ -340,7 +340,7 @@
   ],
   "ch1_t_supper_host_none_prompt": [
    ["ch1_t_supper_host_none_prompt_01","就一碗？","一杯だけ？","Just the one bowl?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"確認"}],
-   ["ch1_t_supper_host_none_prompt_02","一人一半。筷子自己拿。","半分こ。お箸は自分で取って。","Half each. Get your own chopsticks.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"隨口"}]
+   ["ch1_t_supper_host_none_prompt_02","一人一半，筷子自己拿。","半分こ。お箸は自分で取って。","Half each. Get your own chopsticks.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"隨口"}]
   ],
   "ch1_t_supper_stay_host_none": [
    ["ch1_t_supper_stay_host_none_01","那我欠妳一碗麵。","じゃあ、麺一杯借りだ。","Then I owe you a bowl of noodles.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"一定要講清楚"}],
@@ -410,7 +410,7 @@
    ["ch1_t_egret_sunday_prompt_01","我今晚有事，不陪妳去。自己可以吧？","今夜は用があってね、付き合えない。一人で平気だろ？","I've got something tonight. Can't come along. You'll manage?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"不想多講"}]
   ],
   "ch1_t_egret_sunday": [
-   ["ch1_t_egret_sunday_01","妳有別的活？","別の仕事？","You got another job?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"試探"}],
+   ["ch1_t_egret_sunday_01","妳接了別的工作？","別の仕事？","You got another job?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"試探"}],
    ["ch1_t_egret_sunday_02","去看一個人。禮拜天我也不接活，先跟妳講。","人に会いに行く。日曜も仕事は受けないから、言っとくよ。","Going to see somebody. And I don't work Sundays, so you know.",{"emotion":"neutral","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"難得認真，不想多講"}],
    ["ch1_t_egret_sunday_03","每個禮拜天？","毎週日曜？","Every Sunday?",{"emotion":"surprised","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"沒聽她說過"}],
    ["ch1_t_egret_sunday_04","每個。人家肯讓我坐旁邊，總不能坐到一半接妳電話吧。","毎週。隣に座らせてもらってるのに、途中であんたの電話に出るわけにいかないだろ。","Every one. Somebody lets me sit with them. Can't very well pick up your calls halfway through.",{"emotion":"warm","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"輕描淡寫，其實很重"}],
@@ -509,7 +509,7 @@
    ["ch1_t_pump_check_01","開關不動，燈也不亮。","スイッチが固まってる。ランプもつかない。","The switch is jammed, and the light's out.",{"emotion":"neutral","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"檢查機器，自言自語"}]
   ],
   "ch1_t_pump_reset": [
-   ["ch1_t_pump_reset_01","燈亮了。水閘還是沒動。","ランプはついた。水門は動かないまま。","Light's on. Gate still hasn't moved.",{"emotion":"neutral","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"自言自語"}]
+   ["ch1_t_pump_reset_01","燈亮了，水閘還是沒動。","ランプはついた。水門は動かないまま。","Light's on. Gate still hasn't moved.",{"emotion":"neutral","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"自言自語"}]
   ],
   "ch1_t_booth_recording": [
    ["ch1_t_booth_recording_01","歡迎使用天穹備份服務。","ようこそ、天穹バックアップサービスへ。","Welcome to Skydome Backup Service.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"slow","contour":"statement","note":"天穹的客服錄音，平板、客氣"}]
@@ -518,7 +518,7 @@
    ["ch1_p01_door_01","門帶上，鞋擦一擦。巢蛋當舖不收雨水喔。","戸を閉めて、靴を拭きな。巣卵質店は雨水は預からんぞ。","Shut the door and wipe your shoes. Nest Egg Pawnshop doesn't take rainwater.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"擦著手隨口叮嚀，熟人的碎念"}],
    ["ch1_p01_door_02","你那個門扣又鬆了。","あの掛け金、また緩んでる。","Your latch is loose again.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"邊甩雨邊回，沒當一回事"}],
    ["ch1_p01_door_03","又在算晴岸那間喔。那裡光電梯就要換兩趟。","また晴岸の家の計算か。あそこは昇降機だけで二回乗り換えだぞ。","Counting for that Clearwater place again? It's two elevators just to get up there.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"探頭看她的本子，半調侃"}],
-   ["ch1_p01_door_04","四十八萬，我有兩萬七千四了。那裡下午有太陽，你衣服才乾得了。","四十八万のうち、二万七千四百まで貯めた。あそこなら午後に日が入る。洗濯物も乾くだろ。","It's four hundred and eighty thousand, and I've got twenty-seven four. It gets sun in the afternoon. Your laundry might actually dry.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement","note":"數字唸得很認真，說到搬過去時抬頭看他"}],
+   ["ch1_p01_door_04","四十八萬，我有兩萬七千四了。那裡下午有太陽，你衣服才會乾。","四十八万のうち、二万七千四百まで貯めた。あそこなら午後に日が入る。洗濯物も乾くだろ。","It's four hundred and eighty thousand, and I've got twenty-seven four. It gets sun in the afternoon. Your laundry might actually dry.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement","note":"數字唸得很認真，說到搬過去時抬頭看他"}],
    ["ch1_p01_door_05","我住這裡好好的。衣服晾久一點，也是會乾啊。","わしはここでいい。洗濯物だって、長く干しときゃ乾く。","I'm fine right here. Laundry dries. You just leave it longer.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"打哈哈岔開"}],
    ["ch1_p01_door_06","你上次曬到太陽是什麼時候？……一成我照給，保單別給我停掉。","最後に日に当たったの、いつだよ？　……一割はちゃんと渡すから、保険は切るなよ。","When's the last time you saw the sun? ...You'll get your ten percent. Just don't let my policy lapse.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"fast","contour":"statement","note":"前半是真的在問；他沒答，後半才轉去講保單"}],
    ["ch1_p01_door_07","後面那批靶妳去試一試，試完吃飯。","裏の的を試してきてくれ。終わったら飯だ。","Go try out those targets in back. Then we eat.",{"emotion":"warm","intensity":1,"volume":"soft","pace":"slow","contour":"statement","note":"停了一下才開口，比平常輕"}]
@@ -541,7 +541,7 @@
    ["ch1_p03_range_01","用妳自己的槍打打看，看這靶準不準。","自分の銃で撃ってみてくれ。的がまともか見たい。","Try it with your own gun. I want to see if these targets are any good.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"像一起幹活"}],
    ["ch1_p03_range_02","你站後面一點，白線外面。","もっと下がって。白線の外。","Stand back. Behind the white line.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"叮嚀，專業"}],
    ["ch1_p03_range_03","好好好。先打下面那個喔。","はいはい。先に下のを撃つんだぞ。","All right, all right. Hit the low one first.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"嘴上答應，腳沒動多少"}],
-   ["ch1_p03_range_04","鉸鏈是新換的。你又被騙了。","蝶番だけ新品だ。また騙されたな。","Somebody swapped the hinge. You got ripped off again.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"挑毛病"}]
+   ["ch1_p03_range_04","鉸鏈是新換的，你又被騙了。","蝶番だけ新品だ。また騙されたな。","Somebody swapped the hinge. You got ripped off again.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"挑毛病"}]
   ],
   "ch1_p03_hit": [
    ["ch1_p03_hit_01","妳看，很準啊，哪有被騙。","ほら、ちゃんと当たるだろう。騙されとらん。","See? Dead on. Who got ripped off?",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"得意"}],
@@ -552,7 +552,7 @@
    ["ch1_p03_high_01","這個也晃。","これもぐらつく。","This one wobbles too.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"確認"}]
   ],
   "ch1_p04_intro": [
-   ["ch1_p04_intro_01","刀也試試。巷子窄，槍轉不過來的。","刃物も試しな。路地は狭い、銃は振り回せんぞ。","Try the knife too. You can't swing a gun around in an alley.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"交代"}],
+   ["ch1_p04_intro_01","刀也試試。巷子窄，槍轉不過來。","刃物も試しな。路地は狭い、銃は振り回せんぞ。","Try the knife too. You can't swing a gun around in an alley.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"交代"}],
    ["ch1_p04_intro_02","這個都裂了，你還賣？","これ割れてるのに、売るのか？","This one's split. You're still selling it?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"挑毛病"}],
    ["ch1_p04_intro_03","貼一貼就好啦。旁邊那台會打人，打之前燈會亮，看到再擋喔。","テープを貼りゃいい。隣のは殴ってくるぞ。その前に灯りがつくから、見てから防げ。","Tape it, it's fine. That one hits back. A light comes on first, so watch for it.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"交代"}],
    ["ch1_p04_intro_04","你先把它調慢一點。","先に遅くしといて。","Turn it down first.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"半開玩笑"}]
@@ -587,7 +587,7 @@
    ["ch1_p05_service_clean_05","好了，單子收一收，飯要涼了喔。","よし、紙はしまえ。飯が冷めるぞ。","All right, put that away. Food's getting cold.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"把單子抽走"}]
   ],
   "ch1_p06_call": [
-   ["ch1_p06_call_01","小鬼，我在妳家屋頂。有個差事，吃飽再上來。","お嬢、あんたんちの屋上にいるよ。仕事があるから、食ったら上がっといで。","Kid, I'm on your roof. Got a job. Eat first, then come up.",{"emotion":"tease","intensity":2,"volume":"normal","pace":"normal","contour":"statement","note":"爽朗，帶點虧人"}],
+   ["ch1_p06_call_01","小鬼，我在妳家屋頂。有個工作給妳，吃飽再上來。","お嬢、あんたんちの屋上にいるよ。仕事があるから、食ったら上がっといで。","Kid, I'm on your roof. Got a job. Eat first, then come up.",{"emotion":"tease","intensity":2,"volume":"normal","pace":"normal","contour":"statement","note":"爽朗，帶點虧人"}],
    ["ch1_p06_call_02","妳就不能走一次正門？","一回くらい玄関から入れないの？","Would it kill you to use the front door?",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"回嘴"}],
    ["ch1_p06_call_03","叫她也下來吃啦，飯煮太多了喔。","あいつも下りてきて食うように言え。炊きすぎたんだ。","Tell her to come down and eat too. I made too much.",{"emotion":"warm","intensity":1,"volume":"loud","pace":"normal","contour":"statement","note":"從後面喊，聲音遠一點"}]
   ],

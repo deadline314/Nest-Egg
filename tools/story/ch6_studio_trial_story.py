@@ -62,7 +62,7 @@ def add_studio_trial(source, dispatch, request):
     source.add(TAKE, "6.03", steps=(
         sfx("switch", -19),
         say("su", "現在試音。港區今晚有雨，明天也有雨。"),
-        say("rin", "妳念。我幫妳翻頁。"),
+        say("rin", "妳念，我幫妳翻頁。"),
         say("label", "室內試音通過。對外播報仍待命。"),
     ), when=ready, mode="animated", completion=(set_flag(TRIAL),), cancel_on_skip=True)
 

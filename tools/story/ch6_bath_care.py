@@ -245,17 +245,17 @@ def home_quests(source) -> None:
 def add_bath_care(source, dispatch):
     home = flag(ANSWERED)
     source.add(ARRIVE, "6.09", when=home, mode="bubbles", completion=(set_flag(HOME),))
-    source.add("ch6_t_bath_ask", "6.09", (("label", "老K扶著工作桌的桌角，說浴室那張凳子會滑。"),),
+    source.add("ch6_t_bath_ask", "6.09", (("old_k", "我站得很穩喔。……浴室那張凳子會滑啦。"),),
                when=all_of(home, negate(flag(ASKED))), mode="animated", completion=(set_flag(ASKED),), cancel_on_skip=True)
-    source.add("ch6_t_bath_ask_revisit", "6.09", (("label", "老K還扶著桌角。浴室的凳子和乾衣還沒放好。"),),
+    source.add("ch6_t_bath_ask_revisit", "6.09", (("old_k", "凳子放好了沒？乾衣服也拿一套過去。"),),
                when=flag(ASKED), mode="animated")
     dispatch["old_k_shop"] = ["ch6_t_bath_ask_revisit", "ch6_t_bath_ask"]
 
-    for name, done, line in (("bath_stool", STOOL_SET, "凳子放在扶手下面，四隻腳都踩穩了。"),
-                             ("bath_rack", CLOTHES_SET, "乾衣和浴巾在扶手旁邊，坐著就拿得到。")):
+    for name, done, line in (("bath_stool", STOOL_SET, "這樣就不晃了。"),
+                             ("bath_rack", CLOTHES_SET, "坐著應該拿得到吧。")):
         ident = f"ch6_t_{name}"
-        # 凜走過去、手扶上去、推到扶手旁（data/cutscene/world_prop_actions.json），放好了才說明。
-        source.add(ident, "6.09", steps=[dict(do="world_action", id=f"{name}_haul"), say("label", line)], when=all_of(home, negate(flag(done))), mode="animated",
+        # 凜走過去、手扶上去、推到扶手旁（data/cutscene/world_prop_actions.json），放好了才說話。
+        source.add(ident, "6.09", steps=[dict(do="world_action", id=f"{name}_haul"), say("rin", line)], when=all_of(home, negate(flag(done))), mode="animated",
                    completion=(set_flag(done),), cancel_on_skip=True)
         dispatch[name] = [ident]
 
@@ -265,18 +265,18 @@ def add_bath_care(source, dispatch):
     dispatch["jacket_rack"] = ["ch6_t_jacket_hang"]
 
     waiting = all_of(flag(STOOL_SET), flag(CLOTHES_SET), negate(flag(CARED)))
-    source.add("ch6_t_bath_offer", "6.09", (("label", "老K自己走過來了，一手抓著扶手。"),), when=flag(WAITING), options=(
+    source.add("ch6_t_bath_offer", "6.09", (("old_k", "妳看，我自己走過來的。"),), when=flag(WAITING), options=(
         Option("care", "照他說的幫他。", CARE, "陪他坐下，換好乾衣服。"),
         Option("rest", "先讓他歇一會兒。", "ch6_t_bath_rest", "乾衣留在扶手旁，到廚房等他叫。"),
         Option("leave", "再看看浴室。", None, "先走開，等一下再扶他。"),
     ), cancel_choice_on_back=True)
     source.add(CARE, "6.09", steps=care_steps(), when=waiting, mode="animated", completion=(set_flag(CARED),), cancel_on_skip=True)
-    source.add("ch6_t_bath_rest", "6.09", (("label", "老K先坐下來歇著。到廚房等他叫。"),), when=flag(WAITING), mode="animated",
+    source.add("ch6_t_bath_rest", "6.09", (("old_k", "那我先坐一下。妳去廚房，好了我叫妳。"),), when=flag(WAITING), mode="animated",
                completion=(set_flag(RESTING),), cancel_on_skip=True)
     dispatch["old_k_bath"] = ["ch6_t_bath_offer"]
-    source.add("ch6_t_bath_resting", "6.09", (("label", "老K還在歇。到廚房等他叫。"),), when=flag(RESTING), mode="animated")
+    source.add("ch6_t_bath_resting", "6.09", (("old_k", "還沒好啦，去廚房等。"),), when=flag(RESTING), mode="animated")
     dispatch["old_k_rest"] = ["ch6_t_bath_resting"]
-    source.add("ch6_t_bath_called", "6.09", (("label", "老K在浴室裡喊了一聲，他歇好了。"),), when=flag(RESTING), mode="animated",
+    source.add("ch6_t_bath_called", "6.09", (("old_k", "我好了！妳人呢？"),), when=flag(RESTING), mode="animated",
                completion=(set_flag(RESTING, False),), cancel_on_skip=True)
     dispatch["bath_call"] = ["ch6_t_bath_called"]
     home_quests(source)

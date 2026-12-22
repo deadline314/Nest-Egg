@@ -64,7 +64,7 @@
   "note": "有點不耐煩，但會答應"
  },
  "ch1_t_oldk_2_03": {
-  "text": "外面的水又漲了，走路看著點喔。",
+  "text": "外面的水又漲了，走路看路喔。",
   "emotion": "warm",
   "intensity": 2,
   "volume": "normal",
@@ -505,7 +505,7 @@
   "note": "戰鬥中，抬頭看見"
  },
  "ch1_rifle_pickup_01": {
-  "text": "還上著膛。借一下。",
+  "text": "裡面還有子彈，借一下。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -559,7 +559,7 @@
   "note": "看懂了，語氣平淡"
  },
  "ch1_g10_pit_02": {
-  "text": "嗯。門要開，水就得漲滿。……就是，得死一次。",
+  "text": "嗯。水要漲滿，門才會開。……就是，要死一次。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1045,7 +1045,7 @@
   "note": "只想坐一下"
  },
  "ch1_t_ali_1_01": {
-  "text": "復原餐一百二，有湯有肉有麵包。酒八十。走的時候再一起算。",
+  "text": "復原餐一百二，有湯有肉有麵包，酒八十。走的時候再一起算。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1288,7 +1288,7 @@
   "note": "看穿她"
  },
  "ch1_t_ali_evening_revisit_01": {
-  "text": "鍋子洗好了。麵攤就在外面。",
+  "text": "鍋子洗好了，麵攤就在外面。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1297,7 +1297,7 @@
   "note": "不勉強"
  },
  "ch1_b_stall_01": {
-  "text": "還熱的。坐嗎？",
+  "text": "還熱的，要坐嗎？",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1369,7 +1369,7 @@
   "note": "笑出來"
  },
  "ch1_t_supper_leave_options_01": {
-  "text": "麵不用了。家裡有人等門。",
+  "text": "麵不用了，家裡有人在等。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1549,7 +1549,7 @@
   "note": "故意講得很可惜"
  },
  "ch1_t_supper_leave_revisit_paid200_01": {
-  "text": "還不回去？等門的人要睡著了。",
+  "text": "還不回去？人家要等到睡著了。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "normal",
@@ -1621,7 +1621,7 @@
   "note": "確認"
  },
  "ch1_t_supper_host_none_prompt_02": {
-  "text": "一人一半。筷子自己拿。",
+  "text": "一人一半，筷子自己拿。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -2035,7 +2035,7 @@
   "note": "不想多講"
  },
  "ch1_t_egret_sunday_01": {
-  "text": "妳有別的活？",
+  "text": "妳接了別的工作？",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2458,7 +2458,7 @@
   "note": "檢查機器，自言自語"
  },
  "ch1_t_pump_reset_01": {
-  "text": "燈亮了。水閘還是沒動。",
+  "text": "燈亮了，水閘還是沒動。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "soft",
@@ -2503,7 +2503,7 @@
   "note": "探頭看她的本子，半調侃"
  },
  "ch1_p01_door_04": {
-  "text": "四十八萬，我有兩萬七千四了。那裡下午有太陽，你衣服才乾得了。",
+  "text": "四十八萬，我有兩萬七千四了。那裡下午有太陽，你衣服才會乾。",
   "emotion": "warm",
   "intensity": 2,
   "volume": "normal",
@@ -2620,7 +2620,7 @@
   "note": "嘴上答應，腳沒動多少"
  },
  "ch1_p03_range_04": {
-  "text": "鉸鏈是新換的。你又被騙了。",
+  "text": "鉸鏈是新換的，你又被騙了。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2665,7 +2665,7 @@
   "note": "確認"
  },
  "ch1_p04_intro_01": {
-  "text": "刀也試試。巷子窄，槍轉不過來的。",
+  "text": "刀也試試。巷子窄，槍轉不過來。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2854,7 +2854,7 @@
   "note": "把單子抽走"
  },
  "ch1_p06_call_01": {
-  "text": "小鬼，我在妳家屋頂。有個差事，吃飽再上來。",
+  "text": "小鬼，我在妳家屋頂。有個工作給妳，吃飽再上來。",
   "emotion": "tease",
   "intensity": 2,
   "volume": "normal",

@@ -179,7 +179,7 @@ def prologue_shop(say, wait, fade):
         {"do": "pose", "id": "k", "pose": "idle", "loop": "wipe_hands"},
         say("old_k", "又在算晴岸那間喔。那裡光電梯就要換兩趟。"),
         *write_in_notebook(RIN_COUNTER_X, PEN_STROKES[::-1]),
-        say("rin", "四十八萬，我有兩萬七千四了。那裡下午有太陽，你衣服才乾得了。"),
+        say("rin", "四十八萬，我有兩萬七千四了。那裡下午有太陽，你衣服才會乾。"),
         say("old_k", "我住這裡好好的。衣服晾久一點，也是會乾啊。"),
         *write_in_notebook(RIN_COUNTER_X),
         say("rin", "你上次曬到太陽是什麼時候？……一成我照給，保單別給我停掉。"),

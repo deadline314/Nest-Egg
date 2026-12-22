@@ -697,31 +697,6 @@
   "en": "Old K is sitting safely, and Rin stayed with him a while.",
   "note": "6.09 NE-570"
  },
- "老K扶著工作桌的桌角，說浴室那張凳子會滑。": {
-  "ja": "老Kは作業台の角につかまって、浴室の腰掛けが滑ると言う。",
-  "en": "Old K holds on to the corner of the workbench and says the stool in the bathroom slips.",
-  "note": "6.09 NE-570"
- },
- "老K還扶著桌角。浴室的凳子和乾衣還沒放好。": {
-  "ja": "老Kはまだ台の角につかまっている。浴室の腰掛けと着替えの用意がまだだ。",
-  "en": "Old K is still holding the corner of the bench. The stool and dry clothes in the bathroom aren't ready yet.",
-  "note": "6.09 NE-570"
- },
- "凳子放在扶手下面，四隻腳都踩穩了。": {
-  "ja": "腰掛けを手すりの下に置いた。四本の脚はどれもぐらつかない。",
-  "en": "The stool is under the handrail. All four legs sit firm.",
-  "note": "6.09 NE-570"
- },
- "乾衣和浴巾在扶手旁邊，坐著就拿得到。": {
-  "ja": "着替えとタオルは手すりの横。座ったまま手が届く。",
-  "en": "The dry clothes and towel are beside the rail, in reach from the stool.",
-  "note": "6.09 NE-570"
- },
- "老K自己走過來了，一手抓著扶手。": {
-  "ja": "老Kは自分で歩いてきて、片手で手すりにつかまっている。",
-  "en": "Old K has walked over by himself. He holds the rail with one hand.",
-  "note": "6.09 NE-570"
- },
  "照他說的幫他。": {
   "ja": "言われたとおりに手を貸す。",
   "en": "Help him the way he asks.",
@@ -752,34 +727,9 @@
   "en": "Step away, and help him in a moment.",
   "note": "6.09 NE-570"
  },
- "老K先坐下來歇著。到廚房等他叫。": {
-  "ja": "老Kは先に座って休む。台所で呼ばれるのを待とう。",
-  "en": "Old K sits down to rest first. Wait in the kitchen for him to call.",
-  "note": "6.09 NE-570"
- },
- "老K還在歇。到廚房等他叫。": {
-  "ja": "老Kはまだ休んでいる。台所で呼ばれるのを待とう。",
-  "en": "Old K is still resting. Wait in the kitchen for him to call.",
-  "note": "6.09 NE-570"
- },
- "老K在浴室裡喊了一聲，他歇好了。": {
-  "ja": "浴室から老Kの声がした。もう休めたようだ。",
-  "en": "Old K calls out from the bathroom. He has rested enough.",
-  "note": "6.09 NE-570"
- },
- "老K拿著一條抹布，站在架子前面。": {
-  "ja": "老Kは布巾を手に、棚の前に立っている。",
-  "en": "Old K stands in front of the shelves with a cloth in his hand.",
-  "note": "6.10 NE-571"
- },
  "先忙別的": {
   "ja": "先にほかのことをする",
   "en": "Do something else first",
-  "note": "6.10 NE-571"
- },
- "留在店裡，看他走去櫃台。": {
-  "ja": "店に残って、カウンターへ歩く彼を見る。",
-  "en": "Stay in the shop and watch him walk to the counter.",
   "note": "6.10 NE-571"
  },
  "等一下再回來看他。": {
@@ -787,29 +737,9 @@
   "en": "Come back to him in a little while.",
   "note": "6.10 NE-571"
  },
- "老K靠著櫃台坐著，呼吸很平穩。": {
-  "ja": "老Kはカウンターにもたれて座っている。呼吸は落ち着いている。",
-  "en": "Old K sits against the counter, breathing evenly.",
-  "note": "6.10 NE-571 坐穩以後的現狀"
- },
- "凜在老K的筆記上讀過這件事。": {
-  "ja": "凛は老Kのノートでこのことを読んでいる。",
-  "en": "Rin has read about this in Old K's notes.",
-  "note": "6.10 NE-571 讀過第五章買菜那一頁才有"
- },
- "話筒裡沒有聲音，這座電話亭還沒接上線。": {
-  "ja": "受話器から音がしない。この電話ボックスはまだ回線につながっていない。",
-  "en": "The receiver is silent. This booth isn't connected yet.",
-  "note": "6.12 NE-572"
- },
  "電話亭巷的那一座可以打電話。從高架回港區廣場，再走樓梯下去。": {
   "ja": "電話ボックス横丁の方なら電話をかけられる。高架から港の広場に戻り、階段を下りる。",
   "en": "The one in Phone Booth Alley works. Go back over the overpass to the harbor plaza, then take the stairs down.",
-  "note": "6.12 NE-572"
- },
- "廣播站外的電話亭已經列進凜的港區線路。": {
-  "ja": "放送局の外の電話ボックスは、凛の港区回線に登録されている。",
-  "en": "The booth outside the station is now on Rin's harbor lines.",
   "note": "6.12 NE-572"
  },
  "廣播站外的電話亭": {
@@ -847,7 +777,7 @@
   "ja": "一目盛り目はもう水の下だ。……ポンプが動いてない。",
   "en": "It's already over the first mark. ...The pump isn't running."
  },
- "退到白線下面了。接電。": {
+ "退到白線下面了，接電吧。": {
   "ja": "白い線より下がった。電気をつなごう。",
   "en": "It's below the white line. Time for the power."
  },
@@ -879,7 +809,7 @@
   "ja": "帳簿がないなら、白紙の原稿で。マイクと字幕だけ確かめる。",
   "en": "No ledger. Then we use a blank script. Microphone and captions only."
  },
- "妳念。我幫妳翻頁。": {
+ "妳念，我幫妳翻頁。": {
   "ja": "読んで。ページは私がめくる。",
   "en": "You read. I'll turn the pages."
  },
@@ -991,10 +921,6 @@
   "ja": "灰道に療養所がある。聞いてくる。君は先にご飯食べて。",
   "en": "There's a care home off the service passage. I'll go ask. You go eat something."
  },
- "今晚先睡外面這床，沒有人會來趕。要搬的話，東西我幫她收好。": {
-  "ja": "今夜はこっちの外のベッドで。追い出す人はいません。移るときは、荷物をまとめておきます。",
-  "en": "She can have this outer bed tonight. No one will make her move. I'll pack her things if she goes."
- },
  "帽沿縫了一個字，桐。我有過一個丈夫。我想知道這頂帽子該送到哪張床。": {
   "ja": "つばに一文字、桐と縫ってある。私には夫がいた。この帽子をどのベッドへ届ければいいか、知りたい。",
   "en": "One word sewn in the brim: Paulownia. I had a husband once. I want to know which bed this goes to."
@@ -1033,7 +959,7 @@
   "en": "The phone outside the station's working.",
   "note": "6.12 NE-572"
  },
- "不急。妳下次路過打一通，我幫妳記進線路。": {
+ "不急啦，妳下次路過打一通，我就幫妳記進去。": {
   "ja": "急がなくていい。今度通ったら一本かけて。回線に入れとくから。",
   "en": "No rush. Give me a call next time you pass by, and I'll add it to your lines.",
   "note": "6.12 NE-572"
@@ -1043,7 +969,7 @@
   "en": "Harbor district? The phone outside is working.",
   "note": "6.12 NE-572"
  },
- "燈要我轉告的，他現在不方便打。": {
+ "燈叫我跟妳說一聲，他現在不方便打。": {
   "ja": "灯さんからの伝言です。今は自分でかけられないそうで。",
   "en": "Wick asked me to tell you. He can't call right now.",
   "note": "6.12 NE-572"
@@ -1053,34 +979,9 @@
   "en": "Call when you pass by, and I'll register it for you.",
   "note": "6.12 NE-572"
  },
- "燈先提起凜替他送過的那支話筒。": {
-  "ja": "灯はまず、凛が届けてくれた受話器のことを話した。",
-  "en": "Wick starts with the receiver Rin once carried for him.",
-  "note": "6.11 NE-573"
- },
- "燈母親的病床還在原位，接線也沒有動過。": {
-  "ja": "灯の母親のベッドは元の場所にある。回線にも手は加えられていない。",
-  "en": "Wick's mother still has her bed, and the line has not been touched.",
-  "note": "6.11 NE-573"
- },
- "灰道安養處有一張空床，晚上有人照顧。": {
-  "ja": "灰道の療養所にベッドがひとつ空いている。夜も世話をする人がいる。",
-  "en": "The care home on the service passage has one free bed, with someone there at night.",
-  "note": "6.11 NE-573"
- },
  "轉床費用是 600 信用點。": {
   "ja": "移る費用は600クレジットです。",
   "en": "The transfer costs 600 credits.",
-  "note": "6.11 NE-573"
- },
- "先和當班照護者談過，再決定要不要轉床。": {
-  "ja": "先に当番の介護員と話してから、移すかどうかを決める。",
-  "en": "Talk to the caregiver on duty before deciding on the transfer.",
-  "note": "6.11 NE-573"
- },
- "燈、他的母親和當班照護者都同意轉床。": {
-  "ja": "灯も母親も当番の介護員も、移ることに同意している。",
-  "en": "Lamp, his mother and the caregiver on duty all agree to the transfer.",
   "note": "6.11 NE-573"
  },
  "支付 600 信用點。": {
@@ -1101,31 +1002,6 @@
  "她繼續在病房外側休息，有人照看。": {
   "ja": "病棟の外側で休み続ける。見守る人がいる。",
   "en": "She keeps resting outside the ward, with someone watching over her.",
-  "note": "6.11 NE-573"
- },
- "轉床辦好了。燈的母親今晚就住進灰道安養處。": {
-  "ja": "手続きは済んだ。灯の母親は今夜から灰道の療養所に入る。",
-  "en": "The transfer is done. Wick's mother moves into the care home on the service passage tonight.",
-  "note": "6.11 NE-573"
- },
- "凜身上的信用點不夠。燈的母親今晚繼續在病房外側休息。": {
-  "ja": "凛の手持ちのクレジットが足りない。灯の母親は今夜も病棟の外側で休む。",
-  "en": "Rin does not have enough credits. Wick's mother keeps resting outside the ward tonight.",
-  "note": "6.11 NE-573"
- },
- "當班照護者把簾子拉好，燈的母親在裡面休息。": {
-  "ja": "当番の介護員がカーテンを引いた。灯の母親は中で休んでいる。",
-  "en": "The caregiver on duty has drawn the curtain. Wick's mother is resting behind it.",
-  "note": "6.11 NE-573"
- },
- "當班照護者把燈母親用得上的東西都交給接手的人了。": {
-  "ja": "当番の介護員は、灯の母親が使う物をすべて引き継ぎの人に渡した。",
-  "en": "The caregiver on duty has handed over everything Wick's mother needs.",
-  "note": "6.11 NE-573"
- },
- "當班照護者說，燈的母親今晚睡在側窗那張床。": {
-  "ja": "当番の介護員によると、灯の母親は今夜、窓際のベッドで眠る。",
-  "en": "The caregiver on duty says Wick's mother is sleeping in the bed by the side window tonight.",
   "note": "6.11 NE-573"
  },
  "燈母親的病床": {
@@ -1198,5 +1074,140 @@
  "……有人來過了。": {
   "ja": "……誰か来たんだ。",
   "en": "...Someone's been here."
+ },
+ "我站得很穩喔。……浴室那張凳子會滑啦。": {
+  "ja": "足はしっかりしとるぞ。……浴室の腰掛けが滑るんだ。",
+  "en": "I'm steady on my feet. ...That stool in the bathroom slips, is all.",
+  "note": "6.09 老K：嘴硬"
+ },
+ "凳子放好了沒？乾衣服也拿一套過去。": {
+  "ja": "腰掛けは置いたか？　着替えも一組、持ってってくれ。",
+  "en": "Is the stool in place yet? Take some dry clothes over too.",
+  "note": "6.09 老K"
+ },
+ "這樣就不晃了。": {
+  "ja": "これでぐらつかない。",
+  "en": "There. No more wobble.",
+  "note": "6.09 凜：凳子放好"
+ },
+ "坐著應該拿得到吧。": {
+  "ja": "座ったままでも届くでしょ。",
+  "en": "He should be able to reach it sitting down.",
+  "note": "6.09 凜：乾衣架"
+ },
+ "妳看，我自己走過來的。": {
+  "ja": "ほら、自分で歩いて来たぞ。",
+  "en": "See? Walked over here all by myself.",
+  "note": "6.09 老K"
+ },
+ "那我先坐一下。妳去廚房，好了我叫妳。": {
+  "ja": "じゃあ、ちょっと座るか。台所で待ってろ、済んだら呼ぶ。",
+  "en": "I'll sit a minute, then. Go wait in the kitchen. I'll call you.",
+  "note": "6.09 老K"
+ },
+ "還沒好啦，去廚房等。": {
+  "ja": "まだだ。台所で待ってろ。",
+  "en": "Not yet. Go wait in the kitchen.",
+  "note": "6.09 老K"
+ },
+ "我好了！妳人呢？": {
+  "ja": "もういいぞ！　どこ行った？",
+  "en": "I'm ready! Where'd you go?",
+  "note": "6.09 老K：從浴室喊"
+ },
+ "老K拿著抹布站在架子前面，同一格已經擦了兩次。": {
+  "ja": "老Kは布巾を手に棚の前に立っている。同じ段をもう二度拭いた。",
+  "en": "Old K stands at the shelves with a cloth. He has wiped the same one twice.",
+  "note": "6.10 NE-571"
+ },
+ "留在店裡陪他。": {
+  "ja": "店に残って、そばにいる。",
+  "en": "Stay in the shop with him.",
+  "note": "6.10 NE-571"
+ },
+ "妳媽媽會不會找妳？……要坐就再坐一下。": {
+  "ja": "お母さん、探しとらんか？　……座りたきゃ、もう少し座っていけ。",
+  "en": "Won't your mother be looking for you? ...Well, sit a while longer if you like.",
+  "note": "6.10 老K：以為她是鄰居的孩子"
+ },
+ "……本子上明明寫了下次別買。": {
+  "ja": "……ノートに書いてたのに。次は買うなって。",
+  "en": "...He wrote it down. Don't buy them next time.",
+  "note": "6.10 凜：第五章讀過那一頁"
+ },
+ "……沒聲音，這支還沒接上。": {
+  "ja": "……音がしない。まだつながってないんだ。",
+  "en": "...Nothing. This one isn't hooked up yet.",
+  "note": "6.12 NE-572"
+ },
+ "廣播站外的電話亭已登記進你的港區線路。": {
+  "ja": "放送局の外の電話ボックスを、港区の回線に登録しました。",
+  "en": "The booth outside the station has been added to your harbor lines.",
+  "note": "6.12 NE-572"
+ },
+ "床還在啦，側窗那邊，線也沒人動過。": {
+  "ja": "ベッドはあるよ、窓際のとこ。線も誰もいじってない。",
+  "en": "She's still got her bed, by the side window. Nobody's touched the line.",
+  "note": "6.11 燈：留線"
+ },
+ "妳幫我放的那支話筒，剛剛沒聲音了，我還以為是線壞掉。": {
+  "ja": "凛が置いてくれた受話器、さっき音がしなくなって。線が切れたのかと思った。",
+  "en": "That receiver you left for me went quiet just now. I thought it was the wire.",
+  "note": "6.11 燈：替他送過話筒"
+ },
+ "那支話筒啊……我今天有跟她講別的了。": {
+  "ja": "あの受話器さ……今日は、別の話もできたよ。",
+  "en": "About that receiver... I told her about other stuff today.",
+  "note": "6.11 燈：第四章說過「明天再跟妳講別的」"
+ },
+ "還在啦，我剛剛才問過。妳去陪老K。": {
+  "ja": "あるってば、さっき聞いたばっかり。凛は老Kのとこにいてあげて。",
+  "en": "Still there. I only just checked. Go keep Old K company.",
+  "note": "6.11 燈"
+ },
+ "灰道安養處？還有沒有空床？……晚上有人顧嗎？……多少？": {
+  "ja": "灰道の療養所？　空いてるベッドある？　……夜は誰かついてる？　……いくら？",
+  "en": "Is this the care home on the service passage? Any beds free? ...Someone there at night? ...How much?",
+  "note": "6.11 凜：講電話，聽不到對方"
+ },
+ "……先等等。這邊顧她的人，我還沒問。": {
+  "ja": "……待って。こっちで世話してる人に、まだ聞いてない。",
+  "en": "...Wait. I haven't asked the one looking after her here.",
+  "note": "6.11 凜"
+ },
+ "燈答應了，他母親也點了頭。照護者說今晚就能搬。": {
+  "ja": "灯は承知した。母親もうなずいた。介護員は、今夜のうちに移せると言う。",
+  "en": "Wick said yes, and his mother nodded. The caregiver says she can be moved tonight.",
+  "note": "6.11 NE-573"
+ },
+ "安養處把她接過去了。……錢我晚點補給妳啦。": {
+  "ja": "療養所の人が連れてってくれた。……お金、あとで返すから。",
+  "en": "The care home came and got her. ...I'll pay you back later, okay?",
+  "note": "6.11 燈：他不說謝謝也不說對不起，說晚點補"
+ },
+ "錢不夠。……她先睡這邊，我去湊。": {
+  "ja": "足りない。……今はここで寝ててもらって、集めてくる。",
+  "en": "Not enough. ...She sleeps here for now. I'll scrape it together.",
+  "note": "6.11 凜"
+ },
+ "今晚先睡外面，我這班沒人會來趕。要搬也行，東西我幫她收。": {
+  "ja": "今夜は外のベッドで。私の当番のあいだは、誰にも追い出させません。移ってもかまいません、荷物はまとめます。",
+  "en": "She can sleep out here tonight. No one's throwing her out on my shift. If you want to move her, fine. I'll pack her things.",
+  "note": "6.11 照護者"
+ },
+ "她剛睡著，講話小聲一點。": {
+  "ja": "今、眠ったところです。声は小さめに。",
+  "en": "She just fell asleep. Keep your voice down.",
+  "note": "6.11 照護者"
+ },
+ "人接走了，外面在下雨，我多給了她一條毯子。": {
+  "ja": "もう移られました。雨なので、毛布を一枚余分に渡しました。",
+  "en": "They've taken her over. It's raining out, so I gave her an extra blanket.",
+  "note": "6.11 照護者"
+ },
+ "側窗那床嗎？她睡了，這個時間不能探病。": {
+  "ja": "窓際のベッドの方？　もう眠ってます。この時間、面会はできません。",
+  "en": "The bed by the side window? She's asleep. No visitors at this hour.",
+  "note": "6.11 照護者"
  }
 }

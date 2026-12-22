@@ -175,8 +175,8 @@ def talk_steps() -> tuple[dict, ...]:
 
 def add_counter_fall(source, dispatch) -> None:
     pending = all_of(flag(CARED), negate(flag(COUNTER_DONE)))
-    source.add("ch6_t_counter_fall_offer", "6.10", (("label", "老K拿著一條抹布，站在架子前面。"),), when=pending, options=(
-        Option("look", "看看老K", FALL, "留在店裡，看他走去櫃台。"),
+    source.add("ch6_t_counter_fall_offer", "6.10", (("label", "老K拿著抹布站在架子前面，同一格已經擦了兩次。"),), when=pending, options=(
+        Option("look", "看看老K", FALL, "留在店裡陪他。"),
         Option("leave", "先忙別的", None, "等一下再回來看他。"),
     ), cancel_choice_on_back=True)
     source.add(FALL, "6.10", steps=fall_steps(), when=pending, mode="animated", next_scene=TALK, skip_then="play")
@@ -184,11 +184,11 @@ def add_counter_fall(source, dispatch) -> None:
     dispatch["old_k_after"] = ["ch6_t_counter_fall_offer"]
 
     settled = flag(COUNTER_DONE)
-    source.add(NOW, "6.10", (("label", "老K靠著櫃台坐著，呼吸很平穩。"),), when=settled, mode="animated")
+    source.add(NOW, "6.10", (("old_k", "妳媽媽會不會找妳？……要坐就再坐一下。"),), when=settled, mode="animated")
     dispatch["old_k_counter"] = [NOW]
 
     memory = say("old_k", "她不吃紅蘿蔔喔。我切得很細，她還是挑得出來，一根都不剩。")
-    source.add(CARROT_KNOWN, "6.10", steps=[memory, say("label", "凜在老K的筆記上讀過這件事。")],
+    source.add(CARROT_KNOWN, "6.10", steps=[memory, say("rin", "……本子上明明寫了下次別買。")],
                when=all_of(settled, flag(CARROT_NOTE)), mode="animated")
     source.add(CARROT, "6.10", steps=[memory], when=settled, mode="animated")
     dispatch["carrot_board"] = [CARROT_KNOWN, CARROT]

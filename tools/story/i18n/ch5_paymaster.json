@@ -355,9 +355,9 @@
   "ja": "その名前が葉にとって何を意味するか聞く。",
   "en": "Ask what the name means to Ye."
  },
- "可以回櫃台再談。": {
-  "ja": "カウンターに戻ればまた話せる。",
-  "en": "Come back to the counter to talk."
+ "可以再到工作桌找葉談。": {
+  "ja": "作業台に行けば、また葉と話せる。",
+  "en": "You can talk to Ye again at the workbench."
  },
  "保密要約列了 480,000 信用點，桌上的文件仍未簽署。": {
   "ja": "守秘の提示額は48万クレジット。机の書類はどちらも未署名だ。",

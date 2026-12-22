@@ -4465,11 +4465,11 @@
       {
        "id": "leave",
        "text": "先離開",
-       "explanation": "可以回櫃台再談。",
+       "explanation": "可以再到工作桌找葉談。",
        "ja": "いったん離れる",
        "en": "Step away",
-       "explanation_ja": "カウンターに戻ればまた話せる。",
-       "explanation_en": "Come back to the counter to talk."
+       "explanation_ja": "作業台に行けば、また葉と話せる。",
+       "explanation_en": "You can talk to Ye again at the workbench."
       }
      ],
      "cancel_choice_on_back": true,
@@ -4706,11 +4706,11 @@
       {
        "id": "leave",
        "text": "先離開",
-       "explanation": "可以回櫃台再談。",
+       "explanation": "可以再到工作桌找葉談。",
        "ja": "いったん離れる",
        "en": "Step away",
-       "explanation_ja": "カウンターに戻ればまた話せる。",
-       "explanation_en": "Come back to the counter to talk."
+       "explanation_ja": "作業台に行けば、また葉と話せる。",
+       "explanation_en": "You can talk to Ye again at the workbench."
       }
      ],
      "cancel_choice_on_back": true,
@@ -5196,11 +5196,11 @@
       {
        "id": "leave",
        "text": "先離開",
-       "explanation": "可以回櫃台再談。",
+       "explanation": "可以再到工作桌找葉談。",
        "ja": "いったん離れる",
        "en": "Step away",
-       "explanation_ja": "カウンターに戻ればまた話せる。",
-       "explanation_en": "Come back to the counter to talk."
+       "explanation_ja": "作業台に行けば、また葉と話せる。",
+       "explanation_en": "You can talk to Ye again at the workbench."
       }
      ],
      "cancel_choice_on_back": true,

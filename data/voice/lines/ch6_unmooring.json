@@ -20,7 +20,7 @@
    ["ch6_t_read_yard_gauge_01","第一格都淹過去了。……泵房沒在動。","一目盛り目はもう水の下だ。……ポンプが動いてない。","It's already over the first mark. ...The pump isn't running.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_yard_gauge_safe": [
-   ["ch6_t_yard_gauge_safe_01","退到白線下面了。接電。","白い線より下がった。電気をつなごう。","It's below the white line. Time for the power.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_yard_gauge_safe_01","退到白線下面了，接電吧。","白い線より下がった。電気をつなごう。","It's below the white line. Time for the power.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_relay_divert": [
    ["ch6_t_relay_divert_01","屋簷的雨都往泵房流。手輪轉到底，引到外槽。","軒の雨が全部ポンプ小屋に流れてる。ハンドルを最後まで回して、外の水路へ。","The eaves drain into the pump house. Turn the wheel all the way. Send it outside.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
@@ -45,7 +45,7 @@
   ],
   "ch6_t_studio_trial": [
    ["ch6_t_studio_trial_01","現在試音。港區今晚有雨，明天也有雨。","テスト。港区は今夜、雨。明日も雨。","Testing. Rain in the harbor tonight. Rain tomorrow.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
-   ["ch6_t_studio_trial_02","妳念。我幫妳翻頁。","読んで。ページは私がめくる。","You read. I'll turn the pages.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+   ["ch6_t_studio_trial_02","妳念，我幫妳翻頁。","読んで。ページは私がめくる。","You read. I'll turn the pages.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_control_diag": [
    ["ch6_t_control_diag_01","線我這邊看著。凜，門口幫她顧一下。","回線は僕が見てるよ。凛、入り口を頼む。","I'm watching the lines from here. Rin, can you keep an eye on the door for her?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
@@ -120,36 +120,67 @@
    ["ch6_t_shen_call_revisit_01","來話署名是沈望。這通電話由舊線轉入。","発信者の署名は沈望。この通話は旧回線から転送されています。","The caller is signed Shen Wang. This call is coming in over an old line.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
    ["ch6_t_shen_call_revisit_02","來找我。","会いに来て。","Come find me.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
   ],
+  "ch6_t_bath_ask": [
+   ["ch6_t_bath_ask_01","我站得很穩喔。……浴室那張凳子會滑啦。","足はしっかりしとるぞ。……浴室の腰掛けが滑るんだ。","I'm steady on my feet. ...That stool in the bathroom slips, is all.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bath_ask_revisit": [
+   ["ch6_t_bath_ask_revisit_01","凳子放好了沒？乾衣服也拿一套過去。","腰掛けは置いたか？　着替えも一組、持ってってくれ。","Is the stool in place yet? Take some dry clothes over too.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bath_stool": [
+   ["ch6_t_bath_stool_01","這樣就不晃了。","これでぐらつかない。","There. No more wobble.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bath_rack": [
+   ["ch6_t_bath_rack_01","坐著應該拿得到吧。","座ったままでも届くでしょ。","He should be able to reach it sitting down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bath_offer": [
+   ["ch6_t_bath_offer_01","妳看，我自己走過來的。","ほら、自分で歩いて来たぞ。","See? Walked over here all by myself.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch6_t_bath_care": [
    ["ch6_t_bath_care_01","毛巾我自己拿。凳子……凳子過來一點，這地會滑喔。","手拭いは自分で持つ。腰掛け……腰掛けをもうちょい寄せてくれ、床が滑るぞ。","I'll hold my own towel. The stool... bring the stool a little closer. Floor's slippery.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_bath_care_02","這樣？要扶就講一聲。","このくらい？　支えがいるなら言って。","Like this? Say so if you want a hand.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_bath_care_03","袖口幫我翻一下。……妳小時候都卡在裡面，卡住就哭。","袖口を返してくれ。……お前も小さい頃、よく中で引っかかって泣いとった。","Turn that cuff out for me. ...When you were little you'd get stuck in there and cry.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bath_rest": [
+   ["ch6_t_bath_rest_01","那我先坐一下。妳去廚房，好了我叫妳。","じゃあ、ちょっと座るか。台所で待ってろ、済んだら呼ぶ。","I'll sit a minute, then. Go wait in the kitchen. I'll call you.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bath_resting": [
+   ["ch6_t_bath_resting_01","還沒好啦，去廚房等。","まだだ。台所で待ってろ。","Not yet. Go wait in the kitchen.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bath_called": [
+   ["ch6_t_bath_called_01","我好了！妳人呢？","もういいぞ！　どこ行った？","I'm ready! Where'd you go?",{"emotion":"neutral","intensity":2,"volume":"shout","pace":"normal","contour":"question"}]
   ],
   "ch6_t_counter_fall_talk": [
    ["ch6_t_counter_fall_talk_01","妳是誰家的孩子？","お前、どこの家の子だ？","Whose kid are you?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch6_t_counter_fall_talk_02","隔壁的。我常來。","隣の子。よく来てるよ。","From next door. I come by a lot.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_counter_fall_talk_03","這麼晚了還在外面跑。……帶傘了嗎？","こんな遅くに出歩いて。……傘は持ったか？","Out running around this late. ...Did you bring an umbrella?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
+  "ch6_t_counter_fall_now": [
+   ["ch6_t_counter_fall_now_01","妳媽媽會不會找妳？……要坐就再坐一下。","お母さん、探しとらんか？　……座りたきゃ、もう少し座っていけ。","Won't your mother be looking for you? ...Well, sit a while longer if you like.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
+  ],
   "ch6_t_carrot_known": [
-   ["ch6_t_carrot_known_01","她不吃紅蘿蔔喔。我切得很細，她還是挑得出來，一根都不剩。","あの子は人参を食わん。細かく刻んでも、ちゃんとより分ける。一本残らずだ。","She won't eat carrots. I cut them up so fine, and she still picks out every last one.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_carrot_known_01","她不吃紅蘿蔔喔。我切得很細，她還是挑得出來，一根都不剩。","あの子は人参を食わん。細かく刻んでも、ちゃんとより分ける。一本残らずだ。","She won't eat carrots. I cut them up so fine, and she still picks out every last one.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_carrot_known_02","……本子上明明寫了下次別買。","……ノートに書いてたのに。次は買うなって。","...He wrote it down. Don't buy them next time.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_carrot": [
    ["ch6_t_carrot_01","她不吃紅蘿蔔喔。我切得很細，她還是挑得出來，一根都不剩。","あの子は人参を食わん。細かく刻んでも、ちゃんとより分ける。一本残らずだ。","She won't eat carrots. I cut them up so fine, and she still picks out every last one.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_basement_seal_early": [
-   ["ch6_t_basement_seal_early_01","……不是說星期三？","……水曜日じゃなかったの？","...Didn't it say Wednesday?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+   ["ch6_t_basement_seal_early_01","……不是說星期三？","……水曜日じゃなかったの？","...Didn't it say Wednesday?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}]
   ],
   "ch6_t_basement_seal": [
-   ["ch6_t_basement_seal_01","……有人來過了。","……誰か来たんだ。","...Someone's been here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_basement_seal_01","……有人來過了。","……誰か来たんだ。","...Someone's been here.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_b10_notice_kept": [
    ["ch6_t_b10_notice_kept_01","廣播站外面那支電話通了。","放送局の外の電話、つながったよ。","The phone outside the station's working.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
-   ["ch6_t_b10_notice_kept_02","不急。妳下次路過打一通，我幫妳記進線路。","急がなくていい。今度通ったら一本かけて。回線に入れとくから。","No rush. Give me a call next time you pass by, and I'll add it to your lines.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+   ["ch6_t_b10_notice_kept_02","不急啦，妳下次路過打一通，我就幫妳記進去。","急がなくていい。今度通ったら一本かけて。回線に入れとくから。","No rush. Give me a call next time you pass by, and I'll add it to your lines.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_b10_notice_forwarded": [
    ["ch6_t_b10_notice_forwarded_01","港區那位？外面那支電話通了。","港区の方？　外の電話、つながりました。","Harbor district? The phone outside is working.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
-   ["ch6_t_b10_notice_forwarded_02","燈要我轉告的，他現在不方便打。","灯さんからの伝言です。今は自分でかけられないそうで。","Wick asked me to tell you. He can't call right now.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch6_t_b10_notice_forwarded_02","燈叫我跟妳說一聲，他現在不方便打。","灯さんからの伝言です。今は自分でかけられないそうで。","Wick asked me to tell you. He can't call right now.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
    ["ch6_t_b10_notice_forwarded_03","妳路過再打一通，我幫妳登記。","通りかかったら一本かけてください。こちらで登録します。","Call when you pass by, and I'll register it for you.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_b10_not_connected": [
+   ["ch6_t_b10_not_connected_01","……沒聲音，這支還沒接上。","……音がしない。まだつながってないんだ。","...Nothing. This one isn't hooked up yet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_b10_test": [
    ["ch6_t_b10_test_01","聽得到。白燈下面這支，我記住了。","聞こえる。白い灯の下のやつ、覚えとく。","I can hear you. The one under the white lights. Got it.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
@@ -157,16 +188,51 @@
   "ch6_t_b10_board_connected": [
    ["ch6_t_b10_board_connected_01","廣播站外的電話已接通。試打一通，就會登記進你的港區線路。","放送局の外の電話が開通しました。一度かけると、港区の回線に登録されます。","The phone outside the station is connected. Make one test call to add it to your harbor lines.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
+  "ch6_t_b10_board_registered": [
+   ["ch6_t_b10_board_registered_01","廣播站外的電話亭已登記進你的港區線路。","放送局の外の電話ボックスを、港区の回線に登録しました。","The booth outside the station has been added to your harbor lines.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
   "ch6_t_bed_ask_taken_sent": [
-   ["ch6_t_bed_ask_taken_sent_01","他們把床收走了。……今天晚上，她要睡哪裡？","ベッド、持っていかれた。……今夜、母さんはどこで寝ればいい？","They took her bed. ...Where's she supposed to sleep tonight?",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch6_t_bed_ask_taken_sent_02","灰道那邊有安養處，我去問。你先去吃飯。","灰道に療養所がある。聞いてくる。君は先にご飯食べて。","There's a care home off the service passage. I'll go ask. You go eat something.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_bed_ask_taken_sent_01","妳幫我放的那支話筒，剛剛沒聲音了，我還以為是線壞掉。","凛が置いてくれた受話器、さっき音がしなくなって。線が切れたのかと思った。","That receiver you left for me went quiet just now. I thought it was the wire.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_bed_ask_taken_sent_02","他們把床收走了。……今天晚上，她要睡哪裡？","ベッド、持っていかれた。……今夜、母さんはどこで寝ればいい？","They took her bed. ...Where's she supposed to sleep tonight?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_bed_ask_taken_sent_03","灰道那邊有安養處，我去問。你先去吃飯。","灰道に療養所がある。聞いてくる。君は先にご飯食べて。","There's a care home off the service passage. I'll go ask. You go eat something.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_bed_ask_taken": [
-   ["ch6_t_bed_ask_taken_01","他們把床收走了。……今天晚上，她要睡哪裡？","ベッド、持っていかれた。……今夜、母さんはどこで寝ればいい？","They took her bed. ...Where's she supposed to sleep tonight?",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch6_t_bed_ask_taken_02","灰道那邊有安養處，我去問。你先去吃飯。","灰道に療養所がある。聞いてくる。君は先にご飯食べて。","There's a care home off the service passage. I'll go ask. You go eat something.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_bed_ask_taken_01","他們把床收走了。……今天晚上，她要睡哪裡？","ベッド、持っていかれた。……今夜、母さんはどこで寝ればいい？","They took her bed. ...Where's she supposed to sleep tonight?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_bed_ask_taken_02","灰道那邊有安養處，我去問。你先去吃飯。","灰道に療養所がある。聞いてくる。君は先にご飯食べて。","There's a care home off the service passage. I'll go ask. You go eat something.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bed_ask_kept_sent": [
+   ["ch6_t_bed_ask_kept_sent_01","那支話筒啊……我今天有跟她講別的了。","あの受話器さ……今日は、別の話もできたよ。","About that receiver... I told her about other stuff today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_bed_ask_kept_sent_02","床還在啦，側窗那邊，線也沒人動過。","ベッドはあるよ、窓際のとこ。線も誰もいじってない。","She's still got her bed, by the side window. Nobody's touched the line.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bed_ask_kept": [
+   ["ch6_t_bed_ask_kept_01","床還在啦，側窗那邊，線也沒人動過。","ベッドはあるよ、窓際のとこ。線も誰もいじってない。","She's still got her bed, by the side window. Nobody's touched the line.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bed_search": [
+   ["ch6_t_bed_search_01","灰道安養處？還有沒有空床？……晚上有人顧嗎？……多少？","灰道の療養所？　空いてるベッドある？　……夜は誰かついてる？　……いくら？","Is this the care home on the service passage? Any beds free? ...Someone there at night? ...How much?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch6_t_bed_ask_caregiver": [
+   ["ch6_t_bed_ask_caregiver_01","……先等等。這邊顧她的人，我還沒問。","……待って。こっちで世話してる人に、まだ聞いてない。","...Wait. I haven't asked the one looking after her here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bed_moved": [
+   ["ch6_t_bed_moved_01","安養處把她接過去了。……錢我晚點補給妳啦。","療養所の人が連れてってくれた。……お金、あとで返すから。","The care home came and got her. ...I'll pay you back later, okay?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bed_kept_revisit": [
+   ["ch6_t_bed_kept_revisit_01","還在啦，我剛剛才問過。妳去陪老K。","あるってば、さっき聞いたばっかり。凛は老Kのとこにいてあげて。","Still there. I only just checked. Go keep Old K company.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bed_insufficient": [
+   ["ch6_t_bed_insufficient_01","錢不夠。……她先睡這邊，我去湊。","足りない。……今はここで寝ててもらって、集めてくる。","Not enough. ...She sleeps here for now. I'll scrape it together.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_bed_caregiver": [
-   ["ch6_t_bed_caregiver_01","今晚先睡外面這床，沒有人會來趕。要搬的話，東西我幫她收好。","今夜はこっちの外のベッドで。追い出す人はいません。移るときは、荷物をまとめておきます。","She can have this outer bed tonight. No one will make her move. I'll pack her things if she goes.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_bed_caregiver_01","今晚先睡外面，我這班沒人會來趕。要搬也行，東西我幫她收。","今夜は外のベッドで。私の当番のあいだは、誰にも追い出させません。移ってもかまいません、荷物はまとめます。","She can sleep out here tonight. No one's throwing her out on my shift. If you want to move her, fine. I'll pack her things.",{"emotion":"tired","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bed_caregiver_waiting": [
+   ["ch6_t_bed_caregiver_waiting_01","她剛睡著，講話小聲一點。","今、眠ったところです。声は小さめに。","She just fell asleep. Keep your voice down.",{"emotion":"tired","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bed_caregiver_moved": [
+   ["ch6_t_bed_caregiver_moved_01","人接走了，外面在下雨，我多給了她一條毯子。","もう移られました。雨なので、毛布を一枚余分に渡しました。","They've taken her over. It's raining out, so I gave her an extra blanket.",{"emotion":"tired","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bed_caregiver_kept": [
+   ["ch6_t_bed_caregiver_kept_01","側窗那床嗎？她睡了，這個時間不能探病。","窓際のベッドの方？　もう眠ってます。この時間、面会はできません。","The bed by the side window? She's asleep. No visitors at this hour.",{"emotion":"tired","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ]
  }
 }

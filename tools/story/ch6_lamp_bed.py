@@ -2,7 +2,7 @@
 
 轉接過的存檔，芸的床位被收回；留線的存檔床還在，只讀出現況，沒有轉床。燈和芸都不入鏡：燈在電話那一頭，芸睡在簾子後面。
 問過、照護者答應、查到床位、轉床各自保存。轉床付的是凜身上的信用點，扣款和新床位一起寫入；取消、錢不夠或存不進去都留在原處。
-PAY 只扣款、不說話：扣成了才接「轉床辦好了」（DONE，之後再打也是這一段）；錢不夠直接接 INSUFFICIENT，不拿起話筒。
+PAY 只扣款、不說話：扣成了才接燈說人接過去了（DONE，之後再打也是這一段）；錢不夠直接接 INSUFFICIENT，不拿起話筒。
 價格 PRICE 是暫定的，依據在 design/13-story-v2/CH06_SECOND_HALF.md 第 6 題；台詞、收據和扣款都從這裡產生。
 """
 from __future__ import annotations
@@ -28,8 +28,10 @@ TAKEN_LINES = (
     ("lamp", "他們把床收走了。……今天晚上，她要睡哪裡？"),
     ("rin", "灰道那邊有安養處，我去問。你先去吃飯。"),
 )
-KEPT_LINES = (("label", "燈母親的病床還在原位，接線也沒有動過。"),)
-SENT_LINE = ("label", "燈先提起凜替他送過的那支話筒。")
+KEPT_LINES = (("lamp", "床還在啦，側窗那邊，線也沒人動過。"),)
+# 替燈送過話筒的存檔，他先講那支話筒。
+TAKEN_SENT = ("lamp", "妳幫我放的那支話筒，剛剛沒聲音了，我還以為是線壞掉。")
+KEPT_SENT = ("lamp", "那支話筒啊……我今天有跟她講別的了。")
 # 拿起、掛上話筒：音量和第五章電話亭的通話一樣。
 PICK_UP = (sfx("phone_pickup", -18), wait(0.3))
 HANG_UP = (sfx("phone_hangup", -22),)
@@ -54,30 +56,30 @@ def add_lamp_bed(source, dispatch) -> None:
         source.add(ident, "6.11", steps=steps, when=when, mode=extra.pop("mode", "animated"), **extra)
         dispatch[PHONE].append(ident)
 
-    for name, state, lines in (("taken", taken, TAKEN_LINES), ("kept", kept, KEPT_LINES)):
-        phone(f"ch6_t_bed_ask_{name}_sent", (SENT_LINE, *lines), all_of(here, negate(asked), state, sent), completion=(set_flag(ASKED),))
+    for name, state, sent_line, lines in (("taken", taken, TAKEN_SENT, TAKEN_LINES), ("kept", kept, KEPT_SENT, KEPT_LINES)):
+        phone(f"ch6_t_bed_ask_{name}_sent", (sent_line, *lines), all_of(here, negate(asked), state, sent), completion=(set_flag(ASKED),))
         phone(f"ch6_t_bed_ask_{name}", lines, all_of(here, negate(asked), state, negate(sent)), completion=(set_flag(ASKED),))
-    phone("ch6_t_bed_search", (("label", "灰道安養處有一張空床，晚上有人照顧。"), PRICE_LINE),
+    phone("ch6_t_bed_search", (("rin", "灰道安養處？還有沒有空床？……晚上有人顧嗎？……多少？"), PRICE_LINE),
           all_of(asked, taken, negate(found)), completion=(set_flag(FOUND),))
-    phone("ch6_t_bed_ask_caregiver", (("label", "先和當班照護者談過，再決定要不要轉床。"),),
+    phone("ch6_t_bed_ask_caregiver", (("rin", "……先等等。這邊顧她的人，我還沒問。"),),
           all_of(asked, taken, found, negate(agreed), negate(moved)))
     ready = all_of(asked, taken, found, agreed, negate(moved))
-    phone(OFFER, (("label", "燈、他的母親和當班照護者都同意轉床。"), PRICE_LINE), ready, mode="bubbles", options=(
+    phone(OFFER, (("label", "燈答應了，他母親也點了頭。照護者說今晚就能搬。"), PRICE_LINE), ready, mode="bubbles", options=(
         Option("pay", f"支付 {PRICE} 信用點。", PAY, "把燈的母親轉到灰道安養處。"),
         Option("later", "先不轉床。", None, "她繼續在病房外側休息，有人照看。"),
     ), cancel_choice_on_back=True)
-    phone(DONE, (("label", "轉床辦好了。燈的母親今晚就住進灰道安養處。"),), moved, reference_items=(RECEIPT,))
-    phone("ch6_t_bed_kept_revisit", KEPT_LINES, all_of(asked, kept))
+    phone(DONE, (("lamp", "安養處把她接過去了。……錢我晚點補給妳啦。"),), moved, reference_items=(RECEIPT,))
+    phone("ch6_t_bed_kept_revisit", (("lamp", "還在啦，我剛剛才問過。妳去陪老K。"),), all_of(asked, kept))
     source.add(PAY, "6.11", steps=(wait(0.2),), when=ready, mode="animated",
                completion=(transaction(TRANSACTION), grant(RECEIPT), set_flag(MOVED)), next_scene=DONE)
-    source.add(INSUFFICIENT, "6.11", (("label", "凜身上的信用點不夠。燈的母親今晚繼續在病房外側休息。"),), when=ready, mode="animated")
+    source.add(INSUFFICIENT, "6.11", (("rin", "錢不夠。……她先睡這邊，我去湊。"),), when=ready, mode="animated")
 
-    source.add("ch6_t_bed_caregiver", "6.11", (("caregiver", "今晚先睡外面這床，沒有人會來趕。要搬的話，東西我幫她收好。"),),
+    source.add("ch6_t_bed_caregiver", "6.11", (("caregiver", "今晚先睡外面，我這班沒人會來趕。要搬也行，東西我幫她收。"),),
                when=all_of(taken, negate(agreed)), mode="animated", completion=(set_flag(AGREED),))
-    source.add("ch6_t_bed_caregiver_waiting", "6.11", (("label", "當班照護者把簾子拉好，燈的母親在裡面休息。"),),
+    source.add("ch6_t_bed_caregiver_waiting", "6.11", (("caregiver", "她剛睡著，講話小聲一點。"),),
                when=all_of(taken, agreed, negate(moved)), mode="animated")
-    source.add("ch6_t_bed_caregiver_moved", "6.11", (("label", "當班照護者把燈母親用得上的東西都交給接手的人了。"),), when=moved, mode="animated")
-    source.add("ch6_t_bed_caregiver_kept", "6.11", (("label", "當班照護者說，燈的母親今晚睡在側窗那張床。"),), when=kept, mode="animated")
+    source.add("ch6_t_bed_caregiver_moved", "6.11", (("caregiver", "人接走了，外面在下雨，我多給了她一條毯子。"),), when=moved, mode="animated")
+    source.add("ch6_t_bed_caregiver_kept", "6.11", (("caregiver", "側窗那床嗎？她睡了，這個時間不能探病。"),), when=kept, mode="animated")
     dispatch[CAREGIVER] = ["ch6_t_bed_caregiver_moved", "ch6_t_bed_caregiver", "ch6_t_bed_caregiver_waiting", "ch6_t_bed_caregiver_kept"]
 
     source.quests.append(Quest(
