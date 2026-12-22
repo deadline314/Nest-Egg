@@ -17,7 +17,7 @@
     "crouch": {"hip_x": 0, "hip_y": 0, "feet": {"x": [0.6, 0.2], "sag": 0.75}, "bones": {
       "chest": 0.6, "neck": -0.1, "head": -0.22, "leg_front_upper": -1.25, "leg_front_lower": 2.05, "leg_back_upper": -0.55, "leg_back_lower": 1.85,
       "arm_front_upper": -0.5, "arm_front_lower": -1.0, "arm_back_upper": -0.3, "arm_back_lower": -0.8}},
-    "stoop": {"hip_x": -3, "hip_y": 0, "feet": {"x": [0.35, -0.1], "sag": 0.2}, "bones": {"chest": 0.95, "neck": 0.1, "head": 0.18, "leg_front_upper": -0.45, "leg_front_lower": 0.7, "leg_back_upper": -0.22, "leg_back_lower": 0.55, "arm_front_upper": -0.82, "arm_front_lower": -0.12, "arm_back_upper": -0.86, "arm_back_lower": -0.16}},
+    "stoop": {"hip_x": -4, "hip_y": 0, "feet": {"x": [0.3, -0.42], "sag": 0.11}, "bones": {"chest": 1.13, "neck": -0.12, "head": 0.12, "leg_front_upper": -0.3, "leg_front_lower": 0.3, "leg_back_upper": 0.1, "leg_back_lower": 0.12, "arm_front_upper": -0.95, "arm_front_lower": -0.2, "arm_back_upper": -1.05, "arm_back_lower": -0.2}},
     "half_squat": {"hip_x": -1, "hip_y": 0, "feet": {"x": [0.5, -0.12], "sag": 0.34}, "bones": {"chest": 0.42, "neck": 0.0, "head": -0.05, "leg_front_upper": -0.85, "leg_front_lower": 1.2, "leg_back_upper": -0.4, "leg_back_lower": 1.0, "arm_front_upper": -0.5, "arm_front_lower": -0.35, "arm_back_upper": -0.4, "arm_back_lower": -0.4}},
     "low_kneel": {"hip_x": -2, "hip_y": 0, "feet": {"x": [0.95, -1.0], "hip_height": 1.08, "ankle": [0.0, -0.1]}, "bones": {"chest": 0.95, "neck": -0.05, "head": -0.15, "arm_front_upper": -0.35, "arm_front_lower": -0.35, "arm_back_upper": -0.25, "arm_back_lower": -0.4}},
     "kneel": {"hip_x": 0, "hip_y": 0, "feet": {"x": [0.92, -0.95], "hip_height": 1.08, "ankle": [0.0, -0.1]}, "bones": {"chest": 0.2, "neck": 0.0, "head": 0.0, "arm_front_upper": -0.4, "arm_front_lower": -0.6, "arm_back_upper": -0.2, "arm_back_lower": -0.5}},
@@ -140,8 +140,8 @@
     "lean>stand": {"time": 0.55, "delay": 0.25, "peak": 0.3, "lead": {"chest": 0.14, "_hip_x": 1.2}},
     "stand>crouch": {"time": 0.75, "delay": 0.05, "peak": 0.4, "lead": {"chest": 0.12, "arm_front_upper": -0.2}},
     "crouch>stand": {"time": 0.95, "delay": 0.2, "peak": 0.35, "lead": {"chest": 0.25, "head": -0.05}},
-    "stand>stoop": {"time": 0.55, "delay": 0.0, "peak": 0.45, "lead": {"chest": 0.1, "head": 0.06}},
-    "stoop>stand": {"time": 0.6, "delay": 0.1, "peak": 0.4, "lead": {"chest": -0.06, "head": -0.04}},
+    "stand>stoop": {"time": 0.6, "delay": 0.0, "peak": 0.45, "soften": 0.1, "lead": {"_hip_x": -2.5, "chest": 0.3, "head": 0.1}},
+    "stoop>stand": {"time": 0.65, "delay": 0.05, "peak": 0.4, "soften": 0.1, "lead": {"chest": -0.08, "head": -0.06}},
     "stand>lie": {"time": 1.7, "delay": 0.0, "keys": [
       {"t": 0.05, "hip_x": -0.333, "lie": 0.02, "bones": {"chest": -0.42, "neck": -0.05, "head": 0.12, "arm_front_upper": -1.35, "arm_front_lower": -0.35, "arm_back_upper": 0.6, "arm_back_lower": -0.15}},
       {"t": 0.14, "hip_x": -1.0, "lie": 0.02, "bones": {"hip": -0.05, "chest": -0.3, "neck": -0.04, "head": 0.06, "leg_front_upper": -0.116, "leg_front_lower": 0.212, "leg_back_upper": -0.234, "leg_back_lower": 0.648, "arm_front_upper": -0.75, "arm_front_lower": -0.2, "arm_back_upper": 0.38, "arm_back_lower": -0.45, "foot_front": -0.046, "foot_back": -0.114}},

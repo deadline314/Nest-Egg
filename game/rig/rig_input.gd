@@ -37,6 +37,7 @@ var melee_clip_weight := -1.0  # 負值沿用動作原本的混合速度。
 ## 餐具／道具等明確握持意圖，只切換已登記的握持手件，不啟動武器或攻擊。
 var hand_grip_front := false
 var hand_grip_back := false
+var closing := Vector2.ZERO  ## 前手、後手正要去握或已經握著（過場用）：手腕先轉直，碰到了才收指
 ## 兩手各提著多重的東西（x 前手、y 後手；0 沒提、1 很重）：走路時步子變小、提的那側肩膀往下、另一隻手擺得開一點（NE-585）。
 var carry := Vector2.ZERO
 ## 雙手的近戰武器：後手也去握桿子上的這一點（骨架座標）與桿子的角度；搆不到時後手照常垂著。

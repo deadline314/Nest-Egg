@@ -120,6 +120,8 @@ def settle_neck(torso):
 BACK_FOLD = [(24, 205), (30, 235), (33, 265), (34, 300), (38, 334)]
 FRONT_FOLD = [(128, 222), (126, 262), (122, 284), (117, 304), (121, 334)]
 
+ARM_SHADOW = [(112, 206), (150, 206), (150, 300), (146, 340), (110, 340)]
+
 
 def settle_folds(torso):
     height, width = torso.shape[:2]
@@ -137,6 +139,12 @@ def settle_folds(torso):
     share = (np.clip((y - 218) / 22, 0, 1) * np.clip((56 - x) / 8, 0, 1) * np.clip((x - back + 9) / 4, 0, 1))[:, :, None]
     rgb = rgb * (1 - share) + (brown * (1 - dark) + shade * dark) * share
     share = (np.clip((edge(FRONT_FOLD) - x) / 1.6 + 0.5, 0, 1) * np.clip((y - 224) / 14, 0, 1) * np.clip((x - 90) / 6, 0, 1))[:, :, None]
+    rgb = rgb * (1 - share) + brown * share
+    # The shadow the hanging arm cast on the coat: it stops dead at the lower edge of this piece, so with the arm raised it reads as a hole.
+    region = Image.new("L", (width, height), 0)
+    ImageDraw.Draw(region).polygon(ARM_SHADOW, fill=255)
+    share = cv2.GaussianBlur(np.asarray(region, np.float32) / 255.0, (9, 9), 0)[:, :, None]
+    share = share * np.clip((brown.sum() * 0.93 - rgb.sum(2, keepdims=True)) / (brown.sum() * 0.12), 0, 1)
     result = torso.copy()
     result[:, :, :3] = np.rint(rgb * (1 - share) + brown * share)
     return result

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from build_ch1_story import actor, cam, face, fade, letterbox, move, pose, sfx, stage, wait
 from ch2_stages import Stage
-from shop_level import FEET, FLOOR, SCALE, shop_layers, shop_stage
+from shop_level import FEET, FLOOR, SCALE, lean_on_counter, off_counter, shop_layers, shop_stage
 
 STAGE_ID = "ch5_offer_counter"
 INSERT_ID = "ch5_offer_insert"
@@ -63,6 +63,8 @@ INSERT = Stage(
 def _reach(who, to, time=0.4, prop=None, wait_for=True):
     step = dict(do="reach", id=who, hand="front", to=list(to), time=time, wait=wait_for, angle=DOWN,
                 contact=RIN_PALM if who == "rin" else YE_PALM)
+    if who == "rin":
+        step["grip"] = False  # 攤開手按著推，不是捏起來
     if prop:
         step.update(space="prop", prop=prop)
     return step
@@ -72,10 +74,11 @@ def _let_go(who, time=0.3, wait_for=True):
     return dict(do="reach", id=who, hand="front", release=True, time=time, wait=wait_for)
 
 
-def _slide(who: str, to, time: float, volume: float = -18.0) -> tuple:
-    """彎腰，手按在紙上、沿著桌面推過去、放開，站直；紙平放停在 to。"""
+def _slide(who: str, x: float, to, time: float, volume: float = -18.0) -> tuple:
+    """站在 x，彎腰，空著的手撐桌面，另一手按在紙上、沿著桌面推過去、放開，站直；紙平放停在 to。"""
     return (
-        pose(who, "stoop", pose_reason="彎下來推桌上的紙。", pose_support="兩腳踩著店裡的地板。"), wait(0.7),
+        pose(who, "stoop", pose_reason="彎下來推桌上的紙。", pose_support="兩腳踩著店裡的地板，空著的手撐在桌上。"), wait(0.3),
+        lean_on_counter(who, x), wait(0.4),
         _reach(who, SHEET_GRIP, time=0.4, prop=SHEET),
         dict(do="prop_hold", id=SHEET, actor=who, hand="front", point=SHEET_GRIP, follow_rotation=False),
         sfx("felt_slide", volume),
@@ -84,7 +87,7 @@ def _slide(who: str, to, time: float, volume: float = -18.0) -> tuple:
                time=time),
         dict(do="prop_release", id=SHEET),
         dict(do="prop_move", id=SHEET, to=list(to), time=0),
-        _let_go(who, 0.35), pose(who, "idle"), wait(0.4),
+        off_counter(who), _let_go(who, 0.35), pose(who, "idle"), wait(0.4),
     )
 
 
@@ -126,7 +129,7 @@ def decline_steps(say, lines) -> tuple:
         wait(0.4),
         dict(cam(**SHOT_TABLE, t=1.0, feet=TALK_FEET), wait=False),
         move("rin", RIN_PUSH_X, FLOOR, t=1.0),
-        *_slide("rin", SHEET_BACK, 0.8),
+        *_slide("rin", RIN_PUSH_X + 2.0, SHEET_BACK, 0.8),
         dict(cam(**SHOT_RIN, t=0.9, feet=TALK_FEET), wait=False),
         move("rin", RIN_X, FLOOR, t=1.0), face("rin", 1), wait(0.2),
         say(rin_who, rin),
@@ -134,7 +137,7 @@ def decline_steps(say, lines) -> tuple:
         wait(0.6),
         dict(cam(**SHOT_TABLE, t=1.1, feet=TALK_FEET), wait=False),
         move("ye", YE_PUSH_X, FLOOR, t=1.1),
-        *_slide("ye", SHEET_SPOT, 0.9, volume=-20.0),
+        *_slide("ye", YE_PUSH_X - 2.0, SHEET_SPOT, 0.9, volume=-20.0),
         dict(cam(**SHOT_YE, t=1.0, feet=TALK_FEET), wait=False),
         move("ye", YE_X, FLOOR, t=1.1), face("ye", -1), wait(0.2),
         say(ye_who, ye),

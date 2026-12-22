@@ -643,11 +643,15 @@ func _do_prop_release(step: Dictionary) -> void:
 func _do_prop_hold(step: Dictionary) -> void:
 	if _prop_action_node(step) == null:
 		return
-	await get_tree().process_frame  # 先讓最後一次接觸 IK 完成，才核對真實握點。
-	if not _running or skipping:
-		return
 	var actor := _actors.get(StringName(step["actor"])) as CutsceneActor
-	var issue := _stage.hold_prop(step["id"], actor, StringName(step["hand"]), _vec(step["point"], Vector2.INF), bool(step.get("follow_rotation", false)), _vec(step.get("hang"), Vector2.INF))
+	var take := func() -> String:
+		return _stage.hold_prop(step["id"], actor, StringName(step["hand"]), _vec(step["point"], Vector2.INF), bool(step.get("follow_rotation", false)), _vec(step.get("hang"), Vector2.INF))
+	var issue: String = take.call()  # 手已經碰到就馬上握住；多等一格，東西會先蓋住手
+	if not issue.is_empty():
+		await get_tree().process_frame  # 先讓最後一次接觸 IK 完成，才核對真實握點。
+		if not _running or skipping:
+			return
+		issue = take.call()
 	if not issue.is_empty():
 		push_error("[Cutscene] %s: %s" % [_current_where, issue])
 	elif not _script_sfx_nearby():
@@ -666,7 +670,9 @@ func _do_prop_move(step: Dictionary) -> void:
 	var node := _prop_action_node(step)
 	if node == null:
 		return
-	if _stage.prop_held(step["id"]):
+	var hold := _stage.prop_hold(step["id"])
+	# 拿著的東西位置跟手走，但可以在手指間轉（筷子尖轉向嘴邊）。
+	if hold != null and (step.has("to") or hold.follows_hand()):
 		push_error("[Cutscene] %s: held prop transform is driven by its hand" % _current_where)
 		return
 	if step.has("to") and node is StageLayers._Sprite and node.anchored():
@@ -683,8 +689,10 @@ func _do_prop_move(step: Dictionary) -> void:
 	if duration == 0.0:
 		if step.has("to"):
 			node.position = target
-		if step.has("angle"):
+		if step.has("angle") and hold == null:
 			node.rotation = float(step["angle"])
+		elif hold != null:
+			hold.turn = hold.turn_for(float(step["angle"]))
 		return
 	var tween := _new_tween()
 	tween.bind_node(node)
@@ -696,7 +704,9 @@ func _do_prop_move(step: Dictionary) -> void:
 	if step.has("to"):
 		tween.tween_property(node, "position", target, duration).set_trans(trans).set_ease(Tween.EASE_IN_OUT)
 	if step.has("angle"):
-		tween.tween_property(node, "rotation", float(step["angle"]), duration).set_trans(trans).set_ease(Tween.EASE_IN_OUT)
+		var angle := float(step["angle"])
+		var turning := tween.tween_property(node, "rotation", angle, duration) if hold == null else tween.tween_property(hold, "turn", hold.turn_for(angle), duration)
+		turning.set_trans(trans).set_ease(Tween.EASE_IN_OUT)
 	if step.get("wait", true):
 		await _wait_tween(tween)
 		if _running and not skipping:

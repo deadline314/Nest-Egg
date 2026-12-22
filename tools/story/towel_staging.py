@@ -6,7 +6,7 @@
 """
 from __future__ import annotations
 
-from shop_level import COUNTER_TOP, FLOOR, SCALE as ACTOR_SCALE, shop_layers, shop_stage
+from shop_level import COUNTER_TOP, FLOOR, SCALE as ACTOR_SCALE, lean_on_counter, off_counter, shop_layers, shop_stage
 
 TOWEL = "res://art/environment/scene_props/pawnshop_front_contacts/towel.png"
 # 同一條毛巾的另外兩個樣子，握點相同：抖開垂著、用過隨手放下（tools/assets/draw_folded_towel.py）
@@ -19,16 +19,16 @@ SCALE = round(ACTOR_SCALE * WORLD_WIDTH / SOURCE[0], 4)
 HEIGHT = SOURCE[1] * SCALE
 REST_Y = round(COUNTER_TOP - HEIGHT + 1.5, 1)   # 布底邊略壓在頂面上，不浮空
 K_X, K_PUSH_X = 58, 95       # 關卡裡他站在櫃臺左邊；上前一步彎腰推
-RIN_X, RIN_TAKE_X = 190, 124 # 櫃臺前；上前一步彎腰拿
+RIN_X, RIN_TAKE_X = 190, 125 # 櫃臺前；上前一步彎腰拿
 START_X = 97                 # 毛巾一開始放在櫃臺左端，老K手邊
 PUSHED_X = 111               # 推過去以後
-RETURNED_X = 114             # 凜擦完放回自己這側
+RETURNED_X = 110             # 凜擦完放回自己這側
 K_GRIP = [80, 30]            # 老K的掌心按在毛巾左端
 RIN_GRIP = [240, 30]         # 凜捏住毛巾中間；抖開後布從這裡往後垂
-NAPE = [30, 150]             # 凜頭部貼圖上的後頸（head.png 168×199）：前臂從下巴下面過，不擋臉；布蓋在馬尾上
-TAIL = [22, 190]             # 再往下順一段馬尾
+NAPE = [30, 88]             # 凜頭部貼圖上的後頸（head.png 168×199）：前臂從下巴下面過，不擋臉；布蓋在馬尾上
+TAIL = [2, 122]             # 再往下順一段馬尾
 DOWN = 1.4                   # 彎著腰往檯面伸的手的方向（contact probe 量）
-RAISED = [108.0, 212.0]      # 離開櫃臺、到頭之前：布在這裡抖開
+LIFTED = [110.0, 222.0]     # 離開檯面、到頭之前：布在這裡抖開；彎著腰也不擋臉
 
 
 def _walk(actor: str, x: float, time: float) -> dict:
@@ -36,11 +36,12 @@ def _walk(actor: str, x: float, time: float) -> dict:
 
 
 def _bend(actor: str, reason: str) -> list[dict]:
-    return [dict(do="pose", id=actor, pose="stoop", pose_reason=reason, pose_support="兩腳踩著店裡的地板。"), dict(do="wait", time=.7)]
+    return [dict(do="pose", id=actor, pose="stoop", pose_reason=reason, pose_support="兩腳踩著店裡的地板。"), dict(do="wait", time=.25),
+            lean_on_counter(actor, RIN_TAKE_X - 1 if actor == "rin" else K_PUSH_X + 1), dict(do="wait", time=.45)]
 
 
 def _stand(actor: str) -> list[dict]:
-    return [dict(do="pose", id=actor, pose="idle"), dict(do="wait", time=.35)]
+    return [off_counter(actor), dict(do="pose", id=actor, pose="idle"), dict(do="wait", time=.35)]
 
 
 def layers() -> list[dict]:
@@ -79,14 +80,14 @@ def wipe_steps() -> list[dict]:
         _walk("rin", RIN_TAKE_X, .8), *_bend("rin", "彎下來拿櫃臺上的毛巾。"),
         _reach("rin", space="prop", prop="towel", to=RIN_GRIP, time=.35, grip=True, angle=DOWN),
         dict(do="prop_hold", id="towel", actor="rin", hand="front", point=RIN_GRIP, follow_rotation=False),
-        _reach("rin", to=RAISED, time=.3), *_stand("rin"),   # 手先離開檯面再站直，站著的手碰不到檯面
+        _reach("rin", to=LIFTED, time=.3), *_stand("rin"),   # 手先離開檯面再站直，站著的手碰不到檯面
         _look(HANGING),
         _reach("rin", to=NAPE, time=.35, **hair),
         _reach("rin", to=TAIL, time=.4, **hair),
         _reach("rin", to=NAPE, time=.3, **hair),
         _reach("rin", to=TAIL, time=.4, **hair),
         dict(do="wait", time=.2),
-        _reach("rin", to=RAISED, time=.35),
+        _reach("rin", to=LIFTED, time=.35),
         *_bend("rin", "彎下來把毛巾放回櫃臺。"),
         _reach("rin", to=_stage_point(RETURNED_X, RIN_GRIP), time=.25, angle=DOWN),
         _look(USED),

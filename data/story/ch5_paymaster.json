@@ -4815,11 +4815,31 @@
      "id": "rin",
      "pose": "stoop",
      "pose_reason": "彎下來推桌上的紙。",
-     "pose_support": "兩腳踩著店裡的地板。"
+     "pose_support": "兩腳踩著店裡的地板，空著的手撐在桌上。"
     },
     {
      "do": "wait",
-     "time": 0.7
+     "time": 0.3
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      418.0,
+      252.0
+     ],
+     "time": 0.45,
+     "wait": false,
+     "angle": 1.2,
+     "contact": [
+      62,
+      60
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.4
     },
     {
      "do": "reach",
@@ -4836,6 +4856,7 @@
       73,
       40
      ],
+     "grip": false,
      "space": "prop",
      "prop": "offer_sheet"
     },
@@ -4869,7 +4890,8 @@
      "contact": [
       73,
       40
-     ]
+     ],
+     "grip": false
     },
     {
      "do": "prop_release",
@@ -4883,6 +4905,14 @@
       252.0
      ],
      "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "release": true,
+     "time": 0.35,
+     "wait": false
     },
     {
      "do": "reach",
@@ -4975,11 +5005,31 @@
      "id": "ye",
      "pose": "stoop",
      "pose_reason": "彎下來推桌上的紙。",
-     "pose_support": "兩腳踩著店裡的地板。"
+     "pose_support": "兩腳踩著店裡的地板，空著的手撐在桌上。"
     },
     {
      "do": "wait",
-     "time": 0.7
+     "time": 0.3
+    },
+    {
+     "do": "reach",
+     "id": "ye",
+     "hand": "back",
+     "to": [
+      436.0,
+      252.0
+     ],
+     "time": 0.45,
+     "wait": false,
+     "angle": 1.2,
+     "contact": [
+      62,
+      60
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.4
     },
     {
      "do": "reach",
@@ -5043,6 +5093,14 @@
       250.0
      ],
      "time": 0
+    },
+    {
+     "do": "reach",
+     "id": "ye",
+     "hand": "back",
+     "release": true,
+     "time": 0.35,
+     "wait": false
     },
     {
      "do": "reach",
@@ -5866,7 +5924,7 @@
      "do": "move",
      "id": "rin",
      "to": [
-      182.0,
+      188.0,
       292
      ],
      "time": 3.2,
@@ -5895,12 +5953,9 @@
      ],
      "time": 0.5,
      "wait": true,
-     "contact": [
-      73,
-      40
-     ],
      "space": "prop",
-     "prop": "booth_handset"
+     "prop": "booth_handset",
+     "grip": true
     },
     {
      "do": "prop_visible",
@@ -5933,15 +5988,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      185.0,
-      189.0
+      185.5,
+      188.5
      ],
      "time": 0.6,
      "wait": true,
-     "contact": [
-      73,
-      40
-     ]
+     "grip": true
     },
     {
      "do": "reach",
@@ -6036,10 +6088,7 @@
      ],
      "time": 0.6,
      "wait": true,
-     "contact": [
-      73,
-      40
-     ]
+     "grip": true
     },
     {
      "do": "prop_release",

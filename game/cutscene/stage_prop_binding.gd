@@ -23,6 +23,12 @@ func _init(target: Node2D, point: Vector2, stage_offset := Vector2.ZERO) -> void
 	_offset = stage_offset
 
 
+## 接觸點是不是在這個人自己身上。
+func belongs_to(body: Node) -> bool:
+	var node := _target.get_ref() as Node
+	return node != null and body.is_ancestor_of(node)
+
+
 ## 一次解析來源三角與重心權重；逐格只讀現有變形頂點，不遍歷或重建網格。
 static func mesh_part(mesh: RigPartMesh, source: Vector2, stage_offset := Vector2.ZERO) -> StagePropBinding:
 	var binding := StagePropBinding.new(mesh, source, stage_offset)

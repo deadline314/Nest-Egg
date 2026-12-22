@@ -17,7 +17,8 @@ BOWL = (85, 55)
 GRIP = [310, 481]
 TIP = [1110, 503]
 TIP_OFFSET = (10, .275)
-FEED_ANGLE = -2.8
+FEED_ANGLE = 3.45  # 筷子尖從碗裡往下、往回繞到嘴邊（舞台方向）
+FEED_PALM = -1.0   # 送到嘴邊時手掌順著前臂朝上，筷子橫在手指間
 LIPS = [152, 145]
 UTENSIL_SCALE = .0125
 ATLAS = "res://art/environment/scene_props/dawn_noodle_stall_contacts/utensil_atlas.png"
@@ -54,14 +55,16 @@ def actions(floor, actor_scale):
     return [
         reach(space="prop", prop="meal_chopsticks", to=GRIP, time=.35, grip=True),
         dict(do="prop_hold", id="meal_chopsticks", actor="rin", hand="front",
-             point=GRIP, follow_rotation=True),
+             point=GRIP, follow_rotation=False),
         dict(do="prop_visible", id="meal_noodles", visible=True),
         reach(to=above, time=.4),
+        dict(do="prop_move", id="meal_chopsticks", angle=FEED_ANGLE, time=.45, wait=False),
         dict(do="prop_move", id="meal_noodles", angle=-FEED_ANGLE, time=.45, wait=False),
         reach(space="part", target_actor="rin", part="head", to=LIPS,
-              offset=mouth_offset, angle=FEED_ANGLE, time=.45),
+              offset=mouth_offset, angle=FEED_PALM, time=.45),
         dict(do="wait", time=.35),
         dict(do="prop_visible", id="meal_noodles", visible=False),
+        dict(do="prop_move", id="meal_chopsticks", angle=0, time=.4, wait=False),
         dict(do="prop_move", id="meal_noodles", angle=0, time=.4, wait=False),
         reach(to=above, time=.4),
         reach(to=palm, time=.35),

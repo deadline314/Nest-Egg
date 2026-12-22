@@ -199,7 +199,7 @@ def _clinic_review_handoff() -> list[dict]:
     rin = dict(do="reach", id="rin", hand="front", contact=[96.5, 37.5], angle=0.0, wait=True)
     return [
         dict(stage_move("rin", 435, CLINIC_FLOOR, t=0.65), wait=False),
-        stage_move("zhi", 495, CLINIC_BEHIND, t=0.95),
+        stage_move("zhi", 501, CLINIC_BEHIND, t=0.95),
         dict(zhi, space="prop", prop=CLINIC_SLIP, to=CLINIC_SLIP_ZHI, time=0.28),
         dict(do="prop_visible", id=CLINIC_SLIP, visible=True),
         dict(do="prop_hold", id=CLINIC_SLIP, actor="zhi", hand="front", point=CLINIC_SLIP_ZHI),

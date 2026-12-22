@@ -843,17 +843,14 @@
      "id": "rin",
      "hand": "front",
      "time": 0.35,
-     "contact": [
-      73,
-      40
-     ],
      "angle": 0.6,
      "to": [
       3,
       2
      ],
      "space": "prop",
-     "prop": "meal_bowl"
+     "prop": "meal_bowl",
+     "grip": true
     },
     {
      "do": "prop_hold",
@@ -871,16 +868,13 @@
      "id": "rin",
      "hand": "front",
      "time": 0.4,
-     "contact": [
-      73,
-      40
-     ],
      "angle": -0.2,
      "to": [
       226.0,
       222.0
      ],
-     "space": "stage"
+     "space": "stage",
+     "grip": true
     },
     {
      "do": "wait",
@@ -891,16 +885,13 @@
      "id": "rin",
      "hand": "front",
      "time": 0.35,
-     "contact": [
-      73,
-      40
-     ],
      "angle": 0.6,
      "to": [
       231.04,
       238.95
      ],
-     "space": "stage"
+     "space": "stage",
+     "grip": true
     },
     {
      "do": "prop_release",
@@ -2496,7 +2487,7 @@
      "do": "move",
      "id": "zhi",
      "to": [
-      495,
+      501,
       276
      ],
      "time": 0.95,
@@ -2555,10 +2546,6 @@
      "do": "reach",
      "id": "rin",
      "hand": "front",
-     "contact": [
-      96.5,
-      37.5
-     ],
      "angle": 0.0,
      "wait": true,
      "space": "prop",
@@ -2567,7 +2554,8 @@
       19,
       45
      ],
-     "time": 0.35
+     "time": 0.35,
+     "grip": true
     },
     {
      "do": "wait",
@@ -2599,17 +2587,14 @@
      "do": "reach",
      "id": "rin",
      "hand": "front",
-     "contact": [
-      96.5,
-      37.5
-     ],
      "angle": 0.0,
      "wait": true,
      "to": [
       449,
       215
      ],
-     "time": 0.4
+     "time": 0.4,
+     "grip": true
     },
     {
      "do": "wait",
@@ -7962,17 +7947,14 @@
      "id": "rin",
      "hand": "front",
      "time": 0.35,
-     "contact": [
-      73,
-      40
-     ],
      "angle": 0.9,
      "to": [
       28,
       21
      ],
      "space": "prop",
-     "prop": "meal_cover"
+     "prop": "meal_cover",
+     "grip": true
     },
     {
      "do": "prop_hold",
@@ -7990,32 +7972,26 @@
      "id": "rin",
      "hand": "front",
      "time": 0.3,
-     "contact": [
-      73,
-      40
-     ],
      "angle": 1.0,
      "to": [
       224.0,
       227.69
      ],
-     "space": "stage"
+     "space": "stage",
+     "grip": true
     },
     {
      "do": "reach",
      "id": "rin",
      "hand": "front",
      "time": 0.3,
-     "contact": [
-      73,
-      40
-     ],
      "angle": 1.2,
      "to": [
       224.0,
       239.69
      ],
-     "space": "stage"
+     "space": "stage",
+     "grip": true
     },
     {
      "do": "prop_release",
@@ -8033,17 +8009,14 @@
      "id": "rin",
      "hand": "front",
      "time": 0.35,
-     "contact": [
-      73,
-      40
-     ],
      "angle": 0.6,
      "to": [
       3,
       2
      ],
      "space": "prop",
-     "prop": "meal_bowl"
+     "prop": "meal_bowl",
+     "grip": true
     },
     {
      "do": "prop_hold",
@@ -8061,16 +8034,13 @@
      "id": "rin",
      "hand": "front",
      "time": 0.4,
-     "contact": [
-      73,
-      40
-     ],
      "angle": -0.2,
      "to": [
       226.0,
       222.0
      ],
-     "space": "stage"
+     "space": "stage",
+     "grip": true
     },
     {
      "do": "wait",
@@ -8081,16 +8051,13 @@
      "id": "rin",
      "hand": "front",
      "time": 0.35,
-     "contact": [
-      73,
-      40
-     ],
      "angle": 0.6,
      "to": [
       231.04,
       238.95
      ],
-     "space": "stage"
+     "space": "stage",
+     "grip": true
     },
     {
      "do": "prop_release",

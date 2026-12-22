@@ -1947,6 +1947,8 @@ func place_hand(which: StringName, target: Vector2, hand_angle: float, weight :=
 	if not _global_pos.has(chain[0]):
 		return false
 	var offset: Vector2 = _rig.hand_grip_offset(chain[2]) if contact_offset == null else contact_offset
+	var asked := hand_angle
+	hand_angle = _palm_angle(chain, target, offset, asked)
 	var wrist := target - offset.rotated(hand_angle)
 	var upper := _rig.rest(chain[1]).length()
 	var lower := _rig.rest(chain[2]).length()
@@ -1962,6 +1964,8 @@ func place_hand(which: StringName, target: Vector2, hand_angle: float, weight :=
 		_forward_kinematics()
 		# 傾到一半時還差一截：手臂先朝目標伸到底，權重滿了剛好碰到。
 		var shoulder: Vector2 = _global_pos[chain[0]]
+		hand_angle = _palm_angle(chain, target, offset, asked)
+		wrist = target - offset.rotated(hand_angle)
 		wrist = shoulder + (wrist - shoulder).limit_length(upper + lower - LEAN_MARGIN)
 		distance = wrist.distance_to(shoulder)
 	elif lean_limit > 0.0:
@@ -1971,6 +1975,8 @@ func place_hand(which: StringName, target: Vector2, hand_angle: float, weight :=
 			if _rig.has_bone(&"neck"):
 				_rig.bone(&"neck").rotation -= away * blend * LEAN_NECK_SHARE
 			_forward_kinematics()
+			hand_angle = _palm_angle(chain, target, offset, asked)
+			wrist = target - offset.rotated(hand_angle)
 			distance = wrist.distance_to(_global_pos[chain[0]])
 	# 拒絕 IK 自動夾住而假裝接觸；保持兩段骨長，也避免完全打直的奇異點。
 	if distance > upper + lower - 0.01 or distance < absf(upper - lower) + 0.01:
@@ -1984,6 +1990,11 @@ func place_hand(which: StringName, target: Vector2, hand_angle: float, weight :=
 	_rig.bone(chain[2]).rotation = wrapf(lerp_angle(before_hand, _rig.bone(chain[2]).rotation, blend), -PI, PI)
 	_forward_chain(chain)
 	return true
+
+
+## 手掌朝哪裡：預設照指定的角度。過場與場景人物另外限制手腕彎多少（NpcAnimator）。
+func _palm_angle(_chain: Array, _target: Vector2, _offset: Vector2, hand_angle: float) -> float:
+	return hand_angle
 
 
 ## 上身繞胸骨底端轉多少，肩膀到手腕的距離才剛好是 reach；超過 limit 或轉了也不夠近就回傳 0（不傾）。

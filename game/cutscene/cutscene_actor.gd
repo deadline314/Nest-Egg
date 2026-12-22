@@ -463,6 +463,7 @@ func _advance_stage_actor(delta: float) -> void:
 		_apply_pose(velocity)
 		_input.hand_grip_front = _reaches[0].gripping()
 		_input.hand_grip_back = _reaches[1].gripping()
+		_input.closing = Vector2(_reaches[0].closing(), _reaches[1].closing())
 		_input.carry = Vector2(_reaches[0].carried_load(), _reaches[1].carried_load())
 		_unseen_time += delta
 		if not _can_rest_unseen(velocity) or _unseen_time >= UNSEEN_STEP:

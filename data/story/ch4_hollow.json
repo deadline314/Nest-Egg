@@ -858,7 +858,7 @@
      "do": "move",
      "id": "rin",
      "to": [
-      240.4,
+      241.4,
       292
      ],
      "time": 3.4,
@@ -873,43 +873,65 @@
      "id": "rin",
      "pose": "stoop",
      "pose_reason": "彎下來拿櫃台上的便條。",
-     "pose_support": "兩腳踩著店裡的地板。"
+     "pose_support": "兩腳踩著店裡的地板，空著的手撐在櫃面上。"
     },
     {
      "do": "wait",
-     "time": 0.8
+     "time": 0.3
     },
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "to": [
-      224.4,
-      244.8
+      240.4,
+      252.0
      ],
-     "time": 0.4,
-     "wait": true,
+     "time": 0.45,
+     "wait": false,
+     "angle": 1.2,
      "contact": [
-      73,
-      40
+      62,
+      60
      ]
     },
     {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
      "do": "reach",
      "id": "rin",
      "hand": "front",
      "to": [
-      74.0,
-      60.0
+      98.0,
+      100.0
      ],
-     "time": 0.2,
+     "time": 0.45,
      "wait": true,
-     "contact": [
-      73,
-      40
-     ],
+     "angle": 3.0,
+     "grip": true,
      "space": "prop",
      "prop": "counter_note"
+    },
+    {
+     "do": "prop_hold",
+     "id": "counter_note",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      98.0,
+      100.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "release": true,
+     "time": 0.35,
+     "wait": false
     },
     {
      "do": "pose",
@@ -917,14 +939,18 @@
      "pose": "idle"
     },
     {
-     "do": "prop_move",
-     "id": "counter_note",
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
      "to": [
-      230.4,
-      206.0
+      -18.0,
+      -84.0
      ],
      "time": 0.8,
-     "wait": true
+     "wait": true,
+     "angle": 3.0,
+     "grip": true,
+     "space": "actor"
     },
     {
      "do": "wait",
@@ -977,23 +1003,13 @@
      "volume": -12
     },
     {
-     "do": "prop_move",
-     "id": "counter_note",
-     "to": [
-      292.0,
-      206.0
-     ],
-     "time": 0.7,
-     "wait": false
-    },
-    {
      "do": "move",
      "id": "rin",
      "to": [
-      302.0,
+      305.0,
       292
      ],
-     "time": 0.7,
+     "time": 0.9,
      "wait": true
     },
     {
@@ -1002,39 +1018,96 @@
      "dir": -1
     },
     {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      -20.0,
+      -70.0
+     ],
+     "time": 0.3,
+     "wait": true,
+     "angle": 3.0,
+     "grip": true,
+     "space": "actor"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      295.0,
+      238.0
+     ],
+     "time": 0.7,
+     "wait": false,
+     "angle": 3.0,
+     "grip": true
+    },
+    {
      "do": "pose",
      "id": "rin",
      "pose": "stoop",
      "pose_reason": "彎下來把便條放進防水袋。",
-     "pose_support": "兩腳踩著店裡的地板。"
+     "pose_support": "兩腳踩著店裡的地板，空著的手撐在櫃面上。"
     },
     {
      "do": "wait",
-     "time": 0.8
+     "time": 0.3
     },
     {
-     "do": "prop_move",
-     "id": "counter_note",
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
      "to": [
-      286.0,
-      242.0
+      296.0,
+      252.0
+     ],
+     "time": 0.45,
+     "wait": false,
+     "angle": 1.2,
+     "contact": [
+      62,
+      60
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      293.0,
+      244.0
      ],
      "time": 0.5,
-     "wait": true
+     "wait": true,
+     "angle": 3.0,
+     "grip": true
     },
     {
      "do": "wait",
      "time": 0.2
     },
     {
-     "do": "prop_move",
-     "id": "counter_note",
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
      "to": [
-      286.0,
-      244.0
+      293.0,
+      246.0
      ],
      "time": 0.3,
-     "wait": true
+     "wait": true,
+     "angle": 3.0,
+     "grip": true
+    },
+    {
+     "do": "prop_release",
+     "id": "counter_note"
     },
     {
      "do": "prop_visible",
@@ -1048,6 +1121,14 @@
      "release": true,
      "time": 0.3,
      "wait": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "release": true,
+     "time": 0.35,
+     "wait": false
     },
     {
      "do": "pose",
@@ -1072,7 +1153,7 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      304.0,
+      305.0,
       185.0
      ],
      "time": 0.5,
@@ -2882,12 +2963,46 @@
      "do": "move",
      "id": "rin",
      "to": [
-      426.0,
+      446.0,
       352.0
      ],
-     "time": 1.5,
+     "time": 1.45,
      "wait": true,
      "pose": "run"
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      373.0,
+      352.0
+     ],
+     "time": 0.8,
+     "wait": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "space": "prop",
+     "prop": "rail_terminal",
+     "to": [
+      92.0,
+      24.0
+     ],
+     "time": 0.45,
+     "wait": true,
+     "angle": 2.4
+    },
+    {
+     "do": "prop_move",
+     "id": "rail_terminal",
+     "to": [
+      339.0,
+      282.0
+     ],
+     "time": 0.95,
+     "wait": false
     },
     {
      "do": "move",
@@ -2896,7 +3011,7 @@
       356.0,
       352.0
      ],
-     "time": 1.4,
+     "time": 0.95,
      "wait": true
     },
     {
@@ -2907,8 +3022,28 @@
      "pose_support": "兩膝與腳背都在廠房地板 y352，臀部坐在腳跟上。"
     },
     {
-     "do": "wait",
-     "time": 0.6
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "space": "prop",
+     "prop": "rail_terminal",
+     "to": [
+      92.0,
+      80.0
+     ],
+     "time": 0.6,
+     "wait": false,
+     "angle": 0.0
+    },
+    {
+     "do": "prop_move",
+     "id": "rail_terminal",
+     "to": [
+      335.0,
+      310.0
+     ],
+     "time": 0.6,
+     "wait": true
     },
     {
      "do": "gesture",
@@ -2938,24 +3073,6 @@
     {
      "do": "wait",
      "time": 0.5
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "front",
-     "space": "prop",
-     "prop": "rail_terminal",
-     "to": [
-      92.0,
-      80.0
-     ],
-     "time": 0.8,
-     "wait": true,
-     "angle": 0.0
-    },
-    {
-     "do": "wait",
-     "time": 0.2
     },
     {
      "do": "prop_move",
@@ -4996,8 +5113,8 @@
      "do": "prop_move",
      "id": "copied_ledger",
      "to": [
-      -28,
-      227.8
+      -23,
+      221.8
      ],
      "time": 0
     },
@@ -5031,12 +5148,9 @@
      "time": 0,
      "wait": true,
      "angle": 1.63,
-     "contact": [
-      73,
-      40
-     ],
      "space": "prop",
-     "prop": "copied_ledger"
+     "prop": "copied_ledger",
+     "grip": true
     },
     {
      "do": "prop_hold",
@@ -5054,17 +5168,14 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      12,
-      -76
+      17,
+      -82
      ],
      "time": 0,
      "wait": true,
      "angle": 1.63,
-     "contact": [
-      73,
-      40
-     ],
-     "space": "actor"
+     "space": "actor",
+     "grip": true
     },
     {
      "do": "move",
@@ -5270,10 +5381,7 @@
      "time": 0.45,
      "wait": false,
      "angle": 1.63,
-     "contact": [
-      73,
-      40
-     ]
+     "grip": true
     },
     {
      "do": "pose",
@@ -5284,7 +5392,27 @@
     },
     {
      "do": "wait",
-     "time": 0.45
+     "time": 0.3
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      223.0,
+      243.95
+     ],
+     "time": 0.4,
+     "wait": false,
+     "angle": 0.5,
+     "contact": [
+      60,
+      62
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.2
     },
     {
      "do": "reach",
@@ -5297,10 +5425,7 @@
      "time": 0.5,
      "wait": true,
      "angle": 1.63,
-     "contact": [
-      73,
-      40
-     ]
+     "grip": true
     },
     {
      "do": "prop_release",
@@ -5321,6 +5446,19 @@
      "time": 0
     },
     {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      236.5,
+      239.45
+     ],
+     "time": 0.18,
+     "wait": true,
+     "angle": 1.63,
+     "grip": true
+    },
+    {
      "do": "prop_move",
      "id": "blank_tag",
      "to": [
@@ -5335,21 +5473,33 @@
      "volume": -18
     },
     {
-     "do": "reach",
-     "id": "rin",
-     "hand": "back",
-     "release": true,
-     "time": 0.3,
-     "wait": true
-    },
-    {
      "do": "pose",
      "id": "rin",
      "pose": "idle"
     },
     {
      "do": "wait",
-     "time": 0.6
+     "time": 0.25
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "release": true,
+     "time": 0.4,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.35,
+     "wait": false
+    },
+    {
+     "do": "wait",
+     "time": 0.7
     },
     {
      "do": "say",
@@ -5452,6 +5602,19 @@
      "time": 2.4
     },
     {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      234,
+      231
+     ],
+     "time": 0.55,
+     "wait": false,
+     "angle": 1.63,
+     "grip": true
+    },
+    {
      "do": "pose",
      "id": "rin",
      "pose": "stoop",
@@ -5460,30 +5623,42 @@
     },
     {
      "do": "wait",
-     "time": 0.45
+     "time": 0.3
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      223.0,
+      243.95
+     ],
+     "time": 0.4,
+     "wait": false,
+     "angle": 0.5,
+     "contact": [
+      60,
+      62
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.25
     },
     {
      "do": "reach",
      "id": "rin",
      "hand": "back",
      "to": [
-      44,
-      14
+      27,
+      66
      ],
-     "time": 0.4,
+     "time": 0.3,
      "wait": true,
      "angle": 1.63,
-     "contact": [
-      73,
-      40
-     ],
      "space": "prop",
-     "prop": "copied_ledger"
-    },
-    {
-     "do": "prop",
-     "id": "copied_ledger",
-     "state": "default"
+     "prop": "copied_ledger",
+     "grip": true
     },
     {
      "do": "prop_hold",
@@ -5491,8 +5666,8 @@
      "actor": "rin",
      "hand": "back",
      "point": [
-      44,
-      14
+      27,
+      66
      ],
      "follow_rotation": false
     },
@@ -5515,16 +5690,63 @@
      "id": "rin",
      "hand": "back",
      "to": [
+      239.34,
+      231.89999999999998
+     ],
+     "time": 0.25,
+     "wait": true,
+     "angle": 1.63,
+     "grip": true
+    },
+    {
+     "do": "prop_release",
+     "id": "copied_ledger"
+    },
+    {
+     "do": "prop",
+     "id": "copied_ledger",
+     "state": "default"
+    },
+    {
+     "do": "prop_move",
+     "id": "copied_ledger",
+     "to": [
+      240,
+      243.45
+     ],
+     "time": 0
+    },
+    {
+     "do": "prop_hold",
+     "id": "copied_ledger",
+     "actor": "rin",
+     "hand": "back",
+     "point": [
+      44,
+      14
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
       240,
       226
      ],
-     "time": 0.3,
+     "time": 0.2,
      "wait": true,
      "angle": 1.63,
-     "contact": [
-      73,
-      40
-     ]
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.35,
+     "wait": false
     },
     {
      "do": "pose",
@@ -5536,12 +5758,26 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      12,
-      -76
+      17,
+      -82
      ],
      "time": 0.6,
      "wait": true,
      "angle": 1.63,
+     "space": "actor",
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      13,
+      -69.5
+     ],
+     "time": 0.5,
+     "wait": false,
+     "angle": -0.4,
      "contact": [
       73,
       40

@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from build_ch1_story import actor, cam, face, fade, letterbox, move, pose, sfx, stage, wait
 from ch1_closure import say
-from shop_level import COUNTER_TOP, FEET, FLOOR, SCALE, shop_layers, shop_stage
+from shop_level import COUNTER_TOP, FEET, FLOOR, SCALE, lean_on_counter, off_counter, shop_layers, shop_stage
 
 STAGE_ID = "ch4_counter_note"
 NOTE, SLEEVE = "counter_note", "waterproof_sleeve"
@@ -41,12 +41,14 @@ SET, _SHOP = shop_layers("ch4_pawnshop_counter", replace={"ch4_note__counter": {
 NOTE_LAYER = next(layer for layer in _SHOP if layer.get("id") == NOTE)
 NOTE_POS = [round(NOTE_LAYER["pos"][0] + 70.0 * NOTE_LAYER["scale"], 1), round(NOTE_LAYER["pos"][1] + 60.0 * NOTE_LAYER["scale"], 1)]
 NOTE_LAYER["pos"] = NOTE_POS            # 有 pivot 的圖層用中心擺
-RIN_X = NOTE_POS[0] + 16.0              # 站在便條右邊，彎腰正好拿到（tools/s13_contact_probe）
-NOTE_READ = [RIN_X - 10.0, 206.0]       # 拿到胸前看
+RIN_X = NOTE_POS[0] + 17.0              # 站在便條右邊，彎腰正好拿到（tools/s13_contact_probe）
+NOTE_CORNER = [98.0, 100.0]             # 捏著紙的下緣，兩行字都露出來
+NOTE_AT_CHEST = [-18.0, -84.0]          # 拿到胸前看（手相對她腳底）
+NOTE_LOW = [-20.0, -70.0]               # 彎腰前先放低，紙不擋臉
 SLEEVE_POS = [SLEEVE_X, COUNTER_TOP]
-NOTE_INTO_SLEEVE = [SLEEVE_X, COUNTER_TOP - 10.0]
-SLEEVE_RIN_X = SLEEVE_X + 16.0
-EARPIECE = [SLEEVE_RIN_X + 2.0, FLOOR - 107.0]     # 手心貼著耳朵下緣，不蓋住臉
+NOTE_INTO_SLEEVE = [SLEEVE_X + 7.0, COUNTER_TOP - 8.0]
+SLEEVE_RIN_X = SLEEVE_X + 19.0
+EARPIECE = [SLEEVE_RIN_X + 0.0, FLOOR - 107.0]     # 手心貼著耳朵下緣，不蓋住臉
 
 STAGE = shop_stage(STAGE_ID, (
     *_SHOP,
@@ -72,23 +74,25 @@ def _reach(to, time=0.5, prop=None, wait_for=True) -> dict:
     return step
 
 
+def _pinch(to, time, **more) -> dict:
+    """捏著便條的手移過去；紙跟著手走。"""
+    return dict(do="reach", id="rin", hand="front", to=list(to), time=time, wait=True, angle=3.0, grip=True, **more)
+
+
 def _let_go(time=0.3) -> dict:
     return dict(do="reach", id="rin", hand="front", release=True, time=time, wait=True)
-
-
-def _prop_to(prop: str, to, time: float, wait_for=True) -> dict:
-    return dict(do="prop_move", id=prop, to=list(to), time=time, wait=wait_for)
 
 
 RIN_READS = "寫了兩次。"   # 畫面看不出來的只有這件事：是誰寫的。其餘交給特寫
 
 
-def _stoop(reason: str) -> tuple:
-    return pose("rin", "stoop", pose_reason=reason, pose_support="兩腳踩著店裡的地板。"), wait(0.8)
+def _stoop(reason: str, x: float, lean: float = -1.0) -> tuple:
+    return (pose("rin", "stoop", pose_reason=reason, pose_support="兩腳踩著店裡的地板，空著的手撐在櫃面上。"), wait(0.3),
+            lean_on_counter("rin", x + lean), wait(0.5))
 
 
-def _straighten() -> dict:
-    return pose("rin", "idle")
+def _straighten() -> tuple:
+    return off_counter("rin"), pose("rin", "idle")
 
 
 def note_steps():
@@ -106,9 +110,10 @@ def note_steps():
         move("rin", RIN_X, FLOOR, t=3.4),
         wait(0.6),
         # 彎腰拿起便條
-        *_stoop("彎下來拿櫃台上的便條。"),
-        _reach(NOTE_POS, time=0.4), _reach([74.0, 60.0], time=0.2, prop=NOTE),
-        _straighten(), _prop_to(NOTE, NOTE_READ, 0.8), wait(0.5),
+        *_stoop("彎下來拿櫃台上的便條。", RIN_X),
+        _pinch(NOTE_CORNER, 0.45, space="prop", prop=NOTE),
+        dict(do="prop_hold", id=NOTE, actor="rin", hand="front", point=NOTE_CORNER, follow_rotation=False),
+        *_straighten(), _pinch(NOTE_AT_CHEST, 0.8, space="actor"), wait(0.5),
         # 特寫：先讀到第一行，往下又是同一句，字更歪
         _lights("first", 0.6), wait(1.6),
         say("rin", RIN_READS), wait(0.8),
@@ -116,12 +121,13 @@ def note_steps():
         _lights("counter", 0.6), wait(0.4),
         # 摺好，放進櫃面右端的防水袋
         sfx("foley_paper", -12),
-        dict(_prop_to(NOTE, [NOTE_READ[0] + SLEEVE_RIN_X - RIN_X, NOTE_READ[1]], 0.7), wait=False),
-        move("rin", SLEEVE_RIN_X, FLOOR, t=0.7), face("rin", -1),
-        *_stoop("彎下來把便條放進防水袋。"),
-        _prop_to(NOTE, NOTE_INTO_SLEEVE, 0.5), wait(0.2),
-        _prop_to(NOTE, [NOTE_INTO_SLEEVE[0], NOTE_INTO_SLEEVE[1] + 2.0], 0.3), {"do": "prop_visible", "id": NOTE, "visible": False},
-        _let_go(0.3), _straighten(), wait(0.6),
+        move("rin", SLEEVE_RIN_X, FLOOR, t=0.9), face("rin", -1),
+        _pinch(NOTE_LOW, 0.3, space="actor"),
+        dict(_pinch([NOTE_INTO_SLEEVE[0] + 2.0, NOTE_INTO_SLEEVE[1] - 6.0], 0.7), wait=False),  # 手跟著身體一起下去，紙不擋臉
+        *_stoop("彎下來把便條放進防水袋。", SLEEVE_RIN_X, lean=-9.0),
+        _pinch(NOTE_INTO_SLEEVE, 0.5), wait(0.2),
+        _pinch([NOTE_INTO_SLEEVE[0], NOTE_INTO_SLEEVE[1] + 2.0], 0.3), dict(do="prop_release", id=NOTE), {"do": "prop_visible", "id": NOTE, "visible": False},
+        _let_go(0.3), *_straighten(), wait(0.6),
         # 鷺來電
         sfx("phone_ring", -16), wait(0.6),
         _reach(EARPIECE, time=0.5), wait(0.2),   # 按著耳機聽

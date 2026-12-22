@@ -18,7 +18,7 @@ SHOT = (526, 152, 1.8)
 GRIP = [158.5, 180.0]
 HAND = [75.5, 48.5]
 CANOPY_SCALE = 0.095   # 傘面寬約 0.88H（150 公分）；原本 0.14 有 222 公分，比人還寬（NE-503）
-LOCAL_HAND = [0.0, -28.4]   # 握在傘柄下端、舉到下巴高：傘緣（傘骨尖）要在頭頂之上，頭的剪影才看得到；改傘的大小時這兩個數字要一起重量（NE-551）
+LOCAL_HAND = [-6.0, -27.0]   # 握在傘柄下端、舉到下巴高：傘緣（傘骨尖）要在頭頂之上，頭的剪影才看得到；改傘的大小時這兩個數字要一起重量（NE-551）
 CLOSED_HAND = [0.0, -20.0]
 CLOSED_GRIP = [54.5, 125.0]  # 握在傘身上段：手垂直時傘尖才離地
 CLOSED_MASS = [54.5, 230.0]  # 收起的傘從手上垂著走
@@ -37,7 +37,7 @@ def layers() -> tuple[dict, ...]:
              filter="linear", lighting="baked", modulate="#5f7f9e", support="對面屋頂梯間承重於遠景女兒牆後方"),
         dict(kind="sprite", id=UMBRELLA, path="res://art/environment/scene_props/suo_boat/suo_boat__boat_umbrella.png",
              source_width=324, region=[0, 0, 324, 188],
-             pos=[START_X - GRIP[0] * canopy_scale, FLOOR + LOCAL_HAND[1] - GRIP[1] * canopy_scale],
+             pos=[START_X + LOCAL_HAND[0] - GRIP[0] * canopy_scale, FLOOR + LOCAL_HAND[1] - GRIP[1] * canopy_scale],
              scale=canopy_scale, filter="linear", modulate="#6a7387", visible=True, depth="front",
              support="灰衣人扶在真實傘柄上的掌心"),
         dict(kind="sprite", id=CLOSED,

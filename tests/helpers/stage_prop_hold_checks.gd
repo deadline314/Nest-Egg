@@ -72,6 +72,12 @@ static func run(s: TestSuite) -> void:
 					s.check(palm.distance_to(physical_prop) < 0.02, label + " physical grip follows translation turn and camera at frame %d" % frame)
 					s.check(transform.determinant() > 0.0 and absf(wrapf(transform.x.angle() - 0.12, -PI, PI)) < 0.001, label + " actor mirror cannot invert or turn the held prop")
 					s.check(absf(sprite.texture.get_width() * transform.x.length() - original_width) < 0.01, label + " texture resolution change preserves authored prop width")
+				# 在手指間轉（筷子、傘、碗）：角度照指定，握著的點不離開手。
+				var grip_hold := stage.prop_hold("held_fixture")
+				grip_hold.turn = grip_hold.turn_for(0.9)
+				stage._process(1.0 / 60.0)
+				var turned := stage.global_transform.affine_inverse() * sprite.global_transform
+				s.check(absf(angle_difference(turned.x.angle(), 0.9)) < 0.001 and actor.hand_contact_global(hand).distance_to(sprite.to_global(sprite.source_point(source))) < 0.02, label + " a held prop turns between the fingers around the grip")
 				s.check(stage.release_prop("held_fixture") and not stage.prop_held("held_fixture") and not stage.is_processing(), label + " release removes the binding and disables idle hold work")
 				s.check(sprite.z_index == original_z and sprite.z_as_relative == original_relative, label + " release restores its original layer rules")
 				s.check(sprite.material == original_material and sprite.self_modulate == original_tint, label + " release restores the original stage appearance")

@@ -586,11 +586,14 @@ class Stage:
 				return hold._hand
 		return &""
 
-	func prop_held(id: String) -> bool:
+	func prop_hold(id: String) -> StagePropHold:
 		for hold: StagePropHold in _held:
 			if hold.prop_id == id:
-				return true
-		return false
+				return hold
+		return null
+
+	func prop_held(id: String) -> bool:
+		return prop_hold(id) != null
 
 	## 限單階持物 DAG：主手 → 道具 → 空閒第二手。持有手先放下才能改綁持物，
 	## 不接受自持回授、互持循環或需要另行排序的多階持物依賴。

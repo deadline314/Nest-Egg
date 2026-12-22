@@ -1,13 +1,14 @@
 """S11 的三份證據副本，沿用已驗證的紙張貼圖與凜的握點。"""
 from __future__ import annotations
 
-from guest_ticket_staging import PATH, PAPER_POINT, SOURCE_WIDTH, STATES
+from guest_ticket_staging import PATH, SOURCE_WIDTH, STATES
 from market_pass_staging import RIN_HAND
 
 
 DESK_TOP = 215.0
 RIN_X = 210.0
 PAPER_SCALE = 0.20
+PAPER_POINT = [14, 42]  # 紙靠凜這一側的邊緣：拳頭捏著邊，不擋字
 PAPERS = (("s11_contract_copy", 220.0), ("s11_interest_receipt", 234.0), ("s11_collection_copy", 248.0))
 
 

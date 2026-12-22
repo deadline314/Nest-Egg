@@ -27,6 +27,7 @@ import build_ch1_story as legacy  # noqa: E402
 import kitchen_staging  # noqa: E402
 import meal_staging  # noqa: E402
 import shop_staging  # noqa: E402
+import hand_grips  # noqa: E402
 import story_i18n  # noqa: E402
 from ch1_closure import build_source, choice_ui_fields, validate_source  # noqa: E402
 import prologue_source  # noqa: E402
@@ -610,10 +611,12 @@ def _stage_talks(scenes):
                     {"do": "reach", "id": "rin", "hand": "front", "space": "prop", "prop": bowl["id"],
                      "to": grip, "grip": True, "time": 0.30},
                     {"do": "prop_hold", "id": bowl["id"], "actor": "rin", "hand": "front", "point": grip,
-                     "follow_rotation": True},
+                     "follow_rotation": False},
                     {"do": "prop_visible", "id": "ali_lounge_bowl_shadow", "visible": False},
+                    {"do": "prop_move", "id": bowl["id"], "angle": -0.35, "time": 0.36, "wait": False},
                     {"do": "reach", "id": "rin", "hand": "front", "to": [257.0, 166.0], "angle": -0.18, "time": 0.36},  # 坐在吧台凳上把碗端到嘴邊
                     {"do": "wait", "time": 0.28},
+                    {"do": "prop_move", "id": bowl["id"], "angle": 0.0, "time": 0.32, "wait": False},
                     {"do": "reach", "id": "rin", "hand": "front", "to": counter, "time": 0.32},
                     {"do": "prop_visible", "id": "ali_lounge_bowl_shadow", "visible": True},
                     {"do": "prop_release", "id": bowl["id"]},
@@ -778,6 +781,7 @@ def main():
     except CompileError as error:
         print(str(error), file=sys.stderr)
         return 2
+    hand_grips.close_hands(data["scenes"])
     # ST-2：每一句補上日文與英文（對照表在 tools/story/i18n/ch1_kasa.json）；缺譯列出具體位置，遊戲端退回英文再退回中文。
     data["chapter"]["languages"] = ["zh", *story_i18n.LANGUAGES]
     missing = story_i18n.apply(data, story_i18n.load_table(story_i18n.table_path("ch1_kasa")))

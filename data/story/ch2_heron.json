@@ -859,7 +859,27 @@
     },
     {
      "do": "wait",
-     "time": 0.7
+     "time": 0.25
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      96,
+      252.0
+     ],
+     "time": 0.45,
+     "wait": false,
+     "angle": 1.2,
+     "contact": [
+      62,
+      60
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.45
     },
     {
      "do": "reach",
@@ -889,6 +909,14 @@
      "hand": "front",
      "release": true,
      "time": 0.3
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "release": true,
+     "time": 0.35,
+     "wait": false
     },
     {
      "do": "pose",
@@ -927,7 +955,7 @@
      "do": "move",
      "id": "rin",
      "to": [
-      124,
+      125,
       292
      ],
      "time": 0.8,
@@ -944,7 +972,27 @@
     },
     {
      "do": "wait",
-     "time": 0.7
+     "time": 0.25
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      124,
+      252.0
+     ],
+     "time": 0.45,
+     "wait": false,
+     "angle": 1.2,
+     "contact": [
+      62,
+      60
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.45
     },
     {
      "do": "reach",
@@ -976,10 +1024,18 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      108.0,
-      212.0
+      110.0,
+      222.0
      ],
      "time": 0.3
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "release": true,
+     "time": 0.35,
+     "wait": false
     },
     {
      "do": "pose",
@@ -1001,7 +1057,7 @@
      "hand": "front",
      "to": [
       30,
-      150
+      88
      ],
      "time": 0.35,
      "space": "part",
@@ -1013,8 +1069,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      22,
-      190
+      2,
+      122
      ],
      "time": 0.4,
      "space": "part",
@@ -1027,7 +1083,7 @@
      "hand": "front",
      "to": [
       30,
-      150
+      88
      ],
      "time": 0.3,
      "space": "part",
@@ -1039,8 +1095,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      22,
-      190
+      2,
+      122
      ],
      "time": 0.4,
      "space": "part",
@@ -1056,8 +1112,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      108.0,
-      212.0
+      110.0,
+      222.0
      ],
      "time": 0.35
     },
@@ -1070,14 +1126,34 @@
     },
     {
      "do": "wait",
-     "time": 0.7
+     "time": 0.25
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      124,
+      252.0
+     ],
+     "time": 0.45,
+     "wait": false,
+     "angle": 1.2,
+     "contact": [
+      62,
+      60
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.45
     },
     {
      "do": "reach",
      "id": "rin",
      "hand": "front",
      "to": [
-      125.0,
+      121.0,
       248.9
      ],
      "time": 0.25,
@@ -1098,6 +1174,14 @@
      "hand": "front",
      "release": true,
      "time": 0.3
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "release": true,
+     "time": 0.35,
+     "wait": false
     },
     {
      "do": "pose",
@@ -1235,7 +1319,7 @@
      "do": "prop_move",
      "id": "towel",
      "to": [
-      114,
+      110,
       247.5
      ],
      "time": 0,
@@ -1374,7 +1458,7 @@
      "do": "prop_move",
      "id": "towel",
      "to": [
-      114,
+      110,
       247.5
      ],
      "time": 0,
@@ -1453,7 +1537,7 @@
      "do": "prop_move",
      "id": "towel",
      "to": [
-      114,
+      110,
       247.5
      ],
      "time": 0,
@@ -2276,7 +2360,7 @@
      "id": "egret",
      "hand": "front",
      "to": [
-      133.5,
+      138.5,
       242
      ],
      "contact": [
@@ -2295,7 +2379,7 @@
      "actor": "egret",
      "hand": "front",
      "point": [
-      133.5,
+      138.5,
       242
      ],
      "follow_rotation": false
@@ -2305,7 +2389,7 @@
      "id": "egret",
      "hand": "front",
      "to": [
-      304.075,
+      306.525,
       208.1
      ],
      "contact": [
@@ -2568,15 +2652,12 @@
       138.5,
       287.5
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "angle": 0.0,
      "time": 0.42,
      "wait": true,
      "space": "prop",
-     "prop": "public_aisle_pass"
+     "prop": "public_aisle_pass",
+     "grip": true
     },
     {
      "do": "prop_release",
@@ -2609,13 +2690,10 @@
       310.0,
       181.0
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "angle": 0.0,
      "time": 0.42,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop_visible",
@@ -3514,8 +3592,8 @@
      "hand": "front",
      "space": "actor",
      "to": [
-      0.0,
-      -28.4
+      -6.0,
+      -27.0
      ],
      "contact": [
       75.5,
@@ -3742,17 +3820,14 @@
      "hand": "front",
      "time": 0.32,
      "wait": true,
-     "contact": [
-      96.5,
-      37.5
-     ],
      "angle": 0.7853981633974483,
      "to": [
-      133.5,
+      138.5,
       242
      ],
      "space": "prop",
-     "prop": "rin_roof_cup"
+     "prop": "rin_roof_cup",
+     "grip": true
     },
     {
      "do": "prop_hold",
@@ -3760,7 +3835,7 @@
      "actor": "rin",
      "hand": "front",
      "point": [
-      133.5,
+      138.5,
       242
      ],
      "follow_rotation": false
@@ -3771,15 +3846,12 @@
      "hand": "front",
      "time": 0.32,
      "wait": true,
-     "contact": [
-      96.5,
-      37.5
-     ],
      "angle": 0.7853981633974483,
      "to": [
-      284.0,
-      194.0
-     ]
+      288.0,
+      191.0
+     ],
+     "grip": true
     },
     {
      "do": "pose",
@@ -3796,15 +3868,12 @@
      "hand": "front",
      "time": 0.42,
      "wait": true,
-     "contact": [
-      96.5,
-      37.5
-     ],
      "angle": 0.7853981633974483,
      "to": [
-      273.0,
-      154.0
-     ]
+      280.0,
+      152.0
+     ],
+     "grip": true
     },
     {
      "do": "wait",
@@ -3816,15 +3885,12 @@
      "hand": "front",
      "time": 0.32,
      "wait": true,
-     "contact": [
-      96.5,
-      37.5
-     ],
      "angle": 0.7853981633974483,
      "to": [
-      284.0,
-      194.0
-     ]
+      288.0,
+      191.0
+     ],
+     "grip": true
     },
     {
      "do": "pose",
@@ -3843,15 +3909,12 @@
      "hand": "front",
      "time": 0.38,
      "wait": true,
-     "contact": [
-      96.5,
-      37.5
-     ],
      "angle": 0.7853981633974483,
      "to": [
-      296.235,
+      298.685,
       208.1
-     ]
+     ],
+     "grip": true
     },
     {
      "do": "prop_release",
@@ -3958,15 +4021,12 @@
       138.5,
       287.5
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "angle": 0.0,
      "time": 0.38,
      "wait": true,
      "space": "prop",
-     "prop": "public_aisle_pass"
+     "prop": "public_aisle_pass",
+     "grip": true
     },
     {
      "do": "prop_visible",
@@ -3992,13 +4052,10 @@
       322,
       253
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "angle": 0.0,
      "time": 0.38,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "reach",
@@ -4052,13 +4109,10 @@
       315,
       253
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "angle": 0.0,
      "time": 0.38,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop_visible",
@@ -7616,15 +7670,12 @@
      "space": "prop",
      "prop": "s11_contract_copy",
      "to": [
-      72,
+      14,
       42
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.21,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop_visible",
@@ -7637,7 +7688,7 @@
      "actor": "rin",
      "hand": "front",
      "point": [
-      72,
+      14,
       42
      ],
      "follow_rotation": false
@@ -7647,15 +7698,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      234.4,
+      222.8,
       197.0
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.29,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -7667,15 +7715,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      234.4,
+      222.8,
       206.9
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -7687,15 +7732,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      234.4,
+      222.8,
       207.7
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -7707,15 +7749,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      234.4,
+      222.8,
       208.7
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -7727,15 +7766,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      234.4,
+      222.8,
       209.5
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -7747,15 +7783,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      234.4,
+      222.8,
       210.3
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -7767,15 +7800,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      234.4,
+      222.8,
       211.3
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -7787,15 +7817,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      234.4,
+      222.8,
       212.1
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -7807,15 +7834,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      234.4,
+      222.8,
       213.1
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop_release",
@@ -7848,15 +7872,12 @@
      "space": "prop",
      "prop": "s11_interest_receipt",
      "to": [
-      72,
+      14,
       42
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.21,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop_visible",
@@ -7869,7 +7890,7 @@
      "actor": "rin",
      "hand": "front",
      "point": [
-      72,
+      14,
       42
      ],
      "follow_rotation": false
@@ -7879,15 +7900,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      248.4,
+      236.8,
       197.0
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.29,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -7899,15 +7917,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      248.4,
+      236.8,
       206.9
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -7919,15 +7934,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      248.4,
+      236.8,
       207.7
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -7939,15 +7951,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      248.4,
+      236.8,
       208.7
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -7959,15 +7968,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      248.4,
+      236.8,
       209.5
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -7979,15 +7985,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      248.4,
+      236.8,
       210.3
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -7999,15 +8002,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      248.4,
+      236.8,
       211.3
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -8019,15 +8019,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      248.4,
+      236.8,
       212.1
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -8039,15 +8036,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      248.4,
+      236.8,
       213.1
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop_release",
@@ -8080,15 +8074,12 @@
      "space": "prop",
      "prop": "s11_collection_copy",
      "to": [
-      72,
+      14,
       42
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.21,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop_visible",
@@ -8101,7 +8092,7 @@
      "actor": "rin",
      "hand": "front",
      "point": [
-      72,
+      14,
       42
      ],
      "follow_rotation": false
@@ -8111,15 +8102,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      262.4,
+      250.8,
       197.0
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.29,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -8131,15 +8119,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      262.4,
+      250.8,
       206.9
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -8151,15 +8136,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      262.4,
+      250.8,
       207.7
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -8171,15 +8153,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      262.4,
+      250.8,
       208.7
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -8191,15 +8170,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      262.4,
+      250.8,
       209.5
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -8211,15 +8187,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      262.4,
+      250.8,
       210.3
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -8231,15 +8204,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      262.4,
+      250.8,
       211.3
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -8251,15 +8221,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      262.4,
+      250.8,
       212.1
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop",
@@ -8271,15 +8238,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      262.4,
+      250.8,
       213.1
      ],
-     "contact": [
-      96.5,
-      37.5
-     ],
      "time": 0.06,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop_release",
@@ -10729,7 +10693,7 @@
      "do": "move",
      "id": "rin",
      "to": [
-      286.0,
+      280.0,
       296.0
      ],
      "time": 2.1,
@@ -10743,15 +10707,8 @@
      "dir": -1
     },
     {
-     "do": "pose",
-     "id": "rin",
-     "pose": "stoop",
-     "pose_reason": "彎腰拿低處的東西或蓋布。",
-     "pose_support": "兩腳踩實地板 y296。"
-    },
-    {
      "do": "wait",
-     "time": 0.45
+     "time": 0.3
     },
     {
      "do": "reach",
@@ -10759,17 +10716,14 @@
      "hand": "front",
      "time": 0.4,
      "wait": true,
-     "contact": [
-      96.5,
-      37.5
-     ],
      "angle": 3.14,
      "to": [
       62.51162790697674,
       5.846153846153846
      ],
      "space": "prop",
-     "prop": "tarp_folded"
+     "prop": "tarp_folded",
+     "grip": true
     },
     {
      "do": "prop_hold",
@@ -10793,15 +10747,7 @@
      "load": 0.3,
      "time": 0.6,
      "wait": false,
-     "contact": [
-      96.5,
-      37.5
-     ]
-    },
-    {
-     "do": "pose",
-     "id": "rin",
-     "pose": "idle"
+     "grip": true
     },
     {
      "do": "wait",
@@ -11905,17 +11851,14 @@
      "hand": "front",
      "time": 0.45,
      "wait": true,
-     "contact": [
-      96.5,
-      37.5
-     ],
      "angle": 1.38,
      "to": [
       54.0,
       50.0
      ],
      "space": "prop",
-     "prop": "egret_umbrella_closed"
+     "prop": "egret_umbrella_closed",
+     "grip": true
     },
     {
      "do": "prop_hold",
@@ -11943,15 +11886,12 @@
      "hand": "front",
      "time": 0.6,
      "wait": true,
-     "contact": [
-      96.5,
-      37.5
-     ],
      "angle": 1.6,
      "to": [
       588.0,
       237.0
-     ]
+     ],
+     "grip": true
     },
     {
      "do": "wait",
@@ -11985,15 +11925,12 @@
      "hand": "front",
      "time": 0.5,
      "wait": true,
-     "contact": [
-      96.5,
-      37.5
-     ],
      "angle": 1.38,
      "to": [
       580.0,
       206.0
-     ]
+     ],
+     "grip": true
     },
     {
      "do": "say",
@@ -12189,7 +12126,7 @@
      "do": "move",
      "id": "rin",
      "to": [
-      449.95588235294116,
+      439.95588235294116,
       296.0
      ],
      "time": 0.6,
@@ -12303,7 +12240,7 @@
      "do": "move",
      "id": "rin",
      "to": [
-      594.2058823529412,
+      584.2058823529412,
       296.0
      ],
      "time": 3.2,
@@ -12861,13 +12798,10 @@
      ],
      "time": 0.45,
      "wait": true,
-     "contact": [
-      96.5,
-      37.5
-     ],
      "angle": 3.14159,
      "space": "prop",
-     "prop": "egret_closed_umbrella"
+     "prop": "egret_closed_umbrella",
+     "grip": true
     },
     {
      "do": "prop_hold",
@@ -12878,7 +12812,7 @@
       54.0,
       178.0
      ],
-     "follow_rotation": true
+     "follow_rotation": false
     },
     {
      "do": "reach",
@@ -12890,11 +12824,15 @@
      ],
      "time": 0.7,
      "wait": false,
-     "contact": [
-      96.5,
-      37.5
-     ],
-     "angle": 2.56159
+     "angle": 3.14159,
+     "grip": true
+    },
+    {
+     "do": "prop_move",
+     "id": "egret_closed_umbrella",
+     "angle": -0.3,
+     "time": 0.7,
+     "wait": false
     },
     {
      "do": "pose",
@@ -12940,7 +12878,7 @@
       54.0,
       50.0
      ],
-     "follow_rotation": true
+     "follow_rotation": false
     },
     {
      "do": "reach",
@@ -12949,6 +12887,13 @@
      "release": true,
      "time": 0.35,
      "wait": true
+    },
+    {
+     "do": "prop_move",
+     "id": "egret_closed_umbrella",
+     "angle": 0.0,
+     "time": 0.5,
+     "wait": false
     },
     {
      "do": "reach",
@@ -12964,22 +12909,7 @@
       75.5,
       36.5
      ],
-     "angle": 0.29999999999999993
-    },
-    {
-     "do": "prop_release",
-     "id": "egret_closed_umbrella"
-    },
-    {
-     "do": "prop_hold",
-     "id": "egret_closed_umbrella",
-     "actor": "egret",
-     "hand": "back",
-     "point": [
-      54.0,
-      50.0
-     ],
-     "follow_rotation": false
+     "angle": 0.0
     },
     {
      "do": "wait",
@@ -13135,7 +13065,7 @@
       75.5,
       36.5
      ],
-     "angle": 0.29999999999999993,
+     "angle": 0.0,
      "space": "prop",
      "prop": "egret_closed_umbrella"
     },

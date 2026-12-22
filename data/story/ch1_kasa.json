@@ -3575,12 +3575,19 @@
       14,
       73
      ],
-     "follow_rotation": true
+     "follow_rotation": false
     },
     {
      "do": "prop_visible",
      "id": "ali_lounge_bowl_shadow",
      "visible": false
+    },
+    {
+     "do": "prop_move",
+     "id": "ali_lounge_soup_bowl",
+     "angle": -0.35,
+     "time": 0.36,
+     "wait": false
     },
     {
      "do": "reach",
@@ -3596,6 +3603,13 @@
     {
      "do": "wait",
      "time": 0.28
+    },
+    {
+     "do": "prop_move",
+     "id": "ali_lounge_soup_bowl",
+     "angle": 0.0,
+     "time": 0.32,
+     "wait": false
     },
     {
      "do": "reach",
@@ -6135,7 +6149,7 @@
       310,
       481
      ],
-     "follow_rotation": true
+     "follow_rotation": false
     },
     {
      "do": "prop_visible",
@@ -6154,8 +6168,15 @@
     },
     {
      "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 3.45,
+     "time": 0.45,
+     "wait": false
+    },
+    {
+     "do": "prop_move",
      "id": "meal_noodles",
-     "angle": 2.8,
+     "angle": -3.45,
      "time": 0.45,
      "wait": false
     },
@@ -6171,10 +6192,10 @@
       145
      ],
      "offset": [
-      9.330101665393705,
-      3.608992645242932
+      9.44470822994823,
+      3.2974401360977272
      ],
-     "angle": -2.8,
+     "angle": -1.0,
      "time": 0.45
     },
     {
@@ -6185,6 +6206,13 @@
      "do": "prop_visible",
      "id": "meal_noodles",
      "visible": false
+    },
+    {
+     "do": "prop_move",
+     "id": "meal_chopsticks",
+     "angle": 0,
+     "time": 0.4,
+     "wait": false
     },
     {
      "do": "prop_move",
@@ -7507,8 +7535,8 @@
      "do": "prop_move",
      "id": "rin_notebook",
      "to": [
-      -106.6,
-      207.8
+      -114.0,
+      209.8
      ],
      "time": 0
     },
@@ -7517,8 +7545,8 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      -97.1,
-      206.1
+      -99.0,
+      220.0
      ],
      "time": 0.35,
      "wait": true,
@@ -7541,7 +7569,8 @@
      "wait": true,
      "angle": 0.0,
      "space": "prop",
-     "prop": "rin_notebook"
+     "prop": "rin_notebook",
+     "grip": true
     },
     {
      "do": "prop_hold",
@@ -7564,8 +7593,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      -102.4,
-      209.6
+      -109.8,
+      211.6
      ],
      "time": 0.24,
      "wait": true,
@@ -7576,8 +7605,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      -104.1,
-      211.1
+      -111.5,
+      213.1
      ],
      "time": 0.24,
      "wait": true,
@@ -9384,8 +9413,8 @@
      "do": "prop_move",
      "id": "rin_notebook",
      "to": [
-      301.4,
-      207.8
+      294.0,
+      209.8
      ],
      "time": 0
     },
@@ -9394,8 +9423,8 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      310.9,
-      206.1
+      309.0,
+      220.0
      ],
      "time": 0.35,
      "wait": true,
@@ -9418,7 +9447,8 @@
      "wait": true,
      "angle": 0.0,
      "space": "prop",
-     "prop": "rin_notebook"
+     "prop": "rin_notebook",
+     "grip": true
     },
     {
      "do": "prop_hold",
@@ -9441,8 +9471,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      305.6,
-      209.6
+      298.2,
+      211.6
      ],
      "time": 0.24,
      "wait": true,
@@ -9453,8 +9483,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      303.9,
-      211.1
+      296.5,
+      213.1
      ],
      "time": 0.24,
      "wait": true,
@@ -9501,8 +9531,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      303.9,
-      211.1
+      296.5,
+      213.1
      ],
      "time": 0.24,
      "wait": true,
@@ -9513,8 +9543,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      305.6,
-      209.6
+      298.2,
+      211.6
      ],
      "time": 0.24,
      "wait": true,
@@ -9539,8 +9569,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      305.6,
-      209.6
+      298.2,
+      211.6
      ],
      "time": 0.24,
      "wait": true,
@@ -9551,8 +9581,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      303.9,
-      211.1
+      296.5,
+      213.1
      ],
      "time": 0.24,
      "wait": true,
@@ -9634,12 +9664,13 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      310.9,
-      206.1
+      309.0,
+      220.0
      ],
      "time": 0.35,
      "wait": true,
-     "angle": 0.0
+     "angle": 0.0,
+     "grip": true
     },
     {
      "do": "prop_release",

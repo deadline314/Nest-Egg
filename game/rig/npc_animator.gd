@@ -149,6 +149,10 @@ var _chain_angles := PackedFloat32Array()
 var _chain_points := PackedVector2Array()
 var _balance_x := 0.0
 var _hands: Dictionary = {}
+var _wrist_limit := PI  ## 手腕最多彎多少（弧度）
+var _fist_limit := PI  ## 握著東西時手腕最多彎多少：握拳時手腕是直的
+var _fist := [0.0, 0.0]  ## 兩隻手握起來了多少（0～1）
+var _elbow_limit := 0.0  ## 上臂和前臂最小的夾角（弧度）
 var _rest_arm: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]  ## 手放在腿上時，三段手臂比姿勢資料多轉了多少
 var _arm_busy := PackedFloat32Array([0.0, 0.0])
 var _leg_feet: Dictionary = {}  ## 沒寫 feet 的姿勢，由腿的角度換算出來的落腳點
@@ -162,6 +166,8 @@ const STAND_SAG_BLEND := 0.045
 const STEP_SAG_BLEND := 0.09  ## 換姿勢的途中腳踏遠時，骨盆提早一點、圓滑地下降，膝蓋不會打直後猛然彎下
 const REST_HAND_SPEED := 5.5
 const LEAN_AWAY := 0.2  ## 最多讓這麼多，再多就成了挺胸
+const PALM_CLOSE := 0.004
+const PALM_STEPS := 16  ## 手掌轉了手腕就跟著移，來回算幾次才對得起來
 const SHOULDER_BACK := 1.0  ## 上臂往後伸的極限（弧度，約 57°）；手要放的地方會讓它超過時，上身往後讓到剛好不超過
 const SHOULDER_OVER := 2.3  ## 從這個角度起算手臂是舉過頭繞下來，不是往後折
 const KNEE_RADIUS := 0.13  ## 膝蓋中心離地多高（大腿長的比例）；褲子厚、膝蓋細的角色在 npc.body.kneel.knee_radius 蓋過
@@ -183,10 +189,15 @@ const STAND_MIDDLE := -0.03  ## 站著時兩腳中點在骨盆前後的位置（
 ## 換姿勢時腳要挪超過這個距離（大腿長的比例）就抬起來踏過去，不在地上滑。
 const STEP_FROM := 0.12
 const STEP_LIFT := 0.1
+const FIST_TIME := 0.12  ## 握起來時手腕轉直要多久
 
 
 func _init(rig: CharacterRig) -> void:
 	super(rig)
+	var arms := SoftBody.tuning("arms", rig.skin_id)
+	_wrist_limit = deg_to_rad(clampf(SoftBody.number(arms, "wrist", 50.0, "arms", rig.skin_id), 0.0, 180.0))
+	_fist_limit = minf(_wrist_limit, deg_to_rad(clampf(SoftBody.number(arms, "fist", 50.0, "arms", rig.skin_id), 0.0, 180.0)))
+	_elbow_limit = deg_to_rad(clampf(SoftBody.number(arms, "elbow", 40.0, "arms", rig.skin_id), 0.0, 90.0))
 	if rig.has_soft_body():
 		_body = BodyMotion.new()
 		_body.setup(rig)
@@ -230,6 +241,10 @@ func _init(rig: CharacterRig) -> void:
 func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> Dictionary:
 	_head_cover = 0.0
 	_delta = delta
+	for side in 2:
+		var gripping := input.hand_grip_front if side == 0 else input.hand_grip_back
+		# 開場就拿著東西（伸手時間 0）：直接握好，不在鏡頭裡轉過去。
+		_fist[side] = 1.0 if gripping and _fist[side] == 0.0 else move_toward(_fist[side], input.closing[side], delta / FIST_TIME)
 	_speed = v.x
 	_use_npc = _is_npc_state(input)
 	if _body != null:
@@ -461,7 +476,8 @@ func _post_pose(delta: float, _input: RigInput) -> void:
 			var ratio := float((floor_x as Array)[i]) if typeof(floor_x) == TYPE_ARRAY and (floor_x as Array).size() > i else 0.0
 			floor_need = maxf(floor_need, _leg_length - sqrt(maxf(0.0, floor_reach * floor_reach - pow(ratio * thigh, 2.0))))
 		sag += floor_need * _feet_floor
-	var moving := 4.0 * posture_progress() * (1.0 - posture_progress()) if _body != null else 0.0
+	var soften := _num(_trans_def, "soften", 1.0) if _trans_t >= 0.0 else 1.0
+	var moving := 4.0 * posture_progress() * (1.0 - posture_progress()) * soften if _body != null else 0.0
 	var sag_blend := SAG_BLEND
 	if _body != null:
 		# 站著時留一點圓滑，起身的最後膝蓋才不會猛然打直；坐、蹲的骨盆高度由姿勢資料決定，不加
@@ -469,7 +485,7 @@ func _post_pose(delta: float, _input: RigInput) -> void:
 		# 站定以後慢慢把腿站直，要動之前先鬆開膝蓋
 		var settled := _pose_now == &"stand" and posture_progress() >= 1.0 and not _gait_on and _turn_t >= 1.0
 		_leg_lock = move_toward(_leg_lock, 1.0 if settled else 0.0, delta / (LEG_LOCK_TIME if settled else LEG_UNLOCK_TIME))
-		sag_blend = lerpf(lerpf(SAG_BLEND, STAND_SAG_BLEND, standing), STEP_SAG_BLEND, moving)
+		sag_blend = lerpf(lerpf(SAG_BLEND, STAND_SAG_BLEND, standing * soften), STEP_SAG_BLEND, moving)
 		sag_blend = lerpf(sag_blend, SETTLED_SAG_BLEND, _smoother(_leg_lock))
 	for offset in offsets:
 		var need := _leg_length - offset.y - sqrt(maxf(0.0, reach * reach - offset.x * offset.x))
@@ -713,6 +729,7 @@ static func _smooth_max(a: float, b: float, width: float) -> float:
 ## 推進姿勢切換一格，結果放在 _base_now（骨頭角度與 _hip_x／_hip_y）、_feet_to／_feet_weight（腳踩實地的參數與權重）。
 ## 切換資料（npc_animations.json 的 transitions，鍵是「舊>新」，找不到用 default）：time 秒數、delay 主要動作延後開始的比例
 ## （先做預備再動）、peak 預備動作最大的時間點（0~1）、lead 預備動作的骨頭增量（例如起身前上身前傾）。
+## soften：途中骨盆多降一點讓膝蓋圓滑（預設 1）；腳幾乎不移動的姿勢（彎腰）調小，不然像先半蹲一下。
 ## 角色自己的 npc.life.posture：speed（>1 換得快）、lead（預備動作的幅度倍率）。中途再換姿勢時從目前混合的樣子接著換，不跳格。
 ## 有專屬零件的姿勢（坐下時的臀與大腿是另外畫的一塊）預設在過渡過半時換上；這個外觀沒有那一組就用平常的零件。
 ## 換的時間點由那一組的 switch 決定（_pose_parts_switch_point）。
@@ -1152,12 +1169,59 @@ func _swing_arms(input: RigInput) -> void:
 		_forward_chain(chain)
 
 
+## 手掌順著前臂的方向，指定的角度只是偏好：手腕最多彎 body_model.json 的 arms.wrist 度，接觸點不動。
+## 偏好和前臂差得越遠越不採用，差到反方向時手腕就打直，兩邊接得起來，前臂轉動時手不會忽然翻過去。
+func _palm_angle(chain: Array, target: Vector2, offset: Vector2, hand_angle: float) -> float:
+	if _wrist_limit >= PI:
+		return hand_angle
+	var limit := lerpf(_wrist_limit, _fist_limit, _fist[ARM_CHAINS.find(chain)])
+	var shoulder: Vector2 = _global_pos[chain[0]]
+	var upper := _rig.rest(chain[1]).length()
+	var lower := _rig.rest(chain[2]).length()
+	var palm := (target - shoulder).angle()
+	for i in PALM_STEPS:
+		var span := target - offset.rotated(palm) - shoulder
+		var distance := clampf(span.length(), absf(upper - lower) + 0.01, upper + lower - 0.01)
+		var elbow := Vector2.from_angle(span.angle() + acos(clampf((upper * upper + distance * distance - lower * lower) / (2.0 * upper * distance), -1.0, 1.0))) * upper
+		var forearm := (span.normalized() * distance - elbow).angle()
+		var wanted := forearm + _wrist_bend(wrapf(hand_angle - forearm, -PI, PI), limit)
+		if absf(angle_difference(palm, wanted)) < PALM_CLOSE:
+			break
+		palm = lerp_angle(palm, wanted, 0.5)
+	return palm
+
+
+func _wrist_bend(asked: float, limit: float) -> float:
+	return asked if absf(asked) <= limit else signf(asked) * limit * (PI - absf(asked)) / (PI - limit)
+
+
 ## 手要放的地方讓上臂往後伸過頭時，上身往後讓到剛好不超過；手肘能從上方繞過去的（摸後頸、披毛巾）不讓。
 func _lean_for_elbow(shoulder_bone: StringName, wrist: Vector2, limit: float) -> float:
 	if _body == null or not _hangs_from(shoulder_bone, &"chest"):
 		return 0.0
 	var pivot: Vector2 = _global_pos[&"chest"]
-	return _lean_for_shoulder(shoulder_bone, (_global_pos[shoulder_bone] as Vector2) - pivot, wrist - pivot, minf(limit, LEAN_AWAY))
+	var to_shoulder := (_global_pos[shoulder_bone] as Vector2) - pivot
+	var away := _lean_for_shoulder(shoulder_bone, to_shoulder, wrist - pivot, minf(limit, LEAN_AWAY))
+	return away if away != 0.0 else _lean_for_room(shoulder_bone, to_shoulder, wrist - pivot, minf(limit, LEAN_AWAY))
+
+
+## 東西離肩膀太近、手肘會折到比 arms.elbow 還小時，上身讓開多少才剛好夠；讓到底還不夠就讓到底。
+func _lean_for_room(shoulder_bone: StringName, to_shoulder: Vector2, to_wrist: Vector2, limit: float) -> float:
+	var chain: Array = ARM_CHAINS[0] if shoulder_bone == ARM_CHAINS[0][0] else ARM_CHAINS[1]
+	var upper := _rig.rest(chain[1]).length()
+	var lower := _rig.rest(chain[2]).length()
+	var room := sqrt(upper * upper + lower * lower - 2.0 * upper * lower * cos(_elbow_limit))
+	if to_shoulder.distance_to(to_wrist) >= room:
+		return 0.0
+	var enough := limit if to_shoulder.rotated(limit).distance_to(to_wrist) > to_shoulder.rotated(-limit).distance_to(to_wrist) else -limit
+	var short := 0.0
+	for i in 6:
+		var lean := (enough + short) * 0.5
+		if to_shoulder.rotated(lean).distance_to(to_wrist) >= room:
+			enough = lean
+		else:
+			short = lean
+	return enough
 
 
 ## 上身傾多少，上臂後伸才不超過 SHOULDER_BACK；傾到底還不夠就傾到底。
@@ -1236,7 +1300,7 @@ func _ease_hand(side: int, at: Vector2, angle: float, weight: float) -> void:
 	var before := Vector3(_rig.bone(chain[0]).rotation, _rig.bone(chain[1]).rotation, _rig.bone(chain[2]).rotation)
 	var want := Vector3.ZERO
 	if weight > 0.001:
-		_reach_arm(chain[0], chain[1], chain[2], at, angle)
+		_reach_arm(chain[0], chain[1], chain[2], at, _palm_angle(chain, at, Vector2.ZERO, angle))
 		for i in 3:
 			want[i] = wrapf(_rig.bone(chain[i]).rotation - before[i], -PI, PI) * weight
 	elif _rest_arm[side].length_squared() < 0.000001:

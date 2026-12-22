@@ -524,6 +524,19 @@ func hand_draw_z(which: StringName) -> int:
 	return selected.z_index if selected != null else 0
 
 
+## 這隻手拿的東西畫在哪一層：近側的手連同前臂都在東西前面（只壓住手的話，手會像被切下來）；遠側的手只有手在前面。
+func held_draw_z(which: StringName) -> int:
+	var lowest := hand_draw_z(which)
+	if which == &"front":
+		for arm: StringName in [&"arm_front_upper", &"arm_front_lower"]:
+			var owner_bone := bone(arm)
+			if owner_bone != null:
+				for child in owner_bone.get_children():
+					if child is CanvasItem and _parts.has(child):
+						lowest = mini(lowest, child.z_index)
+	return lowest - 1
+
+
 func _visible_hand_sprite(which: StringName) -> Sprite2D:
 	if which != &"front" and which != &"back":
 		return null

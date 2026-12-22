@@ -16,10 +16,10 @@ CUP = "rin_roof_cup"
 # 鷺坐右邊的凳子（座面 x 353～389）：坐著時骨盆就在原點上方，原點要在座面中間偏前。
 EGRET_SEAT_X = 368
 CUP_REGION = (131, 233, 22, 15)  # 只框杯子；框進桌緣的話，拿起杯子會連桌緣一起拿走
-CUP_GRIP = [133.5, 242]
+CUP_GRIP = [138.5, 242]
 CUP_SLIDE = 16
-SIP = [273.0, 154.0]
-CARRY = [284.0, 194.0]  # 彎腰、站直和兩者之間都搆得到；再高會擋住彎腰時的臉
+SIP = [280.0, 152.0]
+CARRY = [288.0, 191.0]  # 彎腰、站直和兩者之間都搆得到；再高會擋住彎腰時的臉
 UMBRELLA_SHELTER = {"x": [234, 405], "top": 112, "drip": "rim"}
 CARD = market_pass_staging.PASS
 EGRET_EDGE = market_pass_staging.PATROLLER_EDGE

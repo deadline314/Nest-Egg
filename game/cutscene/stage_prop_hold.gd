@@ -14,6 +14,7 @@ var _texture_width := 1.0
 var _original_z := 0
 var _original_relative := true
 var _follow_rotation := false
+var turn := 0.0  ## 在手指間轉了多少（弧度，舞台方向）；只給不跟手腕轉的握法
 var _hand_bone: WeakRef
 var _hand_start_angle := 0.0
 var _bound_rig: WeakRef
@@ -74,7 +75,7 @@ func setup(id: String, sprite: StageLayers._Sprite, actor: CutsceneActor, hand: 
 		_bound_rig = weakref(actor.rig)
 		_bound_material = sprite.material
 	sprite.z_as_relative = false
-	sprite.z_index = WorldLayers.stage_actor_z(actor.layer_slot) + actor.rig.hand_draw_z(hand) - 1
+	sprite.z_index = WorldLayers.stage_actor_z(actor.layer_slot) + actor.rig.held_draw_z(hand)
 	actor.keep_hand_with_body(hand)
 	return ""
 
@@ -142,6 +143,9 @@ func update(stage: Node2D, delta := 0.0) -> bool:
 		var delta_angle := wrapf(direction.angle() - _hand_start_angle, -PI, PI)
 		basis_x = basis_x.rotated(delta_angle)
 		basis_y = basis_y.rotated(delta_angle)
+	elif turn != 0.0:
+		basis_x = basis_x.rotated(turn)
+		basis_y = basis_y.rotated(turn)
 	if _sway_length > 0.0:
 		var swing := _sway((stage_inverse * palm).x, delta) * actor.carrying(_hand)
 		basis_x = basis_x.rotated(swing)
@@ -150,6 +154,15 @@ func update(stage: Node2D, delta := 0.0) -> bool:
 	transform.origin = stage_inverse * palm - transform.basis_xform(local)
 	sprite.global_transform = stage.global_transform * transform
 	return true
+
+
+## 要在舞台上轉到 angle，turn 該是多少（從拿起來那一刻的角度算，可以超過半圈）。
+func turn_for(angle: float) -> float:
+	return angle - _basis.get_rotation()
+
+
+func follows_hand() -> bool:
+	return _follow_rotation
 
 
 func holder() -> CutsceneActor:

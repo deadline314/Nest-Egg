@@ -1,5 +1,15 @@
 extends RefCounted
 
+## 手掌照劇本的角度；劇本的角度會讓手腕彎過頭時，停在手腕的上限（NE-585，body_model.json 的 arms）。
+static func palm_is_natural(rig: CharacterRig, chain: Array, asked: float) -> bool:
+	var elbow := rig.bone(chain[1])
+	var wrist := rig.bone(chain[2])
+	var forearm := (wrist.global_position - elbow.global_position).angle()
+	var limit := deg_to_rad(float(SoftBody.tuning("arms", rig.skin_id)["wrist"]))
+	var bend := absf(angle_difference(forearm, wrist.global_transform.x.angle()))
+	return bend <= limit + 0.02 and (absf(angle_difference(forearm, asked)) > limit or absf(angle_difference(wrist.global_transform.x.angle(), asked)) < 0.02)
+
+
 static func run(s: TestSuite) -> void:
 	var good := {"do": "reach", "id": "rin", "hand": "front", "to": [100, 120], "time": 0.35}
 	s.check(CutsceneReach.problem(good).is_empty(), "reach accepts a finite stage point")
@@ -44,7 +54,7 @@ static func run(s: TestSuite) -> void:
 					var label := "%s facing %d %s %s" % [kind, facing, pose, hand]
 					s.check(rig.place_hand(hand, target, 0.6), label + " reachable hand is accepted")
 					s.check(wrist.global_position.distance_to(target) < 0.01, label + " actual rendered wrist reaches the world target after actor scale mirror and stage rotation")
-					s.check(absf(wrapf(wrist.global_transform.x.angle() - 0.6, -PI, PI)) < 0.001, label + " hand direction is a world angle even when the actor is mirrored")
+					s.check(palm_is_natural(rig, chain, 0.6), label + " hand direction is a world angle even when the actor is mirrored, within what the wrist can bend")
 					s.check(absf(shoulder.global_position.distance_to(elbow.global_position) - upper_length) < 0.01 and absf(elbow.global_position.distance_to(wrist.global_position) - lower_length) < 0.01, label + " keeps both bone lengths")
 					var before := Vector3(shoulder.rotation, elbow.rotation, wrist.rotation)
 					s.check(not rig.place_hand(hand, target + Vector2(5000, 0), 0.0) and before == Vector3(shoulder.rotation, elbow.rotation, wrist.rotation), label + " unreachable target preserves the whole original chain")

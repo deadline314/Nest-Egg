@@ -127,6 +127,7 @@ STRAP_BOTTOM = 41.0
 STRAPS = ((STRAP_CHEST, 258.0, [0, 0, 72, 356]), (STRAP_HIPS, 404.0, [72, 0, 72, 296]))
 DECK_RIGHT_GRIP = [668.0, 55.0]
 DECK_RAIL = [430.0, 12.0]
+RAIL_BEHIND = -10.0        # 凜站在扶手點後面一點，手才在身前；站在正旁邊會往後仰
 DECK_W = 680.0 * DECK_SCALE
 LEGS_SCALE = 1.85 * M / png_size('cot_legs')[0]
 LEGS_HEIGHT = png_size('cot_legs')[1] * LEGS_SCALE
@@ -175,7 +176,7 @@ TORSO_BELLY = [214.0, 275.0]   # 軀幹貼圖上大衣正面的肚子：倒地�
 KNEE_HOLD = [130.0, 300.0]     # 仰躺時托在膝蓋上方的大腿下（舞台約 511, 276）：跪在膝旁的後手可站 509～534
 DECK_UNDER_X = HEAD_X - DECK_PILLOW_X * DECK_SCALE      # 枕墊在頭下
 DECK_SIDE_X = FEET_X + 30.0                                       # 先放在她腳邊（右邊）
-TARP_PICK_X = 286.0            # 拿桌上油布時站的位置（可站 240～293）
+TARP_PICK_X = 280.0            # 拿桌上油布時站的位置（可站 240～293）
 RIN_WATCH_X = 655.0            # 擔架放在腳邊時，凜退到開著的門口（門框兩根柱子 612～623、687～698 之間）看著，不被門框擋住
 RIN_UMBRELLA_X = 594.0         # 在傘右邊彎腰、面向左握傘柄（可站 568～597），也在這裡遞傘（門框柱子在 612 起，馬尾在身後右邊）
 RIN_RISE_HOLD = [588.0, 237.0]  # 握著傘起身時手停在站著搆得到的最低處（y 245 搆不到，手會跳回原本的姿勢）；傘尖約在 280，不碰地板
@@ -617,13 +618,12 @@ def fall_clear():
         reach('rin', 'rin', hand='back', release=True, time=.5), camera(442 + FALL_DX * .5, 262, 1.3, time=1.2), wait(.6),
         pose('rin', 'idle'), wait(.6),
         # 拍 8：到帳桌拿防水油布，回來從肩蓋到膝（臉露在外）
-        # 站在油布右邊（油布在桌上 x 236～276）彎腰拿：站在它前面時，桌上的油布會疊在她的肩上（NE-551）
+        # 站在油布右邊（油布在桌上 x 236～276）拿：站在它前面時，桌上的油布會疊在她的肩上（NE-551）；帳桌和她胸口一樣高，不用彎腰
         move('rin', [TARP_PICK_X, FLOOR], 2.1),
-        dict(do='face', id='rin', dir=-1), pose('rin', 'stoop'), wait(.45),
+        dict(do='face', id='rin', dir=-1), wait(.3),
         reach('rin', 'rin', prop=TARP_FOLDED, to=TARP_F_GRIP, time=.4, angle=3.14),
         dict(do='prop_hold', id=TARP_FOLDED, actor='rin', hand='front', point=TARP_F_GRIP, hang=TARP_F_MASS),
-        carry('rin', 'rin', .3, wait=False),   # 手放下，油布提在身側（不舉在胸前）
-        pose('rin', 'idle'), wait(.45),
+        carry('rin', 'rin', .3, wait=False), wait(.45),   # 手放下，油布提在身側（不舉在胸前）
         # 從她的頭頂外側蓋布（布在 x 450～524、她的頭在 432～455）：站在布的範圍裡時鋪在地上的布會蓋掉腳，站在頭旁會踩到她的頭
         move('rin', [HEAD_X - 26.0, FLOOR], 2.0),
         pose('rin', 'stoop'), wait(.5),
@@ -762,7 +762,7 @@ def transport_tail():
         # 拍 15：兩人握住頭尾的把手；後面那人轉身在前面拉，凜走到擔架另一側
         reach('porter_front', 'ch2_greycoat', prop=DECK, to=DECK_LEFT_GRIP, time=.3, wait=False, angle=0.6),
         move('porter_rear', [DECK_UNDER_X + DECK_RIGHT_GRIP[0] * DECK_SCALE + REAR_PULL, FLOOR], .8), dict(do='face', id='porter_rear', dir=1),
-        move('rin', [DECK_UNDER_X + DECK_RAIL[0] * DECK_SCALE, FLOOR], .6), dict(do='face', id='rin', dir=1),
+        move('rin', [DECK_UNDER_X + DECK_RAIL[0] * DECK_SCALE + RAIL_BEHIND, FLOOR], .6), dict(do='face', id='rin', dir=1),
         # 拍 16：推向門口；凜一手扶著側欄
         reach('porter_rear', 'ch2_medic', hand='back', prop=DECK, to=DECK_RIGHT_GRIP, time=.3, angle=2.6),
         reach('rin', 'rin', prop=DECK, to=DECK_RAIL, time=.4, angle=0.9),
@@ -790,5 +790,5 @@ def _push(from_x, to_x, time, *, rin=True):
              move('porter_front', [to_x + DECK_LEFT_GRIP[0] * DECK_SCALE + FRONT_PUSH, FLOOR], time, wait=False),
              move('porter_rear', [to_x + DECK_RIGHT_GRIP[0] * DECK_SCALE + REAR_PULL, FLOOR], time, wait=not rin)]
     if rin:
-        steps.append(move('rin', [to_x + DECK_RAIL[0] * DECK_SCALE, FLOOR], time))
+        steps.append(move('rin', [to_x + DECK_RAIL[0] * DECK_SCALE + RAIL_BEHIND, FLOOR], time))
     return tuple(steps)

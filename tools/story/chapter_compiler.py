@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT / "tools/story"))
 
 import dataclasses  # noqa: E402
 
+import hand_grips  # noqa: E402
 import story_i18n  # noqa: E402
 from ch1_closure import choice_ui_fields, render_document_resource  # noqa: E402
 from ch1_runtime_backend import CompileError, DURABLE_POLICIES, validate_completion_policies, apply_npc_contracts, _bubble_ok, _results, _say_lines, _walk  # noqa: E402
@@ -311,6 +312,7 @@ def _check_lines(scenes: dict):
 def write_chapter(spec: ChapterSpec, out_path: Path) -> list[str]:
     """轉譯、補上譯文並寫檔；回傳缺譯位置（不擋輸出，遊戲端退回英文再退回中文）。"""
     document = compile_chapter(spec)
+    hand_grips.close_hands(document["scenes"])
     missing = story_i18n.apply(document, story_i18n.chapter_table(spec.chapter["id"]))
     os.makedirs(out_path.parent, exist_ok=True)
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:

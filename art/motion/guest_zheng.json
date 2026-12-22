@@ -126,6 +126,7 @@
     ]
   },
   "npc": {
+    "body": {"arms": {"wrist": 22}},
     "stand": {
       "chest": 0.0,
       "head": 0.0

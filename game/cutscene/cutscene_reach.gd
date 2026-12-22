@@ -24,6 +24,7 @@ var _from_turns := false  ## 轉身了、還沒跟著骨架換邊的起點與終
 var _to_turns := false
 var _binding: StagePropBinding
 var _binding_angle := 0.0
+var _lean_share := 1.0  ## 上身可以讓開多少：摸自己時不讓，頭和脖子會跟著退，永遠讓不夠
 var _contact_offset: Variant = null
 var _follow_rotation := false
 var _grip := false
@@ -33,6 +34,7 @@ var _carry := false
 var _was_carry := false
 var _load := 0.0
 var _slip := 0.0  ## 翻面那一格手還在原來那一側，慢慢盪到新的一側
+const GRIP_AT := 0.75
 const DEFAULT_LOAD := 0.4
 const SLIP_SPEED := 9.0
 
@@ -153,6 +155,8 @@ func apply(actor: CutsceneActor, delta: float) -> void:
 			if not _reported:
 				push_warning("[CutsceneReach] %s/%s lost its prop contact; returning to original animation" % [actor.actor_id, hand])
 				_reported = true
+	var lean_share := 0.0 if _binding != null and _binding.belongs_to(actor) else 1.0
+	_lean_share = lean_share if weight <= 0.0 else move_toward(_lean_share, lean_share if _wanted > 0.0 else _lean_share, delta / maxf(_duration, 0.0001))
 	_elapsed = minf(_duration, _elapsed + delta)
 	var progress := smoothstep(0.0, 1.0, _elapsed / maxf(_duration, 0.0001)) if _duration > 0.0 else 1.0
 	if _carry:
@@ -177,7 +181,7 @@ func apply(actor: CutsceneActor, delta: float) -> void:
 		return
 	var direction := parent.global_transform.basis_xform(Vector2.from_angle(angle))
 	var stage_point := actor.position + target if _actor_space else target
-	var placed := actor.rig.place_hand(hand, parent.to_global(stage_point), direction.angle(), smoothstep(0.0, 1.0, weight), _contact_offset, actor.reach_lean_limit())
+	var placed := actor.rig.place_hand(hand, parent.to_global(stage_point), direction.angle(), smoothstep(0.0, 1.0, weight), _contact_offset, actor.reach_lean_limit() * _lean_share)
 	# 手伸出去時身體可能還在彎下去：到位了還搆不到才算擺錯
 	if not placed and settled() and not _reported:
 		push_warning("[CutsceneReach] %s/%s cannot reach stage point %s; keeping original arm pose" % [actor.actor_id, hand, stage_point])
@@ -240,8 +244,19 @@ func bound() -> bool:
 	return _binding != null and active()
 
 
+## 手到位了還搆不到劇本指定的點（擺錯了，畫面上手會停在原本的姿勢）。
+func missed() -> bool:
+	return _reported
+
+
+## 正要去握、或已經握著。
+func closing() -> bool:
+	return _grip and _wanted > 0.0
+
+
+## 手快碰到東西才收指，放開的那一刻就張開；不會握著空拳伸過去、收回來。
 func gripping() -> bool:
-	return _grip and active()
+	return closing() and weight >= GRIP_AT
 
 
 func settled() -> bool:

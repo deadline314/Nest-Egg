@@ -5931,7 +5931,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      182.0,
+      188.0,
       292
      ],
      "facing": -1,
@@ -5958,12 +5958,9 @@
      ],
      "time": 0.5,
      "wait": true,
-     "contact": [
-      73,
-      40
-     ],
      "space": "prop",
-     "prop": "booth_handset"
+     "prop": "booth_handset",
+     "grip": true
     },
     {
      "do": "prop_visible",
@@ -5996,15 +5993,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      185.0,
-      189.0
+      185.5,
+      188.5
      ],
      "time": 0.6,
      "wait": true,
-     "contact": [
-      73,
-      40
-     ]
+     "grip": true
     },
     {
      "do": "wait",
@@ -6087,7 +6081,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      182.0,
+      188.0,
       292
      ],
      "facing": -1,
@@ -6115,12 +6109,9 @@
      ],
      "time": 0.0,
      "wait": true,
-     "contact": [
-      73,
-      40
-     ],
      "space": "prop",
-     "prop": "booth_handset"
+     "prop": "booth_handset",
+     "grip": true
     },
     {
      "do": "prop_visible",
@@ -6143,15 +6134,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      185.0,
-      189.0
+      185.5,
+      188.5
      ],
      "time": 0.0,
      "wait": true,
-     "contact": [
-      73,
-      40
-     ]
+     "grip": true
     },
     {
      "do": "wait",
@@ -6182,15 +6170,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      168.0,
+      174.0,
       212.0
      ],
      "time": 0.7,
      "wait": true,
-     "contact": [
-      73,
-      40
-     ]
+     "grip": true
     },
     {
      "do": "wait",
@@ -6226,10 +6211,7 @@
      ],
      "time": 0.6,
      "wait": true,
-     "contact": [
-      73,
-      40
-     ]
+     "grip": true
     },
     {
      "do": "prop_release",
@@ -7721,12 +7703,9 @@
       8
      ],
      "angle": 1.2,
-     "contact": [
-      73,
-      40
-     ],
      "time": 0.3,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "prop_hold",
@@ -7753,12 +7732,9 @@
      "hand": "front",
      "space": "carry",
      "load": 0.55,
-     "contact": [
-      73,
-      40
-     ],
      "time": 0.6,
-     "wait": true
+     "wait": true,
+     "grip": true
     },
     {
      "do": "move",
@@ -7792,10 +7768,7 @@
      "time": 0.3,
      "wait": true,
      "angle": 1.2,
-     "contact": [
-      73,
-      40
-     ]
+     "grip": true
     },
     {
      "do": "prop_release",
@@ -8673,7 +8646,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      182.0,
+      188.0,
       292
      ],
      "facing": -1,
@@ -8700,12 +8673,9 @@
      ],
      "time": 0.5,
      "wait": true,
-     "contact": [
-      73,
-      40
-     ],
      "space": "prop",
-     "prop": "booth_handset"
+     "prop": "booth_handset",
+     "grip": true
     },
     {
      "do": "prop_visible",
@@ -8738,15 +8708,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      185.0,
-      189.0
+      185.5,
+      188.5
      ],
      "time": 0.6,
      "wait": true,
-     "contact": [
-      73,
-      40
-     ]
+     "grip": true
     },
     {
      "do": "reach",
@@ -8805,10 +8772,7 @@
      ],
      "time": 0.6,
      "wait": true,
-     "contact": [
-      73,
-      40
-     ]
+     "grip": true
     },
     {
      "do": "prop_release",

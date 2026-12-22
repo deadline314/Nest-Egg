@@ -34,6 +34,15 @@ def shop_layers(plate: str, *, replace: dict[str, dict] | None = None, skip: tup
     return level, layers
 
 
+def lean_on_counter(who: str, x: float) -> dict:
+    """彎腰拿檯面上的東西時，空著的遠側手撐在檯面上（x 是手掌的位置，肩膀的正下方附近）。站直前要放開。"""
+    return dict(do="reach", id=who, hand="back", to=[round(x, 1), COUNTER_TOP], time=0.45, wait=False, angle=1.2, contact=[62, 60])
+
+
+def off_counter(who: str) -> dict:
+    return dict(do="reach", id=who, hand="back", release=True, time=0.35, wait=False)
+
+
 def shop_stage(ident: str, layers, shot: dict, *, furniture: tuple = (), light_states: tuple = ()) -> Stage:
     return Stage(ident=ident, floor=FLOOR, scale=SCALE, shot=(shot["x"], shot["y"], shot["zoom"]), layers=tuple(layers),
                  furniture=(dict(id="counter_edge", kind="counter", rect=[COUNTER_X, COUNTER_TOP, COUNTER_RIGHT - COUNTER_X, FLOOR - COUNTER_TOP],

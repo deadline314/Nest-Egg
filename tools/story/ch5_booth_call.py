@@ -33,9 +33,9 @@ WALL_LAMP = (SET.x(29 * 16 + 8), FLOOR - (320 - 257) * SCALE)
 LAMP_OFF, LAMP_ON = "booth_lamp_off", "booth_lamp_on"
 LAMP_LIGHT = ("booth_lamp_glow", "booth_lamp_spill")
 
-RIN_START, RIN_AT = 360.0, 182.0  # 從巷子右邊走過來，停在亭子前、面向話機（話筒在手臂內）
+RIN_START, RIN_AT = 360.0, 188.0  # 從巷子右邊走過來，停在亭子前、面向話機（話筒在手臂內）
 RIN_PALM = [73, 40]
-EAR = [RIN_AT + 3.0, 189.0]       # 手在耳後、下顎線後面，聽筒貼著耳朵；鏡頭這一側的臉（嘴、眼睛）不被擋（面向左）
+EAR = [RIN_AT - 2.5, 188.5]       # 手在耳後、下顎線後面，聽筒貼著耳朵；鏡頭這一側的臉（嘴、眼睛）不被擋（面向左）
 
 SHOT_WIDE = dict(x=182.0, y=164.0, zoom=0.64)     # 整條巷子：左邊路燈、中間亭子、右邊報架和腳踏車，矮房子上面是夜空
 WIDE_FEET = 231.0                 # 全景沒有台詞，地面可以低一點，多露出夜空
