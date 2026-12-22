@@ -1,0 +1,132 @@
+class_name ReadinessSuite
+extends TestSuite
+## 進戰、待戰與收戰的動作（NE-584）：資料齊全、同類敵人有變化、開火與出招當格接管、反覆進出不重播也不跳格、
+## 骨架接點不拉開、過場角色不受影響。
+
+const DT := 1.0 / 60.0
+const GUNS: Array[String] = ["pistol", "smg", "rifle", "shotgun", "launcher", "railgun", "laser"]
+const MELEE: Array[String] = ["melee_dagger", "melee_blade", "melee_maul", "melee_glaive", "melee_whip"]
+## 單一物理影格裡手腕最多移動多少（骨架單位）；換到瞄準那一格除外。
+const HAND_STEP_MAX := 3.2
+
+
+func run() -> void:
+	_test_data()
+	_test_variation()
+	_test_replay_and_search()
+	_test_takeover()
+	await _test_rin_transitions()
+	await _test_legacy_unchanged()
+
+
+func _test_data() -> void:
+	var data := RigLibrary.load_json(CombatReadiness.PATH)
+	var profiles: Dictionary = data.get("profiles", {})
+	for id in GUNS + MELEE:
+		check(profiles.has("rin." + id), "Rin has a combat entry motion for %s" % id)
+	for skin: String in (data.get("skins", {}) as Dictionary):
+		check(profiles.has(str(data["skins"][skin])), "enemy skin %s uses an existing readiness profile" % skin)
+	for id: String in profiles:
+		for kind: String in ["enter", "leave"]:
+			for clip: Dictionary in (profiles[id] as Dictionary).get(kind, []):
+				var last := -1.0
+				var ordered := float(clip.get("time", 0.0)) > 0.0
+				for key: Dictionary in clip["keys"]:
+					ordered = ordered and float(key["t"]) > last and float(key["t"]) < 1.0
+					last = float(key["t"])
+					for field: String in key:
+						ordered = ordered and (field == "t" or CombatReadiness.CHANNELS.has(StringName(field)))
+				check(ordered, "%s.%s keys are ordered, inside 0..1 and use known channels" % [id, kind])
+	for id in ["soldier", "elite", "thug", "heavy", "marksman", "prowler", "hover"]:
+		check((profiles[id]["enter"] as Array).size() >= 3 and (profiles[id]["leave"] as Array).size() >= 3, "%s has several ways to notice and to search" % id)
+
+
+func _test_variation() -> void:
+	var seen: Dictionary = {}
+	for seed_value in 6:
+		var one := CombatReadiness.new()
+		one.use_profile(&"soldier", seed_value)
+		_run(one, true, 3.0)
+		_run(one, false, 0.1)
+		seen[snappedf(one.chest() + one.head() * 10.0, 0.001)] = true
+	check(seen.size() >= 4, "soldiers standing next to each other do not notice in the same way (%d of 6 differ)" % seen.size())
+
+
+func _test_replay_and_search() -> void:
+	var one := CombatReadiness.new()
+	one.use_profile(&"soldier")
+	_run(one, true, 3.0)
+	check(one.calm >= 0.99, "a calm soldier lowers the weapon")
+	_run(one, false, DT)
+	check(one.is_playing(), "noticing plays the entry motion")
+	_run(one, false, 2.0)
+	check(not one.is_playing() and one.calm <= 0.01, "the entry motion ends with the weapon up")
+	_run(one, true, 0.3)
+	check(one.is_playing() and one.calm <= 0.01, "losing the target searches before lowering the weapon")
+	_run(one, false, DT)
+	check(not one.is_playing(), "coming back at once does not replay the entry motion")
+	var biggest := 0.0
+	var before := one.lowered()
+	for i in 240:
+		one.update(DT, i % 14 < 7, 6.0)
+		biggest = maxf(biggest, absf(one.lowered() - before))
+		before = one.lowered()
+	check(biggest < 0.2, "flickering in and out of combat never jumps (largest step %.3f)" % biggest)
+
+
+func _test_takeover() -> void:
+	var one := CombatReadiness.new()
+	one.use_profile(&"rin.rifle")
+	_run(one, true, 4.0)
+	_run(one, false, 0.05)
+	one.snap_ready()
+	check(is_zero_approx(one.lowered()) and is_zero_approx(one.offset(&"aim")) and is_zero_approx(one.offset(&"reach")), "a shot puts the gun on target in the same frame")
+	one.update(DT, false, 6.0, true)
+	check(is_zero_approx(one.offset(&"aim")), "the entry motion does not pull the gun off target again")
+	one.update(0.2, false, 6.0, true, true)
+	check(not one.is_playing(), "a dash or a jump drops the entry motion")
+
+
+func _test_rin_transitions() -> void:
+	for id: String in GUNS:
+		for facing: int in [1, -1]:
+			var holder := Node2D.new()
+			runner.get_tree().root.add_child(holder)
+			var rig := CharacterRig.new()
+			holder.add_child(rig)
+			rig.setup("rin")
+			rig.set_weapon(id)
+			var input := RigInput.new()
+			input.facing = facing
+			input.aim_dir = Vector2(facing, 0.0)
+			input.ready_profile = StringName("rin." + id)
+			input.relaxed = true
+			for i in 240:
+				rig.animate(DT, input)
+			var low := rig.bone(&"hand_front").global_position
+			var largest := 0.0
+			var grip := 0.0
+			for phase in 3:
+				input.relaxed = phase == 1
+				for i in 130:
+					var before := rig.bone(&"hand_front").global_position
+					rig.animate(DT, input)
+					largest = maxf(largest, before.distance_to(rig.bone(&"hand_front").global_position))
+					grip = maxf(grip, rig.weapon_root().global_position.distance_to(rig.bone(&"hand_front").global_transform * rig.hand_grip_offset(&"hand_front")))
+			check(largest <= HAND_STEP_MAX, "%s facing %d: the hand moves without a jump (largest step %.2f)" % [id, facing, largest])
+			check(grip < 0.6, "%s facing %d: the gun stays in the hand through the whole motion (%.2f)" % [id, facing, grip])
+			check(low.distance_to(rig.bone(&"hand_front").global_position) > 1.0, "%s facing %d: calm and ready are different poses" % [id, facing])
+			holder.queue_free()
+	await runner.get_tree().process_frame
+
+
+## 過場與場景人物沒有指定動作：放低武器和以前一樣是直線，也沒有任何疊加。
+func _test_legacy_unchanged() -> void:
+	var one := CombatReadiness.new()
+	_run(one, true, 0.1)
+	check(is_equal_approx(one.lowered(), one.calm) and is_zero_approx(one.chest()) and is_zero_approx(one.hip_drop()) and one.feet() == Vector4.ZERO, "characters without a profile only lower the weapon")
+
+
+func _run(one: CombatReadiness, relaxed: bool, seconds: float) -> void:
+	for i in maxi(1, roundi(seconds / DT)):
+		one.update(DT, relaxed, 6.0)

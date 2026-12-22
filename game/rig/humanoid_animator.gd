@@ -227,7 +227,8 @@ var _idle_foot_x: Array[float] = [0.0, 0.0]
 ## Reused leg IK blend base; do not allocate a temporary pose for each chain each frame.
 var _feet_base: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 ## 放鬆程度 0（舉槍）～1（槍垂下）。
-var _relax := 0.0
+## 進戰、待戰、收戰的動作（NE-584）與武器放低的程度。
+var readiness := CombatReadiness.new()
 ## 專屬動作：目前（或剛結束、正在淡出）的動作、各骨頭的目標角度與權重。
 var _action_pose: Dictionary = {}
 var _action_w := 0.0
@@ -448,11 +449,17 @@ func update(delta: float, input: RigInput) -> void:
 	_lean = _inertia.update(delta, local_velocity.x, _motion["inertia"]) if not input.dead else 0.0
 	var aim_angle := _local_aim_angle(input)
 	var relax: Dictionary = _motion["relax"]
-	_relax = move_toward(_relax, 1.0 if input.relaxed and not input.dead else 0.0, float(relax["speed"]) * delta)
-	var look_angle := aim_angle * (1.0 - _relax)  # 頭與上身看前方，不跟著垂下的槍口低頭
-	aim_angle = lerpf(aim_angle, float(relax["aim"]), _relax)
+	readiness.use_profile(input.ready_profile, input.ready_seed)
+	readiness.update(delta, input.relaxed and not input.dead, float(relax["speed"]),
+			input.ready_yields or input.blocking or input.shield_forward or input.recoil > 0.0 or input.action != &"",
+			input.dashing or input.staggered or input.hurt or input.dead or not input.on_floor, input.melee_stance)
+	var lowered := readiness.lowered()
+	var look_angle := aim_angle * (1.0 - lowered)  # 頭與上身看前方，不跟著垂下的槍口低頭
+	aim_angle = lerpf(aim_angle, readiness.calm_value("aim", float(relax["aim"])), lowered) + readiness.offset(&"aim")
 
 	_input_melee_feet = input.melee_feet if not input.dead else Vector4.ZERO
+	if not input.dead:
+		_input_melee_feet += readiness.feet()
 	_gait_on = false
 	_gait_floor = NAN
 	_gait_level = false
@@ -744,6 +751,11 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 	if input.forearm_brace and input.shield_forward and _brace_head != 0.0:
 		# 舉盾時收下巴，視線從前臂上緣看出去。
 		pose[&"head"] = float(pose[&"head"]) + _brace_head * smoothstep(0.0, 1.0, input.shield_pose_weight)
+	if readiness.has_profile() and input.on_floor and not input.dashing and not input.staggered:
+		pose[&"chest"] = float(pose[&"chest"]) + readiness.chest()
+		pose[&"head"] = float(pose[&"head"]) + readiness.head()
+		if not input.crouching:
+			pose[&"_hip_y"] += readiness.hip_drop() * (1.0 - _run_w)  # 走動時步態自己決定身體高度
 	return pose
 
 
@@ -1509,7 +1521,7 @@ func _forward_kinematics() -> void:
 func refresh_weapon_aim(input: RigInput) -> void:
 	if _action_skip_ik and _action_w > 0.001:
 		return
-	var angle := lerpf(_local_aim_angle(input), float((_motion["relax"] as Dictionary)["aim"]), _relax)
+	var angle := lerpf(_local_aim_angle(input), readiness.calm_value("aim", float((_motion["relax"] as Dictionary)["aim"])), readiness.lowered())
 	_recoil_level = true
 	_solve_arms(input, angle)
 	_recoil_level = false
@@ -1547,7 +1559,7 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 	var anchor_point: Vector2 = _global_pos.get(anchor_bone, Vector2.ZERO) + (anchor[1] as Vector2).rotated(_global_angle.get(anchor_bone, 0.0))
 	var firearm_weight := smoothstep(0.0, 1.0, input.guard_firearm_weight)
 	var reach_scale := lerpf(1.0, 0.7, firearm_weight) if input.forearm_brace else (0.7 if input.blocking else 1.0)
-	var reach: float = anchor[2] * reach_scale - _recoil * float((_motion["recoil"] as Dictionary)["reach"])
+	var reach: float = anchor[2] * reach_scale * readiness.reach_scale() + readiness.offset(&"reach") - _recoil * float((_motion["recoil"] as Dictionary)["reach"])
 	var aim := Vector2.RIGHT.rotated(aim_angle)
 	var lift := 0.0
 	if not weapon.is_empty():

@@ -1,0 +1,850 @@
+{
+ "_comment": "進戰、待戰、收戰的動作（CombatReadiness）。欄位說明在 game/rig/combat_readiness.gd。",
+ "skins": {
+  "trooper": "soldier",
+  "sweeper": "soldier",
+  "grenadier": "soldier",
+  "enforcer": "soldier",
+  "trooper_elite": "elite",
+  "collector_gunner": "thug",
+  "collector_brute": "thug",
+  "ch2_escort": "thug",
+  "ch2_bill_thrower": "thug",
+  "flamer": "heavy",
+  "heavy_gunner": "heavy",
+  "sniper": "marksman",
+  "slasher": "prowler",
+  "stalker": "prowler",
+  "drone": "hover",
+  "repair_drone": "hover",
+  "searchlight_drone": "hover",
+  "shaft_bat": "hover",
+  "swarm_bee": "hover"
+ },
+ "profiles": {
+  "rin.pistol": {
+   "calm": {
+    "aim": 1.12,
+    "reach": 0.62,
+    "chest": -0.02,
+    "head": 0.02,
+    "scan": {"head": 0.05, "period": 7}
+   },
+   "stance": {
+    "chest": 0.05,
+    "head": -0.04,
+    "hip_drop": 0.9,
+    "feet": [1.6, -1.2]
+   },
+   "enter": [
+    {
+     "time": 0.34,
+     "keys": [
+      {"t": 0.18, "aim": 0.25, "reach": -2.2, "chest": 0.06, "hip_y": 0.8},
+      {"t": 0.52, "aim": -0.2, "reach": 1.2, "chest": -0.03, "head": -0.04, "hip_y": 1.2},
+      {"t": 0.78, "aim": 0.04, "reach": 0.2}
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "time": 0.9,
+     "hold": 0.35,
+     "keys": [
+      {"t": 0.3, "head": -0.06, "chest": -0.03, "aim": 0.12},
+      {"t": 0.7, "head": 0.05, "chest": 0.02, "aim": 0.05}
+     ]
+    }
+   ]
+  },
+  "rin.smg": {
+   "calm": {
+    "aim": 0.95,
+    "reach": 0.7,
+    "chest": -0.02,
+    "head": 0.02,
+    "scan": {"head": 0.05, "period": 7}
+   },
+   "stance": {
+    "chest": 0.07,
+    "head": -0.05,
+    "hip_drop": 1.1,
+    "feet": [1.8, -1.4]
+   },
+   "enter": [
+    {
+     "time": 0.34,
+     "keys": [
+      {"t": 0.2, "aim": 0.18, "reach": -2.0, "chest": 0.08, "hip_y": 1.0},
+      {"t": 0.5, "aim": -0.16, "reach": 0.8, "chest": -0.02, "hip_y": 1.4},
+      {"t": 0.78, "aim": 0.04}
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "time": 0.9,
+     "hold": 0.35,
+     "keys": [
+      {"t": 0.3, "head": -0.06, "chest": -0.03, "aim": 0.12},
+      {"t": 0.7, "head": 0.05, "chest": 0.02, "aim": 0.05}
+     ]
+    }
+   ]
+  },
+  "rin.rifle": {
+   "calm": {
+    "aim": 0.86,
+    "reach": 0.78,
+    "chest": -0.03,
+    "head": 0.02,
+    "scan": {"head": 0.05, "period": 7}
+   },
+   "stance": {
+    "chest": 0.07,
+    "head": -0.05,
+    "hip_drop": 1.2,
+    "feet": [2.0, -1.6]
+   },
+   "enter": [
+    {
+     "time": 0.42,
+     "keys": [
+      {"t": 0.2, "aim": 0.12, "reach": -2.4, "chest": 0.07, "hip_y": 0.9},
+      {"t": 0.5, "aim": -0.14, "reach": -1.0, "chest": 0.02, "hip_y": 1.6},
+      {"t": 0.72, "aim": 0.03, "reach": -1.6, "chest": 0.05, "hip_y": 0.6}
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "time": 0.9,
+     "hold": 0.35,
+     "keys": [
+      {"t": 0.3, "head": -0.06, "chest": -0.03, "aim": 0.12},
+      {"t": 0.7, "head": 0.05, "chest": 0.02, "aim": 0.05}
+     ]
+    }
+   ]
+  },
+  "rin.shotgun": {
+   "calm": {
+    "aim": 0.8,
+    "reach": 0.72,
+    "chest": -0.02,
+    "head": 0.02,
+    "scan": {"head": 0.05, "period": 7}
+   },
+   "stance": {
+    "chest": 0.1,
+    "head": -0.07,
+    "hip_drop": 1.6,
+    "feet": [2.4, -1.8]
+   },
+   "enter": [
+    {
+     "time": 0.46,
+     "keys": [
+      {"t": 0.22, "aim": 0.16, "reach": -1.0, "chest": 0.08, "hip_y": 1.0},
+      {"t": 0.48, "aim": -0.22, "reach": -3.0, "chest": -0.05, "hip_y": 1.8},
+      {"t": 0.66, "aim": -0.1, "reach": 0.6, "chest": 0.05},
+      {"t": 0.82, "aim": 0.03, "reach": -1.2}
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "time": 0.9,
+     "hold": 0.35,
+     "keys": [
+      {"t": 0.3, "head": -0.06, "chest": -0.03, "aim": 0.12},
+      {"t": 0.7, "head": 0.05, "chest": 0.02, "aim": 0.05}
+     ]
+    }
+   ]
+  },
+  "rin.launcher": {
+   "calm": {
+    "aim": 0.68,
+    "reach": 0.8,
+    "chest": -0.05,
+    "head": 0.03,
+    "scan": {"head": 0.05, "period": 7}
+   },
+   "stance": {
+    "chest": 0.06,
+    "head": -0.05,
+    "hip_drop": 1.9,
+    "feet": [2.6, -2.2]
+   },
+   "enter": [
+    {
+     "time": 0.52,
+     "keys": [
+      {"t": 0.25, "aim": 0.14, "reach": -1.6, "chest": 0.12, "hip_y": 1.8},
+      {"t": 0.6, "aim": -0.12, "reach": -0.6, "chest": -0.06, "hip_y": 0.4},
+      {"t": 0.82, "aim": 0.03, "hip_y": 1.0, "chest": 0.02}
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "time": 1.2,
+     "hold": 0.5,
+     "keys": [
+      {"t": 0.35, "head": -0.05, "chest": -0.05, "aim": 0.1, "hip_y": -0.4},
+      {"t": 0.7, "head": 0.05, "chest": 0.03, "hip_y": 0.6}
+     ]
+    }
+   ]
+  },
+  "rin.railgun": {
+   "calm": {
+    "aim": 0.68,
+    "reach": 0.8,
+    "chest": -0.05,
+    "head": 0.03,
+    "scan": {"head": 0.05, "period": 7}
+   },
+   "stance": {
+    "chest": 0.06,
+    "head": -0.05,
+    "hip_drop": 1.9,
+    "feet": [2.6, -2.2]
+   },
+   "enter": [
+    {
+     "time": 0.54,
+     "keys": [
+      {"t": 0.25, "aim": 0.14, "reach": -1.6, "chest": 0.12, "hip_y": 1.8},
+      {"t": 0.6, "aim": -0.12, "reach": -0.6, "chest": -0.06, "hip_y": 0.4},
+      {"t": 0.82, "aim": 0.03, "hip_y": 1.0, "chest": 0.02}
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "time": 1.2,
+     "hold": 0.5,
+     "keys": [
+      {"t": 0.35, "head": -0.05, "chest": -0.05, "aim": 0.1, "hip_y": -0.4},
+      {"t": 0.7, "head": 0.05, "chest": 0.03, "hip_y": 0.6}
+     ]
+    }
+   ]
+  },
+  "rin.laser": {
+   "calm": {
+    "aim": 0.68,
+    "reach": 0.8,
+    "chest": -0.05,
+    "head": 0.03,
+    "scan": {"head": 0.05, "period": 7}
+   },
+   "stance": {
+    "chest": 0.06,
+    "head": -0.05,
+    "hip_drop": 1.9,
+    "feet": [2.6, -2.2]
+   },
+   "enter": [
+    {
+     "time": 0.46,
+     "keys": [
+      {"t": 0.25, "aim": 0.14, "reach": -1.6, "chest": 0.12, "hip_y": 1.8},
+      {"t": 0.6, "aim": -0.12, "reach": -0.6, "chest": -0.06, "hip_y": 0.4},
+      {"t": 0.82, "aim": 0.03, "hip_y": 1.0, "chest": 0.02}
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "time": 1.2,
+     "hold": 0.5,
+     "keys": [
+      {"t": 0.35, "head": -0.05, "chest": -0.05, "aim": 0.1, "hip_y": -0.4},
+      {"t": 0.7, "head": 0.05, "chest": 0.03, "hip_y": 0.6}
+     ]
+    }
+   ]
+  },
+  "rin.melee_dagger": {
+   "calm": {
+    "melee": [2.0, 13.5, 1.0],
+    "chest": -0.02,
+    "head": 0.02,
+    "scan": {"head": 0.05, "period": 7}
+   },
+   "stance": {
+    "chest": 0.09,
+    "head": -0.06,
+    "hip_drop": 1.6,
+    "feet": [1.8, -1.6]
+   },
+   "enter": [
+    {
+     "time": 0.32,
+     "keys": [
+      {"t": 0.35, "wrist": -1.1, "chest": 0.05, "hip_y": 1.2},
+      {"t": 0.7, "wrist": 0.25, "chest": -0.02}
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "time": 0.9,
+     "hold": 0.35,
+     "keys": [
+      {"t": 0.3, "head": -0.06, "chest": -0.03, "aim": 0.12},
+      {"t": 0.7, "head": 0.05, "chest": 0.02, "aim": 0.05}
+     ]
+    }
+   ]
+  },
+  "rin.melee_blade": {
+   "calm": {
+    "melee": [1.2, 14.0, 0.95],
+    "chest": -0.02,
+    "head": 0.02,
+    "scan": {"head": 0.05, "period": 7}
+   },
+   "stance": {
+    "chest": 0.07,
+    "head": -0.05,
+    "hip_drop": 1.4,
+    "feet": [2.2, -1.8]
+   },
+   "enter": [
+    {
+     "time": 0.42,
+     "keys": [
+      {"t": 0.3, "wrist": 0.35, "chest": 0.07, "hip_y": 1.2},
+      {"t": 0.65, "wrist": -0.4, "chest": -0.04, "hip_y": 0.4},
+      {"t": 0.85, "wrist": 0.08}
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "time": 0.9,
+     "hold": 0.35,
+     "keys": [
+      {"t": 0.3, "head": -0.06, "chest": -0.03, "aim": 0.12},
+      {"t": 0.7, "head": 0.05, "chest": 0.02, "aim": 0.05}
+     ]
+    }
+   ]
+  },
+  "rin.melee_maul": {
+   "calm": {
+    "melee": [2.0, 13.5, -0.35],
+    "chest": -0.02,
+    "head": 0.02,
+    "scan": {"head": 0.05, "period": 7}
+   },
+   "stance": {
+    "chest": 0.08,
+    "head": -0.06,
+    "hip_drop": 1.6,
+    "feet": [0.8, -1.6]
+   },
+   "enter": [
+    {
+     "time": 0.56,
+     "keys": [
+      {"t": 0.3, "wrist": 0.2, "chest": 0.1, "hip_y": 2.0},
+      {"t": 0.7, "wrist": -0.15, "chest": -0.06, "hip_y": 0.2},
+      {"t": 0.88, "hip_y": 1.0}
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "time": 1.2,
+     "hold": 0.5,
+     "keys": [
+      {"t": 0.35, "head": -0.05, "chest": -0.05, "aim": 0.1, "hip_y": -0.4},
+      {"t": 0.7, "head": 0.05, "chest": 0.03, "hip_y": 0.6}
+     ]
+    }
+   ]
+  },
+  "rin.melee_glaive": {
+   "calm": {
+    "melee": [2.6, 12.5, 0.1],
+    "chest": -0.02,
+    "head": 0.02,
+    "scan": {"head": 0.05, "period": 7}
+   },
+   "stance": {
+    "chest": 0.07,
+    "head": -0.05,
+    "hip_drop": 1.7,
+    "feet": [2.6, -2.0]
+   },
+   "enter": [
+    {
+     "time": 0.48,
+     "keys": [
+      {"t": 0.3, "wrist": 0.25, "chest": 0.07, "hip_y": 1.4},
+      {"t": 0.66, "wrist": -0.25, "chest": -0.03},
+      {"t": 0.86, "wrist": 0.05}
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "time": 1.2,
+     "hold": 0.5,
+     "keys": [
+      {"t": 0.35, "head": -0.05, "chest": -0.05, "aim": 0.1, "hip_y": -0.4},
+      {"t": 0.7, "head": 0.05, "chest": 0.03, "hip_y": 0.6}
+     ]
+    }
+   ]
+  },
+  "rin.melee_whip": {
+   "calm": {
+    "melee": [2.6, 13.5, 1.45],
+    "chest": -0.02,
+    "head": 0.02,
+    "scan": {"head": 0.05, "period": 7}
+   },
+   "stance": {
+    "chest": 0.06,
+    "head": -0.05,
+    "hip_drop": 1.3,
+    "feet": [1.8, -1.6]
+   },
+   "enter": [
+    {
+     "time": 0.4,
+     "keys": [
+      {"t": 0.35, "wrist": -0.5, "chest": -0.04, "hip_y": 0.8},
+      {"t": 0.7, "wrist": 0.15, "chest": 0.05, "hip_y": 1.0}
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "time": 0.9,
+     "hold": 0.35,
+     "keys": [
+      {"t": 0.3, "head": -0.06, "chest": -0.03, "aim": 0.12},
+      {"t": 0.7, "head": 0.05, "chest": 0.02, "aim": 0.05}
+     ]
+    }
+   ]
+  },
+  "hover": {
+   "calm": {},
+   "stance": {},
+   "enter": [
+    {"time": 0.45, "keys": [{"t": 0.22, "hip_y": -4.0, "chest": -0.2}, {"t": 0.6, "hip_y": 1.5, "chest": 0.18}, {"t": 0.82, "chest": -0.04}]},
+    {"time": 0.55, "keys": [{"t": 0.18, "hip_y": 2.0, "chest": 0.14}, {"t": 0.5, "hip_y": -3.0, "chest": -0.24}, {"t": 0.8, "chest": 0.08}]},
+    {"time": 0.38, "keys": [{"t": 0.3, "hip_y": -2.5, "chest": 0.26}, {"t": 0.7, "hip_y": 1.0, "chest": -0.08}]}
+   ],
+   "leave": [
+    {"time": 1.6, "keys": [{"t": 0.2, "chest": -0.22, "hip_y": -1.5}, {"t": 0.5, "chest": 0.24, "hip_y": 1.0}, {"t": 0.8, "chest": -0.12}]},
+    {"time": 1.9, "keys": [{"t": 0.15, "chest": 0.2, "hip_y": 1.5}, {"t": 0.4, "chest": -0.18, "hip_y": -2.0}, {"t": 0.65, "chest": 0.16}, {"t": 0.85, "chest": -0.06}]},
+    {"time": 1.4, "keys": [{"t": 0.3, "chest": -0.26, "hip_y": 1.0}, {"t": 0.65, "chest": 0.18}]}
+   ]
+  },
+  "soldier": {
+   "calm": {
+    "aim": 0.8,
+    "reach": 0.85,
+    "chest": -0.03,
+    "scan": {"head": 0.12, "period": 5.0}
+   },
+   "stance": {"chest": 0.06, "head": -0.04, "hip_drop": 1.0},
+   "enter": [
+    {
+     "time": 0.42,
+     "keys": [
+      {"t": 0.16, "head": -0.24, "chest": -0.05, "hip_y": -0.5},
+      {"t": 0.45, "head": -0.08, "chest": 0.08, "aim": -0.14, "hip_y": 1.6},
+      {"t": 0.75, "chest": 0.03, "aim": 0.04, "hip_y": 0.6}
+     ]
+    },
+    {
+     "time": 0.5,
+     "keys": [
+      {"t": 0.2, "head": -0.1, "chest": -0.16, "reach": -1.8, "hip_y": 0.4},
+      {"t": 0.55, "head": 0.03, "chest": 0.12, "aim": -0.1, "hip_y": 2.0},
+      {"t": 0.8, "chest": 0.03, "hip_y": 0.6}
+     ]
+    },
+    {
+     "time": 0.36,
+     "keys": [
+      {"t": 0.25, "head": -0.14, "chest": 0.12, "aim": 0.16, "hip_y": 1.2},
+      {"t": 0.6, "chest": -0.03, "aim": -0.12, "reach": 1.0, "hip_y": 1.0}
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "time": 1.7,
+     "hold": 1.0,
+     "keys": [
+      {"t": 0.15, "head": -0.14, "chest": -0.05, "aim": 0.1},
+      {"t": 0.38, "head": 0.16, "chest": 0.08, "aim": 0.3},
+      {"t": 0.62, "head": -0.12, "chest": -0.02, "aim": 0.12},
+      {"t": 0.85, "head": 0.06, "chest": -0.05}
+     ]
+    },
+    {
+     "time": 1.4,
+     "hold": 0.7,
+     "keys": [
+      {"t": 0.25, "head": 0.14, "chest": 0.12, "aim": 0.26, "hip_y": 1.2},
+      {"t": 0.6, "head": -0.1, "chest": -0.08, "aim": 0.16},
+      {"t": 0.82, "head": 0.03}
+     ]
+    },
+    {
+     "time": 2.0,
+     "hold": 1.3,
+     "keys": [
+      {"t": 0.12, "head": -0.1, "aim": 0.06},
+      {"t": 0.3, "head": 0.12, "aim": 0.2, "chest": 0.05},
+      {"t": 0.48, "head": -0.16, "aim": 0.05},
+      {"t": 0.68, "head": 0.1, "aim": 0.22},
+      {"t": 0.86, "chest": -0.08, "head": 0.04}
+     ]
+    }
+   ]
+  },
+  "elite": {
+   "calm": {
+    "aim": 0.65,
+    "reach": 0.9,
+    "chest": -0.02,
+    "scan": {"head": 0.08, "period": 6.5}
+   },
+   "stance": {"chest": 0.08, "head": -0.06, "hip_drop": 1.4},
+   "enter": [
+    {
+     "time": 0.336,
+     "keys": [
+      {"t": 0.16, "head": -0.24, "chest": -0.05, "hip_y": -0.5},
+      {"t": 0.45, "head": -0.08, "chest": 0.08, "aim": -0.14, "hip_y": 1.6},
+      {"t": 0.75, "chest": 0.03, "aim": 0.04, "hip_y": 0.6}
+     ]
+    },
+    {
+     "time": 0.4,
+     "keys": [
+      {"t": 0.2, "head": -0.1, "chest": -0.16, "reach": -1.8, "hip_y": 0.4},
+      {"t": 0.55, "head": 0.03, "chest": 0.12, "aim": -0.1, "hip_y": 2.0},
+      {"t": 0.8, "chest": 0.03, "hip_y": 0.6}
+     ]
+    },
+    {
+     "time": 0.288,
+     "keys": [
+      {"t": 0.25, "head": -0.14, "chest": 0.12, "aim": 0.16, "hip_y": 1.2},
+      {"t": 0.6, "chest": -0.03, "aim": -0.12, "reach": 1.0, "hip_y": 1.0}
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "time": 1.36,
+     "hold": 0.8,
+     "keys": [
+      {"t": 0.15, "head": -0.14, "chest": -0.05, "aim": 0.1},
+      {"t": 0.38, "head": 0.16, "chest": 0.08, "aim": 0.3},
+      {"t": 0.62, "head": -0.12, "chest": -0.02, "aim": 0.12},
+      {"t": 0.85, "head": 0.06, "chest": -0.05}
+     ]
+    },
+    {
+     "time": 1.1199999999999999,
+     "hold": 0.5599999999999999,
+     "keys": [
+      {"t": 0.25, "head": 0.14, "chest": 0.12, "aim": 0.26, "hip_y": 1.2},
+      {"t": 0.6, "head": -0.1, "chest": -0.08, "aim": 0.16},
+      {"t": 0.82, "head": 0.03}
+     ]
+    },
+    {
+     "time": 1.6,
+     "hold": 1.04,
+     "keys": [
+      {"t": 0.12, "head": -0.1, "aim": 0.06},
+      {"t": 0.3, "head": 0.12, "aim": 0.2, "chest": 0.05},
+      {"t": 0.48, "head": -0.16, "aim": 0.05},
+      {"t": 0.68, "head": 0.1, "aim": 0.22},
+      {"t": 0.86, "chest": -0.08, "head": 0.04}
+     ]
+    }
+   ]
+  },
+  "thug": {
+   "calm": {
+    "aim": 0.5,
+    "reach": 0.9,
+    "chest": 0.05,
+    "scan": {"head": 0.14, "period": 4.2}
+   },
+   "stance": {"chest": 0.12, "head": -0.08, "hip_drop": 1.2},
+   "enter": [
+    {
+     "time": 0.441,
+     "keys": [
+      {"t": 0.16, "head": -0.24, "chest": -0.05, "hip_y": -0.5},
+      {"t": 0.45, "head": -0.08, "chest": 0.08, "aim": -0.14, "hip_y": 1.6},
+      {"t": 0.75, "chest": 0.03, "aim": 0.04, "hip_y": 0.6}
+     ]
+    },
+    {
+     "time": 0.525,
+     "keys": [
+      {"t": 0.2, "head": -0.1, "chest": -0.16, "reach": -1.8, "hip_y": 0.4},
+      {"t": 0.55, "head": 0.03, "chest": 0.12, "aim": -0.1, "hip_y": 2.0},
+      {"t": 0.8, "chest": 0.03, "hip_y": 0.6}
+     ]
+    },
+    {
+     "time": 0.378,
+     "keys": [
+      {"t": 0.25, "head": -0.14, "chest": 0.12, "aim": 0.16, "hip_y": 1.2},
+      {"t": 0.6, "chest": -0.03, "aim": -0.12, "reach": 1.0, "hip_y": 1.0}
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "time": 1.36,
+     "hold": 0.8,
+     "keys": [
+      {"t": 0.15, "head": -0.14, "chest": -0.05, "aim": 0.1},
+      {"t": 0.38, "head": 0.16, "chest": 0.08, "aim": 0.3},
+      {"t": 0.62, "head": -0.12, "chest": -0.02, "aim": 0.12},
+      {"t": 0.85, "head": 0.06, "chest": -0.05}
+     ]
+    },
+    {
+     "time": 1.1199999999999999,
+     "hold": 0.5599999999999999,
+     "keys": [
+      {"t": 0.25, "head": 0.14, "chest": 0.12, "aim": 0.26, "hip_y": 1.2},
+      {"t": 0.6, "head": -0.1, "chest": -0.08, "aim": 0.16},
+      {"t": 0.82, "head": 0.03}
+     ]
+    },
+    {
+     "time": 1.6,
+     "hold": 1.04,
+     "keys": [
+      {"t": 0.12, "head": -0.1, "aim": 0.06},
+      {"t": 0.3, "head": 0.12, "aim": 0.2, "chest": 0.05},
+      {"t": 0.48, "head": -0.16, "aim": 0.05},
+      {"t": 0.68, "head": 0.1, "aim": 0.22},
+      {"t": 0.86, "chest": -0.08, "head": 0.04}
+     ]
+    }
+   ]
+  },
+  "heavy": {
+   "calm": {
+    "aim": 0.6,
+    "reach": 0.9,
+    "chest": 0.07,
+    "scan": {"head": 0.07, "period": 7.5}
+   },
+   "stance": {"chest": 0.05, "head": -0.03, "hip_drop": 1.6},
+   "enter": [
+    {
+     "time": 0.63,
+     "keys": [
+      {"t": 0.16, "head": -0.24, "chest": -0.05, "hip_y": -0.5},
+      {"t": 0.45, "head": -0.08, "chest": 0.08, "aim": -0.14, "hip_y": 1.6},
+      {"t": 0.75, "chest": 0.03, "aim": 0.04, "hip_y": 0.6}
+     ]
+    },
+    {
+     "time": 0.75,
+     "keys": [
+      {"t": 0.2, "head": -0.1, "chest": -0.16, "reach": -1.8, "hip_y": 0.4},
+      {"t": 0.55, "head": 0.03, "chest": 0.12, "aim": -0.1, "hip_y": 2.0},
+      {"t": 0.8, "chest": 0.03, "hip_y": 0.6}
+     ]
+    },
+    {
+     "time": 0.54,
+     "keys": [
+      {"t": 0.25, "head": -0.14, "chest": 0.12, "aim": 0.16, "hip_y": 1.2},
+      {"t": 0.6, "chest": -0.03, "aim": -0.12, "reach": 1.0, "hip_y": 1.0}
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "time": 2.04,
+     "hold": 1.2,
+     "keys": [
+      {"t": 0.15, "head": -0.14, "chest": -0.05, "aim": 0.1},
+      {"t": 0.38, "head": 0.16, "chest": 0.08, "aim": 0.3},
+      {"t": 0.62, "head": -0.12, "chest": -0.02, "aim": 0.12},
+      {"t": 0.85, "head": 0.06, "chest": -0.05}
+     ]
+    },
+    {
+     "time": 1.68,
+     "hold": 0.84,
+     "keys": [
+      {"t": 0.25, "head": 0.14, "chest": 0.12, "aim": 0.26, "hip_y": 1.2},
+      {"t": 0.6, "head": -0.1, "chest": -0.08, "aim": 0.16},
+      {"t": 0.82, "head": 0.03}
+     ]
+    },
+    {
+     "time": 2.4,
+     "hold": 1.56,
+     "keys": [
+      {"t": 0.12, "head": -0.1, "aim": 0.06},
+      {"t": 0.3, "head": 0.12, "aim": 0.2, "chest": 0.05},
+      {"t": 0.48, "head": -0.16, "aim": 0.05},
+      {"t": 0.68, "head": 0.1, "aim": 0.22},
+      {"t": 0.86, "chest": -0.08, "head": 0.04}
+     ]
+    }
+   ]
+  },
+  "marksman": {
+   "calm": {
+    "aim": 1.1,
+    "reach": 0.8,
+    "chest": 0.02,
+    "scan": {"head": 0.1, "period": 6.0}
+   },
+   "stance": {"chest": 0.04, "head": 0.02, "hip_drop": 0.8},
+   "enter": [
+    {
+     "time": 0.462,
+     "keys": [
+      {"t": 0.16, "head": -0.24, "chest": -0.05, "hip_y": -0.5},
+      {"t": 0.45, "head": -0.08, "chest": 0.08, "aim": -0.14, "hip_y": 1.6},
+      {"t": 0.75, "chest": 0.03, "aim": 0.04, "hip_y": 0.6}
+     ]
+    },
+    {
+     "time": 0.55,
+     "keys": [
+      {"t": 0.2, "head": -0.1, "chest": -0.16, "reach": -1.8, "hip_y": 0.4},
+      {"t": 0.55, "head": 0.03, "chest": 0.12, "aim": -0.1, "hip_y": 2.0},
+      {"t": 0.8, "chest": 0.03, "hip_y": 0.6}
+     ]
+    },
+    {
+     "time": 0.396,
+     "keys": [
+      {"t": 0.25, "head": -0.14, "chest": 0.12, "aim": 0.16, "hip_y": 1.2},
+      {"t": 0.6, "chest": -0.03, "aim": -0.12, "reach": 1.0, "hip_y": 1.0}
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "time": 2.21,
+     "hold": 1.3,
+     "keys": [
+      {"t": 0.15, "head": -0.14, "chest": -0.05, "aim": 0.1},
+      {"t": 0.38, "head": 0.16, "chest": 0.08, "aim": 0.3},
+      {"t": 0.62, "head": -0.12, "chest": -0.02, "aim": 0.12},
+      {"t": 0.85, "head": 0.06, "chest": -0.05}
+     ]
+    },
+    {
+     "time": 1.8199999999999998,
+     "hold": 0.9099999999999999,
+     "keys": [
+      {"t": 0.25, "head": 0.14, "chest": 0.12, "aim": 0.26, "hip_y": 1.2},
+      {"t": 0.6, "head": -0.1, "chest": -0.08, "aim": 0.16},
+      {"t": 0.82, "head": 0.03}
+     ]
+    },
+    {
+     "time": 2.6,
+     "hold": 1.6900000000000002,
+     "keys": [
+      {"t": 0.12, "head": -0.1, "aim": 0.06},
+      {"t": 0.3, "head": 0.12, "aim": 0.2, "chest": 0.05},
+      {"t": 0.48, "head": -0.16, "aim": 0.05},
+      {"t": 0.68, "head": 0.1, "aim": 0.22},
+      {"t": 0.86, "chest": -0.08, "head": 0.04}
+     ]
+    }
+   ]
+  },
+  "prowler": {
+   "calm": {
+    "aim": 0.88,
+    "reach": 0.8,
+    "chest": 0.1,
+    "scan": {"head": 0.1, "period": 3.6}
+   },
+   "stance": {"chest": 0.14, "head": -0.1, "hip_drop": 2.0},
+   "enter": [
+    {
+     "time": 0.315,
+     "keys": [
+      {"t": 0.16, "head": -0.24, "chest": -0.05, "hip_y": -0.5},
+      {"t": 0.45, "head": -0.08, "chest": 0.08, "aim": -0.14, "hip_y": 1.6},
+      {"t": 0.75, "chest": 0.03, "aim": 0.04, "hip_y": 0.6}
+     ]
+    },
+    {
+     "time": 0.375,
+     "keys": [
+      {"t": 0.2, "head": -0.1, "chest": -0.16, "reach": -1.8, "hip_y": 0.4},
+      {"t": 0.55, "head": 0.03, "chest": 0.12, "aim": -0.1, "hip_y": 2.0},
+      {"t": 0.8, "chest": 0.03, "hip_y": 0.6}
+     ]
+    },
+    {
+     "time": 0.27,
+     "keys": [
+      {"t": 0.25, "head": -0.14, "chest": 0.12, "aim": 0.16, "hip_y": 1.2},
+      {"t": 0.6, "chest": -0.03, "aim": -0.12, "reach": 1.0, "hip_y": 1.0}
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "time": 1.19,
+     "hold": 0.7,
+     "keys": [
+      {"t": 0.15, "head": -0.14, "chest": -0.05, "aim": 0.1},
+      {"t": 0.38, "head": 0.16, "chest": 0.08, "aim": 0.3},
+      {"t": 0.62, "head": -0.12, "chest": -0.02, "aim": 0.12},
+      {"t": 0.85, "head": 0.06, "chest": -0.05}
+     ]
+    },
+    {
+     "time": 0.9799999999999999,
+     "hold": 0.48999999999999994,
+     "keys": [
+      {"t": 0.25, "head": 0.14, "chest": 0.12, "aim": 0.26, "hip_y": 1.2},
+      {"t": 0.6, "head": -0.1, "chest": -0.08, "aim": 0.16},
+      {"t": 0.82, "head": 0.03}
+     ]
+    },
+    {
+     "time": 1.4,
+     "hold": 0.9099999999999999,
+     "keys": [
+      {"t": 0.12, "head": -0.1, "aim": 0.06},
+      {"t": 0.3, "head": 0.12, "aim": 0.2, "chest": 0.05},
+      {"t": 0.48, "head": -0.16, "aim": 0.05},
+      {"t": 0.68, "head": 0.1, "aim": 0.22},
+      {"t": 0.86, "chest": -0.08, "head": 0.04}
+     ]
+    }
+   ]
+  }
+ }
+}

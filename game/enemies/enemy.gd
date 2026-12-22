@@ -142,6 +142,7 @@ var _is_finishable := false
 var _dying := false
 ## 戒備：被探照無人機等警報引來，剩餘秒數與聚集的地點（世界座標）。
 var _alert_left := 0.0
+var _hover_ready: CombatReadiness  # 飄著的機械的發現與張望（零件式外觀，NE-584）
 var _alert_voiced := false  # 這次交戰已經出過「發現」聲（BG-130）
 var _relaxed_for := 0.0
 ## 受擊叫聲的冷卻：連發子彈打中同一隻敵人時，叫聲不會每發都響。
@@ -300,6 +301,10 @@ func _build_creature() -> void:
 		creature = null
 		return
 	creature.show_behind_parent = true
+	var profile := CombatReadiness.profile_for(data.creature_skin)
+	if profile != &"":
+		_hover_ready = CombatReadiness.new()
+		_hover_ready.use_profile(profile, absi(int(global_position.x) / 7))
 
 
 ## 目前零件動畫的狀態：資料對應的名稱，沒對應就用狀態機同名的動畫。
@@ -320,6 +325,11 @@ func _drive_creature(delta: float) -> void:
 	var params := _body_kick_params()
 	creature.extra_position = params[0]
 	creature.extra_rotation = params[1]
+	if _hover_ready != null:
+		# 飄著的機械沒有手腳：發現時往上一彈再前傾，失去目標時左右張望（NE-584）。瞄準時讓出來，槍口不跟著晃。
+		_hover_ready.update(delta, _alert_left <= 0.0 and data.relaxed_states.has(String(fsm.current)), 6.0, false, is_telegraphing() or _stun_left > 0.0)
+		creature.extra_position += Vector2(0.0, _hover_ready.offset(&"hip_y"))
+		creature.extra_rotation += _hover_ready.offset(&"chest")
 	creature.extra_scale = params[2]
 	creature.set_wear(data.color.lerp(Color.WHITE, 1.0).lerp(DAMAGE_WEAR_COLOR.lightened(0.55), DAMAGE_WEAR * _damage_stage))
 	creature.animate(delta, _creature_state(), velocity, facing, _creature_aim())
@@ -398,6 +408,8 @@ func _build_rig() -> void:
 	_rig_input.two_handed = data.rig_two_handed
 	_rig_input.shield_forward = data.rig_shield
 	_rig_input.run_speed = maxf(40.0, data.move_speed * 2.0)
+	_rig_input.ready_profile = CombatReadiness.profile_for(rig.skin_id)
+	_rig_input.ready_seed = absi(int(global_position.x) / 7 + int(global_position.y) / 16)  # 同一個人每次一樣，站在旁邊的不一樣
 
 
 func _drive_rig(delta: float) -> void:
@@ -409,6 +421,7 @@ func _drive_rig(delta: float) -> void:
 	_rig_input.aim_dir = _rig_aim()
 	_rig_input.staggered = _stun_left > 0.0
 	_rig_input.relaxed = _alert_left <= 0.0 and data.relaxed_states.has(String(fsm.current))
+	_rig_input.ready_yields = is_telegraphing()  # 開始瞄準就把手讓出來，預警的雷射不會跟著晃
 	_rig_input.dead = _dying
 	_update_rig_action()
 	_rig_state(_rig_input)

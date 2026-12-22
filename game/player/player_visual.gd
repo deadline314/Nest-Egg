@@ -4,6 +4,12 @@ extends Node2D
 ## 全年齡化設計：受傷時裝甲零件逐片脫落噴飛，看外觀就知道剩多少生命。
 ## 本節點不翻轉（骨架自己處理面向），疊加特效以世界方向繪製。
 
+## 進戰與收戰（NE-584）：看到多遠的敵人就待戰（像素）、交手中的敵人放寬到多遠、高低差多少以內算、沒事之後再維持幾秒、多久找一次。
+const THREAT_RANGE := 230.0
+const ENGAGED_RANGE := 340.0
+const THREAT_HEIGHT := 72.0
+const COMBAT_HOLD := 3.0
+const THREAT_INTERVAL := 0.15
 const SKIN_ID := "rin"
 const FINISHER_FLASH_TIME := 0.2
 ## 擠壓伸展回彈速度（越大回彈越快）。
@@ -62,6 +68,10 @@ const SECOND_HAND_NEAREST := 0.5
 ## 拿東西時收起了武器外觀，放下後要放回。
 const FirearmMechanism := preload("res://game/rig/firearm_mechanism.gd")
 
+var _combat_hold := 0.0
+var _ready_weapon := "-"
+var _threat_check := 0.0
+var _threatened := false
 var _weapon_visual_id := ""
 var _check_left := 0.0
 var _weapon_visual_mods := 0
@@ -320,6 +330,8 @@ func firing_muzzle() -> Vector2:
 		_sync_aim_pose(player.aim_dir)
 		# Publish the aimed muzzle before the first shot after releasing guard.
 		_input.guard_firearm_weight = 0.0
+		_combat_hold = COMBAT_HOLD
+		rig.animator.readiness.snap_ready()
 		rig.refresh_weapon_aim(_input)
 	return muzzle_global()
 
@@ -687,7 +699,8 @@ func _physics_process(delta: float) -> void:
 	_update_phone(delta)
 	_update_melee_pose()
 	_input.melee_grip = shows_melee_weapon()
-	_input.melee_ready = MeleeData.set_of(player.loadout.active_weapon()).ready_pose() if _input.melee_grip else Vector3.INF
+	_update_readiness(delta)
+	_input.melee_ready = rig.animator.readiness.melee_ready(MeleeData.set_of(player.loadout.active_weapon()).ready_pose()) if _input.melee_grip else Vector3.INF
 	var melee_path := _update_melee_path(delta)
 	_update_melee_feet(delta)
 	# 雙手武器：另一隻手握的點用上一格武器的位置（武器要等骨架動完才知道在哪）。
@@ -716,6 +729,40 @@ func _physics_process(delta: float) -> void:
 	_input.dash_started = false
 	# Real collision and synchronous hitstop must observe this published weapon pose.
 	player.melee.after_visible_pose()
+
+
+## 進戰與收戰（NE-584）：附近看得到敵人、正在交手或剛出手就待戰，其他時候武器放低。只影響姿勢；開火與出招當格就接管。
+func _update_readiness(delta: float) -> void:
+	var held := String(player.loadout.active_weapon().id) if player.holds_melee_weapon() else player.visual_id_of_active_weapon()
+	if held != _ready_weapon:
+		_ready_weapon = held
+		_input.ready_profile = StringName("rin." + held) if not held.is_empty() else &""
+	var busy := player.melee.is_active() or player.is_blocking or Input.is_action_pressed(&"shoot") or _input.hurt or player.state != Player.State.NORMAL
+	_threat_check -= delta
+	if _threat_check <= 0.0:
+		_threat_check = THREAT_INTERVAL
+		_threatened = _sees_threat()
+	if busy or _threatened:
+		_combat_hold = COMBAT_HOLD
+	if player.melee.is_active():
+		rig.animator.readiness.snap_ready()
+	_combat_hold = maxf(0.0, _combat_hold - delta)
+	_input.relaxed = _combat_hold <= 0.0 and not player.is_crouching
+	_input.ready_yields = busy or player.is_reloading()
+
+
+## 潛行中的敵人不算：主角先舉起武器會洩漏對方的位置。
+func _sees_threat() -> bool:
+	for node in get_tree().get_nodes_in_group(&"enemies"):
+		var enemy := node as Enemy
+		if enemy == null or enemy.is_dying() or not enemy.is_visible_in_tree():
+			continue
+		var away := enemy.global_position - player.global_position
+		if enemy.is_engaged() and absf(away.x) < ENGAGED_RANGE and absf(away.y) < THREAT_HEIGHT * 2.0:
+			return true
+		if absf(away.x) < THREAT_RANGE and absf(away.y) < THREAT_HEIGHT and not (enemy is Stalker):
+			return true
+	return false
 
 
 func _update_guard_pose(delta: float) -> void:

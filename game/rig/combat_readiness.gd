@@ -1,0 +1,246 @@
+class_name CombatReadiness
+extends RefCounted
+## 進戰、待戰、收戰的動作（NE-584）：只疊加在骨架原本的姿勢上，不佔用時間、不影響任何判定與操作。
+##
+## 三段：平靜（武器放低）→ 進戰（舉起武器、壓低重心，播一次進戰動作）→ 平靜（先張望，再放下）。
+## 內容全在 res://art/rigs/readiness.json：profiles 是一種人的整套動作，skins 指定敵人外觀用哪一套。
+##   calm：放低武器時的 aim（槍口朝下的弧度）、reach（手伸多遠的倍率）、chest、head（弧度）、melee（近戰武器 [x, y, 角度]）、
+##         scan（巡邏時張望：head 幅度、period 秒）。
+##   stance：待戰的站姿，加在待機上：chest、head、hip_drop（骨盆下降像素）、feet（前腳、後腳前後各跨多少像素）。
+##   enter／leave：動作清單，每個人依自己的編號固定用其中一個；keys 依時間 t（0～1）排，沒寫的頻道是 0：
+##         aim、reach、chest、head、hip_y、wrist（近戰武器的角度）。leave 的 hold 是張望幾秒後才放下武器。
+## 沒有指定 profile 的角色（過場、場景人物）只有原本的「放低武器」，和以前相同。
+
+const PATH := "res://art/rigs/readiness.json"
+const CHANNELS: Array[StringName] = [&"aim", &"reach", &"chest", &"head", &"hip_y", &"wrist"]
+const ARM_CHANNELS := 2  # 前兩個頻道會動到槍口
+## 平靜不到這麼久又進戰：直接舉起武器，不重播進戰動作。
+const REPLAY_REST := 2.0
+## 交戰不到這麼久就結束：直接放下，不張望。
+const SEARCH_AFTER := 1.0
+const RAISE_SPEED := 7.0
+const LOWER_SPEED := 2.6
+const YIELD_SPEED := 12.0
+const STEP_LIFT := 2.2
+const SPEED_SPREAD := 0.18
+
+## 放低武器的程度：0＝待戰、1＝平靜。
+var calm := 0.0
+
+var _profile: Dictionary = {}
+var _profile_id := &""
+var _seed := 0
+var _pace := 1.0
+var _was_relaxed := true
+var _calm_for := INF
+var _engaged_for := 0.0
+var _lower_wait := 0.0
+var _clip: Dictionary = {}
+var _clip_t := 0.0
+var _body_w := 0.0
+var _arm_w := 0.0
+var _values := PackedFloat32Array()
+var _time := 0.0
+var _stand := 1.0  # 身體壓低站開的程度：武器瞬間到位時，身體仍然是一步一步跟上
+var _step := 1.0  # 兩腳跨開的程度；出招時腳踩在原地，不跟著換站姿
+
+
+func _init() -> void:
+	_values.resize(CHANNELS.size())
+
+
+## 敵人的外觀用哪一套；沒有登記的外觀回傳空的（沿用原本的放低武器）。
+static func profile_for(skin_id: String) -> StringName:
+	return StringName(str((RigLibrary.load_json(PATH).get("skins", {}) as Dictionary).get(skin_id, "")))
+
+
+## 換了一套（換武器、換外觀）才重新讀；讀不到時記錄一次並退回原本的行為。
+func use_profile(id: StringName, seed_value := 0) -> void:
+	if id == _profile_id and seed_value == _seed:
+		return
+	_profile_id = id
+	_seed = seed_value
+	_pace = 1.0 + SPEED_SPREAD * (float(absi(seed_value) % 7) / 3.0 - 1.0)
+	_profile = {}
+	_clip = {}
+	if id == &"":
+		return
+	var found: Variant = (RigLibrary.load_json(PATH).get("profiles", {}) as Dictionary).get(String(id))
+	if found is Dictionary:
+		_profile = found
+	else:
+		RigLibrary.report_once("readiness:%s" % id, "[CombatReadiness] %s 沒有「%s」這一套進戰動作，只放低武器。" % [PATH, id])
+
+
+func has_profile() -> bool:
+	return not _profile.is_empty()
+
+
+## yields：手被別的事接管（開火、換彈、出招、預警瞄準），立刻讓出；rushed：整個身體都要讓出（衝刺、跳、受擊）。
+## planted：腳正踩在原地出招，等招式做完才換站位。
+func update(delta: float, relaxed: bool, legacy_speed: float, yields := false, rushed := false, planted := false) -> void:
+	_time += delta
+	if _profile.is_empty():
+		calm = move_toward(calm, 1.0 if relaxed else 0.0, legacy_speed * delta)
+		return
+	if relaxed:
+		if not _was_relaxed:
+			_calm_for = 0.0
+			_clip = {}
+			if _engaged_for >= SEARCH_AFTER:
+				_play(&"leave")
+			_lower_wait = float(_clip.get("hold", 0.0)) / _pace
+		_calm_for += delta
+		_lower_wait -= delta
+		if _lower_wait <= 0.0:
+			calm = move_toward(calm, 1.0, LOWER_SPEED * delta)
+	else:
+		if _was_relaxed:
+			_engaged_for = 0.0
+			_clip = {}
+			if _calm_for >= REPLAY_REST:
+				_play(&"enter")
+		_engaged_for += delta
+		calm = move_toward(calm, 0.0, RAISE_SPEED * delta)
+	_was_relaxed = relaxed
+	_stand = _follow(_stand, delta)
+	if not planted:
+		_step = _follow(_step, delta)
+	_advance_clip(delta, yields, rushed)
+
+
+func _follow(value: float, delta: float) -> float:
+	var goal := 1.0 - calm
+	return move_toward(value, goal, (RAISE_SPEED if goal > value else LOWER_SPEED) * delta)
+
+
+## 這一格就要開火或出招：武器立刻到位，不等動作播完。
+func snap_ready() -> void:
+	calm = 0.0
+	_clip = {}
+	_arm_w = 0.0
+	_values[0] = 0.0
+	_values[1] = 0.0
+
+
+func reset(relaxed: bool) -> void:
+	calm = 1.0 if relaxed else 0.0
+	_was_relaxed = relaxed
+	_stand = 1.0 - calm
+	_step = _stand
+	_calm_for = INF
+	_engaged_for = 0.0
+	_clip = {}
+	_values.fill(0.0)
+
+
+## 放低的程度（緩入緩出）；沒有指定一套動作的角色維持原本的直線。
+func lowered() -> float:
+	return smoothstep(0.0, 1.0, calm) if not _profile.is_empty() else calm
+
+
+func is_playing() -> bool:
+	return not _clip.is_empty()
+
+
+func calm_value(key: String, fallback: float) -> float:
+	return float((_profile.get("calm", {}) as Dictionary).get(key, fallback)) if not _profile.is_empty() else fallback
+
+
+func offset(channel: StringName) -> float:
+	return _values[CHANNELS.find(channel)]
+
+
+func chest() -> float:
+	return lerpf(calm_value("chest", 0.0), _stance("chest"), _eased()) + _values[2]
+
+
+func head() -> float:
+	return lerpf(calm_value("head", 0.0) + _scan(), _stance("head"), _eased()) + _values[3]
+
+
+func hip_drop() -> float:
+	return _stance("hip_drop") * _eased() + _values[4]
+
+
+func _eased() -> float:
+	return smoothstep(0.0, 1.0, _stand)
+
+
+func reach_scale() -> float:
+	return lerpf(1.0, calm_value("reach", 1.0), lowered())
+
+
+## 待戰站姿兩腳多跨開的距離與抬腳高度（x 前腳、y 前腳抬起、z 後腳、w 後腳抬起）；前腳先跨、後腳後到。
+func feet() -> Vector4:
+	var spread: Variant = (_profile.get("stance", {}) as Dictionary).get("feet") if not _profile.is_empty() else null
+	if not (spread is Array and (spread as Array).size() >= 2):
+		return Vector4.ZERO
+	var front := smoothstep(0.0, 0.6, _step)
+	var back := smoothstep(0.4, 1.0, _step)
+	return Vector4(float(spread[0]) * front, STEP_LIFT * 4.0 * front * (1.0 - front), float(spread[1]) * back, STEP_LIFT * 4.0 * back * (1.0 - back))
+
+
+## 近戰武器的拿法：平靜時垂在身側，待戰時回到武器自己的架勢。
+func melee_ready(ready: Vector3) -> Vector3:
+	var low: Variant = (_profile.get("calm", {}) as Dictionary).get("melee") if not _profile.is_empty() else null
+	if not ready.is_finite() or not (low is Array and (low as Array).size() >= 3):
+		return ready
+	var rest := Vector3(float(low[0]), float(low[1]), float(low[2]))
+	return ready.lerp(rest, lowered()) + Vector3(0.0, 0.0, _values[5])
+
+
+func _stance(key: String) -> float:
+	return float((_profile.get("stance", {}) as Dictionary).get(key, 0.0)) if not _profile.is_empty() else 0.0
+
+
+## 巡邏時張望：兩個不同週期疊起來，每個人的相位不同。
+func _scan() -> float:
+	if _profile.is_empty():
+		return 0.0
+	var scan: Variant = (_profile.get("calm", {}) as Dictionary).get("scan")
+	if not scan is Dictionary:
+		return 0.0
+	var period := maxf(1.0, float((scan as Dictionary).get("period", 5.0))) / _pace
+	var phase := _time * TAU / period + float(_seed % 13)
+	return float((scan as Dictionary).get("head", 0.0)) * (0.65 * sin(phase) + 0.35 * sin(phase * 0.37 + 1.3))
+
+
+func _play(kind: StringName) -> void:
+	var clips: Variant = _profile.get(String(kind))
+	if not (clips is Array and not (clips as Array).is_empty()):
+		return
+	_clip = (clips as Array)[absi(_seed) % (clips as Array).size()]
+	_clip_t = 0.0
+	_body_w = 1.0
+	_arm_w = 1.0
+
+
+func _advance_clip(delta: float, yields: bool, rushed: bool) -> void:
+	if _clip.is_empty():
+		for i in _values.size():
+			_values[i] = move_toward(_values[i], 0.0, absf(_values[i]) * minf(1.0, YIELD_SPEED * delta))
+		return
+	_clip_t += delta * _pace / maxf(0.05, float(_clip.get("time", 0.4)))
+	if rushed:
+		_body_w = move_toward(_body_w, 0.0, YIELD_SPEED * delta)
+	if yields or rushed:
+		_arm_w = move_toward(_arm_w, 0.0, YIELD_SPEED * delta)
+	for i in _values.size():
+		_values[i] = _sample(CHANNELS[i]) * (_arm_w if i < ARM_CHANNELS else _body_w)
+	if _clip_t >= 1.0 or _body_w <= 0.0:
+		_clip = {}
+
+
+func _sample(channel: StringName) -> float:
+	var keys: Array = _clip.get("keys", [])
+	var from_t := 0.0
+	var from_v := 0.0
+	for key: Dictionary in keys:
+		var at := float(key.get("t", 0.0))
+		var value := float(key.get(channel, 0.0))
+		if _clip_t <= at:
+			return lerpf(from_v, value, smoothstep(0.0, 1.0, (_clip_t - from_t) / maxf(0.001, at - from_t)))
+		from_t = at
+		from_v = value
+	return lerpf(from_v, 0.0, smoothstep(from_t, 1.0, _clip_t)) if from_t < 1.0 else 0.0

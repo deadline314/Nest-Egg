@@ -71,6 +71,10 @@ var hurt := false
 var hurt_scale := 1.0
 ## 放鬆（沒發現玩家）：武器自然垂下（低持槍），發現後才舉起；動畫器自己平滑過渡。
 var relaxed := false
+## 進戰與收戰用哪一套動作（CombatReadiness，空的＝只放低武器）、這個人的編號（決定用哪一個變化與快慢）、手是不是正被別的事佔用。
+var ready_profile := &""
+var ready_seed := 0
+var ready_yields := false
 ## 受擊方向：+1＝從正面來（身體後仰）、-1＝從背後來（身體前傾）。
 var hurt_dir := 1.0
 ## 死亡時最後一擊的方向（-1＝從背後來，後倒的角色改成向前撲）與力道（0 輕擊～1 重擊：倒得更快、更用力）。
