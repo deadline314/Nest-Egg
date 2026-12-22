@@ -25,7 +25,6 @@ const POUNCE_MAX_SPEED := 260.0
 const POUNCE_MIN_AIR := 0.2
 const MISSILE_SOURCE := &"boss_missile"
 const MISSILE_COLOR := Color(1.0, 0.45, 0.2)
-const CHAIN_LINKS := 18
 ## 每個頭目共用的回饋（沒有說話者，NE-485 故事線的講法）。
 const OPEN_POWER_TEXT: Dictionary[String, String] = {
 	"ja": "背中の電源が見えた。",
@@ -1292,38 +1291,6 @@ func _draw_overlay() -> void:
 		_draw_leash(true)  # 繃斷前：鍊子拉直發亮
 	elif pattern.leash_length > 0.0:
 		_draw_chain_stub()
-	if fsm.is_in(&"windup"):
-		var t := 1.0 - clampf(_telegraph_left / maxf(0.01, telegraph_seconds(_move_id)), 0.0, 1.0)
-		match StringName(_move()["kind"]):
-			&"lunge":
-				_draw_lunge_path(t)
-			&"burst":
-				var from := to_local(_muzzle())
-				var locked := is_aim_locked()
-				# 鎖定時變亮變實（不是變粗的光束），HDR 泛光下也不蓋住玩家與落點。
-				var color := Color(LightKit.glow(Palette.DANGER, 1.7 if locked else 0.9 + 0.6 * t), 0.85 if locked else 0.2 + 0.4 * t)
-				draw_line(from, from + _aim_dir * 180.0, color, 1.0)
-				if locked:
-					draw_circle(from, 2.0, LightKit.glow(Palette.DANGER, 2.0))
-			&"bark":
-				var head := to_local(_head_point())
-				draw_arc(head, 6.0 + 10.0 * t, 0.0, TAU, 20, Color(LightKit.glow(Palette.WARNING, 2.0), 0.3 + 0.5 * t), 1.5)
-			&"pounce":
-				_draw_shadow(Vector2(_pounce_x, global_position.y), t)
-			&"slam":
-				_draw_slam_zone(t)
-			&"fan":
-				_draw_fan_lines(t)
-			&"rush":
-				var color := Color(LightKit.glow(Palette.DANGER, 1.2 + t), 0.3 + 0.4 * t)
-				draw_line(Vector2(0, -2), Vector2(_rush_x - global_position.x, -2), color, 2.0)
-	if not _marks.is_empty():
-		var t := 1.0 - clampf(_telegraph_left / maxf(0.01, telegraph_seconds(_move_id)), 0.0, 1.0)
-		var radius := _param("radius", 22.0)
-		for mark in _marks:
-			var at := to_local(mark)
-			draw_arc(at, radius, 0.0, TAU, 28, Color(LightKit.glow(Palette.DANGER, 1.6), 0.5 + 0.4 * t), 1.5)
-			draw_arc(at, radius * (1.0 - t), 0.0, TAU, 20, Color(LightKit.glow(Palette.DANGER, 2.2), 0.7), 1.0)
 	_draw_custom()
 	_draw_open_parts()
 
@@ -1332,18 +1299,10 @@ func _draw_overlay() -> void:
 func _draw_leash(straining := false) -> void:
 	var start := to_local(_anchor + Vector2(0, -10))
 	var end := to_local(_chain_end())
-	var span := start.distance_to(end)
-	var slack := 0.0 if straining else clampf(1.0 - span / maxf(1.0, pattern.leash_length + 40.0), 0.0, 1.0)
+	var slack := 0.0 if straining else clampf(1.0 - start.distance_to(end) / maxf(1.0, pattern.leash_length + 40.0), 0.0, 1.0)
 	var taut := straining or (fsm.is_in(&"yanked") and _yanked_recently)
-	# 拉直時發亮但不洗白（NE-484：2.2 會在胸前畫出一條全白的線）
-	var color := LightKit.glow(Palette.WARNING, 1.4) if taut else Color(0.55, 0.55, 0.6, 0.95)
-	var sag := Vector2(0, 46.0 * slack)
-	var previous := start
-	for i in range(1, CHAIN_LINKS + 1):
-		var u := float(i) / CHAIN_LINKS
-		var point := start.lerp(end, u) + sag * 4.0 * u * (1.0 - u)
-		draw_line(previous, point, color, 2.0 if i % 2 == 0 else 1.0)
-		previous = point
+	# 拉直時燒得發燙但不洗白（NE-484：太亮會在胸前畫出一條全白的線）。
+	GearArt.draw_chain(self, start, end, 46.0 * slack, Color(1.5, 1.05, 0.7) if taut else Color.WHITE)
 	for side: float in [-1.0, 1.0]:
 		_draw_leash_mark(to_local(Vector2(_anchor.x + side * pattern.leash_length, global_position.y)), side)
 
@@ -1351,89 +1310,87 @@ func _draw_leash(straining := false) -> void:
 ## 鍊斷之後：項圈上垂著一小截斷鍊（提醒牠已經不受地盤限制）。
 func _draw_chain_stub() -> void:
 	var start := to_local(_chain_end())
-	var end := start + Vector2(-facing * 4.0, CHAIN_STUB)
-	var color := Color(0.55, 0.55, 0.6, 0.95)
-	const LINKS := 4
-	var previous := start
-	for i in range(1, LINKS + 1):
-		var point := start.lerp(end, float(i) / LINKS)
-		draw_line(previous, point, color, 2.0 if i % 2 == 0 else 1.0)
-		previous = point
+	GearArt.draw_chain(self, start, start + Vector2(-facing * 4.0, CHAIN_STUB))
 
 
 ## 鍊子盡頭的地面標記：地上一段黃黑相間的警示帶，加一根短樁（往地盤外側延伸，玩家站在帶子外面就安全）。
 func _draw_leash_mark(edge: Vector2, side: float) -> void:
-	const STRIPES := 6
-	const STRIPE := 4.0
-	for i in STRIPES:
-		var x := edge.x + side * i * STRIPE
-		var color := LightKit.glow(Palette.WARNING, 1.3) if i % 2 == 0 else Color(0.06, 0.06, 0.07)
-		draw_rect(Rect2(Vector2(minf(x, x + side * STRIPE), edge.y - 2.0), Vector2(STRIPE, 2.0)), color)
-	draw_line(edge + Vector2(0, -2.0), edge + Vector2(0, -12.0), LightKit.glow(Palette.WARNING, 1.6), 2.0)
-	draw_line(edge + Vector2(0, -12.0), edge + Vector2(-side * 3.0, -12.0), LightKit.glow(Palette.WARNING, 1.6), 2.0)
+	GearArt.fit(self, &"hazard_paint", Rect2(Vector2(minf(edge.x, edge.x + side * 26.0), edge.y - 2.6), Vector2(26.0, 4.2)))
+	GearArt.fit(self, &"stake", Rect2(edge + Vector2(-3.2, -16.0), Vector2(4.8, 17.0)))
 
 
-func _draw_lunge_path(t: float) -> void:
-	var from := Vector2(0, -2)
-	var to := Vector2(_lunge_end_x - global_position.x, -2)
-	# line_glow：最亮時的倍率；場地很暗的頭目調低一點，線才不會比人還亮。
-	var glow := _param("line_glow", 2.4)
-	var color := Color(LightKit.glow(Palette.DANGER, lerpf(minf(1.2, glow), glow, t)), 0.25 + 0.5 * t)
-	draw_line(from, from.lerp(to, minf(1.0, t * 1.6)), color, 2.0)
+func _show_telegraph() -> void:
+	if fsm.is_in(&"windup"):
+		_show_windup(_windup_amount())
+	if not _marks.is_empty():
+		var radius := _param("radius", 22.0)
+		for mark in _marks:
+			telegraph_fx().ground(mark + Vector2(-radius, 0), mark + Vector2(radius, 0), 0.3 + 0.7 * _windup_amount(), Palette.WARNING, 22.0)
+	_show_open_parts()
+
+
+## 預兆走到哪裡（0～1）。
+func _windup_amount() -> float:
+	return 1.0 - clampf(_telegraph_left / maxf(0.01, telegraph_seconds(_move_id)), 0.0, 1.0)
+
+
+## 每一種招式的預警都用真的現象：會衝過、踩到、打到的地面先震起塵土，會射擊的先亮雷射。
+func _show_windup(t: float) -> void:
+	match StringName(_move()["kind"]):
+		&"lunge":
+			_show_lunge_path(t)
+		&"burst":
+			_aim_beam(_muzzle(), _aim_dir, lerpf(0.5, 1.0, t) if is_aim_locked() else 0.0)
+		&"bark":
+			telegraph_fx().charge(_head_point(), 0.7 * t, Palette.WARNING, 9.0)
+			telegraph_fx().ground(global_position + Vector2(-data.body_size.x * 0.7, 0), global_position + Vector2(data.body_size.x * 0.7, 0), t)
+		&"pounce":
+			var half := data.body_size.x * 0.5
+			var landing := Vector2(_pounce_x, global_position.y)
+			telegraph_fx().ground(landing + Vector2(-half, 0), landing + Vector2(half, 0), 0.3 + 0.7 * t, Palette.WARNING, 22.0)
+		&"slam":
+			var rect := slam_rect()
+			telegraph_fx().ground(global_position + Vector2(rect.position.x, 0), global_position + Vector2(rect.end.x, 0), 0.3 + 0.7 * t, Palette.WARNING, 20.0)
+		&"fan":
+			_show_fan(t)
+		&"rush":
+			telegraph_fx().ground(global_position, Vector2(_rush_x, global_position.y), 0.25 + 0.6 * t)
+
+
+## 衝撞的路線：地面從腳前一路震到停下的地方；會撞牆或扯到鍊子時，盡頭震得更高。
+func _show_lunge_path(t: float) -> void:
+	var from := global_position
+	var to := Vector2(_lunge_end_x, global_position.y)
+	telegraph_fx().ground(from, from.lerp(to, minf(1.0, 0.35 + t)), 0.25 + 0.75 * t)
 	if _lunge_hits_leash or _lunge_crashes:
 		var front := to + Vector2(facing * _param("front", data.body_size.x * 0.5), 0) if _lunge_crashes else to
-		draw_line(front + Vector2(0, -12), front + Vector2(0, 2), Color(LightKit.glow(Palette.WARNING, 2.0), 0.4 + 0.5 * t), 2.0)
+		telegraph_fx().ground(front + Vector2(-8, 0), front + Vector2(8, 0), t, Palette.WARNING, 30.0)
 
 
-## 蓄力重擊的預兆：地上的判定區從腳邊往前填滿，越接近出招越亮（紅＝要打到你）。
-func _draw_slam_zone(t: float) -> void:
-	var rect := slam_rect()
-	var width := rect.size.x * minf(1.0, t * 1.3)
-	var from_x := rect.position.x if facing > 0 else rect.end.x - width
-	var color := Color(LightKit.glow(Palette.DANGER, 1.0 + 1.4 * t), 0.25 + 0.5 * t)
-	draw_rect(Rect2(Vector2(from_x, -3.0), Vector2(width, 3.0)), color)
-	var edge := rect.end.x if facing > 0 else rect.position.x
-	draw_line(Vector2(edge, -1.0), Vector2(edge, -10.0 - 8.0 * t), color, 1.5)
+## 徒手撒出去的扇形：靠甩手的動作看方向，手上那一疊先反光，鎖定後明顯變亮。
+func _show_fan(t: float) -> void:
+	telegraph_fx().glint(_muzzle(), lerpf(0.75, 1.0, t) if is_aim_locked() else 0.45 * t, Palette.WARNING, 11.0 if is_aim_locked() else 8.0)
 
 
-## 扇形投擲的預兆：扇形的左右兩條邊線，鎖定後變亮變實。
-func _draw_fan_lines(t: float) -> void:
-	var origin := to_local(_muzzle())
-	var spread := deg_to_rad(clampf(_param("spread", 40.0), 0.0, 120.0))
-	var locked := is_aim_locked()
-	var color := Color(LightKit.glow(Palette.DANGER, 1.6 if locked else 0.9 + 0.5 * t), 0.7 if locked else 0.2 + 0.35 * t)
-	for side: float in [-0.5, 0.5]:
-		draw_line(origin, origin + _aim_dir.rotated(spread * side) * 70.0, color, 1.0)
-
-
-func _draw_shadow(world: Vector2, t: float) -> void:
-	var at := to_local(world)
-	var width := 14.0 + 14.0 * t
-	draw_set_transform(at, 0.0, Vector2(1.0, 0.3))
-	draw_circle(Vector2.ZERO, width, Color(0.0, 0.0, 0.0, 0.25 + 0.35 * t))
-	draw_arc(Vector2.ZERO, width, 0.0, TAU, 24, Color(LightKit.glow(Palette.DANGER, 1.5), 0.5), 1.5)
-	draw_set_transform(Vector2.ZERO)
-
-
-## 顏色語言：打開的部位（現在打得到的弱點）亮橙色脈動光，讓「現在打這裡」一眼看得出來。
-## 一直打開的部位（例如人形頭目的頭）不畫任何標記：頭上常駐的圈像光環，也違反「敵人身上的介面標記要克制」（NE-262）。
+## （可選）子類別自己畫的弱點標記。
 func _draw_open_parts() -> void:
-	var pulse := 0.5 + 0.5 * sin(_anim_time * 18.0)
+	pass
+
+
+## 打開的部位（現在打得到的弱點）裡面的線路露出來：亮橙色的光與跳動的電弧，讓「現在打這裡」一眼看得出來。
+## 一直打開的部位（例如人形頭目的頭）不加任何提示：敵人身上的介面標記要克制（NE-262）。
+func _show_open_parts() -> void:
 	for id: StringName in _parts_by_id:
-		if not is_part_open(id):
-			continue
-		var box := _parts_by_id[id]
-		var at := box.shape_offset()
-		if str(pattern.parts_open.get(id, "always")) == "always":
-			continue
-		_draw_open_part_marker(at, pulse, float(pattern.parts_marker.get(id, 1.0)))
+		if is_part_open(id) and str(pattern.parts_open.get(id, "always")) != "always":
+			_show_open_part(global_position + _parts_by_id[id].shape_offset(), float(pattern.parts_marker.get(id, 1.0)))
 
 
 ## strength：資料 parts.<id>.marker，調暗時同時縮小，泛光不蓋掉部位周圍的姿勢。
-func _draw_open_part_marker(at: Vector2, pulse: float, strength := 1.0) -> void:
-	var size := lerpf(0.55, 1.0, strength)
-	draw_circle(at, (5.0 + pulse * 2.0) * size, Color(LightKit.glow(Palette.WARNING, maxf(1.0, 2.6 * strength)), 0.45 * strength))
-	draw_arc(at, (8.0 + pulse * 2.0) * size, 0.0, TAU, 20, LightKit.glow(Palette.WARNING, maxf(1.0, 3.0 * strength)), 1.5)
+func _show_open_part(at: Vector2, strength := 1.0) -> void:
+	var pulse := 0.5 + 0.5 * sin(_anim_time * 18.0)
+	var size := lerpf(4.0, 8.0, strength)
+	telegraph_fx().charge(at, (0.3 + 0.25 * pulse) * lerpf(0.6, 1.0, strength), Palette.WARNING, size)
+	telegraph_fx().arc(at + Vector2(-size, -size * 0.6), at + Vector2(size, size * 0.7), (0.3 + 0.3 * pulse) * strength, Palette.WARNING, size * 0.8)
 
 
 ## 骨架載入失敗時的程式繪製：一塊機甲身體與發光的眼睛。

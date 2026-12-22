@@ -16,6 +16,7 @@ const HEAD_OFFSET := 104.0
 const PIP := 4.0
 const PIP_GAP := 2.0
 
+var _fx: TelegraphFx
 var label := "標記"
 ## 亮著的地墊上寫的字（空白就不寫）。
 var pad_label := ""
@@ -155,6 +156,7 @@ func _physics_process(delta: float) -> void:
 	_tick_pads(delta)
 	if stacks > 0 and _lit >= 0 and _player_on(_lit):
 		_use_pad(_lit, true)
+	_show_marks()
 	queue_redraw()
 
 
@@ -292,36 +294,40 @@ func _draw() -> void:
 		_draw_pips(_player.global_position + Vector2(0, -HEAD_OFFSET))
 
 
-## 地墊：亮著是白色光面，暗著是灰色；白框分成 max 段，亮起的段數＝目前層數（踩下去清掉幾層）。
+## 亮著的地墊上方寫著怎麼用。
 func _draw_pad(pad: Dictionary) -> void:
 	var pos: Vector2 = pad["pos"]
-	if pos == Vector2.INF:
+	if pos == Vector2.INF or not bool(pad["lit"]) or _font == null or pad_label.is_empty():
 		return
-	var lit := bool(pad["lit"])
-	var left := pos.x - PAD_WIDTH * 0.5
-	var fill := LightKit.glow(Palette.WHITE, 1.6) if lit else Color(0.32, 0.33, 0.36, 0.9)
-	draw_rect(Rect2(Vector2(left, pos.y - 3.0), Vector2(PAD_WIDTH, 3.0)), Color(fill, 0.85 if lit else 0.6))
-	var segment := PAD_WIDTH / float(max_stacks)
-	for s in max_stacks:
-		var on := lit and s < stacks
-		var color := LightKit.glow(Palette.WHITE, 2.2) if on else Color(0.85, 0.85, 0.85, 0.35 if lit else 0.15)
-		draw_line(Vector2(left + s * segment + 0.5, pos.y - 5.0), Vector2(left + (s + 1) * segment - 0.5, pos.y - 5.0), color, 1.0)
-	if lit and _font != null and not pad_label.is_empty():
-		var size := _font.get_string_size(pad_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8)
-		draw_string(_font, Vector2(pos.x - size.x * 0.5, pos.y - 8.0), pad_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(LightKit.glow(Palette.WHITE, 1.4), 0.9))
+	var size := _font.get_string_size(pad_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8)
+	draw_string(_font, Vector2(pos.x - size.x * 0.5, pos.y - 8.0), pad_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(LightKit.glow(Palette.WHITE, 1.4), 0.9))
 
 
-## 玩家頭上：max 格小方塊，疊幾層亮幾格（紅橙＝下一擊會更痛），旁邊寫標記名稱。
+## 亮著的地墊：兩端與中間的燈排成一列，亮起的盞數＝目前層數（踩下去清掉幾層），地面透出白光；暗著時只剩微弱的燈。
+func _show_marks() -> void:
+	if _fx == null:
+		_fx = TelegraphFx.attach(self)
+	for pad in _pads:
+		var pos: Vector2 = pad["pos"]
+		if pos == Vector2.INF:
+			continue
+		var lit := bool(pad["lit"])
+		var left := pos + Vector2(-PAD_WIDTH * 0.5, 0.0)
+		if lit:
+			_fx.ground(left, left + Vector2(PAD_WIDTH, 0.0), 0.35, Palette.WHITE, 9.0)
+		for s in max_stacks:
+			var on := lit and s < stacks
+			_fx.charge(left + Vector2(PAD_WIDTH * (s + 0.5) / float(max_stacks), -2.0), 0.9 if on else 0.2, Palette.WHITE, 5.0 if lit else 3.5)
+	if stacks > 0 and is_instance_valid(_player):
+		var width := max_stacks * PIP + (max_stacks - 1) * PIP_GAP
+		for s in max_stacks:
+			var at := _player.global_position + Vector2(-width * 0.5 + s * (PIP + PIP_GAP) + PIP * 0.5, -HEAD_OFFSET - PIP * 0.5)
+			_fx.charge(at, 0.95 if s < stacks else 0.15, Palette.DANGER if s < stacks else Palette.WHITE, PIP * (1.3 if s < stacks else 0.9))
+
+
+## 玩家頭上的標記名稱與層數；一層一盞燈（_show_marks）。
 func _draw_pips(at: Vector2) -> void:
-	var width := max_stacks * PIP + (max_stacks - 1) * PIP_GAP
-	var left := at.x - width * 0.5
 	var warn := LightKit.glow(Palette.DANGER, 1.8)
-	for s in max_stacks:
-		var rect := Rect2(Vector2(left + s * (PIP + PIP_GAP), at.y - PIP), Vector2(PIP, PIP))
-		if s < stacks:
-			draw_rect(rect, warn)
-		else:
-			draw_rect(rect, Color(0.8, 0.8, 0.8, 0.35), false, 1.0)
 	if _font != null:
 		var text := "%s ×%d" % [label, stacks]
 		var size := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8)

@@ -295,7 +295,6 @@ func _aim_tick(_delta: float) -> void:
 	if not _is_locked():
 		_face_target()
 		_aim = (_target_point() - _peek_origin()).normalized()
-	_aim_beam(_peek_origin(), _aim, _lock_amount())
 	if not is_telegraphing():
 		_shoot(data.projectile, _aim, _peek_origin())
 		fsm.transition(&"recover")
@@ -318,9 +317,9 @@ func _is_locked() -> bool:
 	return fsm.time_in_state >= data.telegraph_time * TRACK_RATIO
 
 
-## 雷射的鎖定程度：追瞄時 0，一鎖定就明顯變亮，到開火前全亮。
-func _lock_amount() -> float:
-	return lerpf(0.55, 1.0, telegraph_progress()) if _is_locked() else 0.0
+func _show_telegraph() -> void:
+	if fsm.is_in(&"aim"):
+		_aim_beam(_peek_origin(), _aim, _lock_from(TRACK_RATIO))
 
 
 func _draw_body(color: Color) -> void:

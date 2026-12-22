@@ -217,15 +217,9 @@ func _play_death() -> void:
 
 
 ## 地面隆起預告：落點的土堆越來越高，並畫出冒出的範圍。
-func _draw_overlay() -> void:
-	if not fsm.is_in(&"rumble"):
-		return
-	var progress := 1.0 - _telegraph_left / maxf(0.01, data.telegraph_time)
-	var at := to_local(_spot)
-	var color := LightKit.glow(Palette.DANGER, 1.0 + progress)
-	color.a = 0.4 + 0.5 * progress
-	draw_arc(at + Vector2(0, 1), SPOT_RADIUS * (0.6 + 0.4 * progress), PI, TAU, 14, color, 1.5)
-	draw_line(at + Vector2(-SPOT_RADIUS, 1), at + Vector2(SPOT_RADIUS, 1), color, 1.0)
+func _show_telegraph() -> void:
+	if fsm.is_in(&"rumble"):
+		telegraph_fx().ground(_spot + Vector2(-SPOT_RADIUS, 0), _spot + Vector2(SPOT_RADIUS, 0), 0.3 + 0.7 * telegraph_progress(), Palette.WARNING, 22.0)
 
 
 func _draw_body(_color: Color) -> void:

@@ -184,22 +184,19 @@ func _rig_state(input: RigInput) -> void:
 	input.two_handed = false
 
 
-## 預兆：地上畫出判定框（越接近出招越亮），讓玩家看得出攻擊的外型、範圍與高低。
-func _draw_telegraph_band() -> void:
-	var t := clampf(fsm.time_in_state / maxf(0.01, data.telegraph_time), 0.0, 1.0)
-	var rect := _strike_rect()
-	var fill := LightKit.glow(Palette.DANGER, 0.8 + 0.8 * t)
-	fill.a = 0.1 + 0.22 * t
-	draw_rect(rect, fill)
-	var edge := LightKit.glow(Palette.DANGER, 1.0 + 1.2 * t)
-	edge.a = 0.35 + 0.5 * t
-	draw_rect(rect, edge, false, 1.0)
-
-
 func _draw_overlay() -> void:
-	if fsm.is_in(&"windup"):
-		_draw_telegraph_band()
 	_draw_weapon()
+
+
+## 近戰的預警只靠身體蓄力與武器反光，地上不畫範圍。
+func _show_telegraph() -> void:
+	if fsm.is_in(&"windup"):
+		telegraph_fx().glint(to_global(_weapon_tip()), clampf(fsm.time_in_state / maxf(0.01, data.telegraph_time), 0.0, 1.0))
+
+
+## 武器前端（本地座標）：蓄力時反光的地方。
+func _weapon_tip() -> Vector2:
+	return _hand_point() + _hand_dir() * 14.0
 
 
 ## 武器外觀（各子類別覆寫）；骨架的前手位置用 _hand_point()。

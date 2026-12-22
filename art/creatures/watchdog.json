@@ -190,7 +190,7 @@
   },
   {
    "name": "head",
-   "file": "head.png",
+   "file": "head.png", "eye": [159, 121],
    "pivot": [
     39,
     178

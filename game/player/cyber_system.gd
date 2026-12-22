@@ -46,12 +46,15 @@ func _exit_tree() -> void:
 ## 超頻中身上飄出火花的間隔（秒）。
 const OVERCLOCK_SPARK_INTERVAL := 0.14
 var _overclock_spark_left := 0.0
+var _fx: TelegraphFx
 
 
 func _physics_process(delta: float) -> void:
 	_time += delta
 	if _ability == null:
 		return
+	if is_overclocked():
+		_show_overclock()
 	var was_ready := is_ready()
 	charge = minf(MAX_CHARGE, charge + CHARGE_PER_SECOND * delta)
 	_cooldown_left = maxf(0.0, _cooldown_left - delta)
@@ -61,7 +64,6 @@ func _physics_process(delta: float) -> void:
 		if _overclock_spark_left <= 0.0:
 			_overclock_spark_left = OVERCLOCK_SPARK_INTERVAL
 			Fx.sparks(global_position + Vector2(randf_range(-8.0, 8.0), -randf_range(4.0, 40.0)), _ability.color, 1, 70.0, 0.35, Vector2.UP, 0.9, -30.0)
-		queue_redraw()
 	if is_ready() and not was_ready:
 		Sfx.play(&"ability_ready", -10.0)
 	_report(false)
@@ -112,7 +114,6 @@ func try_activate() -> bool:
 	PlayerFx.ability(global_position + Vector2(0.0, -22.0), _ability.color, _ability.radius)
 	activated.emit(_ability)
 	_report(true)
-	queue_redraw()
 	return true
 
 
@@ -182,44 +183,42 @@ func _report(force: bool) -> void:
 	EventBus.player_cyber_changed.emit(charge, is_ready(), _ability.display_name if _ability != null else "", progress)
 
 
-func _draw() -> void:
-	if not is_overclocked():
-		return
-	# 超頻中：身體外圍旋轉的洋紅光弧。
-	var pulse := 0.6 + 0.4 * sin(_time * 12.0)
-	var color := LightKit.glow(_ability.color, 1.4 + pulse)
-	color.a = 0.8
-	for i in 3:
-		var start := _time * 6.0 + i * TAU / 3.0
-		draw_arc(Vector2.ZERO, 22.0, start, start + 0.9, 8, color, 1.5)
-		# 弧的前緣一顆亮點，轉起來像電流在跑。
-		draw_circle(Vector2.RIGHT.rotated(start + 0.9) * 22.0, 1.6, Fx.hdr(_ability.color, 2.4))
+func _show_overclock() -> void:
+	if _fx == null:
+		_fx = TelegraphFx.attach(self)
+	# 超頻中：電流沿著身體亂竄，每一小段時間換一次位置。
+	var beat := floorf(_time * 9.0)
+	for i in 2:
+		var side := 1.0 if fmod(beat + i, 2.0) < 1.0 else -1.0
+		var high := -14.0 + 9.0 * sin(beat * 2.4 + i * 2.0)
+		_fx.arc(global_position + Vector2(8.0 * side, high), global_position + Vector2(-7.0 * side, high + 15.0), 0.75, _ability.color, 7.0)
 
 
-## 電磁脈衝的視覺：向外擴散的圓環與內部填色。
+## 電磁脈衝的視覺：一圈被推開的空氣往外衝，裡面拖著幾道放電。
 class EmpPulse:
 	extends Node2D
 
 	const DURATION := 0.45
+	const BOLTS := 5
 
 	var radius := 150.0
 	var color := Color(0.35, 0.88, 1.0)
 	var _age := 0.0
+	var _fx: TelegraphFx
 
 	func _ready() -> void:
-		LightKit.mark_emissive(self)
 		z_index = WorldLayers.FX
+		_fx = TelegraphFx.attach(self)
 
-	func _process(delta: float) -> void:
+	func _physics_process(delta: float) -> void:
 		_age += delta
 		if _age >= DURATION:
 			queue_free()
 			return
-		queue_redraw()
-
-	func _draw() -> void:
-		var t := clampf(_age / DURATION, 0.0, 1.0)
-		var r := radius * (0.2 + 0.8 * t)
-		draw_circle(Vector2.ZERO, r, Color(color, 0.16 * (1.0 - t)))
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 48, Color(LightKit.glow(color, 2.2), 1.0 - t), 2.0)
-		draw_arc(Vector2.ZERO, r * 0.7, 0.0, TAU, 40, Color(color, 0.5 * (1.0 - t)), 1.0)
+		var t := _age / DURATION
+		var reach := radius * (0.2 + 0.8 * sqrt(t))
+		var left := 1.0 - t
+		_fx.ring(global_position, reach / 0.86, left, color)
+		for i in BOLTS:
+			var out := Vector2.from_angle(TAU * i / BOLTS + 0.5)
+			_fx.arc(global_position + out * reach * 0.35, global_position + out.rotated(0.35) * reach * 0.88, left * 0.8, color, 9.0)

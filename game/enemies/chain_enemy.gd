@@ -246,3 +246,7 @@ func _draw_body(color: Color) -> void:
 		return
 	# 外觀載入失敗時的保險：畫一個色塊，至少看得到位置。
 	draw_rect(Rect2(Vector2(-data.body_size.x * 0.5, -data.body_size.y), data.body_size), color)
+
+
+func _eye_point() -> Vector2:
+	return chain.eye_global() if chain != null and chain.eye_global().is_finite() else super._eye_point()

@@ -18,7 +18,7 @@
   },
   {
    "name": "barrel",
-   "file": "barrel.png",
+   "file": "barrel.png", "eye": [101, 9],
    "pivot": [
     8,
     13

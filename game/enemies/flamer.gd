@@ -193,27 +193,13 @@ func _rig_aim() -> Vector2:
 # 外觀
 # ---------------------------------------------------------------------------
 
-func _draw_overlay() -> void:
+func _show_telegraph() -> void:
 	if flame_length <= 1.0 or not (fsm.is_in(&"ignite") or fsm.is_in(&"burn")):
 		return
-	var origin := to_local(_muzzle())
-	var f := float(facing)
+	# 點火時只有噴口一小段火苗；噴射時火焰的長度與高度就是會燒到的範圍。
 	var burning := fsm.is_in(&"burn")
-	var length := flame_length
-	var flicker := 1.0 + 0.12 * sin(_anim_time * 55.0) + 0.08 * sin(_anim_time * 31.0)
-	# 三層火舌：外層紅橘、中層橘、核心黃白。
-	var layers := [[1.0, Color(1.0, 0.25, 0.08, 0.55), 2.2], [0.72, Color(1.0, 0.55, 0.12, 0.8), 2.8], [0.42, Color(1.0, 0.93, 0.6, 0.95), 3.4]]
-	for layer: Array in layers:
-		var len_scale: float = layer[0]
-		var color: Color = layer[1]
-		var spread := FLAME_HEIGHT * 0.5 * (0.45 if not burning else 1.0) * len_scale
-		var tip := origin + Vector2(f * length * len_scale * flicker, 0.0)
-		var wobble := sin(_anim_time * 24.0 + len_scale * 3.0) * 2.0
-		var points := PackedVector2Array([origin + Vector2(0, -2), origin + Vector2(f * length * 0.45 * len_scale, -spread + wobble),
-				tip, origin + Vector2(f * length * 0.45 * len_scale, spread - wobble), origin + Vector2(0, 2)])
-		draw_colored_polygon(points, LightKit.glow(color, layer[2]))
-	# 噴口的光點。
-	draw_circle(origin, 3.0 if not burning else 4.5, LightKit.glow(Color(1.0, 0.9, 0.5), 3.0))
+	var origin := _muzzle()
+	telegraph_fx().flame(origin, origin + Vector2(facing * flame_length, 0.0), 0.99 if burning else 0.6, FLAME_HEIGHT * (0.62 if burning else 0.3))
 
 
 func _draw_body(color: Color) -> void:

@@ -26,6 +26,7 @@ var _start_x := 0.0
 var _end_x := 0.0
 var _height := 0.0
 var _light: PointLight2D
+var _fx: TelegraphFx
 var _rumble_left := 0.0
 var _fade := 1.0
 var _time := 0.0
@@ -80,6 +81,7 @@ func _physics_process(delta: float) -> void:
 				set_physics_process(false)
 				return
 			_light.energy = 1.4 * _fade
+	_show_front()
 	queue_redraw()
 
 
@@ -125,16 +127,20 @@ func gap_to_player() -> float:
 func _draw() -> void:
 	if phase == Phase.ARMED or data == null:
 		return
+	# 前緣最亮，往身後逐漸變淡的一片光；前緣與掃描線是真的雷射（_show_front）。
 	var top := -global_position.y
-	var color := LightKit.glow(data.color, 1.6)
-	# 前緣最亮，往身後逐漸變淡的一排直條。
-	var steps := 14
-	for i in steps:
-		var t := float(i) / float(steps)
-		var strip := Color(color.r, color.g, color.b, (1.0 - t) * 0.55 * _fade)
-		var x := -WIDTH * t
-		draw_rect(Rect2(x - WIDTH / float(steps), top, WIDTH / float(steps) + 0.5, _height), strip)
-	draw_rect(Rect2(-1.5, top, 3.0, _height), Color(1.0, 0.85, 0.8, 0.9 * _fade))
-	# 掃描線：由上往下緩慢移動的細亮線，看起來像「回收作業」。
-	var scan := fposmod(_time * 60.0, _height)
-	draw_rect(Rect2(-WIDTH, top + scan, WIDTH, 2.0), Color(1.0, 0.9, 0.85, 0.5 * _fade))
+	var near := Color(LightKit.glow(data.color, 1.5), 0.5 * _fade)
+	var far := Color(near, 0.0)
+	draw_polygon(PackedVector2Array([Vector2(-WIDTH, top), Vector2(0.0, top), Vector2(0.0, top + _height), Vector2(-WIDTH, top + _height)]), PackedColorArray([far, near, near, far]))
+
+
+## 前緣是一整條從天到地的雷射，後面拖著一道由上往下慢慢掃的光，看起來像「回收作業」。
+func _show_front() -> void:
+	if phase == Phase.ARMED or _fade <= 0.05:
+		return
+	if _fx == null:
+		_fx = TelegraphFx.attach(self)
+	var top := Vector2(global_position.x, 0.0)
+	_fx.beam(top, top + Vector2(0.0, _height), 0.8 * _fade, data.color, false)
+	var scan := top + Vector2(0.0, fposmod(_time * 60.0, _height))
+	_fx.beam(scan, scan + Vector2(-WIDTH, 0.0), 0.0, data.color, false)

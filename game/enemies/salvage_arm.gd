@@ -166,12 +166,7 @@ func _on_stunned() -> void:
 
 
 ## 砸地預告圈：落點的紅圈，越接近砸下越亮。
-func _draw_overlay() -> void:
-	if not fsm.is_in(&"slam_windup") and not fsm.is_in(&"slam"):
-		return
-	var at := to_local(_slam_point) + Vector2(0, -2)
-	var progress := 1.0 if fsm.is_in(&"slam") else 1.0 - _telegraph_left / maxf(0.01, data.telegraph_time)
-	var color := LightKit.glow(Palette.DANGER, 1.2 + progress)
-	color.a = 0.35 + 0.5 * progress
-	draw_arc(at, SLAM_RADIUS, 0.0, TAU, 28, color, 1.5)
-	draw_arc(at, SLAM_RADIUS * progress, 0.0, TAU, 24, color, 1.0)
+func _show_telegraph() -> void:
+	if fsm.is_in(&"slam_windup") or fsm.is_in(&"slam"):
+		var amount := 1.0 if fsm.is_in(&"slam") else 0.3 + 0.7 * telegraph_progress()
+		telegraph_fx().ground(_slam_point + Vector2(-SLAM_RADIUS, 0), _slam_point + Vector2(SLAM_RADIUS, 0), amount, Palette.WARNING, 22.0)

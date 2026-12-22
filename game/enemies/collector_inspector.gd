@@ -177,23 +177,15 @@ func _release() -> void:
 
 
 ## 揪領子的預兆：腳前地上一段弧形（抓得到的範圍），越接近出手越亮；張開的前手亮一圈。
-func _draw_overlay() -> void:
-	super._draw_overlay()
+func _show_telegraph() -> void:
+	super._show_telegraph()
 	if not fsm.is_in(&"grab_windup"):
 		return
+	# 要抓人：手上的電擊爪亮起來，腳前會被抓到的地面先震起塵土。
 	var t := clampf(fsm.time_in_state / maxf(0.01, float(_param("grab_telegraph"))), 0.0, 1.0)
-	var f := float(facing)
 	var near := data.body_size.x * 0.5
-	var far := near + float(_param("grab_reach"))
-	var color := Color(LightKit.glow(Palette.DANGER, 0.9 + 1.3 * t), 0.2 + 0.4 * t)
-	var arc := PackedVector2Array()
-	for i in 13:
-		var a := lerpf(-PI * 0.5, PI * 0.5, i / 12.0)
-		arc.append(Vector2(f * (near + (far - near) * cos(a)), sin(a) * 4.0 - 1.0))
-	arc.append(Vector2(f * near, -1.0))
-	draw_colored_polygon(arc, Color(color, color.a * 0.5))
-	draw_polyline(arc, color, 1.0)
-	if rig != null:
-		var hand := rig.bone(&"hand_front")
-		if hand != null:
-			draw_arc(to_local(hand.global_position), 3.0 + 1.5 * t, 0.0, TAU, 14, Color(LightKit.glow(Palette.DANGER, 1.4 + t), 0.4 + 0.4 * t), 1.0)
+	telegraph_fx().ground(global_position + Vector2(facing * near, 0), global_position + Vector2(facing * (near + float(_param("grab_reach"))), 0), 0.25 + 0.75 * t, Palette.WARNING, 11.0)
+	var hand := anchor_node(&"hand_front")
+	if hand != null:
+		telegraph_fx().charge(hand.global_position, t, Palette.CYAN, 9.0)
+		telegraph_fx().arc(hand.global_position + Vector2(-5, -5), hand.global_position + Vector2(6, 4), t, Palette.CYAN, 6.0)

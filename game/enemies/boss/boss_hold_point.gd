@@ -20,6 +20,8 @@ var hold := 1.5
 var reach := Vector2(26, 40)
 var prompt_text := ""
 ## 外觀：box＝畫一個牆上的箱子（隔離箱）；none＝只有進度環（掛在頭目身上時）；prop＝場景裡已經有東西，進度環畫在它上面，不發光。
+const BOX_ART := "res://art/environment/scene_props/basement_door/basement_door__fuse_box.png"
+var _box_art: Texture2D
 var look := "box"
 var enabled := false:
 	set(value):
@@ -121,12 +123,12 @@ func _show_interruption() -> void:
 func _draw() -> void:
 	if look == "box":
 		# 牆上的隔離箱：深色箱體、上方指示燈（可以操作時亮白、完成後變灰）。
-		var body := Rect2(Vector2(-9, -30), Vector2(18, 22))
-		draw_rect(body, Color(0.16, 0.17, 0.2))
-		draw_rect(body, Color(0.55, 0.58, 0.62), false, 1.0)
-		draw_line(Vector2(-5, -20), Vector2(5, -20), Color(0.4, 0.42, 0.46), 2.0)
+		if _box_art == null:
+			_box_art = RigLibrary.optional_texture(BOX_ART)
+		if _box_art != null:
+			draw_texture_rect(_box_art, Rect2(Vector2(-10.5, -39.0), Vector2(21.0, 40.5)), false)
 		var lamp := Color(0.35, 0.35, 0.38) if done else (LightKit.glow(Palette.WHITE, 1.8) if enabled else LightKit.glow(Palette.CYAN, 1.2))
-		draw_circle(Vector2(0, -26), 2.0, lamp)
+		draw_circle(Vector2(-3.5, -31.5), 1.1, lamp)
 	if look == "prop":
 		if enabled and _progress > 0.0:
 			var above := Vector2(0, -reach.y - 1.0)
@@ -140,4 +142,4 @@ func _draw() -> void:
 		draw_arc(center, RING_RADIUS, -PI * 0.5, -PI * 0.5 + TAU * progress(), 24, LightKit.glow(Palette.WHITE, 2.0), 2.5)
 	elif enabled and look != "box":
 		var pulse := 0.5 + 0.5 * sin(float(Time.get_ticks_msec()) * 0.012)
-		draw_arc(Vector2.ZERO, RING_RADIUS + pulse * 2.0, 0.0, TAU, 20, LightKit.glow(Palette.WARNING, 2.6), 1.5)
+		draw_circle(Vector2.ZERO, 1.6 + pulse, Color(LightKit.glow(Palette.WARNING, 1.8), 0.8))

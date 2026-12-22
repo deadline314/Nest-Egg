@@ -1,7 +1,7 @@
 {
   "description": "打撈臂（ChainCreature）：潛水鐘外殼的水下起重機，底下六條觸手是腿，交替落腳步行；前面兩條出招時放開步態掃地與砸地。觸手各有生命，打斷後整條飛出、步伐變慢、身體變低；六條斷光後洋紅核心露出，傷害加倍。單位：世界像素，原點在身體下方的地面。",
   "texture_scale": 0.25,
-  "body": {"texture": "res://art/creatures/salvage_arm/body.png", "offset": [-22, -29]},
+  "body": {"texture": "res://art/creatures/salvage_arm/body.png", "offset": [-22, -29], "eye": [128, 61]},
   "tentacle": {"texture": "res://art/creatures/salvage_arm/tentacle.png", "segments": 10, "width": 5.0, "length": 38.0},
   "tentacles": [
     {"anchor": [-15, -5], "angle": 20, "scale": 0.95, "phase": 0.0, "z": -1, "role": "leg", "foot": -25, "life": 3, "tint": 0.85},

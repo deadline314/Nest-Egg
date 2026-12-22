@@ -5,7 +5,8 @@ extends Node2D
 ##   dir / texture_scale   零件圖資料夾與貼圖縮放（預設 0.25：貼圖 4 像素＝世界 1 像素）
 ##   hit_flash_brightness   受擊時的亮度倍率，範圍 1.0 至 1.45，預設 1.45。
 ##   parts[]               name、file、pivot（關節在貼圖上的像素位置）、pos（相對父零件關節的世界像素）、parent、z、rot、tint、
-##                         aim（跟著瞄準方向轉，倍率）、recoil（開火時往後退的位移 [x, y]）、muzzle（零件座標的槍口 [x, y]）
+##                         aim（跟著瞄準方向轉，倍率）、recoil（開火時往後退的位移 [x, y]）、muzzle（零件座標的槍口 [x, y]）、
+##                         eye（鏡頭或眼睛在貼圖上的像素位置，發現與出手前在這裡反光）
 ##   states{}              每個狀態有 channels[]（part、prop＝rot／x／y／sx／sy、base、amp、freq、phase、abs）與 root{bob_amp、bob_freq、tilt}
 ##   channels 的 vfreq     頻率隨速度增加：實際頻率 = freq + vfreq × 速度比例（速度 ÷ gait.full_speed，上限 1.5），拍翼隨飛行速度加快用
 ##   gait{}                腳的步態：stride（一個週期走多遠）、hop（身體起伏）、legs[]（part、phase、swing、lift）
@@ -55,6 +56,12 @@ var _lighting_tints := PackedColorArray()
 var _lighting_claimed := PackedByteArray()
 ## 資料 light_cap_scale：單盞光亮度上限再乘這個倍率（白色裝甲用，免得幾盞光疊起來整片洗白）；1＝和其他敵人一樣。
 var _light_cap_scale := 1.0
+## 照在它身上的特效光要乘的倍率：白色裝甲會跟著閃光洗白，比單盞光上限再收一半多。
+var effect_light_scale: float:
+	get:
+		return _light_cap_scale * _light_cap_scale
+var _eye_sprite: Sprite2D
+var _eye := Vector2.INF
 var _root_params := {"bob_amp": 0.0, "bob_freq": 1.5, "tilt": 0.0}
 var _root_target := {"bob_amp": 0.0, "bob_freq": 1.5, "tilt": 0.0}
 var _bob_phase := 0.0
@@ -149,6 +156,9 @@ func _add_part(entry: Dictionary, dir: String, texture_scale: float) -> void:
 	_lighting_tints.append(sprite.self_modulate)
 	_lighting_claimed.append(0)
 	joint.add_child(sprite)
+	if entry.has("eye"):
+		_eye_sprite = sprite
+		_eye = RigLibrary.vec2(entry["eye"])
 	var recoil: Variant = entry.get("recoil", [0.0, 0.0])
 	_by_name[part_name] = _parts.size()
 	_parts.append({
@@ -443,6 +453,11 @@ func muzzle_global(part_name: String) -> Vector2:
 	var joint: Node2D = part["joint"]
 	var local: Vector2 = part["muzzle"]
 	return joint.to_global(Vector2.ZERO if local == Vector2.INF else local)
+
+
+## 鏡頭或眼睛的世界座標（資料裡的 eye）；沒有設定時是 INF。
+func eye_global() -> Vector2:
+	return _eye_sprite.to_global(_eye_sprite.offset + _eye) if _eye_sprite != null else Vector2.INF
 
 
 func part_names() -> PackedStringArray:

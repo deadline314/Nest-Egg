@@ -9,6 +9,8 @@ extends Enemy
 ## 數值：telegraph_time = 槍管旋轉加速（前搖），ability_time = 掃射秒數（射速由慢到快），
 ##       ability_speed = 過熱空檔秒數，attack_cooldown = 兩輪掃射的間隔，projectile = 子彈。
 
+## 槍管轉到幾成就鎖定方向的提示亮起。
+const SPIN_LOCK := 0.7
 const SLOW_INTERVAL := 0.34
 const FAST_INTERVAL := 0.08
 ## 掃射時瞄準的轉速（弧度／秒）與最大偏角（相對面向）。
@@ -204,31 +206,21 @@ func _rig_aim() -> Vector2:
 # 外觀
 # ---------------------------------------------------------------------------
 
-func _draw_overlay() -> void:
-	var muzzle := to_local(_muzzle())
-	if _spin > 0.02:
-		# 槍管旋轉：槍口前三條轉動的短線與光環，轉速越高越亮越密。
-		# 顏色跟著自己的子彈（天穹是洋紅、收帳人是橘色）；亮度上限壓在不會過曝的範圍。
-		var color := LightKit.glow(_ring_color(), 1.0 + 0.8 * _spin)
-		var turn := _anim_time * (10.0 + 50.0 * _spin)
-		for i in 3:
-			var angle := turn + TAU * float(i) / 3.0
-			var offset := Vector2(0.0, sin(angle) * 5.0)
-			draw_line(muzzle + offset + Vector2(-facing * 10.0, 0), muzzle + offset, Color(color, 0.55 + 0.4 * _spin), 1.0)
-		draw_arc(muzzle, 5.0 + 3.0 * _spin, 0.0, TAU, 14, Color(color, 0.5 + 0.4 * _spin), 1.5)
-	if fsm.is_in(&"fire"):
-		# 槍口火光與過熱光疊在同一點：亮度壓在泛光不會擴成一團白的範圍（NE-470）。
-		draw_circle(muzzle + _aim * 4.0, 2.5 + 1.5 * randf(), LightKit.glow(Color(1.0, 0.8, 0.5), MUZZLE_GLOW))
+func _show_telegraph() -> void:
+	var muzzle := _muzzle()
+	if _spin > 0.02 and fsm.is_in(&"spin_up"):
+		# 槍管越轉越快：槍口的光越聚越亮，瞄準雷射跟著鎖上。
+		_aim_beam(muzzle, _aim, 0.0 if _spin < SPIN_LOCK else lerpf(0.5, 1.0, inverse_lerp(SPIN_LOCK, 1.0, _spin)), _ring_color())
+		telegraph_fx().charge(muzzle, _spin, _ring_color(), 9.0)
 	if _heat > 0.02:
-		# 過熱：槍口與胸口隨熱度由洋紅轉橘紅再轉白熱。
-		var hot := Palette.MAGENTA.lerp(Color(1.0, 0.45, 0.1), clampf(_heat * 1.5, 0.0, 1.0)).lerp(Color(1.0, 0.95, 0.8), clampf(_heat * 3.0 - 2.0, 0.0, 1.0))
-		draw_circle(muzzle, 3.0 + 2.0 * _heat, Color(LightKit.glow(hot, 1.2 + 0.6 * _heat), 0.5))
+		# 過熱：槍口由暗紅燒到橘白。
+		var hot := Color(1.0, 0.18, 0.04).lerp(Color(1.0, 0.62, 0.25), _heat)
+		telegraph_fx().charge(muzzle - _aim * 3.0, _heat * 0.7, hot, 7.0 + 3.0 * _heat)
 	if _armor_open:
-		# 裝甲打開：胸口噴出橘色的散熱光，提示現在打得進去。
-		var vent := LightKit.glow(Color(1.0, 0.5, 0.15), 3.0 + 0.8 * sin(_anim_time * 18.0))
-		var chest := Vector2(0.0, -data.body_size.y * 0.55)
-		draw_line(chest + Vector2(-5, -4), chest + Vector2(5, -4), vent, 2.0)
-		draw_line(chest + Vector2(-5, 2), chest + Vector2(5, 2), vent, 2.0)
+		# 裝甲打開：胸口兩道散熱口噴出火舌，提示現在打得進去。
+		var chest := global_position + Vector2(facing * 5.0, -data.body_size.y * 0.55)
+		telegraph_fx().flame(chest + Vector2(0, -4), chest + Vector2(facing * 15.0, -9), 0.8, 4.0)
+		telegraph_fx().flame(chest + Vector2(0, 3), chest + Vector2(facing * 13.0, 0), 0.6, 3.5)
 
 
 func _ring_color() -> Color:

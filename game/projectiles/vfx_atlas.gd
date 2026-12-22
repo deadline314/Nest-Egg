@@ -117,13 +117,19 @@ static func _paint_streak(image: Image, cell: int) -> void:
 
 
 static func _paint_ring(image: Image, cell: int) -> void:
+	# 震波：空氣被推開的一圈，厚薄、遠近與亮度沿著圓周都不一樣，有幾段幾乎斷掉；外緣利、內側拖著一層薄霧（NE-580，原本是正圓細線）。
 	var c := (CELL - 1) * 0.5
 	for y in CELL:
 		for x in CELL:
-			var d := Vector2(x - c, y - c).length() / c
-			var band := exp(-pow((d - 0.82) / 0.07, 2.0))
-			var halo := exp(-pow((d - 0.82) / 0.2, 2.0)) * 0.35
-			_put(image, cell, x, y, (band + halo) * (1.0 - smoothstep(0.92, 1.0, d)))
+			var from_centre := Vector2(x - c, y - c)
+			var angle := from_centre.angle()
+			var uneven := 0.5 + 0.22 * sin(angle * 3.0 + 0.7) + 0.17 * sin(angle * 5.0 + 2.1) + 0.11 * sin(angle * 11.0 + 4.0)
+			var d := from_centre.length() / c
+			var front := 0.84 + (uneven - 0.5) * 0.09
+			var outside := smoothstep(front + 0.05, front, d)
+			var crest := exp(-pow((d - front) / 0.05, 2.0)) * smoothstep(0.25, 0.9, uneven)
+			var haze := smoothstep(front - 0.42, front, d) * outside * (0.12 + 0.3 * uneven)
+			_put(image, cell, x, y, (crest * 0.8 + haze) * (1.0 - smoothstep(0.92, 1.0, d)))
 
 
 static func _paint_shard(image: Image, cell: int) -> void:

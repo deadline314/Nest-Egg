@@ -6,7 +6,6 @@ extends Enemy
 ##       玩家躲到掩體後面牠還是會越過掩體拋過去，逼玩家換位置。沒看過玩家就不開砲，也不會後退。
 
 const RETREAT_TIME := 0.7
-const MARKER_RADIUS := 22.0
 ## 看到玩家之後記得多久（秒）：這段時間內玩家躲到掩體後也照樣拋射。
 const AWARE_TIME := 4.0
 ## 察覺玩家時可以接受的高度差（拋射可以打上下層）。
@@ -124,15 +123,13 @@ func _retreat_tick(_delta: float) -> void:
 		fsm.transition(&"idle")
 
 
-func _draw_overlay() -> void:
+func _show_telegraph() -> void:
 	if _marker_left <= 0.0:
 		return
-	var local := to_local(_landing)
-	var pulse := 0.5 + 0.5 * sin(_anim_time * 16.0)
-	var color := LightKit.glow(Palette.DANGER, 1.5 + pulse)
-	color.a = 0.6
-	draw_arc(local + Vector2(0, -2), MARKER_RADIUS, PI, TAU, 16, color, 1.5)
-	draw_line(local + Vector2(-MARKER_RADIUS, -1), local + Vector2(MARKER_RADIUS, -1), color, 1.5)
+	# 落點的地面先震起來，寬度就是爆炸的範圍；砲彈越近震得越兇。
+	var radius := maxf(8.0, data.projectile.explosion_radius)
+	var amount := clampf(1.0 - _marker_left / maxf(0.01, data.telegraph_time + data.ability_time), 0.0, 1.0)
+	telegraph_fx().ground(_landing + Vector2(-radius, 0), _landing + Vector2(radius, 0), 0.3 + 0.7 * amount, Palette.WARNING, 20.0)
 
 
 func _draw_body(color: Color) -> void:

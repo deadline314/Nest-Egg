@@ -53,6 +53,7 @@ var _rig: Node2D
 var _skeleton: Skeleton2D
 var _body: Sprite2D
 var _body_rest := Vector2.ZERO
+var _eye := Vector2.INF  # 眼睛在身體貼圖上的像素位置（資料 body.eye，可省略）
 var _body_scale_rest := Vector2.ONE
 var _body_size := Vector2.ZERO
 var _chains: Array[Dictionary] = []
@@ -128,6 +129,8 @@ func _build_body(body: Dictionary, scale_px: float) -> void:
 	_body.position = RigLibrary.vec2(body.get("offset"), Vector2(-20, -16))
 	_body.z_index = 0
 	_body_rest = _body.position
+	if body.has("eye"):
+		_eye = RigLibrary.vec2(body["eye"])
 	_body_scale_rest = _body.scale
 	_body_size = _body.texture.get_size() * _body.scale
 	_rig.add_child(_body)
@@ -247,6 +250,11 @@ func animate(delta: float, new_state: StringName = &"", velocity := Vector2.ZERO
 		else:
 			_pose_chain(chain, lashing, progress)
 	_update_body(delta, blend)
+
+
+## 眼睛的世界座標；資料沒有寫時是 INF。
+func eye_global() -> Vector2:
+	return _body.to_global(_eye) if _body != null and _eye.is_finite() else Vector2.INF
 
 
 func _update_body(delta: float, blend: float) -> void:

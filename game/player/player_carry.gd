@@ -22,6 +22,7 @@ const PICKUP_HINTS: Dictionary[String, String] = {
 	"en": "{shoot} Throw toward the reticle. {interact} Put down.",
 }
 
+var _fx: TelegraphFx
 var player: Player
 var phase: Phase = Phase.NONE
 var held: Throwable
@@ -163,7 +164,6 @@ func throw_toward(direction: Vector2) -> void:
 	phase = Phase.THROWING
 	_phase_t = 0.0
 	_preview.clear()
-	queue_redraw()
 
 
 func launch_velocity(direction: Vector2) -> Vector2:
@@ -192,7 +192,6 @@ func _reset() -> void:
 	_phase_t = 0.0
 	_preview.clear()
 	set_physics_process(false)
-	queue_redraw()
 
 
 func _dismiss_pickup_hint() -> void:
@@ -249,7 +248,7 @@ func _physics_process(delta: float) -> void:
 		held.rotation = 0.0
 	if phase == Phase.HOLDING:
 		_update_preview()
-	queue_redraw()
+	_show_preview()
 
 
 ## Match the actual fixed-step flight and full rotated shape; sample dots independently.
@@ -281,14 +280,16 @@ func _update_preview() -> void:
 				return
 
 
-func _draw() -> void:
+func _show_preview() -> void:
 	if phase != Phase.HOLDING or _preview.is_empty():
 		return
+	if _fx == null:
+		_fx = TelegraphFx.attach(self)
 	# 點越遠越淡：近處清楚、落點附近不搶畫面。
 	for i in _preview.size():
-		var fade := 1.0 - float(i) / float(maxi(1, _preview.size()))
-		draw_circle(_preview[i], 1.4, Color(LightKit.glow(Palette.CYAN, 1.5), 0.35 + 0.5 * fade))
+		_fx.charge(to_global(_preview[i]), 0.35 + 0.5 * (1.0 - float(i) / _preview.size()), Palette.CYAN, 3.2)
 	if _preview_land != Vector2.INF:
-		draw_arc(_preview_land, 4.0, 0.0, TAU, 12, Color(LightKit.glow(Palette.CYAN, 1.8), 0.8), 1.0)
+		_fx.glint(to_global(_preview_land), 0.8, Palette.CYAN, 9.0)
 		if is_instance_valid(held) and held.data.is_explosive():
-			draw_arc(_preview_blast_center, held.data.explosion_radius, 0.0, TAU, 40, Color(LightKit.glow(Palette.DANGER, 1.4), 0.45), 1.0)
+			var blast := Vector2(held.data.explosion_radius, 0.0)
+			_fx.ground(to_global(_preview_blast_center) - blast, to_global(_preview_blast_center) + blast, 0.6)

@@ -122,27 +122,13 @@ func laser_phase() -> float:
 	return 0.0
 
 
-func _draw_overlay() -> void:
+func _show_telegraph() -> void:
 	var phase := laser_phase()
 	if phase <= 0.0:
 		return
-	var from_world := _muzzle()
-	var to_world := from_world + _aim * _laser_length()
-	# 雷射被牆擋住就截斷，掩體有沒有效一眼看得出來。
-	var query := PhysicsRayQueryParameters2D.create(from_world, to_world, Layers.WORLD)
-	var hit := get_world_2d().direct_space_state.intersect_ray(query)
-	if not hit.is_empty():
-		to_world = hit["position"]
-	var locked := fsm.is_in(&"lock")
-	var color := LightKit.glow(Palette.DANGER, 3.0 if locked else 1.8)
-	color.a = phase if locked else SWEEP_THIN_ALPHA
-	var from := to_local(from_world)
-	var to := to_local(to_world)
-	draw_line(from, to, color, 2.0 if locked and phase > 0.5 else 1.0)
-	if locked and phase > 0.5:
-		# 鎖定點：雷射打到的地方亮一顆光點。
-		draw_circle(to, 3.0, LightKit.glow(Palette.DANGER, 3.0))
-		draw_circle(to, 6.0, Color(Palette.DANGER, 0.25))
+	var lock := lerpf(0.35, 1.0, telegraph_progress()) if fsm.is_in(&"lock") else 0.0
+	# 鎖定後一亮一暗倒數；暗的那一拍光點還在，看得到瞄著哪裡。
+	_aim_beam(_muzzle(), _aim, lock * phase, Palette.DANGER, _laser_length())
 
 
 func _draw_body(color: Color) -> void:

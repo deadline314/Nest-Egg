@@ -15,6 +15,8 @@ extends Resource
 @export var rig_skin: String = ""
 ## 手持武器外觀 id（art/weapons/weapons.json）。
 @export var rig_weapon: String = ""
+## 近戰敵人手上拿的武器零件（GearArt 的名稱，例如 blade、baton）；空的就用該種敵人的預設。
+@export var hand_gear := ""
 @export var rig_two_handed: bool = true
 ## 後手向前舉盾。
 @export var rig_shield: bool = false

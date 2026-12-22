@@ -7,6 +7,8 @@ extends Enemy
 ## 生命低於一半進入第二階段：衝刺連續兩次、電軌多標記一段、節奏加快。
 ## 數值：ability_speed = 衝刺速度，ability_time = 衝刺後硬直秒數，ability_damage = 衝刺與電軌傷害，ability_radius = 電軌區段寬度。
 
+## 衝刺前地面震起塵土的長度（像素）。
+const DASH_WARNING := 162.0
 const INTRO_TIME := 1.4
 const OVERLOAD_TEXT: Dictionary[String, String] = {
 	"ja": "%sが過負荷状態に入った。",
@@ -384,34 +386,31 @@ func _finish_death() -> void:
 # 外觀
 # ---------------------------------------------------------------------------
 
+func _show_telegraph() -> void:
+	if fsm.is_in(&"blink_out"):
+		# 瞬移前：要出現的地方先放電。
+		var t := clampf(fsm.time_in_state / BLINK_OUT_TIME, 0.0, 1.0)
+		var spot := Vector2(_blink_x, _floor_y)
+		var h := data.body_size.y
+		telegraph_fx().arc(spot + Vector2(-9, -2), spot + Vector2(5, -h * 0.9), t, Palette.WARNING, 8.0)
+		telegraph_fx().arc(spot + Vector2(9, -4), spot + Vector2(-6, -h * 0.7), t, Palette.WARNING, 8.0)
+		telegraph_fx().ground(spot + Vector2(-14, 0), spot + Vector2(14, 0), t)
+	elif fsm.is_in(&"dash_windup"):
+		# 衝刺前：路線上的地面先震起塵土。
+		var t := clampf(fsm.time_in_state / maxf(0.01, _windup_time()), 0.0, 1.0)
+		telegraph_fx().ground(global_position, global_position + Vector2(facing * DASH_WARNING, 0), 0.25 + 0.75 * t)
+	elif fsm.is_in(&"blink_aim"):
+		_aim_beam(_muzzle(), _direction_to_target(), 0.6)
+	if _vulnerable:
+		var core := to_global(_core_point())
+		var pulse := 0.75 + 0.25 * sin(_anim_time * 20.0)
+		telegraph_fx().charge(core, pulse, Palette.CYAN, 13.0)
+		telegraph_fx().arc(core + Vector2(-8, -6), core + Vector2(8, 6), pulse, Palette.CYAN, 7.0)
+
+
 func _draw_overlay() -> void:
 	if rig != null:
 		_draw_blade()
-	# 瞬移前：在新位置畫出現身圓圈。
-	if fsm.is_in(&"blink_out"):
-		var t := clampf(fsm.time_in_state / BLINK_OUT_TIME, 0.0, 1.0)
-		var center := to_local(Vector2(_blink_x, _floor_y - 2.0))
-		var color := LightKit.glow(Palette.WARNING, 1.2 + 1.4 * t)
-		color.a = 0.4 + 0.5 * t
-		draw_arc(center, 14.0 - 6.0 * t, 0.0, TAU, 24, color, 2.0)
-		draw_line(center + Vector2(-18, 0), center + Vector2(18, 0), Color(color, 0.5), 1.0)
-	# 衝刺前：路線預告。
-	elif fsm.is_in(&"dash_windup"):
-		var t := clampf(fsm.time_in_state / maxf(0.01, _windup_time()), 0.0, 1.0)
-		var color := LightKit.glow(Palette.DANGER, 1.0 + 1.2 * t)
-		color.a = 0.25 + 0.5 * t
-		var from := Vector2(facing * 12.0, -4.0)
-		draw_line(from, from + Vector2(facing * 150.0, 0.0), color, 1.5)
-		draw_colored_polygon(PackedVector2Array([from + Vector2(facing * 150.0, -4.0), from + Vector2(facing * 162.0, 0.0), from + Vector2(facing * 150.0, 4.0)]), color)
-	elif fsm.is_in(&"blink_aim"):
-		var color := LightKit.glow(Palette.DANGER, 1.4)
-		color.a = 0.6
-		var from := to_local(_muzzle())
-		draw_line(from, from + _direction_to_target() * 240.0, color, 1.0)
-	if _vulnerable:
-		var core := _core_point()
-		var pulse := 0.5 + 0.5 * sin(_anim_time * 20.0)
-		draw_arc(core, 9.0 + pulse * 3.0, 0.0, TAU, 24, LightKit.glow(Palette.CYAN, 3.0), 2.0)
 
 
 ## 骨架外觀：衝刺蓄力時蹲低、刀臂舉到身後，衝刺時前伸；瞬移瞄準時舉槍，電軌預兆時高舉。
@@ -442,12 +441,7 @@ func _draw_blade() -> void:
 	var forearm := rig.bone(&"arm_front_lower")
 	if hand == null or forearm == null:
 		return
-	var armed := fsm.is_in(&"dash_windup") or fsm.is_in(&"dash")
-	var from := to_local(hand.global_position)
-	var along := (hand.global_position - forearm.global_position).normalized()
-	var blade := LightKit.glow(Palette.WARNING, 3.2 if armed else 1.4)
-	blade.a = _alpha
-	draw_line(from, from + along * 18.0, blade, 2.5)
+	GearArt.draw(self, &"arm_blade", to_local(hand.global_position), (hand.global_position - forearm.global_position).angle(), facing < 0, Color(1.0, 1.0, 1.0, _alpha))
 
 
 func _draw_body(color: Color) -> void:

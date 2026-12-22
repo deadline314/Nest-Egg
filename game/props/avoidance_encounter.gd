@@ -11,6 +11,9 @@ const CARRY_SECONDS := 0.95
 const RETURN_SPEED := 86.0
 const GRAB_DISTANCE := 18.0
 const RECOVER_SECONDS := 0.55
+const ROPE_COLOR := Color("8f7452")
+const ROPE_SHADE := Color("2e241b")
+const ROPE_POINTS := 81
 
 enum Phase { WAITING, TELL, COMMIT, RECOVER, HELD, CARRIED, REST, LEAVING, COMPLETE }
 
@@ -41,6 +44,9 @@ var _target_x := 0.0
 var _incoming := 1
 var _passed := false
 var _attempt: Dictionary
+var _rope := PackedVector2Array()
+var _rope_twist := PackedVector2Array()
+var _dust: TelegraphFx
 
 
 func configure(spec: Data, layout: LevelLayout, rider: Player, coat_source: NpcActor, coat_prop: PropNode) -> bool:
@@ -93,6 +99,9 @@ func configure(spec: Data, layout: LevelLayout, rider: Player, coat_source: NpcA
 
 
 func _setup_hud() -> void:
+	_rope.resize(ROPE_POINTS)
+	_rope_twist.resize((ROPE_POINTS - 1) * 2)
+	_dust = TelegraphFx.attach(self)
 	_hud = CanvasLayer.new()
 	_hud.layer = 5
 	add_child(_hud)
@@ -124,6 +133,7 @@ func _physics_process(delta: float) -> void:
 			if _rider.global_position.x >= _active_x:
 				begin_tell()
 		Phase.TELL:
+			_warn_block()
 			if _elapsed >= float(_attempt["tell"]):
 				begin_commit()
 		Phase.COMMIT:
@@ -140,6 +150,14 @@ func _physics_process(delta: float) -> void:
 			_performer.position.x = move_toward(_performer.position.x, _far_x, RETURN_SPEED * delta)
 			if is_equal_approx(_performer.position.x, _far_x):
 				retire()
+
+
+## 要擋在路上的人：他會站到的地方先踩起塵土，寬度就是會被擋下的範圍。
+func _warn_block() -> void:
+	if str(_attempt["kind"]) == "block":
+		var reach := Vector2(GRAB_DISTANCE, 0.0)
+		var at := to_global(Vector2(_target_x, _home.y))
+		_dust.ground(at - reach, at + reach, clampf(_elapsed / float(_attempt["tell"]), 0.2, 1.0))
 
 
 func begin_tell() -> void:
@@ -166,6 +184,7 @@ func begin_commit() -> void:
 
 
 func step_commit() -> void:
+	queue_redraw()
 	var kind := str(_attempt["kind"])
 	var feet := _rider.global_position
 	var progress := minf(1.0, _elapsed / float(_attempt["commit"]))
@@ -307,10 +326,25 @@ func _draw() -> void:
 	var kind := str(_attempt["kind"])
 	if kind == "smoke" and phase == Phase.COMMIT:
 		draw_texture_rect(LightKit.soft_texture(), Rect2(_home.x - 70.0, _home.y - 43.0, 140.0, 48.0), false, Color(0.53, 0.58, 0.65, 0.27))
-	elif kind in ["rope", "block"]:
-		var width := float(_attempt["reach"]) if kind == "rope" else GRAB_DISTANCE
-		var x := _home.x if kind == "rope" else _target_x
-		draw_line(Vector2(x - width, _home.y - 5.0), Vector2(x + width, _home.y - 5.0), Color(0.93, 0.64, 0.39, 0.68), 1.5, true)
+	elif kind == "rope":
+		_draw_rope(float(_attempt["reach"]))
+
+
+## 橫在腳邊的繩子：預備時鬆鬆垂在地上，拉起來那一刻繃直。繩子的寬度就是會絆到的範圍。
+func _draw_rope(reach: float) -> void:
+	var slack := 1.0 if phase == Phase.TELL else 1.0 - smoothstep(0.0, 0.4, _elapsed / float(_attempt["commit"]))
+	for i in _rope.size():
+		var t := float(i) / (_rope.size() - 1)
+		var lie := (sin(t * 17.0) + sin(t * 41.0 + 1.3) * 0.5) * 0.45 + 0.6  # 垂在地上時高低不平
+		_rope[i] = Vector2(_home.x + lerpf(-reach, reach, t), _home.y - lerpf(5.0, 1.0 + lie, slack * minf(1.0, sin(t * PI) * 4.0)))
+	# 兩股絞在一起的紋路：每一節一道斜的暗線。
+	for i in _rope.size() - 1:
+		var across := (_rope[i + 1] - _rope[i]).orthogonal().normalized() * 0.6
+		_rope_twist[i * 2] = _rope[i] + across
+		_rope_twist[i * 2 + 1] = _rope[i + 1] - across
+	draw_polyline(_rope, ROPE_SHADE, 1.9, true)
+	draw_polyline(_rope, ROPE_COLOR, 1.2, true)
+	draw_multiline(_rope_twist, ROPE_SHADE, 0.35, true)
 
 
 func state_key() -> String:

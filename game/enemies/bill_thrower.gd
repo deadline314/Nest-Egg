@@ -123,17 +123,15 @@ func _draw_overlay() -> void:
 		else:
 			draw_rect(paper, Color(0.93, 0.9, 0.8))
 			draw_rect(paper, Color(0.3, 0.28, 0.25), false, 1.0)
-	if not fsm.is_in(&"windup"):
+
+
+## 徒手撒出去的扇形：靠甩手的動作看方向，手上那一疊先反光，鎖定後明顯變亮。
+func _show_telegraph() -> void:
+	if not fsm.is_in(&"windup") or _dying:
 		return
 	var t := clampf(fsm.time_in_state / maxf(0.01, data.telegraph_time), 0.0, 1.0)
 	var locked := _telegraph_left <= _param("lock")
-	var color := Color(LightKit.glow(Palette.DANGER, 1.6 if locked else 0.8 + 0.6 * t), 0.7 if locked else 0.2 + 0.35 * t)
-	var spread := deg_to_rad(clampf(_param("spread"), 0.0, 120.0))
-	var grip := _muzzle()
-	var origin := to_local(grip)
-	var direction := grip.direction_to(_target_at_lock)
-	for side: float in [-0.5, 0.5]:
-		draw_line(origin, origin + direction.rotated(spread * side) * 60.0, color, 1.0)
+	telegraph_fx().glint(_muzzle(), lerpf(0.75, 1.0, t) if locked else 0.45 * t, Palette.WARNING, 11.0 if locked else 8.0)
 
 
 ## 骨架載入失敗時的程式繪製：瘦長的人形、手上一疊單子。

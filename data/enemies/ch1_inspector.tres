@@ -33,4 +33,5 @@ health_drop_chance = 0.6
 credit_value = 90
 rig_skin = "enforcer"
 rig_weapon = ""
+hand_gear = "baton"
 rig_actions = { "windup": "ch1_inspector.windup_slash", "leap": "ch1_inspector.slash", "recover": "ch1_inspector.recover", "grab_windup": "ch1_inspector.grab_windup", "grab": "ch1_inspector.grab", "grab_hold": "ch1_inspector.grab_hold", "shove": "ch1_inspector.shove" }

@@ -9,7 +9,8 @@ extends CharacterBody2D
 ##   _setup_states()      註冊狀態機（fsm）的各狀態並 start
 ##   _draw_body(color)    繪製外觀（color 已處理受擊閃白）；有骨架外觀（data.rig_skin）時改用骨架，僅在骨架載入失敗時使用
 ##   _rig_aim()           （可選）骨架手持武器的瞄準方向（世界座標單位向量）
-##   _draw_overlay()      （可選）繪製預兆，如瞄準線、落點圈
+##   _show_telegraph()    （可選）攻擊預警：每個物理格呼叫，用 telegraph_fx() 放出雷射、電弧、地面震起的塵土、火焰、充能
+##   _draw_overlay()      （可選）繪製外觀之外的東西，如手上的武器
 ##   _guard(info) -> Hurtbox.Guard （可選）格擋判定，例如盾牌（支援型敵人給的護盾由基底處理，不需要寫在這裡）
 ##   _on_stunned()        （可選）被暈眩時切回安全狀態
 ##   _on_defeated(info)   （可選）死亡時的特殊效果，例如連鎖爆炸
@@ -23,6 +24,10 @@ const CASING_PORT := 9.0
 const AIM_BEAM_REACH := 460.0
 const EYE_FORWARD := 3.0
 const EYE_UP := 4.5
+## 沒戴面罩的外觀共用的待戰設定名稱（見 readiness.json 的 skins）。
+const BARE_FACED := &"thug"
+## 被引來時眼睛反光一閃的時間。
+const ALERT_FLASH_TIME := 0.4
 const FLASH_TIME := 0.08
 ## 同一隻敵人兩次受擊叫聲之間至少隔幾秒。
 const HURT_VOICE_INTERVAL := 0.45
@@ -132,6 +137,7 @@ const TELEGRAPH_LIGHT_RADIUS := 90.0
 var _telegraph_left := 0.0
 ## 攻擊預兆的紅光（第一次預兆時才建立；不受預算管理，數量少、只在預兆期間亮）。
 var _telegraph_light: PointLight2D
+var _telegraph_light_scale := 1.0
 ## 雷射、充能、反光這些發光的預警；第一次預警時才建立。
 var _telegraph_fx: TelegraphFx
 var _telegraph_total := 0.0
@@ -142,6 +148,7 @@ var _is_finishable := false
 var _dying := false
 ## 戒備：被探照無人機等警報引來，剩餘秒數與聚集的地點（世界座標）。
 var _alert_left := 0.0
+var _alert_flash := 0.0
 var _hover_ready: CombatReadiness  # 飄著的機械的發現與張望（零件式外觀，NE-584）
 var _alert_voiced := false  # 這次交戰已經出過「發現」聲（BG-130）
 var _relaxed_for := 0.0
@@ -491,6 +498,10 @@ func _rig_aim() -> Vector2:
 	return Vector2(facing, 0.05).normalized()
 
 
+func _show_telegraph() -> void:
+	pass
+
+
 func _draw_overlay() -> void:
 	pass
 
@@ -570,6 +581,7 @@ func _physics_process(delta: float) -> void:
 	_anim_time += delta
 	_flash_left = maxf(0.0, _flash_left - delta)
 	_alert_left = maxf(0.0, _alert_left - delta)
+	_alert_flash = maxf(0.0, _alert_flash - delta)
 	_lure_left = maxf(0.0, _lure_left - delta)
 	_hurt_voice_left = maxf(0.0, _hurt_voice_left - delta)
 	_body_kick = maxf(0.0, _body_kick - BODY_KICK_DECAY * delta)
@@ -599,6 +611,10 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_drive_rig(delta)
 	_drive_creature(delta)
+	if _telegraph_left > 0.0:
+		_telegraph_glint()
+	_show_telegraph()
+	_show_condition()
 	_update_hurt_parts()
 	queue_redraw()
 
@@ -615,20 +631,7 @@ func _draw() -> void:
 		_draw_creature_extras()
 	_draw_overlay()
 	var top := -data.body_size.y - 8.0
-	if shield > 0:
-		_draw_shield()
-	if _alert_left > 0.0 and not _dying and not is_telegraphing():
-		# 戒備標記：頭上的黃色三角，提醒玩家這隻已經被引來。
-		var alert_color := LightKit.glow(Palette.WARNING, 1.4)
-		var tip := Vector2(0, top - 1)
-		draw_colored_polygon(PackedVector2Array([tip + Vector2(-3, -5), tip + Vector2(3, -5), tip]), alert_color)
 	_draw_hurtbox_debug()
-	if _is_finishable and not _dying:
-		# 可終結標記：閃爍的青色菱形。
-		var pulse := 0.6 + 0.4 * sin(_anim_time * 14.0)
-		var c := LightKit.glow(Palette.CYAN, 1.5 + pulse)
-		var p := Vector2(0, top - 2)
-		draw_colored_polygon(PackedVector2Array([p + Vector2(0, -4), p + Vector2(3, 0), p + Vector2(0, 4), p + Vector2(-3, 0)]), c)
 
 
 ## 機械類敵人的身體反應：依 hit_style 讓整個外觀震動、傾斜下沉或踉蹌壓扁（每影格只改繪製變換，不配置物件）。
@@ -685,16 +688,22 @@ func _draw_hurtbox_debug() -> void:
 		draw_rect(Rect2(box.shape_offset() - size * 0.5, size), Color(1.0, 0.9, 0.2, 0.9) if mult > 1.0 else Color(0.2, 1.0, 0.9, 0.9), false, 1.0)
 
 
-## 護盾外觀：身體外圍的青色六角形，層數越多越亮。
-func _draw_shield() -> void:
-	var radius := maxf(data.body_size.x, data.body_size.y) * 0.62
-	var center := Vector2(0, -data.body_size.y * 0.5)
-	var color := LightKit.glow(Palette.CYAN, 1.0 + 0.5 * shield + 0.3 * sin(_anim_time * 6.0))
-	color.a = 0.55 + 0.1 * shield
-	var points := PackedVector2Array()
-	for i in 7:
-		points.append(center + Vector2.RIGHT.rotated(TAU * i / 6.0 + PI / 6.0) * radius)
-	draw_polyline(points, color, 1.5)
+## 護盾與可以終結的樣子：護盾是貼著身體、到腳邊為止的能量薄膜，層數越多越亮。
+func _show_condition() -> void:
+	if _dying:
+		return
+	if shield > 0:
+		var half := data.body_size * Vector2(0.95, 0.62)
+		telegraph_fx().shell(_center() - Vector2(0.0, data.body_size.y * 0.08), half, 0.65 + 0.12 * shield + 0.1 * sin(_anim_time * 6.0))
+	if _is_finishable:
+		# 撐不住了，可以終結：身上的線路外露放電。
+		var beat := 0.7 + 0.3 * sin(_anim_time * 14.0)
+		var reach := data.body_size * 0.35
+		telegraph_fx().arc(_center() - reach, _center() + reach, beat, Palette.CYAN, 7.0)
+		telegraph_fx().charge(_center(), 0.6 * beat, Palette.CYAN, 10.0)
+	if _alert_flash > 0.0 and not is_telegraphing():
+		# 被引來了：眼睛先亮一下，之後看姿勢就知道。
+		telegraph_fx().glint(_eye_point(), 0.8 * sin(PI * _alert_flash / ALERT_FLASH_TIME))
 
 
 # ---------------------------------------------------------------------------
@@ -732,6 +741,8 @@ func restore_lost_health(lost: int) -> void:
 func raise_alert(point: Vector2, seconds: float) -> void:
 	if _dying:
 		return
+	if _alert_left <= 0.0:
+		_alert_flash = ALERT_FLASH_TIME
 	_alert_left = maxf(_alert_left, seconds)
 	_alert_point = point
 
@@ -999,9 +1010,10 @@ func _target() -> Node2D:
 	return target
 
 
+## 要瞄準的點；目標暫時不能鎖定（倒下、過場）時看著正前方，不會把槍指向自己的腳。
 func _target_point() -> Vector2:
 	var target := _target()
-	return target.global_position + Vector2(0, -TARGET_HEIGHT) if target != null else global_position
+	return (target.global_position if target != null else global_position + Vector2(facing * 80.0, 0.0)) + Vector2(0, -TARGET_HEIGHT)
 
 
 func _center() -> Vector2:
@@ -1134,6 +1146,7 @@ func _ensure_telegraph_light() -> void:
 	_telegraph_light = LightKit.create_point_light(Palette.DANGER, TELEGRAPH_LIGHT_RADIUS, 0.0, false, false)
 	_telegraph_light.position = Vector2(0, -data.body_size.y * 0.5)
 	_telegraph_light.enabled = false
+	_telegraph_light_scale = creature.effect_light_scale if creature != null else 1.0
 	add_child(_telegraph_light)
 
 
@@ -1143,9 +1156,8 @@ func _update_telegraph_light(delta: float) -> void:
 		return
 	if _telegraph_left > 0.0:
 		_telegraph_time += delta
-		_telegraph_glint()
 		_telegraph_light.enabled = true
-		_telegraph_light.energy = 1.1 + 0.5 * sin(_telegraph_time * 22.0)
+		_telegraph_light.energy = (1.1 + 0.5 * sin(_telegraph_time * 22.0)) * _telegraph_light_scale
 	elif _telegraph_light.enabled:
 		_telegraph_light.enabled = false
 
@@ -1161,6 +1173,12 @@ func telegraph_fx() -> TelegraphFx:
 ## 預警走到哪裡：0＝剛開始、1＝下一刻就出手。
 func telegraph_progress() -> float:
 	return 1.0 - _telegraph_left / _telegraph_total if _telegraph_left > 0.0 else 1.0
+
+
+## 雷射的鎖定程度：走到 ratio 之前是 0（追著瞄），之後一鎖定就明顯變亮，到出手前全亮。
+func _lock_from(ratio: float) -> float:
+	var t := telegraph_progress()
+	return 0.0 if t < ratio else lerpf(0.5, 1.0, (t - ratio) / maxf(0.01, 1.0 - ratio))
 
 
 ## 雷射瞄準：從 origin 沿 direction 打到第一個牆或玩家為止。lock 0＝追著瞄、大於 0＝鎖定（越接近 1 越快開火）。
@@ -1180,13 +1198,17 @@ func _telegraph_glint() -> void:
 		telegraph_fx().glint(_eye_point(), amount, Palette.WARNING)
 
 
-## 面罩（骨架角色）或鏡頭的位置；零件式與程式繪製的敵人由子類別覆寫，預設在身體上緣。
+## 會反光的地方：面罩或鏡頭；沒戴面罩的人是手上的東西（臉不會反光）。零件式的外觀在資料裡寫 eye，都沒有時在身體上緣。
 func _eye_point() -> Vector2:
+	if rig != null and _rig_input.ready_profile == BARE_FACED and rig.has_bone(&"hand_front"):
+		return rig.bone(&"hand_front").global_position + Vector2(facing * 4.0, 2.0)
 	if rig != null and rig.has_bone(&"head"):
 		var head := rig.bone(&"head")
 		# 用骨頭自己的變換：骨架朝左是鏡像，拿 global_rotation 來轉會多轉半圈。
 		var eye := Vector2(EYE_FORWARD, -EYE_UP)
 		return head.global_position + head.global_transform.basis_xform(eye).normalized() * eye.length() * data.body_size.y / 40.0
+	if creature != null and creature.eye_global().is_finite():
+		return creature.eye_global()
 	return global_position + Vector2(facing * data.body_size.x * 0.25, -data.body_size.y * 0.8)
 
 

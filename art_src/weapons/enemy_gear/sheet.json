@@ -1,0 +1,256 @@
+{
+ "model": "Qwen Image 2.1（本機 ComfyUI）",
+ "_說明": "box 是在原圖上的範圍（像素）；grip 是握在手上或接在手臂上的點、tip 是前端，都是原圖座標；length 是 grip 到 tip 在遊戲裡的長度（像素），大小由它決定。tile 是可以左右相接的一段。holes 是零件裡面有透空的洞，數字是多少像素以上的白塊才算洞（小的是反光）。直立的零件遊戲會把它撐滿指定的範圍，grip、tip 只決定解析度。",
+ "sheets": {
+  "sheet.png": {
+   "seed": 58001,
+   "prompt": "Weapon parts reference sheet for a gritty cyberpunk game, eight separate objects laid out in a strict grid of two columns and four rows with very wide empty white gaps between them. Pure flat white background, no shadows on the background. Every object is seen exactly from the side, laid perfectly horizontal, pointing to the right, painted as detailed semi-realistic game art with crisp dark edges, worn scratched steel, oil stains, chipped paint. Row one left: a short single-edged machete blade with a wrapped black grip, the cutting edge heated dull orange. Row one right: a black police shock baton with two copper prongs at the tip and a yellow grip ring. Row two left: a long narrow curved combat blade with a dark steel spine and a mechanical arm mount at its left end. Row two right: a compact industrial chainsaw bar with a toothed chain around it and a small motor housing at its left end. Row three left: one single thick curved finger of a hydraulic demolition claw, with a pivot hole at its left end and a serrated tip. Row three right: a heavy rusty steel cargo hook with an eye ring at its left end and the hook curling at its right end. Row four left: a straight horizontal length of heavy steel chain, seven links, pulled tight. Row four right: a twin cylinder flamethrower fuel backpack tank lying horizontally, scratched olive and brown metal, valve and hose at its right end, a small round pressure gauge. No people, no hands, no text, no letters, no numbers, no labels, no frames."
+  },
+  "sheet2.png": {
+   "seed": 58011,
+   "prompt": "Prop parts reference sheet for a gritty cyberpunk game, six separate objects laid out in a strict grid of two columns and three rows with very wide empty white gaps between them. Pure flat white background, no shadows on the background. Every object is seen exactly from the front or side with no perspective, painted as detailed semi-realistic game art with crisp dark edges, worn scratched steel, rust, oil stains, chipped paint. Row one left: a long low strip of sharpened steel spikes welded side by side on a flat rusty base plate, eight spikes pointing straight up, uneven heights, dark dried stains on the tips. Row one right: one short thick rusty iron stake standing vertically with a ring near its top and a torn strip of faded yellow and black hazard tape tied around it. Row two left: a compact square industrial laser emitter housing with cooling fins, bolts and one small round dark red glass lens in the middle of its bottom side, cable going up. Row two right: a slim vertical steel marker post with a small amber lamp cap on top and a bolted base plate. Row three left: a long narrow horizontal strip of heavily worn yellow and black diagonal hazard paint, scratched and flaking, ragged edges. Row three right: a row of long crooked steel shark teeth fixed in a torn metal gum plate, teeth pointing down. No people, no hands, no text, no letters, no numbers, no labels, no frames."
+  }
+ },
+ "pieces": {
+  "blade": {
+   "sheet": "sheet.png",
+   "box": [
+    90,
+    118,
+    566,
+    212
+   ],
+   "grip": [
+    192,
+    156
+   ],
+   "tip": [
+    556,
+    156
+   ],
+   "length": 20
+  },
+  "baton": {
+   "sheet": "sheet.png",
+   "box": [
+    655,
+    128,
+    1231,
+    195
+   ],
+   "grip": [
+    736,
+    161
+   ],
+   "tip": [
+    1216,
+    161
+   ],
+   "length": 21
+  },
+  "arm_blade": {
+   "sheet": "sheet.png",
+   "box": [
+    36,
+    384,
+    625,
+    466
+   ],
+   "grip": [
+    128,
+    433
+   ],
+   "tip": [
+    612,
+    399
+   ],
+   "length": 24
+  },
+  "chainsaw": {
+   "sheet": "sheet.png",
+   "box": [
+    684,
+    389,
+    1213,
+    494
+   ],
+   "grip": [
+    717,
+    438
+   ],
+   "tip": [
+    1201,
+    438
+   ],
+   "length": 27
+  },
+  "claw": {
+   "sheet": "sheet.png",
+   "box": [
+    154,
+    637,
+    520,
+    814
+   ],
+   "grip": [
+    189,
+    758
+   ],
+   "tip": [
+    466,
+    801
+   ],
+   "holes": 200,
+   "length": 15
+  },
+  "hook": {
+   "sheet": "sheet.png",
+   "box": [
+    714,
+    655,
+    1196,
+    814
+   ],
+   "grip": [
+    758,
+    722
+   ],
+   "tip": [
+    1188,
+    735
+   ],
+   "length": 13,
+   "holes": 60
+  },
+  "chain": {
+   "sheet": "sheet.png",
+   "box": [
+    106,
+    1004,
+    207,
+    1055
+   ],
+   "grip": [
+    106,
+    1029
+   ],
+   "tip": [
+    207,
+    1029
+   ],
+   "length": 6.5,
+   "tile": true,
+   "holes": 60
+  },
+  "tank": {
+   "sheet": "sheet.png",
+   "box": [
+    712,
+    940,
+    1160,
+    1106
+   ],
+   "grip": [
+    934,
+    1023
+   ],
+   "tip": [
+    1160,
+    1023
+   ],
+   "holes": 600,
+   "length": 13
+  },
+  "spikes": {
+   "sheet": "sheet2.png",
+   "box": [
+    17,
+    131,
+    663,
+    327
+   ],
+   "grip": [
+    17,
+    313
+   ],
+   "tip": [
+    663,
+    313
+   ],
+   "length": 48
+  },
+  "stake": {
+   "sheet": "sheet2.png",
+   "box": [
+    902,
+    17,
+    1015,
+    421
+   ],
+   "grip": [
+    976,
+    415
+   ],
+   "tip": [
+    976,
+    17
+   ],
+   "length": 17,
+   "holes": 60
+  },
+  "emitter": {
+   "sheet": "sheet2.png",
+   "box": [
+    185,
+    452,
+    486,
+    848
+   ],
+   "grip": [
+    185,
+    683
+   ],
+   "tip": [
+    486,
+    683
+   ],
+   "length": 11
+  },
+  "post": {
+   "sheet": "sheet2.png",
+   "box": [
+    933,
+    466,
+    1027,
+    893
+   ],
+   "grip": [
+    981,
+    890
+   ],
+   "tip": [
+    981,
+    469
+   ],
+   "length": 16
+  },
+  "hazard_paint": {
+   "sheet": "sheet2.png",
+   "box": [
+    20,
+    1038,
+    643,
+    1138
+   ],
+   "grip": [
+    20,
+    1088
+   ],
+   "tip": [
+    643,
+    1088
+   ],
+   "length": 26
+  }
+ }
+}

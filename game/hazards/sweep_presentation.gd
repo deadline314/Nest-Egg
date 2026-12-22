@@ -106,24 +106,17 @@ static func lens_position(sector: Rect2) -> Vector2:
 	return Vector2(sector.get_center().x - minf(EMITTER_WIDTH, sector.size.x) * 0.07, sector.position.y)
 
 
-static func _draw_guides(canvas: CanvasItem, sector: Rect2, color: Color) -> void:
-	var a := sector.position
-	var b := sector.end
-	var cap_width := minf(sector.size.x * 0.24, 11.0)
-	var side := minf(sector.size.y * 0.34, 11.0)
-	for x in [a.x, b.x]:
-		canvas.draw_line(Vector2(x, a.y), Vector2(x, b.y), Color(color, color.a * 0.34), 0.75)
-		canvas.draw_line(Vector2(x, a.y), Vector2(x, a.y + side), color, 1.0)
-		canvas.draw_line(Vector2(x, b.y - side), Vector2(x, b.y), color, 1.0)
-	canvas.draw_line(a, a + Vector2(cap_width, 0.0), color, 1.0)
-	canvas.draw_line(Vector2(b.x - cap_width, a.y), Vector2(b.x, a.y), color, 1.0)
+static func _draw_guides(canvas: CanvasItem, sector: Rect2, _color: Color) -> void:
+	for x: float in [sector.position.x, sector.end.x]:
+		GearArt.fit(canvas, &"stake", Rect2(x - 2.4, sector.end.y - 16.0, 4.8, 17.0))
+		GearArt.fit(canvas, &"hazard_paint", Rect2(x - 10.0, sector.end.y - 2.4, 20.0, 3.4))
 
 
 static func _draw_post_lamps(canvas: CanvasItem, sector: Rect2, color: Color) -> void:
 	for x in [sector.position.x, sector.end.x]:
 		var top := sector.end.y - POST_HEIGHT
-		canvas.draw_rect(Rect2(x - POST_WIDTH * 0.5, top, POST_WIDTH, LAMP_HEIGHT), color)
-		canvas.draw_rect(Rect2(x - POST_WIDTH, top - 1.0, POST_WIDTH * 2.0, LAMP_HEIGHT + 2.0), Color(color, color.a * 0.18))
+		canvas.draw_circle(Vector2(x, top + LAMP_HEIGHT * 0.6), LAMP_HEIGHT * 0.42, color)
+		canvas.draw_circle(Vector2(x, top + LAMP_HEIGHT * 0.6), LAMP_HEIGHT * 1.1, Color(color, color.a * 0.18))
 
 
 static func _draw_beam(canvas: CanvasItem, from: Vector2, to: Vector2, color: Color) -> void:
@@ -175,8 +168,4 @@ class _Mount:
 				Vector2(plate.position.x + 1.5, plate.end.y - 1.5), plate.end - Vector2(1.5, 1.5)]:
 			draw_rect(Rect2(corner - Vector2(0.5, 0.5), Vector2.ONE), BOLT)
 		for x in [sector.position.x, sector.end.x]:
-			var top := sector.end.y - POST_HEIGHT
-			draw_rect(Rect2(x - POST_WIDTH * 0.5, top, POST_WIDTH, POST_HEIGHT), STEEL)
-			draw_rect(Rect2(x - POST_WIDTH * 0.5, top, 1.0, POST_HEIGHT), STEEL_EDGE)
-			draw_rect(Rect2(x - POST_WIDTH, sector.end.y - 2.0, POST_WIDTH * 2.0, 2.0), STEEL)
-			draw_rect(Rect2(x - POST_WIDTH * 0.5, top, POST_WIDTH, LAMP_HEIGHT), BOLT)
+			GearArt.fit(self, &"post", Rect2(x - POST_WIDTH, sector.end.y - POST_HEIGHT, POST_WIDTH * 2.0, POST_HEIGHT))

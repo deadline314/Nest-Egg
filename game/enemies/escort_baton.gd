@@ -54,10 +54,7 @@ func _draw_weapon() -> void:
 	else:
 		draw_line(from, tip, Color(0.12, 0.12, 0.14), 3.0)
 		draw_line(from, tip, Color(0.55, 0.56, 0.6), 1.0)
-	if fsm.is_in(&"windup"):
-		draw_circle(tip, 2.0, LightKit.glow(Palette.DANGER, 1.4 + clampf(fsm.time_in_state / maxf(0.01, data.telegraph_time), 0.0, 1.0)))
-	elif fsm.is_in(&"strike"):
-		draw_line(tip, tip - Vector2(facing * 14.0, 0.0), Color(LightKit.glow(Palette.DANGER, 1.4), 0.5), 2.0)
-	elif fsm.is_in(&"recover"):
-		# 撲空後喘氣：棍頭垂到地上（輸出空檔）。
-		draw_circle(tip, 1.5, Color(0.55, 0.56, 0.6))
+
+
+func _weapon_tip() -> Vector2:
+	return _hand_point() + _hand_dir() * BATON_LENGTH

@@ -8,6 +8,8 @@ extends Enemy
 ## 對付：先處理牠——躲到牠看不到的地方讓回報斷掉，或衝過去打暈、打倒；不處理，戰鬥會多出兩個人。
 ## 數值都在 data.behavior_params（見 DEFAULTS），沒寫的用預設值。
 
+## 增援落點震起的地面半寬（像素），約一個人寬。
+const SPOT_HALF := 10.0
 const DEFAULTS := {
 	"call_time": 2.0,      # 講完一通回報要多久（秒）
 	"break_time": 0.35,    # 看不到玩家多久回報就斷
@@ -249,23 +251,14 @@ func _rig_aim() -> Vector2:
 
 
 ## 預兆：頭上一個慢慢填滿的圓環（講完就來人），後半段在增援會出現的地方畫落點記號。
-func _draw_overlay() -> void:
+func _show_telegraph() -> void:
 	if not fsm.is_in(&"call"):
 		return
-	# 骨架外觀約是判定身高的 1.4 倍：圓環畫在外觀的頭頂上方，不要蓋住臉。
-	var head := Vector2(0, -data.body_size.y * 1.45 - 6.0)
-	var ring := LightKit.glow(Palette.WARNING, 1.2 + 0.6 * call_progress)
-	draw_arc(head, 6.0, 0.0, TAU, 20, Color(ring, 0.3), 1.0)
-	draw_arc(head, 6.0, -PI * 0.5, -PI * 0.5 + TAU * call_progress, 20, Color(ring, 0.9), 1.5)
-	if call_spots.is_empty():
-		return
-	var mark := LightKit.glow(Palette.DANGER, 1.2 + 0.4 * call_progress)
-	mark.a = 0.35 + 0.45 * smoothstep(MARK_FROM, 1.0, call_progress)
+	# 呼叫增援：耳邊的發報器越閃越亮；增援要落下的地面先震起來。
+	var beat := 0.55 + 0.45 * sin(_anim_time * lerpf(8.0, 26.0, call_progress))
+	telegraph_fx().charge(_eye_point() + Vector2(-facing * 5.0, -1.0), call_progress * beat, Palette.WARNING, 7.0)
 	for spot in call_spots:
-		var at := to_local(spot)
-		draw_line(at + Vector2(-6, -1), at + Vector2(6, -1), mark, 1.0)
-		draw_line(at + Vector2(-4, -9), at + Vector2(0, -4), mark, 1.0)
-		draw_line(at + Vector2(4, -9), at + Vector2(0, -4), mark, 1.0)
+		telegraph_fx().ground(spot + Vector2(-SPOT_HALF, 0), spot + Vector2(SPOT_HALF, 0), smoothstep(MARK_FROM, 1.0, call_progress))
 
 
 ## 骨架載入失敗時的備用外觀：瘦長身形，手上一支發光的話筒。

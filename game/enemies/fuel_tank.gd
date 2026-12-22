@@ -10,13 +10,16 @@ signal exploded(tank: FuelTank)
 const SIZE := Vector2(10, 24)
 const FLASH_TIME := 0.1
 const EXPLOSION_DELAY := 0.1
-const GAUGE_COLOR := Color("ffb020")
+## 罐子的圖往背上靠、跟著前傾的身體斜一點（受擊框不動）。
+const TOWARD_BACK := 9.0
+const LEAN := 0.16
 
 var health: HealthComponent
 var hurtbox: Hurtbox
 var spec: ProjectileSpec
 var is_exploded := false
 
+var _fx: TelegraphFx
 var _flash := 0.0
 var _time := randf() * TAU
 var _facing := 1
@@ -35,7 +38,6 @@ func setup(hits: int, blast: ProjectileSpec) -> void:
 	hurtbox = Hurtbox.new()
 	add_child(hurtbox)
 	hurtbox.setup(Combat.Team.ENEMY, health, SIZE, Vector2.ZERO)
-	LightKit.mark_emissive(self)
 
 
 func _process(delta: float) -> void:
@@ -89,24 +91,20 @@ func _explode() -> void:
 func _draw() -> void:
 	if is_exploded:
 		return
-	var rect := Rect2(-SIZE * 0.5, SIZE)
-	# 固定在背上的支架：連到持有者的身體（持有者在面向的那一側）。
-	for y: float in [-7.0, 6.0]:
-		draw_line(Vector2(_facing * SIZE.x * 0.5, y), Vector2(_facing * (SIZE.x * 0.5 + 4.0), y), Color("2a160c"), 2.0)
+	var tint := Color.WHITE.lerp(Color(2.2, 2.0, 1.8), _flash / FLASH_TIME)
+	# 直立背在背上，管線在上面、壓力表朝外。
+	GearArt.draw(self, &"tank", Vector2(_facing * TOWARD_BACK, 0.0), -PI * 0.5 + _facing * LEAN, _facing > 0, tint)
+
+
+## 壓力表自己會亮，暗處也看得到「這是燃料罐」；受損後閃得更急、帶紅，破口往外噴火。
+func _physics_process(_delta: float) -> void:
+	if is_exploded or not visible:
+		return
+	if _fx == null:
+		_fx = TelegraphFx.attach(self)
 	var hurt := health != null and health.current < health.max_health
-	var base := Color("6b3a22")
-	draw_rect(rect, base.darkened(0.35))
-	draw_rect(rect.grow(-1.0), base)
-	draw_rect(Rect2(rect.position + Vector2(1, 1), Vector2(2, rect.size.y - 2)), base.lightened(0.35))
-	draw_rect(rect, Color("07080d"), false, 1.0)
-	for y: float in [-6.0, 5.0]:
-		draw_line(Vector2(rect.position.x, y), Vector2(rect.end.x, y), Color("2a160c"), 1.5)
-	# 壓力表：自帶光，暗處也看得到「這是燃料罐」；受損後閃得更急、帶紅。
 	var pulse := 0.6 + 0.4 * sin(_time * (14.0 if hurt else 4.0))
-	var gauge := LightKit.glow(Palette.DANGER if hurt else GAUGE_COLOR, 1.4 + 1.6 * pulse)
-	draw_circle(Vector2(0, -rect.size.y * 0.5 + 4.0), 1.8, gauge)
+	_fx.charge(to_global(Vector2(_facing * (TOWARD_BACK - 1.0), -5.0)), pulse * 0.6, Palette.DANGER if hurt else Palette.WARNING, 4.0)
 	if hurt:
-		# 漏油與火花。
-		draw_line(Vector2(rect.end.x, 2), Vector2(rect.end.x + 2.5, 6.0 + 2.0 * sin(_time * 20.0)), LightKit.glow(Palette.WARNING, 1.6), 1.0)
-	if _flash > 0.0:
-		draw_rect(rect, Color(1, 1, 1, 0.6 * _flash / FLASH_TIME))
+		var leak := Vector2(-_facing * 3.0, 3.0 + sin(_time * 20.0))
+		_fx.flame(to_global(leak), to_global(leak + Vector2(-_facing * 11.0, -5.0)), 0.7, 4.0)

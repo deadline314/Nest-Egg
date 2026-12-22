@@ -18,7 +18,7 @@
   },
   {
    "name": "head",
-   "file": "head.png",
+   "file": "head.png", "eye": [60, 15],
    "pivot": [
     38,
     31

@@ -105,20 +105,11 @@ func _rotate_aim_toward(point: Vector2, delta: float) -> void:
 	facing = 1 if _aim.x >= 0.0 else -1
 
 
-func _draw_overlay() -> void:
-	if not (fsm.is_in(&"track") or fsm.is_in(&"lock")):
-		return
-	var locked := fsm.is_in(&"lock")
-	var color := LightKit.glow(Palette.DANGER, 2.8 if locked else 1.2)
-	color.a = 0.9 if locked else 0.4
-	var from := to_local(_muzzle())
-	var to := from + _aim * LASER_LENGTH
-	# 雷射被牆擋住時截斷，讓玩家清楚看到掩體有效。
-	var query := PhysicsRayQueryParameters2D.create(_muzzle(), _muzzle() + _aim * LASER_LENGTH, Layers.WORLD)
-	var hit := get_world_2d().direct_space_state.intersect_ray(query)
-	if not hit.is_empty():
-		to = to_local(hit["position"])
-	draw_line(from, to, color, 2.0 if locked else 1.0)
+func _show_telegraph() -> void:
+	if fsm.is_in(&"track"):
+		_aim_beam(_muzzle(), _aim, 0.0, Palette.DANGER, LASER_LENGTH)
+	elif fsm.is_in(&"lock"):
+		_aim_beam(_muzzle(), _aim, lerpf(0.5, 1.0, clampf(fsm.time_in_state / LOCK_TIME, 0.0, 1.0)), Palette.DANGER, LASER_LENGTH)
 
 
 func _draw_body(color: Color) -> void:

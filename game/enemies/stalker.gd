@@ -14,7 +14,6 @@ const FADE_OUT_SPEED := 2.0
 const LIT_THRESHOLD := 0.18
 const LIT_CHECK_INTERVAL := 0.12
 const TRACK_RATIO := 0.7
-const AIM_LINE_LENGTH := 260.0
 const RETREAT_TIME := 0.9
 const BURST_SHOTS := 2
 const HURT_REVEAL := 2.0
@@ -142,23 +141,17 @@ func _rig_state(_input: RigInput) -> void:
 		rig.modulate.a = _visibility
 
 
-func _draw_overlay() -> void:
+func _show_telegraph() -> void:
 	if fsm.is_in(&"aim"):
-		var locked := fsm.time_in_state >= data.telegraph_time * TRACK_RATIO
-		var color := LightKit.glow(Palette.DANGER, 2.2 if locked else 1.0)
-		color.a = 0.85 if locked else 0.3
-		var from := to_local(_muzzle())
-		draw_line(from, from + _aim * AIM_LINE_LENGTH, color, 1.5 if locked else 1.0)
+		_aim_beam(_muzzle(), _aim, _lock_from(TRACK_RATIO))
 	elif is_cloaked():
-		# 隱形時只剩空氣的閃爍：幾條淡淡的水平亮線在身體輪廓附近明滅。
+		# 隱形裝置漏電：每隔一陣有微弱的電弧爬過身體，仔細看找得到他。
 		var phase := fmod(_anim_time, SHIMMER_PERIOD) / SHIMMER_PERIOD
-		var alpha := 0.35 * sin(phase * PI)
-		if alpha > 0.02:
-			var color := Color(Palette.CYAN, alpha)
+		var amount := 0.4 * sin(phase * PI)
+		if amount > 0.02:
 			var h := data.body_size.y
-			for i in 3:
-				var y := -h * (0.2 + 0.28 * i) + sin(_anim_time * 3.0 + i) * 2.0
-				draw_line(Vector2(-5.0, y), Vector2(5.0, y), color, 1.0)
+			var side := 5.0 if fmod(_anim_time, SHIMMER_PERIOD * 2.0) < SHIMMER_PERIOD else -5.0
+			telegraph_fx().arc(global_position + Vector2(side, -h * 0.8), global_position + Vector2(-side, -h * 0.25), amount, Palette.CYAN * 0.5)
 
 
 func _draw_body(color: Color) -> void:

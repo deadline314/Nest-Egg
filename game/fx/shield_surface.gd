@@ -197,7 +197,7 @@ func _paint_piece(canvas: CanvasItem, texture: Texture2D, rect: Rect2, tint := C
 
 
 func paint(canvas: CanvasItem, center: Vector2, guard_ratio: float, parry_window: bool,
-		window_left: float, block_flash: float, parry_flash: float, flash_scale: float, motion_scale: float) -> void:
+		window_left: float, _block_flash: float, parry_flash: float, flash_scale: float, motion_scale: float) -> void:
 	if _rim.is_empty() or not has_visible_effects(parry_flash):
 		return
 	var warm := LAMP.lerp(HOT_EDGE, 1.0 - clampf(guard_ratio, 0.0, 1.0))
@@ -220,18 +220,3 @@ func paint(canvas: CanvasItem, center: Vector2, guard_ratio: float, parry_window
 			var marker := _rim[SEGMENTS >> 1] * (0.86 + 0.11 * scan)
 			canvas.draw_line(marker - Vector2(0, 1.6), marker + Vector2(0, 1.6), Color(SIGNAL, tick_alpha * flash_scale), 0.9)
 	canvas.draw_set_transform(Vector2.ZERO)
-	if parry_flash > 0.0 or block_flash > 0.0:
-		var perfect := parry_flash > 0.0
-		var t := minf(parry_flash / 0.25 if perfect else block_flash / 0.1, 1.0)
-		var point := impact_position if impact_position.is_finite() else center + impact_direction * RADIUS
-		var side := impact_direction.orthogonal()
-		var color := Color(LightKit.glow(LAMP if perfect else EDGE, 1.0 + 0.5 * flash_scale), t)
-		canvas.draw_line(point - side * 2.0, point + side * 2.0, color, 1.0)
-		if perfect:
-			canvas.draw_line(point, point + impact_direction * 4.0, color, 0.9)
-		if parts.has(PART_DEFLECT):
-			var sweep := 1.0 - t
-			var back := point + impact_direction * (1.0 + 5.0 * sweep * motion_scale)
-			var pulse := Color(LightKit.glow(SIGNAL, 1.0 + 0.3 * flash_scale), t * flash_scale)
-			canvas.draw_line(back, back + impact_direction * 4.5 + side * 2.0, pulse, 0.72)
-			canvas.draw_line(back, back + impact_direction * 4.5 - side * 2.0, pulse, 0.72)

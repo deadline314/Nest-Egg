@@ -41,7 +41,7 @@ const EDGE_RECORD_TO := 0.8
 const EDGE_MIN_AREA := 1.0
 ## 拖尾從刃的哪裡開始（接觸段的比例）、最亮時的不透明度與亮度倍率（克制：不蓋過刀本身）。
 const EDGE_BAND := 0.7
-const EDGE_ALPHA := 0.22
+const EDGE_ALPHA := 0.45
 const EDGE_GLOW := 0.5
 const EDGE_SUBSTEPS := 3
 const EDGE_TAPER := 0.55
@@ -109,6 +109,7 @@ var _melee_hum: MeleeHum
 ## 槍管的熱度：停火後槍口飄煙。
 var _heat := MuzzleHeat.new()
 var _finisher_flash := 0.0
+var _fx: TelegraphFx
 var _parry_flash := 0.0
 var _guard_break_pose_left := 0.0
 var _guard_break_pose_weight := 0.0
@@ -364,6 +365,9 @@ func notify_melee_swing(trail: Dictionary, swing_facing: int, direction := Vecto
 	# 起始就畫出一小段：命中頓幀會凍住玩家，凍結的那一刻軌跡要已經看得到，不能等解凍才開始揮。
 	_trails.append({"age": float(trail.get("life", 0.1)) * TRAIL_HEAD_START, "trail": trail, "facing": swing_facing, "base": base})
 	queue_redraw()  # 命中頓幀會馬上凍住這個節點的處理，所以這一影格就要重畫
+	if str(trail.get("style", "arc")) == "arc":
+		_show_slash(_trails.back())
+		_combat_fx().show_now()
 
 
 ## 腳步聲是否跟著骨架的落腳事件走（兩腳正在跑步落腳）；false 時（蹲著、骨架無效…）由玩家腳本依距離計步。
@@ -677,6 +681,7 @@ func _physics_process(delta: float) -> void:
 		if interaction_action != null:
 			interaction_action.after_frame(rig)
 		return
+	_show_effects()
 	_input.velocity = player.velocity
 	var aim := player.aim_dir
 	var progress := player.loadout.reload_progress()
@@ -847,7 +852,7 @@ func _update_ghosts(delta: float) -> void:
 		_ghost_pool.capture(self)
 
 
-## 揮砍軌跡：依樣式畫——arc 弧線先快速掃出一個弧再整條淡出（帶一格較細、較早的殘影）、thrust 沿揮擊方向戳出一道漸細的亮線、
+## 揮砍軌跡：依樣式畫——arc 刀光先快速掃出一個弧再整條淡出（_show_slash）、thrust 沿揮擊方向戳出一道漸細的亮線、
 ## lash 甩出一條彎曲的鞭痕。顏色與樣式在招式資料的 trail（每把武器自己的色）；亮度限制在 TRAIL_BRIGHTNESS_MAX 以內。
 ## 出招到跟隨段，每個物理影格記下刃的那一段（世界座標）。
 func _record_edge() -> void:
@@ -901,8 +906,7 @@ func _draw_edge() -> void:
 	for i in range(_edge_count - 1, 0, -1):
 		var older := (_edge_head - 1 - i + EDGE_SAMPLES * 2) % EDGE_SAMPLES
 		var newer := (older + 1) % EDGE_SAMPLES
-		var fade := (1.0 - _edge_age[newer] / life) * (1.0 - float(i - 1) / float(_edge_count))
-		if fade <= 0.0:
+		if _edge_age[newer] >= life:
 			continue
 		# 兩格之間刃是繞著握把轉過去的：照角度與長度內插切成幾小段，拖尾才是弧線而不是折線。
 		for j in EDGE_SUBSTEPS:
@@ -917,7 +921,12 @@ func _draw_edge() -> void:
 			# 刃翻轉時四邊形會交叉、刺擊時會塌成一條線：直接畫成兩個三角形（不經三角化），太小就不畫。
 			if absf((_edge_quad[1] - _edge_quad[3]).cross(_edge_quad[2] - _edge_quad[0])) < EDGE_MIN_AREA / EDGE_SUBSTEPS:
 				continue
-			_edge_colors.fill(Color(tint, EDGE_ALPHA * fade * Settings.flash_scale()))
+			# 刃口那一緣最亮，往握把方向淡到沒有；沿著弧也是連續地淡，看不到一塊一塊的面。
+			var bright := EDGE_ALPHA * (1.0 - _edge_age[newer] / life) * Settings.flash_scale()
+			_edge_colors[0] = Color(tint, bright * (1.0 - (float(i) - a) / float(_edge_count)))
+			_edge_colors[1] = Color(tint, bright * (1.0 - (float(i) - b) / float(_edge_count)))
+			_edge_colors[2] = Color(tint, 0.0)
+			_edge_colors[3] = Color(tint, 0.0)
 			draw_primitive(_edge_quad, _edge_colors, PackedVector2Array())
 
 
@@ -937,7 +946,6 @@ func _draw_trail(entry: Dictionary) -> void:
 	var sweep := minf(1.0, progress / 0.4)
 	var fade := 1.0 - maxf(0.0, (progress - 0.4) / 0.6)
 	var radius := float(trail.get("radius", 20.0))
-	var arc := deg_to_rad(float(trail.get("arc", 130.0)))
 	var center := Vector2(f * 8.0, -body_center_height())
 	var base := float(entry.get("base", 0.0 if f > 0.0 else PI))
 	var glow := minf(float(trail.get("brightness", 1.7)), MeleeData.TRAIL_BRIGHTNESS_MAX)
@@ -965,34 +973,64 @@ func _draw_trail(entry: Dictionary) -> void:
 				var point := center + dir * radius * sweep * t + side * wave
 				draw_line(previous, point, Color(LightKit.glow(tint, glow), fade * (0.35 + 0.65 * t)), lerpf(width, width * 0.4, t))
 				previous = point
-		_:
-			var start := base - arc * 0.5 * f
-			var end := start + arc * sweep * f
-			var color := Color(LightKit.glow(tint, glow), fade)
-			draw_arc(center, radius, start, end, 18, color, width)
-			draw_arc(center, radius * 0.92, start, end, 18, Color(LightKit.glow(Palette.WHITE, glow * 0.8), fade * 0.7), 1.2)
-			if bool(trail.get("afterimage", false)) and sweep > 0.3:
-				var back := start + arc * maxf(0.0, sweep - 0.3) * f
-				draw_arc(center, radius * 0.85, start, back, 14, Color(LightKit.glow(tint, glow * 0.6), fade * 0.45), width * 0.5)
+
+
+## 揮砍的弧、終結技的震波、重生時身上的放電：每個物理格交給發光特效畫。
+func _show_effects() -> void:
+	for entry in _trails:
+		if str((entry["trail"] as Dictionary).get("style", "arc")) == "arc":
+			_show_slash(entry)
+	var center := to_global(Vector2(0, -body_center_height()))
+	var struck := maxf(_block_flash / BLOCK_FLASH_TIME, _parry_flash / PARRY_FLASH_TIME)
+	if struck > 0.0 and _shield.impact_position.is_finite():
+		# 擋下來的那一點反光；完美格擋更大、偏青。
+		var perfect := _parry_flash > 0.0
+		_combat_fx().glint(to_global(_shield.impact_position), struck * Settings.flash_scale(), Palette.CYAN if perfect else Palette.WHITE, 24.0 if perfect else 15.0)
+	if _finisher_flash > 0.0:
+		var t := _finisher_flash / FINISHER_FLASH_TIME
+		_combat_fx().ring(center, 30.0 * (1.5 - t), t)
+	if _materialize_left > 0.0:
+		_show_materialize(_materialize_left / MATERIALIZE_TIME)
+
+
+func _show_slash(entry: Dictionary) -> void:
+	var trail: Dictionary = entry["trail"]
+	var f := float(entry["facing"])
+	var progress := clampf(float(entry["age"]) / float(trail.get("life", 0.1)), 0.0, 1.0)
+	var sweep := minf(1.0, progress / 0.4)
+	var arc := deg_to_rad(float(trail.get("arc", 130.0)))
+	var edge := float(entry.get("base", 0.0 if f > 0.0 else PI)) + arc * (sweep - 0.5) * f
+	_combat_fx().slash(to_global(Vector2(f * 8.0, -body_center_height())), edge, maxf(0.2, arc * sweep) * f, float(trail.get("radius", 20.0)) * 1.12,
+			1.0 - maxf(0.0, (progress - 0.4) / 0.6), Color.from_string(str(trail.get("color", "")), Palette.CYAN))
+
+
+## 重生：電弧從腳往上爬滿全身再散掉，腳邊的灰塵被推開。
+func _show_materialize(t: float) -> void:
+	var top := -body_center_height() * 2.0
+	var fx := _combat_fx()
+	for side: float in [-1.0, 1.0]:
+		fx.arc(to_global(Vector2(side * 8.0, 0.0)), to_global(Vector2(side * -5.0, top * (1.2 - t))), t, Palette.CYAN, 8.0)
+	fx.ground(to_global(Vector2(-14.0, 0.0)), to_global(Vector2(14.0, 0.0)), t, Palette.CYAN, 10.0)
+
+
+func _combat_fx() -> TelegraphFx:
+	if _fx == null:
+		_fx = TelegraphFx.attach(self)
+	return _fx
 
 
 func _has_effects() -> bool:
-	return _materialize_left > 0.0 or not _trails.is_empty() or _edge_count > 1 \
-		or _shield.has_visible_effects(_parry_flash) or _finisher_flash > 0.0
+	return not _trails.is_empty() or _edge_count > 1 or _shield.has_visible_effects(_parry_flash)
 
 
 func _draw() -> void:
 	_drew_effects = player != null and not _interacting and _has_effects()
 	if not _drew_effects:
 		return
-	_draw_materialize()
 	for entry in _trails:
 		_draw_trail(entry)
 	_draw_edge()
 	_draw_shield()
-	if _finisher_flash > 0.0:
-		var t := _finisher_flash / FINISHER_FLASH_TIME
-		draw_arc(Vector2(0, -body_center_height()), 26.0 * (1.5 - t), 0.0, TAU, 28, Color(LightKit.glow(Palette.WHITE, 2.0), t), 2.0)
 
 
 ## 防護脈衝從支撐臂靠近手腕的外側發出（本地座標）。
@@ -1049,13 +1087,3 @@ func melee_held() -> MeleeHeld:
 	return _melee_held
 
 
-## 重生淡入：腳下收攏的光環，加上一道由上往下收細的光柱。
-func _draw_materialize() -> void:
-	if _materialize_left <= 0.0:
-		return
-	var t := _materialize_left / MATERIALIZE_TIME
-	var feet := Vector2.ZERO
-	draw_arc(feet, 6.0 + 22.0 * t, 0.0, TAU, 28, Color(Fx.hdr(Palette.CYAN, 2.0), 0.8 * t), 1.5)
-	var height := body_center_height() * 2.0
-	var half_width := 3.0 + 7.0 * t
-	draw_colored_polygon(PackedVector2Array([Vector2(-half_width, 0.0), Vector2(half_width, 0.0), Vector2(half_width * 0.4, -height), Vector2(-half_width * 0.4, -height)]), Color(Fx.hdr(Palette.CYAN, 1.5), 0.22 * t))

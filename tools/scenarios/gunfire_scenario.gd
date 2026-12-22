@@ -114,21 +114,25 @@ func _watch_enemy(id: String) -> void:
 	await _stand()
 	var enemy := spawn_enemy("res://data/enemies/%s.tres" % id, _x / TILE + _reach, _floor)
 	enemy.facing = -1
-	var left := 6.0
-	while is_instance_valid(enemy) and not enemy.is_telegraphing() and left > 0.0:
+	var left := 10.0
+	while is_instance_valid(enemy) and not _is_warning(enemy) and left > 0.0:
 		await get_tree().physics_frame
 		left -= get_physics_process_delta_time()
-	if not is_instance_valid(enemy) or not enemy.is_telegraphing():
+	if not is_instance_valid(enemy) or not _is_warning(enemy):
 		failures += 1
 		push_error("[GunfireScenario] %s 沒有在時間內開始預警" % id)
 		return
 	if _sheets:
-		await _sheet("warn_%s" % id, player.global_position + Vector2(_reach * TILE * 0.5, -28.0), maxi(_every, 5))
+		await _sheet("warn_%s" % id.get_file(), player.global_position + Vector2(_reach * TILE * 0.5, -28.0), maxi(_every, roundi(60.0 * maxf(0.4, enemy.data.telegraph_time) / _frames)))
 	else:
 		await wait(2.0)
 	if is_instance_valid(enemy):
 		enemy.queue_free()
 	await settle(3)
+
+
+func _is_warning(enemy: Enemy) -> bool:
+	return enemy.is_telegraphing() or enemy.telegraph_fx().is_showing()
 
 
 func _pixels() -> float:

@@ -129,23 +129,15 @@ func _plan_ram() -> float:
 
 
 ## 預兆：衝撞路線在地上亮起（紅＝會撞到你），越接近出發越亮、越往前延伸；終點有一道短停止線。
-func _draw_overlay() -> void:
+func _show_telegraph() -> void:
 	if not fsm.is_in(&"windup"):
 		return
+	# 衝撞的路線：地面從腳前一路震到牠會停下的地方。
 	var t := 1.0 - clampf(_telegraph_left / maxf(0.01, data.telegraph_time), 0.0, 1.0)
-	var start := facing * data.body_size.x * 0.5
-	var end := _ram_end_x - global_position.x + facing * data.body_size.x * 0.5
-	var lit := lerpf(start, end, minf(1.0, 0.35 + t))
-	var strip := Color(LightKit.glow(Palette.DANGER, 1.0 + 1.6 * t), 0.35 + 0.5 * t)
-	draw_rect(Rect2(Vector2(minf(start, lit), -2.0), Vector2(absf(lit - start), 2.0)), strip)
-	# 箭頭標出方向，每 12 像素一個，沿路線往前爬。
-	var phase := fmod(_anim_time * 40.0, 12.0)
-	var x := start + facing * phase
-	while (lit - x) * facing > 0.0:
-		draw_line(Vector2(x, -5.0), Vector2(x + facing * 3.0, -3.0), strip, 1.0)
-		draw_line(Vector2(x + facing * 3.0, -3.0), Vector2(x, -1.0), strip, 1.0)
-		x += facing * 12.0
-	draw_line(Vector2(end, -9.0), Vector2(end, 0.0), Color(LightKit.glow(Palette.DANGER, 2.0), 0.3 + 0.6 * t), 1.5)
+	var start := global_position.x + facing * data.body_size.x * 0.5
+	var end := _ram_end_x + facing * data.body_size.x * 0.5
+	telegraph_fx().ground(Vector2(start, global_position.y), Vector2(lerpf(start, end, minf(1.0, 0.35 + t)), global_position.y), 0.3 + 0.7 * t)
+	telegraph_fx().glint(_eye_point(), t, Palette.WARNING)
 
 
 ## 外觀載入失敗時的程式繪製：低矮的抽水機身、前方吸水嘴與紅色感測眼。

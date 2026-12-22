@@ -14,6 +14,7 @@ const GROUP := &"live_cables"
 const CABLE_MAX := 72.0
 const CABLE_COLOR := Color("2b323d")
 const CABLE_EDGE := Color("7d8a9c")
+const COPPER := Color("c07a45")
 ## 吊著時偶爾冒火花的間隔（秒）。
 const SPARK_EVERY := Vector2(0.6, 1.6)
 const ARC_EVERY := LiveWater.ARC_EVERY
@@ -22,6 +23,8 @@ const LIVE_COLOR := LiveWater.LIVE_COLOR
 const HURTBOX_SIZE := Vector2(10.0, 22.0)
 const PROMPT_REACH := 150.0
 
+var _curve := PackedVector2Array()
+var _curve_edge := PackedVector2Array()
 var data: LiveCableData
 var cell := Vector2i.ZERO
 var state: State = State.HANGING
@@ -52,6 +55,8 @@ func configure(p_data: LiveCableData, p_cell: Vector2i, anchor_height: float) ->
 
 
 func _ready() -> void:
+	_curve.resize(9)
+	_curve_edge.resize(9)
 	if data == null:
 		push_error("[LiveCable] 未指定 LiveCableData，已移除。")
 		queue_free()
@@ -160,7 +165,16 @@ func _draw() -> void:
 	var hanging_end := Vector2(sway, -_cable_bottom())
 	var fallen_end := Vector2(10.0, -1.0)
 	var end := hanging_end.lerp(fallen_end, _drop) if state != State.HANGING else hanging_end
-	var mid := start.lerp(end, 0.5) + Vector2(4.0 * _drop, 0.0)
-	draw_polyline(PackedVector2Array([start, mid, end]), CABLE_COLOR, 2.5)
-	draw_polyline(PackedVector2Array([start + Vector2(-0.8, 0.0), mid + Vector2(-0.8, 0.0), end + Vector2(-0.8, 0.0)]), CABLE_EDGE, 0.8)  # 受光的一側
-	draw_circle(end, 1.6, LightKit.glow(LIVE_COLOR, 1.3) if state != State.SPENT else CABLE_EDGE)
+	# 垂著是重力拉直的一條，斷了之後中段鬆垂、尾端在水裡彎起來。
+	var belly := start.lerp(end, 0.62) + Vector2(9.0 * _drop, 0.0)
+	for i in _curve.size():
+		var t := float(i) / (_curve.size() - 1)
+		_curve[i] = start.lerp(belly, t).lerp(belly.lerp(end, t), t)
+		_curve_edge[i] = _curve[i] + Vector2(-0.7, 0.0)
+	draw_polyline(_curve, CABLE_COLOR, 2.4, true)
+	draw_polyline(_curve_edge, CABLE_EDGE, 0.7, true)  # 受光的一側
+	# 斷口：剝開的外皮裡露出幾根銅線，有電的時候才亮。
+	var out := _curve[-2].direction_to(end)
+	var copper := COPPER if state == State.SPENT else LightKit.glow(COPPER.lerp(LIVE_COLOR, 0.4), 1.2)
+	for spread: float in [-0.35, 0.05, 0.4]:
+		draw_line(end, end + out.rotated(spread) * 3.4, copper, 0.5, true)

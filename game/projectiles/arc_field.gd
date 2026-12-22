@@ -1,7 +1,6 @@
 class_name ArcField
 extends Node2D
-## 電弧／閃電：每道弧是一條會閃爍抖動的折線（每秒約 30 次重新抖動），分三層畫：外圍柔光、中層色光、核心白線；
-## 可以帶分支。全部弧共用這一個節點與固定容量，不產生新節點。用法：emit_arc(從, 到, 顏色, 壽命, 粗細, 抖動, 分支數)。
+## 電弧／閃電：每道弧會跳動、會分岔，外觀由戰鬥共用的電弧決定；全部弧共用這一個節點與固定容量，不產生新節點。用法：emit_arc(從, 到, 顏色, 壽命, 粗細, 抖動, 分支數)。
 
 const CAPACITY := 48
 const REJITTER := 1.0 / 30.0
@@ -33,10 +32,7 @@ func _ready() -> void:
 	_jag.resize(CAPACITY)
 	_branches.resize(CAPACITY)
 	_seed.resize(CAPACITY)
-	var canvas_material := CanvasItemMaterial.new()
-	canvas_material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	canvas_material.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
-	material = canvas_material
+	material = TelegraphFx.shared_material()  # 和預警、招式的電弧是同一種東西（NE-580）
 	light_mask = 0
 
 
@@ -87,34 +83,16 @@ func _draw() -> void:
 		if _life[i] <= 0.0:
 			continue
 		var fade := clampf(_life[i] / _max_life[i] * 1.6, 0.0, 1.0)
-		var rng := RandomNumberGenerator.new()
-		rng.seed = hash([_seed[i], _frame_seed])
-		var points := _bolt(_from[i], _to[i], _jag[i], rng)
-		_draw_bolt(points, _color[i], _width[i], fade)
+		var span := _to[i] - _from[i]
+		TelegraphFx.paint_arc(self, _from[i], _to[i], fade, _color[i], _spread(i, span.length()))
 		for b in _branches[i]:
-			var at := int(rng.randi_range(1, maxi(1, points.size() - 2)))
-			var dir := (_to[i] - _from[i]).normalized().rotated(rng.randf_range(-1.0, 1.0))
-			var length := _from[i].distance_to(_to[i]) * rng.randf_range(0.25, 0.5)
-			var branch := _bolt(points[at], points[at] + dir * length, _jag[i] * 1.2, rng)
-			_draw_bolt(branch, _color[i], _width[i] * 0.6, fade * 0.8)
+			# 分岔的位置與方向由這道弧自己的編號決定，每次重新抖動換一次。
+			var roll := hash(_seed[i] + b * 7919 + _frame_seed / 3)
+			var at := _from[i] + span * (0.25 + 0.5 * float(roll % 100) / 100.0)
+			var out := span.rotated(-0.9 if roll % 2 == 0 else 0.9) * (0.25 + 0.2 * float(roll % 37) / 37.0)
+			TelegraphFx.paint_arc(self, at, at + out, fade * 0.5, _color[i], _spread(i, out.length()))
 
 
-## 從 a 到 b 的折線：分成約每 6 像素一段，垂直方向隨機偏移（中間大、兩端小）。
-func _bolt(a: Vector2, b: Vector2, jag: float, rng: RandomNumberGenerator) -> PackedVector2Array:
-	var distance := a.distance_to(b)
-	var count := clampi(int(distance / 6.0), 3, 24)
-	var normal := (b - a).orthogonal().normalized()
-	var points := PackedVector2Array()
-	for k in count + 1:
-		var t := float(k) / float(count)
-		var swing := sin(t * PI) * distance * jag * rng.randf_range(-1.0, 1.0)
-		points.append(a.lerp(b, t) + normal * swing)
-	return points
-
-
-func _draw_bolt(points: PackedVector2Array, color: Color, width: float, fade: float) -> void:
-	if points.size() < 2:
-		return
-	draw_polyline(points, Color(color.r, color.g, color.b, 0.08 * fade), width * 4.0, true)
-	draw_polyline(points, Color(color.r * 1.15, color.g * 1.15, color.b * 1.15, 0.5 * fade), width * 1.8, true)
-	draw_polyline(points, Color(1.25, 1.3, 1.4, fade), maxf(1.0, width * 0.7), true)
+## 抖動的半寬（像素）：長的弧擺得開，短的弧也留得下光暈。
+func _spread(i: int, length: float) -> float:
+	return clampf(length * _jag[i] * 1.4 + _width[i] * 2.0, 4.0, 16.0)

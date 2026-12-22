@@ -16,6 +16,7 @@ var _time := 0.0
 ## 所在區域是否有電（電力開關切斷後柵欄停擺）。
 var _powered := true
 var _hitbox: ContactHitbox
+var _fx: TelegraphFx
 var _light: PointLight2D
 
 
@@ -25,7 +26,6 @@ func setup(p_rect: Rect2, p_phase := 0.0) -> void:
 
 
 func _ready() -> void:
-	LightKit.mark_emissive(self)
 	position = rect.position
 	_time = phase
 	_hitbox = ContactHitbox.new()
@@ -55,17 +55,16 @@ func _physics_process(delta: float) -> void:
 	var on := is_on()
 	_hitbox.active = on
 	_light.energy = 1.2 if on else (0.3 if _is_warning() else 0.0)
-	queue_redraw()
+	if _fx == null:
+		_fx = TelegraphFx.attach(self)
+	# 開啟前：光束斷斷續續地試著點燃；開啟後整條變實。
+	var x := rect.size.x * 0.5
+	if on or (_is_warning() and fmod(_time * 8.0, 1.0) < 0.6):
+		_fx.beam(to_global(Vector2(x, 4.0)), to_global(Vector2(x, rect.size.y - 4.0)), 0.8 if on else 0.0)
 
 
 func _draw() -> void:
 	var x := rect.size.x * 0.5
 	# 上下發射器
-	draw_rect(Rect2(x - 4, 0, 8, 4), Palette.TERRAIN_TOP)
-	draw_rect(Rect2(x - 4, rect.size.y - 4, 8, 4), Palette.TERRAIN_TOP)
-	if is_on():
-		var flicker := 2.5 + 0.5 * sin(_time * 50.0)
-		draw_line(Vector2(x, 4), Vector2(x, rect.size.y - 4), Color(LightKit.glow(Palette.DANGER, 1.2), 0.35), BEAM_WIDTH * 2.0)
-		draw_line(Vector2(x, 4), Vector2(x, rect.size.y - 4), LightKit.glow(Palette.DANGER, flicker), BEAM_WIDTH * 0.5)
-	elif _is_warning() and int(_time * 16.0) % 2 == 0:
-		draw_line(Vector2(x, 4), Vector2(x, rect.size.y - 4), Color(Palette.DANGER, 0.35), 1.0)
+	GearArt.fit(self, &"emitter", Rect2(x - 5.5, -7.0, 11.0, 14.0))
+	GearArt.fit(self, &"emitter", Rect2(x - 5.5, rect.size.y + 7.0, 11.0, -14.0))

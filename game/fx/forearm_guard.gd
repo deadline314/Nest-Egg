@@ -86,7 +86,7 @@ func paint_emitter(canvas: CanvasItem, wrist: Vector2, _center: Vector2, guard_r
 
 
 func paint(canvas: CanvasItem, center: Vector2, _guard_ratio: float, parry_window: bool,
-		window_left: float, block_flash: float, parry_flash: float, flash_scale: float, motion_scale: float) -> void:
+		window_left: float, _block_flash: float, _parry_flash: float, flash_scale: float, motion_scale: float) -> void:
 	if parry_window and extension > 0.0:
 		var angle := deg_to_rad(arc_degrees * 0.5)
 		var guide := Color(SIGNAL, lerpf(0.22, 0.46, window_left) * extension * flash_scale)
@@ -94,16 +94,3 @@ func paint(canvas: CanvasItem, center: Vector2, _guard_ratio: float, parry_windo
 		var high := direction.rotated(angle)
 		canvas.draw_line(center + low * 25.0, center + low * 27.5, guide, 0.75)
 		canvas.draw_line(center + high * 25.0, center + high * 27.5, guide, 0.75)
-	var strength := maxf(block_flash / 0.10, parry_flash / 0.25)
-	if strength <= 0.0 or not impact_position.is_finite():
-		return
-	var color := SIGNAL if parry_flash > 0.0 or parts.has(PART_REFLECT) else CERAMIC
-	if break_left > 0.0:
-		color = AMBER
-	var tangent := impact_direction.orthogonal()
-	var reach := 8.0 if parts.has(PART_RANGE) else 5.0
-	var p := impact_position + impact_direction * (1.0 - strength) * 4.0 * motion_scale
-	canvas.draw_line(p - tangent * reach, p + tangent * reach, Color(color, strength * flash_scale), 1.15)
-	if parry_flash > 0.0 and parts.has(PART_REACTION):
-		var outer := p + impact_direction * 2.5
-		canvas.draw_line(outer - tangent * reach * 0.6, outer + tangent * reach * 0.6, Color(SIGNAL, strength * flash_scale), 0.75)

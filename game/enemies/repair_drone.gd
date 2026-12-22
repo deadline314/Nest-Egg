@@ -123,18 +123,14 @@ func _hover(desired: Vector2, delta: float, speed_scale: float) -> void:
 	_face_target()
 
 
-func _draw_overlay() -> void:
+func _show_telegraph() -> void:
 	var ally := _ally()
-	if ally == null:
+	if ally == null or not fsm.is_in(&"channel"):
 		return
-	if fsm.is_in(&"channel"):
-		var t := clampf(1.0 - _telegraph_left / maxf(0.01, data.ability_time), 0.0, 1.0)
-		var color := LightKit.glow(BEAM_COLOR, 1.0 + 1.5 * t)
-		color.a = 0.3 + 0.6 * t
-		var from := to_local(_center())
-		var to := to_local(ally._center())
-		draw_line(from, to, color, 1.0 + 1.5 * t)
-		draw_circle(to, 2.0 + 3.0 * t, Color(color, 0.5))
+	# 修復的電流接到同伴身上，越久越強；打斷要趁早。
+	var t := clampf(1.0 - _telegraph_left / maxf(0.01, data.ability_time), 0.0, 1.0)
+	telegraph_fx().arc(_center(), ally._center(), 0.25 + 0.75 * t, BEAM_COLOR, 6.0)
+	telegraph_fx().charge(ally._center(), 0.2 + 0.8 * t, BEAM_COLOR, 12.0)
 
 
 func _draw_body(color: Color) -> void:

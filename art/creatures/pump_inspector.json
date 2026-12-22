@@ -4,7 +4,7 @@
  "parts": [
   {
    "name": "body",
-   "file": "body.png",
+   "file": "body.png", "eye": [93, 34],
    "pivot": [
     53,
     53

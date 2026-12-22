@@ -439,7 +439,7 @@ func _scan_tick() -> void:
 		fsm.transition(&"recover")
 
 
-## 倒帶掃描：低線 sweep_time 秒掃到 reach，停 gap 秒換到 return_height，再用 return_time 秒從最遠端往回掃到臂前。
+## 倒帶掃描：預兆前半亮低的那道，後半最遠端的發射器亮起來、再亮高的那道；出招時低的往外掃、高的從最遠端往回掃。
 ## 回程是另一個傷害來源（敗北卡不同）；兩段各自只打一次。
 func _rewind_tick() -> void:
 	var reach := _param("reach", 250.0)
@@ -699,7 +699,6 @@ func _draw_custom() -> void:
 		if shield_cracked:
 			draw_polyline(PackedVector2Array([shield + Vector2(-3, -14), shield + Vector2(1, -6), shield + Vector2(-2, 2), shield + Vector2(3, 12)]), dark, 1.0)
 	_draw_clasp(SHIELD_LOCK, _part_offset(SHIELD_LOCK), Vector2(6, 6))
-	_draw_telegraphs()
 	if _question_left > 0.0 or (_replaying and (fsm.is_in(&"windup") or fsm.is_in(&"act"))):
 		_draw_replay_mark()
 	elif StringName(_move().get("kind", &"")) == &"scan_rewind" and (fsm.is_in(&"windup") or fsm.is_in(&"act")):
@@ -712,16 +711,15 @@ func _draw_frame_piece(region: Rect2, anchor: Vector2, offset: Vector2) -> void:
 	draw_set_transform(Vector2.ZERO)
 
 
-## 打得到的部件：外面一圈淡淡的亮環跟著鎖扣的反光一起亮暗（和第一章吊箱「最弱的一環」同一套提示），
-## 不畫發光圓點或方框（肩上的臂鎖就在臉旁邊，泛光下圓點會把臉蓋白）。
-func _draw_open_parts() -> void:
-	var glow := SuspendedLoad.GLINT_ALPHA * _clasp_glint()
+## 打得到的部件：金屬面的反光跟著鎖扣一起亮暗（和第一章吊箱「最弱的一環」同一套提示）；
+## 反光收得小，肩上的臂鎖就在臉旁邊，不能把臉蓋白。
+func _show_open_parts() -> void:
+	var glow := _clasp_glint()
 	for entry in _parts:
 		var box := entry["box"] as Hurtbox
-		if not is_part_open(box.part_id) or box.part_id in [ARM_LOCK, SHIELD_LOCK]:
-			continue   # 鎖扣自己畫貼身的亮環（_draw_clasp）
-		var size: Vector2 = entry["size"]
-		draw_arc(box.shape_offset(), maxf(size.x, size.y) * 0.5 + 1.5, 0.0, TAU, 20, Color(1.0, 0.86, 0.6, glow * 0.45), 1.0, true)
+		if is_part_open(box.part_id) and not halted:
+			var size: Vector2 = entry["size"]
+			telegraph_fx().glint(global_position + box.shape_offset(), 0.35 + 0.45 * glow, Color(1.0, 0.86, 0.6), maxf(size.x, size.y) * 0.5 + 4.0)
 
 
 ## 弱點的鎖扣（NE-564）：倒角的鋼片、上面一個鎖環、中間一個鎖孔，和框架同一套鋼色，不是平塗的方塊。
@@ -748,7 +746,6 @@ func _draw_clasp(id: StringName, center: Vector2, size: Vector2) -> void:
 	if open:
 		var glow := SuspendedLoad.GLINT_ALPHA * _clasp_glint()
 		draw_line(center + Vector2(hw * 0.45, -hh + 0.8), center + Vector2(hw * 0.45, hh - 0.8), Color(1.0, 0.9, 0.68, glow), 1.0)
-		draw_arc(center + Vector2(0.0, -hh * 0.3), hw + 1.2, 0.0, TAU, 16, Color(1.0, 0.86, 0.6, glow * 0.45), 1.0, true)
 
 
 ## 鎖扣反光的亮度（0～1）：和吊箱最弱一環同一條曲線與週期；減少閃爍時固定在中間亮度。
@@ -767,79 +764,50 @@ func _part_offset(id: StringName) -> Vector2:
 	return Vector2.ZERO
 
 
-## 預兆：盾擊在地上畫前方扇區、掃描在要掃的高度畫一條水平線（紅＝會打到你）。
-func _draw_telegraphs() -> void:
+## 預兆：盾擊會推到的地面先震起塵土；掃描在要掃的高度先亮起雷射。
+func _show_telegraph() -> void:
+	super._show_telegraph()
 	if not (fsm.is_in(&"windup") or fsm.is_in(&"act")):
 		return
-	var kind := StringName(_move().get("kind", &""))
-	var t := 1.0 - clampf(_telegraph_left / maxf(0.01, telegraph_seconds(_move_id)), 0.0, 1.0) if fsm.is_in(&"windup") else 1.0
+	var windup := fsm.is_in(&"windup")
+	var t := _windup_amount() if windup else 1.0
 	var f := float(facing)
-	match kind:
+	var start := global_position.x + f * data.body_size.x * 0.5
+	match StringName(_move().get("kind", &"")):
 		&"shield_bash":
-			if fsm.is_in(&"windup"):
+			if windup:
 				var reach := _param("distance", 80.0) + data.body_size.x * 0.5 + 14.0
-				var fill := Color(LightKit.glow(Palette.DANGER, 0.9 + 1.2 * t), 0.18 + 0.32 * t)
-				draw_colored_polygon(_flat_fan(f, reach), fill)
-				draw_line(Vector2(f * 6.0, -1.0), Vector2(f * (6.0 + reach * t), -1.0), Color(LightKit.glow(Palette.DANGER, 2.0), 0.6 + 0.3 * t), 1.5)
+				telegraph_fx().ground(global_position + Vector2(f * 4.0, 0), global_position + Vector2(f * (4.0 + reach), 0), 0.3 + 0.7 * t, Palette.WARNING, 20.0)
 		&"scan_sweep":
-			var y := -_scan_height
-			var start := f * (data.body_size.x * 0.5)
-			var reach := _param("reach", 170.0)
-			if fsm.is_in(&"windup"):
-				_draw_dashed_scan(start, f, reach, y, Color(LightKit.glow(Palette.DANGER, 0.9 + 1.4 * t), 0.3 + 0.5 * t))
-			else:
-				draw_line(Vector2(start, y), Vector2(start + f * _scan_extent, y), LightKit.glow(Palette.DANGER, SCAN_GLOW), 2.0)
+			_show_scan(start, global_position.y - _scan_height, f, _param("reach", 170.0) if windup else _scan_extent, t if windup else 1.0, windup)
 		&"scan_rewind":
-			_draw_rewind_telegraph(t, f)
+			_show_rewind(start, t, f, windup)
 
 
-## 一條虛線掃描預兆，末端一道短直線標出掃到哪裡。
-func _draw_dashed_scan(start: float, f: float, reach: float, y: float, color: Color) -> void:
-	var x := 0.0
-	while x < reach:
-		draw_line(Vector2(start + f * x, y), Vector2(start + f * minf(reach, x + 6.0), y), color, 1.0)
-		x += 10.0
-	draw_line(Vector2(start + f * reach, y - 4.0), Vector2(start + f * reach, y + 4.0), color, 1.0)
+## 一道水平的掃描雷射。預兆時斷續、昏暗（鎖定前），出招時整條變實。
+func _show_scan(start: float, y: float, f: float, reach: float, t: float, windup: bool) -> void:
+	telegraph_fx().beam(Vector2(start, y), Vector2(start + f * reach, y), (0.0 if t < 0.5 else t * 0.8) if windup else 1.0)
 
 
 ## 倒帶掃描：預兆前半亮低線，後半亮高線並在線上畫往回指的小箭頭；出招時低線往外長、高線從最遠端往回長。
-func _draw_rewind_telegraph(t: float, f: float) -> void:
-	var start := f * (data.body_size.x * 0.5)
+func _show_rewind(start: float, t: float, f: float, windup: bool) -> void:
 	var reach := _param("reach", 250.0)
-	var low := -_param("height", 8.0)
-	var high := -_param("return_height", 37.0)
-	if fsm.is_in(&"windup"):
-		var first := clampf(t * 2.0, 0.0, 1.0)
+	var low := global_position.y - _param("height", 8.0)
+	var high := global_position.y - _param("return_height", 37.0)
+	var far := Vector2(start + f * reach, high)
+	if windup:
+		_show_scan(start, low, f, reach, clampf(t * 2.0, 0.0, 1.0), true)
 		var second := clampf(t * 2.0 - 1.0, 0.0, 1.0)
-		_draw_dashed_scan(start, f, reach, low, Color(LightKit.glow(Palette.DANGER, 0.9 + 1.4 * first), 0.3 + 0.5 * first))
 		if second > 0.0:
-			var back := Color(LightKit.glow(Palette.DANGER, 0.9 + 1.4 * second), 0.25 + 0.55 * second)
-			_draw_dashed_scan(start, f, reach, high, back)
-			var x := reach - 20.0
-			while x > 10.0:
-				var tip := Vector2(start + f * x, high)
-				draw_line(tip, tip + Vector2(f * 4.0, -3.0), back, 1.0)
-				draw_line(tip, tip + Vector2(f * 4.0, 3.0), back, 1.0)
-				x -= 40.0
-		return
-	var hot := LightKit.glow(Palette.DANGER, SCAN_GLOW)
-	if not _scan_back:
-		draw_line(Vector2(start, low), Vector2(start + f * _scan_extent, low), hot, 2.0)
+			telegraph_fx().charge(far, second, Palette.DANGER, 10.0)
+			telegraph_fx().beam(far, Vector2(start, high), 0.0 if second < 0.5 else second * 0.8)
+	elif not _scan_back:
+		_show_scan(start, low, f, _scan_extent, 1.0, false)
 	elif _scan_extent <= 0.0:
-		# 換高度的那一拍：最遠端的短直線閃一下，回程從那裡開始。
-		var blink := Color(hot, 0.4 + 0.6 * float(int(_anim_time * 16.0) % 2))
-		draw_line(Vector2(start + f * reach, high - 5.0), Vector2(start + f * reach, high + 5.0), blink, 2.0)
+		# 換高度的那一拍：最遠端的發射器先亮起來，回程從那裡開始。
+		telegraph_fx().charge(far, 1.0, Palette.DANGER, 12.0)
 	else:
-		draw_line(Vector2(start + f * reach, high), Vector2(start + f * (reach - _scan_extent), high), hot, 2.0)
-
-
-## 地上的扇區（壓扁的半扇形）：從腳前往外 reach，前緣比根部寬，看得出是一整片會被推到的範圍。
-func _flat_fan(f: float, reach: float) -> PackedVector2Array:
-	var points := PackedVector2Array([Vector2(f * 4.0, -1.0)])
-	for i in 11:
-		var a := lerpf(-PI * 0.5, PI * 0.5, i / 10.0)
-		points.append(Vector2(f * (4.0 + reach * cos(a)), sin(a) * 5.0 - 1.0))
-	return points
+		telegraph_fx().beam(far, far + Vector2(-f * _scan_extent, 0), 1.0)
 
 
 ## 遺忘迴圈的提示：頭上一個問號，工作架的小螢幕顯示「程式重播」。

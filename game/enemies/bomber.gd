@@ -56,12 +56,14 @@ func _on_defeated(_info: DamageInfo) -> void:
 
 
 ## 零件外觀：引信點燃後核心隨倒數越閃越快（和程式繪製版同一個節奏）。
-func _draw_creature_extras() -> void:
+func _show_telegraph() -> void:
 	if not fsm.is_in(&"fuse"):
 		return
-	var rate := 10.0 + 30.0 * (1.0 - _telegraph_left / maxf(0.01, data.ability_time))
-	if int(_anim_time * rate) % 2 == 0:
-		draw_circle(Vector2(float(facing) * 2.0, -9.0), 3.0, Color(LightKit.glow(Palette.WARNING, 3.0), 0.8))
+	var t := 1.0 - clampf(_telegraph_left / maxf(0.01, data.ability_time), 0.0, 1.0)
+	# 核心越閃越急；腳下的塵土震起來的寬度就是爆炸的範圍。
+	var beat := 0.35 if int(_anim_time * (10.0 + 30.0 * t)) % 2 == 0 else 1.0
+	telegraph_fx().charge(global_position + Vector2(float(facing) * 2.0, -9.0), beat * lerpf(0.5, 1.0, t), Palette.WARNING, 8.0 + 5.0 * t)
+	telegraph_fx().ground(global_position + Vector2(-data.ability_radius, 0), global_position + Vector2(data.ability_radius, 0), 0.25 + 0.75 * t)
 
 
 func _draw_body(color: Color) -> void:

@@ -6,7 +6,6 @@ extends StrikeEnemy
 
 const HIGH := 0
 const LOW := 1
-const SEGMENTS := 14
 
 ## 測試與預覽用：>= 0 時固定使用這一條，不抽籤。
 var forced_variant := -1
@@ -29,26 +28,22 @@ func _strike_enter() -> void:
 
 
 ## 鞭子：預兆時盤在手邊微微抖動；出招時沿高度帶快速甩出去，尖端最亮，之後很快收回。
-func _draw_weapon() -> void:
+func _show_telegraph() -> void:
+	super._show_telegraph()
+	# 鞭身是一條拉長的電漿：平時只有一小段垂在手上，出招時整條甩到最遠，收招時縮回來。
 	var from := _hand_point()
 	var band := _band()
-	var y := -(band.x + band.y) * 0.5
-	var reach := float(spec["reach"])
 	var extend := 0.12
-	var glow := 1.2
+	var strength := 0.45
 	if fsm.is_in(&"windup"):
-		extend = 0.12 + 0.1 * sin(_anim_time * 30.0)
+		extend = 0.16 + 0.1 * sin(_anim_time * 30.0)
+		strength = 0.8
 	elif fsm.is_in(&"strike"):
 		extend = clampf(fsm.time_in_state / maxf(0.01, float(spec["active"])) * 2.0, 0.0, 1.0)
-		glow = 2.4
+		strength = 0.99
 	elif fsm.is_in(&"recover"):
 		extend = maxf(0.12, 1.0 - fsm.time_in_state / 0.25)
-		glow = 1.5
-	var end := Vector2(facing * (float(spec["reach_from"]) + reach * extend), y)
-	var color := LightKit.glow(Palette.CYAN.lerp(Palette.DANGER, 0.4 if fsm.is_in(&"windup") else 0.0), glow)
-	var previous := from
-	for i in range(1, SEGMENTS + 1):
-		var t := float(i) / SEGMENTS
-		var point := from.lerp(end, t) + Vector2(0.0, sin(t * PI * 2.0 + _anim_time * 18.0) * 3.0 * (1.0 - t) * (1.0 if not fsm.is_in(&"strike") else 0.3))
-		draw_line(previous, point, color, lerpf(2.2, 1.0, t))
-		previous = point
+		strength = 0.6
+	var end := Vector2(facing * (float(spec["reach_from"]) + float(spec["reach"]) * extend), -(band.x + band.y) * 0.5)
+	telegraph_fx().arc(to_global(from), to_global(end), strength, Palette.CYAN, 7.0)
+	telegraph_fx().charge(to_global(from), strength, Palette.CYAN, 6.0)

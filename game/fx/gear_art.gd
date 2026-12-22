@@ -1,0 +1,96 @@
+class_name GearArt
+extends RefCounted
+## 敵人與機關的零件貼圖（NE-580）：刀、電擊棍、鏈鋸、液壓鉗、鐵鉤、鎖鏈、燃料罐、地刺、鐵樁、雷射發射器。
+## 零件的範圍、握點與長度在 art/weapons/enemy_gear/enemy_gear.json（由 art_src/weapons/enemy_gear 產生）；
+## 要多一種零件只加資料，用的地方寫零件名稱就能畫。貼圖或資料遺失時記錄一次錯誤，不畫零件、不影響戰鬥。
+
+const FOLDER := "res://art/weapons/enemy_gear/"
+const CHAIN_STEPS := 24
+
+static var _texture: Texture2D
+static var _pieces: Dictionary = {}
+static var _scale := 1.0
+static var _loaded := false
+
+
+## 握點在 at、前端朝 angle（canvas 的本地座標）。flip：朝左時把上下翻回來，刀刃才不會朝上。
+static func draw(canvas: CanvasItem, id: StringName, at: Vector2, angle: float, flip := false, tint := Color.WHITE) -> void:
+	var piece := _piece(id)
+	if piece.is_empty():
+		return
+	var region: Rect2 = piece["region"]
+	canvas.draw_set_transform(at, angle, Vector2(_scale, -_scale if flip else _scale))
+	canvas.draw_texture_rect_region(_texture, Rect2(-(piece["grip"] as Vector2), region.size), region, tint)
+	canvas.draw_set_transform(Vector2.ZERO)
+
+
+## 把零件撐滿 rect（canvas 的本地座標）：地刺、鐵樁這類直接放在固定範圍裡的東西。
+static func fit(canvas: CanvasItem, id: StringName, rect: Rect2, tint := Color.WHITE) -> void:
+	var piece := _piece(id)
+	if not piece.is_empty():
+		canvas.draw_texture_rect_region(_texture, rect, piece["region"], tint)
+
+
+## 握點到前端的長度（像素）；沒有這個零件時是 0。
+static func length(id: StringName) -> float:
+	return float(_piece(id).get("length", 0.0))
+
+
+## 一條鎖鏈：一節一節沿著下垂的弧線接過去。sag 是中間垂下多少像素。
+static func draw_chain(canvas: CanvasItem, from: Vector2, to: Vector2, sag := 0.0, tint := Color.WHITE) -> void:
+	var piece := _piece(&"chain")
+	if piece.is_empty():
+		return
+	var region: Rect2 = piece["region"]
+	var grip: Vector2 = piece["grip"]
+	var link := float(piece["length"])
+	# 先量弧長，再把整數節平均分在上面：每一節只微微伸縮，看不出接縫。
+	var total := 0.0
+	var last := from
+	for i in range(1, CHAIN_STEPS + 1):
+		var point := _hang(from, to, sag, float(i) / CHAIN_STEPS)
+		total += last.distance_to(point)
+		last = point
+	var count := maxi(1, roundi(total / link))
+	last = from
+	for i in range(1, count + 1):
+		var point := _hang(from, to, sag, float(i) / count)
+		var along := point - last
+		if along.length_squared() > 0.01:
+			canvas.draw_set_transform(last, along.angle(), Vector2(along.length() / region.size.x, _scale))
+			canvas.draw_texture_rect_region(_texture, Rect2(Vector2(0.0, -grip.y), region.size), region, tint)
+		last = point
+	canvas.draw_set_transform(Vector2.ZERO)
+
+
+static func _hang(from: Vector2, to: Vector2, sag: float, u: float) -> Vector2:
+	return from.lerp(to, u) + Vector2(0.0, 4.0 * sag * u * (1.0 - u))
+
+
+static func _piece(id: StringName) -> Dictionary:
+	if not _loaded:
+		_load()
+	return _pieces.get(id, {})
+
+
+static func _load() -> void:
+	_loaded = true
+	var path := FOLDER + "enemy_gear.json"
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
+	if typeof(parsed) != TYPE_DICTIONARY or typeof((parsed as Dictionary).get("pieces")) != TYPE_DICTIONARY:
+		push_error("[GearArt] 無法讀取零件資料：%s，武器與機關的零件不會顯示。" % path)
+		return
+	var image := FOLDER + str(parsed.get("texture", ""))
+	_texture = load(image) as Texture2D if ResourceLoader.exists(image, "Texture2D") else null
+	if _texture == null:
+		push_error("[GearArt] 找不到零件貼圖：%s，武器與機關的零件不會顯示。" % image)
+		return
+	_scale = 1.0 / maxf(0.1, float(parsed.get("pixels_per_unit", 6.0)))
+	for id: String in parsed["pieces"]:
+		var entry: Dictionary = parsed["pieces"][id]
+		var region: Array = entry.get("region", [])
+		var grip: Array = entry.get("grip", [])
+		if region.size() != 4 or grip.size() != 2:
+			push_error("[GearArt] %s 的 pieces.%s 缺少 region 或 grip，略過。" % [path, id])
+			continue
+		_pieces[StringName(id)] = {"region": Rect2(region[0], region[1], region[2], region[3]), "grip": Vector2(grip[0], grip[1]), "length": maxf(1.0, float(entry.get("length", 10.0)))}

@@ -6,6 +6,8 @@ extends Node2D
 const DAMAGE := 2
 const SOURCE_ID := &"reclaimer_rail"
 const HEIGHT := 10.0
+## 一段電弧大約多長（像素）。
+const ARC_LENGTH := 48.0
 
 enum State { IDLE, WARNING, LIVE }
 
@@ -13,6 +15,7 @@ var rect := Rect2()
 var state := State.IDLE
 
 var _hitbox: ContactHitbox
+var _fx: TelegraphFx
 var _light: PointLight2D
 var _warn_left := 0.0
 var _live_left := 0.0
@@ -57,7 +60,6 @@ func disarm() -> void:
 	_hitbox.active = false
 	_light.energy = 0.0
 	set_physics_process(false)
-	queue_redraw()
 
 
 func _physics_process(delta: float) -> void:
@@ -76,31 +78,25 @@ func _physics_process(delta: float) -> void:
 			if _live_left <= 0.0:
 				disarm()
 				return
-	queue_redraw()
+	_show_current()
 
 
-func _draw() -> void:
-	match state:
-		State.WARNING:
-			# 預警：黃色閃爍的底色與虛線，越接近通電越亮；在暗處也一眼看得出是哪一段。
-			var t := clampf(1.0 - _warn_left / 1.0, 0.0, 1.0)
-			var blink := int(_time * 14.0) % 2 == 0
-			draw_rect(Rect2(0, 0, rect.size.x, HEIGHT), Color(Palette.WARNING, (0.18 + 0.3 * t) if blink else 0.08))
-			var color := LightKit.glow(Palette.WARNING, 1.6 + 1.2 * t)
-			color.a = 0.9 if blink else 0.45
-			var x := 0.0
-			while x < rect.size.x:
-				draw_line(Vector2(x, HEIGHT - 1.0), Vector2(minf(x + 6.0, rect.size.x), HEIGHT - 1.0), color, 2.0)
-				x += 10.0
-			draw_line(Vector2(1, 0), Vector2(1, HEIGHT), color, 1.0)
-			draw_line(Vector2(rect.size.x - 1, 0), Vector2(rect.size.x - 1, HEIGHT), color, 1.0)
-		State.LIVE:
-			draw_rect(Rect2(0, 0, rect.size.x, HEIGHT), Color(LightKit.glow(Palette.WARNING, 1.6), 0.35))
-			draw_line(Vector2(0, HEIGHT - 1.0), Vector2(rect.size.x, HEIGHT - 1.0), LightKit.glow(Palette.CYAN, 2.5), 2.0)
-			# 電弧：沿軌道亂數跳動的鋸齒線。
-			var points := PackedVector2Array()
-			var steps := maxi(4, int(rect.size.x / 8.0))
-			for i in steps + 1:
-				var y := HEIGHT * 0.5 + sin(_time * 40.0 + i * 1.7) * HEIGHT * 0.45
-				points.append(Vector2(rect.size.x * i / steps, y))
-			draw_polyline(points, LightKit.glow(Palette.WHITE, 2.4), 1.5)
+func _show_current() -> void:
+	if state == State.IDLE:
+		return
+	if _fx == null:
+		_fx = TelegraphFx.attach(self)
+	var live := state == State.LIVE
+	var from := to_global(Vector2(0.0, HEIGHT - 2.0))
+	var to := to_global(Vector2(rect.size.x, HEIGHT - 2.0))
+	if not live:
+		# 預警：軌道兩端冒出零星電火花、塵土被靜電帶起來，越接近通電越密。
+		var amount := clampf(1.0 - _warn_left, 0.15, 1.0)
+		_fx.ground(from, to, amount, Palette.WARNING, 12.0)
+		_fx.charge(from, amount, Palette.WARNING, 9.0)
+		_fx.charge(to, amount, Palette.WARNING, 9.0)
+	var pieces := clampi(ceili(rect.size.x / ARC_LENGTH), 1, 8)
+	for i in pieces:
+		# 預警時每一拍只有幾段跳火；通電後整段都有電。
+		if live or fmod(floorf(_time * 7.0) + i * 3.0, 4.0) < 1.0:
+			_fx.arc(from.lerp(to, float(i) / pieces), from.lerp(to, float(i + 1) / pieces), 0.99 if live else 0.35, Palette.CYAN if live else Palette.WARNING, 8.0)

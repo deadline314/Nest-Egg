@@ -72,12 +72,9 @@ func _climb_tick(delta: float) -> void:
 		fsm.transition(&"hover")
 
 
-func _draw_overlay() -> void:
+func _show_telegraph() -> void:
 	if fsm.is_in(&"lock"):
-		var color := LightKit.glow(Palette.DANGER, 1.5)
-		color.a = 0.25 + 0.5 * (1.0 - _telegraph_left / maxf(0.01, data.telegraph_time))
-		var from := to_local(_center())
-		draw_line(from, from + _dive_dir * 140.0, color, 1.0)
+		_aim_beam(_eye_point(), _dive_dir, telegraph_progress(), Palette.DANGER, 140.0)
 
 
 ## 零件式外觀補畫的眼睛：紅色單眼隨預兆與俯衝變亮，鎖定時閃白；機尾兩盞導航燈。

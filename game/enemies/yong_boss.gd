@@ -508,5 +508,13 @@ func _draw_overlay() -> void:
 	else:
 		draw_line(from, to, Color(0.12, 0.12, 0.14), 3.0)
 		draw_line(from, to, Color(0.5, 0.52, 0.56), 1.0)
-	if fsm.is_in(&"windup") and StringName(_move().get("kind", &"")) == &"slam":
-		draw_circle(to, 2.5, LightKit.glow(Palette.DANGER, 2.4))
+
+
+func _show_telegraph() -> void:
+	super._show_telegraph()
+	if _disarmed or not (fsm.is_in(&"windup") and StringName(_move().get("kind", &"")) == &"slam"):
+		return
+	var hand := anchor_node(&"hand_front")
+	var forearm := anchor_node(&"arm_front_lower")
+	if hand != null and forearm != null:
+		telegraph_fx().glint(hand.global_position + forearm.global_position.direction_to(hand.global_position) * BATON_LENGTH, _windup_amount())

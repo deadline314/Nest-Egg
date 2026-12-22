@@ -1,6 +1,7 @@
 class_name TelegraphFx
 extends Node2D
-## 一個敵人的發光預警（NE-580）：雷射瞄準、光點、槍口充能、面罩反光。敵人在自己的物理格裡呼叫 beam／glint，
+## 戰鬥中會發光的東西（NE-580）：雷射瞄準、光點、槍口充能、面罩反光、電弧、震起的地面、火焰、刀光、震波、護罩。
+## 敵人的預警、機關、主角的招式都用這一個，不自己畫線。擁有者在自己的物理格裡呼叫 beam／glint 等，
 ## 這個節點（子節點，跟在敵人之後處理）把這一格要的畫出來；下一格沒再呼叫就消失，所以狀態怎麼切換都不會留下殘影，
 ## 頓幀凍結敵人時也會停在當下。全部敵人共用一個材質，畫幾十個只多幾個四邊形。
 
@@ -8,8 +9,16 @@ const SHADER := preload("res://game/fx/telegraph/telegraph.gdshader")
 const BEAM_HALF := 6.0
 const DOT_BASE := 10000.0
 const GLINT_BASE := 20000.0
+const ARC_BASE := 30000.0
+const GROUND_BASE := 40000.0
+const FLAME_BASE := 50000.0
+const SLASH_BASE := 60000.0
+const RING_BASE := 70000.0
+const SHELL_BASE := 80000.0
 const DOT_SIZE := 7.0
-const MAX_QUADS := 12
+const ARC_HALF := 9.0
+const GROUND_HEIGHT := 16.0
+const MAX_QUADS := 48
 
 static var _shared: ShaderMaterial
 static var _paint_quad := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
@@ -38,6 +47,13 @@ func _init() -> void:
 
 func _ready() -> void:
 	material = shared_material()
+
+
+## 掛在 parent 底下的一個，給敵人以外的擁有者用（主角、機關）。
+static func attach(parent: Node) -> TelegraphFx:
+	var fx := TelegraphFx.new()
+	parent.add_child(fx)
+	return fx
 
 
 ## 畫質與減少閃爍改變時更新共用材質。
@@ -79,6 +95,62 @@ func glint(at: Vector2, amount: float, color := Palette.WARNING, size := 13.0) -
 	_square(at, size, GLINT_BASE, Color(color, clampf(amount, 0.0, 1.0)))
 
 
+## 電弧：兩點之間跳動的電。amount 0～1，越大越亮、分岔越多。
+func arc(from: Vector2, to: Vector2, amount: float, color := Palette.CYAN, spread := ARC_HALF) -> void:
+	_strip(from, to, spread, ARC_BASE, amount, color)
+
+
+## 地面：打擊會落到的範圍，塵土與碎石先震起來。from、to 是地面上的兩端，寬度要等於實際受傷的範圍。
+func ground(from: Vector2, to: Vector2, amount: float, color := Palette.WARNING, height := GROUND_HEIGHT) -> void:
+	if from.x > to.x:
+		ground(to, from, amount, color, height)
+		return
+	var length := from.distance_to(to)
+	if length < 1.0:
+		return
+	var up := Vector2(0.0, -height)
+	var tint := Color(color, floorf(length) + clampf(amount, 0.0, 0.99))
+	_push(from + up, to + up, to + Vector2(0.0, 1.5), from + Vector2(0.0, 1.5), Vector2(GROUND_BASE, 1.0), Vector2(GROUND_BASE + length, 1.0),
+			Vector2(GROUND_BASE + length, -0.1), Vector2(GROUND_BASE, -0.1), tint)
+
+
+## 噴出的火焰：half 是最寬處的半高（像素）。
+func flame(from: Vector2, to: Vector2, amount: float, half := 12.0) -> void:
+	_strip(from, to, half, FLAME_BASE, amount, Color.WHITE)
+
+
+## 刀光：center 是揮動的中心，edge 是刀鋒現在的方向，sweep 是已經掃過的角度（弧度，正負決定往哪一邊揮），left 是還剩多少 0～1。
+func slash(center: Vector2, edge: float, sweep: float, radius: float, left: float, color := Palette.CYAN) -> void:
+	var along := Vector2.from_angle(edge) * radius
+	var side := along.orthogonal() * (1.0 if sweep >= 0.0 else -1.0)  # 殘影在刀鋒後面
+	var tint := Color(color, floorf(clampf(rad_to_deg(absf(sweep)), 1.0, 340.0)) + clampf(left, 0.0, 0.99))
+	_oriented(center, along, side, SLASH_BASE, tint)
+
+
+## 震波：以 at 為中心、半徑 radius 的一圈。left 是還剩多少 0～1。
+func ring(at: Vector2, radius: float, left: float, color := Palette.WHITE) -> void:
+	_oriented(at, Vector2(radius, 0.0), Vector2(0.0, radius), RING_BASE, Color(color, clampf(left, 0.0, 1.0)))
+
+
+## 能量護罩：包住身體的一層薄膜，half 是橫向與直向的半徑。
+func shell(at: Vector2, half: Vector2, amount: float, color := Palette.CYAN) -> void:
+	_oriented(at, Vector2(half.x, 0.0), Vector2(0.0, half.y), SHELL_BASE, Color(color, clampf(amount, 0.0, 1.0)))
+
+
+func _oriented(at: Vector2, x_axis: Vector2, y_axis: Vector2, base: float, tint: Color) -> void:
+	_push(at - x_axis - y_axis, at + x_axis - y_axis, at + x_axis + y_axis, at - x_axis + y_axis,
+			Vector2(base - 1000.0, -1.0), Vector2(base + 1000.0, -1.0), Vector2(base + 1000.0, 1.0), Vector2(base - 1000.0, 1.0), tint)
+
+
+func _strip(from: Vector2, to: Vector2, half: float, base: float, amount: float, color: Color) -> void:
+	var length := from.distance_to(to)
+	if length < 1.0:
+		return
+	var side := (to - from).orthogonal() / length * half
+	_push(from + side, to + side, to - side, from - side, Vector2(base, -1.0), Vector2(base + length, -1.0), Vector2(base + length, 1.0), Vector2(base, 1.0),
+			Color(color, floorf(length) + clampf(amount, 0.0, 0.99)))
+
+
 ## 給自己畫光束的節點用（主角的雷射瞄準器）：節點要先套 shared_material()，座標是節點自己的。tint.a 是鎖定的程度。
 static func paint_beam(item: CanvasItem, from: Vector2, to: Vector2, tint: Color, landed := false) -> void:
 	var side := (to - from).normalized().orthogonal() * BEAM_HALF
@@ -99,6 +171,24 @@ static func paint_beam(item: CanvasItem, from: Vector2, to: Vector2, tint: Color
 			_paint_quad[i] = to + corner * DOT_SIZE * 0.7
 			_paint_uv[i] = Vector2(DOT_BASE + corner.x, corner.y)
 		item.draw_primitive(_paint_quad, _paint_tint, _paint_uv)
+
+
+## 給自己管理電弧壽命的節點用（Fx 的電弧池）；規則同 paint_beam，amount 是亮度 0～1。
+static func paint_arc(item: CanvasItem, from: Vector2, to: Vector2, amount: float, color: Color, spread := ARC_HALF) -> void:
+	var length := from.distance_to(to)
+	if length < 1.0 or amount <= 0.0:
+		return
+	var side := (to - from).orthogonal() / length * spread
+	_paint_quad[0] = from + side
+	_paint_quad[1] = to + side
+	_paint_quad[2] = to - side
+	_paint_quad[3] = from - side
+	_paint_uv[0] = Vector2(ARC_BASE, -1.0)
+	_paint_uv[1] = Vector2(ARC_BASE + length, -1.0)
+	_paint_uv[2] = Vector2(ARC_BASE + length, 1.0)
+	_paint_uv[3] = Vector2(ARC_BASE, 1.0)
+	_paint_tint[0] = Color(color, floorf(length) + clampf(amount, 0.0, 0.99))
+	item.draw_primitive(_paint_quad, _paint_tint, _paint_uv)
 
 
 func is_showing() -> bool:
@@ -124,6 +214,11 @@ func _push(a: Vector2, b: Vector2, c: Vector2, d: Vector2, ua: Vector2, ub: Vect
 	_uvs[i + 3] = ud
 	_tints[_count] = tint
 	_count += 1
+
+
+## 不等下一格，現在就換成剛剛呼叫的內容：頓幀會馬上凍住擁有者，命中那一刻的刀光不能等解凍才出現。
+func show_now() -> void:
+	_physics_process(0.0)
 
 
 func _physics_process(_delta: float) -> void:

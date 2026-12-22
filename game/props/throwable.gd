@@ -2,7 +2,7 @@ class_name Throwable
 extends CharacterBody2D
 ## 可撿起來丟的場景物件（NE-254）：靜置 → 被拿著 → 飛行 → 落地（或碎掉、爆炸）。外觀、重量、傷害與爆炸都來自 ThrowableData。
 ## 飛行時每個物理影格先沿路徑掃一次敵人的受擊框，再用 move_and_collide 撞地形（兩者都是掃掠，不會穿牆或卡進地形）；
-## 單向平台只在往下掉時接住。油桶：丟出後撞到東西就爆；放在地上被打壞時先燒 fuse 秒（閃紅光、地上畫出爆炸範圍）再爆。
+## 單向平台只在往下掉時接住。油桶：丟出後撞到東西就爆；放在地上被打壞時先燒 fuse 秒（閃紅光、地面的塵土震到爆炸範圍那麼寬）再爆。
 ## 不擋玩家與敵人的路；玩家的子彈、近戰與爆炸打得到它（受擊框屬於敵方陣營，所以敵人的子彈不會誤觸）。原點在底邊中點。
 
 signal finished(throwable: Throwable)
@@ -30,6 +30,7 @@ var health: HealthComponent
 var hurtbox: Hurtbox
 
 var _fuse_left := -1.0
+var _fuse_fx: TelegraphFx
 var _flight_time := 0.0
 var _spin := 0.0
 var _hit_ids: Dictionary[int, bool] = {}
@@ -343,10 +344,24 @@ func _on_destroyed(_info: DamageInfo) -> void:
 
 func _tick_fuse(delta: float) -> void:
 	_fuse_left -= delta
+	_show_fuse()
 	if int(_fuse_left * 20.0) % 2 == 0:
 		Fx.sparks(global_position + Vector2(0, -data.size.y), Palette.WARNING, 1, 80.0, 0.2, Vector2.UP, 0.8, 0.0)
 	if _fuse_left <= 0.0:
 		_explode()
+
+
+## 引信燒著：桶口越噴越急的火，加上震到爆炸範圍那麼寬的塵土，看得到會炸到哪。
+func _show_fuse() -> void:
+	if _fuse_left < 0.0:
+		return
+	if _fuse_fx == null:
+		_fuse_fx = TelegraphFx.attach(self)
+	var t := 1.0 - clampf(_fuse_left / maxf(0.01, data.fuse), 0.0, 1.0)
+	var top := to_global(Vector2(0.0, -data.size.y))
+	_fuse_fx.flame(top, top + Vector2.UP * lerpf(8.0, 20.0, t), 0.5 + 0.5 * t, 4.0)
+	var reach := Vector2(data.explosion_radius, 0.0)
+	_fuse_fx.ground(global_position - reach, global_position + reach, 0.4 + 0.6 * t)
 
 
 func is_fuse_lit() -> bool:
@@ -443,9 +458,3 @@ class _Emission:
 			draw_line(rect.position, Vector2(rect.end.x, rect.position.y), Color(Palette.TERRAIN_TOP, 0.8), 1.0)
 		if prop._flash > 0.0:
 			draw_rect(rect, Color(1, 1, 1, 0.5))
-		# 引信燒著：地上畫出爆炸範圍（紅圈越縮越緊），看得到會炸到哪。
-		if prop._fuse_left >= 0.0:
-			var t := 1.0 - clampf(prop._fuse_left / maxf(0.01, prop.data.fuse), 0.0, 1.0)
-			var at := Vector2(0, -prop.data.size.y * 0.5)
-			draw_arc(at, prop.data.explosion_radius, 0.0, TAU, 40, Color(LightKit.glow(Palette.DANGER, 1.6), 0.35 + 0.5 * t), 1.5)
-			draw_arc(at, prop.data.explosion_radius * (1.0 - t), 0.0, TAU, 32, Color(LightKit.glow(Palette.DANGER, 2.2), 0.6), 1.0)

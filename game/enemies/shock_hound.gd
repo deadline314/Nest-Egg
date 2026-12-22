@@ -171,17 +171,15 @@ func _build_arcs() -> void:
 		_arcs.append(points)
 
 
-func _draw_overlay() -> void:
+func _show_telegraph() -> void:
 	if fsm.is_in(&"growl"):
 		# 電弧在身上亂竄，蓄力越久越亮。
 		var t := clampf(fsm.time_in_state / maxf(0.05, data.telegraph_time), 0.0, 1.0)
-		var color := LightKit.glow(ARC_COLOR, 1.5 + 2.0 * t)
 		for points in _arcs:
-			draw_polyline(points, color, 1.0)
+			telegraph_fx().arc(global_position + points[0], global_position + points[points.size() - 1] + Vector2(0, 5), 0.3 + 0.7 * t, ARC_COLOR, 6.0)
 	elif fsm.is_in(&"pounce"):
-		var trail := LightKit.glow(ARC_COLOR, 2.0)
-		trail.a = 0.6
-		draw_line(Vector2(-_lunge_dir * 14.0, -data.body_size.y * 0.5), Vector2(-_lunge_dir * 26.0, -data.body_size.y * 0.5), trail, 1.5)
+		var tail := global_position + Vector2(-_lunge_dir * 12.0, -data.body_size.y * 0.5)
+		telegraph_fx().arc(tail, tail + Vector2(-_lunge_dir * 18.0, 2.0), 0.7, ARC_COLOR, 6.0)
 
 
 func _draw_body(color: Color) -> void:

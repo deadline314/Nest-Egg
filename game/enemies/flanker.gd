@@ -280,20 +280,10 @@ func _rig_state(input: RigInput) -> void:
 	input.two_handed = false
 
 
-func _draw_overlay() -> void:
-	super._draw_overlay()
-	# 翻越的預告：一條細弧線從腳下長到玩家背後的落腳點（預告越久畫得越長），落點有一道短刻痕。
+func _show_telegraph() -> void:
+	super._show_telegraph()
+	# 翻越的預告：眼部雷射先點在要落腳的地方（玩家背後），越接近起跳越亮。
 	if fsm.is_in(&"vault_tell"):
 		var t := clampf(fsm.time_in_state / maxf(0.01, _param("vault_tell")), 0.0, 1.0)
-		var color := LightKit.glow(Palette.DANGER, 1.0 + 0.6 * t)
-		color.a = 0.35 + 0.4 * t
-		var to := to_local(_vault_target)
-		var peak := -_vault_peak()
-		var reach := 0.35 + 0.65 * t
-		var points := PackedVector2Array()
-		for i in range(ARC_POINTS + 1):
-			var s := reach * float(i) / float(ARC_POINTS)
-			points.append(Vector2(to.x * s, lerpf(0.0, to.y, s) + peak * 4.0 * s * (1.0 - s)))
-		draw_polyline(points, color, 1.0)
-		if t > 0.6:
-			draw_line(to + Vector2(0, -6), to + Vector2(0, 1), color, 1.0)
+		telegraph_fx().beam(_eye_point(), _vault_target, 0.0 if t < 0.6 else t, Palette.DANGER)
+		telegraph_fx().ground(_vault_target + Vector2(-8, 0), _vault_target + Vector2(8, 0), t)

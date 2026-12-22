@@ -91,10 +91,13 @@ func _on_stunned() -> void:
 
 
 ## 充電時鐘罩下緣一圈青光越來越亮。
-func _draw_overlay() -> void:
+func _show_telegraph() -> void:
 	if not fsm.is_in(&"charge"):
 		return
-	var progress := 1.0 - _telegraph_left / maxf(0.01, data.telegraph_time)
-	var glow := LightKit.glow(Palette.CYAN, 1.0 + 2.0 * progress)
-	glow.a = 0.3 + 0.5 * progress
-	draw_arc(Vector2(0.0, -data.body_size.y * 0.15), data.body_size.x * 0.55, 0.0, PI, 14, glow, 1.5)
+	# 傘緣下的電越積越多。
+	var progress := telegraph_progress()
+	var half := data.body_size.x * 0.5
+	var at := global_position + Vector2(0.0, -data.body_size.y * 0.15)
+	telegraph_fx().arc(at + Vector2(-half, 0), at + Vector2(0, half * 0.7), progress)
+	telegraph_fx().arc(at + Vector2(0, half * 0.7), at + Vector2(half, 0), progress)
+	telegraph_fx().charge(at + Vector2(0, half * 0.5), progress, Palette.CYAN, 10.0)

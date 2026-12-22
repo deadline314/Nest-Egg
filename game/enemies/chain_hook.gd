@@ -238,30 +238,31 @@ func _rig_aim() -> Vector2:
 	return Vector2(facing, 0.9).normalized()
 
 
-func _draw_telegraph_band() -> void:
-	var t := clampf(fsm.time_in_state / maxf(0.01, data.telegraph_time), 0.0, 1.0)
-	var from := _hand_point()
-	var to := from + _throw_dir * float(spec["throw_range"])
-	var color := LightKit.glow(Palette.DANGER, 1.0 + 1.2 * t)
-	color.a = 0.25 + 0.55 * t
-	draw_dashed_line(from, to, color, 1.5, 6.0)
+func _show_telegraph() -> void:
+	super._show_telegraph()
+	# 鐵鉤要甩過去的方向：斷續的雷射，快出手時變實。
+	if fsm.is_in(&"windup"):
+		var from := to_global(_hand_point())
+		telegraph_fx().beam(from, from + _throw_dir * float(spec["throw_range"]), _lock_from(0.6))
 
 
 func _draw_weapon() -> void:
 	var from := _hand_point()
-	var color := LightKit.glow(Palette.WARNING, 1.2)
 	if fsm.is_in(&"throw") or fsm.is_in(&"reel"):
 		var end := to_local(_hook_pos)
-		draw_dashed_line(from, end, color, 1.5, 3.0)
-		var back := (from - end).normalized()
-		var tip := end
-		var hook := LightKit.glow(Palette.DANGER if fsm.is_in(&"reel") else Palette.WHITE, 2.0)
-		draw_line(tip, tip + back.rotated(0.6) * 7.0, hook, 2.0)
-		draw_line(tip, tip + back.rotated(-0.6) * 7.0, hook, 2.0)
-		draw_circle(tip, 2.0, hook)
+		GearArt.draw_chain(self, from, end, 0.0 if fsm.is_in(&"reel") else 4.0)
+		GearArt.draw(self, &"hook", end - from.direction_to(end) * GearArt.length(&"hook"), from.angle_to_point(end), end.x < from.x)
 	else:
 		# 平時鎖鏈與鐵鉤垂在手邊；預兆時掄動。
-		var swing := sin(_anim_time * 24.0) * 5.0 if fsm.is_in(&"windup") else 0.0
-		var end := from + Vector2(facing * 4.0 + swing, 12.0)
-		draw_dashed_line(from, end, color, 1.5, 3.0)
-		draw_circle(end, 2.5, LightKit.glow(Palette.WHITE, 1.4))
+		var down := _hang_dir()
+		GearArt.draw_chain(self, from, from + down * 7.0)
+		GearArt.draw(self, &"hook", from + down * 7.0, down.angle(), facing < 0)
+
+
+## 鐵鉤垂在手邊，反光在鉤子上。
+func _weapon_tip() -> Vector2:
+	return _hand_point() + _hang_dir() * (7.0 + GearArt.length(&"hook"))
+
+
+func _hang_dir() -> Vector2:
+	return Vector2.DOWN.rotated(sin(_anim_time * 24.0) * 0.9 if fsm.is_in(&"windup") else 0.08 * sin(_anim_time * 2.0))

@@ -113,10 +113,7 @@ func _on_defeated(info: DamageInfo) -> void:
 	Fx.burst(_center(), data.color, 10, 110.0)
 
 
-func _draw_overlay() -> void:
-	if not fsm.is_in(&"swell"):
-		return
-	# 鼓起時浮標燈發亮：越接近噴出越亮。
-	var progress := 1.0 - _telegraph_left / maxf(0.01, data.telegraph_time)
-	var glow := Color(LightKit.glow(Color(0.72, 1.0, 0.15), 1.0 + 2.0 * progress), 0.5 + 0.4 * progress)
-	draw_circle(Vector2(float(facing) * -1.0, -data.body_size.y - 1.0), 2.5 + 2.0 * progress, glow)
+func _show_telegraph() -> void:
+	if fsm.is_in(&"swell"):
+		# 鼓起時浮標燈發亮：越接近噴出越亮。
+		telegraph_fx().charge(global_position + Vector2(-float(facing), -data.body_size.y - 1.0), telegraph_progress(), Color(0.72, 1.0, 0.15), 12.0)

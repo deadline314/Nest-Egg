@@ -75,6 +75,7 @@ var _shown := false
 var _whip: SoftWhip
 var _base_sprite: ReflectiveBase
 var _base_scale := Vector2.ONE
+var _emission: Emission
 
 
 ## A real Sprite transform supplies the normal basis. The parent draws only glow.
@@ -87,6 +88,15 @@ class ReflectiveBase extends Sprite2D:
 			MeleeArt.draw(self, inverse * held._origin, inverse.basis_xform(held._direction).normalized(), held._weapon, 1.0, 1.0, held._reach, MeleeArt.REFLECTIVE)
 
 
+## 刃上的光：自己帶著武器的變換，和刀身一起被內插；畫在父節點上會比刀身快一格，揮快時光和刀分家。
+class Emission extends Node2D:
+	var held: MeleeHeld
+
+	func _draw() -> void:
+		if held._shown and held._weapon != null and not held._draws_whip():
+			MeleeArt.draw(self, Vector2.ZERO, Vector2.RIGHT, held._weapon, held._glow(), 1.0, held._reach, MeleeArt.EMISSION)
+
+
 func setup(visual: PlayerVisual) -> void:
 	_visual = visual
 	LightKit.mark_emissive(self)
@@ -97,6 +107,11 @@ func setup(visual: PlayerVisual) -> void:
 	_base_sprite.show_behind_parent = true
 	add_child(_base_sprite)
 	visual.rig.bind_attachment(_base_sprite)
+	_emission = Emission.new()
+	_emission.name = "Emission"
+	_emission.held = self
+	LightKit.mark_emissive(_emission)
+	add_child(_emission)
 
 
 ## 每個物理影格在骨架動完之後呼叫：更新握點、武器的角度與要不要畫。
@@ -314,11 +329,13 @@ func _adopt(weapon: WeaponData) -> void:
 
 
 func _update_base() -> void:
+	var down := Vector2(-_direction.y, _direction.x) * (-1.0 if _direction.x < 0.0 else 1.0)
+	_emission.transform = global_transform.affine_inverse() * Transform2D(_direction, down, _origin)
+	_emission.queue_redraw()
 	if _base_sprite.texture == null:
 		_base_sprite.transform = Transform2D.IDENTITY
 		_base_sprite.queue_redraw()
 		return
-	var down := Vector2(-_direction.y, _direction.x) * (-1.0 if _direction.x < 0.0 else 1.0)
 	_base_sprite.transform = global_transform.affine_inverse() * Transform2D(_direction * _base_scale.x, down * _base_scale.y, _origin)
 
 
@@ -357,16 +374,18 @@ func _keep_above_floor(floor_y: float) -> void:
 		_reach = clampf((floor_y - _origin.y - 1.0) / sin(_angle), _tip, _weapon.melee_length)
 
 
+## 這裡只畫軟鞭（握把是圖，鞭身自己畫）；其他武器的光在 Emission，刀身在 ReflectiveBase。
 func _draw() -> void:
-	if not _shown or _weapon == null:
+	if not _shown or _weapon == null or not _draws_whip():
 		return
-	var player := _visual.player
-	var glow := PlayerVisual.MELEE_GLOW_SWING if player.is_melee_swinging() else PlayerVisual.MELEE_GLOW
-	# ReflectiveBase is lit by the same material as the hands. Only emission lives here.
 	var inverse := global_transform.affine_inverse()
-	if _weapon.melee_shape == "whip" and _whip != null and _whip.is_laid():
-		# 握把是圖；鞭身不再是一條直線，由軟鞭自己畫。
-		MeleeArt.draw(self, inverse * _origin, inverse.basis_xform(_direction).normalized(), _weapon, glow, 1.0, 0.0, MeleeArt.EMISSION)
-		_whip.draw(self, inverse, _weapon.color, minf(glow, WHIP_GLOW_MAX))
-		return
-	MeleeArt.draw(self, inverse * _origin, inverse.basis_xform(_direction).normalized(), _weapon, glow, 1.0, _reach, MeleeArt.EMISSION)
+	MeleeArt.draw(self, inverse * _origin, inverse.basis_xform(_direction).normalized(), _weapon, _glow(), 1.0, 0.0, MeleeArt.EMISSION)
+	_whip.draw(self, inverse, _weapon.color, minf(_glow(), WHIP_GLOW_MAX))
+
+
+func _draws_whip() -> bool:
+	return _weapon.melee_shape == "whip" and _whip != null and _whip.is_laid()
+
+
+func _glow() -> float:
+	return PlayerVisual.MELEE_GLOW_SWING if _visual.player.is_melee_swinging() else PlayerVisual.MELEE_GLOW

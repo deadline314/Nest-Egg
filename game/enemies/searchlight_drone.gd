@@ -324,25 +324,18 @@ func _set_beam_visible(on: bool) -> void:
 # 外觀
 # ---------------------------------------------------------------------------
 
-func _draw_overlay() -> void:
+func _show_telegraph() -> void:
 	if not _beam_active():
 		return
-	var color := _beam_color()
-	var from := to_local(_beam_origin())
+	# 光錐的兩道邊在灰塵裡看得見，光影品質調低也分得出危險範圍；站在光裡越久邊越實、燈越亮。
+	var from := _beam_origin()
 	var dir := beam_direction()
-	var perp := dir.orthogonal()
-	var spread := tan(BEAM_HALF_ANGLE) * _beam_length
-	# 光錐的邊線：就算光影品質調低也看得出危險範圍。
-	var edge := LightKit.glow(color, 1.6)
-	edge.a = 0.35 + 0.3 * _charge
+	var spread := dir.orthogonal() * tan(BEAM_HALF_ANGLE) * _beam_length
 	var tip := from + dir * _beam_length
-	draw_line(from, tip + perp * spread, edge, 1.0)
-	draw_line(from, tip - perp * spread, edge, 1.0)
-	# 警戒圓環：隨站在光束裡的時間填滿。
+	telegraph_fx().beam(from, tip + spread, _charge * 0.8, _beam_color(), false)
+	telegraph_fx().beam(from, tip - spread, _charge * 0.8, _beam_color(), false)
 	if _charge > 0.0:
-		var center := Vector2(0, -data.body_size.y * 0.5)
-		var ring := LightKit.glow(color, 2.6)
-		draw_arc(center, data.body_size.x * 0.75, -PI * 0.5, -PI * 0.5 + TAU * _charge, 24, ring, 2.0)
+		telegraph_fx().charge(from, _charge, _beam_color(), 14.0)
 
 
 func _draw_body(color: Color) -> void:

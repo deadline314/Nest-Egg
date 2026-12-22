@@ -4,6 +4,8 @@ extends Node2D
 
 const DAMAGE := 1
 const HEIGHT_RATIO := 0.5
+## 一條地刺貼圖大約多寬（像素）。
+const STRIP_WIDTH := 48.0
 const KNOCKBACK := Vector2(90, -260)
 
 var rect := Rect2()
@@ -26,12 +28,7 @@ func _ready() -> void:
 
 func _draw() -> void:
 	var height := rect.size.y * HEIGHT_RATIO
-	var count := maxi(1, int(rect.size.x / 6.0))
+	var count := maxi(1, roundi(rect.size.x / STRIP_WIDTH))
 	var width := rect.size.x / count
 	for i in count:
-		var x := i * width
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(x, rect.size.y), Vector2(x + width * 0.5, rect.size.y - height), Vector2(x + width, rect.size.y),
-		]), Palette.TERRAIN_TOP)
-		draw_line(Vector2(x + width * 0.5, rect.size.y - height), Vector2(x + width * 0.5, rect.size.y - height + 2),
-				LightKit.glow(Palette.DANGER, 1.5), 1.0)
+		GearArt.fit(self, &"spikes", Rect2(i * width, rect.size.y - height, width, height + 1.0))

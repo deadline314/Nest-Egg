@@ -194,28 +194,17 @@ func _draw_overlay() -> void:
 	draw_line(Vector2(_rail_min - global_position.x - 10.0, top), Vector2(_rail_max - global_position.x + 10.0, top), rail_color, 2.0)
 	for x: float in [_rail_min - global_position.x - 10.0, _rail_max - global_position.x + 10.0]:
 		draw_line(Vector2(x, top), Vector2(x, top - 10.0), rail_color, 1.0)
+
+
+## 脈衝的高度先亮起一道雷射；探頭上的電弧越充越密，不用文字也看得出快打了。
+func _show_telegraph() -> void:
 	if not fsm.is_in(&"charge"):
 		return
-	var locked := is_locked()
 	var t := 1.0 - clampf(_telegraph_left / maxf(0.01, data.telegraph_time), 0.0, 1.0)
-	var from := _probe_local() + Vector2(facing * 6.0, 0)
-	var to := from + Vector2(facing * LINE_LENGTH, 0)
-	_ray.from = global_position + from
-	_ray.to = global_position + to
-	_ray.collision_mask = Layers.SOLID
-	var hit := get_world_2d().direct_space_state.intersect_ray(_ray)
-	if not hit.is_empty():
-		to = to_local(hit["position"])
-	var color := Color(LightKit.glow(Palette.DANGER, 2.6 if locked else 0.9 + 0.8 * t), 0.9 if locked else 0.25 + 0.4 * t)
-	draw_line(from, to, color, 2.0 if locked else 1.0)
-	# 線上每 10 像素一個小刻度，蓋在主角身上也看得出那一條就是脈衝的高度。
-	var tick := from
-	while (to.x - tick.x) * facing > 0.0:
-		draw_line(tick + Vector2(0, -2.0), tick + Vector2(0, 2.0), color, 1.0)
-		tick.x += facing * 10.0
-	# 探頭上的電弧越充越密：不用文字也看得出快打了。
-	var coil := Color(LightKit.glow(Palette.CYAN, 1.5 + 2.0 * t), 0.5 + 0.5 * t)
-	draw_arc(_probe_local(), 4.0 + 2.0 * t, 0.0, TAU, 12, coil, 1.0)
+	var probe := to_global(_probe_local())
+	_aim_beam(probe + Vector2(facing * 6.0, 0), Vector2(facing, 0), lerpf(0.5, 1.0, t) if is_locked() else 0.0, Palette.DANGER, LINE_LENGTH)
+	telegraph_fx().arc(probe + Vector2(-4, -5), probe + Vector2(5, 5), 0.3 + 0.7 * t, Palette.CYAN, 5.0)
+	telegraph_fx().charge(probe, t, Palette.CYAN, 9.0)
 
 
 func _draw_creature_extras() -> void:

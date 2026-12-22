@@ -330,26 +330,24 @@ func _finish_death() -> void:
 # 外觀
 # ---------------------------------------------------------------------------
 
-## 核心外露時在胸口畫出脈動的弱點光環（骨架外觀時使用）。
-func _draw_overlay() -> void:
+func _show_telegraph() -> void:
 	if rig == null:
 		return
-	var core := _core_point()
+	var core := to_global(_core_point())
 	if fsm.is_in(&"core_windup"):
-		# 預兆：從核心朝玩家的瞄準線，越接近發射越亮。
+		# 核心朝玩家瞄準，越接近發射越亮。
 		var t := 1.0 - clampf(_telegraph_left / maxf(0.01, data.telegraph_time * 0.8), 0.0, 1.0)
-		var color := LightKit.glow(Palette.CYAN, 1.0 + 1.5 * t)
-		color.a = 0.25 + 0.55 * t
-		draw_line(core, core + _direction_to_target() * 220.0, color, 1.0)
-	if fsm.is_in(&"core_windup") or fsm.is_in(&"core_recover"):
-		var glow := 0.5 + 0.5 * sin(_anim_time * 24.0)
-		draw_circle(core, 5.0 + glow * 2.0, Color(LightKit.glow(Palette.CYAN, 3.0), 0.5))
-		draw_arc(core, 8.0 + glow * 2.0, 0.0, TAU, 20, LightKit.glow(Palette.CYAN, 3.0), 1.5)
-	if _vulnerable_left <= 0.0:
-		return
-	var pulse := 0.5 + 0.5 * sin(_anim_time * 20.0)
-	draw_circle(core, 7.0 + pulse * 2.0, Color(LightKit.glow(Palette.CYAN, 2.5), 0.35))
-	draw_arc(core, 10.0 + pulse * 3.0, 0.0, TAU, 24, LightKit.glow(Palette.CYAN, 3.0), 2.0)
+		_aim_beam(core, _direction_to_target(), 0.0 if t < 0.5 else t, Palette.CYAN)
+	if fsm.is_in(&"core_windup") or fsm.is_in(&"core_recover") or _vulnerable_left > 0.0:
+		_show_core(core, 1.0 if _vulnerable_left > 0.0 else 0.7)
+
+
+## 核心外露：機殼裡的線圈放電，現在打得進去。
+func _show_core(core: Vector2, amount: float) -> void:
+	var pulse := 0.75 + 0.25 * sin(_anim_time * 20.0)
+	telegraph_fx().charge(core, amount * pulse, Palette.CYAN, 13.0)
+	telegraph_fx().arc(core + Vector2(-9, -5), core + Vector2(8, 6), amount * pulse, Palette.CYAN, 7.0)
+	telegraph_fx().arc(core + Vector2(8, -7), core + Vector2(-7, 7), amount * pulse, Palette.CYAN, 7.0)
 
 
 func _draw_body(color: Color) -> void:
