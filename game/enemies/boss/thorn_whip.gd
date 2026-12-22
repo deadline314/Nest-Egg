@@ -2,7 +2,7 @@ class_name ThornWhip
 extends Node2D
 ## 棘甩纜（NE-560 第 3 步）：纜頭在頭上轉兩圈，第一圈落點跟著玩家，第二圈落點釘住；拋出去落地，躺在地上的那一段帶電半秒，再拖回來。
 ## 打中誰由 ThornBoss 決定，這裡只管軌跡、落點記號與銅纜（ThornCable）。
-## 落點記號是一副鉗口：跟著玩家時張開，釘住時合上咬住地面。和雷圈（扁圓、裡面沿圓周填滿）形狀不同。
+## 落點是地面被震起的塵土，和落雷（地面竄電）不同。
 
 const TURNS := 2.0
 ## 頭上那一圈的大小（側面看是壓扁的）。
@@ -22,6 +22,7 @@ var _t := 0.0
 var _shut := 0.0
 var _heard := 0
 var _showing := false
+var _fx: TelegraphFx
 var _ray := PhysicsRayQueryParameters2D.new()
 
 
@@ -29,7 +30,6 @@ func _init() -> void:
 	name = "Whip"
 	top_level = true
 	z_index = WorldLayers.ABOVE_CHARACTERS
-	LightKit.mark_emissive(self)
 
 
 func setup(boss: ThornBoss, p_cable: ThornCable) -> void:
@@ -101,26 +101,12 @@ func is_showing() -> bool:
 	return _showing
 
 
-func _process(delta: float) -> void:
-	if not _showing and _shut <= 0.0:
-		return
+## 落點：地面先被震起塵土與碎石，寬度就是會被打到的範圍。跟著玩家時薄、暗，釘住之後變厚、變紅。
+func _physics_process(delta: float) -> void:
 	_shut = move_toward(_shut, 1.0 if locked and _showing else 0.0, delta * 9.0)
-	queue_redraw()
-
-
-## 一副平放在地上的鉗口：左右兩片帶齒的弧，張開時離得遠、細，釘住時合攏、變粗。
-func _draw() -> void:
 	if not _showing:
 		return
-	var gap := lerpf(9.0, 0.0, _shut)
-	var width := lerpf(1.2, 2.2, _shut)
-	var color := Color(LightKit.glow(Palette.DANGER, lerpf(0.85, 1.1, _shut)), lerpf(0.5, 0.92, _shut))
-	for side: float in [-1.0, 1.0]:
-		var center := mark + Vector2(side * gap, 0.0)
-		var tip := center + Vector2(side * _radius, 0.0)
-		draw_line(tip + Vector2(0.0, -11.0), tip + Vector2(0.0, 1.0), color, width)
-		draw_line(tip + Vector2(0.0, -11.0), tip + Vector2(-side * 6.0, -11.0), color, width)
-		for tooth in 3:
-			var x := center.x + side * _radius * (0.72 - tooth * 0.27)
-			draw_line(Vector2(x - side * 2.2, mark.y), Vector2(x, mark.y - 4.5), color, width * 0.8)
-			draw_line(Vector2(x, mark.y - 4.5), Vector2(x + side * 2.2, mark.y), color, width * 0.8)
+	if _fx == null:
+		_fx = TelegraphFx.attach(self)
+	var side := Vector2(_radius, 0.0)
+	_fx.ground(mark - side, mark + side, lerpf(0.35, 0.95, _shut), Palette.WARNING.lerp(Palette.DANGER, _shut), lerpf(12.0, 22.0, _shut))

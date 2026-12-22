@@ -1292,7 +1292,6 @@ func _draw_overlay() -> void:
 	elif pattern.leash_length > 0.0:
 		_draw_chain_stub()
 	_draw_custom()
-	_draw_open_parts()
 
 
 ## 鍊子：從錨點（狗屋）到脖子；鬆的時候下垂、拉直時發亮。地上的黃黑警示線標出鍊子的盡頭。
@@ -1370,11 +1369,6 @@ func _show_lunge_path(t: float) -> void:
 ## 徒手撒出去的扇形：靠甩手的動作看方向，手上那一疊先反光，鎖定後明顯變亮。
 func _show_fan(t: float) -> void:
 	telegraph_fx().glint(_muzzle(), lerpf(0.75, 1.0, t) if is_aim_locked() else 0.45 * t, Palette.WARNING, 11.0 if is_aim_locked() else 8.0)
-
-
-## （可選）子類別自己畫的弱點標記。
-func _draw_open_parts() -> void:
-	pass
 
 
 ## 打開的部位（現在打得到的弱點）裡面的線路露出來：亮橙色的光與跳動的電弧，讓「現在打這裡」一眼看得出來。

@@ -50,6 +50,7 @@ var _held := false
 var _ray := PhysicsRayQueryParameters2D.new()
 ## 夾子的橙光與線上的亮點要在所有人前面。
 var _front: Node2D
+var _fx: TelegraphFx
 
 
 func _init() -> void:
@@ -313,13 +314,22 @@ func _draw_clamp() -> void:
 
 
 func _draw_front() -> void:
-	if state == State.BITING and hurtbox.enabled:
-		var pulse := 0.5 + 0.5 * sin(_anim * 9.0)
-		_front.draw_arc(at + Vector2(side * 2.0, 0.0), 8.0 + pulse, 0.0, TAU, 24, Color(CLAMP_GLOW, 0.65 + 0.3 * pulse), 1.4)
 	if _pulse_run >= 0.0:
 		_draw_bead(_pulse_run)
 	elif live:
 		_draw_bead(fposmod(_anim * 3.2, 1.0))
+
+
+## 夾子咬著而且打得斷：接點過熱發紅、往外跳電。
+func _physics_process(_delta: float) -> void:
+	if state != State.BITING or not hurtbox.enabled:
+		return
+	if _fx == null:
+		_fx = TelegraphFx.attach(self)
+	var joint := at + Vector2(side * 2.0, 0.0)
+	var pulse := 0.5 + 0.5 * sin(_anim * 9.0)
+	_fx.charge(joint, 0.45 + 0.25 * pulse, CLAMP_GLOW, 9.0)
+	_fx.arc(joint + Vector2(-7.0, 4.0), joint + Vector2(7.0, -5.0), 0.4 + 0.3 * pulse, CLAMP_GLOW, 6.0)
 
 
 func _draw_bead(t: float) -> void:

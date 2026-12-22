@@ -1,12 +1,11 @@
 class_name ThornDischarge
 extends Node2D
-## 棘放電（NE-560 第 3 步）的演出：身體閃兩下、每下一聲，地上到肩膀的一道弧畫出範圍，放完一圈往外淡掉。
+## 棘放電（NE-560 第 3 步）的演出：身體閃兩下、每下一聲，電從身上往兩邊的地面竄，竄到哪裡就打到哪裡，放出來的那一下整片地面都是電。
 ## 平常是一招，召雷時他舉著手也會放；什麼時候放、打中誰由 ThornBoss 決定。
 
 const FLASHES := [0.2, 0.6]
-const RING_TIME := 0.28
+const RELEASE_TIME := 0.28
 const COLOR := Color(0.55, 0.88, 1.0)
-const SEGMENTS := 26
 
 var _boss: ThornBoss
 var _seconds := 0.9
@@ -15,15 +14,12 @@ var _radius := 52.0
 var _t := -1.0
 var _flashed := 0
 var _bright := 0.0
-var _ring := 0.0
-var _dome := PackedVector2Array()
+var _release := 0.0
+var _fx: TelegraphFx
 
 
 func _init() -> void:
 	name = "Discharge"
-	z_index = 20
-	LightKit.mark_emissive(self)
-	_dome.resize(SEGMENTS + 1)
 
 
 func setup(boss: ThornBoss) -> void:
@@ -57,7 +53,7 @@ func advance(delta: float) -> bool:
 	if _t < 1.0:
 		return false
 	_t = -1.0
-	_ring = RING_TIME
+	_release = RELEASE_TIME
 	if not Settings.get_reduce_flashes():
 		Fx.flash_light(_boss.body_center(), COLOR, _radius * 1.3, 0.8, 0.2)
 	Sfx.play(&"zap", 0.0, 0.03, 2, 0.75)
@@ -73,25 +69,22 @@ func _flash(index: int) -> void:
 	Sfx.play(&"zap", -8.0 + 3.0 * index, 0.0, 1, 1.0 + 0.35 * index)
 
 
-func _process(delta: float) -> void:
-	if _t < 0.0 and _ring <= 0.0 and _bright <= 0.0:
+func _physics_process(delta: float) -> void:
+	if _t < 0.0 and _release <= 0.0 and _bright <= 0.0:
 		return
 	_bright = maxf(0.0, _bright - delta / 0.3)
-	_ring = maxf(0.0, _ring - delta)
-	queue_redraw()
-
-
-## 從他左腳邊到右腳邊的一道拱：範圍有多寬，拱就有多寬。
-func _draw_dome(radius: float, color: Color, width: float) -> void:
-	for i in SEGMENTS + 1:
-		var angle := PI + PI * i / SEGMENTS
-		_dome[i] = Vector2(cos(angle) * radius, sin(angle) * radius * 1.35)
-	draw_polyline(_dome, color, width)
-
-
-func _draw() -> void:
+	_release = maxf(0.0, _release - delta)
+	if _fx == null:
+		_fx = TelegraphFx.attach(self)
+	var feet := global_position
+	var side := Vector2(_radius, 0.0)
 	if _t >= 0.0:
-		_draw_dome(_radius, Color(LightKit.glow(Palette.DANGER, 1.0), 0.22 + 0.2 * _t + 0.4 * _bright), 1.2 + 0.8 * _bright)
-	if _ring > 0.0:
-		var fade := _ring / RING_TIME
-		_draw_dome(_radius * (1.0 - 0.45 * fade * fade), Color(COLOR, 0.75 * fade), 2.4 * fade + 0.6)
+		var amount := 0.3 + 0.4 * _t + 0.3 * _bright
+		_fx.ground(feet - side, feet + side, amount, Palette.DANGER, 18.0)
+		for way: float in [-1.0, 1.0]:
+			_fx.arc(_boss.body_center(), feet + side * way, amount, COLOR)
+	if _release > 0.0:
+		var fade := _release / RELEASE_TIME
+		_fx.ground(feet - side, feet + side, fade, COLOR, 24.0)
+		for reach: float in [-1.0, -0.55, 0.6, 1.0]:
+			_fx.arc(_boss.body_center(), feet + side * reach, fade, COLOR)

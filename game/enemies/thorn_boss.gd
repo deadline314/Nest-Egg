@@ -68,7 +68,6 @@ var _keys_rest := 0.0
 var _step_left := 0.0
 var _fall_speed := 0.0
 ## 胸口打得到時的橙光。他身體寬，畫在骨架後面會整個被蓋住，所以另外畫在身體前面。
-var _weak_mark: Node2D
 var _step_ray := PhysicsRayQueryParameters2D.new()
 var storm: ThornStorm
 var cable: ThornCable
@@ -160,12 +159,6 @@ func _setup_states() -> void:
 		_storm_wait = _hook_number("storm_first", _storm_wait)
 		_storm_every = _hook_number("storm_every", _storm_every)
 		_stand_off = Vector2(_hook_number("storm_stand_left", _stand_off.x), _hook_number("storm_stand_right", _stand_off.y))
-	_weak_mark = Node2D.new()
-	_weak_mark.z_index = 20
-	_weak_mark.material = LightKit.emissive_material()
-	_weak_mark.visible = false
-	_weak_mark.draw.connect(_draw_weak_mark)
-	add_child(_weak_mark)
 
 
 ## 資料 hooks 的兩個欄號換成世界座標；缺漏或反了就記錯誤，改用出場點左右 half 欄，這一場照樣打得下去。
@@ -1221,21 +1214,6 @@ func _update_rig_action() -> void:
 		_rig_input.action_t = _windup_progress()  # 手跟著纜頭轉
 
 
-func _draw_open_parts() -> void:
-	_weak_mark.visible = is_part_open(&"chest")
-	if _weak_mark.visible:
-		_weak_mark.queue_redraw()
-
-
-func _draw_weak_mark() -> void:
-	var box: Hurtbox = _parts_by_id.get(&"chest")
-	if box == null:
-		return
-	var pulse := 0.5 + 0.5 * sin(_anim_time * 12.0)
-	var strength := float(pattern.parts_marker.get(&"chest", 1.0))
-	_weak_mark.draw_arc(box.shape_offset(), 6.0 + pulse * 1.5, 0.0, TAU, 24, Color(LightKit.glow(Palette.WARNING, maxf(1.0, 3.0 * strength)), 0.55 + 0.35 * pulse), 1.0)
-
-
 ## 落地時膝蓋吸收多少看掉下來多快；他重，跳得低也至少吸收六成。
 func _rig_state(input: RigInput) -> void:
 	super._rig_state(input)
@@ -1254,7 +1232,6 @@ func _play_death() -> void:
 
 ## 這一場用到的東西全部收掉。
 func _put_away() -> void:
-	_weak_mark.visible = false
 	if cable != null:
 		whip.finish()
 		discharge.cancel()

@@ -10,9 +10,8 @@ signal struck(point: Vector2)
 signal main_struck(grounded: bool)
 
 const MAX_RINGS := 5
-## 地面上的圈是壓扁的（和跳壓的影子同一個視角）；segments 決定圓不圓。
-const RING_FLAT := 0.34
-const RING_SEGMENTS := 28
+## 落下前從水面往上爬的細電最高到哪裡。
+const LEADER_HEIGHT := 46.0
 ## 雷從多高的地方下來，與從多高往下找最上面的地面（側道、天線座、屋頂）。
 const SKY := 230.0
 const SHEEN_TIME := 0.5
@@ -62,9 +61,7 @@ var _anim := 0.0
 var _keys_velocity := Vector2.ZERO
 var _keys_falling := false
 
-var _circle := PackedVector2Array()
-var _line := PackedVector2Array()
-var _arc_line := PackedVector2Array()
+var _fx: TelegraphFx
 var _ray := PhysicsRayQueryParameters2D.new()
 ## 不受光的那一層：雷圈、水痕、鑰匙的反光。
 var _glow: Node2D
@@ -77,9 +74,6 @@ func _init() -> void:
 	z_index = WorldLayers.CHARACTERS_BOTTOM - 1
 	_rings.resize(MAX_RINGS)
 	_sheen.resize(MAX_RINGS)
-	for i in RING_SEGMENTS + 1:
-		_circle.append(Vector2.from_angle(TAU * i / RING_SEGMENTS - PI * 0.5) * Vector2(1.0, RING_FLAT))
-	_line.resize(RING_SEGMENTS + 1)
 
 
 ## 找出線圈塔、兩側的端子與探照燈。少了線圈塔或端子就記錄是哪個欄位並回傳 false：這一場照打，只是他不召雷。
@@ -396,25 +390,25 @@ func _draw_glow() -> void:
 			_glow.draw_texture_rect(LightKit.soft_texture(), Rect2(_rings[i] + Vector2(-_radius, -3.0), Vector2(_radius * 2.0, 6.0)), false, Color(BOLT_COLOR, 0.35 * fade))
 	if _time < 0.0:
 		return
-	for i in range(_landed, _lit):
-		_draw_ring(_rings[i], clampf((_time - i * _gap) / _fuse, 0.0, 1.0))
 	if keys_at != Vector2.INF and not _keys_falling:
 		var glint := pow(maxf(0.0, sin(_anim * 1.9)), 24.0)
 		_glow.draw_circle(keys_at + Vector2(-1.4, -2.6), 0.9, Color(1.0, 0.95, 0.8, glint))
 
 
-## 紅色粗框貼在地上，裡面一條線沿著圓周慢慢走滿，走滿就打；不閃爍。
-func _draw_ring(at: Vector2, t: float) -> void:
-	for i in RING_SEGMENTS + 1:
-		_line[i] = at + _circle[i] * _radius
-	_glow.draw_polyline(_line, Color(LightKit.glow(Palette.DANGER, 1.0), 0.85), 2.0)
-	var steps := int(t * RING_SEGMENTS)
-	if steps < 1:
+## 還沒落下的雷：地上的水面先竄電，寬度就是會被打到的範圍；越接近落下越亮，細的電開始往上爬。
+func _physics_process(_delta: float) -> void:
+	if _time < 0.0 or _landed >= _lit:
 		return
-	_arc_line.resize(steps + 1)
-	for i in steps + 1:
-		_arc_line[i] = at + _circle[i] * (_radius - 4.5)
-	_glow.draw_polyline(_arc_line, Color(LightKit.glow(Palette.DANGER, 1.12), 0.9), 2.0)
+	if _fx == null:
+		_fx = TelegraphFx.attach(self)
+	var side := Vector2(_radius, 0.0)
+	for i in range(_landed, _lit):
+		var at := _rings[i]
+		var t := clampf((_time - i * _gap) / _fuse, 0.0, 1.0)
+		_fx.ground(at - side, at + side, 0.35 + 0.6 * t, Palette.DANGER, 20.0)
+		_fx.arc(at - side + Vector2(0.0, -1.5), at + side + Vector2(0.0, -1.5), 0.4 + 0.5 * t, BOLT_COLOR, 5.0)
+		if t > 0.45:
+			_fx.arc(at, at + Vector2(0.0, -LEADER_HEIGHT * t), t * 0.7, BOLT_COLOR, 6.0)
 
 
 func _exit_tree() -> void:
