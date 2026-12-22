@@ -177,6 +177,9 @@ var _hurt_swing := 0.0
 var _hurt_dir := 1.0
 var _death_dir := 1.0
 var _death_force := 0.0
+const DEATH_HANG_TIME := 0.28  # 懸空的頭與手腳多久垂到底
+const HALF_HEAD := 3.5  ## 頸到頭中央（骨架像素）
+var _ledge_hang := 0.0
 var _death_seed := 0.0  # 每具身體自己的一個數，倒法的個體差異由它算出
 var _death_time := 0.0
 var _death_air_limit := INF
@@ -548,6 +551,7 @@ func update(delta: float, input: RigInput) -> void:
 	_kneel(delta, input)
 	if input.dead:
 		_rest_corpse()
+		_hang_over_ledge(delta, input)
 	if not _dash_sole.is_empty():
 		_support_floor_contact(delta, input)
 	_drape_hems()
@@ -1477,6 +1481,33 @@ func _rest_corpse() -> void:
 		_ground_shift -= lerpf(DEATH_BOUNCE.x, DEATH_BOUNCE.y, _death_force) * sin(PI * landed)
 	_apply_body()
 	_forward_kinematics()
+
+
+## 倒在平台邊緣（CorpseLedge）：關節超出邊緣的頭、手臂、腿往下垂；整個人滑出去時身體以骨盆為軸往外側傾。
+func _hang_over_ledge(delta: float, input: RigInput) -> void:
+	if input.death_tip != 0.0:
+		_rig.bone(&"hip").rotation += input.death_tip
+		_forward_kinematics()
+	var hanging := input.death_ledge != RigInput.NO_LEDGE
+	_ledge_hang = move_toward(_ledge_hang, 1.0 if hanging else 0.0, delta / DEATH_HANG_TIME)
+	var ledge: Variant = RigLibrary.load_json(DEATH_SETS).get("ledge") if hanging else null
+	var joints: Variant = (ledge as Dictionary).get("joints") if ledge is Dictionary else null
+	if not joints is Dictionary:
+		return
+	for bone_name: StringName in _rig.bone_order():
+		var limits: Variant = (joints as Dictionary).get(String(bone_name))
+		if not limits is Array or (limits as Array).size() != 2:
+			continue
+		# 四肢的骨頭沿 +Y 延伸，頭頸往上長；頭頸沒有下一節，看中段有沒有超出邊緣。
+		var upward: bool = bone_name in [&"neck", &"head"]
+		var along: float = _global_angle[bone_name] + (-PI * 0.5 if upward else PI * 0.5)
+		var x: float = _global_pos[bone_name].x + (cos(along) * HALF_HEAD if upward else 0.0)
+		var over := maxf(input.death_ledge.x - x, x - input.death_ledge.y)
+		if over <= 0.0:
+			continue
+		var turn := clampf(angle_difference(along, PI * 0.5), float(limits[0]), float(limits[1]))
+		_rig.bone(bone_name).rotation += turn * smoothstep(0.0, 1.0, _ledge_hang) * clampf(over / 4.0, 0.0, 1.0)
+		_forward_kinematics()
 
 
 ## 躺定時最低的骨頭離腳底地面多高（動作資料 death.rest_height，仰躺與俯臥可以在 keys 裡各寫各的）；負值＝沒設定。

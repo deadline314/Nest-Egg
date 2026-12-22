@@ -23,6 +23,8 @@ func run() -> void:
 	await _test_charge_stops_at_live_water()
 	await _test_charge_into_obstacle_dazes()
 	await _test_riot_shield_is_shown()
+	await _test_riot_shield_drops_flat()
+	await _test_corpse_at_a_ledge()
 	check_enemy_data([CALLER], [&"collector_caller_contact"])
 	await _test_caller_brings_backup()
 	await _test_caller_call_breaks_out_of_sight()
@@ -184,6 +186,83 @@ func _test_riot_shield_is_shown() -> void:
 		await physics_frames(2)
 		check(shield != null and not _shield_lit(shield), "a dazed %s's shield lamps go dark" % enemy.data.id)
 	await end_level(level)
+
+
+## 在平台邊緣被打倒（NE-589）：骨盆在平台外的滑出去掉到下面躺平；骨盆還在平台上的留在上面，懸空的頭或腿垂到平台面以下。
+func _test_corpse_at_a_ledge() -> void:
+	await open_level(10.0)
+	var plank := StaticBody2D.new()
+	plank.collision_layer = Layers.WORLD
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(160.0, 8.0)
+	shape.shape = rect
+	plank.add_child(shape)
+	var floor_y := level.player.global_position.y
+	plank.position = Vector2(30.0 * 16.0, floor_y - 64.0)
+	level.add_child(plank)
+	var right := plank.position.x + 80.0
+	var top := plank.position.y - 4.0
+	# 站的位置離右邊緣多遠、被往哪邊打、會不會掉下去
+	for case: Array in [[24.0, 1.0, false], [-5.0, 1.0, true], [24.0, -1.0, false], [2.0, -1.0, false]]:
+		var enemy := spawn("res://data/enemies/grunt.tres", 30.0)
+		enemy.global_position = Vector2(right - float(case[0]), top)
+		await physics_frames(3)
+		var side: float = case[1]
+		var info := DamageInfo.create(99999, Combat.Team.PLAYER, &"ledge_test")
+		info.ignore_invulnerability = true
+		info.origin = enemy.global_position - Vector2(side * 40.0, 20.0)
+		enemy.health.take_damage(info)
+		await physics_frames(80)
+		var hip := enemy.rig.bone(&"hip").global_position
+		var label := "standing %.0f px from the edge, pushed %s" % [case[0], "out" if side > 0.0 else "in"]
+		if case[2]:
+			check(enemy.global_position.y > floor_y - 2.0 and absf(enemy._rig_input.death_tip) < 0.05, "%s: slides off and lies flat below" % label)
+		else:
+			check(enemy.is_on_floor() and enemy.global_position.y < top + 2.0 and hip.x < right, "%s: stays on the platform" % label)
+			for bone: StringName in [&"head", &"leg_front_lower"]:
+				var joint := enemy.rig.bone(bone).global_position
+				if joint.x > right + 4.0:
+					var tip := joint + (Vector2.UP if bone == &"head" else Vector2.DOWN).rotated(enemy.rig.bone(bone).global_rotation) * 8.0 * signf(enemy.rig.bone(bone).global_scale.y)
+					check(tip.y > joint.y + 1.0, "%s: the overhanging %s hangs down (%.1f px)" % [label, bone, tip.y - joint.y])
+		enemy.queue_free()
+		await physics_frames(2)
+	plank.queue_free()
+	await end_level(level)
+
+
+## 倒下的鎮暴員：盾牌脫手，躺平停在地上，不留在手上也不沉進地板（NE-589）。
+func _test_riot_shield_drops_flat() -> void:
+	await open_level(10.0)
+	for from_front: bool in [true, false]:
+		var rusher := spawn(RUSHER, 22.0)
+		await physics_frames(4)
+		var before := _debris()
+		var info := DamageInfo.create(99999, Combat.Team.PLAYER, &"shield_drop_test")
+		info.ignore_invulnerability = true
+		info.origin = rusher.global_position + Vector2(rusher.facing * (40.0 if from_front else -40.0), -20.0)
+		var floor_y := rusher.global_position.y
+		rusher.health.take_damage(info)
+		await physics_frames(1)  # 掉落物下一格才進場景
+		var shield: RigDebris = null
+		for piece: RigDebris in _debris():
+			if not before.has(piece) and piece._lies_flat:
+				shield = piece
+		check(shield != null and rusher.rig.contact_surface(&"riot_shield") == null, "a beaten shield bearer lets go of the shield")
+		if shield != null:
+			var deepest := -INF
+			for i in 60:
+				await physics_frames(1)
+				deepest = maxf(deepest, shield.global_position.y + shield._reach_down())
+			check(deepest < floor_y + 1.5, "the dropped shield never sinks into the floor (%.1f px)" % (deepest - floor_y))
+			check(shield._reach_down() < 8.0 and shield.global_position.y + shield._reach_down() > floor_y - 4.0, "the dropped shield rests flat on the floor")
+		rusher.queue_free()
+		await physics_frames(2)
+	await end_level(level)
+
+
+func _debris() -> Array:
+	return level.find_children("*", "RigDebris", true, false)
 
 
 func _shield_lit(shield: Node2D) -> bool:

@@ -89,6 +89,11 @@ var hurt_dir := 1.0
 ## 死亡時最後一擊的方向（-1＝從背後來，後倒的角色改成向前撲）與力道（0 輕擊～1 重擊：倒得更快、更用力）。
 var death_dir := 1.0
 var death_force := 0.0
+## 倒下的身體下方撐得住的範圍（骨架座標的左右 x）：關節超出去的頭與手腳往下垂（CorpseLedge）。
+const NO_LEDGE := Vector2(-1000.0, 1000.0)
+var death_ledge := NO_LEDGE
+## 滑出平台時身體往外側傾的角度（弧度，骨架座標）。
+var death_tip := 0.0
 
 ## NPC 動畫（NpcAnimator）：基本姿勢 stand／sit／lean／crouch、工作循環名稱與強度，以及說話、聆聽、揮手。
 var npc_pose: StringName = &"stand"

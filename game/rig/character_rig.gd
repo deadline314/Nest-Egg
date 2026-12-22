@@ -13,6 +13,7 @@ const FLASH_TIME := 0.06
 ## 受擊閃白亮度（> 1 會帶泛光；太高在連續命中時會整隻變白）。
 const FLASH_BRIGHTNESS := 1.4
 const BREAK_IMPULSE := Vector2(80, -170)
+const DROP_LIFT := -60.0  # 手上的東西鬆手掉下來時先往上一點
 const DISSOLVE_SHADER := preload("res://art/shaders/dissolve.gdshader")
 const LIGHT_SHADER := preload("res://art/shaders/character_light.gdshader")
 const EYE_BLINK_SCRIPT := preload("res://game/rig/eye_blink.gd")
@@ -489,6 +490,24 @@ func contact_surface(part_name: StringName) -> Node2D:
 				return null
 			selected = part as Node2D
 	return selected
+
+
+## 讓手上拿的東西（盾牌）掉下來：原本的零件藏起來，換成一片會落地躺平的；場上掉落物已滿時留在手上。
+func drop_part(part_name: StringName, push: float) -> bool:
+	var part := contact_surface(part_name)
+	if part == null:
+		return false
+	var texture: Texture2D = (part as RigPartMesh).texture if part is RigPartMesh else (part as Sprite2D).texture
+	var offset: Vector2 = (part as RigPartMesh).pivot_offset if part is RigPartMesh else (part as Sprite2D).offset
+	var debris := RigDebris.spawn(texture, part.global_transform, offset, Vector2(push, DROP_LIFT), part.self_modulate, _fill, _light_cap, part.light_mask)
+	if debris == null:
+		return false
+	debris.lie_flat()
+	if not Fx.add_world_node(debris):
+		debris.cancel()
+		return false
+	part.visible = false
+	return true
 
 
 static func part_source_point(part: Sprite2D, point: Vector2) -> Vector2:

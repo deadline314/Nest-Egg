@@ -6,6 +6,7 @@ extends Node2D
 const LIFETIME := 1.4
 const GRAVITY := 900.0
 const FLOOR_BOUNCE := 0.35
+const FLAT_TURN := 9.0
 ## 同時在場上的上限，也是池子的容量。
 const MAX_ACTIVE := 24
 const LIGHT_SHADER := preload("res://art/shaders/character_light.gdshader")
@@ -19,6 +20,7 @@ var _age := 0.0
 var _floor_y := INF
 var _sprite: Sprite2D
 var _live := false
+var _lies_flat := false
 var _light_material: ShaderMaterial
 
 
@@ -64,6 +66,7 @@ func setup(texture: Texture2D, source: Transform2D, offset: Vector2, velocity: V
 	else:
 		_sprite.material = null
 	set_physics_process(true)
+	_lies_flat = false
 	_live = true
 	_active += 1
 
@@ -87,14 +90,34 @@ func _physics_process(delta: float) -> void:
 	_age += delta
 	_velocity.y += GRAVITY * delta
 	global_position += _velocity * delta
-	rotation += _spin * delta
-	if global_position.y > _floor_y and _velocity.y > 0.0:
-		global_position.y = _floor_y
+	rotation = rotate_toward(rotation, _flat_angle(), FLAT_TURN * delta) if _lies_flat else rotation + _spin * delta
+	var floor_y := _floor_y - (_reach_down() if _lies_flat else 0.0)
+	if global_position.y > floor_y and _velocity.y > 0.0:
+		global_position.y = floor_y
 		_velocity = Vector2(_velocity.x * 0.6, -_velocity.y * FLOOR_BOUNCE)
 		_spin *= 0.5
 	modulate.a = clampf((LIFETIME - _age) / 0.4, 0.0, 1.0)
 	if _age >= LIFETIME:
 		_recycle()
+
+
+## 大片的東西（盾牌）不亂轉：邊掉邊轉到長邊貼地，並且用最低的一角碰地，不沉進地板。
+func lie_flat() -> void:
+	_lies_flat = true
+
+
+func _flat_angle() -> float:
+	var size := _sprite.texture.get_size() * scale.abs()
+	var quarter := PI * 0.5 if size.y > size.x else 0.0
+	return quarter + PI * roundf((rotation - quarter) / PI)
+
+
+func _reach_down() -> float:
+	var rect := _sprite.get_rect()
+	var low := -INF
+	for corner in 4:
+		low = maxf(low, transform.basis_xform(rect.position + rect.size * Vector2(corner & 1, corner >> 1)).y)
+	return low
 
 
 ## 釋放池子裡閒置的零件（程式結束時呼叫）。

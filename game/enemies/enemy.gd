@@ -157,6 +157,7 @@ var _give_way := 0
 ## 畏縮剩餘秒數、累積的衝擊力（韌性條），以及剛反應完不再被打斷的保護時間。
 var _flinch_left := 0.0
 var _death_tween: Tween
+var _corpse_ledge := CorpseLedge.new()
 ## 機械類敵人（沒有骨架）的受擊身體反應：0~1 隨時間衰減，方向是被推的方向；損傷階段與冒煙計時。
 var _body_kick := 0.0
 var _body_kick_dir := 1.0
@@ -622,6 +623,8 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0.0, 400.0 * delta)
 			if data.uses_gravity and not is_on_floor():
 				velocity.y = minf(velocity.y + _gravity * delta, MAX_FALL_SPEED)
+			if data.uses_gravity:
+				_corpse_ledge.tick(delta, self, rig, _rig_input)
 			move_and_slide()
 			_drive_rig(delta)
 		elif creature != null and creature.motion() != null:

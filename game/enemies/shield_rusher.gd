@@ -10,6 +10,8 @@ const REST_TIME := 0.6
 
 var _cooldown := 0.0
 var _plate := ShieldSurface.new()
+const SHIELD_DROP_FRONT := 45.0
+const SHIELD_DROP_BEHIND := 130.0
 ## 外觀自帶的手持盾（例如鎮暴員的 riot_shield 零件）：有的話就顯示它，不畫前臂偏折板的伸縮滑軌
 ## （滑軌在遊戲倍率下讀起來像舉著一根長棍，NE-474）。沒有手持盾的外觀才退回偏折板。
 var _carried: Node2D
@@ -35,6 +37,13 @@ func _show_carried(active: bool) -> void:
 ## 有沒有在用外觀自帶的手持盾（測試用）。
 func uses_carried_shield() -> bool:
 	return _carried != null
+
+
+## 被打倒時盾牌脫手，落在身體旁邊躺平；往前撲的時候丟遠一點，不壓在身體下面。
+func _on_defeated(info: DamageInfo) -> void:
+	super(info)
+	if _carried != null and rig.drop_part(&"riot_shield", facing * (SHIELD_DROP_BEHIND if _rig_input.death_dir < 0.0 else SHIELD_DROP_FRONT)):
+		_carried = null
 
 
 func _rig_state(input: RigInput) -> void:
