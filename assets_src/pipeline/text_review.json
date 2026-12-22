@@ -778,6 +778,7 @@
   "art/environment/facades/street_depot_g0.png": {"sha": "e95faa9d44bf2b47", "verdict": "none", "read": "whole"},
   "art/environment/facades/street_depot_g1.png": {"sha": "2775b27c9170d672", "verdict": "none", "read": "whole"},
   "art/environment/facades/street_depot_g2.png": {"sha": "362aad2f66308327", "verdict": "none", "read": "whole"},
+  "art/environment/facades/street_depot_g3.png": {"sha": "35e7efcb97371925", "verdict": "none", "read": "whole"},
   "art/environment/facades/street_dock_b0.png": {"sha": "8dc48206e0085503", "verdict": "none", "read": "whole"},
   "art/environment/facades/street_dock_b1.png": {"sha": "90767dbaaa7966e4", "verdict": "none", "read": "whole"},
   "art/environment/facades/street_dock_b2.png": {"sha": "876d7cf235af7677", "verdict": "none", "read": "whole"},

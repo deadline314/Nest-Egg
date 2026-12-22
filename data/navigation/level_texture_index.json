@@ -4682,7 +4682,7 @@
 		"res://data/levels/ch5_back_alley.tres": {
 			"layout": "res://data/levels/ch5_back_alley_map.json",
 			"level_sha256": "30c9486ac1b4767d6ffeb6ba0c0eae87932bd5dd0ce60200a69005a6f7553353",
-			"layout_sha256": "bdf9640b04cbc593d957a20177b377784de166f62b107365b862ec5b73249e6a",
+			"layout_sha256": "2ac74c9fa74b93901bc040981cd22329cbec0ff0a72325e5554fa3b1d4043d4c",
 			"paths": {
 				"res://art/environment/scene_props/basement_door/basement_door__leaking_pipe.png": true,
 				"res://art/environment/scene_props/basement_door/basement_door__leaking_pipe_n.png": false,
@@ -4861,7 +4861,7 @@
 		"res://data/levels/ch5_basement_stair.tres": {
 			"layout": "res://data/levels/ch5_basement_stair_map.json",
 			"level_sha256": "28f480bf832a75acba87db075b9323654ef3d705ec01ec18fd5bb2c6261145a7",
-			"layout_sha256": "eca1d461e492d95127fa2c4e6f627f5b65099c5704b1fc8feaad3adf2fb029fd",
+			"layout_sha256": "448406ed9b414fdb0e339210c15de38ab5bd4921f73b798f3b4564343bcab15a",
 			"paths": {
 				"res://art/environment/scene_props/basement_door/basement_door__concrete_steps.png": true,
 				"res://art/environment/scene_props/basement_door/basement_door__concrete_steps_n.png": false,
@@ -5012,7 +5012,7 @@
 		"res://data/levels/ch5_harbor_street.tres": {
 			"layout": "res://data/levels/ch5_harbor_street_map.json",
 			"level_sha256": "52e6a72cf61a11e4441f62353d561e02ad4c22c64f6d162b8afbcb5b4bb2db5f",
-			"layout_sha256": "edba3e512d064b8deac45efc058f2b2ce7ce409dd8030edfe6cfb2a59c47a90a",
+			"layout_sha256": "20423c2dda68556a294ef02da8a051571c6b1a03d429896500f62753d02731fa",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__fish_cart.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__fish_cart_n.png": false,
@@ -5269,7 +5269,7 @@
 		"res://data/levels/ch5_phone_alley.tres": {
 			"layout": "res://data/levels/ch5_phone_alley_map.json",
 			"level_sha256": "723d43c923486ab26c486c778ce195cac21c6bddc95a226fd087cdc0c66e50e1",
-			"layout_sha256": "8bd083375db938b0ff9ef41ddded0c208ac8dccde65e86ece12ddc79888a2457",
+			"layout_sha256": "43f60cf0e57b5019b54e2777dd086f09f6fc201ad45cdb4ba15b4246810046b5",
 			"paths": {
 				"res://art/environment/scene_props/mezzanine/mezzanine__grating_stairs.png": true,
 				"res://art/environment/scene_props/mezzanine/mezzanine__grating_stairs_n.png": false,

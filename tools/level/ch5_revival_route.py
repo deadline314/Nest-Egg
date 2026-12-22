@@ -52,7 +52,7 @@ def _street(ground):
                       (16, "across_shutter_block", "00", ["30", "12"], "00"),
                       (24, "across_shopfront", "00", ["10", "02"], "00"),
                       (32, "across_shopfront", "0", ["1", "2"], "0"),
-                      (36, "street_depot", "22", [], "00"),                 # 當舖後巷的巷口：灰牆平房
+                      (36, "street_depot", "23", [], "00"),                 # 當舖後巷的巷口：灰牆平房
                       (44, "across_shutter_block", "0", ["0", "2"], "0"),
                       (48, "street_slate", "33", [], "01")]                 # 復原館：灰藍灰泥平房，門在第 51 欄，旁邊是電話亭巷口；上面看得到天空
     area.zone(0, "alley_calm")   # 沒有光影區段時是預設的白光，雨夜看起來像紫色的白天（BG-140）
@@ -62,7 +62,9 @@ def _street(ground):
     area.prop("harbor_street__restore_queue_sign", 48, dx=4)              # 排隊牌立在復原館門口
     # 後巷口那面灰牆不只是一扇門：門上一盞壁燈照著門口與雨，牆的右緣一根落水管在流水。
     area.prop("anchor_phone_booth__gutter_downpipe", 42, dx=8)
-    area.fixed_lamps({(40, 15): "bulkhead_wall"}, glow=0.5, energy=0.3)
+    area.fixed_lamps({(40, 15): "bulkhead_wall"}, glow=0.5, energy=0.6)
+    # 街道中段原本只有對岸的窗光，走道和矮牆是黑的；兩盞路燈照著魚車與冒蒸汽的人孔（BG-140）。
+    area.fixed_lamps({(14, 13): "street_head", (31, 13): "street_head"}, glow=0.7)
     area.features = {"landmark": "復原服務的排隊牌立在復原館入口外。"}
     return area
 

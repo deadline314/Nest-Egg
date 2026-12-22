@@ -25,7 +25,7 @@ label = "電話亭巷"
 script = ExtResource("8_facade_building")
 from_tile = 0
 facade = ExtResource("9_street_depot")
-ground = PackedInt32Array(2, 2)
+ground = PackedInt32Array(3, 2)
 floors = Array[PackedInt32Array]([])
 cap = PackedInt32Array(0, 0)
 

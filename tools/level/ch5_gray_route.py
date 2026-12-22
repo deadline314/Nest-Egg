@@ -114,7 +114,7 @@ def extend(kit, prior):
     # 電話亭與報架背後的空牆（第 29～34 欄）、灰道的門（第 44 欄）；其餘是防潮矮牆後、隔一條水道的
     # 街邊店面與鐵捲門街屋（這條巷子原本的兩種樓），只露出上面兩層，粉紅亮窗只在最上層。
     # 腳踏車靠在矮牆上；往廣場的維修階從矮牆上面爬過去。
-    phone.buildings = [(0, "street_depot", "22", [], "00"),                # 回港區街道的巷口：灰牆平房
+    phone.buildings = [(0, "street_depot", "32", [], "00"),                # 回港區街道的巷口：灰牆平房
                        (8, "street_slate", "1231", [], "0101"),     # 進來的地方：鐵窗、捲門；平房，上面看得到天空
                        (24, "across_shutter_block", "0", ["3", "2"], "0"),
                        (28, "street_slate", "31", [], "01"),             # 電話亭背後是空牆，報架後面一扇鐵窗；平房，上面看得到天空
@@ -124,6 +124,8 @@ def extend(kit, prior):
                        (56, "across_shutter_block", "0", ["3", "1"], "0")]
     # 捲門上方一盞鵝頸燈，只照亮捲門前那一片（和第一章同一條巷子的燈一樣，巷子的夜色留著）。
     phone.fixed_lamps({(13, 14): "gooseneck_sign"}, glow=0.5, energy=0.25)
+    # 灰道的門口和往廣場的維修階各一盞，門板與踏階才看得到（BG-140）。
+    phone.fixed_lamps({(45, 15): "bulkhead_wall", (50, 12): "street_head"}, glow=0.6, energy=0.8)
     phone.features = {"landmark": "亭門玻璃後的一盞暖燈。", "loop": "地面返回港區街道，開通後也可走灰道。打完電話可從東側維修階到廣場。"}
 
     rooms = {room.id: room for room in [*prior, gray, phone]}
