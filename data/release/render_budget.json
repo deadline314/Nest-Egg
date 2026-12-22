@@ -1,0 +1,47 @@
+{
+  "high": {
+    "gpu": {
+      "gpu_ms": 1.2,
+      "draw_calls": 650,
+      "video_mb": 620
+    },
+    "load": {
+      "lights": 14,
+      "shadow_lights": 6,
+      "light_screens": 5.2,
+      "screen_readers": 2,
+      "offscreen_lines": 0,
+      "drawn_items": 1800
+    }
+  },
+  "medium": {
+    "gpu": {
+      "gpu_ms": 0.8,
+      "draw_calls": 600,
+      "video_mb": 580
+    },
+    "load": {
+      "lights": 14,
+      "shadow_lights": 4,
+      "light_screens": 5.2,
+      "screen_readers": 1,
+      "offscreen_lines": 810,
+      "drawn_items": 1800
+    }
+  },
+  "low": {
+    "gpu": {
+      "gpu_ms": 0.38,
+      "draw_calls": 600,
+      "video_mb": 550
+    },
+    "load": {
+      "lights": 14,
+      "shadow_lights": 3,
+      "light_screens": 5.2,
+      "screen_readers": 1,
+      "offscreen_lines": 540,
+      "drawn_items": 1800
+    }
+  }
+}

@@ -210,6 +210,11 @@ func get_light_quality() -> int:
 	return clampi(int(value), LightQuality.Tier.LOW, LightQuality.Tier.HIGH)
 
 
+## 選過光影品質沒有（玩家自己選的，或第一次進關卡時挑的）；沒有的話下次進關卡會實際量一次再決定（QualityPicker）。
+func has_light_quality() -> bool:
+	return _config.has_section_key(DISPLAY_SECTION, "light_quality")
+
+
 func set_light_quality(tier: int) -> void:
 	set_value(DISPLAY_SECTION, "light_quality", clampi(tier, LightQuality.Tier.LOW, LightQuality.Tier.HIGH))
 	LitTextures.set_enabled(LightQuality.normal_maps())
@@ -378,6 +383,7 @@ func reset_display() -> void:
 	set_fullscreen(false)
 	set_brightness(BRIGHTNESS_DEFAULT)
 	set_light_quality(LightQuality.DEFAULT_TIER)
+	_config.erase_section_key(DISPLAY_SECTION, "light_quality")  # 恢復預設＝下次進關卡重新依這台電腦挑
 
 
 func _default_volume(bus: StringName) -> float:

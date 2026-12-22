@@ -25,6 +25,9 @@ var tile_size := 16
 ## 雨（有的話）：擋雨面與水面的清單由它維護，這裡直接讀。
 var rain: RainLayer
 
+## 不倒映的版本：同一份程式碼，只是不讀畫面。
+static var _plain: Shader
+
 var _material := ShaderMaterial.new()
 var _copy: BackBufferCopy
 var _clock := 0.0
@@ -76,10 +79,18 @@ func _surface_texture() -> ImageTexture:
 	return ImageTexture.create_from_image(image)
 
 
+static func _plain_shader() -> Shader:
+	if _plain == null:
+		_plain = Shader.new()
+		_plain.code = SHADER.code.replace("shader_type canvas_item;", "shader_type canvas_item;\n#define NO_REFLECTION")
+	return _plain
+
+
 func _on_display_changed() -> void:
 	_tier = LightQuality.tier()
 	_reduce_motion = Settings.get_reduce_ui_motion()
 	var high := _tier == LightQuality.Tier.HIGH
+	_material.shader = SHADER if high else _plain_shader()
 	_material.set_shader_parameter(&"reflect_strength", REFLECT if high else 0.0)
 	_material.set_shader_parameter(&"streak_strength", STREAK if _tier != LightQuality.Tier.LOW else 0.0)
 	_material.set_shader_parameter(&"break_up", 1.0 if high else 0.0)
@@ -98,10 +109,12 @@ func _process(delta: float) -> void:
 	var size := viewport.get_visible_rect().size
 	var top_left := inverse * Vector2.ZERO
 	var view := Rect2(top_left, inverse * size - top_left)
-	position = view.position
-	scale = view.size
-	_material.set_shader_parameter(&"origin", view.position)
-	_material.set_shader_parameter(&"size", view.size)
+	var strip := wet_strip(view)
+	position = Vector2(view.position.x, strip.x)
+	scale = Vector2(view.size.x, maxf(strip.y - strip.x, 0.001))
+	_material.set_shader_parameter(&"origin", position)
+	_material.set_shader_parameter(&"size", scale)
+	_fit_copy()
 	_material.set_shader_parameter(&"clock", _clock)
 	_material.set_shader_parameter(&"pixels_per_unit", absf(to_screen.get_scale().y))
 	var count := WeatherLights.update(get_tree(), view) if _tier != LightQuality.Tier.LOW else 0
@@ -115,8 +128,41 @@ func _process(delta: float) -> void:
 		_material.set_shader_parameter(&"stop_count", 0)
 
 
+## 畫面上的濕地面從哪個 y 到哪個 y（含往下的 BAND）；沒有濕地時兩個值一樣。
+func wet_strip(view: Rect2) -> Vector2:
+	var top := INF
+	var bottom := -INF
+	if not surface_heights.is_empty():
+		var last := surface_heights.size() - 1
+		for column in range(clampi(int(floor(view.position.x / tile_size)), 0, last), clampi(int(floor(view.end.x / tile_size)), 0, last) + 1):
+			if column < covered_columns.size() and covered_columns[column] == 1:
+				continue
+			top = minf(top, surface_heights[column])
+			if is_finite(surface_heights[column]):
+				bottom = maxf(bottom, surface_heights[column])
+	if is_instance_valid(rain):
+		# 水面會升降，另外算。
+		for index in rain._stop_count:
+			if rain._stops[index].w > 0.5:
+				top = minf(top, rain._stops[index].z)
+				bottom = maxf(bottom, rain._stops[index].z)
+	top = clampf(top, view.position.y, view.end.y)
+	return Vector2(top, clampf(bottom + BAND, top, view.end.y))
+
+
+## 倒映只需要濕地那一條和它上方 BAND 以內的畫面，不必整張複製。
+## 衝擊波也讀同一份複製，它出現時才複製整張。
+func _fit_copy() -> void:
+	if not is_instance_valid(_copy) or not _copy.visible:
+		return
+	var ring := Fx._rings.any(func(each: ShockRing) -> bool: return is_instance_valid(each) and each.visible)
+	_copy.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT if ring else BackBufferCopy.COPY_MODE_RECT
+	var above := (BAND * SQUASH + 4.0) / scale.y
+	_copy.rect = Rect2(0.0, -above, 1.0, 1.0 + above)
+
+
 func _draw() -> void:
-	# 一個 1×1 的方塊，放大成畫面大小（著色器用 origin 與 size 換算世界座標）。
+	# 一個 1×1 的方塊，放大成那一條的大小（著色器用 origin 與 size 換算世界座標）。
 	draw_rect(Rect2(Vector2.ZERO, Vector2.ONE), Color.WHITE)
 
 

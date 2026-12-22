@@ -5,7 +5,7 @@ render_mode unshaded, blend_add;
 //   2. 燈與霓虹在它正下方的濕地上拉成直向的同色倒影，被漣漪打成幾段並輕微晃動（中畫質不打碎、低畫質沒有）
 //   3. 高畫質：把走道上方的畫面壓扁倒映在這一條裡（角色腳下淡淡的倒影），往下淡出
 // 加亮混合，亮度上限低於燈本身的一半。屋頂下（室內）、擋雨面下是乾的；水面（會升降）照當下的高度算。
-// 一張蓋住畫面的方塊，大部分像素在第一個判斷就結束。
+// 一張蓋住畫面上所有濕地面（上下只到最高與最低的那一條）的方塊，沒有濕地的像素在第一個判斷就結束。
 
 uniform vec2 origin;
 uniform vec2 size = vec2(640.0, 360.0);
@@ -28,7 +28,10 @@ uniform int stop_count = 0;
 uniform vec4 lights[12];        // x、y、半徑、亮度
 uniform vec4 light_colors[12];  // rgb＝顏色，a＝發光體的寬度（像素，0＝一般的燈）
 uniform int light_count = 0;
+// 中、低畫質不倒映：定義 NO_REFLECTION 之後不讀畫面，引擎才不會為了這一層整張複製（WetGround 換著色器版本）。
+#ifndef NO_REFLECTION
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear, repeat_disable;
+#endif
 
 varying vec2 v_world;
 
@@ -125,6 +128,7 @@ void fragment() {
 			// 燈照到的地方，頂面反光線更亮。
 			light_sum += light_colors[i].rgb * min(l.w, 1.5) * rim * near_floor * sheen * 2.0 * (1.0 - smoothstep(0.0, l.z * 0.6, abs(x - l.x)));
 		}
+#ifndef NO_REFLECTION
 		// 3. 倒映（高畫質）。
 		if (reflect_strength > 0.0) {
 			float back = d * (1.0 + squash) * pixels_per_unit;  // 這一點到它映出的那一點的距離（畫面像素）
@@ -133,6 +137,7 @@ void fragment() {
 			float grey = dot(mirrored, vec3(0.2126, 0.7152, 0.0722));
 			light_sum += mix(vec3(grey), mirrored, 0.7) * reflect_strength * fade;
 		}
+#endif
 		COLOR = vec4(light_sum * wetness * edge_fade(x, s), 1.0);
 	}
 }

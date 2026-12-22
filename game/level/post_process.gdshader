@@ -1,7 +1,8 @@
 shader_type canvas_item;
+render_mode unshaded, blend_disabled;
 // 全螢幕後製：邊緣色差 → 調色（去飽和、對比、陰影／亮部色調）→ 暗角 → 玩家亮度設定 → 顆粒。
 // 一個 pass 完成，讀取已繪製好的場景畫面；HUD 與選單畫在它上面，不受影響。
-// 輸出不夾在 0~1，保留 HDR 亮度讓泛光正常運作。
+// 輸出是不透明的整張畫面，直接蓋過去、不混合（少讀一次整張畫面）；不夾在 0~1，保留 HDR 亮度讓泛光正常運作。
 
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear, repeat_disable;
 uniform float saturation = 1.0;
@@ -131,8 +132,11 @@ void fragment() {
 	color = mix(color, rim_color, clamp(rim * (pulse_vignette + threat * 0.25), 0.0, 1.0));
 	color += pulse_color * pulse_amount * mix(1.0, rim, pulse_edge_mix);
 
-	// 玩家的亮度設定（gamma）：大於 1 提亮暗部，黑色與暗角的黑維持不變。
-	color = pow(max(color, vec3(0.0)), vec3(1.0 / brightness));
+	// 玩家的亮度設定（gamma）：大於 1 提亮暗部，黑色與暗角的黑維持不變。沒有調過就不用算。
+	color = max(color, vec3(0.0));
+	if (brightness != 1.0) {
+		color = pow(color, vec3(1.0 / brightness));
+	}
 
 	// 顆粒（只有特殊情境的光影設定才大於 0）：畫面是線性 HDR，直接相加會讓暗部變成一片雪花，
 	// 所以換到接近螢幕顯示的亮度再加，暗部與亮部看起來一樣輕；亮部（子彈、霓虹）保持乾淨。

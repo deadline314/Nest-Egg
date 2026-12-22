@@ -34,6 +34,11 @@ static func _check_dry_spots(suite: TestSuite) -> void:
 	host.add_child(awning)
 	suite.check(wet.wet_line_at(40.0) == INF and is_equal_approx(wet.wet_line_at(60.0), 320.0), "the ground under an awning stays dry")
 	host.free()
+	wet.surface_heights = PackedFloat32Array([320.0, 100.0, 288.0, INF])
+	var view := Rect2(0.0, 0.0, 64.0, 360.0)
+	suite.check(wet.wet_strip(view).is_equal_approx(Vector2(288.0, 320.0 + WetGround.BAND)), "only the strip that holds the wet walkways is drawn and copied (%s)" % wet.wet_strip(view))
+	wet.covered_columns = PackedByteArray([1, 1, 1, 1])
+	suite.check(is_equal_approx(wet.wet_strip(view).x, wet.wet_strip(view).y), "a view without wet ground draws nothing")
 	wet.wetness = 0.0
 	suite.check(wet.wet_line_at(8.0) == INF, "ground with no wetness shows no wet line")
 	wet.free()

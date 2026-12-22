@@ -157,6 +157,12 @@ func _swap_screen(screen: Node) -> void:
 			_restore_publish_pending = false
 			await _open_main_menu()
 			return  # A failed entry never publishes or saves partial state.
+		if QualityPicker.needed():
+			await QualityPicker.run(level)
+		if is_instance_valid(level):
+			await EntryWarmup.run(level)
+		if _quitting or not is_instance_valid(level) or _screen != level:
+			return
 	# Level._ready 已裝齊玩家、世界及續玩資料，通知才可離開 Main。
 	if _restore_publish_pending:
 		_restore_publish_pending = false

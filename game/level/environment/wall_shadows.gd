@@ -21,6 +21,7 @@ const CASTER_LAYER := 1 << 9
 const MAX_LIGHTS := 4
 ## 輪廓圖相對於畫面的解析度。影子本來就是柔的，不需要全解析度。
 const RESOLUTION := 0.5
+const UNLIT_LAYER := 1
 ## 角色離牆多遠，相對於燈離角色多遠（影子以燈為中心放大 1 + DEPTH 倍）。垂直方向放大得少：頭頂的燈照理把影子推到地板上，
 ## 那一部分已經有腳下的接觸陰影；牆上留的是往旁邊偏的部分。
 const DEPTH := Vector2(0.6, 0.16)
@@ -157,6 +158,8 @@ func _apply_quality() -> void:
 		_viewport.gui_disable_input = true
 		add_child(_viewport)
 		_viewport.world_2d = get_viewport().find_world_2d()
+		# 輪廓只要形狀：在這個小畫面裡把關卡排到燈照不到的圖層（燈只照第 0 層），不替每個人再算一次光。
+		RenderingServer.viewport_set_canvas_stacking(_viewport.get_viewport_rid(), _viewport.world_2d.canvas, UNLIT_LAYER, 0)
 		_material.set_shader_parameter(&"silhouette", _viewport.get_texture())
 		_since_scan = RESCAN
 	elif limit == 0 and _viewport != null:

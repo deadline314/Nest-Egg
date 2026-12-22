@@ -9,19 +9,24 @@ const DEFAULT_TIER := Tier.HIGH
 const NAMES: Dictionary[int, String] = {Tier.LOW: "低", Tier.MEDIUM: "中", Tier.HIGH: "高"}
 ## 設定選單與 tooltip 用的一句說明。
 const DESCRIPTIONS: Dictionary[int, String] = {
-	Tier.LOW: "只留基本光源與一組陰影，關閉體積光、法線貼圖、顆粒與色差；效能最好",
-	Tier.MEDIUM: "光源與陰影減半、光錐細節減半，關閉顆粒與色差；效能與畫面折衷",
+	Tier.LOW: "場景用較低的解析度畫，只留基本光源與腳下的影子；文字一樣清楚，效能最好",
+	Tier.MEDIUM: "場景解析度略低，光源與投影減半；效能與畫面折衷",
 	Tier.HIGH: "全部光影效果，設計的完整畫面",
 }
 const SETTINGS: Dictionary[int, Dictionary] = {
-	Tier.LOW: {"max_lights": 8, "shadow_lights": 1, "shadow_filter": Light2D.SHADOW_FILTER_NONE, "post_effects": 0.0, "volumetrics": false, "shaft_detail": 0.0, "normal_maps": false, "wall_shadow_lights": 0},
-	Tier.MEDIUM: {"max_lights": 14, "shadow_lights": 2, "shadow_filter": Light2D.SHADOW_FILTER_PCF5, "post_effects": 0.0, "volumetrics": true, "shaft_detail": 0.5, "normal_maps": true, "wall_shadow_lights": 2},
-	Tier.HIGH: {"max_lights": 24, "shadow_lights": 4, "shadow_filter": Light2D.SHADOW_FILTER_PCF5, "post_effects": 1.0, "volumetrics": true, "shaft_detail": 1.0, "normal_maps": true, "wall_shadow_lights": 4},
+	Tier.LOW: {"render_lines": 540, "max_lights": 8, "shadow_lights": 1, "shadow_filter": Light2D.SHADOW_FILTER_NONE, "post_effects": 0.0, "volumetrics": false, "shaft_detail": 0.0, "normal_maps": false, "wall_shadow_lights": 0},
+	Tier.MEDIUM: {"render_lines": 810, "max_lights": 14, "shadow_lights": 2, "shadow_filter": Light2D.SHADOW_FILTER_PCF5, "post_effects": 0.0, "volumetrics": true, "shaft_detail": 0.5, "normal_maps": true, "wall_shadow_lights": 2},
+	Tier.HIGH: {"render_lines": 0, "max_lights": 24, "shadow_lights": 4, "shadow_filter": Light2D.SHADOW_FILTER_PCF5, "post_effects": 1.0, "volumetrics": true, "shaft_detail": 1.0, "normal_maps": true, "wall_shadow_lights": 4},
 }
 
 
 static func tier() -> int:
 	return Settings.get_light_quality()
+
+
+## 關卡畫面最多畫幾條線（0＝和視窗一樣）；固定線數，視窗再大成本也一樣。介面與說明文字永遠是原解析度（RenderScale）。
+static func render_lines() -> int:
+	return SETTINGS[tier()]["render_lines"]
 
 
 static func max_lights() -> int:

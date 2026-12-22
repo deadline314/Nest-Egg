@@ -158,13 +158,26 @@ func _shot_walk() -> void:
 
 
 ## 平台邊緣與台階：影子貼在各自的面上，不懸空。
+## 站在台階的邊緣（高低差一到兩格，地形沒有斜坡）：影子要貼著自己站的那一階，不能掛到下一階的半空中。
 func _shot_stairs() -> void:
-	await _open(SEQUENCE_LEVEL)
-	for step: Array in [[12.4, 16], [16.1, 16], [18.2, 14], [22.3, 14]]:
-		_place(step[0], step[1])
-		await _seconds(0.7)
-		_hide_prompts()
-		await _capture("stairs-%.0f" % step[0])
+	for id: String in ["ch6_broadcast_roof", "ch1_rooftop", "level_01"]:
+		await _open(id)
+		var layout := _level._layout
+		var tile := float(layout.tile_size)
+		var row := maxi(int(_level.player.global_position.y / tile) - 8, 1)
+		var found := 0
+		for column in range(8, layout.width - 8):
+			var here := layout.floor_below(column, row)
+			var drop := (layout.floor_below(column + 1, row) - here) / tile
+			if not is_finite(drop) or here <= 0.0 or absf(drop) < 1.0 or absf(drop) > 2.0:
+				continue
+			_place(column + (0.4 if drop > 0.0 else 0.6), row)
+			await _seconds(0.7)
+			_hide_prompts()
+			await _capture("stairs-%s-%d" % [id, column])
+			found += 1
+			if found == 3:
+				break
 
 
 ## 每一個關卡在出生點與約六成的地方各拍一張，旁邊站一名敵人：看影子在每一種場景裡對不對。

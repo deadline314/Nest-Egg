@@ -6,6 +6,7 @@ extends Node
 ##     [--scan=ch1_street,ch2_market --step=40]            每隔幾欄量一次，找最重的位置（不拆解）
 ##     [--spots=ch1_street:120:0,ch4_factory_relay:40:10]  關卡:欄:敵人數（敵人站著、主角連續開火、每秒一次爆炸）
 ##     [--quality=high,medium,low] [--only=glow,post] [--pairs=8] [--capture] [--no-breakdown]
+##     [--check]  不拆解，逐檔和 data/release/render_budget.json 的顯示卡上限比；超過就以非 0 結束
 ## 輸出 <tag>-render-cost.json，並逐項印一行。GPU 時間是這台機器的實測；換算到低階顯示卡只能是推估。
 
 const TIERS := {"low": LightQuality.Tier.LOW, "medium": LightQuality.Tier.MEDIUM, "high": LightQuality.Tier.HIGH}
@@ -34,6 +35,7 @@ var _pairs := 8
 var _step := 40
 var _capture := false
 var _breakdown := true
+var _check := false
 var _level: Level
 var _firing := false
 var _shot := 0.0
@@ -57,6 +59,9 @@ func _ready() -> void:
 			"--step": _step = maxi(4, int(value))
 			"--capture": _capture = true
 			"--no-breakdown": _breakdown = false
+			"--check":
+				_check = true
+				_breakdown = false
 	if not _out.is_absolute_path() or DirAccess.make_dir_recursive_absolute(_out) != OK:
 		push_error("[RenderCostProbe] --out 必須是可建立的絕對路徑：%s" % _out)
 		get_tree().quit(2)
@@ -96,7 +101,17 @@ func _run() -> void:
 	if file != null:
 		file.store_string(JSON.stringify(report, "  "))
 		file.close()
-	get_tree().quit(0)
+	get_tree().quit(1 if _check and _over_budget(results) else 0)
+
+
+func _over_budget(results: Array[Dictionary]) -> bool:
+	var failed := results.is_empty()
+	for at in results:
+		for problem in RenderLoad.over_budget(at, RenderLoad.tier_budget(TIERS.get(at["quality"], LightQuality.Tier.HIGH), "gpu")):
+			failed = true
+			print("OVER %s %s@%d %s" % [at["quality"], at["level"], at["column"], problem])
+	print("RENDER_BUDGET %s" % ("over" if failed else "ok"))
+	return failed
 
 
 func _open(level_id: String) -> bool:
@@ -151,7 +166,7 @@ func _measure_spot(tier: String, level_id: String, column: int, enemies: int, br
 			"gpu_ms": base.x, "frame_ms": base.y, "render_cpu_ms": base.z,
 			"draw_calls": int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)),
 			"video_mb": snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, 0.1),
-			"lights": _level._light_budget.active_lights, "shadow_lights": _level._light_budget.active_shadow_lights, "costs": costs}
+			"load": RenderLoad.measure(_level), "lights": _level._light_budget.active_lights, "shadow_lights": _level._light_budget.active_shadow_lights, "costs": costs}
 	print("SPOT %s %s@%d enemies %d | GPU %.3f ms frame %.2f ms render-cpu %.2f ms draws %d video %.0f MB lights %d/%d" % [tier, level_id, column, enemies,
 			base.x, base.y, base.z, result["draw_calls"], result["video_mb"], result["lights"], result["shadow_lights"]])
 	if _capture:

@@ -349,11 +349,20 @@ static func luminance(color: Color) -> float:
 	return color.r * 0.2126 + color.g * 0.7152 + color.b * 0.0722
 
 
+## 關卡用較低的解析度畫時，發光的小東西在泛光的第一次縮小就被平均掉；調高強度補回來（RenderScale 設定）。
+static var glow_gain := 1.0
+
+
+static func set_glow_gain(gain: float) -> void:
+	environment().glow_intensity *= gain / glow_gain
+	glow_gain = gain
+
+
 ## 調整泛光（光影設定即時套用）。
 static func set_glow(threshold: float, intensity: float) -> void:
 	var env := environment()
 	env.glow_hdr_threshold = threshold
-	env.glow_intensity = intensity
+	env.glow_intensity = intensity * glow_gain
 
 
 ## 全遊戲共用的 Environment（泛光參數由光影設定即時調整，見 LightingController）。

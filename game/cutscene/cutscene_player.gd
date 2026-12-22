@@ -184,6 +184,7 @@ func play(id: StringName, scene: Dictionary) -> void:
 	_build_ui()
 	if not _overlay_mode:
 		_framing_token = Story.framing.acquire(self)
+		add_to_group(UiLayers.HIDES_LEVEL_GROUP)
 	Story.framing.safe_rect_changed.connect(_layout_safe_rect)
 	InputBindings.bindings_changed.connect(_refresh_skip_hint)
 	_layout_safe_rect(Story.framing.safe_rect())
@@ -276,6 +277,7 @@ func _finish() -> void:
 			tween.kill()
 	_running = false
 	_root.visible = false
+	_show_level()
 	# 過場在雷聲傳到之前結束：雷聲照樣響（接在畫面後面），不被吞掉。
 	if _thunder_left >= 0.0 and not skipping:
 		_play_thunder()
@@ -323,7 +325,14 @@ func cancel() -> void:
 	_framing_token = 0
 	if is_instance_valid(_root):
 		_root.hide()
+	_show_level()
 	queue_free()
+
+
+## 過場的畫面收掉的同一刻，底下的關卡要重新畫出來。
+func _show_level() -> void:
+	if is_in_group(UiLayers.HIDES_LEVEL_GROUP):
+		remove_from_group(UiLayers.HIDES_LEVEL_GROUP)
 
 
 # ---------------------------------------------------------------------------

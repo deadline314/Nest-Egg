@@ -22,6 +22,8 @@ const TRANSITION := 100
 ## 蓋住遊戲的畫面（死亡畫面、結算、存檔與手把斷線的提示…）在顯示時都在這個群組。
 ## 疊在遊戲上的演出（地點標示）用 gameplay_covered() 判斷要不要藏起來，不逐個畫面檢查。
 const COVER_GROUP := &"covers_gameplay"
+## 不透明地蓋滿整個畫面的演出（舞台過場）：在這個群組裡的時候關卡整個不畫（RenderScale），底下看不到的東西不花顯示卡時間。
+const HIDES_LEVEL_GROUP := &"hides_level"
 
 
 ## 遊戲畫面現在是不是被蓋住：暫停（暫停選單、背包、地圖、圖鑑都會暫停）、通訊顯示中、或任何一個蓋住遊戲的畫面正在顯示。
