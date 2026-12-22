@@ -6155,15 +6155,15 @@ digests = Dictionary[String, String]({
 "res://data/weapon_grants/ch2_shotgun.tres": "b7c87fa698f5396ff5c66b907e53f661e84cd3f3f0006e89ae05c955a2d37e69",
 "res://data/weapon_grants/ch3_laser.tres": "37d6dd717cc15db7d037be5837aa810c6f200d3d965810be87171cea4f1f8a51",
 "res://data/weapon_grants/ch4_railgun.tres": "a4a60e5a470395c40c114336b6252e9e2fe23711edbf70b7742d092ce1c879b5",
-"res://data/weapons/laser.tres": "7efb39c849bba5403e87885f670dc0e8240cc1d7f7883dd4ae6da58b00c9698d",
-"res://data/weapons/launcher.tres": "ff1940311cfac0af76fc95dfe251d81485c3a562adf26afcfc635a5abb8ff906",
+"res://data/weapons/laser.tres": "51bce76480659a9a13635ffe73f213883c9bcb619c881c63ae976011c553b7d1",
+"res://data/weapons/launcher.tres": "4b878e982b13bc92288dfb58d2dab17dba2a2e8b6becac3e166d60bf32312b30",
 "res://data/weapons/melee/melee_blade.tres": "5234b71636140f5b49e61b4e1a5a472bb81aa4fdb632445bf9abeb795c85e123",
 "res://data/weapons/melee/melee_dagger.tres": "d54efc9a49675c353493472a218f8cad9d64410642dabf85a8cb0fb8c348678a",
 "res://data/weapons/melee/melee_glaive.tres": "351c28842a61ea8031e69ecc84cc8416e67fd9077428cc410d3a3a9f21018873",
 "res://data/weapons/melee/melee_maul.tres": "eed4cc53919e4daa15b79e942c83595146372821b1d7d5b114d5dd0c4879564e",
 "res://data/weapons/melee/melee_whip.tres": "e74eefdc3f3cf51f334d00f10fa0461d14f8941d1c2b17e8c52e176ce5a1f586",
-"res://data/weapons/railgun.tres": "e973ba5f0bbfb853cc5cd1de11f2172c3851b04938f6daf0d319428eed1c0f1b",
-"res://data/weapons/rifle.tres": "3c1b25d6733cfadb4c2faa0b0c68b7503565775874641b4c570516f296d30903",
-"res://data/weapons/smg.tres": "70a905e3fe890135e319e2199ce8032a2f50a631cc495ecfc88c13ed66d325b2",
-"res://data/weapons/spread.tres": "9705faf7dce519e476b71849e0b45e3eefa426a4df915f74ea290d428804c62d"
+"res://data/weapons/railgun.tres": "f6ee7331069c87add7c64e0389a729946c8ca5bd998f72ad59c966ed4c60c2db",
+"res://data/weapons/rifle.tres": "e70df571bea76868d6b327a3f6517e983a07db265e29d02bbb0e3ea6219e1ceb",
+"res://data/weapons/smg.tres": "39d6ac7b17ac42c930498d1b1be8c1f1fbbbf4c7ddfc263edf86879161084e04",
+"res://data/weapons/spread.tres": "f6bf7398b1320d298db6e7843ca20903d57043e49bb01e8af53c0734cd746fa6"
 })

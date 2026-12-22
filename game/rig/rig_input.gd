@@ -22,8 +22,11 @@ var blocking := false
 var dashing := false
 var staggered := false
 var dead := false
-## 0~1，開槍瞬間設為 1，動畫器自行衰減。
+## 開槍瞬間設為後座的力道（1＝步槍一發，霰彈與軌道砲更大），動畫器自行衰減。
 var recoil := 0.0
+## 這一發槍口上揚的弧度、連射時身體被往後頂的累積（0～1）；沒有給就只有原本的後座。
+var recoil_rise := 0.0
+var recoil_strain := 0.0
 ## 是否雙手持槍（後手扶護木）；false 時後手自然擺動或持盾。
 var two_handed := true
 ## 前手握著近戰武器的握把（武器由別的節點畫）：前手換成握拳的手，握點生效。
@@ -111,3 +114,9 @@ static func hit_from_front(info: DamageInfo, target_x: float, target_facing: int
 		push = target_x - info.origin.x if info.origin.is_finite() and info.origin != Vector2.ZERO else 0.0
 	return not is_finite(push) or is_zero_approx(push) or push * target_facing < 0.0
 
+
+## 動畫器收過這一格的後座之後清掉，等下一發。
+func clear_recoil() -> void:
+	recoil = 0.0
+	recoil_rise = 0.0
+	recoil_strain = 0.0

@@ -9,10 +9,10 @@ const MAX_VECTOR_COMPONENT := 1000000.0
 const NUMERIC_LIMITS := {
 	"speed": 10000.0, "gravity": 10000.0, "lifetime": 30.0, "knockback": 10000.0,
 	"explosion_radius": 1024.0, "trail_distance": 40.0, "radius": 128.0,
-	"length": 512.0, "trail_width": 64.0,
+	"length": 512.0,
 }
 const INTEGER_LIMITS := {"damage": 10000, "stagger": 1000, "pierce": 512, "guard_pierce": 9,
-	"explosion_damage": 10000, "trail_points": 14}
+	"explosion_damage": 10000}
 
 @export var source_id: StringName = &""
 
@@ -37,14 +37,13 @@ const INTEGER_LIMITS := {"damage": 10000, "stagger": 1000, "pierce": 512, "guard
 @export_group("Visual")
 ## Shape is decorative; radius remains the shared physical head radius.
 @export_enum("round", "rifle", "compact", "pellet", "energy", "rail", "grenade", "shell", "organic", "wave", "paper") var visual_style: String = "round"
-## Maximum decorative trail in world pixels, independent of speed and frame rate.
+## 開槍的樣子（data/feel/gunfire.json 的 looks）；留空就依 visual_style 挑。
+@export var gunfire: StringName = &""
+## 曳光最長幾個世界像素。實際長度是「一次曝光飛過的距離」，所以慢的子彈短、慢動作時縮成一顆彈頭（見 Projectile.EXPOSURE）。
 @export_range(0.0, 40.0) var trail_distance: float = 14.0
 @export var radius: float = 3.0
 @export var length: float = 8.0
 @export var color: Color = Color.WHITE
-## 彈道拖尾：記錄最近幾個位置畫成漸細漸淡的尾巴（0＝沒有拖尾，上限見 Projectile.MAX_TRAIL_POINTS）；trail_width 是粗細倍率（細長的子彈用小一點）。
-@export var trail_points: int = 5
-@export var trail_width: float = 1.0
 ## 火箭類：飛行時每隔一小段冒一縷煙。
 @export var smoke_trail: bool = false
 
@@ -56,6 +55,8 @@ func validate() -> PackedStringArray:
 	errors.append_array(numeric_problems())
 	if visual_style not in ["round", "rifle", "compact", "pellet", "energy", "rail", "grenade", "shell", "organic", "wave", "paper"]:
 		errors.append("visual_style unknown style: " + visual_style)
+	if gunfire != &"" and not GunFx.look_ids().has(String(gunfire)):
+		errors.append("gunfire unknown look: " + String(gunfire))
 	return errors
 
 

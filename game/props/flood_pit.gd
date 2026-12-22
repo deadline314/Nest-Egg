@@ -58,6 +58,11 @@ func _ready() -> void:
 	_build_plate()
 	_build_raft()
 	add_to_group(WorldState.GROUP)
+	WaterSurfaces.add(self)
+
+
+func _exit_tree() -> void:
+	WaterSurfaces.remove(self)
 
 
 func _build_plate() -> void:
@@ -130,6 +135,11 @@ func is_flooded() -> bool:
 ## 水面的世界座標 y。
 func surface_y() -> float:
 	return global_position.y + _interior.end.y - _interior.size.y * _water
+
+
+## 水面的左右範圍；還沒進水時是空的。
+func water_span() -> Vector2:
+	return Vector2(global_position.x + _interior.position.x, global_position.x + _interior.end.x) if _water > 0.0 else Vector2(INF, -INF)
 
 
 func _physics_process(delta: float) -> void:

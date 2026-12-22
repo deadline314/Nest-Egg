@@ -108,9 +108,11 @@ static func _paint_streak(image: Image, cell: int) -> void:
 		for x in CELL:
 			var u := float(x) / float(CELL - 1)  # 0 尾 → 1 頭
 			var v := absf(float(y) - c) / c
-			var width := lerpf(0.12, 0.55, pow(u, 0.7))
+			# 尾巴收成一線、頭收成圓尖：等寬的膠囊在畫面上像火柴棒（NE-579）。
+			var nose := sqrt(maxf(0.0, 1.0 - pow(maxf(0.0, u - 0.8) / 0.2, 2.0)))
+			var width := maxf(0.02, lerpf(0.04, 0.5, pow(u, 1.3)) * nose)
 			var edge := clampf(1.0 - v / width, 0.0, 1.0)
-			var along := pow(u, 1.6) * (1.0 - smoothstep(0.88, 1.0, u) * 0.5)
+			var along := pow(u, 2.6)
 			_put(image, cell, x, y, pow(edge, 1.4) * along)
 
 

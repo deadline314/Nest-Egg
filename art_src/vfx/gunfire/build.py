@@ -1,0 +1,333 @@
+"""Build the gunfire atlas and the projectile atlas (NE-579) from the generated sheets in this folder and from drawn shapes.
+
+    python art_src/vfx/gunfire/build.py [--sheet <preview.png>]
+
+sheets.json lists every cut: which sheet, the box around one flash or puff, and the point that sits on the muzzle or the wall.
+Writes art/vfx/gunfire/gunfire_atlas.png + .json (premultiplied colour: flames add light, smoke and dust cover what is behind)
+and art/projectiles/tracers.png (straight alpha, white; the game tints it). Prompts and seeds are kept in sheets.json.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+from scipy import ndimage
+
+HERE = Path(__file__).parent
+ROOT = HERE.parents[2]
+ATLAS_WIDTH = 1024
+PAD = 2
+RNG = np.random.default_rng(579)
+
+
+def premultiplied(rgb: np.ndarray, alpha: np.ndarray) -> Image.Image:
+    data = np.dstack([np.clip(rgb, 0, 1), np.clip(alpha, 0, 1)])
+    return Image.fromarray((data * 255 + 0.5).astype(np.uint8), "RGBA")
+
+
+def edge_fade(shape: tuple[int, int], margin: int) -> np.ndarray:
+    """Zero at the box border except the anchored left side, so that a cut never shows a straight edge."""
+    h, w = shape
+    y = np.minimum(np.arange(h), np.arange(h)[::-1]) / margin
+    x = np.arange(w)[::-1] / margin
+    return np.clip(np.minimum(y[:, None], x[None, :]), 0, 1)
+
+
+def cut_light(image: Image.Image, cut: dict, cover: float) -> Image.Image:
+    """Burning gas photographed on black: the picture itself is already premultiplied light."""
+    x0, y0, x1, y1 = cut["box"]
+    a = np.asarray(image.crop((x0, y0, x1, y1)).convert("RGB")).astype(np.float32) / 255
+    ax = cut["anchor"][0] - x0
+    a = np.clip((a - 0.03) / 0.97, 0, 1)
+    keep = np.clip((np.arange(a.shape[1]) - ax + 2) / 4.0, 0, 1)  # everything left of the muzzle is gun barrel
+    a *= (keep[None, :] * edge_fade(a.shape[:2], 10))[..., None]
+    light = a.max(axis=2)
+    return premultiplied(a, light * cover)
+
+
+def cut_matter(image: Image.Image, cut: dict, gain: float) -> Image.Image:
+    """Smoke, dust and water on black: brightness becomes coverage, the colour stays pale so that the game can tint it."""
+    x0, y0, x1, y1 = cut["box"]
+    a = np.asarray(image.crop((x0, y0, x1, y1)).convert("RGB")).astype(np.float32) / 255
+    luma = a.mean(axis=2)
+    h, w = luma.shape
+    y = np.minimum(np.arange(h), np.arange(h)[::-1]) / 10
+    x = np.minimum(np.arange(w), np.arange(w)[::-1]) / 10
+    if cut.get("wall"):
+        x = np.arange(w)[::-1] / 10
+    fade = np.clip(np.minimum(y[:, None], x[None, :]), 0, 1)
+    alpha = np.clip((luma - 0.035) * gain, 0, 1) * fade
+    shade = np.clip(0.55 + luma * 0.6, 0, 1)
+    return premultiplied(shade[..., None].repeat(3, 2) * alpha[..., None], alpha)
+
+
+def cut_scar(image: Image.Image, cut: dict) -> Image.Image:
+    """Bullet scars on white: distance from white becomes coverage."""
+    x0, y0, x1, y1 = cut["box"]
+    a = np.asarray(image.crop((x0, y0, x1, y1)).convert("RGB")).astype(np.float32) / 255
+    luma = a.mean(axis=2)
+    h, w = luma.shape
+    yy, xx = np.mgrid[0:h, 0:w]
+    r = np.hypot((xx - w / 2) / (w / 2), (yy - h / 2) / (h / 2))
+    alpha = np.clip((0.93 - luma) * 3.2, 0, 1)
+    alpha = np.clip(ndimage.gaussian_filter(alpha, 0.8), 0, 1) * np.clip((1.0 - r) * 5, 0, 1)
+    return premultiplied(a * alpha[..., None], alpha)
+
+
+def casing(kind: str) -> Image.Image:
+    """A spent case lying along +x, mouth on the right."""
+    scale = 4
+    w, h = (56, 22) if kind == "brass" else (60, 28)
+    im = Image.new("RGBA", (w * scale, h * scale))
+    d = ImageDraw.Draw(im)
+    s = scale
+    if kind == "brass":
+        body, dark, light = (190, 142, 62), (92, 60, 26), (252, 226, 150)
+        shape = [(6, 4), (36, 4), (42, 7), (52, 7), (52, 15), (42, 15), (36, 18), (6, 18)]
+        rim = (2, 3, 6, 19)
+    else:
+        body, dark, light = (150, 34, 30), (70, 14, 16), (230, 96, 78)
+        shape = [(14, 4), (56, 4), (57, 8), (57, 20), (56, 24), (14, 24)]
+        rim = (3, 3, 15, 25)
+    d.polygon([(x * s, y * s) for x, y in shape], fill=body + (255,))
+    d.rounded_rectangle([v * s for v in rim], radius=s, fill=((198, 150, 70) if kind == "hull" else (150, 108, 46)) + (255,))
+    a = np.asarray(im).astype(np.float32) / 255
+    y = np.linspace(0, 1, a.shape[0])[:, None]
+    lit = np.exp(-((y - 0.3) / 0.1) ** 2)
+    shade = np.clip(1.15 - y * 1.05, 0.25, 1.1)
+    rgb = a[..., :3] * shade[..., None] + (np.array(light) / 255) * (lit * 0.55)[..., None] * a[..., 3:4]
+    mouth = np.zeros(a.shape[:2])
+    mouth[:, int(a.shape[1] * 0.9):int(a.shape[1] * 0.93)] = 0.6
+    rgb = rgb * (1 - mouth[..., None]) + np.array(dark) / 255 * mouth[..., None]
+    out = premultiplied(rgb * a[..., 3:4], a[..., 3])
+    return out.resize((w, h), Image.LANCZOS)
+
+
+def chip(seed: int) -> Image.Image:
+    """A broken-off piece: light top, dark underside. White, the game tints it (concrete, wood, glass, metal)."""
+    rng = np.random.default_rng(seed)
+    s, n = 4, 24
+    angles = np.sort(rng.uniform(0, 2 * np.pi, 6 + seed % 3))
+    radius = rng.uniform(0.45, 1.0, len(angles))
+    stretch = (1.0, rng.uniform(0.45, 0.8))
+    pts = [((0.5 + 0.44 * r * np.cos(a) * stretch[0]) * n * s, (0.5 + 0.44 * r * np.sin(a) * stretch[1]) * n * s) for a, r in zip(angles, radius)]
+    im = Image.new("L", (n * s, n * s))
+    ImageDraw.Draw(im).polygon(pts, fill=255)
+    a = np.asarray(im).astype(np.float32) / 255
+    top = np.clip(a - np.roll(a, 6, axis=0), 0, 1)
+    y = np.linspace(1.0, 0.45, n * s)[:, None]
+    rgb = np.clip(a * y * 0.75 + top * 0.6, 0, 1)
+    return premultiplied(rgb[..., None].repeat(3, 2), a).resize((n, n), Image.LANCZOS)
+
+
+def ion_wake() -> Image.Image:
+    """Air left glowing behind a rail slug: a few thin strands wandering around the line of flight, fading at both ends so that pieces overlap."""
+    w, h = 192, 28
+    x = np.linspace(0, 1, w)[None, :]
+    y = np.linspace(-1, 1, h)[:, None]
+    light = np.exp(-(y / 0.09) ** 2) * 0.55
+    for i in range(3):
+        path = (noise(w, 1, 9, 0, 80 + i) - 0.5) * 1.3
+        light = light + np.exp(-((y - path) / 0.1) ** 2) * (0.35 + 0.5 * noise(w, 1, 6, 0, 90 + i))
+    light = np.clip(light + np.exp(-(y / 0.5) ** 2) * 0.12, 0, 1) * np.sin(np.pi * x) ** 0.6 * (0.6 + 0.6 * noise(w, 1, 4, 0, 99))
+    light = np.clip(light, 0, 1)
+    return premultiplied(light[..., None].repeat(3, 2), light * 0.12)
+
+
+def pack(cells: list[tuple[str, Image.Image, tuple[float, float]]]) -> tuple[Image.Image, dict]:
+    order = sorted(range(len(cells)), key=lambda i: -cells[i][1].height)
+    x = y = shelf = 0
+    placed = {}
+    for i in order:
+        w, h = cells[i][1].size
+        if x + w + PAD > ATLAS_WIDTH:
+            x, y, shelf = 0, y + shelf + PAD, 0
+        placed[i] = (x, y)
+        x += w + PAD
+        shelf = max(shelf, h)
+    height = y + shelf
+    height = (height + 3) // 4 * 4
+    atlas = Image.new("RGBA", (ATLAS_WIDTH, height))
+    table: dict[str, list] = {}
+    for i, (name, image, anchor) in enumerate(cells):
+        atlas.paste(image, placed[i])
+        table.setdefault(name, []).append({"rect": [*placed[i], *image.size], "anchor": [round(anchor[0], 4), round(anchor[1], 4)]})
+    return atlas, table
+
+
+def noise(w: int, h: int, sx: float, sy: float, seed: int) -> np.ndarray:
+    n = ndimage.gaussian_filter(np.random.default_rng(seed).normal(size=(h, w)), (sy, sx), mode="wrap")
+    return (n - n.min()) / max(1e-6, n.max() - n.min())
+
+
+def tracer_rows() -> Image.Image:
+    """Eight styles, one row each: [tail | head] tinted by the game, then the same two halves of the white-hot core.
+    A tail cell runs from faint (left) to the back of the head (right) and is stretched to the length of the streak;
+    a head cell is square, its centre is the bullet's physical centre and half its width is 1.6 radii."""
+    size = 64
+    styles = ["rifle", "round", "compact", "pellet", "energy", "rail", "slug", "shell"]
+    out = Image.new("RGBA", (size * 8, size * len(styles)), (255, 255, 255, 0))
+    u = np.linspace(0, 1, size * 2)[None, :]
+    v = np.linspace(-1, 1, size)[:, None]
+    hx = np.linspace(-1.6, 1.6, size)[None, :]
+    hy = np.linspace(-1.6, 1.6, size)[:, None]
+    # name: head length, head width, tail width at the head, tail power, core width, raggedness
+    shapes = {"rifle": (1.5, 0.3, 0.26, 1.5, 0.5, 0.10), "round": (1.15, 0.4, 0.32, 1.8, 0.5, 0.12), "compact": (1.0, 0.33, 0.27, 2.0, 0.5, 0.15),
+              "pellet": (0.8, 0.32, 0.26, 2.2, 0.5, 0.35), "energy": (1.35, 0.56, 0.46, 1.3, 0.4, 0.25), "rail": (1.6, 0.26, 0.23, 0.9, 0.5, 0.05),
+              "slug": (1.05, 0.92, 0.8, 1.6, 0.5, 0.45), "shell": (1.0, 0.8, 0.62, 1.8, 0.45, 0.4)}
+    for row, style in enumerate(styles):
+        length, width, tail_w, power, core, rag = shapes[style]
+        n = noise(size * 2, size, 7, 2.2, 100 + row)
+        # tail: narrows toward the far end and frays at the edges
+        half = (tail_w / 1.6) * (0.18 + 0.82 * u ** 0.8) * (1 - rag * 0.8 * (1 - u) * n)
+        body = np.exp(-(np.abs(v) / np.maximum(half, 1e-3)) ** 2.2)
+        along = u ** power * (1 - rag * n * (1 - u) * 1.2)
+        tail = np.clip(body * along, 0, 1)
+        if style == "rail":
+            for phase in (0, np.pi):
+                strand = np.exp(-((v - 0.3 * u ** 0.4 * np.sin(u * 15 + phase)) / 0.05) ** 2)
+                tail = np.maximum(tail, strand * u ** 1.4 * np.clip((1 - u) * 5, 0, 1) * 0.55)
+        if style == "energy":
+            for phase in (0, 2.2, 4.3):
+                strand = np.exp(-((v - 0.3 * u ** 0.6 * np.sin(u * 11 + phase)) / 0.07) ** 2)
+                tail = np.maximum(tail, strand * u ** 1.2 * np.clip((1 - u) * 5, 0, 1) * 0.6)
+        tail_core = np.clip(np.exp(-(np.abs(v) / np.maximum(half * core, 1e-3)) ** 2.0) * u ** (power * 1.6), 0, 1)
+        # head: a rounded slug, pointed at the front, that meets the tail at its back
+        front = np.clip(hx / length, 0, 1)
+        half_h = width * np.sqrt(np.clip(1 - front ** 1.9, 0, 1))
+        back = np.clip((hx + 1.6) / 1.6, 0, 1)
+        half_h = np.where(hx < 0, tail_w + (width - tail_w) * back ** 1.5, half_h)
+        soft = 0.12 + 0.1 * (style in ("energy", "slug"))
+        head = np.clip((half_h - np.abs(hy)) / soft + 0.5, 0, 1) * (hx < length)
+        # the back edge has exactly the cross-section of the tail, so that the two cells join without a seam
+        joint = np.exp(-(np.abs(hy) / tail_w) ** 2.2)
+        head = np.where(hx < 0, joint * (1 - back) + head * back, head)
+        halo = np.exp(-((hx / (length + 0.35)) ** 2 + (hy / (width + 0.4)) ** 2) * 2.4) * 0.28
+        head = np.clip(np.maximum(head, halo) * np.clip((1.6 - np.abs(hx) * (hx > 0)) * 5, 0, 1), 0, 1)
+        head_core = np.clip((half_h * core - np.abs(hy)) / 0.16 + 0.35, 0, 1) * np.clip((length * 0.92 - hx) * 6, 0, 1)
+        head_core = np.where(hx < 0, np.exp(-(np.abs(hy) / (tail_w * core)) ** 2.0) * (1 - back) + head_core * back, head_core)
+        for i, alpha in enumerate([tail, head, tail_core, head_core]):
+            a8 = (np.clip(np.broadcast_to(alpha, (size, alpha.shape[1])), 0, 1) * 255).astype(np.uint8)
+            cell = Image.new("RGBA", (a8.shape[1], size), (255, 255, 255, 0))
+            cell.putalpha(Image.fromarray(a8))
+            out.paste(cell, ([0, 128, 192, 320][i], row * size))
+    return out
+
+
+def solid_rounds() -> Image.Image:
+    """The two rounds that are slow enough to be seen as objects: a 40 mm grenade and a cannon shell, nose to the right."""
+    s, w, h = 4, 96, 64
+    sheet = Image.new("RGBA", (w, h * 2))
+    for i, kind in enumerate(["grenade", "shell"]):
+        im = Image.new("RGBA", (w * s, h * s))
+        d = ImageDraw.Draw(im)
+        p = lambda pts: [(x * s, y * s) for x, y in pts]
+        if kind == "grenade":
+            d.polygon(p([(20, 14), (52, 14), (52, 50), (20, 50)]), fill=(96, 104, 92, 255))
+            d.pieslice([32 * s, 14 * s, 76 * s, 50 * s], -90, 90, fill=(196, 148, 58, 255))
+            d.rectangle([44 * s, 12 * s, 52 * s, 52 * s], fill=(58, 62, 62, 255))
+            d.rectangle([14 * s, 18 * s, 22 * s, 46 * s], fill=(70, 74, 76, 255))
+        else:
+            d.polygon(p([(12, 16), (54, 16), (76, 24), (88, 32), (76, 40), (54, 48), (12, 48)]), fill=(120, 124, 130, 255))
+            d.rectangle([20 * s, 14 * s, 27 * s, 50 * s], fill=(176, 112, 52, 255))
+            d.polygon(p([(70, 21.5), (76, 24), (88, 32), (76, 40), (70, 42.5)]), fill=(64, 68, 74, 255))
+        a = np.asarray(im).astype(np.float32) / 255
+        y = np.linspace(0, 1, h * s)[:, None]
+        shade = np.clip(1.25 - np.abs(y - 0.33) * 2.0, 0.28, 1.2) + 0.5 * np.exp(-((y - 0.33) / 0.045) ** 2)
+        a[..., :3] = np.clip(a[..., :3] * shade[..., None], 0, 1)
+        im = Image.fromarray((a * 255).astype(np.uint8), "RGBA")
+        outline = im.getchannel("A").filter(ImageFilter.MaxFilter(7))
+        base = Image.new("RGBA", im.size, (14, 16, 20, 255))
+        base.putalpha(outline)
+        base.alpha_composite(im)
+        sheet.paste(base.resize((w, h), Image.LANCZOS), (0, i * h))
+    return sheet
+
+
+def soft_rounds() -> Image.Image:
+    """The projectiles that are not metal: a gob of spit, a sheet of paper and a wall of pushed air. White or pale, tinted by the game."""
+    s, w, h = 4, 96, 64
+    sheet = Image.new("RGBA", (w, h * 3))
+    y, x = np.mgrid[0:h * s, 0:w * s] / s
+    # spit: a few blobs melting together, with a wet highlight
+    field = np.zeros_like(x)
+    for cx, cy, r in ((60, 32, 15), (44, 35, 11), (30, 31, 7), (18, 34, 4), (66, 22, 7)):
+        field += r * r / ((x - cx) ** 2 + (y - cy) ** 2 + 1)
+    body = np.clip((field - 1.0) * 3, 0, 1)
+    rim = np.clip((field - 1.0) * 0.9, 0, 1)
+    shine = np.exp(-(((x - 63) / 7) ** 2 + ((y - 25) / 3) ** 2) * 1.6) + 0.6 * np.exp(-(((x - 45) / 4) ** 2 + ((y - 30) / 2) ** 2) * 1.6)
+    rgb = np.clip(0.3 + rim * 0.45 + shine, 0, 1)
+    sheet.paste(Image.fromarray((np.dstack([rgb, rgb, rgb, body]) * 255).astype(np.uint8), "RGBA").resize((w, h), Image.LANCZOS), (0, 0))
+    # paper: a crumpled bill, folded once, with rows of print too small to be letters and a red stamp
+    im = Image.new("RGBA", (w * s, h * s))
+    d = ImageDraw.Draw(im)
+    p = lambda pts: [(a * s, b * s) for a, b in pts]
+    d.polygon(p([(10, 22), (46, 10), (50, 44), (16, 54)]), fill=(226, 219, 200, 255))
+    d.polygon(p([(46, 10), (86, 18), (82, 50), (50, 44)]), fill=(196, 188, 168, 255))
+    for i in range(6):
+        d.line(p([(16 + i * 0.6, 26 + i * 4), (41 + i * 0.6 - (i % 3) * 5, 17.5 + i * 4.2)]), fill=(118, 112, 102, 255), width=5)
+        if i < 3:
+            d.line(p([(53 + i * 0.6, 18 + i * 4.4), (78 - (i % 2) * 9, 23 + i * 4.2)]), fill=(112, 106, 96, 255), width=5)
+    d.ellipse([63 * s, 32 * s, 76 * s, 44 * s], outline=(178, 40, 34, 255), width=7)
+    a = np.asarray(im).astype(np.float32) / 255
+    a[..., :3] *= (0.86 + 0.2 * noise(w * s, h * s, 26, 16, 71))[..., None]
+    sheet.paste(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8), "RGBA").resize((w, h), Image.LANCZOS), (0, h))
+    # pushed air: a thin bright front with dust torn off behind it
+    r = np.hypot((x - 30) / 1.0, (y - 32) / 0.78)
+    angle = np.arctan2(y - 32, x - 30)
+    front = np.exp(-((r - 36) / 1.6) ** 2)
+    dust = noise(w * s, h * s, 16, 5, 72) ** 2.2 * 1.8
+    behind = np.clip((r - 8) / 28, 0, 1) ** 2.4 * (r < 36) * dust
+    alpha = np.clip(front * (0.55 + dust * 0.6) + behind, 0, 1) * np.clip((1.12 - np.abs(angle)) * 3, 0, 1)
+    pale = np.clip(0.72 + front * 0.4, 0, 1)
+    sheet.paste(Image.fromarray((np.dstack([pale, pale, pale, alpha]) * 255).astype(np.uint8), "RGBA").resize((w, h), Image.LANCZOS), (0, h * 2))
+    return sheet
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--sheet")
+    args = parser.parse_args()
+    spec = json.loads((HERE / "sheets.json").read_text(encoding="utf-8"))
+    cells = []
+    for group in spec["groups"]:
+        source = Image.open(HERE / group["image"])
+        for cut in group["cuts"]:
+            if group["kind"] == "light":
+                image = cut_light(source, cut, group.get("cover", 0.5))
+            elif group["kind"] == "matter":
+                image = cut_matter(source, cut, group.get("gain", 1.6))
+            else:
+                image = cut_scar(source, cut)
+            x0, y0, x1, y1 = cut["box"]
+            anchor = cut.get("anchor", [(x0 + x1) / 2, (y0 + y1) / 2])
+            anchor = ((anchor[0] - x0) / (x1 - x0), (anchor[1] - y0) / (y1 - y0))
+            scale = group.get("scale", 1.0)
+            if scale != 1.0:
+                image = image.resize((max(1, round(image.width * scale)), max(1, round(image.height * scale))), Image.LANCZOS)
+            cells.append((cut.get("name", group["name"]), image, anchor))
+    cells += [("brass", casing("brass"), (0.5, 0.5)), ("hull", casing("hull"), (0.5, 0.5))]
+    cells += [("wake", ion_wake(), (0.5, 0.5))]
+    cells += [("chip", chip(i), (0.5, 0.5)) for i in range(4)]
+    atlas, table = pack(cells)
+    target = ROOT / "art/vfx/gunfire"
+    target.mkdir(parents=True, exist_ok=True)
+    atlas.save(target / "gunfire_atlas.png", optimize=True)
+    (target / "gunfire_atlas.json").write_text(json.dumps({"size": list(atlas.size), "cells": table}, indent=1) + "\n", encoding="utf-8", newline="\n")
+    tracers = tracer_rows()
+    tracers.paste(solid_rounds(), (384, 0))
+    tracers.paste(soft_rounds(), (384, 128))
+    tracers.save(ROOT / "art/projectiles/tracers.png", optimize=True)
+    print(atlas.size, {name: len(items) for name, items in table.items()})
+    if args.sheet:
+        view = Image.new("RGB", (atlas.width, atlas.height + tracers.height), (46, 50, 58))
+        view.paste(atlas.convert("RGB"), (0, 0), atlas.getchannel("A").point(lambda v: 255 if v > 3 else 0))
+        view.paste(tracers, (0, atlas.height), tracers)
+        view.save(args.sheet)
+
+
+if __name__ == "__main__":
+    main()

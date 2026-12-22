@@ -1224,7 +1224,6 @@ func _test_real_shot_preflight() -> void:
 		player.loadout.reset(weapon)
 		weapon = player.loadout.active_weapon()
 		player.velocity = Vector2.ZERO
-		player._visual._fire_flash = 0.0
 		player._visual._input.recoil = 0.0
 		vehicle._muzzle_flash = 0.0
 		player._fire_cooldown_left = 0.0
@@ -1301,7 +1300,7 @@ func _test_real_shot_preflight() -> void:
 
 func _shot_state(player: Player, vehicle: Vehicle, sound_count: int) -> Dictionary:
 	return {"mag":player.loadout.mag_in(player.loadout.active_slot), "cooldown":player._fire_cooldown_left,
-		"velocity":player.velocity, "visual_flash":player._visual._fire_flash, "visual_recoil":player._visual._input.recoil,
+		"velocity":player.velocity, "visual_recoil":player._visual._input.recoil,
 		"vehicle_cooldown":vehicle._fire_cooldown, "vehicle_flash":vehicle._muzzle_flash,
 		"sounds":sound_count, "particles":Fx.particle_count(), "projectiles":ProjectilePool.active_count(),
 		"muzzle_marks":WeaponSystem._last_muzzle_fx.duplicate(), "input_marks":InputFeel._marks.duplicate(), "input_samples":InputFeel.samples}

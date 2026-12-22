@@ -90,7 +90,9 @@ const DEFAULT_MOTION := {
 	"look": {"chest": 0.12, "neck": 0.12, "head": 0.3, "head_min": -0.35, "head_max": 0.3},
 	"npc": {"stand": {}, "talk_speed": 1.0, "talk_amp": 1.0, "life": {}},
 	"relax": {"aim": 0.75, "reach": 0.8, "chest": -0.04, "speed": 6.0},
-	"recoil": {"chest": 0.06, "reach": 2.5, "hip": 0.0, "decay": 9.0},
+	"recoil": {"chest": 0.06, "reach": 2.5, "hip": 0.0, "decay": 9.0,
+			# 連射累積（strain）：上身後仰、骨盆後移、槍口再抬多少；每秒消掉多少。
+			"strain_chest": 0.05, "strain_hip": 1.4, "strain_rise": 0.05, "strain_decay": 1.5},
 	"death": {"duration": 0.45, "rotation": -1.56, "drop": 21.0, "hip_x": -6.0, "chest": 0.15, "head": 0.35, "fold": 0.0, "fold_keep": 0.4, "ease": "out_cubic",
 			"legs": [0.3, 0.1, 0.45, 0.05], "fold_legs": [-1.4, 2.0, -1.2, 1.9], "keys": {}, "rest_height": -1.0},
 }
@@ -99,6 +101,8 @@ const DEFAULT_MOTION := {
 const HAND_FOLLOWS_FOREARM := 1.4
 ## 後手握近戰武器的桿子時，最遠伸到手臂長度的幾成（再遠就不握，免得手肘打直或搆不到）。
 const SECOND_HAND_REACH := 0.96
+## 槍口上揚回到準星的快慢（每秒的衰減率；約 0.1 秒回來一大半）。
+const RECOIL_RISE_SETTLE := 14.0
 ## 後手握點離肩膀至少是手臂全長的這個比例（再近手臂就縮在肩膀上）。
 const SECOND_HAND_MIN := 0.25
 const ARM_CHAINS: Array = [[&"arm_front_upper", &"arm_front_lower", &"hand_front"], [&"arm_back_upper", &"arm_back_lower", &"hand_back"]]
@@ -147,6 +151,10 @@ var _absorb_reaction := Vector3.ZERO
 var _phase := 0.0
 var _time := 0.0
 var _recoil := 0.0
+## 槍口上揚的弧度（這一發）與連射的累積（0～1）；只影響看起來的姿勢，子彈照準星飛。
+var _recoil_rise := 0.0
+var _recoil_strain := 0.0
+var _recoil_level := false
 var _hurt_left := 0.0
 var _hurt_scale := 1.0
 var _hurt_dir := 1.0
@@ -407,7 +415,12 @@ func update(delta: float, input: RigInput) -> void:
 	_time += delta
 	if input.recoil > _recoil:
 		_recoil = input.recoil
-	_recoil = move_toward(_recoil, 0.0, float((_motion["recoil"] as Dictionary)["decay"]) * delta)
+	var recoil: Dictionary = _motion["recoil"]
+	_recoil_rise = maxf(_recoil_rise, input.recoil_rise)
+	_recoil_strain = minf(1.0, _recoil_strain + input.recoil_strain)
+	_recoil = move_toward(_recoil, 0.0, float(recoil["decay"]) * delta)
+	_recoil_rise *= exp(-RECOIL_RISE_SETTLE * delta)
+	_recoil_strain = move_toward(_recoil_strain, 0.0, float(recoil["strain_decay"]) * delta)
 	if input.hurt:
 		_hurt_left = HURT_TIME
 		_hurt_scale = input.hurt_scale
@@ -448,7 +461,7 @@ func update(delta: float, input: RigInput) -> void:
 		_stance_known = false  # 重新起跑時第一次著地不算「剛著地」，避免用舊狀態誤判
 	_run_w = lerpf(_run_w, 1.0 if _gait_on and not input.crouching else 0.0, 1.0 - exp(-RUN_OVERLAY_BLEND * delta))
 	_update_run_overlay()
-	target[&"_hip_x"] = float(target.get(&"_hip_x", 0.0)) - _recoil * float((_motion["recoil"] as Dictionary)["hip"])  # 開火的後座把身體往後頂
+	target[&"_hip_x"] = float(target.get(&"_hip_x", 0.0)) - _recoil * float(recoil["hip"]) - _recoil_strain * float(recoil["strain_hip"])  # 開火的後座把身體往後頂
 	_apply_action(delta, input, target)
 	_apply_melee_body(input, target)
 	# 專屬動作可以要求更快追上關鍵姿勢（sharpness，NE-488：3 格的出招段才到得了出手姿勢）；依動作權重淡入淡出。
@@ -723,7 +736,8 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 		pose[&"_hip_x"] = float(pose.get(&"_hip_x", 0.0)) - kick * HURT_HIP_PUSH
 	# 上半身跟著準星微轉，頭看向準星。
 	var look: Dictionary = m["look"]
-	pose[&"chest"] = float(pose.get(&"chest", 0.0)) + aim_angle * float(look["chest"]) - _recoil * float((_motion["recoil"] as Dictionary)["chest"])
+	pose[&"chest"] = float(pose.get(&"chest", 0.0)) + aim_angle * float(look["chest"]) - _recoil * float((_motion["recoil"] as Dictionary)["chest"]) \
+			- _recoil_strain * float((_motion["recoil"] as Dictionary)["strain_chest"])
 	pose[&"neck"] = aim_angle * float(look["neck"])
 	pose[&"head"] = clampf(aim_angle * float(look["head"]), float(look["head_min"]), float(look["head_max"]))
 	if input.forearm_brace and input.shield_forward and _brace_head != 0.0:
@@ -1481,11 +1495,14 @@ func _forward_kinematics() -> void:
 
 ## A shot can arrive before the next visual tick. Sample the new aim against
 ## the current body without consuming any pose, spring, or recoil clocks.
+## 量的是準星方向的槍口，不含上一發的上揚：子彈從槍口沿準星飛出去，連射時也不會偏。
 func refresh_weapon_aim(input: RigInput) -> void:
 	if _action_skip_ik and _action_w > 0.001:
 		return
 	var angle := lerpf(_local_aim_angle(input), float((_motion["relax"] as Dictionary)["aim"]), _relax)
+	_recoil_level = true
 	_solve_arms(input, angle)
+	_recoil_level = false
 
 
 func _local_aim_angle(input: RigInput) -> float:
@@ -1493,6 +1510,8 @@ func _local_aim_angle(input: RigInput) -> float:
 
 
 func _solve_arms(input: RigInput, aim_angle: float) -> void:
+	if not _recoil_level:
+		aim_angle = clampf(aim_angle - _recoil_rise - _recoil_strain * float((_motion["recoil"] as Dictionary)["strain_rise"]), -MAX_AIM_ANGLE, MAX_AIM_ANGLE)
 	var weapon := _rig.weapon_def()
 	var weapon_root := _rig.weapon_root()
 	var action_arms := {}

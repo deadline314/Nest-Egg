@@ -14,6 +14,8 @@ func run() -> void:
 	await _test_blast_shape()
 	_test_exposure_budget()
 	_test_source_literals()
+	await _test_gunfire()
+	await _test_telegraph()
 	await _test_projectile_trails()
 	await _test_projectile_sweeps()
 	await _test_player_fx()
@@ -130,6 +132,81 @@ func _numbers(expression: String) -> PackedFloat32Array:
 
 
 # ---------------------------------------------------------------------------
+# 開槍的樣子（NE-579）
+# ---------------------------------------------------------------------------
+
+func _test_gunfire() -> void:
+	var errors := GunFx.validate()
+	check(errors.is_empty(), "gunfire looks have no errors: %s" % ", ".join(errors))
+	check(GunfireAtlas.texture() != null and GunfireAtlas.variants(&"flash_rifle") >= 3, "the muzzle flash has several shapes so that sustained fire does not repeat")
+	var flashes := {}
+	for id in ["pistol", "spread", "laser", "railgun"]:
+		flashes[GunFx.look_for((load("res://data/weapons/%s.tres" % id) as WeaponData).projectile)["flash"]] = true
+	check(flashes.size() == 4, "pistol, shotgun, laser and railgun each have a flash of their own")
+	await open_level(10.0)
+	var field := Fx.sprites()
+	var marks := Fx.marks()
+	check(field != null and marks != null and marks.z_index < WorldLayers.CHARACTERS_BOTTOM, "bullet marks stay behind every character")
+	var rifle := load("res://data/weapons/rifle.tres") as WeaponData
+	var look := GunFx.look_for(rifle.projectile)
+	var at := level.player.global_position + Vector2(0, -40)
+	for i in field.capacity() * 2:
+		GunFx.fire(look, at, Vector2.RIGHT, rifle.color)
+	check(field.alive_count() <= field.capacity(), "sustained fire never grows past the fixed capacity (%d)" % field.alive_count())
+	field.clear()
+	Settings.set_reduce_flashes(false)
+	GunFx.fire(look, at, Vector2.RIGHT, rifle.color)
+	var bright := field._col0[0].get_luminance()
+	field.clear()
+	Settings.set_reduce_flashes(true)
+	GunFx.fire(look, at, Vector2.RIGHT, rifle.color)
+	check(field._col0[0].get_luminance() < bright, "reduce flashes dims the muzzle flash")
+	Settings.set_reduce_flashes(false)
+	# 牆：正面打出的塵土朝外，斜著打的往彈開的方向偏；彈痕只留在不會動的牆上。
+	field.clear()
+	marks.clear()
+	HitFeedback.play(&"concrete", at, Vector2.LEFT, Color.WHITE, {"incoming": Vector2(300, 0), "marks": true})
+	check(absf(wrapf(field._rot[0] - PI, -PI, PI)) < 0.3 and marks.alive_count() == 1, "dust flies straight out of a wall that is hit head-on, and the wall keeps a mark")
+	field.clear()
+	HitFeedback.play(&"concrete", at, Vector2.UP, Color.WHITE, {"incoming": Vector2(300, 80)})
+	check(cos(field._rot[0]) > 0.3 and sin(field._rot[0]) < 0.0 and marks.alive_count() == 1, "a grazing shot throws the dust onward along the bullet's path")
+	field.clear()
+	marks.clear()
+	var heat := MuzzleHeat.new()
+	for i in 14:
+		heat.add(float(look["heat"]))
+	var wisps := 0
+	for i in 240:
+		wisps += int(heat.tick(1.0 / 60.0))
+	check(wisps >= 2 and wisps <= 12 and heat.level == 0.0, "a hot barrel smokes for a moment and cools down (%d wisps)" % wisps)
+	await end_level(level)
+
+
+# ---------------------------------------------------------------------------
+# 攻擊預警（NE-580）
+# ---------------------------------------------------------------------------
+
+func _test_telegraph() -> void:
+	await open_level(10.0)
+	var enemy := spawn(GRUNT_PATH, 20.0)
+	enemy._start_telegraph(0.5)
+	await physics_frames(2)
+	check(enemy._telegraph_fx != null and enemy._telegraph_fx.is_showing(), "an enemy shows a glint the moment it winds up")
+	var eye := enemy._eye_point()
+	var chest := enemy.global_position - Vector2(0, enemy.data.body_size.y * 0.5)
+	check(eye.y < chest.y and absf(eye.x - chest.x) < enemy.data.body_size.x, "the glint sits on the head whichever way the enemy faces (%s from %s)" % [eye, chest])
+	enemy._cancel_telegraph() if enemy.has_method(&"_cancel_telegraph") else enemy.set(&"_telegraph_left", 0.0)
+	enemy.set_physics_process(false)
+	await physics_frames(3)
+	check(not enemy._telegraph_fx.is_showing(), "nothing glows once the wind-up is over")
+	check(enemy._telegraph_fx.material == TelegraphFx.shared_material(), "every enemy shares one telegraph material")
+	enemy._telegraph_fx.beam(enemy.global_position, enemy.global_position + Vector2(80, 0), 1.0)
+	enemy._telegraph_fx.beam(enemy.global_position, enemy.global_position, 1.0)
+	check(enemy._telegraph_fx._count == 3, "a locked beam adds its light, its landing point and the charge at the muzzle; an empty one adds nothing")
+	await end_level(level)
+
+
+# ---------------------------------------------------------------------------
 # 彈道拖尾
 # ---------------------------------------------------------------------------
 
@@ -137,23 +214,29 @@ func _test_projectile_trails() -> void:
 	for file in DirAccess.get_files_at("res://data/projectiles"):
 		if file.ends_with(".tres"):
 			var spec := load("res://data/projectiles/" + file) as ProjectileSpec
-			check(spec != null and spec.trail_points >= 0 and spec.trail_points <= Projectile.MAX_TRAIL_POINTS, "%s trail length is within the fixed capacity" % file)
-	var rocket := load("res://data/projectiles/grenade.tres") as ProjectileSpec
-	check(rocket.smoke_trail and rocket.trail_points > 0, "the launcher shell leaves a smoke trail")
-	check(not (load("res://data/projectiles/laser_beam.tres") as ProjectileSpec).trail_points > 1, "the laser beam has no extra trail")
+			check(spec != null and spec.validate().is_empty() and not GunFx.look_for(spec).is_empty(), "%s has a valid look" % file)
+	check((load("res://data/projectiles/grenade.tres") as ProjectileSpec).smoke_trail, "the launcher shell leaves a smoke trail")
 	await open_level(10.0)
 	var rifle := load("res://data/projectiles/rifle_shot.tres") as ProjectileSpec
-	var bullet := ProjectilePool.spawn(rifle, level.player.global_position + Vector2(0, -60), Vector2.RIGHT, Combat.Team.PLAYER)
-	check(bullet != null and bullet._trail_len == 0, "a fresh bullet starts without a trail")
-	var capacity: int = bullet._trail.size()
+	var from := level.player.global_position + Vector2(0, -60)
+	var bullet := ProjectilePool.spawn(rifle, from, Vector2.RIGHT, Combat.Team.PLAYER)
+	check(bullet != null and bullet._streak == 0.0, "a fresh bullet starts without a streak")
+	await physics_frames(1)
+	check(bullet._streak <= bullet.global_position.distance_to(from) + 0.01, "the streak never reaches behind the muzzle (%.1f)" % bullet._streak)
 	await physics_frames(4)
-	check(bullet._trail_len == 4 and bullet._trail_at(0).distance_to(bullet.global_position) < 0.01, "the trail follows the bullet (%d points)" % bullet._trail_len)
-	check(bullet._trail_at(0).x > bullet._trail_at(3).x, "older trail points are behind the bullet")
-	await physics_frames(20)
-	check(bullet._trail.size() == capacity and bullet._trail_len <= Projectile.MAX_TRAIL_POINTS, "the trail never grows past its fixed capacity")
+	var full := bullet._streak
+	check(full > 8.0 and full <= rifle.trail_distance, "a fast bullet is a streak within its limit (%.1f)" % full)
+	Engine.time_scale = 0.2
+	await physics_frames(2)
+	check(bullet._streak < full * 0.4, "slow motion shows the slug instead of the streak (%.1f of %.1f)" % [bullet._streak, full])
+	Engine.time_scale = 1.0
 	bullet.deactivate()
-	var again := ProjectilePool.spawn(rifle, level.player.global_position + Vector2(0, -60), Vector2.RIGHT, Combat.Team.PLAYER)
-	check(again != null and again._trail_len == 0, "a pooled bullet starts clean (no old trail)")
+	var slow := ProjectilePool.spawn(load("res://data/projectiles/grunt_shot.tres") as ProjectileSpec, from, Vector2.RIGHT, Combat.Team.ENEMY)
+	await physics_frames(5)
+	check(slow._streak < full * 0.5, "a slow enemy round is shorter than the player's bullet (%.1f)" % slow._streak)
+	slow.deactivate()
+	var again := ProjectilePool.spawn(rifle, from, Vector2.RIGHT, Combat.Team.PLAYER)
+	check(again != null and again._streak == 0.0, "a pooled bullet starts clean (no old streak)")
 	again.deactivate()
 	await physics_frames(2)
 	await end_level(level)
@@ -748,7 +831,7 @@ func _test_projectile_sweeps() -> void:
 	reflected.set_physics_process(false)
 	reflected._physics_process(0.15)
 	check(reflected.team == Combat.Team.ENEMY and friendly.health.current == 88, "reflection changes the swept mask and hits the new opposing team in the remaining frame")
-	check(reflected.spec == rail and reflected._trail_len <= 1, "reflection keeps its original projectile type without a trail across the reflector")
+	check(reflected.spec == rail and reflected._streak < reflected.global_position.distance_to(target.global_position), "reflection keeps its original projectile type without a trail across the reflector")
 	reflected.deactivate()
 	target.guard = Callable()
 	var wall := StaticBody2D.new()
@@ -772,7 +855,7 @@ func _test_projectile_sweeps() -> void:
 	check(bypass.active and bypass.position.x > 200, "wall-passing projectiles preserve their actual collision rule")
 	bypass.deactivate()
 	var reuse := ProjectilePool.spawn(load("res://data/projectiles/spread_pellet.tres"), Vector2(0, 160), Vector2.RIGHT, Combat.Team.PLAYER)
-	check(reuse == bypass and reuse._damage_scale == 1.0 and reuse.team == Combat.Team.PLAYER and reuse._trail_len == 0, "reused projectile clears reflection, team and old trajectory when the gun changes")
+	check(reuse == bypass and reuse._damage_scale == 1.0 and reuse.team == Combat.Team.PLAYER and reuse._streak == 0.0, "reused projectile clears reflection, team and old trajectory when the gun changes")
 	reuse.deactivate()
 	# An invulnerable foreground hurtbox cannot eat a round aimed at a valid target.
 	target.health.setup(100, 0.0)
@@ -992,12 +1075,13 @@ func _test_guard_arm_transition() -> void:
 			check(player.is_blocking and player.loadout.mag_in(player.loadout.active_slot) == ammo,
 					"%s still keeps the trigger locked while guarding" % weapon_id)
 			Input.action_release(&"block")
+			var bullet: Projectile = ProjectilePool._free.back() if not ProjectilePool._free.is_empty() else null
 			await physics_frames(1)
 			await physics_frames(1)
 			Input.action_release(&"shoot")
 			var visual: PlayerVisual = player._visual
 			check(player.loadout.mag_in(player.loadout.active_slot) == ammo - 1 and visual._input.guard_firearm_weight == 0.0
-					and absf(visual.rig.weapon_root().rotation) < 0.01 and visual._fire_direction.is_equal_approx(direction),
+					and bullet != null and bullet.active and bullet.velocity.normalized().dot(direction) > 0.99,
 					"%s %s fires one aimed round as soon as guard is released" % [weapon_id, direction])
 			await physics_frames(14)
 	player.loadout.reset(null)

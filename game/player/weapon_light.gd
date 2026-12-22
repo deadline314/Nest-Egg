@@ -2,7 +2,7 @@ class_name WeaponLight
 extends Node2D
 ## 槍燈（NE-258）：掛在槍上的常亮照明，從槍口朝瞄準方向照出一道光錐；每把槍的光寫在 WeaponData（Light 群組）。
 ## 不需要電量、不和射擊互斥。光錐會被地形擋住；被它照到的潛行者會現形（LightKit.light_level_at）。
-## 有細瞄準光的武器（light_sight）另外畫一條發光的細線。開火後要等一下才能再開火的武器（light_dims_until_ready）
+## 有細瞄準光的武器（light_sight）另外畫一條照亮灰塵的雷射。開火後要等一下才能再開火的武器（light_dims_until_ready）
 ## 開火時變暗、可以再開火時恢復全亮。
 
 ## 開火後光錐輕微抖動多久（秒），以及最大抖動角度（度，乘上武器的 light_jitter）。
@@ -12,7 +12,6 @@ const JITTER_DEGREES := 2.2
 const UNREADY_LEVEL := 0.35
 ## 開關與換槍時亮度變化的速度（每秒）。
 const FADE_SPEED := 6.0
-const SIGHT_WIDTH := 1.0
 const SIGHT_ALPHA := 0.55
 
 ## 強制關掉（對照量測與測試用）：和「這把武器沒有槍燈」的表現相同。
@@ -38,6 +37,7 @@ func _ready() -> void:
 	_sight_ray.enabled = false
 	add_child(_sight_ray)
 	LightKit.mark_emissive(self)
+	material = TelegraphFx.shared_material()  # 細瞄準光和敵人的雷射是同一種東西
 	# The owning Player stops processing during a presentation; stop before that pause.
 	EventBus.cinematic_started.connect(extinguish)
 
@@ -129,6 +129,6 @@ func aim(origin: Vector2, direction: Vector2, ready: float, delta: float) -> voi
 func _draw() -> void:
 	if _sight_length <= 0.0 or _weapon == null or _level <= 0.01:
 		return
-	var color := LightKit.glow(_weapon.light_color, 1.6)
 	var length := to_local(_sight_ray.get_collision_point()).x if _sight_ray.is_colliding() else _sight_length
-	draw_line(Vector2(6.0, 0.0), Vector2(maxf(6.0, length), 0.0), Color(color.r, color.g, color.b, SIGHT_ALPHA * _level), SIGHT_WIDTH)
+	if length > 6.0:
+		TelegraphFx.paint_beam(self, Vector2(6.0, 0.0), Vector2(length, 0.0), Color(_weapon.light_color * (SIGHT_ALPHA * _level), 0.0), _sight_ray.is_colliding())

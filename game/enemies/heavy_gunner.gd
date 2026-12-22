@@ -84,7 +84,8 @@ func _guard(info: DamageInfo) -> Hurtbox.Guard:
 
 func _on_blocked(info: DamageInfo) -> void:
 	super._on_blocked(info)
-	Fx.impact(_center() + Vector2(facing * data.body_size.x * 0.55, -4.0), Vector2(facing, -0.3), Palette.WHITE, 4)
+	if not info.contact_point.is_finite():  # 子彈在碰到的地方已經有火花，不在胸口再放一次
+		Fx.impact(_center() + Vector2(facing * data.body_size.x * 0.55, -4.0), Vector2(facing, -0.3), Palette.WHITE, 4)
 
 
 # ---------------------------------------------------------------------------

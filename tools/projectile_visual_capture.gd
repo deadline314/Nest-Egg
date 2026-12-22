@@ -95,10 +95,7 @@ func _atlas(quality: int) -> void:
 					bullet._reflect(Vector2.RIGHT)
 					bullet.set_physics_process(false)
 				bullet.scale = Vector2.ONE * 2.0
-				for age in 6:
-					bullet._trail_head = age
-					bullet._trail[age] = at - Vector2(weapon.projectile.speed / 60.0 * (5 - age), 0)
-				bullet._trail_len = 6
+				bullet._streak = minf(weapon.projectile.speed * Projectile.EXPOSURE, weapon.projectile.trail_distance)
 				bullet.queue_redraw()
 	await settle(3)
 	await RenderingServer.frame_post_draw

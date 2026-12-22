@@ -5,7 +5,6 @@ extends Node2D
 ## 本節點不翻轉（骨架自己處理面向），疊加特效以世界方向繪製。
 
 const SKIN_ID := "rin"
-const FIRE_FLASH_TIME := 0.06
 const FINISHER_FLASH_TIME := 0.2
 ## 擠壓伸展回彈速度（越大回彈越快）。
 const SQUASH_RECOVERY := 14.0
@@ -78,9 +77,6 @@ var rig: CharacterRig
 
 var _input := RigInput.new()
 var _time := 0.0
-var _fire_flash := 0.0
-var _fire_origin := Vector2.ZERO
-var _fire_direction := Vector2.RIGHT
 var _drew_effects := false
 ## 進行中的揮砍軌跡：{age, trail（資料）, facing}；最多同時兩條，亮度有上限，不走粒子預算。
 var _trails: Array[Dictionary] = []
@@ -100,7 +96,8 @@ var _melee_held: MeleeHeld
 var _blade_light: BladeLight
 ## 近戰武器拿在手上的待機聲。
 var _melee_hum: MeleeHum
-var _fire_color := Palette.CYAN
+## 槍管的熱度：停火後槍口飄煙。
+var _heat := MuzzleHeat.new()
 var _finisher_flash := 0.0
 var _parry_flash := 0.0
 var _guard_break_pose_left := 0.0
@@ -367,12 +364,12 @@ func consume_footfalls() -> int:
 	return rig.animator.consume_footfalls() if rig != null and rig.is_valid() and rig.animator != null else 0
 
 
-func notify_fired(color: Color, muzzle: Vector2, direction: Vector2) -> void:
-	_fire_flash = FIRE_FLASH_TIME
-	_fire_color = color
-	_fire_origin = muzzle
-	_fire_direction = direction
-	_input.recoil = 1.0
+## 開了一槍：身體吃後座、槍口上揚、槍管變熱。look 是開槍的樣子（GunFx.look_for）。
+func notify_fired(look: Dictionary) -> void:
+	_input.recoil = float(look.get("kick", 1.0))
+	_input.recoil_rise = float(look.get("rise", 0.0))
+	_input.recoil_strain = float(look.get("strain", 0.0))
+	_heat.add(float(look.get("heat", 0.0)))
 
 
 func notify_jump() -> void:
@@ -712,7 +709,7 @@ func _physics_process(delta: float) -> void:
 			_melee_held.remember_second_grip(grip)
 			_hold_second_pose()
 	_release_second_hand(delta)
-	_input.recoil = 0.0
+	_input.clear_recoil()
 	_input.hurt = false
 	_input.jumped = false
 	_input.landed = 0.0
@@ -758,7 +755,8 @@ func _process(delta: float) -> void:
 	_time += delta
 	_blade_light.follow(self, delta)
 	_melee_hum.follow(self, delta)
-	_fire_flash = maxf(0.0, _fire_flash - delta)
+	if _heat.tick(delta):
+		GunFx.wisp(muzzle_global(), _heat.level)
 	_age_edge(delta)
 	for i in range(_trails.size() - 1, -1, -1):
 		_trails[i]["age"] = float(_trails[i]["age"]) + delta
@@ -932,7 +930,7 @@ func _draw_trail(entry: Dictionary) -> void:
 
 
 func _has_effects() -> bool:
-	return _materialize_left > 0.0 or _fire_flash > 0.0 or not _trails.is_empty() or _edge_count > 1 \
+	return _materialize_left > 0.0 or not _trails.is_empty() or _edge_count > 1 \
 		or _shield.has_visible_effects(_parry_flash) or _finisher_flash > 0.0
 
 
@@ -941,13 +939,6 @@ func _draw() -> void:
 	if not _drew_effects:
 		return
 	_draw_materialize()
-	if _fire_flash > 0.0:
-		var t := _fire_flash / FIRE_FLASH_TIME
-		# The gun and the aim can already have changed after the shot.
-		var tip := to_local(_fire_origin)
-		var end := to_local(_fire_origin + _fire_direction * 9.0 * t)
-		draw_circle(tip, 2.5 + 3.0 * t, LightKit.glow(_fire_color, 3.0))
-		draw_line(tip, end, LightKit.glow(Palette.WHITE, 3.0), 2.0)
 	for entry in _trails:
 		_draw_trail(entry)
 	_draw_edge()

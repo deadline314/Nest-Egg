@@ -1,12 +1,11 @@
 extends Enemy
 ## 清掃兵（基礎遠程）
-## 行為：巡邏 → 發現玩家 → 紅色瞄準線預兆（前 70% 追蹤、後 30% 鎖定）→ 單發射擊。
+## 行為：巡邏 → 發現玩家 → 雷射瞄準（前 70% 追著瞄、斷續；後 30% 鎖定、整條亮起）→ 單發射擊。
 ## 附近有落地的貨箱隔在自己和玩家之間時（NE-415），先跑到貨箱後面蹲下，冷卻好了才站起來越過箱頂瞄準。
-## 應對：瞄準線變亮＝已鎖定，此時蹲下、跳躍或衝刺即可閃開；殘血時近身終結。躲在貨箱後的趁它探頭時打，或繞到同一側。
+## 應對：雷射變粗變亮＝已鎖定，此時蹲下、跳躍或衝刺即可閃開；殘血時近身終結。躲在貨箱後的趁它探頭時打，或繞到同一側。
 
 const RECOVER_TIME := 0.35
 const TRACK_RATIO := 0.7
-const AIM_LINE_LENGTH := 240.0
 ## 找掩體的距離（像素）、跑過去的速度倍率、到位的容許誤差。
 const COVER_REACH := 150.0
 const COVER_RUN_SCALE := 2.2
@@ -296,6 +295,7 @@ func _aim_tick(_delta: float) -> void:
 	if not _is_locked():
 		_face_target()
 		_aim = (_target_point() - _peek_origin()).normalized()
+	_aim_beam(_peek_origin(), _aim, _lock_amount())
 	if not is_telegraphing():
 		_shoot(data.projectile, _aim, _peek_origin())
 		fsm.transition(&"recover")
@@ -318,14 +318,9 @@ func _is_locked() -> bool:
 	return fsm.time_in_state >= data.telegraph_time * TRACK_RATIO
 
 
-func _draw_overlay() -> void:
-	if not fsm.is_in(&"aim"):
-		return
-	var locked := _is_locked()
-	var color := LightKit.glow(Palette.DANGER, 2.2 if locked else 1.0)
-	color.a = 0.85 if locked else 0.3
-	var from := to_local(_peek_origin())
-	draw_line(from, from + _aim * AIM_LINE_LENGTH, color, 1.5 if locked else 1.0)
+## 雷射的鎖定程度：追瞄時 0，一鎖定就明顯變亮，到開火前全亮。
+func _lock_amount() -> float:
+	return lerpf(0.55, 1.0, telegraph_progress()) if _is_locked() else 0.0
 
 
 func _draw_body(color: Color) -> void:

@@ -5,6 +5,8 @@ extends CharacterBody2D
 
 enum State { NORMAL, DASH, FINISHER, MOUNTED, STAGGERED, DEAD, PHONE }
 ## 在電話亭撥號備份的整段動作時間（秒），與專屬動作 rin.phone_call 的長度一致。
+## 拋殼口在槍口後面幾像素。
+const CASING_PORT := 15.0
 const PHONE_DURATION := 1.1
 ## 角色聲音設定（data/audio/character_sounds.json）裡玩家的 id。
 const PLAYER_SOUND_ID := &"player"
@@ -816,15 +818,16 @@ func _try_fire() -> void:
 	WeaponSystem.fire(weapon, muzzle, direction, Combat.Team.PLAYER, 1.0, aim_bloom * AIM_BLOOM_MAX_DEGREES)
 	aim_bloom = minf(1.0, aim_bloom + weapon.bloom_per_shot)
 	# 射擊手感：槍口閃光 + 光源 + 鏡頭反向後座 + 彈殼 + 音效。
+	var look := GunFx.look_for(weapon.projectile)
 	WeaponSystem.muzzle_feedback(weapon, muzzle, direction)
 	_weapon_light.fired()
 	if weapon.ejects_casing:
-		Fx.casing(aim_origin(), facing)
+		Fx.casing(muzzle - direction * CASING_PORT, facing, look)
 	# 射速加快（超頻等）時射擊音效跟著加快、音高不變（NE-182）；射速升級只要改 fire_rate_scale，不必另外處理音效。
 	Sfx.play(weapon.fire_sound, -6.0, 0.06, 0, LOW_AMMO_PITCH if _is_low_ammo(weapon) else 1.0, rate)
 	if weapon.recoil > 0.0:
 		velocity -= direction * weapon.recoil * (1.0 if not is_on_floor() else 0.3)
-	_visual.notify_fired(weapon.color, muzzle, direction)
+	_visual.notify_fired(look)
 	InputBindings.vibrate(0.18, 0.08, 0.05)
 
 

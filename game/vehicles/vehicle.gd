@@ -214,7 +214,7 @@ func _try_fire() -> void:
 	WeaponSystem.muzzle_feedback(weapon, muzzle, aim_dir)
 	Sfx.play(weapon.fire_sound, -5.0)
 	if weapon.ejects_casing:
-		Fx.casing(global_position + Vector2(0, -data.body_size.y * 0.7), facing)
+		Fx.casing(global_position + Vector2(0, -data.body_size.y * 0.7), facing, GunFx.look_for(weapon.projectile))
 
 
 func _check_landing() -> void:

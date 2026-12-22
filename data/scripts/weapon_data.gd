@@ -66,7 +66,7 @@ const NUMERIC_LIMITS := {
 ## 後座力（像素／秒）：空中全額、地面 30%。
 @export var recoil: float = 0.0
 @export var muzzle_light_energy: float = 1.2
-## 槍口閃光大小（像素）、火花數量、光的範圍；重武器大、輕武器小。
+## 槍口火焰長度（世界像素）、火花數量、光的範圍；重武器大、輕武器小。
 @export var muzzle_flare_size: float = 15.0
 @export var muzzle_spark_count: int = 3
 @export var muzzle_light_radius: float = 56.0

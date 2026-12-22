@@ -7,12 +7,15 @@ extends RefCounted
 
 const PATH := "res://data/feel/materials.json"
 const FALLBACK := &"generic"
+## 碎屑與火花往子彈彈開的方向偏多少：斜著打的牆，火花會順著彈道飛出去。
+const BOUNCE_LEAN := 0.9
 
 static var _data: Dictionary = {}
 static var _loaded := false
 static var _tokens := -1.0
 static var _last_msec := 0
 static var _reported: Dictionary = {}
+static var _terrain: Terrain
 ## 診斷：累計播放次數與因預算縮減掉的粒子數。
 static var played_count := 0
 static var trimmed_particles := 0
@@ -47,6 +50,15 @@ static func sound_event(material: StringName) -> StringName:
 	return StringName(str((def as Dictionary).get("sound", ""))) if typeof(def) == TYPE_DICTIONARY else &""
 
 
+## 地形上這一點的命中材質：地形材質 → 地面種類（和腳步聲同一份登記）→ surfaces 表。
+static func surface_at(tree: SceneTree, point: Vector2) -> StringName:
+	_ensure_loaded()
+	if _terrain == null or not is_instance_valid(_terrain):
+		_terrain = tree.get_first_node_in_group(&"terrain") as Terrain
+	var surface := Footsteps.surface_for_material(_terrain.material_id_at(point) if _terrain != null else &"")
+	return StringName(str((_data.get("surfaces", {}) as Dictionary).get(String(surface), "concrete")))
+
+
 ## 資料檢查：回傳錯誤訊息清單（空 = 沒問題）。
 static func validate() -> PackedStringArray:
 	_ensure_loaded()
@@ -67,9 +79,15 @@ static func validate() -> PackedStringArray:
 		var sound := StringName(str((def as Dictionary).get("sound", "")))
 		if sound != &"" and not Sfx.has_event(sound):
 			errors.append("%s 的「%s」引用不存在的聲音事件「%s」" % [PATH, id, sound])
-		for kind in ["sparks", "shards", "dust"]:
+		for kind in ["puff", "mark"]:
+			if (def as Dictionary).has(kind) and (typeof((def as Dictionary)[kind]) != TYPE_DICTIONARY or not GunfireAtlas.has(StringName(str(((def as Dictionary)[kind] as Dictionary).get("cell", ""))))):
+				errors.append("%s 的「%s」的 %s 指到開槍圖集沒有的 cell" % [PATH, id, kind])
+		for kind in ["sparks", "chips"]:
 			if (def as Dictionary).has(kind) and (typeof((def as Dictionary)[kind]) != TYPE_DICTIONARY or int(((def as Dictionary)[kind] as Dictionary).get("count", 0)) <= 0):
 				errors.append("%s 的「%s」的 %s 要有大於 0 的 count" % [PATH, id, kind])
+	for surface: String in Footsteps.surfaces():
+		if not materials.has(str((_data.get("surfaces", {}) as Dictionary).get(surface, ""))):
+			errors.append("%s 的 surfaces 缺少地面種類「%s」對應的材質" % [PATH, surface])
 	var impacts: Variant = _data.get("impacts")
 	if typeof(impacts) != TYPE_DICTIONARY or typeof((impacts as Dictionary).get("styles")) != TYPE_DICTIONARY:
 		errors.append("%s 缺少 impacts（{default, styles}）" % PATH)
@@ -95,7 +113,8 @@ static func impact_event(style: StringName) -> StringName:
 
 
 ## 在 position 播放材質回饋。normal 是命中面朝外的方向；color 是攻擊方的顏色（材質設定成 projectile 時用）。
-## flags：weak（弱點）、ricochet（跳彈／被擋）、impact（子彈外觀，疊上「什麼打中」層；不給就不疊）。回傳實際使用的材質 id。
+## flags：weak（弱點）、ricochet（跳彈／被擋）、impact（子彈外觀，疊上「什麼打中」層；不給就不疊）、
+## incoming（子彈的速度，火花順著彈開的方向飛）、marks（打在不會動的牆上，留彈痕）。回傳實際使用的材質 id。
 static func play(material: StringName, position: Vector2, normal: Vector2, color: Color, flags: Dictionary = {}) -> StringName:
 	_ensure_loaded()
 	var materials: Dictionary = _data.get("materials", {})
@@ -112,9 +131,13 @@ static func play(material: StringName, position: Vector2, normal: Vector2, color
 	played_count += 1
 	FeelRecord.capture("material", String(id), {"x": snappedf(position.x, 0.1), "y": snappedf(position.y, 0.1), "weak": bool(flags.get("weak", false)), "ricochet": bool(flags.get("ricochet", false))})
 	Feel.record("材質", String(id) + (" 跳彈" if bool(flags.get("ricochet", false)) else (" 弱點" if bool(flags.get("weak", false)) else "")))
-	_apply(def, position, normal, color)
+	var out := normal
+	var incoming: Vector2 = flags.get("incoming", Vector2.ZERO)
+	if incoming != Vector2.ZERO and normal != Vector2.ZERO:
+		out = (normal + incoming.normalized().bounce(normal.normalized()) * BOUNCE_LEAN).normalized()
+	_apply(def, position, normal, out, color, bool(flags.get("marks", false)))
 	if bool(flags.get("weak", false)) and not bool(flags.get("ricochet", false)):
-		_apply(_data.get("weak", {}), position, normal, color)
+		_apply(_data.get("weak", {}), position, normal, out, color, false)
 	if flags.has("impact") and not bool(flags.get("ricochet", false)):
 		var impact := impact_event(StringName(str(flags["impact"])))
 		if impact != &"":
@@ -122,7 +145,8 @@ static func play(material: StringName, position: Vector2, normal: Vector2, color
 	return id
 
 
-static func _apply(def: Dictionary, position: Vector2, normal: Vector2, color: Color) -> void:
+## out 是東西噴出去的方向（介於牆面朝外與子彈彈開的方向之間）；marks＝牆不會動，可以留彈痕。
+static func _apply(def: Dictionary, position: Vector2, normal: Vector2, out: Vector2, color: Color, marks: bool) -> void:
 	if def.is_empty():
 		return
 	var sparks: Variant = def.get("sparks")
@@ -130,18 +154,15 @@ static func _apply(def: Dictionary, position: Vector2, normal: Vector2, color: C
 		var s := sparks as Dictionary
 		var count := _spend(int(s.get("count", 0)))
 		if count > 0:
-			Fx.sparks(position, _color_of(s.get("color"), color), count, float(s.get("speed", 240.0)), float(s.get("life", 0.25)), normal, 1.5, 420.0)
-	var shards: Variant = def.get("shards")
-	if typeof(shards) == TYPE_DICTIONARY:
-		var s := shards as Dictionary
-		var count := _spend(int(s.get("count", 0)))
-		if count > 0:
-			Fx.shards(position, _color_of(s.get("color"), color), count, float(s.get("speed", 180.0)), 0.7, float(s.get("size", 5.0)))
-	var dust: Variant = def.get("dust")
-	if typeof(dust) == TYPE_DICTIONARY:
-		var count := _spend(int((dust as Dictionary).get("count", 0)))
-		if count > 0:
-			Fx.dust(position, count, 30.0)
+			Fx.sparks(position, _color_of(s.get("color"), color), count, float(s.get("speed", 240.0)), float(s.get("life", 0.25)), out, 1.3, 420.0)
+	var puff: Variant = def.get("puff")
+	if typeof(puff) == TYPE_DICTIONARY and _spend(1) > 0:
+		GunFx.puff(puff, position, out, color)
+	var chips: Variant = def.get("chips")
+	if typeof(chips) == TYPE_DICTIONARY and LightQuality.tier() != LightQuality.Tier.LOW:
+		GunFx.chips(chips, _spend(roundi(float((chips as Dictionary)["count"]) * Settings.get_feel_scale("particles"))), position, out, color)
+	if marks and typeof(def.get("mark")) == TYPE_DICTIONARY:
+		GunFx.mark(def["mark"], position, normal)
 	var flare := float(def.get("flare", 0.0))
 	if flare > 0.0 and _spend(1) > 0:
 		Fx.flare(position, _color_of(null, color), flare, 0.07)

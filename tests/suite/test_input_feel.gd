@@ -187,22 +187,24 @@ func _test_last_round_flash() -> void:
 	AimInput.restore_direction(Vector2.RIGHT)
 	await physics_frames(16)
 	var projectile: Projectile = ProjectilePool._free.back() if not ProjectilePool._free.is_empty() else null
+	var flash := Fx.sprites()
+	flash.clear()
 	player._try_fire()
 	check(player.loadout.active_weapon() == pistol and player.loadout.mag_in(slot) == 0,
 			"the last railgun round still returns to the pistol")
 	check(projectile != null and projectile.active and projectile.spec == railgun.projectile,
 			"the last round is still emitted from the railgun")
 	var visual := player._visual
-	check(projectile != null and visual._fire_flash > 0.0
-			and visual._fire_origin.is_equal_approx(projectile.global_position)
-			and visual._fire_direction.is_equal_approx(Vector2.RIGHT),
+	check(projectile != null and flash.alive_count() > 0
+			and flash._pos[0].is_equal_approx(projectile.global_position)
+			and is_zero_approx(flash._rot[0]),
 			"the visible flash shares the launched round's original barrel and direction")
 	AimInput.restore_direction(Vector2.LEFT)
 	player._update_aim(0.0)
 	visual.firing_muzzle()
 	check(projectile != null and player.muzzle_position().distance_to(projectile.global_position) > 10.0
-			and visual._fire_origin.is_equal_approx(projectile.global_position)
-			and visual._fire_direction.is_equal_approx(Vector2.RIGHT),
+			and flash._pos[0].is_equal_approx(projectile.global_position)
+			and is_zero_approx(flash._rot[0]),
 			"switching weapons and turning before draw cannot move or redirect the last flash")
 	AimInput.set_virtual_gamepad(player, false)
 	AimInput.restore_direction(previous_direction)

@@ -20,6 +20,9 @@ const SLOWMO_WHITELIST: PackedStringArray = ["boss_death", "finisher", "clear_ou
 const SLOWMO_COOLDOWN := 6.0
 const LIGHT_POOL_SIZE := 10
 const RING_POOL_SIZE := 5
+## 有貼圖的特效（槍口火焰、煙、彈殼、碎塊）與牆上彈痕的容量；滿了蓋掉最舊的。
+const SPRITE_CAPACITY := 256
+const MARK_CAPACITY := 48
 ## 特效克制係數：粒子數量、閃光與衝擊波的整體強度。想整體加強或減弱特效，只動這幾個數字（1.0＝原本設計的量）。
 const PARTICLE_SCALE := 0.5
 const FLARE_SCALE := 0.7
@@ -47,6 +50,8 @@ var _container: Node2D
 var _glow: ParticleField  # 疊加（發光）層
 var _soft: ParticleField  # 一般混合層（煙、灰塵、碎片）
 var _arcs: ArcField
+var _sprites: SpriteField
+var _marks: SpriteField
 var _numbers: DamageNumbers
 var _rings: Array[ShockRing] = []
 var _next_ring := 0
@@ -87,6 +92,13 @@ func bind_container(container: Node2D) -> void:
 	_soft.additive = false
 	_soft.z_index = 4
 	container.add_child(_soft)
+	_marks = SpriteField.new(MARK_CAPACITY, true)
+	_marks.z_as_relative = false
+	_marks.z_index = WorldLayers.TERRAIN + 1  # 彈痕在牆面上、所有角色後面
+	container.add_child(_marks)
+	_sprites = SpriteField.new(SPRITE_CAPACITY)
+	_sprites.z_index = 5
+	container.add_child(_sprites)
 	_glow = ParticleField.new()
 	_glow.additive = true
 	_glow.z_index = 6
@@ -121,6 +133,8 @@ func _on_container_exiting(container: Node2D) -> void:
 	_container = null
 	_glow = null
 	_soft = null
+	_sprites = null
+	_marks = null
 	_numbers = null
 	_arcs = null
 	_rings.clear()
@@ -189,7 +203,16 @@ func is_slowmo() -> bool:
 
 ## 診斷：目前存活的粒子數（兩層粒子場加總）。
 func particle_count() -> int:
-	return (_glow.alive_count() if _glow != null else 0) + (_soft.alive_count() if _soft != null else 0)
+	return (_glow.alive_count() if _glow != null else 0) + (_soft.alive_count() if _soft != null else 0) + (_sprites.alive_count() if _sprites != null else 0)
+
+
+## 有貼圖的特效場與牆上的彈痕（GunFx 使用）；沒有綁定關卡時為 null。
+func sprites() -> SpriteField:
+	return _sprites
+
+
+func marks() -> SpriteField:
+	return _marks
 
 
 ## 診斷：目前被凍結的節點數。
@@ -467,10 +490,10 @@ func burst(position: Vector2, color: Color, amount := 8, speed := 120.0, lifetim
 		flare(position, color, 20.0 + float(amount), 0.1)
 
 
-## 彈殼拋出（往射擊反方向上方）。
-func casing(position: Vector2, facing: int) -> void:
+## 彈殼拋出（往射擊反方向上方）；look 是開槍的樣子（GunFx.look_for），圖集遺失時退回小碎片。
+func casing(position: Vector2, facing: int, look := {}) -> void:
 	EventBus.world_noise.emit(position, 1.0)  # 每一發子彈都會拋彈殼：當作一聲槍響（NE-240，附近的人會縮一下）
-	if _soft == null:
+	if _soft == null or GunFx.eject(look, position, facing, floor_y_below(position, 120.0)):
 		return
 	var velocity := Vector2(-facing * randf_range(40.0, 80.0), randf_range(-140.0, -90.0))
 	_soft.emit_ex(position, velocity, 0.55, VfxAtlas.Cell.SHARD, 4.5, 4.5, Color("e8c060"), Color(0.9, 0.7, 0.3, 0.0), 600.0, 0.5, randf() * TAU, randf_range(-18.0, 18.0))
@@ -660,6 +683,12 @@ func fireball(position: Vector2, radius: float, color: Color, grounded := false)
 				hot, Color(body.r, body.g, body.b, 0.0), -24.0, 5.0, randf() * TAU, randf_range(-1.2, 1.2), 0.0, 0.0, 0.5)
 	_soft.emit_ex(centre, Vector2.ZERO, BLAST_CORE_TIME * 1.6, VfxAtlas.Cell.BLOB_A, radius * 0.36 * BLAST_WHITE_SCALE, radius * 0.5 * BLAST_WHITE_SCALE,
 			white, Color(hot.r, hot.g, hot.b, 0.0), 0.0, 0.0, randf() * TAU, 0.0, 0.0, 0.0, 0.6)
+
+
+## position 正下方 reach 像素內的地面高度；沒有地面回傳 INF（會落地的特效用）。
+func floor_y_below(position: Vector2, reach: float) -> float:
+	var y := _floor_below(position, reach)
+	return INF if is_nan(y) else y
 
 
 ## position 正下方 reach 像素內的地面高度（世界座標）；沒有地面回傳 NAN。

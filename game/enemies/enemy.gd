@@ -16,6 +16,13 @@ extends CharacterBody2D
 ##   _play_death()        （可選）自訂死亡演出
 ## 原點位於腳底。
 
+## 敵人的槍口火焰比玩家的同一種槍小一些（畫面上同時有好幾個在開火），拋殼口在槍口後面幾像素。
+const ENEMY_FLASH := 0.8
+const CASING_PORT := 9.0
+## 雷射瞄準最遠照到哪裡；面罩在頭骨起點的前方與上方幾像素（身高 40 像素時）。
+const AIM_BEAM_REACH := 460.0
+const EYE_FORWARD := 3.0
+const EYE_UP := 4.5
 const FLASH_TIME := 0.08
 ## 同一隻敵人兩次受擊叫聲之間至少隔幾秒。
 const HURT_VOICE_INTERVAL := 0.45
@@ -125,6 +132,10 @@ const TELEGRAPH_LIGHT_RADIUS := 90.0
 var _telegraph_left := 0.0
 ## 攻擊預兆的紅光（第一次預兆時才建立；不受預算管理，數量少、只在預兆期間亮）。
 var _telegraph_light: PointLight2D
+## 雷射、充能、反光這些發光的預警；第一次預警時才建立。
+var _telegraph_fx: TelegraphFx
+var _telegraph_total := 0.0
+var _aim_ray := PhysicsRayQueryParameters2D.create(Vector2.ZERO, Vector2.ZERO, Layers.WORLD | Layers.PLAYER)
 var _telegraph_time := 0.0
 var _anim_time := 0.0
 var _is_finishable := false
@@ -402,7 +413,7 @@ func _drive_rig(delta: float) -> void:
 	_update_rig_action()
 	_rig_state(_rig_input)
 	rig.animate(delta, _rig_input)
-	_rig_input.recoil = 0.0
+	_rig_input.clear_recoil()
 	_rig_input.hurt = false
 
 
@@ -593,11 +604,6 @@ func _draw() -> void:
 	var top := -data.body_size.y - 8.0
 	if shield > 0:
 		_draw_shield()
-	if is_telegraphing():
-		# 攻擊預兆：發光驚嘆號。
-		var red := LightKit.glow(Palette.DANGER, 2.5)
-		draw_line(Vector2(0, top - 6), Vector2(0, top - 1), red, 2.0)
-		draw_circle(Vector2(0, top + 2), 1.2, red)
 	if _alert_left > 0.0 and not _dying and not is_telegraphing():
 		# 戒備標記：頭上的黃色三角，提醒玩家這隻已經被引來。
 		var alert_color := LightKit.glow(Palette.WARNING, 1.4)
@@ -1104,6 +1110,7 @@ func _start_telegraph(seconds: float) -> void:
 	if not data.is_boss:
 		AttackTokens.enemy_claim(self, data.attack_category, seconds)
 	_telegraph_left = seconds
+	_telegraph_total = maxf(0.01, seconds)
 	_ensure_telegraph_light()
 	CharacterSounds.play(data.id, &"telegraph", 0.0, {"attack_category": data.attack_category})
 
@@ -1123,10 +1130,51 @@ func _update_telegraph_light(delta: float) -> void:
 		return
 	if _telegraph_left > 0.0:
 		_telegraph_time += delta
+		_telegraph_glint()
 		_telegraph_light.enabled = true
 		_telegraph_light.energy = 1.1 + 0.5 * sin(_telegraph_time * 22.0)
 	elif _telegraph_light.enabled:
 		_telegraph_light.enabled = false
+
+
+## 這個敵人的發光預警（TelegraphFx）；沒有就建立一個。
+func telegraph_fx() -> TelegraphFx:
+	if _telegraph_fx == null:
+		_telegraph_fx = TelegraphFx.new()
+		add_child(_telegraph_fx)
+	return _telegraph_fx
+
+
+## 預警走到哪裡：0＝剛開始、1＝下一刻就出手。
+func telegraph_progress() -> float:
+	return 1.0 - _telegraph_left / _telegraph_total if _telegraph_left > 0.0 else 1.0
+
+
+## 雷射瞄準：從 origin 沿 direction 打到第一個牆或玩家為止。lock 0＝追著瞄、大於 0＝鎖定（越接近 1 越快開火）。
+func _aim_beam(origin: Vector2, direction: Vector2, lock := 0.0, color := Palette.DANGER, reach := AIM_BEAM_REACH) -> void:
+	_aim_ray.from = origin
+	_aim_ray.to = origin + direction * reach
+	var hit := get_world_2d().direct_space_state.intersect_ray(_aim_ray)
+	var end: Vector2 = hit["position"] if not hit.is_empty() else _aim_ray.to
+	telegraph_fx().beam(origin, end, lock, color, not hit.is_empty())
+
+
+## 要出手前面罩反光一閃：開頭一閃提醒注意，出手前再亮起來；中間壓低，讀的是動作。
+func _telegraph_glint() -> void:
+	var t := telegraph_progress()
+	var amount := maxf(1.0 - smoothstep(0.0, 0.3, t), smoothstep(0.72, 1.0, t) * 0.9)
+	if amount > 0.02:
+		telegraph_fx().glint(_eye_point(), amount, Palette.WARNING)
+
+
+## 面罩（骨架角色）或鏡頭的位置；零件式與程式繪製的敵人由子類別覆寫，預設在身體上緣。
+func _eye_point() -> Vector2:
+	if rig != null and rig.has_bone(&"head"):
+		var head := rig.bone(&"head")
+		# 用骨頭自己的變換：骨架朝左是鏡像，拿 global_rotation 來轉會多轉半圈。
+		var eye := Vector2(EYE_FORWARD, -EYE_UP)
+		return head.global_position + head.global_transform.basis_xform(eye).normalized() * eye.length() * data.body_size.y / 40.0
+	return global_position + Vector2(facing * data.body_size.x * 0.25, -data.body_size.y * 0.8)
 
 
 func is_telegraphing() -> bool:
@@ -1146,13 +1194,17 @@ func _shoot(spec: ProjectileSpec, direction: Vector2, origin := Vector2.INF, fla
 	if spec == null:
 		return
 	var from := _muzzle() if origin == Vector2.INF else origin
-	_rig_input.recoil = 1.0
+	var look := GunFx.look_for(spec)
+	_rig_input.recoil = maxf(1.0, float(look.get("kick", 1.0)))
+	_rig_input.recoil_rise = float(look.get("rise", 0.0))
+	_rig_input.recoil_strain = float(look.get("strain", 0.0))
 	if creature != null:
 		creature.kick()
 	if ProjectilePool.spawn(spec, from, direction, Combat.Team.ENEMY, _projectile_speed_multiplier()) != null:
-		Fx.flash_light(from, spec.color, 40.0 * sqrt(flash), 0.9 * flash, 0.08)
-		Fx.flare(from, spec.color, 12.0 * flash, 0.05)
-		Fx.sparks(from, spec.color, 2, 220.0, 0.12, direction, 0.7, 200.0)
+		Fx.flash_light(from, GunFx.light_color(look, spec.color), 40.0 * sqrt(flash), 0.9 * flash * Settings.flash_scale(), GunFx.light_time(look))
+		GunFx.fire(look, from, direction, spec.color, ENEMY_FLASH * sqrt(flash))
+		if rig != null and LightQuality.tier() != LightQuality.Tier.LOW:
+			GunFx.eject(look, from - direction * CASING_PORT, facing, global_position.y if is_on_floor() else INF)
 		CharacterSounds.play(data.id, &"attack", -10.0)
 
 

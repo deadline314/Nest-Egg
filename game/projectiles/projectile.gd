@@ -8,9 +8,10 @@ const REFLECT_SPEED_SCALE := 1.35
 const REFLECT_DAMAGE_SCALE := 2.0
 ## 反彈子彈的衝擊力（重擊，打得一般敵人硬直）。
 const REFLECT_IMPACT := 6.0
-## 拖尾最多記錄幾個位置（固定容量，不配置記憶體）、每個影格最多記一次；煙跡的間隔秒數。
-const MAX_TRAIL_POINTS := 14
-const TRAIL_ALPHA := 0.5
+## 曳光的長度＝一次曝光（秒）飛過的距離：快的子彈是一道光，慢的只比彈頭長一點；慢動作時曝光跟著變短，看得到彈頭。
+const EXPOSURE := 0.032
+## 長度差不到這麼多（像素）就不重畫。
+const STREAK_STEP := 0.4
 const SMOKE_INTERVAL := 0.045
 ## 傷害數字只在重擊（衝擊力達此值）或弱點時顯示。
 const HEAVY_NUMBER_IMPACT := 6.0
@@ -36,15 +37,16 @@ var _sweep_exclude: Array[RID] = []
 var _path_ray := PhysicsRayQueryParameters2D.new()
 var _path_exclude: Array[RID] = []
 var _path_owner: Hurtbox
-## 拖尾環形緩衝：_trail_head 是最新的一筆，往回數就是越舊；固定容量。
-var _trail := PackedVector2Array()
-var _trail_len := 0
-var _trail_head := 0
+## 曳光現在多長、從槍口飛了多遠、電離痕跡從哪裡接著畫；碰到的面朝哪邊（沒有就是 ZERO）。
+var _streak := 0.0
+var _flown := 0.0
+var _look := {}
+var _wake_from := Vector2.INF
+var _contact_normal := Vector2.ZERO
 var _smoke_left := 0.0
 
 
 func _init() -> void:
-	_trail.resize(MAX_TRAIL_POINTS)
 	_sweep.shape = _shape
 	_sweep.collide_with_areas = true
 	_sweep.collide_with_bodies = true
@@ -75,11 +77,15 @@ func activate(p_spec: ProjectileSpec, origin: Vector2, direction: Vector2, p_tea
 	_life = spec.lifetime
 	_pierce_left = spec.pierce
 	_hit_ids.clear()
-	_trail_len = 0
+	_streak = 0.0
+	_flown = 0.0
 	_smoke_left = 0.0
 	_damage_scale = 1.0
+	_contact_normal = Vector2.ZERO
 	_color = spec.color
 	_shape.radius = maxf(1.0, spec.radius)
+	_look = GunFx.look_for(spec)
+	_wake_from = origin if str(_look.get("wake", "")) != "" else Vector2.INF
 	_update_mask()
 	active = true
 	visible = true
@@ -104,10 +110,11 @@ func _physics_process(delta: float) -> void:
 	if spec.gravity != 0.0:
 		velocity.y += spec.gravity * delta
 		rotation = velocity.angle()
+	var from := global_position
 	_move_swept(delta)
+	_leave_traces(from, delta)
 	if not active:
 		return
-	_record_trail(delta)
 	_life -= delta
 	if _life <= 0.0:
 		_finish(false)
@@ -148,6 +155,7 @@ func _move_swept(delta: float) -> void:
 				return
 		var collider := instance_from_id(int(hit["collider_id"])) as Node2D
 		_sweep_exclude.append(hit["rid"])
+		_contact_normal = hit["normal"]
 		if collider is Area2D:
 			_on_area_entered(collider)
 		elif collider != null:
@@ -156,24 +164,29 @@ func _move_swept(delta: float) -> void:
 	deactivate()
 
 
-## 記下目前位置當作拖尾的一點；火箭另外冒煙。拖尾要重畫，所以有拖尾的子彈每個影格重畫。
-func _record_trail(delta: float) -> void:
+## 這一格飛過的路上留下的東西：曳光的長度、火箭的煙、軌道砲的電離痕跡、穿過水面的水花。命中而停下的那一格也要算。
+func _leave_traces(from: Vector2, delta: float) -> void:
+	var at := global_position
+	_flown += from.distance_to(at)
+	if not WaterSurfaces.is_empty():
+		var splash := WaterSurfaces.crossing(from, at)
+		if splash.is_finite():
+			HitFeedback.play(&"water", splash, Vector2.UP, _color)
+	if _wake_from.is_finite() and (not active or _wake_from.distance_to(at) >= GunFx.WAKE_STEP):
+		GunFx.wake(_look, _wake_from, at, _color)
+		_wake_from = at
+	if not active:
+		return
 	if spec.smoke_trail and LightQuality.tier() != LightQuality.Tier.LOW:
 		_smoke_left -= delta
 		if _smoke_left <= 0.0:
 			_smoke_left = SMOKE_INTERVAL
-			Fx.smoke(global_position, 1, 3.0, 0.7, 7.0, Color(0.78, 0.72, 0.66, 0.35))
-	if spec.trail_points <= 1:
-		return
-	_trail_head = (_trail_head + 1) % MAX_TRAIL_POINTS
-	_trail[_trail_head] = global_position
-	_trail_len = mini(_trail_len + 1, MAX_TRAIL_POINTS)
-	queue_redraw()
-
-
-## 第 age 新的拖尾位置（0＝最新）。
-func _trail_at(age: int) -> Vector2:
-	return _trail[posmod(_trail_head - age, MAX_TRAIL_POINTS)]
+			Fx.smoke(at, 1, 3.0, 0.7, 7.0, Color(0.78, 0.72, 0.66, 0.35))
+	var limit := minf(spec.trail_distance, velocity.length() * EXPOSURE * Engine.time_scale)
+	var streak := clampf(_flown - spec.radius, 0.0, limit)
+	if absf(streak - _streak) > STREAK_STEP:
+		_streak = streak
+		queue_redraw()
 
 
 func _on_area_entered(area: Area2D) -> void:
@@ -205,6 +218,7 @@ func _strike(hurtbox: Hurtbox) -> void:
 		Hurtbox.Result.DAMAGED:
 			# 玩家的子彈多疊一層「什麼打中」（子彈、雷射、磁軌…依外觀），敵人的子彈打到玩家由玩家自己的受傷聲負責。
 			var flags := {"weak": info.weak_hit, "impact": StringName(spec.visual_style)} if team == Combat.Team.PLAYER else {"weak": info.weak_hit}
+			flags["incoming"] = velocity
 			HitFeedback.play(hurtbox.material_id(), impact, -velocity.normalized(), spec.color, flags)
 			if team == Combat.Team.PLAYER:
 				EventBus.hit_confirmed.emit(impact, hurtbox.health.is_dead)
@@ -217,7 +231,7 @@ func _strike(hurtbox: Hurtbox) -> void:
 		Hurtbox.Result.BLOCKED:
 			# 被格擋：火花反彈、子彈直接消失（即使可貫穿）。擁有者自己播格擋回饋時（玩家的盾）不重複播。
 			if not hurtbox.presents_own_guard_feedback:
-				HitFeedback.play(hurtbox.material_id(), impact, -velocity.normalized(), Palette.WHITE, {"ricochet": true})
+				HitFeedback.play(hurtbox.material_id(), impact, -velocity.normalized(), Palette.WHITE, {"ricochet": true, "incoming": velocity})
 				Sfx.play(&"enemy_guard_block", -4.0)
 			if team == Combat.Team.PLAYER:
 				EventBus.hit_marker.emit(&"blocked")
@@ -279,14 +293,24 @@ func _on_body_entered(body: Node2D) -> void:
 		var result: int = body.call(&"hit_by_projectile", _make_damage())
 		if result == Hurtbox.Result.DAMAGED:
 			var box: Variant = body.get(&"hurtbox")
-			HitFeedback.play((box as Hurtbox).material_id() if box is Hurtbox else &"", global_position, -velocity.normalized(), spec.color)
+			HitFeedback.play((box as Hurtbox).material_id() if box is Hurtbox else &"", global_position, _surface_normal(), spec.color, {"incoming": velocity})
 			if team == Combat.Team.PLAYER:
 				EventBus.hit_confirmed.emit(global_position, false)
 			if _pierce_left > 0:
 				_pierce_left -= 1
 				return
-	HitFeedback.play(&"concrete", global_position, -velocity.normalized(), _color.darkened(0.2))
+	var normal := _surface_normal()
+	var contact := global_position - normal * _shape.radius
+	HitFeedback.play(HitFeedback.surface_at(get_tree(), contact - normal * 4.0), contact, normal, _color.darkened(0.2), {"incoming": velocity, "marks": body is StaticBody2D or body is TileMapLayer})
 	_finish(true)
+
+
+## 撞到的面朝外的方向；物理沒給（重疊開始）時用來的方向的反向。
+func _surface_normal() -> Vector2:
+	var back := -velocity.normalized()
+	if _contact_normal.length_squared() < 0.25:
+		return back
+	return _contact_normal if _contact_normal.dot(back) >= 0.0 else -_contact_normal
 
 
 ## 被完美格擋：改由對方陣營擁有，朝指定方向加速飛回，傷害加倍。
@@ -299,7 +323,8 @@ func _reflect(direction: Vector2) -> void:
 	_color = Palette.CYAN
 	_life = spec.lifetime
 	_hit_ids.clear()
-	_trail_len = 0
+	_streak = 0.0
+	_flown = 0.0
 	_smoke_left = 0.0
 	_update_mask()
 	queue_redraw()
@@ -321,32 +346,5 @@ func _finish(impact: bool) -> void:
 
 
 func _draw() -> void:
-	if spec == null:
-		return
-	_draw_trail()
-	ProjectileArt.paint(self, spec, _color, team, _damage_scale > 1.0)
-
-
-## 彈道拖尾：沿最近的位置畫漸細漸淡的線段（亮度不超過發光上限，克制不搶眼）；彈道有重力時尾巴會彎。
-func _draw_trail() -> void:
-	var count := mini(_trail_len, mini(spec.trail_points, MAX_TRAIL_POINTS))
-	if count < 2:
-		return
-	var head_width := spec.radius * 1.5 * spec.trail_width
-	var distance_left := clampf(spec.trail_distance, 0.0, 40.0)
-	if LightQuality.tier() == LightQuality.Tier.LOW:
-		distance_left = minf(distance_left, 6.0)
-	for i in range(count - 1):
-		var start := _trail_at(i)
-		var end := _trail_at(i + 1)
-		var length := start.distance_to(end)
-		if length <= 0.001:
-			continue
-		var used := minf(length, distance_left)
-		end = start.lerp(end, used / length)
-		var k := float(i) / float(count - 1)
-		var color := Color(_color, TRAIL_ALPHA * 0.5 * (1.0 - k))
-		draw_line(to_local(start), to_local(end), color, maxf(0.6, lerpf(head_width * 0.65, 0.6, k)))
-		distance_left -= used
-		if distance_left <= 0.001:
-			break
+	if spec != null:
+		ProjectileArt.paint(self, spec, _color, team, _streak)

@@ -1,0 +1,566 @@
+{
+ "model": "Qwen Image 2.1（本機 ComfyUI）",
+ "groups": [
+  {
+   "name": "flash_rifle",
+   "image": "flash_rifle.png",
+   "kind": "light",
+   "cover": 0.35,
+   "scale": 0.42,
+   "seed": 57901,
+   "prompt": "VFX reference sheet for a gritty film: four separate high-speed photographs of a rifle muzzle flash, side view, stacked in four rows with wide empty black gaps between the rows. Pure solid black background, nothing else in the picture, only burning gas. In every row the gas leaves an invisible gun barrel at the left edge and blows toward the right. Each flash is a short, ragged, asymmetrical tongue of burning propellant: a small white-hot core at the left, torn yellow and orange flame lobes, two or three thin side jets angled up and down near the left, dark smoky gaps inside the flame, tiny burning powder grains flying ahead. Each of the four flashes has a clearly different shape and length. Realistic, high contrast, sharp torn edges, no lens flare, no star shape, no circles, no glow halo, no gun, no hands, no text, no letters.",
+   "cuts": [
+    {
+     "box": [
+      76,
+      41,
+      562,
+      217
+     ],
+     "anchor": [
+      82,
+      130
+     ]
+    },
+    {
+     "box": [
+      76,
+      292,
+      595,
+      470
+     ],
+     "anchor": [
+      82,
+      376
+     ]
+    },
+    {
+     "box": [
+      76,
+      533,
+      594,
+      722
+     ],
+     "anchor": [
+      82,
+      632
+     ]
+    },
+    {
+     "box": [
+      76,
+      785,
+      678,
+      979
+     ],
+     "anchor": [
+      82,
+      889
+     ]
+    }
+   ]
+  },
+  {
+   "name": "flash_shotgun",
+   "image": "shotgun.png",
+   "kind": "light",
+   "cover": 0.4,
+   "scale": 0.42,
+   "seed": 57911,
+   "prompt": "VFX reference sheet for a gritty film: three separate high-speed photographs of a shotgun muzzle blast, side view, stacked in three rows with wide empty black gaps between the rows. In every row the blast leaves the end of a black gun barrel at the left edge and blows toward the right. Each blast is short, very wide and ragged: a white-hot core at the barrel, then a broad torn fan of orange and yellow flame that opens up and down like a cone, broken into many lobes with dark smoky gaps, and a spray of burning powder grains flying ahead. The three blasts have clearly different shapes. Pure solid black background, nothing else in the picture. Realistic high-speed photograph, high contrast, sharp torn edges, no lens flare, no star shape, no perfect circles, no glow halo, no hands, no text, no letters, no numbers.",
+   "cuts": [
+    {
+     "box": [
+      115,
+      30,
+      652,
+      334
+     ],
+     "anchor": [
+      121,
+      178
+     ]
+    },
+    {
+     "box": [
+      115,
+      345,
+      690,
+      657
+     ],
+     "anchor": [
+      121,
+      498
+     ]
+    },
+    {
+     "box": [
+      115,
+      677,
+      735,
+      998
+     ],
+     "anchor": [
+      121,
+      833
+     ]
+    }
+   ]
+  },
+  {
+   "name": "flash_small",
+   "image": "small.png",
+   "kind": "light",
+   "cover": 0.35,
+   "scale": 0.8,
+   "seed": 57921,
+   "prompt": "VFX reference sheet for a gritty film: four separate high-speed photographs of a small pistol muzzle flash, side view, stacked in four rows with wide empty black gaps between the rows. In every row the gas leaves the end of a small black gun barrel at the left edge and blows toward the right. Each flash is small and stubby, a compact torn teardrop of yellow and orange burning gas with a tiny white-hot core at the barrel, one short side jet pointing upward, and a few burning powder grains. The four flashes have clearly different shapes, one is almost only sparks and smoke. Pure solid black background, nothing else in the picture. Realistic high-speed photograph, high contrast, sharp torn edges, no lens flare, no star shape, no perfect circles, no glow halo, no hands, no text, no letters, no numbers.",
+   "cuts": [
+    {
+     "box": [
+      124,
+      131,
+      295,
+      217
+     ],
+     "anchor": [
+      130,
+      178
+     ]
+    },
+    {
+     "box": [
+      102,
+      412,
+      245,
+      517
+     ],
+     "anchor": [
+      108,
+      466
+     ]
+    },
+    {
+     "box": [
+      99,
+      652,
+      283,
+      712
+     ],
+     "anchor": [
+      105,
+      686
+     ]
+    },
+    {
+     "box": [
+      84,
+      853,
+      242,
+      956
+     ],
+     "anchor": [
+      90,
+      914
+     ]
+    }
+   ]
+  },
+  {
+   "name": "flash_energy_short",
+   "image": "energy.png",
+   "kind": "light",
+   "cover": 0.2,
+   "scale": 0.5,
+   "seed": 57931,
+   "prompt": "VFX reference sheet for a gritty science fiction film: four separate high-speed photographs of an electric discharge at the end of a metal emitter, side view, stacked in four rows with wide empty black gaps between the rows. In every row the discharge leaves the end of a black metal emitter at the left edge and shoots toward the right. Each discharge is a narrow jagged jet of ionised air: a white-hot core at the emitter, thin branching pale blue-white filaments of electricity running forward, torn wisps of glowing plasma around them. The four discharges have clearly different shapes, the first two short, the last two long. Pure solid black background, nothing else in the picture. Realistic high-speed photograph, high contrast, sharp torn edges, no lens flare, no star shape, no perfect circles, no glow halo, no hands, no text, no letters, no numbers.",
+   "cuts": [
+    {
+     "box": [
+      114,
+      61,
+      506,
+      175
+     ],
+     "anchor": [
+      120,
+      114
+     ]
+    },
+    {
+     "box": [
+      114,
+      315,
+      423,
+      420
+     ],
+     "anchor": [
+      120,
+      361
+     ]
+    }
+   ]
+  },
+  {
+   "name": "flash_energy_long",
+   "image": "energy.png",
+   "kind": "light",
+   "cover": 0.2,
+   "scale": 0.42,
+   "seed": 57931,
+   "cuts": [
+    {
+     "box": [
+      114,
+      572,
+      529,
+      674
+     ],
+     "anchor": [
+      120,
+      617
+     ]
+    },
+    {
+     "box": [
+      114,
+      826,
+      964,
+      944
+     ],
+     "anchor": [
+      120,
+      876
+     ]
+    }
+   ]
+  },
+  {
+   "name": "smoke",
+   "image": "smoke.png",
+   "kind": "matter",
+   "gain": 1.5,
+   "scale": 0.42,
+   "seed": 57941,
+   "prompt": "VFX reference sheet for a gritty film: nine separate photographs of small puffs of gun smoke arranged in three rows and three columns with wide empty black gaps between them. Each puff is a soft, torn, wispy cloud of pale grey smoke with curling edges and thin see-through parts, lit from one side. First row: dense fresh puffs. Second row: puffs being stretched sideways. Third row: thin fading wisps. All nine have clearly different shapes. Pure solid black background, nothing else in the picture. Realistic high-speed photograph, high contrast, sharp torn edges, no lens flare, no star shape, no perfect circles, no glow halo, no hands, no text, no letters, no numbers.",
+   "cuts": [
+    {
+     "box": [
+      42,
+      58,
+      308,
+      310
+     ]
+    },
+    {
+     "box": [
+      720,
+      60,
+      970,
+      306
+     ]
+    },
+    {
+     "box": [
+      385,
+      62,
+      636,
+      297
+     ]
+    },
+    {
+     "box": [
+      32,
+      395,
+      286,
+      628
+     ]
+    },
+    {
+     "box": [
+      366,
+      414,
+      643,
+      622
+     ]
+    },
+    {
+     "box": [
+      703,
+      418,
+      962,
+      620
+     ]
+    }
+   ]
+  },
+  {
+   "name": "wisp",
+   "image": "smoke.png",
+   "kind": "matter",
+   "gain": 1.6,
+   "scale": 0.42,
+   "seed": 57941,
+   "cuts": [
+    {
+     "box": [
+      50,
+      715,
+      280,
+      905
+     ],
+     "anchor": [
+      165.0,
+      893
+     ]
+    },
+    {
+     "box": [
+      415,
+      718,
+      615,
+      900
+     ],
+     "anchor": [
+      515.0,
+      888
+     ]
+    },
+    {
+     "box": [
+      750,
+      725,
+      935,
+      905
+     ],
+     "anchor": [
+      842.5,
+      893
+     ]
+    }
+   ]
+  },
+  {
+   "name": "dust",
+   "image": "impact.png",
+   "kind": "matter",
+   "gain": 1.35,
+   "scale": 0.42,
+   "seed": 57951,
+   "prompt": "VFX reference sheet for a gritty film: four separate high-speed photographs of a bullet striking a concrete wall, side view, stacked in four rows with wide empty black gaps between the rows. In every row the wall is off the picture at the left edge, and dust and debris burst out of one point at the left edge toward the right. Each burst is a ragged cone of pale grey concrete dust, with small dark stone chips flying ahead of it, dense at the left and thin and torn at the right. The four bursts have clearly different shapes, from narrow and fast to wide and slow. No fire. Pure solid black background, nothing else in the picture. Realistic high-speed photograph, high contrast, sharp torn edges, no lens flare, no star shape, no perfect circles, no glow halo, no hands, no text, no letters, no numbers.",
+   "cuts": [
+    {
+     "box": [
+      197,
+      52,
+      482,
+      184
+     ],
+     "wall": true,
+     "anchor": [
+      197,
+      115
+     ]
+    },
+    {
+     "box": [
+      197,
+      312,
+      575,
+      452
+     ],
+     "wall": true,
+     "anchor": [
+      197,
+      372
+     ]
+    },
+    {
+     "box": [
+      197,
+      540,
+      715,
+      718
+     ],
+     "wall": true,
+     "anchor": [
+      197,
+      625
+     ]
+    },
+    {
+     "box": [
+      197,
+      806,
+      645,
+      984
+     ],
+     "wall": true,
+     "anchor": [
+      197,
+      890
+     ]
+    }
+   ]
+  },
+  {
+   "name": "splash",
+   "image": "splash.png",
+   "kind": "matter",
+   "gain": 2.4,
+   "scale": 0.42,
+   "seed": 57961,
+   "prompt": "VFX reference sheet for a gritty film: four separate high-speed photographs of a bullet striking a shallow puddle, side view, stacked in four rows with wide empty black gaps between the rows. In every row a thin crown of water jumps straight up from one point on an invisible flat surface: a narrow torn column of clear water in the middle, thin broken sheets of water at the sides, many separate drops in the air, bright cold highlights. The four splashes have clearly different shapes and heights. Pure solid black background, nothing else in the picture. Realistic high-speed photograph, high contrast, sharp torn edges, no lens flare, no star shape, no perfect circles, no glow halo, no hands, no text, no letters, no numbers.",
+   "cuts": [
+    {
+     "box": [
+      325,
+      24,
+      660,
+      212
+     ],
+     "anchor": [
+      510,
+      204
+     ]
+    },
+    {
+     "box": [
+      425,
+      290,
+      620,
+      456
+     ],
+     "anchor": [
+      519,
+      447
+     ]
+    },
+    {
+     "box": [
+      385,
+      522,
+      640,
+      662
+     ],
+     "anchor": [
+      519,
+      653
+     ]
+    },
+    {
+     "box": [
+      385,
+      722,
+      668,
+      990
+     ],
+     "anchor": [
+      520,
+      981
+     ]
+    }
+   ]
+  },
+  {
+   "name": "scar_concrete",
+   "image": "holes.png",
+   "kind": "scar",
+   "scale": 0.3,
+   "seed": 57971,
+   "cuts": [
+    {
+     "box": [
+      415,
+      66,
+      590,
+      204
+     ]
+    },
+    {
+     "box": [
+      115,
+      100,
+      215,
+      180
+     ]
+    },
+    {
+     "box": [
+      784,
+      108,
+      886,
+      200
+     ]
+    }
+   ],
+   "prompt": "Reference sheet of battle damage for a gritty film: nine separate small bullet scars arranged in three rows and three columns with wide empty gaps between them, on a plain flat pure white background. First row: three bullet pits in concrete, dark ragged hole in the middle, chipped pale rim, thin short cracks. Second row: three bullet dents in steel, dark hole with a bright torn metal lip and grey scorched ring. Third row: three bullet holes in wood, dark hole with long pale splinters along the grain. Seen straight from the front, realistic, high contrast, all nine different, isolated on white, no wall texture around them, no text, no letters, no numbers."
+  },
+  {
+   "name": "scar_metal",
+   "image": "holes.png",
+   "kind": "scar",
+   "scale": 0.3,
+   "seed": 57971,
+   "cuts": [
+    {
+     "box": [
+      440,
+      408,
+      585,
+      552
+     ]
+    },
+    {
+     "box": [
+      102,
+      410,
+      248,
+      554
+     ]
+    },
+    {
+     "box": [
+      764,
+      414,
+      904,
+      562
+     ]
+    }
+   ]
+  },
+  {
+   "name": "scar_wood",
+   "image": "holes.png",
+   "kind": "scar",
+   "scale": 0.3,
+   "seed": 57971,
+   "cuts": [
+    {
+     "box": [
+      415,
+      690,
+      610,
+      940
+     ]
+    },
+    {
+     "box": [
+      84,
+      690,
+      288,
+      938
+     ]
+    },
+    {
+     "box": [
+      740,
+      694,
+      934,
+      944
+     ]
+    }
+   ]
+  }
+ ]
+}

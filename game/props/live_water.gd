@@ -58,6 +58,15 @@ func rect() -> Rect2:
 	return Rect2(global_position + Vector2(-width * 0.5, -SHOCK_HEIGHT), Vector2(width, SHOCK_HEIGHT))
 
 
+## 水面的左右範圍與高度（子彈打到時濺水花）。
+func water_span() -> Vector2:
+	return Vector2(global_position.x - width * 0.5, global_position.x + width * 0.5)
+
+
+func surface_y() -> float:
+	return global_position.y
+
+
 func is_live() -> bool:
 	return state == State.LIVE
 
@@ -85,7 +94,12 @@ func calm() -> void:
 	queue_redraw()
 
 
+func _enter_tree() -> void:
+	WaterSurfaces.add(self)
+
+
 func _exit_tree() -> void:
+	WaterSurfaces.remove(self)
 	HazardZones.unregister(self)
 
 
