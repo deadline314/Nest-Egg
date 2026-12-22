@@ -12,7 +12,7 @@
 
 ## 一、要修，依建議順序
 
-還有 49 張有假字或錯字、3 張太小讀不出來。全部是裝飾，沒有非讀不可的字，都不用改關卡資料。沒寫處理方式的，一律改成同位置、同顏色的短線條，不留大片空白。過場背景正在一場一場換成從關卡照的，所以只當過場背景用的立繪排到最後：換完還有人引用的再修，沒人引用的移到第五節。
+還有 39 張有假字或錯字、2 張太小讀不出來。全部是裝飾，沒有非讀不可的字，都不用改關卡資料。沒寫處理方式的，一律改成同位置、同顏色的短線條，不留大片空白。過場背景正在一場一場換成從關卡照的，所以只當過場背景用的立繪排到最後：換完還有人引用的再修，沒人引用的移到第五節。
 
 ### 第 1 批：當舖（每一章都看得到）
 
@@ -37,17 +37,6 @@
 
 | 圖檔 | 用在哪裡 | 字的內容 | 判定 | 處理 |
 |---|---|---|---|---|
-| `art/environment/scene_props/dock_warehouse/dock_warehouse__float_drum_crate.png` | ch1_warehouse 第 106 欄；ch2_loading 第 68 欄 | 木箱上假英文與假印章 | 假字或錯字 |  |
-| `art/environment/scene_props/dock_warehouse/dock_warehouse__wrapped_pallets.png` | ch1_vault 第 33 欄；ch1_warehouse 第 8 欄；ch2_loading 第 36 欄 | 紙箱印章與標籤約 5 處假字 | 假字或錯字 |  |
-| `art/environment/scene_props/mezzanine/mezzanine__exhaust_fan.png` | ch1_warehouse 第 120 欄；ch3_mezzanine 第 52 欄 | 中心銘牌一行假英文 | 假字或錯字 |  |
-| `art/environment/scene_props/yong_hideout/yong_hideout__ledger_wall.png` | ch2_ledger_office 第 34 欄 | 書背直書假字 | 假字或錯字 |  |
-| `art/environment/scene_props/yong_hideout/yong_hideout__money_sacks.png` | ch2_ledger_front 第 38 欄 | 吊牌假字與假數字 | 假字或錯字 |  |
-| `art/environment/scene_props/mezzanine/mezzanine__abandoned_cart.png` | ch1_vault 第 90 欄；ch1_warehouse 第 112 欄 | 推車掛牌上的紅色假字 | 假字或錯字 | 和下一列同一塊牌子，一起修 |
-| `art/environment/scene_props/weapon_mounts/weapon_mounts__cart_deck.png` | 推車雷射炮、推車軌道炮的底座 | 推車掛牌上的紅色假字 | 假字或錯字 | 和上一列同一塊牌子，一起修 |
-| `art/environment/scene_props/dock_warehouse/dock_warehouse__bridge_lever.png` | ch2_loading 第 93 欄；ch5_gray_path 第 46 欄 | 壓力錶裡一個看不懂的數字 | 太小讀不出來 |  |
-| `art/environment/scene_props/yong_hideout/yong_hideout__ledger_cabinet.png` | ch2_ledger_office 第 53 欄 | 書背標籤的假字 | 假字或錯字 |  |
-| `art/environment/scene_props/revival_room/revival_room__steel_locker.png` | 借給 sluice_hall__maintenance_locker 用：ch1_vault、ch3_pump | 小窗裡的假數字 | 假字或錯字 |  |
-| `art/environment/scene_props/abandoned_factory/abandoned_factory__power_panel.png` | ch1_vault 第 44 欄；ch4_factory_cleaning 第 76 欄等六區；ch6_broadcast_outside 第 45 欄 | 開關旁的假數字、圈起來的假字母 | 假字或錯字 |  |
 
 ### 第 6 批：第三章
 
@@ -209,6 +198,17 @@
 | `art/environment/scene_props/accounting_lobby/accounting_lobby__contract_stand.png` | 線條 |
 | `art/environment/scene_props/ali_kitchen/ali_kitchen__recipe_notes.png` | 線條 |
 | `art/environment/scene_props/rent_window_contacts/window_painted_front.png` | 線條 |
+| `art/environment/scene_props/dock_warehouse/dock_warehouse__float_drum_crate.png` | 無 |
+| `art/environment/scene_props/dock_warehouse/dock_warehouse__wrapped_pallets.png` | 無 |
+| `art/environment/scene_props/mezzanine/mezzanine__exhaust_fan.png` | 無 |
+| `art/environment/scene_props/dock_warehouse/dock_warehouse__bridge_lever.png` | 無 |
+| `art/environment/scene_props/revival_room/revival_room__steel_locker.png` | 無 |
+| `art/environment/scene_props/yong_hideout/yong_hideout__ledger_wall.png` | 線條 |
+| `art/environment/scene_props/yong_hideout/yong_hideout__ledger_cabinet.png` | 線條 |
+| `art/environment/scene_props/yong_hideout/yong_hideout__money_sacks.png` | 線條 |
+| `art/environment/scene_props/mezzanine/mezzanine__abandoned_cart.png` | 線條 |
+| `art/environment/scene_props/weapon_mounts/weapon_mounts__cart_deck.png` | 線條 |
+| `art/environment/scene_props/abandoned_factory/abandoned_factory__power_panel.png` | 線條 |
 
 ## 三、正確，保留
 
