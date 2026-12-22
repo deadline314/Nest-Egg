@@ -6,48 +6,6 @@
  },
  "images": [
   {
-   "id": "pawnshop_front",
-   "kind": "scene",
-   "style": "scene",
-   "seed": 9374,
-   "gen": [
-    1536,
-    864
-   ],
-   "px": [
-    1536,
-    864
-   ],
-   "out": "art/environment/scenes/pawnshop_front.webp",
-   "glow": "bulb",
-   "grade": {
-    "brightness": 0.95,
-    "saturation": 1.0
-   },
-   "prompt": "Interior of a cramped old pawnshop at night seen straight from the front: a long dark wooden counter across the middle with a brass cash register, wooden shelves reaching the ceiling on both walls crammed with odd objects (clocks, lamps, guitars, tools, jars) each with a small hand-written paper tag, a hanging wooden sign over the counter, a rainy glass shop door on the right with cold blue street neon outside, a bare hanging bulb giving warm orange light, a few dark water stains on the ceiling, warm orange and dark brown inside against cold blue outside, cosy cluttered and lived-in."
-  },
-  {
-   "id": "pawnshop_kitchen",
-   "kind": "scene",
-   "style": "scene",
-   "seed": 8245,
-   "gen": [
-    1536,
-    864
-   ],
-   "px": [
-    1536,
-    864
-   ],
-   "out": "art/environment/scenes/pawnshop_kitchen.webp",
-   "glow": "bulb",
-   "grade": {
-    "brightness": 0.95,
-    "saturation": 1.0
-   },
-   "prompt": "Interior of a tiny old kitchen behind a pawnshop at night seen from the front: worn green-tiled walls, a small iron stove with a kettle on the left, a narrow wooden dining table with two chairs in the middle, a small rain-streaked window on the right showing dark blue night, a single hanging bulb with a paper shade giving soft warm yellow light, hanging pans on the wall, a calendar nailed to the wall, wooden plank floor, quiet cosy and a little sad, warm yellow and green palette with cold blue at the window."
-  },
-  {
    "id": "basement_door",
    "kind": "scene",
    "style": "scene",
@@ -109,27 +67,6 @@
     "saturation": 1.0
    },
    "prompt": "Interior of a huge dim dockside container warehouse at night seen from the front: stacked rusty shipping containers in orange and teal along the back wall, a steel overhead gantry rail with hanging chains, two large industrial sluice gates with wheels on the left and right side walls, a row of caged wall lamps, steel catwalk, a concrete floor covered with a thin layer of dark water at the bottom, red warning lamps, cold white searchlight beams cutting through light haze, industrial and tense."
-  },
-  {
-   "id": "anchor_phone_booth",
-   "kind": "scene",
-   "style": "scene",
-   "seed": 5870,
-   "gen": [
-    1536,
-    864
-   ],
-   "px": [
-    1536,
-    864
-   ],
-   "out": "art/environment/scenes/anchor_phone_booth.webp",
-   "glow": "cyan",
-   "grade": {
-    "brightness": 0.95,
-    "saturation": 1.0
-   },
-   "prompt": "A quiet rainy back-street corner at night seen from the front: a plain dark brick wall with a closed metal shutter and a pipe, wet asphalt road with shallow puddles in the bottom fifth, one dim street lamp at the left, a weak cyan-teal glow spilling from the right edge of the picture onto the wet ground, steady rain, empty and lonely, dark blue-grey with a cyan accent."
   },
   {
    "id": "revival_lounge",

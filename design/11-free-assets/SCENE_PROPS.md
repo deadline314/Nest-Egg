@@ -65,7 +65,7 @@
 - 章：1（變體 2～9）　類型：據點
 - 畫面：貨架到天花板，每件東西都貼著手寫標籤；櫃台、工作檯、招牌「什麼都收，不收命」；屋頂漏水滴進一個桶；暖黃燈。
 - 色調與光：暖橙（當舖）對冷藍（窗外的街）；夜、中雨；黃燈與窗外霓虹對比最強。
-- 背景：完成（`art/environment/scenes/pawnshop_front.webp`）
+- 背景：過場用關卡照下來的 `art/environment/stages/ch1_pawnshop_shop.webp` 等各章的 `*_shop`、`*_counter`（NE-575）；舊的場景立繪已刪
 - 狀態變體：1 完整（貨架滿、標籤整齊、漏水桶）→ 2 標籤開始有空白 → 3 老 K 留的飯 → 4 安靜、收音機放著歌 → 5 調查現場（抽屜全開、標籤被翻）→ 6 暖色浴室另立場景 → 7 空 → 8 水到膝蓋、標籤漂在水上 → A 結局標籤泡掉一半。
 
 | id | 中文名 | 一句話 | 尺寸 | 狀態 |
@@ -81,6 +81,7 @@
 | `pawnshop_front__arms_workbench` | 武器改裝工作檯 | 當舖後面的改裝工作檯：台鉗、零件盤、槍械零件與一盞檯燈；教學場景。 | 1.05 m | 完成 |
 | `pawnshop_front__locked_ledger_box` | 鎖著的帳本匣 | 老 K 那本鎖著的帳：黑色的皮匣與黃銅鎖；一成手續費都記在這裡。 | 0.45 m | 完成 |
 | `pawnshop_front__open_notebook` | 攤開的筆記本 | 第六章回到當舖後攤在櫃台左端；靠近可以看老K寫了什麼（ST-78）。 | 0.15 m | 完成 |
+| `pawnshop_front__fee_ledger_flat` | 攤平的手續費總帳 | 第五章攤在當舖櫃台右端的總帳；地下室那本立著的是 `basement__fee_ledger`。由 `tools/assets/lay_fee_ledger_flat.py` 從那張壓平。 | 0.12 m | 完成 |
 | `pawnshop_front__door_notice` | 門縫下的查驗通知 | 折成三折的白紙，第五章拒絕葉以後出現在前門邊，讀過就收走（ST-79）。 | 0.2 m | 完成 |
 
 ## 當舖廚房（`pawnshop_kitchen`）
@@ -88,7 +89,7 @@
 - 章：1（變體 3）　類型：據點
 - 畫面：小廚房：爐上燒水的壺、兩副碗筷、窄窄的桌子、窗外的雨；晚飯。
 - 色調與光：暖黃的小燈，窗外冷藍；整個畫面最溫暖、最小的一間。
-- 背景：完成（`art/environment/scenes/pawnshop_kitchen.webp`）
+- 背景：過場用關卡照下來的 `art/environment/stages/ch3_kitchen.webp` 等各章的 `*_kitchen`（NE-575）；舊的場景立繪已刪
 - 狀態變體：1 晚飯、水燒乾了 → 3 老 K 留的飯，標籤寫著「今天的」，字跡抖。
 
 | id | 中文名 | 一句話 | 尺寸 | 狀態 |
@@ -215,7 +216,7 @@
 - 章：1 起（每章）　類型：探索（存檔點）
 - 畫面：發光的老式電話亭，玻璃有雨痕，青色的光；死後在這裡醒來。
 - 色調與光：夜、雨；一小塊青色冷光（電話亭）在深藍灰的巷口，積水反光。
-- 背景：完成（`art/environment/scenes/anchor_phone_booth.webp`）
+- 背景：過場用關卡照下來的 `art/environment/stages/ch2_market_booth.webp`、`ch5_phone_alley.webp`（NE-575）；舊的場景立繪已刪
 - 狀態變體：1 起每章的存檔點；6 沈望的電話（暴雨中）；9 最後一座亭子，話筒的聲音換了。
 
 | id | 中文名 | 一句話 | 尺寸 | 狀態 |

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://61v8t0qrojuq"
-path="res://.godot/imported/pawnshop_kitchen_morning.webp-60c531ec59110bf650e6469d11de7fcd.ctex"
+uid="uid://420gqvk7hant"
+path="res://.godot/imported/pawnshop_front__fee_ledger_flat_n.png-935466d4d380a888d6c34a493c24363a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/scenes/pawnshop_kitchen_morning.webp"
-dest_files=["res://.godot/imported/pawnshop_kitchen_morning.webp-60c531ec59110bf650e6469d11de7fcd.ctex"]
+source_file="res://art/environment/scene_props/pawnshop_front/pawnshop_front__fee_ledger_flat_n.png"
+dest_files=["res://.godot/imported/pawnshop_front__fee_ledger_flat_n.png-935466d4d380a888d6c34a493c24363a.ctex"]
 
 [params]
 
@@ -36,5 +36,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=112
 detect_3d/compress_to=1

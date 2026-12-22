@@ -7,7 +7,6 @@ extends ScenarioBase
 ## 玩家站在背景前、敵人在玩家前方 ENEMY_DISTANCE 像素；背景只乘光影預設的背景色調（背景圖本身已畫好光影），其餘與遊戲內相同。
 
 const MAP_PATH := "res://data/lighting_preview/scenes.json"
-const BACKGROUND_DIR := "res://art/environment/scenes"
 const LIGHTING_DIR := "res://data/lighting"
 const ENEMY_DISTANCE := 96.0
 ## 場景背景預覽時保留的世界節點（其餘的後牆、裝飾、道具都隱藏）。
@@ -65,7 +64,11 @@ static func validate() -> PackedStringArray:
 
 
 static func has_background(scene_id: String) -> bool:
-	return ResourceLoader.exists("%s/%s.webp" % [BACKGROUND_DIR, scene_id])
+	return ResourceLoader.exists(_background_path(scene_id))
+
+
+static func _background_path(scene_id: String, suffix: String = "") -> String:
+	return "res://art/environment/%s%s.webp" % [scene_id if scene_id.contains("/") else "scenes/" + scene_id, suffix]
 
 
 static func _presets() -> Dictionary:
@@ -80,7 +83,7 @@ static func _presets() -> Dictionary:
 
 func _measure(lighting_id: String, scene_id: String) -> void:
 	if not has_background(scene_id):
-		print("%-16s %-20s 待背景（%s/%s.webp 還沒有）" % [lighting_id, scene_id, BACKGROUND_DIR, scene_id])
+		print("%-16s %-20s 待背景（%s 還沒有）" % [lighting_id, scene_id, _background_path(scene_id)])
 		return
 	await open_arena("%s/%s.tres" % [LIGHTING_DIR, lighting_id], 8.0)
 	var backdrop := _install_background(scene_id)
@@ -106,7 +109,7 @@ func _measure(lighting_id: String, scene_id: String) -> void:
 	var ok := player_contrast >= ContrastProbe.MIN_PLAYER_CONTRAST and enemy_contrast >= ContrastProbe.MIN_ENEMY_CONTRAST
 	_failed = _failed or not ok
 	print("%-16s %-20s %-8.2f %-8.2f %-8.2f %s" % [lighting_id, scene_id, player_contrast, enemy_contrast, empty_contrast, "OK" if ok else "對比不足（門檻 %.2f / %.2f）" % [ContrastProbe.MIN_PLAYER_CONTRAST, ContrastProbe.MIN_ENEMY_CONTRAST]])
-	capture("lighting_%s_%s" % [lighting_id, scene_id])
+	capture("lighting_%s_%s" % [lighting_id, scene_id.get_file()])
 	backdrop.queue_free()
 	await finish()
 
@@ -125,12 +128,12 @@ func _install_background(scene_id: String) -> CanvasLayer:
 	var size := get_viewport().get_visible_rect().size
 	var tint: Color = level._lighting.current.background_tint
 	var sprite := Sprite2D.new()
-	sprite.texture = load("%s/%s.webp" % [BACKGROUND_DIR, scene_id]) as Texture2D
+	sprite.texture = load(_background_path(scene_id)) as Texture2D
 	sprite.centered = false
 	sprite.scale = size / Vector2(sprite.texture.get_size())
 	sprite.modulate = tint
 	layer.add_child(sprite)
-	var glow_path := "%s/%s_glow.webp" % [BACKGROUND_DIR, scene_id]
+	var glow_path := _background_path(scene_id, "_glow")
 	if ResourceLoader.exists(glow_path):
 		var glow := Sprite2D.new()
 		glow.texture = load(glow_path) as Texture2D

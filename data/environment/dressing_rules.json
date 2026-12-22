@@ -703,6 +703,7 @@
   "pawnshop_front__crate_pile": "floor_item",
   "pawnshop_front__fare_jar": "small_item",
   "pawnshop_front__open_notebook": "small_item",
+  "pawnshop_front__fee_ledger_flat": "small_item",
   "pawnshop_front__door_notice": "small_item",
   "pawnshop_front__leak_bucket": "floor_item",
   "pawnshop_front__locked_ledger_box": "small_item",

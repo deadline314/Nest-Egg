@@ -620,7 +620,7 @@ func _test_stages() -> void:
 	check(broken == null, "缺欄位的圖層回傳 null 而不是崩潰")
 	check(StageLayers.create({"kind": "nonsense"}, "test_bad_cutscene 圖層") == null, "未知圖層種類回傳 null")
 	# 窗光閃爍（life）只能用在小面積的層：整張背景開了它會變成一格一格忽明忽暗的方塊。
-	var scene_art := "res://art/environment/scenes/pawnshop_front.webp"
+	var scene_art := "res://art/environment/scenes/neon_market.webp"
 	check(StageLibrary.life_covers_stage({"path": scene_art, "source_width": 1280, "scale": 0.5, "life": true}), "整張背景開 life 會被抓到")
 	check(not StageLibrary.life_covers_stage({"path": scene_art, "source_width": 1280, "scale": 0.5}), "沒開 life 的背景沒有問題")
 	check(not StageLibrary.life_covers_stage({"path": scene_art, "source_width": 1280, "scale": 0.1, "life": true}), "小面積的層可以開 life")

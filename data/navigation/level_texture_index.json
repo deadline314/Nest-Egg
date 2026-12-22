@@ -5191,7 +5191,7 @@
 		"res://data/levels/ch5_pawnshop.tres": {
 			"layout": "res://data/levels/ch5_pawnshop_map.json",
 			"level_sha256": "1ed44995f50cd2086d5c0fd7332bc56dc5fdfc65d0fef8cdbf928fa35db2c04c",
-			"layout_sha256": "93077d32338078cfbb0f959bfc9e4bd575b527dc21d74ec2e79ec2c1661a6d30",
+			"layout_sha256": "5469c5e24ed0686bb5ec13cb809415318194fbd5da3d6dc8c32ddb5b3096973f",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall_n.png": false,
@@ -5262,9 +5262,9 @@
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_glow.png": false,
-				"res://art/environment/scene_props/basement/basement__fee_ledger.png": true,
-				"res://art/environment/scene_props/basement/basement__fee_ledger_n.png": false,
-				"res://art/environment/scene_props/basement/basement__fee_ledger_glow.png": false,
+				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__fee_ledger_flat.png": true,
+				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__fee_ledger_flat_n.png": false,
+				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__fee_ledger_flat_glow.png": false,
 				"res://art/environment/scene_props/recording_booth/recording_booth__script_sheets.png": true,
 				"res://art/environment/scene_props/recording_booth/recording_booth__script_sheets_n.png": false,
 				"res://art/environment/scene_props/recording_booth/recording_booth__script_sheets_glow.png": false,

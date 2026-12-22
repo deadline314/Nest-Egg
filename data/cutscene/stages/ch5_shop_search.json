@@ -123,14 +123,14 @@
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scene_props/basement/basement__fee_ledger.png",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__fee_ledger_flat.png",
    "pos": [
-    265.0,
-    228.0
+    257.0,
+    246.0
    ],
-   "scale": 0.1254,
+   "scale": 0.125,
    "filter": "linear",
-   "source_width": 279,
+   "source_width": 224,
    "support": "放在那張桌子上，和關卡同一個位置",
    "actor_slot": 1
   },

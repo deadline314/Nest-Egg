@@ -2,7 +2,7 @@
 
 關卡的餐桌連同椅子和碗筷畫在同一張圖，爐子上的水壺也畫死在圖裡。過場裡人要把椅子拉出來坐、把碗推過桌子、把水壺提去裝水，
 所以照原圖的像素拆開；沒有重畫，只有被擋住的窄條（桌腳後面的椅面、椅子後面的桌腳、水壺後面的煙囪）用旁邊的像素接起來。
-關卡仍用原圖。原圖改了就重跑：python tools/assets/split_kitchen_props.py
+關卡仍用原圖；只有椅背那兩對螢光直條改成木頭色，直接寫回原圖。原圖改了就重跑：python tools/assets/split_kitchen_props.py
 """
 from __future__ import annotations
 
@@ -23,6 +23,8 @@ RAILS = ((140, 147), (152, 160))         # 椅腳間的兩根橫木
 CHAIR_FRONT_LEG = 110                    # 前椅腳從這裡開始
 TABLE_LEG, TABLE_BACK_LEG = (68, 89), (93, 108)
 TABLE_LEFT, APRON_BOTTOM = 49, 87
+CHAIR_BACK = (4, 42, 18, 82)             # 椅背的直條：左、右、上、下（右椅翻過來量）
+SLAT_WOOD = (226, 158, 104)              # 椅背旁邊那兩根木條的亮面
 BOWL = (87, 143, 33, 57)                 # 左邊那個碗（不含架在上面的筷子）：左、右、上、下
 BOWL_LEFT, COVER_LEFT = 87, 82           # 兩個碗的左緣（右邊那個在翻過來的圖上）
 BOWL_OUTLINE = ((0, 0), (55, 0), (51, 8), (43, 16), (39, 18), (38, 22), (17, 22), (16, 18), (12, 16), (4, 8))
@@ -80,6 +82,17 @@ def _clear_side(table: np.ndarray) -> None:
     _bridge(table, BOWL_FOOT[0], BOWL_FOOT[1], BOWL_FOOT[2], BOWL[3])
 
 
+def _wood_slats(table: np.ndarray) -> None:
+    """椅背的直條原本畫成螢光紫與螢光青，改成旁邊的木頭色；亮暗照原本的筆觸。已經是木頭色就不動。"""
+    left, right, top, bottom = CHAIR_BACK
+    for side in (table[top:bottom, left:right], table[top:bottom, ::-1][:, left:right]):
+        rgb = side[..., :3]
+        high, low = rgb.max(axis=2), rgb.min(axis=2)
+        neon = (high - low > 24.0) & (rgb[..., 2] > rgb[..., 0] * .8) & (side[..., 3] > 0)
+        lit = np.power(high[neon] / 255.0, 1.25)[:, None]
+        rgb[neon] = np.array(SLAT_WOOD, np.float32) * lit * .82
+
+
 def bowl(table: np.ndarray, left: int) -> np.ndarray:
     top, bottom = BOWL[2:]
     out = table[top:bottom, left:left + BOWL[1] - BOWL[0]].copy()
@@ -133,6 +146,8 @@ def _save(name: str, pixels: np.ndarray) -> None:
 def main() -> None:
     table = _load("pawnshop_kitchen__dining_table", TABLE_SIZE)
     table_normal = _load("pawnshop_kitchen__dining_table_n", TABLE_SIZE)
+    _wood_slats(table)
+    Image.fromarray(table.round().astype(np.uint8), "RGBA").save(SOURCE / "pawnshop_kitchen__dining_table.png")
     mirrored = table[:, ::-1].copy()
     _save_with_normal("chair_left", chair(table), table[:, :CHAIR_RIGHT], table_normal[:, :CHAIR_RIGHT])
     _save_with_normal("chair_right", chair(mirrored)[:, ::-1], table[:, -CHAIR_RIGHT:], table_normal[:, -CHAIR_RIGHT:])

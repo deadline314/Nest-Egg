@@ -128,8 +128,7 @@ static func _check_haze(suite: TestSuite) -> void:
 ## 過場舞台：同一張圖自動有同樣的動態，不用改舞台資料；資料寫錯的圖維持靜止。
 static func _check_stage(suite: TestSuite) -> void:
 	var market := "res://art/environment/scenes/neon_market.webp"
-	for path: String in [market, "res://art/environment/scenes/pawnshop_front.webp"]:
-		suite.check(not ArtMotion.for_image(path).is_empty() and ResourceLoader.exists(path), "%s says which part of the picture moves" % path.get_file())
+	suite.check(not ArtMotion.for_image(market).is_empty() and ResourceLoader.exists(market), "%s says which part of the picture moves" % market.get_file())
 	var layer := StageLayers.create({"kind": "sprite", "path": market, "pos": [0, 0], "scale": 0.5, "source_width": 1536}, "living props") as Sprite2D
 	var material := layer.material as ShaderMaterial
 	suite.check(material != null and int(material.get_shader_parameter(&"part_count")) >= 10 and int(material.get_shader_parameter(&"flicker_count")) >= 4, "the painted lanterns sway and the painted neon flickers on every stage that uses the picture")

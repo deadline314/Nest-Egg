@@ -6428,6 +6428,7 @@
    }
   },
   "pawnshop_kitchen__dining_table": {
+   "_說明": "字清完以後還要跑 tools/assets/split_kitchen_props.py（椅背直條改木頭色、拆成過場部件），結果的雜湊是跑完的。",
    "texture": "art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__dining_table.png",
    "source_sha256": "4af9c5ebfbc452cb3e4209df9b8a19d4c029604f010045386e9bc5cf1d2f547c",
    "source_commit": "80cb60bc3",
@@ -6542,7 +6543,7 @@
     }
    ],
    "result_sha256": {
-    "pawnshop_kitchen__dining_table.png": "511a666610a8702ffc24bdea27b717abaad90b87cba41b5020f4cf11fdc30323",
+    "pawnshop_kitchen__dining_table.png": "91348670ce18149080ef45cfee58c44d91590ca425335a1ac5240343988c4eb2",
     "pawnshop_kitchen__dining_table_n.png": "098a22a512e3841655d61e65634b9bb15fe6ab3c5408a367899ccc04f65f9be3"
    }
   },

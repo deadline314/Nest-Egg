@@ -15,6 +15,7 @@ def gate_counter_objects(npcs):
 
 
 def stage_counter(area):
-    # The register sprite includes a lamp. The usable surface sits 16 world units below the sprite top.
-    area.prop("basement__fee_ledger", FEE_OBJECTS["fee_ledger"][1], dx=-8.5, dy=-20, support="prop",
-              support_id="pawnshop_front__counter_register", support_x=52, support_dy=16)
+    # The register sprite includes a lamp. The usable surface is 14 to 18 world units below the
+    # sprite top; the open book lies flat between the lamp foot and the right end of the counter.
+    area.prop("pawnshop_front__fee_ledger_flat", FEE_OBJECTS["fee_ledger"][1], dx=-12.5, dy=-18.5, support="prop",
+              support_id="pawnshop_front__counter_register", support_x=52, support_dy=17.5)

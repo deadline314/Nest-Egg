@@ -52,8 +52,7 @@
 
 | 圖檔 | 用在哪裡 | 字的內容 | 判定 | 處理 |
 |---|---|---|---|---|
-| `art/environment/scenes/pawnshop_front.webp` | 過場舞台 ch1_pawnshop_front、ch4_pawnshop_return、ch5_offer_counter、ch5_shop_search | 吊著的木匾兩行假字；約 14 張價目紙條、左上相框一行假字 | 假字或錯字 | 等過場線 |
-| `art/environment/scenes/pawnshop_front_morning.webp` | 過場舞台 ch2_pawnshop_counter、ch4_counter_note | 同上（早晨版） | 假字或錯字 | 等過場線 |
+| `art/environment/scenes/pawnshop_front_morning.webp` | 只當估價小遊戲背景的來源圖（模糊過，讀不到字） | 吊著的木匾、價目紙條的假字 | 假字，遊戲裡不直接用 | — |
 | `art/environment/stages/old_k_shop.webp` | 過場舞台 old_k_shop | 窗外 3 塊發光招牌假字；屋內箱子、紙張是線條 | 假字或錯字 | 等過場線 |
 | `art/environment/scenes/market_day_rain_set.webp` | 過場舞台 ch2_collection_desk、ch2_market_pass | 兩張紅色海報、春聯 | 太小讀不出來 | 等過場線 |
 | `art/environment/scenes/clinic.webp` | 過場舞台 ch3_clinic_counter | 牆上告示「?店?」與假圖示；門牌一個假符號 | 假字或錯字 | 等過場線 |
@@ -397,8 +396,6 @@
 | `art/environment/scenes/market_rent_window.webp` | 過場舞台 ch2_rent_window |
 | `art/environment/scenes/market_rent_window_set.webp` | 過場舞台 ch2_rent_window |
 | `art/environment/scenes/nursing_ward.webp` | 過場舞台 ch4_bedside_tap |
-| `art/environment/scenes/pawnshop_kitchen_contacts.png` | 過場舞台 ch1_pawnshop_kitchen、ch3_pawnshop_kitchen_morning |
-| `art/environment/scenes/pawnshop_kitchen_morning.webp` | 過場舞台 ch3_pawnshop_kitchen_morning |
 | `art/environment/scenes/prologue_harbor_rain.webp` | 過場舞台 rainy_harbor |
 | `art/environment/scenes/prologue_harbor_rain_front.png` | 過場舞台 rainy_harbor |
 | `art/environment/scenes/recording_booth.webp` |  |
@@ -427,7 +424,7 @@
 | `art/environment/scene_props/revival_room/revival_room__vitals_monitor.png` | 畫面上有假數字 | 假字或錯字 |
 | `art/environment/scene_props/tower_floors/tower_floors__ledger_wall_white.png` | 書背下緣的假字，像 81／S1 | 假字或錯字 |
 | `art/environment/scene_props/tower_garden/tower_garden__sundial.png` | 羅馬數字寫錯 | 假字或錯字 |
-| `art/environment/scenes/` 的 `harbor_street`、`neon_market`、`rain_chase_alley`、`harbor_plaza`、`dawn_noodle_stall`、`pawnshop_front_extended`、`nightmare_arena` | 招牌假字 | 假字或錯字 |
+| `art/environment/scenes/` 的 `harbor_street`、`neon_market`、`rain_chase_alley`、`harbor_plaza`、`dawn_noodle_stall`、`nightmare_arena` | 招牌假字 | 假字或錯字 |
 
 字正確但還沒用到的有 32 張，不另外列。
 | `art/environment/scene_props/broadcast_outside/broadcast_outside__relay_battery.png` | 警告牌三角形裡像字的筆劃 | 假字，沒有用到 |
@@ -443,7 +440,6 @@
 | `art/environment/scenes/mezzanine.webp` | 小牌子 | 假字，沒有用到 |
 | `art/environment/scenes/neon_market.webp` | 招牌假字 | 假字，沒有用到 |
 | `art/environment/scenes/nightmare_arena.webp` | 月曆上的假數字 | 假字，沒有用到 |
-| `art/environment/scenes/pawnshop_front_extended.webp` | 招牌假字 | 假字，沒有用到 |
 | `art/environment/scenes/rain_chase_alley.webp` | 招牌假字 | 假字，沒有用到 |
 | `art/environment/scenes/sluice_hall.webp` | 水位尺的假數字 | 假字，沒有用到 |
 | `art/environment/scenes/sunlit_district.webp` | 牆上的小記號 | 假字，沒有用到 |

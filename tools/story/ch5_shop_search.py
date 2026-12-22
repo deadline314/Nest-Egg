@@ -23,7 +23,7 @@ INSERT_RIGHT = INSERT_POS[0] + 1280 * INSERT_SCALE
 BLANK_FOCUS = (INSERT_POS[0] + 950 * INSERT_SCALE, INSERT_POS[1] + 420 * INSERT_SCALE)   # 空白的那張（貼圖 950, 420）
 
 DOOR = "basement_door__locked_iron_door"
-ON_COUNTER = ("pawnshop_front__locked_ledger_box", "basement__fee_ledger")
+ON_COUNTER = ("pawnshop_front__locked_ledger_box", "pawnshop_front__fee_ledger_flat")
 # 櫃台和檯面上的東西夾在演員之間：凜站在櫃台後面（第 0 組），腿被櫃台擋住
 LEVEL, _SHOP = shop_layers("ch5_pawnshop_shelves", replace={
     DOOR: {"id": "basement_door", "actor_slot": 3, "states": {"open": {"path": "res://art/environment/scene_props/basement_door/basement_door__iron_doorway_open.png"}}},

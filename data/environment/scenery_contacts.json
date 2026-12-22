@@ -9204,6 +9204,21 @@
       0.97727273
     ]
   },
+  "pawnshop_front__fee_ledger_flat": {
+    "spans": [
+      [
+        0.01339,
+        0.98661
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.02777778,
+      1.0,
+      1.0
+    ]
+  },
   "pawnshop_front__door_notice": {
     "spans": [
       [

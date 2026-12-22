@@ -54,7 +54,7 @@ static func _test_stage_textures(suite: TestSuite) -> void:
 		suite.check(changed and prop.texture is CanvasTexture and (prop.texture as CanvasTexture).normal_texture.resource_path == empty.get_basename() + "_n.png", "stage state swaps diffuse and its matching normal together")
 		suite.check(is_equal_approx(prop.texture.get_width() * prop.scale.x, width) and prop.material == null, "stage state preserves source width and reflective material")
 		prop.free()
-	var backdrop := StageLayers.create({"kind": "sprite", "path": "res://art/environment/scenes/pawnshop_kitchen_contacts.png", "pos": [0, 0]}, "BG57 baked") as Sprite2D
+	var backdrop := StageLayers.create({"kind": "sprite", "path": "res://art/environment/stages/ch3_reception_chair.png", "pos": [0, 0]}, "BG57 baked") as Sprite2D
 	suite.check(backdrop != null and not backdrop.texture is CanvasTexture and backdrop.material == LightKit.emissive_material(), "complete baked backplate keeps its original appearance even when a normal file exists")
 	if backdrop != null:
 		backdrop.free()
