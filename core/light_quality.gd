@@ -14,9 +14,9 @@ const DESCRIPTIONS: Dictionary[int, String] = {
 	Tier.HIGH: "全部光影效果，設計的完整畫面",
 }
 const SETTINGS: Dictionary[int, Dictionary] = {
-	Tier.LOW: {"render_lines": 540, "max_lights": 8, "shadow_lights": 1, "shadow_filter": Light2D.SHADOW_FILTER_NONE, "post_effects": 0.0, "volumetrics": false, "shaft_detail": 0.0, "normal_maps": false, "wall_shadow_lights": 0},
-	Tier.MEDIUM: {"render_lines": 810, "max_lights": 14, "shadow_lights": 2, "shadow_filter": Light2D.SHADOW_FILTER_PCF5, "post_effects": 0.0, "volumetrics": true, "shaft_detail": 0.5, "normal_maps": true, "wall_shadow_lights": 2},
-	Tier.HIGH: {"render_lines": 0, "max_lights": 24, "shadow_lights": 4, "shadow_filter": Light2D.SHADOW_FILTER_PCF5, "post_effects": 1.0, "volumetrics": true, "shaft_detail": 1.0, "normal_maps": true, "wall_shadow_lights": 4},
+	Tier.LOW: {"render_lines": 540, "max_lights": 8, "shadow_lights": 1, "shadow_filter": Light2D.SHADOW_FILTER_NONE, "post_effects": 0.0, "smooth_glow": false, "volumetrics": false, "shaft_detail": 0.0, "normal_maps": false, "wall_shadow_lights": 0},
+	Tier.MEDIUM: {"render_lines": 810, "max_lights": 14, "shadow_lights": 2, "shadow_filter": Light2D.SHADOW_FILTER_PCF5, "post_effects": 0.0, "smooth_glow": true, "volumetrics": true, "shaft_detail": 0.5, "normal_maps": true, "wall_shadow_lights": 2},
+	Tier.HIGH: {"render_lines": 0, "max_lights": 24, "shadow_lights": 4, "shadow_filter": Light2D.SHADOW_FILTER_PCF5, "post_effects": 1.0, "smooth_glow": true, "volumetrics": true, "shaft_detail": 1.0, "normal_maps": true, "wall_shadow_lights": 4},
 }
 
 
@@ -44,6 +44,11 @@ static func shadow_filter() -> Light2D.ShadowFilter:
 ## 後製顆粒與色差的倍率（0 = 關閉）。
 static func post_effects() -> float:
 	return SETTINGS[tier()]["post_effects"]
+
+
+## 泛光放大時多取樣幾次讓光暈更圓滑；低檔的畫面本來就要再放大一次，看不出差別（NE-581 逐點比對），省約 4%。
+static func smooth_glow() -> bool:
+	return SETTINGS[tier()]["smooth_glow"]
 
 
 static func volumetrics() -> bool:

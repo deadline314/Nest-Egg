@@ -85,6 +85,7 @@ func _screen_size() -> Vector2:
 func _apply_quality() -> void:
 	if not is_inside_tree():
 		return
+	RenderingServer.environment_glow_set_use_bicubic_upscale(LightQuality.smooth_glow())
 	_scale = scale_for(LightQuality.render_lines(), _screen_size().y)
 	if _scale >= 1.0:
 		_deactivate()
