@@ -257,22 +257,27 @@ func visible_cells(path: String, position: Vector2, world: Dictionary, radius :=
 		return result
 	var layout: LevelLayout = areas[path]["layout"]
 	var origin := Vector2i(position / layout.tile_size)
-	var blockers: Array[Rect2i] = []
-	for marker: Dictionary in areas[path]["markers"]:
-		if marker["kind"] != "secret_wall":
-			continue
-		var cell: Vector2i = marker["cell"]
-		var key := "breakable@%d,%d" % [cell.x, cell.y]
-		if world.get(key, false) == true:
-			continue
-		var dims: Vector2i = marker["resource"].size_tiles
-		blockers.append(Rect2i(cell - Vector2i(dims.x / 2, dims.y - 1), dims))
+	var blockers := secret_walls(path, world)
 	for y in range(maxi(0, origin.y - radius), mini(layout.height, origin.y + radius + 1)):
 		for x in range(maxi(0, origin.x - radius), mini(layout.width, origin.x + radius + 1)):
 			var cell := Vector2i(x, y)
 			if Vector2(cell - origin).length() <= radius and _line_visible(layout, origin, cell, blockers):
 				result.append(cell)
 	return result
+
+
+## 這一區還沒打破的秘密牆占住的格子。
+func secret_walls(path: String, world: Dictionary) -> Array[Rect2i]:
+	var walls: Array[Rect2i] = []
+	for marker: Dictionary in areas[path]["markers"]:
+		if marker["kind"] != "secret_wall":
+			continue
+		var cell: Vector2i = marker["cell"]
+		if world.get("breakable@%d,%d" % [cell.x, cell.y], false) == true:
+			continue
+		var dims: Vector2i = marker["resource"].size_tiles
+		walls.append(Rect2i(cell - Vector2i(dims.x / 2, dims.y - 1), dims))
+	return walls
 
 
 static func _line_visible(layout: LevelLayout, from: Vector2i, to: Vector2i, blockers: Array[Rect2i]) -> bool:

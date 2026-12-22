@@ -731,6 +731,7 @@ func _test_ui(catalog: QuestCatalog, maps: QuestMapIndex) -> void:
 	await _test_remote_gates(screen)
 	await _test_checkpoint_marker(screen)
 	await _test_map_recenter(screen)
+	_test_terrain_reads(maps)
 	await _test_map_pan(screen)
 	await _test_tab_history(screen)
 	await _test_completed_pin_label(screen)
@@ -1246,6 +1247,31 @@ func _test_tab_history(screen: QuestMapScreen) -> void:
 	var owner := screen.get_viewport().gui_get_focus_owner() as Button
 	check(owner != null and owner.text == "回到所在區域", "revisiting the original tab restores its action focus")
 	screen.show_page("quests", false)
+
+
+## 看過一格空處，腳下的地面就畫得出來，而且比空處亮；更遠的地形仍然不畫，也不算進探索。
+func _test_terrain_reads(maps: QuestMapIndex) -> void:
+	var layout: LevelLayout = maps.areas[PAWN]["layout"]
+	var stand := Vector2i(int(layout.player_start.x / layout.tile_size), 0)
+	while not QuestMapCanvas._solid(layout, stand.x, stand.y + 1) or QuestMapCanvas._solid(layout, stand.x, stand.y):
+		stand.y += 1
+	var canvas := QuestMapCanvas.new()
+	canvas.path = PAWN
+	canvas.state = QuestMapState.new()
+	canvas.state.reveal(PAWN, [stand] as Array[Vector2i])
+	var built := canvas._build_terrain(layout)
+	var image: Image = (built["texture"] as Texture2D).get_image()
+	var px := QuestMapCanvas.CELL_PX
+	var open := image.get_pixelv(stand * px)
+	var top := image.get_pixelv((stand + Vector2i.DOWN) * px)
+	var body := image.get_pixelv((stand + Vector2i.DOWN) * px + Vector2i(1, px - 1) - Vector2i(0, px / 2))
+	check(top.v * top.a > body.v * body.a and body.v * body.a > open.v * open.a, "the area map draws the floor brighter than the space above it")
+	check(image.get_pixelv((stand + Vector2i(2, 1)) * px).a == 0.0, "the area map leaves ground nobody has been near undrawn")
+	check(not canvas.state.knows(PAWN, stand + Vector2i.DOWN), "drawing the floor does not count as exploring it")
+	canvas._secret_walls = [Rect2i(stand + Vector2i.RIGHT, Vector2i.ONE)] as Array[Rect2i]
+	image = (canvas._build_terrain(layout)["texture"] as Texture2D).get_image()
+	check(image.get_pixelv((stand + Vector2i.RIGHT) * px + Vector2i(1, 1)).is_equal_approx(body), "an unbroken secret wall is drawn like any other wall")
+	canvas.free()
 
 
 func _test_map_recenter(screen: QuestMapScreen) -> void:

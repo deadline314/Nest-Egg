@@ -18,9 +18,13 @@ const WORLD_OPEN := Color(Palette.CYAN_DIM, 0.95)
 const WORLD_BLOCKED := Color(Palette.DANGER, 0.9)
 const WORLD_UNKNOWN := Color(Palette.UI_LINE_OFF, 0.9)
 const WORLD_BREAK_BG := Color(0.01, 0.03, 0.05)
-const EDGE := Color(0.37, 0.84, 0.93)
-const ROCK := Color(0.07, 0.22, 0.27)
-const SEEN := Color(0.37, 0.84, 0.93, 0.025)
+## 區域地形由亮到暗：能站的面、牆與天花板的邊、牆和平台的本體、走過的空處；沒去過的地方不畫。
+const STAND := Color(0.62, 0.95, 1.0)
+const EDGE := Color(0.24, 0.6, 0.68)
+const ROCK := Color(0.09, 0.27, 0.33)
+const SEEN := Color(0.37, 0.84, 0.93, 0.012)
+## 地形貼圖每格的像素數：邊線佔一像素，本體才看得出是一整塊。
+const CELL_PX := 4
 const PAD := 10.0
 const MARKER := Vector2(12, 12)
 ## 區域地圖每格的最小與最大顯示尺寸：太小看不出地形，太大會把小房間撐滿整個畫面。
@@ -68,6 +72,10 @@ static var _cache_state: WeakRef
 static var _cache_maps: WeakRef
 static var _cache_parse_count := -1
 var _texture: Texture2D
+## 縮圖用的地形，每格一像素：縮得很小時邊線才不會被略過。
+var _overview_texture: Texture2D
+## 還沒打破的秘密牆：畫成普通的牆，地圖不洩漏密道。
+var _secret_walls: Array[Rect2i] = []
 var _map_rect := Rect2()
 var _map_cells := Vector2.ZERO
 var _cell_pixels := 0.0
@@ -150,12 +158,14 @@ func _region_map() -> void:
 		_cache_state = weakref(state)
 		_cache_maps = weakref(maps)
 		_cache_parse_count = maps.parse_count
-	var revision := state.exploration_revision(path)
+	_secret_walls = maps.secret_walls(path, world)
+	var revision := [state.exploration_revision(path), _secret_walls]
 	if not _cache.has(path) or _cache[path]["revision"] != revision:
 		_cache[path] = _build_terrain(layout)
 		_cache[path]["revision"] = revision
 		builds += 1
 	_texture = _cache[path]["texture"]
+	_overview_texture = _cache[path]["overview"]
 	explored_ratio = _cache[path]["ratio"]
 	var cells := Vector2(layout.width, layout.height)
 	var avail := size - Vector2(PAD, PAD) * 2
@@ -335,28 +345,52 @@ func _auto_zoom(cells: Vector2, avail: Vector2) -> float:
 
 ## 每格一個像素：已探索的實心格依是否鄰接空處分成亮邊與暗心，走過的空處墊一層很淡的底色，未探索透明。
 func _build_terrain(layout: LevelLayout) -> Dictionary:
-	var image := Image.create(layout.width, layout.height, false, Image.FORMAT_RGBA8)
+	var image := Image.create(layout.width * CELL_PX, layout.height * CELL_PX, false, Image.FORMAT_RGBA8)
+	var small := Image.create(layout.width, layout.height, false, Image.FORMAT_RGBA8)
 	var open_total := 0
 	var open_known := 0
 	var seen := Rect2()
 	for y in layout.height:
 		for x in layout.width:
-			var solid := _solid(layout, x, y)
 			var known := state.knows(path, Vector2i(x, y))
 			if known:
 				var cell := Rect2(x, y, 1, 1)
 				seen = seen.merge(cell) if seen.has_area() else cell
-			if not solid:
+			if not _solid(layout, x, y):
 				open_total += 1
+				open_known += int(known)
+			if not _drawn_solid(layout, x, y):
 				if known:
-					open_known += 1
-					image.set_pixel(x, y, SEEN)
+					image.fill_rect(Rect2i(x * CELL_PX, y * CELL_PX, CELL_PX, CELL_PX), SEEN)
+					small.set_pixel(x, y, SEEN)
 				continue
-			if not known:
-				continue
-			var edge := not _solid(layout, x - 1, y) or not _solid(layout, x + 1, y) or not _solid(layout, x, y - 1) or not _solid(layout, x, y + 1)
-			image.set_pixel(x, y, EDGE if edge else ROCK)
-	return {"texture": ImageTexture.create_from_image(image), "ratio": float(open_known) / maxf(1.0, float(open_total)), "seen": seen}
+			_draw_solid(image, small, layout, Vector2i(x, y), known)
+	return {"texture": ImageTexture.create_from_image(image), "overview": ImageTexture.create_from_image(small), "ratio": float(open_known) / maxf(1.0, float(open_total)), "seen": seen}
+
+
+## 地面和視線幾乎平行，走過的走道只有腳邊幾格算看過；所以貼著看過的空處的地面與牆也畫出來（只影響畫法，不算探索）。
+func _draw_solid(image: Image, small: Image, layout: LevelLayout, cell: Vector2i, known: bool) -> void:
+	var faces: Array[Vector2i] = []
+	for side: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.UP]:
+		if not _drawn_solid(layout, cell.x + side.x, cell.y + side.y) and state.knows(path, cell + side):
+			faces.append(side)
+	if not known and faces.is_empty():
+		return
+	small.set_pixelv(cell, STAND if Vector2i.UP in faces else ROCK if faces.is_empty() else EDGE)
+	var at := cell * CELL_PX
+	# 可以從下面跳上去的薄平台只畫上半格，和實心地面分得開。
+	var thin := layout.cell(cell.x, cell.y) == "="
+	image.fill_rect(Rect2i(at, Vector2i(CELL_PX, CELL_PX / 2 if thin else CELL_PX)), ROCK)
+	for side in faces:
+		if side == Vector2i.UP:
+			image.fill_rect(Rect2i(at, Vector2i(CELL_PX, 1)), STAND)
+		elif not thin:
+			var corner := at + Vector2i(maxi(side.x, 0), maxi(side.y, 0)) * (CELL_PX - 1)
+			image.fill_rect(Rect2i(corner, Vector2i(1, CELL_PX) if side.x != 0 else Vector2i(CELL_PX, 1)), EDGE)
+
+
+func _drawn_solid(layout: LevelLayout, x: int, y: int) -> bool:
+	return _solid(layout, x, y) or _secret_walls.any(func(wall: Rect2i) -> bool: return wall.has_point(Vector2i(x, y)))
 
 
 static func _solid(layout: LevelLayout, x: int, y: int) -> bool:
@@ -805,7 +839,7 @@ func _draw() -> void:
 	if _overview.has_area():
 		# 整區縮圖與目前視窗框：寬區域一眼看到全貌、主角與目標的相對位置。
 		draw_rect(_overview, Color(0.0, 0.015, 0.03, 0.95))
-		draw_texture_rect(_texture, _overview, false, Color(1, 1, 1, 0.8))
+		draw_texture_rect(_overview_texture, _overview, false, Color(1, 1, 1, 0.8))
 		var scale_factor := _overview.size / _map_rect.size
 		var visible_map := _view.intersection(_map_rect)
 		var window := Rect2(_overview.position + (visible_map.position - _map_rect.position) * scale_factor, visible_map.size * scale_factor)
