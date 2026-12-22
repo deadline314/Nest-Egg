@@ -351,7 +351,7 @@
   "art/characters/old_k/parts/leg_lower.png": {"sha": "a5300a045e04891c", "verdict": "none", "read": "whole"},
   "art/characters/old_k/parts/leg_upper.png": {"sha": "7ef30f7651c0cba4", "verdict": "none", "read": "whole"},
   "art/characters/old_k/parts/pelvis.png": {"sha": "ab005268167e067a", "verdict": "none", "read": "whole"},
-  "art/characters/old_k/parts/torso.png": {"sha": "0b6071c382ec2124", "verdict": "none", "read": "whole"},
+  "art/characters/old_k/parts/torso.png": {"sha": "70441f29e9c4f15d", "verdict": "none", "read": "marks"},
   "art/characters/old_k_robe/parts/arm_lower.png": {"sha": "57e4009ecb6ef0fc", "verdict": "none", "read": "whole"},
   "art/characters/old_k_robe/parts/arm_upper.png": {"sha": "5fec8a9ea14691f2", "verdict": "none", "read": "whole"},
   "art/characters/old_k_robe/parts/coat_tail.png": {"sha": "3ee810e77e968bef", "verdict": "none", "read": "whole"},

@@ -21,6 +21,10 @@ func run() -> void:
 	_test_walking()
 	_test_start_and_stop()
 	_test_hems()
+	_test_carrying()
+	_test_opening_step()
+	_test_swinging_load()
+	await _test_masked_turn()
 	_test_kneeling()
 
 
@@ -336,3 +340,103 @@ func _test_kneeling() -> void:
 				before = _at(rig, &"hip")
 		check(jump < 1.0, "%s: changing between kneeling poses moves the pelvis smoothly (%.2f px in one frame)" % [skin, jump])
 		rig.free()
+
+
+## 提著東西走：手肘幾乎伸直、手垂在肩膀下面只擺一點點，另一隻手照常擺，提東西那一邊肩膀低一點。
+func _test_carrying() -> void:
+	for skin in SKINS:
+		var rig := _rig(skin)
+		var npc := rig.animator as NpcAnimator
+		var input := _input()
+		input.velocity.x = 26.0
+		_run(rig, input, 2.0)
+		var level := npc.shoulder_of(&"front").y - npc.shoulder_of(&"back").y
+		input.carry = Vector2(0.8, 0.0)
+		_run(rig, input, 1.5)
+		var angles := Vector2(INF, -INF)
+		var free := Vector2(INF, -INF)
+		var longest := rig.rest(&"arm_front_lower").length() + rig.rest(&"hand_front").length()
+		var reach := INF
+		var drop := 0.0
+		for i in 120:
+			rig.animate(DT, input)
+			var hang := npc.hanging_hand(&"front", Vector2.ZERO) - npc.shoulder_of(&"front")
+			var angle := Vector2.DOWN.angle_to(hang)
+			angles = Vector2(minf(angles.x, angle), maxf(angles.y, angle))
+			reach = minf(reach, hang.length())
+			var other := _at(rig, &"hand_back").x - npc.shoulder_of(&"back").x
+			free = Vector2(minf(free.x, other), maxf(free.y, other))
+			drop += (npc.shoulder_of(&"front").y - npc.shoulder_of(&"back").y - level) / 120.0
+		check(reach > longest * 0.97, "%s carries with a nearly straight arm (%.2f of %.2f)" % [skin, reach, longest])
+		check(maxf(absf(angles.x), absf(angles.y)) < 0.25 and angles.y - angles.x > 0.04, "%s lets the loaded hand hang and swing a little (%.2f to %.2f)" % [skin, angles.x, angles.y])
+		check(free.y - free.x > 4.0, "%s keeps swinging the free arm (%.1f px)" % [skin, free.y - free.x])
+		check(drop > 0.2, "%s lowers the shoulder on the loaded side (%.2f px)" % [skin, drop])
+		rig.free()
+
+
+## 起步第一步是小步；移動的速度先升上來、最後放慢，全程一樣遠。
+func _test_opening_step() -> void:
+	var walk := (_npc_walk())
+	check(walk.stride(40.0, 27.0, 0.0, 0.0) < walk.stride(40.0, 27.0) * 0.8, "the first step is shorter than the following ones")
+	check(walk.stride(40.0, 27.0, 1.0) < walk.stride(40.0, 27.0), "a heavy load shortens the step")
+	var clock := preload("res://game/cutscene/cutscene_move_clock.gd")
+	check(is_zero_approx(clock.travelled(0.0, 0.2)) and is_equal_approx(clock.travelled(1.0, 0.2), 1.0) and is_equal_approx(clock.travelled(0.5, 0.2), 0.5), "an eased move covers the same distance")
+	check(clock.travelled(0.05, 0.2) < 0.02 and 1.0 - clock.travelled(0.95, 0.2) < 0.02, "an eased move starts and ends slowly")
+	check(is_equal_approx(clock.travelled(0.3, 0.0), 0.3), "a move with a hand on the stage keeps its constant speed")
+
+
+func _npc_walk() -> WalkCycle:
+	var rig := _rig("old_k")
+	var walk := (rig.animator as NpcAnimator)._walk
+	rig.free()
+	return walk
+
+
+## 手上的壺比手晚一點跟上，手停了再晃一兩下就靜下來。
+func _test_swinging_load() -> void:
+	var hold := StagePropHold.new()
+	hold._sway_length = 10.0
+	var at := 0.0
+	var lag := 0.0
+	for i in 60:
+		at += 1.0
+		lag = maxf(lag, absf(hold._sway(at, DT)))
+	var after := 0.0
+	var crossings := 0
+	var last := hold._sway(at, DT)
+	for i in 60:
+		var now := hold._sway(at, DT)
+		after = maxf(after, absf(now))
+		if signf(now) != signf(last):
+			crossings += 1
+		last = now
+	for i in 240:
+		last = hold._sway(at, DT)
+	check(lag > 0.03 and lag <= StagePropHold.SWAY_LIMIT, "a carried kettle lags behind the hand (%.3f)" % lag)
+	check(after > 0.02 and crossings >= 1, "it swings on after the hand stops (%.3f, %d)" % [after, crossings])
+	check(absf(last) < 0.005, "and comes to rest (%.4f)" % last)
+
+
+## 過場裡轉身：先收窄再翻面，翻面那一格身體不是全寬。
+func _test_masked_turn() -> void:
+	var actor := CutsceneActor.new()
+	runner.get_tree().root.add_child(actor)
+	check(actor.setup(&"turner", "old_k", "", 2.0, ""), "an actor for the turn builds")
+	actor.face(1)
+	actor.set_process(true)
+	for i in 30:
+		actor._process(DT)
+	actor.face(-1)
+	check(actor.facing == -1 and actor.turning(), "the turn is decided at once and shown a moment later")
+	var narrowest := 1.0
+	var flipped_at := -1.0
+	for i in 40:
+		actor._process(DT)
+		var width := absf(actor.rig.scale.x) / absf(actor.rig.scale.y)
+		if flipped_at < 0.0 and not actor.turning():
+			flipped_at = width
+		narrowest = minf(narrowest, width)
+	check(flipped_at > 0.0 and flipped_at < 0.9, "the body is narrow in the frame it changes sides (%.2f)" % flipped_at)
+	check(narrowest < 0.85 and is_equal_approx(absf(actor.rig.scale.x), absf(actor.rig.scale.y)), "and comes back to its full width (%.2f)" % narrowest)
+	actor.queue_free()
+	await frames(1)

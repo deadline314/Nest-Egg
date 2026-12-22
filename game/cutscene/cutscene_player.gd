@@ -647,7 +647,7 @@ func _do_prop_hold(step: Dictionary) -> void:
 	if not _running or skipping:
 		return
 	var actor := _actors.get(StringName(step["actor"])) as CutsceneActor
-	var issue := _stage.hold_prop(step["id"], actor, StringName(step["hand"]), _vec(step["point"], Vector2.INF), bool(step.get("follow_rotation", false)))
+	var issue := _stage.hold_prop(step["id"], actor, StringName(step["hand"]), _vec(step["point"], Vector2.INF), bool(step.get("follow_rotation", false)), _vec(step.get("hang"), Vector2.INF))
 	if not issue.is_empty():
 		push_error("[Cutscene] %s: %s" % [_current_where, issue])
 	elif not _script_sfx_nearby():
@@ -985,6 +985,8 @@ func _do_face(step: Dictionary) -> void:
 	var actor := _need_actor(step)
 	if actor != null:
 		actor.face(int(step.get("dir", 1)))
+		while is_instance_valid(actor) and actor.turning() and _running and not skipping:
+			await get_tree().process_frame
 
 
 func _do_remove(step: Dictionary) -> void:
@@ -1076,6 +1078,18 @@ func _move_job(reference: WeakRef, id: StringName, step: Dictionary) -> void:
 	elif absf(target.x - actor.position.x) > .5:
 		actor.face(1 if target.x > actor.position.x else -1)
 	_apply_layer(actor, step)
+	# 先轉過身再邁步；轉身的時間算在這段路裡，到的時候不變
+	var turned := 0.0
+	while actor.turning() and _running and not skipping:
+		await get_tree().process_frame
+		if not is_instance_valid(self):
+			return
+		turned += get_process_delta_time() * speed
+		actor = _live_move_actor(reference, id, passive_pose)
+		if actor == null:
+			if _running and not skipping and bool(step.get("wait", true)):
+				cancel()
+			return
 	actor.set_pose(move_pose)
 	if passive_pose >= 0:
 		passive_pose = actor.pose_revision()
@@ -1085,8 +1099,8 @@ func _move_job(reference: WeakRef, id: StringName, step: Dictionary) -> void:
 	if physics_clock:
 		tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	var duration := maxf(.01, float(step.get("time", 1.0)))
-	var publication := preload("res://game/cutscene/cutscene_move_clock.gd").new(self, actor, target, duration, speed, physics_clock, passive_pose, bool(step.get("ground_follows", false)))
+	var duration := maxf(.01, float(step.get("time", 1.0)) - turned)
+	var publication := preload("res://game/cutscene/cutscene_move_clock.gd").new(self, actor, target, duration, speed, physics_clock, passive_pose, bool(step.get("ground_follows", false)), _move_ease(actor, move_pose, step, duration))
 	tween.tween_method(publication.publish, 0.0, 1.0, duration)
 	tween.tween_callback(publication.complete.bind(then_pose))
 	while tween.is_valid() and publication.active():
@@ -1101,6 +1115,18 @@ func _move_job(reference: WeakRef, id: StringName, step: Dictionary) -> void:
 		publication.stop()
 		if not superseded and _running and not skipping and bool(step.get("wait", true)):
 			cancel()
+
+
+## 走路起步與停下要多久才到平常的速度（秒），最多佔全程的幾成。
+const WALK_EASE := 0.35
+const WALK_EASE_SHARE := 0.22
+
+
+## 走、跑的人起步加速、停下減速；手扶著擔架、門這類舞台上的東西時等速，才跟得上它。
+func _move_ease(actor: CutsceneActor, move_pose: StringName, step: Dictionary, duration: float) -> float:
+	if move_pose not in [&"walk", &"run"] or actor.holding_stage():
+		return 0.0
+	return minf(WALK_EASE_SHARE, WALK_EASE / duration)
 
 
 ## 說話聲用的資訊（design/23-dialogue-voice）：講者、劇本檔名、音檔名與語氣（配音清單裡有的話）。

@@ -53,10 +53,12 @@ const FOOTSTEP_WINDOW_MS := 200
 const FOOTSTEP_MAX := 3
 static var _recent_steps: PackedInt64Array = PackedInt64Array()
 var _terrain: Terrain
+## 轉身途中側面收窄的比例（1＝平常的寬度）；下一次設定 facing 時生效。
+var turn_width := 1.0
 var facing := 1:
 	set(value):
 		facing = 1 if value >= 0 else -1
-		scale = Vector2(_base_scale * facing, _base_scale)
+		scale = Vector2(_base_scale * facing * turn_width, _base_scale)
 
 var _base_scale := 1.0
 var _texture_scale := 0.25

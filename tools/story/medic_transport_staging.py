@@ -112,6 +112,7 @@ CHAIR_SEAT = {'id': 'restraint_chair_seat', 'kind': 'seat',
 TARP_F_SCALE = 0.62 * M / png_size('tarp_folded')[0]
 TARP_F_POS = [236.0, 215.0 - png_size('tarp_folded')[1] * TARP_F_SCALE]
 TARP_F_GRIP = src('tarp_folded', (129, 39), [64.0, 6.0])
+TARP_F_MASS = src('tarp_folded', (129, 39), [64.0, 30.0])
 TARP_D_SCALE = 74.0 / 352.0   # 從肩蓋到膝（約 1.15 公尺）
 
 # --- 擔架：床面＋腳架。腳架收起時是最低的位置（約 0.24 公尺，輪子著地），架高時腳架張開鎖住 -----------------
@@ -316,6 +317,11 @@ def hand_point(kind):
     return points[kind]
 
 
+def carry(who, kind, load, *, hand='front', time=.6, wait=True):
+    """提著東西：手垂在身側跟著肩膀走（NE-585）。load 是重量，0 很輕、1 很重。"""
+    return dict(do='reach', id=who, hand=hand, space='carry', load=load, time=time, wait=wait) | (dict(contact=hand_point(kind)) if kind else {})
+
+
 def reach(who, kind, *, to=None, hand='front', prop=None, target_actor=None, part=None, time=.45, wait=True, release=False, angle=0.0, **extra):
     result = dict(do='reach', id=who, hand=hand, time=time, wait=wait, **extra)
     if release:
@@ -478,7 +484,8 @@ def egret_holds_umbrella(x):
     """鷺垂手提著收起的傘（傘尖朝下、離地一點）：先把傘放到手邊，手扣上傘柄再拿著。"""
     return (prop_to(CLOSED, [x - 2.5, FLOOR - 23.0], angle=0.0), show(CLOSED), wait(.12),
             reach('egret', '', hand='back', prop=CLOSED, to=CLOSED_HANDLE, time=0, angle=DOWN),
-            dict(do='prop_hold', id=CLOSED, actor='egret', hand='back', point=CLOSED_HANDLE, follow_rotation=False))
+            dict(do='prop_hold', id=CLOSED, actor='egret', hand='back', point=CLOSED_HANDLE, hang=CLOSED_MIDDLE),
+            carry('egret', '', .05, hand='back', time=0))
 
 
 KEEP_ROUTE = {'not': CUT_ROUTE}
@@ -614,8 +621,8 @@ def fall_clear():
         move('rin', [TARP_PICK_X, FLOOR], 2.1),
         dict(do='face', id='rin', dir=-1), pose('rin', 'stoop'), wait(.45),
         reach('rin', 'rin', prop=TARP_FOLDED, to=TARP_F_GRIP, time=.4, angle=3.14),
-        dict(do='prop_hold', id=TARP_FOLDED, actor='rin', hand='front', point=TARP_F_GRIP, follow_rotation=False),
-        reach('rin', 'rin', release=True, time=.35, wait=False),   # 手放下，油布提在身側（不舉在胸前）
+        dict(do='prop_hold', id=TARP_FOLDED, actor='rin', hand='front', point=TARP_F_GRIP, hang=TARP_F_MASS),
+        carry('rin', 'rin', .3, wait=False),   # 手放下，油布提在身側（不舉在胸前）
         pose('rin', 'idle'), wait(.45),
         # 從她的頭頂外側蓋布（布在 x 450～524、她的頭在 432～455）：站在布的範圍裡時鋪在地上的布會蓋掉腳，站在頭旁會踩到她的頭
         move('rin', [HEAD_X - 26.0, FLOOR], 2.0),
@@ -743,9 +750,10 @@ def transport_tail():
         reach('porter_rear', 'ch2_medic', prop=CLOSED, to=CLOSED_MIDDLE, time=.45, angle=0.63),
         dict(do='prop_release', id=CLOSED), reach('rin', 'rin', release=True, time=.35, wait=False),
         dict(do='prop_hold', id=CLOSED, actor='porter_rear', hand='front', point=CLOSED_MIDDLE, follow_rotation=False),
+        carry('porter_rear', 'ch2_medic', .05, time=.4, wait=False),
         dict(do='gesture', id='porter_rear', name='nod'), wait(.5),
         # 走到擔架中段，把傘塞進綁帶下（擔架已經架高，站著就搆得到）
-        dict(do='face', id='porter_rear', dir=-1), move('porter_rear', [TUCK_X, FLOOR], .5), dict(do='face', id='porter_rear', dir=-1),
+        dict(do='face', id='porter_rear', dir=-1), move('porter_rear', [TUCK_X, FLOOR], .9), dict(do='face', id='porter_rear', dir=-1),
         dict(do='part_layer', id='porter_rear', parts=REACH_OVER, over='egret'),   # 塞傘的手從她身上伸過來
         reach('porter_rear', 'ch2_medic', to=TUCK_POINT, time=.45, angle=1.0),
         dict(do='prop_release', id=CLOSED), show(CLOSED, False), show(TUCKED), reach('porter_rear', 'ch2_medic', release=True, time=.3),

@@ -25,7 +25,7 @@ class ContactMonitor extends Node:
 				samples += 1
 		if stage.prop_held("kettle"):
 			var kettle := stage.prop_node("kettle") as StageLayers._Sprite
-			var grip := stage.to_local(kettle.to_global(kettle.source_point(Vector2(350, 200))))
+			var grip := stage.to_local(kettle.to_global(kettle.source_point(Vector2(636, 108))))
 			var palm := stage.to_local(player._actors[&"k"].hand_contact_global(&"front"))
 			worst_hold = maxf(worst_hold, grip.distance_to(palm))
 

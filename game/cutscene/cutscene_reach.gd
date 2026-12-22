@@ -28,6 +28,13 @@ var _contact_offset: Variant = null
 var _follow_rotation := false
 var _grip := false
 var _published := false
+## 提著東西（space: carry）：手垂在身側、跟著肩膀走，不是舞台上的定點（NE-585）。
+var _carry := false
+var _was_carry := false
+var _load := 0.0
+var _slip := 0.0  ## 翻面那一格手還在原來那一側，慢慢盪到新的一側
+const DEFAULT_LOAD := 0.4
+const SLIP_SPEED := 9.0
 
 
 func _init(which: StringName) -> void:
@@ -48,8 +55,8 @@ static func problem(step: Dictionary) -> String:
 			return "release retains its grip until the hand returns"
 		if step["grip"] and step.has("contact"):
 			return "closed grip uses its registered palm point, not a resting-hand source pixel"
-	if step.get("space", "stage") not in ["stage", "actor", "prop", "part"]:
-		return "reach space must be stage, actor, prop or part"
+	if step.get("space", "stage") not in ["stage", "actor", "prop", "part", "carry"]:
+		return "reach space must be stage, actor, prop, part or carry"
 	if step.get("space", "stage") == "prop" and (not step.get("prop") is String or not String(step["prop"]).is_valid_identifier()):
 		return "reach prop space requires a named stage prop"
 	if step.get("space", "stage") == "part":
@@ -82,7 +89,10 @@ static func problem(step: Dictionary) -> String:
 	var duration := float(step.get("time", DEFAULT_TIME))
 	if duration < 0.0 or duration > MAX_TIME:
 		return "reach time must be 0..5 seconds"
-	if not step.get("release", false):
+	if step.has("load"):
+		if step.get("space", "stage") != "carry" or typeof(step["load"]) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(step["load"])) or float(step["load"]) < 0.0 or float(step["load"]) > 1.0:
+			return "reach load must be 0..1 in carry space"
+	if not step.get("release", false) and step.get("space", "stage") != "carry":
 		var point: Variant = step.get("to")
 		if not point is Array or point.size() != 2:
 			return "reach to must be a two-number stage point"
@@ -98,13 +108,17 @@ func configure(step: Dictionary, actor_position := Vector2.ZERO) -> void:
 	_published = false
 	_binding = null
 	_duration = float(step.get("time", DEFAULT_TIME))
+	_was_carry = _carry and weight > 0.0
+	_carry = step.get("space", "stage") == "carry" and not step.get("release", false)
+	_load = float(step.get("load", DEFAULT_LOAD)) if _carry else _load
+	_slip = 0.0 if not _was_carry else _slip
 	_wanted = 0.0 if step.get("release", false) else 1.0
 	if _wanted > 0.0:
 		_grip = bool(step.get("grip", _grip if weight > 0.0 else false))
 		var previous_stage_point := target + actor_position if _actor_space else target
-		_actor_space = step.get("space", "stage") == "actor"
-		_to_target = Vector2(step["to"][0], step["to"][1])
-		_to_angle = float(step.get("angle", 0.0))
+		_actor_space = _carry or step.get("space", "stage") == "actor"
+		_to_target = previous_stage_point - actor_position if _carry else Vector2(step["to"][0], step["to"][1])
+		_to_angle = PI * 0.5 if _carry else float(step.get("angle", 0.0))  # 提著時手掌朝下
 		_from_target = (previous_stage_point - actor_position if _actor_space else previous_stage_point) if weight > 0.0 else _to_target
 		_from_angle = angle if weight > 0.0 else _to_angle
 		_elapsed = 0.0
@@ -141,7 +155,19 @@ func apply(actor: CutsceneActor, delta: float) -> void:
 				_reported = true
 	_elapsed = minf(_duration, _elapsed + delta)
 	var progress := smoothstep(0.0, 1.0, _elapsed / maxf(_duration, 0.0001)) if _duration > 0.0 else 1.0
+	if _carry:
+		var hang := actor.carry_point(hand, _contact_offset)
+		if hang.is_finite():
+			var pivot := actor.shoulder_point(hand) + actor.palm_drop(hand, _contact_offset)  # 手腕繞著肩膀盪，手掌始終朝下
+			_to_target = pivot + (hang + Vector2(_slip, 0.0) - pivot).normalized() * hang.distance_to(pivot)
+			_slip *= exp(-SLIP_SPEED * delta)
+			if weight <= 0.0:
+				_from_target = _to_target
 	target = _from_target.lerp(_to_target, progress)
+	if (_carry or _was_carry) and progress < 1.0:
+		target = _swing_path(actor, progress)
+	elif _actor_space and not _carry:
+		target += actor.body_ride(hand)
 	angle = lerp_angle(_from_angle, _to_angle, progress)
 	weight = move_toward(weight, _wanted, delta / maxf(_duration, 0.0001))
 	if weight <= 0.0:
@@ -180,8 +206,38 @@ func contact_offset() -> Variant:
 	return _contact_offset
 
 
+## 提著東西的程度（0 沒有、1 完全垂在身側）；放到桌上的途中慢慢變 0。
+func carrying() -> float:
+	if not (_carry or _was_carry) or weight <= 0.0:
+		return 0.0
+	var progress := smoothstep(0.0, 1.0, _elapsed / maxf(_duration, 0.0001))
+	return (progress if _carry else 1.0 - progress) if _carry != _was_carry else 1.0
+
+
+## 提著的東西有多重，乘上提著的程度。
+func carried_load() -> float:
+	return _load * carrying()
+
+
+## 手臂從身側舉到前面（或放下來）是繞著肩膀走弧線，不是兩點之間直直滑過去。
+func _swing_path(actor: CutsceneActor, progress: float) -> Vector2:
+	var pivot := actor.shoulder_point(hand)
+	if not _actor_space:
+		pivot += actor.position
+	var from := _from_target - pivot
+	var to := _to_target - pivot
+	if from.length_squared() < 1.0 or to.length_squared() < 1.0:
+		return _from_target.lerp(_to_target, progress)
+	return pivot + Vector2.from_angle(lerp_angle(from.angle(), to.angle(), progress)) * lerpf(from.length(), to.length(), progress)
+
+
 func active() -> bool:
 	return weight > 0.0 or _wanted > 0.0
+
+
+## 手扶著舞台上的東西（不是自己拿著的）。
+func bound() -> bool:
+	return _binding != null and active()
 
 
 func gripping() -> bool:
@@ -200,6 +256,10 @@ func complete() -> bool:
 ## 人轉身時，跟著身體的手（拿著的東西）一起換到另一側，不會留在背後。
 ## 等骨架翻面的那一格（下一次套用）才換，不會先換手再轉身。
 func turn_around() -> void:
+	if _carry:
+		_slip = 2.0 * target.x
+		_from_turns = not _from_turns
+		return
 	if _actor_space:
 		_from_turns = not _from_turns
 		_to_turns = not _to_turns
@@ -218,6 +278,8 @@ func follow_turn(axis: float) -> void:
 
 
 func keep_with_body(actor_position: Vector2) -> void:
+	if _carry:
+		return
 	if not _actor_space:
 		target -= actor_position
 	_actor_space = true

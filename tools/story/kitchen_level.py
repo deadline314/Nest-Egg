@@ -44,7 +44,8 @@ FURNITURE = (
 
 BOWL_PIVOT, BOWL_RIM_LEFT, BOWL_RIM_RIGHT, BOWL_FOOT = [28, 23], [3, 2], [52, 2], [28, 21]
 COVER_PIVOT = [28, 1]
-KETTLE_GRIP, LID_GRIP = [350, 200], [1380, 430]
+KETTLE_GRIP, LID_GRIP = [636, 108], [1380, 430]   # 提把正上方：手從上面握住，壺的重心垂在手的正下方
+KETTLE_MASS = [628, 600]
 
 
 def _part(ident: str, name: str, pos, scale: float, width: int, support: str, **extra) -> dict:

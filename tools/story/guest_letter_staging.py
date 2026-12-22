@@ -95,7 +95,6 @@ def collect_letter():
         dict(do="reach", id="hong", hand="front", space="prop", prop=ENVELOPE, to=ENVELOPE_LAST_GRIP,
              contact=HONG_FINGERS, angle=pi, time=.2, wait=True),
         dict(do="prop_hold", id=ENVELOPE, actor="hong", hand="front", point=ENVELOPE_LAST_GRIP, follow_rotation=False),
-        # NE-501：收進外套內袋——手停在胸口前方（洪面向左，胸前是 x 負的那側），不是往背後折（原本手肘往前翻、手在肩後）。
-        dict(do="reach", id="hong", hand="front", space="actor", to=[-11, -98], contact=HONG_FINGERS,
-             angle=pi / 2, time=.28, wait=True),
+        # 信封拿在垂下的手裡走出去，手跟著步伐，不是舉在身前不動（NE-585）
+        dict(do="reach", id="hong", hand="front", space="carry", load=0.0, contact=HONG_FINGERS, time=.5, wait=True),
     )

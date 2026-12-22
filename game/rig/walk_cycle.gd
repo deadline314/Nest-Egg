@@ -7,7 +7,8 @@ extends RefCounted
 
 const DEFAULTS := {"stride": 1.6, "speed_at": 1.55, "stride_exp": 0.5, "stride_range": [0.7, 2.1], "max_speed": 2.9,
 	"duty": 0.62, "front": 0.46, "reach": 0.985, "lift": 0.05, "heel": -0.3, "toe_off": 0.6,
-	"flat_from": 0.1, "rise_from": 0.42, "ball": 0.22, "pelvis": 0.035, "shoulder": 0.05, "lean": 0.03, "arm": 0.3, "elbow": 0.22}
+	"flat_from": 0.1, "rise_from": 0.42, "ball": 0.22, "pelvis": 0.035, "shoulder": 0.05, "lean": 0.03, "arm": 0.3, "elbow": 0.22,
+	"nod": 0.03, "head_keep": 0.6, "twist": 1.0, "open": 0.6, "carry_stride": 0.2, "carry_swing": 0.07, "carry_elbow": 0.27, "carry_forward": 0.1}
 
 var tune: Dictionary = {}
 
@@ -25,10 +26,12 @@ func is_walk(speed: float, leg: float) -> bool:
 
 
 ## 一個週期（左右各一步）走多遠：走得越快步子越大，慢慢走是小步，不是慢動作的大步。
-func stride(speed: float, leg: float) -> float:
+## load 是手上東西的重量（0～1）：提著重物的人步子小、踏得密。opened 是起步時步子張開了多少（0～1），本來就小的步子不再縮。
+func stride(speed: float, leg: float, load := 0.0, opened := 1.0) -> float:
 	var span: Array = tune["stride_range"]
 	var ratio := absf(speed) / maxf(0.01, float(tune["speed_at"]) * leg)
-	return leg * clampf(float(tune["stride"]) * pow(ratio, float(tune["stride_exp"])), float(span[0]), float(span[1]))
+	var full := clampf(float(tune["stride"]) * pow(ratio, float(tune["stride_exp"])), float(span[0]), float(span[1]))
+	return leg * maxf(full * lerpf(float(tune["open"]), 1.0, opened), minf(full, float(span[0]))) * (1.0 - float(tune["carry_stride"]) * load)
 
 
 ## 腳踝相對髖關節的位置與腳掌角度：x 前後、y 離地多高（鞋底滾動抬高的也算）、z 腳掌絕對角度（正＝腳尖下壓）。

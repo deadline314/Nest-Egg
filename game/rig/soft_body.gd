@@ -154,7 +154,7 @@ func weights_at(p: Vector2, skirt: StringName = NONE, extent := Vector2.ZERO) ->
 		w[3] += most * front / (front + back)
 		w[4] += most * back / (front + back)
 	if skirt != NONE:
-		var hang := smoothstep(_hip.y - 0.04 * _thigh, _hip.y + 0.34 * _thigh, p.y)
+		var hang := smoothstep(_hip.y - 0.12 * _thigh, _hip.y + 0.5 * _thigh, p.y)
 		var fore := 1.0 if skirt == APRON else smoothstep(extent.x, extent.y, p.x)
 		var hem := smoothstep(_hip.y + _thigh * 0.72, _hip.y + _thigh * 1.16, p.y)
 		for j in BODY_BONES:

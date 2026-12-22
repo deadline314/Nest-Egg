@@ -22,7 +22,7 @@ var _original_material: Material
 var _original_tint := Color.WHITE
 
 
-func setup(id: String, sprite: StageLayers._Sprite, actor: CutsceneActor, hand: StringName, point: Vector2, stage: Node2D, follow_rotation := false) -> String:
+func setup(id: String, sprite: StageLayers._Sprite, actor: CutsceneActor, hand: StringName, point: Vector2, stage: Node2D, follow_rotation := false, hang := Vector2.INF) -> String:
 	if not is_instance_valid(sprite) or not is_instance_valid(actor) or actor.rig == null or not is_instance_valid(stage) or not stage.is_inside_tree():
 		return "hold requires a live stage sprite and rigged actor"
 	if not actor.hand_target_settled(hand):
@@ -53,6 +53,8 @@ func setup(id: String, sprite: StageLayers._Sprite, actor: CutsceneActor, hand: 
 		_hand_bone = weakref(wrist)
 		_hand_start_angle = direction.angle()
 	_follow_rotation = follow_rotation
+	if hang.is_finite():
+		_sway_length = maxf(1.0, _basis.basis_xform(sprite.source_point(hang) - local).length())
 	prop_id = id
 	_sprite = weakref(sprite)
 	_actor = weakref(actor)
@@ -77,7 +79,37 @@ func setup(id: String, sprite: StageLayers._Sprite, actor: CutsceneActor, hand: 
 	return ""
 
 
-func update(stage: Node2D) -> bool:
+## 提在手上的東西（hang＝重心在來源圖的哪裡）是一個掛在手上的擺：手先走，它晚一點跟上，人停了再晃一兩下。
+const SWAY_FREQUENCY := 1.25  ## 每秒晃幾下（約 15 公分長的擺）
+const SWAY_DAMPING := 0.2
+const SWAY_AIR := 0.3  ## 走動時一直落後手一點點
+const SWAY_LIMIT := 0.2
+const SWAY_STEP := 1.0 / 120.0
+var _sway_length := 0.0  ## 握點到重心多遠（舞台單位），0＝不晃
+var _bob := NAN  ## 重心現在的水平位置
+var _bob_speed := 0.0
+var _pivot := 0.0
+
+
+func _sway(pivot: float, delta: float) -> float:
+	if is_nan(_bob):
+		_bob = pivot
+		_pivot = pivot
+	var speed := (pivot - _pivot) / delta if delta > 0.0 else 0.0
+	var pull := pow(TAU * SWAY_FREQUENCY, 2.0)
+	var drag := 2.0 * SWAY_DAMPING * TAU * SWAY_FREQUENCY
+	var left := minf(delta, 0.1)
+	while left > 0.0:
+		var h := minf(left, SWAY_STEP)
+		_pivot += speed * h
+		_bob_speed += (pull * (_pivot - _bob) - drag * (_bob_speed - speed + SWAY_AIR * _bob_speed)) * h
+		_bob += _bob_speed * h
+		left -= h
+	_pivot = pivot
+	return SWAY_LIMIT * tanh((pivot - _bob) / _sway_length / SWAY_LIMIT)
+
+
+func update(stage: Node2D, delta := 0.0) -> bool:
 	var sprite := _sprite.get_ref() as StageLayers._Sprite if _sprite != null else null
 	var actor := _actor.get_ref() as CutsceneActor if _actor != null else null
 	if not is_instance_valid(sprite) or not is_instance_valid(actor) or actor.rig == null or sprite.texture == null or sprite.texture.get_width() <= 0 or not is_instance_valid(stage):
@@ -110,6 +142,10 @@ func update(stage: Node2D) -> bool:
 		var delta_angle := wrapf(direction.angle() - _hand_start_angle, -PI, PI)
 		basis_x = basis_x.rotated(delta_angle)
 		basis_y = basis_y.rotated(delta_angle)
+	if _sway_length > 0.0:
+		var swing := _sway((stage_inverse * palm).x, delta) * actor.carrying(_hand)
+		basis_x = basis_x.rotated(swing)
+		basis_y = basis_y.rotated(swing)
 	var transform := Transform2D(basis_x, basis_y, Vector2.ZERO)
 	transform.origin = stage_inverse * palm - transform.basis_xform(local)
 	sprite.global_transform = stage.global_transform * transform

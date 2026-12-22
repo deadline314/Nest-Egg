@@ -626,7 +626,7 @@ class Stage:
 				child.process_mode = Node.PROCESS_MODE_DISABLED
 				push_error("[Stage] %s/%s: %s" % [stage_id, id, issue])
 
-	func hold_prop(id: String, actor: CutsceneActor, hand: StringName, source_point: Vector2, follow_rotation := false) -> String:
+	func hold_prop(id: String, actor: CutsceneActor, hand: StringName, source_point: Vector2, follow_rotation := false, hang := Vector2.INF) -> String:
 		if _held.size() >= 8 or prop_held(id):
 			return "prop is already held or the eight-prop hold limit was reached"
 		for existing: StagePropHold in _held:
@@ -638,7 +638,7 @@ class Stage:
 		if sprite.anchored():
 			return "anchored child cannot be independently held"
 		var hold := StagePropHold.new()
-		var issue := hold.setup(id, sprite, actor, hand, source_point, self, follow_rotation)
+		var issue := hold.setup(id, sprite, actor, hand, source_point, self, follow_rotation, hang)
 		if not issue.is_empty():
 			return issue
 		_held.append(hold)
@@ -664,10 +664,10 @@ class Stage:
 			index -= 1
 		set_process(not _held.is_empty())
 
-	func _process(_delta: float) -> void:
+	func _process(delta: float) -> void:
 		var index := _held.size() - 1
 		while index >= 0:
-			if not _held[index].update(self):
+			if not _held[index].update(self, delta):
 				_held.remove_at(index)
 			index -= 1
 		set_process(not _held.is_empty())

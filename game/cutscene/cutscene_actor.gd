@@ -224,6 +224,8 @@ func set_hand_target(step: Dictionary, binding: StagePropBinding = null) -> bool
 	var issue := CutsceneReach.problem(step)
 	if not issue.is_empty() or rig == null:
 		return false
+	if turning():
+		_flip()  # 手的目標照新的方向寫：手要動之前先翻過去
 	var reach := _reaches[0 if step["hand"] == "front" else 1]
 	var grip := bool(step.get("grip", reach.gripping()))
 	if not step.get("release", false) and grip and (not rig.has_hand_grip(StringName(step["hand"])) or step.has("contact")):
@@ -293,6 +295,43 @@ func hand_contact_global(hand: StringName) -> Vector2:
 	return wrist.to_global(rig.hand_grip_offset(bone_name) if offset == null else offset)
 
 
+## 手垂在身側提東西時，手的接觸點在哪裡（以演員腳底為原點的舞台座標）；跟著肩膀，不是固定點。
+func carry_point(hand: StringName, contact: Variant) -> Vector2:
+	var animator := rig.animator as NpcAnimator if rig != null else null
+	if animator == null:
+		return Vector2.INF
+	var bone_name := &"hand_front" if hand == &"front" else &"hand_back"
+	return _from_rig(animator.hanging_hand(hand, rig.hand_grip_offset(bone_name) if contact == null else contact))
+
+
+## 手掌朝下時，接觸點在手腕下方多遠。
+func palm_drop(hand: StringName, contact: Variant) -> Vector2:
+	var grip: Vector2 = rig.hand_grip_offset(&"hand_front" if hand == &"front" else &"hand_back") if contact == null else contact
+	return _from_rig(grip.rotated(PI * 0.5)) - _from_rig(Vector2.ZERO)
+
+
+func shoulder_point(hand: StringName) -> Vector2:
+	var animator := rig.animator as NpcAnimator if rig != null else null
+	return _from_rig(animator.shoulder_of(hand)) if animator != null else Vector2.ZERO
+
+
+## 走路時身體隨步伐起伏多少：手端在身前的東西跟著身體動，不會釘在空中。
+func body_ride(_hand: StringName) -> Vector2:
+	var animator := rig.animator as NpcAnimator if rig != null else null
+	return Vector2(animator.ride.x * rig.scale.x, animator.ride.y * rig.scale.y) * scale if animator != null else Vector2.ZERO
+
+
+## 這隻手提著東西的程度（0～1）。
+func carrying(hand: StringName) -> float:
+	return _reaches[0 if hand == &"front" else 1].carrying()
+
+
+func _from_rig(point: Vector2) -> Vector2:
+	if not point.is_finite():
+		return Vector2.INF
+	return (get_parent() as Node2D).to_local(rig.to_global(point)) - position
+
+
 func keep_hand_with_body(hand: StringName) -> void:
 	if hand == &"front" or hand == &"back":
 		_reaches[0 if hand == &"front" else 1].keep_with_body(position)
@@ -306,11 +345,69 @@ func set_listening(value: bool) -> void:
 func face(direction: int) -> void:
 	var before := facing
 	facing = 1 if direction >= 0 else -1
-	if facing != before:
-		for reach: CutsceneReach in _reaches:
-			reach.turn_around()
+	if facing == _shown_facing:
+		if facing != before:  # 轉到一半又轉回來
+			_turn_t = INF
+			_head_first(false)
+			if rig != null:
+				rig.turn_width = 1.0
+	elif not _turns_in_view():
+		_flip()
+	elif facing != before:
+		_turn_t = 0.0
 	if _portrait != null:
 		_portrait.flip_h = facing < 0
+
+
+## 轉身（NE-585）：側面圖只有一張，翻面那一格藏在動作裡——頭先轉過去，身體沉一點、收窄一點，最窄的那格翻面，再張開。
+const TURN_LEAD := 0.15
+const TURN_TAIL := 0.22
+const TURN_HEAD := 0.07  ## 頭比身體早多久
+const TURN_WIDTH := 0.74
+const TURNING_POSES: Array[StringName] = [&"idle", &"walk", &"run", &"listen", &"wave"]
+var _shown_facing := 1  ## 畫面上現在朝哪邊；facing 是劇本要他朝哪邊
+var _turn_t := INF
+
+
+## 還沒翻到新的那一面。
+func turning() -> bool:
+	return _shown_facing != facing
+
+
+func _turns_in_view() -> bool:
+	return rig != null and _position_known and is_inside_tree() and is_processing() and pose in TURNING_POSES and rig.animator is NpcAnimator
+
+
+func _flip() -> void:
+	_shown_facing = facing
+	_head_first(false)
+	for reach: CutsceneReach in _reaches:
+		reach.turn_around()
+
+
+func _head_first(value: bool) -> void:
+	if rig != null and rig.has_bone(&"head"):
+		rig.bone(&"head").scale.x = -1.0 if value else 1.0
+
+
+func _step_turn(delta: float) -> void:
+	if _turn_t == INF:
+		return
+	_turn_t += delta
+	if turning() and (_turn_t >= TURN_LEAD or not _turns_in_view()):
+		_flip()
+	if turning():
+		_head_first(_turn_t >= TURN_LEAD - TURN_HEAD)
+	if _turn_t >= TURN_LEAD + TURN_TAIL:
+		_turn_t = INF
+		rig.turn_width = 1.0
+		return
+	var closed := smoothstep(0.0, TURN_LEAD, _turn_t) if _turn_t < TURN_LEAD else 1.0 - smoothstep(TURN_LEAD, TURN_LEAD + TURN_TAIL, _turn_t)
+	rig.turn_width = lerpf(1.0, TURN_WIDTH, closed)
+
+
+func holding_stage() -> bool:
+	return _reaches[0].bound() or _reaches[1].bound()
 
 
 func _process(delta: float) -> void:
@@ -332,6 +429,21 @@ func warm_up(seconds: float) -> void:
 		_advance_stage_actor(WARM_UP_STEP)
 
 
+const UNSEEN_STEP := 1.0 / 15.0  ## 畫面外站著的人多久動一次就好
+const UNSEEN_HEIGHT := 90.0  ## 人的身高（骨架單位）抓寬一點
+const UNSEEN_MARGIN := 0.35  ## 離畫面邊緣多遠才算看不到（畫面寬高的比例）
+var _unseen_time := 0.0
+
+
+## 站在畫面外、沒有在走也沒有拿東西的人，不必每格算呼吸與小動作。
+func _can_rest_unseen(velocity: Vector2) -> bool:
+	if not velocity.is_zero_approx() or _settling or turning() or hand_targets_active() or not is_inside_tree():
+		return false
+	var screen := get_viewport_rect()
+	var reach := screen.size * UNSEEN_MARGIN + Vector2.ONE * absf(get_global_transform_with_canvas().get_scale().y) * rig.body_scale() * UNSEEN_HEIGHT
+	return not screen.grow_individual(reach.x, reach.y, reach.x, reach.y).has_point(get_global_transform_with_canvas().origin)
+
+
 func _advance_stage_actor(delta: float) -> void:
 	_t += delta
 	if _settling:
@@ -347,10 +459,15 @@ func _advance_stage_actor(delta: float) -> void:
 	if rig != null:
 		# Stage translation and enlarged actors must use the same space as the leg solver.
 		var velocity := (position - _last_position) / maxf(delta * absf(scale.x) * rig.body_scale(), 0.0001) if _position_known else Vector2.ZERO
+		_step_turn(delta)
 		_apply_pose(velocity)
 		_input.hand_grip_front = _reaches[0].gripping()
 		_input.hand_grip_back = _reaches[1].gripping()
-		rig.animate(delta, _input)
+		_input.carry = Vector2(_reaches[0].carried_load(), _reaches[1].carried_load())
+		_unseen_time += delta
+		if not _can_rest_unseen(velocity) or _unseen_time >= UNSEEN_STEP:
+			rig.animate(_unseen_time, _input)
+			_unseen_time = 0.0
 		for reach: CutsceneReach in _reaches:
 			reach.apply(self, delta * reach_speed)
 		_match_both_hands()
@@ -449,8 +566,8 @@ func _stage_lean() -> Vector2:
 
 
 func _apply_pose(velocity: Vector2) -> void:
-	_input.facing = facing
-	_input.aim_dir = Vector2(float(facing), 0.0)
+	_input.facing = _shown_facing
+	_input.aim_dir = Vector2(float(_shown_facing), 0.0)
 	_input.velocity = Vector2.ZERO
 	_input.on_floor = true
 	_input.stage_grounded = not _settling and is_finite(ground_y) and is_equal_approx(position.y, ground_y) \

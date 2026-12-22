@@ -95,7 +95,7 @@ def prepare(root):
             raise ValueError("The torso has a revised texture size or pivot. Review the coat repair registration.")
         changed = np.any(previous[:, :, :3] != updated[:, :, :3], axis=2)
         reference[changed, :3] = updated[changed, :3]
-        output[base / "torso.png"] = Image.fromarray(settle_neck(reference))
+        output[base / "torso.png"] = Image.fromarray(settle_folds(settle_neck(reference)))
     return output
 
 
@@ -112,6 +112,33 @@ def settle_neck(torso):
     share = np.asarray(region.resize((torso.shape[1], torso.shape[0]), Image.BOX), np.float32)[:, :, None] / 255.0
     result = torso.copy()
     result[:, :, :3] = np.rint(torso[:, :, :3] * (1.0 - share + share / TORSO_TINT))
+    return result
+
+
+# Where the painted-over sleeve meets the old shading the edge is ragged, and it shows as soon as the arm swings forward.
+# Two plain fold lines replace it (NE-585). Points are texture pixels, the edge has the shade on its left.
+BACK_FOLD = [(24, 205), (30, 235), (33, 265), (34, 300), (38, 334)]
+FRONT_FOLD = [(128, 222), (126, 262), (122, 284), (117, 304), (121, 334)]
+
+
+def settle_folds(torso):
+    height, width = torso.shape[:2]
+    y, x = np.mgrid[0:height, 0:width].astype(float)
+
+    def edge(points):
+        line = np.interp(np.arange(height), [p[1] for p in points], [p[0] for p in points])
+        return np.convolve(np.pad(line, 8, "edge"), np.ones(17) / 17, "valid")[:, None]
+
+    brown = np.median(torso[262:290, 60:66, :3].reshape(-1, 3), 0)
+    shade = np.median(torso[270:320, 12:24, :3].reshape(-1, 3), 0)
+    rgb = torso[:, :, :3].astype(float)
+    back = edge(BACK_FOLD)
+    dark = np.clip((back - x) / 1.6 + 0.5, 0, 1)[:, :, None]
+    share = (np.clip((y - 218) / 22, 0, 1) * np.clip((56 - x) / 8, 0, 1) * np.clip((x - back + 9) / 4, 0, 1))[:, :, None]
+    rgb = rgb * (1 - share) + (brown * (1 - dark) + shade * dark) * share
+    share = (np.clip((edge(FRONT_FOLD) - x) / 1.6 + 0.5, 0, 1) * np.clip((y - 224) / 14, 0, 1) * np.clip((x - 90) / 6, 0, 1))[:, :, None]
+    result = torso.copy()
+    result[:, :, :3] = np.rint(rgb * (1 - share) + brown * share)
     return result
 
 

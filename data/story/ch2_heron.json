@@ -3571,7 +3571,7 @@
      "prop": "watcher_closed_umbrella",
      "to": [
       54.5,
-      53.5
+      125.0
      ],
      "contact": [
       75.5,
@@ -3593,24 +3593,23 @@
      "hand": "front",
      "point": [
       54.5,
-      53.5
+      125.0
      ],
-     "follow_rotation": false
+     "hang": [
+      54.5,
+      230.0
+     ]
     },
     {
      "do": "reach",
      "id": "greycoat",
      "hand": "front",
-     "space": "actor",
-     "to": [
-      0.0,
-      -20.0
-     ],
+     "space": "carry",
+     "load": 0.05,
      "contact": [
       75.5,
       48.5
      ],
-     "angle": 1.5707963267948966,
      "time": 0.1,
      "wait": true
     },
@@ -9845,7 +9844,19 @@
       54.0,
       50.0
      ],
-     "follow_rotation": false
+     "hang": [
+      54.0,
+      178.0
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "back",
+     "space": "carry",
+     "load": 0.05,
+     "time": 0,
+     "wait": true
     },
     {
      "do": "say",
@@ -10136,7 +10147,19 @@
       54.0,
       50.0
      ],
-     "follow_rotation": false
+     "hang": [
+      54.0,
+      178.0
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "egret",
+     "hand": "back",
+     "space": "carry",
+     "load": 0.05,
+     "time": 0,
+     "wait": true
     },
     {
      "do": "pose",
@@ -10660,15 +10683,23 @@
       62.51162790697674,
       5.846153846153846
      ],
-     "follow_rotation": false
+     "hang": [
+      62.51162790697674,
+      29.23076923076923
+     ]
     },
     {
      "do": "reach",
      "id": "rin",
      "hand": "front",
-     "time": 0.35,
+     "space": "carry",
+     "load": 0.3,
+     "time": 0.6,
      "wait": false,
-     "release": true
+     "contact": [
+      96.5,
+      37.5
+     ]
     },
     {
      "do": "pose",
@@ -11916,6 +11947,19 @@
      "follow_rotation": false
     },
     {
+     "do": "reach",
+     "id": "porter_rear",
+     "hand": "front",
+     "space": "carry",
+     "load": 0.05,
+     "time": 0.4,
+     "wait": false,
+     "contact": [
+      43.5,
+      47.5
+     ]
+    },
+    {
      "do": "gesture",
      "id": "porter_rear",
      "name": "nod"
@@ -11936,7 +11980,7 @@
       452.0,
       296.0
      ],
-     "time": 0.5,
+     "time": 0.9,
      "pose": "walk",
      "then": "idle",
      "wait": true
@@ -15974,17 +16018,13 @@
      "do": "reach",
      "id": "hong",
      "hand": "front",
-     "space": "actor",
-     "to": [
-      -11,
-      -98
-     ],
+     "space": "carry",
+     "load": 0.0,
      "contact": [
       96.5,
       34.5
      ],
-     "angle": 1.5707963267948966,
-     "time": 0.28,
+     "time": 0.5,
      "wait": true
     },
     {

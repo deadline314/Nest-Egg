@@ -105,6 +105,10 @@ var _body: BodyMotion
 var _walk: WalkCycle
 var _walking := false
 var _walk_stride := 1.0
+var _step_open := 1.0  ## 起步的第一步是小步，這是步幅張開了多少
+var _load := Vector2.ZERO  ## 兩手提著多重（RigInput.carry）
+var ride := Vector2.ZERO  ## 走路時上身隨步伐離開平均位置多少（骨架座標），端在身前的手跟著動
+var _ride_mean := Vector2.INF
 var _turn_t := 1.0
 var _arms_npc := true
 var _arms_mix := 0.0
@@ -165,6 +169,8 @@ const STAND_REACH := 0.997
 const SETTLED_SAG_BLEND := 0.008
 const BALANCE_EVERY := 3  ## 全身重心幾格算一次；骨盆本來就慢慢移過去，不必每格算
 const LEG_LOCK_TIME := 1.1
+const STEP_OPEN_TIME := 0.45  ## 起步後多久步幅張到平常大小
+const RIDE_SETTLE := 2.5
 const START_CYCLE := 0.31  ## 起步時步態從哪裡開始
 const ARM_EASE_TIME := 0.3
 const NPC_KNEEL_SPEED := 2.0
@@ -227,6 +233,8 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 	_speed = v.x
 	_use_npc = _is_npc_state(input)
 	if _body != null:
+		_load = input.carry
+		_body.set_load(_load)
 		_body.step_shoulders(delta)
 	if not _use_npc:
 		_show_pose_parts(&"")
@@ -247,17 +255,23 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 func _moving_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> Dictionary:
 	_turn_t = 1.0
 	if _gait_w <= 0.0:
+		_step_open = 0.0
 		_phase = START_CYCLE * TAU  # 起步：前腳正踩在身體下面、後腳正要跨出去，和站著的樣子最接近，腳不用貼地滑過去
 	var phase := _phase
 	var pose := super._body_pose(delta, input, v, aim_angle)
 	_balance_x = lerpf(_balance_x, 0.0, 1.0 - exp(-6.0 * delta))
 	_walking = _gait_on and not input.crouching and _walk.is_walk(v.x, _leg_length)
 	if _walking:
-		_walk_stride = _walk.stride(v.x, _leg_length)
+		_step_open = move_toward(_step_open, 1.0, delta / STEP_OPEN_TIME)
+		_walk_stride = _walk.stride(v.x, _leg_length, maxf(_load.x, _load.y), _step_open)
 		_phase = phase + v.x * TAU / _walk_stride * delta
 		var swing := cos(_phase)
 		pose[&"chest"] = float(pose[&"chest"]) + float(_walk.tune["lean"])
-		pose[SoftBody.UPPER_CHEST] = float(_walk.tune["shoulder"]) * 0.5 * cos(_phase * 2.0)
+		# 腳一著地上身往前點一下、經過支撐腳上方時挺回來；頭補回大半，眼睛才穩
+		var nod := float(_walk.tune["nod"]) * cos(_phase * 2.0 - 0.5)
+		pose[&"chest"] = float(pose[&"chest"]) + nod * 0.5
+		pose[SoftBody.UPPER_CHEST] = float(_walk.tune["shoulder"]) * 0.5 * cos(_phase * 2.0) + nod * 0.5
+		pose[&"head"] = float(pose.get(&"head", 0.0)) - nod * float(_walk.tune["head_keep"])
 		pose[&"hip"] = float(pose.get(&"hip", 0.0)) + float(_walk.tune["pelvis"]) * swing
 		pose[&"chest"] = float(pose[&"chest"]) - float(_walk.tune["pelvis"]) * swing
 	if input.crouching and pose.has(&"_hip_y"):
@@ -630,7 +644,7 @@ func _step_legs(stage_grounded: bool) -> void:
 	_stance_known = _gait_on
 	_place_feet(offsets, angles, 1.0, lerpf(_rest_sag, sag, w), lerpf(STAND_REACH, float(_walk.tune["reach"]), w), false, _land_sag())
 	_note_step()
-	_body.set_twist(cos(_phase) * w)
+	_body.set_twist(cos(_phase) * w * float(_walk.tune["twist"]) * (1.0 - 0.5 * maxf(_load.x, _load.y)))
 
 
 ## 記下這一格兩腳實際踩在哪、骨盆多低；停下來時從這裡接著踏。
@@ -1061,6 +1075,33 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 	_pose_arms(input, aim_angle)
 	if _body != null:
 		_ease_arms(input)
+		_step_ride()
+
+
+## 上身隨步伐起伏的量：現在的位置減掉慢慢跟上的平均位置。
+func _step_ride() -> void:
+	var chest: Vector2 = _global_pos[&"neck"]
+	if not _ride_mean.is_finite() or _gait_w <= 0.0:
+		_ride_mean = chest
+	_ride_mean = _ride_mean.lerp(chest, 1.0 - exp(-RIDE_SETTLE * _delta))
+	ride = (chest - _ride_mean) * smoothstep(0.0, 1.0, _gait_w)
+
+
+func shoulder_of(which: StringName) -> Vector2:
+	return _global_pos.get(ARM_CHAINS[0 if which == &"front" else 1][0], Vector2.INF)
+
+
+## 手垂在身側提東西：手肘微彎、手在大腿旁略前面，走路時只擺一點點。grip 是接觸點在手骨上的位置，手掌朝下。
+func hanging_hand(which: StringName, grip: Vector2) -> Vector2:
+	var i := 0 if which == &"front" else 1
+	var chain: Array = ARM_CHAINS[i]
+	if _walk == null or not _global_pos.has(chain[0]):
+		return Vector2.INF
+	var upper := _rig.rest(chain[1]).length()
+	var lower := _rig.rest(chain[2]).length()
+	var length := sqrt(upper * upper + lower * lower + 2.0 * upper * lower * cos(float(_walk.tune["carry_elbow"])))
+	var swing := cos(_phase) * (1.0 if i == 0 else -1.0) * smoothstep(0.0, 1.0, _gait_w) * float(_walk.tune["carry_swing"])
+	return (_global_pos[chain[0]] as Vector2) + Vector2(0.0, length).rotated(swing - float(_walk.tune["carry_forward"])) + grip.rotated(PI * 0.5)
 
 
 ## 站著與走路的手臂各有算法，換過去那一格手會跳；從換之前的角度接過來。
@@ -1099,12 +1140,15 @@ func _pose_arms(input: RigInput, aim_angle: float) -> void:
 func _swing_arms(input: RigInput) -> void:
 	var w := smoothstep(0.0, 1.0, _gait_w)
 	var size := clampf(_walk_stride / (float(_walk.tune["stride"]) * _leg_length), 0.6, 1.3) * w
+	var load := maxf(_load.x, _load.y)
 	for i in 2:
 		var way := 1.0 if i == 0 else -1.0
 		var swing := cos(_phase) * way
 		var chain: Array = ARM_CHAINS[i]
-		_rig.bone(chain[0]).rotation += swing * size * float(_walk.tune["arm"]) - sin(_phase) * way * _arm_swing(input)
-		_rig.bone(chain[1]).rotation -= (0.5 - 0.5 * swing) * size * float(_walk.tune["elbow"])
+		# 往前擺得比往後多；前臂比上臂晚一點到。一手提重物時，空著的那隻手擺得開一些來平衡
+		var reach := size * (1.0 + 0.35 * load)
+		_rig.bone(chain[0]).rotation += (swing * 0.8 - 0.2) * reach * float(_walk.tune["arm"]) - sin(_phase) * way * _arm_swing(input)
+		_rig.bone(chain[1]).rotation -= (0.5 - 0.5 * cos(_phase - 0.55) * way) * reach * float(_walk.tune["elbow"])
 		_forward_chain(chain)
 
 

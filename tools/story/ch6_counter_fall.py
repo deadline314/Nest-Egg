@@ -34,6 +34,7 @@ STOOL_X = SET.at(STOOL_PROP, 61)         # 凳子原本在工作桌前（圖的�
 STOOL_SCALE = 13.75 * SCALE / 165        # 凳子圖寬 165 像素、在關卡裡寬 13.75
 STOOL_TOP = FLOOR - 21 * SCALE
 STOOL_GRIP = [48, 8]                     # 提凳子的地方：坐墊左邊（凳子圖的像素）
+STOOL_MASS = [82, 120]                   # 凳子的重心
 K_START, K_EDGE, K_DOWN = 470.0, 319.0, 337.0      # 坐下時背剛好貼著櫃台右端
 RIN_START, RIN_STOOL, RIN_KNEEL = 556.0, STOOL_X - 1.0, 374.0
 KNEE = [344.0, 263.0]                    # 他的膝蓋
@@ -41,7 +42,7 @@ RAG_SCALE = round(SCALE * 9.0 / rag_art.SOURCE[0], 4)
 RAG_GRIP = rag_art.RIN_GRIP
 RAG_FLOOR = [312.0, FLOOR + 2.0 - 132 * RAG_SCALE]     # 抹布掉在他手邊的地上
 RAG_HAND = [K_START - 8.0, 228.0]       # 開場時抹布在他身前的位置
-RAG_CARRY = [238, 296]                   # 拿著抹布走：手在肚子前面（上身貼圖的像素），跟著身體走
+RAG_MASS = [240, 130]                    # 抹布從手裡垂下去的重心（來源圖像素）：走路時跟著手晃
 RIN_PALM = [73, 40]
 
 SHOT_SHOP = dict(x=400.0, y=214.0, zoom=1.5)
@@ -107,8 +108,8 @@ def fall_steps() -> tuple[dict, ...]:
         _k(K_START, -1), _rin(RIN_START, -1),
         *_rag(rag_art.HANGING, [RAG_HAND[0] - RAG_GRIP[0] * RAG_SCALE, RAG_HAND[1] - RAG_GRIP[1] * RAG_SCALE]),
         dict(do="reach", id="k", hand="front", space="prop", prop=RAG, to=RAG_GRIP, angle=2.4, time=0.0, wait=True),
-        dict(do="prop_hold", id=RAG, actor="k", hand="front", point=RAG_GRIP, follow_rotation=False),
-        dict(do="reach", id="k", hand="front", space="part", target_actor="k", part="torso", to=RAG_CARRY, offset=[-6, 0], angle=2.4, time=0.1, wait=True),
+        dict(do="prop_hold", id=RAG, actor="k", hand="front", point=RAG_GRIP, hang=RAG_MASS),
+        dict(do="reach", id="k", hand="front", space="carry", load=0.0, time=0.1, wait=True),
         letterbox(), fade(0.0, 0.8), wait(0.5),
         move("k", K_EDGE, FLOOR, t=3.0),
         wait(0.3), cam(**SHOT_DOWN, t=1.6, feet=FEET),
@@ -120,15 +121,15 @@ def fall_steps() -> tuple[dict, ...]:
         dict(move("k", K_DOWN, FLOOR, t=0.6, pose_name="squat", then="slump", pose_reason=SIT_REASON, pose_support=SIT_SUPPORT), wait=False),
         wait(0.3), sfx("brush_cloth", -16), wait(0.5),
         # 她走過去，把擋路的凳子提到工作桌另一頭放下，才跪得到他跟前
-        move("rin", RIN_STOOL, FLOOR, t=1.3), face("rin", 1), *_bend(),
+        move("rin", RIN_STOOL, FLOOR, t=2.0), face("rin", 1), *_bend(),
         dict(do="reach", id="rin", hand="front", space="prop", prop=STOOL, to=STOOL_GRIP, angle=1.2, contact=RIN_PALM, time=0.3, wait=True),
-        dict(do="prop_hold", id=STOOL, actor="rin", hand="front", point=STOOL_GRIP, follow_rotation=False),
+        dict(do="prop_hold", id=STOOL, actor="rin", hand="front", point=STOOL_GRIP, hang=STOOL_MASS),
         pose("rin", "idle"),
-        dict(do="reach", id="rin", hand="front", space="part", target_actor="rin", part="armor_pelvis", to=[150, 60], offset=[16, 2], angle=1.2, contact=RIN_PALM, time=0.4, wait=True),
-        move("rin", RIN_STOOL + STOOL_MOVE, FLOOR, t=1.3), *_bend(),
+        dict(do="reach", id="rin", hand="front", space="carry", load=0.55, contact=RIN_PALM, time=0.6, wait=True),
+        move("rin", RIN_STOOL + STOOL_MOVE, FLOOR, t=1.7), *_bend(),
         _reach("rin", [STOOL_X + STOOL_MOVE + STOOL_GRIP[0] * STOOL_SCALE, STOOL_TOP + STOOL_GRIP[1] * STOOL_SCALE], 0.3, angle=1.2),
         dict(do="prop_release", id=STOOL), _stool(), sfx("felt_slide", -22), _let_go("rin"),
-        pose("rin", "idle"), move("rin", RIN_KNEEL, FLOOR, t=1.1),
+        pose("rin", "idle"), move("rin", RIN_KNEEL, FLOOR, t=1.6),
         *_kneel(), wait(0.4),
     )
 

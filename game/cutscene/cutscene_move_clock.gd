@@ -11,10 +11,11 @@ var _duration: float
 var _rate: float
 var _progress := 0.0
 var _passive_pose := -1
+var _ease := 0.0  ## 起步加速、停下減速各佔全程的比例（0＝等速）
 var _toward_camera := false  ## 地面線跟著人走：往鏡頭靠近或退遠一點，腳仍然踩在地上
 
 
-func _init(owner: Node, actor: CutsceneActor, target: Vector2, duration: float, rate: float, physics_clock: bool, passive_pose := -1, toward_camera := false) -> void:
+func _init(owner: Node, actor: CutsceneActor, target: Vector2, duration: float, rate: float, physics_clock: bool, passive_pose := -1, toward_camera := false, ease_share := 0.0) -> void:
 	_owner = weakref(owner)
 	_actor = weakref(actor)
 	_id = actor.actor_id
@@ -24,6 +25,7 @@ func _init(owner: Node, actor: CutsceneActor, target: Vector2, duration: float, 
 	_rate = rate # Same immutable configuration snapshot passed to this Tween's speed_scale.
 	_passive_pose = passive_pose
 	_toward_camera = toward_camera
+	_ease = clampf(ease_share, 0.0, 0.5)
 	token = actor.begin_stage_move(physics_clock, passive_pose)
 
 
@@ -49,10 +51,23 @@ func publish(progress: float) -> void:
 	var next := clampf(progress, 0.0, 1.0)
 	var delta := (next - _progress) * _duration / _rate
 	_progress = next
+	var along := travelled(next, _ease)
 	if _toward_camera:
-		actor.ground_y = lerpf(_from.y, _to.y, next)
-	if delta > 0.0 and not actor.consume_stage_move(token, _from.lerp(_to, next), delta):
+		actor.ground_y = lerpf(_from.y, _to.y, along)
+	if delta > 0.0 and not actor.consume_stage_move(token, _from.lerp(_to, along), delta):
 		stop()
+
+
+## 走到全程的幾成：速度先升上來、中間等速、最後放慢，不會第一格就是全速。
+static func travelled(progress: float, share: float) -> float:
+	if share <= 0.0:
+		return progress
+	var peak := 1.0 / (1.0 - share)
+	if progress < share:
+		return peak * progress * progress / (2.0 * share)
+	if progress > 1.0 - share:
+		return 1.0 - peak * (1.0 - progress) * (1.0 - progress) / (2.0 * share)
+	return peak * (progress - share * 0.5)
 
 
 func complete(then_pose: StringName) -> void:

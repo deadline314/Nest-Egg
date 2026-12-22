@@ -55,6 +55,10 @@ static func _case(s:TestSuite,pattern:Array,held:bool,rate:float,facing:int,skin
 	var tween:Tween=player._tweens[0]
 	tween.pause()
 	s.check(actor.hand_targets_active()==held,"move exercises the real hand-target clock branch")
+	# 起步加速、停下減速，中間那段才是等速（NE-585）
+	var share:=player._move_ease(actor,&"walk",{},duration)
+	expected_velocity/=1.0-share
+	var steady_until:=duration/rate*(1.0-share)-.05
 	var elapsed:=0.0
 	var physics_pending:=0.0
 	var samples:=0
@@ -80,7 +84,7 @@ static func _case(s:TestSuite,pattern:Array,held:bool,rate:float,facing:int,skin
 			var lower_ankle:=maxf(animator.bone_pos(&"foot_front").y,animator.bone_pos(&"foot_back").y)
 			worst_ankle_penetration=maxf(worst_ankle_penetration,lower_ankle-animator.ground_level())
 		elapsed+=delta
-		if elapsed>1.5 and moving_before and actor.pose==&"walk":
+		if elapsed>1.2 and elapsed<steady_until and moving_before and actor.pose==&"walk":
 			samples+=1
 			worst_velocity_error=maxf(worst_velocity_error,absf(actor._input.velocity.x-expected_velocity))
 			lowest_gait=minf(lowest_gait,actor.rig.animator._gait_w)

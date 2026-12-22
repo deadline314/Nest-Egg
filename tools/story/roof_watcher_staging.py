@@ -20,7 +20,8 @@ HAND = [75.5, 48.5]
 CANOPY_SCALE = 0.095   # 傘面寬約 0.88H（150 公分）；原本 0.14 有 222 公分，比人還寬（NE-503）
 LOCAL_HAND = [0.0, -28.4]   # 握在傘柄下端、舉到下巴高：傘緣（傘骨尖）要在頭頂之上，頭的剪影才看得到；改傘的大小時這兩個數字要一起重量（NE-551）
 CLOSED_HAND = [0.0, -20.0]
-CLOSED_GRIP = [54.5, 53.5]
+CLOSED_GRIP = [54.5, 125.0]  # 握在傘身上段：手垂直時傘尖才離地
+CLOSED_MASS = [54.5, 230.0]  # 收起的傘從手上垂著走
 
 
 def layers() -> tuple[dict, ...]:
@@ -73,9 +74,8 @@ def reveal_and_retreat() -> list[dict]:
         dict(do="reach", id=WATCHER, hand="front", space="prop", prop=CLOSED, to=CLOSED_GRIP,
              contact=HAND, angle=pi / 2, time=0.12, wait=True),
         dict(do="prop_visible", id=CLOSED, visible=True),
-        dict(do="prop_hold", id=CLOSED, actor=WATCHER, hand="front", point=CLOSED_GRIP, follow_rotation=False),
-        dict(do="reach", id=WATCHER, hand="front", space="actor", to=CLOSED_HAND,
-             contact=HAND, angle=pi / 2, time=0.1, wait=True),
+        dict(do="prop_hold", id=CLOSED, actor=WATCHER, hand="front", point=CLOSED_GRIP, hang=CLOSED_MASS),
+        dict(do="reach", id=WATCHER, hand="front", space="carry", load=0.05, contact=HAND, time=0.1, wait=True),
         dict(do="move", id=WATCHER, to=[DOOR_X, FLOOR], time=0.85, pose="walk", then="idle", wait=True),
         dict(do="prop_visible", id=CLOSED, visible=False),
         dict(do="remove", id=WATCHER),

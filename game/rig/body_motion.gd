@@ -19,6 +19,7 @@ const SKIRT_DAMPING := 13.0
 const SKIRT_DRAG := 0.0022  ## 走動時下襬往後飄（弧度，每骨架像素／秒）
 const STYLE_SETTLE := 6.0  ## 換呼吸方式後這麼多秒就算換完
 const SPINE_AND_HEAD: Array[StringName] = [&"hip", &"chest", SoftBody.UPPER_CHEST, &"neck", &"head"]
+const SKIRT_WALK := 0.6  ## 走路時前片跟著大腿往前的比例
 const SKIRT_FLAT := 0.45  ## 後片最多壓到原來厚度的幾成
 const SKIRT_CLEAR := 1.5  ## 下襬離地至少這麼多（骨架單位），前後片交疊的角落才不會沉進地裡
 
@@ -62,6 +63,9 @@ var _ribs_rest := Vector2.ZERO
 var _boost := 0.0
 var _glide: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
 var _twist := 0.0
+var _load := Vector2.ZERO
+const LOAD_LEAN := 0.05  ## 提重物時上身往後、往另一側讓開一點（弧度）
+const LOAD_DROP := 0.9  ## 提重物那側的肩膀往下沉多少（骨架像素）；另一側抬起三成
 var _skirt_angle := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
 var _skirt_speed := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
 var _has_skirt := false
@@ -252,6 +256,10 @@ func set_twist(value: float) -> void:
 	_twist = value
 
 
+func set_load(value: Vector2) -> void:
+	_load = value
+
+
 func step_shoulders(delta: float) -> void:
 	var blend := 1.0 - exp(-SHOULDER_SPEED * delta)
 	for i in 2:
@@ -269,8 +277,9 @@ func apply(upper: float) -> void:
 	var lift := _air(_phase - _shoulder_lag) * depth * float(_now["shoulder"]) + _boost * 0.5
 	_ribs_now = ribs
 	for i in 2:
-		_shoulders[i].position = _shoulder_rest[i] + _vectors[2] * lift + _glide[i] + Vector2(_twist * (-0.55 if i == 0 else 0.55) * _size, 0.0)
-	var extend := _extend * ribs
+		_shoulders[i].position = _shoulder_rest[i] + _vectors[2] * lift + _glide[i] \
+				+ Vector2(_twist * (-0.9 if i == 0 else 0.9), (_load[i] - 0.3 * _load[1 - i]) * LOAD_DROP) * _size
+	var extend := _extend * ribs + LOAD_LEAN * maxf(_load.x, _load.y)
 	_upper_chest.rotation = upper - extend
 	_neck.rotation += extend * _head_keep
 
@@ -292,8 +301,10 @@ func step_skirts(delta: float, angles: Dictionary, speed: float, height: float) 
 	var lead := 0 if thighs[0] < thighs[1] else 1
 	var shin := float(angles[&"leg_front_lower" if lead == 0 else &"leg_back_lower"])
 	var drag := clampf(speed * SKIRT_DRAG, -0.2, 0.2)
+	# 站著走路時外套只有一部分被大腿頂起來，坐下、蹲下才整片搭在大腿上
 	var front := minf(thighs[lead], 0.0)
-	var back := maxf(thighs[1 - lead], 0.0) * 0.85
+	front *= lerpf(SKIRT_WALK, 1.0, smoothstep(0.55, 1.0, -front))
+	var back := maxf(thighs[1 - lead], 0.0) * 1.1
 	# 坐下時後片墊在大腿下面，不會垂直穿過椅面
 	back = lerpf(back + drag, thighs[1 - lead] * 0.82, smoothstep(0.7, 1.3, -thighs[1 - lead]))
 	var front_hem := lerpf(front, clampf(shin, -0.6, 0.35), 0.55) if front > -0.9 else clampf(shin, -0.6, 0.2) * 0.6
@@ -310,7 +321,11 @@ func step_skirts(delta: float, angles: Dictionary, speed: float, height: float) 
 		back = lerpf(back, minf(back, spread), on_floor)
 		back_hem = lerpf(back_hem, spread, on_floor)
 	var goals := [front + drag * 0.3, front_hem + drag * 0.6, back, back_hem]
-	var left := delta
+	# 站著不動時下襬已經垂好，不用再算彈簧
+	var settled := true
+	for i in 4:
+		settled = settled and absf(float(goals[i]) - _skirt_angle[i]) < 0.0005 and absf(_skirt_speed[i]) < 0.0005
+	var left := 0.0 if settled else delta
 	while left > 0.0:
 		var h := minf(left, 1.0 / 60.0)
 		for i in 4:

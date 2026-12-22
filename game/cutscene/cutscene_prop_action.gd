@@ -4,7 +4,7 @@ extends RefCounted
 
 const FIELDS := {
 	"prop_move": ["do", "id", "to", "angle", "time", "wait", "ease"],
-	"prop_hold": ["do", "id", "actor", "hand", "point", "follow_rotation"],
+	"prop_hold": ["do", "id", "actor", "hand", "point", "follow_rotation", "hang"],
 	"prop_release": ["do", "id"],
 	"prop_visible": ["do", "id", "visible"],
 }
@@ -38,6 +38,11 @@ static func problem(step: Dictionary) -> String:
 		"prop_hold":
 			if step.has("follow_rotation") and not step["follow_rotation"] is bool:
 				return "prop_hold follow_rotation must be boolean"
+			if step.has("hang"):
+				if not point(step["hang"], true):
+					return "prop_hold hang requires the prop-source pixel of its centre of mass"
+				if step.get("follow_rotation", false):
+					return "a hanging prop swings by itself and cannot follow the hand rotation"
 			if not identifier(step.get("actor")) or not step.get("hand") is String or not CutsceneReach.HANDS.has(step["hand"]):
 				return "prop_hold requires a named actor and front or back hand"
 			if not point(step.get("point"), true):

@@ -8,7 +8,9 @@
 """
 from __future__ import annotations
 
-from kitchen_level import FLOOR, KETTLE_GRIP, KETTLE_SCALE, SCALE, STOVE_PX, TABLE_SLOT, TABLE_TOP, Kitchen, kitchen_stage
+from math import pi
+
+from kitchen_level import FLOOR, KETTLE_GRIP, KETTLE_MASS, KETTLE_SCALE, SCALE, STOVE_PX, TABLE_TOP, Kitchen, kitchen_stage
 from stage_model import standing_shot
 
 STAGE_ID = "ch1_pawnshop_kitchen"
@@ -21,14 +23,17 @@ SHOT_RIN = standing_shot(FLOOR, 474, 1.55)    # 水聲這一段：凜和熄了�
 SHOT_TABLE = standing_shot(FLOOR, 292, 1.4)   # 餐桌左端的老K到爐子旁的凜
 K_STOVE_X, K_ASIDE_X, K_TAKE_X = 432, 392, 446
 RIN_ENTER_X, RIN_CALL_X, RIN_STOVE_X, RIN_TALK_X = 130, 348, 485, 512
-K_OUT_X, K_TABLE_X = 40, 206
+K_OUT_X, K_TABLE_X = 40, 214
 RIN_LISTEN_X = 404
 HAND_K_X, HAND_AT = 438, [463.0, 223.0]        # 看手：老K走回爐子左邊，兩人的手在爐子和水壺上方會合
-CARRY = (13, -62)               # 提著壺走：手垂在身前、手肘微彎；轉身時換到另一側
-RIN_PALM, K_PALM = [73, 40], [64, 39]
+EMPTY, FULL = .35, .85          # 壺多重（0～1）：裝滿水時肩膀更沉、步子更小
+RIN_PALM, K_PALM, K_CURL = [73, 40], [64, 39], [80, 41]   # K_CURL：握提把時手指彎起來的地方
 DOWN = 1.3
 
-STAGE = kitchen_stage(STAGE_ID, (*KITCHEN.layers(chairs=()), *KITCHEN.kettle()), dict(x=SHOT[0], y=SHOT[1], zoom=SHOT[2]))
+# 這一場沒有人坐到桌邊：桌子和壺往後退一組，兩個人都走在桌子前面，提的壺和腳才看得到
+K_SLOT = 2
+LAYERS = [layer | dict(actor_slot=K_SLOT - 1) if "actor_slot" in layer else layer for layer in (*KITCHEN.layers(chairs=()), *KITCHEN.kettle())]
+STAGE = kitchen_stage(STAGE_ID, LAYERS, dict(x=SHOT[0], y=SHOT[1], zoom=SHOT[2]))
 
 
 def _grip(foot) -> list[float]:
@@ -38,6 +43,16 @@ def _grip(foot) -> list[float]:
 
 def _reach(who, to, *, time=.35, angle=DOWN, **space) -> dict:
     return dict(do="reach", id=who, hand="front", time=time, contact=RIN_PALM if who == "rin" else K_PALM, angle=angle, to=list(to), **space)
+
+
+def _grab(to, *, time=.35, **space) -> dict:
+    """老K的手從上面握住提把（手掌朝下）。"""
+    return _reach("k", to, time=time, angle=pi / 2, **space) | dict(contact=K_CURL)
+
+
+def _carry(load, time=.7) -> dict:
+    """手垂在身側提著壺：肩膀帶著手走，壺在手下面自己晃（NE-585）。"""
+    return dict(do="reach", id="k", hand="front", space="carry", load=load, contact=K_CURL, time=time, wait=True)
 
 
 def _release(who) -> dict:
@@ -65,12 +80,12 @@ def _pause(seconds) -> dict:
 
 
 def arrive() -> list[dict]:
-    """爐子上的壺燒乾了，老K看著它沒有動；凜進門走過餐桌前面。她比壺前面一層：待會蹲在爐子前，壺不能蓋到她。"""
+    """爐子上的壺燒乾了，老K看著它沒有動；凜進門走過餐桌前面。他走在餐桌前面，提的壺和腳才看得到；她再前面一層，蹲在爐子前壺不會蓋到她。"""
     return [
         dict(do="scene", id=STAGE_ID, pos=[SHOT[0], SHOT[1]], zoom=SHOT[2], fade=1.0),
-        dict(do="actor", id="k", kind="old_k", speaker="old_k", pos=[K_STOVE_X, FLOOR], facing=1, scale=SCALE, pose="idle", layer=0),
-        dict(do="actor", id="rin", kind="rin", pos=[RIN_ENTER_X, FLOOR], facing=1, scale=SCALE, pose="idle", layer=TABLE_SLOT + 1),
-        _pause(1.0),
+        dict(do="actor", id="k", kind="old_k", speaker="old_k", pos=[K_STOVE_X, FLOOR], facing=1, scale=SCALE, pose="idle", layer=K_SLOT),
+        dict(do="actor", id="rin", kind="rin", pos=[RIN_ENTER_X, FLOOR], facing=1, scale=SCALE, pose="idle", layer=K_SLOT + 1),
+        _pause(.7),
         _move("rin", RIN_CALL_X, 2.4),
     ]
 
@@ -111,29 +126,29 @@ def fill_kettle() -> list[dict]:
         _move("rin", RIN_TALK_X, .4), _face("rin", -1),   # 往後讓開一步
         _move("k", K_TAKE_X, .4), _face("k", 1),
         _pose("k", "stoop", "爐面在膝蓋上面一點，彎腰提壺。", "雙腳踩著廚房地板。"), _pause(.5),
-        _reach("k", KETTLE_GRIP, space="prop", prop="kettle"),
-        dict(do="prop_hold", id="kettle", actor="k", hand="front", point=KETTLE_GRIP),
-        _reach("k", [on_stove[0], on_stove[1] - 9], time=.3, space="stage"),
-        _pose("k", "idle"), _reach("k", CARRY, time=.45, space="actor"),
-        _face("k", -1), _reach("k", [-CARRY[0], CARRY[1]], time=.2, space="actor"),
-        _move("k", K_OUT_X, 4.4, wait=False),
-        _pause(1.6), _camera(SHOT_RIN, 2.4), _pause(2.8),
+        _grab(KETTLE_GRIP, time=.5, space="prop", prop="kettle"),
+        dict(do="prop_hold", id="kettle", actor="k", hand="front", point=KETTLE_GRIP, hang=KETTLE_MASS), _pause(.15),
+        _grab([on_stove[0], on_stove[1] - 9], time=.35, space="stage"),
+        _pose("k", "idle"), _carry(EMPTY),
+        _face("k", -1), _pause(.25),
+        _move("k", K_OUT_X, 6.6, wait=False),
+        _pause(4.0), _camera(SHOT_RIN, 2.4), _pause(1.5),
         dict(do="sfx", id="ch2_sink_rinse", volume=-16),
-        _pause(2.6),
+        _pause(2.0),
         # 他提著壺回來；她走近餐桌
         _camera(SHOT_TABLE, 1.8),
-        _face("k", 1), _reach("k", CARRY, time=.1, space="actor"),
+        _face("k", 1), _carry(FULL, .1),
         _move("rin", RIN_LISTEN_X, 1.4, wait=False),
-        _move("k", K_TABLE_X, 2.0), _face("rin", -1),
-        _reach("k", [on_table[0], on_table[1] - 6], time=.4, space="stage"),
-        _pose("k", "stoop", "彎腰把壺放在餐桌上。", "雙腳踩著廚房地板。"), _reach("k", on_table, time=.35, space="stage"),
+        _move("k", K_TABLE_X, 3.4), _face("rin", -1), _pause(.35),
+        _grab([on_table[0], on_table[1] - 7], time=.7, space="stage"),
+        _grab(on_table, time=.5, space="stage"), _pause(.15),
         dict(do="prop_release", id="kettle"), dict(do="prop_move", id="kettle", to=KETTLE_REST, time=0),
-        _reach("k", [on_table[0], on_table[1] - 6], time=.2, space="stage"),
-        _pose("k", "idle"), _release("k"),
+        _grab([on_table[0], on_table[1] - 5], time=.25, space="stage"),
+        _release("k") | dict(time=.5),
         _pause(3.0),
     ]
 
 
 def leave_for_basement() -> list[dict]:
     """老K從左邊的門洞回店面；凜看著他走。"""
-    return [_face("k", -1), _move("k", K_OUT_X - 20, 2.2), dict(do="remove", id="k"), _pause(1.2)]
+    return [_face("k", -1), _move("k", K_OUT_X - 20, 2.9), dict(do="remove", id="k"), _pause(1.2)]
