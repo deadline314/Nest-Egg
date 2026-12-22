@@ -29,3 +29,4 @@ talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])
 bystander = true
 hand_rests = Array[ExtResource("3_npc_hand_rest")]([SubResource("Resource_1")])
 offset_x = 4
+enter_from_x = -242

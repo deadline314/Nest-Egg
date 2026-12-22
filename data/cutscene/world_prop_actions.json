@@ -1,4 +1,23 @@
 {
+  "jacket_hang": {
+    "scene": "ch6_t_jacket_hang",
+    "level": "res://data/levels/ch6_pawnshop.tres",
+    "source": "res://data/npcs/ch6_jacket_rack.tres",
+    "prop": "revival_lounge__hat_coat_rack",
+    "reaction": "ch6_jacket_rack",
+    "kind": "press",
+    "hang_jacket": true,
+    "station": [
+      -1,
+      54
+    ],
+    "facing": 1,
+    "hand_angle": -40,
+    "button": [
+      12.0,
+      5.5
+    ]
+  },
   "bath_stool_haul": {
     "scene": "ch6_t_bath_stool",
     "level": "res://data/levels/ch6_pawnshop_bath.tres",

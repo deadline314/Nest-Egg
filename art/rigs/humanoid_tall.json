@@ -221,6 +221,7 @@
       "wind": 1.6,
       "wind_rate": 0.55,
       "wind_phase": 0.0,
+      "droop": 0.3,
       "wind_gust": 0.6
     },
     {
@@ -234,6 +235,7 @@
       "wind": 2.4,
       "wind_rate": 0.55,
       "wind_phase": -0.9,
+      "droop": 0.7,
       "wind_gust": 0.8
     },
     {

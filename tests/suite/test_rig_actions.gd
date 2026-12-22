@@ -23,6 +23,8 @@ func run() -> void:
 	await _test_sway_mesh_binding()
 	await _test_rin_chest_follow()
 	_test_spring_problems()
+	await _test_ponytail_droop()
+	await _test_outer_layer()
 	await _test_rin_visible_cloth()
 
 
@@ -548,7 +550,42 @@ func _test_rin_chest_follow() -> void:
 
 
 ## NE-257：擺動設定不合理時指出欄位並整項不擺動（不讓壞資料甩出奇怪的角度）。
+## 彎腰時馬尾往下垂，不跟著頭橫在空中（NE-570）；站直時和原本一樣。
+func _test_ponytail_droop() -> void:
+	var tips := {}
+	for pose: StringName in [&"idle", &"stoop"]:
+		var actor := CutsceneActor.new()
+		actor.setup(&"rin", "rin", "", 1.0, "")
+		runner.add_child(actor)
+		actor.set_pose(pose)
+		# 頭髮會隨呼吸和風晃，取站定以後三秒的平均方向。
+		tips[pose] = Vector2.ZERO
+		for i in 240:
+			actor._advance_stage_actor(1.0 / 60.0)
+			if i >= 60:
+				tips[pose] += (actor.rig.bone(&"hair_2").to_global(Vector2(0, 12)) - actor.rig.bone(&"hair_1").global_position) / 180.0
+		actor.queue_free()
+	for pose: StringName in tips:
+		# 彎腰時頭髮順著斜的背往下（離垂直約 49 度）；沒有往下垂的設定時是 85 度，幾乎水平。
+		check(tips[pose].y > absf(tips[pose].x) * 0.7, "rin's ponytail hangs down while she is in %s: %s" % [pose, tips[pose]])
+
+
+## 外套掛起來（NE-570）：說過穿或脫以後就不跟著生命變；沒說過的照原本的規則。
+func _test_outer_layer() -> void:
+	var rig := await _rig("rin", RigInput.new(), 2)
+	var all := rig.armor_count()
+	rig.set_armor_ratio(0.5, false)
+	check(rig._armor_visible < all, "rin loses layers with her health")
+	rig.wear_outer_layer(true)
+	check(rig._armor_visible == all and rig.is_outer_layer_worn(), "at home the jacket is on whatever her health")
+	rig.wear_outer_layer(false)
+	rig.set_armor_ratio(1.0, false)
+	check(rig._armor_visible == all - 1 and not rig.is_outer_layer_worn(), "a hung jacket does not come back with full health")
+	rig.get_parent().queue_free()
+
+
 func _test_spring_problems() -> void:
+	check(HumanoidAnimator.spring_problem({"droop": "much"}).contains("droop"), "a droop that is not a number is named")
 	check(HumanoidAnimator.spring_problem({"bone": "hair_1", "stiffness": 120, "damping": 10, "min": -0.2, "max": 0.3}).is_empty(), "a sensible spring passes")
 	check(HumanoidAnimator.spring_problem({"stiffness": 0}).contains("stiffness"), "a zero stiffness is named")
 	check(HumanoidAnimator.spring_problem({"min": 0.4, "max": 0.1}).contains("min"), "an inverted range is named")

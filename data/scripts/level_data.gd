@@ -70,6 +70,8 @@ const MAX_CHANNEL_RESULT_FLAGS := 64
 ## 玩家確認才開始的電影入口，與 & 強制事件分開宣告，不改既有觸發語義。
 @export var cinematic_entries: Array[CinematicEntryData] = []
 @export_group("Area")
+## 這個旗標成立時，凜在這一區不穿外套（NE-570：外套掛在門邊的衣帽架上）；不成立時穿好，不看生命。空白＝照平常，外套跟著生命脫落。
+@export var jacket_off_flag: StringName = &""
 ## 持久世界（區域組）：殺掉的敵人、撿過的東西、開過的機關與受傷的頭目在區域之間與死亡之後都保留；
 ## 死亡改為扣信用點而不是回溯成就之前的狀態。關閉＝舊式關卡（死後敵人重生、世界還原到檢查點）。
 @export var persistent_world := false

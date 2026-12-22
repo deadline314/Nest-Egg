@@ -49,4 +49,5 @@ environment = ExtResource("9_ch6_pawnshop_bath")
 layout_path = "res://data/levels/ch6_pawnshop_bath_map.json"
 lighting_zones = Array[ExtResource("7_lighting_zone")]([SubResource("Resource_1")])
 story_triggers = PackedStringArray()
+jacket_off_flag = &"ch6_jacket_hung"
 death_credit_cap = 250

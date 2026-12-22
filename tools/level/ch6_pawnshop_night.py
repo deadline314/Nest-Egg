@@ -46,6 +46,8 @@ READY = "ch6_bath_ready"          # 推得的旗標：凳子和乾衣都放好�
 WAITING = "ch6_bath_waiting"      # 推得的旗標：都放好了，老 K 在浴室等凜扶他（還沒照護、也沒有在歇）
 RESTING = "ch6_bath_resting"      # 老 K 想先歇一會兒
 CARED = "ch6_bath_care_done"
+JACKET_HUNG = "ch6_jacket_hung"   # 凜把濕外套掛在門邊（可做可不做）；掛著的時候她在店裡和浴室都不穿外套
+JACKET_ROOMS = ("pawnshop", "pawnshop_bath")
 OBJECTS = (
     ("㊀", "old_k_shop", "老 K", "pawnshop", 64, 19, ("和老 K 說話", "Talk to Old K", "老Kと話す")),
     ("㊁", "old_k_after", "老 K", "pawnshop", 65, 19, ("和老 K 說話", "Talk to Old K", "老Kと話す")),
@@ -54,18 +56,22 @@ OBJECTS = (
     ("㊄", "bath_rack", "掛著乾衣與浴巾的架子", "pawnshop_bath", 16, 19,
      ("把乾衣和浴巾移到扶手旁", "Move the dry clothes and towel beside the rail", "着替えとタオルを手すりのそばに移す")),
     ("㊅", "old_k_bath", "老 K", "pawnshop_bath", 19, 19, ("和老 K 說話", "Talk to Old K", "老Kと話す")),
+    ("㊇", "jacket_rack", "門邊的衣帽架", "pawnshop", 76, 19, ("把濕外套掛起來", "Hang up your wet jacket", "濡れた上着を掛ける")),
     ("㊆", "old_k_rest", "老 K", "pawnshop_bath", 20, 19, ("和老 K 說話", "Talk to Old K", "老Kと話す")),
 )
+OLD_K_DRY = "old_k_robe"          # 換上乾衣以後的外觀
 _OLD_K = dict(speaker="old_k", rig="old_k", kind=0, bystander=True)
 # 老 K 同一時間只在一個地方：店裡扶著工作桌角 → 浴室扶著扶手（想歇就坐在凳子上）→ 照護完先回店裡。
 STATES = {
     "old_k_shop": dict(_OLD_K, facing=-1, pose="stoop", offset_x=-3.0, hand_rests=[dict(hand="front", at=[-7, -23], angle=2.4)], spawn_unless_flag=READY),
-    "old_k_after": dict(_OLD_K, facing=-1, loop="wipe_hands", spawn_requires_flag=CARED, prompt="", talks=[]),
-    "old_k_bath": dict(_OLD_K, facing=-1, offset_x=4.0, hand_rests=[dict(hand="front", at=[-5, -35], angle=3.14)], spawn_requires_flag=WAITING),
-    "old_k_rest": dict(_OLD_K, facing=-1, pose="sit", offset_x=-0.5, spawn_requires_flag=RESTING),
+    "old_k_after": dict(_OLD_K, rig=OLD_K_DRY, facing=-1, loop="wipe_hands", spawn_requires_flag=CARED, prompt="", talks=[]),
+    # 在凜眼前過來的：從浴室門口走到扶手；想歇的時候從扶手旁走到凳子坐下。
+    "old_k_bath": dict(_OLD_K, facing=-1, offset_x=4.0, enter_from_x=-242.0, hand_rests=[dict(hand="front", at=[-5, -35], angle=3.14)], spawn_requires_flag=WAITING),
+    "old_k_rest": dict(_OLD_K, facing=-1, pose="sit", offset_x=-0.5, enter_from_x=-11.5, spawn_requires_flag=RESTING),
     "bath_call": dict(spawn_requires_flag=RESTING),
     "bath_stool": dict(spawn_unless_flag=STOOL_SET),
     "bath_rack": dict(spawn_unless_flag=CLOTHES_SET),
+    "jacket_rack": dict(spawn_unless_flag=JACKET_HUNG),
 }
 BACK_DOOR = 23    # 後門：和第五章的當舖同一欄
 
@@ -90,7 +96,7 @@ def pawnshop(kit):
     room.stand(BACK_DOOR, "⟲")
     room.stand(108, "⍐")    # 廚房最右：第一章是上屋頂的樓梯，第六章是浴室的門
     # 回家先把濕外套掛在門邊（6.09 第一句）：前門內側的衣帽架。
-    room.prop("revival_lounge__hat_coat_rack", 76)
+    room.prop("revival_lounge__hat_coat_rack", 76, react="ch6_jacket_rack")
     # 櫃台黃燈從前門一直照到漏水桶（6.10）：漏水桶上方補一盞。
     room.fixed_lamps({(67, 13): "tin_shade_bulb"}, glow=0.45, energy=0.7)
     # 夜裡店裡只開這幾盞（BG-137）：款式照第一到五章，燈具本身的發光壓低，燈面與門框不過曝。

@@ -5875,8 +5875,8 @@
 		},
 		"res://data/levels/ch6_pawnshop.tres": {
 			"layout": "res://data/levels/ch6_pawnshop_map.json",
-			"level_sha256": "d9eed51eb3132b63193e904c84d05e0bf0c2a0a061f8a9c5c2fc777ccea36a75",
-			"layout_sha256": "db21d638e4f23d88769c282b4cadecdb078053ec13dc7e2befba82adb9174a88",
+			"level_sha256": "a9180840c7b287c6d8d47f0cc58bf33fb1116e7de5aeed0482068b90bafa37ec",
+			"layout_sha256": "3113cd0ee2c9da56ff1b32b046e17cb42900618476002f19440857c12061751f",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall_n.png": false,
@@ -6035,7 +6035,7 @@
 		},
 		"res://data/levels/ch6_pawnshop_bath.tres": {
 			"layout": "res://data/levels/ch6_pawnshop_bath_map.json",
-			"level_sha256": "f294386aaeebad5d830149108e107c9b20e0c767ad589aaa2bba13647dab09fb",
+			"level_sha256": "ed6e7eeecf88a3e18584d4175e51cfc6196b9f16c6623b074c353e16bfe46555",
 			"layout_sha256": "d36ecea4c7f679312f316a232c12d421873c1ec83b0034bceb8ae9242198c104",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__slippers_mat.png": true,

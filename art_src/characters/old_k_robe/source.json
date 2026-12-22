@@ -1,0 +1,43 @@
+{
+  "purpose": "第六章老 K 換上的乾衣服（NE-570）：只改衣服，頭、手、腿與鞋沿用 old_k 的零件",
+  "base": "art_src/characters/old_k/04_stages/P.png",
+  "base_sha256": "3184add34c10654041cf8ce1b5878c11cbd8346a3e5d62cb4cb12519df2b1cf6",
+  "method": "Qwen 遮罩編輯：只重畫遮罩內的範圍，遮罩外保留原圖像素",
+  "edits": [
+    {
+      "step": "a",
+      "note": "第一次把大衣改成浴袍；手臂的輪廓印在衣服上，沒有採用",
+      "seed": 7,
+      "prompt": "Edit image 1 inside the masked clothing only. Replace the coat with a plain pale straw-yellow cotton bathrobe worn closed: a soft shawl collar with a light edge wrapping across the chest, a matching cloth belt tied at the waist with a small knot at the front, the robe hangs straight down to just below the knees with a few long vertical folds and a stitched hem. The body has no arm and no sleeve here: the side of the robe at the shoulder is smooth unbroken cloth. No buttons, no pockets, no zipper, no gold trim, no lettering, no pattern. Same side view facing right, same silhouette, anime cel-shaded style, flat colours, clean dark outlines, hard-edged two-tone shading like image 1. Keep the head, neck, trousers and boots unchanged. Transparent background."
+    },
+    {
+      "step": "b",
+      "note": "畫好乾淨底色再改一次；採用",
+      "seed": 7,
+      "prompt": "Edit image 1 inside the masked clothing only. A pale straw-yellow cotton bathrobe worn closed, seen strictly from the side, facing right. The near arm has been removed for animation: there is NO arm and NO sleeve anywhere on the robe; its whole side from shoulder to waist is one smooth continuous piece of cloth with only two or three thin soft folds. The cloth belt runs unbroken around the waist from the back to the small knot at the front. Collar edge plain cloth. Straight hem line below the knees. One continuous clean dark outline around the robe. No buttons, no pockets, no gold trim, no lettering, no pattern. Anime cel-shaded, flat colours, hard-edged two-tone shading like image 1. Head, neck, trousers and boots unchanged. Transparent background."
+    },
+    {
+      "step": "s",
+      "note": "袖子：全長，袖口一道折邊；採用",
+      "seed": 7,
+      "prompt": "Edit image 1 inside the masked arm only. The near arm wears a long loose sleeve of the same pale straw-yellow cotton bathrobe, hanging relaxed at his side from the shoulder seam down to the wrist, slightly bent at the elbow with two soft folds there, ending in a wide turned-back cuff with one stitched line; the bare hand comes out of the cuff. Plain cloth, no buttons, no lettering, no pattern. Clean dark outline around the whole sleeve. Anime cel-shaded, flat colours, hard-edged two-tone shading matching the robe in image 1. Everything else unchanged. Transparent background."
+    },
+    {
+      "step": "r",
+      "note": "架子上的濕外套；只取外套，架子用原圖",
+      "seed": 7,
+      "prompt": "Edit image 1 inside the masked area only. A free-standing wooden and metal towel rack seen straight from the front, completely EMPTY: no towels, no robe, no clothes, nothing hanging on it. Two upright posts, a wooden top beam, a thin metal rail just below it, a second thin metal towel rail lower down, and a plain wooden stretcher bar near the feet; between them only empty transparent background. The round red heat lamp on top is unchanged. Anime cel-shaded prop, clean dark outlines, hard-edged shading like image 1. No lettering. Transparent background."
+    }
+  ],
+  "cleaned": "下襬缺口、雜點與脖子底下的空隙在輸出後用原圖鄰近顏色補上；脖子底層由 build.py 補",
+  "outputs": {
+    "body.png": "1ae3277b815747b8367495b9e9bab03fa28dd558f852fa35aa50ea3931e5d444",
+    "sleeve.png": "38170618faa4acd3f4fa2566657e2037cd50e5c954481a6cc3494eb15cdf279f",
+    "wet_coat.png": "814717f4edd61e924886dedaa33f694cf46ef1a94251006dc9f40e996a4f01d9"
+  },
+  "rebuild": [
+    "art_src/characters/old_k_robe/build.py",
+    "res://tools/art/paint_normals.tscn -- --only=old_k_robe",
+    "tools/assets/compose_care_props.py"
+  ]
+}

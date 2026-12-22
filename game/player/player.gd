@@ -1408,6 +1408,11 @@ func _on_died(info: DamageInfo) -> void:
 	EventBus.player_died.emit(cause)
 
 
+## 外套穿著還是掛起來了（LevelData.jacket_off_flag）；只換外觀，不影響生命或防護。
+func wear_jacket(worn: bool) -> void:
+	_visual.wear_jacket(worn)
+
+
 func _on_health_changed(current: int, maximum: int) -> void:
 	_visual.on_health_changed(float(current) / float(maxi(1, maximum)), current < _last_health)
 	_last_health = current

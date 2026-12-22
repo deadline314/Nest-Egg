@@ -432,6 +432,9 @@ func _build_entry() -> void:
 		GameState.flag_changed.connect(_on_completion_flag)
 		if GameState.has_flag(data.complete_on_flag):
 			_on_completion_flag.call_deferred(data.complete_on_flag, true)
+	if data.jacket_off_flag != &"":
+		GameState.flag_changed.connect(_on_jacket_flag)
+		player.wear_jacket(not GameState.has_flag(data.jacket_off_flag))
 	if _arena_triggered and not _boss_spawned and not _resume.get("ending", false) and not _resume.get("dead", false):
 		_resume_pending_boss.call_deferred()
 	AssetPrefetch.schedule_neighbors(data)
@@ -1819,6 +1822,11 @@ func _on_boss_defeated() -> void:
 	if not is_inside_tree():
 		return
 	await _run_ending()
+
+
+func _on_jacket_flag(flag: StringName, value: Variant) -> void:
+	if flag == data.jacket_off_flag and is_instance_valid(player):
+		player.wear_jacket(not bool(value))
 
 
 ## complete_on_flag 成立（例如章末對話播完）：和「進場後結束」一樣播章末卡並通關；死亡、已結束時不動作。

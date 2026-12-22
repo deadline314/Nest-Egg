@@ -475,6 +475,19 @@
   "move": {
    "flag": "ch6_bath_clothes_set",
    "offset": [26, 0]
+  },
+  "swap": {
+   "flag": "ch6_bath_care_done",
+   "prop": "pawnshop_bathroom__heat_lamp_rack_wet",
+   "pack": "res://data/environment/scene_props/pawnshop_bathroom"
+  }
+ },
+ "ch6_jacket_rack": {
+  "swap": {
+   "flag": "ch6_jacket_hung",
+   "prop": "revival_lounge__hat_coat_rack_jacket",
+   "pack": "res://data/environment/scene_props/revival_lounge",
+   "sound": "brush_cloth"
   }
  }
 }

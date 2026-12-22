@@ -327,6 +327,12 @@ func firing_muzzle() -> Vector2:
 	return muzzle_global()
 
 
+## 外套穿著還是掛起來了（LevelData.jacket_off_flag）。
+func wear_jacket(worn: bool) -> void:
+	if rig != null:
+		rig.wear_outer_layer(worn)
+
+
 func on_health_changed(ratio: float, decreased: bool) -> void:
 	if rig != null:
 		rig.set_armor_ratio(ratio, decreased)

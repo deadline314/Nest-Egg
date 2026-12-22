@@ -22,3 +22,4 @@ localized_prompts = Dictionary[String, String]({"en": "{interact} Talk to Old K"
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])
 bystander = true
 offset_x = -0.5
+enter_from_x = -11.5

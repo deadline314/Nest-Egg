@@ -1,7 +1,8 @@
 """6.09 浴室的板凳（NE-570）：回當舖以後，凜把浴室準備好，照老 K 說的幫他。
 
 凳子和乾衣都放到扶手旁，老 K 才過去；先準備再問他、先聽他說再去放，都做得完。他想歇一會兒，就到廚房等他叫。
-照護只演三個地方：扶手旁的凳子、屏風外遞進去的浴巾、翻袖口的手。老 K 換衣服時整個人在屏風後面，凜背過身等。
+照護只演三個地方：扶手旁的凳子、屏風外遞進去的浴巾、翻袖口的手。老 K 換衣服時整個人在屏風後面，凜背過身等；
+換好以後他穿乾衣（old_k_robe），架子上掛的變成他的濕外套。凜先把外套掛在店門邊的話，整場也不穿外套。
 舞台就是關卡的浴室（從那一區照下來），擺設讀地圖的位置，凳子和架子已經搬到扶手旁。
 只有整場看完（他坐穩、換好衣服）才寫 CARED；提早離開什麼都不寫，擺好的東西留著。
 """
@@ -12,7 +13,7 @@ import json
 from build_ch1_story import cam, face, fade, letterbox, move, pose, sfx, stage, wait
 from ch1_closure import Option, Quest, QuestStep, all_of, flag, negate, say, set_flag
 from ch2_stages import ROOT, Stage, _res_path, png_width
-from ch6_pawnshop_night import ARRIVE, CARED, CLOTHES_SET, READY, RESTING, STOOL_SET, WAITING
+from ch6_pawnshop_night import ARRIVE, CARED, CLOTHES_SET, JACKET_HUNG, OLD_K_DRY, READY, RESTING, STOOL_SET, WAITING
 from level_set import TILE, LevelSet
 import towel_staging as towel_art
 
@@ -32,6 +33,7 @@ PLATE_TOP = FLOOR - (GROUND_Y - SET.plate["rect"][1]) * SCALE
 _REACTIONS = json.loads((ROOT / "data/environment/prop_reactions.json").read_text(encoding="utf-8"))
 MOVED = {STOOL_PROP: _REACTIONS["ch6_bath_stool"]["move"]["offset"][0], RACK_PROP: _REACTIONS["ch6_bath_rack"]["move"]["offset"][0]}
 STOOL, STOOL_FRONT, TOWEL, LEAF = "bath_stool", "bath_stool_front", "towel", "bath_door_leaf"
+RACK, RACK_WET = "bath_rack", "bath_rack_wet"        # 掛著乾衣的架子；他換好以後掛著濕外套的同一個架子
 
 STOOL_X = SET.at(STOOL_PROP, 10) + MOVED[STOOL_PROP] * SCALE     # 扶手下（凳子圖的左緣）
 SEAT_X, SEAT_Y = STOOL_X + 15.0, FLOOR - 31.8                    # 座面中間
@@ -41,19 +43,20 @@ SCREEN_X = SET.at(SCREEN_PROP, 12)                               # 屏風左緣
 DOOR_X = SET.x(3.5 * TILE)                                       # 門的中間
 
 K_RAIL, K_BEHIND, K_SEAT = 494.0, SCREEN_X + 26.0, SEAT_X
-RIN_STOOL, RIN_SCREEN, RIN_CUFF, RIN_WATCH = 561.0, SCREEN_X - 40.0, SEAT_X + 38.0, 184.0
+RIN_STOOL, RIN_SCREEN, RIN_CUFF, RIN_WATCH = 561.0, SCREEN_X - 40.0, SEAT_X - 46.0, 184.0
 CARRY = [RIN_SCREEN + 14.0, 222.0]                               # 浴巾拿在身前
 HANDOVER = [SCREEN_X - 12.0, 208.0]                              # 在屏風邊上換手：她握中間，他握右端
 K_TOWEL = [400, 30]
 TOWEL_SCALE = round(SCALE * towel_art.WORLD_WIDTH / towel_art.SOURCE[0], 4)
-WRIST = [SEAT_X - 7.0, 240.0]                                   # 他坐著，手擱在身前，手肘往後，袖口才靠近她
-CUFF = dict(space="part", target_actor="k", part="arm_front_upper")   # 他的袖口：袖子只到手肘，下面是義肢
+WRIST = [SEAT_X - 25.0, 212.0]                                  # 他坐著把手往前伸給她；高過她的腰
+K_KNEE = [SEAT_X - 14.0, 245.0]                                  # 另一隻手擱在腿上
+CUFF = dict(space="part", target_actor="k", part="arm_front_lower")   # 乾衣的袖口在前臂末端
 RIN_PALM = [73, 40]
 
 SHOT_RAIL = dict(x=540.0, y=214.0, zoom=2.0)
 SHOT_DOOR = dict(x=190.0, y=196.0, zoom=1.5)
 SHOT_TOWEL = dict(x=246.0, y=210.0, zoom=2.6)
-SHOT_CUFF = dict(x=SEAT_X + 8.0, y=226.0, zoom=1.8)
+SHOT_CUFF = dict(x=SEAT_X - 24.0, y=226.0, zoom=1.8)
 FEET = 236.0
 
 
@@ -80,12 +83,24 @@ def _placed(layer: dict) -> dict:
         layer = {**layer, "pos": [round(layer["pos"][0] + MOVED[name] * SCALE, 1), layer["pos"][1]]}
     if name == STOOL_PROP:
         return {**layer, "id": STOOL}
+    if str(layer.get("path", "")).endswith(RACK_PROP + ".png"):
+        return {**layer, "id": RACK}
     if name == SCREEN_PROP:
         return {**layer, "depth": "front", "traces": "關卡裡同一座屏風；這場他在屏風後面換衣服"}
     return layer
 
 
-LAYERS = [_placed(layer) for layer in SET.layers(PLATE_TOP, walls=True)]
+def _with_wet_rack(layers: list[dict]) -> list[dict]:
+    """架子後面緊接著放一層換好衣服以後的樣子（同一個大小、同一個位置），先藏著。"""
+    out = []
+    for layer in layers:
+        out.append(layer)
+        if layer.get("id") == RACK:
+            out.append({**layer, "id": RACK_WET, "path": layer["path"].replace(RACK_PROP, RACK_PROP + "_wet"), "visible": False})
+    return out
+
+
+LAYERS = _with_wet_rack([_placed(layer) for layer in SET.layers(PLATE_TOP, walls=True)])
 STAGE = Stage(
     ident=STAGE_ID, floor=FLOOR, scale=SCALE, shot=(SHOT_RAIL["x"], SHOT_RAIL["y"], SHOT_RAIL["zoom"]),
     layers=(
@@ -102,13 +117,19 @@ STAGE = Stage(
 )
 
 
-def _k(x: float, facing: int, **extra) -> dict:
-    return dict(do="actor", id="k", kind="old_k", pos=[x, FLOOR], facing=facing, scale=SCALE, weapon="", speaker="old_k",
+def _k(x: float, facing: int, kind="old_k", **extra) -> dict:
+    return dict(do="actor", id="k", kind=kind, pos=[x, FLOOR], facing=facing, scale=SCALE, weapon="", speaker="old_k",
                 hands_still=True, **extra)
 
 
 def _rin(x: float, facing: int, **extra) -> dict:
-    return dict(do="actor", id="rin", kind="rin", pos=[x, FLOOR], facing=facing, scale=SCALE, weapon="", hands_still=True, **extra)
+    return dict(do="actor", id="rin", kind="rin", pos=[x, FLOOR], facing=facing, scale=SCALE, weapon="", hands_still=True,
+                jacket_off_flag=JACKET_HUNG, **extra)
+
+
+def _changed() -> tuple:
+    """他換好衣服以後：架子上掛的是濕外套。"""
+    return dict(do="prop_visible", id=RACK, visible=False), dict(do="prop_visible", id=RACK_WET, visible=True)
 
 
 def _reach(who: str, to, time=0.5, hand="front", **extra) -> dict:
@@ -172,20 +193,21 @@ def _screen_steps() -> tuple:
 
 
 def _cuff_steps() -> tuple:
-    """他換好衣服坐在凳子上，手擱在身前；她站在他身側後方彎腰，拉他大衣袖子的末端。兩人之間要看得到牆。"""
+    """他換好衣服坐在凳子上，把手往前伸；她站在他面前，一手翻他的袖口。兩人之間要看得到牆。"""
     def cuff(to, time):
         return dict(do="reach", id="rin", hand="front", to=to, time=time, wait=True, grip=True, **CUFF)
     return (
         stage(STAGE_ID, SHOT_CUFF["x"], SHOT_CUFF["y"], zoom=SHOT_CUFF["zoom"], fade_in=0.0, feet=FEET),
         dict(do="prop_visible", id=STOOL_FRONT, visible=False), dict(do="prop_visible", id=STOOL, visible=True),
-        _k(K_SEAT, -1, pose="sit", seat_sag=0.328, pose_reason="換好衣服，坐在扶手下的凳子上。", pose_support="坐在凳子座面上，兩腳踩著地磚。"),
-        _rin(RIN_CUFF, -1, pose="stoop", pose_reason="他坐著，袖口在她腰的高度，彎下來才拉得到。", pose_support="兩腳踩在凳子後面的地磚上。"),
-        _reach("k", WRIST, 0.0),
-        cuff([24, 140], 0.0),
+        *_changed(),
+        _k(K_SEAT, -1, kind=OLD_K_DRY, pose="sit", seat_sag=0.328, pose_reason="換好衣服，坐在扶手下的凳子上。", pose_support="坐在凳子座面上，兩腳踩著地磚。"),
+        _rin(RIN_CUFF, 1),
+        _reach("k", WRIST, 0.0, angle=3.0), _reach("k", K_KNEE, 0.0, hand="back", angle=2.4),
+        cuff([70, 186], 0.0),
         letterbox(), fade(0.0, 0.8), wait(0.5),
         say("old_k", "袖口翻過來，我才伸得進去。妳小時候也要我這樣弄。"),
-        cuff([28, 122], 0.6), sfx("brush_cloth", -20), wait(0.5),
-        cuff([22, 142], 0.5), wait(0.5),
+        cuff([68, 150], 0.6), sfx("brush_cloth", -20), wait(0.5),
+        cuff([70, 184], 0.5), wait(0.5),
         _let_go("rin", time=0.4), wait(1.2),
         fade(1.0, 0.6),
     )
@@ -195,8 +217,8 @@ def _leave_steps() -> tuple:
     """門邊：他扶著門框自己走出去，她在後面看著。"""
     return (
         stage(STAGE_ID, SHOT_DOOR["x"], SHOT_DOOR["y"], zoom=SHOT_DOOR["zoom"], fade_in=0.0, feet=FEET),
-        dict(do="prop_visible", id=LEAF, visible=False),
-        _k(96.0, -1), _rin(RIN_WATCH, -1),
+        dict(do="prop_visible", id=LEAF, visible=False), *_changed(),
+        _k(96.0, -1, kind=OLD_K_DRY), _rin(RIN_WATCH, -1),
         letterbox(), fade(0.0, 0.8), wait(0.3),
         move("k", 24.0, FLOOR, t=2.4),
         _reach("k", [DOOR_X + 27.0, 214.0], 0.6), wait(1.2),
@@ -237,6 +259,11 @@ def add_bath_care(source, dispatch):
         source.add(ident, "6.09", steps=[dict(do="world_action", id=f"{name}_haul"), say("label", line)], when=all_of(home, negate(flag(done))), mode="animated",
                    completion=(set_flag(done),), cancel_on_skip=True)
         dispatch[name] = [ident]
+
+    # 可做可不做：先把濕外套掛在門邊。掛好的樣子看得到，不另外寫說明。
+    source.add("ch6_t_jacket_hang", "6.09", steps=[dict(do="world_action", id="jacket_hang")], when=all_of(home, negate(flag(JACKET_HUNG))), mode="animated",
+               completion=(set_flag(JACKET_HUNG),), cancel_on_skip=True)
+    dispatch["jacket_rack"] = ["ch6_t_jacket_hang"]
 
     waiting = all_of(flag(STOOL_SET), flag(CLOTHES_SET), negate(flag(CARED)))
     source.add("ch6_t_bath_offer", "6.09", (("label", "老 K 自己走過來了，一手抓著扶手。"),), when=flag(WAITING), options=(

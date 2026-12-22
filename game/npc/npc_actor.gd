@@ -16,6 +16,8 @@ const PROMPT_OFFSET := Vector2(0, -78)
 const BUBBLE_POS := Vector2(0, -48)
 ## 出現條件改變時淡入淡出的秒數。
 const PRESENCE_FADE := 0.6
+## 走進來的速度（像素／秒）：上了年紀的人慢慢走。
+const ENTER_SPEED := 44.0
 ## 泡泡底邊離頭頂、提示文字底邊離泡泡頂的距離。
 const BUBBLE_GAP := 4.0
 const LABEL_GAP := 4.0
@@ -63,6 +65,9 @@ var _looking := false
 var _present := true
 var _local_available := true
 var _fade: Tween
+## 正在走進來（NpcData.enter_from_x）：人物離站位還有多遠（像素）；0＝已經站定。
+var _entering := 0.0
+var _shadow: ContactShadow
 ## 提示目前是否換成「戰鬥中不能交談」（NE-432）；只用來在切換時改一次提示，互動本身每次都即時判斷。
 var _combat_prompt_shown := false
 
@@ -97,7 +102,7 @@ func _ready() -> void:
 	if data.kind == NpcData.Kind.PERSON or not data.rig_id.is_empty():
 		_build_visual()
 		if data.kind == NpcData.Kind.PERSON or _actor != null:
-			ContactShadow.attach(self, FIGURE_HALF_WIDTH)
+			_shadow = ContactShadow.attach(self, FIGURE_HALF_WIDTH)
 	_prompt = WorldPrompt.new()
 	_prompt.text = data.prompt_text(Story.language)
 	_prompt.radius = PROMPT_RADIUS
@@ -153,15 +158,17 @@ func is_present() -> bool:
 
 
 func _apply_presence(animate: bool) -> void:
-	set_deferred(&"monitoring", _present)
-	if not _present:
-		_player_in_range = false
-		Music.set_safe(self, false)
-	if is_instance_valid(_prompt):
-		_prompt.enabled = _present
 	if _fade != null and _fade.is_valid():
 		_fade.kill()
-	if not animate or not is_inside_tree():
+	var walks := data.enter_from_x != 0.0 and _actor != null and _actor.rig != null
+	if animate and is_inside_tree() and walks and _present:
+		visible = true
+		modulate.a = 1.0
+		_start_entering()
+		return
+	_finish_entering()
+	_set_reachable(_present)
+	if not animate or walks or not is_inside_tree():
 		visible = _present
 		modulate.a = 1.0
 		return
@@ -171,6 +178,58 @@ func _apply_presence(animate: bool) -> void:
 	_fade.tween_property(self, "modulate:a", 1.0 if _present else 0.0, PRESENCE_FADE)
 	if not _present:
 		_fade.tween_callback(hide)
+
+
+func _set_reachable(reachable: bool) -> void:
+	set_deferred(&"monitoring", reachable)
+	if not reachable:
+		_player_in_range = false
+		Music.set_safe(self, false)
+	if is_instance_valid(_prompt):
+		_prompt.enabled = reachable
+
+
+## 從 data.enter_from_x 走到站位：身體與影子一起移動，走路的腳步由骨架照實際位移算。
+func _start_entering() -> void:
+	_set_reachable(false)
+	_entering = data.enter_from_x
+	for rest in data.hand_rests:
+		_actor.set_hand_target({"hand": rest.hand, "release": true, "time": 0.2})
+	_actor.set_loop(&"")
+	_actor.set_pose(&"walk")
+	_actor.face(-1 if _entering > 0.0 else 1)
+	_place_figure(_entering)
+	queue_redraw()
+
+
+func _step_entering(delta: float) -> void:
+	_entering = move_toward(_entering, 0.0, ENTER_SPEED * delta)
+	_place_figure(_entering)
+	if _entering == 0.0:
+		_finish_entering()
+		_set_reachable(true)
+		queue_redraw()
+
+
+func _finish_entering() -> void:
+	_entering = 0.0
+	if _actor == null or _actor.position.x == 0.0 and _actor.pose != &"walk":
+		return
+	_place_figure(0.0)
+	_actor.set_pose(data.current_pose(GameState.has_flag))
+	_actor.set_loop(data.loop, data.loop_scale)
+	_actor.face(data.facing)
+	_rest_hands()
+
+
+func _place_figure(x: float) -> void:
+	_actor.position.x = x
+	if _shadow != null:
+		_shadow.position.x = x
+
+
+func is_entering() -> bool:
+	return _entering != 0.0
 
 
 ## 等骨架擺好第一個姿勢後量頭頂高度，把泡泡與提示文字排在頭頂上方（站、蹲、靠牆各自對得上，不蓋到臉）。
@@ -236,7 +295,7 @@ func _rest_hands() -> void:
 		if not _actor.set_hand_target(rest.reach_step()):
 			push_error("[NpcActor] %s 格 %s 的 %s 手放不到 %s，改用原本的站姿。" % [data.id, cell, rest.hand, rest.at])
 			continue
-		if rest.texture == null:
+		if rest.texture == null or _actor.has_node("Held_%s" % rest.hand):
 			continue
 		var held := Sprite2D.new()
 		held.name = "Held_%s" % rest.hand
@@ -262,6 +321,9 @@ func _physics_process(delta: float) -> void:
 	_time += delta
 	_cooldown = maxf(0.0, _cooldown - delta)
 	_refresh_combat_prompt()
+	if _entering != 0.0:
+		_step_entering(delta)
+		return
 	if _actor != null and data.kind == NpcData.Kind.PERSON:
 		_actor.set_listening(_player_in_range and not _talking and not is_silent() and (awareness == null or not awareness.is_cowering()))
 	if awareness != null:
@@ -547,6 +609,8 @@ var _marks_shown := true
 
 ## 頭上的記號只在主角走近時畫、戰鬥中不畫（精簡模式，NE-510）：遠處的泡泡與菱形只是雜訊，走近才需要知道能互動。
 func _marks_visible() -> bool:
+	if _entering != 0.0:
+		return false
 	var radius := float(HudRules.value("world_marks_radius"))
 	if radius <= 0.0:
 		return true

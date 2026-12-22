@@ -22,6 +22,7 @@ func run() -> void:
 	_test_talk_selection()
 	_test_state_snapshot()
 	_test_placement()
+	await _test_walking_in()
 	await _test_conversation()
 	await _test_interaction_input()
 	await _test_combat_blocks_talk()
@@ -500,6 +501,41 @@ func _test_placement() -> void:
 				check(Vector2(cell - enemy_cell).length() > SAFE_TILES, "%s: no enemy within %d tiles of %s" % [path, int(SAFE_TILES), npc.id])
 			# 腳下是實心地面（不是掛在半空）。
 			check(layout.cell(cell.x, cell.y + 1) == "#" or layout.cell(cell.x, cell.y + 1) == "=", "%s: %s stands on the ground" % [path, npc.id])
+
+
+## 走進來的人（NpcData.enter_from_x）：從那個位置走到站位，站定以前不能交談；進門時已經在場的直接站在定位。
+func _test_walking_in() -> void:
+	const HERE := &"test_npc_walks_in"
+	GameState.set_flag(HERE, false)
+	var data := (load("res://data/npcs/ch6_old_k_bath.tres") as NpcData).duplicate() as NpcData
+	data.spawn_requires_flag = HERE
+	data.spawn_unless_flag = &""
+	data.enter_from_x = -30.0
+	for already_here: bool in [false, true]:
+		GameState.set_flag(HERE, already_here)
+		var npc := NpcActor.new()
+		npc.configure(data, Vector2i.ZERO)
+		runner.add_child(npc)
+		await frames(3)
+		if already_here:
+			check(npc.visible and not npc.is_entering() and npc._actor.position.x == 0.0, "someone already there does not walk in again")
+		else:
+			check(not npc.visible, "the walker is not there before the flag")
+			GameState.set_flag(HERE)
+			await frames(3)
+			check(npc.visible and npc.is_entering() and not npc.monitoring and npc._actor.position.x < -20.0, "the walker starts away from the spot and cannot be spoken to")
+			var waited := 0
+			while npc.is_entering() and waited < 240:
+				waited += 1
+				await runner.get_tree().physics_frame
+			await frames(3)
+			check(npc._actor.position.x == 0.0 and npc.monitoring and npc._actor.pose != &"walk" and npc._actor.facing == data.facing,
+					"the walker stands at the spot after %d frames" % waited)
+			GameState.set_flag(HERE, false)
+			await frames(3)
+			check(not npc.visible and not npc.monitoring, "the walker is gone with the flag")
+		npc.queue_free()
+	GameState.set_flag(HERE, false)
 
 
 # ---------------------------------------------------------------------------

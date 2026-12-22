@@ -5758,6 +5758,25 @@
       1.0
     ]
   },
+  "pawnshop_bathroom__heat_lamp_rack_wet": {
+    "spans": [
+      [
+        0.00599,
+        0.11377
+      ],
+      [
+        0.83832,
+        0.94611
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      0.98203593,
+      1.0
+    ]
+  },
   "pawnshop_bathroom__laundry_basket": {
     "spans": [
       [
@@ -6944,6 +6963,21 @@
       0.0,
       0.0,
       1.0,
+      1.0
+    ]
+  },
+  "revival_lounge__hat_coat_rack_jacket": {
+    "spans": [
+      [
+        0.0,
+        0.88489
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      0.92086331,
       1.0
     ]
   },

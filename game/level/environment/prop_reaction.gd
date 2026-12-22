@@ -201,24 +201,7 @@ func _refresh(live: bool) -> void:
 		if not live:
 			_dial_progress = 1.0 if _dial_on else 0.0
 	if _swap_node != null:
-		var on := GameState.has_flag(StringName(str(_swap["flag"])))
-		if on != _swapped:
-			_swapped = on
-			if on:
-				# 原本那一件的圖、發光與光源整組藏起來，換上另一件；只記下自己藏掉的，換回來時不動本來就隱藏的。
-				_swap_hidden.clear()
-				for sibling in get_parent().get_children():
-					if sibling != self and sibling is CanvasItem and (sibling as CanvasItem).visible:
-						(sibling as CanvasItem).visible = false
-						_swap_hidden.append(sibling)
-			else:
-				for item in _swap_hidden:
-					if is_instance_valid(item):
-						item.visible = true
-				_swap_hidden.clear()
-			_swap_node.visible = on
-			if live and on and _swap_sound != &"":
-				Sfx.play_named(_swap_sound, -12.0)
+		show_swapped(GameState.has_flag(StringName(str(_swap["flag"]))), live)
 	carry_to(-1.0)
 	if not _presence.is_empty():
 		var show_flag := str(_presence.get("show_flag", ""))
@@ -228,6 +211,33 @@ func _refresh(live: bool) -> void:
 	set_process(_needs_process())
 	_sync_paper()
 	queue_redraw()
+
+
+## 換成另一件或換回來。平常照旗標（_refresh）；演出中可以先換（WorldPropAction 的 hang_jacket），中途取消再照旗標換回來。
+func show_swapped(on: bool, audible: bool) -> void:
+	if _swap_node == null or on == _swapped:
+		return
+	_swapped = on
+	if on:
+		# 原本那一件的圖、發光與光源整組藏起來，換上另一件；只記下自己藏掉的，換回來時不動本來就隱藏的。
+		_swap_hidden.clear()
+		for sibling in get_parent().get_children():
+			if sibling != self and sibling is CanvasItem and (sibling as CanvasItem).visible:
+				(sibling as CanvasItem).visible = false
+				_swap_hidden.append(sibling)
+	else:
+		for item in _swap_hidden:
+			if is_instance_valid(item):
+				item.visible = true
+		_swap_hidden.clear()
+	_swap_node.visible = on
+	if audible and on and _swap_sound != &"":
+		Sfx.play_named(_swap_sound, -12.0)
+
+
+## 換樣子看哪個旗標；沒有 swap 的是空字串。
+func swap_flag() -> StringName:
+	return StringName(str(_swap.get("flag", "")))
 
 
 ## 搬到哪裡：progress 0＝原位、1＝旗標成立後的位置；負數＝照旗標擺。

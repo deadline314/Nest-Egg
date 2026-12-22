@@ -22,6 +22,9 @@ const SPRING_DAMPING := 11.0
 ## trail／lift／wind：往前跑向後飄、上升下落、微風各自的倍率（預設 1）；stiffness／damping：彈簧硬度與阻尼；min／max：角度上下限。
 ## events（選填）：只對列出的一次性事件反應，值是該事件注入的角速度（取代 impulse × gain）；例如胸口只在起跳、落地、急停跟一下，走路與站著不動（NE-257）。
 ##   事件：jump 起跳、land 落地、dash 衝刺、hurt 受擊、stop 跑動中急停。
+## droop（選填）：低頭或彎腰時往下垂的比例（NE-570）。頭往前傾超過 DROOP_FROM 的部分乘上這個比例，頭髮往回轉，才不會跟著頭橫在空中。
+##   只在人物姿勢（過場與 NPC）作用，戰鬥動作不變；一束頭髮各節的 droop 加起來約等於 1。
+const DROOP_FROM := 0.35
 ## 微風：共用的節奏（弧度／秒）與幅度；陣風的節奏是它的幾倍（不成整數比，疊起來才不會固定週期重複）。
 const WIND_RATE := 3.1
 const WIND_AMOUNT := 0.05
@@ -1165,9 +1168,14 @@ func _kick_springs(event: String, strength: float) -> void:
 		_spring_velocity[bone_name] = float(_spring_velocity[bone_name]) + amount
 
 
+## 這一格是不是人物姿勢（NpcAnimator 覆寫）；主角在玩的時候一律不是。
+func posture_active() -> bool:
+	return false
+
+
 ## 檢查一項擺動設定的數值是否合理；合理回傳空字串，否則回傳原因（指出欄位）。
 static func spring_problem(entry: Dictionary) -> String:
-	for key: String in ["rest", "gain", "stiffness", "damping", "min", "max", "trail", "lift", "wind", "wind_rate", "wind_phase", "wind_gust"]:
+	for key: String in ["rest", "gain", "stiffness", "damping", "min", "max", "trail", "lift", "wind", "wind_rate", "wind_phase", "wind_gust", "droop"]:
 		if entry.has(key) and not (typeof(entry[key]) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(entry[key]))):
 			return "%s 不是數字" % key
 	if float(entry.get("stiffness", SPRING_STIFFNESS)) <= 0.0:
@@ -2027,6 +2035,7 @@ func _update_springs(delta: float, v: Vector2, input: RigInput) -> void:
 	var wind := sin(_time * WIND_RATE) * WIND_AMOUNT
 	var steps := maxi(1, ceili(delta / (1.0 / 120.0)))
 	var dt := delta / steps
+	var pitch := maxf(0.0, float(_global_angle.get(&"head", 0.0)) - DROOP_FROM) if posture_active() and not input.dead else 0.0
 	for spring in _springs:
 		var bone_name := _spring_key(spring)
 		var breeze := wind
@@ -2039,9 +2048,11 @@ func _update_springs(delta: float, v: Vector2, input: RigInput) -> void:
 		if input.dead:
 			base = 0.6
 		var target := float(spring.get("rest", 0.0)) + base * float(spring.get("gain", 0.5))
+		var droop := pitch * float(spring.get("droop", 0.0))
+		target -= droop
 		var stiffness := float(spring.get("stiffness", SPRING_STIFFNESS))
 		var damping := float(spring.get("damping", SPRING_DAMPING))
-		var low := float(spring.get("min", SPRING_MIN))
+		var low := float(spring.get("min", SPRING_MIN)) - droop
 		var high := float(spring.get("max", SPRING_MAX))
 		var velocity: float = _spring_velocity[bone_name]
 		var angle: float = _spring_angle[bone_name]

@@ -108,6 +108,10 @@ var _light_material: ShaderMaterial
 var _light_cap := LightKit.CHARACTER_LIGHT_CAP_MAX
 var _fill := 1.0
 var _armor_visible := 0
+var _armor_ratio := 1.0
+## 最外層由誰決定：FOLLOWS 照生命（平常）、WORN 穿好、OFF 脫下來了。
+enum OuterLayer { FOLLOWS, WORN, OFF }
+var _outer_layer := OuterLayer.FOLLOWS
 var _armor_debris := true
 var _weapon_root: Node2D
 var _weapon_sprite: Sprite2D
@@ -780,7 +784,10 @@ func muzzle_global() -> Vector2:
 ## 依剩餘生命比例顯示裝甲；減少時脫落的裝甲會噴飛。
 ## _armor 依 armor_order 由小到大排列：order 越小越先脫落，顯示中的是最後 _armor_visible 步。
 func set_armor_ratio(ratio: float, burst := true) -> void:
-	var target := ceili(clampf(ratio, 0.0, 1.0) * _armor.size())
+	_armor_ratio = clampf(ratio, 0.0, 1.0)
+	var target := ceili(_armor_ratio * _armor.size())
+	if _outer_layer != OuterLayer.FOLLOWS:
+		target = _armor.size() - int(_outer_layer == OuterLayer.OFF)
 	while _armor_visible > target:
 		var step := _armor[_armor.size() - _armor_visible]
 		_armor_visible -= 1
@@ -801,6 +808,19 @@ func set_armor_ratio(ratio: float, burst := true) -> void:
 	var broken := _armor_visible < _armor.size()
 	for base_part in _under:
 		_set_base_part_visible(base_part, broken)
+
+
+## 最外面那一層（最先脫落的那一步，例如凜的外套）穿好還是脫下來。說過一次以後就不再跟著生命變：
+## 在家裡受過傷的人也穿著外套，掛起來以後補滿生命也不會自己穿回去。
+func wear_outer_layer(worn: bool) -> void:
+	if _armor.is_empty():
+		return
+	_outer_layer = OuterLayer.WORN if worn else OuterLayer.OFF
+	set_armor_ratio(_armor_ratio, false)
+
+
+func is_outer_layer_worn() -> bool:
+	return _outer_layer != OuterLayer.OFF
 
 
 func armor_count() -> int:

@@ -98,7 +98,23 @@
    "filter": "linear",
    "source_width": 167,
    "glow": true,
-   "support": "放在地面上，和關卡同一個位置"
+   "support": "放在地面上，和關卡同一個位置",
+   "id": "bath_rack"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__heat_lamp_rack_wet.png",
+   "pos": [
+    436.0,
+    190.0
+   ],
+   "scale": 0.2491,
+   "filter": "linear",
+   "source_width": 167,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置",
+   "id": "bath_rack_wet",
+   "visible": false
   },
   {
    "kind": "sprite",

@@ -13,6 +13,7 @@ extends RefCounted
 ## haul（搬東西，NE-570）：手扶住擺設的 grip 點，推著它走到反應資料 move 的位置再放手；擺設與接地陰影沿路跟著走。
 ## 旗標由整段對話結束後寫入，中途取消時擺設回到原位。lean：矮的東西搆不到時上身最多往前彎多少（弧度），crouch：蹲低走。
 ## press：掌心按下擺設的 button 點再收手，只呈現已啟動的互動。
+## press 加 hang_jacket（NE-570）：手碰到掛鉤時脫下外套、擺設換成掛著外套的樣子（反應資料的 swap）；中途取消就照旗標換回來。
 ## press with required=true cancels the scene when contact fails, before its durable result.
 ## inspect：從目前一側走到可安全蹲下的位置，查看原互動來源，不移動對方或碰道具。
 ## hand_angle（選填，度）：手掌朝向，0＝朝前平舉、正的往下彎（例如在水槽邊向下沖碗）；沒寫就是 0。
@@ -91,6 +92,8 @@ static func problem(id: Variant, scene: String, overlay: Variant) -> String:
 		return "world_action is missing or belongs to another scene"
 	if spec.has("required") and (spec["kind"] != "press" or not spec["required"] is bool):
 		return "world_action required must be a boolean on a press"
+	if spec.has("hang_jacket") and (spec["kind"] != "press" or spec["hang_jacket"] != true or not spec.has("reaction")):
+		return "world_action hang_jacket must be true on a press with a reaction"
 	var required: Array[String] = ["level", "source", "prop", "reaction"]
 	if spec["kind"] == "inspect":
 		required = ["level", "source"]
@@ -430,6 +433,10 @@ func after_frame(rig: CharacterRig) -> void:
 		_update_held(reaction, 0.0)
 	elif phase == "stow" and is_instance_valid(_paper):
 		_paper.hide()
+	elif phase == "press" and reaction != null and _spec.get("hang_jacket", false):
+		contacts_completed += 1
+		player.wear_jacket(false)
+		reaction.show_swapped(true, true)
 	elif phase in ["turn", "press"]:
 		contacts_completed += 1
 		Sfx.play(&"switch", -12.0)
@@ -545,6 +552,11 @@ func close() -> void:
 		reaction.return_paper(_carrier)
 	if reaction != null and _spec.get("kind") == "haul":
 		reaction.carry_to(-1.0)
+	if reaction != null and _spec.get("hang_jacket", false):
+		var hung := GameState.has_flag(reaction.swap_flag())
+		reaction.show_swapped(hung, false)
+		if is_instance_valid(player):
+			player.wear_jacket(not hung)
 	if is_instance_valid(_carrier):
 		_carrier.queue_free()
 	_carrier = null

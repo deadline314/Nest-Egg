@@ -1398,7 +1398,7 @@ def _bystander_lines(w, n):
                 body.append('region = Rect2(%g, %g, %g, %g)' % tuple(rest['region']))
             rests.append(w.sub(body))
         lines.append(f'hand_rests = Array[ExtResource("{script}")]([' + ', '.join(f'SubResource("{x}")' for x in rests) + '])')
-    for field in ('start_phase', 'offset_x', 'duck_offset_x'):
+    for field in ('start_phase', 'offset_x', 'enter_from_x', 'duck_offset_x'):
         if n.get(field):
             lines.append(f'{field} = {n[field]:g}')
     return lines

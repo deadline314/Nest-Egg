@@ -471,6 +471,10 @@
    "kind": "shelf",
    "exempt": "掛衣架，頂上連著暖燈；照關卡同一個大小（約 0.88H）"
   },
+  "pawnshop_bathroom__heat_lamp_rack_wet": {
+   "kind": "shelf",
+   "exempt": "同一個掛衣架，換成掛著濕外套；照關卡同一個大小（約 0.88H）"
+  },
   "pawnshop_bathroom__grab_bar": {
    "kind": "guard_rail",
    "exempt": "牆上的橫扶手，貼圖高度只有桿子本身；照關卡同一個大小"

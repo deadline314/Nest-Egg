@@ -82,6 +82,7 @@
   "ch6_bath_asked": false,
   "ch6_bath_stool_set": false,
   "ch6_bath_clothes_set": false,
+  "ch6_jacket_hung": false,
   "ch6_bath_resting": false,
   "ch6_bath_ready": false,
   "ch6_bath_waiting": false
@@ -5996,6 +5997,39 @@
    "cancel_on_skip": true,
    "completion_policy": "main_terminal_results_v1"
   },
+  "ch6_t_jacket_hang": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "world_action",
+     "id": "jacket_hang"
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_shen_call_answered",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_jacket_hung",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_jacket_hung",
+     "value": true
+    }
+   ],
+   "cancel_on_skip": true,
+   "completion_policy": "main_terminal_results_v1"
+  },
   "ch6_t_bath_offer": {
    "mode": "animated",
    "steps": [
@@ -6114,7 +6148,8 @@
      "facing": -1,
      "scale": 2.0,
      "weapon": "",
-     "hands_still": true
+     "hands_still": true,
+     "jacket_off_flag": "ch6_jacket_hung"
     },
     {
      "do": "reach",
@@ -6290,7 +6325,8 @@
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
-     "hands_still": true
+     "hands_still": true,
+     "jacket_off_flag": "ch6_jacket_hung"
     },
     {
      "do": "prop_move",
@@ -6479,7 +6515,7 @@
      "do": "scene",
      "id": "ch6_pawnshop_bath",
      "pos": [
-      535.0,
+      503.0,
       226.0
      ],
      "zoom": 1.8,
@@ -6496,9 +6532,19 @@
      "visible": true
     },
     {
+     "do": "prop_visible",
+     "id": "bath_rack",
+     "visible": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "bath_rack_wet",
+     "visible": true
+    },
+    {
      "do": "actor",
      "id": "k",
-     "kind": "old_k",
+     "kind": "old_k_robe",
      "pos": [
       527.0,
       292
@@ -6518,42 +6564,53 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      565.0,
+      481.0,
       292
      ],
-     "facing": -1,
+     "facing": 1,
      "scale": 2.0,
      "weapon": "",
      "hands_still": true,
-     "pose": "stoop",
-     "pose_reason": "他坐著，袖口在她腰的高度，彎下來才拉得到。",
-     "pose_support": "兩腳踩在凳子後面的地磚上。"
+     "jacket_off_flag": "ch6_jacket_hung"
     },
     {
      "do": "reach",
      "id": "k",
      "hand": "front",
      "to": [
-      520.0,
-      240.0
+      502.0,
+      212.0
      ],
      "time": 0.0,
-     "wait": true
+     "wait": true,
+     "angle": 3.0
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "back",
+     "to": [
+      513.0,
+      245.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "angle": 2.4
     },
     {
      "do": "reach",
      "id": "rin",
      "hand": "front",
      "to": [
-      24,
-      140
+      70,
+      186
      ],
      "time": 0.0,
      "wait": true,
      "grip": true,
      "space": "part",
      "target_actor": "k",
-     "part": "arm_front_upper"
+     "part": "arm_front_lower"
     },
     {
      "do": "letterbox",
@@ -6581,15 +6638,15 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      28,
-      122
+      68,
+      150
      ],
      "time": 0.6,
      "wait": true,
      "grip": true,
      "space": "part",
      "target_actor": "k",
-     "part": "arm_front_upper"
+     "part": "arm_front_lower"
     },
     {
      "do": "sfx",
@@ -6605,15 +6662,15 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      22,
-      142
+      70,
+      184
      ],
      "time": 0.5,
      "wait": true,
      "grip": true,
      "space": "part",
      "target_actor": "k",
-     "part": "arm_front_upper"
+     "part": "arm_front_lower"
     },
     {
      "do": "wait",
@@ -6652,9 +6709,19 @@
      "visible": false
     },
     {
+     "do": "prop_visible",
+     "id": "bath_rack",
+     "visible": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "bath_rack_wet",
+     "visible": true
+    },
+    {
      "do": "actor",
      "id": "k",
-     "kind": "old_k",
+     "kind": "old_k_robe",
      "pos": [
       96.0,
       292
@@ -6676,7 +6743,8 @@
      "facing": -1,
      "scale": 2.0,
      "weapon": "",
-     "hands_still": true
+     "hands_still": true,
+     "jacket_off_flag": "ch6_jacket_hung"
     },
     {
      "do": "letterbox",
@@ -7930,6 +7998,38 @@
       ]
      },
      "target": "ch6_t_bath_rack"
+    }
+   ]
+  },
+  "ch6_dispatch_jacket_rack": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_shen_call_answered",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_jacket_hung",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_jacket_hung",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_jacket_hang"
     }
    ]
   },

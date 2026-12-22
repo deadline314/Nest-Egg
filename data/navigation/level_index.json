@@ -510,7 +510,7 @@
 			"height": 24.0,
 			"id": "ch6_pawnshop",
 			"layout_path": "res://data/levels/ch6_pawnshop_map.json",
-			"sha256": "d9eed51eb3132b63193e904c84d05e0bf0c2a0a061f8a9c5c2fc777ccea36a75",
+			"sha256": "a9180840c7b287c6d8d47f0cc58bf33fb1116e7de5aeed0482068b90bafa37ec",
 			"tile_size": 16.0
 		},
 		{
@@ -519,7 +519,7 @@
 			"height": 24.0,
 			"id": "ch6_pawnshop_bath",
 			"layout_path": "res://data/levels/ch6_pawnshop_bath_map.json",
-			"sha256": "f294386aaeebad5d830149108e107c9b20e0c767ad589aaa2bba13647dab09fb",
+			"sha256": "ed6e7eeecf88a3e18584d4175e51cfc6196b9f16c6623b074c353e16bfe46555",
 			"tile_size": 16.0
 		},
 		{

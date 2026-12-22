@@ -97,6 +97,12 @@ func reading_height() -> float:
 	return RigLibrary.standing_height(rig.skin_id) * absf(scale.y) * float(CutsceneChecker.POSE_HEIGHT.get(String(pose), 1.0))
 
 
+## 外套穿著還是脫下來了（actor 步驟的 jacket_off_flag：那個旗標成立就不穿，和關卡裡的她一致）。
+func wear_jacket(worn: bool) -> void:
+	if rig != null:
+		rig.wear_outer_layer(worn)
+
+
 func configure_seat(sag: Variant) -> void:
 	if typeof(sag) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(sag)) or float(sag) < 0.0 or float(sag) > 0.9:
 		push_error("[CutsceneActor] %s 的 seat_sag 必須是 0..0.9 的有限數字，沿用原坐姿" % actor_id)

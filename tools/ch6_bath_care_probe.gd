@@ -11,6 +11,7 @@ const CLOTHES_SET := &"ch6_bath_clothes_set"
 const CARE := &"ch6_t_bath_care"
 const OLD_K := [&"ch6_old_k_shop", &"ch6_old_k_after", &"ch6_old_k_bath", &"ch6_old_k_rest"]
 const ARRIVED := &"ch6_home_visited"
+const JACKET := &"ch6_jacket_hung"
 const DOOR_TEXT := "事情還沒辦完，先不回當舖。"
 
 
@@ -52,11 +53,13 @@ func _write() -> void:
 		return
 	_check_old_k(&"ch6_old_k_shop")
 	await _snap(&"ch6_old_k_shop", "shop")
+	_check_jacket(true)
 	if _keep:
 		await _prepare([&"ch6_bath_rack", &"ch6_bath_stool"])
 	else:
 		await _service(&"ch6_old_k_shop")
 		_check(_played.has("ch6_t_bath_ask"), "Old K says what he needs first")
+		await _hang_jacket()
 		await _prepare([&"ch6_bath_stool", &"ch6_bath_rack"])
 	_check_goals("completed", "completed")
 	_check_home_quests("active", "hidden")
@@ -109,8 +112,53 @@ func _prepare(order: Array) -> void:
 			"what was put in place stays there after leaving")
 	await _haul(order[1])
 	_check_moved(true, true)
-	await _settle(40)
+	await _walk_in(&"ch6_old_k_bath")
 	_check_old_k(&"ch6_old_k_bath")
+
+
+## 掛外套：沒掛完就走，外套還在身上；掛好以後外套在架子上，她在店裡和浴室都沒穿。
+func _hang_jacket() -> void:
+	var rack := _reaction("ch6_jacket_rack")
+	var seen := {"off": false}
+	var give_up := func() -> void:
+		var action := _level.player._visual.interaction_action
+		if action != null and action.phase == "release" and not seen["off"]:
+			seen["off"] = rack._swapped and not _level.player._visual.rig.is_outer_layer_worn()
+			Story.skip_cinematic()
+	get_tree().process_frame.connect(give_up)
+	await _service(&"ch6_jacket_rack", [], &"", Vector2(-7, 0), false)
+	get_tree().process_frame.disconnect(give_up)
+	await _settle(12)
+	_check(seen["off"] and not GameState.has_flag(JACKET) and not rack._swapped, "giving up halfway puts the jacket back on")
+	_check_jacket(true)
+	await _service(&"ch6_jacket_rack")
+	await _settle(12)
+	_check(GameState.has_flag(JACKET) and rack._swapped and not _object(&"ch6_jacket_rack").is_present(), "the jacket hangs by the door")
+	_check_jacket(false)
+	_level.player.global_position.x -= 40.0   # 讓開，拍得到掛著的外套
+	await _settle(30)
+	_capture("jacket-%s" % _outcome)
+
+
+func _check_jacket(worn: bool) -> void:
+	var rig := _level.player._visual.rig
+	_check(rig.is_outer_layer_worn() == worn and rig._armor_visible == rig.armor_count() - int(not worn), "jacket worn in %s: %s" % [_level.data.id, worn])
+
+
+## 走進來：站定以前不能交談，也不會憑空出現在定位。
+## 路很短的（從扶手走到凳子）說完話就已經到了，只看有沒有站定。
+func _walk_in(id: StringName, far := true) -> void:
+	var person := _object(id)
+	await _settle(6)
+	_check(not far or person.is_entering() and person.visible and not person.monitoring and absf(person._actor.position.x) > 4.0, "%s walks in" % id)
+	for i in 900:
+		if not person.is_entering():
+			break
+		if i in [30, 200]:
+			_capture("enter-%s-%s-%d" % [_outcome, id, i])
+		await get_tree().physics_frame
+	await _settle(6)
+	_check(not person.is_entering() and person.monitoring and person._actor.position.x == 0.0, "%s arrives and can be spoken to" % id)
 
 
 ## 搬一件東西：手一直扶著、東西一路跟著人走，到定位才放手；中途放棄就回到原位。
@@ -159,7 +207,7 @@ func _reaction(id: String) -> PropReaction:
 
 func _rest() -> bool:
 	await _service(&"ch6_old_k_bath", ["rest"])
-	await _settle(40)
+	await _walk_in(&"ch6_old_k_rest", false)
 	_check_old_k(&"ch6_old_k_rest")
 	await _snap(&"ch6_old_k_rest", "rest")
 	await _service(&"ch6_old_k_rest")
@@ -177,6 +225,8 @@ func _rest() -> bool:
 func _after_care() -> void:
 	_check_old_k(&"ch6_old_k_after")
 	_check(_object(&"ch6_old_k_after").is_silent(), "he has nothing more to say until the next ticket")
+	_check(_object(&"ch6_old_k_after")._actor.rig.skin_id == "old_k_robe", "he keeps the dry clothes on")
+	_check_jacket(not GameState.has_flag(JACKET))
 	_check_goals("completed", "completed")
 	_check_home_quests("completed", "active")
 	await _snap(&"ch6_old_k_after", "after")
@@ -191,6 +241,13 @@ func _refuse_care(store: RunSaveStore) -> bool:
 		done[0] = await station._talk()
 	talk.call()
 	await _drive(["care"], func() -> bool: return Story._current_cinematic == CARE)
+	var staged := func() -> CutsceneActor:
+		for actor: CutsceneActor in get_tree().root.find_children("*", "CutsceneActor", true, false):
+			if actor.rig != null and actor.rig.skin_id.begins_with("rin"):
+				return actor
+		return null
+	await _drive([], func() -> bool: return staged.call() != null)
+	_check((staged.call() as CutsceneActor).rig.is_outer_layer_worn() != GameState.has_flag(JACKET), "the care scene shows her jacket the way she left it")
 	var retained := FileAccess.get_file_as_bytes(store.path)
 	if DirAccess.make_dir_absolute(store.path + ".tmp") != OK:
 		_check(false, "cannot create the isolated save obstruction")
