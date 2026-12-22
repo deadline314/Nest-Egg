@@ -358,6 +358,8 @@ func select_slot(slot_id: String) -> void:
 	if slot_id != _selected_slot:
 		save_note()
 		_trying = ""
+		if not _selected_slot.is_empty() and lab.dock != null:
+			lab.dock.leave_scene()
 	_show_slot(slot_id)
 	list.reveal(slot_id)
 
@@ -444,7 +446,7 @@ func _try(assets: ItemList, index: int) -> void:
 	_trying = str(id)
 	_show_versions(TRY)
 	if not deck.has_version(TRY):
-		lab.notify("%s 沒有預聽檔。執行 tools/audio/setup_audition.py 產生。" % id)
+		lab.notify("%s 沒有預聽檔。%s" % [id, SoundLab.PREVIEW_HINT])
 		_trying = ""
 		return
 	deck.play(TRY)
@@ -554,7 +556,7 @@ func play_in_stage(candidate: String) -> bool:
 			return false
 		var stream := lab.catalog.load_preview(candidate)
 		if stream == null:
-			lab.notify("沒有 %s 的預聽檔：執行 tools/audio/setup_audition.py 產生" % candidate)
+			lab.notify("%s 沒有預聽檔。%s" % [candidate, SoundLab.PREVIEW_HINT])
 			return false
 		preview[StringName(str(slot["target"]))] = stream
 		lab.notify("用 %s 試聽，沒有寫入。" % candidate)
@@ -576,7 +578,7 @@ func play_in_stage_with_planned() -> bool:
 		if stream != null:
 			streams.append(stream)
 	if streams.is_empty():
-		lab.notify("挑好的素材都沒有預聽檔。執行 tools/audio/setup_audition.py 產生。" if not planned.is_empty() else "還沒挑素材。先在備選或搜尋裡挑一個。")
+		lab.notify("挑好的素材都沒有預聽檔。" + SoundLab.PREVIEW_HINT if not planned.is_empty() else "還沒挑素材。先在備選或搜尋裡挑一個。")
 		return false
 	lab.notify("用挑好的 %d 個素材試聽，沒有寫入。" % streams.size())
 	return await _run_stage({StringName(str(slot["target"])): streams})

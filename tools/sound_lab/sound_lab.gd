@@ -5,7 +5,7 @@ extends Node
 ## 上方是分頁、進度與「套用到遊戲」，右側是遊戲真實畫面的舞台（只有聲音與情境兩頁用得到，其他頁自動收起），下方是最近的結果與按鍵。
 ## 分頁：聲音（主流程）、情境（所有畫面情境）、試玩（用遊戲裡真正的角色、武器、材質、地面查表播放）、
 ## 音樂與環境音（曲目、狀態、迴圈接縫、交叉淡化）、混音（匯流排音量、音量表、發聲數、缺檔）、角色說話。
-## 預聽檔要先產生：python tools/audio/build_candidates.py（沒有時會提示，不會崩潰）。
+## 有素材沒有預聽檔時，下方的「產生預聽檔」用本機的原始素材在背景補齊（PreviewToolRunner）。
 
 const SYNTH_PREFIX := "程式合成："
 const SYNC_INTERVAL := 1.0
@@ -15,6 +15,9 @@ const MUSIC_PREVIEW_SECONDS := 60.0
 var FREESOUND_FILE := RegEx.create_from_string("^\\d+_\\d+-[hl]q\\.mp3$")
 ## 左邊工作區佔整個視窗寬度的預設比例。
 const MAIN_SPLIT_DEFAULT := 0.66
+
+const PREVIEW_HINT := "按下方的「產生預聽檔」。"
+const PREVIEW_BUTTON := "產生預聽檔"
 
 var catalog := AudioCatalog.new()
 var doc := PlacementDoc.new()
@@ -44,6 +47,10 @@ var clip_runner := ClipToolRunner.new()
 ## 「套用到遊戲」面板（NE-186）；沒開著時是 null。套用工具的呼叫包裝，測試時換成假的。
 var apply_panel: SoundLabApplyPanel
 var apply_runner := ApplyToolRunner.new()
+## 補預聽檔的背景工具，測試時換成假的；_preview_job 是正在跑的程序編號，-1 代表沒有。
+var preview_runner := PreviewToolRunner.new()
+var _preview_job := -1
+var _preview_button: Button
 var tabs: TabContainer
 var status_label: Label
 var _tab_bar: TabBar
@@ -156,6 +163,10 @@ func _build_footer(parent: Control) -> void:
 	status_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	status_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	row.add_child(status_label)
+	_preview_button = SoundLabTheme.button(PREVIEW_BUTTON, build_previews, "用本機的原始素材補齊試聽用的檔案")
+	_preview_button.focus_mode = Control.FOCUS_NONE
+	_preview_button.visible = catalog.split_by_preview(catalog.assets.keys())["hidden"] > 0
+	row.add_child(_preview_button)
 	_legend = SoundLabTheme.legend(SoundLabSlotsTab.LEGEND)
 	row.add_child(_legend)
 	if stage_enabled:
@@ -269,6 +280,7 @@ func _process(delta: float) -> void:
 		return
 	_sync_left = SYNC_INTERVAL
 	layout.flush()
+	poll_previews()
 	sync_now()
 
 
@@ -339,7 +351,46 @@ func asset_detail(asset_id: String) -> String:
 
 ## 清單因為沒有預聽檔而隱藏了素材時，放在清單旁的一句說明。
 func hidden_assets_note(hidden: int) -> String:
-	return "%d 個素材沒有預聽檔。執行 tools/audio/setup_audition.py 產生。" % hidden
+	return "%d 個素材沒有預聽檔。%s" % [hidden, PREVIEW_HINT]
+
+
+## 在背景補齊預聽檔；進度寫在按鈕上。已經在跑時不重複啟動。
+func build_previews() -> bool:
+	if _preview_job != -1:
+		return false
+	_preview_job = preview_runner.start()
+	if _preview_job == -1:
+		notify("找不到 Python。安裝 Python 與 ffmpeg 後重開實驗室。")
+		return false
+	_preview_button.disabled = true
+	_preview_button.text = "準備中"
+	return true
+
+
+## 更新產生預聽檔的進度；做完就重新整理清單並說明結果。
+func poll_previews() -> void:
+	if _preview_job == -1:
+		return
+	var state := preview_runner.poll(_preview_job)
+	if state["running"]:
+		if state["total"] > 0:
+			_preview_button.text = "產生中 %d／%d" % [state["done"], state["total"]]
+		return
+	_preview_job = -1
+	_preview_button.disabled = false
+	_preview_button.text = PREVIEW_BUTTON
+	_preview_button.visible = catalog.split_by_preview(catalog.assets.keys())["hidden"] > 0
+	slots_tab.refresh()
+	music_tab.refresh()
+	if not state["ok"]:
+		notify("預聽檔沒有做完。在終端機執行 python tools/audio/build_candidates.py 看原因。")
+		return
+	var text := "做好 %d 個預聽檔" % (state["done"] - state["failed"])
+	if state["failed"] > 0:
+		text += "，%d 個失敗" % state["failed"]
+	if state["missing_packs"] > 0:
+		text += "，%d 個素材包還沒下載。執行 python tools/audio/setup_audition.py 下載" % state["missing_packs"]
+	notify(text + "。")
 
 
 ## 開啟「套用到遊戲」面板（蓋在整個實驗室上），列出會改的位置；回傳是否成功。
@@ -385,5 +436,5 @@ func audition_asset(asset_id: String, from := 0.0, length := 0.0) -> bool:
 	if length > 0.0 and catalog.has_preview(asset_id):
 		notify("起點 %s 秒超過預聽檔的長度（預聽檔只有原曲前 %d 秒）；套用後仍會照這個起點取" % [PlacementDoc.seconds_text(from), int(MUSIC_PREVIEW_SECONDS)])
 		return false
-	notify("沒有 %s 的預聽檔。執行 tools/audio/setup_audition.py 產生。" % asset_id)
+	notify("%s 沒有預聽檔。%s" % [asset_id, PREVIEW_HINT])
 	return false

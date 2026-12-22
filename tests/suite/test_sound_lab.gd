@@ -11,6 +11,23 @@ const LAYOUT_PATH := "user://test_audio_lab_layout.cfg"
 const REVIEW_PATH := "user://test_audio_lab_review.json"
 const OLD_DIR := "user://test_audio_old_sounds/"
 
+
+class FakePreviewRunner:
+	extends PreviewToolRunner
+	var pid := 7
+	var running := true
+	var progress := {}
+
+	func _spawn(_args: PackedStringArray) -> int:
+		return pid
+
+	func _is_running(_handle: int) -> bool:
+		return running
+
+	func _read_progress() -> Dictionary:
+		return progress
+
+
 var _fake_previews: PackedStringArray = []  ## 測試自己建立的假預聽檔（內容是一段短音效）（收尾時刪掉；本機真有的預聽檔不動）
 var _created_audition_dir := false
 var _audition_dir := ""
@@ -378,7 +395,7 @@ func _test_lab() -> void:
 	check(not lab.catalog.has_preview(victim), "the test can take a preview away")
 	tab.select_slot("P-WPN-001")
 	check(not _list_ids(tab._candidate_list).has(victim), "a candidate without a preview is not listed")
-	check(tab._candidate_hidden.visible and tab._candidate_hidden.text.contains("setup_audition"), "the page says how many are hidden and how to build the previews")
+	check(tab._candidate_hidden.visible and tab._candidate_hidden.text.contains("產生預聽檔"), "the page says how many are hidden and how to build the previews")
 	tab._search_edit.text = victim
 	tab._search_edit.text_changed.emit(victim)
 	check(not _list_ids(tab._search_list).has(victim) and tab._search_hidden.text.contains("1 個"), "searching for its id does not list it, and the hidden count is shown")
@@ -438,11 +455,29 @@ func _test_lab() -> void:
 	tab.select_slot("P-HIT-001")
 	check(tab._manual_check.button_pressed and tab._planned_edit.text.contains("IMP-0007"), "the detail panel shows the reloaded values")
 
+	# ---- 產生預聽檔：進度寫在按鈕上，做完說明結果，工具中途停掉也說得出來
+	var previews := FakePreviewRunner.new()
+	lab.preview_runner = previews
+	check(lab.build_previews() and lab._preview_button.disabled and not lab.build_previews(), "building previews starts once")
+	previews.progress = {"done": 3, "total": 8}
+	lab.poll_previews()
+	check(lab._preview_button.text.contains("3／8"), "the button shows the progress")
+	previews.running = false
+	previews.progress = {"done": 8, "total": 8, "failed": 1, "missing_packs": 2, "finished": true}
+	lab.poll_previews()
+	check(not lab._preview_button.disabled and lab.status_label.text.contains("做好 7 個") and lab.status_label.text.contains("2 個素材包"), "the result says what was built and what is missing: %s" % lab.status_label.text)
+	previews.progress = {"done": 3, "total": 8}
+	check(lab.build_previews(), "previews can be built again")
+	lab.poll_previews()
+	check(lab.status_label.text.contains("沒有做完"), "a tool that stops half way is reported")
+	previews.pid = -1
+	check(not lab.build_previews() and lab.status_label.text.contains("Python") and not lab._preview_button.disabled, "a missing Python is explained")
+
 	# ---- 試聽（先移除假預聽檔；之後只剩本機真有的預聽檔）
 	_remove_fake_previews()
 	var has_preview := lab.catalog.has_preview("GUN-0031")
 	check(lab.audition_asset("GUN-0031") == has_preview, "auditioning plays the preview when it exists")
-	check(not lab.audition_asset("GUN-9999") and lab.status_label.text.contains("setup_audition"), "a missing preview explains how to make it, without failing")
+	check(not lab.audition_asset("GUN-9999") and lab.status_label.text.contains("產生預聽檔"), "a missing preview explains how to make it, without failing")
 	lab.audition.stop()
 
 	# ---- 即時試玩
@@ -466,6 +501,8 @@ func _test_lab() -> void:
 	music.select_cue("calm_rooftop")
 	check(music.play_selected() == (Music.cue_def(&"calm_rooftop").size() > 0), "a cue can be played from the lab")
 	check(music.seek_to_seam(), "jumping near the end of the loop works while a cue plays")
+	for i in music._zone.item_count:
+		check(music._zone.get_item_text(i) != str(music._zone.get_item_metadata(i)), "every area in the menu has a readable name (%s)" % music._zone.get_item_text(i))
 	music._zone.select(music._zone_ids().find("hangar"))
 	music._state.select(Music.STATES.find("boss"))
 	check(music.simulate() == &"boss_warden" and music._resolved.text.contains("監管者"), "the simulator reports the boss cue for the hangar")
@@ -483,7 +520,7 @@ func _test_lab() -> void:
 	check(music.candidate_ids("calm_rooftop").size() >= 10, "a music cue has at least ten candidate tracks")
 	check(music._candidate_list.item_count <= music.candidate_ids("calm_rooftop").size(), "the candidate list never shows more than the slot has")
 	if music._candidate_list.item_count < music.candidate_ids("calm_rooftop").size():
-		check(music._candidate_note.text.contains("setup_audition"), "hidden candidates are explained with how to build the previews")
+		check(music._candidate_note.text.contains("沒有預聽檔"), "hidden candidates are counted")
 	check(not music.audition_candidate() and not music.pick_candidate(), "auditioning or picking with nothing selected is refused without failing")
 	var first_candidate := music.candidate_ids("calm_rooftop")[0]
 	music._candidate_list.add_item("test_audio_candidate")

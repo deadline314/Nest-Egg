@@ -3,6 +3,8 @@ extends VBoxContainer
 ## 實驗室右側的畫面舞台：遊戲真實畫面、目前情境、速度、實際響了哪些聲音；換彈時間軸平常收起，演換彈情境時自動打開。
 ## 其他分頁用 play_scene() 在這裡執行情境；位置分頁還能用 preview 暫時把某個位置的聲音換成備選素材。
 
+const IDLE_TEXT := "按「看畫面」在這裡演一次"
+
 var lab: SoundLab
 var stage: SoundStage
 var reload_editor: SoundLabReloadEditor
@@ -45,7 +47,7 @@ func _ready() -> void:
 	stage.scene_finished.connect(_on_scene_finished)
 	stage.sound_recorded.connect(func(_id: StringName) -> void: _update_heard())
 	_view.add_child(stage)
-	_scene_label = SoundLabTheme.label("按「看畫面」在這裡演一次")
+	_scene_label = SoundLabTheme.label(IDLE_TEXT)
 	_scene_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	view.add_child(_scene_label)
 	_tip_label = SoundLabTheme.paragraph("")
@@ -117,6 +119,16 @@ func play_scene(scene_id: String, preview: Dictionary = {}) -> bool:
 func stop() -> void:
 	stage.stop()
 	lab.notify("已停止。")
+
+
+## 換到別的位置：停掉還在演的情境，清掉上一個情境的文字。
+func leave_scene() -> void:
+	if stage.running:
+		stage.stop()
+	_scene_label.text = IDLE_TEXT
+	_tip_label.text = ""
+	_heard_label.text = ""
+	_heard_label.tooltip_text = ""
 
 
 func reset_arena() -> void:

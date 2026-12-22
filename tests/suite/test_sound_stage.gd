@@ -152,6 +152,8 @@ func _test_lab_with_stage() -> void:
 	slots.select_slot("P-WPN-013")
 	check(slots._scene_option.item_count == 1 and not slots._scene_option.disabled, "a slot with a scene offers it")
 	check(await slots.play_in_stage(""), "a slot's scene plays on the stage")
+	slots.select_slot("P-WPN-001")
+	check(lab.dock._scene_label.text == SoundLabStageDock.IDLE_TEXT and lab.dock._heard_label.text.is_empty(), "choosing another sound clears the last scene's text")
 	StageScenes.set_shared(StageScenes.new("res://tests/fixtures/audio/scenes_none.json"))
 	slots.select_slot("P-HIT-001")
 	check(slots._scene_option.item_count == 0 and slots._scene_note.text.contains("測試用的原因"), "a slot without a scene says why: %s" % slots._scene_note.text)

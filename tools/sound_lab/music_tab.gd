@@ -5,6 +5,8 @@ extends HBoxContainer
 
 const SEAM_LEAD := 5.0
 const STATE_NAMES := {"calm": "平靜", "safe": "安全區", "combat": "戰鬥", "boss": "頭目"}
+## 光影設定 id → 中文名稱。
+const ZONE_NAMES_PATH := "res://tools/sound_lab/zone_names.json"
 
 var lab: SoundLab
 var _cue_list: ItemList
@@ -121,9 +123,8 @@ func _build_candidates(box: Control) -> void:
 func _build_simulator(box: Control) -> void:
 	box.add_child(SoundLabTheme.section("這個狀態會播哪首"))
 	_zone = OptionButton.new()
-	_zone.tooltip_text = "選光影區段"
-	for zone in _zone_ids():
-		_zone.add_item(zone)
+	_zone.tooltip_text = "選地圖上的區域"
+	_fill_zones(_zone)
 	box.add_child(_zone)
 	_state = OptionButton.new()
 	_state.tooltip_text = "選遊戲狀態"
@@ -139,9 +140,8 @@ func _build_simulator(box: Control) -> void:
 	box.add_child(SoundLabTheme.rule())
 	box.add_child(SoundLabTheme.section("環境音"))
 	_ambience_zone = OptionButton.new()
-	_ambience_zone.tooltip_text = "選光影區段"
-	for zone in _zone_ids():
-		_ambience_zone.add_item(zone)
+	_ambience_zone.tooltip_text = "選地圖上的區域"
+	_fill_zones(_ambience_zone)
 	box.add_child(_ambience_zone)
 	row = HBoxContainer.new()
 	box.add_child(row)
@@ -245,6 +245,11 @@ func candidate_ids(cue: String) -> PackedStringArray:
 	return result
 
 
+## 預聽檔補齊後重新列出備選曲目。
+func refresh() -> void:
+	_fill_candidates()
+
+
 func _fill_candidates() -> void:
 	_candidate_list.clear()
 	var cue := selected_cue()
@@ -271,7 +276,7 @@ func _fill_candidates() -> void:
 %s" % [a.get("pack", ""), a.get("file", ""), a.get("desc", "")])
 	_note_base = "%d 首可以試聽" % _candidate_list.item_count
 	if hidden > 0:
-		_note_base += "，還有 %d 首沒有預聽檔。執行 tools/audio/setup_audition.py 產生" % hidden
+		_note_base += "，還有 %d 首沒有預聽檔" % hidden
 	_update_note()
 
 
@@ -360,7 +365,7 @@ func show_now_playing() -> void:
 
 
 func simulate(play := false) -> StringName:
-	var cue := Music.resolve_cue(&"", StringName(_zone.get_item_text(_zone.selected)), StringName(str(Music.STATES[_state.selected])), true)
+	var cue := Music.resolve_cue(&"", StringName(str(_zone.get_selected_metadata())), StringName(str(Music.STATES[_state.selected])), true)
 	_resolved.text = str(slot_for_cue(str(cue)).get("name", cue)) if cue != &"" else "沒有音樂"
 	if play and cue != &"":
 		Music.play_cue(cue)
@@ -368,7 +373,7 @@ func simulate(play := false) -> StringName:
 
 
 func play_ambience() -> void:
-	var zone := StringName(_ambience_zone.get_item_text(_ambience_zone.selected))
+	var zone := StringName(str(_ambience_zone.get_selected_metadata()))
 	Ambience.set_zone(zone)
 	var names := PackedStringArray()
 	var sound_names := {}
@@ -377,6 +382,15 @@ func play_ambience() -> void:
 	for layer: Dictionary in Ambience.layers_for(zone):
 		names.append("%s（%+.0f dB）" % [sound_names.get(str(layer.get("sound", "")), layer.get("sound", "")), float(layer.get("volume_db", 0.0))])
 	_ambience_info.text = "、".join(names) if not names.is_empty() else "這一區沒有環境音。"
+
+
+## 區域選單：顯示中文名稱，光影設定的 id 放在 metadata 與滑鼠說明；沒登記名稱的顯示 id。
+func _fill_zones(option: OptionButton) -> void:
+	var names: Dictionary = AudioData.read_root(ZONE_NAMES_PATH, "SoundLab", PackedStringArray(["zones"])).get("zones", {})
+	for zone in _zone_ids():
+		option.add_item(str(names.get(zone, zone)))
+		option.set_item_metadata(option.item_count - 1, zone)
+		option.set_item_tooltip(option.item_count - 1, zone)
 
 
 func _zone_ids() -> PackedStringArray:

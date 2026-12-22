@@ -137,7 +137,7 @@
 - 音量差異很大（-4 到 -43 LUFS），一律經 `build_audio.py` 標準化後才進遊戲。
 - 迴圈性質是從作者標籤與檔尾音量推測的，沒有逐首確認；接縫要在實驗室試聽。
 - Firearm Library 的檔案是 96 kHz／24 bit 立體聲、5–30 秒，含長尾與連發，加工時要指定取用的時間範圍。
-
+- 2026-12-22：7 個 Kenney 素材包登記的下載連結失效，官網要在網頁上按按鈕才給新的：casino-audio、digital-audio、impact-sounds、interface-sounds、rpg-audio、sci-fi-sounds、ui-audio。遊戲目前沒有聲音用到它們；換聲音時改挑別的素材。
 
 ## 第二輪補充（NE-164）
 
