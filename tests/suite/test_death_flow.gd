@@ -207,6 +207,26 @@ func _test_restoration_states() -> void:
 			spoken.append((sequence.get("steps", []) as Array).size())
 		check(spoken == [1, 1, 0, 0], "%s: a line for the first two deaths, then none (%s)" % [flag, spoken])
 	check(Story.validate_restoration_states(Story._restoration_states).is_empty(), "the published states are valid")
+	# ST-78：老K的筆記本只數第六章的死亡，多寫的行數最多三行。
+	GameState.start_new_run(GameState.difficulties[1])
+	GameState.deaths = 40
+	Story.outcomes.refresh_derived()
+	Story.count_restoration(&"ch4_hollow")
+	for died in 6:
+		var page := StringName("ch6_t_old_k_notebook_%d" % mini(died, 3))
+		check(Story.resolve_dispatch(&"ch6_dispatch_old_k_notebook") == page, "the notebook shows %s after %d deaths in chapter six" % [page, died])
+		Story.count_restoration(&"ch6_unmooring")
+	var saved := RunSnapshot.capture("res://data/levels/ch6_pawnshop.tres", {"health": 4, "position": [100, 160], "world": {}, "loadout": {}})
+	# 對話中死亡用記憶體裡的快照退回，讀檔用磁碟上的，兩邊都不能少掉次數。
+	for source: Dictionary in [saved, RunSaveCodec.decode(RunSaveCodec.encode(saved))["data"]]:
+		GameState.start_new_run(GameState.difficulties[1])
+		RunSnapshot.apply(RunSnapshot.prepare(source.duplicate(true))["data"], false)
+		check(Story.resolve_dispatch(&"ch6_dispatch_old_k_notebook") == &"ch6_t_old_k_notebook_3", "rolling back or loading a save keeps the lines in the notebook")
+	for flag: String in (saved["story"]["flags"] as Dictionary).keys():
+		if flag.begins_with("ch6_notebook_") or flag == "ch6_restorations":
+			saved["story"]["flags"].erase(flag)
+	RunSnapshot.apply(RunSnapshot.prepare(saved.duplicate(true))["data"], false)
+	check(Story.resolve_dispatch(&"ch6_dispatch_old_k_notebook") == &"ch6_t_old_k_notebook_0", "a save from before the notebook shows the unfinished line")
 	check(Story.validate_restoration_states([{"counter": "", "sequences": []}, 3, {"counter": "a", "sequences": [{"instant": true, "record": "unknown", "steps": []}]}]).size() == 3, "broken states are reported")
 	GameState.start_new_run(GameState.difficulties[1])
 

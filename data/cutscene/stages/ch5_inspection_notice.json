@@ -1,0 +1,92 @@
+{
+ "camera": {
+  "pos": [
+   320.0,
+   180.0
+  ],
+  "zoom": 1.0
+ },
+ "floor": 330.0,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#0c0806",
+   "bottom": "#0c0806",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/ch6_home/ch6_home__notice.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.5,
+   "source_width": 1280,
+   "filter": "linear",
+   "lighting": "baked"
+  },
+  {
+   "kind": "writing",
+   "id": "title",
+   "text": "查驗通知",
+   "ja": "立入検査のお知らせ",
+   "en": "Notice of Inspection",
+   "pos": [
+    192,
+    86
+   ],
+   "size": 23,
+   "width": 250,
+   "color": "#2a2e36e6",
+   "angle": -1.2
+  },
+  {
+   "kind": "writing",
+   "id": "body",
+   "text": "地點　當舖地下室\n項目　座椅一張\n時間　星期三　上午十時",
+   "ja": "場所　質屋の地下室\n対象　椅子　一脚\n日時　水曜日　午前十時",
+   "en": "Place: pawnshop basement\nItem: one chair\nTime: Wednesday, 10 a.m.",
+   "pos": [
+    193,
+    124
+   ],
+   "size": 17,
+   "line": 27,
+   "width": 250,
+   "color": "#2a2e36e6",
+   "angle": -1.2
+  },
+  {
+   "kind": "writing",
+   "id": "manners",
+   "text": "當日請派一人在場。\n造成不便，敬請見諒。",
+   "ja": "当日はお一人お立ち会いください。\nご不便をおかけいたします。",
+   "en": "Please have one person present.\nWe apologize for the inconvenience.",
+   "pos": [
+    195,
+    216
+   ],
+   "size": 14,
+   "line": 21,
+   "width": 250,
+   "color": "#2a2e36e6",
+   "angle": -1.2
+  },
+  {
+   "kind": "writing",
+   "id": "sender",
+   "text": "天穹復原服務",
+   "ja": "天穹　復元サービス",
+   "en": "Skydome Restoration Service",
+   "pos": [
+    197,
+    292
+   ],
+   "size": 12,
+   "width": 200,
+   "color": "#2a2e36e6",
+   "angle": -1.2
+  }
+ ]
+}

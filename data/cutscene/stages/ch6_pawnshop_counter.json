@@ -163,6 +163,18 @@
   },
   {
    "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__open_notebook.png",
+   "pos": [
+    96.0,
+    243.0
+   ],
+   "scale": 0.25,
+   "filter": "linear",
+   "source_width": 112,
+   "support": "放在那張桌子上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
    "id": "counter_rag",
    "path": "res://art/environment/scene_props/pawnshop_front_contacts/towel.png",
    "pos": [

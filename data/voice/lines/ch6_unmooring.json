@@ -136,6 +136,12 @@
   "ch6_t_carrot": [
    ["ch6_t_carrot_01","她不吃紅蘿蔔喔。我切得很細，她還是挑得出來，一根都不剩。","あの子は人参を食わん。細かく刻んでも、ちゃんとより分ける。一本残らずだ。","She won't eat carrots. I cut them up so fine, and she still picks out every last one.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch6_t_basement_seal_early": [
+   ["ch6_t_basement_seal_early_01","……不是說星期三？","……水曜日じゃなかったの？","...Didn't it say Wednesday?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch6_t_basement_seal": [
+   ["ch6_t_basement_seal_01","……有人來過了。","……誰か来たんだ。","...Someone's been here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch6_t_b10_notice_kept": [
    ["ch6_t_b10_notice_kept_01","廣播站外面那支電話通了。","放送局の外の電話、つながったよ。","The phone outside the station's working.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
    ["ch6_t_b10_notice_kept_02","不急。妳下次路過打一通，我幫妳記進線路。","急がなくていい。今度通ったら一本かけて。回線に入れとくから。","No rush. Give me a call next time you pass by, and I'll add it to your lines.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]

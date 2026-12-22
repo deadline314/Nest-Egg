@@ -1639,6 +1639,106 @@
           }
         ]
       }
+    },
+    {
+      "id": "ch6_t_old_k_notebook_0",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_old_k_notebook.tres",
+      "levels": [
+        "res://data/levels/ch6_pawnshop.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "flag": "ch6_notebook_half_written",
+          "equals": true
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch5_carrot_note_read",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_old_k_notebook_1",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_old_k_notebook.tres",
+      "levels": [
+        "res://data/levels/ch6_pawnshop.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "flag": "ch6_notebook_once_more",
+          "equals": true
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch5_carrot_note_read",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_old_k_notebook_2",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_old_k_notebook.tres",
+      "levels": [
+        "res://data/levels/ch6_pawnshop.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "flag": "ch6_notebook_second_try",
+          "equals": true
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch5_carrot_note_read",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_old_k_notebook_3",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_old_k_notebook.tres",
+      "levels": [
+        "res://data/levels/ch6_pawnshop.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "flag": "ch6_notebook_full_page",
+          "equals": true
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch5_carrot_note_read",
+            "value": true
+          }
+        ]
+      }
     }
   ]
 }

@@ -95,6 +95,7 @@
   "ch6_roof_end": "",
   "ch6_bath_care_done": false,
   "ch6_counter_care_done": false,
+  "ch6_restorations": 0,
   "ch6_su_approach_confirmed": false,
   "ch6_yard_gauge_read": false,
   "ch6_relay_water_diverted": false,
@@ -118,6 +119,7 @@
   "ch6_bath_clothes_set": false,
   "ch6_jacket_hung": false,
   "ch6_bath_resting": false,
+  "ch5_carrot_note_read": false,
   "ch6_b10_connected": false,
   "ch6_b10_registered": false,
   "ch6_lamp_bed_asked": false,
@@ -126,7 +128,11 @@
   "ch6_lamp_bed_care_agreed": false,
   "ch6_roof_ready": false,
   "ch6_bath_ready": false,
-  "ch6_bath_waiting": false
+  "ch6_bath_waiting": false,
+  "ch6_notebook_half_written": false,
+  "ch6_notebook_once_more": false,
+  "ch6_notebook_second_try": false,
+  "ch6_notebook_full_page": false
  },
  "transactions": {
   "ch6.lamp.bed_transfer": {
@@ -188,6 +194,40 @@
      "not": {
       "flag": "ch6_bath_care_done",
       "equals": true
+     }
+    }
+   ]
+  },
+  "ch6_notebook_half_written": {
+   "flag": "ch6_restorations",
+   "equals": 0
+  },
+  "ch6_notebook_once_more": {
+   "flag": "ch6_restorations",
+   "equals": 1
+  },
+  "ch6_notebook_second_try": {
+   "flag": "ch6_restorations",
+   "equals": 2
+  },
+  "ch6_notebook_full_page": {
+   "all": [
+    {
+     "not": {
+      "flag": "ch6_restorations",
+      "equals": 0
+     }
+    },
+    {
+     "not": {
+      "flag": "ch6_restorations",
+      "equals": 1
+     }
+    },
+    {
+     "not": {
+      "flag": "ch6_restorations",
+      "equals": 2
      }
     }
    ]
@@ -8191,6 +8231,314 @@
     "equals": true
    }
   },
+  "ch6_t_old_k_notebook_0": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_old_k_notebook",
+     "pos": [
+      320,
+      180
+     ],
+     "zoom": 1.0,
+     "fade": 0.6
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "half",
+     "time": 0.0
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "sfx",
+     "id": "foley_paper",
+     "volume": -12
+    },
+    {
+     "do": "wait",
+     "time": 2.6
+    },
+    {
+     "do": "camera",
+     "pos": [
+      410,
+      158
+     ],
+     "zoom": 1.3,
+     "time": 2.4
+    },
+    {
+     "do": "wait",
+     "time": 4.6
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.8
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "flag": "ch6_notebook_half_written",
+    "equals": true
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch5_carrot_note_read",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_old_k_notebook_1": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_old_k_notebook",
+     "pos": [
+      320,
+      180
+     ],
+     "zoom": 1.0,
+     "fade": 0.6
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "wrote_1",
+     "time": 0.0
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "sfx",
+     "id": "foley_paper",
+     "volume": -12
+    },
+    {
+     "do": "wait",
+     "time": 2.6
+    },
+    {
+     "do": "camera",
+     "pos": [
+      410,
+      158
+     ],
+     "zoom": 1.3,
+     "time": 2.4
+    },
+    {
+     "do": "wait",
+     "time": 4.6
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.8
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "flag": "ch6_notebook_once_more",
+    "equals": true
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch5_carrot_note_read",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_old_k_notebook_2": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_old_k_notebook",
+     "pos": [
+      320,
+      180
+     ],
+     "zoom": 1.0,
+     "fade": 0.6
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "wrote_2",
+     "time": 0.0
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "sfx",
+     "id": "foley_paper",
+     "volume": -12
+    },
+    {
+     "do": "wait",
+     "time": 2.6
+    },
+    {
+     "do": "camera",
+     "pos": [
+      410,
+      158
+     ],
+     "zoom": 1.3,
+     "time": 2.4
+    },
+    {
+     "do": "wait",
+     "time": 4.6
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.8
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "flag": "ch6_notebook_second_try",
+    "equals": true
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch5_carrot_note_read",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_old_k_notebook_3": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_old_k_notebook",
+     "pos": [
+      320,
+      180
+     ],
+     "zoom": 1.0,
+     "fade": 0.6
+    },
+    {
+     "do": "fx",
+     "kind": "lights",
+     "state": "wrote_3",
+     "time": 0.0
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "sfx",
+     "id": "foley_paper",
+     "volume": -12
+    },
+    {
+     "do": "wait",
+     "time": 2.6
+    },
+    {
+     "do": "camera",
+     "pos": [
+      410,
+      158
+     ],
+     "zoom": 1.3,
+     "time": 2.4
+    },
+    {
+     "do": "wait",
+     "time": 4.6
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.8
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "flag": "ch6_notebook_full_page",
+    "equals": true
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch5_carrot_note_read",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_basement_seal_early": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "封條上印著：天穹復原服務。查驗完成前，請勿開啟。",
+     "ja": "封にはこう印刷されている。天穹復元サービス。検査が終わるまで開けないでください。",
+     "en": "Printed on the seal: Skydome Restoration Service. Please do not open until inspection is complete."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "……不是說星期三？",
+     "ja": "……水曜日じゃなかったの？",
+     "en": "...Didn't it say Wednesday?"
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch5_inspection_notice_read",
+    "equals": true
+   }
+  },
+  "ch6_t_basement_seal": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "封條上印著：天穹復原服務。查驗完成前，請勿開啟。",
+     "ja": "封にはこう印刷されている。天穹復元サービス。検査が終わるまで開けないでください。",
+     "en": "Printed on the seal: Skydome Restoration Service. Please do not open until inspection is complete."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "……有人來過了。",
+     "ja": "……誰か来たんだ。",
+     "en": "...Someone's been here."
+    }
+   ],
+   "overlay": true
+  },
   "ch6_t_b10_notice_kept": {
    "mode": "bubbles",
    "lines": [
@@ -10733,6 +11081,95 @@
     }
    ]
   },
+  "ch6_dispatch_old_k_notebook": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_notebook_half_written",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch5_carrot_note_read",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_old_k_notebook_0"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_notebook_once_more",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch5_carrot_note_read",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_old_k_notebook_1"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_notebook_second_try",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch5_carrot_note_read",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_old_k_notebook_2"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_notebook_full_page",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch5_carrot_note_read",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_old_k_notebook_3"
+    }
+   ]
+  },
+  "ch6_dispatch_basement_seal": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "flag": "ch5_inspection_notice_read",
+      "equals": true
+     },
+     "target": "ch6_t_basement_seal_early"
+    },
+    {
+     "when": {},
+     "target": "ch6_t_basement_seal"
+    }
+   ]
+  },
   "ch6_dispatch_b10_delivery": {
    "mode": "dispatch",
    "routes": [
@@ -11225,5 +11662,6 @@
     }
    ]
   }
- }
+ },
+ "restoration_counter": "ch6_restorations"
 }

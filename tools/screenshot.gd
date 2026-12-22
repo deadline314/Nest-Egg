@@ -387,6 +387,10 @@ func _run() -> void:
 		await NpcScenario.run(self)
 		get_tree().quit()
 		return
+	if _scenario == "home_papers":
+		await HomePapersScenario.run(self)
+		get_tree().quit()
+		return
 	if _scenario == "death_states":
 		await DeathScenario.run_states(self)
 		get_tree().quit()

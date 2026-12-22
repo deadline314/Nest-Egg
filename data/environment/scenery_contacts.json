@@ -9177,5 +9177,50 @@
       1.0,
       1.0
     ]
+  },
+  "pawnshop_front__open_notebook": {
+    "spans": [
+      [
+        0.01786,
+        0.98214
+      ]
+    ],
+    "bottom_margin": 0.02272727,
+    "bounds": [
+      0.0,
+      0.04545455,
+      1.0,
+      0.97727273
+    ]
+  },
+  "pawnshop_front__door_notice": {
+    "spans": [
+      [
+        0.03125,
+        0.96875
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.01041667,
+      0.0625,
+      1.0,
+      1.0
+    ]
+  },
+  "basement_door__seal_strips": {
+    "spans": [
+      [
+        0.06349,
+        0.0873
+      ]
+    ],
+    "bottom_margin": 0.10714286,
+    "bounds": [
+      0.03571429,
+      0.10714286,
+      0.97222222,
+      0.89285714
+    ]
   }
 }

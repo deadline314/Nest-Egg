@@ -232,6 +232,9 @@
   "ch5_t_gray_latch_open": [
    ["ch5_t_gray_latch_open_01","回家走這裡比較快。","うちに帰るなら、こっちが早い。","This way's quicker getting home.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch5_t_inspection_notice": [
+   ["ch5_t_inspection_notice_01","……說好不查的。","……調べないって約束だったのに。","...They said they'd leave it alone.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch5_t_ledger_call_wait": [
    ["ch5_t_ledger_call_wait_01","先回店裡把葉打發走，再打給燈。","先に店に戻って葉を帰す。灯に電話するのはそのあとだ。","I'll go back and get rid of Ye first. Then I'll call Wick.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],

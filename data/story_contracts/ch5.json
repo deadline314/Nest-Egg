@@ -1545,6 +1545,31 @@
           }
         ]
       }
+    },
+    {
+      "id": "ch5_t_inspection_notice",
+      "source": "res://data/story/ch5_paymaster.json",
+      "npc": "res://data/npcs/ch5_door_notice.tres",
+      "levels": [
+        "res://data/levels/ch5_pawnshop.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "flag": "ch5_ye_offer_declined",
+          "equals": true
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch5_inspection_notice_read",
+            "value": true
+          }
+        ]
+      }
     }
   ]
 }

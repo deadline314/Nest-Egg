@@ -466,6 +466,12 @@
    "hide_flag": "sq9_badge_found"
   }
  },
+ "ch5_door_notice": {
+  "presence": {
+   "show_flag": "ch5_ye_offer_declined",
+   "hide_flag": "ch5_inspection_notice_read"
+  }
+ },
  "ch6_bath_stool": {
   "move": {
    "flag": "ch6_bath_stool_set",

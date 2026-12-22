@@ -118,6 +118,8 @@ var _pending_next: Dictionary[StringName, StringName] = {}
 var outcomes := StoryOutcomes.new()
 ## 章節 → 一般復原時寫入的旗標（restoration_flag）。
 var _restoration_flags: Dictionary[StringName, StringName] = {}
+## 章節 → 在這一章死過幾次的旗標（restoration_counter）。
+var _restoration_counters: Dictionary[StringName, StringName] = {}
 ## 帶情境事實的演出鏈所屬請求；請求結束或取消時清除情境事實。
 var _context_request := 0
 var framing: CinematicFraming
@@ -255,6 +257,7 @@ func load_all() -> void:
 	_death_sequences.clear()
 	_restoration_states.clear()
 	_restoration_flags.clear()
+	_restoration_counters.clear()
 	outcomes.clear()
 	GameState.flag_defaults.clear()
 	for path in chapter_paths():
@@ -306,6 +309,8 @@ func load_chapter(path: String) -> bool:
 	outcomes.merge_chapter(data, path)
 	if data.get("restoration_flag") is String:
 		_restoration_flags[chapter_id] = StringName(data["restoration_flag"])
+	if data.get("restoration_counter") is String:
+		_restoration_counters[chapter_id] = StringName(data["restoration_counter"])
 	return true
 
 
@@ -1668,13 +1673,18 @@ func restoration_state() -> Dictionary:
 	return {}
 
 
-## 每次死亡記一次：進入目前的狀態以後死了幾次（話越說越少要靠它，不能用總次數）。
-func count_restoration() -> void:
+## 每次死亡記一次：這一章死了幾次（章節有登記才記），以及進入目前的狀態以後死了幾次（話越說越少要靠它，不能用總次數）。
+func count_restoration(chapter: StringName = &"") -> void:
+	_add_one(_restoration_counters.get(chapter, &""))
 	var state := restoration_state()
-	if state.is_empty():
-		return
-	var counter := StringName(str(state["counter"]))
-	GameState.set_flag(counter, int(GameState.get_flag(counter, 0)) + 1)
+	if not state.is_empty():
+		_add_one(StringName(str(state["counter"])))
+
+
+func _add_one(counter: StringName) -> void:
+	if counter != &"":
+		GameState.set_flag(counter, GameState.get_flag(counter, 0) + 1)   # 不轉整數：型別要和章節檔的預設值一樣，還原時才不會當成損毀
+		outcomes.refresh_derived()   # 筆記本寫了幾行是從次數推得的
 
 
 ## 原帳上的累計：故事開始前的次數加上這一輪的（PLOT「累計次數」）。

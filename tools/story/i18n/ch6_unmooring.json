@@ -1191,5 +1191,17 @@
  "之前有人在打聽帳本，就是她。妳說要給大家看，我就回她了。": {
   "ja": "前に帳簿のことを聞き回ってた人、この人だよ。みんなに見せたいって言うから、返事しといた。",
   "en": "She's the one who was asking around about the ledger. You said you wanted everyone to see it, so I got back to her."
+ },
+ "封條上印著：天穹復原服務。查驗完成前，請勿開啟。": {
+  "ja": "封にはこう印刷されている。天穹復元サービス。検査が終わるまで開けないでください。",
+  "en": "Printed on the seal: Skydome Restoration Service. Please do not open until inspection is complete."
+ },
+ "……不是說星期三？": {
+  "ja": "……水曜日じゃなかったの？",
+  "en": "...Didn't it say Wednesday?"
+ },
+ "……有人來過了。": {
+  "ja": "……誰か来たんだ。",
+  "en": "...Someone's been here."
  }
 }

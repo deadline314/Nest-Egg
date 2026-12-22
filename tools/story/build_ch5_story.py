@@ -29,6 +29,7 @@ import ch5_fee_story  # noqa: E402
 import ch5_backup_trade  # noqa: E402
 import ch5_shop_search  # noqa: E402
 import ch5_offer_counter  # noqa: E402
+import ch6_home_papers  # noqa: E402
 import ch5_booth_call  # noqa: E402
 import json  # noqa: E402
 import ch5_voice_lock  # noqa: E402
@@ -138,6 +139,7 @@ def build_spec():
     install_agreement(source, dispatch, CHAPTER)
     install_offer(source, dispatch, CHAPTER)
     gray_wages.install(source, dispatch, CHAPTER)
+    ch6_home_papers.add_notice(source, dispatch, CHAPTER)   # 查驗通知（ST-79）
     ch5_ledger_call.install(source, dispatch, CHAPTER)
     # 第六章的來電（NE-569）：電話亭巷屬於第五章，目標在這一章也要看得到
     source.quests.extend(ch6_shen_call.guidance("ch5", ch5_ledger_call.BOOTH, ch6_shen_call.ALLEY_STAIRS))
@@ -159,7 +161,7 @@ if __name__ == "__main__":
                        ROOT / "data/story_transactions", "ch5.")
     missing = write_chapter(spec, ROOT / f"data/story/{CHAPTER}.json")
     for stage in (ch5_shop_search.STAGE, ch5_shop_search.INSERT, ch5_backup_trade.STAGE, ch5_backup_trade.INSERT,
-                  ch5_offer_counter.STAGE, ch5_offer_counter.INSERT, ch5_booth_call.STAGE):   # 本章自己的過場舞台（格式同第四章：縮排 1、結尾換行）
+                  ch5_offer_counter.STAGE, ch5_offer_counter.INSERT, ch5_booth_call.STAGE, ch6_home_papers.NOTICE_STAGE):   # 本章自己的過場舞台（格式同第四章：縮排 1、結尾換行）
         (ROOT / f"data/cutscene/stages/{stage.ident}.json").write_text(
             json.dumps(stage.definition(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     raise SystemExit(int(bool(missing)))

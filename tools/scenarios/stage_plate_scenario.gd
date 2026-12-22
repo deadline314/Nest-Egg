@@ -11,6 +11,8 @@ const BEACON_BLINK := "step(0.0, sin(TIME * beacon_rate * 6.2831 + h * 20.0))"
 func run() -> void:
 	GameState.start_new_run(GameState.difficulties[1])
 	Story.auto_skip = true
+	var quality := Settings.get_light_quality()
+	Settings.set_light_quality(LightQuality.Tier.HIGH)   # 中、低檔的關卡畫在另一層小畫面上，照下來會是空白
 	var windows := LightKit.window_life_material().shader
 	_expect_blink(windows.code.contains(BEACON_BLINK))
 	windows.code = windows.code.replace(BEACON_BLINK, "1.0")
@@ -20,6 +22,7 @@ func run() -> void:
 	var out := FileAccess.open(StagePlates.DATA_PATH, FileAccess.WRITE)
 	out.store_string(JSON.stringify(file, " ", false).replace(".0,", ",").replace(".0\n", "\n") + "\n")
 	out.close()
+	Settings.set_light_quality(quality)
 	print("STAGE_PLATE failures=%d" % failures)
 
 

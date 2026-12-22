@@ -53,6 +53,8 @@ OBJECTS = (
     ("㊀", "old_k_shop", "老K", "pawnshop", 64, 19, ("和老K說話", "Talk to Old K", "老Kと話す")),
     ("㊁", "old_k_after", "老K", "pawnshop", 65, 19, ("看看老K", "Check on Old K", "老Kの様子を見る")),
     ("㊈", "old_k_counter", "老K", "pawnshop", 59, 19, ("看看老K", "Check on Old K", "老Kの様子を見る")),
+    ("㊋", "old_k_notebook", "老K的筆記本", "pawnshop", 51, 19, ("看攤開的筆記本", "Look at the open notebook", "開いたままのノートを見る")),
+    ("㊌", "basement_seal", "地下室門上的封條", "pawnshop", 42, 19, ("看門上的封條", "Look at the seals on the door", "扉の封を見る")),
     ("㊉", "carrot_board", "砧板上的紅蘿蔔", "pawnshop", 95, 19, ("看看紅蘿蔔", "Look at the carrots", "にんじんを見る")),
     ("㊂", "bath_call", "浴室門邊", "pawnshop", 105, 19, ("等老K出聲", "Wait for Old K to call", "老Kに呼ばれるのを待つ")),
     ("㊃", "bath_stool", "浴室的凳子", "pawnshop_bath", 10, 19, ("把凳子移到扶手下", "Move the stool under the rail", "腰掛けを手すりの下に移す")),
@@ -105,6 +107,9 @@ def pawnshop(kit):
     room.prop("revival_lounge__hat_coat_rack", 76, react="ch6_jacket_rack")
     # 工作桌前的凳子擋在櫃台右端旁邊：6.10 凜把它推開，老K才有地方坐。
     room.prop("radio_workbench__worn_stool_alone", 61, dx=10, react="ch6_counter_stool")
+    # 櫃台左端攤開的筆記本（ST-78）；地下室的鐵門貼了封條（ST-79）。看不看都不影響主線。
+    room.prop("pawnshop_front__open_notebook", 52, dx=3, dy=-19, ground=True, support="prop", support_id="pawnshop_front__counter_register", support_x=52, support_dy=17)
+    room.prop("basement_door__seal_strips", 42, dx=1, dy=-29, ground=True, support="prop", support_id="basement_door__locked_iron_door", support_x=42, support_dy=39)
     # 廚房爐子左邊的矮桌：切好的紅蘿蔔（6.10 之後的第六段記憶）。
     room.prop("pawnshop_kitchen__carrot_board", 94)
     # 櫃台黃燈從前門一直照到漏水桶（6.10）：漏水桶上方補一盞。

@@ -24,6 +24,7 @@ const KINDS: Dictionary = {
 	"steam": ["pos"],
 	"grain": [],
 	"text": ["text", "pos"],
+	"writing": ["text", "ja", "en", "pos", "size"],
 	"stripes": ["rect", "color"],
 	"counter": ["pos", "from", "to"],
 	"dial": ["pos", "radius", "color", "pointer"],
@@ -88,6 +89,8 @@ static func create(def: Dictionary, where: String) -> Node2D:
 			node = _Grain.new(def)
 		"text":
 			node = _Text.new(def)
+		"writing":
+			node = _Writing.new(def)
 		"stripes":
 			node = _Stripes.new(def)
 		"counter":
@@ -778,6 +781,62 @@ class _Text:
 
 	func _draw() -> void:
 		draw_string(UiKit.font(), Vector2.ZERO, _text, HORIZONTAL_ALIGNMENT_LEFT, -1, _size, _color)
+
+
+## 紙上的字（ST-78、ST-79）：由遊戲寫，跟著玩家選的語言換；紙本身的圖不帶字。
+## size 是最大字高，width 放不下就縮小；line 是行距。shake 0＝印刷字，越大越像手抖的人寫的；drift 是每個字往下偏多少；
+## 同一個 seed 每次寫出來都一樣。angle 是紙擺歪的角度（度）。
+class _Writing:
+	extends Node2D
+	const RASTER := 3.0   # 用三倍大的字縮回來畫，鏡頭推近也清楚
+	var _lines: PackedStringArray
+	var _color: Color
+	var _size: float
+	var _line: float
+	var _shake: float
+	var _drift: float
+	var _seed: int
+
+	func _init(def: Dictionary) -> void:
+		var text := str(def["text"]) if Story.language == StoryLocale.SOURCE_LANGUAGE else str(def.get(Story.language, def["text"]))
+		_lines = text.split("\n")
+		position = StageLayers.vec2_of(def["pos"])
+		rotation = deg_to_rad(float(def.get("angle", 0.0)))
+		_color = Color(str(def.get("color", "#28324a")))
+		_size = maxf(float(def["size"]), 6.0)
+		_line = float(def.get("line", _size * 1.4))
+		_shake = maxf(float(def.get("shake", 0.0)), 0.0)
+		_drift = float(def.get("drift", 0.0))
+		_seed = int(def.get("seed", 1))
+		var widest := 0.0
+		for line: String in _lines:
+			widest = maxf(widest, UiKit.font().get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, int(_size * RASTER)).x / RASTER)
+		var width := float(def.get("width", 0.0))
+		if width > 0.0 and widest * (1.0 + _shake * 0.12) > width:
+			_size *= width / (widest * (1.0 + _shake * 0.12))
+
+	func _draw() -> void:
+		var font := UiKit.font()
+		var pixels := int(_size * RASTER)
+		var shrink := _size / float(pixels)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = _seed
+		for row in _lines.size():
+			var pen := Vector2(0.0, _line * row)
+			if _shake <= 0.0:
+				draw_set_transform(pen, 0.0, Vector2.ONE * shrink)
+				draw_string(font, Vector2.ZERO, _lines[row], HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, _color)
+				continue
+			for i in _lines[row].length():
+				var letter := _lines[row][i]
+				var grow := 1.0 + rng.randf_range(-0.05, 0.06) + rng.randf_range(-0.1, 0.16) * _shake
+				var at := pen + Vector2(0.0, _drift * i + (rng.randf_range(-0.03, 0.03) + rng.randf_range(-0.13, 0.13) * _shake) * _size)
+				var turn := deg_to_rad(rng.randf_range(-2.5, 2.5) + rng.randf_range(-11.0, 11.0) * _shake)
+				draw_set_transform_matrix(Transform2D(turn, Vector2.ONE * shrink * grow, -0.16, at))
+				draw_string(font, Vector2.ZERO, letter, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, _color)
+				if rng.randf() < _shake * 0.22:   # 描了兩次，第二次沒對準
+					draw_string(font, Vector2(0.05, 0.04) * pixels, letter, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, Color(_color, _color.a * 0.55))
+				pen.x += font.get_string_size(letter, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x * shrink * (1.0 + rng.randf_range(-0.02, 0.12) * _shake)
 
 
 ## 斜線警示條紋。

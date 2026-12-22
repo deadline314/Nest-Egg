@@ -1,0 +1,158 @@
+{
+ "camera": {
+  "pos": [
+   320.0,
+   180.0
+  ],
+  "zoom": 1.0
+ },
+ "floor": 330.0,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#0c0806",
+   "bottom": "#0c0806",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/ch6_home/ch6_home__notebook.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.5,
+   "source_width": 1280,
+   "filter": "linear",
+   "lighting": "baked"
+  },
+  {
+   "kind": "writing",
+   "id": "first",
+   "text": "她不吃紅蘿蔔。\n下次買菜記得避開。",
+   "ja": "あの子はにんじんを食べない。\n次に買い物するときは\n気をつける。",
+   "en": "She doesn't eat carrots.\nRemember next time\nyou're shopping.",
+   "pos": [
+    100,
+    78
+   ],
+   "size": 21,
+   "line": 31,
+   "width": 200,
+   "shake": 0.12,
+   "seed": 3,
+   "color": "#2c3654e0",
+   "angle": 1.4
+  },
+  {
+   "kind": "writing",
+   "id": "half",
+   "text": "她不吃紅",
+   "ja": "あの子はに",
+   "en": "She doesn't eat ca",
+   "pos": [
+    344,
+    84
+   ],
+   "size": 23,
+   "line": 31,
+   "width": 196,
+   "shake": 0.45,
+   "drift": 0.5,
+   "seed": 5,
+   "color": "#2c3654e0",
+   "angle": 1.4
+  },
+  {
+   "kind": "writing",
+   "id": "again_1",
+   "text": "她不吃紅蘿蔔。",
+   "ja": "あの子はにんじんを\n食べない。",
+   "en": "She doesn't eat carrots.",
+   "pos": [
+    344,
+    84
+   ],
+   "size": 23,
+   "line": 31,
+   "width": 196,
+   "shake": 0.4,
+   "drift": 0.3,
+   "seed": 7,
+   "color": "#2c3654e0",
+   "angle": 1.4
+  },
+  {
+   "kind": "writing",
+   "id": "again_2",
+   "text": "她不吃紅蘿蔔。",
+   "ja": "あの子はにんじんを\n食べない。",
+   "en": "She doesn't eat carrots.",
+   "pos": [
+    344,
+    148
+   ],
+   "size": 23,
+   "line": 31,
+   "width": 196,
+   "shake": 0.85,
+   "drift": 1.0,
+   "seed": 12,
+   "color": "#2c3654e0",
+   "angle": 1.4
+  },
+  {
+   "kind": "writing",
+   "id": "again_3",
+   "text": "她不吃紅蘿蔔。",
+   "ja": "あの子はにんじんを\n食べない。",
+   "en": "She doesn't eat carrots.",
+   "pos": [
+    344,
+    214
+   ],
+   "size": 23,
+   "line": 31,
+   "width": 196,
+   "shake": 1.35,
+   "drift": 1.9,
+   "seed": 19,
+   "color": "#2c3654e0",
+   "angle": 1.4
+  }
+ ],
+ "light_states": {
+  "half": {
+   "layers": {
+    "half": 1.0,
+    "again_1": 0.0,
+    "again_2": 0.0,
+    "again_3": 0.0
+   }
+  },
+  "wrote_1": {
+   "layers": {
+    "half": 0.0,
+    "again_1": 1.0,
+    "again_2": 0.0,
+    "again_3": 0.0
+   }
+  },
+  "wrote_2": {
+   "layers": {
+    "half": 0.0,
+    "again_1": 1.0,
+    "again_2": 1.0,
+    "again_3": 0.0
+   }
+  },
+  "wrote_3": {
+   "layers": {
+    "half": 0.0,
+    "again_1": 1.0,
+    "again_2": 1.0,
+    "again_3": 1.0
+   }
+  }
+ }
+}

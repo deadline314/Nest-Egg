@@ -132,6 +132,8 @@ static func _add_chapter_rules(table: Dictionary, path: String, text: String) ->
 			_add(table, flag, "reads", "%s 的衍生旗標 %s" % [path, name])
 	if (data as Dictionary).get("restoration_flag") is String:
 		_add(table, str(data["restoration_flag"]), "writes", "%s 的一般復原" % path)
+	if (data as Dictionary).get("restoration_counter") is String:
+		_add(table, str(data["restoration_counter"]), "writes", "%s 的死亡計次" % path)
 
 
 ## 條件樹裡讀到的旗標名稱（all／any／not 遞迴）。
