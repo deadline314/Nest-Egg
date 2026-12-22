@@ -2,7 +2,7 @@ class_name ShadowPaint
 extends RefCounted
 ## 影子的共用畫法（BG-141）：角色腳下（ContactShadow）、過場演員（CutsceneActor）、擺設（PropGrounding）
 ## 與平台下方、牆腳的暗處（Terrain、PlatformDeck）都用這裡的三種筆觸，深淺與邊緣才會一致。
-##   patch  踩在地面上的一小片：只落在可以站的那一面（走道的亮邊），地板正面只剩淡淡一點，不留硬邊。
+##   patch  踩在地面上的一小片：只落在可以站的那一面（走道的亮邊），下緣就是地面的前緣，地板正面不畫。
 ##   streak 從腳邊往背光那一側拖出去的影子：靠近腳的一端硬而深，越遠越淡。
 ##   pool   過場舞台的地板上的一片：最深的那條線貼著鞋底，前後左右四邊都是軟的；往前往後多遠由舞台的地板範圍決定。
 ##   shade  平台底下、牆腳的暗處：貼著遮住光的那條邊最深，往外散開。
@@ -12,13 +12,9 @@ extends RefCounted
 const TINT := Color(0.012, 0.016, 0.026)
 ## 走道的亮邊在碰撞面上下各一像素（TerrainEdges）：影子從這裡開始；再往上就是背後的牆，不能一起塗黑。
 const LIP := 1.0
-## 一片影子的高（像素）：亮邊，加上正面最上面幾像素的淡影。
-const HEIGHT := 8.0
-## 貼圖大小與「最深的那一段」占高度的比例（亮邊的厚度）。
+## 一片影子的高（像素）：剛好蓋住亮邊，不超出地面的前緣。
+const HEIGHT := LIP * 2.0
 const SIZE := Vector2i(64, 16)
-const FLAT_PART := 0.3
-## 地板正面最多剩多少影子（相對於亮邊上的深度）。
-const FACE_DARK := 0.22
 ## 平台下方的暗處兩端各漸變多少像素。
 const SHADE_END := 14.0
 ## 一盞燈最遠把影子拖出多少像素，以及燈的亮度到多少算最深。
@@ -143,15 +139,14 @@ static func foot_weight(lift: float) -> float:
 ## 一片影子的貼圖（自己決定擺放範圍的擺設用）。
 static func contact_texture() -> ImageTexture:
 	if _patch_texture == null:
-		_patch_texture = _bake(func(u: float, v: float) -> float: return _bell(u) * _below_lip(v))
+		_patch_texture = _bake(func(u: float, _v: float) -> float: return _bell(u))
 	return _patch_texture
 
 
 static func _streak() -> ImageTexture:
 	if _streak_texture == null:
-		# 前 6% 從零升到最深（接在腳底的那片影子裡），之後一路變淡；越遠邊緣也越薄。
-		_streak_texture = _bake(func(u: float, v: float) -> float:
-			return smoothstep(0.0, 0.06, u) * pow(1.0 - u, 1.4) * _below_lip(minf(v * lerpf(1.0, 1.25, u), 1.0)))
+		# 前 6% 從零升到最深（接在腳底的那片影子裡），之後一路變淡；不會超出亮邊。
+		_streak_texture = _bake(func(u: float, _v: float) -> float: return smoothstep(0.0, 0.06, u) * pow(1.0 - u, 1.4))
 	return _streak_texture
 
 
@@ -176,11 +171,6 @@ static func _shade() -> ImageTexture:
 
 static func _bell(u: float) -> float:
 	return smoothstep(0.0, 0.42, minf(u, 1.0 - u))
-
-
-## 亮邊那一段一樣深；一到地板正面就只剩 FACE_DARK，再往下散到沒有。
-static func _below_lip(v: float) -> float:
-	return lerpf(1.0, FACE_DARK, smoothstep(FLAT_PART, FLAT_PART + 0.2, v)) * (1.0 - smoothstep(FLAT_PART + 0.1, 1.0, v))
 
 
 static func _bake(shape: Callable) -> ImageTexture:

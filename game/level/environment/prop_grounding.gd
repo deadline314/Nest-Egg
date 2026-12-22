@@ -1,7 +1,7 @@
 class_name PropGrounding
 extends ChunkedDrawer
 ## 擺設的接地陰影（BG-63）：站在地面上的擺設，在實際接觸地面的範圍底下畫一道柔邊陰影。
-## 一半落在地板面、一半壓住擺設底緣，同時當「接觸陰影」與「底部遮蔽」，擺設才不像貼在畫面上。
+## 剛好蓋住走道的亮邊，同時當「接觸陰影」與「底部遮蔽」，擺設才不像貼在畫面上；地板正面不畫（BG-141）。
 ## 只收以地面為支撐的擺設（由關卡在擺放時交進來）；關卡建立時畫一次，沒有每影格成本。
 ## 投到背牆上的影子是另一套（WallShadows），角色腳下的是 ContactShadow；這裡只管不會動的擺設；
 ## 依劇情搬走或消失的擺設（有 PropReaction 的）自己帶一份 Carried，陰影跟著擺設走、跟著擺設不見。
@@ -10,11 +10,6 @@ extends ChunkedDrawer
 const Z := WorldLayers.TERRAIN + 1
 ## 看得到的部分比這個矮（地面貼花、踏墊）就不畫：本來就是平的東西沒有東西可以遮。
 const MIN_VISIBLE_HEIGHT := 6.0
-## 陰影的高 ÷ 寬與高度上限（像素）：側視的地板只有頂面那一條，和角色的接觸陰影用同一組比例。
-const FLATTEN := 0.3
-const MAX_HEIGHT := 7.0
-## 陰影頂端比接觸面高多少：這一段壓在擺設底緣上。
-const LIFT := 2.5
 ## 淡影比接觸範圍左右各多出多少（占寬度的比例與像素上限）。
 const SPREAD := 0.12
 const MAX_SPREAD := 6.0
@@ -65,8 +60,8 @@ static func footprints(prop: PropData, rect: Rect2, flip := false) -> Array[Dict
 
 
 static func _strip(from_x: float, to_x: float, surface: float) -> Rect2:
-	var width := to_x - from_x
-	return Rect2(from_x, surface - LIFT, width, minf(maxf(width * FLATTEN, LIFT * 2.0), MAX_HEIGHT))
+	# 和角色一樣只落在走道的亮邊上，地板正面不畫。
+	return Rect2(from_x, surface - ShadowPaint.LIP, to_x - from_x, ShadowPaint.HEIGHT)
 
 
 func _init() -> void:

@@ -577,8 +577,8 @@ func _test_prop_grounding() -> void:
 	if prints.size() == 2:
 		var body: Rect2 = prints[0]["rect"]
 		var core: Rect2 = prints[1]["rect"]
-		check(is_equal_approx(body.position.y, 320.0 - PropGrounding.LIFT) and body.end.y > 320.0 and body.size.y <= PropGrounding.MAX_HEIGHT,
-				"the shadow straddles the floor line and stays on the floor face")
+		check(is_equal_approx(body.position.y, 320.0 - ShadowPaint.LIP) and is_equal_approx(body.end.y, 320.0 + ShadowPaint.LIP),
+				"the shadow of a prop covers the lit edge of the floor and nothing below it")
 		check(body.position.x < rect.position.x and body.end.x > rect.end.x and body.size.x <= rect.size.x + PropGrounding.MAX_SPREAD * 2.0,
 				"the body shadow is slightly wider than the prop, within the spread limit")
 		check(is_equal_approx(core.position.x, rect.position.x) and is_equal_approx(core.end.x, rect.end.x), "the core covers the contact span")
@@ -625,7 +625,7 @@ func _test_prop_grounding() -> void:
 		var floating := 0
 		for area in grounding.shadow_rects():
 			var column := int(floor(area.get_center().x / layout.tile_size))
-			var row := int(floor((area.position.y + PropGrounding.LIFT + 1.0) / layout.tile_size))
+			var row := int(floor((area.position.y + ShadowPaint.LIP + 1.0) / layout.tile_size))
 			if layout.cell(column, row) not in ["#", "=", "~"]:
 				floating += 1
 		check(floating == 0, "every grounding shadow lies on a supporting surface (%d floating)" % floating)
@@ -905,7 +905,7 @@ func _test_contact_shadow() -> void:
 	var grounded := shadow.world_rect()
 	check(shadow.is_cast() and absf(grounded.position.y - (world.position.y + 100.0 - ContactShadow.SURFACE_LIP)) < 0.5,
 			"contact shadow lies on the floor under the feet")
-	check(grounded.size.x > 20.0 and grounded.size.y <= ContactShadow.MAX_HEIGHT, "grounded shadow spans the footprint and stays on the floor face")
+	check(grounded.size.x > 20.0 and is_equal_approx(grounded.end.y, world.position.y + 100.0 + ShadowPaint.LIP), "grounded shadow spans the footprint and ends at the front edge of the floor")
 	body.position = Vector2(100.0, 40.0)
 	await physics_frames(3)
 	var raised := shadow.world_rect()
@@ -973,9 +973,6 @@ func _test_contact_shadow() -> void:
 		floor_body.queue_free()
 	check(ContactShadow.air_strength(0.0) == 1.0 and ContactShadow.air_strength(0.7) >= 0.45 and ContactShadow.air_strength(1.0) == 0.0,
 			"the shadow of a jump stays visible up to its highest point and fades out at the end")
-	var texture := ShadowPaint.contact_texture().get_image()
-	var face := int((ShadowPaint.LIP + 4.0) / ShadowPaint.HEIGHT * texture.get_height())
-	check(texture.get_pixel(32, 2).a > 0.95 and texture.get_pixel(32, face).a < 0.3, "the front of the floor keeps only a trace of the shadow")
 	step.queue_free()
 	upper.queue_free()
 	lower.queue_free()

@@ -509,15 +509,15 @@ func casing(position: Vector2, facing: int, look := {}) -> void:
 func dust(position: Vector2, amount := 5, spread_x := 50.0) -> void:
 	if _sprites == null:
 		return
-	# 貼著地面往兩側滑開的薄塵：扁、淡、很快散掉，不會在腳邊浮成一顆球。
+	# 貼著地面往兩側滑開的薄塵：扁、淡、很快散掉，不會在腳邊浮成一顆球，也不會垂到地板正面（BG-141）。
 	var shade := GunFx.ambient_shade()
 	var first := SpriteField.premultiplied(DUST_COLOR * shade, 0.2)
 	for i in _particle_count(mini(amount, 6)):
 		var side := 1.0 if i % 2 == 0 else -1.0
 		var velocity := Vector2(side * spread_x * randf_range(0.5, 1.5), randf_range(-5.0, 0.0))
 		var size := randf_range(9.0, 14.0)
-		_sprites.emit(&"smoke", position + Vector2(side * randf_range(1.0, 6.0), -1.5), velocity, randf_range(0.35, 0.65), size, size * randf_range(1.9, 2.6),
-				first, Color(0.0, 0.0, 0.0, 0.0), 0.0, 0.0, 0.0, 3.6, 0.0, INF, randf() < 0.5, 0.26)
+		_sprites.emit(&"smoke", position + Vector2(side * randf_range(1.0, 6.0), ShadowPaint.LIP), velocity, randf_range(0.35, 0.65), size, size * randf_range(1.9, 2.6),
+				first, Color(0.0, 0.0, 0.0, 0.0), 0.0, 0.0, 0.0, 3.6, 0.0, INF, randf() < 0.5, 0.26, Callable(), -1, true)
 
 
 ## 把一個短生命週期的節點（例如脫落的裝甲片）放進世界特效層。沒有綁定關卡時直接釋放。

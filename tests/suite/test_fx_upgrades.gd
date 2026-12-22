@@ -785,6 +785,13 @@ func _test_blast_shape() -> void:
 		if field._vel[index].y > 0.5:
 			downward += 1
 	check(downward > 0, "a blast in the air opens in every direction")
+	field.clear()
+	Fx.dust(feet, 6, 60.0)
+	var below := 0
+	for index in field.capacity():
+		if field._life[index] > 0.0 and (field._grounded[index] == 0 or field._pos[index].y > feet.y + ShadowPaint.LIP):
+			below += 1
+	check(field.alive_count() > 0 and below == 0, "the dust of a jump rests on the ground and grows upward only")
 	await frames(4)
 	await end_level(level)
 

@@ -26,6 +26,7 @@ var _drag := PackedFloat32Array()
 var _hold := PackedFloat32Array()
 ## 會落地的東西（彈殼、碎塊）的地面高度；INF＝不落地。
 var _floor := PackedFloat32Array()
+var _grounded := PackedByteArray()
 var _born := PackedByteArray()
 ## 貼著會動的東西（槍口火焰的根部跟著槍口）：畫的當下才問位置，永遠不會慢一格。沒有就是空的 Callable。
 var _follow: Array[Callable] = []
@@ -55,6 +56,7 @@ func _init(capacity := 256, still := false) -> void:
 	_drag.resize(_capacity)
 	_hold.resize(_capacity)
 	_floor.resize(_capacity)
+	_grounded.resize(_capacity)
 	_born.resize(_capacity)
 	_follow.resize(_capacity)
 
@@ -71,8 +73,9 @@ func _ready() -> void:
 
 ## 圖集裡有這個名稱才畫得出來；沒有就回傳 false，呼叫端改用柔光特效。
 ## size 是寬度（世界像素），高度照貼圖比例；size1 是結束時的寬度。顏色可大於 1（發光），alpha 是遮蓋的程度。
+## grounded：at 是底邊的中間，變大時只往上與兩側長，不會垂到地面以下（貼地的灰塵）。
 func emit(cell: StringName, at: Vector2, velocity: Vector2, life: float, size0: float, size1: float, col0: Color, col1: Color,
-		rotation := 0.0, spin := 0.0, gravity := 0.0, drag := 0.0, hold := 0.0, floor_y := INF, flip := false, squash := 1.0, follow := Callable(), variant := -1) -> bool:
+		rotation := 0.0, spin := 0.0, gravity := 0.0, drag := 0.0, hold := 0.0, floor_y := INF, flip := false, squash := 1.0, follow := Callable(), variant := -1, grounded := false) -> bool:
 	var index := GunfireAtlas.pick(cell, variant)
 	if index < 0 or _texture == null:
 		return false
@@ -98,6 +101,7 @@ func emit(cell: StringName, at: Vector2, velocity: Vector2, life: float, size0: 
 	_drag[i] = drag
 	_hold[i] = clampf(hold, 0.0, 0.98)
 	_floor[i] = floor_y
+	_grounded[i] = 1 if grounded else 0
 	_born[i] = 1
 	_follow[i] = follow
 	set_process(true)
@@ -201,7 +205,11 @@ func _draw() -> void:
 		var index := _index[i]
 		if _follow[i].is_valid():
 			_pos[i] = _follow[i].call()
-		draw_set_transform(_pos[i], _rot[i], Vector2(1.0, signf(size.y)))
+		var upright := size.y >= 0.0
+		draw_set_transform(_pos[i], _rot[i], Vector2(1.0, 1.0 if upright else -1.0))
 		size.y = absf(size.y)
-		draw_texture_rect_region(_texture, Rect2(-GunfireAtlas.anchor(index) * size, size), GunfireAtlas.region(index), color)
+		var corner := -GunfireAtlas.anchor(index) * size
+		if _grounded[i] == 1:
+			corner.y = -size.y if upright else 0.0
+		draw_texture_rect_region(_texture, Rect2(corner, size), GunfireAtlas.region(index), color)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
