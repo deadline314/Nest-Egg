@@ -186,22 +186,6 @@ func start_reload() -> bool:
 	return true
 
 
-## 不停下來換彈，直接從備彈補 share 個彈匣（至少一發）；回傳補了幾發。換彈中、近戰武器或沒有備彈都補不了。
-func feed(share: float) -> int:
-	var weapon := active_weapon()
-	if weapon == null or weapon.is_melee() or not weapon.has_magazine() or is_reloading():
-		return 0
-	var room := mini(ceili(weapon.magazine_size * share), weapon.magazine_size - _mag[active_slot])
-	var taken := room if _reserve_is_infinite(active_slot) else mini(room, _reserve[active_slot])
-	if taken <= 0:
-		return 0
-	_mag[active_slot] += taken
-	if not _reserve_is_infinite(active_slot):
-		_reserve[active_slot] -= taken
-	changed.emit()
-	return taken
-
-
 ## 每個物理影格呼叫，推進換彈計時。換彈完成回傳 true。
 func tick(delta: float) -> bool:
 	if not is_reloading():

@@ -138,6 +138,11 @@ func _test_item_custody() -> void:
 func _test_custody_validation() -> void:
 	var legacy := {"owned": [&"ch1_data_disk", OPEN_ITEM], "unseen": [OPEN_ITEM]}
 	check(StoryItems.restore(legacy) and StoryItems.holds(&"ch1_data_disk") and not StoryItems.was_transferred(&"ch1_data_disk"), "custody: complete legacy maps history to held")
+	# 插件「換手」已經拿掉（NE-582）：撿過它的存檔照常讀，其他物品一件不少。
+	check(StoryItems.restore({"custody_version": 1, "owned": ["ch1_data_disk", "plug_hand_over"], "held": ["ch1_data_disk", "plug_hand_over"], "transferred": [], "unseen": ["plug_hand_over"]})
+			and StoryItems.snapshot()["owned"] == [&"ch1_data_disk"] and StoryItems.holds(&"ch1_data_disk") and StoryItems.find(&"plug_hand_over") == null,
+			"custody: a save holding the removed plug still loads and forgets only the plug")
+	StoryItems.restore(legacy)
 	StoryItems.transfer(&"ch1_data_disk")
 	# 正式劇本裡交出資料盤的場景同時寫下交出旗標（data/save/required_items.json）；夾具照真實結果寫，存檔才不自相矛盾。
 	GameState.set_flag(&"ch1_disk_delivered")

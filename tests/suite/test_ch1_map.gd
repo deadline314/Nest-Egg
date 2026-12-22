@@ -492,7 +492,7 @@ func _test_items() -> void:
 		if item.is_collectible() and item.chapter == _datas["pawnshop"].chapter and item.trigger == StoryItemData.Trigger.MANUAL:
 			placeable += 1
 	check(docs > 0 and docs == placeable, "every chapter-one document picked up in the world is placed once (%d placed, %d in the catalog)" % [docs, placeable])
-	check(disk == 2, "two key items: the hand-over plug and the data disk (%d)" % disk)
+	check(disk == 1, "one key item: the data disk (%d)" % disk)
 	check(weapons == 1, "one optional weapon: the dagger (%d)" % weapons)
 
 

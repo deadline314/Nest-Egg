@@ -62,7 +62,6 @@ func run() -> void:
 	await _test_pickup_collect()
 	await preload("res://tests/helpers/deferred_pickup_checks.gd").run(self)
 	await preload("res://tests/helpers/supply_drop_checks.gd").run(self)
-	await preload("res://tests/helpers/hand_over_checks.gd").run(self)
 	await _test_explosion_budget()
 
 

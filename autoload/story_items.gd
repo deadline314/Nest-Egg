@@ -10,6 +10,8 @@ signal acquired(item: StoryItemData)
 signal transferred(item: StoryItemData)
 
 const DATA_DIR := "res://data/story_items"
+## 已經從遊戲拿掉的道具：舊存檔裡有就略過，不擋整份存檔（插件「換手」，NE-582）。
+const RETIRED: Array[StringName] = [&"plug_hand_over"]
 const CUSTODY_VERSION := 1
 
 var _catalog: Array[StoryItemData] = []
@@ -227,7 +229,7 @@ func prepare_snapshot(raw: Variant, where := "story/items") -> Dictionary:
 		keys.append_array(["held", "transferred"])
 	var sets: Dictionary = {}
 	var result: Dictionary = {"custody_version": CUSTODY_VERSION}
-	var limit := catalog().size()
+	var limit := catalog().size() + RETIRED.size()
 	for key: String in keys:
 		var values: Variant = raw.get(key)
 		if not values is Array or values.size() > limit:
@@ -238,6 +240,8 @@ func prepare_snapshot(raw: Variant, where := "story/items") -> Dictionary:
 			if typeof(value) not in [TYPE_STRING, TYPE_STRING_NAME]:
 				return {"error": "%s/%s/%d 必須是物品 id，保留原資料" % [where, key, i]}
 			var id := StringName(value)
+			if RETIRED.has(id):
+				continue
 			if find(id) == null or ids.has(id):
 				return {"error": "%s/%s/%d 未知或重複物品 id，保留原資料" % [where, key, i]}
 			ids[id] = true

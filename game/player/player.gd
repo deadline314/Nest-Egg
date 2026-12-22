@@ -65,8 +65,6 @@ const LOW_AMMO_PITCH := 0.88
 const DRY_FIRE_INTERVAL := 0.3
 ## 這次換彈的聲音時間軸（資料見 ReloadCues）；實驗室讀它來標示游標經過的聲音。
 var reload_track := ReloadCueTrack.new()
-## 插件「換手」：衝刺穿過敵人補彈（NE-582）。
-var hand_over := HandOver.new()
 var _dry_fire_left := 0.0
 var tuning: PlayerTuning
 ## 格擋的有效數值（基礎 tuning＋已裝的臂盾零件，NE-269）；格擋判定只讀這裡。
@@ -576,7 +574,7 @@ func _tick_timers(delta: float) -> void:
 	aim_bloom = move_toward(aim_bloom, 0.0, AIM_BLOOM_RECOVERY * delta)
 	_dry_fire_left = maxf(0.0, _dry_fire_left - delta)
 	if not _noncombat_room and state != State.DEAD and state != State.MOUNTED:
-		loadout.tick(delta * cyber.reload_speed_scale() * hand_over.reload_scale())
+		loadout.tick(delta * cyber.reload_speed_scale())
 		if loadout.is_reloading():
 			reload_track.advance(loadout.reload_progress())
 		elif reload_track.is_active():
@@ -669,7 +667,6 @@ func _after_move(delta: float) -> void:
 	if global_position.y > fall_limit_y:
 		_handle_pit()
 		return
-	_feed_from_dash(hand_over.passed(self, delta))
 	var on_floor := is_on_floor()
 	if on_floor and not _was_on_floor and _fall_speed_before_move > 140.0:
 		var impact := clampf(_fall_speed_before_move / tuning.max_fall_speed, 0.0, 1.0)
@@ -815,19 +812,6 @@ func _on_reload_finished() -> void:
 	EventBus.reload_completed.emit()
 
 
-## 換手：穿過去的瞬間彈匣推上，不用停下來換彈。
-func _feed_from_dash(passed: int) -> void:
-	if passed <= 0 or loadout.feed(HandOver.SHARE * passed) == 0:
-		return
-	var weapon := loadout.active_weapon()
-	reload_track.begin(weapon.id)
-	reload_track.finish()
-	Fx.flare(muzzle_position(), weapon.color, 26.0, 0.12)
-	Fx.sparks(muzzle_position(), weapon.color, 5, 90.0, 0.25, Vector2(-_dash_dir, -0.4))
-	InputBindings.vibrate(0.12, 0.2, 0.06)
-	EventBus.reload_completed.emit()
-
-
 ## 彈匣剩不到四分之一（還沒空）：開火聲音音高降低，提醒快沒子彈。
 func _is_low_ammo(weapon: WeaponData) -> bool:
 	if not weapon.has_magazine():
@@ -897,7 +881,6 @@ func _try_dash(input_x: float) -> void:
 	_dash_left = tuning.dash_time
 	velocity = Vector2(_dash_dir * tuning.dash_speed, 0.0)
 	health.grant_invulnerability(tuning.dash_time + 0.05)
-	hand_over.begin(self, _dash_dir, tuning.dash_time)
 	_visual.notify_dash()
 	PlayerFx.dash(global_position, Vector2(_dash_dir, 0.0))
 	Fx.dust(global_position, 4, 30.0)
