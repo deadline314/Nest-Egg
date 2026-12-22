@@ -18,7 +18,7 @@ def _counterfoil(source, dispatch):
     known_coat = flag(COAT_KNOWN)
     dispatch["anchor_counterfoil"] = ["ch5_t_anchor_counterfoil_seen", "ch5_t_anchor_counterfoil_verification"]
     lines = (
-        ("label", "這是當舖留下的搬運回單。第十七批次，送到復原終端。"),
+        ("label", "這是當舖留底的搬運單，寫著第十七批次，送到復原終端。"),
         ("rin", "又是這個章。……我的名字寫這麼大，簽收的人就塗掉。"),
     )
     source.add("ch5_t_anchor_counterfoil_verification", "5.06", lines,
@@ -51,15 +51,15 @@ def _chair(source, dispatch):
         entries.append(name)
         source.add(name, "5.06", (
             ("rin", line),
-            ("label", "座椅讀取板記著同一個批次。要核對座椅登記嗎？"),
+            ("label", "椅子的讀取板上也是第十七批。要看登記嗎？"),
         ), when=all_of(pending, condition), options=(
-            Option("confirm", "核對第十七批的座椅登記", COMPARE, "核對後記進帳冊。"),
-            Option("leave", "先離開", None, "座椅紀錄會留在原處。"),
+            Option("confirm", "看第十七批是誰登記的", COMPARE, "看完記進帳冊。"),
+            Option("leave", "先離開", None, "紀錄會留在這裡。"),
         ), cancel_choice_on_back=True)
     entries.append("ch5_t_anchor_needs_record")
     dispatch["anchor_chair"] = entries
     source.add("ch5_t_anchor_needs_record", "5.06", (
-        ("rin", "不知道要對哪一批。……左邊桌上有張搬運的單子。"),
+        ("rin", "我不知道要對哪一批。……左邊桌上有一張搬運的單子。"),
     ), when=all_of(pending, negate(verified)), mode="animated")
     source.add(COMPARE, "5.06", (
         ("label", "第十七批次。登記錨人是老K，受錨者是凜。"),
@@ -68,7 +68,7 @@ def _chair(source, dispatch):
     ), when=ready, mode="animated", completion=(grant(ANCHOR_RECORD), set_flag(ANCHOR_CONFIRMED)),
         cancel_on_skip=True)
     source.add("ch5_t_anchor_revisit", "5.06", (
-        ("label", "第十七批次的座椅登記已抄進凜的帳冊。椅子和頭盔都留在原位。"),
+        ("label", "第十七批的登記已經抄進帳冊。椅子和頭盔都沒動過。"),
     ), when=confirmed, mode="animated")
 
 
@@ -76,9 +76,9 @@ def _notebook(source, dispatch):
     known_coat = flag(COAT_KNOWN)
     dispatch["life_notebook"] = ["ch5_t_anchor_life_notebook"]
     pages = (
-        ("carrots", "翻看買菜那一頁", "讀桌上筆記的第一頁。", ("label", "她不吃紅蘿蔔。下次買菜記得避開。")),
+        ("carrots", "翻看買菜那一頁", "讀桌上筆記的第一頁。", ("label", "她不吃紅蘿蔔。下次別買。")),
         ("shoes", "翻看第一天那一頁", "讀桌上筆記的第二頁。", ("label", "她第一天來，把鞋脫在門外，擺得像要被檢查。")),
-        ("blank", "翻到最後一頁", "讀桌上筆記的末頁。", ("rin", "最後一頁……空的。")),
+        ("blank", "翻到最後一頁", "讀桌上筆記的末頁。", ("rin", "最後一頁……是空的。")),
     )
     options = []
     for ident, title, explanation, line in pages:
@@ -87,8 +87,8 @@ def _notebook(source, dispatch):
         source.add(target, "5.06", (line,), when=known_coat, mode="animated",
                    completion=(set_flag(CARROT_NOTE),) if ident == "carrots" else ())
     source.add("ch5_t_anchor_life_notebook", "5.06", (
-        ("rin", "是他的字。……在寫我？"),
-    ), when=known_coat, options=(*options, Option("leave", "先闔上筆記", None, "還可以回來翻讀。")),
+        ("rin", "這是他的字。……他在寫我？"),
+    ), when=known_coat, options=(*options, Option("leave", "先闔上筆記", None, "之後可以再來看。")),
         cancel_choice_on_back=True)
 
 
@@ -97,8 +97,8 @@ def install(source, dispatch, chapter):
         source.bindings[name] = Binding("object", chapter, f"res://data/npcs/ch5_{name}.tres")
     source.documents[ANCHOR_RECORD] = {
         "name": "錨椅登記",
-        "description": "座椅登記老K為錨人，凜為受錨者。",
-        "body": "座椅讀取板記著第十七批次，老K為登記錨人，凜為受錨者。這一頁抄自座椅讀取板。舊廠原帳的遮蔽欄位照樣保留。",
+        "description": "椅子登記的錨人是老K，受錨者是凜。",
+        "body": "椅子的讀取板上寫著第十七批，錨人是老K，受錨者是凜。這一頁是照著讀取板抄的。舊廠原帳上，那個名字還是遮著的。",
         "icon": "doc_stub",
         "source_actor": "ch5_anchor_chair",
     }

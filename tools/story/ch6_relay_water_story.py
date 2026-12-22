@@ -12,38 +12,38 @@ def add_relay_water(source, dispatch, gauge):
     powered = flag(POWERED)
     missing_gauge = "ch6_t_relay_need_gauge"
     source.add(missing_gauge, "6.02", (
-        ("label", "先到前庭水位尺確認目前的刻度。"),
+        ("label", "先去前庭看水位尺。"),
     ), when=negate(gauge_read), mode="animated")
 
     dispatch["yard_gauge"].insert(0, "ch6_t_yard_gauge_safe")
     source.add("ch6_t_yard_gauge_safe", "6.02", (
-        ("rin", "退到白線下面了，接電吧。"),
+        ("rin", "水退到白線下面了，可以接電了。"),
     ), when=all_of(gauge_read, lowered), mode="animated")
 
     dispatch["relay_diverter"] = [missing_gauge, "ch6_t_diverter_revisit", "ch6_t_relay_divert"]
     source.add("ch6_t_diverter_revisit", "6.02", (
-        ("label", "雨槽已分流到外槽。退水控制盒在泵房第一階。"),
+        ("label", "雨水改流到外槽了。退水盒在泵房第一階。"),
     ), when=divided, mode="animated")
     source.add("ch6_t_relay_divert", "6.02", steps=(
-        say("su", "屋簷的雨都往泵房流。手輪轉到底，引到外槽。"),
+        say("su", "屋簷的雨水都往泵房流。把手輪轉到底，水會引到外槽。"),
         dict(do="world_action", id="ch6_turn_diverter"),
         sfx("switch", -14),
-        say("label", "分流刻針已轉到底。可以操作泵房的退水盒。"),
+        say("label", "手輪轉到底了，可以去開泵房的退水盒。"),
     ), when=all_of(gauge_read, negate(divided)), mode="animated",
        completion=(set_flag(DIVERTED),), cancel_on_skip=True)
 
     dispatch["relay_drain"] = [missing_gauge, "ch6_t_drain_need_diversion",
                                "ch6_t_drain_revisit", "ch6_t_relay_drain"]
     source.add("ch6_t_drain_need_diversion", "6.02", (
-        ("label", "雨水還往泵房流。先轉水位尺旁的分流手輪。"),
+        ("label", "雨水還在往泵房流。先轉水位尺旁邊的手輪。"),
     ), when=negate(divided), mode="animated")
     source.add("ch6_t_drain_revisit", "6.02", (
-        ("label", "刻針已降到白線下。備援箱在上層乾台。"),
+        ("label", "水退到白線下面了。備援箱在上層的乾台。"),
     ), when=lowered, mode="animated")
     source.add("ch6_t_relay_drain", "6.02", steps=(
         dict(do="world_action", id="ch6_press_drain"),
         sfx("switch", -15),
-        say("rin", "在退了。……再一點。"),
+        say("rin", "水在退了。……再退一點。"),
     ), when=all_of(gauge_read, divided, negate(lowered)), mode="animated",
        completion=(set_flag(DRAINED),), cancel_on_skip=True)
 
@@ -51,21 +51,21 @@ def add_relay_water(source, dispatch, gauge):
     dispatch["relay_backup"] = [missing_gauge, "ch6_t_drain_need_diversion", "ch6_t_backup_need_drain",
                                 "ch6_t_backup_revisit", "ch6_t_choose_backup"]
     source.add("ch6_t_backup_need_drain", "6.02", (
-        ("label", "水位還在白線上。先操作階梯旁的退水控制盒。"),
+        ("label", "水還在白線上面。先開階梯旁邊的退水盒。"),
     ), when=negate(lowered), mode="animated")
     source.add("ch6_t_backup_revisit", "6.02", (
-        ("label", "備援自檢完成。錄音室入口在乾台右側的地面。"),
+        ("label", "備援電源好了。錄音室的門在乾台右邊的地面。"),
     ), when=powered, mode="animated")
     source.add("ch6_t_choose_backup", "6.02", (
-        ("label", "水位已低於白線。是否接通錄音室的備援電源？"),
+        ("label", "水退到白線下面了。要接上錄音室的備援電源嗎？"),
     ), when=ready, options=(
-        Option("connect", "接通備援電源", "ch6_t_relay_connect", "通過自檢後開錄音室。"),
-        Option("leave", "先離開電源箱", None, "可以回來接電。"),
+        Option("connect", "接上備援電源", "ch6_t_relay_connect", "接好了就能進錄音室。"),
+        Option("leave", "先不接", None, "可以回來接電。"),
     ), cancel_choice_on_back=True)
     source.add("ch6_t_relay_connect", "6.02", steps=(
         dict(do="world_action", id="ch6_press_backup"),
         sfx("switch", -12),
-        say("label", "中繼器自檢通過。錄音室可開門，麥克風仍在待機。"),
+        say("label", "中繼器有電了。錄音室的門可以開，麥克風還沒開。"),
     ), when=ready, mode="animated", completion=(set_flag(POWERED),), cancel_on_skip=True)
 
     source.quests.append(Quest(

@@ -53,7 +53,7 @@ def ledger_steps():
         wait(1.6),
         cam(ROW_FOCUS[0], ROW_FOCUS[1], zoom=1.6, t=2.0, wait_for=True),
         wait(0.6),
-        say("rin", "醒來的人，寫我的名字。付的人，塗掉了。"),
+        say("rin", "醒來的人，寫的是我的名字。付的人，被塗掉了。"),
         wait(0.8),
         say("lamp", "付的不是錢，凜。妳每醒一次，那個人就忘掉一點。"),
         wait(1.2),

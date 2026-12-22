@@ -6,11 +6,11 @@
 script = ExtResource("1_script")
 id = &"ch3_petition_receipt"
 display_name = "異議回執"
-description = "三處核閱一致，公開3%與追蹤11%不一致，已要求原發布端回覆。"
+description = "公開報表寫3%，實際追蹤是11%，對不起來。已經請公布報表的單位答覆。"
 color = Color(0.78, 0.86, 0.92, 1.0)
 category = 0
 order = 304
 chapter = &"ch3_clearwater"
-body = "公開查核Q17的異議回執。三處核閱的結果一致：公開報表寫3%，同批追蹤是11%。診所已要求原發布端回覆。本回執不等於報表已經更正。"
+body = "公開查核Q17的異議回執。三份資料對過了：公開報表寫3%，同一批人實際追蹤是11%。診所已經請公布報表的單位答覆。報表目前還沒有更正。"
 trigger = 3
 icon = "doc_stub"

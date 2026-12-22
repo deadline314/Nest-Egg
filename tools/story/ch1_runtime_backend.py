@@ -60,9 +60,9 @@ DISPATCH_PHASES = {
 # 話題播完回到中樞，選「先這樣」結束。
 OPTIONAL_TOPICS = {
     "brief": {"replace": ["ch1_t_egret_sunday_revisit"], "lines_from": "ch1_t_egret_sunday_revisit", "prompt": "還想問鷺什麼？",
-              "topics": [("ch1_t_egret_brief_revisit", "再確認回程與交接櫃。")], "extra": []},
+              "topics": [("ch1_t_egret_brief_revisit", "再問一次回程跟交接櫃。")], "extra": []},
     "ali_lounge": {"replace": ["ch1_t_ali_2_ordered", "ch1_t_ali_2_sit"], "lines_from": None, "prompt": "想和阿梨聊什麼？",
-                   "topics": [("ch1_t_ali_death_topic", "談今天的復原。"), ("ch1_t_ali_late_topic", "談為什麼這麼晚還在外面。")],
+                   "topics": [("ch1_t_ali_death_topic", "聊今天復原的事。"), ("ch1_t_ali_late_topic", "聊這麼晚怎麼還在外面。")],
                    "extra": [{"id": "evening", "text": "問她店裡今晚的事。", "explanation": "聊完阿梨會準備下班。",
                               "target": "ch1_dispatch_ali_evening"}],
                    "extra_dispatch": {"ch1_dispatch_ali_evening": ["ch1_t_ali_2_ordered", "ch1_t_ali_2_sit"]}},
@@ -312,7 +312,7 @@ def _attach_topics(source, scenes, dispatch_phases):
                 option["when"] = copy.deepcopy(source.segments[scene_id].when)
             options.append(option)
         options.extend(copy.deepcopy(spec["extra"]))
-        options.append({"id": "leave", "text": "先聊到這裡，我還有事要做。", "explanation": "結束對話，之後可以再來。"})
+        options.append({"id": "leave", "text": "先聊到這裡，我還有事。", "explanation": "結束對話，之後可以再來。"})
         if len(options) > 4:
             raise CompileError(f"{hub_id}：選項超過 4 個")
         lines = _say_lines(source.segments[spec["lines_from"]].steps) if spec["lines_from"] else []
@@ -348,7 +348,7 @@ def _first_clinic(scenes):
     wake["then"] = "ch1_t_clinic_tray_prompt"
     tray = scenes["ch1_t_clinic_tray_prompt"]
     choice = next(s for s in tray["steps"] if s.get("do") == "choice")
-    choice["options"].insert(1, {"id": "backup", "text": "問下次會在哪裡醒來。", "explanation": "問復原點怎麼算，不影響這次建檔。",
+    choice["options"].insert(1, {"id": "backup", "text": "問下次會在哪裡醒來。", "explanation": "問復原點怎麼算。",
                                  "target": "ch1_dispatch_clinic_backup"})
     for topic in ("ch1_t_clinic_backup_registered", "ch1_t_clinic_backup_missing"):
         scene = scenes[topic]

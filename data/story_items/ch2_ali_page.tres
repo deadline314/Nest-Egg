@@ -5,12 +5,12 @@
 [resource]
 script = ExtResource("1_script")
 id = &"ch2_ali_page"
-display_name = "阿梨私人帳頁副本"
+display_name = "阿梨那一頁帳的副本"
 description = "帳櫃裡阿梨那一頁的副本。本金兩百她認，錯加的六十她不認。"
 color = Color(0.78, 0.86, 0.92, 1.0)
 category = 0
 order = 205
 chapter = &"ch2_heron"
-body = "阿梨的開攤借款本金600，已還本金400，本金剩200。本期利息60已付清。帳上又錯加一次本期利息60，錯記待付260。今日市場代墊的40另列，尚未併入私人帳。"
+body = "阿梨開攤借了600，還了400，還欠200。這一期的利息60已經付了，帳上又多加了一次，變成還要付260。今天市場代墊的40另外記，還沒算進來。"
 trigger = 3
 icon = "doc_notice"

@@ -95,7 +95,7 @@ def add_notebook(source, dispatch) -> None:
 
 def add_seal(source, dispatch) -> None:
     printed = ("label", "封條上印著：天穹復原服務。查驗完成前，請勿開啟。")
-    source.add("ch6_t_basement_seal_early", "6.10", (printed, ("rin", "……不是說星期三？")), when=flag(NOTICE_READ), mode="animated")
+    source.add("ch6_t_basement_seal_early", "6.10", (printed, ("rin", "……不是說星期三才會來嗎？")), when=flag(NOTICE_READ), mode="animated")
     source.add("ch6_t_basement_seal", "6.10", (printed, ("rin", "……有人來過了。")), mode="animated")
     dispatch["basement_seal"] = ["ch6_t_basement_seal_early", "ch6_t_basement_seal"]
 
@@ -103,6 +103,6 @@ def add_seal(source, dispatch) -> None:
 def add_notice(source, dispatch, chapter) -> None:
     source.bindings[NOTICE] = Binding("object", chapter, f"res://data/npcs/ch5_{NOTICE}.tres")
     source.add("ch5_t_inspection_notice", "5.09", steps=(
-        *_open(NOTICE_STAGE.ident), wait(5.0), say("rin", "……說好不查的。"), wait(0.6), fade(1.0, 0.8),
+        *_open(NOTICE_STAGE.ident), wait(5.0), say("rin", "……他們說好不會來查的。"), wait(0.6), fade(1.0, 0.8),
     ), when=flag(DECLINED), mode="animated", completion=(set_flag(NOTICE_READ),))
     dispatch[NOTICE] = ["ch5_t_inspection_notice"]

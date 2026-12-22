@@ -24,7 +24,7 @@ class RentWindowStagingTests(unittest.TestCase):
             ("window_clerk", "本窗口不清楚。副本給您。"),
         ])
         self.assertEqual([s["text"] for s in self.revisit.steps if s.get("do") == "say"],
-                         ["副本給過了。下一位。"])
+                         ["副本已經給過您了。下一位。"])
 
     def test_original_entry_predicates_and_dispatcher_are_retained(self):
         self.assertEqual(self.first.when, {"not": {"flag": "ch2_evidence_contract", "equals": True}})

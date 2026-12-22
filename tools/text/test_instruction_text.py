@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import instruction_text  # noqa: E402
+import player_text  # noqa: E402
 
 
 class InstructionTextTest(unittest.TestCase):
@@ -48,6 +49,16 @@ class InstructionTextTest(unittest.TestCase):
                         if spaced.search(line):
                             bad.append(f"{path.relative_to(root).as_posix()}:{number}  {line.strip()[:80]}")
         self.assertEqual(bad, [], "「老K」中間和後面不留空格：\n" + "\n".join(bad))
+
+    def test_every_chinese_text_has_a_category_and_no_old_wording(self):
+        # ST-82：新來源沒歸類會漏看；「等門」「差事」這類詞沒有人會講（tools/text/old_wording.json 可加有理由的例外）。
+        entries, unknown = player_text.collect()
+        self.assertEqual(unknown, [], "在 tools/text/player_text.py 的 VISIBLE 或 HIDDEN 歸類：\n" + "\n".join(unknown))
+        self.assertEqual({e["category"] for e in entries}, set(player_text.CATEGORIES))
+        bad = player_text.old_wording(entries)
+        self.assertEqual(bad, [], "平常不會這樣講的詞：\n" + "\n".join(bad))
+        caught = player_text.old_wording([{"category": "dialogue", "source": "x", "zh": "麵不用了。家裡有人等門。"}])
+        self.assertEqual(len(caught), 1)
 
     def test_no_new_violations(self):
         bad = instruction_text.unexpected(instruction_text.scan())

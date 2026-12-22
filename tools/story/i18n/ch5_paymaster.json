@@ -15,11 +15,11 @@
   "en": "Leave for now.",
   "ja": "いったん離れる。"
  },
- "看阿梨留下的交班日期": {
+ "看阿梨留的交班表": {
   "ja": "梨が控えた交代日を見る",
   "en": "Check Pear's shift dates"
  },
- "確認後抄進帳冊。": {
+ "看完抄進帳冊。": {
   "ja": "確認して帳面に写す。",
   "en": "Copy the dates into your notes."
  },
@@ -27,19 +27,19 @@
   "ja": "いつでも聞きに戻れる。",
   "en": "You can ask again any time."
  },
- "翻看手上的線索": {
+ "把手上的單據再看一遍": {
   "ja": "手元の手掛かりを見直す",
   "en": "Review the evidence"
  },
- "比對單據，保留疑問。": {
+ "三張放在一起看。": {
   "ja": "書類を見比べて手掛かりを探す。",
   "en": "Compare the papers for leads."
  },
- "交班日期留在帳冊裡。": {
+ "日期都抄在帳冊裡了。": {
   "ja": "交代日は帳面に残る。",
   "en": "The dates stay in your notes."
  },
- "看店內收條": {
+ "看店裡的收條": {
   "ja": "店の受取票を見る",
   "en": "Check the hall receipt"
  },
@@ -51,7 +51,7 @@
   "ja": "梨の交代日を見る",
   "en": "Check Pear's dates"
  },
- "看看店章的日期。": {
+ "看看蓋章的日期。": {
   "ja": "店の印の日付を確認する。",
   "en": "Review the dates on the stamps."
  },
@@ -67,7 +67,7 @@
   "ja": "帳面を閉じる",
   "en": "Close the notebook"
  },
- "可以稍後再比對。": {
+ "之後可以再看。": {
   "ja": "あとで照合できる。",
   "en": "Review the records later."
  },
@@ -99,7 +99,7 @@
   "ja": "玄関先の録音を聞き直す。",
   "en": "Replay the porch recording."
  },
- "重播老K的提問與凜的回答。": {
+ "再聽一次老K怎麼問、你怎麼答。": {
   "ja": "老Kの問いと凛の答えを聞き直す。",
   "en": "Replay Old K's question and Rin's reply."
  },
@@ -107,11 +107,11 @@
   "ja": "灯にヒントを頼む。",
   "en": "Ask Wick for a hint."
  },
- "從第一個提示開始。": {
+ "他會提醒你一下。": {
   "ja": "最初のヒントを聞く。",
   "en": "Hear the first hint."
  },
- "門鎖留在原位。": {
+ "之後可以再來。": {
   "ja": "あとでまた試せる。",
   "en": "You can return and try again."
  },
@@ -139,7 +139,7 @@
   "ja": "マイクを置く。",
   "en": "Put down the microphone."
  },
- "想好後可再回答。": {
+ "想好了再回答。": {
   "ja": "思い出したらまた答えられる。",
   "en": "Try again when you remember."
  },
@@ -147,7 +147,7 @@
   "ja": "もう一つヒントを。",
   "en": "Give me another hint."
  },
- "聽一個更直接的提示。": {
+ "這次會講得更明白。": {
   "ja": "もう少し直接的なヒントを聞く。",
   "en": "Hear a more direct hint."
  },
@@ -155,7 +155,7 @@
   "ja": "少し考える。",
   "en": "Let me think."
  },
- "可以回門鎖重聽。": {
+ "可以回門鎖再聽一次。": {
   "ja": "ここでもう一度聞ける。",
   "en": "You can replay it at the lock."
  },
@@ -179,7 +179,7 @@
   "ja": "灯からの通信を聞き直す。",
   "en": "Replay Wick's call."
  },
- "聽燈轉述誰也在找帳本。": {
+ "聽他說還有誰在找帳本。": {
   "ja": "ほかに誰が帳簿を探しているか聞く。",
   "en": "Hear who else is looking for the ledger."
  },
@@ -199,23 +199,23 @@
   "en": "Evade his attempts to move you. Examine the coat after he leaves.",
   "ja": "連れ戻されないようにかわす。彼が去ってからコートを調べる。"
  },
- "這是當舖留下的搬運回單。第十七批次，送到復原終端。": {
+ "這是當舖留底的搬運單，寫著第十七批次，送到復原終端。": {
   "ja": "質屋に残された運搬控えだ。第十七便の届け先は復元端末。",
   "en": "A counterfoil the pawnshop kept. Batch Seventeen goes to the restoration terminal."
  },
- "座椅讀取板記著同一個批次。要核對座椅登記嗎？": {
+ "椅子的讀取板上也是第十七批。要看登記嗎？": {
   "ja": "椅子の読み取り盤に同じ便がある。登録を照合する？",
   "en": "The chair reader shows the same batch. Check its registration?"
  },
- "核對第十七批的座椅登記": {
+ "看第十七批是誰登記的": {
   "ja": "第十七便の座椅子登録を照合する",
   "en": "Check the chair's Batch Seventeen record"
  },
- "核對後記進帳冊。": {
+ "看完記進帳冊。": {
   "ja": "照合した記録を帳面に残す。",
   "en": "Save the comparison in your notebook."
  },
- "座椅紀錄會留在原處。": {
+ "紀錄會留在這裡。": {
   "ja": "椅子の記録はここに残る。",
   "en": "The chair's record will stay here."
  },
@@ -223,7 +223,7 @@
   "ja": "第十七便の登録は、錨人が老K、受錨者が凛。",
   "en": "Batch Seventeen lists Old K as anchor and Rin as recipient."
  },
- "第十七批次的座椅登記已抄進凜的帳冊。椅子和頭盔都留在原位。": {
+ "第十七批的登記已經抄進帳冊。椅子和頭盔都沒動過。": {
   "ja": "第十七便の椅子の登録は凛の帳面に写した。椅子とヘルメットはそのままだ。",
   "en": "Rin has copied the Batch Seventeen registration. The chair and helmet stay in place."
  },
@@ -235,7 +235,7 @@
   "ja": "机の手帳の最初の頁を読む。",
   "en": "Read the first page."
  },
- "她不吃紅蘿蔔。下次買菜記得避開。": {
+ "她不吃紅蘿蔔。下次別買。": {
   "ja": "あの子はにんじんを食べない。次に買い物するときは気をつける。",
   "en": "She doesn't eat carrots. Remember next time you're shopping."
  },
@@ -263,7 +263,7 @@
   "ja": "いったん手帳を閉じる",
   "en": "Close the notebook"
  },
- "還可以回來翻讀。": {
+ "之後可以再來看。": {
   "ja": "あとで読みに戻れる。",
   "en": "You can read it later."
  },
@@ -295,19 +295,19 @@
   "en": "The redemption fee is 480,000 credits. Personal consent is pending.",
   "ja": "買い戻し費用は480,000クレジット。現在は本人の同意待ち。"
  },
- "問他為什麼把資料交出去。": {
+ "問他為什麼把備份給別人。": {
   "en": "Ask why he handed over the backup.",
   "ja": "なぜ資料を渡したのか聞く。"
  },
- "聽老K說明備份交易。": {
+ "聽老K怎麼說。": {
   "en": "Hear Old K explain the backup deal.",
   "ja": "バックアップの取引について老Kの説明を聞く。"
  },
- "只問交換的條件。": {
+ "只問他拿去換了什麼。": {
   "en": "Ask about the terms of the exchange.",
   "ja": "交換の条件だけを聞く。"
  },
- "直接核對他和葉交換的條件。": {
+ "先弄清楚他跟葉講好的條件。": {
   "en": "Go straight to the terms he agreed with Folio.",
   "ja": "葉と取り決めた条件を先に確かめる。"
  },
@@ -339,11 +339,11 @@
   "en": "Read the memory redemption appendix on the desk under the lamp.",
   "ja": "明かりの下にある机で、記憶買い戻しの付則を読む。"
  },
- "拒絕簽下保密要約": {
+ "不簽這份保密要約": {
   "ja": "守秘の提案を断る",
   "en": "Refuse the agreement"
  },
- "拒簽後仍由凜保管手上的紀錄。": {
+ "帳本跟紀錄都留在自己手上。": {
   "ja": "記録は凛がそのまま保管する。",
   "en": "Keep the records in Rin's custody."
  },
@@ -351,7 +351,7 @@
   "ja": "手の甲の名前を尋ねる",
   "en": "Ask about the name on her hand"
  },
- "問葉這個名字對她的意義。": {
+ "問她阿翰是誰。": {
   "ja": "その名前が葉にとって何を意味するか聞く。",
   "en": "Ask what the name means to Ye."
  },
@@ -359,7 +359,7 @@
   "ja": "作業台に行けば、また葉と話せる。",
   "en": "You can talk to Ye again at the workbench."
  },
- "保密要約列了 480,000 信用點，桌上的文件仍未簽署。": {
+ "保密要約上寫著 480,000 信用點，還沒簽名。": {
   "ja": "守秘の提示額は48万クレジット。机の書類はどちらも未署名だ。",
   "en": "The offer lists 480,000 credits. Neither form on the desk has been signed."
  },
@@ -383,15 +383,15 @@
   "en": "First Service Passage Wage Receipt",
   "ja": "灰道・初回賃金の領収書"
  },
- "必安留下的交班單，第一期已由凜付清。": {
+ "必安留下的交班單，第一期凜付清了。": {
   "en": "Bian's handover slip confirms Rin covered the first shift.",
   "ja": "必安の引継ぎ票。初回分は凛が支払い済み。"
  },
- "凜為本期交班支付 800 信用點。這張收據適用於當舖地下室到電話亭的服務通道。以後各段另有交班紀錄。": {
+ "凜付了這一期的 800 信用點。憑這張收據可以走當舖地下室到電話亭的通道。後面幾段另外算。": {
   "en": "Rin paid 800 credits for this handover. This receipt covers the service passage from the pawnshop basement to the phone booth. The remaining sections have their own handover records.",
   "ja": "凛が今回の引き継ぎに800クレジットを支払った。領収書の対象は質屋の地下室から電話ボックスまでの灰道。ほかの区間には別の引き継ぎ記録がある。"
  },
- "本期工錢是 800 信用點。付清後，可從小桌往外走到電話亭巷。": {
+ "這一期工錢是 800 信用點。付清以後，可以從小桌旁邊走到電話亭巷。": {
   "en": "This shift costs 800 credits. Once it's paid, the service table leads out to Phone Booth Alley.",
   "ja": "今回の賃金は800クレジット。支払い後は小机の先から電話ボックス横丁へ出られる。"
  },
@@ -399,19 +399,19 @@
   "en": "Pay 800 credits.",
   "ja": "800クレジットを支払う。"
  },
- "付清這一期，開啟灰道的第一段。": {
+ "付清這一期，灰道的第一段會打開。": {
   "en": "Cover this shift to open the first service passage.",
   "ja": "今回分を清算して、灰道の最初の区間を開ける。"
  },
- "先走地面的街道。": {
+ "先走上面的街。": {
   "en": "Take the street for now.",
   "ja": "今回は地上の通りへ出る。"
  },
- "從港區街道前往電話亭巷。": {
+ "從港區街道走到電話亭巷。": {
   "en": "Reach Phone Booth Alley via Harbor Street.",
   "ja": "港の通りから電話ボックス横丁へ向かう。"
  },
- "這一期已結清。裡面的回口要從小桌那一側拉開。": {
+ "這一期付清了。裡面的回口要從小桌那邊拉開。": {
   "en": "This shift is paid. Release the return door from the service table side.",
   "ja": "今回分は清算済み。帰り口は小机側から開ける。"
  },
@@ -439,7 +439,7 @@
   "en": "Tell Wick about the ledger.",
   "ja": "帳簿のことを灯に伝える。"
  },
- "約好怎麼讓其他人看到帳本。": {
+ "問他怎麼讓大家看到帳本。": {
   "en": "Arrange how to let others see the ledger.",
   "ja": "ほかの人にも帳簿を見せる方法を決める。"
  },
@@ -499,7 +499,7 @@
   "ja": "金の指輪一つ　返却",
   "en": "One gold ring — handed back"
  },
- "樓下又在漏了，我去看一下。妳先睡喔。": {
+ "樓下又在漏水了，我去看一下。妳先睡喔。": {
   "ja": "下がまた漏っとる、ちょっと見てくる。先に寝てろ。",
   "en": "It's leaking downstairs again. I'll go take a look. You get to bed."
  },
@@ -511,7 +511,7 @@
   "ja": "先におうちの二枚を見比べてきて。日付は私が探しとくから。",
   "en": "You go sort out those two papers at home. I'll look up the dates for you."
  },
- "有個穿灰外套的，會來妳這裡嗎？": {
+ "有個穿灰外套的人，會來妳這裡嗎？": {
   "ja": "灰色の上着のやつ、ここに来る？",
   "en": "Does a man in a gray coat ever come in here?"
  },
@@ -535,27 +535,27 @@
   "ja": "無口な人なの。でも、いつもあなたの家の裏の路地から来る。",
   "en": "He doesn't chat. But he always comes from the alley behind your place."
  },
- "都抄好了？要再看一次也可以，我不趕妳。": {
+ "妳都抄好了嗎？要再看一次也可以，我不會趕妳。": {
   "ja": "写し終わった？　もう一回見てもいいよ、追い出したりしないから。",
   "en": "Got it all down? You can look again if you want. I won't rush you."
  },
- "搬運費。……沒寫是誰收的。": {
+ "這是搬運費。……沒有寫是誰收的。": {
   "ja": "運び賃。……誰が受け取ったか書いてない。",
   "en": "Hauling fee. ...Doesn't say who got it."
  },
- "付錢的人，還是沒寫。……老K會不會知道？": {
+ "付錢的人是誰，還是沒有寫。……老K會不會知道？": {
   "ja": "払った人は、やっぱり書いてない。……老Kなら知ってるかな。",
   "en": "Still doesn't say who paid. ...Would Old K know?"
  },
- "三張。先看哪張？": {
+ "一共三張。要先看哪一張？": {
   "ja": "三枚。どれから見よう？",
   "en": "Three of them. Which one first?"
  },
- "門沒關。樓梯在裡面。": {
+ "門沒關，樓梯在裡面。": {
   "ja": "開いたままだ。階段は中。",
   "en": "It's still open. The stairs are inside."
  },
- "先去問阿梨日期。": {
+ "我先去問阿梨日期。": {
   "ja": "先に梨に日付を聞こう。",
   "en": "I should ask Pear about the dates first."
  },
@@ -571,7 +571,7 @@
   "ja": "ほら、傘は持ったかって聞かれて、凛が適当に返すやつ。",
   "en": "You know, when he asks about the umbrella, and you just brush him off."
  },
- "不是這句。再聽一次。": {
+ "不是這句。我再聽一次。": {
   "ja": "これじゃない。もう一回聴こう。",
   "en": "That's not it. Play it again."
  },
@@ -579,7 +579,7 @@
   "ja": "……これを鍵にしてたのか。",
   "en": "...He made that the key."
  },
- "對了，還有別人在打聽這本帳。好像是做廣播的，一個女生。": {
+ "對了，還有別人在打聽這本帳。好像是一個做廣播的女生。": {
   "ja": "そうだ、この帳簿のことを聞いて回ってる人が、もう一人いるよ。放送やってる女の人みたい。",
   "en": "Oh, right. Somebody else has been asking about that ledger. A woman. I think she does radio."
  },
@@ -587,7 +587,7 @@
   "ja": "裏に名前が縫ってある。必安。……この判子、梨のところにもあった。",
   "en": "There's a name sewn inside. Bian. ...Pear had this same stamp."
  },
- "單子上不是今天。……他今天放假？": {
+ "單子上寫的不是今天。……他今天放假嗎？": {
   "ja": "伝票の日付、今日じゃない。……今日は休み？",
   "en": "The slip isn't for today. ...Is it his day off?"
  },
@@ -595,7 +595,7 @@
   "ja": "縫い目が、拾った灰色の布と同じだ。あんただったのか。",
   "en": "Same stitching as that scrap I picked up. So it was you."
  },
- "外套還掛著。趁他不在，快下去。": {
+ "外套還掛著。趁他不在，我趕快下去。": {
   "ja": "上着はまだある。いないうちに、早く下へ。",
   "en": "The coat's still here. Better get down there while he's out."
  },
@@ -615,7 +615,7 @@
   "ja": "伝票に第十七便と、私の名前。……椅子にも書いてあるはず。",
   "en": "The slip says batch seventeen, and my name. ...It should be on the chair, too."
  },
- "不知道要對哪一批。……左邊桌上有張搬運的單子。": {
+ "我不知道要對哪一批。……左邊桌上有一張搬運的單子。": {
   "ja": "どの便と照らせばいいのか分からない。……左の机に、運び屋の伝票がある。",
   "en": "I don't know which batch to look for. ...There's a hauling slip on the table to the left."
  },
@@ -627,11 +627,11 @@
   "ja": "……座面が、へこんでる。",
   "en": "...The seat's all worn down."
  },
- "最後一頁……空的。": {
+ "最後一頁……是空的。": {
   "ja": "最後のページ……何も書いてない。",
   "en": "The last page... it's empty."
  },
- "是他的字。……在寫我？": {
+ "這是他的字。……他在寫我？": {
   "ja": "あいつの字だ。……私のこと？",
   "en": "That's his writing. ...Is this about me?"
  },
@@ -675,11 +675,11 @@
   "ja": "取り戻せるって書いてある。……戻したい？",
   "en": "It says you can get it back. ...Do you want it?"
  },
- "先問他。我不想又偷看。": {
+ "我要先問他。我不想又偷看。": {
   "ja": "先に本人に聞く。もう盗み見はしたくない。",
   "en": "I'll ask him first. I don't want to go behind his back again."
  },
- "椅子還沒看完。": {
+ "椅子我還沒看完。": {
   "ja": "椅子をまだ見終わってない。",
   "en": "I'm not done with the chair."
  },
@@ -687,7 +687,7 @@
   "ja": "四十八万クレジット。お仕事は今までどおり、帳簿の件はここまでということで。",
   "en": "Four hundred eighty thousand credits. You go on working as usual, and the matter of the ledger ends here."
  },
- "剛好一間晴岸的房子。……妳們連這個都查。": {
+ "剛好可以買一間晴岸的房子。……妳們連這個都查。": {
   "ja": "ちょうど晴岸の部屋の値段だ。……そんなことまで調べるんだ。",
   "en": "That's exactly one place in Clearwater. ...You people even looked that up."
  },
@@ -715,23 +715,23 @@
   "ja": "手に書いてある翰って、お兄さんだろ。",
   "en": "Ahan, on your hand. He's your brother, isn't he."
  },
- "……每天早上，都要再寫一次。洗手就會掉。": {
+ "……每天早上都要再寫一次。洗手的時候就會洗掉。": {
   "ja": "……毎朝、書き直すんです。手を洗うと、消えてしまうので。",
   "en": "...I write it again every morning. It comes off when I wash my hands."
  },
- "早上有太陽的那間。……我都還沒問過他要不要。": {
+ "是早上有太陽的那間。……我都還沒問過他要不要。": {
   "ja": "朝に日が入る部屋。……本人に、聞いてもいなかった。",
   "en": "The one with the morning sun. ...I never even asked him if he wanted it."
  },
- "很安靜的那間。……我都還沒問過他要不要。": {
+ "是很安靜的那間。……我都還沒問過他要不要。": {
   "ja": "とても静かな部屋。……本人に、聞いてもいなかった。",
   "en": "The quiet one. ...I never even asked him if he wanted it."
  },
- "下午有太陽的那間。……我都還沒問過他要不要。": {
+ "是下午有太陽的那間。……我都還沒問過他要不要。": {
   "ja": "午後に日が入る部屋。……本人に、聞いてもいなかった。",
   "en": "The one with the afternoon sun. ...I never even asked him if he wanted it."
  },
- "葉還在店裡。先回去。": {
+ "葉還在店裡。我先回去。": {
   "ja": "葉がまだ店にいる。先に戻ろう。",
   "en": "Ye's still at the shop. I'd better go back first."
  },
@@ -739,15 +739,15 @@
   "ja": "八百。……私を運んで帰るたびに、あいつがこれを払ってた？",
   "en": "Eight hundred. ...He paid this every time they carried me home?"
  },
- "這期我付。收據寫我的名字。": {
+ "這一期我來付。收據要寫我的名字。": {
   "ja": "今月は私が払う。受領証は私の名前で。",
   "en": "This one's on me. Put my name on the receipt."
  },
- "不夠。……走上面好了。": {
+ "錢不夠。……我走上面好了。": {
   "ja": "足りない。……上から行こう。",
   "en": "I'm short. ...I'll take the street."
  },
- "扳下去，這樣就能從電話亭走回來。": {
+ "把它扳下去，以後就可以從電話亭走回來。": {
   "ja": "これを倒せば、電話ボックスから戻ってこられる。",
   "en": "Flip this, and I can get back here from the phone booth."
  },
@@ -755,7 +755,7 @@
   "ja": "うちに帰るなら、こっちが早い。",
   "en": "This way's quicker getting home."
  },
- "先回店裡把葉打發走，再打給燈。": {
+ "我先回店裡把葉打發走，再打電話給燈。": {
   "ja": "先に店に戻って葉を帰す。灯に電話するのはそのあとだ。",
   "en": "I'll go back and get rid of Ye first. Then I'll call Wick."
  },
@@ -771,11 +771,11 @@
   "ja": "帳簿を、みんなに見せる。",
   "en": "Show everybody the ledger."
  },
- "我在找能播出去的地方了。帳本不要離開妳身上喔。": {
+ "我在找能播出去的地方了。帳本妳要隨身帶著。": {
   "ja": "放送できる場所、探してるよ。帳簿は肌身離さず持ってて。",
   "en": "I'm looking for somewhere we can air it. Don't let that ledger out of your sight."
  },
- "五萬二。……全寫我的名字。": {
+ "五萬二。……上面全部都是寫我的名字。": {
   "ja": "五万二千。……全部、私の名前だ。",
   "en": "Fifty-two thousand. ...All of it under my name."
  },
@@ -783,7 +783,7 @@
   "ja": "じゃあ保険料なんてなかった。……梨のカウンターには誰でも座る。聞いてみよう。",
   "en": "So there was never any premium. ...Everybody sits at Pear's counter sooner or later. I'll ask her."
  },
- "每次都是他。……誰拿錢給他的？": {
+ "每次都是他來。……是誰拿錢給他的？": {
   "ja": "毎回あいつだ。……誰があいつに金を渡してる？",
   "en": "It's him every time. ...Who gives him the money?"
  },
@@ -799,11 +799,11 @@
   "ja": "灯、老Kだった。ずっとあいつが払ってた。署名した人たち、誰か知ってるのかな。",
   "en": "Wick, it's Old K. It's been him paying all along. All those people who sign. Do any of them know?"
  },
- "說好要一起去問他的。": {
+ "鷺姐說好要陪我一起去問他的。": {
   "ja": "一緒に聞きに行くって、言ったのに。",
   "en": "We were supposed to ask him together."
  },
- "……每次都說在漏水。": {
+ "……他每次都說在漏水。": {
   "ja": "……いっつも、水漏れって言う。",
   "en": "...It's always a leak."
  },
@@ -847,11 +847,11 @@
   "ja": "停電だ。",
   "en": "The power's out."
  },
- "工作檯那盞是裝電池的，還亮著。": {
+ "工作檯上那盞燈是裝電池的，還亮著。": {
   "ja": "作業台のは電池式だから、まだ点いてる。",
   "en": "The one at the workbench runs on a battery. It's still on."
  },
- "拿在手上一直晃，要找地方掛。": {
+ "燈拿在手上一直晃，要找個地方掛起來。": {
   "ja": "手に持つと揺れる。どこかに掛けよう。",
   "en": "It keeps swinging in my hand. I need somewhere to hang it."
  },
@@ -863,7 +863,7 @@
   "ja": "明日来ると言ったんだ。なら明日まで取っとく。",
   "en": "He said he'd come tomorrow. So I'll keep it till tomorrow."
  },
- "字沒了。……底下壓了好幾層，一次比一次短。": {
+ "字不見了。……底下壓了好幾層，一次寫得比一次短。": {
   "ja": "字がない。……下に跡が何重にも残ってる。書くたびに短くなってる。",
   "en": "The writing's gone. ...There are layers pressed underneath, each one shorter."
  },
@@ -875,15 +875,11 @@
   "ja": "これもだ。最後は品物の名前しか書いてない。",
   "en": "This one too. By the end he only wrote what it was."
  },
- "總帳攤在常翻的那一頁：每單撥入 10%，歷年累計 52,000 信用點，留給凜。": {
+ "總帳翻在常看的那一頁：每筆抽 10%，存到現在有 52,000 信用點，留給凜。": {
   "ja": "積立帳は、よく開くページで開いていた。依頼ごとに10％、累計52,000クレジットを凛のために取り分けてある。",
   "en": "The ledger falls open at a well-used page: 10% set aside from each job, 52,000 credits in all, kept for Rin."
  },
- "重播老K的提問與凜的回答。": {
-  "ja": "老Kの問いと凛の答えを聞き直す。",
-  "en": "Replay Old K's question and Rin's reply."
- },
- "……說好不查的。": {
+ "……他們說好不會來查的。": {
   "ja": "……調べないって約束だったのに。",
   "en": "...They said they'd leave it alone."
  }

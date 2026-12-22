@@ -55,37 +55,37 @@ def build_spec():
     }
     ready = all_of(flag(REQUEST), negate(flag(WITNESS)))
     source.add("ch6_t_wait_for_request", "6.01", (
-        ("label", "廣場喇叭在待機。先用電話亭聯絡燈。"),
+        ("label", "廣場的喇叭現在沒在播。先去電話亭打給燈。"),
     ), when=negate(flag(REQUEST)))
     # CH6-1 念名單的聲音（ST-72）：廣場喇叭下的舞台；前四句是擴寫，後兩句是原本的台詞（tools/story/ch6_plaza_speaker.py）
     source.add(OFFER, "6.01", steps=ch6_plaza_speaker.offer_steps(
         say,
-        names=(("su", "還沒有回覆的名字。今天再念一次。"), ("su", "陳海生、周美蘭、林兆安。你們的家人來過。")),
+        names=(("su", "這些是還沒有回覆的名字，今天再念一次。"), ("su", "陳海生、周美蘭、林兆安。你們的家人來過。")),
         recognise=("rin", "……是收音機那個人。"),
         lamp=(("lamp", "之前有人在打聽帳本，就是她。妳說要給大家看，我就回她了。"),
-              ("lamp", "店裡的線我一直聽著喔。老K在打呼，妳放心。")),
+              ("lamp", "店裡的線我一直聽著。老K在打呼，妳放心。")),
         offer=(("su", "我是蘇，現在水位四公分，風向偏東。到橋頭等白燈，高架會放下來。"),
-               ("rin", "帳本我帶著。……從貨梯上去？")),
+               ("rin", "帳本我帶在身上。……我們要從貨梯上去？")),
     ), when=ready, options=(
         Option("follow", "從貨梯上高架。", AGREEMENT, "打開廣場的維修貨梯。"),
-        Option("leave", "先留在廣場。", None, "稍後可以再接入喇叭。"),
+        Option("leave", "先留在廣場。", None, "之後可以再回喇叭這邊。"),
     ), cancel_choice_on_back=True)
     source.add(AGREEMENT, "6.01", steps=(
-        say("su", "高架放下了。貨梯門上的白燈亮著。上面看得到線路，下面也走得到前庭。"),
+        say("su", "高架放下來了，貨梯門上的白燈亮著。走上面看得到線路，走下面也到得了前庭。"),
         sfx("switch", -22.0),
     ), when=ready, mode="animated", completion=(set_flag(WITNESS),), cancel_on_skip=True)
     source.add("ch6_t_approach_revisit", "6.01", (
-        ("su", "白燈還亮著。到前庭先看水位尺。"),
+        ("su", "白燈還亮著。到了前庭要先看水位尺。"),
     ), when=flag(WITNESS), mode="animated")
     source.add("ch6_t_read_line_status", "6.01", (
-        ("label", "前庭還沒送電。帶電的街側線路和備用中繼分開標著。"),
+        ("label", "前庭還沒有電。街邊那條線有電，備用中繼是另外一條。"),
     ), mode="animated")
     source.add(GAUGE_READ, "6.01", (
-        ("rin", "第一格都淹過去了。……泵房沒在動。"),
+        ("rin", "水都淹過第一格了。……泵房沒有在動。"),
     ), when=all_of(flag(WITNESS), negate(flag(GAUGE))), mode="animated",
         completion=(set_flag(GAUGE),), cancel_on_skip=True)
     source.add("ch6_t_yard_gauge_revisit", "6.01", (
-        ("label", "刻針還在白線上。回程出口在高架坡道腳下。"),
+        ("label", "水還在白線上面。要回去的話，出口在高架坡道下面。"),
     ), when=flag(GAUGE), mode="animated")
     source.quests.append(Quest(
         "ch6_approach_relay", "main", "從港區廣場到中繼站",

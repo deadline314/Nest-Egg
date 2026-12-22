@@ -11,8 +11,8 @@ def add_ward_letter(source, dispatch, consent: str, collected: str):
                         "color": "#e2d5b8", "portrait": "res://art/portraits/rin.png"}
     source.documents[WITNESS_NOTE] = {
         "name": "棠同意抄下的名單", "icon": "doc_stub", "source_actor": "ch4_cabinet",
-        "description": "凜在棠同意後，抄下信裡可以去問的四個地方。",
-        "body": "市集可以問榕伯，復原館可以找阿梨。當舖可以問老K，病房可以找當天替棠辦入院的護理員。原信留在棠手邊。",
+        "description": "信裡提到可以去問的四個地方。棠說可以抄，凜就抄下來了。",
+        "body": "市集可以問榕伯，復原館可以問阿梨。當舖可以問老K，病房可以問那天幫棠辦入院的護理員。信還在棠那裡。",
     }
 
     available = all_of(flag(consent), flag(collected))
@@ -21,7 +21,7 @@ def add_ward_letter(source, dispatch, consent: str, collected: str):
         ("rin", "這封是給妳的。妳要自己看，還是我念？"),
         ("linden", "妳念吧。太長的我會累，念人名就好。"),
     ), when=available, options=(
-        Option("read_aloud", "只念信裡的四個人。", "ch4_t_read_linden_letter", "照棠同意的範圍讀信。"),
+        Option("read_aloud", "只念信裡的四個人。", "ch4_t_read_linden_letter", "只念她說可以的。"),
         Option("leave", "先讓棠收著信。", None, "下次可以再問她。"),
     ), cancel_choice_on_back=True)
     source.add("ch4_t_read_linden_letter", "15", (

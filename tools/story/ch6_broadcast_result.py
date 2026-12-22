@@ -96,7 +96,7 @@ def _queue_steps() -> tuple[dict, ...]:
         *people, letterbox(), wait(0.8),
         say("rin", "妳剛剛有聽到嗎？……還要排？"),
         dict(do="gesture", id=NURSE, name="chin_up"), wait(0.4),
-        say(WOMAN, "我知道。我還是要。"),
+        say(WOMAN, "我知道。我還是要排。"),
         wait(1.8),
         fade(1.0, 0.8),
     )
@@ -134,7 +134,7 @@ def add_broadcast_result(source, dispatch):
                when=all_of(settled, complete))
     source.add("ch6_t_broadcast_result_interrupted_again", "6.07", steps=_interrupted_steps(), mode="animated",
                when=all_of(settled, negate(complete)))
-    source.add("ch6_t_broadcast_result_undecided", "6.07", (("label", "回到控制台，確認是否轉接來電。"),), mode="animated",
+    source.add("ch6_t_broadcast_result_undecided", "6.07", (("label", "回控制台，決定電話要不要轉過去。"),), mode="animated",
                when=all_of(roof, negate(decided)))
     dispatch[INTERCOM] = ["ch6_t_broadcast_result_complete_again", "ch6_t_broadcast_result_interrupted_again",
                           "ch6_t_broadcast_result_complete", "ch6_t_broadcast_result_interrupted",

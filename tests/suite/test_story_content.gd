@@ -83,7 +83,7 @@ const FORESHADOWING := {
 	},
 	"F15 健康檢查": {
 		"explicit": [["scene:c2_npc_resident_1", "健康檢查"]],
-		"hidden": [["item:doc_resident_notice", "健康檢查"], ["item:doc_resident_notice", "定期前往轉運站"], ["item:nest_roster", "簽名欄"]],
+		"hidden": [["item:doc_resident_notice", "健康檢查"], ["item:doc_resident_notice", "定期前往轉運站"], ["item:nest_roster", "七號簽名"]],
 	},
 	"F16 房間裡的哭聲": {
 		"explicit": [["scene:c2_radio_wall", "牆裡有人在哭"], ["scene:c2_npc_resident_2", "牆裡有聲音"]],
@@ -91,7 +91,7 @@ const FORESHADOWING := {
 	},
 	"F17 回收員的數字": {
 		"explicit": [["scene:c2_boss_intro", "五號"], ["scene:c2_boss_intro", "第六個"]],
-		"hidden": [["item:nest_roster", "補完上傳"]],
+		"hidden": [["item:nest_roster", "上傳完可以拿"]],
 	},
 	"F18 溫的手環": {
 		"explicit": [["scene:c2_epilogue", "手環還是暖的"]],

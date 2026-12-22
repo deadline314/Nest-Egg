@@ -4,7 +4,7 @@ from build_ch1_story import sfx, wait
 from ch1_closure import all_of, flag, say
 from ch5_fee_layout import LEDGER_OPENED
 
-PAGE = "總帳攤在常翻的那一頁：每單撥入 10%，歷年累計 52,000 信用點，留給凜。"
+PAGE = "總帳翻在常看的那一頁：每筆抽 10%，存到現在有 52,000 信用點，留給凜。"
 
 
 # 第二章早上的櫃台（NE-562）：凜那天早上寫進老K帳本的三行，事後再翻總帳時先看到，接著是總帳頁。
@@ -46,6 +46,6 @@ def install(source, dispatch):
         sfx("foley_paper", -18), wait(0.3),
         say("label", PAGE),
         wait(0.5),
-        say("rin", "五萬二。……全寫我的名字。"),
+        say("rin", "五萬二。……上面全部都是寫我的名字。"),
         say("rin", "那就沒有保費了。……阿梨的吧台誰都坐過，去問她。"),
     ), mode="animated")

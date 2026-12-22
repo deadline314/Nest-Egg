@@ -6,11 +6,11 @@
 script = ExtResource("1_script")
 id = &"ch2_clinic_index"
 display_name = "診所報表索引"
-description = "港區代收批號M17對到夾層診所的月報17。這裡只有索引，沒有原表。"
+description = "港區代收批號M17，對到夾層診所的月報17。這裡只有編號，沒有原表。"
 color = Color(0.78, 0.86, 0.92, 1.0)
 category = 0
 order = 206
 chapter = &"ch2_heron"
-body = "診所報表索引：港區代收批號M17→夾層診所月報17。夾層是港區與日照區之間的工作層，診所從廣場貨梯過去。原始月報只能在診所現場申請閱覽。"
+body = "診所報表索引：港區代收批號M17→夾層診所月報17。夾層在港區和日照區中間，搭廣場的貨梯就到診所。原始月報要到診所現場申請才看得到。"
 trigger = 3
 icon = "doc_log"

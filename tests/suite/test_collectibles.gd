@@ -5,6 +5,8 @@ extends TestSuite
 
 const MAP_PATH := "res://tests/fixtures/secret_map.json"
 const WALL_PATH := "res://data/props/cracked_wall.tres"
+## 詳情面板內文的高度上限：ST-82 之前最長的中文內文就是這個高度。
+const DETAIL_MAX_HEIGHT := 290.0
 const OPEN_ITEM := &"doc_shaft_memo"
 const HIDDEN_ITEM := &"doc_nest_log"
 
@@ -526,7 +528,7 @@ func _test_live_restoration_text() -> void:
 
 
 ## ST-21：每份劇情道具與文件都有日文與英文；切換語言後背包、撿取提示與取得訊息跟著換，缺譯退回英文再退回中文；
-## 譯文放進背包詳情面板的高度不超過已上架的最長中文內文（面板不捲動）。
+## 三種語言的內文放進背包詳情面板都不超過 DETAIL_MAX_HEIGHT（面板不捲動）。
 func _test_item_translations() -> void:
 	StoryItemText.reload()
 	var catalog := StoryItems.catalog()
@@ -545,7 +547,7 @@ func _test_item_translations() -> void:
 	check(item.title_text() == "晴岸の内覧カード", "Japanese shows the Japanese name")
 	Story.language = "zh"
 	check(item.title_text() == item.display_name and item.body_text() == item.body, "Chinese keeps the original text")
-	# 面板高度：同一個寬度下，譯文內容的最小高度不超過已上架中文內文裡最高的那一份。
+	# 固定上限：拿最長的中文當標準的話，中文改短一行，譯文就全部變成太長（ST-82）。
 	var holder := Control.new()
 	runner.get_tree().root.add_child(holder)
 	var panel := DetailPanel.new()
@@ -559,17 +561,14 @@ func _test_item_translations() -> void:
 		entry.detail_body = entry_item.body_text() if entry_item.is_collectible() or not entry_item.body.is_empty() else entry_item.description_text()
 		panel.show_entry(entry, "", false)
 		return panel._content.get_combined_minimum_size().y
-	var tallest_source := 0.0
-	for each in catalog:
-		tallest_source = maxf(tallest_source, height_of.call(each))
 	var too_tall: Array[String] = []
-	for language in ["ja", "en"]:
+	for language in ["zh", "ja", "en"]:
 		Story.language = language
 		for each in catalog:
 			var height: float = height_of.call(each)
-			if height > tallest_source + 0.5:
+			if height > DETAIL_MAX_HEIGHT:
 				too_tall.append("%s/%s %.0f" % [each.id, language, height])
 	Story.language = original
 	holder.queue_free()
-	check(tallest_source > 0.0 and too_tall.is_empty(), "translated text fits the same detail panel as the longest shipped Chinese text (%.0f px): %s" % [tallest_source, too_tall])
+	check(too_tall.is_empty(), "item text fits the detail panel in every language (%.0f px): %s" % [DETAIL_MAX_HEIGHT, too_tall])
 

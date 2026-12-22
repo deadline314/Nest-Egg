@@ -14,11 +14,11 @@ def add_office_evidence(source, dispatch):
     source.documents[LEDGER_DOCUMENT] = {
         "name": "舊廠原帳副本",
         "icon": "doc_stub",
-        "description": "原帳記著凜的姓名和耗損，另一個簽名被遮住。",
+        "description": "原帳上有凜的名字和耗損，另一個簽名被遮住了。",
         "body": (
-            "十七批次的原帳把凜列為受錨者，錨人的姓名仍然以匿名登記。\n"
-            "本輪已經復原 {run_restorations} 次。\n"
-            "原帳當時記下的耗損為 91%。"
+            "第十七批的原帳上，受錨者寫著凜，錨人沒有寫名字。\n"
+            "到現在復原了 {run_restorations} 次。\n"
+            "原帳當時寫的耗損是 91%。"
         ),
         "source_actor": "ch4_original_ledger",
         "show_run_restorations": True,
@@ -29,10 +29,10 @@ def add_office_evidence(source, dispatch):
     ]
     can_read = all_of(flag(OFFICE_OPEN), item(WARD_SLIP))
     source.add("ch4_t_ledger_check", "12", (
-        ("rin", "十七。……是這一本。"),
+        ("rin", "第十七批。……就是這一本。"),
         ("lamp", "取件聯上有頁碼。……慢慢來。"),
     ), when=all_of(can_read, negate(flag(LEDGER_READ))), options=(
-        Option("compare", "對照取件聯，翻開原帳。", "ch4_t_ledger_page", "查看同一批次的原始紀錄。"),
+        Option("compare", "對照取件聯，翻開原帳。", "ch4_t_ledger_page", "找同一批的紀錄。"),
         Option("leave", "我想先去看看旁邊的檔案。", None, "取件聯會留在背包。"),
     ), cancel_choice_on_back=True)
     source.add("ch4_t_ledger_needs_slip", "12", (
@@ -42,13 +42,13 @@ def add_office_evidence(source, dispatch):
     source.add("ch4_t_ledger_page", "12", steps=ledger_steps(),
                when=all_of(can_read, negate(flag(LEDGER_READ))), mode="animated", completion=(set_flag(LEDGER_READ),))
     source.add("ch4_t_ledger_read_again", "12", (
-        ("rin", "我以為是保單付的。"),
+        ("rin", "我一直以為是保單付的。"),
     ), when=all_of(can_read, flag(LEDGER_READ), negate(flag(LEDGER_SAVED))), options=(
         Option("save", "把原帳的這一頁存下來。", "ch4_t_ledger_saved", "原帳留在桌上，背包多一份副本。"),
         Option("leave", "先把原帳闔上。", None, "還可以回來保存這一頁。"),
     ), cancel_choice_on_back=True)
     source.add("ch4_t_ledger_saved", "12", (
-        ("rin", "黑的地方也印。全部都要。"),
+        ("rin", "塗黑的地方也要印。我全部都要。"),
     ), when=all_of(can_read, flag(LEDGER_READ), negate(flag(LEDGER_SAVED))),
        mode="animated", completion=(grant(LEDGER_DOCUMENT, "original_ledger"), set_flag(LEDGER_SAVED)))
     source.add("ch4_t_ledger_revisit", "12", (

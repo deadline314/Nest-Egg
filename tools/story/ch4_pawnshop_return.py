@@ -178,9 +178,9 @@ def add_pawnshop_return(source, dispatch):
         (("old_k", "回來啦？怎麼這麼晚，湯都熱三次了。鷺呢？"),),
         when=all_of(may_return, negate(flag(HEARD))),
         options=(
-            Option("sit", "和老K談原帳。", "ch4_t_homecoming",
-                   "在當舖把廠房的原帳交代清楚。"),
-            Option("later", "待會再談。", None, "可以先在店裡歇一下。"),
+            Option("sit", "跟老K講原帳的事。", "ch4_t_homecoming",
+                   "把工廠裡的事告訴他。"),
+            Option("later", "等一下再說。", None, "先在店裡休息一下。"),
         ),
         cancel_choice_on_back=True,
     )

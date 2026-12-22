@@ -10,13 +10,13 @@ scene = &"ch2_dispatch_guard"
 [resource]
 script = ExtResource("1_npc_data")
 id = &"ch2_guard"
-display_name = "倚著牆的守衛"
+display_name = "靠著牆的守衛"
 speaker = "label"
 rig_id = "ch2_patroller"
 kind = 1
 pose = &"rest"
 loop = &""
 facing = 1
-prompt = "{interact} 查看倚著牆的守衛"
+prompt = "{interact} 查看靠著牆的守衛"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Check the guard by the wall", "ja": "{interact} 壁にもたれた警備員を調べる"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

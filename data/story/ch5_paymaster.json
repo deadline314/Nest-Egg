@@ -563,7 +563,7 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "樓下又在漏了，我去看一下。妳先睡喔。",
+     "text": "樓下又在漏水了，我去看一下。妳先睡喔。",
      "ja": "下がまた漏っとる、ちょっと見てくる。先に寝てろ。",
      "en": "It's leaking downstairs again. I'll go take a look. You get to bed."
     },
@@ -697,7 +697,7 @@
       {
        "do": "say",
        "speaker": "rin",
-       "text": "說好要一起去問他的。",
+       "text": "鷺姐說好要陪我一起去問他的。",
        "ja": "一緒に聞きに行くって、言ったのに。",
        "en": "We were supposed to ask him together."
       }
@@ -706,7 +706,7 @@
       {
        "do": "say",
        "speaker": "rin",
-       "text": "……每次都說在漏水。",
+       "text": "……他每次都說在漏水。",
        "ja": "……いっつも、水漏れって言う。",
        "en": "...It's always a leak."
       }
@@ -1301,7 +1301,7 @@
     },
     {
      "speaker": "rin",
-     "text": "工作檯那盞是裝電池的，還亮著。",
+     "text": "工作檯上那盞燈是裝電池的，還亮著。",
      "ja": "作業台のは電池式だから、まだ点いてる。",
      "en": "The one at the workbench runs on a battery. It's still on."
     }
@@ -1312,7 +1312,7 @@
    "lines": [
     {
      "speaker": "rin",
-     "text": "拿在手上一直晃，要找地方掛。",
+     "text": "燈拿在手上一直晃，要找個地方掛起來。",
      "ja": "手に持つと揺れる。どこかに掛けよう。",
      "en": "It keeps swinging in my hand. I need somewhere to hang it."
     }
@@ -1351,7 +1351,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "字沒了。……底下壓了好幾層，一次比一次短。",
+     "text": "字不見了。……底下壓了好幾層，一次寫得比一次短。",
      "ja": "字がない。……下に跡が何重にも残ってる。書くたびに短くなってる。",
      "en": "The writing's gone. ...There are layers pressed underneath, each one shorter."
     }
@@ -1406,7 +1406,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "總帳攤在常翻的那一頁：每單撥入 10%，歷年累計 52,000 信用點，留給凜。",
+     "text": "總帳翻在常看的那一頁：每筆抽 10%，存到現在有 52,000 信用點，留給凜。",
      "ja": "積立帳は、よく開くページで開いていた。依頼ごとに10％、累計52,000クレジットを凛のために取り分けてある。",
      "en": "The ledger falls open at a well-used page: 10% set aside from each job, 52,000 credits in all, kept for Rin."
     }
@@ -1684,7 +1684,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "總帳攤在常翻的那一頁：每單撥入 10%，歷年累計 52,000 信用點，留給凜。",
+     "text": "總帳翻在常看的那一頁：每筆抽 10%，存到現在有 52,000 信用點，留給凜。",
      "ja": "積立帳は、よく開くページで開いていた。依頼ごとに10％、累計52,000クレジットを凛のために取り分けてある。",
      "en": "The ledger falls open at a well-used page: 10% set aside from each job, 52,000 credits in all, kept for Rin."
     },
@@ -1695,7 +1695,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "五萬二。……全寫我的名字。",
+     "text": "五萬二。……上面全部都是寫我的名字。",
      "ja": "五万二千。……全部、私の名前だ。",
      "en": "Fifty-two thousand. ...All of it under my name."
     },
@@ -1734,7 +1734,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "有個穿灰外套的，會來妳這裡嗎？",
+     "text": "有個穿灰外套的人，會來妳這裡嗎？",
      "ja": "灰色の上着のやつ、ここに来る？",
      "en": "Does a man in a gray coat ever come in here?"
     },
@@ -1752,8 +1752,8 @@
      "options": [
       {
        "id": "check_dates",
-       "text": "看阿梨留下的交班日期",
-       "explanation": "確認後抄進帳冊。",
+       "text": "看阿梨留的交班表",
+       "explanation": "看完抄進帳冊。",
        "target": "ch5_t_pear_record_dates",
        "ja": "梨が控えた交代日を見る",
        "en": "Check Pear's shift dates",
@@ -1862,19 +1862,19 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "都抄好了？要再看一次也可以，我不趕妳。",
+     "text": "妳都抄好了嗎？要再看一次也可以，我不會趕妳。",
      "ja": "写し終わった？　もう一回見てもいいよ、追い出したりしないから。",
      "en": "Got it all down? You can look again if you want. I won't rush you."
     },
     {
      "do": "choice",
-     "text": "都抄好了？要再看一次也可以，我不趕妳。",
+     "text": "妳都抄好了嗎？要再看一次也可以，我不會趕妳。",
      "default": "leave",
      "options": [
       {
        "id": "review",
-       "text": "翻看手上的線索",
-       "explanation": "比對單據，保留疑問。",
+       "text": "把手上的單據再看一遍",
+       "explanation": "三張放在一起看。",
        "target": "ch5_t_pear_review",
        "ja": "手元の手掛かりを見直す",
        "en": "Review the evidence",
@@ -1884,7 +1884,7 @@
       {
        "id": "leave",
        "text": "先離開",
-       "explanation": "交班日期留在帳冊裡。",
+       "explanation": "日期都抄在帳冊裡了。",
        "ja": "いったん離れる",
        "en": "Step away",
        "explanation_ja": "交代日は帳面に残る。",
@@ -1919,7 +1919,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "搬運費。……沒寫是誰收的。",
+     "text": "這是搬運費。……沒有寫是誰收的。",
      "ja": "運び賃。……誰が受け取ったか書いてない。",
      "en": "Hauling fee. ...Doesn't say who got it."
     }
@@ -1944,7 +1944,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "每次都是他。……誰拿錢給他的？",
+     "text": "每次都是他來。……是誰拿錢給他的？",
      "ja": "毎回あいつだ。……誰があいつに金を渡してる？",
      "en": "It's him every time. ...Who gives him the money?"
     }
@@ -1969,7 +1969,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "付錢的人，還是沒寫。……老K會不會知道？",
+     "text": "付錢的人是誰，還是沒有寫。……老K會不會知道？",
      "ja": "払った人は、やっぱり書いてない。……老Kなら知ってるかな。",
      "en": "Still doesn't say who paid. ...Would Old K know?"
     }
@@ -1994,18 +1994,18 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "三張。先看哪張？",
+     "text": "一共三張。要先看哪一張？",
      "ja": "三枚。どれから見よう？",
      "en": "Three of them. Which one first?"
     },
     {
      "do": "choice",
-     "text": "三張。先看哪張？",
+     "text": "一共三張。要先看哪一張？",
      "default": "leave",
      "options": [
       {
        "id": "receipt",
-       "text": "看店內收條",
+       "text": "看店裡的收條",
        "explanation": "看看收條上寫了什麼。",
        "target": "ch5_t_pear_review_receipt",
        "ja": "店の受取票を見る",
@@ -2016,7 +2016,7 @@
       {
        "id": "dates",
        "text": "看阿梨的交班日期",
-       "explanation": "看看店章的日期。",
+       "explanation": "看看蓋章的日期。",
        "target": "ch5_t_pear_review_dates",
        "ja": "梨の交代日を見る",
        "en": "Check Pear's dates",
@@ -2036,7 +2036,7 @@
       {
        "id": "leave",
        "text": "收起帳冊",
-       "explanation": "可以稍後再比對。",
+       "explanation": "之後可以再看。",
        "ja": "帳面を閉じる",
        "en": "Close the notebook",
        "explanation_ja": "あとで照合できる。",
@@ -2071,19 +2071,19 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "門沒關。樓梯在裡面。",
+     "text": "門沒關，樓梯在裡面。",
      "ja": "開いたままだ。階段は中。",
      "en": "It's still open. The stairs are inside."
     },
     {
      "do": "choice",
-     "text": "門沒關。樓梯在裡面。",
+     "text": "門沒關，樓梯在裡面。",
      "default": "leave",
      "options": [
       {
        "id": "contact",
        "text": "重聽燈的通訊。",
-       "explanation": "聽燈轉述誰也在找帳本。",
+       "explanation": "聽他說還有誰在找帳本。",
        "target": "ch5_t_voice_lock_contact",
        "ja": "灯からの通信を聞き直す。",
        "en": "Replay Wick's call.",
@@ -2093,7 +2093,7 @@
       {
        "id": "leave",
        "text": "先離開。",
-       "explanation": "門鎖留在原位。",
+       "explanation": "之後可以再來。",
        "ja": "いったん離れる。",
        "en": "Leave for now.",
        "explanation_ja": "あとでまた試せる。",
@@ -2118,7 +2118,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "先去問阿梨日期。",
+     "text": "我先去問阿梨日期。",
      "ja": "先に梨に日付を聞こう。",
      "en": "I should ask Pear about the dates first."
     }
@@ -2166,7 +2166,7 @@
       {
        "id": "replay",
        "text": "重聽門廊錄音。",
-       "explanation": "重播老K的提問與凜的回答。",
+       "explanation": "再聽一次老K怎麼問、你怎麼答。",
        "target": "ch5_t_voice_lock_recording",
        "ja": "玄関先の録音を聞き直す。",
        "en": "Replay the porch recording.",
@@ -2176,7 +2176,7 @@
       {
        "id": "hint",
        "text": "請燈給提示。",
-       "explanation": "從第一個提示開始。",
+       "explanation": "他會提醒你一下。",
        "target": "ch5_t_voice_lock_hint_first",
        "ja": "灯にヒントを頼む。",
        "en": "Ask Wick for a hint.",
@@ -2186,7 +2186,7 @@
       {
        "id": "leave",
        "text": "先離開。",
-       "explanation": "門鎖留在原位。",
+       "explanation": "之後可以再來。",
        "ja": "いったん離れる。",
        "en": "Leave for now.",
        "explanation_ja": "あとでまた試せる。",
@@ -2266,7 +2266,7 @@
       {
        "id": "leave",
        "text": "先放下話筒。",
-       "explanation": "想好後可再回答。",
+       "explanation": "想好了再回答。",
        "ja": "マイクを置く。",
        "en": "Put down the microphone.",
        "explanation_ja": "思い出したらまた答えられる。",
@@ -2363,7 +2363,7 @@
       {
        "id": "more",
        "text": "再給我一個提示。",
-       "explanation": "聽一個更直接的提示。",
+       "explanation": "這次會講得更明白。",
        "target": "ch5_t_voice_lock_hint_second",
        "ja": "もう一つヒントを。",
        "en": "Give me another hint.",
@@ -2373,7 +2373,7 @@
       {
        "id": "leave",
        "text": "我先想一下。",
-       "explanation": "可以回門鎖重聽。",
+       "explanation": "可以回門鎖再聽一次。",
        "ja": "少し考える。",
        "en": "Let me think.",
        "explanation_ja": "ここでもう一度聞ける。",
@@ -2423,7 +2423,7 @@
       {
        "id": "replay",
        "text": "重聽門廊錄音。",
-       "explanation": "重播老K的提問與凜的回答。",
+       "explanation": "再聽一次老K怎麼問、你怎麼答。",
        "target": "ch5_t_voice_lock_recording",
        "ja": "玄関先の録音を聞き直す。",
        "en": "Replay the porch recording.",
@@ -2433,7 +2433,7 @@
       {
        "id": "leave",
        "text": "我先想一下。",
-       "explanation": "可以回門鎖重聽。",
+       "explanation": "可以回門鎖再聽一次。",
        "ja": "少し考える。",
        "en": "Let me think.",
        "explanation_ja": "ここでもう一度聞ける。",
@@ -2476,7 +2476,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "不是這句。再聽一次。",
+     "text": "不是這句。我再聽一次。",
      "ja": "これじゃない。もう一回聴こう。",
      "en": "That's not it. Play it again."
     }
@@ -2559,7 +2559,7 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "對了，還有別人在打聽這本帳。好像是做廣播的，一個女生。",
+     "text": "對了，還有別人在打聽這本帳。好像是一個做廣播的女生。",
      "ja": "そうだ、この帳簿のことを聞いて回ってる人が、もう一人いるよ。放送やってる女の人みたい。",
      "en": "Oh, right. Somebody else has been asking about that ledger. A woman. I think she does radio."
     }
@@ -2583,7 +2583,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "單子上不是今天。……他今天放假？",
+     "text": "單子上寫的不是今天。……他今天放假嗎？",
      "ja": "伝票の日付、今日じゃない。……今日は休み？",
      "en": "The slip isn't for today. ...Is it his day off?"
     }
@@ -2635,7 +2635,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "單子上不是今天。……他今天放假？",
+     "text": "單子上寫的不是今天。……他今天放假嗎？",
      "ja": "伝票の日付、今日じゃない。……今日は休み？",
      "en": "The slip isn't for today. ...Is it his day off?"
     },
@@ -2685,7 +2685,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "外套還掛著。趁他不在，快下去。",
+     "text": "外套還掛著。趁他不在，我趕快下去。",
      "ja": "上着はまだある。いないうちに、早く下へ。",
      "en": "The coat's still here. Better get down there while he's out."
     }
@@ -2702,7 +2702,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "這是當舖留下的搬運回單。第十七批次，送到復原終端。",
+     "text": "這是當舖留底的搬運單，寫著第十七批次，送到復原終端。",
      "ja": "質屋に残された運搬控えだ。第十七便の届け先は復元端末。",
      "en": "A counterfoil the pawnshop kept. Batch Seventeen goes to the restoration terminal."
     },
@@ -2745,7 +2745,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "這是當舖留下的搬運回單。第十七批次，送到復原終端。",
+     "text": "這是當舖留底的搬運單，寫著第十七批次，送到復原終端。",
      "ja": "質屋に残された運搬控えだ。第十七便の届け先は復元端末。",
      "en": "A counterfoil the pawnshop kept. Batch Seventeen goes to the restoration terminal."
     },
@@ -2784,19 +2784,19 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "座椅讀取板記著同一個批次。要核對座椅登記嗎？",
+     "text": "椅子的讀取板上也是第十七批。要看登記嗎？",
      "ja": "椅子の読み取り盤に同じ便がある。登録を照合する？",
      "en": "The chair reader shows the same batch. Check its registration?"
     },
     {
      "do": "choice",
-     "text": "座椅讀取板記著同一個批次。要核對座椅登記嗎？",
+     "text": "椅子的讀取板上也是第十七批。要看登記嗎？",
      "default": "leave",
      "options": [
       {
        "id": "confirm",
-       "text": "核對第十七批的座椅登記",
-       "explanation": "核對後記進帳冊。",
+       "text": "看第十七批是誰登記的",
+       "explanation": "看完記進帳冊。",
        "target": "ch5_t_anchor_record",
        "ja": "第十七便の座椅子登録を照合する",
        "en": "Check the chair's Batch Seventeen record",
@@ -2806,7 +2806,7 @@
       {
        "id": "leave",
        "text": "先離開",
-       "explanation": "座椅紀錄會留在原處。",
+       "explanation": "紀錄會留在這裡。",
        "ja": "いったん離れる",
        "en": "Step away",
        "explanation_ja": "椅子の記録はここに残る。",
@@ -2854,19 +2854,19 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "座椅讀取板記著同一個批次。要核對座椅登記嗎？",
+     "text": "椅子的讀取板上也是第十七批。要看登記嗎？",
      "ja": "椅子の読み取り盤に同じ便がある。登録を照合する？",
      "en": "The chair reader shows the same batch. Check its registration?"
     },
     {
      "do": "choice",
-     "text": "座椅讀取板記著同一個批次。要核對座椅登記嗎？",
+     "text": "椅子的讀取板上也是第十七批。要看登記嗎？",
      "default": "leave",
      "options": [
       {
        "id": "confirm",
-       "text": "核對第十七批的座椅登記",
-       "explanation": "核對後記進帳冊。",
+       "text": "看第十七批是誰登記的",
+       "explanation": "看完記進帳冊。",
        "target": "ch5_t_anchor_record",
        "ja": "第十七便の座椅子登録を照合する",
        "en": "Check the chair's Batch Seventeen record",
@@ -2876,7 +2876,7 @@
       {
        "id": "leave",
        "text": "先離開",
-       "explanation": "座椅紀錄會留在原處。",
+       "explanation": "紀錄會留在這裡。",
        "ja": "いったん離れる",
        "en": "Step away",
        "explanation_ja": "椅子の記録はここに残る。",
@@ -2934,19 +2934,19 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "座椅讀取板記著同一個批次。要核對座椅登記嗎？",
+     "text": "椅子的讀取板上也是第十七批。要看登記嗎？",
      "ja": "椅子の読み取り盤に同じ便がある。登録を照合する？",
      "en": "The chair reader shows the same batch. Check its registration?"
     },
     {
      "do": "choice",
-     "text": "座椅讀取板記著同一個批次。要核對座椅登記嗎？",
+     "text": "椅子的讀取板上也是第十七批。要看登記嗎？",
      "default": "leave",
      "options": [
       {
        "id": "confirm",
-       "text": "核對第十七批的座椅登記",
-       "explanation": "核對後記進帳冊。",
+       "text": "看第十七批是誰登記的",
+       "explanation": "看完記進帳冊。",
        "target": "ch5_t_anchor_record",
        "ja": "第十七便の座椅子登録を照合する",
        "en": "Check the chair's Batch Seventeen record",
@@ -2956,7 +2956,7 @@
       {
        "id": "leave",
        "text": "先離開",
-       "explanation": "座椅紀錄會留在原處。",
+       "explanation": "紀錄會留在這裡。",
        "ja": "いったん離れる",
        "en": "Step away",
        "explanation_ja": "椅子の記録はここに残る。",
@@ -3013,7 +3013,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "不知道要對哪一批。……左邊桌上有張搬運的單子。",
+     "text": "我不知道要對哪一批。……左邊桌上有一張搬運的單子。",
      "ja": "どの便と照らせばいいのか分からない。……左の机に、運び屋の伝票がある。",
      "en": "I don't know which batch to look for. ...There's a hauling slip on the table to the left."
     }
@@ -3130,7 +3130,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "第十七批次的座椅登記已抄進凜的帳冊。椅子和頭盔都留在原位。",
+     "text": "第十七批的登記已經抄進帳冊。椅子和頭盔都沒動過。",
      "ja": "第十七便の椅子の登録は凛の帳面に写した。椅子とヘルメットはそのままだ。",
      "en": "Rin has copied the Batch Seventeen registration. The chair and helmet stay in place."
     }
@@ -3147,7 +3147,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "她不吃紅蘿蔔。下次買菜記得避開。",
+     "text": "她不吃紅蘿蔔。下次別買。",
      "ja": "あの子はにんじんを食べない。次に買い物するときは気をつける。",
      "en": "She doesn't eat carrots. Remember next time you're shopping."
     }
@@ -3189,7 +3189,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "最後一頁……空的。",
+     "text": "最後一頁……是空的。",
      "ja": "最後のページ……何も書いてない。",
      "en": "The last page... it's empty."
     }
@@ -3206,13 +3206,13 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "是他的字。……在寫我？",
+     "text": "這是他的字。……他在寫我？",
      "ja": "あいつの字だ。……私のこと？",
      "en": "That's his writing. ...Is this about me?"
     },
     {
      "do": "choice",
-     "text": "是他的字。……在寫我？",
+     "text": "這是他的字。……他在寫我？",
      "default": "leave",
      "options": [
       {
@@ -3248,7 +3248,7 @@
       {
        "id": "leave",
        "text": "先闔上筆記",
-       "explanation": "還可以回來翻讀。",
+       "explanation": "之後可以再來看。",
        "ja": "いったん手帳を閉じる",
        "en": "Close the notebook",
        "explanation_ja": "あとで読みに戻れる。",
@@ -3283,8 +3283,8 @@
      "options": [
       {
        "id": "explain",
-       "text": "問他為什麼把資料交出去。",
-       "explanation": "聽老K說明備份交易。",
+       "text": "問他為什麼把備份給別人。",
+       "explanation": "聽老K怎麼說。",
        "target": "ch5_t_explain_backup_trade",
        "ja": "なぜ資料を渡したのか聞く。",
        "en": "Ask why he handed over the backup.",
@@ -3293,8 +3293,8 @@
       },
       {
        "id": "summary",
-       "text": "只問交換的條件。",
-       "explanation": "直接核對他和葉交換的條件。",
+       "text": "只問他拿去換了什麼。",
+       "explanation": "先弄清楚他跟葉講好的條件。",
        "target": "ch5_t_summarize_backup_trade",
        "ja": "交換の条件だけを聞く。",
        "en": "Ask about the terms of the exchange.",
@@ -4231,7 +4231,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "先問他。我不想又偷看。",
+     "text": "我要先問他。我不想又偷看。",
      "ja": "先に本人に聞く。もう盗み見はしたくない。",
      "en": "I'll ask him first. I don't want to go behind his back again."
     }
@@ -4258,7 +4258,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "椅子還沒看完。",
+     "text": "椅子我還沒看完。",
      "ja": "椅子をまだ見終わってない。",
      "en": "I'm not done with the chair."
     }
@@ -4372,7 +4372,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "剛好一間晴岸的房子。……妳們連這個都查。",
+     "text": "剛好可以買一間晴岸的房子。……妳們連這個都查。",
      "ja": "ちょうど晴岸の部屋の値段だ。……そんなことまで調べるんだ。",
      "en": "That's exactly one place in Clearwater. ...You people even looked that up."
     },
@@ -4444,8 +4444,8 @@
      "options": [
       {
        "id": "refuse",
-       "text": "拒絕簽下保密要約",
-       "explanation": "拒簽後仍由凜保管手上的紀錄。",
+       "text": "不簽這份保密要約",
+       "explanation": "帳本跟紀錄都留在自己手上。",
        "target": "ch5_t_ye_decline",
        "ja": "守秘の提案を断る",
        "en": "Refuse the agreement",
@@ -4455,7 +4455,7 @@
       {
        "id": "ask_ahan",
        "text": "問她手背上的名字",
-       "explanation": "問葉這個名字對她的意義。",
+       "explanation": "問她阿翰是誰。",
        "target": "ch5_t_ye_ahan",
        "ja": "手の甲の名前を尋ねる",
        "en": "Ask about the name on her hand",
@@ -4623,7 +4623,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "剛好一間晴岸的房子。……妳們連這個都查。",
+     "text": "剛好可以買一間晴岸的房子。……妳們連這個都查。",
      "ja": "ちょうど晴岸の部屋の値段だ。……そんなことまで調べるんだ。",
      "en": "That's exactly one place in Clearwater. ...You people even looked that up."
     },
@@ -4695,8 +4695,8 @@
      "options": [
       {
        "id": "refuse",
-       "text": "拒絕簽下保密要約",
-       "explanation": "拒簽後仍由凜保管手上的紀錄。",
+       "text": "不簽這份保密要約",
+       "explanation": "帳本跟紀錄都留在自己手上。",
        "target": "ch5_t_ye_decline",
        "ja": "守秘の提案を断る",
        "en": "Refuse the agreement",
@@ -5244,7 +5244,7 @@
       {
        "id": "ask_ahan",
        "text": "問她手背上的名字",
-       "explanation": "問葉這個名字對她的意義。",
+       "explanation": "問她阿翰是誰。",
        "target": "ch5_t_ye_ahan",
        "ja": "手の甲の名前を尋ねる",
        "en": "Ask about the name on her hand",
@@ -5343,7 +5343,7 @@
     {
      "do": "say",
      "speaker": "ye",
-     "text": "……每天早上，都要再寫一次。洗手就會掉。",
+     "text": "……每天早上都要再寫一次。洗手的時候就會洗掉。",
      "ja": "……毎朝、書き直すんです。手を洗うと、消えてしまうので。",
      "en": "...I write it again every morning. It comes off when I wash my hands."
     }
@@ -5390,14 +5390,14 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "保密要約列了 480,000 信用點，桌上的文件仍未簽署。",
+     "text": "保密要約上寫著 480,000 信用點，還沒簽名。",
      "ja": "守秘の提示額は48万クレジット。机の書類はどちらも未署名だ。",
      "en": "The offer lists 480,000 credits. Neither form on the desk has been signed."
     },
     {
      "do": "say",
      "speaker": "rin",
-     "text": "早上有太陽的那間。……我都還沒問過他要不要。",
+     "text": "是早上有太陽的那間。……我都還沒問過他要不要。",
      "ja": "朝に日が入る部屋。……本人に、聞いてもいなかった。",
      "en": "The one with the morning sun. ...I never even asked him if he wanted it."
     }
@@ -5426,14 +5426,14 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "保密要約列了 480,000 信用點，桌上的文件仍未簽署。",
+     "text": "保密要約上寫著 480,000 信用點，還沒簽名。",
      "ja": "守秘の提示額は48万クレジット。机の書類はどちらも未署名だ。",
      "en": "The offer lists 480,000 credits. Neither form on the desk has been signed."
     },
     {
      "do": "say",
      "speaker": "rin",
-     "text": "很安靜的那間。……我都還沒問過他要不要。",
+     "text": "是很安靜的那間。……我都還沒問過他要不要。",
      "ja": "とても静かな部屋。……本人に、聞いてもいなかった。",
      "en": "The quiet one. ...I never even asked him if he wanted it."
     }
@@ -5462,14 +5462,14 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "保密要約列了 480,000 信用點，桌上的文件仍未簽署。",
+     "text": "保密要約上寫著 480,000 信用點，還沒簽名。",
      "ja": "守秘の提示額は48万クレジット。机の書類はどちらも未署名だ。",
      "en": "The offer lists 480,000 credits. Neither form on the desk has been signed."
     },
     {
      "do": "say",
      "speaker": "rin",
-     "text": "下午有太陽的那間。……我都還沒問過他要不要。",
+     "text": "是下午有太陽的那間。……我都還沒問過他要不要。",
      "ja": "午後に日が入る部屋。……本人に、聞いてもいなかった。",
      "en": "The one with the afternoon sun. ...I never even asked him if he wanted it."
     }
@@ -5498,7 +5498,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "保密要約列了 480,000 信用點，桌上的文件仍未簽署。",
+     "text": "保密要約上寫著 480,000 信用點，還沒簽名。",
      "ja": "守秘の提示額は48万クレジット。机の書類はどちらも未署名だ。",
      "en": "The offer lists 480,000 credits. Neither form on the desk has been signed."
     }
@@ -5516,7 +5516,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "葉還在店裡。先回去。",
+     "text": "葉還在店裡。我先回去。",
      "ja": "葉がまだ店にいる。先に戻ろう。",
      "en": "Ye's still at the shop. I'd better go back first."
     }
@@ -5534,7 +5534,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "本期工錢是 800 信用點。付清後，可從小桌往外走到電話亭巷。",
+     "text": "這一期工錢是 800 信用點。付清以後，可以從小桌旁邊走到電話亭巷。",
      "ja": "今回の賃金は800クレジット。支払い後は小机の先から電話ボックス横丁へ出られる。",
      "en": "This shift costs 800 credits. Once it's paid, the service table leads out to Phone Booth Alley."
     },
@@ -5553,7 +5553,7 @@
       {
        "id": "pay",
        "text": "支付 800 信用點。",
-       "explanation": "付清這一期，開啟灰道的第一段。",
+       "explanation": "付清這一期，灰道的第一段會打開。",
        "target": "ch5_t_pay_first_gray_wage",
        "ja": "800クレジットを支払う。",
        "en": "Pay 800 credits.",
@@ -5562,8 +5562,8 @@
       },
       {
        "id": "street",
-       "text": "先走地面的街道。",
-       "explanation": "從港區街道前往電話亭巷。",
+       "text": "先走上面的街。",
+       "explanation": "從港區街道走到電話亭巷。",
        "ja": "今回は地上の通りへ出る。",
        "en": "Take the street for now.",
        "explanation_ja": "港の通りから電話ボックス横丁へ向かう。",
@@ -5597,7 +5597,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "這期我付。收據寫我的名字。",
+     "text": "這一期我來付。收據要寫我的名字。",
      "ja": "今月は私が払う。受領証は私の名前で。",
      "en": "This one's on me. Put my name on the receipt."
     }
@@ -5644,7 +5644,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "不夠。……走上面好了。",
+     "text": "錢不夠。……我走上面好了。",
      "ja": "足りない。……上から行こう。",
      "en": "I'm short. ...I'll take the street."
     }
@@ -5672,7 +5672,7 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "這一期已結清。裡面的回口要從小桌那一側拉開。",
+     "text": "這一期付清了。裡面的回口要從小桌那邊拉開。",
      "ja": "今回分は清算済み。帰り口は小机側から開ける。",
      "en": "This shift is paid. Release the return door from the service table side."
     }
@@ -5693,7 +5693,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "扳下去，這樣就能從電話亭走回來。",
+     "text": "把它扳下去，以後就可以從電話亭走回來。",
      "ja": "これを倒せば、電話ボックスから戻ってこられる。",
      "en": "Flip this, and I can get back here from the phone booth."
     }
@@ -5770,7 +5770,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……說好不查的。",
+     "text": "……他們說好不會來查的。",
      "ja": "……調べないって約束だったのに。",
      "en": "...They said they'd leave it alone."
     },
@@ -5805,7 +5805,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "先回店裡把葉打發走，再打給燈。",
+     "text": "我先回店裡把葉打發走，再打電話給燈。",
      "ja": "先に店に戻って葉を帰す。灯に電話するのはそのあとだ。",
      "en": "I'll go back and get rid of Ye first. Then I'll call Wick."
     }
@@ -5835,7 +5835,7 @@
       {
        "id": "call",
        "text": "把帳的事告訴燈。",
-       "explanation": "約好怎麼讓其他人看到帳本。",
+       "explanation": "問他怎麼讓大家看到帳本。",
        "target": "ch5_t_make_ledger_call",
        "ja": "帳簿のことを灯に伝える。",
        "en": "Tell Wick about the ledger.",
@@ -6186,7 +6186,7 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "我在找能播出去的地方了。帳本不要離開妳身上喔。",
+     "text": "我在找能播出去的地方了。帳本妳要隨身帶著。",
      "ja": "放送できる場所、探してるよ。帳簿は肌身離さず持ってて。",
      "en": "I'm looking for somewhere we can air it. Don't let that ledger out of your sight."
     }

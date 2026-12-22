@@ -187,7 +187,7 @@ func _test_speech_stops_and_overlaps() -> void:
 	check(instant.instant_text and instant.is_text_complete() and instant.revealed_count() == 5, "instant text shows the whole line at once")
 	var silent := LineSpeech.new()
 	runner.add_child(silent)
-	silent.begin("封條還在，沒人動過。", "label", VoiceTone.new(), &"dialogue", {"setting_speed": 1})
+	silent.begin("封條還在，沒有人動過。", "label", VoiceTone.new(), &"dialogue", {"setting_speed": 1})
 	silent.tick(0.5)
 	check(not silent.is_speaking() and silent.delivery != null, "unvoiced readers keep the reveal timing without a voice")
 	for node in [a, b, radio, instant, silent]:
@@ -356,7 +356,7 @@ func _test_reveal_cost() -> void:
 	runner.add_child(label)
 	var speech := LineSpeech.new()
 	runner.add_child(speech)
-	var text := "拿到從樓上的出口走，會通到復原館後面。外面有個交接櫃，放進去就好，別抱著盤到處跑。"
+	var text := "拿到之後從樓上的出口走，會通到復原館後面。外面有個交接櫃，妳把盤放進去就好，不要抱著盤到處跑。"
 	label.show_line(text)
 	speech.begin(text, "egret", VoiceTone.new(), &"dialogue", {"setting_speed": 0, "language": "zh"})
 	var frames := 0

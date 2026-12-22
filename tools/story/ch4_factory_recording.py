@@ -21,8 +21,8 @@ def add_factory_recording(source, dispatch):
     source.documents[ARCHIVE_INDEX] = {
         "name": "第三十一版登錄卡",
         "icon": "doc_stub",
-        "description": "盤帶盒上記著的試錄版號，之後可以拿來補聽。",
-        "body": "天穹電話亭標語試錄的版號為 31。舊廠辦公室的盤帶機和雨窗旁的床邊電台都可以播放字幕。",
+        "description": "錄音帶盒子上寫的版號，之後可以拿來聽。",
+        "body": "天穹電話亭標語的試錄，第 31 版。舊廠辦公室的錄音機，還有雨窗旁邊的床邊電台，都可以放來聽。",
         "source_actor": "ch4_archive_recorder",
     }
     source.documents[ARCHIVE_RECORDING] = {
@@ -39,29 +39,29 @@ def add_factory_recording(source, dispatch):
     bedside = all_of(flag(INDEXED), flag(WARD_DEMO))
     unheard = negate(flag(HEARD))
     replay = Option(
-        "replay", "重播第三十一版的字幕。", "ch4_t_archive_replay", "再次播放原來的片尾。", when=flag(HEARD),
+        "replay", "再播一次第三十一版。", "ch4_t_archive_replay", "從頭再聽一次。", when=flag(HEARD),
     )
-    leave = Option("leave", "先把播放器關上。", None, "之後還可以回來查看。")
+    leave = Option("leave", "先把播放器關上。", None, "之後可以再回來聽。")
 
     source.add("ch4_t_archive_menu_office", "13", (
         ("lamp", "這是電話亭那句標語的試錄帶。第三十一次了，他們好龜毛。"),
     ), when=office, options=(
-        Option("index", "只記下盤帶版號。", "ch4_t_archive_index", "日後可以在病房的床邊電台補聽。",
+        Option("index", "記下這卷的編號。", "ch4_t_archive_index", "之後可以在病房的床邊電台聽。",
                when=negate(flag(INDEXED))),
-        Option("play", "播放第三十一版的字幕。", "ch4_t_archive_play_office", "播完會留下逐字稿。", when=unheard),
+        Option("play", "播放第三十一版。", "ch4_t_archive_play_office", "播完會留下逐字稿。", when=unheard),
         replay,
         leave,
     ), cancel_choice_on_back=True)
     source.add("ch4_t_archive_menu_ward", "13", (
         ("lamp", "這台也能放，就是妳記下來的那卷。"),
     ), when=bedside, options=(
-        Option("play", "播放第三十一版的字幕。", "ch4_t_archive_play_ward", "播完會留下逐字稿。", when=unheard),
+        Option("play", "播放第三十一版。", "ch4_t_archive_play_ward", "播完會留下逐字稿。", when=unheard),
         replay,
         Option("demo", "再看原本的收音示範。", "ch4_t_voice_demo_replay", "重看床頭櫃的收音步驟。"),
         leave,
     ), cancel_choice_on_back=True)
     source.add("ch4_t_archive_index", "13", (
-        ("rin", "三十一。病房窗邊那台應該也能放。"),
+        ("rin", "第三十一次。病房窗邊那台應該也可以放。"),
     ), when=all_of(office, negate(flag(INDEXED))), mode="animated", cancel_on_skip=True,
         completion=(grant(ARCHIVE_INDEX, "archive_recorder"), set_flag(INDEXED)))
 

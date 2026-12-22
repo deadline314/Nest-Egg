@@ -27,8 +27,8 @@ def _old_k(source, dispatch):
     dispatch[OLD_K] = ["ch5_t_backup_revisit", "ch5_t_backup_clause_hint", OFFER]
     source.add(OFFER, "5.08", (("rin", "老K。……椅子我看到了。"),),
                when=ready, cancel_choice_on_back=True, options=(
-                   Option("explain", "問他為什麼把資料交出去。", EXPLAIN, "聽老K說明備份交易。"),
-                   Option("summary", "只問交換的條件。", SUMMARY, "直接核對他和葉交換的條件。"),
+                   Option("explain", "問他為什麼把備份給別人。", EXPLAIN, "聽老K怎麼說。"),
+                   Option("summary", "只問他拿去換了什麼。", SUMMARY, "先弄清楚他跟葉講好的條件。"),
                    Option("leave", "先離開。", None, "可以再回樓梯旁找老K。"),
                ))
     # CH5-2「是我想付」（ST-71）：地下室錨椅旁的舞台演出，十句台詞照原順序；短版只有那兩句，同一個附頁特寫收尾
@@ -51,10 +51,10 @@ def _appendix(source, dispatch):
                completion=(set_flag(CLAUSE_READ), set_flag(CONSENT_STATUS, AWAITING)))
     source.add("ch5_t_redemption_revisit", "5.08", CLAUSE, when=flag(CLAUSE_READ), mode="animated")
     source.add("ch5_t_redemption_ask_first", "5.08", (
-        ("rin", "先問他。我不想又偷看。"),
+        ("rin", "我要先問他。我不想又偷看。"),
     ), when=all_of(flag(CONFIRMED), negate(flag(EXPLAINED))), mode="animated")
     source.add("ch5_t_redemption_chair_first", "5.08", (
-        ("rin", "椅子還沒看完。"),
+        ("rin", "椅子我還沒看完。"),
     ), when=negate(flag(CONFIRMED)), mode="animated")
 
 

@@ -43,7 +43,7 @@
    "number": "04",
    "text": {"zh": ["船錢，留給", "回不來的人"], "en": ["Fare, for those", "who can't come back"], "ja": ["渡し賃。戻れない", "人のために"]}
   },
-  "guitar": {"at": [741, 236], "kind": "ink", "number": "02", "text": {"zh": ["押來時已經", "沒有弦"], "en": ["Came in", "without strings"], "ja": ["預かった時から", "弦がない"]}},
+  "guitar": {"at": [741, 236], "kind": "ink", "number": "02", "text": {"zh": ["拿來的時候", "就沒有弦了"], "en": ["Came in", "without strings"], "ja": ["預かった時から", "弦がない"]}},
   "heights": {
    "at": [1152, 284],
    "kind": "post",

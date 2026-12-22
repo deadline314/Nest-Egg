@@ -6,11 +6,11 @@
 script = ExtResource("1_script")
 id = &"ch3_roster_n17"
 display_name = "護理輪班表N17副本"
-description = "白班與晚班各十一個編號，兩班合計二十二次，人數是十一名。"
+description = "白班十一個編號，晚班也是同樣十一個。看起來像二十二個人，其實是十一個。"
 color = Color(0.78, 0.86, 0.92, 1.0)
 category = 0
 order = 302
 chapter = &"ch3_clearwater"
-body = "月報17同批錨人在三十日的白班與晚班追蹤。兩班記的是同樣的十一個編號，也就是公開頁的三名加上轉存的八名。交班檢視共有22次，人數是11名。"
+body = "月報17這一批錨人，三十日白班和晚班的紀錄。兩班寫的是同樣十一個編號，就是報表上的三名，加上轉走的八名。交班一共看了22次，人只有11名。"
 trigger = 3
 icon = "doc_log"

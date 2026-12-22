@@ -371,7 +371,7 @@ func _disk_read() -> void:
 		if node is CollectiblePickup and node.item != null and node.item.id == DISK:
 			copies += 1
 	_check(copies == 0, "the vault does not spawn a second disk after restart")
-	# 交接櫃：到交接區，播放玩家選「交付這片資料盤」後的正式場景（物品轉移與交出旗標都是場景結果）。
+	# 交接櫃：到交接區，播放玩家選「把資料盤交出去」後的正式場景（物品轉移與交出旗標都是場景結果）。
 	# 分派場景在略過模式的預設選項是「先退出」，所以不用它代替玩家的選擇。
 	_main.call("_on_area_requested", "res://data/levels/ch1_handoff.tres")
 	await _wait_level("res://data/levels/ch1_handoff.tres")

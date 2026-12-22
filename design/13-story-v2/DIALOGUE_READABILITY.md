@@ -114,7 +114,7 @@ ST-15 交付時，以 live 來源掃描全部現有文字：**整合 ST-3／NE-1
 
 真的要照原樣留的句子寫進 `data/story_lint/exemptions.json`，附理由。
 
-
+老派的詞（ST-82）：`tools/text/old_wording.json` 列出「等門」「差事」「上著膛」這類詞和平常的說法，`python tools/text/player_text.py --check` 掃玩家看得到的每一句，CI 也會跑。真的要用就把整句和理由寫進同一個檔的 `exemptions`。同一個指令也會擋下沒有歸類的新文字來源；`--sources` 列出每一類有哪些檔案。
 
 ## 5. 分類與顯示驗證
 

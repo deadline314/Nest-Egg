@@ -26,18 +26,18 @@ def add_rain_route(source, dispatch):
     source.add("ch6_t_ali_routes_known", "6.05", (
         ("rin", "她家在三樓，代收處旁邊有外梯。……粉筆箭頭還在。"),
     ), when=dry, options=(
-        Option("run", "從乾台跑到便門", NORMAL, "站上起跑踏板才計時。"),
-        Option("guide", "沿箭頭慢慢走", GUIDED, "走同一條乾台，有較多時間。"),
-        Option("leave", "先走亮著燈的外街", None, "外街仍能到門廊。"),
+        Option("run", "從乾台跑到便門", NORMAL, "踩上起跑的踏板才開始計時。"),
+        Option("guide", "沿箭頭慢慢走", GUIDED, "走同一條路，時間比較多。"),
+        Option("leave", "先走亮著燈的外街", None, "外街也走得到門廊。"),
     ), cancel_choice_on_back=True)
     source.add(NORMAL, "6.05", (
-        ("label", "從粉筆箭頭旁踏上乾台，站穩再往三樓便門走。"),
+        ("label", "從粉筆箭頭旁邊站上乾台，再往三樓的便門跑。"),
     ), when=dry, mode="animated", cancel_on_skip=True)
     source.add(GUIDED, "6.05", (
-        ("label", "先找粉筆箭頭，再沿有扶手的踏板上樓。較長的計時從站穩後開始。"),
+        ("label", "找到粉筆箭頭，沿著有扶手的踏板上樓。站穩了才開始計時。"),
     ), when=dry, mode="animated", cancel_on_skip=True)
     source.add("ch6_t_ali_lane_revisit", "6.05", (
-        ("label", "門廊的回覆已收到。可以從市集路口繞回去。"),
+        ("label", "門廊那邊已經問過了，可以從市集路口繞回去。"),
     ), when=settled, mode="animated")
 
     dispatch[DOOR] = [EARLY]
@@ -51,21 +51,21 @@ def add_rain_route(source, dispatch):
                                         "color":"#d5c991", "portrait":"res://art/portraits/system.png", "formal":True}
     dispatch[PORCH] = ["ch6_t_ali_porch_early", "ch6_t_ali_porch_protective", PORCH_CHOICE]
     source.add(PORCH_CHOICE, "6.05", (
-        ("label", "鄰居在門燈下等著，手上有阿梨留下的傘。要聽她轉話嗎？"),
+        ("label", "鄰居在門燈下等著，手上拿著阿梨的傘。要問她嗎？"),
     ), when=pending, options=(
-        Option("hear", "聽鄰居轉話", PROTECT, "確認外街這一路的回覆。"),
-        Option("leave", "先離開門廊", None, "可以回屋簷路標重試。"),
+        Option("hear", "問鄰居", PROTECT, "問阿梨去哪裡了。"),
+        Option("leave", "先離開門廊", None, "可以回屋簷的路標再跑一次。"),
     ), cancel_choice_on_back=True)
     source.add(PROTECT, "6.05", (
-        ("porch_neighbor", "那個人走了，她也走了，傘留在這裡。她說想一個人靜一下。"),
-        ("rin", "傘幫她留著。……跟她說我來過。"),
+        ("porch_neighbor", "那個人走了，她也走了，她把傘留在這裡。她說她想一個人靜一下。"),
+        ("rin", "那傘先幫她留著。……妳再跟她說一聲，我來過。"),
     ), when=pending, mode="animated",
         completion=(set_flag(ON_TIME, False), set_flag(ARRIVED)), cancel_on_skip=True)
     source.add("ch6_t_ali_porch_early", "6.05", (
-        ("label", "阿梨自己拿著傘，往亮著燈的路口走。後門已經打開。"),
+        ("label", "阿梨自己撐著傘，往有燈的路口走了。後門開著。"),
     ), when=all_of(settled, early), mode="animated")
     source.add("ch6_t_ali_porch_protective", "6.05", (
-        ("label", "傘留在門燈下。阿梨會自己決定何時見人，後門可以走。"),
+        ("label", "傘留在門燈下。阿梨想見人的時候會自己來，後門可以走。"),
     ), when=all_of(settled, negate(early)), mode="animated")
 
     source.quests.append(Quest(
@@ -74,6 +74,6 @@ def add_rain_route(source, dispatch):
         "收到門廊的回覆，可以沿市集路口返回。", ARRIVED,
         (QuestStep("到市集外街照路標前進。", ARRIVED, START),),
         visible_flags=(RELAYED,), requires_flags=(DECIDED,),
-        blocked_reason="尚未在控制室確認轉接。", suggestion="回到控制台，確認是否轉接來電。",
+        blocked_reason="尚未在控制室確認轉接。", suggestion="回控制台，決定電話要不要轉過去。",
         completion_requires_steps=True,
     ))

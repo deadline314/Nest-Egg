@@ -6,11 +6,11 @@
 script = ExtResource("1_script")
 id = &"ch2_check_card"
 display_name = "市場查核證"
-description = "鷺給的查核證，只放行市集的公眾攤道。"
+description = "鷺給的查核證，可以進市集的公眾攤道。"
 color = Color(0.78, 0.86, 0.92, 1.0)
 category = 0
 order = 200
 chapter = &"ch2_heron"
-body = "持證人可進入市集公眾攤道查核市場修繕代收批號M17。後方帳房與貨道不在放行範圍。本證不是付款憑證，也不能用來免付任何費用。"
+body = "拿著這張證，可以進市集的公眾攤道查市場修繕代收批號M17。後面的帳房和貨道不能進。這張證不能拿來付錢，也不能免除任何費用。"
 trigger = 3
 icon = "doc_stub"

@@ -6,11 +6,11 @@
 script = ExtResource("1_script")
 id = &"ch3_gate_receipt"
 display_name = "門禁停機回執"
-description = "診所委託停下門禁工作架的回執。守門人平安，坐回櫃檯休息。"
+description = "診所請你停下門禁工作架的回執。守門人沒事，坐回櫃檯休息了。"
 color = Color(0.78, 0.86, 0.92, 1.0)
 category = 0
 order = 306
 chapter = &"ch3_clearwater"
-body = "門禁工作架停機處理完成。外部盾架、掃描臂與通訊器已斷電，維修插銷已拔除。人員平安，已由護理人員安置。處理報酬已結算。"
+body = "門禁工作架已停機。盾架、掃描臂和通訊器都斷電了，維修插銷也拔掉了。人員平安，由護理人員照顧。報酬已付。"
 trigger = 3
 icon = "doc_stub"

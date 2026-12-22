@@ -6,11 +6,11 @@
 script = ExtResource("1_script")
 id = &"ch4_ward_collection_slip"
 display_name = "病房公用取件聯"
-description = "月報十七批次的物件由舊廠代收，單據上沒有病人的個人資料。"
+description = "月報十七那一批東西是舊廠代收的。單子上沒有病人的資料。"
 color = Color(0.78, 0.86, 0.92, 1.0)
 category = 0
 order = 400
 chapter = &"ch4_hollow"
-body = "月報十七批次的轉介物件由舊廠代收。接收人核對過取件聯和外門的當班紀錄才放行。這張聯單只記批次和去向。"
+body = "月報十七那一批轉走的東西，由舊廠代收。要對過取件聯和外門的班表才能放行。這張單子只寫批次和送到哪裡。"
 trigger = 3
 icon = "doc_stub"

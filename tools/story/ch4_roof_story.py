@@ -30,23 +30,23 @@ def install(source, dispatch):
             Option("later", "等下次回病房再帶去。", "ch4_t_lamp_later", "話筒可以先留在屋頂的收訊箱。"),
         ))
     source.add("ch4_t_lamp_accept", "16", (
-        ("rin", "給我。側窗那床，對吧？"),
+        ("rin", "交給我。是側窗那床，對吧？"),
     ), when=all_of(heard, negate(requested)), mode="animated", cancel_on_skip=True,
         completion=(grant(MICROPHONE), set_flag(MIC_REQUESTED)))
     source.add("ch4_t_lamp_later", "16", (
-        ("rin", "今天先把帳帶回家。下次，我記著。"),
+        ("rin", "今天先把帳帶回家，話筒我下次再帶去。"),
     ), when=all_of(heard, negate(requested)))
     source.add("ch4_t_lamp_route_reminder", "16", (
         ("lamp", "我媽在走廊最東邊，側窗那床。到了叫我，我先想一下要講什麼。"),
     ), when=all_of(requested, negate(recorded)))
     source.add("ch4_t_lamp_delivered_revisit", "16", (
-        ("lamp", "放著就好。謝謝妳。"),
+        ("lamp", "放在那裡就好。謝謝妳。"),
     ), when=recorded)
 
     dispatch["lamp_bedside"] = ["ch4_t_lamp_bedside_record", "ch4_t_lamp_bedside_revisit"]
     source.add("ch4_t_lamp_bedside_record", "16", steps=(
         dict(do="world_action", id="ch4_lamp_recorder_press"),
-        say("rin", "好了，你講吧。我去走廊。"),
+        say("rin", "好了，你可以講了。我先去走廊。"),
         say("lamp", "媽，是我。……我今天有吃飯。明天再跟妳講別的。"),
     ), when=all_of(requested, item(MICROPHONE), negate(recorded)), mode="animated", silence_music=True,
         cancel_on_skip=True, completion=(transfer(MICROPHONE, DESTINATION), set_flag(MESSAGE_RECORDED)))

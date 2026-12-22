@@ -1,6 +1,6 @@
 {
  "ch2_t_s13_fall_01": {
-  "text": "鷺姐？妳別動，我看看傷到哪。",
+  "text": "鷺姐？妳不要動，我看看妳傷到哪裡。",
   "emotion": "tense",
   "intensity": 2,
   "volume": "soft",
@@ -9,7 +9,7 @@
   "note": "壓低聲音，手不知道該放哪"
  },
  "ch2_t_s13_fall_02": {
-  "text": "這下茶又要重泡了。",
+  "text": "這下茶又要重新泡了。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "whisper",
@@ -18,7 +18,7 @@
   "note": "氣聲、帶一點笑；說完就沒力氣了"
  },
  "ch2_t_s13_fall_03": {
-  "text": "她會在市集的亭子醒。凜，門口清一下，有人來接她。",
+  "text": "她會在市集的亭子醒來。凜，妳把門口清一下，有人要來接她。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -27,7 +27,7 @@
   "note": "照流程講，像在報路線；這份平常要讓人不舒服"
  },
  "ch2_t_s13_fall_04": {
-  "text": "傘也帶走。……又斷一根。",
+  "text": "傘也幫她帶走。……又斷了一根。",
   "emotion": "tired",
   "intensity": 1,
   "volume": "soft",

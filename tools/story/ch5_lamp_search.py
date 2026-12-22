@@ -22,16 +22,16 @@ DEFAULTS = {**{name: False for name in (*SPEC["writes"]["labels"], *SPEC["writes
             HOOK: "unset"}
 # 標籤 -> (第一章老K說過的話, 凜這次說的)
 PRESSED = {
-    "watch": ("他說明天來，那就留到明天喔。", "字沒了。……底下壓了好幾層，一次比一次短。"),
+    "watch": ("他說明天來，那就留到明天喔。", "字不見了。……底下壓了好幾層，一次寫得比一次短。"),
     "raincoat": ("擋過一次就夠啦。", "這張也是，寫到最後只剩兩個字。"),
 }
 
 
 def install(source):
     source.add("ch5_b_power_out", "5.01", (
-        ("rin", "跳電了。"), ("rin", "工作檯那盞是裝電池的，還亮著。"),
+        ("rin", "跳電了。"), ("rin", "工作檯上那盞燈是裝電池的，還亮著。"),
     ), mode="bubbles")
-    source.add("ch5_b_lamp_sways", "5.01", (("rin", "拿在手上一直晃，要找地方掛。"),), mode="bubbles")
+    source.add("ch5_b_lamp_sways", "5.01", (("rin", "燈拿在手上一直晃，要找個地方掛起來。"),), mode="bubbles")
     source.add("ch5_b_worn_floor", "5.01", (("rin", "地板都磨白了，一路到地下室門口。"),), mode="bubbles")
     for name, (then, now) in PRESSED.items():
         source.add(f"ch5_t_{name}_pressed", "5.01", steps=(

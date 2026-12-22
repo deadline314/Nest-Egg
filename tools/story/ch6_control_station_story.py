@@ -42,7 +42,7 @@ def _decision_steps():
         _shot(ROOM, 0.15), wait(HOLDS[0]),
         _shot(ALERT_WALL), wait(HOLDS[1]),
         _shot(SOS_PANEL), wait(HOLDS[2]),
-        say("ali", "燈？有人站在我家門口，站很久了。……你找得到凜嗎？"), wait(HOLDS[3]),
+        say("ali", "燈？有人站在我家門口，已經站很久了。……你找得到凜嗎？"), wait(HOLDS[3]),
         _shot(RELAY_MAP), wait(HOLDS[4]),
         _shot(CONSOLE), wait(HOLDS[5]),
         say("lamp", "線只有一條。……接給凜，蘇那邊就會斷掉。"), wait(HOLDS[6]),
@@ -57,23 +57,23 @@ def _visibility(**values):
 def _local_choice(text, ident, title, explanation, **next_step):
     return dict(do="choice", text=text, default="leave", cancel_choice_on_back=True, options=[
         dict(id=ident, text=title, explanation=explanation, **next_step),
-        dict(id="leave", text="離開控制畫面", explanation="目前的接線保持不變。"),
+        dict(id="leave", text="離開控制畫面", explanation="接線不會變。"),
     ])
 
 
 def _diagnostic_steps():
-    communications = _local_choice("監聽訊號已清楚。要接收通訊嗎？", "listen", "切到通訊",
-                                   "只監聽來電。", target=CHOICE)
+    communications = _local_choice("聽得清楚了。有一通電話，要接嗎？", "listen", "接電話",
+                                   "先聽是誰，還不轉接。", target=CHOICE)
     levelled = [*_visibility(noisy_display=False, clear_display=True, **ALARM_ON),
                 sfx("phone_ring", -26), communications]
-    interference = _local_choice("中繼器收到回訊。要校正接收濾波嗎？", "filter", "校正干擾",
-                                 "讓線況與通訊回到可讀狀態。", steps=levelled)
+    interference = _local_choice("線通了，可是有雜訊。要調掉嗎？", "filter", "調掉雜訊",
+                                 "調到聽得清楚。", steps=levelled)
     relay_selected = [*_visibility(relay_dim=False, relay_active=True), sfx("switch", -22), interference]
     return (
         dict(do="scene", id=STAGE),
-        say("lamp", "線我這邊看著。凜，門口幫她顧一下。"),
+        say("lamp", "線我會在這邊看著。凜，妳幫她顧一下門口。"),
         _local_choice("要查看中繼訊號嗎？", "relay", "查看中繼訊號",
-                      "核對前庭到錄音室的兩路回訊。", steps=relay_selected),
+                      "看前庭到錄音室的兩條線通不通。", steps=relay_selected),
     )
 
 
@@ -86,29 +86,29 @@ def add_control_station(source, dispatch, request):
 
     dispatch[OBJECT] = ["ch6_t_control_revisit_forward", "ch6_t_control_revisit_keep", DIAGNOSTICS, "ch6_t_control_wait"]
     source.add("ch6_t_control_wait", "6.04", (
-        ("label", "先和蘇確認室內試音，控制室才接得到監聽訊號。"),
+        ("label", "先跟蘇試音，控制室才收得到訊號。"),
     ), when=negate(trial), mode="animated")
     source.add(DIAGNOSTICS, "6.04", steps=_diagnostic_steps(), when=ready, mode="animated")
     source.add(CHOICE, "6.04", steps=_decision_steps(), when=ready, options=(
-        Option("forward", "把電話轉給凜", FORWARD, "暫停監聽，讓凜直接收到來電。"),
-        Option("keep", "守住監聽線", KEEP, "讓蘇接著試音。這通電話不會轉接。"),
-        Option("leave", "暫不做決定", None, "保持來電與監聽的目前狀態。"),
-        Option("review", "回去查線路", None, "回錄音室，再開終端查看回訊。"),
+        Option("forward", "把電話轉給凜", FORWARD, "蘇那邊先斷線，讓阿梨直接跟凜講。"),
+        Option("keep", "線留給蘇", KEEP, "蘇繼續試音，這通電話不轉過去。"),
+        Option("leave", "先不決定", None, "兩邊都先不動。"),
+        Option("review", "回去查線路", None, "回錄音室再看一次線路。"),
     ), cancel_choice_on_back=True)
 
     source.add(FORWARD, "6.04", (
-        ("lamp", "凜，是阿梨。她家門口有人。……妳去，這邊我顧。"),
-        ("label", "電話已轉接。室內監聽暫停。"),
+        ("lamp", "凜，是阿梨。她家門口有人。……妳快去，這邊我來顧。"),
+        ("label", "電話轉過去了，蘇那邊的線先停。"),
     ), when=ready, mode="animated", completion=(set_flag(RELAYED), set_flag(DECIDED)), cancel_on_skip=True)
     source.add(KEEP, "6.04", (
-        ("su", "試完了。屋頂有腳步聲，不是我的人。妳去看一下樓梯。"),
-        ("label", "監聽已保留。這通電話沒有轉接。"),
+        ("su", "試音試完了。屋頂有腳步聲，那不是我的人。妳去看一下樓梯。"),
+        ("label", "線留給蘇，這通電話沒有轉過去。"),
     ), when=ready, mode="animated", completion=(set_flag(RELAYED, False), set_flag(DECIDED)), cancel_on_skip=True)
     source.add("ch6_t_control_revisit_forward", "6.04", (
-        ("label", "電話已轉到凜這一端。監聽紀錄標為暫停。"),
+        ("label", "電話轉給凜了，蘇那邊的線停著。"),
     ), when=all_of(decided, routed), mode="animated")
     source.add("ch6_t_control_revisit_keep", "6.04", (
-        ("label", "監聽線已保留，來電沒有轉接。"),
+        ("label", "線留給蘇了，電話沒有轉過去。"),
     ), when=all_of(decided, negate(routed)), mode="animated")
 
     source.quests.append(Quest(

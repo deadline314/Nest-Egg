@@ -24,8 +24,8 @@ def install(source, dispatch, chapter):
     }
     source.documents[RECEIPT] = {
         "name": "灰道第一期工錢收據",
-        "description": "必安留下的交班單，第一期已由凜付清。",
-        "body": f"凜為本期交班支付 {AMOUNT} 信用點。這張收據適用於當舖地下室到電話亭的服務通道。以後各段另有交班紀錄。",
+        "description": "必安留下的交班單，第一期凜付清了。",
+        "body": f"凜付了這一期的 {AMOUNT} 信用點。憑這張收據可以走當舖地下室到電話亭的通道。後面幾段另外算。",
         "icon": "doc_stub",
         "source_actor": "ch5_gray_wage_notice",
     }
@@ -34,29 +34,29 @@ def install(source, dispatch, chapter):
     notice = "ch5_t_gray_wage_menu"
     dispatch[COUNTER] = ["ch5_t_gray_wage_paid", notice, "ch5_t_gray_wage_wait"]
     source.add("ch5_t_gray_wage_wait", "5.10",
-               (("rin", "葉還在店裡。先回去。"),), when=negate(eligible))
+               (("rin", "葉還在店裡。我先回去。"),), when=negate(eligible))
     source.add(notice, "5.10", (
-        ("label", f"本期工錢是 {AMOUNT} 信用點。付清後，可從小桌往外走到電話亭巷。"),
+        ("label", f"這一期工錢是 {AMOUNT} 信用點。付清以後，可以從小桌旁邊走到電話亭巷。"),
         ("rin", "八百。……每次把我抬回家，都是他在付這個？"),
     ), when=unpaid, options=(
-        Option("pay", f"支付 {AMOUNT} 信用點。", PAY, "付清這一期，開啟灰道的第一段。"),
-        Option("street", "先走地面的街道。", None, "從港區街道前往電話亭巷。"),
+        Option("pay", f"支付 {AMOUNT} 信用點。", PAY, "付清這一期，灰道的第一段會打開。"),
+        Option("street", "先走上面的街。", None, "從港區街道走到電話亭巷。"),
     ), cancel_choice_on_back=True)
     source.add(PAY, "5.10", (
-        ("rin", "這期我付。收據寫我的名字。"),
+        ("rin", "這一期我來付。收據要寫我的名字。"),
     ), when=unpaid, mode="animated", cancel_on_skip=True,
         completion=(transaction(TRANSACTION), grant(RECEIPT), set_flag(PAID)))
     source.add(INSUFFICIENT, "5.10", (
-        ("rin", "不夠。……走上面好了。"),
+        ("rin", "錢不夠。……我走上面好了。"),
     ), when=unpaid, mode="animated")
     source.add("ch5_t_gray_wage_paid", "5.10", (
-        ("label", "這一期已結清。裡面的回口要從小桌那一側拉開。"),
+        ("label", "這一期付清了。裡面的回口要從小桌那邊拉開。"),
     ), when=flag(PAID), reference_items=(RECEIPT,), mode="animated")
 
     dispatch[LATCH] = ["ch5_t_gray_latch_open", "ch5_t_gray_latch_release"]
     source.add("ch5_t_gray_latch_release", "5.10", steps=(
         dict(do="world_action", id="ch5_gray_latch_press"),
-        say("rin", "扳下去，這樣就能從電話亭走回來。"),
+        say("rin", "把它扳下去，以後就可以從電話亭走回來。"),
     ), when=all_of(flag(PAID), negate(flag(UNLATCHED))), mode="animated", cancel_on_skip=True,
         completion=(set_flag(UNLATCHED),))
     source.add("ch5_t_gray_latch_open", "5.10", (

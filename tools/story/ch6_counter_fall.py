@@ -162,9 +162,9 @@ def talk_steps() -> tuple[dict, ...]:
         letterbox(), wait(0.8),
         _look_up(), wait(1.2),
         say("old_k", "妳是誰家的孩子？"), wait(1.0),
-        say("rin", "隔壁的。我常來。"), wait(0.6),
+        say("rin", "我是隔壁的。我常常來。"), wait(0.6),
         _look_up(), wait(0.4),
-        say("old_k", "這麼晚了還在外面跑。……帶傘了嗎？"), wait(0.8),
+        say("old_k", "這麼晚了，妳還在外面跑。……帶傘了嗎？"), wait(0.8),
         cam(**SHOT_HAND, t=2.0, feet=FEET), wait(0.8),
         _reach("k", grope, 0.8, angle=1.4), wait(0.3),
         _reach("k", [grope[0] + 8.0, grope[1]], 0.5, angle=1.4), wait(0.2),
@@ -184,7 +184,7 @@ def add_counter_fall(source, dispatch) -> None:
     dispatch["old_k_after"] = ["ch6_t_counter_fall_offer"]
 
     settled = flag(COUNTER_DONE)
-    source.add(NOW, "6.10", (("old_k", "妳媽媽會不會找妳？……要坐就再坐一下。"),), when=settled, mode="animated")
+    source.add(NOW, "6.10", (("old_k", "妳媽媽會不會在找妳？……妳要坐的話，就再坐一下。"),), when=settled, mode="animated")
     dispatch["old_k_counter"] = [NOW]
 
     memory = say("old_k", "她不吃紅蘿蔔喔。我切得很細，她還是挑得出來，一根都不剩。")

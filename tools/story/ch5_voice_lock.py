@@ -21,24 +21,24 @@ def install(source, dispatch, chapter):
     ]
     source.add(
         "ch5_t_voice_lock_open", "5.04",
-        (("rin", "門沒關。樓梯在裡面。"),), when=flag(OPEN),
+        (("rin", "門沒關，樓梯在裡面。"),), when=flag(OPEN),
         options=(
-            Option("contact", "重聽燈的通訊。", "ch5_t_voice_lock_contact", "聽燈轉述誰也在找帳本。"),
-            Option("leave", "先離開。", None, "門鎖留在原位。"),
+            Option("contact", "重聽燈的通訊。", "ch5_t_voice_lock_contact", "聽他說還有誰在找帳本。"),
+            Option("leave", "先離開。", None, "之後可以再來。"),
         ), cancel_choice_on_back=True,
     )
     source.add(
         "ch5_t_voice_lock_no_dates", "5.04",
-        (("rin", "先去問阿梨日期。"),), when=negate(powered),
+        (("rin", "我先去問阿梨日期。"),), when=negate(powered),
     )
     source.add(
         menu, "5.04",
         (("rin", "裡面有錄音。……是我們家門口？"),), when=ready,
         options=(
             Option("answer", "回答門鎖。", "ch5_t_voice_lock_reply", "選一句話對話筒說。"),
-            Option("replay", "重聽門廊錄音。", "ch5_t_voice_lock_recording", "重播老K的提問與凜的回答。"),
-            Option("hint", "請燈給提示。", "ch5_t_voice_lock_hint_first", "從第一個提示開始。"),
-            Option("leave", "先離開。", None, "門鎖留在原位。"),
+            Option("replay", "重聽門廊錄音。", "ch5_t_voice_lock_recording", "再聽一次老K怎麼問、你怎麼答。"),
+            Option("hint", "請燈給提示。", "ch5_t_voice_lock_hint_first", "他會提醒你一下。"),
+            Option("leave", "先離開。", None, "之後可以再來。"),
         ),
         cancel_choice_on_back=True,
     )
@@ -50,7 +50,7 @@ def install(source, dispatch, chapter):
             Option("water", REPLY, "ch5_t_voice_lock_release", "對話筒回答。"),
             Option("umbrella", "我會帶把傘出門。", "ch5_t_voice_lock_try_again", "對話筒回答。"),
             Option("wait", "我等外面的雨停了再走。", "ch5_t_voice_lock_try_again", "對話筒回答。"),
-            Option("leave", "先放下話筒。", None, "想好後可再回答。"),
+            Option("leave", "先放下話筒。", None, "想好了再回答。"),
         ),
         cancel_choice_on_back=True,
     )
@@ -63,21 +63,21 @@ def install(source, dispatch, chapter):
         "ch5_t_voice_lock_hint_first", "5.04",
         (("lamp", "它要妳回答欸。妳每次出門，都怎麼回他的？"),),
         when=ready, options=(
-            Option("more", "再給我一個提示。", "ch5_t_voice_lock_hint_second", "聽一個更直接的提示。"),
-            Option("leave", "我先想一下。", None, "可以回門鎖重聽。"),
+            Option("more", "再給我一個提示。", "ch5_t_voice_lock_hint_second", "這次會講得更明白。"),
+            Option("leave", "我先想一下。", None, "可以回門鎖再聽一次。"),
         ), cancel_choice_on_back=True,
     )
     source.add(
         "ch5_t_voice_lock_hint_second", "5.04",
         (("lamp", "就是他問妳帶傘沒，妳很敷衍的那句啦。"),),
         when=ready, options=(
-            Option("replay", "重聽門廊錄音。", "ch5_t_voice_lock_recording", "重播老K的提問與凜的回答。"),
-            Option("leave", "我先想一下。", None, "可以回門鎖重聽。"),
+            Option("replay", "重聽門廊錄音。", "ch5_t_voice_lock_recording", "再聽一次老K怎麼問、你怎麼答。"),
+            Option("leave", "我先想一下。", None, "可以回門鎖再聽一次。"),
         ), cancel_choice_on_back=True,
     )
     source.add(
         "ch5_t_voice_lock_try_again", "5.04",
-        steps=(sfx("beep", -28), say("rin", "不是這句。再聽一次。")),
+        steps=(sfx("beep", -28), say("rin", "不是這句。我再聽一次。")),
         when=ready, mode="animated",
     )
     source.add(
@@ -87,7 +87,7 @@ def install(source, dispatch, chapter):
     )
     source.add(
         "ch5_t_voice_lock_contact", "5.04",
-        (("lamp", "對了，還有別人在打聽這本帳。好像是做廣播的，一個女生。"),),
+        (("lamp", "對了，還有別人在打聽這本帳。好像是一個做廣播的女生。"),),
         when=flag(OPEN), mode="animated",
     )
     source.quests.append(Quest(

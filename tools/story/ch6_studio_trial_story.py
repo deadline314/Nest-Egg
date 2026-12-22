@@ -28,11 +28,11 @@ def add_studio_trial(source, dispatch, request):
 
     dispatch[MONITOR] = ["ch6_t_trial_monitor_ready", "ch6_t_trial_read_scope", "ch6_t_trial_wait_for_su"]
     source.add("ch6_t_trial_wait_for_su", "6.03", (
-        ("label", "試音稿收在桌上。先到掛著白燈的門外找蘇。"),
+        ("label", "試音稿在桌上。先去掛著白燈的門外找蘇。"),
     ), when=negate(met), mode="animated")
     source.add("ch6_t_trial_read_scope", "6.03", steps=(
-        say("label", "試音稿只列同意公開的姓名、復原費和代付款。標記未確認的部分留在原帳。"),
-        say("label", "播出線封閉。這裡可以重看字幕。"),
+        say("label", "試音稿上只有本人同意公開的姓名、復原費和付錢的人。還沒問到的留在原帳裡。"),
+        say("label", "播出線關著。這裡可以重看字幕。"),
         dict(do="branch", when=heard_earlier, steps=[
             say("rin", "那頂帽子，妳還留著嗎？"),
             say("su", "還在我這裡。……先看稿子。"),
@@ -42,28 +42,28 @@ def add_studio_trial(source, dispatch, request):
         ]),
     ), when=all_of(powered, met, negate(rehearsed)), mode="animated")
     source.add("ch6_t_trial_monitor_ready", "6.03", (
-        ("label", "室內試音已確認。姓名、復原費與代付欄各自核對公開許可。"),
-        ("label", "這是室內試音留檔。控制室另管對外播報。"),
+        ("label", "試音完成了。姓名、復原費和付錢的人，每一欄都問過本人。"),
+        ("label", "這是試音的錄音。對外播出要到控制室。"),
     ), when=rehearsed, mode="animated")
 
     dispatch[BOOTH_SU] = ["ch6_t_trial_monitor_ready", CHECK, CHECK_BLANK]
     source.add(CHECK, "6.03", steps=(
-        say("su", "有些人讓我念金額，不讓我念名字。那幾行，我會停兩秒。先試一次？"),
+        say("su", "有些人讓我念金額，不讓我念名字。念到那幾行，我會停兩秒。要先試一次嗎？"),
     ), when=all_of(ready, original), options=(
-        Option("check_line", "確認室內試音", TAKE, "試音與字幕留在室內。"),
-        Option("leave", "先暫停試音", None, "可以回來試音。"),
+        Option("check_line", "開始試音", TAKE, "只在室內，不會播出去。"),
+        Option("leave", "先等一下", None, "可以回來試音。"),
     ), cancel_choice_on_back=True)
     source.add(CHECK_BLANK, "6.03", (
-        ("su", "帳本不在。那先念空白的稿子，只測麥克風跟字幕。"),
+        ("su", "帳本不在妳身上。那我們先念空白的稿子，只測麥克風跟字幕。"),
     ), when=all_of(ready, negate(original)), options=(
-        Option("check_line", "用空白稿試音", TAKE, "不讀姓名或帳目。"),
-        Option("leave", "先暫停試音", None, "可以回來試音。"),
+        Option("check_line", "用空白稿試音", TAKE, "不念名字，也不念帳。"),
+        Option("leave", "先等一下", None, "可以回來試音。"),
     ), cancel_choice_on_back=True)
     source.add(TAKE, "6.03", steps=(
         sfx("switch", -19),
         say("su", "現在試音。港區今晚有雨，明天也有雨。"),
-        say("rin", "妳念，我幫妳翻頁。"),
-        say("label", "室內試音通過。對外播報仍待命。"),
+        say("rin", "妳來念，我幫妳翻頁。"),
+        say("label", "試音沒問題。對外播出還沒開始。"),
     ), when=ready, mode="animated", completion=(set_flag(TRIAL),), cancel_on_skip=True)
 
     source.quests.append(Quest(

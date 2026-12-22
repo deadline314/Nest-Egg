@@ -6,11 +6,11 @@
 script = ExtResource("1_script")
 id = &"ch1_lounge_bill"
 display_name = "今晚餐酒明細"
-description = "明確點餐後才成立的200餐酒單；宵夜麵不收費。是否結清請看今晚的結帳紀錄。"
+description = "今晚點的湯跟酒，一共200。麵不收錢。"
 color = Color(0.78, 0.86, 0.92, 1.0)
 category = 0
 order = 34
 chapter = &"ch1_kasa"
-body = "復原餐120信用點；酒80信用點；合計200。離店前再結；陪坐與宵夜麵不另收費。此紙列消費明細，不代表已付。是否已付、招待或保留欠條，請核對當晚實際結帳紀錄。"
+body = "復原餐120信用點，酒80信用點，合計200。離開前再結帳，陪坐和宵夜麵不收費。這張只列出點了什麼，不是付款證明。"
 trigger = 3
 icon = "doc_stub"

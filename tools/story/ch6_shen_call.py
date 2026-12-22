@@ -17,7 +17,7 @@ HOME = "ch6_home_visited"              # 第一次走進夜裡的當舖（ch6_ba
 PHONE = "booth_call"
 OFFER, CALL, REVISIT = "ch6_t_shen_call_offer", "ch6_t_shen_call", "ch6_t_shen_call_revisit"
 NOTICE = "line_notice"
-NOTICE_LINE = (NOTICE, "來話署名是沈望。這通電話由舊線轉入。")
+NOTICE_LINE = (NOTICE, "來電署名沈望，這通電話從舊線轉進來。")
 SHEN_LINE = ("shen", "來找我。")
 CHEST = [booth.RIN_AT - 14.0, 212.0]    # 聽完把話筒從耳邊放下，拿在胸前
 SHOT_AFTER = dict(x=196.0, y=184.0, zoom=1.5)   # 掛上以後退開一點，她和亮著暖燈的亭子

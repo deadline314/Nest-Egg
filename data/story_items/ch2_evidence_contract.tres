@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 id = &"ch2_evidence_contract"
 display_name = "租攤合約副本"
-description = "租攤視窗給的合約副本：押金本金200，本期利息20。"
+description = "租攤窗口給的合約副本：押金本金200，本期利息20。"
 color = Color(0.78, 0.86, 0.92, 1.0)
 category = 0
 order = 201

@@ -118,7 +118,7 @@ def _back_to_tag() -> tuple:
 
 
 TOLD_EGRET = "ch3_told_egret_trade"
-K_LINE = "樓下又在漏了，我去看一下。妳先睡喔。"
+K_LINE = "樓下又在漏水了，我去看一下。妳先睡喔。"
 
 
 def search_steps():
@@ -140,7 +140,7 @@ def search_steps():
         *(step for db in (-16, -19, -22, -25, -28, -31) for step in (sfx("step_concrete", db), wait(0.5))),
         wait(1.2),
         {"do": "branch", "when": {"flag": TOLD_EGRET, "equals": True},
-         "steps": [say("rin", "說好要一起去問他的。")], "else_steps": [say("rin", "……每次都說在漏水。")]},
+         "steps": [say("rin", "鷺姐說好要陪我一起去問他的。")], "else_steps": [say("rin", "……他每次都說在漏水。")]},
         wait(0.6),
         # 抽屜一格一格拉開，越拉越快
         cam(**SHOT_WORK, t=0.0, feet=WORK_FEET),

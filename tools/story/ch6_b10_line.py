@@ -60,7 +60,7 @@ def _test_steps() -> tuple[dict, ...]:
         dict(actor("rin", "rin", booth.RIN_AT, booth.FLOOR, facing=-1, scale=booth.SCALE), hands_still=True),
         letterbox(), wait(0.4),
         *booth.pick_up(), *booth.dial(), wait(0.8),
-        say("rin", "聽得到。白燈下面這支，我記住了。"), wait(0.4),
+        say("rin", "我聽得到。白燈下面這支，我記住了。"), wait(0.4),
         *booth.hang_up(),
         cam(**SHOT_AFTER, t=1.6, feet=booth.CALL_FEET), wait(1.6),
         fade(1.0, 0.8),
