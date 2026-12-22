@@ -358,8 +358,8 @@ func _test_story_validation_integration() -> void:
 func _test_line_exemptions() -> void:
 	# 逐句豁免只認完全相同的句子、只免列出的規則；每筆都要有理由
 	var exempt := StoryLint.exemptions()
-	check(exempt.has("你好，我是鷺。"), "Egret's catchphrase is on the line exemption list")
-	check(StoryLint.readability("你好，我是鷺。", "fixture").is_empty(), "the exempt catchphrase passes as written")
+	check(exempt.has("妳好，我是鷺。"), "Egret's catchphrase is on the line exemption list")
+	check(StoryLint.readability("妳好，我是鷺。", "fixture").is_empty(), "the exempt catchphrase passes as written")
 	check(_has_rule(StoryLint.readability("你好，我是凜。", "fixture"), "短子句數", StoryLint.Level.WARNING),
 			"a different line with the same shape still warns: the rule itself is not relaxed")
 	check(_has_rule(StoryLint.readability("你好。", "fixture"), "短片段", StoryLint.Level.ERROR),

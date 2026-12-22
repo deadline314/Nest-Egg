@@ -201,7 +201,7 @@ def handoff_steps():
         pose("rin", "kneel_both", pose_reason=KNEEL_REASON, pose_support=KNEEL_SUPPORT), wait(0.6),
         _look_up(), wait(1.0),
         cam(**SHOT_HANDS, t=2.2),
-        say("rin", "妳把手給我。我先拿終端接上。"),
+        say("rin", "手給我。我幫妳接，很快就好。"),
         wait(0.5),
         # 從立柱上取下終端，捧到鷺的手邊；鷺慢慢抬手按上掌墊
         _grab("rin", TERMINAL, TERM_GRIP, time=0.8), wait(0.2),

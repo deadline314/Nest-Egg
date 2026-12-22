@@ -84,7 +84,7 @@ def homecoming(say):
         reach("old_k", [340, 246], time=0.35, hand="back"), *put_down(TAG, TAG_POS), let_go("old_k", hand="back", wait_for=False),
         move("old_k", K_ASIDE_X, FLOOR, t=0.9), face("old_k", 1),
         wait(0.6),
-        say("old_k", "帶傘了嗎？妳把外套脫下來，我拿乾的給妳。"),
+        say("old_k", "帶傘了嗎？外套脫下來，我拿乾的給妳。"),
         # 她沒有回答，也沒有坐下：她的近景，只聽得到外套滴水；再看他在等
         cam(**SHOT_RIN, t=0.0, feet=RIN_FEET), sfx("amb_drip", -20),
         wait(2.8),
@@ -96,7 +96,7 @@ def homecoming(say):
         reach("rin", [351, 245], time=0.5, hand="back"), *put_down(PAPERS, PAPERS_POS),
         dict(do="prop_move", id=TAG, to=TAG_ON_PAPERS, time=0.12), sfx("foley_paper", -18), let_go("rin", hand="back"),
         wait(0.5),
-        say("rin", "我把帳帶回來了。"),
+        say("rin", "……鷺沒回來。"),
         wait(1.6),
         # 他去拿外套：經過她身後，停在掛鉤前，手碰到空著的那支（原本該掛第二件濕外套），放下
         cam(**SHOT_HOOK, t=2.6, feet=FLOOR),
@@ -104,7 +104,7 @@ def homecoming(say):
         wait(0.5),
         reach("old_k", EMPTY_HOOK, time=0.7, angle=3.9), wait(1.6), let_go("old_k", time=0.8), wait(0.8),
         # 外套沒拿，他就往廚房走
-        say("old_k", "沒帶就沒帶，先吃飯。"),
+        say("old_k", "……坐下。先吃飯。她那碗，我蓋起來。"),
         move("old_k", K_KITCHEN_X, FLOOR, t=4.6, wait_for=False),
         # 他還在往廚房走，她就把帳本從標籤底下抽回來，抱在懷裡，沒有跟過去
         wait(2.6),
@@ -124,7 +124,7 @@ def add_pawnshop_return(source, dispatch):
     dispatch["old_k"][0:0] = ["ch4_t_homecoming_reminder", "ch4_t_homecoming_choice"]
     source.add(
         "ch4_t_homecoming_choice", "17",
-        (("old_k", "妳回來了。原帳帶在身上嗎？"),),
+        (("old_k", "回來啦？怎麼這麼晚，湯都熱三次了。鷺呢？"),),
         when=all_of(may_return, negate(flag(HEARD))),
         options=(
             Option("sit", "和老 K 談原帳。", "ch4_t_homecoming",
@@ -140,7 +140,7 @@ def add_pawnshop_return(source, dispatch):
     )
     source.add(
         "ch4_t_homecoming_reminder", "17",
-        (("rin", "原帳還在我身上。明天再好好看看店裡的標籤跟帳冊。"),),
+        (("rin", "帳還在我這裡。……明天，店裡的帳冊也要拿出來對。"),),
         when=all_of(may_return, flag(HEARD)),
     )
     source.quests.append(Quest(

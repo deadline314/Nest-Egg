@@ -44,7 +44,7 @@ def add_factory_recording(source, dispatch):
     leave = Option("leave", "先把播放器關上。", None, "之後還可以回來查看。")
 
     source.add("ch4_t_archive_menu_office", "13", (
-        ("lamp", "盤帶盒上寫著第三十一版，是拿來試錄天穹電話亭標語的。"),
+        ("lamp", "這是電話亭那句標語的試錄帶。第三十一次了，他們好龜毛。"),
     ), when=office, options=(
         Option("index", "只記下盤帶版號。", "ch4_t_archive_index", "日後可以在病房的床邊電台補聽。",
                when=negate(flag(INDEXED))),
@@ -53,7 +53,7 @@ def add_factory_recording(source, dispatch):
         leave,
     ), cancel_choice_on_back=True)
     source.add("ch4_t_archive_menu_ward", "13", (
-        ("lamp", "這台電台能播你記下版號的那卷，護理員的收音示範也還在。"),
+        ("lamp", "這台也能放，就是妳記下來的那卷。"),
     ), when=bedside, options=(
         Option("play", "播放第三十一版的字幕。", "ch4_t_archive_play_ward", "播完會留下逐字稿。", when=unheard),
         replay,
@@ -61,15 +61,15 @@ def add_factory_recording(source, dispatch):
         leave,
     ), cancel_choice_on_back=True)
     source.add("ch4_t_archive_index", "13", (
-        ("rin", "版號記下了。回病房以後，雨窗旁的床邊電台也能聽。"),
+        ("rin", "三十一。病房窗邊那台應該也能放。"),
     ), when=all_of(office, negate(flag(INDEXED))), mode="animated", cancel_on_skip=True,
         completion=(grant(ARCHIVE_INDEX, "archive_recorder"), set_flag(INDEXED)))
 
     playback = (
         sfx("ch2_radio_static", -20),
         say("archive_tape", RECORDING_LINE),
-        say("lamp", "後半句一直沒有播出去。我把它跟版號一起存起來。"),
-        say("rin", "這個名字先只寫在錄音下面。"),
+        say("lamp", "後面那句我從來沒聽過。……他們剪掉了。"),
+        say("rin", "汐是誰？"),
     )
     source.add("ch4_t_archive_play_office", "13", steps=playback,
                when=all_of(office, unheard), mode="animated", cancel_on_skip=True,

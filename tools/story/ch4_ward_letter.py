@@ -18,27 +18,27 @@ def add_ward_letter(source, dispatch, consent: str, collected: str):
     available = all_of(flag(consent), flag(collected))
     unrecorded = all_of(flag(consent), flag(collected), negate(flag(WITNESS_NOTED)))
     source.add("ch4_t_ask_linden_letter", "15", (
-        ("rin", "信封上寫著妳的名字。妳想自己看，還是要我念給妳聽？"),
-        ("linden", "我今天不想聽太多。妳先念她寫了要找哪些人。"),
+        ("rin", "這封是給妳的。妳要自己看，還是我念？"),
+        ("linden", "妳念吧。太長的我會累，念人名就好。"),
     ), when=available, options=(
         Option("read_aloud", "只念信裡的四個人。", "ch4_t_read_linden_letter", "照棠同意的範圍讀信。"),
         Option("leave", "先讓棠收著信。", None, "下次可以再問她。"),
     ), cancel_choice_on_back=True)
     source.add("ch4_t_read_linden_letter", "15", (
-        ("ward_letter", "如果妳想聽我的事，可以找市集的榕伯、復原館的阿梨。"),
-        ("ward_letter", "也可以去當舖找老 K，或問那天替妳辦入院的護理員。"),
-        ("ward_letter", "我沒有要他們說一樣的事。"),
+        ("ward_letter", "想聽我的事，去找市集的榕伯，他一定會講我打翻他攤子。復原館有個阿梨，湯好喝。"),
+        ("ward_letter", "當舖的老 K 嘴很硬，妳要多問兩次。還有一個，是那天幫妳辦住院的護理員。"),
+        ("ward_letter", "他們講的一定都不一樣。妳挑喜歡的信。"),
     ), when=available, options=(
         Option("note", "把四個地方抄進自己的筆記。", "ch4_t_note_linden_witnesses", "信留在棠的床頭櫃。", when=negate(flag(WITNESS_NOTED))),
         Option("leave", "把信放回棠伸手拿得到的地方。", None, "下次回病房還能再問。"),
     ), cancel_choice_on_back=True)
     source.add("ch4_t_note_linden_witnesses", "15", (
-        ("rin", "地方都記好了。信放在妳伸手拿得到的地方。"),
+        ("rin", "放這裡，妳手伸過來就拿得到。"),
     ), when=unrecorded, mode="animated", cancel_on_skip=True,
                completion=(grant(WITNESS_NOTE), set_flag(WITNESS_NOTED)))
 
     dispatch["ward_scarf"] = [WARD_SCARF]
     source.add(WARD_SCARF, "15", (
-        ("rin", "圍巾的標籤只印了床位。"),
-        ("rin", "先讓它留在掛勾上好了。"),
+        ("rin", "圍巾上只寫了床號。"),
+        ("rin", "……還是溫的。剛剛有人摸過。"),
     ), mode="radio")

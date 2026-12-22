@@ -29,30 +29,30 @@ def add_office_evidence(source, dispatch):
     ]
     can_read = all_of(flag(OFFICE_OPEN), item(WARD_SLIP))
     source.add("ch4_t_ledger_check", "12", (
-        ("rin", "封面寫著十七批次，跟取件聯上的編號一樣。"),
-        ("lamp", "帳本要留在辦公室。先翻開取件聯上寫的那一頁。"),
+        ("rin", "十七。……是這一本。"),
+        ("lamp", "取件聯上有頁碼。……慢慢來。"),
     ), when=all_of(can_read, negate(flag(LEDGER_READ))), options=(
         Option("compare", "對照取件聯，翻開原帳。", "ch4_t_ledger_page", "查看同一批次的原始紀錄。"),
         Option("leave", "我想先去看看旁邊的檔案。", None, "取件聯會留在背包。"),
     ), cancel_choice_on_back=True)
     source.add("ch4_t_ledger_needs_slip", "12", (
-        ("rin", "沒有病房的取件聯，我不知道原帳裡是哪一批。"),
+        ("rin", "要有取件聯，才知道是哪一頁。"),
     ), when=all_of(flag(OFFICE_OPEN), negate(item(WARD_SLIP))))
     # CH4-3 後半：辦公室遠景與帳本特寫（ST-70，ch4_ledger_page）
     source.add("ch4_t_ledger_page", "12", steps=ledger_steps(),
                when=all_of(can_read, negate(flag(LEDGER_READ))), mode="animated", completion=(set_flag(LEDGER_READ),))
     source.add("ch4_t_ledger_read_again", "12", (
-        ("rin", "這一頁的數字連著塗黑的欄位。我想把原樣保留下來。"),
+        ("rin", "我以為是保單付的。"),
     ), when=all_of(can_read, flag(LEDGER_READ), negate(flag(LEDGER_SAVED))), options=(
         Option("save", "把原帳的這一頁存下來。", "ch4_t_ledger_saved", "原帳留在桌上，背包多一份副本。"),
         Option("leave", "先把原帳闔上。", None, "還可以回來保存這一頁。"),
     ), cancel_choice_on_back=True)
     source.add("ch4_t_ledger_saved", "12", (
-        ("rin", "這一頁也存一份。我要保留它還在帳本上的樣子。"),
+        ("rin", "黑的地方也印。全部都要。"),
     ), when=all_of(can_read, flag(LEDGER_READ), negate(flag(LEDGER_SAVED))),
        mode="animated", completion=(grant(LEDGER_DOCUMENT, "original_ledger"), set_flag(LEDGER_SAVED)))
     source.add("ch4_t_ledger_revisit", "12", (
-        ("rin", "原帳這一頁也在副本裡。塗黑的地方照原樣留著。"),
+        ("rin", "對著燈看，也看不出名字。"),
     ), when=all_of(flag(OFFICE_OPEN), flag(LEDGER_SAVED)))
 
     source.quests.append(Quest(

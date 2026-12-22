@@ -87,7 +87,7 @@ def _prop_to(prop: str, to, time: float, wait_for=True) -> dict:
     return dict(do="prop_move", id=prop, to=list(to), time=time, wait=wait_for)
 
 
-RIN_READS = "老 K 的字。"   # 畫面看不出來的只有這件事：是誰寫的。其餘交給特寫
+RIN_READS = "寫了兩次。"   # 畫面看不出來的只有這件事：是誰寫的。其餘交給特寫
 
 
 def note_steps():
@@ -118,7 +118,7 @@ def note_steps():
         # 鷺來電
         sfx("phone_ring", -16), wait(0.6),
         _reach(EARPIECE, time=0.5), wait(0.2),   # 按著耳機聽
-        say("egret", "今天週日。病房外櫃檯見。"),
+        say("egret", "起來沒？我在病房外面的櫃檯。……妳慢慢來。"),
         _let_go(0.5), wait(0.4),
         # 看一眼門邊的傘桶，沒有拿
         face("rin", 1), wait(2.2),

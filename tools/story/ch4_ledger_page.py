@@ -53,9 +53,9 @@ def ledger_steps():
         wait(1.6),
         cam(ROW_FOCUS[0], ROW_FOCUS[1], zoom=1.6, t=2.0, wait_for=True),
         wait(0.6),
-        say("rin", "受錨者是我，付這筆的人欄位卻遮住了。"),
+        say("rin", "醒來的人……寫的是我。付的人，塗掉了。"),
         wait(0.8),
-        say("lamp", "錨人會替受錨者分擔復原的代價。這張表只寫當時的耗損，寫的人把名字藏了。"),
+        say("lamp", "……妳每醒一次，那個人就少一點。凜，妳死過幾次，他就付了幾次。"),
         wait(2.4),
         fade(1.0, 1.5),
     )
