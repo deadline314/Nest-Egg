@@ -98,6 +98,7 @@ const SCENARIOS := {
 	"thorn_storm": "res://tools/scenarios/thorn_storm_scenario.gd",
 	"thorn_guards": "res://tools/scenarios/thorn_guards_scenario.gd",
 	"thorn_disconnect": "res://tools/scenarios/thorn_disconnect_scenario.gd",
+	"thorn_two_lives": "res://tools/scenarios/thorn_two_lives_scenario.gd",
 	"thorn_loop": "res://tools/scenarios/thorn_loop_scenario.gd",
 	"boss_shared_rules": "res://tools/scenarios/boss_shared_rules_scenario.gd",
 	"ch2_market_enemies": "res://tools/scenarios/ch2_market_enemies_scenario.gd",

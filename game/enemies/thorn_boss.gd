@@ -5,6 +5,8 @@ extends PatternBoss
 ## 每隔一段時間離開中段去線圈塔召雷（場上的圈與燈在 ThornStorm，積水在 ThornWater）；離得遠就甩纜（ThornWhip），貼著他太久就放電（ThornDischarge）；
 ## 體力剩一半多一點時叫兩名保全從樓梯上來（ThornGuards），只叫一次；
 ## 玩家過了護欄他就停手，斷線箱被打開（ThornDisconnect）這一場就結束。
+## 他有兩條命：第一次倒下時椅子讀了母親一次（ThornChair），他自己爬起來；第二條命每次出手前先停下來聽她說話，這時一打就斷；
+## 第二次倒下他自己按掉復原，走到椅座邊坐下。
 
 const TILE := 16.0
 ## 起跳多留的高度，與離東西多遠就起跳（跑步時跳到兩格高要 0.17 秒，太晚跳會先貼到牆上）。
@@ -29,8 +31,12 @@ const PUSH_SPEED := 92.0
 const PUSH_NEAR := 34.0
 const PUSH_LOSE := 58.0
 const STOOD_DOWN := [&"dormant", &"truce", &"released"]
+## 倒下、按掉復原的這兩段：打不到他，保全也停手。
+const FALLEN := [&"down", &"refuse"]
+const CELLS_TEXT := "母親的記憶"
+const CELLS_TRANSLATIONS: Dictionary[String, String] = {"en": "Mother's memory", "ja": "母の記憶"}
 
-## 這一場怎麼結束（cut_before 沒倒下過就斷線、cut_after 倒下過一次才斷線），與母親被讀了幾次。存檔由關卡處理。
+## 這一場怎麼結束（cut_before 沒倒下過就斷線、cut_after 倒下過一次才斷線、refused 他自己按掉復原），與母親被讀了幾次。存檔由關卡處理。
 signal resolved(outcome: StringName, reads: int)
 
 ## 守的範圍與最遠會走到的範圍（世界座標的左右界）。
@@ -62,6 +68,24 @@ var discharge: ThornDischarge
 var guards: ThornGuards
 var cut_box: ThornDisconnect
 var reads := 0
+var chair: ThornChair
+var _outcome: StringName = &""
+## 倒下後第幾秒椅子讀母親、第幾秒開始爬起來、站好後看椅子多久；看過一次之後用比較短的第二個數字。
+var _read_at := Vector2(2.2, 1.4)
+var _rise_at := Vector2(3.4, 1.8)
+var _rise_look := Vector2(1.2, 0.4)
+var _rise_time := 2.2
+var _second_share := 0.6
+var _second_walk := 40.0
+var _listen := 0.8
+var _listen_poise := 2.0
+var _refuse_press := 3.7
+var _refuse_time := 5.4
+var _seat := 0.0
+var _rising := false
+## 倒著的時候斷線箱被打開：等他站起來再結束。
+var _cut_late := false
+static var _seen_fall := false
 ## 護欄的位置（0＝沒有護欄，他不會停手）；她在外面動手時，他走過去推她回來。
 var _rail := 0.0
 var _escorting := false
@@ -99,6 +123,21 @@ func _setup_states() -> void:
 	_rail = _hook_number("rail", 0.0) * TILE
 	fsm.add(&"truce", _truce_tick, _truce_enter, _truce_exit)
 	fsm.add(&"released", _released_tick, _released_enter)
+	_read_at = _hook_pair("read_at", _read_at)
+	_rise_at = _hook_pair("rise_at", _rise_at)
+	_rise_look = _hook_pair("rise_look", _rise_look)
+	_rise_time = _hook_number("rise_time", _rise_time)
+	_second_share = _hook_number("second_share", _second_share)
+	_second_walk = _hook_number("second_walk", _second_walk)
+	_listen = _hook_number("listen", _listen)
+	_listen_poise = _hook_number("listen_poise", _listen_poise)
+	_refuse_press = _hook_number("refuse_press", _refuse_press)
+	_refuse_time = _hook_number("refuse_time", _refuse_time)
+	_seat = _hook_number("seat", 0.0) * TILE
+	health.floor_health = 1  # 兩條命都是倒下，不是死
+	fsm.add(&"down", _down_tick, _down_enter, _fallen_exit)
+	fsm.add(&"listen", _listen_tick, _listen_enter)
+	fsm.add(&"refuse", _refuse_tick, _refuse_enter, _fallen_exit)
 	if _knows_storm():
 		_storm_tiles = _hook_span("storm_tiles", 10.0)
 		_storm_wait = _hook_number("storm_first", _storm_wait)
@@ -121,11 +160,20 @@ func _hook_span(key: String, half: float) -> Vector2:
 	return Vector2(_anchor.x - half * TILE, _anchor.x + half * TILE)
 
 
+## 第一次與看過之後的兩個秒數。
+func _hook_pair(key: String, fallback: Vector2) -> Vector2:
+	var value: Variant = pattern.hooks.get(key)
+	if value is Array and (value as Array).size() == 2 and (value[0] is float or value[0] is int) and (value[1] is float or value[1] is int) and float(value[0]) > 0.0 and float(value[1]) > 0.0:
+		return Vector2(float(value[0]), float(value[1]))
+	push_error("[ThornBoss] data/bosses/%s.json 的 hooks.%s 要是兩個大於 0 的數（目前 %s），改用 %s" % [data.id, key, value, fallback])
+	return fallback
+
+
 func _hook_number(key: String, fallback: float) -> float:
 	var value: Variant = pattern.hooks.get(key)
 	if (value is float or value is int) and is_finite(float(value)) and float(value) > 0.0:
 		return float(value)
-	push_error("[ThornBoss] data/bosses/%s.json 的 hooks.%s 要是大於 0 的數（目前 %s），改用 %.0f" % [data.id, key, value, fallback])
+	push_error("[ThornBoss] data/bosses/%s.json 的 hooks.%s 要是大於 0 的數（目前 %s），改用 %s" % [data.id, key, value, fallback])
 	return fallback
 
 
@@ -135,6 +183,8 @@ func _hook_number(key: String, fallback: float) -> float:
 
 ## 他想站的位置：玩家在守的範圍裡就逼近到出手距離；玩家越過範圍往椅子去，他跟過去；其餘時間回到出場的位置。
 func _goal_x(target: Node2D) -> float:
+	if _outcome == &"refused" and _seat > 0.0:
+		return _seat
 	if _standing_by():
 		return target.global_position.x + PUSH_NEAR * 0.65 if _escorting and target != null else _limit.y
 	if target == null:
@@ -159,12 +209,12 @@ func _idle_speed(target: Node2D) -> float:
 	if _hop_prep > 0.0 or _land_rest > 0.0:
 		return 0.0
 	var gap := _goal_x(target) - global_position.x
-	if absf(gap) <= (STORM_ARRIVE if storm_due() else ARRIVE):
+	if absf(gap) <= (STORM_ARRIVE if storm_due() or _outcome == &"refused" else ARRIVE):
 		_running = false
 		return 0.0
 	var chasing := not _standing_by() and target != null and target.global_position.x > _ground.y and target.global_position.x <= _limit.y
 	if not _running:
-		_running = chasing or absf(gap) > _run_from
+		_running = chasing or (absf(gap) > _run_from and _outcome != &"refused")
 	if _running:
 		facing = int(signf(gap))
 	if _hop_over(signf(gap)):
@@ -334,6 +384,9 @@ func _set_the_roof() -> void:
 		guards = ThornGuards.new()
 		add_child(guards)
 		_guards_ready = guards.setup(self, pattern.hooks, _anchor.y)
+	chair = ThornChair.new()
+	add_child(chair)
+	chair.setup(data.id, pattern.hooks)
 	cut_box = ThornDisconnect.new()
 	add_child(cut_box)
 	cut_box.setup(self, pattern.hooks)
@@ -467,7 +520,7 @@ func _custom_act_enter(kind: StringName) -> void:
 	storm.throw_progress(1.0)
 	var ease_factor := telegraph_seconds(_move_id) / maxf(0.01, float(_move()["telegraph"]))
 	var target := _target()
-	storm.call_down(target.global_position if target != null else global_position, int(_param("rings_late", 5) if phase > 0 else _param("rings", 3)), _param("spacing", 40.0),
+	storm.call_down(target.global_position if target != null else global_position, int(_param("rings_late", 5) if phase > 0 or reads > 0 else _param("rings", 3)), _param("spacing", 40.0),
 			_param("radius", 20.0), _param("ring_gap", 0.4) * ease_factor, _param("fuse", 1.2) * ease_factor)
 
 
@@ -594,14 +647,14 @@ func point_guards(stand_off: float, seconds: float) -> void:
 	var target := _target()
 	if _summons.is_empty() or target == null or _dying:
 		return
-	var calm := _standing_by()
+	var calm := _standing_by() or fsm.current in FALLEN
 	for ref in _summons:
 		var guard := ref.get_ref() as Enemy
 		if guard == null or not guard.is_inside_tree() or guard.call(&"is_entering"):
 			continue
 		guard.call(&"stand_down", calm)
 		if calm:
-			if fsm.is_in(&"released") and not _on_screen(guard.global_position):
+			if _outcome != &"" and not _on_screen(guard.global_position):
 				guard.queue_free()  # 事情結束了，他們自己下樓
 			continue
 		var side := signf(guard.global_position.x - target.global_position.x)
@@ -617,7 +670,7 @@ func truce_states() -> Array:
 
 
 func is_fighting() -> bool:
-	return _awake and not _dying and not fsm.is_in(&"released")
+	return _awake and not _dying and _outcome == &"" and not fsm.is_in(&"refuse")
 
 
 func _standing_by() -> bool:
@@ -631,7 +684,7 @@ func _past_rail() -> bool:
 
 ## 手上的招做完才停手；召雷不做完，圈直接收掉。
 func _check_rail() -> void:
-	if _awake and not _dying and _past_rail() and (fsm.is_in(&"idle") or _in_storm()):
+	if _awake and not _dying and _past_rail() and (fsm.is_in(&"idle") or fsm.is_in(&"listen") or _in_storm()):
 		fsm.transition(&"truce")
 
 
@@ -645,7 +698,7 @@ func _truce_enter() -> void:
 
 
 func _truce_exit() -> void:
-	health.floor_health = 0
+	health.floor_health = 1
 	hurtbox.presents_own_guard_feedback = false
 	_escorting = false
 	_pushing = false
@@ -692,11 +745,14 @@ func _on_blocked(info: DamageInfo) -> void:
 
 ## 斷線箱開了：他的復原連線斷了，這一場到此為止。
 func _on_cut() -> void:
-	if is_fighting():
+	if fsm.is_in(&"down"):
+		_cut_late = true
+	elif is_fighting():
 		_end_fight(&"cut_after" if reads > 0 else &"cut_before")
 
 
 func _end_fight(outcome: StringName) -> void:
+	_outcome = outcome
 	fsm.transition(&"released")
 	resolved.emit(outcome, reads)
 
@@ -704,6 +760,7 @@ func _end_fight(outcome: StringName) -> void:
 func _released_enter() -> void:
 	_put_away()
 	hurtbox.enabled = false
+	_refresh_parts()
 	AttackTokens.enemy_release(self)
 	point_guards(0.0, 0.0)
 	EventBus.boss_bar_closed.emit()
@@ -711,6 +768,154 @@ func _released_enter() -> void:
 
 func _released_tick(delta: float) -> void:
 	_stand_by(delta)
+	if _is_seated():
+		facing = -1  # 背對椅子坐下，面向屋頂
+
+
+func _is_seated() -> bool:
+	return _outcome == &"refused" and _seat > 0.0 and is_on_floor() and absf(global_position.x - _seat) <= STORM_ARRIVE
+
+
+# ---------------------------------------------------------------------------
+# 兩條命
+# ---------------------------------------------------------------------------
+
+func _on_health_changed(current: int, maximum: int) -> void:
+	super._on_health_changed(current, maximum)
+	if is_fighting() and current <= 1 and not _standing_by() and not fsm.is_in(&"down"):
+		fsm.transition(&"refuse" if reads > 0 else &"down")
+
+
+## 手上的事全部停掉：打不到他，雷、線、電都收掉（_physics_process 看到不在出招就收），保全停手。
+func _fall() -> void:
+	velocity.x = 0.0
+	_running = false
+	_call_due = false
+	_queued_stagger = 0.0
+	_stun_left = 0.0
+	_flinch_left = 0.0
+	hurtbox.enabled = false
+	_refresh_parts()
+	AttackTokens.enemy_release(self)
+	point_guards(0.0, 0.0)
+	EventBus.boss_health_changed.emit(0, health.max_health)
+	Feel.play(&"boss_phase_shift")
+
+
+func _fallen_exit() -> void:
+	hurtbox.enabled = true
+	_parts_key = ""  # 下一格重新決定哪些部位打得到
+
+
+func _refresh_parts() -> void:
+	super._refresh_parts()
+	if fsm.current in FALLEN or fsm.is_in(&"released"):
+		for part in hurtbox.parts:
+			part.enabled = false
+
+
+func _down_enter() -> void:
+	_rising = false
+	_cut_late = false
+	_fall()
+	CharacterSounds.play(data.id, &"death")
+	_drop_keys()
+
+
+## 往前趴下；椅子讀了母親一次；他撐著地爬起來，轉頭看椅子，再繼續打。
+func _down_tick(delta: float) -> void:
+	velocity.x = move_toward(velocity.x, 0.0, LUNGE_BRAKE * delta)
+	var t := fsm.time_in_state
+	if reads == 0 and t >= _first_or_again(_read_at):
+		_read_mother()
+	if not _rising:
+		if t >= _first_or_again(_rise_at):
+			_rising = true
+			_walk = _second_walk
+			use_phase_set("second", false)
+			health.current = clampi(roundi(health.max_health * _second_share), 2, health.max_health)
+			EventBus.boss_health_changed.emit(health.current, health.max_health)
+		return
+	if _rise_left() > 0.0:
+		return
+	facing = 1
+	if _rise_left() > -_first_or_again(_rise_look):
+		return
+	_seen_fall = true
+	if _cut_late:
+		_end_fight(&"cut_after")
+	else:
+		fsm.transition(&"idle")
+
+
+func _first_or_again(seconds: Vector2) -> float:
+	return seconds.y if _seen_fall else seconds.x
+
+
+func _rise_left() -> float:
+	return _first_or_again(_rise_at) + _rise_time - fsm.time_in_state
+
+
+func _read_mother() -> void:
+	var label := StoryLocale.optional_text(CELLS_TRANSLATIONS, Story.language, CELLS_TEXT)
+	EventBus.boss_cells_changed.emit(ThornChair.LAMPS, ThornChair.LAMPS, label)
+	reads = 1
+	chair.read_once()
+	EventBus.boss_cells_changed.emit(ThornChair.LAMPS - reads, ThornChair.LAMPS, label)
+	var level := _level()
+	if level != null and level.strike_lightning():
+		Sfx.play(&"thunder_near", -5.0, 0.04, 2)
+
+
+## 第二條命每次出手前：手停在半空，轉向椅子，等母親說話。
+func _start_move() -> void:
+	if reads > 0:
+		fsm.transition(&"listen")
+	else:
+		super._start_move()
+
+
+func _listen_enter() -> void:
+	_running = false
+	_poise_load = 0.0
+	_storm_late = 0.0
+	facing = 1
+
+
+func _listen_tick(delta: float) -> void:
+	velocity.x = move_toward(velocity.x, 0.0, LUNGE_BRAKE * delta)
+	if fsm.time_in_state < _listen:
+		return
+	# 聽的時候玩家可能走開了：原本那一招用不上就換一招
+	if not _move_usable(_move_id):
+		_move_id = choose_move()
+	fsm.transition(&"windup" if _move_id != &"" else &"idle")
+
+
+## 聽的時候沒有防備：一兩下就打斷，這次不出手。
+func _resolve_hit_tier(info: DamageInfo) -> HitTier:
+	if not fsm.is_in(&"listen"):
+		return super._resolve_hit_tier(info)
+	_poise_load += info.get_impact()
+	return HitTier.FLINCH if _poise_load >= _listen_poise else HitTier.LIGHT
+
+
+func _refuse_enter() -> void:
+	_fall()
+	cut_box.close()
+
+
+## 單膝跪著看椅子，自己按掉復原，站起來。
+func _refuse_tick(delta: float) -> void:
+	velocity.x = move_toward(velocity.x, 0.0, LUNGE_BRAKE * delta)
+	facing = 1
+	if _outcome == &"" and fsm.time_in_state >= _refuse_press:
+		_outcome = &"refused"
+		Sfx.play(&"switch", -2.0, 0.0, 1, 0.85)
+		EventBus.boss_bar_closed.emit()
+		resolved.emit(_outcome, reads)
+	if fsm.time_in_state >= _refuse_time:
+		fsm.transition(&"released")
 
 
 func _on_screen(point: Vector2) -> bool:
@@ -773,13 +978,13 @@ func _shocked() -> void:
 	info.bypass_guard = true
 	info.origin = mast_tip()
 	hurtbox.receive(info)
-	if not _dying and health.current > 0:
+	if not _dying and not fsm.current in FALLEN:
 		_queue_stagger(_param("shock_stagger", 2.2), &"shock")
 
 
 ## 第一次觸電時腰上的鑰匙掉到地上，之後走路就沒有鑰匙聲。
 func _drop_keys() -> void:
-	if storm.keys_at != Vector2.INF:
+	if storm == null or storm.keys_at != Vector2.INF:
 		return
 	var waist := anchor_node(&"keys")
 	storm.drop_keys(waist.global_position if waist != null else _center())
@@ -878,6 +1083,8 @@ func choose_move() -> StringName:
 func _on_damaged(info: DamageInfo) -> void:
 	super._on_damaged(info)
 	_escorting = _escorting or fsm.is_in(&"truce")
+	if fsm.is_in(&"listen") and _flinch_left > 0.0:
+		fsm.transition(&"idle")
 	_jingle(KEYS_HIT_DB)
 
 
@@ -910,6 +1117,14 @@ func _update_rig_action() -> void:
 	elif _pushing and pattern.state_poses.has(&"push"):
 		_rig_input.action = pattern.state_poses[&"push"]
 		_rig_input.action_t = 0.5 + 0.5 * sin(_anim_time * 3.0)
+	elif fsm.is_in(&"down"):
+		_rig_input.action = &"" if not _rising else pattern.state_poses.get(&"rise" if _rise_left() > 0.0 else &"listen", &"")
+		_rig_input.action_t = clampf(1.0 - _rise_left() / _rise_time, 0.0, 1.0) if _rise_left() > 0.0 else 0.5
+	elif fsm.is_in(&"refuse"):
+		_rig_input.action_t = clampf(fsm.time_in_state / _refuse_time, 0.0, 1.0)
+	elif _is_seated() and pattern.state_poses.has(&"sit"):
+		_rig_input.action = pattern.state_poses[&"sit"]
+		_rig_input.action_t = 0.5 - 0.5 * cos(_anim_time * 1.6)
 	elif _in_storm():
 		_rig_input.action_t = _storm_pose_t()
 	elif fsm.is_in(&"windup") and StringName(_move().get("kind", &"")) == &"whip":
@@ -934,10 +1149,14 @@ func _draw_weak_mark() -> void:
 ## 落地時膝蓋吸收多少看掉下來多快；他重，跳得低也至少吸收六成。
 func _rig_state(input: RigInput) -> void:
 	super._rig_state(input)
+	if fsm.is_in(&"down") and not _rising:
+		input.dead = true
+		input.death_dir = -1.0  # 往前趴
+		input.death_force = 0.0
 	input.landed = clampf(_fall_speed / 260.0, 0.6, 1.0) if _fall_speed > 60.0 and is_on_floor() else 0.0
 
 
-## 第一次倒下之後會再站起來（第 6 步）；在那之前倒下就是這一場結束，人留在原地，沒有爆炸。
+## 平常倒下都走 down 與 refuse；開發工具直接擊殺時人留在原地，沒有爆炸。
 func _play_death() -> void:
 	_put_away()
 	EventBus.boss_bar_closed.emit()

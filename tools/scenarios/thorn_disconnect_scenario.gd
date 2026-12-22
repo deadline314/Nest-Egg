@@ -23,8 +23,10 @@ func _play() -> void:
 	_beat = "truce"
 	await _go(64.0)
 	await _until(&"truce", 2.0)
-	while absf(thorn.global_position.x - 59.5 * TILE) > 6.0:
+	for i in 900:
 		await get_tree().physics_frame
+		if absf(thorn.global_position.x - 59.5 * TILE) <= 6.0:
+			break
 	await _hold(0.5)
 	await capture("truce")
 	for i in 4:

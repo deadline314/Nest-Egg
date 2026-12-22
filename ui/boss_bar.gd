@@ -27,6 +27,9 @@ const NO_MARKS_HELP: Dictionary[String, String] = {
 var phase_marks := DEFAULT_PHASE_MARKS
 
 var _bar: SegmentBar
+## 血條下面的短格與名稱；頭目送出 boss_cells_changed 才出現。
+var _cells: SegmentBar
+var _cells_label := ""
 var _name := ""
 var _ratio := 1.0
 var _flash := 0.0
@@ -49,6 +52,14 @@ func _init() -> void:
 	_bar.size = Vector2(SIZE.x - 4.0, BAR_HEIGHT)
 	_bar.custom_minimum_size = _bar.size
 	add_child(_bar)
+	_cells = SegmentBar.new()
+	_cells.color = UiStyle.color(&"ink")
+	_cells.segment_gap = 3
+	_cells.trail_hold = 1.0
+	_cells.trail_fade = 0.9
+	_cells.position = Vector2(2, BAR_TOP + BAR_HEIGHT + 5.0)
+	_cells.visible = false
+	add_child(_cells)
 	set_process(false)
 
 
@@ -88,6 +99,7 @@ func open(display_name: String, start_ratio := 1.0) -> void:
 	_bar.set_pulse(false)
 	_crossed.clear()
 	_flash = 0.0
+	_cells.visible = false
 	set_process(false)
 	visible = true
 	_kill_tween()
@@ -104,6 +116,16 @@ func open(display_name: String, start_ratio := 1.0) -> void:
 		modulate.a = 1.0
 		_tween = create_tween()
 		_tween.tween_property(self, "scale:x", 1.0, OPEN_TIME).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	queue_redraw()
+
+
+## 血條下的短格：第一次出現時是滿的，之後每少一格先變白再淡掉。
+func set_cells(left: int, total: int, label: String) -> void:
+	_cells_label = label
+	_cells.segments = total
+	_cells.size = Vector2(total * 17.0, 4.0)
+	_cells.set_ratio(float(left) / maxf(1.0, total), _cells.visible and not _quiet_feedback())
+	_cells.visible = true
 	queue_redraw()
 
 
@@ -192,5 +214,7 @@ func _draw() -> void:
 		var crossed := _ratio <= mark
 		var color := Color(Palette.WHITE, 0.4) if crossed else Palette.UI_TEXT
 		draw_line(Vector2(x, BAR_TOP - 5.0), Vector2(x, BAR_TOP + BAR_HEIGHT + 5.0), color, 1.0)
+	if _cells.visible:
+		draw_string(font, Vector2(_cells.position.x + _cells.size.x + 6.0, _cells.position.y + 6.0), _cells_label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_CAPTION, UiStyle.color(&"ink"))
 	if _flash > 0.0:
 		draw_rect(Rect2(0, BAR_TOP - 3.0, SIZE.x, BAR_HEIGHT + 6.0), Color(1, 1, 1, 0.55 * _flash))

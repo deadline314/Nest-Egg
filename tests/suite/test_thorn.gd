@@ -152,7 +152,7 @@ func _test_storm() -> void:
 	check(storm.cable.state == ThornCable.State.LOOSE, "nine points of damage knock the clamp off")
 	var full := _boss.health.current
 	check(await wait_state(_boss, &"yanked", 300), "with the clamp off, the bolt stays in him and drops him to his knees")
-	check(_boss.health.current == full - 9 and _boss.is_part_open(&"chest"), "his own lightning costs a tenth of his health and opens the chest (%d -> %d)" % [full, _boss.health.current])
+	check(_boss.health.current == full - roundi(_boss.health.max_health * 0.1) and _boss.is_part_open(&"chest"), "his own lightning costs a tenth of his health and opens the chest (%d -> %d)" % [full, _boss.health.current])
 	await physics_frames(60)
 	check(not _boss._has_keys() and not storm._keys_falling and storm.keys_at.y > FLOOR - 20.0, "the keys lie on the roof (%s)" % storm.keys_at)
 	check(await wait_state(_boss, &"idle", 200), "he stands up again")
@@ -426,7 +426,7 @@ func _test_shove_push() -> void:
 	check(_level.player.global_position.x < start - 30.0, "a shove always pushes towards the door (%.0f -> %.0f)" % [start, _level.player.global_position.x])
 
 
-## 倒下：血條收起，人留在地上，這一場不會因此直接結束章節。
+## 體力打光：他倒下但沒有死（第二條命見 ThornTwoLivesSuite），血條還在，這一場不會因此直接結束章節。
 func _test_fall() -> void:
 	var closed: Array[bool] = []
 	var defeated: Array[bool] = []
@@ -436,7 +436,7 @@ func _test_fall() -> void:
 	EventBus.boss_defeated.connect(on_defeated)
 	_boss.hurtbox.receive(lethal())
 	await physics_frames(120)
-	check(_boss.is_dying() and closed.size() >= 1, "he falls and his health bar closes")
+	check(_boss.fsm.is_in(&"down") and not _boss.is_dying() and closed.is_empty(), "he falls, does not die, and his health bar stays")
 	check(defeated.is_empty(), "his fall does not end the chapter by itself")
 	EventBus.boss_bar_closed.disconnect(on_closed)
 	EventBus.boss_defeated.disconnect(on_defeated)

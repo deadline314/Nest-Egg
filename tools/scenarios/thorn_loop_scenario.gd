@@ -9,6 +9,7 @@ extends ThornFightScenario
 ##   step   召雷時貼著他，但會躲：身體一閃就退開，放完再貼回去，腳下的圈打下來之前挪開
 ##          --with=pistol|rifle|melee 換成真的武器按住打（不給就是固定的小傷害），--no-discharge 關掉放電當對照，--calm 開減少閃光，--hp=180 體力加倍（自動玩家百發百中，加倍約等於一半打中的人）
 ##   mixed  躲得不好的人：打夾子，但甩纜與放電各吃一次（量特效與影格時間用）
+## --skip-listen 第二條命等母親回答的那 0.8 秒不動手（第 6 步；不給就是每次等待都打）。打到他按掉復原就停，印出兩條命各多久、第二條命出手幾次。
 ## --late 從快要叫人的體力開始（第 4 步）。每一次扣血的時間、來源與他當下的狀態寫到 events.csv。其餘錄法和 thorn_fight 相同。
 
 const KEEP := 92.0
@@ -21,6 +22,10 @@ var _shot_in := 0.0
 var _jump_in := 0.0
 var _dash_in := 0.0
 var _frames: PackedFloat32Array = []  # 每個畫面的實際間隔（毫秒），錄影時沒有意義
+var _skip_listen := false
+var _lives: PackedStringArray = []
+var _tries := 0
+var _moves := 0
 var _events: PackedStringArray = ["time,who,amount,source,state,move,player_x,boss_x"]
 
 
@@ -44,6 +49,8 @@ func _play() -> void:
 	if _weapon != "" and _weapon != "melee":
 		player.loadout.equip(load("res://data/weapons/%s.tres" % _weapon) as WeaponData)
 	var thorn := _boss as ThornBoss
+	_skip_listen = "--skip-listen" in OS.get_cmdline_user_args()
+	thorn.fsm.state_changed.connect(_on_state)
 	player.health.setup(60, 0.6)
 	player.hurtbox.hit_received.connect(_note.bind("player"))
 	for box: Hurtbox in _boss.find_children("*", "Hurtbox", true, false):
@@ -60,7 +67,7 @@ func _play() -> void:
 	get_tree().process_frame.connect(tick)
 	await _go(24.5)
 	thorn._storm_wait = 1000.0 if _style == "cling" else minf(thorn._storm_wait, 4.0)
-	while _clock < _seconds and not _boss.is_dying():
+	while _clock < _seconds and thorn.is_fighting():
 		_think(thorn)
 		if fmod(_clock, 2.0) < get_physics_process_delta_time():
 			for ref in thorn._summons:
@@ -73,12 +80,22 @@ func _play() -> void:
 	_release()
 	await _hold(0.5)
 	print("[ThornLoop] %s %s：%.1f 秒，他剩 %d，玩家被扣 %d" % [_style, _weapon, _clock, _boss.health.current, player.health.max_health - player.health.current])
+	print("[ThornLoop] 兩條命：%s；第二條命等了 %d 次、出手 %d 次；召雷 %d 次" % ["、".join(_lives), _tries, _moves, thorn._storms])
 	_frames.sort()
 	if not _frames.is_empty():
 		print("[ThornLoop] 影格時間（毫秒）：%d 格，中位 %.1f，95%% %.1f，99%% %.1f，最久 %.1f" % [_frames.size(), _frames[_frames.size() / 2], _frames[int(_frames.size() * 0.95)], _frames[int(_frames.size() * 0.99)], _frames[-1]])
 		print("[ThornLoop] 超過 25 毫秒：%s" % ("%d 格，例如 %s" % [slow.size(), "、".join(slow.slice(0, 6))] if not slow.is_empty() else "沒有"))
 	var file := FileAccess.open(out_dir.path_join("events.csv"), FileAccess.WRITE)
 	file.store_string("\n".join(_events))
+
+
+func _on_state(_from: StringName, to: StringName) -> void:
+	if to in [&"down", &"refuse"]:
+		_lives.append("%.1f 秒 %s" % [_clock, to])
+	elif to == &"listen":
+		_tries += 1
+	elif to == &"windup" and (_boss as ThornBoss).reads > 0:
+		_moves += 1
 
 
 func _note(info: DamageInfo, who: String) -> void:
@@ -123,6 +140,10 @@ func _think(thorn: ThornBoss) -> void:
 	goal = clampf(goal, 8.0 * TILE, 46.0 * TILE)
 	_step_to(goal, x)
 	_at_clamp = shoot_clamp
+	if _skip_listen and thorn.fsm.is_in(&"listen"):
+		_set_action(&"shoot", false)
+		_set_action(&"melee", false)
+		return
 	if _weapon != "":
 		# 貼身的兩種只在召雷時動手：量的是站滿一次召雷能打多少
 		var firing := thorn._in_storm() or not _style in ["hug", "step"]

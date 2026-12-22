@@ -300,7 +300,12 @@ func _idle_tick(delta: float) -> void:
 	var choice := choose_move()
 	if choice != &"":
 		_move_id = choice
-		fsm.transition(&"windup")
+		_start_move()
+
+
+## 選好招之後進預兆。子類別可以先插一段自己的動作（NE-560：棘的第二條命先停下來聽）。
+func _start_move() -> void:
+	fsm.transition(&"windup")
 
 
 ## 待機時想用的速度（正負是方向）。子類別有自己的站位習慣與步速時覆寫。

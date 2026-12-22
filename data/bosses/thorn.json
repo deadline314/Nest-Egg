@@ -11,6 +11,10 @@
     "flinch": "thorn.flinch",
     "hop_ready": "thorn.hop_ready",
     "push": "thorn.guide",
+    "listen": "thorn.listen",
+    "rise": "thorn.rise",
+    "refuse": "thorn.refuse",
+    "sit": "thorn.sit",
     "shock": "thorn.shock"
   },
   "custom_kinds": [
@@ -138,6 +142,20 @@
       "speed": 1.0
     }
   ],
+  "phase_sets": {
+    "second": [
+      {
+        "until": 0.0,
+        "moves": [
+          "storm",
+          "shove",
+          "whip",
+          "discharge"
+        ],
+        "speed": 1.0
+      }
+    ]
+  },
   "habits": {
     "close_range": 40,
     "far_range": 200,
@@ -216,6 +234,18 @@
     "rail": 61,
     "box_prop": "broadcast_roof__sparking_box",
     "box_hold": 1.5,
+    "chair_prop": "broadcast_roof__glass_dome_chair",
+    "second_share": 0.6,
+    "second_walk": 40,
+    "listen": 0.8,
+    "listen_poise": 2,
+    "read_at": [2.2, 1.4],
+    "rise_at": [3.4, 1.8],
+    "rise_time": 2.2,
+    "rise_look": [1.2, 0.4],
+    "refuse_press": 3.7,
+    "refuse_time": 5.4,
+    "seat": 65.3,
     "water_live": 1.2,
     "water_damage": 2
   }

@@ -40,6 +40,8 @@ signal boss_health_changed(current: int, maximum: int)
 signal boss_defeated
 ## 迷你頭目被擊敗：只收起頭目血條，不會結束關卡（boss_defeated 才會）。
 signal boss_bar_closed
+## 頭目血條下面的短格（NE-560：母親還記得多少）；第一次送出時才出現。
+signal boss_cells_changed(left: int, total: int, label: String)
 
 ## 機關頻道切換（開關 → 同頻道的閘門與升降梯）。
 signal mechanism_toggled(channel: StringName, active: bool)

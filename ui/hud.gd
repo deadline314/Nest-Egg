@@ -232,6 +232,7 @@ func _ready() -> void:
 	EventBus.boss_health_changed.connect(_on_boss_health_changed)
 	EventBus.boss_defeated.connect(_on_boss_defeated)
 	EventBus.boss_bar_closed.connect(boss_bar.close)
+	EventBus.boss_cells_changed.connect(boss_bar.set_cells)
 	EventBus.toast_requested.connect(show_toast)
 	EventBus.pickup_notice_requested.connect(_show_pickup_notice)
 	EventBus.weapon_acquired.connect(weapon_bar.announce)
