@@ -631,6 +631,8 @@ func _test_world_text_fits() -> void:
 			var count := WorldText.paragraph(str(line.get("text", "")), kind).get_line_count()
 			if count > WorldText.max_lines(kind):
 				over.append("%s（%s %d 行）" % [id, kind, count])
+	var opening := WorldText.paragraph("我是這裡的守衛長。請先離開樓梯，天線旁邊沒有護欄。", &"ambient")
+	check(opening.get_line_range(opening.get_line_count() - 1).y - opening.get_line_range(opening.get_line_count() - 1).x > 3, "最後一行不會只剩一兩個字（%s）" % opening.get_line_range(opening.get_line_count() - 1))
 	check(bubble_lines > 40, "檢查到地圖氣泡的台詞（%d 句）" % bubble_lines)
 	var pickups := 0
 	for folder: String in ["res://data/consumables", "res://data/weapons", "res://data/weapons/melee", "res://data/story_items"]:

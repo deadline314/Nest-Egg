@@ -35,6 +35,7 @@ func run() -> void:
 	await _test_player_clothing_does_not_fly_off()
 	_test_hurt_part_data()
 	await _test_head_and_body_shots()
+	await _test_every_head_can_be_hit()
 	await _test_parts_follow_the_pose()
 	await _test_explosion_hits_once()
 	await _test_bad_part_data()
@@ -582,6 +583,29 @@ func _test_head_and_body_shots() -> void:
 	body_target.hurtbox.receive(body_info)
 	check(head_info.weak_hit and head_info.part == &"head" and not body_info.weak_hit, "a head hit is flagged as a weak-point hit, a body hit is not")
 	check(head_target.hurtbox.resolve_at(head_target.global_position + Vector2(0, -8)).part_id == &"", "a point away from the head resolves to the whole body")
+	await end_level(level)
+
+
+## 每個有頭部受擊框的人形敵人：一出現框就在頭上，頭和身體的框之間沒有子彈穿得過去的縫。
+func _test_every_head_can_be_hit() -> void:
+	await open_level(10.0)
+	var seen := 0
+	var bullet := (load(RIFLE_SHOT_PATH) as ProjectileSpec).radius * 2.0
+	for file in DirAccess.get_files_at("res://data/enemies"):
+		var data := load("res://data/enemies/" + file.trim_suffix(".remap")) as EnemyData
+		if data == null or data.rig_skin == "":
+			continue
+		var enemy := spawn("res://data/enemies/" + file.trim_suffix(".remap"), 60.0)
+		for entry: Dictionary in enemy._parts:
+			if (entry["box"] as Hurtbox).part_id != &"head":
+				continue
+			seen += 1
+			var top := (entry["box"] as Hurtbox).shape_offset().y
+			var gap := (enemy.hit_box_center(1).y - enemy.hit_box_size().y * 0.5) - (top + (entry["size"] as Vector2).y * 0.5)
+			check(absf(enemy.anchor_node(entry["bone"]).global_position.y - enemy.global_position.y + (entry["offset"] as Vector2).y - top) < 1.0, "%s: the head box is on the head from the first frame" % data.id)
+			check(gap < bullet + 1.0, "%s: no gap between head and body for a bullet (%.1f)" % [data.id, gap])
+		enemy.free()
+	check(seen >= 20, "the humanoid enemies were checked (%d)" % seen)
 	await end_level(level)
 
 

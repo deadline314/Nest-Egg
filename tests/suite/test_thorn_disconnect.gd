@@ -32,11 +32,14 @@ func _test_porch() -> void:
 	var ladder: Portal = _level._portals[&"roof_ladder"]
 	check(door.is_open(), "the stairwell door is open before the fight")
 	check(_boss.facing == 1 and _boss._rig_aim().x > 0.0, "he looks ahead at the chair, not up over his shoulder at her")
+	check(not _level.hud.boss_bar.is_open(), "no health bar while she only stands on the porch")
 	_place(24.0)
 	await physics_frames(4)
 	check(Story.was_seen(ThornBoss.OPENING), "he speaks before the fight")
+	check(_level.hud.boss_bar.is_open() == _boss.is_awake(), "his health bar waits until he has finished speaking")
 	check(await wait_state(_boss, &"idle", 1200), "he wakes when he has finished")
 	check(not door.is_open() and not ladder.is_open(), "the door and the ladder lock when the fight starts")
+	check(_level.hud.boss_bar.is_open(), "his health bar comes up when the fight starts")
 	_place(3.0)
 	await physics_frames(4)
 	check(door.interaction_available() and not door._prompt.reach_check.call() and not door.try_use(), "the locked door shows no prompt and does not open")
@@ -45,9 +48,10 @@ func _test_porch() -> void:
 	_boss.hurtbox.receive(DamageInfo.create(5, Combat.Team.PLAYER, &"test_shot"))
 	await physics_frames(90)
 	check(_boss.health.current == before and not _boss._escorting, "she cannot shoot him from there and he does not come after her")
+	check(not _level.hud.boss_bar.is_open(), "the health bar goes away while she is under the shelter")
 	_place(24.0)
 	await physics_frames(3)
-	check(_boss.is_engaged() and not door.is_open(), "the fight goes on when she comes back, the door stays locked")
+	check(_boss.is_engaged() and not door.is_open() and _level.hud.boss_bar.is_open(), "the fight and his health bar go on when she comes back, the door stays locked")
 
 
 ## 過了護欄他停手、不受傷；在外面動手，他走過來把人推回裡面，不扣她的血，然後繼續打。

@@ -78,4 +78,17 @@ static func paragraph(text: String, kind: StringName, width := -1.0) -> TextPara
 	result.break_flags = TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE
 	result.width = minf(limit, maxf(1.0, face.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x))
 	result.add_string(text, face, size)
+	_even_lines(result, size)
 	return result
+
+
+## 最後一行只剩一兩個字時，把整段收窄到各行差不多長（行數不變）。
+static func _even_lines(block: TextParagraph, size: int) -> void:
+	var lines := block.get_line_count()
+	if lines < 2 or block.get_line_width(lines - 1) > block.width * 0.35:
+		return
+	var best := block.width
+	while block.get_line_count() == lines and best > size * 4.0:
+		best = block.width
+		block.width = best - size * 0.5
+	block.width = best

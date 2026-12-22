@@ -28,7 +28,7 @@ behavior_params = {
 "front_armor": false
 }
 knockback_scale = 0.1
-hurt_parts = Array[Dictionary]([{"id": "head", "bone": "head", "offset": Vector2(0, -4), "size": Vector2(9, 10), "mult": 1.5}])
+hurt_parts = Array[Dictionary]([{"id": "head", "bone": "head", "offset": Vector2(0, -3), "size": Vector2(9, 12), "mult": 1.5}])
 poise = 9.0
 finish_health_ratio = 0.3
 stagger_duration = 1.5

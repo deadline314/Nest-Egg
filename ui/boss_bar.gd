@@ -28,6 +28,8 @@ var _bar: SegmentBar
 ## 血條下面的短格與名稱；頭目送出 boss_cells_changed 才出現。
 var _cells: SegmentBar
 var _cells_label := ""
+## 短格與名稱後面往外淡掉的暗底，疊到燈桿或亮光時仍讀得到。
+static var _shade: GradientTexture2D
 var _name := ""
 var _ratio := 1.0
 var _flash := 0.0
@@ -206,6 +208,24 @@ func _draw() -> void:
 		var color := Color(Palette.WHITE, 0.4) if crossed else Palette.UI_TEXT
 		draw_line(Vector2(x, BAR_TOP - 5.0), Vector2(x, BAR_TOP + BAR_HEIGHT + 5.0), color, 1.0)
 	if _cells.visible:
+		var words := font.get_string_size(_cells_label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_CAPTION).x
+		draw_texture_rect(_shade_texture(), Rect2(_cells.position + Vector2(-24.0, -9.0), Vector2(_cells.size.x + words + 54.0, 24.0)), false)
 		draw_string(font, Vector2(_cells.position.x + _cells.size.x + 6.0, _cells.position.y + 6.0), _cells_label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_CAPTION, UiStyle.color(&"ink"))
 	if _flash > 0.0:
 		draw_rect(Rect2(0, BAR_TOP - 3.0, SIZE.x, BAR_HEIGHT + 6.0), Color(1, 1, 1, 0.55 * _flash))
+
+
+static func _shade_texture() -> GradientTexture2D:
+	if _shade == null:
+		var gradient := Gradient.new()
+		gradient.set_color(0, Color(0.01, 0.015, 0.03, 0.72))
+		gradient.set_color(1, Color(0.01, 0.015, 0.03, 0.0))
+		gradient.add_point(0.6, Color(0.01, 0.015, 0.03, 0.55))
+		_shade = GradientTexture2D.new()
+		_shade.gradient = gradient
+		_shade.fill = GradientTexture2D.FILL_RADIAL
+		_shade.fill_from = Vector2(0.5, 0.5)
+		_shade.fill_to = Vector2(1.0, 0.5)
+		_shade.width = 64
+		_shade.height = 64
+	return _shade

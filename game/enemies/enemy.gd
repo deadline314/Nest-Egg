@@ -266,6 +266,7 @@ func _build_components() -> void:
 	if rig == null and not data.creature_skin.is_empty():
 		_build_creature()
 	_build_hurt_parts()
+	_update_hurt_parts()  # 還沒走過第一格就先歸位，頭的受擊框不會留在腳底
 	# 自帶光源的敵人（資料的 Light 群組有設定才會有）。
 	EnemyGlow.attach(self)
 

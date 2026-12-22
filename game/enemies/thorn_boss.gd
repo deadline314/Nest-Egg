@@ -81,6 +81,7 @@ var chair: ThornChair
 var _outcome: StringName = &""
 ## 開打前的話還要說多久（說完、走近或挨打就轉身）。
 var _opening_left := 0.0
+var _bar_open := false
 ## 倒下後第幾秒椅子讀母親、第幾秒開始爬起來、站好後看椅子多久；看過一次之後用比較短的第二個數字。
 var _read_at := Vector2(2.2, 1.4)
 var _rise_at := Vector2(3.4, 1.8)
@@ -755,6 +756,24 @@ func _on_porch() -> bool:
 	return target != null and target.global_position.x < _porch
 
 
+## 血條只在真的打起來時亮著：她還在門廊、或退回門廊，就不顯示。
+func _show_boss_bar(_display_name: String) -> void:
+	_keep_bar()
+
+
+func _keep_bar() -> void:
+	var due := _awake and not _dying and _outcome == &"" and not (_on_porch() and (fsm.is_in(&"truce") or fsm.is_in(&"intro") or not _bar_open))
+	if due == _bar_open:
+		return
+	_bar_open = due
+	if not due:
+		EventBus.boss_bar_closed.emit()
+		return
+	super._show_boss_bar(pattern.bar_name_for(Story.language, data.display_name_for(Story.language)))
+	if reads > 0:
+		_show_cells(reads)
+
+
 ## 手上的招做完才停手；往椅子那邊去時召雷不做完，圈直接收掉。退回門外也停手，兩邊都打不到對方。
 func _check_rail() -> void:
 	if not _awake or _dying:
@@ -844,7 +863,7 @@ func _released_enter() -> void:
 	_refresh_parts()
 	AttackTokens.enemy_release(self)
 	point_guards(0.0, 0.0)
-	EventBus.boss_bar_closed.emit()
+	_keep_bar()
 	EventBus.mechanism_toggled.emit(FIGHT_CHANNEL, false)
 
 
@@ -938,12 +957,15 @@ func _rise_left() -> float:
 	return _first_or_again(_rise_at) + _rise_time - fsm.time_in_state
 
 
+func _show_cells(read: int) -> void:
+	EventBus.boss_cells_changed.emit(ThornChair.LAMPS - read, ThornChair.LAMPS, StoryLocale.optional_text(CELLS_TRANSLATIONS, Story.language, CELLS_TEXT))
+
+
 func _read_mother() -> void:
-	var label := StoryLocale.optional_text(CELLS_TRANSLATIONS, Story.language, CELLS_TEXT)
-	EventBus.boss_cells_changed.emit(ThornChair.LAMPS, ThornChair.LAMPS, label)
+	_show_cells(0)
 	reads = 1
 	chair.read_once()
-	EventBus.boss_cells_changed.emit(ThornChair.LAMPS - reads, ThornChair.LAMPS, label)
+	_show_cells(reads)
 	var level := _level()
 	if level != null and level.strike_lightning():
 		Sfx.play(&"thunder_near", -5.0, 0.04, 2)
@@ -995,7 +1017,7 @@ func _refuse_tick(delta: float) -> void:
 	if _outcome == &"" and fsm.time_in_state >= _refuse_press:
 		_outcome = &"refused"
 		Sfx.play(&"switch", -2.0, 0.0, 1, 0.85)
-		EventBus.boss_bar_closed.emit()
+		_keep_bar()
 		_report()
 	if fsm.time_in_state >= _refuse_time:
 		fsm.transition(&"released")
@@ -1120,6 +1142,7 @@ func _physics_process(delta: float) -> void:
 	_fall_speed = velocity.y if not is_on_floor() else 0.0
 	super._physics_process(delta)
 	_check_rail()
+	_keep_bar()
 	if _fall_speed > 60.0 and is_on_floor():
 		_landed()
 	if not fsm.is_in(&"idle") and not _standing_by():
