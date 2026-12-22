@@ -32,9 +32,9 @@ const PULL_FALLOFF: PackedFloat32Array = [1.0, 0.5, 0.2]
 const MAX_TAUT := 0.965
 ## 線最多放到呼叫端要求長度的幾倍。
 const MAX_PAYOUT := 1.2
-## 相鄰兩節一左一右都折超過這麼多就算鋸齒，每個子步拉回多少。
+## 相鄰兩節一左一右都折超過這麼多就算鋸齒，每個子步拉回多少（再多就連甩出去的 S 形波也拉平了）。
 const KINK_TURN := 0.2
-const KINK_EASE := 0.85
+const KINK_EASE := 0.6
 const ZIGZAG_TURN := 0.4
 const ROOT_WIDTH := 1.8
 const TIP_WIDTH := 0.6

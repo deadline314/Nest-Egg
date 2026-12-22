@@ -2100,6 +2100,7 @@ func _test_melee_grip() -> void:
 		player.loadout.reset(weapon)
 		player.facing = 1
 		player.aim_dir = Vector2.RIGHT
+		visual._combat_hold = INF  # 全程待戰：平時武器會放低（NE-584），收招後要和出招前比同一種拿法。
 		await physics_frames(40)
 		var hold := visual.melee_hold()
 		var hand := rig.bone(&"hand_front")
@@ -2180,7 +2181,8 @@ func _test_soft_whip() -> void:
 	player.loadout.reset(weapon)
 	player.facing = 1
 	player.aim_dir = Vector2.RIGHT
-	await physics_frames(90)
+	# 平時手垂在身側，鞭身從較低的地方垂下來，要兩秒多才完全靜下來。
+	await physics_frames(150)
 	var whip := held.whip()
 	check(whip != null and whip.is_laid(), "拿著鞭類武器時有一條在模擬的鞭身")
 	if whip == null:

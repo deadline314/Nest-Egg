@@ -305,6 +305,11 @@ func set_interacting(value: bool) -> void:
 		if player.carry != null and player.carry.is_holding():
 			_interaction_input.action = player.carry.pose()
 			_interaction_input.action_t = player.carry.pose_progress()
+			# 抱著東西讀：身體沿用原本的持武器姿勢，不然胸口當格歸位，手會離開箱子。
+			_interaction_input.ready_profile = _input.ready_profile
+			_interaction_input.ready_seed = _input.ready_seed
+			_interaction_input.relaxed = _input.relaxed
+			_interaction_input.ready_yields = _input.ready_yields
 		set_weapon_visual("")
 		# 第一格就收起握持物與武器光，不能等暫停中的一般處理。
 		_melee_held.update(0.0, PackedFloat32Array())
