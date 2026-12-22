@@ -42,6 +42,7 @@ LINES_DIR = ROOT / "data/voice/lines"
 TONE_DIR = ROOT / "tools/story/vo_tone"
 HEADER = ["編號", "音檔名", "角色", "類型", "場景", "情境", "情緒", "強度", "音量", "速度", "句型", "註", "語氣來源", "台詞"]
 KIND = {"dialogue": "對話", "animated": "過場", "bubbles": "氣泡", "radio": "通訊"}
+RESTORATION = ("death_sequences", "restoration_states")
 COMBAT_SCENE = re.compile(r"^ch\d+_k_")  # 戰鬥中的短喊話場景
 
 # 語氣欄位（design/23-dialogue-voice/DESIGN.md §3.1）：值 -> 試算表上的中文。
@@ -105,7 +106,8 @@ def _lines(data: dict):
 
     for scene_id, scene in data.get("scenes", {}).items():
         yield from walk(scene, scene_id, scene.get("mode", ""))
-    yield from walk(data.get("death_sequences", []), "death_sequences", "recording")
+    for key in RESTORATION:
+        yield from walk(data.get(key, []), key, "recording")
 
 
 def infer_tone(kind: str, note: str | None, text: str, style: str) -> dict:
@@ -168,7 +170,7 @@ def build(chapter: str) -> tuple[list[dict], list[str], list[str]]:
         if note is None and scene not in missing:
             missing.append(scene)
         per_scene[scene] = per_scene.get(scene, 0) + 1
-        kind = "戰鬥喊話" if COMBAT_SCENE.match(scene) else ("復原畫面" if scene == "death_sequences" else KIND.get(mode, "錄音"))
+        kind = "戰鬥喊話" if COMBAT_SCENE.match(scene) else ("復原畫面" if scene in RESTORATION else KIND.get(mode, "錄音"))
         audio = f"{scene}_{per_scene[scene]:02d}"
         seen_audio.add(audio)
         tone = infer_tone(kind, note, text, style)

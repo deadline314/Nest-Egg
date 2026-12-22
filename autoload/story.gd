@@ -42,6 +42,8 @@ const LEGACY_CHAPTER_PATHS: Array[String] = [
 	"res://data/story/cutscenes_ch2.json",
 ]
 const DEFAULT_CHAPTER := &"ch1_kasa"
+## 故事開始以前，凜已經復原過幾次（PLOT「累計次數」）。
+const PRIOR_RESTORATIONS := 9
 const MODE_CINEMATIC := &"cinematic"
 const MODE_RADIO := &"radio"
 ## 動畫過場（資料檔以 steps 描述，見 CutscenePlayer）：與過場一樣暫停遊戲並排隊。
@@ -87,6 +89,8 @@ var _bubble_host: MapBubbles
 var _respawn_scenes: Dictionary = {}
 var _death_scenes: Dictionary = {}
 var _death_sequences: Dictionary = {}
+## 凜知道多少，死亡畫面就變多少（ST-77）：依序排，條件成立的最後一組優先於各章的 death_sequences。
+var _restoration_states: Array = []
 var _seen: Dictionary[StringName, bool] = {}
 var _completed: Dictionary[StringName, bool] = {}
 var _cinematic_queue: Array[Dictionary] = []
@@ -249,6 +253,7 @@ func load_all() -> void:
 	_respawn_scenes.clear()
 	_death_scenes.clear()
 	_death_sequences.clear()
+	_restoration_states.clear()
 	_restoration_flags.clear()
 	outcomes.clear()
 	GameState.flag_defaults.clear()
@@ -294,6 +299,10 @@ func load_chapter(path: String) -> bool:
 		_death_scenes[chapter_id] = data["death_scenes"]
 	if data.has("death_sequences"):
 		_death_sequences[chapter_id] = data["death_sequences"]
+	if data.get("restoration_states") is Array:
+		_restoration_states.append_array(data["restoration_states"])
+	elif data.has("restoration_states"):
+		push_error("[Story] %s 的 restoration_states 必須是陣列" % path)
 	outcomes.merge_chapter(data, path)
 	if data.get("restoration_flag") is String:
 		_restoration_flags[chapter_id] = StringName(data["restoration_flag"])
@@ -493,6 +502,7 @@ func validate() -> PackedStringArray:
 		problems.append_array(StoryReactions.validate_death_scenes(String(chapter_id), _death_scenes[chapter_id], has_scene, _scene_set_flags))
 	for chapter_id: Variant in _death_sequences:
 		problems.append_array(validate_death_sequences(str(chapter_id), _death_sequences[chapter_id]))
+	problems.append_array(validate_restoration_states(_restoration_states))
 	if not _death_notes.is_empty():
 		problems.append_array(StoryReactions.validate_notes("（全部）", _death_notes))
 	for issue in StoryLint.errors_of(lint()):
@@ -1643,12 +1653,40 @@ func _resolve_skipped_steps(raw: Variant, retry: Callable = Callable()) -> bool:
 
 
 func death_sequence(chapter: StringName, count := -1) -> Dictionary:
+	var state := restoration_state()
+	if not state.is_empty():
+		return _pick_sequence(state["sequences"], int(GameState.get_flag(StringName(str(state["counter"])), 0)) if count < 0 else count)
+	return _pick_sequence(_death_sequences.get(chapter, []), GameState.deaths if count < 0 else count)
+
+
+## 現在適用的復原狀態；都不成立時是空字典。
+func restoration_state() -> Dictionary:
+	for i in range(_restoration_states.size() - 1, -1, -1):
+		var state: Variant = _restoration_states[i]
+		if state is Dictionary and state.get("sequences") is Array and state.has("counter") and StoryRules.holds(state.get("when", {})):
+			return state
+	return {}
+
+
+## 每次死亡記一次：進入目前的狀態以後死了幾次（話越說越少要靠它，不能用總次數）。
+func count_restoration() -> void:
+	var state := restoration_state()
+	if state.is_empty():
+		return
+	var counter := StringName(str(state["counter"]))
+	GameState.set_flag(counter, int(GameState.get_flag(counter, 0)) + 1)
+
+
+## 原帳上的累計：故事開始前的次數加上這一輪的（PLOT「累計次數」）。
+func restoration_total() -> int:
+	return PRIOR_RESTORATIONS + GameState.deaths
+
+
+func _pick_sequence(raw: Variant, actual: int) -> Dictionary:
 	var result := {}
 	var threshold := -1
-	var raw: Variant = _death_sequences.get(chapter, [])
 	if not raw is Array:
 		return result
-	var actual := GameState.deaths if count < 0 else count
 	for entry: Variant in raw:
 		if not entry is Dictionary:
 			continue
@@ -1662,6 +1700,21 @@ func death_sequence(chapter: StringName, count := -1) -> Dictionary:
 	return result
 
 
+func validate_restoration_states(raw: Array) -> PackedStringArray:
+	var problems := PackedStringArray()
+	for i in raw.size():
+		var state: Variant = raw[i]
+		var where := "restoration_states/%d" % i
+		if not state is Dictionary or str(state.get("counter", "")).is_empty() or not state.get("sequences") is Array:
+			problems.append("%s 必須有 counter 與 sequences" % where)
+			continue
+		var condition := StoryConditionTree.validate(state.get("when", {}), outcomes.transactions)
+		if not condition["valid"]:
+			problems.append("%s/when 無效" % where)
+		problems.append_array(validate_death_sequences(where, state["sequences"]))
+	return problems
+
+
 func validate_death_sequences(chapter: String, raw: Variant) -> PackedStringArray:
 	var problems := PackedStringArray()
 	if not raw is Array:
@@ -1673,7 +1726,14 @@ func validate_death_sequences(chapter: String, raw: Variant) -> PackedStringArra
 			problems.append("%s 必須是有 steps 清單的物件" % where)
 			continue
 		var steps: Array = entry.steps
-		if steps.is_empty() or steps.size() > 8:
+		var record: Variant = entry.get("record", "")
+		if not record is String or not (record.is_empty() or record in RestorationRecord.KINDS):
+			problems.append("%s/record 未知種類 %s" % [where, record])
+		# 直接顯示的畫面最多一句，也可以沒有話。
+		if bool(entry.get("instant", false)):
+			if steps.size() > 1:
+				problems.append("%s/steps 直接顯示時最多一句" % where)
+		elif steps.is_empty() or steps.size() > 8:
 			problems.append("%s/steps 必須有 1 到 8 步" % where)
 		for j in steps.size():
 			var step: Variant = steps[j]

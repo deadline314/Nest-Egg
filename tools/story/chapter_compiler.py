@@ -45,6 +45,7 @@ class ChapterSpec:
     flag_defaults: dict = field(default_factory=dict)
     derived_flags: dict = field(default_factory=dict)
     death_sequences: list = field(default_factory=list)
+    restoration_states: list = field(default_factory=list)
     unpublished_quests: set[str] = field(default_factory=set)
     completion_policies: dict[str, str] = field(default_factory=dict)
     dismissible_radio: set[str] = field(default_factory=set)
@@ -288,6 +289,8 @@ def compile_chapter(spec: ChapterSpec) -> dict:
     }
     if spec.death_sequences:
         document["death_sequences"] = copy.deepcopy(spec.death_sequences)
+    if spec.restoration_states:
+        document["restoration_states"] = copy.deepcopy(spec.restoration_states)
     return document
 
 

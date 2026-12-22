@@ -263,6 +263,18 @@
   ],
   "ch4_t_homecoming_reminder": [
    ["ch4_t_homecoming_reminder_01","帳還在我這裡。……明天，店裡的帳冊也要拿出來對。","帳簿はまだ私が持ってる。……明日、店の帳面も出して突き合わせよう。","I've still got the ledger. ...Tomorrow I'll get out the shop's books, too, and compare.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "death_sequences": [
+   ["death_sequences_01","歡迎回來。路我幫妳記著。","おかえり。道は僕が覚えてる。","Welcome back. I've got your route.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["death_sequences_02","好，再來一次。","よし、もう一回。","Okay. Again.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "restoration_states": [
+   ["restoration_states_01","歡迎回來。……還好，妳有回來。","おかえり。……よかった、帰ってきて。","Welcome back. ...Good. You came back.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["restoration_states_02","……回來了。","……帰ってきた。","...You're back.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["restoration_states_03","……歡迎回來。","……おかえり。","...Welcome back.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["restoration_states_04","回來就好。","帰ってきたなら、それでいい。","You're back. That'll do.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["restoration_states_05","……凜。","……凛。","...Rin.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["restoration_states_06","……我在。","……ここにいるよ。","...I'm here.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ]
  }
 }

@@ -24,6 +24,40 @@ static func run(host: Node) -> void:
 	GameState.start_new_run(GameState.difficulties[1])
 
 
+## 第四章起死亡畫面的四種樣子（ST-77，--scenario=death_states）：真的在關卡裡倒下，拍出現後與次數跳過之後。
+const STATES := [
+	["before", "res://data/levels/ch4_factory_loading.tres", [], 1],
+	["after_egret", "res://data/levels/ch4_factory_work.tres", ["ch4_egret_departed"], 1],
+	["after_ledger", "res://data/levels/ch4_factory_work.tres", ["ch4_egret_departed", "ch4_original_ledger_read"], 3],
+	["after_anchor", "res://data/levels/ch6_harbor_plaza.tres", ["ch4_egret_departed", "ch4_original_ledger_read", "ch5_anchor_identity_confirmed"], 3],
+]
+
+
+static func run_states(host: Node) -> void:
+	for state: Array in STATES:
+		GameState.start_new_run(GameState.difficulties[1])
+		for id: String in Story.scene_ids():
+			Story._seen[StringName(id)] = true
+		GameState.deaths = 11
+		for flag: String in state[2]:
+			GameState.set_flag(StringName(flag))
+		for times in range(1, int(state[3]) + 1):
+			var level := Level.new()
+			level.configure(load(state[1]))
+			host.add_child(level)
+			await host._settle(40)
+			level.hud.visible = false
+			var lethal := DamageInfo.create(99999, Combat.Team.ENEMY, &"grunt_shot")
+			lethal.ignore_invulnerability = true
+			level.player.health.take_damage(lethal)
+			while level.find_children("*", "DeathScreen", true, false).is_empty():
+				await host.get_tree().process_frame
+			await host._wait(1.4)
+			host._capture("death_%s_%d" % [state[0], times])
+			level.queue_free()
+			await host._settle(4)
+
+
 static func _death_screens(host: Node, level: Level) -> void:
 	var card := DefeatCodex.unlock(&"grunt_shot", Story.language)
 	for deaths in [1, 3, 30]:

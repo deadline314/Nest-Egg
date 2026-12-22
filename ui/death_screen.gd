@@ -2,6 +2,8 @@ class_name DeathScreen
 extends CanvasLayer
 ## 失敗畫面：雜訊溶解進入、標題「NEST 回溯紀錄 #n」（n 是本輪累計死亡次數）、敗北圖鑑卡片像檔案一樣展開。
 ## 累計死亡達到章節劇本設定的次數後，標題下多一行小字（Story.death_note），不解釋。
+## 第四章起，凜知道有人在付：標題只留名稱，下面換成累計次數與付的那一格（sequence.record，見 RestorationRecord）；
+## 這時燈的話和按鈕同時出現（sequence.instant），不用等。
 ## 每次死亡都有收穫：新卡片標示 NEW，附一句攻略。
 
 signal retry_requested
@@ -15,6 +17,7 @@ const CARD_WIDTH := 380.0
 const VERTICAL_INSET := 6.0
 const COPY := {
 	"record": ["NEST 回溯紀錄 #%d", "NEST 復元記録 #%d", "NEST Restoration Log #%d"],
+	"record_plain": ["NEST 回溯紀錄", "NEST 復元記録", "NEST Restoration Log"],
 	"failed": ["任務失敗", "任務失敗", "Mission failed"],
 	"retry": ["從檢查點重來", "チェックポイントから再開", "Retry from checkpoint"],
 	"retry_hint": ["回到最近的檢查點", "最後のチェックポイントに戻ります。", "Return to your last checkpoint."],
@@ -83,9 +86,14 @@ func _ready() -> void:
 	column.add_theme_constant_override(&"separation", 8)
 	column.custom_minimum_size = Vector2(CARD_WIDTH, 0)
 
-	column.add_child(UiKit.screen_title(record_title(GameState.deaths), Palette.DANGER, HORIZONTAL_ALIGNMENT_CENTER))
-	column.add_child(UiKit.label(_text("failed"), UiKit.FS_BODY, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_CENTER))
-	var note := Story.death_note()
+	var record := str(sequence.get("record", ""))
+	if record in RestorationRecord.KINDS:
+		column.add_child(UiKit.screen_title(_text("record_plain"), Palette.DANGER, HORIZONTAL_ALIGNMENT_CENTER))
+		column.add_child(RestorationRecord.new(record, Story.restoration_total()))
+	else:
+		column.add_child(UiKit.screen_title(record_title(GameState.deaths), Palette.DANGER, HORIZONTAL_ALIGNMENT_CENTER))
+		column.add_child(UiKit.label(_text("failed"), UiKit.FS_BODY, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_CENTER))
+	var note := Story.death_note() if record.is_empty() else ""
 	if not note.is_empty():
 		var note_label := UiKit.label(note, UiKit.FS_BODY, Palette.UI_MUTED, HORIZONTAL_ALIGNMENT_CENTER)
 		note_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -127,7 +135,16 @@ func _ready() -> void:
 	_file_scroll.visibility_changed.connect(fit)
 	fit.call_deferred()
 	_play_noise_in(root)
-	if sequence.get("steps") is Array and not sequence.steps.is_empty():
+	var steps: Array = sequence.get("steps") if sequence.get("steps") is Array else []
+	if bool(sequence.get("instant", false)):
+		if not steps.is_empty() and steps[0] is Dictionary:
+			var line := UiKit.label(_step_text(steps[0]), UiKit.FS_BODY, Palette.CYAN, HORIZONTAL_ALIGNMENT_CENTER)
+			line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			column.add_child(line)
+			column.move_child(line, 2)
+		_open_card(file)
+		retry.grab_focus.call_deferred()
+	elif not steps.is_empty():
 		_sequence_label = UiKit.label("", UiKit.FS_BODY, Palette.CYAN, HORIZONTAL_ALIGNMENT_CENTER)
 		_sequence_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		column.add_child(_sequence_label)
@@ -232,13 +249,17 @@ func _advance_sequence() -> void:
 		_file_scroll.show()
 		_open_card(_sequence_card)
 	else:
-		var speaker := Story.speaker(str(step.get("speaker", "system")))
-		var prefix := str(speaker.get("name", "")) + "：" if kind == "line" else ""
-		_sequence_label.text = prefix + str(step.get("text", _text("sequence_pending")))
+		_sequence_label.text = _step_text(step)
 		_sequence_label.show()
 		var sound := StringName(str(step.get("sfx", "")))
 		if sound != &"":
 			Sfx.play(sound, -12.0, 0.0)
+
+
+func _step_text(step: Dictionary) -> String:
+	var speaker := Story.speaker(str(step.get("speaker", "system")))
+	var prefix := str(speaker.get("name", "")) + "：" if str(step.get("kind", "line")) == "line" else ""
+	return prefix + str(step.get("text", _text("sequence_pending")))
 
 
 func _finish_sequence() -> void:

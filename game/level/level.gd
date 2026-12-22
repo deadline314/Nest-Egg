@@ -1744,6 +1744,7 @@ func _on_player_died(cause: StringName) -> void:
 	_close_menus()
 	var card := DefeatCodex.unlock(cause, Story.language)
 	var can_continue := GameState.register_death()
+	Story.count_restoration()
 	_death_can_continue = can_continue
 	# 特殊的死亡場景（第一次死亡的診間）：不扣復原費（劇情必死）、不經過死亡畫面，直接播完再重生。
 	var scene_entry := Story.death_scene_entry(data.chapter, cause) if can_continue else {}

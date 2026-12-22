@@ -71,6 +71,9 @@
   }
  },
  "flag_defaults": {
+  "restored_after_egret": 0,
+  "restored_after_ledger": 0,
+  "restored_after_anchor": 0,
   "ch4_work_cover_erased": false,
   "ch4_arena_cover_erased": false,
   "ch4_atropos_midpoint_ready": false,
@@ -6530,5 +6533,161 @@
     }
    ]
   }
- }
+ },
+ "death_sequences": [
+  {
+   "min_deaths": 1,
+   "instant": true,
+   "steps": [
+    {
+     "kind": "line",
+     "speaker": "lamp",
+     "text": "歡迎回來。路我幫妳記著。",
+     "ja": "おかえり。道は僕が覚えてる。",
+     "en": "Welcome back. I've got your route."
+    }
+   ]
+  },
+  {
+   "min_deaths": 3,
+   "instant": true,
+   "steps": [
+    {
+     "kind": "line",
+     "speaker": "lamp",
+     "text": "好，再來一次。",
+     "ja": "よし、もう一回。",
+     "en": "Okay. Again."
+    }
+   ]
+  }
+ ],
+ "restoration_states": [
+  {
+   "when": {
+    "flag": "ch4_egret_departed",
+    "equals": true
+   },
+   "counter": "restored_after_egret",
+   "sequences": [
+    {
+     "min_deaths": 1,
+     "instant": true,
+     "steps": [
+      {
+       "kind": "line",
+       "speaker": "lamp",
+       "text": "歡迎回來。……還好，妳有回來。",
+       "ja": "おかえり。……よかった、帰ってきて。",
+       "en": "Welcome back. ...Good. You came back."
+      }
+     ]
+    },
+    {
+     "min_deaths": 2,
+     "instant": true,
+     "steps": [
+      {
+       "kind": "line",
+       "speaker": "lamp",
+       "text": "……回來了。",
+       "ja": "……帰ってきた。",
+       "en": "...You're back."
+      }
+     ]
+    },
+    {
+     "min_deaths": 3,
+     "instant": true,
+     "steps": []
+    }
+   ]
+  },
+  {
+   "when": {
+    "flag": "ch4_original_ledger_read",
+    "equals": true
+   },
+   "counter": "restored_after_ledger",
+   "sequences": [
+    {
+     "min_deaths": 1,
+     "instant": true,
+     "record": "masked",
+     "steps": [
+      {
+       "kind": "line",
+       "speaker": "lamp",
+       "text": "……歡迎回來。",
+       "ja": "……おかえり。",
+       "en": "...Welcome back."
+      }
+     ]
+    },
+    {
+     "min_deaths": 2,
+     "instant": true,
+     "record": "masked",
+     "steps": [
+      {
+       "kind": "line",
+       "speaker": "lamp",
+       "text": "回來就好。",
+       "ja": "帰ってきたなら、それでいい。",
+       "en": "You're back. That'll do."
+      }
+     ]
+    },
+    {
+     "min_deaths": 3,
+     "instant": true,
+     "record": "masked",
+     "steps": []
+    }
+   ]
+  },
+  {
+   "when": {
+    "flag": "ch5_anchor_identity_confirmed",
+    "equals": true
+   },
+   "counter": "restored_after_anchor",
+   "sequences": [
+    {
+     "min_deaths": 1,
+     "instant": true,
+     "record": "named",
+     "steps": [
+      {
+       "kind": "line",
+       "speaker": "lamp",
+       "text": "……凜。",
+       "ja": "……凛。",
+       "en": "...Rin."
+      }
+     ]
+    },
+    {
+     "min_deaths": 2,
+     "instant": true,
+     "record": "named",
+     "steps": [
+      {
+       "kind": "line",
+       "speaker": "lamp",
+       "text": "……我在。",
+       "ja": "……ここにいるよ。",
+       "en": "...I'm here."
+      }
+     ]
+    },
+    {
+     "min_deaths": 3,
+     "instant": true,
+     "record": "named",
+     "steps": []
+    }
+   ]
+  }
+ ]
 }

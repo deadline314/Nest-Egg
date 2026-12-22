@@ -116,7 +116,7 @@ def voiced_lines(data: dict) -> list[tuple[str, str, str]]:
 
     for scene_id, scene in data.get("scenes", {}).items():
         walk(scene, scene_id)
-    for key in ("death_sequences",):
+    for key in ("death_sequences", "restoration_states"):
         walk(data.get(key, []), key)
     return list(out.values())
 

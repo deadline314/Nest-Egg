@@ -15,6 +15,8 @@ func run() -> void:
 	_test_validation()
 	_test_chapter_data()
 	_test_published_death_sequences()
+	_test_restoration_states()
+	await _test_restoration_state_screen()
 	await _test_restoration_brief_actions()
 	_test_restoration_delay_policy()
 	await _test_first_death_flow()
@@ -186,6 +188,46 @@ func _test_published_death_sequences() -> void:
 		check(second.get("min_deaths") == 2 and second.get("steps", []).size() < first.get("steps", []).size(), "%s: the second recorded death uses the shortened published sequence" % chapter)
 		check(third.get("min_deaths") == 3 and bool(third.get("skippable", false)), "%s: the third recorded death can skip the published sequence" % chapter)
 		check(Story.death_sequence(chapter, 10) == third, "%s: later deaths retain the shortest skippable sequence" % chapter)
+
+
+## ST-77：凜知道多少，死亡畫面就變多少；次數從換狀態以後算起，前兩次之後不說話。
+func _test_restoration_states() -> void:
+	GameState.start_new_run(GameState.difficulties[1])
+	GameState.deaths = 5
+	check(Story.restoration_state().is_empty(), "nothing changes before Egret falls")
+	check(Story.death_sequence(&"ch4_hollow").get("min_deaths") == 3 and bool(Story.death_sequence(&"ch4_hollow").get("instant", false)), "early chapter four keeps the short welcome and never holds the retry back")
+	var expected := {"ch4_egret_departed": "", "ch4_original_ledger_read": "masked", "ch5_anchor_identity_confirmed": "named"}
+	for flag: String in expected:
+		GameState.set_flag(StringName(flag))
+		var spoken: Array[int] = []
+		for i in 4:
+			Story.count_restoration()
+			var sequence := Story.death_sequence(&"ch1_kasa")
+			check(bool(sequence.get("instant", false)) and str(sequence.get("record", "")) == expected[flag], "%s: death %d shows the right record at once, in every chapter" % [flag, i + 1])
+			spoken.append((sequence.get("steps", []) as Array).size())
+		check(spoken == [1, 1, 0, 0], "%s: a line for the first two deaths, then none (%s)" % [flag, spoken])
+	check(Story.validate_restoration_states(Story._restoration_states).is_empty(), "the published states are valid")
+	check(Story.validate_restoration_states([{"counter": "", "sequences": []}, 3, {"counter": "a", "sequences": [{"instant": true, "record": "unknown", "steps": []}]}]).size() == 3, "broken states are reported")
+	GameState.start_new_run(GameState.difficulties[1])
+
+
+func _test_restoration_state_screen() -> void:
+	GameState.start_new_run(GameState.difficulties[1])
+	GameState.deaths = 11
+	for kind: String in RestorationRecord.KINDS:
+		var screen := DeathScreen.new()
+		screen.sequence = {"instant": true, "record": kind, "steps": []}
+		screen.setup({"title": "測試", "text": "文字"}, true)
+		runner.get_tree().root.add_child(screen)
+		await frames(3)
+		check(screen.get_viewport().gui_get_focus_owner() is Button, "%s: retry is ready without waiting" % kind)
+		var texts: Array[String] = []
+		for node in screen.find_children("*", "Label", true, false):
+			texts.append((node as Label).text)
+		var anchor := str(Story.speaker(RestorationRecord.ANCHOR_SPEAKER)["name"])
+		check(texts.has(anchor) == (kind == RestorationRecord.NAMED), "%s: the name is on the slip only once Rin knows it" % kind)
+		screen.free()
+	GameState.start_new_run(GameState.difficulties[1])
 
 
 func _test_first_death_flow() -> void:
