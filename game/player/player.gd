@@ -8,6 +8,7 @@ enum State { NORMAL, DASH, FINISHER, MOUNTED, STAGGERED, DEAD, PHONE }
 ## 拋殼口在槍口後面幾像素。
 const CASING_PORT := 15.0
 const PHONE_DURATION := 1.1
+const DASH_STRIKE_CARRY := 0.15  # 閃避到敵人面前就出手時留下的速度：停在他面前，不會衝過去（NE-237）
 ## 角色聲音設定（data/audio/character_sounds.json）裡玩家的 id。
 const PLAYER_SOUND_ID := &"player"
 ## 一次掉這麼多格血以上就是重傷：受傷聲換成較重的一組（BG-109）。一般敵人一下扣一格，重擊、爆炸、頭目扣兩格以上。
@@ -547,7 +548,7 @@ func _clear_input_buffers() -> void:
 func _tick_timers(delta: float) -> void:
 	_coyote_left = maxf(0.0, _coyote_left - delta)
 	_dash_buffer_left = maxf(0.0, _dash_buffer_left - delta)
-	if _dash_buffer_left > 0.0 and _dash_cooldown_left <= 0.0 and not is_melee_locked() and (is_on_floor() or not _air_dash_used):
+	if _dash_buffer_left > 0.0 and _dash_cooldown_left <= 0.0 and melee.can_evade() and (is_on_floor() or not _air_dash_used):
 		_dash_buffer_left = 0.0
 		_try_dash(_dash_buffer_x)
 	_jump_buffer_left = maxf(0.0, _jump_buffer_left - delta)
@@ -613,6 +614,7 @@ func _process_normal(delta: float) -> void:
 		elif _coyote_left > 0.0 or (not on_floor and not _air_jump_used and has_air_jump()):
 			if _coyote_left <= 0.0:
 				_air_jump_used = true
+			melee.release_for_jump()
 			velocity.y = -tuning.jump_velocity
 			_coyote_left = 0.0
 			_jump_buffer_left = 0.0
@@ -837,9 +839,10 @@ func _try_fire() -> void:
 
 
 func _try_dash(input_x: float) -> void:
-	if _dash_cooldown_left > 0.0 or (not is_on_floor() and _air_dash_used) or is_melee_locked():
+	if _dash_cooldown_left > 0.0 or (not is_on_floor() and _air_dash_used) or not melee.can_evade():
 		# 提前按：冷卻或收招結束的瞬間自動衝刺。
-		_dash_buffer_left = InputFeel.window("dash_buffer", 0.12)
+		# 出招中提早按的閃避和近戰鍵記一樣久，重招收到一半按也接得到。
+		_dash_buffer_left = maxf(InputFeel.window("dash_buffer", 0.12), MeleeData.buffer_time() if melee.is_active() else 0.0)
 		_dash_buffer_x = input_x
 		return
 	InputFeel.resolve(&"dash")
@@ -869,10 +872,12 @@ func _process_dash(delta: float) -> void:
 	velocity.y = 0.0
 	if Input.is_action_pressed(&"shoot"):
 		_try_fire()
-	if _dash_left <= 0.0 or is_on_wall():
+	var linked := melee.wants_dash_link(_dash_left)
+	if linked or _dash_left <= 0.0 or is_on_wall():
 		state = State.NORMAL
+		melee.dash_link_left = MeleeModule.DASH_LINK_WINDOW
 		_dash_cooldown_left = tuning.dash_cooldown
-		velocity.x *= 0.5
+		velocity.x *= DASH_STRIKE_CARRY if linked and _dash_left > MeleeModule.DASH_LINK_LEAD else 0.5
 
 
 ## 開始被拉向 source（鎖鏈鐵鉤）：每影格往它的方向以 speed 移動，最多 seconds 秒；碰到牆就停，不會被拖進牆裡。

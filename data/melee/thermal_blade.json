@@ -120,7 +120,9 @@
      5.0
     ],
     "settle": 0.82
-   }
+   },
+   "evade_after": 0.08,
+   "evade_windup": true
   },
   "cut_2": {
    "windup": 0.06,
@@ -229,7 +231,9 @@
      4.0
     ],
     "settle": 0.82
-   }
+   },
+   "evade_after": 0.08,
+   "evade_windup": true
   },
   "cut_3": {
    "windup": 0.1,
@@ -338,7 +342,9 @@
      8.0
     ],
     "settle": 0.84
-   }
+   },
+   "evade_after": 0.2,
+   "evade_windup": true
   },
   "lunge": {
    "windup": 0.16,
@@ -562,7 +568,224 @@
      8.0
     ],
     "settle": 0.86
-   }
+   },
+   "evade_after": 0.26,
+   "evade_windup": true
+  },
+  "rush_cut": {
+   "windup": 0.085,
+   "active": 0.09,
+   "recovery": 0.24,
+   "cancel_after": 0.08,
+   "damage": 3,
+   "range": 40,
+   "advance": 130,
+   "move_scale": 0.4,
+   "stagger": 2,
+   "impact": 7.0,
+   "knockback": [
+    240,
+    -40
+   ],
+   "event": "player_melee_hit",
+   "shape": "box",
+   "height": 0,
+   "arc_degrees": 120,
+   "min_range": 0,
+   "aim_follow": false,
+   "sweep": true,
+   "hitstop": 0.0,
+   "pose": "thermal_blade_rush_cut",
+   "trail": {
+    "radius": 30,
+    "arc": 150,
+    "life": 0.1,
+    "width": 3.4,
+    "brightness": 1.8,
+    "afterimage": true,
+    "color": "#ff8c3a",
+    "style": "arc"
+   },
+   "sounds": {
+    "swing": "melee_blade_swing_b",
+    "hit": "melee_blade_hit"
+   },
+   "impact_fx": "slash",
+   "follow": 0.09,
+   "hits": [
+    {
+     "at": 0.0,
+     "length": 0.09
+    }
+   ],
+   "body": {
+    "step": 0,
+    "drop": 0,
+    "twist": 0
+   },
+   "path": [
+    {
+     "t": 0,
+     "angle": 1.086,
+     "reach": 10.73,
+     "tilt": -1.436,
+     "stop": true
+    },
+    {
+     "t": 0.3,
+     "angle": 1.7,
+     "reach": 9.6,
+     "tilt": 0.55,
+     "stop": true
+    },
+    {
+     "t": 0.48,
+     "angle": 0.62,
+     "reach": 13.2,
+     "tilt": -0.35
+    },
+    {
+     "t": 0.6,
+     "angle": 0.2,
+     "reach": 13.4,
+     "tilt": -0.3
+    },
+    {
+     "t": 0.78,
+     "angle": -0.12,
+     "reach": 12.4,
+     "tilt": -0.35
+    },
+    {
+     "t": 1.0,
+     "angle": 1.086,
+     "reach": 10.73,
+     "tilt": -1.436,
+     "stop": true
+    }
+   ],
+   "grip": {
+    "hands": 1
+   },
+   "feedback": {
+    "reaction": "light",
+    "low": "melee_low_light",
+    "high": "melee_blade_hit"
+   },
+   "feet": {
+    "front": [
+     0.24,
+     0.48,
+     7.5
+    ],
+    "settle": 0.82
+   },
+   "evade_after": 0.14,
+   "evade_windup": true
+  },
+  "fall_cut": {
+   "windup": 0.08,
+   "active": 0.1,
+   "recovery": 0.22,
+   "cancel_after": 0.08,
+   "damage": 2,
+   "range": 40,
+   "advance": 20,
+   "move_scale": 0.4,
+   "stagger": 2,
+   "impact": 6.5,
+   "knockback": [
+    160,
+    -40
+   ],
+   "event": "player_melee_hit",
+   "shape": "arc",
+   "height": 0,
+   "arc_degrees": 220,
+   "min_range": 0,
+   "aim_follow": false,
+   "sweep": true,
+   "hitstop": 0.0,
+   "pose": "thermal_blade_fall_cut",
+   "trail": {
+    "radius": 28,
+    "arc": 190,
+    "life": 0.1,
+    "width": 3.4,
+    "brightness": 1.8,
+    "afterimage": true,
+    "color": "#ff8c3a",
+    "style": "arc"
+   },
+   "sounds": {
+    "swing": "melee_blade_swing_a",
+    "hit": "melee_blade_hit"
+   },
+   "impact_fx": "slash",
+   "follow": 0.09,
+   "hits": [
+    {
+     "at": 0.0,
+     "length": 0.1
+    }
+   ],
+   "body": {
+    "step": 0,
+    "drop": 0,
+    "twist": 0
+   },
+   "path": [
+    {
+     "t": 0,
+     "angle": 1.086,
+     "reach": 10.73,
+     "tilt": -1.436,
+     "stop": true
+    },
+    {
+     "t": 0.3,
+     "angle": -1.75,
+     "reach": 9.8,
+     "tilt": -1.05,
+     "stop": true
+    },
+    {
+     "t": 0.45,
+     "angle": -0.45,
+     "reach": 12.4,
+     "tilt": 0.25
+    },
+    {
+     "t": 0.57,
+     "angle": 0.7,
+     "reach": 12.4,
+     "tilt": 0.4
+    },
+    {
+     "t": 0.8,
+     "angle": 1.2,
+     "reach": 11.6,
+     "tilt": 0.25
+    },
+    {
+     "t": 1.0,
+     "angle": 1.086,
+     "reach": 10.73,
+     "tilt": -1.436,
+     "stop": true
+    }
+   ],
+   "grip": {
+    "hands": 1
+   },
+   "feedback": {
+    "reaction": "light",
+    "low": "melee_low_light",
+    "high": "melee_blade_hit"
+   },
+   "evade_after": 0.1,
+   "evade_windup": true,
+   "lift": 50.0
   }
  },
  "extension": {
@@ -575,5 +798,9 @@
   "max": 0.5,
   "full_damage": 7,
   "hint": "按住蓄力，放開衝刺斬"
+ },
+ "links": {
+  "dash": "rush_cut",
+  "air": "fall_cut"
  }
 }

@@ -41,12 +41,14 @@ const EDGE_SAMPLES := 8
 const EDGE_MIN_STEP := 1.5
 const EDGE_RECORD_TO := 0.8
 const EDGE_MIN_AREA := 1.0
-## 拖尾從刃的哪裡開始（接觸段的比例）、最亮時的不透明度與亮度倍率（克制：不蓋過刀本身）。
-const EDGE_BAND := 0.7
-const EDGE_ALPHA := 0.45
+## 拖尾是刃尖拉出的一道殘影，不是一片扇形：貼著刃的地方最寬最亮，往後收成尖、往刃根淡到看不見（NE-236）。
+## 從刃的哪裡開始（接觸段的比例）、最亮時的不透明度與亮度倍率（克制：不蓋過刀本身）、越往後收窄與變淡的快慢。
+const EDGE_BAND := 0.45
+const EDGE_ALPHA := 0.34
 const EDGE_GLOW := 0.5
-const EDGE_SUBSTEPS := 3
-const EDGE_TAPER := 0.55
+const EDGE_SUBSTEPS := 4
+const EDGE_NARROW := 0.8
+const EDGE_FADE := 1.6
 ## 電話亭撥號：專屬動作名稱、話筒的手持外觀，以及動作進度中「拿起話筒」與「掛上話筒」的時間點（話筒只在這段期間在手上）。
 const PHONE_ACTION := &"rin.phone_call"
 const HANDSET_VISUAL := "handset"
@@ -75,6 +77,7 @@ var _ready_weapon := "-"
 var _threat_check := 0.0
 var _threatened := false
 var _weapon_visual_id := ""
+var _weapon_swapped := false
 var _check_left := 0.0
 var _weapon_visual_mods := 0
 var _weapon_mechanism: FirearmMechanism
@@ -99,6 +102,8 @@ var _edge_outer := PackedVector2Array()
 var _edge_age := PackedFloat32Array()
 var _edge_head := 0
 var _edge_count := 0
+## 最新一筆是哪個物理影格記的：就是這一格時，前緣只畫到畫面上刀刃所在的地方。
+var _edge_tick := -1
 var _edge_trail: Dictionary = {}
 var _edge_quad := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
 var _edge_colors := PackedColorArray([Color.WHITE, Color.WHITE, Color.WHITE, Color.WHITE])
@@ -263,6 +268,7 @@ func set_weapon_visual(visual_id: String) -> void:
 		return
 	_weapon_visual_id = display_id
 	_weapon_visual_mods = mods
+	_weapon_swapped = true
 	rig.set_weapon(display_id)
 	if _weapon_mechanism != null:
 		var grip := RigLibrary.vec2(rig.weapon_def().get("grip"))
@@ -336,6 +342,9 @@ func firing_muzzle() -> Vector2:
 		_input.guard_firearm_weight = 0.0
 		_combat_hold = COMBAT_HOLD
 		rig.animator.readiness.snap_ready()
+		if not player.melee.is_active():
+			# 近戰接開槍（NE-237）：招式姿勢還在淡出時手臂不歸瞄準管，第一發會打在沒舉起來的槍上。
+			rig.animator.drop_action()
 		rig.refresh_weapon_aim(_input)
 	return muzzle_global()
 
@@ -717,6 +726,12 @@ func _physics_process(delta: float) -> void:
 		_input.melee_second_target = rig.to_local(_melee_held.second_grip())
 		_input.melee_second_angle = _melee_held.angle()
 	rig.animate(delta, _input)
+	if _weapon_swapped:
+		# 剛換上的武器與兩隻手直接在新位置出現；不然會從上次收起時的舊角度補間過來，武器浮在空中一格。
+		_weapon_swapped = false
+		for part: Node2D in [rig.weapon_root(), rig.bone(&"arm_front_upper"), rig.bone(&"arm_back_upper")]:
+			if part != null:
+				part.reset_physics_interpolation()
 	if _weapon_mechanism != null:
 		_weapon_mechanism.update_reload(0.0 if _input.dead else progress)
 	_melee_held.update(delta, melee_path, _input.melee_path_w, _input.melee_ready.z)
@@ -883,6 +898,7 @@ func _record_edge() -> void:
 	_edge_age[_edge_head] = 0.0
 	_edge_head = (_edge_head + 1) % EDGE_SAMPLES
 	_edge_count = mini(_edge_count + 1, EDGE_SAMPLES)
+	_edge_tick = Engine.get_physics_frames()
 	queue_redraw()
 
 
@@ -899,38 +915,47 @@ func _age_edge(delta: float) -> void:
 	queue_redraw()
 
 
-## 從最舊到最新一段一段畫：越舊越淡、越窄（刃根那一側收成尖），亮度有上限。
+## 從最舊到最新一段一段畫；每個頂點自己的濃淡，所以沒有看得出來的邊。亮度有上限。
 func _draw_edge() -> void:
 	if _edge_count < 2 or _edge_trail.is_empty():
 		return
 	var life := maxf(0.01, float(_edge_trail.get("life", 0.1)))
 	var glow := minf(float(_edge_trail.get("brightness", 1.7)), MeleeData.TRAIL_BRIGHTNESS_MAX)
 	var tint := LightKit.glow(Color.from_string(str(_edge_trail.get("color", "")), Palette.CYAN), glow * EDGE_GLOW)
+	var offset := drawn_offset()
+	var head := 1.0 - (drawn_fraction() if _edge_tick == Engine.get_physics_frames() else 1.0)
+	var length := maxf(0.01, float(_edge_count - 1) - head)
 	for i in range(_edge_count - 1, 0, -1):
 		var older := (_edge_head - 1 - i + EDGE_SAMPLES * 2) % EDGE_SAMPLES
 		var newer := (older + 1) % EDGE_SAMPLES
-		if _edge_age[newer] >= life:
-			continue
+		var end := 1.0 - head if i == 1 else 1.0
 		# 兩格之間刃是繞著握把轉過去的：照角度與長度內插切成幾小段，拖尾才是弧線而不是折線。
 		for j in EDGE_SUBSTEPS:
-			var a := float(j) / EDGE_SUBSTEPS
-			var b := float(j + 1) / EDGE_SUBSTEPS
-			var taper_a := EDGE_TAPER * (float(i) - a) / float(_edge_count)
-			var taper_b := EDGE_TAPER * (float(i) - b) / float(_edge_count)
-			_edge_quad[0] = to_local(_edge_point(_edge_outer, older, newer, a))
-			_edge_quad[1] = to_local(_edge_point(_edge_outer, older, newer, b))
-			_edge_quad[2] = to_local(_edge_point(_edge_inner, older, newer, b).lerp(_edge_point(_edge_outer, older, newer, b), taper_b))
-			_edge_quad[3] = to_local(_edge_point(_edge_inner, older, newer, a).lerp(_edge_point(_edge_outer, older, newer, a), taper_a))
+			for side in 2:
+				var weight := end * float(j + side) / EDGE_SUBSTEPS
+				var back := clampf((float(i) - weight - head) / length, 0.0, 1.0)
+				var fade := pow(1.0 - back, EDGE_FADE) * clampf(1.0 - lerpf(_edge_age[older], _edge_age[newer], weight) / life, 0.0, 1.0)
+				var outer := _edge_point(_edge_outer, older, newer, weight)
+				var inner := outer.lerp(_edge_point(_edge_inner, older, newer, weight), pow(1.0 - back, EDGE_NARROW))
+				_edge_quad[side] = to_local(outer + offset)
+				_edge_quad[3 - side] = to_local(inner + offset)
+				_edge_colors[side] = Color(tint, EDGE_ALPHA * fade * Settings.flash_scale())
+				_edge_colors[3 - side] = Color(tint, 0.0)
 			# 刃翻轉時四邊形會交叉、刺擊時會塌成一條線：直接畫成兩個三角形（不經三角化），太小就不畫。
 			if absf((_edge_quad[1] - _edge_quad[3]).cross(_edge_quad[2] - _edge_quad[0])) < EDGE_MIN_AREA / EDGE_SUBSTEPS:
 				continue
-			# 刃口那一緣最亮，往握把方向淡到沒有；沿著弧也是連續地淡，看不到一塊一塊的面。
-			var bright := EDGE_ALPHA * (1.0 - _edge_age[newer] / life) * Settings.flash_scale()
-			_edge_colors[0] = Color(tint, bright * (1.0 - (float(i) - a) / float(_edge_count)))
-			_edge_colors[1] = Color(tint, bright * (1.0 - (float(i) - b) / float(_edge_count)))
-			_edge_colors[2] = Color(tint, 0.0)
-			_edge_colors[3] = Color(tint, 0.0)
 			draw_primitive(_edge_quad, _edge_colors, PackedVector2Array())
+
+
+## 引擎把節點畫在上一格與這一格之間（物理插補），_draw 裡直接畫的東西不會。要貼著骨架與武器的畫法用這兩個值：
+## 這個畫面走到兩格之間的哪裡，以及世界座標要補多少才會落在畫面上的對應位置。
+## 命中頓幀時角色不再更新、也不會重畫，節點則會停在這一格的終點，所以直接畫在終點。
+func drawn_fraction() -> float:
+	return Engine.get_physics_interpolation_fraction() if can_process() and is_physics_interpolated_and_enabled() else 1.0
+
+
+func drawn_offset() -> Vector2:
+	return player.global_position - player.presentation_position() if can_process() else Vector2.ZERO
 
 
 ## 兩筆紀錄之間的點：繞著兩格握把位置的內插點，角度與距離分開內插。

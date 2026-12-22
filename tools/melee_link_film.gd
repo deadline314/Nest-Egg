@@ -1,0 +1,178 @@
+extends ScenarioBase
+## 近戰連段的連續畫面（NE-237），要 Forward+ 原生視窗：
+##   godot --path . res://tools/melee_link_film.tscn --fixed-fps 60 -- --out=<絕對資料夾> --weapon=blade
+## 一段實際操作（真的按鍵事件，不直接改招式）：連段打完 → 閃避 → 閃避接攻擊再接連段 → 起跳空中招 → 命中後換槍開火。
+## 每個物理步存一張 <武器>/f0000.jpg；每一格在做什麼（招式、階段、人在不在地上）寫進 <武器>/steps.json。
+
+const DISTANCES := {"dagger": 1.3, "blade": 2.0, "maul": 2.2, "glaive": 3.4, "whip": 5.5}
+## 落到離地幾像素時按空中招：輕招落地前正好砍到；往下砸的招早一點按，看得到舉起來。
+const AIR_PRESS := 34.0
+const PLUNGE_PRESS := 60.0
+## 1920×1080 畫面裡裁的範圍：鏡頭會往準星那邊多看，朝右時人在畫面左半。
+const CROP := Rect2i(20, 150, 960, 720)
+## 人身後墊一塊素色底：場地背景很暗，深色衣服會看不出身體怎麼動。
+const BACKDROP := Color(0.62, 0.68, 0.74)
+const START_TILE := 26.0
+
+var _weapon_id := "blade"
+var _folder := ""
+var _frame := 0
+var _steps: Array[Dictionary] = []
+
+
+func _ready() -> void:
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--out="):
+			out_dir = argument.trim_prefix("--out=").replace("\\", "/")
+		elif argument.begins_with("--weapon="):
+			_weapon_id = argument.trim_prefix("--weapon=")
+	if not out_dir.is_absolute_path() or DisplayServer.get_name() == "headless" or not DISTANCES.has(_weapon_id):
+		push_error("[MeleeLinkFilm] 需要原生視窗、--out=<絕對資料夾> 與 --weapon=%s" % "|".join(DISTANCES.keys()))
+		get_tree().quit(2)
+		return
+	_folder = out_dir.path_join(_weapon_id)
+	DirAccess.make_dir_recursive_absolute(_folder)
+	_run.call_deferred()
+
+
+## 素色底的空場地，手把瞄準固定朝右。
+func _open_stage() -> void:
+	Story.auto_skip = true
+	await open_arena("res://data/lighting/neutral.tres", START_TILE)
+	level.hud.visible = false
+	Engine.max_physics_steps_per_frame = 1
+	AimInput.using_gamepad = true
+	AimInput._last_stick_dir = Vector2.RIGHT
+	var backdrop := ColorRect.new()
+	backdrop.color = BACKDROP
+	backdrop.position = Vector2(0.0, FLOOR_Y - 400.0)
+	backdrop.size = Vector2(1600.0, 400.0)
+	level._entities.add_child(backdrop)
+	level._entities.move_child(backdrop, 0)
+	player.facing = 1
+	player.aim_dir = Vector2.RIGHT
+	# 存圖時一格比真實時間慢很多，按鍵緩衝改用遊戲時間，才和玩的時候一樣。
+	player.melee.commands.set_script(preload("res://tests/helpers/melee_physics_clock.gd"))
+	player.melee.commands.player = player
+
+
+func _run() -> void:
+	await _open_stage()
+	var weapon := load("res://data/weapons/melee/melee_%s.tres" % _weapon_id) as WeaponData
+	player.loadout.equip(weapon)
+	var enemy := spawn_enemy("res://data/enemies/grunt.tres", START_TILE + float(DISTANCES[_weapon_id]))
+	enemy.data = enemy.data.duplicate()
+	enemy.data.detect_range = 0.0
+	enemy.data.attack_range = 0.0
+	enemy.data.move_speed = 0.0
+	enemy.health.setup(999, 0.0)
+	await settle(60)
+	await _film(20)
+	for step in MeleeData.set_of(weapon).combo().size():
+		_tap(&"melee")
+		await _film_until_open()
+	# 先退開，再閃避回來接攻擊。
+	var set := MeleeData.set_of(weapon)
+	# 閃避剩下的時間不超過前搖時出手，所以前搖越短衝得越遠。
+	var dash_seconds := player.tuning.dash_time - float(set.attack(set.link("dash"))["windup"])
+	await _film_walk_to(enemy, player.tuning.dash_speed * maxf(0.05, dash_seconds) + _strike_gap(set, "dash"))
+	await _film(8)
+	Input.action_press(&"move_right")
+	_tap(&"dash")
+	await _film(3)
+	Input.action_release(&"move_right")
+	_tap(&"melee")
+	await _film_until_open()
+	_tap(&"melee")
+	await _film_until_open()
+	await _film_walk_to(enemy, _strike_gap(set, "air"))
+	player.loadout.refill_all()  # 電補滿：重的武器打三下就要充電
+	_hold_jump(true)
+	await _film(10)
+	_hold_jump(false)
+	var floor_y := enemy.global_position.y
+	var press_at := PLUNGE_PRESS if set.attack(set.link("air")).has("plunge") else AIR_PRESS
+	await _film_until(func() -> bool: return player.velocity.y > 0.0 and floor_y - player.global_position.y < press_at, 60)
+	_tap(&"melee")
+	await _film_until(func() -> bool: return player.is_on_floor() and not player.melee.is_active(), 90)
+	await _film(10)
+	_tap(&"melee")
+	await _film_until(func() -> bool: return player.melee.phase == MeleeModule.Phase.RECOVERY and player.melee.can_evade(), 60)
+	player.loadout.select(0)
+	Input.action_press(&"shoot")
+	await _film(24)
+	Input.action_release(&"shoot")
+	await _film(20)
+	_save_steps()
+	await finish()
+	get_tree().quit(0)
+
+
+func _save_steps() -> void:
+	var file := FileAccess.open(_folder.path_join("steps.json"), FileAccess.WRITE)
+	file.store_string(JSON.stringify(_steps))
+	file.close()
+	print("MELEE_LINK_FILM %s %d frames" % [_folder.get_file(), _frame])
+
+
+func _tap(action: StringName) -> void:
+	for pressed: bool in [true, false]:
+		var event := InputEventAction.new()
+		event.action = action
+		event.pressed = pressed
+		Input.parse_input_event(event)
+		if action == &"dash" and pressed:
+			player._try_dash(Input.get_axis(&"move_left", &"move_right"))
+	Input.flush_buffered_events()
+
+
+func _hold_jump(pressed: bool) -> void:
+	if pressed:
+		Input.action_press(&"jump")
+	else:
+		Input.action_release(&"jump")
+
+
+## 走到離敵人 gap 像素（手把瞄準固定朝右，退後時照樣面向敵人）。
+func _film_walk_to(enemy: Node2D, gap: float) -> void:
+	var away := enemy.global_position.x - player.global_position.x
+	var action: StringName = &"move_left" if away < gap else &"move_right"
+	var side := signf(away - gap)
+	Input.action_press(action)
+	await _film_until(func() -> bool: return signf(enemy.global_position.x - player.global_position.x - gap) != side, 90)
+	Input.action_release(action)
+
+
+## 這一招打得到、又不會貼進敵人身體的距離。
+func _strike_gap(set: MeleeSet, kind: String) -> float:
+	return maxf(20.0, float(set.attack(set.link(kind))["range"]) * 0.75)
+
+
+## 拍到這一招可以接下一下為止（收招末端留一點輸入緩衝的時間）。
+func _film_until_open() -> void:
+	await _film_until(func() -> bool: return player.melee.phase == MeleeModule.Phase.WINDUP, 40)
+	await _film_until(func() -> bool:
+		return not player.melee.is_active() or (player.melee.phase == MeleeModule.Phase.RECOVERY
+				and player.melee.time >= float(player.melee.attack["cancel_after" if player.melee.landed else "recovery"]) - 0.05), 120)
+
+
+func _film_until(done: Callable, limit: int) -> void:
+	while not done.call() and limit > 0:
+		await _film(1)
+		limit -= 1
+
+
+func _film(count: int) -> void:
+	for i in count:
+		await get_tree().physics_frame
+		await RenderingServer.frame_post_draw
+		var image := get_viewport().get_texture().get_image()
+		image.get_region(CROP).save_jpg(_folder.path_join("f%04d.jpg" % _frame), 0.92)
+		_steps.append(_note())
+		_frame += 1
+
+
+## 這一格在做什麼，和畫面一起存。
+func _note() -> Dictionary:
+	return {"f": _frame, "pose": player.melee_pose(), "phase": player.melee.phase, "p": snappedf(player.melee_pose_progress(), 0.01),
+			"floor": player.is_on_floor(), "state": player.state, "landed": player.melee.landed}

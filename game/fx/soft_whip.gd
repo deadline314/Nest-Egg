@@ -32,6 +32,10 @@ const PULL_FALLOFF: PackedFloat32Array = [1.0, 0.5, 0.2]
 const MAX_TAUT := 0.965
 ## 線最多放到呼叫端要求長度的幾倍。
 const MAX_PAYOUT := 1.2
+## 相鄰兩節一左一右都折超過這麼多就算鋸齒，每個子步拉回多少。
+const KINK_TURN := 0.2
+const KINK_EASE := 0.85
+const ZIGZAG_TURN := 0.4
 const ROOT_WIDTH := 1.8
 const TIP_WIDTH := 0.6
 const INK := Color(0.05, 0.03, 0.08, 0.85)
@@ -41,6 +45,8 @@ var floor_y := INF
 
 var _pos := PackedVector2Array()
 var _prev := PackedVector2Array()
+## 上一個物理影格結束時的位置（畫的時候插補用）。
+var _shown_from := PackedVector2Array()
 var _prediction := PackedVector2Array()
 ## step 內是每個三點彎曲約束的子步累積修正量；draw 會完整重寫為畫布座標。
 var _points := PackedVector2Array()
@@ -51,6 +57,7 @@ var _laid := false
 func _init() -> void:
 	_pos.resize(NODES)
 	_prev.resize(NODES)
+	_shown_from.resize(NODES)
 	_prediction.resize(NODES)
 	_points.resize(NODES)
 
@@ -81,11 +88,25 @@ func straightness() -> float:
 	return _pos[0].distance_to(_pos[NODES - 1]) / maxf(0.001, _length)
 
 
+## 鞭身折成鋸齒的地方有幾處：相鄰兩個彎都很急、方向又相反（0 就是順的）。
+func zigzags() -> int:
+	var count := 0
+	var last := 0.0
+	for i in range(1, NODES - 1):
+		var turn := (_pos[i] - _pos[i - 1]).angle_to(_pos[i + 1] - _pos[i])
+		if absf(turn) > ZIGZAG_TURN and absf(last) > ZIGZAG_TURN and signf(turn) != signf(last):
+			count += 1
+		last = turn
+	return count
+
+
 ## 每個物理影格呼叫一次。root 出線口（世界座標）、handle_dir 握把的方向、length_target 鞭身現在該多長、
 ## tip_target 與 pull 是鞭梢的目標點與拉力（pull 為 0 就是完全自由）。
 func step(delta: float, root: Vector2, handle_dir: Vector2, length_target: float, tip_target: Vector2, pull: float) -> void:
 	if not _laid:
 		_lay(root, length_target)
+	for i in NODES:
+		_shown_from[i] = _pos[i]
 	_length = move_toward(_length, length_target, delta * (REEL_OUT if length_target > _length else REEL_IN))
 	var segment := _length / float(NODES - 1)
 	var dt := delta / float(SUBSTEPS)
@@ -147,6 +168,14 @@ func step(delta: float, root: Vector2, handle_dir: Vector2, length_target: float
 			for i in range(1, NODES):
 				if _pos[i].y > floor_y:
 					_pos[i].y = floor_y
+		# 被拉著時沒有材料彎曲，線突然放長會折成鋸齒：把來回折的地方拉直；同一個方向的彎（甩出去的波）不動。
+		if pulled:
+			var last := 0.0
+			for i in range(1, NODES - 1):
+				var turn := (_pos[i] - _pos[i - 1]).cross(_pos[i + 1] - _pos[i]) / (segment * segment)
+				if turn * last < 0.0 and minf(absf(turn), absf(last)) > KINK_TURN:
+					_pos[i] = _pos[i].lerp((_pos[i - 1] + _pos[i + 1]) * 0.5, KINK_EASE)
+				last = turn
 		# 有目標時先從鞭梢往握把修一遍（鞭梢盡量留在被拉到的地方），
 		if pulled:
 			for i in range(NODES - 2, 0, -1):
@@ -187,11 +216,15 @@ func _solve_bend(damping: float, softness: float) -> void:
 
 
 ## 畫在 CanvasItem 上（節點是世界座標，to_local 把它換到畫布自己的座標）：深色描邊、武器色的鞭身由粗到細、較亮的芯。
-func draw(canvas: CanvasItem, to_local: Transform2D, tint: Color, glow: float) -> void:
+func draw(canvas: CanvasItem, to_local: Transform2D, tint: Color, glow: float, fraction := 1.0) -> void:
 	if not _laid:
 		return
+	if fraction >= 1.0:
+		# 命中頓幀時已經畫到這一步的終點；恢復後從這裡接著走，不退回上一步的位置。
+		for i in NODES:
+			_shown_from[i] = _pos[i]
 	for i in NODES:
-		_points[i] = to_local * _pos[i]
+		_points[i] = to_local * _shown_from[i].lerp(_pos[i], fraction)
 	var body := LightKit.glow(tint, glow)
 	# 芯只比鞭身亮一點：鞭身會甩過頭頂，芯太白會被算成頭髮過曝。
 	var core := LightKit.glow(tint.lerp(Color.WHITE, 0.3), glow)

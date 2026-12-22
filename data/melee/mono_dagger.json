@@ -120,7 +120,9 @@
      3.0
     ],
     "settle": 0.7
-   }
+   },
+   "evade_after": 0.04,
+   "evade_windup": true
   },
   "stab_2": {
    "windup": 0.03,
@@ -228,7 +230,9 @@
      3.0
     ],
     "settle": 0.7
-   }
+   },
+   "evade_after": 0.04,
+   "evade_windup": true
   },
   "flurry": {
    "windup": 0.05,
@@ -337,7 +341,9 @@
      6.0
     ],
     "settle": 0.72
-   }
+   },
+   "evade_after": 0.07,
+   "evade_windup": true
   },
   "return_cut": {
    "windup": 0.04,
@@ -583,7 +589,224 @@
      4.0
     ],
     "settle": 0.72
-   }
+   },
+   "evade_after": 0.07,
+   "evade_windup": true
+  },
+  "rush_stab": {
+   "windup": 0.04,
+   "active": 0.06,
+   "recovery": 0.16,
+   "cancel_after": 0.04,
+   "damage": 2,
+   "range": 28,
+   "advance": 120,
+   "move_scale": 0.4,
+   "stagger": 2,
+   "impact": 3.0,
+   "knockback": [
+    60,
+    -20
+   ],
+   "event": "player_melee_hit",
+   "shape": "box",
+   "height": 22,
+   "arc_degrees": 120,
+   "min_range": 0,
+   "aim_follow": false,
+   "sweep": true,
+   "hitstop": 0.0,
+   "pose": "mono_dagger_rush_stab",
+   "trail": {
+    "radius": 16,
+    "arc": 70,
+    "life": 0.08,
+    "width": 2.0,
+    "brightness": 1.6,
+    "afterimage": false,
+    "color": "#9fe8ff",
+    "style": "thrust"
+   },
+   "sounds": {
+    "swing": "melee_dagger_swing_a",
+    "hit": "melee_dagger_hit"
+   },
+   "impact_fx": "pierce",
+   "follow": 0.06,
+   "hits": [
+    {
+     "at": 0.0,
+     "length": 0.06
+    }
+   ],
+   "body": {
+    "step": 0,
+    "drop": 0,
+    "twist": 0
+   },
+   "path": [
+    {
+     "t": 0,
+     "angle": 1.06,
+     "reach": 11.7,
+     "tilt": -1.4,
+     "stop": true
+    },
+    {
+     "t": 0.24,
+     "angle": 1.6,
+     "reach": 6.4,
+     "tilt": -1.5,
+     "stop": true
+    },
+    {
+     "t": 0.48,
+     "angle": 0.24,
+     "reach": 9.0,
+     "tilt": -0.2
+    },
+    {
+     "t": 0.62,
+     "angle": 0.16,
+     "reach": 9.4,
+     "tilt": -0.14
+    },
+    {
+     "t": 0.8,
+     "angle": 0.45,
+     "reach": 11.6,
+     "tilt": -0.7
+    },
+    {
+     "t": 1.0,
+     "angle": 1.06,
+     "reach": 11.7,
+     "tilt": -1.4,
+     "stop": true
+    }
+   ],
+   "grip": {
+    "hands": 1
+   },
+   "feedback": {
+    "reaction": "light",
+    "low": "melee_low_light",
+    "high": "melee_dagger_hit"
+   },
+   "feet": {
+    "front": [
+     0.2,
+     0.46,
+     6.0
+    ],
+    "settle": 0.76
+   },
+   "evade_after": 0.05,
+   "evade_windup": true
+  },
+  "drop_stab": {
+   "windup": 0.05,
+   "active": 0.07,
+   "recovery": 0.16,
+   "cancel_after": 0.05,
+   "damage": 1,
+   "range": 26,
+   "advance": 15,
+   "move_scale": 0.4,
+   "stagger": 2,
+   "impact": 3.0,
+   "knockback": [
+    60,
+    -30
+   ],
+   "event": "player_melee_hit",
+   "shape": "arc",
+   "height": 0,
+   "arc_degrees": 200,
+   "min_range": 0,
+   "aim_follow": false,
+   "sweep": true,
+   "hitstop": 0.0,
+   "pose": "mono_dagger_drop_stab",
+   "trail": {
+    "radius": 16,
+    "arc": 70,
+    "life": 0.08,
+    "width": 2.0,
+    "brightness": 1.6,
+    "afterimage": false,
+    "color": "#9fe8ff",
+    "style": "thrust"
+   },
+   "sounds": {
+    "swing": "melee_dagger_swing_a",
+    "hit": "melee_dagger_hit"
+   },
+   "impact_fx": "pierce",
+   "follow": 0.06,
+   "hits": [
+    {
+     "at": 0.0,
+     "length": 0.07
+    }
+   ],
+   "body": {
+    "step": 0,
+    "drop": 0,
+    "twist": 0
+   },
+   "path": [
+    {
+     "t": 0,
+     "angle": 1.06,
+     "reach": 11.7,
+     "tilt": -1.4,
+     "stop": true
+    },
+    {
+     "t": 0.28,
+     "angle": -0.95,
+     "reach": 9.6,
+     "tilt": 1.3,
+     "stop": true
+    },
+    {
+     "t": 0.47,
+     "angle": 0.25,
+     "reach": 12.2,
+     "tilt": 0.75
+    },
+    {
+     "t": 0.6,
+     "angle": 0.62,
+     "reach": 12.6,
+     "tilt": 0.45
+    },
+    {
+     "t": 0.8,
+     "angle": 0.95,
+     "reach": 12.0,
+     "tilt": -0.3
+    },
+    {
+     "t": 1.0,
+     "angle": 1.06,
+     "reach": 11.7,
+     "tilt": -1.4,
+     "stop": true
+    }
+   ],
+   "grip": {
+    "hands": 1
+   },
+   "feedback": {
+    "reaction": "light",
+    "low": "melee_low_light",
+    "high": "melee_dagger_hit"
+   },
+   "evade_after": 0.05,
+   "evade_windup": true,
+   "lift": 60.0
   }
  },
  "extension": {
@@ -594,5 +817,9 @@
   "attack": "frenzy",
   "mode": "repeat",
   "hint": "按住連續快刺"
+ },
+ "links": {
+  "dash": "rush_stab",
+  "air": "drop_stab"
  }
 }

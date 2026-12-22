@@ -79,6 +79,7 @@ func _run() -> void:
 			moves.append(set.extension_attack())
 		if not set.hold().is_empty():
 			moves.append(str(set.hold()["attack"]))
+		moves.append_array(set.link_moves())
 		idle[weapon_id] = await _idle(weapon)
 		for id: Variant in moves:
 			var row := await _trace(weapon, set, str(id))
@@ -168,6 +169,8 @@ func _trace(weapon: WeaponData, set: MeleeSet, id: String) -> Dictionary:
 			file.close()
 	var summary := MeleeMotionChecks.summarize(frames)
 	summary["path_stops"] = MeleeMotionChecks.path_stops(attack)
+	if attack.has("lift"):
+		summary["sink"] = 0.0  # 輕武器的空中招在這裡是站著量的，砍到腳下是本來的動作；落地才砸的招照樣檢查
 	summary["weapon"] = weapon.id
 	summary["move"] = id
 	summary["problems"] = MeleeMotionChecks.problems(summary, MeleeMove.hits(attack).size(), MeleeMove.hands(attack) == 2, float(attack["range"]),

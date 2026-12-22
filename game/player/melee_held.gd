@@ -339,6 +339,12 @@ func _update_base() -> void:
 	_base_sprite.transform = global_transform.affine_inverse() * Transform2D(_direction * _base_scale.x, down * _base_scale.y, _origin)
 
 
+## 軟鞭是直接畫的，不會被插補：畫面更新比物理快時，每個畫面都要照插補的位置重畫。
+func _process(_delta: float) -> void:
+	if _shown and _whip != null and _whip.is_laid():
+		queue_redraw()
+
+
 ## 有阻尼的彈簧：角度追目標；落後超過上限就拉住（不讓刀甩到身體後面去）。
 func _follow(target: float, delta: float) -> void:
 	var omega := TAU * float(_spec["freq"])
@@ -379,8 +385,9 @@ func _draw() -> void:
 	if not _shown or _weapon == null or not _draws_whip():
 		return
 	var inverse := global_transform.affine_inverse()
+	inverse.origin += inverse.basis_xform(_visual.drawn_offset())
 	MeleeArt.draw(self, inverse * _origin, inverse.basis_xform(_direction).normalized(), _weapon, _glow(), 1.0, 0.0, MeleeArt.EMISSION)
-	_whip.draw(self, inverse, _weapon.color, minf(_glow(), WHIP_GLOW_MAX))
+	_whip.draw(self, inverse, _weapon.color, minf(_glow(), WHIP_GLOW_MAX), _visual.drawn_fraction())
 
 
 func _draws_whip() -> bool:

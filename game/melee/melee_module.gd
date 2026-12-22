@@ -17,6 +17,12 @@ const AIM_LIMIT := 1.2
 ## 動作進度上三段的分界（角色姿勢依它播放）：前搖 0～0.4、出招 0.4～0.7、收招 0.7～1。
 const POSE_ACTIVE_FROM := 0.4
 const POSE_RECOVERY_FROM := 0.7
+## 閃避剩這麼多秒時，先按好的近戰就出手。
+const DASH_LINK_LEAD := 0.08
+## 閃避結束後這段時間內按近戰仍算「閃避接攻擊」（秒）。
+const DASH_LINK_WINDOW := 0.12
+## 下墜招式（plunge）最多舉著武器落多久；掉進深處時到了就直接出手。
+const PLUNGE_MAX_SECONDS := 1.2
 
 var host: Player
 var commands: MeleeCommandInput
@@ -50,6 +56,9 @@ var _first_contact_targets: Array[Node] = []
 var hold_mode := ""
 var charged := false
 var _sustain_tick := 0.0
+var dash_link_left := 0.0
+## 這次離地已經托過一次（lift）；落地才恢復，不能靠連揮停在空中。
+var _air_lift_used := false
 ## Armed contacts resolve only after this physics frame's rig and held weapon have been published.
 var _contact_pending := false
 var _contact_previous := 0.0
@@ -90,6 +99,21 @@ func is_cancellable() -> bool:
 
 func is_locked() -> bool:
 	return not is_cancellable()
+
+
+## 能不能閃避離開這一招：命中後的取消點，或這一招自己寫的 evade_after（揮空也算）／evade_windup。
+func can_evade() -> bool:
+	if is_cancellable():
+		return true
+	if phase == Phase.WINDUP:
+		return bool(attack.get("evade_windup", false))
+	return phase == Phase.RECOVERY and attack.has("evade_after") and time >= float(attack["evade_after"])
+
+
+## 起跳時收招已經可以離開就直接結束，空中馬上能接空中招；沒有空中招的武器照舊邊跳邊收招。
+func release_for_jump() -> void:
+	if phase == Phase.RECOVERY and can_evade() and not set_in_use.link("air").is_empty():
+		end(false)
 
 
 ## 近戰期間的移動倍率（前搖與收招比較慢，出招時往前衝）。
@@ -195,11 +219,54 @@ func poll_input() -> bool:
 	return false
 
 
+## 閃避中的近戰鍵：先記著，閃避走到最後 DASH_LINK_LEAD 秒（前搖更短就用前搖）才出手，前搖長的招式也不會把閃避吃掉；
+## 前面的敵人已經進到打得到的距離也出手，不會穿過他才揮。回傳要不要提早結束閃避。
+func wants_dash_link(dash_left: float) -> bool:
+	if not host.holds_melee_weapon():
+		return false
+	for action in ACTIONS:
+		commands.poll(action)
+	var next_set := MeleeData.set_of(host.loadout.active_weapon())
+	if commands.remaining() <= 0.0 or not host.is_on_floor() or next_set.link("dash").is_empty():
+		return false
+	var next := next_set.live_attack(next_set.link("dash"))
+	return dash_left <= minf(DASH_LINK_LEAD, float(next.get("windup", 0.0))) or foe_ahead(float(next.get("range", 0.0)))
+
+
+## 面前這個距離內、差不多同一個高度有沒有敵人。
+func foe_ahead(distance: float) -> bool:
+	for node in host.get_tree().get_nodes_in_group(&"enemies"):
+		var enemy := node as Enemy
+		if enemy == null or enemy.is_dying():
+			continue
+		var offset := enemy.global_position - host.global_position
+		if offset.x * host.facing > 0.0 and absf(offset.x) <= distance and absf(offset.y) < Player.BODY_SIZE.y:
+			return true
+	return false
+
+
+## 這一下該從哪一招開始：空中招、閃避接攻擊，或空字串（照連段）。
+func _entry_move() -> String:
+	if not host.holds_melee_weapon():
+		return ""
+	var next_set := MeleeData.set_of(host.loadout.active_weapon())
+	if _is_airborne():
+		return next_set.link("air")
+	return next_set.link("dash") if dash_link_left > 0.0 else ""
+
+
+## 剛走出平台邊緣還能起跳的那一小段不算離地。
+func _is_airborne() -> bool:
+	return not host.is_on_floor() and host._coyote_left <= 0.0
+
+
 ## 拿著近戰武器按住：第一招打完還按著，就接這把武器的按住招式（蓄力、持續或重複）；
 ## 沒有按住招式的組照舊重複第一招。按住招式自己一條連段，不會跳到第二段以後。
 func handle_held() -> void:
 	if phase != Phase.NONE or not is_held():
 		return
+	if _is_airborne() and not _entry_move().is_empty():
+		return  # 空中招要自己按，按著不放不會在空中蓄力或連揮
 	if not start_hold():
 		try_attack(false)
 
@@ -247,16 +314,19 @@ func try_attack(continue_combo := true) -> bool:
 		commands.consume()
 		host._start_finisher(target)
 		return true
-	return start_attack(continue_combo and combo_left > 0.0)
+	return start_attack(continue_combo and combo_left > 0.0, _entry_move())
 
 
 ## 開始一段揮擊；近戰武器每揮消耗電量，電量不足（充電中）揮不出去並回傳 false。
-func start_attack(continue_combo: bool) -> bool:
+## entry 是從閃避或空中接進來的招式（見 MeleeSet.LINKS）：取代連段第一下；空中招自己一條，不接地面連段。
+func start_attack(continue_combo: bool, entry := "") -> bool:
 	var weapon := host.loadout.active_weapon()
 	var next_set := MeleeData.set_of(weapon)
-	if next_set != set_in_use:
+	if next_set != set_in_use or not entry.is_empty():
 		continue_combo = false
 	var combo := chain if continue_combo and not chain.is_empty() else next_set.combo(weapon != null and Progression.has_upgrade(weapon, next_set.extension_upgrade()))
+	if not entry.is_empty():
+		combo = [entry] if entry == next_set.link("air") else [entry] + combo.slice(1)
 	# 尾招不能環回首招；整條招式於首招選定。
 	if continue_combo and index >= combo.size() - 1:
 		return false
@@ -306,6 +376,7 @@ func start_attack(continue_combo: bool) -> bool:
 	_recovery_pose_from = POSE_RECOVERY_FROM
 	buffer_left = 0.0
 	combo_left = 0.0
+	dash_link_left = 0.0
 	visual_left = float(attack["windup"]) + float(attack["active"]) + 0.04
 	return true
 
@@ -321,6 +392,9 @@ func _spend_charge(weapon: WeaponData) -> bool:
 ## 每個物理影格推進近戰三段與模組自己的計時器（主角的計時器階段呼叫）。
 func tick(delta: float) -> void:
 	cooldown_left = maxf(0.0, cooldown_left - delta)
+	dash_link_left = maxf(0.0, dash_link_left - delta)
+	if host.is_on_floor():
+		_air_lift_used = false
 	_tick_phase(delta)
 	visual_left = maxf(0.0, visual_left - delta)
 
@@ -338,7 +412,7 @@ func _tick_phase(delta: float) -> void:
 	time += delta
 	match phase:
 		Phase.WINDUP:
-			if time >= float(attack["windup"]) and not _keep_charging():
+			if time >= float(attack["windup"]) and not _keep_charging() and not _keep_plunging():
 				phase = Phase.ACTIVE
 				time = 0.0
 				_strike()
@@ -353,7 +427,7 @@ func _tick_phase(delta: float) -> void:
 					_enter_recovery()
 		Phase.RECOVERY:
 			if buffer_left > 0.0 and is_cancellable() and index < chain.size() - 1:
-				if not start_attack(true):
+				if not start_attack(true, _entry_move() if _is_airborne() else ""):
 					end()
 			elif time >= float(attack["recovery"]):
 				end()
@@ -389,7 +463,8 @@ func end(keep_combo := true) -> void:
 ## 中斷不保留連段；換武器亦不能免費消除尚未承擔的動作時間。
 func interrupt(preserve_risk := false) -> void:
 	var remaining := 0.0
-	if preserve_risk and phase != Phase.NONE:
+	# 打中之後到了可以離開的時間點，換武器就不再多等（命中後接開槍）；揮空照樣付完。
+	if preserve_risk and phase != Phase.NONE and not (landed and phase == Phase.RECOVERY and can_evade()):
 		remaining = float(attack["recovery"])
 		if phase == Phase.WINDUP:
 			remaining += maxf(0.0, float(attack["windup"]) - time) + float(attack["active"])
@@ -410,6 +485,9 @@ func interrupt(preserve_risk := false) -> void:
 func _strike() -> void:
 	var def := attack
 	host.velocity.x += float(swing_facing) * float(def["advance"])
+	if def.has("lift") and not host.is_on_floor() and not _air_lift_used:
+		_air_lift_used = true
+		host.velocity.y = minf(host.velocity.y, -float(def["lift"]))
 	if host._visual != null:
 		host._visual.notify_melee_swing(def.get("trail", {}), host.facing, direction(def))
 	MeleeFx.swing(_chest(), host.global_position, direction(def), float(def["range"]), color_of(def),
@@ -443,6 +521,15 @@ func _keep_charging() -> bool:
 			InputBindings.vibrate(0.15, 0.35, 0.08)
 		return false
 	return is_held()
+
+
+## 下墜：有 plunge 的招式前搖到了人還在空中，就舉著武器往下落，碰到地面才出手。
+func _keep_plunging() -> bool:
+	if not attack.has("plunge") or host.is_on_floor() or time >= float(attack["windup"]) + PLUNGE_MAX_SECONDS:
+		return false
+	host.velocity.y = maxf(host.velocity.y, float(attack["plunge"]))
+	visual_left = maxf(visual_left, float(attack["active"]) + 0.04)
+	return true
 
 
 ## 持續：按住招式的出招到了還按著就一直維持（最多 hold.max 秒），每 hold.interval 秒判定一次（同一個目標每次都能再被打到）；

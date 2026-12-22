@@ -1544,6 +1544,11 @@ func _forward_kinematics() -> void:
 # 3. 手臂 IK 與武器
 # ---------------------------------------------------------------------------
 
+## 立刻放掉還在淡出的專屬動作，手臂馬上歸瞄準管；身體照常平順地回來。
+func drop_action() -> void:
+	_action_w = 0.0
+
+
 ## A shot can arrive before the next visual tick. Sample the new aim against
 ## the current body without consuming any pose, spring, or recoil clocks.
 ## 量的是準星方向的槍口，不含上一發的上揚：子彈從槍口沿準星飛出去，連射時也不會偏。

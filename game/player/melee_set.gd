@@ -6,7 +6,8 @@ extends RefCounted
 
 const FIELDS: PackedStringArray = ["windup", "active", "recovery", "cancel_after", "damage", "range", "advance", "move_scale", "stagger", "impact", "knockback", "event", "trail", "sounds",
 		"shape", "height", "arc_degrees", "min_range", "aim_follow", "sweep", "hitstop", "pose", "impact_fx", "guard_cost",
-		"follow", "hits", "body", "path", "grip", "feedback", "feet", "whip_arc"]  # 最後一行是 NE-277 的完整招式欄位（feet 是 NE-488 的踏步，選用），說明見 MeleeMove
+		"follow", "hits", "body", "path", "grip", "feedback", "feet", "whip_arc",
+		"evade_after", "evade_windup", "lift", "plunge"]  # 最後一行是 NE-277 的完整招式欄位（feet 是 NE-488 的踏步，選用），說明見 MeleeMove；其後是取消與空中（見 _link_field_problems）
 ## Broad authoring bounds, preserving every existing attack's balance values.
 const COMBO_WINDOW_MAX := 2.0
 const NUMERIC_LIMITS := {
@@ -190,7 +191,7 @@ static func definition_problems(raw: Variant, source: String) -> PackedStringArr
 	if not raw is Dictionary or not raw.get("attacks") is Dictionary:
 		return PackedStringArray([source + "/attacks must be an object"])
 	for key: Variant in raw:
-		if not key is String or (key not in ["combo", "combo_window", "attacks", "extension", "idle_sound", "hold", "contact_span", "ready"] and not key.begins_with("_")):
+		if not key is String or (key not in ["combo", "combo_window", "attacks", "extension", "idle_sound", "hold", "contact_span", "ready", "links"] and not key.begins_with("_")):
 			errors.append("%s/%s unknown field" % [source, key])
 	if raw.has("contact_span"):
 		var span: Variant = raw["contact_span"]
@@ -215,6 +216,8 @@ static func definition_problems(raw: Variant, source: String) -> PackedStringArr
 		errors.append_array(_attack_problems(attacks[id], "%s/attacks/%s" % [source, id]))
 	if raw.has("hold"):
 		errors.append_array(_hold_problems(raw.hold, raw, source + "/hold"))
+	if raw.has("links"):
+		errors.append_array(_links_problems(raw.links, raw, source + "/links"))
 	if raw.has("extension"):
 		var extension: Variant = raw.extension
 		if not extension is Dictionary:
@@ -283,6 +286,56 @@ func hold() -> Dictionary:
 	return spec
 
 
+## 從別的動作接進來的招式（NE-237）：links.dash＝閃避中或剛閃避完按近戰（取代連段第一下，之後照常接第二下），
+## links.air＝人在空中時按近戰（自己一招，落地後從第一下重新開始）。沒寫就用連段的第一下。
+const LINKS: PackedStringArray = ["dash", "air"]
+
+
+static func _links_problems(raw: Variant, data: Dictionary, source: String) -> PackedStringArray:
+	var errors := PackedStringArray()
+	if not raw is Dictionary:
+		return PackedStringArray([source + " must be an object"])
+	var combo: Variant = data.get("combo")
+	var extension: Variant = data.get("extension")
+	for key: Variant in raw:
+		if not key is String or not LINKS.has(key):
+			errors.append("%s/%s unknown field" % [source, key])
+			continue
+		var id: Variant = raw[key]
+		if not id is String or not data.attacks.get(id) is Dictionary:
+			errors.append("%s/%s must name a move in attacks" % [source, key])
+		elif (combo is Array and combo.has(id)) or (extension is Dictionary and extension.get("attack") == id):
+			errors.append("%s/%s must be its own move, not a combo step or the paid tail" % [source, key])
+	return errors
+
+
+## kind（LINKS）對應的招式 id；沒有回傳空字串。
+func link(kind: String) -> String:
+	_ensure_loaded()
+	var links: Variant = _data.get("links")
+	return str(links.get(kind, "")) if links is Dictionary else ""
+
+
+## links 用到的全部招式 id（工具與測試逐招檢查用）。
+func link_moves() -> Array:
+	return Array(LINKS).map(link).filter(func(id: String) -> bool: return not id.is_empty())
+
+
+## 選用欄位：evade_after 收招幾秒後可以閃避或起跳離開（揮空也算；不寫＝只有命中後的 cancel_after）、
+## evade_windup 前搖中可以閃避離開（已付的電量不退）、lift 在空中出手時往上托的速度（一次離地只托一次）、
+## plunge 在空中時舉著武器以這個速度下墜，落地才出手。
+static func _link_field_problems(raw: Dictionary, recovery: float, source: String) -> PackedStringArray:
+	var errors := PackedStringArray()
+	if raw.has("evade_after") and (not _number(raw.evade_after) or float(raw.evade_after) < 0.0 or float(raw.evade_after) > recovery):
+		errors.append(source + "/evade_after must be within recovery")
+	if raw.has("evade_windup") and not raw.evade_windup is bool:
+		errors.append(source + "/evade_windup must be boolean")
+	for field: String in ["lift", "plunge"]:
+		if raw.has(field) and (not _number(raw[field]) or float(raw[field]) <= 0.0 or float(raw[field]) > 1000.0):
+			errors.append("%s/%s must be in (0,1000]" % [source, field])
+	return errors
+
+
 ## 按住招式的說明（沒有回傳空字串）。
 func hold_hint() -> String:
 	return str(hold().get("hint", ""))
@@ -298,6 +351,8 @@ static func _tail_role_problems(raw: Variant, source: String) -> PackedStringArr
 		errors.append(source + "/guard_cost tail must have a positive cost within the supported bound")
 	if not _number(raw.get("cancel_after")) or not _number(raw.get("recovery")) or raw.cancel_after != raw.recovery:
 		errors.append(source + "/cancel_after tail must pay full recovery")
+	if raw.has("evade_after") or raw.has("evade_windup"):
+		errors.append(source + "/evade fields are not allowed on a paid tail")
 	return errors
 
 
@@ -369,6 +424,7 @@ static func _attack_problems(raw: Variant, source: String) -> PackedStringArray:
 			if key not in ["swing", "hit"] or not d.sounds[key] is String or not Sfx.has_named(StringName(d.sounds[key])):
 				errors.append("%s/sounds/%s unknown sound" % [source, key])
 	errors.append_array(MeleeMove.problems(raw, source))
+	errors.append_array(_link_field_problems(raw, float(d.recovery), source))
 	if not raw.get("trail") is Dictionary:
 		errors.append(source + "/trail must be an object")
 	else:

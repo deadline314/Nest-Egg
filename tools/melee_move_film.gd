@@ -58,6 +58,7 @@ func _run() -> void:
 		# 按住招式（NE-277 之後才有）：一樣從頭播到尾拍（蓄力與持續在這裡不按住，看的是招式本身的四段）。
 		if set.has_method(&"hold") and not (set.call(&"hold") as Dictionary).is_empty():
 			moves.append(str((set.call(&"hold") as Dictionary)["attack"]))
+		moves.append_array(set.link_moves())
 		var sheet := Image.create(CELL.x * SAMPLES.size(), CELL.y * moves.size(), false, Image.FORMAT_RGBA8)
 		for row in moves.size():
 			await _film_move(weapon, set, str(moves[row]), camera, sheet, row)

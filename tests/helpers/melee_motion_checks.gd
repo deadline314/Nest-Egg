@@ -20,6 +20,8 @@ const LIMITS := {
 	"reach_short": 0.85,
 	"reach_long": 1.3,
 	"reach_slack": 10.0,
+	"zigzags": 3,          # 軟鞭折成鋸齒的地方（一格裡幾處）
+	"sink": 3.0,
 }
 
 
@@ -37,6 +39,7 @@ static func sample(player: Player, phase: String, progress: float, origin: Vecto
 			frame["pos"][str(bone)] = [snappedf(local.x * facing, 0.01), snappedf(local.y, 0.01)]
 	var tip := held.tip_point() - player.global_position
 	frame["tip"] = [snappedf(tip.x * facing, 0.01), snappedf(tip.y, 0.01)]
+	frame["zigzags"] = held.whip().zigzags() if held.whip() != null and held.whip().is_laid() else 0
 	frame["weapon"] = snappedf(rad_to_deg(held.angle()), 0.01)
 	if player.melee.phase == MeleeModule.Phase.ACTIVE:
 		var chest := player.global_position + Vector2(0.0, -Player.BODY_SIZE.y * 0.55)
@@ -96,6 +99,8 @@ static func summarize(frames: Array) -> Dictionary:
 	var second_gap := -1.0
 	var reach := 0.0
 	# 踩地：這隻腳的踝離它在整段裡最低的高度 1 像素以內（踝本來就在鞋底上方幾像素）。
+	var sink := 0.0
+	var zigzags := 0
 	var ankle_low: Array[float] = [INF, INF]
 	for f: Dictionary in frames:
 		for k in mini(2, f["feet"].size()):
@@ -112,6 +117,8 @@ static func summarize(frames: Array) -> Dictionary:
 				hip_y = Vector2(minf(hip_y.x, f["pos"]["hip"][1]), maxf(hip_y.y, f["pos"]["hip"][1]))
 			grip_gap = maxf(grip_gap, float(f["grip_gap"]))
 			reach = maxf(reach, float(f.get("reach", 0.0)))
+			zigzags = maxi(zigzags, int(f.get("zigzags", 0)))
+			sink = maxf(sink, float(f["tip"][1]))
 			second_gap = maxf(second_gap, float(f["second_gap"]))
 		if i > 0:
 			var g: Dictionary = frames[i - 1]
@@ -153,7 +160,7 @@ static func summarize(frames: Array) -> Dictionary:
 	if peak_phase == "windup" and peak + 1 < phases.size() and phases[peak + 1] == "active":
 		peak_phase = "active"
 	return {"frames": counts, "rom": rom, "hip": {"x": snappedf(hip_x.y - hip_x.x, 0.1), "y": snappedf(hip_y.y - hip_y.x, 0.1)},
-			"tip_peak": peak_phase, "tip_peak_px": snappedf(top, 0.1), "tip_stalls": stalls,
+			"sink": snappedf(sink, 0.1), "zigzags": zigzags, "tip_peak": peak_phase, "tip_peak_px": snappedf(top, 0.1), "tip_stalls": stalls,
 			"anticip": anticip, "slide": snappedf(slide, 0.1), "handoff": handoff_jerk(frames),
 			"grip_gap": snappedf(grip_gap, 0.01), "second_gap": snappedf(second_gap, 0.01), "reach": snappedf(reach, 0.1)}
 
@@ -226,6 +233,10 @@ static func path_stops(attack: Dictionary) -> int:
 static func problems(summary: Dictionary, hits: int, two_handed: bool, hit_range := 0.0, loop := false) -> PackedStringArray:
 	var out := PackedStringArray()
 	var reach := float(summary.get("reach", 0.0))
+	if int(summary.get("zigzags", 0)) > LIMITS["zigzags"]:
+		out.append("whip folds into a zigzag at %d places" % int(summary["zigzags"]))
+	if float(summary.get("sink", 0.0)) > LIMITS["sink"]:
+		out.append("weapon tip goes %.1f px into the floor" % float(summary["sink"]))
 	if hit_range > 0.0 and (reach < hit_range * LIMITS["reach_short"] or reach > maxf(hit_range * LIMITS["reach_long"], hit_range + LIMITS["reach_slack"])):
 		out.append("weapon reaches %.1f px for a %.0f px hit range" % [reach, hit_range])
 	var rom: Dictionary = summary["rom"]

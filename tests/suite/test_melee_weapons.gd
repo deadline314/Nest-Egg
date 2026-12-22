@@ -5,6 +5,9 @@ extends EnemySuiteBase
 
 const WEAPONS: Array[String] = ["melee_dagger", "melee_blade", "melee_maul", "melee_glaive", "melee_whip"]
 
+## 已經有閃避接攻擊與空中招的武器。
+const LINKED_WEAPONS: Array[String] = ["melee_blade", "melee_dagger", "melee_maul", "melee_glaive", "melee_whip"]
+
 # Observe the real process-mode transition. A short stop can begin and
 # end between physics_frame samples when a host frame runs long.
 class GuardHitstopObserver extends Node:
@@ -60,6 +63,9 @@ func run() -> void:
 	await _test_tail_contacts()
 	await _test_whiff_and_reduced_feedback()
 	await _test_multi_target_hitstop()
+	_test_link_data()
+	await _test_dash_and_air_links()
+	await _test_evade_windows()
 	await _test_motion_quality()
 	AimInput.using_gamepad = false
 
@@ -1360,6 +1366,143 @@ func _test_frozen_paid_tail_refusal() -> void:
 const MOTION_WEAPONS: Array[String] = ["melee_dagger", "melee_blade", "melee_glaive", "melee_maul", "melee_whip"]
 
 
+## 閃避與空中接招的資料（NE-237）：每把武器兩招都有、名稱對得到、格式完整；寫錯時檢查要指出是哪一欄。
+func _test_link_data() -> void:
+	for id in LINKED_WEAPONS:
+		var set := MeleeData.set_of(_weapon(id))
+		check(set.link_moves().size() == MeleeSet.LINKS.size(), "%s has its own move out of a dash and in the air" % id)
+	var raw: Dictionary = (load("res://data/melee/thermal_blade.json") as JSON).data.duplicate(true)
+	raw["links"] = {"dash": "cut_1", "roof": "fall_cut"}
+	raw["attacks"]["cut_1"]["evade_after"] = 9.0
+	raw["attacks"]["lunge"]["evade_windup"] = true
+	var problems := MeleeSet.definition_problems(raw, "test")
+	for text: String in ["test/links/dash must be its own move", "test/links/roof unknown", "test/attacks/cut_1/evade_after", "test/attacks/lunge/evade fields"]:
+		check(_mentions(problems, text), "broken link data is reported: %s" % text)
+
+
+func _until(condition: Callable, limit := 90) -> int:
+	var frames := 0
+	while not condition.call() and frames < limit:
+		await physics_frames(1)
+		frames += 1
+	return frames
+
+
+func _test_dash_and_air_links() -> void:
+	for id in LINKED_WEAPONS:
+		await open_level(10.0)
+		var player := _arm(id)
+		var set := MeleeData.set_of(_weapon(id))
+		await physics_frames(3)
+		# 閃避一開始就按近戰：閃避先走，尾段才出手，出的是閃避接攻擊那一招；之後接連段第二下。
+		player._try_dash(1.0)
+		_event_tap(&"melee")
+		check(player.state == Player.State.DASH and player._melee_phase == Player.MeleePhase.NONE, "%s: an early press does not cut the dash short" % id)
+		var waited: int = await _until(func() -> bool: return player._melee_phase != Player.MeleePhase.NONE, 20)
+		check(waited < 14 and player.melee_pose() == str(set.attack(set.link("dash"))["pose"]) and player._melee_index == 0,
+				"%s: the press comes out as the dash move at the end of the dash (%d frames)" % [id, waited])
+		await _until(func() -> bool: return player._melee_phase == Player.MeleePhase.RECOVERY)
+		while player._melee_phase == Player.MeleePhase.RECOVERY and player._melee_time < float(player._melee_attack["recovery"]) - 0.08:
+			await physics_frames(1)
+		if set.combo().size() > 1:
+			_event_tap(&"melee")
+			await _until(func() -> bool: return player._melee_index == 1, 20)
+			check(player._melee_index == 1 and player.melee_pose() == str(set.attack(str(set.combo()[1]))["pose"]), "%s: the dash move leads into the second step of the combo" % id)
+		await _finish_swing(player)
+		await physics_frames(int(set.combo_window() * 60.0) + 5)
+		# 敵人就在前面：到打得到的距離就出手，不會穿過他才揮。
+		var reach := float(set.attack(set.link("dash"))["range"])
+		for far: float in [0.75, 1.3]:
+			player.loadout.reset(_weapon(id))
+			player._dash_cooldown_left = 0.0
+			player._melee_cooldown_left = 0.0
+			player.facing = 1
+			var near := _dummy(reach * far)
+			await physics_frames(2)
+			var near_hp := near.health.current
+			player._try_dash(1.0)
+			_event_tap(&"melee")
+			await _until(func() -> bool: return player._melee_phase == Player.MeleePhase.ACTIVE, 40)
+			check(player.global_position.x < near.global_position.x, "%s: a dash into a foe %d px away strikes before running through it" % [id, reach * far])
+			await _until(func() -> bool: return player._melee_phase == Player.MeleePhase.RECOVERY, 40)
+			check(near.health.current < near_hp or near.is_dying(), "%s: the dash move hits a foe %d px away" % [id, reach * far])
+			near.queue_free()
+			await _finish_swing(player)
+			await physics_frames(int(set.combo_window() * 60.0) + 5)
+		# 跳起來按近戰：空中招；輕招只托一次，重招舉著落到地面才打出去。
+		player.loadout.reset(_weapon(id))
+		player._melee_cooldown_left = 0.0
+		player.velocity.y = -player.tuning.jump_velocity
+		await physics_frames(4)
+		player._coyote_left = 0.0  # 真的起跳會清掉這段時間；這裡是直接給速度
+		_event_tap(&"melee")
+		await _until(func() -> bool: return player._melee_phase != Player.MeleePhase.NONE, 10)
+		var air := set.attack(set.link("air"))
+		check(player.melee_pose() == str(air["pose"]), "%s: a press in the air is the air move" % id)
+		if air.has("plunge"):
+			var early := [false]
+			await _until(func() -> bool:
+				early[0] = early[0] or (player._melee_phase == Player.MeleePhase.ACTIVE and not player.is_on_floor())
+				return player._melee_phase == Player.MeleePhase.ACTIVE)
+			check(player.is_on_floor() and not early[0], "%s: the plunge strikes on landing, not in the air" % id)
+		elif air.has("lift"):
+			await _until(func() -> bool: return player._melee_phase == Player.MeleePhase.ACTIVE)
+			check(player.velocity.y <= -float(air["lift"]) + 40.0, "%s: the first air swing holds the body up" % id)
+			player._end_melee(false)
+			player.velocity.y = 100.0
+			player._try_melee()
+			await _until(func() -> bool: return player._melee_phase == Player.MeleePhase.ACTIVE or player.is_on_floor())
+			check(player.velocity.y > 0.0 or player.is_on_floor(), "%s: a second air swing cannot hover" % id)
+		await _until(func() -> bool: return player.is_on_floor())
+		await _finish_swing(player)
+		await end_level(level)
+
+
+## 取消點（NE-237）：揮空也有閃避的時間點，但不能更早；命中後換槍可以馬上開火，揮空換槍照樣要等。
+func _test_evade_windows() -> void:
+	await open_level(10.0)
+	var player := _arm("melee_blade")
+	await physics_frames(3)
+	player._try_melee()
+	await physics_frames(1)
+	player._try_dash(-1.0)
+	check(player.state == Player.State.DASH and player._melee_phase == Player.MeleePhase.NONE, "a light swing can be dodged out of during its windup")
+	await _until(func() -> bool: return player.state == Player.State.NORMAL)
+	await physics_frames(40)
+	player._try_melee()
+	var after := float(player._melee_attack["evade_after"])
+	await _until(func() -> bool: return player._melee_phase == Player.MeleePhase.ACTIVE)
+	player._try_dash(1.0)
+	check(player.state != Player.State.DASH and player._dash_buffer_left > 0.0, "a dodge pressed during the strike waits")
+	var spent := [0.0]
+	await _until(func() -> bool:
+		if player._melee_phase == Player.MeleePhase.RECOVERY:
+			spent[0] = player._melee_time
+		return player.state == Player.State.DASH)
+	check(player.state == Player.State.DASH and spent[0] >= after - 0.04, "a miss lets the buffered dodge out at its own point (%.2f of %.2f)" % [spent[0], after])
+	await end_level(level)
+	for hit: bool in [true, false]:
+		await open_level(10.0)
+		player = _arm("melee_blade")
+		if hit:
+			_dummy(20.0)
+		await physics_frames(3)
+		player._try_melee()
+		await _until(func() -> bool: return player._melee_phase == Player.MeleePhase.RECOVERY and player.melee.can_evade())
+		player.loadout.select(0)
+		check((player._melee_cooldown_left <= 0.0) == hit, "switching to the gun after a %s" % ("hit costs nothing more" if hit else "miss still pays the rest"))
+		Fx.thaw_all()
+		if hit:
+			var visual := player._visual
+			await physics_frames(1)
+			_aim(player, Vector2.RIGHT)
+			visual.set_weapon_visual(player.visual_id_of_active_weapon())
+			visual.firing_muzzle()
+			var barrel := visual.rig.weapon_root().global_transform.x.normalized()
+			check(absf(barrel.angle()) < 0.12, "the first shot after a melee hit leaves a raised gun (%.2f rad off)" % barrel.angle())
+		await end_level(level)
+
+
 func _test_motion_quality() -> void:
 	await open_level(10.0)
 	# 一個畫面只跑一個物理步：每一格都取得到樣，速度與跳格才量得準（和逐格量測工具相同）。
@@ -1370,6 +1513,8 @@ func _test_motion_quality() -> void:
 		var moves: Array = set.combo(true)
 		if not set.hold().is_empty():
 			moves.append(str(set.hold()["attack"]))
+		if not set.link("dash").is_empty():
+			moves.append(set.link("dash"))
 		for move: Variant in moves:
 			for facing: int in [1, -1]:
 				var result := await _motion_trace(id, set, str(move), facing, "")
@@ -1430,5 +1575,7 @@ func _motion_trace(id: String, set: MeleeSet, move: String, facing: int, negativ
 	_aim(player, Vector2.RIGHT)
 	var summary := MeleeMotionChecks.summarize(frames)
 	summary["path_stops"] = MeleeMotionChecks.path_stops(attack)
+	if attack.has("lift"):
+		summary["sink"] = 0.0  # 輕武器的空中招在這裡是站著量的，砍到腳下是本來的動作；落地才砸的招照樣檢查
 	return MeleeMotionChecks.problems(summary, MeleeMove.hits(attack).size(), MeleeMove.hands(attack) == 2, float(attack["range"]),
 			bool(set.hold().get("loop", false)) and str(set.hold().get("attack", "")) == move)

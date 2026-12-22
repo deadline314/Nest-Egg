@@ -4083,6 +4083,776 @@
         }
       ]
     },
+    "rin.melee_thermal_blade_rush_cut": {
+      "duration": 0.415,
+      "skip_ik": true,
+      "blend": 60,
+      "interp": "cubic",
+      "sharpness": 60,
+      "keys": [
+        {
+          "t": 0.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3,
+            "arm_back_upper": 0.2,
+            "arm_back_lower": -0.25
+          }
+        },
+        {
+          "t": 0.28,
+          "stop": true,
+          "hip_x": -1.0,
+          "hip_y": 4.6,
+          "bones": {
+            "hip": 0.14,
+            "chest": 0.3,
+            "head": -0.26,
+            "arm_back_upper": -0.3,
+            "arm_back_lower": -1.3
+          }
+        },
+        {
+          "t": 0.42,
+          "hip_x": 4.5,
+          "hip_y": 5.0,
+          "bones": {
+            "hip": 0.18
+          }
+        },
+        {
+          "t": 0.5,
+          "bones": {
+            "chest": 0.36,
+            "head": -0.32,
+            "arm_back_upper": 0.85,
+            "arm_back_lower": -0.9
+          }
+        },
+        {
+          "t": 0.74,
+          "hip_x": 4.0,
+          "hip_y": 3.2,
+          "bones": {
+            "hip": 0.12,
+            "chest": 0.24,
+            "head": -0.2,
+            "arm_back_upper": 0.9,
+            "arm_back_lower": -0.8
+          }
+        },
+        {
+          "t": 1.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3,
+            "arm_back_upper": 0.2,
+            "arm_back_lower": -0.25
+          }
+        }
+      ]
+    },
+    "rin.melee_thermal_blade_fall_cut": {
+      "duration": 0.4,
+      "skip_ik": true,
+      "blend": 60,
+      "interp": "cubic",
+      "sharpness": 60,
+      "keys": [
+        {
+          "t": 0.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3,
+            "arm_back_upper": 0.2,
+            "arm_back_lower": -0.25
+          }
+        },
+        {
+          "t": 0.3,
+          "stop": true,
+          "hip_x": -1.0,
+          "hip_y": -0.6,
+          "bones": {
+            "hip": -0.1,
+            "chest": -0.2,
+            "head": 0.12,
+            "arm_back_upper": -1.1,
+            "arm_back_lower": -0.7
+          }
+        },
+        {
+          "t": 0.42,
+          "hip_x": 1.5,
+          "hip_y": 0.6,
+          "bones": {
+            "hip": 0.14
+          }
+        },
+        {
+          "t": 0.5,
+          "bones": {
+            "chest": 0.4,
+            "head": -0.24,
+            "arm_back_upper": 0.7,
+            "arm_back_lower": -1.2
+          }
+        },
+        {
+          "t": 0.76,
+          "hip_x": 1.5,
+          "hip_y": 0.8,
+          "bones": {
+            "hip": 0.14,
+            "chest": 0.42,
+            "head": -0.26,
+            "arm_back_upper": 0.8,
+            "arm_back_lower": -1.2
+          }
+        },
+        {
+          "t": 1.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3,
+            "arm_back_upper": 0.2,
+            "arm_back_lower": -0.25
+          }
+        }
+      ]
+    },
+    "rin.melee_mono_dagger_rush_stab": {
+      "duration": 0.26,
+      "skip_ik": true,
+      "blend": 60,
+      "interp": "cubic",
+      "sharpness": 60,
+      "keys": [
+        {
+          "t": 0.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3,
+            "arm_back_upper": 0.2,
+            "arm_back_lower": -0.25
+          }
+        },
+        {
+          "t": 0.22,
+          "stop": true,
+          "hip_x": -1.0,
+          "hip_y": 4.0,
+          "bones": {
+            "hip": 0.1,
+            "chest": 0.24,
+            "head": -0.22,
+            "arm_back_upper": -0.5,
+            "arm_back_lower": -1.2
+          }
+        },
+        {
+          "t": 0.42,
+          "hip_x": 4.0,
+          "hip_y": 4.6,
+          "bones": {
+            "hip": 0.18
+          }
+        },
+        {
+          "t": 0.5,
+          "bones": {
+            "chest": 0.32,
+            "head": -0.28,
+            "arm_back_upper": 0.8,
+            "arm_back_lower": -1.2
+          }
+        },
+        {
+          "t": 0.72,
+          "hip_x": 4.0,
+          "hip_y": 3.6,
+          "bones": {
+            "hip": 0.14,
+            "chest": 0.3,
+            "head": -0.26,
+            "arm_back_upper": 0.8,
+            "arm_back_lower": -1.2
+          }
+        },
+        {
+          "t": 1.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3,
+            "arm_back_upper": 0.2,
+            "arm_back_lower": -0.25
+          }
+        }
+      ]
+    },
+    "rin.melee_mono_dagger_drop_stab": {
+      "duration": 0.28,
+      "skip_ik": true,
+      "blend": 60,
+      "interp": "cubic",
+      "sharpness": 60,
+      "keys": [
+        {
+          "t": 0.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3,
+            "arm_back_upper": 0.2,
+            "arm_back_lower": -0.25
+          }
+        },
+        {
+          "t": 0.28,
+          "stop": true,
+          "hip_x": -0.8,
+          "hip_y": -0.4,
+          "bones": {
+            "hip": -0.06,
+            "chest": -0.14,
+            "head": 0.1,
+            "arm_back_upper": -0.7,
+            "arm_back_lower": -1.1
+          }
+        },
+        {
+          "t": 0.42,
+          "hip_x": 1.4,
+          "hip_y": 0.6,
+          "bones": {
+            "hip": 0.12
+          }
+        },
+        {
+          "t": 0.5,
+          "bones": {
+            "chest": 0.34,
+            "head": -0.22,
+            "arm_back_upper": 0.6,
+            "arm_back_lower": -1.4
+          }
+        },
+        {
+          "t": 0.74,
+          "hip_x": 1.4,
+          "hip_y": 0.8,
+          "bones": {
+            "hip": 0.12,
+            "chest": 0.36,
+            "head": -0.24,
+            "arm_back_upper": 0.7,
+            "arm_back_lower": -1.4
+          }
+        },
+        {
+          "t": 1.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3,
+            "arm_back_upper": 0.2,
+            "arm_back_lower": -0.25
+          }
+        }
+      ]
+    },
+    "rin.melee_hydraulic_maul_ram": {
+      "duration": 0.72,
+      "skip_ik": true,
+      "blend": 60,
+      "interp": "cubic",
+      "sharpness": 60,
+      "keys": [
+        {
+          "t": 0.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3
+          }
+        },
+        {
+          "t": 0.28,
+          "stop": true,
+          "hip_x": -2.0,
+          "hip_y": 4.4,
+          "bones": {
+            "hip": 0.1,
+            "chest": 0.2,
+            "head": -0.2
+          }
+        },
+        {
+          "t": 0.43,
+          "hip_x": 6.0,
+          "hip_y": 5.6,
+          "bones": {
+            "hip": 0.2
+          }
+        },
+        {
+          "t": 0.52,
+          "bones": {
+            "chest": 0.36,
+            "head": -0.32
+          }
+        },
+        {
+          "t": 0.8,
+          "hip_x": 6.0,
+          "hip_y": 5.0,
+          "bones": {
+            "hip": 0.18,
+            "chest": 0.36,
+            "head": -0.3
+          }
+        },
+        {
+          "t": 1.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3
+          }
+        }
+      ]
+    },
+    "rin.melee_hydraulic_maul_drop_hammer": {
+      "duration": 0.9,
+      "skip_ik": true,
+      "blend": 60,
+      "interp": "cubic",
+      "sharpness": 60,
+      "keys": [
+        {
+          "t": 0.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3
+          }
+        },
+        {
+          "t": 0.36,
+          "stop": true,
+          "hip_x": -1.6,
+          "hip_y": -1.0,
+          "bones": {
+            "hip": -0.1,
+            "chest": -0.28,
+            "head": 0.2
+          }
+        },
+        {
+          "t": 0.45,
+          "hip_x": 3.0,
+          "hip_y": 8.6,
+          "bones": {
+            "hip": 0.2
+          }
+        },
+        {
+          "t": 0.52,
+          "bones": {
+            "chest": 0.56,
+            "head": -0.36
+          }
+        },
+        {
+          "t": 0.84,
+          "hip_x": 3.2,
+          "hip_y": 9.0,
+          "bones": {
+            "hip": 0.2,
+            "chest": 0.58,
+            "head": -0.38
+          }
+        },
+        {
+          "t": 1.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3
+          }
+        }
+      ]
+    },
+    "rin.melee_ion_glaive_slide_thrust": {
+      "duration": 0.5,
+      "skip_ik": true,
+      "blend": 60,
+      "interp": "cubic",
+      "sharpness": 60,
+      "keys": [
+        {
+          "t": 0.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3
+          }
+        },
+        {
+          "t": 0.28,
+          "stop": true,
+          "hip_x": -2.0,
+          "hip_y": 4.6,
+          "bones": {
+            "hip": 0.06,
+            "chest": 0.16,
+            "head": -0.16
+          }
+        },
+        {
+          "t": 0.42,
+          "hip_x": 8.0,
+          "hip_y": 5.4,
+          "bones": {
+            "hip": 0.14
+          }
+        },
+        {
+          "t": 0.5,
+          "bones": {
+            "chest": 0.32,
+            "head": -0.28
+          }
+        },
+        {
+          "t": 0.72,
+          "hip_x": 8.5,
+          "hip_y": 5.2,
+          "bones": {
+            "hip": 0.14,
+            "chest": 0.34,
+            "head": -0.3
+          }
+        },
+        {
+          "t": 1.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3
+          }
+        }
+      ]
+    },
+    "rin.melee_ion_glaive_air_sweep": {
+      "duration": 0.55,
+      "skip_ik": true,
+      "blend": 60,
+      "interp": "cubic",
+      "sharpness": 60,
+      "keys": [
+        {
+          "t": 0.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3
+          }
+        },
+        {
+          "t": 0.3,
+          "stop": true,
+          "hip_x": -1.2,
+          "hip_y": -0.4,
+          "bones": {
+            "hip": -0.08,
+            "chest": -0.2,
+            "head": 0.12
+          }
+        },
+        {
+          "t": 0.42,
+          "hip_x": 1.8,
+          "hip_y": 0.8,
+          "bones": {
+            "hip": 0.14
+          }
+        },
+        {
+          "t": 0.5,
+          "bones": {
+            "chest": 0.38,
+            "head": -0.24
+          }
+        },
+        {
+          "t": 0.75,
+          "hip_x": 1.8,
+          "hip_y": 1.0,
+          "bones": {
+            "hip": 0.14,
+            "chest": 0.4,
+            "head": -0.26
+          }
+        },
+        {
+          "t": 1.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3
+          }
+        }
+      ]
+    },
+    "rin.melee_mono_whip_hook_lash": {
+      "duration": 0.56,
+      "skip_ik": true,
+      "blend": 60,
+      "interp": "cubic",
+      "sharpness": 60,
+      "keys": [
+        {
+          "t": 0.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3,
+            "arm_back_upper": 0.2,
+            "arm_back_lower": -0.25
+          }
+        },
+        {
+          "t": 0.3,
+          "stop": true,
+          "hip_x": -1.0,
+          "hip_y": 4.4,
+          "bones": {
+            "hip": 0.1,
+            "chest": 0.28,
+            "head": -0.24,
+            "arm_back_upper": 0.4,
+            "arm_back_lower": -0.6
+          }
+        },
+        {
+          "t": 0.42,
+          "hip_x": 3.4,
+          "hip_y": 3.4,
+          "bones": {
+            "hip": 0.06
+          }
+        },
+        {
+          "t": 0.48,
+          "bones": {
+            "chest": 0.02,
+            "head": -0.02,
+            "arm_back_upper": -0.4,
+            "arm_back_lower": -0.9
+          }
+        },
+        {
+          "t": 0.74,
+          "hip_x": 0.4,
+          "hip_y": 1.6,
+          "bones": {
+            "hip": -0.06,
+            "chest": -0.12,
+            "head": 0.08,
+            "arm_back_upper": -0.6,
+            "arm_back_lower": -0.9
+          }
+        },
+        {
+          "t": 1.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3,
+            "arm_back_upper": 0.2,
+            "arm_back_lower": -0.25
+          }
+        }
+      ]
+    },
+    "rin.melee_mono_whip_air_lash": {
+      "duration": 0.59,
+      "skip_ik": true,
+      "blend": 60,
+      "interp": "cubic",
+      "sharpness": 60,
+      "keys": [
+        {
+          "t": 0.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3,
+            "arm_back_upper": 0.2,
+            "arm_back_lower": -0.25
+          }
+        },
+        {
+          "t": 0.31,
+          "stop": true,
+          "hip_x": -1.2,
+          "hip_y": -0.4,
+          "bones": {
+            "hip": -0.08,
+            "chest": -0.18,
+            "head": 0.12,
+            "arm_back_upper": -0.7,
+            "arm_back_lower": -0.8
+          }
+        },
+        {
+          "t": 0.42,
+          "hip_x": 1.6,
+          "hip_y": 0.6,
+          "bones": {
+            "hip": 0.12
+          }
+        },
+        {
+          "t": 0.48,
+          "bones": {
+            "chest": 0.34,
+            "head": -0.24,
+            "arm_back_upper": 0.7,
+            "arm_back_lower": -1.3
+          }
+        },
+        {
+          "t": 0.72,
+          "hip_x": 1.6,
+          "hip_y": 0.8,
+          "bones": {
+            "hip": 0.12,
+            "chest": 0.36,
+            "head": -0.26,
+            "arm_back_upper": 0.75,
+            "arm_back_lower": -1.3
+          }
+        },
+        {
+          "t": 1.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3,
+            "arm_back_upper": 0.2,
+            "arm_back_lower": -0.25
+          }
+        }
+      ]
+    },
     "thorn.shove_ready": {
       "duration": 0.6,
       "skip_ik": true,
