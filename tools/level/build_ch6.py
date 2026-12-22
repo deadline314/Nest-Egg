@@ -27,6 +27,7 @@ LOCK_TEXT = "先到廣場喇叭和蘇確認維修路線。"
 ROOF_GATE = "ch6_ali_rain_arrival_resolved"
 ROOF_LOCK = "雨巷那邊的事還沒了結。"
 LADDER_LOCK = "檢修梯從屋頂那一側鎖著。"
+ROOF_FIGHT = "ch6_roof_fight"   # 棘開打後樓梯間的門與檢修梯都上鎖，打完才開（NE-560）
 BOARD_COL = 51         # 廣場大螢幕（廣播牌）的左緣
 PORTALS = (
     ("ⅰ", "plaza_phone", "ch5_phone_alley", "phone_plaza", "hidden", "", "",
@@ -121,6 +122,9 @@ def configure():
     # 檢修梯：屋頂那一端只留互動範圍，畫面是收起上鎖的梯子擺設（⤉）；前庭那一端沿廣播站外牆爬上去（⤈）。
     for glyph in ("⤉", "⤈"):
         kit.PORTALS[glyph].update(w=20, h=40 if glyph == "⤉" else 152)
+    for glyph in ("⇓", "⤉"):
+        kit.PORTALS[glyph]["shut"] = ROOF_FIGHT
+    kit.RES["⍋"] = "res://data/enemies/thorn.tres"
     for glyph, name, label, _, _, _, (zh, en, ja) in OBJECTS:
         key = f"{PREFIX}_{name}"
         TRANSLATIONS[zh] = (en, ja)
@@ -191,7 +195,7 @@ def plaza(people):
 
 
 def roof():
-    """H19 廣播站屋頂（BG-136，劇本 6.06）：只做場地；棘的戰鬥是 NE-560，入口、結算與檢修梯開關是 NE-567。"""
+    """H19 廣播站屋頂（BG-136，劇本 6.06）：場地與守在中段的棘（NE-560）；入口、結算與檢修梯開關是 NE-567。"""
     room = kit.Area("broadcast_roof", "廣播站屋頂", 86, GROUND)
     # 廣播站是這一帶最高的樓：四周只有到腰的女兒牆和暴雨的天空（背景圖也是這樣）。
     room.buildings = [(0, "street_parapet", "0" * 22, [], "0" * 22)]
@@ -224,6 +228,7 @@ def roof():
     room.prop("broadcast_roof__puddle_red", 35, y=GROUND - 1, support="ground")       # 乾踏板之間的低處積水，映著天線的紅燈
     room.platform(31, 46, 15)
     room.prop("broadcast_roof__generator_unit", 36, y=GROUND - 1, support="ground")
+    room.stand(37, "⍋")   # 守衛長棘
     room.prop("broadcast_roof__exhaust_vent", 44, y=GROUND - 1, support="ground")
     room.block(48, 52, 18, 19)
     room.block(53, 53, 19, 19)

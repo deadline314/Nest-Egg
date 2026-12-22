@@ -1,16 +1,18 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=9 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="3_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/alley_calm.tres" id="4_alley_calm"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch6_broadcast_roof.tres" id="5_ch6_broadcast_roof"]
+[ext_resource type="Resource" path="res://data/enemies/thorn.tres" id="3_thorn"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="4_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/alley_calm.tres" id="5_alley_calm"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch6_broadcast_roof.tres" id="6_ch6_broadcast_roof"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_portal_data")
 id = &"roof_relay"
 target_level = "res://data/levels/ch6_broadcast_outside.tres"
 target_portal = &"relay_roof"
+shut_channel = &"ch6_roof_fight"
 prompt = "{interact} 下樓回前庭"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Go down to the relay yard", "ja": "{interact} 中継所前庭へ下りる"})
 width = 30
@@ -23,6 +25,7 @@ id = &"roof_ladder"
 target_level = "res://data/levels/ch6_broadcast_outside.tres"
 target_portal = &"relay_ladder"
 requires_flag = &"ch6_ali_rain_arrival_resolved"
+shut_channel = &"ch6_roof_fight"
 locked_text = "檢修梯從屋頂那一側鎖著。"
 localized_locked_text = Dictionary[String, String]({"en": "The service ladder is locked from the roof side.", "ja": "点検梯子は屋上側から鍵がかかっている。"})
 prompt = "{interact} 爬檢修梯下去"
@@ -32,10 +35,10 @@ height = 40
 style = "hidden"
 
 [sub_resource type="Resource" id="Resource_2"]
-script = ExtResource("3_lighting_zone")
+script = ExtResource("4_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("4_alley_calm")
+profile = ExtResource("5_alley_calm")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -46,14 +49,15 @@ tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "⇓": SubResource("Resource_0"),
+"⍋": ExtResource("3_thorn"),
 "⤉": SubResource("Resource_1")
 })
 hints = PackedStringArray()
 chapter = &"ch6_unmooring"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("5_ch6_broadcast_roof")
+environment = ExtResource("6_ch6_broadcast_roof")
 layout_path = "res://data/levels/ch6_broadcast_roof_map.json"
-lighting_zones = Array[ExtResource("3_lighting_zone")]([SubResource("Resource_2")])
+lighting_zones = Array[ExtResource("4_lighting_zone")]([SubResource("Resource_2")])
 story_triggers = PackedStringArray()
 death_credit_cap = 250

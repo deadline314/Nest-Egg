@@ -59,8 +59,6 @@ func _open(fight: Dictionary) -> void:
 	player = level.player
 	player.health.setup(9999, 0.0)
 	AimInput.set_virtual_gamepad(player, true)
-	if _find(str(fight["boss"])) == null:
-		BossJump.spawn_unplaced(level, fight)
 	if level.hud != null and level.hud.quest_guidance != null:
 		level.hud.quest_guidance.visible = false
 	await wait(TITLE_CARD_TIME)

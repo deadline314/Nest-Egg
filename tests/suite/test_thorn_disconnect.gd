@@ -10,12 +10,35 @@ var _ended: Array = []
 func run() -> void:
 	await _open()
 	_boss.resolved.connect(func(outcome: StringName, reads: int) -> void: _ended.append([outcome, reads]))
+	await _test_porch()
 	await _test_truce()
 	await _test_box()
 	await end_level(_level)
 	await _open()
 	await _test_no_box()
+	await _test_resume()
 	await end_level(_level)
+
+
+## 開打後樓梯間的門與檢修梯鎖上，不掛提示；退回避雨棚他就停手走回原位，兩邊都打不到，回來再繼續打。
+func _test_porch() -> void:
+	var door: Portal = _level._portals[&"roof_relay"]
+	var ladder: Portal = _level._portals[&"roof_ladder"]
+	check(door.is_open(), "the stairwell door is open before the fight")
+	_place(24.0)
+	check(await wait_state(_boss, &"idle", 240), "he wakes when she walks up")
+	check(not door.is_open() and not ladder.is_open(), "the door and the ladder lock when the fight starts")
+	_place(3.0)
+	await physics_frames(4)
+	check(door.interaction_available() and not door._prompt.reach_check.call() and not door.try_use(), "the locked door shows no prompt and does not open")
+	check(await wait_state(_boss, &"truce", 600), "he stops when she goes back under the shelter")
+	var before := _boss.health.current
+	_boss.hurtbox.receive(DamageInfo.create(5, Combat.Team.PLAYER, &"test_shot"))
+	await physics_frames(90)
+	check(_boss.health.current == before and not _boss._escorting, "she cannot shoot him from there and he does not come after her")
+	_place(24.0)
+	await physics_frames(3)
+	check(_boss.is_engaged() and not door.is_open(), "the fight goes on when she comes back, the door stays locked")
 
 
 ## 過了護欄他停手、不受傷；在外面動手，他走過來把人推回裡面，不扣她的血，然後繼續打。
@@ -81,6 +104,7 @@ func _test_box() -> void:
 	await _hold_at_box()
 	check(_ended == [[&"cut_before", 0]], "holding the box ends the fight before anything was read (%s)" % [_ended])
 	check(_boss.fsm.is_in(&"released") and not _boss.is_dying() and not _boss.is_engaged() and not _boss.is_fighting(), "he is alive and no longer fights")
+	check((_level._portals[&"roof_relay"] as Portal).is_open(), "and the stairwell door opens again")
 	_place(40.0)
 	var health := _level.player.health.current
 	_boss.data.attack_cooldown = 0.1
@@ -104,3 +128,12 @@ func _test_no_box() -> void:
 	check(not lost.setup(_boss, {"box_prop": "test_missing_box"}) and lost.box == null, "a missing box is reported and the fight goes on")
 	await physics_frames(2)
 	lost.queue_free()
+
+
+## 存檔接回打到一半的這一場：從頭打，上一場叫來的保全不留。
+func _test_resume() -> void:
+	var guard: Enemy = _level._create_enemy(_boss.data.summon)
+	_level._entities.add_child(guard)
+	_boss.restore_lost_health(120)
+	await physics_frames(2)
+	check(_boss.health.current == _boss.health.max_health and not is_instance_valid(guard), "a saved fight starts over without the old guards")

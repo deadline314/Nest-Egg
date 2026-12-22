@@ -1239,8 +1239,10 @@ func _finish_death() -> void:
 # 外觀：骨架姿勢與預兆
 # ---------------------------------------------------------------------------
 
+## 人在背後時看前方：頭轉不過去，照著看會整個往上仰。
 func _rig_aim() -> Vector2:
-	return _direction_to_target() if _target() != null else Vector2(facing, 0.1).normalized()
+	var toward := _direction_to_target() if _target() != null else Vector2.ZERO
+	return toward if toward.x * facing > 0.0 else Vector2(facing, 0.1).normalized()
 
 
 ## 目前的姿勢名稱：招式資料的 pose_windup／pose_act，其他狀態用資料的 poses；沒有就是空字串。

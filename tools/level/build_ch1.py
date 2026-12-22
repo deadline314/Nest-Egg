@@ -1712,6 +1712,8 @@ def write_portal(w, p):
         body.append(f'requires_flag = &"{p["requires"]}"')
     if p.get('hidden_until_open'):
         body.append('hidden_until_open = true')
+    if p.get('shut'):
+        body.append(f'shut_channel = &"{p["shut"]}"')
     if p.get('locked'):
         body.append(f'locked_text = "{p["locked"]}"')
         translations = localized_lock(p["locked"])

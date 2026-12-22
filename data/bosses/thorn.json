@@ -232,6 +232,7 @@
       [[56.6, -30, "climb"], [56.6, 58, "climb"], [56.2, 82, "over"], [54.9, 5, "stair"], [54.5, 0, "walk"], [53.5, 16, "hop"], [52.3, 32, "hop"], [50.6, 32, "walk"]]
     ],
     "rail": 61,
+    "porch": 12,
     "box_prop": "broadcast_roof__sparking_box",
     "box_hold": 1.5,
     "chair_prop": "broadcast_roof__glass_dome_chair",

@@ -39,8 +39,7 @@ func _open() -> void:
 			fight = entry
 	check(not fight.is_empty(), "the boss shortcut list has Thorn")
 	_level = await start_level(load(str(fight["level"])) as LevelData)
-	check(_thorns().is_empty(), "the shipped roof does not place Thorn yet")
-	_boss = BossJump.spawn_unplaced(_level, fight) as ThornBoss
+	_boss = _thorns()[0] as ThornBoss if not _thorns().is_empty() else null
 	_level.player.health.setup(50, 0.1)
 	await physics_frames(4)
 

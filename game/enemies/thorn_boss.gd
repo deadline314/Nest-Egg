@@ -4,7 +4,7 @@ extends PatternBoss
 ## 這裡只有他自己的習慣：站在出場的位置守著身後的椅子，只用走與跑兩段速度，跨得上兩格以內的東西，肩撞把人往門的方向推，
 ## 每隔一段時間離開中段去線圈塔召雷（場上的圈與燈在 ThornStorm，積水在 ThornWater）；離得遠就甩纜（ThornWhip），貼著他太久就放電（ThornDischarge）；
 ## 體力剩一半多一點時叫兩名保全從樓梯上來（ThornGuards），只叫一次；
-## 玩家過了護欄他就停手，斷線箱被打開（ThornDisconnect）這一場就結束。
+## 玩家過了護欄或退回門外他就停手，斷線箱被打開（ThornDisconnect）這一場就結束。
 ## 他有兩條命：第一次倒下時椅子讀了母親一次（ThornChair），他自己爬起來；第二條命每次出手前先停下來聽她說話，這時一打就斷；
 ## 第二次倒下他自己按掉復原，走到椅座邊坐下。
 
@@ -33,6 +33,8 @@ const PUSH_LOSE := 58.0
 const STOOD_DOWN := [&"dormant", &"truce", &"released"]
 ## 倒下、按掉復原的這兩段：打不到他，保全也停手。
 const FALLEN := [&"down", &"refuse"]
+## 打的時候開著：樓梯間的門與檢修梯都鎖上（PortalData.shut_channel）。
+const FIGHT_CHANNEL := &"ch6_roof_fight"
 const CELLS_TEXT := "母親的記憶"
 const CELLS_TRANSLATIONS: Dictionary[String, String] = {"en": "Mother's memory", "ja": "母の記憶"}
 
@@ -88,6 +90,8 @@ var _cut_late := false
 static var _seen_fall := false
 ## 護欄的位置（0＝沒有護欄，他不會停手）；她在外面動手時，他走過去推她回來。
 var _rail := 0.0
+## 這個 x 以左是門外的避雨棚，不是戰區。
+var _porch := 0.0
 var _escorting := false
 var _pushing := false
 ## 該叫人了（換到後段時設定，叫過就清掉）；找不到樓梯或路線時一直是 false。
@@ -114,6 +118,7 @@ var _stand_off := Vector2(26.0, 22.0)
 
 func _setup_states() -> void:
 	super._setup_states()
+	facing = 1  # 開打前背對樓梯間，看著椅子；醒了才轉身
 	_ground = _hook_span("ground_tiles", 10.0)
 	_limit = _hook_span("limit_tiles", 20.0)
 	_walk = _hook_number("walk", _walk)
@@ -121,6 +126,7 @@ func _setup_states() -> void:
 	_run_from = _hook_number("run_from", _run_from)
 	_reach = _hook_number("reach", _reach)
 	_rail = _hook_number("rail", 0.0) * TILE
+	_porch = _hook_number("porch", 0.0) * TILE
 	fsm.add(&"truce", _truce_tick, _truce_enter, _truce_exit)
 	fsm.add(&"released", _released_tick, _released_enter)
 	_read_at = _hook_pair("read_at", _read_at)
@@ -186,7 +192,9 @@ func _goal_x(target: Node2D) -> float:
 	if _outcome == &"refused" and _seat > 0.0:
 		return _seat
 	if _standing_by():
-		return target.global_position.x + PUSH_NEAR * 0.65 if _escorting and target != null else _limit.y
+		if _escorting and target != null:
+			return target.global_position.x + PUSH_NEAR * 0.65
+		return _anchor.x if _on_porch() else _limit.y
 	if target == null:
 		return _anchor.x
 	if storm_due():
@@ -366,7 +374,20 @@ func _implements_kind(kind: StringName) -> bool:
 func _wake() -> void:
 	if not _awake and cable == null:
 		_set_the_roof()
+	if not _awake:
+		EventBus.mechanism_toggled.emit(FIGHT_CHANNEL, true)
 	super._wake()
+
+
+## 存檔接回來的這一場從頭打：第幾條命、燈與鑰匙都沒有存，只接回體力會對不上；上一場叫來的保全也不留。
+func restore_lost_health(_lost: int) -> void:
+	_send_old_guards_home.call_deferred()  # 存檔裡的保全排在他後面才放回場上
+
+
+func _send_old_guards_home() -> void:
+	for node in get_parent().get_children():
+		if node is Enemy and data.summon != null and node.data == data.summon:
+			node.queue_free()
 
 
 ## 他用得到的東西一次放好，之後戰鬥中不再建立節點。
@@ -682,9 +703,17 @@ func _past_rail() -> bool:
 	return _rail > 0.0 and target != null and target.global_position.x > _rail
 
 
-## 手上的招做完才停手；召雷不做完，圈直接收掉。
+func _on_porch() -> bool:
+	var target := _target()
+	return target != null and target.global_position.x < _porch
+
+
+## 手上的招做完才停手；往椅子那邊去時召雷不做完，圈直接收掉。退回門外也停手，兩邊都打不到對方。
 func _check_rail() -> void:
-	if _awake and not _dying and _past_rail() and (fsm.is_in(&"idle") or fsm.is_in(&"listen") or _in_storm()):
+	if not _awake or _dying:
+		return
+	var between := fsm.is_in(&"idle") or fsm.is_in(&"listen")
+	if (_past_rail() and (between or _in_storm())) or (_on_porch() and between):
 		fsm.transition(&"truce")
 
 
@@ -707,7 +736,7 @@ func _truce_exit() -> void:
 ## 站在護欄邊看著椅子。她在外面動手，他就走到她另一側，把人推回護欄裡面再繼續打。
 func _truce_tick(delta: float) -> void:
 	var target := _target() as Player
-	if target == null or target.global_position.x < _rail - TILE:
+	if target == null or (target.global_position.x < _rail - TILE and target.global_position.x > _porch + TILE):
 		fsm.transition(&"idle")
 		return
 	var ahead := global_position.x - target.global_position.x
@@ -734,7 +763,7 @@ func _stand_by(delta: float) -> void:
 func _guard(info: DamageInfo) -> Hurtbox.Guard:
 	if not fsm.is_in(&"truce"):
 		return super._guard(info)
-	_escorting = _escorting or fsm.time_in_state > TRUCE_GRACE
+	_escorting = not _on_porch() and (_escorting or fsm.time_in_state > TRUCE_GRACE)
 	return Hurtbox.Guard.BLOCK
 
 
@@ -764,6 +793,7 @@ func _released_enter() -> void:
 	AttackTokens.enemy_release(self)
 	point_guards(0.0, 0.0)
 	EventBus.boss_bar_closed.emit()
+	EventBus.mechanism_toggled.emit(FIGHT_CHANNEL, false)
 
 
 func _released_tick(delta: float) -> void:

@@ -143,7 +143,10 @@
     "ch6_recording_booth",
     "ch6_ward_reception"
    ],
-   "enemies": [],
+   "enemies": [
+    "grunt",
+    "thorn"
+   ],
    "demo_levels": [],
    "demo_enemies": [],
    "reserved": []

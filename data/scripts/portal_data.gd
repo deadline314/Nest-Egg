@@ -33,7 +33,9 @@ enum Mode {
 @export var requires_flag: StringName = &""
 ## 旗標成立以前這個出入口不存在：沒有提示、不能互動、地圖不標（NE-572：登記過的電話亭才有的線路）。
 @export var hidden_until_open := false
-## 鎖住（缺旗標或沒有目標）時顯示的提示。
+## 這個機關頻道開著時門是鎖上的（頭目戰關門，NE-560）；空白＝不受影響。
+@export var shut_channel: StringName = &""
+## 鎖住（缺旗標、沒有目標或被 shut_channel 關上）時顯示的提示。
 @export var locked_text: String = DEFAULT_LOCKED_TEXT
 @export var localized_locked_text: Dictionary[String, String] = {}
 ## 外觀：門的寬高（像素）與發光顏色的種類（door：暖色門框；ladder：梯子；road：街口，沒有門框；hidden：什麼都不畫，互動範圍落在擺設本身的門上，例如屋頂的樓梯間）。

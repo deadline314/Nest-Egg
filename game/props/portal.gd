@@ -46,6 +46,8 @@ var cell := Vector2i.ZERO
 var area_id := ""
 
 var _player_in_range := false
+## data.shut_channel 正開著：門鎖上，不掛提示；按互動照樣會說明打不開。
+var _shut := false
 ## false＝剛從這裡出現，玩家離開前不觸發。
 var _armed := true
 var _time := 0.0
@@ -93,12 +95,14 @@ func _ready() -> void:
 	shape_node.shape = shape
 	shape_node.position = Vector2(0, -data.height * 0.5)
 	add_child(shape_node)
+	if data.shut_channel != &"":
+		EventBus.mechanism_toggled.connect(_on_mechanism_toggled)
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	_prompt = WorldPrompt.new()
 	_prompt.text = data.default_prompt(Story.language)
 	_prompt.radius = maxf(PROMPT_LOCKED_RADIUS, data.width * 0.5 + 24.0)
-	_prompt.reach_check = interaction_available
+	_prompt.reach_check = func() -> bool: return interaction_available() and not _shut
 	_prompt.interaction_owner = self
 	_prompt.offset = Vector2(0, -data.height - 10.0)
 	add_child(_prompt)
@@ -161,7 +165,7 @@ func is_armed() -> bool:
 
 ## 現在能不能通行（旗標滿足、有目標）。
 func is_open() -> bool:
-	if data == null:
+	if data == null or _shut:
 		return false
 	if not data.local_replay.is_empty():
 		return data.can_replay_locally(GameState.has_flag(data.requires_flag))
@@ -174,6 +178,13 @@ func preview_available() -> bool:
 
 func interaction_available() -> bool:
 	return _armed and _player_in_range and data.mode == PortalData.Mode.INTERACT and (is_open() or not data.hidden_until_open)
+
+
+func _on_mechanism_toggled(channel: StringName, active: bool) -> void:
+	if channel != data.shut_channel or active == _shut:
+		return
+	_shut = active
+	Sfx.play(DoorLooks.sound(_look.get("sounds", {}), "locked", &"switch"), -8.0, 0.08)
 
 
 ## 嘗試使用：可通行就發出 used，否則顯示鎖住的提示。回傳是否通行。

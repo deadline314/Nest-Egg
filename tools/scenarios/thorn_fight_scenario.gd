@@ -17,7 +17,11 @@ var _hop_left := 0.0
 func run() -> void:
 	seed(560)
 	Story.auto_skip = true
-	GameState.start_new_run(GameState.difficulties[1])
+	var level_of := 1
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--difficulty="):
+			level_of = clampi(int(arg.trim_prefix("--difficulty=")), 0, 2)
+	GameState.start_new_run(GameState.difficulties[level_of])
 	var fight: Dictionary = {}
 	for entry in BossJump.load_fights():
 		if entry["id"] == "thorn":
@@ -28,7 +32,9 @@ func run() -> void:
 	await settle(40)
 	player = level.player
 	AimInput.set_virtual_gamepad(player, true)  # 用右搖桿瞄準，不動使用者的滑鼠
-	_boss = BossJump.spawn_unplaced(level, fight) as PatternBoss
+	for node in get_tree().get_nodes_in_group(&"enemies"):
+		if node is ThornBoss:
+			_boss = node
 	if _boss == null:
 		failures += 1
 		await finish()

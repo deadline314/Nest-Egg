@@ -71,6 +71,14 @@ func _test_guards() -> void:
 		guards[0].global_position.x = _boss.storm.ring_points()[1].x if _boss.storm.ring_points().size() > 1 else guards[0].global_position.x
 		await physics_frames(1)
 	check(guards[0].is_dying(), "a guard who stands in a ring is struck down")
+	var pool := _boss.water.pools[2]
+	var before := guards[1].health.current
+	guards[1].velocity = Vector2.ZERO
+	guards[1].global_position = Vector2(pool.global_position.x, FLOOR)
+	await physics_frames(2)
+	pool.go_live(1.0)
+	await physics_frames(6)
+	check(guards[1].health.current < before or guards[1].is_dying(), "live water shocks a guard who stands in it (%d -> %d)" % [before, guards[1].health.current])
 	# 路上被打暈：掉到屋頂上，醒來接著翻過屋脊，不會留在樓梯後面。
 	_boss._call_due = true
 	_boss.data.attack_cooldown = 0.2

@@ -5,6 +5,6 @@
   {"id": "yong", "name": "第二章　阿勇", "level": "res://data/levels/ch2_ledger_office.tres", "boss": "yong", "approach_tiles": 9},
   {"id": "janus", "name": "第三章　守門人 JANUS", "level": "res://data/levels/ch3_gate_hall.tres", "boss": "janus", "approach_tiles": 12},
   {"id": "atropos", "name": "第四章　阿特洛波斯", "level": "res://data/levels/ch4_factory_cleaning.tres", "boss": "atropos", "approach_tiles": 10},
-  {"id": "thorn", "name": "第六章　棘（製作中）", "level": "res://data/levels/ch6_broadcast_roof.tres", "boss": "thorn", "approach_tiles": 26, "spawn": "res://data/enemies/thorn.tres", "spawn_anchor": "ji_post"}
+  {"id": "thorn", "name": "第六章　棘", "level": "res://data/levels/ch6_broadcast_roof.tres", "boss": "thorn", "approach_tiles": 26}
  ]
 }
