@@ -5,7 +5,7 @@ extends Node
 ##   godot --path . --resolution 1920x1080 res://tools/render_cost_probe.tscn -- --out=<絕對資料夾> --tag=<名稱>
 ##     [--scan=ch1_street,ch2_market --step=40]            每隔幾欄量一次，找最重的位置（不拆解）
 ##     [--spots=ch1_street:120:0,ch4_factory_relay:40:10]  關卡:欄:敵人數（敵人站著、主角連續開火、每秒一次爆炸）
-##     [--boom=0.15]  每隔幾秒一次爆炸（預設 1）   [--telegraph]  每個敵人同時畫瞄準、落點與地面預警
+##     [--boom=0.15]  每隔幾秒一次爆炸（預設 1）   [--kills]  每次爆炸打倒最近的一個，再補滿   [--telegraph]  每個敵人同時畫瞄準、落點與地面預警
 ##     [--quality=high,medium,low] [--only=glow,post] [--pairs=8] [--capture] [--no-breakdown]
 ##     [--check]  不拆解，逐檔和 data/release/render_budget.json 的顯示卡上限比；超過就以非 0 結束
 ## 輸出 <tag>-render-cost.json，並逐項印一行。GPU 時間是這台機器的實測；換算到低階顯示卡只能是推估。
@@ -44,8 +44,10 @@ var _shot := 0.0
 var _boom := 0.0
 var _boom_every := 1.0
 var _telegraph := false
+var _kills := false
 var _warnings: Array[TelegraphFx] = []
 var _enemies := 0
+var _spawned := 0
 var _hidden: Array[CanvasItem] = []
 var _shadowed: Array[PointLight2D] = []
 
@@ -65,6 +67,7 @@ func _ready() -> void:
 			"--capture": _capture = true
 			"--boom": _boom_every = maxf(0.05, float(value))
 			"--telegraph": _telegraph = true
+			"--kills": _kills = true
 			"--no-breakdown": _breakdown = false
 			"--check":
 				_check = true
@@ -162,6 +165,7 @@ func _measure_spot(tier: String, level_id: String, column: int, enemies: int, br
 	_level.player.velocity = Vector2.ZERO
 	_level.camera.snap_to_target()
 	_enemies = enemies
+	_spawned = 0
 	_firing = enemies > 0
 	_fill_enemies()
 	_level._light_budget.refresh()
@@ -308,6 +312,11 @@ func _process(delta: float) -> void:
 	if _boom <= 0.0:
 		_boom = _boom_every
 		Fx.explosion(_level.player.global_position + Vector2(130.0 * _side(), -10.0), 48.0, 0, Combat.Team.PLAYER, &"render_cost_probe")
+		if _kills:
+			for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
+				if not enemy.is_dying():
+					enemy.health.kill(DamageInfo.create(enemy.health.current, Combat.Team.PLAYER, &"render_cost_probe"))
+					break
 		_fill_enemies()
 
 
@@ -318,7 +327,10 @@ func _side() -> float:
 
 ## 補到指定的敵人數；敵人站著不動，負載才固定。
 func _fill_enemies() -> void:
-	for i in range(get_tree().get_nodes_in_group(&"enemies").size(), _enemies):
+	var standing := get_tree().get_nodes_in_group(&"enemies").filter(func(enemy: Enemy) -> bool: return not enemy.is_dying()).size()
+	for count in range(standing, _enemies):
+		var i := _spawned % _enemies  # 打倒的順序和擺的順序一樣，補上的就站在空出來的位置
+		_spawned += 1
 		var enemy := _level._create_enemy(load(GRUNT) as EnemyData) as Enemy
 		enemy.data = enemy.data.duplicate()
 		enemy.data.detect_range = 0.0
