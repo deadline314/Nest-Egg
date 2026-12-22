@@ -284,6 +284,7 @@ def _ward():
     area.stand(52, "♠", row=11)   # 備品頂架上的交班便條（ST-63）
     area.prop("clinic__queue_number_display", 14, y=14, support="wall")
     area.prop("nursing_ward__rain_window_wide", 25, y=13, support="wall")
+    area.prop("nursing_ward__bed_curtain", 18)   # 床邊的隔簾，隔壁床已經搬走（BG-140）
     area.prop("nursing_ward__ward_bed", 20)
     area.prop("nursing_ward__linden_seated", 26, dx=-4)
     area.prop("nursing_ward__bedside_locker", 31)

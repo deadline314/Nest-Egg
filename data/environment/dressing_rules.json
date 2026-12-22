@@ -201,6 +201,7 @@
   "broadcast_roof": "industrial",
   "broadcast_outside": "industrial",
   "clinic": "medical",
+  "revival_room": "medical",
   "nursing_ward": "medical",
   "ch2_medic_transport": "medical",
   "gate_hall": "office",
@@ -474,6 +475,7 @@
    "broadcast_roof__generator_unit": "屋頂發電機"
   },
   "basement": {
+   "revival_room__steel_locker": "換班的人放灰衣的鐵櫃（BG-140）",
    "ch2_medic_transport__stretcher": "樓梯口的醫護搬送床（第五章劇情）",
    "dock_warehouse__bridge_lever": "換班廊回口閂（第五章劇情）"
   },
@@ -566,6 +568,10 @@
   "common__seep": "wall_decor",
   "common__notice_frame": "wall_decor",
   "common__mark_screen": "wall_decor",
+  "sluice_hall__gate_gear": "machine",
+  "revival_room__restore_control_panel": "counter",
+  "revival_room__vitals_monitor": "floor_sign",
+  "revival_room__steel_locker": "tall_storage",
   "common__mark_lockers": "wall_decor",
   "common__conduit_cut": "wall_decor",
   "common__chipped_bowl": "small_item",

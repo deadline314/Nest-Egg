@@ -68,7 +68,7 @@ def configure(kit, npc_prompts, portal_prompts, portal_locks):
         # 地下的檢修廊（NE-462）：原本沿用病房的櫃板牆（只是主題的預設，和地點不合），換成灰色的磚牆（灰道）。
         # 樓梯口那種更暗的磚試過：深色的煤油暖爐在上面看不見（擺設對牆 0.29）；素混凝土和地面是同一張圖，分不出地面的邊。
         "gray_path": ("concrete", ["facility_wall"], "gray_brick", 0.0, "sky_storm_steel",
-                      ["basement", "basement_door", "dock_warehouse"]),
+                      ["basement", "basement_door", "dock_warehouse", "revival_room"]),
         "phone_alley": ("asphalt", ["shopfront", "shutter_block"], None, 0.12, "sky_storm_steel",
                         ["anchor_phone_booth", "harbor_street", "mezzanine"]),
     })
@@ -82,6 +82,8 @@ def extend(kit, prior):
     gray.stand(8, "P")
     gray.stand(51, "Ⅹ")
     gray.prop("basement_door__storage_rack", 14)
+    gray.prop("revival_room__steel_locker", 22)   # 換班的人放灰衣的鐵櫃，有一扇沒關（BG-140）
+    gray.prop("basement_door__fuse_box", 40, y=17, support="wall")
     gray.prop("basement__notebook_desk", 32)
     gray.prop("basement__kerosene_heater", 34)   # 靠在桌邊、暖燈底下（NE-462：離燈三格時在暗磚前看不見）
     gray.prop("dock_warehouse__bridge_lever", 46, y=17, support="wall")

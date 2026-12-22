@@ -170,7 +170,7 @@ THEMES = {
     'plaza': ('plaza_asphalt', ['plaza_square'], None, 0.22, 'sky_haze', ['harbor_plaza', 'sluice_hall', 'harbor_street']),
     'pump': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['sluice_hall', 'control_room', 'mezzanine']),
     'mezzanine': ('steel_plate', ['facility_wall'], 'maintenance_wall', 0.0, 'sky_storm_steel', ['mezzanine', 'anchor_phone_booth', 'clinic', 'basement_door']),
-    'clinic': ('facility_floor', ['facility_wall'], 'hightech_wall', 0.0, 'sky_storm_steel', ['clinic', 'nursing_ward', 'control_room']),
+    'clinic': ('facility_floor', ['facility_wall'], 'hightech_wall', 0.0, 'sky_storm_steel', ['clinic', 'nursing_ward', 'control_room', 'revival_room']),
     'gate_hall': ('facility_floor', ['facility_wall'], 'hightech_wall', 0.0, 'sky_storm_steel', ['gate_hall', 'clinic', 'anchor_phone_booth']),
     # 玻璃邊緣以上是日照區：晴天的天空、玻璃帷幕的牆面，雨只在玻璃外面（關卡 rain=false）。
     'glass_edge': ('facility_floor', ['glass_tower'], None, 0.0, 'sky_blue_clouds', ['sunlit_district', 'clearwater', 'anchor_phone_booth']),
@@ -288,6 +288,7 @@ def _build_pump_v1():
     a.stand(50, '☘', row=12)   # 護理員掉的識別證（ST-65，問過她才出現）
     a.prop('sluice_hall__drain_wheel', 29, y=12, dx=11, react='drain_wheel')   # 排水輪在上橋上、互動點旁（BG-44）
     a.prop('sluice_hall__release_console', 24)
+    a.prop('sluice_hall__gate_gear', 36)   # 帶動水閘的大齒輪，和右邊的液壓桿是同一套（BG-140）
     a.prop('sluice_hall__hydraulic_piston', 46)
     a.stand(64, 'Ⓚ')
     a.prop('sluice_hall__branch_panel_closed', 63, y=17, dx=13, support='wall', react='pump_branch_panel')   # 配電盤掛牆，關支路後換成打開的樣子（BG-44）
@@ -365,7 +366,10 @@ def build_clinic():
     a.stand(60, 'ⓣ')
     a.prop('control_room__whiteboard_notes', 59, y=14, support='wall')
     a.stand(76, 'ⓓ')
+    # 復原設備是全診所最新的東西（BG-140）：控制台與監視器都還開著，旁邊沒有給人坐的地方。
+    a.prop('revival_room__restore_control_panel', 63)
     a.prop('nursing_ward__bedside_locker', 76)
+    a.prop('revival_room__vitals_monitor', 79)
     a.prop('clinic__water_dispenser', 84)
     a.stand(92, 'ⅰ')
     # 往門禁大廳的門右邊：一面有裂縫的隔牆，後面是舊的備品間（NE-419）。不擋主線，打破才看得到。

@@ -928,7 +928,7 @@
   },
   {
    "id": "glass_tower",
-   "light_chance": 0.28,
+   "light_chance": 0.12,
    "light_colors": [
     [
      1.0,
@@ -987,11 +987,11 @@
    },
    "decor": {
     "body": {
-     "traces": 2,
+     "traces": 0,
      "led": 0.5
     },
     "ground": {
-     "traces": 1,
+     "traces": 0,
      "hazard": 1
     }
    },
@@ -1034,7 +1034,7 @@
       ]
      },
      "decor": {
-      "traces": 3
+      "traces": 0
      }
     }
    ],
@@ -1139,7 +1139,7 @@
   },
   {
    "id": "facility_wall",
-   "light_chance": 0.45,
+   "light_chance": 0.12,
    "light_colors": [
     [
      0.3,
@@ -1199,7 +1199,7 @@
    },
    "decor": {
     "body": {
-     "traces": 3,
+     "traces": 0,
      "led": 0.6,
      "pipe": 0.7,
      "pipe_x": [
@@ -1208,7 +1208,7 @@
      ]
     },
     "ground": {
-     "traces": 2,
+     "traces": 0,
      "hazard": 1,
      "camera": 0.7
     },
@@ -1240,7 +1240,7 @@
       ]
      },
      "decor": {
-      "traces": 4
+      "traces": 0
      }
     },
     {

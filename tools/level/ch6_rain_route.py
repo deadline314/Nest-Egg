@@ -81,6 +81,8 @@ def rain_alley(kit, ground):
     # 外街的燈（NE-462）：燈具與燈色寫明、發光壓低（原本燈具一片全白）。設計：「走路燈亮著的外街」。
     room.fixed_lamps({(59, 11): "tube_batten"}, glow=0.4, color="#e9e1d2")
     room.fixed_lamps({(73, 14): "street_head"}, glow=0.4, color="#ffc27a")
+    # 屋簷底下原本一片黑，看不出階梯通到哪裡（BG-140）：踏階旁與走道下各一盞牆燈。
+    room.fixed_lamps({(12, 15): "bulkhead_wall", (33, 17): "bulkhead_wall"}, glow=0.5, energy=0.8, color="#cfdbe6")
     # 混合版（BG-124）：屋簷底下是灰磚牆；露天的三段是凜貼著走、從上面跑過的正常大小平房，上面照舊看得到暴雨的天空。
     # 乾台的高度和平房屋頂齊平。門前都是空牆（廣播站前庭第 4 欄、門廊後門第 7 欄、往門廊的外街第 73 欄）。
     room.buildings = [(0, "street_brick", "33", [], "01"),              # 兩扇門：回廣播站前庭、門廊後門

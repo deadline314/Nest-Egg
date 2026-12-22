@@ -2634,7 +2634,7 @@
 		"res://data/levels/ch3_clinic.tres": {
 			"layout": "res://data/levels/ch3_clinic_map.json",
 			"level_sha256": "ce05be937b8cfb261b19c6f2743030eeee4111a34a7f3979e5f505cdf7e8ffdd",
-			"layout_sha256": "1110435ac7b64f6084afca9e77f784a8699390c8357066f87e17198faa9b9b69",
+			"layout_sha256": "d13ab350cacc7def6ee5ae35e7a0b1a6fc5eef1c58d02bd2c095fbaa270034fa",
 			"paths": {
 				"res://art/environment/scene_props/clinic/clinic__report_cabinet.png": true,
 				"res://art/environment/scene_props/clinic/clinic__report_cabinet_n.png": false,
@@ -2663,9 +2663,15 @@
 				"res://art/environment/scene_props/control_room/control_room__whiteboard_notes.png": true,
 				"res://art/environment/scene_props/control_room/control_room__whiteboard_notes_n.png": false,
 				"res://art/environment/scene_props/control_room/control_room__whiteboard_notes_glow.png": false,
+				"res://art/environment/scene_props/revival_room/revival_room__restore_control_panel.png": true,
+				"res://art/environment/scene_props/revival_room/revival_room__restore_control_panel_n.png": false,
+				"res://art/environment/scene_props/revival_room/revival_room__restore_control_panel_glow.png": false,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__bedside_locker.png": true,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__bedside_locker_n.png": false,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__bedside_locker_glow.png": false,
+				"res://art/environment/scene_props/revival_room/revival_room__vitals_monitor.png": true,
+				"res://art/environment/scene_props/revival_room/revival_room__vitals_monitor_n.png": false,
+				"res://art/environment/scene_props/revival_room/revival_room__vitals_monitor_glow.png": false,
 				"res://art/environment/scene_props/clinic/clinic__water_dispenser.png": true,
 				"res://art/environment/scene_props/clinic/clinic__water_dispenser_n.png": false,
 				"res://art/environment/scene_props/clinic/clinic__water_dispenser_glow.png": false,
@@ -3290,7 +3296,7 @@
 		"res://data/levels/ch3_pump.tres": {
 			"layout": "res://data/levels/ch3_pump_map.json",
 			"level_sha256": "d455ed530eae7fcbd04e576939d4f0339ca7c354d2db96f3e4e1c7edbec3b5d1",
-			"layout_sha256": "7438b83524e444f7db37c65829c57d0dc9503289effb272d49b1334142a1743e",
+			"layout_sha256": "44ca37fc4c806d9191d2b64dce2576adfa82ca6baebbcda3b8110e06c4a457b0",
 			"paths": {
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__drain_wheel.png": true,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__drain_wheel_n.png": false,
@@ -3298,6 +3304,9 @@
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__release_console.png": true,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__release_console_n.png": false,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__release_console_glow.png": false,
+				"res://art/environment/scene_props/sluice_hall/sluice_hall__gate_gear.png": true,
+				"res://art/environment/scene_props/sluice_hall/sluice_hall__gate_gear_n.png": false,
+				"res://art/environment/scene_props/sluice_hall/sluice_hall__gate_gear_glow.png": false,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__hydraulic_piston.png": true,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__hydraulic_piston_n.png": false,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__hydraulic_piston_glow.png": false,
@@ -3894,7 +3903,7 @@
 		"res://data/levels/ch4_factory_relay.tres": {
 			"layout": "res://data/levels/ch4_factory_relay_map.json",
 			"level_sha256": "b6d2a9a770356ba2cd51d34ee753a11ab40706e3ec478c9555d237f8e8f547ff",
-			"layout_sha256": "4f776f20eac79edeeb852e95eacabcba0c21f430af6c7eee4d3814a76276594b",
+			"layout_sha256": "0ab207e497404c31624a99e826319489258b88d68e7f0da638604a92363918dd",
 			"paths": {
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__broken_conveyor.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__broken_conveyor_n.png": false,
@@ -3908,6 +3917,9 @@
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__power_panel.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__power_panel_n.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__power_panel_glow.png": false,
+				"res://art/environment/scene_props/common/common__conduit_cut.png": true,
+				"res://art/environment/scene_props/common/common__conduit_cut_n.png": false,
+				"res://art/environment/scene_props/common/common__conduit_cut_glow.png": false,
 				"res://art/environment/materials/steel_plate_body.png": true,
 				"res://art/environment/materials/steel_plate_body_n.png": false,
 				"res://art/environment/materials/steel_plate_body_glow.png": false,
@@ -4285,7 +4297,7 @@
 		"res://data/levels/ch4_nursing_ward.tres": {
 			"layout": "res://data/levels/ch4_nursing_ward_map.json",
 			"level_sha256": "b68cd600f6f53ef0d6a3d2f764291069c1a3de4c91e88836e5ef6db4c7cfa8e9",
-			"layout_sha256": "9b35d0e1ed587af4872425b6905d3bc3dc23f1159d5d504247813132a05488a3",
+			"layout_sha256": "b15eb01b6c883e2e5e681c37668e5c3254d0e4a06b3a794d239ecd5a0a93a3f6",
 			"paths": {
 				"res://art/environment/scene_props/clinic/clinic__queue_number_display.png": true,
 				"res://art/environment/scene_props/clinic/clinic__queue_number_display_n.png": false,
@@ -4293,6 +4305,9 @@
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__rain_window_wide.png": true,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__rain_window_wide_n.png": false,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__rain_window_wide_glow.png": false,
+				"res://art/environment/scene_props/nursing_ward/nursing_ward__bed_curtain.png": true,
+				"res://art/environment/scene_props/nursing_ward/nursing_ward__bed_curtain_n.png": false,
+				"res://art/environment/scene_props/nursing_ward/nursing_ward__bed_curtain_glow.png": false,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__ward_bed.png": true,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__ward_bed_n.png": false,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__ward_bed_glow.png": false,
@@ -5021,11 +5036,17 @@
 		"res://data/levels/ch5_gray_path.tres": {
 			"layout": "res://data/levels/ch5_gray_path_map.json",
 			"level_sha256": "bce883bb94553d60d39dcbadb0b4a6a1fa9a504bc487e3060de5d24f11120655",
-			"layout_sha256": "a42a78d4f0519948466efcdd97471bbebcc29eccc3871281ef76c69b48c8cc80",
+			"layout_sha256": "b164918677955b13938431cb01bf4b958b43668367396e03305838f918c5ca19",
 			"paths": {
 				"res://art/environment/scene_props/basement_door/basement_door__storage_rack.png": true,
 				"res://art/environment/scene_props/basement_door/basement_door__storage_rack_n.png": false,
 				"res://art/environment/scene_props/basement_door/basement_door__storage_rack_glow.png": false,
+				"res://art/environment/scene_props/revival_room/revival_room__steel_locker.png": true,
+				"res://art/environment/scene_props/revival_room/revival_room__steel_locker_n.png": false,
+				"res://art/environment/scene_props/revival_room/revival_room__steel_locker_glow.png": false,
+				"res://art/environment/scene_props/basement_door/basement_door__fuse_box.png": true,
+				"res://art/environment/scene_props/basement_door/basement_door__fuse_box_n.png": false,
+				"res://art/environment/scene_props/basement_door/basement_door__fuse_box_glow.png": false,
 				"res://art/environment/scene_props/basement/basement__notebook_desk.png": true,
 				"res://art/environment/scene_props/basement/basement__notebook_desk_n.png": false,
 				"res://art/environment/scene_props/basement/basement__notebook_desk_glow.png": false,
@@ -6268,7 +6289,7 @@
 		"res://data/levels/ch6_rain_chase_alley.tres": {
 			"layout": "res://data/levels/ch6_rain_chase_alley_map.json",
 			"level_sha256": "1eaef1e0ccdc2acffbbe124030d988462efe073cd32e59aae7384571d24f0500",
-			"layout_sha256": "3121f01dbcf7d014d04d9b57e364fc1e42274e79d40e92879f12286046066c2d",
+			"layout_sha256": "ca24d0b3bde60484033da9d73cd1c62985d023197e891534a774b1b4926d07e4",
 			"paths": {
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__catwalk_section.png": true,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__catwalk_section_n.png": false,

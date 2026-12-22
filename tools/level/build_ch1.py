@@ -2296,6 +2296,7 @@ WALL_PARTS = {
     'ch4_factory_loading': (('mark_lockers', 40, 19), ('notice_frame', 21, 13)),   # 裝卸工的置物櫃
     'ch4_factory_work': (('vent_loose', 66, 12),),
     'ch4_factory_office': (('mark_screen', 8, 15),),
+    'ch4_factory_relay': (('conduit_cut', 63, 17),),   # 接線廊被剪斷的主線
     'ch4_factory_safety': (('mark_lockers', 8, 19),),   # 安全帽與防護具的櫃子
     'ch4_ward_lamp_bay': (('conduit_cut', 29, 16),),
     'ch4_ward_reception': (('mark_screen', 9, 13),),   # 叫號螢幕

@@ -25107,6 +25107,138 @@
     "yong_hideout__banker_desk.png": "6b1406198e6fb4040b40acc60bae7b8c15d2944ce446b43fb4e2433d11bf6e71",
     "yong_hideout__banker_desk_n.png": "ea529d5b372b10fe7766df3013fbb731e9af7e70acef2b0366c2aa67c233dfc7"
    }
+  },
+  "revival_room__vitals_monitor": {
+   "texture": "art/environment/scene_props/revival_room/revival_room__vitals_monitor.png",
+   "source_sha256": "00a2901cc940dd8b3f0d01fe78833d77161f13c4d885a2d5d2dc26d3ead8dc5a",
+   "source_commit": "a7a2ad8c9",
+   "steps": [
+    {
+     "name": "label",
+     "polys": [
+      [
+       [
+        31,
+        24
+       ],
+       [
+        53,
+        24
+       ],
+       [
+        53,
+        31
+       ],
+       [
+        31,
+        31
+       ]
+      ]
+     ],
+     "smooth": true,
+     "unlit": true,
+     "record": {
+      "pixels_sha256": "d106ab323f86f92412eb1515c2c4fdeb3f353af5c548ef6fdb57a0afb15549db"
+     }
+    },
+    {
+     "name": "side",
+     "polys": [
+      [
+       [
+        139,
+        22
+       ],
+       [
+        159,
+        22
+       ],
+       [
+        159,
+        89
+       ],
+       [
+        139,
+        89
+       ]
+      ]
+     ],
+     "fill": 40,
+     "unlit": true,
+     "record": {
+      "pixels_sha256": "54d47927b0cc2c64926b873cf006fb9de5e54b8b3607ce1a0610778b16fc867e"
+     }
+    },
+    {
+     "name": "foot",
+     "polys": [
+      [
+       [
+        31,
+        92
+       ],
+       [
+        95,
+        92
+       ],
+       [
+        95,
+        100
+       ],
+       [
+        31,
+        100
+       ]
+      ],
+      [
+       [
+        98,
+        92
+       ],
+       [
+        137,
+        92
+       ],
+       [
+        137,
+        100
+       ],
+       [
+        98,
+        100
+       ]
+      ],
+      [
+       [
+        139,
+        92
+       ],
+       [
+        159,
+        92
+       ],
+       [
+        159,
+        100
+       ],
+       [
+        139,
+        100
+       ]
+      ]
+     ],
+     "fill": 40,
+     "unlit": true,
+     "record": {
+      "pixels_sha256": "d6d16c4c27bba4e2e7a6c09ef84beb251b06f14fef84b94e87e34aa13578ad82"
+     }
+    }
+   ],
+   "result_sha256": {
+    "revival_room__vitals_monitor.png": "d0a9feb22ed3c79b90257a9c965fe6ce3f86c847b74239d0deaf58c6af260be9",
+    "revival_room__vitals_monitor_glow.png": "384082b5e0a3a4a63474f8e52bc85fe6f73b28704993abed963c7c2a38d557f0",
+    "revival_room__vitals_monitor_n.png": "352d289af668ec65884ac6f7ed58028c46b817262e8368b1e108eac426f0a173"
+   }
   }
  }
 }

@@ -55,6 +55,8 @@
   ],
   "props": [
     {"id": "basement_door__storage_rack", "x": 14, "ground": true},
+    {"id": "revival_room__steel_locker", "x": 22, "ground": true},
+    {"id": "basement_door__fuse_box", "x": 40, "y": 17, "support": "wall"},
     {"id": "basement__notebook_desk", "x": 32, "ground": true},
     {"id": "basement__kerosene_heater", "x": 34, "ground": true},
     {"id": "dock_warehouse__bridge_lever", "x": 46, "y": 17, "support": "wall"}
