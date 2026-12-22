@@ -22,6 +22,8 @@ const INSET := 0.75
 ## 敵人的子彈墊一層深色的邊：亮背景上看得清楚，也不必靠顏色分辨是誰的。
 const HOSTILE_RIM := Color(0.05, 0.02, 0.03, 0.62)
 const HOSTILE_RIM_SCALE := 1.5
+## 曳光最粗畫到多大（半徑，像素）：判定圓比較大的子彈也只畫細長的一道，頭的中心仍然是判定的圓心。
+const SLIM := 1.9
 ## 會推進的砲彈，尾焰的顏色。
 const EXHAUST := Color(1.0, 0.55, 0.2)
 const CORE := Color(1.0, 0.97, 0.9)
@@ -39,6 +41,7 @@ static func paint(canvas: CanvasItem, spec: ProjectileSpec, color: Color, team: 
 	if object != null:
 		_paint_object(canvas, object, spec, color, r, streak)
 		return
+	r = minf(r, SLIM)
 	var row := float(TRACERS.get(spec.visual_style, TRACERS["round"])) * ROW
 	if team == Combat.Team.ENEMY:
 		_paint_tracer(canvas, row, 0.0, r * HOSTILE_RIM_SCALE, streak, HOSTILE_RIM)

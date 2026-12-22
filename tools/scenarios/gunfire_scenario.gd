@@ -3,21 +3,27 @@ extends ScenarioBase
 ## 截圖情境（NE-579、NE-580）：主角在正式關卡裡用真的射擊鍵開槍，連續影格裁出槍口到目標那一段，拼成一張接觸表；
 ## 接著讓一隻敵人瞄準、鎖定、開火，同樣拼成一張。影格要固定間隔，所以一定要加 --fixed-fps 60：
 ##   godot --path . --fixed-fps 60 res://tools/screenshot.tscn -- --out=<資料夾> --scenario=gunfire --size=1920x1080
-##     [--place=關卡檔:欄] [--weapons=rifle,spread] [--enemies=grunt] [--frames=8] [--every=1] [--target=<敵人檔>|none] [--reach=9] [--low] [--reduce-flashes]
+##     [--place=關卡檔:欄] [--weapons=rifle,spread] [--enemies=grunt] [--frames=8] [--every=1] [--target=<敵人檔>|none] [--reach=9] [--low] [--reduce-flashes] [--compare-beam] [--blasts=64,40]
+## --blasts：在前方引爆這些半徑的爆炸，拍起爆後第 1、4、9、16…格。--compare-beam：每種敵人再拍一次關掉瞄準光束的，確認只靠姿勢、紅點與槍口也分得出三個階段。
 ## 錄短片時改用引擎的 --write-movie，並加 --no-sheets。
 
 const TILE := 16.0
 const CROP := Vector2i(900, 420)
+## 爆炸要連地面與整團煙一起拍到。
+const BLAST_CROP := Vector2i(1200, 640)
 const COLUMNS := 2
 
 var _place := "ch1_street:40"
 var _weapons: PackedStringArray = ["rifle"]
 var _enemies: PackedStringArray = ["grunt"]
+var _crop := CROP
 var _frames := 8
 var _every := 1
 var _target := "sweeper"
 var _reach := 9.0
 var _sheets := true
+var _compare_beam := false
+var _blasts: PackedStringArray = []
 var _seconds := 1.0
 var _floor := FLOOR_Y
 var _x := 0.0
@@ -31,6 +37,17 @@ func run() -> void:
 		await _shoot_with(id)
 	for id in _enemies:
 		await _watch_enemy(id)
+		if _compare_beam:
+			TelegraphFx.beams_hidden = true
+			await _watch_enemy(id)
+			TelegraphFx.beams_hidden = false
+	_crop = BLAST_CROP
+	for radius in _blasts:
+		await _stand()
+		var at := Vector2(_x + _reach * TILE, _floor - 8.0)
+		Fx.explosion(at, float(radius), 0, Combat.Team.PLAYER, &"gunfire_scenario")
+		await _sheet("blast_%s" % radius, at + Vector2(0.0, 20.0 - _crop.y * 0.5 / _pixels()), 1, true)
+		await wait(1.5)
 	Input.action_release(&"shoot")
 	Input.action_release(&"aim_right")
 	Settings.set_light_quality(LightQuality.DEFAULT_TIER)
@@ -51,6 +68,8 @@ func _read_arguments() -> void:
 			"target": _target = value
 			"reach": _reach = float(value)
 			"seconds": _seconds = float(value)
+			"blasts": _blasts = value.split(",", false)
+			"compare-beam": _compare_beam = true
 			"no-sheets": _sheets = false
 			"low": Settings.set_light_quality(LightQuality.Tier.LOW)
 			"reduce-flashes": Settings.set_reduce_flashes(true)
@@ -123,12 +142,12 @@ func _watch_enemy(id: String) -> void:
 		push_error("[GunfireScenario] %s 沒有在時間內開始預警" % id)
 		return
 	if _sheets:
-		await _sheet("warn_%s" % id.get_file(), player.global_position + Vector2(_reach * TILE * 0.5, -28.0), maxi(_every, roundi(60.0 * maxf(0.4, enemy.data.telegraph_time) / _frames)))
+		await _sheet("warn_%s%s" % [id.get_file(), "_no_beam" if TelegraphFx.beams_hidden else ""], player.global_position + Vector2(_reach * TILE * 0.5, -28.0), maxi(_every, roundi(60.0 * maxf(0.4, enemy.data.telegraph_time) / _frames)))
 	else:
 		await wait(2.0)
 	if is_instance_valid(enemy):
 		enemy.queue_free()
-	await settle(3)
+	await wait(1.6)  # 飛在半空的子彈打完，下一次才是乾淨的開頭
 
 
 func _is_warning(enemy: Enemy) -> bool:
@@ -139,20 +158,21 @@ func _pixels() -> float:
 	return get_viewport().get_final_transform().x.x * get_viewport().get_canvas_transform().x.x
 
 
-func _sheet(file_name: String, centre: Vector2, every := 0) -> void:
+## slowing：間隔越拉越長（第 1、4、9、16…格），一張就看完爆炸從閃光到煙散。
+func _sheet(file_name: String, centre: Vector2, every := 0, slowing := false) -> void:
 	every = _every if every <= 0 else every
 	var sheet: Image
 	for i in _frames:
-		for step in every:
+		for step in (1 + i * 2 if slowing else every):
 			await get_tree().process_frame
 		var image := get_viewport().get_texture().get_image()
 		var screen := get_viewport().get_final_transform() * (get_viewport().get_canvas_transform() * centre)
-		var from := Vector2i(clampi(int(screen.x) - CROP.x / 2, 0, image.get_width() - CROP.x), clampi(int(screen.y) - CROP.y / 2, 0, image.get_height() - CROP.y))
+		var from := Vector2i(clampi(int(screen.x) - _crop.x / 2, 0, image.get_width() - _crop.x), clampi(int(screen.y) - _crop.y / 2, 0, image.get_height() - _crop.y))
 		# 先裁再轉色彩空間：整張畫面逐點轉換要一秒以上。
-		var part := preload("res://tools/viewport_capture.gd").encode(image.get_region(Rect2i(from, CROP)), get_viewport().use_hdr_2d)
+		var part := preload("res://tools/viewport_capture.gd").encode(image.get_region(Rect2i(from, _crop)), get_viewport().use_hdr_2d)
 		if sheet == null:
-			sheet = Image.create(CROP.x * COLUMNS, CROP.y * ceili(float(_frames) / COLUMNS), false, part.get_format())
-		sheet.blit_rect(part, Rect2i(Vector2i.ZERO, CROP), Vector2i((i % COLUMNS) * CROP.x, (i / COLUMNS) * CROP.y))
+			sheet = Image.create(_crop.x * COLUMNS, _crop.y * ceili(float(_frames) / COLUMNS), false, part.get_format())
+		sheet.blit_rect(part, Rect2i(Vector2i.ZERO, _crop), Vector2i((i % COLUMNS) * _crop.x, (i / COLUMNS) * _crop.y))
 	var path := out_dir.path_join(file_name + ".png")
 	if sheet.save_png(path) != OK:
 		failures += 1

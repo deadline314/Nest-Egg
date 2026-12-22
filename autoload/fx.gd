@@ -28,19 +28,25 @@ const PARTICLE_SCALE := 0.5
 const FLARE_SCALE := 0.7
 const SHOCK_SCALE := 0.55
 ## 爆炸的時間（秒）：白熱核心一瞬、火球撐住再退場、濃煙留到最後；照亮四周的光跟火球一樣久。
-const BLAST_CORE_TIME := 0.1
-## 白熱心（最亮那一瞬）的大小倍率。關卡鏡頭從 1.5 倍拉近到 1.92 倍之後（NE-256），同樣大小的白熱心在畫面上的面積多了六成；
-## 用這個倍率縮回拉近前的畫面比例（1.5／1.92）。火球本體不縮，它表示的是實際的爆炸範圍。
-const BLAST_WHITE_SCALE := 0.78
+const BLAST_CORE_TIME := 0.05
 const BLAST_FIRE_TIME := 0.46
 ## 爆炸中心離地面不到「半徑 × 這個倍率」就算貼地。
 const BLAST_GROUND_REACH := 0.75
 const BLAST_SMOKE_TIME := 1.1
-const BLAST_SMOKE := Color(0.17, 0.14, 0.15, 0.88)
+const BLAST_SMOKE := Color(0.95, 0.86, 0.8)
+## 剛炸開時火光照亮煙的縫隙：一層暖光蓋住整團，很快就退。
+const BLAST_HEAT := Color(1.0, 0.36, 0.08)
+const BLAST_HEAT_TIME := 0.2
+## 火燒掉煙團壽命的幾成就熄。
+const BLAST_BURN := 0.42
+## 炸飛的碎塊。
+const BLAST_DEBRIS := {"color": "#4a4642", "speed": 330.0, "size": 4.6}
 ## 爆炸的光：照到半徑的幾倍遠、顏色往紅偏多少。
 const BLAST_LIGHT_REACH := 5.0
 const BLAST_LIGHT_WARMTH := 0.3
 const BLAST_LIGHT_ENERGY := 2.0
+const BLAST_DUST_SHADE := 0.6
+const DUST_COLOR := Color(0.62, 0.62, 0.64)
 const CLOTH_TEAR_COLOR := Color(0.24, 0.27, 0.32, 0.9)
 ## 特效的 HDR 亮度上限（同 LightKit.HDR_PEAK_MAX，LightKit.glow 本身就會夾住）：測試（FxUpgradesSuite）會掃描程式裡寫死的倍率，
 ## 並對每個光影設定檢查泛光超出量在預算內。Fx.hdr() 只是讓呼叫端更明白「這裡有上限」。
@@ -501,13 +507,17 @@ func casing(position: Vector2, facing: int, look := {}) -> void:
 
 ## 揚塵（起跳、落地、衝刺、急停）：柔邊的灰塵團，往兩側擴散。
 func dust(position: Vector2, amount := 5, spread_x := 50.0) -> void:
-	if _soft == null:
+	if _sprites == null:
 		return
-	for i in amount:
-		var velocity := Vector2(randf_range(-spread_x, spread_x), randf_range(-26.0, -4.0))
-		_soft.emit_ex(position + Vector2(randf_range(-3.0, 3.0), 0), velocity, randf_range(0.35, 0.6),
-				VfxAtlas.Cell.PUFF_A if randf() < 0.5 else VfxAtlas.Cell.PUFF_B, randf_range(5.0, 8.0), randf_range(14.0, 22.0),
-				Color(0.62, 0.68, 0.76, 0.34), Color(0.5, 0.56, 0.64, 0.0), -8.0, 3.2, randf() * TAU, randf_range(-1.5, 1.5))
+	# 貼著地面往兩側滑開的薄塵：扁、淡、很快散掉，不會在腳邊浮成一顆球。
+	var shade := GunFx.ambient_shade()
+	var first := SpriteField.premultiplied(DUST_COLOR * shade, 0.2)
+	for i in _particle_count(mini(amount, 6)):
+		var side := 1.0 if i % 2 == 0 else -1.0
+		var velocity := Vector2(side * spread_x * randf_range(0.5, 1.5), randf_range(-5.0, 0.0))
+		var size := randf_range(9.0, 14.0)
+		_sprites.emit(&"smoke", position + Vector2(side * randf_range(1.0, 6.0), -1.5), velocity, randf_range(0.35, 0.65), size, size * randf_range(1.9, 2.6),
+				first, Color(0.0, 0.0, 0.0, 0.0), 0.0, 0.0, 0.0, 3.6, 0.0, INF, randf() < 0.5, 0.26)
 
 
 ## 把一個短生命週期的節點（例如脫落的裝甲片）放進世界特效層。沒有綁定關卡時直接釋放。
@@ -606,14 +616,14 @@ func explosion(position: Vector2, radius: float, damage: int, team: Combat.Team,
 		return  # keep both damage teams, but emit their visual/audio/flash only once
 	# 爆炸照亮四周：整個環境光被帶亮（爆炸越大越亮），再加一盞以爆炸為中心的暖光照近處的地面與角色；
 	# 兩者都跟火球一樣久，火球還亮著的時候四周不會先暗掉。
-	flash_light(position, color.lerp(Palette.DANGER, BLAST_LIGHT_WARMTH), radius * BLAST_LIGHT_REACH, BLAST_LIGHT_ENERGY, BLAST_FIRE_TIME * 0.6, BLAST_FIRE_TIME * 0.5)
+	flash_light(position, color.lerp(Palette.DANGER, BLAST_LIGHT_WARMTH), radius * BLAST_LIGHT_REACH, BLAST_LIGHT_ENERGY * Settings.flash_scale(), BLAST_FIRE_TIME * 0.6, BLAST_FIRE_TIME * 0.5)
 	EventBus.ambient_flash_requested.emit(color.lerp(Palette.WHITE, 0.3), clampf(0.08 + radius / 260.0, 0.12, 0.32), BLAST_FIRE_TIME)
 	Feel.shake_strength(clampf(radius / 6.0, 2.0, 8.0), 0.25)
 	Sfx.play(&"explosion_small" if radius < SMALL_EXPLOSION_RADIUS else &"explosion", -2.0, 0.1)
 
 
-## 爆炸的視覺：一瞬的白熱核心、平塗分層的火球（亮黃心、橘色團），火球退場後露出後面的濃煙，
-## 加上火花、餘燼、碎片與衝擊波；貼地的爆炸只往上炸開，並在地面留一道暖色反光（半徑越大越誇張）。
+## 爆炸的視覺：一兩格白黃色的閃光，接著是翻滾的濃煙、縫裡透出暗橘色的火，火先熄、煙往上散；
+## 地面的塵土往兩側推開，碎塊飛出去落地，落點冒一點煙。在空中炸開時另有幾段很淡的氣浪，沒有圓圈。
 func _explosion_visual(position: Vector2, radius: float, color: Color) -> bool:
 	if _glow == null:
 		return false
@@ -627,62 +637,73 @@ func _explosion_visual(position: Vector2, radius: float, color: Color) -> bool:
 	var floor_y := _floor_below(position, r * BLAST_GROUND_REACH)
 	var grounded := not is_nan(floor_y)
 	fireball(position, r, color, grounded)
-	# 貼地時白熱核心往上抬，光暈才不會溢到地板底下。
-	var core := Vector2(position.x, minf(position.y, floor_y - r * 0.55)) if grounded else position
-	_glow.emit_ex(core, Vector2.ZERO, BLAST_CORE_TIME, VfxAtlas.Cell.GLOW, r * 0.8 * BLAST_WHITE_SCALE, r * 1.4 * BLAST_WHITE_SCALE, Color(1.2, 0.95, 0.6, 0.4), Color(color.r, color.g * 0.8, color.b * 0.6, 0.0))
-	flare(core, color, r * 1.3 * BLAST_WHITE_SCALE, 0.1)
 	if grounded:
-		# 地面反光：一道壓扁的暖光貼在地上，跟火球一起退。
-		var reach := r * 3.2
-		_glow.emit_ex(Vector2(position.x + reach * 0.5, floor_y), Vector2(1.0, 0.0), BLAST_FIRE_TIME, VfxAtlas.Cell.GLOW, r * 0.22, r * 0.1,
-				Color(color.r * 1.2, color.g * 0.9, color.b * 0.6, 0.55), Color(color.r, color.g * 0.5, color.b * 0.3, 0.0), 0.0, 0.0, 0.0, 0.0, reach, 0.0, 0.3)
-	sparks(position, color, 14, r * 8.0, 0.4)
-	embers(position, color, 6, r * 1.0, 0.9, r * 0.4)
-	shards(position, color, 5, r * 4.5, 0.9, maxf(5.0, r * 0.16))
-	shock(position, r * 3.2, 0.05, color.lerp(Palette.WHITE, 0.3), 0.55)
+		# 地面反光：一道壓扁的暖光貼在地上，跟火一起退。
+		var reach := r * 2.6
+		_glow.emit_ex(Vector2(position.x + reach * 0.5, floor_y), Vector2(1.0, 0.0), BLAST_FIRE_TIME, VfxAtlas.Cell.GLOW, r * 0.2, r * 0.1,
+				Color(color.r, color.g * 0.7, color.b * 0.4, 0.4 * Settings.flash_scale()), Color(color.r, color.g * 0.5, color.b * 0.3, 0.0), 0.0, 0.0, 0.0, 0.0, reach, 0.0, 0.3)
+		_blast_ground(Vector2(position.x, floor_y), r)
+	sparks(position, color, 9, r * 7.0, 0.35)
+	embers(position, color, 5, r * 1.0, 0.9, r * 0.4)
+	GunFx.chips(BLAST_DEBRIS, _particle_count(6), position, Vector2.UP, color)
+	if not grounded and LightQuality.tier() != LightQuality.Tier.LOW:  # 貼地的爆炸由推開的塵土交代
+		shock(position, r * 1.9, 0.022, DUST_COLOR, 0.16)
 	return true
 
 
-## 平塗分層的火球：最後面是濃煙，外圈的橘色團先撐開、停一下再轉暗退場，中間疊亮黃的團，最裡面是一瞬的白熱心。
-## 每一層都是硬邊色塊，顏色不相加，所以中心不會糊成一片白。grounded＝貼地，只往上半邊炸開。
+## 火球：翻滾的煙團，每一團疊一張同形狀的火；火先熄，煙留下來。grounded＝貼地，只往上半邊炸開。
+## 冷色的爆炸（被打回去的、電能的）用同一組圖的冷色版，看得出是誰的。
 func fireball(position: Vector2, radius: float, color: Color, grounded := false) -> void:
-	if _soft == null:
+	if _sprites == null:
 		return
-	var outer := _particle_count(8)
-	if outer <= 0:
-		return
-	var warm := color.h < 0.2 or color.h > 0.92
-	var hue := color.h - (0.035 if warm else 0.0)
-	var body := Color.from_hsv(fposmod(hue, 1.0), minf(1.0, color.s * 1.25 + 0.1), color.v * (0.95 if warm else 0.78))
-	var soot := Color.from_hsv(body.h, body.s * 0.8, 0.2, 0.0)
-	# 三層的明度要拉開（白熱心最亮、中層次之、外圈最暗）：彩度被調色壓低的場景裡，層次靠明暗分辨。
-	var hot := Color(color.r * 1.05, color.g * 1.05, color.b * 1.05, 1.0)
-	var white := color.lerp(Palette.WHITE, 0.75)
-	white = Color(white.r * 1.6, white.g * 1.6, white.b * 1.6, 1.0)
-	var centre := position + Vector2(0.0, -radius * 0.18) if grounded else position
+	var low := LightQuality.tier() == LightQuality.Tier.LOW
+	var lumps := (3 if low else 5) if radius < SMALL_EXPLOSION_RADIUS else (4 if low else 7)
+	var cold := "_cold" if color.h > 0.2 and color.h < 0.92 else ""
+	var centre := position + Vector2(0.0, -radius * 0.1) if grounded else position
 	var arc_from := PI if grounded else 0.0
 	var arc_span := PI if grounded else TAU
-	outer = clampi(outer, 3, 12)
-	# 濃煙先放（畫在火球後面），火球退掉才露出來，慢慢往上飄散。
-	var clouds := maxi(2, outer / 2 + 1)
-	for i in clouds:
-		var dir := Vector2.RIGHT.rotated(arc_from + arc_span * (float(i) + randf_range(0.2, 0.8)) / float(clouds))
-		_soft.emit_ex(centre + dir * radius * 0.3, dir * radius * randf_range(0.5, 0.9) + Vector2(0.0, -radius * 0.5), BLAST_SMOKE_TIME * randf_range(0.8, 1.15),
-				VfxAtlas.Cell.BLOB_B if i % 2 == 0 else VfxAtlas.Cell.BLOB_A, radius * 0.7, radius * randf_range(1.0, 1.25),
-				BLAST_SMOKE, Color(BLAST_SMOKE.r, BLAST_SMOKE.g, BLAST_SMOKE.b, 0.0), -18.0, 2.2, randf() * TAU, randf_range(-0.5, 0.5), 0.0, 0.0, 0.35)
-	for i in outer:
-		var dir := Vector2.RIGHT.rotated(arc_from + arc_span * (float(i) + randf_range(0.15, 0.85)) / float(outer))
-		_soft.emit_ex(centre + dir * radius * 0.26, dir * radius * randf_range(1.2, 2.0), BLAST_FIRE_TIME * randf_range(0.85, 1.15),
-				VfxAtlas.Cell.BLOB_A if i % 2 == 0 else VfxAtlas.Cell.BLOB_B, radius * 0.7, radius * randf_range(1.05, 1.25),
-				body, soot, -24.0, 5.0, randf() * TAU, randf_range(-0.9, 0.9), 0.0, 0.0, 0.62)
-	var inner := maxi(2, outer / 2)
-	for i in inner:
-		var dir := Vector2.RIGHT.rotated(arc_from + arc_span * (float(i) + randf_range(0.2, 0.8)) / float(inner))
-		_soft.emit_ex(centre + dir * radius * 0.1, dir * radius * randf_range(0.5, 1.0), BLAST_FIRE_TIME * randf_range(0.55, 0.7),
-				VfxAtlas.Cell.BLOB_B if i % 2 == 0 else VfxAtlas.Cell.BLOB_A, radius * 0.5, radius * randf_range(0.72, 0.86),
-				hot, Color(body.r, body.g, body.b, 0.0), -24.0, 5.0, randf() * TAU, randf_range(-1.2, 1.2), 0.0, 0.0, 0.5)
-	_soft.emit_ex(centre, Vector2.ZERO, BLAST_CORE_TIME * 1.6, VfxAtlas.Cell.BLOB_A, radius * 0.36 * BLAST_WHITE_SCALE, radius * 0.5 * BLAST_WHITE_SCALE,
-			white, Color(hot.r, hot.g, hot.b, 0.0), 0.0, 0.0, randf() * TAU, 0.0, 0.0, 0.0, 0.6)
+	var soot := SpriteField.premultiplied(BLAST_SMOKE * maxf(0.7, GunFx.ambient_shade()), 0.94)
+	var burning := SpriteField.premultiplied(Color.WHITE, 1.0, 1.2)
+	var gone := Color(0.0, 0.0, 0.0, 0.0)
+	var fires: Array[Array] = []
+	for i in lumps:
+		var dir := Vector2.RIGHT.rotated(arc_from + arc_span * (float(i) + randf_range(0.15, 0.85)) / float(lumps))
+		var at := centre + dir * radius * randf_range(0.08, 0.34)
+		var velocity := dir * radius * randf_range(1.1, 2.3) + Vector2(0.0, -radius * 0.35 if grounded else 0.0)
+		var life := BLAST_SMOKE_TIME * randf_range(0.7, 1.12)
+		var from := radius * randf_range(0.6, 0.85)
+		var to := radius * randf_range(1.1, 1.5)
+		var turn := randf_range(-0.5, 0.5)
+		var spin := randf_range(-0.5, 0.5)
+		var variant := randi() % 64
+		var mirrored := i % 2 == 1
+		if mirrored:
+			turn += PI  # 上下翻再轉半圈＝左右相反；火在下、煙在上不變
+		_sprites.emit(&"blast_smoke", at, velocity, life, from, to, soot, gone, turn, spin, -20.0, 4.2, 0.3, INF, mirrored, 1.0, Callable(), variant)
+		fires.append([at, velocity, life * BLAST_BURN, from, lerpf(from, to, 1.0 - pow(1.0 - BLAST_BURN, 2.0)), turn, spin, variant, mirrored])
+	for f in fires:  # 火疊在所有的煙上面，火球才是一整團在燒
+		_sprites.emit(StringName("blast_fire" + cold), f[0], f[1], f[2], f[3], f[4], burning, gone, f[5], f[6], -20.0, 4.2, 0.3, INF, f[8], 1.0, Callable(), f[7])
+	var heat := BLAST_HEAT if cold.is_empty() else Color(color.r * 0.5, color.g * 0.7, color.b)
+	_glow.emit_ex(centre, Vector2.ZERO, BLAST_HEAT_TIME, VfxAtlas.Cell.GLOW, radius * 1.3, radius * 1.7, Color(heat, 0.6 * Settings.flash_scale()), Color(heat, 0.0))
+	# 起爆的一兩格：中間燒得白黃，邊緣還看得到火的形狀。
+	var core := Color(1.5, 1.2, 0.7) if cold.is_empty() else Color(0.8, 1.2, 1.5)
+	_glow.emit_ex(centre, Vector2.ZERO, BLAST_CORE_TIME, VfxAtlas.Cell.GLOW, radius * 0.8, radius * 1.0, Color(core, 0.95 * Settings.flash_scale()), Color(heat, 0.3 * Settings.flash_scale()))
+
+
+## 爆炸推開的地面塵土，與碎塊落地後冒的幾縷煙。
+func _blast_ground(at: Vector2, radius: float) -> void:
+	var shade := GunFx.ambient_shade()
+	var first := SpriteField.premultiplied(DUST_COLOR * maxf(BLAST_DUST_SHADE, shade), 0.62)  # 被火光照亮，再暗的地方也看得到
+	for i in _particle_count(12):
+		var side := 1.0 if i % 2 == 0 else -1.0
+		var size := radius * randf_range(0.35, 0.55)
+		_sprites.emit(&"smoke", at + Vector2(side * radius * randf_range(0.1, 0.5), -2.0), Vector2(side * radius * randf_range(3.0, 7.0), randf_range(-8.0, 0.0)),
+				randf_range(0.55, 1.0), size, size * randf_range(2.0, 2.8), first, Color(0.0, 0.0, 0.0, 0.0), 0.0, 0.0, 0.0, 4.2, 0.1, INF, randf() < 0.5, 0.3)
+	if LightQuality.tier() == LightQuality.Tier.LOW:
+		return
+	for i in 3:
+		_sprites.emit(&"wisp", at + Vector2(radius * randf_range(-1.1, 1.1), -1.0), Vector2(randf_range(-3.0, 3.0), randf_range(-20.0, -12.0)), randf_range(1.0, 1.4), 7.0, randf_range(16.0, 24.0),
+				SpriteField.premultiplied(DUST_COLOR * shade * 0.7, 0.4), Color(0.0, 0.0, 0.0, 0.0), randf_range(-1.9, -1.2), randf_range(-0.3, 0.3), -5.0, 0.8)
 
 
 ## position 正下方 reach 像素內的地面高度；沒有地面回傳 INF（會落地的特效用）。

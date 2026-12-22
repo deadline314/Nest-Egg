@@ -2,171 +2,6 @@
  "model": "Qwen Image 2.1（本機 ComfyUI）",
  "groups": [
   {
-   "name": "flash_rifle",
-   "image": "flash_rifle.png",
-   "kind": "light",
-   "cover": 0.35,
-   "scale": 0.42,
-   "seed": 57901,
-   "prompt": "VFX reference sheet for a gritty film: four separate high-speed photographs of a rifle muzzle flash, side view, stacked in four rows with wide empty black gaps between the rows. Pure solid black background, nothing else in the picture, only burning gas. In every row the gas leaves an invisible gun barrel at the left edge and blows toward the right. Each flash is a short, ragged, asymmetrical tongue of burning propellant: a small white-hot core at the left, torn yellow and orange flame lobes, two or three thin side jets angled up and down near the left, dark smoky gaps inside the flame, tiny burning powder grains flying ahead. Each of the four flashes has a clearly different shape and length. Realistic, high contrast, sharp torn edges, no lens flare, no star shape, no circles, no glow halo, no gun, no hands, no text, no letters.",
-   "cuts": [
-    {
-     "box": [
-      76,
-      41,
-      562,
-      217
-     ],
-     "anchor": [
-      82,
-      130
-     ]
-    },
-    {
-     "box": [
-      76,
-      292,
-      595,
-      470
-     ],
-     "anchor": [
-      82,
-      376
-     ]
-    },
-    {
-     "box": [
-      76,
-      533,
-      594,
-      722
-     ],
-     "anchor": [
-      82,
-      632
-     ]
-    },
-    {
-     "box": [
-      76,
-      785,
-      678,
-      979
-     ],
-     "anchor": [
-      82,
-      889
-     ]
-    }
-   ]
-  },
-  {
-   "name": "flash_shotgun",
-   "image": "shotgun.png",
-   "kind": "light",
-   "cover": 0.4,
-   "scale": 0.42,
-   "seed": 57911,
-   "prompt": "VFX reference sheet for a gritty film: three separate high-speed photographs of a shotgun muzzle blast, side view, stacked in three rows with wide empty black gaps between the rows. In every row the blast leaves the end of a black gun barrel at the left edge and blows toward the right. Each blast is short, very wide and ragged: a white-hot core at the barrel, then a broad torn fan of orange and yellow flame that opens up and down like a cone, broken into many lobes with dark smoky gaps, and a spray of burning powder grains flying ahead. The three blasts have clearly different shapes. Pure solid black background, nothing else in the picture. Realistic high-speed photograph, high contrast, sharp torn edges, no lens flare, no star shape, no perfect circles, no glow halo, no hands, no text, no letters, no numbers.",
-   "cuts": [
-    {
-     "box": [
-      115,
-      30,
-      652,
-      334
-     ],
-     "anchor": [
-      121,
-      178
-     ]
-    },
-    {
-     "box": [
-      115,
-      345,
-      690,
-      657
-     ],
-     "anchor": [
-      121,
-      498
-     ]
-    },
-    {
-     "box": [
-      115,
-      677,
-      735,
-      998
-     ],
-     "anchor": [
-      121,
-      833
-     ]
-    }
-   ]
-  },
-  {
-   "name": "flash_small",
-   "image": "small.png",
-   "kind": "light",
-   "cover": 0.35,
-   "scale": 0.8,
-   "seed": 57921,
-   "prompt": "VFX reference sheet for a gritty film: four separate high-speed photographs of a small pistol muzzle flash, side view, stacked in four rows with wide empty black gaps between the rows. In every row the gas leaves the end of a small black gun barrel at the left edge and blows toward the right. Each flash is small and stubby, a compact torn teardrop of yellow and orange burning gas with a tiny white-hot core at the barrel, one short side jet pointing upward, and a few burning powder grains. The four flashes have clearly different shapes, one is almost only sparks and smoke. Pure solid black background, nothing else in the picture. Realistic high-speed photograph, high contrast, sharp torn edges, no lens flare, no star shape, no perfect circles, no glow halo, no hands, no text, no letters, no numbers.",
-   "cuts": [
-    {
-     "box": [
-      124,
-      131,
-      295,
-      217
-     ],
-     "anchor": [
-      130,
-      178
-     ]
-    },
-    {
-     "box": [
-      102,
-      412,
-      245,
-      517
-     ],
-     "anchor": [
-      108,
-      466
-     ]
-    },
-    {
-     "box": [
-      99,
-      652,
-      283,
-      712
-     ],
-     "anchor": [
-      105,
-      686
-     ]
-    },
-    {
-     "box": [
-      84,
-      853,
-      242,
-      956
-     ],
-     "anchor": [
-      90,
-      914
-     ]
-    }
-   ]
-  },
-  {
    "name": "flash_energy_short",
    "image": "energy.png",
    "kind": "light",
@@ -562,5 +397,37 @@
     }
    ]
   }
- ]
+ ],
+ "clouds": {
+  "image": "blast.png",
+  "scale": 0.42,
+  "seed": 58001,
+  "prompt": "VFX reference sheet for a gritty film: six separate high-speed photographs of fuel explosion clouds, arranged in two rows and three columns with wide empty gaps between them. Each one is a compact rolling cauliflower cloud of thick black and dark brown smoke, with deep orange fire glowing between the folds and on the underside, a little yellow only in the hottest cracks. First row: still burning, about half fire and half smoke. Second row: almost burnt out, mostly sooty dark smoke with a few embers of dull orange left in the folds. All six have clearly different irregular outlines, torn at the edges, none of them is round. Plain pure white background, nothing else in the picture, no ground, no shadow, no debris, no sparks, no lens flare, no glow halo, no text, no letters, no numbers.",
+  "cuts": [
+   {
+    "box": [
+     49,
+     79,
+     421,
+     392
+    ]
+   },
+   {
+    "box": [
+     484,
+     86,
+     852,
+     392
+    ]
+   },
+   {
+    "box": [
+     911,
+     85,
+     1296,
+     391
+    ]
+   }
+  ]
+ }
 }

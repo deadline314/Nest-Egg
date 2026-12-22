@@ -13,8 +13,8 @@ const SMOKE_COLOR := Color(0.72, 0.72, 0.75)
 ## 剛噴出來的煙被火焰照成暖色。
 const LIT_SMOKE := Color(1.0, 0.82, 0.62)
 const CASING_LIFE := 2.6
-## 火焰跟著槍身後退的速度（像素／秒，後座力道 1 時）：一格大約退 2.5 像素。
-const RECOIL_PULL := 600.0
+## 火焰最後縮回槍口的長度（倍率）：前端先燒完，根部一直貼著槍口。
+const FLAME_SHRINK := 0.55
 ## 電離痕跡每一段多長、留多久（秒）。
 const WAKE_STEP := 46.0
 const WAKE_LIFE := 0.2
@@ -93,7 +93,8 @@ static func light_time(look: Dictionary) -> float:
 
 ## 一發的槍口特效。color 是武器或子彈的顏色；strength 是整體大小與亮度（連射很快的敵人用小一點）；
 ## length、sparks 給玩家武器用（WeaponData 的 muzzle_flare_size、muzzle_spark_count），不給就用這份樣子自己的。
-static func fire(look: Dictionary, muzzle: Vector2, direction: Vector2, color: Color, strength := 1.0, length := -1.0, sparks := -1) -> void:
+## follow 回傳槍口現在的世界座標：槍會後座，火焰的根部每一格都跟著槍口，直到燒完。
+static func fire(look: Dictionary, muzzle: Vector2, direction: Vector2, color: Color, strength := 1.0, length := -1.0, sparks := -1, follow := Callable()) -> void:
 	var field := Fx.sprites()
 	if field == null or look.is_empty():
 		return
@@ -105,10 +106,9 @@ static func fire(look: Dictionary, muzzle: Vector2, direction: Vector2, color: C
 		var tint := Color.WHITE.lerp(color, float(look["tint"]))
 		var glow := float(look["glow"]) * lerpf(0.75, 1.0, strength)
 		var life := float(look["frames"]) * FRAME - 0.001
-		var pull := -dir * float(look["kick"]) * RECOIL_PULL * strength  # 槍往後退，火焰跟著槍口走
 		# 上下翻轉是同一張圖的第二種樣子，連射時不會每發都一樣。
-		if not field.emit(flash, muzzle, pull, life, length, length * 1.12, SpriteField.premultiplied(tint, flash_scale, glow),
-				SpriteField.premultiplied(tint, 0.3 * flash_scale, glow * 0.8), dir.angle(), 0.0, 0.0, 45.0, 0.0, INF, randf() < 0.5):
+		if not field.emit(flash, muzzle, Vector2.ZERO, life, length, length * FLAME_SHRINK, SpriteField.premultiplied(tint, flash_scale, glow),
+				SpriteField.premultiplied(tint, 0.3 * flash_scale, glow * 0.8), dir.angle(), 0.0, 0.0, 0.0, 0.0, INF, randf() < 0.5, 1.0, follow):
 			Fx.flare(muzzle, color, length * 0.6, 0.05)
 	if LightQuality.tier() == LightQuality.Tier.LOW:
 		return

@@ -1,6 +1,6 @@
 class_name ShockRing
 extends Sprite2D
-## 衝擊波：一個方形，用 shader 在環上折射畫面並加一圈亮邊（art/shaders/shock_ring.gdshader）。由 Fx 的環池循環使用。
+## 衝擊波：一個方形，用 shader 畫往外擴張、斷斷續續的氣浪亮邊，strength 是亮度（art/shaders/shock_ring.gdshader）。由 Fx 的環池循環使用。
 ## play(位置, 半徑, 力道, 顏色, 時間) 之後自己擴張、淡出、隱藏。
 
 const SHADER := preload("res://art/shaders/shock_ring.gdshader")

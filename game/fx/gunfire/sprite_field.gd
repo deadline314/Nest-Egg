@@ -27,6 +27,8 @@ var _hold := PackedFloat32Array()
 ## 會落地的東西（彈殼、碎塊）的地面高度；INF＝不落地。
 var _floor := PackedFloat32Array()
 var _born := PackedByteArray()
+## 貼著會動的東西（槍口火焰的根部跟著槍口）：畫的當下才問位置，永遠不會慢一格。沒有就是空的 Callable。
+var _follow: Array[Callable] = []
 var _cursor := 0
 var _span := 0
 var _alive := 0
@@ -54,6 +56,7 @@ func _init(capacity := 256, still := false) -> void:
 	_hold.resize(_capacity)
 	_floor.resize(_capacity)
 	_born.resize(_capacity)
+	_follow.resize(_capacity)
 
 
 func _ready() -> void:
@@ -69,8 +72,8 @@ func _ready() -> void:
 ## 圖集裡有這個名稱才畫得出來；沒有就回傳 false，呼叫端改用柔光特效。
 ## size 是寬度（世界像素），高度照貼圖比例；size1 是結束時的寬度。顏色可大於 1（發光），alpha 是遮蓋的程度。
 func emit(cell: StringName, at: Vector2, velocity: Vector2, life: float, size0: float, size1: float, col0: Color, col1: Color,
-		rotation := 0.0, spin := 0.0, gravity := 0.0, drag := 0.0, hold := 0.0, floor_y := INF, flip := false, squash := 1.0) -> bool:
-	var index := GunfireAtlas.pick(cell)
+		rotation := 0.0, spin := 0.0, gravity := 0.0, drag := 0.0, hold := 0.0, floor_y := INF, flip := false, squash := 1.0, follow := Callable(), variant := -1) -> bool:
+	var index := GunfireAtlas.pick(cell, variant)
 	if index < 0 or _texture == null:
 		return false
 	var i := _cursor
@@ -96,6 +99,7 @@ func emit(cell: StringName, at: Vector2, velocity: Vector2, life: float, size0: 
 	_hold[i] = clampf(hold, 0.0, 0.98)
 	_floor[i] = floor_y
 	_born[i] = 1
+	_follow[i] = follow
 	set_process(true)
 	queue_redraw()
 	return true
@@ -195,6 +199,8 @@ func _draw() -> void:
 			continue
 		var size := _size0[i].lerp(_size1[i], 1.0 - (1.0 - age) * (1.0 - age))
 		var index := _index[i]
+		if _follow[i].is_valid():
+			_pos[i] = _follow[i].call()
 		draw_set_transform(_pos[i], _rot[i], Vector2(1.0, signf(size.y)))
 		size.y = absf(size.y)
 		draw_texture_rect_region(_texture, Rect2(-GunfireAtlas.anchor(index) * size, size), GunfireAtlas.region(index), color)

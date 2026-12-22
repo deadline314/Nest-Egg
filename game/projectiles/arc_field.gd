@@ -4,6 +4,9 @@ extends Node2D
 
 const CAPACITY := 48
 const REJITTER := 1.0 / 30.0
+## 超過這個長度（像素）的是落雷；分岔數是一般電弧的幾倍。
+const LONG := 120.0
+const LONG_BRANCHES := 4
 
 var _from := PackedVector2Array()
 var _to := PackedVector2Array()
@@ -85,11 +88,15 @@ func _draw() -> void:
 		var fade := clampf(_life[i] / _max_life[i] * 1.6, 0.0, 1.0)
 		var span := _to[i] - _from[i]
 		TelegraphFx.paint_arc(self, _from[i], _to[i], fade, _color[i], _spread(i, span.length()))
-		for b in _branches[i]:
+		var long := span.length() > LONG
+		# 從天上打下來的雷：主幹旁邊是好幾根很短、順著往下岔的細枝；近距離的電弧只岔一兩根。
+		var reach := 0.07 if long else 0.25
+		var lean := 0.55 if long else 0.9
+		for b in _branches[i] * (LONG_BRANCHES if long else 1):
 			# 分岔的位置與方向由這道弧自己的編號決定，每次重新抖動換一次。
 			var roll := hash(_seed[i] + b * 7919 + _frame_seed / 3)
-			var at := _from[i] + span * (0.25 + 0.5 * float(roll % 100) / 100.0)
-			var out := span.rotated(-0.9 if roll % 2 == 0 else 0.9) * (0.25 + 0.2 * float(roll % 37) / 37.0)
+			var at := _from[i] + span * ((0.12 if long else 0.25) + (0.72 if long else 0.5) * float(roll % 100) / 100.0)
+			var out := span.rotated((-lean if roll % 2 == 0 else lean) * (0.6 + 0.4 * float(roll % 11) / 11.0)) * reach * (1.0 + 0.8 * float(roll % 37) / 37.0)
 			TelegraphFx.paint_arc(self, at, at + out, fade * 0.5, _color[i], _spread(i, out.length()))
 
 

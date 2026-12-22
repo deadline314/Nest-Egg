@@ -10,6 +10,8 @@ const REFLECT_DAMAGE_SCALE := 2.0
 const REFLECT_IMPACT := 6.0
 ## 曳光的長度＝一次曝光（秒）飛過的距離：快的子彈是一道光，慢的只比彈頭長一點；慢動作時曝光跟著變短，看得到彈頭。
 const EXPOSURE := 0.032
+## 敵人的子彈慢得可以躲，照同樣的曝光只會是一顆點；拖影拉長，看起來和主角的一樣細長，靠顏色分辨是誰的。
+const HOSTILE_EXPOSURE := 0.085
 ## 長度差不到這麼多（像素）就不重畫。
 const STREAK_STEP := 0.4
 const SMOKE_INTERVAL := 0.045
@@ -182,7 +184,7 @@ func _leave_traces(from: Vector2, delta: float) -> void:
 		if _smoke_left <= 0.0:
 			_smoke_left = SMOKE_INTERVAL
 			Fx.smoke(at, 1, 3.0, 0.7, 7.0, Color(0.78, 0.72, 0.66, 0.35))
-	var limit := minf(spec.trail_distance, velocity.length() * EXPOSURE * Engine.time_scale)
+	var limit := minf(spec.trail_distance, velocity.length() * (HOSTILE_EXPOSURE if team == Combat.Team.ENEMY else EXPOSURE) * Engine.time_scale)
 	var streak := clampf(_flown - spec.radius, 0.0, limit)
 	if absf(streak - _streak) > STREAK_STEP:
 		_streak = streak

@@ -52,7 +52,7 @@ static func shot_problems(weapon: WeaponData, origin: Vector2, direction: Vector
 
 ## 槍口回饋（閃光、光、火花、鏡頭後座與震動）：數值全來自武器資料；連發武器依 muzzle_fx_interval 節流。
 ## 回傳這一發是否播了槍口特效。
-static func muzzle_feedback(weapon: WeaponData, muzzle: Vector2, direction: Vector2) -> bool:
+static func muzzle_feedback(weapon: WeaponData, muzzle: Vector2, direction: Vector2, follow := Callable()) -> bool:
 	if weapon == null:
 		return false
 	var problems := weapon.numeric_problems()
@@ -71,7 +71,7 @@ static func muzzle_feedback(weapon: WeaponData, muzzle: Vector2, direction: Vect
 	_last_muzzle_fx[weapon.id] = now
 	var look := GunFx.look_for(weapon.projectile)
 	Fx.flash_light(muzzle, GunFx.light_color(look, weapon.color), weapon.muzzle_light_radius, weapon.muzzle_light_energy * Settings.flash_scale(), GunFx.light_time(look))
-	GunFx.fire(look, muzzle, direction, weapon.color, 1.0, weapon.muzzle_flare_size, weapon.muzzle_spark_count)
+	GunFx.fire(look, muzzle, direction, weapon.color, 1.0, weapon.muzzle_flare_size, weapon.muzzle_spark_count, follow)
 	return true
 
 

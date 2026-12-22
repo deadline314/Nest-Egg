@@ -829,7 +829,7 @@ func _try_fire() -> void:
 	aim_bloom = minf(1.0, aim_bloom + weapon.bloom_per_shot)
 	# 射擊手感：槍口閃光 + 光源 + 鏡頭反向後座 + 彈殼 + 音效。
 	var look := GunFx.look_for(weapon.projectile)
-	WeaponSystem.muzzle_feedback(weapon, muzzle, direction)
+	WeaponSystem.muzzle_feedback(weapon, muzzle, direction, muzzle_position)
 	_weapon_light.fired()
 	if weapon.ejects_casing:
 		Fx.casing(muzzle - direction * CASING_PORT, facing, look)

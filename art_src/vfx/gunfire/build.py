@@ -28,6 +28,11 @@ def premultiplied(rgb: np.ndarray, alpha: np.ndarray) -> Image.Image:
     return Image.fromarray((data * 255 + 0.5).astype(np.uint8), "RGBA")
 
 
+def shrink(image: Image.Image, size: tuple[int, int]) -> Image.Image:
+    """Resize premultiplied colour channel by channel. Pillow would multiply by alpha once more and leave white specks on soft edges."""
+    return Image.merge("RGBA", [channel.resize(size, Image.LANCZOS) for channel in image.split()])
+
+
 def edge_fade(shape: tuple[int, int], margin: int) -> np.ndarray:
     """Zero at the box border except the anchored left side, so that a cut never shows a straight edge."""
     h, w = shape
@@ -103,7 +108,7 @@ def casing(kind: str) -> Image.Image:
     mouth[:, int(a.shape[1] * 0.9):int(a.shape[1] * 0.93)] = 0.6
     rgb = rgb * (1 - mouth[..., None]) + np.array(dark) / 255 * mouth[..., None]
     out = premultiplied(rgb * a[..., 3:4], a[..., 3])
-    return out.resize((w, h), Image.LANCZOS)
+    return shrink(out, (w, h))
 
 
 def chip(seed: int) -> Image.Image:
@@ -120,7 +125,84 @@ def chip(seed: int) -> Image.Image:
     top = np.clip(a - np.roll(a, 6, axis=0), 0, 1)
     y = np.linspace(1.0, 0.45, n * s)[:, None]
     rgb = np.clip(a * y * 0.75 + top * 0.6, 0, 1)
-    return premultiplied(rgb[..., None].repeat(3, 2), a).resize((n, n), Image.LANCZOS)
+    return shrink(premultiplied(rgb[..., None].repeat(3, 2), a), (n, n))
+
+
+def smooth(a: np.ndarray, lo: float, hi: float) -> np.ndarray:
+    t = np.clip((a - lo) / (hi - lo), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+# Photographed fire read as a flamethrower at sixteen pixels, so the flashes are drawn.
+# Gas leaving a barrel: name -> [forward jet length, its half angle, side jets (angle, length, half angle), variants]. Lengths are fractions of the cell.
+BURSTS = {
+    "flash_rifle": {"jet": 0.92, "spread": 0.15, "sides": [(0.62, 0.42, 0.17), (1.15, 0.26, 0.16)], "count": 8},
+    "flash_small": {"jet": 0.8, "spread": 0.24, "sides": [(0.75, 0.3, 0.2)], "count": 8},
+    "flash_shotgun": {"jet": 0.94, "spread": 0.3, "sides": [(0.5, 0.7, 0.16)], "count": 6},
+}
+
+
+def burst(name: str, seed: int) -> tuple[Image.Image, tuple[float, float]]:
+    """One muzzle flash: burning gas, white where it is densest, pale yellow around, only a breath of orange at the torn rim.
+    A forward jet and a few side jets of random length, so that no two shots look alike. The anchor is the middle of the muzzle."""
+    spec = BURSTS[name]
+    rng = np.random.default_rng(seed)
+    w, h, ss = 128, 88, 3
+    y, x = np.mgrid[0:h * ss, 0:w * ss].astype(np.float32) / (w * ss)
+    ax, ay = 0.09, h / w / 2
+    dx, dy = x - ax, y - ay
+    warp = lambda s, k: (noise(w * ss, h * ss, s, s, seed * 7 + k) - 0.5)
+    dx = dx + warp(16, 1) * 0.10 + warp(6, 2) * 0.045
+    dy = dy + warp(16, 3) * 0.12 + warp(6, 4) * 0.05
+    r = np.hypot(dx, dy) + 1e-4
+    angle = np.arctan2(dy, dx)
+    lobes = [(rng.uniform(-0.09, 0.09), spec["jet"] * rng.uniform(0.72, 1.0), spec["spread"] * rng.uniform(0.8, 1.25))]
+    for tilt, length, half in spec["sides"]:
+        for side in (-1, 1):
+            if rng.random() < 0.8:
+                lobes.append((side * tilt * rng.uniform(0.75, 1.25), length * rng.uniform(0.45, 1.15), half * rng.uniform(0.8, 1.3)))
+    density = np.zeros_like(r)
+    for tilt, length, half in lobes:
+        reach = length * (1 - ax) * np.exp(-((angle - tilt) / half) ** 2)
+        density = np.maximum(density, 1 - r / np.maximum(reach, 1e-3))
+    r = np.hypot(np.where(dx < 0, dx * 3.2, dx), dy)  # rounded at the back: the gas starts inside the barrel
+    density = np.maximum(density, 0.9 - r / 0.12)  # the ball of gas at the muzzle itself
+    grain = noise(w * ss, h * ss, 5, 3, seed * 7 + 5)
+    density = density + (grain - 0.55) * 0.5 * smooth(r, 0.05, 0.5) * smooth(density, -0.12, 0.05)
+    heat = np.clip(density, 0, 1)
+    rgb = np.zeros((*heat.shape, 3), np.float32)
+    for lo, hi, colour in ((0.0, 0.2, (0.42, 0.13, 0.03)), (0.1, 0.42, (0.46, 0.4, 0.17)), (0.3, 0.72, (0.16, 0.46, 0.7))):
+        rgb += smooth(heat, lo, hi)[..., None] * np.array(colour)
+    rgb = np.clip(rgb, 0, 1) * smooth(heat, 0.0, 0.2)[..., None]
+    rgb *= (np.clip((x * w - 6) / 3, 0, 1) * edge_fade(heat.shape, 14))[..., None]
+    light = rgb.max(axis=2)
+    return shrink(premultiplied(rgb, light * 0.4), (w, h)), (ax, 0.5)
+
+
+def cut_cloud(image: Image.Image, cut: dict, scale: float) -> tuple[Image.Image, Image.Image]:
+    """One explosion cloud photographed on white -> the smoke without its fire, and the fire alone, both with the same outline.
+    The game lays the fire over the smoke and lets it die first, so the ball goes from burning to black without changing shape."""
+    x0, y0, x1, y1 = cut["box"]
+    a = np.asarray(image.crop((x0, y0, x1, y1)).convert("RGB")).astype(np.float32) / 255
+    h, w = a.shape[:2]
+    y = np.minimum(np.arange(h), np.arange(h)[::-1]) / 8
+    x = np.minimum(np.arange(w), np.arange(w)[::-1]) / 8
+    fade = np.clip(np.minimum(y[:, None], x[None, :]), 0, 1)
+    cover = np.clip((0.95 - a.min(axis=2)) / 0.72, 0, 1)  # a flame has almost no blue, so it counts as covered like the soot
+    a = np.clip((a - (1 - cover[..., None])) / np.maximum(cover[..., None], 0.15), 0, 1)  # take the white paper out of the torn edge
+    alpha = smooth(cover, 0.12, 0.85) * fade
+    heat = smooth(a[..., 0] - a[..., 2], 0.12, 0.4)
+    shade = np.clip(a.mean(axis=2) * (1 - heat * 0.75) * 1.7 + 0.03, 0, 0.8)
+    smoke = premultiplied((shade * alpha)[..., None] * np.array([1.0, 0.97, 0.95]), alpha * 0.96)
+    fire = premultiplied(np.clip(a * 1.15, 0, 1) * (heat * alpha)[..., None], heat * alpha * 0.75)
+    size = (round(w * scale), round(h * scale))
+    return shrink(smoke, size), shrink(fire, size)
+
+
+def cold(image: Image.Image) -> Image.Image:
+    """The same fire burning blue, for blasts that were turned around or are electric."""
+    r, g, b, a = image.split()
+    return Image.merge("RGBA", (b, g, r, a))
 
 
 def ion_wake() -> Image.Image:
@@ -307,9 +389,15 @@ def main() -> None:
             anchor = ((anchor[0] - x0) / (x1 - x0), (anchor[1] - y0) / (y1 - y0))
             scale = group.get("scale", 1.0)
             if scale != 1.0:
-                image = image.resize((max(1, round(image.width * scale)), max(1, round(image.height * scale))), Image.LANCZOS)
+                image = shrink(image, (max(1, round(image.width * scale)), max(1, round(image.height * scale))))
             cells.append((cut.get("name", group["name"]), image, anchor))
     cells += [("brass", casing("brass"), (0.5, 0.5)), ("hull", casing("hull"), (0.5, 0.5))]
+    cells += [(name, *burst(name, 100 * i + k)) for i, (name, look) in enumerate(BURSTS.items(), 1) for k in range(look["count"])]
+    clouds = spec["clouds"]
+    source = Image.open(HERE / clouds["image"])
+    lumps = [cut_cloud(source, cut, clouds["scale"]) for cut in clouds["cuts"]]
+    cells += [("blast_smoke", smoke, (0.5, 0.5)) for smoke, _ in lumps] + [("blast_fire", fire, (0.5, 0.5)) for _, fire in lumps]
+    cells += [(name + "_cold", cold(image), anchor) for name, image, anchor in cells if name == "blast_fire"]
     cells += [("wake", ion_wake(), (0.5, 0.5))]
     cells += [("chip", chip(i), (0.5, 0.5)) for i in range(4)]
     atlas, table = pack(cells)

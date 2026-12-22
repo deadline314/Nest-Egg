@@ -9,6 +9,7 @@ const TEXTURE_PATH := "res://art/vfx/gunfire/gunfire_atlas.png"
 const TABLE_PATH := "res://art/vfx/gunfire/gunfire_atlas.json"
 
 static var _loaded := false
+static var _last := -1
 static var _texture: Texture2D
 ## 名稱 → 第一格的索引與變體數；每一格的範圍與錨點放在平行陣列，畫的時候不查字典。
 static var _groups: Dictionary[StringName, Vector2i] = {}
@@ -42,7 +43,14 @@ static func pick(cell: StringName, variant := -1) -> int:
 	if not _groups.has(cell):
 		return -1
 	var group := _groups[cell]
-	return group.x + (randi() % group.y if variant < 0 else variant % group.y)
+	if variant >= 0:
+		return group.x + variant % group.y
+	# 連續兩次不拿同一張：連射時每一發都不一樣。
+	var index := group.x + randi() % group.y
+	if index == _last and group.y > 1:
+		index = group.x + (index - group.x + 1) % group.y
+	_last = index
+	return index
 
 
 static func region(index: int) -> Rect2:

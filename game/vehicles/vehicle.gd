@@ -33,7 +33,6 @@ var _mount_grace := 0.0
 var _coyote := 0.0
 var _jump_buffer := 0.0
 var _anim_time := 0.0
-var _muzzle_flash := 0.0
 var _was_on_floor := true
 var _fall_speed := 0.0
 var _light: PointLight2D
@@ -150,7 +149,6 @@ func _physics_process(delta: float) -> void:
 	_mount_grace = maxf(0.0, _mount_grace - delta)
 	_coyote = maxf(0.0, _coyote - delta)
 	_jump_buffer = maxf(0.0, _jump_buffer - delta)
-	_muzzle_flash = maxf(0.0, _muzzle_flash - delta)
 	if not is_on_floor():
 		velocity.y = minf(velocity.y + data.gravity * delta, MAX_FALL_SPEED)
 	if is_instance_valid(driver) and not destroyed:
@@ -210,8 +208,7 @@ func _try_fire() -> void:
 		return
 	_fire_cooldown = weapon.fire_interval
 	WeaponSystem.fire(weapon, muzzle, aim_dir, Combat.Team.PLAYER)
-	_muzzle_flash = 0.07
-	WeaponSystem.muzzle_feedback(weapon, muzzle, aim_dir)
+	WeaponSystem.muzzle_feedback(weapon, muzzle, aim_dir, _muzzle)
 	Sfx.play(weapon.fire_sound, -5.0)
 	if weapon.ejects_casing:
 		Fx.casing(global_position + Vector2(0, -data.body_size.y * 0.7), facing, GunFx.look_for(weapon.projectile))
@@ -301,9 +298,5 @@ class _Emission:
 			vehicle._draw_body(self, true)
 		if vehicle.driver != null and not vehicle.destroyed:
 			draw_rect(Rect2(float(vehicle.facing) * w * 0.05 - 4, -h * 0.8, 8, 6), LightKit.glow(Palette.CYAN, 2.0))
-		var mount_point := Vector2(0, -h * 0.7)
-		if vehicle._muzzle_flash > 0.0:
-			var tip := mount_point + vehicle.aim_dir * 18.0
-			draw_circle(tip, 5.0, LightKit.glow(Palette.WARNING, 3.0))
 		if vehicle.destroyed and int(vehicle._anim_time * 8.0) % 3 == 0:
 			draw_circle(Vector2(randf_range(-w, w) * 0.3, -h * randf_range(0.4, 0.8)), 1.5, LightKit.glow(Palette.WARNING, 2.5))
