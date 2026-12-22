@@ -199,7 +199,12 @@ def record(path: str, verdict: str, text: str, read: dict) -> None:
     if not read_well(row):
         raise SystemExit(f"[text_review] {name}: not enlarged since it last changed; lay it out with --sheets first" +
                          ("" if verdict == "none" else ", the whole picture and every mark on it as <path>@x0,y0,x1,y1"))
-    register["images"][name] = {**row, "text": text} if text else row
+    reason = register["images"].get(name, {}).get("name_only")  # 手寫的原因，重讀後還是沒用到就留著
+    if text:
+        row["text"] = text
+    if verdict == "unused" and reason:
+        row["name_only"] = reason
+    register["images"][name] = row
     register["images"] = {known: kept for known, kept in register["images"].items() if (ROOT / known).is_file()}
     save(register)
     print(f"[text_review] {name}: {verdict}")

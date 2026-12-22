@@ -9639,6 +9639,1427 @@
    "result_sha256": {
     "arm_lower.png": "be3921f1986f6dd358ce965dfa766c92bf9c8244ee0cb90e8e264d0ede50658e"
    }
+  },
+  "ye_hand": {
+   "texture": "art/characters/ye/parts/hand.png",
+   "source_sha256": "964597da8c3524ba5ef35b9977e3d9b72e8f5b52e5eca60b0f59ecc29c1a4f67",
+   "source_commit": "1c3cde55c",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        20,
+        46
+       ],
+       [
+        20,
+        38
+       ],
+       [
+        25,
+        27
+       ],
+       [
+        31,
+        15
+       ],
+       [
+        64,
+        15
+       ],
+       [
+        64,
+        54
+       ],
+       [
+        52,
+        56
+       ],
+       [
+        31,
+        55
+       ],
+       [
+        27,
+        48
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "58ee41cd540cefbd9e7a2e61d9bb1747a0e86b89e283b661b2713094316d945b"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       62,
+       72,
+       100
+      ],
+      "width": 1.1,
+      "strength": 0.7,
+      "wave": 0.18,
+      "lines": [
+       [
+        26,
+        33,
+        25,
+        46
+       ],
+       [
+        37,
+        20,
+        36,
+        33
+       ],
+       [
+        35.5,
+        37,
+        34.5,
+        50
+       ],
+       [
+        45,
+        19,
+        44,
+        29
+       ],
+       [
+        43.7,
+        33,
+        42.7,
+        52
+       ],
+       [
+        53.5,
+        20,
+        52,
+        35
+       ],
+       [
+        51.5,
+        39,
+        50,
+        53
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "315bad2ede47bceb2c475eed782080663b0060352989a85fef07bcc4e09934ae"
+     }
+    }
+   ],
+   "result_sha256": {
+    "hand.png": "b80f449dbcfdcd3252a7e1f37eec136e8cdc1a4aabefb5571ca131171d548a41"
+   }
+  },
+  "ye_arm_lower": {
+   "texture": "art/characters/ye/parts/arm_lower.png",
+   "source_sha256": "ec558e356afa0eadb70f916b038f8dabb986602eac7044036e2c31d8dd80c968",
+   "source_commit": "1c3cde55c",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        31,
+        182
+       ],
+       [
+        51,
+        182
+       ],
+       [
+        51,
+        193
+       ],
+       [
+        31,
+        193
+       ]
+      ]
+     ],
+     "fill": 60,
+     "record": {
+      "pixels_sha256": "88a1c9529d2ceaf6ce8211b0bec66ea5f20573219a8e2feb382fdbcc63273fd6"
+     }
+    }
+   ],
+   "result_sha256": {
+    "arm_lower.png": "14b57a324ddf57ebf46df1774073ae0dac7fc92cfd9df67e722addef5164d655"
+   }
+  },
+  "reclaimer_arm_upper": {
+   "texture": "art/characters/reclaimer/parts/arm_upper.png",
+   "source_sha256": "d6d9f938ee0632a318106f16a575b69afd5a0e2512d3ab776210a8b8adc16b51",
+   "source_commit": "1c3cde55c",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        44,
+        223
+       ],
+       [
+        55,
+        223
+       ],
+       [
+        55,
+        236
+       ],
+       [
+        44,
+        236
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "1f6c3c6f059a8d85b0d18f55c17f62d09148e1b643dd91e74dd2b8e644e95c7f"
+     }
+    }
+   ],
+   "result_sha256": {
+    "arm_upper.png": "bda441d107fec1b281cfd3a8fd5e834efba0eb929cd32f9038f263773c19b6e5"
+   }
+  },
+  "reclaimer_foot": {
+   "texture": "art/characters/reclaimer/parts/foot.png",
+   "source_sha256": "bd9d95361186d147e976a8f6ed11ddeded86d063f186c013ca403829d79efd7b",
+   "source_commit": "1c3cde55c",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        32,
+        34
+       ],
+       [
+        46,
+        34
+       ],
+       [
+        46,
+        52
+       ],
+       [
+        32,
+        52
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "bf91ff516460e0afb56dc6e0be2ed33f0ac4d3eb828a079037a0a5ff0e939089"
+     }
+    }
+   ],
+   "result_sha256": {
+    "foot.png": "0f1f5a11b548450f966f73c95d549d7981b59a6c77ecb7402b2b072a4fb32128"
+   }
+  },
+  "trooper_armor_forearm": {
+   "texture": "art/characters/trooper/parts/armor_forearm.png",
+   "source_sha256": "c7d8e637dc3cfc9097a27c526a4b7db90203e12875e3596d187b19ece589d643",
+   "source_commit": "1c3cde55c",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        53,
+        38
+       ],
+       [
+        61,
+        38
+       ],
+       [
+        61,
+        48
+       ],
+       [
+        53,
+        48
+       ]
+      ]
+     ],
+     "fill": 60,
+     "record": {
+      "pixels_sha256": "18f4bde598160af384617d80240167c3fce2982cd775b9274635e95f2d834ac1"
+     }
+    }
+   ],
+   "result_sha256": {
+    "armor_forearm.png": "e5047365369c9ce4f6828c43817997c73ec4c2a68705880ae6e68545af8e202b"
+   }
+  },
+  "trooper_elite_armor_shoulder": {
+   "texture": "art/characters/trooper_elite/parts/armor_shoulder.png",
+   "source_sha256": "3e15549d3eb36b4da391f1310f176c0240ed65abd7a3c88525aa2ccb2bd2711c",
+   "source_commit": "1c3cde55c",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        90,
+        123
+       ],
+       [
+        100,
+        123
+       ],
+       [
+        100,
+        137
+       ],
+       [
+        90,
+        137
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "058e7bdeab0c7756e9bee9d181ae807c3ec3a83939479206b909d5bd64b0ec47"
+     }
+    }
+   ],
+   "result_sha256": {
+    "armor_shoulder.png": "b8867542ee50cb41ade20e4e5efb7109c211b44009304d0bd91509093f4ae2d7"
+   }
+  },
+  "ch2_bill_thrower_ticket_box": {
+   "texture": "art/characters/ch2_bill_thrower/parts/ticket_box.png",
+   "source_sha256": "09432021fa225c3dd7b46e9cb123fb2ac7df2d7d2b95db563c27ee6ea8a002ff",
+   "source_commit": "1c3cde55c",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        24,
+        74
+       ],
+       [
+        37,
+        74
+       ],
+       [
+        37,
+        83
+       ],
+       [
+        24,
+        83
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "bccb11cc1f6289fe06f5045815d2bdb580eb3d797b429385f4dbb576851a88fa"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        21,
+        86
+       ],
+       [
+        42,
+        86
+       ],
+       [
+        42,
+        97
+       ],
+       [
+        21,
+        97
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "8404cadf27f5d59dc25a7a63882c8603f216b1cce2e409267dd8947e92d50d6d"
+     }
+    }
+   ],
+   "result_sha256": {
+    "ticket_box.png": "e09e7dd4c4ed712bad9122fc05cbc6841b81ecdb42bfc9c2c44326c071f2ec66"
+   }
+  },
+  "grenadier_head": {
+   "texture": "art/characters/grenadier/parts/head.png",
+   "source_sha256": "b560724bdee421f3068acb756f7fc33a43b95c59d6063170765cf935f018a5f2",
+   "source_commit": "1c3cde55c",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        62,
+        40
+       ],
+       [
+        73,
+        40
+       ],
+       [
+        73,
+        53
+       ],
+       [
+        62,
+        53
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "b2dfd355fa22920ba0b5b1b501885b0c72fc3ca872431e31df04d2b824174df1"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        59,
+        55
+       ],
+       [
+        69,
+        55
+       ],
+       [
+        69,
+        68
+       ],
+       [
+        59,
+        68
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "c62b7b30ee0c2542652abd52c900ca1db7e327005b5b11a5f7e5957d7b142e11"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        142,
+        156
+       ],
+       [
+        149,
+        156
+       ],
+       [
+        149,
+        164
+       ],
+       [
+        142,
+        164
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "7a5413138aa1f7699349ad492dba81b6ced5c1a93a3d600af22955d1aa8e5bdb"
+     }
+    },
+    {
+     "name": "text_4",
+     "polys": [
+      [
+       [
+        44,
+        97
+       ],
+       [
+        54,
+        97
+       ],
+       [
+        54,
+        107
+       ],
+       [
+        44,
+        107
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "cb379e9482ce2bd7d5ec6c2921a24df6a69e01e6fa482678653f28bcf8833bbe"
+     }
+    }
+   ],
+   "result_sha256": {
+    "head.png": "795a82b18cb917b7e3994f7c8d284d6242f44e1e84f3637de22852f342731e0f"
+   }
+  },
+  "flamer_head": {
+   "texture": "art/characters/flamer/parts/head.png",
+   "source_sha256": "9cc9a32754cd7836e7686da90797a86a871f2761420ba45b7d66187d19ec3fd2",
+   "source_commit": "1c3cde55c",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        170,
+        58
+       ],
+       [
+        189,
+        58
+       ],
+       [
+        189,
+        78
+       ],
+       [
+        170,
+        78
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "a6f1916c2377953a43d93a2f991b15d47d7ec6fb229a80854bb5c79310aa506d"
+     }
+    }
+   ],
+   "result_sha256": {
+    "head.png": "ddc333b8329cbaadb43fd6f379854a2866f022ba118896833ccd8313e3c01679"
+   }
+  },
+  "flamer_armor_forearm": {
+   "texture": "art/characters/flamer/parts/armor_forearm.png",
+   "source_sha256": "738b5b373890f0e3d98fd23003032cfd219765db93b5cbd795f992a7ee0384ae",
+   "source_commit": "1c3cde55c",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        97,
+        56
+       ],
+       [
+        104,
+        56
+       ],
+       [
+        104,
+        63
+       ],
+       [
+        97,
+        63
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "8da9cc99e3ef15eed11eecb408dfb7e03b5b4dc94307747adac1a27b1551be76"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        86,
+        64
+       ],
+       [
+        107,
+        64
+       ],
+       [
+        107,
+        79
+       ],
+       [
+        86,
+        79
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "3d3fc15b86f51ea793adfdabbf27bdf86151a9af649ded3b3b95d25c5c01b3c8"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        88,
+        79
+       ],
+       [
+        102,
+        79
+       ],
+       [
+        102,
+        86
+       ],
+       [
+        88,
+        86
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "f9605d416e80d85562fd0b4dbb67c03119d796847f33303b050e56cd386210d1"
+     }
+    },
+    {
+     "name": "text_4",
+     "polys": [
+      [
+       [
+        87,
+        83
+       ],
+       [
+        93,
+        83
+       ],
+       [
+        93,
+        89
+       ],
+       [
+        87,
+        89
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "97e6c1d30c4c2712dce804c68f3ab0626ea29b5d16916a94dbd3b81224e903b3"
+     }
+    }
+   ],
+   "result_sha256": {
+    "armor_forearm.png": "abfd20c5b50b2af33b57dc72a0eaba90f91c711edefb702fde1ddbb0106c2644"
+   }
+  },
+  "heavy_gunner_arm_upper": {
+   "texture": "art/characters/heavy_gunner/parts/arm_upper.png",
+   "source_sha256": "07a695e7386e994915e11f98631bd9654209ec3b532be3f849cf4bfc1d380db7",
+   "source_commit": "1c3cde55c",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        13,
+        165
+       ],
+       [
+        27,
+        165
+       ],
+       [
+        27,
+        172
+       ],
+       [
+        13,
+        172
+       ]
+      ]
+     ],
+     "fill": 25,
+     "record": {
+      "pixels_sha256": "4085b79f5aab358ae0e15c9f1e934c103b838fe7ca19f3dd048898e5e82707c5"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        16,
+        172
+       ],
+       [
+        27,
+        172
+       ],
+       [
+        27,
+        189
+       ],
+       [
+        16,
+        189
+       ]
+      ]
+     ],
+     "fill": 25,
+     "record": {
+      "pixels_sha256": "b932fd9af1fbebeb2a1cbd0ad5a51bdd3debcc0ff5081020278b20e0f3840e5d"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        18,
+        199
+       ],
+       [
+        21,
+        199
+       ],
+       [
+        21,
+        206
+       ],
+       [
+        18,
+        206
+       ]
+      ]
+     ],
+     "fill": 25,
+     "record": {
+      "pixels_sha256": "cb0e002ce3865ae6d60147a3a51a8fd73b959e7ec9d0524749200ce9e8fb217a"
+     }
+    }
+   ],
+   "result_sha256": {
+    "arm_upper.png": "91e686710e27cb5850b86e012382848dacec5ee584f1e1bd1759e6465006d8c4"
+   }
+  },
+  "world_doc_flyer": {
+   "texture": "art/items/world/doc_flyer.png",
+   "source_sha256": "6670be75214a579ce45873599c2099f8bcf98964ac5c76539ace2edfb7fac34d",
+   "source_commit": "1c3cde55c",
+   "normal_drift": true,
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        97,
+        126
+       ],
+       [
+        119,
+        128
+       ],
+       [
+        119,
+        135
+       ],
+       [
+        108,
+        133.5
+       ],
+       [
+        97,
+        131.5
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "bd1fd9f51a5def9f85e3e1b5239c4cb8701e6edd7ec506eda73cd6f983ba0654"
+     }
+    }
+   ],
+   "result_sha256": {
+    "doc_flyer.png": "8e9f05f1e59d9f1e6994c1789e997b0351770adf3dca7f817e47709a304300d7",
+    "doc_flyer_n.png": "74b67c1aa761b8c9112bdbe31888fdf7052acd560b6d6cd0fa28031ba2a092be"
+   }
+  },
+  "props_vending_machine": {
+   "texture": "art/environment/props/vending_machine.png",
+   "source_sha256": "384cb64f44c85470d918f04e34a7f4b5f01b268d1379fb1b4e466fa91354f8dc",
+   "source_commit": "fbdc4484f",
+   "normal_drift": true,
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        40,
+        97
+       ],
+       [
+        51,
+        97
+       ],
+       [
+        51,
+        106
+       ],
+       [
+        40,
+        106
+       ]
+      ],
+      [
+       [
+        108,
+        100
+       ],
+       [
+        120,
+        100
+       ],
+       [
+        120,
+        105
+       ],
+       [
+        108,
+        105
+       ]
+      ],
+      [
+       [
+        94,
+        98
+       ],
+       [
+        102,
+        98
+       ],
+       [
+        102,
+        104
+       ],
+       [
+        94,
+        104
+       ]
+      ],
+      [
+       [
+        128,
+        98
+       ],
+       [
+        136,
+        98
+       ],
+       [
+        136,
+        104
+       ],
+       [
+        128,
+        104
+       ]
+      ],
+      [
+       [
+        92,
+        110
+       ],
+       [
+        103,
+        110
+       ],
+       [
+        103,
+        116
+       ],
+       [
+        92,
+        116
+       ]
+      ],
+      [
+       [
+        129,
+        110
+       ],
+       [
+        139,
+        110
+       ],
+       [
+        139,
+        116
+       ],
+       [
+        129,
+        116
+       ]
+      ],
+      [
+       [
+        180,
+        98
+       ],
+       [
+        190,
+        98
+       ],
+       [
+        190,
+        105
+       ],
+       [
+        180,
+        105
+       ]
+      ],
+      [
+       [
+        40,
+        154
+       ],
+       [
+        51,
+        154
+       ],
+       [
+        51,
+        159
+       ],
+       [
+        40,
+        159
+       ]
+      ],
+      [
+       [
+        77,
+        154
+       ],
+       [
+        84,
+        154
+       ],
+       [
+        84,
+        159
+       ],
+       [
+        77,
+        159
+       ]
+      ],
+      [
+       [
+        112,
+        165
+       ],
+       [
+        121,
+        165
+       ],
+       [
+        121,
+        171
+       ],
+       [
+        112,
+        171
+       ]
+      ],
+      [
+       [
+        93,
+        209
+       ],
+       [
+        102,
+        209
+       ],
+       [
+        102,
+        216
+       ],
+       [
+        93,
+        216
+       ]
+      ],
+      [
+       [
+        148,
+        208
+       ],
+       [
+        156,
+        208
+       ],
+       [
+        156,
+        217
+       ],
+       [
+        148,
+        217
+       ]
+      ],
+      [
+       [
+        130,
+        208
+       ],
+       [
+        139,
+        208
+       ],
+       [
+        139,
+        217
+       ],
+       [
+        130,
+        217
+       ]
+      ],
+      [
+       [
+        132,
+        222
+       ],
+       [
+        140,
+        222
+       ],
+       [
+        140,
+        226
+       ],
+       [
+        132,
+        226
+       ]
+      ],
+      [
+       [
+        179,
+        224
+       ],
+       [
+        191,
+        224
+       ],
+       [
+        191,
+        229
+       ],
+       [
+        179,
+        229
+       ]
+      ],
+      [
+       [
+        98,
+        155
+       ],
+       [
+        104,
+        155
+       ],
+       [
+        104,
+        160
+       ],
+       [
+        98,
+        160
+       ]
+      ],
+      [
+       [
+        164,
+        154
+       ],
+       [
+        173,
+        154
+       ],
+       [
+        173,
+        172
+       ],
+       [
+        164,
+        172
+       ]
+      ],
+      [
+       [
+        182,
+        154
+       ],
+       [
+        190,
+        154
+       ],
+       [
+        190,
+        163
+       ],
+       [
+        182,
+        163
+       ]
+      ]
+     ],
+     "smooth": true,
+     "glow": true,
+     "record": {
+      "pixels_sha256": "af40a229c897b7d3bd6a9b8a1d3fde1fa0fbc81775f1a52dd0f688e952631657"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        59,
+        100
+       ],
+       [
+        66,
+        100
+       ],
+       [
+        66,
+        107
+       ],
+       [
+        59,
+        107
+       ]
+      ]
+     ],
+     "fill": 60,
+     "glow": true,
+     "record": {
+      "pixels_sha256": "0df1b30902e19654ec128342828b7f65c7ba4ee413f25f26a5bedbab3c7f0de4"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        147,
+        101
+       ],
+       [
+        154,
+        101
+       ],
+       [
+        154,
+        106
+       ],
+       [
+        147,
+        106
+       ]
+      ]
+     ],
+     "fill": 60,
+     "glow": true,
+     "record": {
+      "pixels_sha256": "46f0a4d0abdb40c586f13a2ae9021ea18225ac1df87df2be0c1d54d015838cdf"
+     }
+    },
+    {
+     "name": "text_4",
+     "polys": [
+      [
+       [
+        194,
+        371
+       ],
+       [
+        210,
+        371
+       ],
+       [
+        210,
+        376
+       ],
+       [
+        194,
+        376
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "330a0b749ef1a5aa9d2c0cde8aecb9d14526d5f1c4bfb391ab50f13664bad682"
+     }
+    },
+    {
+     "name": "text_5",
+     "polys": [
+      [
+       [
+        195,
+        392
+       ],
+       [
+        208,
+        392
+       ],
+       [
+        208,
+        398
+       ],
+       [
+        195,
+        398
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "cffebace317aab750f1bdf3dc1c07e07f1b873504698ba87122db76e5f762226"
+     }
+    },
+    {
+     "name": "text_6",
+     "polys": [
+      [
+       [
+        195,
+        413
+       ],
+       [
+        208,
+        413
+       ],
+       [
+        208,
+        424
+       ],
+       [
+        195,
+        424
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "1ba67b0fd688c2b4c18bcdde5959cce2a99b9343ae32379892a095cd69483b78"
+     }
+    }
+   ],
+   "result_sha256": {
+    "vending_machine.png": "144810af2ff029996772579d2892bd76d5c9b5277e568408c7946efb3b8df83f",
+    "vending_machine_glow.png": "5420cf5767f5720b7145bacb04824d27b6286d1157417757f1f5d9865f0c380c",
+    "vending_machine_n.png": "ece74f63e299ad28a374dd9664972df5c06235a29b47e3aea21cc189311e861d"
+   }
+  },
+  "props_rooftop_hut": {
+   "texture": "art/environment/props/rooftop_hut.png",
+   "source_sha256": "c46a947fe7ef14b0dbee2c2ac2a7baf43f4bc5f459a282352642073271e7af55",
+   "source_commit": "fbdc4484f",
+   "normal_drift": true,
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        371.5,
+        341
+       ],
+       [
+        386,
+        341
+       ],
+       [
+        386,
+        351
+       ],
+       [
+        371.5,
+        351
+       ]
+      ]
+     ],
+     "fill": 60,
+     "record": {
+      "pixels_sha256": "f4fe599297c1bb3c3a08710f7fff1a7ed8dab2b97d6287de699fe52cb07f98c5"
+     }
+    }
+   ],
+   "result_sha256": {
+    "rooftop_hut.png": "dc1b823ec374d541e9324d120fcfb7b35edac242eb423d4c13eaedea5f1b4081",
+    "rooftop_hut_n.png": "e6eb4a641ae28771446c6435fa5fcc52fca0e1860772d4d3f681c6dfbdf036ae"
+   }
+  },
+  "props_gantry_crane": {
+   "texture": "art/environment/props/gantry_crane.png",
+   "source_sha256": "c1c3f7b210ac027c31044b0cfb6ad163f7bc30dd5d77ec00dfb5a2394e6d2c98",
+   "source_commit": "fbdc4484f",
+   "profile": "flat",
+   "normal_drift": true,
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        107,
+        414
+       ],
+       [
+        114,
+        414
+       ],
+       [
+        114,
+        420
+       ],
+       [
+        107,
+        420
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "a9a554439e8b25506006b0e887a09dd5b5a3bbabd2ead75477c26fc108d1efc5"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        133,
+        411
+       ],
+       [
+        139,
+        411
+       ],
+       [
+        139,
+        416
+       ],
+       [
+        133,
+        416
+       ]
+      ]
+     ],
+     "fill": 85,
+     "record": {
+      "pixels_sha256": "e7b0b8bd08d0268bf8b21d83c1c0109612626edd85a92e8ea4e619941b670de6"
+     }
+    }
+   ],
+   "result_sha256": {
+    "gantry_crane.png": "7135de0840f7f836164339b9283222fb9b4e68236b5c66b7d8682b62fc5802c0",
+    "gantry_crane_n.png": "bab419466559582c55af0ed317edcbf4bd4006cfedc78fb04afeb056f88ac63d"
+   }
+  },
+  "props_container_back": {
+   "texture": "art/environment/props/container_back.png",
+   "source_sha256": "279d90961665c61b36922d22fc012973b67e312fdc7d458ec4a0a324dc2c1c4b",
+   "source_commit": "fbdc4484f",
+   "normal_drift": true,
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        134,
+        554
+       ],
+       [
+        148,
+        554
+       ],
+       [
+        148,
+        577
+       ],
+       [
+        134,
+        577
+       ]
+      ],
+      [
+       [
+        106,
+        642
+       ],
+       [
+        140,
+        642
+       ],
+       [
+        140,
+        664
+       ],
+       [
+        106,
+        664
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "7e1723303aa6e034c268531e00ac64e656ef9e1ecd274754939455290b6b0748"
+     }
+    }
+   ],
+   "result_sha256": {
+    "container_back.png": "a5fc9078aac2806afff91d11b4032b4e73e1f80e00d49f727d0c304c2b722acb",
+    "container_back_n.png": "a1c1aa7ef265d87f539ad9c6d15f4b78cf4a8f574486b99ebe1a4dde52e8dde1"
+   }
   }
  }
 }

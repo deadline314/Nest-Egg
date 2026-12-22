@@ -2,6 +2,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from text_review import ROOT, SHEET, digest, in_use, placed_text, problems, read_well, record, reviewed, scan_scale, tiles
 
@@ -67,6 +68,15 @@ class TextReviewTest(unittest.TestCase):
         for read in ({}, {name: {"sha": digest(name), "read": "whole"}}, {name: {"sha": "older", "read": "marks"}}):
             with self.assertRaisesRegex(SystemExit, "not enlarged"):
                 record(str(ROOT / name), "lines", "", read)
+
+    def test_reading_again_keeps_the_reason_why_a_picture_is_not_used(self) -> None:
+        name = "art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png"
+        read = {name: {"sha": digest(name), "read": "marks"}}
+        for verdict, kept in (("unused", True), ("pending", False)):
+            register = {"images": {name: {"sha": "older", "verdict": "unused", "text": "假字", "name_only": "drawn by code"}}}
+            with patch("text_review.load", return_value=register), patch("text_review.save") as save:
+                record(str(ROOT / name), verdict, "假字", read)
+            self.assertEqual("name_only" in save.call_args[0][0]["images"][name], kept)
 
 
 if __name__ == "__main__":
