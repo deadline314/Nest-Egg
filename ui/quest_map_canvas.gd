@@ -20,12 +20,18 @@ const WORLD_UNKNOWN := Color(Palette.UI_LINE_OFF, 0.9)
 const WORLD_BREAK_BG := Color(0.01, 0.03, 0.05)
 const EDGE := Color(0.37, 0.84, 0.93)
 const ROCK := Color(0.07, 0.22, 0.27)
+const SEEN := Color(0.37, 0.84, 0.93, 0.025)
 const PAD := 10.0
 const MARKER := Vector2(12, 12)
 ## 區域地圖每格的最小與最大顯示尺寸：太小看不出地形，太大會把小房間撐滿整個畫面。
 const MIN_CELL := 4.5
 const MAX_CELL := 6.0
 const OVERVIEW_H := 14.0
+## 縮放倍率：AUTO_ZOOM 表示依走過的範圍決定，剛進一區時放大到主角附近，走得越遠看得越廣。
+const AUTO_ZOOM := 0.0
+const MAX_ZOOM := 4.0
+## 走過的範圍外再留幾格，看得到接下來往哪裡走。
+const AUTO_ZOOM_MARGIN := 3.0
 const WORLD_NODE := Vector2(104, 20)
 ## 共用同一條空隙的連線錯開的條數與間距（欄間空隙最窄約 8 像素）。
 const WORLD_LANES := 3
@@ -43,6 +49,8 @@ var world: Dictionary = {}
 var world_mode := false
 var allow_portal_links := true
 var hidden_marker_kinds: Dictionary[String, bool] = {}
+## 這一區目前已經找到的標記種類（圖例用：還沒找到的先變暗）。
+var found_kinds: Dictionary[String, bool] = {}
 var latest_checkpoint_position := Vector2.INF
 var language := StoryLocale.SOURCE_LANGUAGE
 ## 世界地圖的區域名稱是否折成兩行（欄寬放不下一行時）。
@@ -64,6 +72,8 @@ var _map_rect := Rect2()
 var _map_cells := Vector2.ZERO
 var _cell_pixels := 0.0
 var _view := Rect2()
+## 自動縮放時的中心（走過範圍的中央）；INF 表示照主角或目標置中。
+var _auto_center := Vector2.INF
 var _overview := Rect2()
 var _lines: Array[PackedVector2Array] = []
 var _line_colors: PackedColorArray = []
@@ -149,6 +159,8 @@ func _region_map() -> void:
 	explored_ratio = _cache[path]["ratio"]
 	var cells := Vector2(layout.width, layout.height)
 	var avail := size - Vector2(PAD, PAD) * 2
+	if zoom <= AUTO_ZOOM:
+		zoom = _auto_zoom(cells, avail)
 	var factor := _cell_size(cells, avail)
 	if cells.x * factor > avail.x + 0.5:
 		# 寬區域：底部留給整區縮圖，地圖再依剩下的高度放大。
@@ -163,6 +175,8 @@ func _region_map() -> void:
 		focus = Vector2(goal_cell[0], goal_cell[1])
 	if pan_center.is_finite():
 		focus = pan_center
+	elif _auto_center.is_finite():
+		focus = _auto_center
 	_map_cells = cells
 	_cell_pixels = factor
 	var display := cells * factor
@@ -174,6 +188,9 @@ func _region_map() -> void:
 	_map_rect = Rect2(origin, display)
 	if display.x > avail.x + 0.5:
 		_overview = Rect2(PAD, size.y - PAD - OVERVIEW_H, avail.x, OVERVIEW_H)
+	found_kinds.clear()
+	found_kinds["player"] = path == player_path
+	found_kinds["goal"] = goal.get("level", "") == path
 	var markers: Array[Dictionary] = area["markers"]
 	for index in markers.size():
 		var marker := markers[index]
@@ -216,6 +233,7 @@ func _region_map() -> void:
 			elif allow_portal_links and not destination.is_empty():
 				can_open_map = true
 				text = _text(["查看%s的地圖。", "%sの地図を開きます。", "View the map for %s."]) % destination
+		found_kinds[kind] = true
 		if hidden_marker_kinds.has(kind):
 			continue
 		if not _view.grow(1).has_point(point):
@@ -301,25 +319,44 @@ func _cell_size(cells: Vector2, avail: Vector2) -> float:
 	return clampf(minf(fit_h, maxf(fit_w, MIN_CELL)), 0.5, MAX_CELL) * zoom
 
 
-## 每格一個像素：已探索的實心格依是否鄰接空處分成亮邊與暗心；空中與未探索透明。
+## 把走過的範圍放進畫面的倍率，並以那個範圍置中；放不下時以主角置中。看別的區域或文件來源時維持 1 倍。
+func _auto_zoom(cells: Vector2, avail: Vector2) -> float:
+	zoom = 1.0
+	_auto_center = Vector2.INF
+	var seen: Rect2 = _cache[path]["seen"]
+	if path != player_path or not goal_name.is_empty() or not seen.has_area():
+		return zoom
+	var span := seen.grow(AUTO_ZOOM_MARGIN).size * _cell_size(cells, avail)
+	var fitted := minf(avail.x / span.x, avail.y / span.y)
+	if fitted > 1.0:
+		_auto_center = seen.get_center()
+	return clampf(fitted, 1.0, MAX_ZOOM)
+
+
+## 每格一個像素：已探索的實心格依是否鄰接空處分成亮邊與暗心，走過的空處墊一層很淡的底色，未探索透明。
 func _build_terrain(layout: LevelLayout) -> Dictionary:
 	var image := Image.create(layout.width, layout.height, false, Image.FORMAT_RGBA8)
 	var open_total := 0
 	var open_known := 0
+	var seen := Rect2()
 	for y in layout.height:
 		for x in layout.width:
 			var solid := _solid(layout, x, y)
 			var known := state.knows(path, Vector2i(x, y))
+			if known:
+				var cell := Rect2(x, y, 1, 1)
+				seen = seen.merge(cell) if seen.has_area() else cell
 			if not solid:
 				open_total += 1
 				if known:
 					open_known += 1
+					image.set_pixel(x, y, SEEN)
 				continue
 			if not known:
 				continue
 			var edge := not _solid(layout, x - 1, y) or not _solid(layout, x + 1, y) or not _solid(layout, x, y - 1) or not _solid(layout, x, y + 1)
 			image.set_pixel(x, y, EDGE if edge else ROCK)
-	return {"texture": ImageTexture.create_from_image(image), "ratio": float(open_known) / maxf(1.0, float(open_total))}
+	return {"texture": ImageTexture.create_from_image(image), "ratio": float(open_known) / maxf(1.0, float(open_total)), "seen": seen}
 
 
 static func _solid(layout: LevelLayout, x: int, y: int) -> bool:
@@ -417,6 +454,8 @@ func _world_map() -> void:
 		if activated_here:
 			tooltip += _text([" 復原點已啟用，無傳送功能。", " 復帰地点は有効です。転送はできません。", " Checkpoint active. No fast travel."])
 		var accent := UiStyle.color(&"objective") if target else Palette.CYAN if current or known else Palette.UI_MUTED
+		if _wrap_names and UiKit.font().get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.caption_size()).x + 26.0 > node.x:
+			label = label.replace("（", "\n（")  # 要折行時折在括號前，不把括號裡的字拆開
 		var button := _button("area:" + level_path, label, tooltip, centers[level_path], node, accent)
 		if _wrap_names:
 			button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

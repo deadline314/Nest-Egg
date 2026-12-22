@@ -810,6 +810,10 @@ func _test_ch2_connections(catalog: QuestCatalog) -> void:
 	var exit_filter := _find_legend_button(screen, "exit")
 	check(gate_filter != null and gate_filter.button_pressed and exit_filter != null and exit_filter.button_pressed,
 			"area marker categories start visible")
+	check(is_equal_approx(screen._canvas.zoom, QuestMapCanvas.MAX_ZOOM), "an area seen for the first time opens zoomed in on the player")
+	var shop_filter := _find_legend_button(screen, "shop")
+	check(gate_filter != null and gate_filter.modulate.a == 1.0 and shop_filter != null and shop_filter.modulate.a < 0.5,
+			"the legend dims the marker kinds this area has not shown yet")
 	if gate_filter != null:
 		var terrain := screen._canvas._texture
 		var rect := screen._canvas._map_rect
@@ -937,9 +941,9 @@ func _check_pawnshop_label(canvas: QuestMapCanvas) -> void:
 		flags |= TextServer.BREAK_GRAPHEME_BOUND
 	var lines := server.shaped_text_get_line_breaks(shaped, width, 0, flags)
 	server.free_rid(shaped)
-	# 名字放得下一行就不折；折成兩行時括號不能單獨落到第二行開頭。
-	check(lines.size() == 2 or (lines.size() == 4 and not marker.text.substr(lines[2], lines[3] - lines[2]).strip_edges().begins_with("）")),
-		"a world marker keeps the closing parenthesis with its name (%d breaks, width %.0f)" % [lines.size(), width])
+	# 名字放得下一行就不折；折成兩行時整組括號一起到第二行。
+	check(lines.size() == 2 or (lines.size() == 4 and marker.text.substr(lines[2], lines[3] - lines[2]).strip_edges().begins_with("（")),
+		"a world marker that wraps breaks before its parenthesis (%d breaks, width %.0f)" % [lines.size(), width])
 
 
 func _test_completed_pin_label(screen: QuestMapScreen) -> void:
@@ -961,7 +965,7 @@ func _test_long_details(maps: QuestMapIndex) -> void:
 	json.parse(FileAccess.get_file_as_string(FIXTURE))
 	var source: Dictionary = json.data
 	var main: Dictionary = source["quests"][0]
-	main["background"] = "這段背景故意寫得很長，用來確認細節區塊會捲動。".repeat(12)
+	main["background"] = "這段背景故意寫得很長，用來確認細節區塊會捲動。".repeat(18)
 	var catalog := QuestCatalog.new()
 	catalog.read_source(source, FIXTURE)
 	var screen := QuestMapScreen.new()
@@ -1245,19 +1249,26 @@ func _test_tab_history(screen: QuestMapScreen) -> void:
 
 
 func _test_map_recenter(screen: QuestMapScreen) -> void:
+	screen._jump_to_map(PAWN)
+	await frames(3)
+	screen._here()
+	await frames(3)
+	var fitted := screen._canvas.zoom
+	screen.go_back()
+	await frames(3)
 	for area: String in [PAWN, ROOF]:
 		screen._jump_to_map(area)
 		await frames(3)
 		var center := screen._buttons[2]
 		center.grab_focus()
-		screen._canvas.zoom = 2.0
+		screen._canvas.zoom = 3.5
 		if area == PAWN:
 			await _key(KEY_ENTER)
 		else:
 			await _joy(JOY_BUTTON_A)
 		await frames(3)
 		var owner := screen.get_viewport().gui_get_focus_owner() as Button
-		check(screen._map_path == PAWN and screen._canvas.zoom == 1.0, "recenter restores the player area and zoom from %s" % area)
+		check(screen._map_path == PAWN and is_equal_approx(screen._canvas.zoom, fitted), "recenter restores the player area and its fitted zoom from %s" % area)
 		check(owner != null and owner.text == "回到所在區域", "recenter preserves the activated control's focus from %s" % area)
 		check(owner != null and screen._status.text == "顯示主角目前所在的區域。", "recenter preserves the activated control's hint from %s" % area)
 		screen.go_back()
@@ -1418,13 +1429,14 @@ func _test_map_language(screen: QuestMapScreen) -> void:
 	await frames(3)
 	var area := screen._map_path
 	screen._zoom(2.0)
+	var zoomed := screen._canvas.zoom
 	screen._buttons[2].grab_focus()
 	Story.set_language("en")
 	await _ui_frames(4)
 	var center := screen._buttons[2]
 	check(center.text == "Center on player" and center.has_focus() and center.tooltip_text == screen._status.text,
 		"area map localizes and retains recenter focus and its hint (%s, %s, %s)" % [center.text, center.has_focus(), screen._status.text])
-	check(screen._canvas.zoom == 2.0 and screen._map_path == area, "area location and zoom survive a language change")
+	check(is_equal_approx(screen._canvas.zoom, zoomed) and screen._map_path == area, "area location and zoom survive a language change")
 	var player := _find_map_marker(screen._canvas, "marker:player")
 	check(player != null and player.tooltip_text == "Your current position.", "area map localizes the player marker in %s" % area)
 	screen.show_page("world", false)

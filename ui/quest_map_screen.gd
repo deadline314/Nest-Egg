@@ -7,6 +7,7 @@ extends Control
 signal closed
 const LIST_WIDTH := 200.0
 const INFO_WIDTH := 116.0
+const LEGEND_UNFOUND_ALPHA := 0.38
 ## 篩選標籤的名稱本身就是說明，不另配一句「顯示進行中的任務。」。
 const FILTERS := {
 	"active": [["進行中", "進行中", "Active"]],
@@ -61,6 +62,8 @@ var _selected := ""
 var _display_language := ""
 var _map_path := ""
 var _hidden_marker_kinds: Dictionary[String, bool] = {}
+## 區域地圖的圖例按鈕（種類 → 按鈕），找到那種標記之前先變暗。
+var _legend_rows: Dictionary[String, Button] = {}
 var _history: Array[Dictionary] = []
 var _body: Control
 var _footer: HBoxContainer
@@ -142,7 +145,7 @@ func _process(_delta: float) -> void:
 	var owned_focus := owner != null and is_ancestor_of(owner)
 	var focus_key := _focus_text() if owned_focus else ""
 	var scroll := _detail_scroll.scroll_vertical if is_instance_valid(_detail_scroll) else 0
-	var map_zoom := _canvas.zoom if is_instance_valid(_canvas) else 1.0
+	var map_zoom := _canvas.zoom if is_instance_valid(_canvas) else QuestMapCanvas.AUTO_ZOOM
 	_refresh_footer()
 	_build(owned_focus, map_zoom, _canvas.pan_center if is_instance_valid(_canvas) else Vector2.INF)
 	if owned_focus:
@@ -256,11 +259,11 @@ func go_back() -> void:
 
 func _remember_page() -> void:
 	_history.append({"page": _page, "map_path": _map_path, "selected": _selected, "focus_text": _focus_text(),
-		"map_zoom": _canvas.zoom if is_instance_valid(_canvas) else 1.0,
+		"map_zoom": _canvas.zoom if is_instance_valid(_canvas) else QuestMapCanvas.AUTO_ZOOM,
 		"pan_center": _canvas.pan_center if is_instance_valid(_canvas) else Vector2.INF})
 
 
-func _build(focus_first := true, map_zoom := 1.0, pan_center := Vector2.INF) -> void:
+func _build(focus_first := true, map_zoom := QuestMapCanvas.AUTO_ZOOM, pan_center := Vector2.INF) -> void:
 	for child in _body.get_children():
 		_body.remove_child(child)
 		child.queue_free()
@@ -677,6 +680,7 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 				tool.toggled.connect(func(_pressed: bool) -> void: _update_pan_hint())
 				tool.gui_input.connect(_on_pan_input)
 				tool.focus_exited.connect(func() -> void: tool.set_pressed_no_signal(false))
+	_legend_rows.clear()
 	var filter_markers := not world_mode and not showing_source
 	var legend_heading := ["圖例篩選", "表示切替", "Map filters"] if filter_markers else ["圖例", "凡例", "Legend"]
 	info.add_child(FlatStyle.section(_text(legend_heading)))
@@ -735,7 +739,9 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 		_canvas.marker_selected.connect(func(text: String) -> void: _status.text = text)
 	_canvas.area_selected.connect(_jump_to_map)
 	_canvas.connection_selected.connect(_jump_to_connection)
-	_canvas.refreshed.connect(func() -> void: stats.text = _map_stats(world_mode))
+	_canvas.refreshed.connect(func() -> void:
+		stats.text = _map_stats(world_mode)
+		_dim_unfound_legend())
 	frame.add_child(_canvas)
 	_status.text = "" if world_mode else _text(["未探索處只顯示外框。", "未探索の場所は輪郭だけ表示されます。", "Unexplored places show an outline."])
 	_canvas.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -751,6 +757,8 @@ func _add_map_legend(info: Container, id: String, symbol: String, color: Color, 
 	glyph.position = Vector2(5, 1)
 	button.add_child(glyph)
 	info.add_child(button)
+	if _page == "region":
+		_legend_rows[id] = button
 	if not can_hide:
 		# 圖例是對照用的，不是選單：不能聚焦、不能按，焦點留在地圖上；也不畫成一格一格的按鈕。
 		button.focus_mode = Control.FOCUS_NONE
@@ -779,6 +787,12 @@ func _add_map_legend(info: Container, id: String, symbol: String, color: Color, 
 		update_display.call(shown)
 		_status.text = button.tooltip_text
 		_canvas.refresh())
+
+
+## 還沒在這一區找到的標記，圖例先變暗；按得到、也選得到，只是不搶眼。
+func _dim_unfound_legend() -> void:
+	for kind: String in _legend_rows:
+		_legend_rows[kind].modulate.a = 1.0 if _canvas.found_kinds.get(kind, false) else LEGEND_UNFOUND_ALPHA
 
 
 func _world_for_area(data: LevelData) -> Dictionary:
@@ -819,14 +833,14 @@ func _update_pan_hint() -> void:
 
 
 func _zoom(factor: float) -> void:
-	_canvas.zoom = clampf(_canvas.zoom * factor, 1, 4)
+	_canvas.zoom = clampf(_canvas.zoom * factor, 1, QuestMapCanvas.MAX_ZOOM)
 	_canvas.refresh()
 
 
 func _here() -> void:
 	var path := str(reference_location.get("level", player_path))
 	if _map_path == path:
-		_canvas.zoom = 1.0
+		_canvas.zoom = QuestMapCanvas.AUTO_ZOOM
 		_canvas.pan_center = Vector2.INF
 		_canvas.refresh()
 		return
