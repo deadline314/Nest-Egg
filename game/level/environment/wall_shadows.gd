@@ -24,9 +24,9 @@ const RESOLUTION := 0.5
 const UNLIT_LAYER := 1
 ## 角色離牆多遠，相對於燈離角色多遠（影子以燈為中心放大 1 + DEPTH 倍）。垂直方向放大得少：頭頂的燈照理把影子推到地板上，
 ## 那一部分已經有腳下的接觸陰影；牆上留的是往旁邊偏的部分。
-const DEPTH := Vector2(0.6, 0.16)
+const DEPTH := Vector2(0.4, 0.1)
 ## 貼近燈的地方再多放大多少倍：離燈越近影子越大。
-const NEAR_BOOST := 0.7
+const NEAR_BOOST := 0.3
 ## 影子的範圍是光池半徑的幾倍：光池邊緣的光已經很弱，但頭頂的燈照到地面附近常常就在邊緣，那裡的角色仍然要有影子。
 const SHADOW_REACH := 1.35
 ## 光源周圍多少像素內的東西不投影：拿著或裝著這盞燈的角色與擺設不會被自己的燈投出一大片影子。
@@ -35,7 +35,7 @@ const OWN_RADIUS := 16.0
 const LIGHT_DARK := 0.85
 const MAX_DARK := 0.72
 ## 影子最多偏離人多遠（像素）；再遠就看不出是誰的影子。
-const MAX_OFFSET := 36.0
+const MAX_OFFSET := 18.0
 ## 亮度多少算「正常亮度」；太暗的燈不算（影子看不見）。
 const FULL_ENERGY := 1.2
 const MIN_ENERGY := 0.08

@@ -2,21 +2,23 @@ class_name ShadowPaint
 extends RefCounted
 ## 影子的共用畫法（BG-141）：角色腳下（ContactShadow）、過場演員（CutsceneActor）、擺設（PropGrounding）
 ## 與平台下方、牆腳的暗處（Terrain、PlatformDeck）都用這裡的三種筆觸，深淺與邊緣才會一致。
-##   patch  踩在地面上的一小片：最深的地方就在接觸線上，往下與往兩端散開。
+##   patch  踩在地面上的一小片：只落在可以站的那一面（走道的亮邊），地板正面只剩淡淡一點，不留硬邊。
 ##   streak 從腳邊往背光那一側拖出去的影子：靠近腳的一端硬而深，越遠越淡。
-##   pool   畫成有透視的地板（過場舞台）上的一片：地板看得到深度，所以前後左右四邊都是軟的，正中央最深。
+##   pool   過場舞台的地板上的一片：最深的那條線貼著鞋底，前後左右四邊都是軟的；往前往後多遠由舞台的地板範圍決定。
 ##   shade  平台底下、牆腳的暗處：貼著遮住光的那條邊最深，往外散開。
 ## 影子不用純黑：帶一點冷藍，疊再多層底下的材質仍然看得出來。
 ## 小貼圖全部共用、只算一次；沒有每影格配置。
 
 const TINT := Color(0.012, 0.016, 0.026)
-## 走道的亮邊在碰撞面上下各約兩像素：影子從這麼多像素以上開始，整條亮邊才會一起暗下去。
-const LIP := 2.0
-## 一片影子的高（像素）：側視只看得到地板的亮邊與正面最上面幾像素。
-const HEIGHT := 10.0
+## 走道的亮邊在碰撞面上下各一像素（TerrainEdges）：影子從這裡開始；再往上就是背後的牆，不能一起塗黑。
+const LIP := 1.0
+## 一片影子的高（像素）：亮邊，加上正面最上面幾像素的淡影。
+const HEIGHT := 8.0
 ## 貼圖大小與「最深的那一段」占高度的比例（亮邊的厚度）。
 const SIZE := Vector2i(64, 16)
-const FLAT_PART := 0.4
+const FLAT_PART := 0.3
+## 地板正面最多剩多少影子（相對於亮邊上的深度）。
+const FACE_DARK := 0.22
 ## 平台下方的暗處兩端各漸變多少像素。
 const SHADE_END := 14.0
 ## 一盞燈最遠把影子拖出多少像素，以及燈的亮度到多少算最深。
@@ -45,11 +47,15 @@ static func streak(canvas: CanvasItem, near: float, far: float, spans: PackedVec
 	_across(canvas, _streak(), near, far, spans, alpha)
 
 
-## 有透視的地板上的一片影子，中心線在 y；dragged＝往背光側拖出去的那一道（start 是靠腳的一端，可以往左）。
-static func pool(canvas: CanvasItem, start: float, end: float, y: float, alpha: float, dragged := false) -> void:
+## 舞台地板上的一片影子，最深的線在 y；reach＝往後（x）與往前（y）各散開多少像素。dragged＝往背光側拖出去的那一道（start 是靠腳的一端，可以往左）。
+static func pool(canvas: CanvasItem, start: float, end: float, y: float, reach: Vector2, alpha: float, dragged := false) -> void:
 	if absf(end - start) < 0.5 or alpha <= 0.004:
 		return
-	canvas.draw_texture_rect(_pool_streak() if dragged else _pool(), Rect2(minf(start, end), y - HEIGHT * 0.5, end - start, HEIGHT), false, Color(TINT, minf(alpha, 1.0)))
+	var texture := _pool_streak() if dragged else _pool()
+	var color := Color(TINT, minf(alpha, 1.0))
+	var middle := SIZE.y * 0.5
+	canvas.draw_texture_rect_region(texture, Rect2(minf(start, end), y - reach.x, end - start, reach.x), Rect2(0.0, 0.0, SIZE.x, middle), color)
+	canvas.draw_texture_rect_region(texture, Rect2(minf(start, end), y, end - start, reach.y), Rect2(0.0, middle, SIZE.x, middle), color)
 
 
 static func _across(canvas: CanvasItem, texture: Texture2D, start: float, end: float, spans: PackedVector3Array, alpha: float) -> void:
@@ -172,9 +178,9 @@ static func _bell(u: float) -> float:
 	return smoothstep(0.0, 0.42, minf(u, 1.0 - u))
 
 
-## 亮邊那一段一樣深，再往下（地板正面）很快散掉。
+## 亮邊那一段一樣深；一到地板正面就只剩 FACE_DARK，再往下散到沒有。
 static func _below_lip(v: float) -> float:
-	return 1.0 - smoothstep(FLAT_PART, 1.0, v)
+	return lerpf(1.0, FACE_DARK, smoothstep(FLAT_PART, FLAT_PART + 0.2, v)) * (1.0 - smoothstep(FLAT_PART + 0.1, 1.0, v))
 
 
 static func _bake(shape: Callable) -> ImageTexture:

@@ -3,8 +3,8 @@ extends Node2D
 ## 角色腳下的影子（BG-29、BG-141）：往下找實際的支撐面（地面或單向平台），影子畫在那個面上。
 ##   踩在地上：每隻腳底下一小片最深的影子（跟著骨架的腳走，抬起的那隻腳就淡掉），加上整個身體的一片淡影，
 ##             再從腳邊往背光的那一側拖出一道，靠腳硬、越遠越淡。
-##   離地：    影子留在底下的地面，越高越散越淡；MAX_DROP 以內沒有支撐面就不畫，不會浮在坑洞上，也不會穿到下一層。
-##   台階：    每一階畫在自己的高度；懸空的那一側不畫。
+##   離地：    影子留在底下的地面，越高越散越淡，但一直看得到自己會落在哪裡；MAX_DROP 以內沒有支撐面就不畫，不會浮在坑洞上，也不會穿到下一層。
+##   台階：    每一階畫在自己的高度，剛好畫到那一階的邊；懸空的那一側不畫。
 ## 燈的方向來自場景燈、槍燈與開槍爆炸的閃光（LightKit.FLASH_LIGHTS）：燈滅了、被打壞了或被牆擋住，拖出去的那道就跟著消失。
 ## 站著不動時不重新打射線、不重畫；沒有每影格配置。原點要放在角色的腳底。
 
@@ -20,12 +20,22 @@ const PROBE_LIFT := 6.0
 ## 相鄰取樣的落點高度差在這個範圍內算同一個面；再低一階（不超過 STEP_DROP）的面也有影子，畫在它自己的高度。
 const SURFACE_TOLERANCE := 5.0
 const STEP_DROP := 20.0
+## 腳底離支撐面不超過這麼多（像素）才算踩著。
+const STANDING := 1.0
 ## 身體的淡影、腳底的深影與拖出去那一道的不透明度；沒有腳的生物（四足、機械）中間那一片用 BASE_ALPHA。
 const BODY_ALPHA := 0.6
 const BASE_ALPHA := 0.94
 const LEAN_ALPHA := 0.74
-## 離地最高時，影子比踩在地上寬多少。
+## 離地最高時，影子比踩在地上寬多少；離地後還留多少深淺（最後一段才淡到沒有，走出 MAX_DROP 時不會突然消失）。
 const HEIGHT_SPREAD := 1.4
+const AIR_ALPHA := 0.75
+const FADE_FROM := 0.85
+## 體型超過這個半寬（像素）的角色，腳底的深影跟著變寬，最多到 MAX_BULK 倍；整個身體的淡影也深一點。
+const NORMAL_HALF_WIDTH := 10.0
+const MAX_BULK := 1.8
+const BULK_ALPHA := 0.8
+## 找一階的邊在哪裡時對分幾次（最寬 STRIDE 像素，六次之後誤差不到半像素）。
+const EDGE_STEPS := 6
 const MAX_HEIGHT := ShadowPaint.HEIGHT
 const SURFACE_LIP := ShadowPaint.LIP
 ## 深色核心占整個影子寬度的比例（沒有腳的生物）。
@@ -55,6 +65,9 @@ var half_width := 10.0:
 var _rays: Array[RayCast2D] = []
 var _stride_rays: Array[RayCast2D] = []
 var _lean_rays: Array[RayCast2D] = []
+var _edge_ray: RayCast2D
+## 每一支身體射線打到的高度（本地 y；INF＝沒打到）。
+var _hits := PackedFloat32Array()
 ## 影子的左右邊界與支撐面高度（本地座標）、目前的強度（0＝不畫）。
 var _left := 0.0
 var _right := 0.0
@@ -100,7 +113,8 @@ func _ready() -> void:
 	z_as_relative = false
 	z_index = WorldLayers.ENTITY_BEHIND
 	var owner_body := get_parent() as CollisionObject2D
-	for i in SAMPLES + 2 + LEAN_SAMPLES:
+	_hits.resize(SAMPLES)
+	for i in SAMPLES + 2 + LEAN_SAMPLES + 1:
 		var ray := RayCast2D.new()
 		ray.collision_mask = Layers.SOLID
 		ray.hit_from_inside = false
@@ -109,7 +123,10 @@ func _ready() -> void:
 		if owner_body != null:
 			ray.add_exception(owner_body)
 		add_child(ray)
-		(_rays if i < SAMPLES else (_stride_rays if i < SAMPLES + 2 else _lean_rays)).append(ray)
+		if i == SAMPLES + 2 + LEAN_SAMPLES:
+			_edge_ray = ray
+		else:
+			(_rays if i < SAMPLES else (_stride_rays if i < SAMPLES + 2 else _lean_rays)).append(ray)
 	_place_rays()
 	_light_query = PhysicsRayQueryParameters2D.new()
 	_light_query.collision_mask = Layers.WORLD
@@ -121,8 +138,6 @@ func _place_rays() -> void:
 	for i in _rays.size():
 		var offset := lerpf(-half_width, half_width, float(i) / float(SAMPLES - 1))
 		_rays[i].position = Vector2(offset, -PROBE_LIFT)
-	for i in _stride_rays.size():
-		_stride_rays[i].position = Vector2((_edge() + STRIDE * 0.5) * (-1.0 if i == 0 else 1.0), -PROBE_LIFT)
 	_probed_at = Vector2(INF, INF)
 
 
@@ -189,12 +204,17 @@ func _probe() -> bool:
 	_probe_timer = PROBE_REFRESH
 	_probed_at = global_position
 	_probed_lean = _shift
-	# 最高的那個落點就是腳下的支撐面；高度相近的相鄰取樣組成支撐範圍。
+	# 踩著的時候，最高的那個落點就是腳下的支撐面；高度相近的相鄰取樣組成支撐範圍。
+	# 離地時以身體正下方為準：跳過平台旁邊時，擦到平台邊的那支射線不會把整片影子搶過去。
 	var surface := INF
-	for ray in _rays:
-		ray.force_raycast_update()
-		if ray.is_colliding():
-			surface = minf(surface, to_local(ray.get_collision_point()).y)
+	for i in _rays.size():
+		_hits[i] = _hit(_rays[i])
+		surface = minf(surface, _hits[i])
+	var middle := _hits[SAMPLES / 2]
+	if surface > STANDING and middle != INF:
+		surface = middle
+		for i in _rays.size():
+			_hits[i] = _under_platform(_rays[i].position.x, _hits[i], surface)
 	_spans.clear()
 	if surface == INF:
 		var was_cast := _strength > 0.0
@@ -203,16 +223,22 @@ func _probe() -> bool:
 	var step := half_width * 2.0 / float(SAMPLES - 1)
 	var left := INF
 	var right := -INF
-	for ray in _rays:
-		if not ray.is_colliding():
-			continue
-		var y := to_local(ray.get_collision_point()).y
+	for i in _rays.size():
+		var y := _hits[i]
 		if y - surface > STEP_DROP:
 			continue
-		_add_span(ray.position.x - step * 0.5, ray.position.x + step * 0.5, y)
-		if y - surface <= SURFACE_TOLERANCE:
-			left = minf(left, ray.position.x - step * 0.5)
-			right = maxf(right, ray.position.x + step * 0.5)
+		var x := _rays[i].position.x
+		var from := x - step * 0.5
+		var to := x + step * 0.5
+		# 旁邊那支打到別的高度（或沒打到）：這一面到哪裡為止要找準，影子才不會超出邊緣塗到牆上。
+		if i > 0 and absf(_hits[i - 1] - y) > 0.5:
+			from = _edge_between(x, x - step, y)
+		if i < _rays.size() - 1 and absf(_hits[i + 1] - y) > 0.5:
+			to = _edge_between(x, x + step, y)
+		_add_span(from, to, y)
+		if absf(y - surface) <= SURFACE_TOLERANCE:
+			left = minf(left, from)
+			right = maxf(right, to)
 	var height := clampf(surface / MAX_DROP, 0.0, 1.0)
 	# 越高越散；懸空的那一側（邊上的射線沒打到地）不往外散。
 	var spread := (right - left) * 0.5 * (lerpf(1.0, HEIGHT_SPREAD, height) - 1.0)
@@ -220,11 +246,11 @@ func _probe() -> bool:
 		left -= spread
 	if right > half_width:
 		right += spread
-	var reach_left := _probe_side(_stride_rays[0], surface, -_edge(), -_edge() - STRIDE)
-	var reach_right := _probe_side(_stride_rays[1], surface, _edge(), _edge() + STRIDE)
+	var reach_left := _probe_side(_stride_rays[0], surface, -half_width, -_edge(), -_edge() - STRIDE)
+	var reach_right := _probe_side(_stride_rays[1], surface, half_width, _edge(), _edge() + STRIDE)
 	if (_shift > 0.0 and reach_right) or (_shift < 0.0 and reach_left):
 		_probe_lean(surface)
-	var strength := pow(1.0 - height, 1.5)
+	var strength := air_strength(height)
 	var changed := absf(left - _left) > REDRAW_EPSILON or absf(right - _right) > REDRAW_EPSILON or absf(surface - _surface) > REDRAW_EPSILON \
 			or absf(strength - _strength) > 0.01 or _spans.size() > 1 or _shift != 0.0
 	_left = left
@@ -242,25 +268,66 @@ func _probe_lean(surface: float) -> void:
 	if step <= 0.0 or surface > LIFT_FADE:
 		return
 	for i in LEAN_SAMPLES:
-		var ray := _lean_rays[i]
-		ray.position = Vector2(side * (from + step * (i + 0.5)), -PROBE_LIFT)
-		if not _probe_side(ray, surface, side * (from + step * i), side * (from + step * (i + 1))):
+		var near := side * (from + step * i)
+		if not _probe_side(_lean_rays[i], surface, near, near, side * (from + step * (i + 1))):
 			return
 
 
-## 從 near 到 far 這一段（往左或往右）有沒有接得上的地面；有就記進 _spans。
-func _probe_side(ray: RayCast2D, surface: float, near: float, far: float) -> bool:
+## 這支射線打到的高度（本地 y）；沒打到是 INF。
+func _hit(ray: RayCast2D) -> float:
+	ray.force_raycast_update()
+	return to_local(ray.get_collision_point()).y if ray.is_colliding() else INF
+
+
+## 離地時旁邊上方有平台（落點 y 比 surface 高）：地面在平台底下還有延續的話，影子照樣鋪過去，不在平台邊切出一條直線。
+func _under_platform(x: float, y: float, surface: float) -> float:
+	if surface <= STANDING or y >= surface - SURFACE_TOLERANCE:
+		return y
+	_edge_ray.position = Vector2(x, surface - PROBE_LIFT)
+	return surface if absf(_hit(_edge_ray) - surface) <= 0.5 else y
+
+
+## 高度 y 的這一面從 on（確定還在面上）往 off（已經不在）走，走到哪裡為止。
+func _edge_between(on: float, off: float, y: float) -> float:
+	for i in EDGE_STEPS:
+		var middle := (on + off) * 0.5
+		_edge_ray.position = Vector2(middle, -PROBE_LIFT)
+		if absf(_hit(_edge_ray) - y) <= 0.5:
+			on = middle
+		else:
+			off = middle
+	return on
+
+
+## 從 near 到 far 這一段（往左或往右）有沒有接得上的地面；有就記進 _spans。known 是確定還在旁邊那一面上的位置：
+## 那一面在半路就結束時，旁邊那段剛好畫到它的邊。
+func _probe_side(ray: RayCast2D, surface: float, known: float, near: float, far: float) -> bool:
 	var beside := 0 if far < near else _spans.size() - 1
 	if _spans.is_empty() or (far < near and _spans[0].x > near + 0.1) or (far > near and _spans[beside].y < near - 0.1):
 		return false
-	ray.force_raycast_update()
-	if not ray.is_colliding():
-		return false
-	var y := to_local(ray.get_collision_point()).y
+	ray.position = Vector2(far, -PROBE_LIFT)
+	var y := _under_platform(far, _hit(ray), surface)
+	var from := near
+	if absf(y - _spans[beside].z) > 0.5:
+		from = _edge_between(known, far, _spans[beside].z)
+		if far < near:
+			_spans[beside].x = from
+		else:
+			_spans[beside].y = from
 	if absf(y - _spans[beside].z) > STEP_DROP or y < surface - SURFACE_TOLERANCE:
 		return false
-	_add_span(minf(near, far), maxf(near, far), y)
+	_add_span(minf(from, far), maxf(from, far), y)
 	return true
+
+
+## 離地 height（0＝踩著、1＝MAX_DROP）時影子還剩多少（0～1）：跳起來也看得到自己會落在哪裡。
+static func air_strength(height: float) -> float:
+	return lerpf(1.0, AIR_ALPHA, minf(height / 0.4, 1.0)) * (1.0 - smoothstep(FADE_FROM, 1.0, height))
+
+
+## 體型比一般人寬多少（1～MAX_BULK）。
+func _bulk() -> float:
+	return clampf(half_width / NORMAL_HALF_WIDTH, 1.0, MAX_BULK)
 
 
 ## 加一段支撐面；高度和旁邊那段一樣就併起來。
@@ -336,10 +403,13 @@ func _draw() -> void:
 	var half := _edge() * lerpf(1.0, HEIGHT_SPREAD, clampf(_surface / MAX_DROP, 0.0, 1.0))
 	if _shift != 0.0 and grounded > 0.0:
 		ShadowPaint.streak(self, 0.0, signf(_shift) * half + _shift, _spans, LEAN_ALPHA * _shift_alpha * grounded)
-	ShadowPaint.patch(self, -half, half, _spans, lerpf(BASE_ALPHA, BODY_ALPHA, grounded if _has_feet else 0.0) * _strength)
+	var bulk := _bulk() if _has_feet else 1.0
+	var body_alpha := lerpf(BODY_ALPHA, BULK_ALPHA, (bulk - 1.0) / (MAX_BULK - 1.0))
+	ShadowPaint.patch(self, -half, half, _spans, lerpf(BASE_ALPHA, body_alpha, grounded if _has_feet else 0.0) * _strength)
 	if _has_feet:
+		var foot_half := ShadowPaint.FOOT_HALF * bulk
 		for foot in _feet:
-			ShadowPaint.patch(self, foot.x - ShadowPaint.FOOT_HALF, foot.x + ShadowPaint.FOOT_HALF, _spans,
+			ShadowPaint.patch(self, foot.x - foot_half, foot.x + foot_half, _spans,
 					BASE_ALPHA * grounded * ShadowPaint.foot_weight(foot.y))
 	elif grounded > 0.0:
 		ShadowPaint.patch(self, -half * CORE_WIDTH, half * CORE_WIDTH, _spans, BASE_ALPHA * grounded)

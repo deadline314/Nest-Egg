@@ -4,7 +4,7 @@ extends ChunkedDrawer
 ## 一半落在地板面、一半壓住擺設底緣，同時當「接觸陰影」與「底部遮蔽」，擺設才不像貼在畫面上。
 ## 只收以地面為支撐的擺設（由關卡在擺放時交進來）；關卡建立時畫一次，沒有每影格成本。
 ## 投到背牆上的影子是另一套（WallShadows），角色腳下的是 ContactShadow；這裡只管不會動的擺設；
-## 會被搬走的擺設（PropReaction 的 move）自己帶一份 Carried，陰影跟著擺設走。
+## 依劇情搬走或消失的擺設（有 PropReaction 的）自己帶一份 Carried，陰影跟著擺設走、跟著擺設不見。
 
 ## 地形之上、拾取物與角色（含角色的接觸陰影）之下。
 const Z := WorldLayers.TERRAIN + 1
@@ -107,7 +107,7 @@ func _draw_chunk(canvas: CanvasItem, rect: Rect2) -> void:
 		canvas.draw_texture_rect(ShadowPaint.contact_texture(), area, false, Color(ShadowPaint.TINT, float(shadow["alpha"])))
 
 
-## 會被搬走的擺設自己的接地陰影：掛在擺設底下，畫法和整區的一樣。
+## 會被搬走或拿掉的擺設自己的接地陰影：掛在擺設底下，畫法和整區的一樣。
 class Carried:
 	extends Node2D
 

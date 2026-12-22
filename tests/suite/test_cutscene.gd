@@ -626,6 +626,7 @@ func _test_stages() -> void:
 	for stage_id in ["ch1_pawnshop_front", "ch1_dawn_noodle_stall", "ch1_revival_room", "rainy_harbor", "elevator_rise"]:
 		check(StageLibrary.validate(StringName(stage_id)).is_empty(), "舞台 %s 通過檢查：%s" % [stage_id, StageLibrary.validate(StringName(stage_id))])
 	_test_stage_lighting_rules()
+	_test_stage_floor_range()
 	_test_combat_pose_rule()
 	_test_actor_slot_furniture()
 	preload("res://tests/helpers/utf8_data_checks.gd").run(self)
@@ -636,6 +637,24 @@ func _test_stages() -> void:
 	check(not StageLibrary.light_state_problems(&"ch2_medic_transport", states_def).is_empty(), "燈光狀態指到不存在的圖層會被抓到")
 	states_def["light_states"]["off"] = {"lights": [3.0]}
 	check(not StageLibrary.light_state_problems(&"ch2_medic_transport", states_def).is_empty(), "燈光倍率超過範圍會被抓到")
+
+
+## BG-141：影子只畫在舞台自己的地板範圍裡，範圍資料要包住地面線；寫錯退回平常的大小。
+func _test_stage_floor_range() -> void:
+	for id: String in StageLibrary.lighting_table():
+		if not (StageLibrary.lighting_table()[id] as Dictionary).has("floor_range"):
+			continue
+		var stage_range := StageLibrary.floor_range(StringName(id))
+		var floor_y := float(StageLibrary.definition(StringName(id)).get("floor", NAN))
+		check(is_finite(stage_range.x) and stage_range.x < floor_y and floor_y < stage_range.y, "舞台 %s 的地板範圍 %s 包住地面線 %.1f" % [id, stage_range, floor_y])
+	var narrow := CutsceneActor.shadow_reach(292.0, Vector2(290.0, 294.0), 2.0)
+	check(narrow.x * 2.0 <= 2.01 and narrow.y * 2.0 <= 2.01, "窄地板的舞台，影子不超出地板的後緣與前緣：%s" % narrow)
+	check(CutsceneActor.shadow_reach(292.0, Vector2(-INF, INF), 2.0) == CutsceneActor.STAGE_SHADOW_REACH, "沒有登記的舞台用平常的大小")
+	var table := StageLibrary.lighting_table()
+	var saved: Variant = table["ch1_rooftop"]
+	table["ch1_rooftop"] = {"floor_range": [300, 200]}
+	check(StageLibrary.floor_range(&"ch1_rooftop") == Vector2(-INF, INF), "前後緣寫反時當成沒寫")
+	table["ch1_rooftop"] = saved
 
 
 ## NE-503：有演員的舞台要有環境光與主光，主光和畫裡登記的光源同方向、同顏色；故意改壞要抓得到。

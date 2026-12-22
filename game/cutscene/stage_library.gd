@@ -174,6 +174,21 @@ static func lighting(id: StringName) -> Dictionary:
 	return result
 
 
+## 舞台上可以站的那一面的後緣與前緣（光照表的 floor_range: [後緣 y, 前緣 y]）：人的影子只畫在這裡面，不會蓋到牆上或地板的正面。
+## 地板夠深的舞台不用寫；寫錯就記錄並當成沒寫。
+static func floor_range(id: StringName) -> Vector2:
+	var open := Vector2(-INF, INF)
+	var entry: Variant = lighting_table().get(String(id))
+	if not entry is Dictionary or not entry.has("floor_range"):
+		return open
+	var range_def: Variant = entry["floor_range"]
+	if range_def is Array and range_def.size() == 2 and (range_def[0] is float or range_def[0] is int) and (range_def[1] is float or range_def[1] is int) \
+			and float(range_def[0]) < float(range_def[1]):
+		return Vector2(float(range_def[0]), float(range_def[1]))
+	push_warning("[Stage] %s 的 floor_range 要是 [後緣 y, 前緣 y]，影子改用平常的大小：%s" % [id, range_def])
+	return open
+
+
 ## 有演員登場的舞台的光要說得通（NE-503）：有環境光、有一盞標成 key 的主光，主光和畫裡登記的光源（source）同一個方向、同一個顏色。
 ## focus 是演員站的那一帶（舞台座標），從那裡看主光與光源的方向。回傳空字串代表通過。
 static func lighting_consistency_problem(id: StringName, focus: Vector2) -> String:
@@ -364,6 +379,7 @@ static func build(id: StringName) -> Stage:
 	stage.default_camera_pos = StageLayers.vec2_of(cam.get("pos"), Stage.CENTER)
 	stage.default_camera_zoom = float(cam.get("zoom", 1.0))
 	stage.floor_y = float(def.get("floor", NAN))
+	stage.floor_range = floor_range(id)
 	return stage
 
 
@@ -378,6 +394,7 @@ class Stage:
 	var default_camera_zoom := 1.0
 	## 地面線（演員腳底的舞台 y）；舞台資料的 floor 欄位，沒有登記就是 NAN。坐著的演員站起來時腳要落回這條線。
 	var floor_y := NAN
+	var floor_range := Vector2(-INF, INF)
 	var back := Node2D.new()
 	var actors := Node2D.new()
 	var front := Node2D.new()
@@ -473,6 +490,7 @@ class Stage:
 	func _actor_entered(node: Node) -> void:
 		if node is CutsceneActor:
 			node.stage_lights = _local_lights
+			node.stage_floor = floor_range
 			# Production builds the rig before entering; fixtures may set it up later.
 			var callback := _actor_visual_entered.bind(node)
 			if not node.child_entered_tree.is_connected(callback):

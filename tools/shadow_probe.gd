@@ -4,6 +4,7 @@ extends Node
 ##   godot --path . --resolution 1920x1080 res://tools/shadow_probe.tscn -- --out=<絕對資料夾> --tag=before
 ##     [--shots=gunner,sniper,cable,jump,walk,stairs,flash,broken] [--quality=high|medium|low]
 ##     [--at=<關卡>:<欄>[:<敵人 id>@<欄偏移>...]]   另外拍任一關卡的一個位置
+##     [--row=<列>] 從這一列往下找地面（有天花板的室內要給）；[--flags=<旗標>,...] 進關卡前先成立的劇情旗標
 ## tour：每個關卡各拍兩處（全部關卡巡檢）。gunner／sniper／cable：使用者附圖的三個地點；jump、walk、stairs：連續畫面；flash：開槍與爆炸的那幾格；broken：打壞頭上的燈前後。
 
 const CAPTURE := preload("res://tools/viewport_capture.gd")
@@ -22,12 +23,17 @@ var _tag := "shadow"
 var _shots: PackedStringArray = ["gunner", "sniper", "cable"]
 var _extra: PackedStringArray = []
 var _default_shots := true
+var _row := 5
+var _flags: PackedStringArray = []
 var _level: Level
 var _level_id := ""
 var _aim := Vector2.RIGHT
 
 
 func _ready() -> void:
+	# 自己的設定檔：--quality 不會寫進玩家真正的設定。
+	Settings.use_storage("user://render-probe-settings.cfg")
+	Settings.set_light_quality(LightQuality.Tier.HIGH)
 	for arg in OS.get_cmdline_user_args():
 		var value := arg.get_slice("=", 1)
 		match arg.get_slice("=", 0):
@@ -39,6 +45,8 @@ func _ready() -> void:
 			"--at":
 				_extra.append(value)
 				_shots = [] if _default_shots else _shots
+			"--row": _row = int(value)
+			"--flags": _flags = value.split(",", false)
 			"--quality": Settings.set_light_quality(TIERS.get(value, LightQuality.Tier.HIGH))
 	if not _out.is_absolute_path() or DisplayServer.get_name() == "headless" or DirAccess.make_dir_recursive_absolute(_out) != OK:
 		push_error("[ShadowProbe] 需要原生視窗與 --out=<絕對資料夾>")
@@ -68,8 +76,8 @@ func _run() -> void:
 		var parts := spec.split(":")
 		var enemies: Array = []
 		for i in range(2, parts.size()):
-			enemies.append([parts[i].get_slice("@", 0), float(parts[1]) + float(parts[i].get_slice("@", 1)), 5])
-		await _shoot_spot("%s-%s" % [parts[0], parts[1]], {"level": parts[0], "column": float(parts[1]), "row": 5, "face": 1.0, "enemies": enemies})
+			enemies.append([parts[i].get_slice("@", 0), float(parts[1]) + float(parts[i].get_slice("@", 1)), _row])
+		await _shoot_spot("%s-%s" % [parts[0], parts[1]], {"level": parts[0], "column": float(parts[1]), "row": _row, "face": 1.0, "enemies": enemies})
 	get_tree().quit(0)
 
 
@@ -82,6 +90,8 @@ func _open(level_id: String) -> void:
 	GameState.start_new_run(GameState.difficulties[1])
 	for id: String in Story.scene_ids():
 		Story._seen[StringName(id)] = true
+	for flag in _flags:
+		GameState.set_flag(StringName(flag))
 	_level = Level.new()
 	_level.configure(load("res://data/levels/%s.tres" % level_id) as LevelData)
 	add_child(_level)
@@ -250,6 +260,8 @@ func _seconds(seconds: float) -> void:
 func _capture(shot_name: String) -> void:
 	var paused := get_tree().paused
 	get_tree().paused = true
+	# 剛換位置會閃爍（短暫無敵）：對照圖裡主角一律是平常的樣子。
+	_level.player._visual.modulate.a = 1.0
 	await RenderingServer.frame_post_draw
 	CAPTURE.image(get_viewport()).save_png(_out.path_join("%s-%s.png" % [_tag, shot_name]))
 	get_tree().paused = paused

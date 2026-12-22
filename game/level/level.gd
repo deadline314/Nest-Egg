@@ -978,10 +978,11 @@ func _spawn_props() -> void:
 			node.modulate = Midground.hand_tint_for(prop, area_main, key_color)
 		taken.append(rect)
 		if str(entry.get("support", "ground")) == "ground":
-			if PropReaction.move_of(str(entry.get("react", ""))).is_empty():
-				_prop_grounding.add_prop(prop, rect, bool(placed["flip"]))
-			else:
+			# 會依劇情搬走、換掉或消失的擺設自己帶著陰影：東西不在了，地上也不留影子。
+			if entry.has("react"):
 				node.add_child(PropGrounding.Carried.new(prop, bool(placed["flip"])))
+			else:
+				_prop_grounding.add_prop(prop, rect, bool(placed["flip"]))
 		# 依劇情旗標換樣子的擺設（NE-240）：地圖的道具項目寫 "react": "<反應 id>"。
 		if entry.has("react"):
 			PropReaction.attach(node, str(entry["react"]), prop.size, bool(placed["flip"]))

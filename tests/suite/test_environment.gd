@@ -30,6 +30,7 @@ func run() -> void:
 	_test_shadow_lean()
 	_test_ground_face()
 	_test_wall_shadow_floors()
+	await _test_removed_prop_shadow()
 	await _test_prop_grounding()
 	await _test_sway_kick()
 	await _test_key_light()
@@ -959,10 +960,43 @@ func _test_contact_shadow() -> void:
 	shadow.half_width = 12.0
 	await physics_frames(3)
 	check(shadow._spans.size() == 2 and is_equal_approx(shadow._spans[1].z - shadow._spans[0].z, 12.0), "on a step each part of the shadow lies on its own surface")
+	check(shadow._spans.size() == 2 and absf(shadow._spans[0].y - 4.0) < 0.6, "the shadow on a step ends exactly at its edge instead of darkening the wall beside it: %s" % [shadow._spans])
+	# 跳起來時身體的一側擦過旁邊的平台：影子仍然留在正下方的地面。
+	var beside := [_shadow_floor(world, Rect2(700.0, 200.0, 200.0, 16.0)), _shadow_floor(world, Rect2(800.0, 120.0, 60.0, 16.0))]
+	body.position = Vector2(794.0, 100.0)
+	await physics_frames(3)
+	check(Array(shadow._spans).any(func(span: Vector3) -> bool: return absf(span.z - 100.0) < 1.0 and span.x < -11.0 and span.y > 11.0),
+			"jumping past a platform keeps the shadow on the ground right below: %s" % [shadow._spans])
+	for floor_body: Node in beside:
+		floor_body.queue_free()
+	check(ContactShadow.air_strength(0.0) == 1.0 and ContactShadow.air_strength(0.7) >= 0.45 and ContactShadow.air_strength(1.0) == 0.0,
+			"the shadow of a jump stays visible up to its highest point and fades out at the end")
+	var texture := ShadowPaint.contact_texture().get_image()
+	var face := int((ShadowPaint.LIP + 4.0) / ShadowPaint.HEIGHT * texture.get_height())
+	check(texture.get_pixel(32, 2).a > 0.95 and texture.get_pixel(32, face).a < 0.3, "the front of the floor keeps only a trace of the shadow")
 	step.queue_free()
 	upper.queue_free()
 	lower.queue_free()
 	world.queue_free()
+
+
+## 會依劇情拿掉的擺設（病床）自己帶著陰影：不在整區那一份裡，東西一藏起來影子也不見（BG-141）。
+func _test_removed_prop_shadow() -> void:
+	var relayed_before := GameState.has_flag(&"ali_call_relayed")
+	GameState.set_flag(&"ali_call_relayed", true, false)  # 床要等電話轉接過才會出現
+	GameState.set_flag(&"ch6_lamp_bed_moved", false, false)
+	var level: Level = await spawn_level(load("res://data/levels/ch6_ward_reception.tres"))
+	var bed := level.find_child("nursing_ward__ward_bed", true, false) as PropNode
+	check(bed != null, "the ward has the bed")
+	if bed != null:
+		var carried: Array[Node] = bed.get_children().filter(func(child: Node) -> bool: return child is PropGrounding.Carried)
+		check(carried.size() == 1 and (carried[0] as CanvasItem).is_visible_in_tree(), "the bed carries its own shadow")
+		GameState.set_flag(&"ch6_lamp_bed_moved", true, false)
+		await frames(2)
+		check(carried.size() == 1 and not (carried[0] as CanvasItem).is_visible_in_tree(), "no shadow stays on the floor after the bed is gone")
+	GameState.set_flag(&"ch6_lamp_bed_moved", false, false)
+	GameState.set_flag(&"ali_call_relayed", relayed_before, false)
+	await end_level(level)
 
 
 ## 牆上的影子只落在投影的人站的那塊地板上（BG-141）：每一格記著底下最近的地面，平台那一格看到的是下一層。

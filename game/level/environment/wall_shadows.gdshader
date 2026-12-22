@@ -27,11 +27,11 @@ uniform vec2 to_uv = vec2(0.0015625, 0.0027778);
 uniform sampler2D floors : filter_nearest, repeat_disable;
 uniform float tile = 16.0;
 // 角色離牆多遠，相對於燈離角色多遠（x 橫向、y 垂直）：越大影子越大、偏得越多。
-uniform vec2 depth = vec2(0.6, 0.16);
+uniform vec2 depth = vec2(0.4, 0.1);
 // 貼近燈的地方再多放大多少倍（0＝不管遠近都一樣大）。
-uniform float near_boost = 0.7;
+uniform float near_boost = 0.3;
 // 影子最多偏離人多遠（世界像素）：再遠就看不出是誰的影子。
-uniform float max_offset = 36.0;
+uniform float max_offset = 18.0;
 // 環境光的亮度（0～1）：環境越亮，擋住一盞燈的影響越小，影子越淡。
 uniform float ambient = 0.25;
 // 一盞正常亮度的燈在暗處的影子有多深；所有影子疊起來最多把牆壓暗多少（留一點底，暗處的牆才不會整片死黑）。

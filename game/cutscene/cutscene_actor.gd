@@ -8,7 +8,13 @@ const STAGE_SHADOW_HALF_WIDTH := 11.0
 const STAGE_SHADOW_LYING := 2.4
 const STAGE_SHADOW_SINK := 4.0
 ## 腳底那片的深淺：舞台的地板比關卡亮，用關卡的深度會變成一塊黑。
-const STAGE_FOOT_ALPHA := 0.7
+const STAGE_FOOT_ALPHA := 0.6
+## 舞台上身體的淡影、往背光側那一道的深淺與長度（相對於關卡的）：每一場都用同一組，站著的人不會一個淡、一個黑成一團。
+const STAGE_BODY_ALPHA := 0.4
+const STAGE_LEAN_ALPHA := 0.45
+const STAGE_LEAN_LENGTH := 0.5
+## 影子從鞋底往後、往前各散開多少（演員自己的像素）；舞台的地板比這還窄時照舞台的（stage_floor）。
+const STAGE_SHADOW_REACH := Vector2(3.0, 3.5)
 ## 身體貼著地面的姿勢：影子是整個身體一片，不分兩隻腳。
 const LYING_POSES: Array[StringName] = [&"dead", &"lie", &"lie_pillow", &"lie_hurt", &"carried"]
 const POSES: PackedStringArray = ["idle", "walk", "run", "crouch", "aim_up", "block", "dead", "jump", "sit", "lean", "squat", "stoop", "wave", "listen", "rest", "kneel", "low_kneel", "kneel_both", "lie", "lie_pillow", "lie_hurt", "slump", "carried", "half_squat"]
@@ -33,6 +39,8 @@ var pose: StringName = &"idle":
 var layer_slot := 0
 ## 地面線（舞台座標的腳底 y；NAN＝沒有登記）：從坐姿站起來時，腳要落回這條線（坐在桌上、箱子上的演員不會站起來浮在半空）。
 var ground_y := NAN
+## 舞台上可以站的那一面的後緣與前緣（舞台 y，StageLibrary 交進來）；影子不畫到外面。沒有登記就不限制。
+var stage_floor := Vector2(-INF, INF)
 ## 站起來落回地面的速度（舞台像素／秒）與是否正在落下。骨架在做「起身」切換時，落下跟著起身的進度走（NE-250：
 ## 上身前傾、腳收回、骨盆升起的同時身體落到地面，而不是先瞬間掉到地上再慢慢站起來）；沒有切換（例如直接走開）時用固定速度。
 const SETTLE_SPEED := 160.0
@@ -389,15 +397,25 @@ func _draw() -> void:
 	var half := STAGE_SHADOW_HALF_WIDTH * (STAGE_SHADOW_LYING if lying else 1.0) * lerpf(1.0, ContactShadow.HEIGHT_SPREAD, height)
 	var strength := pow(1.0 - height, 1.5)
 	var grounded := clampf(1.0 - absf(drop) / ContactShadow.LIFT_FADE, 0.0, 1.0)
+	var reach := shadow_reach(ground_y, stage_floor, scale.y)
 	var lean := _stage_lean()
 	if lean.y > 0.0:
-		ShadowPaint.pool(self, 0.0, signf(lean.x) * half + lean.x, drop, ContactShadow.LEAN_ALPHA * lean.y * grounded, true)
-	var feet := not lying and pose != &"sit" and ShadowPaint.feet_of(rig, self, _shadow_feet)
-	ShadowPaint.pool(self, -half, half, drop, ContactShadow.BODY_ALPHA * strength)
-	if feet:
+		ShadowPaint.pool(self, 0.0, signf(lean.x) * half + lean.x * STAGE_LEAN_LENGTH, drop, reach, STAGE_LEAN_ALPHA * lean.y * grounded, true)
+	# 坐著的人身體的影子在椅子底下，已經畫在舞台上了；只有踩在地上的腳有影子。
+	if pose != &"sit":
+		ShadowPaint.pool(self, -half, half, drop, reach, (ContactShadow.BODY_ALPHA if lying else STAGE_BODY_ALPHA) * strength)
+	if not lying and ShadowPaint.feet_of(rig, self, _shadow_feet):
 		for foot in _shadow_feet:
-			ShadowPaint.pool(self, foot.x - ShadowPaint.FOOT_HALF, foot.x + ShadowPaint.FOOT_HALF, drop,
+			ShadowPaint.pool(self, foot.x - ShadowPaint.FOOT_HALF, foot.x + ShadowPaint.FOOT_HALF, drop, reach,
 					STAGE_FOOT_ALPHA * grounded * ShadowPaint.foot_weight(foot.y))
+
+
+## 影子從 ground 這條線往後、往前各能散開多少（演員自己的像素），不超出舞台登記的地板範圍。
+## 站在範圍以外的人（遠處另一層樓）照平常的大小。
+static func shadow_reach(ground: float, stage_range: Vector2, actor_scale: float) -> Vector2:
+	if ground < stage_range.x or ground > stage_range.y:
+		return STAGE_SHADOW_REACH
+	return Vector2(ground - stage_range.x, stage_range.y - ground).max(Vector2(0.5, 0.5)).min(STAGE_SHADOW_REACH * actor_scale) / actor_scale
 
 
 ## 站在原地換腳、舞台的燈變亮變暗時，影子也要跟著重畫。

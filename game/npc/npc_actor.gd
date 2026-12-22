@@ -51,6 +51,8 @@ var claimed: Dictionary[int, bool] = {}
 var _actor: CutsceneActor
 var _prompt: WorldPrompt
 var _bubble_pos := BUBBLE_POS
+## 頭上的對話泡泡畫在自己的節點上：它是提示不是身體，不能跟著人在牆上投影（BG-141）。
+var _bubble: Node2D
 var _player_in_range := false
 var _prompt_player: Player
 var _talking := false
@@ -103,6 +105,10 @@ func _ready() -> void:
 		_build_visual()
 		if data.kind == NpcData.Kind.PERSON or _actor != null:
 			_shadow = ContactShadow.attach(self, FIGURE_HALF_WIDTH)
+	_bubble = Node2D.new()
+	_bubble.add_to_group(WallShadows.SKIPPED_GROUP)
+	_bubble.draw.connect(_draw_bubble)
+	add_child(_bubble)
 	_prompt = WorldPrompt.new()
 	_prompt.text = data.prompt_text(Story.language)
 	_prompt.radius = PROMPT_RADIUS
@@ -634,15 +640,20 @@ func _draw() -> void:
 	if _actor == null:
 		draw_rect(Rect2(-6, -34, 12, 34), Color(Palette.UI_PANEL, 0.9))
 		draw_rect(Rect2(-6, -34, 12, 34), Palette.CYAN_DIM, false, 1.0)
-	if marks and _shows_first_talk_cue():
-		var bob := 0.0 if Settings.get_reduce_ui_motion() else sin(_time * 3.0) * BUBBLE_BOB
-		draw_set_transform(_bubble_pos + Vector2(-BUBBLE_SIZE.x * 0.5, -BUBBLE_SIZE.y * 0.8 + bob))
-		draw_colored_polygon(_bubble_shape, UiTheme.PANEL_BODY)
-		draw_polyline(_bubble_shape, Color("59606a"), 0.65)
-		draw_line(_bubble_shape[-1], _bubble_shape[0], Color("59606a"), 0.65)
-		for i in 3:
-			draw_circle(Vector2(4.0 + i * 4.0, 4.5), 0.78, BUBBLE_SIGNAL)
-		draw_set_transform(Vector2.ZERO)
+	if _bubble != null:  # 沒有對話的人物在 _ready 就移除了
+		_bubble.queue_redraw()
+
+
+func _draw_bubble() -> void:
+	if data.kind == NpcData.Kind.OBJECT or not _marks_visible() or not _shows_first_talk_cue():
+		return
+	var bob := 0.0 if Settings.get_reduce_ui_motion() else sin(_time * 3.0) * BUBBLE_BOB
+	_bubble.draw_set_transform(_bubble_pos + Vector2(-BUBBLE_SIZE.x * 0.5, -BUBBLE_SIZE.y * 0.8 + bob))
+	_bubble.draw_colored_polygon(_bubble_shape, UiTheme.PANEL_BODY)
+	_bubble.draw_polyline(_bubble_shape, Color("59606a"), 0.65)
+	_bubble.draw_line(_bubble_shape[-1], _bubble_shape[0], Color("59606a"), 0.65)
+	for i in 3:
+		_bubble.draw_circle(Vector2(4.0 + i * 4.0, 4.5), 0.78, BUBBLE_SIGNAL)
 
 
 ## 可調查物：一個緩緩呼吸的青色菱形記號。
