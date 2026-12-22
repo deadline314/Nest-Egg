@@ -69,7 +69,7 @@ def _shelf(source, dispatch):
         scene = f"ch5_t_{name}"
         dispatch[name] = [f"{scene}_compare", f"{scene}_revisit", scene]
         source.add(f"{scene}_compare", "5.01", (
-            ("label", current), ("rin", "我把以前讀過的那張抄在筆記裡。"), ("label", previous),
+            ("label", current), ("rin", "這張我以前抄過。"), ("label", previous),
         ), when=flag(prior), mode="animated")
         source.add(f"{scene}_revisit", "5.01", (("label", current),), when=flag(read), mode="animated")
         source.add(scene, "5.01", (("label", current),),
@@ -87,13 +87,13 @@ def _inventory(source, dispatch, evidence):
 
     dispatch["inventory_board"] = ["ch5_t_labels_matched", "ch5_t_need_index",
                                   "ch5_t_need_labels", "ch5_t_choose_labels"]
-    source.add("ch5_t_need_index", "5.01", (("rin", "先看櫃台抽屜裡的格號。"),),
+    source.add("ch5_t_need_index", "5.01", (("rin", "抽屜裡應該有格號表。"),),
                when=negate(flag(INDEX)), mode="animated")
-    source.add("ch5_t_need_labels", "5.01", (("rin", "架上的標籤還沒翻完。"),),
+    source.add("ch5_t_need_labels", "5.01", (("rin", "還有幾張沒看。"),),
                when=negate(evidence), mode="animated")
     ready = all_of(evidence, negate(flag(MATCHED)))
     source.add("ch5_t_choose_labels", "5.01", (
-        ("rin", "他平常連破袖口都要寫清楚。這兩張明明寫過，現在只剩紙。"),
+        ("rin", "他連袖口破掉都要寫。……這兩張，怎麼是空的？"),
         ("label", "哪兩張標籤變成了空白？"),
     ), when=ready, options=(
         Option("watch_guitar", "懷錶和吉他", "ch5_t_wrong_labels", "核對第 01、02 格。"),
@@ -101,10 +101,10 @@ def _inventory(source, dispatch, evidence):
         Option("raincoat_fare", "雨衣和船錢罐", "ch5_t_wrong_labels", "核對第 03、04 格。"),
         Option("leave", "先離開", None, "可以再看格號或標籤。"),
     ), cancel_choice_on_back=True)
-    source.add("ch5_t_wrong_labels", "5.01", (("rin", "索引的格號跟架上的字對不上，我再對一次。"),),
+    source.add("ch5_t_wrong_labels", "5.01", (("rin", "不對，格號對不上。"),),
                mode="animated")
     source.add("ch5_t_lift_catch", "5.01", steps=(
-        say("rin", "空白的只有第一格跟第三格這兩張。"),
+        say("rin", "懷錶跟雨衣。……他不會忘記寫的。"),
         say("label", "第一道滑扣鬆開了。"),
         sfx("switch", -14),
     ), when=ready, mode="animated", completion=(set_flag(MATCHED),), cancel_on_skip=True)

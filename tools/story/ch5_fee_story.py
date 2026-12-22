@@ -11,7 +11,7 @@ RECEIPT = (
 )
 LEDGER = (
     ("label", "總帳寫著每單撥入 10%，歷年累計 52,000 信用點，留給凜。"),
-    ("rin", "這一頁的章，跟舊收據上的是同一個。"),
+    ("rin", "跟收據上同一個章。"),
 )
 
 
@@ -61,12 +61,12 @@ def install(source, dispatch):
     ready = all_of(flag(FIRST_CATCH), flag(RECEIPT_READ), flag(LEDGER_READ), negate(flag(COMPARED)))
     dispatch["inventory_board"][:0] = ["ch5_t_fee_compared", "ch5_t_choose_fee", "ch5_t_need_fee_pages"]
     source.add("ch5_t_need_fee_pages", "5.02", (
-        ("rin", "櫃台左邊的舊收據跟右邊的總帳，我還沒翻。"),
+        ("rin", "左邊有收據，右邊有本帳。先翻完。"),
     ), when=all_of(flag(FIRST_CATCH), negate(all_of(flag(RECEIPT_READ), flag(LEDGER_READ)))),
         mode="animated")
     source.add("ch5_t_choose_fee", "5.02", (
         ("label", "舊收據和總帳蓋著同一個當舖章。"),
-        ("rin", "每筆委託的錢是怎麼存進總帳的？"),
+        ("rin", "八百抽八十。……那八十，都到哪去了？"),
     ), when=ready, cancel_choice_on_back=True, options=(
         Option("gross", "每單的報酬都存了進去。", "ch5_t_fee_check_receipt", "核對收據的報酬和實領。"),
         Option("fee_share", "每單的一成都存進同一本帳。", "ch5_t_confirm_fee", "比較收據的手續費與總帳的比例。"),
@@ -80,8 +80,8 @@ def install(source, dispatch):
         ("label", "右頁的 52,000 是歷年累計。請再看每單撥入的比例。"),
     ), when=ready, mode="animated")
     source.add("ch5_t_confirm_fee", "5.02", (
-        ("rin", "我一直以為那一成是保費。老 K 把它留在店裡，還寫了我的名字。"),
-        ("rin", "我還不知道誰付了復原帳。阿梨看過灰衣人付錢，我去問她。"),
+        ("rin", "五萬二。……他一塊都沒花，全寫我的名字。"),
+        ("rin", "那就沒有保費。……復原是誰付的？阿梨見過灰衣人來付錢，去問她。"),
     ), when=ready, mode="animated", cancel_on_skip=True, completion=(set_flag(COMPARED),))
     source.add("ch5_t_fee_compared", "5.02", (
         ("label", "第二道滑扣已開。總帳寫著按單存給凜的手續費。"),

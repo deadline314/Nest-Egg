@@ -15,22 +15,22 @@ def install(source, dispatch, chapter):
     ready = all_of(flag(OFFER_SETTLED), negate(flag(CALL_REQUESTED)))
     dispatch[BOOTH] = ["ch5_t_ledger_call_revisit", INTRO, "ch5_t_ledger_call_wait"]
     source.add("ch5_t_ledger_call_wait", "5.11", (
-        ("rin", "當舖的事還沒談完，燈那邊晚點再打。"),
+        ("rin", "先回店裡把葉打發走，再打給燈。"),
     ), when=negate(flag(OFFER_SETTLED)))
     source.add(INTRO, "5.11", (
-        ("rin", "街上的電話還通。現在要把帳的事告訴燈嗎？"),
+        ("rin", "電話還通。……要從哪裡講起？"),
     ), when=ready, options=(
         Option("call", "把帳的事告訴燈。", COMPLETE, "約好怎麼讓其他人看到帳本。"),
         Option("leave", "先離開電話亭。", None, "可以隨時回來打給燈。"),
     ), cancel_choice_on_back=True)
     # CH5-4 公開帳本（ST-71）：在電話亭巷的舞台上演，凜拿起話筒（tools/story/ch5_booth_call.py），台詞不變
     source.add(COMPLETE, "5.11", steps=ch5_booth_call.call_steps(say, (
-        ("rin", "誰在付錢，復原到底要付什麼，我們都查到了。簽字的人，總該知道自己簽了什麼。"),
-        ("lamp", "我會記下來。妳要我先做什麼？"),
-        ("rin", "公開帳本。"),
+        ("rin", "燈，是老 K 付的。每個人醒來，就有另一個人在少掉。簽名的時候沒人講。"),
+        ("lamp", "好，鷺姐，我……啊。……凜。妳要我做什麼？"),
+        ("rin", "把帳本給大家看。"),
     )), when=ready, mode="animated", cancel_on_skip=True, completion=(set_flag(CALL_REQUESTED),))
     source.add("ch5_t_ledger_call_revisit", "5.11", (
-        ("lamp", "妳說的我記下來了。資料先收好，我去找能播出去的地方。"),
+        ("lamp", "我在找能播出去的地方了。帳本不要離開妳身上喔。"),
     ), when=flag(CALL_REQUESTED), mode="animated")
 
     source.quests.append(Quest(

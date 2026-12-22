@@ -92,8 +92,8 @@ INSERT = Stage(
     ),
 )
 
-FACT = "我把妳賣給了讓妳活著的人。葉拿妳的備份當樣本，答應不查這張椅子。"
-DECISION = "我還沒決定要不要贖回。拿回記憶，我就得記得舊椅當時記下的四十次。"
+FACT = "我把妳賣給了讓妳活著的人。葉要樣本，我給她備份，她就不來查這張椅子。"
+DECISION = "贖回來的話，妳死的那四十次，我要全部再記一遍。……讓我想想。"
 
 
 def _reach(who, to, time=0.5, wait_for=True, angle=0.0):
@@ -141,13 +141,13 @@ def explain_steps(say):
     return (
         *_open(False),
         cam(**SHOT_RIN, t=0.0), wait(0.4),
-        say("rin", "筆記最後一頁是空的。你每次問我的那句，怎麼沒寫？"),
+        say("rin", "筆記最後一頁是空的。你每天問我的那句，怎麼沒寫？"),
         cam(**SHOT_K, t=0.0), wait(0.3),
         say("old_k", "那句不用寫。"),
         wait(0.6),
         cam(**CLOSE_RIN, t=0.0, feet=RIN_FEET), wait(2.2),
         cam(**SHOT_RIN, t=0.0, feet=FLOOR), wait(0.3),
-        say("rin", "椅子的登記我看過了。你拿我的資料換了什麼？"),
+        say("rin", "椅子上寫你的名字。……你拿我去換了什麼？"),
         # 他走到錨椅後面，手擱在椅背上
         cam(**SHOT_TWO, t=2.0),
         move("old_k", K_CHAIR_X, FLOOR, t=2.0), face("old_k", 1),
@@ -157,19 +157,19 @@ def explain_steps(say):
         cam(**CLOSE_RIN, t=0.0, feet=RIN_FEET), wait(2.6),
         cam(**CLOSE_K, t=0.0, feet=K_FEET), wait(1.8),
         cam(**SHOT_K, t=0.0, feet=FLOOR), wait(0.3),
-        say("old_k", "我不是替妳付。是我想付。"),
+        say("old_k", "不是替妳付。是我自己要付的。"),
         cam(**SHOT_RIN, t=0.0), wait(0.3),
-        say("rin", "我沒有問你。"),
+        say("rin", "我沒叫你付。"),
         cam(**SHOT_K, t=0.0), wait(0.3),
-        say("old_k", "妳也沒問過。"),
+        say("old_k", "妳也沒問過是誰付的。"),
         # 沒有人說話；他的手離開椅背，她轉向放附頁的桌子
         cam(**SHOT_WIDE, t=0.0, feet=WIDE_FEET),
         _let_go("old_k", time=0.6, wait_for=False),
         wait(1.4), face("rin", 1), wait(1.8),
         cam(**SHOT_RIN, t=0.0), wait(0.3),
-        say("rin", "你想要我怎麼做？"),
+        say("rin", "那現在怎麼辦？"),
         cam(**SHOT_K, t=0.0), wait(0.3),
-        say("old_k", "去賺妳的錢。妳自己那一份還要用。"),
+        say("old_k", "妳去賺妳的錢啊。不是要買房子？"),
         wait(0.8),
         *_appendix_ending(say),
     )

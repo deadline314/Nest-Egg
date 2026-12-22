@@ -21,7 +21,7 @@ def install(source, dispatch, chapter):
     ]
     source.add(
         "ch5_t_voice_lock_open", "5.04",
-        (("rin", "門還開著，樓梯就在裡面。"),), when=flag(OPEN),
+        (("rin", "門沒關。樓梯在裡面。"),), when=flag(OPEN),
         options=(
             Option("contact", "重聽燈的通訊。", "ch5_t_voice_lock_contact", "聽燈轉述誰也在找帳本。"),
             Option("leave", "先離開。", None, "門鎖留在原位。"),
@@ -29,11 +29,11 @@ def install(source, dispatch, chapter):
     )
     source.add(
         "ch5_t_voice_lock_no_dates", "5.04",
-        (("rin", "阿梨那邊的交班日期，我還沒對過。"),), when=negate(powered),
+        (("rin", "先去問阿梨日期。"),), when=negate(powered),
     )
     source.add(
         menu, "5.04",
-        (("rin", "這扇門留著一段門廊錄音。"),), when=ready,
+        (("rin", "裡面有錄音。……是我們家門口？"),), when=ready,
         options=(
             Option("answer", "回答門鎖。", "ch5_t_voice_lock_reply", "選一句話對話筒說。"),
             Option("replay", "重聽門廊錄音。", "ch5_t_voice_lock_recording", "重播老 K 的提問與凜的回答。"),
@@ -61,7 +61,7 @@ def install(source, dispatch, chapter):
     )
     source.add(
         "ch5_t_voice_lock_hint_first", "5.04",
-        (("lamp", "燈下黑，最近的反而看不見。妳平常出門是怎麼回他的？"),),
+        (("lamp", "它要妳回答欸。妳每次出門，都怎麼回他的？"),),
         when=ready, options=(
             Option("more", "再給我一個提示。", "ch5_t_voice_lock_hint_second", "聽一個更直接的提示。"),
             Option("leave", "我先想一下。", None, "可以回門鎖重聽。"),
@@ -69,7 +69,7 @@ def install(source, dispatch, chapter):
     )
     source.add(
         "ch5_t_voice_lock_hint_second", "5.04",
-        (("lamp", "想想他問妳的那句話，跟門外的雨有關。"),),
+        (("lamp", "就是他問妳帶傘沒，妳很敷衍的那句啦。"),),
         when=ready, options=(
             Option("replay", "重聽門廊錄音。", "ch5_t_voice_lock_recording", "重播老 K 的提問與凜的回答。"),
             Option("leave", "我先想一下。", None, "可以回門鎖重聽。"),
@@ -77,17 +77,17 @@ def install(source, dispatch, chapter):
     )
     source.add(
         "ch5_t_voice_lock_try_again", "5.04",
-        steps=(sfx("beep", -28), say("rin", "錄音再聽一次，照那句回答。")),
+        steps=(sfx("beep", -28), say("rin", "不是這句。再聽一次。")),
         when=ready, mode="animated",
     )
     source.add(
         "ch5_t_voice_lock_release", "5.04",
-        steps=(say("rin", REPLY), sfx("switch", -20), say("rin", "門開了，我下去看看。")),
+        steps=(say("rin", REPLY), sfx("switch", -20), say("rin", "……他用這句當鑰匙。")),
         when=ready, mode="animated", completion=(set_flag(OPEN),),
     )
     source.add(
         "ch5_t_voice_lock_contact", "5.04",
-        (("lamp", "還有人在問帳本。聽說是做廣播的，我還沒問到她叫什麼。"),),
+        (("lamp", "對了，還有別人在打聽這本帳。好像是做廣播的，一個女生。"),),
         when=flag(OPEN), mode="animated",
     )
     source.quests.append(Quest(

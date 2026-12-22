@@ -20,20 +20,20 @@ def add_pear_testimony(source, dispatch, chapter):
     ready = all_of(flag(LEDGER_COMPARED), negate(flag(DATES)))
     dispatch["pear"] = ["ch5_t_pear_review_offer", "ch5_t_pear_question", "ch5_t_pear_wait"]
     source.add("ch5_t_pear_wait", "5.03", (
-        ("ali", "當舖那兩份單據對完了再來，我幫妳找日期。"),
+        ("ali", "妳先把家裡那兩張對完，我幫妳找日期。"),
     ), when=negate(flag(LEDGER_COMPARED)), mode="animated")
     source.add("ch5_t_pear_question", "5.03", (
-        ("rin", "我出事的地方總有人穿灰外套。那個人也來過這裡嗎？"),
-        ("ali", "我還留著那幾個月的交班日期。妳要現在看嗎？"),
+        ("rin", "有個穿灰外套的，會來妳這裡嗎？"),
+        ("ali", "每個月都來。交班表我都留著，妳先坐，我拿給妳看。"),
     ), when=ready, options=(
         Option("check_dates", "看阿梨留下的交班日期", RECORD, "確認後抄進帳冊。"),
         Option("leave", "先離開", None, "可以隨時回來問。"),
     ), cancel_choice_on_back=True)
     source.add(RECORD, "5.03", (
-        ("ali", "杯墊背面有店章。連續幾個月，他都在同一天帶現金來。"),
-        ("ali", "他一坐下就把收條壓在杯子底下。等搬運的把人送到終端，值班的就蓋章。"),
-        ("rin", "每次都是同一天，原帳上還是沒寫誰付的錢。"),
-        ("ali", "我這裡只有交班日期。原單的話，去當舖後巷找找看。"),
+        ("ali", "妳看杯墊背面，都有蓋章。每個月同一天，他帶現金來。"),
+        ("ali", "他就坐那裡，收條壓杯子底下，等人來蓋章。……旁邊那個杯子別拿，鷺姐的。"),
+        ("rin", "……嗯。他有說是誰叫他來的嗎？"),
+        ("ali", "他不聊天的。可是他每次都從妳家後面那條巷子過來。"),
     ), when=ready, mode="animated", completion=(grant(DOCUMENT), set_flag(DATES)),
        cancel_on_skip=True)
     _review(source)
@@ -49,18 +49,18 @@ def add_pear_testimony(source, dispatch, chapter):
 def _review(source):
     confirmed = all_of(flag(LEDGER_COMPARED), flag(DATES))
     source.add("ch5_t_pear_review_offer", "5.03", (
-        ("ali", "妳已經抄過交班日期了。想再看一下幾份單據嗎？"),
+        ("ali", "都抄好了？要再看一次也可以，我不趕妳。"),
     ), when=confirmed, options=(
         Option("review", "翻看手上的線索", "ch5_t_pear_review", "比對單據，保留疑問。"),
         Option("leave", "先離開", None, "交班日期留在帳冊裡。"),
     ), reference_items=(DOCUMENT,), cancel_choice_on_back=True)
     evidence = (
         ("receipt", "看店內收條", "看看收條上寫了什麼。",
-         "收條上有搬運費，就是沒有收款人的名字。店裡的客人也許看過交接。"),
+         "搬運費。……沒寫是誰收的。"),
         ("dates", "看阿梨的交班日期", "看看店章的日期。",
-         "交班那天，灰衣人每次都在。可是來店裡的跟掏錢的是不是同一個人，還不知道。"),
+         "每次都是他來。可是錢不一定是他的。"),
         ("ledger", "看舊帳裡的搬運費", "看看原帳留下的記號。",
-         "老 K 跟葉也許看過這種單據。原帳的付帳人那欄是空的。"),
+         "付錢的人，還是沒寫。……老 K 會不會知道？"),
     )
     options = []
     for short_id, text, explanation, line in evidence:
@@ -68,6 +68,6 @@ def _review(source):
         options.append(Option(short_id, text, scene, explanation))
         source.add(scene, "5.03", (("rin", line),), when=confirmed, mode="animated")
     source.add("ch5_t_pear_review", "5.03", (
-        ("rin", "三份紀錄可以放在一起看。先看哪一張？"),
+        ("rin", "三張。先看哪張？"),
     ), when=confirmed, options=(*options, Option("leave", "收起帳冊", None, "可以稍後再比對。")),
         reference_items=(DOCUMENT,), cancel_choice_on_back=True)

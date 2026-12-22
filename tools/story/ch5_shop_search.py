@@ -119,7 +119,7 @@ def _back_to_tag() -> tuple:
     )
 
 
-K_LINE = "樓下又在滲水，我下去看看。妳先去睡吧。"
+K_LINE = "樓下又在漏了，我去看一下。妳先睡喔。"
 
 
 def search_steps():

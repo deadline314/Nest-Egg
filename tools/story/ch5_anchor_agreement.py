@@ -25,7 +25,7 @@ CLAUSE = (
 def _old_k(source, dispatch):
     ready = all_of(flag(CONFIRMED), negate(flag(EXPLAINED)))
     dispatch[OLD_K] = ["ch5_t_backup_revisit", "ch5_t_backup_clause_hint", OFFER]
-    source.add(OFFER, "5.08", (("rin", "錨椅的登記我對過了。那筆交易，我要問清楚。"),),
+    source.add(OFFER, "5.08", (("rin", "老 K。……椅子我看到了。"),),
                when=ready, cancel_choice_on_back=True, options=(
                    Option("explain", "問他為什麼把資料交出去。", EXPLAIN, "聽老 K 說明備份交易。"),
                    Option("summary", "只問交換的條件。", SUMMARY, "直接核對他和葉交換的條件。"),
@@ -37,10 +37,10 @@ def _old_k(source, dispatch):
     source.add(SUMMARY, "5.08", steps=ch5_backup_trade.summary_steps(say), when=ready, mode="animated",
                completion=(set_flag(EXPLAINED),), cancel_on_skip=True)
     source.add("ch5_t_backup_clause_hint", "5.08", (
-        ("old_k", "贖回的條件，寫在裡面桌上那份附頁。"),
+        ("old_k", "要贖的話，條件寫在桌上那張。妳自己看。"),
     ), when=all_of(flag(EXPLAINED), negate(flag(CLAUSE_READ))), mode="animated")
     source.add("ch5_t_backup_revisit", "5.08", (
-        ("rin", "附頁寫可以拿回來。你想我把它拿回來嗎？"), DECISION,
+        ("rin", "上面寫可以拿回來。……你想要嗎？"), DECISION,
     ), when=flag(CLAUSE_READ), mode="animated")
 
 
@@ -51,10 +51,10 @@ def _appendix(source, dispatch):
                completion=(set_flag(CLAUSE_READ), set_flag(CONSENT_STATUS, AWAITING)))
     source.add("ch5_t_redemption_revisit", "5.08", CLAUSE, when=flag(CLAUSE_READ), mode="animated")
     source.add("ch5_t_redemption_ask_first", "5.08", (
-        ("rin", "這張附頁，等我問過老 K 再看。"),
+        ("rin", "先問他。我不想又偷看。"),
     ), when=all_of(flag(CONFIRMED), negate(flag(EXPLAINED))), mode="animated")
     source.add("ch5_t_redemption_chair_first", "5.08", (
-        ("rin", "錨椅的登記還沒對，附頁先放著。"),
+        ("rin", "椅子還沒看完。"),
     ), when=negate(flag(CONFIRMED)), mode="animated")
 
 
