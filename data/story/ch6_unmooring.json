@@ -66,6 +66,13 @@
    "color": "#a9b4c8",
    "portrait": "res://art/portraits/system.png",
    "formal": true
+  },
+  "relay_clerk": {
+   "name": "值班員",
+   "name_en": "Duty Operator",
+   "name_ja": "当直",
+   "color": "#cfc8b8",
+   "portrait": "res://art/portraits/system.png"
   }
  },
  "flag_defaults": {
@@ -7780,22 +7787,16 @@
    "mode": "bubbles",
    "lines": [
     {
-     "speaker": "label",
-     "text": "燈傳來一則送達確認。",
-     "ja": "灯から接続通知が届いた。",
-     "en": "A delivery notice comes in from Lamp."
+     "speaker": "lamp",
+     "text": "廣播站外面那支電話通了。",
+     "ja": "放送局の外の電話、つながったよ。",
+     "en": "The phone outside the station's working."
     },
     {
-     "speaker": "delivery_notice",
-     "text": "廣播站外的電話已接通。",
-     "ja": "放送局の外の電話がつながりました。",
-     "en": "The phone outside the broadcast station is connected."
-    },
-    {
-     "speaker": "delivery_notice",
-     "text": "妳到亭子試話後，這裡就能列進妳的港區線路。",
-     "ja": "ボックスで通話を試していただければ、ここを港区の回線に加えられます。",
-     "en": "Once you test it at the booth, it can be added to your harbor lines."
+     "speaker": "lamp",
+     "text": "不急。妳下次路過打一通，我幫妳記進線路。",
+     "ja": "急がなくていい。今度通ったら一本かけて。回線に入れとくから。",
+     "en": "No rush. Give me a call next time you pass by, and I'll add it to your lines."
     }
    ],
    "when": {
@@ -7838,22 +7839,22 @@
    "mode": "bubbles",
    "lines": [
     {
-     "speaker": "label",
-     "text": "廣播站的值班員轉來一則送達確認。",
-     "ja": "放送局の当直から接続通知が回ってきた。",
-     "en": "The station's duty operator passes on a delivery notice."
+     "speaker": "relay_clerk",
+     "text": "港區那位？外面那支電話通了。",
+     "ja": "港区の方？　外の電話、つながりました。",
+     "en": "Harbor district? The phone outside is working."
     },
     {
-     "speaker": "delivery_notice",
-     "text": "廣播站外的電話已接通。",
-     "ja": "放送局の外の電話がつながりました。",
-     "en": "The phone outside the broadcast station is connected."
+     "speaker": "relay_clerk",
+     "text": "燈要我轉告的，他現在不方便打。",
+     "ja": "灯さんからの伝言です。今は自分でかけられないそうで。",
+     "en": "Wick asked me to tell you. He can't call right now."
     },
     {
-     "speaker": "delivery_notice",
-     "text": "妳到亭子試話後，這裡就能列進妳的港區線路。",
-     "ja": "ボックスで通話を試していただければ、ここを港区の回線に加えられます。",
-     "en": "Once you test it at the booth, it can be added to your harbor lines."
+     "speaker": "relay_clerk",
+     "text": "妳路過再打一通，我幫妳登記。",
+     "ja": "通りかかったら一本かけてください。こちらで登録します。",
+     "en": "Call when you pass by, and I'll register it for you."
     }
    ],
    "when": {
@@ -8048,9 +8049,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我記得位置了。在廣場看見雙白燈，就走高架過來。",
-     "ja": "場所は覚えた。広場で白い灯が二つ見えたら、高架を渡ってくる。",
-     "en": "I'll remember where it is. When I see the twin white lights from the plaza, I'll come over on the overpass."
+     "text": "聽得到。白燈下面這支，我記住了。",
+     "ja": "聞こえる。白い灯の下のやつ、覚えとく。",
+     "en": "I can hear you. The one under the white lights. Got it."
     },
     {
      "do": "wait",
@@ -8156,9 +8157,9 @@
     {
      "do": "say",
      "speaker": "delivery_notice",
-     "text": "廣播站外的電話已接通。妳到亭子試話後，這裡就能列進妳的港區線路。",
-     "ja": "放送局の外の電話がつながりました。ボックスで通話を試していただければ、ここを港区の回線に加えられます。",
-     "en": "The phone outside the broadcast station is connected. Once you test it at the booth, it can be added to your harbor lines."
+     "text": "廣播站外的電話已接通。試打一通，就會登記進你的港區線路。",
+     "ja": "放送局の外の電話が開通しました。一度かけると、港区の回線に登録されます。",
+     "en": "The phone outside the station is connected. Make one test call to add it to your harbor lines."
     }
    ],
    "overlay": true,

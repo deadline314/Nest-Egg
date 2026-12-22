@@ -565,16 +565,6 @@
   "en": "First, ask Wick where his mother is staying tonight.",
   "note": "6.11 SQ5 支線目標"
  },
- "廣播站外的電話已接通。妳到亭子試話後，這裡就能列進妳的港區線路。": {
-  "ja": "放送局の外の電話がつながりました。ボックスで通話を試していただければ、ここを港区の回線に加えられます。",
-  "en": "The phone outside the broadcast station is connected. Once you test it at the booth, it can be added to your harbor lines.",
-  "note": "6.12 送達確認"
- },
- "我記得位置了。在廣場看見雙白燈，就走高架過來。": {
-  "ja": "場所は覚えた。広場で白い灯が二つ見えたら、高架を渡ってくる。",
-  "en": "I'll remember where it is. When I see the twin white lights from the plaza, I'll come over on the overpass.",
-  "note": "6.12 凜"
- },
  "經過廣播站時，到 B10 試話並登記。": {
   "ja": "放送局を通るとき、B10で通話を試して登録する。",
   "en": "When you pass the broadcast station, test the phone at B10 and register it.",
@@ -782,16 +772,6 @@
   "en": "Rin has read about this in Old K's notes.",
   "note": "6.10 NE-571 讀過第五章買菜那一頁才有"
  },
- "燈傳來一則送達確認。": {
-  "ja": "灯から接続通知が届いた。",
-  "en": "A delivery notice comes in from Lamp.",
-  "note": "6.12 NE-572"
- },
- "廣播站的值班員轉來一則送達確認。": {
-  "ja": "放送局の当直から接続通知が回ってきた。",
-  "en": "The station's duty operator passes on a delivery notice.",
-  "note": "6.12 NE-572"
- },
  "話筒裡沒有聲音，這座電話亭還沒接上線。": {
   "ja": "受話器から音がしない。この電話ボックスはまだ回線につながっていない。",
   "en": "The receiver is silent. This booth isn't connected yet.",
@@ -821,16 +801,6 @@
   "ja": "放送局の外の電話ボックスを登録した。",
   "en": "The booth outside the station is registered.",
   "note": "6.12 NE-572"
- },
- "廣播站外的電話已接通。": {
-  "ja": "放送局の外の電話がつながりました。",
-  "en": "The phone outside the broadcast station is connected.",
-  "note": "6.12 送達確認（分成兩個氣泡）"
- },
- "妳到亭子試話後，這裡就能列進妳的港區線路。": {
-  "ja": "ボックスで通話を試していただければ、ここを港区の回線に加えられます。",
-  "en": "Once you test it at the booth, it can be added to your harbor lines.",
-  "note": "6.12 送達確認（分成兩個氣泡）"
  },
  "還沒有回覆的名字。今天再念一次。": {
   "ja": "まだ返事のない名前です。今日も、もう一度読みます。",
@@ -1027,5 +997,35 @@
  "那個人走了，她也走了，傘留在這裡。她說想一個人靜一下。": {
   "ja": "あいつは帰ったよ。あの子も出てった、傘だけ置いて。一人で静かにしたいんだって。",
   "en": "That man's gone. So is she. Left her umbrella here. Said she wants to be by herself a while."
+ },
+ "廣播站外的電話已接通。試打一通，就會登記進你的港區線路。": {
+  "ja": "放送局の外の電話が開通しました。一度かけると、港区の回線に登録されます。",
+  "en": "The phone outside the station is connected. Make one test call to add it to your harbor lines.",
+  "note": "6.12 NE-572"
+ },
+ "廣播站外面那支電話通了。": {
+  "ja": "放送局の外の電話、つながったよ。",
+  "en": "The phone outside the station's working.",
+  "note": "6.12 NE-572"
+ },
+ "不急。妳下次路過打一通，我幫妳記進線路。": {
+  "ja": "急がなくていい。今度通ったら一本かけて。回線に入れとくから。",
+  "en": "No rush. Give me a call next time you pass by, and I'll add it to your lines.",
+  "note": "6.12 NE-572"
+ },
+ "港區那位？外面那支電話通了。": {
+  "ja": "港区の方？　外の電話、つながりました。",
+  "en": "Harbor district? The phone outside is working.",
+  "note": "6.12 NE-572"
+ },
+ "燈要我轉告的，他現在不方便打。": {
+  "ja": "灯さんからの伝言です。今は自分でかけられないそうで。",
+  "en": "Wick asked me to tell you. He can't call right now.",
+  "note": "6.12 NE-572"
+ },
+ "妳路過再打一通，我幫妳登記。": {
+  "ja": "通りかかったら一本かけてください。こちらで登録します。",
+  "en": "Call when you pass by, and I'll register it for you.",
+  "note": "6.12 NE-572"
  }
 }

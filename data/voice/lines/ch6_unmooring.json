@@ -117,6 +117,21 @@
   ],
   "ch6_t_carrot": [
    ["ch6_t_carrot_01","她不吃紅蘿蔔喔。我切得很細，她還是挑得出來，一根都不剩。","あの子は人参を食わん。細かく刻んでも、ちゃんとより分ける。一本残らずだ。","She won't eat carrots. I cut them up so fine, and she still picks out every last one.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_b10_notice_kept": [
+   ["ch6_t_b10_notice_kept_01","廣播站外面那支電話通了。","放送局の外の電話、つながったよ。","The phone outside the station's working.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch6_t_b10_notice_kept_02","不急。妳下次路過打一通，我幫妳記進線路。","急がなくていい。今度通ったら一本かけて。回線に入れとくから。","No rush. Give me a call next time you pass by, and I'll add it to your lines.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_b10_notice_forwarded": [
+   ["ch6_t_b10_notice_forwarded_01","港區那位？外面那支電話通了。","港区の方？　外の電話、つながりました。","Harbor district? The phone outside is working.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch6_t_b10_notice_forwarded_02","燈要我轉告的，他現在不方便打。","灯さんからの伝言です。今は自分でかけられないそうで。","Wick asked me to tell you. He can't call right now.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch6_t_b10_notice_forwarded_03","妳路過再打一通，我幫妳登記。","通りかかったら一本かけてください。こちらで登録します。","Call when you pass by, and I'll register it for you.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_b10_test": [
+   ["ch6_t_b10_test_01","聽得到。白燈下面這支，我記住了。","聞こえる。白い灯の下のやつ、覚えとく。","I can hear you. The one under the white lights. Got it.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_b10_board_connected": [
+   ["ch6_t_b10_board_connected_01","廣播站外的電話已接通。試打一通，就會登記進你的港區線路。","放送局の外の電話が開通しました。一度かけると、港区の回線に登録されます。","The phone outside the station is connected. Make one test call to add it to your harbor lines.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ]
  }
 }

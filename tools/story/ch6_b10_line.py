@@ -1,6 +1,6 @@
 """6.12 廣播站外的電話亭（NE-572）：B10 接上港區線路，凜親自到亭子試話以後才算登記。
 
-播出有結果、也陪老 K 坐過以後，凜走出當舖到廣場就收到送達確認：留線時由燈直接傳來，轉接時由廣播站的值班員轉達。
+播出有結果、也陪老 K 坐過以後，凜走出當舖到廣場就知道線路通了：留線時由燈自己講，轉接時由廣播站的值班員轉達。
 接通（CONNECTED）和登記（REGISTERED）分開存；沒去登記不影響主線，第六章的主線在 6.10 就結束了。
 登記以後 B10 可以撥號備份，也能和電話亭巷那座互轉（兩邊各一個出入口，tools/level/ch6_b10_booth.py）。
 拿話筒的動作和第五章那通電話同一套（ch5_booth_call.py），背景是廣播站前庭照下來的。
@@ -20,8 +20,12 @@ import ch5_booth_call as booth
 PHONE, BOARD, DELIVERY = "b10_phone", "b10_notice", "b10_delivery"
 KEPT, FORWARDED, TEST = "ch6_t_b10_notice_kept", "ch6_t_b10_notice_forwarded", "ch6_t_b10_test"
 NOTICE = "delivery_notice"
-NOTICE_PARTS = ("廣播站外的電話已接通。", "妳到亭子試話後，這裡就能列進妳的港區線路。")   # 氣泡一次最多 30 字：同一段話分兩個氣泡
-NOTICE_LINE = (NOTICE, "".join(NOTICE_PARTS))
+NOTICE_LINE = (NOTICE, "廣播站外的電話已接通。試打一通，就會登記進你的港區線路。")   # 只剩公告欄用
+CLERK = "relay_clerk"
+# 氣泡一次最多 30 字
+KEPT_LINES = (("lamp", "廣播站外面那支電話通了。"), ("lamp", "不急。妳下次路過打一通，我幫妳記進線路。"))
+FORWARDED_LINES = ((CLERK, "港區那位？外面那支電話通了。"), (CLERK, "燈要我轉告的，他現在不方便打。"),
+                   (CLERK, "妳路過再打一通，我幫妳登記。"))
 
 STAGE_ID = "ch6_b10_booth"
 BOOTH_PROP = "anchor_phone_booth__phone_booth"
@@ -56,7 +60,7 @@ def _test_steps() -> tuple[dict, ...]:
         dict(actor("rin", "rin", booth.RIN_AT, booth.FLOOR, facing=-1, scale=booth.SCALE), hands_still=True),
         letterbox(), wait(0.4),
         *booth.pick_up(), *booth.dial(), wait(0.8),
-        say("rin", "我記得位置了。在廣場看見雙白燈，就走高架過來。"), wait(0.4),
+        say("rin", "聽得到。白燈下面這支，我記住了。"), wait(0.4),
         *booth.hang_up(),
         cam(**SHOT_AFTER, t=1.6, feet=booth.CALL_FEET), wait(1.6),
         fade(1.0, 0.8),
@@ -66,10 +70,12 @@ def _test_steps() -> tuple[dict, ...]:
 def add_b10_line(source, dispatch) -> None:
     source.speakers[NOTICE] = {"name": "送達確認", "name_en": "Delivery Notice", "name_ja": "接続通知", "color": "#a9b4c8",
                                "portrait": "res://art/portraits/system.png", "formal": True}
+    source.speakers[CLERK] = {"name": "值班員", "name_en": "Duty Operator", "name_ja": "当直", "color": "#cfc8b8",
+                              "portrait": "res://art/portraits/system.png"}
     settled = all_of(flag(SETTLED), flag(COUNTER_DONE), negate(flag(CONNECTED)))
-    source.add(KEPT, "6.12", (("label", "燈傳來一則送達確認。"), *((NOTICE, part) for part in NOTICE_PARTS)),
+    source.add(KEPT, "6.12", KEPT_LINES,
                when=all_of(settled, negate(flag(RELAYED))), mode="bubbles", completion=(set_flag(CONNECTED),))
-    source.add(FORWARDED, "6.12", (("label", "廣播站的值班員轉來一則送達確認。"), *((NOTICE, part) for part in NOTICE_PARTS)),
+    source.add(FORWARDED, "6.12", FORWARDED_LINES,
                when=all_of(settled, flag(RELAYED)), mode="bubbles", completion=(set_flag(CONNECTED),))
 
     dispatch[DELIVERY] = [KEPT, FORWARDED]
