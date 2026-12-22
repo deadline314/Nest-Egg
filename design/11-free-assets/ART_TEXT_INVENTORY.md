@@ -12,7 +12,7 @@
 
 ## 一、要修，依建議順序
 
-還有 65 張有假字或錯字、7 張太小讀不出來。全部是裝飾，沒有非讀不可的字，都不用改關卡資料。沒寫處理方式的，一律改成同位置、同顏色的短線條，不留大片空白。過場背景正在一場一場換成從關卡照的，所以只當過場背景用的立繪排到最後：換完還有人引用的再修，沒人引用的移到第五節。
+還有 70 張有假字或錯字、7 張太小讀不出來。全部是裝飾，沒有非讀不可的字，都不用改關卡資料。沒寫處理方式的，一律改成同位置、同顏色的短線條，不留大片空白。過場背景正在一場一場換成從關卡照的，所以只當過場背景用的立繪排到最後：換完還有人引用的再修，沒人引用的移到第五節。
 
 ### 第 1 批：當舖（每一章都看得到）
 
@@ -38,6 +38,9 @@
 | `art/environment/scene_props/clinic/clinic__quote_plaque.png` | ch1_handoff 第 26 欄 | 「讓每個人都有第二次。」對；下面簽名讀成「讓每一款」 | 假字或錯字 | 只清簽名 |
 | `art/environment/scene_props/suo_boat/suo_boat__boat_umbrella.png` | 過場舞台 ch2_rooftop_watcher | 吊牌 | 太小讀不出來 |  |
 | `art/environment/scene_props/neon_market/neon_market__debt_desk.png` | ch1_street 第 172 欄；ch2_market 第 28 欄；過場舞台 ch2_collection_desk | 紅色印章塊是假字 | 假字或錯字 |  |
+| `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__news_rack.png` | ch1_booth_alley 第 34 欄；ch2_harbor_street 第 37 欄；ch5_phone_alley 第 34 欄；過場舞台 ch5_booth_call | 「降雨量創新高」對；右側書架雜誌封面的假字母 | 假字或錯字 |  |
+| `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__restore_arrow_sign.png` | ch1_booth_alley 第 48 欄；ch2_market_gate 第 95 欄 | 「復原室 25」對；柱上貼紙的假字母 | 假字或錯字 |  |
+| `art/environment/scene_props/rooftop/rooftop__folding_chairs_boxes.png` | ch1_rooftop 第 42 欄；ch2_rooftop 第 42 欄 | 紙箱上像字的方章 | 假字或錯字 |  |
 
 ### 第 4 批：市場與阿麗家
 
@@ -87,6 +90,8 @@
 | `art/environment/scene_props/harbor_plaza/harbor_plaza__freight_lift.png` | ch3_plaza 第 47 欄；ch6_broadcast_overpass 第 4 欄；ch6_harbor_plaza 第 62 欄 | 銘牌、按鍵與粉紅數字是假字 | 假字或錯字 |  |
 | `art/environment/scene_props/harbor_plaza/harbor_plaza__lift_control_box.png` | ch3_plaza 第 40 欄；ch6_broadcast_overpass 第 34 欄 | 紅色標記像字母 | 假字或錯字 |  |
 | `art/characters/zhi/parts/torso.png` | 芷出現的每一處 | 識別證下方一小團像字的筆畫 | 假字或錯字 |  |
+| `art/environment/scene_props/mezzanine/mezzanine__pipe_manifold.png` | ch3_mezzanine 第 14 欄 | 黃色掛牌與橘色圓蓋上像字的筆劃 | 假字或錯字 |  |
+| `art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__frosted_partition.png` | ch3_office_hall 第 38 欄 | 門把下方像「5J」的刻痕 | 假字或錯字 |  |
 
 ### 第 7 批：第四到六章
 
@@ -134,7 +139,6 @@
 | `art/environment/scene_props/basement/basement__fee_ledger.png` | 「52000 給凜」保留，其餘是線條 |
 | `art/environment/scene_props/basement/basement__name_list_board.png` | 線條 |
 | `art/environment/scene_props/basement/basement__notebook_desk.png` | 線條 |
-| `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__news_rack.png` | 「降雨量創新高」保留，其餘是線條 |
 | `art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar.png` | 線條 |
 | `art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__water_urn.png` | 線條 |
 | `art/environment/scene_props/recording_booth/recording_booth__script_sheets.png` | 線條 |
@@ -145,7 +149,6 @@
 | `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png` | 線條 |
 | `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_warm.png` | 線條 |
 | `art/environment/scene_props/ch5_call/ch5_call__booth_off_hook.png` | 線條 |
-| `art/environment/scene_props/revival_lounge/revival_lounge__menu_board.png` | 「復原餐」保留，品項與價格是線條 |
 | `art/environment/scene_props/revival_lounge/revival_lounge__meal_cart.png` | 線條 |
 | `art/environment/scene_props/guest_book_room/guest_book_room__guest_book_table.png` | 線條 |
 | `art/environment/scene_props/radio_workbench/radio_workbench__radio_open_bench.png` | 只剩刻度 |
@@ -169,13 +172,57 @@
 | `art/environment/props/neon_sign_h.png` | 整塊霓虹假字 |
 | `art/environment/props/neon_sign_v.png` | 整塊霓虹假字 |
 | `art/environment/props/vending_machine.png` | 線條 |
+| `art/environment/scene_props/accounting_lobby/accounting_lobby__directory_sign.png` | 「帳房」對；下面六組小字重複又夾假字 |
+| `art/environment/scene_props/accounting_lobby/accounting_lobby__lobby_counter.png` | 桌上螢幕兩行假字（打勾、打叉旁） |
+| `art/environment/scene_props/control_room/control_room__monitor_wall.png` | 螢幕上的細字列 |
+| `art/environment/scene_props/control_room/control_room__server_rack_small.png` | 機櫃標籤一行假字 |
+| `art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_making_table.png` | 桌邊紙條八行假字 |
+| `art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_table_empty.png` | 醬油瓶標籤上像字的筆劃 |
+| `art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_table_world_empty.png` | 醬油瓶標籤上像字的筆劃 |
+| `art/environment/scene_props/dock_warehouse/dock_warehouse__sluice_gate.png` | 刻度 1 2 6 5 (反 3) 0 7 8 不照順序又反寫 |
+| `art/environment/scene_props/ending_a_stall/ending_a_stall__half_washed_tags.png` | 泡糊的字像真字又不成字 |
+| `art/environment/scene_props/factory_office/factory_office__team_photo_frame.png` | 照片布條假字 |
+| `art/environment/scene_props/flood_street/flood_street__drowned_van.png` | 車門貼畫一行大假字 |
+| `art/environment/scene_props/guest_book_room/guest_book_room__keepsakes_tray.png` | 紙條上像真字又不成字 |
+| `art/environment/scene_props/lamps/lamps__highbay_pendant.png` | 警告貼紙下一行 |
+| `art/environment/scene_props/lamps/lamps__tube_batten.png` | 銘牌一行假字 |
+| `art/environment/scene_props/ledger_hall/ledger_hall__cell_wall.png` | 暗格裡淡淡的假數字 |
+| `art/environment/scene_props/ledger_hall/ledger_hall__floating_glass_panels.png` | 三片玻璃整片假字 |
+| `art/environment/scene_props/ledger_hall/ledger_hall__shen_notebook.png` | 「四、雙方同意。」對；內文整頁假英文草書 |
+| `art/environment/scene_props/ledger_hall/ledger_hall__torn_clause_pieces.png` | 碎紙標題假字 |
+| `art/environment/scene_props/mezzanine/mezzanine__amber_lamp_cluster.png` | 燈座刻字與右上角「9.0」殘字 |
+| `art/environment/scene_props/night_harbor/night_harbor__anchor_chain_pile.png` | 錨身殘字 |
+| `art/environment/scene_props/night_harbor/night_harbor__mooring_bollards.png` | 水泥座殘字 |
+| `art/environment/scene_props/nursing_ward/nursing_ward__sunday_calendar.png` | 星期假英文、日期亂跳、紅圈裡是「驚」 |
+| `art/environment/scene_props/radio_workbench/radio_workbench__parts_drawers.png` | 抽屜標籤多半拼錯 |
+| `art/environment/scene_props/radio_workbench/radio_workbench__radio_shelf.png` | 小收音機上一排假字母 |
+| `art/environment/scene_props/radio_workbench/radio_workbench__wire_spool_rack.png` | 掛單約 12 行假字 |
+| `art/environment/scene_props/recording_booth/recording_booth__name_wall.png` | 一百多張名條全是假字，且同樣幾個字重複 |
+| `art/environment/scene_props/revival_room/revival_room__restore_control_panel.png` | 滑桿上方與小牌子的假字 |
+| `art/environment/scene_props/school_terminal/school_terminal__locker_row.png` | 六個名牌假字 |
+| `art/environment/scene_props/school_terminal/school_terminal__notice_board_school.png` | 「安心登錄」對；課表格子整片假數字、假字 |
+| `art/environment/scene_props/school_terminal/school_terminal__school_terminal_unit.png` | 「同意」對；螢幕下方一行淡假字 |
+| `art/environment/scene_props/school_terminal/school_terminal__shoe_cubbies.png` | 格子號碼 A 3 3 7 3 1／7 6 3 1 C 6，有反寫、重複 |
+| `art/environment/scene_props/school_terminal/school_terminal__sill_plants.png` | 杯子標籤假英文 |
+| `art/environment/scene_props/sunlit_noodle_stall/sunlit_noodle_stall__chalk_menu.png` | 「麵」對；第二個字缺筆畫 |
+| `art/environment/scene_props/sunlit_noodle_stall/sunlit_noodle_stall__sunny_stall.png` | 菜單整片假字 |
+| `art/environment/scene_props/suo_boat/suo_boat__blanket_bundle.png` | 紙條兩行假字 |
+| `art/environment/scene_props/yong_hideout/yong_hideout__debt_blackboard.png` | 「本利」對；其餘整片假字 |
+| `art/environment/scene_props/yong_hideout/yong_hideout__vault_safe.png` | 門上方鐵牌的亂碼 |
 
 ## 三、正確，保留
 
 | 圖檔 | 字的內容 | 用在哪裡 |
 |---|---|---|
-| `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__restore_arrow_sign.png` | 復原室 25 | ch1_booth_alley 第 48 欄；ch2_market_gate 第 95 欄 |
 | `art/environment/scene_props/basement_door/basement_door__grey_coat_on_steps.png` | 必安 | ch5_basement_stair 第 29 欄 |
+| `art/environment/scene_props/ch5_shop/ch5_shop__tags_close.png` | 懷錶 3/12、雨衣 5/04 | 過場舞台 ch5_tags_insert |
+| `art/environment/scene_props/pawnshop_front/pawnshop_front__fare_jar.png` | 船錢 | ch1_pawnshop 第 37 欄；ch2_pawnshop 第 37 欄；ch3_pawnshop 第 37 欄；ch4_pawnshop 第 37 欄；ch5_pawnshop 第 37 欄；ch6_pawnshop 第 37 欄 |
+| `art/environment/scenes/ch3_ye_hand_written.webp` | 他叫阿翰。你愛他。 | 過場舞台 ch3_ye_hand_detail |
+| `art/items/icons/old_k_order.png` | K- |  |
+| `art/environment/props/crayon_drawing.png` | 姐姐跟我 | level_02 第 188 欄 |
+| `art/environment/props/height_marks.png` | 01–16 |  |
+| `art/environment/scene_props/accounting_lobby/accounting_lobby__pawn_button_pedestal.png` | 把命當了 |  |
+| `art/environment/scene_props/accounting_lobby/accounting_lobby__ticket_machine.png` | 0 |  |
 | `art/environment/scene_props/broadcast_outside/broadcast_outside__studio_door.png` | 廣播中 | ch6_broadcast_outside 第 50 欄 |
 | `art/environment/scene_props/ch4_ledger/ch4_ledger__cover.png` | 17、17 / 01-15 | 過場舞台 ch4_ledger_insert |
 | `art/environment/scene_props/ch4_ledger/ch4_ledger__page.png` | 帳冊編號表 | 過場舞台 ch4_ledger_insert |
@@ -185,43 +232,76 @@
 | `art/environment/scene_props/ch4_terminal/ch4_terminal__count.png` | #210 | 過場舞台 ch4_rail_handoff |
 | `art/environment/scene_props/ch5_appendix/ch5_appendix__page.png` | SQ-07 / R、480,000、R-0417、A- | 過場舞台 ch5_appendix_insert |
 | `art/environment/scene_props/ch5_offer/ch5_offer__page.png` | C-09 / R、480,000、R-0417 | 過場舞台 ch5_offer_insert |
-| `art/environment/scene_props/ch5_shop/ch5_shop__tags_close.png` | 懷錶 3/12、雨衣 5/04 | 過場舞台 ch5_tags_insert |
+| `art/environment/scene_props/ch6_broadcast/ch6_broadcast__board_1.png` | 17-01～17-05 | 過場舞台 ch6_broadcast_board |
+| `art/environment/scene_props/ch6_broadcast/ch6_broadcast__board_2.png` | 17-01～17-10 | 過場舞台 ch6_broadcast_board |
+| `art/environment/scene_props/ch6_broadcast/ch6_broadcast__board_3.png` | 17-01～17-15 | 過場舞台 ch6_broadcast_board |
+| `art/environment/scene_props/ch6_broadcast/ch6_broadcast__sheet_0.png` | ①②③ ¥ | 過場舞台 ch6_public_sheet |
+| `art/environment/scene_props/ch6_broadcast/ch6_broadcast__sheet_1.png` | ①②③ ¥、17-01～17-05 | 過場舞台 ch6_public_sheet |
+| `art/environment/scene_props/ch6_broadcast/ch6_broadcast__sheet_3.png` | ①②③ ¥、17-01～17-15 | 過場舞台 ch6_public_sheet |
 | `art/environment/scene_props/clearwater/clearwater__reception_desk.png` | 林 | ch3_showroom 第 18 欄；過場舞台 ch3_showroom_reception |
+| `art/environment/scene_props/clinic/clinic__anchor_room_door.png` | 使用中、錨椅間 3 |  |
 | `art/environment/scene_props/clinic/clinic__gatekeeper_desk.png` | 請預約 | ch3_gate_hall 第 30 欄 |
 | `art/environment/scene_props/clinic/clinic__queue_number_display.png` | 目前叫號 000 | ch3_clinic 第 22 欄；ch4_nursing_ward 第 14 欄 |
 | `art/environment/scene_props/clinic/clinic__reception_window.png` | 掛號 | ch3_clinic 第 26 欄；ch4_ward_reception 第 23 欄 |
 | `art/environment/scene_props/clinic/clinic__waiting_chairs.png` | 1 2 3 4 | ch1_handoff 第 25 欄；ch3_clinic 第 18 欄；ch4_ward_reception 第 13 欄 |
-| `art/environment/scene_props/common/common__lost_and_found_box.png` | 失物招領（盒裡票根太小） | ch4_revival_lounge 第 50 欄 |
+| `art/environment/scene_props/common/common__lost_and_found_box.png` | 失物招領（盒裡票根是線條） | ch4_revival_lounge 第 50 欄 |
 | `art/environment/scene_props/common/common__numbered_thermos_cups.png` | 1 2 3 4 | ch3_clinic 第 99 欄 |
-| `art/environment/scene_props/control_room/control_room__sos_panel.png` | 求救來電 | ch6_recording_booth 第 29 欄 |
+| `art/environment/scene_props/control_room/control_room__sos_panel.png` | 求救來電 | ch6_recording_booth 第 29 欄；過場舞台 ch6_lamp_control_room |
+| `art/environment/scene_props/control_room/control_room__sos_panel_stage.png` | 「求救來電」 | 過場舞台 ch6_lamp_control_room |
 | `art/environment/scene_props/dock_warehouse/dock_warehouse__open_container.png` | 2 | ch1_vault 第 65 欄；ch2_loading 第 120 欄 |
 | `art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock.png` | 01 | ch1_warehouse 第 58 欄 |
+| `art/environment/scene_props/ending_a_stall/ending_a_stall__owe_sign_stall.png` | 欠著 |  |
 | `art/environment/scene_props/factory_office/factory_office__stopped_clock.png` | 1–12 | ch4_factory_approach 第 58 欄；ch4_factory_office 第 24 欄 |
+| `art/environment/scene_props/flood_street/flood_street__half_sunk_sign.png` | 藥局 |  |
+| `art/environment/scene_props/flood_street/flood_street__water_scale_wall.png` | 0.5–3.0（由上往下變大，水深標示） |  |
+| `art/environment/scene_props/guest_book_room/guest_book_room__wall_scroll.png` | 相逢（印章是線條） |  |
 | `art/environment/scene_props/harbor_plaza/harbor_plaza__apply_kiosk.png` | 申請 | ch6_harbor_plaza 第 18 欄；過場舞台 ch6_plaza_speaker |
+| `art/environment/scene_props/harbor_plaza/harbor_plaza__notice_page_1.png` | 17-01～17-05 | ch6_harbor_plaza 第 47 欄 |
+| `art/environment/scene_props/harbor_plaza/harbor_plaza__notice_pages_2_3.png` | 17-06～17-15 | ch6_harbor_plaza 第 47 欄 |
+| `art/environment/scene_props/harbor_plaza/harbor_plaza__notice_sheet.png` | ①②③ ¥ | ch6_harbor_plaza 第 47 欄 |
 | `art/environment/scene_props/harbor_plaza/harbor_plaza__queue_barriers.png` | 復原申請 排隊 → | ch3_plaza 第 82 欄；ch6_harbor_plaza 第 15 欄；過場舞台 ch6_plaza_speaker |
+| `art/environment/scene_props/harbor_plaza/harbor_plaza__screen_page_1.png` | 17-01～17-05 | ch6_harbor_plaza 第 51 欄 |
+| `art/environment/scene_props/harbor_plaza/harbor_plaza__screen_pages_2_3.png` | 17-06～17-15 | ch6_harbor_plaza 第 51 欄 |
 | `art/environment/scene_props/harbor_street/harbor_street__rebirth_billboard.png` | 再來一次，沒關係 | ch1_street 第 102 欄 |
-| `art/environment/scene_props/harbor_street/harbor_street__restore_queue_sign.png` | 復原申請 請依序排隊 | ch1_handoff 第 39 欄；ch1_street 第 28 欄；ch2_harbor_street 第 57 欄；ch5_harbor_street 第 48 欄 |
+| `art/environment/scene_props/harbor_street/harbor_street__restore_queue_sign.png` | 復原申請 請依序排隊（側牌是三條短線） | ch1_handoff 第 39 欄；ch1_street 第 28 欄；ch2_harbor_street 第 57 欄；ch5_harbor_street 第 48 欄 |
+| `art/environment/scene_props/harbor_street/harbor_street__stacked_neon_signs.png` | 麵 藥 酒 旅社 當 |  |
 | `art/environment/scene_props/harbor_street/harbor_street__tide_gauge.png` | 1–7 | ch1_street 第 144 欄；ch2_market_gate 第 112 欄 |
-| `art/environment/scene_props/pawnshop_front/pawnshop_front__fare_jar.png` | 船錢 | ch1_pawnshop 第 37 欄；ch2_pawnshop 第 37 欄；ch3_pawnshop 第 37 欄；ch4_pawnshop 第 37 欄；ch5_pawnshop 第 37 欄；ch6_pawnshop 第 37 欄 |
+| `art/environment/scene_props/ledger_hall/ledger_hall__clause_tablet.png` | 四、雙方同意。錨人：未簽署 |  |
+| `art/environment/scene_props/ledger_hall/ledger_hall__contract_seal.png` | 不得中止 |  |
+| `art/environment/scene_props/neon_market/neon_market__weather_ticker.png` | 今夜降雨量偏多 復原申請量高峰 |  |
+| `art/environment/scene_props/nightmare_arena/nightmare_arena__calendar_pillar.png` | 明天 |  |
+| `art/environment/scene_props/nightmare_arena/nightmare_arena__giant_clock_face.png` | 1–12、明天 |  |
+| `art/environment/scene_props/nightmare_arena/nightmare_arena__page_swirl.png` | 亂跳的日期（惡夢場景，刻意） |  |
+| `art/environment/scene_props/public_garden/public_garden__path_signpost.png` | 噴泉、出口 |  |
 | `art/environment/scene_props/rain_chase_alley/rain_chase_alley__alley_dumpster.png` | 5 | ch6_rain_chase_alley 第 42 欄 |
 | `art/environment/scene_props/rain_chase_alley/rain_chase_alley__alley_neon_noodle.png` | 麵 | ch6_rain_chase_alley 第 8 欄 |
 | `art/environment/scene_props/rain_chase_alley/rain_chase_alley__chalk_arrow_wall.png` | 近路 | ch6_rain_chase_alley 第 15 欄 |
+| `art/environment/scene_props/recording_booth/recording_booth__on_air_lamp.png` | 廣播中 |  |
 | `art/environment/scene_props/rent_window_contacts/contract_mark.png` | 暫未核准 | 過場舞台 ch2_collection_desk、ch2_rent_window、ch3_showroom_reception |
-| `art/environment/scene_props/rin_notebook/rin_notebook__page_morning.png` | 金額、明早 | 過場舞台 rin_notebook_insert |
-| `art/environment/scene_props/rin_notebook/rin_notebook__page_27400.png` | 金額 | 過場舞台 rin_notebook_insert |
+| `art/environment/scene_props/revival_lounge/revival_lounge__menu_board.png` | 「復原餐」；下面七行品項與價格是線條 | ch1_lounge 第 38 欄；ch4_revival_lounge 第 43 欄；ch5_revival_lounge 第 44 欄 |
+| `art/environment/scene_props/revival_room/revival_room__countdown_display.png` | 10:00、錨人到位 |  |
+| `art/environment/scene_props/revival_room/revival_room__slogan_panel.png` | 再來一次，沒關係／再來一次（小字） |  |
+| `art/environment/scene_props/rin_notebook/rin_notebook__page_27400.png` | 3,200／8,900／14,000／19,600／25,300（都劃掉）、27,400 | 過場舞台 rin_notebook_insert |
+| `art/environment/scene_props/rin_notebook/rin_notebook__page_800.png` | 3,200／8,900／14,000／19,600／25,300（都劃掉）、27,400、800 | 過場舞台 rin_notebook_insert |
+| `art/environment/scene_props/rin_notebook/rin_notebook__page_800_struck.png` | 3,200／8,900／14,000／19,600／25,300（都劃掉）、27,400、800（劃掉） | 過場舞台 rin_notebook_insert |
+| `art/environment/scene_props/rin_notebook/rin_notebook__page_blank.png` | 3,200／8,900／14,000／19,600／25,300（都劃掉） | 過場舞台 rin_notebook_insert |
+| `art/environment/scene_props/rin_notebook/rin_notebook__page_morning.png` | 3,200／8,900／14,000／19,600／25,300（都劃掉）、27,400、800（劃掉）、明早 | 過場舞台 rin_notebook_insert |
+| `art/environment/scene_props/school_terminal/school_terminal__mural_wall.png` | 我們的學校 |  |
+| `art/environment/scene_props/school_terminal/school_terminal__school_clock.png` | 鐘面 1–12 |  |
 | `art/environment/scene_props/sluice_hall/sluice_hall__pillar_stencil.png` | 1–6 | ch1_warehouse 第 36 欄 |
+| `art/environment/scene_props/sluice_hall/sluice_hall__siren_horn.png` | 03 |  |
+| `art/environment/scene_props/sunlit_noodle_stall/sunlit_noodle_stall__wind_chime.png` | 平安 |  |
+| `art/environment/scene_props/suo_boat/suo_boat__life_ring.png` | 潮 |  |
+| `art/environment/scene_props/suo_boat/suo_boat__rescue_boat.png` | 潮 |  |
+| `art/environment/scene_props/suo_boat/suo_boat__tilted_signpost.png` | 港區 3 街 |  |
 | `art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__cloud_sculpture.png` | 天穹 | ch3_office_hall 第 46 欄 |
+| `art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__exec_elevator.png` | 88 |  |
+| `art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__office_door_ajar.png` | 葉 |  |
 | `art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__portrait_frame.png` | 沈望 創辦人 | ch3_office_hall 第 21 欄 |
+| `art/environment/scene_props/tower_floors/tower_floors__anchor_terminal_chair.png` | 0 |  |
+| `art/environment/scene_props/tower_garden/tower_garden__notebook_lectern.png` | 她喜歡茉莉。不要問她昨天的事；早上先開窗。 |  |
 | `art/environment/scene_props/yong_hideout/yong_hideout__teller_cage.png` | 還款 | ch2_ledger_office 第 46 欄 |
 | `art/environment/scene_props/yong_hideout/yong_hideout__toy_corner.png` | 積木 P、N、Y（另一塊只露出一個弧形） | ch2_ledger_office 第 60 欄 |
-| `art/environment/scenes/ch3_ye_hand_written.webp` | 他叫阿翰。你愛他。 | 過場舞台 ch3_ye_hand_detail |
-| `art/environment/scene_props/rin_notebook/rin_notebook__page_800.png` | 3,200／8,900／14,000／19,600／25,300 | 過場舞台 rin_notebook_insert |
-| `art/environment/scene_props/rin_notebook/rin_notebook__page_800_struck.png` | 27,400 | 過場舞台 rin_notebook_insert |
-| `art/environment/scene_props/rin_notebook/rin_notebook__page_blank.png` | 800 | 過場舞台 rin_notebook_insert |
-| `art/environment/scene_props/control_room/control_room__sos_panel_stage.png` | 「求救來電」 | 過場舞台 ch6_lamp_control_room |
-| `art/items/icons/old_k_order.png` | K- |  |
-| `art/environment/props/crayon_drawing.png` | 姐姐跟我 | level_02 第 188 欄 |
-| `art/environment/props/height_marks.png` | 01–16 |  |
 
 ## 四、線條，非文字，不修
 
@@ -315,6 +395,11 @@
 | `art/environment/facades/market_stall_g0.png` |  |
 | `art/environment/facades/market_stall_g2.png` |  |
 | `art/environment/facades/plaza_b1.png` |  |
+| `art/environment/scene_props/factory_office/factory_office__filing_cabinet.png` | ch4_factory_office 第 34 欄 |
+| `art/environment/scene_props/harbor_street/harbor_street__fish_cart.png` | ch5_harbor_street 第 17 欄 |
+| `art/environment/scene_props/mezzanine/mezzanine__hanging_cables.png` | ch1_vault 第 112 欄；ch1_warehouse 第 108 欄；ch3_mezzanine 第 48 欄 |
+| `art/environment/scene_props/revival_lounge/revival_lounge__round_table_stools.png` | ch1_lounge 第 14 欄；ch2_lounge_front 第 30 欄；ch4_revival_lounge 第 16 欄；ch5_revival_lounge 第 16 欄 |
+| `art/environment/scene_props/rooftop/rooftop__rain_collecting_barrel.png` | ch1_rooftop 第 34 欄；ch2_rooftop 第 34 欄；ch4_factory_roof 第 11 欄 |
 
 ## 五、目前沒有任何關卡、過場或介面用到
 
@@ -322,43 +407,6 @@
 
 | 圖檔 | 字的內容 | 判定 |
 |---|---|---|
-| `art/environment/scene_props/accounting_lobby/accounting_lobby__directory_sign.png` | 「帳房」對；下面六組小字重複又夾假字 | 假字或錯字 |
-| `art/environment/scene_props/accounting_lobby/accounting_lobby__lobby_counter.png` | 桌上螢幕兩行假字（打勾、打叉旁） | 假字或錯字 |
-| `art/environment/scene_props/control_room/control_room__monitor_wall.png` | 螢幕上的細字列 | 太小讀不出來 |
-| `art/environment/scene_props/control_room/control_room__server_rack_small.png` | 機櫃標籤一行假字 | 假字或錯字 |
-| `art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_making_table.png` | 桌邊紙條八行假字 | 假字或錯字 |
-| `art/environment/scene_props/dock_warehouse/dock_warehouse__sluice_gate.png` | 刻度 1 2 6 5 (反 3) 0 7 8 不照順序又反寫 | 假字或錯字 |
-| `art/environment/scene_props/ending_a_stall/ending_a_stall__half_washed_tags.png` | 泡糊的字像真字又不成字 | 假字或錯字 |
-| `art/environment/scene_props/factory_office/factory_office__team_photo_frame.png` | 照片布條假字 | 假字或錯字 |
-| `art/environment/scene_props/flood_street/flood_street__drowned_van.png` | 車門貼畫一行大假字 | 假字或錯字 |
-| `art/environment/scene_props/guest_book_room/guest_book_room__keepsakes_tray.png` | 紙條上像真字又不成字 | 假字或錯字 |
-| `art/environment/scene_props/lamps/lamps__highbay_pendant.png` | 警告貼紙下一行 | 太小讀不出來 |
-| `art/environment/scene_props/lamps/lamps__tube_batten.png` | 銘牌一行假字 | 假字或錯字 |
-| `art/environment/scene_props/ledger_hall/ledger_hall__floating_glass_panels.png` | 三片玻璃整片假字 | 假字或錯字 |
-| `art/environment/scene_props/ledger_hall/ledger_hall__shen_notebook.png` | 「四、雙方同意。」對；內文整頁假英文草書 | 假字或錯字 |
-| `art/environment/scene_props/ledger_hall/ledger_hall__torn_clause_pieces.png` | 碎紙標題假字 | 假字或錯字 |
-| `art/environment/scene_props/mezzanine/mezzanine__amber_lamp_cluster.png` | 燈座刻字與右上角「9.0」殘字 | 假字或錯字 |
-| `art/environment/scene_props/night_harbor/night_harbor__anchor_chain_pile.png` | 錨身殘字 | 假字或錯字 |
-| `art/environment/scene_props/night_harbor/night_harbor__mooring_bollards.png` | 水泥座殘字 | 假字或錯字 |
-| `art/environment/scene_props/nursing_ward/nursing_ward__sunday_calendar.png` | 星期假英文、日期亂跳、紅圈裡是「驚」 | 假字或錯字 |
-| `art/environment/scene_props/radio_workbench/radio_workbench__parts_drawers.png` | 抽屜標籤多半拼錯 | 假字或錯字 |
-| `art/environment/scene_props/radio_workbench/radio_workbench__wire_spool_rack.png` | 掛單約 12 行假字 | 假字或錯字 |
-| `art/environment/scene_props/recording_booth/recording_booth__name_wall.png` | 一百多張名條全是假字，且同樣幾個字重複 | 假字或錯字 |
-| `art/environment/scene_props/school_terminal/school_terminal__locker_row.png` | 六個名牌假字 | 假字或錯字 |
-| `art/environment/scene_props/school_terminal/school_terminal__notice_board_school.png` | 「安心登錄」對；課表格子整片假數字、假字 | 假字或錯字 |
-| `art/environment/scene_props/school_terminal/school_terminal__school_terminal_unit.png` | 「同意」對；螢幕下方一行淡假字 | 假字或錯字 |
-| `art/environment/scene_props/school_terminal/school_terminal__shoe_cubbies.png` | 格子號碼 A 3 3 7 3 1／7 6 3 1 C 6，有反寫、重複 | 假字或錯字 |
-| `art/environment/scene_props/school_terminal/school_terminal__sill_plants.png` | 杯子標籤假英文 | 假字或錯字 |
-| `art/environment/scene_props/sunlit_noodle_stall/sunlit_noodle_stall__chalk_menu.png` | 「麵」對；第二個字缺筆畫 | 假字或錯字 |
-| `art/environment/scene_props/sunlit_noodle_stall/sunlit_noodle_stall__sunny_stall.png` | 菜單整片假字 | 假字或錯字 |
-| `art/environment/scene_props/suo_boat/suo_boat__blanket_bundle.png` | 紙條兩行假字 | 假字或錯字 |
-| `art/environment/scene_props/yong_hideout/yong_hideout__debt_blackboard.png` | 「本利」對；其餘整片假字 | 假字或錯字 |
-| `art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_table_empty.png` | 醬油瓶標籤上像字的筆劃 | 太小讀不出來 |
-| `art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_table_world_empty.png` | 醬油瓶標籤上像字的筆劃 | 太小讀不出來 |
-| `art/environment/scene_props/radio_workbench/radio_workbench__radio_shelf.png` | 小收音機上一排假字母 | 假字或錯字 |
-| `art/environment/scene_props/ledger_hall/ledger_hall__cell_wall.png` | 暗格裡淡淡的假數字 | 假字或錯字 |
-| `art/environment/scene_props/yong_hideout/yong_hideout__vault_safe.png` | 門上方鐵牌的亂碼 | 假字或錯字 |
-| `art/environment/scene_props/revival_room/revival_room__restore_control_panel.png` | 滑桿上方與小牌子的假字 | 假字或錯字 |
 | `art/environment/props/shop_shelf.png` | 綠色書背有黑色假字 | 假字或錯字 |
 | `art/environment/scene_props/basement_door/basement_door__fuse_box.png` | 儀表與門上標籤的假數字 | 假字或錯字 |
 | `art/environment/scene_props/harbor_plaza/harbor_plaza__plaza_lamps.png` | 布條的假字、霓虹的假字 | 假字或錯字 |
@@ -370,6 +418,10 @@
 | `art/environment/scenes/` 的 `harbor_street`、`neon_market`、`rain_chase_alley`、`harbor_plaza`、`dawn_noodle_stall`、`pawnshop_front_extended`、`nightmare_arena` | 招牌假字 | 假字或錯字 |
 
 字正確但還沒用到的有 32 張，不另外列。
+| `art/environment/scene_props/broadcast_outside/broadcast_outside__relay_battery.png` | 警告牌三角形裡像字的筆劃 | 假字，沒有用到 |
+| `art/environment/scene_props/mezzanine/mezzanine__service_door.png` | 「夾層維修 非工作人員 禁止進入」對；門上綠燈牌像缺筆的「5」 | 假字，沒有用到 |
+| `art/environment/scene_props/nightmare_arena/nightmare_arena__crooked_tree.png` | 樹上掛的紙條寫滿假字 | 假字，沒有用到 |
+| `art/environment/scene_props/school_terminal/school_terminal__child_umbrella_pegs.png` | 傘上名牌的假字 | 假字，沒有用到 |
 
 ## 六、防止再發生
 
