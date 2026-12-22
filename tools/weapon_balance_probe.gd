@@ -2,7 +2,10 @@ extends Node
 ## 60 Hz 真實 Player/Hurtbox/Enemy 的訓練場量測。固定目標距離以分開測攻擊節奏與追逐；不是人工遊玩。
 const IDS := ["dagger", "blade", "maul", "glaive", "whip"]
 const OFFSETS := [20.0, 24.0, 24.0, 50.0, 72.0]
-const TARGETS := ["grunt", "collector_brute", "watchdog"]
+# 看門狗有裝甲，近戰只在弱點露出時有效，固定距離的量測不適用。
+const TARGETS := ["grunt", "collector_brute"]
+# 打法：只按攻擊；攻擊之間一直按閃避或跳躍（看接招有沒有比完整連段更划算）。
+const STYLES := {"combo": &"", "dash": &"dash", "jump": &"jump"}
 var output := "user://verification/weapon-balance.json"
 var samples: Array[Dictionary] = []
 var upgraded := false
@@ -35,6 +38,9 @@ func _run() -> void:
 		for target in TARGETS:
 			for i in IDS.size():
 				await _sample(i, target, difficulty, false)
+	for style: String in ["dash", "jump"]:
+		for i in IDS.size():
+			await _sample(i, "grunt", 1, false, style)
 	for i in IDS.size():
 		await _sample(i, "grunt", 1, true)
 	await AudioRelease.settle(get_tree())
@@ -57,7 +63,7 @@ func _run() -> void:
 	get_tree().quit()
 
 
-func _sample(index: int, target_id: String, difficulty: int, miss: bool) -> void:
+func _sample(index: int, target_id: String, difficulty: int, miss: bool, style := "combo") -> void:
 	GameState.start_new_run(GameState.difficulties[difficulty])
 	var weapon := load("res://data/weapons/melee/melee_%s.tres" % IDS[index]) as WeaponData
 	var level := Level.new()
@@ -103,12 +109,17 @@ func _sample(index: int, target_id: String, difficulty: int, miss: bool) -> void
 	var previous_phase := Player.MeleePhase.NONE
 	var max_step := 0
 	for tick in 360:
-		enemy.global_position = Vector2(player.global_position.x + OFFSETS[index] + (180.0 if miss else 0.0), EnemySuiteBase.FLOOR_Y)
+		enemy.global_position = Vector2(player.global_position.x + player.facing * (OFFSETS[index] + (180.0 if miss else 0.0)), EnemySuiteBase.FLOOR_Y)
 		enemy.velocity = Vector2.ZERO
 		if tick % 8 == 0:
 			Input.action_press(&"melee")
 		elif tick % 8 == 1:
 			Input.action_release(&"melee")
+		var link: StringName = STYLES[style]
+		if link != &"" and tick % 8 == 4:
+			Input.action_press(link)
+		elif link != &"" and tick % 8 == 5:
+			Input.action_release(link)
 		await get_tree().physics_frame
 		if player.is_melee_locked() or player._melee_cooldown_left > 0.0:
 			locked += 1
@@ -124,13 +135,13 @@ func _sample(index: int, target_id: String, difficulty: int, miss: bool) -> void
 		get_tree().quit(1)
 		return
 	var row := {"weapon": weapon.id, "target": target_id, "difficulty": GameState.difficulties[difficulty].id,
-		"miss": miss, "offset_px": OFFSETS[index] + (180.0 if miss else 0.0), "wall_seconds": elapsed,
+		"miss": miss, "style": style, "offset_px": OFFSETS[index] + (180.0 if miss else 0.0), "wall_seconds": elapsed,
 		"damage": damage, "dps": damage / maxf(elapsed, 0.01), "first_hit_ms": hits[0].at_ms if not hits.is_empty() else -1,
 		"first_hit_physics_ms": hits[0].physics_tick * 1000.0 / Engine.physics_ticks_per_second if not hits.is_empty() else -1,
 		"locked_physics_ticks": locked, "swings": swings, "max_combo_step": max_step, "guard_remaining": player.guard,
 		"charge_remaining": player.loadout.mag_in(0), "hits": hits}
 	row["upgrade_owned"] = Progression.has_upgrade(player.loadout.active_weapon(), StringName("technique_" + IDS[index]))
-	if upgraded and not miss and max_step < MeleeData.set_of(weapon).combo().size():
+	if upgraded and not miss and style == "combo" and max_step < MeleeData.set_of(weapon).combo().size():
 		push_error("upgraded measurement did not exercise the optional tail: " + IDS[index])
 		get_tree().quit(1)
 		return
