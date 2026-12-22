@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/npc_data.gd" id="1_npc_data"]
+[ext_resource type="Script" path="res://data/scripts/npc_talk.gd" id="2_npc_talk"]
+
+[sub_resource type="Resource" id="Resource_0"]
+script = ExtResource("2_npc_talk")
+scene = &"ch6_dispatch_b10_notice"
+
+[resource]
+script = ExtResource("1_npc_data")
+id = &"ch6_b10_notice"
+display_name = "前庭公告欄"
+speaker = "label"
+rig_id = ""
+kind = 1
+spawn_requires_flag = &"ch6_b10_connected"
+loop = &""
+facing = 1
+prompt = "{interact} 看公告欄"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Read the notice board", "ja": "{interact} 掲示板を見る"})
+talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

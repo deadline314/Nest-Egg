@@ -173,7 +173,7 @@ func preview_available() -> bool:
 
 
 func interaction_available() -> bool:
-	return _armed and _player_in_range and data.mode == PortalData.Mode.INTERACT
+	return _armed and _player_in_range and data.mode == PortalData.Mode.INTERACT and (is_open() or not data.hidden_until_open)
 
 
 ## 嘗試使用：可通行就發出 used，否則顯示鎖住的提示。回傳是否通行。

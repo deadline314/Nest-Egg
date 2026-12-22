@@ -1,15 +1,17 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=17 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
-[ext_resource type="Resource" path="res://data/npcs/ch6_relay_diverter.tres" id="3_ch6_relay_diverter"]
-[ext_resource type="Resource" path="res://data/npcs/ch6_yard_gauge.tres" id="4_ch6_yard_gauge"]
-[ext_resource type="Resource" path="res://data/npcs/ch6_relay_backup.tres" id="5_ch6_relay_backup"]
-[ext_resource type="Resource" path="res://data/npcs/ch6_relay_drain.tres" id="6_ch6_relay_drain"]
-[ext_resource type="Resource" path="res://data/npcs/ch6_su_canopy.tres" id="7_ch6_su_canopy"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="8_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/ch6_studio_light.tres" id="9_ch6_studio_light"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch6_broadcast_outside.tres" id="10_ch6_broadcast_outside"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_b10_notice.tres" id="3_ch6_b10_notice"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_b10_phone.tres" id="4_ch6_b10_phone"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_relay_diverter.tres" id="5_ch6_relay_diverter"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_yard_gauge.tres" id="6_ch6_yard_gauge"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_relay_backup.tres" id="7_ch6_relay_backup"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_relay_drain.tres" id="8_ch6_relay_drain"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_su_canopy.tres" id="9_ch6_su_canopy"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="10_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/ch6_studio_light.tres" id="11_ch6_studio_light"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch6_broadcast_outside.tres" id="12_ch6_broadcast_outside"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_portal_data")
@@ -66,6 +68,19 @@ style = "door"
 
 [sub_resource type="Resource" id="Resource_4"]
 script = ExtResource("2_portal_data")
+id = &"b10_alley"
+target_level = "res://data/levels/ch5_phone_alley.tres"
+target_portal = &"alley_b10"
+requires_flag = &"ch6_b10_registered"
+hidden_until_open = true
+prompt = "{interact} 前往電話亭巷"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Go to Phone Booth Alley", "ja": "{interact} 電話ボックス横丁へ"})
+width = 30
+height = 63
+style = "hidden"
+
+[sub_resource type="Resource" id="Resource_5"]
+script = ExtResource("2_portal_data")
 id = &"relay_ladder"
 target_level = "res://data/levels/ch6_broadcast_roof.tres"
 target_portal = &"roof_ladder"
@@ -78,11 +93,11 @@ width = 20
 height = 152
 style = "ladder"
 
-[sub_resource type="Resource" id="Resource_5"]
-script = ExtResource("8_lighting_zone")
+[sub_resource type="Resource" id="Resource_6"]
+script = ExtResource("10_lighting_zone")
 start_tile = 49
 blend_tiles = 5
-profile = ExtResource("9_ch6_studio_light")
+profile = ExtResource("11_ch6_studio_light")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -96,19 +111,22 @@ legend = Dictionary[String, Resource]({
 "ⅵ": SubResource("Resource_1"),
 "ⅷ": SubResource("Resource_2"),
 "⇑": SubResource("Resource_3"),
-"ⓓ": ExtResource("3_ch6_relay_diverter"),
-"ⓖ": ExtResource("4_ch6_yard_gauge"),
-"ⓟ": ExtResource("5_ch6_relay_backup"),
-"ⓡ": ExtResource("6_ch6_relay_drain"),
-"ⓢ": ExtResource("7_ch6_su_canopy"),
-"⤈": SubResource("Resource_4")
+"⌖": SubResource("Resource_4"),
+"⌸": ExtResource("3_ch6_b10_notice"),
+"⌹": ExtResource("4_ch6_b10_phone"),
+"ⓓ": ExtResource("5_ch6_relay_diverter"),
+"ⓖ": ExtResource("6_ch6_yard_gauge"),
+"ⓟ": ExtResource("7_ch6_relay_backup"),
+"ⓡ": ExtResource("8_ch6_relay_drain"),
+"ⓢ": ExtResource("9_ch6_su_canopy"),
+"⤈": SubResource("Resource_5")
 })
 hints = PackedStringArray()
 chapter = &"ch6_unmooring"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("10_ch6_broadcast_outside")
+environment = ExtResource("12_ch6_broadcast_outside")
 layout_path = "res://data/levels/ch6_broadcast_outside_map.json"
-lighting_zones = Array[ExtResource("8_lighting_zone")]([SubResource("Resource_5")])
+lighting_zones = Array[ExtResource("10_lighting_zone")]([SubResource("Resource_6")])
 story_triggers = PackedStringArray()
 death_credit_cap = 250

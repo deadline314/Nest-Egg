@@ -6,6 +6,7 @@ import argparse
 
 import build_ch1 as kit
 import ch6_control_station as control
+import ch6_b10_booth as b10
 import ch6_pawnshop_night as home
 import ch6_plaza_queue as queue
 import ch6_relay_water as water
@@ -65,6 +66,7 @@ OBJECTS = (
     *control.OBJECTS,
     *rain.OBJECTS,
     *home.OBJECTS,
+    *b10.OBJECTS,
 )
 POINTS = {name: (room, x, row) for _, name, _, room, x, row, _ in OBJECTS}
 THEMES = {
@@ -111,6 +113,7 @@ def configure():
         kit.PORTALS[glyph] = dict(id=name, to=f"res://data/levels/{target}.tres", target=mate,
                                   mode=0, style=style, w=30, h=63, prompt=f"{{interact}} {zh}",
                                   requires=gate, locked=locked)
+    b10.register(kit, PROMPTS)
     # 檢修梯：屋頂那一端只留互動範圍，畫面是收起上鎖的梯子擺設（⤉）；前庭那一端沿廣播站外牆爬上去（⤈）。
     for glyph in ("⤉", "⤈"):
         kit.PORTALS[glyph].update(w=20, h=40 if glyph == "⤉" else 152)
@@ -124,6 +127,7 @@ def configure():
         if name == rain.DOOR:
             kit.NPCS[key].update(start_locked_locally=True, spawn_requires_flag=rain.KNOWN, spawn_unless_flag=rain.ARRIVED)
         kit.NPCS[key].update(home.STATES.get(name, {}))
+        kit.NPCS[key].update(b10.STATES.get(name, {}))
         kit.RES[glyph] = f"res://data/npcs/{key}.tres"
     return queue.register(kit, PREFIX)
 
@@ -135,6 +139,7 @@ STATION_LAMPS = "res://art/environment/scene_props/broadcast_outside/broadcast_o
 def plaza(people):
     room = kit.Area("harbor_plaza", "港區廣場（廣播前）", 68, GROUND)
     room.landmarks = [(STATION_LAMPS, 330, 178, 0.12, 9, 152)]
+    room.trigger(b10.NOTICE_COL, "ch6_dispatch_b10_delivery")   # 送達確認（6.12）：條件還沒到就不播，下次進廣場再看
     room.stand(4, "ⅰ")
     room.stand(8, "P")
     room.stand(11, "⌂")   # 回當舖（BG-137）：樓梯旁，和下樓回電話亭巷同一側
@@ -307,12 +312,13 @@ def relay():
     # B10 電話亭（BG-138，劇本 6.12）：站房外牆上門與機櫃門之間沒有東西的牆面（第 18.9～20.4 欄，機櫃門與通風百葉之間）立電話亭，
     # 頭上一盞鵝頸告示燈；和前幾章同一座亭子。門與機櫃門都要完整露出來；這段牆比亭子窄一點，亭子讓開機櫃門、右緣蓋到通風百葉的邊。
     # 公告欄放不進同一段牆，立在上屋頂的樓梯門旁邊（不擋門），遮到一部分通風百葉。
-    # 接線、試話與登記是 NE-572，這裡只放場地與掛點。
+    # 接線、試話、登記以後的檢查點與出入口在 ch6_b10_booth.py（NE-572）。
     room.prop("anchor_phone_booth__phone_booth", 19, dx=3)   # 離開左邊的機櫃門；右邊稍微蓋到通風百葉的邊
     room.fixed_lamps({(19, 14): "gooseneck_sign"}, glow=0.3, energy=0.2)   # 告示燈：照著亭門
     room.prop("harbor_plaza__notice_board_plaza", 12, dx=8)
     room.map_extra["b10_anchors"] = {"booth": [19, 19], "notice_lamp": [19, 14], "notice_board": [12, 19],
-                                     "checkpoint": [21, 19]}
+                                     "checkpoint": [b10.BOOTH_COL, 19]}
+    b10.place(room)
     water.extend_forecourt(room)
     room.features = {"landmark": "水位尺與前庭泵房", "loop": "乾台與前庭地面相通，入口可原路退回高架。"}
     return room

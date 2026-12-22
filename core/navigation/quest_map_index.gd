@@ -108,8 +108,12 @@ func add_area(data: LevelData, path := "") -> void:
 	if not layout.is_valid():
 		return
 	var markers: Array[Dictionary] = []
+	var booths := Checkpoint.scenery_from_layout(data.load_layout_value("locked_checkpoints"), layout) if not layout.checkpoints.is_empty() else {}
 	for position in layout.checkpoints:
-		markers.append(_marker("checkpoint", "在這裡啟用復原點。", position, data.tile_size))
+		var checkpoint := _marker("checkpoint", "在這裡啟用復原點。", position, data.tile_size)
+		if booths.has(position):
+			checkpoint["flag"] = booths[position]
+		markers.append(checkpoint)
 		checkpoint_keys.append("%s@%d,%d" % [path, int(position.x / data.tile_size), int(position.y / data.tile_size)])
 	for position in layout.health_pickups:
 		markers.append(_marker("pickup", "在這裡拾取回復道具。", position, data.tile_size))
@@ -162,7 +166,7 @@ func edges(path: String, flags: Dictionary = GameState.world_flags) -> Array[Dic
 		if marker["kind"] != "exit":
 			continue
 		var portal := (marker["resource"] as PortalData).current(flags)
-		if not areas.has(portal.target_level):
+		if not areas.has(portal.target_level) or _not_there_yet(portal, flags):
 			continue
 		if portal != marker["resource"]:
 			marker = marker.duplicate()
@@ -197,6 +201,11 @@ static func portal_is_open(portal: PortalData, flags: Dictionary) -> bool:
 	return portal.can_travel(flags.get(key, GameState.flag_defaults.get(key, false)))
 
 
+## 旗標成立以前還不存在的出入口（登記過的電話亭才有的線路）：不標、也不拿來指路。
+static func _not_there_yet(portal: PortalData, flags: Dictionary) -> bool:
+	return portal.hidden_until_open and not portal_is_open(portal, flags)
+
+
 func marker_text(marker: Dictionary, flags: Dictionary, language := StoryLocale.SOURCE_LANGUAGE) -> String:
 	var resource: Resource = marker.get("resource")
 	if resource is PortalData:
@@ -222,8 +231,12 @@ func marker_text(marker: Dictionary, flags: Dictionary, language := StoryLocale.
 	return InputBindings.format(str(marker["text"]))
 
 
-## 現在還不該標出來的標記（NE-433）：章節武器取得在劇情旗標成立前（不提前劇透）與拿走之後不標。
+## 現在還不該標出來的標記（NE-433）：章節武器取得在劇情旗標成立前（不提前劇透）與拿走之後不標；還沒登記的電話亭與它的線路也不標（NE-572）。
 static func hides_marker(marker: Dictionary, flags: Dictionary, world: Dictionary = {}) -> bool:
+	if marker.has("flag") and not flags.get(String(marker["flag"]), false):
+		return true
+	if marker.get("resource") is PortalData:
+		return _not_there_yet((marker["resource"] as PortalData).current(flags), flags)
 	var grant := marker.get("resource") as WeaponGrantData
 	if grant == null:
 		return false

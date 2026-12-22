@@ -447,7 +447,7 @@
 			"height": 24.0,
 			"id": "ch5_phone_alley",
 			"layout_path": "res://data/levels/ch5_phone_alley_map.json",
-			"sha256": "fdf21e4892c60d5adc475cb94f5281dfd85c5310aefdc442286b4dba398fc708",
+			"sha256": "6751135cd5c50de41de2a561cba4e64af5e800d3b955c4b5fa8369dcdfcb42d4",
 			"tile_size": 16.0
 		},
 		{
@@ -474,7 +474,7 @@
 			"height": 24.0,
 			"id": "ch6_broadcast_outside",
 			"layout_path": "res://data/levels/ch6_broadcast_outside_map.json",
-			"sha256": "aba6c1d38660759b691c01a2d9d41a1e9b398a3980758e816dd350656ef51c48",
+			"sha256": "4c618f5014c0f157c4c18c0d5eae93ffdecd8bc2268c4e94ec23ee7cc5075ce2",
 			"tile_size": 16.0
 		},
 		{
@@ -501,7 +501,7 @@
 			"height": 24.0,
 			"id": "ch6_harbor_plaza",
 			"layout_path": "res://data/levels/ch6_harbor_plaza_map.json",
-			"sha256": "a820153b5baf707fc7f23a5dab6c6e1639fd75a692827a72ed4556aaea5bd7f4",
+			"sha256": "33ed163922593ee564c8c0b21832f6a399d0ee32c6b38431a1e66ef477b42d26",
 			"tile_size": 16.0
 		},
 		{

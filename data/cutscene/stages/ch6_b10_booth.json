@@ -1,0 +1,122 @@
+{
+ "camera": {
+  "pos": [
+   200.0,
+   176.0
+  ],
+  "zoom": 1.15
+ },
+ "floor": 292,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#04050c",
+   "bottom": "#000000",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/stages/ch6_broadcast_outside.webp",
+   "pos": [
+    -176.0,
+    -148.0
+   ],
+   "scale": 0.5833,
+   "filter": "linear",
+   "source_width": 1536
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/broadcast_outside/broadcast_outside__antenna_tower.png",
+   "pos": [
+    16.0,
+    -128.0
+   ],
+   "scale": 0.4994,
+   "filter": "linear",
+   "source_width": 161,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/broadcast_outside/broadcast_outside__pond_gauge_pole.png",
+   "pos": [
+    297.5,
+    148.0
+   ],
+   "scale": 0.25,
+   "filter": "linear",
+   "source_width": 180,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/broadcast_outside/broadcast_outside__cable_reel.png",
+   "pos": [
+    560.0,
+    232.0
+   ],
+   "scale": 0.2504,
+   "filter": "linear",
+   "source_width": 270,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png",
+   "pos": [
+    150.0,
+    142.0
+   ],
+   "scale": 0.2492,
+   "filter": "linear",
+   "source_width": 191,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置",
+   "id": "booth_phone",
+   "states": {
+    "off_hook": {
+     "path": "res://art/environment/scene_props/ch5_call/ch5_call__b10_off_hook.png"
+    }
+   }
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__notice_board_plaza.png",
+   "pos": [
+    -64.0,
+    208.0
+   ],
+   "scale": 0.2496,
+   "filter": "linear",
+   "source_width": 262,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "id": "booth_handset",
+   "path": "res://art/environment/scene_props/ch5_call/ch5_call__handset.png",
+   "pos": [
+    165.6996,
+    190.3448
+   ],
+   "scale": 0.2492,
+   "pivot": [
+    9.0,
+    4.0
+   ],
+   "source_width": 19,
+   "filter": "linear",
+   "support": "掛在話機左邊的掛鉤上；拿起來貼在耳邊",
+   "visible": false
+  },
+  {
+   "kind": "rain",
+   "depth": "front",
+   "opacity": 0.38,
+   "rain": 0.7,
+   "floor": 292
+  }
+ ]
+}

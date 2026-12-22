@@ -809,5 +809,15 @@
  "留在店裡，看他走去櫃台。": {"ja": "店に残って、カウンターへ歩く彼を見る。", "en": "Stay in the shop and watch him walk to the counter.", "note": "6.10 NE-571"},
  "等一下再回來看他。": {"ja": "あとでまた様子を見に来る。", "en": "Come back to him in a little while.", "note": "6.10 NE-571"},
  "老 K 靠著櫃台坐著，呼吸很平穩。": {"ja": "老Kはカウンターにもたれて座っている。呼吸は落ち着いている。", "en": "Old K sits against the counter, breathing evenly.", "note": "6.10 NE-571 坐穩以後的現狀"},
- "凜在老 K 的筆記上讀過這件事。": {"ja": "凛は老Kのノートでこのことを読んでいる。", "en": "Rin has read about this in Old K's notes.", "note": "6.10 NE-571 讀過第五章買菜那一頁才有"}
+ "凜在老 K 的筆記上讀過這件事。": {"ja": "凛は老Kのノートでこのことを読んでいる。", "en": "Rin has read about this in Old K's notes.", "note": "6.10 NE-571 讀過第五章買菜那一頁才有"},
+ "燈傳來一則送達確認。": {"ja": "灯から接続通知が届いた。", "en": "A delivery notice comes in from Lamp.", "note": "6.12 NE-572"},
+ "廣播站的值班員轉來一則送達確認。": {"ja": "放送局の当直から接続通知が回ってきた。", "en": "The station's duty operator passes on a delivery notice.", "note": "6.12 NE-572"},
+ "話筒裡沒有聲音，這座電話亭還沒接上線。": {"ja": "受話器から音がしない。この電話ボックスはまだ回線につながっていない。", "en": "The receiver is silent. This booth isn't connected yet.", "note": "6.12 NE-572"},
+ "電話亭巷的那一座可以打電話。從高架回港區廣場，再走樓梯下去。": {"ja": "電話ボックス横丁の方なら電話をかけられる。高架から港の広場に戻り、階段を下りる。", "en": "The one in Phone Booth Alley works. Go back over the overpass to the harbor plaza, then take the stairs down.", "note": "6.12 NE-572"},
+ "廣播站外的電話亭已經列進凜的港區線路。": {"ja": "放送局の外の電話ボックスは、凛の港区回線に登録されている。", "en": "The booth outside the station is now on Rin's harbor lines.", "note": "6.12 NE-572"},
+ "廣播站外的電話亭": {"ja": "放送局の外の電話ボックス", "en": "The Booth Outside the Station", "note": "6.12 NE-572"},
+ "廣播站外的電話亭接上了港區線路。": {"ja": "放送局の外の電話ボックスが港区の回線につながった。", "en": "The booth outside the station is connected to the harbor lines.", "note": "6.12 NE-572"},
+ "廣播站外的電話亭登記好了。": {"ja": "放送局の外の電話ボックスを登録した。", "en": "The booth outside the station is registered.", "note": "6.12 NE-572"},
+ "廣播站外的電話已接通。": {"ja": "放送局の外の電話がつながりました。", "en": "The phone outside the broadcast station is connected.", "note": "6.12 送達確認（分成兩個氣泡）"},
+ "妳到亭子試話後，這裡就能列進妳的港區線路。": {"ja": "ボックスで通話を試していただければ、ここを港区の回線に加えられます。", "en": "Once you test it at the booth, it can be added to your harbor lines.", "note": "6.12 送達確認（分成兩個氣泡）"}
 }

@@ -56,6 +56,8 @@ var activated := false
 ## 要這個旗標成立才通電、可以撥號（NE-461：頭目後面的亭子在頭目倒下前不能用）；空字串＝一直可用。
 ## 沒通電的亭子沒有燈、招牌暗著、不出提示；旗標在這一趟成立時當場亮起。
 var requires_flag: StringName = &""
+## 亭子是場景擺設畫的（NE-572 的 B10）：自己不再畫一座，只留光、登記的演出與字幕。
+var drawn_by_scenery := false
 
 var _time := 0.0
 var _light: PointLight2D
@@ -334,6 +336,10 @@ func _update_light() -> void:
 # ---------------------------------------------------------------------------
 
 func _draw() -> void:
+	if drawn_by_scenery:
+		if _confirm_t >= 0.0:
+			_draw_confirm(clampf(_confirm_t / _confirm_len, 0.0, 1.0))
+		return
 	var half := WIDTH * 0.5
 	var lit := activated or _call_t >= 0.0
 	var powered := is_powered()
@@ -427,6 +433,15 @@ static func locks_from_layout(value: Variant, layout: LevelLayout, where: String
 			continue
 		locks[feet] = StringName(flag)
 	return locks
+
+
+## locked_checkpoints 裡寫了 "scenery": true 的亭子（擺設已經畫好的）：回傳 {腳底座標: 旗標}。格式錯誤由 locks_from_layout 回報。
+static func scenery_from_layout(value: Variant, layout: LevelLayout) -> Dictionary:
+	var booths := {}
+	for entry: Variant in (value if value is Array else []):
+		if entry is Dictionary and entry.get("scenery") is bool and entry["scenery"] and entry.get("cell") is Array and (entry["cell"] as Array).size() == 2:
+			booths[layout.cell_to_feet(int(entry["cell"][0]), int(entry["cell"][1]))] = StringName(str(entry.get("flag", "")))
+	return booths
 
 
 static func frame_edge_color() -> Color:

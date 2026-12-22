@@ -31,6 +31,8 @@ enum Mode {
 @export var cinematic_preview_scene: StringName = &""
 ## 需要的旗標（GameState.set_flag）；空白＝一直可以通行。
 @export var requires_flag: StringName = &""
+## 旗標成立以前這個出入口不存在：沒有提示、不能互動、地圖不標（NE-572：登記過的電話亭才有的線路）。
+@export var hidden_until_open := false
 ## 鎖住（缺旗標或沒有目標）時顯示的提示。
 @export var locked_text: String = DEFAULT_LOCKED_TEXT
 @export var localized_locked_text: Dictionary[String, String] = {}

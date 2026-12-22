@@ -62,6 +62,20 @@
    ],
    "path": "res://art/environment/stages/ch6_pawnshop_counter.webp",
    "source": "94ca7069f3834729"
+  },
+  "ch6_broadcast_outside": {
+   "level": "ch6_broadcast_outside",
+   "flags": [
+    "ch6_b10_connected"
+   ],
+   "rect": [
+    144,
+    100,
+    448,
+    252
+   ],
+   "path": "res://art/environment/stages/ch6_broadcast_outside.webp",
+   "source": "8acf8cc7ab0afc3b"
   }
  }
 }

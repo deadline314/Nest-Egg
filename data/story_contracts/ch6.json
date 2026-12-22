@@ -1036,6 +1036,41 @@
           }
         ]
       }
+    },
+    {
+      "id": "ch6_t_b10_test",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_b10_phone.tres",
+      "levels": [
+        "res://data/levels/ch6_broadcast_outside.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_b10_connected",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_b10_registered",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_b10_registered",
+            "value": true
+          }
+        ]
+      }
     }
   ]
 }

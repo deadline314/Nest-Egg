@@ -5241,8 +5241,8 @@
 		},
 		"res://data/levels/ch5_phone_alley.tres": {
 			"layout": "res://data/levels/ch5_phone_alley_map.json",
-			"level_sha256": "fdf21e4892c60d5adc475cb94f5281dfd85c5310aefdc442286b4dba398fc708",
-			"layout_sha256": "23ae90bad93429a18347a720ffbc57c299db2dcf6ff695541329e13df25afd1d",
+			"level_sha256": "6751135cd5c50de41de2a561cba4e64af5e800d3b955c4b5fa8369dcdfcb42d4",
+			"layout_sha256": "ff9da8a520d24909e70365ccfdbd2a8af115996eae73e15150ba6ce0be6feed1",
 			"paths": {
 				"res://art/environment/scene_props/mezzanine/mezzanine__grating_stairs.png": true,
 				"res://art/environment/scene_props/mezzanine/mezzanine__grating_stairs_n.png": false,
@@ -5478,8 +5478,8 @@
 		},
 		"res://data/levels/ch6_broadcast_outside.tres": {
 			"layout": "res://data/levels/ch6_broadcast_outside_map.json",
-			"level_sha256": "aba6c1d38660759b691c01a2d9d41a1e9b398a3980758e816dd350656ef51c48",
-			"layout_sha256": "b2f2ee6baf3fadd952bb5e6508d6185745438f57c0c23f06544e24493321773c",
+			"level_sha256": "4c618f5014c0f157c4c18c0d5eae93ffdecd8bc2268c4e94ec23ee7cc5075ce2",
+			"layout_sha256": "e962d2343a754b7bf74adfaa44e184a4342e5856c8d7a1f1fbadcc78c1af9f9d",
 			"paths": {
 				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__antenna_tower.png": true,
 				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__antenna_tower_n.png": false,
@@ -5754,8 +5754,8 @@
 		},
 		"res://data/levels/ch6_harbor_plaza.tres": {
 			"layout": "res://data/levels/ch6_harbor_plaza_map.json",
-			"level_sha256": "a820153b5baf707fc7f23a5dab6c6e1639fd75a692827a72ed4556aaea5bd7f4",
-			"layout_sha256": "4b5dce6f81475ee7cbc44e5064496a9cbaa3211d18677417f542290b62e901ff",
+			"level_sha256": "33ed163922593ee564c8c0b21832f6a399d0ee32c6b38431a1e66ef477b42d26",
+			"layout_sha256": "1c2299162ae9614ca77b7a14e73a6adb0488fdcb1367336665ba8f2c48578dd5",
 			"paths": {
 				"res://art/environment/scene_props/mezzanine/mezzanine__grating_stairs.png": true,
 				"res://art/environment/scene_props/mezzanine/mezzanine__grating_stairs_n.png": false,

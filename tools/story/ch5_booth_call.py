@@ -57,6 +57,13 @@ def _wall_lamp(ident: str, **extra) -> dict:
             "support": "鎖在亭門上，和關卡同一盞", **extra}
 
 
+def handset_layer() -> dict:
+    """拿在手上的話筒：掛著的時候是亭子圖上畫好的那支，拿起來才換成這一支。"""
+    return {"kind": "sprite", "id": HANDSET, "path": HANDSET_ART, "pos": list(HANDSET_HOME), "scale": BOOTH_SCALE,
+            "pivot": HANDSET_PIVOT, "source_width": 19, "filter": "linear", "support": "掛在話機左邊的掛鉤上；拿起來貼在耳邊",
+            "visible": False}
+
+
 STAGE = Stage(
     ident=STAGE_ID, floor=FLOOR, scale=SCALE, shot=(SHOT_WIDE["x"], SHOT_WIDE["y"], SHOT_WIDE["zoom"]),
     layers=(
@@ -67,9 +74,7 @@ STAGE = Stage(
         {"kind": "glow", "id": LAMP_LIGHT[0], "pos": list(WALL_LAMP), "radius": 75, "color": "#ffb468", "intensity": 0.7, "additive": True},
         {"kind": "glow", "id": LAMP_LIGHT[1], "pos": [WALL_LAMP[0], FLOOR + 3], "radius": 90, "stretch": [1.8, 0.2], "color": "#ffb468",
          "intensity": 0.6, "additive": True},
-        {"kind": "sprite", "id": HANDSET, "path": HANDSET_ART, "pos": list(HANDSET_HOME), "scale": BOOTH_SCALE,
-         "pivot": HANDSET_PIVOT, "source_width": 19, "filter": "linear", "support": "掛在話機左邊的掛鉤上；拿起來貼在耳邊",
-         "visible": False},      # 掛著的時候是亭子圖上畫好的那支，拿起來才換成這一支
+        handset_layer(),
         {"kind": "rain", "depth": "front", "opacity": 0.38, "rain": 0.7, "floor": FLOOR},
     ),
     light_states=(
@@ -103,6 +108,15 @@ def pick_up() -> tuple:
         dict(do="prop", id=BOOTH, state="off_hook"),
         sfx("phone_pickup", -18),
         _reach(EAR, time=0.6),
+    )
+
+
+def dial() -> tuple:
+    """話筒貼在耳邊，另一隻手撥號。"""
+    return (
+        _reach(DIAL, time=0.4, hand="back"),
+        sfx("phone_dial", -24), wait(1.6),
+        _let_go("back", 0.4),
     )
 
 
@@ -159,9 +173,7 @@ def call_steps(say, lines) -> tuple:
         # 拿起話筒、貼到耳邊；另一隻手撥號
         cam(**SHOT_CALL, t=0.0, feet=CALL_FEET),
         *pick_up(),
-        _reach(DIAL, time=0.4, hand="back"),
-        sfx("phone_dial", -24), wait(1.6),
-        _let_go("back", 0.4),
+        *dial(),
         wait(0.8),
         say(rin1_who, rin1),
         say(lamp_who, lamp),

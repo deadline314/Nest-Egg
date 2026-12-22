@@ -5,6 +5,9 @@ phone, dark against the lit back panel. This cuts it out by brightness into its 
 of the booth with that spot filled from the panel beside it, so the stage can swap the booth to off-hook the moment
 she lifts the handset. The coiled cord stays painted (under one pixel wide at stage size).
 
+The cyan booth outside the broadcast station (NE-572) has the same phone in the same place, so it gets its own off-hook copy
+and shares the handset.
+
 Usage: python tools/assets/build_ch5_booth_handset.py
 """
 from __future__ import annotations
@@ -18,6 +21,7 @@ import texture_import
 
 ROOT = Path(__file__).resolve().parents[2]
 BOOTH = ROOT / "art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_warm.png"
+B10 = BOOTH.with_name("anchor_phone_booth__phone_booth.png")
 OUT = ROOT / "art/environment/scene_props/ch5_call"
 HANDSET_BOX = (54, 190, 73, 237)   # 話筒在亭子貼圖裡的範圍（左邊掛著的那支；右邊是掛鉤與話機，下面是玻璃的橫框）
 DARK = 150                         # 補空位用的寬範圍：話筒、它的邊緣和落在背板上的影子，一起補掉才不留輪廓
@@ -32,14 +36,15 @@ def _is_handset(pixel: tuple[int, int, int, int], limit: int = DARK) -> bool:
     return a > 200 and (r * 299 + g * 587 + b * 114) // 1000 < limit
 
 
-def _lifted(image: Image.Image, booth: Image.Image) -> Image.Image:
-    """摘掉話筒的空位：話筒加外面一圈像素都補成左邊的背板，不留輪廓。image 是亭子本身或它的發光層。"""
+def _lifted(image: Image.Image, booth: Image.Image, whole: bool = False) -> Image.Image:
+    """摘掉話筒的空位：話筒加外面一圈像素都補成左邊的背板，不留輪廓。image 是亭子本身或它的發光層。
+    whole：整塊都補（青色的亭子，話筒邊緣有亮光，只看深色會留下一小條）。"""
     x0, y0, x1, y1 = HANDSET_BOX
     out = image.copy()
     src, dst, seen = image.load(), out.load(), booth.load()
     for y in range(y0, y1):
         for x in range(x0, x1):
-            if any(_is_handset(seen[nx, y]) for nx in (x - 1, x, x + 1) if x0 <= nx < x1):
+            if whole or any(_is_handset(seen[nx, y]) for nx in (x - 1, x, x + 1) if x0 <= nx < x1):
                 dst[x, y] = src[x0 - 1, y]
     return out
 
@@ -65,6 +70,13 @@ def build(booth: Image.Image) -> tuple[Image.Image, Image.Image]:
     return handset, _lifted(booth, booth)
 
 
+def _save_off_hook(source: Path, booth: Image.Image, off_hook: Image.Image, name: str, whole: bool = False) -> None:
+    """亭子的窗光（發光層）也要有摘下話筒的一張，不然一拿起話筒窗子就暗下來。"""
+    off_hook.save(OUT / f"ch5_call__{name}.png")
+    glow = Image.open(source.with_name(source.stem + "_glow.png")).convert("RGBA").resize(booth.size, Image.LANCZOS)
+    _lifted(glow, booth, whole).save(OUT / f"ch5_call__{name}_glow.png")
+
+
 def main() -> int:
     if not BOOTH.exists():
         print(f"missing {BOOTH.relative_to(ROOT).as_posix()}", file=sys.stderr)
@@ -76,10 +88,10 @@ def main() -> int:
         print(f"no handset pixels in {HANDSET_BOX} of {BOOTH.name}", file=sys.stderr)
         return 1
     handset.save(OUT / "ch5_call__handset.png")
-    off_hook.save(OUT / "ch5_call__booth_off_hook.png")
-    # 亭子的窗光（發光層）也要有摘下話筒的一張，不然一拿起話筒窗子就暗下來
-    glow = Image.open(BOOTH.with_name(BOOTH.stem + "_glow.png")).convert("RGBA").resize(booth.size, Image.LANCZOS)
-    _lifted(glow, booth).save(OUT / "ch5_call__booth_off_hook_glow.png")
+    _save_off_hook(BOOTH, booth, off_hook, "booth_off_hook")
+    if B10.exists():
+        other = Image.open(B10).convert("RGBA")
+        _save_off_hook(B10, other, _lifted(other, other, whole=True), "b10_off_hook", whole=True)
     print(f"wrote handset {handset.getbbox()} and off-hook booth to {OUT.relative_to(ROOT).as_posix()}")
     return 0
 

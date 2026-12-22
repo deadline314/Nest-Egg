@@ -57,6 +57,7 @@ func run() -> void:
 	await _test_doors()
 	await _test_weapon_grant()
 	_test_weapon_grant_marker()
+	_test_line_hidden_until_open()
 	_test_guard_pierce()
 	await _test_weapon_grant_main_routes()
 	await _test_puzzle_room()
@@ -1423,6 +1424,34 @@ func _test_weapon_grant_marker() -> void:
 	check(not QuestMapIndex.hides_marker(marker, {"watchdog_defeated": true}), "the rifle is marked once it waits on the rack")
 	check(QuestMapIndex.hides_marker(marker, {"watchdog_defeated": true}, {"weapon_grant@10,48": true}), "the rifle is not marked after it was taken")
 	check(not QuestMapIndex.hides_marker({"kind": "pickup", "resource": load(MED_PATH_PROPS), "cell": Vector2i(1, 1)}, {}), "other pickups keep their markers")
+
+
+## 登記過的電話亭才有的線路（NE-572）：旗標成立以前地圖不標、不拿來指路、走過去也沒有互動；擺設畫好的亭子不標成復原點。
+func _test_line_hidden_until_open() -> void:
+	const YARD := "res://data/levels/ch6_broadcast_outside.tres"
+	const ALLEY := "res://data/levels/ch5_phone_alley.tres"
+	const FLAG := "ch6_b10_registered"
+	var index := QuestMapIndex.new()
+	for path: String in [YARD, ALLEY]:
+		index.add_area(load(path))
+	check(index.next_exit(ALLEY, YARD, {}, true).is_empty() and index.edges(YARD, {}).is_empty(), "a line that is not registered is no way at all")
+	check(not index.next_exit(ALLEY, YARD, {FLAG: true}).is_empty() and index.edges(YARD, {FLAG: true}).size() == 1, "the registered line leads to the yard")
+	for path: String in [YARD, ALLEY]:
+		for marker: Dictionary in index.areas[path]["markers"]:
+			var portal := marker.get("resource") as PortalData
+			if marker["kind"] != "checkpoint" and (portal == null or not portal.hidden_until_open):
+				continue
+			check(QuestMapIndex.hides_marker(marker, {}) and not QuestMapIndex.hides_marker(marker, {FLAG: true}), "%s in %s is marked once it is registered" % [marker["kind"], path.get_file()])
+	var locked := PortalData.new()
+	locked.target_level = ALLEY
+	locked.requires_flag = &"test_line_unregistered"
+	var portal := Portal.new()
+	portal.configure(locked, Vector2i.ZERO)
+	portal._player_in_range = true
+	check(portal.interaction_available(), "an ordinary locked door still answers")
+	locked.hidden_until_open = true
+	check(not portal.interaction_available(), "a hidden line does not")
+	portal.free()
 
 
 ## 走真正的 Main 路由：拿到步槍 → 離開倉庫深處再回來 → 死亡重來 → 存檔讀檔，步槍都還在、架上不再有槍（NE-433）。

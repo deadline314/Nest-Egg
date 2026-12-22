@@ -46,7 +46,7 @@ func _shoot(id: String, entry: Dictionary) -> void:
 	for prop in get_tree().get_nodes_in_group(PropNode.GROUP):
 		prop.set_process(false)   # 不再冒新的蒸氣：照下來會變成牆上一團不動的煙
 		for part in prop.get_children():
-			if part is Sprite2D or part is LocalDrip:   # 水桶的漣漪照下來會變成牆上的一條線
+			if part is Sprite2D or part is LocalDrip or part is PropReaction:   # 水桶的漣漪、水位尺的刻針、指示燈照下來會變成浮在牆上的記號
 				(part as CanvasItem).hide()
 	var rect := StageLayers.rect_of(entry["rect"])
 	var camera := Camera2D.new()

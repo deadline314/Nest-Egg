@@ -58,6 +58,14 @@
    "color": "#a9b4c8",
    "portrait": "res://art/portraits/system.png",
    "formal": true
+  },
+  "delivery_notice": {
+   "name": "送達確認",
+   "name_en": "Delivery Notice",
+   "name_ja": "接続通知",
+   "color": "#a9b4c8",
+   "portrait": "res://art/portraits/system.png",
+   "formal": true
   }
  },
  "flag_defaults": {
@@ -84,6 +92,8 @@
   "ch6_bath_clothes_set": false,
   "ch6_jacket_hung": false,
   "ch6_bath_resting": false,
+  "ch6_b10_connected": false,
+  "ch6_b10_registered": false,
   "ch6_bath_ready": false,
   "ch6_bath_waiting": false
  },
@@ -517,6 +527,39 @@
    "background_en": "Old K has changed and gone back to the shop.",
    "reward_ja": "老Kは落ち着いて座り、凜はしばらくそばにいた。",
    "reward_en": "Old K is sitting safely, and Rin stayed with him a while."
+  },
+  {
+   "id": "ch6_b10_register",
+   "kind": "side",
+   "title": "廣播站外的電話亭",
+   "background": "廣播站外的電話亭接上了港區線路。",
+   "reward": "廣播站外的電話亭登記好了。",
+   "complete_flag": "ch6_b10_registered",
+   "steps": [
+    {
+     "title": "經過廣播站時，到 B10 試話並登記。",
+     "complete_flag": "ch6_b10_registered",
+     "location": {
+      "level": "res://data/levels/ch6_broadcast_outside.tres",
+      "cell": [
+       20,
+       19
+      ]
+     },
+     "title_ja": "放送局を通るとき、B10で通話を試して登録する。",
+     "title_en": "When you pass the broadcast station, test the phone at B10 and register it."
+    }
+   ],
+   "visible_flags": [
+    "ch6_b10_connected"
+   ],
+   "completion_requires_steps": true,
+   "title_ja": "放送局の外の電話ボックス",
+   "title_en": "The Booth Outside the Station",
+   "background_ja": "放送局の外の電話ボックスが港区の回線につながった。",
+   "background_en": "The booth outside the station is connected to the harbor lines.",
+   "reward_ja": "放送局の外の電話ボックスを登録した。",
+   "reward_en": "The booth outside the station is registered."
   }
  ],
  "scenes": {
@@ -7733,6 +7776,424 @@
     "equals": true
    }
   },
+  "ch6_t_b10_notice_kept": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "label",
+     "text": "燈傳來一則送達確認。",
+     "ja": "灯から接続通知が届いた。",
+     "en": "A delivery notice comes in from Lamp."
+    },
+    {
+     "speaker": "delivery_notice",
+     "text": "廣播站外的電話已接通。",
+     "ja": "放送局の外の電話がつながりました。",
+     "en": "The phone outside the broadcast station is connected."
+    },
+    {
+     "speaker": "delivery_notice",
+     "text": "妳到亭子試話後，這裡就能列進妳的港區線路。",
+     "ja": "ボックスで通話を試していただければ、ここを港区の回線に加えられます。",
+     "en": "Once you test it at the booth, it can be added to your harbor lines."
+    }
+   ],
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "flag": "ch6_broadcast_settled",
+        "equals": true
+       },
+       {
+        "flag": "ch6_counter_care_done",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch6_b10_connected",
+         "equals": true
+        }
+       }
+      ]
+     },
+     {
+      "not": {
+       "flag": "ali_call_relayed",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_b10_connected",
+     "value": true
+    }
+   ]
+  },
+  "ch6_t_b10_notice_forwarded": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "label",
+     "text": "廣播站的值班員轉來一則送達確認。",
+     "ja": "放送局の当直から接続通知が回ってきた。",
+     "en": "The station's duty operator passes on a delivery notice."
+    },
+    {
+     "speaker": "delivery_notice",
+     "text": "廣播站外的電話已接通。",
+     "ja": "放送局の外の電話がつながりました。",
+     "en": "The phone outside the broadcast station is connected."
+    },
+    {
+     "speaker": "delivery_notice",
+     "text": "妳到亭子試話後，這裡就能列進妳的港區線路。",
+     "ja": "ボックスで通話を試していただければ、ここを港区の回線に加えられます。",
+     "en": "Once you test it at the booth, it can be added to your harbor lines."
+    }
+   ],
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "flag": "ch6_broadcast_settled",
+        "equals": true
+       },
+       {
+        "flag": "ch6_counter_care_done",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch6_b10_connected",
+         "equals": true
+        }
+       }
+      ]
+     },
+     {
+      "flag": "ali_call_relayed",
+      "equals": true
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_b10_connected",
+     "value": true
+    }
+   ]
+  },
+  "ch6_t_b10_not_connected": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "話筒裡沒有聲音，這座電話亭還沒接上線。",
+     "ja": "受話器から音がしない。この電話ボックスはまだ回線につながっていない。",
+     "en": "The receiver is silent. This booth isn't connected yet."
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "電話亭巷的那一座可以打電話。從高架回港區廣場，再走樓梯下去。",
+     "ja": "電話ボックス横丁の方なら電話をかけられる。高架から港の広場に戻り、階段を下りる。",
+     "en": "The one in Phone Booth Alley works. Go back over the overpass to the harbor plaza, then take the stairs down."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "not": {
+     "flag": "ch6_b10_connected",
+     "equals": true
+    }
+   }
+  },
+  "ch6_t_b10_test": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_b10_booth",
+     "pos": [
+      196.0,
+      215.3
+     ],
+     "zoom": 2.4,
+     "fade": 0.4
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      182.0,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      9.0,
+      24.0
+     ],
+     "time": 0.5,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ],
+     "space": "prop",
+     "prop": "booth_handset"
+    },
+    {
+     "do": "prop_visible",
+     "id": "booth_handset",
+     "visible": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "booth_handset",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      9.0,
+      24.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop",
+     "id": "booth_phone",
+     "state": "off_hook"
+    },
+    {
+     "do": "sfx",
+     "id": "phone_pickup",
+     "volume": -18
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      185.0,
+      189.0
+     ],
+     "time": 0.6,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      172.428,
+      194.8304
+     ],
+     "time": 0.4,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "sfx",
+     "id": "phone_dial",
+     "volume": -24
+    },
+    {
+     "do": "wait",
+     "time": 1.6
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "release": true,
+     "time": 0.4,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "我記得位置了。在廣場看見雙白燈，就走高架過來。",
+     "ja": "場所は覚えた。広場で白い灯が二つ見えたら、高架を渡ってくる。",
+     "en": "I'll remember where it is. When I see the twin white lights from the plaza, I'll come over on the overpass."
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      165.6996,
+      195.3288
+     ],
+     "time": 0.6,
+     "wait": true,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "prop_release",
+     "id": "booth_handset"
+    },
+    {
+     "do": "prop_visible",
+     "id": "booth_handset",
+     "visible": false
+    },
+    {
+     "do": "prop_move",
+     "id": "booth_handset",
+     "to": [
+      165.6996,
+      190.3448
+     ],
+     "time": 0
+    },
+    {
+     "do": "prop",
+     "id": "booth_phone",
+     "state": "default"
+    },
+    {
+     "do": "sfx",
+     "id": "phone_hangup",
+     "volume": -22
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.4,
+     "wait": true
+    },
+    {
+     "do": "camera",
+     "pos": [
+      200.0,
+      192.8
+     ],
+     "zoom": 1.15,
+     "time": 1.6
+    },
+    {
+     "do": "wait",
+     "time": 1.6
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.8
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_b10_connected",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_b10_registered",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_b10_registered",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_b10_board_connected": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "delivery_notice",
+     "text": "廣播站外的電話已接通。妳到亭子試話後，這裡就能列進妳的港區線路。",
+     "ja": "放送局の外の電話がつながりました。ボックスで通話を試していただければ、ここを港区の回線に加えられます。",
+     "en": "The phone outside the broadcast station is connected. Once you test it at the booth, it can be added to your harbor lines."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_b10_connected",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_b10_registered",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch6_t_b10_board_registered": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "廣播站外的電話亭已經列進凜的港區線路。",
+     "ja": "放送局の外の電話ボックスは、凛の港区回線に登録されている。",
+     "en": "The booth outside the station is now on Rin's harbor lines."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch6_b10_registered",
+    "equals": true
+   }
+  },
   "ch6_dispatch_plaza_intercom": {
    "mode": "dispatch",
    "routes": [
@@ -8971,6 +9432,161 @@
       "equals": true
      },
      "target": "ch6_t_carrot"
+    }
+   ]
+  },
+  "ch6_dispatch_b10_delivery": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "all": [
+           {
+            "flag": "ch6_broadcast_settled",
+            "equals": true
+           },
+           {
+            "flag": "ch6_counter_care_done",
+            "equals": true
+           },
+           {
+            "not": {
+             "flag": "ch6_b10_connected",
+             "equals": true
+            }
+           }
+          ]
+         },
+         {
+          "not": {
+           "flag": "ali_call_relayed",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_b10_connected",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_b10_notice_kept"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "all": [
+           {
+            "flag": "ch6_broadcast_settled",
+            "equals": true
+           },
+           {
+            "flag": "ch6_counter_care_done",
+            "equals": true
+           },
+           {
+            "not": {
+             "flag": "ch6_b10_connected",
+             "equals": true
+            }
+           }
+          ]
+         },
+         {
+          "flag": "ali_call_relayed",
+          "equals": true
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_b10_connected",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_b10_notice_forwarded"
+    }
+   ]
+  },
+  "ch6_dispatch_b10_phone": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_b10_connected",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_b10_registered",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_b10_registered",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_b10_test"
+    },
+    {
+     "when": {
+      "not": {
+       "flag": "ch6_b10_connected",
+       "equals": true
+      }
+     },
+     "target": "ch6_t_b10_not_connected"
+    }
+   ]
+  },
+  "ch6_dispatch_b10_notice": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "flag": "ch6_b10_registered",
+      "equals": true
+     },
+     "target": "ch6_t_b10_board_registered"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_b10_connected",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch6_b10_registered",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_b10_board_connected"
     }
    ]
   }

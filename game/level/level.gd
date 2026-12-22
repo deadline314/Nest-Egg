@@ -672,11 +672,13 @@ func _spawn_static_entities() -> void:
 		var fence := LaserFence.new()
 		fence.setup(_layout.cells_to_pixels(_layout.laser_rects[i]), i * 0.7)
 		_entities.add_child(fence)
+	var scenery_booths := Checkpoint.scenery_from_layout(data.load_layout_value("locked_checkpoints"), _layout)
 	_checkpoint_locks = Checkpoint.locks_from_layout(data.load_layout_value("locked_checkpoints"), _layout, "%s（%s）" % [data.id, data.layout_path])
 	for pos in _layout.checkpoints:
 		var checkpoint := Checkpoint.new()
 		checkpoint.position = pos
 		checkpoint.requires_flag = _checkpoint_locks.get(pos, &"")
+		checkpoint.drawn_by_scenery = scenery_booths.has(pos)
 		_entities.add_child(checkpoint)
 	for pos in _layout.health_pickups:
 		var key := "health@%d,%d" % [int(pos.x), int(pos.y)]

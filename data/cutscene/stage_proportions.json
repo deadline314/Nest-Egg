@@ -536,6 +536,22 @@
   "door_parts__wood_leaf": {
    "kind": "door",
    "exempt": "關卡的出入口門板；照關卡同一個大小"
+  },
+  "broadcast_outside__antenna_tower": {
+   "kind": "street_lamp",
+   "exempt": "廣播站的天線塔；照關卡同一個大小"
+  },
+  "broadcast_outside__pond_gauge_pole": {
+   "kind": "street_lamp",
+   "exempt": "前庭水位尺；照關卡同一個大小"
+  },
+  "broadcast_outside__cable_reel": {
+   "kind": "crate",
+   "exempt": "落地的電纜捲；照關卡同一個大小"
+  },
+  "harbor_plaza__notice_board_plaza": {
+   "kind": "shelf",
+   "exempt": "戶外公告欄；照關卡同一個大小"
   }
  }
 }
