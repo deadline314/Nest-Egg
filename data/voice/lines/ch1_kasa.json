@@ -80,7 +80,7 @@
    ["ch1_t_street_worker_open_01","路口沒人了？欸，菜車，菜車可以過了！","角、誰もいないのか？　おい、車、野菜の車が通れるぞ！","Corner's clear? Hey, the cart, the cart can get through!",{"emotion":"warm","intensity":2,"volume":"normal","pace":"fast","contour":"exclaim","note":"高興，急著走"}]
   ],
   "ch1_g06_lamp": [
-   ["ch1_g06_lamp_01","喂喂，聽得到嗎？我是燈，今晚幫妳看路的。市集被收帳人封了，走碼頭。","もしもし、聞こえる？　灯だよ、今夜の道案内。市場は取り立て屋が塞いでるから、波止場から行こう。","Hello, hello, can you hear me? It's Lamp, I'm your eyes tonight. Collectors shut the market, so we go by the docks.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"fast","contour":"statement","note":"第一次通話，話多、像跟熟人打招呼"}],
+   ["ch1_g06_lamp_01","喂喂，聽得到嗎？我是燈，今晚幫妳看路的。市集被收帳人封了，走碼頭。","もしもし、聞こえる？　灯だよ、今夜の道案内。市場は取り立て屋が塞いでるから、波止場から行こう。","Hello, hello, can you hear me? It's Wick, I'm your eyes tonight. Collectors shut the market, so we go by the docks.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"fast","contour":"statement","note":"第一次通話，話多、像跟熟人打招呼"}],
    ["ch1_g06_lamp_02","太大聲了。","声がでかい。","You're too loud.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"簡短回應"}]
   ],
   "ch1_g06_tip_slide": [
@@ -187,7 +187,7 @@
    ["ch1_t_handoff_summary_prompt_01","對了，盤裡有一筆帳怪怪的，少一張單子。要不要留個底？","そうだ、ディスクの中に変な記録があってさ。伝票が一枚足りない。控えとく？","Oh, there's one entry on that disk that looks funny. It's missing a slip. Want me to keep a note of it?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"順口一問"}]
   ],
   "ch1_t_handoff_summary": [
-   ["ch1_t_handoff_summary_01","燈跟我說了。市場修繕那筆，付錢的單子不見了？明天到屋頂再講。","灯から聞いたよ。市場の修繕費、払った伝票がないんだって？　明日、屋上で話そう。","Lamp told me. The market repair money, and the payment slip's gone? Tell me on the roof tomorrow.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"接了通訊進來，聲音裡有風"}],
+   ["ch1_t_handoff_summary_01","燈跟我說了。市場修繕那筆，付錢的單子不見了？明天到屋頂再講。","灯から聞いたよ。市場の修繕費、払った伝票がないんだって？　明日、屋上で話そう。","Wick told me. The market repair money, and the payment slip's gone? Tell me on the roof tomorrow.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"接了通訊進來，聲音裡有風"}],
    ["ch1_t_handoff_summary_02","是沒付，還是有人收了錢不認帳？","払ってないのか、誰かが受け取って知らん顔してるのか、どっち？","Did they not pay, or did somebody take the money and keep quiet?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"直接問"}],
    ["ch1_t_handoff_summary_03","我哪知道，就少一張紙。小鬼，別人的帳別亂猜。","知るもんか、紙が一枚足りないだけさ。お嬢、人の借金を勝手に決めつけるんじゃないよ。","How should I know? It's one missing piece of paper. Don't go guessing about other people's debts, kid.",{"emotion":"cold","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"把話收住，不亂猜"}],
    ["ch1_t_handoff_summary_04","旁邊那間有熱湯。去喝啦，妳牙齒打架我這邊都聽得到。","隣の店に熱いスープがあるよ。飲んできな、歯がガチガチ鳴ってるのがこっちまで聞こえてる。","Place next door has hot soup. Go drink some. I can hear your teeth chattering from here.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"叮嚀裡帶玩笑"}],

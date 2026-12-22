@@ -984,9 +984,9 @@
    "title_ja": "灯に、なぜ電話ボックスの録音に似ているのか聞く",
    "title_en": "Ask Wick why he sounds like the phone booth recording",
    "background_ja": "電話ボックスの録音は、イヤホンの灯の声によく似ている。",
-   "background_en": "The recording in the phone booth sounds a lot like Lamp.",
+   "background_en": "The recording in the phone booth sounds a lot like Wick.",
    "reward_ja": "灯の反応を手帳に書き留める。",
-   "reward_en": "Lamp's reaction, noted in the notebook.",
+   "reward_en": "Wick's reaction, noted in the notebook.",
    "blocked_reason_ja": "電話ボックスの録音をまだ実際に聞いていない。",
    "blocked_reason_en": "You haven't actually listened to the phone booth recording yet.",
    "suggestion_ja": "安全な電話ボックスで録音を聞こう。もう一度死ぬ必要はない。",
@@ -1657,7 +1657,7 @@
      "speaker": "lamp",
      "text": "喂喂，聽得到嗎？我是燈，今晚幫妳看路的。市集被收帳人封了，走碼頭。",
      "ja": "もしもし、聞こえる？　灯だよ、今夜の道案内。市場は取り立て屋が塞いでるから、波止場から行こう。",
-     "en": "Hello, hello, can you hear me? It's Lamp, I'm your eyes tonight. Collectors shut the market, so we go by the docks."
+     "en": "Hello, hello, can you hear me? It's Wick, I'm your eyes tonight. Collectors shut the market, so we go by the docks."
     },
     {
      "speaker": "rin",
@@ -2487,7 +2487,7 @@
      "speaker": "egret",
      "text": "燈跟我說了。市場修繕那筆，付錢的單子不見了？明天到屋頂再講。",
      "ja": "灯から聞いたよ。市場の修繕費、払った伝票がないんだって？　明日、屋上で話そう。",
-     "en": "Lamp told me. The market repair money, and the payment slip's gone? Tell me on the roof tomorrow."
+     "en": "Wick told me. The market repair money, and the payment slip's gone? Tell me on the roof tomorrow."
     },
     {
      "speaker": "rin",
