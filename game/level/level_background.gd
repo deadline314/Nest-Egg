@@ -158,7 +158,8 @@ func _add_textured_layer(layer: BackdropLayer) -> void:
 	var texture := RigLibrary.texture(layer.texture, Vector2i(int(PATTERN_WIDTH * 0.5), 400))
 	var parallax := Parallax2D.new()
 	parallax.scroll_scale = Vector2(layer.scroll_scale, layer.scroll_scale * 0.4)
-	parallax.repeat_size = Vector2(PATTERN_WIDTH * 0.5, 0.0)
+	if not layer.landmark:
+		parallax.repeat_size = Vector2(PATTERN_WIDTH * 0.5, 0.0)
 	parallax.autoscroll = Vector2(layer.drift_speed(), 0.0)
 	var sprite := Sprite2D.new()
 	sprite.texture = texture
@@ -167,7 +168,8 @@ func _add_textured_layer(layer: BackdropLayer) -> void:
 	sprite.scale = Vector2.ONE * factor
 	sprite.modulate = layer.tint
 	sprite.light_mask = 0
-	sprite.position = Vector2(0.0, layer.bottom_y - float(texture.get_height()) * factor)
+	var left := layer.landmark_x if layer.landmark and is_finite(layer.landmark_x) else 0.0
+	sprite.position = Vector2(left, layer.bottom_y - float(texture.get_height()) * factor)
 	parallax.add_child(sprite)
 	var glow := RigLibrary.optional_texture(layer.glow_path())
 	if glow != null:
@@ -177,8 +179,9 @@ func _add_textured_layer(layer: BackdropLayer) -> void:
 		glow_sprite.scale = sprite.scale
 		glow_sprite.position = sprite.position
 		glow_sprite.light_mask = 0
-		glow_sprite.material = LightKit.window_life_material()  # 窗光緩慢閃爍、屋頂信標明滅
-		glow_sprite.self_modulate = LightKit.glow(layer.tint, layer.glow_intensity)
+		# 窗光緩慢閃爍、屋頂信標明滅；地標的燈常亮。
+		glow_sprite.material = LightKit.additive_emissive_material() if layer.landmark else LightKit.window_life_material()
+		glow_sprite.self_modulate = LightKit.glow(Color.WHITE if layer.landmark else layer.tint, layer.glow_intensity)
 		parallax.add_child(glow_sprite)
 		_window_glows.append(glow_sprite)
 		_window_colors.append(glow_sprite.self_modulate)

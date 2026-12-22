@@ -1656,6 +1656,11 @@ def write_theme(area, theme_key):
         extra = ['tint = Color(1.3, 1.3, 1.4, 1)', 'texture_scale = 4'] if ext == 'webp' else []
         layers.append(w.sub([f'script = ExtResource("{layer_script}")', f'texture = "res://art/environment/backdrop/{tex}.{ext}"'] + extra +
                             [f'scroll_scale = {scroll}', f'bottom_y = {bottom}', f'source_width = {source_width}']))
+    # 遠景裡的單一地標（area.landmarks，BG-138）：夾在中景與近前景之間，[(貼圖, 畫面 x, 底邊 y, 捲動比例, 縮小倍率, 原圖寬)]。
+    for tex, x, bottom, scroll, shrink, source_width in getattr(area, 'landmarks', None) or []:
+        layers.insert(2, w.sub([f'script = ExtResource("{layer_script}")', f'texture = "{tex}"', 'landmark = true', f'landmark_x = {x}', 'haze = 0.0',
+                                f'scroll_scale = {scroll}', f'bottom_y = {bottom}', f'texture_scale = {shrink}', f'source_width = {source_width}',
+                                'tint = Color(1.5, 1.5, 1.8, 1)', 'glow_intensity = 1.4']))
     sky_sub = w.sub([f'script = ExtResource("{layer_script}")', f'texture = "res://art/environment/backdrop/{sky}.webp"', 'scroll_scale = 0.03',
                      'bottom_y = 300.0', 'texture_scale = 2', 'tint = Color(1.4, 1.35, 1.5, 1)', f'source_width = {SKY_SOURCE_WIDTH}',
                      'drift = -3.0'])  # 天空緩慢往左飄（每秒像素）

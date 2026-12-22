@@ -17,6 +17,9 @@ extends Resource
 @export_range(-40.0, 40.0, 0.1) var drift: float = 0.0
 ## 疊在這一層前面的霧色濃度（0 = 沒有，最大 1）；-1 = 依遠近自動（越遠越濃），做出大氣透視。
 @export_range(-1.0, 1.0, 0.01) var haze: float = -1.0
+## 單一地標（BG-138，例如遠處的燈塔）：整區只有一個，不左右平鋪，燈常亮不跟窗光閃爍。位置是鏡頭在關卡最左邊時的畫面 x。
+@export var landmark: bool = false
+@export var landmark_x: float = 0.0
 
 ## 自動霧色：捲動比例低於這個值的層才有霧，每遠一點增加多少，以及上限。
 const AUTO_HAZE_NEAR := 0.45
@@ -45,8 +48,8 @@ func drift_speed() -> float:
 
 func validate() -> PackedStringArray:
 	var problems := PackedStringArray()
-	if not is_finite(drift) or not is_finite(haze):
-		problems.append("背景層 %s 的漂移或霧色不是有效數字" % texture)
+	if not is_finite(drift) or not is_finite(haze) or not is_finite(landmark_x):
+		problems.append("背景層 %s 的漂移、霧色或地標位置不是有效數字" % texture)
 	if texture.is_empty() or not ResourceLoader.exists(texture):
 		problems.append("背景層貼圖不存在：%s" % texture)
 	return problems

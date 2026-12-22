@@ -248,7 +248,6 @@
 | `art/environment/stages/terminal_room.webp` | 紙張、標籤、貼紙上的線條 |
 | `art/environment/stages/old_k_shop_dawn.webp` | 箱子壓印、牆上紙張 |
 | `art/environment/stages/transfer_corridor.webp` | 身高刻度線、門上告示 |
-| `art/environment/stages/ch6_harbor_plaza.webp` | 窗下方塊是冷氣機 |
 | `art/environment/scenes/factory_office.webp` | 告示板、牆上紙張 |
 | `art/environment/scenes/nursing_ward.webp` | 佈告欄、告示 |
 | `art/environment/scenes/market_rent_window_set.webp` | 牆上公告 |

@@ -15,6 +15,7 @@ func run() -> void:
 	_test_missing_texture()
 	_test_sky()
 	_test_backdrop_depth()
+	_test_backdrop_landmark()
 	await _test_backdrop_motion_nodes()
 	_test_backdrop_import_scale()
 	_test_trees()
@@ -314,6 +315,33 @@ func _test_backdrop_depth() -> void:
 				hidden = hidden and not (child as CanvasItem).visible
 	check(hidden, "low quality keeps the drift but drops the haze")
 	Settings.set_light_quality(previous_quality)
+	background.queue_free()
+
+
+## 廣場的天際線看得見廣播站的雙白燈（BG-138）：整區只有一座，燈常亮，走到哪一段都在畫面裡。
+func _test_backdrop_landmark() -> void:
+	var theme := load("res://data/environment/themes/ch6_harbor_plaza.tres") as EnvironmentTheme
+	var marks: Array[BackdropLayer] = []
+	for layer in theme.backdrop:
+		if layer.landmark:
+			marks.append(layer)
+	check(marks.size() == 1, "the plaza skyline has exactly one landmark, the station lamps")
+	if marks.is_empty():
+		return
+	var travel := 68.0 * 16.0 - 640.0
+	check(marks[0].landmark_x < 620.0 and marks[0].landmark_x - travel * marks[0].scroll_scale > 20.0, "the station lamps stay on screen across the whole plaza")
+	var background := LevelBackground.new()
+	background.backdrop = marks
+	runner.add_child(background)
+	var found := false
+	for node in background.get_children():
+		var picture := node.get_child(0) as Sprite2D if node is Parallax2D and node.get_child_count() > 1 else null
+		if picture == null or picture.texture == null or picture.texture.resource_path != marks[0].texture:
+			continue
+		found = true
+		check((node as Parallax2D).repeat_size.is_zero_approx() and is_equal_approx(picture.position.x, marks[0].landmark_x), "a landmark is drawn once at its own place")
+		check((node.get_child(1) as Sprite2D).material != LightKit.window_life_material(), "the lamps of a landmark do not flicker like windows")
+	check(found, "the landmark is drawn")
 	background.queue_free()
 
 

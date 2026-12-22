@@ -128,8 +128,13 @@ def configure():
     return queue.register(kit, PREFIX)
 
 
+# 廣播站前庭的雙白燈，從廣場的天際線就看得見（劇本 6.12；BG-138）。
+STATION_LAMPS = "res://art/environment/scene_props/broadcast_outside/broadcast_outside__lamp_mast.png"
+
+
 def plaza(people):
     room = kit.Area("harbor_plaza", "港區廣場（廣播前）", 68, GROUND)
+    room.landmarks = [(STATION_LAMPS, 330, 178, 0.12, 9, 152)]
     room.stand(4, "ⅰ")
     room.stand(8, "P")
     room.stand(11, "⌂")   # 回當舖（BG-137）：樓梯旁，和下樓回電話亭巷同一側

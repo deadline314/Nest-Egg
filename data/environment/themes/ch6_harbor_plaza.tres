@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=25 format=3]
+[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=26 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/environment_theme.gd" id="1_environment_theme"]
 [ext_resource type="Script" path="res://data/scripts/env_zone.gd" id="2_env_zone"]
@@ -118,6 +118,19 @@ source_width = 1280
 
 [sub_resource type="Resource" id="Resource_13"]
 script = ExtResource("3_backdrop_layer")
+texture = "res://art/environment/scene_props/broadcast_outside/broadcast_outside__lamp_mast.png"
+landmark = true
+landmark_x = 330
+haze = 0.0
+scroll_scale = 0.12
+bottom_y = 178
+texture_scale = 9
+source_width = 152
+tint = Color(1.5, 1.5, 1.8, 1)
+glow_intensity = 1.4
+
+[sub_resource type="Resource" id="Resource_14"]
+script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/sky_storm.webp"
 scroll_scale = 0.03
 bottom_y = 300.0
@@ -129,7 +142,7 @@ drift = -3.0
 [resource]
 script = ExtResource("1_environment_theme")
 zones = Array[ExtResource("2_env_zone")]([SubResource("Resource_0")])
-backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_10"), SubResource("Resource_11"), SubResource("Resource_12")])
-sky = SubResource("Resource_13")
+backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_10"), SubResource("Resource_11"), SubResource("Resource_13"), SubResource("Resource_12")])
+sky = SubResource("Resource_14")
 extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/harbor_plaza", "res://data/environment/scene_props/anchor_phone_booth", "res://data/environment/scene_props/mezzanine")
 buildings = Array[ExtResource("8_facade_building")]([SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4"), SubResource("Resource_5"), SubResource("Resource_6"), SubResource("Resource_7"), SubResource("Resource_8"), SubResource("Resource_9")])

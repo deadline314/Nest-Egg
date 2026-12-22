@@ -1723,7 +1723,7 @@
   "art/environment/stages/ch4_pawnshop_coat_hooks.png": {"sha": "fd62b787245b3f88", "verdict": "none"},
   "art/environment/stages/ch5_basement_archive.webp": {"sha": "0636837615123375", "verdict": "none"},
   "art/environment/stages/ch5_phone_alley.webp": {"sha": "4880e0e2f56a99db", "verdict": "none"},
-  "art/environment/stages/ch6_harbor_plaza.webp": {"sha": "7f2007299c6cfcdf", "verdict": "lines", "text": "窗下方塊是冷氣機"},
+  "art/environment/stages/ch6_harbor_plaza.webp": {"sha": "e7af33cfbfd8d346", "verdict": "none", "read": "whole"},
   "art/environment/stages/ch6_pawnshop_bath.webp": {"sha": "75ff2c8f6b08b3bc", "verdict": "none", "read": "whole"},
   "art/environment/stages/flood_memory_child.png": {"sha": "148c03ed0e09af0d", "verdict": "none"},
   "art/environment/stages/hangar_red.webp": {"sha": "2065128747f919a7", "verdict": "none"},
