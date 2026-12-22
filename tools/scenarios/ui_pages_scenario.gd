@@ -43,6 +43,7 @@ func run() -> void:
 	await _maps()
 	await _shop()
 	await _direction_hint()
+	await _walked_maps()
 	if "--quick" not in OS.get_cmdline_user_args():
 		await _pause_pages()
 		await _bag()
@@ -75,13 +76,14 @@ func _direction_hint() -> void:
 	var start := player.global_position
 	player.global_position.x += 500.0
 	snap_camera()
-	# 精簡 HUD 站著不動幾秒才浮出目標與方向。
+	# 精簡 HUD 站著不動幾秒才浮出目標與方向；先站滿，免得拍到剛換目標那次提示正在淡出。
+	await wait(HudRules.timing("idle_reveal_seconds") + 0.5)
 	for i in 16:
 		await wait(0.5)
 		if level.hud.quest_guidance.direction_shown():
 			break
 	await wait(0.6)
-	_check(level.hud.quest_guidance.direction_shown(), "方向提示出現：%s" % level.hud.quest_guidance.direction_text())
+	_check(level.hud.quest_guidance.direction_shown(), "方向提示出現：%s（說話中：%s，有提示：%s，交戰：%s）" % [level.hud.quest_guidance.direction_text(), TextTraffic.speaker(), PromptLayout.any_showing(), HudRules.hud_combat()])
 	capture("hud_direction")
 	player.global_position = start
 	snap_camera()
@@ -103,6 +105,25 @@ func _maps() -> void:
 	await _leave_all()
 	await key(KEY_M)
 	_check(_page() == "region", "M 直接打開地圖")
+	await _leave_all()
+
+
+## 走過一大段之後的區域地圖：從每個站得到的位置看一次，和真的走過一樣記錄。
+func _walked_maps() -> void:
+	const WAREHOUSE := "res://data/levels/ch1_warehouse.tres"
+	var guidance := level.hud.quest_guidance
+	for area: String in [STREET, WAREHOUSE]:
+		var layout: LevelLayout = guidance.maps.areas[area]["layout"]
+		for x in range(2, layout.width / 2, 4):
+			for y in range(1, layout.height - 1):
+				if layout.cell(x, y) not in "#=" and layout.cell(x, y + 1) in "#=":
+					guidance.state.reveal(area, guidance.maps.visible_cells(area, (Vector2(x, y) + Vector2.ONE * 0.5) * layout.tile_size, GameState.world_flags))
+	await key(KEY_M)
+	capture("region_walked")
+	var screen := get_tree().root.find_children("*", "QuestMapScreen", true, false)[0] as QuestMapScreen
+	screen._jump_to_map(WAREHOUSE)
+	await get_tree().create_timer(0.5, true, false, true).timeout
+	capture("region_walked_warehouse")
 	await _leave_all()
 
 
@@ -173,7 +194,6 @@ func _bag() -> void:
 
 ## 通訊說話時敵人正在瞄準：看得到人物、敵人、預告與通訊卡，彼此不蓋住。
 func _threat() -> void:
-	player.health.setup(999, 0.0)
 	var enemy := spawn_enemy(GRUNT, player.global_position.x / 16.0 + 8.0, player.global_position.y)
 	Story._scenes["shot_radio"] = {"mode": "radio", "lines": [{"speaker": "mei", "text": "巷口一個。你先蹲下，等他打完再過去。"}]}
 	Story.play(&"shot_radio", false)
@@ -185,6 +205,8 @@ func _threat() -> void:
 			# 敵人在通訊卡原本的位置出現（例如站在平台上）：卡片要自己讓開。
 			enemy.set_physics_process(false)
 			enemy.global_position.y -= 95.0
+		if player.health.current < 3:
+			player.health.heal(player.health.max_health)
 		_point_at(enemy.global_position)
 		await wait(0.5)
 		var card: Rect2 = Story._layer._radio_root.get_global_rect()
