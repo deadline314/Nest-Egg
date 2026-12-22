@@ -6,7 +6,8 @@
 """
 from __future__ import annotations
 
-from ch1_closure import Option, Quest, QuestStep, all_of, flag, grant, negate, set_flag, transaction
+from build_ch1_story import sfx, wait
+from ch1_closure import Option, Quest, QuestStep, all_of, beats, flag, grant, negate, set_flag, transaction
 from ch4_roof_story import MESSAGE_RECORDED
 from ch6_control_station_story import RELAYED
 from ch6_pawnshop_night import COUNTER_DONE
@@ -28,6 +29,9 @@ TAKEN_LINES = (
 )
 KEPT_LINES = (("label", "燈母親的病床還在原位，接線也沒有動過。"),)
 SENT_LINE = ("label", "燈先提起凜替他送過的那支話筒。")
+# 拿起、掛上話筒：音量和第五章電話亭的通話一樣。
+PICK_UP = (sfx("phone_pickup", -18), wait(0.3))
+HANG_UP = (sfx("phone_hangup", -22),)
 
 
 def add_lamp_bed(source, dispatch) -> None:
@@ -44,7 +48,9 @@ def add_lamp_bed(source, dispatch) -> None:
     dispatch[PHONE] = []
 
     def phone(ident, lines, when, **extra):
-        source.add(ident, "6.11", lines, when=when, mode=extra.pop("mode", "animated"), **extra)
+        # 選項是打電話之前的決定，選了付款才拿起話筒。
+        steps = tuple(beats(*lines)) if "options" in extra else (*PICK_UP, *beats(*lines), *HANG_UP)
+        source.add(ident, "6.11", steps=steps, when=when, mode=extra.pop("mode", "animated"), **extra)
         dispatch[PHONE].append(ident)
 
     for name, state, lines in (("taken", taken, TAKEN_LINES), ("kept", kept, KEPT_LINES)):
@@ -61,7 +67,7 @@ def add_lamp_bed(source, dispatch) -> None:
     ), cancel_choice_on_back=True)
     phone("ch6_t_bed_moved", (("label", "燈的母親已經住進灰道安養處。"),), moved, reference_items=(RECEIPT,))
     phone("ch6_t_bed_kept_revisit", KEPT_LINES, all_of(asked, kept))
-    source.add(PAY, "6.11", (("label", "轉床辦好了。燈的母親今晚就住進灰道安養處。"),), when=ready, mode="animated", cancel_on_skip=True,
+    source.add(PAY, "6.11", steps=(*PICK_UP, *beats(("label", "轉床辦好了。燈的母親今晚就住進灰道安養處。")), *HANG_UP), when=ready, mode="animated", cancel_on_skip=True,
                completion=(transaction(TRANSACTION), grant(RECEIPT), set_flag(MOVED)))
     source.add(INSUFFICIENT, "6.11", (("label", "凜身上的信用點不夠。燈的母親今晚繼續在病房外側休息。"),), when=ready, mode="animated")
 

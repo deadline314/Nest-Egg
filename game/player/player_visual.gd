@@ -10,6 +10,8 @@ const ENGAGED_RANGE := 340.0
 const THREAT_HEIGHT := 72.0
 const COMBAT_HOLD := 3.0
 const THREAT_INTERVAL := 0.15
+## 舉起、放低武器的聲音：和自己的腳步差不多大。
+const READY_VOLUME := -18.0
 const SKIN_ID := "rin"
 const FINISHER_FLASH_TIME := 0.2
 ## 擠壓伸展回彈速度（越大回彈越快）。
@@ -191,6 +193,7 @@ func _ready() -> void:
 	add_child(rig)
 	if not rig.setup(SKIN_ID):
 		push_error("[PlayerVisual] 主角骨架載入失敗，請確認 art/characters/%s。" % SKIN_ID)
+	rig.animator.readiness.cue.connect(func(sound: StringName) -> void: Sfx.play(sound, READY_VOLUME))
 	if rig.weapon_root() != null:
 		_weapon_mechanism = FirearmMechanism.new()
 		_weapon_mechanism.setup(rig.weapon_root(), rig._weapon_sprite.material)

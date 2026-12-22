@@ -15471,6 +15471,472 @@
     }
    ],
    "note": "NE-576：彈頭鑽進水面，短促的一下水花；四個變體"
+  },
+  "ready_gun_up": {
+   "category": "foley",
+   "volume_db": 2.1,
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-05.wav",
+       "mode": "raw",
+       "start": 0.0717,
+       "end": 0.4547,
+       "fade_in_ms": 0.5,
+       "max_len": 0.36,
+       "fade_out_ms": 120,
+       "lowpass": 5000
+      },
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/cloth-pouch-shake-01.wav",
+       "mode": "raw",
+       "start": 0.1756,
+       "end": 0.4794,
+       "fade_in_ms": 0.5,
+       "max_len": 0.26,
+       "fade_out_ms": 91.0,
+       "gain_db": -5,
+       "delay_ms": 10,
+       "lowpass": 4000
+      },
+      {
+       "pack": "fs_cc0-gun-handling",
+       "file": "688765_71257-hq.mp3",
+       "mode": "raw",
+       "start": 0.0063,
+       "end": 0.7051,
+       "fade_in_ms": 0.5,
+       "max_len": 0.22,
+       "fade_out_ms": 77.0,
+       "gain_db": -13,
+       "delay_ms": 60,
+       "lowpass": 4500
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-07.wav",
+       "mode": "raw",
+       "start": 0.0185,
+       "end": 0.3585,
+       "fade_in_ms": 0.5,
+       "max_len": 0.34,
+       "fade_out_ms": 119.0,
+       "lowpass": 5000
+      },
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/cloth-pouch-shake-02.wav",
+       "mode": "raw",
+       "start": 0.03,
+       "end": 0.4529,
+       "fade_in_ms": 0.5,
+       "max_len": 0.26,
+       "fade_out_ms": 91.0,
+       "gain_db": -5,
+       "delay_ms": 10,
+       "lowpass": 4000
+      },
+      {
+       "pack": "fs_cc0-gun-handling",
+       "file": "688765_71257-hq.mp3",
+       "mode": "raw",
+       "start": 0.0063,
+       "end": 0.7051,
+       "fade_in_ms": 0.5,
+       "max_len": 0.22,
+       "fade_out_ms": 77.0,
+       "gain_db": -13,
+       "delay_ms": 70,
+       "rate": 0.9,
+       "lowpass": 4500
+      }
+     ]
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-08.wav",
+       "mode": "raw",
+       "start": 0.0236,
+       "end": 0.3666,
+       "fade_in_ms": 0.5,
+       "max_len": 0.36,
+       "fade_out_ms": 120,
+       "lowpass": 5000
+      },
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/cloth-pouch-shake-01.wav",
+       "mode": "raw",
+       "start": 0.1756,
+       "end": 0.4794,
+       "fade_in_ms": 0.5,
+       "max_len": 0.26,
+       "fade_out_ms": 91.0,
+       "gain_db": -5,
+       "delay_ms": 10,
+       "rate": 0.88,
+       "lowpass": 4000
+      },
+      {
+       "pack": "fs_cc0-gun-handling",
+       "file": "688765_71257-hq.mp3",
+       "mode": "raw",
+       "start": 0.0063,
+       "end": 0.7051,
+       "fade_in_ms": 0.5,
+       "max_len": 0.22,
+       "fade_out_ms": 77.0,
+       "gain_db": -13,
+       "delay_ms": 60,
+       "rate": 1.1,
+       "lowpass": 4500
+      }
+     ]
+    }
+   ],
+   "note": "NE-576：布料和皮革先動，槍身輕輕一碰；0.4 秒內收掉，比換槍小"
+  },
+  "ready_gun_down": {
+   "category": "foley",
+   "volume_db": 0.1,
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-09.wav",
+       "mode": "raw",
+       "start": 0.0145,
+       "end": 0.7461,
+       "fade_in_ms": 0.5,
+       "max_len": 0.55,
+       "fade_out_ms": 220,
+       "lowpass": 2600,
+       "gain_db": 0
+      },
+      {
+       "pack": "fs_cc0-gun-handling",
+       "file": "688765_71257-hq.mp3",
+       "mode": "raw",
+       "start": 0.0063,
+       "end": 0.7051,
+       "fade_in_ms": 0.5,
+       "max_len": 0.2,
+       "fade_out_ms": 70.0,
+       "gain_db": -17,
+       "delay_ms": 170,
+       "rate": 0.8,
+       "lowpass": 2600
+      }
+     ],
+     "gain_db": -0.4
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-10.wav",
+       "mode": "raw",
+       "start": 0.0196,
+       "end": 0.6829,
+       "fade_in_ms": 0.5,
+       "max_len": 0.55,
+       "fade_out_ms": 220,
+       "lowpass": 2600,
+       "gain_db": 0
+      },
+      {
+       "pack": "fs_cc0-gun-handling",
+       "file": "688765_71257-hq.mp3",
+       "mode": "raw",
+       "start": 0.0063,
+       "end": 0.7051,
+       "fade_in_ms": 0.5,
+       "max_len": 0.2,
+       "fade_out_ms": 70.0,
+       "gain_db": -17,
+       "delay_ms": 190,
+       "rate": 0.75,
+       "lowpass": 2600
+      }
+     ],
+     "gain_db": -0.2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-11.wav",
+       "mode": "raw",
+       "start": 0.0189,
+       "end": 0.4504,
+       "fade_in_ms": 0.5,
+       "max_len": 0.42,
+       "fade_out_ms": 200,
+       "rate": 0.85,
+       "lowpass": 2600,
+       "gain_db": 0
+      },
+      {
+       "pack": "fs_cc0-gun-handling",
+       "file": "688765_71257-hq.mp3",
+       "mode": "raw",
+       "start": 0.0063,
+       "end": 0.7051,
+       "fade_in_ms": 0.5,
+       "max_len": 0.2,
+       "fade_out_ms": 70.0,
+       "gain_db": -17,
+       "delay_ms": 170,
+       "rate": 0.85,
+       "lowpass": 2600
+      }
+     ],
+     "gain_db": 0.7
+    }
+   ],
+   "note": "NE-576：皮革鬆開的一聲，比舉起來更悶、更慢，沒有金屬扣件聲"
+  },
+  "ready_melee_up": {
+   "category": "foley",
+   "volume_db": 1.4,
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-02.wav",
+       "mode": "raw",
+       "start": 0.1571,
+       "end": 0.7349,
+       "fade_in_ms": 0.5,
+       "max_len": 0.42,
+       "fade_out_ms": 120,
+       "lowpass": 4500,
+       "gain_db": 0
+      },
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/cloth-pouch-shake-02.wav",
+       "mode": "raw",
+       "start": 0.03,
+       "end": 0.4529,
+       "fade_in_ms": 0.5,
+       "max_len": 0.26,
+       "fade_out_ms": 91.0,
+       "gain_db": -4,
+       "delay_ms": 20,
+       "lowpass": 3500
+      }
+     ],
+     "gain_db": 0.3
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-03.wav",
+       "mode": "raw",
+       "start": 0.096,
+       "end": 0.8161,
+       "fade_in_ms": 0.5,
+       "max_len": 0.42,
+       "fade_out_ms": 120,
+       "lowpass": 4500,
+       "gain_db": 0
+      },
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/cloth-pouch-shake-01.wav",
+       "mode": "raw",
+       "start": 0.1756,
+       "end": 0.4794,
+       "fade_in_ms": 0.5,
+       "max_len": 0.26,
+       "fade_out_ms": 91.0,
+       "gain_db": -4,
+       "delay_ms": 20,
+       "lowpass": 3500
+      }
+     ],
+     "gain_db": -1.0
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-01.wav",
+       "mode": "raw",
+       "start": 0.0425,
+       "end": 0.7204,
+       "fade_in_ms": 0.5,
+       "max_len": 0.42,
+       "fade_out_ms": 120,
+       "lowpass": 4500,
+       "gain_db": 0
+      },
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/cloth-pouch-shake-02.wav",
+       "mode": "raw",
+       "start": 0.03,
+       "end": 0.4529,
+       "fade_in_ms": 0.5,
+       "max_len": 0.26,
+       "fade_out_ms": 91.0,
+       "gain_db": -4,
+       "delay_ms": 20,
+       "rate": 1.12,
+       "lowpass": 3500
+      }
+     ],
+     "gain_db": 0.7
+    }
+   ],
+   "note": "NE-576：手握緊握把、袖子帶過；五把近戰武器共用，所以不加出鞘聲"
+  },
+  "ready_melee_down": {
+   "category": "foley",
+   "volume_db": 0.2,
+   "variants": [
+    {
+     "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+     "file": "sfx/quiver-leather-squeeze-04.wav",
+     "mode": "raw",
+     "start": 0.1019,
+     "end": 1.0904,
+     "fade_in_ms": 0.5,
+     "max_len": 0.6,
+     "fade_out_ms": 240,
+     "lowpass": 2400,
+     "gain_db": -0.7
+    },
+    {
+     "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+     "file": "sfx/quiver-leather-squeeze-12.wav",
+     "mode": "raw",
+     "start": 0.0427,
+     "end": 0.5562,
+     "fade_in_ms": 0.5,
+     "max_len": 0.5,
+     "fade_out_ms": 220,
+     "lowpass": 2400,
+     "gain_db": 1.2
+    },
+    {
+     "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+     "file": "sfx/quiver-leather-squeeze-04.wav",
+     "mode": "raw",
+     "start": 0.1019,
+     "end": 1.0904,
+     "fade_in_ms": 0.5,
+     "max_len": 0.6,
+     "fade_out_ms": 240,
+     "rate": 1.15,
+     "lowpass": 2400,
+     "gain_db": -0.6
+    }
+   ],
+   "note": "NE-576：握把鬆開、手臂垂下的一聲悶響，沒有收刀聲"
+  },
+  "bed_roll_away": {
+   "category": "foley",
+   "volume_db": 0.4,
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Cloth, Rustle/320137__owlstorm__blanket-movement-1.wav",
+       "mode": "raw",
+       "start": 0.0863,
+       "end": 1.3,
+       "fade_in_ms": 0.5,
+       "max_len": 1.224,
+       "fade_out_ms": 500,
+       "lowpass": 5000
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-35-Drag Body Across Floor.flac",
+       "mode": "raw",
+       "start": 0.3,
+       "end": 2.9,
+       "fade_in_ms": 300,
+       "max_len": 2.61,
+       "fade_out_ms": 1300,
+       "gain_db": -3,
+       "delay_ms": 450,
+       "lowpass": 1100,
+       "highpass": 90
+      },
+      {
+       "pack": "oga_30-cc0-sfx-loops",
+       "file": "rolling.ogg",
+       "mode": "raw",
+       "start": 0.0,
+       "end": 1.0557,
+       "fade_in_ms": 200,
+       "max_len": 1.066,
+       "fade_out_ms": 400,
+       "gain_db": -6,
+       "delay_ms": 500,
+       "lowpass": 900
+      },
+      {
+       "pack": "oga_30-cc0-sfx-loops",
+       "file": "rolling.ogg",
+       "mode": "raw",
+       "start": 0.0,
+       "end": 1.0557,
+       "fade_in_ms": 200,
+       "max_len": 1.066,
+       "fade_out_ms": 600,
+       "gain_db": -9,
+       "delay_ms": 1350,
+       "rate": 0.92,
+       "lowpass": 800
+      },
+      {
+       "pack": "oga_mechanical-sounds",
+       "file": "squeakyclick1.wav",
+       "mode": "raw",
+       "start": 0.1017,
+       "end": 0.4063,
+       "fade_in_ms": 0.5,
+       "max_len": 0.315,
+       "fade_out_ms": 106.6,
+       "gain_db": -15,
+       "delay_ms": 900,
+       "lowpass": 4000
+      },
+      {
+       "pack": "oga_mechanical-sounds",
+       "file": "squeakyclick2.wav",
+       "mode": "raw",
+       "start": 0.0857,
+       "end": 0.5457,
+       "fade_in_ms": 0.5,
+       "max_len": 0.47,
+       "fade_out_ms": 120,
+       "gain_db": -19,
+       "delay_ms": 1750,
+       "rate": 0.9,
+       "lowpass": 3500
+      }
+     ]
+    }
+   ],
+   "note": "NE-576：先拉開簾子，床輪在地上滾，帶兩下輪子的吱聲，越推越遠；約 3 秒"
   }
  },
  "music": {

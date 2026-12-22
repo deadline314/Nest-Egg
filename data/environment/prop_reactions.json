@@ -500,7 +500,8 @@
  "ch6_lamp_bed": {
   "presence": {
    "show_flag": "ali_call_relayed",
-   "hide_flag": "ch6_lamp_bed_moved"
+   "hide_flag": "ch6_lamp_bed_moved",
+   "sound": "bed_roll_away"
   }
  }
 }

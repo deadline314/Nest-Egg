@@ -149,6 +149,10 @@
    "fp": "bd41b69b8a6e8bf8842570e36dd691cd54c19635",
    "sha1": "86ca3e7f429dcaf0c68239e3c17d76bb4e73bde6"
   },
+  "audio/sfx/bed_roll_away_01.ogg": {
+   "fp": "0dc9f9b6797210095a95e1237629550eb29daff7",
+   "sha1": "1d83d3ff1911525d911639d14036aa417fc2775c"
+  },
   "audio/sfx/beep_01.ogg": {
    "fp": "2c2cb1d7ed9c00e9083211ed8e6204bf8316ef68",
    "sha1": "df3dea0c663d8c5ed979f52d7eadef7d8f5c810a"
@@ -1536,6 +1540,54 @@
   "audio/sfx/rattle_03.ogg": {
    "fp": "65ffbc18f68a4096c49613ec9974e5240776f24c",
    "sha1": "c3bce4690e1e465d0ab171c97469d3ee2132ae96"
+  },
+  "audio/sfx/ready_gun_down_01.ogg": {
+   "fp": "fe1c8232db45933b2543529fe25227741f5fc4bc",
+   "sha1": "c789283bbb7141d3dc1912d52ec097463d78c7d6"
+  },
+  "audio/sfx/ready_gun_down_02.ogg": {
+   "fp": "2024d246b932860223e51cda9eb9f385a68f919c",
+   "sha1": "c145d1afc98c50118f2c6a5359ca69e8c2555c48"
+  },
+  "audio/sfx/ready_gun_down_03.ogg": {
+   "fp": "37bfedc09a5971b38d83fadae66a499d84c3feee",
+   "sha1": "4bc2830209442feae61136a3096dfb5e1f86ff9b"
+  },
+  "audio/sfx/ready_gun_up_01.ogg": {
+   "fp": "4c682df5d9dd2ee105932649253ae7fd59bdf59b",
+   "sha1": "4783cf14f8dbd7a81647091078146ab19ccece59"
+  },
+  "audio/sfx/ready_gun_up_02.ogg": {
+   "fp": "1b05ebf135caa847cca05d81039b10b1958c562b",
+   "sha1": "227dbb817bf675c005b06b4444ee1391cd4329b9"
+  },
+  "audio/sfx/ready_gun_up_03.ogg": {
+   "fp": "739ac4e825d2fc368d3f022253e290d56d493231",
+   "sha1": "95cf0b34a69b760b67fa1bc60deecccbb1de6328"
+  },
+  "audio/sfx/ready_melee_down_01.ogg": {
+   "fp": "356e2bdb829940cd8c6cbb096ca2bcd18b1d3282",
+   "sha1": "f61e1ae870d922ae0ccff39195a74cc443dbe209"
+  },
+  "audio/sfx/ready_melee_down_02.ogg": {
+   "fp": "e5e34a5f1686a277b248a8180002475711e20d2e",
+   "sha1": "79b77b4a0433251c8dc749ae4fc5bdde47655082"
+  },
+  "audio/sfx/ready_melee_down_03.ogg": {
+   "fp": "a32a9a307462f9116fb8537f2f3af14f70c4cde7",
+   "sha1": "650478761b6a526c88a680eb855f2657742031a4"
+  },
+  "audio/sfx/ready_melee_up_01.ogg": {
+   "fp": "7da3401b425e4f48a619231492f508af72786aaf",
+   "sha1": "0d658812cc7b51bc83d9eea1c30585f842dee2b9"
+  },
+  "audio/sfx/ready_melee_up_02.ogg": {
+   "fp": "04f4df4f92ad60859ef63c0aa74c9cc3ff3666d3",
+   "sha1": "65e520dc499c8914a74534ca75b28fa75c69e3f2"
+  },
+  "audio/sfx/ready_melee_up_03.ogg": {
+   "fp": "260a9e591b7780525a07a9bdfd5523bf8bac8d52",
+   "sha1": "9ba052cb06387abe197ff5532b890124def6c729"
   },
   "audio/sfx/reload_done_energy_01.ogg": {
    "fp": "f1ac99484b3e58170d276ee1619b97253435bcd5",

@@ -15,6 +15,7 @@ func run() -> void:
 	_test_variation()
 	_test_replay_and_search()
 	_test_takeover()
+	_test_cues()
 	await _test_rin_transitions()
 	await _test_legacy_unchanged()
 
@@ -24,6 +25,9 @@ func _test_data() -> void:
 	var profiles: Dictionary = data.get("profiles", {})
 	for id in GUNS + MELEE:
 		check(profiles.has("rin." + id), "Rin has a combat entry motion for %s" % id)
+		var sounds: Dictionary = (profiles.get("rin." + id, {}) as Dictionary).get("sounds", {})
+		for moment: String in ["raise", "lower"]:
+			check(sounds.has(moment) and Sfx.has_sound(StringName(str(sounds[moment]))), "%s has a %s sound" % [id, moment])
 	for skin: String in (data.get("skins", {}) as Dictionary):
 		check(profiles.has(str(data["skins"][skin])), "enemy skin %s uses an existing readiness profile" % skin)
 	for id: String in profiles:
@@ -85,6 +89,33 @@ func _test_takeover() -> void:
 	check(is_zero_approx(one.offset(&"aim")), "the entry motion does not pull the gun off target again")
 	one.update(0.2, false, 6.0, true, true)
 	check(not one.is_playing(), "a dash or a jump drops the entry motion")
+
+
+## 舉起、放低各出聲一次；反覆進出、開火接管都不重複出聲。
+func _test_cues() -> void:
+	var one := CombatReadiness.new()
+	one.use_profile(&"rin.rifle")
+	var heard: Array[StringName] = []
+	one.cue.connect(func(sound: StringName) -> void: heard.append(sound))
+	_run(one, true, 4.0)
+	check(heard.is_empty(), "standing around makes no weapon sound")
+	_run(one, false, 1.5)
+	check(heard == [&"ready_gun_up"], "raising the gun is heard once: %s" % [heard])
+	_run(one, true, 0.1)
+	check(heard.size() == 1, "the gun is still up while she looks around")
+	_run(one, true, 0.9)
+	check(heard == [&"ready_gun_up", &"ready_gun_down"], "lowering it is heard once: %s" % [heard])
+	for i in 20:
+		_run(one, i % 2 == 0, 0.1)
+	check(heard.size() == 2, "flickering in and out stays quiet: %s" % [heard])
+	_run(one, true, 4.0)
+	heard.clear()
+	one.snap_ready()
+	_run(one, false, 0.5)
+	_run(one, true, 4.0)
+	heard.erase(&"ready_gun_down")
+	one.update(DT, false, 6.0, true)
+	check(heard.is_empty(), "a shot, a blow or a reload covers the raise: %s" % [heard])
 
 
 func _test_rin_transitions() -> void:

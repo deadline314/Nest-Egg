@@ -1942,6 +1942,52 @@
     ]
    },
    "tip": "冷氣外機的馬達、排氣扇的風聲、漏水管的滴水（BG-131）"
+  },
+  "ready_gun": {
+   "name": "舉起與放低槍",
+   "group": "武器",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "ready_gun_up",
+     "ready_gun_down",
+     "ready_gun_up",
+     "ready_gun_down",
+     "ready_gun_up",
+     "ready_gun_down"
+    ],
+    "gap": 1.0
+   },
+   "tip": "看到敵人時舉起、交戰結束後放低，各三種輪流；遊戲裡比這裡小，和腳步差不多"
+  },
+  "ready_melee": {
+   "name": "舉起與放低近戰武器",
+   "group": "武器",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "ready_melee_up",
+     "ready_melee_down",
+     "ready_melee_up",
+     "ready_melee_down",
+     "ready_melee_up",
+     "ready_melee_down"
+    ],
+    "gap": 1.0
+   },
+   "tip": "五把近戰武器共用，先舉起再放低；遊戲裡比這裡小，和腳步差不多"
+  },
+  "bed_away": {
+   "name": "病床推走",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "bed_roll_away"
+    ],
+    "gap": 3.5
+   },
+   "tip": "第六章轉床辦好後，簾子拉開、床被推走"
   }
  },
  "slots": {
@@ -2662,6 +2708,21 @@
   ],
   "P-HIT-032": [
    "hit_water"
+  ],
+  "P-WPN-067": [
+   "ready_gun"
+  ],
+  "P-WPN-068": [
+   "ready_gun"
+  ],
+  "P-WPN-069": [
+   "ready_melee"
+  ],
+  "P-WPN-070": [
+   "ready_melee"
+  ],
+  "P-ENV-048": [
+   "bed_away"
   ]
  }
 }

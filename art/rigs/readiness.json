@@ -23,6 +23,10 @@
  },
  "profiles": {
   "rin.pistol": {
+   "sounds": {
+    "raise": "ready_gun_up",
+    "lower": "ready_gun_down"
+   },
    "calm": {
     "aim": 1.12,
     "reach": 0.62,
@@ -58,6 +62,10 @@
    ]
   },
   "rin.smg": {
+   "sounds": {
+    "raise": "ready_gun_up",
+    "lower": "ready_gun_down"
+   },
    "calm": {
     "aim": 0.95,
     "reach": 0.7,
@@ -93,6 +101,10 @@
    ]
   },
   "rin.rifle": {
+   "sounds": {
+    "raise": "ready_gun_up",
+    "lower": "ready_gun_down"
+   },
    "calm": {
     "aim": 0.86,
     "reach": 0.78,
@@ -128,6 +140,10 @@
    ]
   },
   "rin.shotgun": {
+   "sounds": {
+    "raise": "ready_gun_up",
+    "lower": "ready_gun_down"
+   },
    "calm": {
     "aim": 0.8,
     "reach": 0.72,
@@ -164,6 +180,10 @@
    ]
   },
   "rin.launcher": {
+   "sounds": {
+    "raise": "ready_gun_up",
+    "lower": "ready_gun_down"
+   },
    "calm": {
     "aim": 0.68,
     "reach": 0.8,
@@ -199,6 +219,10 @@
    ]
   },
   "rin.railgun": {
+   "sounds": {
+    "raise": "ready_gun_up",
+    "lower": "ready_gun_down"
+   },
    "calm": {
     "aim": 0.68,
     "reach": 0.8,
@@ -234,6 +258,10 @@
    ]
   },
   "rin.laser": {
+   "sounds": {
+    "raise": "ready_gun_up",
+    "lower": "ready_gun_down"
+   },
    "calm": {
     "aim": 0.68,
     "reach": 0.8,
@@ -269,6 +297,10 @@
    ]
   },
   "rin.melee_dagger": {
+   "sounds": {
+    "raise": "ready_melee_up",
+    "lower": "ready_melee_down"
+   },
    "calm": {
     "melee": [2.0, 13.5, 1.0],
     "chest": -0.02,
@@ -302,6 +334,10 @@
    ]
   },
   "rin.melee_blade": {
+   "sounds": {
+    "raise": "ready_melee_up",
+    "lower": "ready_melee_down"
+   },
    "calm": {
     "melee": [1.2, 14.0, 0.95],
     "chest": -0.02,
@@ -336,6 +372,10 @@
    ]
   },
   "rin.melee_maul": {
+   "sounds": {
+    "raise": "ready_melee_up",
+    "lower": "ready_melee_down"
+   },
    "calm": {
     "melee": [2.0, 13.5, -0.35],
     "chest": -0.02,
@@ -370,6 +410,10 @@
    ]
   },
   "rin.melee_glaive": {
+   "sounds": {
+    "raise": "ready_melee_up",
+    "lower": "ready_melee_down"
+   },
    "calm": {
     "melee": [2.6, 12.5, 0.1],
     "chest": -0.02,
@@ -404,6 +448,10 @@
    ]
   },
   "rin.melee_whip": {
+   "sounds": {
+    "raise": "ready_melee_up",
+    "lower": "ready_melee_down"
+   },
    "calm": {
     "melee": [2.6, 13.5, 1.45],
     "chest": -0.02,

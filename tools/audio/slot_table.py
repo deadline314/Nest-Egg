@@ -75,6 +75,11 @@ SFX = [
     ("melee_whip_swing_heavy", "WPN", "單分子鞭揮砍：重斬", "單分子鞭重斬（第三段）甩出時，比輕的長、低", "MLE", [], {"kw": ["swosh", "swing"], "hint": ["melee_swing_heavy"]}),
     ("melee_whip_hit", "WPN", "單分子鞭命中：輕斬", "單分子鞭輕斬打中敵人，尖銳的啪聲", "IMP", ["MLE"], {"kw": ["thwack", "crack"], "hint": ["melee_blunt_hit"]}),
     ("melee_whip_hit_heavy", "WPN", "單分子鞭命中：重斬", "單分子鞭重斬（第三段）打中敵人", "IMP", ["MLE"], {"kw": ["thwack"], "hint": ["melee_blunt_hit"]}),
+    # 進戰與收戰（NE-576、NE-584）：動作資料 art/rigs/readiness.json 的 sounds 決定哪一種武器用哪一個
+    ("ready_gun_up", "WPN", "舉起槍", "附近看得到敵人，主角把放低的槍舉起來；直接開火或正在換彈時不播", "MOV", ["RLD"], {"kw": ["leather", "cloth", "unholster"], "dur": [0.15, 1.5]}),
+    ("ready_gun_down", "WPN", "放低槍", "交戰結束，主角張望之後把槍放低", "MOV", ["RLD"], {"kw": ["leather", "cloth"], "dur": [0.15, 1.5]}),
+    ("ready_melee_up", "WPN", "舉起近戰武器", "附近看得到敵人，主角把垂在身側的近戰武器舉到架勢", "MOV", ["MLE"], {"kw": ["leather", "cloth"], "dur": [0.15, 1.5]}),
+    ("ready_melee_down", "WPN", "放低近戰武器", "交戰結束，主角把近戰武器垂回身側", "MOV", ["MLE"], {"kw": ["leather", "cloth"], "dur": [0.15, 1.5]}),
     ("finisher", "WPN", "終結技", "玩家對暈眩的敵人發動終結技的瞬間", "IMP", ["EXP", "MLE"], {"kw": ["fs_cc0-sword-cut", "stab"], "hint": ["melee_blade_hit"]}),
     # ---- 命中與材質 HIT
     ("hit", "HIT", "通用命中", "一般命中的後備音；電網、油桶、近戰命中的備用", "IMP", [], {"hint": ["impact_flesh"]}),
@@ -188,6 +193,7 @@ SFX = [
     ("brush_foliage", "ENV", "擺設碰觸：枝葉", "穿過樹叢、盆栽、花草", "MOV", ["OTH"], {"kw": ["leaves", "leaf", "bush", "foliage", "grass", "rustl"], "dur": [0.2, 3.0]}),
     ("brush_chain", "ENV", "擺設碰觸：鏈條金屬", "碰到吊鏈、掛鍋、鐵門、腳踏車；吊燈與燈籠用同一組調高變小", "MEC", ["ITM"], {"kw": ["chain", "jingle", "clink", "rattle"], "dur": [0.2, 2.0]}),
     ("brush_chime", "ENV", "擺設碰觸：風鈴", "碰到風鈴", "IMP", ["ITM", "UIS"], {"kw": ["chime", "bell", "tinkle"], "dur": [0.3, 3.0]}),
+    ("bed_roll_away", "ENV", "病床推走", "第六章付清轉床費用後，病房外的病床連同簾子被推走", "MOV", ["OTH", "MEC"], {"kw": ["drag", "roll", "wheel", "blanket"], "dur": [0.5, 12.0]}),
     # 會動的場景部件的定點迴圈（BG-131，data/audio/prop_loops.json 決定哪個部件用哪一種）
     ("prop_loop_gutter", "ENV", "部件迴圈：落水管流水", "走近落水管時的流水", "AMB", ["OTH"], {"kw": ["gutter", "water", "drain", "pipe"], "dur": [4.0, 30.0]}),
     ("prop_loop_steam", "ENV", "部件迴圈：蒸氣嘶聲", "走近冒蒸氣的人孔、排氣口、管線", "AMB", ["MEC"], {"kw": ["steam", "hiss", "vent", "air"], "dur": [2.0, 30.0]}),

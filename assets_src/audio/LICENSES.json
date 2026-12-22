@@ -138,6 +138,12 @@
    "res://audio/sfx/empty_heavy_01.ogg",
    "res://audio/sfx/empty_heavy_02.ogg",
    "res://audio/sfx/equip_ballistic_01.ogg",
+   "res://audio/sfx/ready_gun_down_01.ogg",
+   "res://audio/sfx/ready_gun_down_02.ogg",
+   "res://audio/sfx/ready_gun_down_03.ogg",
+   "res://audio/sfx/ready_gun_up_01.ogg",
+   "res://audio/sfx/ready_gun_up_02.ogg",
+   "res://audio/sfx/ready_gun_up_03.ogg",
    "res://audio/sfx/reload_done_pistol_01.ogg",
    "res://audio/sfx/reload_done_pistol_02.ogg",
    "res://audio/sfx/reload_done_rifle_01.ogg",
@@ -587,6 +593,18 @@
    "res://audio/sfx/amb_machine_room_01.ogg"
   ]
  },
+ "ia_red-library-foley-props-2": {
+  "title": "USC Red Library: Foley Props 2 (selected)",
+  "author": "Craig Smith (USC School of Cinematic Arts / CalArts), collection donated to USC; hosted by Internet Archive",
+  "license": "CC0-1.0",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_2",
+  "files_used": [
+   "R18-35-Drag Body Across Floor.flac"
+  ],
+  "outputs": [
+   "res://audio/sfx/bed_roll_away_01.ogg"
+  ]
+ },
  "ia_red-library-guns-misc": {
   "title": "USC Red Library: Guns Misc (selected)",
   "author": "Craig Smith (USC School of Cinematic Arts / CalArts), collection donated to USC; hosted by Internet Archive",
@@ -824,6 +842,18 @@
    "res://audio/sfx/reload_start_heavy_02.ogg",
    "res://audio/sfx/reload_start_rifle_01.ogg",
    "res://audio/sfx/reload_start_rifle_02.ogg"
+  ]
+ },
+ "oga_30-cc0-sfx-loops": {
+  "title": "30 CC0 SFX loops",
+  "author": "?",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/30-cc0-sfx-loops",
+  "files_used": [
+   "rolling.ogg"
+  ],
+  "outputs": [
+   "res://audio/sfx/bed_roll_away_01.ogg"
   ]
  },
  "oga_37-hitspunches": {
@@ -1397,7 +1427,46 @@
    "res://audio/sfx/pickup_01.ogg",
    "res://audio/sfx/pickup_02.ogg",
    "res://audio/sfx/pickup_03.ogg",
-   "res://audio/sfx/pickup_04.ogg"
+   "res://audio/sfx/pickup_04.ogg",
+   "res://audio/sfx/ready_gun_up_01.ogg",
+   "res://audio/sfx/ready_gun_up_02.ogg",
+   "res://audio/sfx/ready_gun_up_03.ogg",
+   "res://audio/sfx/ready_melee_up_01.ogg",
+   "res://audio/sfx/ready_melee_up_02.ogg",
+   "res://audio/sfx/ready_melee_up_03.ogg"
+  ]
+ },
+ "oga_fantasy-weapons-and-apparel-sfx-library": {
+  "title": "Fantasy Weapons and Apparel SFX Library",
+  "author": "Vehicle",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library",
+  "files_used": [
+   "sfx/quiver-leather-squeeze-01.wav",
+   "sfx/quiver-leather-squeeze-02.wav",
+   "sfx/quiver-leather-squeeze-03.wav",
+   "sfx/quiver-leather-squeeze-04.wav",
+   "sfx/quiver-leather-squeeze-05.wav",
+   "sfx/quiver-leather-squeeze-07.wav",
+   "sfx/quiver-leather-squeeze-08.wav",
+   "sfx/quiver-leather-squeeze-09.wav",
+   "sfx/quiver-leather-squeeze-10.wav",
+   "sfx/quiver-leather-squeeze-11.wav",
+   "sfx/quiver-leather-squeeze-12.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/ready_gun_down_01.ogg",
+   "res://audio/sfx/ready_gun_down_02.ogg",
+   "res://audio/sfx/ready_gun_down_03.ogg",
+   "res://audio/sfx/ready_gun_up_01.ogg",
+   "res://audio/sfx/ready_gun_up_02.ogg",
+   "res://audio/sfx/ready_gun_up_03.ogg",
+   "res://audio/sfx/ready_melee_down_01.ogg",
+   "res://audio/sfx/ready_melee_down_02.ogg",
+   "res://audio/sfx/ready_melee_down_03.ogg",
+   "res://audio/sfx/ready_melee_up_01.ogg",
+   "res://audio/sfx/ready_melee_up_02.ogg",
+   "res://audio/sfx/ready_melee_up_03.ogg"
   ]
  },
  "oga_female-hurt-grunts-groans": {
@@ -1527,6 +1596,19 @@
    "res://audio/sfx/hurt_humanoid_04.ogg",
    "res://audio/sfx/hurt_humanoid_05.ogg",
    "res://audio/sfx/hurt_humanoid_06.ogg"
+  ]
+ },
+ "oga_mechanical-sounds": {
+  "title": "Mechanical Sounds",
+  "author": "?",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/mechanical-sounds",
+  "files_used": [
+   "squeakyclick1.wav",
+   "squeakyclick2.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/bed_roll_away_01.ogg"
   ]
  },
  "oga_metal-impact-sounds": {
@@ -1785,6 +1867,7 @@
    "Water/tap-water-1.wav"
   ],
   "outputs": [
+   "res://audio/sfx/bed_roll_away_01.ogg",
    "res://audio/sfx/brush_cloth_01.ogg",
    "res://audio/sfx/brush_cloth_02.ogg",
    "res://audio/sfx/brush_cloth_03.ogg",

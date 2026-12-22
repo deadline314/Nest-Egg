@@ -1058,6 +1058,22 @@
     "count": 3,
     "window": 0.12
    }
+  },
+  "bed_roll_away": {
+   "_說明": "病床推走（NE-576，prop_reactions.json 的 ch6_lamp_bed）：床、簾子、監視器是三件擺設，只響一次",
+   "priority": 6,
+   "limit": {
+    "count": 1,
+    "window": 1.0
+   },
+   "layers": [
+    {
+     "sounds": [
+      "bed_roll_away"
+     ],
+     "volume_db": 0
+    }
+   ]
   }
  }
 }

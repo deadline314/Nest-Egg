@@ -108,7 +108,7 @@ class Plan:
                     result = f"{self.used(entry['after'])}<br>{entry['why']}（比過 {'、'.join(entry['compared'])}）"
                 elif "kept" in entry:
                     result = f"保留原音：{entry['kept']}（比過 {'、'.join(entry['compared'])}）"
-                lines.append(f"| {slot['id']} {slot['name']} | {slot['where']} | {self.used(entry['before'])} | {entry['issue']} | {entry['plan']} | {result} |")
+                lines.append(f"| {slot['id']} {slot['name']} | {slot['where']} | {self.used(entry['before']) if 'before' in entry else '（沒有聲音）'} | {entry['issue']} | {entry['plan']} | {result} |")
             lines.append("")
         return "\n".join(lines)
 
@@ -118,7 +118,9 @@ class Plan:
             entry = self.entries.get(slot["id"])
             if entry is None:
                 continue
-            out += [f"{slot['id']}：缺 {key}" for key in ("before", "issue", "plan") if not entry.get(key)]
+            # 原本就沒有聲音的位置（new）沒有「原本」可記，但一定要做好才算有。
+            needed = ("after", "issue", "plan") if entry.get("new") else ("before", "issue", "plan")
+            out += [f"{slot['id']}：缺 {key}" for key in needed if not entry.get(key)]
             finished = "after" in entry or "kept" in entry
             if finished and len(entry.get("compared", [])) < MIN_COMPARED:
                 out.append(f"{slot['id']}：比過的素材不到 {MIN_COMPARED} 個")

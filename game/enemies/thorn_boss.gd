@@ -1006,6 +1006,7 @@ func _resolve_hit_tier(info: DamageInfo) -> HitTier:
 
 func _refuse_enter() -> void:
 	_fall()
+	Sfx.play(&"land_wet", -6.0, 0.05, 0, 0.85)
 	cut_box.close()
 	Story.play(REFUSING)
 

@@ -2715,6 +2715,69 @@
    ],
    "volume_db": -2.5,
    "note": "NE-576：彈頭鑽進水面，短促的一下水花；四個變體"
+  },
+  "ready_gun_up": {
+   "files": [
+    "res://audio/sfx/ready_gun_up_01.ogg",
+    "res://audio/sfx/ready_gun_up_02.ogg",
+    "res://audio/sfx/ready_gun_up_03.ogg"
+   ],
+   "pack": [
+    "fs_cc0-gun-handling",
+    "oga_fantasy-sound-effects-tinysized-sfx",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
+   ],
+   "volume_db": 2.1,
+   "note": "NE-576：布料和皮革先動，槍身輕輕一碰；0.4 秒內收掉，比換槍小"
+  },
+  "ready_gun_down": {
+   "files": [
+    "res://audio/sfx/ready_gun_down_01.ogg",
+    "res://audio/sfx/ready_gun_down_02.ogg",
+    "res://audio/sfx/ready_gun_down_03.ogg"
+   ],
+   "pack": [
+    "fs_cc0-gun-handling",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
+   ],
+   "volume_db": 0.1,
+   "note": "NE-576：皮革鬆開的一聲，比舉起來更悶、更慢，沒有金屬扣件聲"
+  },
+  "ready_melee_up": {
+   "files": [
+    "res://audio/sfx/ready_melee_up_01.ogg",
+    "res://audio/sfx/ready_melee_up_02.ogg",
+    "res://audio/sfx/ready_melee_up_03.ogg"
+   ],
+   "pack": [
+    "oga_fantasy-sound-effects-tinysized-sfx",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
+   ],
+   "volume_db": 1.4,
+   "note": "NE-576：手握緊握把、袖子帶過；五把近戰武器共用，所以不加出鞘聲"
+  },
+  "ready_melee_down": {
+   "files": [
+    "res://audio/sfx/ready_melee_down_01.ogg",
+    "res://audio/sfx/ready_melee_down_02.ogg",
+    "res://audio/sfx/ready_melee_down_03.ogg"
+   ],
+   "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+   "volume_db": 0.2,
+   "note": "NE-576：握把鬆開、手臂垂下的一聲悶響，沒有收刀聲"
+  },
+  "bed_roll_away": {
+   "files": [
+    "res://audio/sfx/bed_roll_away_01.ogg"
+   ],
+   "pack": [
+    "ia_red-library-foley-props-2",
+    "oga_30-cc0-sfx-loops",
+    "oga_mechanical-sounds",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": 0.4,
+   "note": "NE-576：先拉開簾子，床輪在地上滾，帶兩下輪子的吱聲，越推越遠；約 3 秒"
   }
  }
 }

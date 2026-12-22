@@ -9,7 +9,11 @@ extends RefCounted
 ##   stance：待戰的站姿，加在待機上：chest、head、hip_drop（骨盆下降像素）、feet（前腳、後腳前後各跨多少像素）。
 ##   enter／leave：動作清單，每個人依自己的編號固定用其中一個；keys 依時間 t（0～1）排，沒寫的頻道是 0：
 ##         aim、reach、chest、head、hip_y、wrist（近戰武器的角度）。leave 的 hold 是張望幾秒後才放下武器。
+##   sounds：{raise、lower}（可省略），武器真的從低處舉起、真的開始放下時由 cue 通知，誰要出聲誰接。
 ## 沒有指定 profile 的角色（過場、場景人物）只有原本的「放低武器」，和以前相同。
+
+## 該出聲了：name 是 sounds 裡的音效名稱。開火、出招、換彈接管時不通知，那些動作自己有聲音。
+signal cue(name: StringName)
 
 const PATH := "res://art/rigs/readiness.json"
 const CHANNELS: Array[StringName] = [&"aim", &"reach", &"chest", &"head", &"hip_y", &"wrist"]
@@ -23,6 +27,8 @@ const LOWER_SPEED := 2.6
 const YIELD_SPEED := 12.0
 const STEP_LIFT := 2.2
 const SPEED_SPREAD := 0.18
+## 武器放低到這個程度才算真的放下：放下經過這裡時出聲，也要低過這裡再舉起來才出聲。交戰不到 SEARCH_AFTER 就結束的不出聲。
+const CUE_FROM := 0.5
 
 ## 放低武器的程度：0＝待戰、1＝平靜。
 var calm := 0.0
@@ -93,13 +99,18 @@ func update(delta: float, relaxed: bool, legacy_speed: float, yields := false, r
 		_calm_for += delta
 		_lower_wait -= delta
 		if _lower_wait <= 0.0:
+			var before := calm
 			calm = move_toward(calm, 1.0, LOWER_SPEED * delta)
+			if before < CUE_FROM and calm >= CUE_FROM and _engaged_for >= SEARCH_AFTER:
+				_announce("lower")
 	else:
 		if _was_relaxed:
 			_engaged_for = 0.0
 			_clip = {}
 			if _calm_for >= REPLAY_REST:
 				_play(&"enter")
+				if calm > CUE_FROM and not yields and not rushed:
+					_announce("raise")
 		_engaged_for += delta
 		calm = move_toward(calm, 0.0, RAISE_SPEED * delta)
 	_was_relaxed = relaxed
@@ -214,6 +225,12 @@ func _play(kind: StringName) -> void:
 	_clip_t = 0.0
 	_body_w = 1.0
 	_arm_w = 1.0
+
+
+func _announce(moment: String) -> void:
+	var sound := StringName(str((_profile.get("sounds", {}) as Dictionary).get(moment, "")))
+	if sound != &"":
+		cue.emit(sound)
 
 
 func _advance_clip(delta: float, yields: bool, rushed: bool) -> void:

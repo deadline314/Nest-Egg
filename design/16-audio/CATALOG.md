@@ -59,7 +59,7 @@
 | AMB-0049 | 3.1 | oga_30-cc0-sfx-loops／pump_01.ogg |  |  |
 | AMB-0050 | 2.1 | oga_30-cc0-sfx-loops／pump_02.ogg |  |  |
 | AMB-0051 | 4.0 | oga_30-cc0-sfx-loops／rain.ogg |  |  |
-| AMB-0052 | 1.1 | oga_30-cc0-sfx-loops／rolling.ogg |  |  |
+| AMB-0052 | 1.1 | oga_30-cc0-sfx-loops／rolling.ogg |  | P-ENV-048 |
 | AMB-0053 | 2.3 | oga_30-cc0-sfx-loops／saw.ogg |  |  |
 | AMB-0054 | 4.5 | oga_30-cc0-sfx-loops／water_boiling.ogg |  |  |
 | AMB-0055 | 1.9 | oga_30-cc0-sfx-loops／water_flowing.ogg |  |  |
@@ -2895,8 +2895,8 @@
 | MEC-0207 | 0.9 | oga_mechanical-sounds／mechanical1.wav |  |  |
 | MEC-0208 | 0.6 | oga_mechanical-sounds／mechanical2.wav |  |  |
 | MEC-0209 | 0.8 | oga_mechanical-sounds／rattle1.wav |  |  |
-| MEC-0210 | 0.4 | oga_mechanical-sounds／squeakyclick1.wav |  |  |
-| MEC-0211 | 0.6 | oga_mechanical-sounds／squeakyclick2.wav |  |  |
+| MEC-0210 | 0.4 | oga_mechanical-sounds／squeakyclick1.wav |  | P-ENV-048 |
+| MEC-0211 | 0.6 | oga_mechanical-sounds／squeakyclick2.wav |  | P-ENV-048 |
 | MEC-0212 | 0.1 | oga_mechanical-sounds／typewriter.wav |  |  |
 | MEC-0213 | 0.7 | oga_metal-interactions／metal_interactions/metal_button_press1.wav |  |  |
 | MEC-0214 | 0.8 | oga_metal-interactions／metal_interactions/metal_button_press2.wav |  |  |
@@ -3918,8 +3918,8 @@
 | MOV-0239 | 0.4 | oga_42-snow-and-gravel-footsteps／Corsica_S-Walking_in_Snow/Corsica_S-Walking_on_snow_covered_gravel_and_ice_24.flac |  |  |
 | MOV-0240 | 0.5 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/boots-leather-jump-01.wav |  |  |
 | MOV-0241 | 0.7 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/boots-leather-step-01.wav |  |  |
-| MOV-0242 | 0.5 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/cloth-pouch-shake-01.wav |  | P-MOV-004、P-MOV-005、P-MOV-006、P-MOV-012、P-MOV-007、P-MOV-008、P-ENV-045、P-ENV-008 |
-| MOV-0243 | 0.5 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/cloth-pouch-shake-02.wav |  | P-MOV-004、P-MOV-005、P-MOV-006、P-MOV-012、P-MOV-013、P-MOV-007、P-MOV-008、P-ENV-045、P-ENV-008 |
+| MOV-0242 | 0.5 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/cloth-pouch-shake-01.wav |  | P-WPN-067、P-WPN-069、P-MOV-004、P-MOV-005、P-MOV-006、P-MOV-012、P-MOV-007、P-MOV-008、P-ENV-045、P-ENV-008 |
+| MOV-0243 | 0.5 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/cloth-pouch-shake-02.wav |  | P-WPN-067、P-WPN-069、P-MOV-004、P-MOV-005、P-MOV-006、P-MOV-012、P-MOV-013、P-MOV-007、P-MOV-008、P-ENV-045、P-ENV-008 |
 | MOV-0244 | 4.2 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/mud-steps-01.wav |  |  |
 | MOV-0245 | 2.4 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/mud-steps-02.wav |  |  |
 | MOV-0246 | 1.3 | oga_fantasy-sound-effects-tinysized-sfx／sfx-cc0/mud-steps-03.wav |  |  |
@@ -3940,18 +3940,18 @@
 | MOV-0261 | 0.6 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/boots-leather-step-02.wav |  |  |
 | MOV-0262 | 0.6 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/boots-leather-step-03.wav |  |  |
 | MOV-0263 | 0.7 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/boots-leather-step-04.wav |  |  |
-| MOV-0264 | 0.7 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-01.wav |  |  |
-| MOV-0265 | 0.7 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-02.wav |  |  |
-| MOV-0266 | 0.8 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-03.wav |  |  |
-| MOV-0267 | 1.1 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-04.wav |  |  |
-| MOV-0268 | 0.5 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-05.wav |  |  |
+| MOV-0264 | 0.7 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-01.wav |  | P-WPN-069 |
+| MOV-0265 | 0.7 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-02.wav |  | P-WPN-069 |
+| MOV-0266 | 0.8 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-03.wav |  | P-WPN-069 |
+| MOV-0267 | 1.1 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-04.wav |  | P-WPN-070 |
+| MOV-0268 | 0.5 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-05.wav |  | P-WPN-067 |
 | MOV-0269 | 1.4 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-06.wav |  |  |
-| MOV-0270 | 0.4 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-07.wav |  |  |
-| MOV-0271 | 0.4 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-08.wav |  |  |
-| MOV-0272 | 0.8 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-09.wav |  |  |
-| MOV-0273 | 0.7 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-10.wav |  |  |
-| MOV-0274 | 0.5 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-11.wav |  |  |
-| MOV-0275 | 0.6 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-12.wav |  |  |
+| MOV-0270 | 0.4 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-07.wav |  | P-WPN-067 |
+| MOV-0271 | 0.4 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-08.wav |  | P-WPN-067 |
+| MOV-0272 | 0.8 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-09.wav |  | P-WPN-068 |
+| MOV-0273 | 0.7 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-10.wav |  | P-WPN-068 |
+| MOV-0274 | 0.5 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-11.wav |  | P-WPN-068 |
+| MOV-0275 | 0.6 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-12.wav |  | P-WPN-070 |
 | MOV-0276 | 0.5 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-13.wav |  |  |
 | MOV-0277 | 0.9 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-14.wav |  |  |
 | MOV-0278 | 0.8 | oga_fantasy-weapons-and-apparel-sfx-library／sfx/quiver-leather-squeeze-15.wav |  |  |
@@ -3968,7 +3968,7 @@
 | MOV-0289 | 0.6 | oga_mech-stomp-step-sound／stomp.flac |  |  |
 | MOV-0290 | 0.5 | oga_residue-sfx／residue-sfx/footsteps.ogg |  |  |
 | MOV-0291 | 7.3 | oga_sound-effects-pack／Cloth, Rustle/212180__owlstorm__bag-zipper.wav |  |  |
-| MOV-0292 | 9.9 | oga_sound-effects-pack／Cloth, Rustle/320137__owlstorm__blanket-movement-1.wav |  | P-ENV-032 |
+| MOV-0292 | 9.9 | oga_sound-effects-pack／Cloth, Rustle/320137__owlstorm__blanket-movement-1.wav |  | P-ENV-032、P-ENV-048 |
 | MOV-0293 | 2.0 | oga_sound-effects-pack／Cloth, Rustle/320138__owlstorm__blanket-movement-2.wav |  | P-MOV-009 |
 | MOV-0294 | 3.2 | oga_sound-effects-pack／Cloth, Rustle/320141__owlstorm__blanket-movement-3.wav |  | P-ENV-046 |
 | MOV-0295 | 2.2 | oga_sound-effects-pack／Cloth, Rustle/320142__owlstorm__blanket-movement-4.wav |  |  |
@@ -4982,7 +4982,7 @@
 | OTH-0067 | 49.5 | ia_red-library-foley-props-1／R16-38-Drawers Open Shut.mp3 |  |  |
 | OTH-0068 | 26.2 | ia_red-library-foley-props-1／R17-15-General Rustling.mp3 |  |  |
 | OTH-0069 | 20.4 | ia_red-library-foley-props-2／R18-34-Drag Body Across Floor.mp3 |  |  |
-| OTH-0070 | 3.2 | ia_red-library-foley-props-2／R18-35-Drag Body Across Floor.flac |  |  |
+| OTH-0070 | 3.2 | ia_red-library-foley-props-2／R18-35-Drag Body Across Floor.flac |  | P-ENV-048 |
 | OTH-0071 | 6.9 | ia_red-library-foley-props-5／R27-31-Bag of Treasure Moves or Spills.mp3 |  |  |
 | OTH-0072 | 34.6 | ia_red-library-weapons-misc／R01-04-Catapult Launch.mp3 |  |  |
 | OTH-0080 | 0.7 | kenney_casino-audio／Audio/card-place-1.ogg |  |  |
@@ -5363,7 +5363,7 @@
 | RLD-0070 | 2.6 | fs_cc0-gun-handling／530225_11537497-hq.mp3 | Chik-Chak 1 (Gun Slide)（magnuswaker，2.6 秒） |  |
 | RLD-0071 | 1.6 | fs_cc0-gun-handling／674742_7157894-hq.mp3 | AK-47 Assault Rifle being unloaded and reloaded（serøutōnin--deprivəd，1.6 秒） |  |
 | RLD-0072 | 4.0 | fs_cc0-gun-handling／677160_7157894-hq.mp3 | Uzi submachine gun being reloaded while empty. Full sequence（serøutōnin--deprivəd，4.0 秒） | P-WPN-019、P-WPN-020、P-WPN-021 |
-| RLD-0073 | 0.7 | fs_cc0-gun-handling／688765_71257-hq.mp3 | Unholster Gun（qubodup，0.7 秒） | P-WPN-034 |
+| RLD-0073 | 0.7 | fs_cc0-gun-handling／688765_71257-hq.mp3 | Unholster Gun（qubodup，0.7 秒） | P-WPN-034、P-WPN-067、P-WPN-068 |
 | RLD-0074 | 2.5 | fs_cc0-gun-handling／90965_861714-hq.mp3 | gun_cocking.wav（Department64，2.5 秒） |  |
 | RLD-0075 | 0.2 | fs_cc0-gun-handling／94119_1554918-hq.mp3 | ClipLoad2.wav（BMacZero，0.2 秒） |  |
 | RLD-0076 | 1.2 | fs_cc0-gun-handling／99217_1667590-hq.mp3 | shotgun_racking.wav（mtadder，1.2 秒） |  |

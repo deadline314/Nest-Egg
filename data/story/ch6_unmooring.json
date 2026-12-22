@@ -8303,11 +8303,25 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "sfx",
+     "id": "phone_pickup",
+     "volume": -18
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
      "do": "say",
      "speaker": "label",
      "text": "話筒裡沒有聲音，這座電話亭還沒接上線。",
      "ja": "受話器から音がしない。この電話ボックスはまだ回線につながっていない。",
      "en": "The receiver is silent. This booth isn't connected yet."
+    },
+    {
+     "do": "sfx",
+     "id": "phone_hangup",
+     "volume": -22
     },
     {
      "do": "say",
@@ -8607,6 +8621,15 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "sfx",
+     "id": "phone_pickup",
+     "volume": -18
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
      "do": "say",
      "speaker": "label",
      "text": "燈先提起凜替他送過的那支話筒。",
@@ -8626,6 +8649,11 @@
      "text": "灰道那邊有安養處，我去問。你先去吃飯。",
      "ja": "灰道に療養所がある。聞いてくる。君は先にご飯食べて。",
      "en": "There's a care home off the service passage. I'll go ask. You go eat something."
+    },
+    {
+     "do": "sfx",
+     "id": "phone_hangup",
+     "volume": -22
     }
    ],
    "overlay": true,
@@ -8664,6 +8692,15 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "sfx",
+     "id": "phone_pickup",
+     "volume": -18
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
      "do": "say",
      "speaker": "lamp",
      "text": "他們把床收走了。……今天晚上，她要睡哪裡？",
@@ -8676,6 +8713,11 @@
      "text": "灰道那邊有安養處，我去問。你先去吃飯。",
      "ja": "灰道に療養所がある。聞いてくる。君は先にご飯食べて。",
      "en": "There's a care home off the service passage. I'll go ask. You go eat something."
+    },
+    {
+     "do": "sfx",
+     "id": "phone_hangup",
+     "volume": -22
     }
    ],
    "overlay": true,
@@ -8716,6 +8758,15 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "sfx",
+     "id": "phone_pickup",
+     "volume": -18
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
      "do": "say",
      "speaker": "label",
      "text": "燈先提起凜替他送過的那支話筒。",
@@ -8728,6 +8779,11 @@
      "text": "燈母親的病床還在原位，接線也沒有動過。",
      "ja": "灯の母親のベッドは元の場所にある。回線にも手は加えられていない。",
      "en": "Wick's mother still has her bed, and the line has not been touched."
+    },
+    {
+     "do": "sfx",
+     "id": "phone_hangup",
+     "volume": -22
     }
    ],
    "overlay": true,
@@ -8768,11 +8824,25 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "sfx",
+     "id": "phone_pickup",
+     "volume": -18
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
      "do": "say",
      "speaker": "label",
      "text": "燈母親的病床還在原位，接線也沒有動過。",
      "ja": "灯の母親のベッドは元の場所にある。回線にも手は加えられていない。",
      "en": "Wick's mother still has her bed, and the line has not been touched."
+    },
+    {
+     "do": "sfx",
+     "id": "phone_hangup",
+     "volume": -22
     }
    ],
    "overlay": true,
@@ -8815,6 +8885,15 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "sfx",
+     "id": "phone_pickup",
+     "volume": -18
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
      "do": "say",
      "speaker": "label",
      "text": "灰道安養處有一張空床，晚上有人照顧。",
@@ -8827,6 +8906,11 @@
      "text": "轉床費用是 600 信用點。",
      "ja": "移る費用は600クレジットです。",
      "en": "The transfer costs 600 credits."
+    },
+    {
+     "do": "sfx",
+     "id": "phone_hangup",
+     "volume": -22
     }
    ],
    "overlay": true,
@@ -8861,11 +8945,25 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "sfx",
+     "id": "phone_pickup",
+     "volume": -18
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
      "do": "say",
      "speaker": "label",
      "text": "先和當班照護者談過，再決定要不要轉床。",
      "ja": "先に当番の介護員と話してから、移すかどうかを決める。",
      "en": "Talk to the caregiver on duty before deciding on the transfer."
+    },
+    {
+     "do": "sfx",
+     "id": "phone_hangup",
+     "volume": -22
     }
    ],
    "overlay": true,
@@ -8977,11 +9075,25 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "sfx",
+     "id": "phone_pickup",
+     "volume": -18
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
      "do": "say",
      "speaker": "label",
      "text": "燈的母親已經住進灰道安養處。",
      "ja": "灯の母親は灰道の療養所に入った。",
      "en": "Wick's mother has moved into the care home on the service passage."
+    },
+    {
+     "do": "sfx",
+     "id": "phone_hangup",
+     "volume": -22
     }
    ],
    "overlay": true,
@@ -8994,11 +9106,25 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "sfx",
+     "id": "phone_pickup",
+     "volume": -18
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
      "do": "say",
      "speaker": "label",
      "text": "燈母親的病床還在原位，接線也沒有動過。",
      "ja": "灯の母親のベッドは元の場所にある。回線にも手は加えられていない。",
      "en": "Wick's mother still has her bed, and the line has not been touched."
+    },
+    {
+     "do": "sfx",
+     "id": "phone_hangup",
+     "volume": -22
     }
    ],
    "overlay": true,
@@ -9021,11 +9147,25 @@
    "mode": "animated",
    "steps": [
     {
+     "do": "sfx",
+     "id": "phone_pickup",
+     "volume": -18
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
      "do": "say",
      "speaker": "label",
      "text": "轉床辦好了。燈的母親今晚就住進灰道安養處。",
      "ja": "手続きは済んだ。灯の母親は今夜から灰道の療養所に入る。",
      "en": "The transfer is done. Wick's mother moves into the care home on the service passage tonight."
+    },
+    {
+     "do": "sfx",
+     "id": "phone_hangup",
+     "volume": -22
     }
    ],
    "overlay": true,

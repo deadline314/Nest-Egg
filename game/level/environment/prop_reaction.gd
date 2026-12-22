@@ -14,6 +14,7 @@ extends Node2D
 ##         WorldPropAction 的 haul 沿路擺（carry_to），沒搬完就回到旗標說的位置。
 ##   presence：{show_flag、hide_flag}（至少一個），整件擺設只在 show_flag 成立（沒寫就當成立）且 hide_flag 未成立時看得到
 ##         （送到才出現的湯壺、撿起就不見的識別證；BG-81）。這種擺設不要用地面支撐，接地陰影不會跟著藏。
+##         sound 可省略：玩家在場時整件被拿走才播一次；同一個 id 用在好幾件擺設時，用聲音事件的 limit 只響一次。
 ##   dial：{at、length、from_deg、to_deg、flag、turn_seconds、color}，一根開度指針；flag 成立時從 from_deg 慢慢轉到 to_deg
 ##         （0 度朝右、90 度朝下），看得出閥門轉過了，不只靠燈的顏色。
 ## 進關卡時旗標已經成立＝直接是結果的樣子，不重播送紙與聲音；玩家在場時旗標才成立，才播一次。
@@ -22,6 +23,7 @@ extends Node2D
 const TABLE_PATH := "res://data/environment/prop_reactions.json"
 ## 紙送出來時每秒喀幾下（出紙機構的聲音）；最多同時只響這一個。
 const FEED_TICK_SECONDS := 0.16
+const PRESENCE_VOLUME := -12.0
 
 static var _table: Dictionary = {}
 static var _table_loaded := false
@@ -206,8 +208,12 @@ func _refresh(live: bool) -> void:
 	if not _presence.is_empty():
 		var show_flag := str(_presence.get("show_flag", ""))
 		var hide_flag := str(_presence.get("hide_flag", ""))
-		(get_parent() as CanvasItem).visible = (show_flag.is_empty() or GameState.has_flag(StringName(show_flag))) \
+		var prop := get_parent() as CanvasItem
+		var was_visible := prop.visible
+		prop.visible = (show_flag.is_empty() or GameState.has_flag(StringName(show_flag))) \
 				and (hide_flag.is_empty() or not GameState.has_flag(StringName(hide_flag)))
+		if live and was_visible and not prop.visible:
+			Sfx.play_named(StringName(str(_presence.get("sound", ""))), PRESENCE_VOLUME)
 	set_process(_needs_process())
 	_sync_paper()
 	queue_redraw()

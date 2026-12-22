@@ -1198,6 +1198,35 @@ func _test_prop_reaction() -> void:
 		var mirrored := PropReaction.attach(holder, "handoff_cabinet", size, true)
 		check(is_equal_approx(mirrored._lamp_at.x, size.x - reaction._lamp_at.x), "a mirrored prop mirrors the lamp position")
 	check(PropReaction.attach(holder, "test_missing_prop_reaction", size) == null, "an unknown reaction returns null and leaves the prop alone")
+	# 被推走的床：玩家在場時整件不見才響一次（三件擺設共用一個 id），進來時已經不在就安靜。
+	var gone := &"ch6_lamp_bed_moved"
+	var relayed := &"ali_call_relayed"
+	var flags_before := [GameState.has_flag(relayed), GameState.has_flag(gone)]
+	GameState.set_flag(relayed, true, false)
+	GameState.set_flag(gone, false, false)
+	var heard: Array[StringName] = []
+	var listen := func(sound: StringName) -> void: heard.append(sound)
+	Sfx.sound_played.connect(listen)
+	Sfx._limit_times.clear()
+	var bed: Array[Node2D] = []
+	for i in 3:
+		bed.append(Node2D.new())
+		holder.add_child(bed[i])
+		PropReaction.attach(bed[i], "ch6_lamp_bed", size)
+	check(bed.all(func(prop: Node2D) -> bool: return prop.visible) and heard.is_empty(), "the bed stands there without a sound")
+	GameState.set_flag(gone, true, false)
+	check(bed.all(func(prop: Node2D) -> bool: return not prop.visible) and heard.count(&"bed_roll_away") == 1, "taking the bed away is heard once: %s" % [heard])
+	Sfx._limit_times.clear()
+	heard.clear()
+	bed.append(Node2D.new())
+	holder.add_child(bed[3])
+	PropReaction.attach(bed[3], "ch6_lamp_bed", size)
+	check(not bed[3].visible and heard.is_empty(), "entering after the bed is gone stays quiet")
+	Sfx.sound_played.disconnect(listen)
+	for prop in bed:
+		prop.queue_free()
+	GameState.set_flag(relayed, flags_before[0], false)
+	GameState.set_flag(gone, flags_before[1], false)
 	# 換樣子：旗標成立時原本那一件藏起來、換上另一件，底邊對齊；旗標取消換回來。資料用現成的兩件擺設臨時湊一筆。
 	var swap_flag := &"test_prop_reaction_swap"
 	GameState.set_flag(swap_flag, false, false)
