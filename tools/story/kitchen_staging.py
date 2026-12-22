@@ -132,7 +132,7 @@ def fill_kettle():
         dict(do="face", id="k", dir=-1),
         reach("k", "front", "kettle", KETTLE_GRIP),
         dict(do="prop_hold", id="kettle", actor="k", hand="front", point=KETTLE_GRIP),
-        reach("k", "front", space="actor", to=[-20, -195], time=.25),
+        reach("k", "front", space="actor", to=[-20, -160], time=.25),
         reach("k", "front", space="actor", to=[-CARRY[0], CARRY[1]], time=.45),
         dict(do="face", id="k", dir=1),
         dict(do="move", id="k", to=[FILL_ACTOR_X, 304], time=1.8, wait=True, then="idle"),

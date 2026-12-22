@@ -237,6 +237,8 @@ var _input_melee_feet := Vector4.ZERO
 var _action_skip_ik := false
 var _action_weapon_angle := NAN  # 動作指定的武器角度（NAN＝跟著手轉）
 var _springs: Array[Dictionary] = []
+## 角色 → [讀進來的原始資料, 補好預設的動作資料]。同一個角色的每副骨架共用一份，只讀不寫。
+static var _motions: Dictionary[String, Array] = {}
 ## 這個角色自己的動作資料（預設值被 art/motion/<角色>.json 蓋過後的結果）。
 var _motion: Dictionary = {}
 var _dash_sole := PackedVector2Array()
@@ -253,7 +255,7 @@ var _global_pos: Dictionary[StringName, Vector2] = {}
 
 func _init(rig: CharacterRig) -> void:
 	_rig = rig
-	_motion = _load_motion(rig.skin_id)
+	_motion = _shared_motion(rig.skin_id)
 	_load_swing_keys(rig.skin_id)
 	_crouch_feet = ((_motion["crouch"] as Dictionary)["feet"] as Array).duplicate()
 	for bone_name in rig.bone_order():
@@ -288,6 +290,17 @@ func _init(rig: CharacterRig) -> void:
 		_spring_velocity[bone_name] = 0.0
 	_far_arm_tuck = _measure_far_arm_tuck()
 	_record_idle_feet()
+
+
+## 原始資料換過（重新載入、測試換資料）就重做，其餘共用同一份。
+static func _shared_motion(skin_id: String) -> Dictionary:
+	var path := MOTION_PATH % skin_id
+	var source: Dictionary = RigLibrary.load_json(path) if ResourceLoader.exists(path) else {}
+	var cached: Array = _motions.get(skin_id, [])
+	if cached.is_empty() or source.is_empty() or not is_same(cached[0], source):
+		cached = [source, _load_motion(skin_id)]
+		_motions[skin_id] = cached
+	return cached[1]
 
 
 ## 讀這個角色的動作資料並補上預設；檔案缺失或格式錯誤時記錄具體位置並整份用預設。
@@ -474,7 +487,7 @@ func update(delta: float, input: RigInput) -> void:
 	_apply_melee_body(input, target)
 	# 專屬動作可以要求更快追上關鍵姿勢（sharpness，NE-488：3 格的出招段才到得了出手姿勢）；依動作權重淡入淡出。
 	var blend := 1.0 - exp(-lerpf(POSE_SHARPNESS, _action_sharpness, _action_w) * delta)
-	for bone_name: StringName in target.keys():
+	for bone_name: StringName in target:
 		if bone_name == &"_hip_y" or bone_name == &"_hip_x":
 			continue
 		_angles[bone_name] = lerp_angle(_angles.get(bone_name, 0.0), target[bone_name], blend)
@@ -492,7 +505,7 @@ func update(delta: float, input: RigInput) -> void:
 	# A braced guard uses the same planted targets when still and the normal stance/swing cycle when moving.
 	var can_pin := floor_pose and ground_idle and not input.crouching and _idle_on and not input.staggered \
 			and (not input.blocking or bool(_motion["block"]["plant_feet"]))
-	_gait_w = move_toward(_gait_w, 1.0 if _gait_on and floor_pose else 0.0, _gait_blend_speed() * delta)
+	_gait_w = move_toward(_gait_w, 1.0 if _gait_on and floor_pose else 0.0, GAIT_BLEND_SPEED * delta)
 	_idle_pin_w = move_toward(_idle_pin_w, 1.0 if can_pin else 0.0, GAIT_BLEND_SPEED * delta)
 	_gait_amp_now = lerpf(_gait_amp_now, _gait_amp if _gait_on else 0.0, 1.0 - exp(-10.0 * delta))
 	if floor_pose:
@@ -535,7 +548,7 @@ func _support_floor_contact(delta: float, input: RigInput) -> void:
 	var blending_kneel := _kneel_w > 0.001 and _kneel_w < 1.0
 	var grounded_gait := _gait_on and not input.stage_grounded
 	var squat_target := 1.0 if input.crouching and not input.crouch_uses_kneel and not _gait_on else 0.0
-	_squat_support = 0.0 if input.dashing else move_toward(_squat_support, squat_target, KNEEL_BLEND_SPEED * delta)
+	_squat_support = 0.0 if input.dashing else move_toward(_squat_support, squat_target, _kneel_speed() * delta)
 	# A squat supports both soles; a kneel still needs its raised rear heel.
 	var support := minf(_squat_support, 1.0 - _kneel_w)
 	if _foot_contact_left == 0.0 and not blending_kneel and not grounded_gait and support == 0.0:
@@ -664,7 +677,7 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 		_set_legs_from(pose, dash["legs"])
 	elif not input.on_floor:
 		_air_pose(pose, m["air"], v.y)
-	elif speed_ratio > float(move["threshold"]) and not input.melee_stance:  # 出招時被前衝帶著走不算走路（NE-488：腳由踏步決定）
+	elif speed_ratio > _walk_threshold(float(move["threshold"])) and not input.melee_stance:  # 出招時被前衝帶著走不算走路（NE-488：腳由踏步決定）
 		var swing := float(move["swing"]) * minf(speed_ratio, 1.0)
 		var grounded := _has_grounded_gait()
 		var stride := maxf(8.0, float(move["stride"]))
@@ -1048,6 +1061,11 @@ func _place_feet(offsets: Array[Vector2], angles: Array[float], weight: float, f
 		_rig.bone(upper).rotation = lerp_angle(_feet_base[i * 3], _rig.bone(upper).rotation, weight)
 		_rig.bone(lower).rotation = lerp_angle(_feet_base[i * 3 + 1], _rig.bone(lower).rotation, weight)
 		_rig.bone(foot).rotation = lerp_angle(_feet_base[i * 3 + 2], _rig.bone(foot).rotation, weight)
+	_leg_kinematics()
+
+
+## 只有腿轉過之後重算位置。
+func _leg_kinematics() -> void:
 	_forward_kinematics()
 
 
@@ -1067,7 +1085,7 @@ func _remember_feet_base() -> void:
 func _kneel(delta: float, input: RigInput) -> void:
 	var kneel: Dictionary = (_motion["crouch"] as Dictionary).get("kneel", {})
 	var want := 1.0 if input.crouching and input.crouch_uses_kneel and not _gait_on and input.on_floor and not input.dead and not kneel.is_empty() else 0.0
-	_kneel_w = move_toward(_kneel_w, want, KNEEL_BLEND_SPEED * delta)
+	_kneel_w = move_toward(_kneel_w, want, _kneel_speed() * delta)
 	# 有跪姿專屬零件的外觀，跪下過半時換上、起身過半時換回；只收回自己換上的那一組，不動別人選的（過場的坐姿）。
 	if (_kneel_w >= 0.5) != _kneel_parts:
 		_kneel_parts = not _kneel_parts
@@ -1438,8 +1456,14 @@ func _on_turned() -> void:
 	pass
 
 
-func _gait_blend_speed() -> float:
-	return GAIT_BLEND_SPEED
+## 蹲下、跪下每秒走完幾成。
+func _kneel_speed() -> float:
+	return KNEEL_BLEND_SPEED
+
+
+## 移動多快才算走路（最高速度的比例）。
+func _walk_threshold(from_data: float) -> float:
+	return from_data
 
 
 ## 移動可單獨啟用落腳 IK，讓待機保有原來的站姿。
@@ -1480,10 +1504,7 @@ func _plant_feet(delta: float) -> void:
 
 
 func _apply_body() -> void:
-	for bone_name: StringName in _angles:
-		var b := _rig.bone(bone_name)
-		if b != null:
-			b.rotation = _angles[bone_name] + _overlay.get(bone_name, 0.0)
+	_write_angles()
 	var hip := _rig.bone(&"hip")
 	if hip != null:
 		hip.position = _rig.rest(&"hip") + _hip_offset + Vector2(0.0, _ground_shift)
@@ -1496,6 +1517,14 @@ func _apply_body() -> void:
 		var bone := _rig.bone(bone_name)
 		if bone != null:
 			bone.rotation += _spring_angle[bone_name]
+
+
+## 把姿勢角度（加上疊上去的動作）寫到骨頭。
+func _write_angles() -> void:
+	for bone_name: StringName in _angles:
+		var b := _rig.bone(bone_name)
+		if b != null:
+			b.rotation = _angles[bone_name] + _overlay.get(bone_name, 0.0)
 
 
 func _forward_kinematics() -> void:

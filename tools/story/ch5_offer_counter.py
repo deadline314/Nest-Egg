@@ -29,6 +29,7 @@ SHEET_BACK = [284.0, 204.0]       # 凜推回葉那一側
 SHEET_GRIP = [48.0, 60.0]         # 手按在紙上（貼圖像素）
 SHEET_PIVOT = [48.0, 84.0]
 YE_X, RIN_X = 250.0, 400.0        # 葉站在紙的左邊（她那一側），凜在右邊（店門那一側）
+RIN_CLEAR_X = 352.0               # 說完退半步，讓出紙前面的位置
 RIN_PUSH_X = 324.0                # 凜走到紙旁邊把它推回去（手在櫃面高度往前約 40 像素以內搆得到）
 DOWN = 1.63
 RIN_PALM, YE_PALM = [73, 40], [64, 39]
@@ -140,7 +141,7 @@ def decline_steps(say, lines) -> tuple:
         cam(**SHOT_RIN, t=0.0, feet=TALK_FEET),
         say(rin_who, rin),
         cam(**SHOT_COUNTER, t=0.0, feet=COUNTER_FEET),
-        wait(0.6),
+        move("rin", RIN_CLEAR_X, FLOOR, t=0.6) | {"facing": -1},   # 退半步，葉的手才不會推到凜胸前
         *_slide("ye", RIN_SPOT, 0.9, volume=-20.0),
         cam(**SHOT_YE, t=0.0, feet=TALK_FEET),
         say(ye_who, ye),

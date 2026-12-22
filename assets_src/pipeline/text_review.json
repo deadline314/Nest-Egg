@@ -340,7 +340,7 @@
   "art/characters/nurse/parts/leg_lower.png": {"sha": "c6cb98f4b5ae56e4", "verdict": "none", "read": "whole"},
   "art/characters/nurse/parts/leg_upper.png": {"sha": "1d0ab79e0c994ea6", "verdict": "none", "read": "whole"},
   "art/characters/nurse/parts/pelvis.png": {"sha": "ca7d4aeab0478bfe", "verdict": "none", "read": "whole"},
-  "art/characters/nurse/parts/torso.png": {"sha": "5af80e1e3273aa98", "verdict": "lines", "read": "marks"},
+  "art/characters/nurse/parts/torso.png": {"sha": "6edf65715bac9873", "verdict": "lines", "read": "marks"},
   "art/characters/old_k/parts/arm_lower.png": {"sha": "796156696808199f", "verdict": "none", "read": "whole"},
   "art/characters/old_k/parts/arm_upper.png": {"sha": "b78317f3c0bdf017", "verdict": "none", "read": "whole"},
   "art/characters/old_k/parts/coat_tail.png": {"sha": "1b5f84cd85c2cd79", "verdict": "none", "read": "whole"},

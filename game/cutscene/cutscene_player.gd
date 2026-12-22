@@ -889,8 +889,8 @@ func _do_actor(step: Dictionary) -> void:
 		_actors[id].queue_free()
 	_actors[id] = actor
 	_stage.actors.add_child(actor)
-	if step.has("phase"):
-		actor.warm_up(float(step["phase"]))
+	# 登場那一格就已經坐好、跪好，不會從站著甩進姿勢
+	actor.warm_up(maxf(float(step.get("phase", 0.0)), CutsceneActor.ENTER_SETTLE))
 
 
 ## 演員用的圖層組：每個演員佔自己的一組，兩個人重疊（走過、並肩）時零件不會互相穿插。

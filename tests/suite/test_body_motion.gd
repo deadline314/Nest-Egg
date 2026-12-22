@@ -19,6 +19,8 @@ func run() -> void:
 	_test_turning()
 	_test_walk_curve()
 	_test_walking()
+	_test_start_and_stop()
+	_test_hems()
 
 
 func _rig(skin: String, kind := "npc") -> CharacterRig:
@@ -255,3 +257,51 @@ func _test_walking() -> void:
 			last = _at(rig, &"foot_front")
 		check(jump < 2.2, "%s stops without a foot jumping (%.2f px in a frame)" % [skin, jump])
 		rig.free()
+
+
+## 起步、慢走、停下：踩著地的腳不跟著滑，手不會一格跳開；走得再慢也有踏步。
+func _test_start_and_stop() -> void:
+	for skin in SKINS:
+		for speed: float in [6.0, 40.0]:
+			var rig := _rig(skin)
+			var input := _input()
+			_run(rig, input, 1.0)
+			var slide := 0.0
+			var hand := 0.0
+			var lifted := 0.0
+			var body := 0.0
+			var ground := maxf(_at(rig, &"foot_front").y, _at(rig, &"foot_back").y)
+			var before := {}
+			for i in 240:
+				input.velocity.x = speed if i < 150 else 0.0
+				rig.animate(DT, input)
+				body += input.velocity.x * DT
+				for bone: StringName in [&"foot_front", &"foot_back", &"hand_front", &"hand_back"]:
+					var now := _at(rig, bone) + Vector2(body, 0.0)
+					if before.has(bone):
+						var was: Vector2 = before[bone]
+						if bone == &"hand_front" or bone == &"hand_back":
+							hand = maxf(hand, now.distance_to(was) - speed * DT)
+						elif absf(now.y - ground) < 0.1 and absf(was.y - ground) < 0.1:
+							slide += absf(now.x - was.x)
+						else:
+							lifted = maxf(lifted, ground - now.y)
+					before[bone] = now
+			check(lifted > 0.3, "%s steps at %.0f px/s instead of gliding (%.2f)" % [skin, speed, lifted])
+			check(slide < 1.5 + 0.1 * body, "%s: planted feet stay put from the first step to the last at %.0f px/s (%.1f of %.1f px)" % [skin, speed, slide, body])
+			check(hand < 2.5, "%s: hands do not jump between standing and walking at %.0f px/s (%.1f px in one frame)" % [skin, speed, hand])
+			rig.free()
+
+
+## 長衣坐、跪、癱在地上時攤開，不穿到地板下。
+func _test_hems() -> void:
+	for skin: String in ["old_k", "old_k_robe", "ah_po"]:
+		for posture: StringName in [&"slump", &"low_kneel", &"kneel_both", &"crouch", &"lie_hurt"]:
+			var rig := _rig(skin)
+			_run(rig, _input(posture), 2.5)
+			var low := -INF
+			for mesh in rig.body_meshes():
+				for point in mesh.deformed_vertices():
+					low = maxf(low, point.y)
+			check(low < 1.7, "%s: clothes stay above the floor in %s (%.1f)" % [skin, posture, low])
+			rig.free()

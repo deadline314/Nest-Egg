@@ -170,7 +170,9 @@ func _test_walking_posture() -> void:
 	var bad := CharacterRig.new()
 	holder.add_child(bad)
 	check(bad.setup("stalker"), "rig builds: stalker (negative control)")
-	var move: Dictionary = (bad.animator as HumanoidAnimator)._motion["move"]
+	var animator := bad.animator as HumanoidAnimator
+	animator._motion = animator._motion.duplicate(true)  # 同一個角色共用一份，不能改到別的骨架
+	var move: Dictionary = animator._motion["move"]
 	move["level"] = 1.0
 	move["level_from"] = 0.0
 	move["stride_exp"] = 0.0
@@ -198,7 +200,9 @@ func _protagonist_problems(rig: CharacterRig) -> PackedStringArray:
 ## 負控制（NE-481）：凜改回修正前的騰空時機（小跑段仍用走路的踩地比例），小跑段的檢查要擋下來。
 func _test_protagonist_jog_control() -> void:
 	var rig := _make()
-	var move: Dictionary = (rig.animator as HumanoidAnimator)._motion["move"]
+	var animator := rig.animator as HumanoidAnimator
+	animator._motion = animator._motion.duplicate(true)  # 同一個角色共用一份，不能改到別的骨架
+	var move: Dictionary = animator._motion["move"]
 	move["flight_from"] = 0.7
 	move["flight_full"] = 1.0
 	check(not _protagonist_problems(rig).is_empty(), "the old sagging jog is rejected")

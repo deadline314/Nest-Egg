@@ -82,7 +82,7 @@ def _interrupted_steps() -> tuple[dict, ...]:
 
 
 SHOT_ASK = dict(x=165, y=237, zoom=2.0, feet=235)     # 蹲著的兩個人胸口以上都在對話框上面
-ASK_X = 126.0          # 凜蹲在隊伍前面，和蹲著的女人平視
+ASK_X = 104.0          # 凜蹲在隊伍前面，和蹲著的女人平視；兩張臉之間留半個人寬
 
 
 def _queue_steps() -> tuple[dict, ...]:

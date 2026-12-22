@@ -163,7 +163,7 @@ func setup(p_skin_id: String, animator_kind := "") -> bool:
 		push_warning("[CharacterRig] %s 的 animator「%s」沒有登記（有：%s），改用人形動畫器。" % [skin_id, kind, ", ".join(ANIMATORS.keys())])
 		kind = "humanoid"
 	var soft := kind == "npc" and not force_rigid_limbs and not force_plain_body and SoftBody.suits(skeleton_def)
-	_build_skeleton(SoftBody.extend(skeleton_def, skin_id) if soft else skeleton_def)
+	_build_skeleton(SoftBody.extend(skeleton_def, skin_id, SoftBody.has_skirt(skin)) if soft else skeleton_def)
 	if soft:
 		_soft_body = SoftBody.new()
 		_soft_body.setup(_rest_at, skin_id)
@@ -171,6 +171,7 @@ func setup(p_skin_id: String, animator_kind := "") -> bool:
 	_build_pose_parts(skin)
 	for mesh in _body_meshes:
 		mesh.bind(_skeleton)
+	_rest_at.clear()  # 只有建網格時用得到
 	animator = (ANIMATORS[kind] as GDScript).new(self)
 	_valid = true
 	return true

@@ -48,12 +48,11 @@ func setup_body(p_texture: Texture2D, size: Vector2, pivot: Vector2, p_host: Bon
 		for j in w.size():
 			table[j][i] = w[j]
 	for j in table.size():
-		var bone: Bone2D = bones[SoftBody.BONES[j]]
 		var used := false
 		for value in table[j]:
 			used = used or value > 0.0
 		if used:
-			_bones.append(bone)
+			_bones.append(bones[SoftBody.BONES[j]])
 			_bind.append(Transform2D(0.0, at[SoftBody.BONES[j]]).affine_inverse())
 			_weights.append(table[j])
 	for r in rows - 1:
@@ -63,7 +62,7 @@ func setup_body(p_texture: Texture2D, size: Vector2, pivot: Vector2, p_host: Bon
 	_rest_local = points
 	uv = uvs
 	polygon = points
-	polygons = _split_triangles(_triangles)
+	_share_triangles()
 	return true
 
 

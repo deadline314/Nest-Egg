@@ -5731,8 +5731,15 @@
      "time": 0.0
     },
     {
-     "do": "wait",
-     "time": 0.6
+     "do": "move",
+     "id": "rin",
+     "to": [
+      352.0,
+      348
+     ],
+     "time": 0.6,
+     "wait": true,
+     "facing": -1
     },
     {
      "do": "reach",

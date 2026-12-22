@@ -19,6 +19,7 @@ const SKIRT_DAMPING := 13.0
 const SKIRT_DRAG := 0.0022  ## 走動時下襬往後飄（弧度，每骨架像素／秒）
 const STYLE_SETTLE := 6.0  ## 換呼吸方式後這麼多秒就算換完
 const SPINE_AND_HEAD: Array[StringName] = [&"hip", &"chest", SoftBody.UPPER_CHEST, &"neck", &"head"]
+const SKIRT_FLAT := 0.45  ## 後片最多壓到原來厚度的幾成
 const SKIRT_CLEAR := 1.5  ## 下襬離地至少這麼多（骨架單位），前後片交疊的角落才不會沉進地裡
 
 var breath_in := 0.0  ## 現在吸了多少（0 吐完、1 吸滿），稽核與測試用
@@ -26,12 +27,12 @@ var exertion := 0.0
 
 var _rig: CharacterRig
 var _size := 1.0
-var _spine: Dictionary = {}
 var _small: Array = []
 var _large: Array = []
 var _postures: Dictionary = {}
 var _limits: Dictionary = {}
-var _breath: Dictionary = {}
+var _style_data: Dictionary = {}  ## 資料裡的呼吸方式，用到才檢查並放進 _styles
+var _auto: Dictionary = {}
 var _styles: Dictionary = {}
 var _vectors: Array[Vector2] = []
 var _exert: Dictionary = {}
@@ -65,28 +66,30 @@ var _skirt_angle := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
 var _skirt_speed := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
 var _has_skirt := false
 var _skirt_length := 1.0
+var _skirt_back := 1.0  ## 下襬後緣離大腿中線多遠
 
 
 func setup(rig: CharacterRig) -> void:
 	_rig = rig
 	var skin := rig.skin_id
 	_size = (rig.rest(SoftBody.UPPER_CHEST) + rig.rest(&"neck")).length() / SPINE_LENGTH
-	_spine = SoftBody.tuning("spine", skin)
-	_small = _shares(_spine, "small", [0.0, 0.55, 0.45])
-	_large = _shares(_spine, "large", [0.5, 0.28, 0.22])
-	var by_posture: Variant = _spine.get("posture", {})
+	var spine := SoftBody.tuning("spine", skin)
+	_small = _shares(spine, "small", [0.0, 0.55, 0.45])
+	_large = _shares(spine, "large", [0.5, 0.28, 0.22])
+	var by_posture: Variant = spine.get("posture", {})
 	for key: Variant in by_posture if by_posture is Dictionary else {}:
 		_postures[StringName(str(key))] = _shares(by_posture, str(key), _large)
 	var limits := SoftBody.tuning("limits", skin)
 	for key: String in LIMITS:
-		_limits[StringName(key)] = SoftBody.numbers(limits, key, LIMITS[key], "limits", skin)
-	_breath = SoftBody.tuning("breath", skin)
-	_spine_from = _number(_spine, "from", 0.12)
-	_spine_to = _number(_spine, "to", 0.75)
-	_ribs_lag = _number(_breath, "ribs_lag", 0.05)
-	_shoulder_lag = _number(_breath, "shoulder_lag", 0.1)
-	_extend = _number(_breath, "extend", 0.018)
-	_head_keep = _number(_breath, "head_keep", 0.7)
+		var span := SoftBody.numbers(limits, key, LIMITS[key], "limits", skin)
+		_limits[StringName(key)] = Vector2(span[0], span[1])
+	var breath := SoftBody.tuning("breath", skin)
+	_spine_from = _number(spine, "from", 0.12)
+	_spine_to = _number(spine, "to", 0.75)
+	_ribs_lag = _number(breath, "ribs_lag", 0.05)
+	_shoulder_lag = _number(breath, "shoulder_lag", 0.1)
+	_extend = _number(breath, "extend", 0.018)
+	_head_keep = _number(breath, "head_keep", 0.7)
 	_belly = rig.bone(SoftBody.BELLY)
 	_ribs = rig.bone(SoftBody.RIBS)
 	_upper_chest = rig.bone(SoftBody.UPPER_CHEST)
@@ -97,25 +100,18 @@ func setup(rig: CharacterRig) -> void:
 		_shoulders.append(rig.bone(bone_name))
 		_shoulder_rest.append(rig.rest(bone_name))
 	for pair: Array in [["belly", [0.42, 0.0]], ["ribs", [0.3, -0.22]], ["shoulder", [0.05, -0.3]]]:
-		var value := SoftBody.numbers(_breath, pair[0], pair[1], "breath", skin)
+		var value := SoftBody.numbers(breath, pair[0], pair[1], "breath", skin)
 		_vectors.append(Vector2(value[0], value[1]) * _size)
-	var styles: Variant = _breath.get("styles", {})
-	for key: Variant in styles if styles is Dictionary else {}:
-		if not styles[key] is Dictionary:
-			RigLibrary.report_once("breath:%s" % key, "[BodyMotion] %s: breath.styles.%s 要是物件，改用 calm。" % [SoftBody.DATA_PATH, key])
-			continue
-		var style := {}
-		for field: String in STYLE_KEYS:
-			style[field] = SoftBody.number(styles[key], field, CALM[field], "breath.styles.%s" % key, skin)
-		_styles[StringName(str(key))] = style
-	var exert: Variant = _breath.get("exert", {})
-	_exert = exert if exert is Dictionary else {}
+	_style_data = _table(breath, "styles")
+	_auto = _table(breath, "auto")
+	_exert = _table(breath, "exert")
 	for mesh in rig.body_meshes():
 		if mesh.uses(SoftBody.SKIRT_FRONT[0]):
 			_has_skirt = true
 			for point in mesh.rest_vertices():
 				_skirt_length = maxf(_skirt_length, point.y - rig.rest(&"hip").y)
-	_now = (_styles.get(&"calm", CALM) as Dictionary).duplicate()
+				_skirt_back = maxf(_skirt_back, rig.rest(&"hip").x - point.x)
+	_now = _style(&"calm").duplicate()
 	_phase = float(absi(hash(skin)) % 1000) / 1000.0
 
 
@@ -162,9 +158,10 @@ func limit_spine(pose: Dictionary, lying: bool) -> void:
 		if lying and bone_name == &"hip":
 			continue
 		var want := float(pose.get(bone_name, 0.0)) + carry
-		var span: Array = _limits[bone_name]
-		pose[bone_name] = clampf(want, float(span[0]), float(span[1]))
-		carry = want - float(pose[bone_name])
+		var span: Vector2 = _limits[bone_name]
+		var held := clampf(want, span.x, span.y)
+		pose[bone_name] = held
+		carry = want - held
 		if bone_name == &"hip" and carry != 0.0:
 			for leg in LEGS:
 				if pose.has(leg):
@@ -185,17 +182,34 @@ func style_for(asked: StringName, posture: StringName, expression: StringName) -
 
 func _find_style(asked: StringName, posture: StringName, expression: StringName) -> StringName:
 	if asked != &"":
-		if _styles.has(asked):
+		if _style_data.has(String(asked)):
 			return asked
 		RigLibrary.report_once("breath:asked:%s" % asked, "[BodyMotion] 沒有「%s」這種呼吸（有：%s），改用平靜的呼吸。" % [asked, ", ".join(breath_styles())])
 		return &"calm"
-	var auto: Variant = _breath.get("auto", {})
 	for pair: Array in [["pose", posture], ["expression", expression]]:
-		var table: Variant = (auto as Dictionary).get(pair[0], {}) if auto is Dictionary else {}
-		var found := StringName(str((table as Dictionary).get(String(pair[1]), ""))) if table is Dictionary else &""
-		if _styles.has(found):
-			return found
+		var found := str(_table(_auto, pair[0]).get(String(pair[1]), ""))
+		if _style_data.has(found):
+			return StringName(found)
 	return &"calm"
+
+
+## 一種呼吸方式的數字；壞掉的欄位記一次並用平靜的值。
+func _style(key: StringName) -> Dictionary:
+	if not _styles.has(key):
+		var raw: Variant = _style_data.get(String(key), {})
+		if not raw is Dictionary:
+			RigLibrary.report_once("breath:%s" % key, "[BodyMotion] %s: breath.styles.%s 要是物件，改用 calm。" % [SoftBody.DATA_PATH, key])
+			raw = {}
+		var style := {}
+		for field in STYLE_KEYS:
+			style[field] = SoftBody.number(raw, field, CALM[field], "breath.styles.%s" % key, _rig.skin_id)
+		_styles[key] = style
+	return _styles[key]
+
+
+static func _table(source: Dictionary, key: String) -> Dictionary:
+	var value: Variant = source.get(key, {})
+	return value if value is Dictionary else {}
 
 
 ## 走一格呼吸。rate、extra 是這個人自己的快慢與偶爾的深呼吸；boost 是開口說話前多吸的那一口（0~1）；speed 是跑動速度，跑過會喘一陣子。
@@ -209,8 +223,8 @@ func breathe(delta: float, style: StringName, rate: float, extra: float, boost: 
 		_style_left = STYLE_SETTLE
 	if _style_left > 0.0 or exertion > 0.0:
 		_style_left = STYLE_SETTLE if exertion > 0.0 else _style_left - delta
-		var want: Dictionary = _styles.get(style, CALM)
-		var winded: Dictionary = _styles.get(&"winded", CALM)
+		var want := _style(style)
+		var winded := _style(&"winded") if exertion > 0.0 else want
 		var tired := smoothstep(0.0, 1.0, exertion)
 		var blend := 1.0 - exp(-STYLE_BLEND * delta)
 		for key in STYLE_KEYS:
@@ -288,7 +302,14 @@ func step_skirts(delta: float, angles: Dictionary, speed: float, height: float) 
 	back = maxf(back, tilt) if back > -0.6 else back
 	front = minf(front, -tilt * 0.9)
 	front_hem = minf(front_hem, -tilt)
-	var goals := [front + drag * 0.3, front_hem + drag * 0.6, back, maxf(back * 0.7 + drag * 0.5, tilt)]
+	var back_hem := maxf(back * 0.7 + drag * 0.5, tilt)
+	# 坐在地上時後片墊在腿下往前鋪平，下擺也往前，不會折回來變成往下的尖角
+	if back < -0.6:
+		var on_floor := 1.0 - smoothstep(0.35, 0.6, height / _skirt_length)
+		var spread := -acos(clampf((height - SKIRT_CLEAR) * 0.3 / _skirt_length, 0.0, 1.0))
+		back = lerpf(back, minf(back, spread), on_floor)
+		back_hem = lerpf(back_hem, spread, on_floor)
+	var goals := [front + drag * 0.3, front_hem + drag * 0.6, back, back_hem]
 	var left := delta
 	while left > 0.0:
 		var h := minf(left, 1.0 / 60.0)
@@ -296,6 +317,9 @@ func step_skirts(delta: float, angles: Dictionary, speed: float, height: float) 
 			_skirt_speed[i] += ((float(goals[i]) - _skirt_angle[i]) * SKIRT_STIFFNESS - _skirt_speed[i] * SKIRT_DAMPING) * h
 			_skirt_angle[i] += _skirt_speed[i] * h
 		left -= h
+	# 後片躺平時的厚度比骨盆離地還多：布被身體壓著攤平，不穿到地板下
+	var flat := lerpf(1.0, clampf((height - SKIRT_CLEAR) / _skirt_back, SKIRT_FLAT, 1.0), absf(sin(_skirt_angle[2])))
+	_rig.bone(SoftBody.SKIRT_BACK[0]).scale = Vector2(flat, 1.0)
 	for i in 2:
 		var pair := SoftBody.SKIRT_FRONT if i == 0 else SoftBody.SKIRT_BACK
 		_rig.bone(pair[0]).rotation = _skirt_angle[i * 2] - hip

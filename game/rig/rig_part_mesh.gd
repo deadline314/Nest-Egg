@@ -16,6 +16,8 @@ const COLUMNS := 3
 const ZONE_ROWS := 3
 ## 粗細修正的程度：0＝純線性混合（關節縮腰），1＝完全維持原本粗細。實測 1.0 的膝與肘最像真的腿（內側的輕微折疊被貼圖本身的皺褶蓋住）。
 static var volume_keep := 1.0
+## 三角形索引 → [索引, 引擎要的多邊形清單]。同樣格數的零件內容都一樣，全部角色共用一份。
+static var _split: Dictionary[PackedInt32Array, Array] = {}
 ## 骨頭相對變換小於這個值就當作沒動。
 const EPSILON := 0.0005
 const WIDTH_EPSILON := 0.0001
@@ -157,7 +159,7 @@ func setup(p_texture: Texture2D, size: Vector2, pivot: Vector2, self_bone: Bone2
 			_triangles.append_array([i0, i1, i3, i0, i3, i2])
 	self.uv = uv
 	polygon = _rest_local
-	polygons = _split_triangles(_triangles)
+	_share_triangles()
 	_deformed = _rest_local.duplicate()
 	_last = Transform2D.IDENTITY
 	_last_root = Transform2D.IDENTITY
@@ -351,8 +353,12 @@ static func _same(a: Transform2D, b: Transform2D) -> bool:
 			and absf(a.y.x - b.y.x) < EPSILON and absf(a.y.y - b.y.y) < EPSILON
 
 
-static func _split_triangles(indices: PackedInt32Array) -> Array:
-	var result: Array = []
-	for t in range(0, indices.size(), 3):
-		result.append(PackedInt32Array([indices[t], indices[t + 1], indices[t + 2]]))
-	return result
+func _share_triangles() -> void:
+	if not _split.has(_triangles):
+		var result: Array = []
+		for t in range(0, _triangles.size(), 3):
+			result.append(PackedInt32Array([_triangles[t], _triangles[t + 1], _triangles[t + 2]]))
+		_split[_triangles] = [_triangles, result]
+	var shared: Array = _split[_triangles]
+	_triangles = shared[0]
+	polygons = shared[1]

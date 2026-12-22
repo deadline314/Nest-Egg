@@ -106,7 +106,16 @@ var _walk: WalkCycle
 var _walking := false
 var _walk_stride := 1.0
 var _turn_t := 1.0
-var _turn_from: Array[float] = [0.0, 0.0]
+var _arms_npc := true
+var _arms_mix := 0.0
+var _arms_from: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+var _turn_from: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]  ## 踏步前兩腳的位置（x 含骨盆的偏移，y＝離地）
+var _turn_angles: Array[float] = [0.0, 0.0]
+var _turn_carry := 0.0  ## 踏步開始那格，骨盆比新站姿低多少，踏完歸零
+var _turn_from_walk := false
+var _walk_shift := 0.0
+var _gait_offsets: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
+var _gait_angles: Array[float] = [0.0, 0.0]
 var _delta := 0.0
 var _speed := 0.0
 ## 腳在原地時的位置（相對各自髖關節）與骨盆下沉；起步、停下時從這裡接到步伐。
@@ -128,6 +137,9 @@ var _balance_gain := 0.85
 ## 正向運動學的快取：照父在前的順序排好的骨頭、父骨頭的序號、名稱。一格要重算好幾次，不要每次都查字典。
 var _chain_bones: Array[Bone2D] = []
 var _chain_names: Array[StringName] = []
+var _leg_turn := 0.0  ## 現在兩腿根部前後錯開多少
+var _all_links := PackedInt32Array()
+var _leg_links := PackedInt32Array()
 var _chain_parents := PackedInt32Array()
 var _chain_angles := PackedFloat32Array()
 var _chain_points := PackedVector2Array()
@@ -151,7 +163,9 @@ const STAND_REACH := 0.997
 const SETTLED_SAG_BLEND := 0.008
 const BALANCE_EVERY := 3  ## 全身重心幾格算一次；骨盆本來就慢慢移過去，不必每格算
 const LEG_LOCK_TIME := 1.1
-const STOP_BLEND_SPEED := 4.0
+const START_CYCLE := 0.31  ## 起步時步態從哪裡開始
+const ARM_EASE_TIME := 0.3
+const NPC_KNEEL_SPEED := 2.0
 const TURN_TIME := 0.4  ## 原地轉身：身體先轉，兩腳一前一後踏過去
 const TURN_DIP := 0.02  ## 踏步時膝蓋鬆多少（腿長比例）
 const TURN_LEAN := 0.09  ## 剛轉過去時上身還留在後面一點
@@ -227,6 +241,9 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 
 ## 走、跑、持武器等由人形動畫器處理的狀態：步伐換成人走路的樣子，並接上同一套呼吸與脊椎。
 func _moving_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> Dictionary:
+	_turn_t = 1.0
+	if _gait_w <= 0.0:
+		_phase = START_CYCLE * TAU  # 起步：前腳正踩在身體下面、後腳正要跨出去，和站著的樣子最接近，腳不用貼地滑過去
 	var phase := _phase
 	var pose := super._body_pose(delta, input, v, aim_angle)
 	_balance_x = lerpf(_balance_x, 0.0, 1.0 - exp(-6.0 * delta))
@@ -239,6 +256,13 @@ func _moving_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -
 		pose[SoftBody.UPPER_CHEST] = float(_walk.tune["shoulder"]) * 0.5 * cos(_phase * 2.0)
 		pose[&"hip"] = float(pose.get(&"hip", 0.0)) + float(_walk.tune["pelvis"]) * swing
 		pose[&"chest"] = float(pose[&"chest"]) - float(_walk.tune["pelvis"]) * swing
+	if input.crouching and pose.has(&"_hip_y"):
+		# 骨盆與膝蓋一起彎下去，不先掉一截
+		var down := _smoother(maxf(_kneel_w, _squat_support))
+		pose[&"_hip_y"] = float(pose[&"_hip_y"]) * down
+		for chain: Array in LEG_CHAINS:
+			for bone_name: StringName in chain:
+				pose[bone_name] = float(pose.get(bone_name, 0.0)) * down
 	if input.dead:
 		return pose
 	_body.breathe(delta, _body.style_for(input.npc_breath, &"", _rig.expression()), 1.0, 0.0, 0.0, v.x)
@@ -327,7 +351,7 @@ func _step_loop_and_overlays(data: Dictionary, mine: Dictionary, input: RigInput
 	_w_talk = move_toward(_w_talk, 1.0 if input.talking else 0.0, step)
 	_w_listen = move_toward(_w_listen, 1.0 if input.listening and not input.talking else 0.0, step)
 	_w_wave = move_toward(_w_wave, 1.0 if input.waving else 0.0, step * 0.7)
-	for entry: Array in [["talk", _w_talk], ["listen", _w_listen], ["wave", _w_wave]]:
+	for entry: Array in [["talk", _w_talk], ["listen", _w_listen], ["wave", _w_wave]] if _w_talk + _w_listen + _w_wave > 0.0 else []:
 		var weight: float = NpcGesture._smooth(entry[1])
 		if weight <= 0.0:
 			continue
@@ -336,9 +360,7 @@ func _step_loop_and_overlays(data: Dictionary, mine: Dictionary, input: RigInput
 		_add_bones(pose, overlay.get("bones", {}), weight)
 		_add_tracks(pose, overlay.get("tracks", []), weight * (float(mine["talk_amp"]) if talking else 1.0), 1.0, float(mine["talk_speed"]) if talking else 1.0)
 	# 餘勢與過衝：頭、軀幹、前臂追目標角度時帶一點彈性。
-	for bone_name: StringName in pose.keys():
-		if bone_name != &"_hip_x" and bone_name != &"_hip_y":
-			pose[bone_name] = _life.follow(bone_name, float(pose[bone_name]), delta)
+	_life.follow_pose(pose, delta)
 
 
 ## 提早結束指定的手勢（例如蹲下抱頭之後站起來）：從目前位置平順收回。
@@ -402,7 +424,9 @@ func _post_pose(delta: float, _input: RigInput) -> void:
 	var reach_ratio := float(_feet_last.get("reach", 0.98))
 	var sag := float(_feet_last.get("sag", 0.0)) * _leg_length
 	if _body != null and _use_npc:
-		sag += _step_turn(offsets, delta)
+		if _gait_w > 0.0:
+			_stop_walking()
+		sag += _step_turn(offsets, angles, delta)
 	# _place_feet 取「姿勢下沉」與「腳搆得到目標所需的下沉」較大的一個；起身時兩者交叉會讓骨盆突然停住（折角）。
 	# 這裡先用平滑的最大值，交叉處圓滑過渡（_place_feet 是主角也用的共用流程，不改它）。
 	var reach := _leg_length * reach_ratio
@@ -428,6 +452,10 @@ func _post_pose(delta: float, _input: RigInput) -> void:
 	for offset in offsets:
 		var need := _leg_length - offset.y - sqrt(maxf(0.0, reach * reach - offset.x * offset.x))
 		sag = _smooth_max(sag, need, sag_blend * _leg_length)
+	if _turn_t < 1.0 and _turn_from_walk:
+		if is_nan(_turn_carry):
+			_turn_carry = _walk_shift - sag
+		sag += _turn_carry * (1.0 - _smoother(_turn_t))
 	# 深蹲會碰到共用的下沉上限 GROUND_MAX_SHIFT：硬夾的話起身時骨盆要等下沉低於上限才突然開始動，這裡先平滑地靠近上限
 	sag = _soft_cap(sag, GROUND_MAX_SHIFT - 0.25, SHIFT_CAP_BLEND)
 	if _feet_w >= 1.0 or not _use_npc:
@@ -490,6 +518,9 @@ func _cache_chain() -> void:
 			_global_angle.erase(bone_name)
 			continue
 		index[bone_name] = _chain_bones.size()
+		_all_links.append(_chain_bones.size())
+		if bone_name in LEG_CHAINS[0] or bone_name in LEG_CHAINS[1]:
+			_leg_links.append(_chain_bones.size())
 		_chain_bones.append(_rig.bone(bone_name))
 		_chain_names.append(bone_name)
 		_chain_parents.append(int(index.get(_rig.parent_of(bone_name), -1)))
@@ -504,7 +535,19 @@ func _forward_kinematics() -> void:
 	if _chain_bones.is_empty():
 		super._forward_kinematics()
 		return
-	for i in _chain_bones.size():
+	_chain_kinematics(_all_links)
+
+
+## 腿以外的骨頭沒動，只重算腿。
+func _leg_kinematics() -> void:
+	if _chain_bones.is_empty():
+		super._leg_kinematics()
+	else:
+		_chain_kinematics(_leg_links)
+
+
+func _chain_kinematics(links: PackedInt32Array) -> void:
+	for i in links:
 		var bone := _chain_bones[i]
 		var parent := _chain_parents[i]
 		var angle := bone.rotation
@@ -519,6 +562,17 @@ func _forward_kinematics() -> void:
 		_global_pos[_chain_names[i]] = point
 
 
+## 只推動網格的骨頭（腹、胸廓、裙襬）沒有姿勢角度，不必寫。
+func _write_angles() -> void:
+	if _chain_bones.is_empty():
+		super._write_angles()
+		return
+	for i in _chain_bones.size():
+		_chain_bones[i].rotation = _angles[_chain_names[i]]
+	for bone_name: StringName in _overlay:
+		_rig.bone(bone_name).rotation += _overlay[bone_name]
+
+
 ## 骨頭角度套上去之後，再把呼吸、肩胛與骨盆左右擺寫到骨頭的位置上（同一格會重套好幾次，都從靜止值算起）。
 func _apply_body() -> void:
 	if _skip_apply:
@@ -529,6 +583,9 @@ func _apply_body() -> void:
 		return
 	_body.apply(float(_angles.get(SoftBody.UPPER_CHEST, 0.0)) + float(_overlay.get(SoftBody.UPPER_CHEST, 0.0)))
 	var turn := cos(_phase) * _gait_w * 0.028 * _leg_length if _walking or _gait_w > 0.0 else 0.0
+	if turn == _leg_turn:
+		return
+	_leg_turn = turn
 	for i in 2:
 		var root: StringName = LEG_CHAINS[i][0]
 		_rig.bone(root).position = _rig.rest(root) + Vector2(turn if i == 0 else -turn, 0.0)
@@ -538,6 +595,8 @@ func _apply_body() -> void:
 func _step_legs(stage_grounded: bool) -> void:
 	if _body == null or not (_walking or (_use_npc and _gait_w > 0.0)):
 		super._step_legs(stage_grounded)
+		if _body != null:
+			_note_step()
 		return
 	_cycle = fposmod(_phase / TAU, 1.0)
 	var w := smoothstep(0.0, 1.0, _gait_w)
@@ -554,14 +613,24 @@ func _step_legs(stage_grounded: bool) -> void:
 		_was_stance[i] = stance
 		var step := _walk.foot(p, _walk_stride, _leg_length, -_ground_y)
 		var at := _rest_offsets[i].lerp(Vector2(step.x, step.y), w)
-		if not _gait_on:
+		if w < 1.0:
 			at.y += sin(PI * w) * 0.05 * _leg_length * minf(1.0, absf(step.x - _rest_offsets[i].x) / (0.2 * _leg_length))
 		offsets.append(at)
 		angles.append(step.z * w)
 		sag = _smooth_max(sag, _leg_length - at.y - sqrt(maxf(0.0, reach * reach - at.x * at.x)), 0.03 * _leg_length)
 	_stance_known = _gait_on
 	_place_feet(offsets, angles, 1.0, lerpf(_rest_sag, sag, w), lerpf(STAND_REACH, float(_walk.tune["reach"]), w), false, _land_sag())
+	_note_step()
 	_body.set_twist(cos(_phase) * w)
+
+
+## 記下這一格兩腳實際踩在哪、骨盆多低；停下來時從這裡接著踏。
+func _note_step() -> void:
+	_walk_shift = _ground_shift
+	for i in 2:
+		var foot: Vector2 = _global_pos[LEG_CHAINS[i][2]]
+		_gait_offsets[i] = Vector2(foot.x - (_global_pos[LEG_CHAINS[i][0]] as Vector2).x, _ground_y - foot.y)
+		_gait_angles[i] = _global_angle[LEG_CHAINS[i][2]]
 
 
 func _drape_hems() -> void:
@@ -944,6 +1013,30 @@ static func breath_curve(phase: float) -> float:
 
 ## 手臂由姿勢直接決定（NPC 不握武器），只有人形動畫器處理的狀態才用 IK。
 func _solve_arms(input: RigInput, aim_angle: float) -> void:
+	_pose_arms(input, aim_angle)
+	if _body != null:
+		_ease_arms(input)
+
+
+## 站著與走路的手臂各有算法，換過去那一格手會跳；從換之前的角度接過來。
+func _ease_arms(input: RigInput) -> void:
+	if _use_npc != _arms_npc:
+		_arms_npc = _use_npc
+		_arms_mix = 1.0
+	_arms_mix = 0.0 if not _rig.weapon_def().is_empty() or input.melee_grip or input.dead else move_toward(_arms_mix, 0.0, _delta / ARM_EASE_TIME)
+	var w := _smoother(_arms_mix)
+	for i in 6:
+		var bone := _rig.bone(ARM_CHAINS[i / 3][i % 3])
+		if w > 0.0:
+			bone.rotation = lerp_angle(bone.rotation, _arms_from[i], w)
+		else:
+			_arms_from[i] = bone.rotation
+	if w > 0.0:
+		for chain: Array in ARM_CHAINS:
+			_forward_chain(chain)
+
+
+func _pose_arms(input: RigInput, aim_angle: float) -> void:
 	if _use_npc:
 		_rig.weapon_root().visible = false
 		if _head_cover > 0.001 and _global_pos.has(&"head"):
@@ -1091,6 +1184,16 @@ func _place_cover_hands() -> void:
 			hand.rotation = HAND_FOLLOWS_FOREARM + clampf(flex, -COVER_WRIST_FLEX, COVER_WRIST_FLEX)
 
 
+## 過場的跪下、站起約半秒；戰鬥的瞬間壓低用在演戲上太急。
+func _kneel_speed() -> float:
+	return super._kneel_speed() if _body == null else NPC_KNEEL_SPEED
+
+
+## 過場的人走得再慢也要踏步：戰鬥資料的門檻會讓慢走的人用站姿平移過去。
+func _walk_threshold(from_data: float) -> float:
+	return from_data if _body == null else 0.0
+
+
 ## 有連續身體的人一律用踩地的步伐，不看戰鬥動作資料有沒有開 grounding（多數 NPC 沒寫，走路會滑步）。
 func _has_grounded_gait() -> bool:
 	return _body != null or super._has_grounded_gait()
@@ -1103,33 +1206,44 @@ func _on_turned() -> void:
 	_hip_offset.x = -_hip_offset.x
 	for i in 2:
 		_rest_offsets[i].x = -_rest_offsets[i].x - 2.0 * _rig.rest(LEG_CHAINS[i][0]).x
-		_turn_from[i] = _rest_offsets[i].x + _hip_offset.x
+		_turn_from[i] = _rest_offsets[i] + Vector2(_hip_offset.x, 0.0)
+		_turn_angles[i] = 0.0
 	_balance_x = -_balance_x
 	_turn_t = 0.0
+	_turn_from_walk = false
 	_angles[&"chest"] = float(_angles.get(&"chest", 0.0)) - TURN_LEAN
 
 
-## 轉身踏步：遠的那隻腳先動，另一隻在它快落地時跟上。只有站著時才踏，坐、跪的人不動腳。
-func _step_turn(offsets: Array[Vector2], delta: float) -> float:
+## 走到停下：從這一步的腳開始，一腳一腳踏回站姿，不是兩腳同時貼地收回來。
+func _stop_walking() -> void:
+	for i in 2:
+		_turn_from[i] = _gait_offsets[i] + Vector2(_hip_offset.x, 0.0)
+		_turn_angles[i] = _gait_angles[i]
+	_turn_t = 0.0
+	_turn_from_walk = true
+	_turn_carry = NAN
+	_gait_w = 0.0
+	_stance_known = false
+
+
+## 踏步：在空中或比較遠的那隻腳先動，另一隻在它快落地時跟上。轉身只有站著時才踏，坐、跪的人不動腳。
+func _step_turn(offsets: Array[Vector2], angles: Array[float], delta: float) -> float:
 	if _turn_t >= 1.0:
 		return 0.0
 	_turn_t = minf(1.0, _turn_t + delta / TURN_TIME)
-	if _pose_now != &"stand" or posture_progress() < 1.0:
+	if not _turn_from_walk and (_pose_now != &"stand" or posture_progress() < 1.0):
 		_turn_t = 1.0
 		return 0.0
-	var from := [_turn_from[0] - _hip_offset.x, _turn_from[1] - _hip_offset.x]
-	var first := 0 if absf(offsets[0].x - from[0]) > absf(offsets[1].x - from[1]) else 1
+	var from := [_turn_from[0] - Vector2(_hip_offset.x, 0.0), _turn_from[1] - Vector2(_hip_offset.x, 0.0)]
+	var reach := [absf(offsets[0].x - from[0].x) + from[0].y * 4.0, absf(offsets[1].x - from[1].x) + from[1].y * 4.0]
+	var first := 0 if reach[0] > reach[1] else 1
 	for i in 2:
 		var u := clampf(_turn_t / 0.6 if i == first else (_turn_t - 0.4) / 0.6, 0.0, 1.0)
-		var far := minf(1.0, absf(offsets[i].x - from[i]) / (0.2 * _leg_length))
-		offsets[i].x = lerpf(from[i], offsets[i].x, _smoother(u))
-		offsets[i].y += pow(sin(PI * u), 2.0) * TURN_LIFT * _leg_length * far
+		var far := minf(1.0, absf(offsets[i].x - from[i].x) / (0.2 * _leg_length))
+		var lift := pow(sin(PI * u), 2.0) * TURN_LIFT * _leg_length * far
+		offsets[i] = from[i].lerp(offsets[i], _smoother(u)) + Vector2(0.0, lift)
+		angles[i] = lerpf(_turn_angles[i], angles[i], _smoother(u))
 	return pow(sin(PI * _turn_t), 2.0) * TURN_DIP * _leg_length
-
-
-## 停下時最後一步踏完約四分之一秒，兩腳不會一閃就並好；起步照舊。
-func _gait_blend_speed() -> float:
-	return STOP_BLEND_SPEED if _body != null and not _gait_on else super._gait_blend_speed()
 
 
 ## 是否由 NPC 動畫處理：沒在走動、沒蹲下（人形的蹲）、沒格擋、沒倒下、沒受傷、沒握武器、沒往上下瞄準。
@@ -1158,10 +1272,10 @@ func _raise_arms_from_standing(pose: Dictionary, data: Dictionary, gesture: Dict
 func _add_bones(pose: Dictionary, bones: Variant, weight: float) -> void:
 	if typeof(bones) != TYPE_DICTIONARY:
 		return
-	for key: Variant in (bones as Dictionary).keys():
-		var bone_name := StringName(str(key))
+	for key: Variant in bones:
+		var bone_name: StringName = key if key is StringName else StringName(str(key))
 		if pose.has(bone_name):
-			pose[bone_name] = float(pose[bone_name]) + float((bones as Dictionary)[key]) * weight
+			pose[bone_name] = float(pose[bone_name]) + float(bones[key]) * weight
 		elif not _warned("bone:" + str(key)):
 			push_error("[NpcAnimator] %s：動畫資料裡的骨頭不存在：%s" % [DATA_PATH, key])
 

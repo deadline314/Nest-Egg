@@ -13,6 +13,7 @@ const STAGE_FOOT_ALPHA := 0.7
 const LYING_POSES: Array[StringName] = [&"dead", &"lie", &"lie_pillow", &"lie_hurt", &"carried"]
 const POSES: PackedStringArray = ["idle", "walk", "run", "crouch", "aim_up", "block", "dead", "jump", "sit", "lean", "squat", "stoop", "wave", "listen", "rest", "kneel", "low_kneel", "kneel_both", "lie", "lie_pillow", "lie_hurt", "slump", "carried", "half_squat"]
 const BREATH_PERIOD := 3.2
+const ENTER_SETTLE := 1.0  ## 登場前先走這麼久，姿勢、裙襬與頭髮都擺定
 const MAX_PHASE := 10.0
 const WARM_UP_STEP := 0.1
 

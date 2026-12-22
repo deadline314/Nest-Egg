@@ -151,7 +151,9 @@ func apply(actor: CutsceneActor, delta: float) -> void:
 		return
 	var direction := parent.global_transform.basis_xform(Vector2.from_angle(angle))
 	var stage_point := actor.position + target if _actor_space else target
-	if not actor.rig.place_hand(hand, parent.to_global(stage_point), direction.angle(), smoothstep(0.0, 1.0, weight), _contact_offset, actor.reach_lean_limit()) and not _reported:
+	var placed := actor.rig.place_hand(hand, parent.to_global(stage_point), direction.angle(), smoothstep(0.0, 1.0, weight), _contact_offset, actor.reach_lean_limit())
+	# 手伸出去時身體可能還在彎下去：到位了還搆不到才算擺錯
+	if not placed and settled() and not _reported:
 		push_warning("[CutsceneReach] %s/%s cannot reach stage point %s; keeping original arm pose" % [actor.actor_id, hand, stage_point])
 		_reported = true
 	_published = true

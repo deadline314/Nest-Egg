@@ -19,6 +19,7 @@ const MAX_STEP := 1.0 / 60.0
 
 var _rng := RandomNumberGenerator.new()
 var _cfg: Dictionary = {}
+var _follow_bones: Array[StringName] = []
 var _skin := ""
 var _amount := 1.0
 var _tempo := 1.0
@@ -74,14 +75,17 @@ func setup(skin: String, defaults: Dictionary, overrides: Dictionary, gestures: 
 			_gestures = _with_gesture_poses(gestures, gesture_poses)
 	else:
 		RigLibrary.report_once("npc-gesture-poses:" + skin, "[NpcLife] art/motion/%s.json npc.life.gesture_poses must be an object." % skin)
-	_cfg = defaults.duplicate(true)
+	_cfg = defaults.duplicate()  # 只讀；沒有自己數字的段落直接用共用的那一份
 	for key: Variant in overrides.keys():
 		if key == "gesture_poses":
 			continue
 		if typeof(overrides[key]) == TYPE_DICTIONARY and typeof(_cfg.get(key)) == TYPE_DICTIONARY:
-			(_cfg[key] as Dictionary).merge(overrides[key], true)
+			_cfg[key] = (_cfg[key] as Dictionary).merged(overrides[key], true)
 		else:
 			_cfg[key] = overrides[key]
+	_follow_bones.clear()
+	for bone: Variant in _section("follow"):
+		_follow_bones.append(StringName(str(bone)))
 	_amount = maxf(0.0, float(_cfg.get("amount", 1.0)))
 	_tempo = maxf(0.2, float(_cfg.get("tempo", 1.0)))
 	_rng.seed = hash("%s:%d" % [skin, int(_cfg.get("seed", 0))])
@@ -390,6 +394,13 @@ func follow(bone: StringName, target: float, delta: float) -> float:
 	_spring_x[bone] = x
 	_spring_v[bone] = v
 	return x
+
+
+## 姿勢裡有彈簧的骨頭（follow 設定裡的那幾根）都追一格，其他不動。
+func follow_pose(pose: Dictionary, delta: float) -> void:
+	for bone in _follow_bones:
+		if pose.has(bone):
+			pose[bone] = follow(bone, float(pose[bone]), delta)
 
 
 ## 提早結束指定的手勢（從目前的位置與速度收回，不跳）；沒有在播放指定手勢時不動。

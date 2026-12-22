@@ -60,8 +60,17 @@ static func is_surface(bone_name: StringName) -> bool:
 	return bone_name == BELLY or bone_name == RIBS or SKIRT_FRONT.has(bone_name) or SKIRT_BACK.has(bone_name)
 
 
+## 這個外觀有沒有裙襬零件；沒有的人不必多帶四根骨頭。
+static func has_skirt(skin: Dictionary) -> bool:
+	var parts: Variant = skin.get("parts", [])
+	for entry: Variant in parts if parts is Array else []:
+		if entry is Dictionary and skirt_of(str(entry.get("name", entry.get("texture", "")))) != NONE:
+			return true
+	return false
+
+
 ## 補上骨頭的骨架定義（不改傳進來的那一份，它是共用快取）。
-static func extend(definition: Dictionary, skin_id: String) -> Dictionary:
+static func extend(definition: Dictionary, skin_id: String, skirted: bool) -> Dictionary:
 	var at := {&"": Vector2.ZERO}
 	for entry: Dictionary in definition["bones"]:
 		at[StringName(str(entry["name"]))] = RigLibrary.vec2(entry.get("pos")) + (at.get(StringName(str(entry.get("parent", ""))), Vector2.ZERO) as Vector2)
@@ -87,7 +96,7 @@ static func extend(definition: Dictionary, skin_id: String) -> Dictionary:
 			list.append(_bone(UPPER_CHEST, &"chest", upper - waist))
 			list.append(_bone(BELLY, &"chest", Vector2(belly[0], belly[1]) * length))
 			list.append(_bone(RIBS, UPPER_CHEST, Vector2(ribs[0], ribs[1]) * length))
-			for skirt: Array[StringName] in [SKIRT_FRONT, SKIRT_BACK]:
+			for skirt: Array[StringName] in [SKIRT_FRONT, SKIRT_BACK] if skirted else []:
 				list.append(_bone(skirt[0], &"hip", Vector2.ZERO))
 				list.append(_bone(skirt[1], skirt[0], knee))
 	var result := definition.duplicate()
