@@ -206,6 +206,7 @@ static var _block_hint_shown := false
 const PARRY_WINDOW_MIN := 0.14
 const PARRY_WINDOW_MAX := 0.22
 var _render_previous_position := Vector2.ZERO
+var _render_previous_muzzle := Vector2.ZERO
 var _render_sample_tick := -1
 var _guard_regen_delay_left := 0.0
 var _guard_lockout_left := 0.0
@@ -450,6 +451,7 @@ func _physics_process(delta: float) -> void:
 	if GameplayLock.is_locked() or get_tree().paused or _avoidance_held:
 		return
 	_render_previous_position = global_position
+	_render_previous_muzzle = muzzle_position()
 	_render_sample_tick = Engine.get_physics_frames()
 	# 自己的光依場景亮度自動調暗，白色頭髮不被泛光吃掉（LightKit.player_light_for，NE-213）。
 	_set_concealed(HidingSpot.conceals(self))
@@ -837,7 +839,7 @@ func _try_fire() -> void:
 	aim_bloom = minf(1.0, aim_bloom + weapon.bloom_per_shot)
 	# 射擊手感：槍口閃光 + 光源 + 鏡頭反向後座 + 彈殼 + 音效。
 	var look := GunFx.look_for(weapon.projectile)
-	WeaponSystem.muzzle_feedback(weapon, muzzle, direction, muzzle_position)
+	WeaponSystem.muzzle_feedback(weapon, muzzle, direction, drawn_muzzle)
 	_weapon_light.fired()
 	if weapon.ejects_casing:
 		Fx.casing(muzzle - direction * CASING_PORT, facing, look)
@@ -1143,6 +1145,14 @@ func presentation_position() -> Vector2:
 	if _render_sample_tick != Engine.get_physics_frames() or not is_physics_interpolated_and_enabled():
 		return current
 	return _render_previous_position.lerp(current, Engine.get_physics_interpolation_fraction())
+
+
+## 畫面上的槍口：槍身畫在兩個物理格之間，直接用 muzzle_position() 會比畫出來的槍早一格（後座大的槍火焰會離開槍口）。
+func drawn_muzzle() -> Vector2:
+	var current := muzzle_position()
+	if _render_sample_tick != Engine.get_physics_frames() or not is_physics_interpolated_and_enabled():
+		return current
+	return _render_previous_muzzle.lerp(current, Engine.get_physics_interpolation_fraction())
 
 
 ## Skip the presentation trail when gameplay relocates the player instantly.

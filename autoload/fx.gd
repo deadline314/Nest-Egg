@@ -643,7 +643,7 @@ func _explosion_visual(position: Vector2, radius: float, color: Color) -> bool:
 		_glow.emit_ex(Vector2(position.x + reach * 0.5, floor_y), Vector2(1.0, 0.0), BLAST_FIRE_TIME, VfxAtlas.Cell.GLOW, r * 0.2, r * 0.1,
 				Color(color.r, color.g * 0.7, color.b * 0.4, 0.4 * Settings.flash_scale()), Color(color.r, color.g * 0.5, color.b * 0.3, 0.0), 0.0, 0.0, 0.0, 0.0, reach, 0.0, 0.3)
 		_blast_ground(Vector2(position.x, floor_y), r)
-	sparks(position, color, 9, r * 7.0, 0.35)
+	sparks(position, color, 9, r * 7.0, 0.35, Vector2.UP if grounded else Vector2.ZERO, PI * 0.9)
 	embers(position, color, 5, r * 1.0, 0.9, r * 0.4)
 	GunFx.chips(BLAST_DEBRIS, _particle_count(6), position, Vector2.UP, color)
 	if not grounded and LightQuality.tier() != LightQuality.Tier.LOW:  # 貼地的爆炸由推開的塵土交代
