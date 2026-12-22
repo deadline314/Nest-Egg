@@ -1,4 +1,4 @@
-"""部件貼圖上重畫的小塊（BG-139）：噴漆、販賣機的罐子與價格燈、洗淡的墨痕、換固有色、去掉黏在部件外面的背景。
+"""部件貼圖上重畫的小塊（BG-139）：噴漆、販賣機的罐子與價格燈、洗淡的墨痕、換固有色、提亮暗部、去掉黏在部件外面的背景。
 clean_art_text.py 的步驟寫 "paint": {"kind": …} 就會用到；全部由座標與亂數種子決定，重跑結果一致。
 每一種都收 [貼圖, 自發光或 None]（RGBA uint8），回傳同樣的兩張；座標是貼圖像素。"""
 from __future__ import annotations
@@ -184,6 +184,17 @@ def regrade(layers: list, spec: dict) -> list:
     return [_blend(picture, (tone * shade).clip(0, 255), chosen.astype(float)), glow]
 
 
+def lift(layers: list, spec: dict) -> list:
+    """暗部提亮、固有色不變：畫得太黑、在昏暗的房間裡和牆糊在一起的部件用。gamma 小於 1 越小越亮，亮部幾乎不動。"""
+    picture, glow = layers
+    shape = picture.shape[:2]
+    area = _polys(shape, spec["polys"]) if spec.get("polys") else np.ones(shape)
+    if glow is not None and glow.shape[:2] == shape:  # 發光的地方照舊
+        area = area * (glow[..., 3] <= 16)
+    level = cv2.cvtColor(np.ascontiguousarray(picture[..., :3]), cv2.COLOR_RGB2GRAY).astype(float).clip(6, 255) / 255
+    return [_blend(picture, (picture[..., :3] * level[..., None] ** (spec["gamma"] - 1.0)).clip(0, 255), area), glow]
+
+
 def screen(layers: list, spec: dict) -> list:
     """老舊的發光看板：erase 是畫面上要清掉的字（之後由遊戲用字型畫），用四周的底色補平；hue 範圍的底色換成 tone；
     整面依 level 調暗；seams 是燈板的接縫間隔；dead 是壞掉不亮的燈板 [欄, 列]（從畫面左上角數）。貼圖與自發光一起改。"""
@@ -260,7 +271,7 @@ def torn(layers: list, spec: dict) -> list:
     return [picture, glow]
 
 
-KINDS = {"torn": torn, "screen": screen, "spray": spray, "cans": cans, "smudge": smudge, "regrade": regrade, "cutout": cutout}
+KINDS = {"torn": torn, "screen": screen, "spray": spray, "cans": cans, "smudge": smudge, "regrade": regrade, "lift": lift, "cutout": cutout}
 
 
 def paint(layers: list, spec: dict) -> list:

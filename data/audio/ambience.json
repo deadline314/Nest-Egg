@@ -266,6 +266,16 @@
     "volume_db": -16
    }
   ],
+  "pawnshop_blackout": [
+   {
+    "sound": "amb_rain_light",
+    "volume_db": -10
+   },
+   {
+    "sound": "amb_city_night",
+    "volume_db": -16
+   }
+  ],
   "power_room": [
    {
     "sound": "amb_generator",

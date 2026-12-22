@@ -25085,6 +25085,28 @@
     "harbor_street__rebirth_billboard_glow.png": "84102187b1ddbd6e03529cd2b6d6c8d55564ab33381703de1a9fcec484b1f6a4",
     "harbor_street__rebirth_billboard_n.png": "a03192ef9f3bcea96db20c768912782a1867e1ce31d670897d7a17d298db8733"
    }
+  },
+  "yong_hideout__banker_desk": {
+   "texture": "art/environment/scene_props/yong_hideout/yong_hideout__banker_desk.png",
+   "source_sha256": "4a4cbd0b11096a7344c49848085f80e12111546489c7a5beccbe5841fc013999",
+   "source_commit": "9ea1e78b10b5",
+   "steps": [
+    {
+     "name": "wood",
+     "polys": [],
+     "paint": {
+      "kind": "lift",
+      "gamma": 0.6
+     },
+     "record": {
+      "pixels_sha256": "6177e5915b2753d937725ec2deabfff5cfb049d3cde45355eb9a275236285eaf"
+     }
+    }
+   ],
+   "result_sha256": {
+    "yong_hideout__banker_desk.png": "6b1406198e6fb4040b40acc60bae7b8c15d2944ce446b43fb4e2433d11bf6e71",
+    "yong_hideout__banker_desk_n.png": "ea529d5b372b10fe7766df3013fbb731e9af7e70acef2b0366c2aa67c233dfc7"
+   }
   }
  }
 }

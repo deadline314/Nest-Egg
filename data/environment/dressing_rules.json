@@ -182,6 +182,7 @@
  },
  "families": {
   "harbor_street": "street",
+  "flood_street": "street",
   "anchor_phone_booth": "street",
   "rain_chase_alley": "street",
   "sunlit_district": "street",
@@ -414,6 +415,8 @@
    "harbor_street__umbrella_stand": "復原館門口的傘架"
   },
   "hideout": {
+   "gate_hall__waiting_bench": "二樓前室等門開的塑膠椅（BG-140）",
+   "harbor_street__umbrella_stand": "來還錢的人放傘的地方（BG-140）",
    "ch2_medic_transport__loader_body": "帳房裡的裝卸機（第二章 S13 過場舞台：鷺被長臂掃中的那台）",
    "ch2_medic_transport__vent_window": "帳房牆上的通風窗（第二章 S13 過場舞台）",
    "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
@@ -421,6 +424,7 @@
    "common__unsent_dunning_letters": "暗櫃裡的催收單（劇情收藏）"
   },
   "warehouse": {
+   "night_harbor__fishing_nets_pile": "雨棚底下晾著的漁網（BG-140）",
    "harbor_street__pole_wire_knot": "裝卸間外的電線桿",
    "pallet_stack": "靠牆堆的棧板（BG-124：貨與搬運）",
    "crates_stack": "靠牆堆的貨箱（BG-124）",
@@ -450,6 +454,7 @@
    "recording_booth__reel_recorder": "原帳辦公室檔案櫃上的錄音機（第四章劇情）"
   },
   "outdoor_works": {
+   "basement_door__fuse_box": "維修層牆上的舊電箱：電從這裡分出去（BG-140）",
    "anchor_phone_booth__phone_booth": "電話亭（存檔點）",
    "anchor_phone_booth__phone_booth_warm": "電話亭（存檔點，第五章暖燈）",
    "clinic__public_rate_poster": "夾層通道的宣導海報",
@@ -457,6 +462,8 @@
    "harbor_plaza__lift_control_box": "貨梯控制箱"
   },
   "factory": {
+   "rain_chase_alley__wall_pipe_run": "清洗帶牆上的給水管（BG-140）",
+   "basement_door__junk_pile": "清洗工人留下的雨靴與水桶（BG-140）",
    "common__taped_duty_roster": "泵室值班櫃上的值班表（劇情）",
    "common__staff_badge": "欄杆邊的識別證（劇情）",
    "factory_office__bulletin_board": "安全臺的公告欄",
@@ -589,6 +596,14 @@
   "dock_warehouse__float_drum_crate": "floor_item",
   "dock_warehouse__floor_switch_plate": "decal",
   "dock_warehouse__hoist_chain": "hanging",
+  "flood_street__sandbag_wall": "barrier",
+  "rain_chase_alley__pallet_pile": "floor_item",
+  "basement_door__fuse_box": "wall_decor",
+  "rain_chase_alley__wall_pipe_run": "wall_decor",
+  "basement_door__junk_pile": "floor_item",
+  "factory_office__toppled_chair": "seat",
+  "nursing_ward__folded_wheelchair": "seat",
+  "night_harbor__fishing_nets_pile": "floor_item",
   "dock_warehouse__open_container": "structure",
   "dock_warehouse__rotating_beacon": "floor_sign",
   "dock_warehouse__searchlight_post": "pole",

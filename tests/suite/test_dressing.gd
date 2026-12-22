@@ -12,7 +12,7 @@ func run() -> void:
 	_test_registry(rules)
 	var result := DressingAudit.run(rules)
 	print("[Dressing] 檢查 %d 件，問題 %d 件；還沒總檢：%s" % [result["counted"], (result["problems"] as Array).size(), rules.get("pending", [])])
-	check((result["problems"] as Array).is_empty(), "every audited area follows the dressing rules:\n%s" % DressingAudit.format(result["problems"]))
+	check((result["problems"] as Array).is_empty(), "every audited area follows the dressing rules: %s" % DressingAudit.format(result["problems"]).replace("\n", " / "))   # 一行印完：CI 的摘要只留失敗那一行，區名和規則要在上面
 	_test_controls(rules)
 	# 進度：連還沒總檢的章節一起掃，印出來給總檢的人看（不算失敗）。
 	var everything := rules.duplicate(true)
