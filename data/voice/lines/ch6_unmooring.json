@@ -74,6 +74,23 @@
    ["ch6_t_ali_protective_arrival_01","那個人走了，她也走了，傘留在這裡。她說想一個人靜一下。","あいつは帰ったよ。あの子も出てった、傘だけ置いて。一人で静かにしたいんだって。","That man's gone. So is she. Left her umbrella here. Said she wants to be by herself a while.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
    ["ch6_t_ali_protective_arrival_02","傘幫她留著。……跟她說我來過。","傘、取っといてあげて。……私が来たって伝えて。","Hold on to it for her. ...Tell her I came by.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
+  "ch6_t_roof_open": [
+   ["ch6_t_roof_open_01","我是這裡的守衛長。請先離開樓梯，天線旁邊沒有護欄。","ここの守衛長です。まず階段から離れてください。アンテナの横には手すりがありません。","I'm head of security. Please step off the stairs first. There's no railing by the antenna.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_roof_open_02","椅子上那位是誰？","あの椅子の人は、誰？","Who's that in the chair?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_roof_open_03","她是我母親。第二，請妳退到門外。","私の母です。二つ目に、扉の外まで下がってください。","She's my mother. Second, please step back outside the door.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_roof_refuse": [
+   ["ch6_t_roof_refuse_01","媽，這次我自己按。妳先坐好。","母さん、今度は自分で押すよ。座ってて。","Ma, I'll press it myself this time. You stay seated.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_roof_ladder_cut_before": [
+   ["ch6_t_roof_ladder_cut_before_01","梯子開了。你們誰上來一下，這裡有位阿姨。","はしご、開いたよ。誰か上がってきて。おばさんが一人いるんだ。","The ladder's open. Somebody come up here. There's a lady who needs help.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_roof_ladder_cut_after": [
+   ["ch6_t_roof_ladder_cut_after_01","梯子開了。你們誰上來一下，這裡有位阿姨。","はしご、開いたよ。誰か上がってきて。おばさんが一人いるんだ。","The ladder's open. Somebody come up here. There's a lady who needs help.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_roof_ladder_refused": [
+   ["ch6_t_roof_ladder_refused_01","梯子開了。你們誰上來一下，這裡有位阿姨。","はしご、開いたよ。誰か上がってきて。おばさんが一人いるんだ。","The ladder's open. Somebody come up here. There's a lady who needs help.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch6_t_broadcast_result_complete": [
    ["ch6_t_broadcast_result_complete_01","三頁都念完了。要問自己那一筆的人，到廣場來。","三枚、読み終わりました。自分の記録を尋ねたい方は、広場へ。","Three pages, all read. If you want to ask about your own entry, come to the plaza.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
