@@ -269,9 +269,10 @@ func _build_layout() -> void:
 func _make_tab_button(index: int, width: float) -> TagButton:
 	var button := TagButton.new()
 	button.toggle_mode = false
+	button.text_only = true
 	button.focus_mode = Control.FOCUS_NONE
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	button.text_margin = 11.0
+	button.text_margin = 4.0
 	button.text_margin_right = 4.0
 	button.hang_drop = TAB_DROPS[index % TAB_DROPS.size()]
 	button.custom_minimum_size = Vector2(width, TAB_HEIGHT + button.hang_drop)

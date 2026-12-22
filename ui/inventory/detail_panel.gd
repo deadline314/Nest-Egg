@@ -125,19 +125,14 @@ func _ready() -> void:
 	_layout.visible = false
 
 
-const CUT := 10.0
 ## 標題帶的高度（各語言一致）。
 const TITLE_HEIGHT := 19.0
 
 
 func _draw() -> void:
-	var sheet := _sheet_points(Rect2(Vector2.ZERO, size))
-	CollageShapes.draw_shape(self, sheet, Color(UiStyle.color(&"panel"), float(UiStyle.value("frame", "panel_alpha"))), UiStyle.color(&"line"), 1.0)
-
-
-func _sheet_points(rect: Rect2) -> PackedVector2Array:
-	return PackedVector2Array([rect.position, Vector2(rect.end.x - CUT, rect.position.y), Vector2(rect.end.x, rect.position.y + CUT),
-		rect.end, Vector2(rect.position.x + CUT, rect.end.y), Vector2(rect.position.x, rect.end.y - CUT)])
+	# 詳情不加框：左緣一條往下淡出的細線和清單分開。
+	var line := UiStyle.color(&"line")
+	draw_polyline_colors(PackedVector2Array([Vector2(0.5, 0), Vector2(0.5, size.y)]), PackedColorArray([line, Color(line, 0.0)]), 1.0)
 
 
 ## 顯示一個項目；animate = true 時圖示彈出、內容淡入。entry 為 null 時顯示 empty_text。

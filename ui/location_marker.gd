@@ -1,9 +1,10 @@
 class_name LocationMarker
 extends CanvasLayer
-## 地點標示：進入一個地點時，右下角像雙語路牌的一小塊標示淡入、停留、淡出後自行釋放。
+## 地點標示：進入一個地點時，左下角像雙語路牌的一小塊標示淡入、停留、淡出後自行釋放。
 ## 一條霓虹細軌由上往下畫出來，地名（標題字體）接著淡入，下面一行是另一種語言的地名；
-## 後面只有往左淡掉的暗色襯底，沒有方框。回訪時只顯示地名、較小、停留較短。
-## 右下角是可走地面以下的地層，角色、敵人、子彈與世界提示都在地面之上；左上角是任務目標、左下角是武器列。
+## 後面只有往外淡掉的暗色襯底，沒有方框。回訪時只顯示地名、較小、停留較短。
+## 下緣是可走地面以下的地層，角色、敵人、子彈與世界提示都在地面之上。角落版面的右下是武器儀表，所以標示放左下；
+## 舊的主角身旁版面左下是武器欄，標示放右下（left_side 決定，其餘左右對稱）。
 ## 不擋輸入；暫停、背包、通訊與任何蓋住遊戲的畫面（死亡畫面、提示…）出現時凍結並藏起來；「減少動態」時不滑動、不畫軌，只淡入淡出。
 
 signal finished
@@ -16,11 +17,11 @@ const SUB_DELAY := 0.22
 const HOLD_FIRST := 2.8
 const HOLD_REVISIT := 1.4
 const FADE_OUT := 0.9
-## 地名淡入時從右邊滑進來的距離（畫面像素）。
+## 地名淡入時從外側滑進來的距離（畫面像素）。
 const SLIDE := 6.0
-## 版面（畫面像素）：右緣和右下角的操作說明對齊（hud.gd 的操作說明右緣離畫面 12、上緣離底邊 34），
+## 版面（畫面像素）：外緣和同一側的操作說明對齊（hud.gd 的操作說明離畫面邊 12、上緣離底邊 34），
 ## 標示下緣固定在操作說明上方 10 像素，兩者看起來是上下兩塊、不是疊在一起。
-const MARGIN_RIGHT := 12.0
+const MARGIN_SIDE := 12.0
 const CONTROLS_TOP := 34.0
 const CONTROLS_GAP := 10.0
 const MARGIN_BOTTOM := CONTROLS_TOP + CONTROLS_GAP
@@ -49,6 +50,7 @@ const NOTE_PATTERN := "^(.+?)\\s*[（(]([^）)]+)[）)]\\s*$"
 var place_name := ""
 var secondary := ""
 var revisit := false
+var left_side := HudRules.corner_layout()
 
 var _root: Control
 var _art: _Art
@@ -118,10 +120,10 @@ func _ready() -> void:
 	_slider.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_slider)
 	_column = VBoxContainer.new()
-	_column.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	_column.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_column.set_anchors_preset(Control.PRESET_BOTTOM_LEFT if left_side else Control.PRESET_BOTTOM_RIGHT)
+	_column.grow_horizontal = Control.GROW_DIRECTION_END if left_side else Control.GROW_DIRECTION_BEGIN
 	_column.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_column.offset_right = -(MARGIN_RIGHT + RAIL_WIDTH + RAIL_GAP)
+	_column.offset_right = (MARGIN_SIDE + RAIL_WIDTH + RAIL_GAP) * (1.0 if left_side else -1.0)
 	_column.offset_bottom = -MARGIN_BOTTOM
 	_column.offset_left = _column.offset_right
 	_column.offset_top = _column.offset_bottom
@@ -129,7 +131,7 @@ func _ready() -> void:
 	_column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_slider.add_child(_column)
 	_name_row = HBoxContainer.new()
-	_name_row.alignment = BoxContainer.ALIGNMENT_END
+	_name_row.alignment = BoxContainer.ALIGNMENT_BEGIN if left_side else BoxContainer.ALIGNMENT_END
 	_name_row.add_theme_constant_override(&"separation", 6)
 	_name_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_column.add_child(_name_row)
@@ -143,7 +145,7 @@ func _ready() -> void:
 	_note_label.size_flags_vertical = Control.SIZE_SHRINK_END
 	_note_label.visible = not parts[1].is_empty()
 	_name_row.add_child(_note_label)
-	_sub_label = UiKit.styled(secondary, &"label", SUB_COLOR, HORIZONTAL_ALIGNMENT_RIGHT)
+	_sub_label = UiKit.styled(secondary, &"label", SUB_COLOR, HORIZONTAL_ALIGNMENT_LEFT if left_side else HORIZONTAL_ALIGNMENT_RIGHT)
 	_sub_label.visible = not revisit and not secondary.is_empty()
 	_column.add_child(_sub_label)
 	PromptLayout.add_obstacle(self, prompt_obstacle_rect)
@@ -182,7 +184,7 @@ func _set_rail(value: float) -> void:
 
 func _set_text(value: float) -> void:
 	_text_alpha = value
-	_slide = 0.0 if Settings.get_reduce_ui_motion() else (1.0 - value) * SLIDE
+	_slide = 0.0 if Settings.get_reduce_ui_motion() else (1.0 - value) * (-SLIDE if left_side else SLIDE)
 	if is_instance_valid(_name_row):
 		_name_row.modulate.a = value
 	if is_instance_valid(_slider):
@@ -224,17 +226,21 @@ func is_showing() -> bool:
 	return presentation_alpha() > 0.01
 
 
-## 整塊標示在畫面上的範圍（畫面像素）：細軌到文字右緣，加上襯底。
+## 整塊標示在畫面上的範圍（畫面像素）：細軌到文字外緣，加上襯底。
 func screen_rect() -> Rect2:
 	if not is_instance_valid(_column):
 		return Rect2()
 	var text_rect := _column.get_rect()
+	if left_side:
+		return Rect2(rail_x(), text_rect.position.y, text_rect.end.x - rail_x(), text_rect.size.y).grow_individual(0, 2, 6, 2)
 	return Rect2(text_rect.position, Vector2(rail_x() + RAIL_WIDTH - text_rect.position.x, text_rect.size.y)).grow_individual(6, 2, 0, 2)
 
 
-## 細軌的 x（畫面像素）：跟著畫面寬度靠右。
+## 細軌的 x（畫面像素）：貼著所在那一側的外緣。
 func rail_x() -> float:
-	return (_root.size.x if is_instance_valid(_root) else 640.0) - MARGIN_RIGHT - RAIL_WIDTH
+	if left_side:
+		return MARGIN_SIDE
+	return (_root.size.x if is_instance_valid(_root) else 640.0) - MARGIN_SIDE - RAIL_WIDTH
 
 
 func prompt_obstacle_rect() -> Rect2:
@@ -288,7 +294,7 @@ func _done() -> void:
 	queue_free()
 
 
-## 細軌與往左淡掉的暗色襯底；只在動畫進行時重畫。
+## 細軌與往外淡掉的暗色襯底；只在動畫進行時重畫。
 class _Art extends Control:
 	var marker: LocationMarker
 	static var _wash: GradientTexture2D
@@ -303,23 +309,27 @@ class _Art extends Control:
 		var top := area.position.y
 		var full := area.size.y
 		var text := marker._text_alpha
-		# 襯底：細軌那一側最深，往左越過文字一段距離才完全透明；只跟著地名淡入。
+		# 襯底：細軌那一側最深，越過文字一段距離才完全透明；只跟著地名淡入。漸層圖是左透明右不透明，標示在左側時水平翻轉。
 		if text > 0.0:
-			var left := area.position.x - LocationMarker.WASH_REACH
-			var wash := Rect2(Vector2(left, top), Vector2(rail_x - left, full))
+			var reach := area.size.x + LocationMarker.WASH_REACH - LocationMarker.RAIL_WIDTH
+			if marker.left_side:
+				draw_set_transform(Vector2(rail_x * 2.0 + LocationMarker.RAIL_WIDTH, 0.0), 0.0, Vector2(-1.0, 1.0))
+			var left := rail_x - reach
+			var wash := Rect2(Vector2(left, top), Vector2(reach, full))
 			draw_texture_rect(_wash_texture(), wash, false, Color(LocationMarker.WASH_COLOR, LocationMarker.WASH_ALPHA * text))
 			var y := top + 1.0
 			while y < top + full:
-				# 掃描線用同一張漸層，跟襯底一起往左淡掉，不留硬邊。
+				# 掃描線用同一張漸層，跟襯底一起淡掉，不留硬邊。
 				draw_texture_rect(_wash_texture(), Rect2(Vector2(left, y), Vector2(wash.size.x - 2.0, 1.0)), false, Color(Palette.CYAN, LocationMarker.SCAN_ALPHA * text))
 				y += LocationMarker.SCAN_STEP
-		# 細軌：由上往下畫出來；頂端一小段往左的短橫，像路牌的掛架。
+			draw_set_transform(Vector2.ZERO)
+		# 細軌：由上往下畫出來；頂端一小段往內的短橫，像路牌的掛架。
 		var rail_len := full * marker._rail
 		if rail_len > 0.5:
 			var rail_color := LightKit.glow(Palette.CYAN, 1.15)
 			draw_rect(Rect2(Vector2(rail_x, top), Vector2(LocationMarker.RAIL_WIDTH, rail_len)), rail_color)
 			var tick := 5.0 * marker._rail
-			draw_rect(Rect2(Vector2(rail_x + LocationMarker.RAIL_WIDTH - tick, top), Vector2(tick, 1.0)), rail_color)
+			draw_rect(Rect2(Vector2(rail_x if marker.left_side else rail_x + LocationMarker.RAIL_WIDTH - tick, top), Vector2(tick, 1.0)), rail_color)
 
 	## 左透明、右不透明的白色橫向漸層（畫時再染成襯底或掃描線的顏色），所有標示共用一張。
 	static func _wash_texture() -> GradientTexture2D:

@@ -28,11 +28,12 @@ static func attach(scope: Control, where := Placement.BOTTOM_CENTER, anchor: Con
 	if (where == Placement.BELOW or where == Placement.INLINE) and anchor == null:
 		push_error("[FocusHintBar] %s：BELOW／INLINE 需要指定面板或容器，改放底部置中" % scope.name)
 		bar.placement = Placement.BOTTOM_CENTER
-	if bar.placement == Placement.INLINE:
-		# 放在按鈕旁時不加框，避免看起來像另一顆按鈕。
+	if bar.placement == Placement.INLINE or bar.placement == Placement.BELOW:
+		# 放在按鈕旁或選單下方時不加框，避免看起來像另一顆按鈕。
 		bar.add_theme_stylebox_override(&"panel", StyleBoxEmpty.new())
 		bar._label.theme_type_variation = &""
 		bar._label.add_theme_color_override(&"font_color", Palette.UI_MUTED)
+	if bar.placement == Placement.INLINE:
 		anchor.add_child(bar)
 	else:
 		scope.add_child(bar)

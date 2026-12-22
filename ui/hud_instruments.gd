@@ -20,6 +20,7 @@ const MAX_PIPS := 12
 const WEAPON_RIGHT := 640.0 - MARGIN
 const WEAPON_BOTTOM := 360.0 - MARGIN
 const WEAPON_WIDTH := 150.0
+const WEAPON_AREA := Rect2(WEAPON_RIGHT - WEAPON_WIDTH - 40.0, WEAPON_BOTTOM - 72.0, WEAPON_WIDTH + 40.0, 72.0)
 const AMMO_SIZE := 30
 const LOW_RATIO := 0.25
 const LOST_TIME := 0.45
@@ -299,5 +300,5 @@ func occupied_rects() -> Dictionary:
 	if max_health > 0:
 		out["vitals"] = Rect2(VITALS_ORIGIN, Vector2(NUMBER_BLOCK.x + 4.0 + mini(max_health, MAX_PIPS) * (PIP.x + PIP_GAP), 30.0))
 	if weapon != null:
-		out["weapon"] = Rect2(Vector2(WEAPON_RIGHT - WEAPON_WIDTH - 40.0, WEAPON_BOTTOM - 72.0), Vector2(WEAPON_WIDTH + 40.0, 72.0))
+		out["weapon"] = WEAPON_AREA
 	return out

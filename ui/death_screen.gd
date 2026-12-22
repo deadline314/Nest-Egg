@@ -11,7 +11,6 @@ const NOISE_SHADER := "res://ui/transition/transition.gdshader"
 const NOISE_TIME := 0.45
 ## Mandatory explanation is brief; the original sequence stays available to read.
 const BRIEF_MANDATORY_MAX := 1.2
-const CARD_OPEN_TIME := 0.28
 const CARD_WIDTH := 380.0
 const VERTICAL_INSET := 6.0
 const COPY := {
@@ -157,7 +156,7 @@ func _fit_file_height(frame: Control, recovery: Control, file: Control) -> void:
 
 
 func _make_file_card() -> Control:
-	var panel := UiPanel.new(_text("codex") % int(_card.get("number", 0)), Palette.WARNING)
+	var panel := UiPanel.new(_text("codex") % int(_card.get("number", 0)), Palette.WARNING, "", UiPanel.LOOK_OPEN)
 	if bool(_card.get("is_new", false)):
 		panel.body.add_child(UiKit.label(_text("new"), UiKit.FS_BODY, Palette.NEON_YELLOW))
 	var title := UiKit.heavy(UiKit.label(str(_card.get("title", "???")), UiKit.FS_TITLE, Palette.UI_TEXT)) as Label
@@ -177,18 +176,9 @@ func _make_file_card() -> Control:
 	return panel
 
 
-## 檔案卡展開：以上緣為軸從壓扁展開。
+## 檔案內容進場：標題之後淡入並往右滑一小段（和其他選單同一種，UI_SYSTEM.md「動態」）。
 func _open_card(card: Control) -> void:
-	if Settings.get_reduce_ui_motion():
-		card.scale = Vector2.ONE
-		card.modulate = Color.WHITE
-		return
-	card.pivot_offset_ratio = Vector2(0.5, 0.0)
-	card.scale = Vector2(1.0, 0.05)
-	card.modulate.a = 0.0
-	var tween := card.create_tween().set_parallel(true)
-	tween.tween_property(card, "scale:y", 1.0, CARD_OPEN_TIME).set_delay(0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(card, "modulate:a", 1.0, UiStyle.duration("enter")).set_delay(UiStyle.duration("emphasis"))
+	UiMotion.stagger_in([card], UiMotion.STEP, UiMotion.DISTANCE, UiStyle.duration("emphasis"))
 
 
 ## 進入時的回溯（NE-472）：和死亡重來的轉場同一種語言——冷色、追蹤線、從下往上讓出；減少動態時直接出現、減少閃光時單純淡入。

@@ -70,6 +70,9 @@ func _ready() -> void:
 		var button := UiKit.button(entry[0], select_tab.bind(_tabs.size()), entry[1])
 		button.toggle_mode = true
 		button.button_group = group
+		button.theme_type_variation = &"TabButton"
+		(button as UiButton).show_marker = false
+		button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		button.custom_minimum_size.x = 110
 		tabs.add_child(button)
 		_tabs.append(button)
@@ -220,7 +223,7 @@ func _apply_wall_focus_layout(scroll: ScrollContainer, view_size: Vector2, minim
 
 func _build_detail() -> Control:
 	# 卡片編號與名稱就在面板裡，不另放「詳情」標題（沒有資訊的小標）。
-	var panel := UiPanel.new("", Palette.WARNING)
+	var panel := UiPanel.new("", Palette.WARNING, "", UiPanel.LOOK_OPEN)
 	panel.custom_minimum_size = Vector2(DETAIL_WIDTH, 0)
 	panel.body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_detail_scroll = ScrollContainer.new()
@@ -254,6 +257,7 @@ func _make_card(card: Dictionary) -> UiCard:
 	var unlocked := bool(card.get("unlocked", false))
 	var number := "No.%02d" % int(card.get("number", 0))
 	var node := UiCard.new(CARD_SIZE)
+	node.theme_type_variation = &"RowCard"
 	node.content.add_theme_constant_override(&"separation", 1)
 	node.add_text(number, UiKit.FS_BODY, Palette.WARNING if unlocked else Palette.UI_MUTED)
 	var title := str(card.get("title", "")) if unlocked else "？？？"

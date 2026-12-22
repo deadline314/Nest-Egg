@@ -57,6 +57,8 @@ static func build(font: Font, base_size: int) -> Theme:
 	t.set_color(&"font_color", &"Label", Palette.UI_TEXT)
 
 	_menu_actions(t)
+	_row_cards(t)
+	_tab_buttons(t)
 	_tabs(t)
 	_sliders(t)
 	_toggles(t)
@@ -92,6 +94,17 @@ static func _menu_actions(theme: Theme) -> void:
 	theme.set_color(&"font_focus_color", kind, Palette.WHITE)
 
 
+## 清單格（圖鑑）：平常只有下緣一條細線，一整牆不會變成一整牆的盒子；停留、按下與焦點沿用按鈕的樣子。
+static func _row_cards(theme: Theme) -> void:
+	var kind := &"RowCard"
+	theme.set_type_variation(kind, &"Button")
+	var line := StyleBoxFlat.new()
+	line.draw_center = false
+	line.border_width_bottom = 1
+	line.border_color = PANEL_EDGE
+	theme.set_stylebox(&"normal", kind, line)
+
+
 static func _button_box(bg: Color, line: Color, wide_line := false) -> ChamferBox:
 	var box := ChamferBox.make(bg, line, 4, 2 if wide_line else 1)
 	box.corners = ChamferBox.Corner.TR | ChamferBox.Corner.BL
@@ -104,30 +117,44 @@ static func _button_box(bg: Color, line: Color, wide_line := false) -> ChamferBo
 	return box
 
 
-## 頁籤：只切上面兩角；選取的頁籤下沿開口，與面板相連。
-static func tab_box(selected: bool) -> ChamferBox:
-	var box := ChamferBox.make(
-			BUTTON_SELECTED if selected else BUTTON_IDLE,
-			Palette.CYAN if selected else BUTTON_EDGE, 4)
-	box.corners = ChamferBox.Corner.TOP
-	box.open_bottom = selected
+## 頁籤（和背包分頁同一種）：平常只有字；目前這一頁是實色斜切色塊、字反白。
+static func tab_box(fill: Color) -> ChamferBox:
+	var box := ChamferBox.make(fill, Color.TRANSPARENT, 5, 0)
+	box.corners = ChamferBox.Corner.TR | ChamferBox.Corner.BL
 	box.margins(12, 4, 12, 4)
 	return box
 
 
+## 用按鈕做的頁籤（圖鑑）：和 TabContainer 的頁籤同一種樣子。
+static func _tab_buttons(theme: Theme) -> void:
+	var kind := &"TabButton"
+	theme.set_type_variation(kind, &"Button")
+	theme.set_stylebox(&"normal", kind, tab_box(Color.TRANSPARENT))
+	theme.set_stylebox(&"hover", kind, tab_box(BUTTON_HOVER))
+	theme.set_stylebox(&"pressed", kind, tab_box(Palette.CYAN))
+	theme.set_color(&"font_color", kind, Palette.UI_MUTED)
+	theme.set_color(&"font_pressed_color", kind, UiStyle.color(&"panel"))
+
+
 static func _tabs(t: Theme) -> void:
-	t.set_stylebox(&"tab_selected", &"TabContainer", tab_box(true))
-	t.set_stylebox(&"tab_unselected", &"TabContainer", tab_box(false))
-	t.set_stylebox(&"tab_hovered", &"TabContainer", tab_box(true))
+	t.set_stylebox(&"tab_selected", &"TabContainer", tab_box(Palette.CYAN))
+	t.set_stylebox(&"tab_unselected", &"TabContainer", tab_box(Color.TRANSPARENT))
+	t.set_stylebox(&"tab_hovered", &"TabContainer", tab_box(BUTTON_HOVER))
 	var focus := ChamferBox.make(Color(0, 0, 0, 0), Palette.WHITE, 4, 2)
 	focus.bevel = false
-	focus.corners = ChamferBox.Corner.TOP
+	focus.corners = ChamferBox.Corner.TR | ChamferBox.Corner.BL
 	t.set_stylebox(&"tab_focus", &"TabContainer", focus)
-	var content := ChamferBox.make(PANEL_BODY, PANEL_EDGE, 5)
-	content.corners = ChamferBox.Corner.ALL ^ ChamferBox.Corner.TL
-	content.margins(12, 10, 12, 10)
+	# 內容不加框，上緣一條細線和頁籤分開。
+	var content := StyleBoxFlat.new()
+	content.draw_center = false
+	content.border_width_top = 1
+	content.border_color = PANEL_EDGE
+	for side: Side in [SIDE_LEFT, SIDE_RIGHT]:
+		content.set_content_margin(side, 12)
+	for side: Side in [SIDE_TOP, SIDE_BOTTOM]:
+		content.set_content_margin(side, 10)
 	t.set_stylebox(&"panel", &"TabContainer", content)
-	t.set_color(&"font_selected_color", &"TabContainer", Palette.CYAN)
+	t.set_color(&"font_selected_color", &"TabContainer", UiStyle.color(&"panel"))
 	t.set_color(&"font_unselected_color", &"TabContainer", Palette.UI_MUTED)
 	t.set_color(&"font_hovered_color", &"TabContainer", Palette.UI_TEXT)
 

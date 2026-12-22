@@ -231,11 +231,6 @@ static func apply_text_scale() -> void:
 			(node as CanvasItem).queue_redraw()
 
 
-## 頁籤外框：選取中亮青色底與邊、下沿與面板相連，未選取暗色。
-static func tab_style(selected: bool) -> StyleBox:
-	return UiTheme.tab_box(selected)
-
-
 static func cinematic_skip_hint(language: String, action: StringName = &"ui_cancel", exits := false) -> String:
 	var copy := {"zh": "離開", "ja": "終了", "en": "Leave"} if exits else {"zh": "跳過", "ja": "スキップ", "en": "Skip"}
 	return InputBindings.format("{%s} %s" % [action, copy.get(language, copy["zh"])])

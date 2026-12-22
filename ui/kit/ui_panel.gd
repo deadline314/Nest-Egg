@@ -3,14 +3,17 @@ extends PanelContainer
 ## 帶標題的面板（NE-511／NE-512 的三層字）。內容請加進 body。三種樣子：
 ##   panel：一般面板——標題字＋右側外文小標＋分隔線（預設，舊畫面沿用）。
 ##   nav：整頁選單的導覽欄——沒有方框，只有左緣一條重點邊；外文小標在上、粗的窄體大標題在下，下面一條帶刻度的細線。
-##   page：整頁選單的內容區——深色底、大的斜切角；標題是一整條實色色帶（反白字、右端斜切），外文小標反白貼在色帶右側。
+##   page：整頁選單的內容區——沒有外框，深色底往右淡出；標題是一小段實色色帶（反白字、右端斜切），長度跟著字。
+##   open：放在別的面板或整頁畫面裡的一段內容——沒有底也沒有框，只有標題與分隔線（框裡不再套框）。
 
 const LOOK_PANEL := &"panel"
 const LOOK_NAV := &"nav"
 const LOOK_PAGE := &"page"
+const LOOK_OPEN := &"open"
 ## nav 的大標題字級（畫面像素）與 page 標題帶的高度。
 const NAV_TITLE_SIZE := 26
 const BAND_HEIGHT := 20.0
+const BAND_WIDTH := 96.0
 
 var body: VBoxContainer
 var look: StringName = LOOK_PANEL
@@ -41,12 +44,16 @@ func _init(title: String = "", p_accent: Color = Palette.CYAN, kicker := "", p_l
 			column.add_child(rule)
 		LOOK_PAGE:
 			var box := UiTheme.surface(Color.TRANSPARENT, Color(UiStyle.color(&"panel"), 0.9), 12)
+			box.border_width = 0
+			box.border = Color.TRANSPARENT
+			box.fill_fade = 0.7
 			box.margins(14, 8, 14, 12)
 			add_theme_stylebox_override(&"panel", box)
 			if title != "":
 				var band := PanelContainer.new()
 				band.add_theme_stylebox_override(&"panel", _band_box())
-				band.custom_minimum_size = Vector2(0, BAND_HEIGHT)
+				band.custom_minimum_size = Vector2(BAND_WIDTH, BAND_HEIGHT)
+				band.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 				column.add_child(band)
 				var row := HBoxContainer.new()
 				band.add_child(row)
@@ -62,9 +69,12 @@ func _init(title: String = "", p_accent: Color = Palette.CYAN, kicker := "", p_l
 			gap.custom_minimum_size = Vector2(0, 4)
 			column.add_child(gap)
 		_:
-			var box := UiTheme.surface(accent)
-			box.margins(14, 10, 14, 10)
-			add_theme_stylebox_override(&"panel", box)
+			if look == LOOK_OPEN:
+				add_theme_stylebox_override(&"panel", _margins(StyleBoxEmpty.new(), 14, 4, 14, 4))
+			else:
+				var box := UiTheme.surface(accent)
+				box.margins(14, 10, 14, 10)
+				add_theme_stylebox_override(&"panel", box)
 			if title != "":
 				var header := HBoxContainer.new()
 				header.add_theme_constant_override(&"separation", 8)

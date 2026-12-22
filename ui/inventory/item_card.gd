@@ -136,12 +136,12 @@ func _draw() -> void:
 	var rect := Rect2(Vector2.ZERO, CARD_SIZE)
 	var points := frame_points()
 	var panel := UiStyle.color(&"panel")
-	# 空欄位（沒有名稱的暗卡）只留很淡的外框與編號，不畫成一個實心的空盒子；選到時才浮出來。
+	# 清單是一列一列，不是一格一格：沒選到時只有下緣一條細線，選到才畫外框與底色；空欄位（沒有名稱的暗卡）線更淡。
 	var placeholder := entry.dimmed and entry.title.is_empty() and entry.icon == null
-	var fill_alpha := 0.0 if placeholder else 0.5 if entry.dimmed else float(UiStyle.value("frame", "panel_alpha"))
-	var fill := Color(panel, fill_alpha).lerp(Color(accent.darkened(0.7), 0.95), 0.35 * _lift)
-	var border := Color(UiStyle.color(&"line"), 0.18 if placeholder else 0.5 if entry.dimmed else 1.0).lerp(accent, _lift)
-	CollageShapes.draw_shape(self, points, fill, border, 1.0)
+	draw_line(Vector2(points[0].x, rect.end.y - 0.5), Vector2(rect.end.x - 1.0, rect.end.y - 0.5),
+			Color(UiStyle.color(&"line"), (0.25 if placeholder else 0.7) * (1.0 - _lift)), 1.0)
+	if _lift > 0.0:
+		CollageShapes.draw_shape(self, points, Color(panel.lerp(accent.darkened(0.7), 0.35), 0.95 * _lift), Color(accent, _lift), 1.0)
 	# 左邊的編號格：選到時變成項目顏色的實色塊、數字反白。
 	var column := PackedVector2Array([points[0], points[0] + Vector2(STUB, 0), Vector2(points[0].x + STUB, rect.end.y), Vector2(points[0].x, rect.end.y)])
 	var clipped := Geometry2D.intersect_polygons(points, column)

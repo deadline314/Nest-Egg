@@ -482,6 +482,8 @@ func _select_difficulty(difficulty: DifficultyData) -> void:
 func _show_page(page: Control) -> void:
 	_main_page.visible = page == _main_page
 	_difficulty_page.visible = page == _difficulty_page
+	# 難度卡片會壓到立繪；選難度時立繪收起，卡片的字才讀得清楚。
+	_portrait.visible = page == _main_page
 
 
 # ---------------------------------------------------------------------------

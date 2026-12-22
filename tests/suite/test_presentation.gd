@@ -155,12 +155,13 @@ func _test_marker() -> void:
 	await frames(2)
 	var view := runner.get_viewport().get_visible_rect().size
 	var rect := marker.screen_rect()
-	check(rect.has_area() and rect.position.x > view.x * 0.5 and rect.position.y > view.y * 0.6, "地點標示在右下角：%s" % rect)
-	check(is_equal_approx(rect.end.x, view.x - LocationMarker.MARGIN_RIGHT) and rect.end.y <= view.y - LocationMarker.CONTROLS_TOP - 6.0,
-		"右緣和操作說明對齊、下緣在操作說明上方留出間距：%s" % rect)
+	check(rect.has_area() and rect.end.x < view.x * 0.5 and rect.position.y > view.y * 0.6, "地點標示在左下角：%s" % rect)
+	check(not rect.intersects(HudInstruments.WEAPON_AREA), "地點標示不壓到右下角的武器儀表：%s" % rect)
+	check(is_equal_approx(rect.position.x, LocationMarker.MARGIN_SIDE) and rect.end.y <= view.y - LocationMarker.CONTROLS_TOP - 6.0,
+		"左緣和操作說明對齊、下緣在操作說明上方留出間距：%s" % rect)
 	check(marker._sub_label.visible and marker._name_label.get_theme_font(&"font") == Typography.font(&"title")
 		and marker._sub_label.get_theme_font(&"font") == Typography.font(&"label"), "第一次到訪有第二行；地名用畫面標題、第二行用外文標籤的字體")
-	check(marker._slider.position.x > 0.0, "地名從右邊滑入")
+	check(marker._slider.position.x < 0.0, "地名從左邊滑入")
 	await runner.get_tree().create_timer(LocationMarker.NAME_DELAY + LocationMarker.NAME_TIME + 0.2).timeout
 	check(marker.presentation_alpha() > 0.99 and is_zero_approx(marker._slider.position.x), "淡入後停在原位")
 	check(PromptLayout._obstacles.has(marker) and marker.prompt_obstacle_rect().has_area(), "顯示中的標示讓世界提示避開")

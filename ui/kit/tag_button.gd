@@ -1,6 +1,6 @@
 class_name TagButton
 extends UiButton
-## 選單的主要項目（NE-512，UI_SYSTEM.md）：深色斜切底、左緣一條色條；選到（焦點或滑鼠）時色塊由左往右鋪滿、字反白。
+## 選單的主要項目（NE-512，UI_SYSTEM.md）：沒選到時不畫外框，只有左緣一條色條與往右淡出的暗底；選到（焦點或滑鼠）時色塊由左往右鋪滿、字反白。
 ## style 只決定色彩角色：ticket＝主要動作（重點色、字大一級由呼叫端給）、seal＝離開與危險（危險色）、其他＝一般項目。
 ## 不傾斜、不晃、不呼吸（2026-12-17 樣張定案：動態克制，淡入淡出為主）；tilt_degrees、swing() 保留介面但不再有作用。
 ## 開啟畫面時由呼叫端 intro() 依序淡入並往右滑一小段；所有動畫 300 毫秒內完成、不擋輸入，連續操作以最後一次為準；
@@ -77,6 +77,9 @@ var pinned := false:
 		if value != pinned:
 			pinned = value
 			_refresh_active()
+
+## 分頁用：沒選到時只有字，不畫底與色條（一排分頁各自加框會變成一排盒子）。
+var text_only := false
 
 var _active := 0.0
 var _press := 0.0
@@ -159,7 +162,7 @@ func shape_points() -> PackedVector2Array:
 
 func _body_rect() -> Rect2:
 	var body := Rect2(Vector2(2.0, 2.0 + hang_drop), size - Vector2(4.0, 4.0 + hang_drop))
-	if not tilt_text:
+	if not tilt_text and not text_only:
 		body.position.x += -INTRO_SLIDE * (1.0 - _intro) + ACTIVE_SHIFT * 0.5 * _active
 	return body
 
@@ -248,7 +251,7 @@ func _refresh_breath() -> void:
 
 func _set_active(value: float) -> void:
 	_active = value
-	_margin.content_margin_left = text_margin + (0.0 if tilt_text else ACTIVE_SHIFT * value)
+	_margin.content_margin_left = text_margin + (0.0 if tilt_text or text_only else ACTIVE_SHIFT * value)
 	_apply_pose()
 
 
@@ -315,12 +318,16 @@ class _Frame:
 		var points := button.shape_points()
 		var role := button.role_color()
 		var dim := 0.35 if button.disabled else 1.0
-		# 深色斜切底＋細邊；左緣一條角色色條。
-		CollageShapes.draw_shape(self, points, Color(UiStyle.color(&"panel"), float(UiStyle.value("frame", "panel_alpha"))),
-				Color(UiStyle.color(&"line"), dim), 1.0)
 		var body := button._body_rect()
-		var rail := Rect2(body.position.x, body.position.y + 3.0, 2.0, body.size.y - 6.0)
-		draw_rect(rail, Color(role, (0.9 if button.style == &"ticket" else 0.6) * dim))
+		if not button.text_only:
+			# 不畫外框：暗底往右淡出（字後面仍夠暗），左緣一條角色色條。
+			var fill := Color(UiStyle.color(&"panel"), float(UiStyle.value("frame", "panel_alpha")))
+			var shades := PackedColorArray()
+			for point in points:
+				shades.append(Color(fill, fill.a * clampf((body.end.x - point.x) / maxf(body.size.x, 1.0), 0.0, 1.0)))
+			draw_polygon(points, shades)
+			var rail := Rect2(body.position.x, body.position.y + 3.0, 2.0, body.size.y - 6.0)
+			draw_rect(rail, Color(role, (0.9 if button.style == &"ticket" else 0.6) * dim))
 		if active <= 0.001:
 			return
 		# 選到：色塊由左往右鋪滿（和斜切外形相交，不超出外框）。
