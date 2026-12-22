@@ -35,6 +35,8 @@ const HUM_DB := -13.0
 var cable: ThornCable
 ## 鑰匙掉在地上的位置；還在他身上時是 Vector2.INF。
 var keys_at := Vector2.INF
+## 被撿走了：地上不再畫。
+var keys_taken := false
 
 var _boss: ThornBoss
 var _coil: PropNode
@@ -292,6 +294,11 @@ func holds() -> bool:
 
 
 ## 鑰匙從腰上掉下來，之後留在地上。
+## 躺在地上、撿得到的鑰匙在哪；還沒掉、還在半空或已經撿走是 INF。
+func keys_on_ground() -> Vector2:
+	return Vector2.INF if keys_taken or _keys_falling else keys_at
+
+
 func drop_keys(from: Vector2) -> void:
 	if keys_at != Vector2.INF:
 		return
@@ -361,7 +368,7 @@ func _draw() -> void:
 	if _coil != null:
 		for i in 2:
 			_draw_terminal(_terminals[i], -1.0 if i == 0 else 1.0)
-	if keys_at != Vector2.INF:
+	if keys_at != Vector2.INF and not keys_taken:
 		_draw_keys()
 
 

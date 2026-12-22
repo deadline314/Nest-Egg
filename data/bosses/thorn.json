@@ -10,6 +10,7 @@
     "whiff": "thorn.shove_miss",
     "flinch": "thorn.flinch",
     "hop_ready": "thorn.hop_ready",
+    "push": "thorn.guide",
     "shock": "thorn.shock"
   },
   "custom_kinds": [
@@ -212,6 +213,9 @@
       [[56.6, -30, "climb"], [56.6, 58, "climb"], [56.2, 82, "over"], [54.9, 5, "stair"], [54.5, 0, "walk"], [53.5, 16, "hop"], [52.3, 32, "hop"], [48.2, 32, "walk"], [46.8, 0, "hop"]],
       [[56.6, -30, "climb"], [56.6, 58, "climb"], [56.2, 82, "over"], [54.9, 5, "stair"], [54.5, 0, "walk"], [53.5, 16, "hop"], [52.3, 32, "hop"], [50.6, 32, "walk"]]
     ],
+    "rail": 61,
+    "box_prop": "broadcast_roof__sparking_box",
+    "box_hold": 1.5,
     "water_live": 1.2,
     "water_damage": 2
   }

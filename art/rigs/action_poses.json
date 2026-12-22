@@ -5561,6 +5561,37 @@
         }
       ]
     },
+    "thorn.guide": {
+      "duration": 1.0,
+      "skip_ik": true,
+      "blend": 12,
+      "keys": [
+        {
+          "t": 0,
+          "bones": {
+            "chest": 0.16,
+            "neck": -0.05,
+            "head": -0.06,
+            "arm_front_upper": -1.32,
+            "arm_front_lower": -0.45,
+            "arm_back_upper": -1.12,
+            "arm_back_lower": -0.6
+          }
+        },
+        {
+          "t": 1,
+          "bones": {
+            "chest": 0.22,
+            "neck": -0.05,
+            "head": -0.06,
+            "arm_front_upper": -1.4,
+            "arm_front_lower": -0.45,
+            "arm_back_upper": -1.2,
+            "arm_back_lower": -0.6
+          }
+        }
+      ]
+    },
     "thorn.guards": {
       "duration": 1.2,
       "skip_ik": true,

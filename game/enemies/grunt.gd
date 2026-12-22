@@ -35,6 +35,7 @@ var _ducked := false
 var _route: Array[Dictionary] = []
 var _leg := 1
 var _hopping := false
+var hold_fire := false
 var _front_z := 0
 
 
@@ -42,6 +43,13 @@ var _front_z := 0
 func enter_by(route: Array[Dictionary]) -> void:
 	_route = route
 	_leg = 1
+
+
+## 叫他先別動手：停在原地，不瞄準也不開槍；放開就照常。
+func stand_down(value: bool) -> void:
+	hold_fire = value
+	if value and (fsm.is_in(&"aim") or fsm.is_in(&"cover") or fsm.is_in(&"recover")):
+		fsm.transition(&"patrol")
 
 
 func is_entering() -> bool:
@@ -81,6 +89,9 @@ func _patrol_tick(delta: float) -> void:
 	if is_entering():
 		_hopping = false
 		fsm.transition(_entry_state())  # 路上被打暈：醒來接著走，不留在屋脊後面
+		return
+	if hold_fire:
+		velocity.x = 0.0
 		return
 	_patrol(data.move_speed)
 	# 沒有任何落地貨箱時和原本完全一樣（冷卻好、有令牌才看，不多打射線）。

@@ -19,7 +19,7 @@ const INTERRUPTED_TEXT: Dictionary[String, String] = {
 var hold := 1.5
 var reach := Vector2(26, 40)
 var prompt_text := ""
-## 外觀：box＝畫一個牆上的箱子（隔離箱）；none＝只有進度環（掛在頭目身上時）。
+## 外觀：box＝畫一個牆上的箱子（隔離箱）；none＝只有進度環（掛在頭目身上時）；prop＝場景裡已經有東西，進度環畫在它上面，不發光。
 var look := "box"
 var enabled := false:
 	set(value):
@@ -127,6 +127,12 @@ func _draw() -> void:
 		draw_line(Vector2(-5, -20), Vector2(5, -20), Color(0.4, 0.42, 0.46), 2.0)
 		var lamp := Color(0.35, 0.35, 0.38) if done else (LightKit.glow(Palette.WHITE, 1.8) if enabled else LightKit.glow(Palette.CYAN, 1.2))
 		draw_circle(Vector2(0, -26), 2.0, lamp)
+	if look == "prop":
+		if enabled and _progress > 0.0:
+			var above := Vector2(0, -reach.y - 1.0)
+			draw_arc(above, 6.0, 0.0, TAU, 24, Color(0.05, 0.08, 0.11, 0.8), 3.0)
+			draw_arc(above, 6.0, -PI * 0.5, -PI * 0.5 + TAU * progress(), 24, Color(0.75, 0.9, 0.95), 1.6)
+		return
 	if enabled and _progress > 0.0:
 		# 進度環畫在玩家頭上方（不被身體擋住），底下一圈淡色是總長。
 		var center := Vector2(0, -RING_HEIGHT) if look == "box" else Vector2(0, -RING_HEIGHT + 30.0)
