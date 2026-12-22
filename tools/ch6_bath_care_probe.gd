@@ -138,6 +138,16 @@ func _hang_jacket() -> void:
 	_level.player.global_position.x -= 40.0   # 讓開，拍得到掛著的外套
 	await _settle(30)
 	_capture("jacket-%s" % _outcome)
+	# 穿著外套出門再回來：衣帽架是空的，可以再掛一次。
+	if not await _portal(&"pawnshop_back", ALLEY) or not await _portal(&"alley_pawnshop", NIGHT_SHOP):
+		return
+	rack = _reaction("ch6_jacket_rack")
+	_check(not GameState.has_flag(JACKET) and not rack._swapped, "she went out in her jacket, so the rack is empty")
+	_check_jacket(true)
+	await _service(&"ch6_jacket_rack")
+	await _settle(12)
+	_check(GameState.has_flag(JACKET) and rack._swapped, "she can hang it up again")
+	_check_jacket(false)
 
 
 func _check_jacket(worn: bool) -> void:

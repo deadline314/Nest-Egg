@@ -12,6 +12,7 @@ import ch5_agreement_layout as agreement_layout
 import ch5_revival_route as revival
 import ch5_alley_layout as alley
 import ch5_stair_layout as stair
+from ch6_pawnshop_night import JACKET_TAKEN
 from portal_translations import PROMPTS as PORTAL_PROMPTS, LOCKS as PORTAL_LOCKS
 import ch5_fee_layout as fee_layout
 from npc_prompt_translations import TRANSLATIONS
@@ -102,7 +103,8 @@ def main():
     for room in areas:
         room.grid.write(room.id, (kit.LEVEL_DIR, f"ch5_{room.id}_map.json"), kit._map_extra(room))
         kit.write_level(room, show_card=room.id == "pawnshop",
-                        lamp_search=LAMP_SEARCH if room.id == "pawnshop" else "", **stair.options(room.id))
+                        lamp_search=LAMP_SEARCH if room.id == "pawnshop" else "",
+                        **(JACKET_TAKEN if room.id == "back_alley" else {}), **stair.options(room.id))
 
 
 if __name__ == "__main__":

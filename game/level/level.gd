@@ -452,6 +452,8 @@ func _build_entry() -> void:
 	if data.jacket_off_flag != &"":
 		GameState.flag_changed.connect(_on_jacket_flag)
 		player.wear_jacket(not GameState.has_flag(data.jacket_off_flag))
+	if data.jacket_taken_flag != &"" and GameState.has_flag(data.jacket_taken_flag):
+		GameState.set_flag(data.jacket_taken_flag, false)
 	if _arena_triggered and not _boss_spawned and not _resume.get("ending", false) and not _resume.get("dead", false):
 		_resume_pending_boss.call_deferred()
 	AssetPrefetch.schedule_neighbors(data)

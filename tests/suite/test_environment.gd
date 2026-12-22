@@ -32,6 +32,7 @@ func run() -> void:
 	_test_wall_shadow_floors()
 	_test_opaque_cover()
 	await _test_removed_prop_shadow()
+	await _test_leaving_takes_the_jacket()
 	await _test_prop_grounding()
 	await _test_sway_kick()
 	await _test_key_light()
@@ -979,6 +980,26 @@ func _test_contact_shadow() -> void:
 	upper.queue_free()
 	lower.queue_free()
 	world.queue_free()
+
+
+## 穿著外套走出當舖，衣帽架的紀錄就清掉，回去還能再掛一次（NE-570）。出店門的每一區都要清；浴室不清。
+func _test_leaving_takes_the_jacket() -> void:
+	const HUNG := &"ch6_jacket_hung"
+	var shop := load("res://data/levels/ch6_pawnshop.tres") as LevelData
+	for portal: PortalData in shop.legend.values().filter(func(entry: Variant) -> bool: return entry is PortalData):
+		var next := load(portal.target_level) as LevelData
+		check(next.jacket_off_flag == HUNG or next.jacket_taken_flag == HUNG, "%s knows about the jacket on the rack" % next.id)
+	var before: bool = GameState.has_flag(HUNG)
+	GameState.set_flag(HUNG, true, false)
+	var bath: Level = await spawn_level(load("res://data/levels/ch6_pawnshop_bath.tres"))
+	check(GameState.has_flag(HUNG), "the jacket stays on the rack while she is in the bathroom")
+	await end_level(bath)
+	GameState.set_flag(HUNG, true, false)
+	var alley: Level = await spawn_level(load("res://data/levels/ch5_back_alley.tres"))
+	check(not GameState.has_flag(HUNG), "outside she is wearing it, so the rack is empty")
+	await end_level(alley)
+	check(preload("res://game/story_result_sources.gd").repeatable("ch6_t_jacket_hang", Story._scenes, Story._scene_sources), "she can hang it up again")
+	GameState.set_flag(HUNG, before, false)
 
 
 ## 會依劇情拿掉的擺設（病床）自己帶著陰影：不在整區那一份裡，東西一藏起來影子也不見（BG-141）。

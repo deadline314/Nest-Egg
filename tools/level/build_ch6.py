@@ -384,6 +384,7 @@ def main():
         if room.id == "harbor_plaza":
             # 隊伍到喇叭桿這一段鏡頭少往前看：凜面向喇叭時隊尾仍在畫面裡，過場結束回來的第一格就看得到（NE-568）。
             activity["restrained_view_columns"] = "Vector2i(14, 36)"
+            activity.update(home.JACKET_TAKEN)
         if room.id == "pawnshop":
             activity["lamp_search"] = "res://data/lamp_search/pawnshop.json"   # 燈留在第五章最後掛的地方（NE-586）
         if room.id in home.JACKET_ROOMS:

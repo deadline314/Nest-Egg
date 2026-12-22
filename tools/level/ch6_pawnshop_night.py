@@ -49,6 +49,7 @@ CARED = "ch6_bath_care_done"
 COUNTER_DONE = "ch6_counter_care_done"   # 6.10 陪老K坐過：tools/story/ch6_counter_fall.py 寫（NE-571）
 JACKET_HUNG = "ch6_jacket_hung"   # 凜把濕外套掛在門邊（可做可不做）；掛著的時候她在店裡和浴室都不穿外套
 JACKET_ROOMS = ("pawnshop", "pawnshop_bath")
+JACKET_TAKEN = {"jacket_taken_flag": f'&"{JACKET_HUNG}"'}   # 出店門的兩個地方（港口廣場、當舖後巷）：她穿著外套走，掛著的紀錄清掉
 OBJECTS = (
     ("㊀", "old_k_shop", "老K", "pawnshop", 64, 19, ("和老K說話", "Talk to Old K", "老Kと話す")),
     ("㊁", "old_k_after", "老K", "pawnshop", 65, 19, ("看看老K", "Check on Old K", "老Kの様子を見る")),

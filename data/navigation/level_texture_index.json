@@ -4667,7 +4667,7 @@
 		"res://data/levels/ch4_ward_reception.tres": {
 			"layout": "res://data/levels/ch4_ward_reception_map.json",
 			"level_sha256": "011b915c3a28306c8f7703a7ea010c3064aeca2226b9ca67078a479c5848ac75",
-			"layout_sha256": "1ca9b240452bcdeab21dd249ad088619c94f684d0ed525d46d5d24dae70b2e40",
+			"layout_sha256": "4d27793cf5c2871724483a256c2acfcfcafc684a2ded730ca0bf81ee86820d61",
 			"paths": {
 				"res://art/environment/scene_props/clinic/clinic__waiting_chairs.png": true,
 				"res://art/environment/scene_props/clinic/clinic__waiting_chairs_n.png": false,
@@ -4675,9 +4675,6 @@
 				"res://art/environment/scene_props/clinic/clinic__reception_window.png": true,
 				"res://art/environment/scene_props/clinic/clinic__reception_window_n.png": false,
 				"res://art/environment/scene_props/clinic/clinic__reception_window_glow.png": false,
-				"res://art/environment/scene_props/clinic/clinic__reading_desk.png": true,
-				"res://art/environment/scene_props/clinic/clinic__reading_desk_n.png": false,
-				"res://art/environment/scene_props/clinic/clinic__reading_desk_glow.png": false,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__folded_wheelchair.png": true,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__folded_wheelchair_n.png": false,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__folded_wheelchair_glow.png": false,
@@ -4687,6 +4684,9 @@
 				"res://art/environment/scene_props/clinic/clinic__water_dispenser.png": true,
 				"res://art/environment/scene_props/clinic/clinic__water_dispenser_n.png": false,
 				"res://art/environment/scene_props/clinic/clinic__water_dispenser_glow.png": false,
+				"res://art/environment/scene_props/clinic/clinic__reading_desk.png": true,
+				"res://art/environment/scene_props/clinic/clinic__reading_desk_n.png": false,
+				"res://art/environment/scene_props/clinic/clinic__reading_desk_glow.png": false,
 				"res://art/environment/scene_props/common/common__mark_screen.png": true,
 				"res://art/environment/scene_props/common/common__mark_screen_n.png": false,
 				"res://art/environment/scene_props/common/common__mark_screen_glow.png": false,
@@ -4739,7 +4739,7 @@
 		},
 		"res://data/levels/ch5_back_alley.tres": {
 			"layout": "res://data/levels/ch5_back_alley_map.json",
-			"level_sha256": "30c9486ac1b4767d6ffeb6ba0c0eae87932bd5dd0ce60200a69005a6f7553353",
+			"level_sha256": "e96b0107b231df37752a548c44c56a26e761b468fd8b29ce2ffdbc08e01dc99d",
 			"layout_sha256": "2ac74c9fa74b93901bc040981cd22329cbec0ff0a72325e5554fa3b1d4043d4c",
 			"paths": {
 				"res://art/environment/scene_props/basement_door/basement_door__leaking_pipe.png": true,
@@ -5874,7 +5874,7 @@
 		},
 		"res://data/levels/ch6_harbor_plaza.tres": {
 			"layout": "res://data/levels/ch6_harbor_plaza_map.json",
-			"level_sha256": "33ed163922593ee564c8c0b21832f6a399d0ee32c6b38431a1e66ef477b42d26",
+			"level_sha256": "69488199423a4aee833218f499008be92ea573b8f09fdea977e233e0ababae2f",
 			"layout_sha256": "4e3bd3aa71dc2846cfe3bb37f9286d3977fe94fb9d89d6d860dafc4c056d77cb",
 			"paths": {
 				"res://art/environment/scene_props/mezzanine/mezzanine__grating_stairs.png": true,
@@ -6423,7 +6423,7 @@
 		"res://data/levels/ch6_ward_reception.tres": {
 			"layout": "res://data/levels/ch6_ward_reception_map.json",
 			"level_sha256": "64d184cd05f7ef5425954f5b6abbd5e019133674d1caa623ef0f01d960eb8fb8",
-			"layout_sha256": "7cabd8963756ed861acc76cf122bfff9497038f97227b6efcaa5e6fbc9362b14",
+			"layout_sha256": "92fd5253a33cddb45fcce6cc6de5bca5957fc00a6302ba674d19cb28a08c2b30",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_n.png": false,

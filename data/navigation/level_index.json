@@ -393,7 +393,7 @@
 			"height": 24.0,
 			"id": "ch5_back_alley",
 			"layout_path": "res://data/levels/ch5_back_alley_map.json",
-			"sha256": "30c9486ac1b4767d6ffeb6ba0c0eae87932bd5dd0ce60200a69005a6f7553353",
+			"sha256": "e96b0107b231df37752a548c44c56a26e761b468fd8b29ce2ffdbc08e01dc99d",
 			"tile_size": 16.0
 		},
 		{
@@ -501,7 +501,7 @@
 			"height": 24.0,
 			"id": "ch6_harbor_plaza",
 			"layout_path": "res://data/levels/ch6_harbor_plaza_map.json",
-			"sha256": "33ed163922593ee564c8c0b21832f6a399d0ee32c6b38431a1e66ef477b42d26",
+			"sha256": "69488199423a4aee833218f499008be92ea573b8f09fdea977e233e0ababae2f",
 			"tile_size": 16.0
 		},
 		{

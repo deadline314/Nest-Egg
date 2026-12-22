@@ -88,4 +88,5 @@ layout_path = "res://data/levels/ch6_harbor_plaza_map.json"
 lighting_zones = Array[ExtResource("11_lighting_zone")]([SubResource("Resource_3")])
 story_triggers = PackedStringArray("ch6_dispatch_b10_delivery")
 restrained_view_columns = Vector2i(14, 36)
+jacket_taken_flag = &"ch6_jacket_hung"
 death_credit_cap = 250
