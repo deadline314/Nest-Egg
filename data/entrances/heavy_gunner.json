@@ -1,0 +1,9 @@
+{
+ "_doc": "重裝機槍手：踩穩，槍管空轉一輪，再吐一口熱氣。還沒開槍就先聽得到。",
+ "kind": "foe",
+ "length": 2.3,
+ "grace": 0.45,
+ "camera": 0.35,
+ "poses": [[0.0, "heavy_gunner.brace"], [1.45, "heavy_gunner.vent"], [2.1, ""]],
+ "sounds": [[0.1, "mat_armor", -6.0], [0.5, "spin", -8.0], [1.45, "vent", -9.0]]
+}

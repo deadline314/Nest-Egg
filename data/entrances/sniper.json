@@ -1,0 +1,9 @@
+{
+ "_doc": "狙擊手：低著身子，慢慢把槍口移到她身上。",
+ "kind": "foe",
+ "length": 2.2,
+ "grace": 0.6,
+ "camera": 0.35,
+ "poses": [[0.0, "sniper.meet"]],
+ "sounds": [[1.5, "latch_bolt", -9.0]]
+}

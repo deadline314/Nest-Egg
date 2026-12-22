@@ -1,0 +1,11 @@
+{
+ "_doc": "鎮暴員：衝過來，用盾牌煞住，蹲穩。",
+ "kind": "foe",
+ "length": 1.8,
+ "grace": 0.35,
+ "camera": 0.35,
+ "poses": [[0.0, ""], [0.6, "shield_rusher.skid"], [1.0, "shield_rusher.brace"]],
+ "path": [[0.0, -88.0, 0.0], [0.95, 0.0, 0.0]],
+ "sounds": [[0.1, "step_metal", -8.0], [0.35, "step_metal", -7.0], [0.62, "rattle", -8.0], [1.05, "mat_armor", -3.0]],
+ "shakes": [[1.05, 1.2, 0.12]]
+}

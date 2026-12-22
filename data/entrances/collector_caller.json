@@ -1,0 +1,10 @@
+{
+ "_doc": "聯絡員：背對著她按耳機叫人，叫完才轉過來看她。先處理他，不然人會來。",
+ "kind": "foe",
+ "length": 1.7,
+ "grace": 0.35,
+ "camera": 0.35,
+ "poses": [[0.0, "collector_caller.call"], [1.25, ""]],
+ "face": [[0.0, "away"], [1.2, "player"]],
+ "sounds": [[0.35, "beep", -12.0], [0.8, "beep", -14.0]]
+}

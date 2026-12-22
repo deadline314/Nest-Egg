@@ -822,6 +822,8 @@ func _add_spawn(spawn: Dictionary, key: String, trackable: bool) -> Node2D:
 			var lost: int = int(_area.get("damage", {}).get(key, 0))
 			if lost > 0 and node is Enemy:
 				(node as Enemy).restore_lost_health(lost)
+		if node is Enemy:
+			EnemyEntrance.attach(node)
 	return node
 
 
@@ -849,7 +851,12 @@ func _play_staged_entry(spawn: Dictionary, key: String, door_position: Vector2, 
 		return
 	var enemy := _add_spawn(spawn, key, true)
 	if enemy != null:
+		var entrance: EnemyEntrance = enemy.entrance if enemy is Enemy else null
+		if entrance != null:
+			entrance.arriving = true
 		await StagedEntrance.play_entry(enemy, door_position, self).finished
+		if is_instance_valid(entrance):
+			entrance.arriving = false
 	if portal != null and is_instance_valid(portal):
 		portal.close_door()
 

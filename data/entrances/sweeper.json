@@ -1,0 +1,10 @@
+{
+ "_doc": "清掃兵：先停下來聽耳機，才把槍抽出來指向她。他開槍前一定會先舉槍。",
+ "kind": "foe",
+ "length": 1.7,
+ "grace": 0.35,
+ "camera": 0.35,
+ "poses": [[0.0, "sweeper.meet"]],
+ "face": [[0.0, "away"], [0.75, "player"]],
+ "sounds": [[0.15, "beep", -16.0], [0.95, "equip_ballistic", -10.0]]
+}

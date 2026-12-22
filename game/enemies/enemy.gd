@@ -110,6 +110,8 @@ var contact: ContactHitbox
 ## 判定框目前朝向（hit_offset 有前後位移時跟著面向翻）。
 var _hit_facing := 1
 var fsm := StateMachine.new()
+## 登場演出（NE-577）：第一次遇到這種敵人時由它接手，播完是 null。
+var entrance: EnemyEntrance
 var facing: int = -1
 ## 護盾層數（支援型敵人給的）：每層擋掉一次攻擊。
 var shield := 0
@@ -327,6 +329,8 @@ func _build_creature() -> void:
 
 ## 目前零件動畫的狀態：資料對應的名稱，沒對應就用狀態機同名的動畫。
 func _creature_state() -> StringName:
+	if entrance != null and entrance.pose() != &"":
+		return entrance.pose()
 	return StringName(str(data.creature_states.get(String(fsm.current), String(fsm.current))))
 
 
@@ -476,7 +480,8 @@ func _tick_vfx() -> void:
 
 ## 目前狀態有沒有對應的專屬動作（EnemyData.rig_actions）：有就依停留時間播放進度，沒有就清掉。
 func _update_rig_action() -> void:
-	var action := StringName(str(data.rig_actions.get(String(fsm.current), "")))
+	var staged := entrance != null and entrance.playing
+	var action := entrance.pose() if staged else StringName(str(data.rig_actions.get(String(fsm.current), "")))
 	_rig_input.action = action
 	if action == &"":
 		_rig_input.action_t = 0.0
@@ -485,7 +490,7 @@ func _update_rig_action() -> void:
 	var duration := 0.5
 	if typeof(actions) == TYPE_DICTIONARY and (actions as Dictionary).has(String(action)):
 		duration = maxf(0.05, float(((actions as Dictionary)[String(action)] as Dictionary).get("duration", 0.5)))
-	_rig_input.action_t = clampf(fsm.time_in_state / duration, 0.0, 1.0)
+	_rig_input.action_t = clampf((entrance.pose_time() if staged else fsm.time_in_state) / duration, 0.0, 1.0)
 
 
 ## （可選）骨架動畫輸入的補充（例如蓄力時蹲下），每影格在播放動畫前呼叫。
@@ -511,6 +516,11 @@ func _rig_aim() -> Vector2:
 
 
 func _show_telegraph() -> void:
+	pass
+
+
+## 登場演到 pose 這個動作時每個物理格呼叫（t＝這個動作演了幾秒）：動作不在骨架或零件動畫裡的機器在這裡補（探頭、電弧、塵土）。
+func _act_out(_pose: StringName, _t: float, _delta: float) -> void:
 	pass
 
 
@@ -615,8 +625,9 @@ func _physics_process(delta: float) -> void:
 			velocity = velocity.move_toward(Vector2.ZERO, 600.0 * delta)
 	else:
 		_telegraph_left = maxf(0.0, _telegraph_left - delta)
-		fsm.tick(delta)
-		_hold_at_hazard_edge()
+		if entrance == null or not entrance.tick(delta):
+			fsm.tick(delta)
+			_hold_at_hazard_edge()
 	_tick_alert_voice(delta)
 	_tick_vfx()
 	_update_telegraph_light(delta)
@@ -821,6 +832,14 @@ func execute_finisher() -> void:
 	health.take_damage(info)
 
 
+## 停手這麼久（不管原本還要多久）：正在瞄準的那一下取消。
+func hush_for(seconds: float) -> void:
+	if not is_stunned():
+		_telegraph_left = 0.0
+		_on_stunned()
+	_stun_left = seconds
+
+
 ## 讓敵人暈眩（停止 AI）。
 func stun(seconds: float) -> void:
 	_stun_left = maxf(_stun_left, seconds)
@@ -830,6 +849,8 @@ func stun(seconds: float) -> void:
 
 func _on_damaged(info: DamageInfo) -> void:
 	_lure_left = 0.0
+	if entrance != null:
+		entrance.interrupt()
 	if _hurt_voice_left <= 0.0:
 		_hurt_voice_left = HURT_VOICE_INTERVAL
 		CharacterSounds.play(data.id, &"hurt", -4.0)

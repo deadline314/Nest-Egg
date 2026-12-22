@@ -1,0 +1,11 @@
+{
+ "_doc": "清理隊隊長　裁：背對著她，把名單上的一行劃掉；轉身，啟動刀具，壓低身子。他把打架當成交件。",
+ "kind": "boss",
+ "length": 4.8,
+ "short": 3.9,
+ "grace": 0.5,
+ "poses": [[0.0, "atropos.meet"], [2.3, "atropos.activate"], [3.3, "atropos.brace"]],
+ "face": [[0.0, "away"], [1.75, "player"]],
+ "sounds": [[0.6, "ui_type", -8.0], [1.1, "foley_paper", -8.0], [2.5, "melee_blade_idle", -3.0], [3.4, "mat_armor", -7.0]],
+ "camera": [[0.0, 0.75, 1.0], [1.6, 0.65, 0.95], [3.6, 0.5, 1.0]]
+}

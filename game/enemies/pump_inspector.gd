@@ -152,3 +152,12 @@ func _draw_body(color: Color) -> void:
 		draw_circle(Vector2(-w * 0.35 + i * w * 0.35, -2.0), 2.0, color.darkened(0.5))
 	var eye := LightKit.glow(Palette.DANGER, 3.0 if is_telegraphing() else 1.4)
 	draw_circle(Vector2(f * w * 0.3, -h + 4.0), 1.5, eye)
+
+
+## 登場：壓低車身空轉，輪子往後甩出一點水霧，前燈亮起來。
+func _act_out(pose: StringName, t: float, _delta: float) -> void:
+	if pose != &"windup":
+		return
+	telegraph_fx().glint(_eye_point(), minf(1.0, t * 1.4), Palette.WARNING)
+	if Engine.get_physics_frames() % 9 == 0:
+		Fx.dust(global_position + Vector2(-facing * data.body_size.x * 0.4, 0.0), 2, 46.0)

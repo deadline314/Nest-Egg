@@ -1,0 +1,13 @@
+{
+ "_doc": "收帳人·督察：背對著她，搖一搖鑰匙串；轉身，重重走兩步，伸手在空中抓一把。揪領子是他和打手不同的地方。",
+ "kind": "boss",
+ "length": 4.6,
+ "short": 3.8,
+ "grace": 0.5,
+ "poses": [[0.0, "ch1_inspector.meet"], [1.9, ""], [2.9, "ch1_inspector.grab_windup"], [3.75, "ch1_inspector.grab"], [4.05, "ch1_inspector.recover"]],
+ "face": [[0.0, "away"], [1.55, "player"]],
+ "path": [[1.9, -40.0, 0.0], [2.8, 0.0, 0.0]],
+ "sounds": [[0.35, "rattle", -7.0], [0.95, "rattle", -9.0], [2.1, "step_metal", -4.0], [2.55, "step_metal", -2.0], [2.95, "rattle", -3.0], [3.75, "melee_swing", -3.0]],
+ "shakes": [[2.1, 1.2, 0.12], [2.55, 1.6, 0.14]],
+ "camera": [[0.0, 0.75, 1.0], [1.7, 0.6, 0.95], [4.0, 0.5, 1.0]]
+}

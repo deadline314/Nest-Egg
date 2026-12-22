@@ -207,6 +207,18 @@ func _show_telegraph() -> void:
 	telegraph_fx().charge(probe, t, Palette.CYAN, 9.0)
 
 
+## 登場：探頭放下來充一次電，再收回去；不亮雷射，也不射。
+func _act_out(pose: StringName, t: float, delta: float) -> void:
+	if pose != &"charge":
+		_retract(delta)
+		return
+	_probe_drop = move_toward(_probe_drop, 46.0, PROBE_SPEED * delta)
+	_sync_probe_part()
+	var probe := to_global(_probe_local())
+	telegraph_fx().arc(probe + Vector2(-4, -5), probe + Vector2(5, 5), minf(1.0, 0.3 + t), Palette.CYAN, 5.0)
+	telegraph_fx().charge(probe, minf(1.0, t), Palette.CYAN, 9.0)
+
+
 func _draw_creature_extras() -> void:
 	var probe := _probe_local()
 	draw_line(to_local(_carriage_art.global_position), probe - Vector2(0, PROBE_ART_TOP), Color(0.2, 0.22, 0.26), 1.0)

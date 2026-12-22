@@ -1,0 +1,9 @@
+{
+ "_doc": "擲彈兵：抬頭量一量高度，把砲口往上抬。",
+ "kind": "foe",
+ "length": 1.8,
+ "grace": 0.35,
+ "camera": 0.35,
+ "poses": [[0.0, "mortar.meet"]],
+ "sounds": [[0.9, "equip_heavy", -9.0]]
+}

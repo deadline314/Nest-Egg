@@ -88,6 +88,8 @@ var is_crouching := false
 var is_blocking := false
 var _noncombat_room := false
 var _avoidance_held := false
+## 看頭目登場（NE-577）：不收輸入，但照常落地、站好，不會停在半空。
+var _watching := false
 ## 護盾能量（格擋消耗、放開後回復）。
 var guard := 100.0
 var mounted_vehicle: Vehicle
@@ -420,7 +422,7 @@ func _input(event: InputEvent) -> void:
 
 ## 換武器用事件處理：滾輪的按下與放開發生在同一影格，用輪詢會漏掉。
 func _unhandled_input(event: InputEvent) -> void:
-	if _noncombat_room:
+	if _noncombat_room or _watching:
 		return
 	if GameplayLock.is_locked() or get_tree().paused or state == State.DEAD or state == State.MOUNTED:
 		return
@@ -453,6 +455,12 @@ func _physics_process(delta: float) -> void:
 	_set_concealed(HidingSpot.conceals(self))
 	_light.energy = move_toward(_light.energy, LightKit.player_light_energy * (CONCEALED_LIGHT if _concealed else 1.0), LIGHT_EASE * delta)
 	_tick_timers(delta)
+	if _watching and state in [State.NORMAL, State.DASH]:
+		state = State.NORMAL
+		velocity.x = move_toward(velocity.x, 0.0, tuning.ground_deceleration * delta)
+		_apply_gravity(delta)
+		move_and_slide()
+		return
 	_update_aim(delta)
 	_update_weapon_light(delta)
 	match state:
@@ -1501,6 +1509,16 @@ func set_noncombat_room(enabled: bool) -> void:
 
 func is_noncombat_room() -> bool:
 	return _noncombat_room
+
+
+func is_watching() -> bool:
+	return _watching
+
+
+func set_watching(on: bool) -> void:
+	_watching = on
+	is_blocking = false
+	_clear_input_buffers()
 
 
 func set_avoidance_held(held: bool) -> void:

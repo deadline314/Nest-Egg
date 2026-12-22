@@ -387,7 +387,8 @@ func _dormant_tick(delta: float) -> void:
 	if _opening_left > 0.0:
 		_opening_left -= delta
 		if _opening_left <= 0.0 or absf(_target().global_position.x - global_position.x) < OPENING_NEAR:
-			_wake()
+			_opening_left = 0.0
+			_meet()
 		return
 	if not _can_see_target(pattern.wake_range, 140.0):
 		return
@@ -395,7 +396,7 @@ func _dormant_tick(delta: float) -> void:
 		_opening_left = OPENING_MAX
 		EventBus.mechanism_toggled.emit(FIGHT_CHANNEL, true)
 	else:
-		_wake()
+		_meet()
 
 
 func _on_story_finished(scene_id: StringName) -> void:
@@ -1215,6 +1216,8 @@ func _jingle(volume_db: float) -> void:
 ## 破防的後仰有自己的姿勢，進度跟著剩下的停頓時間走。
 func _update_rig_action() -> void:
 	super._update_rig_action()
+	if entrance != null and entrance.playing and entrance.pose() != &"":
+		return
 	if _flinch_left > 0.0 and pattern.state_poses.has(&"flinch"):
 		_rig_input.action = pattern.state_poses[&"flinch"]
 		_rig_input.action_t = clampf(1.0 - _flinch_left / maxf(0.01, data.flinch_time), 0.0, 1.0)

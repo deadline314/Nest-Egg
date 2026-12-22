@@ -1,0 +1,11 @@
+{
+ "_doc": "切割者：翻過來落地，順勢把刀拖出來。",
+ "kind": "foe",
+ "length": 1.8,
+ "grace": 0.45,
+ "camera": 0.35,
+ "poses": [[0.0, "slasher.vault"], [0.45, "slasher.recover"], [0.95, "slasher.windup_slash"], [1.5, ""]],
+ "path": [[0.0, -46.0, 0.0], [0.5, 0.0, 0.0]],
+ "sounds": [[0.45, "land_metal", -6.0], [0.95, "melee_blade_idle", -6.0]],
+ "shakes": [[0.45, 1.0, 0.12]]
+}

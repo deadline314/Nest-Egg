@@ -235,7 +235,16 @@ func _show_boss_bar(display_name: String) -> void:
 func _dormant_tick(_delta: float) -> void:
 	velocity.x = 0.0
 	if _can_see_target(pattern.wake_range, 140.0):
+		_meet()
+
+
+## 醒來前先登場（NE-577）；沒有登場可播就直接醒。hurried＝被玩家先打醒。
+func _meet(hurried := false) -> void:
+	if entrance == null:
 		_wake()
+	elif not entrance.playing and entrance.begin(hurried):
+		if not entrance.ended.is_connected(_wake):
+			entrance.ended.connect(_wake)
 
 
 func _wake() -> void:
@@ -256,7 +265,7 @@ func _wake() -> void:
 ## 從遠處被打到也會醒（遠程武器不能白打睡著的頭目）。
 func _on_hit(info: DamageInfo) -> void:
 	if not _awake and not _dying:
-		_wake()
+		_meet(true)
 	if info != null and info.environmental:
 		_on_environment_hit()
 
@@ -1266,12 +1275,17 @@ func _current_pose() -> StringName:
 
 
 func _creature_state() -> StringName:
+	if entrance != null and entrance.playing:
+		return super._creature_state()
 	var pose := _current_pose()
 	return pose if pose != &"" else super._creature_state()
 
 
-## 骨架動作由招式資料決定（pose_windup／pose_act），睡著時蹲低。
+## 骨架動作由招式資料決定（pose_windup／pose_act），睡著時蹲低；登場中照登場的動作。
 func _update_rig_action() -> void:
+	if entrance != null and entrance.playing:
+		super._update_rig_action()
+		return
 	var action := _current_pose()
 	_rig_input.action = action
 	if action == &"":

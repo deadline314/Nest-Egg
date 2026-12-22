@@ -1,0 +1,10 @@
+{
+ "_doc": "押運手：警棍在身邊敲兩下。這根棍子等一下會敲在她身上。",
+ "kind": "foe",
+ "length": 1.9,
+ "grace": 0.35,
+ "camera": 0.35,
+ "poses": [[0.0, "ch2_escort.tap"]],
+ "sounds": [[0.5, "mat_metal", -8.0], [1.05, "mat_metal", -5.0]],
+ "shakes": [[1.05, 0.8, 0.1]]
+}

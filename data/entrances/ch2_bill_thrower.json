@@ -1,0 +1,9 @@
+{
+ "_doc": "票據投手：抽出一疊單子舉高攤開給她看，再收回來。",
+ "kind": "foe",
+ "length": 1.8,
+ "grace": 0.35,
+ "camera": 0.35,
+ "poses": [[0.0, "ch2_bill_thrower.meet"]],
+ "sounds": [[0.3, "foley_paper", -6.0], [1.2, "foley_paper", -9.0]]
+}

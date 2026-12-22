@@ -1,0 +1,153 @@
+class_name EnemyEntranceSuite
+extends EnemySuiteBase
+## 登場演出（NE-577）：第一次遇到才播、玩家先開槍就立刻開打、同時來的一種接一種、頭目可以跳過、演完站在開打的位置。
+
+const SWEEPER := "res://data/enemies/sweeper.tres"
+const DRONE := "res://data/enemies/drone.tres"
+const WATCHDOG := "res://data/enemies/watchdog.tres"
+
+
+func run() -> void:
+	EnemyEntrance.enabled = true
+	_test_data()
+	await _test_foe()
+	await _test_interrupted()
+	await _test_one_after_another()
+	await _test_boss()
+	await _test_boss_poses()
+	EnemyEntrance.enabled = false
+
+
+func _test_data() -> void:
+	var bank: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/audio/sound_bank.json"))["sounds"]
+	for file in DirAccess.get_files_at("res://data/entrances"):
+		var id := file.get_basename()
+		var spec := EnemyEntrance.read("res://data/entrances/" + file)
+		check(not spec.is_empty(), "%s entrance loads" % id)
+		check(ResourceLoader.exists("res://data/enemies/%s.tres" % id), "%s is a real enemy" % id)
+		for row: Array in spec.get("sounds", []):
+			check(bank.has(row[1]), "%s uses a sound that exists: %s" % [id, row[1]])
+	check(EnemyEntrance.problem_in([]) != "", "a list is not an entrance")
+	check(EnemyEntrance.problem_in({"kind": "foe", "length": 9.0}) != "", "an ordinary enemy cannot hold the stage for nine seconds")
+	check(EnemyEntrance.problem_in({"kind": "foe", "length": 2.0, "path": [[0.0, 5.0, 0.0]]}).contains("path"), "a path has to end where the fight starts")
+	check(EnemyEntrance.problem_in({"kind": "foe", "length": 2.0, "sounds": [[0.5, "beep", 0.0], [0.2, "beep", 0.0]]}).contains("sounds"), "a wrong row is named")
+	check(EnemyEntrance.offset_at([[0.0, 10.0, -4.0], [1.0, 0.0, 0.0]], 0.0) == Vector2(10, -4) and EnemyEntrance.offset_at([[0.0, 10.0, -4.0], [1.0, 0.0, 0.0]], 2.0) == Vector2.ZERO, "a path starts at its first row and rests on its last")
+
+
+func _meet(path: String, tile: float) -> Enemy:
+	var enemy := spawn(path, tile)
+	EnemyEntrance.attach(enemy)
+	return enemy
+
+
+func _wait_playing(enemy: Enemy, on: bool, frames: int) -> bool:
+	for i in frames:
+		if (enemy.entrance != null and enemy.entrance.playing) == on:
+			return true
+		await physics_frames(1)
+	return false
+
+
+func _test_foe() -> void:
+	await open_level(10.0)
+	level.camera.snap_to_target()
+	var foe := _meet(SWEEPER, 14.5)
+	foe.entrance.arriving = true
+	check(not await _wait_playing(foe, true, 30), "an enemy still walking out of a door waits with it")
+	foe.position.x += 24.0
+	foe.entrance.arriving = false
+	var post := foe.global_position.x
+	check(await _wait_playing(foe, true, 60), "a sweeper seen for the first time makes an entrance")
+	Input.action_press(&"move_left")
+	var start := level.player.global_position.x
+	await physics_frames(20)
+	Input.action_release(&"move_left")
+	check(level.player.global_position.x < start - 10.0, "the player keeps moving meanwhile")
+	check(await _wait_playing(foe, false, 180), "it ends by itself")
+	check(absf(foe.global_position.x - post) < 1.0, "it ends where the fight starts")
+	check(not foe.fsm.is_in(&"shoot"), "it does not shoot at once")
+	check(EnemyEntrance.seen(&"sweeper"), "the save remembers it")
+	check(level.player.health.current == 999, "nobody is hurt")
+	await physics_frames(40)
+	check(foe.entrance == null, "then it fights on its own")
+	check(EnemyEntrance.attach(spawn(SWEEPER, 20.0)) == null, "the next sweeper just fights")
+	await end_level(level)
+
+
+func _test_interrupted() -> void:
+	await open_level(10.0)
+	level.camera.snap_to_target()
+	var foe := _meet(SWEEPER, 16.0)
+	await _wait_playing(foe, true, 60)
+	var before := foe.health.current
+	foe.hurtbox.receive(hit(1, true, level.player.global_position))
+	check(foe.health.current < before, "the first shot counts")
+	check(foe.entrance == null and EnemyEntrance.seen(&"sweeper"), "and the fight starts at once")
+	await end_level(level)
+
+
+func _test_one_after_another() -> void:
+	await open_level(10.0)
+	level.camera.snap_to_target()
+	var first := _meet(SWEEPER, 15.0)
+	var second := _meet(DRONE, 16.5)
+	var overlap := false
+	var turns := {}
+	for i in 420:
+		var a := first.entrance != null and first.entrance.playing
+		var b := second.entrance != null and second.entrance.playing
+		overlap = overlap or (a and b)
+		if a: turns[&"sweeper"] = true
+		if b: turns[&"drone"] = true
+		if not (a or b) and turns.size() == 2:
+			break
+		await physics_frames(1)
+	check(turns.size() == 2, "both kinds get their turn")
+	check(not overlap, "never at the same time")
+	await end_level(level)
+
+
+func _test_boss() -> void:
+	for again in [false, true]:
+		await open_level(10.0)
+		level.camera.snap_to_target()
+		if again:
+			GameState.set_flag(&"met_enemy_watchdog")
+		var boss := _meet(WATCHDOG, 20.0) as PatternBoss
+		var post := boss.global_position.x
+		level.player.global_position.y -= 40.0  # 還在半空中時觸發
+		check(await _wait_playing(boss, true, 90), "the watchdog makes an entrance")
+		check(level.camera._presentation_owner != null, "the camera goes to it")
+		check(not level.hud.boss_bar.is_open(), "no health bar yet")
+		await physics_frames(40)
+		check(level.player.is_on_floor(), "the player lands instead of hanging in the air")
+		if not again:
+			var stood := level.player.global_position.x
+			Input.action_press(&"move_right")
+			await physics_frames(12)
+			Input.action_release(&"move_right")
+			check(absf(level.player.global_position.x - stood) < 1.0, "the player stands and watches (%.1f, state %d, watching %s, playing %s)" % [level.player.global_position.x - stood, level.player.state, level.player._watching, boss.entrance != null and boss.entrance.playing])
+			var skip := InputEventAction.new()
+			skip.action = &"ui_cancel"
+			skip.pressed = true
+			boss.entrance._input(skip)
+		check(await _wait_playing(boss, false, 60), "%s" % ("later it takes less than a second" if again else "it can be skipped"))
+		check(absf(boss.global_position.x - post) < 3.0, "it stands at its post")
+		check(level.camera._presentation_owner == null, "the camera comes back")
+		await physics_frames(60)
+		check(boss.is_awake() and level.hud.boss_bar.is_open(), "then the fight starts with its bar")
+		check(level.player.health.current == 999, "nobody is hurt during it")
+		await end_level(level)
+
+
+## 頭目自己決定姿勢，登場時要讓給登場的動作，不能只是站著（NE-577）。
+func _test_boss_poses() -> void:
+	for id: String in ["yong", "janus", "atropos"]:
+		await open_level(10.0)
+		level.camera.snap_to_target()
+		var boss := _meet("res://data/enemies/%s.tres" % id, 20.0)
+		(boss as PatternBoss)._meet()  # 有的要劇情旗標才醒，這裡只看動作
+		check(await _wait_playing(boss, true, 90), "%s makes an entrance" % id)
+		await physics_frames(12)
+		check(boss.entrance != null and boss._rig_input.action == boss.entrance.pose() and boss.entrance.pose() != &"", "%s acts out its entrance (%s)" % [id, boss._rig_input.action])
+		await end_level(level)

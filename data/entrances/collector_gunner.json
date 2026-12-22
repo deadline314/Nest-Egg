@@ -1,0 +1,9 @@
+{
+ "_doc": "收帳人·槍手：槍垂在腿邊，歪頭看她一眼，才慢慢舉起來對準。不急，因為這是工作。",
+ "kind": "foe",
+ "length": 1.8,
+ "grace": 0.35,
+ "camera": 0.35,
+ "poses": [[0.0, "collector_gunner.meet"]],
+ "sounds": [[1.15, "equip_ballistic", -9.0]]
+}

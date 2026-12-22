@@ -30,6 +30,9 @@ const LEDGE_MARGIN := 12.0
 const REAR_SCAN_HEIGHT := 160.0
 ## 主角頭頂到腳底（46）加上畫面上緣血條的高度與鏡頭追上跳躍的延遲（世界像素）。
 const HEAD_ROOM := 76.0
+const MAX_LEAN := 64.0
+const LEAN_SPEED := 3.5
+const LEAN_KEEP := 48.0
 const RESTRAINED_VIEW_MARGIN := 80.0
 const RESTRAINED_MAX_LOOK_REDUCTION := 38.0
 const RESTRAINED_THREAT_RANGE := 300.0
@@ -72,6 +75,9 @@ var _rear_scan_left := 0.0
 var _noise := FastNoiseLite.new()
 var _noise_time := 0.0
 var _presentation_owner: WeakRef
+## 往新敵人那邊偏一點（NE-577）：玩家照常操作，鏡頭仍跟著人。
+var _lean_goal := 0.0
+var _lean := 0.0
 var _presentation_point := Vector2.ZERO
 ## 演出時的視野倍率（1＝平常；小於 1 拉遠）。_view_scale 平滑追著它，演出結束再平滑回到 1。
 var _presentation_scale := 1.0
@@ -177,6 +183,8 @@ func _physics_process(delta: float) -> void:
 			global_position = global_position.lerp(_presentation_point, 1.0 - exp(-6.0 * maxf(0.0, delta)))
 			_view_scale = lerpf(_view_scale, _presentation_scale, 1.0 - exp(-VIEW_SCALE_SPEED * maxf(0.0, delta)))
 			zoom = Vector2.ONE * tuning.zoom * _view_scale
+			_noise_time += delta * 60.0
+			offset = _shake_offset(delta) * tuning.shake_reference_zoom / tuning.zoom
 			force_update_scroll()
 			return
 		_release_presentation_focus()
@@ -216,6 +224,7 @@ func _physics_process(delta: float) -> void:
 			_aim_look.x = old_aim_x + (_aim_look.x - old_aim_x) * k
 		_look = next_look
 		_update_fall_look(delta)
+		_lean = lerpf(_lean, _lean_goal, 1.0 - exp(-LEAN_SPEED * delta))
 		global_position = _desired_position()
 	_kick = _kick.lerp(Vector2.ZERO, minf(1.0, KICK_RECOVERY * delta))
 	_noise_time += delta * 60.0
@@ -244,6 +253,16 @@ func acquire_presentation_focus(owner: Object, point: Vector2, view_scale := 1.0
 	return true
 
 
+func move_presentation_focus(owner: Object, point: Vector2, view_scale := 1.0) -> void:
+	if _presentation_owner != null and _presentation_owner.get_ref() == owner and point.is_finite():
+		_presentation_point = point
+		_presentation_scale = clampf(view_scale, MIN_VIEW_SCALE, 1.0)
+
+
+func lean_toward(offset_x: float) -> void:
+	_lean_goal = clampf(offset_x, -MAX_LEAN, MAX_LEAN)
+
+
 ## 演出期間鏡頭該對準哪裡：x 在畫面正中，站在 floor_y 的人腳底留在對話框之上。
 func dialogue_point(x: float, floor_y: float) -> Vector2:
 	var feet_y := CutsceneChecker.FEET_MAX_SCREEN_Y - 4.0
@@ -266,7 +285,11 @@ func _desired_position() -> Vector2:
 	# 頭目的腳底至少要看得到，往上瞄也一樣；但不能把主角自己推出去：跳起來時先讓出頭頂到畫面上緣（含血條）的位置。
 	var head_room := target.global_position.y - (_anchor_y + tuning.vertical_offset - get_viewport_rect().size.y * 0.5 / tuning.zoom) - HEAD_ROOM
 	look = maxf(look, minf(_floor_look, minf(head_room, tuning.down_look_max)))
-	return Vector2(target.global_position.x + _look + _aim_look.x + _retreat_follow_x(), _anchor_y + tuning.vertical_offset + look - _lift)
+	# 往新敵人偏的量不能把主角自己擠出畫面。
+	var ahead := _look + _aim_look.x
+	var room := get_viewport_rect().size.x * 0.5 / tuning.zoom - LEAN_KEEP
+	var lean := clampf(_lean, minf(0.0, -room - ahead), maxf(0.0, room - ahead))
+	return Vector2(target.global_position.x + ahead + lean + _retreat_follow_x(), _anchor_y + tuning.vertical_offset + look - _lift)
 
 
 ## 速度除以平滑速率是鏡頭追蹤的位移延遲。後退時補回一部分，讓落點較早入鏡。
