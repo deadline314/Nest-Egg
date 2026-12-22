@@ -40,7 +40,7 @@ static func lint(entries: Array[Dictionary]) -> Array[Dictionary]:
 	for entry in entries:
 		if entry["kind"] == "label":
 			continue
-		issues.append_array(StoryLint.readability(entry["text"], entry["id"], entry.get("mode", "text"), entry.get("bark", false), _language_of(str(entry["id"]))))
+		issues.append_array(StoryLint.readability(entry["text"], entry["id"], entry.get("mode", "text"), entry.get("bark", false), _language_of(str(entry["id"])), bool(entry.get("spoken", false))))
 	return issues
 
 
@@ -66,7 +66,7 @@ static func _json(value: Variant, path: String, key: String, entries: Array[Dict
 				# Quest/step titles are action objectives, unlike chapter/item names.
 				var quest_title := field == "title" and path.contains("/quests/")
 				var is_label: bool = (LABEL_FIELDS.has(field) and not quest_title) or str(value.get("do", "")) == "title"
-				_add(entries, location, item, "label" if is_label else "text", mode, bark)
+				_add(entries, location, item, "label" if is_label else "text", mode, bark, field == "text" and (StoryLint.is_spoken(str(value.get("speaker", ""))) or str(value.get("do", "")) == "choice"))
 			elif field == "lines" and item is Array:
 				for i in item.size():
 					if item[i] is String:
@@ -158,9 +158,9 @@ static func _button_caption(line: String, literal_start: int) -> bool:
 	return true
 
 
-static func _add(entries: Array[Dictionary], id: String, text: String, kind: String, mode := "text", bark := false) -> void:
+static func _add(entries: Array[Dictionary], id: String, text: String, kind: String, mode := "text", bark := false, spoken := false) -> void:
 	if not text.is_empty():
-		entries.append({"id": id, "text": text, "kind": kind, "mode": mode, "bark": bark})
+		entries.append({"id": id, "text": text, "kind": kind, "mode": mode, "bark": bark, "spoken": spoken})
 
 
 static func _decode(text: String) -> String:

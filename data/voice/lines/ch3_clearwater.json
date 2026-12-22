@@ -114,7 +114,7 @@
    ["ch3_t_c04_no_index_01","月報要用索引查。索引在北棟帳房的帳櫃裡，拿到再來找我。","月報は索引で引きます。索引は北棟の帳場の帳簿棚にあります。手に入れたら戻ってきて。","Monthly reports are looked up by index. The index is in the ledger cabinet of the north building's ledger office. Come back once you have it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c04_revisit": [
-   ["ch3_t_c04_revisit_01","先看月份與編號，有一份缺了就從原櫃再印。我不收查核入場費。","まず月と番号を確認してください。欠けていれば原棚から再印刷します。監査の入場料は取りません。","Check the month and numbers first. Missing one? I'll reprint it from the original cabinet. No audit fee.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c04_revisit_01","先看月份與編號，有一份缺了就從原櫃再印。","月と番号を確認して。一枚足りなければ、元のキャビネットでもう一度刷って。","Check the month and the number. If one's missing, print it again from the original cabinet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c08_zhi_revisit": [
    ["ch3_t_c08_zhi_revisit_01","你的異議拿到回執了，發布那張表的人還沒回。三張紙都留著，別只拿十一那一格去說。","異議の受領証は出たけど、あの表を出した側はまだ答えてない。三枚とも持っておいて。十一の欄だけで話さないこと。","Your objection has a receipt, but whoever published that report hasn't answered. Keep all three papers. Don't go arguing with just the eleven.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
@@ -323,7 +323,7 @@
    ["ch3_t_c20_hold_02","我知道，我先聽完再說。","わかってる。まず最後まで聞く。","I know. I'll hear it all first.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c20_rest": [
-   ["ch3_t_c20_rest_01","你把資料交來，換的條件也已經執行。這件事不是她同意過的，我不替你把它說成同意。","資料は受け取った。条件も実行済みだ。これは彼女が同意したことではない。あなたのために同意だと言い換えはしない。","You handed over the data, and the terms have already been carried out. She didn't agree to this, and I won't call it her consent for you.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
+   ["ch3_t_c20_rest_01","你把資料交來，換的條件也已經執行。這件事她沒有同意過。","君は資料を渡し、引き換えの条件も果たされた。彼女はこれに同意していない。","You handed over the data, and your terms were met. She never agreed to this.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
    ["ch3_t_c20_rest_02","我知道她沒答應，我沒讓她看。","彼女が承諾していないのは知っている。見せてもいない。","I know she didn't agree. I didn't let her see it.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
    ["ch3_t_c20_rest_03","她手背上記著要記得的人，說到我卻只說樣本。","手の甲には忘れたくない人の名前を書いているのに、私のことは「サンプル」としか言わない。","She keeps the person she wants to remember written on her hand, but when she talks about me, I'm only a sample.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c20_rest_04","那就先履行眼前的條件。你守原協議，我保留既有安排，別讓她碰這份協議。","では、目の前の条件を先に履行してください。あなたは元の協定を守り、私は既存の取り決めを保つ。この協定には彼女を関わらせないで。","Then carry out the terms in front of you first. You keep the original agreement, I keep the existing arrangement, and keep her away from this one.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
@@ -402,9 +402,9 @@
   ],
   "death_sequences": [
    ["death_sequences_01","再來一次，沒關係。","もう一度でいい。大丈夫。","Try again, it's fine.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
-   ["death_sequences_02","歡迎回來，你又回到亭子了。","おかえり、また電話ボックスに戻ったよ。","Welcome back. You're back at the phone booth.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
-   ["death_sequences_03","歡迎回來，路線還接著。","おかえり、ルートはそのまま続いてる。","Welcome back. The route picks up where you left off.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
-   ["death_sequences_04","你知道流程的，我們再走一次。","流れは分かってるよね。もう一回いこう。","You know the drill. Let's go again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
+   ["death_sequences_02","歡迎回來。……沒事，妳在亭子裡。","おかえり。……大丈夫、電話ボックスの中だよ。","Welcome back. ...You're okay. You're in the booth.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["death_sequences_03","歡迎回來。路我幫妳記著。","おかえり。道は僕が覚えてる。","Welcome back. I've got your route.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["death_sequences_04","好，再來一次。","よし、もう一回。","Okay. Again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
   ]
  }
 }

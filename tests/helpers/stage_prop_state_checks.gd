@@ -39,8 +39,8 @@ static func run(s: TestSuite) -> void:
 		var step: Dictionary = meal["steps"][i]
 		if step.get("do") == "prop" and step.get("state") == "eaten":
 			state_index = i
-		if str(step.get("text", "")).begins_with("這碗我吃完了"):
+		if str(step.get("text", "")).begins_with("太甜。"):
 			finished_line = i
-	s.check(state_index >= 0 and state_index < finished_line, "the formal authored meal changes its visible bowl before Rin says she finished")
+	s.check(state_index >= 0 and state_index < finished_line, "the formal authored meal changes its visible bowl before Rin says what she thinks of it")
 	var address: Dictionary = Story._scenes["ch1_t_supper_stay_address"]
 	s.check(address["steps"][0].get("prop_states", {}).get("noodle_table") == "eaten", "the formal next segment reconstructs eaten state before its first fade-in")

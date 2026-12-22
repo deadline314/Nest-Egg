@@ -417,7 +417,7 @@ def _clinic(source: ProductionSource):
         ("rin", "我先查這份總表。"))), mode="animated")
     source.add("ch3_t_c04_no_index", "C04", (("zhi", "月報要用索引查。索引在北棟帳房的帳櫃裡，拿到再來找我。"),),
                when=all_of(negate(access), negate(item("ch2_clinic_index"))))
-    source.add("ch3_t_c04_revisit", "C04", (("zhi", "先看月份與編號，有一份缺了就從原櫃再印。我不收查核入場費。"),), when=access)
+    source.add("ch3_t_c04_revisit", "C04", (("zhi", "先看月份與編號，有一份缺了就從原櫃再印。"),), when=access)
     source.add("ch3_t_c08_zhi_revisit", "C08", (("zhi", "你的異議拿到回執了，發布那張表的人還沒回。三張紙都留著，別只拿十一那一格去說。"),),
                when=reconciled)
 
@@ -1017,7 +1017,7 @@ def _office(source: ProductionSource):
     # C20 後半：協議與月報異議。葉提到異議時推近，老 K 說要回去時凜退開一步，最後停在凜身上。
     source.add("ch3_t_c20_rest", "C20", steps=[
         *_shot("inside", "old_k", "ye", "rin", fade=0.25, rin_pose="listen"),
-        _hear("ye", "你把資料交來，換的條件也已經執行。這件事不是她同意過的，我不替你把它說成同意。"),
+        _hear("ye", "你把資料交來，換的條件也已經執行。這件事她沒有同意過。"),
         _hear("old_k", "我知道她沒答應，我沒讓她看。"),
         *_shot("rin", "old_k", "ye", "rin", rin_pose="listen"),
         stage_wait(0.8),

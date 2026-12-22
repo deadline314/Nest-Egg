@@ -187,7 +187,7 @@ func _test_speech_stops_and_overlaps() -> void:
 	check(instant.instant_text and instant.is_text_complete() and instant.revealed_count() == 5, "instant text shows the whole line at once")
 	var silent := LineSpeech.new()
 	runner.add_child(silent)
-	silent.begin("封條還完整。", "label", VoiceTone.new(), &"dialogue", {"setting_speed": 1})
+	silent.begin("封條還在，沒人動過。", "label", VoiceTone.new(), &"dialogue", {"setting_speed": 1})
 	silent.tick(0.5)
 	check(not silent.is_speaking() and silent.delivery != null, "unvoiced readers keep the reveal timing without a voice")
 	for node in [a, b, radio, instant, silent]:
@@ -258,7 +258,7 @@ func _test_runtime_names_match_vo_list() -> void:
 		and (radio[0].get("tone") as Dictionary).get("emotion") == "warm", "radio lines carry their audio name and tagged tone")
 	var player := CutscenePlayer.new()
 	player.scene_id = &"ch1_t_egret_1"
-	var voice := player._voice_of({"speaker": "egret", "text": "小鬼，今晚去碼頭倉庫，把保險箱裡那片資料盤拿出來。驗收過了，八百就是你的。"}, Story.speaker("egret"))
+	var voice := player._voice_of({"speaker": "egret", "text": "小鬼，碼頭倉庫的保險箱裡有一片資料盤。今晚拿出來，八百是妳的。"}, Story.speaker("egret"))
 	check(voice.get("vo") == "ch1_t_egret_1_01" and voice.get("speaker") == "egret", "cutscene lines carry their audio name")
 	player.free()
 
@@ -344,7 +344,7 @@ func _test_reveal_cost() -> void:
 	runner.add_child(label)
 	var speech := LineSpeech.new()
 	runner.add_child(speech)
-	var text := "拿到就從倉庫上層的出口走，那條路直通復原館外面的交接櫃，不用抱著盤再闖一次路障。"
+	var text := "拿到從樓上的出口走，會通到復原館後面。外面有個交接櫃，放進去就好，別抱著盤到處跑。"
 	label.show_line(text)
 	speech.begin(text, "egret", VoiceTone.new(), &"dialogue", {"setting_speed": 0, "language": "zh"})
 	var frames := 0

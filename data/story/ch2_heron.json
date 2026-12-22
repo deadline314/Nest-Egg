@@ -17673,10 +17673,10 @@
     {
      "kind": "line",
      "speaker": "lamp",
-     "text": "歡迎回來，你又回到亭子了。",
+     "text": "歡迎回來。……沒事，妳在亭子裡。",
      "time": 1.8,
-     "ja": "おかえり、また電話ボックスに戻ったよ。",
-     "en": "Welcome back. You're back at the phone booth."
+     "ja": "おかえり。……大丈夫、電話ボックスの中だよ。",
+     "en": "Welcome back. ...You're okay. You're in the booth."
     },
     {
      "kind": "status",
@@ -17698,10 +17698,10 @@
     {
      "kind": "line",
      "speaker": "lamp",
-     "text": "歡迎回來，路線還接著。",
+     "text": "歡迎回來。路我幫妳記著。",
      "time": 1.2,
-     "ja": "おかえり、ルートはそのまま続いてる。",
-     "en": "Welcome back. The route picks up where you left off."
+     "ja": "おかえり。道は僕が覚えてる。",
+     "en": "Welcome back. I've got your route."
     },
     {
      "kind": "status",
@@ -17723,10 +17723,10 @@
     {
      "kind": "line",
      "speaker": "lamp",
-     "text": "你知道流程的，我們再走一次。",
+     "text": "好，再來一次。",
      "time": 0.9,
-     "ja": "流れは分かってるよね。もう一回いこう。",
-     "en": "You know the drill. Let's go again."
+     "ja": "よし、もう一回。",
+     "en": "Okay. Again."
     },
     {
      "kind": "card",

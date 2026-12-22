@@ -267,10 +267,6 @@
   "ja": "雨を見るなら足元だけじゃなく、音も聴きな。屋根が先に鳴って雨よけが後から鳴ったら、市場のどの道が水に浸かってるかわかるよ。",
   "en": "Don't just watch your feet when you look at the rain. If the roof rings first and the awning after, you'll know which market path is flooding."
  },
- "你知道流程的，我們再走一次。": {
-  "ja": "流れは分かってるよね。もう一回いこう。",
-  "en": "You know the drill. Let's go again."
- },
  "你行事曆每個週日都是空的，你不接案？": {
   "ja": "あんたのスケジュール、毎週日曜が空いてるよね。仕事は受けないの？",
   "en": "Your calendar is empty every Sunday. You don't take jobs?"
@@ -1471,14 +1467,6 @@
   "ja": "おかえりなさい。",
   "en": "Welcome back."
  },
- "歡迎回來，你又回到亭子了。": {
-  "ja": "おかえり、また電話ボックスに戻ったよ。",
-  "en": "Welcome back. You're back at the phone booth."
- },
- "歡迎回來，路線還接著。": {
-  "ja": "おかえり、ルートはそのまま続いてる。",
-  "en": "Welcome back. The route picks up where you left off."
- },
  "每陪一位客人20信用點，收好客人簿再40。": {
   "ja": "客を一人相手するごとに20クレジット、客の帳面をしまえばさらに40。",
   "en": "20 credits per guest, and 40 more once the guest book is put away."
@@ -2194,5 +2182,17 @@
  "這號碼是磨過的，報失名單上有喔。": {
   "ja": "この番号は削ってあるね。紛失届の名簿に載ってるよ。",
   "en": "This serial's been filed down. It's on the stolen list."
+ },
+ "好，再來一次。": {
+  "ja": "よし、もう一回。",
+  "en": "Okay. Again."
+ },
+ "歡迎回來。……沒事，妳在亭子裡。": {
+  "ja": "おかえり。……大丈夫、電話ボックスの中だよ。",
+  "en": "Welcome back. ...You're okay. You're in the booth."
+ },
+ "歡迎回來。路我幫妳記著。": {
+  "ja": "おかえり。道は僕が覚えてる。",
+  "en": "Welcome back. I've got your route."
  }
 }

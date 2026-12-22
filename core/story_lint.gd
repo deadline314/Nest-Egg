@@ -29,6 +29,11 @@ const LONG_LINE_LENGTH := 24
 const VOICE_RATIO := 0.8
 const VOICE_MIN_LINES := 4
 const SENTENCE_BREAKS := "。！？!?\n"
+## 畫面上的字，不是有人開口說的：照完整句子的規則檢查。
+const UNVOICED_SPEAKERS: PackedStringArray = ["", "label", "note", "terminal", "panel", "factory_terminal"]
+## 口語可以短，但不能把這些詞單獨切出來當電報（「地點。碼頭倉庫。」）。
+const NOUN_LABELS: PackedStringArray = ["地點", "目標", "位置", "姓名", "職業", "時間", "對象", "金額", "任務", "規則", "條件", "狀態"]
+const SPOKEN_FRAGMENTS := 3
 
 static var _contrast_patterns: Array[RegEx] = []
 static var _ellipsis: RegEx
@@ -52,7 +57,7 @@ static func check_unit(unit_id: String, lines: Array, speakers: Dictionary, lang
 		var text := str(entry.get("text", ""))
 		var where := "%s 第 %d 句" % [unit_id, index + 1]
 		if str(entry.get("kind", "")) != "label":
-			issues.append_array(readability(text, where, str(entry.get("mode", "text")), bool(entry.get("bark", false)), language))
+			issues.append_array(readability(text, where, str(entry.get("mode", "text")), bool(entry.get("bark", false)), language, is_spoken(speaker_id) and not _is_formal(speakers, speaker_id)))
 		if TRANSLATION_BUBBLE_FACTOR.has(language):
 			continue
 		var formal := _is_formal(speakers, speaker_id)
@@ -230,11 +235,17 @@ static func bubble_limit(bark: bool, language: String) -> int:
 ## 完整句子規則供故事、提示、文件與 UI 共用；不把操作用語當成提示的錯誤。
 ## 名稱／數值標籤由呼叫端明確分類，不能用 formal 或講者 id 免除對白檢查。
 ## language：zh 用完整的中文規則；ja／en 見 TRANSLATION_BUBBLE_FACTOR。
-static func readability(text: String, where: String, mode := "text", bark := false, language := StoryLocale.SOURCE_LANGUAGE) -> Array[Dictionary]:
-	return _without_exempt(text, _readability(text, where, mode, bark, language))
+## spoken：角色開口說的話（ST-74）。短答、打斷、不回答都可以，只擋電報式的片段與句尾的自我表態。
+static func readability(text: String, where: String, mode := "text", bark := false, language := StoryLocale.SOURCE_LANGUAGE, spoken := false) -> Array[Dictionary]:
+	return _without_exempt(text, _readability(text, where, mode, bark, language, spoken))
 
 
-static func _readability(text: String, where: String, mode: String, bark: bool, language: String) -> Array[Dictionary]:
+## 這個講者是不是真的有人在說話（標籤、紙條、終端機是畫面上的字）。
+static func is_spoken(speaker_id: String) -> bool:
+	return not UNVOICED_SPEAKERS.has(speaker_id)
+
+
+static func _readability(text: String, where: String, mode: String, bark: bool, language: String, spoken: bool) -> Array[Dictionary]:
 	var issues: Array[Dictionary] = []
 	if TRANSLATION_BUBBLE_FACTOR.has(language):
 		if mode == "bubbles":
@@ -245,6 +256,38 @@ static func _readability(text: String, where: String, mode: String, bark: bool, 
 	var clauses := _clauses(text)
 	if clauses.is_empty():
 		return issues
+	issues.append_array(_spoken_issues(text, where, clauses) if spoken else _written_issues(text, where, clauses))
+	if mode == "bubbles":
+		var cap := bubble_limit(bark, language)
+		if text.length() > cap:
+			issues.append(_issue(Level.WARNING, "氣泡長度", where, "氣泡 %d 字，超過 %d 字：「%s」" % [text.length(), cap, text]))
+	return issues
+
+
+## 角色說的話：短片段堆疊、把名詞單獨切出來、句尾替自己表態，才算錯。
+static func _spoken_issues(text: String, where: String, clauses: PackedStringArray) -> Array[Dictionary]:
+	var issues: Array[Dictionary] = []
+	var fragments := 0
+	for sentence in split_sentences(text):
+		var length := _readable_length(sentence)
+		if length > 0 and length <= 3:
+			fragments += 1
+	if fragments >= SPOKEN_FRAGMENTS:
+		issues.append(_issue(Level.ERROR, "短句並列", where, "一行疊了 %d 個三字以內的片段：「%s」" % [fragments, text]))
+	for clause in clauses:
+		if NOUN_LABELS.has(clause.strip_edges()):
+			issues.append(_issue(Level.ERROR, "名詞斷句", where, "別把「%s」單獨切出來說：「%s」" % [clause.strip_edges(), text]))
+	if clauses.size() >= 2 and not text.strip_edges().ends_with("？"):
+		if _stance_regex == null:
+			_stance_regex = RegEx.create_from_string("^我(也|就|都)?不(動|碰|拆|問|猜|收|拿|寫|簽|標|替|把|說|看|算)")
+		if _stance_regex.search(clauses[-1].strip_edges()) != null:
+			issues.append(_issue(Level.ERROR, "句尾表態", where, "句尾不替自己表態：「%s」" % text))
+	return issues
+
+
+## 畫面上的字（任務、提示、說明、紙條）：每句都要完整。
+static func _written_issues(text: String, where: String, clauses: PackedStringArray) -> Array[Dictionary]:
+	var issues: Array[Dictionary] = []
 	var short_sentences := 0
 	for sentence in split_sentences(text):
 		var length := _readable_length(sentence)
@@ -279,10 +322,6 @@ static func _readability(text: String, where: String, mode: String, bark: bool, 
 	for noun in ["地點", "目標", "位置", "姓名", "職業"]:
 		if text.begins_with(noun + "，") or text.begins_with(noun + ","):
 			issues.append(_issue(Level.WARNING, "名詞斷句", where, "請用完整句子交代地點或目標：「%s」" % text))
-	if mode == "bubbles":
-		var cap := bubble_limit(bark, language)
-		if text.length() > cap:
-			issues.append(_issue(Level.WARNING, "氣泡長度", where, "氣泡 %d 字，超過 %d 字：「%s」" % [text.length(), cap, text]))
 	return issues
 
 
@@ -342,6 +381,7 @@ static func exemption_problem(entry: Variant) -> String:
 
 
 static var _clause_regex: RegEx
+static var _stance_regex: RegEx
 static var _length_regex: RegEx
 static var _format_regex: RegEx
 

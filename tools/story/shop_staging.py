@@ -138,9 +138,9 @@ def prologue_shop(say, wait, fade):
         {"do": "sfx", "id": "door_wood_close", "volume": -10},
         {"do": "gesture", "id": "rin", "name": "hair_sweep"},  # 進門甩雨
         wait(0.6),
-        say("old_k", "帶上門，順手把鞋擦乾。巢蛋當舖可不收雨水喔。"),
+        say("old_k", "門帶上，鞋擦一擦。巢蛋當舖不收雨水喔。"),
         {"do": "face", "id": "rin", "dir": 1},  # 回頭看門
-        say("rin", "外面那個門扣又鬆了，我等一下看。"),
+        say("rin", "你那個門扣又鬆了。"),
         {"do": "face", "id": "rin", "dir": -1},
         _move("rin", 320, 1.4),
         *take_out_notebook(),
@@ -149,20 +149,20 @@ def prologue_shop(say, wait, fade):
         _move("k", 218, 0.8),  # 櫃台後探頭看本子
         {"do": "face", "id": "k", "dir": 1},
         {"do": "pose", "id": "k", "pose": "idle", "loop": "wipe_hands"},
-        say("old_k", "又在算晴岸那間？上層光是電梯就要換兩趟喔。"),
+        say("old_k", "又在算晴岸那間喔。那裡光電梯就要換兩趟。"),
         _cam(SHOT_COUNTER, 2.4),
         *write_in_notebook(PEN_STROKES[::-1]),
-        say("rin", "存到27,400了。那間要480,000，下午有太陽，我想讓你搬過去。"),
-        say("old_k", "我在這裡住得好好的，飯也煮得熟。"),
+        say("rin", "四十八萬，我有兩萬七千四了。那裡下午有太陽，你衣服才乾得了。"),
+        say("old_k", "我住這裡好好的。衣服晾久一點，也是會乾啊。"),
         *write_in_notebook(),
-        say("rin", "你這間連外面有沒有出太陽都看不出來。一成照樣給你，反正死了有保單。"),
+        say("rin", "你上次曬到太陽是什麼時候？……一成我照給，保單別給我停掉。"),
         # 擦手停住：全作第一個伏筆。兩手停在櫃台上方擦到一半的位置約 0.9 秒，不加特寫與音效，再接著擦。
         dict(_reach("k", (232.0, 196.0), time=0.12), wait=False),
         _reach("k", (225.0, 199.0), hand="back", time=0.12),
         wait(0.9),
         dict(_release("k", time=0.3), wait=False),
         _release("k", hand="back", time=0.3),
-        say("old_k", "先把今天過完。後面那批靶等你試，飯我留著。"),
+        say("old_k", "後面那批靶妳去試一試，試完吃飯。"),
         *put_away_notebook(),
         fade(1.0, 0.8),
     ]

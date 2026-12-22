@@ -572,9 +572,9 @@
   ],
   "death_sequences": [
    ["death_sequences_01","再來一次，沒關係。","もう一度でいい。大丈夫。","Try again, it's fine.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
-   ["death_sequences_02","歡迎回來，你又回到亭子了。","おかえり、また電話ボックスに戻ったよ。","Welcome back. You're back at the phone booth.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
-   ["death_sequences_03","歡迎回來，路線還接著。","おかえり、ルートはそのまま続いてる。","Welcome back. The route picks up where you left off.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
-   ["death_sequences_04","你知道流程的，我們再走一次。","流れは分かってるよね。もう一回いこう。","You know the drill. Let's go again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
+   ["death_sequences_02","歡迎回來。……沒事，妳在亭子裡。","おかえり。……大丈夫、電話ボックスの中だよ。","Welcome back. ...You're okay. You're in the booth.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["death_sequences_03","歡迎回來。路我幫妳記著。","おかえり。道は僕が覚えてる。","Welcome back. I've got your route.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],
+   ["death_sequences_04","好，再來一次。","よし、もう一回。","Okay. Again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
   ]
  }
 }

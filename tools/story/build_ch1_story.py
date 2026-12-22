@@ -497,37 +497,37 @@ def build():
     lines_scene('ch1_b_dinner', 'bubbles', [
         ('old_k', "今天的飯煮好了喔。"),
         ('rin', "這是今天的四十信用點。"),
-        ('old_k', "我把紅蘿蔔切很細了啊。"),
+        ('old_k', "切很細了啊。"),
         ('rin', "還是看得到。"),
     ], flags=['ch1_dinner_done'])
     lines_scene('ch1_t_oldk_1', 'dialogue', [
-        ('old_k', "這個月接了幾次差事？"),
-        ('rin', "這個月接了九次。"),
-        ('old_k', "你接得太多了喔。"),
-        ('rin', "別人接得比我多，我還行。"),
-        ('old_k', "飯要涼了喔，先吃飯吧。"),
+        ('old_k', "這個月第幾趟了？"),
+        ('rin', "九趟。"),
+        ('old_k', "妳是在趕什麼啦。"),
+        ('rin', "別人接得比我多。"),
+        ('old_k', "別人家有人留飯嗎？坐下來吃。"),
     ])
     lines_scene('ch1_t_oldk_2', 'dialogue', [
         ('old_k', "記得回來吃飯。"),
-        ('rin', "知道啦，我會回來吃。"),
+        ('rin', "知道啦。"),
         ('old_k', "外面的水又漲了，走路看著點喔。"),
     ])
 
     # 老 K 對死亡的反應（累計死亡 1 次、4 次以上時換句子）
     lines_scene('ch1_t_oldk_d1', 'dialogue', [
         ('old_k', "…又死了？"),
-        ('rin', "剛才又倒了一次。"),
-        ('old_k', "水燒好了，吃完飯再出去喔。"),
+        ('rin', "路過而已。"),
+        ('old_k', "臉白成這樣還路過。湯在鍋裡喔。"),
     ])
     lines_scene('ch1_t_oldk_d4', 'dialogue', [
         ('old_k', "這個月第幾次了？"),
-        ('rin', "別再替我數了。"),
-        ('old_k', "你不肯數，我就替你記著喔。"),
+        ('rin', "你別數啦。"),
+        ('old_k', "不數怎麼知道米要買多少。"),
     ])
 
     # 屋頂：鷺在等。到達時氣泡，差事是玩家主動的人物對話（說完旗標 ch1_heard_brief，前門才開）。
     lines_scene('ch1_b_roof', 'bubbles', [
-        ('egret', "小鬼，你遲到三分鐘了。"),
+        ('egret', "小鬼，妳遲到三分鐘。"),
         ('rin', "老 K 在吃飯。"),
         ('egret', "那老頭永遠在吃飯。"),
     ])
@@ -542,13 +542,13 @@ def build():
         ('egret', "看到那座塔沒有？塔頂能看到真的太陽。"),
     ], flags=['ch1_heard_brief'])
     lines_scene('ch1_t_egret_2', 'dialogue', [
-        ('egret', "晴岸那邊是曬得到太陽的住宅區欸，你想在那裡買房子？"),
-        ('rin', "離買得起還早。"),
-        ('egret', "你想給誰住？"),
-        ('rin', "給家裡那個人住。"),
-        ('egret', "你想讓老頭子住在那裡喔？"),
-        ('rin', "別跟老 K 說。"),
-        ('egret', "好啦，我嘴巴縫起來。到時候記得帶他去。"),
+        ('egret', "晴岸？有太陽的那邊欸。妳發財啦？"),
+        ('rin', "還早。"),
+        ('egret', "買給誰？"),
+        ('rin', "反正不是我。"),
+        ('egret', "老頭子喔。他連二樓都懶得爬，妳要他搬到天上去？"),
+        ('rin', "他說他不搬。"),
+        ('egret', "他嘴上不要的東西，最後都收得好好的。帶他去看一次就知道了。"),
     ])
 
     # 出門「帶傘了嗎」（ST-68，CUTSCENE_PLAN.md CH1-1）：全作的情感核心第一次由老 K 當面問。
@@ -562,75 +562,75 @@ def build():
     # 市集口的兩個人（ST-59）：走過時聽見他們聊收帳通知；可以上前說話，回訪、凜死過、打通路障後各有一句新的（一句話用疊在地圖上的對話框）。
     lines_scene('ch1_b_street_chatter', 'bubbles', [
         ('dock_worker', "市集那頭被收帳的封了，菜車只好繞去碼頭。"),
-        ('flyer', "十四號店面又被貼單了，這個月是第三張。"),
-        ('dock_worker', "貼單的那幾個還守在路口，你別往那邊走。"),
+        ('flyer', "十四號又被貼單了。這個月第三張欸。"),
+        ('dock_worker', "人還站在路口咧，妳繞後面走啦。"),
     ])
     lines_scene('ch1_t_street_flyer', 'dialogue', [
-        ('flyer', "回音派週日傍晚在港口廣場講，要不要拿一張傳單？"),
-        ('rin', "他們說醒來的人只是回音，你自己信嗎？"),
-        ('flyer', "背面那句是我兒子寫的。他爸復原過兩次，他覺得爸爸還是同一個人。"),
-        ('flyer', "我只負責發，發完一疊能換一碗熱湯。湯是真的。"),
+        ('flyer', "禮拜天傍晚，回音派在港口廣場講道。拿一張啦。"),
+        ('rin', "醒來的都只是回音，妳信這個？"),
+        ('flyer', "背面那行是我兒子偷寫的。他爸復原過兩次，他說爸爸還是爸爸。"),
+        ('flyer', "我是發一疊換一碗湯啦。湯是真的。"),
     ])
-    overlay_line('ch1_t_street_flyer_revisit', 'flyer', "傳單拿了就好。雨這麼大，你別站在這裡陪我淋。")
-    overlay_line('ch1_t_street_flyer_died', 'flyer', "你臉色好白，剛從復原那邊回來吧？先到簷下站一下。")
-    overlay_line('ch1_t_street_flyer_open', 'flyer', "路口那幾個收帳的倒了？十四號店面今晚總算能關燈睡覺。")
+    overlay_line('ch1_t_street_flyer_revisit', 'flyer', "拿了就走啦，站這裡陪我淋雨喔？")
+    overlay_line('ch1_t_street_flyer_died', 'flyer', "哎，妳臉怎麼那麼白。剛醒的？來簷下站一下。")
+    overlay_line('ch1_t_street_flyer_open', 'flyer', "路口那幾個躺平了？十四號今晚可以關燈睡覺了。")
     lines_scene('ch1_t_street_worker', 'dialogue', [
-        ('dock_worker', "我在等市集解封。菜車過不去，今晚的工錢就沒了。"),
-        ('rin', "收帳人封路要封多久？"),
-        ('dock_worker', "收到錢就開啦。可是這條街的人都在等別人先付。"),
+        ('dock_worker', "還要等多久啊。菜車過不去，我今晚等於白站。"),
+        ('rin', "他們要封到什麼時候？"),
+        ('dock_worker', "有人付錢就開啊。這條街每個人都在等別人先付。"),
     ])
-    overlay_line('ch1_t_street_worker_revisit', 'dock_worker', "你要去碼頭？倉庫那邊的燈今晚一直沒熄。")
-    overlay_line('ch1_t_street_worker_died', 'dock_worker', "你身上一股消毒水味，剛醒過來吧？先喘口氣再走。")
-    overlay_line('ch1_t_street_worker_open', 'dock_worker', "路口沒人守了，我去看菜車過不過得去。今晚的工錢還有救。")
+    overlay_line('ch1_t_street_worker_revisit', 'dock_worker', "妳要去碼頭喔？倉庫的燈亮一整晚了，怪怪的。")
+    overlay_line('ch1_t_street_worker_died', 'dock_worker', "妳身上那個消毒水味……剛醒喔。坐一下，又沒人趕妳。")
+    overlay_line('ch1_t_street_worker_open', 'dock_worker', "路口沒人了？欸，菜車，菜車可以過了！")
     # 宵夜麵攤出口頂上的鐵皮棚，地圖線做的「野貓角落」（要從凳子堆旁的矮雨棚爬上去才看得到）。
     overlay_lines('ch1_t_stall_cat_bowl', [
         ('label', "鐵皮棚上擺著一只缺口的碗，碗底還剩一點麵湯。"),
         ('label', "旁邊的鐵皮用粉筆寫著：灰貓天亮會來一次，別趕牠，湯裡不要放蔥。"),
     ])
     lines_scene('ch1_g06_lamp', 'radio', [
-        ('lamp', "耳機聽得到嗎？我是燈，今晚幫你看路。收帳人把市集封了，我們改走碼頭。"),
-        ('rin', "我聽得到。"),
+        ('lamp', "喂喂，聽得到嗎？我是燈，今晚幫妳看路的。市集被收帳人封了，走碼頭。"),
+        ('rin', "太大聲了。"),
     ])
     lines_scene('ch1_g06_tip_slide', 'radio', [
-        ('lamp', "往旁邊滑出去，剛滑的那一下子彈打不到你。"),
+        ('lamp', "用滑的！滑出去那一下他們打不中。"),
     ])
     lines_scene('ch1_g06_tip_blade', 'radio', [
-        ('lamp', "靠太近就用刀，反正子彈用不完。先練習慣，之後總會換槍。"),
+        ('lamp', "那麼近就用刀啦，等妳瞄準都天亮了。"),
     ])
     lines_scene('ch1_g06_tip_collector', 'radio', [
-        ('lamp', "前面穿黃衣服的是收帳人，他們替人追債，下手比保全重。"),
+        ('lamp', "黃衣服的是收帳人，替人討債的。他們打人比保全痛。"),
     ])
     lines_scene('ch1_g06_clear', 'radio', [
-        ('lamp', "倉庫在碼頭最裡面，我會一直在耳機裡陪你。"),
+        ('lamp', "倉庫在最裡面。路上無聊的話，我可以講笑話。"),
     ])
     # 鎖場開始時凜的戰鬥短句（≤16 字、≤2 句）
-    lines_scene('ch1_k_plaza', 'bubbles', [('rin', "廣場有人巡邏，小心。")], bark=True)
-    lines_scene('ch1_k_blockade', 'bubbles', [('rin', "收帳人在前面搜查。")], bark=True)
-    lines_scene('ch1_k_vault', 'bubbles', [('rin', "保險箱前面有人守著。")], bark=True)
-    lines_scene('ch1_k_walkway', 'bubbles', [('rin', "上面的走道有人。")], bark=True)
+    lines_scene('ch1_k_plaza', 'bubbles', [('rin', "廣場有人。")], bark=True)
+    lines_scene('ch1_k_blockade', 'bubbles', [('rin', "收帳的，好幾個。")], bark=True)
+    lines_scene('ch1_k_vault', 'bubbles', [('rin', "保險箱前面站了人。")], bark=True)
+    lines_scene('ch1_k_walkway', 'bubbles', [('rin', "上面也有。")], bark=True)
     # 第一次撿到武器時播一次（玩法線的武器取得資料指到這些場景，NE-433）
-    lines_scene('ch1_rifle_pickup', 'bubbles', [('rin', "守衛的步槍還上著膛，我帶走了。")], bark=True)
+    lines_scene('ch1_rifle_pickup', 'bubbles', [('rin', "還上著膛。借一下。")], bark=True)
 
     # 倉庫：看門狗、水位謎、保險箱（都是廣播或氣泡）
     lines_scene('ch1_g07_dog', 'radio', [
-        ('lamp', "看門狗睡在倉庫大廳最裡面。"),
-        ('rin', "那隻機甲有多大？"),
+        ('lamp', "看門狗在大廳最裡面，好像在睡。"),
+        ('rin', "多大隻？"),
     ])
     lines_scene('ch1_c11_watchdog', 'radio', [
-        ('lamp', "這隻看門狗只有一個頭。我看過的紀錄裡，有一隻有三個頭。"),
-        ('rin', "你都在看什麼紀錄？"),
+        ('lamp', "還好，只有一個頭。我看過三個頭的。"),
+        ('rin', "你平常都在看什麼？"),
     ])
     lines_scene('ch1_g10_pit', 'radio', [
-        ('rin', "踩住坑底踏板，水會淹過我的頭。"),
-        ('lamp', "對，踏板踩下去水就會漲滿。要開門的話，你得先死一次。"),
+        ('rin', "踏板在坑底。踩住它，水會淹過我的頭。"),
+        ('lamp', "嗯。門要開，水就得漲滿。……就是，得死一次。"),
     ])
     lines_scene('ch1_g10_pit2', 'radio', [
-        ('rin', "閘門會一直開著？"),
-        ('lamp', "會一直開著。你死了以後閘門跟水位都不會變，醒來就能走浮橋過去。"),
+        ('rin', "我死了，門會關回去嗎？"),
+        ('lamp', "不會，水也不會退。妳醒來，走浮橋過去就好。"),
     ])
     lines_scene('ch1_g10_cross', 'radio', [
         ('rin', "還真方便。"),
-        ('lamp', "方便是方便，你得醒得過來才算。"),
+        ('lamp', "方便個頭。我剛剛盯著水面盯了好久。"),
     ])
     lines_scene('ch1_g10_disk', 'radio', [
         ('lamp', "資料盤記著收帳人的帳，天穹為什麼要查這個？"),
@@ -649,15 +649,15 @@ def build():
         wait(1.2),
         say('rin', "幹，嘴裡全是金屬味。"),
         wait(0.8),
-        say('lamp', "歡迎回來。你死了十一分鐘。", ja="おかえり。十一分、死んでたよ。", en="Welcome back. You were dead for eleven minutes."),
+        say('lamp', "歡迎回來。妳死了十一分鐘。", ja="おかえり。十一分、死んでたよ。", en="Welcome back. You were dead for eleven minutes."),
         say('rin', "誰把我弄到這的？"),
         say('lamp', "一個灰衣人開貨車送你來，沒收錢就走了。"),
         wait(0.8),
         say('rin', "這間診所我沒登記過。"),
         say('lamp', "這裡用天穹的技術復原身體，第一次來要先建檔。"),
         say('lamp', "建檔後就登記電話亭，下次會在備份的亭子醒來。"),
-        say('rin', "你的聲音跟電話亭很像。", ja="電話ボックスの声、お前に似てるな。", en="You sound like the phone booth."),
-        say('lamp', "港區少年的聲音，長得都差不多吧。"),
+        say('rin', "你聲音跟電話亭那個好像。", ja="電話ボックスの声、お前に似てるな。", en="You sound like the phone booth."),
+        say('lamp', "港區的男生聲音都長這樣啦。"),
         wait(0.9),
         say('rin', "復原也要收費吧？"),
         say('lamp', "這次建檔免費，下次復原要扣信用點，記憶也會磨損。"),
@@ -673,7 +673,7 @@ def build():
         fade(1.0, 1.2),
     ], flags=['ch1_first_death_done'], budget=45.0)
     # 死亡之後的短演出：在電話亭醒來時的一句通訊（前幾次完整，之後縮短）
-    lines_scene('ch1_d_back_a', 'radio', [('lamp', "歡迎回來。復原費已經扣掉了。")])
+    lines_scene('ch1_d_back_a', 'radio', [('lamp', "歡迎回來。……錢扣了。")])
     lines_scene('ch1_d_back_b', 'radio', [('lamp', "再來一次，沒關係。")])
     lines_scene('ch1_d_back_c', 'radio', [('lamp', "…歡迎回來。")])
     DEATH_SCENES.append({"scene": "ch1_c09_wake", "unless_flag": "ch1_first_death_done", "free": True, "register_checkpoint": True})
@@ -689,9 +689,9 @@ def build():
         ('ali', "你還能自己走進來，運氣真好。復原餐是補身的熱湯，要吃餐還是喝酒？"),
         ('rin', "湯和酒我都要。"),
         ('ali', "您貴姓？"),
-        ('rin', "我叫凜。"),
+        ('rin', "凜。"),
         ('ali', "我叫阿梨，名字取的是梨子的梨。別跟人分梨吃，老人說這樣會分開。"),
-        ('rin', "我記住了。"),
+        ('rin', "兩下，再一下。"),
     ], flags=['ch1_met_ali'])
     lines_scene('ch1_t_ali_2', 'dialogue', [
         ('rin', "這湯怎麼是甜的？"),
@@ -701,7 +701,7 @@ def build():
         ('ali', "放著吧。"),
     ])
     lines_scene('ch1_b_stall', 'bubbles', [('ali', "先吃一碗熱麵吧。")])
-    lines_scene('ch1_t_ali_4', 'dialogue', [('ali', "吃完再走。"), ('rin', "我記住了。"), ('ali', "天快亮了。")])
+    lines_scene('ch1_t_ali_4', 'dialogue', [('ali', "吃完再走。"), ('rin', "兩下，再一下。"), ('ali', "天快亮了。")])
     lines_scene('ch1_t_ali_3', 'dialogue', [
         ('rin', "這份要多少錢？"),
         ('ali', "不收錢。"),

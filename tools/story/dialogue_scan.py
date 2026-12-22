@@ -25,6 +25,8 @@ CLAUSE_SPLIT = re.compile(r"[，、；：,;:。！？!?…—「」『』（）(
 # Speakers whose lines are labels, readouts or formal notices (StoryLint "formal").
 LONG_LIMIT = {"bubbles": 30}  # radio shows two rows in the comm panel; dialogue boxes wrap
 LONG_DEFAULT = 40
+# On-screen text nobody speaks (same list as StoryLint.UNVOICED_SPEAKERS).
+UNVOICED = {"", "label", "note", "terminal", "panel", "factory_terminal"}
 # Words a speaker never says (CHARACTERS.md 說話方式「不會說」).
 NEVER_SAYS = {
     "rin": ["謝謝", "我愛你", "我需要", "幫我", "對不起"],
@@ -48,9 +50,12 @@ def clauses(text: str) -> list[str]:
     return [c for c in CLAUSE_SPLIT.split(text) if c]
 
 
-def fragment_reason(text: str) -> str:
+def fragment_reason(text: str, spoken: bool = False) -> str:
+    """spoken: a character may answer in a word; only three stacked fragments count (same rule as StoryLint)."""
     text = re.sub(r"「[^」]*」", "那句話", text)  # quoted words are not the speaker's own clauses
     short = [s for s in sentences(text) if chars(s) <= 3 ]
+    if spoken:
+        return "短片段疊在一起：" + "、".join(short) if len(short) >= 3 else ""
     if short and len(sentences(text)) > 1:
         return "單獨成句的短片段：" + "、".join(short)
     parts = clauses(text)
@@ -108,7 +113,7 @@ def scan(max_rows: int):
     total = 0
     for chapter, loc, mode, speaker, text in list(story_lines()) + list(resource_lines()):
         total += 1
-        reason = fragment_reason(text)
+        reason = fragment_reason(text, speaker not in UNVOICED)
         if reason:
             findings.append(("fragment", chapter, loc, speaker, text, reason))
         limit = LONG_LIMIT.get(mode, LONG_DEFAULT)

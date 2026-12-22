@@ -2861,9 +2861,9 @@
     {
      "do": "say",
      "speaker": "zhi",
-     "text": "先看月份與編號，有一份缺了就從原櫃再印。我不收查核入場費。",
-     "ja": "まず月と番号を確認してください。欠けていれば原棚から再印刷します。監査の入場料は取りません。",
-     "en": "Check the month and numbers first. Missing one? I'll reprint it from the original cabinet. No audit fee."
+     "text": "先看月份與編號，有一份缺了就從原櫃再印。",
+     "ja": "月と番号を確認して。一枚足りなければ、元のキャビネットでもう一度刷って。",
+     "en": "Check the month and the number. If one's missing, print it again from the original cabinet."
     }
    ],
    "when": {
@@ -7126,10 +7126,10 @@
     {
      "do": "say",
      "speaker": "ye",
-     "text": "你把資料交來，換的條件也已經執行。這件事不是她同意過的，我不替你把它說成同意。",
+     "text": "你把資料交來，換的條件也已經執行。這件事她沒有同意過。",
      "style": "whisper",
-     "ja": "資料は受け取った。条件も実行済みだ。これは彼女が同意したことではない。あなたのために同意だと言い換えはしない。",
-     "en": "You handed over the data, and the terms have already been carried out. She didn't agree to this, and I won't call it her consent for you."
+     "ja": "君は資料を渡し、引き換えの条件も果たされた。彼女はこれに同意していない。",
+     "en": "You handed over the data, and your terms were met. She never agreed to this."
     },
     {
      "do": "say",
@@ -10934,10 +10934,10 @@
     {
      "kind": "line",
      "speaker": "lamp",
-     "text": "歡迎回來，你又回到亭子了。",
+     "text": "歡迎回來。……沒事，妳在亭子裡。",
      "time": 1.8,
-     "ja": "おかえり、また電話ボックスに戻ったよ。",
-     "en": "Welcome back. You're back at the phone booth."
+     "ja": "おかえり。……大丈夫、電話ボックスの中だよ。",
+     "en": "Welcome back. ...You're okay. You're in the booth."
     },
     {
      "kind": "status",
@@ -10959,10 +10959,10 @@
     {
      "kind": "line",
      "speaker": "lamp",
-     "text": "歡迎回來，路線還接著。",
+     "text": "歡迎回來。路我幫妳記著。",
      "time": 1.2,
-     "ja": "おかえり、ルートはそのまま続いてる。",
-     "en": "Welcome back. The route picks up where you left off."
+     "ja": "おかえり。道は僕が覚えてる。",
+     "en": "Welcome back. I've got your route."
     },
     {
      "kind": "status",
@@ -10984,10 +10984,10 @@
     {
      "kind": "line",
      "speaker": "lamp",
-     "text": "你知道流程的，我們再走一次。",
+     "text": "好，再來一次。",
      "time": 0.9,
-     "ja": "流れは分かってるよね。もう一回いこう。",
-     "en": "You know the drill. Let's go again."
+     "ja": "よし、もう一回。",
+     "en": "Okay. Again."
     },
     {
      "kind": "card",

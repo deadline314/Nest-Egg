@@ -255,17 +255,9 @@
   "ja": "正しいのはこの一群の比率です。一回の死で十一減るとは読まないで。私の看護表であなた個人の帳簿に署名はできません。",
   "en": "What you worked out is a ratio for this batch. Don't take it to mean eleven fewer each time someone dies. And don't use my nursing chart to sign off your own accounts."
  },
- "你把資料交來，換的條件也已經執行。這件事不是她同意過的，我不替你把它說成同意。": {
-  "ja": "資料は受け取った。条件も実行済みだ。これは彼女が同意したことではない。あなたのために同意だと言い換えはしない。",
-  "en": "You handed over the data, and the terms have already been carried out. She didn't agree to this, and I won't call it her consent for you."
- },
  "那是她的習慣，為什麼這樣，我也不知道。": {
   "ja": "あれは彼女の癖です。なぜそうするのかは、僕にも分かりません。",
   "en": "That's a habit of hers. Why she does it, I don't know either."
- },
- "你知道流程的，我們再走一次。": {
-  "ja": "流れは分かってるよね。もう一回いこう。",
-  "en": "You know the drill. Let's go again."
  },
  "你聽見的是他給人的話，別替收件人答應。要帶走我開借出單，找到本人再還。": {
   "ja": "聞こえるのは彼が人に残した言葉なので、受取人の代わりに承諾しないでください。持ち出すなら貸出票を作り、本人に会えたら返却してください。",
@@ -390,10 +382,6 @@
  "先看夠，診所的紙又不會跑掉。": {
   "ja": "気が済むまで見ておけばいい、診療所の紙は逃げないから。",
   "en": "Look your fill first, since the clinic's papers will not run off."
- },
- "先看月份與編號，有一份缺了就從原櫃再印。我不收查核入場費。": {
-  "ja": "まず月と番号を確認してください。欠けていれば原棚から再印刷します。監査の入場料は取りません。",
-  "en": "Check the month and numbers first. Missing one? I'll reprint it from the original cabinet. No audit fee."
  },
  "先看水尺，水位降到紅線下面才能送電。": {
   "ja": "まず水位計を確認。赤線より下でないと通電できない。",
@@ -1279,14 +1267,6 @@
   "ja": "サンプルは生きていてこそ研究に意味がある。清掃区域の派遣は取り消せるが、街の全てが安全だとは約束できない。",
   "en": "Samples have to stay alive for the research to mean anything. I can pull the cleanup-zone assignments, but I can't promise every street is safe."
  },
- "歡迎回來，你又回到亭子了。": {
-  "ja": "おかえり、また電話ボックスに戻ったよ。",
-  "en": "Welcome back. You're back at the phone booth."
- },
- "歡迎回來，路線還接著。": {
-  "ja": "おかえり、ルートはそのまま続いてる。",
-  "en": "Welcome back. The route picks up where you left off."
- },
  "比較樣品房的窗": {
   "ja": "モデルルームの窓を比べる。",
   "en": "Compare the windows in the show flat."
@@ -1962,5 +1942,25 @@
  "切管子用的雷射，對巡檢器也有用。": {
   "ja": "配管を切るレーザーか。巡回機にも効く。",
   "en": "A pipe-cutting laser. It'll work on the inspectors too."
+ },
+ "好，再來一次。": {
+  "ja": "よし、もう一回。",
+  "en": "Okay. Again."
+ },
+ "歡迎回來。……沒事，妳在亭子裡。": {
+  "ja": "おかえり。……大丈夫、電話ボックスの中だよ。",
+  "en": "Welcome back. ...You're okay. You're in the booth."
+ },
+ "歡迎回來。路我幫妳記著。": {
+  "ja": "おかえり。道は僕が覚えてる。",
+  "en": "Welcome back. I've got your route."
+ },
+ "先看月份與編號，有一份缺了就從原櫃再印。": {
+  "ja": "月と番号を確認して。一枚足りなければ、元のキャビネットでもう一度刷って。",
+  "en": "Check the month and the number. If one's missing, print it again from the original cabinet."
+ },
+ "你把資料交來，換的條件也已經執行。這件事她沒有同意過。": {
+  "ja": "君は資料を渡し、引き換えの条件も果たされた。彼女はこれに同意していない。",
+  "en": "You handed over the data, and your terms were met. She never agreed to this."
  }
 }

@@ -377,6 +377,13 @@ func _test_readability() -> void:
 	check(_has_rule(StoryLint.readability("地點，碼頭倉庫。", "fixture"), "名詞斷句", StoryLint.Level.WARNING), "noun-led briefing warns")
 	for good in ["好，我先去碼頭倉庫。", "一個灰衣人開貨車送你來，沒收錢就走了。", "記錄時間是 03:12，回收獎勵為 91,000 信用點。"]:
 		check(StoryLint.readability(good, "fixture").is_empty(), "complete prose and numeric punctuation pass: %s" % good)
+	# 角色說的話可以短答、打斷、不回答（ST-74）；電報式片段與句尾表態仍然擋。
+	for good in ["嗯。", "喔。吃了沒？", "三千？你瘋了。", "我不知道。", "他說的，你信？", "少來，我不問你會說嗎？"]:
+		check(StoryLint.readability(good, "fixture", "dialogue", false, "zh", true).is_empty(), "a natural short line passes when spoken: %s" % good)
+	for bad in ["走吧。別問。快走。", "地點。碼頭倉庫。", "目標，資料盤。", "上層是棠的東西，我不動。", "你去吧，我也不問了。"]:
+		check(not StoryLint.errors_of(StoryLint.readability(bad, "fixture", "dialogue", false, "zh", true)).is_empty(), "telegraphic or self-declaring speech fails: %s" % bad)
+	check(StoryLint.check_unit("fixture", [_say("rin", "嗯。")], SPEAKERS).is_empty(), "a named speaker may answer with one word")
+	check(not StoryLint.check_unit("fixture", [_say("note", "嗯。")], SPEAKERS).is_empty(), "text on paper still needs whole sentences")
 	for language: String in ["ja", "en"]:
 		var limit := 45 if language == "ja" else 90
 		var bark_limit := 24 if language == "ja" else 48

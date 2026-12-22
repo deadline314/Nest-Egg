@@ -85,7 +85,7 @@ EXTRA_DERIVED = {
 WORLD_FLAGS = ("ch1_street_route_open", "watchdog_defeated", "ch1_flood_gate_open", "ledger_disk_obtained")
 # 章節資訊：章末卡的下一步提示，與結算畫面說明這一版收錄到哪裡（進度已保存，不偽裝成已有第二章）。
 CHAPTER_EXTRA = {
-    "teaser": "老 K 下樓看漏水，好一陣子沒上來。明早先領報酬，再去市集查那筆少了單子的帳。",
+    "teaser": "老 K 說要下樓看漏水。水聲停了很久，他還沒上來。",
     "release_note": "進度已保存。",
 }
 # 一般死亡依本輪累計次數選序列；初次建檔已計入第一次死亡，之後首次回電話亭就用第二次的簡化版。
@@ -93,15 +93,15 @@ CHAPTER_EXTRA = {
 DEATH_SEQUENCES = [
     {"min_deaths": 1, "skippable": False, "steps": [
         {"kind": "line", "speaker": "voice", "text": "再來一次，沒關係。", "time": 2.2},
-        {"kind": "line", "speaker": "lamp", "text": "歡迎回來，你又回到亭子了。", "time": 1.8},
+        {"kind": "line", "speaker": "lamp", "text": "歡迎回來。……沒事，妳在亭子裡。", "time": 1.8},
         {"kind": "status", "text": "復原完成，復原費已從身上的信用點扣除。", "time": 1.6},
         {"kind": "card", "time": 2.4}]},
     {"min_deaths": 2, "skippable": False, "steps": [
-        {"kind": "line", "speaker": "lamp", "text": "歡迎回來，路線還接著。", "time": 1.2},
+        {"kind": "line", "speaker": "lamp", "text": "歡迎回來。路我幫妳記著。", "time": 1.2},
         {"kind": "status", "text": "復原完成，復原費已結算。", "time": 1.0},
         {"kind": "card", "time": 1.2}]},
     {"min_deaths": 3, "skippable": True, "steps": [
-        {"kind": "line", "speaker": "lamp", "text": "你知道流程的，我們再走一次。", "time": 0.9},
+        {"kind": "line", "speaker": "lamp", "text": "好，再來一次。", "time": 0.9},
         {"kind": "card", "time": 0.8}]},
 ]
 # 第一次在電話亭備份（或初次建檔登記）時播放的錄音；播完才算聽過。
