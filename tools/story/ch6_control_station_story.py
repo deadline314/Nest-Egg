@@ -42,10 +42,10 @@ def _decision_steps():
         _shot(ROOM, 0.15), wait(HOLDS[0]),
         _shot(ALERT_WALL), wait(HOLDS[1]),
         _shot(SOS_PANEL), wait(HOLDS[2]),
-        say("ali", "有人等在我家外面。我想請凜過來，你能找到她嗎？"), wait(HOLDS[3]),
+        say("ali", "燈？有人站在我家門口，站很久了。……妳找得到凜嗎？"), wait(HOLDS[3]),
         _shot(RELAY_MAP), wait(HOLDS[4]),
         _shot(CONSOLE), wait(HOLDS[5]),
-        say("lamp", "臨時線只有一條欸。電話接給凜，蘇那邊的監聽就得停。"), wait(HOLDS[6]),
+        say("lamp", "線只有一條。……接給凜，蘇那邊就會斷掉。"), wait(HOLDS[6]),
         _shot(ROOM), wait(HOLDS[7]),
     )
 
@@ -71,7 +71,7 @@ def _diagnostic_steps():
     relay_selected = [*_visibility(relay_dim=False, relay_active=True), sfx("switch", -22), interference]
     return (
         dict(do="scene", id=STAGE),
-        say("lamp", "我從控制室看線。凜，妳守錄音室的門。"),
+        say("lamp", "線我這邊看著。凜，門口幫她顧一下。"),
         _local_choice("要查看中繼訊號嗎？", "relay", "查看中繼訊號",
                       "核對前庭到錄音室的兩路回訊。", steps=relay_selected),
     )
@@ -97,11 +97,11 @@ def add_control_station(source, dispatch, request):
     ), cancel_choice_on_back=True)
 
     source.add(FORWARD, "6.04", (
-        ("lamp", "阿梨在家門口等妳，想請妳過去一趟。"),
+        ("lamp", "凜，是阿梨。她家門口有人。……妳去，這邊我顧。"),
         ("label", "電話已轉接。室內監聽暫停。"),
     ), when=ready, mode="animated", completion=(set_flag(RELAYED), set_flag(DECIDED)), cancel_on_skip=True)
     source.add(KEEP, "6.04", (
-        ("su", "室內試音收完了。剛才屋頂有人走過，妳去看一下樓梯。"),
+        ("su", "試完了。屋頂有腳步聲，不是我的人。妳去看一下樓梯。"),
         ("label", "監聽已保留。這通電話沒有轉接。"),
     ), when=ready, mode="animated", completion=(set_flag(RELAYED, False), set_flag(DECIDED)), cancel_on_skip=True)
     source.add("ch6_t_control_revisit_forward", "6.04", (

@@ -21,8 +21,8 @@ def add_studio_trial(source, dispatch, request):
     heard_earlier = flag("sq4_broadcast_heard")
     dispatch[YARD_SU] = [MEETING]
     source.add(MEETING, "6.03", steps=(
-        say("su", "雨進不來了。妳先看門上的燈，我進去試麥克風。"),
-        say("rin", "試音先走室內的線就好。要公開的欄位，我們一欄一欄對。"),
+        say("su", "進來，這間不漏雨。門上的燈亮著就不要說話。"),
+        say("rin", "我聽過妳。修收音機那天，妳在念名字。"),
     ), when=all_of(powered, negate(met)), mode="animated", completion=(set_flag(MET),),
         cancel_on_skip=True)
 
@@ -34,11 +34,11 @@ def add_studio_trial(source, dispatch, request):
         say("label", "試音稿只列同意公開的姓名、復原費和代付款。標記未確認的部分留在原帳。"),
         say("label", "播出線封閉。這裡可以重看字幕。"),
         dict(do="branch", when=heard_earlier, steps=[
-            say("rin", "收音機裡那段也先念名字。那頂帽子，妳還留著嗎？"),
-            say("su", "帽子還留著。先把這次要讀的欄位核對好。"),
+            say("rin", "那頂帽子，妳還留著嗎？"),
+            say("su", "還在我這裡。……先看稿子。"),
         ]),
         dict(do="branch", when=all_of(negate(heard_earlier), flag("ch4_voice_demo_read")), steps=[
-            say("rin", "病房那段示範我看過。名單上的人點頭了，才能動。"),
+            say("rin", "問過本人的才能念，對吧。"),
         ]),
     ), when=all_of(powered, met, negate(rehearsed)), mode="animated")
     source.add("ch6_t_trial_monitor_ready", "6.03", (
@@ -48,21 +48,21 @@ def add_studio_trial(source, dispatch, request):
 
     dispatch[BOOTH_SU] = ["ch6_t_trial_monitor_ready", CHECK, CHECK_BLANK]
     source.add(CHECK, "6.03", steps=(
-        say("su", "有些人只同意列復原費，沒有同意公開名字。那行我會留空。要先試室內的線嗎？"),
+        say("su", "有些人讓我念金額，不讓我念名字。那幾行，我會停兩秒。先試一次？"),
     ), when=all_of(ready, original), options=(
         Option("check_line", "確認室內試音", TAKE, "試音與字幕留在室內。"),
         Option("leave", "先暫停試音", None, "可以回來試音。"),
     ), cancel_choice_on_back=True)
     source.add(CHECK_BLANK, "6.03", (
-        ("su", "原帳不在手上。先用空白的試音稿，只測麥克風跟字幕。"),
+        ("su", "帳本不在。那先念空白的稿子，只測麥克風跟字幕。"),
     ), when=all_of(ready, negate(original)), options=(
         Option("check_line", "用空白稿試音", TAKE, "不讀姓名或帳目。"),
         Option("leave", "先暫停試音", None, "可以回來試音。"),
     ), cancel_choice_on_back=True)
     source.add(TAKE, "6.03", steps=(
         sfx("switch", -19),
-        say("su", "先測室內的麥克風聽不聽得清楚。還沒問過本人的欄位，全部留白。"),
-        say("rin", "我守這扇門。妳念完一頁，我再把下一頁放到桌邊。"),
+        say("su", "現在試音。港區今晚有雨，明天也有雨。"),
+        say("rin", "妳念。我幫妳翻頁。"),
         say("label", "室內試音通過。對外播報仍待命。"),
     ), when=ready, mode="animated", completion=(set_flag(TRIAL),), cancel_on_skip=True)
 

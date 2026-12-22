@@ -19,14 +19,6 @@
   "en": "The plaza speaker is on standby. Call Wick from the phone booth first.",
   "ja": "広場のスピーカーは待機中だ。先に電話ボックスから灯に連絡しよう。"
  },
- "我是蘇，負責這裡的播報。妳到橋頭等白燈亮，我請人把高架放下來。": {
-  "en": "I'm Wake. I handle the broadcasts here. Wait for the white light at the bridgehead. I'll have them lower the overpass.",
-  "ja": "蘇よ。ここの放送を担当してる。橋のたもとで白い灯が点くまで待って。高架を下ろしてもらう。"
- },
- "原帳在我身上。哪些能播，到前庭再對。從貨梯過去嗎？": {
-  "en": "I have the original. We'll agree on what can be aired at the yard. Is the freight lift the way across?",
-  "ja": "原本は私が持ってる。何を放送できるか前庭で確認しよう。荷物用リフトから渡るの？"
- },
  "從貨梯上高架。": {
   "en": "Take the freight lift to the overpass.",
   "ja": "荷物用リフトで高架に上る。"
@@ -55,10 +47,6 @@
   "en": "The yard has no power. The live street line and the backup relay are marked separately.",
   "ja": "前庭にはまだ送電されていない。通電中の街側回線と予備中継は別々に記されている。"
  },
- "水已經淹過第一格，泵房的指示燈還沒亮。": {
-  "en": "Water is above the first mark. The pump house indicator is still dark.",
-  "ja": "水は最初の目盛りを越えた。ポンプ小屋の表示灯はまだ消えている。"
- },
  "從港區廣場到中繼站": {
   "en": "Reach the relay from Harbor Plaza",
   "ja": "港の広場から中継所へ"
@@ -83,17 +71,9 @@
   "ja": "まず前庭の水位計で今の水位を確かめよう。",
   "en": "Check the yard gauge before operating the controls."
  },
- "刻針降到白線下面了，可以接備援電源。": {
-  "ja": "指針は白線より下だ。予備電源をつなげる。",
-  "en": "The needle is below the white line. Backup power can be connected."
- },
  "雨槽已分流到外槽。退水控制盒在泵房第一階。": {
   "ja": "雨どいは外槽に切り替わった。排水盤はポンプ小屋の最初の段にある。",
   "en": "The gutter now drains to the outer channel. The drain control is on the first pump-house step."
- },
- "先把屋簷的雨水引到外槽，泵房才能退水。": {
-  "ja": "屋根の雨水を外槽に逃がせば、ポンプ小屋の水を排水できる。",
-  "en": "Divert rain from the roof into the outer channel before draining the pump house."
  },
  "分流刻針已轉到底。可以操作泵房的退水盒。": {
   "ja": "分流の指針は端まで回った。ポンプ小屋の排水盤が使える。",
@@ -106,10 +86,6 @@
  "刻針已降到白線下。備援箱在上層乾台。": {
   "ja": "指針は白線より下だ。予備電源箱は上の乾いた足場にある。",
   "en": "The needle is below the white mark. The backup power box is on the upper dry deck."
- },
- "水在退了。退到白線下面，備援箱才會開。": {
-  "ja": "水位が下がった。白線を下回れば予備電源が使える。",
-  "en": "The water is going down. Below the white mark, the backup box will let us power up."
  },
  "水位還在白線上。先操作階梯旁的退水控制盒。": {
   "ja": "まだ水位が白線より上だ。階段脇の排水盤を先に操作しよう。",
@@ -171,14 +147,6 @@
   "en": "The needle is still above the white line. The return is at the foot of the overpass ramp.",
   "ja": "指針はまだ白線より上だ。戻り口は高架の坂の下にある。"
  },
- "雨進不來了。妳先看門上的燈，我進去試麥克風。": {
-  "en": "The rain can't get in now. Watch the light above the door. I'll go in and check the microphone.",
-  "ja": "雨はもう入らないわ。扉の上の灯を見ていて。中でマイクを確かめてくる。"
- },
- "病房那段示範我看過。名單上的人點頭了，才能動。": {
-  "en": "I saw the demonstration at the ward. A name stays put until that person agrees.",
-  "ja": "病棟であの実演を見た。本人がうなずくまで、名簿の名前は動かさない。"
- },
  "試音稿收在桌上。先到掛著白燈的門外找蘇。": {
   "en": "The rehearsal script is on the desk. Meet Wake outside the door with the white light first.",
   "ja": "音声テストの原稿は机の上。まず白い灯の扉の外にいる蘇に会おう。"
@@ -195,10 +163,6 @@
   "en": "This is the booth test record. The control room runs the public broadcast separately.",
   "ja": "これは室内の音声テスト記録。外への放送は別に制御室が扱う。"
  },
- "有些人只同意列復原費，沒有同意公開名字。那行我會留空。要先試室內的線嗎？": {
-  "en": "Some people agreed to list the revival fee but withheld their name. I'll leave those names blank. Shall we test the booth line?",
-  "ja": "復元費だけ公開に同意して、氏名を出さない人もいる。その名前は空欄にする。室内回線を試す？"
- },
  "確認室內試音": {
   "en": "Confirm the booth test",
   "ja": "室内の音声テストを確認"
@@ -214,10 +178,6 @@
  "可以回來試音。": {
   "en": "You can return to test it.",
   "ja": "あとでテストに戻れる。"
- },
- "我守這扇門。妳念完一頁，我再把下一頁放到桌邊。": {
-  "en": "I'll watch the door. When you finish a page, I'll set the next one by the desk.",
-  "ja": "私は扉を見ている。一枚読み終えたら、次を机の端に置く。"
  },
  "室內試音通過。對外播報仍待命。": {
   "en": "The booth test passed. Public broadcast is still on standby.",
@@ -239,25 +199,9 @@
   "en": "Confirm the local test inside the booth.",
   "ja": "録音室で室内の音声テストを確認する。"
  },
- "試音先走室內的線就好。要公開的欄位，我們一欄一欄對。": {
-  "en": "Just the indoor line for the test. We'll go through the public fields one by one.",
-  "ja": "試験放送は館内の回線だけでいい。公開する欄は、一つずつ確かめよう。"
- },
- "收音機裡那段也先念名字。那頂帽子，妳還留著嗎？": {
-  "en": "That broadcast started with names, too. Do you still have the cap?",
-  "ja": "ラジオの放送でも、まず名前を読んでた。あの帽子、まだ持ってる？"
- },
- "帽子還留著。先把這次要讀的欄位核對好。": {
-  "en": "I do. First, let's check which fields we can read today.",
-  "ja": "持ってるわ。先に今回読む欄を確かめましょう。"
- },
  "室內試音已確認。姓名、復原費與代付欄各自核對公開許可。": {
   "en": "Booth test confirmed. Permission is checked separately for each name, revival fee, and third-party payment.",
   "ja": "室内テストは確認済み。氏名、復元費、立替払いは欄ごとに公開の許可を確認する。"
- },
- "原帳不在手上。先用空白的試音稿，只測麥克風跟字幕。": {
-  "en": "The original ledger isn't here. We'll use a blank test script first and only check the microphone and captions.",
-  "ja": "原簿は手元にない。先に白紙の試験原稿で、マイクと字幕だけ確かめる。"
  },
  "用空白稿試音": {
   "en": "Test with a blank slate",
@@ -266,10 +210,6 @@
  "不讀姓名或帳目。": {
   "en": "No names or account entries are read.",
   "ja": "氏名も帳簿の記録も読まない。"
- },
- "先測室內的麥克風聽不聽得清楚。還沒問過本人的欄位，全部留白。": {
-  "en": "First I'll check that the indoor microphone comes through clearly. Any field we haven't asked the person about stays blank.",
-  "ja": "まず館内のマイクがはっきり聞こえるか確かめる。本人にまだ聞いていない欄は、全部空けておく。"
  },
  "在門邊找蘇。到錄音室確認室內麥克風與字幕。": {
   "en": "Meet Wake by the door. Check the local microphone and captions inside the booth.",
@@ -299,10 +239,6 @@
   "en": "Make the status and communications readable.",
   "ja": "回線状況と通信を読み取れるようにする。"
  },
- "我從控制室看線。凜，妳守錄音室的門。": {
-  "en": "I'll watch the feed from the control room. Rin, hold the booth door.",
-  "ja": "制御室から回線を見る。凜は録音室の扉を頼む。"
- },
  "要查看中繼訊號嗎？": {
   "en": "Check the relay signal?",
   "ja": "中継信号を確認する？"
@@ -326,14 +262,6 @@
  "先和蘇確認室內試音，控制室才接得到監聽訊號。": {
   "en": "Confirm the booth test with Wake so control can receive the monitor signal.",
   "ja": "蘇と室内テストを確認しよう。それから制御室に監聴信号が届く。"
- },
- "有人等在我家外面。我想請凜過來，你能找到她嗎？": {
-  "en": "Someone's waiting outside my place. I want Rin to come over. Can you reach her?",
-  "ja": "家の外で誰かが待ってる。凜に来てほしい。連絡できる？"
- },
- "臨時線只有一條欸。電話接給凜，蘇那邊的監聽就得停。": {
-  "en": "There's only one temporary line, okay? If I put the call through to Rin, Wake's monitor feed has to stop.",
-  "ja": "仮設の回線は一本しかないんだよね。電話を凛に回したら、蘇のほうの監視は止めるしかない。"
  },
  "把電話轉給凜": {
   "en": "Forward the call to Rin",
@@ -363,17 +291,9 @@
   "en": "Keep the call and monitoring as they are.",
   "ja": "来電と監聴を現在の状態に保つ。"
  },
- "阿梨在家門口等妳，想請妳過去一趟。": {
-  "en": "Pear's waiting outside her door. She'd like you to come over.",
-  "ja": "梨が家の前で待ってる。ちょっと来てほしいって。"
- },
  "電話已轉接。室內監聽暫停。": {
   "en": "Call forwarded. Booth monitoring paused.",
   "ja": "電話を転送した。室内の監聴は一時停止。"
- },
- "室內試音收完了。剛才屋頂有人走過，妳去看一下樓梯。": {
-  "en": "The indoor test is recorded. Someone just crossed the roof. Go and check the stairs.",
-  "ja": "館内の試験放送は録り終えた。さっき屋上を誰かが通った。階段を見てきて。"
  },
  "監聽已保留。這通電話沒有轉接。": {
   "en": "Monitoring kept. The call stayed here.",
@@ -406,14 +326,6 @@
  "回錄音室，再開終端查看回訊。": {
   "en": "Return to the booth and reopen the terminal to inspect the line.",
   "ja": "録音室に戻り、端末を開き直して応答を確認する。"
- },
- "不知道是哪一戶。沿著亮燈的外街找門牌吧。": {
-  "en": "I don't know which flat it is. I'll follow the lit street and look for the number.",
-  "ja": "どの家かわからない。明かりのついた表通りで表札を探そう。"
- },
- "代收處旁的外梯通到三樓。要從粉筆箭頭旁上去，還是先走外街？": {
-  "en": "The stairs by the collection counter go to the third floor. Climb by the chalk arrow or take the street?",
-  "ja": "集金窓口の横の外階段が三階に通じている。チョークの矢印から上る？ 外通りを先に行く？"
  },
  "從乾台跑到便門": {
   "en": "Run the dry deck to the eaves gate",
@@ -451,14 +363,6 @@
   "en": "The porch reply is recorded. You can circle back through the market corner.",
   "ja": "玄関先で返事を受け取った。市場の角を通って戻れる。"
  },
- "我在樓梯下。妳想讓我陪妳走到哪裡？": {
-  "en": "I'm by the stairs. Where would you like me to walk with you?",
-  "ja": "階段の下にいる。どこまで一緒に歩こうか？"
- },
- "先陪我到亮的路口。我自己拿傘。": {
-  "en": "Walk with me to the lit corner first. I'll carry my umbrella.",
-  "ja": "まず明るい角まで一緒に来て。傘は自分で持つ。"
- },
  "鄰居在門燈下等著，手上有阿梨留下的傘。要聽她轉話嗎？": {
   "en": "A neighbor is waiting beneath the light with Pear's umbrella. Would you like to hear her message?",
   "ja": "街灯の下に、梨の傘を持った近所の人が待っている。伝言を聞く？"
@@ -478,14 +382,6 @@
  "可以回屋簷路標重試。": {
   "en": "Return to the eaves sign to try again.",
   "ja": "軒下の案内板に戻って再挑戦できる。"
- },
- "她走的時候留了這把傘。她想先安靜一下。": {
-  "en": "She left this umbrella when she went out. She wants some quiet for now.",
-  "ja": "出るときにこの傘を置いていった。今は少し静かに過ごしたいそう。"
- },
- "等她想見人了，我再來。": {
-  "en": "I'll come back when she's ready to see someone.",
-  "ja": "会う気になったら、また来る。"
  },
  "阿梨自己拿著傘，往亮著燈的路口走。後門已經打開。": {
   "en": "Pear took her umbrella to the lit corner. The rear door is open.",
@@ -519,22 +415,6 @@
   "en": "Return to the control panel and decide whether to forward the call.",
   "ja": "制御盤に戻り、着信を転送するか決める。"
  },
- "還在等回覆的名字，今天再念一次。": {
-  "en": "The names still waiting for a reply. I'll read them again today.",
-  "ja": "まだ返事を待っている名前を、今日ももう一度読み上げます。"
- },
- "陳海生、周美蘭、林兆安。你們的家人來過。": {
-  "en": "Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families came by.",
-  "ja": "陳海生、周美蘭、林兆安。あなたがたのご家族が訪ねてきました。"
- },
- "是收音機裡那個人。": {
-  "en": "It's the woman from the radio.",
-  "ja": "ラジオの、あの人だ。"
- },
- "老 K 今天在櫃檯後面睡著了。我在店裡看著。": {
-  "en": "Old K fell asleep behind the counter today. I'm keeping an eye on him at the shop.",
-  "ja": "老K、今日はカウンターの奥で寝ちゃった。店で見てる。"
- },
  "我是這裡的守衛長。請先離開樓梯，天線旁邊沒有護欄。": {
   "ja": "ここの守衛長です。まず階段から離れてください。アンテナの横には手すりがありません。",
   "en": "I'm head of security here. Please step off the stairs first. There's no railing by the antenna.",
@@ -560,21 +440,6 @@
   "en": "I'll open the service ladder. People inside the station can come up that way.",
   "note": "6.06 戰後，凜從內側打開檢修梯"
  },
- "經過覆核的名單已經念完，收到的人可以在廣場問帳。": {
-  "ja": "確認済みの名簿は読み終えました。受け取った方は、広場で帳簿についてお尋ねください。",
-  "en": "The verified list has been read in full. Anyone who received it can ask about their account at the plaza.",
-  "note": "6.07 蘇（留線）：喇叭播報，平穩"
- },
- "後兩頁沒有播出去。我晚一點重排時段，先把剛才能聽到的那段留下來。": {
-  "ja": "最後の二ページは放送されませんでした。あとで枠を組み直します。まずは、さっき届いた部分を残しておきます。",
-  "en": "The last two pages didn't go out. I'll reschedule a slot later. For now I'm keeping the part that could be heard.",
-  "note": "6.07 蘇（轉接）：喇叭播報，只說能證實的事"
- },
- "妳還要排下去嗎？剛才廣播念了復原的費用。": {
-  "ja": "まだ並ぶの？ さっきの放送で、復元の費用を読み上げてたよ。",
-  "en": "You're still going to wait in line? The broadcast just read out what restoration costs.",
-  "note": "6.07 凜問排隊的女人"
- },
  "我知道。我還是要。": {
   "ja": "わかってます。それでも受けたいんです。",
   "en": "I know. I still want it.",
@@ -594,11 +459,6 @@
   "ja": "会いに来て。",
   "en": "Come find me.",
   "note": "6.08 沈望：只有這一句"
- },
- "我知道她聽到了。我要先回當舖。": {
-  "ja": "聞いてたのはわかってる。先に質屋へ戻る。",
-  "en": "I know she heard it. I'm going back to the pawnshop first.",
-  "note": "6.08 凜掛電話前"
  },
  "我還拿得動毛巾。凳子替我推近一點，這地太滑喔。": {
   "ja": "タオルぐらい、まだ持てるぞ。腰掛けをもう少し寄せてくれ。この床は滑りすぎる。",
@@ -750,20 +610,58 @@
   "en": "When you pass the broadcast station, test the phone at B10 and register it.",
   "note": "6.12 目標"
  },
- "以下是同意公開的名字。每筆記錄後面都有復原費，也有誰替他付。": {"en": "These are the names of those who agreed to be made public. After each entry comes the restoration fee, and who paid it for them.", "ja": "公開に同意した方の名前を読み上げます。どの記録にも、復元の費用と、それを誰が払ったかが続きます。", "note": "6.03 蘇的播報稿開頭；6.07 轉接時喇叭重播已播出的那段，平穩"},
- "廣播牌還在待播，三頁都空著。": {"en": "The board is still waiting to go on air. All three pages are blank.", "ja": "放送ボードはまだ待機中。三ページとも空のまま。"},
- "三頁名單都播出去了。": {"en": "All three pages of the list went out.", "ja": "名簿は三ページとも放送された。"},
- "牌子上只有播出去的第一頁。": {"en": "The board shows only the first page, the one that went out.", "ja": "ボードには、放送された一ページ目だけが出ている。"},
- "第一格是姓名，本人同意才念。": {"en": "The first box is the name. It is read only if that person agrees.", "ja": "一つ目の欄は名前。本人が同意したときだけ読む。"},
- "第二格是復原費。": {"en": "The second box is the restoration fee.", "ja": "二つ目の欄は復元の費用。"},
- "第三格是誰替他付。": {"en": "The third box is who paid it for them.", "ja": "三つ目の欄は、それを払った人。"},
- "空著的格子，本人還沒同意公開。": {"en": "An empty box means that person has not agreed to make it public.", "ja": "空いている欄は、本人がまだ公開に同意していない。"},
- "旁邊釘著播出去的三頁。": {"en": "The three pages that went out are pinned beside it.", "ja": "横に、放送された三ページが留めてある。"},
- "旁邊只釘著播出去的第一頁。": {"en": "Only the first page, the one that went out, is pinned beside it.", "ja": "横には、放送された一ページ目だけが留めてある。"},
- "核對播出結果": {"en": "Check the broadcast result", "ja": "放送の結果を確かめる"},
- "屋頂的事結束了。蘇在廣場的喇叭裡報這次播出的結果。": {"en": "The business on the roof is over. Wake is giving the broadcast result over the plaza speaker.", "ja": "屋上の件は片づいた。蘇が広場のスピーカーで放送の結果を伝えている。"},
- "播出結果已確認。": {"en": "The broadcast result is confirmed.", "ja": "放送の結果を確認した。"},
- "回廣場聽蘇的公告。": {"en": "Return to the plaza and listen to Wake's announcement.", "ja": "広場に戻り、蘇の知らせを聞く。"},
+ "廣播牌還在待播，三頁都空著。": {
+  "en": "The board is still waiting to go on air. All three pages are blank.",
+  "ja": "放送ボードはまだ待機中。三ページとも空のまま。"
+ },
+ "三頁名單都播出去了。": {
+  "en": "All three pages of the list went out.",
+  "ja": "名簿は三ページとも放送された。"
+ },
+ "牌子上只有播出去的第一頁。": {
+  "en": "The board shows only the first page, the one that went out.",
+  "ja": "ボードには、放送された一ページ目だけが出ている。"
+ },
+ "第一格是姓名，本人同意才念。": {
+  "en": "The first box is the name. It is read only if that person agrees.",
+  "ja": "一つ目の欄は名前。本人が同意したときだけ読む。"
+ },
+ "第二格是復原費。": {
+  "en": "The second box is the restoration fee.",
+  "ja": "二つ目の欄は復元の費用。"
+ },
+ "第三格是誰替他付。": {
+  "en": "The third box is who paid it for them.",
+  "ja": "三つ目の欄は、それを払った人。"
+ },
+ "空著的格子，本人還沒同意公開。": {
+  "en": "An empty box means that person has not agreed to make it public.",
+  "ja": "空いている欄は、本人がまだ公開に同意していない。"
+ },
+ "旁邊釘著播出去的三頁。": {
+  "en": "The three pages that went out are pinned beside it.",
+  "ja": "横に、放送された三ページが留めてある。"
+ },
+ "旁邊只釘著播出去的第一頁。": {
+  "en": "Only the first page, the one that went out, is pinned beside it.",
+  "ja": "横には、放送された一ページ目だけが留めてある。"
+ },
+ "核對播出結果": {
+  "en": "Check the broadcast result",
+  "ja": "放送の結果を確かめる"
+ },
+ "屋頂的事結束了。蘇在廣場的喇叭裡報這次播出的結果。": {
+  "en": "The business on the roof is over. Wake is giving the broadcast result over the plaza speaker.",
+  "ja": "屋上の件は片づいた。蘇が広場のスピーカーで放送の結果を伝えている。"
+ },
+ "播出結果已確認。": {
+  "en": "The broadcast result is confirmed.",
+  "ja": "放送の結果を確認した。"
+ },
+ "回廣場聽蘇的公告。": {
+  "en": "Return to the plaza and listen to Wake's announcement.",
+  "ja": "広場に戻り、蘇の知らせを聞く。"
+ },
  "接聽來電。": {
   "ja": "電話に出る。",
   "en": "Answer the call."
@@ -784,40 +682,324 @@
   "ja": "前の着信の記録だ。",
   "en": "This is the record of the last call."
  },
- "浴室的凳子": {"ja": "浴室の腰掛け", "en": "The Bathroom Stool", "note": "6.09 NE-570"},
- "老 K 說浴室那張凳子會滑，他想自己來。": {"ja": "老Kが、浴室の腰掛けは滑ると言う。自分でやりたいらしい。", "en": "Old K says the bathroom stool slips. He wants to manage by himself.", "note": "6.09 NE-570"},
- "老 K 換好乾衣服，先回店裡了。": {"ja": "老Kは乾いた服に着替えて、先に店へ戻った。", "en": "Old K has changed into dry clothes and gone back to the shop.", "note": "6.09 NE-570"},
- "陪老 K 坐一會兒": {"ja": "老Kとしばらく座る", "en": "Sit with Old K", "note": "6.09 NE-570"},
- "老 K 換好衣服，先回店裡了。": {"ja": "老Kは着替えて、先に店へ戻った。", "en": "Old K has changed and gone back to the shop.", "note": "6.09 NE-570"},
- "老 K 坐穩了，凜陪他坐了一會兒。": {"ja": "老Kは落ち着いて座り、凜はしばらくそばにいた。", "en": "Old K is sitting safely, and Rin stayed with him a while.", "note": "6.09 NE-570"},
- "老 K 扶著工作桌的桌角，說浴室那張凳子會滑。": {"ja": "老Kは作業台の角につかまって、浴室の腰掛けが滑ると言う。", "en": "Old K holds on to the corner of the workbench and says the stool in the bathroom slips.", "note": "6.09 NE-570"},
- "老 K 還扶著桌角。浴室的凳子和乾衣還沒放好。": {"ja": "老Kはまだ台の角につかまっている。浴室の腰掛けと着替えの用意がまだだ。", "en": "Old K is still holding the corner of the bench. The stool and dry clothes in the bathroom aren't ready yet.", "note": "6.09 NE-570"},
- "凳子放在扶手下面，四隻腳都踩穩了。": {"ja": "腰掛けを手すりの下に置いた。四本の脚はどれもぐらつかない。", "en": "The stool is under the handrail. All four legs sit firm.", "note": "6.09 NE-570"},
- "乾衣和浴巾在扶手旁邊，坐著就拿得到。": {"ja": "着替えとタオルは手すりの横。座ったまま手が届く。", "en": "The dry clothes and towel are beside the rail, in reach from the stool.", "note": "6.09 NE-570"},
- "老 K 自己走過來了，一手抓著扶手。": {"ja": "老Kは自分で歩いてきて、片手で手すりにつかまっている。", "en": "Old K has walked over by himself. He holds the rail with one hand.", "note": "6.09 NE-570"},
- "照他說的幫他。": {"ja": "言われたとおりに手を貸す。", "en": "Help him the way he asks.", "note": "6.09 NE-570"},
- "陪他坐下，換好乾衣服。": {"ja": "座るのに付き添い、着替えを手伝う。", "en": "Stay with him while he sits down and changes.", "note": "6.09 NE-570"},
- "先讓他歇一會兒。": {"ja": "少し休ませる。", "en": "Let him rest for a while.", "note": "6.09 NE-570"},
- "乾衣留在扶手旁，到廚房等他叫。": {"ja": "着替えは手すりのそばに置いたまま、台所で呼ばれるのを待つ。", "en": "Leave the dry clothes by the rail and wait in the kitchen for him to call.", "note": "6.09 NE-570"},
- "再看看浴室。": {"ja": "もう少し浴室を見る。", "en": "Look around the bathroom again.", "note": "6.09 NE-570"},
- "先走開，等一下再扶他。": {"ja": "いったん離れて、あとで支える。", "en": "Step away, and help him in a moment.", "note": "6.09 NE-570"},
- "老 K 先坐下來歇著。到廚房等他叫。": {"ja": "老Kは先に座って休む。台所で呼ばれるのを待とう。", "en": "Old K sits down to rest first. Wait in the kitchen for him to call.", "note": "6.09 NE-570"},
- "老 K 還在歇。到廚房等他叫。": {"ja": "老Kはまだ休んでいる。台所で呼ばれるのを待とう。", "en": "Old K is still resting. Wait in the kitchen for him to call.", "note": "6.09 NE-570"},
- "老 K 在浴室裡喊了一聲，他歇好了。": {"ja": "浴室から老Kの声がした。もう休めたようだ。", "en": "Old K calls out from the bathroom. He has rested enough.", "note": "6.09 NE-570"},
- "老 K 拿著一條抹布，站在架子前面。": {"ja": "老Kは布巾を手に、棚の前に立っている。", "en": "Old K stands in front of the shelves with a cloth in his hand.", "note": "6.10 NE-571"},
- "先忙別的": {"ja": "先にほかのことをする", "en": "Do something else first", "note": "6.10 NE-571"},
- "留在店裡，看他走去櫃台。": {"ja": "店に残って、カウンターへ歩く彼を見る。", "en": "Stay in the shop and watch him walk to the counter.", "note": "6.10 NE-571"},
- "等一下再回來看他。": {"ja": "あとでまた様子を見に来る。", "en": "Come back to him in a little while.", "note": "6.10 NE-571"},
- "老 K 靠著櫃台坐著，呼吸很平穩。": {"ja": "老Kはカウンターにもたれて座っている。呼吸は落ち着いている。", "en": "Old K sits against the counter, breathing evenly.", "note": "6.10 NE-571 坐穩以後的現狀"},
- "凜在老 K 的筆記上讀過這件事。": {"ja": "凛は老Kのノートでこのことを読んでいる。", "en": "Rin has read about this in Old K's notes.", "note": "6.10 NE-571 讀過第五章買菜那一頁才有"},
- "燈傳來一則送達確認。": {"ja": "灯から接続通知が届いた。", "en": "A delivery notice comes in from Lamp.", "note": "6.12 NE-572"},
- "廣播站的值班員轉來一則送達確認。": {"ja": "放送局の当直から接続通知が回ってきた。", "en": "The station's duty operator passes on a delivery notice.", "note": "6.12 NE-572"},
- "話筒裡沒有聲音，這座電話亭還沒接上線。": {"ja": "受話器から音がしない。この電話ボックスはまだ回線につながっていない。", "en": "The receiver is silent. This booth isn't connected yet.", "note": "6.12 NE-572"},
- "電話亭巷的那一座可以打電話。從高架回港區廣場，再走樓梯下去。": {"ja": "電話ボックス横丁の方なら電話をかけられる。高架から港の広場に戻り、階段を下りる。", "en": "The one in Phone Booth Alley works. Go back over the overpass to the harbor plaza, then take the stairs down.", "note": "6.12 NE-572"},
- "廣播站外的電話亭已經列進凜的港區線路。": {"ja": "放送局の外の電話ボックスは、凛の港区回線に登録されている。", "en": "The booth outside the station is now on Rin's harbor lines.", "note": "6.12 NE-572"},
- "廣播站外的電話亭": {"ja": "放送局の外の電話ボックス", "en": "The Booth Outside the Station", "note": "6.12 NE-572"},
- "廣播站外的電話亭接上了港區線路。": {"ja": "放送局の外の電話ボックスが港区の回線につながった。", "en": "The booth outside the station is connected to the harbor lines.", "note": "6.12 NE-572"},
- "廣播站外的電話亭登記好了。": {"ja": "放送局の外の電話ボックスを登録した。", "en": "The booth outside the station is registered.", "note": "6.12 NE-572"},
- "廣播站外的電話已接通。": {"ja": "放送局の外の電話がつながりました。", "en": "The phone outside the broadcast station is connected.", "note": "6.12 送達確認（分成兩個氣泡）"},
- "妳到亭子試話後，這裡就能列進妳的港區線路。": {"ja": "ボックスで通話を試していただければ、ここを港区の回線に加えられます。", "en": "Once you test it at the booth, it can be added to your harbor lines.", "note": "6.12 送達確認（分成兩個氣泡）"}
+ "浴室的凳子": {
+  "ja": "浴室の腰掛け",
+  "en": "The Bathroom Stool",
+  "note": "6.09 NE-570"
+ },
+ "老 K 說浴室那張凳子會滑，他想自己來。": {
+  "ja": "老Kが、浴室の腰掛けは滑ると言う。自分でやりたいらしい。",
+  "en": "Old K says the bathroom stool slips. He wants to manage by himself.",
+  "note": "6.09 NE-570"
+ },
+ "老 K 換好乾衣服，先回店裡了。": {
+  "ja": "老Kは乾いた服に着替えて、先に店へ戻った。",
+  "en": "Old K has changed into dry clothes and gone back to the shop.",
+  "note": "6.09 NE-570"
+ },
+ "陪老 K 坐一會兒": {
+  "ja": "老Kとしばらく座る",
+  "en": "Sit with Old K",
+  "note": "6.09 NE-570"
+ },
+ "老 K 換好衣服，先回店裡了。": {
+  "ja": "老Kは着替えて、先に店へ戻った。",
+  "en": "Old K has changed and gone back to the shop.",
+  "note": "6.09 NE-570"
+ },
+ "老 K 坐穩了，凜陪他坐了一會兒。": {
+  "ja": "老Kは落ち着いて座り、凜はしばらくそばにいた。",
+  "en": "Old K is sitting safely, and Rin stayed with him a while.",
+  "note": "6.09 NE-570"
+ },
+ "老 K 扶著工作桌的桌角，說浴室那張凳子會滑。": {
+  "ja": "老Kは作業台の角につかまって、浴室の腰掛けが滑ると言う。",
+  "en": "Old K holds on to the corner of the workbench and says the stool in the bathroom slips.",
+  "note": "6.09 NE-570"
+ },
+ "老 K 還扶著桌角。浴室的凳子和乾衣還沒放好。": {
+  "ja": "老Kはまだ台の角につかまっている。浴室の腰掛けと着替えの用意がまだだ。",
+  "en": "Old K is still holding the corner of the bench. The stool and dry clothes in the bathroom aren't ready yet.",
+  "note": "6.09 NE-570"
+ },
+ "凳子放在扶手下面，四隻腳都踩穩了。": {
+  "ja": "腰掛けを手すりの下に置いた。四本の脚はどれもぐらつかない。",
+  "en": "The stool is under the handrail. All four legs sit firm.",
+  "note": "6.09 NE-570"
+ },
+ "乾衣和浴巾在扶手旁邊，坐著就拿得到。": {
+  "ja": "着替えとタオルは手すりの横。座ったまま手が届く。",
+  "en": "The dry clothes and towel are beside the rail, in reach from the stool.",
+  "note": "6.09 NE-570"
+ },
+ "老 K 自己走過來了，一手抓著扶手。": {
+  "ja": "老Kは自分で歩いてきて、片手で手すりにつかまっている。",
+  "en": "Old K has walked over by himself. He holds the rail with one hand.",
+  "note": "6.09 NE-570"
+ },
+ "照他說的幫他。": {
+  "ja": "言われたとおりに手を貸す。",
+  "en": "Help him the way he asks.",
+  "note": "6.09 NE-570"
+ },
+ "陪他坐下，換好乾衣服。": {
+  "ja": "座るのに付き添い、着替えを手伝う。",
+  "en": "Stay with him while he sits down and changes.",
+  "note": "6.09 NE-570"
+ },
+ "先讓他歇一會兒。": {
+  "ja": "少し休ませる。",
+  "en": "Let him rest for a while.",
+  "note": "6.09 NE-570"
+ },
+ "乾衣留在扶手旁，到廚房等他叫。": {
+  "ja": "着替えは手すりのそばに置いたまま、台所で呼ばれるのを待つ。",
+  "en": "Leave the dry clothes by the rail and wait in the kitchen for him to call.",
+  "note": "6.09 NE-570"
+ },
+ "再看看浴室。": {
+  "ja": "もう少し浴室を見る。",
+  "en": "Look around the bathroom again.",
+  "note": "6.09 NE-570"
+ },
+ "先走開，等一下再扶他。": {
+  "ja": "いったん離れて、あとで支える。",
+  "en": "Step away, and help him in a moment.",
+  "note": "6.09 NE-570"
+ },
+ "老 K 先坐下來歇著。到廚房等他叫。": {
+  "ja": "老Kは先に座って休む。台所で呼ばれるのを待とう。",
+  "en": "Old K sits down to rest first. Wait in the kitchen for him to call.",
+  "note": "6.09 NE-570"
+ },
+ "老 K 還在歇。到廚房等他叫。": {
+  "ja": "老Kはまだ休んでいる。台所で呼ばれるのを待とう。",
+  "en": "Old K is still resting. Wait in the kitchen for him to call.",
+  "note": "6.09 NE-570"
+ },
+ "老 K 在浴室裡喊了一聲，他歇好了。": {
+  "ja": "浴室から老Kの声がした。もう休めたようだ。",
+  "en": "Old K calls out from the bathroom. He has rested enough.",
+  "note": "6.09 NE-570"
+ },
+ "老 K 拿著一條抹布，站在架子前面。": {
+  "ja": "老Kは布巾を手に、棚の前に立っている。",
+  "en": "Old K stands in front of the shelves with a cloth in his hand.",
+  "note": "6.10 NE-571"
+ },
+ "先忙別的": {
+  "ja": "先にほかのことをする",
+  "en": "Do something else first",
+  "note": "6.10 NE-571"
+ },
+ "留在店裡，看他走去櫃台。": {
+  "ja": "店に残って、カウンターへ歩く彼を見る。",
+  "en": "Stay in the shop and watch him walk to the counter.",
+  "note": "6.10 NE-571"
+ },
+ "等一下再回來看他。": {
+  "ja": "あとでまた様子を見に来る。",
+  "en": "Come back to him in a little while.",
+  "note": "6.10 NE-571"
+ },
+ "老 K 靠著櫃台坐著，呼吸很平穩。": {
+  "ja": "老Kはカウンターにもたれて座っている。呼吸は落ち着いている。",
+  "en": "Old K sits against the counter, breathing evenly.",
+  "note": "6.10 NE-571 坐穩以後的現狀"
+ },
+ "凜在老 K 的筆記上讀過這件事。": {
+  "ja": "凛は老Kのノートでこのことを読んでいる。",
+  "en": "Rin has read about this in Old K's notes.",
+  "note": "6.10 NE-571 讀過第五章買菜那一頁才有"
+ },
+ "燈傳來一則送達確認。": {
+  "ja": "灯から接続通知が届いた。",
+  "en": "A delivery notice comes in from Lamp.",
+  "note": "6.12 NE-572"
+ },
+ "廣播站的值班員轉來一則送達確認。": {
+  "ja": "放送局の当直から接続通知が回ってきた。",
+  "en": "The station's duty operator passes on a delivery notice.",
+  "note": "6.12 NE-572"
+ },
+ "話筒裡沒有聲音，這座電話亭還沒接上線。": {
+  "ja": "受話器から音がしない。この電話ボックスはまだ回線につながっていない。",
+  "en": "The receiver is silent. This booth isn't connected yet.",
+  "note": "6.12 NE-572"
+ },
+ "電話亭巷的那一座可以打電話。從高架回港區廣場，再走樓梯下去。": {
+  "ja": "電話ボックス横丁の方なら電話をかけられる。高架から港の広場に戻り、階段を下りる。",
+  "en": "The one in Phone Booth Alley works. Go back over the overpass to the harbor plaza, then take the stairs down.",
+  "note": "6.12 NE-572"
+ },
+ "廣播站外的電話亭已經列進凜的港區線路。": {
+  "ja": "放送局の外の電話ボックスは、凛の港区回線に登録されている。",
+  "en": "The booth outside the station is now on Rin's harbor lines.",
+  "note": "6.12 NE-572"
+ },
+ "廣播站外的電話亭": {
+  "ja": "放送局の外の電話ボックス",
+  "en": "The Booth Outside the Station",
+  "note": "6.12 NE-572"
+ },
+ "廣播站外的電話亭接上了港區線路。": {
+  "ja": "放送局の外の電話ボックスが港区の回線につながった。",
+  "en": "The booth outside the station is connected to the harbor lines.",
+  "note": "6.12 NE-572"
+ },
+ "廣播站外的電話亭登記好了。": {
+  "ja": "放送局の外の電話ボックスを登録した。",
+  "en": "The booth outside the station is registered.",
+  "note": "6.12 NE-572"
+ },
+ "廣播站外的電話已接通。": {
+  "ja": "放送局の外の電話がつながりました。",
+  "en": "The phone outside the broadcast station is connected.",
+  "note": "6.12 送達確認（分成兩個氣泡）"
+ },
+ "妳到亭子試話後，這裡就能列進妳的港區線路。": {
+  "ja": "ボックスで通話を試していただければ、ここを港区の回線に加えられます。",
+  "en": "Once you test it at the booth, it can be added to your harbor lines.",
+  "note": "6.12 送達確認（分成兩個氣泡）"
+ },
+ "還沒有回覆的名字。今天再念一次。": {
+  "ja": "まだ返事のない名前です。今日も、もう一度読みます。",
+  "en": "These names have had no reply. I will read them again today."
+ },
+ "……是收音機那個人。": {
+  "ja": "……ラジオの人だ。",
+  "en": "...It's the woman from the radio."
+ },
+ "店裡的線我一直聽著喔。老 K 在打呼，妳放心。": {
+  "ja": "店の回線、ずっと聴いてるからね。老K、いびきかいてる。大丈夫。",
+  "en": "I've got the shop line open the whole time. Old K's snoring. He's fine."
+ },
+ "帳本我帶著。……從貨梯上去？": {
+  "ja": "帳簿は持ってる。……あのリフトから？",
+  "en": "I've got the ledger. ...Up the freight lift?"
+ },
+ "第一格都淹過去了。……泵房沒在動。": {
+  "ja": "一目盛り目はもう水の下だ。……ポンプが動いてない。",
+  "en": "It's already over the first mark. ...The pump isn't running."
+ },
+ "退到白線下面了。接電。": {
+  "ja": "白い線より下がった。電気をつなごう。",
+  "en": "It's below the white line. Time for the power."
+ },
+ "屋簷的雨都往泵房流。手輪轉到底，引到外槽。": {
+  "ja": "軒の雨が全部ポンプ小屋に流れてる。ハンドルを最後まで回して、外の水路へ。",
+  "en": "The eaves drain into the pump house. Turn the wheel all the way. Send it outside."
+ },
+ "在退了。……再一點。": {
+  "ja": "引いてきた。……もう少し。",
+  "en": "It's going down. ...A little more."
+ },
+ "我聽過妳。修收音機那天，妳在念名字。": {
+  "ja": "聴いたことある。ラジオを直した日、名前を読んでた。",
+  "en": "I've heard you. The day I fixed the radio, you were reading names."
+ },
+ "那頂帽子，妳還留著嗎？": {
+  "ja": "あの帽子、まだ持ってる？",
+  "en": "Do you still have that cap?"
+ },
+ "問過本人的才能念，對吧。": {
+  "ja": "本人に聞いた分だけ、読めるんだろ。",
+  "en": "You only read the ones who said yes. Right?"
+ },
+ "有些人讓我念金額，不讓我念名字。那幾行，我會停兩秒。先試一次？": {
+  "ja": "金額は読んでいい、名前は駄目だという人がいる。その行は二秒、黙る。一度試す？",
+  "en": "Some let me read the sum, but not the name. I stay silent two seconds. Try it once?"
+ },
+ "帳本不在。那先念空白的稿子，只測麥克風跟字幕。": {
+  "ja": "帳簿がないなら、白紙の原稿で。マイクと字幕だけ確かめる。",
+  "en": "No ledger. Then we use a blank script. Microphone and captions only."
+ },
+ "妳念。我幫妳翻頁。": {
+  "ja": "読んで。ページは私がめくる。",
+  "en": "You read. I'll turn the pages."
+ },
+ "線我這邊看著。凜，門口幫她顧一下。": {
+  "ja": "回線は僕が見てるよ。凛、入り口を頼む。",
+  "en": "I'm watching the lines from here. Rin, can you keep an eye on the door for her?"
+ },
+ "線只有一條。……接給凜，蘇那邊就會斷掉。": {
+  "ja": "回線は一本しかない。……凛に回したら、蘇さんのほうが切れる。",
+  "en": "There's only one line. ...If I put her through to Rin, Wake gets cut off."
+ },
+ "凜，是阿梨。她家門口有人。……妳去，這邊我顧。": {
+  "ja": "凛、梨から。家の前に誰かいるって。……行って、こっちは僕が見る。",
+  "en": "Rin, it's Pear. There's someone outside her place. ...Go. I've got things here."
+ },
+ "試完了。屋頂有腳步聲，不是我的人。妳去看一下樓梯。": {
+  "ja": "テスト終わり。屋上で足音がした。うちの者じゃない。階段を見てきて。",
+  "en": "Test complete. Footsteps on the roof. Not my people. Go check the stairs."
+ },
+ "我沒去過她家。……先找有燈的那條街。": {
+  "ja": "家には行ったことない。……灯りのある通りから探そう。",
+  "en": "I've never been to her place. ...Start with the street that has lights."
+ },
+ "她家在三樓，代收處旁邊有外梯。……粉筆箭頭還在。": {
+  "ja": "梨の家は三階、集金所の横に外階段がある。……チョークの矢印、まだ残ってる。",
+  "en": "She's on the third floor, up the outside stairs. ...The chalk arrow's still there."
+ },
+ "是我，在樓下。……妳要去哪？": {
+  "ja": "私だよ、下にいる。……どこ行く？",
+  "en": "It's me. I'm downstairs. ...Where do you want to go?"
+ },
+ "到有燈的路口就好。傘我自己拿。": {
+  "ja": "明るい角まででいいの。傘は自分で持つ。",
+  "en": "Just to the corner with the light. I'll hold my own umbrella."
+ },
+ "她走了，傘留在這裡。她說想一個人靜一下。": {
+  "ja": "もう出てったよ、傘だけ置いて。一人で静かにしたいんだって。",
+  "en": "She's gone. Left the umbrella here. Said she wants to be by herself a while."
+ },
+ "傘幫她留著。……跟她說我來過。": {
+  "ja": "傘、取っといてあげて。……私が来たって伝えて。",
+  "en": "Hold on to it for her. ...Tell her I came by."
+ },
+ "訊號斷過，後面兩頁沒有播出去。時段會再排。": {
+  "ja": "信号が切れ、後ろの二枚は流れていません。時間は組み直します。",
+  "en": "The signal dropped. The last two pages did not go out. I will schedule them again."
+ },
+ "第一頁再念一次。名字、復原費，還有是誰替他付的。": {
+  "ja": "一枚目をもう一度読みます。名前、復元費、そして誰が代わりに払ったか。",
+  "en": "I will read the first page again. The name, the cost, and who paid it for them."
+ },
+ "妳剛剛有聽到嗎？……還要排？": {
+  "ja": "今の、聞いた？　……まだ並ぶの？",
+  "en": "Did you hear that just now? ...You're still in line?"
+ },
+ "等一下。我先回家。": {
+  "ja": "待ってて。先に家に帰る。",
+  "en": "You can wait. I'm going home first."
+ },
+ "陳海生、周美蘭、林兆安。妳們的家人來過。": {
+  "ja": "陳海生、周美蘭、林兆安。あなたがたのご家族が訪ねてきました。",
+  "en": "Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families came by."
+ },
+ "進來，這間不漏雨。門上的燈亮著就不要說話。": {
+  "ja": "入って。ここは雨漏りしない。扉の灯が点いている間は、話さないこと。",
+  "en": "Come in. This room doesn't leak. When the light over the door is on, no talking."
+ },
+ "還在我這裡。……先看稿子。": {
+  "ja": "まだ私のところに。……先に原稿を見て。",
+  "en": "It's still with me. ...Look at the script first."
+ },
+ "現在試音。港區今晚有雨，明天也有雨。": {
+  "ja": "テスト。港区は今夜、雨。明日も雨。",
+  "en": "Testing. Rain in the harbor tonight. Rain tomorrow."
+ },
+ "我是蘇，現在水位四公分，風向偏東。到橋頭等白燈，高架會放下來。": {
+  "ja": "蘇です。水位四センチ、東の風。橋のたもとで白い灯を待って。高架が下ります。",
+  "en": "This is Wake. Water at four centimeters, wind from the east. Wait for the white light."
+ },
+ "三頁都念完了。要問自己那一筆的人，到廣場來。": {
+  "ja": "三枚、読み終わりました。自分の記録を尋ねたい方は、広場へ。",
+  "en": "Three pages, all read. If you want to ask about your own entry, come to the plaza."
+ },
+ "燈？有人站在我家門口，站很久了。……妳找得到凜嗎？": {
+  "ja": "灯くん？　うちの前に人が立ってるの、ずっと。……凛、つかまる？",
+  "en": "Wick? There's someone outside my door. They won't leave. ...Can you find Rin?"
+ }
 }

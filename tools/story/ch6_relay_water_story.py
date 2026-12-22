@@ -17,7 +17,7 @@ def add_relay_water(source, dispatch, gauge):
 
     dispatch["yard_gauge"].insert(0, "ch6_t_yard_gauge_safe")
     source.add("ch6_t_yard_gauge_safe", "6.02", (
-        ("rin", "刻針降到白線下面了，可以接備援電源。"),
+        ("rin", "退到白線下面了。接電。"),
     ), when=all_of(gauge_read, lowered), mode="animated")
 
     dispatch["relay_diverter"] = [missing_gauge, "ch6_t_diverter_revisit", "ch6_t_relay_divert"]
@@ -25,7 +25,7 @@ def add_relay_water(source, dispatch, gauge):
         ("label", "雨槽已分流到外槽。退水控制盒在泵房第一階。"),
     ), when=divided, mode="animated")
     source.add("ch6_t_relay_divert", "6.02", steps=(
-        say("su", "先把屋簷的雨水引到外槽，泵房才能退水。"),
+        say("su", "屋簷的雨都往泵房流。手輪轉到底，引到外槽。"),
         dict(do="world_action", id="ch6_turn_diverter"),
         sfx("switch", -14),
         say("label", "分流刻針已轉到底。可以操作泵房的退水盒。"),
@@ -43,7 +43,7 @@ def add_relay_water(source, dispatch, gauge):
     source.add("ch6_t_relay_drain", "6.02", steps=(
         dict(do="world_action", id="ch6_press_drain"),
         sfx("switch", -15),
-        say("rin", "水在退了。退到白線下面，備援箱才會開。"),
+        say("rin", "在退了。……再一點。"),
     ), when=all_of(gauge_read, divided, negate(lowered)), mode="animated",
        completion=(set_flag(DRAINED),), cancel_on_skip=True)
 

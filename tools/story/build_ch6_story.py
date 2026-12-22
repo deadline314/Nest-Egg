@@ -57,11 +57,11 @@ def build_spec():
     # CH6-1 念名單的聲音（ST-72）：廣場喇叭下的舞台；前四句是擴寫，後兩句是原本的台詞（tools/story/ch6_plaza_speaker.py）
     source.add(OFFER, "6.01", steps=ch6_plaza_speaker.offer_steps(
         say,
-        names=(("su", "還在等回覆的名字，今天再念一次。"), ("su", "陳海生、周美蘭、林兆安。你們的家人來過。")),
-        recognise=("rin", "是收音機裡那個人。"),
-        lamp=("lamp", "老 K 今天在櫃檯後面睡著了。我在店裡看著。"),
-        offer=(("su", "我是蘇，負責這裡的播報。妳到橋頭等白燈亮，我請人把高架放下來。"),
-               ("rin", "原帳在我身上。哪些能播，到前庭再對。從貨梯過去嗎？")),
+        names=(("su", "還沒有回覆的名字。今天再念一次。"), ("su", "陳海生、周美蘭、林兆安。妳們的家人來過。")),
+        recognise=("rin", "……是收音機那個人。"),
+        lamp=("lamp", "店裡的線我一直聽著喔。老 K 在打呼，妳放心。"),
+        offer=(("su", "我是蘇，現在水位四公分，風向偏東。到橋頭等白燈，高架會放下來。"),
+               ("rin", "帳本我帶著。……從貨梯上去？")),
     ), when=ready, options=(
         Option("follow", "從貨梯上高架。", AGREEMENT, "打開廣場的維修貨梯。"),
         Option("leave", "先留在廣場。", None, "稍後可以再接入喇叭。"),
@@ -77,7 +77,7 @@ def build_spec():
         ("label", "前庭還沒送電。帶電的街側線路和備用中繼分開標著。"),
     ), mode="animated")
     source.add(GAUGE_READ, "6.01", (
-        ("rin", "水已經淹過第一格，泵房的指示燈還沒亮。"),
+        ("rin", "第一格都淹過去了。……泵房沒在動。"),
     ), when=all_of(flag(WITNESS), negate(flag(GAUGE))), mode="animated",
         completion=(set_flag(GAUGE),), cancel_on_skip=True)
     source.add("ch6_t_yard_gauge_revisit", "6.01", (

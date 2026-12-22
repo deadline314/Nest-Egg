@@ -2,12 +2,12 @@
  "_doc": "由 python tools/story/vo_script.py ch6_unmooring 產生，不要手改。每一句：[音檔名, 中文, 日文, 英文, 語氣]（design/23-dialogue-voice §3）。",
  "scenes": {
   "ch6_t_offer_approach": [
-   ["ch6_t_offer_approach_01","還在等回覆的名字，今天再念一次。","まだ返事を待っている名前を、今日ももう一度読み上げます。","The names still waiting for a reply. I'll read them again today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_offer_approach_02","陳海生、周美蘭、林兆安。你們的家人來過。","陳海生、周美蘭、林兆安。あなたがたのご家族が訪ねてきました。","Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families came by.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_offer_approach_03","是收音機裡那個人。","ラジオの、あの人だ。","It's the woman from the radio.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_offer_approach_04","老 K 今天在櫃檯後面睡著了。我在店裡看著。","老K、今日はカウンターの奥で寝ちゃった。店で見てる。","Old K fell asleep behind the counter today. I'm keeping an eye on him at the shop.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_offer_approach_05","我是蘇，負責這裡的播報。妳到橋頭等白燈亮，我請人把高架放下來。","蘇よ。ここの放送を担当してる。橋のたもとで白い灯が点くまで待って。高架を下ろしてもらう。","I'm Wake. I handle the broadcasts here. Wait for the white light at the bridgehead. I'll have them lower the overpass.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_offer_approach_06","原帳在我身上。哪些能播，到前庭再對。從貨梯過去嗎？","原本は私が持ってる。何を放送できるか前庭で確認しよう。荷物用リフトから渡るの？","I have the original. We'll agree on what can be aired at the yard. Is the freight lift the way across?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+   ["ch6_t_offer_approach_01","還沒有回覆的名字。今天再念一次。","まだ返事のない名前です。今日も、もう一度読みます。","These names have had no reply. I will read them again today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_offer_approach_02","陳海生、周美蘭、林兆安。妳們的家人來過。","陳海生、周美蘭、林兆安。あなたがたのご家族が訪ねてきました。","Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families came by.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_offer_approach_03","……是收音機那個人。","……ラジオの人だ。","...It's the woman from the radio.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_offer_approach_04","店裡的線我一直聽著喔。老 K 在打呼，妳放心。","店の回線、ずっと聴いてるからね。老K、いびきかいてる。大丈夫。","I've got the shop line open the whole time. Old K's snoring. He's fine.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_offer_approach_05","我是蘇，現在水位四公分，風向偏東。到橋頭等白燈，高架會放下來。","蘇です。水位四センチ、東の風。橋のたもとで白い灯を待って。高架が下ります。","This is Wake. Water at four centimeters, wind from the east. Wait for the white light.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_offer_approach_06","帳本我帶著。……從貨梯上去？","帳簿は持ってる。……あのリフトから？","I've got the ledger. ...Up the freight lift?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch6_t_confirm_approach": [
    ["ch6_t_confirm_approach_01","高架放下了。貨梯門上的白燈亮著。上面看得到線路，下面也走得到前庭。","高架は下ろした。貨物用エレベーターの扉の白いランプが点いている。上からは配線が見える。下からも前庭へ行ける。","The overpass is down. The white light over the freight lift door is on. You can see the wiring from up top, and the lower way reaches the forecourt too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
@@ -16,79 +16,79 @@
    ["ch6_t_approach_revisit_01","白燈還亮著。到前庭先看水位尺。","白い灯はまだ点いている。前庭に着いたら水位計を見て。","The white light is still on. Check the gauge when you reach the yard.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_read_yard_gauge": [
-   ["ch6_t_read_yard_gauge_01","水已經淹過第一格，泵房的指示燈還沒亮。","水は最初の目盛りを越えた。ポンプ小屋の表示灯はまだ消えている。","Water is above the first mark. The pump house indicator is still dark.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_read_yard_gauge_01","第一格都淹過去了。……泵房沒在動。","一目盛り目はもう水の下だ。……ポンプが動いてない。","It's already over the first mark. ...The pump isn't running.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_yard_gauge_safe": [
-   ["ch6_t_yard_gauge_safe_01","刻針降到白線下面了，可以接備援電源。","指針は白線より下だ。予備電源をつなげる。","The needle is below the white line. Backup power can be connected.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_yard_gauge_safe_01","退到白線下面了。接電。","白い線より下がった。電気をつなごう。","It's below the white line. Time for the power.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_relay_divert": [
-   ["ch6_t_relay_divert_01","先把屋簷的雨水引到外槽，泵房才能退水。","屋根の雨水を外槽に逃がせば、ポンプ小屋の水を排水できる。","Divert rain from the roof into the outer channel before draining the pump house.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_relay_divert_01","屋簷的雨都往泵房流。手輪轉到底，引到外槽。","軒の雨が全部ポンプ小屋に流れてる。ハンドルを最後まで回して、外の水路へ。","The eaves drain into the pump house. Turn the wheel all the way. Send it outside.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_relay_drain": [
-   ["ch6_t_relay_drain_01","水在退了。退到白線下面，備援箱才會開。","水位が下がった。白線を下回れば予備電源が使える。","The water is going down. Below the white mark, the backup box will let us power up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_relay_drain_01","在退了。……再一點。","引いてきた。……もう少し。","It's going down. ...A little more.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_meet_su_studio": [
-   ["ch6_t_meet_su_studio_01","雨進不來了。妳先看門上的燈，我進去試麥克風。","雨はもう入らないわ。扉の上の灯を見ていて。中でマイクを確かめてくる。","The rain can't get in now. Watch the light above the door. I'll go in and check the microphone.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_meet_su_studio_02","試音先走室內的線就好。要公開的欄位，我們一欄一欄對。","試験放送は館内の回線だけでいい。公開する欄は、一つずつ確かめよう。","Just the indoor line for the test. We'll go through the public fields one by one.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_meet_su_studio_01","進來，這間不漏雨。門上的燈亮著就不要說話。","入って。ここは雨漏りしない。扉の灯が点いている間は、話さないこと。","Come in. This room doesn't leak. When the light over the door is on, no talking.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_meet_su_studio_02","我聽過妳。修收音機那天，妳在念名字。","聴いたことある。ラジオを直した日、名前を読んでた。","I've heard you. The day I fixed the radio, you were reading names.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_trial_read_scope": [
-   ["ch6_t_trial_read_scope_01","收音機裡那段也先念名字。那頂帽子，妳還留著嗎？","ラジオの放送でも、まず名前を読んでた。あの帽子、まだ持ってる？","That broadcast started with names, too. Do you still have the cap?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch6_t_trial_read_scope_02","帽子還留著。先把這次要讀的欄位核對好。","持ってるわ。先に今回読む欄を確かめましょう。","I do. First, let's check which fields we can read today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_trial_read_scope_03","病房那段示範我看過。名單上的人點頭了，才能動。","病棟であの実演を見た。本人がうなずくまで、名簿の名前は動かさない。","I saw the demonstration at the ward. A name stays put until that person agrees.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_trial_read_scope_01","那頂帽子，妳還留著嗎？","あの帽子、まだ持ってる？","Do you still have that cap?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_trial_read_scope_02","還在我這裡。……先看稿子。","まだ私のところに。……先に原稿を見て。","It's still with me. ...Look at the script first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_trial_read_scope_03","問過本人的才能念，對吧。","本人に聞いた分だけ、読めるんだろ。","You only read the ones who said yes. Right?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_choose_studio_trial": [
-   ["ch6_t_choose_studio_trial_01","有些人只同意列復原費，沒有同意公開名字。那行我會留空。要先試室內的線嗎？","復元費だけ公開に同意して、氏名を出さない人もいる。その名前は空欄にする。室内回線を試す？","Some people agreed to list the revival fee but withheld their name. I'll leave those names blank. Shall we test the booth line?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+   ["ch6_t_choose_studio_trial_01","有些人讓我念金額，不讓我念名字。那幾行，我會停兩秒。先試一次？","金額は読んでいい、名前は駄目だという人がいる。その行は二秒、黙る。一度試す？","Some let me read the sum, but not the name. I stay silent two seconds. Try it once?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch6_t_choose_blank_trial": [
-   ["ch6_t_choose_blank_trial_01","原帳不在手上。先用空白的試音稿，只測麥克風跟字幕。","原簿は手元にない。先に白紙の試験原稿で、マイクと字幕だけ確かめる。","The original ledger isn't here. We'll use a blank test script first and only check the microphone and captions.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_choose_blank_trial_01","帳本不在。那先念空白的稿子，只測麥克風跟字幕。","帳簿がないなら、白紙の原稿で。マイクと字幕だけ確かめる。","No ledger. Then we use a blank script. Microphone and captions only.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_studio_trial": [
-   ["ch6_t_studio_trial_01","先測室內的麥克風聽不聽得清楚。還沒問過本人的欄位，全部留白。","まず館内のマイクがはっきり聞こえるか確かめる。本人にまだ聞いていない欄は、全部空けておく。","First I'll check that the indoor microphone comes through clearly. Any field we haven't asked the person about stays blank.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
-   ["ch6_t_studio_trial_02","我守這扇門。妳念完一頁，我再把下一頁放到桌邊。","私は扉を見ている。一枚読み終えたら、次を机の端に置く。","I'll watch the door. When you finish a page, I'll set the next one by the desk.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+   ["ch6_t_studio_trial_01","現在試音。港區今晚有雨，明天也有雨。","テスト。港区は今夜、雨。明日も雨。","Testing. Rain in the harbor tonight. Rain tomorrow.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch6_t_studio_trial_02","妳念。我幫妳翻頁。","読んで。ページは私がめくる。","You read. I'll turn the pages.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_control_diag": [
-   ["ch6_t_control_diag_01","我從控制室看線。凜，妳守錄音室的門。","制御室から回線を見る。凜は録音室の扉を頼む。","I'll watch the feed from the control room. Rin, hold the booth door.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_control_diag_01","線我這邊看著。凜，門口幫她顧一下。","回線は僕が見てるよ。凛、入り口を頼む。","I'm watching the lines from here. Rin, can you keep an eye on the door for her?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_control_decision": [
-   ["ch6_t_control_decision_01","有人等在我家外面。我想請凜過來，你能找到她嗎？","家の外で誰かが待ってる。凜に来てほしい。連絡できる？","Someone's waiting outside my place. I want Rin to come over. Can you reach her?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch6_t_control_decision_02","臨時線只有一條欸。電話接給凜，蘇那邊的監聽就得停。","仮設の回線は一本しかないんだよね。電話を凛に回したら、蘇のほうの監視は止めるしかない。","There's only one temporary line, okay? If I put the call through to Rin, Wake's monitor feed has to stop.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_control_decision_01","燈？有人站在我家門口，站很久了。……妳找得到凜嗎？","灯くん？　うちの前に人が立ってるの、ずっと。……凛、つかまる？","Wick? There's someone outside my door. They won't leave. ...Can you find Rin?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_control_decision_02","線只有一條。……接給凜，蘇那邊就會斷掉。","回線は一本しかない。……凛に回したら、蘇さんのほうが切れる。","There's only one line. ...If I put her through to Rin, Wake gets cut off.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_relay_ali_call": [
-   ["ch6_t_relay_ali_call_01","阿梨在家門口等妳，想請妳過去一趟。","梨が家の前で待ってる。ちょっと来てほしいって。","Pear's waiting outside her door. She'd like you to come over.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_relay_ali_call_01","凜，是阿梨。她家門口有人。……妳去，這邊我顧。","凛、梨から。家の前に誰かいるって。……行って、こっちは僕が見る。","Rin, it's Pear. There's someone outside her place. ...Go. I've got things here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_keep_relay_feed": [
-   ["ch6_t_keep_relay_feed_01","室內試音收完了。剛才屋頂有人走過，妳去看一下樓梯。","館内の試験放送は録り終えた。さっき屋上を誰かが通った。階段を見てきて。","The indoor test is recorded. Someone just crossed the roof. Go and check the stairs.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_keep_relay_feed_01","試完了。屋頂有腳步聲，不是我的人。妳去看一下樓梯。","テスト終わり。屋上で足音がした。うちの者じゃない。階段を見てきて。","Test complete. Footsteps on the roof. Not my people. Go check the stairs.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_ali_routes_public": [
-   ["ch6_t_ali_routes_public_01","不知道是哪一戶。沿著亮燈的外街找門牌吧。","どの家かわからない。明かりのついた表通りで表札を探そう。","I don't know which flat it is. I'll follow the lit street and look for the number.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_ali_routes_public_01","我沒去過她家。……先找有燈的那條街。","家には行ったことない。……灯りのある通りから探そう。","I've never been to her place. ...Start with the street that has lights.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_ali_routes_known": [
-   ["ch6_t_ali_routes_known_01","代收處旁的外梯通到三樓。要從粉筆箭頭旁上去，還是先走外街？","集金窓口の横の外階段が三階に通じている。チョークの矢印から上る？ 外通りを先に行く？","The stairs by the collection counter go to the third floor. Climb by the chalk arrow or take the street?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+   ["ch6_t_ali_routes_known_01","她家在三樓，代收處旁邊有外梯。……粉筆箭頭還在。","梨の家は三階、集金所の横に外階段がある。……チョークの矢印、まだ残ってる。","She's on the third floor, up the outside stairs. ...The chalk arrow's still there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_ali_at_eaves": [
-   ["ch6_t_ali_at_eaves_01","我在樓梯下。妳想讓我陪妳走到哪裡？","階段の下にいる。どこまで一緒に歩こうか？","I'm by the stairs. Where would you like me to walk with you?",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch6_t_ali_at_eaves_02","先陪我到亮的路口。我自己拿傘。","まず明るい角まで一緒に来て。傘は自分で持つ。","Walk with me to the lit corner first. I'll carry my umbrella.",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_ali_at_eaves_01","是我，在樓下。……妳要去哪？","私だよ、下にいる。……どこ行く？","It's me. I'm downstairs. ...Where do you want to go?",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_ali_at_eaves_02","到有燈的路口就好。傘我自己拿。","明るい角まででいいの。傘は自分で持つ。","Just to the corner with the light. I'll hold my own umbrella.",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_ali_protective_arrival": [
-   ["ch6_t_ali_protective_arrival_01","她走的時候留了這把傘。她想先安靜一下。","出るときにこの傘を置いていった。今は少し静かに過ごしたいそう。","She left this umbrella when she went out. She wants some quiet for now.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
-   ["ch6_t_ali_protective_arrival_02","等她想見人了，我再來。","会う気になったら、また来る。","I'll come back when she's ready to see someone.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+   ["ch6_t_ali_protective_arrival_01","她走了，傘留在這裡。她說想一個人靜一下。","もう出てったよ、傘だけ置いて。一人で静かにしたいんだって。","She's gone. Left the umbrella here. Said she wants to be by herself a while.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch6_t_ali_protective_arrival_02","傘幫她留著。……跟她說我來過。","傘、取っといてあげて。……私が来たって伝えて。","Hold on to it for her. ...Tell her I came by.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_broadcast_result_complete": [
-   ["ch6_t_broadcast_result_complete_01","經過覆核的名單已經念完，收到的人可以在廣場問帳。","確認済みの名簿は読み終えました。受け取った方は、広場で帳簿についてお尋ねください。","The verified list has been read in full. Anyone who received it can ask about their account at the plaza.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_broadcast_result_complete_01","三頁都念完了。要問自己那一筆的人，到廣場來。","三枚、読み終わりました。自分の記録を尋ねたい方は、広場へ。","Three pages, all read. If you want to ask about your own entry, come to the plaza.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_broadcast_result_interrupted": [
-   ["ch6_t_broadcast_result_interrupted_01","後兩頁沒有播出去。我晚一點重排時段，先把剛才能聽到的那段留下來。","最後の二ページは放送されませんでした。あとで枠を組み直します。まずは、さっき届いた部分を残しておきます。","The last two pages didn't go out. I'll reschedule a slot later. For now I'm keeping the part that could be heard.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_broadcast_result_interrupted_02","以下是同意公開的名字。每筆記錄後面都有復原費，也有誰替他付。","公開に同意した方の名前を読み上げます。どの記録にも、復元の費用と、それを誰が払ったかが続きます。","These are the names of those who agreed to be made public. After each entry comes the restoration fee, and who paid it for them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_broadcast_result_interrupted_01","訊號斷過，後面兩頁沒有播出去。時段會再排。","信号が切れ、後ろの二枚は流れていません。時間は組み直します。","The signal dropped. The last two pages did not go out. I will schedule them again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_broadcast_result_interrupted_02","第一頁再念一次。名字、復原費，還有是誰替他付的。","一枚目をもう一度読みます。名前、復元費、そして誰が代わりに払ったか。","I will read the first page again. The name, the cost, and who paid it for them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_broadcast_result_complete_again": [
-   ["ch6_t_broadcast_result_complete_again_01","經過覆核的名單已經念完，收到的人可以在廣場問帳。","確認済みの名簿は読み終えました。受け取った方は、広場で帳簿についてお尋ねください。","The verified list has been read in full. Anyone who received it can ask about their account at the plaza.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_broadcast_result_complete_again_01","三頁都念完了。要問自己那一筆的人，到廣場來。","三枚、読み終わりました。自分の記録を尋ねたい方は、広場へ。","Three pages, all read. If you want to ask about your own entry, come to the plaza.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_broadcast_result_interrupted_again": [
-   ["ch6_t_broadcast_result_interrupted_again_01","後兩頁沒有播出去。我晚一點重排時段，先把剛才能聽到的那段留下來。","最後の二ページは放送されませんでした。あとで枠を組み直します。まずは、さっき届いた部分を残しておきます。","The last two pages didn't go out. I'll reschedule a slot later. For now I'm keeping the part that could be heard.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_broadcast_result_interrupted_again_02","以下是同意公開的名字。每筆記錄後面都有復原費，也有誰替他付。","公開に同意した方の名前を読み上げます。どの記録にも、復元の費用と、それを誰が払ったかが続きます。","These are the names of those who agreed to be made public. After each entry comes the restoration fee, and who paid it for them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_broadcast_result_interrupted_again_01","訊號斷過，後面兩頁沒有播出去。時段會再排。","信号が切れ、後ろの二枚は流れていません。時間は組み直します。","The signal dropped. The last two pages did not go out. I will schedule them again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_broadcast_result_interrupted_again_02","第一頁再念一次。名字、復原費，還有是誰替他付的。","一枚目をもう一度読みます。名前、復元費、そして誰が代わりに払ったか。","I will read the first page again. The name, the cost, and who paid it for them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_broadcast_result_queue": [
-   ["ch6_t_broadcast_result_queue_01","妳還要排下去嗎？剛才廣播念了復原的費用。","まだ並ぶの？ さっきの放送で、復元の費用を読み上げてたよ。","You're still going to wait in line? The broadcast just read out what restoration costs.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_broadcast_result_queue_01","妳剛剛有聽到嗎？……還要排？","今の、聞いた？　……まだ並ぶの？","Did you hear that just now? ...You're still in line?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch6_t_broadcast_result_queue_02","我知道。我還是要。","わかってます。それでも受けたいんです。","I know. I still want it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_shen_call_offer": [
@@ -96,7 +96,7 @@
   ],
   "ch6_t_shen_call": [
    ["ch6_t_shen_call_01","來找我。","会いに来て。","Come find me.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
-   ["ch6_t_shen_call_02","我知道她聽到了。我要先回當舖。","聞いてたのはわかってる。先に質屋へ戻る。","I know she heard it. I'm going back to the pawnshop first.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+   ["ch6_t_shen_call_02","等一下。我先回家。","待ってて。先に家に帰る。","You can wait. I'm going home first.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
   ],
   "ch6_t_shen_call_revisit": [
    ["ch6_t_shen_call_revisit_01","來話署名是沈望。這通電話由舊線轉入。","発信者の署名は沈望。この通話は旧回線から転送されています。","The caller is signed Shen Wang. This call is coming in over an old line.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
@@ -106,6 +106,17 @@
    ["ch6_t_bath_care_01","我還拿得動毛巾。凳子替我推近一點，這地太滑喔。","タオルぐらい、まだ持てるぞ。腰掛けをもう少し寄せてくれ。この床は滑りすぎる。","I can still hold a towel. Push the stool a little closer for me. This floor's too slippery.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_bath_care_02","凳子在你手邊。你想我扶你時再叫我。","腰掛けは手元にあるよ。支えてほしくなったら呼んで。","The stool's by your hand. Call me when you want me to hold you steady.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_bath_care_03","袖口翻過來，我才伸得進去。妳小時候也要我這樣弄。","袖口を返してくれ。でないと腕が通らん。お前も小さい頃、こうしてくれってせがんだもんだ。","Turn the cuff out, or I can't get my arm through. You used to make me do that for you when you were little.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_counter_fall_talk": [
+   ["ch6_t_counter_fall_talk_01","你是誰家的孩子？","どこの家の子だい？","Whose kid are you?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_counter_fall_talk_02","隔壁的。我常來。","隣の子。よく来てるよ。","From next door. I come by a lot.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_counter_fall_talk_03","那妳以後進門就坐一下，我還有一壺水。","なら、これからは来たら少し座っていきな。やかんにまだ水がある。","Then whenever you come in, sit a while. I've still got a pot of water.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_carrot_known": [
+   ["ch6_t_carrot_known_01","她不吃紅蘿蔔。我每次都切得很細，她每次都挑出來，一根不剩。","あの子はにんじんを食べない。毎回細かく刻むのに、毎回よけるんだ。ひとつ残らずな。","She doesn't eat carrots. I cut them up fine every time, and every time she picks them out, every last one.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_carrot": [
+   ["ch6_t_carrot_01","她不吃紅蘿蔔。我每次都切得很細，她每次都挑出來，一根不剩。","あの子はにんじんを食べない。毎回細かく刻むのに、毎回よけるんだ。ひとつ残らずな。","She doesn't eat carrots. I cut them up fine every time, and every time she picks them out, every last one.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ]
  }
 }

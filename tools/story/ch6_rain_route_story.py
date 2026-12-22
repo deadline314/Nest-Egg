@@ -21,10 +21,10 @@ def add_rain_route(source, dispatch):
 
     dispatch[START] = ["ch6_t_ali_lane_revisit", "ch6_t_ali_routes_known", "ch6_t_ali_routes_public"]
     source.add("ch6_t_ali_routes_public", "6.05", (
-        ("rin", "不知道是哪一戶。沿著亮燈的外街找門牌吧。"),
+        ("rin", "我沒去過她家。……先找有燈的那條街。"),
     ), when=all_of(pending, negate(knows)), mode="animated")
     source.add("ch6_t_ali_routes_known", "6.05", (
-        ("rin", "代收處旁的外梯通到三樓。要從粉筆箭頭旁上去，還是先走外街？"),
+        ("rin", "她家在三樓，代收處旁邊有外梯。……粉筆箭頭還在。"),
     ), when=dry, options=(
         Option("run", "從乾台跑到便門", NORMAL, "站上起跑踏板才計時。"),
         Option("guide", "沿箭頭慢慢走", GUIDED, "走同一條乾台，有較多時間。"),
@@ -42,8 +42,8 @@ def add_rain_route(source, dispatch):
 
     dispatch[DOOR] = [EARLY]
     source.add(EARLY, "6.05", (
-        ("rin", "我在樓梯下。妳想讓我陪妳走到哪裡？"),
-        ("ali", "先陪我到亮的路口。我自己拿傘。"),
+        ("rin", "是我，在樓下。……妳要去哪？"),
+        ("ali", "到有燈的路口就好。傘我自己拿。"),
     ), when=dry, mode="animated",
         completion=(set_flag(ON_TIME), set_flag(ARRIVED)), cancel_on_skip=True)
 
@@ -57,8 +57,8 @@ def add_rain_route(source, dispatch):
         Option("leave", "先離開門廊", None, "可以回屋簷路標重試。"),
     ), cancel_choice_on_back=True)
     source.add(PROTECT, "6.05", (
-        ("porch_neighbor", "她走的時候留了這把傘。她想先安靜一下。"),
-        ("rin", "等她想見人了，我再來。"),
+        ("porch_neighbor", "她走了，傘留在這裡。她說想一個人靜一下。"),
+        ("rin", "傘幫她留著。……跟她說我來過。"),
     ), when=pending, mode="animated",
         completion=(set_flag(ON_TIME, False), set_flag(ARRIVED)), cancel_on_skip=True)
     source.add("ch6_t_ali_porch_early", "6.05", (
