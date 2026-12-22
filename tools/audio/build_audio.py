@@ -274,6 +274,8 @@ def render_sfx(path: Path, spec: dict, segment: tuple[int, int] | None = None) -
         x = power_loop_blend(x, blend_ms) if spec.get("loop_curve") == "power" else lib.loop_blend(x, blend_ms=blend_ms)
     else:
         x = lib.fade(x, fade_in_ms=float(spec["fade_in_ms"]), fade_out_ms=float(spec["fade_out_ms"]))
+    if float(spec.get("drive_db", 0.0)) > 0.0:
+        x = soften_peaks(x, float(spec["drive_db"]))
     x = lib.normalize_rms(x, float(spec["target_db"]) + float(spec["gain_db"]))
     return x
 
@@ -283,7 +285,7 @@ def expand_variant(dirs: dict, pipeline: dict, category: str, variant: dict) -> 
     if "layers" in variant:
         layers = []
         for layer in variant["layers"]:
-            merged = {**{k: v for k, v in variant.items() if k not in ("layers",)}, **layer}
+            merged = {**{k: v for k, v in variant.items() if k not in ("layers", "drive_db", "wrap_ms")}, **layer}  # 外層的 drive_db、wrap_ms 只作用在混好的結果
             merged.pop("delay_ms", None)
             layers.append({"path": source_path(dirs, layer["pack"], layer["file"]), "pack": layer["pack"], "file": layer["file"],
                            "spec": spec_for(pipeline, category, {**merged, "mode": layer.get("mode", variant.get("mode", "shot"))}),
@@ -316,7 +318,31 @@ def pad_with_twins(jobs: list, minimum: int) -> list:
     return padded
 
 
+def soften_peaks(x: np.ndarray, drive_db: float) -> np.ndarray:
+    """壓平尖峰：近距離錄的槍聲與撞擊只有前一兩毫秒特別高，不壓的話響度上不去。drive_db 越大壓得越多。
+    只有寫了 drive_db 的變體走這裡，其他輸出的指紋與位元組不變。"""
+    peak = float(np.abs(x).max()) if len(x) else 0.0
+    if peak <= 0.0:
+        return x
+    k = lib.from_db(drive_db)
+    return (np.tanh(x / peak * k) / np.tanh(k)).astype(np.float32)
+
+
 def render_job(job: dict) -> np.ndarray:
+    mix, spec = mix_layers(job), job["spec"]
+    if len(job["layers"]) == 1:  # 只有一層時，那一層已經處理過
+        return mix
+    wrap_ms, drive_db = float(spec.get("wrap_ms", 0.0)), float(spec.get("drive_db", 0.0))
+    if wrap_ms <= 0.0 and drive_db <= 0.0:
+        return mix
+    if wrap_ms > 0.0:  # 幾段錄音接成一圈：混好之後才把尾巴疊回開頭
+        mix = power_loop_blend(mix, wrap_ms)
+    if drive_db > 0.0:
+        mix = soften_peaks(mix, drive_db)
+    return lib.normalize_rms(mix, float(spec["target_db"]) + float(spec["gain_db"]))
+
+
+def mix_layers(job: dict) -> np.ndarray:
     parts = []
     for layer in job["layers"]:
         x = render_sfx(layer["path"], layer["spec"], layer["segment"])

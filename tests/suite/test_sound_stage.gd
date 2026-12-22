@@ -170,7 +170,10 @@ func _test_lab_with_stage() -> void:
 	check(not await slots.play_in_stage_with_planned() and lab.status_label.text.contains("還沒挑素材"), "shooting with the planned set without a plan only explains")
 	lab.doc.set_planned("P-WPN-001", PackedStringArray(["GUN-8888"]))
 	check(not await slots.play_in_stage_with_planned() and lab.status_label.text.contains("沒有預聽檔") and Sfx.preview_ids().is_empty(), "a plan without any audible asset only explains")
+	var old_sounds := lab.old_sounds
+	lab.old_sounds = SoundLabOldSounds.new("user://no_old_sounds/")
 	check(not await slots.play_in_stage_with_old() and lab.status_label.text.contains("沒有舊音"), "a slot that was never replaced has no old sound to show")
+	lab.old_sounds = old_sounds
 	var tones: Array[AudioStream] = [_tone(), _tone()]
 	check(await slots._run_stage({&"shot_pistol": {"streams": tones, "volume_db": -4.0}}), "an old sound replaces the slot's sound at its own level")
 	check(await slots._run_stage({&"shot_pistol": tones}), "the scene runs with a set of streams replacing the slot's sound")

@@ -8,10 +8,13 @@ const LAYOUT := "user://scenario_layout.cfg"
 const REVIEW := "user://scenario_review.json"
 
 
+var lab: SoundLab
+
+
 func run() -> void:
 	# 實驗室用視窗的實際解析度（獨立開啟時它自己會這樣設），文字才讀得清楚。
 	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
-	var lab := SoundLab.new()
+	lab = SoundLab.new()
 	lab.doc_path = DOC
 	lab.layout_path = LAYOUT
 	lab.review_path = REVIEW
@@ -45,14 +48,7 @@ func run() -> void:
 	slots.list.set_show(SoundLabSlotList.Show.ALL)
 	# 新舊對照：換過的位置，切到舊的那一邊播放中。
 	slots._result_tabs.current_tab = 0
-	slots.open_slot("P-WPN-006")
-	slots.play_active_in_stage()
-	await wait(0.6)
-	lab.dock.stop()
-	slots.deck.play("old")
-	await wait(0.12)
-	capture("lab_old_new")
-	slots.deck.stop()
+	await _capture_old("P-WPN-006", "lab_old_new")
 	# 情境：手槍換彈執行中，時間軸展開。
 	lab.tabs.current_tab = lab.tabs.get_tab_idx_from_control(lab.scenes_tab)
 	lab.scenes_tab.select_scene("wpn_reload_pistol")
@@ -66,11 +62,25 @@ func run() -> void:
 			lab.music_tab.select_cue("calm_rooftop")
 		await wait(0.3)
 		capture(entry[1])
+	# 雨聲放最後：它換了光影，之後的情境要先重建場地。
+	lab.tabs.current_tab = lab.tabs.get_tab_idx_from_control(slots)
+	await _capture_old("P-AMB-001", "lab_old_new_rain")
 	await lab.open_apply_panel()
 	await wait(0.3)
 	capture("lab_apply")
 	_clean()
 	await finish()
+
+
+func _capture_old(slot_id: String, file: String) -> void:
+	lab.slots_tab.open_slot(slot_id)
+	lab.slots_tab.play_active_in_stage()
+	await wait(0.6)
+	lab.dock.stop()
+	lab.slots_tab.deck.play("old")
+	await wait(0.12)
+	capture(file)
+	lab.slots_tab.deck.stop()
 
 
 func _clean() -> void:

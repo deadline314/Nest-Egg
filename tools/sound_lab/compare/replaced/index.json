@@ -19,6 +19,114 @@
    ],
    "match_db": -3.1
   },
+  "amb_city_night": {
+   "files": [
+    "amb_city_night_01.ogg"
+   ],
+   "assets": [
+    "AMB-0118"
+   ],
+   "match_db": 2.9
+  },
+  "amb_drip": {
+   "files": [
+    "amb_drip_01.ogg"
+   ],
+   "assets": [
+    "AMB-0096"
+   ],
+   "match_db": 5.4
+  },
+  "amb_generator": {
+   "files": [
+    "amb_generator_01.ogg"
+   ],
+   "assets": [
+    "AMB-0122"
+   ],
+   "match_db": 2.3
+  },
+  "amb_machine_room": {
+   "files": [
+    "amb_machine_room_01.ogg"
+   ],
+   "assets": [
+    "AMB-0145"
+   ],
+   "match_db": -1.4
+  },
+  "amb_rain": {
+   "files": [
+    "amb_rain_01.ogg"
+   ],
+   "assets": [
+    "AMB-0084"
+   ],
+   "match_db": -1.8
+  },
+  "amb_rain_canopy": {
+   "files": [
+    "amb_rain_canopy_01.ogg"
+   ],
+   "assets": [
+    "AMB-0318"
+   ],
+   "match_db": 8.5
+  },
+  "amb_rain_heavy": {
+   "files": [
+    "amb_rain_heavy_01.ogg"
+   ],
+   "assets": [
+    "AMB-0321"
+   ],
+   "match_db": -0.8
+  },
+  "amb_rain_light": {
+   "files": [
+    "amb_rain_light_01.ogg"
+   ],
+   "assets": [
+    "AMB-0111"
+   ],
+   "match_db": 2.4
+  },
+  "amb_rain_roof": {
+   "files": [
+    "amb_rain_roof_01.ogg"
+   ],
+   "assets": [
+    "AMB-0329"
+   ],
+   "match_db": 0.0
+  },
+  "amb_rain_window": {
+   "files": [
+    "amb_rain_window_01.ogg"
+   ],
+   "assets": [
+    "AMB-0334"
+   ],
+   "match_db": 8.9
+  },
+  "amb_ventilation": {
+   "files": [
+    "amb_ventilation_01.ogg"
+   ],
+   "assets": [
+    "AMB-0032"
+   ],
+   "match_db": 1.5
+  },
+  "amb_wind": {
+   "files": [
+    "amb_wind_01.ogg"
+   ],
+   "assets": [
+    "AMB-0129"
+   ],
+   "match_db": 1.3
+  },
   "beep": {
    "files": [
     "beep_01.ogg",
@@ -32,6 +140,252 @@
    ],
    "match_db": -4.1
   },
+  "block": {
+   "files": [
+    "block_01.ogg"
+   ],
+   "assets": [
+    "MLE-0025"
+   ],
+   "match_db": -1.0
+  },
+  "brush_chain": {
+   "files": [
+    "brush_chain_01.ogg",
+    "brush_chain_02.ogg",
+    "brush_chain_03.ogg"
+   ],
+   "assets": [
+    "MEC-0135",
+    "MEC-0136",
+    "MEC-0137"
+   ],
+   "match_db": 6.8
+  },
+  "brush_chime": {
+   "files": [
+    "brush_chime_01.ogg",
+    "brush_chime_02.ogg",
+    "brush_chime_03.ogg"
+   ],
+   "assets": [
+    "IMP-0700"
+   ],
+   "match_db": 6.7
+  },
+  "brush_cloth": {
+   "files": [
+    "brush_cloth_01.ogg",
+    "brush_cloth_02.ogg",
+    "brush_cloth_03.ogg",
+    "brush_cloth_04.ogg"
+   ],
+   "assets": [
+    "OTH-0183"
+   ],
+   "match_db": 7.8
+  },
+  "brush_foliage": {
+   "files": [
+    "brush_foliage_01.ogg",
+    "brush_foliage_02.ogg",
+    "brush_foliage_03.ogg"
+   ],
+   "assets": [
+    "MOV-0077",
+    "MOV-0078",
+    "OTH-0183"
+   ],
+   "match_db": 2.9
+  },
+  "brush_plastic": {
+   "files": [
+    "brush_plastic_01.ogg",
+    "brush_plastic_02.ogg",
+    "brush_plastic_03.ogg"
+   ],
+   "assets": [
+    "MEC-0540",
+    "MEC-0541",
+    "MEC-0538"
+   ],
+   "match_db": 5.8
+  },
+  "ch2_radio_static": {
+   "files": [
+    "ch2_radio_static_01.ogg"
+   ],
+   "assets": [
+    "AMB-0236"
+   ],
+   "match_db": 4.9
+  },
+  "ch2_roof_cup": {
+   "files": [
+    "ch2_roof_cup_01.ogg"
+   ],
+   "assets": [
+    "ITM-0029"
+   ],
+   "match_db": 3.5
+  },
+  "ch2_sink_rinse": {
+   "files": [
+    "ch2_sink_rinse_01.ogg"
+   ],
+   "assets": [
+    "OTH-0390"
+   ],
+   "match_db": 7.1
+  },
+  "chomp": {
+   "files": [
+    "chomp_01.ogg",
+    "chomp_02.ogg"
+   ],
+   "assets": [
+    "VOX-0290",
+    "VOX-0129"
+   ],
+   "match_db": 0.2
+  },
+  "crate_break": {
+   "files": [
+    "crate_break_01.ogg",
+    "crate_break_02.ogg",
+    "crate_break_03.ogg",
+    "crate_break_04.ogg",
+    "crate_break_05.ogg"
+   ],
+   "assets": [
+    "IMP-0466",
+    "IMP-0783",
+    "IMP-0784",
+    "IMP-0786",
+    "IMP-0792"
+   ],
+   "match_db": 3.8
+  },
+  "dash": {
+   "files": [
+    "dash_01.ogg"
+   ],
+   "assets": [
+    "MLE-0068"
+   ],
+   "match_db": 1.0
+  },
+  "death_creature": {
+   "files": [
+    "death_creature_01.ogg",
+    "death_creature_02.ogg",
+    "death_creature_03.ogg",
+    "death_creature_04.ogg"
+   ],
+   "assets": [
+    "VOX-0004",
+    "VOX-0005",
+    "VOX-0006",
+    "VOX-0100"
+   ],
+   "match_db": 0.3
+  },
+  "death_humanoid": {
+   "files": [
+    "death_humanoid_01.ogg"
+   ],
+   "assets": [
+    "VOX-0300"
+   ],
+   "match_db": -1.7
+  },
+  "death_machine": {
+   "files": [
+    "death_machine_01.ogg"
+   ],
+   "assets": [
+    "EXP-0064"
+   ],
+   "match_db": 7.2
+  },
+  "death_player": {
+   "files": [
+    "death_player_01.ogg"
+   ],
+   "assets": [
+    "VOX-0758"
+   ],
+   "match_db": -0.5
+  },
+  "door_locked": {
+   "files": [
+    "door_locked_01.ogg"
+   ],
+   "assets": [
+    "MEC-0155"
+   ],
+   "match_db": 0.4
+  },
+  "door_slide": {
+   "files": [
+    "door_slide_01.ogg"
+   ],
+   "assets": [
+    "MEC-0202"
+   ],
+   "match_db": 0.2
+  },
+  "door_steel_close": {
+   "files": [
+    "door_steel_close_01.ogg"
+   ],
+   "assets": [
+    "IMP-0110"
+   ],
+   "match_db": -2.7
+  },
+  "door_steel_open": {
+   "files": [
+    "door_steel_open_01.ogg"
+   ],
+   "assets": [
+    "IMP-0118"
+   ],
+   "match_db": 0.7
+  },
+  "door_wood_close": {
+   "files": [
+    "door_wood_close_01.ogg",
+    "door_wood_close_02.ogg"
+   ],
+   "assets": [
+    "IMP-0159",
+    "IMP-0160"
+   ],
+   "match_db": 3.8
+  },
+  "door_wood_open": {
+   "files": [
+    "door_wood_open_01.ogg",
+    "door_wood_open_02.ogg"
+   ],
+   "assets": [
+    "IMP-0101",
+    "MEC-0154"
+   ],
+   "match_db": 1.8
+  },
+  "drawer_pull": {
+   "files": [
+    "drawer_pull_01.ogg",
+    "drawer_pull_02.ogg"
+   ],
+   "assets": [
+    "ITM-0229",
+    "ITM-0230"
+   ],
+   "match_db": 2.4
+  },
   "emp": {
    "files": [
     "emp_01.ogg"
@@ -40,6 +394,15 @@
     "ELC-0274"
    ],
    "match_db": -1.2
+  },
+  "empty_ballistic": {
+   "files": [
+    "empty_ballistic_01.ogg"
+   ],
+   "assets": [
+    "MEC-0356"
+   ],
+   "match_db": 1.2
   },
   "empty_energy": {
    "files": [
@@ -50,6 +413,64 @@
    ],
    "match_db": -2.7
   },
+  "empty_heavy": {
+   "files": [
+    "empty_heavy_01.ogg"
+   ],
+   "assets": [
+    "MEC-0260"
+   ],
+   "match_db": -1.2
+  },
+  "enemy_guard_block": {
+   "files": [
+    "enemy_guard_block_01.ogg",
+    "enemy_guard_block_02.ogg",
+    "enemy_guard_block_03.ogg"
+   ],
+   "assets": [
+    "IMP-0914",
+    "IMP-0546",
+    "IMP-0915",
+    "IMP-0547",
+    "IMP-0916",
+    "IMP-0544"
+   ],
+   "match_db": -1.0
+  },
+  "enemy_shield_absorb": {
+   "files": [
+    "enemy_shield_absorb_01.ogg",
+    "enemy_shield_absorb_02.ogg",
+    "enemy_shield_absorb_03.ogg"
+   ],
+   "assets": [
+    "ELC-0773",
+    "ELC-0774",
+    "ELC-0775"
+   ],
+   "match_db": -2.3
+  },
+  "enemy_shield_break": {
+   "files": [
+    "enemy_shield_break_01.ogg",
+    "enemy_shield_break_02.ogg"
+   ],
+   "assets": [
+    "ELC-0776",
+    "ELC-0777"
+   ],
+   "match_db": -0.0
+  },
+  "equip_ballistic": {
+   "files": [
+    "equip_ballistic_01.ogg"
+   ],
+   "assets": [
+    "RLD-0083"
+   ],
+   "match_db": -0.5
+  },
   "equip_energy": {
    "files": [
     "equip_energy_01.ogg"
@@ -58,6 +479,276 @@
     "RLD-0082"
    ],
    "match_db": 3.1
+  },
+  "equip_heavy": {
+   "files": [
+    "equip_heavy_01.ogg"
+   ],
+   "assets": [
+    "MEC-0381"
+   ],
+   "match_db": 2.4
+  },
+  "explosion": {
+   "files": [
+    "explosion_01.ogg",
+    "explosion_02.ogg",
+    "explosion_03.ogg"
+   ],
+   "assets": [
+    "EXP-0123",
+    "EXP-0120",
+    "EXP-0116"
+   ],
+   "match_db": -2.5
+  },
+  "explosion_small": {
+   "files": [
+    "explosion_small_01.ogg",
+    "explosion_small_02.ogg"
+   ],
+   "assets": [
+    "EXP-0114",
+    "EXP-0115"
+   ],
+   "match_db": -0.5
+  },
+  "felt_slide": {
+   "files": [
+    "felt_slide_01.ogg"
+   ],
+   "assets": [
+    "ITM-0228"
+   ],
+   "match_db": 3.6
+  },
+  "finisher": {
+   "files": [
+    "finisher_01.ogg"
+   ],
+   "assets": [
+    "IMP-0406"
+   ],
+   "match_db": 2.0
+  },
+  "flame": {
+   "files": [
+    "flame_01.ogg"
+   ],
+   "assets": [
+    "AMB-0314"
+   ],
+   "match_db": 2.8
+  },
+  "foley_paper": {
+   "files": [
+    "foley_paper_01.ogg",
+    "foley_paper_02.ogg",
+    "foley_paper_03.ogg"
+   ],
+   "assets": [
+    "MOV-0150"
+   ],
+   "match_db": 4.3
+  },
+  "gate": {
+   "files": [
+    "gate_01.ogg"
+   ],
+   "assets": [
+    "MEC-0203"
+   ],
+   "match_db": -2.4
+  },
+  "glass_break": {
+   "files": [
+    "glass_break_01.ogg",
+    "glass_break_02.ogg",
+    "glass_break_03.ogg",
+    "glass_break_04.ogg",
+    "glass_break_05.ogg"
+   ],
+   "assets": [
+    "IMP-0411",
+    "IMP-0795",
+    "IMP-0803",
+    "IMP-0804",
+    "IMP-0811"
+   ],
+   "match_db": -2.3
+  },
+  "growl": {
+   "files": [
+    "growl_01.ogg",
+    "growl_02.ogg",
+    "growl_03.ogg"
+   ],
+   "assets": [
+    "VOX-0291",
+    "VOX-0293",
+    "VOX-0292"
+   ],
+   "match_db": -0.1
+  },
+  "guard_break": {
+   "files": [
+    "guard_break_01.ogg",
+    "guard_break_02.ogg"
+   ],
+   "assets": [
+    "IMP-0950",
+    "IMP-0951"
+   ],
+   "match_db": 0.5
+  },
+  "hit": {
+   "files": [
+    "hit_01.ogg"
+   ],
+   "assets": [
+    "IMP-0424"
+   ],
+   "match_db": -2.9
+  },
+  "hit_bullet": {
+   "files": [
+    "hit_bullet_01.ogg",
+    "hit_bullet_02.ogg",
+    "hit_bullet_03.ogg",
+    "hit_bullet_04.ogg",
+    "hit_bullet_05.ogg"
+   ],
+   "assets": [
+    "IMP-0904",
+    "IMP-0905",
+    "IMP-0906",
+    "IMP-0907",
+    "IMP-0908"
+   ],
+   "match_db": 1.2
+  },
+  "hit_laser": {
+   "files": [
+    "hit_laser_01.ogg",
+    "hit_laser_02.ogg",
+    "hit_laser_03.ogg",
+    "hit_laser_04.ogg"
+   ],
+   "assets": [
+    "ELC-0769",
+    "ELC-0770",
+    "ELC-0771",
+    "ELC-0772"
+   ],
+   "match_db": 2.7
+  },
+  "hit_rail": {
+   "files": [
+    "hit_rail_01.ogg",
+    "hit_rail_02.ogg",
+    "hit_rail_03.ogg"
+   ],
+   "assets": [
+    "IMP-0924",
+    "IMP-0925",
+    "IMP-0926"
+   ],
+   "match_db": 1.5
+  },
+  "hit_tail": {
+   "files": [
+    "hit_tail_01.ogg",
+    "hit_tail_02.ogg"
+   ],
+   "assets": [
+    "IMP-0076",
+    "IMP-0077"
+   ],
+   "match_db": 5.5
+  },
+  "hit_weak": {
+   "files": [
+    "hit_weak_01.ogg",
+    "hit_weak_02.ogg",
+    "hit_weak_03.ogg"
+   ],
+   "assets": [
+    "IMP-0927",
+    "IMP-0928",
+    "IMP-0929"
+   ],
+   "match_db": -1.0
+  },
+  "hurt": {
+   "files": [
+    "hurt_01.ogg",
+    "hurt_02.ogg",
+    "hurt_03.ogg"
+   ],
+   "assets": [
+    "VOX-0759",
+    "VOX-0760",
+    "VOX-0761"
+   ],
+   "match_db": -1.1
+  },
+  "hurt_creature": {
+   "files": [
+    "hurt_creature_01.ogg",
+    "hurt_creature_02.ogg",
+    "hurt_creature_03.ogg"
+   ],
+   "assets": [
+    "VOX-0011",
+    "VOX-0012",
+    "VOX-0013"
+   ],
+   "match_db": -4.6
+  },
+  "hurt_heavy": {
+   "files": [
+    "hurt_heavy_01.ogg",
+    "hurt_heavy_02.ogg",
+    "hurt_heavy_03.ogg"
+   ],
+   "assets": [
+    "VOX-0762",
+    "VOX-0763",
+    "VOX-0764"
+   ],
+   "match_db": 0.3
+  },
+  "hurt_humanoid": {
+   "files": [
+    "hurt_humanoid_01.ogg",
+    "hurt_humanoid_02.ogg",
+    "hurt_humanoid_03.ogg",
+    "hurt_humanoid_04.ogg",
+    "hurt_humanoid_05.ogg"
+   ],
+   "assets": [
+    "MOV-0061",
+    "MOV-0062",
+    "MOV-0063",
+    "MOV-0064",
+    "MOV-0065"
+   ],
+   "match_db": -2.2
+  },
+  "hurt_machine": {
+   "files": [
+    "hurt_machine_01.ogg",
+    "hurt_machine_02.ogg",
+    "hurt_machine_03.ogg",
+    "hurt_machine_04.ogg"
+   ],
+   "assets": [
+    "MEC-0698",
+    "MEC-0699",
+    "MEC-0700",
+    "MEC-0701"
+   ],
+   "match_db": 0.5
   },
   "ignite": {
    "files": [
@@ -68,6 +759,39 @@
    ],
    "match_db": 9.5
   },
+  "ink_stamp": {
+   "files": [
+    "ink_stamp_01.ogg"
+   ],
+   "assets": [
+    "ITM-0227"
+   ],
+   "match_db": -2.7
+  },
+  "jump": {
+   "files": [
+    "jump_01.ogg"
+   ],
+   "assets": [
+    "MOV-0035"
+   ],
+   "match_db": -1.6
+  },
+  "kill": {
+   "files": [
+    "kill_01.ogg",
+    "kill_02.ogg",
+    "kill_03.ogg",
+    "kill_04.ogg"
+   ],
+   "assets": [
+    "IMP-0930",
+    "IMP-0931",
+    "IMP-0932",
+    "IMP-0933"
+   ],
+   "match_db": 0.3
+  },
   "lamp_buzz": {
    "files": [
     "lamp_buzz_01.ogg"
@@ -76,6 +800,62 @@
     "OTH-0342"
    ],
    "match_db": 4.0
+  },
+  "land": {
+   "files": [
+    "land_01.ogg"
+   ],
+   "assets": [
+    "MOV-0105"
+   ],
+   "match_db": -0.7
+  },
+  "land_concrete": {
+   "files": [
+    "land_concrete_01.ogg"
+   ],
+   "assets": [
+    "IMP-0449"
+   ],
+   "match_db": 6.1
+  },
+  "land_dirt": {
+   "files": [
+    "land_dirt_01.ogg"
+   ],
+   "assets": [
+    "MOV-0395"
+   ],
+   "match_db": 3.6
+  },
+  "land_metal": {
+   "files": [
+    "land_metal_01.ogg"
+   ],
+   "assets": [
+    "IMP-0432"
+   ],
+   "match_db": -5.5
+  },
+  "land_wet": {
+   "files": [
+    "land_wet_01.ogg"
+   ],
+   "assets": [
+    "MOV-0096"
+   ],
+   "match_db": 7.0
+  },
+  "land_wood": {
+   "files": [
+    "land_wood_01.ogg",
+    "land_wood_02.ogg"
+   ],
+   "assets": [
+    "MOV-0394",
+    "MOV-0409"
+   ],
+   "match_db": 2.9
   },
   "laser_flash": {
    "files": [
@@ -86,6 +866,175 @@
    ],
    "match_db": -0.8
   },
+  "latch_bolt": {
+   "files": [
+    "latch_bolt_01.ogg"
+   ],
+   "assets": [
+    "MEC-0156"
+   ],
+   "match_db": 0.1
+  },
+  "low_health": {
+   "files": [
+    "low_health_01.ogg"
+   ],
+   "assets": [
+    "IMP-0942"
+   ],
+   "match_db": 2.1
+  },
+  "mat_armor": {
+   "files": [
+    "mat_armor_01.ogg",
+    "mat_armor_02.ogg",
+    "mat_armor_03.ogg",
+    "mat_armor_04.ogg",
+    "mat_armor_05.ogg"
+   ],
+   "assets": [
+    "IMP-0914",
+    "VOX-0071",
+    "IMP-0915",
+    "VOX-0084",
+    "IMP-0916",
+    "VOX-0059",
+    "IMP-0917",
+    "VOX-0077",
+    "IMP-0918",
+    "VOX-0090"
+   ],
+   "match_db": -0.2
+  },
+  "mat_concrete": {
+   "files": [
+    "mat_concrete_01.ogg",
+    "mat_concrete_02.ogg",
+    "mat_concrete_03.ogg"
+   ],
+   "assets": [
+    "ELC-0232",
+    "ELC-0233",
+    "ELC-0231"
+   ],
+   "match_db": 6.9
+  },
+  "mat_energy": {
+   "files": [
+    "mat_energy_01.ogg",
+    "mat_energy_02.ogg",
+    "mat_energy_03.ogg",
+    "mat_energy_04.ogg"
+   ],
+   "assets": [
+    "ELC-0765",
+    "ELC-0766",
+    "ELC-0767",
+    "ELC-0768"
+   ],
+   "match_db": -0.1
+  },
+  "mat_flesh": {
+   "files": [
+    "mat_flesh_01.ogg",
+    "mat_flesh_02.ogg",
+    "mat_flesh_03.ogg",
+    "mat_flesh_04.ogg",
+    "mat_flesh_05.ogg"
+   ],
+   "assets": [
+    "IMP-0909",
+    "VOX-0070",
+    "IMP-0910",
+    "VOX-0082",
+    "IMP-0911",
+    "VOX-0087",
+    "IMP-0912",
+    "VOX-0095",
+    "IMP-0913",
+    "VOX-0097"
+   ],
+   "match_db": 1.0
+  },
+  "mat_generic": {
+   "files": [
+    "mat_generic_01.ogg"
+   ],
+   "assets": [
+    "IMP-0179"
+   ],
+   "match_db": 1.4
+  },
+  "mat_glass": {
+   "files": [
+    "mat_glass_01.ogg",
+    "mat_glass_02.ogg",
+    "mat_glass_03.ogg",
+    "mat_glass_04.ogg"
+   ],
+   "assets": [
+    "IMP-0198",
+    "IMP-0199",
+    "IMP-0196",
+    "IMP-0195"
+   ],
+   "match_db": 1.7
+  },
+  "mat_metal": {
+   "files": [
+    "mat_metal_01.ogg",
+    "mat_metal_02.ogg",
+    "mat_metal_03.ogg",
+    "mat_metal_04.ogg",
+    "mat_metal_05.ogg"
+   ],
+   "assets": [
+    "IMP-0919",
+    "IMP-0543",
+    "IMP-0920",
+    "IMP-0544",
+    "IMP-0921",
+    "IMP-0545",
+    "IMP-0922",
+    "IMP-0546",
+    "IMP-0923",
+    "IMP-0547"
+   ],
+   "match_db": -2.7
+  },
+  "mat_wood": {
+   "files": [
+    "mat_wood_01.ogg",
+    "mat_wood_02.ogg",
+    "mat_wood_03.ogg"
+   ],
+   "assets": [
+    "IMP-0098",
+    "IMP-0099",
+    "IMP-0100"
+   ],
+   "match_db": 4.0
+  },
+  "melee_blade_hit": {
+   "files": [
+    "melee_blade_hit_01.ogg"
+   ],
+   "assets": [
+    "MLE-0011",
+    "AMB-0123"
+   ],
+   "match_db": -3.3
+  },
+  "melee_blade_hit_heavy": {
+   "files": [
+    "melee_blade_hit_heavy_01.ogg"
+   ],
+   "assets": [
+    "MLE-0012",
+    "AMB-0124"
+   ],
+   "match_db": -1.3
+  },
   "melee_blade_idle": {
    "files": [
     "melee_blade_idle_01.ogg"
@@ -94,6 +1043,51 @@
     "AMB-0258"
    ],
    "match_db": 8.3
+  },
+  "melee_blade_swing_a": {
+   "files": [
+    "melee_blade_swing_a_01.ogg"
+   ],
+   "assets": [
+    "MLE-0082"
+   ],
+   "match_db": -0.5
+  },
+  "melee_blade_swing_b": {
+   "files": [
+    "melee_blade_swing_b_01.ogg"
+   ],
+   "assets": [
+    "MLE-0082"
+   ],
+   "match_db": 0.6
+  },
+  "melee_blade_swing_heavy": {
+   "files": [
+    "melee_blade_swing_heavy_01.ogg"
+   ],
+   "assets": [
+    "MLE-0087"
+   ],
+   "match_db": -1.1
+  },
+  "melee_dagger_hit": {
+   "files": [
+    "melee_dagger_hit_01.ogg"
+   ],
+   "assets": [
+    "IMP-0544"
+   ],
+   "match_db": -0.5
+  },
+  "melee_dagger_hit_heavy": {
+   "files": [
+    "melee_dagger_hit_heavy_01.ogg"
+   ],
+   "assets": [
+    "IMP-0543"
+   ],
+   "match_db": 1.0
   },
   "melee_dagger_idle": {
    "files": [
@@ -104,6 +1098,51 @@
    ],
    "match_db": 6.8
   },
+  "melee_dagger_swing_a": {
+   "files": [
+    "melee_dagger_swing_a_01.ogg"
+   ],
+   "assets": [
+    "AMB-0207"
+   ],
+   "match_db": -6.0
+  },
+  "melee_dagger_swing_b": {
+   "files": [
+    "melee_dagger_swing_b_01.ogg"
+   ],
+   "assets": [
+    "AMB-0207"
+   ],
+   "match_db": -4.8
+  },
+  "melee_dagger_swing_heavy": {
+   "files": [
+    "melee_dagger_swing_heavy_01.ogg"
+   ],
+   "assets": [
+    "MLE-0055"
+   ],
+   "match_db": 6.7
+  },
+  "melee_glaive_hit": {
+   "files": [
+    "melee_glaive_hit_01.ogg"
+   ],
+   "assets": [
+    "ELC-0269"
+   ],
+   "match_db": 3.8
+  },
+  "melee_glaive_hit_heavy": {
+   "files": [
+    "melee_glaive_hit_heavy_01.ogg"
+   ],
+   "assets": [
+    "ELC-0274"
+   ],
+   "match_db": -1.7
+  },
   "melee_glaive_idle": {
    "files": [
     "melee_glaive_idle_01.ogg"
@@ -112,6 +1151,69 @@
     "ELC-0273"
    ],
    "match_db": 1.1
+  },
+  "melee_glaive_swing_a": {
+   "files": [
+    "melee_glaive_swing_a_01.ogg"
+   ],
+   "assets": [
+    "ELC-0272"
+   ],
+   "match_db": -3.8
+  },
+  "melee_glaive_swing_b": {
+   "files": [
+    "melee_glaive_swing_b_01.ogg"
+   ],
+   "assets": [
+    "ELC-0272"
+   ],
+   "match_db": -4.1
+  },
+  "melee_glaive_swing_heavy": {
+   "files": [
+    "melee_glaive_swing_heavy_01.ogg"
+   ],
+   "assets": [
+    "ELC-0266"
+   ],
+   "match_db": -3.2
+  },
+  "melee_hit": {
+   "files": [
+    "melee_hit_01.ogg"
+   ],
+   "assets": [
+    "VOX-0618"
+   ],
+   "match_db": -5.6
+  },
+  "melee_hit_heavy": {
+   "files": [
+    "melee_hit_heavy_01.ogg"
+   ],
+   "assets": [
+    "MLE-0229"
+   ],
+   "match_db": -5.3
+  },
+  "melee_maul_hit": {
+   "files": [
+    "melee_maul_hit_01.ogg"
+   ],
+   "assets": [
+    "IMP-0546"
+   ],
+   "match_db": 2.5
+  },
+  "melee_maul_hit_heavy": {
+   "files": [
+    "melee_maul_hit_heavy_01.ogg"
+   ],
+   "assets": [
+    "ITM-0117"
+   ],
+   "match_db": -4.0
   },
   "melee_maul_idle": {
    "files": [
@@ -122,6 +1224,87 @@
    ],
    "match_db": 3.6
   },
+  "melee_maul_swing_a": {
+   "files": [
+    "melee_maul_swing_a_01.ogg"
+   ],
+   "assets": [
+    "MLE-0052",
+    "AMB-0123"
+   ],
+   "match_db": -7.3
+  },
+  "melee_maul_swing_b": {
+   "files": [
+    "melee_maul_swing_b_01.ogg"
+   ],
+   "assets": [
+    "MLE-0052",
+    "AMB-0123"
+   ],
+   "match_db": -5.4
+  },
+  "melee_maul_swing_heavy": {
+   "files": [
+    "melee_maul_swing_heavy_01.ogg"
+   ],
+   "assets": [
+    "MLE-0052",
+    "AMB-0124"
+   ],
+   "match_db": -6.7
+  },
+  "melee_swing": {
+   "files": [
+    "melee_swing_01.ogg",
+    "melee_swing_02.ogg"
+   ],
+   "assets": [
+    "MLE-0241",
+    "MLE-0242"
+   ],
+   "match_db": -2.5
+  },
+  "melee_swing_heavy": {
+   "files": [
+    "melee_swing_heavy_01.ogg"
+   ],
+   "assets": [
+    "MLE-0052"
+   ],
+   "match_db": 0.9
+  },
+  "melee_weight": {
+   "files": [
+    "melee_weight_01.ogg",
+    "melee_weight_02.ogg",
+    "melee_weight_03.ogg"
+   ],
+   "assets": [
+    "IMP-0952",
+    "IMP-0953",
+    "IMP-0954"
+   ],
+   "match_db": 0.2
+  },
+  "melee_whip_hit": {
+   "files": [
+    "melee_whip_hit_01.ogg"
+   ],
+   "assets": [
+    "MLE-0109"
+   ],
+   "match_db": -0.0
+  },
+  "melee_whip_hit_heavy": {
+   "files": [
+    "melee_whip_hit_heavy_01.ogg"
+   ],
+   "assets": [
+    "MLE-0112"
+   ],
+   "match_db": 2.2
+  },
   "melee_whip_idle": {
    "files": [
     "melee_whip_idle_01.ogg"
@@ -131,6 +1314,33 @@
    ],
    "match_db": 2.7
   },
+  "melee_whip_swing_a": {
+   "files": [
+    "melee_whip_swing_a_01.ogg"
+   ],
+   "assets": [
+    "MLE-0073"
+   ],
+   "match_db": -1.5
+  },
+  "melee_whip_swing_b": {
+   "files": [
+    "melee_whip_swing_b_01.ogg"
+   ],
+   "assets": [
+    "MLE-0073"
+   ],
+   "match_db": -0.9
+  },
+  "melee_whip_swing_heavy": {
+   "files": [
+    "melee_whip_swing_heavy_01.ogg"
+   ],
+   "assets": [
+    "MLE-0080"
+   ],
+   "match_db": -2.1
+  },
   "overclock": {
    "files": [
     "overclock_01.ogg"
@@ -139,6 +1349,19 @@
     "ELC-0713"
    ],
    "match_db": -1.5
+  },
+  "parry": {
+   "files": [
+    "parry_01.ogg",
+    "parry_02.ogg",
+    "parry_03.ogg"
+   ],
+   "assets": [
+    "IMP-0947",
+    "IMP-0948",
+    "IMP-0949"
+   ],
+   "match_db": -0.3
   },
   "phone_dial": {
    "files": [
@@ -167,6 +1390,33 @@
    ],
    "match_db": -1.1
   },
+  "phone_hangup": {
+   "files": [
+    "phone_hangup_01.ogg"
+   ],
+   "assets": [
+    "MEC-0650"
+   ],
+   "match_db": 0.2
+  },
+  "phone_pickup": {
+   "files": [
+    "phone_pickup_01.ogg"
+   ],
+   "assets": [
+    "MEC-0010"
+   ],
+   "match_db": 0.7
+  },
+  "phone_ring": {
+   "files": [
+    "phone_ring_01.ogg"
+   ],
+   "assets": [
+    "MEC-0672"
+   ],
+   "match_db": -2.8
+  },
   "phone_voice": {
    "files": [
     "phone_voice_01.ogg"
@@ -175,6 +1425,70 @@
     "ELC-0739"
    ],
    "match_db": -1.9
+  },
+  "pickup": {
+   "files": [
+    "pickup_01.ogg",
+    "pickup_02.ogg"
+   ],
+   "assets": [
+    "ITM-0014",
+    "ITM-0015"
+   ],
+   "match_db": -2.8
+  },
+  "player_block": {
+   "files": [
+    "player_block_01.ogg",
+    "player_block_02.ogg",
+    "player_block_03.ogg",
+    "player_block_04.ogg"
+   ],
+   "assets": [
+    "IMP-0943",
+    "IMP-0944",
+    "IMP-0945",
+    "IMP-0946"
+   ],
+   "match_db": -0.9
+  },
+  "player_hit": {
+   "files": [
+    "player_hit_01.ogg",
+    "player_hit_02.ogg",
+    "player_hit_03.ogg",
+    "player_hit_04.ogg",
+    "player_hit_05.ogg"
+   ],
+   "assets": [
+    "IMP-0934",
+    "VOX-0062",
+    "IMP-0935",
+    "VOX-0072",
+    "IMP-0936",
+    "VOX-0079",
+    "IMP-0937",
+    "VOX-0083",
+    "IMP-0938",
+    "VOX-0091"
+   ],
+   "match_db": -1.0
+  },
+  "player_hit_heavy": {
+   "files": [
+    "player_hit_heavy_01.ogg",
+    "player_hit_heavy_02.ogg",
+    "player_hit_heavy_03.ogg"
+   ],
+   "assets": [
+    "IMP-0939",
+    "IMP-0237",
+    "IMP-0940",
+    "IMP-0239",
+    "IMP-0941",
+    "IMP-0241"
+   ],
+   "match_db": -0.2
   },
   "power_down": {
    "files": [
@@ -194,6 +1508,15 @@
    ],
    "match_db": -3.4
   },
+  "prop_loop_ac": {
+   "files": [
+    "prop_loop_ac_01.ogg"
+   ],
+   "assets": [
+    "AMB-0234"
+   ],
+   "match_db": 4.1
+  },
   "prop_loop_drone": {
    "files": [
     "prop_loop_drone_01.ogg"
@@ -202,6 +1525,15 @@
     "AMB-0208"
    ],
    "match_db": 4.5
+  },
+  "prop_loop_gutter": {
+   "files": [
+    "prop_loop_gutter_01.ogg"
+   ],
+   "assets": [
+    "AMB-0109"
+   ],
+   "match_db": 4.8
   },
   "prop_loop_neon": {
    "files": [
@@ -212,6 +1544,33 @@
    ],
    "match_db": 4.6
   },
+  "prop_loop_steam": {
+   "files": [
+    "prop_loop_steam_01.ogg"
+   ],
+   "assets": [
+    "AMB-0208"
+   ],
+   "match_db": 7.8
+  },
+  "prop_loop_vent": {
+   "files": [
+    "prop_loop_vent_01.ogg"
+   ],
+   "assets": [
+    "AMB-0208"
+   ],
+   "match_db": 4.7
+  },
+  "rattle": {
+   "files": [
+    "rattle_01.ogg"
+   ],
+   "assets": [
+    "MOV-0243"
+   ],
+   "match_db": 3.8
+  },
   "reload_done_energy": {
    "files": [
     "reload_done_energy_01.ogg"
@@ -220,6 +1579,53 @@
     "RLD-0082"
    ],
    "match_db": 3.5
+  },
+  "reload_done_heavy": {
+   "files": [
+    "reload_done_heavy_01.ogg",
+    "reload_done_heavy_02.ogg"
+   ],
+   "assets": [
+    "MEC-0204",
+    "MEC-0206"
+   ],
+   "match_db": -3.4
+  },
+  "reload_done_pistol": {
+   "files": [
+    "reload_done_pistol_01.ogg"
+   ],
+   "assets": [
+    "RLD-0079"
+   ],
+   "match_db": -4.3
+  },
+  "reload_done_rifle": {
+   "files": [
+    "reload_done_rifle_01.ogg"
+   ],
+   "assets": [
+    "RLD-0082"
+   ],
+   "match_db": 5.6
+  },
+  "reload_done_shotgun": {
+   "files": [
+    "reload_done_shotgun_01.ogg"
+   ],
+   "assets": [
+    "RLD-0085"
+   ],
+   "match_db": -1.9
+  },
+  "reload_done_smg": {
+   "files": [
+    "reload_done_smg_01.ogg"
+   ],
+   "assets": [
+    "RLD-0082"
+   ],
+   "match_db": 1.7
   },
   "reload_mid_energy": {
    "files": [
@@ -230,6 +1636,53 @@
    ],
    "match_db": -1.8
   },
+  "reload_mid_heavy": {
+   "files": [
+    "reload_mid_heavy_01.ogg",
+    "reload_mid_heavy_02.ogg"
+   ],
+   "assets": [
+    "MEC-0207",
+    "MEC-0208"
+   ],
+   "match_db": -0.5
+  },
+  "reload_mid_pistol": {
+   "files": [
+    "reload_mid_pistol_01.ogg"
+   ],
+   "assets": [
+    "RLD-0078"
+   ],
+   "match_db": 0.8
+  },
+  "reload_mid_rifle": {
+   "files": [
+    "reload_mid_rifle_01.ogg"
+   ],
+   "assets": [
+    "RLD-0081"
+   ],
+   "match_db": 0.7
+  },
+  "reload_mid_shotgun": {
+   "files": [
+    "reload_mid_shotgun_01.ogg"
+   ],
+   "assets": [
+    "RLD-0084"
+   ],
+   "match_db": 4.3
+  },
+  "reload_mid_smg": {
+   "files": [
+    "reload_mid_smg_01.ogg"
+   ],
+   "assets": [
+    "RLD-0081"
+   ],
+   "match_db": 0.5
+  },
   "reload_start_energy": {
    "files": [
     "reload_start_energy_01.ogg"
@@ -238,6 +1691,111 @@
     "RLD-0080"
    ],
    "match_db": 0.5
+  },
+  "reload_start_heavy": {
+   "files": [
+    "reload_start_heavy_01.ogg",
+    "reload_start_heavy_02.ogg"
+   ],
+   "assets": [
+    "MEC-0205",
+    "MEC-0204"
+   ],
+   "match_db": -1.9
+  },
+  "reload_start_pistol": {
+   "files": [
+    "reload_start_pistol_01.ogg"
+   ],
+   "assets": [
+    "RLD-0077"
+   ],
+   "match_db": 0.7
+  },
+  "reload_start_rifle": {
+   "files": [
+    "reload_start_rifle_01.ogg"
+   ],
+   "assets": [
+    "RLD-0080"
+   ],
+   "match_db": 0.3
+  },
+  "reload_start_shotgun": {
+   "files": [
+    "reload_start_shotgun_01.ogg"
+   ],
+   "assets": [
+    "RLD-0083"
+   ],
+   "match_db": 3.8
+  },
+  "reload_start_smg": {
+   "files": [
+    "reload_start_smg_01.ogg"
+   ],
+   "assets": [
+    "RLD-0080"
+   ],
+   "match_db": -0.6
+  },
+  "ricochet": {
+   "files": [
+    "ricochet_01.ogg",
+    "ricochet_02.ogg"
+   ],
+   "assets": [
+    "IMP-0199",
+    "IMP-0198"
+   ],
+   "match_db": 0.2
+  },
+  "shot_cannon": {
+   "files": [
+    "shot_cannon_01.ogg",
+    "shot_cannon_02.ogg"
+   ],
+   "assets": [
+    "ELC-0080"
+   ],
+   "match_db": -1.3
+  },
+  "shot_enemy": {
+   "files": [
+    "shot_enemy_01.ogg"
+   ],
+   "assets": [
+    "GUN-0389"
+   ],
+   "match_db": 1.6
+  },
+  "shot_enemy_heavy": {
+   "files": [
+    "shot_enemy_heavy_01.ogg",
+    "shot_enemy_heavy_02.ogg"
+   ],
+   "assets": [
+    "GUN-0391"
+   ],
+   "match_db": -1.9
+  },
+  "shot_enemy_sniper": {
+   "files": [
+    "shot_enemy_sniper_01.ogg"
+   ],
+   "assets": [
+    "GUN-0390"
+   ],
+   "match_db": 2.0
+  },
+  "shot_enemy_turret": {
+   "files": [
+    "shot_enemy_turret_01.ogg"
+   ],
+   "assets": [
+    "GUN-0020"
+   ],
+   "match_db": -3.3
   },
   "shot_laser": {
    "files": [
@@ -249,6 +1807,26 @@
    ],
    "match_db": -1.2
   },
+  "shot_launcher": {
+   "files": [
+    "shot_launcher_01.ogg",
+    "shot_launcher_02.ogg"
+   ],
+   "assets": [
+    "GUN-0262"
+   ],
+   "match_db": 2.9
+  },
+  "shot_pistol": {
+   "files": [
+    "shot_pistol_01.ogg",
+    "shot_pistol_02.ogg"
+   ],
+   "assets": [
+    "GUN-0383"
+   ],
+   "match_db": 0.1
+  },
   "shot_railgun": {
    "files": [
     "shot_railgun_01.ogg",
@@ -259,6 +1837,48 @@
    ],
    "match_db": -2.6
   },
+  "shot_rifle": {
+   "files": [
+    "shot_rifle_01.ogg",
+    "shot_rifle_02.ogg"
+   ],
+   "assets": [
+    "GUN-0384"
+   ],
+   "match_db": 3.1
+  },
+  "shot_smg": {
+   "files": [
+    "shot_smg_01.ogg",
+    "shot_smg_02.ogg",
+    "shot_smg_03.ogg"
+   ],
+   "assets": [
+    "GUN-0386",
+    "GUN-0387",
+    "GUN-0388"
+   ],
+   "match_db": 5.9
+  },
+  "shot_spread": {
+   "files": [
+    "shot_spread_01.ogg",
+    "shot_spread_02.ogg"
+   ],
+   "assets": [
+    "GUN-0018"
+   ],
+   "match_db": -1.6
+  },
+  "shutter_roll": {
+   "files": [
+    "shutter_roll_01.ogg"
+   ],
+   "assets": [
+    "MEC-0217"
+   ],
+   "match_db": 0.1
+  },
   "spin": {
    "files": [
     "spin_01.ogg"
@@ -267,6 +1887,65 @@
     "AMB-0095"
    ],
    "match_db": -3.5
+  },
+  "step_concrete": {
+   "files": [
+    "step_concrete_01.ogg",
+    "step_concrete_02.ogg"
+   ],
+   "assets": [
+    "MOV-0311",
+    "MOV-0310"
+   ],
+   "match_db": -2.5
+  },
+  "step_dirt": {
+   "files": [
+    "step_dirt_01.ogg",
+    "step_dirt_02.ogg",
+    "step_dirt_03.ogg"
+   ],
+   "assets": [
+    "MOV-0507",
+    "MOV-0508",
+    "MOV-0509"
+   ],
+   "match_db": 3.0
+  },
+  "step_metal": {
+   "files": [
+    "step_metal_01.ogg",
+    "step_metal_02.ogg"
+   ],
+   "assets": [
+    "MOV-0325",
+    "MOV-0326"
+   ],
+   "match_db": -6.7
+  },
+  "step_wet": {
+   "files": [
+    "step_wet_01.ogg",
+    "step_wet_02.ogg"
+   ],
+   "assets": [
+    "MOV-0105",
+    "MOV-0099"
+   ],
+   "match_db": -0.4
+  },
+  "step_wood": {
+   "files": [
+    "step_wood_01.ogg",
+    "step_wood_02.ogg",
+    "step_wood_03.ogg"
+   ],
+   "assets": [
+    "MOV-0504",
+    "MOV-0505",
+    "MOV-0506"
+   ],
+   "match_db": -0.2
   },
   "switch": {
    "files": [
@@ -285,6 +1964,49 @@
     "ELC-0070"
    ],
    "match_db": 0.3
+  },
+  "thunder": {
+   "files": [
+    "thunder_01.ogg",
+    "thunder_02.ogg",
+    "thunder_03.ogg",
+    "thunder_04.ogg"
+   ],
+   "assets": [
+    "AMB-0292",
+    "AMB-0294",
+    "AMB-0293",
+    "AMB-0295"
+   ],
+   "match_db": 0.1
+  },
+  "thunder_far": {
+   "files": [
+    "thunder_far_01.ogg",
+    "thunder_far_02.ogg",
+    "thunder_far_03.ogg",
+    "thunder_far_04.ogg"
+   ],
+   "assets": [
+    "AMB-0309",
+    "AMB-0307",
+    "AMB-0303",
+    "AMB-0301"
+   ],
+   "match_db": 8.2
+  },
+  "thunder_near": {
+   "files": [
+    "thunder_near_01.ogg",
+    "thunder_near_02.ogg",
+    "thunder_near_03.ogg"
+   ],
+   "assets": [
+    "AMB-0292",
+    "AMB-0300",
+    "AMB-0299"
+   ],
+   "match_db": 1.8
   },
   "ui_cancel": {
    "files": [
@@ -484,6 +2206,19 @@
     "UIS-0535"
    ],
    "match_db": 0.2
+  },
+  "vent": {
+   "files": [
+    "vent_01.ogg",
+    "vent_02.ogg",
+    "vent_03.ogg"
+   ],
+   "assets": [
+    "AMB-0123",
+    "AMB-0124",
+    "AMB-0125"
+   ],
+   "match_db": -1.1
   },
   "zap": {
    "files": [

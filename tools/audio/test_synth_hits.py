@@ -45,7 +45,7 @@ def check_devices() -> int:
                 assert len(x) / devices.SR >= 6.0, f"{name} 太短，會聽出重複"
             else:
                 onset = int(np.argmax(np.abs(x) > peak * 0.3)) / devices.SR
-                assert onset < 0.015, f"{name} #{n + 1} 起音 {onset * 1000:.1f} ms"
+                assert onset < (0.04 if name in devices.SWEEPS else 0.015), f"{name} #{n + 1} 起音 {onset * 1000:.1f} ms"
                 assert len(x) / devices.SR <= longest.get(name, 2.0), f"{name} #{n + 1} 太長（{len(x) / devices.SR:.2f} 秒）"
     return sum(count for count, _, _ in devices.RECIPES.values())
 

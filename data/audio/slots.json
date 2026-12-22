@@ -28,9 +28,11 @@
     "amb_rain"
    ],
    "current": [
-    "AMB-0084"
+    "AMB-0332",
+    "AMB-0113"
    ],
    "candidates": [
+    "AMB-0332",
     "AMB-0084",
     "AMB-0085",
     "AMB-0109",
@@ -80,7 +82,7 @@
     "amb_rain"
    ],
    "current": [
-    "AMB-0111"
+    "AMB-0113"
    ],
    "candidates": [
     "AMB-0111",
@@ -132,7 +134,10 @@
     "amb_wind"
    ],
    "current": [
-    "AMB-0129"
+    "AMB-0129",
+    "AMB-0133",
+    "AMB-0275",
+    "AMB-0276"
    ],
    "candidates": [
     "AMB-0129",
@@ -184,7 +189,9 @@
     "amb_city_night"
    ],
    "current": [
-    "AMB-0118"
+    "AMB-0140",
+    "AMB-0118",
+    "AMB-0139"
    ],
    "candidates": [
     "AMB-0118",
@@ -238,9 +245,12 @@
     "amb_machine_room"
    ],
    "current": [
-    "AMB-0145"
+    "AMB-0143",
+    "AMB-0229"
    ],
    "candidates": [
+    "AMB-0143",
+    "AMB-0229",
     "AMB-0116",
     "AMB-0021",
     "AMB-0022",
@@ -290,9 +300,10 @@
     "amb_ventilation"
    ],
    "current": [
-    "AMB-0032"
+    "AMB-0208"
    ],
    "candidates": [
+    "AMB-0208",
     "AMB-0032",
     "AMB-0033",
     "AMB-0034",
@@ -344,7 +355,8 @@
     "amb_machine_room"
    ],
    "current": [
-    "AMB-0122"
+    "AMB-0122",
+    "AMB-0145"
    ],
    "candidates": [
     "AMB-0122",
@@ -763,7 +775,8 @@
     "amb_rain"
    ],
    "current": [
-    "AMB-0321"
+    "AMB-0321",
+    "AMB-0109"
    ],
    "candidates": [
     "AMB-0321",
@@ -867,7 +880,7 @@
     "amb_rain"
    ],
    "current": [
-    "AMB-0329"
+    "AMB-0330"
    ],
    "candidates": [
     "AMB-0329",
@@ -919,7 +932,7 @@
     "amb_rain"
    ],
    "current": [
-    "AMB-0334"
+    "AMB-0338"
    ],
    "candidates": [
     "AMB-0334",
@@ -4025,9 +4038,7 @@
     "hurt_grunt"
    ],
    "current": [
-    "VOX-0759",
-    "VOX-0760",
-    "VOX-0761"
+    "VOX-0295"
    ],
    "candidates": [
     "VOX-0759",
@@ -4111,10 +4122,14 @@
     "death"
    ],
    "current": [
-    "VOX-0758"
+    "VOX-0295",
+    "VOX-0702",
+    "MOV-0391"
    ],
    "candidates": [
     "VOX-0758",
+    "VOX-0702",
+    "MOV-0391",
     "VOX-0335",
     "IMP-0072",
     "VOX-0336",
@@ -4190,13 +4205,20 @@
     "hurt_grunt"
    ],
    "current": [
-    "MOV-0061",
-    "MOV-0062",
-    "MOV-0063",
-    "MOV-0064",
-    "MOV-0065"
+    "VOX-0352",
+    "VOX-0350",
+    "VOX-0354",
+    "VOX-0358",
+    "VOX-0359",
+    "VOX-0353"
    ],
    "candidates": [
+    "VOX-0352",
+    "VOX-0350",
+    "VOX-0354",
+    "VOX-0358",
+    "VOX-0359",
+    "VOX-0353",
     "MOV-0061",
     "MOV-0062",
     "MOV-0063",
@@ -4272,9 +4294,17 @@
     "death"
    ],
    "current": [
-    "VOX-0300"
+    "VOX-0361",
+    "MOV-0391",
+    "VOX-0344",
+    "VOX-0327",
+    "VOX-0323"
    ],
    "candidates": [
+    "VOX-0329",
+    "MOV-0391",
+    "VOX-0361",
+    "VOX-0344",
     "VOX-0323",
     "VOX-0324",
     "VOX-0325",
@@ -4354,14 +4384,22 @@
    ],
    "current": [
     "MEC-0698",
+    "IMP-0255",
+    "MEC-0091",
     "MEC-0699",
+    "IMP-0252",
     "MEC-0700",
+    "IMP-0247",
     "MEC-0701"
    ],
    "candidates": [
     "MEC-0698",
+    "IMP-0255",
+    "MEC-0091",
     "MEC-0699",
+    "IMP-0252",
     "MEC-0700",
+    "IMP-0247",
     "MEC-0701",
     "ELC-0230",
     "ELC-0269",
@@ -4442,9 +4480,24 @@
     "robot_damage_death"
    ],
    "current": [
-    "EXP-0064"
+    "MEC-0714",
+    "EXP-0012",
+    "IMP-0432",
+    "MEC-0715",
+    "EXP-0017",
+    "IMP-0431",
+    "MEC-0716",
+    "EXP-0010"
    ],
    "candidates": [
+    "MEC-0714",
+    "EXP-0012",
+    "IMP-0432",
+    "MEC-0715",
+    "EXP-0017",
+    "IMP-0431",
+    "MEC-0716",
+    "EXP-0010",
     "EXP-0064",
     "VOX-0294",
     "EXP-0050",
@@ -4521,11 +4574,16 @@
     "creature_growl"
    ],
    "current": [
-    "VOX-0011",
-    "VOX-0012",
-    "VOX-0013"
+    "VOX-0260",
+    "VOX-0261",
+    "VOX-0262",
+    "VOX-0236"
    ],
    "candidates": [
+    "VOX-0260",
+    "VOX-0261",
+    "VOX-0262",
+    "VOX-0236",
     "VOX-0003",
     "VOX-0011",
     "VOX-0012",
@@ -4601,12 +4659,16 @@
     "creature_growl"
    ],
    "current": [
-    "VOX-0004",
-    "VOX-0005",
-    "VOX-0006",
-    "VOX-0100"
+    "VOX-0276",
+    "MOV-0391",
+    "VOX-0202",
+    "VOX-0233"
    ],
    "candidates": [
+    "VOX-0276",
+    "MOV-0391",
+    "VOX-0202",
+    "VOX-0233",
     "VOX-0004",
     "VOX-0005",
     "VOX-0006",
@@ -4683,12 +4745,17 @@
    ],
    "current": [
     "VOX-0291",
-    "VOX-0293",
-    "VOX-0292"
+    "ELC-0765",
+    "VOX-0292",
+    "ELC-0766",
+    "ELC-0767"
    ],
    "candidates": [
     "VOX-0291",
+    "ELC-0765",
     "VOX-0293",
+    "ELC-0766",
+    "ELC-0767",
     "VOX-0292",
     "VOX-0014",
     "VOX-0015",
@@ -4767,10 +4834,24 @@
     "creature_chomp"
    ],
    "current": [
-    "VOX-0290",
-    "VOX-0129"
+    "IMP-0125",
+    "IMP-0437",
+    "AMB-0124",
+    "IMP-0252",
+    "IMP-0439",
+    "AMB-0123",
+    "IMP-0441",
+    "AMB-0125"
    ],
    "candidates": [
+    "IMP-0125",
+    "IMP-0437",
+    "AMB-0124",
+    "IMP-0252",
+    "IMP-0439",
+    "AMB-0123",
+    "IMP-0441",
+    "AMB-0125",
     "VOX-0290",
     "VOX-0129",
     "VOX-0130",
@@ -4848,9 +4929,18 @@
     "servo_motor"
    ],
    "current": [
-    "MOV-0243"
+    "IMP-0149",
+    "IMP-0247",
+    "IMP-0153",
+    "IMP-0252",
+    "IMP-0136"
    ],
    "candidates": [
+    "IMP-0149",
+    "IMP-0247",
+    "IMP-0153",
+    "IMP-0252",
+    "IMP-0136",
     "MOV-0243",
     "MEC-0209",
     "MEC-0089",
@@ -5015,10 +5105,16 @@
     "fire_flame_loop"
    ],
    "current": [
-    "AMB-0314"
+    "ELC-0795",
+    "AMB-0128",
+    "ELC-0796",
+    "ELC-0797"
    ],
    "candidates": [
+    "ELC-0795",
     "AMB-0314",
+    "ELC-0796",
+    "ELC-0797",
     "AMB-0102",
     "AMB-0086",
     "AMB-0087",
@@ -5270,13 +5366,19 @@
    ],
    "current": [
     "AMB-0123",
+    "AMB-0253",
     "AMB-0124",
-    "AMB-0125"
+    "AMB-0254",
+    "AMB-0125",
+    "AMB-0255"
    ],
    "candidates": [
     "AMB-0123",
+    "AMB-0253",
     "AMB-0124",
+    "AMB-0254",
     "AMB-0125",
+    "AMB-0255",
     "AMB-0032",
     "AMB-0033",
     "AMB-0034",
@@ -5688,12 +5790,12 @@
     "hurt_grunt"
    ],
    "current": [
-    "VOX-0762",
-    "VOX-0763",
-    "VOX-0764"
+    "VOX-0295",
+    "VOX-0709"
    ],
    "candidates": [
     "VOX-0762",
+    "VOX-0709",
     "VOX-0763",
     "VOX-0764",
     "VOX-0295",
@@ -5775,21 +5877,24 @@
    ],
    "current": [
     "IMP-0934",
-    "VOX-0062",
+    "IMP-0548",
     "IMP-0935",
-    "VOX-0072",
+    "IMP-0551",
     "IMP-0936",
-    "VOX-0079",
+    "IMP-0552",
     "IMP-0937",
-    "VOX-0083",
-    "IMP-0938",
-    "VOX-0091"
+    "IMP-0550",
+    "IMP-0938"
    ],
    "candidates": [
     "IMP-0934",
+    "IMP-0548",
     "VOX-0062",
+    "IMP-0551",
     "IMP-0935",
+    "IMP-0552",
     "VOX-0072",
+    "IMP-0550",
     "IMP-0936",
     "VOX-0079",
     "IMP-0937",
@@ -5868,16 +5973,21 @@
    ],
    "current": [
     "IMP-0939",
-    "IMP-0237",
+    "IMP-0349",
+    "IMP-0541",
     "IMP-0940",
-    "IMP-0239",
+    "IMP-0336",
     "IMP-0941",
-    "IMP-0241"
+    "IMP-0364"
    ],
    "candidates": [
     "IMP-0939",
+    "IMP-0349",
+    "IMP-0541",
     "IMP-0237",
+    "IMP-0336",
     "IMP-0940",
+    "IMP-0364",
     "IMP-0239",
     "IMP-0941",
     "IMP-0241",
@@ -6098,9 +6208,16 @@
     "gate_shutter"
    ],
    "current": [
-    "MEC-0203"
+    "MEC-0150",
+    "MEC-0202",
+    "IMP-0125",
+    "IMP-0550"
    ],
    "candidates": [
+    "MEC-0150",
+    "MEC-0202",
+    "IMP-0125",
+    "IMP-0550",
     "MEC-0144",
     "MEC-0145",
     "MEC-0203",
@@ -6461,10 +6578,20 @@
     "pickup_coin_item"
    ],
    "current": [
-    "ITM-0014",
-    "ITM-0015"
+    "MOV-0242",
+    "MEC-0305",
+    "MOV-0243",
+    "MEC-0314",
+    "GUN-0349",
+    "MEC-0308"
    ],
    "candidates": [
+    "MOV-0242",
+    "MEC-0305",
+    "MOV-0243",
+    "MEC-0314",
+    "GUN-0349",
+    "MEC-0308",
     "ITM-0014",
     "ITM-0015",
     "ITM-0065",
@@ -6520,18 +6647,24 @@
     "crate_wood_break"
    ],
    "current": [
-    "IMP-0466",
-    "IMP-0783",
-    "IMP-0784",
     "IMP-0786",
-    "IMP-0792"
+    "IMP-0549",
+    "IMP-0781",
+    "IMP-0550",
+    "IMP-0773",
+    "IMP-0790",
+    "IMP-0779",
+    "IMP-0551"
    ],
    "candidates": [
     "IMP-0466",
+    "IMP-0549",
     "IMP-0396",
+    "IMP-0550",
     "IMP-0397",
     "IMP-0398",
     "IMP-0764",
+    "IMP-0551",
     "IMP-0765",
     "IMP-0766",
     "IMP-0767",
@@ -6583,11 +6716,11 @@
     "glass_break"
    ],
    "current": [
-    "IMP-0411",
-    "IMP-0795",
-    "IMP-0803",
-    "IMP-0804",
-    "IMP-0811"
+    "IMP-0805",
+    "IMP-0798",
+    "IMP-0797",
+    "IMP-0800",
+    "IMP-0820"
    ],
    "candidates": [
     "IMP-0411",
@@ -6649,9 +6782,9 @@
    ],
    "current": [
     "AMB-0292",
-    "AMB-0294",
     "AMB-0293",
-    "AMB-0295"
+    "AMB-0295",
+    "AMB-0306"
    ],
    "candidates": [
     "AMB-0110",
@@ -6711,10 +6844,12 @@
     "telephone_ring"
    ],
    "current": [
-    "MEC-0010"
+    "MEC-0648",
+    "MEC-0327"
    ],
    "candidates": [
     "MEC-0010",
+    "MEC-0327",
     "RLD-0005",
     "MEC-0011",
     "MEC-0664",
@@ -7024,7 +7159,8 @@
     "telephone_ring"
    ],
    "current": [
-    "MEC-0650"
+    "MEC-0648",
+    "MEC-0656"
    ],
    "candidates": [
     "MEC-0010",
@@ -7085,7 +7221,7 @@
     "telephone_ring"
    ],
    "current": [
-    "MEC-0672"
+    "MEC-0668"
    ],
    "candidates": [
     "ELC-0261",
@@ -7144,7 +7280,8 @@
     0.9
    ],
    "current": [
-    "ITM-0029"
+    "ITM-0028",
+    "ITM-0030"
    ],
    "candidates": [
     "ITM-0029",
@@ -7266,10 +7403,12 @@
     12.0
    ],
    "current": [
-    "OTH-0390"
+    "OTH-0335",
+    "ITM-0029"
    ],
    "candidates": [
     "OTH-0390",
+    "ITM-0029",
     "AMB-0025",
     "AMB-0026",
     "AMB-0027",
@@ -7326,9 +7465,9 @@
     "amb_thunder"
    ],
    "current": [
-    "AMB-0292",
     "AMB-0300",
-    "AMB-0299"
+    "AMB-0299",
+    "AMB-0310"
    ],
    "candidates": [
     "AMB-0292",
@@ -7388,10 +7527,10 @@
     "amb_thunder"
    ],
    "current": [
-    "AMB-0309",
-    "AMB-0307",
-    "AMB-0303",
-    "AMB-0301"
+    "AMB-0296",
+    "AMB-0298",
+    "AMB-0289",
+    "AMB-0295"
    ],
    "candidates": [
     "AMB-0309",
@@ -7451,8 +7590,8 @@
     "door"
    ],
    "current": [
-    "IMP-0101",
-    "MEC-0154"
+    "MEC-0162",
+    "MEC-0165"
    ],
    "candidates": [
     "IMP-0101",
@@ -7512,10 +7651,12 @@
     "door"
    ],
    "current": [
-    "IMP-0159",
-    "IMP-0160"
+    "MEC-0163",
+    "MEC-0164"
    ],
    "candidates": [
+    "MEC-0163",
+    "MEC-0164",
     "IMP-0159",
     "IMP-0160",
     "EXP-0065",
@@ -7573,9 +7714,14 @@
     "door"
    ],
    "current": [
-    "IMP-0118"
+    "MEC-0156",
+    "MEC-0116",
+    "MEC-0203"
    ],
    "candidates": [
+    "MEC-0156",
+    "MEC-0116",
+    "MEC-0203",
     "IMP-0118",
     "EXP-0065",
     "IMP-0101",
@@ -7633,9 +7779,14 @@
     "door"
    ],
    "current": [
-    "IMP-0110"
+    "MEC-0169",
+    "IMP-0125",
+    "MEC-0153"
    ],
    "candidates": [
+    "MEC-0169",
+    "IMP-0125",
+    "MEC-0153",
     "IMP-0110",
     "EXP-0065",
     "IMP-0101",
@@ -7693,10 +7844,14 @@
     "door"
    ],
    "current": [
-    "MEC-0202"
+    "MEC-0202",
+    "IMP-0549",
+    "IMP-0551"
    ],
    "candidates": [
     "MEC-0202",
+    "IMP-0549",
+    "IMP-0551",
     "IMP-0557",
     "MEC-0217",
     "ELC-0059",
@@ -7751,7 +7906,8 @@
     "door"
    ],
    "current": [
-    "MEC-0155"
+    "MEC-0155",
+    "MEC-0153"
    ],
    "candidates": [
     "MEC-0155",
@@ -7809,11 +7965,15 @@
     "gate_shutter"
    ],
    "current": [
-    "MEC-0217"
+    "MEC-0217",
+    "MEC-0148",
+    "IMP-0113",
+    "MEC-0144"
    ],
    "candidates": [
     "MEC-0217",
     "MEC-0144",
+    "IMP-0113",
     "MEC-0145",
     "MEC-0146",
     "MEC-0147",
@@ -7867,10 +8027,12 @@
     "door"
    ],
    "current": [
-    "MEC-0156"
+    "MEC-0156",
+    "IMP-0441"
    ],
    "candidates": [
     "MEC-0156",
+    "IMP-0441",
     "MEC-0153",
     "MEC-0154",
     "MEC-0155",
@@ -7928,9 +8090,10 @@
     3.0
    ],
    "current": [
-    "OTH-0183"
+    "MOV-0292"
    ],
    "candidates": [
+    "MOV-0292",
     "OTH-0183",
     "MOV-0293",
     "MOV-0295",
@@ -7991,7 +8154,7 @@
    "current": [
     "MEC-0540",
     "MEC-0541",
-    "MEC-0538"
+    "MEC-0539"
    ],
    "candidates": [
     "MEC-0540",
@@ -8052,12 +8215,15 @@
     3.0
    ],
    "current": [
+    "MOV-0385",
     "MOV-0077",
-    "MOV-0078",
-    "OTH-0183"
+    "MOV-0372",
+    "MOV-0078"
    ],
    "candidates": [
+    "MOV-0385",
     "MOV-0077",
+    "MOV-0372",
     "MOV-0078",
     "OTH-0183",
     "MOV-0016",
@@ -8116,12 +8282,16 @@
    ],
    "current": [
     "MEC-0135",
+    "MEC-0327",
     "MEC-0136",
+    "MEC-0328",
     "MEC-0137"
    ],
    "candidates": [
     "MEC-0135",
+    "MEC-0327",
     "MEC-0136",
+    "MEC-0328",
     "MEC-0137",
     "EXP-0059",
     "IMP-0388",
@@ -8179,9 +8349,14 @@
     3.0
    ],
    "current": [
-    "IMP-0700"
+    "IMP-0369",
+    "IMP-0370",
+    "IMP-0368"
    ],
    "candidates": [
+    "IMP-0369",
+    "IMP-0370",
+    "IMP-0368",
     "IMP-0700",
     "ITM-0001",
     "ITM-0002",
@@ -8301,9 +8476,10 @@
     30.0
    ],
    "current": [
-    "AMB-0208"
+    "AMB-0088"
    ],
    "candidates": [
+    "AMB-0088",
     "AMB-0208",
     "AMB-0012",
     "AMB-0087",
@@ -8362,7 +8538,7 @@
     30.0
    ],
    "current": [
-    "AMB-0208"
+    "AMB-0095"
    ],
    "candidates": [
     "AMB-0208",
@@ -8423,9 +8599,10 @@
     30.0
    ],
    "current": [
-    "AMB-0234"
+    "AMB-0229"
    ],
    "candidates": [
+    "AMB-0229",
     "AMB-0234",
     "AMB-0095",
     "AMB-0115",
@@ -8544,11 +8721,13 @@
     0.8
    ],
    "current": [
-    "MOV-0150"
+    "MOV-0150",
+    "ITM-0157"
    ],
    "candidates": [
     "MOV-0150",
     "ITM-0179",
+    "ITM-0182",
     "ITM-0036",
     "ITM-0037",
     "ITM-0038",
@@ -8726,10 +8905,14 @@
     0.5
    ],
    "current": [
-    "ITM-0227"
+    "ITM-0024",
+    "MOV-0243",
+    "MOV-0242"
    ],
    "candidates": [
     "ITM-0227",
+    "MOV-0243",
+    "MOV-0242",
     "IMP-0547",
     "IMP-0774",
     "ITM-0036",
@@ -8787,9 +8970,12 @@
     0.8
    ],
    "current": [
-    "ITM-0228"
+    "MOV-0294",
+    "MOV-0296"
    ],
    "candidates": [
+    "MOV-0294",
+    "MOV-0296",
     "ITM-0228",
     "MOV-0033",
     "MOV-0034",
@@ -8848,10 +9034,12 @@
     0.9
    ],
    "current": [
-    "ITM-0229",
-    "ITM-0230"
+    "MEC-0519",
+    "IMP-0468"
    ],
    "candidates": [
+    "MEC-0519",
+    "IMP-0468",
     "ITM-0229",
     "ITM-0230",
     "ELC-0556",
@@ -8907,9 +9095,20 @@
     "impact_flesh"
    ],
    "current": [
-    "IMP-0424"
+    "IMP-0548",
+    "IMP-0904",
+    "IMP-0551",
+    "IMP-0905",
+    "IMP-0552",
+    "IMP-0906"
    ],
    "candidates": [
+    "IMP-0548",
+    "IMP-0904",
+    "IMP-0551",
+    "IMP-0905",
+    "IMP-0552",
+    "IMP-0906",
     "IMP-0424",
     "IMP-0001",
     "IMP-0002",
@@ -8956,10 +9155,18 @@
     "impact_flesh"
    ],
    "current": [
-    "IMP-0076",
-    "IMP-0077"
+    "IMP-0622",
+    "IMP-0549",
+    "IMP-0623",
+    "IMP-0550",
+    "IMP-0551"
    ],
    "candidates": [
+    "IMP-0622",
+    "IMP-0549",
+    "IMP-0623",
+    "IMP-0550",
+    "IMP-0551",
     "IMP-0076",
     "IMP-0077",
     "IMP-0471",
@@ -9008,12 +9215,16 @@
    ],
    "current": [
     "IMP-0927",
+    "IMP-0493",
     "IMP-0928",
+    "IMP-0489",
     "IMP-0929"
    ],
    "candidates": [
     "IMP-0927",
+    "IMP-0493",
     "IMP-0928",
+    "IMP-0489",
     "IMP-0929",
     "IMP-0873",
     "ITM-0001",
@@ -9063,10 +9274,22 @@
     "ricochet_whiz"
    ],
    "current": [
-    "IMP-0199",
-    "IMP-0198"
+    "IMP-0955",
+    "IMP-0441",
+    "IMP-0956",
+    "IMP-0461",
+    "IMP-0957",
+    "IMP-0113",
+    "IMP-0958"
    ],
    "candidates": [
+    "IMP-0955",
+    "IMP-0441",
+    "IMP-0956",
+    "IMP-0461",
+    "IMP-0957",
+    "IMP-0113",
+    "IMP-0958",
     "IMP-0199",
     "IMP-0198",
     "IMP-0367",
@@ -9114,10 +9337,18 @@
     "impact_concrete"
    ],
    "current": [
-    "IMP-0179"
+    "IMP-0160",
+    "IMP-0455",
+    "IMP-0159",
+    "IMP-0461",
+    "IMP-0469"
    ],
    "candidates": [
+    "IMP-0160",
+    "IMP-0455",
+    "IMP-0159",
     "IMP-0179",
+    "IMP-0469",
     "IMP-0001",
     "IMP-0002",
     "IMP-0003",
@@ -9164,22 +9395,22 @@
    ],
    "current": [
     "IMP-0909",
-    "VOX-0070",
+    "IMP-0526",
     "IMP-0910",
-    "VOX-0082",
+    "IMP-0894",
     "IMP-0911",
-    "VOX-0087",
     "IMP-0912",
-    "VOX-0095",
-    "IMP-0913",
-    "VOX-0097"
+    "IMP-0548",
+    "IMP-0913"
    ],
    "candidates": [
     "IMP-0909",
     "VOX-0070",
     "IMP-0910",
+    "IMP-0894",
     "VOX-0082",
     "IMP-0911",
+    "IMP-0548",
     "VOX-0087",
     "IMP-0912",
     "VOX-0095",
@@ -9231,20 +9462,21 @@
    ],
    "current": [
     "IMP-0914",
-    "VOX-0071",
+    "IMP-0455",
     "IMP-0915",
-    "VOX-0084",
+    "IMP-0461",
     "IMP-0916",
-    "VOX-0059",
+    "IMP-0459",
     "IMP-0917",
-    "VOX-0077",
-    "IMP-0918",
-    "VOX-0090"
+    "IMP-0918"
    ],
    "candidates": [
     "IMP-0914",
+    "IMP-0455",
     "VOX-0071",
+    "IMP-0461",
     "IMP-0915",
+    "IMP-0459",
     "VOX-0084",
     "IMP-0916",
     "VOX-0059",
@@ -9301,22 +9533,27 @@
     "impact_metal"
    ],
    "current": [
+    "IMP-0255",
     "IMP-0919",
-    "IMP-0543",
+    "IMP-0250",
     "IMP-0920",
-    "IMP-0544",
+    "IMP-0247",
     "IMP-0921",
-    "IMP-0545",
+    "IMP-0252",
     "IMP-0922",
-    "IMP-0546",
-    "IMP-0923",
-    "IMP-0547"
+    "IMP-0439",
+    "IMP-0923"
    ],
    "candidates": [
+    "IMP-0255",
     "IMP-0919",
+    "IMP-0250",
     "IMP-0026",
+    "IMP-0247",
     "IMP-0920",
+    "IMP-0252",
     "IMP-0117",
+    "IMP-0439",
     "IMP-0921",
     "IMP-0122",
     "IMP-0922",
@@ -9365,11 +9602,19 @@
     "impact_concrete"
    ],
    "current": [
-    "ELC-0232",
-    "ELC-0233",
-    "ELC-0231"
+    "IMP-0453",
+    "IMP-0452",
+    "IMP-0459",
+    "IMP-0455",
+    "IMP-0454",
+    "IMP-0461"
    ],
    "candidates": [
+    "IMP-0453",
+    "IMP-0452",
+    "IMP-0459",
+    "IMP-0455",
+    "IMP-0454",
     "ELC-0232",
     "ELC-0233",
     "ELC-0231",
@@ -9418,14 +9663,20 @@
     "impact_glass"
    ],
    "current": [
-    "IMP-0198",
-    "IMP-0199",
-    "IMP-0196",
-    "IMP-0195"
+    "IMP-0416",
+    "IMP-0468",
+    "IMP-0417",
+    "IMP-0469",
+    "IMP-0410",
+    "IMP-0407"
    ],
    "candidates": [
     "IMP-0198",
+    "IMP-0468",
     "IMP-0199",
+    "IMP-0469",
+    "IMP-0410",
+    "IMP-0407",
     "IMP-0196",
     "IMP-0197",
     "IMP-0195",
@@ -9474,11 +9725,24 @@
     "impact_wood"
    ],
    "current": [
-    "IMP-0098",
-    "IMP-0099",
-    "IMP-0100"
+    "IMP-0470",
+    "IMP-0176",
+    "IMP-0469",
+    "IMP-0231",
+    "IMP-0178",
+    "IMP-0184",
+    "IMP-0233",
+    "IMP-0185"
    ],
    "candidates": [
+    "IMP-0470",
+    "IMP-0176",
+    "IMP-0469",
+    "IMP-0231",
+    "IMP-0178",
+    "IMP-0184",
+    "IMP-0233",
+    "IMP-0185",
     "IMP-0098",
     "IMP-0099",
     "IMP-0100",
@@ -9530,14 +9794,20 @@
    ],
    "current": [
     "ELC-0765",
+    "ELC-0773",
     "ELC-0766",
+    "ELC-0774",
     "ELC-0767",
+    "ELC-0775",
     "ELC-0768"
    ],
    "candidates": [
     "ELC-0765",
+    "ELC-0773",
     "ELC-0766",
+    "ELC-0774",
     "ELC-0767",
+    "ELC-0775",
     "ELC-0768",
     "ELC-0189",
     "ELC-0186",
@@ -9591,9 +9861,22 @@
     "melee_parry_clang"
    ],
    "current": [
-    "MLE-0025"
+    "IMP-0437",
+    "IMP-0551",
+    "IMP-0439",
+    "IMP-0548",
+    "IMP-0247",
+    "IMP-0441",
+    "IMP-0552"
    ],
    "candidates": [
+    "IMP-0437",
+    "IMP-0551",
+    "IMP-0439",
+    "IMP-0548",
+    "IMP-0247",
+    "IMP-0441",
+    "IMP-0552",
     "MLE-0025",
     "ELC-0338",
     "ELC-0339",
@@ -9643,13 +9926,19 @@
    ],
    "current": [
     "IMP-0947",
+    "IMP-0439",
     "IMP-0948",
-    "IMP-0949"
+    "IMP-0437",
+    "IMP-0949",
+    "IMP-0441"
    ],
    "candidates": [
     "IMP-0947",
+    "IMP-0439",
     "IMP-0948",
+    "IMP-0437",
     "IMP-0949",
+    "IMP-0441",
     "MLE-0026",
     "MLE-0244",
     "MLE-0245",
@@ -9699,11 +9988,17 @@
    ],
    "current": [
     "IMP-0950",
-    "IMP-0951"
+    "IMP-0121",
+    "IMP-0951",
+    "IMP-0119",
+    "IMP-0459"
    ],
    "candidates": [
     "IMP-0950",
+    "IMP-0121",
     "IMP-0951",
+    "IMP-0119",
+    "IMP-0459",
     "IMP-0797",
     "IMP-0877",
     "IMP-0878",
@@ -9750,15 +10045,23 @@
    ],
    "current": [
     "IMP-0930",
+    "IMP-0493",
     "IMP-0931",
+    "IMP-0485",
     "IMP-0932",
-    "IMP-0933"
+    "IMP-0486",
+    "IMP-0933",
+    "IMP-0491"
    ],
    "candidates": [
     "IMP-0930",
+    "IMP-0493",
     "IMP-0931",
+    "IMP-0485",
     "IMP-0932",
+    "IMP-0486",
     "IMP-0933",
+    "IMP-0491",
     "IMP-0866",
     "IMP-0851",
     "IMP-0849",
@@ -9804,13 +10107,28 @@
     "explosion_large"
    ],
    "current": [
-    "EXP-0123",
-    "EXP-0120",
-    "EXP-0116"
+    "EXP-0045",
+    "EXP-0112",
+    "EXP-0014",
+    "IMP-0452",
+    "EXP-0098",
+    "EXP-0012",
+    "IMP-0454",
+    "EXP-0039",
+    "EXP-0017",
+    "IMP-0431"
    ],
    "candidates": [
     "EXP-0123",
+    "EXP-0112",
+    "EXP-0014",
+    "IMP-0452",
+    "EXP-0098",
+    "EXP-0012",
+    "IMP-0454",
     "EXP-0120",
+    "EXP-0017",
+    "IMP-0431",
     "EXP-0116",
     "EXP-0034",
     "EXP-0035",
@@ -9857,10 +10175,15 @@
     "explosion_small"
    ],
    "current": [
-    "EXP-0114",
-    "EXP-0115"
+    "EXP-0012",
+    "EXP-0112",
+    "EXP-0017",
+    "EXP-0010"
    ],
    "candidates": [
+    "EXP-0012",
+    "EXP-0112",
+    "EXP-0017",
     "EXP-0114",
     "EXP-0115",
     "EXP-0045",
@@ -9913,6 +10236,7 @@
    ],
    "current": [
     "IMP-0904",
+    "IMP-0461",
     "IMP-0905",
     "IMP-0906",
     "IMP-0907",
@@ -9920,6 +10244,7 @@
    ],
    "candidates": [
     "IMP-0904",
+    "IMP-0461",
     "IMP-0905",
     "IMP-0906",
     "IMP-0907",
@@ -9971,15 +10296,23 @@
    ],
    "current": [
     "ELC-0769",
+    "ELC-0765",
     "ELC-0770",
+    "ELC-0766",
     "ELC-0771",
-    "ELC-0772"
+    "ELC-0767",
+    "ELC-0772",
+    "ELC-0768"
    ],
    "candidates": [
     "ELC-0769",
+    "ELC-0765",
     "ELC-0770",
+    "ELC-0766",
     "ELC-0771",
+    "ELC-0767",
     "ELC-0772",
+    "ELC-0768",
     "ELC-0268",
     "ELC-0277",
     "ELC-0278",
@@ -10029,13 +10362,19 @@
    ],
    "current": [
     "IMP-0924",
+    "IMP-0119",
     "IMP-0925",
-    "IMP-0926"
+    "IMP-0121",
+    "IMP-0926",
+    "IMP-0120"
    ],
    "candidates": [
     "IMP-0924",
+    "IMP-0119",
     "IMP-0925",
+    "IMP-0121",
     "IMP-0926",
+    "IMP-0120",
     "IMP-0021",
     "IMP-0022",
     "IMP-0023",
@@ -10085,15 +10424,23 @@
    ],
    "current": [
     "IMP-0943",
+    "IMP-0551",
     "IMP-0944",
+    "IMP-0548",
     "IMP-0945",
-    "IMP-0946"
+    "IMP-0552",
+    "IMP-0946",
+    "IMP-0550"
    ],
    "candidates": [
     "IMP-0943",
+    "IMP-0551",
     "IMP-0944",
+    "IMP-0548",
     "IMP-0945",
+    "IMP-0552",
     "IMP-0946",
+    "IMP-0550",
     "ELC-0268",
     "ELC-0340",
     "IMP-0532",
@@ -10142,8 +10489,11 @@
    ],
    "current": [
     "ELC-0773",
+    "ELC-0765",
     "ELC-0774",
-    "ELC-0775"
+    "ELC-0766",
+    "ELC-0775",
+    "ELC-0767"
    ],
    "candidates": [
     "ELC-0773",
@@ -10199,11 +10549,15 @@
    ],
    "current": [
     "ELC-0776",
-    "ELC-0777"
+    "IMP-0415",
+    "ELC-0777",
+    "IMP-0412"
    ],
    "candidates": [
     "ELC-0776",
+    "IMP-0415",
     "ELC-0777",
+    "IMP-0412",
     "ELC-0268",
     "ELC-0773",
     "ELC-0774",
@@ -10254,17 +10608,25 @@
    ],
    "current": [
     "IMP-0914",
-    "IMP-0546",
+    "IMP-0437",
     "IMP-0915",
-    "IMP-0547",
+    "IMP-0439",
     "IMP-0916",
-    "IMP-0544"
+    "IMP-0441",
+    "IMP-0917",
+    "IMP-0247",
+    "IMP-0550"
    ],
    "candidates": [
     "IMP-0914",
     "IMP-0546",
     "IMP-0915",
+    "IMP-0439",
     "IMP-0547",
+    "IMP-0441",
+    "IMP-0917",
+    "IMP-0247",
+    "IMP-0550",
     "IMP-0916",
     "IMP-0544",
     "IMP-0046",
@@ -10313,13 +10675,19 @@
    ],
    "current": [
     "IMP-0952",
+    "IMP-0549",
     "IMP-0953",
-    "IMP-0954"
+    "IMP-0550",
+    "IMP-0954",
+    "IMP-0551"
    ],
    "candidates": [
     "IMP-0952",
+    "IMP-0549",
     "IMP-0953",
+    "IMP-0550",
     "IMP-0954",
+    "IMP-0551",
     "IMP-0473",
     "IMP-0474",
     "IMP-0525",
@@ -10364,8 +10732,8 @@
     "footstep_metal"
    ],
    "current": [
-    "MOV-0325",
-    "MOV-0326"
+    "MOV-0442",
+    "MOV-0432"
    ],
    "candidates": [
     "MOV-0325",
@@ -10425,8 +10793,7 @@
     "footstep_concrete"
    ],
    "current": [
-    "MOV-0311",
-    "MOV-0310"
+    "MOV-0345"
    ],
    "candidates": [
     "MOV-0311",
@@ -10486,10 +10853,12 @@
     "footstep_wet"
    ],
    "current": [
-    "MOV-0105",
-    "MOV-0099"
+    "MOV-0447",
+    "MOV-0345"
    ],
    "candidates": [
+    "MOV-0447",
+    "MOV-0345",
     "MOV-0105",
     "MOV-0099",
     "MOV-0054",
@@ -10549,9 +10918,16 @@
     "jump_land"
    ],
    "current": [
-    "IMP-0432"
+    "MOV-0442",
+    "IMP-0550",
+    "MOV-0243",
+    "MOV-0242"
    ],
    "candidates": [
+    "MOV-0442",
+    "IMP-0550",
+    "MOV-0243",
+    "MOV-0242",
     "IMP-0432",
     "MOV-0123",
     "IMP-0026",
@@ -10610,9 +10986,16 @@
     "jump_land"
    ],
    "current": [
-    "IMP-0449"
+    "MOV-0345",
+    "IMP-0550",
+    "MOV-0243",
+    "MOV-0242"
    ],
    "candidates": [
+    "MOV-0345",
+    "IMP-0550",
+    "MOV-0243",
+    "MOV-0242",
     "IMP-0449",
     "MOV-0011",
     "IMP-0071",
@@ -10671,9 +11054,20 @@
     "jump_land"
    ],
    "current": [
-    "MOV-0096"
+    "MOV-0447",
+    "IMP-0550",
+    "MOV-0243",
+    "MOV-0159",
+    "MOV-0160",
+    "MOV-0242"
    ],
    "candidates": [
+    "MOV-0447",
+    "IMP-0550",
+    "MOV-0243",
+    "MOV-0159",
+    "MOV-0160",
+    "MOV-0242",
     "MOV-0096",
     "MOV-0054",
     "IMP-0076",
@@ -10732,11 +11126,20 @@
     "jump_land"
    ],
    "current": [
-    "MOV-0105"
+    "MOV-0399",
+    "IMP-0550",
+    "MOV-0243",
+    "MOV-0412",
+    "MOV-0242",
+    "MOV-0413"
    ],
    "candidates": [
     "MOV-0105",
+    "IMP-0550",
+    "MOV-0243",
     "IMP-0071",
+    "MOV-0242",
+    "MOV-0413",
     "IMP-0072",
     "IMP-0073",
     "MOV-0387",
@@ -10791,9 +11194,12 @@
     "cloth_movement"
    ],
    "current": [
-    "MOV-0035"
+    "MOV-0345",
+    "MOV-0243",
+    "MOV-0242"
    ],
    "candidates": [
+    "MOV-0345",
     "MOV-0033",
     "MOV-0034",
     "MOV-0035",
@@ -10851,9 +11257,20 @@
     "dash_slide"
    ],
    "current": [
-    "MLE-0068"
+    "AMB-0123",
+    "MOV-0293",
+    "IMP-0622",
+    "AMB-0124",
+    "MOV-0297",
+    "IMP-0623"
    ],
    "candidates": [
+    "AMB-0123",
+    "MOV-0293",
+    "IMP-0622",
+    "AMB-0124",
+    "MOV-0297",
+    "IMP-0623",
     "MLE-0068",
     "MLE-0033",
     "MLE-0106",
@@ -10910,9 +11327,7 @@
     "max_len": 0.45
    },
    "current": [
-    "MOV-0504",
-    "MOV-0505",
-    "MOV-0506"
+    "MOV-0485"
    ],
    "candidates": [
     "MOV-0504",
@@ -10973,9 +11388,7 @@
     "max_len": 0.45
    },
    "current": [
-    "MOV-0507",
-    "MOV-0508",
-    "MOV-0509"
+    "MOV-0365"
    ],
    "candidates": [
     "MOV-0361",
@@ -11036,10 +11449,16 @@
     "max_len": 0.6
    },
    "current": [
-    "MOV-0394",
-    "MOV-0409"
+    "MOV-0485",
+    "IMP-0550",
+    "MOV-0243",
+    "MOV-0242"
    ],
    "candidates": [
+    "MOV-0485",
+    "IMP-0550",
+    "MOV-0243",
+    "MOV-0242",
     "MOV-0394",
     "MOV-0396",
     "MOV-0409",
@@ -11097,9 +11516,14 @@
     "max_len": 0.6
    },
    "current": [
-    "MOV-0395"
+    "MOV-0365",
+    "IMP-0550",
+    "MOV-0243"
    ],
    "candidates": [
+    "MOV-0365",
+    "IMP-0550",
+    "MOV-0243",
     "MOV-0395",
     "MOV-0016",
     "MOV-0017",
@@ -12215,11 +12639,14 @@
     "gunshot_pistol"
    ],
    "current": [
-    "GUN-0383"
+    "GUN-0085",
+    "GUN-0030",
+    "IMP-0622"
    ],
    "candidates": [
     "GUN-0383",
     "GUN-0031",
+    "IMP-0622",
     "GUN-0085",
     "GUN-0020",
     "GUN-0045",
@@ -12298,11 +12725,14 @@
     "gunshot_rifle"
    ],
    "current": [
-    "GUN-0384"
+    "GUN-0041",
+    "GUN-0040",
+    "IMP-0622"
    ],
    "candidates": [
     "GUN-0384",
     "GUN-0041",
+    "IMP-0622",
     "GUN-0035",
     "GUN-0034",
     "GUN-0036",
@@ -12381,13 +12811,14 @@
     "gunshot_smg"
    ],
    "current": [
-    "GUN-0386",
-    "GUN-0387",
-    "GUN-0388"
+    "GUN-0051",
+    "GUN-0048",
+    "IMP-0622"
    ],
    "candidates": [
     "GUN-0386",
     "GUN-0387",
+    "IMP-0622",
     "GUN-0388",
     "GUN-0051",
     "GUN-0069",
@@ -12468,11 +12899,15 @@
     "gunshot_shotgun"
    ],
    "current": [
-    "GUN-0018"
+    "GUN-0065",
+    "GUN-0046",
+    "EXP-0112",
+    "GUN-0063"
    ],
    "candidates": [
     "GUN-0065",
     "GUN-0057",
+    "EXP-0112",
     "GUN-0063",
     "GUN-0023",
     "GUN-0047",
@@ -12551,10 +12986,16 @@
     "gunshot_launcher"
    ],
    "current": [
-    "GUN-0262"
+    "GUN-0262",
+    "GUN-0277",
+    "AMB-0124",
+    "GUN-0263"
    ],
    "candidates": [
     "GUN-0019",
+    "GUN-0277",
+    "AMB-0124",
+    "GUN-0263",
     "EXP-0036",
     "EXP-0034",
     "AMB-0007",
@@ -12813,10 +13254,14 @@
     "gunshot_heavy_cannon"
    ],
    "current": [
-    "ELC-0080"
+    "GUN-0273",
+    "EXP-0112",
+    "IMP-0440"
    ],
    "candidates": [
     "ELC-0080",
+    "EXP-0112",
+    "IMP-0440",
     "GUN-0019",
     "EXP-0001",
     "EXP-0003",
@@ -12897,9 +13342,14 @@
     "gunshot_enemy_generic"
    ],
    "current": [
-    "GUN-0389"
+    "GUN-0035",
+    "GUN-0037",
+    "IMP-0622"
    ],
    "candidates": [
+    "GUN-0035",
+    "GUN-0037",
+    "IMP-0622",
     "GUN-0389",
     "GUN-0040",
     "GUN-0077",
@@ -12980,11 +13430,16 @@
     "gunshot_sniper"
    ],
    "current": [
-    "GUN-0390"
+    "GUN-0083",
+    "GUN-0032",
+    "EXP-0112",
+    "GUN-0082"
    ],
    "candidates": [
     "GUN-0390",
     "GUN-0083",
+    "EXP-0112",
+    "GUN-0082",
     "GUN-0079",
     "GUN-0022",
     "GUN-0033",
@@ -13063,11 +13518,14 @@
     "gunshot_rifle"
    ],
    "current": [
-    "GUN-0391"
+    "GUN-0060",
+    "GUN-0061",
+    "IMP-0622"
    ],
    "candidates": [
     "GUN-0391",
     "GUN-0037",
+    "IMP-0622",
     "GUN-0060",
     "GUN-0034",
     "GUN-0035",
@@ -13149,9 +13607,20 @@
     "gunshot_smg"
    ],
    "current": [
-    "GUN-0020"
+    "GUN-0079",
+    "GUN-0082",
+    "IMP-0440",
+    "MEC-0707",
+    "MEC-0708",
+    "MEC-0709"
    ],
    "candidates": [
+    "GUN-0079",
+    "GUN-0082",
+    "IMP-0440",
+    "MEC-0707",
+    "MEC-0708",
+    "MEC-0709",
     "GUN-0066",
     "GUN-0048",
     "GUN-0012",
@@ -13227,10 +13696,13 @@
     "gun_magazine"
    ],
    "current": [
-    "RLD-0077"
+    "RLD-0053",
+    "MEC-0325",
+    "RLD-0067"
    ],
    "candidates": [
     "RLD-0077",
+    "MEC-0325",
     "RLD-0013",
     "RLD-0007",
     "RLD-0008",
@@ -13306,10 +13778,13 @@
     "gun_magazine"
    ],
    "current": [
-    "RLD-0078"
+    "RLD-0053",
+    "MEC-0325",
+    "RLD-0067"
    ],
    "candidates": [
     "RLD-0078",
+    "MEC-0325",
     "RLD-0013",
     "RLD-0007",
     "RLD-0008",
@@ -13385,10 +13860,13 @@
     "gun_reload_finish"
    ],
    "current": [
-    "RLD-0079"
+    "RLD-0053",
+    "MEC-0325",
+    "RLD-0067"
    ],
    "candidates": [
     "RLD-0079",
+    "MEC-0325",
     "RLD-0013",
     "RLD-0006",
     "RLD-0018",
@@ -13464,10 +13942,13 @@
     "gun_magazine"
    ],
    "current": [
-    "RLD-0080"
+    "RLD-0052",
+    "IMP-0247",
+    "RLD-0054"
    ],
    "candidates": [
     "RLD-0080",
+    "IMP-0247",
     "RLD-0010",
     "RLD-0007",
     "RLD-0008",
@@ -13543,10 +14024,13 @@
     "gun_magazine"
    ],
    "current": [
-    "RLD-0081"
+    "RLD-0052",
+    "IMP-0247",
+    "RLD-0054"
    ],
    "candidates": [
     "RLD-0081",
+    "IMP-0247",
     "RLD-0010",
     "RLD-0008",
     "RLD-0007",
@@ -13622,10 +14106,13 @@
     "gun_bolt_slide"
    ],
    "current": [
-    "RLD-0082"
+    "RLD-0052",
+    "IMP-0247",
+    "RLD-0054"
    ],
    "candidates": [
     "RLD-0082",
+    "IMP-0247",
     "RLD-0010",
     "RLD-0006",
     "RLD-0009",
@@ -13701,10 +14188,13 @@
     "gun_magazine"
    ],
    "current": [
-    "RLD-0080"
+    "RLD-0057",
+    "MEC-0325",
+    "RLD-0072"
    ],
    "candidates": [
     "RLD-0080",
+    "MEC-0325",
     "RLD-0011",
     "RLD-0002",
     "RLD-0007",
@@ -13780,10 +14270,13 @@
     "gun_magazine"
    ],
    "current": [
-    "RLD-0081"
+    "RLD-0057",
+    "MEC-0325",
+    "RLD-0072"
    ],
    "candidates": [
     "RLD-0081",
+    "MEC-0325",
     "RLD-0011",
     "RLD-0002",
     "RLD-0007",
@@ -13859,7 +14352,8 @@
     "gun_reload_finish"
    ],
    "current": [
-    "RLD-0082"
+    "RLD-0057",
+    "RLD-0072"
    ],
    "candidates": [
     "RLD-0082",
@@ -13938,10 +14432,12 @@
     "gun_bolt_slide"
    ],
    "current": [
-    "RLD-0083"
+    "RLD-0014",
+    "MEC-0325"
    ],
    "candidates": [
     "RLD-0083",
+    "MEC-0325",
     "RLD-0016",
     "RLD-0012",
     "RLD-0017",
@@ -14017,10 +14513,13 @@
     "gun_bolt_slide"
    ],
    "current": [
-    "RLD-0084"
+    "RLD-0014",
+    "MEC-0325",
+    "RLD-0015"
    ],
    "candidates": [
     "RLD-0084",
+    "MEC-0325",
     "RLD-0019",
     "RLD-0012",
     "RLD-0017",
@@ -14096,7 +14595,8 @@
     "gun_bolt_slide"
    ],
    "current": [
-    "RLD-0085"
+    "RLD-0061",
+    "RLD-0012"
    ],
    "candidates": [
     "RLD-0085",
@@ -14177,10 +14677,18 @@
     "servo_motor"
    ],
    "current": [
-    "MEC-0205",
-    "MEC-0204"
+    "MEC-0311",
+    "IMP-0252",
+    "MEC-0077",
+    "MEC-0318",
+    "MEC-0078"
    ],
    "candidates": [
+    "MEC-0311",
+    "IMP-0252",
+    "MEC-0077",
+    "MEC-0318",
+    "MEC-0078",
     "MEC-0205",
     "MEC-0204",
     "MEC-0089",
@@ -14258,10 +14766,16 @@
     "servo_motor"
    ],
    "current": [
-    "MEC-0207",
-    "MEC-0208"
+    "MEC-0077",
+    "IMP-0440",
+    "IMP-0247",
+    "MEC-0078"
    ],
    "candidates": [
+    "MEC-0077",
+    "IMP-0440",
+    "IMP-0247",
+    "MEC-0078",
     "MEC-0207",
     "MEC-0208",
     "MEC-0089",
@@ -14339,10 +14853,14 @@
     "servo_motor"
    ],
    "current": [
-    "MEC-0204",
-    "MEC-0206"
+    "IMP-0125",
+    "MEC-0139",
+    "MEC-0140"
    ],
    "candidates": [
+    "IMP-0125",
+    "MEC-0139",
+    "MEC-0140",
     "MEC-0204",
     "MEC-0206",
     "MEC-0089",
@@ -14666,10 +15184,16 @@
     "gun_dryfire"
    ],
    "current": [
-    "MEC-0356"
+    "RLD-0043",
+    "MEC-0322",
+    "MEC-0323",
+    "MEC-0334"
    ],
    "candidates": [
     "MEC-0356",
+    "MEC-0322",
+    "MEC-0323",
+    "MEC-0334",
     "RLD-0006",
     "RLD-0003",
     "RLD-0004",
@@ -14747,9 +15271,14 @@
     "gun_dryfire"
    ],
    "current": [
-    "MEC-0260"
+    "MEC-0319",
+    "RLD-0043",
+    "MEC-0318"
    ],
    "candidates": [
+    "MEC-0319",
+    "RLD-0043",
+    "MEC-0318",
     "MEC-0260",
     "MEC-0205",
     "MEC-0012",
@@ -14914,9 +15443,12 @@
     "gun_bolt_slide"
    ],
    "current": [
-    "RLD-0083"
+    "RLD-0073",
+    "RLD-0009",
+    "RLD-0026"
    ],
    "candidates": [
+    "RLD-0073",
     "RLD-0083",
     "RLD-0004",
     "RLD-0003",
@@ -14993,9 +15525,16 @@
     "servo_motor"
    ],
    "current": [
-    "MEC-0381"
+    "RLD-0026",
+    "IMP-0247",
+    "RLD-0025",
+    "IMP-0252"
    ],
    "candidates": [
+    "RLD-0026",
+    "IMP-0247",
+    "RLD-0025",
+    "IMP-0252",
     "MEC-0381",
     "MEC-0206",
     "MEC-0089",
@@ -15154,13 +15693,20 @@
     "melee_swing_light"
    ],
    "current": [
+    "MLE-0242",
+    "MLE-0067",
     "MLE-0241",
-    "MLE-0242"
+    "MLE-0069",
+    "MLE-0225",
+    "MLE-0072"
    ],
    "candidates": [
     "MLE-0096",
+    "MLE-0067",
     "MLE-0101",
+    "MLE-0069",
     "MLE-0102",
+    "MLE-0072",
     "MLE-0208",
     "MLE-0211",
     "MLE-0213",
@@ -15233,7 +15779,10 @@
     "melee_swing_heavy"
    ],
    "current": [
-    "MLE-0052"
+    "MLE-0228",
+    "MLE-0242",
+    "MLE-0211",
+    "MLE-0225"
    ],
    "candidates": [
     "MLE-0055",
@@ -15313,9 +15862,15 @@
     "melee_blunt_hit"
    ],
    "current": [
-    "VOX-0618"
+    "IMP-0526",
+    "MLE-0221",
+    "MLE-0234",
+    "IMP-0548"
    ],
    "candidates": [
+    "IMP-0526",
+    "MLE-0221",
+    "MLE-0234",
     "VOX-0618",
     "IMP-0548",
     "IMP-0549",
@@ -15394,10 +15949,20 @@
     "melee_blunt_hit"
    ],
    "current": [
-    "MLE-0229"
+    "IMP-0552",
+    "IMP-0526",
+    "IMP-0831",
+    "IMP-0551",
+    "IMP-0525",
+    "IMP-0833"
    ],
    "candidates": [
+    "IMP-0552",
+    "IMP-0526",
+    "IMP-0831",
     "MLE-0229",
+    "IMP-0525",
+    "IMP-0833",
     "IMP-0551",
     "IMP-0061",
     "IMP-0062",
@@ -15476,9 +16041,16 @@
     "melee_blade_hit"
    ],
    "current": [
-    "IMP-0406"
+    "MLE-0234",
+    "IMP-0526",
+    "MLE-0278",
+    "IMP-0477"
    ],
    "candidates": [
+    "MLE-0234",
+    "IMP-0526",
+    "MLE-0278",
+    "IMP-0477",
     "IMP-0406",
     "IMP-0021",
     "EXP-0006",
@@ -15555,10 +16127,14 @@
     "melee_swing_light"
    ],
    "current": [
-    "MLE-0082"
+    "MLE-0242",
+    "MLE-0067",
+    "MLE-0284"
    ],
    "candidates": [
+    "MLE-0242",
     "MLE-0082",
+    "MLE-0284",
     "MLE-0232",
     "AMB-0290",
     "AMB-0301",
@@ -15633,10 +16209,14 @@
     "melee_swing_light"
    ],
    "current": [
-    "MLE-0082"
+    "MLE-0241",
+    "MLE-0069",
+    "MLE-0285"
    ],
    "candidates": [
+    "MLE-0241",
     "MLE-0082",
+    "MLE-0285",
     "MLE-0232",
     "AMB-0290",
     "AMB-0301",
@@ -15711,9 +16291,14 @@
     "melee_swing_heavy"
    ],
    "current": [
-    "MLE-0087"
+    "MLE-0228",
+    "MLE-0242",
+    "MLE-0286"
    ],
    "candidates": [
+    "MLE-0228",
+    "MLE-0242",
+    "MLE-0286",
     "MLE-0087",
     "MLE-0232",
     "ELC-0266",
@@ -15791,11 +16376,19 @@
     "melee_blade_hit"
    ],
    "current": [
-    "MLE-0011",
-    "AMB-0123"
+    "IMP-0526",
+    "MLE-0221",
+    "AMB-0123",
+    "IMP-0548",
+    "MLE-0234",
+    "AMB-0124"
    ],
    "candidates": [
+    "IMP-0526",
+    "MLE-0221",
     "MLE-0011",
+    "IMP-0548",
+    "MLE-0234",
     "AMB-0123",
     "AMB-0124",
     "AMB-0125",
@@ -15872,11 +16465,19 @@
     "melee_blade_hit"
    ],
    "current": [
-    "MLE-0012",
+    "IMP-0552",
+    "IMP-0525",
+    "AMB-0123",
+    "IMP-0551",
+    "IMP-0526",
     "AMB-0124"
    ],
    "candidates": [
+    "IMP-0552",
+    "IMP-0525",
     "MLE-0012",
+    "IMP-0551",
+    "IMP-0526",
     "AMB-0124",
     "AMB-0123",
     "AMB-0125",
@@ -15951,10 +16552,12 @@
     "melee_swing_light"
    ],
    "current": [
-    "AMB-0207"
+    "MLE-0225",
+    "MLE-0097"
    ],
    "candidates": [
     "AMB-0207",
+    "MLE-0097",
     "AMB-0012",
     "AMB-0013",
     "AMB-0014",
@@ -16029,10 +16632,12 @@
     "melee_swing_light"
    ],
    "current": [
-    "AMB-0207"
+    "MLE-0233",
+    "MLE-0098"
    ],
    "candidates": [
     "AMB-0207",
+    "MLE-0098",
     "AMB-0012",
     "AMB-0013",
     "AMB-0014",
@@ -16107,9 +16712,12 @@
     "melee_swing_heavy"
    ],
    "current": [
-    "MLE-0055"
+    "MLE-0241",
+    "MLE-0103"
    ],
    "candidates": [
+    "MLE-0241",
+    "MLE-0103",
     "MLE-0055",
     "MLE-0232",
     "ELC-0266",
@@ -16187,9 +16795,14 @@
     "melee_blade_hit"
    ],
    "current": [
-    "IMP-0544"
+    "MLE-0234",
+    "IMP-0547",
+    "MLE-0221"
    ],
    "candidates": [
+    "MLE-0234",
+    "IMP-0547",
+    "MLE-0221",
     "IMP-0544",
     "IMP-0388",
     "IMP-0543",
@@ -16267,9 +16880,18 @@
     "melee_blade_hit"
    ],
    "current": [
-    "IMP-0543"
+    "MLE-0234",
+    "IMP-0526",
+    "IMP-0477",
+    "MLE-0221",
+    "IMP-0548"
    ],
    "candidates": [
+    "MLE-0234",
+    "IMP-0526",
+    "IMP-0477",
+    "MLE-0221",
+    "IMP-0548",
     "IMP-0543",
     "IMP-0021",
     "IMP-0022",
@@ -16345,9 +16967,14 @@
     "melee_swing_light"
    ],
    "current": [
-    "ELC-0272"
+    "MLE-0076",
+    "MLE-0064",
+    "MLE-0288"
    ],
    "candidates": [
+    "MLE-0076",
+    "MLE-0064",
+    "MLE-0288",
     "ELC-0272",
     "AMB-0290",
     "AMB-0301",
@@ -16423,9 +17050,14 @@
     "melee_swing_light"
    ],
    "current": [
-    "ELC-0272"
+    "MLE-0089",
+    "MLE-0068",
+    "MLE-0289"
    ],
    "candidates": [
+    "MLE-0089",
+    "MLE-0068",
+    "MLE-0289",
     "ELC-0272",
     "AMB-0290",
     "AMB-0301",
@@ -16501,10 +17133,14 @@
     "melee_swing_heavy"
    ],
    "current": [
-    "ELC-0266"
+    "MLE-0085",
+    "MLE-0242",
+    "MLE-0290"
    ],
    "candidates": [
+    "MLE-0085",
     "ELC-0266",
+    "MLE-0290",
     "ELC-0267",
     "ELC-0246",
     "ELC-0247",
@@ -16582,9 +17218,16 @@
     "impact_energy"
    ],
    "current": [
-    "ELC-0269"
+    "ELC-0791",
+    "IMP-0548",
+    "ELC-0793",
+    "IMP-0551"
    ],
    "candidates": [
+    "ELC-0791",
+    "IMP-0548",
+    "ELC-0793",
+    "IMP-0551",
     "ELC-0269",
     "ELC-0268",
     "ELC-0274",
@@ -16663,9 +17306,18 @@
     "impact_energy"
    ],
    "current": [
-    "ELC-0274"
+    "ELC-0792",
+    "IMP-0552",
+    "ELC-0678",
+    "ELC-0794",
+    "IMP-0549"
    ],
    "candidates": [
+    "ELC-0792",
+    "IMP-0552",
+    "ELC-0678",
+    "ELC-0794",
+    "IMP-0549",
     "ELC-0274",
     "ELC-0268",
     "ELC-0269",
@@ -16741,10 +17393,14 @@
     "melee_swing_light"
    ],
    "current": [
-    "MLE-0052",
-    "AMB-0123"
+    "MLE-0204",
+    "MLE-0065",
+    "MLE-0292"
    ],
    "candidates": [
+    "MLE-0204",
+    "MLE-0065",
+    "MLE-0292",
     "MLE-0052",
     "AMB-0123",
     "IMP-0026",
@@ -16821,11 +17477,14 @@
     "melee_swing_light"
    ],
    "current": [
-    "MLE-0052",
-    "AMB-0123"
+    "MLE-0211",
+    "MLE-0062",
+    "MLE-0293"
    ],
    "candidates": [
     "MLE-0052",
+    "MLE-0062",
+    "MLE-0293",
     "AMB-0123",
     "IMP-0026",
     "MEC-0205",
@@ -16903,11 +17562,14 @@
     "melee_swing_heavy"
    ],
    "current": [
-    "MLE-0052",
-    "AMB-0124"
+    "MLE-0228",
+    "MLE-0204",
+    "MLE-0294"
    ],
    "candidates": [
     "MLE-0052",
+    "MLE-0204",
+    "MLE-0294",
     "AMB-0124",
     "AMB-0123",
     "AMB-0125",
@@ -16984,10 +17646,20 @@
     "melee_blunt_hit"
    ],
    "current": [
-    "IMP-0546"
+    "IMP-0248",
+    "IMP-0551",
+    "IMP-0486",
+    "IMP-0125",
+    "IMP-0549",
+    "IMP-0491"
    ],
    "candidates": [
+    "IMP-0248",
+    "IMP-0551",
+    "IMP-0486",
     "IMP-0546",
+    "IMP-0549",
+    "IMP-0491",
     "IMP-0388",
     "IMP-0547",
     "AMB-0242",
@@ -17064,9 +17736,20 @@
     "melee_blunt_hit"
    ],
    "current": [
-    "ITM-0117"
+    "IMP-0125",
+    "IMP-0331",
+    "IMP-0487",
+    "IMP-0248",
+    "IMP-0336",
+    "IMP-0484"
    ],
    "candidates": [
+    "IMP-0125",
+    "IMP-0331",
+    "IMP-0487",
+    "IMP-0248",
+    "IMP-0336",
+    "IMP-0484",
     "ITM-0117",
     "ITM-0187",
     "MLE-0227",
@@ -17142,10 +17825,14 @@
     "melee_swing_light"
    ],
    "current": [
-    "MLE-0073"
+    "MLE-0073",
+    "MLE-0241",
+    "MLE-0296"
    ],
    "candidates": [
     "MLE-0073",
+    "MLE-0241",
+    "MLE-0296",
     "MLE-0232",
     "AMB-0290",
     "AMB-0301",
@@ -17220,10 +17907,14 @@
     "melee_swing_light"
    ],
    "current": [
-    "MLE-0073"
+    "MLE-0074",
+    "MLE-0242",
+    "MLE-0297"
    ],
    "candidates": [
     "MLE-0073",
+    "MLE-0242",
+    "MLE-0297",
     "MLE-0232",
     "AMB-0290",
     "AMB-0301",
@@ -17298,10 +17989,14 @@
     "melee_swing_heavy"
    ],
    "current": [
-    "MLE-0080"
+    "MLE-0091",
+    "MLE-0242",
+    "MLE-0298"
    ],
    "candidates": [
     "MLE-0080",
+    "MLE-0242",
+    "MLE-0298",
     "MLE-0232",
     "ELC-0266",
     "ELC-0267",
@@ -17378,9 +18073,16 @@
     "melee_blunt_hit"
    ],
    "current": [
-    "MLE-0109"
+    "MLE-0296",
+    "MLE-0115",
+    "MLE-0297",
+    "MLE-0114"
    ],
    "candidates": [
+    "MLE-0296",
+    "MLE-0115",
+    "MLE-0297",
+    "MLE-0114",
     "MLE-0109",
     "IMP-0576",
     "AMB-0097",
@@ -17458,9 +18160,16 @@
     "melee_blunt_hit"
    ],
    "current": [
-    "MLE-0112"
+    "MLE-0298",
+    "MLE-0118",
+    "IMP-0477",
+    "MLE-0296"
    ],
    "candidates": [
+    "MLE-0298",
+    "MLE-0118",
+    "IMP-0477",
+    "MLE-0296",
     "MLE-0112",
     "ELC-0266",
     "ELC-0267",

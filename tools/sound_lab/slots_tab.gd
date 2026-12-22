@@ -201,7 +201,7 @@ func _build_details() -> void:
 	var volume := HBoxContainer.new()
 	box.add_child(volume)
 	volume.add_child(SoundLabTheme.label("音量"))
-	_volume_slider = SoundLabTheme.slider(-24.0, 12.0, 0.5, "拖動立刻改變音量")
+	_volume_slider = SoundLabTheme.slider(-24.0, 12.0, 0.1, "拖動立刻改變音量")
 	_volume_slider.value_changed.connect(_on_volume_changed)
 	volume.add_child(_volume_slider)
 	_volume_value = SoundLabTheme.label("")

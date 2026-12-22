@@ -353,8 +353,73 @@ def energy_wake(r, n):
     return finish(place(0.42, (clunk(r, 0.85), 0.0, 1.0), (w, 0.03, 0.4), (relay(r), 0.11, 0.35)), 0.3, 50)
 
 
+# ---- 近戰武器的動力層（疊在錄音上用）；揮砍聲在出手那一刻播，所以頂點都在 40 毫秒內 ----
+
+def passing(s: float, top: float, tail: float) -> np.ndarray:
+    """東西從面前掃過去的音量：很快到頂，再收掉。"""
+    t = t_axis(s)
+    return np.minimum(1.0, t / top) ** 1.5 * np.exp(-np.maximum(0.0, t - top) / tail)
+
+
+def heat_sweep(r, n):
+    """熱能刀掃過：被烤熱的空氣翻動，帶一點火星。後兩個是重斬，更低更長。"""
+    heavy = n >= 2
+    s = 0.46 if heavy else 0.3
+    air = band_noise(r, s, 320 if heavy else 450, 2100 if heavy else 2800, 9.0) * (0.7 + 0.3 * lowpass(r.standard_normal(int(s * SR)), 45) * 8)
+    return finish(place(s, (air * passing(s, 0.035, 0.12 if heavy else 0.075), 0.0, 1.0), (crackle(r, s, 160, 1800, 6000, 0.12), 0.02, 0.18)), 0.4, 60)
+
+
+def arc_sweep(r, n):
+    """離子戟掃過：電弧跟著 120 Hz 抖，掃到面前最亮。後兩個是重斬，頂點炸一下。"""
+    heavy = n >= 2
+    s = 0.5 if heavy else 0.3
+    t = t_axis(s)
+    arc = crackle(r, s, 2200, 700, 4800, 9.0) * (0.5 + 0.5 * (np.sin(2 * np.pi * 120 * t) > 0)) * passing(s, 0.04, 0.1 if heavy else 0.06)
+    buzz = lowpass(np.sign(np.sin(2 * np.pi * jitter(r, 118, 0.05) * t)), 1100) * passing(s, 0.04, 0.12 if heavy else 0.07)
+    parts = [(arc, 0.0, 0.9), (buzz, 0.0, 0.4)]
+    if heavy:
+        parts += [(click(r, 0.006, 700), 0.03, 0.9), (sweep(0.25, 130, 55, 0.07), 0.03, 0.9)]
+    return finish(place(s, *parts), 0.6, 60)
+
+
+def oil_ram(r, n):
+    """液壓推動：閥門打開，油壓把錘頭推出去。後兩個是重招，更低更長。"""
+    heavy = n >= 2
+    s = 0.5 if heavy else 0.34
+    oil = band_noise(r, s, 130, 950, 9.0) * passing(s, 0.03, 0.14 if heavy else 0.09)
+    return finish(place(s, (clunk(r, 0.7 if heavy else 0.85), 0.0, 0.7), (oil, 0.0, 1.0), (sweep(s, 88 if heavy else 105, 44, 0.16 if heavy else 0.1, 0.01), 0.0, 1.0),
+                        (band_noise(r, 0.12, 1400, 4200, 0.03, 0.004), s * 0.45, 0.16)), 0.5, 60)
+
+
+def line_snap(r, n):
+    """單分子線甩到底：線尾超過音速的一下脆響，後面跟著很短的街道回聲。"""
+    crack = band_noise(r, 0.05, 900, 6000, 0.006, 0.0002) + 0.6 * click(r, 0.05, 1500)
+    return finish(place(0.2, (crack, 0.0, 1.0), (lowpass(crack, 2600), 0.038, 0.22), (lowpass(crack, 1600), 0.081, 0.12)), 0.8, 40)
+
+
 LOOPS = {"lamp_loop": lamp_loop, "neon_loop": neon_loop, "rotor_loop": rotor_loop, "blade_loop": blade_loop,
          "dagger_loop": dagger_loop, "glaive_loop": glaive_loop, "maul_loop": maul_loop, "whip_loop": whip_loop}
+def ricochet(r, n):
+    """跳彈：彈頭擦過硬物的一下脆響，變形的彈頭翻滾著飛走，嗡鳴一路往下掉。"""
+    s = 0.34 + 0.03 * n
+    t = t_axis(s)
+    f = 900 + (2300 + 260 * n) * np.exp(-t / (0.16 + 0.02 * n))
+    tumble = 0.55 + 0.45 * np.sin(2 * np.pi * np.cumsum(np.linspace(62 + 7 * n, 34, len(t))) / SR)
+    whirr = (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.35 * np.sin(2 * np.pi * np.cumsum(f * 2.03) / SR)) * tumble * np.exp(-t / 0.13)
+    air = band_noise(r, s, 1200, 5000, 7.0) * tumble * np.exp(-t / 0.1)
+    return finish(place(s, (click(r, 0.004, 1500), 0.0, 1.0), (whirr, 0.004, 0.34), (air, 0.004, 0.16)), 0.4, 60)
+
+
+def power_drop(r, n):
+    """機體斷電：接點跳開，馬達的轉速往下掉，帶著鐵殼一起抖到停。"""
+    s = 0.6 + 0.05 * n
+    t = t_axis(s)
+    f = 70 + (330 + 45 * n) * np.exp(-t / 0.17)
+    spin = whine(s, f, (1.0, 0.6, 0.45, 0.25)) * np.exp(-t / 0.24) * (0.75 + 0.25 * np.sin(2 * np.pi * np.cumsum(np.linspace(34, 9, len(t))) / SR))
+    return finish(place(s, (relay(r), 0.0, 0.9), (spin, 0.004, 0.6), (crackle(r, s, 45, 1500, 5000, 0.2), 0.02, 0.2)), 0.8, 90)
+
+
+SWEEPS = {"heat_sweep", "arc_sweep", "oil_ram"}  # 從面前掃過去的聲音：頂點在 40 毫秒內，不是一碰就響
 # 名稱 → (變體數, 函式, 素材分類)
 RECIPES = {**{k: (1, f, "ELC") for k, f in LOOPS.items()}, "rotor_loop": (1, rotor_loop, "MEC"), "maul_loop": (1, maul_loop, "MEC"),
            "servo_charge": (3, servo_charge, "MEC"), "barrel_pass": (4, barrel_pass, "MEC"), "panel_switch": (3, panel_switch, "MEC"),
@@ -364,7 +429,9 @@ RECIPES = {**{k: (1, f, "ELC") for k, f in LOOPS.items()}, "rotor_loop": (1, rot
            "breaker_on": (1, breaker_on, "ELC"), "pulse_wave": (2, pulse_wave, "ELC"), "pay_phone_key": (3, pay_phone_key, "ELC"),
            "handset_murmur": (2, handset_murmur, "ELC"), "rail_shot": (3, rail_shot, "ELC"), "cutter_shot": (4, cutter_shot, "ELC"),
            "cell_out": (2, cell_out, "RLD"), "cell_in": (2, cell_in, "RLD"), "cell_charge": (2, cell_charge, "RLD"),
-           "dead_trigger": (3, dead_trigger, "RLD"), "energy_wake": (2, energy_wake, "RLD")}
+           "dead_trigger": (3, dead_trigger, "RLD"), "energy_wake": (2, energy_wake, "RLD"),
+           "heat_sweep": (4, heat_sweep, "MLE"), "arc_sweep": (4, arc_sweep, "MLE"), "oil_ram": (4, oil_ram, "MLE"), "line_snap": (3, line_snap, "MLE"),
+           "ricochet": (4, ricochet, "IMP"), "power_drop": (3, power_drop, "MEC")}
 
 
 def render(name: str, n: int) -> np.ndarray:

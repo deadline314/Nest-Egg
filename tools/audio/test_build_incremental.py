@@ -9,6 +9,8 @@ from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import numpy as np  # noqa: E402
+
 import build_audio as build  # noqa: E402
 
 
@@ -137,6 +139,32 @@ class OnlyFlagTest(unittest.TestCase):
                 (Path(folder) / name).touch()
             stale = build.stale_outputs(Path(folder), ["shot"], {"shot_01.ogg"})
         self.assertEqual([p.name for p in stale], ["shot_02.ogg", "shot_02_x125.ogg"])
+
+
+class SoftenPeaksTest(unittest.TestCase):
+    def test_a_spike_is_flattened_without_changing_the_order_or_the_ceiling(self):
+        x = np.array([0.0, 0.1, 0.2, 1.0, -0.2, -0.1], dtype=np.float32)
+        y = build.soften_peaks(x, 8.0)
+        self.assertAlmostEqual(float(np.abs(y).max()), 1.0, places=5)
+        self.assertGreater(float(y[2]), 0.4, "the body comes up against the spike")
+        self.assertTrue(np.all(np.diff(y[:4]) > 0) and y[4] == -y[2], "monotonic and symmetric")
+
+    def test_silence_stays_silence(self):
+        self.assertFalse(build.soften_peaks(np.zeros(8, dtype=np.float32), 8.0).any())
+
+
+class WrapTest(unittest.TestCase):
+    def test_a_layered_mix_is_wrapped_into_a_loop_after_mixing(self):
+        sr = build.lib.SR
+        mix = np.linspace(-0.5, 0.5, sr, dtype=np.float32)  # 頭尾差很多：不收尾就會有喀聲
+        spec = {"wrap_ms": 200.0, "target_db": -20.0, "gain_db": 0.0}
+        original, build.mix_layers = build.mix_layers, lambda job: mix
+        try:
+            out = build.render_job({"layers": [{}, {}], "spec": spec})
+        finally:
+            build.mix_layers = original
+        self.assertEqual(len(out), sr - int(sr * 0.2))
+        self.assertLess(abs(float(out[0] - out[-1])), 0.01)
 
 
 if __name__ == "__main__":

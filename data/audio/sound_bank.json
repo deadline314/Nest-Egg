@@ -3,24 +3,36 @@
  "sounds": {
   "reload_start": {
    "files": [
-    "res://audio/sfx/reload_start_pistol_01.ogg"
+    "res://audio/sfx/reload_start_pistol_01.ogg",
+    "res://audio/sfx/reload_start_pistol_02.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-gun-handling",
+    "oga_87-clickety-clips"
+   ],
+   "volume_db": -0.7
   },
   "reload_mid": {
    "files": [
-    "res://audio/sfx/reload_mid_pistol_01.ogg"
+    "res://audio/sfx/reload_mid_pistol_01.ogg",
+    "res://audio/sfx/reload_mid_pistol_02.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-gun-handling",
+    "oga_87-clickety-clips"
+   ],
+   "volume_db": -0.8
   },
   "reload_done": {
    "files": [
-    "res://audio/sfx/reload_done_pistol_01.ogg"
+    "res://audio/sfx/reload_done_pistol_01.ogg",
+    "res://audio/sfx/reload_done_pistol_02.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-gun-handling",
+    "oga_87-clickety-clips"
+   ],
+   "volume_db": 4.3
   },
   "empty": {
    "files": [
@@ -32,121 +44,161 @@
   "shot_pistol": {
    "files": [
     "res://audio/sfx/shot_pistol_01.ogg",
-    "res://audio/sfx/shot_pistol_02.ogg"
+    "res://audio/sfx/shot_pistol_02.ogg",
+    "res://audio/sfx/shot_pistol_03.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 2.5,
+   "pack": [
+    "oga_bub-block-sound-effects",
+    "oga_the-free-firearm-sound-library"
+   ],
+   "volume_db": 2.4,
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
      "res://audio/sfx/shot_pistol_01_x125.ogg",
-     "res://audio/sfx/shot_pistol_02_x125.ogg"
+     "res://audio/sfx/shot_pistol_02_x125.ogg",
+     "res://audio/sfx/shot_pistol_03_x125.ogg"
     ],
     "1.5": [
      "res://audio/sfx/shot_pistol_01_x150.ogg",
-     "res://audio/sfx/shot_pistol_02_x150.ogg"
+     "res://audio/sfx/shot_pistol_02_x150.ogg",
+     "res://audio/sfx/shot_pistol_03_x150.ogg"
     ],
     "2.0": [
      "res://audio/sfx/shot_pistol_01_x200.ogg",
-     "res://audio/sfx/shot_pistol_02_x200.ogg"
+     "res://audio/sfx/shot_pistol_02_x200.ogg",
+     "res://audio/sfx/shot_pistol_03_x200.ogg"
     ]
-   }
+   },
+   "note": "NE-576：真的 9 毫米近錄，三發各自不同；加街道尾音和一點胸口的低頻"
   },
   "shot_rifle": {
    "files": [
     "res://audio/sfx/shot_rifle_01.ogg",
-    "res://audio/sfx/shot_rifle_02.ogg"
+    "res://audio/sfx/shot_rifle_02.ogg",
+    "res://audio/sfx/shot_rifle_03.ogg"
    ],
-   "pack": "clips_sfx",
+   "pack": [
+    "oga_bub-block-sound-effects",
+    "oga_the-free-firearm-sound-library"
+   ],
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
      "res://audio/sfx/shot_rifle_01_x125.ogg",
-     "res://audio/sfx/shot_rifle_02_x125.ogg"
+     "res://audio/sfx/shot_rifle_02_x125.ogg",
+     "res://audio/sfx/shot_rifle_03_x125.ogg"
     ],
     "1.5": [
      "res://audio/sfx/shot_rifle_01_x150.ogg",
-     "res://audio/sfx/shot_rifle_02_x150.ogg"
+     "res://audio/sfx/shot_rifle_02_x150.ogg",
+     "res://audio/sfx/shot_rifle_03_x150.ogg"
     ],
     "2.0": [
      "res://audio/sfx/shot_rifle_01_x200.ogg",
-     "res://audio/sfx/shot_rifle_02_x200.ogg"
+     "res://audio/sfx/shot_rifle_02_x200.ogg",
+     "res://audio/sfx/shot_rifle_03_x200.ogg"
     ]
    },
-   "volume_db": 6.0
+   "volume_db": 2.9,
+   "note": "NE-576：真的 5.56 毫米單發，爆音加低頻推力與短尾；一扣就響，原本晚 36 毫秒"
   },
   "shot_smg": {
    "files": [
     "res://audio/sfx/shot_smg_01.ogg",
     "res://audio/sfx/shot_smg_02.ogg",
-    "res://audio/sfx/shot_smg_03.ogg"
+    "res://audio/sfx/shot_smg_03.ogg",
+    "res://audio/sfx/shot_smg_04.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 7.0,
+   "pack": [
+    "oga_bub-block-sound-effects",
+    "oga_the-free-firearm-sound-library"
+   ],
+   "volume_db": 1.1,
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
      "res://audio/sfx/shot_smg_01_x125.ogg",
      "res://audio/sfx/shot_smg_02_x125.ogg",
-     "res://audio/sfx/shot_smg_03_x125.ogg"
+     "res://audio/sfx/shot_smg_03_x125.ogg",
+     "res://audio/sfx/shot_smg_04_x125.ogg"
     ],
     "1.5": [
      "res://audio/sfx/shot_smg_01_x150.ogg",
      "res://audio/sfx/shot_smg_02_x150.ogg",
-     "res://audio/sfx/shot_smg_03_x150.ogg"
+     "res://audio/sfx/shot_smg_03_x150.ogg",
+     "res://audio/sfx/shot_smg_04_x150.ogg"
     ],
     "2.0": [
      "res://audio/sfx/shot_smg_01_x200.ogg",
      "res://audio/sfx/shot_smg_02_x200.ogg",
-     "res://audio/sfx/shot_smg_03_x200.ogg"
+     "res://audio/sfx/shot_smg_03_x200.ogg",
+     "res://audio/sfx/shot_smg_04_x200.ogg"
     ]
-   }
+   },
+   "note": "NE-576：真的 9 毫米衝鋒槍單發，四個變體；尾音短，連射時一發一發分得開"
   },
   "shot_spread": {
    "files": [
     "res://audio/sfx/shot_spread_01.ogg",
-    "res://audio/sfx/shot_spread_02.ogg"
+    "res://audio/sfx/shot_spread_02.ogg",
+    "res://audio/sfx/shot_spread_03.ogg"
    ],
-   "pack": "oga_action-gameshmup-sfx-pack",
-   "volume_db": 1.0,
+   "pack": [
+    "oga_sci-fi-sounds",
+    "oga_the-free-firearm-sound-library"
+   ],
+   "volume_db": 2.5,
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
      "res://audio/sfx/shot_spread_01_x125.ogg",
-     "res://audio/sfx/shot_spread_02_x125.ogg"
+     "res://audio/sfx/shot_spread_02_x125.ogg",
+     "res://audio/sfx/shot_spread_03_x125.ogg"
     ],
     "1.5": [
      "res://audio/sfx/shot_spread_01_x150.ogg",
-     "res://audio/sfx/shot_spread_02_x150.ogg"
+     "res://audio/sfx/shot_spread_02_x150.ogg",
+     "res://audio/sfx/shot_spread_03_x150.ogg"
     ],
     "2.0": [
      "res://audio/sfx/shot_spread_01_x200.ogg",
-     "res://audio/sfx/shot_spread_02_x200.ogg"
+     "res://audio/sfx/shot_spread_02_x200.ogg",
+     "res://audio/sfx/shot_spread_03_x200.ogg"
     ]
-   }
+   },
+   "note": "NE-576：真的 12 號霰彈，寬的爆音加低頻，0.7 秒內收完，不蓋住下一發"
   },
   "shot_launcher": {
    "files": [
     "res://audio/sfx/shot_launcher_01.ogg",
-    "res://audio/sfx/shot_launcher_02.ogg"
+    "res://audio/sfx/shot_launcher_02.ogg",
+    "res://audio/sfx/shot_launcher_03.ogg"
    ],
-   "pack": "fs_cc0-gunshots-heavy",
-   "volume_db": 3.5,
+   "pack": [
+    "fs_cc0-gunshots-heavy",
+    "oga_steam-release-sounds"
+   ],
+   "volume_db": 0.6,
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
      "res://audio/sfx/shot_launcher_01_x125.ogg",
-     "res://audio/sfx/shot_launcher_02_x125.ogg"
+     "res://audio/sfx/shot_launcher_02_x125.ogg",
+     "res://audio/sfx/shot_launcher_03_x125.ogg"
     ],
     "1.5": [
      "res://audio/sfx/shot_launcher_01_x150.ogg",
-     "res://audio/sfx/shot_launcher_02_x150.ogg"
+     "res://audio/sfx/shot_launcher_02_x150.ogg",
+     "res://audio/sfx/shot_launcher_03_x150.ogg"
     ],
     "2.0": [
      "res://audio/sfx/shot_launcher_01_x200.ogg",
-     "res://audio/sfx/shot_launcher_02_x200.ogg"
+     "res://audio/sfx/shot_launcher_02_x200.ogg",
+     "res://audio/sfx/shot_launcher_03_x200.ogg"
     ]
-   }
+   },
+   "note": "NE-576：空管的「咚」，後面推出去的低頻和氣體；三個變體"
   },
   "shot_railgun": {
    "files": [
@@ -211,166 +263,271 @@
   "shot_cannon": {
    "files": [
     "res://audio/sfx/shot_cannon_01.ogg",
-    "res://audio/sfx/shot_cannon_02.ogg"
+    "res://audio/sfx/shot_cannon_02.ogg",
+    "res://audio/sfx/shot_cannon_03.ogg"
    ],
-   "pack": "kenney_sci-fi-sounds",
-   "volume_db": 2.0,
+   "pack": [
+    "fs_cc0-gunshots-heavy",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_sci-fi-sounds"
+   ],
+   "volume_db": 3.2,
    "choke_ms": 70.0,
    "speed_files": {
     "1.25": [
      "res://audio/sfx/shot_cannon_01_x125.ogg",
-     "res://audio/sfx/shot_cannon_02_x125.ogg"
+     "res://audio/sfx/shot_cannon_02_x125.ogg",
+     "res://audio/sfx/shot_cannon_03_x125.ogg"
     ],
     "1.5": [
      "res://audio/sfx/shot_cannon_01_x150.ogg",
-     "res://audio/sfx/shot_cannon_02_x150.ogg"
+     "res://audio/sfx/shot_cannon_02_x150.ogg",
+     "res://audio/sfx/shot_cannon_03_x150.ogg"
     ],
     "2.0": [
      "res://audio/sfx/shot_cannon_01_x200.ogg",
-     "res://audio/sfx/shot_cannon_02_x200.ogg"
+     "res://audio/sfx/shot_cannon_02_x200.ogg",
+     "res://audio/sfx/shot_cannon_03_x200.ogg"
     ]
-   }
+   },
+   "note": "NE-576：大口徑砲聲，低頻最重，後面機構退殼一下；0.24 秒一發也分得開"
   },
   "shot_enemy": {
    "files": [
-    "res://audio/sfx/shot_enemy_01.ogg"
+    "res://audio/sfx/shot_enemy_01.ogg",
+    "res://audio/sfx/shot_enemy_02.ogg",
+    "res://audio/sfx/shot_enemy_03.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 1.5,
-   "bus": "SFXEnemy"
+   "pack": [
+    "oga_bub-block-sound-effects",
+    "oga_the-free-firearm-sound-library"
+   ],
+   "volume_db": -0.1,
+   "bus": "SFXEnemy",
+   "note": "NE-576：真的 7.62 步槍，三發各自不同；和玩家的步槍不同槍，聽得出是對面開的"
   },
   "shot_enemy_sniper": {
    "files": [
-    "res://audio/sfx/shot_enemy_sniper_01.ogg"
+    "res://audio/sfx/shot_enemy_sniper_01.ogg",
+    "res://audio/sfx/shot_enemy_sniper_02.ogg",
+    "res://audio/sfx/shot_enemy_sniper_03.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 2.0,
-   "bus": "SFXEnemy"
+   "pack": [
+    "oga_sci-fi-sounds",
+    "oga_the-free-firearm-sound-library"
+   ],
+   "volume_db": -0.0,
+   "bus": "SFXEnemy",
+   "note": "NE-576：栓動步槍的尖爆裂，加一秒的長尾；兩個變體"
   },
   "shot_enemy_heavy": {
    "files": [
     "res://audio/sfx/shot_enemy_heavy_01.ogg",
-    "res://audio/sfx/shot_enemy_heavy_02.ogg"
+    "res://audio/sfx/shot_enemy_heavy_02.ogg",
+    "res://audio/sfx/shot_enemy_heavy_03.ogg",
+    "res://audio/sfx/shot_enemy_heavy_04.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0,
-   "bus": "SFXEnemy"
+   "pack": [
+    "oga_bub-block-sound-effects",
+    "oga_the-free-firearm-sound-library"
+   ],
+   "volume_db": 1.9,
+   "bus": "SFXEnemy",
+   "note": "NE-576：7.62 口徑長彈，四發各自不同，短尾，連射不會糊在一起"
   },
   "shot_enemy_turret": {
    "files": [
-    "res://audio/sfx/shot_enemy_turret_01.ogg"
+    "res://audio/sfx/shot_enemy_turret_01.ogg",
+    "res://audio/sfx/shot_enemy_turret_02.ogg",
+    "res://audio/sfx/shot_enemy_turret_03.ogg"
    ],
-   "pack": "oga_gunshot-sound-effect",
-   "volume_db": -3.0,
-   "bus": "SFXEnemy"
+   "pack": [
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_the-free-firearm-sound-library",
+    "synth_devices"
+   ],
+   "volume_db": 0.3,
+   "bus": "SFXEnemy",
+   "note": "NE-576：固定砲台：槍聲、鐵架震動、馬達轉一格；三個變體"
   },
   "reload_start_pistol": {
    "files": [
-    "res://audio/sfx/reload_start_pistol_01.ogg"
+    "res://audio/sfx/reload_start_pistol_01.ogg",
+    "res://audio/sfx/reload_start_pistol_02.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-gun-handling",
+    "oga_87-clickety-clips"
+   ],
+   "volume_db": -0.7,
+   "note": "NE-576：按下退匣鈕、彈匣滑出，0.15 秒內；加一點握把的低音，不再只有高頻"
   },
   "reload_mid_pistol": {
    "files": [
-    "res://audio/sfx/reload_mid_pistol_01.ogg"
+    "res://audio/sfx/reload_mid_pistol_01.ogg",
+    "res://audio/sfx/reload_mid_pistol_02.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-gun-handling",
+    "oga_87-clickety-clips"
+   ],
+   "volume_db": -0.8,
+   "note": "NE-576：彈匣推進去再拍到底，和退匣同一把槍；起音對上動作"
   },
   "reload_done_pistol": {
    "files": [
-    "res://audio/sfx/reload_done_pistol_01.ogg"
+    "res://audio/sfx/reload_done_pistol_01.ogg",
+    "res://audio/sfx/reload_done_pistol_02.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-gun-handling",
+    "oga_87-clickety-clips"
+   ],
+   "volume_db": 4.3,
+   "note": "NE-576：滑套往前回位，短而實；切掉 7.5 kHz 以上，加本體"
   },
   "reload_start_rifle": {
    "files": [
-    "res://audio/sfx/reload_start_rifle_01.ogg"
+    "res://audio/sfx/reload_start_rifle_01.ogg",
+    "res://audio/sfx/reload_start_rifle_02.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-gun-handling",
+    "oga_27-metal-audio-samples-sfx"
+   ],
+   "volume_db": -0.3,
+   "note": "NE-576：長彈匣前傾退出，和衝鋒槍分開；一碰就響"
   },
   "reload_mid_rifle": {
    "files": [
-    "res://audio/sfx/reload_mid_rifle_01.ogg"
+    "res://audio/sfx/reload_mid_rifle_01.ogg",
+    "res://audio/sfx/reload_mid_rifle_02.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-gun-handling",
+    "oga_27-metal-audio-samples-sfx"
+   ],
+   "volume_db": -0.7,
+   "note": "NE-576：長彈匣勾住再扣到底；原本 0.09 秒後才響"
   },
   "reload_done_rifle": {
    "files": [
-    "res://audio/sfx/reload_done_rifle_01.ogg"
+    "res://audio/sfx/reload_done_rifle_01.ogg",
+    "res://audio/sfx/reload_done_rifle_02.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-gun-handling",
+    "oga_27-metal-audio-samples-sfx"
+   ],
+   "volume_db": -5.6,
+   "note": "NE-576：拉槍機到底再放開，兩下分明"
   },
   "reload_start_smg": {
    "files": [
-    "res://audio/sfx/reload_start_smg_01.ogg"
+    "res://audio/sfx/reload_start_smg_01.ogg",
+    "res://audio/sfx/reload_start_smg_02.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-gun-handling",
+    "oga_87-clickety-clips"
+   ],
+   "volume_db": 0.6,
+   "note": "NE-576：鐵皮彈匣退出，比步槍輕；不再和步槍共用"
   },
   "reload_mid_smg": {
    "files": [
-    "res://audio/sfx/reload_mid_smg_01.ogg"
+    "res://audio/sfx/reload_mid_smg_01.ogg",
+    "res://audio/sfx/reload_mid_smg_02.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-gun-handling",
+    "oga_87-clickety-clips"
+   ],
+   "volume_db": -0.5,
+   "note": "NE-576：細長的鐵彈匣插進握把；不再和步槍共用"
   },
   "reload_done_smg": {
    "files": [
-    "res://audio/sfx/reload_done_smg_01.ogg"
+    "res://audio/sfx/reload_done_smg_01.ogg",
+    "res://audio/sfx/reload_done_smg_02.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0
+   "pack": "fs_cc0-gun-handling",
+   "volume_db": -1.7,
+   "note": "NE-576：拉柄一下，0.2 秒；比步槍短而輕"
   },
   "reload_start_shotgun": {
    "files": [
-    "res://audio/sfx/reload_start_shotgun_01.ogg"
+    "res://audio/sfx/reload_start_shotgun_01.ogg",
+    "res://audio/sfx/reload_start_shotgun_02.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0
+   "pack": [
+    "oga_87-clickety-clips",
+    "oga_shotgun-reload-sound-effects"
+   ],
+   "volume_db": -3.8,
+   "note": "NE-576：第一顆霰彈：放上、推進彈倉兩個動作"
   },
   "reload_mid_shotgun": {
    "files": [
-    "res://audio/sfx/reload_mid_shotgun_01.ogg"
+    "res://audio/sfx/reload_mid_shotgun_01.ogg",
+    "res://audio/sfx/reload_mid_shotgun_02.ogg",
+    "res://audio/sfx/reload_mid_shotgun_03.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0
+   "pack": [
+    "oga_87-clickety-clips",
+    "oga_shotgun-reload-sound-effects"
+   ],
+   "volume_db": -4.3,
+   "note": "NE-576：一顆一顆塞，三個變體取自不同的一顆"
   },
   "reload_done_shotgun": {
    "files": [
-    "res://audio/sfx/reload_done_shotgun_01.ogg"
+    "res://audio/sfx/reload_done_shotgun_01.ogg",
+    "res://audio/sfx/reload_done_shotgun_02.ogg",
+    "res://audio/sfx/reload_done_shotgun_03.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-gun-handling",
+    "oga_gun-reload-sounds"
+   ],
+   "volume_db": 0.2,
+   "note": "NE-576：泵動往後再往前，兩下；補了中頻的鐵件，三個變體"
   },
   "reload_start_heavy": {
    "files": [
     "res://audio/sfx/reload_start_heavy_01.ogg",
     "res://audio/sfx/reload_start_heavy_02.ogg"
    ],
-   "pack": "oga_mechanical-sounds",
-   "volume_db": 0.0
+   "pack": [
+    "oga_27-metal-audio-samples-sfx",
+    "oga_87-clickety-clips"
+   ],
+   "volume_db": 0.6,
+   "note": "NE-576：先解扣，再掀開彈艙蓋；重鐵件，一開始就響"
   },
   "reload_mid_heavy": {
    "files": [
     "res://audio/sfx/reload_mid_heavy_01.ogg",
     "res://audio/sfx/reload_mid_heavy_02.ogg"
    ],
-   "pack": "oga_mechanical-sounds",
-   "volume_db": 0.0
+   "pack": [
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx"
+   ],
+   "volume_db": 0.5,
+   "note": "NE-576：大彈體滑進去，卡到底一下；原本 0.3 秒後才響"
   },
   "reload_done_heavy": {
    "files": [
     "res://audio/sfx/reload_done_heavy_01.ogg",
     "res://audio/sfx/reload_done_heavy_02.ogg"
    ],
-   "pack": "oga_mechanical-sounds",
-   "volume_db": 0.0
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_80-cc0-rpg-sfx"
+   ],
+   "volume_db": 2.5,
+   "note": "NE-576：彈艙蓋扣上，再鎖死一下"
   },
   "reload_start_energy": {
    "files": [
@@ -401,17 +558,28 @@
   },
   "empty_ballistic": {
    "files": [
-    "res://audio/sfx/empty_ballistic_01.ogg"
+    "res://audio/sfx/empty_ballistic_01.ogg",
+    "res://audio/sfx/empty_ballistic_02.ogg",
+    "res://audio/sfx/empty_ballistic_03.ogg"
    ],
-   "pack": "oga_87-clickety-clips",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-gun-handling",
+    "oga_87-clickety-clips"
+   ],
+   "volume_db": -1.2,
+   "note": "NE-576：擊錘真的落空的錄音；三個變體，連按不會一直同一聲"
   },
   "empty_heavy": {
    "files": [
-    "res://audio/sfx/empty_heavy_01.ogg"
+    "res://audio/sfx/empty_heavy_01.ogg",
+    "res://audio/sfx/empty_heavy_02.ogg"
    ],
-   "pack": "oga_16-button-clicks",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-gun-handling",
+    "oga_87-clickety-clips"
+   ],
+   "volume_db": 1.2,
+   "note": "NE-576：重型擊發機構落空，低音明顯，按下就響"
   },
   "empty_energy": {
    "files": [
@@ -425,17 +593,28 @@
   },
   "equip_ballistic": {
    "files": [
-    "res://audio/sfx/equip_ballistic_01.ogg"
+    "res://audio/sfx/equip_ballistic_01.ogg",
+    "res://audio/sfx/equip_ballistic_02.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": -4.0
+   "pack": [
+    "fs_cc0-gun-handling",
+    "ia_red-library-guns-misc",
+    "oga_gun-reload-sound-effects"
+   ],
+   "volume_db": -3.5,
+   "note": "NE-576：背帶與布料先動，最後扣件一下；原本借用霰彈上膛"
   },
   "equip_heavy": {
    "files": [
-    "res://audio/sfx/equip_heavy_01.ogg"
+    "res://audio/sfx/equip_heavy_01.ogg",
+    "res://audio/sfx/equip_heavy_02.ogg"
    ],
-   "pack": "oga_87-clickety-clips",
-   "volume_db": -3.0
+   "pack": [
+    "ia_red-library-guns-misc",
+    "oga_27-metal-audio-samples-sfx"
+   ],
+   "volume_db": -5.4,
+   "note": "NE-576：重物上肩，背帶拉緊，鐵件落到肩上一下"
   },
   "equip_energy": {
    "files": [
@@ -449,60 +628,104 @@
   "melee_swing": {
    "files": [
     "res://audio/sfx/melee_swing_01.ogg",
-    "res://audio/sfx/melee_swing_02.ogg"
+    "res://audio/sfx/melee_swing_02.ogg",
+    "res://audio/sfx/melee_swing_03.ogg"
    ],
-   "pack": "fs_cc0-sword-cut",
-   "volume_db": -2.0
+   "pack": [
+    "fs_cc0-sword-cut",
+    "oga_swish-bamboo-stick-weapon-swhoshes"
+   ],
+   "volume_db": 0.5,
+   "note": "NE-576：短刀風聲，刀鋒的細聲加身體帶動的空氣；頂點對上出手，三個變體"
   },
   "melee_swing_heavy": {
    "files": [
-    "res://audio/sfx/melee_swing_heavy_01.ogg"
+    "res://audio/sfx/melee_swing_heavy_01.ogg",
+    "res://audio/sfx/melee_swing_heavy_02.ogg"
    ],
-   "pack": "oga_metal-interactions",
-   "volume_db": 0.0
+   "pack": "fs_cc0-sword-cut",
+   "volume_db": -0.9,
+   "note": "NE-576：更低更長的風聲，頂點對上出手，兩個變體"
   },
   "melee_hit": {
    "files": [
-    "res://audio/sfx/melee_hit_01.ogg"
+    "res://audio/sfx/melee_hit_01.ogg",
+    "res://audio/sfx/melee_hit_02.ogg",
+    "res://audio/sfx/melee_hit_03.ogg"
    ],
-   "pack": "oga_unleeched-sound-effects-pack",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-sword-cut",
+    "oga_impact",
+    "oga_punch"
+   ],
+   "volume_db": -1.4,
+   "note": "NE-576：刀切進防護衣：悶的本體加短的切入；三個變體，比原本小 3 dB"
   },
   "melee_hit_heavy": {
    "files": [
-    "res://audio/sfx/melee_hit_heavy_01.ogg"
+    "res://audio/sfx/melee_hit_heavy_01.ogg",
+    "res://audio/sfx/melee_hit_heavy_02.ogg",
+    "res://audio/sfx/melee_hit_heavy_03.ogg"
    ],
-   "pack": "fs_cc0-sword-cut",
-   "volume_db": 2.0
+   "pack": [
+    "fs_cc0-headshot",
+    "oga_impact",
+    "oga_punch"
+   ],
+   "volume_db": 2.1,
+   "note": "NE-576：深切，帶一點骨頭斷裂；收小到輕斬上面 3 dB"
   },
   "finisher": {
    "files": [
     "res://audio/sfx/finisher_01.ogg"
    ],
-   "pack": "oga_75-cc0-breaking-falling-hit-sfx",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-sword-cut",
+    "fs_cc0-sword-ring",
+    "oga_8-wet-squish-slurp-impacts",
+    "oga_impact"
+   ],
+   "volume_db": -2.0,
+   "note": "NE-576：刀進去、停一下、抽出來三個動作"
   },
   "hit": {
    "files": [
-    "res://audio/sfx/hit_01.ogg"
+    "res://audio/sfx/hit_01.ogg",
+    "res://audio/sfx/hit_02.ogg",
+    "res://audio/sfx/hit_03.ogg"
    ],
-   "pack": "oga_75-cc0-breaking-falling-hit-sfx",
-   "volume_db": 0.0
+   "pack": [
+    "oga_punch",
+    "synth_hits"
+   ],
+   "volume_db": 2.9,
+   "note": "NE-576：短促的悶擊加一個硬點，不帶木頭或金屬的音色；三個變體"
   },
   "hit_tail": {
    "files": [
     "res://audio/sfx/hit_tail_01.ogg",
-    "res://audio/sfx/hit_tail_02.ogg"
+    "res://audio/sfx/hit_tail_02.ogg",
+    "res://audio/sfx/hit_tail_03.ogg"
    ],
-   "pack": "kenney_impact-sounds",
-   "volume_db": -4.0
+   "pack": [
+    "oga_bub-block-sound-effects",
+    "oga_punch"
+   ],
+   "volume_db": -9.5,
+   "note": "NE-576：低頻一下，加一層 200 到 400 赫茲的悶擊，小喇叭也有東西；三個變體"
   },
   "mat_generic": {
    "files": [
-    "res://audio/sfx/mat_generic_01.ogg"
+    "res://audio/sfx/mat_generic_01.ogg",
+    "res://audio/sfx/mat_generic_02.ogg",
+    "res://audio/sfx/mat_generic_03.ogg"
    ],
-   "pack": "oga_100-cc0-metal-and-wood-sfx",
-   "volume_db": 0.0
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx"
+   ],
+   "volume_db": -1.4,
+   "note": "NE-576：中性的硬物撞擊，短；三個變體"
   },
   "mat_flesh": {
    "files": [
@@ -513,11 +736,13 @@
     "res://audio/sfx/mat_flesh_05.ogg"
    ],
    "pack": [
-    "oga_40-wet-towel-clubpoundhitattack-sounds",
+    "fs_cc0-kill-burst",
+    "oga_impact",
+    "oga_punch",
     "synth_hits"
    ],
-   "volume_db": 0.0,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+   "volume_db": -0.9,
+   "note": "NE-576：真的肉受擊的錄音加低頻悶擊，悶而濕，沒有高頻的硬點"
   },
   "mat_armor": {
    "files": [
@@ -528,11 +753,11 @@
     "res://audio/sfx/mat_armor_05.ogg"
    ],
    "pack": [
-    "oga_40-wet-towel-clubpoundhitattack-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx",
     "synth_hits"
    ],
-   "volume_db": 0.0,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+   "volume_db": 0.2,
+   "note": "NE-576：硬殼加陶瓷板敲裂的脆點，拿掉濕的那層；和肉身分得開"
   },
   "mat_metal": {
    "files": [
@@ -543,20 +768,23 @@
     "res://audio/sfx/mat_metal_05.ogg"
    ],
    "pack": [
-    "oga_metal-impact-sounds",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
     "synth_hits"
    ],
-   "volume_db": -3.5,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+   "volume_db": -2.8,
+   "note": "NE-576：鈑金的短促悶鏘，餘音 0.16 秒內收掉；峰值留出空間"
   },
   "mat_concrete": {
    "files": [
     "res://audio/sfx/mat_concrete_01.ogg",
     "res://audio/sfx/mat_concrete_02.ogg",
-    "res://audio/sfx/mat_concrete_03.ogg"
+    "res://audio/sfx/mat_concrete_03.ogg",
+    "res://audio/sfx/mat_concrete_04.ogg"
    ],
-   "pack": "oga_80-cc0-rpg-sfx",
-   "volume_db": 0.0
+   "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+   "volume_db": -6.9,
+   "note": "NE-576：混凝土崩一角，碎屑掉一點；一碰就響，原本最慢晚 0.13 秒"
   },
   "mat_glass": {
    "files": [
@@ -565,17 +793,25 @@
     "res://audio/sfx/mat_glass_03.ogg",
     "res://audio/sfx/mat_glass_04.ogg"
    ],
-   "pack": "oga_100-cc0-sfx",
-   "volume_db": 0.0
+   "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+   "volume_db": -1.7,
+   "note": "NE-576：厚玻璃挨一下，表面裂開但沒破；後面沒有碎片掉落，和全破分得開"
   },
   "mat_wood": {
    "files": [
     "res://audio/sfx/mat_wood_01.ogg",
     "res://audio/sfx/mat_wood_02.ogg",
-    "res://audio/sfx/mat_wood_03.ogg"
+    "res://audio/sfx/mat_wood_03.ogg",
+    "res://audio/sfx/mat_wood_04.ogg",
+    "res://audio/sfx/mat_wood_05.ogg"
    ],
-   "pack": "kenney_impact-sounds",
-   "volume_db": 0.0
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_100-cc0-sfx-2",
+    "oga_75-cc0-breaking-falling-hit-sfx"
+   ],
+   "volume_db": -3.9,
+   "note": "NE-576：厚木頭被打中的悶聲，加一小片木頭裂開；五個變體"
   },
   "mat_energy": {
    "files": [
@@ -585,16 +821,23 @@
     "res://audio/sfx/mat_energy_04.ogg"
    ],
    "pack": "synth_hits",
-   "volume_db": 0.0,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+   "volume_db": 0.2,
+   "note": "NE-576：電弧縮短，加護罩的一下悶震；和電擊人身的聲音分開"
   },
   "ricochet": {
    "files": [
     "res://audio/sfx/ricochet_01.ogg",
-    "res://audio/sfx/ricochet_02.ogg"
+    "res://audio/sfx/ricochet_02.ogg",
+    "res://audio/sfx/ricochet_03.ogg",
+    "res://audio/sfx/ricochet_04.ogg"
    ],
-   "pack": "oga_100-cc0-sfx",
-   "volume_db": -2.0
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "synth_devices"
+   ],
+   "volume_db": -2.2,
+   "note": "NE-576：彈頭擦過硬物，翻滾著飛走，音高一路往下；原本是玻璃碎片。目錄裡沒有真的跳彈，飛走那段用合成的"
   },
   "hit_weak": {
    "files": [
@@ -602,16 +845,27 @@
     "res://audio/sfx/hit_weak_02.ogg",
     "res://audio/sfx/hit_weak_03.ogg"
    ],
-   "pack": "synth_hits",
-   "volume_db": -6.0,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+   "pack": [
+    "oga_deep-bone-crackbreak-sfx",
+    "synth_hits"
+   ],
+   "volume_db": -5.0,
+   "note": "NE-576：外殼真的裂一下，保留高頻的亮點；聽得出打在要害"
   },
   "block": {
    "files": [
-    "res://audio/sfx/block_01.ogg"
+    "res://audio/sfx/block_01.ogg",
+    "res://audio/sfx/block_02.ogg",
+    "res://audio/sfx/block_03.ogg",
+    "res://audio/sfx/block_04.ogg"
    ],
-   "pack": "oga_20-sword-sound-effects-attacks-and-clashes",
-   "volume_db": -2.0
+   "pack": [
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_punch"
+   ],
+   "volume_db": -1.0,
+   "note": "NE-576：金屬架住，手臂吃到力；四個變體，原本是同一聲劍響"
   },
   "kill": {
    "files": [
@@ -620,9 +874,12 @@
     "res://audio/sfx/kill_03.ogg",
     "res://audio/sfx/kill_04.ogg"
    ],
-   "pack": "synth_hits",
-   "volume_db": 0.0,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+   "pack": [
+    "oga_deep-bone-crackbreak-sfx",
+    "synth_hits"
+   ],
+   "volume_db": -0.3,
+   "note": "NE-576：低頻照舊，補中頻的「斷」，小喇叭也聽得到擊殺；重心仍比命中低"
   },
   "explosion": {
    "files": [
@@ -631,35 +888,52 @@
     "res://audio/sfx/explosion_03.ogg"
    ],
    "pack": [
-    "oga_space-sound-effects",
-    "oga_tiny-naval-battle-sounds-set"
+    "oga_25-cc0-bang-firework-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_battle-at-sea",
+    "oga_chunky-explosion",
+    "oga_explosions-4",
+    "oga_sci-fi-sounds"
    ],
-   "volume_db": -3.0
+   "volume_db": -2.5,
+   "note": "NE-576：陸地爆炸分三層：真的爆裂、火球往外推、碎片落地；拿掉兩個水面爆炸，小 2 分貝，不頂到上限"
   },
   "explosion_small": {
    "files": [
     "res://audio/sfx/explosion_small_01.ogg",
-    "res://audio/sfx/explosion_small_02.ogg"
+    "res://audio/sfx/explosion_small_02.ogg",
+    "res://audio/sfx/explosion_small_03.ogg"
    ],
-   "pack": "oga_space-sound-effects",
-   "volume_db": -1.0
+   "pack": [
+    "oga_25-cc0-bang-firework-sfx",
+    "oga_sci-fi-sounds"
+   ],
+   "volume_db": -0.5,
+   "note": "NE-576：真的小型爆裂，加一下低頻；三個變體，原本是電玩合成"
   },
   "hurt": {
    "files": [
     "res://audio/sfx/hurt_01.ogg",
     "res://audio/sfx/hurt_02.ogg",
-    "res://audio/sfx/hurt_03.ogg"
+    "res://audio/sfx/hurt_03.ogg",
+    "res://audio/sfx/hurt_04.ogg",
+    "res://audio/sfx/hurt_05.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0,
-   "note": "BG-109：女性短痛呼，切掉開頭的空白"
+   "pack": "oga_female-hurt-grunts-groans",
+   "volume_db": 1.0,
+   "note": "NE-576：同一位配音的四次不同悶哼，再加一次較低的；收在 0.34 秒內，不拖成叫聲"
   },
   "death_player": {
    "files": [
     "res://audio/sfx/death_player_01.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-steps-land",
+    "fs_cc0-voice-female-effort",
+    "oga_female-hurt-grunts-groans"
+   ],
+   "volume_db": 0.5,
+   "note": "NE-576：一口氣洩掉，然後身體落地；受傷用不到的那一段"
   },
   "hurt_humanoid": {
    "files": [
@@ -667,19 +941,28 @@
     "res://audio/sfx/hurt_humanoid_02.ogg",
     "res://audio/sfx/hurt_humanoid_03.ogg",
     "res://audio/sfx/hurt_humanoid_04.ogg",
-    "res://audio/sfx/hurt_humanoid_05.ogg"
+    "res://audio/sfx/hurt_humanoid_05.ogg",
+    "res://audio/sfx/hurt_humanoid_06.ogg"
    ],
-   "pack": "oga_15-vocal-male-strainhurtpainjump-sounds",
-   "volume_db": -6.5,
-   "bus": "SFXEnemy"
+   "pack": "oga_male-dead-voice",
+   "volume_db": -4.3,
+   "bus": "SFXEnemy",
+   "note": "NE-576：同一個人的六次悶哼，蓋上面罩的悶；一打中就出聲，原本最慢晚 0.18 秒"
   },
   "death_humanoid": {
    "files": [
-    "res://audio/sfx/death_humanoid_01.ogg"
+    "res://audio/sfx/death_humanoid_01.ogg",
+    "res://audio/sfx/death_humanoid_02.ogg",
+    "res://audio/sfx/death_humanoid_03.ogg",
+    "res://audio/sfx/death_humanoid_04.ogg"
    ],
-   "pack": "oga_hurt-death-sound-effect-for-character",
-   "volume_db": -10.5,
-   "bus": "SFXEnemy"
+   "pack": [
+    "fs_cc0-steps-land",
+    "oga_male-dead-voice"
+   ],
+   "volume_db": -8.9,
+   "bus": "SFXEnemy",
+   "note": "NE-576：同一個人洩掉一口氣，結尾是倒地；四個變體，原本只有一段喊叫"
   },
   "hurt_machine": {
    "files": [
@@ -688,42 +971,59 @@
     "res://audio/sfx/hurt_machine_03.ogg",
     "res://audio/sfx/hurt_machine_04.ogg"
    ],
-   "pack": "synth_hits",
-   "volume_db": -4.0,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py",
+   "pack": [
+    "oga_27-metal-audio-samples-sfx",
+    "oga_68-workshop-sounds",
+    "synth_hits"
+   ],
+   "volume_db": -4.5,
+   "note": "NE-576：卡頓聲底下加鐵殼震動和齒輪打滑，聽得出是一台機器",
    "bus": "SFXEnemy"
   },
   "death_machine": {
    "files": [
-    "res://audio/sfx/death_machine_01.ogg"
+    "res://audio/sfx/death_machine_01.ogg",
+    "res://audio/sfx/death_machine_02.ogg",
+    "res://audio/sfx/death_machine_03.ogg"
    ],
-   "pack": "oga_synthesized-explosion",
-   "volume_db": -6.0,
-   "bus": "SFXEnemy"
+   "pack": [
+    "oga_25-cc0-bang-firework-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "synth_devices"
+   ],
+   "volume_db": -13.2,
+   "bus": "SFXEnemy",
+   "note": "NE-576：短爆、馬達斷電往下掉、零件落地；三個變體，小喇叭也聽得到"
   },
   "hurt_creature": {
    "files": [
     "res://audio/sfx/hurt_creature_01.ogg",
     "res://audio/sfx/hurt_creature_02.ogg",
-    "res://audio/sfx/hurt_creature_03.ogg"
+    "res://audio/sfx/hurt_creature_03.ogg",
+    "res://audio/sfx/hurt_creature_04.ogg"
    ],
-   "pack": "oga_16-monster-growls",
-   "volume_db": -5.0,
-   "bus": "SFXEnemy"
+   "pack": [
+    "oga_80-cc0-creture-sfx-2",
+    "oga_80-cc0-rpg-sfx"
+   ],
+   "volume_db": -0.4,
+   "bus": "SFXEnemy",
+   "note": "NE-576：偏動物的短促吃痛聲，去掉怪物低吼；四個變體"
   },
   "death_creature": {
    "files": [
     "res://audio/sfx/death_creature_01.ogg",
     "res://audio/sfx/death_creature_02.ogg",
-    "res://audio/sfx/death_creature_03.ogg",
-    "res://audio/sfx/death_creature_04.ogg"
+    "res://audio/sfx/death_creature_03.ogg"
    ],
    "pack": [
-    "oga_16-monster-growls",
-    "oga_80-cc0-creature-sfx"
+    "fs_cc0-steps-land",
+    "oga_80-cc0-creture-sfx-2",
+    "oga_80-cc0-rpg-sfx"
    ],
-   "volume_db": -8.0,
-   "bus": "SFXEnemy"
+   "volume_db": -8.3,
+   "bus": "SFXEnemy",
+   "note": "NE-576：同一批動物聲裡低沉的三段，斷氣後倒地；頂點提早到 0.1 秒內，去掉外星生物"
   },
   "parry": {
    "files": [
@@ -731,84 +1031,150 @@
     "res://audio/sfx/parry_02.ogg",
     "res://audio/sfx/parry_03.ogg"
    ],
-   "pack": "synth_hits",
-   "volume_db": -3.0,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+   "pack": [
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "synth_hits"
+   ],
+   "volume_db": -5.7,
+   "note": "NE-576：清亮的音留著當招牌，底下加金屬本體，整體小 3 分貝，不再比爆炸突出"
   },
   "guard_break": {
    "files": [
     "res://audio/sfx/guard_break_01.ogg",
     "res://audio/sfx/guard_break_02.ogg"
    ],
-   "pack": "synth_hits",
-   "volume_db": 0.0,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "synth_hits"
+   ],
+   "volume_db": -0.5,
+   "note": "NE-576：下墜的音照舊，加一層鐵片真的崩開"
   },
   "step_metal": {
    "files": [
     "res://audio/sfx/step_metal_01.ogg",
-    "res://audio/sfx/step_metal_02.ogg"
+    "res://audio/sfx/step_metal_02.ogg",
+    "res://audio/sfx/step_metal_03.ogg",
+    "res://audio/sfx/step_metal_04.ogg",
+    "res://audio/sfx/step_metal_05.ogg",
+    "res://audio/sfx/step_metal_06.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": -3.2
+   "pack": "fs_cc0-steps-metal",
+   "volume_db": 3.5,
+   "note": "NE-576：踩在格柵走道上，同一雙鞋的六步，沒有樓梯間的回音"
   },
   "step_concrete": {
    "files": [
     "res://audio/sfx/step_concrete_01.ogg",
-    "res://audio/sfx/step_concrete_02.ogg"
+    "res://audio/sfx/step_concrete_02.ogg",
+    "res://audio/sfx/step_concrete_03.ogg",
+    "res://audio/sfx/step_concrete_04.ogg",
+    "res://audio/sfx/step_concrete_05.ogg",
+    "res://audio/sfx/step_concrete_06.ogg"
    ],
-   "pack": "oga_sound-effects-pack",
-   "volume_db": 2.3
+   "pack": "fs_cc0-steps-concrete",
+   "volume_db": 4.8,
+   "note": "NE-576：厚底靴踩硬地，同一雙鞋的六步，沒有室內殘響；一碰地就響"
   },
   "step_wet": {
    "files": [
     "res://audio/sfx/step_wet_01.ogg",
-    "res://audio/sfx/step_wet_02.ogg"
+    "res://audio/sfx/step_wet_02.ogg",
+    "res://audio/sfx/step_wet_03.ogg",
+    "res://audio/sfx/step_wet_04.ogg",
+    "res://audio/sfx/step_wet_05.ogg",
+    "res://audio/sfx/step_wet_06.ogg"
    ],
-   "pack": "oga_fantozzis-footsteps-grasssand-stone",
-   "volume_db": -1.3
+   "pack": [
+    "fs_cc0-steps-concrete",
+    "fs_cc0-steps-wet"
+   ],
+   "volume_db": -0.9,
+   "note": "NE-576：同一雙靴子踩進淺水，六步；原本沒有水聲"
   },
   "land_metal": {
    "files": [
-    "res://audio/sfx/land_metal_01.ogg"
+    "res://audio/sfx/land_metal_01.ogg",
+    "res://audio/sfx/land_metal_02.ogg",
+    "res://audio/sfx/land_metal_03.ogg"
    ],
-   "pack": "oga_75-cc0-breaking-falling-hit-sfx",
-   "volume_db": -8.9
+   "pack": [
+    "fs_cc0-steps-metal",
+    "oga_fantasy-sound-effects-tinysized-sfx",
+    "oga_punch"
+   ],
+   "volume_db": -3.4,
+   "note": "NE-576：雙腳落在格柵上，和走路是同一種地面"
   },
   "land_concrete": {
    "files": [
-    "res://audio/sfx/land_concrete_01.ogg"
+    "res://audio/sfx/land_concrete_01.ogg",
+    "res://audio/sfx/land_concrete_02.ogg",
+    "res://audio/sfx/land_concrete_03.ogg"
    ],
-   "pack": "oga_75-cc0-breaking-falling-hit-sfx",
-   "volume_db": 1.6
+   "pack": [
+    "fs_cc0-steps-concrete",
+    "oga_fantasy-sound-effects-tinysized-sfx",
+    "oga_punch"
+   ],
+   "volume_db": -4.5,
+   "note": "NE-576：雙腳落在硬地，衣服一起晃；原本是石頭敲擊"
   },
   "land_wet": {
    "files": [
-    "res://audio/sfx/land_wet_01.ogg"
+    "res://audio/sfx/land_wet_01.ogg",
+    "res://audio/sfx/land_wet_02.ogg",
+    "res://audio/sfx/land_wet_03.ogg"
    ],
-   "pack": "oga_fantozzis-footsteps-grasssand-stone",
-   "volume_db": -0.8
+   "pack": [
+    "fs_cc0-steps-wet",
+    "oga_fantasy-sound-effects-tinysized-sfx",
+    "oga_punch",
+    "oga_water-splash-and-sand-footsteps"
+   ],
+   "volume_db": -7.8,
+   "note": "NE-576：雙腳踩進水窪，水濺開；原本只有 0.07 秒的沙聲"
   },
   "land": {
    "files": [
-    "res://audio/sfx/land_01.ogg"
+    "res://audio/sfx/land_01.ogg",
+    "res://audio/sfx/land_02.ogg",
+    "res://audio/sfx/land_03.ogg"
    ],
-   "pack": "oga_fantozzis-footsteps-grasssand-stone",
-   "volume_db": -4.7
+   "pack": [
+    "fs_cc0-steps-land",
+    "oga_fantasy-sound-effects-tinysized-sfx",
+    "oga_punch"
+   ],
+   "volume_db": -4.0,
+   "note": "NE-576：雙腳落地加衣服一晃，不帶特定地面；三個變體"
   },
   "jump": {
    "files": [
-    "res://audio/sfx/jump_01.ogg"
+    "res://audio/sfx/jump_01.ogg",
+    "res://audio/sfx/jump_02.ogg",
+    "res://audio/sfx/jump_03.ogg"
    ],
-   "pack": "kenney_rpg-audio",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-steps-concrete",
+    "oga_fantasy-sound-effects-tinysized-sfx"
+   ],
+   "volume_db": 1.6,
+   "note": "NE-576：鞋底蹬一下，外套跟著甩；三個變體"
   },
   "dash": {
    "files": [
-    "res://audio/sfx/dash_01.ogg"
+    "res://audio/sfx/dash_01.ogg",
+    "res://audio/sfx/dash_02.ogg"
    ],
-   "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
-   "volume_db": -2.0
+   "pack": [
+    "oga_bub-block-sound-effects",
+    "oga_sound-effects-pack",
+    "oga_steam-release-sounds"
+   ],
+   "volume_db": -3.0,
+   "note": "NE-576：義體推一下的短促氣聲，外套掠過；原本是竹棍揮動"
   },
   "switch": {
    "files": [
@@ -824,8 +1190,14 @@
    "files": [
     "res://audio/sfx/gate_01.ogg"
    ],
-   "pack": "oga_iron-door",
-   "volume_db": 0.0
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_chain-winch-sounds",
+    "oga_elevatordoor",
+    "oga_punch"
+   ],
+   "volume_db": 2.4,
+   "note": "NE-576：鐵鏈帶動、門板沿著滑軌走，半秒後落底；原本只有一聲鐵門響"
   },
   "power_down": {
    "files": [
@@ -872,10 +1244,17 @@
   "pickup": {
    "files": [
     "res://audio/sfx/pickup_01.ogg",
-    "res://audio/sfx/pickup_02.ogg"
+    "res://audio/sfx/pickup_02.ogg",
+    "res://audio/sfx/pickup_03.ogg",
+    "res://audio/sfx/pickup_04.ogg"
    ],
-   "pack": "kenney_rpg-audio",
-   "volume_db": -2.0
+   "pack": [
+    "fs_cc0-gunshots-shotgun",
+    "oga_87-clickety-clips",
+    "oga_fantasy-sound-effects-tinysized-sfx"
+   ],
+   "volume_db": 0.9,
+   "note": "NE-576：零件與彈匣塞進布袋：布料一下，跟著一聲短的金屬；原本是一把硬幣"
   },
   "crate_break": {
    "files": [
@@ -887,9 +1266,10 @@
    ],
    "pack": [
     "fs_cc0-crate-break",
-    "oga_75-cc0-breaking-falling-hit-sfx"
+    "oga_punch"
    ],
-   "volume_db": 0.0
+   "volume_db": -3.8,
+   "note": "NE-576：木板一碰就裂，五個都在 10 毫秒內起音；換掉木頭掉在地上的那一個"
   },
   "glass_break": {
    "files": [
@@ -899,11 +1279,9 @@
     "res://audio/sfx/glass_break_04.ogg",
     "res://audio/sfx/glass_break_05.ogg"
    ],
-   "pack": [
-    "fs_cc0-glass-break",
-    "oga_75-cc0-breaking-falling-hit-sfx"
-   ],
-   "volume_db": -2.0
+   "pack": "fs_cc0-glass-break",
+   "volume_db": -2.7,
+   "note": "NE-576：一碰就碎，後面留碎片落地；小 3 分貝，不蓋過槍聲"
   },
   "telegraph": {
    "files": [
@@ -945,11 +1323,16 @@
   },
   "flame": {
    "files": [
-    "res://audio/sfx/flame_01.ogg"
+    "res://audio/sfx/flame_01.ogg",
+    "res://audio/sfx/flame_02.ogg",
+    "res://audio/sfx/flame_03.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0,
-   "loop": true
+   "pack": [
+    "oga_synthesized-fire-sound-effect",
+    "synth_devices"
+   ],
+   "volume_db": -2.8,
+   "note": "NE-576：點著、燒、收掉；中頻是火焰翻動，不是推進器的低頻"
   },
   "ignite": {
    "files": [
@@ -978,8 +1361,12 @@
     "res://audio/sfx/vent_02.ogg",
     "res://audio/sfx/vent_03.ogg"
    ],
-   "pack": "oga_steam-release-sounds",
-   "volume_db": 0.0
+   "pack": [
+    "oga_sci-fi-sounds",
+    "oga_steam-release-sounds"
+   ],
+   "volume_db": 0.1,
+   "note": "NE-576：洩壓的氣聲，壓掉刺耳的高頻，底下加一點管子的低頻"
   },
   "growl": {
    "files": [
@@ -987,9 +1374,13 @@
     "res://audio/sfx/growl_02.ogg",
     "res://audio/sfx/growl_03.ogg"
    ],
-   "pack": "oga_dog-snarl-grunt-grumble",
-   "volume_db": -2.0,
-   "bus": "SFXEnemy"
+   "pack": [
+    "oga_dog-snarl-grunt-grumble",
+    "synth_hits"
+   ],
+   "volume_db": -1.9,
+   "bus": "SFXEnemy",
+   "note": "NE-576：同一隻狗的低吼，放低；三段一樣強，拿掉狂吠，帶一點點漏電的劈啪"
   },
   "zap": {
    "files": [
@@ -1005,21 +1396,32 @@
   },
   "rattle": {
    "files": [
-    "res://audio/sfx/rattle_01.ogg"
+    "res://audio/sfx/rattle_01.ogg",
+    "res://audio/sfx/rattle_02.ogg",
+    "res://audio/sfx/rattle_03.ogg"
    ],
-   "pack": "oga_fantasy-sound-effects-tinysized-sfx",
-   "volume_db": 0.0
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx"
+   ],
+   "volume_db": -3.8,
+   "note": "NE-576：金屬箱裡的零件互撞，原本是布袋"
   },
   "chomp": {
    "files": [
     "res://audio/sfx/chomp_01.ogg",
-    "res://audio/sfx/chomp_02.ogg"
+    "res://audio/sfx/chomp_02.ogg",
+    "res://audio/sfx/chomp_03.ogg"
    ],
    "pack": [
-    "oga_80-cc0-creature-sfx",
-    "oga_crunchy-bite"
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_steam-release-sounds"
    ],
-   "bus": "SFXEnemy"
+   "bus": "SFXEnemy",
+   "note": "NE-576：金屬箱蓋快速夾合，液壓洩一點氣；三個變體，原本是吃脆食物的聲音",
+   "volume_db": -0.2
   },
   "thunder": {
    "files": [
@@ -1029,29 +1431,35 @@
     "res://audio/sfx/thunder_04.ogg"
    ],
    "pack": "fs_cc0-thunder",
-   "volume_db": -2.0,
-   "loop": true
+   "volume_db": -2.1,
+   "note": "NE-576：一道雷 8 秒內滾完，前三道是同一場錄音；原本拖 13 秒，會疊到下一道"
   },
   "phone_pickup": {
    "files": [
     "res://audio/sfx/phone_pickup_01.ogg"
    ],
-   "pack": "kenney_rpg-audio",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-phone-handset",
+    "oga_87-clickety-clips"
+   ],
+   "volume_db": -0.7,
+   "note": "NE-576：很重的老話筒離開掛勾，掛勾彈起來；和掛上是同一支電話"
   },
   "phone_hangup": {
    "files": [
     "res://audio/sfx/phone_hangup_01.ogg"
    ],
    "pack": "fs_cc0-phone-handset",
-   "volume_db": 0.0
+   "volume_db": -0.2,
+   "note": "NE-576：同一支話筒撞上掛勾，後面有鈴碗跟著震一下"
   },
   "phone_ring": {
    "files": [
     "res://audio/sfx/phone_ring_01.ogg"
    ],
    "pack": "fs_cc0-phone-ring",
-   "volume_db": 0.0
+   "volume_db": 2.8,
+   "note": "NE-576：老話機的電子鈴，響兩次；最尖的部分切掉，加一點鐵殼裡的悶響"
   },
   "phone_voice": {
    "files": [
@@ -1103,65 +1511,88 @@
    "files": [
     "res://audio/sfx/amb_rain_01.ogg"
    ],
-   "pack": "oga_amb-rain-loop-1",
-   "volume_db": 0.0,
-   "loop": true
+   "pack": [
+    "fs_cc0-rain-roof",
+    "oga_rain-loopable"
+   ],
+   "volume_db": 1.8,
+   "loop": true,
+   "note": "NE-576：中雨：遠處的雨幕加近處的雨滴；近處那層就是小雨的錄音，兩種雨是同一個地方；43 秒一圈"
   },
   "amb_rain_light": {
    "files": [
     "res://audio/sfx/amb_rain_light_01.ogg"
    ],
    "pack": "oga_rain-loopable",
-   "volume_db": 0.0,
-   "loop": true
+   "volume_db": -2.4,
+   "loop": true,
+   "note": "NE-576：疏的雨滴落在硬地，低頻切掉；原本那段是中雨的密度"
   },
   "amb_wind": {
    "files": [
     "res://audio/sfx/amb_wind_01.ogg"
    ],
-   "pack": "oga_wind1",
-   "volume_db": 0.0,
-   "loop": true
+   "pack": [
+    "oga_wind",
+    "oga_wind1"
+   ],
+   "volume_db": -1.3,
+   "loop": true,
+   "note": "NE-576：低沉的海風，偶爾有鋼纜很小聲地鳴一下；70 秒一圈"
   },
   "amb_city_night": {
    "files": [
     "res://audio/sfx/amb_city_night_01.ogg"
    ],
-   "pack": "oga_scifi-city-ambient-loop",
-   "volume_db": 0.0,
-   "loop": true
+   "pack": [
+    "ia_red-library-ambience-2",
+    "oga_scifi-city-ambient-loop"
+   ],
+   "volume_db": -2.9,
+   "loop": true,
+   "note": "NE-576：三段遠處車流接成一圈，一分鐘以上；不放船笛，同一聲每分鐘響一次會聽得出來"
   },
   "amb_machine_room": {
    "files": [
     "res://audio/sfx/amb_machine_room_01.ogg"
    ],
-   "pack": "ia_red-library-machines-1",
-   "volume_db": 0.0,
-   "loop": true
+   "pack": [
+    "ia_red-library-ambience-3",
+    "oga_fridge-loop-1"
+   ],
+   "volume_db": 1.4,
+   "loop": true,
+   "note": "NE-576：大風扇的低鳴加壓縮機的嗡聲，很穩；原本是引擎一下一下的爆震"
   },
   "amb_ventilation": {
    "files": [
     "res://audio/sfx/amb_ventilation_01.ogg"
    ],
-   "pack": "oga_30-cc0-sfx-loops",
-   "volume_db": 0.0,
-   "loop": true
+   "pack": "oga_airvent-loop",
+   "volume_db": -1.5,
+   "loop": true,
+   "note": "NE-576：真的風管，五段不同轉速接成一圈，30 秒左右；原本是 8 秒的合成氣氛音"
   },
   "amb_generator": {
    "files": [
     "res://audio/sfx/amb_generator_01.ogg"
    ],
-   "pack": "oga_steam-boiler-sound-loop",
-   "volume_db": 0.0,
-   "loop": true
+   "pack": [
+    "ia_red-library-machines-1",
+    "oga_steam-boiler-sound-loop"
+   ],
+   "volume_db": -2.3,
+   "loop": true,
+   "note": "NE-576：低頻照舊，加一層 300 到 900 赫茲的機身震動，小喇叭也聽得到機器在轉"
   },
   "amb_drip": {
    "files": [
     "res://audio/sfx/amb_drip_01.ogg"
    ],
    "pack": "oga_dripping-water-loop",
-   "volume_db": 0.0,
-   "loop": true
+   "volume_db": -5.4,
+   "loop": true,
+   "note": "NE-576：同一間地下室的滴水拆開重排，40 秒上下一圈，疏密不一樣；空間的回音一致"
   },
   "phone_dial": {
    "files": [
@@ -1191,34 +1622,54 @@
    "files": [
     "res://audio/sfx/step_wood_01.ogg",
     "res://audio/sfx/step_wood_02.ogg",
-    "res://audio/sfx/step_wood_03.ogg"
+    "res://audio/sfx/step_wood_03.ogg",
+    "res://audio/sfx/step_wood_04.ogg",
+    "res://audio/sfx/step_wood_05.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 2.3
+   "pack": "fs_cc0-steps-wood",
+   "volume_db": 2.5,
+   "note": "NE-576：同一雙鞋踩木地板的五步，輕重一致"
   },
   "step_dirt": {
    "files": [
     "res://audio/sfx/step_dirt_01.ogg",
     "res://audio/sfx/step_dirt_02.ogg",
-    "res://audio/sfx/step_dirt_03.ogg"
+    "res://audio/sfx/step_dirt_03.ogg",
+    "res://audio/sfx/step_dirt_04.ogg",
+    "res://audio/sfx/step_dirt_05.ogg",
+    "res://audio/sfx/step_dirt_06.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.7
+   "pack": "fs_cc0-steps-ground",
+   "volume_db": -2.3,
+   "note": "NE-576：同一雙鞋踩泥土的六步，帶一點碎屑"
   },
   "land_wood": {
    "files": [
     "res://audio/sfx/land_wood_01.ogg",
-    "res://audio/sfx/land_wood_02.ogg"
+    "res://audio/sfx/land_wood_02.ogg",
+    "res://audio/sfx/land_wood_03.ogg"
    ],
-   "pack": "fs_cc0-steps-land",
-   "volume_db": -2.4
+   "pack": [
+    "fs_cc0-steps-wood",
+    "oga_fantasy-sound-effects-tinysized-sfx",
+    "oga_punch"
+   ],
+   "volume_db": -5.4,
+   "note": "NE-576：雙腳落在木板上，沒有吱嘎聲；三個變體"
   },
   "land_dirt": {
    "files": [
-    "res://audio/sfx/land_dirt_01.ogg"
+    "res://audio/sfx/land_dirt_01.ogg",
+    "res://audio/sfx/land_dirt_02.ogg",
+    "res://audio/sfx/land_dirt_03.ogg"
    ],
-   "pack": "fs_cc0-steps-land",
-   "volume_db": -2.9
+   "pack": [
+    "fs_cc0-steps-ground",
+    "oga_fantasy-sound-effects-tinysized-sfx",
+    "oga_punch"
+   ],
+   "volume_db": -6.5,
+   "note": "NE-576：雙腳落在泥土上，帶碎屑；原本 98% 是低頻"
   },
   "lamp_buzz": {
    "files": [
@@ -1233,42 +1684,65 @@
    "files": [
     "res://audio/sfx/melee_blade_swing_a_01.ogg"
    ],
-   "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
-   "volume_db": -2.0
+   "pack": [
+    "fs_cc0-sword-cut",
+    "oga_swish-bamboo-stick-weapon-swhoshes",
+    "synth_devices"
+   ],
+   "volume_db": -1.5,
+   "note": "NE-576：刀風加烤熱的空氣；原本頂點晚 0.33 秒，刀都收了才響"
   },
   "melee_blade_swing_b": {
    "files": [
     "res://audio/sfx/melee_blade_swing_b_01.ogg"
    ],
-   "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
-   "volume_db": -2.0
+   "pack": [
+    "fs_cc0-sword-cut",
+    "oga_swish-bamboo-stick-weapon-swhoshes",
+    "synth_devices"
+   ],
+   "volume_db": -2.6,
+   "note": "NE-576：和第一刀不同來源，頂點對上出手"
   },
   "melee_blade_swing_heavy": {
    "files": [
     "res://audio/sfx/melee_blade_swing_heavy_01.ogg"
    ],
-   "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-sword-cut",
+    "synth_devices"
+   ],
+   "volume_db": 1.1,
+   "note": "NE-576：更低更長；原本頂點晚 0.65 秒"
   },
   "melee_blade_hit": {
    "files": [
-    "res://audio/sfx/melee_blade_hit_01.ogg"
+    "res://audio/sfx/melee_blade_hit_01.ogg",
+    "res://audio/sfx/melee_blade_hit_02.ogg",
+    "res://audio/sfx/melee_blade_hit_03.ogg"
    ],
    "pack": [
-    "oga_20-sword-sound-effects-attacks-and-clashes",
+    "fs_cc0-sword-cut",
+    "oga_impact",
+    "oga_punch",
     "oga_steam-release-sounds"
    ],
-   "volume_db": -4.0
+   "volume_db": -3.7,
+   "note": "NE-576：切進去的悶擊在前，灼燒只留 0.3 秒；收小 3 dB"
   },
   "melee_blade_hit_heavy": {
    "files": [
-    "res://audio/sfx/melee_blade_hit_heavy_01.ogg"
+    "res://audio/sfx/melee_blade_hit_heavy_01.ogg",
+    "res://audio/sfx/melee_blade_hit_heavy_02.ogg",
+    "res://audio/sfx/melee_blade_hit_heavy_03.ogg"
    ],
    "pack": [
-    "oga_20-sword-sound-effects-attacks-and-clashes",
+    "oga_impact",
+    "oga_punch",
     "oga_steam-release-sounds"
    ],
-   "volume_db": -6.0
+   "volume_db": -7.7,
+   "note": "NE-576：切開的本體加重，灼燒尾巴 0.5 秒；收小 3 dB"
   },
   "melee_blade_idle": {
    "files": [
@@ -1283,36 +1757,62 @@
    "files": [
     "res://audio/sfx/melee_dagger_swing_a_01.ogg"
    ],
-   "pack": "oga_air-woosh-move",
-   "volume_db": -2.0
+   "pack": [
+    "fs_cc0-sword-cut",
+    "oga_swishes-sound-pack"
+   ],
+   "volume_db": 4.0,
+   "note": "NE-576：很短很細的風切；原本頂點晚 0.19 秒，匕首已經收回"
   },
   "melee_dagger_swing_b": {
    "files": [
     "res://audio/sfx/melee_dagger_swing_b_01.ogg"
    ],
-   "pack": "oga_air-woosh-move",
-   "volume_db": -2.0
+   "pack": [
+    "fs_cc0-sword-cut",
+    "oga_swishes-sound-pack"
+   ],
+   "volume_db": 2.8,
+   "note": "NE-576：另一段來源，和第一下輪流不重複"
   },
   "melee_dagger_swing_heavy": {
    "files": [
     "res://audio/sfx/melee_dagger_swing_heavy_01.ogg"
    ],
-   "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
-   "volume_db": 6.9
+   "pack": [
+    "fs_cc0-sword-cut",
+    "oga_swishes-sound-pack"
+   ],
+   "volume_db": 0.2,
+   "note": "NE-576：比輕斬低一點、長一點；原本只有 100 Hz 的低頻，聽不出是刀"
   },
   "melee_dagger_hit": {
    "files": [
-    "res://audio/sfx/melee_dagger_hit_01.ogg"
+    "res://audio/sfx/melee_dagger_hit_01.ogg",
+    "res://audio/sfx/melee_dagger_hit_02.ogg",
+    "res://audio/sfx/melee_dagger_hit_03.ogg"
    ],
-   "pack": "oga_metal-impact-sounds",
-   "volume_db": -4.0
+   "pack": [
+    "fs_cc0-sword-cut",
+    "oga_metal-impact-sounds"
+   ],
+   "volume_db": -3.5,
+   "note": "NE-576：刺進防護衣，短；原本是金屬輕碰的叮聲"
   },
   "melee_dagger_hit_heavy": {
    "files": [
-    "res://audio/sfx/melee_dagger_hit_heavy_01.ogg"
+    "res://audio/sfx/melee_dagger_hit_heavy_01.ogg",
+    "res://audio/sfx/melee_dagger_hit_heavy_02.ogg",
+    "res://audio/sfx/melee_dagger_hit_heavy_03.ogg"
    ],
-   "pack": "oga_metal-impact-sounds",
-   "volume_db": -3.2
+   "pack": [
+    "fs_cc0-sword-cut",
+    "oga_8-wet-squish-slurp-impacts",
+    "oga_impact",
+    "oga_punch"
+   ],
+   "volume_db": -4.2,
+   "note": "NE-576：刺入，扭轉抽出；兩個動作"
   },
   "melee_dagger_idle": {
    "files": [
@@ -1327,36 +1827,62 @@
    "files": [
     "res://audio/sfx/melee_glaive_swing_a_01.ogg"
    ],
-   "pack": "oga_electricity-game-sound-pack",
-   "volume_db": -1.0
+   "pack": [
+    "oga_swish-bamboo-stick-weapon-swhoshes",
+    "synth_devices"
+   ],
+   "volume_db": 2.8,
+   "note": "NE-576：長桿的風聲，電弧掃過面前；頂點對上刺出"
   },
   "melee_glaive_swing_b": {
    "files": [
     "res://audio/sfx/melee_glaive_swing_b_01.ogg"
    ],
-   "pack": "oga_electricity-game-sound-pack",
-   "volume_db": -1.0
+   "pack": [
+    "oga_swish-bamboo-stick-weapon-swhoshes",
+    "synth_devices"
+   ],
+   "volume_db": 3.1,
+   "note": "NE-576：另一段風聲與電弧，和第一下輪流"
   },
   "melee_glaive_swing_heavy": {
    "files": [
     "res://audio/sfx/melee_glaive_swing_heavy_01.ogg"
    ],
-   "pack": "oga_electricity-game-sound-pack",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-sword-cut",
+    "oga_swish-bamboo-stick-weapon-swhoshes",
+    "synth_devices"
+   ],
+   "volume_db": 3.2,
+   "note": "NE-576：大範圍橫掃，電弧在頂點炸開一下"
   },
   "melee_glaive_hit": {
    "files": [
-    "res://audio/sfx/melee_glaive_hit_01.ogg"
+    "res://audio/sfx/melee_glaive_hit_01.ogg",
+    "res://audio/sfx/melee_glaive_hit_02.ogg",
+    "res://audio/sfx/melee_glaive_hit_03.ogg"
    ],
-   "pack": "oga_electricity-game-sound-pack",
-   "volume_db": -4.0
+   "pack": [
+    "oga_punch",
+    "synth_devices"
+   ],
+   "volume_db": -7.8,
+   "note": "NE-576：電弧打進身體，加一下悶擊"
   },
   "melee_glaive_hit_heavy": {
    "files": [
-    "res://audio/sfx/melee_glaive_hit_heavy_01.ogg"
+    "res://audio/sfx/melee_glaive_hit_heavy_01.ogg",
+    "res://audio/sfx/melee_glaive_hit_heavy_02.ogg",
+    "res://audio/sfx/melee_glaive_hit_heavy_03.ogg"
    ],
-   "pack": "oga_electricity-game-sound-pack",
-   "volume_db": -6.0
+   "pack": [
+    "fs_cc0-emp",
+    "oga_punch",
+    "synth_devices"
+   ],
+   "volume_db": -4.3,
+   "note": "NE-576：更重的放電，一碰就響；原本 84 毫秒後才響"
   },
   "melee_glaive_idle": {
    "files": [
@@ -1372,44 +1898,65 @@
     "res://audio/sfx/melee_maul_swing_a_01.ogg"
    ],
    "pack": [
-    "oga_metal-interactions",
-    "oga_steam-release-sounds"
+    "fs_cc0-sword-cut",
+    "oga_swish-bamboo-stick-weapon-swhoshes",
+    "synth_devices"
    ],
-   "volume_db": -2.0
+   "volume_db": 5.3,
+   "note": "NE-576：液壓把錘頭推出去，後面是大塊的風"
   },
   "melee_maul_swing_b": {
    "files": [
     "res://audio/sfx/melee_maul_swing_b_01.ogg"
    ],
    "pack": [
-    "oga_metal-interactions",
-    "oga_steam-release-sounds"
+    "fs_cc0-sword-cut",
+    "oga_swish-bamboo-stick-weapon-swhoshes",
+    "synth_devices"
    ],
-   "volume_db": -2.0
+   "volume_db": 3.4,
+   "note": "NE-576：另一段來源，和第一下輪流"
   },
   "melee_maul_swing_heavy": {
    "files": [
     "res://audio/sfx/melee_maul_swing_heavy_01.ogg"
    ],
    "pack": [
-    "oga_metal-interactions",
-    "oga_steam-release-sounds"
+    "fs_cc0-sword-cut",
+    "synth_devices"
    ],
-   "volume_db": -2.0
+   "volume_db": 2.7,
+   "note": "NE-576：更低更長，收小 2 dB"
   },
   "melee_maul_hit": {
    "files": [
-    "res://audio/sfx/melee_maul_hit_01.ogg"
+    "res://audio/sfx/melee_maul_hit_01.ogg",
+    "res://audio/sfx/melee_maul_hit_02.ogg",
+    "res://audio/sfx/melee_maul_hit_03.ogg"
    ],
-   "pack": "oga_metal-impact-sounds",
-   "volume_db": -4.0
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_deep-bone-crackbreak-sfx",
+    "oga_punch"
+   ],
+   "volume_db": -6.5,
+   "note": "NE-576：重物壓扁護甲：低頻、鐵板、碎裂三層"
   },
   "melee_maul_hit_heavy": {
    "files": [
-    "res://audio/sfx/melee_maul_hit_heavy_01.ogg"
+    "res://audio/sfx/melee_maul_hit_heavy_01.ogg",
+    "res://audio/sfx/melee_maul_hit_heavy_02.ogg",
+    "res://audio/sfx/melee_maul_hit_heavy_03.ogg"
    ],
-   "pack": "oga_blacksmiths-hammer",
-   "volume_db": -6.0
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_37-hitspunches",
+    "oga_deep-bone-crackbreak-sfx"
+   ],
+   "volume_db": -4.0,
+   "note": "NE-576：地面跟著震，沒有鐵砧的音高"
   },
   "melee_maul_idle": {
    "files": [
@@ -1424,36 +1971,64 @@
    "files": [
     "res://audio/sfx/melee_whip_swing_a_01.ogg"
    ],
-   "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
-   "volume_db": -1.0
+   "pack": [
+    "fs_cc0-sword-cut",
+    "oga_swish-bamboo-stick-weapon-swhoshes",
+    "synth_devices"
+   ],
+   "volume_db": 0.5,
+   "note": "NE-576：線甩出去的細風聲，甩到底脆響一下"
   },
   "melee_whip_swing_b": {
    "files": [
     "res://audio/sfx/melee_whip_swing_b_01.ogg"
    ],
-   "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
-   "volume_db": -1.0
+   "pack": [
+    "fs_cc0-sword-cut",
+    "oga_swish-bamboo-stick-weapon-swhoshes",
+    "synth_devices"
+   ],
+   "volume_db": -0.1,
+   "note": "NE-576：另一段來源，和第一下輪流"
   },
   "melee_whip_swing_heavy": {
    "files": [
     "res://audio/sfx/melee_whip_swing_heavy_01.ogg"
    ],
-   "pack": "oga_swish-bamboo-stick-weapon-swhoshes",
-   "volume_db": 0.0
+   "pack": [
+    "fs_cc0-sword-cut",
+    "oga_swish-bamboo-stick-weapon-swhoshes",
+    "synth_devices"
+   ],
+   "volume_db": 2.1,
+   "note": "NE-576：回抽更低更長，尾端脆響；原本頂點晚一秒"
   },
   "melee_whip_hit": {
    "files": [
-    "res://audio/sfx/melee_whip_hit_01.ogg"
+    "res://audio/sfx/melee_whip_hit_01.ogg",
+    "res://audio/sfx/melee_whip_hit_02.ogg",
+    "res://audio/sfx/melee_whip_hit_03.ogg"
    ],
-   "pack": "oga_thwack-sounds",
-   "volume_db": -4.0
+   "pack": [
+    "oga_thwack-sounds",
+    "synth_devices"
+   ],
+   "volume_db": -4.0,
+   "note": "NE-576：線尾抽中，後面是皮膚和衣物；中低頻補起來，不再只有高頻"
   },
   "melee_whip_hit_heavy": {
    "files": [
-    "res://audio/sfx/melee_whip_hit_heavy_01.ogg"
+    "res://audio/sfx/melee_whip_hit_heavy_01.ogg",
+    "res://audio/sfx/melee_whip_hit_heavy_02.ogg",
+    "res://audio/sfx/melee_whip_hit_heavy_03.ogg"
    ],
-   "pack": "oga_thwack-sounds",
-   "volume_db": -3.2
+   "pack": [
+    "oga_8-wet-squish-slurp-impacts",
+    "oga_thwack-sounds",
+    "synth_devices"
+   ],
+   "volume_db": -5.4,
+   "note": "NE-576：更深的抽打，細線切進去"
   },
   "melee_whip_idle": {
    "files": [
@@ -1466,40 +2041,52 @@
   },
   "ch2_roof_cup": {
    "files": [
-    "res://audio/sfx/ch2_roof_cup_01.ogg"
+    "res://audio/sfx/ch2_roof_cup_01.ogg",
+    "res://audio/sfx/ch2_roof_cup_02.ogg"
    ],
    "pack": "oga_100-cc0-sfx",
-   "volume_db": -5.0
+   "volume_db": -8.5,
+   "note": "NE-576：同一組陶瓷碗盤的兩下，比原本低一點"
   },
   "ch2_radio_static": {
    "files": [
     "res://audio/sfx/ch2_radio_static_01.ogg"
    ],
    "pack": "oga_radio-noise-1",
-   "volume_db": -5.0
+   "volume_db": -9.9,
+   "note": "NE-576：轉台的雜訊由高滑到低，0.6 秒收掉"
   },
   "ch2_sink_rinse": {
    "files": [
     "res://audio/sfx/ch2_sink_rinse_01.ogg"
    ],
-   "pack": "fs_cc0-kitchen-faucet",
-   "volume_db": -5.0
+   "pack": [
+    "oga_100-cc0-sfx",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": -12.1,
+   "note": "NE-576：水柱沖在碗裡，中間碰一下；長度配合半秒的沖碗動作"
   },
   "amb_rain_heavy": {
    "files": [
     "res://audio/sfx/amb_rain_heavy_01.ogg"
    ],
-   "pack": "fs_cc0-rain-heavy",
-   "volume_db": 0.0,
-   "loop": true
+   "pack": [
+    "fs_cc0-rain-heavy",
+    "oga_rain-gutter-loop"
+   ],
+   "volume_db": 0.8,
+   "loop": true,
+   "note": "NE-576：大雨打在石板上，加屋簷往下瀉的水；瀉水和落水管是同一段錄音"
   },
   "amb_rain_canopy": {
    "files": [
     "res://audio/sfx/amb_rain_canopy_01.ogg"
    ],
    "pack": "fs_cc0-rain-canopy",
-   "volume_db": 0.0,
-   "loop": true
+   "volume_db": -8.5,
+   "loop": true,
+   "note": "NE-576：雨滴打在帆布上；原本錄音對，只是最大的幾滴會跳出來，把它們壓平"
   },
   "amb_rain_roof": {
    "files": [
@@ -1507,7 +2094,8 @@
    ],
    "pack": "fs_cc0-rain-roof",
    "volume_db": 0.0,
-   "loop": true
+   "loop": true,
+   "note": "NE-576：室內聽鐵皮屋頂的小雨，悶一點；和雨棚是同一個人錄的"
   },
   "thunder_near": {
    "files": [
@@ -1516,7 +2104,8 @@
     "res://audio/sfx/thunder_near_03.ogg"
    ],
    "pack": "fs_cc0-thunder",
-   "volume_db": -2.0
+   "volume_db": -3.8,
+   "note": "NE-576：先爆裂再滾，爆裂在閃電該響的那一刻就到"
   },
   "thunder_far": {
    "files": [
@@ -1526,68 +2115,98 @@
     "res://audio/sfx/thunder_far_04.ogg"
    ],
    "pack": "fs_cc0-thunder",
-   "volume_db": -10.0
+   "volume_db": -18.1,
+   "note": "NE-576：只剩低頻的長滾，1 秒內就聽得到"
   },
   "door_wood_open": {
    "files": [
     "res://audio/sfx/door_wood_open_01.ogg",
     "res://audio/sfx/door_wood_open_02.ogg"
    ],
-   "pack": [
-    "oga_100-cc0-metal-and-wood-sfx",
-    "oga_door-lock-sounds"
-   ],
-   "volume_db": -4.0
+   "pack": "oga_door-open-door-close",
+   "volume_db": -5.8,
+   "note": "NE-576：和關門是同一扇木門的錄音，門把轉開再推開"
   },
   "door_wood_close": {
    "files": [
     "res://audio/sfx/door_wood_close_01.ogg",
     "res://audio/sfx/door_wood_close_02.ogg"
    ],
-   "pack": "oga_100-cc0-metal-and-wood-sfx",
-   "volume_db": -4.0
+   "pack": "oga_door-open-door-close",
+   "volume_db": -7.8,
+   "note": "NE-576：同一扇木門關上，門板靠上門框"
   },
   "door_steel_open": {
    "files": [
-    "res://audio/sfx/door_steel_open_01.ogg"
+    "res://audio/sfx/door_steel_open_01.ogg",
+    "res://audio/sfx/door_steel_open_02.ogg"
    ],
-   "pack": "oga_100-cc0-metal-and-wood-sfx",
-   "volume_db": -4.0
+   "pack": [
+    "oga_68-workshop-sounds",
+    "oga_door-lock-sounds",
+    "oga_iron-door"
+   ],
+   "volume_db": -4.7,
+   "note": "NE-576：鎖舌退開、厚門板推動、門軸磨一下"
   },
   "door_steel_close": {
    "files": [
-    "res://audio/sfx/door_steel_close_01.ogg"
+    "res://audio/sfx/door_steel_close_01.ogg",
+    "res://audio/sfx/door_steel_close_02.ogg"
    ],
-   "pack": "oga_100-cc0-metal-and-wood-sfx",
-   "volume_db": -4.0
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_door-lock-sounds",
+    "oga_door-open-door-close-set"
+   ],
+   "volume_db": -1.3,
+   "note": "NE-576：厚門撞上門框，低頻一下，鎖舌接著卡住"
   },
   "door_slide": {
    "files": [
-    "res://audio/sfx/door_slide_01.ogg"
+    "res://audio/sfx/door_slide_01.ogg",
+    "res://audio/sfx/door_slide_02.ogg"
    ],
-   "pack": "oga_elevatordoor",
-   "volume_db": -5.0
+   "pack": [
+    "oga_elevatordoor",
+    "oga_punch"
+   ],
+   "volume_db": -5.2,
+   "note": "NE-576：滾輪沿著軌道走，最後軟軟靠上"
   },
   "door_locked": {
    "files": [
-    "res://audio/sfx/door_locked_01.ogg"
+    "res://audio/sfx/door_locked_01.ogg",
+    "res://audio/sfx/door_locked_02.ogg",
+    "res://audio/sfx/door_locked_03.ogg"
    ],
    "pack": "oga_door-lock-sounds",
-   "volume_db": -6.0
+   "volume_db": -6.4,
+   "note": "NE-576：同一個門把轉兩下就卡住，三個變體"
   },
   "shutter_roll": {
    "files": [
-    "res://audio/sfx/shutter_roll_01.ogg"
+    "res://audio/sfx/shutter_roll_01.ogg",
+    "res://audio/sfx/shutter_roll_02.ogg"
    ],
-   "pack": "oga_old-elevator-door",
-   "volume_db": -3.0
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_chain-winch-sounds",
+    "oga_old-elevator-door"
+   ],
+   "volume_db": -3.1,
+   "note": "NE-576：鐵片一節一節捲過去，長度和門的移動一樣，約半秒多"
   },
   "latch_bolt": {
    "files": [
     "res://audio/sfx/latch_bolt_01.ogg"
    ],
-   "pack": "oga_door-lock-sounds",
-   "volume_db": -3.0
+   "pack": [
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_door-lock-sounds"
+   ],
+   "volume_db": -3.1,
+   "note": "NE-576：粗門閂拉開，到底敲一下；一按就響，原本慢 0.2 秒"
   },
   "hit_bullet": {
    "files": [
@@ -1597,9 +2216,12 @@
     "res://audio/sfx/hit_bullet_04.ogg",
     "res://audio/sfx/hit_bullet_05.ogg"
    ],
-   "pack": "synth_hits",
-   "volume_db": 0.0,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+   "pack": [
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "synth_hits"
+   ],
+   "volume_db": -1.1,
+   "note": "NE-576：合成的硬點加上真的石頭崩點，五個變體都不同"
   },
   "hit_laser": {
    "files": [
@@ -1609,8 +2231,8 @@
     "res://audio/sfx/hit_laser_04.ogg"
    ],
    "pack": "synth_hits",
-   "volume_db": 0.0,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+   "volume_db": -2.8,
+   "note": "NE-576：燒灼的嘶聲，後面幾下焦掉的劈啪"
   },
   "hit_rail": {
    "files": [
@@ -1618,9 +2240,12 @@
     "res://audio/sfx/hit_rail_02.ogg",
     "res://audio/sfx/hit_rail_03.ogg"
    ],
-   "pack": "synth_hits",
-   "volume_db": 0.0,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "synth_hits"
+   ],
+   "volume_db": -1.5,
+   "note": "NE-576：重量照舊，補一下鐵皮被撕開的中高頻"
   },
   "enemy_shield_absorb": {
    "files": [
@@ -1629,30 +2254,36 @@
     "res://audio/sfx/enemy_shield_absorb_03.ogg"
    ],
    "pack": "synth_hits",
-   "volume_db": 0.0,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+   "volume_db": 2.3,
+   "note": "NE-576：重心往上移，短促回彈；不再和擊殺的低頻混在一起"
   },
   "enemy_shield_break": {
    "files": [
     "res://audio/sfx/enemy_shield_break_01.ogg",
     "res://audio/sfx/enemy_shield_break_02.ogg"
    ],
-   "pack": "synth_hits",
+   "pack": [
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "synth_hits"
+   ],
    "volume_db": 0.0,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+   "note": "NE-576：護罩破掉的音照舊，後面有碎片散開"
   },
   "enemy_guard_block": {
    "files": [
     "res://audio/sfx/enemy_guard_block_01.ogg",
     "res://audio/sfx/enemy_guard_block_02.ogg",
-    "res://audio/sfx/enemy_guard_block_03.ogg"
+    "res://audio/sfx/enemy_guard_block_03.ogg",
+    "res://audio/sfx/enemy_guard_block_04.ogg"
    ],
    "pack": [
-    "oga_metal-impact-sounds",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_punch",
     "synth_hits"
    ],
-   "volume_db": 0.0,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+   "volume_db": 1.0,
+   "note": "NE-576：硬殼加鋼板擋住；多一個更重的變體"
   },
   "player_block": {
    "files": [
@@ -1661,9 +2292,12 @@
     "res://audio/sfx/player_block_03.ogg",
     "res://audio/sfx/player_block_04.ogg"
    ],
-   "pack": "synth_hits",
-   "volume_db": -2.0,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+   "pack": [
+    "oga_punch",
+    "synth_hits"
+   ],
+   "volume_db": -1.1,
+   "note": "NE-576：鏘的一聲底下多了手臂頂住的悶擊"
   },
   "player_hit": {
    "files": [
@@ -1674,11 +2308,11 @@
     "res://audio/sfx/player_hit_05.ogg"
    ],
    "pack": [
-    "oga_40-wet-towel-clubpoundhitattack-sounds",
+    "oga_punch",
     "synth_hits"
    ],
-   "volume_db": 0.0,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+   "volume_db": 1.0,
+   "note": "NE-576：低頻照舊，上面換成打在防彈衣上的悶擊；沒有濕毛巾的水聲"
   },
   "player_hit_heavy": {
    "files": [
@@ -1687,19 +2321,20 @@
     "res://audio/sfx/player_hit_heavy_03.ogg"
    ],
    "pack": [
-    "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+    "oga_37-hitspunches",
+    "oga_metal-impact-sounds",
     "synth_hits"
    ],
-   "volume_db": 0.0,
-   "note": "BG-109：程式合成的瞬態疊錄音素材；見 tools/audio/synth_hits.py"
+   "volume_db": 0.3,
+   "note": "NE-576：更重的撞擊，尾巴一絲耳鳴"
   },
   "low_health": {
    "files": [
     "res://audio/sfx/low_health_01.ogg"
    ],
    "pack": "synth_hits",
-   "volume_db": 0.0,
-   "note": "BG-109：程式合成的兩下心跳；見 tools/audio/synth_hits.py"
+   "volume_db": -2.1,
+   "note": "NE-576：同一下心跳，把低頻壓出 150 到 300 赫茲的泛音，筆電喇叭也聽得到；仍只響一次"
   },
   "hurt_heavy": {
    "files": [
@@ -1707,9 +2342,12 @@
     "res://audio/sfx/hurt_heavy_02.ogg",
     "res://audio/sfx/hurt_heavy_03.ogg"
    ],
-   "pack": "clips_sfx",
-   "volume_db": 0.0,
-   "note": "BG-109：女性重痛呼，切掉開頭的空白"
+   "pack": [
+    "fs_cc0-voice-female-effort",
+    "oga_female-hurt-grunts-groans"
+   ],
+   "volume_db": -0.2,
+   "note": "NE-576：同一位配音，另外三段更長更低的，結尾倒抽一口氣；和輕傷不共用錄音"
   },
   "ui_panel_open": {
    "files": [
@@ -1851,17 +2489,21 @@
     "res://audio/sfx/melee_weight_02.ogg",
     "res://audio/sfx/melee_weight_03.ogg"
    ],
-   "pack": "synth_hits",
-   "volume_db": 0.0,
-   "note": "BG-112：近戰重招的重量層（程式合成）；見 tools/audio/synth_hits.py"
+   "pack": [
+    "oga_punch",
+    "synth_hits"
+   ],
+   "volume_db": -0.2,
+   "note": "NE-576：補 150 到 300 赫茲的一層，小喇叭也感覺得到重量"
   },
   "amb_rain_window": {
    "files": [
     "res://audio/sfx/amb_rain_window_01.ogg"
    ],
    "pack": "fs_cc0-rain-window",
-   "volume_db": 0.0,
-   "loop": true
+   "volume_db": -8.9,
+   "loop": true,
+   "note": "NE-576：房間裡聽雨點打在玻璃上；原本幾乎全是 100 赫茲以下的風聲，聽不到雨"
   },
   "brush_cloth": {
    "files": [
@@ -1870,8 +2512,9 @@
     "res://audio/sfx/brush_cloth_03.ogg",
     "res://audio/sfx/brush_cloth_04.ogg"
    ],
-   "pack": "oga_fabric-rustling",
-   "volume_db": 0.0
+   "pack": "oga_sound-effects-pack",
+   "volume_db": -7.8,
+   "note": "NE-576：真的厚布被撥開；原本幾乎都是 100 赫茲以下的低頻，小喇叭聽不到"
   },
   "brush_plastic": {
    "files": [
@@ -1880,7 +2523,8 @@
     "res://audio/sfx/brush_plastic_03.ogg"
    ],
    "pack": "oga_fantasy-sound-effects-tinysized-sfx",
-   "volume_db": 0.0
+   "volume_db": -5.8,
+   "note": "NE-576：厚一點的塑膠布，一碰就響；三個變體"
   },
   "brush_foliage": {
    "files": [
@@ -1889,10 +2533,11 @@
     "res://audio/sfx/brush_foliage_03.ogg"
    ],
    "pack": [
-    "oga_different-steps-on-wood-stone-leaves-gravel-and-mud",
-    "oga_fabric-rustling"
+    "fs_cc0-steps-ground",
+    "oga_different-steps-on-wood-stone-leaves-gravel-and-mud"
    ],
-   "volume_db": 0.0
+   "volume_db": -3.0,
+   "note": "NE-576：三段都是真的枝葉，撥過去沙沙一下"
   },
   "brush_chain": {
    "files": [
@@ -1900,8 +2545,12 @@
     "res://audio/sfx/brush_chain_02.ogg",
     "res://audio/sfx/brush_chain_03.ogg"
    ],
-   "pack": "oga_80-cc0-rpg-sfx",
-   "volume_db": 0.0
+   "pack": [
+    "oga_80-cc0-rpg-sfx",
+    "oga_87-clickety-clips"
+   ],
+   "volume_db": -6.8,
+   "note": "NE-576：粗鐵鏈晃一下，比原本低將近八度"
   },
   "brush_chime": {
    "files": [
@@ -1909,43 +2558,44 @@
     "res://audio/sfx/brush_chime_02.ogg",
     "res://audio/sfx/brush_chime_03.ogg"
    ],
-   "pack": "oga_fantasy-sound-effects-tinysized-sfx",
-   "volume_db": 0.0
+   "pack": "oga_4-metal-dingsrings",
+   "volume_db": -9.8,
+   "note": "NE-576：金屬風鈴輕碰兩下，遠一點也小聲一點；原本是木頭風鈴"
   },
   "prop_loop_gutter": {
    "files": [
     "res://audio/sfx/prop_loop_gutter_01.ogg"
    ],
    "pack": "oga_rain-gutter-loop",
-   "volume_db": 0.0,
-   "note": "BG-131 會動的場景部件的定點迴圈（data/audio/prop_loops.json）：落水管流水",
+   "volume_db": -4.8,
+   "note": "NE-576：落水管的錄音對，加長到 26 秒，聽不出重複",
    "loop": true
   },
   "prop_loop_vent": {
    "files": [
     "res://audio/sfx/prop_loop_vent_01.ogg"
    ],
-   "pack": "oga_airvent-loop",
-   "volume_db": 0.0,
-   "note": "BG-131 會動的場景部件的定點迴圈（data/audio/prop_loops.json）：通風扇、排氣口",
+   "pack": "oga_defect-motor-loop",
+   "volume_db": -4.7,
+   "note": "NE-576：葉片一下一下切過空氣，聽得出是風扇",
    "loop": true
   },
   "prop_loop_steam": {
    "files": [
     "res://audio/sfx/prop_loop_steam_01.ogg"
    ],
-   "pack": "oga_airvent-loop",
-   "volume_db": 0.0,
-   "note": "BG-131 會動的場景部件的定點迴圈（data/audio/prop_loops.json）：人孔與管線的蒸氣嘶聲（通風聲去掉低頻、略升調）",
+   "pack": "oga_compressed-gas-leak-sfx",
+   "volume_db": -7.8,
+   "note": "NE-576：真的高壓氣體洩漏，降低一點變成蒸氣；原本是把通風聲調高",
    "loop": true
   },
   "prop_loop_ac": {
    "files": [
     "res://audio/sfx/prop_loop_ac_01.ogg"
    ],
-   "pack": "oga_motor-sound-effect",
-   "volume_db": 0.0,
-   "note": "BG-131 會動的場景部件的定點迴圈（data/audio/prop_loops.json）：冷氣外機的馬達",
+   "pack": "oga_fridge-loop-1",
+   "volume_db": -4.1,
+   "note": "NE-576：壓縮機的嗡聲，20 秒左右一圈；原本是 0.8 秒的馬達，會聽出節拍",
    "loop": true
   },
   "prop_loop_neon": {
@@ -1961,11 +2611,15 @@
    "files": [
     "res://audio/sfx/foley_paper_01.ogg",
     "res://audio/sfx/foley_paper_02.ogg",
-    "res://audio/sfx/foley_paper_03.ogg"
+    "res://audio/sfx/foley_paper_03.ogg",
+    "res://audio/sfx/foley_paper_04.ogg"
    ],
-   "pack": "oga_scorchers-foley-sounds",
-   "volume_db": 0.0,
-   "note": "BG-133 過場拿起、放下紙張類道具（data/audio/cutscene_foley.json）"
+   "pack": [
+    "oga_fantasy-sound-effects-tinysized-sfx",
+    "oga_scorchers-foley-sounds"
+   ],
+   "volume_db": -4.3,
+   "note": "NE-576：薄紙兩個、厚的本子兩個；原本三個都是同一段很薄的紙"
   },
   "prop_loop_drone": {
    "files": [
@@ -1986,28 +2640,37 @@
   },
   "ink_stamp": {
    "files": [
-    "res://audio/sfx/ink_stamp_01.ogg"
+    "res://audio/sfx/ink_stamp_01.ogg",
+    "res://audio/sfx/ink_stamp_02.ogg"
    ],
-   "pack": "synth_foley",
-   "volume_db": 0.0,
-   "note": "NE-562 早上的櫃台：程式合成；見 tools/audio/synth_foley.py"
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_fantasy-sound-effects-tinysized-sfx"
+   ],
+   "volume_db": 2.7,
+   "note": "NE-576：木頭印章壓在紙上，悶悶一下；換成真的木頭敲擊"
   },
   "felt_slide": {
    "files": [
-    "res://audio/sfx/felt_slide_01.ogg"
+    "res://audio/sfx/felt_slide_01.ogg",
+    "res://audio/sfx/felt_slide_02.ogg"
    ],
-   "pack": "synth_foley",
-   "volume_db": 0.0,
-   "note": "NE-562 早上的櫃台：程式合成；見 tools/audio/synth_foley.py"
+   "pack": "oga_sound-effects-pack",
+   "volume_db": -3.6,
+   "note": "NE-576：真的厚布摩擦，由輕到重再停"
   },
   "drawer_pull": {
    "files": [
     "res://audio/sfx/drawer_pull_01.ogg",
-    "res://audio/sfx/drawer_pull_02.ogg"
+    "res://audio/sfx/drawer_pull_02.ogg",
+    "res://audio/sfx/drawer_pull_03.ogg"
    ],
-   "pack": "synth_foley",
-   "volume_db": 0.0,
-   "note": "ST-71 第五章開場：凜在深夜拉開櫃台的抽屜；程式合成，見 tools/audio/synth_foley.py"
+   "pack": [
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_fantasy-sound-effects-tinysized-sfx"
+   ],
+   "volume_db": -2.3,
+   "note": "NE-576：真的木抽屜拉開，到底輕碰一下；三個變體"
   }
  }
 }
