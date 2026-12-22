@@ -86,8 +86,9 @@ func show_lines(scene_id: StringName, lines: Array[Dictionary], request := 0) ->
 		scene_finished.emit(scene_id)
 		return
 	_batch_serial += 1
-	# 有凜參與的是對她說的話；其餘是路人自己的閒聊（優先順序較低、樣子更小更淡）。
-	var voice: int = TextTraffic.Voice.ADDRESSED if lines.any(func(l: Dictionary) -> bool: return str(l.get("speaker", "")) == "rin") else TextTraffic.Voice.AMBIENT
+	# 有凜參與的、敵人說的（是當下要應付的事，NE-583）是對她說的話；其餘是路人自己的閒聊（優先順序較低、樣子更小更淡）。
+	var addressed := lines.any(func(l: Dictionary) -> bool: return str(l.get("speaker", "")) == "rin" or _anchor_of(str(l.get("speaker", ""))) is Enemy)
+	var voice: int = TextTraffic.Voice.ADDRESSED if addressed else TextTraffic.Voice.AMBIENT
 	for i in lines.size():
 		var target := _anchor_of(str(lines[i].get("speaker", "")))
 		# Optional pure presence interface; Callable binds weakly to its original
@@ -103,6 +104,15 @@ func can_show_all(lines: Array[Dictionary]) -> bool:
 		if _anchor_of(str(line.get("speaker", ""))) == null:
 			return false
 	return true
+
+
+## 這幾個場景的話已經過時：還在排隊的不出，正在顯示的立刻收掉。
+func drop(ids: Array) -> void:
+	var stale := {}
+	for entry: Dictionary in _queue + _active:
+		if ids.has(String(entry["id"])):
+			stale[entry["batch"]] = {"id": entry["id"], "request": entry["request"]}
+	_cancel_batches(stale)
 
 
 ## 目前同時存在的氣泡數（測試與診斷用）。

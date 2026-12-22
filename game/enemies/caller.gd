@@ -1,4 +1,9 @@
 extends Enemy
+## 拿起話筒開始講、電話被打斷、講完增援要來。
+signal calling
+signal cut_off
+signal reported
+
 ## 會叫增援的聯絡員（NE-476）：看到玩家就拿起話筒回報位置，講完增援就從牠背後趕來。
 ## 行為：
 ## - 巡邏時看到玩家：停下、把話筒拿到耳邊，頭上的圓環慢慢填滿（call_time 秒，再乘難度的冷卻倍率的倒數：越難越快）；
@@ -19,6 +24,7 @@ const DEFAULTS := {
 	"keep_away": 120.0,    # 講完之後和玩家保持的距離
 	"spawn_near": 96.0,    # 增援出現在自己背後多遠（第一名）
 	"spawn_step": 40.0,    # 後面每一名再遠多少
+	"crowd": 0,            # 場上（含自己）最多幾名敵人，叫來的不會超過；0 是不限
 }
 const MAX_HEIGHT_DIFF := 70.0
 ## 增援的落點記號從回報進度的這一點開始畫。
@@ -26,6 +32,8 @@ const MARK_FROM := 0.5
 const FAIL_PAUSE := 0.8
 ## 增援落點彼此之間、與自己之間至少隔多遠。
 const MIN_SPAWN_GAP := 24.0
+## 算「場上」的範圍，約一個畫面寬。
+const CROWD_RANGE := 340.0
 
 ## 已經叫過幾次（測試用）。
 var calls_made := 0
@@ -87,6 +95,7 @@ func _call_enter() -> void:
 	call_spots.clear()
 	_start_telegraph(_call_time())
 	Sfx.play(&"phone_pickup", -6.0)
+	calling.emit()
 
 
 func _call_exit() -> void:
@@ -120,6 +129,7 @@ func _sees_target() -> bool:
 
 
 func _fail_call() -> void:
+	cut_off.emit()
 	Sfx.play(&"phone_hangup", -6.0)
 	Fx.burst(_center() + Vector2(0, -data.body_size.y * 0.6), Palette.WARNING, 4, 40.0, 0.3)
 	_cooldown = FAIL_PAUSE + _scaled_cooldown(_param("recall") * 0.5)
@@ -129,6 +139,7 @@ func _fail_call() -> void:
 func _complete_call() -> void:
 	calls_made += 1
 	_cooldown = _scaled_cooldown(_param("recall"))
+	reported.emit()
 	var spots := call_spots if not call_spots.is_empty() else _reinforcement_spots()
 	var target := _target()
 	for spot in spots:
@@ -145,7 +156,7 @@ func _reinforcement_spots() -> Array[Vector2]:
 	var spots: Array[Vector2] = []
 	var target := _target()
 	var away := -1 if target != null and target.global_position.x > global_position.x else 1
-	var count := int(_param("count"))
+	var count := _room_for(int(_param("count")))
 	var near := _param("spawn_near")
 	var step := _param("spawn_step")
 	# 同一側先往遠處排，被牆擋住再往近處補（至少離自己 MIN_SPAWN_GAP），都不行才換到玩家那一側。
@@ -162,6 +173,15 @@ func _reinforcement_spots() -> Array[Vector2]:
 			if spot != Vector2.INF and spots.all(func(other: Vector2) -> bool: return absf(other.x - spot.x) >= MIN_SPAWN_GAP):
 				spots.append(spot)
 	return spots
+
+
+## 照 crowd 算還能再來幾名；場上已經滿了就沒有人來（還是會記名）。
+func _room_for(count: int) -> int:
+	var crowd := int(_param("crowd"))
+	if crowd <= 0:
+		return count
+	var here := get_tree().get_nodes_in_group(&"enemies").filter(func(enemy: Enemy) -> bool: return not enemy.is_dying() and enemy.global_position.distance_to(global_position) < CROWD_RANGE).size()
+	return clampi(crowd - here, 0, count)
 
 
 func _floor_spot(side: int, distance: float) -> Vector2:

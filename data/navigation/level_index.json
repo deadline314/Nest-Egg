@@ -78,7 +78,7 @@
 			"height": 56.0,
 			"id": "ch1_street",
 			"layout_path": "res://data/levels/ch1_street_map.json",
-			"sha256": "29d401dfbe81e5f482d8ac0ea5808112ec8c39d46e2c468ab725622bee3fceec",
+			"sha256": "c9f0fe5888b24535d5245b0836d81ac35990d3049868527303f22c35e102f27d",
 			"tile_size": 16.0
 		},
 		{
@@ -168,7 +168,7 @@
 			"height": 40.0,
 			"id": "ch2_market_gate",
 			"layout_path": "res://data/levels/ch2_market_gate_map.json",
-			"sha256": "20d246058b5fd54557a20622521fb887f416458c4d2b4e4e2d5266e284b00f19",
+			"sha256": "186aacf29a45b13761be6a62693e3ef9b8ee84802e06bede94490f55d4c44c51",
 			"tile_size": 16.0
 		},
 		{

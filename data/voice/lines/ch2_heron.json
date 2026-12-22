@@ -157,6 +157,21 @@
   "ch2_t_s05_revisit": [
    ["ch2_t_s05_revisit_01","攤道往裡走。貨道還是不准。","屋台の通りは奥だ。荷物の通路はまだだめ。","Stalls are straight in. Cargo lane's still off limits.",{"emotion":"cold","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch2_b_caller_seen": [
+   ["ch2_b_caller_seen_01","拿話筒的那個，看到誰就報給帳房。","受話器を持ってるあいつ、見た人間を片っ端から帳場に知らせてる。","The one with the handset reports everyone he sees to the ledger office.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_named_1": [
+   ["ch2_b_named_1_01","他把我的樣子報給帳房了。","私の見た目を帳場に知らせたな。","He just gave the ledger office my description.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_named_2": [
+   ["ch2_b_named_2_01","又報了一次。帳房那邊知道我要過去了。","また知らせた。帳場は、私が向かってるのを知ってる。","Reported again. The ledger office knows I'm on my way.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_door_named": [
+   ["ch2_b_door_named_01","門口多了人。市場那通電話打到這裡了。","入口に人が増えてる。市場のあの電話、ここに届いたんだ。","More men at the door. That call from the market came through to here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_door_quiet": [
+   ["ch2_b_door_quiet_01","門口沒有加人。他們還不知道我來了。","入口に人は増えてない。私が来たことを、まだ知らないんだ。","No extra men at the door. They don't know I'm here yet.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
   "ch2_b_booth_b3": [
    ["ch2_b_booth_b3_01","這邊也有電話亭，順手按一下啦。","ここにも電話ボックスがあるよ。ついでに押しといて。","There's a phone booth here too. Press it on your way past, will you?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],

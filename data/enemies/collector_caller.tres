@@ -23,8 +23,9 @@ detect_range = 240.0
 attack_cooldown = 8.0
 telegraph_time = 2.0
 behavior_params = {
-"call_time": 2.0,
+"call_time": 2.8,
 "count": 2,
+"crowd": 3,
 "max_calls": 1
 }
 knockback_scale = 0.4

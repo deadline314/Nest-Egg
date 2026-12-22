@@ -2194,5 +2194,41 @@
  "來，沒有蔥的。小心燙。": {
   "ja": "はい、ねぎ抜き。熱いから気をつけて。",
   "en": "Here you go, no scallions. Careful, it's hot."
+ },
+ "拿話筒的那個，看到誰就報給帳房。": {
+  "ja": "受話器を持ってるあいつ、見た人間を片っ端から帳場に知らせてる。",
+  "en": "The one with the handset reports everyone he sees to the ledger office."
+ },
+ "他把我的樣子報給帳房了。": {
+  "ja": "私の見た目を帳場に知らせたな。",
+  "en": "He just gave the ledger office my description."
+ },
+ "又報了一次。帳房那邊知道我要過去了。": {
+  "ja": "また知らせた。帳場は、私が向かってるのを知ってる。",
+  "en": "Reported again. The ledger office knows I'm on my way."
+ },
+ "門口多了人。市場那通電話打到這裡了。": {
+  "ja": "入口に人が増えてる。市場のあの電話、ここに届いたんだ。",
+  "en": "More men at the door. That call from the market came through to here."
+ },
+ "門口沒有加人。他們還不知道我來了。": {
+  "ja": "入口に人は増えてない。私が来たことを、まだ知らないんだ。",
+  "en": "No extra men at the door. They don't know I'm here yet."
+ },
+ "喂，帳房嗎？市場口有個白頭髮的。": {
+  "ja": "もしもし、帳場か？市場の入口に白い髪のがいる。",
+  "en": "Hello, ledger office? There's a white-haired one at the market gate."
+ },
+ "對，又看到了。往你們那邊走。": {
+  "ja": "ああ、また見かけた。そっちへ向かってる。",
+  "en": "Yeah, seen again. Heading your way."
+ },
+ "喂？喂，聽得到嗎？": {
+  "ja": "もしもし？おい、聞こえるか？",
+  "en": "Hello? Hey, can you hear me?"
+ },
+ "聯絡員": {
+  "ja": "連絡係",
+  "en": "Caller"
  }
 }

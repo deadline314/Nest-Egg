@@ -50,14 +50,14 @@
      "reinforcements": []
     },
     {
-     "name": "入口票據投手",
+     "name": "入口第二通電話",
      "lock": false,
      "wave_zone": false,
      "x0": 56,
      "x1": 74,
      "members": [
       "押運手",
-      "票據投手"
+      "收帳人·聯絡員"
      ],
      "reinforcements": []
     }

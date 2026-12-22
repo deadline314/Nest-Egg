@@ -76,6 +76,7 @@ SPEAKERS = {
     "banyan": {"name": "榕伯", "color": "#9fc28a", "portrait": "res://art/portraits/banyan.png"},
     "ye": {"name": "葉", "color": "#c8d8f0", "portrait": "res://art/portraits/ye.png", "formal": True},
     "patroller": {"name": "巡帳員", "color": "#c0a080", "portrait": "res://art/portraits/ch2_patroller.png"},
+    "collector_caller": {"name": "聯絡員", "color": "#e0a050", "portrait": "res://art/portraits/system.png"},
     "window_clerk": {"name": "視窗員", "color": "#a0b0c0", "portrait": "res://art/portraits/ch2_window_clerk.png", "formal": True},
     "hawker": {"name": "小販", "color": "#c8b090", "portrait": "res://art/portraits/ch2_hawker.png"},
     "medic": {"name": "救護員", "color": "#a8d0c8", "portrait": "res://art/portraits/ch2_medic.png"},
@@ -372,6 +373,15 @@ def _gate(source: ProductionSource):
     source.add("ch2_t_s05_no_card", "S05", (("patroller", "沒有查核證？誰派妳來的，回去跟他拿。"),),
                when=negate(flag("ch2_brief_done")))
     source.add("ch2_t_s05_revisit", "S05", (("patroller", "攤道往裡走。貨道還是不准。"),), when=flag("ch2_gate_checked"))
+    # 不被記名（NE-583）：聯絡員講完一通電話就記一筆，帳房門口照筆數多幾個人。
+    source.add("ch2_b_caller_seen", "S05", (("rin", "拿話筒的那個，看到誰就報給帳房。"),), mode="bubbles")
+    source.add("ch2_b_call_1", "S05", (("collector_caller", "喂，帳房嗎？市場口有個白頭髮的。"),), mode="bubbles")
+    source.add("ch2_b_call_2", "S05", (("collector_caller", "對，又看到了。往你們那邊走。"),), mode="bubbles")
+    source.add("ch2_b_call_cut", "S05", (("collector_caller", "喂？喂，聽得到嗎？"),), mode="bubbles")
+    source.add("ch2_b_named_1", "S05", (("rin", "他把我的樣子報給帳房了。"),), mode="bubbles")
+    source.add("ch2_b_named_2", "S05", (("rin", "又報了一次。帳房那邊知道我要過去了。"),), mode="bubbles")
+    source.add("ch2_b_door_named", "S11", (("rin", "門口多了人。市場那通電話打到這裡了。"),), mode="bubbles")
+    source.add("ch2_b_door_quiet", "S11", (("rin", "門口沒有加人。他們還不知道我來了。"),), mode="bubbles")
     source.add("ch2_b_booth_b3", "S05", (("lamp", "這邊也有電話亭，順手按一下啦。"),), mode="radio")
 
 
@@ -1179,6 +1189,8 @@ def build_source() -> ProductionSource:
                             "xiaowei_yellow_umbrella_recognized": True, "yong_alive": True, "egret_restoration_count": 213,
                             "yong_link_revoked": False, "yong_link_restoration_agreed": False, "ch2_yong_subdued": False,
                             "ch2_roof_combo_practiced": False,
+                            # 市集入口的聯絡員講完幾通電話（NE-583）。
+                            "ch2_named_1": False, "ch2_named_2": False,
                             # 早上的櫃台（NE-562）的結果：taken／returned；沒接櫃台就一直是 unset。
                             "appraisal_watch": "unset", "appraisal_camera": "unset", "appraisal_ring": "unset"}
     _documents_and_transactions(source)

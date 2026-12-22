@@ -27,6 +27,7 @@ func run() -> void:
 	await _test_caller_brings_backup()
 	await _test_caller_call_breaks_out_of_sight()
 	await _test_caller_call_breaks_on_stun()
+	await preload("res://tests/helpers/named_watch_checks.gd").run(self)
 	await check_defeatable_on_every_difficulty([COLLECTOR_HEAVY, COLLECTOR_SHIELD])
 
 

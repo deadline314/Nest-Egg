@@ -404,6 +404,7 @@ func _build_entry() -> void:
 		return
 	_spawn_traversal_trial()
 	_spawn_lamp_search()
+	NamedWatch.attach(self)
 	await _entry_checkpoint()
 
 	_tokens = AttackTokens.new(data.attack_caps)
@@ -545,11 +546,14 @@ func _bubble_anchor(speaker_id: String) -> Node2D:
 		if npc != null and npc.data != null and npc.data.kind == NpcData.Kind.PERSON and npc.is_present() \
 				and (npc.data.speaker == speaker_id or String(npc.data.id) == speaker_id):
 			return npc
+	var nearest: Enemy = null  # 頭目開打前後說的話（NE-567）；同一種有好幾個時是離玩家最近的那個
 	for node in get_tree().get_nodes_in_group(&"enemies"):
-		var enemy := node as Enemy  # 頭目開打前後說的話（NE-567）
-		if enemy != null and enemy.data != null and String(enemy.data.id) == speaker_id and not enemy.is_dying():
-			return enemy
-	return null
+		var enemy := node as Enemy
+		if enemy == null or enemy.data == null or String(enemy.data.id) != speaker_id or enemy.is_dying():
+			continue
+		if nearest == null or is_instance_valid(player) and enemy.global_position.distance_squared_to(player.global_position) < nearest.global_position.distance_squared_to(player.global_position):
+			nearest = enemy
+	return nearest
 
 
 ## 死亡重生後：累計死亡達到次數時，播出這一章設定的反應通訊（見 StoryReactions）。只改措辭，不影響流程與難度。
@@ -1504,6 +1508,23 @@ func _create_prop(spawn: Dictionary) -> Node2D:
 				zone.spawner = _spawn_reinforcement
 				return zone
 	return null
+
+
+func bubbles() -> MapBubbles:
+	return _bubbles
+
+
+func tile_size() -> float:
+	return float(_layout.tile_size)
+
+
+## 在格子上放一個敵人（tile 是腳底，單位是格）。
+func place_enemy(enemy_data: EnemyData, tile: Vector2) -> Enemy:
+	var enemy := _create_enemy(enemy_data)
+	if enemy != null:
+		enemy.position = tile * tile_size()
+		_entities.add_child(enemy)
+	return enemy
 
 
 ## 鎖場遭遇的增援：在指定位置生成一個敵人（閃一下警示光），回傳敵人；資料壞掉回傳 null。
