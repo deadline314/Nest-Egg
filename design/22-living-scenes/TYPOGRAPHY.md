@@ -68,12 +68,12 @@
 
 ## 收錄與大小
 
-招牌字和內文收錄相同的文字範圍：遊戲裡所有程式與資料中的文字，加上標準常用字（繁中 Big5 第一級 5401 字、日文 JIS 第一水準 2965 字），新寫的台詞不必重做字型。招牌字沒有的箭頭與勾號退回內文。
+招牌字和內文收錄相同的文字範圍：遊戲裡所有程式與資料中的文字，加上標準常用字（繁中 Big5 第一級 5401 字、日文 JIS 第一水準 2965 字，日文內文再加第二水準 3390 字），新寫的台詞不必重做字型。招牌字沒有的箭頭與勾號退回內文。
 
 | 檔案 | 大小 |
 |---|---|
 | `NestEggSignTC-Regular.otf`／`NestEggSignJP-Regular.otf` | 1.70 MB／1.14 MB |
-| `NestEggTextTC-Regular.otf`／`NestEggTextJP-Regular.otf` | 1.63 MB／1.16 MB |
+| `NestEggTextTC-Regular.otf`／`NestEggTextJP-Regular.otf` | 1.63 MB／1.89 MB |
 | `NestEggTech-SemiBold.ttf`、`NestEggTech-Medium.ttf` | 各 0.02 MB |
 
 同時只載入目前語言的一份。缺字檢查列出缺字時才重跑 `python tools/ui/build_ui_fonts.py <原始字型資料夾>`；來源網址與雜湊值見 [換字型](../20-campaign-experience/FONT_REFRESH.md)。

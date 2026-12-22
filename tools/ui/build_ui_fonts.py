@@ -77,9 +77,15 @@ def corpus() -> set[int]:
 
 
 def common_han(language: str) -> set[int]:
-    """標準常用字：繁中是 Big5 第一級 5401 字，日文是 JIS 第一水準 2965 字。之後新寫的台詞才不會缺字。"""
-    codec, leads, trails = (("big5", range(0xA4, 0xC7), (*range(0x40, 0x7F), *range(0xA1, 0xFF))) if language == "tc"
-                            else ("euc_jp", range(0xB0, 0xD0), range(0xA1, 0xFF)))
+    """標準常用字：繁中是 Big5 第一級 5401 字，日文是 JIS 第一水準 2965 字，日文內文再加第二水準 3390 字。
+
+    新寫的台詞才不會缺字；日文台詞常用到第二水準的字（嗅、茹），所以內文收全。
+    """
+    codec, leads, trails = {
+        "tc": ("big5", range(0xA4, 0xC7), (*range(0x40, 0x7F), *range(0xA1, 0xFF))),
+        "jp": ("euc_jp", range(0xB0, 0xD0), range(0xA1, 0xFF)),
+        "text_jp": ("euc_jp", range(0xB0, 0xF5), range(0xA1, 0xFF)),
+    }[language]
     found = {bytes((lead, trail)).decode(codec, "ignore") for lead in leads for trail in trails}
     return {ord(char) for char in found if len(char) == 1 and is_han(ord(char))}
 
@@ -263,10 +269,11 @@ def main() -> None:
         alias(fonts[key], 0xFF0F, 0x2F)  # 「12／∞」的全形斜線用半形的，數字才不會被撐開
     for key in ("tech_bold", "tech_medium"):
         fix_digit_width(fonts[key])
+    wanted["text_jp"] = game_text | common_han("text_jp")
     for key, family, style, metrics, name in OUTPUTS:
         set_metrics(fonts[key], metrics)
         rename(fonts[key], family, style)
-        export(fonts[key], config.out / name, wanted.get(key[-2:], game_text))
+        export(fonts[key], config.out / name, wanted.get(key, wanted.get(key[-2:], game_text)))
 
 
 if __name__ == "__main__":
