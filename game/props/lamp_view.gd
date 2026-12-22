@@ -119,9 +119,12 @@ func _draw_pressed(half: Vector2) -> void:
 
 
 func _groove(text: String, at: Vector2, room: float, amount: float, tilt: float) -> void:
-	_write(text, at + Vector2(side * 0.7, -0.3), FONT_SIZE, room, Color(0.16, 0.1, 0.06, 0.92 * amount), tilt)
+	# 浮出來之後陰影再沉一階：字要在暗的店裡一眼讀得到。
+	var deep := amount * amount
+	_write(text, at + Vector2(side * 1.0, 0.1), FONT_SIZE, room, Color(0.1, 0.06, 0.03, 0.6 * deep), tilt)
+	_write(text, at + Vector2(side * 0.6, -0.3), FONT_SIZE, room, Color(0.1, 0.06, 0.03, 0.95 * amount), tilt)
 	_write(text, at - Vector2(side * 0.6, -0.4), FONT_SIZE, room, Color(1.0, 0.95, 0.82, 0.6 * amount), tilt)
-	_write(text, at, FONT_SIZE, room, Color(_lit(PAPER_COLOR.darkened(0.42), light), 0.75 * amount), tilt)
+	_write(text, at, FONT_SIZE, room, Color(_lit(PAPER_COLOR.darkened(lerpf(0.42, 0.72, deep)), light), 0.85 * amount), tilt)
 
 
 func _draw_heights(half: Vector2) -> void:

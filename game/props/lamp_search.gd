@@ -140,6 +140,10 @@ func _ready() -> void:
 	PromptLayout.add_obstacle(_view, _view_rect, true)  # 提示、氣泡與任務卡都不蓋住正在看的紙
 	if active:
 		_cut_power()
+		for box: Array in _spec.get("keep_clear", []):
+			var sign := Node2D.new()
+			add_child(sign)
+			PromptLayout.add_obstacle(sign, func() -> Rect2: return Rect2(box[0], box[1], box[2], box[3]), true)
 		for id: String in _spec["hooks"]:
 			_add_spot(_hook_at(id), _hook_ready.bind(id), _use_hook.bind(id), _hook_prompt.bind(id))
 		var rim: Dictionary = _spec["rim"]
