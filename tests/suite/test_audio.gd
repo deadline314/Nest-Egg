@@ -449,7 +449,7 @@ func _test_gun_sounds() -> void:
 
 ## 受擊與角色（NE-158）：材質、跳彈、弱點、格擋、爆炸、敵人與玩家的受擊與死亡都是錄音素材，且機械、人形、生物彼此不同。
 func _test_impact_and_character_sounds() -> void:
-	var material_files: Dictionary = {}  # 檔案 → 聲音事件；幾種材質共用同一個事件（濕地、泥土用水泥）是刻意的
+	var material_files: Dictionary = {}
 	for material in HitFeedback.material_ids():
 		var def: Dictionary = HitFeedback._data["materials"][material]
 		var sound := StringName(str(def["sound"]))
@@ -460,8 +460,8 @@ func _test_impact_and_character_sounds() -> void:
 		for layer: Dictionary in Sfx._events[String(sound)]["layers"]:
 			for name: String in layer["sounds"]:
 				for path in Sfx.bank().files_of(StringName(name)):
-					check(not material_files.has(path) or material_files[path] == sound, "material sounds do not share files between materials: %s" % path)
-					material_files[path] = sound
+					check(not material_files.has(path) or material_files[path] == material, "material sounds do not share files between materials: %s" % path)
+					material_files[path] = material
 	for key in ["ricochet", "weak"]:
 		_check_event_from_files(StringName(str(HitFeedback._data[key]["sound"])), key)
 	for event in [&"impact_bullet", &"impact_pellet", &"impact_laser", &"impact_rail", &"kill_enemy", &"death_humanoid", &"death_machine", &"death_creature",

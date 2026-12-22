@@ -214,11 +214,13 @@
   "license": "CC0-1.0",
   "page": "https://freesound.org/search/?q=body+burst&f=license%3A%22Creative+Commons+0%22",
   "files_used": [
+   "335805_5946936-hq.mp3",
    "581092_11537497-hq.mp3"
   ],
   "outputs": [
    "res://audio/sfx/mat_flesh_02.ogg",
-   "res://audio/sfx/mat_flesh_05.ogg"
+   "res://audio/sfx/mat_flesh_05.ogg",
+   "res://audio/sfx/mat_water_04.ogg"
   ]
  },
  "fs_cc0-phone-handset": {
@@ -342,6 +344,10 @@
    "res://audio/sfx/land_dirt_01.ogg",
    "res://audio/sfx/land_dirt_02.ogg",
    "res://audio/sfx/land_dirt_03.ogg",
+   "res://audio/sfx/mat_dirt_01.ogg",
+   "res://audio/sfx/mat_dirt_02.ogg",
+   "res://audio/sfx/mat_dirt_03.ogg",
+   "res://audio/sfx/mat_dirt_04.ogg",
    "res://audio/sfx/step_dirt_01.ogg",
    "res://audio/sfx/step_dirt_02.ogg",
    "res://audio/sfx/step_dirt_03.ogg",
@@ -948,6 +954,10 @@
    "res://audio/sfx/mat_glass_03.ogg",
    "res://audio/sfx/mat_glass_04.ogg",
    "res://audio/sfx/mat_metal_05.ogg",
+   "res://audio/sfx/mat_wet_01.ogg",
+   "res://audio/sfx/mat_wet_02.ogg",
+   "res://audio/sfx/mat_wet_03.ogg",
+   "res://audio/sfx/mat_wet_04.ogg",
    "res://audio/sfx/mat_wood_01.ogg",
    "res://audio/sfx/mat_wood_02.ogg",
    "res://audio/sfx/parry_01.ogg",
@@ -1611,6 +1621,10 @@
    "res://audio/sfx/land_wood_01.ogg",
    "res://audio/sfx/land_wood_02.ogg",
    "res://audio/sfx/land_wood_03.ogg",
+   "res://audio/sfx/mat_dirt_01.ogg",
+   "res://audio/sfx/mat_dirt_02.ogg",
+   "res://audio/sfx/mat_dirt_03.ogg",
+   "res://audio/sfx/mat_dirt_04.ogg",
    "res://audio/sfx/mat_flesh_04.ogg",
    "res://audio/sfx/melee_blade_hit_02.ogg",
    "res://audio/sfx/melee_blade_hit_heavy_01.ogg",
@@ -1974,6 +1988,20 @@
    "res://audio/sfx/melee_whip_hit_heavy_03.ogg"
   ]
  },
+ "oga_tiny-naval-battle-sounds-set": {
+  "title": "Tiny Naval Battle Sounds Set",
+  "author": "qubodup",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/tiny-naval-battle-sounds-set",
+  "files_used": [
+   "qubodup-NavalBattleSoundSet-cc0/Splash.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/mat_water_01.ogg",
+   "res://audio/sfx/mat_water_04.ogg",
+   "res://audio/sfx/mat_wet_03.ogg"
+  ]
+ },
  "oga_water-splash-and-sand-footsteps": {
   "title": "Water Splash and sand footsteps",
   "author": "?",
@@ -1986,7 +2014,12 @@
   "outputs": [
    "res://audio/sfx/land_wet_01.ogg",
    "res://audio/sfx/land_wet_02.ogg",
-   "res://audio/sfx/land_wet_03.ogg"
+   "res://audio/sfx/land_wet_03.ogg",
+   "res://audio/sfx/mat_water_02.ogg",
+   "res://audio/sfx/mat_water_03.ogg",
+   "res://audio/sfx/mat_wet_01.ogg",
+   "res://audio/sfx/mat_wet_02.ogg",
+   "res://audio/sfx/mat_wet_04.ogg"
   ]
  },
  "oga_wind": {

@@ -578,6 +578,39 @@
    },
    "tip": "步槍打在混凝土材質的靶上，看火花與碎屑，聽混凝土的命中聲"
   },
+  "hit_wet": {
+   "name": "子彈打在濕地上",
+   "group": "命中",
+   "action": "shoot_target",
+   "params": {
+    "material": "wet",
+    "weapon": "rifle",
+    "shots": 3
+   },
+   "tip": "步槍打在濕地材質的靶上，聽悶掉的崩點和水花"
+  },
+  "hit_dirt": {
+   "name": "子彈打在泥土上",
+   "group": "命中",
+   "action": "shoot_target",
+   "params": {
+    "material": "dirt",
+    "weapon": "rifle",
+    "shots": 3
+   },
+   "tip": "步槍打在泥土材質的靶上，聽低沉、沒有回音的悶擊"
+  },
+  "hit_water": {
+   "name": "子彈打在水面上",
+   "group": "命中",
+   "action": "shoot_target",
+   "params": {
+    "material": "water",
+    "weapon": "rifle",
+    "shots": 3
+   },
+   "tip": "步槍打在水面材質的靶上，聽短促的水花"
+  },
   "hit_glass": {
    "name": "子彈打在玻璃上",
    "group": "命中",
@@ -2620,6 +2653,15 @@
   },
   "P-ENV-047": {
    "none": "過場演員拉開抽屜的聲音，在第五章開場的過場裡播放；實驗室舞台沒有櫃台抽屜"
-  }
+  },
+  "P-HIT-030": [
+   "hit_wet"
+  ],
+  "P-HIT-031": [
+   "hit_dirt"
+  ],
+  "P-HIT-032": [
+   "hit_water"
+  ]
  }
 }

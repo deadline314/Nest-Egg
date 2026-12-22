@@ -919,6 +919,23 @@
    ],
    "match_db": 6.9
   },
+  "mat_dirt": {
+   "files": [
+    "mat_dirt_01.ogg",
+    "mat_dirt_02.ogg",
+    "mat_dirt_03.ogg",
+    "mat_dirt_04.ogg"
+   ],
+   "assets": [
+    "IMP-0453",
+    "IMP-0452",
+    "IMP-0459",
+    "IMP-0455",
+    "IMP-0454",
+    "IMP-0461"
+   ],
+   "match_db": -1.1
+  },
   "mat_energy": {
    "files": [
     "mat_energy_01.ogg",
@@ -1001,6 +1018,38 @@
     "IMP-0547"
    ],
    "match_db": -2.7
+  },
+  "mat_water": {
+   "files": [
+    "mat_water_01.ogg",
+    "mat_water_02.ogg",
+    "mat_water_03.ogg"
+   ],
+   "assets": [
+    "IMP-0160",
+    "IMP-0455",
+    "IMP-0159",
+    "IMP-0461",
+    "IMP-0469"
+   ],
+   "match_db": 1.1
+  },
+  "mat_wet": {
+   "files": [
+    "mat_wet_01.ogg",
+    "mat_wet_02.ogg",
+    "mat_wet_03.ogg",
+    "mat_wet_04.ogg"
+   ],
+   "assets": [
+    "IMP-0453",
+    "IMP-0452",
+    "IMP-0459",
+    "IMP-0455",
+    "IMP-0454",
+    "IMP-0461"
+   ],
+   "match_db": 0.3
   },
   "mat_wood": {
    "files": [

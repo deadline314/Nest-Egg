@@ -15129,6 +15129,348 @@
      "drive_db": 4
     }
    ]
+  },
+  "mat_wet": {
+   "category": "impact",
+   "volume_db": -7.1,
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_rock_falling_02.ogg",
+       "mode": "raw",
+       "start": 0.0051,
+       "end": 0.314,
+       "fade_in_ms": 0,
+       "max_len": 0.13,
+       "fade_out_ms": 45.5,
+       "lowpass": 3200,
+       "gain_db": 0
+      },
+      {
+       "pack": "oga_water-splash-and-sand-footsteps",
+       "file": "splash2_0.wav",
+       "mode": "raw",
+       "start": 0.679,
+       "end": 1.023,
+       "fade_in_ms": 0,
+       "max_len": 0.17,
+       "fade_out_ms": 110,
+       "gain_db": -3,
+       "delay_ms": 5
+      }
+     ],
+     "drive_db": 8,
+     "gain_db": -0.9
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_rock_falling_08.ogg",
+       "mode": "raw",
+       "start": 0.0008,
+       "end": 0.319,
+       "fade_in_ms": 0,
+       "max_len": 0.13,
+       "fade_out_ms": 45.5,
+       "lowpass": 3200,
+       "gain_db": 0
+      },
+      {
+       "pack": "oga_water-splash-and-sand-footsteps",
+       "file": "splash1_0.wav",
+       "mode": "raw",
+       "start": 0.6397,
+       "end": 1.098,
+       "fade_in_ms": 0,
+       "max_len": 0.17,
+       "fade_out_ms": 110,
+       "gain_db": -3,
+       "delay_ms": 5,
+       "rate": 1.25
+      }
+     ],
+     "drive_db": 8,
+     "gain_db": 0.6
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_rock_hit_01.ogg",
+       "mode": "raw",
+       "start": 0,
+       "end": 0.1,
+       "fade_in_ms": 0,
+       "max_len": 0.13,
+       "fade_out_ms": 35.0,
+       "rate": 0.8,
+       "lowpass": 3200,
+       "gain_db": 0
+      },
+      {
+       "pack": "oga_tiny-naval-battle-sounds-set",
+       "file": "qubodup-NavalBattleSoundSet-cc0/Splash.wav",
+       "mode": "raw",
+       "start": 0.0471,
+       "end": 1.981,
+       "fade_in_ms": 0,
+       "max_len": 0.17,
+       "fade_out_ms": 110,
+       "gain_db": -3,
+       "delay_ms": 5,
+       "rate": 1.2
+      }
+     ],
+     "drive_db": 8,
+     "gain_db": 0.4
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_rock_falling_02.ogg",
+       "mode": "raw",
+       "start": 0.0051,
+       "end": 0.314,
+       "fade_in_ms": 0,
+       "max_len": 0.13,
+       "fade_out_ms": 45.5,
+       "rate": 0.86,
+       "lowpass": 3000,
+       "gain_db": 0
+      },
+      {
+       "pack": "oga_water-splash-and-sand-footsteps",
+       "file": "splash2_0.wav",
+       "mode": "raw",
+       "start": 0.679,
+       "end": 1.023,
+       "fade_in_ms": 0,
+       "max_len": 0.17,
+       "fade_out_ms": 110,
+       "gain_db": -3,
+       "delay_ms": 5,
+       "rate": 1.15
+      }
+     ],
+     "drive_db": 8,
+     "gain_db": -0.1
+    }
+   ],
+   "note": "NE-576：悶掉的水泥崩點，後面帶一小片水花；四個變體，0.2 秒內收掉"
+  },
+  "mat_dirt": {
+   "category": "impact",
+   "volume_db": -5.8,
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_punch",
+       "file": "qubodupPunch/qubodupPunch02.ogg",
+       "mode": "raw",
+       "start": 0.0046,
+       "end": 0.344,
+       "fade_in_ms": 0,
+       "max_len": 0.12,
+       "fade_out_ms": 42.0,
+       "lowpass": 600,
+       "highpass": 70,
+       "gain_db": 0
+      },
+      {
+       "pack": "fs_cc0-steps-ground",
+       "file": "353799_5337613-hq.mp3",
+       "mode": "raw",
+       "start": 1.3184,
+       "end": 1.766,
+       "fade_in_ms": 0,
+       "max_len": 0.18,
+       "fade_out_ms": 110,
+       "gain_db": -2,
+       "delay_ms": 4,
+       "lowpass": 4000
+      }
+     ],
+     "drive_db": 8,
+     "gain_db": -0.5
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_punch",
+       "file": "qubodupPunch/qubodupPunch04.ogg",
+       "mode": "raw",
+       "start": 0,
+       "end": 0.349,
+       "fade_in_ms": 0,
+       "max_len": 0.12,
+       "fade_out_ms": 42.0,
+       "lowpass": 600,
+       "highpass": 70,
+       "gain_db": 0
+      },
+      {
+       "pack": "fs_cc0-steps-ground",
+       "file": "353799_5337613-hq.mp3",
+       "mode": "raw",
+       "start": 2.2861,
+       "end": 2.739,
+       "fade_in_ms": 0,
+       "max_len": 0.18,
+       "fade_out_ms": 110,
+       "gain_db": -2,
+       "delay_ms": 4,
+       "rate": 0.9,
+       "lowpass": 4000
+      }
+     ],
+     "drive_db": 8,
+     "gain_db": 1.3
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_punch",
+       "file": "qubodupPunch/qubodupPunch02.ogg",
+       "mode": "raw",
+       "start": 0.0046,
+       "end": 0.344,
+       "fade_in_ms": 0,
+       "max_len": 0.12,
+       "fade_out_ms": 42.0,
+       "lowpass": 600,
+       "highpass": 70,
+       "gain_db": 0
+      },
+      {
+       "pack": "fs_cc0-steps-ground",
+       "file": "353799_5337613-hq.mp3",
+       "mode": "raw",
+       "start": 4.188,
+       "end": 4.605,
+       "fade_in_ms": 0,
+       "max_len": 0.18,
+       "fade_out_ms": 110,
+       "gain_db": -2,
+       "delay_ms": 4,
+       "lowpass": 4000
+      }
+     ],
+     "drive_db": 8,
+     "gain_db": -0.3
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_punch",
+       "file": "qubodupPunch/qubodupPunch04.ogg",
+       "mode": "raw",
+       "start": 0,
+       "end": 0.349,
+       "fade_in_ms": 0,
+       "max_len": 0.12,
+       "fade_out_ms": 42.0,
+       "lowpass": 600,
+       "highpass": 70,
+       "gain_db": 0
+      },
+      {
+       "pack": "fs_cc0-steps-ground",
+       "file": "353799_5337613-hq.mp3",
+       "mode": "raw",
+       "start": 5.1538,
+       "end": 5.627,
+       "fade_in_ms": 0,
+       "max_len": 0.18,
+       "fade_out_ms": 110,
+       "gain_db": -2,
+       "delay_ms": 4,
+       "rate": 0.9,
+       "lowpass": 4000
+      }
+     ],
+     "drive_db": 8,
+     "gain_db": -0.5
+    }
+   ],
+   "note": "NE-576：低沉的一下悶擊，土粒鬆開掉落，沒有回音；四個變體"
+  },
+  "mat_water": {
+   "category": "impact",
+   "volume_db": -2.5,
+   "variants": [
+    {
+     "pack": "oga_tiny-naval-battle-sounds-set",
+     "file": "qubodup-NavalBattleSoundSet-cc0/Splash.wav",
+     "mode": "raw",
+     "start": 0.0471,
+     "end": 1.981,
+     "fade_in_ms": 0,
+     "max_len": 0.3,
+     "fade_out_ms": 220,
+     "drive_db": 5,
+     "gain_db": -4.2
+    },
+    {
+     "pack": "oga_water-splash-and-sand-footsteps",
+     "file": "splash2_0.wav",
+     "mode": "raw",
+     "start": 0.679,
+     "end": 1.023,
+     "fade_in_ms": 0,
+     "max_len": 0.3,
+     "fade_out_ms": 200,
+     "drive_db": 5,
+     "gain_db": 2.2
+    },
+    {
+     "pack": "oga_water-splash-and-sand-footsteps",
+     "file": "splash1_0.wav",
+     "mode": "raw",
+     "start": 0.6397,
+     "end": 1.098,
+     "fade_in_ms": 0,
+     "max_len": 0.3,
+     "fade_out_ms": 200,
+     "drive_db": 5,
+     "gain_db": -0.6
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_tiny-naval-battle-sounds-set",
+       "file": "qubodup-NavalBattleSoundSet-cc0/Splash.wav",
+       "mode": "raw",
+       "start": 0.0471,
+       "end": 1.981,
+       "fade_in_ms": 0,
+       "max_len": 0.28,
+       "fade_out_ms": 200,
+       "rate": 1.22,
+       "gain_db": 0
+      },
+      {
+       "pack": "fs_cc0-kill-burst",
+       "file": "335805_5946936-hq.mp3",
+       "mode": "raw",
+       "start": 0.0017,
+       "end": 0.304,
+       "fade_in_ms": 0,
+       "max_len": 0.1,
+       "fade_out_ms": 35.0,
+       "gain_db": -8,
+       "lowpass": 700
+      }
+     ],
+     "drive_db": 5,
+     "gain_db": -3.0
+    }
+   ],
+   "note": "NE-576：彈頭鑽進水面，短促的一下水花；四個變體"
   }
  },
  "music": {

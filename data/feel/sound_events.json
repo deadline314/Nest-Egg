@@ -989,6 +989,75 @@
      "volume_db": -9.0
     }
    ]
+  },
+  "mat_wet": {
+   "priority": 4,
+   "layers": [
+    {
+     "sounds": [
+      "mat_wet"
+     ],
+     "pitch": [
+      0.94,
+      1.06
+     ],
+     "volume_db": -7,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
+    }
+   ],
+   "limit": {
+    "count": 3,
+    "window": 0.12
+   }
+  },
+  "mat_dirt": {
+   "priority": 4,
+   "layers": [
+    {
+     "sounds": [
+      "mat_dirt"
+     ],
+     "pitch": [
+      0.94,
+      1.06
+     ],
+     "volume_db": -7,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
+    }
+   ],
+   "limit": {
+    "count": 3,
+    "window": 0.12
+   }
+  },
+  "mat_water": {
+   "priority": 4,
+   "layers": [
+    {
+     "sounds": [
+      "mat_water"
+     ],
+     "pitch": [
+      0.94,
+      1.06
+     ],
+     "volume_db": -7,
+     "volume_range": [
+      -1.5,
+      0.0
+     ]
+    }
+   ],
+   "limit": {
+    "count": 3,
+    "window": 0.12
+   }
   }
  }
 }

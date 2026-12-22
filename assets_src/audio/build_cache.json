@@ -969,6 +969,22 @@
    "fp": "a791c11619305bc7c04c2f0bc82a88f3fd2f10ed",
    "sha1": "7d9497168c5671b9bf93ed7de8bd5b87bc108903"
   },
+  "audio/sfx/mat_dirt_01.ogg": {
+   "fp": "5230339c19dc068f50389350eee3d3b7526b6d1f",
+   "sha1": "ae013b372e68bc265125e52de672853597bb9e02"
+  },
+  "audio/sfx/mat_dirt_02.ogg": {
+   "fp": "f25d07a469a2e722d08fb7ed2a2c553a4bfd1d71",
+   "sha1": "3230993a78085823e612b92788e96375d2609c65"
+  },
+  "audio/sfx/mat_dirt_03.ogg": {
+   "fp": "3458a157791dec12288cfd59a59fbfc8630061ab",
+   "sha1": "ce75144c36348add134f3ff3674b6e03d281665e"
+  },
+  "audio/sfx/mat_dirt_04.ogg": {
+   "fp": "e3370fa4b9eb277c2f75d109b1fd8f994ec3c957",
+   "sha1": "41d4c97bfb3d5184d4e45c78c886b6bd78510453"
+  },
   "audio/sfx/mat_energy_01.ogg": {
    "fp": "45c4d29402735d08f3bc948a9892899be385a52b",
    "sha1": "09543d1d97e9fcd6c11cef372d8ad4a771f5c353"
@@ -1056,6 +1072,38 @@
   "audio/sfx/mat_metal_05.ogg": {
    "fp": "2045f71839146622013195fc5ba1d4b5c109f18b",
    "sha1": "20c8c5684fa4ff0aec5a6a3181a411c269958b71"
+  },
+  "audio/sfx/mat_water_01.ogg": {
+   "fp": "6b3b9ef9883f1683676753c1d7145f06c40316bb",
+   "sha1": "7fe35ddac7817511540b76edfa818e8d2a9f624d"
+  },
+  "audio/sfx/mat_water_02.ogg": {
+   "fp": "b4cb9e5223122832b3a770408fc81bee1333aec1",
+   "sha1": "543286063c4c6c0cdc93e7cf09e119275f6d4165"
+  },
+  "audio/sfx/mat_water_03.ogg": {
+   "fp": "75f091f4c92873b4f7ab20e19aeb492d14fdb8ff",
+   "sha1": "2e70c15f6d3f82a1a149d9489c5d793e08707d1b"
+  },
+  "audio/sfx/mat_water_04.ogg": {
+   "fp": "cf867f9e5d0eed35d03004116c1d066022f5e5e0",
+   "sha1": "ae7ec5123a575a29d004c92b91456211dd73eb34"
+  },
+  "audio/sfx/mat_wet_01.ogg": {
+   "fp": "a36937ec180820fc8734db41fab2e65733ffce94",
+   "sha1": "47549cc252d23a38322287ff3d9a9d7fc0b5bb2b"
+  },
+  "audio/sfx/mat_wet_02.ogg": {
+   "fp": "fb0e125e4f4b50dd552e79aa4d66b9092bcae2e8",
+   "sha1": "04c68605b7370aa2aec830f81474d10e1d8eec0d"
+  },
+  "audio/sfx/mat_wet_03.ogg": {
+   "fp": "160140aa20d99ff4b7702f474b987bf94672231d",
+   "sha1": "e9cb8175489fad802419ee8f081e983322293326"
+  },
+  "audio/sfx/mat_wet_04.ogg": {
+   "fp": "24ac0d69c505e7253579f9b5d0e9640e879683aa",
+   "sha1": "4eb286b492cbebd22e4483dc802842def22ab3fd"
   },
   "audio/sfx/mat_wood_01.ogg": {
    "fp": "e8c540dadec06077f1185e93076dfb2919979815",

@@ -2671,6 +2671,50 @@
    ],
    "volume_db": -2.3,
    "note": "NE-576：真的木抽屜拉開，到底輕碰一下；三個變體"
+  },
+  "mat_wet": {
+   "files": [
+    "res://audio/sfx/mat_wet_01.ogg",
+    "res://audio/sfx/mat_wet_02.ogg",
+    "res://audio/sfx/mat_wet_03.ogg",
+    "res://audio/sfx/mat_wet_04.ogg"
+   ],
+   "pack": [
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_tiny-naval-battle-sounds-set",
+    "oga_water-splash-and-sand-footsteps"
+   ],
+   "volume_db": -7.1,
+   "note": "NE-576：悶掉的水泥崩點，後面帶一小片水花；四個變體，0.2 秒內收掉"
+  },
+  "mat_dirt": {
+   "files": [
+    "res://audio/sfx/mat_dirt_01.ogg",
+    "res://audio/sfx/mat_dirt_02.ogg",
+    "res://audio/sfx/mat_dirt_03.ogg",
+    "res://audio/sfx/mat_dirt_04.ogg"
+   ],
+   "pack": [
+    "fs_cc0-steps-ground",
+    "oga_punch"
+   ],
+   "volume_db": -5.8,
+   "note": "NE-576：低沉的一下悶擊，土粒鬆開掉落，沒有回音；四個變體"
+  },
+  "mat_water": {
+   "files": [
+    "res://audio/sfx/mat_water_01.ogg",
+    "res://audio/sfx/mat_water_02.ogg",
+    "res://audio/sfx/mat_water_03.ogg",
+    "res://audio/sfx/mat_water_04.ogg"
+   ],
+   "pack": [
+    "fs_cc0-kill-burst",
+    "oga_tiny-naval-battle-sounds-set",
+    "oga_water-splash-and-sand-footsteps"
+   ],
+   "volume_db": -2.5,
+   "note": "NE-576：彈頭鑽進水面，短促的一下水花；四個變體"
   }
  }
 }
