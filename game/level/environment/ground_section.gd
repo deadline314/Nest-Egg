@@ -6,6 +6,8 @@ extends Node2D
 ## 材質（style）：
 ## - steel：橋面樑、間隔不一的基樁（受光面與背光面、樁帽）、偶爾一條管線（港口、高架）。
 ## - masonry：室外的地基——錯縫的石塊、上方一道管溝（裡面一條管線）、間隔的排水口與往下的水痕。
+## - mains：低窪與工廠區——混凝土牆前面兩三條粗水管，接頭有法蘭，接頭下面有滲水。
+## - conduit：高科技區——一層層線槽，線束在支架之間垂下來，偶爾一個接線箱與冷光指示燈。
 ## - interior：室內的樓板——頂端一道混凝土樓板、下面是有對拉孔的牆板、一條線槽與支架、偶爾一個地漏格柵。
 ## 懸空的高架段（under_deck > 0）：走道下面沒有實心地形時，從橋面下緣往下到下一層地面（或地圖底）畫一層由透明漸濃的霧，
 ## 霧裡有零星的遠處燈點與底部一兩道濕地面的反光，看得到「下面還有城市」而不是一片黑；畫在立面後面（不蓋到擺設與地形）。
@@ -20,7 +22,7 @@ extends Node2D
 
 ## 地面下面至少要有幾格實心，才算「有剖面」的地面（薄薄一層的平台不算）。
 const MIN_DEPTH_TILES := 2
-const STYLES: Array[String] = ["steel", "masonry", "interior"]
+const STYLES: Array[String] = ["steel", "masonry", "mains", "conduit", "interior"]
 const DEFAULT_START := 14.0
 const DEFAULT_FADE := 0.82
 const DEFAULT_MIN_LEVEL := 0.0
@@ -43,7 +45,23 @@ const TRENCH := 8.0
 ## 管溝比結構暗多少（往最暗色混）：只暗一點，不在走道下面再疊一條黑帶。
 const TRENCH_DARK := 0.45
 const DRAINS := Vector2(70.0, 140.0)
+## 從走道滲下來的水痕（BG-140）：間隔、寬、長（像素），有寬有窄，一片石牆才不會整面一樣平。
+const SEEP_GAP := Vector2(34.0, 120.0)
+const SEEP_WIDTH := Vector2(7.0, 30.0)
+const SEEP_LENGTH := Vector2(18.0, 64.0)
+const SEEP_MIX := 0.42
 ## 室內：樓板厚度、牆板寬度、線槽離樓板多遠。
+## 粗水管：第一條離剖面頂多遠、管徑範圍、上下兩條的間隔、接頭（法蘭）間隔。
+const MAIN_TOP := 12.0
+const MAIN_WIDTH := Vector2(10.0, 20.0)
+const MAIN_GAP := Vector2(8.0, 16.0)
+const FLANGES := Vector2(54.0, 110.0)
+## 線槽：上下間隔、支架間隔、線束垂下來多少、指示燈顏色。
+const RACK := 17.0
+const HANGERS := Vector2(38.0, 58.0)
+const SAG := Vector2(2.0, 6.0)
+const BOX := Vector2(13.0, 10.0)
+const PILOT := Color(0.35, 0.75, 0.9)
 const SLAB := 7.0
 const PANEL := Vector2(40.0, 64.0)
 const TRAY_DROP := 14.0
@@ -352,6 +370,10 @@ func _draw_chunk(chunk: Node2D, runs: Array[Rect2], index: int) -> void:
 		match style:
 			"masonry":
 				_masonry(run, rng)
+			"mains":
+				_mains(run, rng)
+			"conduit":
+				_conduit(run, rng)
 			"interior":
 				_interior(run, rng)
 			_:
@@ -414,6 +436,7 @@ func _masonry(run: Rect2, rng: RandomNumberGenerator) -> void:
 			x += rng.randf_range(BLOCK.x, BLOCK.y)
 		y += COURSE
 		row += 1
+	_seep(run, rng, trench.end.y + 1.0)
 	# 排水口：管溝下方的半圓暗口，下面一道往下淡掉的水痕。
 	var drain := run.position.x + rng.randf_range(16.0, DRAINS.x)
 	while drain < run.end.x - 8.0:
@@ -422,6 +445,89 @@ func _masonry(run: Rect2, rng: RandomNumberGenerator) -> void:
 		_c.draw_rect(Rect2(mouth.x - 4.0, mouth.y - 4.0, 8.0, 1.0), structure)
 		_c.draw_rect(Rect2(drain - 1.0, mouth.y + 3.0, 2.0, minf(depth * 0.5, run.size.y - 12.0)), Color(deep, 0.5))
 		drain += rng.randf_range(DRAINS.x, DRAINS.y)
+
+
+## 水痕：上緣一樣寬、往下收成長短不一的兩三道，越往下越淡（頂點顏色，不用貼圖）。
+func _seep(run: Rect2, rng: RandomNumberGenerator, top: float) -> void:
+	var wet := Color(deep, SEEP_MIX)
+	var dry := Color(deep, 0.0)
+	var x := run.position.x + rng.randf_range(0.0, SEEP_GAP.x)
+	while x < run.end.x - SEEP_WIDTH.x:
+		var width := minf(rng.randf_range(SEEP_WIDTH.x, SEEP_WIDTH.y), run.end.x - x)
+		var strands := 1 + int(width / 11.0)
+		for k in strands:
+			var left := x + width * k / strands
+			var right := x + width * (k + 1) / strands
+			var end := minf(top + rng.randf_range(SEEP_LENGTH.x, SEEP_LENGTH.y), run.end.y)
+			var middle := (left + right) * 0.5
+			_c.draw_polygon(PackedVector2Array([Vector2(left, top), Vector2(right, top), Vector2(middle + 1.0, end), Vector2(middle - 1.0, end)]),
+				PackedColorArray([wet, wet, dry, dry]))
+		x += width + rng.randf_range(SEEP_GAP.x, SEEP_GAP.y)
+
+
+## 低窪與工廠區：兩三條粗水管橫過混凝土牆，越下面越暗；接頭有法蘭，法蘭下面有滲水。上緣不畫亮邊（不會被看成平台）。
+func _mains(run: Rect2, rng: RandomNumberGenerator) -> void:
+	var depth := _detail_depth(run)
+	var seams := run.position.x + rng.randf_range(20.0, PANEL.y)
+	while seams < run.end.x:  # 混凝土牆的澆置縫
+		_line_rect(_c, Vector2(seams, run.position.y), Vector2(seams, run.position.y + depth), Color(seam, seam.a * 0.6))
+		seams += rng.randf_range(PANEL.x, PANEL.y) * 2.0
+	var y := run.position.y + MAIN_TOP
+	while y < run.position.y + depth * 0.7:
+		var strength := 1.0 - (y - run.position.y) / depth
+		var width := rng.randf_range(MAIN_WIDTH.x, MAIN_WIDTH.y)
+		var body := deep.lerp(structure, 0.35 + 0.65 * strength)
+		_c.draw_rect(Rect2(run.position.x, y, run.size.x, width), body.lerp(deep, 0.35))
+		_c.draw_rect(Rect2(run.position.x, y + width * 0.25, run.size.x, width * 0.3), body)
+		_c.draw_rect(Rect2(run.position.x, y + width - 2.0, run.size.x, 2.0), deep)
+		var joint := run.position.x + rng.randf_range(10.0, FLANGES.x)
+		while joint < run.end.x - 8.0:
+			_c.draw_rect(Rect2(joint, y - 2.0, 3.0, width + 4.0), body)
+			_c.draw_rect(Rect2(joint + 3.0, y - 2.0, 1.0, width + 4.0), deep)
+			_c.draw_rect(Rect2(joint + 4.0, y - 2.0, 3.0, width + 4.0), body.lerp(deep, 0.3))
+			if rng.randf() < 0.4:
+				var end := minf(y + width + rng.randf_range(SEEP_LENGTH.x, SEEP_LENGTH.y), run.end.y)
+				_ramp_rect(_c, Rect2(joint + 2.0, y + width, 3.0, end - y - width), Color(deep, 0.8))
+			joint += rng.randf_range(FLANGES.x, FLANGES.y)
+		y += width + rng.randf_range(MAIN_GAP.x, MAIN_GAP.y)
+
+
+## 高科技區：樓板下一層層線槽，線束在支架之間垂下來；偶爾一個接線箱，上面一顆冷光指示燈。
+func _conduit(run: Rect2, rng: RandomNumberGenerator) -> void:
+	var depth := _detail_depth(run)
+	_c.draw_rect(Rect2(run.position.x, run.position.y, run.size.x, SLAB), structure.lerp(deep, 0.3))
+	var bottom := run.position.y + depth * 0.62
+	var posts := PackedFloat32Array([run.position.x])
+	while posts[-1] < run.end.x:
+		posts.append(minf(posts[-1] + rng.randf_range(HANGERS.x, HANGERS.y), run.end.x))
+	for i in range(1, posts.size() - 1):
+		_line_rect(_c, Vector2(posts[i], run.position.y + SLAB), Vector2(posts[i], bottom), structure)
+	var y := run.position.y + SLAB + 8.0
+	var strands := PackedVector2Array()  # 整段的線一次畫完，只多一次繪製
+	var colors := PackedColorArray()
+	while y < bottom:
+		var strength := 1.0 - (y - run.position.y) / depth
+		var tray := deep.lerp(structure, strength)
+		_c.draw_rect(Rect2(run.position.x, y + 5.0, run.size.x, 2.0), tray)
+		for i in posts.size() - 1:
+			var from := posts[i]
+			var span := posts[i + 1] - from
+			for strand in 2:  # 兩股線，垂的深淺不一；三段折線就夠像
+				var drop := rng.randf_range(SAG.x, SAG.y) * minf(1.0, span / HANGERS.x)
+				var high := y + strand * 2.0
+				var left := Vector2(from + span * 0.3, high + drop)
+				var right := Vector2(from + span * 0.7, high + drop)
+				strands.append_array([Vector2(from, high), left, left, right, right, Vector2(from + span, high)])
+				for k in 3:
+					colors.append(tray.lerp(deep, 0.3 + strand * 0.3))
+			if span > BOX.x + 14.0 and rng.randf() < 0.16:
+				var box := Rect2(Vector2(from + span * 0.5 - BOX.x * 0.5, y + 1.0), BOX)
+				_c.draw_rect(box, tray)
+				_c.draw_rect(Rect2(box.position.x, box.end.y - 1.0, box.size.x, 1.0), deep)
+				_c.draw_rect(Rect2(box.position + Vector2(2.0, 2.0), Vector2(2.0, 1.0)), Color(PILOT, 0.35 + 0.4 * strength))
+		y += RACK
+	if not strands.is_empty():
+		_c.draw_multiline_colors(strands, colors, 1.5)
 
 
 ## 室內樓板：頂端一道混凝土樓板，下面有對拉孔的牆板（直縫），一條線槽與支架，偶爾一個地漏格柵。

@@ -63,6 +63,6 @@
     {"id": "tianqiong_corridor__water_cooler", "x": 56, "y": 19},
     {"id": "common__ac_service_hatch", "x": 24, "y": 12, "support": "wall"}
   ],
-  "ground_section": {"style": "interior", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7},
+  "ground_section": {"style": "conduit", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7},
   "lamp_fixtures": {"10,9": "led_panel", "24,9": "led_panel", "40,9": "led_panel", "54,9": "led_panel"}
 }

@@ -6,9 +6,9 @@
 script = ExtResource("1_h6sku")
 id = &"street_depot"
 display_name = "貨棧（兩扇矮窗、米色燈）"
-ground = PackedStringArray("res://art/environment/facades/street_depot_g0.png", "res://art/environment/facades/street_depot_g1.png", "res://art/environment/facades/street_depot_g2.png", "res://art/environment/facades/street_depot_g3.png")
+ground = PackedStringArray("res://art/environment/facades/street_depot_g0.png", "res://art/environment/facades/street_depot_g1.png", "res://art/environment/facades/street_depot_g2.png", "res://art/environment/facades/street_depot_g3.png", "res://art/environment/facades/street_depot_g4.png", "res://art/environment/facades/street_depot_g5.png")
 body = PackedStringArray("res://art/environment/facades/street_depot_b0.png", "res://art/environment/facades/street_depot_b1.png")
-cap = PackedStringArray("res://art/environment/facades/street_depot_cap0.png", "res://art/environment/facades/street_depot_cap1.png")
+cap = PackedStringArray("res://art/environment/facades/street_depot_cap0.png", "res://art/environment/facades/street_depot_cap1.png", "res://art/environment/facades/street_depot_cap2.png")
 ground_height = 88.0
 body_height = 72.0
 cap_height = 24.0

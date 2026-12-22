@@ -63,7 +63,10 @@
     {"id": "yong_hideout__ledger_cabinet", "x": 53, "dx": 10, "ground": true},
     {"id": "yong_hideout__pendant_bulbs", "x": 30, "support": "ceiling", "ceiling_row": 6, "ground": true},
     {"id": "ch2_medic_transport__loader_body", "x": 62, "y": 19},
-    {"id": "ch2_medic_transport__vent_window", "x": 59, "y": 14, "support": "wall"}
+    {"id": "ch2_medic_transport__vent_window", "x": 59, "y": 14, "support": "wall"},
+    {"id": "common__mark_lockers", "x": 22, "y": 19, "support": "wall"},
+    {"id": "common__notice_frame", "x": 8, "y": 14, "support": "wall"},
+    {"id": "common__vent_loose", "x": 50, "y": 11, "support": "wall"}
   ],
   "ground_section": {"style": "interior", "start": 14, "min_level": 0.2, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.0},
   "lamp_fixtures": {"65,7": "led_lantern", "62,14": "cage_worklight"},

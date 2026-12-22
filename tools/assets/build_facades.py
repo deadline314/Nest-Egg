@@ -222,6 +222,8 @@ def build_cap(e: dict, v: dict, name: str, k: int):
     w_u, h_u = size_of(e, "cap", v)
     c = cf.Canvas(int(w_u * k), int(h_u * k), k, p["ink"], rng, transparent=True)
     sf.cap(c, p, v, rng) if "heights" in e else cf.cap_module(c, p, v, rng)
+    for it in v.get("items", []):  # damage to the roof edge (wear.py), drawn over it
+        wear.paint(c, p, rng, it, c.h)
     return c
 
 

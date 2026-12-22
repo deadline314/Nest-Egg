@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"common__mark_lockers"
+display_name = "搬走置物櫃留下的印子"
+texture = "res://art/environment/scene_props/common/common__mark_lockers.png"
+size = Vector2(48, 56)
+category = &"scene"

@@ -184,7 +184,83 @@ def regrade(layers: list, spec: dict) -> list:
     return [_blend(picture, (tone * shade).clip(0, 255), chosen.astype(float)), glow]
 
 
-KINDS = {"spray": spray, "cans": cans, "smudge": smudge, "regrade": regrade, "cutout": cutout}
+def screen(layers: list, spec: dict) -> list:
+    """老舊的發光看板：erase 是畫面上要清掉的字（之後由遊戲用字型畫），用四周的底色補平；hue 範圍的底色換成 tone；
+    整面依 level 調暗；seams 是燈板的接縫間隔；dead 是壞掉不亮的燈板 [欄, 列]（從畫面左上角數）。貼圖與自發光一起改。"""
+    picture, glow = layers
+    shape = picture.shape[:2]
+    area = _polys(shape, spec["polys"])
+    letters = (_polys(shape, spec["erase"]) > 0.5).astype(np.uint8)
+    clean = [cv2.inpaint(np.ascontiguousarray(layer[..., :3]), letters, 5, cv2.INPAINT_TELEA) for layer in layers]
+    alpha = cv2.inpaint(np.ascontiguousarray(glow[..., 3]), letters, 5, cv2.INPAINT_TELEA)
+    left, top = np.array(spec["polys"][0]).min(axis=0)
+    wide, high = spec["seams"]
+    ys, xs = np.mgrid[0:shape[0], 0:shape[1]]
+    column, row = (xs - left) // wide, (ys - top) // high
+    dim = np.full(shape, float(spec["level"]))
+    dim[((xs - left) % wide < 1) | ((ys - top) % high < 1)] *= 0.72
+    off = np.zeros(shape, bool)
+    for c, r in spec.get("dead", []):
+        off |= (column == c) & (row == r)
+    dim[off] = 0.16
+    out = []
+    for colour in clean:
+        hsv = cv2.cvtColor(np.ascontiguousarray(colour), cv2.COLOR_RGB2HSV_FULL).astype(float)
+        hue, backing = hsv[..., 0] * 360 / 255, hsv[..., 1] / 255 >= spec["smin"]
+        backing = cv2.GaussianBlur((backing & (hue >= spec["hue"][0]) & (hue <= spec["hue"][1])).astype(np.float32), (0, 0), 0.8)[..., None]
+        value = cv2.cvtColor(np.ascontiguousarray(colour), cv2.COLOR_RGB2GRAY).astype(float)[..., None] / 180.0
+        changed = colour * (1 - backing) + np.asarray(spec["tone"], float) * value * backing
+        changed = changed * dim[..., None]
+        out.append((colour * (1 - area[..., None]) + changed * area[..., None]).clip(0, 255).round().astype(np.uint8))
+    lit = (alpha * np.where((area > 0.5) & off, 0.0, 1.0)).astype(np.uint8)
+    return [np.dstack([out[0], picture[..., 3]]), np.dstack([out[1], lit])]
+
+
+def torn(layers: list, spec: dict) -> list:
+    """撕破的舊紙貼在上面（蓋住圖上的字）：每張 sheets 是 {poly, tone}。邊緣不規則，撕開處露出寬窄不一的白色紙纖維，
+    下緣壓出細細的墨線與陰影；紙面是平塗的底色加很淡的水漬與一兩道摺痕。先寫的在下面。"""
+    picture, glow = layers
+    shape = picture.shape[:2]
+    rng = np.random.default_rng(spec.get("seed", 1))
+    for sheet in spec["sheets"]:
+        corners = np.array(sheet["poly"], float)
+        edge, inner = [], []
+        middle = corners.mean(axis=0)
+        for a, b in zip(corners, np.roll(corners, -1, axis=0)):
+            along = b - a
+            count = max(2, int(np.hypot(*along) / 1.6))
+            normal = np.array([along[1], -along[0]]) / max(np.hypot(*along), 1e-6)
+            normal *= np.sign(np.dot(a + along / 2 - middle, normal)) or 1.0
+            # 下緣被扯掉，鋸齒最深；兩側是紙邊，差不多是直的；上緣在中間
+            depth = 2.6 if normal[1] > 0.6 else 0.9 if normal[1] < -0.6 else 0.35
+            knots = np.arange(0, count + 5, 4)
+            rough = np.interp(np.arange(count), knots, rng.uniform(-1, 1, len(knots))) * depth + rng.normal(0, 0.2, count)
+            fibre = np.abs(np.interp(np.arange(count), np.arange(0, count + 6, 5), rng.gamma(1.2, 0.9, len(np.arange(0, count + 6, 5))))) * min(1.0, 0.35 + depth / 2.0) + 0.2
+            for i in range(count):
+                point = a + along * i / count + normal * rough[i]
+                edge.append(point)
+                inner.append(point - normal * min(fibre[i], 3.2))
+        paper, face = _polys(shape, [edge]), _polys(shape, [inner])
+        shadow = cv2.GaussianBlur(cv2.warpAffine(paper, np.float32([[1, 0, 0.6], [0, 1, 1.4]]), shape[::-1]), (0, 0), 0.9)
+        solid = picture[..., 3] / 255.0  # 只畫在部件上，不超出輪廓
+        picture = _blend(picture, (14, 14, 18), shadow * 0.65 * solid)
+        tone = np.asarray(sheet["tone"], float)
+        picture = _blend(picture, np.minimum(tone * 0.35 + 135, 205), paper * solid)
+        stain = 0.9 + 0.2 * _noise(rng, shape, 9.0)
+        stain[_noise(rng, shape, 14.0) > 0.68] *= 0.9  # 水漬是有邊的色塊，不是霧
+        picture = _blend(picture, tone * stain[..., None], face * solid)
+        left, top = corners.min(axis=0)
+        right, bottom = corners.max(axis=0)
+        for _ in range(1 + int(right - left > 20)):  # 摺痕：一道暗、旁邊一道亮
+            x = rng.uniform(left + (right - left) * 0.25, right - (right - left) * 0.25)
+            lean = rng.uniform(-6, 6)
+            for shift, shade in ((0.0, 0.72), (0.9, 1.14)):
+                fold = [[x + shift, top], [x + shift + 0.7, top], [x + shift + 0.7 + lean, bottom], [x + shift + lean, bottom]]
+                picture = _blend(picture, tone * shade, _polys(shape, [fold]) * face * solid * 0.6)
+    return [picture, glow]
+
+
+KINDS = {"torn": torn, "screen": screen, "spray": spray, "cans": cans, "smudge": smudge, "regrade": regrade, "cutout": cutout}
 
 
 def paint(layers: list, spec: dict) -> list:

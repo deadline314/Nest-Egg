@@ -5,7 +5,11 @@ scattered: rust runs down from iron, plaster falls off where water gets in, a pl
   {"t": "rust", "x", "y", "w", "h"}                               run-off below something made of iron; y = where it starts
   {"t": "plate", "cx", "y", "w", "h"}                             steel sheet bolted over a hole; y = its middle
   {"t": "boards", "cx", "y", "w", "h"}                            planks over a dead window; y = the lower edge of the glass
+  {"t": "smash", "cx", "y", "w", "h"}                             broken panes in a dark window of the same place and size
   {"t": "damp", "h"}                                              rising damp along the foot of the wall (wraps around the module)
+  {"t": "bite", "pts": [[x, y], ...], "under"}                    a piece of the wall or parapet is gone: open sky above the line; y is
+                                                                 counted DOWN from the top of the module, first and last point on its outline
+  {"t": "rubble", "cx", "w", "h"}                                 what came down, still lying at the foot of the wall
   {"t": "brace", "x", "w", "h"}                                   raking steel prop holding a wall up, foot at x, head at x + w
 Lengths in logical px; heights are counted from the foot of the module, like every other item.
 """
@@ -74,6 +78,62 @@ def peel(c: Canvas, p: dict, rng: random.Random, cx: float, cy: float, w: float,
     c.poly(pts, None, None, p["ink"], 0.3 * u, 74)
 
 
+def bite(c: Canvas, p: dict, rng: random.Random, points: list, under: str) -> None:
+    """The top of the wall has come down along `points`: broken in brick-sized steps, the core shows below the break, bars stick out of concrete."""
+    u = c.u
+    c.wrap = False
+    line = [(points[0][0] * u, points[0][1] * u)]
+    for (ax, ay), (bx, by) in zip(points, points[1:]):
+        n = max(1, int(math.hypot(bx - ax, by - ay) / 5.0))
+        for i in range(1, n + 1):
+            x = (ax + (bx - ax) * i / n) * u
+            y = (ay + (by - ay) * i / n + (rng.uniform(-1.6, 1.6) if i < n else 0.0)) * u
+            line += [(x - rng.uniform(0.0, 1.6) * u if i < n else x, line[-1][1]), (x, y)]  # down or up in a step, never a slope
+    core = [(x, y + (4.6 + 2.6 * math.sin(i * 1.7)) * u) for i, (x, y) in enumerate(line)]
+    left, right = line[0][0], line[-1][0]
+    with c.clip([(left, 0)] + core + [(right, 0)]):
+        top, foot = min(y for _, y in line), max(y for _, y in core)
+        c.rect(left, 0, right, foot, p["mortar"] if under == "brick" else mul(p["base"], 0.62), 104)
+        y, row = top, 0
+        while under == "brick" and y < foot:
+            x = left - (4.5 * u if row % 2 else 0)
+            while x < right:
+                tone = mul(BRICK, rng.choice((0.72, 0.86, 1.0)))
+                c.rect(x + 0.3 * u, y + 0.3 * u, x + 8.7 * u, y + 3.7 * u, tone, 132)
+                c.rect(x + 0.3 * u, y + 0.3 * u, x + 8.7 * u, y + 0.9 * u, mix(tone, p["light"], 0.4), 146)
+                x += 9.0 * u
+            y, row = y + 4.0 * u, row + 1
+        c.line(core, p["ink"], 0.7 * u, 80)
+    with c.clip([(left, 0)] + line + [(right, 0)]):
+        c.rect(left, 0, right, max(y for _, y in line) + u, (0, 0, 0, 0), 128)
+    c.line(line, p["ink"], 0.6 * u, 90)
+    c.line([(x, y + 0.6 * u) for x, y in line], mix(p["base"], p["light"], 0.9), 0.5 * u, 190)  # rain-wet broken edge
+    if under == "rebar":
+        for i in range(3, len(line) - 2, 5):
+            x, y = line[i]
+            if y > c.h - 2 * u:  # the break goes on in the module below
+                continue
+            lean = rng.uniform(-5.0, 5.0) * u
+            c.line([(x, y + 1.5 * u), (x + lean * 0.3, y - 5.0 * u), (x + lean, y - rng.uniform(8.0, 11.0) * u)], RUST, 0.9 * u, 170)
+    c.wrap = True
+
+
+def rubble(c: Canvas, p: dict, rng: random.Random, cx: float, ground: float, w: float, h: float) -> None:
+    """Bricks and lumps of plaster in a low heap, higher in the middle, each lying at its own angle; back rows first and darker."""
+    u = c.u
+    c.poly([(cx - w * 0.5 * u, ground), (cx - w * 0.2 * u, ground - h * 0.6 * u), (cx + w * 0.12 * u, ground - h * 0.66 * u), (cx + w * 0.5 * u, ground)], mul(p["base"], 0.42), 96)
+    for row in (2, 1, 0):
+        n = max(2, int(w / 7.5) - row * 2)
+        for i in range(n):
+            x = cx + ((i + 0.5) / n - 0.5) * w * (1.0 - 0.26 * row) * u + rng.uniform(-1.4, 1.4) * u
+            y, a = ground - (row * h * 0.3 + 1.8) * u, rng.uniform(-0.5, 0.5)
+            hw, hh = rng.uniform(2.6, 4.4) * u, rng.uniform(1.5, 1.9) * u
+            tone = mul(BRICK if rng.random() < 0.65 else mix(p["base"], p["light"], 0.35), (1.05, 0.85, 0.68)[row])
+            box = [(x + dx * math.cos(a) - dy * math.sin(a), y + dx * math.sin(a) + dy * math.cos(a)) for dx, dy in ((-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh))]
+            c.poly(box, tone, 150, p["ink"], 0.28 * u, 74)
+            c.line(box[:2], mix(tone, p["light"], 0.55), 0.5 * u, 180)
+
+
 def rust(c: Canvas, p: dict, rng: random.Random, x: float, y: float, w: float, h: float) -> None:
     """One washed-out stain as wide as the iron above it, and thin runs of very different length inside it."""
     u, n = c.u, max(3, int(w / 1.6))
@@ -122,6 +182,19 @@ def boards(c: Canvas, p: dict, rng: random.Random, cx: float, bottom: float, w: 
         c.line([(cx - half * 0.7, y - tilt * 0.6), (cx + half * 0.5, y + tilt * 0.5)], mul(tone, 0.66), 0.35 * u, 150)
         for sx in (-1, 1):
             c.ellipse(cx + sx * (half - 1.8 * u), y + sx * tilt, 0.45 * u, 0.45 * u, p["ink"], 110)
+
+
+def smash(c: Canvas, p: dict, rng: random.Random, cx: float, bottom: float, w: float, h: float) -> None:
+    """Glass gone from the middle of the window: black behind, teeth left along the frame, one crack running on into the pane beside it."""
+    u = c.u
+    mx, my, teeth = cx + w * u * 0.06, bottom - h * u * 0.42, 9
+    pts = []
+    for i in range(teeth * 2):
+        a, reach = math.tau * i / (teeth * 2), rng.uniform(0.74, 0.96) if i % 2 else rng.uniform(0.34, 0.6)
+        pts.append((mx + math.cos(a) * w * u * 0.44 * reach, my + math.sin(a) * h * u * 0.4 * reach))
+    c.poly(pts, p["ink"], 60)
+    c.line(pts[teeth:teeth + 5], mix(p["glass_light"], WHITE, 0.45), 0.45 * u, 150)
+    c.line([pts[-2], (pts[-2][0] + 2.5 * u, pts[-2][1] - 4.0 * u), (pts[-2][0] + 2.0 * u, pts[-2][1] - 8.0 * u)], mix(p["glass_light"], WHITE, 0.3), 0.35 * u, 140)
 
 
 def damp(c: Canvas, p: dict, rng: random.Random, ground: float, h: float) -> None:
@@ -188,12 +261,18 @@ def paint(c: Canvas, p: dict, rng: random.Random, it: dict, ground: float, lit: 
     cx, x = float(it.get("cx", 0)) * u, float(it.get("x", 0)) * u
     if t == "peel":
         peel(c, p, rng, cx, y, w, h, it.get("under", "brick"))
+    elif t == "bite":
+        bite(c, p, rng, it["pts"], it.get("under", "brick"))
+    elif t == "rubble":
+        rubble(c, p, rng, cx, ground - 1.5 * u, w, h)
     elif t == "rust":
         rust(c, p, rng, x, y, w, h)
     elif t == "plate":
         plate(c, p, rng, cx, y, w, h)
     elif t == "boards":
         boards(c, p, rng, cx, y, w, h)
+    elif t == "smash":
+        smash(c, p, rng, cx, y, w, h)
     elif t == "damp":
         damp(c, p, rng, ground - 3.0 * u, h)
     elif t == "brace":

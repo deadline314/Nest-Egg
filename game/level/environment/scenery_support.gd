@@ -3,6 +3,8 @@ extends RefCounted
 ## Contact checks for authored props and ASCII decor. Wall support uses rendered geometry.
 
 const TOLERANCE := 2.0
+## 立在屋頂上的東西，腳下至少要有這麼厚的牆（像素）。
+const ROOF_BEARING := 6.0
 static var _contacts: Dictionary = {}
 static var _contacts_loaded := false
 
@@ -16,6 +18,8 @@ static func check_prop(entry: Dictionary, prop: PropData, rect: Rect2, layout: L
 	match mode:
 		"wall":
 			return "" if walls.covers(visible_rect(rect, prop.id, bool(entry.get("flip", false)))) else "prop_wall_missing"
+		"roof":  # 立在平房屋頂上（BG-140）：腳下整條是牆，本體露在天空前面
+			return "" if walls.covers(Rect2(rect.position.x, rect.end.y, rect.size.x, ROOF_BEARING)) else "prop_wall_missing"
 		"ceiling":
 			return "" if has_ceiling(layout, rect) else "prop_hanging"
 		"prop", "hang_prop":

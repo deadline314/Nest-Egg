@@ -59,7 +59,9 @@
     {"id": "rain_chase_alley__wall_pipe_run", "x": 49, "y": 19, "support": "wall"},
     {"id": "basement_door__junk_pile", "x": 47, "y": 19},
     {"id": "abandoned_factory__power_panel", "x": 76, "y": 16, "support": "wall"},
-    {"id": "hazard_sign", "x": 85, "support": "wall", "ground": true}
+    {"id": "hazard_sign", "x": 85, "support": "wall", "ground": true},
+    {"id": "common__conduit_cut", "x": 70, "y": 15, "support": "wall"},
+    {"id": "common__vent_loose", "x": 27, "y": 12, "support": "wall"}
   ],
-  "ground_section": {"style": "interior", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7}
+  "ground_section": {"style": "mains", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7}
 }

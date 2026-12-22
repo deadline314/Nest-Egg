@@ -7,7 +7,8 @@
   "day": "Anime cel-shaded game prop in the style of Studio Trigger's Cyberpunk Edgerunners, painted for a bright sunlit daytime scene: flat colour areas, bold clean dark outlines, hard-edged two-tone cel shading with a soft warm gold rim light on the lit edges, bright clean light colours (white, cream, pale grey, soft gold, sky blue, fresh green), straight-on orthographic side elevation with no perspective, one single object centered, no ground, no cast shadow, no text.",
   "day_text": "Anime cel-shaded game prop in the style of Studio Trigger's Cyberpunk Edgerunners, painted for a bright sunlit daytime scene: flat colour areas, bold clean dark outlines, hard-edged two-tone cel shading with a soft warm gold rim light on the lit edges, bright clean light colours (white, cream, pale grey, soft gold, sky blue, fresh green), straight-on orthographic side elevation with no perspective, one single object centered, no ground, no cast shadow, any writing exactly as specified in the description.",
   "indoor": "Anime cel-shaded game prop in the style of Studio Trigger's Cyberpunk Edgerunners: flat colour areas, bold clean dark outlines, hard-edged two-tone cel shading with a bright cool-white rim light on the lit edges, natural local colours kept bright and clearly readable against a dim room, straight-on orthographic side elevation with no perspective, one single object centered, no ground, no cast shadow, no text.",
-  "day_painted": "Soft painted anime background art like a bright slice-of-life film, matching a sunlit modern showroom: clean thin outlines, gentle painted gradients and soft shading, warm daylight from the upper left, light natural colours (warm white, cream, pale oak, soft grey, brass), straight-on orthographic front elevation with no perspective, one single object centered, no floor, no shadow on the floor, any writing exactly as specified in the description."
+  "day_painted": "Soft painted anime background art like a bright slice-of-life film, matching a sunlit modern showroom: clean thin outlines, gentle painted gradients and soft shading, warm daylight from the upper left, light natural colours (warm white, cream, pale oak, soft grey, brass), straight-on orthographic front elevation with no perspective, one single object centered, no floor, no shadow on the floor, any writing exactly as specified in the description.",
+  "worn": "Anime cel-shaded game prop in the style of a gritty cyberpunk anime: flat colour areas, bold clean dark outlines, hard-edged two-tone cel shading with a thin cool grey-white light on the upper left edges, muted natural local colours only (rust brown, wet steel grey, dirty off-white, faded olive) kept clearly lighter than a dark grey night background, everything unlit, no lamps, no neon, no purple, no pink, straight-on orthographic side elevation with no perspective, one single object centered, no ground, no cast shadow, blank surfaces, no text, no letters, no numbers."
  },
  "defaults": {
   "texture_scale": 6,
@@ -12777,6 +12778,76 @@
    "height_m": 1.25,
    "new": {
     "display_name": "欄杆上的復原終端",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "harbor_street__fallen_awning",
+   "scene": "harbor_street",
+   "style": "worn",
+   "seed": 14001,
+   "fit": "meters",
+   "texture_scale": 6,
+   "height_m": 2.3,
+   "anchor": {
+    "size": [
+     96.0,
+     72.0
+    ]
+   },
+   "alpha_floor": 0.15,
+   "prompt": "A collapsed shop awning on a bent rusty steel tube frame seen straight from the front: the left end of the frame is still bolted up high to one short wall bracket, the right end has dropped all the way down and stands on its bent tubes, so the whole awning slopes steeply from upper left to lower right, dirty off-white and faded olive striped canvas, torn open in the middle with long ragged strips hanging down between the bare tubes, wet with rain, long rust streaks, proportions about four wide to three tall.",
+   "new": {
+    "display_name": "垮下的雨棚",
+    "category": "scene"
+   },
+   "data": {
+    "sway_parts": "Array[Rect2]([Rect2(0.19, 0.36, 0.48, 0.4)])",
+    "part_sway": 1.2
+   }
+  },
+  {
+   "id": "harbor_street__broken_sign_frame",
+   "scene": "harbor_street",
+   "style": "worn",
+   "seed": 14002,
+   "fit": "meters",
+   "texture_scale": 6,
+   "height_m": 2.6,
+   "anchor": {
+    "size": [
+     80.0,
+     80.0
+    ]
+   },
+   "alpha_floor": 0.15,
+   "prompt": "The wrecked steel frame of an old rooftop shop sign seen straight from the front: an open lattice of thin rusty angle iron on two short legs, its upper right corner bent over and hanging, only two blank dented sheet metal panels left on it, one still in place at the lower left, the other hanging crooked from a single bolt, empty holes where the other panels were so one can see through the lattice, one loose black cable dangling, wet with rain, long rust streaks, proportions about one wide to one tall.",
+   "new": {
+    "display_name": "半掉的招牌鋼架",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "harbor_street__leaning_pole",
+   "scene": "harbor_street",
+   "style": "worn",
+   "seed": 14003,
+   "fit": "meters",
+   "texture_scale": 5,
+   "height_m": 4.3,
+   "anchor": {
+    "size": [
+     64.0,
+     130.0
+    ]
+   },
+   "alpha_floor": 0.15,
+   "normal": {
+    "profile": "cylinder"
+   },
+   "prompt": "A tall old concrete utility pole that has tilted: the pole leans strongly to the right at about fifteen degrees from bottom to top, cracked at its foot with a few bent reinforcing bars showing, a wooden crossarm at the top has broken and hangs down on one side with two ceramic insulators, a rusty transformer can strapped below it, several torn black cables hanging loose from the top, wet with rain, long rust streaks, proportions about one wide to two tall.",
+   "new": {
+    "display_name": "歪掉的電線桿",
     "category": "scene"
    }
   }

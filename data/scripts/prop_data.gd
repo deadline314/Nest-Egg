@@ -90,6 +90,11 @@ const DRIP_HEIGHT_MAX := 8.0
 @export var wall_shadow: bool = false
 ## 站在地面上時腳下有沒有接地陰影（PropGrounding）。本身就是地面的一部分（地墊、排水溝蓋）或會自己發光照亮地面的可以關掉。
 @export var ground_shadow: bool = true
+## 看板上由遊戲用字型畫的字（BG-140，PropCaption）：直排，一個字串是一行，從右往左排；貼圖上不畫字，才不會缺筆畫、也看得清楚。
+@export var caption: PackedStringArray = PackedStringArray()
+## 字的範圍（世界像素，從擺設左上角算起），字的大小由它決定；顏色超過 1 的部分會泛光。
+@export var caption_rect: Rect2 = Rect2()
+@export var caption_color: Color = Color(0.9, 0.96, 1.0)
 ## 裝飾分類（預覽與檢查用）。
 @export var category: StringName = &"street"
 
@@ -108,6 +113,8 @@ func validate() -> PackedStringArray:
 		problems.append("道具 %s 蒸汽散布無效" % id)
 	if has_local_flow() and not local_flow_valid():
 		problems.append("道具 %s 局部水流 UV 無效" % id)
+	if not caption.is_empty() and not caption_problem().is_empty():
+		problems.append("道具 %s 的看板字有問題：%s" % [id, caption_problem()])
 	for check: Array in [["熱氣", steam_wisps_problem() if not steam_wisps.is_empty() else ""], ["呼吸", breathe_problem() if breathe_region.size.x > 0.0 else ""],
 			["轉動", spin_problem() if spin_region.size.x > 0.0 else ""],
 			["局部擺動", sway_parts_problem() if not sway_parts.is_empty() else ""], ["動物反應", critter_problem() if critter_range > 0.0 else ""]]:
@@ -140,6 +147,17 @@ func sway_parts_problem() -> String:
 			return "sway_parts 的 %s 不在貼圖 0～1 之內" % part
 	if not is_finite(part_sway) or part_sway < 0.0 or part_sway > 6.0 or (part_sway == 0.0 and nudge <= 0.0):
 		return "part_sway 要在 0～6 之間（%s），寫 0（沒有風）時要有 nudge" % part_sway
+	return ""
+
+
+## 看板字的資料哪裡不對；沒問題回傳空字串。
+func caption_problem() -> String:
+	for line in caption:
+		if line.is_empty():
+			return "caption 有一行是空的"
+	if not caption_rect.position.is_finite() or not caption_rect.size.is_finite() or caption_rect.size.x <= 0.0 or caption_rect.size.y <= 0.0 \
+			or not Rect2(Vector2.ZERO, size).encloses(caption_rect):
+		return "caption_rect %s 不在擺設範圍 %s 內" % [caption_rect, size]
 	return ""
 
 

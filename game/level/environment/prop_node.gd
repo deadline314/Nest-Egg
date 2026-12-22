@@ -27,6 +27,7 @@ var data: PropData
 var flip := false
 
 var _glow_sprite: Sprite2D
+var _caption: PropCaption
 var _light: PointLight2D
 ## 供電倍率：別的東西搶電時調低（NE-560：線圈召雷時，屋頂的探照燈慢慢暗到四成）；1＝平常。燈光與發光層一起變。
 var supply := 1.0
@@ -70,6 +71,8 @@ func _ready() -> void:
 		z_index = WorldLayers.FRONT_PROPS
 	if data.has_glow:
 		_add_glow()
+	if not data.caption.is_empty():
+		_caption = PropCaption.attach(self, data, flip)
 	if data.light_radius > 0.0:
 		_add_light()
 	if data.platform.size.x > 0.0:
@@ -336,6 +339,8 @@ func _process(delta: float) -> void:
 	if _glow_sprite != null:
 		var k := flick * gate if data.light_radius > 0.0 else flick
 		_glow_sprite.self_modulate = LightKit.glow(Color(1, 1, 1, clampf(k, 0.0, 1.0)), data.glow_intensity)
+		if _caption != null:  # 字和畫面用同一路電：停電一起暗，閃的時候一起閃
+			_caption.modulate.a = clampf(k, 0.0, 1.0)
 
 
 ## 噴口與本體同一座標契約：支援鏡像與父節點縮放，避免蒸汽離開真正噴口。

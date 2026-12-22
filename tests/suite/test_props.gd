@@ -34,6 +34,7 @@ const PUZZLE_MAP := "res://tests/fixtures/puzzle_room_map.json"
 
 func run() -> void:
 	_test_data()
+	_test_caption()
 	_test_breakable_cues()
 	_test_mechanism_translations()
 	await _test_fixture_states()
@@ -280,6 +281,18 @@ func _test_breakable_cues() -> void:
 		tallest = maxf(tallest, -point.y)
 	check(remains.stub.size() >= 6 and tallest <= BreakableLook.BLOCK_H * 2.0 + 0.01 and remains.crumbs.size() >= 10,
 		"a broken wall leaves a low ragged stub and a rubble pile")
+
+
+## 看板上的字由遊戲畫（BG-140）：重生看板的字放得進板子；空行或超出範圍會被指出來。
+func _test_caption() -> void:
+	var board := load("res://data/environment/scene_props/harbor_street/harbor_street__rebirth_billboard.tres") as PropData
+	check(board != null and not board.caption.is_empty() and board.caption_problem().is_empty(), "the rebirth billboard's words fit on the board")
+	var bad := board.duplicate() as PropData
+	bad.caption_rect = Rect2(bad.size.x - 2.0, 0.0, 20.0, 20.0)
+	check(not bad.caption_problem().is_empty(), "words outside the board are reported")
+	bad = board.duplicate() as PropData
+	bad.caption = PackedStringArray(["再來一次", ""])
+	check(not bad.caption_problem().is_empty(), "an empty line on a board is reported")
 
 
 func _test_data() -> void:

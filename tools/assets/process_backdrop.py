@@ -393,7 +393,35 @@ def city_blocks(spec: dict) -> tuple[np.ndarray, np.ndarray]:
     g = np.asarray(final_glow).astype(np.float32) / 255.0
     c[..., :3] = grade(c[..., :3], spec.get("grade", {}))
     g[..., :3] = grade(g[..., :3], spec.get("glow_grade", {"brightness": 1.0}), use_master=False)
+    if "blackout" in spec:
+        c, g = blackout(c, g, spec["blackout"])
     return c, soften(g, max(1.0, ts * 0.45))
+
+
+def blackout(color: np.ndarray, glow: np.ndarray, spec: dict) -> tuple[np.ndarray, np.ndarray]:
+    """Most of the city has no power: every window (one connected patch of glow) stays dark with the chance `dark`, the others burn in one
+    of `tones` (repeat a tone to make it more common) at their old brightness. Pure red beacons are left alone."""
+    count, labels, stats, _ = cv2.connectedComponentsWithStats((glow[..., 3] > 0.05).astype(np.uint8))
+    area = np.maximum(np.bincount(labels.ravel(), minlength=count), 1).astype(np.float32)
+    mean = np.stack([np.bincount(labels.ravel(), glow[..., i].ravel(), count) for i in range(3)], 1) / area[:, None]
+    rng = np.random.default_rng(int(spec.get("seed", 1)))
+    beacon = (mean[:, 0] > 2.5 * mean[:, 1]) & (mean[:, 0] > 2.5 * mean[:, 2]) & (area < 40)
+    lines = area / (stats[:, cv2.CC_STAT_WIDTH] * stats[:, cv2.CC_STAT_HEIGHT]) < 0.5  # wiring, not a pane: it reads as letters, so it is painted over
+    dark = ((rng.random(count) < float(spec["dark"])) | lines) & ~beacon
+    tone = np.array(spec["tones"], np.float32)[rng.integers(0, len(spec["tones"]), count)]
+    dark[0], beacon[0] = False, True  # label 0 is everything between the windows
+    paint = (tone * mean.max(axis=1)[:, None])[labels]
+    keep = beacon[labels][..., None]
+    out = glow.copy()
+    out[..., :3] = np.where(keep, glow[..., :3], paint)
+    out[..., 3] *= ~dark[labels]
+    grey = color[..., :3].mean(axis=2, keepdims=True)
+    pane = np.where(dark[labels][..., None], grey * 0.45, grey * 1.1 * tone[labels])
+    body = color.copy()
+    body[..., :3] = np.where(keep, color[..., :3], np.clip(pane, 0, 1))
+    traces = cv2.dilate((lines & ~beacon)[labels].astype(np.uint8), np.ones((3, 3), np.uint8))
+    body[..., :3] = cv2.inpaint((np.clip(body[..., :3], 0, 1) * 255).astype(np.uint8), traces, 3, cv2.INPAINT_TELEA).astype(np.float32) / 255.0
+    return body, out
 
 
 def _scale_alpha(img: Image.Image, f: float) -> Image.Image:

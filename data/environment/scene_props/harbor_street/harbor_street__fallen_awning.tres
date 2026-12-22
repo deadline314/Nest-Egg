@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"harbor_street__fallen_awning"
+display_name = "垮下的雨棚"
+texture = "res://art/environment/scene_props/harbor_street/harbor_street__fallen_awning.png"
+part_sway = 1.2
+sway_parts = Array[Rect2]([Rect2(0.19, 0.36, 0.48, 0.4)])
+size = Vector2(83.3, 69)
+category = &"scene"

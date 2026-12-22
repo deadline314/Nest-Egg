@@ -2773,6 +2773,11 @@ func _test_ground_section() -> void:
 				over_container = true
 		check(over_container != with_cover, "the ground section %s the warehouse container at x=14 when %s" % ["skips" if with_cover else "covers", "its region is passed" if with_cover else "no region is passed"])
 		probe.free()
+	# 每一種材質都畫得出來（BG-140）：名字寫錯會被退回，不會安靜地變成鋼構。
+	for style: String in GroundSection.STYLES:
+		var probe := GroundSection.new()
+		check(probe.setup(layout, {"style": style}, "test_ground_section_style", Color.WHITE, Color.WHITE) and probe.run_count() > 0, "ground section style %s draws" % style)
+		probe.free()
 	var level := await start_level(load("res://data/levels/ch3_glass_edge.tres") as LevelData)
 	var section := level.find_child("GroundSection", true, false) as GroundSection
 	check(section != null and section.run_count() > 0, "the sunlit edge has a ground section below its walkway")

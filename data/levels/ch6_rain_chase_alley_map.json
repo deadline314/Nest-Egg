@@ -62,6 +62,6 @@
     {"id": "rain_chase_alley__alley_dumpster", "x": 42, "y": 19, "support": "ground"},
     {"id": "rain_chase_alley__shortcut_gate", "x": 67, "y": 14, "support": "ground"}
   ],
-  "ground_section": {"style": "masonry", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0, "lip_shadow": 0.7},
+  "ground_section": {"style": "mains", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0, "lip_shadow": 0.7},
   "lamp_fixtures": {"59,11": {"fixture": "tube_batten", "glow": 0.4, "energy": 1.0, "color": "#e9e1d2"}, "73,14": {"fixture": "street_head", "glow": 0.4, "energy": 1.0, "color": "#ffc27a"}}
 }
