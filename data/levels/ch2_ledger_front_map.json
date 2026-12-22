@@ -57,7 +57,9 @@
     {"id": "anchor_phone_booth__phone_booth", "x": 16, "ground": true},
     {"id": "yong_hideout__isolation_diagram", "x": 27, "y": 17, "dx": 12, "support": "wall"},
     {"id": "yong_hideout__isolation_box", "x": 31, "ground": true},
-    {"id": "yong_hideout__money_sacks", "x": 38, "ground": true},
+    {"id": "yong_hideout__money_sacks", "x": 35, "dx": 6, "ground": true},
+    {"id": "gate_hall__waiting_bench", "x": 40, "dx": 8, "ground": true},
+    {"id": "harbor_street__umbrella_stand", "x": 50, "dx": 2, "ground": true},
     {"id": "common__unsent_dunning_letters", "x": 60, "dx": 2, "ground": true}
   ],
   "ground_section": {"style": "interior", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7}

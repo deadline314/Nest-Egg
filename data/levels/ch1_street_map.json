@@ -317,7 +317,6 @@
   "capability_targets": {"100,23": {"ability": "air_jump", "flag": "ledger_disk_obtained"}, "46,15": {"ability": "air_jump", "flag": "ledger_disk_obtained"}, "122,15": {"ability": "air_jump", "flag": "ledger_disk_obtained"}},
   "ground_section": {"style": "masonry", "start": 14, "min_level": 0.17, "fade_depth": 150, "lip_shadow": 0.7, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5},
   "facade_haze": 0.1,
-  "low_fog": true,
   "midground": {"pieces": ["vending_machine", "trash_can", "crates_stack", "barrels"], "from": 36, "to": 206, "at": [["vending_machine", 60.4, 51], ["trash_can", 72.4, 31], ["vending_machine", 127], ["trash_can", 152], ["trash_can", 190.4]]},
   "near_foreground": [{"anchor": "bottom", "base": ["railing"], "deck_base": ["curb_bollards", "deck_beam"], "rise": 13, "from": 186, "to": 196}, {"anchor": "top", "pieces": ["cables", "lanterns"], "above": 175, "spacing": [360, 520], "from": 64, "to": 122}],
   "interior_backs": [[176, 181, 49, 51]],

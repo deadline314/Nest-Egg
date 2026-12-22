@@ -204,6 +204,8 @@ static func _plan_strips(result: Array[Dictionary], ground_base: Array[String], 
 			if not start_blocked and end - start >= (MIN_DECK_STRIP if start_deck else MIN_STRIP) and is_finite(start_y):
 				for id in (deck_base if start_deck else ground_base):
 					var info := library()[id] as Dictionary
+					if end - start < float(info.get("min_length", 0.0)):
+						continue   # 只剩一小截的欄杆看起來像一張凳子
 					var rise := minf(minf(float(info.get("rise", 8)), row_rise), COMBAT_RISE if start_combat else CALF_RISE)
 					var depth := float(info.get("depth", 12))
 					# 橋面下伸出去的部分不能進到底下站位的頭部高度：截短，短到剩不下一條就不畫這一件。
@@ -479,13 +481,15 @@ class _Strip:
 		draw_rect(Rect2(0, top, size.x, 2.0), fill)
 		draw_rect(Rect2(0, top + rise * 0.55, size.x, 1.0), fill)
 		_top(Vector2(0, top), Vector2(size.x, top))
-		var x := rng.randf_range(2.0, 10.0)
-		while x < size.x - 2.0:
+		# 頭尾各一根立柱，中間大致等距：欄杆有頭有尾，不會從半空中開始。
+		var last := size.x - 2.5
+		var spans := maxi(1, roundi(last / 23.0))
+		for i in spans + 1:
+			var x := last * i / spans + (rng.randf_range(-3.0, 3.0) if i > 0 and i < spans else 0.0)
 			var cap := rng.randf_range(-1.0, 2.0)
 			# 立柱站在走道面上、不往下穿過走道邊（走道邊緣下方那一帶要留給地面的亮邊對比）。
 			draw_rect(Rect2(x, top - cap, 2.5, minf(size.y, rise) - top + cap), fill)
 			_top(Vector2(x, top - cap), Vector2(x + 2.5, top - cap))
-			x += rng.randf_range(18.0, 28.0)
 
 	func _planter(rng: RandomNumberGenerator) -> void:
 		# 一條連續的花台（BG-73）：唇口一段一段有些微高低、比身體略亮的一個面；段與段之間一條接縫；

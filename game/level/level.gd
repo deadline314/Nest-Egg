@@ -1205,7 +1205,6 @@ func _spawn_atmosphere() -> void:
 	_fog.ground_y = _layout.ground_y
 	_fog.layout = _layout
 	_fog.color = data.fog_color
-	_fog.low = data.load_layout_value("low_fog") == true
 	_world.add_child(_fog)
 	# 天氣表有這一區就照天氣（BG-101），沒有就照地圖的 rain 開關。
 	var weather := Weather.settings_for(data.id)

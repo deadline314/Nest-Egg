@@ -14,20 +14,17 @@ const TINT_STRENGTH := 0.7
 const TINT_REFRESH := 0.25
 ## 找地面時從鏡頭中央往上多少像素開始找（讓站在中央平台上的角色腳下也有霧）。
 const FLOOR_SEARCH_ABOVE := 40.0
-## 霧團：柔光貼圖的不透明度（中心）與壓扁比例。
-const BLOB_ALPHA := 0.09
-const BLOB_FLATTEN := 0.55
-## 貼地的霧團（地圖 JSON 的 low_fog，BG-124）：壓得更扁、中心更低、更淡，不會飄到門窗的高度、也不會在牆腳讀成一塊髒影子。
-const LOW_FLATTEN := 0.22
-const LOW_RISE := 0.35
-const LOW_ALPHA := 0.6
+## 霧團：柔光貼圖的不透明度（中心）、壓扁比例與中心離地的高度。貼著地面、又扁又淡，
+## 才不會飄到桌子與門窗的高度，在沒有燈的牆上讀成一團光（BG-124、BG-140）。
+const BLOB_ALPHA := 0.054
+const BLOB_FLATTEN := 0.22
+const BLOB_RISE := 6.3
+const BLOB_RISE_STEP := 3.5
 
 var ground_y := 320.0
 ## 關卡的格子資料，由關卡設定：有它就逐欄找地面；沒有（測試、預覽）就用 ground_y 一條線。
 var layout: LevelLayout
 var color := Color(0.55, 0.45, 0.85, 1.0)
-## 霧團貼著地面（見 LOW_FLATTEN）。
-var low := false
 ## 濃度倍率（1 = 標準），由光影設定調整。
 var density := 1.0
 
@@ -88,11 +85,10 @@ func _draw() -> void:
 		var floor_y := _floor_at(blob_x, from_y)
 		if floor_y == INF:
 			continue
-		var flatten := LOW_FLATTEN if low else BLOB_FLATTEN
-		var blob := Vector2(blob_x, floor_y - (18.0 + (i % 3) * 10.0) * (LOW_RISE if low else 1.0))
+		var blob := Vector2(blob_x, floor_y - BLOB_RISE - (i % 3) * BLOB_RISE_STEP)
 		var radius := 40.0 + (i % 4) * 12.0
-		draw_texture_rect(soft, Rect2(blob - Vector2(radius, radius * flatten), Vector2(radius * 2.0, radius * 2.0 * flatten)), false,
-				Color(_tinted(blob), clampf(BLOB_ALPHA * density * (LOW_ALPHA if low else 1.0), 0.0, 1.0)))
+		draw_texture_rect(soft, Rect2(blob - Vector2(radius, radius * BLOB_FLATTEN), Vector2(radius * 2.0, radius * 2.0 * BLOB_FLATTEN)), false,
+				Color(_tinted(blob), clampf(BLOB_ALPHA * density, 0.0, 1.0)))
 
 
 ## world_x 這一欄的地面高度（世界 y）：從 from_y 往下第一個實心格的頂面；沒有就回傳 INF。

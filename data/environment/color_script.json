@@ -153,14 +153,14 @@
       "main": "#3c3d3e",
       "key": "#d2e4f0",
       "shadow": "#20272e",
-      "background": 1.0,
+      "background": 0.12,
       "time": "undecided"
     },
     "ch2_loading": {
-      "main": "#343b39",
+      "main": "#343b44",
       "key": "#ff9a44",
-      "shadow": "#122c2a",
-      "background": 1.0,
+      "shadow": "#1e242c",
+      "background": 0.12,
       "time": "undecided"
     },
     "ch2_ledger_front": {

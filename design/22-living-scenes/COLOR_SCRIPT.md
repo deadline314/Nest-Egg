@@ -55,8 +55,8 @@
 | ch2_ali_home | #2e3846 | #d0e4ff | #1e2a36 |
 | ch2_harbor_street | #263c46 | #ffb050 | #14282e |
 | ch2_market、ch2_market_gate | #2c3a48 | #ff8a5c | #1a2a34 |
-| ch2_lounge_front | #3c3d3e | #d2e4f0 | #20272e |
-| ch2_loading | #343b39 | #ff9a44 | #14262c |
+| ch2_lounge_front（遠景偏色 0.12） | #3c3d3e | #d2e4f0 | #20272e |
+| ch2_loading（遠景偏色 0.12） | #343b44 | #ff9a44 | #1e242c |
 | ch2_ledger_front | #2c3438 | #ffb050 | #18262a |
 | ch2_ledger_office | #3a3028 | #ffb050 | #1a2428 |
 | ch2_rooftop | #28384a | #ffbe70 | #18283a |

@@ -118,8 +118,10 @@ func _ready() -> void:
 	add_child(_prompt)
 	PromptLayout.add_obstacle(self, prompt_obstacle_rect)
 	if not data.bystander:  # 補光是「這個人可以找」的記號；路人只吃場景的光
-		var light := LightKit.create_point_light(Palette.NEON_YELLOW if data.kind == NpcData.Kind.PERSON else Palette.CYAN, 56.0, 0.35, false)
-		light.position = Vector2(0, -24)
+		# 物件的光是那個菱形記號發出來的：範圍小、跟著記號，牆上才不會多出一團沒有來源的青光（BG-140）。
+		var person := data.kind == NpcData.Kind.PERSON
+		var light := LightKit.create_point_light(Palette.NEON_YELLOW, 56.0, 0.35, false) if person else LightKit.create_point_light(Palette.CYAN, 26.0, 0.3, false)
+		light.position = Vector2(0, -24 if person else -17)
 		add_child(light)
 	add_to_group(WorldState.GROUP)
 	add_to_group(GROUP)

@@ -53,7 +53,7 @@ source_width = 1280
 
 [sub_resource type="Resource" id="Resource_5"]
 script = ExtResource("3_backdrop_layer")
-texture = "res://art/environment/backdrop/sky_haze.webp"
+texture = "res://art/environment/backdrop/sky_storm_steel.webp"
 scroll_scale = 0.03
 bottom_y = 300.0
 texture_scale = 2
@@ -66,4 +66,4 @@ script = ExtResource("1_environment_theme")
 zones = Array[ExtResource("2_env_zone")]([SubResource("Resource_0"), SubResource("Resource_1")])
 backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4")])
 sky = SubResource("Resource_5")
-extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/dock_warehouse", "res://data/environment/scene_props/neon_market", "res://data/environment/scene_props/harbor_street")
+extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/dock_warehouse", "res://data/environment/scene_props/neon_market", "res://data/environment/scene_props/harbor_street", "res://data/environment/scene_props/night_harbor")
