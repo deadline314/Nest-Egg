@@ -6,8 +6,8 @@ extends TestSuite
 const PAWNSHOP := "res://data/levels/ch1_pawnshop.tres"
 const STREET := "res://data/levels/ch1_street.tres"
 const WAREHOUSE := "res://data/levels/ch1_warehouse.tres"
-const TITLE_FONT := "res://art/fonts/NestEggTitleTC-Bold.ttf"
-const TITLE_FONT_JA := "res://art/fonts/NestEggTitleJP-Bold.ttf"
+const TITLE_FONT := "res://art/fonts/NestEggSignTC-Regular.otf"
+const TITLE_FONT_JA := "res://art/fonts/NestEggSignJP-Regular.otf"
 
 
 func run() -> void:
@@ -60,7 +60,7 @@ func _test_names() -> void:
 
 
 ## 標題字體只收錄用得到的字：每個地名與章名都要涵蓋（中文用繁中字型、日文用日文字型），
-## 缺字時指出是哪一份資料的哪一段文字（重跑 tools/ui/build_title_font.py）。
+## 缺字時指出是哪一份資料的哪一段文字（重跑 tools/ui/build_ui_fonts.py）。
 func _test_title_font_coverage() -> void:
 	var faces := {"zh": load(TITLE_FONT) as FontFile, "ja": load(TITLE_FONT_JA) as FontFile}
 	check(faces["zh"] != null and faces["ja"] != null, "兩份標題字體都載入")

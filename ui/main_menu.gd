@@ -448,7 +448,7 @@ func _make_difficulty_card(difficulty: DifficultyData, group: ButtonGroup) -> Ui
 	card.button_pressed = difficulty == _selected
 	var description := difficulty.description_for(Story.language)
 	card.tooltip_text = description
-	card.add_text(difficulty.display_name_for(Story.language), UiKit.FS_TITLE, Palette.CYAN if difficulty == _selected else Palette.UI_TEXT)
+	UiKit.heavy(card.add_text(difficulty.display_name_for(Story.language), UiKit.FS_TITLE, Palette.CYAN if difficulty == _selected else Palette.UI_TEXT))
 	card.add_text(description, UiKit.FS_BODY, Palette.UI_MUTED, true)
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL

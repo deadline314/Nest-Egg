@@ -23,7 +23,7 @@ from insert_paper import H, W, drop_shadow, lamp, wood, worn
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "art/environment/scene_props/ch5_appendix"
-FONT = ROOT / "art/fonts/IBMPlexMono-Medium.ttf"
+FONT = ROOT / "assets_src/fonts/IBMPlexMono-Medium.ttf"
 TABLE = (68, 48, 30)                  # 遊戲的調色會把很暗的綠、藍壓到 0：桌面太暗時燈光的漸層會斷成一道斜線
 PAPER = (224, 210, 178)                # 舊的影印紙，偏暖
 RULE = (170, 160, 134)

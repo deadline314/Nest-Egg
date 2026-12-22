@@ -20,7 +20,7 @@ from insert_paper import handwrite, lamp, wood, worn
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "art/environment/scene_props/ch4_note"
-FONT = ROOT / "art/fonts/NestEggSansTC-Regular.ttf"
+FONT = ROOT / "assets_src/fonts/NestEggSansTC-Regular.ttf"
 W, H = 1280, 720
 TEXT = "今天下雨，帶傘了嗎？"
 INK = (40, 50, 118)           # 藍色原子筆，舊了有點灰

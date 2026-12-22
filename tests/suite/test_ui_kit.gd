@@ -103,22 +103,23 @@ func _test_font() -> void:
 	Settings.set_ui_font("smooth")
 	check(Settings.get_ui_font() == "smooth" and UiKit.font_style() == "smooth", "預設是平滑字型")
 	var smooth_base := (UiKit.font() as FontVariation).base_font
-	check(smooth_base.get_font_name() == "Nest Egg Sans TC", "繁中平滑樣式使用 Nest Egg Sans TC")
+	check(smooth_base.get_font_name() == "Nest Egg Text TC", "繁中平滑樣式使用 Nest Egg Text TC")
 	for letter in "鷺凜聽擊倉護頭，×":
 		check(smooth_base.has_char(letter.unicode_at(0)), "主要繁中文字形可直接讀取：" + letter)
 	var display := UiKit.special_font(&"display") as FontVariation
 	var numbers := UiKit.special_font(&"readout") as FontVariation
-	var wordmark := "NEST EGG"
-	var title_width := display.get_string_size(wordmark, HORIZONTAL_ALIGNMENT_LEFT, -1, 33).x
-	var body_width := font.get_string_size(wordmark, HORIZONTAL_ALIGNMENT_LEFT, -1, 33).x
-	check(display.base_font.get_font_name().begins_with("IBM Plex Sans Cond") and title_width < body_width,
-		"主標題使用窄版字型")
-	check(numbers.base_font.get_font_name().contains("Mono"), "讀數使用等寬字型")
+	check(display.base_font.get_font_name() == "Nest Egg Tech" and numbers.base_font.get_font_name() == "Nest Egg Tech",
+		"外文標題與讀數使用同一家族的方角字型")
+	var sign_face := UiKit.special_font(&"title") as FontVariation
+	check(sign_face.base_font.get_font_name() == "Nest Egg Sign TC", "標題使用招牌字型")
+	for letter in "鷺凜告清值真教":
+		check(smooth_base.has_char(letter.unicode_at(0)) and sign_face.has_char(letter.unicode_at(0)),
+			"原始字型漏掉的常用字已補齊：" + letter)
 	var digits := numbers.get_string_size("0011", HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
 	check(is_equal_approx(digits, numbers.get_string_size("8877", HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x), "數值變動時讀數寬度固定")
 	UiKit.set_font_language("ja")
 	var japanese := (font as FontVariation).base_font
-	check(japanese.get_font_name() == "Nest Egg Sans JP" and japanese.has_char("撃".unicode_at(0)), "日文使用有在地字形的同一家族")
+	check(japanese.get_font_name() == "Nest Egg Text JP" and japanese.has_char("撃".unicode_at(0)), "日文使用有在地字形的同一家族")
 	check(UiKit.special_font(&"display") == display and display.base_font.get_fallbacks()[0] == japanese,
 		"切換語言保留已顯示的標題字型物件並同步備援")
 	UiKit.set_font_language("zh")
@@ -138,7 +139,8 @@ func _test_font() -> void:
 	Settings.reset_display()
 	check(Settings.get_ui_font() == UiKit.DEFAULT_FONT_STYLE, "恢復顯示預設也會把字型改回預設")
 	UiKit.set_font_language(Story.language)
-	check(FileAccess.file_exists("res://art/fonts/OFL-IBM-Plex.txt"), "字型套件附上開放授權")
+	check(FileAccess.file_exists("res://art/fonts/OFL-GlowSans.txt") and FileAccess.file_exists("res://art/fonts/OFL-WD-XL-Lubrifont.txt")
+		and FileAccess.file_exists("res://art/fonts/OFL-ChakraPetch.txt"), "字型套件附上開放授權")
 
 
 func _test_font_switch_keeps_shaped_glyphs_alive() -> void:

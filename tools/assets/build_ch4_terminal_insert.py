@@ -18,7 +18,7 @@ import texture_import
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "art/environment/scene_props/ch4_terminal"
-FONT = ROOT / "art/fonts/IBMPlexMono-Medium.ttf"
+FONT = ROOT / "assets_src/fonts/IBMPlexMono-Medium.ttf"
 W, H = 1280, 720
 HOUSING = (74, 80, 86)
 HOUSING_DARK = (40, 44, 48)

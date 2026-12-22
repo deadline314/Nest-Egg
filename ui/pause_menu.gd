@@ -389,14 +389,11 @@ func _rebuild_controls_grid() -> void:
 	for child in _controls_grid.get_children():
 		_controls_grid.remove_child(child)
 		child.queue_free()
-	for item in Hud.controls_hint().split("\u3000", false):
-		var cut := item.rfind(" ")
-		var verb := item.substr(0, cut) if cut > 0 else item
-		var key := item.substr(cut + 1) if cut > 0 else ""
+	for item in Hud.controls_items():
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 6)
-		row.add_child(KeyLegend.keycap(key))
-		row.add_child(UiKit.label(verb, UiKit.FS_CAPTION, UiStyle.color(&"muted")))
+		row.add_child(KeyLegend.keycap(item[1]))
+		row.add_child(UiKit.label(item[0], UiKit.FS_CAPTION, UiStyle.color(&"muted")))
 		_controls_grid.add_child(row)
 
 

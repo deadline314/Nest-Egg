@@ -14,7 +14,7 @@ const DEFAULTS := {
 	"frame": {"cut": 6.0, "panel_alpha": 0.86, "panel_depth": 0.45, "line_fade": 0.85, "tick": 4.0},
 	"keycap": {"fill": "16222b", "edge": "6c8997", "cut": 3.0, "pad_x": 3.0, "pad_y": 1.0},
 	"layout": {"margin": 12.0},
-	"type": {"heavy_embolden": 0.7, "heavy_embolden_latin": 0.45, "heavy_condense": 0.86},
+	"type": {"heavy_embolden": 0.0, "heavy_embolden_latin": 0.0, "heavy_condense": 1.0},
 	"motion": {"snap": 0.08, "enter": 0.12, "move": 0.18, "emphasis": 0.3, "exit": 0.16, "stagger": 0.04, "overshoot": 1.2, "glitch_px": 2.0},
 }
 
@@ -49,7 +49,7 @@ static func heavy_font(latin := false) -> Font:
 	var font: FontVariation = _heavy.get(latin)
 	if font == null:
 		font = FontVariation.new()
-		font.base_font = UiKit.special_font(&"display") if latin else UiKit.font()
+		font.base_font = UiKit.special_font(&"display" if latin else &"title")
 		font.variation_embolden = value("type", "heavy_embolden_latin") if latin else value("type", "heavy_embolden")
 		font.variation_transform = Transform2D(Vector2(value("type", "heavy_condense"), 0.0), Vector2(0.0, 1.0), Vector2.ZERO)
 		_heavy[latin] = font

@@ -24,7 +24,7 @@ import texture_import
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "art/environment/scene_props/ch6_broadcast"
 PACK = ROOT / "art/environment/scene_props/harbor_plaza"
-FONT = ROOT / "art/fonts/IBMPlexMono-Medium.ttf"
+FONT = ROOT / "assets_src/fonts/IBMPlexMono-Medium.ttf"
 W, H = insert_paper.W, insert_paper.H
 
 # 每一頁五筆：(姓名, 復原費, 代付)；False＝本人沒有同意公開。17-13 是凜那一筆，付錢的人在原帳上就塗黑了。

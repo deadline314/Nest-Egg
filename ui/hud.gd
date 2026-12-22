@@ -418,10 +418,21 @@ func _dismiss_controls() -> void:
 
 
 static func controls_hint() -> String:
+	return InputBindings.format(_controls_template())
+
+
+## 操作清單拆成一項一項的「動詞、按鍵」；先拆再換成按鍵名稱，「Left click」這種有空格的名稱才不會被切開。
+static func controls_items() -> Array[PackedStringArray]:
+	var result: Array[PackedStringArray] = []
+	for item in _controls_template().split("　", false):
+		var cut := item.rfind(" ")
+		result.append(PackedStringArray([item.left(cut), InputBindings.format(item.substr(cut + 1))]))
+	return result
+
+
+static func _controls_template() -> String:
 	var template := _hud_text("full_controls")
-	if InputBindings.using_gamepad:
-		template = template.replace("／1～4", "")
-	return InputBindings.format(template)
+	return template.replace("／1～4", "") if InputBindings.using_gamepad else template
 
 
 ## 按住與連按的規則，已換成目前裝置的按鍵名稱。

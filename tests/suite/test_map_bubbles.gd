@@ -35,7 +35,7 @@ func _test_wrapped_bubble_bounds() -> void:
 	var host := MapBubbles.new()
 	host.anchor_resolver = func(_id: String) -> Node2D: return speaker
 	stage.add_child(host)
-	var text := "今天的飯煮好了喔。這頓我煮給你，不用交四十。"
+	var text := "今天的飯煮好了喔。這頓我煮給你，不用交四十。碗放著就好，等一下我來洗，你先去把窗戶關上。"
 	host.show_lines(&"test_complete_bubble", [{"speaker": "test", "text": text}])
 	host._process(0.0)
 	var prompt := WorldPrompt.new()

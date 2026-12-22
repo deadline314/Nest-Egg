@@ -56,10 +56,14 @@ func _ready() -> void:
 			UiKit.style_override = "pixel"  # 介面字型改回像素字（NE-215 修前畫面；不改使用者的設定檔）
 			UiKit.apply_font_style()
 		elif arg.begins_with("--font-body="):
-			UiKit.body_override["zh"] = arg.trim_prefix("--font-body=")  # 換字型比較（NE-555）：繁中與英文內文改用這個字檔
+			UiKit.face_override["zh"] = arg.trim_prefix("--font-body=")  # 換字型比較（NE-555）：繁中與英文內文改用這個字檔
 			UiKit.apply_font_style()
 		elif arg.begins_with("--font-body-ja="):
-			UiKit.body_override["ja"] = arg.trim_prefix("--font-body-ja=")
+			UiKit.face_override["ja"] = arg.trim_prefix("--font-body-ja=")
+			UiKit.apply_font_style()
+		elif arg.begins_with("--font-face="):
+			var face := arg.trim_prefix("--font-face=").split(":", true, 1)  # 角色:字檔，例如 title:D:/a.ttf
+			UiKit.face_override[face[0]] = face[1]
 			UiKit.apply_font_style()
 		elif arg.begins_with("--lang="):
 			Story.set_language(arg.trim_prefix("--lang="))  # 只改這次執行的語言，不寫設定檔
@@ -2829,7 +2833,7 @@ func _run_fonts() -> void:
 	}
 	# 讀檔與排版時間：同一段三語台詞，用全新的字檔物件量（不吃快取）。
 	var japanese := Story.language == "ja"
-	var path: String = UiKit.body_override.get("ja" if japanese else "zh",
+	var path: String = UiKit.face_override.get("ja" if japanese else "zh",
 		UiKit.JAPANESE_BODY_PATH if japanese else UiKit.FONT_STYLES["smooth"]["path"])
 	var started := Time.get_ticks_usec()
 	var face := FontFile.new()

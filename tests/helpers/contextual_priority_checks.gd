@@ -275,7 +275,7 @@ static func _actual_hud_obstacles(suite: TestSuite) -> void:
 	suite.check(PromptLayout._obstacles.has(card) and card_rect.has_area(), "visible place marker registers the real owner and text bounds")
 	suite.check(card_screen.size.x < 200.0, "place marker protects its measured text rather than a wide band")
 	var old_width := card.screen_rect().size.x
-	card._name_label.add_theme_font_size_override(&"font_size", card._name_label.get_theme_font_size(&"font_size") + 6)
+	card._name_label.add_theme_font_size_override(&"font_size", card._name_label.get_theme_font_size(&"font_size") * 2)
 	await suite.frames(2)
 	suite.check(card.screen_rect().size.x > old_width, "actual Label theme reflow grows the protected bounds")
 	card._root.visible = false

@@ -1,7 +1,7 @@
 """NE-555：列出字型缺哪些遊戲畫面會用到的字。
 
 用法：python tools/ui/font_coverage.py 繁中字檔 [--ja 日文字檔]
-  掃劇本、介面與資料裡所有字串（腳本只取字串，不算註解）；含假名的字串算日文，其餘算繁中與英文。
+  掃劇本、介面與資料裡所有字串（腳本只取字串，不算註解）；含假名的字串算日文，其餘算繁中與英文；關卡地圖的格子代號不算。
   繁中字檔要涵蓋繁中與英文字串用到的字，日文字檔要涵蓋日文字串用到的字。
 缺字時結束碼為 1，並依類別列出缺的字（缺的字會退回後備字型，畫面上字形會不一致）。
 """
@@ -36,7 +36,12 @@ def game_text() -> tuple[set[int], set[int]]:
     for path in map(Path, paths):
         if path.suffix not in {".gd", ".json", ".tres", ".tscn"}:
             continue
+        if path.name.endswith("_map.json"):
+            continue  # 關卡地圖格子
+        legend = path.parent in (Path("data/levels"), Path("data/navigation"))
         for text in STRING.findall((ROOT / path).read_text(encoding="utf-8")):
+            if legend and len(text) == 1:
+                continue  # 地圖格子的代號，不會畫在畫面上
             (ja if KANA.search(text) else zh).update(map(ord, text))
     drawable = lambda codes: {c for c in codes if unicodedata.category(chr(c))[0] not in "CZ"
                               and not 0xFE00 <= c <= 0xFE0F}

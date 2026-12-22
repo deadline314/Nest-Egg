@@ -69,6 +69,8 @@
 
 ### 字體
 
+> 2026-12-22 起標題改用 Nest Egg Sign（NE-555），下面這段保留當時的做法；現況見 [TYPOGRAPHY.md](TYPOGRAPHY.md)。
+
 地名與章名用新的標題字體 **Nest Egg Title TC／JP Bold**：由 Noto Serif TC 與 Noto Serif JP（思源宋體系的明體）取粗體並只收錄標題用得到的字。明體粗體和內文的黑體拉開層級，也像港口老招牌與票據的印刷字。遊戲語言是日文時用 JP 版（繁中字型沒有日文字形，例如「横」「麺」「縁」），其餘用 TC 版——和內文字型依語言切換的做法相同。
 
 - 來源：google/fonts 的 `ofl/notoseriftc/NotoSerifTC[wght].ttf` 與 `ofl/notoserifjp/NotoSerifJP[wght].ttf`（版本 2.003，2026-11-28 下載；SHA-256 分別為 `0077e18f…09c6`、`2fd527ba…7dfc`），授權 SIL Open Font License 1.1，全文在 `art/fonts/OFL-NotoSerifTC.txt`、`art/fonts/OFL-NotoSerifJP.txt`。修改版改用自己的字族名稱。

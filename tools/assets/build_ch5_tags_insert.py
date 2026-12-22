@@ -24,7 +24,7 @@ from insert_paper import H, W, drop_shadow, handwrite, lamp, worn
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "art/environment/scene_props/ch5_shop"
-FONT = ROOT / "art/fonts/NestEggSansTC-Regular.ttf"
+FONT = ROOT / "assets_src/fonts/NestEggSansTC-Regular.ttf"
 INK = (40, 50, 118)                 # 同第四章便條的藍色原子筆
 GRID = (150, 140, 118)
 STRING = (150, 128, 96)

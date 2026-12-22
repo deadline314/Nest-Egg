@@ -1,5 +1,5 @@
 {
-  "_doc": "全遊戲共用的字體階層（NE-422）。face：title＝標題明體（Nest Egg Title TC／JP Bold）、body＝內文黑體（依語言）、label＝外文標籤（IBM Plex Sans Condensed）、numeral＝數字（IBM Plex Mono）。size 是 640×360 畫面像素，會乘上文字大小設定；spacing 是字距（像素）。用法與每個角色用在哪裡見 design/22-living-scenes/TYPOGRAPHY.md。",
+  "_doc": "全遊戲共用的字體階層（NE-422）。face：title＝招牌字（Nest Egg Sign TC／JP）、body＝內文（Nest Egg Text，依語言）、label＝外文標籤（Nest Egg Tech SemiBold）、numeral＝數字（Nest Egg Tech Medium，等寬數字）。size 是 640×360 畫面像素，會乘上文字大小設定；spacing 是字距（像素）。用法與每個角色用在哪裡見 design/22-living-scenes/TYPOGRAPHY.md。",
   "roles": {
     "hero":    {"face": "title",   "size": 104, "spacing": 0},
     "display": {"face": "title",   "size": 33,  "spacing": 0},

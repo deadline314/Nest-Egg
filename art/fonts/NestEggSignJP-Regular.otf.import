@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://b6kjnb27chobf"
-path="res://.godot/imported/IBMPlexSansCondensed-SemiBold.ttf-6c8693a7de194e52b0255db9d890014b.fontdata"
+uid="uid://cixjarut7eptf"
+path="res://.godot/imported/NestEggSignJP-Regular.otf-0f8f7efe0fd7c91b5455ce696260434f.fontdata"
 
 [deps]
 
-source_file="res://art/fonts/IBMPlexSansCondensed-SemiBold.ttf"
-dest_files=["res://.godot/imported/IBMPlexSansCondensed-SemiBold.ttf-6c8693a7de194e52b0255db9d890014b.fontdata"]
+source_file="res://art/fonts/NestEggSignJP-Regular.otf"
+dest_files=["res://.godot/imported/NestEggSignJP-Regular.otf-0f8f7efe0fd7c91b5455ce696260434f.fontdata"]
 
 [params]
 

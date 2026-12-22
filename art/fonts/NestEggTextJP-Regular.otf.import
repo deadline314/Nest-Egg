@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://edeo8e86gfr3"
-path="res://.godot/imported/NestEggTitleTC-Bold.ttf-4403d0df464030f479a22ea6914f3670.fontdata"
+uid="uid://bjqtodvsceejn"
+path="res://.godot/imported/NestEggTextJP-Regular.otf-2248091e3ad835b1eeef5178b9320695.fontdata"
 
 [deps]
 
-source_file="res://art/fonts/NestEggTitleTC-Bold.ttf"
-dest_files=["res://.godot/imported/NestEggTitleTC-Bold.ttf-4403d0df464030f479a22ea6914f3670.fontdata"]
+source_file="res://art/fonts/NestEggTextJP-Regular.otf"
+dest_files=["res://.godot/imported/NestEggTextJP-Regular.otf-2248091e3ad835b1eeef5178b9320695.fontdata"]
 
 [params]
 

@@ -495,7 +495,7 @@ func _select(id: String, focus_details := false) -> void:
 	var status := QuestCatalog.status(quest, GameState.world_flags)
 	var pinned := state.pinned_id == id and status != "completed"
 	# 主線／支線、進行中／已完成已由左邊的篩選與分組標出，追蹤中在清單列上，卡住有自己的橫幅；標題上方不再重複一行。
-	var title := UiKit.heading(QuestCatalog.display_text(quest, "title"))
+	var title := UiKit.heavy(UiKit.heading(QuestCatalog.display_text(quest, "title")))
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_detail_head.add_child(title)
 	var step := QuestCatalog.current_step(quest, GameState.world_flags)
@@ -637,7 +637,7 @@ func _build_map(map_zoom: float, pan_center: Vector2) -> void:
 		heading_text = area_caption  # 分頁已寫「世界地圖」，標題改寫這一章的名字
 	else:
 		info.add_child(UiKit.caption(area_caption, Palette.CYAN))
-	var heading := UiKit.heading(heading_text)
+	var heading := UiKit.heavy(UiKit.heading(heading_text))
 	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	# 自動換行的標題先知道欄寬；否則第一次排版以零寬逐字換行，地圖會在同一格多重建一次。
 	heading.custom_minimum_size.x = INFO_WIDTH

@@ -18,7 +18,7 @@ import texture_import
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "art/environment/scene_props/ch4_ledger"
-FONT = ROOT / "art/fonts/IBMPlexMono-Medium.ttf"
+FONT = ROOT / "assets_src/fonts/IBMPlexMono-Medium.ttf"
 W, H = 1280, 720
 DESK = (42, 28, 18)
 PAPER = (230, 220, 192)

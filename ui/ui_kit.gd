@@ -5,21 +5,21 @@ extends RefCounted
 
 ## 平滑樣式依遊戲語言使用繁中或日文內文字型；像素樣式沿用 Cubic 11。
 const FONT_STYLES := {
-	"smooth": {"path": "res://art/fonts/NestEggSansTC-Regular.ttf", "pixel": false},
+	"smooth": {"path": "res://art/fonts/NestEggTextTC-Regular.otf", "pixel": false},
 	"pixel": {"path": "res://art/fonts/Cubic_11.ttf", "pixel": true},
 }
 const DEFAULT_FONT_STYLE := "smooth"
-const JAPANESE_BODY_PATH := "res://art/fonts/NestEggSansJP-Regular.ttf"
+const JAPANESE_BODY_PATH := "res://art/fonts/NestEggTextJP-Regular.otf"
 const BODY_FALLBACK_PATH := "res://art/fonts/NotoSansTC-Regular-subset.ttf"
 const SPECIAL_FONT_PATHS := {
-	&"display": "res://art/fonts/IBMPlexSansCondensed-SemiBold.ttf",
-	&"readout": "res://art/fonts/IBMPlexMono-Medium.ttf",
-	## 地名與章節名（明體粗體，只收錄標題用得到的字；缺字退回內文字型）。
-	&"title": "res://art/fonts/NestEggTitleTC-Bold.ttf",
+	&"display": "res://art/fonts/NestEggTech-SemiBold.ttf",
+	&"readout": "res://art/fonts/NestEggTech-Medium.ttf",
+	## 標題、選單項目與地名（窄身斜切的招牌字；缺字退回內文字型）。
+	&"title": "res://art/fonts/NestEggSignTC-Regular.otf",
 }
 ## 遊戲語言是日文時改用的字型（繁中字型沒有日文字形，例如「横」「麺」）。
 const SPECIAL_FONT_PATHS_JA := {
-	&"title": "res://art/fonts/NestEggTitleJP-Bold.ttf",
+	&"title": "res://art/fonts/NestEggSignJP-Regular.otf",
 }
 ## 舊名稱：像素字檔（測試與工具引用）。
 const FONT_PATH := "res://art/fonts/Cubic_11.ttf"
@@ -46,8 +46,9 @@ const TEXT_SIZE_META := &"ui_base_font_size"
 static var _theme: Theme
 ## 工具與測試用：不為空時強制用這個樣式（不讀也不寫設定檔，截圖比較字型時不會把使用者的設定改掉）。
 static var style_override := ""
-## 工具用（NE-555 換字型比較）：不為空時平滑內文改用這個字檔，鍵是 "zh"（繁中與英文）或 "ja"；可以是專案外的絕對路徑。
-static var body_override: Dictionary[String, String] = {}
+## 工具用（NE-555 換字型比較）：有填的字型改用這個字檔，可以是專案外的絕對路徑。
+## 鍵是 "zh"（繁中與英文內文）、"ja"（日文內文），或 SPECIAL_FONT_PATHS 的角色名稱（"title"、"display"、"readout"）。
+static var face_override: Dictionary[String, String] = {}
 ## 公開的字型是一層 FontVariation：切換樣式時只換它的 base_font，所有已經拿著它的控制項、繪圖節點立刻跟著換。
 static var _font: FontVariation
 static var _special_fonts: Dictionary[StringName, FontVariation] = {}
@@ -120,7 +121,7 @@ static func _load_font(style: String) -> Font:
 	var pixel: bool = entry["pixel"]
 	var path: String = JAPANESE_BODY_PATH if not pixel and _font_language == "ja" else entry["path"]
 	if not pixel:
-		path = body_override.get("ja" if _font_language == "ja" else "zh", path)
+		path = face_override.get("ja" if _font_language == "ja" else "zh", path)
 	if _body_fonts.has(path):
 		return _body_fonts[path]
 	var fallback: Font = _system_font() if pixel else _smooth_fallback()
@@ -148,6 +149,7 @@ static func _special_base(role: StringName) -> Font:
 	if font_style() == "pixel":
 		return body
 	var path: String = SPECIAL_FONT_PATHS_JA.get(role, SPECIAL_FONT_PATHS[role]) if _font_language == "ja" else SPECIAL_FONT_PATHS[role]
+	path = face_override.get(String(role), path)
 	var variants: Dictionary = _special_variants.get_or_add(body, {})
 	if variants.has(path):
 		return variants[path]

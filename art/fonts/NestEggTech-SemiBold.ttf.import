@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://bofkyvt732c3c"
-path="res://.godot/imported/IBMPlexMono-Medium.ttf-332b4fe886d1f2f58998a781c9cb202b.fontdata"
+uid="uid://qf24xqdn2sfp"
+path="res://.godot/imported/NestEggTech-SemiBold.ttf-7507867ff73524cebbf619c5ecda6ce5.fontdata"
 
 [deps]
 
-source_file="res://art/fonts/IBMPlexMono-Medium.ttf"
-dest_files=["res://.godot/imported/IBMPlexMono-Medium.ttf-332b4fe886d1f2f58998a781c9cb202b.fontdata"]
+source_file="res://art/fonts/NestEggTech-SemiBold.ttf"
+dest_files=["res://.godot/imported/NestEggTech-SemiBold.ttf-7507867ff73524cebbf619c5ecda6ce5.fontdata"]
 
 [params]
 
