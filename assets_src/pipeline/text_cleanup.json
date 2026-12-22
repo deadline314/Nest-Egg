@@ -1298,6 +1298,10 @@
    "texture": "art/environment/scene_props/harbor_plaza/harbor_plaza__hot_drink_kiosk.png",
    "source_sha256": "f503b5d9f5bf17e95abadcb89e16da395b14a2c6c9d34185d595dca3fbc5d8c6",
    "source_commit": "550d93cdbd7b",
+   "result_sha256": {
+    "harbor_plaza__hot_drink_kiosk.png": "371b45e435dda8fa5deb66e8be97e9e19f0c1008ca715963d6c27c326870bea1",
+    "harbor_plaza__hot_drink_kiosk_n.png": "f49e2c8caff1973b223c646f57c0d4d8e428e3e44ef10f773054b4f4ff0c0de8"
+   },
    "steps": [
     {
      "name": "menu_title",
@@ -1350,12 +1354,32 @@
       "words": 2,
       "pixels_sha256": "829f2b49a6de0523d4c656ee9a82020bbc117913bac835d7411fceb0fa69a0ee"
      }
+    },
+    {
+     "name": "more_1",
+     "polys": [
+      [
+       [
+        299,
+        380
+       ],
+       [
+        307,
+        380
+       ],
+       [
+        307,
+        386
+       ],
+       [
+        299,
+        386
+       ]
+      ]
+     ],
+     "fill": 50
     }
-   ],
-   "result_sha256": {
-    "harbor_plaza__hot_drink_kiosk.png": "371b45e435dda8fa5deb66e8be97e9e19f0c1008ca715963d6c27c326870bea1",
-    "harbor_plaza__hot_drink_kiosk_n.png": "f49e2c8caff1973b223c646f57c0d4d8e428e3e44ef10f773054b4f4ff0c0de8"
-   }
+   ]
   },
   "anchor_phone_booth__news_rack": {
    "texture": "art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__news_rack.png",
@@ -1652,11 +1676,281 @@
      "record": {
       "pixels_sha256": "33e1ec03855219c1a525f31db9f8b5373f08ef7db8096305759c106024fcc4d6"
      }
+    },
+    {
+     "name": "more_1",
+     "polys": [
+      [
+       [
+        333,
+        56
+       ],
+       [
+        340,
+        56
+       ],
+       [
+        340,
+        60
+       ],
+       [
+        333,
+        60
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "76983f4d2ccdf8bee9aedff47a63a079b0779799eeef76b08a26d2d1174bc88c"
+     }
+    },
+    {
+     "name": "more_2",
+     "polys": [
+      [
+       [
+        310,
+        63
+       ],
+       [
+        322,
+        63
+       ],
+       [
+        322,
+        69
+       ],
+       [
+        310,
+        69
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "7b660138e3277f7690398fa019820df7c0155fff722748365053ffea9f1ff384"
+     }
+    },
+    {
+     "name": "more_3",
+     "polys": [
+      [
+       [
+        302,
+        64
+       ],
+       [
+        307,
+        64
+       ],
+       [
+        307,
+        72
+       ],
+       [
+        302,
+        72
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "fd2dfda08ca89a1098c51b116d4d6ea76a34da9f9303ba021fb18bfa8349d439"
+     }
+    },
+    {
+     "name": "more_4",
+     "polys": [
+      [
+       [
+        328,
+        75
+       ],
+       [
+        339,
+        75
+       ],
+       [
+        339,
+        79
+       ],
+       [
+        328,
+        79
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "2e3d61ef1fc882abbf65b6a217763b83ce637be14a85b618bdc7554f1daca381"
+     }
+    },
+    {
+     "name": "more_5",
+     "polys": [
+      [
+       [
+        329,
+        81
+       ],
+       [
+        339,
+        81
+       ],
+       [
+        339,
+        86
+       ],
+       [
+        329,
+        86
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "1619117d5a5d9222803671023b527ef490fa85ac0bdaa76039942d0a46b575ca"
+     }
+    },
+    {
+     "name": "more_6",
+     "polys": [
+      [
+       [
+        328,
+        88
+       ],
+       [
+        337,
+        88
+       ],
+       [
+        337,
+        94
+       ],
+       [
+        328,
+        94
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "151f3086e73bb981e0dacc3104caff41e6e6667966e12ff52721894ce72f0794"
+     }
+    },
+    {
+     "name": "more_7",
+     "polys": [
+      [
+       [
+        327,
+        102
+       ],
+       [
+        343,
+        102
+       ],
+       [
+        338,
+        118
+       ],
+       [
+        327,
+        114
+       ]
+      ]
+     ],
+     "fill": 65,
+     "record": {
+      "pixels_sha256": "f3816d2fdde6d75b1ce75352ea9647a82f7c7b0df082701ff3c3210e7bb238d9"
+     }
+    },
+    {
+     "name": "more_8",
+     "polys": [
+      [
+       [
+        325,
+        119
+       ],
+       [
+        333,
+        119
+       ],
+       [
+        333,
+        124
+       ],
+       [
+        325,
+        124
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "d84ab7b534dda399cffe778df52949424e3d5af828134b04b0751c6e7a93b910"
+     }
+    },
+    {
+     "name": "more_9",
+     "polys": [
+      [
+       [
+        326,
+        129
+       ],
+       [
+        332,
+        129
+       ],
+       [
+        332,
+        132
+       ],
+       [
+        326,
+        132
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "93f04326720f1421105c520c9e8e248310fc30ba789dbab5af3f76b64cbc0d78"
+     }
+    },
+    {
+     "name": "more_10",
+     "polys": [
+      [
+       [
+        353,
+        102
+       ],
+       [
+        354,
+        102
+       ],
+       [
+        354,
+        118
+       ],
+       [
+        353,
+        118
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "64c243654fca2233f0c78b5b6683de600cacbee19d79ebf4ea6a9faeef4a6674"
+     }
     }
    ],
    "result_sha256": {
-    "anchor_phone_booth__news_rack.png": "08efcc39577b1529fe7dec32aea345f1320137c341dd6a5451bd9b224fb81a73",
-    "anchor_phone_booth__news_rack_n.png": "ea85cb7c7c005985369d48337a404f6ba58e0a5e551ce4ad3dcdb3f3b502b5ae"
+    "anchor_phone_booth__news_rack.png": "6cc2371aa540b2d1f549a9594aa1d0514cef3283767fb2f8c9383b8b4fc33b0e",
+    "anchor_phone_booth__news_rack_n.png": "15a85024bc793de3aed81bbc36f594e439d88c3f10489e6f87d237d378564bbc"
    }
   },
   "pawnshop_kitchen__water_urn": {
@@ -11060,6 +11354,11570 @@
     "container_back.png": "a5fc9078aac2806afff91d11b4032b4e73e1f80e00d49f727d0c304c2b722acb",
     "container_back_n.png": "a1c1aa7ef265d87f539ad9c6d15f4b78cf4a8f574486b99ebe1a4dde52e8dde1"
    }
+  },
+  "harbor_street__pole_wire_knot": {
+   "texture": "art/environment/scene_props/harbor_street/harbor_street__pole_wire_knot.png",
+   "source_sha256": "5bebce7575191e682f4563e67c47fb7d109540e8ee91ecc715ccf96bf2d94abb",
+   "source_commit": "cd1829d54",
+   "profile": "cylinder",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        54,
+        354
+       ],
+       [
+        57,
+        354
+       ],
+       [
+        57,
+        358
+       ],
+       [
+        54,
+        358
+       ]
+      ],
+      [
+       [
+        58,
+        354
+       ],
+       [
+        62,
+        354
+       ],
+       [
+        62,
+        358
+       ],
+       [
+        58,
+        358
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "6853a71239ed43e99eee42368a8c6297cb6501488720ac1d7c58491e94eb6339"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        57,
+        360
+       ],
+       [
+        62,
+        360
+       ],
+       [
+        62,
+        372
+       ],
+       [
+        57,
+        372
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "d71735ccbd33cda4523255e69b80df3524682312f537169cc8ec388c7b420c3f"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        60,
+        425
+       ],
+       [
+        66,
+        425
+       ],
+       [
+        66,
+        440
+       ],
+       [
+        60,
+        440
+       ]
+      ]
+     ],
+     "fill": 80,
+     "record": {
+      "pixels_sha256": "5a7537c9b4f93b25bcfc008edeffd3cef26e96a31d54233e463031cddc76dbe4"
+     }
+    },
+    {
+     "name": "text_4",
+     "polys": [
+      [
+       [
+        69,
+        419
+       ],
+       [
+        79,
+        419
+       ],
+       [
+        79,
+        427
+       ],
+       [
+        69,
+        427
+       ]
+      ]
+     ],
+     "fill": 45,
+     "record": {
+      "pixels_sha256": "fa547840ca5b93c20b2f3e00d4284851cfaa46cad747c7157236aaf9ae6f3eb0"
+     }
+    },
+    {
+     "name": "text_5",
+     "polys": [
+      [
+       [
+        70,
+        428
+       ],
+       [
+        78,
+        428
+       ],
+       [
+        78,
+        438
+       ],
+       [
+        70,
+        438
+       ]
+      ]
+     ],
+     "fill": 45,
+     "record": {
+      "pixels_sha256": "fa43fefdcbc7f584d368e26b63153d397ba4d874243ef3c771b27177340846e4"
+     }
+    }
+   ],
+   "result_sha256": {
+    "harbor_street__pole_wire_knot.png": "7a5139b07aa4155013668ed1293ce9d80aa887cfafa1658d320ec6999c26dd3d",
+    "harbor_street__pole_wire_knot_n.png": "4553233e1ccdaf7b871277db6371cc571b7c7514983620ac0cdb1cfff92960f3"
+   }
+  },
+  "harbor_street__chained_stall": {
+   "texture": "art/environment/scene_props/harbor_street/harbor_street__chained_stall.png",
+   "source_sha256": "37177138e95da6c4bcf840794550f126c6409912919de84d8e8d55918ef6ca14",
+   "source_commit": "cd1829d54",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        58,
+        137
+       ],
+       [
+        76,
+        132
+       ],
+       [
+        79,
+        153
+       ],
+       [
+        61,
+        158
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "08e5621073c7104745e0ba9a404922e57b878ac388fe2c2271a51eb6dc90a3ed"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        125,
+        150
+       ],
+       [
+        145,
+        146
+       ],
+       [
+        147,
+        168
+       ],
+       [
+        128,
+        172
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "adf3e54cc0f26e8a14984193067ba1fed2df1442cc9774098a64392b5db53e80"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        180,
+        144
+       ],
+       [
+        194,
+        133
+       ],
+       [
+        205,
+        150
+       ],
+       [
+        189,
+        163
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "a3958c6123d8b8213da324699f8ec4ffcb6c0e0f68034276b30068e4ba99c456"
+     }
+    },
+    {
+     "name": "text_4",
+     "polys": [
+      [
+       [
+        82,
+        144
+       ],
+       [
+        114,
+        150
+       ],
+       [
+        110,
+        168
+       ],
+       [
+        80,
+        162
+       ]
+      ],
+      [
+       [
+        148,
+        158
+       ],
+       [
+        176,
+        165
+       ],
+       [
+        174,
+        182
+       ],
+       [
+        148,
+        175
+       ]
+      ],
+      [
+       [
+        206,
+        145
+       ],
+       [
+        233,
+        134
+       ],
+       [
+        238,
+        150
+       ],
+       [
+        211,
+        160
+       ]
+      ],
+      [
+       [
+        50,
+        168
+       ],
+       [
+        111,
+        178
+       ],
+       [
+        107,
+        198
+       ],
+       [
+        89,
+        202
+       ],
+       [
+        87,
+        214
+       ],
+       [
+        42,
+        206
+       ]
+      ],
+      [
+       [
+        121,
+        186
+       ],
+       [
+        174,
+        198
+       ],
+       [
+        160,
+        240
+       ],
+       [
+        122,
+        230
+       ]
+      ],
+      [
+       [
+        184,
+        172
+       ],
+       [
+        237,
+        160
+       ],
+       [
+        247,
+        204
+       ],
+       [
+        194,
+        220
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 22,
+      "reach": 5,
+      "edge": 3,
+      "strength": 0.9
+     },
+     "record": {
+      "words": 21,
+      "pixels_sha256": "d99936b323d19bd519a0179d098e10b4f1f8fff44d197bb6a191ad2b9042af23"
+     }
+    },
+    {
+     "name": "text_5",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       38,
+       20,
+       24
+      ],
+      "width": 2.2,
+      "strength": 0.8,
+      "wave": 0.3,
+      "lines": [
+       [
+        63,
+        150,
+        75,
+        140
+       ],
+       [
+        130,
+        164,
+        143,
+        153
+       ],
+       [
+        188,
+        151,
+        198,
+        144
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "6511c38940ae11f0b2c617e16d79b2f9ea83e9c7c4f2e11308cac42dc92ac6d6"
+     }
+    }
+   ],
+   "result_sha256": {
+    "harbor_street__chained_stall.png": "7b4e61f1435c5354dce4294d7467797c5442d2d2871cedce704f2345a7c15117",
+    "harbor_street__chained_stall_n.png": "053d0cf1fa62910f69eb2e6b3fefcf3c1028051635da7b39ed37ded9b3c82103"
+   }
+  },
+  "anchor_phone_booth__poster_wall": {
+   "texture": "art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__poster_wall.png",
+   "source_sha256": "371a7bb430af4cf4aac153202c64824fd19089bd307fdeba45747b24f2cd6be4",
+   "source_commit": "cd1829d54",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        179,
+        213
+       ],
+       [
+        199,
+        213
+       ],
+       [
+        199,
+        226
+       ],
+       [
+        179,
+        226
+       ]
+      ]
+     ],
+     "fill": 30,
+     "record": {
+      "pixels_sha256": "480e8962843286783db73804e001f2eb4e3a415f1f5e5822c2ae481cb082ae4e"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        178,
+        230
+       ],
+       [
+        198,
+        230
+       ],
+       [
+        198,
+        236
+       ],
+       [
+        178,
+        236
+       ]
+      ]
+     ],
+     "fill": 30,
+     "record": {
+      "pixels_sha256": "4ce13c0e94b08f2aebcfd5c137ca2bf3fcd9c14decece0297eb7a49efe4bedc6"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        178,
+        189
+       ],
+       [
+        189,
+        189
+       ],
+       [
+        189,
+        203
+       ],
+       [
+        178,
+        203
+       ]
+      ]
+     ],
+     "fill": 30,
+     "record": {
+      "pixels_sha256": "e0907cee969aec969ca80bc179d5cfe1864948238783cfafa46bf71f8e1f1f13"
+     }
+    },
+    {
+     "name": "text_4",
+     "polys": [
+      [
+       [
+        163,
+        212
+       ],
+       [
+        173,
+        212
+       ],
+       [
+        173,
+        221
+       ],
+       [
+        163,
+        221
+       ]
+      ]
+     ],
+     "fill": 40,
+     "record": {
+      "pixels_sha256": "4680d74830df117cf11caf3e4578ec3111e3572f50861752c8b2632f569cf409"
+     }
+    },
+    {
+     "name": "text_5",
+     "polys": [
+      [
+       [
+        163,
+        223
+       ],
+       [
+        174,
+        223
+       ],
+       [
+        174,
+        234
+       ],
+       [
+        163,
+        234
+       ]
+      ]
+     ],
+     "fill": 40,
+     "record": {
+      "pixels_sha256": "f3aa0f4946868daca409dd02b1e1911522ba35c541bec67a8bc7e0c2bcb721f4"
+     }
+    },
+    {
+     "name": "text_6",
+     "polys": [
+      [
+       [
+        43,
+        240
+       ],
+       [
+        58,
+        240
+       ],
+       [
+        58,
+        250
+       ],
+       [
+        43,
+        250
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "b92faa87a70ea21014da37956df208e92cd02ff67a3fa17df6bbb732dfc01720"
+     }
+    },
+    {
+     "name": "text_7",
+     "polys": [
+      [
+       [
+        45,
+        253
+       ],
+       [
+        58,
+        253
+       ],
+       [
+        58,
+        257
+       ],
+       [
+        45,
+        257
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "427a38d14184e955b597067652463a76f2e7c9f6331d8859dbd1cf1f2d297576"
+     }
+    },
+    {
+     "name": "text_8",
+     "polys": [
+      [
+       [
+        191,
+        275
+       ],
+       [
+        219,
+        275
+       ],
+       [
+        219,
+        287
+       ],
+       [
+        191,
+        287
+       ]
+      ]
+     ],
+     "fill": 60,
+     "record": {
+      "pixels_sha256": "7c2251f4f532c13cac1faebee6fe52151e5b241d8f5cb62574cec9e4015bc5de"
+     }
+    },
+    {
+     "name": "text_9",
+     "polys": [
+      [
+       [
+        200,
+        240
+       ],
+       [
+        215,
+        240
+       ],
+       [
+        215,
+        249
+       ],
+       [
+        200,
+        249
+       ]
+      ]
+     ],
+     "fill": 25,
+     "record": {
+      "pixels_sha256": "9fda05e034638c5cef5c4549fd484545a61244b26de21dcf075bcf364b2d206e"
+     }
+    },
+    {
+     "name": "text_10",
+     "polys": [
+      [
+       [
+        135,
+        290
+       ],
+       [
+        155,
+        290
+       ],
+       [
+        155,
+        304
+       ],
+       [
+        135,
+        304
+       ]
+      ]
+     ],
+     "fill": 70,
+     "record": {
+      "pixels_sha256": "e36fc8940ba3bfcd4efdbb8506b7c7d539ada2ad12f6e187cf77cc4f1aa745ae"
+     }
+    },
+    {
+     "name": "text_11",
+     "polys": [
+      [
+       [
+        190,
+        294
+       ],
+       [
+        196,
+        294
+       ],
+       [
+        196,
+        306
+       ],
+       [
+        190,
+        306
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "766da5295f9716b27a5cb42164aa84aff5724f8f0992035c7dca2153bc37699b"
+     }
+    },
+    {
+     "name": "text_12",
+     "polys": [
+      [
+       [
+        213,
+        298
+       ],
+       [
+        222,
+        298
+       ],
+       [
+        222,
+        304
+       ],
+       [
+        213,
+        304
+       ]
+      ]
+     ],
+     "fill": 30,
+     "record": {
+      "pixels_sha256": "3def86cab572be2f73f16c77bea4c38ba25d070e98b020dfc056eedd8d3a1145"
+     }
+    },
+    {
+     "name": "text_13",
+     "polys": [
+      [
+       [
+        102,
+        288
+       ],
+       [
+        113,
+        288
+       ],
+       [
+        109,
+        300
+       ],
+       [
+        102,
+        300
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "4ec687f1b13924a68df871ab7a51fefd4ec603ef195b48b1e3fe8478f4c3e967"
+     }
+    },
+    {
+     "name": "text_14",
+     "polys": [
+      [
+       [
+        180,
+        338
+       ],
+       [
+        194,
+        335
+       ],
+       [
+        196,
+        344
+       ],
+       [
+        182,
+        347
+       ]
+      ]
+     ],
+     "fill": 70,
+     "record": {
+      "pixels_sha256": "8fc43981a342fef8f85641f09dc1a4ed40d144dd399feabe21d92a1636ce7d30"
+     }
+    },
+    {
+     "name": "text_15",
+     "polys": [
+      [
+       [
+        27,
+        76
+       ],
+       [
+        35,
+        76
+       ],
+       [
+        35,
+        84
+       ],
+       [
+        27,
+        84
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "fc1844d55b2e3e7d97d8b644a73b72a54fad784b7b4bfa2ee37607f322ed0252"
+     }
+    },
+    {
+     "name": "text_16",
+     "polys": [
+      [
+       [
+        26,
+        195
+       ],
+       [
+        42,
+        194
+       ],
+       [
+        41,
+        240
+       ],
+       [
+        24,
+        240
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "226783eccd117b7fd532a1a99edb0dc057a5f0084dc899255d0c5840ea17f62b"
+     }
+    },
+    {
+     "name": "text_17",
+     "polys": [
+      [
+       [
+        42,
+        194
+       ],
+       [
+        58,
+        197
+       ],
+       [
+        60,
+        226
+       ],
+       [
+        50,
+        238
+       ],
+       [
+        43,
+        230
+       ]
+      ]
+     ],
+     "fill": 60,
+     "record": {
+      "pixels_sha256": "9bee12ae6d3435fa9a1648884a6ac69870d9142fb1a2bd02991c1f546da7470f"
+     }
+    },
+    {
+     "name": "text_18",
+     "polys": [
+      [
+       [
+        59,
+        196
+       ],
+       [
+        63,
+        196
+       ],
+       [
+        63,
+        204
+       ],
+       [
+        59,
+        204
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "b5678c21b6133b34417cbce8d4e4cc218609e57a811e5cb0bf6524aeafbb6b09"
+     }
+    }
+   ],
+   "result_sha256": {
+    "anchor_phone_booth__poster_wall.png": "b6532855dedbfd715af10dfb8887168b07058f4f461f81bd2e93ca32354a3148",
+    "anchor_phone_booth__poster_wall_n.png": "be476f8371698d0112597c73c04f64103da35beb7434eabc114a599527be9f8c"
+   }
+  },
+  "anchor_phone_booth__shutter_graffiti": {
+   "texture": "art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__shutter_graffiti.png",
+   "source_sha256": "793735694d90e50e3fbdb5411bf3204639fdc9cc253a7c42b51844f65caf65f2",
+   "source_commit": "cd1829d54",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        112,
+        122
+       ],
+       [
+        343,
+        122
+       ],
+       [
+        343,
+        282
+       ],
+       [
+        112,
+        282
+       ]
+      ]
+     ],
+     "smooth": true,
+     "across": true,
+     "unlit": true,
+     "record": {
+      "pixels_sha256": "b880ae1d681f51692edf6502a2bd3abd1ca8b9d1f6ed354b4eae3551f9a3bc4b"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       206,
+       58,
+       138
+      ],
+      "width": 10,
+      "strength": 0.6,
+      "wave": 0,
+      "lines": [
+       [
+        138,
+        150,
+        120,
+        184
+       ],
+       [
+        134,
+        164,
+        178,
+        163
+       ],
+       [
+        178,
+        163,
+        168,
+        182
+       ],
+       [
+        148,
+        172,
+        144,
+        202
+       ],
+       [
+        144,
+        202,
+        118,
+        238
+       ],
+       [
+        146,
+        200,
+        182,
+        240
+       ],
+       [
+        198,
+        176,
+        208,
+        228
+       ],
+       [
+        208,
+        228,
+        220,
+        180
+       ],
+       [
+        220,
+        180,
+        229,
+        240
+       ],
+       [
+        229,
+        240,
+        242,
+        170
+       ],
+       [
+        242,
+        170,
+        250,
+        226
+       ],
+       [
+        250,
+        226,
+        264,
+        184
+       ],
+       [
+        264,
+        184,
+        272,
+        236
+       ],
+       [
+        272,
+        236,
+        286,
+        174
+       ],
+       [
+        286,
+        174,
+        295,
+        230
+       ],
+       [
+        295,
+        230,
+        308,
+        180
+       ],
+       [
+        308,
+        180,
+        316,
+        222
+       ],
+       [
+        316,
+        222,
+        332,
+        172
+       ],
+       [
+        192,
+        212,
+        338,
+        196
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "40d5a7065713f50537484c15de7483c5157778f4e4f1150f7d12d3587c9fb004"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       214,
+       222,
+       240
+      ],
+      "width": 5,
+      "strength": 0.85,
+      "wave": 0,
+      "lines": [
+       [
+        139,
+        148,
+        121,
+        182
+       ],
+       [
+        135,
+        162,
+        179,
+        161
+       ],
+       [
+        179,
+        161,
+        169,
+        180
+       ],
+       [
+        149,
+        170,
+        145,
+        200
+       ],
+       [
+        145,
+        200,
+        119,
+        236
+       ],
+       [
+        147,
+        198,
+        183,
+        238
+       ],
+       [
+        200,
+        176,
+        210,
+        228
+       ],
+       [
+        210,
+        228,
+        222,
+        180
+       ],
+       [
+        222,
+        180,
+        231,
+        240
+       ],
+       [
+        231,
+        240,
+        244,
+        170
+       ],
+       [
+        244,
+        170,
+        252,
+        226
+       ],
+       [
+        252,
+        226,
+        266,
+        184
+       ],
+       [
+        266,
+        184,
+        274,
+        236
+       ],
+       [
+        274,
+        236,
+        288,
+        174
+       ],
+       [
+        288,
+        174,
+        297,
+        230
+       ],
+       [
+        297,
+        230,
+        310,
+        180
+       ],
+       [
+        310,
+        180,
+        318,
+        222
+       ],
+       [
+        318,
+        222,
+        334,
+        172
+       ],
+       [
+        193,
+        210,
+        339,
+        194
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "c1e5068e736c4247fbc5fe081a3f0e5eb0cf0f1b0d1e5b58deff2eb6db4e1b01"
+     }
+    }
+   ],
+   "result_sha256": {
+    "anchor_phone_booth__shutter_graffiti.png": "95808051b59aa323cc93d17cd25752f27e40d929d1ba955e9e6f84f6d11b0dd6",
+    "anchor_phone_booth__shutter_graffiti_glow.png": "06a239e5d7b76948b672a8450cbc1667ea9c570a09ac9676155fd24f00a64a8e",
+    "anchor_phone_booth__shutter_graffiti_n.png": "e04347ec212d4e61e074d30c524011fc12609fd2b9e6abf25d6b8cec444be99b"
+   }
+  },
+  "anchor_phone_booth__backup_kiosk": {
+   "texture": "art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__backup_kiosk.png",
+   "source_sha256": "a537db071978ddb6926391d1909f25cb1f39cdb5b0ee13816972c2f0aadedc00",
+   "source_commit": "cd1829d54",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        35,
+        229
+       ],
+       [
+        53,
+        224
+       ],
+       [
+        57,
+        243
+       ],
+       [
+        42,
+        249
+       ]
+      ]
+     ],
+     "fill": 40,
+     "record": {
+      "pixels_sha256": "448761685cffd751476fec52038f8e3f78f05a070847f91344c45e5e22c2630b"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        41,
+        200
+       ],
+       [
+        52,
+        200
+       ],
+       [
+        52,
+        208
+       ],
+       [
+        41,
+        208
+       ]
+      ]
+     ],
+     "fill": 60,
+     "record": {
+      "pixels_sha256": "89ed2374cecabe641fd30c723a54159a6aeb95067c20787f2ebdb3c90482b121"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        130,
+        96
+       ],
+       [
+        138,
+        96
+       ],
+       [
+        138,
+        124
+       ],
+       [
+        130,
+        124
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "35b28835c515ae3e3b47bfd99a3d0eb7b3314b83c12f094a72c30ff196c9a37f"
+     }
+    },
+    {
+     "name": "text_4",
+     "polys": [
+      [
+       [
+        99,
+        220
+       ],
+       [
+        119,
+        220
+       ],
+       [
+        119,
+        255
+       ],
+       [
+        99,
+        255
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "3e8e918536d5d9c90cf41e6322cc7fb9b389e7a4fb6877292ebf75cf4eda36b1"
+     }
+    }
+   ],
+   "result_sha256": {
+    "anchor_phone_booth__backup_kiosk.png": "3b1e1301c6bde246e41d8f9ed9c0deb32c4a44a478b2d75031a1a7173f45024f",
+    "anchor_phone_booth__backup_kiosk_n.png": "8bd7159ea09c5822bcf0d422b3a39bee06f7640244453d4033a6258a494289dc"
+   }
+  },
+  "harbor_street__parked_scooter": {
+   "texture": "art/environment/scene_props/harbor_street/harbor_street__parked_scooter.png",
+   "source_sha256": "ffe226b1ddb2989c63470a6bdbbf065bb1792588e1797d1e2ce3703f9ef065fd",
+   "source_commit": "cd1829d54",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        342,
+        143
+       ],
+       [
+        372,
+        143
+       ],
+       [
+        372,
+        150
+       ],
+       [
+        342,
+        150
+       ]
+      ]
+     ],
+     "fill": 85,
+     "record": {
+      "pixels_sha256": "71257fd4eea3766d3b2d61381e4a11b1b7437d2878dc3e24314435bd1f2e45aa"
+     }
+    }
+   ],
+   "result_sha256": {
+    "harbor_street__parked_scooter.png": "a36dc6d5a2c440943caa15a7aef2d1bf0c78592450d045ba7215e00c8954dc11",
+    "harbor_street__parked_scooter_n.png": "dd14ed368fb3143014787f88f2920f407fa5cdcbb398bb9f9f79fbd154ec369f"
+   }
+  },
+  "harbor_street__umbrella_vending": {
+   "texture": "art/environment/scene_props/harbor_street/harbor_street__umbrella_vending.png",
+   "source_sha256": "a131eff265f92f2bc1cb2e9f5c115d1e97da8460474511eb8e37459c0b0a2ee5",
+   "source_commit": "6f2782499",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        45,
+        166
+       ],
+       [
+        61,
+        166
+       ],
+       [
+        61,
+        173
+       ],
+       [
+        45,
+        173
+       ]
+      ]
+     ],
+     "fill": 75,
+     "glow": true,
+     "record": {
+      "pixels_sha256": "c9ed69fa62b895a98e8214dd91855bdd28a0004968a85ee8acd4427527617250"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        45,
+        176
+       ],
+       [
+        59,
+        176
+       ],
+       [
+        59,
+        182
+       ],
+       [
+        45,
+        182
+       ]
+      ]
+     ],
+     "fill": 75,
+     "glow": true,
+     "record": {
+      "pixels_sha256": "73a5850ff614320e5fb380cb7862e70447ada45d6b6d1f6385f28ad18a8ce7d3"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        62,
+        176
+       ],
+       [
+        68,
+        176
+       ],
+       [
+        68,
+        182
+       ],
+       [
+        62,
+        182
+       ]
+      ]
+     ],
+     "fill": 25,
+     "glow": true,
+     "record": {
+      "pixels_sha256": "9e74bf96979a3c579ab8c101e05dbb0d1961211ce8bfa10047bf864b67b758ac"
+     }
+    },
+    {
+     "name": "text_4",
+     "polys": [
+      [
+       [
+        85,
+        206
+       ],
+       [
+        92,
+        204
+       ],
+       [
+        104,
+        208
+       ],
+       [
+        103,
+        215
+       ],
+       [
+        94,
+        213
+       ],
+       [
+        85,
+        212
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "2511e34ae08b46845ef3d51d1b136a9ba1004a2dc5d5bf51cc7bf28f2f417b9d"
+     }
+    },
+    {
+     "name": "text_5",
+     "polys": [
+      [
+       [
+        14,
+        222
+       ],
+       [
+        25,
+        222
+       ],
+       [
+        25,
+        228
+       ],
+       [
+        14,
+        228
+       ]
+      ]
+     ],
+     "fill": 30,
+     "record": {
+      "pixels_sha256": "162ba51528d426507be54459e3a9d0350639afec8a0afac43e1c0bce22e33949"
+     }
+    },
+    {
+     "name": "text_6",
+     "polys": [
+      [
+       [
+        15,
+        230
+       ],
+       [
+        25,
+        230
+       ],
+       [
+        25,
+        236
+       ],
+       [
+        15,
+        236
+       ]
+      ]
+     ],
+     "fill": 30,
+     "record": {
+      "pixels_sha256": "fffb126c7ac04664e87969815d3e81ecf00b2d29433a6e0e4ac71fb5ec3b6244"
+     }
+    },
+    {
+     "name": "text_7",
+     "polys": [
+      [
+       [
+        13,
+        198
+       ],
+       [
+        21,
+        198
+       ],
+       [
+        21,
+        201
+       ],
+       [
+        13,
+        201
+       ]
+      ]
+     ],
+     "fill": 60,
+     "record": {
+      "pixels_sha256": "d3a6a515b6c4da30f8093f8d29bc254ced391dcf30e11f70448cc3f41b790257"
+     }
+    },
+    {
+     "name": "text_8",
+     "polys": [
+      [
+       [
+        13,
+        168
+       ],
+       [
+        18,
+        168
+       ],
+       [
+        18,
+        173
+       ],
+       [
+        13,
+        173
+       ]
+      ]
+     ],
+     "fill": 70,
+     "record": {
+      "pixels_sha256": "9eaffe98cb635395531611f4d652c9b9cbba7625271aed692c81c9c56fd05b20"
+     }
+    }
+   ],
+   "result_sha256": {
+    "harbor_street__umbrella_vending.png": "4bb13981957abccf1afcd011b9aa0d0b7901c37260fc882c37c35758e3f6e923",
+    "harbor_street__umbrella_vending_glow.png": "e6d5bc0cc7d946beddfa9a8a7621b444526ccc572a59da1657876ea74e202ee7",
+    "harbor_street__umbrella_vending_n.png": "ffef9c815b67044a8fd733e00da751b313a55485003330284a3492b29fcac874"
+   }
+  },
+  "rooftop__rusty_water_tank": {
+   "texture": "art/environment/scene_props/rooftop/rooftop__rusty_water_tank.png",
+   "source_sha256": "2feeca3df41ec2a93d87528142e94f3a8176f637b1320c68cdf9a55a9fa2e9f9",
+   "source_commit": "cd1829d54",
+   "profile": "cylinder",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        168,
+        191
+       ],
+       [
+        215,
+        191
+       ],
+       [
+        215,
+        206
+       ],
+       [
+        168,
+        206
+       ]
+      ],
+      [
+       [
+        178,
+        217
+       ],
+       [
+        214,
+        217
+       ],
+       [
+        214,
+        231
+       ],
+       [
+        178,
+        231
+       ]
+      ],
+      [
+       [
+        178,
+        241
+       ],
+       [
+        214,
+        241
+       ],
+       [
+        214,
+        255
+       ],
+       [
+        178,
+        255
+       ]
+      ],
+      [
+       [
+        171,
+        203
+       ],
+       [
+        183,
+        203
+       ],
+       [
+        183,
+        254
+       ],
+       [
+        171,
+        254
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "4b4d8f76a0eb454d1ed91f6ef25d632fa070c7b321f4aafef0578141c3062604"
+     }
+    }
+   ],
+   "result_sha256": {
+    "rooftop__rusty_water_tank.png": "e829366d3a9d3fcc4190e1b127021a8fabebd1b97b9dbeb9fd858d0e9f096f7c",
+    "rooftop__rusty_water_tank_n.png": "4d31ad5faefcd2578188e2393263b7bec5b5d67ccdf586c45da2651eab5446c4"
+   }
+  },
+  "clinic__quote_plaque": {
+   "texture": "art/environment/scene_props/clinic/clinic__quote_plaque.png",
+   "source_sha256": "66ae9b301d23f4ce2af7e29bfab8e22f3e736e83a2fe9d1aa86aa08544f49bbd",
+   "source_commit": "6f2782499",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        224,
+        154
+       ],
+       [
+        338,
+        154
+       ],
+       [
+        338,
+        194
+       ],
+       [
+        224,
+        194
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "f4691b099788d1121042e14dd065b0dbc386868855869b4152de05462a64b9ec"
+     }
+    }
+   ],
+   "result_sha256": {
+    "clinic__quote_plaque.png": "e3a56f11f8c11d2c60af805f1f9814187cab1a46ac4d2446d23d98f114776f88",
+    "clinic__quote_plaque_n.png": "9a89aa73ab74cfc9a3b35fd89a44d3c5f349c6710840c8752e27873381f55b60"
+   }
+  },
+  "suo_boat__boat_umbrella": {
+   "texture": "art/environment/scene_props/suo_boat/suo_boat__boat_umbrella.png",
+   "source_sha256": "44ed2807cbc0a8ecb19c8076550c6f1f06a98a9cff0d9262c8c75d5ed6afe401",
+   "source_commit": "6f2782499",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        179,
+        139
+       ],
+       [
+        186,
+        137
+       ],
+       [
+        190,
+        156
+       ],
+       [
+        182,
+        159
+       ]
+      ]
+     ],
+     "fill": 80,
+     "record": {
+      "pixels_sha256": "7591f66b81ee6ae015a9599faeea790b37f6e88b822a1a4c921416b2c023ea97"
+     }
+    }
+   ],
+   "result_sha256": {
+    "suo_boat__boat_umbrella.png": "7ae532a4758e336f828ce2c03cd6eb073c91c16d3a8feb53d2ccf6e54759d6ad",
+    "suo_boat__boat_umbrella_n.png": "e2e1cee15ec9f3afd35e963e29d20cba251bb0fe5cfa5c102bef463e33024e73"
+   }
+  },
+  "neon_market__debt_desk": {
+   "texture": "art/environment/scene_props/neon_market/neon_market__debt_desk.png",
+   "source_sha256": "23892930d3098c25e56f29fa66020f9e92240eff6084850f35f935b20e382f38",
+   "source_commit": "6f2782499",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        85,
+        81
+       ],
+       [
+        97,
+        80
+       ],
+       [
+        94,
+        90
+       ],
+       [
+        82,
+        91
+       ]
+      ]
+     ],
+     "fill": 40,
+     "unlit": true,
+     "record": {
+      "pixels_sha256": "a8f75f77a0a35eda57004e265b047d40276d0ffc8b9e8cc5be61880007d9004d"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        104,
+        85
+       ],
+       [
+        118,
+        83
+       ],
+       [
+        116,
+        91
+       ],
+       [
+        101,
+        92
+       ]
+      ]
+     ],
+     "fill": 40,
+     "unlit": true,
+     "record": {
+      "pixels_sha256": "ce47fbfacb7096e6786904f8f317eb181897a3be30760dfddf511de6a0b70302"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        163,
+        71
+       ],
+       [
+        170,
+        71
+       ],
+       [
+        170,
+        96
+       ],
+       [
+        163,
+        96
+       ]
+      ]
+     ],
+     "smooth": true,
+     "unlit": true,
+     "record": {
+      "pixels_sha256": "8965cce155f2c2d61a710ef6193be91c51f7514b039cafa66416fa2e5999693f"
+     }
+    }
+   ],
+   "result_sha256": {
+    "neon_market__debt_desk.png": "e8e1b45c07e9112509b1a13d436f7758eec60d9dac59c583dc9715f9122082e3",
+    "neon_market__debt_desk_glow.png": "c7c1a29ae2dd7ce348b0aa1e7bd3056895ad5954e40641d4d7de2a967cba3c3a",
+    "neon_market__debt_desk_n.png": "4684c451ce9d02e95bfb7ab4884b9fa56e3dfe672387054f8e0edba52d9785e7"
+   }
+  },
+  "anchor_phone_booth__restore_arrow_sign": {
+   "texture": "art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__restore_arrow_sign.png",
+   "source_sha256": "a8344d53d5bd6ccf3fca811b2c275112fe1bb1fc57ae279449bfbf40eee53473",
+   "source_commit": "cd1829d54",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        56,
+        190
+       ],
+       [
+        66,
+        190
+       ],
+       [
+        66,
+        204
+       ],
+       [
+        56,
+        204
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "7e467c593cede460a6f2e8c564ee3520ec19b1010452402dcec9b2213fbc989d"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        58,
+        178
+       ],
+       [
+        66,
+        178
+       ],
+       [
+        66,
+        186
+       ],
+       [
+        58,
+        186
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "1273dfe1e6592a35eadccff06a0cd863fd6e7830c89c85a1dd430c142018afd0"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        60,
+        250
+       ],
+       [
+        64,
+        250
+       ],
+       [
+        64,
+        258
+       ],
+       [
+        60,
+        258
+       ]
+      ]
+     ],
+     "fill": 60,
+     "record": {
+      "pixels_sha256": "9d7cf7954c7c0710f2b69f80e761caa9fae6f5f298829ea0d9a9b0e1395cc0f9"
+     }
+    },
+    {
+     "name": "text_4",
+     "polys": [
+      [
+       [
+        57,
+        260
+       ],
+       [
+        63,
+        260
+       ],
+       [
+        63,
+        267
+       ],
+       [
+        57,
+        267
+       ]
+      ]
+     ],
+     "fill": 40,
+     "record": {
+      "pixels_sha256": "7e33337898fa92e0a926ed5620ac389caf90aebb56332b46588c6145056a74ea"
+     }
+    },
+    {
+     "name": "text_5",
+     "polys": [
+      [
+       [
+        60,
+        309
+       ],
+       [
+        66,
+        309
+       ],
+       [
+        66,
+        323
+       ],
+       [
+        60,
+        323
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "d0faab812b8eeeaa48f52f3cd8f239eae6b43972a15187fa9fafd58b6791b61f"
+     }
+    },
+    {
+     "name": "text_6",
+     "polys": [
+      [
+       [
+        59,
+        328
+       ],
+       [
+        65,
+        328
+       ],
+       [
+        65,
+        334
+       ],
+       [
+        59,
+        334
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "6876a448623bfbab0ff8cca59eccfb3efe0ae8ad2e01c1082803bbd55a20b7a9"
+     }
+    },
+    {
+     "name": "text_7",
+     "polys": [
+      [
+       [
+        60,
+        362
+       ],
+       [
+        66,
+        362
+       ],
+       [
+        66,
+        369
+       ],
+       [
+        60,
+        369
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "553c0adf451d6a9da4662e1676e728c262f744ed093c03b28bb058ea0ad2a863"
+     }
+    },
+    {
+     "name": "text_8",
+     "polys": [
+      [
+       [
+        66,
+        309
+       ],
+       [
+        70,
+        309
+       ],
+       [
+        70,
+        323
+       ],
+       [
+        66,
+        323
+       ]
+      ]
+     ],
+     "fill": 50,
+     "glow": true,
+     "record": {
+      "pixels_sha256": "8c3a007c547c305fe8bf091bc1334186eedba9db71a0aaef0f0d8cdc20ed59ac"
+     }
+    },
+    {
+     "name": "text_9",
+     "polys": [
+      [
+       [
+        60,
+        353
+       ],
+       [
+        66,
+        353
+       ],
+       [
+        66,
+        359
+       ],
+       [
+        60,
+        359
+       ]
+      ]
+     ],
+     "fill": 50,
+     "record": {
+      "pixels_sha256": "e0519c1df069a486088cfe41afb25e83a6a5181dc14066d35709fc2c8484cd28"
+     }
+    }
+   ],
+   "result_sha256": {
+    "anchor_phone_booth__restore_arrow_sign.png": "235a4ed07a537b1380e310d0658b5ac4db769f9a52efca7f1a8342ee189b95d5",
+    "anchor_phone_booth__restore_arrow_sign_glow.png": "716957aa5784a33f41725ad7edbf735a40ce9dd661a6d09e77a27341e56dae2c",
+    "anchor_phone_booth__restore_arrow_sign_n.png": "82bd599e0a77c4d425732871ece682127cbe630b87bf5113bce01fe57cee1d3b"
+   }
+  },
+  "rooftop__folding_chairs_boxes": {
+   "texture": "art/environment/scene_props/rooftop/rooftop__folding_chairs_boxes.png",
+   "source_sha256": "7afb7e8856e9dcd201bc0a52a3e39392fa4b1a725624594ae3047a0a01efb702",
+   "source_commit": "6f2782499",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        146,
+        223
+       ],
+       [
+        158,
+        223
+       ],
+       [
+        158,
+        243
+       ],
+       [
+        146,
+        243
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "2025d5ca891c92d6914fcf86365be1acf633d36cccb3418135e3a4a2ba83a47b"
+     }
+    }
+   ],
+   "result_sha256": {
+    "rooftop__folding_chairs_boxes.png": "c41a87836ef7511c21cc2320aad129a1d8b139892a8f200ded219b7a03c277b2",
+    "rooftop__folding_chairs_boxes_n.png": "f3b5f0ad928cb0941d60d2db8f0ffa6e1a646d161018453649649e7b36f26619"
+   }
+  },
+  "neon_market__ad_pillar": {
+   "texture": "art/environment/scene_props/neon_market/neon_market__ad_pillar.png",
+   "source_sha256": "2a1ec1d9258b330307f868c845ebc84ac63f1edbbf914ebbd4b1b841e2f59b11",
+   "source_commit": "47e28c37e",
+   "profile": "cylinder",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        27,
+        271
+       ],
+       [
+        80,
+        271
+       ],
+       [
+        80,
+        292
+       ],
+       [
+        27,
+        292
+       ]
+      ],
+      [
+       [
+        59,
+        238
+       ],
+       [
+        80,
+        238
+       ],
+       [
+        80,
+        257
+       ],
+       [
+        59,
+        257
+       ]
+      ]
+     ],
+     "smooth": true,
+     "across": "down",
+     "glow": true,
+     "record": {
+      "pixels_sha256": "d44f1468580974fa97873bff59a507b0e789ac9fa9ae2a1a77392e5de6722895"
+     }
+    }
+   ],
+   "result_sha256": {
+    "neon_market__ad_pillar.png": "c9a181d5b851308449ea91f643637b2a3db061dbc36881b83b3f2c54ca554060",
+    "neon_market__ad_pillar_glow.png": "198343825003049c20f6eadbb20ad830c98fb32ba2f881a5328cb4eacbd3462e",
+    "neon_market__ad_pillar_n.png": "75e71acbea114a70550e35201f7bb466177f790fb19ad3d5e07190ed00c4f17d"
+   }
+  },
+  "neon_market__permit_board": {
+   "texture": "art/environment/scene_props/neon_market/neon_market__permit_board.png",
+   "source_sha256": "dbd920473bf3a2f32a96a2700d378e32c330d81f1c97829bc362d57fa1ed5c59",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        147,
+        76
+       ],
+       [
+        158,
+        76
+       ],
+       [
+        158,
+        87
+       ],
+       [
+        147,
+        87
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "f1d13102c5e64b58c3541e8ed7ac9a66fb146892350bf79a815fc5bfcd41d35a"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        147,
+        92
+       ],
+       [
+        158,
+        92
+       ],
+       [
+        158,
+        101
+       ],
+       [
+        147,
+        101
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "b2182da4aa46335f5b4321be3228cf948831b9213fe846bb75732f63f26c7aae"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        147,
+        110
+       ],
+       [
+        159,
+        110
+       ],
+       [
+        159,
+        119
+       ],
+       [
+        147,
+        119
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "d598b0e4bd17f62ac375694db05b7946433d8befd84989b6b222585848f50d12"
+     }
+    },
+    {
+     "name": "text_4",
+     "polys": [
+      [
+       [
+        147,
+        124
+       ],
+       [
+        159,
+        124
+       ],
+       [
+        159,
+        133
+       ],
+       [
+        147,
+        133
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "7db5de91ffac3978534eefdf1bdfd11027041b4f46cc6e05589a7174a8ef2a21"
+     }
+    },
+    {
+     "name": "text_5",
+     "polys": [
+      [
+       [
+        147,
+        138
+       ],
+       [
+        159,
+        138
+       ],
+       [
+        159,
+        147
+       ],
+       [
+        147,
+        147
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "9c7a259b8a9ee4f34b5eeceb32f53756d2bc9b36ce5021e9484353a1c2508473"
+     }
+    },
+    {
+     "name": "text_6",
+     "polys": [
+      [
+       [
+        147,
+        152
+       ],
+       [
+        159,
+        152
+       ],
+       [
+        159,
+        160
+       ],
+       [
+        147,
+        160
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "4337e844b7c082b7acea84ea6a45aaff911f2621a65c1675b30c5e7565e1d97b"
+     }
+    },
+    {
+     "name": "text_7",
+     "polys": [
+      [
+       [
+        147,
+        165
+       ],
+       [
+        159,
+        165
+       ],
+       [
+        159,
+        174
+       ],
+       [
+        147,
+        174
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "383e20c1dd8bceede5e8fa0ff01ae2bf39b3c87f8f7a7b0743e799a912182114"
+     }
+    },
+    {
+     "name": "text_8",
+     "polys": [
+      [
+       [
+        147,
+        179
+       ],
+       [
+        159,
+        179
+       ],
+       [
+        159,
+        188
+       ],
+       [
+        147,
+        188
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "fb8f85b7173495044ddcb976e4cdd9b74ab94dbac910b7792168f8549cbc0c22"
+     }
+    }
+   ],
+   "result_sha256": {
+    "neon_market__permit_board.png": "aba75a18d895c582ff4a6f7fdd37ad7aaaa1a733545b15007a1b319ab3aeffb8",
+    "neon_market__permit_board_n.png": "c730a9737016adcdfb62de8314a521458d4a73e19e4e6bfa10e986863c0591a9"
+   }
+  },
+  "neon_market__produce_stall": {
+   "texture": "art/environment/scene_props/neon_market/neon_market__produce_stall.png",
+   "source_sha256": "a6d995fac446b98a8903293028f6bd439bf04ce5a91e749aced77c586e6303ee",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        104,
+        180
+       ],
+       [
+        160,
+        180
+       ],
+       [
+        160,
+        228
+       ],
+       [
+        122,
+        228
+       ],
+       [
+        122,
+        217
+       ],
+       [
+        104,
+        215
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 22,
+      "strength": 0.75
+     },
+     "unlit": true,
+     "record": {
+      "words": 6,
+      "pixels_sha256": "4cbca7cc2aa4e53d301a721460fe0fcff986a9f81c79111ca75aeabd020d2d02"
+     }
+    }
+   ],
+   "result_sha256": {
+    "neon_market__produce_stall.png": "b284c098382ab093cfd4b11c7f2b55af481872685687525fb8cbea6c4ac1d3c9",
+    "neon_market__produce_stall_glow.png": "209e2a4dcae61b0817a97d1758f6aaa4f64c8d33b62d97db15a58515fba71aa0",
+    "neon_market__produce_stall_n.png": "e7a4f6ee8e2b6378c1eafafbde41430b0e30de77646e3e1857d5f48516bf37df"
+   }
+  },
+  "neon_market__tea_urn": {
+   "texture": "art/environment/scene_props/neon_market/neon_market__tea_urn.png",
+   "source_sha256": "c609167809d85e39cb9c58338714c86865c8089dac4341ed688fb9a4b75a56fc",
+   "source_commit": "47e28c37e",
+   "normal_drift": true,
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        18,
+        102
+       ],
+       [
+        39,
+        102
+       ],
+       [
+        39,
+        140
+       ],
+       [
+        18,
+        140
+       ]
+      ]
+     ],
+     "fill": 60,
+     "record": {
+      "pixels_sha256": "fc9a26fc62012ed870677a2ec696ed99c15d12e51ef23a4bfae1ea4351bcdfda"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       104,
+       92,
+       92
+      ],
+      "width": 1.7,
+      "strength": 0.75,
+      "wave": 0.6,
+      "lines": [
+       [
+        24.5,
+        104,
+        24,
+        137
+       ],
+       [
+        32.5,
+        103,
+        32,
+        138
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "830a7dee13193c9f2f1eb35ad09502366347da1fd153516b4f2be610234766ac"
+     }
+    }
+   ],
+   "result_sha256": {
+    "neon_market__tea_urn.png": "161e4186c2944cd7d361dd9241d43bfbd0417b1ada49e20046faaa2b7f505b23",
+    "neon_market__tea_urn_n.png": "3efdf740945c80e142cc719527cd85b7b10bb48fa310ef8b864f95543db6a809"
+   }
+  },
+  "neon_market__tv_stack_stall": {
+   "texture": "art/environment/scene_props/neon_market/neon_market__tv_stack_stall.png",
+   "source_sha256": "507e6f42724bd455b1be51f518c28a4158f1f01b17fa465438c879f3d08354d6",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        104,
+        79
+       ],
+       [
+        127,
+        79
+       ],
+       [
+        127,
+        95
+       ],
+       [
+        104,
+        95
+       ]
+      ],
+      [
+       [
+        107,
+        149
+       ],
+       [
+        129,
+        149
+       ],
+       [
+        129,
+        166
+       ],
+       [
+        107,
+        166
+       ]
+      ],
+      [
+       [
+        103,
+        212
+       ],
+       [
+        122,
+        212
+       ],
+       [
+        122,
+        228
+       ],
+       [
+        103,
+        228
+       ]
+      ],
+      [
+       [
+        109,
+        280
+       ],
+       [
+        127,
+        280
+       ],
+       [
+        127,
+        300
+       ],
+       [
+        109,
+        300
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 20,
+      "gap": 4,
+      "strength": 0.8
+     },
+     "record": {
+      "words": 9,
+      "pixels_sha256": "a98abbd019e654c614d585081425ba91e2636b54961145571b919d757b0b4dad"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        143,
+        62
+       ],
+       [
+        161,
+        62
+       ],
+       [
+        161,
+        69
+       ],
+       [
+        143,
+        69
+       ]
+      ]
+     ],
+     "smooth": true,
+     "glow": true,
+     "record": {
+      "pixels_sha256": "6b3abefdb080e512a447f2d1f59ba0d7c064e77bd504e94b8f4ae6c54da8e06b"
+     }
+    }
+   ],
+   "result_sha256": {
+    "neon_market__tv_stack_stall.png": "47945967248c805d51fe12c5df91eddc009fd4909e7dd419f70817fe761b4177",
+    "neon_market__tv_stack_stall_glow.png": "34f966bc2bf946205e355b9b63f6c215515ec1574cc3b71029b6840e4ec9c5e1",
+    "neon_market__tv_stack_stall_n.png": "58a9dfdf0272ed9f3d13127dbefc6cbf3bcfb6f228da1591d3020c6ab808089d"
+   }
+  },
+  "accounting_lobby__contract_stand": {
+   "texture": "art/environment/scene_props/accounting_lobby/accounting_lobby__contract_stand.png",
+   "source_sha256": "ac8ae6b1aa0d834d4ff7eb88be075f137cfcef43ab6e96bcca116f4404d2b2c3",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        45,
+        109
+       ],
+       [
+        66,
+        109
+       ],
+       [
+        66,
+        117
+       ],
+       [
+        45,
+        117
+       ]
+      ],
+      [
+       [
+        101,
+        109
+       ],
+       [
+        116,
+        109
+       ],
+       [
+        116,
+        117
+       ],
+       [
+        101,
+        117
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 14,
+      "flat": true
+     },
+     "record": {
+      "words": 2,
+      "pixels_sha256": "fd011ca663d164e0ab41f4cfaedced824ab4d744ae194c653230c090f7e9360e"
+     }
+    }
+   ],
+   "result_sha256": {
+    "accounting_lobby__contract_stand.png": "8aa1c1674a88e6393c3aed313649741ddbe538c6ff9bea48a3d6a874a5bd2f12",
+    "accounting_lobby__contract_stand_n.png": "0fd2507fc9420283758ecb7d73a6d53c6843d7bc9479a13999d2013c6fd1ff79"
+   }
+  },
+  "ali_kitchen__recipe_notes": {
+   "texture": "art/environment/scene_props/ali_kitchen/ali_kitchen__recipe_notes.png",
+   "source_sha256": "74e869aaa9f76ffab96fafda10ef512f9ebe027295326a8a340719d5de18d4cf",
+   "source_commit": "47e28c37e",
+   "profile": "flat",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        21,
+        43
+       ],
+       [
+        71,
+        34
+       ],
+       [
+        72,
+        49
+       ],
+       [
+        24,
+        55
+       ]
+      ]
+     ],
+     "fill": 45,
+     "record": {
+      "pixels_sha256": "4478a26ce6dfbc6305960428c02833db37b2dbfe6c842a46f367eff36a757c01"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        22,
+        191
+       ],
+       [
+        58,
+        184
+       ],
+       [
+        62,
+        216
+       ],
+       [
+        26,
+        226
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 20,
+      "reach": 9,
+      "strength": 0.8,
+      "flat": true
+     },
+     "record": {
+      "words": 4,
+      "pixels_sha256": "1b611d65828543604a5157bc7c761cda4731a09e7dcfc341de0ec03affcdec93"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        62,
+        187
+       ],
+       [
+        65,
+        186
+       ],
+       [
+        68,
+        206
+       ],
+       [
+        65,
+        207
+       ]
+      ]
+     ],
+     "fill": 70,
+     "record": {
+      "pixels_sha256": "d379a802aa8b5f2f4ea926f8374549c7b68820c63759573cde70f881457f9f8d"
+     }
+    },
+    {
+     "name": "text_4",
+     "polys": [
+      [
+       [
+        71,
+        189
+       ],
+       [
+        75,
+        188
+       ],
+       [
+        78,
+        210
+       ],
+       [
+        74,
+        211
+       ]
+      ]
+     ],
+     "fill": 35,
+     "record": {
+      "pixels_sha256": "c1a34cf42f7f9a306c049491da449069c1734f3f22c0c0aba7f14b542a3cdaf2"
+     }
+    },
+    {
+     "name": "text_5",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       235,
+       205,
+       195
+      ],
+      "width": 1.4,
+      "strength": 0.7,
+      "wave": 0.3,
+      "lines": [
+       [
+        73,
+        190,
+        76,
+        209
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "dfc86fd9142e5bdf1c6a9e50dcbd828ad39b5eaa83c9c2d75e53e1ad8b5d5f56"
+     }
+    }
+   ],
+   "result_sha256": {
+    "ali_kitchen__recipe_notes.png": "b9b36a7a14febfba53a0782a4c269c70a1488801974f28384e36bcf6311fd9fc",
+    "ali_kitchen__recipe_notes_n.png": "c1e0026f63648152f14bb2effba4870f788505b371245249e885b42edf9bb069"
+   }
+  },
+  "dawn_noodle_stall__noodle_bowls_table": {
+   "texture": "art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_bowls_table.png",
+   "source_sha256": "9bfd1b58b88e8e2670b023d9c909b8bb72963d832cd971646fd4cd12e74b5b53",
+   "source_commit": "47e28c37e",
+   "normal_drift": true,
+   "profile": "flat",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        615,
+        266
+       ],
+       [
+        638,
+        266
+       ],
+       [
+        638,
+        283
+       ],
+       [
+        615,
+        283
+       ]
+      ],
+      [
+       [
+        642,
+        225
+       ],
+       [
+        659,
+        225
+       ],
+       [
+        659,
+        260
+       ],
+       [
+        642,
+        260
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "9e0e530398544bea2fb2467ee59b2a2807cc37ec6e1b7faafab152229333424f"
+     }
+    }
+   ],
+   "result_sha256": {
+    "dawn_noodle_stall__noodle_bowls_table.png": "7b7999c1770478035021a762c933b354efc0ed283de0c0fd2e6d863f4e1eedd9",
+    "dawn_noodle_stall__noodle_bowls_table_n.png": "0c7cf0d6f3e08ac87fe21318d83378cf8f035d8dcbb13ae15dc319015b2509fd"
+   }
+  },
+  "dawn_noodle_stall__noodle_table_empty_stage": {
+   "texture": "art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_table_empty_stage.png",
+   "source_sha256": "a17d196e19a6f1acfa05336f76383c7012b54b8d61ae29676e05f2767ff150dc",
+   "source_commit": "47e28c37e",
+   "normal_drift": true,
+   "profile": "flat",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        615,
+        266
+       ],
+       [
+        638,
+        266
+       ],
+       [
+        638,
+        283
+       ],
+       [
+        615,
+        283
+       ]
+      ],
+      [
+       [
+        642,
+        225
+       ],
+       [
+        659,
+        225
+       ],
+       [
+        659,
+        260
+       ],
+       [
+        642,
+        260
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "02b8cd44bbcdea18c7807cdecfdfa5ac34028a42946c3e293ea1d82dec8d53e4"
+     }
+    }
+   ],
+   "result_sha256": {
+    "dawn_noodle_stall__noodle_table_empty_stage.png": "1fe6fe5a40aeb81fb279aea6da464698eb69797b817a9f100b48cc756e14425d",
+    "dawn_noodle_stall__noodle_table_empty_stage_n.png": "54f0870bdb0a09dd7c17a0ffd3264ec084063635ba3580925b22a64c56068a36"
+   }
+  },
+  "dawn_noodle_stall__noodle_bowls_table_stage": {
+   "texture": "art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_bowls_table_stage.png",
+   "source_sha256": "632528e34972aa28385e8633f8673123d1fe08493f940bc358ea8e786f732c0c",
+   "source_commit": "47e28c37e",
+   "normal_drift": true,
+   "profile": "flat",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        615,
+        266
+       ],
+       [
+        638,
+        266
+       ],
+       [
+        638,
+        283
+       ],
+       [
+        615,
+        283
+       ]
+      ],
+      [
+       [
+        642,
+        225
+       ],
+       [
+        659,
+        225
+       ],
+       [
+        659,
+        260
+       ],
+       [
+        642,
+        260
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "37d56c3d14390d50e425b3c06807380dd26f2eca0fe3459f76321c0889dd7826"
+     }
+    }
+   ],
+   "result_sha256": {
+    "dawn_noodle_stall__noodle_bowls_table_stage.png": "0a7494bc0df22eb5b36c95702bc649bb44ae6ff76237c9e649a47519d21d7f64",
+    "dawn_noodle_stall__noodle_bowls_table_stage_n.png": "1461da0331b9ccf867f8e9f89bcb8ba665599a1540de7fc4089dc01dcf1b84ed"
+   }
+  },
+  "window_painted_front": {
+   "texture": "art/environment/scene_props/rent_window_contacts/window_painted_front.png",
+   "source_sha256": "da6e4dddc2e9bf37b3047663cfade296f11cff1f967f9b748446eac13f9f9d03",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        323,
+        32
+       ],
+       [
+        358,
+        32
+       ],
+       [
+        358,
+        76
+       ],
+       [
+        323,
+        76
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 14,
+      "strength": 0.8
+     },
+     "record": {
+      "words": 9,
+      "pixels_sha256": "04f5d74397dbc01dbd629e0defeb2d0458e199ccf20dfecd3a8b559b630946a0"
+     }
+    }
+   ],
+   "result_sha256": {
+    "window_painted_front.png": "f86e7d470a00876cf8e8dd76dd9c929c9c4ca84bd6bf6237257221c48e237e23"
+   }
+  },
+  "dock_warehouse__float_drum_crate": {
+   "texture": "art/environment/scene_props/dock_warehouse/dock_warehouse__float_drum_crate.png",
+   "source_sha256": "1e50576a3ebfa915ee7e9183266d1900cb79178bbd832fb9001c16917d5b5055",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        194,
+        115
+       ],
+       [
+        236,
+        115
+       ],
+       [
+        236,
+        133
+       ],
+       [
+        194,
+        133
+       ]
+      ]
+     ],
+     "copy_from": [
+      0,
+      -29
+     ],
+     "record": {
+      "pixels_sha256": "80f04de8794edd2d93998c5d76c015873888eb077aac35577042d8afb2b6632d"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        197,
+        139
+       ],
+       [
+        222,
+        139
+       ],
+       [
+        222,
+        151
+       ],
+       [
+        197,
+        151
+       ]
+      ]
+     ],
+     "copy_from": [
+      0,
+      14
+     ],
+     "record": {
+      "pixels_sha256": "944f211875a253393379c47daf922a46ac1e4e9d5fba821cd7a767011cc8e28b"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        252,
+        135
+       ],
+       [
+        260,
+        135
+       ],
+       [
+        260,
+        149
+       ],
+       [
+        252,
+        149
+       ]
+      ],
+      [
+       [
+        276,
+        116
+       ],
+       [
+        284,
+        116
+       ],
+       [
+        284,
+        129
+       ],
+       [
+        276,
+        129
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "631d9b0fc9dbdb959bf6780589ccbfc3f65acdd544af6dd73082816ff84ea218"
+     }
+    }
+   ],
+   "result_sha256": {
+    "dock_warehouse__float_drum_crate.png": "fc802142dcb672b31bcb3ec164187139eeba10fe87b462e05eb74d08e7874443",
+    "dock_warehouse__float_drum_crate_n.png": "8ce081c10f19d5a7854a1a1763f23f90b72b08cc269ca4c00c5a6719106bd748"
+   }
+  },
+  "dock_warehouse__wrapped_pallets": {
+   "texture": "art/environment/scene_props/dock_warehouse/dock_warehouse__wrapped_pallets.png",
+   "source_sha256": "556c92e050c42f4b6f4a477ca29599583b461cb935e577546b4c617b56b464d1",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        150,
+        1
+       ],
+       [
+        174,
+        1
+       ],
+       [
+        174,
+        9
+       ],
+       [
+        150,
+        9
+       ]
+      ]
+     ],
+     "copy_from": [
+      -30,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "83e32280e57c4484c626cd5c665f29f90de0b9c8d47dddd2db68d352d26dccfd"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        80,
+        40
+       ],
+       [
+        101,
+        40
+       ],
+       [
+        101,
+        55
+       ],
+       [
+        80,
+        55
+       ]
+      ]
+     ],
+     "copy_from": [
+      24,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "61891f02e60ef2c660215aabe78e72aa9f9e5b39aa94ff1430609e81f5c90597"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        127,
+        35
+       ],
+       [
+        153,
+        35
+       ],
+       [
+        153,
+        53
+       ],
+       [
+        127,
+        53
+       ]
+      ]
+     ],
+     "copy_from": [
+      -28,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "6929108ae31a1c63a4ae7ec4e814fa8634bc7e6a776d0801499f5ba5622a27cd"
+     }
+    },
+    {
+     "name": "text_4",
+     "polys": [
+      [
+       [
+        100,
+        72
+       ],
+       [
+        120,
+        72
+       ],
+       [
+        120,
+        89
+       ],
+       [
+        100,
+        89
+       ]
+      ]
+     ],
+     "copy_from": [
+      22,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "85cf57ede5e4034275969a5485ea1e8b06c4b451ebc0eda977f492bd4273b2ba"
+     }
+    },
+    {
+     "name": "text_5",
+     "polys": [
+      [
+       [
+        75,
+        126
+       ],
+       [
+        99,
+        126
+       ],
+       [
+        99,
+        144
+       ],
+       [
+        75,
+        144
+       ]
+      ]
+     ],
+     "copy_from": [
+      26,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "d274f7863b54edd7130f1ece72d7ac1ad37283610441c89b3cd6d54be342b4ac"
+     }
+    },
+    {
+     "name": "text_6",
+     "polys": [
+      [
+       [
+        145,
+        146
+       ],
+       [
+        168,
+        146
+       ],
+       [
+        168,
+        155
+       ],
+       [
+        145,
+        155
+       ]
+      ]
+     ],
+     "copy_from": [
+      0,
+      -20
+     ],
+     "record": {
+      "pixels_sha256": "5b0ae6c5d688972e7188754ad39b836de4f7b9f7571f1a487e7b91c60b9a54a9"
+     }
+    },
+    {
+     "name": "text_7",
+     "polys": [
+      [
+       [
+        247,
+        78
+       ],
+       [
+        267,
+        78
+       ],
+       [
+        267,
+        99
+       ],
+       [
+        247,
+        99
+       ]
+      ]
+     ],
+     "copy_from": [
+      -22,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "9b24ae70151dfd6a16672ea4a7df1bbc7365e77e5f73bd73a406bfe6b13c674f"
+     }
+    },
+    {
+     "name": "text_8",
+     "polys": [
+      [
+       [
+        280,
+        78
+       ],
+       [
+        309,
+        78
+       ],
+       [
+        309,
+        99
+       ],
+       [
+        280,
+        99
+       ]
+      ]
+     ],
+     "copy_from": [
+      -55,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "ad40b81fc9b043955784c130289a93cec4629c22bb3a8874b7dfbd5b23ff1ed5"
+     }
+    },
+    {
+     "name": "text_9",
+     "polys": [
+      [
+       [
+        241,
+        128
+       ],
+       [
+        263,
+        128
+       ],
+       [
+        263,
+        144
+       ],
+       [
+        241,
+        144
+       ]
+      ]
+     ],
+     "copy_from": [
+      25,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "3b398c250a2d64773f80e969b4e6c0628cd3c90c049dbf5c073db2317b11c577"
+     }
+    },
+    {
+     "name": "text_10",
+     "polys": [
+      [
+       [
+        67,
+        212
+       ],
+       [
+        93,
+        212
+       ],
+       [
+        93,
+        233
+       ],
+       [
+        67,
+        233
+       ]
+      ]
+     ],
+     "copy_from": [
+      28,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "7538405befed5bcf2ffe1effef697a43e41a7ce5bfd4f0f6a38cc2c29426c54e"
+     }
+    },
+    {
+     "name": "text_11",
+     "polys": [
+      [
+       [
+        221,
+        212
+       ],
+       [
+        241,
+        212
+       ],
+       [
+        241,
+        246
+       ],
+       [
+        221,
+        246
+       ]
+      ]
+     ],
+     "copy_from": [
+      25,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "3ee18254c1d4bf980b0e1ac3b05c52ef06ae69719b5f7ca49efeffdaf27dd15d"
+     }
+    },
+    {
+     "name": "text_12",
+     "polys": [
+      [
+       [
+        300,
+        210
+       ],
+       [
+        323,
+        210
+       ],
+       [
+        323,
+        233
+       ],
+       [
+        300,
+        233
+       ]
+      ]
+     ],
+     "copy_from": [
+      -25,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "9ef4f89eafc5d452fbfab16e3ca0635ae5aefc4cc0d6f853004229ac18bcf61f"
+     }
+    },
+    {
+     "name": "text_13",
+     "polys": [
+      [
+       [
+        64,
+        270
+       ],
+       [
+        80,
+        270
+       ],
+       [
+        80,
+        289
+       ],
+       [
+        64,
+        289
+       ]
+      ]
+     ],
+     "copy_from": [
+      20,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "e495123dbe21bce66b2056a6bfb58c03df79cdfdc07307e8ed443aa4ad022016"
+     }
+    },
+    {
+     "name": "text_14",
+     "polys": [
+      [
+       [
+        127,
+        280
+       ],
+       [
+        139,
+        280
+       ],
+       [
+        139,
+        297
+       ],
+       [
+        127,
+        297
+       ]
+      ]
+     ],
+     "copy_from": [
+      -16,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "540151416aa5e19711bf28a41bcaff2e0a83d334eb0fd8e608f4f7d027d73873"
+     }
+    },
+    {
+     "name": "text_15",
+     "polys": [
+      [
+       [
+        189,
+        270
+       ],
+       [
+        205,
+        270
+       ],
+       [
+        205,
+        283
+       ],
+       [
+        189,
+        283
+       ]
+      ]
+     ],
+     "copy_from": [
+      18,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "c9ad7c4c2c80da00677d55f59ed3b24c8d40f9f41828d0c713794e4c04cd2788"
+     }
+    },
+    {
+     "name": "text_16",
+     "polys": [
+      [
+       [
+        245,
+        270
+       ],
+       [
+        267,
+        270
+       ],
+       [
+        267,
+        287
+       ],
+       [
+        245,
+        287
+       ]
+      ]
+     ],
+     "copy_from": [
+      24,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "4c37a4fa40b5265147e32108537a53d991cf9d4b5defabf5ac05a04e6f0865e3"
+     }
+    },
+    {
+     "name": "text_17",
+     "polys": [
+      [
+       [
+        277,
+        280
+       ],
+       [
+        329,
+        280
+       ],
+       [
+        329,
+        299
+       ],
+       [
+        277,
+        299
+       ]
+      ]
+     ],
+     "copy_from": [
+      -54,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "e36ef645d419b78ace96bca3d82e4b28e3e70c7dc05f535af253598ea47226c2"
+     }
+    },
+    {
+     "name": "text_18",
+     "polys": [
+      [
+       [
+        206,
+        24
+       ],
+       [
+        220,
+        24
+       ],
+       [
+        220,
+        33
+       ],
+       [
+        206,
+        33
+       ]
+      ]
+     ],
+     "copy_from": [
+      18,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "8551f0b86bf738b053cff6264a13ae9f1354bc8628d225cff8811058472dfed5"
+     }
+    },
+    {
+     "name": "text_19",
+     "polys": [
+      [
+       [
+        126,
+        22
+       ],
+       [
+        147,
+        22
+       ],
+       [
+        147,
+        32
+       ],
+       [
+        126,
+        32
+       ]
+      ]
+     ],
+     "copy_from": [
+      22,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "53a62f5d32b30cd58b4d5b0f5eb7587db37ac0e945029e3cc97417891c2cc37d"
+     }
+    },
+    {
+     "name": "text_20",
+     "polys": [
+      [
+       [
+        92,
+        286
+       ],
+       [
+        113,
+        286
+       ],
+       [
+        113,
+        297
+       ],
+       [
+        92,
+        297
+       ]
+      ]
+     ],
+     "copy_from": [
+      22,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "13a9e5e54de20995764f9441a392d15e8253a0e4fba3aa513b48a37497f5f1c2"
+     }
+    },
+    {
+     "name": "text_21",
+     "polys": [
+      [
+       [
+        305,
+        1
+       ],
+       [
+        318,
+        1
+       ],
+       [
+        318,
+        9
+       ],
+       [
+        305,
+        9
+       ]
+      ]
+     ],
+     "copy_from": [
+      -15,
+      0
+     ],
+     "record": {
+      "pixels_sha256": "26d8f90bec0fe65acf42e1b25cace55f68280ebd4f77be1a0f2968dfbb177449"
+     }
+    },
+    {
+     "name": "text_22",
+     "polys": [
+      [
+       [
+        10,
+        314
+       ],
+       [
+        25,
+        314
+       ],
+       [
+        25,
+        327
+       ],
+       [
+        10,
+        327
+       ]
+      ],
+      [
+       [
+        154,
+        314
+       ],
+       [
+        169,
+        314
+       ],
+       [
+        169,
+        327
+       ],
+       [
+        154,
+        327
+       ]
+      ],
+      [
+       [
+        187,
+        314
+       ],
+       [
+        203,
+        314
+       ],
+       [
+        203,
+        327
+       ],
+       [
+        187,
+        327
+       ]
+      ],
+      [
+       [
+        323,
+        314
+       ],
+       [
+        346,
+        314
+       ],
+       [
+        346,
+        327
+       ],
+       [
+        323,
+        327
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 10,
+      "reach": 7,
+      "line": 99,
+      "edge": 5,
+      "strength": 0.0
+     },
+     "record": {
+      "words": 6,
+      "pixels_sha256": "e8a73c5e5b42adaf5359a668f170f1b8e7f5823e1641924f2a81ec13ed4235ba"
+     }
+    },
+    {
+     "name": "text_23",
+     "polys": [
+      [
+       [
+        253,
+        38
+       ],
+       [
+        268,
+        38
+       ],
+       [
+        268,
+        50
+       ],
+       [
+        253,
+        50
+       ]
+      ]
+     ],
+     "fill": 35,
+     "record": {
+      "pixels_sha256": "8920549d5e4cb1a0df0fd23f04bd6300fdee35a76fae0b70c0300c0b0c2e8818"
+     }
+    }
+   ],
+   "result_sha256": {
+    "dock_warehouse__wrapped_pallets.png": "d2aeab181109d538b2ee1cfd8eefbca63237bacb41a2c886e9050d3234bf49ce",
+    "dock_warehouse__wrapped_pallets_n.png": "acd350297f78530ce0cd1754b5c37096778880438b38b7fa5e72c0258ad1e0e2"
+   }
+  },
+  "mezzanine__exhaust_fan": {
+   "texture": "art/environment/scene_props/mezzanine/mezzanine__exhaust_fan.png",
+   "source_sha256": "f717f1cd820e1bddccad86ad289627919ac8151d10aaab9f8e889e9f9b59ad7c",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        214,
+        227
+       ],
+       [
+        234,
+        227
+       ],
+       [
+        234,
+        233
+       ],
+       [
+        214,
+        233
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "9f62571adcf42e0f8279cb7e9b88b61651b11a96962f6225263a48277221d580"
+     }
+    }
+   ],
+   "result_sha256": {
+    "mezzanine__exhaust_fan.png": "3c4fb3c9c08df1e4987377d6335bee22e76d53e59b09dcb62e35862adcce91d9",
+    "mezzanine__exhaust_fan_n.png": "0187ee99d7514a0f16934f1f402cb5b4ddfb151ff214a7dd85eed649c04be7d0"
+   }
+  },
+  "yong_hideout__ledger_wall": {
+   "texture": "art/environment/scene_props/yong_hideout/yong_hideout__ledger_wall.png",
+   "source_sha256": "7e72782650b5fe6571e7015fda78560c2c16383aeb608bec510f5eb804d54921",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        74,
+        34
+       ],
+       [
+        104,
+        34
+       ],
+       [
+        104,
+        68
+       ],
+       [
+        74,
+        68
+       ]
+      ],
+      [
+       [
+        104,
+        34
+       ],
+       [
+        160,
+        34
+       ],
+       [
+        160,
+        66
+       ],
+       [
+        104,
+        66
+       ]
+      ],
+      [
+       [
+        188,
+        34
+       ],
+       [
+        218,
+        34
+       ],
+       [
+        218,
+        66
+       ],
+       [
+        188,
+        66
+       ]
+      ],
+      [
+       [
+        118,
+        102
+       ],
+       [
+        162,
+        102
+       ],
+       [
+        162,
+        140
+       ],
+       [
+        118,
+        140
+       ]
+      ],
+      [
+       [
+        170,
+        102
+       ],
+       [
+        232,
+        102
+       ],
+       [
+        232,
+        140
+       ],
+       [
+        170,
+        140
+       ]
+      ],
+      [
+       [
+        110,
+        98
+       ],
+       [
+        115,
+        98
+       ],
+       [
+        115,
+        142
+       ],
+       [
+        110,
+        142
+       ]
+      ],
+      [
+       [
+        81,
+        106
+       ],
+       [
+        101,
+        106
+       ],
+       [
+        101,
+        134
+       ],
+       [
+        81,
+        134
+       ]
+      ],
+      [
+       [
+        243,
+        105
+       ],
+       [
+        270,
+        105
+       ],
+       [
+        270,
+        146
+       ],
+       [
+        243,
+        146
+       ]
+      ],
+      [
+       [
+        34,
+        182
+       ],
+       [
+        56,
+        182
+       ],
+       [
+        56,
+        210
+       ],
+       [
+        34,
+        210
+       ]
+      ],
+      [
+       [
+        134,
+        178
+       ],
+       [
+        176,
+        178
+       ],
+       [
+        176,
+        214
+       ],
+       [
+        134,
+        214
+       ]
+      ],
+      [
+       [
+        188,
+        178
+       ],
+       [
+        214,
+        178
+       ],
+       [
+        214,
+        212
+       ],
+       [
+        188,
+        212
+       ]
+      ],
+      [
+       [
+        138,
+        256
+       ],
+       [
+        234,
+        256
+       ],
+       [
+        234,
+        302
+       ],
+       [
+        138,
+        302
+       ]
+      ],
+      [
+       [
+        240,
+        258
+       ],
+       [
+        264,
+        258
+       ],
+       [
+        264,
+        300
+       ],
+       [
+        240,
+        300
+       ]
+      ],
+      [
+       [
+        78,
+        342
+       ],
+       [
+        108,
+        342
+       ],
+       [
+        108,
+        376
+       ],
+       [
+        78,
+        376
+       ]
+      ],
+      [
+       [
+        122,
+        342
+       ],
+       [
+        186,
+        342
+       ],
+       [
+        186,
+        376
+       ],
+       [
+        122,
+        376
+       ]
+      ],
+      [
+       [
+        214,
+        342
+       ],
+       [
+        224,
+        342
+       ],
+       [
+        224,
+        370
+       ],
+       [
+        214,
+        370
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "edge": 3,
+      "strength": 0.0
+     },
+     "record": {
+      "words": 20,
+      "pixels_sha256": "f9040c1e3d5a3a3a43dea3bd7055c907f2a02d1aa42592eb6da0e6ec2a6a290e"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        177,
+        36
+       ],
+       [
+        188,
+        36
+       ],
+       [
+        188,
+        72
+       ],
+       [
+        177,
+        72
+       ]
+      ],
+      [
+       [
+        219,
+        32
+       ],
+       [
+        228,
+        32
+       ],
+       [
+        228,
+        52
+       ],
+       [
+        219,
+        52
+       ]
+      ],
+      [
+       [
+        164,
+        104
+       ],
+       [
+        170,
+        104
+       ],
+       [
+        170,
+        130
+       ],
+       [
+        164,
+        130
+       ]
+      ],
+      [
+       [
+        182,
+        262
+       ],
+       [
+        189,
+        262
+       ],
+       [
+        189,
+        288
+       ],
+       [
+        182,
+        288
+       ]
+      ],
+      [
+       [
+        204,
+        334
+       ],
+       [
+        214,
+        334
+       ],
+       [
+        214,
+        366
+       ],
+       [
+        204,
+        366
+       ]
+      ],
+      [
+       [
+        74,
+        34
+       ],
+       [
+        83,
+        34
+       ],
+       [
+        83,
+        62
+       ],
+       [
+        74,
+        62
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "light": true,
+      "strength": 0.0
+     },
+     "record": {
+      "words": 6,
+      "pixels_sha256": "e0e8c60a7f36bb6ba6cc72bc458d970516631d753bd337b033a646d28da1ab48"
+     }
+    }
+   ],
+   "result_sha256": {
+    "yong_hideout__ledger_wall.png": "904c93589913ff8dc2b7ca830570102037c9840786547e5b35a3f424dd574b3c",
+    "yong_hideout__ledger_wall_n.png": "a3d321a5eff146a3cc58fb959111cd0d4db5cb4936b80f133de0af2a16bcee22"
+   }
+  },
+  "yong_hideout__money_sacks": {
+   "texture": "art/environment/scene_props/yong_hideout/yong_hideout__money_sacks.png",
+   "source_sha256": "c3b28d9be0a42aff612d83d0d280a85fe70b6fba3ca443d3f907eab202993293",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        67,
+        93
+       ],
+       [
+        95,
+        95
+       ],
+       [
+        94,
+        102
+       ],
+       [
+        66,
+        101
+       ]
+      ]
+     ],
+     "fill": 70,
+     "record": {
+      "pixels_sha256": "3ddee07e7b0d5520ff2d59f75b90e954723be3e43bccce2755fc0bba16cafe62"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        65,
+        104
+       ],
+       [
+        89,
+        106
+       ],
+       [
+        87,
+        114
+       ],
+       [
+        63,
+        112
+       ]
+      ]
+     ],
+     "fill": 70,
+     "record": {
+      "pixels_sha256": "11dffb1e489f99d0d42c82666a1e1979d41005aeb32c79e17853ffcdd6d3b624"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        62,
+        115
+       ],
+       [
+        86,
+        117
+       ],
+       [
+        84,
+        124
+       ],
+       [
+        61,
+        122
+       ]
+      ]
+     ],
+     "fill": 70,
+     "record": {
+      "pixels_sha256": "d2d18cd07f76088b33bd4ae209b5793a33fb90606c298ac04e54b61f7d216403"
+     }
+    },
+    {
+     "name": "text_4",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       92,
+       72,
+       56
+      ],
+      "width": 1.6,
+      "strength": 0.75,
+      "wave": 0.6,
+      "lines": [
+       [
+        70,
+        97,
+        92,
+        99
+       ],
+       [
+        67,
+        108,
+        86,
+        110
+       ],
+       [
+        65,
+        118,
+        83,
+        120
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "2450cc21d46c719e4852863a1e656288063e414fea914e85930273e2e436e10b"
+     }
+    }
+   ],
+   "result_sha256": {
+    "yong_hideout__money_sacks.png": "e0fb9b73d314247c40c970e5fb806270ea27c74870b2d83879241921b61b9bb8",
+    "yong_hideout__money_sacks_n.png": "c8eaada17a0e5c6cd113da28ef493e59a766254cf385a40929f6749dab38a388"
+   }
+  },
+  "mezzanine__abandoned_cart": {
+   "texture": "art/environment/scene_props/mezzanine/mezzanine__abandoned_cart.png",
+   "source_sha256": "83b5b1b4de23d2aefd24554b0bc2961680dc4b13b60d34a1015e6e34d466743c",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        423,
+        212
+       ],
+       [
+        439,
+        212
+       ],
+       [
+        439,
+        221
+       ],
+       [
+        423,
+        221
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "e8172166fc488f25bf2985695561492b43148b20fca7a60773654d44e1b02020"
+     }
+    }
+   ],
+   "result_sha256": {
+    "mezzanine__abandoned_cart.png": "c0e3dd12ffd6ed1d25e602129d0b38663b6150a178fbd49230853b910417b587",
+    "mezzanine__abandoned_cart_n.png": "a1fc78e42ad4f756a79e6fd591febb5c8b5f0e55eaa9d71d07b8856559dcb0b9"
+   }
+  },
+  "weapon_mounts__cart_deck": {
+   "texture": "art/environment/scene_props/weapon_mounts/weapon_mounts__cart_deck.png",
+   "source_sha256": "94d28361d54fff2ba98e4eea8949ebd2bd43088f0b3d79edcc6e267bd10b227b",
+   "source_commit": "47e28c37e",
+   "normal_drift": true,
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        423,
+        50
+       ],
+       [
+        439,
+        50
+       ],
+       [
+        439,
+        59
+       ],
+       [
+        423,
+        59
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "b7c25a57425edf2089f141ffb7c9875aa637bbca39ed61ff74ff52c79288231b"
+     }
+    }
+   ],
+   "result_sha256": {
+    "weapon_mounts__cart_deck.png": "ce5bb614a60809b7df276dd9f5a1134c64960d8219934aa727cffcbdf7116f93",
+    "weapon_mounts__cart_deck_n.png": "085d243d6cdd4fde542ab503d9f45550bdb871c5d0f5e38f5933431d12717d75"
+   }
+  },
+  "dock_warehouse__bridge_lever": {
+   "texture": "art/environment/scene_props/dock_warehouse/dock_warehouse__bridge_lever.png",
+   "source_sha256": "eab512b31e3a35bd59c1fd4820eeeb286ab998dcab69415b0a15264732daca8d",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        56,
+        210
+       ],
+       [
+        62,
+        210
+       ],
+       [
+        62,
+        218
+       ],
+       [
+        56,
+        218
+       ]
+      ],
+      [
+       [
+        69,
+        199
+       ],
+       [
+        76,
+        199
+       ],
+       [
+        76,
+        208
+       ],
+       [
+        69,
+        208
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "bb54f989c90a012fc3791ac9392a6b20969abc96d824669495c74a9b9433f1e9"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       40,
+       52,
+       80
+      ],
+      "width": 1.3,
+      "strength": 0.8,
+      "wave": 0,
+      "lines": [
+       [
+        59.5,
+        212,
+        59.5,
+        216
+       ],
+       [
+        71,
+        203,
+        75,
+        203
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "e7eb181505edce105ade78746a13254e52fb91593863ded2ae08b8da20bc4e93"
+     }
+    }
+   ],
+   "result_sha256": {
+    "dock_warehouse__bridge_lever.png": "3f6daa78710e9bcffec2ef70b350179300541850884194c522200a29af935222",
+    "dock_warehouse__bridge_lever_n.png": "47e387ed70547e7ce7fd5c5c9d3dcc970f0bb85a7b435eb3d66a762796e87086"
+   }
+  },
+  "yong_hideout__ledger_cabinet": {
+   "texture": "art/environment/scene_props/yong_hideout/yong_hideout__ledger_cabinet.png",
+   "source_sha256": "631149f4946defeeb26275d1cee9a8324b2a9007270f0c351ac2353aaf6ce1fc",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        67,
+        52
+       ],
+       [
+        83,
+        52
+       ],
+       [
+        83,
+        61
+       ],
+       [
+        67,
+        61
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.6,
+      "flat": true
+     },
+     "record": {
+      "words": 2,
+      "pixels_sha256": "5d673152f4b9c2a568f6451017dae6e8a71404b1c1e4aae1fd01caf6c06144d7"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        69,
+        67
+       ],
+       [
+        84,
+        67
+       ],
+       [
+        84,
+        75
+       ],
+       [
+        69,
+        75
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.6,
+      "flat": true
+     },
+     "record": {
+      "words": 1,
+      "pixels_sha256": "4cd0060a8bc87f2f26bc0ad35bbf77959bd73c8d1c428cf4c8a0f846d9d517d9"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        70,
+        80
+       ],
+       [
+        84,
+        80
+       ],
+       [
+        84,
+        88
+       ],
+       [
+        70,
+        88
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.6,
+      "flat": true
+     },
+     "record": {
+      "words": 2,
+      "pixels_sha256": "c479058fc35c1c347fbb9edea9a47a57fe5f50ba545f8991c89fdc97aa4afd5c"
+     }
+    },
+    {
+     "name": "text_4",
+     "polys": [
+      [
+       [
+        70,
+        117
+       ],
+       [
+        86,
+        117
+       ],
+       [
+        86,
+        127
+       ],
+       [
+        70,
+        127
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.6,
+      "flat": true
+     },
+     "record": {
+      "words": 1,
+      "pixels_sha256": "d8fa6dee9c416ca0766d722fd5596c847d8c5ec79426808b39df4e8e02dd556d"
+     }
+    },
+    {
+     "name": "text_5",
+     "polys": [
+      [
+       [
+        73,
+        130
+       ],
+       [
+        85,
+        130
+       ],
+       [
+        85,
+        141
+       ],
+       [
+        73,
+        141
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.6,
+      "flat": true
+     },
+     "record": {
+      "words": 4,
+      "pixels_sha256": "3651f0716c99f7e6656bf3682ac8a19024167ae2fc4d9a5539f2e0f19af8f865"
+     }
+    },
+    {
+     "name": "text_6",
+     "polys": [
+      [
+       [
+        70,
+        170
+       ],
+       [
+        86,
+        170
+       ],
+       [
+        86,
+        179
+       ],
+       [
+        70,
+        179
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.6,
+      "flat": true
+     },
+     "record": {
+      "words": 1,
+      "pixels_sha256": "aaf1c8ea3eead97ed3ef1be8a77b171662eda58d67d3103bd9aac104a7b3921d"
+     }
+    },
+    {
+     "name": "text_7",
+     "polys": [
+      [
+       [
+        64,
+        183
+       ],
+       [
+        80,
+        183
+       ],
+       [
+        80,
+        191
+       ],
+       [
+        64,
+        191
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.6,
+      "flat": true
+     },
+     "record": {
+      "words": 3,
+      "pixels_sha256": "81902a9974c7f08d2d28f70d880b38925f1e60cdb33f91a351262e83e19cab0d"
+     }
+    },
+    {
+     "name": "text_8",
+     "polys": [
+      [
+       [
+        75,
+        194
+       ],
+       [
+        86,
+        194
+       ],
+       [
+        86,
+        202
+       ],
+       [
+        75,
+        202
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.6,
+      "flat": true
+     },
+     "record": {
+      "words": 3,
+      "pixels_sha256": "9a0cf1bb9a0dc199fd6b6c75fefa806626213c11a97273b68f8469cf72ed72e1"
+     }
+    },
+    {
+     "name": "text_9",
+     "polys": [
+      [
+       [
+        75,
+        204
+       ],
+       [
+        86,
+        204
+       ],
+       [
+        86,
+        212
+       ],
+       [
+        75,
+        212
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.6,
+      "flat": true
+     },
+     "record": {
+      "words": 1,
+      "pixels_sha256": "5042ba1b720aa3a8ddf8f9e4d2253d48f10d46244981e873af7f3c245f5e50ec"
+     }
+    },
+    {
+     "name": "text_10",
+     "polys": [
+      [
+       [
+        164,
+        50
+       ],
+       [
+        180,
+        50
+       ],
+       [
+        180,
+        57
+       ],
+       [
+        164,
+        57
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.6,
+      "flat": true
+     },
+     "record": {
+      "words": 2,
+      "pixels_sha256": "15c37df21639d1051be1e14226e2a15a1d9f920e17ca1ede373184b2f2c7e14d"
+     }
+    },
+    {
+     "name": "text_11",
+     "polys": [
+      [
+       [
+        164,
+        64
+       ],
+       [
+        179,
+        64
+       ],
+       [
+        179,
+        73
+       ],
+       [
+        164,
+        73
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.6,
+      "flat": true
+     },
+     "record": {
+      "words": 2,
+      "pixels_sha256": "2532263ca501f1de72652b74ce477bc08f473975f2cd79ca5d90c309103855a0"
+     }
+    },
+    {
+     "name": "text_12",
+     "polys": [
+      [
+       [
+        166,
+        79
+       ],
+       [
+        180,
+        79
+       ],
+       [
+        180,
+        89
+       ],
+       [
+        166,
+        89
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.6,
+      "flat": true
+     },
+     "record": {
+      "words": 3,
+      "pixels_sha256": "6b258fba0614ac95e501e673703c66e4e15bfb5ff35ef79fd784fb7aee1cd5ba"
+     }
+    },
+    {
+     "name": "text_13",
+     "polys": [
+      [
+       [
+        161,
+        171
+       ],
+       [
+        177,
+        171
+       ],
+       [
+        177,
+        181
+       ],
+       [
+        161,
+        181
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.6,
+      "flat": true
+     },
+     "record": {
+      "words": 3,
+      "pixels_sha256": "4312723b5e114847237d04ebc375361d6fc9babd2e9c0fcf87860c413e0c9180"
+     }
+    },
+    {
+     "name": "text_14",
+     "polys": [
+      [
+       [
+        162,
+        189
+       ],
+       [
+        180,
+        189
+       ],
+       [
+        180,
+        199
+       ],
+       [
+        162,
+        199
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.6,
+      "flat": true
+     },
+     "record": {
+      "words": 2,
+      "pixels_sha256": "f4e6348aefdd173f74a5e79a64343f77eaa022f673a022b697c10419be779381"
+     }
+    },
+    {
+     "name": "text_15",
+     "polys": [
+      [
+       [
+        165,
+        209
+       ],
+       [
+        180,
+        209
+       ],
+       [
+        180,
+        217
+       ],
+       [
+        165,
+        217
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.6,
+      "flat": true
+     },
+     "record": {
+      "words": 2,
+      "pixels_sha256": "46a7648118014e09d81a41112ac0036df88acc92a99d5a336dc0d995ebf4b4c8"
+     }
+    },
+    {
+     "name": "text_16",
+     "polys": [
+      [
+       [
+        162,
+        250
+       ],
+       [
+        178,
+        250
+       ],
+       [
+        178,
+        259
+       ],
+       [
+        162,
+        259
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.6,
+      "flat": true
+     },
+     "record": {
+      "words": 3,
+      "pixels_sha256": "c9b0ae5e02913a313c1030dbeb0a46582930ec13e2d0cef43686d3512c12faa6"
+     }
+    },
+    {
+     "name": "text_17",
+     "polys": [
+      [
+       [
+        165,
+        268
+       ],
+       [
+        182,
+        268
+       ],
+       [
+        182,
+        277
+       ],
+       [
+        165,
+        277
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.6,
+      "flat": true
+     },
+     "record": {
+      "words": 1,
+      "pixels_sha256": "118d814fb8d1ce67398b1be066143918fbf9642b0fb007d89ffacc86f73f3284"
+     }
+    },
+    {
+     "name": "text_18",
+     "polys": [
+      [
+       [
+        161,
+        280
+       ],
+       [
+        181,
+        280
+       ],
+       [
+        181,
+        290
+       ],
+       [
+        161,
+        290
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 9,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.6,
+      "flat": true
+     },
+     "record": {
+      "words": 2,
+      "pixels_sha256": "7c6d817b765f21ea124392b310af1af244ff4c8c2b9250c94f2f5a696b32c2cb"
+     }
+    },
+    {
+     "name": "text_19",
+     "polys": [
+      [
+       [
+        41,
+        244
+       ],
+       [
+        47,
+        244
+       ],
+       [
+        47,
+        260
+       ],
+       [
+        41,
+        260
+       ]
+      ],
+      [
+       [
+        51,
+        244
+       ],
+       [
+        57,
+        244
+       ],
+       [
+        57,
+        260
+       ],
+       [
+        51,
+        260
+       ]
+      ],
+      [
+       [
+        62,
+        244
+       ],
+       [
+        66,
+        244
+       ],
+       [
+        66,
+        260
+       ],
+       [
+        62,
+        260
+       ]
+      ],
+      [
+       [
+        73,
+        252
+       ],
+       [
+        81,
+        252
+       ],
+       [
+        81,
+        264
+       ],
+       [
+        73,
+        264
+       ]
+      ],
+      [
+       [
+        88,
+        246
+       ],
+       [
+        93,
+        246
+       ],
+       [
+        93,
+        259
+       ],
+       [
+        88,
+        259
+       ]
+      ],
+      [
+       [
+        142,
+        121
+       ],
+       [
+        153,
+        121
+       ],
+       [
+        153,
+        130
+       ],
+       [
+        142,
+        130
+       ]
+      ],
+      [
+       [
+        168,
+        122
+       ],
+       [
+        175,
+        122
+       ],
+       [
+        175,
+        130
+       ],
+       [
+        168,
+        130
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 8,
+      "reach": 5,
+      "line": 99,
+      "strength": 0.0
+     },
+     "record": {
+      "words": 13,
+      "pixels_sha256": "358c455bd46c20c91981ef2f8b54a6fee949db35b792e3503ef089c91709d487"
+     }
+    },
+    {
+     "name": "text_20",
+     "polys": [
+      [
+       [
+        192,
+        104
+       ],
+       [
+        199,
+        104
+       ],
+       [
+        199,
+        122
+       ],
+       [
+        192,
+        122
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 10,
+      "reach": 5,
+      "line": 99,
+      "light": true,
+      "strength": 0.0
+     },
+     "record": {
+      "words": 4,
+      "pixels_sha256": "40be62a26aa4e36916453e79d97ffa7643d4998619ab4a49adb92343ac5072ab"
+     }
+    }
+   ],
+   "result_sha256": {
+    "yong_hideout__ledger_cabinet.png": "582dcc49c4533c0c69621fee87352a2366af2810d305a670bcde80e6c1e30c31",
+    "yong_hideout__ledger_cabinet_n.png": "62b87072248db404b8858d40cd7d2d4a36f515f29a04f790311f0cff7f585101"
+   }
+  },
+  "revival_room__steel_locker": {
+   "texture": "art/environment/scene_props/revival_room/revival_room__steel_locker.png",
+   "source_sha256": "4578430935dc0603fe7a894ad94b66c7e047b85bfb6563d15cebdd27cb5b0a3c",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        32,
+        180
+       ],
+       [
+        46,
+        180
+       ],
+       [
+        46,
+        188
+       ],
+       [
+        32,
+        188
+       ]
+      ]
+     ],
+     "fill": 70,
+     "record": {
+      "pixels_sha256": "e54e696765e4be9003bdb06ca9299746812aa9a930ab8c77f91f47c65081a489"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        152,
+        181
+       ],
+       [
+        163,
+        181
+       ],
+       [
+        163,
+        187
+       ],
+       [
+        152,
+        187
+       ]
+      ]
+     ],
+     "fill": 70,
+     "record": {
+      "pixels_sha256": "6686a198e56d501bb60f137684a1371889b4fa8e8f0f0942395885e7cdc5c422"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        34,
+        211
+       ],
+       [
+        41,
+        211
+       ],
+       [
+        41,
+        227
+       ],
+       [
+        34,
+        227
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "c8e642b666fe27fcc608513c73485e81d9ce5590b6301522f656d61dceb11268"
+     }
+    }
+   ],
+   "result_sha256": {
+    "revival_room__steel_locker.png": "7f70aca017b1b855e16c9cfb916c5e5cf361f7a408c77207758c2cb593c175a7",
+    "revival_room__steel_locker_n.png": "3729bae36a4cc1960d67bae84ce3fe6416f074df21c39c7a2e2551b81ef604f3"
+   }
+  },
+  "abandoned_factory__power_panel": {
+   "texture": "art/environment/scene_props/abandoned_factory/abandoned_factory__power_panel.png",
+   "source_sha256": "a266403397992c69fe4a21a10fc39553d8751ddcbb84f4f5573faac0a1461b27",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        70,
+        78
+       ],
+       [
+        190,
+        78
+       ],
+       [
+        190,
+        87
+       ],
+       [
+        70,
+        87
+       ]
+      ],
+      [
+       [
+        70,
+        133
+       ],
+       [
+        190,
+        133
+       ],
+       [
+        190,
+        142
+       ],
+       [
+        70,
+        142
+       ]
+      ],
+      [
+       [
+        70,
+        236
+       ],
+       [
+        190,
+        236
+       ],
+       [
+        190,
+        246
+       ],
+       [
+        70,
+        246
+       ]
+      ],
+      [
+       [
+        70,
+        289
+       ],
+       [
+        190,
+        289
+       ],
+       [
+        190,
+        299
+       ],
+       [
+        70,
+        299
+       ]
+      ],
+      [
+       [
+        199,
+        133
+       ],
+       [
+        211,
+        133
+       ],
+       [
+        211,
+        142
+       ],
+       [
+        199,
+        142
+       ]
+      ],
+      [
+       [
+        199,
+        236
+       ],
+       [
+        211,
+        236
+       ],
+       [
+        211,
+        246
+       ],
+       [
+        199,
+        246
+       ]
+      ],
+      [
+       [
+        199,
+        289
+       ],
+       [
+        211,
+        289
+       ],
+       [
+        211,
+        299
+       ],
+       [
+        199,
+        299
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 14,
+      "reach": 7,
+      "line": 9,
+      "strength": 0.0
+     },
+     "record": {
+      "words": 9,
+      "pixels_sha256": "1c6be1fae02d9ceadddab4d5f8aee010da7a9e027f3a6da80b694633c5234789"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        242,
+        95
+       ],
+       [
+        250,
+        95
+       ],
+       [
+        250,
+        103
+       ],
+       [
+        242,
+        103
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "e484dcd5c50761a02aaab68e830a50067ef7b3f87f88ce45934d9a4b09ccc696"
+     }
+    }
+   ],
+   "result_sha256": {
+    "abandoned_factory__power_panel.png": "2cd04cf8e3e11cf8050f78f82291a82739897e4fb06a8f480e398eaca6a00211",
+    "abandoned_factory__power_panel_n.png": "21c50cb6df8e728cc27c445fd739eecbd9c2b64106d5880fcb16f0a09e257fbd"
+   }
+  },
+  "clearwater__brochure_rack": {
+   "texture": "art/environment/scene_props/clearwater/clearwater__brochure_rack.png",
+   "source_sha256": "e6f544f306349fb94eb30ce175a50ae6bfd21fed9386f9625f18f80a9fc15300",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        102,
+        68
+       ],
+       [
+        150,
+        68
+       ],
+       [
+        150,
+        101
+       ],
+       [
+        102,
+        101
+       ]
+      ],
+      [
+       [
+        102,
+        104
+       ],
+       [
+        132,
+        104
+       ],
+       [
+        132,
+        112
+       ],
+       [
+        102,
+        112
+       ]
+      ],
+      [
+       [
+        102,
+        155
+       ],
+       [
+        150,
+        155
+       ],
+       [
+        150,
+        189
+       ],
+       [
+        102,
+        189
+       ]
+      ],
+      [
+       [
+        102,
+        192
+       ],
+       [
+        132,
+        192
+       ],
+       [
+        132,
+        200
+       ],
+       [
+        102,
+        200
+       ]
+      ],
+      [
+       [
+        98,
+        245
+       ],
+       [
+        142,
+        245
+       ],
+       [
+        142,
+        278
+       ],
+       [
+        98,
+        278
+       ]
+      ],
+      [
+       [
+        96,
+        282
+       ],
+       [
+        126,
+        282
+       ],
+       [
+        126,
+        290
+       ],
+       [
+        96,
+        290
+       ]
+      ]
+     ],
+     "scribble": {
+      "strength": 0.6
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        104,
+        55
+       ],
+       [
+        147,
+        55
+       ],
+       [
+        147,
+        65
+       ],
+       [
+        104,
+        65
+       ]
+      ],
+      [
+       [
+        104,
+        142
+       ],
+       [
+        147,
+        142
+       ],
+       [
+        147,
+        152
+       ],
+       [
+        104,
+        152
+       ]
+      ],
+      [
+       [
+        99,
+        232
+       ],
+       [
+        142,
+        232
+       ],
+       [
+        142,
+        242
+       ],
+       [
+        99,
+        242
+       ]
+      ]
+     ],
+     "smooth": true
+    },
+    {
+     "name": "text_3",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       60,
+       66,
+       84
+      ],
+      "width": 1.8,
+      "strength": 0.7,
+      "wave": 0.3,
+      "lines": [
+       [
+        108,
+        60,
+        117,
+        60
+       ],
+       [
+        121,
+        60,
+        142,
+        60
+       ],
+       [
+        107,
+        147.5,
+        116,
+        147.5
+       ],
+       [
+        120,
+        147.5,
+        142,
+        147.5
+       ],
+       [
+        102,
+        237,
+        111,
+        237
+       ],
+       [
+        115,
+        237,
+        136,
+        237
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "clearwater__sun_chart_notes": {
+   "texture": "art/environment/scene_props/clearwater/clearwater__sun_chart_notes.png",
+   "source_sha256": "e208acaf345cf3c5253694f9ddf144c17d2fa7fb710229e83777425707c9ede8",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        46,
+        38
+       ],
+       [
+        76,
+        38
+       ],
+       [
+        76,
+        68
+       ],
+       [
+        46,
+        68
+       ]
+      ],
+      [
+       [
+        28,
+        83
+       ],
+       [
+        136,
+        83
+       ],
+       [
+        136,
+        96
+       ],
+       [
+        28,
+        96
+       ]
+      ],
+      [
+       [
+        26,
+        98
+       ],
+       [
+        116,
+        98
+       ],
+       [
+        116,
+        111
+       ],
+       [
+        26,
+        111
+       ]
+      ],
+      [
+       [
+        28,
+        113
+       ],
+       [
+        136,
+        113
+       ],
+       [
+        136,
+        126
+       ],
+       [
+        28,
+        126
+       ]
+      ],
+      [
+       [
+        22,
+        135
+       ],
+       [
+        142,
+        135
+       ],
+       [
+        142,
+        147
+       ],
+       [
+        22,
+        147
+       ]
+      ],
+      [
+       [
+        24,
+        150
+       ],
+       [
+        118,
+        150
+       ],
+       [
+        118,
+        160
+       ],
+       [
+        24,
+        160
+       ]
+      ],
+      [
+       [
+        26,
+        163
+       ],
+       [
+        122,
+        163
+       ],
+       [
+        122,
+        179
+       ],
+       [
+        26,
+        179
+       ]
+      ]
+     ],
+     "scribble": {
+      "strength": 0.5
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        94,
+        35
+       ],
+       [
+        102,
+        35
+       ],
+       [
+        102,
+        42
+       ],
+       [
+        94,
+        42
+       ]
+      ],
+      [
+       [
+        82,
+        45
+       ],
+       [
+        88,
+        45
+       ],
+       [
+        88,
+        52
+       ],
+       [
+        82,
+        52
+       ]
+      ],
+      [
+       [
+        110,
+        44
+       ],
+       [
+        115,
+        44
+       ],
+       [
+        115,
+        50
+       ],
+       [
+        110,
+        50
+       ]
+      ],
+      [
+       [
+        95,
+        64
+       ],
+       [
+        103,
+        64
+       ],
+       [
+        103,
+        69
+       ],
+       [
+        95,
+        69
+       ]
+      ]
+     ],
+     "smooth": true
+    }
+   ]
+  },
+  "clinic__public_rate_poster": {
+   "texture": "art/environment/scene_props/clinic/clinic__public_rate_poster.png",
+   "source_sha256": "1fc6e063ad9c7cd33e3dc5f90389feaaeaa29683c006b0d46c06b72b92821d44",
+   "source_commit": "870d6803e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        27,
+        109
+       ],
+       [
+        222,
+        109
+       ],
+       [
+        222,
+        116
+       ],
+       [
+        27,
+        116
+       ]
+      ]
+     ],
+     "scribble": {
+      "light": true,
+      "strength": 0.6
+     },
+     "glow": true
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        101,
+        366
+       ],
+       [
+        142,
+        366
+       ],
+       [
+        142,
+        372
+       ],
+       [
+        101,
+        372
+       ]
+      ]
+     ],
+     "smooth": true,
+     "unlit": true,
+     "across": "down"
+    },
+    {
+     "name": "text_3",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       150,
+       170,
+       176
+      ],
+      "width": 1.4,
+      "strength": 0.7,
+      "wave": 0.3,
+      "lines": [
+       [
+        103,
+        369,
+        108,
+        369
+       ],
+       [
+        112,
+        369,
+        130,
+        369
+       ],
+       [
+        134,
+        369,
+        138,
+        369
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "mezzanine__notice_terminal": {
+   "texture": "art/environment/scene_props/mezzanine/mezzanine__notice_terminal.png",
+   "source_sha256": "528e28e95519b7bb18d892481625803340655c9f006ec290fbecbf6724cf5b63",
+   "source_commit": "870d6803e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        23,
+        111
+       ],
+       [
+        88,
+        111
+       ],
+       [
+        88,
+        118
+       ],
+       [
+        23,
+        118
+       ]
+      ]
+     ],
+     "smooth": true,
+     "unlit": true,
+     "across": "down"
+    },
+    {
+     "name": "text_2",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       70,
+       190,
+       196
+      ],
+      "width": 2,
+      "strength": 0.75,
+      "wave": 0.3,
+      "lines": [
+       [
+        25,
+        114.5,
+        62,
+        114.5
+       ],
+       [
+        67,
+        114.5,
+        86,
+        114.5
+       ]
+      ]
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        44,
+        192
+       ],
+       [
+        74,
+        192
+       ],
+       [
+        74,
+        207
+       ],
+       [
+        44,
+        207
+       ]
+      ]
+     ],
+     "scribble": {
+      "strength": 0.6
+     },
+     "glow": true
+    }
+   ]
+  },
+  "control_room__whiteboard_notes": {
+   "texture": "art/environment/scene_props/control_room/control_room__whiteboard_notes.png",
+   "source_sha256": "8c0a78fbd6efbc7beb638ef7187b1e2ab48911d431a3cadf7c4124f1b3a18af1",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        16,
+        20
+       ],
+       [
+        44,
+        20
+       ],
+       [
+        44,
+        41
+       ],
+       [
+        16,
+        41
+       ]
+      ],
+      [
+       [
+        11,
+        46
+       ],
+       [
+        38,
+        46
+       ],
+       [
+        38,
+        72
+       ],
+       [
+        11,
+        72
+       ]
+      ],
+      [
+       [
+        16,
+        92
+       ],
+       [
+        45,
+        92
+       ],
+       [
+        45,
+        114
+       ],
+       [
+        16,
+        114
+       ]
+      ],
+      [
+       [
+        12,
+        122
+       ],
+       [
+        40,
+        122
+       ],
+       [
+        40,
+        144
+       ],
+       [
+        12,
+        144
+       ]
+      ],
+      [
+       [
+        12,
+        166
+       ],
+       [
+        40,
+        166
+       ],
+       [
+        40,
+        191
+       ],
+       [
+        12,
+        191
+       ]
+      ],
+      [
+       [
+        12,
+        220
+       ],
+       [
+        38,
+        220
+       ],
+       [
+        38,
+        242
+       ],
+       [
+        12,
+        242
+       ]
+      ],
+      [
+       [
+        12,
+        250
+       ],
+       [
+        38,
+        250
+       ],
+       [
+        38,
+        270
+       ],
+       [
+        12,
+        270
+       ]
+      ],
+      [
+       [
+        343,
+        18
+       ],
+       [
+        368,
+        18
+       ],
+       [
+        368,
+        40
+       ],
+       [
+        343,
+        40
+       ]
+      ],
+      [
+       [
+        350,
+        60
+       ],
+       [
+        374,
+        60
+       ],
+       [
+        374,
+        80
+       ],
+       [
+        350,
+        80
+       ]
+      ],
+      [
+       [
+        350,
+        88
+       ],
+       [
+        376,
+        88
+       ],
+       [
+        376,
+        106
+       ],
+       [
+        350,
+        106
+       ]
+      ],
+      [
+       [
+        349,
+        126
+       ],
+       [
+        374,
+        126
+       ],
+       [
+        374,
+        148
+       ],
+       [
+        349,
+        148
+       ]
+      ],
+      [
+       [
+        348,
+        168
+       ],
+       [
+        372,
+        168
+       ],
+       [
+        372,
+        192
+       ],
+       [
+        348,
+        192
+       ]
+      ],
+      [
+       [
+        354,
+        208
+       ],
+       [
+        378,
+        208
+       ],
+       [
+        378,
+        234
+       ],
+       [
+        354,
+        234
+       ]
+      ],
+      [
+       [
+        346,
+        242
+       ],
+       [
+        370,
+        242
+       ],
+       [
+        370,
+        268
+       ],
+       [
+        346,
+        268
+       ]
+      ]
+     ],
+     "scribble": {
+      "strength": 0.55
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        198,
+        45
+       ],
+       [
+        207,
+        45
+       ],
+       [
+        207,
+        53
+       ],
+       [
+        198,
+        53
+       ]
+      ],
+      [
+       [
+        119,
+        62
+       ],
+       [
+        128,
+        62
+       ],
+       [
+        128,
+        70
+       ],
+       [
+        119,
+        70
+       ]
+      ],
+      [
+       [
+        264,
+        64
+       ],
+       [
+        275,
+        64
+       ],
+       [
+        275,
+        74
+       ],
+       [
+        264,
+        74
+       ]
+      ],
+      [
+       [
+        174,
+        75
+       ],
+       [
+        182,
+        75
+       ],
+       [
+        182,
+        84
+       ],
+       [
+        174,
+        84
+       ]
+      ],
+      [
+       [
+        116,
+        93
+       ],
+       [
+        128,
+        93
+       ],
+       [
+        128,
+        102
+       ],
+       [
+        116,
+        102
+       ]
+      ],
+      [
+       [
+        167,
+        91
+       ],
+       [
+        175,
+        91
+       ],
+       [
+        175,
+        99
+       ],
+       [
+        167,
+        99
+       ]
+      ],
+      [
+       [
+        221,
+        97
+       ],
+       [
+        232,
+        97
+       ],
+       [
+        232,
+        106
+       ],
+       [
+        221,
+        106
+       ]
+      ],
+      [
+       [
+        263,
+        104
+       ],
+       [
+        274,
+        104
+       ],
+       [
+        274,
+        113
+       ],
+       [
+        263,
+        113
+       ]
+      ],
+      [
+       [
+        192,
+        111
+       ],
+       [
+        201,
+        111
+       ],
+       [
+        201,
+        121
+       ],
+       [
+        192,
+        121
+       ]
+      ],
+      [
+       [
+        86,
+        119
+       ],
+       [
+        94,
+        119
+       ],
+       [
+        94,
+        127
+       ],
+       [
+        86,
+        127
+       ]
+      ],
+      [
+       [
+        122,
+        129
+       ],
+       [
+        133,
+        129
+       ],
+       [
+        133,
+        138
+       ],
+       [
+        122,
+        138
+       ]
+      ],
+      [
+       [
+        167,
+        124
+       ],
+       [
+        177,
+        124
+       ],
+       [
+        177,
+        134
+       ],
+       [
+        167,
+        134
+       ]
+      ],
+      [
+       [
+        218,
+        129
+       ],
+       [
+        229,
+        129
+       ],
+       [
+        229,
+        138
+       ],
+       [
+        218,
+        138
+       ]
+      ],
+      [
+       [
+        295,
+        139
+       ],
+       [
+        303,
+        139
+       ],
+       [
+        303,
+        147
+       ],
+       [
+        295,
+        147
+       ]
+      ],
+      [
+       [
+        265,
+        151
+       ],
+       [
+        276,
+        151
+       ],
+       [
+        276,
+        160
+       ],
+       [
+        265,
+        160
+       ]
+      ],
+      [
+       [
+        129,
+        154
+       ],
+       [
+        138,
+        154
+       ],
+       [
+        138,
+        161
+       ],
+       [
+        129,
+        161
+       ]
+      ],
+      [
+       [
+        161,
+        177
+       ],
+       [
+        171,
+        177
+       ],
+       [
+        171,
+        187
+       ],
+       [
+        161,
+        187
+       ]
+      ],
+      [
+       [
+        226,
+        181
+       ],
+       [
+        236,
+        181
+       ],
+       [
+        236,
+        190
+       ],
+       [
+        226,
+        190
+       ]
+      ],
+      [
+       [
+        78,
+        184
+       ],
+       [
+        88,
+        184
+       ],
+       [
+        88,
+        194
+       ],
+       [
+        78,
+        194
+       ]
+      ],
+      [
+       [
+        106,
+        203
+       ],
+       [
+        117,
+        203
+       ],
+       [
+        117,
+        212
+       ],
+       [
+        106,
+        212
+       ]
+      ],
+      [
+       [
+        270,
+        204
+       ],
+       [
+        278,
+        204
+       ],
+       [
+        278,
+        211
+       ],
+       [
+        270,
+        211
+       ]
+      ]
+     ],
+     "scribble": {
+      "strength": 0.7
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        161,
+        33
+       ],
+       [
+        165,
+        33
+       ],
+       [
+        165,
+        37
+       ],
+       [
+        161,
+        37
+       ]
+      ],
+      [
+       [
+        247,
+        34
+       ],
+       [
+        251,
+        34
+       ],
+       [
+        251,
+        38
+       ],
+       [
+        247,
+        38
+       ]
+      ],
+      [
+       [
+        84,
+        75
+       ],
+       [
+        88,
+        75
+       ],
+       [
+        88,
+        79
+       ],
+       [
+        84,
+        79
+       ]
+      ],
+      [
+       [
+        196,
+        69
+       ],
+       [
+        200,
+        69
+       ],
+       [
+        200,
+        73
+       ],
+       [
+        196,
+        73
+       ]
+      ],
+      [
+       [
+        150,
+        96
+       ],
+       [
+        154,
+        96
+       ],
+       [
+        154,
+        100
+       ],
+       [
+        150,
+        100
+       ]
+      ],
+      [
+       [
+        296,
+        79
+       ],
+       [
+        300,
+        79
+       ],
+       [
+        300,
+        83
+       ],
+       [
+        296,
+        83
+       ]
+      ],
+      [
+       [
+        241,
+        130
+       ],
+       [
+        245,
+        130
+       ],
+       [
+        245,
+        134
+       ],
+       [
+        241,
+        134
+       ]
+      ],
+      [
+       [
+        94,
+        166
+       ],
+       [
+        98,
+        166
+       ],
+       [
+        98,
+        170
+       ],
+       [
+        94,
+        170
+       ]
+      ],
+      [
+       [
+        66,
+        223
+       ],
+       [
+        70,
+        223
+       ],
+       [
+        70,
+        227
+       ],
+       [
+        66,
+        227
+       ]
+      ],
+      [
+       [
+        144,
+        207
+       ],
+       [
+        148,
+        207
+       ],
+       [
+        148,
+        211
+       ],
+       [
+        144,
+        211
+       ]
+      ],
+      [
+       [
+        247,
+        223
+       ],
+       [
+        251,
+        223
+       ],
+       [
+        251,
+        227
+       ],
+       [
+        247,
+        227
+       ]
+      ],
+      [
+       [
+        294,
+        200
+       ],
+       [
+        298,
+        200
+       ],
+       [
+        298,
+        204
+       ],
+       [
+        294,
+        204
+       ]
+      ]
+     ],
+     "smooth": true
+    }
+   ]
+  },
+  "sunlit_district__cafe_awning_set": {
+   "texture": "art/environment/scene_props/sunlit_district/sunlit_district__cafe_awning_set.png",
+   "source_sha256": "bec67cc22a7a83c4c7e81ace44415b4ca99c5d4247b07088d54a7dc6ff2e2ce5",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        205,
+        258
+       ],
+       [
+        218,
+        260
+       ],
+       [
+        213,
+        277
+       ],
+       [
+        203,
+        275
+       ]
+      ]
+     ],
+     "scribble": {
+      "light": true,
+      "strength": 0.6
+     }
+    }
+   ]
+  },
+  "sluice_hall__water_level_gauge_tower": {
+   "texture": "art/environment/scene_props/sluice_hall/sluice_hall__water_level_gauge_tower.png",
+   "source_sha256": "dcf8f88a1311a4ca525e9daba2431ade18880d64cbba33fbe2d9cc61fd5df9f1",
+   "source_commit": "47e28c37e",
+   "profile": "cylinder",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        24,
+        82
+       ],
+       [
+        30,
+        82
+       ],
+       [
+        30,
+        98
+       ],
+       [
+        24,
+        98
+       ]
+      ],
+      [
+       [
+        24,
+        104
+       ],
+       [
+        30,
+        104
+       ],
+       [
+        30,
+        114
+       ],
+       [
+        24,
+        114
+       ]
+      ],
+      [
+       [
+        24,
+        122
+       ],
+       [
+        30,
+        122
+       ],
+       [
+        30,
+        134
+       ],
+       [
+        24,
+        134
+       ]
+      ],
+      [
+       [
+        24,
+        150
+       ],
+       [
+        30,
+        150
+       ],
+       [
+        30,
+        156
+       ],
+       [
+        24,
+        156
+       ]
+      ],
+      [
+       [
+        24,
+        160
+       ],
+       [
+        30,
+        160
+       ],
+       [
+        30,
+        168
+       ],
+       [
+        24,
+        168
+       ]
+      ],
+      [
+       [
+        24,
+        202
+       ],
+       [
+        30,
+        202
+       ],
+       [
+        30,
+        211
+       ],
+       [
+        24,
+        211
+       ]
+      ],
+      [
+       [
+        24,
+        231
+       ],
+       [
+        30,
+        231
+       ],
+       [
+        30,
+        237
+       ],
+       [
+        24,
+        237
+       ]
+      ],
+      [
+       [
+        24,
+        253
+       ],
+       [
+        30,
+        253
+       ],
+       [
+        30,
+        258
+       ],
+       [
+        24,
+        258
+       ]
+      ],
+      [
+       [
+        24,
+        281
+       ],
+       [
+        30,
+        281
+       ],
+       [
+        30,
+        294
+       ],
+       [
+        24,
+        294
+       ]
+      ],
+      [
+       [
+        24,
+        311
+       ],
+       [
+        30,
+        311
+       ],
+       [
+        30,
+        318
+       ],
+       [
+        24,
+        318
+       ]
+      ],
+      [
+       [
+        24,
+        323
+       ],
+       [
+        30,
+        323
+       ],
+       [
+        30,
+        333
+       ],
+       [
+        24,
+        333
+       ]
+      ],
+      [
+       [
+        24,
+        339
+       ],
+       [
+        30,
+        339
+       ],
+       [
+        30,
+        350
+       ],
+       [
+        24,
+        350
+       ]
+      ],
+      [
+       [
+        24,
+        360
+       ],
+       [
+        30,
+        360
+       ],
+       [
+        30,
+        371
+       ],
+       [
+        24,
+        371
+       ]
+      ],
+      [
+       [
+        24,
+        385
+       ],
+       [
+        30,
+        385
+       ],
+       [
+        30,
+        396
+       ],
+       [
+        24,
+        396
+       ]
+      ],
+      [
+       [
+        24,
+        400
+       ],
+       [
+        30,
+        400
+       ],
+       [
+        30,
+        409
+       ],
+       [
+        24,
+        409
+       ]
+      ],
+      [
+       [
+        24,
+        416
+       ],
+       [
+        30,
+        416
+       ],
+       [
+        30,
+        423
+       ],
+       [
+        24,
+        423
+       ]
+      ],
+      [
+       [
+        24,
+        437
+       ],
+       [
+        30,
+        437
+       ],
+       [
+        30,
+        445
+       ],
+       [
+        24,
+        445
+       ]
+      ],
+      [
+       [
+        24,
+        502
+       ],
+       [
+        30,
+        502
+       ],
+       [
+        30,
+        509
+       ],
+       [
+        24,
+        509
+       ]
+      ],
+      [
+       [
+        24,
+        512
+       ],
+       [
+        30,
+        512
+       ],
+       [
+        30,
+        524
+       ],
+       [
+        24,
+        524
+       ]
+      ],
+      [
+       [
+        66,
+        82
+       ],
+       [
+        71,
+        82
+       ],
+       [
+        71,
+        92
+       ],
+       [
+        66,
+        92
+       ]
+      ],
+      [
+       [
+        66,
+        126
+       ],
+       [
+        71,
+        126
+       ],
+       [
+        71,
+        131
+       ],
+       [
+        66,
+        131
+       ]
+      ],
+      [
+       [
+        66,
+        185
+       ],
+       [
+        71,
+        185
+       ],
+       [
+        71,
+        194
+       ],
+       [
+        66,
+        194
+       ]
+      ],
+      [
+       [
+        66,
+        212
+       ],
+       [
+        71,
+        212
+       ],
+       [
+        71,
+        216
+       ],
+       [
+        66,
+        216
+       ]
+      ],
+      [
+       [
+        66,
+        256
+       ],
+       [
+        71,
+        256
+       ],
+       [
+        71,
+        261
+       ],
+       [
+        66,
+        261
+       ]
+      ],
+      [
+       [
+        66,
+        279
+       ],
+       [
+        71,
+        279
+       ],
+       [
+        71,
+        293
+       ],
+       [
+        66,
+        293
+       ]
+      ],
+      [
+       [
+        66,
+        345
+       ],
+       [
+        71,
+        345
+       ],
+       [
+        71,
+        352
+       ],
+       [
+        66,
+        352
+       ]
+      ],
+      [
+       [
+        66,
+        365
+       ],
+       [
+        71,
+        365
+       ],
+       [
+        71,
+        369
+       ],
+       [
+        66,
+        369
+       ]
+      ],
+      [
+       [
+        66,
+        376
+       ],
+       [
+        71,
+        376
+       ],
+       [
+        71,
+        387
+       ],
+       [
+        66,
+        387
+       ]
+      ],
+      [
+       [
+        66,
+        401
+       ],
+       [
+        71,
+        401
+       ],
+       [
+        71,
+        405
+       ],
+       [
+        66,
+        405
+       ]
+      ],
+      [
+       [
+        66,
+        411
+       ],
+       [
+        71,
+        411
+       ],
+       [
+        71,
+        424
+       ],
+       [
+        66,
+        424
+       ]
+      ],
+      [
+       [
+        66,
+        436
+       ],
+       [
+        71,
+        436
+       ],
+       [
+        71,
+        443
+       ],
+       [
+        66,
+        443
+       ]
+      ],
+      [
+       [
+        66,
+        503
+       ],
+       [
+        71,
+        503
+       ],
+       [
+        71,
+        509
+       ],
+       [
+        66,
+        509
+       ]
+      ],
+      [
+       [
+        66,
+        514
+       ],
+       [
+        71,
+        514
+       ],
+       [
+        71,
+        522
+       ],
+       [
+        66,
+        522
+       ]
+      ]
+     ],
+     "smooth": true,
+     "glow": true,
+     "across": "down"
+    }
+   ]
+  },
+  "gate_hall__guard_booth": {
+   "texture": "art/environment/scene_props/gate_hall/gate_hall__guard_booth.png",
+   "source_sha256": "bf41299995d318a5b8bb5f4a5e9023e2d8fe72e7cf80918d58e19d0c0f619f39",
+   "source_commit": "47e28c37e",
+   "normal_drift": true,
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        364,
+        224
+       ],
+       [
+        376,
+        224
+       ],
+       [
+        376,
+        237
+       ],
+       [
+        364,
+        237
+       ]
+      ],
+      [
+       [
+        366,
+        238
+       ],
+       [
+        382,
+        238
+       ],
+       [
+        382,
+        260
+       ],
+       [
+        366,
+        260
+       ]
+      ]
+     ],
+     "smooth": true
+    }
+   ]
+  },
+  "gate_hall__pass_kiosk": {
+   "texture": "art/environment/scene_props/gate_hall/gate_hall__pass_kiosk.png",
+   "source_sha256": "6fe6b05f3de809dc73eb6c7636ca82850e03aae771c93874ec367987d8b182ff",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        52,
+        197
+       ],
+       [
+        58,
+        197
+       ],
+       [
+        58,
+        215
+       ],
+       [
+        52,
+        215
+       ]
+      ]
+     ],
+     "smooth": true
+    }
+   ]
+  },
+  "harbor_plaza__freight_lift": {
+   "texture": "art/environment/scene_props/harbor_plaza/harbor_plaza__freight_lift.png",
+   "source_sha256": "2dbfdab7e83f7093ac41b9237eae361a84a0f017f3834894edbad70bccf3ad81",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        40,
+        461
+       ],
+       [
+        49,
+        461
+       ],
+       [
+        49,
+        477
+       ],
+       [
+        40,
+        477
+       ]
+      ]
+     ],
+     "fill": 60
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        40,
+        512
+       ],
+       [
+        51,
+        512
+       ],
+       [
+        51,
+        519
+       ],
+       [
+        40,
+        519
+       ]
+      ]
+     ],
+     "fill": 70,
+     "glow": true
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        127,
+        497
+       ],
+       [
+        141,
+        497
+       ],
+       [
+        141,
+        505
+       ],
+       [
+        127,
+        505
+       ]
+      ],
+      [
+       [
+        120,
+        487
+       ],
+       [
+        126,
+        487
+       ],
+       [
+        126,
+        497
+       ],
+       [
+        120,
+        497
+       ]
+      ]
+     ],
+     "smooth": true
+    }
+   ]
+  },
+  "harbor_plaza__lift_control_box": {
+   "texture": "art/environment/scene_props/harbor_plaza/harbor_plaza__lift_control_box.png",
+   "source_sha256": "66a1068006274e3c0b34b2485db041757374c5898a7e5ed7d225a1ce375eeaf9",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        65,
+        105
+       ],
+       [
+        74,
+        105
+       ],
+       [
+        74,
+        112
+       ],
+       [
+        65,
+        112
+       ]
+      ]
+     ],
+     "smooth": true
+    }
+   ]
+  },
+  "mezzanine__pipe_manifold": {
+   "texture": "art/environment/scene_props/mezzanine/mezzanine__pipe_manifold.png",
+   "source_sha256": "d57a40d6a481bec8062c56e2f3729b01a2c426fa6216500e7b42afb2ee14404a",
+   "source_commit": "47e28c37e",
+   "profile": "cylinder",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        227,
+        241
+       ],
+       [
+        232,
+        241
+       ],
+       [
+        232,
+        253
+       ],
+       [
+        227,
+        253
+       ]
+      ]
+     ],
+     "fill": 65
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        269,
+        271
+       ],
+       [
+        277,
+        271
+       ],
+       [
+        277,
+        283
+       ],
+       [
+        269,
+        283
+       ]
+      ]
+     ],
+     "fill": 65
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        229,
+        166
+       ],
+       [
+        242,
+        166
+       ],
+       [
+        242,
+        179
+       ],
+       [
+        229,
+        179
+       ]
+      ]
+     ],
+     "smooth": true
+    }
+   ]
+  },
+  "tianqiong_corridor__frosted_partition": {
+   "texture": "art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__frosted_partition.png",
+   "source_sha256": "3ec32c8d551c23f6d69b35e5c981e14044276693853c0feae71ee2c6bd09dbf1",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        231,
+        231
+       ],
+       [
+        242,
+        231
+       ],
+       [
+        242,
+        246
+       ],
+       [
+        231,
+        246
+       ]
+      ]
+     ],
+     "smooth": true
+    }
+   ]
+  },
+  "zhi__torso": {
+   "texture": "art/characters/zhi/parts/torso.png",
+   "source_sha256": "3218b04df759424aa22f7e692d679543022709e4e0074688ba81e3c107fdb91c",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        170,
+        260
+       ],
+       [
+        179,
+        260
+       ],
+       [
+        179,
+        284
+       ],
+       [
+        170,
+        284
+       ]
+      ]
+     ],
+     "smooth": true
+    }
+   ]
+  },
+  "abandoned_factory__oil_drum_spill": {
+   "texture": "art/environment/scene_props/abandoned_factory/abandoned_factory__oil_drum_spill.png",
+   "source_sha256": "8e85d09c3de408230b731e9aefead61e5c5477fad2aa89d862349bdbf12c5b0e",
+   "source_commit": "47e28c37e",
+   "profile": "cylinder",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        292,
+        54
+       ],
+       [
+        331,
+        59
+       ],
+       [
+        335,
+        82
+       ],
+       [
+        299,
+        82
+       ]
+      ]
+     ],
+     "fill": 70
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        300,
+        86
+       ],
+       [
+        336,
+        86
+       ],
+       [
+        333,
+        136
+       ],
+       [
+        292,
+        134
+       ]
+      ]
+     ],
+     "fill": 70
+    },
+    {
+     "name": "text_3",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       60,
+       48,
+       20
+      ],
+      "width": 2.2,
+      "strength": 0.75,
+      "wave": 0.3,
+      "lines": [
+       [
+        302,
+        62,
+        302,
+        76
+       ],
+       [
+        314,
+        62,
+        313,
+        77
+       ],
+       [
+        326,
+        64,
+        326,
+        78
+       ],
+       [
+        306,
+        92,
+        304,
+        128
+       ],
+       [
+        320,
+        92,
+        319,
+        130
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "abandoned_factory__rust_tank": {
+   "texture": "art/environment/scene_props/abandoned_factory/abandoned_factory__rust_tank.png",
+   "source_sha256": "61b86f024fa9a1ab81baf1cc6b7a93911ceef70c28c13d2c107ee4fe97b4c19e",
+   "source_commit": "47e28c37e",
+   "profile": "cylinder",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        113,
+        133
+       ],
+       [
+        184,
+        133
+       ],
+       [
+        184,
+        161
+       ],
+       [
+        113,
+        161
+       ]
+      ],
+      [
+       [
+        143,
+        155
+       ],
+       [
+        172,
+        155
+       ],
+       [
+        198,
+        238
+       ],
+       [
+        178,
+        238
+       ],
+       [
+        160,
+        196
+       ],
+       [
+        136,
+        230
+       ],
+       [
+        113,
+        232
+       ]
+      ]
+     ],
+     "smooth": true,
+     "across": "down"
+    },
+    {
+     "name": "text_2",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       70,
+       30,
+       24
+      ],
+      "width": 1.4,
+      "strength": 0.7,
+      "wave": 0,
+      "lines": [
+       [
+        113,
+        141,
+        184,
+        142
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "factory_office__bulletin_board": {
+   "texture": "art/environment/scene_props/factory_office/factory_office__bulletin_board.png",
+   "source_sha256": "f59da419f3e7a8d5249e48c38d0f1d8c4af927a84c96c607f10b76797f6f3555",
+   "source_commit": "870d6803e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        96,
+        24
+       ],
+       [
+        161,
+        24
+       ],
+       [
+        161,
+        34
+       ],
+       [
+        96,
+        34
+       ]
+      ],
+      [
+       [
+        241,
+        23
+       ],
+       [
+        298,
+        23
+       ],
+       [
+        298,
+        33
+       ],
+       [
+        241,
+        33
+       ]
+      ]
+     ],
+     "scribble": {
+      "strength": 0.6
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        243,
+        34
+       ],
+       [
+        298,
+        34
+       ],
+       [
+        298,
+        40
+       ],
+       [
+        243,
+        40
+       ]
+      ]
+     ],
+     "fill": 60
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        98,
+        37
+       ],
+       [
+        106,
+        37
+       ],
+       [
+        106,
+        41
+       ],
+       [
+        98,
+        41
+       ]
+      ],
+      [
+       [
+        116,
+        37
+       ],
+       [
+        124,
+        37
+       ],
+       [
+        124,
+        41
+       ],
+       [
+        116,
+        41
+       ]
+      ],
+      [
+       [
+        132,
+        37
+       ],
+       [
+        140,
+        37
+       ],
+       [
+        140,
+        41
+       ],
+       [
+        132,
+        41
+       ]
+      ],
+      [
+       [
+        148,
+        37
+       ],
+       [
+        156,
+        37
+       ],
+       [
+        156,
+        41
+       ],
+       [
+        148,
+        41
+       ]
+      ],
+      [
+       [
+        164,
+        37
+       ],
+       [
+        172,
+        37
+       ],
+       [
+        172,
+        41
+       ],
+       [
+        164,
+        41
+       ]
+      ],
+      [
+       [
+        181,
+        37
+       ],
+       [
+        189,
+        37
+       ],
+       [
+        189,
+        41
+       ],
+       [
+        181,
+        41
+       ]
+      ]
+     ],
+     "fill": 50
+    },
+    {
+     "name": "text_4",
+     "polys": [
+      [
+       [
+        104,
+        43
+       ],
+       [
+        110,
+        43
+       ],
+       [
+        110,
+        49
+       ],
+       [
+        104,
+        49
+       ]
+      ],
+      [
+       [
+        114,
+        43
+       ],
+       [
+        126,
+        43
+       ],
+       [
+        126,
+        49
+       ],
+       [
+        114,
+        49
+       ]
+      ],
+      [
+       [
+        130,
+        43
+       ],
+       [
+        142,
+        43
+       ],
+       [
+        142,
+        49
+       ],
+       [
+        130,
+        49
+       ]
+      ],
+      [
+       [
+        146,
+        43
+       ],
+       [
+        158,
+        43
+       ],
+       [
+        158,
+        49
+       ],
+       [
+        146,
+        49
+       ]
+      ],
+      [
+       [
+        162,
+        43
+       ],
+       [
+        174,
+        43
+       ],
+       [
+        174,
+        49
+       ],
+       [
+        162,
+        49
+       ]
+      ],
+      [
+       [
+        178,
+        43
+       ],
+       [
+        190,
+        43
+       ],
+       [
+        190,
+        49
+       ],
+       [
+        178,
+        49
+       ]
+      ],
+      [
+       [
+        196,
+        43
+       ],
+       [
+        208,
+        43
+       ],
+       [
+        208,
+        49
+       ],
+       [
+        196,
+        49
+       ]
+      ],
+      [
+       [
+        104,
+        52
+       ],
+       [
+        110,
+        52
+       ],
+       [
+        110,
+        58
+       ],
+       [
+        104,
+        58
+       ]
+      ],
+      [
+       [
+        114,
+        52
+       ],
+       [
+        126,
+        52
+       ],
+       [
+        126,
+        58
+       ],
+       [
+        114,
+        58
+       ]
+      ],
+      [
+       [
+        130,
+        52
+       ],
+       [
+        142,
+        52
+       ],
+       [
+        142,
+        58
+       ],
+       [
+        130,
+        58
+       ]
+      ],
+      [
+       [
+        146,
+        52
+       ],
+       [
+        158,
+        52
+       ],
+       [
+        158,
+        58
+       ],
+       [
+        146,
+        58
+       ]
+      ],
+      [
+       [
+        162,
+        52
+       ],
+       [
+        174,
+        52
+       ],
+       [
+        174,
+        58
+       ],
+       [
+        162,
+        58
+       ]
+      ],
+      [
+       [
+        178,
+        52
+       ],
+       [
+        190,
+        52
+       ],
+       [
+        190,
+        58
+       ],
+       [
+        178,
+        58
+       ]
+      ],
+      [
+       [
+        196,
+        52
+       ],
+       [
+        208,
+        52
+       ],
+       [
+        208,
+        58
+       ],
+       [
+        196,
+        58
+       ]
+      ],
+      [
+       [
+        104,
+        62
+       ],
+       [
+        110,
+        62
+       ],
+       [
+        110,
+        68
+       ],
+       [
+        104,
+        68
+       ]
+      ],
+      [
+       [
+        114,
+        62
+       ],
+       [
+        126,
+        62
+       ],
+       [
+        126,
+        68
+       ],
+       [
+        114,
+        68
+       ]
+      ],
+      [
+       [
+        130,
+        62
+       ],
+       [
+        142,
+        62
+       ],
+       [
+        142,
+        68
+       ],
+       [
+        130,
+        68
+       ]
+      ],
+      [
+       [
+        146,
+        62
+       ],
+       [
+        158,
+        62
+       ],
+       [
+        158,
+        68
+       ],
+       [
+        146,
+        68
+       ]
+      ],
+      [
+       [
+        162,
+        62
+       ],
+       [
+        174,
+        62
+       ],
+       [
+        174,
+        68
+       ],
+       [
+        162,
+        68
+       ]
+      ],
+      [
+       [
+        178,
+        62
+       ],
+       [
+        190,
+        62
+       ],
+       [
+        190,
+        68
+       ],
+       [
+        178,
+        68
+       ]
+      ],
+      [
+       [
+        196,
+        62
+       ],
+       [
+        208,
+        62
+       ],
+       [
+        208,
+        68
+       ],
+       [
+        196,
+        68
+       ]
+      ],
+      [
+       [
+        104,
+        72
+       ],
+       [
+        110,
+        72
+       ],
+       [
+        110,
+        78
+       ],
+       [
+        104,
+        78
+       ]
+      ],
+      [
+       [
+        114,
+        72
+       ],
+       [
+        126,
+        72
+       ],
+       [
+        126,
+        78
+       ],
+       [
+        114,
+        78
+       ]
+      ],
+      [
+       [
+        130,
+        72
+       ],
+       [
+        142,
+        72
+       ],
+       [
+        142,
+        78
+       ],
+       [
+        130,
+        78
+       ]
+      ],
+      [
+       [
+        146,
+        72
+       ],
+       [
+        158,
+        72
+       ],
+       [
+        158,
+        78
+       ],
+       [
+        146,
+        78
+       ]
+      ],
+      [
+       [
+        162,
+        72
+       ],
+       [
+        174,
+        72
+       ],
+       [
+        174,
+        78
+       ],
+       [
+        162,
+        78
+       ]
+      ],
+      [
+       [
+        178,
+        72
+       ],
+       [
+        190,
+        72
+       ],
+       [
+        190,
+        78
+       ],
+       [
+        178,
+        78
+       ]
+      ],
+      [
+       [
+        196,
+        72
+       ],
+       [
+        208,
+        72
+       ],
+       [
+        208,
+        78
+       ],
+       [
+        196,
+        78
+       ]
+      ],
+      [
+       [
+        104,
+        82
+       ],
+       [
+        110,
+        82
+       ],
+       [
+        110,
+        88
+       ],
+       [
+        104,
+        88
+       ]
+      ],
+      [
+       [
+        114,
+        82
+       ],
+       [
+        126,
+        82
+       ],
+       [
+        126,
+        88
+       ],
+       [
+        114,
+        88
+       ]
+      ],
+      [
+       [
+        130,
+        82
+       ],
+       [
+        142,
+        82
+       ],
+       [
+        142,
+        88
+       ],
+       [
+        130,
+        88
+       ]
+      ],
+      [
+       [
+        146,
+        82
+       ],
+       [
+        158,
+        82
+       ],
+       [
+        158,
+        88
+       ],
+       [
+        146,
+        88
+       ]
+      ],
+      [
+       [
+        162,
+        82
+       ],
+       [
+        174,
+        82
+       ],
+       [
+        174,
+        88
+       ],
+       [
+        162,
+        88
+       ]
+      ],
+      [
+       [
+        178,
+        82
+       ],
+       [
+        190,
+        82
+       ],
+       [
+        190,
+        88
+       ],
+       [
+        178,
+        88
+       ]
+      ],
+      [
+       [
+        196,
+        82
+       ],
+       [
+        208,
+        82
+       ],
+       [
+        208,
+        88
+       ],
+       [
+        196,
+        88
+       ]
+      ],
+      [
+       [
+        104,
+        92
+       ],
+       [
+        110,
+        92
+       ],
+       [
+        110,
+        98
+       ],
+       [
+        104,
+        98
+       ]
+      ],
+      [
+       [
+        114,
+        92
+       ],
+       [
+        126,
+        92
+       ],
+       [
+        126,
+        98
+       ],
+       [
+        114,
+        98
+       ]
+      ],
+      [
+       [
+        130,
+        92
+       ],
+       [
+        142,
+        92
+       ],
+       [
+        142,
+        98
+       ],
+       [
+        130,
+        98
+       ]
+      ],
+      [
+       [
+        146,
+        92
+       ],
+       [
+        158,
+        92
+       ],
+       [
+        158,
+        98
+       ],
+       [
+        146,
+        98
+       ]
+      ],
+      [
+       [
+        162,
+        92
+       ],
+       [
+        174,
+        92
+       ],
+       [
+        174,
+        98
+       ],
+       [
+        162,
+        98
+       ]
+      ],
+      [
+       [
+        178,
+        92
+       ],
+       [
+        190,
+        92
+       ],
+       [
+        190,
+        98
+       ],
+       [
+        178,
+        98
+       ]
+      ],
+      [
+       [
+        196,
+        92
+       ],
+       [
+        208,
+        92
+       ],
+       [
+        208,
+        98
+       ],
+       [
+        196,
+        98
+       ]
+      ]
+     ],
+     "fill": 60
+    },
+    {
+     "name": "text_5",
+     "polys": [
+      [
+       [
+        247,
+        77
+       ],
+       [
+        257,
+        77
+       ],
+       [
+        257,
+        84
+       ],
+       [
+        247,
+        84
+       ]
+      ],
+      [
+       [
+        260,
+        77
+       ],
+       [
+        271,
+        77
+       ],
+       [
+        271,
+        84
+       ],
+       [
+        260,
+        84
+       ]
+      ],
+      [
+       [
+        274,
+        77
+       ],
+       [
+        284,
+        77
+       ],
+       [
+        284,
+        84
+       ],
+       [
+        274,
+        84
+       ]
+      ],
+      [
+       [
+        287,
+        77
+       ],
+       [
+        296,
+        77
+       ],
+       [
+        296,
+        84
+       ],
+       [
+        287,
+        84
+       ]
+      ]
+     ],
+     "fill": 75
+    },
+    {
+     "name": "text_6",
+     "polys": [
+      [
+       [
+        246,
+        119
+       ],
+       [
+        252,
+        119
+       ],
+       [
+        252,
+        125
+       ],
+       [
+        246,
+        125
+       ]
+      ],
+      [
+       [
+        255,
+        118
+       ],
+       [
+        262,
+        118
+       ],
+       [
+        262,
+        124
+       ],
+       [
+        255,
+        124
+       ]
+      ],
+      [
+       [
+        264,
+        116
+       ],
+       [
+        272,
+        116
+       ],
+       [
+        272,
+        122
+       ],
+       [
+        264,
+        122
+       ]
+      ],
+      [
+       [
+        274,
+        114
+       ],
+       [
+        280,
+        114
+       ],
+       [
+        280,
+        120
+       ],
+       [
+        274,
+        120
+       ]
+      ],
+      [
+       [
+        282,
+        114
+       ],
+       [
+        290,
+        114
+       ],
+       [
+        290,
+        120
+       ],
+       [
+        282,
+        120
+       ]
+      ],
+      [
+       [
+        292,
+        113
+       ],
+       [
+        298,
+        113
+       ],
+       [
+        298,
+        119
+       ],
+       [
+        292,
+        119
+       ]
+      ],
+      [
+       [
+        246,
+        127
+       ],
+       [
+        254,
+        127
+       ],
+       [
+        254,
+        133
+       ],
+       [
+        246,
+        133
+       ]
+      ],
+      [
+       [
+        256,
+        127
+       ],
+       [
+        262,
+        127
+       ],
+       [
+        262,
+        133
+       ],
+       [
+        256,
+        133
+       ]
+      ],
+      [
+       [
+        264,
+        126
+       ],
+       [
+        272,
+        126
+       ],
+       [
+        272,
+        132
+       ],
+       [
+        264,
+        132
+       ]
+      ],
+      [
+       [
+        274,
+        124
+       ],
+       [
+        282,
+        124
+       ],
+       [
+        282,
+        130
+       ],
+       [
+        274,
+        130
+       ]
+      ],
+      [
+       [
+        284,
+        123
+       ],
+       [
+        290,
+        123
+       ],
+       [
+        290,
+        129
+       ],
+       [
+        284,
+        129
+       ]
+      ],
+      [
+       [
+        292,
+        122
+       ],
+       [
+        300,
+        122
+       ],
+       [
+        300,
+        128
+       ],
+       [
+        292,
+        128
+       ]
+      ],
+      [
+       [
+        246,
+        136
+       ],
+       [
+        254,
+        136
+       ],
+       [
+        254,
+        142
+       ],
+       [
+        246,
+        142
+       ]
+      ],
+      [
+       [
+        256,
+        136
+       ],
+       [
+        264,
+        136
+       ],
+       [
+        264,
+        142
+       ],
+       [
+        256,
+        142
+       ]
+      ],
+      [
+       [
+        266,
+        134
+       ],
+       [
+        272,
+        134
+       ],
+       [
+        272,
+        140
+       ],
+       [
+        266,
+        140
+       ]
+      ],
+      [
+       [
+        274,
+        133
+       ],
+       [
+        282,
+        133
+       ],
+       [
+        282,
+        139
+       ],
+       [
+        274,
+        139
+       ]
+      ],
+      [
+       [
+        284,
+        131
+       ],
+       [
+        291,
+        131
+       ],
+       [
+        291,
+        137
+       ],
+       [
+        284,
+        137
+       ]
+      ],
+      [
+       [
+        292,
+        130
+       ],
+       [
+        300,
+        130
+       ],
+       [
+        300,
+        136
+       ],
+       [
+        292,
+        136
+       ]
+      ],
+      [
+       [
+        248,
+        145
+       ],
+       [
+        254,
+        145
+       ],
+       [
+        254,
+        151
+       ],
+       [
+        248,
+        151
+       ]
+      ],
+      [
+       [
+        256,
+        143
+       ],
+       [
+        264,
+        143
+       ],
+       [
+        264,
+        149
+       ],
+       [
+        256,
+        149
+       ]
+      ],
+      [
+       [
+        266,
+        142
+       ],
+       [
+        274,
+        142
+       ],
+       [
+        274,
+        148
+       ],
+       [
+        266,
+        148
+       ]
+      ],
+      [
+       [
+        276,
+        141
+       ],
+       [
+        282,
+        141
+       ],
+       [
+        282,
+        147
+       ],
+       [
+        276,
+        147
+       ]
+      ],
+      [
+       [
+        284,
+        140
+       ],
+       [
+        292,
+        140
+       ],
+       [
+        292,
+        146
+       ],
+       [
+        284,
+        146
+       ]
+      ],
+      [
+       [
+        294,
+        138
+       ],
+       [
+        300,
+        138
+       ],
+       [
+        300,
+        144
+       ],
+       [
+        294,
+        144
+       ]
+      ],
+      [
+       [
+        248,
+        153
+       ],
+       [
+        256,
+        153
+       ],
+       [
+        256,
+        159
+       ],
+       [
+        248,
+        159
+       ]
+      ],
+      [
+       [
+        246,
+        113
+       ],
+       [
+        252,
+        113
+       ],
+       [
+        252,
+        117
+       ],
+       [
+        246,
+        117
+       ]
+      ],
+      [
+       [
+        254,
+        112
+       ],
+       [
+        260,
+        112
+       ],
+       [
+        260,
+        116
+       ],
+       [
+        254,
+        116
+       ]
+      ],
+      [
+       [
+        264,
+        111
+       ],
+       [
+        270,
+        111
+       ],
+       [
+        270,
+        114
+       ],
+       [
+        264,
+        114
+       ]
+      ],
+      [
+       [
+        272,
+        110
+       ],
+       [
+        280,
+        110
+       ],
+       [
+        280,
+        113
+       ],
+       [
+        272,
+        113
+       ]
+      ],
+      [
+       [
+        282,
+        109
+       ],
+       [
+        288,
+        109
+       ],
+       [
+        288,
+        112
+       ],
+       [
+        282,
+        112
+       ]
+      ],
+      [
+       [
+        290,
+        107
+       ],
+       [
+        298,
+        107
+       ],
+       [
+        298,
+        111
+       ],
+       [
+        290,
+        111
+       ]
+      ]
+     ],
+     "fill": 60
+    },
+    {
+     "name": "text_7",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       214,
+       84,
+       66
+      ],
+      "width": 1.2,
+      "strength": 0.85,
+      "wave": 0,
+      "lines": [
+       [
+        300.0,
+        131.0,
+        299.1,
+        134.1
+       ],
+       [
+        299.1,
+        134.1,
+        296.5,
+        136.7
+       ],
+       [
+        296.5,
+        136.7,
+        292.6,
+        138.4
+       ],
+       [
+        292.6,
+        138.4,
+        288.0,
+        139.0
+       ],
+       [
+        288.0,
+        139.0,
+        283.4,
+        138.4
+       ],
+       [
+        283.4,
+        138.4,
+        279.5,
+        136.7
+       ],
+       [
+        279.5,
+        136.7,
+        276.9,
+        134.1
+       ],
+       [
+        276.9,
+        134.1,
+        276.0,
+        131.0
+       ],
+       [
+        276.0,
+        131.0,
+        276.9,
+        127.9
+       ],
+       [
+        276.9,
+        127.9,
+        279.5,
+        125.3
+       ],
+       [
+        279.5,
+        125.3,
+        283.4,
+        123.6
+       ],
+       [
+        283.4,
+        123.6,
+        288.0,
+        123.0
+       ],
+       [
+        288.0,
+        123.0,
+        292.6,
+        123.6
+       ],
+       [
+        292.6,
+        123.6,
+        296.5,
+        125.3
+       ],
+       [
+        296.5,
+        125.3,
+        299.1,
+        127.9
+       ],
+       [
+        299.1,
+        127.9,
+        300.0,
+        131.0
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "broadcast_outside__cable_reel": {
+   "texture": "art/environment/scene_props/broadcast_outside/broadcast_outside__cable_reel.png",
+   "source_sha256": "792167636cdb4d030b45debff899b0c0d1d1b8ba1c1ef1d191fb6de336266451",
+   "source_commit": "870d6803e",
+   "profile": "cylinder",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        77,
+        22
+       ],
+       [
+        90,
+        22
+       ],
+       [
+        90,
+        98
+       ],
+       [
+        77,
+        98
+       ]
+      ],
+      [
+       [
+        76,
+        128
+       ],
+       [
+        89,
+        128
+       ],
+       [
+        89,
+        192
+       ],
+       [
+        76,
+        192
+       ]
+      ]
+     ],
+     "scribble": {
+      "light": true,
+      "ink": 12,
+      "reach": 6,
+      "line": 99,
+      "edge": 3,
+      "strength": 0.0
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        242,
+        24
+       ],
+       [
+        248,
+        24
+       ],
+       [
+        253,
+        65
+       ],
+       [
+        247,
+        65
+       ]
+      ]
+     ],
+     "fill": 35
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        248,
+        24
+       ],
+       [
+        252,
+        24
+       ],
+       [
+        254,
+        40
+       ],
+       [
+        256,
+        64
+       ],
+       [
+        253,
+        64
+       ]
+      ]
+     ],
+     "fill": 25
+    }
+   ]
+  },
+  "broadcast_outside__cooling_valve": {
+   "texture": "art/environment/scene_props/broadcast_outside/broadcast_outside__cooling_valve.png",
+   "source_sha256": "3c1168d0792eb2a41349845ae893bb7c61bd3af579e3211ae2400f64c08d0baf",
+   "source_commit": "870d6803e",
+   "normal_drift": true,
+   "profile": "cylinder",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        275,
+        343
+       ],
+       [
+        319,
+        343
+       ],
+       [
+        319,
+        358
+       ],
+       [
+        275,
+        358
+       ]
+      ]
+     ],
+     "fill": 70
+    }
+   ]
+  },
+  "broadcast_outside__pond_gauge_pole": {
+   "texture": "art/environment/scene_props/broadcast_outside/broadcast_outside__pond_gauge_pole.png",
+   "source_sha256": "f324fdb5974f0fbb06ac589fe342f42611b06679cfc61272d8878b9bf5f362cb",
+   "source_commit": "870d6803e",
+   "profile": "cylinder",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        84,
+        41
+       ],
+       [
+        97,
+        41
+       ],
+       [
+        97,
+        52
+       ],
+       [
+        84,
+        52
+       ]
+      ]
+     ],
+     "fill": 60
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        84,
+        74
+       ],
+       [
+        98,
+        74
+       ],
+       [
+        98,
+        81
+       ],
+       [
+        84,
+        81
+       ]
+      ]
+     ],
+     "fill": 60
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        84,
+        82
+       ],
+       [
+        98,
+        82
+       ],
+       [
+        98,
+        87
+       ],
+       [
+        84,
+        87
+       ]
+      ]
+     ],
+     "fill": 60
+    },
+    {
+     "name": "text_4",
+     "polys": [
+      [
+       [
+        84,
+        104
+       ],
+       [
+        97,
+        104
+       ],
+       [
+        97,
+        116
+       ],
+       [
+        84,
+        116
+       ]
+      ]
+     ],
+     "fill": 60
+    },
+    {
+     "name": "text_5",
+     "polys": [
+      [
+       [
+        84,
+        139
+       ],
+       [
+        97,
+        139
+       ],
+       [
+        97,
+        150
+       ],
+       [
+        84,
+        150
+       ]
+      ]
+     ],
+     "fill": 60
+    },
+    {
+     "name": "text_6",
+     "polys": [
+      [
+       [
+        84,
+        169
+       ],
+       [
+        97,
+        169
+       ],
+       [
+        97,
+        180
+       ],
+       [
+        84,
+        180
+       ]
+      ]
+     ],
+     "fill": 60
+    },
+    {
+     "name": "text_7",
+     "polys": [
+      [
+       [
+        84,
+        204
+       ],
+       [
+        97,
+        204
+       ],
+       [
+        97,
+        215
+       ],
+       [
+        84,
+        215
+       ]
+      ]
+     ],
+     "fill": 60
+    },
+    {
+     "name": "text_8",
+     "polys": [
+      [
+       [
+        84,
+        240
+       ],
+       [
+        97,
+        240
+       ],
+       [
+        97,
+        251
+       ],
+       [
+        84,
+        251
+       ]
+      ]
+     ],
+     "fill": 60
+    },
+    {
+     "name": "text_9",
+     "polys": [
+      [
+       [
+        84,
+        278
+       ],
+       [
+        97,
+        278
+       ],
+       [
+        97,
+        289
+       ],
+       [
+        84,
+        289
+       ]
+      ]
+     ],
+     "fill": 60
+    },
+    {
+     "name": "text_10",
+     "polys": [
+      [
+       [
+        84,
+        316
+       ],
+       [
+        97,
+        316
+       ],
+       [
+        97,
+        327
+       ],
+       [
+        84,
+        327
+       ]
+      ]
+     ],
+     "fill": 60
+    },
+    {
+     "name": "text_11",
+     "polys": [
+      [
+       [
+        84,
+        353
+       ],
+       [
+        98,
+        353
+       ],
+       [
+        98,
+        361
+       ],
+       [
+        84,
+        361
+       ]
+      ]
+     ],
+     "fill": 60
+    },
+    {
+     "name": "text_12",
+     "polys": [
+      [
+       [
+        84,
+        362
+       ],
+       [
+        98,
+        362
+       ],
+       [
+        98,
+        367
+       ],
+       [
+        84,
+        367
+       ]
+      ]
+     ],
+     "fill": 60
+    },
+    {
+     "name": "text_13",
+     "polys": [
+      [
+       [
+        84,
+        391
+       ],
+       [
+        98,
+        391
+       ],
+       [
+        98,
+        402
+       ],
+       [
+        84,
+        402
+       ]
+      ]
+     ],
+     "copy_from": [
+      0,
+      13
+     ]
+    },
+    {
+     "name": "text_14",
+     "polys": [
+      [
+       [
+        83,
+        427
+       ],
+       [
+        97,
+        427
+       ],
+       [
+        97,
+        440
+       ],
+       [
+        83,
+        440
+       ]
+      ],
+      [
+       [
+        83,
+        464
+       ],
+       [
+        97,
+        464
+       ],
+       [
+        97,
+        476
+       ],
+       [
+        83,
+        476
+       ]
+      ],
+      [
+       [
+        83,
+        502
+       ],
+       [
+        97,
+        502
+       ],
+       [
+        97,
+        515
+       ],
+       [
+        83,
+        515
+       ]
+      ]
+     ],
+     "scribble": {
+      "ink": 8,
+      "reach": 6,
+      "line": 99,
+      "edge": 3,
+      "strength": 0.0
+     }
+    }
+   ]
+  },
+  "broadcast_outside__pump_hut": {
+   "texture": "art/environment/scene_props/broadcast_outside/broadcast_outside__pump_hut.png",
+   "source_sha256": "0b2aec3074980c140002a65641391e91b9c46a21d7e26edb8538e66941719235",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        394,
+        204
+       ],
+       [
+        430,
+        204
+       ],
+       [
+        430,
+        222
+       ],
+       [
+        394,
+        222
+       ]
+      ]
+     ],
+     "scribble": {
+      "strength": 0.6
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        402,
+        234
+       ],
+       [
+        419,
+        234
+       ],
+       [
+        419,
+        259
+       ],
+       [
+        402,
+        259
+       ]
+      ]
+     ],
+     "smooth": true
+    }
+   ]
+  },
+  "pawnshop_bathroom__gas_heater": {
+   "texture": "art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__gas_heater.png",
+   "source_sha256": "eb0d29e3509df727b817ba28d1bc7fa2fb2cb07923939f37ddff67462b0dccab",
+   "source_commit": "870d6803e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        40,
+        103
+       ],
+       [
+        73,
+        103
+       ],
+       [
+        73,
+        112
+       ],
+       [
+        40,
+        112
+       ]
+      ]
+     ],
+     "smooth": true
+    },
+    {
+     "name": "text_2",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       110,
+       104,
+       88
+      ],
+      "width": 1.8,
+      "strength": 0.7,
+      "wave": 0.3,
+      "lines": [
+       [
+        42,
+        107.5,
+        52,
+        107.5
+       ],
+       [
+        55,
+        107.5,
+        71,
+        107.5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "recording_booth__mixing_console": {
+   "texture": "art/environment/scene_props/recording_booth/recording_booth__mixing_console.png",
+   "source_sha256": "587a20557af1b78bbffa1e4269d9d7aee223516674d6a36e3eab2f93029d35e1",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        211,
+        29
+       ],
+       [
+        241,
+        29
+       ],
+       [
+        241,
+        52
+       ],
+       [
+        211,
+        52
+       ]
+      ]
+     ],
+     "scribble": {
+      "strength": 0.6
+     }
+    }
+   ]
+  },
+  "mezzanine__grating_stairs": {
+   "texture": "art/environment/scene_props/mezzanine/mezzanine__grating_stairs.png",
+   "source_sha256": "ce9736654eeb8da59bdff97677cc97bd301bbac8e11440ff2a8872f64389f3ce",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        272,
+        157
+       ],
+       [
+        284,
+        164
+       ],
+       [
+        280,
+        182
+       ],
+       [
+        273,
+        200
+       ],
+       [
+        262,
+        192
+       ],
+       [
+        268,
+        172
+       ]
+      ]
+     ],
+     "fill": 85
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        239,
+        270
+       ],
+       [
+        246,
+        275
+       ],
+       [
+        242,
+        299
+       ],
+       [
+        234,
+        294
+       ]
+      ]
+     ],
+     "fill": 85
+    }
+   ]
+  },
+  "recording_booth__reel_recorder": {
+   "texture": "art/environment/scene_props/recording_booth/recording_booth__reel_recorder.png",
+   "source_sha256": "98a828a06ad2dfff4d17f6f4440bdf7f30a2425084934604a737f285c2954a85",
+   "source_commit": "870d6803e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        173,
+        121
+       ],
+       [
+        182,
+        121
+       ],
+       [
+        182,
+        129
+       ],
+       [
+        173,
+        129
+       ]
+      ]
+     ],
+     "fill": 12
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        150,
+        111
+       ],
+       [
+        180,
+        111
+       ],
+       [
+        180,
+        117
+       ],
+       [
+        150,
+        117
+       ]
+      ]
+     ],
+     "fill": 8
+    }
+   ]
+  },
+  "abandoned_factory__cleaner_gear_case": {
+   "texture": "art/environment/scene_props/abandoned_factory/abandoned_factory__cleaner_gear_case.png",
+   "source_sha256": "9d799af9a27021f4c485f013c49f2bf7a35253b5067eb3c737b3658fcaeec756",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        177,
+        118
+       ],
+       [
+        184,
+        118
+       ],
+       [
+        195,
+        138
+       ],
+       [
+        190,
+        141
+       ]
+      ]
+     ],
+     "smooth": true
+    }
+   ]
+  },
+  "rain_chase_alley__shortcut_gate": {
+   "texture": "art/environment/scene_props/rain_chase_alley/rain_chase_alley__shortcut_gate.png",
+   "source_sha256": "aea8a6ee89ff94d74a0b2fa9cc777b124285cf643c247122796b827b04e779e3",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        225,
+        168
+       ],
+       [
+        238,
+        168
+       ],
+       [
+        238,
+        183
+       ],
+       [
+        225,
+        183
+       ]
+      ]
+     ],
+     "copy_from": [
+      0,
+      17
+     ],
+     "cutout": true
+    }
+   ]
+  },
+  "control_room__comm_console": {
+   "texture": "art/environment/scene_props/control_room/control_room__comm_console.png",
+   "source_sha256": "704f8b69a1f86e90d821f0e4addab0f2d17510a9d535bb5eb78d22649084f259",
+   "source_commit": "870d6803e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        380,
+        97
+       ],
+       [
+        398,
+        97
+       ],
+       [
+        398,
+        103
+       ],
+       [
+        380,
+        103
+       ]
+      ],
+      [
+       [
+        422,
+        99
+       ],
+       [
+        440,
+        99
+       ],
+       [
+        440,
+        104
+       ],
+       [
+        422,
+        104
+       ]
+      ],
+      [
+       [
+        412,
+        104
+       ],
+       [
+        440,
+        104
+       ],
+       [
+        440,
+        109
+       ],
+       [
+        412,
+        109
+       ]
+      ]
+     ],
+     "scribble": {
+      "strength": 0.6
+     },
+     "glow": true
+    }
+   ]
+  },
+  "control_room__relay_map_display": {
+   "texture": "art/environment/scene_props/control_room/control_room__relay_map_display.png",
+   "source_sha256": "bd72bb859537d2608d475878c950c7d7d2e0fc198fea2f4686f01d542ceed426",
+   "source_commit": "870d6803e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        491,
+        69
+       ],
+       [
+        515,
+        69
+       ],
+       [
+        515,
+        73
+       ],
+       [
+        491,
+        73
+       ]
+      ]
+     ],
+     "smooth": true,
+     "glow": true
+    },
+    {
+     "name": "text_2",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       70,
+       170,
+       190
+      ],
+      "width": 1.6,
+      "strength": 0.7,
+      "wave": 0.3,
+      "lines": [
+       [
+        493,
+        71.5,
+        513,
+        71.5
+       ]
+      ]
+     },
+     "glow": true
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        491,
+        74
+       ],
+       [
+        530,
+        74
+       ],
+       [
+        530,
+        163
+       ],
+       [
+        491,
+        163
+       ]
+      ],
+      [
+       [
+        515,
+        37
+       ],
+       [
+        527,
+        37
+       ],
+       [
+        527,
+        42
+       ],
+       [
+        515,
+        42
+       ]
+      ]
+     ],
+     "scribble": {
+      "light": true,
+      "strength": 0.7
+     },
+     "glow": true
+    }
+   ]
+  },
+  "terminal_holo": {
+   "texture": "art/environment/props/terminal_holo.png",
+   "source_sha256": "f551c2a4595c241d552d8308f1fe08f9477b5291be9d77c9f04e5d7819ac80fb",
+   "source_commit": "870d6803e",
+   "normal_drift": true,
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        129,
+        115
+       ],
+       [
+        193,
+        115
+       ],
+       [
+        193,
+        122
+       ],
+       [
+        129,
+        122
+       ]
+      ],
+      [
+       [
+        121,
+        130
+       ],
+       [
+        143,
+        130
+       ],
+       [
+        143,
+        143
+       ],
+       [
+        121,
+        143
+       ]
+      ],
+      [
+       [
+        211,
+        135
+       ],
+       [
+        258,
+        135
+       ],
+       [
+        258,
+        143
+       ],
+       [
+        211,
+        143
+       ]
+      ]
+     ],
+     "smooth": true,
+     "glow": true
+    },
+    {
+     "name": "text_2",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       150,
+       250,
+       255
+      ],
+      "width": 2,
+      "strength": 0.75,
+      "wave": 0.3,
+      "lines": [
+       [
+        131,
+        118.5,
+        158,
+        118.5
+       ],
+       [
+        163,
+        118.5,
+        190,
+        118.5
+       ],
+       [
+        123,
+        133,
+        136,
+        133
+       ],
+       [
+        123,
+        140,
+        141,
+        140
+       ],
+       [
+        213,
+        139,
+        232,
+        139
+       ],
+       [
+        236,
+        139,
+        255,
+        139
+       ]
+      ]
+     },
+     "glow": true
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
+        122,
+        146
+       ],
+       [
+        158,
+        146
+       ],
+       [
+        158,
+        159
+       ],
+       [
+        122,
+        159
+       ]
+      ]
+     ],
+     "scribble": {
+      "light": true,
+      "strength": 0.7
+     },
+     "glow": true
+    }
+   ]
+  },
+  "training_range__light_gate": {
+   "texture": "art/environment/scene_props/training_range/training_range__light_gate.png",
+   "source_sha256": "33ef01333071d7249c22c73cef3cc56c56c629c69a4af227b060da196edebbfb",
+   "source_commit": "47e28c37e",
+   "profile": "cylinder",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        50,
+        172
+       ],
+       [
+        61,
+        172
+       ],
+       [
+        61,
+        187
+       ],
+       [
+        50,
+        187
+       ]
+      ]
+     ],
+     "smooth": true
+    }
+   ]
+  },
+  "broadcast_roof__magnet_coil": {
+   "texture": "art/environment/scene_props/broadcast_roof/broadcast_roof__magnet_coil.png",
+   "source_sha256": "4a9d2f2c263fd8878a1737e7a78b431d5c42121e8164fa66826a5b10fcaf2781",
+   "source_commit": "47e28c37e",
+   "profile": "cylinder",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        167,
+        514
+       ],
+       [
+        177,
+        514
+       ],
+       [
+        177,
+        532
+       ],
+       [
+        167,
+        532
+       ]
+      ]
+     ],
+     "smooth": true
+    }
+   ]
+  },
+  "broadcast_roof__generator_unit": {
+   "texture": "art/environment/scene_props/broadcast_roof/broadcast_roof__generator_unit.png",
+   "source_sha256": "2f90847925d75e0168ad077b6299642e7807ed9d35d71293eb1b9172e2ce39b0",
+   "source_commit": "47e28c37e",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        232,
+        172
+       ],
+       [
+        248,
+        172
+       ],
+       [
+        248,
+        184
+       ],
+       [
+        232,
+        184
+       ]
+      ]
+     ],
+     "fill": 70
+    },
+    {
+     "name": "text_2",
+     "polys": [
+      [
+       [
+        211,
+        174
+       ],
+       [
+        221,
+        174
+       ],
+       [
+        221,
+        182
+       ],
+       [
+        211,
+        182
+       ]
+      ]
+     ],
+     "smooth": true
+    }
+   ]
   }
  }
 }

@@ -12,7 +12,7 @@
 
 ## 一、要修，依建議順序
 
-還有 70 張有假字或錯字、7 張太小讀不出來。全部是裝飾，沒有非讀不可的字，都不用改關卡資料。沒寫處理方式的，一律改成同位置、同顏色的短線條，不留大片空白。過場背景正在一場一場換成從關卡照的，所以只當過場背景用的立繪排到最後：換完還有人引用的再修，沒人引用的移到第五節。
+還有 58 張有假字或錯字、5 張太小讀不出來。全部是裝飾，沒有非讀不可的字，都不用改關卡資料。沒寫處理方式的，一律改成同位置、同顏色的短線條，不留大片空白。過場背景正在一場一場換成從關卡照的，所以只當過場背景用的立繪排到最後：換完還有人引用的再修，沒人引用的移到第五節。
 
 ### 第 1 批：當舖（每一章都看得到）
 
@@ -27,20 +27,6 @@
 
 | 圖檔 | 用在哪裡 | 字的內容 | 判定 | 處理 |
 |---|---|---|---|---|
-| `art/environment/scene_props/harbor_street/harbor_street__pole_wire_knot.png` | ch1_street 第 54 欄；ch2_loading 第 52 欄 | 傳單上太小看不清的字 | 太小讀不出來 |  |
-| `art/environment/scene_props/harbor_street/harbor_street__chained_stall.png` | ch1_street 第 14 欄 | 三張紅海報假字 | 假字或錯字 |  |
-| `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__poster_wall.png` | ch1_booth_alley 第 28 欄 | 「再來一次」對；下半部碎紙與塗鴉有假英文 | 假字或錯字 |  |
-| `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__shutter_graffiti.png` | ch1_booth_alley 第 8 欄 | 鐵門噴字「欠…」後面三個不成字 | 假字或錯字 | 「欠」留下，後面改成塗掉的線條 |
-| `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__backup_kiosk.png` | ch1_booth_alley 第 51 欄 | 紅貼紙上的假字 | 假字或錯字 |  |
-| `art/environment/scene_props/harbor_street/harbor_street__parked_scooter.png` | ch2_harbor_street 第 46 欄 | 置物箱貼紙假英文 | 假字或錯字 |  |
-| `art/environment/scene_props/harbor_street/harbor_street__umbrella_vending.png` | ch2_harbor_street 第 9 欄 | 機身 6 張貼紙假字、假商標 | 假字或錯字 |  |
-| `art/environment/scene_props/rooftop/rooftop__rusty_water_tank.png` | ch1_rooftop 第 44 欄；ch2_rooftop 第 44 欄 | 桶身白漆殘字像「E」 | 假字或錯字 | 抹成掉漆 |
-| `art/environment/scene_props/clinic/clinic__quote_plaque.png` | ch1_handoff 第 26 欄 | 「讓每個人都有第二次。」對；下面簽名讀成「讓每一款」 | 假字或錯字 | 只清簽名 |
-| `art/environment/scene_props/suo_boat/suo_boat__boat_umbrella.png` | 過場舞台 ch2_rooftop_watcher | 吊牌 | 太小讀不出來 |  |
-| `art/environment/scene_props/neon_market/neon_market__debt_desk.png` | ch1_street 第 172 欄；ch2_market 第 28 欄；過場舞台 ch2_collection_desk | 紅色印章塊是假字 | 假字或錯字 |  |
-| `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__news_rack.png` | ch1_booth_alley 第 34 欄；ch2_harbor_street 第 37 欄；ch5_phone_alley 第 34 欄；過場舞台 ch5_booth_call | 「降雨量創新高」對；右側書架雜誌封面的假字母 | 假字或錯字 |  |
-| `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__restore_arrow_sign.png` | ch1_booth_alley 第 48 欄；ch2_market_gate 第 95 欄 | 「復原室 25」對；柱上貼紙的假字母 | 假字或錯字 |  |
-| `art/environment/scene_props/rooftop/rooftop__folding_chairs_boxes.png` | ch1_rooftop 第 42 欄；ch2_rooftop 第 42 欄 | 紙箱上像字的方章 | 假字或錯字 |  |
 
 ### 第 4 批：市場與阿麗家
 
@@ -209,6 +195,20 @@
 | `art/environment/scene_props/suo_boat/suo_boat__blanket_bundle.png` | 紙條兩行假字 |
 | `art/environment/scene_props/yong_hideout/yong_hideout__debt_blackboard.png` | 「本利」對；其餘整片假字 |
 | `art/environment/scene_props/yong_hideout/yong_hideout__vault_safe.png` | 門上方鐵牌的亂碼 |
+| `art/environment/scene_props/harbor_street/harbor_street__pole_wire_knot.png` | 線條 |
+| `art/environment/scene_props/harbor_street/harbor_street__chained_stall.png` | 線條 |
+| `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__poster_wall.png` | 「再來一次」 |
+| `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__shutter_graffiti.png` | 「欠」 |
+| `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__backup_kiosk.png` | 線條 |
+| `art/environment/scene_props/harbor_street/harbor_street__parked_scooter.png` | 無 |
+| `art/environment/scene_props/harbor_street/harbor_street__umbrella_vending.png` | 線條 |
+| `art/environment/scene_props/rooftop/rooftop__rusty_water_tank.png` | 無 |
+| `art/environment/scene_props/clinic/clinic__quote_plaque.png` | 「讓每個人都有第二次。」 |
+| `art/environment/scene_props/suo_boat/suo_boat__boat_umbrella.png` | 無 |
+| `art/environment/scene_props/neon_market/neon_market__debt_desk.png` | 線條 |
+| `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__news_rack.png` | 「降雨量創新高」 |
+| `art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__restore_arrow_sign.png` | 「復原室 25」 |
+| `art/environment/scene_props/rooftop/rooftop__folding_chairs_boxes.png` | 無 |
 
 ## 三、正確，保留
 

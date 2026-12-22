@@ -9,6 +9,7 @@ copy_from（平整的面，從同一張圖搬）、
 smooth（素面上的小字，用周圍的顏色補平）、fill（小牌子整塊塗成牌子自己的底色）、scribble（紙上的字換成不成字的筆劃）、strokes（清乾淨的紙上照原來的行補淡線）或 neon（霓虹字改幾劃）；做完把遮罩、模型輸出與結果的雜湊寫回 record。
 --preview 只把結果放進資料夾，不寫貼圖；--step 做到那一步為止（一次看一張）。
 法線照原本的產生方式（配方的 profile，沒寫是 pillow）重算，只換掉有變的像素；normal_of 是和另一張共用法線；
+unlit 把同一塊自發光關掉（原本的漆或章會發光，清掉之後不該還亮著）；
 normal_drift 給當時參數略有不同的舊法線，只加上前後的差；遮罩壓到自發光就停下來。
 """
 from __future__ import annotations
@@ -103,11 +104,24 @@ def copy(picture: np.ndarray, step: dict, channels: int) -> np.ndarray:
 
 
 def smooth(picture: np.ndarray, step: dict) -> np.ndarray:
-    """十幾像素高的素面小字：用範圍外的顏色往內補平。大塊或有紋理的面用模型。"""
+    """十幾像素高的素面小字：用範圍外的顏色往內補平。大塊或有紋理的面用模型。
+    across：鐵捲門這種一條一條的橫紋，每一橫排用左右兩端的顏色接起來，橫紋不會糊掉；
+    寫 "down" 就改成每一直排用上下兩端接（直的燈箱、有上下漸層的面）。"""
     area = area_of(step["polys"], picture.shape[:2])
     result = picture.copy()
-    filled = cv2.inpaint(np.ascontiguousarray(picture[..., :3]), area.astype(np.uint8), 3, cv2.INPAINT_TELEA)
-    result[area, :3] = filled[area]
+    if step.get("across"):
+        down = step["across"] == "down"
+        source, hole = (picture.swapaxes(0, 1), area.T) if down else (picture, area)
+        target = result.swapaxes(0, 1) if down else result
+        for line in np.nonzero(hole.any(axis=1))[0]:
+            places = np.nonzero(hole[line])[0]
+            for run in np.split(places, np.nonzero(np.diff(places) > 1)[0] + 1):
+                first, last = (np.median(source[line, max(at, 0):at + 4, :3], axis=0) for at in (run[0] - 4, run[-1] + 1))
+                blend = ((run - run[0] + 1) / (len(run) + 1))[:, None]
+                target[line, run, :3] = (first * (1 - blend) + last * blend).round()
+    else:
+        filled = cv2.inpaint(np.ascontiguousarray(picture[..., :3]), area.astype(np.uint8), 3, cv2.INPAINT_TELEA)
+        result[area, :3] = filled[area]
     step["record"] = {"pixels_sha256": sha(result.tobytes())}
     return result
 
@@ -302,7 +316,7 @@ def main() -> int:
     picture, shine = before, glow_before
     for step in entry["steps"]:
         if "copy_from" in step:
-            picture = copy(picture, step, 3)
+            picture = copy(picture, step, 4 if step.get("cutout") else 3)  # cutout：飄在透明處的記號，連透明度一起搬
             if step.get("glow"):  # 會發光的紙：自發光同一塊也搬，連透明度
                 shine = copy(shine, dict(step), 4)
         elif "neon" in step:
@@ -313,6 +327,11 @@ def main() -> int:
                 shine = strokes(shine, dict(step))
         elif "scribble" in step:
             picture = scribble(picture, step)
+            if step.get("glow"):  # 自發光圖的顏色與透明度各自都有字的形狀，兩邊都換
+                veil = np.dstack([shine[..., 3]] * 3 + [np.full(shine.shape[:2], 255, np.uint8)])
+                veil = scribble(veil, dict(step))[..., 0]
+                shine = scribble(shine, dict(step))
+                shine[..., 3] = veil
         elif step.get("smooth") or "fill" in step:
             clean = fill if "fill" in step else smooth
             picture = clean(picture, step)
@@ -320,6 +339,9 @@ def main() -> int:
                 shine = clean(shine, dict(step))
         else:
             picture = edit(picture, step, entry["scale"], f"{args.id}_{step['name']}", work)
+        if step.get("unlit"):  # 原本會發光的漆或章清掉之後不再發光：自發光同一塊變透明
+            shine = shine.copy()
+            shine[area_of(step["polys"], shine.shape[:2])] = 0
         if step["name"] == args.step:
             break
     touched = (before != picture).any(axis=2)
