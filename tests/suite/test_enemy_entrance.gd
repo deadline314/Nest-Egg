@@ -15,6 +15,7 @@ func run() -> void:
 	await _test_one_after_another()
 	await _test_boss()
 	await _test_boss_poses()
+	await _test_gives_way()
 	EnemyEntrance.enabled = false
 
 
@@ -24,6 +25,7 @@ func _test_data() -> void:
 		var id := file.get_basename()
 		var spec := EnemyEntrance.read("res://data/entrances/" + file)
 		check(not spec.is_empty(), "%s entrance loads" % id)
+		check(GameState.flag_defaults.get(EnemyEntrance.SEEN % id) is bool, "%s: having met it is a declared flag, or story results refuse to save" % id)
 		check(ResourceLoader.exists("res://data/enemies/%s.tres" % id), "%s is a real enemy" % id)
 		for row: Array in spec.get("sounds", []):
 			check(bank.has(row[1]), "%s uses a sound that exists: %s" % [id, row[1]])
@@ -150,4 +152,21 @@ func _test_boss_poses() -> void:
 		check(await _wait_playing(boss, true, 90), "%s makes an entrance" % id)
 		await physics_frames(12)
 		check(boss.entrance != null and boss._rig_input.action == boss.entrance.pose() and boss.entrance.pose() != &"", "%s acts out its entrance (%s)" % [id, boss._rig_input.action])
+		await end_level(level)
+
+
+## 劇情插進來、或頭目演到一半被移走：玩家都要能動，鏡頭要回來。
+func _test_gives_way() -> void:
+	for by_story in [true, false]:
+		await open_level(10.0)
+		level.camera.snap_to_target()
+		var boss := _meet(WATCHDOG, 20.0)
+		check(await _wait_playing(boss, true, 90) and level.player.is_watching(), "the watchdog holds the stage")
+		if by_story:
+			EventBus.cinematic_started.emit()
+		else:
+			boss.queue_free()
+			await physics_frames(2)
+		check(not level.player.is_watching(), "the player can move again (%s)" % ("a scene starts" if by_story else "the boss is gone"))
+		check(level.camera._presentation_owner == null or level.camera._presentation_owner.get_ref() == null, "the camera is free for the scene")
 		await end_level(level)

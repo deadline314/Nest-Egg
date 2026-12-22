@@ -14,7 +14,8 @@ extends Node
 
 signal ended
 
-const PATH := "res://data/entrances/%s.json"
+const DIR := "res://data/entrances"
+const PATH := DIR + "/%s.json"
 const SEEN := "met_enemy_%s"
 ## 一般敵人：離畫面邊緣這麼近還不算看得到；兩種新敵人之間至少隔幾秒；主角已經貼到這麼近就直接開打。
 const SCREEN_MARGIN := 22.0
@@ -63,6 +64,14 @@ static func attach(to: Enemy) -> EnemyEntrance:
 	return entrance
 
 
+## 每種登場「看過了」的旗標。劇本載入時一起登記：沒登記的旗標會讓劇情結果整份拒存，過場停在原地。
+static func flag_defaults() -> Dictionary:
+	var flags := {}
+	for file in DirAccess.get_files_at(DIR):
+		flags[SEEN % file.get_basename()] = false
+	return flags
+
+
 static func seen(id: StringName) -> bool:
 	return GameState.has_flag(StringName(SEEN % id))
 
@@ -101,6 +110,16 @@ static func problem_in(raw: Variant) -> String:
 	if not path.is_empty() and (path[-1][1] != 0.0 or path[-1][2] != 0.0):
 		return "path 最後一筆要回到 0, 0"
 	return ""
+
+
+func _ready() -> void:
+	EventBus.cinematic_started.connect(_yield_to_story)
+
+
+## 劇情開始：演到一半的登場立刻收掉，控制權與鏡頭還回去。
+func _yield_to_story() -> void:
+	if playing:
+		_finish()
 
 
 ## 現在該不該由登場接手（true 時敵人自己的狀態機停著）。每個物理格由敵人呼叫。

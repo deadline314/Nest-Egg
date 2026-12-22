@@ -260,6 +260,7 @@ func load_all() -> void:
 	_restoration_counters.clear()
 	outcomes.clear()
 	GameState.flag_defaults.clear()
+	GameState.register_flag_defaults(EnemyEntrance.flag_defaults(), EnemyEntrance.DIR)
 	for path in chapter_paths():
 		load_chapter(path)
 
