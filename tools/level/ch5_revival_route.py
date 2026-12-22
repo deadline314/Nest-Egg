@@ -31,10 +31,10 @@ def configure():
     )
     kit.RES[PEAR_GLYPH] = "res://data/npcs/ch5_pear.tres"
     kit.THEMES.update({
-        "harbor_street": ("asphalt", ["shopfront", "shutter_block"], None, 0.12, "sky_storm",
+        "harbor_street": ("asphalt", ["shopfront", "shutter_block"], None, 0.12, "sky_storm_steel",
                           ["harbor_street", "pawnshop_front", "anchor_phone_booth"]),
         # 同一間復原館（NE-462）：和第一、四章一樣的暖色木牆。
-        "revival_lounge": ("facility_floor", ["facility_wall"], "lounge_wall", 0.0, "sky_storm",
+        "revival_lounge": ("facility_floor", ["facility_wall"], "lounge_wall", 0.0, "sky_storm_steel",
                            ["revival_lounge"]),
     })
 
@@ -55,6 +55,7 @@ def _street(ground):
                       (36, "street_depot", "22", [], "00"),                 # 當舖後巷的巷口：灰牆平房
                       (44, "across_shutter_block", "0", ["0", "2"], "0"),
                       (48, "street_slate", "33", [], "01")]                 # 復原館：灰藍灰泥平房，門在第 51 欄，旁邊是電話亭巷口；上面看得到天空
+    area.zone(0, "alley_calm")   # 沒有光影區段時是預設的白光，雨夜看起來像紫色的白天（BG-140）
     area.prop("harbor_street__fish_cart", 17)
     area.prop("harbor_street__steam_manhole", 28)
     area.prop("pawnshop_front__pawn_sign_street", 3, y=14, dx=8, support="wall")

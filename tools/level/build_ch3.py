@@ -168,9 +168,9 @@ THEMES = {
     # 廣場的背景（NE-462 室外背景第二區）：白天小雨的港區廣場自己的立面（公家辦事處、倉庫、騎樓），照公眾攤道的做法。
     'plaza': ('plaza_asphalt', ['plaza_square'], None, 0.22, 'sky_haze', ['harbor_plaza', 'sluice_hall', 'harbor_street']),
     'pump': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm', ['sluice_hall', 'control_room', 'mezzanine']),
-    'mezzanine': ('steel_plate', ['facility_wall'], 'facility_panel', 0.0, 'sky_storm', ['mezzanine', 'anchor_phone_booth', 'clinic']),
-    'clinic': ('facility_floor', ['facility_wall'], 'facility_panel', 0.0, 'sky_storm', ['clinic', 'nursing_ward', 'control_room']),
-    'gate_hall': ('facility_floor', ['facility_wall'], 'facility_panel', 0.0, 'sky_storm', ['gate_hall', 'clinic', 'anchor_phone_booth']),
+    'mezzanine': ('steel_plate', ['facility_wall'], 'maintenance_wall', 0.0, 'sky_storm_steel', ['mezzanine', 'anchor_phone_booth', 'clinic']),
+    'clinic': ('facility_floor', ['facility_wall'], 'hightech_wall', 0.0, 'sky_storm_steel', ['clinic', 'nursing_ward', 'control_room']),
+    'gate_hall': ('facility_floor', ['facility_wall'], 'hightech_wall', 0.0, 'sky_storm_steel', ['gate_hall', 'clinic', 'anchor_phone_booth']),
     # 玻璃邊緣以上是日照區：晴天的天空、玻璃帷幕的牆面，雨只在玻璃外面（關卡 rain=false）。
     'glass_edge': ('facility_floor', ['glass_tower'], None, 0.0, 'sky_blue_clouds', ['sunlit_district', 'clearwater', 'anchor_phone_booth']),
     'showroom': ('facility_floor', ['glass_tower'], 'glass_curtain', 0.0, 'sky_blue_clouds', ['clearwater', 'sunlit_district']),

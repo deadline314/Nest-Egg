@@ -51,20 +51,9 @@
    "seed": 7527,
    "fit": "meters",
    "style": "dark",
-   "glow": [
-    {
-     "hue": [
-      165,
-      215
-     ],
-     "smin": 0.25,
-     "vmin": 0.65,
-     "soft": 1.2
-    }
-   ],
    "data": {
     "ripple": true,
-    "drip_from": "Vector2(0.47, 0.28)",
+    "drip_from": "Vector2(0.47, -4)",
     "drip_to": "Vector2(0.47, 0.605)",
     "drip_period": 1.7
    },
@@ -78,7 +67,7 @@
      42.0
     ]
    },
-   "height_m": 1.4,
+   "height_m": 0.747,
    "new": {
     "display_name": "漏水桶",
     "category": "scene"
@@ -1049,7 +1038,7 @@
      45.0
     ]
    },
-   "height_m": 1.5,
+   "height_m": 0.813,
    "new": {
     "display_name": "掛滿工具的洞洞板",
     "category": "scene"
@@ -3649,7 +3638,7 @@
      15.0
     ]
    },
-   "height_m": 0.5,
+   "height_m": 0.333,
    "new": {
     "display_name": "「船錢」罐",
     "category": "scene"
@@ -3814,7 +3803,7 @@
      16.5
     ]
    },
-   "height_m": 0.55,
+   "height_m": 0.35,
    "new": {
     "display_name": "砧板與紅蘿蔔",
     "category": "scene"
@@ -3910,7 +3899,7 @@
      18.0
     ]
    },
-   "height_m": 0.6,
+   "height_m": 0.433,
    "new": {
     "display_name": "日曆",
     "category": "scene"
@@ -10908,7 +10897,7 @@
      19.5
     ]
    },
-   "height_m": 0.65,
+   "height_m": 0.203,
    "new": {
     "display_name": "「今天的」飯菜與標籤",
     "category": "scene"

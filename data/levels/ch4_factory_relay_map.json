@@ -58,5 +58,6 @@
     {"id": "abandoned_factory__rust_tank", "x": 51, "ground": true},
     {"id": "hazard_sign", "x": 69, "support": "wall", "ground": true},
     {"id": "abandoned_factory__power_panel", "x": 80, "y": 13, "support": "wall"}
-  ]
+  ],
+  "ground_section": {"style": "interior", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7}
 }

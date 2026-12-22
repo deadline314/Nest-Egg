@@ -230,7 +230,7 @@ props = [
     prop("vending_machine", 67), prop("street_lamp", 52),
     # S2 霓虹市集：燈籠、麵攤、販賣機、路燈、電線桿、積水、候車亭
     prop("lantern_string", 72, False, 10), prop("lantern_string", 120, False, 10), prop("noodle_stall", 70),
-    prop("vending_machine", 87), prop("street_lamp", 82), prop("street_lamp", 128), prop("utility_pole", 75, dx=-16),
+    prop("vending_machine", 88), prop("street_lamp", 82), prop("street_lamp", 128), prop("utility_pole", 75, dx=-16),
     prop("utility_pole", 156, dx=-16), prop("puddle", 100), prop("puddle", 118), prop("puddle", 136),
     prop("bus_stop", 134), prop("bench", 121), prop("dumpster", 114), prop("fire_escape", 106, False, 19),
     prop("trash_can", 90), prop("graffiti", 144, False, 18), prop("billboard_ad", 148, False, 12),

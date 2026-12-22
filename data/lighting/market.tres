@@ -5,7 +5,7 @@
 
 [sub_resource type="Resource" id="LampStyle_1"]
 script = ExtResource("2_lamp")
-colors = PackedColorArray(1.0,0.2,0.62,1, 0.35,0.88,1.0,1)
+colors = PackedColorArray(0.8,0.92,1.0,1, 1.0,0.8,0.48,1)
 energy = 1.6
 radius = 190.0
 flicker_chance = 0.01
@@ -17,15 +17,15 @@ fixture_tint = 0.3
 [resource]
 script = ExtResource("1_script")
 id = &"market"
-ambient_color = Color(0.28,0.245,0.36,1)
-background_tint = Color(0.95,0.85,1.0,1)
-fog_color = Color(0.56,0.30,0.66,1)
-fog_density = 1.0
+ambient_color = Color(0.262,0.272,0.3,1)
+background_tint = Color(1.42,1.42,1.44,1)
+fog_color = Color(0.36,0.41,0.46,1)
+fog_density = 0.65
 glow_threshold = 1.1
 glow_intensity = 0.85
 saturation = 0.82
-contrast = 1.04
-shadow_tint = Color(0.95,0.9,1.1,1)
+contrast = 1.08
+shadow_tint = Color(0.97,1.0,1.05,1)
 highlight_tint = Color(1.05,1.0,0.97,1)
 vignette = 0.3
 grain = 0.0
@@ -35,5 +35,5 @@ neon_energy = 1.0
 character_floor = 0.62
 enemy_fill_scale = 1.2
 lightning_rate = 2.5
-rim_color = Color(1.0,0.35,0.75,1)
+rim_color = Color(0.72,0.86,1.0,1)
 rim_energy = 0.25

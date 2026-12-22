@@ -155,7 +155,32 @@ def brace(c: Canvas, p: dict, x: float, w: float, h: float, ground: float) -> No
     c.poly([(foot[0] - 5 * u, ground), (foot[0] - 3.4 * u, ground - 2.6 * u), (foot[0] + 3.4 * u, ground - 2.6 * u), (foot[0] + 5 * u, ground)], p["metal_dark"], 170, p["ink"], 0.3 * u, 74)
 
 
-def paint(c: Canvas, p: dict, rng: random.Random, it: dict, ground: float) -> bool:
+def ghost(c: Canvas, p: dict, rng: random.Random, cx: float, cy: float, w: float, h: float) -> None:
+    """Where a machine used to hang: the wall is paler, four bolts are left, and the cut end of its conduit sticks out."""
+    u = c.u
+    a, b = w * u / 2, h * u / 2
+    pale = mix(p["base"], p["light"], 0.38)
+    c.poly([(cx - a, cy - b + u), (cx - a * 0.3, cy - b), (cx + a, cy - b), (cx + a, cy + b * 0.7), (cx + a * 0.8, cy + b), (cx - a, cy + b)], pale)
+    c.line([(cx - a, cy - b), (cx + a, cy - b)], mix(p["base"], p["dark"], 0.8), 0.7 * u, 116)  # grime that stopped at its edge
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            x, y = cx + sx * (a - 1.8 * u), cy + sy * (b - 1.8 * u)
+            c.ellipse(x, y, 0.8 * u, 0.8 * u, mix(RUST, p["dark"], 0.35), 100, p["ink"], 0.25 * u)
+            rust(c, p, rng, x - 0.6 * u, y + 0.6 * u, 1.4, rng.uniform(3, 8))
+    c.line([(cx, cy - b), (cx, cy - b - 9 * u)], p["metal_dark"], 1.8 * u, 160)
+    for dx, long in ((-0.9, 4.0), (0.2, 6.0), (1.1, 3.0)):
+        c.line([(cx + dx * 0.4 * u, cy - b), (cx + dx * u, cy - b + long * u)], p["ink"] if dx else p["accent"], 0.5 * u, 150)
+
+
+def trace(c: Canvas, p: dict, x: float, y: float, w: float, lit: tuple | None) -> None:
+    """One of the station's line lamps: a slim tube in a tray. Dark when `lit` is None, and then the far end hangs from its clip."""
+    u = c.u
+    drop = 0.0 if lit else 2.6 * u
+    c.line([(x - u, y), (x + (w + 1) * u, y)], p["metal_dark"], 2.2 * u, 150)
+    c.line([(x, y), (x + w * u, y + drop)], p["glass_light"] if lit is None else lit, 1.0 * u, 170, glow=None if lit is None else lit + (230,))
+
+
+def paint(c: Canvas, p: dict, rng: random.Random, it: dict, ground: float, lit: tuple | None = None) -> bool:
     """Paint one damage item; False when the type is not one of them."""
     u, t = c.u, it["t"]
     y = ground - float(it.get("y", 0)) * u
@@ -173,6 +198,10 @@ def paint(c: Canvas, p: dict, rng: random.Random, it: dict, ground: float) -> bo
         damp(c, p, rng, ground - 3.0 * u, h)
     elif t == "brace":
         brace(c, p, x, w, h, ground)
+    elif t == "ghost":
+        ghost(c, p, rng, cx, y, w, h)
+    elif t == "trace":
+        trace(c, p, x, y, w, lit)
     else:
         return False
     return True

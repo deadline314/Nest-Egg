@@ -66,8 +66,8 @@
     {"id": "anchor_phone_booth__trash_bags", "x": 38, "ground": true},
     {"id": "rain_chase_alley__ac_stack", "x": 42, "ground": true}
   ],
+  "ground_section": {"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.6},
   "lamp_fixtures": {"38,14": {"fixture": "gooseneck_sign", "glow": 0.7, "energy": 0.45}},
   "key_light": {"source": "lamp", "x": 26, "y": 11, "color": [0.84, 0.9, 1.0], "energy": 0.6, "light_radius": 300, "halo_radius": 48, "halo_alpha": 0.35, "front_wash": 0.03, "shafts": {"count": 1, "angle": 0, "length": 120, "width": 20, "spread": 0}, "occlusion": [0.05, 0.3], "period": 40},
-  "near_foreground": [{"anchor": "top", "pieces": ["cables"], "above": 175, "spacing": [360, 520], "from": 0, "to": 56}],
-  "ground_section": {"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.6}
+  "near_foreground": [{"anchor": "top", "pieces": ["cables"], "above": 175, "spacing": [360, 520], "from": 0, "to": 56}]
 }

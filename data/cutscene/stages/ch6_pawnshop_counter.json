@@ -92,10 +92,10 @@
    "kind": "sprite",
    "path": "res://art/environment/scene_props/radio_workbench/radio_workbench__pegboard_tools.png",
    "pos": [
-    378.0,
-    74.0
+    410.0,
+    115.2
    ],
-   "scale": 0.3335,
+   "scale": 0.181,
    "filter": "linear",
    "source_width": 442,
    "support": "釘在牆上，和關卡同一個位置"
@@ -117,12 +117,11 @@
    "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__leak_bucket.png",
    "pos": [
     570.0,
-    208.0
+    247.2
    ],
-   "scale": 0.3339,
+   "scale": 0.1774,
    "filter": "linear",
    "source_width": 124,
-   "glow": true,
    "support": "放在地面上，和關卡同一個位置"
   },
   {

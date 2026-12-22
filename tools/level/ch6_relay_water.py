@@ -21,7 +21,7 @@ PORTALS = (
 LOCK_TEXT = PORTALS[0][6]
 LOCK_COPY = ("Connect the backup power upstairs first.",
              "先に上層の予備電源をつなぐ。")
-THEME = ("facility_floor", ["facility_wall"], "facility_panel", 0.0, "sky_storm",
+THEME = ("facility_floor", ["facility_wall"], "maintenance_wall", 0.0, "sky_storm_steel",
          ["recording_booth", "broadcast_outside"])
 
 

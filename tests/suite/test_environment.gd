@@ -1383,7 +1383,7 @@ func _test_local_drip() -> void:
 	node.queue_free()
 	var broken := PropNode.new()
 	var broken_data := bucket.duplicate() as PropData
-	broken_data.drip_to = Vector2(0.5, 0.1)
+	broken_data.drip_to = Vector2(0.5, 1.5)   # 承接面在貼圖外
 	broken.setup(broken_data, Vector2(-5000.0, -5000.0))
 	runner.add_child(broken)
 	check(broken.get_node_or_null("LocalDrip") == null, "invalid drip data keeps the static image")

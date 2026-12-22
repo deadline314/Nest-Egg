@@ -37,5 +37,6 @@
     {"id": "recording_booth__script_sheets", "x": 18, "dx": 2, "y": 18, "dy": -10, "support": "prop", "support_id": "recording_booth__mixing_console", "support_x": 17, "support_dy": 4},
     {"id": "recording_booth__desk_microphone", "x": 20, "y": 18, "dy": -10, "support": "prop", "support_id": "recording_booth__mixing_console", "support_x": 17, "support_dy": 4},
     {"id": "control_room__sos_panel", "x": 29, "y": 16, "dy": 8, "support": "wall"}
-  ]
+  ],
+  "ground_section": {"style": "interior", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7}
 }

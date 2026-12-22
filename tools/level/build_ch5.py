@@ -44,7 +44,7 @@ def _configure():
     kit.RES = {glyph: f"res://data/npcs/ch5_{ident}.tres"
                for ident, (glyph, _, _, _) in OBJECTS.items()}
     kit.THEMES = {
-        "pawnshop": ("concrete", ["shopfront", "brick_block"], "brick", 0.0, "sky_storm",
+        "pawnshop": ("concrete", ["shopfront", "brick_block"], "brick", 0.0, "sky_storm_steel",
                      ["pawnshop_front", "pawnshop_kitchen", "basement_door", "harbor_street", "factory_office", "basement", "radio_workbench"]),
     }
     kit.CURVE = {}

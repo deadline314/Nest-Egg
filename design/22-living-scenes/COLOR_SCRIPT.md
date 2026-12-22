@@ -34,7 +34,7 @@
 | 章 | 情緒 | 主色 | 主光色 | 暗部色 | 理由 |
 |---|---|---|---|---|---|
 | 當舖（每章都回來） | 家、喘一口氣（第一章夜；第二、四章早上；第三章早上與傍晚） | 暖褐 | 琥珀燈泡 | 深褐 | 全遊戲唯一固定的暖色，回來時一眼認得 |
-| 第一章 | 霓虹夜城、陌生 | 紫藍 | 洋紅霓虹（街道、酒吧）／冷藍（巷子、屋頂） | 深紫 | 主角剛踏進這座城：好看但不屬於她 |
+| 第一章 | 冷雨裡的破街、陌生 | 鋼灰 | 冷白的工作燈、鈉燈黃 | 近黑的藍灰 | 主角剛踏進這座城：沒有人修，也沒有人歡迎她（2026-12-22 由霓虹紫改成冷灰） |
 | 第二章 | 港口、工作與帳 | 灰藍綠 | 鈉燈琥珀 | 深藍綠 | 從霓虹換成港區的工作燈：顏色變實際、變冷 |
 | 第三章 | 玻璃區：外面陽光、裡面無菌 | 室外暖杏／室內冷白青 | 太陽暖光／日光燈白 | 室外暖褐／室內灰藍 | 有錢的地方第一次有日光；一進室內就冷下來 |
 | 第四章 | 工廠與病房、消耗 | 鏽褐／病綠 | 爐火橘／慘綠白 | 暗土色／深綠 | 顏色開始變髒、變不舒服 |
@@ -45,17 +45,18 @@
 |---|---|---|---|
 | ch1_prologue、chN_pawnshop | #5a4434 | #ffb060 | #3a2a22 |
 | ch1_pawnshop_dawn | #50555e | #c8e4ff | #343844 |
-| ch1_booth_alley、ch1_stall | #2c2f52 | #86b8ff | #2a2448 |
+| ch1_booth_alley（遠景偏色 0.12） | #303a40 | #aed0dc | #1c2428 |
+| ch1_stall（遠景偏色 0.15） | #383c44 | #b4c8dc | #24282f |
 | ch1_street（冷硬殘破，見 [WORLD_LOOK.md](WORLD_LOOK.md)；遠景偏色 0.12） | #343b44 | #b8d2e6 | #1e242c |
-| ch1_handoff | #3a2c52 | #ff5ab8 | #2a1f44 |
-| ch1_lounge、ch4_revival_lounge | #4a3a62 | #ff5ab8 | #2e2246 |
-| ch1_rooftop | #2c3448 | #8cb4ff | #20283c |
-| ch1_warehouse、ch1_vault | #2e2622 | #c8e0ff（探照燈的冷白，劇本指定冷藍） | #22203a |
+| ch1_handoff（遠景偏色 0.12） | #3a434b | #d2e4f0 | #20272e |
+| ch1_lounge、ch4_revival_lounge | #3f4852 | #d0e2ec | #242b33 |
+| ch1_rooftop（遠景偏色 0.12） | #2e3842 | #a4c0d8 | #1c242d |
+| ch1_warehouse、ch1_vault | #2e2a27 | #c8dcea（探照燈的冷白，劇本指定冷藍） | #1d2024 |
 | ch2_ali_home | #2e3846 | #d0e4ff | #1e2a36 |
 | ch2_harbor_street | #263c46 | #ffb050 | #14282e |
 | ch2_market、ch2_market_gate | #2c3a48 | #ff8a5c | #1a2a34 |
-| ch2_lounge_front | #33344e | #ff6aa8 | #1e2438 |
-| ch2_loading | #263a42 | #ff9a44 | #14262c |
+| ch2_lounge_front | #3c3d3e | #d2e4f0 | #20272e |
+| ch2_loading | #343b39 | #ff9a44 | #14262c |
 | ch2_ledger_front | #2c3438 | #ffb050 | #18262a |
 | ch2_ledger_office | #3a3028 | #ffb050 | #1a2428 |
 | ch2_rooftop | #28384a | #ffbe70 | #18283a |
@@ -70,7 +71,7 @@
 | ch4_factory_approach | #44342a | #ff944a | #2a2a22 |
 | ch4_factory_loading、cleaning、relay、safety、work | #6e5a4a | #ffb878 | #3a3a2c |
 | ch4_factory_office、ch4_nursing_ward、ch4_ward_lamp_bay | #46504a | #c8ffd0 | #2c362e |
-| ch4_factory_roof | #383a40 | #ff9a5a | #24262c |
+| ch4_factory_roof | #3d3a37 | #ff9a5a | #24262c |
 | ch4_ward_reception | #8a9290 | #e6fff0 | #566260 |
 
 第五、六章的區域多數還沒有光影區段，等它們有了再補進表裡。

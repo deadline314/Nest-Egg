@@ -57,6 +57,10 @@ const LIGHT_SPACING := 34.0
 const UNDER_DECK_Z := WorldLayers.BACK_WALL - 1
 ## 地板邊緣下方的影子從邊緣下多少像素開始（走道頂面的亮邊不動）。
 const LIP_CLEAR := 4.0
+## 走道下緣影子的顏色：不用 deep，亮的區域 deep 比走道下面那條還亮，疊上去反而變亮。
+const LIP_COLOR := Color(0.02, 0.02, 0.03)
+## 底色的亮度上限：白天的樣品房環境光很亮，剖面不能比牆還搶眼。
+const MAX_LEVEL := 0.2
 ## 分塊的寬度（像素）：畫面外的塊整塊不畫。
 const CHUNK := 512.0
 
@@ -252,6 +256,8 @@ func _tone(ambient: Color) -> void:
 	base = Color(ambient.r * 0.5, ambient.g * 0.43, ambient.b * 0.4)
 	if base.get_luminance() < min_level:
 		base = ColorScript.match_luminance(base if base.get_luminance() > 0.001 else Color(0.5, 0.5, 0.55), min_level)
+	elif base.get_luminance() > maxf(MAX_LEVEL, min_level):
+		base = ColorScript.match_luminance(base, maxf(MAX_LEVEL, min_level))
 	structure = base * 1.45
 	structure.a = 1.0
 	var deep_level := maxf(base.get_luminance() * 0.2, min_level * DEEP_FLOOR)
@@ -342,7 +348,7 @@ func _draw_chunk(chunk: Node2D, runs: Array[Rect2], index: int) -> void:
 			_ramp_rect(_c, Rect2(run.position, Vector2(run.size.x, minf(top_ramp, run.size.y))), Color(deep, 1.0))
 		if lip_shadow > 0.0 and start > LIP_CLEAR:
 			# 地板邊緣下方的影子：從邊緣下 LIP_CLEAR 像素開始（走道頂面的亮邊不動）往下加深到剖面開始處。
-			_fade_rect(_c, Rect2(run.position.x, run.position.y - start + LIP_CLEAR, run.size.x, start - LIP_CLEAR), Color(deep, lip_shadow))
+			_fade_rect(_c, Rect2(run.position.x, run.position.y - start + LIP_CLEAR, run.size.x, start - LIP_CLEAR), Color(LIP_COLOR, lip_shadow))
 		match style:
 			"masonry":
 				_masonry(run, rng)

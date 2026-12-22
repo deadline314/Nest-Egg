@@ -37,5 +37,6 @@
     {"id": "dawn_noodle_stall__cat_box_bed", "x": 15, "ground": true},
     {"id": "dawn_noodle_stall__shop_shutter_dawn", "x": 6, "ground": true}
   ],
+  "ground_section": {"style": "masonry", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0, "lip_shadow": 0.7},
   "lamp_fixtures": {"44,15": {"fixture": "gooseneck_sign", "glow": 0.7, "energy": 0.45}}
 }

@@ -179,5 +179,18 @@
   "res://art/environment/facades/warehouse_b5.png": 0.0,
   "res://art/environment/facades/warehouse_cap0.png": 0.6666666666666666,
   "res://art/environment/facades/warehouse_g0.png": 0.0,
-  "res://art/environment/facades/warehouse_g1.png": 0.0
+  "res://art/environment/facades/warehouse_g1.png": 0.0,
+  "res://art/environment/facades/station_wall_b0.png": 0.0,
+  "res://art/environment/facades/station_wall_b1.png": 0.0,
+  "res://art/environment/facades/station_wall_b2.png": 0.0,
+  "res://art/environment/facades/station_wall_b3.png": 0.0,
+  "res://art/environment/facades/station_wall_b4.png": 0.0,
+  "res://art/environment/facades/station_wall_b5.png": 0.0,
+  "res://art/environment/facades/station_wall_cap0.png": 0.625,
+  "res://art/environment/facades/station_wall_cap1.png": 0.625,
+  "res://art/environment/facades/station_wall_g0.png": 0.0,
+  "res://art/environment/facades/station_wall_g1.png": 0.0,
+  "res://art/environment/facades/station_wall_g2.png": 0.0,
+  "res://art/environment/facades/station_wall_g3.png": 0.0,
+  "res://art/environment/facades/station_wall_g4.png": 0.0
 }

@@ -84,5 +84,6 @@
     {"x0": 48, "x1": 53, "y0": 18, "y1": 19, "material": "poured_concrete"},
     {"x0": 66, "x1": 71, "y0": 19, "y1": 19, "material": "steel_plate"}
   ],
+  "ground_section": {"style": "steel", "start": 14, "min_level": 0.16, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5, "lip_shadow": 0.7},
   "roof_anchors": {"retry": [6, 19], "arena": [12, 58], "ji_post": [37, 19], "reinforcement_stair": [55, 19], "antenna_node": [29, 19], "mother_chair": [69, 18], "care_exit": [75, 19], "disconnect_station": [83, 19]}
 }

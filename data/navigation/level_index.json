@@ -393,7 +393,7 @@
 			"height": 24.0,
 			"id": "ch5_back_alley",
 			"layout_path": "res://data/levels/ch5_back_alley_map.json",
-			"sha256": "828137fa91308368fe5468d2c49965554f51187e254cbc41b5a8f36218bf9089",
+			"sha256": "30c9486ac1b4767d6ffeb6ba0c0eae87932bd5dd0ce60200a69005a6f7553353",
 			"tile_size": 16.0
 		},
 		{
@@ -411,7 +411,7 @@
 			"height": 24.0,
 			"id": "ch5_basement_stair",
 			"layout_path": "res://data/levels/ch5_basement_stair_map.json",
-			"sha256": "971ef6b72bb6aa592331295579d5c9faabab4cc44105f8f0429ea628d35abe78",
+			"sha256": "28f480bf832a75acba87db075b9323654ef3d705ec01ec18fd5bb2c6261145a7",
 			"tile_size": 16.0
 		},
 		{
@@ -420,7 +420,7 @@
 			"height": 24.0,
 			"id": "ch5_gray_path",
 			"layout_path": "res://data/levels/ch5_gray_path_map.json",
-			"sha256": "c3cca9766c9a9131aaba3de31207e81e803aad55e6f3949bccab1da0997440a7",
+			"sha256": "bce883bb94553d60d39dcbadb0b4a6a1fa9a504bc487e3060de5d24f11120655",
 			"tile_size": 16.0
 		},
 		{
@@ -429,7 +429,7 @@
 			"height": 24.0,
 			"id": "ch5_harbor_street",
 			"layout_path": "res://data/levels/ch5_harbor_street_map.json",
-			"sha256": "ccc9eb49426644f814638862cbdd21619925c572ce115ba8b7a3f40beb9246e8",
+			"sha256": "52e6a72cf61a11e4441f62353d561e02ad4c22c64f6d162b8afbcb5b4bb2db5f",
 			"tile_size": 16.0
 		},
 		{
@@ -465,7 +465,7 @@
 			"height": 24.0,
 			"id": "ch6_ali_homefront",
 			"layout_path": "res://data/levels/ch6_ali_homefront_map.json",
-			"sha256": "2c128d632c9341a425f017301d6d0c69405e0b89af82482e23416655458de73f",
+			"sha256": "8da4dda275a8924d4476a72ddad1f3f1182b4cb62fb392e963c7a74f145bb83b",
 			"tile_size": 16.0
 		},
 		{
@@ -483,7 +483,7 @@
 			"height": 24.0,
 			"id": "ch6_broadcast_overpass",
 			"layout_path": "res://data/levels/ch6_broadcast_overpass_map.json",
-			"sha256": "7b2153ae31dfafc0755fd4da0b658de506cda599c4ffb6824a4491c71a5ca40e",
+			"sha256": "1904c7d10aadd7b4fc52118bc353ec93818325f3d900406b75a38fa6e42dcf8a",
 			"tile_size": 16.0
 		},
 		{
@@ -528,7 +528,7 @@
 			"height": 24.0,
 			"id": "ch6_rain_chase_alley",
 			"layout_path": "res://data/levels/ch6_rain_chase_alley_map.json",
-			"sha256": "0867ebe3bc9845dd5a4703a88febc573de958db736821e301d2d33e9486a333b",
+			"sha256": "1eaef1e0ccdc2acffbbe124030d988462efe073cd32e59aae7384571d24f0500",
 			"tile_size": 16.0
 		},
 		{

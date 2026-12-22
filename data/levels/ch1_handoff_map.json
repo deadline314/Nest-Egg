@@ -32,5 +32,6 @@
     {"id": "clinic__waiting_chairs", "x": 25, "ground": true},
     {"id": "clinic__quote_plaque", "x": 26, "y": 14, "support": "wall"},
     {"id": "harbor_street__restore_queue_sign", "x": 39, "ground": true}
-  ]
+  ],
+  "ground_section": {"style": "masonry", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0, "lip_shadow": 0.7}
 }

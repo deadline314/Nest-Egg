@@ -164,7 +164,7 @@ def place_items(e: dict, p: dict, c: cf.Canvas, v: dict, rng: random.Random, gro
             sf.vent(c, p, x, y, w, h)
         elif t == "lamp":
             sf.wall_lamp(c, p, x, y, glow(1.6))
-        elif not wear.paint(c, p, rng, it, ground):
+        elif not wear.paint(c, p, rng, it, ground, lit):
             raise KeyError(f"unknown item '{t}'")
 
 

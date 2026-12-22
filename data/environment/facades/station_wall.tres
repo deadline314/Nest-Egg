@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FacadeData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/facade_data.gd" id="1_h6sku"]
+
+[resource]
+script = ExtResource("1_h6sku")
+id = &"station_wall"
+display_name = "廣播站外牆"
+ground = PackedStringArray("res://art/environment/facades/station_wall_g0.png", "res://art/environment/facades/station_wall_g1.png", "res://art/environment/facades/station_wall_g2.png", "res://art/environment/facades/station_wall_g3.png", "res://art/environment/facades/station_wall_g4.png")
+body = PackedStringArray("res://art/environment/facades/station_wall_b0.png", "res://art/environment/facades/station_wall_b1.png", "res://art/environment/facades/station_wall_b2.png", "res://art/environment/facades/station_wall_b3.png", "res://art/environment/facades/station_wall_b4.png", "res://art/environment/facades/station_wall_b5.png")
+cap = PackedStringArray("res://art/environment/facades/station_wall_cap0.png", "res://art/environment/facades/station_wall_cap1.png")
+light_color = Color(1, 0.66, 0.32, 1)
+ground_height = 80.0
+body_height = 64.0
+cap_height = 24.0
+below = PackedStringArray("res://art/environment/facades/station_wall_b0.png")

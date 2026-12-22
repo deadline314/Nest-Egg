@@ -48,16 +48,18 @@
       "time": "dawn"
     },
     "ch1_booth_alley": {
-      "main": "#2c2f52",
-      "key": "#86b8ff",
-      "shadow": "#2a2448",
+      "main": "#303a40",
+      "key": "#aed0dc",
+      "shadow": "#1c2428",
+      "background": 0.12,
       "time": "night",
       "outdoor_zones": "all"
     },
     "ch1_stall": {
-      "main": "#2c2f52",
-      "key": "#86b8ff",
-      "shadow": "#2a2448",
+      "main": "#383c44",
+      "key": "#b4c8dc",
+      "shadow": "#24282f",
+      "background": 0.15,
       "time": "dawn",
       "outdoor_zones": "all"
     },
@@ -70,35 +72,37 @@
       "outdoor_zones": "all"
     },
     "ch1_handoff": {
-      "main": "#3a2c52",
-      "key": "#ff5ab8",
-      "shadow": "#2a1f44",
+      "main": "#3a434b",
+      "key": "#d2e4f0",
+      "shadow": "#20272e",
+      "background": 0.12,
       "time": "night",
       "outdoor_zones": "all"
     },
     "ch1_lounge": {
-      "main": "#4a3a62",
-      "key": "#ff5ab8",
-      "shadow": "#2e2246",
+      "main": "#3f4852",
+      "key": "#d0e2ec",
+      "shadow": "#242b33",
       "time": "night"
     },
     "ch1_rooftop": {
-      "main": "#2c3448",
-      "key": "#8cb4ff",
-      "shadow": "#20283c",
+      "main": "#2e3842",
+      "key": "#a4c0d8",
+      "shadow": "#1c242d",
+      "background": 0.12,
       "time": "night",
       "outdoor_zones": "all"
     },
     "ch1_warehouse": {
-      "main": "#2e2622",
-      "key": "#c8e0ff",
-      "shadow": "#22203a",
+      "main": "#2e2a27",
+      "key": "#c8dcea",
+      "shadow": "#1d2024",
       "time": "night"
     },
     "ch1_vault": {
-      "main": "#2e2622",
-      "key": "#c8e0ff",
-      "shadow": "#22203a",
+      "main": "#2e2a27",
+      "key": "#c8dcea",
+      "shadow": "#1d2024",
       "time": "night"
     },
     "ch2_pawnshop": {
@@ -146,14 +150,14 @@
       "outdoor_zones": "all"
     },
     "ch2_lounge_front": {
-      "main": "#33344e",
-      "key": "#ff6aa8",
-      "shadow": "#1e2438",
+      "main": "#3c3d3e",
+      "key": "#d2e4f0",
+      "shadow": "#20272e",
       "background": 1.0,
       "time": "undecided"
     },
     "ch2_loading": {
-      "main": "#26423e",
+      "main": "#343b39",
       "key": "#ff9a44",
       "shadow": "#122c2a",
       "background": 1.0,
@@ -312,7 +316,7 @@
       "time": "undecided"
     },
     "ch4_factory_roof": {
-      "main": "#383a40",
+      "main": "#3d3a37",
       "key": "#ff9a5a",
       "shadow": "#24262c",
       "time": "undecided"
@@ -336,9 +340,9 @@
       "time": "undecided"
     },
     "ch4_revival_lounge": {
-      "main": "#4a3a62",
-      "key": "#ff5ab8",
-      "shadow": "#2e2246",
+      "main": "#3f4852",
+      "key": "#d0e2ec",
+      "shadow": "#242b33",
       "time": "undecided"
     }
   },

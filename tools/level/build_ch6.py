@@ -81,21 +81,21 @@ THEMES = {
     "pawnshop": home.SHOP_THEME,
     "pawnshop_bath": home.BATH_THEME,
     ward.ROOM: ward.THEME,
-    # 阿梨家門廊（NE-462）：原本沒有室內牆、畫成引擎預設的紫灰面板。紅磚在這裡（沒有光影區段、亮）會比人還搶眼，
+    # 阿梨家門廊（NE-462）：原本沒有室內牆、畫成引擎預設的紫灰面板。紅磚在這裡會比人還搶眼，
     # 用壓低明度與彩度的磚（basement_brick），暖色的門廊燈在上面才看得出來。
     "ali_homefront": (rain.THEME[0], rain.THEME[1], "basement_brick", *rain.THEME[3:]),
     # 錄音室（NE-462）：原本是病房的櫃板牆；廣播站的錄音室用木板牆（隔音棉另有道具）。擺設對牆的對比量過，都在門檻以上。
     "recording_booth": (water.THEME[0], water.THEME[1], "wood_panel", *water.THEME[3:-1], [*water.THEME[-1], "control_room"]),
-    "harbor_plaza": ("asphalt", ["shopfront", "shutter_block"], None, 0.14, "sky_storm",
+    "harbor_plaza": ("asphalt", ["shopfront", "shutter_block"], None, 0.14, "sky_storm_steel",
                     ["harbor_plaza", "anchor_phone_booth", "mezzanine"]),
     # 高架維修道（NE-462）：有頂的那一段是橋面底下，牆是橋墩的混凝土（調暗，不搶平台與人）；原本是病房的櫃板（主題預設）。
-    "broadcast_overpass": ("steel_plate", ["facility_wall", "shutter_block"], "pier_concrete", 0.0, "sky_storm",
+    "broadcast_overpass": ("steel_plate", ["facility_wall", "shutter_block"], "pier_concrete", 0.0, "sky_storm_steel",
                            ["harbor_plaza", "sluice_hall", "broadcast_outside"]),
     # 廣播站前庭（NE-462）：雨棚下是廣播站本身的外牆，用調暗的鋼板外包；原本是病房的櫃板（主題預設）。
     # 廣播站屋頂 H19（BG-136）：屋頂地面與第一章屋頂同一種；四周沒有更高的樓，只有暴雨的天空。
-    "broadcast_roof": ("rooftop", ["facility_wall"], None, 0.0, "sky_storm",
+    "broadcast_roof": ("rooftop", ["facility_wall"], None, 0.0, "sky_storm_steel",
                        ["broadcast_roof", "rooftop", "broadcast_outside"]),
-    "broadcast_outside": ("concrete", ["facility_wall"], "clad_steel", 0.10, "sky_storm",
+    "broadcast_outside": ("concrete", ["facility_wall"], "clad_steel", 0.10, "sky_storm_steel",
                           ["broadcast_outside", "harbor_plaza", "sluice_hall", "abandoned_factory", "anchor_phone_booth"]),
 }
 
@@ -271,6 +271,7 @@ def roof():
 
 def overpass():
     room = kit.Area("broadcast_overpass", "廣播站高架維修道", 67, GROUND)
+    room.zone(0, "alley_calm")   # 和前庭、廣場同一場雨夜（BG-140）；原本沒有光影，整區亮成白天
     room.stand(4, "ⅲ")
     room.stand(8, "P")
     room.stand(62, "ⅳ")
@@ -298,7 +299,7 @@ def overpass():
     # 整個在陰影裡看不見（擺設對牆 0.40）。
     for ident, x in (("cable_reel", 36), ("sandbag_barrier", 52)):
         room.prop(f"broadcast_outside__{ident}", x, y=GROUND - 1, support="ground")
-    # 這一區沒有光影區段（NE-462）：燈具與燈色寫明、發光壓低（原本燈色輪到青與洋紅，燈具一片全白）。
+    # NE-462：燈具與燈色寫明、發光壓低（原本燈色輪到青與洋紅，燈具一片全白）。
     room.fixed_lamps({(31, 14): "bulkhead_wall", (38, 18): "bulkhead_wall"}, glow=0.45, color="#e9e1d2")
     room.fixed_lamps({(57, 13): "street_head"}, glow=0.4, color="#ffc27a")
     # 混合版（BG-124）：這是高架上的維修道，橋面旁不會有站在橋面上的街屋；露天那段改成橋下遠處的店面與鐵捲門街屋，
@@ -306,7 +307,7 @@ def overpass():
     room.buildings = [(0, "across_shopfront", "00", ["01", "20", "02"], "00"),
                       (8, "across_shutter_block", "00", ["30", "12", "00"], "00"),
                       (16, "across_shopfront", "00000000", ["01020100", "20102010"], "00000000"),
-                      (48, "facility_wall", "01010", ["20120"], "00000")]
+                      (48, "station_wall", "03102", ["01302"], "00100")]
     # 地面剖面（NE-462）：鋼板地面上緣和本體一樣亮，路燈下的地面邊緣對比 0.75（門檻 1.00）；和第一章屋頂一樣畫鋼構的剖面。
     room.map_extra = getattr(room, 'map_extra', {})
     room.map_extra["ground_section"] = {"style": "steel", "start": 14, "min_level": 0.16, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5, "lip_shadow": 0.7}
@@ -324,6 +325,9 @@ def relay():
     room.prop("broadcast_outside__pump_hut", 42, y=GROUND - 1, support="ground")
     room.prop("broadcast_outside__lamp_mast", 47, y=GROUND - 1, support="ground")
     room.prop("broadcast_outside__studio_door", 50, react="ch6_recording_door")
+    # 外牆（BG-140）：線燈多半壞了，還亮的只在泵房旁與錄音室門上方；其餘是補釘、鏽水和拆掉機器留下的痕跡，光讓給電話亭、門與公告。
+    room.buildings = [(0, "station_wall", "31000023", ["01302041"], "00010000"),
+                      (32, "station_wall", "300140", ["205350", "104102"], "010001")]
     room.stand(11, "⇑")   # 上屋頂的維修樓梯門，開在廣播站的外牆上（BG-136）
     room.stand(48, "⤈")   # 屋頂的檢修梯沿廣播站外牆垂下來
     # B10 電話亭（BG-138，劇本 6.12）：站房外牆上門與機櫃門之間沒有東西的牆面（第 18.9～20.4 欄，機櫃門與通風百葉之間）立電話亭，

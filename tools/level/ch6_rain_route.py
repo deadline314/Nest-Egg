@@ -44,7 +44,7 @@ OBJECTS = (
      ("查看門口留下的話", "Read the message at the porch", "玄関先の伝言を読む")),
 )
 # 屋簷底下是市集那排樓的背面（NE-462）：原本沒有室內牆，引擎畫成深藍平面加細格線；補上灰磚牆。
-THEME = ("asphalt", ["shopfront", "shutter_block"], "gray_brick", 0.0, "sky_storm",
+THEME = ("asphalt", ["shopfront", "shutter_block"], "gray_brick", 0.0, "sky_storm_steel",
          ["rain_chase_alley", "harbor_plaza", "sluice_hall", "neon_market"])
 SPEC = "res://data/levels/features/ch6_rain_time_trial.tres"
 
@@ -55,6 +55,7 @@ def extend_yard(room):
 
 def rain_alley(kit, ground):
     room = kit.Area("rain_chase_alley", "市集外街與屋簷", 82, ground)
+    room.zone(0, "alley_calm")   # 和前庭、廣場同一場雨夜（BG-140）
     room.stand(4, "ⅸ")
     room.stand(7, "◆")
     room.stand(9, "P")
@@ -77,7 +78,7 @@ def rain_alley(kit, ground):
     room.prop("rain_chase_alley__hanging_fire_ladder", 23, y=15, support="wall")
     room.prop("rain_chase_alley__alley_dumpster", 42, y=19, support="ground")
     room.prop("rain_chase_alley__shortcut_gate", 67, y=14, support="ground")
-    # 外街的燈（NE-462）：沒有光影區段，燈具與燈色寫明、發光壓低（原本燈具一片全白）。設計：「走路燈亮著的外街」。
+    # 外街的燈（NE-462）：燈具與燈色寫明、發光壓低（原本燈具一片全白）。設計：「走路燈亮著的外街」。
     room.fixed_lamps({(59, 11): "tube_batten"}, glow=0.4, color="#e9e1d2")
     room.fixed_lamps({(73, 14): "street_head"}, glow=0.4, color="#ffc27a")
     # 混合版（BG-124）：屋簷底下是灰磚牆；露天的三段是凜貼著走、從上面跑過的正常大小平房，上面照舊看得到暴雨的天空。
@@ -96,6 +97,7 @@ def rain_alley(kit, ground):
 def porch(kit, ground):
     room = kit.Area("ali_homefront", "阿梨家門廊", 34, ground, indoor=True)
     room.ceiling(1, 32, 12)
+    room.zone(0, "residential")   # 阿梨家門口還有人顧，和她家裡同一種光（BG-140）
     room.stand(4, "ⅺ")
     room.stand(7, "◈")
     room.stand(10, "P")

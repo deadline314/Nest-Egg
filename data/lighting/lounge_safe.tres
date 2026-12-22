@@ -5,7 +5,7 @@
 
 [sub_resource type="Resource" id="LampStyle_1"]
 script = ExtResource("2_lamp")
-colors = PackedColorArray(1.0,0.2,0.62,1, 0.35,0.88,1.0,1)
+colors = PackedColorArray(0.86,0.94,1.0,1, 1.0,0.82,0.55,1)
 energy = 1.6
 radius = 190.0
 flicker_chance = 0.01
@@ -17,15 +17,15 @@ fixture_tint = 0.6
 [resource]
 script = ExtResource("1_script")
 id = &"lounge_safe"
-ambient_color = Color(0.46,0.405,0.59,1)
-background_tint = Color(0.95,0.85,1.0,1)
-fog_color = Color(0.56,0.30,0.66,1)
-fog_density = 1.0
+ambient_color = Color(0.43,0.452,0.485,1)
+background_tint = Color(1.0,1.0,1.02,1)
+fog_color = Color(0.44,0.5,0.55,1)
+fog_density = 0.6
 glow_threshold = 1.1
 glow_intensity = 0.85
 saturation = 0.82
-contrast = 1.04
-shadow_tint = Color(0.95,0.9,1.1,1)
+contrast = 1.08
+shadow_tint = Color(0.97,1.0,1.05,1)
 highlight_tint = Color(1.05,1.0,0.97,1)
 vignette = 0.3
 grain = 0.0
@@ -34,5 +34,5 @@ lamp_style = SubResource("LampStyle_1")
 neon_energy = 1.0
 character_floor = 0.62
 lightning_rate = 0.0
-rim_color = Color(1.0,0.35,0.75,1)
+rim_color = Color(0.72,0.86,1.0,1)
 rim_energy = 0.3

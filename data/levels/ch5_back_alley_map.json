@@ -58,5 +58,6 @@
     {"id": "basement_door__wet_floor_sign", "x": 36, "ground": true},
     {"id": "basement_door__voice_lock", "x": 41, "y": 16, "support": "wall", "react": "ch5_voice_lock_status"},
     {"id": "basement_door__caged_bulb", "x": 43, "y": 14, "support": "wall"}
-  ]
+  ],
+  "ground_section": {"style": "masonry", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0, "lip_shadow": 0.7}
 }

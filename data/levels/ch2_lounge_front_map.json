@@ -61,5 +61,6 @@
     {"id": "revival_lounge__booth_sofa", "x": 48, "ground": true},
     {"id": "common__name_cubby_shelf", "x": 23, "dx": 8, "ground": true},
     {"id": "common__soup_flask_note", "x": 23, "dx": 18.5, "dy": -18, "ground": true, "support": "prop", "support_id": "common__name_cubby_shelf", "support_x": 23, "support_dy": 9, "react": "soup_flask_delivered"}
-  ]
+  ],
+  "ground_section": {"style": "masonry", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0, "lip_shadow": 0.7}
 }

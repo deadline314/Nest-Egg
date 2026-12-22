@@ -96,5 +96,6 @@
   "layout_revision": 2,
   "legacy_layout": {"revision": 1, "cell_offset": [0, 16], "cells": {}},
   "capability_targets": {"57,7": {"ability": "air_jump", "flag": "ledger_disk_obtained"}},
+  "ground_section": {"style": "interior", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7},
   "lamp_fixtures": {"46,25": {"fixture": "tube_batten", "glow": 0.2, "energy": 0.75}, "50,31": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 0.75}, "31,18": {"fixture": "tube_batten", "glow": 0.6, "energy": 0.8, "flag": "ch3_mezz_storeroom_open"}, "28,18": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 0.7, "emergency": true}}
 }

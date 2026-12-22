@@ -119,19 +119,19 @@ THEMES = {
     "pawnshop": ("concrete", ["shopfront", "brick_block"], "brick", 0.0, "sky_haze",   # 依劇情時段換天空（畫面線 e18ba7215）
                  ["pawnshop_front", "pawnshop_kitchen", "basement_door", "harbor_street", "radio_workbench",
                   "anchor_phone_booth", "clinic"]),
-    "ward_reception": ("facility_floor", ["facility_wall"], "facility_panel", 0.0, "sky_storm", ["clinic", "mezzanine"]),
-    "nursing_ward": ("facility_floor", ["facility_wall"], "facility_panel", 0.0, "sky_storm", ["nursing_ward", "clinic"]),
-    "revival_lounge": ("facility_floor", ["facility_wall"], "lounge_wall", 0.0, "sky_storm", ["revival_lounge"]),   # 同一間復原館：和第一章一樣的暖色木牆（NE-462）
+    "ward_reception": ("facility_floor", ["facility_wall"], "ward_wall", 0.0, "sky_storm_steel", ["clinic", "mezzanine"]),
+    "nursing_ward": ("facility_floor", ["facility_wall"], "ward_wall", 0.0, "sky_storm_steel", ["nursing_ward", "clinic"]),
+    "revival_lounge": ("facility_floor", ["facility_wall"], "lounge_wall", 0.0, "sky_storm_steel", ["revival_lounge"]),   # 同一間復原館：和第一章一樣的暖色木牆（NE-462）
     # 廠外和屋頂是同一片舊工業區（NE-462）：原本的鐵捲門樓與倉庫立面滿牆彩色圓窗，像公寓區；換成屋頂那套廠房立面。
-    "factory_approach": ("asphalt", ["factory_roof"], "hangar_wall", 0.19, "sky_storm",
+    "factory_approach": ("asphalt", ["factory_roof"], "hangar_wall", 0.19, "sky_storm_steel",
                          ["abandoned_factory", "factory_office"]),
-    "factory_relay": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm", ["abandoned_factory"]),
-    "factory_cleaning": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm", ["abandoned_factory", "factory_office"]),
+    "factory_relay": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm_steel", ["abandoned_factory"]),
+    "factory_cleaning": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm_steel", ["abandoned_factory", "factory_office"]),
     # 舊廠的原帳辦公室（NE-462）：原本是診所的灰色櫃板加青色燈條，看起來像病房；換成上漆的綠色木板牆，對上色彩表的灰綠（#46504a）。
-    "factory_office": ("facility_floor", ["facility_wall"], "kitchen_green_panel", 0.0, "sky_storm", ["factory_office", "recording_booth"]),
-    "factory_work": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm", ["abandoned_factory", "factory_office"]),
-    "factory_safety": ("steel_plate", ["warehouse"], "facility_panel", 0.0, "sky_storm", ["abandoned_factory", "factory_office"]),
-    "factory_loading": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm",
+    "factory_office": ("facility_floor", ["facility_wall"], "kitchen_green_panel", 0.0, "sky_storm_steel", ["factory_office", "recording_booth"]),
+    "factory_work": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm_steel", ["abandoned_factory", "factory_office"]),
+    "factory_safety": ("steel_plate", ["warehouse"], "maintenance_wall", 0.0, "sky_storm_steel", ["abandoned_factory", "factory_office"]),
+    "factory_loading": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm_steel",
                         ["abandoned_factory", "factory_office"]),
 }
 

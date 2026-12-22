@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
 [ext_resource type="Resource" path="res://data/npcs/ch5_voice_lock.tres" id="3_ch5_voice_lock"]
 [ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="4_lighting_zone"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch5_back_alley.tres" id="5_ch5_back_alley"]
+[ext_resource type="Resource" path="res://data/lighting/alley_calm.tres" id="5_alley_calm"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch5_back_alley.tres" id="6_ch5_back_alley"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_portal_data")
@@ -58,6 +59,12 @@ width = 30
 height = 64
 style = "door"
 
+[sub_resource type="Resource" id="Resource_4"]
+script = ExtResource("4_lighting_zone")
+start_tile = 0
+blend_tiles = 12
+profile = ExtResource("5_alley_calm")
+
 [resource]
 script = ExtResource("1_level_data")
 id = &"ch5_back_alley"
@@ -75,8 +82,8 @@ hints = PackedStringArray()
 chapter = &"ch5_paymaster"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("5_ch5_back_alley")
+environment = ExtResource("6_ch5_back_alley")
 layout_path = "res://data/levels/ch5_back_alley_map.json"
-lighting_zones = Array[ExtResource("4_lighting_zone")]([])
+lighting_zones = Array[ExtResource("4_lighting_zone")]([SubResource("Resource_4")])
 story_triggers = PackedStringArray()
 death_credit_cap = 250

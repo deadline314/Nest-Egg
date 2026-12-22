@@ -6,7 +6,7 @@
 配方：assets_src/pipeline/text_cleanup.json。每張貼圖記原圖的雜湊與所在的 commit（原圖從 git 取，不另存一份），
 steps 依序做：polys 是貼圖座標，加上 seed、prompt（模型重畫）、
 copy_from（平整的面，從同一張圖搬）、
-smooth（素面上的小字，用周圍的顏色補平）、fill（小牌子整塊塗成牌子自己的底色）、scribble（紙上的字換成不成字的筆劃）、strokes（清乾淨的紙上照原來的行補淡線）或 neon（霓虹字改幾劃）；做完把遮罩、模型輸出與結果的雜湊寫回 record。
+smooth（素面上的小字，用周圍的顏色補平）、fill（小牌子整塊塗成牌子自己的底色）、scribble（紙上的字換成不成字的筆劃）、strokes（清乾淨的紙上照原來的行補淡線）、neon（霓虹字改幾劃）或 paint（噴漆、罐子、洗淡的墨、去背，見 repaint.py）；做完把遮罩、模型輸出與結果的雜湊寫回 record。
 --preview 只把結果放進資料夾，不寫貼圖；--step 做到那一步為止（一次看一張）。
 法線照原本的產生方式（配方的 profile，沒寫是 pillow）重算，只換掉有變的像素；normal_of 是和另一張共用法線；
 unlit 把同一塊自發光關掉（原本的漆或章會發光，清掉之後不該還亮著）；
@@ -31,6 +31,8 @@ ROOT = Path(__file__).resolve().parents[2]
 GLOW_FLOOR = 16  # 自發光的模糊邊（透明度 16/255 以下）看不見，不算壓到
 RECIPES = ROOT / "assets_src/pipeline/text_cleanup.json"
 sys.path[:0] = [str(ROOT / "tools/comfyui"), str(ROOT / "tools/assets")]
+
+import repaint  # noqa: E402
 
 
 def sha(data: bytes) -> str:
@@ -106,8 +108,13 @@ def copy(picture: np.ndarray, step: dict, channels: int) -> np.ndarray:
 def smooth(picture: np.ndarray, step: dict) -> np.ndarray:
     """十幾像素高的素面小字：用範圍外的顏色往內補平。大塊或有紋理的面用模型。
     across：鐵捲門這種一條一條的橫紋，每一橫排用左右兩端的顏色接起來，橫紋不會糊掉；
-    寫 "down" 就改成每一直排用上下兩端接（直的燈箱、有上下漸層的面）。"""
+    寫 "down" 就改成每一直排用上下兩端接（直的燈箱、有上下漸層的面）。
+    ink：只補範圍裡比四周深（"dark"）或亮（"light"）的筆畫，紙的皺褶與撕邊留著。"""
     area = area_of(step["polys"], picture.shape[:2])
+    if step.get("ink"):
+        grey = cv2.cvtColor(np.ascontiguousarray(picture[..., :3]), cv2.COLOR_RGB2GRAY).astype(int)
+        lift = (grey - cv2.medianBlur(grey.astype(np.uint8), 11).astype(int)) * (1 if step["ink"] == "light" else -1)
+        area &= cv2.dilate((area & (lift > step.get("lift", 14))).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
     result = picture.copy()
     if step.get("across"):
         down = step["across"] == "down"
@@ -319,6 +326,12 @@ def main() -> int:
             picture = copy(picture, step, 4 if step.get("cutout") else 3)  # cutout：飄在透明處的記號，連透明度一起搬
             if step.get("glow"):  # 會發光的紙：自發光同一塊也搬，連透明度
                 shine = copy(shine, dict(step), 4)
+        elif "paint" in step:
+            made_picture, made_shine = repaint.paint([picture, shine], step["paint"])
+            if shine is not None and (made_shine != shine).any():
+                shine = made_shine
+            picture = made_picture
+            step["record"] = {"pixels_sha256": sha(picture.tobytes())}
         elif "neon" in step:
             picture, shine = neon([picture, shine], step)
         elif "strokes" in step:

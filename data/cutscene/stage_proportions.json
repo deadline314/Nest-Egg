@@ -469,7 +469,7 @@
   },
   "pawnshop_front__leak_bucket": {
    "kind": "crate",
-   "exempt": "水桶連著上方的水滴；照關卡同一個大小（約 0.72H）"
+   "exempt": "水桶連著上方的水滴；照關卡同一個大小（桶身約 0.2H，水滴從天花板落下）"
   },
   "pawnshop_front__crate_pile": {
    "kind": "crate",

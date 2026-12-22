@@ -10,16 +10,16 @@ const PANEL_TILES := 4
 const PILLAR_EVERY := 12
 const HOLE_CHANCE := 0.22
 ## 背牆（含上面的窗光）整體比可玩層暗一階、略偏冷：角色、敵人與可走的地面才會從牆面前跳出來。
-const RECEDE_TINT := Color(1.22, 1.22, 1.3)
-const WALL_COLOR := Color("1a2030")
-const SEAM_COLOR := Color("262e42")
-const PILLAR_COLOR := Color("1d2436")
-const FACADE_COLOR := Color("171b2b")
+const RECEDE_TINT := Color(1.22, 1.23, 1.26)
+const WALL_COLOR := Color("1e2226")
+const SEAM_COLOR := Color("333a40")
+const PILLAR_COLOR := Color("23282c")
+const FACADE_COLOR := Color("1b1f23")
 ## 一樓店面的光（BG-124）：強度 1 是一扇一個模組寬的店面櫥窗。
 const STREET_LIGHT_ENERGY := 0.55
 const STREET_LIGHT_RADIUS := 74.0
 const GLASS_COLOR := Color("0d1424")
-const SHUTTER_COLOR := Color("232838")
+const SHUTTER_COLOR := Color("272c31")
 
 var _tile := 16
 var _seed := 1
@@ -175,8 +175,19 @@ func _draw_interior(canvas: CanvasItem, col: int, rect: Rect2) -> void:
 		canvas.draw_rect(cell, SEAM_COLOR, false, 1.0)
 	var x := col * panel
 	if col % (PILLAR_EVERY / PANEL_TILES) == 0 and x >= rect.position.x and x < rect.end.x:
-		canvas.draw_rect(Rect2(x, rect.position.y, _tile, rect.size.y), PILLAR_COLOR)
-		canvas.draw_line(Vector2(x + 2, rect.position.y), Vector2(x + 2, rect.end.y), SEAM_COLOR, 1.0)
+		_draw_pillar(canvas, Rect2(x, rect.position.y, _tile, rect.size.y))
+
+
+## 室內的柱子是一根工字鋼：中間的腹板退在後面，兩片翼板夾著它，光從左上來，右邊在牆上落一道影子。
+func _draw_pillar(canvas: CanvasItem, body: Rect2) -> void:
+	var strip := func(from: float, wide: float, color: Color) -> void:
+		canvas.draw_rect(Rect2(body.position.x + from, body.position.y, wide, body.size.y), color)
+	strip.call(body.size.x, 3.0, Color(0, 0, 0, 0.35))
+	strip.call(0.0, body.size.x, PILLAR_COLOR)
+	strip.call(4.0, body.size.x - 8.0, PILLAR_COLOR.darkened(0.35))
+	strip.call(4.0, 2.0, PILLAR_COLOR.darkened(0.6))
+	strip.call(0.0, 1.0, SEAM_COLOR.lightened(0.18))
+	strip.call(body.size.x - 4.0, 1.0, SEAM_COLOR)
 
 
 ## 一塊立面模組。分塊開著重複取樣（地形平鋪要用），立面貼圖取到最邊會混進對面那一邊，棟與棟之間多一條細線；

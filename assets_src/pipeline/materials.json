@@ -147,13 +147,13 @@
    "cel": {
     "kind": "slabs",
     "pal": {
-     "ink": "#10121f",
+     "ink": "#101216",
      "tones": [
-      "#585d78",
-      "#4e536d",
-      "#626884"
+      "#5b6068",
+      "#51565e",
+      "#656a72"
      ],
-     "light": "#b0b8d8"
+     "light": "#b4bac4"
     },
     "cols": 2,
     "rows": 2,
@@ -177,14 +177,14 @@
    "cel": {
     "kind": "bricks",
     "pal": {
-     "ink": "#1a0f1a",
+     "ink": "#17100f",
      "tones": [
-      "#6a3b48",
-      "#7a4753",
-      "#5c3441",
-      "#845260"
+      "#5e4440",
+      "#6a4d47",
+      "#533b38",
+      "#735650"
      ],
-     "light": "#d08f9c"
+     "light": "#bd9c92"
     },
     "rows": 12,
     "per_row": 6
@@ -310,13 +310,13 @@
    "cel": {
     "kind": "plates",
     "pal": {
-     "ink": "#0a0d1a",
+     "ink": "#0a0d12",
      "tones": [
-      "#4b566c",
-      "#434d62",
-      "#516076"
+      "#4c5763",
+      "#454f5a",
+      "#525d69"
      ],
-     "light": "#b0c2e4",
+     "light": "#b2bfcc",
      "accent": "#2a9cb0"
     },
     "cols": 4,
@@ -343,13 +343,13 @@
    "cel": {
     "kind": "plates",
     "pal": {
-     "ink": "#0a0d1a",
+     "ink": "#0a0d12",
      "tones": [
-      "#53607a",
-      "#4a566e",
-      "#5b6984"
+      "#57636f",
+      "#4e5964",
+      "#5f6b77"
      ],
-     "light": "#b8c8e8",
+     "light": "#bcc8d4",
      "accent": "#16a4b8"
     },
     "cols": 2,
@@ -361,7 +361,7 @@
   },
   {
    "id": "glass_curtain",
-   "tile_world": 48,
+   "tile_world": 96,
    "grade": {
     "brightness": 0.85,
     "saturation": 1.0,
@@ -376,17 +376,18 @@
    "cel": {
     "kind": "glass",
     "pal": {
-     "ink": "#08101c",
+     "ink": "#0a0f14",
      "tones": [
-      "#2c6088",
-      "#26567c",
-      "#346c96"
+      "#3a4a56",
+      "#364550",
+      "#3f505c"
      ],
-     "light": "#9fdcf4",
-     "metal": "#8696b4"
+     "light": "#a9bcc6",
+     "metal": "#7d8a94"
     },
-    "cols": 4,
-    "rows": 4
+    "cols": 2,
+    "rows": 2,
+    "mullion": 1.2
    },
    "normal_strength": 8.0
   },
@@ -434,13 +435,13 @@
    "cel": {
     "kind": "slabs",
     "pal": {
-     "ink": "#14101a",
+     "ink": "#121112",
      "tones": [
-      "#6c545c",
-      "#614b53",
-      "#765d65"
+      "#5a5856",
+      "#514f4e",
+      "#625f5c"
      ],
-     "light": "#dcbcb4",
+     "light": "#c6c0ba",
      "mark": "#d0a430"
     },
     "cols": 2,
@@ -451,7 +452,7 @@
   },
   {
    "id": "hangar_wall",
-   "tile_world": 48,
+   "tile_world": 96,
    "grade": {
     "brightness": 1.0,
     "saturation": 1.0,
@@ -466,19 +467,21 @@
    "cel": {
     "kind": "plates",
     "pal": {
-     "ink": "#1c0c10",
+     "ink": "#100e0e",
      "tones": [
-      "#6e3234",
-      "#632c2f",
-      "#783a3c"
+      "#474645",
+      "#444241",
+      "#4a4745"
      ],
-     "light": "#dc8c88",
+     "light": "#a29f9b",
      "accent": "#d0a430"
     },
     "cols": 1,
     "rows": 8,
-    "scratches": 4,
-    "gap": 0.7
+    "rivets": false,
+    "scratches": 1,
+    "gap": 0.6,
+    "bevel": 0.7
    },
    "normal_strength": 8.0
   },
@@ -660,15 +663,15 @@
    "cel": {
     "kind": "wood_panel",
     "pal": {
-     "ink": "#120907",
+     "ink": "#0c0e10",
      "tones": [
-      "#4a2c26",
-      "#4f3029",
-      "#462a24",
-      "#52322a"
+      "#3a4145",
+      "#3f474b",
+      "#363c40",
+      "#434b50"
      ],
-     "light": "#a0684c",
-     "rail": "#2c1712"
+     "light": "#8a969c",
+     "rail": "#22272a"
     },
     "boards": 5,
     "grain": 3,
@@ -744,6 +747,113 @@
     "gap": 0.35,
     "bevel": 0.4,
     "stripe": 3
+   }
+  },
+  {
+   "id": "hightech_wall",
+   "tile_world": 96,
+   "grade": {
+    "brightness": 1.0,
+    "saturation": 1.0,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   },
+   "normal_strength": 8.0,
+   "cel": {
+    "kind": "plates",
+    "pal": {
+     "ink": "#141a20",
+     "tones": [
+      "#5b656d",
+      "#59636b",
+      "#5e6870"
+     ],
+     "light": "#c6d0d6",
+     "accent": "#16a4b8"
+    },
+    "cols": 1,
+    "rows": 2,
+    "stagger": true,
+    "rivets": false,
+    "scratches": 0,
+    "gap": 0.5,
+    "bevel": 0.4
+   }
+  },
+  {
+   "id": "ward_wall",
+   "tile_world": 96,
+   "grade": {
+    "brightness": 1.0,
+    "saturation": 1.0,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   },
+   "normal_strength": 8.0,
+   "cel": {
+    "kind": "plates",
+    "pal": {
+     "ink": "#12171a",
+     "tones": [
+      "#525e5c",
+      "#4f5b59",
+      "#566260"
+     ],
+     "light": "#aebab4",
+     "accent": "#16a4b8"
+    },
+    "cols": 2,
+    "rows": 1,
+    "rivets": false,
+    "scratches": 2,
+    "gap": 0.6,
+    "bevel": 0.4
+   }
+  },
+  {
+   "id": "maintenance_wall",
+   "tile_world": 96,
+   "grade": {
+    "brightness": 1.0,
+    "saturation": 1.0,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   },
+   "normal_strength": 8.0,
+   "cel": {
+    "kind": "plates",
+    "pal": {
+     "ink": "#0c0e11",
+     "tones": [
+      "#464d52",
+      "#42494e",
+      "#4b5257"
+     ],
+     "light": "#a4aeb4",
+     "accent": "#16a4b8"
+    },
+    "cols": 2,
+    "rows": 3,
+    "stagger": true,
+    "scratches": 2,
+    "gap": 0.7,
+    "bevel": 0.6,
+    "rivet_inset": 3
    }
   }
  ]

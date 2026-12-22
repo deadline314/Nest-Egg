@@ -211,7 +211,7 @@
     {"id": "vending_machine", "x": 67, "ground": true},
     {"id": "street_lamp", "x": 52, "ground": true},
     {"id": "noodle_stall", "x": 70, "ground": true},
-    {"id": "vending_machine", "x": 87, "ground": true},
+    {"id": "vending_machine", "x": 88, "ground": true},
     {"id": "street_lamp", "x": 82, "ground": true},
     {"id": "street_lamp", "x": 128, "ground": true},
     {"id": "utility_pole", "x": 75, "ground": true, "dx": -16},

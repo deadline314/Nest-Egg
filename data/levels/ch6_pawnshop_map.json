@@ -88,7 +88,7 @@
     {"id": "pawnshop_front__locked_ledger_box", "x": 53, "dy": -20, "ground": true, "support": "prop", "support_id": "pawnshop_front__counter_register", "support_x": 52, "support_dy": 16},
     {"id": "pawnshop_front__pawn_sign", "x": 53, "y": 14, "dx": -3, "support": "wall"},
     {"id": "pawnshop_front__arms_workbench", "x": 61, "ground": true},
-    {"id": "radio_workbench__pegboard_tools", "x": 61, "y": 15, "support": "wall"},
+    {"id": "radio_workbench__pegboard_tools", "x": 62, "y": 15, "support": "wall"},
     {"id": "pawnshop_front__tag_wall", "x": 66, "flip": true, "ground": true},
     {"id": "pawnshop_front__leak_bucket", "x": 67, "ground": true},
     {"id": "pawnshop_front__crate_pile", "x": 71, "ground": true},
@@ -98,7 +98,7 @@
     {"id": "pawnshop_kitchen__dish_cabinet", "x": 81, "ground": true},
     {"id": "pawnshop_kitchen__water_urn", "x": 83, "ground": true},
     {"id": "pawnshop_kitchen__dining_table", "x": 90, "ground": true},
-    {"id": "pawnshop_kitchen__lunch_left_for_today", "x": 91, "dy": -19, "ground": true, "support": "prop", "support_id": "pawnshop_kitchen__dining_table", "support_x": 90, "support_dy": 6.5},
+    {"id": "pawnshop_kitchen__lunch_left_for_today", "x": 91, "dy": -19, "ground": true, "support": "prop", "support_id": "pawnshop_kitchen__dining_table", "support_x": 90, "dx": 4, "support_dy": 6.5},
     {"id": "pawnshop_kitchen__hanging_pans", "x": 94, "y": 13, "support": "wall"},
     {"id": "pawnshop_kitchen__paper_shade_lamp", "x": 88, "y": 11, "support": "ceiling", "ceiling_row": 10},
     {"id": "pawnshop_kitchen__kettle_stove", "x": 98, "ground": true},
@@ -108,5 +108,6 @@
     {"id": "radio_workbench__worn_stool_alone", "x": 61, "dx": 10, "react": "ch6_counter_stool", "ground": true},
     {"id": "pawnshop_kitchen__carrot_board", "x": 94, "ground": true}
   ],
+  "ground_section": [{"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.4, "from": 0, "to": 34}, {"style": "interior", "start": 14, "min_level": 0.22, "fade_depth": 260, "fade": 0.5, "from": 34, "to": 112, "lip_shadow": 0.85}],
   "lamp_fixtures": {"3,14": "bulkhead_wall", "29,15": "bulkhead_wall", "67,13": {"fixture": "tin_shade_bulb", "glow": 0.45, "energy": 0.7}, "36,13": {"fixture": "gooseneck_sign", "glow": 0.45, "energy": 0.8}, "54,13": {"fixture": "tin_shade_bulb", "glow": 0.45, "energy": 0.8}, "62,13": {"fixture": "gooseneck_sign", "glow": 0.45, "energy": 0.8}, "73,13": {"fixture": "gooseneck_sign", "glow": 0.45, "energy": 0.8}, "88,11": {"fixture": "tin_shade_bulb", "glow": 0.45, "energy": 0.7}, "98,11": {"fixture": "gooseneck_sign", "glow": 0.45, "energy": 0.7}, "106,11": {"fixture": "tin_shade_bulb", "glow": 0.45, "energy": 0.4}}
 }

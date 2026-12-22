@@ -69,5 +69,6 @@
     {"id": "basement__notebook_desk", "x": 44, "ground": true},
     {"id": "basement__fee_ledger", "x": 44, "dy": -16, "support": "prop", "support_id": "basement__notebook_desk", "support_x": 44, "support_dy": 9.5, "ground": true}
   ],
+  "ground_section": {"style": "interior", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7},
   "lamp_fixtures": {"34,13": {"fixture": "tin_shade_bulb", "glow": 0.5, "energy": 1.0}, "48,11": "tin_shade_bulb"}
 }

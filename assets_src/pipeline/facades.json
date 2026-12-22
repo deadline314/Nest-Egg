@@ -7,7 +7,7 @@
  "facades": [
   {
    "id": "apartment",
-   "light_chance": 0.42,
+   "light_chance": 0.23,
    "light_colors": [
     [
      1.0,
@@ -16,34 +16,29 @@
     ],
     [
      1.0,
-     0.9,
-     0.65
-    ],
-    [
-     0.4,
-     0.85,
-     1.0
-    ],
-    [
-     1.0,
-     0.35,
+     0.86,
      0.6
+    ],
+    [
+     0.7,
+     0.88,
+     1.0
     ]
    ],
    "pal": {
-    "base": "#372a42",
-    "light": "#524366",
-    "dark": "#1f1829",
-    "mortar": "#17111e",
+    "base": "#2e2e34",
+    "light": "#474950",
+    "dark": "#1a1b1e",
+    "mortar": "#131316",
     "tones": [
-     "#372a42"
+     "#2e2e34"
     ],
-    "frame": "#31364a",
-    "frame_light": "#616d8d",
-    "glass": "#0e1428",
-    "glass_light": "#26385a",
-    "metal": "#485161",
-    "metal_dark": "#2b3240",
+    "frame": "#33373c",
+    "frame_light": "#676e77",
+    "glass": "#131418",
+    "glass_light": "#32373e",
+    "metal": "#4c5157",
+    "metal_dark": "#2f3236",
     "accent": "#b0782e",
     "accent2": "#2c6e86"
    },
@@ -140,7 +135,7 @@
        "cx": 43,
        "w": 30,
        "h": 19,
-       "awning": "#8c3a64",
+       "awning": "#7a4038",
        "sill": 4
       }
      ]
@@ -192,7 +187,7 @@
   },
   {
    "id": "brick_block",
-   "light_chance": 0.55,
+   "light_chance": 0.3,
    "light_colors": [
     [
      1.0,
@@ -201,37 +196,32 @@
     ],
     [
      1.0,
-     0.9,
-     0.65
-    ],
-    [
-     0.4,
-     0.85,
-     1.0
-    ],
-    [
-     1.0,
-     0.35,
+     0.86,
      0.6
+    ],
+    [
+     0.7,
+     0.88,
+     1.0
     ]
    ],
    "pal": {
-    "base": "#4a2a2e",
-    "light": "#8a5248",
-    "dark": "#26141a",
-    "mortar": "#170d12",
+    "base": "#3c2e32",
+    "light": "#705858",
+    "dark": "#1e161b",
+    "mortar": "#130e12",
     "tones": [
-     "#4a2a2e",
-     "#55302f",
-     "#432529",
-     "#4e2d31"
+     "#3c2e32",
+     "#443437",
+     "#36292d",
+     "#3f3136"
     ],
-    "frame": "#3c3a4c",
-    "frame_light": "#7c7a94",
-    "glass": "#0e1224",
-    "glass_light": "#26325a",
-    "metal": "#5a5e70",
-    "metal_dark": "#363a4a",
+    "frame": "#393b47",
+    "frame_light": "#777c8e",
+    "glass": "#10121b",
+    "glass_light": "#2b3347",
+    "metal": "#585f6c",
+    "metal_dark": "#363b45",
     "accent": "#b0782e",
     "accent2": "#2c6e86"
    },
@@ -394,7 +384,7 @@
        "cx": 20,
        "w": 26,
        "h": 19,
-       "awning": "#2e6f86",
+       "awning": "#3c5a60",
        "sill": 4
       },
       {
@@ -426,7 +416,7 @@
   },
   {
    "id": "warehouse",
-   "light_chance": 0.4,
+   "light_chance": 0.22,
    "light_colors": [
     [
      1.0,
@@ -435,34 +425,29 @@
     ],
     [
      1.0,
-     0.9,
-     0.65
-    ],
-    [
-     0.4,
-     0.85,
-     1.0
-    ],
-    [
-     1.0,
-     0.35,
+     0.86,
      0.6
+    ],
+    [
+     0.7,
+     0.88,
+     1.0
     ]
    ],
    "pal": {
-    "base": "#242b37",
-    "light": "#424c5c",
-    "dark": "#131821",
-    "mortar": "#0c1018",
+    "base": "#262b33",
+    "light": "#444c57",
+    "dark": "#14181d",
+    "mortar": "#0d1014",
     "tones": [
-     "#242b37"
+     "#262b33"
     ],
-    "frame": "#1f242f",
-    "frame_light": "#485163",
-    "glass": "#0c1222",
-    "glass_light": "#26385a",
-    "metal": "#353c49",
-    "metal_dark": "#1e232d",
+    "frame": "#20242b",
+    "frame_light": "#49515d",
+    "glass": "#0e121a",
+    "glass_light": "#2d384a",
+    "metal": "#363c45",
+    "metal_dark": "#1f2329",
     "accent": "#8a4a28",
     "accent2": "#2c6e86"
    },
@@ -608,7 +593,7 @@
   },
   {
    "id": "shutter_block",
-   "light_chance": 0.3,
+   "light_chance": 0.17,
    "light_colors": [
     [
      1.0,
@@ -617,36 +602,31 @@
     ],
     [
      1.0,
-     0.9,
-     0.65
-    ],
-    [
-     0.4,
-     0.85,
-     1.0
-    ],
-    [
-     1.0,
-     0.35,
+     0.86,
      0.6
+    ],
+    [
+     0.7,
+     0.88,
+     1.0
     ]
    ],
    "pal": {
-    "base": "#2a2c37",
-    "light": "#4a4e5f",
-    "dark": "#161822",
-    "mortar": "#0f1218",
+    "base": "#2a2d33",
+    "light": "#494f59",
+    "dark": "#16181d",
+    "mortar": "#101215",
     "tones": [
-     "#2a2c37",
-     "#30323d",
-     "#262932"
+     "#2a2d33",
+     "#2f3339",
+     "#26292f"
     ],
-    "frame": "#242935",
-    "frame_light": "#51586d",
-    "glass": "#0c1222",
-    "glass_light": "#26385a",
-    "metal": "#3e4251",
-    "metal_dark": "#232732",
+    "frame": "#25292f",
+    "frame_light": "#525964",
+    "glass": "#0f1219",
+    "glass_light": "#2e3746",
+    "metal": "#3e434b",
+    "metal_dark": "#24272d",
     "accent": "#a6742e",
     "accent2": "#2c6e86"
    },
@@ -775,7 +755,7 @@
   },
   {
    "id": "shopfront",
-   "light_chance": 0.5,
+   "light_chance": 0.28,
    "light_colors": [
     [
      1.0,
@@ -784,36 +764,31 @@
     ],
     [
      1.0,
-     0.9,
-     0.65
-    ],
-    [
-     0.4,
-     0.85,
-     1.0
-    ],
-    [
-     1.0,
-     0.35,
+     0.86,
      0.6
+    ],
+    [
+     0.7,
+     0.88,
+     1.0
     ]
    ],
    "pal": {
-    "base": "#273846",
-    "light": "#435a6d",
-    "dark": "#141f28",
-    "mortar": "#0e151c",
+    "base": "#2d3740",
+    "light": "#4a5966",
+    "dark": "#181e24",
+    "mortar": "#101519",
     "tones": [
-     "#273846"
+     "#2d3740"
     ],
-    "frame": "#303c4d",
-    "frame_light": "#6b7994",
-    "glass": "#0c1426",
-    "glass_light": "#26385a",
-    "metal": "#4c566a",
-    "metal_dark": "#2a3343",
+    "frame": "#333c46",
+    "frame_light": "#6d798c",
+    "glass": "#0f141d",
+    "glass_light": "#2d384a",
+    "metal": "#4d5664",
+    "metal_dark": "#2c333d",
     "accent": "#a6742e",
-    "accent2": "#8c3a64"
+    "accent2": "#7a4038"
    },
    "wall": {
     "kind": "plaster",
@@ -898,7 +873,7 @@
        "cx": 22,
        "w": 34,
        "h": 20,
-       "awning": "#8c3a64",
+       "awning": "#7a4038",
        "sill": 4
       },
       {
@@ -918,7 +893,7 @@
        "cx": 32,
        "w": 50,
        "h": 20,
-       "awning": "#2e6f86",
+       "awning": "#3c5a60",
        "sill": 4
       }
      ]
@@ -944,45 +919,40 @@
   },
   {
    "id": "glass_tower",
-   "light_chance": 0.5,
+   "light_chance": 0.28,
    "light_colors": [
     [
-     0.3,
-     0.9,
-     1.0
+     1.0,
+     0.72,
+     0.35
     ],
     [
      1.0,
-     0.35,
-     0.7
-    ],
-    [
-     1.0,
-     0.8,
-     0.3
-    ],
-    [
-     0.5,
-     1.0,
+     0.86,
      0.6
+    ],
+    [
+     0.7,
+     0.88,
+     1.0
     ]
    ],
    "pal": {
-    "base": "#121b32",
-    "light": "#324a75",
-    "dark": "#0a1020",
-    "mortar": "#080d1b",
+    "base": "#161b26",
+    "light": "#3c495e",
+    "dark": "#0d1017",
+    "mortar": "#0a0d13",
     "tones": [
-     "#121b32",
-     "#15203a",
-     "#0e162b"
+     "#161b26",
+     "#1a202c",
+     "#121620"
     ],
-    "frame": "#2a354b",
-    "frame_light": "#63759a",
-    "glass": "#080e20",
-    "glass_light": "#24386a",
-    "metal": "#3b4863",
-    "metal_dark": "#222a40",
+    "frame": "#2e3540",
+    "frame_light": "#68758a",
+    "glass": "#0b0e16",
+    "glass_light": "#2d384f",
+    "metal": "#3f4856",
+    "metal_dark": "#252a35",
     "accent": "#a6742e",
     "accent2": "#2c6e86"
    },
@@ -1802,22 +1772,22 @@
     "cap": 24
    },
    "pal": {
-    "base": "#4a2a2e",
-    "light": "#8a5248",
-    "dark": "#26141a",
-    "mortar": "#170d12",
+    "base": "#3c2e32",
+    "light": "#705858",
+    "dark": "#1e161b",
+    "mortar": "#130e12",
     "tones": [
-     "#4a2a2e",
-     "#55302f",
-     "#432529",
-     "#4e2d31"
+     "#3c2e32",
+     "#443437",
+     "#36292d",
+     "#3f3136"
     ],
-    "frame": "#3c3a4c",
-    "frame_light": "#7c7a94",
-    "glass": "#0e1224",
-    "glass_light": "#26325a",
-    "metal": "#5a5e70",
-    "metal_dark": "#363a4a",
+    "frame": "#393b47",
+    "frame_light": "#777c8e",
+    "glass": "#10121b",
+    "glass_light": "#2b3347",
+    "metal": "#585f6c",
+    "metal_dark": "#363b45",
     "accent": "#b0782e",
     "accent2": "#2c6e86"
    },
@@ -1944,21 +1914,21 @@
     "cap": 24
    },
    "pal": {
-    "base": "#273846",
-    "light": "#435a6d",
-    "dark": "#141f28",
-    "mortar": "#0e151c",
+    "base": "#2d3740",
+    "light": "#4a5966",
+    "dark": "#181e24",
+    "mortar": "#101519",
     "tones": [
-     "#273846"
+     "#2d3740"
     ],
-    "frame": "#303c4d",
-    "frame_light": "#6b7994",
-    "glass": "#0c1426",
-    "glass_light": "#26385a",
-    "metal": "#4c566a",
-    "metal_dark": "#2a3343",
+    "frame": "#333c46",
+    "frame_light": "#6d798c",
+    "glass": "#0f141d",
+    "glass_light": "#2d384a",
+    "metal": "#4d5664",
+    "metal_dark": "#2c333d",
     "accent": "#a6742e",
-    "accent2": "#8c3a64"
+    "accent2": "#7a4038"
    },
    "wall": {
     "kind": "plaster",
@@ -2381,22 +2351,22 @@
     "cap": 16
    },
    "pal": {
-    "base": "#4a2a2e",
-    "light": "#8a5248",
-    "dark": "#26141a",
-    "mortar": "#170d12",
+    "base": "#3c2e32",
+    "light": "#705858",
+    "dark": "#1e161b",
+    "mortar": "#130e12",
     "tones": [
-     "#4a2a2e",
-     "#55302f",
-     "#432529",
-     "#4e2d31"
+     "#3c2e32",
+     "#443437",
+     "#36292d",
+     "#3f3136"
     ],
-    "frame": "#3c3a4c",
-    "frame_light": "#7c7a94",
-    "glass": "#0e1224",
-    "glass_light": "#26325a",
-    "metal": "#5a5e70",
-    "metal_dark": "#363a4a",
+    "frame": "#393b47",
+    "frame_light": "#777c8e",
+    "glass": "#10121b",
+    "glass_light": "#2b3347",
+    "metal": "#585f6c",
+    "metal_dark": "#363b45",
     "accent": "#b0782e",
     "accent2": "#2c6e86"
    },
@@ -3180,6 +3150,256 @@
    ],
    "below": [
     1
+   ],
+   "cap": [
+    {
+     "clutter": []
+    },
+    {
+     "clutter": [
+      {
+       "t": "pipe",
+       "x": 18
+      },
+      {
+       "t": "pipe",
+       "x": 30
+      }
+     ]
+    }
+   ],
+   "texture_scale": 4,
+   "map_scale": 1
+  },
+  {
+   "id": "station_wall",
+   "light_chance": 0,
+   "light_colors": [
+    [
+     0.78,
+     0.92,
+     1.0
+    ]
+   ],
+   "heights": {
+    "ground": 80,
+    "body": 64,
+    "cap": 24
+   },
+   "pal": {
+    "base": "#2b3438",
+    "light": "#54656b",
+    "dark": "#12181b",
+    "mortar": "#0b1012",
+    "tones": [
+     "#2b3438",
+     "#313b3f",
+     "#262f33"
+    ],
+    "frame": "#2b3036",
+    "frame_light": "#7d8890",
+    "glass": "#0a0e13",
+    "glass_light": "#2a3540",
+    "metal": "#4a5055",
+    "metal_dark": "#23282d",
+    "accent": "#8a6a2a",
+    "accent2": "#3f5a60",
+    "ink": "#07090c"
+   },
+   "wall": {
+    "kind": "panel",
+    "cols": 3,
+    "rows": 3,
+    "rivets": true,
+    "vent": false
+   },
+   "ground": [
+    {
+     "items": [
+      {
+       "t": "damp",
+       "h": 9
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "damp",
+       "h": 10
+      },
+      {
+       "t": "vent",
+       "x": 12,
+       "y": 44,
+       "w": 24,
+       "h": 16
+      },
+      {
+       "t": "rust",
+       "x": 13,
+       "y": 27,
+       "w": 21,
+       "h": 15
+      },
+      {
+       "t": "pipe",
+       "x": 54
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "damp",
+       "h": 8
+      },
+      {
+       "t": "ghost",
+       "cx": 30,
+       "y": 46,
+       "w": 26,
+       "h": 30
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "damp",
+       "h": 11
+      },
+      {
+       "t": "plate",
+       "cx": 24,
+       "y": 40,
+       "w": 30,
+       "h": 28
+      },
+      {
+       "t": "rust",
+       "x": 14,
+       "y": 25,
+       "w": 18,
+       "h": 14
+      },
+      {
+       "t": "pipe",
+       "x": 56
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "damp",
+       "h": 9
+      },
+      {
+       "t": "trace",
+       "x": 14,
+       "y": 70,
+       "w": 34,
+       "lit": 1,
+       "gain": 1.1
+      }
+     ]
+    }
+   ],
+   "body": [
+    {
+     "items": [
+      {
+       "t": "rust",
+       "x": 8,
+       "y": 62,
+       "w": 14,
+       "h": 26
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "strip",
+       "cx": 32,
+       "w": 48,
+       "h": 11,
+       "y": 38
+      },
+      {
+       "t": "rust",
+       "x": 12,
+       "y": 24,
+       "w": 32,
+       "h": 10
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "trace",
+       "x": 10,
+       "y": 34,
+       "w": 38
+      },
+      {
+       "t": "pipe",
+       "x": 57
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "ghost",
+       "cx": 36,
+       "y": 36,
+       "w": 32,
+       "h": 22
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "window",
+       "cx": 32,
+       "y": 14,
+       "w": 24,
+       "h": 30
+      },
+      {
+       "t": "boards",
+       "cx": 32,
+       "y": 14,
+       "w": 28,
+       "h": 30
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "t": "trace",
+       "x": 8,
+       "y": 26,
+       "w": 30,
+       "lit": 1
+      },
+      {
+       "t": "rust",
+       "x": 45,
+       "y": 63,
+       "w": 13,
+       "h": 24
+      }
+     ]
+    }
+   ],
+   "below": [
+    0
    ],
    "cap": [
     {

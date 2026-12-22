@@ -47,6 +47,7 @@
         "support": "prop",
         "support_id": "pawnshop_kitchen__dining_table",
         "support_x": 90,
+        "dx": 4,
         "dy": -19,
         "support_dy": 6.5
       },

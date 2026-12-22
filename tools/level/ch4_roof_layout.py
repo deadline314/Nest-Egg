@@ -27,9 +27,9 @@ PORTALS = {
 THEMES = {
     # 屋頂對面的廠房（NE-462 室外背景，照公眾攤道的四步）：原本是公寓窗的倉庫與磚樓立面，認不出是舊廠區。
     "factory_roof": ("steel_plate", ["factory_roof"], "hangar_wall",
-                     0.14, "sky_storm", ["rooftop", "broadcast_roof", "abandoned_factory"]),
-    "ward_lamp_bay": ("facility_floor", ["facility_wall"], "facility_panel", 0.0,
-                      "sky_storm", ["nursing_ward", "clinic"]),
+                     0.14, "sky_storm_steel", ["rooftop", "broadcast_roof", "abandoned_factory"]),
+    "ward_lamp_bay": ("facility_floor", ["facility_wall"], "ward_wall", 0.0,
+                      "sky_storm_steel", ["nursing_ward", "clinic"]),
 }
 
 

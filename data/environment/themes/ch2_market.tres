@@ -39,7 +39,7 @@ texture = "res://art/environment/backdrop/sky_haze.webp"
 scroll_scale = 0.03
 bottom_y = 300.0
 texture_scale = 2
-tint = Color(1.4, 1.35, 1.5, 1)
+tint = Color(1.38, 1.4, 1.44, 1)
 source_width = 4096
 drift = -3.0
 

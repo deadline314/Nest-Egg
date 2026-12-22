@@ -45,7 +45,9 @@ const TEXTURE_SCALE := 4
 ## 水柱原圖亮部只保留克制反光，不模仿發光彈道。
 @export_range(0.0, 1.0) var flow_glow_gain: float = 0.4
 
-## 滴水：水滴從 drip_from 落到 drip_to（兩點都是貼圖的 0～1 座標，drip_to 是承接的水面），drip_period 秒一滴；0 = 不滴。
+## 滴水的出水口最多可以高過貼圖幾倍的貼圖高（天花板漏水）。
+const DRIP_HEIGHT_MAX := 8.0
+## 滴水：水滴從 drip_from 落到 drip_to（貼圖的 0～1 座標，drip_to 是承接的水面；drip_from.y 可以是負的：水從貼圖上方的天花板落下），drip_period 秒一滴；0 = 不滴。
 @export var drip_from: Vector2 = Vector2.ZERO
 @export var drip_to: Vector2 = Vector2.ZERO
 @export_range(0.0, 10.0, 0.1) var drip_period: float = 0.0
@@ -164,12 +166,13 @@ func has_drip() -> bool:
 	return drip_period > 0.0
 
 
-## 兩個點都在貼圖範圍內、出水口在承接面上方、間隔夠長（一滴落完加水花散開之後才有下一滴）。
+## 承接面在貼圖範圍內、出水口在承接面上方（可以高過貼圖，最多 DRIP_HEIGHT_MAX 倍貼圖高）、間隔夠長（一滴落完加水花散開之後才有下一滴）。
 func drip_valid() -> bool:
 	var unit := Rect2(Vector2.ZERO, Vector2.ONE)
 	if not drip_from.is_finite() or not drip_to.is_finite() or not is_finite(drip_period):
 		return false
-	return unit.has_point(drip_from) and unit.has_point(drip_to) and drip_to.y > drip_from.y 			and drip_period >= LocalDrip.FALL_TIME + LocalDrip.SPLASH_TIME
+	return unit.has_point(Vector2(drip_from.x, 0.0)) and drip_from.y >= -DRIP_HEIGHT_MAX and unit.has_point(drip_to) and drip_to.y > drip_from.y \
+			and drip_period >= LocalDrip.FALL_TIME + LocalDrip.SPLASH_TIME
 
 
 ## 轉動的資料問題（空字串＝沒問題）：範圍要在貼圖內、葉片 2～12、每秒 0.1～3 圈。

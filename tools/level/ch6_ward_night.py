@@ -17,7 +17,7 @@ OBJECTS = (
     ("⎕", "bed_caregiver", "當班照護者", ROOM, 27, 19, ("和當班照護者說話", "Talk to the caregiver on duty", "当番の介護員と話す")),
 )
 STATES = {"bed_caregiver": dict(speaker="caregiver", rig="nurse", loop="glance", facing=-1, kind=0)}
-THEME = ("facility_floor", ["facility_wall"], "facility_panel", 0.0, "sky_storm", ["clinic", "mezzanine", "nursing_ward", "anchor_phone_booth"])
+THEME = ("facility_floor", ["facility_wall"], "ward_wall", 0.0, "sky_storm_steel", ["clinic", "mezzanine", "nursing_ward", "anchor_phone_booth"])
 CLOSED = "夜裡不開放探訪。"
 LOCKS[CLOSED] = ("No visiting at night.", "夜間の面会はできません。")
 DOORS = (("⎚", "night_ward", 32), ("⎛", "night_staff", 43), ("⎜", "night_lounge", 49), ("⎙", "night_entry", 3))

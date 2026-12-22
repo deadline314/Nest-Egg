@@ -61,5 +61,6 @@
     {"id": "factory_office__bulletin_board", "x": 58, "y": 15, "support": "wall"},
     {"id": "abandoned_factory__broken_conveyor", "x": 48, "ground": true}
   ],
+  "ground_section": {"style": "masonry", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0, "lip_shadow": 0.7},
   "lamp_fixtures": {"12,12": {"fixture": "street_head", "glow": 0.7, "energy": 0.6}, "37,12": {"fixture": "street_head", "glow": 0.7, "energy": 0.6}}
 }

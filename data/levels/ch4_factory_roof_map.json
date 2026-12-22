@@ -63,5 +63,6 @@
     {"id": "broadcast_roof__roof_railing", "x": 39, "y": 19},
     {"id": "rooftop__stairwell_hut", "x": 51, "ground": true}
   ],
+  "ground_section": {"style": "steel", "start": 14, "min_level": 0.16, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5, "lip_shadow": 0.7},
   "lamp_fixtures": {"27,14": "obstruction_beacon", "49,15": {"fixture": "tripod_flood", "glow": 0.3, "energy": 0.6}}
 }

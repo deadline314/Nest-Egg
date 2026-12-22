@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=9 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
 [ext_resource type="Resource" path="res://data/npcs/ch6_ali_porch_note.tres" id="3_ch6_ali_porch_note"]
 [ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="4_lighting_zone"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch6_ali_homefront.tres" id="5_ch6_ali_homefront"]
+[ext_resource type="Resource" path="res://data/lighting/residential.tres" id="5_residential"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch6_ali_homefront.tres" id="6_ch6_ali_homefront"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_portal_data")
@@ -45,6 +46,12 @@ width = 30
 height = 63
 style = "hidden"
 
+[sub_resource type="Resource" id="Resource_3"]
+script = ExtResource("4_lighting_zone")
+start_tile = 0
+blend_tiles = 12
+profile = ExtResource("5_residential")
+
 [resource]
 script = ExtResource("1_level_data")
 id = &"ch6_ali_homefront"
@@ -62,8 +69,8 @@ hints = PackedStringArray()
 chapter = &"ch6_unmooring"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("5_ch6_ali_homefront")
+environment = ExtResource("6_ch6_ali_homefront")
 layout_path = "res://data/levels/ch6_ali_homefront_map.json"
-lighting_zones = Array[ExtResource("4_lighting_zone")]([])
+lighting_zones = Array[ExtResource("4_lighting_zone")]([SubResource("Resource_3")])
 story_triggers = PackedStringArray()
 death_credit_cap = 250

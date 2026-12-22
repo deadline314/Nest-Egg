@@ -63,5 +63,6 @@
     {"id": "clearwater__rain_sound_machine", "x": 50, "y": 19},
     {"id": "clearwater__sill_with_coin", "x": 60, "react": "showroom_late_shade", "ground": true},
     {"id": "clearwater__plain_wall_clock", "x": 57, "y": 12, "support": "wall"}
-  ]
+  ],
+  "ground_section": {"style": "interior", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7}
 }

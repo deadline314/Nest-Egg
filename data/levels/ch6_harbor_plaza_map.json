@@ -70,5 +70,6 @@
     {"id": "harbor_plaza__screen_page_1", "x": 51, "dx": 14.2, "dy": -20.7, "ground": true, "support": "prop", "support_id": "harbor_plaza__plaza_screen", "support_x": 51, "support_dy": 63.3, "react": "ch6_board_page_1"},
     {"id": "harbor_plaza__screen_pages_2_3", "x": 51, "dx": 43.2, "dy": -20.7, "ground": true, "support": "prop", "support_id": "harbor_plaza__plaza_screen", "support_x": 51, "support_dy": 63.3, "react": "ch6_board_pages_2_3"},
     {"id": "harbor_plaza__freight_lift", "x": 62, "dx": -12.55, "react": "ch6_approach_lift", "ground": true}
-  ]
+  ],
+  "ground_section": {"style": "masonry", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0, "lip_shadow": 0.7}
 }

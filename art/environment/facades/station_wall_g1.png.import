@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://der4ts6h3n2t2"
-path="res://.godot/imported/pawnshop_front__leak_bucket_glow.png-ddf2a263d6003a827a276883cb679eb2.ctex"
+uid="uid://dlbwssopry2xs"
+path="res://.godot/imported/station_wall_g1.png-683be0e1c3676664f57be430b44c6c33.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/scene_props/pawnshop_front/pawnshop_front__leak_bucket_glow.png"
-dest_files=["res://.godot/imported/pawnshop_front__leak_bucket_glow.png-ddf2a263d6003a827a276883cb679eb2.ctex"]
+source_file="res://art/environment/facades/station_wall_g1.png"
+dest_files=["res://.godot/imported/station_wall_g1.png-683be0e1c3676664f57be430b44c6c33.ctex"]
 
 [params]
 

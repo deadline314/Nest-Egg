@@ -87,10 +87,10 @@ def night_door(arrival):
     return dict(flag=NIGHT_FROM, to="res://data/levels/ch6_pawnshop.tres", target=arrival, requires=HOME_GATE, locked=STREET_LOCK)
 
 
-SHOP_THEME = ("concrete", ["shopfront", "brick_block"], "brick", 0.0, "sky_storm",
+SHOP_THEME = ("concrete", ["shopfront", "brick_block"], "brick", 0.0, "sky_storm_steel",
               ["pawnshop_front", "pawnshop_kitchen", "basement_door", "harbor_street", "radio_workbench", "revival_lounge"])
 # 浴室地板用設施地板的貼圖，但上緣的亮邊是和磁磚、填縫相稱的暗米灰（設施地板的青色亮邊像霓虹燈條）。
-BATH_THEME = ("bath_floor", ["facility_wall"], "bath_tile", 0.0, "sky_storm",
+BATH_THEME = ("bath_floor", ["facility_wall"], "bath_tile", 0.0, "sky_storm_steel",
               ["pawnshop_bathroom", "guest_book_room", "pawnshop_kitchen"])
 
 
