@@ -7,6 +7,8 @@ extends RefCounted
 ##   calm：放低武器時的 aim（槍口朝下的弧度）、reach（手伸多遠的倍率）、chest、head（弧度）、melee（近戰武器 [x, y, 角度]）、
 ##         scan（巡邏時張望：head 幅度、period 秒）。
 ##   stance：待戰的站姿，加在待機上：chest、head、hip_drop（骨盆下降像素）、feet（前腳、後腳前後各跨多少像素）。
+##   brace：瞄準時再壓低多少，前 BRACE_TIME 的時間壓到位（鎖定前就停住，彈道不會在鎖定後移動）：chest、head、hip_drop；
+##         sight 是鎖定後臉貼上瞄具的低頭（弧度）。
 ##   enter／leave：動作清單，每個人依自己的編號固定用其中一個；keys 依時間 t（0～1）排，沒寫的頻道是 0：
 ##         aim、reach、chest、head、hip_y、wrist（近戰武器的角度）。leave 的 hold 是張望幾秒後才放下武器。
 ##   sounds：{raise、lower}（可省略），武器真的從低處舉起、真的開始放下時由 cue 通知，誰要出聲誰接。
@@ -26,6 +28,9 @@ const RAISE_SPEED := 7.0
 const LOWER_SPEED := 2.6
 const YIELD_SPEED := 12.0
 const STEP_LIFT := 2.2
+## 瞄準的前幾成時間把重心壓到位；開火後多快站回來（每秒）。
+const BRACE_TIME := 0.4
+const BRACE_RELEASE := 3.0
 const SPEED_SPREAD := 0.18
 ## 武器放低到這個程度才算真的放下：放下經過這裡時出聲，也要低過這裡再舉起來才出聲。交戰不到 SEARCH_AFTER 就結束的不出聲。
 const CUE_FROM := 0.5
@@ -48,6 +53,8 @@ var _arm_w := 0.0
 var _values := PackedFloat32Array()
 var _time := 0.0
 var _stand := 1.0  # 身體壓低站開的程度：武器瞬間到位時，身體仍然是一步一步跟上
+var _brace := 0.0
+var _sight := 0.0
 var _step := 1.0  # 兩腳跨開的程度；出招時腳踩在原地，不跟著換站姿
 
 
@@ -120,6 +127,16 @@ func update(delta: float, relaxed: bool, legacy_speed: float, yields := false, r
 	_advance_clip(delta, yields, rushed)
 
 
+## 瞄準的進度（0～1，0＝沒有在瞄）；不瞄了就慢慢站回來。
+func brace(delta: float, progress: float) -> void:
+	if progress > 0.0:
+		_brace = maxf(_brace, smoothstep(0.0, BRACE_TIME, progress))
+		_sight = maxf(_sight, smoothstep(0.55, 0.8, progress))
+	else:
+		_brace = move_toward(_brace, 0.0, BRACE_RELEASE * delta)
+		_sight = move_toward(_sight, 0.0, BRACE_RELEASE * delta)
+
+
 func _follow(value: float, delta: float) -> float:
 	var goal := 1.0 - calm
 	return move_toward(value, goal, (RAISE_SPEED if goal > value else LOWER_SPEED) * delta)
@@ -136,6 +153,8 @@ func snap_ready() -> void:
 
 func reset(relaxed: bool) -> void:
 	calm = 1.0 if relaxed else 0.0
+	_brace = 0.0
+	_sight = 0.0
 	_was_relaxed = relaxed
 	_stand = 1.0 - calm
 	_step = _stand
@@ -163,15 +182,15 @@ func offset(channel: StringName) -> float:
 
 
 func chest() -> float:
-	return lerpf(calm_value("chest", 0.0), _stance("chest"), _eased()) + _values[2]
+	return lerpf(calm_value("chest", 0.0), _stance("chest"), _eased()) + _braced("chest") * _brace + _values[2]
 
 
 func head() -> float:
-	return lerpf(calm_value("head", 0.0) + _scan(), _stance("head"), _eased()) + _values[3]
+	return lerpf(calm_value("head", 0.0) + _scan(), _stance("head"), _eased()) + _braced("head") * _brace + _braced("sight") * _sight + _values[3]
 
 
 func hip_drop() -> float:
-	return _stance("hip_drop") * _eased() + _values[4]
+	return _stance("hip_drop") * _eased() + _braced("hip_drop") * _brace + _values[4]
 
 
 func _eased() -> float:
@@ -203,6 +222,10 @@ func melee_ready(ready: Vector3) -> Vector3:
 
 func _stance(key: String) -> float:
 	return float((_profile.get("stance", {}) as Dictionary).get(key, 0.0)) if not _profile.is_empty() else 0.0
+
+
+func _braced(key: String) -> float:
+	return float((_profile.get("brace", {}) as Dictionary).get(key, 0.0)) if not _profile.is_empty() else 0.0
 
 
 ## 巡邏時張望：兩個不同週期疊起來，每個人的相位不同。

@@ -149,18 +149,6 @@
         -14.58
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
-    },
-    "armor_knee": {
-      "file": "parts/armor_knee.png",
-      "size": [
-        46,
-        104
-      ],
-      "pivot": [
-        -49.21,
-        54.47
-      ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     }
   },
   "parts": [
@@ -223,14 +211,6 @@
       "tint": 1.34
     },
     {
-      "name": "armor_knee_back",
-      "texture": "armor_knee",
-      "bone": "leg_back_lower",
-      "z": -4,
-      "tint": 0.62,
-      "armor_order": 3
-    },
-    {
       "name": "pelvis",
       "texture": "pelvis",
       "bone": "hip",
@@ -247,7 +227,7 @@
       "texture": "armor_chest",
       "bone": "chest",
       "z": 2,
-      "armor_order": 4
+      "armor_order": 3
     },
     {
       "name": "leg_front_upper",
@@ -267,13 +247,6 @@
       "bone": "foot_front",
       "z": 3,
       "tint": 1.78
-    },
-    {
-      "name": "armor_knee",
-      "texture": "armor_knee",
-      "bone": "leg_front_lower",
-      "z": 4,
-      "armor_order": 3
     },
     {
       "name": "head",

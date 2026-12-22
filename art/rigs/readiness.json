@@ -506,6 +506,7 @@
     "scan": {"head": 0.12, "period": 5.0}
    },
    "stance": {"chest": 0.06, "head": -0.04, "hip_drop": 1.0},
+   "brace": {"chest": 0.12, "head": -0.1, "hip_drop": 2.6, "sight": 0.1},
    "enter": [
     {
      "time": 0.42,
@@ -572,6 +573,7 @@
     "scan": {"head": 0.08, "period": 6.5}
    },
    "stance": {"chest": 0.08, "head": -0.06, "hip_drop": 1.4},
+   "brace": {"chest": 0.13, "head": -0.1, "hip_drop": 2.8, "sight": 0.12},
    "enter": [
     {
      "time": 0.336,
@@ -638,6 +640,7 @@
     "scan": {"head": 0.14, "period": 4.2}
    },
    "stance": {"chest": 0.12, "head": -0.08, "hip_drop": 1.2},
+   "brace": {"chest": 0.1, "head": -0.06, "hip_drop": 2.0, "sight": 0.08},
    "enter": [
     {
      "time": 0.441,
@@ -704,6 +707,7 @@
     "scan": {"head": 0.07, "period": 7.5}
    },
    "stance": {"chest": 0.05, "head": -0.03, "hip_drop": 1.6},
+   "brace": {"chest": 0.1, "head": -0.08, "hip_drop": 2.4},
    "enter": [
     {
      "time": 0.63,
@@ -770,6 +774,7 @@
     "scan": {"head": 0.1, "period": 6.0}
    },
    "stance": {"chest": 0.04, "head": 0.02, "hip_drop": 0.8},
+   "brace": {"chest": 0.08, "head": -0.04, "hip_drop": 2.0, "sight": 0.14},
    "enter": [
     {
      "time": 0.462,
@@ -836,6 +841,7 @@
     "scan": {"head": 0.1, "period": 3.6}
    },
    "stance": {"chest": 0.14, "head": -0.1, "hip_drop": 2.0},
+   "brace": {"chest": 0.12, "head": -0.1, "hip_drop": 2.6},
    "enter": [
     {
      "time": 0.315,

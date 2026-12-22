@@ -77,7 +77,8 @@
     "armor_knee": {
       "sam": [
         "knee armor pad"
-      ]
+      ],
+      "note": "這一片是另一條腿露出來的護膝，只用來把它從身體圖層分開，不輸出成零件；近腿自己的護膝留在大腿圖裡。"
     },
     "armor_chest": {
       "sam": [
@@ -333,7 +334,7 @@
           "name": "armor_chest",
           "bone": "chest",
           "z": 2,
-          "armor_order": 4
+          "armor_order": 3
         }
       ]
     },
@@ -378,28 +379,6 @@
           "bone": "arm_front_lower",
           "z": 9,
           "armor_order": 2
-        }
-      ]
-    },
-    "armor_knee": {
-      "group": "armor_knee",
-      "from": "knee",
-      "to": "ankle",
-      "mode": "bone",
-      "pivot": "knee",
-      "uses": [
-        {
-          "name": "armor_knee_back",
-          "bone": "leg_back_lower",
-          "z": -4,
-          "tint": 0.62,
-          "armor_order": 3
-        },
-        {
-          "name": "armor_knee",
-          "bone": "leg_front_lower",
-          "z": 4,
-          "armor_order": 3
         }
       ]
     }
@@ -519,8 +498,7 @@
         "hand",
         "armor_chest",
         "armor_shoulder",
-        "armor_forearm",
-        "armor_knee"
+        "armor_forearm"
       ],
       "sigma": 1.0
     },
@@ -937,7 +915,7 @@
   "pinned_masks": true,
   "seam_checks": {
     "allow": {
-      "front:knee": "the knee pad is a separate part that covers the knee front"
+      "front:knee": "the knee pad is drawn across the thigh and shin pictures"
     }
   }
 }

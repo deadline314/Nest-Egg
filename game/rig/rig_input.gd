@@ -75,6 +75,8 @@ var relaxed := false
 var ready_profile := &""
 var ready_seed := 0
 var ready_yields := false
+## 瞄準到開火之間走了多少（0～1；0＝沒有在瞄）：身體跟著壓低、把臉貼上瞄具。
+var ready_brace := 0.0
 ## 受擊方向：+1＝從正面來（身體後仰）、-1＝從背後來（身體前傾）。
 var hurt_dir := 1.0
 ## 死亡時最後一擊的方向（-1＝從背後來，後倒的角色改成向前撲）與力道（0 輕擊～1 重擊：倒得更快、更用力）。

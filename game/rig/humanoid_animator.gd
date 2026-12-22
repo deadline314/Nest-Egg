@@ -466,6 +466,7 @@ func update(delta: float, input: RigInput) -> void:
 	readiness.update(delta, input.relaxed and not input.dead, float(relax["speed"]),
 			input.ready_yields or input.blocking or input.shield_forward or input.recoil > 0.0 or input.action != &"",
 			input.dashing or input.staggered or input.hurt or input.dead or not input.on_floor, input.melee_stance)
+	readiness.brace(delta, input.ready_brace)
 	var lowered := readiness.lowered()
 	var look_angle := aim_angle * (1.0 - lowered)  # 頭與上身看前方，不跟著垂下的槍口低頭
 	aim_angle = lerpf(aim_angle, readiness.calm_value("aim", float(relax["aim"])), lowered) + readiness.offset(&"aim")
