@@ -26,6 +26,7 @@ knockback_scale = 0.0
 poise = 38.0
 hurt_parts = Array[Dictionary]([{"id": "head", "bone": "head", "offset": Vector2(0.25, -4.75), "size": Vector2(10, 10), "mult": 1.0}, {"id": "chest", "bone": "chest", "offset": Vector2(1, -1), "size": Vector2(16, 16), "mult": 2.0}])
 health_drop_chance = 0.0
+credit_value = 90
 finish_health_ratio = 0.0
 rig_skin = "atropos"
 rig_weapon = ""

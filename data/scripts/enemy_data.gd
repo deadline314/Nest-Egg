@@ -108,9 +108,13 @@ extends Resource
 ## 生命低於此比例進入「破防」可被終結；0 代表不可終結。
 @export_range(0.0, 1.0) var finish_health_ratio: float = 0.34
 @export var stagger_duration: float = 1.2
+## 這種敵人身上帶著補給的機率；主角缺東西時才會用到（SupplyDrops）。
 @export_range(0.0, 1.0) var health_drop_chance: float = 0.1
-## 被玩家擊敗時掉落的信用點（0 = 不掉）。
+## 被玩家擊敗時掉落的信用點（0 = 不掉，要在 no_credits_reason 寫明原因）。
 @export var credit_value: int = 0
+@export var no_credits_reason: String = ""
+## 錢由哪一筆劇情結算給（data/story_transactions 的檔名）：打倒時散在地上給人看，結算的那一刻才飛向主角。
+@export var story_credits: StringName = &""
 
 @export_group("Light")
 ## 自帶的光（NE-259）：光池半徑（像素），0＝這種敵人不帶燈。只給有道理帶燈的（探照、眼睛、面罩燈條）；

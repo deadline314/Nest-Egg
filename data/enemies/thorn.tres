@@ -29,6 +29,7 @@ hurt_parts = Array[Dictionary]([{"id": "head", "bone": "head", "offset": Vector2
 health_drop_chance = 0.0
 finish_health_ratio = 0.0
 credit_value = 0
+no_credits_reason = "他沒有倒下，斷線後仍是屋頂的守衛長；這一場的結果是選擇，不是報酬。"
 summon = ExtResource("3")
 rig_skin = "thorn"
 rig_weapon = ""

@@ -127,6 +127,7 @@ func _present_handoff() -> void:
 func _retreat_enter() -> void:
 	if _awake:
 		EventBus.boss_bar_closed.emit()
+		_try_drop(false)
 	_hold_enter()
 	facing = 1
 	_retreat_exit_x = float(pattern.hooks.get("retreat_x", _anchor.x + 100.0))

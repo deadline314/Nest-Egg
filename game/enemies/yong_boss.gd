@@ -367,6 +367,7 @@ func _subdued_enter() -> void:
 		_pull.enabled = false
 	Fx.burst(_center(), Palette.WHITE, 18, 160.0, 0.4)
 	Feel.play(&"boss_death")
+	_drop_story_reward()
 	EventBus.boss_bar_closed.emit()
 	EventBus.toast_requested.emit(_hook_text("subdued_toast", "制伏了——儲能匣拔出來，裝甲停了"))
 	var channel := StringName(str(_hook("done_channel")))

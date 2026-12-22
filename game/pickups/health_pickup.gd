@@ -3,14 +3,23 @@ extends Pickup
 ## 回復道具：回復生命（滿血時不會被吃掉）。
 
 const HEAL_AMOUNT := 2
+const COPY: Dictionary[String, String] = {"en": "Armor repaired +%d", "ja": "装甲を修復 +%d"}
 
 
 func hint_text() -> String:
-	return "修復裝甲 +%d" % HEAL_AMOUNT
+	return StoryLocale.optional_text(COPY, Story.language, "修復裝甲 +%d") % HEAL_AMOUNT
 
 
 func _apply(player: Player) -> bool:
-	return player.health.heal(HEAL_AMOUNT) > 0
+	var gained := player.health.heal(HEAL_AMOUNT)
+	if gained <= 0:
+		return false
+	EventBus.pickup_notice_requested.emit(StoryLocale.optional_text(COPY, Story.language, "修復裝甲 +%d") % gained)
+	return true
+
+
+func _wanted(player: Player) -> bool:
+	return player.health.current < player.health.max_health
 
 
 func _fx_color() -> Color:

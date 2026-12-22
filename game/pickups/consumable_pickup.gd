@@ -37,6 +37,10 @@ func _apply(player: Player) -> bool:
 	return false
 
 
+func _wanted(player: Player) -> bool:
+	return not player.consumables.is_full(item)
+
+
 func _fx_color() -> Color:
 	return item.color if item != null else Palette.CYAN
 

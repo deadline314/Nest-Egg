@@ -45,6 +45,11 @@ const BODY_KICK_BY_TIER := [0.35, 0.8, 1.0]
 const BODY_KICK_DECAY := 4.0
 const BODY_WOBBLE_HZ := 55.0
 const STALL_DROP := 70.0
+## 掉落的信用點：每一堆大約多少，最多散成幾堆。
+const CREDITS_PER_PILE := 12.0
+const MAX_CREDIT_PILES := 8
+## 值這麼多錢以上的（頭目與小頭目），主角缺東西時一定掉一份補給。
+const SURE_SUPPLY_VALUE := 40
 ## 飛行機墜落：旋轉的弧度、往下掉的像素與時間。
 const STALL_DEATH_SPIN := 9.0
 const STALL_DEATH_FALL := 46.0
@@ -978,21 +983,50 @@ func _on_died(info: DamageInfo) -> void:
 
 func _try_drop(by_finisher: bool) -> void:
 	_drop_credits()
-	var chance := data.health_drop_chance + (0.25 if by_finisher else 0.0)
-	if randf() >= chance or get_parent() == null:
+	_drop_supply(by_finisher)
+
+
+func _drop_supply(by_finisher: bool) -> void:
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player == null or get_parent() == null:
 		return
-	var pickup := HealthPickup.new()
-	pickup.position = position + Vector2(0, -4)
-	Pickup.add_deferred(get_parent(), pickup)
+	var on_ground := get_tree().get_nodes_in_group(SupplyDrops.GROUP).map(func(node: Node) -> StringName: return node.get_meta(SupplyDrops.GROUP))
+	var kind := SupplyDrops.choose(SupplyDrops.needs(player), data.health_drop_chance, by_finisher,
+			GameState.difficulty.id if GameState.difficulty != null else &"", on_ground, 0.0 if data.is_boss or data.story_credits != &"" or data.credit_value >= SURE_SUPPLY_VALUE else randf())
+	var pickup := SupplyDrops.make(kind) if kind != &"" else null
+	if pickup == null:
+		return
+	pickup.set_meta(SupplyDrops.GROUP, kind)
+	pickup.add_to_group(SupplyDrops.GROUP)
+	Pickup.toss(get_parent(), pickup, position + Vector2(0, -data.body_size.y * 0.5), 10.0 * -facing)
 
 
 func _drop_credits() -> void:
-	if data.credit_value <= 0 or get_parent() == null:
+	_scatter_credits(data.credit_value)
+
+
+## 劇情會付錢的頭目：把那筆錢散在地上，等結算；已經付過就不再出現。
+func _drop_story_reward() -> void:
+	var path := "res://data/story_transactions/%s.tres" % data.story_credits
+	var payment := load(path) as StoryTransactionData if ResourceLoader.exists(path) else null
+	if payment == null:
+		push_error("[Enemy] %s 的 story_credits 找不到 %s，地上不會出現錢，劇情照常付款。" % [data.id, path])
+	elif Progression.story_receipt_status(payment.id)["status"] == "missing":
+		_scatter_credits(payment.credits_delta, payment.id)
+	_drop_supply(false)
+
+
+func _scatter_credits(total: int, paid_by := &"") -> void:
+	if total <= 0 or get_parent() == null:
 		return
-	var credits := CreditPickup.new()
-	credits.value = data.credit_value
-	credits.position = position + Vector2(randf_range(-6.0, 6.0), -4)
-	Pickup.add_deferred(get_parent(), credits)
+	# 愈值錢的敵人散出愈多堆，加起來就是 total。
+	var piles := clampi(roundi(total / CREDITS_PER_PILE), 1, MAX_CREDIT_PILES)
+	for i in piles:
+		var credits := CreditPickup.new()
+		credits.value = total * (i + 1) / piles - total * i / piles
+		credits.paid_by = paid_by
+		var aside := randf_range(-6.0, 6.0) if piles == 1 else lerpf(-7.0 * piles, 7.0 * piles, float(i) / (piles - 1)) + randf_range(-6.0, 6.0)
+		Pickup.toss(get_parent(), credits, position + Vector2(0, -data.body_size.y * 0.5), aside)
 
 
 # ---------------------------------------------------------------------------

@@ -183,18 +183,20 @@ static func _rewards(s: EnemySuiteBase) -> void:
 	s.check(drops.size() == 1 and drops[0] is CreditPickup, "real enemy credits produce exactly one reward")
 	if drops.size() == 1 and drops[0] is CreditPickup:
 		var credit := drops[0] as CreditPickup
-		s.check(credit.value == 17 and credit.position.y == 296 and absf(credit.position.x - 700) <= 6.0, "enemy credit amount and original random position range remain")
+		s.check(credit.value == 17 and credit.rest_position().y >= 296 and absf(credit.rest_position().x - 700) <= 30.0, "the enemy credit amount stays whole and lands beside the enemy")
 		var before := Progression.credits
 		await _collect_once(s, credit, player)
 		s.check(Progression.credits == before + 17, "two pickup notifications award enemy credits only once")
 	enemy.data.credit_value = 0
+	player.health.current = 1
+	SupplyDrops._streak = 50  # 一定掉
 	enemy._try_drop(false)
 	await s.frames(2)
 	drops = _pickups(owner)
-	s.check(drops.size() == 1 and drops[0] is HealthPickup and drops[0].position == Vector2(700, 296), "real enemy supply preserves one pickup and its position")
+	s.check(drops.size() == 1 and drops[0] is HealthPickup and absf(drops[0].rest_position().x - 700) <= 30.0, "a hurt player gets exactly one repair beside the enemy")
 	if drops.size() == 1 and drops[0] is HealthPickup:
 		await _collect_once(s, drops[0], player)
-		s.check(player.health.current == 7, "two notifications apply the enemy health reward only once")
+		s.check(player.health.current == 3, "two notifications apply the enemy health reward only once")
 	owner.free()
 	for index in 3:
 		var kind: String = ["box", "weapon", "consumable"][index]

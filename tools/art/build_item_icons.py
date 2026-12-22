@@ -19,6 +19,8 @@ ICON_DIR = os.path.join(ROOT, 'art', 'items', 'icons')
 WORLD_DIR = os.path.join(ROOT, 'art', 'items', 'world')
 SIZES = {'': 32, '_hd': 384}
 WORLD_SIZE = 24
+WORLD_HD = 96  # 敵人掉落的東西在街上最常看到，和手繪的武器、修復包同一個解析度
+DROPS = ('med_injector', 'shield_cell', 'ammo_box', 'credits_small', 'credits_large')
 
 
 # ---------------------------------------------------------------------------
@@ -55,6 +57,22 @@ def shield_cell(c):
     c.poly([(35, 22), (28, 35), (32.5, 35), (29.5, 46), (38, 31), (33.5, 31)], hexc('f4feff'))
     c.line(22, 21, 22, 47, 1.3, hexc('9fb0cf', 200))
     c.line(42.5, 24, 42.5, 44, 1.0, hexc('141a2c', 180))
+
+
+def ammo_box(c):
+    """彈藥盒：開著的橄欖綠鐵盒，前面一條橘色識別帶，盒口露出一排黃銅子彈。"""
+    c.poly([(11, 26), (17, 13), (56, 13), (53, 26)], c.vgrad(13, 26, hexc('5d6b4c'), hexc('38432f')))   # 掀開的蓋子
+    c.line(20, 16, 53, 16, 1.2, hexc('8b9a72'))
+    for x in (15, 22, 29, 36, 43):
+        c.rrect(x, 24, x + 5, 36, 1, c.vgrad(24, 36, hexc('ffd98a'), hexc('b87a2c')))
+        c.poly([(x, 25), (x + 2.5, 18), (x + 5, 25)], hexc('d98b52'))
+    c.rrect(9, 31, 55, 55, 2.5, c.vgrad(31, 55, hexc('71805a'), hexc('3b4731')))
+    c.rrect(9, 39, 55, 45, 0, hexc('ff9a3c'), emit=True)
+    c.line(11, 33, 53, 33, 1.4, hexc('a3b286'))
+    c.rrect(28, 29, 36, 37, 1.2, hexc('b9c4b0'))           # 扣環
+    c.rrect(30, 32, 34, 36, .6, hexc('3b4731'))
+    for x in (14, 50):
+        c.line(x, 47, x, 53, 1.2, hexc('2a3324'))
 
 
 def data_disk(c):
@@ -221,6 +239,7 @@ ICONS = {
     # 名稱: (繪製函式, 旋轉角度, 是否畫場景小圖)
     'med_injector': (med_injector, 38.0, True),
     'shield_cell': (shield_cell, 0.0, True),
+    'ammo_box': (ammo_box, 0.0, True),
     'ch1_data_disk': (data_disk, 0.0, True),
     'ch1_grey_cloth': (grey_cloth, 0.0, True),
     'doc_flyer': (doc_flyer, 0.0, True),
@@ -329,7 +348,7 @@ def main(names):
         for suffix, size in SIZES.items():
             save_changed(render(name, size).result(), os.path.join(ICON_DIR, f'{name}{suffix}.png'))
         if world:
-            cv = render(name, WORLD_SIZE)
+            cv = render(name, WORLD_HD if name in DROPS else WORLD_SIZE)
             save_changed(cv.result(), os.path.join(WORLD_DIR, f'{name}.png'))
             save_changed(cv.glow_result(), os.path.join(WORLD_DIR, f'{name}_glow.png'))
         print('drew', name)

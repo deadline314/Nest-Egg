@@ -633,6 +633,7 @@ func pull_pin() -> void:
 	var message := pattern.unlock_message_for(Story.language)
 	if not message.is_empty():
 		EventBus.toast_requested.emit(message)
+	_drop_story_reward()
 	var tween := create_tween()
 	tween.tween_interval(0.4)
 	tween.tween_property(self, ^"modulate:a", 0.0, FADE_TIME)

@@ -61,6 +61,7 @@ func run() -> void:
 	await _test_pickup_prompt_lifecycle()
 	await _test_pickup_collect()
 	await preload("res://tests/helpers/deferred_pickup_checks.gd").run(self)
+	await preload("res://tests/helpers/supply_drop_checks.gd").run(self)
 	await _test_explosion_budget()
 
 
@@ -71,7 +72,7 @@ func _test_pickup_outline() -> void:
 		return
 	var outline := sprite["outline"] as Texture2D
 	var base := sprite["base"] as Texture2D
-	check(outline != null and outline.get_width() > base.get_width(), "contour extends outside the item without clipping")
+	check(outline != null and outline.get_width() > int(ItemIcons.WORLD_SIZE.x) * ItemIcons.WORLD_OUTLINE_SCALE, "contour extends outside the item without clipping")
 	check(ItemIcons.world("credits_small")["outline"] == outline, "contour texture is reused instead of allocating per frame")
 	var image := outline.get_image()
 	var pixels := 0

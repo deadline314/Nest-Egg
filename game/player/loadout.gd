@@ -208,20 +208,42 @@ func reload_progress() -> float:
 
 ## 依備彈上限的比例回補備彈（目前武器備彈無限時，回補第一把有限備彈的武器）。終結技獎勵。
 func refill_ratio(ratio: float) -> void:
-	if ratio <= 0.0:
-		return
-	var target := active_slot
-	if _reserve_is_infinite(target):
-		target = -1
+	if _reserve_is_infinite(active_slot):
 		for i in _weapons.size():
 			if not _reserve_is_infinite(i):
-				target = i
-				break
-	if target < 0:
-		return
-	var weapon := _weapons[target]
-	_reserve[target] = mini(weapon.max_reserve, _reserve[target] + ceili(weapon.max_reserve * ratio))
-	changed.emit()
+				refill_slot(i, ratio)
+				return
+	else:
+		refill_slot(active_slot, ratio)
+
+
+## 補某一欄的備彈，回傳實際補了幾發。
+func refill_slot(slot: int, ratio: float) -> int:
+	if ratio <= 0.0 or slot < 0 or _reserve_is_infinite(slot):
+		return 0
+	var before := _reserve[slot]
+	_reserve[slot] = mini(_weapons[slot].max_reserve, before + ceili(_weapons[slot].max_reserve * ratio))
+	if _reserve[slot] != before:
+		changed.emit()
+	return _reserve[slot] - before
+
+
+## 該補彈藥的那一欄：手上的武器；手上的不吃備彈就是身上最缺的那一把，都不吃備彈是 -1。
+func ammo_slot() -> int:
+	if not _reserve_is_infinite(active_slot):
+		return active_slot
+	var lowest := -1
+	for i in _weapons.size():
+		if not _reserve_is_infinite(i) and (lowest < 0 or ammo_ratio(i) < ammo_ratio(lowest)):
+			lowest = i
+	return lowest
+
+
+## 那一欄的備彈剩幾成；不吃備彈的武器永遠是滿的。
+func ammo_ratio(slot: int) -> float:
+	if slot < 0 or _reserve_is_infinite(slot) or _weapons[slot].max_reserve <= 0:
+		return 1.0
+	return float(_reserve[slot]) / _weapons[slot].max_reserve
 
 
 ## 全部武器的彈匣與備彈補滿（電話亭整備）。換彈中就取消這次換彈（彈匣已經是滿的）。

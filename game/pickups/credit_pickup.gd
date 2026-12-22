@@ -8,6 +8,8 @@ var color := Color(1.0, 0.82, 0.25)
 ## 地圖上的所在格；Vector2i(-1, -1) 代表不是地圖放置的（掉落物），不存進檢查點。
 var cell := Vector2i(-1, -1)
 var collected := false
+## 錢由這一筆劇情結算給：結算前撿不起來，結算時飛向主角，不另外加錢。
+var paid_by := &""
 var _elevated := false
 var _requires_flag: StringName
 
@@ -28,6 +30,10 @@ func _ready() -> void:
 	super._ready()
 	if cell != Vector2i(-1, -1):
 		add_to_group(WorldState.GROUP)
+	if _tossed:
+		scale = Vector2.ONE * TOSS_SCALE  # 一次散出好幾堆，每一堆小一點
+	if paid_by != &"":
+		Progression.story_transaction_committed.connect(func(id: StringName) -> void: _homing = _homing or id == paid_by)
 
 
 func _apply(player: Player) -> bool:
@@ -36,7 +42,10 @@ func _apply(player: Player) -> bool:
 	# 身體從下方碰到圖示時，凜還沒有躍到高臺的高度。
 	if _elevated and player.global_position.y > global_position.y + 2.0:
 		return false
-	Progression.add_credits(value)
+	if paid_by != &"" and not _homing:
+		return false
+	if paid_by == &"":
+		Progression.add_credits(value)
 	collected = true
 	return true
 
@@ -49,6 +58,10 @@ func _consume() -> void:
 	visible = false
 	set_process(false)
 	set_deferred(&"monitoring", false)
+
+
+func _wanted(_player: Player) -> bool:
+	return paid_by == &"" or _homing
 
 
 func _fx_color() -> Color:

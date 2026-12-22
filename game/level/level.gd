@@ -147,6 +147,16 @@ func authored_floor_below(world_point: Vector2, max_distance := 320.0) -> Vector
 	return surface
 
 
+## 掉落物能不能落在這個地面點：不是尖刺，也不在會淹水的坑裡。
+func is_item_spot(floor_point: Vector2) -> bool:
+	if _layout == null or _layout.tile_size <= 0:
+		return true
+	var local := to_local(floor_point)
+	if _layout.cell(floori(local.x / _layout.tile_size), floori((local.y - 2.0) / _layout.tile_size)) == "^":
+		return false
+	return not _entities.get_children().any(func(node: Node) -> bool: return node is FloodPit and (node as FloodPit).holds(floor_point))
+
+
 func is_building_entry() -> bool:
 	return _building_entry
 
@@ -2179,11 +2189,14 @@ func _capture_loose() -> Array:
 	for node in _entities.get_children():
 		if not node is Pickup or node.is_queued_for_deletion() or _tracked.values().has(node):
 			continue
-		var entry := {"position": [node.position.x, node.position.y]}
-		if node is CreditPickup and node.cell == Vector2i(-1, -1) and not node.collected:
+		var at: Vector2 = node.rest_position()
+		var entry := {"position": [at.x, at.y]}
+		if node is CreditPickup and node.cell == Vector2i(-1, -1) and not node.collected and node.paid_by == &"":
 			entry.merge({"kind": "credit", "value": node.value})
 		elif node is HealthPickup:
 			entry["kind"] = "health"
+		elif node is AmmoPickup:
+			entry["kind"] = "ammo"
 		elif node is WeaponPickup:
 			entry.merge({"kind": "weapon", "resource": node.weapon.resource_path})
 		elif node is ConsumablePickup:
@@ -2231,6 +2244,7 @@ func _restore_run_entities() -> bool:
 				node = CreditPickup.new()
 				node.value = entry["value"]
 			"health": node = HealthPickup.new()
+			"ammo": node = AmmoPickup.new()
 			"weapon", "consumable": node = _create_entity(load(entry["resource"]))
 		if node != null:
 			node.position = RunSaveCodec.vector(entry["position"])

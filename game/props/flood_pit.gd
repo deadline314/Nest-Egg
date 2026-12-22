@@ -128,6 +128,11 @@ func trigger() -> void:
 	Feel.play(&"gate_open")
 
 
+## 這個世界座標點在不在坑裡。
+func holds(point: Vector2) -> bool:
+	return _interior.grow(2.0).has_point(point - global_position)
+
+
 func is_flooded() -> bool:
 	return _water >= 1.0
 

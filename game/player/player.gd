@@ -379,6 +379,11 @@ func is_targetable() -> bool:
 	return state != State.DEAD
 
 
+## 最後一次站穩的位置（掉落物找不到落點時落在這裡）。
+func last_safe_position() -> Vector2:
+	return _last_safe_position
+
+
 func is_dead() -> bool:
 	return state == State.DEAD
 

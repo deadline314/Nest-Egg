@@ -35,6 +35,40 @@ var _placed := false
 var _near := 0.0
 var _player_ref := PlayerRef.new()
 
+## 從敵人身上彈出來的掉落物（NE-578）：飛一小段落到撿得到的地面，玩家走近時自己靠過去。
+## 每一個的時間與高度不同，才不會排成一列飛出去。
+const TOSS_TIME := Vector2(0.34, 0.6)
+const TOSS_HEIGHT := Vector2(12.0, 38.0)
+const TOSS_SCALE := 0.72
+const TOSS_DROP := 320.0
+## 落點比玩家最後站穩的地方低這麼多，就當作撿不到，改落在玩家那邊。
+const TOSS_TOO_LOW := 160.0
+const MAGNET_RADIUS := 44.0
+const MAGNET_ACCEL := 900.0
+var _tossed := false
+var _toss_dx := 0.0
+var _toss_time := 0.0
+var _toss_duration := randf_range(TOSS_TIME.x, TOSS_TIME.y)
+var _toss_height := randf_range(TOSS_HEIGHT.x, TOSS_HEIGHT.y)
+var _toss_from := Vector2.ZERO
+var _toss_to := Vector2.ZERO
+var _magnet_speed := 0.0
+## 不管多遠都飛向主角。
+var _homing := false
+
+
+## 把 pickup 從 from 往旁邊 dx 拋出來，落點進場後才算。
+static func toss(parent: Node, pickup: Pickup, from: Vector2, dx: float) -> void:
+	pickup.position = from
+	pickup._tossed = true
+	pickup._toss_dx = dx
+	add_deferred(parent, pickup)
+
+
+## 存檔用的位置：還在空中時記落點。
+func rest_position() -> Vector2:
+	return position + _toss_to - global_position if _tossed else position
+
 
 ## 延後交付不綁在可能先離場的父節點；已交給別人的物件不再接管。
 static func add_deferred(parent: Node, child: Node) -> void:
@@ -77,11 +111,53 @@ func _ready() -> void:
 		prompt.radius = 56.0
 		prompt.offset = Vector2(0, -26)
 		add_child(prompt)
+	if _tossed:
+		_toss_from = global_position
+		_toss_to = _landing_spot()
 	_emission = _Emission.new()
 	_emission.name = "Emission"
 	_emission.pickup = self
 	LightKit.mark_emissive(_emission)
 	add_child(_emission)
+
+
+## 先試拋出的方向，再試另一邊與正下方：中間不能有牆，底下要有地面，不能是尖刺、水或坑。
+func _landing_spot() -> Vector2:
+	var space := get_world_2d().direct_space_state
+	var node := get_parent()
+	while node != null and not node is Level:
+		node = node.get_parent()
+	var level := node as Level
+	var player := _player_ref.get_player(get_tree())
+	var safe := player.last_safe_position() if player != null else Vector2.INF
+	for dx: float in [_toss_dx, -_toss_dx, _toss_dx * 0.4, -_toss_dx * 0.4, 0.0]:
+		var side := _toss_from + Vector2(dx, 0.0)
+		if dx != 0.0 and not space.intersect_ray(PhysicsRayQueryParameters2D.create(_toss_from, side + Vector2(signf(dx) * 6.0, 0.0), Layers.WORLD)).is_empty():
+			continue
+		var hit := space.intersect_ray(PhysicsRayQueryParameters2D.create(side, side + Vector2(0.0, TOSS_DROP), Layers.SOLID))
+		if hit.is_empty() or HazardZones.blocks(hit["position"] - Vector2(0.0, 4.0)) or (level != null and not level.is_item_spot(hit["position"])):
+			continue
+		if safe.is_finite() and (hit["position"] as Vector2).y > safe.y + TOSS_TOO_LOW:
+			continue
+		return hit["position"]
+	return safe if safe.is_finite() else _toss_from
+
+
+func _fly(delta: float) -> void:
+	if _toss_time < _toss_duration:
+		_toss_time = minf(_toss_duration, _toss_time + delta)
+		var along := _toss_time / _toss_duration
+		global_position = _toss_from.lerp(_toss_to, along) - Vector2(0.0, sin(along * PI) * _toss_height)
+		return
+	var player := _player_ref.get_player(get_tree())
+	var drawn := player != null and not player.is_dead() and _wanted(player) and (_homing or player.global_position.distance_to(global_position) < MAGNET_RADIUS)
+	_magnet_speed = _magnet_speed + MAGNET_ACCEL * delta if drawn else 0.0
+	global_position = global_position.move_toward(player.global_position if drawn else _toss_to, (_magnet_speed if drawn else 120.0) * delta)
+
+
+## 玩家現在用得到才會自己靠過去；用不到就留在地上。
+func _wanted(_player: Player) -> bool:
+	return true
 
 
 func hint_text() -> String:
@@ -133,6 +209,8 @@ func _draw_world_sprite(key: String) -> bool:
 func _process(delta: float) -> void:
 	_time += delta
 	_retry_left -= delta
+	if _tossed:
+		_fly(delta)
 	if _retry_left <= 0.0 and monitoring:
 		_retry_left = RETRY_INTERVAL
 		for body in get_overlapping_bodies():
