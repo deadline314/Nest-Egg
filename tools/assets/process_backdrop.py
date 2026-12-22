@@ -151,8 +151,9 @@ def shape_mask(width: int, height: int, shape: str, rng: random.Random) -> Image
         sw = max(3, int(width * 0.14))
         spike = int(height * rng.uniform(0.16, 0.24))
         x0 = (width - sw) // 2 + rng.randint(-width // 8, width // 8)
-        d.rectangle((0, spike + int(height * 0.04), width, height), fill=255)
-        d.polygon([(x0, spike + 2), (x0 + sw, spike + 2), (x0 + sw // 2, 0)], fill=255)
+        roof = spike + int(height * 0.04)
+        d.rectangle((0, roof, width, height), fill=255)
+        d.polygon([(x0, roof + 1), (x0 + sw, roof + 1), (x0 + sw // 2, 0)], fill=255)  # its foot stands on the roof
     elif shape == "cut":
         # one big diagonal corner cut
         c = int(min(width, height) * rng.uniform(0.3, 0.5))

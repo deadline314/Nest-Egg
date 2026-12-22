@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8pa40lf203ma"
-path="res://.godot/imported/street_shop_b0_glow.png-c8a266f32c1dbb102dd3fa1056b0925e.ctex"
+uid="uid://dl8myvfthubft"
+path="res://.godot/imported/street_market_g8_n.png-d548bad9118d8c4ff47ae08f24c75ed6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/facades/street_shop_b0_glow.png"
-dest_files=["res://.godot/imported/street_shop_b0_glow.png-c8a266f32c1dbb102dd3fa1056b0925e.ctex"]
+source_file="res://art/environment/facades/street_market_g8_n.png"
+dest_files=["res://.godot/imported/street_market_g8_n.png-d548bad9118d8c4ff47ae08f24c75ed6.ctex"]
 
 [params]
 

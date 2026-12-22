@@ -6,11 +6,11 @@
 script = ExtResource("1_h6sku")
 id = &"street_flat"
 display_name = "公寓（四扇長窗、粉色燈）"
-ground = PackedStringArray("res://art/environment/facades/street_flat_g0.png", "res://art/environment/facades/street_flat_g1.png", "res://art/environment/facades/street_flat_g2.png", "res://art/environment/facades/street_flat_g3.png", "res://art/environment/facades/street_flat_g4.png")
+ground = PackedStringArray("res://art/environment/facades/street_flat_g0.png", "res://art/environment/facades/street_flat_g1.png", "res://art/environment/facades/street_flat_g2.png", "res://art/environment/facades/street_flat_g3.png", "res://art/environment/facades/street_flat_g4.png", "res://art/environment/facades/street_flat_g5.png", "res://art/environment/facades/street_flat_g6.png")
 body = PackedStringArray("res://art/environment/facades/street_flat_b0.png", "res://art/environment/facades/street_flat_b1.png", "res://art/environment/facades/street_flat_b2.png", "res://art/environment/facades/street_flat_b3.png")
 cap = PackedStringArray("res://art/environment/facades/street_flat_cap0.png", "res://art/environment/facades/street_flat_cap1.png", "res://art/environment/facades/street_flat_cap2.png")
 ground_height = 88.0
 body_height = 72.0
 cap_height = 24.0
 lights = {"street_flat_g0": Vector3(32, 42, 1), "street_flat_g2": Vector3(0, 38, 1.53125)}
-light_color = Color(1, 0.62, 0.75, 1)
+light_color = Color(1, 0.78, 0.5, 1)

@@ -143,7 +143,7 @@ cap = PackedInt32Array(2, 0)
 script = ExtResource("11_facade_building")
 from_tile = 52
 facade = ExtResource("15_street_wall")
-ground = PackedInt32Array(0)
+ground = PackedInt32Array(1)
 floors = Array[PackedInt32Array]([])
 cap = PackedInt32Array(0)
 
@@ -191,7 +191,7 @@ cap = PackedInt32Array(1, 0, 2)
 script = ExtResource("11_facade_building")
 from_tile = 100
 facade = ExtResource("14_street_flat")
-ground = PackedInt32Array(4, 4, 4)
+ground = PackedInt32Array(5, 6, 4)
 floors = Array[PackedInt32Array]([])
 cap = PackedInt32Array(1, 0, 1)
 
@@ -223,7 +223,7 @@ cap = PackedInt32Array(2, 0)
 script = ExtResource("11_facade_building")
 from_tile = 140
 facade = ExtResource("15_street_wall")
-ground = PackedInt32Array(0, 0)
+ground = PackedInt32Array(1, 0)
 floors = Array[PackedInt32Array]([])
 cap = PackedInt32Array(0, 0)
 
@@ -247,7 +247,7 @@ cap = PackedInt32Array(1, 2)
 script = ExtResource("11_facade_building")
 from_tile = 168
 facade = ExtResource("15_street_wall")
-ground = PackedInt32Array(0)
+ground = PackedInt32Array(1)
 floors = Array[PackedInt32Array]([])
 cap = PackedInt32Array(0)
 
@@ -255,7 +255,7 @@ cap = PackedInt32Array(0)
 script = ExtResource("11_facade_building")
 from_tile = 172
 facade = ExtResource("14_street_flat")
-ground = PackedInt32Array(4, 4, 3)
+ground = PackedInt32Array(6, 5, 3)
 floors = Array[PackedInt32Array]([])
 cap = PackedInt32Array(1, 0, 1)
 
@@ -279,13 +279,13 @@ cap = PackedInt32Array(0, 1, 0)
 script = ExtResource("11_facade_building")
 from_tile = 200
 facade = ExtResource("18_street_dock")
-ground = PackedInt32Array(4, 4)
+ground = PackedInt32Array(3, 4)
 floors = Array[PackedInt32Array]([PackedInt32Array(2, 1)])
 cap = PackedInt32Array(0, 1)
 
 [sub_resource type="Resource" id="Resource_33"]
 script = ExtResource("3_backdrop_layer")
-texture = "res://art/environment/backdrop/far_skyline.webp"
+texture = "res://art/environment/backdrop/far_skyline_steel.webp"
 tint = Color(1.3, 1.3, 1.4, 1)
 texture_scale = 4
 scroll_scale = 0.12
@@ -294,7 +294,7 @@ source_width = 2560
 
 [sub_resource type="Resource" id="Resource_34"]
 script = ExtResource("3_backdrop_layer")
-texture = "res://art/environment/backdrop/mid_buildings.webp"
+texture = "res://art/environment/backdrop/mid_buildings_steel.webp"
 tint = Color(1.3, 1.3, 1.4, 1)
 texture_scale = 4
 scroll_scale = 0.26
@@ -310,7 +310,7 @@ source_width = 1280
 
 [sub_resource type="Resource" id="Resource_36"]
 script = ExtResource("3_backdrop_layer")
-texture = "res://art/environment/backdrop/sky_storm.webp"
+texture = "res://art/environment/backdrop/sky_storm_steel.webp"
 scroll_scale = 0.03
 bottom_y = 300.0
 texture_scale = 2

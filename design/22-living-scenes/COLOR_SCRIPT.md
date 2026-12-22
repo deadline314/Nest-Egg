@@ -46,7 +46,8 @@
 | ch1_prologue、chN_pawnshop | #5a4434 | #ffb060 | #3a2a22 |
 | ch1_pawnshop_dawn | #50555e | #c8e4ff | #343844 |
 | ch1_booth_alley、ch1_stall | #2c2f52 | #86b8ff | #2a2448 |
-| ch1_street、ch1_handoff | #3a2c52 | #ff5ab8 | #2a1f44 |
+| ch1_street（冷硬殘破，見 [WORLD_LOOK.md](WORLD_LOOK.md)；遠景偏色 0.12） | #343b44 | #b8d2e6 | #1e242c |
+| ch1_handoff | #3a2c52 | #ff5ab8 | #2a1f44 |
 | ch1_lounge、ch4_revival_lounge | #4a3a62 | #ff5ab8 | #2e2246 |
 | ch1_rooftop | #2c3448 | #8cb4ff | #20283c |
 | ch1_warehouse、ch1_vault | #2e2622 | #c8e0ff（探照燈的冷白，劇本指定冷藍） | #22203a |
@@ -75,6 +76,8 @@
 第五、六章的區域多數還沒有光影區段，等它們有了再補進表裡。
 
 ## 看縮圖就知道第幾章（BG-75 起）
+
+2026-12-22 起世界改成冷硬色調（BG-140），下表的色相範圍等每章走完再重定；灰階的區域彩度很低，色相不再是認章節的主要線索，改看材質與光。
 
 每章逐章套用時加一條可量的檢查（`tools/scenarios/color_script_scenario.gd`）：每張截圖算平均色相（依飽和度 × 亮度加權，灰與黑不算），
 同一區拍幾張先平均成一票，整章的平均色相要落在下表的範圍；有自己範圍的區域（當舖）單獨檢查、不算進章節平均。

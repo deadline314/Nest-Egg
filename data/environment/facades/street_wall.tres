@@ -6,7 +6,7 @@
 script = ExtResource("1_h6sku")
 id = &"street_wall"
 display_name = "棟與棟之間的矮牆"
-ground = PackedStringArray("res://art/environment/facades/street_wall_g0.png")
+ground = PackedStringArray("res://art/environment/facades/street_wall_g0.png", "res://art/environment/facades/street_wall_g1.png")
 body = PackedStringArray("res://art/environment/facades/street_wall_b0.png")
 cap = PackedStringArray("res://art/environment/facades/street_wall_cap0.png")
 low_wall = true

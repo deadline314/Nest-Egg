@@ -21,7 +21,7 @@ facades.json, per facade:
 Arranged by hand instead of by chance (BG-114, one building = one kind of window): window "lit" lists the lit windows (may be empty),
 decor "ac_at" the windows with an air conditioner, decor "pipe_at" the downpipe in logical px.
 Life-size facades (BG-124, buildings that stand on the player's ground line): "heights" {ground, body, cap} in logical px, every floor
-lists its "items" one by one (place_items), "span" paints a variant over several modules so a shop front can be wider than one.
+lists its "items" one by one (place_items; damage with a cause: wear.py), "span" paints a variant over several modules so a shop front can be wider than one.
 Otherwise every body module has at least one lit window (the data promises a glow layer). Fixed random seed per module name, so a
 rebuild gives the same picture. Lit windows are lit as a whole in a colour from light_colors scaled by light_gain (big bright
 windows next to the player flatten dark-scene readability).
@@ -42,6 +42,7 @@ import cel_facade as cf  # noqa: E402
 import decor  # noqa: E402
 import grade as grade_lib  # noqa: E402
 import street_front as sf  # noqa: E402
+import wear  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PIPELINE = ROOT / "assets_src" / "pipeline" / "facades.json"
@@ -163,7 +164,7 @@ def place_items(e: dict, p: dict, c: cf.Canvas, v: dict, rng: random.Random, gro
             sf.vent(c, p, x, y, w, h)
         elif t == "lamp":
             sf.wall_lamp(c, p, x, y, glow(1.6))
-        else:
+        elif not wear.paint(c, p, rng, it, ground):
             raise KeyError(f"unknown item '{t}'")
 
 

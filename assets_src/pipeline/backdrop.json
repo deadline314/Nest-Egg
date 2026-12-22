@@ -695,6 +695,88 @@
      }
     ]
    }
+  },
+  {
+   "id": "sky_storm_steel",
+   "width": 4096,
+   "height": 796,
+   "top_fade": 0.3,
+   "cel": {
+    "seed": 202,
+    "bands": 7,
+    "wave": 12,
+    "palette": [
+     "#2a323a",
+     "#3b4650",
+     "#51606b",
+     "#6a7a85",
+     "#8a8f86"
+    ],
+    "layers": [
+     {
+      "type": "stratus",
+      "count": 10,
+      "y": [
+       0.2,
+       0.5
+      ],
+      "width": [
+       600,
+       1400
+      ],
+      "height": [
+       60,
+       110
+      ],
+      "base": "#5f6e7a",
+      "shade": "#46525c",
+      "alpha": 0.9
+     },
+     {
+      "type": "bank",
+      "y": 0.4,
+      "radius": [
+       90,
+       260
+      ],
+      "rows": 3,
+      "base": "#55636f",
+      "shade": "#3b4650",
+      "deep": "#29313a",
+      "rim": "#93a3af",
+      "rim_width": 2,
+      "relief": 0.14,
+      "shade_depth": 0.2
+     },
+     {
+      "type": "bank",
+      "y": 0.6,
+      "radius": [
+       80,
+       210
+      ],
+      "rows": 2,
+      "base": "#48555f",
+      "shade": "#323c45",
+      "deep": "#232a31",
+      "rim": "#7e8d98",
+      "rim_width": 2,
+      "relief": 0.06,
+      "shade_depth": 0.2
+     }
+    ],
+    "horizon_glow": {
+     "color": [
+      0.62,
+      0.42,
+      0.22
+     ],
+     "strength": 0.3,
+     "falloff": 1.8,
+     "steps": 4,
+     "sway": 0.25
+    }
+   }
   }
  ],
  "backdrop": [],
@@ -829,6 +911,140 @@
    },
    "glow_grade": {
     "brightness": 0.75
+   }
+  },
+  {
+   "id": "far_skyline_steel",
+   "type": "city_blocks",
+   "facades": [
+    "apartment",
+    "warehouse",
+    "facility_wall",
+    "shutter_block",
+    "glass_tower",
+    "apartment"
+   ],
+   "seed": 3,
+   "module_scale": 0.3,
+   "floors": [
+    5,
+    16
+   ],
+   "widths": [
+    1,
+    1,
+    2
+   ],
+   "gaps": [
+    0,
+    0,
+    4
+   ],
+   "height_logical": 170,
+   "texture_scale": 4,
+   "back_row": true,
+   "back_row_dim": 0.8,
+   "decor": true,
+   "clutter_scale": 1.5,
+   "outline": 0.5,
+   "haze": {
+    "color": "#46525d",
+    "back": 0.72,
+    "front": 0.5
+   },
+   "ink": "#090b0e",
+   "shapes": [
+    "flat",
+    "stepped",
+    "slope",
+    "crown",
+    "chamfer",
+    "needle",
+    "twin",
+    "sidetower",
+    "cut",
+    "gable",
+    "stepped",
+    "crown"
+   ],
+   "grade": {
+    "brightness": 1.0,
+    "saturation": 0.3,
+    "tint": [
+     0.95,
+     1.0,
+     1.04
+    ]
+   },
+   "glow_grade": {
+    "brightness": 0.32,
+    "saturation": 0.7
+   }
+  },
+  {
+   "id": "mid_buildings_steel",
+   "type": "city_blocks",
+   "facades": [
+    "apartment",
+    "brick_block",
+    "warehouse",
+    "shutter_block"
+   ],
+   "seed": 7,
+   "module_scale": 0.55,
+   "floors": [
+    3,
+    9
+   ],
+   "widths": [
+    1,
+    1,
+    2
+   ],
+   "gaps": [
+    0,
+    0,
+    6
+   ],
+   "height_logical": 220,
+   "texture_scale": 4,
+   "back_row": true,
+   "back_row_dim": 0.8,
+   "decor": true,
+   "clutter_scale": 1.3,
+   "outline": 0.5,
+   "haze": {
+    "color": "#2f3942",
+    "back": 0.5,
+    "front": 0.25
+   },
+   "ink": "#090b0e",
+   "shapes": [
+    "flat",
+    "stepped",
+    "slope",
+    "gable",
+    "crown",
+    "chamfer",
+    "sidetower",
+    "twin",
+    "needle",
+    "cut",
+    "stepped",
+    "crown"
+   ],
+   "grade": {
+    "brightness": 0.8,
+    "saturation": 0.3,
+    "tint": [
+     0.95,
+     1.0,
+     1.04
+    ]
+   },
+   "glow_grade": {
+    "brightness": 0.42,
+    "saturation": 0.7
    }
   }
  ]

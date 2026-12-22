@@ -6227,7 +6227,7 @@ digests = Dictionary[String, String]({
 "res://data/props/ch1_gate_c.tres": "83ac1b595f9d3038431ec9ffedf7d2fa6d484baf2c40be41465a209c7cd0c991",
 "res://data/props/ch1_gate_watchdog.tres": "9bc0cf0025db0c16a54d24dce72b1cedc1d7280ad8a83b3d1f8bd6583673e05a",
 "res://data/props/ch1_secret_wall.tres": "3b3e843247318bbd1b03e2d32f9aa2bd382e56068c2cb1eb5347a5997c61875e",
-"res://data/props/ch1_street_secret_wall.tres": "e7d9a48d4afd53d871d4474c077c0c569c81e7b915a71296a3f9b1d8217bca2e",
+"res://data/props/ch1_street_secret_wall.tres": "0ff70dd7fec638ffe15979081cdb7342ed86575617f60ce28f9aa34837f4b59d",
 "res://data/props/ch1_switch_a.tres": "dbd31470329a6631056063082506c19cc6653f81844fcbbc5d3384d6a97a2ded",
 "res://data/props/ch1_switch_b.tres": "84d80c4e216d8e976e80d76e211f70e47eecca7ef7c87579dfe2930edf76e4ab",
 "res://data/props/ch1_training_area.tres": "643feec870f7c03ea621fa2021afc10b31578f21828c8bb3340502ad7d4d0c8c",

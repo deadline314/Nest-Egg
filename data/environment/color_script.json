@@ -62,9 +62,10 @@
       "outdoor_zones": "all"
     },
     "ch1_street": {
-      "main": "#3a2c52",
-      "key": "#ff5ab8",
-      "shadow": "#2a1f44",
+      "main": "#343b44",
+      "key": "#b8d2e6",
+      "shadow": "#1e242c",
+      "background": 0.12,
       "time": "night",
       "outdoor_zones": "all"
     },
