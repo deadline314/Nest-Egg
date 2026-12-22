@@ -43,7 +43,7 @@ static func progress_line(data: LevelData, language: String, fallback_title := "
 	var where := place(data, language)
 	if title.is_empty() or where.is_empty():
 		return title + where
-	return "%s・%s" % [title, where]
+	return ("%s · %s" if language == "en" else "%s・%s") % [title, where]
 
 
 ## 主選單「繼續遊戲」的說明：一句話講會回到哪一章、哪個地點。

@@ -36,7 +36,7 @@ func _init(title: String = "", p_accent: Color = Palette.CYAN, kicker := "", p_l
 				column.add_child(UiKit.styled(_kicker, &"label", UiStyle.color(&"muted")))
 			if title != "":
 				_title_label = UiKit.label(title, NAV_TITLE_SIZE, UiStyle.color(&"ink"))
-				_title_label.add_theme_font_override(&"font", UiStyle.heavy_font())
+				UiKit.heavy(_title_label)
 				column.add_child(_title_label)
 			var rule := Control.new()
 			rule.custom_minimum_size = Vector2(0, 8)
@@ -58,7 +58,7 @@ func _init(title: String = "", p_accent: Color = Palette.CYAN, kicker := "", p_l
 				var row := HBoxContainer.new()
 				band.add_child(row)
 				_title_label = UiKit.label(title, UiKit.FS_BODY + 3, UiStyle.color(&"panel"))
-				_title_label.add_theme_font_override(&"font", UiStyle.heavy_font())
+				UiKit.heavy(_title_label)
 				_title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				row.add_child(_title_label)
 				if not _kicker.is_empty():

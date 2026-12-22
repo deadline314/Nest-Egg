@@ -1,5 +1,5 @@
 {
-  "chapter": {"id": "chapter_01", "title": "第一章　雨夜", "subtitle": "沉港市・下層港區", "end_title": "第一章　雨夜　完", "teaser": "下一章　天空的代價"},
+  "chapter": {"id": "chapter_01", "title": "第一章　雨夜", "title_ja": "第一章　雨の夜", "title_en": "Chapter 1: Rainy Night", "subtitle": "沉港市・下層港區", "end_title": "第一章　雨夜　完", "teaser": "下一章　天空的代價"},
   "speakers": {
     "rin": {"name": "凜", "color": "#ff3fa4", "portrait": "res://art/portraits/rin.png"},
     "mei": {"name": "芽", "color": "#a46bff", "portrait": "res://art/portraits/mei.png"},

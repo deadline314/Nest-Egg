@@ -58,7 +58,7 @@ func _ready() -> void:
 	header.add_theme_constant_override(&"separation", 1)
 	column.add_child(header)
 	_title = UiKit.label("", 16, UiStyle.color(&"panel"))
-	_title.add_theme_font_override(&"font", UiStyle.heavy_font())
+	UiKit.heavy(_title)
 	# 實色標題帶：右上角斜切（corner_detail 1 = 45 度切角），字往內縮一點。
 	_title_bar.corner_radius_top_right = 6
 	_title_bar.corner_radius_bottom_left = 6
@@ -158,7 +158,7 @@ func show_entry(entry: InventoryEntry, empty_text := "", animate := true) -> voi
 		stat.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		stat.custom_minimum_size = Vector2(STATS_MIN_WIDTH, 0)
 		_stats.add_child(stat)
-	_body.text = entry.detail_body
+	_body.text = UiKit.keep_tail(entry.detail_body)
 	_action.visible = not entry.action_label.is_empty()
 	_action.text = entry.action_label
 	_action.disabled = not entry.action_enabled

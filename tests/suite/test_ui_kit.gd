@@ -7,6 +7,8 @@ func run() -> void:
 	_test_font()
 	_test_font_switch_keeps_shaped_glyphs_alive()
 	_test_sizes()
+	_test_small_heavy_text()
+	await _test_kept_tail()
 	await _test_widgets()
 	await _test_item_icon_density()
 	_test_theme()
@@ -168,6 +170,45 @@ func _test_font_switch_keeps_shaped_glyphs_alive() -> void:
 	server.free_rid(shaped)
 	UiKit.set_font_language(Story.language)
 	Settings.set_ui_font(previous)
+
+
+## 招牌字筆畫密：16 px 以下的標籤改用加粗的內文字，大標題才用招牌字。
+func _test_small_heavy_text() -> void:
+	var small := UiKit.heavy(UiKit.label("圖鑑", UiKit.FS_BODY))
+	var heading := UiKit.heavy(UiKit.heading("重新開始區域"))
+	var big := UiKit.heavy(UiKit.label("暫停", UiKit.FS_TITLE))
+	check(small.get_theme_font(&"font") == UiStyle.strong_font() and heading.get_theme_font(&"font") == UiStyle.strong_font()
+		and big.get_theme_font(&"font") != UiStyle.strong_font(), "small labels use the bold body face, titles keep the sign face")
+	var sentence := UiKit.heavy(UiKit.label("轉床費用是 600 信用點。", UiKit.FS_TITLE))
+	check(sentence.get_theme_font(&"font") == UiStyle.strong_font(), "a full sentence used as a title takes the bold body face")
+	for l: Label in [small, heading, big, sentence]:
+		l.free()
+
+
+## 句尾一兩個字不單獨掉到下一行：各種寬度下，最後一行至少有 TAIL_CHARS 個字。
+func _test_kept_tail() -> void:
+	for text: String in ["回櫃台確認老 K 安全，陪他坐一會兒。", "聽老 K 說需要什麼，再到浴室幫他。", "扉を破るための散弾銃。近いほど痛い。"]:
+		var label := UiKit.label(UiKit.keep_tail(text), UiKit.FS_BODY)
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		runner.add_child(label)
+		var shortest := 99
+		for width in range(90, 200, 5):
+			label.size = Vector2(width, 80)
+			await runner.get_tree().process_frame
+			if label.get_line_count() < 2:
+				continue
+			var visible := text.length() + UiKit.TAIL_CHARS - 1
+			var last := 0
+			for i in range(visible - 1, -1, -1):
+				if label.text[i] == UiKit.WORD_JOINER:
+					continue
+				if label.get_character_bounds(i).position.y < label.get_character_bounds(visible - 1).position.y - 2.0:
+					break
+				last += 1
+			shortest = mini(shortest, last)
+		check(shortest >= UiKit.TAIL_CHARS and shortest < 99, "the last line of 「%s」 keeps at least %d characters (%d)" % [text, UiKit.TAIL_CHARS, shortest])
+		label.free()
+	check(UiKit.keep_tail("Stay with him for a while.") == "Stay with him for a while." and UiKit.keep_tail("短句。") == "短句。", "Latin and short lines are left alone")
 
 
 func _test_sizes() -> void:

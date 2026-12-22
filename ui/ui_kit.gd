@@ -34,6 +34,13 @@ const FS_TITLE := 22
 ## 整頁畫面標題的字級（screen_title）。
 const SCREEN_TITLE_SIZE := 24
 const FS_DISPLAY := 33
+## 招牌字的最小設計字級；更小的字用加粗的內文字（UiStyle.strong_font）。
+const SIGN_MIN_SIZE := 17
+const SENTENCE_ENDS := "。！？.!?"
+## 句尾要黏在一起的字數（含句號）、零寬的不可斷行字元、中日文字與全形標點的起點。
+const TAIL_CHARS := 5
+const WORD_JOINER := "\u2060"
+const CJK_START := 0x2E80
 const BASE_FONT_SIZE := FS_BODY
 ## 版面角色（NE-422）：字體、字級與字距來自共用的字體階層 Typography（data/ui/typography.json）。
 ## 說明小字（地點、計數、按鍵提示）用 9、段落標題用 14；像素字體只有 11 的整數倍才銳利，角色字級會取最近的倍數。
@@ -103,6 +110,7 @@ static func apply_font_style() -> void:
 	_font.base_font = _load_font(font_style())
 	for role in _special_fonts:
 		_special_fonts[role].base_font = _special_base(role)
+	UiStyle.strong_font()  # 像素字不加粗
 	# 說明小字依字體樣式換字級（像素字體改用內文字級才銳利）。
 	apply_text_scale()
 
@@ -266,9 +274,36 @@ static func screen_title(text: String, color := Color.TRANSPARENT, align := HORI
 
 
 ## 把標籤換成粗窄體（依它現在的字級收字距）：卡片與對話框的標題用，取代舊的標題明體。
+## 小字與完整的句子用內文粗體，招牌字只給短標題。
 static func heavy(l: Label) -> Label:
-	l.add_theme_font_override(&"font", UiStyle.heavy_font_at(l.get_theme_font_size(&"font_size")))
+	var base: int = Typography.base_size(l.get_meta(ROLE_META)) if l.has_meta(ROLE_META) else l.get_meta(TEXT_SIZE_META, BASE_FONT_SIZE)
+	l.add_theme_font_override(&"font", UiStyle.heavy_font_at(l.get_theme_font_size(&"font_size")) if base >= SIGN_MIN_SIZE and not is_sentence(l.text) else UiStyle.strong_font())
 	return l
+
+
+static func is_sentence(text: String) -> bool:
+	return not text.is_empty() and SENTENCE_ENDS.contains(text[-1])
+
+
+## 不讓句尾一兩個字自己掉到下一行：每一段最後 TAIL_CHARS 個字之間放「不可斷行」的零寬字元。
+## 只處理中日文；西文以單字換行，不會只剩一個字母。
+static func keep_tail(text: String) -> String:
+	if not text.contains("\n"):
+		return _join_tail(text)
+	var paragraphs := text.split("\n")
+	for i in paragraphs.size():
+		paragraphs[i] = _join_tail(paragraphs[i])
+	return "\n".join(paragraphs)
+
+
+static func _join_tail(paragraph: String) -> String:
+	var start := paragraph.length() - TAIL_CHARS
+	if start < TAIL_CHARS:
+		return paragraph
+	for i in range(start, paragraph.length()):
+		if paragraph.unicode_at(i) < CJK_START:
+			return paragraph
+	return paragraph.left(start) + WORD_JOINER.join(paragraph.substr(start).split(""))
 
 
 ## 段落標題標籤：一頁只給主角（例如選中任務的名稱、目前區域）。

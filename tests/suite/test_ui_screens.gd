@@ -223,7 +223,7 @@ func _test_defeat_card_language() -> void:
 		var codex := CodexScreen.new()
 		runner.add_child(codex)
 		await frames(3)
-		check(codex._detail_title.text == unlocked["title"] and codex._detail_text.text == unlocked["text"]
+		check(codex._detail_title.text == unlocked["title"] and codex._detail_text.text == UiKit.keep_tail(unlocked["text"])
 				and codex._first_card.tooltip_text == unlocked["hint"],
 				"the actual archive detail and Hover use the same strategy as the death unlock in " + language)
 		check(DefeatCodex.unlocked_ids() == [&"grunt_shot"] and unlocked["number"] == source_cards[0]["number"],

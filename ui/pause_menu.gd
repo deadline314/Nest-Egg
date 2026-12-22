@@ -143,7 +143,7 @@ func _ready() -> void:
 	_status_grid.add_theme_constant_override(&"v_separation", -2)
 	info.body.add_child(_status_grid)
 	_controls_heading = UiKit.styled(_text("controls"), &"heading", UiStyle.color(&"accent"))
-	_controls_heading.add_theme_font_override(&"font", UiStyle.heavy_font())
+	UiKit.heavy(_controls_heading)
 	info.body.add_child(_controls_heading)
 	_controls_grid = GridContainer.new()
 	_controls_grid.columns = 2

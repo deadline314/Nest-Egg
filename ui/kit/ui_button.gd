@@ -33,11 +33,11 @@ func _init() -> void:
 	focus_exited.connect(_update_marker)
 
 
-## 變成導覽項目：粗的窄體字、編號、選取時整列反白。按鈕原本的字與外框藏起來，改由 _draw 畫（反白在字的下面）。
+## 變成導覽項目：粗體字、編號、選取時整列反白。按鈕原本的字與外框藏起來，改由 _draw 畫（反白在字的下面）。
 func make_nav(index: int) -> void:
 	nav_index = "%02d" % index
 	show_marker = false
-	_nav_font = UiStyle.heavy_font()
+	_nav_font = UiStyle.strong_font()
 	add_theme_font_override(&"font", _nav_font)
 	UiKit.set_text_role(self, &"heading")
 	var empty := StyleBoxEmpty.new()

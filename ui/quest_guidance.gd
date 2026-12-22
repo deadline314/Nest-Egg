@@ -27,6 +27,8 @@ const YIELD_FADE := 0.15
 var yielding := false
 var _row: ObjectiveRow
 var _label: Label
+## 目前目標的原句（_label.text 另外加了句尾不斷行的字元）。
+var _objective := ""
 var _pulse: Tween
 var _arrow_obstacles: Array[Rect2] = []
 var _route_from := ""
@@ -193,7 +195,7 @@ func objective_shown() -> bool:
 
 
 func objective_text() -> String:
-	return _label.text if _label != null else ""
+	return _objective
 
 
 func direction_shown() -> bool:
@@ -251,8 +253,9 @@ func _refresh_target() -> void:
 			_pulse_row.call_deferred()
 	if _label != null:
 		var objective := QuestCatalog.display_text(step, "title") if not step.is_empty() else ""
-		if _label.text != objective:
-			_label.text = objective
+		if _objective != objective:
+			_objective = objective
+			_label.text = UiKit.keep_tail(objective)
 		var note := _text("target")
 		var hover := objective + "\n\n" + note if not objective.is_empty() else note
 		if _row.tooltip_text != hover:

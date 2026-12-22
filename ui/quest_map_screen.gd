@@ -850,7 +850,7 @@ func _area_name(path: String) -> String:
 
 
 static func _wrapped(parent: Control, text: String, color := Palette.UI_TEXT) -> Label:
-	var label := UiKit.label(text, UiKit.FS_BODY, color)
+	var label := UiKit.label(UiKit.keep_tail(text), UiKit.FS_BODY, color)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(label)

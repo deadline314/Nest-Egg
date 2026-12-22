@@ -50,7 +50,7 @@ func _init(prompt: String, language: String) -> void:
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_theme_constant_override(&"separation", 5)
 	var title := UiKit.heading(prompt)
-	title.add_theme_font_override(&"font", UiStyle.heavy_font())
+	UiKit.heavy(title)
 	title.language = language
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(title)

@@ -5,7 +5,7 @@
 原始字型資料夾要有 SOURCES 列出的檔案；下載網址與 SHA-256 記在 design/20-campaign-experience/FONT_REFRESH.md。
 
 做的事：只留遊戲用到的字與常用字、改成自己的字族名稱、統一行高（換字不動版面）、
-補上原檔缺的常用字與任務符號、標題字改成斜切角並放寬字距、讀數的數字等寬。
+補上原檔缺的常用字與任務符號、標題字改成斜切角並放寬字距、把畫成橫線的點改回點、讀數的數字等寬。
 常用字已收錄，平常新增台詞不必重跑；tools/ui/font_coverage.py 列出缺字時才重跑。
 """
 
@@ -20,6 +20,8 @@ from fontTools.pens.filterPen import FilterPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
+
+from sign_dots import draw_with_dots
 
 ROOT = Path(__file__).resolve().parents[2]
 FONT_DIR = ROOT / "art/fonts"
@@ -41,6 +43,12 @@ SYMBOLS = {
     "━": (900, [[(60, 335), (60, 425), (840, 425), (840, 335)]]),
     "┉": (900, [[(x, 335), (x, 425), (x + 130, 425), (x + 130, 335)] for x in (60, 277, 493, 710)]),
 }
+
+# 標題字的句號：原字型的圈太小，又放在字框正中，看起來像「・」；改成左下角的切角小環。
+FULL_STOP = (70, -60, 200, 48, 56)  # 左、下、邊長、筆畫寬、切角
+
+# 標題字畫得認不出來的字：不收，交給內文字型顯示。
+SIGN_UNREADABLE = frozenset(map(ord, "夕"))
 
 SOURCES = {
     "text_tc": "GlowSansTC-Condensed-Book.otf",
@@ -206,15 +214,48 @@ def alias(font: TTFont, code: int, like: int) -> None:
             table.cmap[code] = table.cmap[like]
 
 
-def cut_sign_glyphs(font: TTFont, source: Path, tracking: float) -> None:
-    """標題字：圓角改斜切，左右各放寬一半的字距。"""
+def cut_sign_glyphs(font: TTFont, source: Path, tracking: float) -> int:
+    """標題字：圓角改斜切，左右各放寬一半的字距，畫成橫線的點改回點；回傳改了幾個字。"""
     extra = round(tracking * font["head"].unitsPerEm)
     with TTFont(source) as original:
         outlines = original.getGlyphSet()
-        for glyph in sorted(set(font.getBestCmap().values())):
+        chars = {glyph: chr(code) for code, glyph in sorted(font.getBestCmap().items(), reverse=True)}
+        dotted = []
+        for glyph, char in sorted(chars.items()):
             advance = font["hmtx"][glyph][0]
-            if advance:
-                redraw(font, glyph, lambda pen, name=glyph: outlines[name].draw(ChamferPen(pen)), extra / 2, advance + extra)
+            if not advance:
+                continue
+
+            def draw(pen, name=glyph, letter=char) -> None:
+                if not is_han(ord(letter)):
+                    outlines[name].draw(ChamferPen(pen))
+                elif draw_with_dots(letter, outlines[name], ChamferPen(pen)):
+                    dotted.append(letter)
+
+            redraw(font, glyph, draw, extra / 2, advance + extra)
+    return len(dotted)
+
+
+def cut_ring(pen, left: float, bottom: float, side: float, stroke: float, cut: float) -> None:
+    """切角方環：外框一圈，孔反向畫一圈。"""
+    for inset, corner, step in ((0, cut, 1), (stroke, cut * 0.45, -1)):
+        low_x, low_y, high_x, high_y = left + inset, bottom + inset, left + side - inset, bottom + side - inset
+        points = [(low_x, low_y + corner), (low_x, high_y - corner), (low_x + corner, high_y), (high_x - corner, high_y),
+                  (high_x, high_y - corner), (high_x, low_y + corner), (high_x - corner, low_y), (low_x + corner, low_y)][::step]
+        pen.moveTo(points[0])
+        for point in points[1:]:
+            pen.lineTo(point)
+        pen.closePath()
+
+
+def seat_punctuation(font: TTFont, corner_font: TTFont) -> None:
+    """標題字的句號、逗號、頓號都放左下；corner_font 是標點本來就在左下的日文版。"""
+    cmap, corner_cmap, outlines = font.getBestCmap(), corner_font.getBestCmap(), corner_font.getGlyphSet()
+    for mark in "，、":
+        glyph = cmap[ord(mark)]
+        redraw(font, glyph, outlines[corner_cmap[ord(mark)]].draw, 0, font["hmtx"][glyph][0])
+    stop = cmap[ord("。")]
+    redraw(font, stop, lambda pen: cut_ring(pen, *FULL_STOP), 0, font["hmtx"][stop][0])
 
 
 def fix_digit_width(font: TTFont) -> None:
@@ -261,8 +302,10 @@ def main() -> None:
 
     print("繁中內文從日文版補字：" + fill_missing(fonts["text_tc"], fonts["text_jp"], wanted["tc"]))
     for key in ("sign_tc", "sign_jp"):
-        cut_sign_glyphs(fonts[key], paths[key], TITLE_TRACKING)
+        print("%s 補回點的字：%d" % (key, cut_sign_glyphs(fonts[key], paths[key], TITLE_TRACKING)))
         alias(fonts[key], 0x301C, 0xFF5E)  # 〜 與 ～ 同形
+    for key in ("sign_jp", "sign_tc"):
+        seat_punctuation(fonts[key], fonts["sign_jp"])
     for key in ("text_tc", "text_jp"):
         draw_symbols(fonts[key], wanted[key[-2:]])
     for key in ("text_tc", "text_jp", "sign_tc", "sign_jp"):
@@ -273,7 +316,8 @@ def main() -> None:
     for key, family, style, metrics, name in OUTPUTS:
         set_metrics(fonts[key], metrics)
         rename(fonts[key], family, style)
-        export(fonts[key], config.out / name, wanted.get(key, wanted.get(key[-2:], game_text)))
+        codepoints = wanted.get(key, wanted.get(key[-2:], game_text))
+        export(fonts[key], config.out / name, codepoints - SIGN_UNREADABLE if key.startswith("sign") else codepoints)
 
 
 if __name__ == "__main__":

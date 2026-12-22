@@ -1,5 +1,5 @@
 {
-  "chapter": {"id": "chapter_02", "title": "第二章　天空的代價", "subtitle": "沉港市・升降井與夾層區", "end_title": "第二章　天空的代價　完", "teaser": "下一章　雲端之上"},
+  "chapter": {"id": "chapter_02", "title": "第二章　天空的代價", "title_ja": "第二章　空の代償", "title_en": "Chapter 2: The Price of Sky", "subtitle": "沉港市・升降井與夾層區", "end_title": "第二章　天空的代價　完", "teaser": "下一章　雲端之上"},
   "speakers": {
     "wataru": {"name": "航", "color": "#8fe39a", "portrait": "res://art/portraits/wataru.png"},
     "reclaimer": {"name": "回收員", "color": "#ff7a1a", "portrait": "res://art/portraits/reclaimer.png"},

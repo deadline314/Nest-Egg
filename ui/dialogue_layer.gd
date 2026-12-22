@@ -465,7 +465,7 @@ func _build_cinematic() -> void:
 	_place(_portrait, Control.PRESET_BOTTOM_LEFT, Rect2(24, -PORTRAIT_SIZE - 26.0, PORTRAIT_SIZE, PORTRAIT_SIZE))
 	_cinematic_root.add_child(_portrait)
 	_name = UiKit.label("", 12, Palette.CYAN)
-	_name.add_theme_font_override(&"font", UiStyle.heavy_font())
+	UiKit.heavy(_name)
 	_place(_name, Control.PRESET_BOTTOM_LEFT, Rect2(92, -88, 300, 16))
 	_cinematic_root.add_child(_name)
 	_text = RevealLabel.make(12, Palette.UI_TEXT)

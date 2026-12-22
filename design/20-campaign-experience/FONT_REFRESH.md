@@ -25,6 +25,7 @@
 
 - 缺字檢查：`python tools/ui/font_coverage.py <繁中字檔> --ja <日文字檔>`。掃劇本、介面與資料裡的字串（腳本只取字串，不算註解），含假名的字串算日文、其餘算繁中與英文；關卡地圖的格子代號不算；缺字時結束碼為 1，依假名、漢字、拉丁、符號列出缺的字。沒有假名的日文字串（例如「図鑑」）會算進繁中，所以繁中結果裡的日文新字體可以忽略。
 - 同一組畫面：`godot --path . res://tools/screenshot.tscn -- --out=<資料夾> --scenario=fonts --font-body=<繁中字檔> [--font-body-ja=<日文字檔> --lang=ja] [--font-face=title:<字檔>、display:、readout:] [--size=1920x1080 --text-scale=1.2]`。拍長台詞對話框、HUD、背包詳情、暫停選單四張；字檔可以是專案外的絕對路徑，不改玩家設定。執行紀錄會印「讀檔與排版」時間（同一段三語台詞，用全新的字檔物件量）。
+- 標題字的點：`python tools/ui/sign_dots.py <標題字檔>` 列出點還是畫成橫線的字，應該是 0。
 - 並排：每個畫面裁同一塊，依字型由上往下原尺寸排成一張。
 
 ## 換字前的基準（2026-12-17）
@@ -69,6 +70,20 @@ A 組再改三處：標題字的圓角改成斜切，和介面的斜切角一致
 ### 換字後
 
 - 繁中原檔缺 值、告、清、真、教 等 10 個常用字，從同一家族的日文版補回；任務與地圖的 ✓、━、┉ 自己畫。畫面上會出現的字與符號都不再掉到系統字型。
+- 滑油字把「床、六、市、高、言」上面的點畫成橫線，讀起來像錯字，而且沒有替代字形；建字型時改回一點（規則與例外字在 `tools/ui/sign_dots.py`）。「亭、停」的「丁」重畫；「夕」認不出來，不收進標題字，交給內文字型。標題用到新的字時，要把新字和內文字型並排看過。
+- 標題字的句號、逗號、頓號都放左下，句號改成看得出圈的切角小環。
 - 行高和換字前相同，版面不必跟著改。
 - 舊的 IBM Plex Mono 與 Nest Egg Sans TC 只剩過場道具圖的製作腳本在用，搬到 `assets_src/fonts/`，不隨遊戲放。
 
+### 授權與發行
+
+遊戲發行時，`art/fonts/` 的每一份 `OFL-*.txt` 都要跟著字型一起附上（全文含版權行）。引擎匯出時預設不收 `.txt`，建立匯出設定時要把 `art/fonts/OFL-*.txt` 加進包含清單，或放在執行檔旁邊。
+
+| 字型 | 版權行 | 保留字型名稱 | 我們的檔名 |
+|---|---|---|---|
+| WD-XL 滑油字 | Copyright 2020-2025 The WD-XL Lubrifont Project Authors；Copyright 2018-2020 The ZCOOL QingKe HuangYou Project Authors | 沒有宣告 | Nest Egg Sign TC／JP |
+| 未來熒黑 | Copyright (c) 2020, Celestial Phineas | 沒有宣告 | Nest Egg Text TC／JP |
+| Chakra Petch | Copyright 2018 The Chakra Petch Project Authors | 沒有宣告 | Nest Egg Tech |
+| Noto Sans TC（後備字） | Copyright 2014-2021 Adobe | 有：Source | 檔名與字族名都沒有用到 Source |
+
+三套都裁過字、改過字形，字檔裡的字族名稱、全名與檔名都已改成自己的名稱，不沿用原名。

@@ -236,7 +236,7 @@ func _test_guidance_catalog_injection() -> void:
 func _visible_quest_text(root: Node) -> PackedStringArray:
 	var result := PackedStringArray()
 	if root is Label or root is Button:
-		result.append(root.text)
+		result.append(root.text.replace(UiKit.WORD_JOINER, ""))
 	for child in root.get_children():
 		result.append_array(_visible_quest_text(child))
 	return result
@@ -293,7 +293,7 @@ func _test_story_language() -> void:
 		var expected_step := str(step["title"] if language == "zh" else step["title_" + language])
 		check(texts.has("▶ " + expected_step), "current and checklist steps use %s text" % language)
 		guidance._refresh_target()
-		check(guidance._label.text == expected_step, "live objective HUD uses %s text from the same quest" % language)
+		check(guidance.objective_text() == expected_step, "live objective HUD uses %s text from the same quest" % language)
 		check(guidance._row.tooltip_text.begins_with(expected_step), "the full %s objective remains available when the HUD line is ellipsized" % language)
 		if not blocked.is_empty():
 			var blocked_screen := QuestMapScreen.new()
@@ -326,7 +326,7 @@ func _test_story_language() -> void:
 		check(screen._selected == "sq7_ahan_tape" and screen._focus_text() == focus_key and screen._history.size() == history_size and guidance.state.pinned_id == "sq7_ahan_tape",
 				"live language refresh preserves selection, stable focus, history and pin")
 		await runner.get_tree().create_timer(0.22).timeout
-		check(guidance._label.text == str(step["title_" + next_language]), "normal HUD polling follows a live language switch")
+		check(guidance.objective_text() == str(step["title_" + next_language]), "normal HUD polling follows a live language switch")
 		check(JSON.stringify(catalog.quests) == raw_before and JSON.stringify(GameState.world_flags) == flags_before,
 				"language %s preserves all original quest fields and progress bytes" % language)
 		var outside := Button.new()
@@ -1792,7 +1792,7 @@ func _test_radio_objective_handoff() -> void:
 	await frames(3)
 	var guidance: QuestGuidance = level.hud.quest_guidance
 	check(guidance._row.visible and not guidance._label.text.is_empty(), "radio handoff starts with a real visible quest objective")
-	var text := guidance._label.text
+	var text := guidance.objective_text()
 	var idle := guidance._idle
 	var normal_y := guidance._row.position.y
 	Story.framing.amount = 1.0
@@ -1802,15 +1802,15 @@ func _test_radio_objective_handoff() -> void:
 			"nearby cinematic preview keeps the objective fully below its upper bar")
 	Story.framing.amount = 0.0
 	check(is_equal_approx(guidance._row.position.y, normal_y)
-			and guidance._label.text == text and guidance._idle == idle,
+			and guidance.objective_text() == text and guidance._idle == idle,
 			"leaving preview returns the same objective to its original position without consuming its display time")
 	Story._scenes["test_objective_radio"] = {"mode": "radio", "freeze": true, "lines": [{"speaker": "mei", "text": "重要通訊。"}]}
 	check(Story.play(&"test_objective_radio", false), "objective handoff uses the actual radio presentation")
 	check(not guidance._row.visible and not guidance._arrow.visible and guidance._row.mouse_filter == Control.MOUSE_FILTER_IGNORE, "radio takes objective pixels immediately before paused callbacks")
 	await frames(3)
-	check(guidance._idle == idle and guidance._label.text == text, "paused radio preserves the quest objective and its remaining idle time")
+	check(guidance._idle == idle and guidance.objective_text() == text, "paused radio preserves the quest objective and its remaining idle time")
 	Story.reset_active_presentation(&"test_teardown")
-	check(guidance._row.visible and guidance._idle == idle and guidance._label.text == text, "radio exit restores the original objective without consuming its display time")
+	check(guidance._row.visible and guidance._idle == idle and guidance.objective_text() == text, "radio exit restores the original objective without consuming its display time")
 	Story._scenes.erase("test_objective_radio")
 	var previous_skip_setting := Settings.get_skip_cutscenes()
 	Settings.set_skip_cutscenes(false)
@@ -1822,7 +1822,7 @@ func _test_radio_objective_handoff() -> void:
 			"locked dialogue hides the objective and its hover even after pausing the world")
 	Story.reset_active_presentation(&"test_teardown")
 	await _prompt_ui_frame()
-	check(guidance._row.visible and guidance._label.text == text,
+	check(guidance._row.visible and guidance.objective_text() == text,
 			"ending the dialogue restores the same objective")
 	Settings.set_skip_cutscenes(previous_skip_setting)
 	await end_level(level)

@@ -5594,6 +5594,10 @@ script = ExtResource("11_fqxrv")
 script = ExtResource("1_fuu4v")
 id = &"level_01"
 display_name = "下層港區"
+localized_names = Dictionary[String, String]({
+"en": "Lower Docks",
+"ja": "下層の港湾区"
+})
 height = 24
 legend = Dictionary[String, Resource]({
 "A": SubResource("Resource_sa2ek"),
@@ -5815,6 +5819,10 @@ script = ExtResource("11_fqxrv")
 script = ExtResource("1_fuu4v")
 id = &"level_02"
 display_name = "升降井與夾層區"
+localized_names = Dictionary[String, String]({
+"en": "Lift Shaft and Mezzanine",
+"ja": "昇降路と中層区"
+})
 height = 24
 legend = Dictionary[String, Resource]({
 "+": SubResource("Resource_kmbda"),
@@ -6054,8 +6062,8 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch6_rain_chase_alley.tres": "0867ebe3bc9845dd5a4703a88febc573de958db736821e301d2d33e9486a333b",
 "res://data/levels/ch6_recording_booth.tres": "ab2895b634be7386e555cdd151e40ad28ebcabc9a3e1f4613c666018db527cc6",
 "res://data/levels/ch6_ward_reception.tres": "64d184cd05f7ef5425954f5b6abbd5e019133674d1caa623ef0f01d960eb8fb8",
-"res://data/levels/level_01.tres": "6b109a1b34342be8f6b81e1b35e2d54bbb1e6c87b8925dfd9f751b3a338496b1",
-"res://data/levels/level_02.tres": "cd5ad8eba8b2c06952c230489dcf8909066cab6e311a65ed0960bb5701c53df5",
+"res://data/levels/level_01.tres": "595485d19ebb7abc73d15b360f59d4be2c09628b3f45652dfbe85243f78bcd49",
+"res://data/levels/level_02.tres": "2da0dc7eda51fc00c6ea11ca9da6af34fddb8c330759c960ce3ae1f6c55c132a",
 "res://data/minigames/ch2_pawnshop_appraisal.tres": "95b0198107a7fc27b438634081164f0fb95f93312eaf51d776f9cf601984cd4d",
 "res://data/npcs/ah_po.tres": "3cd6782fbfc78e4c50f5ebfb8a38fcad6f5abe0f59c5f99d30123fe69811a282",
 "res://data/npcs/ch1_ali_lounge.tres": "1e22efdd50ea25d1bf741f8054d669c0686233c57547f443c26a4e70709db973",

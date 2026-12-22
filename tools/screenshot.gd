@@ -2859,6 +2859,17 @@ func _run_fonts() -> void:
 	await _capture("fonts_dialogue")
 	cutscene.skip()
 	cutscene.queue_free()
+	# 劇情選項：用第一章交付資料盤那一題。
+	var choice := CutscenePlayer.new()
+	add_child(choice)
+	choice.play(&"shot_choice", {"steps": [
+		{"do": "scene", "id": "rainy_harbor", "fade": 0.3},
+		(Story._scenes["ch1_t_handoff_confirm"]["steps"] as Array)[1],
+	]})
+	await _wait(2.5)
+	await _capture("fonts_choice")
+	choice.skip()
+	choice.queue_free()
 	await _settle(4)
 	GameState.start_new_run(GameState.difficulties[1])
 	var level := Level.new()
@@ -2872,6 +2883,18 @@ func _run_fonts() -> void:
 	GameState.run_time = 187.4
 	Progression.credits = 1280
 	await _wait(1.0)
+	# 任務列：最容易剩一兩個字換行的兩句目標。
+	var row_top := 110.0
+	for id: String in ["聽老 K 說需要什麼，再到浴室幫他。", "回櫃台確認老 K 安全，陪他坐一會兒。"]:
+		var row := QuestGuidance.ObjectiveRow.new()
+		row.theme = UiKit.theme()
+		row.custom_minimum_size = Vector2(QuestGuidance.TRACKER_WIDTH, 0)
+		row.position = Vector2(424, row_top)
+		row.label.text = UiKit.keep_tail(id)
+		row.set_category("主線任務", UiStyle.color(&"objective"))
+		level.hud.add_child(row)
+		row_top += 84.0
+	await _wait(0.3)
 	await _capture("fonts_hud")
 	level._inventory.open()
 	await _wait(0.5)
@@ -2881,6 +2904,12 @@ func _run_fonts() -> void:
 	level._pause_menu.open()
 	await _wait(0.6)
 	await _capture("fonts_pause")
+	for page: String in ["quests", "region"]:
+		level._pause_menu._open_navigation(page)
+		await _wait(0.8)
+		await _capture("fonts_" + page)
+		level._pause_menu._navigation.queue_free()
+		await _settle(2)
 	level._pause_menu.close()
 
 

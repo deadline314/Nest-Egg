@@ -27,7 +27,7 @@ static func run(suite: TestSuite) -> void:
 	var detail := page._detail
 	var bounds := shop._page_host.get_global_rect()
 	suite.check(bounds.encloses(detail.get_global_rect().grow(-0.5)) and not detail._action.get_global_rect().intersects(shop._legend_label.get_global_rect()), "large real pawn detail and action stay above the inventory footer")
-	suite.check(detail._body.text == page._entries[page._selected].detail_body and detail._action.text == page._entries[page._selected].action_label, "bounded pawn details retain original full text, price and action")
+	suite.check(detail._body.text == UiKit.keep_tail(page._entries[page._selected].detail_body) and detail._action.text == page._entries[page._selected].action_label, "bounded pawn details retain original full text, price and action")
 	var scrolls := detail.find_children("*", "ScrollContainer", true, false)
 	suite.check(scrolls.size() == 1, "long pawn details expose one bounded reading region")
 	# 真實的典當說明在 120% 字級也放得下（NE-556 改短後），不顯示捲動提示；捲動改用加長的同一筆說明驗證。

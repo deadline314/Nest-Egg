@@ -130,6 +130,7 @@ profile = ExtResource("ne54_tower")
 script = ExtResource("1_script")
 id = &"level_02"
 display_name = "升降井與夾層區"
+localized_names = Dictionary[String, String]({"en": "Lift Shaft and Mezzanine", "ja": "昇降路と中層区"})
 tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({

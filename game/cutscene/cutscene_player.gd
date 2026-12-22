@@ -405,7 +405,7 @@ func _build_ui() -> void:
 	_center_text.modulate.a = 0.0
 	_root.add_child(_center_text)
 	# 副標用亮字加一圈淡淡的暗邊：夜景與霧裡都讀得出來，不加黑底（BG-116）
-	_center_sub = UiKit.with_role_font(UiKit.label("", UiKit.FS_BODY, Palette.UI_TEXT, HORIZONTAL_ALIGNMENT_CENTER), &"display") as Label
+	_center_sub = UiKit.heavy(UiKit.label("", UiKit.FS_BODY, Palette.UI_TEXT, HORIZONTAL_ALIGNMENT_CENTER))
 	_center_sub.add_theme_color_override(&"font_outline_color", Color(0.02, 0.02, 0.06, 0.65))
 	_center_sub.add_theme_constant_override(&"outline_size", 4)
 	_center_sub.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -1122,6 +1122,7 @@ func _do_narrate(step: Dictionary) -> void:
 	var lines: Array = step.get("lines", [])
 	var hold := float(step.get("time", 2.2))
 	var text := "\n".join(PackedStringArray(lines.map(func(l: Variant) -> String: return str(l))))
+	_center_text.add_theme_font_override(&"font", UiStyle.strong_font())
 	_center_text.add_theme_font_size_override(&"font_size", UiKit.FS_BODY)
 	_center_text.add_theme_color_override(&"font_color", StageLayers.color_of(step.get("color", "#9fd6e4")))
 	_center_text.text = text
@@ -1140,6 +1141,7 @@ func _do_narrate(step: Dictionary) -> void:
 func _do_title(step: Dictionary) -> void:
 	var hold := float(step.get("time", 2.5))
 	var color := StageLayers.color_of(step.get("color", "#ff2e88"))
+	UiKit.apply_role_font(_center_text, &"display")
 	_center_text.add_theme_font_size_override(&"font_size", UiKit.FS_TITLE if bool(step.get("small", false)) else UiKit.FS_DISPLAY)
 	_center_text.add_theme_color_override(&"font_color", LightKit.glow(color, 1.4))
 	_center_text.text = str(step.get("text", ""))

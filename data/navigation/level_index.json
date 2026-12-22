@@ -555,7 +555,7 @@
 			"height": 24.0,
 			"id": "level_01",
 			"layout_path": "res://data/levels/level_01_map.json",
-			"sha256": "6b109a1b34342be8f6b81e1b35e2d54bbb1e6c87b8925dfd9f751b3a338496b1",
+			"sha256": "595485d19ebb7abc73d15b360f59d4be2c09628b3f45652dfbe85243f78bcd49",
 			"tile_size": 16.0
 		},
 		{
@@ -564,7 +564,7 @@
 			"height": 24.0,
 			"id": "level_02",
 			"layout_path": "res://data/levels/level_02_map.json",
-			"sha256": "cd5ad8eba8b2c06952c230489dcf8909066cab6e311a65ed0960bb5701c53df5",
+			"sha256": "2da0dc7eda51fc00c6ea11ca9da6af34fddb8c330759c960ce3ae1f6c55c132a",
 			"tile_size": 16.0
 		}
 	],

@@ -71,7 +71,9 @@ func show_line(line: String, look := Look.NORMAL) -> void:
 	_fx.rise = 0.0 if Settings.get_reduce_ui_motion() else RISE
 	_fx.fade = 0.0 if Settings.get_reduce_ui_motion() else LineSpeech.FADE_TIME * (0.5 if look == Look.SHOUT else 1.0)
 	push_customfx(_fx, {})
-	add_text(line)
+	var joined := line if line.contains("\n") else UiKit.keep_tail(line)
+	_fx.tail = line.length() - UiKit.TAIL_CHARS if joined != line else line.length()
+	add_text(joined)
 	pop()
 	visible_characters = 0
 
@@ -88,7 +90,8 @@ func follow(speech: LineSpeech) -> void:
 	_fx.clock = speech.clock
 	_fx.complete = speech.is_text_complete()
 	var count := speech.revealed_count()
-	visible_characters = -1 if _fx.complete else count
+	# 句尾每兩個字之間多一個零寬字元，可見字數要一起算進去。
+	visible_characters = -1 if _fx.complete else count + maxi(0, count - _fx.tail - 1)
 	queue_redraw()
 
 
@@ -114,12 +117,16 @@ class RevealEffect extends RichTextEffect:
 	var fade := LineSpeech.FADE_TIME
 	var rise := RevealLabel.RISE
 	var complete := false
+	## 句尾黏在一起的那幾個字從第幾個字開始（見 UiKit.keep_tail）。
+	var tail := 0
 	var look := 0
 
 	func _process_custom_fx(fx: CharFXTransform) -> bool:
 		if complete:
 			return true
 		var index := fx.range.x
+		if index > tail:
+			index = tail + (index - tail) / 2
 		if index < 0 or index >= times.size():
 			return true
 		var age := clock - times[index]

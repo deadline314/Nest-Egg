@@ -278,7 +278,7 @@ func _show_detail(card: Dictionary) -> void:
 	_detail_number.text = "No.%02d" % int(card.get("number", 0))
 	if unlocked:
 		_detail_title.text = str(card.get("title", ""))
-		_detail_text.text = str(card.get("text", ""))
+		_detail_text.text = UiKit.keep_tail(str(card.get("text", "")))
 		var hint := str(card.get("hint", ""))
 		_detail_hint.text = ReplayPage.copy("攻略　%s", "攻略　%s", "Tip   %s") % hint if not hint.is_empty() else ""
 	else:

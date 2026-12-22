@@ -14,7 +14,7 @@ const DEFAULTS := {
 	"frame": {"cut": 6.0, "panel_alpha": 0.86, "panel_depth": 0.45, "line_fade": 0.85, "tick": 4.0},
 	"keycap": {"fill": "16222b", "edge": "6c8997", "cut": 3.0, "pad_x": 3.0, "pad_y": 1.0},
 	"layout": {"margin": 12.0},
-	"type": {"heavy_embolden": 0.0, "heavy_embolden_latin": 0.0, "heavy_condense": 1.0},
+	"type": {"strong_embolden": 0.4, "heavy_embolden": 0.0, "heavy_embolden_latin": 0.0, "heavy_condense": 1.0},
 	"motion": {"snap": 0.08, "enter": 0.12, "move": 0.18, "emphasis": 0.3, "exit": 0.16, "stagger": 0.04, "overshoot": 1.2, "glitch_px": 2.0},
 }
 
@@ -22,6 +22,7 @@ static var _data: Dictionary = {}
 static var _colors: Dictionary = {}
 static var _heavy_sized: Dictionary = {}
 static var _heavy: Dictionary = {}
+static var _strong: FontVariation
 
 
 ## 測試用：換一份樣式（傳空字典回到檔案）。
@@ -43,8 +44,8 @@ static func value(section: String, key: String) -> float:
 	return float(_style()[section][key])
 
 
-## 粗的窄體顯示字（標題、大數字、名牌）：由內文字（中日文）或外文標籤字加粗、橫向壓窄而成，
-## 不需要另外的字型檔，授權跟著原字型（SIL OFL）。latin＝true 用外文標籤字（英數），否則用內文字（含中日文）。
+## 大字用的顯示字：latin＝true 用方角字（英數、大數字），否則用招牌字（含中日文）。
+## 招牌字筆畫密，16 px 以下會糊；小標籤用 strong_font（UiKit.heavy 會依字級自己挑）。
 static func heavy_font(latin := false) -> Font:
 	var font: FontVariation = _heavy.get(latin)
 	if font == null:
@@ -54,6 +55,15 @@ static func heavy_font(latin := false) -> Font:
 		font.variation_transform = Transform2D(Vector2(value("type", "heavy_condense"), 0.0), Vector2(0.0, 1.0), Vector2.ZERO)
 		_heavy[latin] = font
 	return font
+
+
+## 小標籤用的粗體（選單項目、標題帶、講者名）：內文字加粗，跟著語言與字體樣式換；像素字不加粗，才不會糊。
+static func strong_font() -> Font:
+	if _strong == null:
+		_strong = FontVariation.new()
+		_strong.base_font = UiKit.font()
+	_strong.variation_embolden = 0.0 if UiKit.font_style() == "pixel" else value("type", "strong_embolden")
+	return _strong
 
 
 ## 大字用的粗窄體：窄化只縮字形、不縮字寬，字越大字縫越寬；依字級把字距收回來（size 是實際畫面字級）。

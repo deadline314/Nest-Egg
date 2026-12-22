@@ -228,6 +228,18 @@ func _test_reveal_keeps_line_breaks() -> void:
 	label.show_line("減少動態。")
 	check(label._fx.rise == 0.0 and label._fx.fade == 0.0, "reduce motion turns off the rise and the fade")
 	Settings.set_reduce_ui_motion(before)
+	# 句尾黏住的字：可見字數跟著說話的時鐘走，最後一個字出現前不會提早露出。
+	var joined := "聽老 K 說需要什麼，再到浴室幫他。"
+	label.show_line(joined)
+	speech.begin(joined, "", VoiceTone.new(), &"dialogue", {"setting_speed": 1, "language": "zh"})
+	var steps_match := true
+	for frame in 2000:
+		speech.tick(1.0 / 60.0)
+		label.follow(speech)
+		if speech.is_text_complete():
+			break
+		steps_match = steps_match and label.get_parsed_text().left(label.visible_characters).replace(UiKit.WORD_JOINER, "") == joined.left(speech.revealed_count())
+	check(steps_match and label.is_revealed() and label.get_parsed_text().replace(UiKit.WORD_JOINER, "") == joined, "a line with a kept tail still appears character by character")
 	label.queue_free()
 	speech.queue_free()
 

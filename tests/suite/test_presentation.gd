@@ -53,10 +53,29 @@ func _test_names() -> void:
 		"拆不出來時整段當章名，仍然蓋印")
 	var street := PlaceNames.level_data(STREET)
 	check(PlaceNames.progress_line(street, "zh") == "第一章　傘・港區街道", "暫停畫面寫出章節與目前地點：%s" % PlaceNames.progress_line(street, "zh"))
+	_test_progress_line_languages()
 	check(PlaceNames.progress_line(null, "zh", "第一章　傘") == "第一章　傘", "找不到區域時只寫章節")
 	check(PlaceNames.resume_line(STREET, "zh") == "從「第一章　傘」的港區街道繼續。", "繼續遊戲的說明講出章節與地點：%s" % PlaceNames.resume_line(STREET, "zh"))
 	check(PlaceNames.resume_line("", "zh") == PlaceNames.RESUME_FALLBACK["zh"] and PlaceNames.resume_line("res://missing.tres", "en") == PlaceNames.RESUME_FALLBACK["en"],
 		"沒有或讀不到存檔區域時退回原本的說明")
+
+
+## 每一章都有日文與英文章名；英文進度行不出現中文。
+func _test_progress_line_languages() -> void:
+	var before := Story.language
+	Story.set_language("en")
+	var han := RegEx.create_from_string("[\\x{4E00}-\\x{9FFF}]")
+	var untranslated: Array[String] = []
+	for chapter in Story.chapter_ids():
+		var title := str(Story.chapter_info(chapter).get("title", ""))
+		if title.is_empty() or han.search(title) != null:
+			untranslated.append("%s：%s" % [chapter, title])
+	for path: String in [STREET, "res://data/levels/level_01.tres", "res://data/levels/level_02.tres"]:
+		var line := PlaceNames.progress_line(PlaceNames.level_data(path), "en")
+		if line.is_empty() or han.search(line) != null:
+			untranslated.append("%s：%s" % [path, line])
+	check(untranslated.is_empty(), "英文暫停頁的章節與地點都有譯文：%s" % [untranslated])
+	Story.set_language(before)
 
 
 ## 標題字體只收錄用得到的字：每個地名與章名都要涵蓋（中文用繁中字型、日文用日文字型），

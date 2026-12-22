@@ -610,7 +610,7 @@ static func estimate_choice_size(step: Dictionary, safe: Rect2) -> Vector2:
 	var inner := width - CutsceneChoicePanel.PANEL_PADDING.x
 	var font := UiKit.font()
 	var height := CutsceneChoicePanel.PANEL_PADDING.y
-	height += _text_height(font, str(step.get("text", "")), inner, UiKit.role_size(&"heading")) + 11.0
+	height += _text_height(UiStyle.strong_font(), str(step.get("text", "")), inner, UiKit.role_size(&"heading")) + 11.0
 	var options: Variant = step.get("options", [])
 	var note := 0.0
 	if options is Array:

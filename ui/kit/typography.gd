@@ -6,8 +6,8 @@ extends RefCounted
 ## 規則與每個角色用在哪裡見 design/22-living-scenes/TYPOGRAPHY.md。
 
 const PATH := "res://data/ui/typography.json"
-## 字體來源：title＝標題明體、body＝內文黑體（依語言）、label＝外文標籤、numeral＝數字。
-const FACES: Array[StringName] = [&"title", &"body", &"label", &"numeral"]
+## 字體來源：title＝招牌字、body＝內文（依語言）、strong＝加粗的內文、label＝外文標籤、numeral＝數字。
+const FACES: Array[StringName] = [&"title", &"body", &"strong", &"label", &"numeral"]
 ## 文字對比標準（WCAG AA 小字）：說明小字、外文標籤這類次要文字至少 4.5:1；主要文字要更高一階。
 const MIN_CONTRAST := 4.5
 const MIN_SIZE := 8
@@ -16,7 +16,7 @@ const DEFAULTS := {
 	&"hero": {"face": &"title", "size": 104, "spacing": 0},
 	&"display": {"face": &"title", "size": 33, "spacing": 0},
 	&"title": {"face": &"title", "size": 22, "spacing": 0},
-	&"kicker": {"face": &"title", "size": 14, "spacing": 8},
+	&"kicker": {"face": &"strong", "size": 14, "spacing": 8},
 	&"heading": {"face": &"body", "size": 14, "spacing": 0},
 	&"body": {"face": &"body", "size": 11, "spacing": 0},
 	&"caption": {"face": &"body", "size": 9, "spacing": 0},
@@ -72,6 +72,8 @@ static func _face_font(name: StringName) -> Font:
 	match name:
 		&"title":
 			return UiKit.special_font(&"title")
+		&"strong":
+			return UiStyle.strong_font()
 		&"label":
 			return UiKit.special_font(&"display")
 		&"numeral":
