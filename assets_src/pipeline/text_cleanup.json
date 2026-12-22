@@ -20168,6 +20168,33 @@
      "polys": [
       [
        [
+        96,
+        43
+       ],
+       [
+        104,
+        43
+       ],
+       [
+        104,
+        49
+       ],
+       [
+        96,
+        49
+       ]
+      ]
+     ],
+     "fill": 60,
+     "record": {
+      "pixels_sha256": "3057d7245baa40e1085bd38a93ad1e939eb3c18d35a77d56ddb55d65ebc013e9"
+     }
+    },
+    {
+     "name": "text_4",
+     "polys": [
+      [
+       [
         98,
         37
        ],
@@ -20277,11 +20304,11 @@
      ],
      "fill": 50,
      "record": {
-      "pixels_sha256": "359fc3e1bf66bea2e0230c8382e7a2b9375b15186748d7885e3fa3b7afa44e43"
+      "pixels_sha256": "565ec3c520cc95dad6173bf5c08352549595b8944cf3c6b034d7cc8778d52517"
      }
     },
     {
-     "name": "text_4",
+     "name": "text_5",
      "polys": [
       [
        [
@@ -21042,11 +21069,11 @@
      ],
      "fill": 60,
      "record": {
-      "pixels_sha256": "48cac68bc4ebff204e7c4fec32abfeca3aa9e1d053e363466b896de3a8aac4fc"
+      "pixels_sha256": "d03822ebd88bde4fceb38d596eb63e4f2218366ad5bffd70fd14c8413ec5ace6"
      }
     },
     {
-     "name": "text_5",
+     "name": "text_6",
      "polys": [
       [
        [
@@ -21123,11 +21150,11 @@
      ],
      "fill": 75,
      "record": {
-      "pixels_sha256": "76f545509492dd49636d2e0f51c4b1b59acd80659588c5d9d36a41226e34778a"
+      "pixels_sha256": "255013103cca9be65cbb8c9a0fa05dbabc17f7e9832234a11445b9d8e59e1306"
      }
     },
     {
-     "name": "text_6",
+     "name": "text_7",
      "polys": [
       [
        [
@@ -21690,11 +21717,11 @@
      ],
      "fill": 60,
      "record": {
-      "pixels_sha256": "5f2f33666c220acca0492bf9076b7c77f39a0d14137181250f7c9d234f971756"
+      "pixels_sha256": "1c7d9d70e4e8f2ab1559d508e8fcca396a6adc8f31690035072260fa6fb95f4e"
      }
     },
     {
-     "name": "text_7",
+     "name": "text_8",
      "polys": [],
      "strokes": {
       "colour": [
@@ -21805,13 +21832,13 @@
       ]
      },
      "record": {
-      "pixels_sha256": "1fd08bff9be9df8249a11baf29310d4da3ceb163af180c308324860a58621524"
+      "pixels_sha256": "145a115e5af187f1ac01375ed8c412f41a8040b999d4e63f9d6e183a62572ef4"
      }
     }
    ],
    "result_sha256": {
-    "factory_office__bulletin_board.png": "b994f96d014529c0063eaf85471e09ae7142dd27e38c99fac80912a8367d3248",
-    "factory_office__bulletin_board_n.png": "b84319217096707317eafbeae8826955fbc91c503c8fa1bb4e0de799c022952e"
+    "factory_office__bulletin_board.png": "087b0cb9f6e03ac50dbfce0af3e6aa4fd0a9bb7f4828684fcffb9f8edb9cd750",
+    "factory_office__bulletin_board_n.png": "0cec08f6d99c6750b04ffc41fcedf0af341c44c8c9f0eb315e634709f88e8ab9"
    }
   },
   "broadcast_outside__cable_reel": {
@@ -21949,6 +21976,64 @@
      "polys": [
       [
        [
+        235,
+        179
+       ],
+       [
+        254,
+        179
+       ],
+       [
+        254,
+        186
+       ],
+       [
+        235,
+        186
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "3dd157e1fb7da8c75513d877d50905a75cf441723baa7edfd196309b0682c804"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       70,
+       72,
+       96
+      ],
+      "width": 1.6,
+      "strength": 0.7,
+      "wave": 0.3,
+      "lines": [
+       [
+        237,
+        182.5,
+        243,
+        182.5
+       ],
+       [
+        245,
+        182.5,
+        252,
+        182.5
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "a922181696a0e5657c5456ca87592c1b612a199ecc7471914695458daa5db3cb"
+     }
+    },
+    {
+     "name": "text_3",
+     "polys": [
+      [
+       [
         275,
         343
        ],
@@ -21968,13 +22053,13 @@
      ],
      "fill": 70,
      "record": {
-      "pixels_sha256": "9a4cbf13124380045c6434491af752281e8b946b662454af0f76ef5a48f237f1"
+      "pixels_sha256": "fbe0bdcec5a36d246838a8282087ae2a8f453e3e7bd6c85d436ef9249c7b477d"
      }
     }
    ],
    "result_sha256": {
-    "broadcast_outside__cooling_valve.png": "46035a7363bad4914ad7e6abd8b77a6fa31ffc720ddc1a5b816b67a630605503",
-    "broadcast_outside__cooling_valve_n.png": "6ecfea00df8cdd0e06a35985fdcfb199e71653cc3d2af32ca7c325dc92bb6eec"
+    "broadcast_outside__cooling_valve.png": "a04e7f3292e2b644a447c015258f191dd987c76d0ad3631d82e10b44fc9ebc23",
+    "broadcast_outside__cooling_valve_n.png": "2dc51cfd6d11e709c7eaec5aa94897c8c5e8bd2e738fd98e453f9751355d7774"
    }
   },
   "broadcast_outside__pond_gauge_pole": {
@@ -22553,10 +22638,38 @@
   "recording_booth__mixing_console": {
    "texture": "art/environment/scene_props/recording_booth/recording_booth__mixing_console.png",
    "source_sha256": "587a20557af1b78bbffa1e4269d9d7aee223516674d6a36e3eab2f93029d35e1",
-   "source_commit": "47e28c37e",
+   "source_commit": "870d6803e",
    "steps": [
     {
      "name": "text_1",
+     "polys": [
+      [
+       [
+        342,
+        33
+       ],
+       [
+        351,
+        33
+       ],
+       [
+        351,
+        41
+       ],
+       [
+        342,
+        41
+       ]
+      ]
+     ],
+     "smooth": true,
+     "glow": true,
+     "record": {
+      "pixels_sha256": "8ba33c80dcf7416ebcae6f26af0f1f34fc140207f8be9435278708ab929c6705"
+     }
+    },
+    {
+     "name": "text_2",
      "polys": [
       [
        [
@@ -22582,13 +22695,14 @@
      },
      "record": {
       "words": 4,
-      "pixels_sha256": "4b4085adc4b1008ce202cb836ca25c7467f495fc0e90164fd101d422e54754a3"
+      "pixels_sha256": "e99eaf7169ea76bd6d732c0d875abf176abd5a7715388b2d6904a236c363670c"
      }
     }
    ],
    "result_sha256": {
-    "recording_booth__mixing_console.png": "25d31806b57f141498b7c52a659cc485db97fabb6c29b05a1856aec6b980d1c7",
-    "recording_booth__mixing_console_n.png": "d7c00b066b001ddc9d887b1aae1809293d8f3b070b150a0bc9fbf39ed21a27c9"
+    "recording_booth__mixing_console.png": "c7e00531a6a11ad4daa7cc7a56c5b969872660d9d1abf2ab63b41cb041dc3942",
+    "recording_booth__mixing_console_glow.png": "5b8bab4d69ec88f85275cd1f7835acf1340c6d595157f0ba856f1f066b6945b1",
+    "recording_booth__mixing_console_n.png": "9bf8449c7c4b2273f3c9bbb6b15f65669e780842572f55e30517cb7f3e02307f"
    }
   },
   "mezzanine__grating_stairs": {

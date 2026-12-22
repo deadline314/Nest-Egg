@@ -12,7 +12,7 @@
 
 ## 一、要修，依建議順序
 
-還有 39 張有假字或錯字、2 張太小讀不出來。全部是裝飾，沒有非讀不可的字，都不用改關卡資料。沒寫處理方式的，一律改成同位置、同顏色的短線條，不留大片空白。過場背景正在一場一場換成從關卡照的，所以只當過場背景用的立繪排到最後：換完還有人引用的再修，沒人引用的移到第五節。
+還有 26 張有假字或錯字、1 張太小讀不出來。全部是裝飾，沒有非讀不可的字，都不用改關卡資料。沒寫處理方式的，一律改成同位置、同顏色的短線條，不留大片空白。過場背景正在一場一場換成從關卡照的，所以只當過場背景用的立繪排到最後：換完還有人引用的再修，沒人引用的移到第五節。
 
 ### 第 1 批：當舖（每一章都看得到）
 
@@ -42,20 +42,6 @@
 
 | 圖檔 | 用在哪裡 | 字的內容 | 判定 | 處理 |
 |---|---|---|---|---|
-| `art/environment/scene_props/clearwater/clearwater__brochure_rack.png` | ch3_showroom 第 10 欄 | 三本簡介的標題與小字是假字 | 假字或錯字 |  |
-| `art/environment/scene_props/clearwater/clearwater__sun_chart_notes.png` | ch3_showroom 第 32 欄 | 整頁假手寫字（「老K」對）；方位左右都寫 E | 假字或錯字 | 字改線條，「老K」留下，方位字拿掉 |
-| `art/environment/scene_props/clinic/clinic__public_rate_poster.png` | ch3_mezzanine 第 70 欄 | 「錨人耗損輕微」「3%」對；標題下一行細字與底部小牌是假字 | 假字或錯字 |  |
-| `art/environment/scene_props/mezzanine/mezzanine__notice_terminal.png` | ch3_mezzanine 第 32 欄 | 螢幕下一行假英文；柱上紙條細字 | 假字或錯字 |  |
-| `art/environment/scene_props/control_room/control_room__whiteboard_notes.png` | ch3_clinic 第 59 欄 | 兩側便利貼假英文；圖上數字有些不成字 | 假字或錯字 |  |
-| `art/environment/scene_props/sunlit_district/sunlit_district__cafe_awning_set.png` | ch3_glass_edge | 桌上小菜單 | 太小讀不出來 |  |
-| `art/environment/scene_props/sluice_hall/sluice_hall__water_level_gauge_tower.png` | ch3_plaza 第 34 欄；ch3_pump 第 42 欄 | 水位尺兩側的假數字 | 假字或錯字 | 數字拿掉，留刻度線 |
-| `art/environment/scene_props/gate_hall/gate_hall__guard_booth.png` | ch3_gate_hall 第 57 欄 | 牆上那張紙的標題是假字 | 假字或錯字 |  |
-| `art/environment/scene_props/gate_hall/gate_hall__pass_kiosk.png` | ch3_gate_hall 第 21 欄 | 票券上的假字 | 假字或錯字 |  |
-| `art/environment/scene_props/harbor_plaza/harbor_plaza__freight_lift.png` | ch3_plaza 第 47 欄；ch6_broadcast_overpass 第 4 欄；ch6_harbor_plaza 第 62 欄 | 銘牌、按鍵與粉紅數字是假字 | 假字或錯字 |  |
-| `art/environment/scene_props/harbor_plaza/harbor_plaza__lift_control_box.png` | ch3_plaza 第 40 欄；ch6_broadcast_overpass 第 34 欄 | 紅色標記像字母 | 假字或錯字 |  |
-| `art/characters/zhi/parts/torso.png` | 芷出現的每一處 | 識別證下方一小團像字的筆畫 | 假字或錯字 |  |
-| `art/environment/scene_props/mezzanine/mezzanine__pipe_manifold.png` | ch3_mezzanine 第 14 欄 | 黃色掛牌與橘色圓蓋上像字的筆劃 | 假字或錯字 |  |
-| `art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__frosted_partition.png` | ch3_office_hall 第 38 欄 | 門把下方像「5J」的刻痕 | 假字或錯字 |  |
 
 ### 第 7 批：第四到六章
 
@@ -209,6 +195,20 @@
 | `art/environment/scene_props/mezzanine/mezzanine__abandoned_cart.png` | 線條 |
 | `art/environment/scene_props/weapon_mounts/weapon_mounts__cart_deck.png` | 線條 |
 | `art/environment/scene_props/abandoned_factory/abandoned_factory__power_panel.png` | 線條 |
+| `art/environment/scene_props/clinic/clinic__public_rate_poster.png` | 錨人耗損輕微、3% |
+| `art/environment/scene_props/clearwater/clearwater__sun_chart_notes.png` | 老K |
+| `art/environment/scene_props/clearwater/clearwater__brochure_rack.png` | 線條 |
+| `art/environment/scene_props/mezzanine/mezzanine__notice_terminal.png` | 線條 |
+| `art/environment/scene_props/control_room/control_room__whiteboard_notes.png` | 線條 |
+| `art/environment/scene_props/sunlit_district/sunlit_district__cafe_awning_set.png` | 線條 |
+| `art/environment/scene_props/gate_hall/gate_hall__guard_booth.png` | 線條 |
+| `art/environment/scene_props/harbor_plaza/harbor_plaza__lift_control_box.png` | 線條 |
+| `art/environment/scene_props/sluice_hall/sluice_hall__water_level_gauge_tower.png` | 無 |
+| `art/environment/scene_props/gate_hall/gate_hall__pass_kiosk.png` | 無 |
+| `art/environment/scene_props/harbor_plaza/harbor_plaza__freight_lift.png` | 無 |
+| `art/environment/scene_props/mezzanine/mezzanine__pipe_manifold.png` | 無 |
+| `art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__frosted_partition.png` | 無 |
+| `art/characters/zhi/parts/torso.png` | 無 |
 
 ## 三、正確，保留
 
