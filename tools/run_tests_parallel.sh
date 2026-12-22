@@ -3,6 +3,7 @@
 # 用法：GODOT=/path/to/godot tools/run_tests_parallel.sh [--only=套件1,套件2,...] [組數]
 #   不給 --only 就跑全部；main 是開頭那一大段流程測試。平常開發用 tools/run_tests_changed.sh（只跑有更動到的範圍）。
 #   組數預設是 CPU 核心數 + 2（測試大多在等遊戲時間，不吃滿 CPU）；也可以用環境變數 SHARDS 指定。
+# 同一台電腦一次只跑一批（tools/test_run_lock.sh）：別的 worktree 正在跑時會排隊，等待時間不算在結果的時間裡。
 # 每組用自己的使用者資料夾（XDG_DATA_HOME／APPDATA），不會互相覆蓋存檔；套件的耗時記在 .godot/suite_times.txt，
 # 下次依耗時平均分組（第一次用預設估計）。輸出判斷與 run_tests.sh 相同（tools/test_filters.sh）。
 # 結果：每組的完整輸出在 $LOG_DIR（預設暫存資料夾）；最後列出總檢查數、失敗項目與腳本錯誤，有任何失敗就以非零代碼結束。
@@ -11,6 +12,7 @@ cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
 source tools/test_filters.sh
 source tools/bounded_run.sh
+source tools/test_run_lock.sh
 
 ONLY=""
 POSITIONAL=()
@@ -30,6 +32,8 @@ mkdir -p "$LOG_DIR"
 PIDS=()
 # 被中斷（Ctrl+C、終止 session）時連同 Godot 一起停掉，不留背景程序（NE-431）。
 trap 'for pid in "${PIDS[@]}"; do kill_tree "$pid"; done; stop_bounded_children; exit 130' INT TERM HUP
+
+acquire_test_run_lock
 
 if [ ! -d .godot ]; then
 	echo "Importing project..."
