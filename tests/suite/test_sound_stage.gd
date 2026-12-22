@@ -113,7 +113,7 @@ func _tone() -> AudioStreamWAV:
 func _tooltip_gaps(node: Node, into: PackedStringArray) -> void:
 	if node is SoundStage:
 		return  # 舞台裡面是遊戲本身的畫面，不是實驗室的控制項
-	if node is Button or node is LineEdit or node is OptionButton or node is CheckBox or node is Slider or node is ItemList or node is SpinBox:
+	if node is Button or node is LineEdit or node is OptionButton or node is CheckBox or node is Slider or node is ItemList or node is Tree or node is SpinBox:
 		if (node as Control).tooltip_text.is_empty() and not (node.get_parent() is SpinBox):
 			into.append("%s (%s) under %s/%s" % [node.name, node.get_class(), node.get_parent().name, node.get_parent().get_parent().name if node.get_parent().get_parent() != null else ""])
 	for child in node.get_children():
@@ -127,6 +127,7 @@ func _test_lab_with_stage() -> void:
 	var lab := (load("res://tools/sound_lab/sound_lab.tscn") as PackedScene).instantiate() as SoundLab
 	lab.doc_path = "user://test_audio_stage_placements.md"
 	lab.layout_path = "user://test_audio_stage_layout.cfg"
+	lab.review_path = "user://test_audio_stage_review.json"
 	runner.get_tree().root.add_child(lab)
 	await lab.stage().wait_ready()
 	Engine.time_scale = TEST_SPEED_UP
@@ -145,7 +146,7 @@ func _test_lab_with_stage() -> void:
 	tab._search.text_changed.emit("")
 	await tab.play_selected()
 	check(lab.dock.stage.recorded_unique().has("reload_done_pistol"), "playing a scene from the list runs it on the stage")
-	check(lab.dock._heard_label.text.contains("reload_start_pistol"), "the dock lists what actually sounded")
+	check(lab.dock._heard_label.text.contains("手槍換彈：開始") and lab.dock._heard_label.tooltip_text.contains("reload_start_pistol") and lab.dock._timeline.visible, "the dock lists what actually sounded and opens the reload timeline")
 	# 位置分頁：畫面情境與備選素材試聽
 	var slots := lab.slots_tab
 	slots.select_slot("P-WPN-013")
@@ -158,18 +159,20 @@ func _test_lab_with_stage() -> void:
 	StageScenes.set_shared(null)
 	slots.select_slot("P-WPN-001")
 	check(not await slots.play_in_stage_with_candidate(), "trying a candidate with nothing selected is refused")
-	slots._candidate_list.select(0)
-	var with_preview := lab.catalog.has_preview(str(slots._candidate_list.get_item_metadata(0)))
+	var candidate := str((lab.catalog.slot("P-WPN-001")["candidates"] as Array)[0])
+	var with_preview := lab.catalog.has_preview(candidate)
 	var planned_before := lab.doc.planned("P-WPN-001")
-	var tried: bool = await slots.play_in_stage_with_candidate()
+	var tried: bool = await slots.play_in_stage(candidate)
 	check(tried == with_preview, "trying a candidate needs its audition file; without one the lab says how to make it (%s)" % lab.status_label.text)
 	check(Sfx.preview_ids().is_empty() and lab.doc.planned("P-WPN-001") == planned_before, "trying a candidate on stage changes nothing permanent")
 	# 用「遊戲現在用」或「預計換成」的整組音效射擊
 	lab.doc.set_planned("P-WPN-001", PackedStringArray())
-	check(not await slots.play_in_stage_with_planned() and lab.status_label.text.contains("還沒有預計換成"), "shooting with the planned set without a plan only explains")
+	check(not await slots.play_in_stage_with_planned() and lab.status_label.text.contains("還沒挑素材"), "shooting with the planned set without a plan only explains")
 	lab.doc.set_planned("P-WPN-001", PackedStringArray(["GUN-8888"]))
 	check(not await slots.play_in_stage_with_planned() and lab.status_label.text.contains("沒有預聽檔") and Sfx.preview_ids().is_empty(), "a plan without any audible asset only explains")
+	check(not await slots.play_in_stage_with_old() and lab.status_label.text.contains("沒有舊音"), "a slot that was never replaced has no old sound to show")
 	var tones: Array[AudioStream] = [_tone(), _tone()]
+	check(await slots._run_stage({&"shot_pistol": {"streams": tones, "volume_db": -4.0}}), "an old sound replaces the slot's sound at its own level")
 	check(await slots._run_stage({&"shot_pistol": tones}), "the scene runs with a set of streams replacing the slot's sound")
 	check(Sfx.preview_ids().is_empty(), "the replacement is removed when the scene ends")
 	Sfx.set_preview(&"shot_pistol", tones)
@@ -229,5 +232,5 @@ func _test_lab_with_stage() -> void:
 	lab.queue_free()
 	await frames(3)
 	WeaponSounds.reload_data(true)
-	for path in [COPY_PATH, COPY_PATH + ".bak", "user://test_audio_stage_placements.md"]:
+	for path in [COPY_PATH, COPY_PATH + ".bak", "user://test_audio_stage_placements.md", "user://test_audio_stage_layout.cfg", "user://test_audio_stage_review.json"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))

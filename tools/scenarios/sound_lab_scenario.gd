@@ -1,36 +1,69 @@
 class_name SoundLabScenario
 extends ScenarioBase
-## 截圖情境（NE-166）：開音效實驗室，右側畫面舞台執行情境，拍位置分頁、情境清單與換彈時間軸。
-## 用法：screenshot.tscn -- --out=<資料夾> --scenario=sound_lab
+## 截圖情境（NE-166、NE-576）：開音效實驗室，拍主流程（聽、標記、備註、篩選）、畫面舞台、換彈時間軸與其他分頁。
+## 用法：screenshot.tscn -- --out=<資料夾> --scenario=sound_lab [--size=寬x高]
+
+const DOC := "user://scenario_placements.md"
+const LAYOUT := "user://scenario_layout.cfg"
+const REVIEW := "user://scenario_review.json"
+
 
 func run() -> void:
 	# 實驗室用視窗的實際解析度（獨立開啟時它自己會這樣設），文字才讀得清楚。
 	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 	var lab := SoundLab.new()
-	lab.doc_path = "user://scenario_placements.md"
-	lab.layout_path = "user://scenario_layout.cfg"
-	DirAccess.copy_absolute(ProjectSettings.globalize_path(PlacementDoc.PATH), ProjectSettings.globalize_path(lab.doc_path))
+	lab.doc_path = DOC
+	lab.layout_path = LAYOUT
+	lab.review_path = REVIEW
+	_clean()
+	DirAccess.copy_absolute(ProjectSettings.globalize_path(PlacementDoc.PATH), ProjectSettings.globalize_path(DOC))
 	add_child(lab)
 	await lab.stage().wait_ready()
 	await wait(1.0)
-	# 情境清單 + 手槍換彈執行中。
+	var slots := lab.slots_tab
+	# 主流程：兩個標可以、一個要再換並寫備註，停在第四個播放中。
+	slots.open_slot("P-WPN-001")
+	slots.handle_key(KEY_1)
+	slots.handle_key(KEY_1)
+	slots.handle_key(KEY_2)
+	slots._note.text = "太薄，尾音太短"
+	slots._submit_note()
+	await wait(0.12)
+	capture("lab_main")
+	slots.play_active_in_stage()
+	await wait(0.8)
+	capture("lab_main_stage")
+	lab.dock.stop()
+	slots._result_tabs.current_tab = 1
+	await wait(0.2)
+	capture("lab_search")
+	slots._result_tabs.current_tab = 2
+	slots.list.set_show(SoundLabSlotList.Show.REDO)
+	slots.select_slot(slots.list.shown[0])
+	await wait(0.2)
+	capture("lab_redo_details")
+	slots.list.set_show(SoundLabSlotList.Show.ALL)
+	# 情境：手槍換彈執行中，時間軸展開。
 	lab.tabs.current_tab = lab.tabs.get_tab_idx_from_control(lab.scenes_tab)
 	lab.scenes_tab.select_scene("wpn_reload_pistol")
 	lab.dock.play_scene("wpn_reload_pistol")
-	await wait(0.55)
-	capture("lab_stage_reload")
-	await wait(1.2)
-	capture("lab_stage_reload_done")
-	# 改成一段（整段一個聲音）。
-	lab.dock.reload_editor._apply_preset([{"at": 0.0, "sound": "reload_start_heavy", "volume_db": -3.0}])
+	await wait(0.9)
+	capture("lab_scenes_reload")
+	lab.dock.stop()
+	for entry: Array in [[lab.live_tab, "lab_live"], [lab.music_tab, "lab_music"], [lab.mixer_tab, "lab_mixer"], [lab.voice_tab, "lab_voice"]]:
+		lab.tabs.current_tab = lab.tabs.get_tab_idx_from_control(entry[0])
+		if entry[0] == lab.music_tab:
+			lab.music_tab.select_cue("calm_rooftop")
+		await wait(0.3)
+		capture(entry[1])
+	await lab.open_apply_panel()
 	await wait(0.3)
-	capture("lab_stage_one_part")
-	# 位置分頁：選手槍射擊，用備選素材在畫面試。
-	lab.tabs.current_tab = lab.tabs.get_tab_idx_from_control(lab.slots_tab)
-	lab.slots_tab.select_slot("P-WPN-001")
-	lab.slots_tab._candidate_list.select(1)
-	lab.slots_tab.play_in_stage_with_candidate()
-	await wait(0.5)
-	capture("lab_stage_slots")
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(lab.doc_path))
+	capture("lab_apply")
+	_clean()
 	await finish()
+
+
+func _clean() -> void:
+	for path: String in [DOC, LAYOUT, REVIEW]:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))

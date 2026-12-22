@@ -1,22 +1,19 @@
 class_name SoundLab
 extends Node
-## 音效實驗室（NE-162）：試聽、挑選遊戲裡每個位置的聲音，並和位置清單文件（design/16-audio/PLACEMENTS.md）雙向連動。
-## 開啟：godot --path . res://tools/sound_lab/sound_lab.tscn（只能從命令列，主選單與遊戲流程都不會進來；匯出時排除 tools/）。
-## 右側是遊戲真實畫面的舞台（情境、備選素材試聽、換彈時間軸）。
-## 分頁：位置與備選（挑聲音、跨類別搜尋、預計使用、手動放入）、情境清單（所有畫面情境）、即時試玩（用遊戲裡真正的角色、武器、材質、地面查表播放）、
-## 背景音樂與環境音（cue、狀態、迴圈接縫、交叉淡化）、混音與診斷（匯流排音量、音量表、發聲數、缺檔）。
+## 音效實驗室（NE-162，NE-576 改版）：逐一聽遊戲裡每個位置的聲音，和舊的比，換掉或標記，並和位置清單文件（design/16-audio/PLACEMENTS.md）雙向連動。
+## 開啟：godot --path . res://tools/sound_lab/sound_lab.tscn，或 F5 開發工具選單（主選單與遊戲流程都不會進來；匯出時排除 tools/）。
+## 上方是分頁、進度與「套用到遊戲」，右側是遊戲真實畫面的舞台（只有聲音與情境兩頁用得到，其他頁自動收起），下方是最近的結果與按鍵。
+## 分頁：聲音（主流程）、情境（所有畫面情境）、試玩（用遊戲裡真正的角色、武器、材質、地面查表播放）、
+## 音樂與環境音（曲目、狀態、迴圈接縫、交叉淡化）、混音（匯流排音量、音量表、發聲數、缺檔）、角色說話。
 ## 預聽檔要先產生：python tools/audio/build_candidates.py（沒有時會提示，不會崩潰）。
 
 const SYNC_INTERVAL := 1.0
 ## 音樂預聽檔只有原曲的前幾秒（tools/audio/build_candidates.py 的 MUSIC_MAX）。
 const MUSIC_PREVIEW_SECONDS := 60.0
-const FONT_SIZE := 15
 ## Freesound 預聽 mp3 的檔名是「聲音編號_使用者編號-hq.mp3」。
 var FREESOUND_FILE := RegEx.create_from_string("^\\d+_\\d+-[hl]q\\.mp3$")
 ## 左邊工作區佔整個視窗寬度的預設比例。
-const MAIN_SPLIT_DEFAULT := 0.55
-## 分隔線的粗細：夠寬才看得出、抓得到。
-const SPLIT_SEPARATION := 12
+const MAIN_SPLIT_DEFAULT := 0.66
 
 var catalog := AudioCatalog.new()
 var doc := PlacementDoc.new()
@@ -26,6 +23,11 @@ var doc_path := PlacementDoc.PATH
 ## 各分隔比例的存檔路徑（測試時指到暫存檔，不動使用者的設定）。
 var layout_path := SoundLabLayout.DEFAULT_PATH
 var layout: SoundLabLayout
+## 聽音紀錄（標記與備註）的存檔路徑（測試時指到暫存檔）。
+var review_path := SoundLabReviewLog.DEFAULT_PATH
+var review: SoundLabReviewLog
+## 換掉之前的聲音（新舊對照用）。
+var old_sounds: SoundLabOldSounds
 ## 要不要建立右側的畫面舞台（測試其他分頁時關掉，省去建關卡的時間）。
 var stage_enabled := true
 var dock: SoundLabStageDock
@@ -43,6 +45,13 @@ var apply_panel: SoundLabApplyPanel
 var apply_runner := ApplyToolRunner.new()
 var tabs: TabContainer
 var status_label: Label
+var _tab_bar: TabBar
+var _progress: Label
+var _apply_button: Button
+var _legend: Control
+var _stage_toggle: CheckBox
+var _stage_wanted := true
+var _pages: Array = []
 var _sync_left := SYNC_INTERVAL
 var _theme: Theme
 var _scale_mode_before := Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
@@ -62,59 +71,188 @@ func _ready() -> void:
 	doc.load_doc(doc_path)
 	audition.setup(catalog)
 	add_child(audition)
-	_theme = _build_theme()
+	review = SoundLabReviewLog.new(review_path)
+	old_sounds = SoundLabOldSounds.new()
+	_theme = SoundLabTheme.build()
 	var layer := CanvasLayer.new()
 	add_child(layer)
-	var root := PanelContainer.new()
-	root.theme = _theme
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	layer.add_child(root)
+	var back := ColorRect.new()
+	back.color = UiStyle.color(&"panel")
+	back.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(back)
+	var margin := MarginContainer.new()
+	margin.theme = _theme
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for side: StringName in [&"margin_left", &"margin_right"]:
+		margin.add_theme_constant_override(side, 16)
+	margin.add_theme_constant_override(&"margin_top", 10)
+	margin.add_theme_constant_override(&"margin_bottom", 8)
+	layer.add_child(margin)
+	var root := VBoxContainer.new()
+	root.add_theme_constant_override(&"separation", 8)
+	margin.add_child(root)
+	_build_header(root)
 	var split := SoundLabRatioSplit.new()
-	split.setup(layout, "lab_stage_column", MAIN_SPLIT_DEFAULT, "拖動調整左邊工作區和右邊畫面舞台的寬度")
+	split.setup(layout, "stage_column", MAIN_SPLIT_DEFAULT, "拖動調整畫面舞台的寬度")
 	root.add_child(split)
-	var box := VBoxContainer.new()
-	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	box.custom_minimum_size = Vector2(560, 0)
-	split.add_child(box)
+	tabs = TabContainer.new()
+	tabs.tabs_visible = false
+	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	split.add_child(tabs)
 	if stage_enabled:
 		dock = SoundLabStageDock.new(self)
 		dock.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		split.add_child(dock)
-	tabs = TabContainer.new()
-	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	box.add_child(tabs)
+	_build_footer(root)
 	slots_tab = SoundLabSlotsTab.new(self)
 	scenes_tab = SoundLabScenesTab.new(self)
 	live_tab = SoundLabLiveTab.new(self)
 	music_tab = SoundLabMusicTab.new(self)
 	mixer_tab = SoundLabMixerTab.new(self)
 	voice_tab = SoundLabVoiceTab.new(self)
-	for entry: Array in [["位置與備選", slots_tab], ["情境清單", scenes_tab], ["即時試玩", live_tab], ["背景音樂與環境音", music_tab], ["混音與診斷", mixer_tab], ["角色說話", voice_tab]]:
+	_pages = [["聲音", slots_tab], ["情境", scenes_tab], ["試玩", live_tab], ["音樂與環境音", music_tab], ["混音", mixer_tab], ["角色說話", voice_tab]]
+	for entry: Array in _pages:
 		(entry[1] as Control).name = entry[0]
 		tabs.add_child(entry[1])
-	var bottom := HBoxContainer.new()
-	box.add_child(bottom)
-	status_label = Label.new()
-	status_label.tooltip_text = "最近一次操作的結果，以及位置清單文件的同步狀態"
-	status_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	status_label.clip_text = true
-	bottom.add_child(status_label)
-	var apply_button := Button.new()
-	apply_button.text = "⬇ 套用到遊戲…"
-	apply_button.tooltip_text = "把位置清單裡你挑的「預計使用」換進遊戲：先列出會改哪些位置，勾選並確認後才套用"
-	apply_button.pressed.connect(func() -> void: open_apply_panel())
-	bottom.add_child(apply_button)
-	if dock != null:
-		var show_stage := CheckBox.new()
-		show_stage.text = "畫面舞台"
-		show_stage.button_pressed = true
-		show_stage.tooltip_text = "顯示或隱藏右側的遊戲畫面舞台；隱藏時舞台不繪圖，分頁可以用滿整個視窗"
-		show_stage.toggled.connect(func(on: bool) -> void: dock.set_shown(on))
-		bottom.add_child(show_stage)
+		_tab_bar.add_tab(entry[0])
+	_tab_bar.tab_changed.connect(func(index: int) -> void: tabs.current_tab = index)
+	tabs.tab_changed.connect(_on_page_changed)
+	_on_page_changed(0)
+	update_progress()
 	if not catalog.is_loaded():
-		notify("找不到素材目錄或位置登記：請先執行 python tools/audio/build_catalog.py 與 build_slots.py")
+		notify("找不到素材目錄。執行 python tools/audio/build_catalog.py 與 build_slots.py。")
 	else:
-		notify("已載入 %d 個素材、%d 個位置；位置清單文件：%s（F5 開發工具選單）" % [catalog.assets.size(), catalog.slots.size(), doc.path])
+		notify("%d 個位置，%d 個素材" % [catalog.slots.size(), catalog.assets.size()])
+
+
+## 標題、分頁、聽音進度，以及這個視窗唯一的主要動作「套用到遊戲」。
+func _build_header(parent: Control) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 18)
+	parent.add_child(row)
+	row.add_child(SoundLabTheme.heading("音效實驗室"))
+	_tab_bar = TabBar.new()
+	_tab_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_tab_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_tab_bar.focus_mode = Control.FOCUS_NONE
+	row.add_child(_tab_bar)
+	_progress = SoundLabTheme.label("", SoundLabTheme.muted(), SoundLabTheme.SMALL)
+	_progress.mouse_filter = Control.MOUSE_FILTER_STOP
+	_progress.tooltip_text = "聽過的位置數，以及標成要再換的位置數"
+	row.add_child(_progress)
+	_apply_button = SoundLabTheme.button("套用到遊戲", func() -> void: open_apply_panel(), "列出挑好的素材，確認後換進遊戲", SoundLabTheme.PRIMARY)
+	_apply_button.focus_mode = Control.FOCUS_NONE
+	row.add_child(_apply_button)
+
+
+func _build_footer(parent: Control) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 18)
+	parent.add_child(row)
+	status_label = SoundLabTheme.label("", SoundLabTheme.ink(), SoundLabTheme.SMALL)
+	status_label.mouse_filter = Control.MOUSE_FILTER_STOP
+	status_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	status_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	row.add_child(status_label)
+	_legend = SoundLabTheme.legend(SoundLabSlotsTab.LEGEND)
+	row.add_child(_legend)
+	if stage_enabled:
+		var show_stage := CheckBox.new()
+		_stage_toggle = show_stage
+		show_stage.text = "畫面"
+		show_stage.button_pressed = true
+		show_stage.focus_mode = Control.FOCUS_NONE
+		show_stage.tooltip_text = "顯示或隱藏右邊的遊戲畫面"
+		show_stage.toggled.connect(func(on: bool) -> void:
+			_stage_wanted = on
+			_show_stage_if_used())
+		row.add_child(show_stage)
+
+
+func _on_page_changed(index: int) -> void:
+	if _tab_bar.current_tab != index:
+		_tab_bar.current_tab = index
+	_legend.visible = index == 0
+	if slots_tab.deck != null:
+		slots_tab.deck.stop()
+	_show_stage_if_used()
+
+
+## 畫面舞台只給聲音與情境兩頁用；其他頁收起來，讓內容用滿寬度。
+func _show_stage_if_used() -> void:
+	if dock != null and dock.stage != null:
+		dock.set_shown(_stage_wanted and tabs.current_tab < 2)
+		_stage_toggle.visible = tabs.current_tab < 2
+
+
+## 上方的進度：聽過幾個、要再換幾個、等著套用幾個。
+func update_progress() -> void:
+	if slots_tab == null or slots_tab.list == null:
+		return
+	var heard := 0
+	var redo := 0
+	var pending := 0
+	for slot: Dictionary in catalog.slots:
+		var id := str(slot["id"])
+		var state := slots_tab.list.state(id)
+		heard += 0 if state in [SoundLabReviewLog.State.NEW, SoundLabReviewLog.State.CHANGED] else 1
+		redo += 1 if state == SoundLabReviewLog.State.REDO else 0
+		pending += 1 if slots_tab.list.is_pending(id) else 0
+	_progress.text = "聽過 %d／%d　要再換 %d" % [heard, catalog.slots.size(), redo]
+	_apply_button.text = "套用到遊戲 %d" % pending if pending > 0 else "套用到遊戲"
+
+
+## 有面板蓋著，或使用者正在自己操作舞台裡的玩家：這時不攔鍵盤。
+func is_busy() -> bool:
+	return apply_panel != null or clip_editor != null or (dock != null and dock.stage != null and dock.stage.is_free_play())
+
+
+# ---------------------------------------------------------------------------
+# 一個位置在遊戲裡現在的聲音
+# ---------------------------------------------------------------------------
+
+func selected_slot() -> String:
+	return slots_tab.selected_slot() if slots_tab != null else ""
+
+
+## 遊戲現在播的檔案；音樂是曲目檔，音效是全部變體。
+func slot_files(slot: Dictionary) -> PackedStringArray:
+	var target := StringName(str(slot.get("target", "")))
+	if slot.get("kind") == "music":
+		return PackedStringArray([str(Music.track_def(target).get("file", ""))])
+	return Sfx.bank().files_of(target)
+
+
+func slot_streams(slot: Dictionary) -> Array[AudioStream]:
+	var out: Array[AudioStream] = []
+	var target := StringName(str(slot["target"]))
+	if slot["kind"] == "music":
+		var file := slot_files(slot)[0]
+		var track := load(file) as AudioStream if ResourceLoader.exists(file) else null
+		if track != null:
+			out.append(track)
+	else:
+		# 沒有音效檔的位置，遊戲播的是程式合成的退路音。
+		out.assign(Sfx.bank().variants(target) if Sfx.bank().has_files(target) else [Sfx._streams[target]] if Sfx._streams.get(target) != null else [])
+	return out
+
+
+func slot_volume_db(slot: Dictionary) -> float:
+	var target := StringName(str(slot["target"]))
+	return float(Music.track_def(target).get("volume_db", 0.0)) if slot["kind"] == "music" else Sfx.bank().volume_db(target)
+
+
+func slot_bus(slot: Dictionary) -> StringName:
+	return &"Music" if slot["kind"] == "music" else Sfx.bank().bus(StringName(str(slot["target"])))
+
+
+## 現在這個聲音的指紋：檔案內容換過就不同，聽音紀錄靠它知道要重聽。
+func sound_signature(slot_id: String) -> String:
+	var parts := PackedStringArray()
+	for file in slot_files(catalog.slot(slot_id)):
+		parts.append(FileAccess.get_md5(file) if FileAccess.file_exists(file) else file)
+	return "".join(parts).md5_text()
 
 
 ## 從 F5 開發工具選單離開實驗室時，把視窗縮放還原給遊戲。
@@ -138,7 +276,8 @@ func sync_now() -> bool:
 	if not doc.reload_if_changed():
 		return false
 	slots_tab.refresh()
-	notify("位置清單文件被外部修改，已重新載入")
+	update_progress()
+	notify("位置清單文件有改動，已重新載入。")
 	return true
 
 
@@ -150,6 +289,7 @@ func stage() -> SoundStage:
 func notify(text: String) -> void:
 	if status_label != null:
 		status_label.text = text
+		status_label.tooltip_text = text
 
 
 ## 清單裡一個素材的一行說明：編號、時長、素材包／檔名。
@@ -163,12 +303,20 @@ func asset_line(asset_id: String) -> String:
 	return "%s  %5.1fs  %s／%s" % [asset_id, float(a.get("dur", 0.0)), str(a.get("pack", "")).trim_prefix("oga_").trim_prefix("kenney_"), file]
 
 
+## 素材的一句稱呼：有說明用說明，沒有就用檔名。
+func asset_title(asset_id: String) -> String:
+	var a := catalog.asset(asset_id)
+	var source := catalog.asset(str(a["parent"])) if a.has("parent") else a
+	var desc := str(source.get("desc", ""))
+	return desc.get_slice(", ", 0).get_slice(" (", 0).left(48) if not desc.is_empty() else str(source.get("file", asset_id)).get_file().get_basename()
+
+
 ## 並排比較用的一行說明：編號與時長、（擷取片段標來源與起訖）、說明（槍種等）、檔名，素材包放最後（被截斷也無妨，完整內容在 tooltip）。
 func asset_detail(asset_id: String) -> String:
 	var a := catalog.asset(asset_id)
 	if a.is_empty():
 		return "%s（素材目錄找不到這個編號）" % asset_id
-	var parts := PackedStringArray(["%s  %.1f 秒" % [asset_id, float(a.get("dur", 0.0))]])
+	var parts := PackedStringArray([("%s  %.2f 秒" if float(a.get("dur", 0.0)) < 1.0 else "%s  %.1f 秒") % [asset_id, float(a.get("dur", 0.0))]])
 	var source := a
 	if a.has("parent"):
 		parts.append("✂ 擷取自 %s %.2f–%.2f 秒" % [a["parent"], float(a.get("start", 0.0)), float(a.get("end", 0.0))])
@@ -185,7 +333,7 @@ func asset_detail(asset_id: String) -> String:
 
 ## 清單因為沒有預聽檔而隱藏了素材時，放在清單旁的一句說明。
 func hidden_assets_note(hidden: int) -> String:
-	return "另有 %d 個素材沒有預聽檔而隱藏，補齊：python tools/audio/build_candidates.py" % hidden
+	return "%d 個素材沒有預聽檔。執行 tools/audio/setup_audition.py 產生。" % hidden
 
 
 ## 開啟「套用到遊戲」面板（蓋在整個實驗室上），列出會改的位置；回傳是否成功。
@@ -231,44 +379,5 @@ func audition_asset(asset_id: String, from := 0.0, length := 0.0) -> bool:
 	if length > 0.0 and catalog.has_preview(asset_id):
 		notify("起點 %s 秒超過預聽檔的長度（預聽檔只有原曲前 %d 秒）；套用後仍會照這個起點取" % [PlacementDoc.seconds_text(from), int(MUSIC_PREVIEW_SECONDS)])
 		return false
-	notify("沒有 %s 的預聽檔：請先執行 python tools/audio/build_candidates.py" % asset_id)
+	notify("沒有 %s 的預聽檔。執行 tools/audio/setup_audition.py 產生。" % asset_id)
 	return false
-
-
-func _build_theme() -> Theme:
-	var theme := UiKit.theme().duplicate() as Theme
-	theme.default_font_size = FONT_SIZE
-	for type in ["Button", "Label", "LineEdit", "ItemList", "OptionButton", "CheckBox", "TabContainer", "TabBar"]:
-		theme.set_font_size(&"font_size", type, FONT_SIZE)
-	_style_splits(theme)
-	return theme
-
-
-## 分隔線：加粗、上色並畫三個點，一眼看得出可以拖。
-func _style_splits(theme: Theme) -> void:
-	var bar := StyleBoxFlat.new()
-	bar.bg_color = Color(Palette.CYAN, 0.18)
-	bar.set_corner_radius_all(3)
-	for type in ["SplitContainer", "HSplitContainer", "VSplitContainer"]:
-		theme.set_constant(&"separation", type, SPLIT_SEPARATION)
-		theme.set_constant(&"minimum_grab_thickness", type, SPLIT_SEPARATION)
-		theme.set_stylebox(&"split_bar_background", type, bar)
-	var tall := _grip_icon(true)
-	var wide := _grip_icon(false)
-	for type in ["SplitContainer", "HSplitContainer"]:
-		theme.set_icon(&"grabber", type, tall)
-		theme.set_icon(&"h_grabber", type, tall)
-	theme.set_icon(&"v_grabber", "SplitContainer", wide)
-	theme.set_icon(&"grabber", "VSplitContainer", wide)
-	theme.set_icon(&"v_grabber", "VSplitContainer", wide)
-
-
-## 三個點排成的抓把圖示；vertical 是左右分隔用的直條。
-func _grip_icon(vertical: bool) -> ImageTexture:
-	var image := Image.create(SPLIT_SEPARATION, SPLIT_SEPARATION * 3, false, Image.FORMAT_RGBA8) if vertical else Image.create(SPLIT_SEPARATION * 3, SPLIT_SEPARATION, false, Image.FORMAT_RGBA8)
-	var length := maxi(image.get_width(), image.get_height())
-	for i in 3:
-		var center := length / 2 + (i - 1) * 8
-		var rect := Rect2i(SPLIT_SEPARATION / 2 - 2, center - 2, 4, 4) if vertical else Rect2i(center - 2, SPLIT_SEPARATION / 2 - 2, 4, 4)
-		image.fill_rect(rect, Palette.CYAN)
-	return ImageTexture.create_from_image(image)

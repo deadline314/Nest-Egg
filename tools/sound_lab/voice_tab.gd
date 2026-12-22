@@ -34,10 +34,10 @@ func _ready() -> void:
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_theme_constant_override(&"separation", 6)
 	add_child(box)
-	box.add_child(_heading("角色說話：每個角色的聲音數字（基頻 Hz／音域 半音／速度倍率／共振峰倍率／氣聲／機器感）"))
+	box.add_child(_heading("角色的聲音"))
 	_list = ItemList.new()
-	_list.custom_minimum_size = Vector2(0, 230)
-	_list.tooltip_text = "雙擊一個角色：只輪播他的句子"
+	_list.custom_minimum_size = Vector2(0, 264)
+	_list.tooltip_text = "雙擊聽這個角色說話"
 	_list.item_activated.connect(func(i: int) -> void: play_speaker(str(_list.get_item_metadata(i))))
 	box.add_child(_list)
 	for id in speakers():
@@ -48,9 +48,9 @@ func _ready() -> void:
 		_list.set_item_metadata(_list.item_count - 1, id)
 	var row := HBoxContainer.new()
 	box.add_child(row)
-	row.add_child(_button("▶ 自動輪播", start, "從第一句開始，每個角色兩三句輪流說"))
-	row.add_child(_button("⏭ 下一句", next_line, "直接換下一句"))
-	row.add_child(_button("■ 停止", stop, "停止輪播"))
+	row.add_child(SoundLabTheme.button("▶ 自動輪播", start, "從第一句開始輪流播", SoundLabTheme.PRIMARY))
+	row.add_child(_button("下一句", next_line, "換下一句"))
+	row.add_child(_button("停止", stop, "停止輪播"))
 	var stage := PanelContainer.new()
 	stage.custom_minimum_size = Vector2(0, 96)
 	box.add_child(stage)

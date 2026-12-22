@@ -5,7 +5,7 @@ extends Control
 ## 有警告的位置（例如武器射擊音效只挑了一個素材，音訊測試會失敗）預設不勾，要用的話自己勾。
 
 const POLL_INTERVAL := 0.5
-const INTRO := "把位置清單裡你挑的「預計使用」換進遊戲：改寫加工清單、重建全部音訊檔與音效庫、授權登記，並更新「遊戲現在用」。手動放入有勾的位置與沒變的位置不會動。"
+const INTRO := "勾選要換進遊戲的位置。"
 const NEXT_STEPS := "接下來：切回 Godot 編輯器等它匯入新的音訊檔，重開實驗室才聽得到；跑一下音訊測試；再提交（改動在 audio/、data/audio、assets_src/audio、design/16-audio）。"
 
 var lab: SoundLab
@@ -46,19 +46,14 @@ func _ready() -> void:
 	panel.add_child(box)
 	var header := HBoxContainer.new()
 	box.add_child(header)
-	var title := Label.new()
-	title.text = "套用到遊戲"
+	var title := SoundLabTheme.heading("套用到遊戲")
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.add_theme_color_override(&"font_color", Palette.CYAN)
 	header.add_child(title)
-	header.add_child(_button("關閉", close, "關閉（套用進行中不能關；Esc 也可以）"))
-	var intro := Label.new()
-	intro.text = INTRO
-	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	box.add_child(intro)
+	header.add_child(_button("關閉", close, "關閉，或按 Esc"))
+	box.add_child(SoundLabTheme.paragraph(INTRO))
 	var pick_row := HBoxContainer.new()
 	box.add_child(pick_row)
-	pick_row.add_child(_button("全選", func() -> void: set_all(true), "勾選所有位置（包含有警告的）"))
+	pick_row.add_child(_button("全選", func() -> void: set_all(true), "勾選所有位置，有警告的也勾"))
 	pick_row.add_child(_button("全不選", func() -> void: set_all(false), "取消所有勾選"))
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -69,10 +64,11 @@ func _ready() -> void:
 	scroll.add_child(_rows)
 	_problems = Label.new()
 	_problems.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_problems.add_theme_color_override(&"font_color", Color(1.0, 0.8, 0.3))
+	_problems.add_theme_color_override(&"font_color", UiStyle.color(&"objective"))
 	_problems.tooltip_text = "工具發現的問題（看不懂的編號、素材目錄沒有的編號…）；這些位置不會套用"
 	box.add_child(_problems)
-	_apply_button = _button("套用", request_apply, "先出確認，確認後才開始套用")
+	_apply_button = SoundLabTheme.button("套用", request_apply, "先確認一次再套用", SoundLabTheme.PRIMARY)
+	_apply_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_apply_button.disabled = true
 	box.add_child(_apply_button)
 	_confirm_box = VBoxContainer.new()
@@ -83,7 +79,7 @@ func _ready() -> void:
 	_confirm_box.add_child(_confirm_label)
 	var confirm_row := HBoxContainer.new()
 	_confirm_box.add_child(confirm_row)
-	confirm_row.add_child(_button("確認套用", func() -> void: confirm_apply(), "開始套用；要重建全部音訊，約一到三分鐘，期間不能操作實驗室"))
+	confirm_row.add_child(SoundLabTheme.button("確認套用", func() -> void: confirm_apply(), "開始套用，約一到三分鐘", SoundLabTheme.PRIMARY))
 	confirm_row.add_child(_button("取消", cancel_apply, "不套用，什麼都不改"))
 	_status = Label.new()
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -94,11 +90,7 @@ func _ready() -> void:
 
 
 func _button(text: String, action: Callable, tip: String) -> Button:
-	var button := Button.new()
-	button.text = text
-	button.tooltip_text = tip
-	button.pressed.connect(action)
-	return button
+	return SoundLabTheme.button(text, action, tip)
 
 
 # ---------------------------------------------------------------------------
@@ -147,7 +139,7 @@ func _show_changes() -> void:
 			var label := Label.new()
 			label.text = "　　⚠ %s" % warning
 			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			label.add_theme_color_override(&"font_color", Color(1.0, 0.8, 0.3))
+			label.add_theme_color_override(&"font_color", UiStyle.color(&"objective"))
 			label.tooltip_text = "這個位置的警告"
 			_rows.add_child(label)
 	if _changes.is_empty():
@@ -156,7 +148,7 @@ func _show_changes() -> void:
 		none.tooltip_text = "沒有可套用的位置"
 		_rows.add_child(none)
 	_update_button()
-	_set_status("勾選要套用的位置，按「套用」。" if not _changes.is_empty() else "")
+	_set_status("")
 
 
 func checked_slots() -> PackedStringArray:

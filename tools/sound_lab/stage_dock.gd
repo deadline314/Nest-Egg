@@ -1,6 +1,6 @@
 class_name SoundLabStageDock
 extends VBoxContainer
-## 實驗室右側的畫面舞台：遊戲真實畫面、目前情境、速度、實際響了哪些聲音、換彈時間軸編輯器。
+## 實驗室右側的畫面舞台：遊戲真實畫面、目前情境、速度、實際響了哪些聲音；換彈時間軸平常收起，演換彈情境時自動打開。
 ## 其他分頁用 play_scene() 在這裡執行情境；位置分頁還能用 preview 暫時把某個位置的聲音換成備選素材。
 
 var lab: SoundLab
@@ -13,6 +13,11 @@ var _speed_slider: HSlider
 var _speed_label: Label
 var _free_play: CheckBox
 var _content: SoundLabRatioSplit
+var _view: AspectRatioContainer
+var _timeline: ScrollContainer
+var _timeline_button: Button
+## 聲音 id → 位置名稱：把響過的聲音寫成看得懂的名字。
+var _names: Dictionary[String, String] = {}
 
 
 func _init(p_lab: SoundLab) -> void:
@@ -21,70 +26,72 @@ func _init(p_lab: SoundLab) -> void:
 
 
 func _ready() -> void:
-	var head := HBoxContainer.new()
-	add_child(head)
-	head.add_child(_label("畫面舞台"))
-	head.add_child(_button("■ 停止", stop, "停止目前的情境，放開按鍵、停掉聲音"))
-	head.add_child(_button("重置場地", reset_arena, "清掉敵人與靶，玩家回到起點、彈藥補滿"))
-	_free_play = CheckBox.new()
-	_free_play.text = "自己操作"
-	_free_play.tooltip_text = "打勾 = 鍵盤與滑鼠直接控制舞台裡的玩家（照遊戲的按鍵）；沒打勾時點實驗室的按鈕不會讓玩家誤開槍"
-	_free_play.toggled.connect(func(on: bool) -> void: stage.set_free_play(on))
-	head.add_child(_free_play)
+	for slot: Dictionary in lab.catalog.slots:
+		_names[str(slot["target"])] = str(slot["name"])
 	_content = SoundLabRatioSplit.new()
 	_content.vertical = true
-	_content.setup(lab.layout, "stage_rows", 0.55, "拖動調整畫面和下面換彈時間軸的高度")
+	_content.setup(lab.layout, "stage_timeline_rows", 0.62, "拖動調整換彈時間軸的高度")
 	add_child(_content)
 	var view := VBoxContainer.new()
 	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_child(view)
-	var aspect := AspectRatioContainer.new()
-	aspect.ratio = 16.0 / 9.0
-	aspect.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	aspect.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	aspect.custom_minimum_size = Vector2(0, 240)
-	aspect.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	view.add_child(aspect)
+	_view = AspectRatioContainer.new()
+	_view.ratio = 16.0 / 9.0
+	_view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	view.add_child(_view)
+	resized.connect(_fit_view)
 	stage = SoundStage.new()
 	stage.scene_started.connect(_on_scene_started)
 	stage.scene_finished.connect(_on_scene_finished)
 	stage.sound_recorded.connect(func(_id: StringName) -> void: _update_heard())
-	aspect.add_child(stage)
-	_scene_label = Label.new()
-	_scene_label.text = "還沒有執行情境：在「情境清單」或「位置與備選」分頁選一個"
-	_scene_label.tooltip_text = "目前（或最近一次）在畫面執行的情境"
+	_view.add_child(stage)
+	_scene_label = SoundLabTheme.label("按「看畫面」在這裡演一次")
+	_scene_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	view.add_child(_scene_label)
-	_tip_label = Label.new()
-	_tip_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_tip_label.tooltip_text = "這個情境做了什麼"
+	_tip_label = SoundLabTheme.paragraph("")
 	view.add_child(_tip_label)
-	_heard_label = Label.new()
-	_heard_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_heard_label.tooltip_text = "這個情境實際響過的音效（遊戲自己播出的，依第一次出現的順序）"
+	_heard_label = SoundLabTheme.paragraph("", SoundLabTheme.ink())
+	_heard_label.mouse_filter = Control.MOUSE_FILTER_STOP
 	view.add_child(_heard_label)
 	var speed := HBoxContainer.new()
 	view.add_child(speed)
-	speed.add_child(_label("速度"))
-	_speed_slider = HSlider.new()
-	_speed_slider.min_value = SoundStage.MIN_SPEED
-	_speed_slider.max_value = 1.0
-	_speed_slider.step = 0.05
+	speed.add_child(SoundLabTheme.label("速度"))
+	_speed_slider = SoundLabTheme.slider(SoundStage.MIN_SPEED, 1.0, 0.05, "拖動放慢畫面和聲音")
 	_speed_slider.value = 1.0
-	_speed_slider.custom_minimum_size = Vector2(200, 0)
-	_speed_slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_speed_slider.tooltip_text = "慢動作（0.1 到 1 倍）：動畫與聲音事件一起放慢，看聲音落在動畫的哪一格；離開實驗室會還原"
 	_speed_slider.value_changed.connect(_on_speed_changed)
 	speed.add_child(_speed_slider)
-	_speed_label = _label("1.00×")
+	_speed_label = SoundLabTheme.label("1.00×")
 	speed.add_child(_speed_label)
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.custom_minimum_size = Vector2(0, 200)
-	_content.add_child(scroll)
+	var tools := SoundLabTheme.flow(view)
+	tools.add_child(SoundLabTheme.button("停止", stop, "停止畫面和聲音"))
+	tools.add_child(SoundLabTheme.button("重置場地", reset_arena, "清掉敵人，把玩家放回起點"))
+	_timeline_button = SoundLabTheme.button("換彈時間軸", func() -> void: show_timeline(not _timeline.visible), "打開或收起換彈時間軸", SoundLabTheme.SEGMENT)
+	_timeline_button.toggle_mode = true
+	tools.add_child(_timeline_button)
+	_free_play = CheckBox.new()
+	_free_play.text = "自己操作"
+	_free_play.tooltip_text = "用遊戲的按鍵控制畫面裡的玩家"
+	_free_play.toggled.connect(func(on: bool) -> void: stage.set_free_play(on))
+	tools.add_child(_free_play)
+	_timeline = ScrollContainer.new()
+	_timeline.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_timeline.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_timeline.custom_minimum_size = Vector2(0, 160)
+	_timeline.visible = false
+	_content.add_child(_timeline)
 	reload_editor = SoundLabReloadEditor.new(lab)
 	reload_editor.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(reload_editor)
+	_timeline.add_child(reload_editor)
+
+
+## 畫面依欄寬保持 16:9，但最多佔欄高的一半多一點，下面的說明與控制項才放得下。
+func _fit_view() -> void:
+	_view.custom_minimum_size.y = roundf(minf(size.x * 9.0 / 16.0, size.y * 0.55))
+
+
+func show_timeline(on: bool) -> void:
+	_timeline.visible = on
+	_timeline_button.set_pressed_no_signal(on)
 
 
 ## 顯示或隱藏整個舞台欄；隱藏時不繪圖也不接受情境。
@@ -102,48 +109,40 @@ func _on_speed_changed(value: float) -> void:
 func play_scene(scene_id: String, preview: Dictionary = {}) -> bool:
 	var scene := stage.scenes.scene(scene_id)
 	if not scene.is_empty() and str(scene.get("action", "")) == "reload":
+		show_timeline(true)
 		reload_editor.set_weapon(str((scene.get("params", {}) as Dictionary).get("weapon", reload_editor.weapon_id)))
 	return await stage.run_scene(scene_id, preview)
 
 
 func stop() -> void:
 	stage.stop()
-	lab.notify("已停止畫面情境")
+	lab.notify("已停止。")
 
 
 func reset_arena() -> void:
 	stage.stop()
 	await stage.arena.build()
-	lab.notify("場地已重置")
+	lab.notify("場地已重置。")
 
 
 func _on_scene_started(scene_id: String) -> void:
 	var scene := stage.scenes.scene(scene_id)
-	_scene_label.text = "執行中：%s" % str(scene.get("name", scene_id))
+	_scene_label.text = "正在演：%s" % str(scene.get("name", scene_id))
 	_tip_label.text = str(scene.get("tip", ""))
 	_update_heard()
 
 
 func _on_scene_finished(scene_id: String) -> void:
 	var scene := stage.scenes.scene(scene_id)
-	_scene_label.text = "完成：%s" % str(scene.get("name", scene_id))
+	_scene_label.text = "演完了：%s" % str(scene.get("name", scene_id))
 	_update_heard()
 
 
+## 這次實際響過的聲音（遊戲自己播出的，依第一次出現的順序）；編號放在滑鼠說明裡。
 func _update_heard() -> void:
 	var heard := stage.recorded_unique()
-	_heard_label.text = "實際響了：%s" % (", ".join(heard) if not heard.is_empty() else "（還沒有）")
-
-
-func _label(text: String) -> Label:
-	var label := Label.new()
-	label.text = text
-	return label
-
-
-func _button(text: String, action: Callable, tip: String) -> Button:
-	var button := Button.new()
-	button.text = text
-	button.tooltip_text = tip
-	button.pressed.connect(action)
-	return button
+	var names := PackedStringArray()
+	for id in heard:
+		names.append(_names.get(id, id))
+	_heard_label.text = "響過：%s" % "、".join(names) if not heard.is_empty() else ""
+	_heard_label.tooltip_text = "\n".join(heard)

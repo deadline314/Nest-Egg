@@ -4,6 +4,10 @@ extends ScrollContainer
 ## 每個按鈕旁顯示實際解析到的音效名稱與來源（檔案或合成音）。
 
 const STEP_INTERVAL := 0.32
+const KIND_NAMES := {"hurt": "受傷", "hurt_heavy": "重傷", "low_health": "血量低", "death": "死亡", "attack": "攻擊", "telegraph": "攻擊預兆", "alert": "發現玩家"}
+const MELEE_NAMES := {"light_1": "輕攻擊一", "light_2": "輕攻擊二", "heavy": "重攻擊"}
+const MATERIAL_NAMES := {"generic": "一般", "flesh": "肉體", "armor": "護甲", "metal": "金屬", "glass": "玻璃", "wood": "木頭", "concrete": "水泥", "energy": "能量",
+	"player": "玩家", "ricochet": "跳彈", "weak": "弱點", "wet": "濕地", "water": "水", "dirt": "泥土", "grate": "鐵網", "cloth": "布", "tile": "磁磚", "carpet": "地毯", "rubber": "橡膠"}
 
 var lab: SoundLab
 var _result: Label
@@ -23,58 +27,50 @@ func _init(p_lab: SoundLab) -> void:
 func _ready() -> void:
 	var box := VBoxContainer.new()
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_theme_constant_override(&"separation", 10)
 	add_child(box)
-	_result = Label.new()
-	_result.tooltip_text = "最近一次播放實際解析到的音效或事件，以及它是用檔案還是合成音"
-	box.add_child(_result)
-
-	box.add_child(_heading("角色（換角色聽受擊、死亡、開火、預兆、警戒）"))
-	_character = _option(box, "角色", _character_ids(), "玩家或任何一種敵人")
-	var row := HBoxContainer.new()
-	box.add_child(row)
+	var row := _section(box, "角色")
+	_character = _option(row, "", _character_ids(), "選玩家或敵人", _character_names())
 	for kind in CharacterSounds.KINDS:
-		row.add_child(_button(kind, func() -> void: play_character(_selected(_character), StringName(kind)), "播放這個角色的「%s」" % kind))
+		row.add_child(_button(KIND_NAMES.get(str(kind), str(kind)), func() -> void: play_character(_selected(_character), StringName(kind)), "播這個角色的聲音"))
 
-	box.add_child(_heading("武器（換武器聽射擊、換彈、空槍、換槍、近戰）"))
-	_weapon = _option(box, "武器", _weapon_ids(), "任何一把玩家武器")
-	row = HBoxContainer.new()
-	box.add_child(row)
-	row.add_child(_button("射擊 ×1", func() -> void: play_weapon_fire(_selected(_weapon), 1), "播放一發"))
-	row.add_child(_button("連發 ×8", func() -> void: play_weapon_fire(_selected(_weapon), 8), "依這把武器的射速連續播放 8 發，聽變體輪播與重疊"))
-	_fire_rate = _option(row, "射速倍率", PackedStringArray(["1", "1.25", "1.5", "2"]), "模擬射速加快（超頻、射速升級）：音效跟著加快、音高不變，連發的間隔也跟著縮短")
-	row.add_child(_button("換彈整段", func() -> void: play_weapon_reload(_selected(_weapon)), "開始、中段、完成依序播放"))
-	row.add_child(_button("空槍", func() -> void: play_weapon_kind(_selected(_weapon), &"empty"), "彈匣空了還扣扳機"))
-	row.add_child(_button("換槍", func() -> void: play_weapon_kind(_selected(_weapon), &"equip"), "切換到這把武器"))
-	row = HBoxContainer.new()
-	box.add_child(row)
+	row = _section(box, "武器")
+	_weapon = _option(row, "", _weapon_ids(), "選一把武器", _weapon_names())
+	row.add_child(_button("射擊", func() -> void: play_weapon_fire(_selected(_weapon), 1), "播一發"))
+	row.add_child(_button("連發八次", func() -> void: play_weapon_fire(_selected(_weapon), 8), "依射速連播八發"))
+	row.add_child(_button("換彈", func() -> void: play_weapon_reload(_selected(_weapon)), "播整段換彈"))
+	row.add_child(_button("空槍", func() -> void: play_weapon_kind(_selected(_weapon), &"empty"), "播彈匣空了扣扳機的聲音"))
+	row.add_child(_button("換槍", func() -> void: play_weapon_kind(_selected(_weapon), &"equip"), "播切換到這把武器的聲音"))
+	_fire_rate = _option(row, "射速", PackedStringArray(["1", "1.25", "1.5", "2"]), "選射速倍率")
+
+	row = _section(box, "近戰")
 	for attack_id: Variant in MeleeData.combo():
-		row.add_child(_button("近戰：%s" % attack_id, func() -> void: play_melee(str(attack_id)), "播放這一招的揮擊聲與命中聲"))
+		row.add_child(_button(MELEE_NAMES.get(str(attack_id), str(attack_id)), func() -> void: play_melee(str(attack_id)), "播這一招的揮擊和命中"))
 
-	box.add_child(_heading("命中與材質"))
-	_material = _option(box, "材質", _material_ids(), "子彈打到的東西")
-	row = HBoxContainer.new()
-	box.add_child(row)
-	row.add_child(_button("命中這個材質", func() -> void: play_material(_selected(_material)), "播放這個材質的命中聲"))
+	row = _section(box, "命中")
+	_material = _option(row, "", _material_ids(), "選打到的材質", MATERIAL_NAMES)
+	row.add_child(_button("打中材質", func() -> void: play_material(_selected(_material)), "播打中這個材質的聲音"))
 	for entry: Array in [["擊殺", &"kill_enemy"], ["子彈命中", &"impact_bullet"], ["雷射命中", &"impact_laser"], ["軌道砲命中", &"impact_rail"], ["弱點", &"hit_weak"], ["清場", &"clear_out"]]:
-		row.add_child(_button(entry[0], func() -> void: play_named(entry[1]), "播放聲音事件「%s」" % entry[1]))
-	row = HBoxContainer.new()
-	box.add_child(row)
-	for entry: Array in [["玩家格擋", &"player_block"], ["完美格擋", &"parry"], ["破防", &"guard_break"], ["大爆炸", &"explosion"], ["小爆炸", &"explosion_small"], ["終結技", &"finisher"]]:
-		row.add_child(_button(entry[0], func() -> void: play_named(entry[1]), "播放「%s」" % entry[1]))
+		row.add_child(_button(entry[0], func() -> void: play_named(entry[1]), "播「%s」" % entry[0]))
 
-	box.add_child(_heading("腳步與落地（依地面種類）"))
-	_surface = _option(box, "地面", PackedStringArray(Footsteps.surfaces().map(func(s: Variant) -> String: return str(s))), "選擇腳下的地面種類")
-	row = HBoxContainer.new()
-	box.add_child(row)
-	row.add_child(_button("走路 ×6", func() -> void: play_footsteps(_selected(_surface), 6), "依走路的節奏播放六步"))
-	row.add_child(_button("落地", func() -> void: play_land(_selected(_surface)), "從高處落地"))
+	row = _section(box, "防禦與爆炸")
+	for entry: Array in [["格擋", &"player_block"], ["完美格擋", &"parry"], ["破防", &"guard_break"], ["大爆炸", &"explosion"], ["小爆炸", &"explosion_small"], ["終結技", &"finisher"]]:
+		row.add_child(_button(entry[0], func() -> void: play_named(entry[1]), "播「%s」" % entry[0]))
 
-	box.add_child(_heading("任何一個音效或聲音事件"))
+	row = _section(box, "腳步")
+	_surface = _option(row, "", PackedStringArray(Footsteps.surfaces().map(func(s: Variant) -> String: return str(s))), "選腳下的地面", MATERIAL_NAMES)
+	row.add_child(_button("走六步", func() -> void: play_footsteps(_selected(_surface), 6), "播六步"))
+	row.add_child(_button("落地", func() -> void: play_land(_selected(_surface)), "播從高處落地"))
+
+	row = _section(box, "任何聲音")
 	var all_names := PackedStringArray(Sfx.sound_ids())
 	for event: Variant in Sfx.event_ids():
 		all_names.append("事件：" + str(event))
-	_any_sound = _option(box, "名稱", all_names, "音效庫與合成音的所有 id，以及聲音事件")
-	box.add_child(_button("播放", func() -> void: play_named(StringName(_selected(_any_sound).trim_prefix("事件："))), "播放選中的音效或事件；連按聽變體"))
+	_any_sound = _option(row, "", all_names, "選一個音效或聲音事件")
+	row.add_child(_button("播放", func() -> void: play_named(StringName(_selected(_any_sound).trim_prefix("事件："))), "播選中的聲音"))
+	box.add_child(SoundLabTheme.rule())
+	_result = SoundLabTheme.paragraph("", SoundLabTheme.ink(), SoundLabTheme.BODY)
+	box.add_child(_result)
 
 
 # ---------------------------------------------------------------------------
@@ -171,7 +167,7 @@ func play_land(surface: String) -> void:
 func _report(label: String, name: StringName) -> void:
 	var source := ""
 	if name == &"":
-		source = "（這個動作刻意不發聲或找不到）"
+		source = "（沒有聲音）"
 	elif Sfx.has_event(name):
 		source = "（聲音事件）"
 	else:
@@ -214,34 +210,56 @@ func _file_ids(dir: String) -> PackedStringArray:
 
 
 func _selected(option: OptionButton) -> String:
-	return option.get_item_text(option.selected) if option.item_count > 0 else ""
+	return str(option.get_item_metadata(option.selected)) if option.item_count > 0 else ""
 
 
-func _option(parent: Control, title: String, items: PackedStringArray, tip: String) -> OptionButton:
+func _character_names() -> Dictionary:
+	var names := {"player": "玩家"}
+	for id in _file_ids("res://data/enemies"):
+		names[id] = (load("res://data/enemies/%s.tres" % id) as EnemyData).display_name
+	return names
+
+
+func _weapon_names() -> Dictionary:
+	var names := {}
+	for id in _weapon_ids():
+		names[id] = _load_weapon(id).display_name
+	return names
+
+
+## 一種聲音一排：左邊是名稱，右邊是選項與按鈕，放不下就換行。
+func _section(parent: Control, title: String) -> HFlowContainer:
 	var row := HBoxContainer.new()
-	var label := Label.new()
-	label.text = title
+	parent.add_child(row)
+	var label := SoundLabTheme.section(title)
+	label.custom_minimum_size = Vector2(100, 34)
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(label)
+	var flow := SoundLabTheme.flow(row)
+	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return flow
+
+
+## 下拉選單；names 把編號換成看得懂的名稱，編號留在 metadata 與滑鼠說明。
+func _option(parent: Control, title: String, items: PackedStringArray, tip: String, names := {}) -> OptionButton:
+	if not title.is_empty():
+		var label := SoundLabTheme.label(title)
+		label.custom_minimum_size = Vector2(0, 34)
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		parent.add_child(label)
 	var option := OptionButton.new()
 	option.tooltip_text = tip
-	option.custom_minimum_size = Vector2(260, 0) if items.size() > 4 else Vector2(80, 0)
+	option.fit_to_longest_item = false
+	option.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	option.custom_minimum_size = Vector2(210, 0) if items.size() > 4 else Vector2(80, 0)
 	for item in items:
-		option.add_item(item)
-	row.add_child(option)
-	parent.add_child(row)
+		option.add_item(str(names.get(item, item)))
+		option.set_item_metadata(option.item_count - 1, item)
+		option.set_item_tooltip(option.item_count - 1, item)
+	parent.add_child(option)
 	return option
 
 
 func _button(text: String, action: Callable, tip: String) -> Button:
-	var button := Button.new()
-	button.text = text
-	button.tooltip_text = tip
-	button.pressed.connect(action)
-	return button
-
-
-func _heading(text: String) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.add_theme_color_override(&"font_color", Palette.CYAN)
-	return label
+	return SoundLabTheme.button(text, action, tip)

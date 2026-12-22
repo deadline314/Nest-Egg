@@ -139,6 +139,7 @@ func _lab() -> void:
 	var lab := SoundLab.new()
 	lab.stage_enabled = false
 	lab.layout_path = "user://audition-layout.cfg"
+	lab.review_path = "user://audition-review.json"
 	add_child(lab)
 	await _wait(0.5)
 	var shown := {}

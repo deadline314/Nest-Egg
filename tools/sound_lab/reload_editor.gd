@@ -7,6 +7,8 @@ extends VBoxContainer
 
 const KIND_LABELS := {"reload_start": "開始", "reload_mid": "中段", "reload_done": "完成", "empty": "空槍", "equip": "換槍"}
 const CUSTOM := "指定音效"
+const PRESET_TWO := [{"at": 0.0, "kind": "reload_start", "volume_db": -4.0}, {"at": 0.7, "kind": "reload_done", "volume_db": -3.0}]
+const PRESET_ONE := [{"at": 0.0, "kind": "reload_start", "volume_db": -3.0}]
 const MAX_ROWS := ReloadCues.MAX_CUES
 
 var lab: SoundLab
@@ -23,6 +25,8 @@ var _warning: Label
 var _rows: VBoxContainer
 var _duration := 1.0
 var _building := false
+## 每一段的時間欄位，拖動標記時同步數字。
+var _at_spins: Array[SpinBox] = []
 
 
 func _init(p_lab: SoundLab) -> void:
@@ -32,41 +36,35 @@ func _init(p_lab: SoundLab) -> void:
 func _ready() -> void:
 	var head := HBoxContainer.new()
 	add_child(head)
-	head.add_child(_label("換彈聲音時間軸"))
 	_weapon_option = OptionButton.new()
-	_weapon_option.tooltip_text = "要編輯哪一把武器的換彈聲音；有彈匣的武器才有換彈"
+	_weapon_option.tooltip_text = "選要編輯的武器"
 	for id in _reloadable_weapons():
-		_weapon_option.add_item(id)
-	_weapon_option.item_selected.connect(func(i: int) -> void: set_weapon(_weapon_option.get_item_text(i)))
+		_weapon_option.add_item((load(LabArena.WEAPON_DIR + id + ".tres") as WeaponData).display_name)
+		_weapon_option.set_item_metadata(_weapon_option.item_count - 1, id)
+	_weapon_option.item_selected.connect(func(i: int) -> void: set_weapon(str(_weapon_option.get_item_metadata(i))))
 	head.add_child(_weapon_option)
-	_info = Label.new()
-	_info.tooltip_text = "這把武器的換彈長度，以及資料是不是還沒存"
+	_info = SoundLabTheme.paragraph("")
+	_info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(_info)
 	view = SoundLabTimelineView.new()
 	view.cue_dragged.connect(_on_cue_dragged)
 	view.cue_picked.connect(func(_i: int) -> void: pass)
 	add_child(view)
-	_warning = Label.new()
-	_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_warning.tooltip_text = "時間軸的提醒：聲音比動畫長或短、資料有錯誤等"
+	_warning = SoundLabTheme.paragraph("")
 	add_child(_warning)
 	_rows = VBoxContainer.new()
 	add_child(_rows)
-	var actions := HBoxContainer.new()
-	add_child(actions)
-	actions.add_child(_button("＋ 新增一段", _add_cue, "在時間軸中間新增一段聲音"))
-	actions.add_child(_button("三段（原本）", func() -> void: _apply_preset(ReloadCues.FALLBACK), "開始、中段、完成三段"))
-	actions.add_child(_button("兩段", func() -> void: _apply_preset([{"at": 0.0, "kind": "reload_start", "volume_db": -4.0}, {"at": 0.7, "kind": "reload_done", "volume_db": -3.0}]), "開始與完成兩段"))
-	actions.add_child(_button("一段", func() -> void: _apply_preset([{"at": 0.0, "kind": "reload_start", "volume_db": -3.0}]), "整段只用一個聲音：只在換彈開始播一次，之後把它的聲音改成適合整段的音效"))
-	actions.add_child(_button("無聲", func() -> void: _apply_preset([]), "換彈不發聲"))
-	var io := HBoxContainer.new()
-	add_child(io)
-	io.add_child(_button("▶ 在畫面換彈", play_in_stage, "在上面的畫面讓玩家用這把武器換彈，聲音依這份時間軸播出"))
-	io.add_child(_button("預覽差異", func() -> void: save(true), "列出和資料檔不同的地方，不寫入"))
-	io.add_child(_button("儲存", func() -> void: save(false), "驗證通過後寫回 weapon_sounds.json（先備份成 .bak）"))
-	io.add_child(_button("放棄修改", revert, "還原成資料檔裡的設定"))
+	var actions := SoundLabTheme.flow(self)
+	actions.add_child(_button("加一段", _add_cue, "在中間加一段聲音"))
+	for preset: Array in [["三段", ReloadCues.FALLBACK, "改成開始、中段、完成"], ["兩段", PRESET_TWO, "改成開始和完成"], ["一段", PRESET_ONE, "只在開始播一次"], ["無聲", [], "換彈不發聲"]]:
+		actions.add_child(SoundLabTheme.button(preset[0], func() -> void: _apply_preset(preset[1]), preset[2], SoundLabTheme.SEGMENT))
+	var io := SoundLabTheme.flow(self)
+	io.add_child(_button("▶ 換彈一次", play_in_stage, "用這份時間軸在畫面裡換彈"))
+	io.add_child(_button("看差異", func() -> void: save(true), "列出和資料檔不同的地方"))
+	io.add_child(_button("儲存", func() -> void: save(false), "寫進資料檔"))
+	io.add_child(_button("還原", revert, "改回資料檔的設定"))
 	if _weapon_option.item_count > 0:
-		set_weapon(_weapon_option.get_item_text(0))
+		set_weapon(str(_weapon_option.get_item_metadata(0)))
 
 
 func _process(_delta: float) -> void:
@@ -92,7 +90,7 @@ func _reloadable_weapons() -> PackedStringArray:
 func set_weapon(id: String) -> void:
 	weapon_id = id
 	for i in _weapon_option.item_count:
-		if _weapon_option.get_item_text(i) == id:
+		if str(_weapon_option.get_item_metadata(i)) == id:
 			_weapon_option.select(i)
 	var path := LabArena.WEAPON_DIR + id + ".tres"
 	var weapon := load(path) as WeaponData if ResourceLoader.exists(path) else null
@@ -108,6 +106,7 @@ func _rebuild_rows() -> void:
 	_building = true
 	for child in _rows.get_children():
 		child.queue_free()
+	_at_spins.clear()
 	for i in cues.size():
 		_rows.add_child(_make_row(i))
 	_building = false
@@ -115,8 +114,11 @@ func _rebuild_rows() -> void:
 
 func _make_row(index: int) -> Control:
 	var cue: Dictionary = cues[index]
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override(&"separation", 4)
 	var row := HBoxContainer.new()
-	row.add_child(_label("%d" % (index + 1)))
+	row.add_theme_constant_override(&"separation", 4)
+	box.add_child(row)
 	var at := SpinBox.new()
 	at.min_value = 0.0
 	at.max_value = 100.0
@@ -124,9 +126,10 @@ func _make_row(index: int) -> Control:
 	at.suffix = "%"
 	at.custom_minimum_size = Vector2(80, 0)
 	at.value = float(cue.get("at", 0.0)) * 100.0
-	at.tooltip_text = "這個聲音落在換彈動畫的哪個位置（0% 開始、100% 完成）"
+	at.tooltip_text = "這一段在換彈動畫的哪個位置"
 	at.value_changed.connect(func(v: float) -> void: _edit(index, "at", v / 100.0))
 	row.add_child(at)
+	_at_spins.append(at)
 	var kind := OptionButton.new()
 	for key: String in KIND_LABELS.keys():
 		kind.add_item(KIND_LABELS[key])
@@ -135,23 +138,25 @@ func _make_row(index: int) -> Control:
 	kind.add_item(CUSTOM)
 	kind.set_item_metadata(kind.item_count - 1, "")
 	kind.custom_minimum_size = Vector2(96, 0)
-	kind.tooltip_text = "播這把武器自己的哪一個操作聲（開始／中段／完成／空槍／換槍，每把武器各有自己的聲音），或改成指定任何一個音效"
+	kind.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	kind.tooltip_text = "選這一段用哪個聲音"
 	var current_kind := str(cue.get("kind", ""))
 	kind.select(kind.item_count - 1 if current_kind.is_empty() else maxi(0, KIND_LABELS.keys().find(current_kind)))
 	row.add_child(kind)
 	var sound := LineEdit.new()
-	sound.custom_minimum_size = Vector2(120, 0)
+	sound.visible = current_kind.is_empty()
 	sound.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sound.placeholder_text = "音效或聲音事件名稱"
+	sound.placeholder_text = "例如 reload_start_heavy"
 	sound.text = str(cue.get("sound", ""))
 	sound.editable = current_kind.is_empty()
-	sound.tooltip_text = "選了「指定音效」時，填音效庫裡的名稱（例如 reload_start_heavy）；按 Enter 套用"
+	sound.tooltip_text = "輸入音效或聲音事件的名稱，按 Enter"
 	sound.text_submitted.connect(func(t: String) -> void: _edit(index, "sound", t.strip_edges()))
 	sound.focus_exited.connect(func() -> void: _edit(index, "sound", sound.text.strip_edges()))
-	row.add_child(sound)
+	box.add_child(sound)
 	kind.item_selected.connect(func(i: int) -> void:
 		var picked := str(kind.get_item_metadata(i))
 		sound.editable = picked.is_empty()
+		sound.visible = picked.is_empty()
 		_edit(index, "kind", picked))
 	var volume := SpinBox.new()
 	volume.min_value = ReloadCues.VOLUME_RANGE.x
@@ -160,12 +165,12 @@ func _make_row(index: int) -> Control:
 	volume.suffix = "dB"
 	volume.custom_minimum_size = Vector2(84, 0)
 	volume.value = float(cue.get("volume_db", 0.0))
-	volume.tooltip_text = "這個聲音的音量（dB），0 是原本大小"
+	volume.tooltip_text = "這一段的音量"
 	volume.value_changed.connect(func(v: float) -> void: _edit(index, "volume_db", v))
 	row.add_child(volume)
-	row.add_child(_button("▶", func() -> void: preview_cue(index), "單獨播這一段的聲音"))
+	row.add_child(_button("▶", func() -> void: preview_cue(index), "播這一段"))
 	row.add_child(_button("✕", func() -> void: remove_cue(index), "刪掉這一段"))
-	return row
+	return box
 
 
 # ---------------------------------------------------------------------------
@@ -223,8 +228,8 @@ func _on_cue_dragged(index: int, at: float) -> void:
 	if index >= 0 and index < cues.size():
 		cues[index]["at"] = at
 		_commit(_rows.get_child_count() != cues.size())
-		if index < _rows.get_child_count():
-			((_rows.get_child(index) as HBoxContainer).get_child(1) as SpinBox).set_value_no_signal(at * 100.0)
+		if index < _at_spins.size():
+			_at_spins[index].set_value_no_signal(at * 100.0)
 
 
 ## 把目前編輯的時間軸交給遊戲（驗證通過才套用）；rebuild 為 true 時重畫列表。
@@ -301,7 +306,7 @@ func _refresh(errors := PackedStringArray()) -> void:
 		var name := ReloadCues.sound_of(StringName(weapon_id), cue)
 		var length := Sfx.sound_length(name) if name != &"" else 0.0
 		var label: String = KIND_LABELS.get(String(cue.kind), "") if cue.kind != &"" else String(cue.sound)
-		drawn.append({"at": cue.at, "label": "%s %s" % [label, name if cue.kind != &"" else ""], "length": length})
+		drawn.append({"at": cue.at, "label": label, "length": length})
 		if name == &"":
 			notes.append("第 %d 段找不到聲音，會是靜音" % (i + 1))
 		elif cue.at < 0.98 and cue.at * _duration + length > _duration + 0.001:
@@ -313,23 +318,13 @@ func _refresh(errors := PackedStringArray()) -> void:
 	if parsed.is_empty():
 		notes.append("沒有任何聲音：換彈不發聲")
 	view.set_cues(drawn, _duration)
-	_info.text = "換彈 %.2f 秒　%s" % [_duration, "（有未儲存的修改）" if dirty else "（與資料檔相同）"]
+	_info.text = "換彈 %.2f 秒%s" % [_duration, "　改過，還沒存" if dirty else ""]
 	var lines := PackedStringArray()
 	lines.append_array(errors)
 	lines.append_array(notes)
 	_warning.text = "\n".join(lines)
-	_warning.add_theme_color_override(&"font_color", Color(1.0, 0.5, 0.4) if not errors.is_empty() else Color(0.95, 0.75, 0.35))
-
-
-func _label(text: String) -> Label:
-	var label := Label.new()
-	label.text = text
-	return label
+	_warning.add_theme_color_override(&"font_color", UiStyle.color(&"danger") if not errors.is_empty() else UiStyle.color(&"objective"))
 
 
 func _button(text: String, action: Callable, tip: String) -> Button:
-	var button := Button.new()
-	button.text = text
-	button.tooltip_text = tip
-	button.pressed.connect(action)
-	return button
+	return SoundLabTheme.button(text, action, tip)

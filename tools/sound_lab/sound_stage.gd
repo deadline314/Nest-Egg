@@ -91,7 +91,7 @@ func wait_ready() -> void:
 		await get_tree().process_frame
 
 
-## 執行一個情境。preview：{音效 id: 預聽串流}，這次執行期間暫時取代那些音效（備選素材試聽），結束或取消後還原。
+## 執行一個情境。preview：{音效 id: 預聽串流、一組串流，或 {streams, volume_db}}，這次執行期間暫時取代那些音效（備選素材試聽），結束或取消後還原。
 ## 回傳是否完整跑完（被新的情境取代、被停止或找不到情境回傳 false）。
 func run_scene(scene_id: String, preview: Dictionary = {}) -> bool:
 	var scene := scenes.scene(scene_id)
@@ -115,7 +115,11 @@ func run_action(action: String, params: Dictionary, label: String, preview: Dict
 	recorded.clear()
 	Sfx.clear_previews()
 	for id: Variant in preview.keys():
-		Sfx.set_preview(StringName(str(id)), preview[id])
+		var entry: Variant = preview[id]
+		if entry is Dictionary:
+			Sfx.set_preview(StringName(str(id)), entry["streams"], float(entry["volume_db"]))
+		else:
+			Sfx.set_preview(StringName(str(id)), entry)
 	scene_started.emit(label)
 	await actions.run(action, params, label)
 	if run_id != _run_serial:

@@ -115,6 +115,7 @@ func _test_panel() -> void:
 	lab.doc_path = COPY_PATH
 	lab.stage_enabled = false
 	lab.layout_path = LAYOUT_PATH
+	lab.review_path = "user://test_audio_apply_panel_review.json"
 	var fake := FakeRunner.new()
 	lab.apply_runner = fake
 	runner.get_tree().root.add_child(lab)

@@ -18,39 +18,42 @@ func _ready() -> void:
 	var box := VBoxContainer.new()
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_child(box)
+	box.add_theme_constant_override(&"separation", 14)
 	for entry in Settings.AUDIO_BUSES:
 		var bus: StringName = entry["bus"]
 		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 16)
 		box.add_child(row)
-		var label := Label.new()
-		label.text = entry["label"]
-		label.custom_minimum_size = Vector2(90, 0)
-		label.tooltip_text = entry["tooltip"]
+		var label := SoundLabTheme.label(entry["label"])
+		label.custom_minimum_size = Vector2(80, 0)
 		row.add_child(label)
-		var slider := HSlider.new()
-		slider.min_value = 0
-		slider.max_value = 100
-		slider.step = 5
-		slider.value = roundf(Settings.get_volume(bus) * 100.0)
-		slider.custom_minimum_size = Vector2(320, 0)
-		slider.tooltip_text = "%s（和設定選單同一份）" % entry["tooltip"]
-		slider.value_changed.connect(func(v: float) -> void: Settings.set_volume(bus, v / 100.0))
+		var slider := SoundLabTheme.slider(0, 100, 5, entry["tooltip"])
+		var percent := SoundLabTheme.label("")
+		percent.custom_minimum_size = Vector2(48, 0)
+		slider.value_changed.connect(func(v: float) -> void:
+			percent.text = "%d%%" % int(v)
+			Settings.set_volume(bus, v / 100.0))
+		slider.set_value_no_signal(roundf(Settings.get_volume(bus) * 100.0))
+		percent.text = "%d%%" % int(slider.value)
 		row.add_child(slider)
+		row.add_child(percent)
 		var mute := CheckBox.new()
 		mute.text = "靜音"
-		mute.tooltip_text = "暫時靜音這條匯流排（只在實驗室裡，不存檔）"
+		mute.tooltip_text = "暫時靜音，不存檔"
 		mute.toggled.connect(func(on: bool) -> void: AudioServer.set_bus_mute(AudioServer.get_bus_index(bus), on))
 		row.add_child(mute)
 		var meter := ProgressBar.new()
 		meter.min_value = -60.0
 		meter.max_value = 0.0
 		meter.show_percentage = false
-		meter.custom_minimum_size = Vector2(240, 18)
-		meter.tooltip_text = "即時音量（dBFS）"
+		meter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		meter.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		meter.custom_minimum_size = Vector2(240, 12)
+		meter.tooltip_text = "現在的音量"
 		row.add_child(meter)
 		_meters[bus] = meter
-	_diag = Label.new()
-	_diag.tooltip_text = "發聲位使用、被丟棄的聲音、音效來源統計"
+	box.add_child(SoundLabTheme.rule())
+	_diag = SoundLabTheme.paragraph("")
 	box.add_child(_diag)
 	update_diagnostics()
 

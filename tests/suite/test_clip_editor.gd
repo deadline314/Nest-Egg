@@ -112,6 +112,7 @@ func _test_editor() -> void:
 	lab.doc_path = COPY_PATH
 	lab.stage_enabled = false
 	lab.layout_path = LAYOUT_PATH
+	lab.review_path = "user://test_audio_clip_editor_review.json"
 	var fake := FakeRunner.new()
 	lab.clip_runner = fake
 	runner.get_tree().root.add_child(lab)
@@ -239,7 +240,7 @@ func _test_editor() -> void:
 	lab.slots_tab._candidate_list.deselect_all()
 	lab.slots_tab._search_list.deselect_all()
 	lab.slots_tab._open_clip_editor()
-	check(lab.clip_editor == editor and lab.status_label.text.contains("先在下面"), "the button without a selected asset only explains")
+	check(lab.clip_editor == editor and lab.status_label.text.contains("先選要擷取"), "the button without a selected asset only explains")
 	editor.close()
 	await frames(2)
 	check(lab.clip_editor == null and not is_instance_valid(editor), "closing removes the editor")

@@ -55,11 +55,11 @@ func _ready() -> void:
 	panel.add_child(box)
 	var header := HBoxContainer.new()
 	box.add_child(header)
-	_title = Label.new()
+	_title = SoundLabTheme.heading("", 20)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_title.add_theme_color_override(&"font_color", Palette.CYAN)
+	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	header.add_child(_title)
-	header.add_child(_button("關閉", close, "關閉擷取介面（不會寫任何檔案；Esc 也可以）"))
+	header.add_child(_button("關閉", close, "關閉，或按 Esc"))
 	_details = Label.new()
 	_details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(_details)
@@ -69,50 +69,50 @@ func _ready() -> void:
 	waveform.view_changed.connect(_sync_scroll)
 	box.add_child(waveform)
 	_scroll = HScrollBar.new()
-	_scroll.tooltip_text = "拖動捲軸平移波形（放大後才有得捲）"
+	_scroll.tooltip_text = "拖動平移波形"
 	_scroll.value_changed.connect(func(value: float) -> void:
 		if not _syncing:
 			waveform.set_view(value, waveform.view_length))
 	box.add_child(_scroll)
 	var zoom_row := HBoxContainer.new()
 	box.add_child(zoom_row)
-	zoom_row.add_child(_button("放大", func() -> void: waveform.zoom(ClipWaveform.ZOOM_STEP * 1.6, _view_center()), "放大波形（滑鼠滾輪也可以）"))
+	zoom_row.add_child(_button("放大", func() -> void: waveform.zoom(ClipWaveform.ZOOM_STEP * 1.6, _view_center()), "放大波形，也可以用滾輪"))
 	zoom_row.add_child(_button("縮小", func() -> void: waveform.zoom(1.0 / (ClipWaveform.ZOOM_STEP * 1.6), _view_center()), "縮小波形"))
 	zoom_row.add_child(_button("看全部", waveform.zoom_all, "顯示整段音訊"))
-	zoom_row.add_child(_button("放大到選取範圍", _zoom_to_range, "把波形放大到剛好看到選取的範圍，方便微調邊緣"))
+	zoom_row.add_child(_button("放大到選取範圍", _zoom_to_range, "放大到只看選取的範圍"))
 	var seg_label := Label.new()
-	seg_label.text = "各段（依靜音自動找出，點一下選用）："
+	seg_label.text = "點一段選用"
 	box.add_child(seg_label)
 	_segment_row = HFlowContainer.new()
 	box.add_child(_segment_row)
 	var range_row := HBoxContainer.new()
 	box.add_child(range_row)
-	_start_spin = _spin(range_row, "起點 秒", "選取範圍的起點（秒），可以直接輸入")
-	_end_spin = _spin(range_row, "終點 秒", "選取範圍的終點（秒），可以直接輸入")
+	_start_spin = _spin(range_row, "起點（秒）", "輸入起點")
+	_end_spin = _spin(range_row, "終點（秒）", "輸入終點")
 	_length_label = Label.new()
 	_length_label.tooltip_text = "選取的時長"
 	range_row.add_child(_length_label)
 	var play_row := HBoxContainer.new()
 	box.add_child(play_row)
-	_play_button = _button("▶ 試聽選取範圍", play_selection, "播放選取的範圍（空白鍵也可以）；播放中調整範圍立刻生效")
+	_play_button = _button("▶ 試聽選取範圍", play_selection, "播放選取的範圍，也可以按空白鍵")
 	play_row.add_child(_play_button)
-	play_row.add_child(_button("■ 停止", stop_playback, "停止試聽"))
+	play_row.add_child(_button("停止", stop_playback, "停止試聽"))
 	_loop_check = CheckBox.new()
 	_loop_check.text = "循環"
-	_loop_check.tooltip_text = "試聽到終點時回到起點重播，方便聽邊緣有沒有爆音或殘留"
+	_loop_check.tooltip_text = "到終點後從起點重播"
 	play_row.add_child(_loop_check)
 	var save_row := HBoxContainer.new()
 	box.add_child(save_row)
 	_note_edit = LineEdit.new()
 	_note_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_note_edit.placeholder_text = "說明（選填，例如：第二發、帶迴響）"
-	_note_edit.tooltip_text = "寫進新素材的說明，之後搜尋得到"
+	_note_edit.placeholder_text = "說明，例如：第二發"
+	_note_edit.tooltip_text = "寫進新素材的說明"
 	save_row.add_child(_note_edit)
 	_plan_check = CheckBox.new()
-	_plan_check.text = "擷取後設為這個位置的預計使用"
-	_plan_check.tooltip_text = "預設不勾；勾了會把新素材寫進左邊選中位置的「預計使用」"
+	_plan_check.text = "擷取後選用到目前的位置"
+	_plan_check.tooltip_text = "把新素材挑給目前選中的位置"
 	save_row.add_child(_plan_check)
-	_export_button = _button("✂ 擷取成新素材", request_export, "先出確認，確認後才輸出成新檔案")
+	_export_button = SoundLabTheme.button("擷取成新素材", request_export, "先確認一次再輸出", SoundLabTheme.PRIMARY)
 	save_row.add_child(_export_button)
 	_confirm_box = VBoxContainer.new()
 	_confirm_box.visible = false
@@ -122,7 +122,7 @@ func _ready() -> void:
 	_confirm_box.add_child(_confirm_label)
 	var confirm_row := HBoxContainer.new()
 	_confirm_box.add_child(confirm_row)
-	confirm_row.add_child(_button("確認擷取", func() -> void: confirm_export(), "真的輸出成新素材檔"))
+	confirm_row.add_child(SoundLabTheme.button("確認擷取", func() -> void: confirm_export(), "輸出成新素材", SoundLabTheme.PRIMARY))
 	confirm_row.add_child(_button("取消", cancel_export, "不擷取，什麼都不寫"))
 	_status = Label.new()
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
