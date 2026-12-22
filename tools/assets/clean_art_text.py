@@ -331,6 +331,9 @@ def main() -> int:
     normal = texture.with_name(texture.stem + "_n.png")
     if "normal_of" in entry:  # 換燈色的第二張沿用第一張的法線：先清第一張
         made[normal] = rgba(texture.with_name(f"{entry['normal_of']}_n.png").read_bytes())
+    elif entry["texture"].startswith("art/characters/"):  # 角色零件的法線由引擎的工具產生
+        character = entry["texture"].split("/")[2]
+        print(f"[text_cleanup] then: godot --headless --path . res://tools/art/paint_normals.tscn -- --only={character}")
     elif normal.exists():  # 從原本那張算起，重跑幾次結果都一樣
         made[normal] = rebuilt_normal(before, picture, rgba(committed(entry, normal)), args.id,
                                      entry.get("profile", "pillow"), entry.get("normal_drift", False))

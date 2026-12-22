@@ -12,7 +12,7 @@
 
 ## 一、要修，依建議順序
 
-還有 69 張有假字或錯字、8 張太小讀不出來。全部是裝飾，沒有非讀不可的字，都不用改關卡資料。沒寫處理方式的，一律改成同位置、同顏色的短線條，不留大片空白。過場背景正在一場一場換成從關卡照的，所以只當過場背景用的立繪排到最後：換完還有人引用的再修，沒人引用的移到第五節。
+還有 67 張有假字或錯字、8 張太小讀不出來。全部是裝飾，沒有非讀不可的字，都不用改關卡資料。沒寫處理方式的，一律改成同位置、同顏色的短線條，不留大片空白。過場背景正在一場一場換成從關卡照的，所以只當過場背景用的立繪排到最後：換完還有人引用的再修，沒人引用的移到第五節。
 
 ### 第 1 批：當舖（每一章都看得到）
 
@@ -22,8 +22,6 @@
 
 | 圖檔 | 用在哪裡 | 字的內容 | 判定 | 處理 |
 |---|---|---|---|---|
-| `art/environment/scene_props/revival_lounge/revival_lounge__bar_counter.png` | ch1_lounge 第 27 欄；ch4_revival_lounge 第 30 欄；ch5_revival_lounge 第 30 欄 | 棕色酒瓶標籤的假字 | 假字或錯字 |  |
-| `art/characters/guest_chen/parts/arm_lower.png` | 陳出現的每一處 | 手環上一行像字的筆畫 | 假字或錯字 |  |
 
 ### 第 3 批：第一、二章的街、電話亭與天台
 
@@ -168,6 +166,7 @@
 | `art/environment/scene_props/basement/basement__cash_envelopes.png` | 「給凜」保留，鈔票是色塊與線條 |
 | `art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__lunch_left_for_today.png` | 「今天的」保留 |
 | `art/environment/scene_props/factory_office/factory_office__scattered_papers.png` | 線條 |
+| `art/characters/guest_chen/parts/arm_lower.png` | 線條 |
 
 ## 三、正確，保留
 
@@ -284,6 +283,7 @@
 | `art/environment/scene_props/guest_book_contacts/zheng_slip_lay_6.png` | 鄭的紙條：線條 |
 | `art/environment/scene_props/guest_book_contacts/zheng_slip_lay_7.png` | 鄭的紙條：線條 |
 | `art/environment/scene_props/guest_book_contacts/zheng_slip_lay_8.png` | 鄭的紙條：線條 |
+| `art/environment/scene_props/revival_lounge/revival_lounge__bar_counter.png` | ch1_lounge 第 27 欄；ch4_revival_lounge 第 30 欄；ch5_revival_lounge 第 30 欄 |
 
 ## 五、目前沒有任何關卡、過場或介面用到
 

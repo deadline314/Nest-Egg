@@ -3393,11 +3393,96 @@
      "record": {
       "pixels_sha256": "2a67e138a22697249153bfa4ec727c5948c350a6159f6191a53ab18940324964"
      }
+    },
+    {
+     "name": "more_1",
+     "polys": [
+      [
+       [
+        373,
+        71
+       ],
+       [
+        382,
+        71
+       ],
+       [
+        382,
+        81
+       ],
+       [
+        373,
+        81
+       ]
+      ]
+     ],
+     "fill": 30,
+     "glow": true,
+     "record": {
+      "pixels_sha256": "a5880918444c6e20e108e394ae1eb855342664dce001460ad95f149bd91deb8b"
+     }
+    },
+    {
+     "name": "more_2",
+     "polys": [
+      [
+       [
+        474,
+        72
+       ],
+       [
+        481,
+        72
+       ],
+       [
+        481,
+        83
+       ],
+       [
+        474,
+        83
+       ]
+      ]
+     ],
+     "fill": 75,
+     "glow": true,
+     "record": {
+      "pixels_sha256": "2732c8e35f50befa9e0259eaa2bfa91696511fff6f2e1ee1e1f026e732a57f30"
+     }
+    },
+    {
+     "name": "more_3",
+     "polys": [
+      [
+       [
+        492,
+        71
+       ],
+       [
+        503,
+        71
+       ],
+       [
+        503,
+        82
+       ],
+       [
+        492,
+        82
+       ]
+      ]
+     ],
+     "fill": 60,
+     "glow": true,
+     "record": {
+      "pixels_sha256": "90527018a71c0c3a31e4a0ad56d6a700f08628c31efdbf3bca5abfabee554785"
+     }
     }
    ],
    "result_sha256": {
-    "revival_lounge__bar_counter.png": "5d207ca8b27ad610de21935994052969e2a70aae9f76220f22345a49d4c92e48",
-    "revival_lounge__bar_counter_n.png": "3ebae3e6c6ca4c86de01c809ca599a09fd3f81f50bdde19fa313338b5b2eac73"
+    "revival_lounge__bar_counter.png": "bc8ef4a6a01695086ddf22e0511f04d13190f57578a415ccab04772f8246d18b",
+    "revival_lounge__bar_counter_glow.png": "93b05ef85c742c2922cd9ef6bb2f80c59274950e96d445059f7119c6f4bd5e8c",
+    "revival_lounge__bar_counter_n.png": "4eb6c21dfba6d986d5f8fabbf64756fc0c66a0795e4a6797ba06b522faef4ca1"
    }
   },
   "radio_workbench__radio_open_bench": {
@@ -9443,6 +9528,116 @@
    "result_sha256": {
     "factory_office__scattered_papers.png": "7c375b556c726fdb60212d8038567ebfcd970679008bcaa149d24724a3a193c5",
     "factory_office__scattered_papers_n.png": "c82c91a118d423e16d9aa1f76e9ac71f4c0a8c6b9acc20a7650d0e3835ad9759"
+   }
+  },
+  "guest_chen_arm_lower": {
+   "texture": "art/characters/guest_chen/parts/arm_lower.png",
+   "source_sha256": "ba311e8c654d9cc2fb457fa7c9dff5234912790ce8761689763517f8b986d5e7",
+   "source_commit": "ae0929c0a",
+   "steps": [
+    {
+     "name": "text_1",
+     "polys": [
+      [
+       [
+        46,
+        146
+       ],
+       [
+        59,
+        146
+       ],
+       [
+        59,
+        153
+       ],
+       [
+        46,
+        153
+       ]
+      ],
+      [
+       [
+        61,
+        145
+       ],
+       [
+        70,
+        145
+       ],
+       [
+        70,
+        153
+       ],
+       [
+        61,
+        153
+       ]
+      ],
+      [
+       [
+        71,
+        145
+       ],
+       [
+        76,
+        145
+       ],
+       [
+        76,
+        152
+       ],
+       [
+        71,
+        152
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "374df3c6e8b4bfe2d3695e713f2d29d7e3c2a028929d1843f92b947d2cacf416"
+     }
+    },
+    {
+     "name": "text_2",
+     "polys": [],
+     "strokes": {
+      "colour": [
+       190,
+       186,
+       180
+      ],
+      "width": 1.0,
+      "strength": 0.6,
+      "wave": 0.3,
+      "lines": [
+       [
+        48,
+        148.5,
+        57,
+        147.8
+       ],
+       [
+        48,
+        152,
+        55,
+        151.6
+       ],
+       [
+        62,
+        147.6,
+        72,
+        147.2
+       ]
+      ]
+     },
+     "record": {
+      "pixels_sha256": "a33e43c53c22e6f72497a44b0e2a0e3cbae4461071e9873ce85937a3b1d6545e"
+     }
+    }
+   ],
+   "result_sha256": {
+    "arm_lower.png": "be3921f1986f6dd358ce965dfa766c92bf9c8244ee0cb90e8e264d0ede50658e"
    }
   }
  }
