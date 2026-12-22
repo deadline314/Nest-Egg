@@ -25,6 +25,7 @@ const CLEAR := 0.6
 const FIND_SECONDS := 1.1
 const PAGE := "page"
 const VIEW_SIDE := 52.0
+const VIEW_SWAP := 12.0
 const VIEW_LIFT := 34.0
 ## 近看的那一張離畫面邊緣至少幾個畫面像素；上面讓出血量，下面讓出對話。
 const VIEW_SAFE := Rect2(8, 46, 624, 214)
@@ -435,8 +436,10 @@ func _update_view(delta: float) -> void:
 	if _page_open:
 		best = PAGE
 	# 燈換到另一側掛好，紙也換邊，才不會蓋住燈。
-	var left := best != "" and light_at().x > float(_paper(best)["at"][0])
-	if best != _view_id or (not held and best != "" and left != _view_left):
+	# 提著走過去也一樣換邊，不蓋住人；在正前方來回晃時不換。
+	var past := 0.0 if best == "" else light_at().x - float(_paper(best)["at"][0])
+	var left := past > 0.0
+	if best != _view_id or (best != "" and left != _view_left and (not held or absf(past) > VIEW_SWAP)):
 		_view.shown = move_toward(_view.shown, 0.0, delta * 6.0)
 		if _view.shown <= 0.0:
 			_view_id = best

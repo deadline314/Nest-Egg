@@ -103,6 +103,12 @@ func _test_whole_search() -> void:
 	await frames(100)
 	check(lamp.held and not GameState.has_flag(WATCH), "a swinging lamp in the hand is not enough")
 	check(level.player.is_noncombat_room(), "the gun is away while the lamp is in the hand")
+	for side: float in [-1.0, 1.0]:
+		_stand(level, 741.0 + side * 30.0)
+		await frames(90)
+		check(lamp._view_id == "guitar" and lamp._view_left == (side > 0.0), "the tag moves out of the way of whoever carries the lamp past it")
+	_stand(level, 521.0)
+	await frames(30)
 	lamp.hang("shelf_top")
 	await frames(100)
 	check(not GameState.has_flag(WATCH), "light from the front finds nothing")
