@@ -82,6 +82,11 @@ static func duration(name: String) -> float:
 	return value("motion", name)
 
 
+## 一排 count 個項目依序進場的間隔：規範的 stagger；項目多時縮短，讓最後一個也在 emphasis 內到位。
+static func stagger_step(count: int) -> float:
+	return minf(duration("stagger"), (duration("emphasis") - duration("move")) / maxf(count - 1, 1.0))
+
+
 ## 套上規範的曲線：out（進場、移動）、in（退場）、settle（確認彈回、新項目出現）。
 ## PropertyTweener 與 MethodTweener 都可以（兩者都有 set_trans／set_ease，但沒有共同的型別）。
 static func ease_tween(tweener: Variant, curve: StringName) -> Variant:

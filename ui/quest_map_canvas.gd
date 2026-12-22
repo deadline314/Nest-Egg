@@ -13,7 +13,7 @@ signal connection_selected(path: String, landing: StringName)
 ## 每次重建標記之後發出（畫面用來更新探索百分比等統計）。
 signal refreshed
 const SYMBOLS := {"player": "▲", "exit": "↔", "checkpoint": "◆", "shop": "＄", "pickup": "＋", "goal": "◎", "gate": "▣"}
-const COLORS := {"player": Palette.CYAN, "exit": Palette.UI_TEXT, "checkpoint": Palette.NEON_YELLOW, "shop": Palette.NEON_YELLOW, "pickup": Palette.CYAN, "goal": Palette.MAGENTA, "gate": Palette.DANGER}
+const COLORS := {"player": Palette.CYAN, "exit": Palette.UI_TEXT, "checkpoint": Palette.UI_TEXT, "shop": Palette.UI_TEXT, "pickup": Palette.CYAN, "goal": Palette.WARNING, "gate": Palette.DANGER}
 const WORLD_OPEN := Color(Palette.CYAN_DIM, 0.95)
 const WORLD_BLOCKED := Color(Palette.DANGER, 0.9)
 const WORLD_UNKNOWN := Color(Palette.UI_LINE_OFF, 0.9)
@@ -239,11 +239,11 @@ func _region_map() -> void:
 		var point := _map_rect.position + Vector2(cell[0] + 0.5, cell[1] + 1.0) * factor
 		if _view.grow(1).has_point(point):
 			var text := _text(["前往這裡完成追蹤中的步驟。", "追跡中の目標はここです。", "Go here for the tracked step."]) if goal_name.is_empty() else goal_name
-			var marker := _button("marker:goal", "◎", text, point, MARKER, Palette.MAGENTA)
+			var marker := _button("marker:goal", "◎", text, point, MARKER, UiStyle.color(&"objective"))
 			if not goal_name.is_empty():
 				marker.pressed.connect(marker_selected.emit.bind(text))
 		else:
-			_edge_label(point, _text(["◎ 目標", "◎ 目標", "◎ Goal"]), Palette.MAGENTA)
+			_edge_label(point, _text(["◎ 目標", "◎ 目標", "◎ Goal"]), UiStyle.color(&"objective"))
 
 
 ## Keep the player marker next to the entrance when both occupy the same cells.
@@ -416,7 +416,7 @@ func _world_map() -> void:
 			else _text(["還沒去過的區域。", "まだ行っていないエリアです。", "An area you haven't reached."])
 		if activated_here:
 			tooltip += _text([" 復原點已啟用，無傳送功能。", " 復帰地点は有効です。転送はできません。", " Checkpoint active. No fast travel."])
-		var accent := Palette.MAGENTA if target else Palette.CYAN if current or known else Palette.UI_MUTED
+		var accent := UiStyle.color(&"objective") if target else Palette.CYAN if current or known else Palette.UI_MUTED
 		var button := _button("area:" + level_path, label, tooltip, centers[level_path], node, accent)
 		if _wrap_names:
 			button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -661,7 +661,7 @@ func _clear_direction(level_path: String, edge: Dictionary) -> Vector2i:
 
 func _world_node_style(button: Button, current: bool, target: bool, known: bool) -> void:
 	# 和其他面板同一種切角框。所在區域用亮框與 ▲ 標出，不整格塗亮（避免成為全畫面最亮的一塊）。
-	var edge := Palette.MAGENTA if target else Palette.CYAN if current else Color(Palette.CYAN_DIM, 0.8) if known else Palette.UI_LINE_OFF
+	var edge := UiStyle.color(&"objective") if target else Palette.CYAN if current else Color(Palette.CYAN_DIM, 0.8) if known else Palette.UI_LINE_OFF
 	# 底色不透明：連線畫在節點底下，半透明會讓虛線隱約穿過區域名稱。
 	var fill := Color(0.05, 0.13, 0.16) if current else Color(0.04, 0.07, 0.1)
 	var normal := ChamferBox.make(fill, edge, 5, 2 if current or target else 1).margins(18, 2, 6, 2)
@@ -672,7 +672,7 @@ func _world_node_style(button: Button, current: bool, target: bool, known: bool)
 		button.add_theme_stylebox_override(state_name, normal)
 	for state_name in [&"hover", &"focus", &"hover_pressed"]:
 		button.add_theme_stylebox_override(state_name, focus)
-	var text := Palette.CYAN if current else Palette.MAGENTA if target else Palette.UI_TEXT if known else Palette.UI_MUTED
+	var text := Palette.CYAN if current else UiStyle.color(&"objective") if target else Palette.UI_TEXT if known else Palette.UI_MUTED
 	for color_name in [&"font_color", &"font_pressed_color"]:
 		button.add_theme_color_override(color_name, text)
 	for color_name in [&"font_hover_color", &"font_focus_color", &"font_hover_pressed_color"]:

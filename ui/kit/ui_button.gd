@@ -4,8 +4,6 @@ extends Button
 ## 選取與確認的音效由這個類別負責，呼叫端不需要另外接。
 
 const MARKER_SLIDE := 5.0
-const MARKER_TIME := 0.12
-const FLASH_TIME := 0.16
 
 ## 小按鈕與分頁的左右留白不夠放三角，關掉後焦點改由外框表示（見 FlatStyle）。
 var show_marker := true
@@ -76,7 +74,7 @@ func _on_pressed() -> void:
 	UiCue.fire(&"ui_confirm")
 	if Settings.get_reduce_flashes() or Settings.get_reduce_ui_motion():
 		return
-	_tween_property(&"_flash", 1.0, 0.0, FLASH_TIME, true)
+	_tween_property(&"_flash", 1.0, 0.0, UiStyle.duration("exit"), true)
 
 
 func _on_selected() -> void:
@@ -95,7 +93,7 @@ func _update_marker() -> void:
 	if not choice_index.is_empty():
 		for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed"]:
 			add_theme_stylebox_override(state, _choice_active if active else _choice_idle)
-	_tween_property(&"_marker", _marker, 1.0 if active else 0.0, MARKER_TIME, false)
+	_tween_property(&"_marker", _marker, 1.0 if active else 0.0, UiStyle.duration("snap"), false)
 
 
 func _tween_property(prop: StringName, from: float, to: float, time: float, is_flash: bool) -> void:

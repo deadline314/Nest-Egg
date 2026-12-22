@@ -19,19 +19,14 @@ const MAKE_WAY_ALPHA := 0.3
 const MAKE_WAY_SPEED := 5.0
 ## 主角在畫面上佔的範圍（相對腳底的世界座標）。
 const PLAYER_BOX := Rect2(-12, -60, 24, 62)
-## 選取框滑到新一列的時間，與新武器名稱提亮後退回原色的時間。
-const SELECT_TIME := 0.1
-const NAME_FLASH_TIME := 0.25
 const ROW_GAP := 2
 ## 拿到新武器（NE-433）：那一列的外框與名稱亮起再退回，旁邊一句操作提示停留幾秒後淡出。
 const ANNOUNCE_TIME := 0.6
 const HINT_TIME := 4.0
-const HINT_FADE := 0.5
 const HINT_GAP := 6.0
 ## 提示先選位置、再出現：拿到新槍後的這一小段時間裡找一個沒有世界提示（機關說明等）蓋著的位置，
 ## 時間到才在那裡淡入，之後位置不再改（不會跳來跳去）。都被蓋住時用第一個位置。
 const HINT_LEAD := 0.3
-const HINT_FADE_IN := 0.15
 
 var _rows: Array[_Row] = []
 var _player_ref := PlayerRef.new()
@@ -221,8 +216,8 @@ func _move_selection(slot: int) -> void:
 		_set_select_y(target)
 		return
 	_select_tween = create_tween().set_parallel(true)
-	_select_tween.tween_method(_set_select_y, _select_y, target, SELECT_TIME).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_select_tween.tween_method(_set_name_flash, 1.0, 0.0, NAME_FLASH_TIME)
+	_select_tween.tween_method(_set_select_y, _select_y, target, UiStyle.duration("enter")).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_select_tween.tween_method(_set_name_flash, 1.0, 0.0, UiStyle.duration("emphasis"))
 
 
 func _set_select_y(value: float) -> void:
@@ -269,7 +264,7 @@ func _draw_announce() -> void:
 	var shown := HINT_TIME - _hint_left  # 畫出來之後經過的秒數
 	var alpha := 1.0
 	if not Settings.get_reduce_ui_motion():
-		alpha = minf(clampf(_hint_left / HINT_FADE, 0.0, 1.0), clampf(shown / HINT_FADE_IN, 0.0, 1.0))
+		alpha = minf(clampf(_hint_left / UiStyle.duration("exit"), 0.0, 1.0), clampf(shown / UiStyle.duration("enter"), 0.0, 1.0))
 	var font := UiKit.font()
 	var box := _hint_rect
 	if not box.has_area():

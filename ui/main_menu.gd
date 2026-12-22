@@ -31,8 +31,6 @@ const PORTRAIT_ANCHORS := [0.56, 0.15, 0.96, 0.98]
 const TITLE_SIZE := 44
 const TITLE_PLATE := Rect2(22, 26, 214, 76)
 ## 開場吊牌依序彈入：第一張的延遲與每張之間的間隔（最後一張也要在 300 毫秒內停好）。
-const INTRO_DELAY := 0.03
-const INTRO_STEP := 0.02
 const CARD_SIZE := Vector2(184, 194)
 const COPY := {
 	"subtitle": ["巢中之卵", "巣の卵", ""],
@@ -242,7 +240,7 @@ func _build_main_page() -> void:
 	_build_dev_entry()
 
 	# 開場：底線畫出來，標題與副標淡入，選項依序淡入（全部 300 毫秒內）。
-	UiMotion.stagger_in([title, subtitle], 0.03, 10.0)
+	UiMotion.stagger_in([title, subtitle])
 	_play_intro()
 
 
@@ -262,7 +260,7 @@ func _play_intro() -> void:
 		return
 	_title_plate.intro()
 	for i in _tags.size():
-		_tags[i].intro(INTRO_DELAY + INTRO_STEP * i)
+		_tags[i].intro(UiStyle.stagger_step(_tags.size()) * i)
 
 
 ## 編輯器與除錯版才有的開發工具入口：不依賴 F5 能不能送到遊戲視窗（編輯器可能先攔走 F5）。
@@ -496,7 +494,7 @@ func _open_difficulty() -> void:
 		if card.button_pressed:
 			card.grab_focus()
 			break
-	UiMotion.stagger_in(_cards, 0.07, 28.0)
+	UiMotion.stagger_in(_cards)
 
 
 func _on_back() -> void:

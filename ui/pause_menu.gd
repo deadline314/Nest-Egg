@@ -307,7 +307,7 @@ func open() -> void:
 	UiCue.fire(&"ui_panel_open", self)
 	_refresh_info()
 	_resume_button.grab_focus()
-	UiMotion.stagger_in([_menu_panel, _info_panel], 0.08, 16.0)
+	UiMotion.stagger_in([_menu_panel, _info_panel])
 	_wipe.play([_menu_panel, _info_panel] as Array[Control], 0.06)
 	_chrome.replay()
 

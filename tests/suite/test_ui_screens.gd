@@ -920,9 +920,9 @@ func _test_overwrite_prompt_language() -> void:
 ## 不傾斜、不晃、不呼吸；「減少動態」直接到位；點擊範圍跟著畫面上的斜切形狀；待機時沒有任何項目在動。
 func _test_collage_motion() -> void:
 	var limit := 0.3
-	check(MainMenu.INTRO_DELAY + MainMenu.INTRO_STEP * 4 + TagButton.INTRO_TIME <= limit + 0.0001, "the main menu tags finish bouncing in within 300 ms")
-	check(InventoryScreen.TAB_INTRO_DELAY + InventoryScreen.TAB_INTRO_STEP * 5 + TagButton.INTRO_TIME <= limit + 0.0001, "the bag tabs finish bouncing in within 300 ms")
-	check(CollagePlate.INTRO_TIME + 0.04 <= limit and TagButton.SELECT_TIME <= limit and TagButton.PRESS_DOWN + TagButton.PRESS_UP <= limit and InventoryScreen.CREDITS_ROLL <= limit and TagButton.SWING_TIME <= limit, "title plates, selection, press, tab swings and number rolls each finish within 300 ms")
+	for count in [1, 2, 5, 6, 9]:
+		check(UiStyle.stagger_step(count) * (count - 1) + TagButton.intro_time() <= limit + 0.0001, "a row of %d items finishes coming in within 300 ms" % count)
+	check(UiStyle.duration("move") + 0.04 <= limit and UiStyle.duration("snap") <= limit and TagButton.PRESS_DOWN + TagButton.PRESS_UP <= limit and InventoryScreen.CREDITS_ROLL <= limit and TagButton.SWING_TIME <= limit, "title plates, selection, press, tab swings and number rolls each finish within 300 ms")
 	var previous_motion := Settings.get_reduce_ui_motion()
 	Settings.set_reduce_ui_motion(false)
 	var menu := MainMenu.new()

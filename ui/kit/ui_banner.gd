@@ -8,7 +8,6 @@ signal expired
 enum Kind { INFO, ITEM, WARNING }
 
 const SLIDE := 28.0
-const SLIDE_TIME := 0.18
 
 ## >= 0 時，橫幅水平置中於這個 x 座標（HUD 把它設在畫面中央）。
 var center_x := -1.0
@@ -76,12 +75,12 @@ func show_text(text: String, kind: Kind = Kind.INFO, hold: float = 2.0) -> void:
 	_set_slide_offset(-_travel)
 	modulate.a = 0.0
 	_tween = create_tween().set_parallel(true)
-	_tween.tween_method(_set_slide_offset, -_travel, 0.0, SLIDE_TIME).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	_tween.tween_property(self, "modulate:a", 1.0, SLIDE_TIME)
+	_tween.tween_method(_set_slide_offset, -_travel, 0.0, UiStyle.duration("enter")).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	_tween.tween_property(self, "modulate:a", 1.0, UiStyle.duration("enter"))
 	_tween.chain().tween_interval(hold)
 	_tween.chain().tween_callback(_stop_speaking)
-	_tween.chain().tween_method(_set_slide_offset, 0.0, _travel, SLIDE_TIME).set_ease(Tween.EASE_IN)
-	_tween.parallel().tween_property(self, "modulate:a", 0.0, SLIDE_TIME)
+	_tween.chain().tween_method(_set_slide_offset, 0.0, _travel, UiStyle.duration("exit")).set_ease(Tween.EASE_IN)
+	_tween.parallel().tween_property(self, "modulate:a", 0.0, UiStyle.duration("exit"))
 	_tween.finished.connect(expired.emit)
 	PromptLayout.invalidate()
 

@@ -6,8 +6,7 @@ extends RefCounted
 ## 依序進場時用規範的間隔（UiStyle stagger）；滑入距離短，以淡入為主（NE-512：動態克制）。
 const STEP := -1.0
 const DISTANCE := 10.0
-## 分頁切換的滑入時間（規範的 enter，見 slide_time()）與距離（像素）。
-const SLIDE_TIME := 0.12
+## 分頁切換的滑入距離（像素）；時間是規範的 enter。
 const SLIDE_DISTANCE := 10.0
 const HOME_META := &"ui_motion_home"
 const TWEEN_META := &"ui_motion_tween"
@@ -63,7 +62,8 @@ static func stagger_in(nodes: Array, step := STEP, distance := DISTANCE, start_d
 ## 分頁或子頁切換（NE-389）：新內容從 offset 短距離滑回原位並淡入；offset 的方向就是內容進來的方向。
 ## 開啟減少介面動態時直接到位。動畫期間輸入照常；連續呼叫以最後一次為準，不排隊。
 ## 結束後請容器重新排版一次，所以即使中途版面改變，最後的位置一定是對的。
-static func slide_in(node: Control, offset: Vector2, seconds := SLIDE_TIME) -> void:
+static func slide_in(node: Control, offset: Vector2) -> void:
+	var seconds := UiStyle.duration("enter")
 	if not is_instance_valid(node) or not node.is_inside_tree():
 		return
 	_stop_motion(node)

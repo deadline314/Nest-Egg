@@ -282,7 +282,7 @@ func _death_frames() -> void:
 		level.add_child(screen)
 		await settle(1)
 	Engine.time_scale = SLOW
-	await get_tree().create_timer(DeathScreen.NOISE_TIME * 0.35).timeout
+	await get_tree().create_timer(UiStyle.duration("emphasis") * 0.35).timeout
 	capture("death-1-screen-in")
 	Engine.time_scale = 1.0
 	await wait(1.6)

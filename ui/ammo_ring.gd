@@ -187,7 +187,7 @@ func _draw() -> void:
 	if _empty_left > 0.0:
 		var k := _empty_left / EMPTY_TIME
 		var flicker := 1.0 if _reduce_pulses else 0.6 + 0.4 * signf(sin(_time * 30.0))
-		_shadowed(p + Vector2(-14, 36), "EMPTY", 9, Color(LightKit.glow(Palette.DANGER, 1.8), k * flicker * alpha))
+		_shadowed(p + Vector2(-14, 36), "EMPTY", 9, Color(LightKit.glow(UiStyle.color(&"danger"), 1.8), k * flicker * alpha))
 
 
 func _shadowed(pos: Vector2, text: String, size: int, color: Color) -> void:

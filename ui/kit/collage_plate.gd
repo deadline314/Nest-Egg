@@ -4,7 +4,6 @@ extends Control
 ## 細線左端一段重點色。開啟畫面時淡入並往右滑一小段（intro）；之後完全靜態、不重畫。「減少動態」時直接到位。
 ## tilt_degrees、skew、cut、fill 是舊拼貼版面的欄位，保留讓呼叫端不用改，但不再有作用。
 
-const INTRO_TIME := 0.22
 const INTRO_SLIDE := 12.0
 
 ## 傾斜（度）、斜切量與右上角切角（像素）。
@@ -32,7 +31,7 @@ func intro(delay := 0.0) -> void:
 		return
 	_set_intro(0.0)
 	_tween = create_tween()
-	UiStyle.ease_tween(_tween.tween_method(_set_intro, 0.0, 1.0, INTRO_TIME).set_delay(delay), &"out")
+	UiStyle.ease_tween(_tween.tween_method(_set_intro, 0.0, 1.0, UiStyle.duration("move")).set_delay(delay), &"out")
 
 
 func intro_amount() -> float:

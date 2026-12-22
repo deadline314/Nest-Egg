@@ -76,7 +76,7 @@ func _ready() -> void:
 	_arrow.mouse_filter = Control.MOUSE_FILTER_PASS
 	var route_plate := StyleBoxFlat.new()
 	route_plate.bg_color = Color(UiTheme.PANEL_BODY, 0.95)
-	route_plate.border_color = Color(Palette.MAGENTA, 0.65)
+	route_plate.border_color = Color(UiStyle.color(&"objective"), 0.65)
 	route_plate.border_width_left = 1
 	route_plate.content_margin_left = 5
 	route_plate.content_margin_right = 5
@@ -403,7 +403,7 @@ class ObjectiveRow extends MarginContainer:
 	var label: Label
 	var _category: Label
 	var _copy: VBoxContainer
-	var _accent := Palette.WARNING
+	var _accent := UiStyle.color(&"objective")
 	var reveal := 1.0:
 		set(value):
 			reveal = value

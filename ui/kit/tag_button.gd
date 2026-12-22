@@ -6,10 +6,8 @@ extends UiButton
 ## 開啟畫面時由呼叫端 intro() 依序淡入並往右滑一小段；所有動畫 300 毫秒內完成、不擋輸入，連續操作以最後一次為準；
 ## 「減少動態」時直接到位。點擊範圍跟著畫面上的斜切外形。靜止時不重畫。
 
-const SELECT_TIME := 0.14
 const PRESS_DOWN := 0.06
 const PRESS_UP := 0.1
-const INTRO_TIME := 0.18
 const INTRO_SLIDE := 10.0
 const SWING_TIME := 0.28
 const SWING_DEGREES := 0.0
@@ -129,6 +127,11 @@ func current_tilt() -> float:
 	return 0.0
 
 
+## 進場時間：規範的 move。
+static func intro_time() -> float:
+	return UiStyle.duration("move")
+
+
 ## 依序彈入：delay 秒後從左邊滑進來並帶一點過衝。「減少動態」時直接到位。
 func intro(delay: float) -> void:
 	if _intro_tween != null:
@@ -138,7 +141,7 @@ func intro(delay: float) -> void:
 		return
 	_set_intro(0.0)
 	_intro_tween = create_tween()
-	UiStyle.ease_tween(_intro_tween.tween_method(_set_intro, 0.0, 1.0, INTRO_TIME).set_delay(delay), &"out")
+	UiStyle.ease_tween(_intro_tween.tween_method(_set_intro, 0.0, 1.0, intro_time()).set_delay(delay), &"out")
 
 
 ## 舊介面：吊牌晃一下。新語言不晃，保留給舊的呼叫端。
@@ -220,7 +223,7 @@ func _refresh_active() -> void:
 		_set_active(target)
 	else:
 		_active_tween = create_tween()
-		_active_tween.tween_method(_set_active, _active, target, SELECT_TIME).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		_active_tween.tween_method(_set_active, _active, target, UiStyle.duration("snap")).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_refresh_breath()
 
 

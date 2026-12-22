@@ -10,7 +10,6 @@ signal retry_requested
 signal menu_requested
 
 const NOISE_SHADER := "res://ui/transition/transition.gdshader"
-const NOISE_TIME := 0.45
 ## Mandatory explanation is brief; the original sequence stays available to read.
 const BRIEF_MANDATORY_MAX := 1.2
 const CARD_WIDTH := 380.0
@@ -204,7 +203,7 @@ func _play_noise_in(root: Control) -> void:
 		return
 	if Settings.get_reduce_flashes():
 		root.modulate.a = 0.0
-		root.create_tween().tween_property(root, "modulate:a", 1.0, NOISE_TIME)
+		root.create_tween().tween_property(root, "modulate:a", 1.0, UiStyle.duration("emphasis"))
 		return
 	var shader := load(NOISE_SHADER) as Shader
 	if shader == null:
@@ -225,7 +224,7 @@ func _play_noise_in(root: Control) -> void:
 	var tween := create_tween()
 	tween.tween_method(func(v: float) -> void:
 		material.set_shader_parameter(&"progress", v)
-		material.set_shader_parameter(&"time_s", Time.get_ticks_msec() * 0.001), 0.75, 0.0, NOISE_TIME)
+		material.set_shader_parameter(&"time_s", Time.get_ticks_msec() * 0.001), 0.75, 0.0, UiStyle.duration("emphasis"))
 	tween.tween_callback(rect.queue_free)
 
 

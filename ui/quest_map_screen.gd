@@ -437,7 +437,7 @@ func _quest_row(quest: Dictionary) -> Button:
 	var labels: Array[Label] = [meta]
 	var colors: Array[Color] = [Palette.UI_MUTED]
 	if state.pinned_id == quest["id"] and status != "completed":
-		var pinned := UiKit.caption(_text(["追蹤中", "追跡中", "Tracking"]), Palette.MAGENTA, HORIZONTAL_ALIGNMENT_RIGHT)
+		var pinned := UiKit.caption(_text(["追蹤中", "追跡中", "Tracking"]), UiStyle.color(&"objective"), HORIZONTAL_ALIGNMENT_RIGHT)
 		button.add_child(pinned)
 		pinned.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE)
 		pinned.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -448,7 +448,7 @@ func _quest_row(quest: Dictionary) -> Button:
 		pinned.offset_top -= 2
 		pinned.offset_bottom -= 2
 		labels.append(pinned)
-		colors.append(Palette.MAGENTA)
+		colors.append(UiStyle.color(&"objective"))
 	FlatStyle.follow_row_focus(button, labels, colors)
 	_buttons.append(button)
 	return button
@@ -917,7 +917,7 @@ func _show_area_info(level_path: String) -> void:
 	if not step.is_empty() and str(step.get("location", {}).get("level", "")) == level_path:
 		lines.append("◎ " + QuestCatalog.display_text(quest, "title"))
 	for line in lines:
-		var label := UiKit.caption(line, Palette.MAGENTA if line.begins_with("◎") else Palette.UI_MUTED)
+		var label := UiKit.caption(line, UiStyle.color(&"objective") if line.begins_with("◎") else Palette.UI_MUTED)
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.custom_minimum_size.x = INFO_WIDTH
 		_area_info.add_child(label)

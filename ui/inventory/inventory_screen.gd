@@ -29,8 +29,6 @@ const TAB_HEIGHT := 26.0
 const ROD_RISE := 7.0
 const CREDITS_ROLL := 0.28
 ## 開啟時分頁吊牌依序彈入：第一張的延遲與間隔（最後一張也在 300 毫秒內停好）。
-const TAB_INTRO_DELAY := 0.02
-const TAB_INTRO_STEP := 0.015
 const PORTRAIT_WIDTH := 104.0
 const PORTRAIT_GAP := 8.0
 const CREDITS_HEIGHT := 16.0
@@ -481,7 +479,7 @@ func _play_open_animation() -> void:
 	_scan.visible = false
 	_title_plate.intro(0.0)
 	for i in _tab_buttons.size():
-		_tab_buttons[i].intro(TAB_INTRO_DELAY + TAB_INTRO_STEP * i)
+		_tab_buttons[i].intro(UiStyle.stagger_step(_tab_buttons.size()) * i)
 	_root.modulate.a = 0.0
 	_open_tween = create_tween()
 	UiStyle.ease_tween(_open_tween.tween_property(_root, "modulate:a", 1.0, UiStyle.duration("enter")), &"out")

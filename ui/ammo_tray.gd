@@ -399,7 +399,7 @@ func _draw_battery(alpha: float, pulse: float, state_low: bool, flip: float) -> 
 	var tex := AmmoIcons.texture(_icon_id, AmmoIcons.State.LOW if state_low else AmmoIcons.State.FULL)
 	draw_texture_rect(tex, _battery_icon_rect(flip), false, Color(1, 1, 1, alpha * pulse))
 	var shown := ammo if not _reloading else int(float(max_ammo) * (_refill / float(maxi(1, icon_count()))))
-	var color := Color(LightKit.glow(Palette.DANGER if state_low or ammo == 0 else weapon_color, 1.5), alpha * pulse)
+	var color := Color(LightKit.glow(UiStyle.color(&"danger") if state_low or ammo == 0 else weapon_color, 1.5), alpha * pulse)
 	for i in max_ammo:
 		var rect := _battery_cell_rect(i)
 		if i < shown:
