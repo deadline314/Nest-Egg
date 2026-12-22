@@ -79,6 +79,11 @@ var ready_seed := 0
 var ready_yields := false
 ## 瞄準到開火之間走了多少（0～1；0＝沒有在瞄）：身體跟著壓低、把臉貼上瞄具。
 var ready_brace := 0.0
+## 瞄準已經鎖定：槍托抵緊肩膀、臉貼上去（只沿著槍的方向動，彈道不變）。
+var ready_locked := false
+## 後仰停住多久才開始回正（秒）；0＝一打到就開始回正。揮砍方向見 DamageInfo.swing。
+var hurt_hold := 0.0
+var hurt_swing := 0.0
 ## 受擊方向：+1＝從正面來（身體後仰）、-1＝從背後來（身體前傾）。
 var hurt_dir := 1.0
 ## 死亡時最後一擊的方向（-1＝從背後來，後倒的角色改成向前撲）與力道（0 輕擊～1 重擊：倒得更快、更用力）。

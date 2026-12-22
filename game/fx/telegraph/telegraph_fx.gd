@@ -16,13 +16,16 @@ const FLAME_BASE := 50000.0
 const SLASH_BASE := 60000.0
 const RING_BASE := 70000.0
 const SHELL_BASE := 80000.0
+const CONE_BASE := 90000.0
+const POOL_BASE := 95000.0
 ## 雷射落點的半徑（像素）；落在牆面、地面時沿著法線壓扁，像一片光貼在上面。
 const SPOT_SIZE := 5.0
 const SPOT_FLAT := 0.42
 ## 光束的 COLOR.a 加上這個：會傷人的高能光束，整條都亮。
 const SOLID := 2.0
 const ARC_HALF := 9.0
-const GROUND_HEIGHT := 16.0
+## 震起的灰最高到小腿一半，站在裡面不會被蓋住。
+const GROUND_HEIGHT := 10.0
 const MAX_QUADS := 48
 
 ## 檢查用：關掉瞄準光束，只看姿勢、紅點與槍口能不能分出三個階段。
@@ -101,8 +104,7 @@ func hot_beam(from: Vector2, to: Vector2, amount: float, color := Palette.DANGER
 
 
 ## 雷射落點。normal 是表面朝外的方向（貼著牆面、地面壓扁）；落在人身上給 ZERO（一小點圓的）。
-func spot(at: Vector2, normal: Vector2, lock: float, color := Palette.DANGER) -> void:
-	var size := SPOT_SIZE * lerpf(0.8, 1.1, lock)
+func spot(at: Vector2, normal: Vector2, lock: float, color := Palette.DANGER, size := SPOT_SIZE) -> void:
 	if normal == Vector2.ZERO:
 		_square(at, size * 0.62, SPOT_BASE, Color(color, lock))
 		return
@@ -137,14 +139,14 @@ func arc(from: Vector2, to: Vector2, amount: float, color := Palette.CYAN, sprea
 
 
 ## 地面：打擊會落到的範圍，塵土與碎石先震起來。from、to 是地面上的兩端，寬度要等於實際受傷的範圍。
-func ground(from: Vector2, to: Vector2, amount: float, color := Palette.WARNING, height := GROUND_HEIGHT) -> void:
+func ground(from: Vector2, to: Vector2, amount: float, color := Palette.WARNING) -> void:
 	if from.x > to.x:
-		ground(to, from, amount, color, height)
+		ground(to, from, amount, color)
 		return
 	var length := from.distance_to(to)
 	if length < 1.0:
 		return
-	var up := Vector2(0.0, -height)
+	var up := Vector2(0.0, -GROUND_HEIGHT)
 	var tint := Color(color, floorf(length) + clampf(amount, 0.0, 0.99))
 	_push(from + up, to + up, to + Vector2(0.0, 1.5), from + Vector2(0.0, 1.5), Vector2(GROUND_BASE, 1.0), Vector2(GROUND_BASE + length, 1.0),
 			Vector2(GROUND_BASE + length, -0.1), Vector2(GROUND_BASE, -0.1), tint)
@@ -171,6 +173,35 @@ func ring(at: Vector2, radius: float, left: float, color := Palette.WHITE) -> vo
 ## 能量護罩：包住身體的一層薄膜，half 是橫向與直向的半徑。
 func shell(at: Vector2, half: Vector2, amount: float, color := Palette.CYAN) -> void:
 	_oriented(at, Vector2(half.x, 0.0), Vector2(0.0, half.y), SHELL_BASE, Color(color, clampf(amount, 0.0, 1.0)))
+
+
+## 搜尋的光錐：從 from 往 to 照，half_angle 是半角；normal 是照到的表面朝外的方向（ZERO＝沒照到東西），表面上會有一塊亮。
+func cone(from: Vector2, to: Vector2, half_angle: float, normal: Vector2, amount: float, color: Color) -> void:
+	var length := from.distance_to(to)
+	if length < 1.0:
+		return
+	var along := (to - from) / length
+	var half := length * tan(half_angle)
+	var left := _cone_edge(from, to, along.rotated(-half_angle), normal)
+	var right := _cone_edge(from, to, along.rotated(half_angle), normal)
+	var tint := Color(color, clampf(amount, 0.0, 1.0))
+	_push(from, left, right, from, _cone_uv(Vector2.ZERO, along, length, half), _cone_uv(left - from, along, length, half),
+			_cone_uv(right - from, along, length, half), _cone_uv(Vector2.ZERO, along, length, half), tint)
+	if normal != Vector2.ZERO:
+		_oriented(to, normal.orthogonal() * left.distance_to(right) * 0.55, normal * 4.0, POOL_BASE, tint)
+
+
+## 光錐的邊碰到表面的點：斜著照地面時兩邊一長一短，不會穿進地面。
+func _cone_edge(from: Vector2, to: Vector2, direction: Vector2, normal: Vector2) -> Vector2:
+	var reach := from.distance_to(to)
+	var facing := direction.dot(normal)
+	if facing < -0.05:
+		reach = clampf((to - from).dot(normal) / facing, reach * 0.6, reach * 1.6)
+	return from + direction * reach
+
+
+func _cone_uv(offset: Vector2, along: Vector2, length: float, half: float) -> Vector2:
+	return Vector2(CONE_BASE + offset.dot(along) / length * 1000.0, along.cross(offset) / half)
 
 
 func _oriented(at: Vector2, x_axis: Vector2, y_axis: Vector2, base: float, tint: Color) -> void:

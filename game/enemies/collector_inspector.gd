@@ -184,7 +184,7 @@ func _show_telegraph() -> void:
 	# 要抓人：手上的電擊爪亮起來，腳前會被抓到的地面先震起塵土。
 	var t := clampf(fsm.time_in_state / maxf(0.01, float(_param("grab_telegraph"))), 0.0, 1.0)
 	var near := data.body_size.x * 0.5
-	telegraph_fx().ground(global_position + Vector2(facing * near, 0), global_position + Vector2(facing * (near + float(_param("grab_reach"))), 0), 0.25 + 0.75 * t, Palette.WARNING, 11.0)
+	telegraph_fx().ground(global_position + Vector2(facing * near, 0), global_position + Vector2(facing * (near + float(_param("grab_reach"))), 0), 0.25 + 0.75 * t, Palette.WARNING)
 	var hand := anchor_node(&"hand_front")
 	if hand != null:
 		telegraph_fx().charge(hand.global_position, t, Palette.CYAN, 9.0)

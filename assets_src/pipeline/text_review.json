@@ -625,7 +625,7 @@
   "art/creatures/repair_drone/arm.png": {"sha": "dafcb6ed1cb9396b", "verdict": "none", "read": "whole"},
   "art/creatures/repair_drone/body.png": {"sha": "eadcb42dd769ba7a", "verdict": "none", "read": "whole"},
   "art/creatures/salvage_arm/body.png": {"sha": "1fd59a4a97f70314", "verdict": "none", "read": "whole"},
-  "art/creatures/salvage_arm/tentacle.png": {"sha": "7e9345acaa237783", "verdict": "none", "read": "whole"},
+  "art/creatures/salvage_arm/tentacle.png": {"sha": "f20fe8d1feee41ea", "verdict": "none", "read": "whole"},
   "art/creatures/searchlight_drone/body.png": {"sha": "bed021d7eb144b4c", "verdict": "none", "read": "whole"},
   "art/creatures/searchlight_drone/thruster.png": {"sha": "3c6a83192d3b90a6", "verdict": "none", "read": "whole"},
   "art/creatures/shaft_bat/body.png": {"sha": "cbf20a307b737e35", "verdict": "none", "read": "whole"},

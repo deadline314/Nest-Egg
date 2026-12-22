@@ -80,11 +80,11 @@ func _physics_process(delta: float) -> void:
 	var side := Vector2(_radius, 0.0)
 	if _t >= 0.0:
 		var amount := 0.3 + 0.4 * _t + 0.3 * _bright
-		_fx.ground(feet - side, feet + side, amount, Palette.DANGER, 18.0)
+		_fx.ground(feet - side, feet + side, amount, Palette.DANGER)
 		for way: float in [-1.0, 1.0]:
 			_fx.arc(_boss.body_center(), feet + side * way, amount, COLOR)
 	if _release > 0.0:
 		var fade := _release / RELEASE_TIME
-		_fx.ground(feet - side, feet + side, fade, COLOR, 24.0)
+		_fx.ground(feet - side, feet + side, fade, COLOR)
 		for reach: float in [-1.0, -0.55, 0.6, 1.0]:
 			_fx.arc(_boss.body_center(), feet + side * reach, fade, COLOR)

@@ -686,6 +686,7 @@ func hit_pass() -> void:
 		var info := DamageInfo.create(_damage_now(def), Combat.Team.PLAYER, &"melee", Vector2(swing_facing * float(knock[0]), float(knock[1])))
 		info.stagger = int(def["stagger"])
 		info.impact = float(def["impact"])
+		info.swing = MeleeMove.swing(def)
 		info.attacker = weakref(host)
 		info.freeze_attacker = not feedback_done and hit_ids.is_empty()
 		info.origin = host.global_position

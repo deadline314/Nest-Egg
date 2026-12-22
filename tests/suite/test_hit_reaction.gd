@@ -25,6 +25,7 @@ func run() -> void:
 	await _test_boss_is_hard_to_move()
 	await _test_local_freeze()
 	await _test_hurt_direction()
+	await _test_hurt_follows_the_blade()
 	await _test_player_hurt_direction()
 	await _test_death_direction_and_force()
 	_test_every_body_lies_down()
@@ -842,3 +843,56 @@ func _test_tentacle_wave_and_sever() -> void:
 	target.queue_free()
 	await physics_frames(2)
 	await end_level(level)
+
+
+## 受擊的身體（NE-584）：被往下劈的人往前折、其他往後仰；停一下才撐起來；被打退時腳還踩在地上；
+## 槍口被打開，但一開火就回正。鎖定時槍往回抵緊。
+func _test_hurt_follows_the_blade() -> void:
+	var moves: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/melee/thermal_blade.json"))["attacks"]
+	check(MeleeMove.swing(moves["fall_cut"]) > 0.5 and MeleeMove.swing(moves["cut_2"]) < -0.5, "a chop swings down and a rising cut swings up")
+	var chest := {}
+	for swing: float in [0.0, 1.0]:
+		var rig := CharacterRig.new()
+		runner.get_tree().root.add_child(rig)
+		rig.setup("trooper")
+		rig.set_weapon("rifle")
+		var animator := rig.animator
+		var input := RigInput.new()
+		input.on_floor = true
+		for i in 60:
+			animator.update(1.0 / 60.0, input)
+		var ground: float = animator._lowest_foot_y()
+		input.hurt = true
+		input.hurt_scale = 2.2
+		input.hurt_hold = 0.12
+		input.hurt_swing = swing
+		input.staggered = true
+		var sunk := 0.0
+		var kept: Array[float] = []
+		for i in 24:
+			input.velocity.x = 200.0 * (1.0 - i / 24.0)
+			animator.update(1.0 / 60.0, input)
+			input.hurt = false
+			sunk = maxf(sunk, animator._lowest_foot_y() - ground)
+			kept.append(animator._hurt_amount())
+		chest[swing] = rig.bone(&"chest").rotation
+		check(sunk < 0.5, "the feet stay on the ground while pushed back (%.1f px)" % sunk)
+		check(is_equal_approx(kept[1], kept[5]) and kept[23] < kept[5], "the body holds the hit before it recovers")
+		input.hurt = true
+		animator.update(1.0 / 60.0, input)
+		input.hurt = false
+		check(animator.is_gun_knocked() and not is_zero_approx(animator._hurt_gun()), "the muzzle is knocked aside")
+		input.recoil = 1.0
+		animator.update(1.0 / 60.0, input)
+		check(not animator.is_gun_knocked() and is_zero_approx(animator._hurt_gun()), "firing brings the gun back on line")
+		rig.queue_free()
+	check(chest[1.0] > chest[0.0], "a downward chop folds the body forward, other hits lean it back")
+	var readiness := CombatReadiness.new()
+	readiness._profile = {"brace": {"stock": 2.0}}
+	for i in 30:
+		readiness.brace(1.0 / 60.0, 0.6)
+	var tracking := readiness.stock()
+	for i in 10:
+		readiness.brace(1.0 / 60.0, 0.8, true)
+	check(tracking > 1.0 and readiness.stock() < -1.0, "locking on pulls the gun into the shoulder (%.1f -> %.1f)" % [tracking, readiness.stock()])
+	await physics_frames(1)

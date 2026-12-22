@@ -16,6 +16,8 @@ const float FLAME = 50000.0;
 const float SLASH = 60000.0;
 const float RING = 70000.0;
 const float SHELL = 80000.0;
+const float CONE = 90000.0;
+const float POOL = 95000.0;
 // 光束那一塊的半高（像素），和 TelegraphFx.BEAM_HALF 一致。
 const float BEAM_HALF = 6.0;
 
@@ -24,7 +26,7 @@ uniform float flash : hint_range(0.0, 1.0) = 1.0;  // 減少閃爍時調低最�
 uniform float shade : hint_range(0.0, 1.0) = 1.0;  // 塵土與碎石自己不發光：暗的地方跟著暗
 
 varying flat vec4 tint;
-varying float world_x;
+varying vec2 world;
 
 float hash(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -41,7 +43,7 @@ float noise(vec2 p) {
 
 void vertex() {
 	tint = COLOR;
-	world_x = VERTEX.x;
+	world = VERTEX;
 }
 
 void fragment() {
@@ -145,6 +147,24 @@ void fragment() {
 			float grit = detail > 0.5 ? noise(p * 16.0 + around * TIME * 2.0) : 0.6;
 			light = (color * front * front * 0.75 * (0.3 + 0.9 * ragged) + vec3(0.5, 0.48, 0.46) * front * grit * 0.3) * lock;
 			cover = clamp(front * (0.1 + 0.3 * grit) * lock, 0.0, 1.0);
+		} else if (UV.x > 94000.0) {
+			// 燈光照到的那一塊：貼著表面的亮塊，中間亮、往外淡掉。
+			p.x = (p.x - POOL) / 1000.0;
+			float r = length(p);
+			light = color * exp(-r * r * 3.4) * smoothstep(1.0, 0.7, r) * mix(0.55, 0.95, lock);
+			cover = 0.0;
+		} else if (UV.x > 88000.0) {
+			// 搜尋的光錐：中間亮、兩側淡到看不見，沒有邊線；光裡看得到慢慢飄的灰。u 沿著光走 0～1，q 是橫向 -1～1。
+			float u = max((UV.x - CONE) / 1000.0, 0.001);
+			float q = abs(UV.y) / u;
+			float beam = smoothstep(1.0, 0.45, q) * smoothstep(0.0, 0.05, u) * (1.0 - 0.6 * u);
+			float dust = 1.0;
+			if (detail > 0.5) {
+				vec2 at = world * 0.034 + vec2(TIME * 0.12, -TIME * 0.05);
+				dust = 0.62 + 0.8 * (noise(at) * 0.6 + noise(at * 2.7 + vec2(-TIME * 0.2, 4.0)) * 0.4);
+			}
+			light = color * beam * dust * mix(0.24, 0.42, lock);
+			cover = beam * mix(0.03, 0.08, lock);
 		} else {
 			// 能量護罩：貼著身體的一層薄膜，正面幾乎看不到，邊緣才亮，表面有電流慢慢爬過。
 			p.x = (p.x - SHELL) / 1000.0;
@@ -198,19 +218,19 @@ void fragment() {
 			float y = UV.y;
 			float roll = TIME * mix(1.2, 3.2, amount);
 			// 灰的形狀跟著世界位置走：並排的兩塊不會長得一樣，招式移動時灰留在原地。
-			float drift = world_x + (noise(vec2(world_x * 0.2, y * 2.0 - roll)) - 0.5) * 9.0 * (0.3 + y);
+			float drift = world.x + (noise(vec2(world.x * 0.2, y * 2.0 - roll)) - 0.5) * 9.0 * (0.3 + y);
 			float puff = noise(vec2(drift * 0.12, y * 0.9 - roll * 0.5)) * 0.46 + noise(vec2(drift * 0.34 + y * 1.6, y * 2.6 - roll)) * 0.32;
 			puff += detail > 0.5 ? noise(vec2(drift * 0.9 - y * 2.0, y * 5.0 - roll * 1.9)) * 0.22 : 0.11;
-			float cloud = smoothstep(0.02, 0.5, puff * mix(0.75, 1.1, amount) - y * 1.05) * step(0.0, y) * smoothstep(0.0, 7.0, edge_near);
+			float cloud = smoothstep(0.1, 0.34, puff * mix(0.75, 1.1, amount) - y * 0.95) * step(0.0, y) * smoothstep(0.0, 7.0, edge_near);
 			// 碎石：小塊一跳一跳，越接近落下跳得越高越密。
-			vec2 cell = vec2(floor(world_x / 6.0), floor(TIME * 4.0 + hash(vec2(floor(world_x / 6.0), 2.0)) * 4.0));
+			vec2 cell = vec2(floor(world.x / 6.0), floor(TIME * 4.0 + hash(vec2(floor(world.x / 6.0), 2.0)) * 4.0));
 			float up = fract(TIME * 4.0 + hash(vec2(cell.x, 2.0)) * 4.0);
 			float stone_y = 4.0 * up * (1.0 - up) * hash(cell) * mix(0.2, 0.8, amount);
-			vec2 at = vec2(fract(world_x / 6.0) - 0.3 - 0.4 * hash(cell + 2.0), (y - stone_y - 0.04) * 2.7);
+			vec2 at = vec2(fract(world.x / 6.0) - 0.3 - 0.4 * hash(cell + 2.0), (y - stone_y - 0.04) * 1.67);
 			float size = 0.07 + 0.09 * hash(cell + 7.0);
 			float stone = smoothstep(size + 0.04, size - 0.02, abs(at.x) * 0.8 + abs(at.y + at.x * 0.4)) * step(hash(cell + 4.0), mix(0.3, 0.75, amount) + rim * 0.4) * inside;
 			// 裂縫透出來的光：斷斷續續貼著地面，兩端最亮；不是一條連續的線。
-			float crack = pow(noise(vec2(world_x * 0.23, 1.0)) * 0.75 + rim * 0.3, 2.2) * (0.6 + 0.8 * noise(vec2(world_x * 1.1, 5.0 + TIME * 3.0)));
+			float crack = pow(noise(vec2(world.x * 0.23, 1.0)) * 0.75 + rim * 0.3, 2.2) * (0.6 + 0.8 * noise(vec2(world.x * 1.1, 5.0 + TIME * 3.0)));
 			float skin = exp(-pow((y - 0.02) * mix(26.0, 15.0, crack), 2.0)) * inside * crack;
 			vec3 dust = mix(vec3(0.16, 0.15, 0.145), vec3(0.46, 0.42, 0.38), smoothstep(0.35, 0.75, puff)) * shade * 0.85;
 			dust += color * 0.5 * exp(-y * 6.0) * amount * (0.4 + 0.6 * rim);

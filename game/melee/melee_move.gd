@@ -57,6 +57,23 @@ static func hit_damage(def: Dictionary, i: int) -> int:
 	return int(def.get("damage", 0))
 
 
+## 刀往上還是往下揮：出招那一段（進度 0.4～0.6）武器角度的變化，1＝往下劈、-1＝往上撩、0＝直刺。
+static func swing(def: Dictionary) -> float:
+	var path: Variant = def.get("path")
+	if not path is Array or (path as Array).size() < 2:
+		return 0.0
+	return clampf(_angle_at(path, 0.6) - _angle_at(path, 0.4), -1.0, 1.0)
+
+
+static func _angle_at(path: Array, progress: float) -> float:
+	for i in range(1, path.size()):
+		var to: Dictionary = path[i]
+		if float(to["t"]) >= progress:
+			var from: Dictionary = path[i - 1]
+			return lerpf(float(from["angle"]), float(to["angle"]), clampf(inverse_lerp(float(from["t"]), float(to["t"]), progress), 0.0, 1.0))
+	return float((path.back() as Dictionary)["angle"])
+
+
 ## 身體的位移在這個動作進度的值：前搖時往後縮一點（預兆）、出手時到最前、跟隨段留在那裡、收招回到原位。
 ## 回傳 (骨盆前後, 骨盆上下, 胸口轉角)。
 static func body_at(def: Dictionary, progress: float) -> Vector3:

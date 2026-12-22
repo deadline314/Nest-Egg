@@ -1056,7 +1056,7 @@ func _show_materialize(t: float) -> void:
 	var fx := _combat_fx()
 	for side: float in [-1.0, 1.0]:
 		fx.arc(to_global(Vector2(side * 8.0, 0.0)), to_global(Vector2(side * -5.0, top * (1.2 - t))), t, Palette.CYAN, 8.0)
-	fx.ground(to_global(Vector2(-14.0, 0.0)), to_global(Vector2(14.0, 0.0)), t, Palette.CYAN, 10.0)
+	fx.ground(to_global(Vector2(-14.0, 0.0)), to_global(Vector2(14.0, 0.0)), t, Palette.CYAN)
 
 
 func _combat_fx() -> TelegraphFx:

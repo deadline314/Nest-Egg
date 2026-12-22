@@ -1338,7 +1338,7 @@ func _show_telegraph() -> void:
 	if not _marks.is_empty():
 		var radius := _param("radius", 22.0)
 		for mark in _marks:
-			telegraph_fx().ground(mark + Vector2(-radius, 0), mark + Vector2(radius, 0), 0.3 + 0.7 * _windup_amount(), Palette.WARNING, 22.0)
+			telegraph_fx().ground(mark + Vector2(-radius, 0), mark + Vector2(radius, 0), 0.3 + 0.7 * _windup_amount(), Palette.WARNING)
 	_show_open_parts()
 
 
@@ -1360,10 +1360,10 @@ func _show_windup(t: float) -> void:
 		&"pounce":
 			var half := data.body_size.x * 0.5
 			var landing := Vector2(_pounce_x, global_position.y)
-			telegraph_fx().ground(landing + Vector2(-half, 0), landing + Vector2(half, 0), 0.3 + 0.7 * t, Palette.WARNING, 22.0)
+			telegraph_fx().ground(landing + Vector2(-half, 0), landing + Vector2(half, 0), 0.3 + 0.7 * t, Palette.WARNING)
 		&"slam":
 			var rect := slam_rect()
-			telegraph_fx().ground(global_position + Vector2(rect.position.x, 0), global_position + Vector2(rect.end.x, 0), 0.3 + 0.7 * t, Palette.WARNING, 20.0)
+			telegraph_fx().ground(global_position + Vector2(rect.position.x, 0), global_position + Vector2(rect.end.x, 0), 0.3 + 0.7 * t, Palette.WARNING)
 		&"fan":
 			_show_fan(t)
 		&"rush":
@@ -1377,7 +1377,7 @@ func _show_lunge_path(t: float) -> void:
 	telegraph_fx().ground(from, from.lerp(to, minf(1.0, 0.35 + t)), 0.25 + 0.75 * t)
 	if _lunge_hits_leash or _lunge_crashes:
 		var front := to + Vector2(facing * _param("front", data.body_size.x * 0.5), 0) if _lunge_crashes else to
-		telegraph_fx().ground(front + Vector2(-8, 0), front + Vector2(8, 0), t, Palette.WARNING, 30.0)
+		telegraph_fx().ground(front + Vector2(-8, 0), front + Vector2(8, 0), t, Palette.WARNING)
 
 
 ## 徒手撒出去的扇形：靠甩手的動作看方向，手上那一疊先反光，鎖定後明顯變亮。

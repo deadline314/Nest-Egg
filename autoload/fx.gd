@@ -597,8 +597,8 @@ func _on_hit_confirmed(world_position: Vector2, killed: bool) -> void:
 		flash_light(world_position, Palette.CYAN.lerp(Palette.WHITE, 0.5), 48.0, 0.9, 0.1)
 
 
-## 範圍爆炸（延後一影格生效，避免在物理回呼中查詢空間）。damage = 0 時只有視覺。
-func explosion(position: Vector2, radius: float, damage: int, team: Combat.Team, source_id: StringName, color := Palette.WARNING) -> void:
+## 範圍爆炸（延後一影格生效，避免在物理回呼中查詢空間）。damage = 0 時只有視覺。burning 為 false 是重物砸在地上：同樣的範圍與傷害，只有推開的塵土、碎塊與悶響，沒有火。
+func explosion(position: Vector2, radius: float, damage: int, team: Combat.Team, source_id: StringName, color := Palette.WARNING, burning := true) -> void:
 	EventBus.world_noise.emit(position, clampf(radius / 30.0, 1.5, 3.0))
 	if _container == null:
 		return
@@ -612,8 +612,12 @@ func explosion(position: Vector2, radius: float, damage: int, team: Combat.Team,
 	blast.color = color
 	blast.position = position
 	_container.add_child.call_deferred(blast)
-	if not _explosion_visual(position, radius, color):
+	if not _explosion_visual(position, radius, color, burning):
 		return  # keep both damage teams, but emit their visual/audio/flash only once
+	if not burning:
+		Feel.shake_strength(clampf(radius / 6.0, 2.0, 8.0), 0.25)
+		Sfx.play(&"melee_maul_hit_heavy", -2.0, 0.1)
+		return
 	# 爆炸照亮四周：整個環境光被帶亮（爆炸越大越亮），再加一盞以爆炸為中心的暖光照近處的地面與角色；
 	# 兩者都跟火球一樣久，火球還亮著的時候四周不會先暗掉。
 	flash_light(position, color.lerp(Palette.DANGER, BLAST_LIGHT_WARMTH), radius * BLAST_LIGHT_REACH, BLAST_LIGHT_ENERGY * Settings.flash_scale(), BLAST_FIRE_TIME * 0.6, BLAST_FIRE_TIME * 0.5)
@@ -624,7 +628,7 @@ func explosion(position: Vector2, radius: float, damage: int, team: Combat.Team,
 
 ## 爆炸的視覺：一兩格白黃色的閃光，接著是翻滾的濃煙、縫裡透出暗橘色的火，火先熄、煙往上散；
 ## 地面的塵土往兩側推開，碎塊飛出去落地，落點冒一點煙。在空中炸開時另有幾段很淡的氣浪，沒有圓圈。
-func _explosion_visual(position: Vector2, radius: float, color: Color) -> bool:
+func _explosion_visual(position: Vector2, radius: float, color: Color, burning := true) -> bool:
 	if _glow == null:
 		return false
 	# 同一處同時間的第二次爆炸（玩家陣營與敵人陣營各炸一次）只畫一次。
@@ -636,6 +640,11 @@ func _explosion_visual(position: Vector2, radius: float, color: Color) -> bool:
 	var r := maxf(8.0, radius)
 	var floor_y := _floor_below(position, r * BLAST_GROUND_REACH)
 	var grounded := not is_nan(floor_y)
+	if not burning:
+		if grounded:
+			_blast_ground(Vector2(position.x, floor_y), r)
+		GunFx.chips(BLAST_DEBRIS, _particle_count(8), position, Vector2.UP, color)
+		return true
 	fireball(position, r, color, grounded)
 	if grounded:
 		# 地面反光：一道壓扁的暖光貼在地上，跟火一起退。

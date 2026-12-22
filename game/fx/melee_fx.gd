@@ -13,7 +13,7 @@ static func hit(at: Vector2, direction: Vector2, color: Color, kind: StringName,
 	match kind:
 		&"crush":
 			Fx.dust(at + Vector2(0.0, 18.0), 5, 36.0)
-			Fx.shock(at, 40.0 if heavy else 26.0, 0.03, color, 0.3)
+			Fx.shock(at, 40.0 if heavy else 26.0, 0.025, color, 0.15)  # 一圈細波，0.15 秒就散，不罩住被打的人
 			Fx.sparks(at, color, 8, 260.0, 0.3, dir, 1.5, 320.0)
 			Fx.flare(at, color, 26.0, 0.09)
 		&"pierce":

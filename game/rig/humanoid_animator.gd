@@ -119,6 +119,10 @@ const ACTIONS_PATH := "res://art/rigs/action_poses.json"
 const SPRING_MIN := -0.8
 const SPRING_MAX := 1.6
 const HURT_TIME := 0.22
+## 被劈中往下沉幾像素；槍口被帶開的角度（乘上受擊幅度）與上限。
+const HURT_SINK := 2.4
+const HURT_GUN := 0.42
+const HURT_GUN_MAX := 0.75
 ## 腳踩實地補償的上限（像素）。
 const GROUND_MAX_SHIFT := 16.0
 var _sag_limit := GROUND_MAX_SHIFT  ## 骨盆最多下沉多少；跪坐這種臀部落到腳跟的姿勢由 NpcAnimator 依姿勢資料放寬
@@ -167,6 +171,9 @@ var _recoil_strain := 0.0
 var _recoil_level := false
 var _hurt_left := 0.0
 var _hurt_scale := 1.0
+var _hurt_holds := false
+var _gun_knocked := false
+var _hurt_swing := 0.0
 var _hurt_dir := 1.0
 var _death_dir := 1.0
 var _death_force := 0.0
@@ -442,6 +449,8 @@ static func _merge_into(base: Dictionary, over: Dictionary) -> void:
 
 func update(delta: float, input: RigInput) -> void:
 	_time += delta
+	if input.recoil > 0.0:
+		_gun_knocked = false  # 開火就是已經把槍拉回來了
 	if input.recoil > _recoil:
 		_recoil = input.recoil
 	var recoil: Dictionary = _motion["recoil"]
@@ -451,7 +460,10 @@ func update(delta: float, input: RigInput) -> void:
 	_recoil_rise *= exp(-RECOIL_RISE_SETTLE * delta)
 	_recoil_strain = move_toward(_recoil_strain, 0.0, float(recoil["strain_decay"]) * delta)
 	if input.hurt:
-		_hurt_left = HURT_TIME
+		_hurt_left = HURT_TIME + input.hurt_hold
+		_hurt_holds = input.hurt_hold > 0.0
+		_gun_knocked = _hurt_holds
+		_hurt_swing = input.hurt_swing
 		_hurt_scale = input.hurt_scale
 		_hurt_dir = input.hurt_dir
 		_kick_springs("hurt", input.hurt_dir)
@@ -481,7 +493,7 @@ func update(delta: float, input: RigInput) -> void:
 	readiness.update(delta, input.relaxed and not input.dead, float(relax["speed"]),
 			input.ready_yields or input.blocking or input.shield_forward or input.recoil > 0.0 or input.action != &"",
 			input.dashing or input.staggered or input.hurt or input.dead or not input.on_floor, input.melee_stance)
-	readiness.brace(delta, input.ready_brace)
+	readiness.brace(delta, input.ready_brace, input.ready_locked)
 	var lowered := readiness.lowered()
 	var look_angle := aim_angle * (1.0 - lowered)  # 頭與上身看前方，不跟著垂下的槍口低頭
 	aim_angle = lerpf(aim_angle, readiness.calm_value("aim", float(relax["aim"])), lowered) + readiness.offset(&"aim")
@@ -526,7 +538,7 @@ func update(delta: float, input: RigInput) -> void:
 	_gait_amp_now = lerpf(_gait_amp_now, _gait_amp if _gait_on else 0.0, 1.0 - exp(-10.0 * delta))
 	if floor_pose:
 		if _gait_w > 0.01:
-			_step_legs(input.stage_grounded)
+			_step_legs(input.stage_grounded or input.staggered or _hurt_left > 0.0)  # 被打退時步態正在淡入，身體壓低也不能把腳踩進地面
 		elif ground_idle and not _feet_placed:  # 姿勢已經把腳放在地上（NPC 坐、蹲）時，不再用補償推翻它
 			_plant_feet(delta)
 			if _idle_pin_w > 0.01:
@@ -765,12 +777,17 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 		if input.on_floor and not input.crouching and not bool(block["plant_feet"]):
 			_set_legs_from(pose, block["legs"])
 	if input.staggered:
-		pose[&"chest"] = float(hurt["stagger_chest"])
+		# 由上往下劈中的人往前折下去，其他的往後仰。
+		pose[&"chest"] = float(hurt["stagger_chest"]) * (1.0 - 2.0 * maxf(0.0, _hurt_swing))
 	if _hurt_left > 0.0:
-		var kick := float(hurt["kick"]) * _hurt_scale * _hurt_dir * (_hurt_left / HURT_TIME)
-		pose[&"chest"] = float(pose.get(&"chest", 0.0)) - kick
-		pose[&"head"] = float(pose.get(&"head", 0.0)) - kick * HURT_HEAD_RATIO
+		var amount := _hurt_amount()
+		var kick := float(hurt["kick"]) * _hurt_scale * _hurt_dir * amount
+		var down := maxf(0.0, _hurt_swing)
+		var bend := lerpf(-kick, absf(kick), down) * (1.0 + 0.35 * maxf(0.0, -_hurt_swing))
+		pose[&"chest"] = float(pose.get(&"chest", 0.0)) + bend
+		pose[&"head"] = float(pose.get(&"head", 0.0)) + bend * HURT_HEAD_RATIO
 		pose[&"_hip_x"] = float(pose.get(&"_hip_x", 0.0)) - kick * HURT_HIP_PUSH
+		pose[&"_hip_y"] = float(pose.get(&"_hip_y", 0.0)) + HURT_SINK * _hurt_scale * down * amount
 	# 上半身跟著準星微轉，頭看向準星。
 	var look: Dictionary = m["look"]
 	pose[&"chest"] = float(pose.get(&"chest", 0.0)) + aim_angle * float(look["chest"]) - _recoil * float((_motion["recoil"] as Dictionary)["chest"]) \
@@ -1609,13 +1626,33 @@ func refresh_weapon_aim(input: RigInput) -> void:
 	_recoil_level = false
 
 
+## 受擊姿勢還剩多少：有停住時間的先停在最底，再緩緩回正；沒有的照舊一路退。
+func _hurt_amount() -> float:
+	var left := minf(1.0, _hurt_left / HURT_TIME)
+	return smoothstep(0.0, 1.0, left) if _hurt_holds else left
+
+
+## 槍正被打開、還沒拉回來。
+func is_gun_knocked() -> bool:
+	return _gun_knocked and _hurt_left > 0.0
+
+
+## 槍口被打開多少：跟著刀走（往下劈就往下、往上撩就往上，其他的往上彈），比身體晚一點回來。
+func _hurt_gun() -> float:
+	if not is_gun_knocked():
+		return 0.0
+	var back := 1.0 - minf(1.0, _hurt_left / HURT_TIME)
+	var way := _hurt_swing if absf(_hurt_swing) > 0.25 else -0.6
+	return clampf(HURT_GUN * _hurt_scale * way, -HURT_GUN_MAX, HURT_GUN_MAX) * (1.0 - back * back * back)
+
+
 func _local_aim_angle(input: RigInput) -> float:
 	return clampf(Vector2(input.aim_dir.x * input.facing, input.aim_dir.y).angle(), -MAX_AIM_ANGLE, MAX_AIM_ANGLE)
 
 
 func _solve_arms(input: RigInput, aim_angle: float) -> void:
 	if not _recoil_level:
-		aim_angle = clampf(aim_angle - _recoil_rise - _recoil_strain * float((_motion["recoil"] as Dictionary)["strain_rise"]), -MAX_AIM_ANGLE, MAX_AIM_ANGLE)
+		aim_angle = clampf(aim_angle + _hurt_gun() - _recoil_rise - _recoil_strain * float((_motion["recoil"] as Dictionary)["strain_rise"]), -MAX_AIM_ANGLE, MAX_AIM_ANGLE)
 	var weapon := _rig.weapon_def()
 	var weapon_root := _rig.weapon_root()
 	var action_arms := {}
@@ -1641,7 +1678,7 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 	var anchor_point: Vector2 = _global_pos.get(anchor_bone, Vector2.ZERO) + (anchor[1] as Vector2).rotated(_global_angle.get(anchor_bone, 0.0))
 	var firearm_weight := smoothstep(0.0, 1.0, input.guard_firearm_weight)
 	var reach_scale := lerpf(1.0, 0.7, firearm_weight) if input.forearm_brace else (0.7 if input.blocking else 1.0)
-	var reach: float = anchor[2] * reach_scale * readiness.reach_scale() + readiness.offset(&"reach") - _recoil * float((_motion["recoil"] as Dictionary)["reach"])
+	var reach: float = anchor[2] * reach_scale * readiness.reach_scale() + readiness.offset(&"reach") + readiness.stock() - _recoil * float((_motion["recoil"] as Dictionary)["reach"])
 	var aim := Vector2.RIGHT.rotated(aim_angle)
 	var lift := 0.0
 	if not weapon.is_empty():

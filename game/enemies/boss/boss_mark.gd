@@ -314,7 +314,7 @@ func _show_marks() -> void:
 		var lit := bool(pad["lit"])
 		var left := pos + Vector2(-PAD_WIDTH * 0.5, 0.0)
 		if lit:
-			_fx.ground(left, left + Vector2(PAD_WIDTH, 0.0), 0.35, Palette.WHITE, 9.0)
+			_fx.ground(left, left + Vector2(PAD_WIDTH, 0.0), 0.35, Palette.WHITE)
 		for s in max_stacks:
 			var on := lit and s < stacks
 			_fx.charge(left + Vector2(PAD_WIDTH * (s + 0.5) / float(max_stacks), -2.0), 0.9 if on else 0.2, Palette.WHITE, 5.0 if lit else 3.5)

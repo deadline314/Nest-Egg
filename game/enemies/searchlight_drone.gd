@@ -37,7 +37,8 @@ var _beam_end := Vector2.ZERO
 var _beep_left := 0.0
 var _power_check := 0.0
 var _powered := true
-var _shaft: LightShaft
+var _beam_normal := Vector2.ZERO
+var _flash := 1.0
 var _pool: PointLight2D
 var _sweep_time := 0.0
 
@@ -59,12 +60,6 @@ func _ready() -> void:
 	# 光束從掃動範圍的最左邊開始，玩家第一次看到時它還沒掃到自己。
 	_sweep_time = -PI * 0.5 / maxf(0.1, data.ability_speed)
 	_beam_length = data.attack_range
-	_shaft = LightShaft.new()
-	_shaft.length = data.attack_range
-	_shaft.half_width = data.attack_range * tan(BEAM_HALF_ANGLE)
-	_shaft.halo_radius = 9.0
-	_shaft.intensity = 0.0
-	add_child(_shaft)
 	# 光束末端的光池：受預算管理的場景光，所以迷彩獵手站進光裡會現形。
 	_pool = LightKit.create_point_light(COLOR_PATROL, 70.0, 1.2, false)
 	_pool.enabled = false
@@ -280,7 +275,7 @@ func _beam_active() -> bool:
 
 
 func _update_beam() -> void:
-	if _shaft == null:
+	if _pool == null:
 		return
 	if not _beam_active():
 		_set_beam_visible(false)
@@ -291,31 +286,24 @@ func _update_beam() -> void:
 	var end := origin + dir * data.attack_range
 	var query := PhysicsRayQueryParameters2D.create(origin, end, Layers.WORLD)
 	var hit := get_world_2d().direct_space_state.intersect_ray(query)
+	_beam_normal = Vector2.ZERO
 	if not hit.is_empty():
 		end = hit["position"]
+		_beam_normal = hit["normal"]
 	_beam_end = end
 	_beam_length = maxf(8.0, origin.distance_to(end))
 	var color := _beam_color()
-	var flash := 1.0
+	_flash = 1.0
 	if fsm.is_in(&"alarm"):
-		flash = 0.65 + 0.35 * sin(fsm.time_in_state * 26.0)
-	_shaft.position = to_local(origin)
-	_shaft.direction = dir
-	_shaft.length = _beam_length
-	_shaft.half_width = _beam_length * tan(BEAM_HALF_ANGLE)
-	_shaft.color = color
-	_shaft.intensity = (1.25 + 0.25 * _charge) * flash
-	_shaft.visible = true
+		_flash = 0.65 + 0.35 * sin(fsm.time_in_state * 26.0)
 	_pool.enabled = true
 	_pool.global_position = end - dir * 6.0
 	_pool.color = color
-	_pool.energy = 1.2 * flash
+	_pool.energy = 1.2 * _flash
 
 
 ## 熄滅光束（停電、暈眩、死亡）。
 func _set_beam_visible(on: bool) -> void:
-	if _shaft != null and not on:
-		_shaft.intensity = 0.0
 	if _pool != null and not on:
 		_pool.enabled = false
 
@@ -327,13 +315,8 @@ func _set_beam_visible(on: bool) -> void:
 func _show_telegraph() -> void:
 	if not _beam_active():
 		return
-	# 光錐的兩道邊在灰塵裡看得見，光影品質調低也分得出危險範圍；站在光裡越久邊越實、燈越亮。
 	var from := _beam_origin()
-	var dir := beam_direction()
-	var spread := dir.orthogonal() * tan(BEAM_HALF_ANGLE) * _beam_length
-	var tip := from + dir * _beam_length
-	telegraph_fx().hot_beam(from, tip + spread, _charge * 0.8, _beam_color(), false)
-	telegraph_fx().hot_beam(from, tip - spread, _charge * 0.8, _beam_color(), false)
+	telegraph_fx().cone(from, _beam_end, BEAM_HALF_ANGLE, _beam_normal, clampf(_charge, 0.0, 1.0) * _flash, _beam_color())
 	if _charge > 0.0:
 		telegraph_fx().charge(from, _charge, _beam_color(), 14.0)
 

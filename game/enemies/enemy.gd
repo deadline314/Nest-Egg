@@ -28,7 +28,13 @@ const EYE_UP := 4.5
 const EYE_GLOW := 6.0
 ## 紅點落在人身上時，從碰撞框邊緣往身體中線移多少；追著瞄時紅點飄動的幅度（像素）。
 const SPOT_ON_BODY := 0.7
-const AIM_SWAY := 1.5
+const AIM_SWAY := 2.4
+## 紅點：追著瞄時大而散，鎖定那一刻縮成一小點。
+const SPOT_TRACKING := 6.5
+const SPOT_LOCKED := 3.4
+## 瞄著玩家的人在畫面外：他那一側的畫面邊緣透出紅光。
+const EDGE_GLOW_SIZE := 26.0
+const EDGE_INSET := 2.0
 ## 沒戴面罩的外觀共用的待戰設定名稱（見 readiness.json 的 skins）。
 const BARE_FACED := &"thug"
 ## 被引來時眼睛反光一閃的時間。
@@ -66,6 +72,11 @@ const MACHINE_FLASH_GLOW := 1.25
 const DAMAGE_WEAR := 0.22
 const DAMAGE_WEAR_COLOR := Color(0.22, 0.14, 0.1)
 const CORPSE_FAST_FADE := 0.2
+## 後仰先停住這麼久才回正（輕擊、畏縮、硬直），看得出被打中；只改姿勢，不影響什麼時候能再動。
+const HURT_HOLD: Array[float] = [0.04, 0.1, 0.12]
+## 比一般人難撼動的（韌性高）動得少，最少剩這麼多。
+const HURT_POISE := 4.0
+const HURT_LEAST := 0.25
 const LIGHT_HURT_SCALE := 0.4
 const FLINCH_HURT_SCALE := 1.2
 const STAGGER_HURT_SCALE := 2.2
@@ -150,6 +161,8 @@ var _poise_load := 0.0
 var _reaction_grace_left := 0.0
 const TELEGRAPH_LIGHT_RADIUS := 90.0
 var _telegraph_left := 0.0
+var _aim_tracking := false
+var _aim_locked := false
 ## 攻擊預兆的紅光（第一次預兆時才建立；不受預算管理，數量少、只在預兆期間亮）。
 var _telegraph_light: PointLight2D
 var _telegraph_light_scale := 1.0
@@ -448,6 +461,7 @@ func _drive_rig(delta: float) -> void:
 	_rig_input.relaxed = _alert_left <= 0.0 and data.relaxed_states.has(String(fsm.current))
 	_rig_input.ready_yields = is_telegraphing()  # 開始瞄準就把手讓出來，預警的雷射不會跟著晃
 	_rig_input.ready_brace = telegraph_progress() if is_telegraphing() else 0.0
+	_rig_input.ready_locked = _aim_locked and is_telegraphing()
 	_rig_input.dead = _dying
 	_update_rig_action()
 	_rig_state(_rig_input)
@@ -633,6 +647,8 @@ func _physics_process(delta: float) -> void:
 			velocity = velocity.move_toward(Vector2.ZERO, 600.0 * delta)
 	else:
 		_telegraph_left = maxf(0.0, _telegraph_left - delta)
+		if rig != null and rig.animator != null and rig.animator.is_gun_knocked():
+			rig.refresh_weapon_aim(_rig_input)  # 槍被打開只是畫面：瞄準與開火照沒被打開的槍口算
 		if entrance == null or not entrance.tick(delta):
 			fsm.tick(delta)
 			_hold_at_hazard_edge()
@@ -883,7 +899,9 @@ func _on_damaged(info: DamageInfo) -> void:
 		rig.flash(0.5 if tier == HitTier.LIGHT else 1.0)
 		rig.set_armor_ratio(health.ratio())
 		_rig_input.hurt = true
-		_rig_input.hurt_scale = [LIGHT_HURT_SCALE, FLINCH_HURT_SCALE, STAGGER_HURT_SCALE][tier]
+		_rig_input.hurt_scale = [LIGHT_HURT_SCALE, FLINCH_HURT_SCALE, STAGGER_HURT_SCALE][tier] * clampf(HURT_POISE / maxf(0.1, data.poise), HURT_LEAST, 1.0)
+		_rig_input.hurt_hold = HURT_HOLD[tier]
+		_rig_input.hurt_swing = info.swing
 		_rig_input.hurt_dir = 1.0 if _hit_from_front(info) else -1.0
 	if info.knockback != Vector2.ZERO and data.knockback_scale > 0.0:
 		velocity += info.knockback * data.knockback_scale
@@ -1253,6 +1271,8 @@ func _lock_from(ratio: float) -> float:
 
 ## 雷射瞄準：從 origin 沿 direction 打到第一個牆或玩家為止。lock 0＝追著瞄、大於 0＝鎖定（越接近 1 越快開火）。
 func _aim_beam(origin: Vector2, direction: Vector2, lock := 0.0, color := Palette.DANGER, reach := AIM_BEAM_REACH) -> void:
+	_note_aim(lock > 0.0)
+	_edge_glow(origin, lock, color)
 	_aim_ray.from = origin
 	_aim_ray.to = origin + direction * reach
 	var hit := get_world_2d().direct_space_state.intersect_ray(_aim_ray)
@@ -1272,7 +1292,28 @@ func _aim_beam(origin: Vector2, direction: Vector2, lock := 0.0, color := Palett
 		# 還在追著瞄：手會晃，紅點跟著飄；鎖定以後就釘住不動。
 		var sway := Vector2(sin(_anim_time * 5.3) + 0.6 * sin(_anim_time * 8.9), 0.7 * cos(_anim_time * 6.7))
 		end += sway * AIM_SWAY if normal == Vector2.ZERO else normal.orthogonal() * sway.x * AIM_SWAY
-	telegraph_fx().spot(end, normal, lock, color)
+	telegraph_fx().spot(end, normal, lock, color, SPOT_TRACKING if lock <= 0.0 else SPOT_LOCKED)
+
+
+## 從追著瞄變成鎖定的那一刻：槍托抵緊、紅點停住縮小，短短響一聲。一開始就鎖定的招式（俯衝）沒有這一刻。
+func _note_aim(locked: bool) -> void:
+	if locked and _aim_tracking:
+		_aim_locked = true
+		Sfx.play(&"beep", -9.0, 0.02, 0, 1.5)
+	elif not locked:
+		_aim_locked = false
+	_aim_tracking = not locked
+
+
+## 在畫面外瞄著玩家：畫面邊緣、他所在的方向透出紅光，鎖定時變亮。
+func _edge_glow(from: Vector2, lock: float, color: Color) -> void:
+	var view := get_viewport().get_canvas_transform().affine_inverse() * get_viewport().get_visible_rect()
+	if view.has_point(from):
+		return
+	view = view.grow(-EDGE_INSET)
+	var at := from.clamp(view.position, view.end)
+	var inward := Vector2.RIGHT * signf(at.x - from.x) if absf(at.x - from.x) > absf(at.y - from.y) else Vector2.DOWN * signf(at.y - from.y)
+	telegraph_fx().spot(at, inward, maxf(0.35, lock), color, EDGE_GLOW_SIZE)
 
 
 ## 要出手前面罩亮起來：開頭一閃提醒注意，出手前再亮起來；中間壓低，讀的是動作。

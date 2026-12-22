@@ -112,7 +112,7 @@ func _slam_tick(_delta: float) -> void:
 	chain.set_aim_point(_slam_point)
 	if not _slam_done and fsm.time_in_state >= SLAM_IMPACT_AT:
 		_slam_done = true
-		Fx.explosion(_slam_point + Vector2(0, -4), SLAM_RADIUS, maxi(1, data.ability_damage), Combat.Team.ENEMY, &"salvage_slam", data.color)
+		Fx.explosion(_slam_point + Vector2(0, -4), SLAM_RADIUS, maxi(1, data.ability_damage), Combat.Team.ENEMY, &"salvage_slam", data.color, false)
 		Feel.shake_strength(2.5, 0.15)
 	if fsm.time_in_state >= SLAM_TIME:
 		fsm.transition(&"recover")
@@ -169,4 +169,4 @@ func _on_stunned() -> void:
 func _show_telegraph() -> void:
 	if fsm.is_in(&"slam_windup") or fsm.is_in(&"slam"):
 		var amount := 1.0 if fsm.is_in(&"slam") else 0.3 + 0.7 * telegraph_progress()
-		telegraph_fx().ground(_slam_point + Vector2(-SLAM_RADIUS, 0), _slam_point + Vector2(SLAM_RADIUS, 0), amount, Palette.WARNING, 22.0)
+		telegraph_fx().ground(_slam_point + Vector2(-SLAM_RADIUS, 0), _slam_point + Vector2(SLAM_RADIUS, 0), amount, Palette.WARNING)

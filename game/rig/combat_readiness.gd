@@ -8,7 +8,7 @@ extends RefCounted
 ##         scan（巡邏時張望：head 幅度、period 秒）。
 ##   stance：待戰的站姿，加在待機上：chest、head、hip_drop（骨盆下降像素）、feet（前腳、後腳前後各跨多少像素）。
 ##   brace：瞄準時再壓低多少，前 BRACE_TIME 的時間壓到位（鎖定前就停住，彈道不會在鎖定後移動）：chest、head、hip_drop；
-##         sight 是鎖定後臉貼上瞄具的低頭（弧度）。
+##         sight 是鎖定後臉貼上瞄具的低頭（弧度）；stock 是瞄準時槍往前多伸、鎖定時往回抵緊的像素；press 是鎖定時肩膀壓進槍托的前傾（弧度）。
 ##   enter／leave：動作清單，每個人依自己的編號固定用其中一個；keys 依時間 t（0～1）排，沒寫的頻道是 0：
 ##         aim、reach、chest、head、hip_y、wrist（近戰武器的角度）。leave 的 hold 是張望幾秒後才放下武器。
 ##   sounds：{raise、lower}（可省略），武器真的從低處舉起、真的開始放下時由 cue 通知，誰要出聲誰接。
@@ -31,6 +31,8 @@ const STEP_LIFT := 2.2
 ## 瞄準的前幾成時間把重心壓到位；開火後多快站回來（每秒）。
 const BRACE_TIME := 0.4
 const BRACE_RELEASE := 3.0
+## 鎖定的姿勢多快到位（每秒）：約 0.07 秒，一頓就看得出來。
+const LOCK_SPEED := 14.0
 const SPEED_SPREAD := 0.18
 ## 武器放低到這個程度才算真的放下：放下經過這裡時出聲，也要低過這裡再舉起來才出聲。交戰不到 SEARCH_AFTER 就結束的不出聲。
 const CUE_FROM := 0.5
@@ -55,6 +57,7 @@ var _time := 0.0
 var _stand := 1.0  # 身體壓低站開的程度：武器瞬間到位時，身體仍然是一步一步跟上
 var _brace := 0.0
 var _sight := 0.0
+var _set := 0.0
 var _step := 1.0  # 兩腳跨開的程度；出招時腳踩在原地，不跟著換站姿
 
 
@@ -128,10 +131,11 @@ func update(delta: float, relaxed: bool, legacy_speed: float, yields := false, r
 
 
 ## 瞄準的進度（0～1，0＝沒有在瞄）；不瞄了就慢慢站回來。
-func brace(delta: float, progress: float) -> void:
+func brace(delta: float, progress: float, locked := false) -> void:
+	_set = move_toward(_set, 1.0 if locked else 0.0, delta * (LOCK_SPEED if locked else BRACE_RELEASE))
 	if progress > 0.0:
 		_brace = maxf(_brace, smoothstep(0.0, BRACE_TIME, progress))
-		_sight = maxf(_sight, smoothstep(0.55, 0.8, progress))
+		_sight = maxf(_sight, _set)
 	else:
 		_brace = move_toward(_brace, 0.0, BRACE_RELEASE * delta)
 		_sight = move_toward(_sight, 0.0, BRACE_RELEASE * delta)
@@ -153,6 +157,7 @@ func snap_ready() -> void:
 
 func reset(relaxed: bool) -> void:
 	calm = 1.0 if relaxed else 0.0
+	_set = 0.0
 	_brace = 0.0
 	_sight = 0.0
 	_was_relaxed = relaxed
@@ -181,8 +186,13 @@ func offset(channel: StringName) -> float:
 	return _values[CHANNELS.find(channel)]
 
 
+## 瞄著的時候槍離肩膀遠一點，鎖定時往回抵緊；只沿著槍的方向，彈道不變。
+func stock() -> float:
+	return _braced("stock") * (_brace - 2.0 * _set)
+
+
 func chest() -> float:
-	return lerpf(calm_value("chest", 0.0), _stance("chest"), _eased()) + _braced("chest") * _brace + _values[2]
+	return lerpf(calm_value("chest", 0.0), _stance("chest"), _eased()) + _braced("chest") * _brace + _braced("press") * _set + _values[2]
 
 
 func head() -> float:

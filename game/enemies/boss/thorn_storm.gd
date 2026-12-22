@@ -15,7 +15,6 @@ const LEADER_HEIGHT := 46.0
 ## 雷從多高的地方下來，與從多高往下找最上面的地面（側道、天線座、屋頂）。
 const SKY := 230.0
 ## 屋頂是濕的：揚不起灰，只有水面跟著震。
-const WET_HEIGHT := 9.0
 const SHEEN_TIME := 0.5
 ## 雷打在濕屋頂上濺起的水。
 const STRIKE_SPLASH := {"cell": "splash", "length": 34.0, "life": 0.42, "alpha": 0.85, "tint": "#d6e8f4", "upright": true}
@@ -401,7 +400,7 @@ func _physics_process(_delta: float) -> void:
 	for i in range(_landed, _lit):
 		var at := _rings[i]
 		var t := clampf((_time - i * _gap) / _fuse, 0.0, 1.0)
-		_fx.ground(at - side, at + side, 0.35 + 0.6 * t, Palette.DANGER, WET_HEIGHT)
+		_fx.ground(at - side, at + side, 0.35 + 0.6 * t, Palette.DANGER)
 		_fx.arc(at - side + Vector2(0.0, -1.5), at + side + Vector2(0.0, -1.5), 0.4 + 0.5 * t, BOLT_COLOR, 5.0)
 		if t > 0.45:
 			_fx.arc(at, at + Vector2(0.0, -LEADER_HEIGHT * t), t * 0.7, BOLT_COLOR, 6.0)

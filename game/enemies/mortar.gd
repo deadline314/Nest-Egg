@@ -12,6 +12,8 @@ const AWARE_TIME := 4.0
 const SIGHT_HEIGHT := 200.0
 
 var _landing := Vector2.ZERO
+## 落點正下方的地面：玩家在空中時預警也要畫在地上。
+var _landing_floor := Vector2.ZERO
 var _marker_left := 0.0
 var _cooldown := 0.8
 var _aware_left := 0.0
@@ -79,6 +81,8 @@ func _aim_enter() -> void:
 	_face_target()
 	var target := _target()
 	_landing = target.global_position if target != null else global_position
+	var floor_y := Fx.floor_y_below(_landing, data.attack_range)
+	_landing_floor = Vector2(_landing.x, floor_y if is_finite(floor_y) else _landing.y)
 	_marker_left = data.telegraph_time + data.ability_time
 	_start_telegraph(data.telegraph_time)
 
@@ -129,7 +133,7 @@ func _show_telegraph() -> void:
 	# 落點的地面先震起來，寬度就是爆炸的範圍；砲彈越近震得越兇。
 	var radius := maxf(8.0, data.projectile.explosion_radius)
 	var amount := clampf(1.0 - _marker_left / maxf(0.01, data.telegraph_time + data.ability_time), 0.0, 1.0)
-	telegraph_fx().ground(_landing + Vector2(-radius, 0), _landing + Vector2(radius, 0), 0.3 + 0.7 * amount, Palette.WARNING, 20.0)
+	telegraph_fx().ground(_landing_floor + Vector2(-radius, 0), _landing_floor + Vector2(radius, 0), 0.3 + 0.7 * amount, Palette.WARNING)
 
 
 func _draw_body(color: Color) -> void:

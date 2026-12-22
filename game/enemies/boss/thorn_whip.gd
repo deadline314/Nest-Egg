@@ -109,4 +109,4 @@ func _physics_process(delta: float) -> void:
 	if _fx == null:
 		_fx = TelegraphFx.attach(self)
 	var side := Vector2(_radius, 0.0)
-	_fx.ground(mark - side, mark + side, lerpf(0.35, 0.95, _shut), Palette.WARNING.lerp(Palette.DANGER, _shut), lerpf(12.0, 22.0, _shut))
+	_fx.ground(mark - side, mark + side, lerpf(0.35, 0.95, _shut), Palette.WARNING.lerp(Palette.DANGER, _shut))

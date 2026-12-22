@@ -77,7 +77,7 @@ func _test_drone_detection() -> void:
 	var drone := _drone_in_open(40.0)
 	await physics_frames(20)
 	check(drone.is_powered_on() and not drone.fsm.is_in(&"unpowered"), "the drone starts powered with its light on")
-	check(drone._shaft != null and drone._shaft.intensity > 0.0, "the beam is visible while patrolling")
+	check(drone.telegraph_fx().is_showing(), "the beam is visible while patrolling")
 	# 光束掃過玩家頭頂（玩家站在巡邏範圍的正下方）：自然鎖定。
 	var spotted := await wait_state(drone, &"spot", 60 * 20)
 	check(spotted, "the drone spots a player standing in its beam")
@@ -120,8 +120,8 @@ func _test_drone_alarm() -> void:
 	var lethal := DamageInfo.create(99, Combat.Team.PLAYER, &"test")
 	lethal.ignore_invulnerability = true
 	drone.hurtbox.receive(lethal)
-	await physics_frames(5)
-	check(drone.is_dying() and drone._shaft.intensity == 0.0, "a destroyed drone's beam goes out")
+	await physics_frames(12)  # 命中頓幀停住的那幾格，光錐也停著
+	check(drone.is_dying() and not drone.telegraph_fx().is_showing(), "a destroyed drone's beam goes out")
 	await physics_frames(90)
 	await end_level(level)
 
@@ -152,7 +152,7 @@ func _test_drone_cover_and_power() -> void:
 	check(down and not drone.is_powered_on(), "cutting the power takes the drone down")
 	await physics_frames(100)
 	check(drone.global_position.y > home_y + 40.0, "an unpowered drone falls toward the floor (%.0f -> %.0f)" % [home_y, drone.global_position.y])
-	check(drone._shaft.intensity == 0.0 and not drone._pool.enabled, "an unpowered drone's beam and light are off")
+	check(not drone.telegraph_fx().is_showing() and not drone._pool.enabled, "an unpowered drone's beam and light are off")
 	check(drone.contact != null and not drone.contact.active, "an unpowered drone no longer hurts on contact")
 	grid.set_zone_powered(&"recon_test", true)
 	var rebooted := await wait_state(drone, &"reboot", 60)

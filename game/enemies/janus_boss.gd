@@ -778,7 +778,7 @@ func _show_telegraph() -> void:
 		&"shield_bash":
 			if windup:
 				var reach := _param("distance", 80.0) + data.body_size.x * 0.5 + 14.0
-				telegraph_fx().ground(global_position + Vector2(f * 4.0, 0), global_position + Vector2(f * (4.0 + reach), 0), 0.3 + 0.7 * t, Palette.WARNING, 20.0)
+				telegraph_fx().ground(global_position + Vector2(f * 4.0, 0), global_position + Vector2(f * (4.0 + reach), 0), 0.3 + 0.7 * t, Palette.WARNING)
 		&"scan_sweep":
 			_show_scan(start, global_position.y - _scan_height, f, _param("reach", 170.0) if windup else _scan_extent, t if windup else 1.0, windup)
 		&"scan_rewind":

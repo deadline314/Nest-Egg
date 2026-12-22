@@ -92,7 +92,7 @@ func _show_current() -> void:
 	if not live:
 		# 預警：軌道兩端冒出零星電火花、塵土被靜電帶起來，越接近通電越密。
 		var amount := clampf(1.0 - _warn_left, 0.15, 1.0)
-		_fx.ground(from, to, amount, Palette.WARNING, 12.0)
+		_fx.ground(from, to, amount, Palette.WARNING)
 		_fx.charge(from, amount, Palette.WARNING, 9.0)
 		_fx.charge(to, amount, Palette.WARNING, 9.0)
 	var pieces := clampi(ceili(rect.size.x / ARC_LENGTH), 1, 8)

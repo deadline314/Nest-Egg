@@ -219,7 +219,7 @@ func _play_death() -> void:
 ## 地面隆起預告：落點的土堆越來越高，並畫出冒出的範圍。
 func _show_telegraph() -> void:
 	if fsm.is_in(&"rumble"):
-		telegraph_fx().ground(_spot + Vector2(-SPOT_RADIUS, 0), _spot + Vector2(SPOT_RADIUS, 0), 0.3 + 0.7 * telegraph_progress(), Palette.WARNING, 22.0)
+		telegraph_fx().ground(_spot + Vector2(-SPOT_RADIUS, 0), _spot + Vector2(SPOT_RADIUS, 0), 0.3 + 0.7 * telegraph_progress(), Palette.WARNING)
 
 
 func _draw_body(_color: Color) -> void:
