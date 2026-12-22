@@ -114,6 +114,8 @@ func _test_death_overrides_enemy_actions() -> void:
 				action_input.death_dir = -1.0 if facing < 0 else 1.0
 				action_input.death_force = force
 				clear_input.dead = true
+				# 每具身體倒下時各差一點（NE-589）；這裡比的是兩具一樣的身體。
+				(clear_rig.animator as HumanoidAnimator)._death_seed = (action_rig.animator as HumanoidAnimator)._death_seed
 				clear_input.death_dir = action_input.death_dir
 				clear_input.death_force = force
 				for frame in 90:

@@ -70,7 +70,10 @@ static func run(s: TestSuite) -> void:
 		step(rig, input, 90)
 		input.dead = true # Keep both stale inputs, as an interrupted enemy FSM can.
 		step(rig, input, 90)
-		s.check(at_base(animator) and animator._action_w <= 0.001, "death clears stale crouch and foot action facing %d" % facing)
+		# 倒法資料自己會寫腳掌的角度：躺定時要和那一套的最後一格相同，不能留著蹲姿或動作的角度。
+		var lying: Dictionary = ((animator._death_keys().get("frames", [{}]) as Array).back() as Dictionary).get("bones", {})
+		var settled := FEET.all(func(foot: StringName) -> bool: return absf(float(animator._angles[foot]) - float(lying.get(String(foot), 0.0))) < 0.001)
+		s.check(settled and animator._action_w <= 0.001, "death clears stale crouch and foot action facing %d" % facing)
 		rig.free()
 	RigLibrary._json_cache[HumanoidAnimator.ACTIONS_PATH] = actions
 	RigLibrary._json_cache[MOTION] = source

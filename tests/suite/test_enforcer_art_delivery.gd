@@ -188,6 +188,7 @@ func _issues(rig: CharacterRig, snapshot: Dictionary, dead: bool) -> PackedStrin
 func _replay(rig: CharacterRig, input: RigInput, snapshot: Dictionary, label: String, count: int) -> void:
 	var first := ""
 	var mirror_error := 0.0
+	(rig.animator as HumanoidAnimator)._death_seed = 0.0  # 每具身體倒下時各差一點（NE-589），左右比對要用同一具
 	for frame in count:
 		rig.animate(DT, input)
 		var issues := _issues(rig, snapshot, input.dead)
