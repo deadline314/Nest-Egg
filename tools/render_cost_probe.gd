@@ -302,13 +302,18 @@ func _process(delta: float) -> void:
 	_shot -= delta
 	if _shot <= 0.0:
 		_shot = 0.12
-		WeaponSystem.fire(load(RIFLE) as WeaponData, _level.player.global_position + Vector2(12.0, -34.0),
-				Vector2.RIGHT.rotated(randf_range(-0.05, 0.05)), Combat.Team.PLAYER)
+		WeaponSystem.fire(load(RIFLE) as WeaponData, _level.player.global_position + Vector2(12.0 * _side(), -34.0),
+				Vector2(_side(), 0.0).rotated(randf_range(-0.05, 0.05)), Combat.Team.PLAYER)
 	_boom -= delta
 	if _boom <= 0.0:
 		_boom = _boom_every
-		Fx.explosion(_level.player.global_position + Vector2(130.0, -10.0), 48.0, 0, Combat.Team.PLAYER, &"render_cost_probe")
+		Fx.explosion(_level.player.global_position + Vector2(130.0 * _side(), -10.0), 48.0, 0, Combat.Team.PLAYER, &"render_cost_probe")
 		_fill_enemies()
+
+
+## 鏡頭看的那一側（1 右、-1 左）：戰鬥要擺在畫面裡，擺到畫面外量到的是 0。
+func _side() -> float:
+	return -1.0 if _level.camera.get_screen_center_position().x < _level.player.global_position.x else 1.0
 
 
 ## 補到指定的敵人數；敵人站著不動，負載才固定。
@@ -319,7 +324,7 @@ func _fill_enemies() -> void:
 		enemy.data.detect_range = 0.0
 		enemy.data.attack_range = 0.0
 		enemy.data.move_speed = 0.0
-		enemy.position = _level.player.global_position + Vector2(50.0 + i * 24.0, -2.0)
+		enemy.position = _level.player.global_position + Vector2((50.0 + i * 24.0) * _side(), -2.0)
 		_level._entities.add_child(enemy)
 		enemy.health.setup(5000, 0.0)
 		if _telegraph:
@@ -333,7 +338,7 @@ func _physics_process(_delta: float) -> void:
 			continue
 		var at := (fx.get_parent() as Node2D).global_position
 		var target := _level.player.global_position + Vector2(0.0, -26.0)
-		fx.beam(at + Vector2(-14.0, -34.0), target, 0.8)
+		fx.beam(at + Vector2(-14.0 * _side(), -34.0), target, 0.8)
 		fx.spot(target, Vector2.ZERO, 0.8)
 		fx.glint(at + Vector2(0.0, -46.0), 0.8)
 		fx.ground(at + Vector2(-32.0, 0.0), at + Vector2(32.0, 0.0), 0.8)

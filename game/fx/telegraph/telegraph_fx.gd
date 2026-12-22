@@ -64,7 +64,7 @@ static func attach(parent: Node) -> TelegraphFx:
 	return fx
 
 
-## 畫質與減少閃爍改變時更新共用材質。
+## 畫質與減少閃爍改變時更新共用材質；環境亮度在每個擁有者第一次預警時更新（換關卡之後）。
 static func shared_material() -> ShaderMaterial:
 	if _shared == null:
 		_shared = ShaderMaterial.new()
@@ -77,6 +77,7 @@ static func shared_material() -> ShaderMaterial:
 static func _refresh_shared() -> void:
 	_shared.set_shader_parameter(&"detail", 0.0 if LightQuality.tier() == LightQuality.Tier.LOW else 1.0)
 	_shared.set_shader_parameter(&"flash", Settings.flash_scale())
+	_shared.set_shader_parameter(&"shade", GunFx.ambient_shade())
 
 
 ## 雷射瞄準：光路本身幾乎看不見，只有灰塵、煙、雨滴穿過時亮一下；真正要讀的是落點的紅點與槍口的光。

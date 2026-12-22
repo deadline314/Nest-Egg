@@ -21,6 +21,7 @@ const float BEAM_HALF = 6.0;
 
 uniform float detail : hint_range(0.0, 1.0) = 1.0;  // 低畫質 0：不算灰塵，只留光束本身
 uniform float flash : hint_range(0.0, 1.0) = 1.0;  // 減少閃爍時調低最亮的部分
+uniform float shade : hint_range(0.0, 1.0) = 1.0;  // 塵土與碎石自己不發光：暗的地方跟著暗
 
 varying flat vec4 tint;
 varying float world_x;
@@ -211,11 +212,11 @@ void fragment() {
 			// 裂縫透出來的光：斷斷續續貼著地面，兩端最亮；不是一條連續的線。
 			float crack = pow(noise(vec2(world_x * 0.23, 1.0)) * 0.75 + rim * 0.3, 2.2) * (0.6 + 0.8 * noise(vec2(world_x * 1.1, 5.0 + TIME * 3.0)));
 			float skin = exp(-pow((y - 0.02) * mix(26.0, 15.0, crack), 2.0)) * inside * crack;
-			vec3 dust = mix(vec3(0.16, 0.15, 0.145), vec3(0.46, 0.42, 0.38), smoothstep(0.35, 0.75, puff));
+			vec3 dust = mix(vec3(0.16, 0.15, 0.145), vec3(0.46, 0.42, 0.38), smoothstep(0.35, 0.75, puff)) * shade * 0.85;
 			dust += color * 0.5 * exp(-y * 6.0) * amount * (0.4 + 0.6 * rim);
 			float haze = cloud * mix(0.3, 0.55, amount) * (1.0 - 0.5 * y);
 			light = dust * haze;
-			light = mix(light, mix(vec3(0.16, 0.14, 0.13), vec3(0.72, 0.62, 0.5), step(0.0, at.y)), stone * 0.9);
+			light = mix(light, mix(vec3(0.16, 0.14, 0.13), vec3(0.72, 0.62, 0.5), step(0.0, at.y)) * shade, stone * 0.9);
 			light += color * skin * mix(1.0, 2.6, amount);
 			cover = clamp(max(haze, stone * 0.9) + skin * 0.2, 0.0, 1.0);
 		} else {

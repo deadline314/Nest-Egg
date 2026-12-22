@@ -17,6 +17,8 @@ const SKY := 230.0
 ## 屋頂是濕的：揚不起灰，只有水面跟著震。
 const WET_HEIGHT := 9.0
 const SHEEN_TIME := 0.5
+## 雷打在濕屋頂上濺起的水。
+const STRIKE_SPLASH := {"cell": "splash", "length": 34.0, "life": 0.42, "alpha": 0.85, "tint": "#d6e8f4", "upright": true}
 const STEAM_COLOR := Color(0.62, 0.68, 0.74, 0.3)  # 雷打在水上冒的蒸氣
 const BOLT_COLOR := Color(0.62, 0.86, 1.0)
 ## 拋出的時間點（佔預兆的比例）：手擺到前面時離手，到 BITE 時咬上端子。
@@ -252,7 +254,7 @@ func _land_bolt(index: int) -> void:
 		Fx.arc(at + Vector2(randf_range(-24.0, 24.0), -SKY), at, BOLT_COLOR, 0.12, 2.0, 0.06, 1)
 		Fx.flash_light(at + Vector2(0.0, -10.0), BOLT_COLOR, 60.0, 0.8, 0.14)
 	Fx.sparks(at + Vector2(0.0, -1.0), Color(0.8, 0.92, 1.0), 4, 120.0, 0.22, Vector2.UP, 1.6)
-	Fx.splash(at)
+	GunFx.puff(STRIKE_SPLASH, at, Vector2.UP, BOLT_COLOR)
 	Fx.smoke(at + Vector2(0.0, -3.0), 1, 4.0, 0.8, 9.0, STEAM_COLOR)
 	Sfx.play(&"zap", -1.0, 0.05, 1)
 	Feel.shake_strength(1.6, 0.1)
