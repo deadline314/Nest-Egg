@@ -175,6 +175,7 @@ static func _actual_player_obstacle(suite: TestSuite) -> void:
 	suite.check(crouch.position.y > standing_top and crouch.encloses(Rect2(player.global_position
 		+ Vector2(-Player.BODY_SIZE.x * 0.5, -Player.CROUCH_HEIGHT), Vector2(Player.BODY_SIZE.x, Player.CROUCH_HEIGHT))),
 		"actual head motion changes standing/crouch protection while retaining crouched torso")
+	suite.check(is_equal_approx(crouch.size.x, body.size.x + Player.PROMPT_CROUCH_SPREAD * 2.0), "crouching widens the protected space for the tucked legs and the raised gun")
 	head.position = head_position
 	player.is_crouching = false
 	var holder := Node2D.new()

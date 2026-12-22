@@ -37,6 +37,8 @@ const CORPSE_EDGE_TIME := 0.22
 ## Breathing, stance interpolation and weapon-hand motion need a small UI gutter.
 ## This is a reading-space proxy, not a continuous combat collision envelope.
 const PROMPT_ANIMATION_MARGIN := 6.0
+## 蹲下時腿往後收、槍往前伸，左右各比站姿寬這麼多（實測 6.8，取整）。
+const PROMPT_CROUCH_SPREAD := 8.0
 const CROUCH_HEIGHT := 30.0
 ## 瞄準基準點（肩膀）的高度：站姿／蹲姿。
 ## 外觀載入失敗時才用的後備值；平常肩膀高度由骨架量出（PlayerVisual.shoulder_height）。
@@ -373,7 +375,8 @@ func prompt_obstacle_rect() -> Rect2:
 		top = to_local(_visual.rig.bone(&"head").global_position).y + _prompt_head_gap
 	# Physical torso remains protected even while pose transitions or art is absent.
 	top = minf(top, -height)
-	return global_transform * Rect2(-_prompt_half_width, top, _prompt_half_width * 2.0, _prompt_bottom - top)
+	var half_width := _prompt_half_width + (PROMPT_CROUCH_SPREAD if is_crouching else 0.0)
+	return global_transform * Rect2(-half_width, top, half_width * 2.0, _prompt_bottom - top)
 
 
 func is_targetable() -> bool:
