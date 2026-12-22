@@ -11,7 +11,13 @@ const CORNERS: Array[String] = ["vitals", "weapon"]
 const MARGIN := 12.0
 ## 左上的生命儀表。
 const VITALS_ORIGIN := Vector2(MARGIN, MARGIN)
-const NUMBER_BLOCK := Vector2(30.0, 20.0)
+const NUMBER_HEIGHT := 20.0
+const NUMBER_SIZE := 17
+## 數字左右到底板邊的空隙；底板右緣往下內收，內收的量另外算。
+const NUMBER_PAD := 2.0
+const NUMBER_CUT := 6.0
+## 數字基線到底板下緣。
+const NUMBER_DROP := 4.0
 const PIP := Vector2(9.0, 12.0)
 const PIP_GAP := 2.0
 const PIP_SKEW := 3.0
@@ -172,6 +178,17 @@ func _draw_corner_wash(rect: Rect2, top_left: bool, alpha: float) -> void:
 # 左上：生命
 # ---------------------------------------------------------------------------
 
+## 生命數字的底板大小：寬度跟著數字走，斜邊在基線的位置也留得出同樣的空隙。
+static func number_block_size(number: String) -> Vector2:
+	var number_w := UiStyle.heavy_font(true).get_string_size(number, HORIZONTAL_ALIGNMENT_LEFT, -1, NUMBER_SIZE).x
+	return Vector2(ceilf(number_w + NUMBER_PAD * 2.0 + slant_at_baseline()), NUMBER_HEIGHT)
+
+
+## 底板右緣在數字基線的高度往內收了多少。
+static func slant_at_baseline() -> float:
+	return NUMBER_CUT * (NUMBER_HEIGHT - NUMBER_DROP) / NUMBER_HEIGHT
+
+
 func _draw_vitals(alpha: float, open: float) -> void:
 	var low := float(health) / float(max_health) <= LOW_RATIO
 	var accent := UiStyle.color(&"danger") if low else UiStyle.color(&"accent")
@@ -179,14 +196,13 @@ func _draw_vitals(alpha: float, open: float) -> void:
 	var origin := VITALS_ORIGIN + Vector2(UiStyle.glitch_offset(_time - _shown_since) if _shown_since >= 0.0 else 0.0, 0.0)
 	var top := origin.y
 	# 數字塊：實色斜切底＋反白的大數字。
-	var block := Rect2(Vector2(origin.x, top), NUMBER_BLOCK)
-	var cut := 6.0
+	var number := "%02d" % health
+	var block := Rect2(origin, number_block_size(number))
+	var cut := NUMBER_CUT
 	var block_pts := PackedVector2Array([block.position, Vector2(block.end.x, block.position.y), Vector2(block.end.x - cut, block.end.y), Vector2(block.position.x, block.end.y)])
 	draw_colored_polygon(block_pts, Color(accent, alpha * breathe))
 	var number_font := UiStyle.heavy_font(true)
-	var number := "%02d" % health
-	var number_w := number_font.get_string_size(number, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
-	draw_string(number_font, Vector2(block.position.x + (block.size.x - cut - number_w) * 0.5 + 1.0, block.end.y - 4.0), number, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(UiStyle.color(&"panel"), alpha))
+	draw_string(number_font, Vector2(block.position.x + NUMBER_PAD, block.end.y - NUMBER_DROP), number, HORIZONTAL_ALIGNMENT_LEFT, -1, NUMBER_SIZE, Color(UiStyle.color(&"panel"), alpha))
 	# 分段格：每格一個斜的平行四邊形；有的格子實心、沒有的只留暗底。
 	var count := mini(max_health, MAX_PIPS)
 	var per := float(max_health) / float(count)
@@ -196,7 +212,7 @@ func _draw_vitals(alpha: float, open: float) -> void:
 		if i >= shown:
 			break
 		var filled := float(i + 1) * per <= float(health) + 0.001
-		var p := Vector2(x + i * (PIP.x + PIP_GAP), top + (NUMBER_BLOCK.y - PIP.y) * 0.5)
+		var p := Vector2(x + i * (PIP.x + PIP_GAP), top + (NUMBER_HEIGHT - PIP.y) * 0.5)
 		var shape := PackedVector2Array([p + Vector2(PIP_SKEW, 0), p + Vector2(PIP.x + PIP_SKEW, 0), p + Vector2(PIP.x, PIP.y), p + Vector2(0, PIP.y)])
 		var lost: float = _lost[i] if i < _lost.size() else -1.0
 		if filled:
@@ -211,7 +227,7 @@ func _draw_vitals(alpha: float, open: float) -> void:
 	# 護盾：分段格下面一條細的進度條，破防時轉危險色並空掉。
 	var bar_x := block.end.x + 4.0 + PIP_SKEW
 	var bar_w := count * (PIP.x + PIP_GAP) - PIP_GAP - PIP_SKEW
-	var bar_y := top + NUMBER_BLOCK.y + 3.0
+	var bar_y := top + NUMBER_HEIGHT + 3.0
 	draw_rect(Rect2(bar_x, bar_y, bar_w, 2.0), Color(UiStyle.color(&"line"), alpha * 0.8))
 	var guard_color := UiStyle.color(&"danger") if guard_broken else UiStyle.color(&"accent")
 	draw_rect(Rect2(bar_x, bar_y, bar_w * (0.0 if guard_broken else guard_ratio) * open, 2.0), Color(guard_color, alpha))
@@ -298,7 +314,7 @@ func occupied_rects() -> Dictionary:
 	if presence.alpha <= 0.01:
 		return out
 	if max_health > 0:
-		out["vitals"] = Rect2(VITALS_ORIGIN, Vector2(NUMBER_BLOCK.x + 4.0 + mini(max_health, MAX_PIPS) * (PIP.x + PIP_GAP), 30.0))
+		out["vitals"] = Rect2(VITALS_ORIGIN, Vector2(number_block_size("%02d" % health).x + 4.0 + mini(max_health, MAX_PIPS) * (PIP.x + PIP_GAP), 30.0))
 	if weapon != null:
 		out["weapon"] = WEAPON_AREA
 	return out

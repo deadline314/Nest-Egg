@@ -16,6 +16,7 @@ func run() -> void:
 	await _test_cyber_motion()
 	await _test_reload_prompt_clearance()
 	await _test_corner_instrument_obstacles()
+	_test_number_block_fits()
 	await _test_aim_feedback_accessibility()
 	await _test_localized_hud_help()
 	await preload("res://tests/helpers/hud_background_hover_checks.gd").run(self)
@@ -796,6 +797,31 @@ func _test_radio_crowded_gutter() -> void:
 	Settings.set_ui_text_scale(old_scale)
 	Settings.set_reduce_ui_motion(old_motion)
 	Story.auto_skip = old_skip
+
+
+## 生命數字的筆畫要完整落在底板裡，左右空隙相同：量實際畫出來的筆畫，換字型時才抓得到（NE-555）。
+func _test_number_block_fits() -> void:
+	for number: String in ["06", "88", "100", "996", "888", "9998", "8888"]:
+		var ink := _ink_range(UiStyle.heavy_font(true), number, HudInstruments.NUMBER_SIZE)
+		var block := HudInstruments.number_block_size(number)
+		var left := HudInstruments.NUMBER_PAD + ink.x
+		var right := block.x - HudInstruments.slant_at_baseline() - HudInstruments.NUMBER_PAD - ink.y
+		check(left >= 1.0 and right >= 1.0 and absf(left - right) <= 2.0, "health %s stays inside its plate with even gaps (left %.1f, right %.1f)" % [number, left, right])
+
+
+## 一串字實際筆畫的左右邊界（不是排版寬度）。
+func _ink_range(font: Font, text: String, size: int) -> Vector2:
+	var line := TextLine.new()
+	line.add_string(text, font, size)
+	var server := TextServerManager.get_primary_interface()
+	var ink := Vector2(INF, -INF)
+	var pen := 0.0
+	for glyph: Dictionary in server.shaped_text_get_glyphs(line.get_rid()):
+		var at := Vector2i(glyph["font_size"], 0)
+		var start := pen + server.font_get_glyph_offset(glyph["font_rid"], at, glyph["index"]).x
+		ink = Vector2(minf(ink.x, start), maxf(ink.y, start + server.font_get_glyph_size(glyph["font_rid"], at, glyph["index"]).x))
+		pen += glyph["advance"]
+	return ink
 
 
 ## 角落儀表（NE-512）：左上生命與右下武器各登記一塊避讓範圍，都留在自己的角落，畫面中央留給世界提示。
