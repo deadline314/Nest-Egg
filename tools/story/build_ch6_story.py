@@ -17,12 +17,13 @@ from ch6_rain_route_story import add_rain_route  # noqa: E402
 import ch6_b10_line  # noqa: E402
 import ch6_bath_care  # noqa: E402
 import ch6_counter_fall  # noqa: E402
+import ch6_lamp_bed  # noqa: E402
 import ch6_shen_call  # noqa: E402
 from ch6_studio_trial import PEOPLE  # noqa: E402
 from ch6_studio_trial_story import add_studio_trial  # noqa: E402
 import ch6_plaza_speaker  # noqa: E402
 from ch1_closure import Binding, Option, ProductionSource, Quest, QuestStep, all_of, flag, negate, say, set_flag  # noqa: E402
-from chapter_compiler import ChapterSpec, write_chapter  # noqa: E402
+from chapter_compiler import ChapterSpec, write_chapter, write_documents, write_transactions  # noqa: E402
 
 
 CHAPTER_INFO = {
@@ -101,12 +102,16 @@ def build_spec():
     ch6_bath_care.add_bath_care(source, dispatch)
     ch6_counter_fall.add_counter_fall(source, dispatch)
     ch6_b10_line.add_b10_line(source, dispatch)
+    ch6_lamp_bed.add_lamp_bed(source, dispatch)
     return ChapterSpec(CHAPTER_INFO, source, "ch6", dispatch, {**POINTS, **ch6_shen_call.POINTS},
                        flag_defaults={ROOF: False, **ch6_bath_care.FLAG_DEFAULTS}, derived_flags=ch6_bath_care.DERIVED)
 
 
 if __name__ == "__main__":
-    missing = write_chapter(build_spec(), ROOT / f"data/story/{CHAPTER}.json")
+    spec = build_spec()
+    write_documents(spec.source, CHAPTER, ROOT / "data/story_items", 600)
+    write_transactions({ch6_lamp_bed.TRANSACTION: (ch6_lamp_bed.TRANSACTION_FILE, -ch6_lamp_bed.PRICE)}, ROOT / "data/story_transactions", "ch6.")
+    missing = write_chapter(spec, ROOT / f"data/story/{CHAPTER}.json")
     import json
     for stage in (ch6_plaza_speaker.STAGE, BOARD_STAGE, SHEET_STAGE, ch6_bath_care.STAGE, ch6_counter_fall.STAGE, ch6_b10_line.STAGE):   # 本章自己的過場舞台（格式同第五章：縮排 1、結尾換行）
         (ROOT / f"data/cutscene/stages/{stage.ident}.json").write_text(

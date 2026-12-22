@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_bed_phone.tres" id="2_ch6_bed_phone"]
+[ext_resource type="Resource" path="res://data/npcs/ch6_bed_caregiver.tres" id="3_ch6_bed_caregiver"]
+[ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="4_portal_data"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="5_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/clinic_ward.tres" id="6_clinic_ward"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch6_ward_reception.tres" id="7_ch6_ward_reception"]
+
+[sub_resource type="Resource" id="Resource_0"]
+script = ExtResource("4_portal_data")
+id = &"ward_alley"
+target_level = "res://data/levels/ch5_phone_alley.tres"
+target_portal = &"alley_ward"
+prompt = "{interact} 前往電話亭巷"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Go to Phone Booth Alley", "ja": "{interact} 電話ボックス横丁へ"})
+width = 30
+height = 63
+style = "hidden"
+
+[sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("4_portal_data")
+id = &"night_entry"
+locked_text = "夜裡不開放探訪。"
+localized_locked_text = Dictionary[String, String]({"en": "No visiting at night.", "ja": "夜間の面会はできません。"})
+width = 32
+height = 68
+style = "door"
+
+[sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("4_portal_data")
+id = &"night_ward"
+locked_text = "夜裡不開放探訪。"
+localized_locked_text = Dictionary[String, String]({"en": "No visiting at night.", "ja": "夜間の面会はできません。"})
+width = 32
+height = 68
+style = "door"
+
+[sub_resource type="Resource" id="Resource_3"]
+script = ExtResource("4_portal_data")
+id = &"night_staff"
+locked_text = "夜裡不開放探訪。"
+localized_locked_text = Dictionary[String, String]({"en": "No visiting at night.", "ja": "夜間の面会はできません。"})
+width = 32
+height = 68
+style = "door"
+
+[sub_resource type="Resource" id="Resource_4"]
+script = ExtResource("4_portal_data")
+id = &"night_lounge"
+locked_text = "夜裡不開放探訪。"
+localized_locked_text = Dictionary[String, String]({"en": "No visiting at night.", "ja": "夜間の面会はできません。"})
+width = 32
+height = 68
+style = "door"
+
+[sub_resource type="Resource" id="Resource_5"]
+script = ExtResource("5_lighting_zone")
+start_tile = 0
+blend_tiles = 12
+profile = ExtResource("6_clinic_ward")
+
+[resource]
+script = ExtResource("1_level_data")
+id = &"ch6_ward_reception"
+display_name = "病房外櫃檯（夜）"
+localized_names = Dictionary[String, String]({"en": "Ward Reception (Night)", "ja": "病棟の受付（夜）"})
+tile_size = 16
+height = 24
+legend = Dictionary[String, Resource]({
+"⎔": ExtResource("2_ch6_bed_phone"),
+"⎕": ExtResource("3_ch6_bed_caregiver"),
+"⎗": SubResource("Resource_0"),
+"⎙": SubResource("Resource_1"),
+"⎚": SubResource("Resource_2"),
+"⎛": SubResource("Resource_3"),
+"⎜": SubResource("Resource_4")
+})
+hints = PackedStringArray()
+chapter = &"ch6_unmooring"
+persistent_world = true
+show_chapter_card = false
+environment = ExtResource("7_ch6_ward_reception")
+layout_path = "res://data/levels/ch6_ward_reception_map.json"
+lighting_zones = Array[ExtResource("5_lighting_zone")]([SubResource("Resource_5")])
+story_triggers = PackedStringArray()
+death_credit_cap = 250

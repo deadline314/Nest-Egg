@@ -447,7 +447,7 @@
 			"height": 24.0,
 			"id": "ch5_phone_alley",
 			"layout_path": "res://data/levels/ch5_phone_alley_map.json",
-			"sha256": "6751135cd5c50de41de2a561cba4e64af5e800d3b955c4b5fa8369dcdfcb42d4",
+			"sha256": "723d43c923486ab26c486c778ce195cac21c6bddc95a226fd087cdc0c66e50e1",
 			"tile_size": 16.0
 		},
 		{
@@ -538,6 +538,15 @@
 			"id": "ch6_recording_booth",
 			"layout_path": "res://data/levels/ch6_recording_booth_map.json",
 			"sha256": "ab2895b634be7386e555cdd151e40ad28ebcabc9a3e1f4613c666018db527cc6",
+			"tile_size": 16.0
+		},
+		{
+			"chapter": "ch6_unmooring",
+			"file": "ch6_ward_reception.tres",
+			"height": 24.0,
+			"id": "ch6_ward_reception",
+			"layout_path": "res://data/levels/ch6_ward_reception_map.json",
+			"sha256": "64d184cd05f7ef5425954f5b6abbd5e019133674d1caa623ef0f01d960eb8fb8",
 			"tile_size": 16.0
 		},
 		{

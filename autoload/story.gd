@@ -677,6 +677,11 @@ func has_scene(id: StringName) -> bool:
 	return _scenes.has(String(id))
 
 
+## 看完這一場要付多少信用點；不扣款或沒有這一場是 0。
+func price_of(id: StringName) -> int:
+	return outcomes.price_of(_scenes.get(String(id), {}))
+
+
 func scene_ids() -> Array:
 	return _scenes.keys()
 

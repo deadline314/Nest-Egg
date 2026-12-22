@@ -82,6 +82,15 @@
     "loop": "從原門回廚房。"
    },
    "encounters": []
+  },
+  "ward_reception": {
+   "combat": false,
+   "group": "ward_reception",
+   "features": {
+    "landmark": "病房門口的電話亭與拉起簾子的床。",
+    "loop": "電話亭通電話亭巷。"
+   },
+   "encounters": []
   }
  },
  "curve": {}

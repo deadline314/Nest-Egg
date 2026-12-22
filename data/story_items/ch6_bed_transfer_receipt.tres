@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="StoryItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/story_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ch6_bed_transfer_receipt"
+display_name = "轉床收據"
+description = "燈的母親轉到灰道安養處的收據。"
+color = Color(0.78, 0.86, 0.92, 1.0)
+category = 0
+order = 600
+chapter = &"ch6_unmooring"
+body = "凜支付 600 信用點，把燈的母親芸轉到灰道安養處。床位從今晚開始使用。"
+trigger = 3
+source_actor = &"ch6_bed_phone"
+icon = "doc_stub"

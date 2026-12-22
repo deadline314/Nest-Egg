@@ -1439,7 +1439,7 @@ func _test_line_hidden_until_open() -> void:
 	for path: String in [YARD, ALLEY]:
 		for marker: Dictionary in index.areas[path]["markers"]:
 			var portal := marker.get("resource") as PortalData
-			if marker["kind"] != "checkpoint" and (portal == null or not portal.hidden_until_open):
+			if marker["kind"] != "checkpoint" and (portal == null or not portal.hidden_until_open or String(portal.requires_flag) != FLAG):
 				continue
 			check(QuestMapIndex.hides_marker(marker, {}) and not QuestMapIndex.hides_marker(marker, {FLAG: true}), "%s in %s is marked once it is registered" % [marker["kind"], path.get_file()])
 	var locked := PortalData.new()

@@ -288,6 +288,17 @@ static func operations(scene: Dictionary) -> Array[Dictionary]:
 	return result
 
 
+## 這一場看完會從身上扣多少信用點；不扣款是 0。選項用它決定要不要列出身上有多少（NE-573）。
+func price_of(scene: Dictionary) -> int:
+	var price := 0
+	for op in operations(scene):
+		if op.get("kind") == "transaction":
+			var entry := transaction(StringName(str(op.get("id", ""))))
+			if entry != null:
+				price += maxi(0, -entry.credits_delta)
+	return price
+
+
 ## Validate the unfiltered payload before any payment or item mutation. The same
 ## contract is used by content validation; operations() is only a typed view.
 func result_contract_problem(scene_id: StringName, scene: Dictionary) -> String:

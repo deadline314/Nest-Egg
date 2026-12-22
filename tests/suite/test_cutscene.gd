@@ -59,6 +59,7 @@ func run() -> void:
 	await preload("res://tests/helpers/reach_completion_checks.gd").run(self)
 	await preload("res://tests/helpers/kitchen_choreography_checks.gd").run(self)
 	await _test_pawnshop_towel_contact()
+	_test_paid_choice_lists_balance()
 	await preload("res://tests/helpers/s13_transport_checks.gd").run(self)
 	preload("res://tests/helpers/stage_prop_parent_checks.gd").run(self)
 	preload("res://tests/helpers/stage_prop_hold_checks.gd").run(self)
@@ -1846,3 +1847,14 @@ func _test_accessories_stay_on() -> void:
 			actor.queue_free()
 	holder.queue_free()
 	check(measured >= 12 and found.is_empty(), "配件在所有過場姿勢下都貼在身上（量了 %d 個姿勢）：%s" % [measured, "；".join(found)])
+
+
+## 選了會扣款的選項，說明下面列出身上的信用點；不扣款的不列（NE-573）。
+func _test_paid_choice_lists_balance() -> void:
+	var before := Progression.credits
+	Progression.credits = 731
+	var player := CutscenePlayer.new()
+	check(player._option_note({"explanation": "E", "target": "ch5_t_pay_first_gray_wage"}).ends_with("731"), "an option that takes credits lists what Rin carries")
+	check(player._option_note({"explanation": "E", "target": ""}) == "E", "an option that costs nothing keeps its own line")
+	player.free()
+	Progression.credits = before

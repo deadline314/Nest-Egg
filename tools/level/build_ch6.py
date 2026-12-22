@@ -12,6 +12,7 @@ import ch6_plaza_queue as queue
 import ch6_relay_water as water
 import ch6_rain_route as rain
 import ch6_studio_trial as studio
+import ch6_ward_night as ward
 from npc_prompt_translations import TRANSLATIONS
 from portal_translations import LOCKS, PROMPTS
 
@@ -67,12 +68,14 @@ OBJECTS = (
     *rain.OBJECTS,
     *home.OBJECTS,
     *b10.OBJECTS,
+    *ward.OBJECTS,
 )
 POINTS = {name: (room, x, row) for _, name, _, room, x, row, _ in OBJECTS}
 THEMES = {
     "rain_chase_alley": rain.THEME,
     "pawnshop": home.SHOP_THEME,
     "pawnshop_bath": home.BATH_THEME,
+    ward.ROOM: ward.THEME,
     # 阿梨家門廊（NE-462）：原本沒有室內牆、畫成引擎預設的紫灰面板。紅磚在這裡（沒有光影區段、亮）會比人還搶眼，
     # 用壓低明度與彩度的磚（basement_brick），暖色的門廊燈在上面才看得出來。
     "ali_homefront": (rain.THEME[0], rain.THEME[1], "basement_brick", *rain.THEME[3:]),
@@ -114,6 +117,7 @@ def configure():
                                   mode=0, style=style, w=30, h=63, prompt=f"{{interact}} {zh}",
                                   requires=gate, locked=locked)
     b10.register(kit, PROMPTS)
+    ward.register(kit, PROMPTS)
     # 檢修梯：屋頂那一端只留互動範圍，畫面是收起上鎖的梯子擺設（⤉）；前庭那一端沿廣播站外牆爬上去（⤈）。
     for glyph in ("⤉", "⤈"):
         kit.PORTALS[glyph].update(w=20, h=40 if glyph == "⤉" else 152)
@@ -128,6 +132,7 @@ def configure():
             kit.NPCS[key].update(start_locked_locally=True, spawn_requires_flag=rain.KNOWN, spawn_unless_flag=rain.ARRIVED)
         kit.NPCS[key].update(home.STATES.get(name, {}))
         kit.NPCS[key].update(b10.STATES.get(name, {}))
+        kit.NPCS[key].update(ward.STATES.get(name, {}))
         kit.RES[glyph] = f"res://data/npcs/{key}.tres"
     return queue.register(kit, PREFIX)
 
@@ -336,7 +341,7 @@ def main():
     studio.extend_booth(booth)
     control.extend_booth(booth)
     areas = [plaza(people), overpass(), yard, booth, rain.rain_alley(kit, GROUND), rain.porch(kit, GROUND), roof(),
-             home.pawnshop(kit), home.bathroom(kit)]
+             home.pawnshop(kit), home.bathroom(kit), ward.reception(kit, GROUND)]
     for area in areas:
         for glyph, _, _, room, col, row, _ in OBJECTS:
             if room == area.id:

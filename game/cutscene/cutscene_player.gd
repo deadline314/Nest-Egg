@@ -14,6 +14,7 @@ const CENTER := Vector2(320, 180)
 const NOISE_SHADER := "res://ui/transition/transition.gdshader"
 const TITLE_FADE := 0.5
 const DocumentReader := preload("res://ui/inventory/document_reader.gd")
+const InventoryLabels := preload("res://ui/inventory/inventory_labels.gd")
 const ChoicePanel := preload("res://game/cutscene/cutscene_choice_panel.gd")
 ## 文字框擠不下時鏡頭讓位的時間（秒，NE-492）。
 const ROOM_CAMERA_TIME := 0.35
@@ -1331,6 +1332,14 @@ func _retry_skipped_choices() -> void:
 		_skip_defaults_pending = false
 
 
+## 選項下面的說明；選了會扣款的，再列一行身上的信用點。
+func _option_note(option: Dictionary) -> String:
+	var note := str(option.get("explanation", ""))
+	if Story.price_of(StringName(str(option.get("target", "")))) > 0:
+		note += ("" if note.is_empty() else "\n") + InventoryLabels.get_text(&"credits") % Progression.credits
+	return note
+
+
 func _do_choice(step: Dictionary) -> void:
 	_choice_options = StoryRules.options(step, GameState.has_flag, StoryItems.owns)
 	_choice_step = step
@@ -1343,7 +1352,7 @@ func _do_choice(step: Dictionary) -> void:
 	_root.add_child(_choice)
 	for i in _choice_options.size():
 		var option := _choice_options[i]
-		_choice.add_row(str(option.get("text", "繼續")), str(option.get("explanation", "")), choose.bind(i))
+		_choice.add_row(str(option.get("text", "繼續")), _option_note(option), choose.bind(i))
 	_add_choice_references(step)
 	_refresh_skip_hint()
 	_skip_hint.hide()

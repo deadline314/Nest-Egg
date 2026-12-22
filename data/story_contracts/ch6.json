@@ -1071,6 +1071,409 @@
           }
         ]
       }
+    },
+    {
+      "id": "ch6_t_bed_ask_taken_sent",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_bed_phone.tres",
+      "levels": [
+        "res://data/levels/ch6_ward_reception.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_counter_care_done",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_lamp_bed_asked",
+                "equals": true
+              }
+            },
+            {
+              "flag": "ali_call_relayed",
+              "equals": true
+            },
+            {
+              "flag": "ch4_lamp_message_recorded",
+              "equals": true
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_lamp_bed_asked",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_bed_ask_taken",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_bed_phone.tres",
+      "levels": [
+        "res://data/levels/ch6_ward_reception.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_counter_care_done",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_lamp_bed_asked",
+                "equals": true
+              }
+            },
+            {
+              "flag": "ali_call_relayed",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch4_lamp_message_recorded",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_lamp_bed_asked",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_bed_ask_kept_sent",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_bed_phone.tres",
+      "levels": [
+        "res://data/levels/ch6_ward_reception.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_counter_care_done",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_lamp_bed_asked",
+                "equals": true
+              }
+            },
+            {
+              "not": {
+                "flag": "ali_call_relayed",
+                "equals": true
+              }
+            },
+            {
+              "flag": "ch4_lamp_message_recorded",
+              "equals": true
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_lamp_bed_asked",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_bed_ask_kept",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_bed_phone.tres",
+      "levels": [
+        "res://data/levels/ch6_ward_reception.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_counter_care_done",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_lamp_bed_asked",
+                "equals": true
+              }
+            },
+            {
+              "not": {
+                "flag": "ali_call_relayed",
+                "equals": true
+              }
+            },
+            {
+              "not": {
+                "flag": "ch4_lamp_message_recorded",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_lamp_bed_asked",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_bed_search",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_bed_phone.tres",
+      "levels": [
+        "res://data/levels/ch6_ward_reception.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_lamp_bed_asked",
+              "equals": true
+            },
+            {
+              "flag": "ali_call_relayed",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_lamp_bed_found",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_lamp_bed_found",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_bed_offer",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_bed_phone.tres",
+      "levels": [
+        "res://data/levels/ch6_ward_reception.tres"
+      ],
+      "role": "choice",
+      "rule": {
+        "default": "later",
+        "options": [
+          {
+            "id": "pay",
+            "target": "ch6_t_bed_pay",
+            "flags": {}
+          },
+          {
+            "id": "later",
+            "target": "",
+            "flags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_bed_pay",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_bed_phone.tres",
+      "levels": [
+        "res://data/levels/ch6_ward_reception.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_lamp_bed_asked",
+              "equals": true
+            },
+            {
+              "flag": "ali_call_relayed",
+              "equals": true
+            },
+            {
+              "flag": "ch6_lamp_bed_found",
+              "equals": true
+            },
+            {
+              "flag": "ch6_lamp_bed_care_agreed",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_lamp_bed_moved",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "failures": {
+          "insufficient_credits": "ch6_t_bed_insufficient"
+        },
+        "operations": [
+          {
+            "kind": "transaction",
+            "id": "ch6.lamp.bed_transfer"
+          },
+          {
+            "kind": "item_acquire",
+            "id": "ch6_bed_transfer_receipt"
+          },
+          {
+            "kind": "flag",
+            "id": "ch6_lamp_bed_moved",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_bed_insufficient",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_bed_phone.tres",
+      "levels": [
+        "res://data/levels/ch6_ward_reception.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_lamp_bed_asked",
+              "equals": true
+            },
+            {
+              "flag": "ali_call_relayed",
+              "equals": true
+            },
+            {
+              "flag": "ch6_lamp_bed_found",
+              "equals": true
+            },
+            {
+              "flag": "ch6_lamp_bed_care_agreed",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_lamp_bed_moved",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "repeatable": true,
+        "repeat_condition": {
+          "all": [
+            {
+              "flag": "ch6_lamp_bed_asked",
+              "equals": true
+            },
+            {
+              "flag": "ali_call_relayed",
+              "equals": true
+            },
+            {
+              "flag": "ch6_lamp_bed_found",
+              "equals": true
+            },
+            {
+              "flag": "ch6_lamp_bed_care_agreed",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_lamp_bed_moved",
+                "equals": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ch6_t_bed_caregiver",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_bed_caregiver.tres",
+      "levels": [
+        "res://data/levels/ch6_ward_reception.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ali_call_relayed",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_lamp_bed_care_agreed",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_lamp_bed_care_agreed",
+            "value": true
+          }
+        ]
+      }
     }
   ]
 }

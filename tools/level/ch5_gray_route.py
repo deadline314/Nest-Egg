@@ -1,6 +1,7 @@
 """Install the street and service passages with separate real return portals."""
 
 import ch6_b10_booth as b10
+import ch6_ward_night as ward
 
 GROUND = 20
 DECLINED = "ch5_ye_offer_declined"
@@ -57,6 +58,7 @@ def configure(kit, npc_prompts, portal_prompts, portal_locks):
         mode=0, style="hidden", w=30, h=63, prompt=f"{{interact}} {PLAZA_PROMPT}",
         requires=BROADCAST_REQUEST, locked=PLAZA_LOCK)
     b10.register_alley(kit, portal_prompts)
+    ward.register_alley(kit, portal_prompts)
     for name, (glyph, _, _, label, zh, en, ja) in OBJECTS.items():
         npc_prompts[zh] = (en, ja)
         kit.NPCS[f"ch5_{name}"] = dict(name=label, speaker="label", rig="", loop="", facing=1,
@@ -94,6 +96,7 @@ def extend(kit, prior):
     phone.stand(8, "P")
     phone.stand(44, "Ⅺ")
     phone.stand(53, PLAZA_PORTAL)
+    phone.stand(ward.ALLEY_COL, ward.ALLEY_GLYPH)   # 陪老 K 坐過以後才出現（NE-573）
     phone.stand(b10.ALLEY_COL, b10.ALLEY_GLYPH)   # 登記過 B10 以後才出現（NE-572）
     phone.prop("mezzanine__grating_stairs", 51, dx=11.2)
     phone.prop("anchor_phone_booth__flicker_lamp_post", 17)  # 站在捲門與鐵窗之間的空牆前（BG-124）

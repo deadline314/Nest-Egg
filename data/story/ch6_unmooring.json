@@ -73,6 +73,13 @@
    "name_ja": "当直",
    "color": "#cfc8b8",
    "portrait": "res://art/portraits/system.png"
+  },
+  "caregiver": {
+   "name": "當班照護者",
+   "name_en": "Caregiver on Duty",
+   "name_ja": "当番の介護員",
+   "color": "#a8d0c8",
+   "portrait": "res://art/portraits/nurse.png"
   }
  },
  "flag_defaults": {
@@ -101,10 +108,18 @@
   "ch6_bath_resting": false,
   "ch6_b10_connected": false,
   "ch6_b10_registered": false,
+  "ch6_lamp_bed_asked": false,
+  "ch6_lamp_bed_found": false,
+  "ch6_lamp_bed_moved": false,
+  "ch6_lamp_bed_care_agreed": false,
   "ch6_bath_ready": false,
   "ch6_bath_waiting": false
  },
- "transactions": {},
+ "transactions": {
+  "ch6.lamp.bed_transfer": {
+   "resource": "res://data/story_transactions/ch6_lamp_bed_transfer.tres"
+  }
+ },
  "derived_flags": {
   "ch6_bath_ready": {
    "all": [
@@ -567,6 +582,86 @@
    "background_en": "The booth outside the station is connected to the harbor lines.",
    "reward_ja": "放送局の外の電話ボックスを登録した。",
    "reward_en": "The booth outside the station is registered."
+  },
+  {
+   "id": "ch6_lamp_bed_ask",
+   "kind": "side",
+   "title": "燈母親的病床",
+   "background": "廣播之後，燈還沒說他母親今晚睡在哪裡。",
+   "reward": "知道燈的母親今晚睡在哪裡。",
+   "complete_flag": "ch6_lamp_bed_asked",
+   "steps": [
+    {
+     "title": "先問燈母親今晚住哪裡。",
+     "complete_flag": "ch6_lamp_bed_asked",
+     "location": {
+      "level": "res://data/levels/ch6_ward_reception.tres",
+      "cell": [
+       8,
+       19
+      ]
+     },
+     "title_ja": "まず、母親が今夜どこで休むのか灯に聞く。",
+     "title_en": "First, ask Wick where his mother is staying tonight."
+    }
+   ],
+   "visible_flags": [
+    "ch6_counter_care_done"
+   ],
+   "completion_requires_steps": true,
+   "title_ja": "灯の母親のベッド",
+   "title_en": "Lamp's Mother's Bed",
+   "background_ja": "放送のあと、灯は母親が今夜どこで眠るのかをまだ話していない。",
+   "background_en": "Since the broadcast, Lamp has not said where his mother is sleeping tonight.",
+   "reward_ja": "灯の母親が今夜どこで眠るのかが分かった。",
+   "reward_en": "Rin knows where Lamp's mother is sleeping tonight."
+  },
+  {
+   "id": "ch6_lamp_bed_find",
+   "kind": "side",
+   "title": "找一處能過夜的床",
+   "background": "天穹把燈母親的床位收回去了。",
+   "reward": "知道哪裡有床，也知道要多少錢。",
+   "complete_flag": "ch6_lamp_bed_found",
+   "steps": [
+    {
+     "title": "問當班照護者怎麼照顧燈的母親。",
+     "complete_flag": "ch6_lamp_bed_care_agreed",
+     "location": {
+      "level": "res://data/levels/ch6_ward_reception.tres",
+      "cell": [
+       27,
+       19
+      ]
+     },
+     "title_ja": "灯の母親の世話について、当番の介護員に聞く。",
+     "title_en": "Ask the caregiver on duty how to look after Lamp's mother."
+    },
+    {
+     "title": "用病房門口的電話問灰道安養處。",
+     "complete_flag": "ch6_lamp_bed_found",
+     "location": {
+      "level": "res://data/levels/ch6_ward_reception.tres",
+      "cell": [
+       8,
+       19
+      ]
+     },
+     "title_ja": "病棟の入口の電話で、灰道の療養所に聞く。",
+     "title_en": "Call the care home on the service passage from the phone by the ward."
+    }
+   ],
+   "visible_flags": [
+    "ch6_lamp_bed_asked",
+    "ali_call_relayed"
+   ],
+   "completion_requires_steps": true,
+   "title_ja": "夜を越せるベッドを探す",
+   "title_en": "Find a Bed for the Night",
+   "background_ja": "天穹が灯の母親のベッドを取り上げた。",
+   "background_en": "Skydome has taken back Lamp's mother's bed.",
+   "reward_ja": "ベッドのある場所と費用が分かった。",
+   "reward_en": "Rin knows where there is a bed and what it costs."
   }
  ],
  "scenes": {
@@ -8195,6 +8290,621 @@
     "equals": true
    }
   },
+  "ch6_t_bed_ask_taken_sent": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "燈先提起凜替他送過的那支話筒。",
+     "ja": "灯はまず、凛が届けてくれた受話器のことを話した。",
+     "en": "Lamp starts with the receiver Rin once carried for him."
+    },
+    {
+     "do": "say",
+     "speaker": "lamp",
+     "text": "他們把床收走了。……今天晚上，她要睡哪裡？",
+     "ja": "ベッド、持っていかれた。……今夜、母さんはどこで寝ればいい？",
+     "en": "They took her bed. ...Where's she supposed to sleep tonight?"
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "灰道那邊有安養處，我去問。你先去吃飯。",
+     "ja": "灰の道に療養所がある。聞いてくる。君は先にご飯食べて。",
+     "en": "There's a care home off the gray passage. I'll go ask. You go eat something."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_counter_care_done",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_lamp_bed_asked",
+       "equals": true
+      }
+     },
+     {
+      "flag": "ali_call_relayed",
+      "equals": true
+     },
+     {
+      "flag": "ch4_lamp_message_recorded",
+      "equals": true
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_lamp_bed_asked",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_bed_ask_taken": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "lamp",
+     "text": "他們把床收走了。……今天晚上，她要睡哪裡？",
+     "ja": "ベッド、持っていかれた。……今夜、母さんはどこで寝ればいい？",
+     "en": "They took her bed. ...Where's she supposed to sleep tonight?"
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "灰道那邊有安養處，我去問。你先去吃飯。",
+     "ja": "灰の道に療養所がある。聞いてくる。君は先にご飯食べて。",
+     "en": "There's a care home off the gray passage. I'll go ask. You go eat something."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_counter_care_done",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_lamp_bed_asked",
+       "equals": true
+      }
+     },
+     {
+      "flag": "ali_call_relayed",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch4_lamp_message_recorded",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_lamp_bed_asked",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_bed_ask_kept_sent": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "燈先提起凜替他送過的那支話筒。",
+     "ja": "灯はまず、凛が届けてくれた受話器のことを話した。",
+     "en": "Lamp starts with the receiver Rin once carried for him."
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "燈母親的病床還在原位，接線也沒有動過。",
+     "ja": "灯の母親のベッドは元の場所にある。回線にも手は加えられていない。",
+     "en": "Lamp's mother still has her bed, and the line has not been touched."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_counter_care_done",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_lamp_bed_asked",
+       "equals": true
+      }
+     },
+     {
+      "not": {
+       "flag": "ali_call_relayed",
+       "equals": true
+      }
+     },
+     {
+      "flag": "ch4_lamp_message_recorded",
+      "equals": true
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_lamp_bed_asked",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_bed_ask_kept": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "燈母親的病床還在原位，接線也沒有動過。",
+     "ja": "灯の母親のベッドは元の場所にある。回線にも手は加えられていない。",
+     "en": "Lamp's mother still has her bed, and the line has not been touched."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_counter_care_done",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_lamp_bed_asked",
+       "equals": true
+      }
+     },
+     {
+      "not": {
+       "flag": "ali_call_relayed",
+       "equals": true
+      }
+     },
+     {
+      "not": {
+       "flag": "ch4_lamp_message_recorded",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_lamp_bed_asked",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_bed_search": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "灰道安養處有一張空床，晚上有人照顧。",
+     "ja": "灰道の療養所にベッドがひとつ空いている。夜も世話をする人がいる。",
+     "en": "The care home on the service passage has one free bed, with someone there at night."
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "轉床費用是 600 信用點。",
+     "ja": "移る費用は600クレジットです。",
+     "en": "The transfer costs 600 credits."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_lamp_bed_asked",
+      "equals": true
+     },
+     {
+      "flag": "ali_call_relayed",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_lamp_bed_found",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_lamp_bed_found",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_bed_ask_caregiver": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "先和當班照護者談過，再決定要不要轉床。",
+     "ja": "先に当番の介護員と話してから、移すかどうかを決める。",
+     "en": "Talk to the caregiver on duty before deciding on the transfer."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_lamp_bed_asked",
+      "equals": true
+     },
+     {
+      "flag": "ali_call_relayed",
+      "equals": true
+     },
+     {
+      "flag": "ch6_lamp_bed_found",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_lamp_bed_care_agreed",
+       "equals": true
+      }
+     },
+     {
+      "not": {
+       "flag": "ch6_lamp_bed_moved",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch6_t_bed_offer": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "燈、他的母親和當班照護者都同意轉床。",
+     "ja": "灯も母親も当番の介護員も、移ることに同意している。",
+     "en": "Lamp, his mother and the caregiver on duty all agree to the transfer."
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "轉床費用是 600 信用點。",
+     "ja": "移る費用は600クレジットです。",
+     "en": "The transfer costs 600 credits."
+    },
+    {
+     "do": "choice",
+     "text": "轉床費用是 600 信用點。",
+     "default": "later",
+     "options": [
+      {
+       "id": "pay",
+       "text": "支付 600 信用點。",
+       "explanation": "把燈的母親轉到灰道安養處。",
+       "target": "ch6_t_bed_pay",
+       "ja": "600クレジットを払う。",
+       "en": "Pay 600 credits.",
+       "explanation_ja": "灯の母親を灰道の療養所に移す。",
+       "explanation_en": "Move Lamp's mother to the care home on the service passage."
+      },
+      {
+       "id": "later",
+       "text": "先不轉床。",
+       "explanation": "她繼續在病房外側休息，有人照看。",
+       "ja": "今は移さない。",
+       "en": "Not now.",
+       "explanation_ja": "病棟の外側で休み続ける。見守る人がいる。",
+       "explanation_en": "She keeps resting outside the ward, with someone watching over her."
+      }
+     ],
+     "cancel_choice_on_back": true,
+     "ja": "移る費用は600クレジットです。",
+     "en": "The transfer costs 600 credits."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_lamp_bed_asked",
+      "equals": true
+     },
+     {
+      "flag": "ali_call_relayed",
+      "equals": true
+     },
+     {
+      "flag": "ch6_lamp_bed_found",
+      "equals": true
+     },
+     {
+      "flag": "ch6_lamp_bed_care_agreed",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_lamp_bed_moved",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch6_t_bed_moved": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "燈的母親已經住進灰道安養處。",
+     "ja": "灯の母親は灰道の療養所に入った。",
+     "en": "Lamp's mother has moved into the care home on the service passage."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch6_lamp_bed_moved",
+    "equals": true
+   }
+  },
+  "ch6_t_bed_kept_revisit": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "燈母親的病床還在原位，接線也沒有動過。",
+     "ja": "灯の母親のベッドは元の場所にある。回線にも手は加えられていない。",
+     "en": "Lamp's mother still has her bed, and the line has not been touched."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_lamp_bed_asked",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ali_call_relayed",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch6_t_bed_pay": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "轉床辦好了。燈的母親今晚就住進灰道安養處。",
+     "ja": "手続きは済んだ。灯の母親は今夜から灰道の療養所に入る。",
+     "en": "The transfer is done. Lamp's mother moves into the care home on the service passage tonight."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_lamp_bed_asked",
+      "equals": true
+     },
+     {
+      "flag": "ali_call_relayed",
+      "equals": true
+     },
+     {
+      "flag": "ch6_lamp_bed_found",
+      "equals": true
+     },
+     {
+      "flag": "ch6_lamp_bed_care_agreed",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_lamp_bed_moved",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "transaction",
+     "id": "ch6.lamp.bed_transfer"
+    },
+    {
+     "kind": "item_acquire",
+     "id": "ch6_bed_transfer_receipt"
+    },
+    {
+     "kind": "flag",
+     "id": "ch6_lamp_bed_moved",
+     "value": true
+    }
+   ],
+   "on_failure": {
+    "insufficient_credits": "ch6_t_bed_insufficient"
+   },
+   "cancel_on_skip": true,
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_bed_insufficient": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "凜身上的信用點不夠。燈的母親今晚繼續在病房外側休息。",
+     "ja": "凛の手持ちのクレジットが足りない。灯の母親は今夜も病棟の外側で休む。",
+     "en": "Rin does not have enough credits. Lamp's mother keeps resting outside the ward tonight."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_lamp_bed_asked",
+      "equals": true
+     },
+     {
+      "flag": "ali_call_relayed",
+      "equals": true
+     },
+     {
+      "flag": "ch6_lamp_bed_found",
+      "equals": true
+     },
+     {
+      "flag": "ch6_lamp_bed_care_agreed",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_lamp_bed_moved",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_bed_caregiver": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "caregiver",
+     "text": "今晚先睡外面這床，沒有人會來趕。要搬的話，東西我幫她收好。",
+     "ja": "今夜はこっちの外のベッドで。追い出す人はいません。移るときは、荷物をまとめておきます。",
+     "en": "She can have this outer bed tonight. No one will make her move. I'll pack her things if she goes."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ali_call_relayed",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_lamp_bed_care_agreed",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_lamp_bed_care_agreed",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_bed_caregiver_waiting": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "當班照護者把簾子拉好，燈的母親在裡面休息。",
+     "ja": "当番の介護員がカーテンを引いた。灯の母親は中で休んでいる。",
+     "en": "The caregiver on duty has drawn the curtain. Lamp's mother is resting behind it."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ali_call_relayed",
+      "equals": true
+     },
+     {
+      "flag": "ch6_lamp_bed_care_agreed",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_lamp_bed_moved",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch6_t_bed_caregiver_moved": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "當班照護者把燈母親用得上的東西都交給接手的人了。",
+     "ja": "当番の介護員は、灯の母親が使う物をすべて引き継ぎの人に渡した。",
+     "en": "The caregiver on duty has handed over everything Lamp's mother needs."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch6_lamp_bed_moved",
+    "equals": true
+   }
+  },
+  "ch6_t_bed_caregiver_kept": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "當班照護者說，燈的母親今晚睡在側窗那張床。",
+     "ja": "当番の介護員によると、灯の母親は今夜、窓際のベッドで眠る。",
+     "en": "The caregiver on duty says Lamp's mother is sleeping in the bed by the side window tonight."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "not": {
+     "flag": "ali_call_relayed",
+     "equals": true
+    }
+   }
+  },
   "ch6_dispatch_plaza_intercom": {
    "mode": "dispatch",
    "routes": [
@@ -9588,6 +10298,343 @@
       ]
      },
      "target": "ch6_t_b10_board_connected"
+    }
+   ]
+  },
+  "ch6_dispatch_bed_phone": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_counter_care_done",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_lamp_bed_asked",
+           "equals": true
+          }
+         },
+         {
+          "flag": "ali_call_relayed",
+          "equals": true
+         },
+         {
+          "flag": "ch4_lamp_message_recorded",
+          "equals": true
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_lamp_bed_asked",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_bed_ask_taken_sent"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_counter_care_done",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_lamp_bed_asked",
+           "equals": true
+          }
+         },
+         {
+          "flag": "ali_call_relayed",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch4_lamp_message_recorded",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_lamp_bed_asked",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_bed_ask_taken"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_counter_care_done",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_lamp_bed_asked",
+           "equals": true
+          }
+         },
+         {
+          "not": {
+           "flag": "ali_call_relayed",
+           "equals": true
+          }
+         },
+         {
+          "flag": "ch4_lamp_message_recorded",
+          "equals": true
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_lamp_bed_asked",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_bed_ask_kept_sent"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_counter_care_done",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_lamp_bed_asked",
+           "equals": true
+          }
+         },
+         {
+          "not": {
+           "flag": "ali_call_relayed",
+           "equals": true
+          }
+         },
+         {
+          "not": {
+           "flag": "ch4_lamp_message_recorded",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_lamp_bed_asked",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_bed_ask_kept"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_lamp_bed_asked",
+          "equals": true
+         },
+         {
+          "flag": "ali_call_relayed",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_lamp_bed_found",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_lamp_bed_found",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_bed_search"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_lamp_bed_asked",
+        "equals": true
+       },
+       {
+        "flag": "ali_call_relayed",
+        "equals": true
+       },
+       {
+        "flag": "ch6_lamp_bed_found",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch6_lamp_bed_care_agreed",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch6_lamp_bed_moved",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_bed_ask_caregiver"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_lamp_bed_asked",
+        "equals": true
+       },
+       {
+        "flag": "ali_call_relayed",
+        "equals": true
+       },
+       {
+        "flag": "ch6_lamp_bed_found",
+        "equals": true
+       },
+       {
+        "flag": "ch6_lamp_bed_care_agreed",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch6_lamp_bed_moved",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_bed_offer"
+    },
+    {
+     "when": {
+      "flag": "ch6_lamp_bed_moved",
+      "equals": true
+     },
+     "target": "ch6_t_bed_moved"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_lamp_bed_asked",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ali_call_relayed",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_bed_kept_revisit"
+    }
+   ]
+  },
+  "ch6_dispatch_bed_caregiver": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "flag": "ch6_lamp_bed_moved",
+      "equals": true
+     },
+     "target": "ch6_t_bed_caregiver_moved"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ali_call_relayed",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_lamp_bed_care_agreed",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_lamp_bed_care_agreed",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_bed_caregiver"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ali_call_relayed",
+        "equals": true
+       },
+       {
+        "flag": "ch6_lamp_bed_care_agreed",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch6_lamp_bed_moved",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_bed_caregiver_waiting"
+    },
+    {
+     "when": {
+      "not": {
+       "flag": "ali_call_relayed",
+       "equals": true
+      }
+     },
+     "target": "ch6_t_bed_caregiver_kept"
     }
    ]
   }

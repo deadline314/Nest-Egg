@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=12 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
@@ -60,6 +60,19 @@ height = 63
 style = "hidden"
 
 [sub_resource type="Resource" id="Resource_4"]
+script = ExtResource("2_portal_data")
+id = &"alley_ward"
+target_level = "res://data/levels/ch6_ward_reception.tres"
+target_portal = &"ward_alley"
+requires_flag = &"ch6_counter_care_done"
+hidden_until_open = true
+prompt = "{interact} 前往病房外櫃檯"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Go to the ward reception", "ja": "{interact} 病棟の受付へ"})
+width = 30
+height = 63
+style = "hidden"
+
+[sub_resource type="Resource" id="Resource_5"]
 script = ExtResource("4_lighting_zone")
 start_tile = 0
 blend_tiles = 12
@@ -77,6 +90,7 @@ legend = Dictionary[String, Resource]({
 "Ⅺ": SubResource("Resource_1"),
 "Ⅻ": SubResource("Resource_2"),
 "⌕": SubResource("Resource_3"),
+"⎘": SubResource("Resource_4"),
 "☎": ExtResource("3_ch5_paymaster_phone")
 })
 hints = PackedStringArray()
@@ -85,6 +99,6 @@ persistent_world = true
 show_chapter_card = false
 environment = ExtResource("6_ch5_phone_alley")
 layout_path = "res://data/levels/ch5_phone_alley_map.json"
-lighting_zones = Array[ExtResource("4_lighting_zone")]([SubResource("Resource_4")])
+lighting_zones = Array[ExtResource("4_lighting_zone")]([SubResource("Resource_5")])
 story_triggers = PackedStringArray()
 death_credit_cap = 250

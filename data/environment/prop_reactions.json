@@ -495,5 +495,11 @@
    "pack": "res://data/environment/scene_props/revival_lounge",
    "sound": "brush_cloth"
   }
+ },
+ "ch6_lamp_bed": {
+  "presence": {
+   "show_flag": "ali_call_relayed",
+   "hide_flag": "ch6_lamp_bed_moved"
+  }
  }
 }

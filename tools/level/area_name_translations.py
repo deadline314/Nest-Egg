@@ -25,6 +25,7 @@ AREA_NAMES = {
     "舊廠裝卸帶": {"en": "Old Factory Loading Bay", "ja": "旧工場の荷さばき場"},
     "當舖（赴約）": {"en": "Pawnshop (Sunday Visit)", "ja": "質屋（面会の日）"},
     "病房外櫃檯": {"en": "Ward Reception", "ja": "病棟の受付"},
+    "病房外櫃檯（夜）": {"en": "Ward Reception (Night)", "ja": "病棟の受付（夜）"},
     "安養病房": {"en": "Care Ward", "ja": "療養病棟"},
     "二樓帳房": {"en": "Upstairs Accounts Office", "ja": "二階の帳場"},
     "倉庫深處": {"en": "Warehouse Inner Bay", "ja": "倉庫の奥"},

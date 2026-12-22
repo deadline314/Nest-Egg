@@ -132,6 +132,17 @@
   ],
   "ch6_t_b10_board_connected": [
    ["ch6_t_b10_board_connected_01","廣播站外的電話已接通。試打一通，就會登記進你的港區線路。","放送局の外の電話が開通しました。一度かけると、港区の回線に登録されます。","The phone outside the station is connected. Make one test call to add it to your harbor lines.",{"emotion":"warm","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bed_ask_taken_sent": [
+   ["ch6_t_bed_ask_taken_sent_01","他們把床收走了。……今天晚上，她要睡哪裡？","ベッド、持っていかれた。……今夜、母さんはどこで寝ればいい？","They took her bed. ...Where's she supposed to sleep tonight?",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_bed_ask_taken_sent_02","灰道那邊有安養處，我去問。你先去吃飯。","灰の道に療養所がある。聞いてくる。君は先にご飯食べて。","There's a care home off the gray passage. I'll go ask. You go eat something.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bed_ask_taken": [
+   ["ch6_t_bed_ask_taken_01","他們把床收走了。……今天晚上，她要睡哪裡？","ベッド、持っていかれた。……今夜、母さんはどこで寝ればいい？","They took her bed. ...Where's she supposed to sleep tonight?",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_bed_ask_taken_02","灰道那邊有安養處，我去問。你先去吃飯。","灰の道に療養所がある。聞いてくる。君は先にご飯食べて。","There's a care home off the gray passage. I'll go ask. You go eat something.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_bed_caregiver": [
+   ["ch6_t_bed_caregiver_01","今晚先睡外面這床，沒有人會來趕。要搬的話，東西我幫她收好。","今夜はこっちの外のベッドで。追い出す人はいません。移るときは、荷物をまとめておきます。","She can have this outer bed tonight. No one will make her move. I'll pack her things if she goes.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ]
  }
 }
