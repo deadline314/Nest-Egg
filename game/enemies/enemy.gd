@@ -20,6 +20,8 @@ extends CharacterBody2D
 ## 敵人的槍口火焰比玩家的同一種槍小一些（畫面上同時有好幾個在開火），拋殼口在槍口後面幾像素。
 ## 頭目登場時，其他人離主角至少這麼遠（世界像素，約兩個肩寬）。
 const GIVE_WAY_GAP := 56.0
+## 被叫停時離平台邊緣至少這麼遠，兩隻腳都踩在上面。
+const EDGE_ROOM := 15.0
 const ENEMY_FLASH := 0.8
 const CASING_PORT := 9.0
 ## 雷射瞄準最遠照到哪裡；面罩在頭骨起點的前方與上方幾像素（身高 40 像素時）。
@@ -878,6 +880,10 @@ func _giving_way() -> float:
 	var target := _target()
 	if not _hushed or target == null:
 		return 0.0
+	if is_on_floor():
+		for side: float in [-1.0, 1.0]:
+			if not _ground_under(side * EDGE_ROOM):
+				return -side * 60.0 if _ground_under(-side * (EDGE_ROOM + 6.0)) else 0.0
 	var gap := global_position.x - target.global_position.x
 	if absf(gap) >= GIVE_WAY_GAP:
 		_give_way = 0
@@ -887,6 +893,8 @@ func _giving_way() -> float:
 	elif is_on_wall() and get_wall_normal().x * _give_way < 0.0:
 		_give_way = -_give_way
 	facing = _give_way
+	if is_on_floor() and not _ground_under(_give_way * (EDGE_ROOM + 6.0)):
+		return 0.0   # 平台不夠寬：退到邊上就好
 	return _give_way * maxf(60.0, data.move_speed)
 
 
@@ -1235,9 +1243,13 @@ func _hold_at_hazard_edge() -> void:
 
 ## 前方腳下是否為懸崖（巡邏時避免掉落）。
 func _is_ledge_ahead() -> bool:
-	var from := global_position + Vector2(facing * (data.body_size.x * 0.5 + 2.0), -2.0)
+	return not _ground_under(facing * (data.body_size.x * 0.5 + 2.0))
+
+
+func _ground_under(dx: float) -> bool:
+	var from := global_position + Vector2(dx, -2.0)
 	var query := PhysicsRayQueryParameters2D.create(from, from + Vector2(0, 18), Layers.SOLID)
-	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
+	return not get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 
 ## 攻擊令牌有空位（同時攻擊的敵人數上限，見 AttackTokens）：行為決定「要不要開始攻擊」時，

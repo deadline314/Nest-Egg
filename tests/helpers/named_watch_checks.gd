@@ -21,6 +21,7 @@ static func run(s: TestSuite) -> void:
 	s.check(await _at_door(s) == 0, "nobody extra waits when she was never reported")
 	var gate := await _open(s, "ch2_market_gate")
 	var callers := gate.get_tree().get_nodes_in_group(&"enemies").filter(func(enemy: Enemy) -> bool: return enemy.has_signal(&"reported"))
+	callers.sort_custom(func(a: Enemy, b: Enemy) -> bool: return a.position.x < b.position.x)
 	s.check(callers.size() == 2, "two men with a handset stand at the market entrance (%d)" % callers.size())
 	s.check(callers.has(gate._bubble_anchor("collector_caller")), "what is said on the phone hangs over a man with a handset")
 	for i in callers.size():
@@ -42,12 +43,30 @@ static func run(s: TestSuite) -> void:
 		s.check(near.size() <= 3, "no more than three enemies share the screen (%d)" % near.size())
 	await _close(s, gate)
 	s.check(await _at_door(s) == 2, "two calls put two men at the door of the ledger office")
+	_leave_and_come_back()
+	s.check(await _at_door(s) == 2, "the same two are there after leaving and loading the save")
 	GameState.set_flag(FLAGS[1], false, false)
-	s.check(await _at_door(s) == 1, "one call puts one man there")
+	_leave_and_come_back()
+	s.check(await _at_door(s) == 1, "one call puts one man there, also after loading the save")
+	gate = await _open(s, "ch2_market_gate")
+	var able: Array = gate.get_tree().get_nodes_in_group(&"enemies").filter(func(enemy: Enemy) -> bool: return enemy.has_signal(&"reported") and int(enemy.get(&"calls_made")) == 0)
+	s.check(able.size() == 1 and able[0].position.x > gate.player.position.x, "the man who already phoned does not phone again after loading; the other one still can")
+	able[0].call(&"_complete_call")
+	await s.physics_frames(3)
+	s.check(GameState.has_flag(FLAGS[0]) and GameState.has_flag(FLAGS[1]), "and his call is the second one")
+	await _close(s, gate)
+	GameState.set_flag(FLAGS[1], false, false)
 	GameState.set_flag(&"ch2_yong_intro_seen", true, false)
 	s.check(await _at_door(s) == 0, "nobody waits once Yong has been met")
 	for flag: StringName in kept:
 		GameState.set_flag(flag, kept[flag], false)
+
+
+## 存檔、離開、再讀回來：進度走真正的存檔文字，讀之前先清掉。
+static func _leave_and_come_back() -> void:
+	var saved: Variant = JSON.parse_string(JSON.stringify(GameState.story_progress_snapshot()))
+	GameState.restore_story_progress({}, "test/named_watch")
+	GameState.restore_story_progress(saved, "test/named_watch")
 
 
 static func _open(s: TestSuite, id: String) -> Level:

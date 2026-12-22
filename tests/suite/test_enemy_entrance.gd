@@ -17,6 +17,8 @@ func run() -> void:
 	await _test_boss_poses()
 	await _test_gives_way()
 	await _test_minions_step_aside()
+	await _test_not_on_the_edge()
+	await _test_reload_goes_on()
 	EnemyEntrance.enabled = false
 
 
@@ -190,3 +192,53 @@ func _test_minions_step_aside() -> void:
 		check(not other.is_telegraphing(), "%s holds its fire" % other.data.id)
 	check(boss._stake.global_position.distance_to(boss._leash_ring()) < PatternBoss.STAKE_HEIGHT + 4.0 and boss._stake.global_position.x == boss._anchor.x, "the chain is locked to the stake in the floor")
 	await end_level(level)
+
+
+## 讓位的人不能退到只剩半隻腳在平台上（看門狗的貨櫃頂）。
+func _test_not_on_the_edge() -> void:
+	await open_level(10.0)
+	var box := StaticBody2D.new()
+	box.collision_layer = Layers.SOLID
+	var shape := CollisionShape2D.new()
+	shape.shape = RectangleShape2D.new()
+	(shape.shape as RectangleShape2D).size = Vector2(64, 48)
+	box.add_child(shape)
+	level._entities.add_child(box)
+	box.global_position = Vector2(224.0, FLOOR_Y - 24.0)   # 頂面 x=192～256
+	place_player(12.5, FLOOR_Y - 48.0)
+	var gunner := spawn("res://data/enemies/collector_gunner.tres", 15.8, FLOOR_Y - 48.0)
+	await physics_frames(6)
+	for start: float in [252.0, 214.0]:
+		gunner.global_position.x = start
+		for i in 90:
+			gunner.hush_for(1.0)
+			await physics_frames(1)
+		var at := gunner.global_position.x
+		check(at <= 256.0 - Enemy.EDGE_ROOM + 1.0 and at >= 192.0 + Enemy.EDGE_ROOM - 1.0 and gunner.is_on_floor(), "both feet stay on the container (from %.0f to %.1f)" % [start, at])
+		check(absf(gunner.velocity.x) < 1.0, "and he stands still there")
+	await end_level(level)
+
+
+## 換彈換到一半遇到登場：換彈照常完成，跳過與看完都一樣，之後開得了槍。
+func _test_reload_goes_on() -> void:
+	for skipped in [false, true]:
+		await open_level(10.0)
+		level.camera.snap_to_target()
+		var loadout := level.player.loadout
+		loadout.set_ammo(loadout.active_slot, 1, 60)
+		var boss := _meet(WATCHDOG, 20.0)
+		check(loadout.start_reload(), "she starts to reload")
+		check(await _wait_playing(boss, true, 90) and loadout.is_reloading(), "the watchdog comes in halfway through")
+		if skipped:
+			await physics_frames(3)
+			boss.entrance._finish()
+			check(not level.player.is_watching() and loadout.is_reloading(), "skipping it does not drop the magazine")
+		await physics_frames(ceili(loadout.active_weapon().reload_time * 60.0) + 10)
+		check(not loadout.is_reloading() and loadout.mag_in(loadout.active_slot) == loadout.active_weapon().magazine_size, "the magazine is full (%d)" % loadout.mag_in(loadout.active_slot))
+		check(not level.player.reload_track.is_active(), "the reload sounds end with it")
+		if not skipped:
+			boss.entrance._finish()
+		await physics_frames(5)
+		level.player._try_fire()
+		check(loadout.mag_in(loadout.active_slot) == loadout.active_weapon().magazine_size - 1, "and she can shoot")
+		await end_level(level)

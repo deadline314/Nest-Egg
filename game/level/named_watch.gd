@@ -53,11 +53,17 @@ func named() -> int:
 
 func _ready() -> void:
 	if String(_level.data.id) == _spec["report"]["level"]:
-		for enemy: Node in get_tree().get_nodes_in_group(&"enemies"):
-			if enemy.has_signal(&"reported") and _level.is_ancestor_of(enemy):
-				enemy.connect(&"calling", _on_calling)
-				enemy.connect(&"cut_off", _say.bind(str(_spec["report"].get("cut", ""))))
-				enemy.connect(&"reported", _on_reported)
+		# 由左到右一個人對一筆：報過的人讀檔或重生之後不再打第二次，門口的人數才不會變。
+		var callers := get_tree().get_nodes_in_group(&"enemies").filter(func(enemy: Node) -> bool: return enemy.has_signal(&"reported") and _level.is_ancestor_of(enemy))
+		callers.sort_custom(func(a: Node2D, b: Node2D) -> bool: return a.position.x < b.position.x)
+		for i in mini(callers.size(), _spec["flags"].size()):
+			var flag := StringName(str(_spec["flags"][i]))
+			if GameState.has_flag(flag):
+				callers[i].set(&"calls_made", int(callers[i].call(&"_param", "max_calls")))
+				continue
+			callers[i].connect(&"calling", _on_calling)
+			callers[i].connect(&"cut_off", _say.bind(str(_spec["report"].get("cut", ""))))
+			callers[i].connect(&"reported", _on_reported.bind(flag))
 		set_physics_process(false)
 		return
 	var door: Dictionary = _spec["door"]
@@ -87,9 +93,8 @@ func _say(id: String) -> void:
 	Story.play(StringName(id), false)
 
 
-func _on_reported() -> void:
-	var count := named()
-	if count >= _spec["flags"].size():
+func _on_reported(flag: StringName) -> void:
+	if GameState.has_flag(flag):
 		return
-	GameState.set_flag(StringName(_spec["flags"][count]), true)
-	_say(_spec["report"]["scenes"][count])
+	GameState.set_flag(flag, true)
+	_say(_spec["report"]["scenes"][named() - 1])
