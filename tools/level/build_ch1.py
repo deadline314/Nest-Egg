@@ -2021,7 +2021,8 @@ def build_street():
     area.put(160, 36, 'σ')   # 蒸汽閥（NE-398）：路障前的掩護
     # 安全段的兩位街坊（故事線 ST-59）：走到第 27 欄時聊起天，人站在第 29、32 欄。
     # 字元只在第一章的街道用（第三章的 Ⓦ 是等候臺），所以不放進各章共用的 RES，在這裡才登記。
-    RES.update({'Ⓕ': 'res://data/npcs/ch1_street_flyer.tres', 'Ⓦ': 'res://data/npcs/ch1_street_worker.tres'})
+    RES.update({'Ⓕ': 'res://data/npcs/ch1_street_flyer.tres', 'Ⓦ': 'res://data/npcs/ch1_street_worker.tres',
+                'Ⓗ': 'res://data/story_items/plug_hand_over.tres'})
     # 街道的裂縫牆是自己的版本（照地面剖面的冷灰石牆配色）：地圖字元用 Ẋ，不和保險庫的 X（ch1_secret_wall）同一個字元指兩種東西。
     for y in range(area.grid.h):
         for x in range(area.grid.w):
@@ -2092,6 +2093,9 @@ def build_street():
                       (126, 44): 'street_head', (150, 44): 'neon_tube_bracket', (176, 32): 'led_lantern'}, existing=True)
     # 倒掉的攤子還沒拆完，拆工留下一支工作燈（BG-140）。
     area.fixed_lamps({(69, 27): 'tripod_flood'}, glow=0.5, energy=0.6)
+    # 拆工搭的踏板還在，工具盒忘在上面，盒裡是插件「換手」（NE-582）：要跳上去才拿得到，下一個巡邏的清掃兵就在前面。
+    area.platform(71, 74, 28)
+    area.put(73, 27, 'Ⓗ')
     # 街後面的工業區冷光：遠樓、中景樓前面各一層霧，缺角的屋簷、鋼架與歪掉的電線桿才從背景浮出來（BG-140）。
     area.backdrop_haze = {'far_skyline_steel': 0.62, 'mid_buildings_steel': 0.4}
     # 看板上方的燈裝在牆上、緊貼走道：主角站在燈旁時影子會被推到看板右邊、放大成一團，這盞不投牆上的影子（BG-124）。

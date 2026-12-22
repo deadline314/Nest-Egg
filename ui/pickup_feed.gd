@@ -6,6 +6,10 @@ extends VBoxContainer
 
 const MAX_ROWS := 4
 const HOLD := 2.6
+## 長一點的說明照字數多留一會兒。
+const HOLD_PER_CHAR := 0.14
+## 一行最寬多少（畫面像素）；更長的說明換行，不把整欄撐出畫面右邊。
+const LINE_MAX := 270.0
 const FADE := 0.45
 const FADE_IN := 0.12
 
@@ -64,6 +68,19 @@ func prompt_obstacle_rect() -> Rect2:
 	return (get_viewport().get_canvas_transform().affine_inverse() * get_global_transform_with_canvas()) * Rect2(Vector2.ZERO, size.max(get_minimum_size()))
 
 
+static func _write(row: _Row, text: String) -> void:
+	row.label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	row.label.custom_minimum_size.x = 0.0
+	row.label.text = text
+	if row.label.get_minimum_size().x > LINE_MAX:
+		row.label.custom_minimum_size.x = LINE_MAX
+		row.label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+
+static func hold_for(text: String) -> float:
+	return maxf(HOLD, text.length() * HOLD_PER_CHAR)
+
+
 ## 加一行；顯示中已有同一句就刷新時間並顯示次數。
 func push(text: String) -> void:
 	text = text.strip_edges()
@@ -73,8 +90,8 @@ func push(text: String) -> void:
 	for row in _rows:
 		if row.visible and row.base_text == text:
 			row.repeats += 1
-			row.label.text = "%s ×%d" % [text, row.repeats]
-			row.left = HOLD
+			_write(row, "%s ×%d" % [text, row.repeats])
+			row.left = hold_for(text)
 			_serial += 1
 			row.serial = _serial
 			move_child(row, get_child_count() - 1)
@@ -84,8 +101,8 @@ func push(text: String) -> void:
 	var row := _free_row()
 	row.base_text = text
 	row.repeats = 1
-	row.label.text = text
-	row.left = HOLD
+	_write(row, text)
+	row.left = hold_for(text)
 	row.age = 0.0
 	_serial += 1
 	row.serial = _serial

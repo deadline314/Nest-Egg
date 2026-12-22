@@ -65,6 +65,8 @@ const LOW_AMMO_PITCH := 0.88
 const DRY_FIRE_INTERVAL := 0.3
 ## 這次換彈的聲音時間軸（資料見 ReloadCues）；實驗室讀它來標示游標經過的聲音。
 var reload_track := ReloadCueTrack.new()
+## 插件「換手」：衝刺穿過敵人補彈（NE-582）。
+var hand_over := HandOver.new()
 var _dry_fire_left := 0.0
 var tuning: PlayerTuning
 ## 格擋的有效數值（基礎 tuning＋已裝的臂盾零件，NE-269）；格擋判定只讀這裡。
@@ -90,6 +92,7 @@ var _noncombat_room := false
 var _avoidance_held := false
 ## 看頭目登場（NE-577）：不收輸入，但照常落地、站好，不會停在半空。
 var _watching := false
+var _watched: Node2D
 ## 護盾能量（格擋消耗、放開後回復）。
 var guard := 100.0
 var mounted_vehicle: Vehicle
@@ -457,14 +460,14 @@ func _physics_process(delta: float) -> void:
 	_set_concealed(HidingSpot.conceals(self))
 	_light.energy = move_toward(_light.energy, LightKit.player_light_energy * (CONCEALED_LIGHT if _concealed else 1.0), LIGHT_EASE * delta)
 	_tick_timers(delta)
+	_update_aim(delta)
+	_update_weapon_light(delta)
 	if _watching and state in [State.NORMAL, State.DASH]:
 		state = State.NORMAL
 		velocity.x = move_toward(velocity.x, 0.0, tuning.ground_deceleration * delta)
 		_apply_gravity(delta)
 		move_and_slide()
 		return
-	_update_aim(delta)
-	_update_weapon_light(delta)
 	match state:
 		State.MOUNTED:
 			_process_mounted()
@@ -573,7 +576,7 @@ func _tick_timers(delta: float) -> void:
 	aim_bloom = move_toward(aim_bloom, 0.0, AIM_BLOOM_RECOVERY * delta)
 	_dry_fire_left = maxf(0.0, _dry_fire_left - delta)
 	if not _noncombat_room and state != State.DEAD and state != State.MOUNTED:
-		loadout.tick(delta * cyber.reload_speed_scale())
+		loadout.tick(delta * cyber.reload_speed_scale() * hand_over.reload_scale())
 		if loadout.is_reloading():
 			reload_track.advance(loadout.reload_progress())
 		elif reload_track.is_active():
@@ -666,6 +669,7 @@ func _after_move(delta: float) -> void:
 	if global_position.y > fall_limit_y:
 		_handle_pit()
 		return
+	_feed_from_dash(hand_over.passed(self, delta))
 	var on_floor := is_on_floor()
 	if on_floor and not _was_on_floor and _fall_speed_before_move > 140.0:
 		var impact := clampf(_fall_speed_before_move / tuning.max_fall_speed, 0.0, 1.0)
@@ -762,12 +766,21 @@ func _update_weapon_light(delta: float) -> void:
 		_light.texture_scale = move_toward(current, radius, SELF_GLOW_RESIZE * delta) * 2.0 / LightKit.TEXTURE_SIZE
 
 
-func _update_aim(_delta: float) -> void:
+## 看著登場時轉向對象的速度（弧度／秒）。
+const WATCH_TURN := 9.0
+
+
+func _update_aim(delta: float) -> void:
 	if state == State.DEAD or _noncombat_room:
 		return
 	var origin := aim_origin()
-	aim_dir = AimInput.direction_from(self, origin, aim_dir)
-	aim_point = AimInput.target_point(self, origin, aim_dir)
+	if _watching and is_instance_valid(_watched):
+		aim_point = Vector2(_watched.global_position.x, _watched.global_position.y - BODY_SIZE.y * 0.5)
+		var turn := aim_dir.angle_to(origin.direction_to(aim_point))
+		aim_dir = aim_dir.rotated(clampf(turn, -WATCH_TURN * delta, WATCH_TURN * delta))
+	else:
+		aim_dir = AimInput.direction_from(self, origin, aim_dir)
+		aim_point = AimInput.target_point(self, origin, aim_dir)
 	if melee.is_active():
 		facing = melee.swing_facing
 	elif absf(aim_dir.x) > 0.05 and state != State.DASH and state != State.MOUNTED and state != State.PHONE:
@@ -799,6 +812,19 @@ func _on_reload_finished() -> void:
 	reload_track.finish()
 	if weapon != null:
 		Fx.flare(muzzle_position(), weapon.color, 18.0, 0.08)
+	EventBus.reload_completed.emit()
+
+
+## 換手：穿過去的瞬間彈匣推上，不用停下來換彈。
+func _feed_from_dash(passed: int) -> void:
+	if passed <= 0 or loadout.feed(HandOver.SHARE * passed) == 0:
+		return
+	var weapon := loadout.active_weapon()
+	reload_track.begin(weapon.id)
+	reload_track.finish()
+	Fx.flare(muzzle_position(), weapon.color, 26.0, 0.12)
+	Fx.sparks(muzzle_position(), weapon.color, 5, 90.0, 0.25, Vector2(-_dash_dir, -0.4))
+	InputBindings.vibrate(0.12, 0.2, 0.06)
 	EventBus.reload_completed.emit()
 
 
@@ -871,6 +897,7 @@ func _try_dash(input_x: float) -> void:
 	_dash_left = tuning.dash_time
 	velocity = Vector2(_dash_dir * tuning.dash_speed, 0.0)
 	health.grant_invulnerability(tuning.dash_time + 0.05)
+	hand_over.begin(self, _dash_dir, tuning.dash_time)
 	_visual.notify_dash()
 	PlayerFx.dash(global_position, Vector2(_dash_dir, 0.0))
 	Fx.dust(global_position, 4, 30.0)
@@ -1525,8 +1552,10 @@ func is_watching() -> bool:
 	return _watching
 
 
-func set_watching(on: bool) -> void:
+## at：正在看的對象；槍口與臉跟著它，不跟著滑鼠（鏡頭移開時滑鼠會指到背後去）。
+func set_watching(on: bool, at: Node2D = null) -> void:
 	_watching = on
+	_watched = at
 	is_blocking = false
 	_clear_input_buffers()
 

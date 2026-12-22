@@ -623,6 +623,9 @@ static func _toast_kind(text: String) -> UiBanner.Kind:
 
 ## 第一次拿到文件或錄音：拾取通知後面多一行「去背包看」，同一位玩家只出現一次（NE-510；字在 data/ui/ui_hints.json）。
 func _on_story_item_acquired(item: StoryItemData) -> void:
+	if item != null and item.id == HandOver.ITEM:
+		_show_pickup_notice.call_deferred(item.description_text())  # 插件撿到就能用，當下說明它做什麼
+		return
 	if item == null or not item.is_collectible() or HudRules.taught(INVENTORY_HINT):
 		return
 	var text := HudRules.hint_text(INVENTORY_HINT)
