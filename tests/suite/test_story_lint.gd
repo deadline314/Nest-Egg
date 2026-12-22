@@ -415,7 +415,15 @@ func _test_player_text_catalog() -> void:
 	check(entries.any(func(entry: Dictionary) -> bool:
 		return str(entry.id).begins_with("res://ui/inventory/inventory_labels.gd:") and entry.text == workbench_copy[0]),
 		"the workbench's actual empty-state guidance is present in the text audit")
-	check(PlayerTextAudit.lint(entries).is_empty(), "all current player text passes live readability scan")
+	var unreadable := PackedStringArray()
+	for issue in PlayerTextAudit.lint(entries):
+		unreadable.append(StoryLint.format(issue))
+	check(unreadable.is_empty(), "all current player text passes live readability scan: %s" % " | ".join(unreadable))
+	var in_json: Dictionary = entries.filter(func(entry: Dictionary) -> bool: return str(entry.id).begins_with("res://data/story/ch1_kasa.json/") and entry.kind == "text")[0]
+	var place := PlayerTextAudit._with_line(in_json.id, in_json.text)
+	var line_number := int(place.get_slice(".json:", 1).get_slice("/", 0))
+	check(line_number > 0 and FileAccess.get_file_as_string("res://data/story/ch1_kasa.json").split("\n")[line_number - 1].contains(in_json.text),
+		"a problem in a story file names its line: %s" % place)
 	for field in ["ja", "en", "sub"]:
 		check(entries.any(func(entry: Dictionary) -> bool: return str(entry.id).ends_with("/" + field)), "catalog includes existing translations and chapter subtitles: %s" % field)
 	var labels: Array[Dictionary] = [{"id": "button", "text": "返回", "kind": "label"}]

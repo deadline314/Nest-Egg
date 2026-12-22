@@ -40,8 +40,25 @@ static func lint(entries: Array[Dictionary]) -> Array[Dictionary]:
 	for entry in entries:
 		if entry["kind"] == "label":
 			continue
-		issues.append_array(StoryLint.readability(entry["text"], entry["id"], entry.get("mode", "text"), entry.get("bark", false), _language_of(str(entry["id"])), bool(entry.get("spoken", false))))
+		var found := StoryLint.readability(entry["text"], entry["id"], entry.get("mode", "text"), entry.get("bark", false), _language_of(str(entry["id"])), bool(entry.get("spoken", false)))
+		for issue in found:
+			issue["where"] = _with_line(entry["id"], entry["text"])
+		issues.append_array(found)
 	return issues
+
+
+## JSON 的來源位置只有欄位路徑，補上句子在檔案裡的行號；.gd 與 .tres 的位置本來就有行號。
+# ponytail: 同一檔案有兩句一樣的字時指到第一句，欄位路徑仍然是對的。
+static func _with_line(id: String, text: String) -> String:
+	var end := id.find(".json/")
+	if end < 0:
+		return id
+	var path := id.left(end + 5)
+	var lines := FileAccess.get_file_as_string(path).split("\n")
+	for i in lines.size():
+		if lines[i].contains(JSON.stringify(text)):
+			return "%s:%d%s" % [path, i + 1, id.substr(end + 5)]
+	return id
 
 
 ## 譯文欄位（ST-2）：路徑最後一段是 ja／en 或 <欄位>_ja／<欄位>_en。

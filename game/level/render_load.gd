@@ -81,5 +81,5 @@ static func over_budget(actual: Dictionary, limits: Dictionary) -> PackedStringA
 		if not actual.has(key):
 			problems.append("沒有量到 %s" % key)
 		elif float(actual[key]) > float(limits[key]):
-			problems.append("%s 是 %s，上限 %s" % [key, actual[key], limits[key]])
+			problems.append("%s 是 %s，超過上限 %s" % [key, actual[key], limits[key]])
 	return problems
