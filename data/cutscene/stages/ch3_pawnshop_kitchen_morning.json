@@ -290,7 +290,7 @@
    "scale": 0.75,
    "source_width": 210,
    "filter": "linear",
-   "depth": "front",
+   "actor_slot": 1,
    "glow": false,
    "support": "背景餐桌切出的前景層",
    "visible": false

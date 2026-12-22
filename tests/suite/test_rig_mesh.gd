@@ -136,12 +136,8 @@ func _test_synthetic() -> void:
 		joint_bone.rotation = angle
 		upper.refresh()
 		var offset := Vector2(20.0 * SCALE, 0.0)
-		var blended := offset.lerp(joint_bone.transform.x * offset.x, 0.5)
-		var width := blended.length()
-		if width > RigPartMesh.WIDTH_EPSILON:
-			blended *= offset.x / width
-		var expected := (Vector2(0.0, 10.0) + blended) / SCALE
-		check(upper.deformed_vertices()[-1].distance_to(expected) < 0.001, "an almost collapsed row keeps the original width cutoff")
+		var expected := (Vector2(0.0, 10.0) + offset.rotated(angle * 0.5)) / SCALE
+		check(upper.deformed_vertices()[-1].distance_to(expected) < 0.001, "a joint folded flat fans around the kneecap at full width")
 	(chain["lower"] as Bone2D).rotation = 0.0
 	upper.refresh()
 	check(is_equal_approx(upper.width_ratio(), 1.0), "width returns to rest after the bone straightens")

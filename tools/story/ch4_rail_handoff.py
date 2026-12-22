@@ -28,7 +28,7 @@ RAIL_X = 190.0
 RAIL_FLOOR = FLOOR - 10.0   # 欄杆立在演員後面一點（腳板落在這條線）
 EGRET_X = 300.0             # 骨盆的位置；上身往左靠在欄杆上
 RIN_START_X = 720.0
-RIN_X = 348.0               # 雙膝跪在鷺的靴子前（膝蓋在腳底點，腳收在身後），身後就是夾著終端的立柱
+RIN_X = 356.0               # 跪坐在鷺的靴子前（骨盆在腳底點、膝蓋在前面約 26），身後就是夾著終端的立柱
 
 # 終端：機身在貼圖 y 0～136（以下是立柱，不畫）；以機身中心為支點。掌墊中心在貼圖 (50, 95)，凜握右側 (92, 80)。
 TERM_TEX_W = png_width(ROOT / "art/environment/scene_props/abandoned_factory/abandoned_factory__rail_terminal.png")
@@ -77,7 +77,7 @@ SHOT_BADGE = dict(x=300, y=328, zoom=2.0)     # 手與掛牌
 SLUMP_REASON = "清理戰打到一半，鷺被打倒，坐在地上背靠固定欄杆，起不來。"
 SLUMP_SUPPORT = "臀部與大腿貼著廠房地板 y352，背靠欄杆；近側腳掌踩地、遠側腿伸直靴跟著地。"
 KNEEL_REASON = "凜雙膝跪在鷺的靴子前、上身前傾，把終端捧到她手邊，不跨過她。"
-KNEEL_SUPPORT = "兩膝與兩腳腳尖都在廠房地板 y352。"
+KNEEL_SUPPORT = "兩膝與腳背都在廠房地板 y352，臀部坐在腳跟上。"
 
 
 def _terminal(prop_id: str, art: str, visible: bool, front: bool = False) -> dict:

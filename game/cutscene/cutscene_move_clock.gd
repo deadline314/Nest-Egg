@@ -11,9 +11,10 @@ var _duration: float
 var _rate: float
 var _progress := 0.0
 var _passive_pose := -1
+var _toward_camera := false  ## 地面線跟著人走：往鏡頭靠近或退遠一點，腳仍然踩在地上
 
 
-func _init(owner: Node, actor: CutsceneActor, target: Vector2, duration: float, rate: float, physics_clock: bool, passive_pose := -1) -> void:
+func _init(owner: Node, actor: CutsceneActor, target: Vector2, duration: float, rate: float, physics_clock: bool, passive_pose := -1, toward_camera := false) -> void:
 	_owner = weakref(owner)
 	_actor = weakref(actor)
 	_id = actor.actor_id
@@ -22,6 +23,7 @@ func _init(owner: Node, actor: CutsceneActor, target: Vector2, duration: float, 
 	_duration = duration
 	_rate = rate # Same immutable configuration snapshot passed to this Tween's speed_scale.
 	_passive_pose = passive_pose
+	_toward_camera = toward_camera
 	token = actor.begin_stage_move(physics_clock, passive_pose)
 
 
@@ -47,6 +49,8 @@ func publish(progress: float) -> void:
 	var next := clampf(progress, 0.0, 1.0)
 	var delta := (next - _progress) * _duration / _rate
 	_progress = next
+	if _toward_camera:
+		actor.ground_y = lerpf(_from.y, _to.y, next)
 	if delta > 0.0 and not actor.consume_stage_move(token, _from.lerp(_to, next), delta):
 		stop()
 

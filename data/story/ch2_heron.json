@@ -10272,8 +10272,8 @@
      "pose": "run",
      "then": "kneel_both",
      "wait": true,
-     "pose_reason": "跪在倒地的鷺頭頂外側照看她，雙膝著地、腳收在身後，不跨過她。",
-     "pose_support": "雙膝與腳尖都在帳房地板 y296，在鷺的頭頂左邊。"
+     "pose_reason": "跪坐在倒地的鷺頭側照看她，不跨過她。",
+     "pose_support": "雙膝與腳背都在帳房地板 y296，臀部坐在腳跟上。"
     },
     {
      "do": "sfx",
@@ -10289,7 +10289,7 @@
      "do": "reach",
      "id": "rin",
      "hand": "back",
-     "time": 0.6,
+     "time": 0.8,
      "wait": true,
      "contact": [
       96.5,
@@ -10305,11 +10305,22 @@
      "part": "torso"
     },
     {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "鷺姐？妳別動，我看看傷到哪。",
+     "ja": "鷺さん？　動くな、どこやられたか見せて。",
+     "en": "Egret? Don't move, let me see where you're hit."
+    },
+    {
      "do": "reach",
      "id": "rin",
      "hand": "front",
      "time": 0.7,
-     "wait": true,
+     "wait": false,
      "contact": [
       96.5,
       37.5
@@ -10321,17 +10332,10 @@
      ]
     },
     {
-     "do": "say",
-     "speaker": "rin",
-     "text": "鷺姐？妳別動，我看看傷到哪。",
-     "ja": "鷺さん？　動くな、どこやられたか見せて。",
-     "en": "Egret? Don't move, let me see where you're hit."
-    },
-    {
      "do": "reach",
      "id": "egret",
      "hand": "front",
-     "time": 0.75,
+     "time": 0.95,
      "wait": true,
      "angle": -1.6,
      "to": [

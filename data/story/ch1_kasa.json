@@ -6776,7 +6776,7 @@
      "id": "ch1_pawnshop_kitchen",
      "pos": [
       320,
-      240
+      245
      ],
      "zoom": 0.8,
      "fade": 1.0,
@@ -6848,7 +6848,7 @@
      "do": "move",
      "id": "k",
      "to": [
-      365,
+      380,
       304
      ],
      "time": 1.5,
@@ -6921,12 +6921,13 @@
      "do": "move",
      "id": "rin",
      "to": [
-      290,
-      304
+      276,
+      311
      ],
      "time": 1.8,
      "wait": false,
-     "then": "idle"
+     "then": "idle",
+     "ground_follows": true
     },
     {
      "do": "say",
@@ -6943,6 +6944,45 @@
      "en": "How long's it been on? Let me see your hands."
     },
     {
+     "do": "wait",
+     "time": 0,
+     "after": "rin"
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "time": 0.6,
+     "contact": [
+      64,
+      39
+     ],
+     "angle": 2.9,
+     "to": [
+      332,
+      168
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.45,
+     "contact": [
+      73,
+      40
+     ],
+     "angle": 0.1,
+     "to": [
+      328,
+      168
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
      "do": "say",
      "speaker": "old_k",
      "text": "沒燙到啦。妳看妳，全身都濕的。",
@@ -6950,8 +6990,19 @@
      "en": "I didn't burn myself. Look at you, you're soaked through."
     },
     {
-     "do": "wait",
-     "time": 0.35
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.25,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "release": true,
+     "time": 0.45
     },
     {
      "do": "say",

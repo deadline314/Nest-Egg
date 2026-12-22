@@ -112,6 +112,7 @@ const SPRING_MAX := 1.6
 const HURT_TIME := 0.22
 ## 腳踩實地補償的上限（像素）。
 const GROUND_MAX_SHIFT := 16.0
+var _sag_limit := GROUND_MAX_SHIFT  ## 骨盆最多下沉多少；跪坐這種臀部落到腳跟的姿勢由 NpcAnimator 依姿勢資料放寬
 ## 躺平時骨頭中心離地的距離（肢體的厚度的一半）。
 const CORPSE_THICKNESS := 3.0
 ## 跑步落腳：身體至少下沉多少（膝蓋微彎）、IK 與關節動畫的切換速度（每秒）。
@@ -1048,7 +1049,7 @@ func _place_feet(offsets: Array[Vector2], angles: Array[float], weight: float, f
 	var drop := floor_sag
 	for offset in (drop_offsets if drop_offsets.size() == offsets.size() else offsets):
 		drop = maxf(drop, _leg_length - offset.y - sqrt(maxf(0.0, reach * reach - offset.x * offset.x)))
-	drop = minf(drop + extra_sag, GROUND_MAX_SHIFT)
+	drop = minf(drop + extra_sag, _sag_limit)
 	_ground_shift = lerpf(_ground_shift, drop, weight) if blend_shift else drop
 	_apply_body()
 	_forward_kinematics()

@@ -1045,6 +1045,8 @@ func _build_parts(skin: Dictionary) -> void:
 		if entry.get("carried_shield", false) == true and not carried_shield:
 			continue
 		var tex_name := str(entry.get("texture", ""))
+		if _soft_body != null and textures.has(str(entry.get("npc_texture", ""))):
+			tex_name = str(entry["npc_texture"])  # 近戰大角度才需要的底層補片，手臂伸直時會凸出輪廓；過場與場景人物用沒補過的圖
 		var bone_name := StringName(str(entry.get("bone", "")))
 		var target_bone := _bones.get(bone_name) as Bone2D
 		if not textures.has(tex_name) or target_bone == null:

@@ -148,6 +148,8 @@ var _hands: Dictionary = {}
 var _rest_arm: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]  ## 手放在腿上時，三段手臂比姿勢資料多轉了多少
 var _arm_busy := PackedFloat32Array([0.0, 0.0])
 var _leg_feet: Dictionary = {}  ## 沒寫 feet 的姿勢，由腿的角度換算出來的落腳點
+var _knee_radius := KNEE_RADIUS
+var _toe_lift := 0.0  # 單膝跪時後腳用腳尖撐地，腳踝要多抬高多少（大腿長）；腳越長越高
 var _seen_glances := 0
 ## 手要放的地方離肩膀太近時不放（手肘會折到背後）：從手臂全長的這兩個比例之間淡入。
 const REST_HAND_NEAR := 0.42
@@ -158,7 +160,7 @@ const REST_HAND_SPEED := 5.5
 const LEAN_AWAY := 0.2  ## 最多讓這麼多，再多就成了挺胸
 const SHOULDER_BACK := 1.0  ## 上臂往後伸的極限（弧度，約 57°）；手要放的地方會讓它超過時，上身往後讓到剛好不超過
 const SHOULDER_OVER := 2.3  ## 從這個角度起算手臂是舉過頭繞下來，不是往後折
-const KNEE_RADIUS := 0.13  ## 膝蓋中心離地多高（大腿長的比例）
+const KNEE_RADIUS := 0.13  ## 膝蓋中心離地多高（大腿長的比例）；褲子厚、膝蓋細的角色在 npc.body.kneel.knee_radius 蓋過
 const STAND_REACH := 0.997
 const SETTLED_SAG_BLEND := 0.008
 const BALANCE_EVERY := 3  ## 全身重心幾格算一次；骨盆本來就慢慢移過去，不必每格算
@@ -188,6 +190,8 @@ func _init(rig: CharacterRig) -> void:
 		var balanced: Variant = _balance.get("poses", [])
 		_balance_poses = balanced if balanced is Array else []
 		_hands = SoftBody.tuning("hands", rig.skin_id)
+		_knee_radius = SoftBody.number(SoftBody.tuning("kneel", rig.skin_id), "knee_radius", KNEE_RADIUS, "kneel", rig.skin_id)
+		_toe_lift = SoftBody.number(SoftBody.tuning("kneel", rig.skin_id), "toe_lift", 0.0, "kneel", rig.skin_id)
 		_balance_speed = SoftBody.number(_balance, "speed", 5.0, "balance", rig.skin_id)
 		_balance_limit = SoftBody.number(_balance, "limit", 0.55, "balance", rig.skin_id) * rig.rest(&"leg_front_lower").length()
 		_balance_gain = SoftBody.number(_balance, "gain", 0.85, "balance", rig.skin_id)
@@ -393,7 +397,9 @@ func play_gesture(gesture_name: StringName, hold_until_release := false) -> bool
 
 ## 腳踩實地：姿勢資料有 feet 時，兩隻腳用 IK 平放在地面上（腳掌放平），骨盆下沉讓腿彎起來（不靠手調骨盆高度），
 ## 坐、蹲才不會懸空或陷進地面。所有數字都是比例，不同身高、腿長的骨架共用同一份資料：
-## feet：{"x": [前腳, 後腳]（相對骨盆的前後位置，單位＝大腿長）, "sag": 骨盆下沉（單位＝髖到踝的腿長）, "reach": 腿伸展上限比例（預設 0.98）}。
+## feet：{"x": [前腳, 後腳]（相對骨盆的前後位置，單位＝大腿長）, "sag": 骨盆下沉（單位＝髖到踝的腿長）, "reach": 腿伸展上限比例（預設 0.98）,
+## "ankle": 腳掌跟著小腿的角度（跪著時腳背或腳尖著地）, "hip_height"、"ankle_height": 骨盆與腳踝離地多高（大腿長）。
+## 跪坐用這兩個代替 sag：臀部要落到腳跟、腳背貼地，不受其他姿勢共用的下沉上限限制（_feet_from_height）}。
 ## 姿勢切換時用權重淡入淡出。
 func _post_pose(delta: float, _input: RigInput) -> void:
 	if _body != null and not _use_npc and _walking:
@@ -415,11 +421,13 @@ func _post_pose(delta: float, _input: RigInput) -> void:
 	var lifts: Variant = _feet_last.get("lift", null)
 	# 骨盆晃動、配平重心時腳留在原地：骨盆比姿勢資料的位置多移了多少，腳就往回補多少
 	var drift := _hip_offset.x - float(_base_now.get(&"_hip_x", 0.0)) if _body != null and _use_npc else 0.0
+	var ankle_up := _num(_feet_last, "ankle_up", 0.0) * thigh
+	var toe_up := _num(_feet_last, "toe_up", 0.0) * thigh
 	var offsets: Array[Vector2] = []
 	var angles: Array[float] = []
 	for i in LEG_CHAINS.size():
 		var ratio := float((xs as Array)[i]) if typeof(xs) == TYPE_ARRAY and (xs as Array).size() > i else 0.0
-		offsets.append(Vector2(ratio * thigh - drift, float((lifts as Array)[i]) * thigh if lifts is Array else 0.0))
+		offsets.append(Vector2(ratio * thigh - drift, (float((lifts as Array)[i]) * thigh if lifts is Array else 0.0) + ankle_up + (toe_up if i == 1 else 0.0)))
 		angles.append(0.0)
 	var reach_ratio := float(_feet_last.get("reach", 0.98))
 	var sag := float(_feet_last.get("sag", 0.0)) * _leg_length
@@ -457,7 +465,8 @@ func _post_pose(delta: float, _input: RigInput) -> void:
 			_turn_carry = _walk_shift - sag
 		sag += _turn_carry * (1.0 - _smoother(_turn_t))
 	# 深蹲會碰到共用的下沉上限 GROUND_MAX_SHIFT：硬夾的話起身時骨盆要等下沉低於上限才突然開始動，這裡先平滑地靠近上限
-	sag = _soft_cap(sag, GROUND_MAX_SHIFT - 0.25, SHIFT_CAP_BLEND)
+	_sag_limit = _deepest(_feet_last)
+	sag = _soft_cap(sag, _sag_limit - 0.25, SHIFT_CAP_BLEND)
 	if _feet_w >= 1.0 or not _use_npc:
 		_place_feet(offsets, angles, _feet_w, sag, reach_ratio, true)
 		if _body != null and _use_npc:
@@ -484,7 +493,7 @@ func _post_pose(delta: float, _input: RigInput) -> void:
 
 ## 跪著時膝蓋貼地、不沉進地裡：腿長不同的人用同一份姿勢資料，骨盆高度在這裡依膝蓋校正。
 func _lift_knees(offsets: Array[Vector2], angles: Array[float], reach_ratio: float) -> void:
-	var radius := _rig.rest(&"leg_front_lower").length() * KNEE_RADIUS
+	var radius := _rig.rest(&"leg_front_lower").length() * _knee_radius
 	for pass_index in 2:
 		var low := maxf((_global_pos[LEG_CHAINS[0][1]] as Vector2).y, (_global_pos[LEG_CHAINS[1][1]] as Vector2).y) + radius
 		if low <= 0.05:
@@ -724,6 +733,9 @@ func _step_posture(data: Dictionary, mine: Dictionary, posture: StringName, delt
 	if _body != null and target_feet.is_empty() and not target_def.has("lie"):
 		target_feet = _feet_from_legs(posture, target)
 
+	if target_feet.has("hip_height"):
+		target_feet = _feet_from_height(posture, target_feet)
+
 	var lie_to := 1.0 if target_def.has("lie") else 0.0
 	var lie_h := _num(target_def, "lie", _lie_h)
 	if _pose_now == &"":
@@ -831,6 +843,29 @@ func _feet_from_legs(posture: StringName, target: Dictionary) -> Dictionary:
 	return _leg_feet[posture]
 
 
+## 跪坐這類姿勢寫的是離地高度（大腿長的比例）：hip_height 骨盆、ankle_height 腳踝。換成這副骨架自己的下沉量與抬高量，腿長、鞋底厚度不同也一樣坐得到腳跟。
+func _feet_from_height(posture: StringName, feet: Dictionary) -> Dictionary:
+	if not _leg_feet.has(posture):
+		var thigh := _rig.rest(&"leg_front_lower").length()
+		var hip := -(_rig.rest(&"hip").y + _rig.rest(&"leg_front_upper").y)
+		var own: Dictionary = feet.duplicate(true)
+		var hip_height := _num(feet, "hip_height", 1.0) + _knee_radius - KNEE_RADIUS
+		own["sag"] = (hip - hip_height * thigh) / _leg_length
+		own["deep"] = float(own["sag"]) + 0.03
+		if feet.has("ankle_height"):
+			# 坐在腳跟上：膝蓋貼地、腳背貼地時，腳踝在骨盆前後的位置由大腿與小腿的長度決定；資料的 x 是在這個位置上再挪一點
+			var shin := _rig.rest(&"foot_front").length() / thigh
+			var ankle := _num(feet, "ankle_height", 0.0)
+			var heel := sqrt(maxf(0.0, 1.0 - pow(hip_height - _knee_radius, 2.0))) - sqrt(maxf(0.0, shin * shin - pow(ankle - _knee_radius, 2.0)))
+			var xs: Array = own.get("x", [0.0, 0.0])
+			own["x"] = [heel + float(xs[0]), heel + float(xs[1])]
+			own["ankle_up"] = ankle + _ground_y / thigh
+		else:
+			own["toe_up"] = _toe_lift
+		_leg_feet[posture] = own
+	return _leg_feet[posture]
+
+
 ## 換姿勢時腳要到別的地方：先前腳、再後腳，抬起來踏過去；挪一點點的就直接移。
 func _step_across(feet: Dictionary, from: Dictionary, to: Dictionary, raw: float) -> void:
 	var a: Variant = from.get("x")
@@ -898,6 +933,11 @@ func _lerp_feet(a: Dictionary, b: Dictionary, u: float, u_x := -1.0) -> Dictiona
 		var vb := float((xb as Array)[i]) if typeof(xb) == TYPE_ARRAY and (xb as Array).size() > i else 0.0
 		xs.append(lerpf(va, vb, ux))
 	var out := {"x": xs, "sag": lerpf(_num(a, "sag", 0.0), _num(b, "sag", 0.0), u), "reach": lerpf(_num(a, "reach", 0.98), _num(b, "reach", 0.98), u)}
+	if a.has("deep") or b.has("deep"):
+		out["deep"] = lerpf(_deepest(a), _deepest(b), u) / _leg_length
+	for key: String in ["ankle_up", "toe_up"]:
+		if a.has(key) or b.has(key):
+			out[key] = lerpf(_num(a, key, 0.0), _num(b, key, 0.0), u)
 	# 腳掌跟小腿走的程度跟著進度淡入淡出；角度取有寫的那一邊（兩邊都寫就內插）
 	var wa := _ankle_weight(a)
 	var wb := _ankle_weight(b)
@@ -907,6 +947,11 @@ func _lerp_feet(a: Dictionary, b: Dictionary, u: float, u_x := -1.0) -> Dictiona
 		out["ankle"] = [lerp_angle(float(aa[0]), float(ab[0]), u), lerp_angle(float(aa[1]), float(ab[1]), u)]
 		out["ankle_w"] = lerpf(wa, wb, u)
 	return out
+
+
+## 這個姿勢骨盆最多下沉多少：feet.deep（腿長比例）比共用上限深時用它。
+func _deepest(feet: Dictionary) -> float:
+	return maxf(GROUND_MAX_SHIFT, _num(feet, "deep", 0.0) * _leg_length)
 
 
 func _ankle_weight(feet: Dictionary) -> float:

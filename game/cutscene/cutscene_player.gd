@@ -916,6 +916,14 @@ func _do_pose(step: Dictionary) -> void:
 			actor.set_loop(StringName(str(step.get("loop", ""))), float(step.get("loop_scale", 1.0)))
 		_apply_expression(actor, step)
 		_apply_breath(actor, step)
+		_apply_layer(actor, step)
+
+
+## pose／move 步驟可帶 "layer"：人繞到家具或別人的前面、後面。要在兩者不重疊的時候換，不然畫面會跳。
+func _apply_layer(actor: CutsceneActor, step: Dictionary) -> void:
+	if step.has("layer"):
+		actor.layer_slot = _actor_slot(actor.actor_id, step)
+		actor.z_index = WorldLayers.stage_actor_z(actor.layer_slot)
 
 
 ## actor／pose 步驟可帶 "expression"：換成角色的固定表情（例如受傷時閉眼、嘴抿著），空字串＝回到平常。沒寫就不動。
@@ -1067,6 +1075,7 @@ func _move_job(reference: WeakRef, id: StringName, step: Dictionary) -> void:
 		actor.face(1 if int(step["facing"]) >= 0 else -1)
 	elif absf(target.x - actor.position.x) > .5:
 		actor.face(1 if target.x > actor.position.x else -1)
+	_apply_layer(actor, step)
 	actor.set_pose(move_pose)
 	if passive_pose >= 0:
 		passive_pose = actor.pose_revision()
@@ -1077,7 +1086,7 @@ func _move_job(reference: WeakRef, id: StringName, step: Dictionary) -> void:
 		tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	var duration := maxf(.01, float(step.get("time", 1.0)))
-	var publication := preload("res://game/cutscene/cutscene_move_clock.gd").new(self, actor, target, duration, speed, physics_clock, passive_pose)
+	var publication := preload("res://game/cutscene/cutscene_move_clock.gd").new(self, actor, target, duration, speed, physics_clock, passive_pose, bool(step.get("ground_follows", false)))
 	tween.tween_method(publication.publish, 0.0, 1.0, duration)
 	tween.tween_callback(publication.complete.bind(then_pose))
 	while tween.is_valid() and publication.active():
@@ -1255,7 +1264,16 @@ func _do_sfx(step: Dictionary) -> void:
 	Sfx.play(StringName(str(step.get("id", ""))), float(step.get("volume", -4.0)), float(step.get("jitter", 0.0)))
 
 
+## after：先等這個人走到定位。前面的台詞被快速按過時，手才不會在他還在走的時候就伸出去。
+const ARRIVE_TIMEOUT := 6.0
+
+
 func _do_wait(step: Dictionary) -> void:
+	var walker := _need_actor({"id": step["after"]}) if step.has("after") else null
+	var waited := 0.0
+	while _running and not skipping and is_instance_valid(walker) and walker.is_stage_moving() and waited < ARRIVE_TIMEOUT:
+		await get_tree().process_frame
+		waited += get_process_delta_time()
 	await _wait_time(float(step.get("time", 0.5)))
 
 

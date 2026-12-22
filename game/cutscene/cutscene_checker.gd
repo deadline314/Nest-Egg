@@ -152,6 +152,12 @@ static func validate(scene_id: String, scene: Dictionary, speakers: Dictionary) 
 				_append_issue(problems, where, StageLibrary.lighting_consistency_problem(current_stage, StageLayers.vec2_of(step["pos"])))
 		elif kind == "remove":
 			actor_skins.erase(str(step.get("id", "")))
+		elif kind in ["pose", "move"] and step.has("layer"):
+			var layer_problem := _layer_problem(step["layer"])
+			_append_issue(problems, where, layer_problem)
+			if layer_problem.is_empty():
+				actor_slots[str(step.get("id", ""))] = int(step["layer"])
+				_append_issue(problems, where, _slot_clash(actor_slots, slot_props))
 		if kind == "prop_visible" and slot_props.has(str(step.get("id", ""))):
 			slot_props[str(step["id"])][1] = step.get("visible") == true
 			_append_issue(problems, where, _slot_clash(actor_slots, slot_props))
@@ -277,6 +283,12 @@ static func _slot_clash(actor_slots: Dictionary, slot_props: Dictionary) -> Stri
 			if int(actor_slots[actor_id]) == int(slot_props[prop_id][0]):
 				return "演員「%s」和家具「%s」在同一組圖層（第 %d 組），零件會和家具交錯；演員的 layer 要比家具小（在後）或大（在前）" % [actor_id, prop_id, int(slot_props[prop_id][0])]
 	return ""
+
+
+static func _layer_problem(layer: Variant) -> String:
+	if typeof(layer) in [TYPE_INT, TYPE_FLOAT] and int(layer) >= 0 and int(layer) < WorldLayers.MAX_STAGE_ACTORS:
+		return ""
+	return "圖層組 layer 要在 0 到 %d 之間" % (WorldLayers.MAX_STAGE_ACTORS - 1)
 
 
 static func _append_issue(problems: PackedStringArray, where: String, issue: String) -> void:
@@ -680,8 +692,8 @@ static func _check_step(where: String, kind: String, step: Dictionary, defined: 
 				var sag: Variant = step["seat_sag"]
 				if typeof(sag) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(sag)) or float(sag) < 0.0 or float(sag) > 0.9:
 					problems.append("%s 的 seat_sag 必須是 0..0.9 的有限數字" % where)
-			if step.has("layer") and (int(step["layer"]) < 0 or int(step["layer"]) >= WorldLayers.MAX_STAGE_ACTORS):
-				problems.append("%s 的圖層組 layer 要在 0 到 %d 之間" % [where, WorldLayers.MAX_STAGE_ACTORS - 1])
+			if step.has("layer"):
+				_append_issue(problems, where, _layer_problem(step["layer"]))
 		"pose", "move", "face", "remove", "reach", "gesture":
 			var id := str(step.get("id", ""))
 			if not defined.has(id):

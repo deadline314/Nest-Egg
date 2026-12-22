@@ -7,7 +7,7 @@ import sys
 
 import cv2
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 
 HERE = Path(__file__).resolve().parent
@@ -95,8 +95,24 @@ def prepare(root):
             raise ValueError("The torso has a revised texture size or pivot. Review the coat repair registration.")
         changed = np.any(previous[:, :, :3] != updated[:, :, :3], axis=2)
         reference[changed, :3] = updated[changed, :3]
-        output[base / "torso.png"] = Image.fromarray(reference)
+        output[base / "torso.png"] = Image.fromarray(settle_neck(reference))
     return output
+
+
+# The torso part is brightened in the game (character.json "tint") because the coat is dark. The neck skin is painted in the
+# same picture, so it is stored that much darker and ends up at the same tone as the head, which has no tint (NE-585).
+TORSO_TINT = 1.8
+NECK = [(94, 0), (94, 9.5), (104, 16), (118, 26), (128, 35), (138, 46), (147, 55), (154, 63), (157, 62), (160, 55), (168, 47),
+        (169, 41.5), (197, 42), (202, 30), (180, 0)]
+
+
+def settle_neck(torso):
+    region = Image.new("L", (torso.shape[1] * 8, torso.shape[0] * 8), 0)
+    ImageDraw.Draw(region).polygon([(x * 8, y * 8) for x, y in NECK], fill=255)
+    share = np.asarray(region.resize((torso.shape[1], torso.shape[0]), Image.BOX), np.float32)[:, :, None] / 255.0
+    result = torso.copy()
+    result[:, :, :3] = np.rint(torso[:, :, :3] * (1.0 - share + share / TORSO_TINT))
+    return result
 
 
 def publish(images):

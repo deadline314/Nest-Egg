@@ -35,7 +35,7 @@ STOOL_SCALE = 13.75 * SCALE / 165        # 凳子圖寬 165 像素、在關卡�
 STOOL_TOP = FLOOR - 21 * SCALE
 STOOL_GRIP = [48, 8]                     # 提凳子的地方：坐墊左邊（凳子圖的像素）
 K_START, K_EDGE, K_DOWN = 470.0, 319.0, 337.0      # 坐下時背剛好貼著櫃台右端
-RIN_START, RIN_STOOL, RIN_KNEEL = 556.0, STOOL_X - 1.0, 383.0
+RIN_START, RIN_STOOL, RIN_KNEEL = 556.0, STOOL_X - 1.0, 374.0
 KNEE = [344.0, 263.0]                    # 他的膝蓋
 RAG_SCALE = round(SCALE * 9.0 / rag_art.SOURCE[0], 4)
 RAG_GRIP = rag_art.RIN_GRIP
@@ -140,7 +140,7 @@ def _bend() -> tuple:
 def _kneel() -> tuple:
     return (
         face("rin", -1),
-        pose("rin", "kneel_both", pose_reason="跪到老K跟前，看著他。", pose_support="兩膝跪在店裡的地板上，他的靴子前面。"), wait(1.0),
+        pose("rin", "kneel_both", pose_reason="跪到老K跟前，看著他。", pose_support="兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"), wait(1.0),
         _reach("rin", KNEE, 0.5, angle=2.8),
     )
 
@@ -156,12 +156,11 @@ def talk_steps() -> tuple[dict, ...]:
         stage(STAGE_ID, SHOT_TALK["x"], SHOT_TALK["y"], zoom=SHOT_TALK["zoom"], fade_in=0.0, feet=FEET),
         _stool(), *_rag(rag_art.USED, RAG_FLOOR),
         _k(K_DOWN, 1, pose="slump", pose_reason=SIT_REASON, pose_support=SIT_SUPPORT),
-        _rin(RIN_KNEEL, -1, pose="kneel_both", pose_reason="跪到老K跟前，看著他。", pose_support="兩膝跪在店裡的地板上，他的靴子前面。"),
+        _rin(RIN_KNEEL, -1, pose="kneel_both", pose_reason="跪到老K跟前，看著他。", pose_support="兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"),
         _reach("rin", KNEE, 0.0, angle=2.8),
         letterbox(), wait(0.8),
-        _look_up(), wait(0.4), _look_up("rin"), wait(0.8),
+        _look_up(), wait(1.2),
         say("old_k", "妳是誰家的孩子？"), wait(1.0),
-        _look_up("rin"), wait(0.8),
         say("rin", "隔壁的。我常來。"), wait(0.6),
         _look_up(), wait(0.4),
         say("old_k", "這麼晚了還在外面跑。……帶傘了嗎？"), wait(0.8),

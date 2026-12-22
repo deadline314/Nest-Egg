@@ -21,6 +21,7 @@ func run() -> void:
 	_test_walking()
 	_test_start_and_stop()
 	_test_hems()
+	_test_kneeling()
 
 
 func _rig(skin: String, kind := "npc") -> CharacterRig:
@@ -305,3 +306,33 @@ func _test_hems() -> void:
 					low = maxf(low, point.y)
 			check(low < 1.7, "%s: clothes stay above the floor in %s (%.1f)" % [skin, posture, low])
 			rig.free()
+
+
+## 跪坐：臀部落在腳跟上、兩膝貼地、背是直的；和單膝跪、站著之間換過去時骨盆不跳。
+func _test_kneeling() -> void:
+	for skin: String in ["rin", "old_k", "egret", "ch2_medic/transport"]:
+		var rig := _rig(skin)
+		_run(rig, _input(&"kneel_both"), 2.5)
+		var thigh := rig.rest(&"leg_front_lower").length()
+		var hip := _at(rig, &"leg_front_upper")
+		for side: String in ["front", "back"]:
+			var knee := _at(rig, StringName("leg_%s_lower" % side))
+			var ankle := _at(rig, StringName("foot_%s" % side))
+			check(knee.y > -0.33 * thigh, "%s: the %s knee is on the floor (%.1f)" % [skin, side, knee.y])
+			check(hip.distance_to(ankle) < 0.75 * thigh, "%s sits on the %s heel (%.1f of thigh %.1f)" % [skin, side, hip.distance_to(ankle), thigh])
+			check(knee.x > hip.x + 0.6 * thigh and ankle.x > hip.x - 0.55 * thigh, "%s: the %s shin is folded under the body, not stretched out behind" % [skin, side])
+		var spine := _at(rig, &"head") - _at(rig, &"hip")
+		check(absf(spine.x) < 0.25 * absf(spine.y), "%s kneels upright (%.1f over %.1f)" % [skin, spine.x, spine.y])
+		for posture: StringName in [&"kneel", &"low_kneel"]:
+			_run(rig, _input(posture), 2.5)
+			check(rig.bone(&"foot_back").rotation < 0.3, "%s: the back foot follows the shin in %s, toes on the floor" % [skin, posture])
+			check(_at(rig, &"leg_back_lower").y > -0.33 * thigh, "%s: the back knee is on the floor in %s" % [skin, posture])
+		var jump := 0.0
+		for posture: StringName in [&"kneel", &"kneel_both", &"stand", &"low_kneel", &"stand"]:
+			var before := _at(rig, &"hip")
+			for i in 100:
+				rig.animate(DT, _input(posture))
+				jump = maxf(jump, _at(rig, &"hip").distance_to(before))
+				before = _at(rig, &"hip")
+		check(jump < 1.0, "%s: changing between kneeling poses moves the pelvis smoothly (%.2f px in one frame)" % [skin, jump])
+		rig.free()

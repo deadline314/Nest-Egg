@@ -307,6 +307,18 @@
       ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
+    "jacket_sleeve_lower_far_plain": {
+      "file": "parts/jacket_sleeve_lower_far_plain.png",
+      "size": [
+        103,
+        253
+      ],
+      "pivot": [
+        51.1,
+        34.01
+      ],
+      "note": "沒有近戰底層補片的同一張，過場與場景人物用；由 art_src/characters/rin_joint_underlap/build.py 從 before/ 複製"
+    },
     "hand_grip": {
       "file": "parts/hand_grip.png",
       "size": [
@@ -454,6 +466,7 @@
     {
       "name": "jacket_sleeve_back_upper",
       "texture": "jacket_sleeve_upper_far",
+      "npc_texture": "jacket_sleeve_upper",
       "bone": "arm_back_upper",
       "z": -6,
       "tint": 1.0,
@@ -479,6 +492,7 @@
     {
       "name": "jacket_sleeve_back_lower",
       "texture": "jacket_sleeve_lower_far",
+      "npc_texture": "jacket_sleeve_lower_far_plain",
       "bone": "arm_back_lower",
       "z": -6,
       "tint": 1.0,

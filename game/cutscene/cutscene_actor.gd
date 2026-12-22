@@ -364,8 +364,12 @@ func _advance_stage_actor(delta: float) -> void:
 
 
 ## 伸手差一點搆不到時上身可以往前傾多少（弧度）；躺著、靠著、被抬著的人身體有東西托著，不傾。
+## 跪著的人臀部坐在腳跟上，去扶地上或面前的人時整個上身往前俯，可以傾得多一些。
 const REACH_LEAN := 0.35
+const KNEEL_REACH_LEAN := 0.8
 func reach_lean_limit() -> float:
+	if pose in [&"kneel", &"low_kneel", &"kneel_both"]:
+		return KNEEL_REACH_LEAN
 	return 0.0 if pose in [&"lean", &"rest", &"lie", &"lie_pillow", &"lie_hurt", &"carried", &"dead"] else REACH_LEAN
 
 
@@ -458,14 +462,10 @@ func _apply_pose(velocity: Vector2) -> void:
 	_input.waving = false
 	_input.listening = _listen_flag
 	match pose:
-		# 臥、被托抱、半蹲、單膝跪低（膝著地、上身前傾去碰地上的人，NE-507）、雙膝跪（兩膝兩腳都著地、腳收在身後，NE-501）、
+		# 臥、被托抱、半蹲、單膝跪（kneel 上身直立、low_kneel 前傾去碰地上的人，NE-507）、雙膝跪坐（臀部落在腳跟，NE-585）、
 		# 坐在地上背靠著東西（slump，ST-70）：NPC 動畫器的姿勢，跟坐、靠同一套切換。
-		&"sit", &"lean", &"rest", &"lie", &"lie_pillow", &"lie_hurt", &"slump", &"carried", &"half_squat", &"low_kneel", &"kneel_both":
+		&"sit", &"lean", &"rest", &"lie", &"lie_pillow", &"lie_hurt", &"slump", &"carried", &"half_squat", &"kneel", &"low_kneel", &"kneel_both":
 			_input.npc_pose = pose
-		# 單膝跪：空手的跪姿（動作資料 crouch.kneel），和持槍的 crouch 分開寫，過場檢查才分得出來。
-		&"kneel":
-			_input.crouching = true
-			_input.crouch_uses_kneel = true
 		&"squat":
 			_input.npc_pose = &"crouch"
 		# 過場的彎腰（撿東西、拿起放在低處的物件）：和戰鬥的單膝跪姿（crouch）分開（NE-531）。
@@ -499,6 +499,10 @@ func begin_stage_move(physics_clock: bool, passive_pose := -1) -> int:
 	_last_position = position
 	_position_known = true
 	return _stage_move_token
+
+
+func is_stage_moving() -> bool:
+	return _stage_move_active
 
 
 func stage_move_current(token: int) -> bool:

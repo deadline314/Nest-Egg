@@ -638,7 +638,7 @@ def _clinic_and_home(source):
     except ImportError:
         import kitchen_staging as kitchen
     home_steps = [
-        {"do": "scene", "id": "ch1_pawnshop_kitchen", "pos": [320, 240], "zoom": 0.8, "fade": 1.0,
+        {"do": "scene", "id": "ch1_pawnshop_kitchen", "pos": [320, 245], "zoom": 0.8, "fade": 1.0,
          "props": {"kettle": {"pos": kitchen.STOVE, "state": "default"},
                    "stove_dial": {"angle": 0}, "stove_flame": {"visible": True}, "stove_heat": {"visible": True}}},
         {"do": "actor", "id": "rin", "kind": "rin", "pos": [575, 304], "facing": -1, "scale": 3.9, "pose": "idle", "layer": 1},
@@ -649,8 +649,11 @@ def _clinic_and_home(source):
     home_steps.extend(kitchen.close_stove())
     home_steps.extend(beats(
         ("old_k", "喔，回來啦。我想說給妳燒壺水。"),
-        ("rin", "燒多久了？你手給我看。"), ("old_k", "沒燙到啦。妳看妳，全身都濕的。"),
-        ("old_k", "我再去裝一壺，妳坐著。")))
+        ("rin", "燒多久了？你手給我看。")))
+    home_steps.extend(kitchen.show_hand())
+    home_steps.append(say("old_k", "沒燙到啦。妳看妳，全身都濕的。"))
+    home_steps.extend(kitchen.take_hand_back())
+    home_steps.append(say("old_k", "我再去裝一壺，妳坐著。"))
     home_steps.extend(kitchen.fill_kettle())
     # ST-68（CUTSCENE_PLAN.md CH1-3）：問完「你什麼時候回來的」之後不收回到對帳，留一段沉默；
     # 老K下樓看漏水，凜接過燒水的事。地下室的門與門縫的光、凜翻本子是過場線的舞台需求（CH01_STAGING_REQUESTS.md）。

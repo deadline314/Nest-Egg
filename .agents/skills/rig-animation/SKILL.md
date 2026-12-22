@@ -388,6 +388,9 @@ runtime原有limb_zone範圍0.05至0.6，可由來源spec經cut_layers登記到r
 - `body_meshes()` 是骨盆、軀幹與長下襬，`limb_meshes()` 仍只有四肢。新的長外套、圍裙零件要登記在 `body_model.json` 的 `skirts`。
 - 手要拿的東西放在肩膀前方至少一個手掌遠。貼著身體或在肩膀後方時手肘會翹到背後；程式只能讓上身讓開一點，剩下的要改站位或道具位置。
 - 換姿勢時腳和手的目標都要平滑：抬腳用 `sin²`（`sin` 起步那格速度突跳），手放腿上用趨近，不要直接套 IK 結果（目標靠近肩膀時手肘會跳）。
+- 跪姿寫離地高度（`hip_height`、`ankle_height`），不要用 `sag` 硬壓；膝蓋與腳的厚度是角色資料 `npc.body.kneel` 的 `knee_radius`、`toe_lift`。單膝跪的後腳要寫 `ankle`，不然腳掌會在橫著的小腿後面踩平，像腳踝斷掉。
+- 有人從另一個人身邊走過時，讓前面那個人的地板線往鏡頭近一點（`move` 的 y 加大、`ground_follows`、圖層較前），並把鏡頭中心往下移，不然腳會被對話框擋到。
+- 近戰接點用逐格姿勢重播（`rig_joint_audit --replay`）時，手腕彎到底會在袖口和掌根之間夾出 1 像素的縫，那是兩個形狀的夾角，不是缺圖；補圖前先放大看縫的兩邊是什麼。
 - 看畫面用 `tools/rig_anatomy_sheet.tscn`，整段播放用 `tools/scene_motion/stage_record.tscn -- --scenes=<過場>`。
 
 ## 進戰、待戰與收戰（NE-584，2026-12-22）

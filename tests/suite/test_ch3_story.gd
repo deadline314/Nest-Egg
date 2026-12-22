@@ -16,6 +16,7 @@ func run() -> void:
 	Checks.check_entries(self, "chapter 3", _datas, 24)
 	Checks.check_quest_markers(self, "chapter 3", "ch3", "res://data/story/ch3_clearwater.json", _datas, 20)
 	_test_story_gates()
+	_test_meal_table()
 	_test_clinic_review_handoff()
 	_test_showroom_receipt_stamp()
 	_test_morning_window_measurement()
@@ -107,6 +108,21 @@ func _test_pump_drain_lighting() -> void:
 	level.queue_free()
 	await frames(4)
 	GameState.start_new_run(GameState.difficulties[1])
+
+
+## 餐桌的前腳整場都在，不跟著人坐下起身切換；有人從桌前走過時，兩個人的腳不在同一條線上（NE-585）。
+func _test_meal_table() -> void:
+	for id: StringName in [&"ch3_t_c00_breakfast", &"ch3_t_c00_choice", &"ch3_t_c00_ask", &"ch3_t_c00_go", &"ch3_t_c22_door", &"ch3_t_c22_second", &"ch3_t_c22_note"]:
+		var steps: Array = Story._scenes[id]["steps"]
+		var shown := steps.any(func(step: Dictionary) -> bool: return step["do"] == "scene" and step.get("props", {}).get("table_front", {}).get("visible", false))
+		check(shown, "%s starts with the front legs of the table in place" % id)
+		check(not steps.any(func(step: Dictionary) -> bool: return step["do"] == "prop_visible" and step.get("id") == "table_front"), "%s never takes the front legs away" % id)
+	var ground := {}
+	for step: Dictionary in Story._scenes[&"ch3_t_c00_go"]["steps"]:
+		if step["do"] == "actor":
+			ground[step["id"]] = float(step["pos"][1])
+		elif step["do"] == "move":
+			check(absf(float(step["to"][1]) - float(ground["k"])) > 4.0, "Rin leaves on the near side of the table, not through Old K")
 
 
 ## 劇情依進度挑段落。

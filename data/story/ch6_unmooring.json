@@ -7847,7 +7847,7 @@
      "do": "move",
      "id": "rin",
      "to": [
-      383.0,
+      374.0,
       292
      ],
      "time": 1.1,
@@ -7863,7 +7863,7 @@
      "id": "rin",
      "pose": "kneel_both",
      "pose_reason": "跪到老K跟前，看著他。",
-     "pose_support": "兩膝跪在店裡的地板上，他的靴子前面。"
+     "pose_support": "兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"
     },
     {
      "do": "wait",
@@ -7968,7 +7968,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      383.0,
+      374.0,
       292
      ],
      "facing": -1,
@@ -7978,7 +7978,7 @@
      "jacket_off_flag": "ch6_jacket_hung",
      "pose": "kneel_both",
      "pose_reason": "跪到老K跟前，看著他。",
-     "pose_support": "兩膝跪在店裡的地板上，他的靴子前面。"
+     "pose_support": "兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"
     },
     {
      "do": "reach",
@@ -8012,16 +8012,7 @@
     },
     {
      "do": "wait",
-     "time": 0.4
-    },
-    {
-     "do": "gesture",
-     "id": "rin",
-     "name": "look_up_slow"
-    },
-    {
-     "do": "wait",
-     "time": 0.8
+     "time": 1.2
     },
     {
      "do": "say",
@@ -8033,15 +8024,6 @@
     {
      "do": "wait",
      "time": 1.0
-    },
-    {
-     "do": "gesture",
-     "id": "rin",
-     "name": "look_up_slow"
-    },
-    {
-     "do": "wait",
-     "time": 0.8
     },
     {
      "do": "say",

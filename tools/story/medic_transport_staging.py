@@ -161,8 +161,8 @@ HEAD_X = EGRET_LIE_X - 61.0
 FEET_X = EGRET_LIE_X + 36.0     # 仰躺時靴尖（下面的量測：腳 541＝原點 +36）
 PORTER_FRONT_X = HEAD_X - 6.0         # 跪在頭後、在鷺後面（頭靠在他胸口）：腋下 躺 428～448、坐起 411～479、抬起 419～488
 PORTER_REAR_X = EGRET_LIE_X + 31.0   # 跪在腳端、在鷺前面：一手托膝窩（lie_hurt 可站 -3～+35，取靠腳那一端，不跪在她腿上）
-# 凜雙膝跪在鷺的頭頂外側（頭頂約在 x 435）、面向她，兩膝兩腳都在她身體外面的地上（前膝約 x 429）。
-# 遠側的手搭在她的肩上（從肩後搭上去，畫在她身體後面；可站 423～473），近側的機械手伸到她頭的上方讓她抓住（404～464）；
+# 凜跪坐在鷺的頭側、面向她，膝蓋在她的頭後面（凜在後面一層，不壓到她）。
+# 遠側的手搭在她的肩上（從肩後搭上去，畫在她身體後面；可站 423～473），近側的機械手平常放在自己腿上，鷺抬手時才伸到她頭的上方讓她抓住（404～464）；
 # 凜整個人在鷺後面一層，所以鷺的手包在凜的手腕外面（NE-501 重排）。
 RIN_KNEEL_X = HEAD_X - 17.0
 RIN_HELD = [HEAD_X + 16.0, 262.0]      # 被抓住的那隻手（掌心；腕根在左邊約 6，鷺搆得到）：舉在她頭的上方，她的手從肩膀抬起來斜斜伸上去
@@ -340,7 +340,7 @@ REASONS = {
     'carried': ('兩名搬運工用肢體托抱把鷺抬離地面約一個手掌。', '上身由前面那人穿過腋下的雙臂與胸口撐著，膝窩掛在後面那人的手臂上。'),
     'kneel': ('凜在鷺的左肩旁單膝跪下看傷。', '前腳掌與後膝、後腳尖都在地板 y296，不跨過鷺。'),
     'low_kneel': ('單膝跪低、上身前傾，手才碰得到地上的人或擔架。', '前腳掌、後膝與後腳尖都在地板 y296。'),
-    'kneel_both': ('雙膝跪、腳收在身後、上身前傾，照看倒地的人而不跨過她。', '兩膝與兩腳腳尖都在地板 y296。'),
+    'kneel_both': ('跪坐在倒地的人身旁，俯身照看她，不跨過她。', '兩膝與腳背都在地板 y296，臀部坐在腳跟上。'),
     'squat': ('搬運工蹲低，準備托起或放下傷者。', '兩腳踩實地板 y296。'),
     'half_squat': ('兩人同一拍起身到半蹲，把鷺托離地面。', '兩腳踩實地板 y296，膝蓋彎著承重。'),
     'stoop': ('彎腰拿低處的東西或蓋布。', '兩腳踩實地板 y296。'),
@@ -565,22 +565,22 @@ def fall_opening():
         move('rin', [RIN_START_X + 18.0, FLOOR], .55, pose='walk'), wait(.3),
         camera(436 + FALL_DX, 271, 2.05, time=2.8),
         move('rin', [RIN_KNEEL_X, FLOOR], 1.05, pose='run', then='kneel_both',
-             reason='跪在倒地的鷺頭頂外側照看她，雙膝著地、腳收在身後，不跨過她。', support='雙膝與腳尖都在帳房地板 y296，在鷺的頭頂左邊。'),
+             reason='跪坐在倒地的鷺頭側照看她，不跨過她。', support='雙膝與腳背都在帳房地板 y296，臀部坐在腳跟上。'),
         sfx('step_wood', -10),
         wait(1.3),   # 雙膝跪的過渡約 1 秒：跪穩了再伸手
-        # 拍 4：遠側的手搭在她的肩頭（從肩後搭上去，不碰胸口），近側的手伸到她頭的上方
-        reach('rin', 'rin', hand='back', target_actor='egret', part='torso', to=TORSO_SHOULDER_FAR, time=.6, angle=DOWN),
-        reach('rin', 'rin', to=RIN_HELD, time=.7, angle=0.0),
+        # 拍 4：遠側的手搭在她的肩頭（從肩後搭上去，不碰胸口）；近側的機械手放在自己腿上，等鷺抬手才迎上去（NE-585）
+        reach('rin', 'rin', hand='back', target_actor='egret', part='torso', to=TORSO_SHOULDER_FAR, time=.8, angle=DOWN), wait(.4),
     )
 
 
 def fall_grip():
-    """拍 5：鷺從肩膀抬起前手，抓住凜伸過來的那隻手的手腕，輕輕拍兩下（第二句台詞之前）。"""
+    """拍 5：鷺從肩膀抬起前手，凜伸手迎上去，她抓住凜的手腕，輕輕拍兩下（第二句台詞之前）。"""
     # 抓在凜近側那隻手的腕根：hand 貼圖的腕關節在 (10, 36)
     wrist = [14.0, 36.0]
     pat = [30.0, 30.0]
     return (
-        reach('egret', '', target_actor='rin', part='hand_front', to=wrist, time=.75, angle=-1.6),
+        reach('rin', 'rin', to=RIN_HELD, time=.7, angle=0.0, wait=False),
+        reach('egret', '', target_actor='rin', part='hand_front', to=wrist, time=.95, angle=-1.6),
         wait(.35),
         reach('egret', '', target_actor='rin', part='hand_front', to=pat, time=.2, angle=-1.6),
         reach('egret', '', target_actor='rin', part='hand_front', to=wrist, time=.2, angle=-1.6),

@@ -25,26 +25,26 @@
  },
  "jacket_sleeve_lower_far.png": {
   "jacket_sleeve_lower_far.png": {
-   "new_texels": 641,
+   "new_texels": 876,
    "before": "24c89b2dbc31eebeefa354ef1cfb66657f445c6a226e1cf883213c2304e45f0f",
-   "after": "b5683d3bef4b841ab8fec1c83ef09c122e3c2456532b253db7d8b3b8d09445aa"
+   "after": "e28fb013a52189381e2320660907dabe2038c75f0155cdb36209d3c11cb4c34a"
   },
   "jacket_sleeve_lower_far_n.png": {
-   "new_texels": 641,
+   "new_texels": 876,
    "before": "ba0f847e674d777e992cf77943110e99b901ffd03368d44ff5f9335de72f1e43",
-   "after": "ba3b3980886d1fd833925765eebfc8fb1c72125556b24b933a83df7b5896a34b"
+   "after": "94eefc217831b0f7cdd8a86a36c70d171e3fa2d04b991bbb980ef9ef46471999"
   }
  },
  "jacket_sleeve_upper_far.png": {
   "jacket_sleeve_upper_far.png": {
-   "new_texels": 663,
+   "new_texels": 958,
    "before": "0050eb8f3b81b1067e3ba14c959a4a3739b128a37d87cabebc44ac35a7346ceb",
-   "after": "772145bad23433fb32e0b2d35b47068db2c472060ac93a4e8d613f13d0563090"
+   "after": "79ddf3e420cf822d1908679fe7bff9aab934e865d30d518eadeee9456c2e3c4b"
   },
   "jacket_sleeve_upper_far_n.png": {
-   "new_texels": 663,
+   "new_texels": 958,
    "before": "1c49c8d5a58549f627f2a87f59ea221b905785d2f4d57ca13cd5ba637b772697",
-   "after": "204e5b0da405406a08c597f7cf40255b784fdf8367a657a6cfc2d74e008b88f6"
+   "after": "75d3da3d9253e1eee322e8bf404223360b72269204f5ee9dbdbe63202f997c05"
   }
  },
  "pelvis.png": {

@@ -76,7 +76,6 @@ func _cell(skin: String, spec: String, at: Vector2, overlay: bool) -> void:
 		"walk":
 			input.velocity = Vector2(34.0 * float(_facing), 0.0)
 			input.stage_grounded = true
-		"kneel": input.crouching = true
 		_: input.npc_pose = StringName(pose)
 	var t := 0.0
 	while t < until:

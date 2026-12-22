@@ -30,6 +30,9 @@ from build import dilate_fill, sha  # noqa: E402  (NE-222)
 # textures shared by the front and back limb, split so each side can grow only where it is hidden (NE-488): new name -> (copy of, part)
 SPLIT = {"jacket_sleeve_upper_far": ("jacket_sleeve_upper", "jacket_sleeve_back_upper")}
 
+# the grown texels stick out of a straight arm; cutscenes and scene characters (npc_texture in character.json) use the drawing without them (NE-585)
+PLAIN = ["jacket_sleeve_lower_far"]
+
 
 def split_shared() -> None:
     """Give the back arm its own copy of a shared texture (pixel-identical, so nothing changes until a mask grows it)."""
@@ -74,6 +77,9 @@ def build() -> dict:
             Image.fromarray(dilate_fill(src, grow)).save(PARTS / name)
             new[name] = {"new_texels": int(grow.sum()), "before": sha(BEFORE / name), "after": sha(PARTS / name)}
         report[mask_path.name] = new
+    for stem in PLAIN:
+        for suffix in ("", "_n"):
+            (PARTS / f"{stem}_plain{suffix}.png").write_bytes((BEFORE / f"{stem}{suffix}.png").read_bytes())
     return report
 
 

@@ -120,7 +120,7 @@
 | `title` | `text`、`sub`、`time`、`color` | 標題卡 |
 | `fx` | `kind`（shake、flash、lightning、noise、tint、rain）、`time`… | 特效；「減少閃光」時自動降級 |
 | `sfx` | `id`、`volume` | 音效 |
-| `wait` | `time` | 等待 |
+| `wait` | `time`；`after`：先等這個人走到定位再開始算 | 等待 |
 | `fade` | `to`、`time`、`color` | 黑幕或白幕 |
 | `transition` | `kind`、`mode`（cover／reveal） | 使用全域轉場 |
 | `end` | | 提早結束 |

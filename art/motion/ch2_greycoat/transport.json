@@ -130,6 +130,7 @@
     ]
   },
   "npc": {
+    "body": {"kneel": {"knee_radius": 0.12, "toe_lift": 0.15}},
     "stand": {
       "chest": 0.0,
       "head": 0.0

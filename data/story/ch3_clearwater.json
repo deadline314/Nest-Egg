@@ -697,9 +697,9 @@
      "id": "ch3_pawnshop_kitchen_morning",
      "pos": [
       320,
-      241.9
+      247.3
      ],
-     "zoom": 0.8,
+     "zoom": 0.78,
      "fade": 1.0,
      "props": {
       "kettle": {
@@ -716,7 +716,7 @@
        ]
       },
       "table_front": {
-       "visible": false
+       "visible": true
       }
      }
     },
@@ -736,7 +736,7 @@
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
      "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。",
-     "layer": 1
+     "layer": 0
     },
     {
      "do": "actor",
@@ -751,7 +751,7 @@
      "weapon": "",
      "seat_sag": 0.305,
      "speaker": "old_k",
-     "layer": 0
+     "layer": 2
     },
     {
      "do": "wait",
@@ -819,17 +819,24 @@
      "do": "move",
      "id": "k",
      "to": [
-      358,
+      374,
       304
      ],
-     "time": 1.0,
+     "time": 1.1,
      "then": "idle",
      "wait": true
     },
     {
-     "do": "face",
+     "do": "move",
      "id": "k",
-     "dir": -1
+     "to": [
+      358,
+      304
+     ],
+     "time": 0.5,
+     "then": "idle",
+     "wait": true,
+     "layer": 0
     },
     {
      "do": "pose",
@@ -837,11 +844,6 @@
      "pose": "sit",
      "pose_reason": "早飯和凜隔著餐桌坐。",
      "pose_support": "對面餐椅座面 y=238、x 330～386，背靠椅背；雙腳落在廚房地板 y=304。"
-    },
-    {
-     "do": "prop_visible",
-     "id": "table_front",
-     "visible": true
     },
     {
      "do": "reach",
@@ -998,9 +1000,9 @@
      "id": "ch3_pawnshop_kitchen_morning",
      "pos": [
       320,
-      241.9
+      247.3
      ],
-     "zoom": 0.8,
+     "zoom": 0.78,
      "fade": 0.25,
      "props": {
       "kettle": {
@@ -1037,7 +1039,7 @@
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
      "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。",
-     "layer": 1
+     "layer": 0
     },
     {
      "do": "actor",
@@ -1119,9 +1121,9 @@
      "id": "ch3_pawnshop_kitchen_morning",
      "pos": [
       320,
-      241.9
+      247.3
      ],
-     "zoom": 0.8,
+     "zoom": 0.78,
      "fade": 0.25,
      "props": {
       "kettle": {
@@ -1161,7 +1163,7 @@
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
      "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。",
-     "layer": 1
+     "layer": 0
     },
     {
      "do": "actor",
@@ -1243,9 +1245,9 @@
      "id": "ch3_pawnshop_kitchen_morning",
      "pos": [
       320,
-      241.9
+      247.3
      ],
-     "zoom": 0.8,
+     "zoom": 0.78,
      "fade": 0.25,
      "props": {
       "kettle": {
@@ -1282,7 +1284,7 @@
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
      "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。",
-     "layer": 1
+     "layer": 0
     },
     {
      "do": "actor",
@@ -1315,13 +1317,8 @@
      "pose": "idle"
     },
     {
-     "do": "prop_visible",
-     "id": "table_front",
-     "visible": false
-    },
-    {
      "do": "wait",
-     "time": 0.5
+     "time": 1.1
     },
     {
      "do": "say",
@@ -1336,15 +1333,21 @@
      "pose": "idle"
     },
     {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
      "do": "move",
      "id": "rin",
      "to": [
       470,
-      304
+      311
      ],
-     "time": 1.4,
+     "time": 2.2,
      "then": "idle",
-     "wait": true
+     "wait": true,
+     "layer": 3,
+     "ground_follows": true
     },
     {
      "do": "face",
@@ -7768,9 +7771,9 @@
      "id": "ch1_pawnshop_kitchen",
      "pos": [
       320,
-      241.9
+      247.3
      ],
-     "zoom": 0.8,
+     "zoom": 0.78,
      "fade": 1.0,
      "props": {
       "kettle": {
@@ -7787,7 +7790,7 @@
        ]
       },
       "table_front": {
-       "visible": false
+       "visible": true
       },
       "meal_cover": {
        "visible": true,
@@ -7814,7 +7817,7 @@
      "weapon": "",
      "seat_sag": 0.305,
      "speaker": "old_k",
-     "layer": 0
+     "layer": 2
     },
     {
      "do": "actor",
@@ -7829,7 +7832,7 @@
      "weapon": "",
      "seat_sag": 0.495,
      "speaker": "rin",
-     "layer": 1
+     "layer": 3
     },
     {
      "do": "move",
@@ -8019,12 +8022,8 @@
      "id": "rin",
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
-     "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。"
-    },
-    {
-     "do": "prop_visible",
-     "id": "table_front",
-     "visible": true
+     "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。",
+     "layer": 0
     },
     {
      "do": "wait",
@@ -8198,9 +8197,9 @@
      "id": "ch1_pawnshop_kitchen",
      "pos": [
       320,
-      241.9
+      247.3
      ],
-     "zoom": 0.8,
+     "zoom": 0.78,
      "fade": 0.25,
      "props": {
       "kettle": {
@@ -8244,7 +8243,7 @@
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
      "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。",
-     "layer": 1
+     "layer": 0
     },
     {
      "do": "actor",
@@ -8259,7 +8258,7 @@
      "weapon": "",
      "seat_sag": 0.305,
      "speaker": "old_k",
-     "layer": 0
+     "layer": 2
     },
     {
      "do": "say",
@@ -8293,9 +8292,9 @@
      "id": "ch1_pawnshop_kitchen",
      "pos": [
       320,
-      241.9
+      247.3
      ],
-     "zoom": 0.8,
+     "zoom": 0.78,
      "fade": 0.25,
      "props": {
       "kettle": {
@@ -8339,7 +8338,7 @@
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
      "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。",
-     "layer": 1
+     "layer": 0
     },
     {
      "do": "actor",
@@ -8354,7 +8353,7 @@
      "weapon": "",
      "seat_sag": 0.305,
      "speaker": "old_k",
-     "layer": 0
+     "layer": 2
     },
     {
      "do": "say",
@@ -8386,9 +8385,9 @@
      "id": "ch1_pawnshop_kitchen",
      "pos": [
       320,
-      241.9
+      247.3
      ],
-     "zoom": 0.8,
+     "zoom": 0.78,
      "fade": 0.25,
      "props": {
       "kettle": {
@@ -8432,7 +8431,7 @@
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
      "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。",
-     "layer": 1
+     "layer": 0
     },
     {
      "do": "actor",
@@ -8447,7 +8446,7 @@
      "weapon": "",
      "seat_sag": 0.305,
      "speaker": "old_k",
-     "layer": 0
+     "layer": 2
     },
     {
      "do": "move",
@@ -8583,9 +8582,9 @@
      "id": "ch1_pawnshop_kitchen",
      "pos": [
       320,
-      241.9
+      247.3
      ],
-     "zoom": 0.8,
+     "zoom": 0.78,
      "fade": 0.25,
      "props": {
       "kettle": {
@@ -8629,7 +8628,7 @@
      "pose": "sit",
      "pose_reason": "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。",
      "pose_support": "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。",
-     "layer": 1
+     "layer": 0
     },
     {
      "do": "actor",
@@ -8644,7 +8643,7 @@
      "weapon": "",
      "seat_sag": 0.305,
      "speaker": "old_k",
-     "layer": 0
+     "layer": 2
     },
     {
      "do": "say",

@@ -34,6 +34,9 @@ DIAL = background_point(546, 486)
 URN_POS = [470, 304]
 OUTLET = [URN_POS[0] + (60 - 500) * URN_SCALE, URN_POS[1] + (700 - 1269) * URN_SCALE]
 FILL_ACTOR_X = 365
+HAND_K_X, HAND_RIN_X = 380, 276  # 看手的時候兩人站的地方
+HAND_AT = [328, 168]
+WALK_FLOOR = 311  # 有人從另一個人身邊走過時，前面那個離鏡頭近一點，兩人的腳不在同一條線上
 CARRY = (25, -122)  # 提著壺走：手垂在身前、手肘微彎；人轉身時跟著換到另一側
 KETTLE_GRIP = [350, 200]
 LID_GRIP = [1380, 430]
@@ -49,6 +52,7 @@ COVER_SCALE = 15.5 / 278
 BOWL_POS = [MAT[0] - 6, MAT[1]]       # on the cleared mat, within reach of Rin sitting back in the dining chair
 MEAL_KETTLE_POS = [326, MAT[1]]        # kettle at the far end of the table, in front of the baked mug
 COVER_REST = [MAT[0] - 24, MAT[1]]      # where the lifted cover is set down, rim on the table
+TABLE_SLOT = 1  # 餐桌前緣那一層在演員圖層裡的位置
 # BG-118：紅水缸在演員的光下比牆亮一階、比人鮮豔；過場用缸身紅釉降過彩度的副本（tools/assets/build_morning_stages.py）。
 URN_ATLAS = "urn_atlas_quiet"
 
@@ -78,10 +82,10 @@ def layers():
          "color": "#e3b16c", "intensity": .5, "alpha": .25, "visible": False},
         {"kind": "poly", "id": "stove_flame", "points": [[STOVE[0] + x, STOVE[1] + y] for x, y in [(-14, 0), (-12, -4), (-10, -1), (-7, -4), (-4, -1), (0, -4), (3, -1), (7, -4), (10, 0)]],
          "color": "#7ba6bd", "visible": False},
-        # 餐桌的桌裙與靠鏡頭的兩支桌腳（從背景切出來，NE-502；不含桌面厚度，手伸到桌上時才不會被桌緣切斷）：有人坐在桌邊時畫在演員前面，膝蓋才在桌緣下；
-        # 有人站在桌子前面時要關掉，不然桌子會蓋到站著的人。
+        # 餐桌的桌裙與靠鏡頭的兩支桌腳（從背景切出來，NE-502；不含桌面厚度，手伸到桌上時才不會被桌緣切斷）：夾在演員之間（NE-585），
+        # 坐在桌邊的人 layer 比它小、站在或走過桌子前面的人 layer 比它大。同一場裡不開關，桌腳才不會忽然不見；沒有人坐的第一章不顯示。
         dict(kind="sprite", id="table_front", path="res://art/environment/stages/ch1_kitchen_table_front.png",
-             pos=[196.25, 186.25], scale=.75, source_width=210, filter="linear", depth="front", glow=False,
+             pos=[196.25, 186.25], scale=.75, source_width=210, filter="linear", actor_slot=TABLE_SLOT, glow=False,
              support="背景餐桌切出的前景層", visible=False),
         dict(kind="sprite", id="meal_bowl", path="res://art/environment/scene_props/ali_kitchen_contacts/bowl.png",
              pivot=[139, 157], pos=BOWL_POS, scale=round(BOWL_SCALE, 5), source_width=278, filter="linear",
@@ -106,7 +110,7 @@ def release(actor, hand):
 
 def close_stove():
     return [
-        dict(do="move", id="k", to=[FILL_ACTOR_X, 304], time=1.5, wait=False, then="idle"),  # 站到水缸旁，凜走回餐桌前才不會疊在他身上
+        dict(do="move", id="k", to=[HAND_K_X, 304], time=1.5, wait=False, then="idle"),  # 站到水缸旁，凜走回餐桌前才不會疊在他身上
         dict(do="move", id="rin", to=[110, 304], time=1.5, wait=True, then="idle"),
         dict(do="face", id="k", dir=-1),  # 轉回來看她關火，後面三句都是對著她說的
         reach("rin", "front", "stove_dial", [0, 0], follow_rotation=True),
@@ -115,8 +119,22 @@ def close_stove():
         dict(do="prop_visible", id="stove_flame", visible=False),
         dict(do="prop_visible", id="stove_heat", visible=False),
         release("rin", "front"),
-        dict(do="move", id="rin", to=[290, 304], time=1.8, wait=False, then="idle"),
+        dict(do="move", id="rin", to=[HAND_RIN_X, WALK_FLOOR], time=1.8, wait=False, then="idle", ground_follows=True),
     ]
+
+
+def show_hand():
+    """「你手給我看」：老K把手伸過來，凜從下面托住。手停在兩人中間，隔著半個身體。"""
+    return [
+        dict(do="wait", time=0, after="rin"),
+        reach("k", "front", to=[HAND_AT[0] + 4, HAND_AT[1]], angle=2.9, time=.6),
+        reach("rin", "front", to=HAND_AT, angle=.1, time=.45),
+        dict(do="wait", time=.5),
+    ]
+
+
+def take_hand_back():
+    return [release("rin", "front") | dict(wait=False), release("k", "front") | dict(time=.45)]
 
 
 def fill_kettle():
