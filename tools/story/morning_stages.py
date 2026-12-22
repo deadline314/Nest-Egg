@@ -4,8 +4,6 @@
 """
 SCENES = "res://art/environment/scenes/"
 MORNING_ART = {
-    "pawnshop_front.webp": "pawnshop_front_morning.webp",
-    "pawnshop_kitchen_contacts.png": "pawnshop_kitchen_morning.webp",
     "rooftop.webp": "rooftop_morning.webp",
 }
 OVERCAST_TOP = "#8f979f"

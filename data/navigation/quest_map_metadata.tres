@@ -195,6 +195,8 @@ localized_locked_text = Dictionary[String, String]({
 "en": "Egret is waiting on the rooftop. Go up first.",
 "ja": "鷺が屋上で待っている。先に上がろう。"
 })
+width = 32
+height = 68
 
 [sub_resource type="Resource" id="Resource_dhek0"]
 script = ExtResource("3_sfgi7")
@@ -334,6 +336,8 @@ localized_locked_text = Dictionary[String, String]({
 "en": "Egret is waiting on the rooftop. Go up first.",
 "ja": "鷺が屋上で待っている。先に上がろう。"
 })
+width = 32
+height = 68
 
 [sub_resource type="Resource" id="Resource_agnpl"]
 script = ExtResource("3_sfgi7")
@@ -1903,6 +1907,8 @@ localized_locked_text = Dictionary[String, String]({
 "en": "Egret is waiting at the rooftop tea table. She has your audit pass.",
 "ja": "鷺が屋上のお茶の席で待っている。査察証は彼女が持っている。"
 })
+width = 32
+height = 68
 
 [sub_resource type="Resource" id="Resource_fgjuy"]
 script = ExtResource("3_sfgi7")
@@ -2531,6 +2537,8 @@ localized_locked_text = Dictionary[String, String]({
 "en": "You haven't finished breakfast. Tell Old K before you head out.",
 "ja": "朝ご飯がまだ。老Kに声をかけてから出かけよう。"
 })
+width = 32
+height = 68
 
 [sub_resource type="Resource" id="Resource_y15mw"]
 script = ExtResource("3_sfgi7")
@@ -5989,8 +5997,8 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch1_booth_alley.tres": "1c2033dd7f71eea8e40214de179087fd1423929c166126c000fb02296d1784f2",
 "res://data/levels/ch1_handoff.tres": "e7becf1400c33181506a6174e142215b98e4ea3e7f3fd92bdc211bac19953550",
 "res://data/levels/ch1_lounge.tres": "68a487198e300cb3f86443ccf2ad3c587fae059f1e714c6949f2968b7513bbc0",
-"res://data/levels/ch1_pawnshop.tres": "efbbba0443ee09d8137ec11c0bcda9f8e896957eb21dd744f876caa83caaaa7f",
-"res://data/levels/ch1_pawnshop_dawn.tres": "22ecd716388a818c6385397b6fcfa6b382b46086ad7b44514875e088b0b06f24",
+"res://data/levels/ch1_pawnshop.tres": "4f9fcf91e38fde939b2ab7bbcf4b367326409d59531b9bb98b70d9f4ffc6e211",
+"res://data/levels/ch1_pawnshop_dawn.tres": "e59bad389f482af5163c77248f165a28b94f00309448cc1a91cb4902934e6148",
 "res://data/levels/ch1_prologue.tres": "f7dc998c73ad2dd603903c04662cfbaaa2d0ee36e6196dd01b639f9d1c47fc5b",
 "res://data/levels/ch1_rooftop.tres": "9370a22beaba9c90244afde542d168a7e6b46bef8e230b7f5fcdca65dab016d3",
 "res://data/levels/ch1_stall.tres": "e50a2cb7302cd88db9682ecd72bf08347e95ae476732549837139824907a1349",
@@ -6005,14 +6013,14 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch2_lounge_front.tres": "46200d599158278d8312c1f951b867f4c345756ffd07da24337f8e8551b1af7c",
 "res://data/levels/ch2_market.tres": "6336e33b390dbdccc9bb57c2b00bc44e0fef1f8f81a8d5ba78581dea62ba406c",
 "res://data/levels/ch2_market_gate.tres": "20d246058b5fd54557a20622521fb887f416458c4d2b4e4e2d5266e284b00f19",
-"res://data/levels/ch2_pawnshop.tres": "5ac1640841c40ceb8432d371e8cbc85112f0ee7d146a278ae39f400de4dd6e4b",
+"res://data/levels/ch2_pawnshop.tres": "bd290f53e0a389976e80a8a93d5daae257b89d7d71a429ccce630f008b7f58f4",
 "res://data/levels/ch2_rooftop.tres": "a6201d13122063e8aa39317cfebc3624af1f0b22f15af142ba0955623bc0e1ab",
 "res://data/levels/ch3_clinic.tres": "ce05be937b8cfb261b19c6f2743030eeee4111a34a7f3979e5f505cdf7e8ffdd",
 "res://data/levels/ch3_gate_hall.tres": "8f6aea7df923ea13ede3cfff742d94a8161732ca81d684a74320408e3572e0d4",
 "res://data/levels/ch3_glass_edge.tres": "957ce11b4acd6c0a7d7bf28cddf781e0f7ae974483e404f4f4a9c957180424d9",
 "res://data/levels/ch3_mezzanine.tres": "6fda33a21edb48e58a6157cb220cf566a356a8f2a2d8bc0218e6c4f3896c1cf9",
 "res://data/levels/ch3_office_hall.tres": "c1d480af6d5a5411e87b3d9b8bba4407af704d21ce48017f7996f628a49c3336",
-"res://data/levels/ch3_pawnshop.tres": "f14f14a6e3a126b8e1a5b1397e1b2d5b18c387cebd3d94d05a9ac253da3e2c1e",
+"res://data/levels/ch3_pawnshop.tres": "acb958e880d64cd73b536e8d5b78ec18c8166fb6e6f019025b5c437b135258c9",
 "res://data/levels/ch3_plaza.tres": "61a7017162b2b9f41e9332537b2966050d42822fee8fc09565e12c8877041d9c",
 "res://data/levels/ch3_pump.tres": "d455ed530eae7fcbd04e576939d4f0339ca7c354d2db96f3e4e1c7edbec3b5d1",
 "res://data/levels/ch3_showroom.tres": "229d7cb7258f0c04dc6093e8fae22e1acbead684f7dc340339a1904d52479247",

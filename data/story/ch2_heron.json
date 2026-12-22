@@ -797,10 +797,10 @@
      "do": "scene",
      "id": "ch2_pawnshop_counter",
      "pos": [
-      300,
-      291.5
+      126.0,
+      258.9
      ],
-     "zoom": 0.88,
+     "zoom": 1.5,
      "fade": 0.8
     },
     {
@@ -808,28 +808,49 @@
      "id": "k",
      "kind": "old_k",
      "pos": [
-      229,
-      348
+      58,
+      292
      ],
      "facing": 1,
-     "scale": 3.6,
+     "scale": 2.0,
      "weapon": "",
-     "speaker": "old_k",
-     "layer": 0
+     "speaker": "old_k"
     },
     {
      "do": "actor",
      "id": "rin",
      "kind": "rin",
      "pos": [
-      325,
-      348
+      190,
+      292
      ],
      "facing": -1,
-     "scale": 3.4,
+     "scale": 2.0,
      "weapon": "",
-     "speaker": "rin",
-     "layer": 2
+     "speaker": "rin"
+    },
+    {
+     "do": "move",
+     "id": "k",
+     "to": [
+      95,
+      292
+     ],
+     "time": 0.7,
+     "wait": true,
+     "pose": "walk",
+     "then": "idle"
+    },
+    {
+     "do": "pose",
+     "id": "k",
+     "pose": "stoop",
+     "pose_reason": "彎下來推櫃臺上的毛巾。",
+     "pose_support": "兩腳踩著店裡的地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.7
     },
     {
      "do": "reach",
@@ -847,8 +868,8 @@
      "do": "prop_move",
      "id": "towel",
      "to": [
-      268,
-      193.9
+      111,
+      247.5
      ],
      "time": 0.6,
      "wait": true
@@ -861,11 +882,60 @@
      "time": 0.3
     },
     {
+     "do": "pose",
+     "id": "k",
+     "pose": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "move",
+     "id": "k",
+     "to": [
+      58,
+      292
+     ],
+     "time": 0.7,
+     "wait": true,
+     "pose": "walk",
+     "then": "idle"
+    },
+    {
+     "do": "face",
+     "id": "k",
+     "dir": 1
+    },
+    {
      "do": "say",
      "speaker": "old_k",
      "text": "那個壺底都黑了，我換了一個新的喔。",
      "ja": "あのやかん、底が真っ黒でな。新しいのに替えたぞ。",
      "en": "The bottom of that kettle was black. I got a new one out."
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      124,
+      292
+     ],
+     "time": 0.8,
+     "wait": true,
+     "pose": "walk",
+     "then": "idle"
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "stoop",
+     "pose_reason": "彎下來拿櫃臺上的毛巾。",
+     "pose_support": "兩腳踩著店裡的地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.7
     },
     {
      "do": "reach",
@@ -878,7 +948,8 @@
       30
      ],
      "time": 0.35,
-     "grip": true
+     "grip": true,
+     "angle": 1.4
     },
     {
      "do": "prop_hold",
@@ -896,10 +967,19 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      300.0,
-      186.0
+      108.0,
+      212.0
      ],
-     "time": 0.25
+     "time": 0.3
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 0.35
     },
     {
      "do": "prop",
@@ -967,20 +1047,32 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      300.0,
-      186.0
+      108.0,
+      212.0
      ],
      "time": 0.35
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "stoop",
+     "pose_reason": "彎下來把毛巾放回櫃臺。",
+     "pose_support": "兩腳踩著店裡的地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.7
     },
     {
      "do": "reach",
      "id": "rin",
      "hand": "front",
      "to": [
-      293.2,
-      196.3
+      125.0,
+      248.9
      ],
-     "time": 0.25
+     "time": 0.25,
+     "angle": 1.4
     },
     {
      "do": "prop",
@@ -997,6 +1089,32 @@
      "hand": "front",
      "release": true,
      "time": 0.3
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      190,
+      292
+     ],
+     "time": 0.9,
+     "wait": true,
+     "pose": "walk",
+     "then": "idle"
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
     },
     {
      "do": "say",
@@ -1067,10 +1185,10 @@
      "do": "scene",
      "id": "ch2_pawnshop_counter",
      "pos": [
-      300,
-      291.5
+      126.0,
+      258.9
      ],
-     "zoom": 0.88,
+     "zoom": 1.5,
      "fade": 0.25
     },
     {
@@ -1078,28 +1196,26 @@
      "id": "k",
      "kind": "old_k",
      "pos": [
-      229,
-      348
+      58,
+      292
      ],
      "facing": 1,
-     "scale": 3.6,
+     "scale": 2.0,
      "weapon": "",
-     "speaker": "old_k",
-     "layer": 0
+     "speaker": "old_k"
     },
     {
      "do": "actor",
      "id": "rin",
      "kind": "rin",
      "pos": [
-      325,
-      348
+      190,
+      292
      ],
      "facing": -1,
-     "scale": 3.4,
+     "scale": 2.0,
      "weapon": "",
-     "speaker": "rin",
-     "layer": 2
+     "speaker": "rin"
     },
     {
      "do": "prop",
@@ -1110,8 +1226,8 @@
      "do": "prop_move",
      "id": "towel",
      "to": [
-      274,
-      193.9
+      114,
+      247.5
      ],
      "time": 0,
      "wait": true
@@ -1208,10 +1324,10 @@
      "do": "scene",
      "id": "ch2_pawnshop_counter",
      "pos": [
-      300,
-      291.5
+      126.0,
+      258.9
      ],
-     "zoom": 0.88,
+     "zoom": 1.5,
      "fade": 0.25
     },
     {
@@ -1219,28 +1335,26 @@
      "id": "k",
      "kind": "old_k",
      "pos": [
-      229,
-      348
+      58,
+      292
      ],
      "facing": 1,
-     "scale": 3.6,
+     "scale": 2.0,
      "weapon": "",
-     "speaker": "old_k",
-     "layer": 0
+     "speaker": "old_k"
     },
     {
      "do": "actor",
      "id": "rin",
      "kind": "rin",
      "pos": [
-      325,
-      348
+      190,
+      292
      ],
      "facing": -1,
-     "scale": 3.4,
+     "scale": 2.0,
      "weapon": "",
-     "speaker": "rin",
-     "layer": 2
+     "speaker": "rin"
     },
     {
      "do": "prop",
@@ -1251,8 +1365,8 @@
      "do": "prop_move",
      "id": "towel",
      "to": [
-      274,
-      193.9
+      114,
+      247.5
      ],
      "time": 0,
      "wait": true
@@ -1289,10 +1403,10 @@
      "do": "scene",
      "id": "ch2_pawnshop_counter",
      "pos": [
-      300,
-      291.5
+      126.0,
+      258.9
      ],
-     "zoom": 0.88,
+     "zoom": 1.5,
      "fade": 0.25
     },
     {
@@ -1300,28 +1414,26 @@
      "id": "k",
      "kind": "old_k",
      "pos": [
-      229,
-      348
+      58,
+      292
      ],
      "facing": 1,
-     "scale": 3.6,
+     "scale": 2.0,
      "weapon": "",
-     "speaker": "old_k",
-     "layer": 0
+     "speaker": "old_k"
     },
     {
      "do": "actor",
      "id": "rin",
      "kind": "rin",
      "pos": [
-      325,
-      348
+      190,
+      292
      ],
      "facing": -1,
-     "scale": 3.4,
+     "scale": 2.0,
      "weapon": "",
-     "speaker": "rin",
-     "layer": 2
+     "speaker": "rin"
     },
     {
      "do": "prop",
@@ -1332,8 +1444,8 @@
      "do": "prop_move",
      "id": "towel",
      "to": [
-      274,
-      193.9
+      114,
+      247.5
      ],
      "time": 0,
      "wait": true
@@ -12271,9 +12383,9 @@
      "id": "ch2_phone_booth",
      "pos": [
       300,
-      248.8
+      255.5
      ],
-     "zoom": 1.15,
+     "zoom": 1.36,
      "fade": 0.8,
      "props": {
       "egret_closed_umbrella": {
@@ -12450,7 +12562,7 @@
       75.5,
       36.5
      ],
-     "angle": 0.0,
+     "angle": 1.3,
      "space": "prop",
      "prop": "egret_equipment_bag"
     },
@@ -12783,9 +12895,9 @@
      "id": "ch2_phone_booth",
      "pos": [
       300,
-      248.8
+      255.5
      ],
-     "zoom": 1.15,
+     "zoom": 1.36,
      "fade": 0.25,
      "props": {
       "egret_closed_umbrella": {

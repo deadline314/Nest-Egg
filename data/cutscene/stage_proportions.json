@@ -555,6 +555,60 @@
   "harbor_plaza__notice_board_plaza": {
    "kind": "shelf",
    "exempt": "戶外公告欄；照關卡同一個大小"
+  },
+  "pawnshop_kitchen__dish_cabinet": {
+   "kind": "shelf",
+   "exempt": "碗櫃，比貨架矮（約 0.88H）；照關卡同一個大小"
+  },
+  "pawnshop_kitchen__water_urn": {
+   "kind": "crate"
+  },
+  "pawnshop_kitchen__hanging_pans": {
+   "kind": "wall_decor"
+  },
+  "pawnshop_kitchen__paper_shade_lamp": {
+   "kind": "hanging_lantern",
+   "exempt": "吊燈連著電線（約 0.41H）；照關卡同一個大小"
+  },
+  "pawnshop_kitchen__old_fridge": {
+   "kind": "vending",
+   "exempt": "家用小冰箱（約 0.83H）；照關卡同一個大小"
+  },
+  "pawnshop_kitchen__tear_off_calendar": {
+   "kind": "wall_decor"
+  },
+  "basement_door__locked_iron_door": {
+   "kind": "door",
+   "exempt": "地下室的鐵門（約 1.17H）；照關卡同一個大小"
+  },
+  "radio_workbench__radio_open_bench": {
+   "kind": "table",
+   "exempt": "工作桌連著桌上拆開的收音機（約 0.52H）；照關卡同一個大小"
+  },
+  "ch4_note__counter": {
+   "kind": "cup",
+   "exempt": "立在櫃台上的便條（約 0.12H）；照關卡同一個大小"
+  },
+  "ch4_note__coat_hooks": {
+   "kind": "wall_decor"
+  },
+  "pawnshop_front__fare_jar": {
+   "kind": "bottle",
+   "exempt": "存船錢的大玻璃罐（約 0.26H）；照關卡同一個大小"
+  },
+  "pawnshop_front__range_tally_board": {
+   "kind": "wall_decor"
+  },
+  "factory_office__scattered_papers": {
+   "kind": "low_table",
+   "exempt": "散開的紙堆，貼圖高度含上面的打字機（約 0.31H）；照關卡同一個大小"
+  },
+  "recording_booth__script_sheets": {
+   "kind": "low_table"
+  },
+  "anchor_phone_booth__restore_arrow_sign": {
+   "kind": "wall_decor",
+   "exempt": "立在路邊的箭頭牌，沒有通用尺寸；照關卡同一個大小"
   }
  }
 }

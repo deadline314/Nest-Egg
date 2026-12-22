@@ -67,3 +67,9 @@ scene的 `props` 最多八筆具名初值（pos／angle／visible／state），�
 `reach.wait=true` 應以演員真正消耗該接觸並完成IK為完成條件，之後持物才可交接／放開；零秒不做混合但仍須發布實際姿態。非同步要求維持非同步，收手也等實際交回原動畫。取消、跳過、移除或停用演員時不能永遠等待或繼續結算。沿用既有演員／接觸狀態及每手固定物件，不以補秒數、重做動畫或移動道具到指定座標掩蓋問題。
 
 [官方 SceneTree 訊號定義](https://docs.godotengine.org/en/stable/classes/class_scenetree.html#signals)說明 process_frame 與 physics_frame 都在各節點對應更新之前發出。因此跨越訊號本身不能證明該格的接觸已套用；以實際發布狀態作完成條件，並以本次原生日誌與同場控制驗證。
+
+## 改用關卡的廚房（2026-12-22，NE-575）
+
+上面的背景、水缸龍頭、控制桿和壺蓋都不再使用。廚房照關卡 `ch1_pawnshop_dawn`、`ch3_pawnshop`、`ch4_pawnshop` 做，底稿在 `tools/story/kitchen_level.py`；桌子、椅子、碗和爐子是從關卡的擺設圖拆出來的（`tools/assets/split_kitchen_props.py`）。floor=292，演員縮放 2.0。
+
+凜蹲下關爐門的風門，爐火那一層關掉。老 K 提壺走出畫面到水缸裝水，只聽得到水聲，回來把壺放在餐桌左邊。

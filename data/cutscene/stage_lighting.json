@@ -39,134 +39,70 @@
     304.5
    ]
   },
-  "ch1_pawnshop_front": {
-   "ambient": "#9a7860",
+  "ch2_pawnshop_counter": {
+   "ambient": "#8a8278",
    "source": {
     "pos": [
-     283,
+     170,
      76
     ],
-    "color": "#ffb46a",
-    "what": "櫃台上方吊著的燈泡"
+    "color": "#ffd9a0",
+    "what": "櫃台上方的黃燈"
    },
    "lights": [
     {
      "pos": [
-      283,
+      170,
       76
      ],
-     "color": "#ffb46a",
-     "radius": 420,
-     "energy": 0.45,
+     "color": "#ffd9a0",
+     "radius": 380,
+     "energy": 0.5,
      "role": "key"
-    },
-    {
-     "pos": [
-      640,
-      230
-     ],
-     "color": "#4f8dff",
-     "radius": 260,
-     "energy": 0.4,
-     "role": "rim"
     }
    ],
-   "note": "室內暖黃燈泡在正上方；右邊門窗透進外面的藍色霓虹，只照到靠門那一側。"
+   "note": "第二章早上的櫃台（NE-575）：背景照片裡已經有光，這裡只照演員。",
+   "floor_range": [
+    290,
+    294
+   ]
   },
-  "ch2_pawnshop_counter": {
-   "ambient": "#a3a29c",
+  "ch1_pawnshop_kitchen": {
+   "ambient": "#7f8a7c",
    "source": {
     "pos": [
-     700,
-     180
+     152,
+     20
     ],
-    "color": "#dfe6ee",
-    "what": "右邊玻璃門透進來的雨天早上天光"
+    "color": "#e6f0cf",
+    "what": "餐桌左上方的紙罩吊燈"
    },
    "lights": [
     {
      "pos": [
-      700,
-      180
+      152,
+      20
      ],
-     "color": "#dfe6ee",
-     "radius": 520,
-     "energy": 0.42,
+     "color": "#e6f0cf",
+     "radius": 420,
+     "energy": 0.5,
      "role": "key"
     },
     {
      "pos": [
-      283,
-      76
+      472,
+      20
      ],
-     "color": "#ffb46a",
-     "radius": 300,
-     "energy": 0.2,
+     "color": "#ffb08a",
+     "radius": 240,
+     "energy": 0.3,
      "role": "practical"
     }
    ],
-   "note": "隔天早上（BG-118）：主光是右邊門窗進來的灰白天光，靠門那一側比較亮；櫃台上的吊燈還亮著，只是補一點暖。"
-  },
-  "ch4_pawnshop_return": {
-   "ambient": "#9a7860",
-   "source": {
-    "pos": [
-     283,
-     76
-    ],
-    "color": "#ffb46a",
-    "what": "櫃台上方吊著的燈泡"
-   },
-   "lights": [
-    {
-     "pos": [
-      283,
-      76
-     ],
-     "color": "#ffb46a",
-     "radius": 420,
-     "energy": 0.45,
-     "role": "key"
-    },
-    {
-     "pos": [
-      640,
-      230
-     ],
-     "color": "#4f8dff",
-     "radius": 260,
-     "energy": 0.4,
-     "role": "rim"
-    }
-   ],
-   "note": "室內暖黃燈泡在正上方；右邊門窗透進外面的藍色霓虹，只照到靠門那一側。"
-  },
-  "ch1_pawnshop_kitchen": {
-   "ambient": "#8e9878",
-   "source": {
-    "pos": [
-     300,
-     100
-    ],
-    "color": "#ffe09a",
-    "what": "餐桌上方的吊燈"
-   },
-   "lights": [
-    {
-     "pos": [
-      300,
-      100
-     ],
-     "color": "#ffe09a",
-     "radius": 400,
-     "energy": 0.45,
-     "role": "key"
-    }
-   ],
-   "note": "小廚房只有一盞吊燈，牆是暗綠色，四周偏暗。",
+   "note": "第一章天亮時的廚房（NE-575）：爐子上方那盞紅燈籠從右邊補一點暖光。背景照片裡已經有光，這裡只照演員。",
    "floor_range": [
-    298,
-    308
+    290,
+    294
    ]
   },
   "ch1_revival_lounge": {
@@ -688,48 +624,42 @@
    ]
   },
   "ch2_phone_booth": {
-   "ambient": "#5a7080",
+   "ambient": "#5f7088",
    "source": {
     "pos": [
-     30,
-     30
+     174,
+     190
     ],
-    "color": "#bfe8e0",
-    "what": "左上的路燈"
+    "color": "#7fe0c8",
+    "what": "電話亭裡的青色燈"
    },
    "lights": [
-    {
-     "pos": [
-      30,
-      30
-     ],
-     "color": "#bfe8e0",
-     "radius": 520,
-     "energy": 0.4,
-     "role": "key"
-    },
     {
      "pos": [
       174,
       190
      ],
-     "color": "#5fd0b8",
-     "radius": 240,
+     "color": "#7fe0c8",
+     "radius": 260,
      "energy": 0.5,
-     "role": "practical"
+     "role": "key"
     },
     {
      "pos": [
-      429,
-      170
+      560,
+      40
      ],
-     "color": "#9fd0dc",
-     "radius": 220,
-     "energy": 0.3,
+     "color": "#c8d6e6",
+     "radius": 420,
+     "energy": 0.35,
      "role": "practical"
     }
    ],
-   "note": "夜裡的巷口，左上一盞路燈；電話亭在長椅左邊，青綠色的光照在坐著的人背後、站著的人臉上。右半邊鐵捲門旁一盞壓暗的壁燈（BG-121），照出三位街坊的輪廓。"
+   "note": "第二章市場入口的電話亭（NE-575）：右邊補的是街燈。背景照片裡已經有光，這裡只照演員。",
+   "floor_range": [
+    290,
+    294
+   ]
   },
   "ch3_clinic_counter": {
    "ambient": "#dfe6e4",
@@ -1033,44 +963,6 @@
    ],
    "note": "測試用舞台：中性白的頂光。"
   },
-  "ch3_pawnshop_kitchen_morning": {
-   "ambient": "#9aa498",
-   "source": {
-    "pos": [
-     548,
-     150
-    ],
-    "color": "#dde4ea",
-    "what": "右邊小窗進來的雨天早上天光"
-   },
-   "lights": [
-    {
-     "pos": [
-      548,
-      150
-     ],
-     "color": "#dde4ea",
-     "radius": 440,
-     "energy": 0.4,
-     "role": "key"
-    },
-    {
-     "pos": [
-      300,
-      100
-     ],
-     "color": "#ffe09a",
-     "radius": 300,
-     "energy": 0.2,
-     "role": "practical"
-    }
-   ],
-   "note": "週日早上（BG-118）：主光是窗戶那一側的灰白天光，吊燈只補一點暖；格局和第一章晚上的廚房一樣。",
-   "floor_range": [
-    298,
-    308
-   ]
-  },
   "ch2_rooftop_tea_morning": {
    "ambient": "#a6adb4",
    "source": {
@@ -1192,38 +1084,52 @@
    "note": "舊廠工作廊，雨天、沒開燈：主光是左上破天窗漏進來的冷灰雨光；終端螢幕與掌墊的青光照在兩人手上，無法復原時換成紅光（light_states）。"
   },
   "ch4_counter_note": {
-   "ambient": "#a3a29c",
+   "ambient": "#8a8278",
    "source": {
     "pos": [
-     700,
-     180
+     170,
+     76
     ],
-    "color": "#dfe6ee",
-    "what": "右邊玻璃門透進來的雨天早上天光"
+    "color": "#ffd9a0",
+    "what": "櫃台上方的黃燈"
    },
    "lights": [
     {
      "pos": [
-      700,
-      180
+      170,
+      76
      ],
-     "color": "#dfe6ee",
-     "radius": 520,
-     "energy": 0.42,
+     "color": "#ffd9a0",
+     "radius": 380,
+     "energy": 0.5,
      "role": "key"
     },
     {
      "pos": [
-      283,
+      426,
       76
      ],
-     "color": "#ffb46a",
-     "radius": 300,
-     "energy": 0.2,
+     "color": "#ffd9a0",
+     "radius": 260,
+     "energy": 0.3,
+     "role": "practical"
+    },
+    {
+     "pos": [
+      778,
+      76
+     ],
+     "color": "#ffd9a0",
+     "radius": 260,
+     "energy": 0.3,
      "role": "practical"
     }
    ],
-   "note": "第四章星期日早上（ST-70 CH4-1）：同第二章那天早上的櫃台，窗外下雨的天光。"
+   "note": "第四章早上的店面（NE-575）：背景照片裡已經有光，這裡只照演員。主光是櫃台上方那盞，工作桌和店門的燈從右邊補一點。",
+   "floor_range": [
+    290,
+    294
+   ]
   },
   "ch4_bedside_tap": {
    "ambient": "#7d8a8c",
@@ -1308,72 +1214,80 @@
    ]
   },
   "ch5_shop_search": {
-   "ambient": "#9a7860",
+   "ambient": "#857a70",
    "source": {
     "pos": [
-     283,
+     170,
      76
     ],
-    "color": "#ffb46a",
-    "what": "櫃台上方吊著的燈泡"
+    "color": "#ffd9a0",
+    "what": "櫃台上方的黃燈"
    },
    "lights": [
     {
      "pos": [
-      283,
+      170,
       76
      ],
-     "color": "#ffb46a",
-     "radius": 420,
-     "energy": 0.45,
+     "color": "#ffd9a0",
+     "radius": 380,
+     "energy": 0.5,
      "role": "key"
     },
     {
      "pos": [
-      640,
-      230
+      -406,
+      76
      ],
-     "color": "#4f8dff",
+     "color": "#ffd9a0",
      "radius": 260,
-     "energy": 0.4,
-     "role": "rim"
+     "energy": 0.3,
+     "role": "practical"
     }
    ],
-   "note": "第五章深夜（ST-71 CH5-1）：同第一章晚上的店面，只亮櫃台上的吊燈；右邊門窗外下雨，透進藍色霓虹。"
+   "note": "第五章夜裡的櫃台與押品架（NE-575）：背景照片裡已經有光，這裡只照演員。",
+   "floor_range": [
+    290,
+    294
+   ]
   },
   "ch5_offer_counter": {
-   "ambient": "#9a7860",
+   "ambient": "#857a70",
    "source": {
     "pos": [
-     283,
+     426,
      76
     ],
-    "color": "#ffb46a",
-    "what": "櫃台上方吊著的燈泡"
+    "color": "#ffd9a0",
+    "what": "工作桌上方的黃燈"
    },
    "lights": [
     {
      "pos": [
-      283,
+      426,
       76
      ],
-     "color": "#ffb46a",
-     "radius": 420,
-     "energy": 0.45,
+     "color": "#ffd9a0",
+     "radius": 380,
+     "energy": 0.5,
      "role": "key"
     },
     {
      "pos": [
-      640,
-      230
+      170,
+      76
      ],
-     "color": "#4f8dff",
+     "color": "#ffd9a0",
      "radius": 260,
-     "energy": 0.4,
-     "role": "rim"
+     "energy": 0.3,
+     "role": "practical"
     }
    ],
-   "note": "第五章葉的要約（ST-71 CH5-3）：同第一章晚上的店面，櫃台上的吊燈照著櫃台面上的紙；右邊門窗外下雨，透進藍色霓虹。"
+   "note": "第五章夜裡的工作桌（NE-575）：背景照片裡已經有光，這裡只照演員。",
+   "floor_range": [
+    290,
+    294
+   ]
   },
   "ch5_booth_call": {
    "ambient": "#7c7898",
@@ -1580,6 +1494,148 @@
     }
    ],
    "note": "廣播站外的電話亭（NE-572）：背景照片裡已經有光，這裡只照演員。主光是亭子裡的青色燈，照在站在亭邊的凜臉上；頭上的告示燈從上面補一點暖光，前庭的路燈從右邊補一點冷光。",
+   "floor_range": [
+    290,
+    294
+   ]
+  },
+  "ch3_pawnshop_kitchen": {
+   "ambient": "#7f8470",
+   "source": {
+    "pos": [
+     152,
+     60
+    ],
+    "color": "#e9ecc0",
+    "what": "餐桌左上方的紙罩吊燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      152,
+      60
+     ],
+     "color": "#e9ecc0",
+     "radius": 380,
+     "energy": 0.5,
+     "role": "key"
+    }
+   ],
+   "note": "第三章的廚房（NE-575）：背景照片裡已經有光，這裡只照演員。",
+   "floor_range": [
+    290,
+    294
+   ]
+  },
+  "ch1_pawnshop_shop": {
+   "ambient": "#857a70",
+   "source": {
+    "pos": [
+     170,
+     76
+    ],
+    "color": "#ffd9a0",
+    "what": "櫃台上方的黃燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      170,
+      76
+     ],
+     "color": "#ffd9a0",
+     "radius": 380,
+     "energy": 0.5,
+     "role": "key"
+    },
+    {
+     "pos": [
+      426,
+      76
+     ],
+     "color": "#ffd9a0",
+     "radius": 260,
+     "energy": 0.3,
+     "role": "practical"
+    },
+    {
+     "pos": [
+      778,
+      76
+     ],
+     "color": "#ffd9a0",
+     "radius": 260,
+     "energy": 0.35,
+     "role": "practical"
+    }
+   ],
+   "note": "序章與第一章晚上的店面（NE-575）：右邊補的是工作桌和店門上方的燈。背景照片裡已經有光，這裡只照演員。",
+   "floor_range": [
+    290,
+    294
+   ]
+  },
+  "ch1_pawnshop_shop_dawn": {
+   "ambient": "#6f7078",
+   "source": {
+    "pos": [
+     170,
+     76
+    ],
+    "color": "#ffe6bf",
+    "what": "櫃台上方的黃燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      170,
+      76
+     ],
+     "color": "#ffe6bf",
+     "radius": 420,
+     "energy": 0.5,
+     "role": "key"
+    }
+   ],
+   "note": "第一章天亮時的店面（NE-575）：只剩櫃台上方那盞，鐵門那一側比較暗。背景照片裡已經有光，這裡只照演員。",
+   "floor_range": [
+    290,
+    294
+   ]
+  },
+  "ch4_pawnshop_kitchen": {
+   "ambient": "#838a68",
+   "source": {
+    "pos": [
+     151,
+     20
+    ],
+    "color": "#eef0b4",
+    "what": "餐桌左上方的紙罩吊燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      151,
+      20
+     ],
+     "color": "#eef0b4",
+     "radius": 420,
+     "energy": 0.5,
+     "role": "key"
+    },
+    {
+     "pos": [
+      471,
+      20
+     ],
+     "color": "#eef0b4",
+     "radius": 260,
+     "energy": 0.3,
+     "role": "practical"
+    }
+   ],
+   "note": "第四章的廚房（NE-575）：右邊補的是爐子上方的壁燈。背景照片裡已經有光，這裡只照演員。",
    "floor_range": [
     290,
     294

@@ -282,4 +282,4 @@
 
 之前各輪判出的辦公接待廊、週日早餐、晴岸、租屋窗口、第一章街道與屋頂、第二章裝卸區等問題，這一輪都沒有了（過場線與地圖線修的，或工具的誤判已改）。
 
-**整類允許的上限**（`allow` 的 `max`，只准減少）：近前景 `NearForeground` 105（`feet_cut` 54、`limb_cut` 36、`split_h` 15）、躲藏點 `HidingSpot` 1、餐桌前緣 `table_front` 83。積水 `FloodPit` 沒有用到，已刪掉。逐筆例外 21 筆，都有票號與指紋。
+**整類允許的上限**（`allow` 的 `max`，只准減少）：近前景 `NearForeground` 105（`feet_cut` 54、`limb_cut` 36、`split_h` 15）、躲藏點 `HidingSpot` 1、餐桌 `dining_table`（NE-575 起過場演在關卡的廚房，取代原本的 `table_front`） 14（`feet_cut` 12、`split_h` 2）。積水 `FloodPit` 沒有用到，已刪掉。逐筆例外 33 筆，都有票號與指紋。

@@ -1,41 +1,31 @@
-"""CH4-1 留言條（ST-70；設計 CUTSCENE_PLAN CH4-1）：第四章一進當舖時的開場，約 35 秒。
+"""CH4-1 留言條（ST-70，NE-575 改演在關卡的店面；設計 CUTSCENE_PLAN CH4-1）：第四章一進當舖時的開場，約 35 秒。
 
-星期日早上，老K不在櫃台。凜在店門邊看了一下外面的雨，走到櫃台前拿起壓在櫃台邊的便條：「今天下雨，帶傘了嗎？」
-下面又寫了一次，字更歪。她把便條摺好放進櫃台上那個開著的防水袋。耳機響，鷺說今天週日、病房外櫃檯見。
+星期日早上，老K不在櫃台。凜剛進門，站在傘桶旁邊，走到櫃台前拿起那張便條：「今天下雨，帶傘了嗎？」
+下面又寫了一次，字更歪。她把便條摺好放進櫃台上那個開著的防水袋。耳機響，鷺說她在病房外面的櫃檯。
 她看了一眼門邊的傘桶，沒有拿。之後老K包袋子的那段（ch4_t_wrap）照劇本留在關卡上跟他說話。
 
+便條就是關卡櫃台上的那一張（ch4_note__counter），位置讀地圖。櫃台只到大腿，她彎腰拿、彎腰收。
 便條特寫是同一個舞台上蓋在最前面的兩張圖（只有第一行／兩行都有），用燈光狀態淡入淡出，
 換鏡頭時演員與道具不用重新擺。圖由 tools/assets/build_ch4_note_insert.py 畫。
 """
 from __future__ import annotations
 
-from dataclasses import replace
-
-from build_ch1_story import actor, face, fade, letterbox, move, sfx, stage, wait
+from build_ch1_story import actor, cam, face, fade, letterbox, move, pose, sfx, stage, wait
 from ch1_closure import say
-from ch2_stages import PAWNSHOP
+from shop_level import COUNTER_TOP, FEET, FLOOR, SCALE, shop_layers, shop_stage
 
 STAGE_ID = "ch4_counter_note"
-FLOOR = PAWNSHOP.floor
-SCALE = PAWNSHOP.scale
 NOTE, SLEEVE = "counter_note", "waterproof_sleeve"
 CARD_FIRST, CARD_FULL = "note_card_first", "note_card_full"
 ART = "res://art/environment/scene_props/%s.png"
 
-DOOR_X = 600.0            # 店門與傘桶那一側，看得到窗外的雨
-RIN_X = 332.0             # 櫃台前，便條在她左手邊
-NOTE_POS = [316.0, 214.0]       # 貼在櫃台前緣（面向鏡頭），櫃面 y207 下面一點
-NOTE_READ = [318.0, 196.0]      # 拿到胸前看
-SLEEVE_POS = [294.0, 207.0]     # 立在櫃面上，靠著後面的帳本盒
-NOTE_INTO_SLEEVE = [294.0, 196.0]
-EARPIECE = [336.0, 166.0]       # 近鏡頭那一側的耳朵；手心貼著耳朵下緣，不蓋住臉
+DOOR_X = 684.0                          # 剛進門，傘桶（x 634～664）在她左手邊
 NOTE_TEX, SLEEVE_TEX = (140, 120), (180, 120)
-NOTE_SCALE = 9.0 / NOTE_TEX[0]          # 便利貼約 7.6 公分：凜 1.7 公尺高 58×3.5 像素
-SLEEVE_SCALE = 30.0 / SLEEVE_TEX[0]     # 透明文件袋約 25 公分寬
-SHOT_WIDE = dict(x=300.0, y=291.5, zoom=0.88)   # 第二章櫃台的遠景；y 是腳底留在對話框之上的最低位置（clamp_camera_y）
-# 凜 3.5 倍：鏡頭再推近，頭就進上黑邊、腳就掉到對話框下面，所以整場用遠景；推近交給便條特寫
-SHOT_COUNTER = SHOT_WIDE
-
+SLEEVE_X = 286.0                        # 櫃面右端，檯燈的右邊
+SLEEVE_SCALE = 17.0 / SLEEVE_TEX[0]     # 透明文件袋約 25 公分寬
+SHOT_DOOR = dict(x=545.0, y=214.0, zoom=1.5)
+SHOT_COUNTER = dict(x=300.0, y=214.0, zoom=1.5)
+SHOT_SHOP = dict(x=400.0, y=176.0, zoom=1.0)    # 櫃台和傘桶都看得到
 RIN_PALM = [73, 40]
 
 
@@ -43,25 +33,28 @@ def _card(ident: str, art: str) -> dict:
     """特寫卡：剛好蓋滿 SHOT_COUNTER 的畫面，畫在演員前面，平常透明。"""
     zoom = SHOT_COUNTER["zoom"]
     return {"kind": "sprite", "id": ident, "path": ART % f"ch4_note/{art}", "source_width": 1280, "filter": "linear",
-            "pos": [SHOT_COUNTER["x"] - 320.0 / zoom, SHOT_COUNTER["y"] - 180.0 / zoom], "scale": 0.5 / zoom,
+            "pos": [round(SHOT_COUNTER["x"] - 320.0 / zoom, 2), round(SHOT_COUNTER["y"] - 180.0 / zoom, 2)], "scale": round(0.5 / zoom, 4),
             "lighting": "baked", "depth": "front"}
 
 
-def _layers() -> tuple[dict, ...]:
-    base = tuple(layer for layer in PAWNSHOP.layers if layer.get("id") != "towel")   # 毛巾是第二章那天早上的
-    return base + (
-        # 店門右邊的玻璃窗：外面在下雨
-        {"kind": "window_rain", "windows": [[606.0, 70.0, 90.0, 250.0]], "inside": True},
-        {"kind": "sprite", "id": SLEEVE, "path": ART % "ch4_note/ch4_note__sleeve", "pos": SLEEVE_POS, "scale": round(SLEEVE_SCALE, 4),
-         "pivot": [90.0, 119.0], "source_width": SLEEVE_TEX[0], "filter": "linear", "support": "立在櫃面上，靠著後面的帳本盒"},
-        {"kind": "sprite", "id": NOTE, "path": ART % "ch4_note/ch4_note__counter", "pos": NOTE_POS, "scale": round(NOTE_SCALE, 4),
-         "pivot": [70.0, 60.0], "source_width": NOTE_TEX[0], "filter": "linear", "depth": "front", "support": "貼在櫃台前緣，之後拿在凜手上"},   # 櫃台前緣那一層會蓋住它
-        _card(CARD_FIRST, "ch4_note__close_first"),
-        _card(CARD_FULL, "ch4_note__close_full"),
-    )
+SET, _SHOP = shop_layers("ch4_pawnshop_counter", replace={"ch4_note__counter": {"id": NOTE, "pivot": [70.0, 60.0], "depth": "front"}})
+NOTE_LAYER = next(layer for layer in _SHOP if layer.get("id") == NOTE)
+NOTE_POS = [round(NOTE_LAYER["pos"][0] + 70.0 * NOTE_LAYER["scale"], 1), round(NOTE_LAYER["pos"][1] + 60.0 * NOTE_LAYER["scale"], 1)]
+NOTE_LAYER["pos"] = NOTE_POS            # 有 pivot 的圖層用中心擺
+RIN_X = NOTE_POS[0] + 16.0              # 站在便條右邊，彎腰正好拿到（tools/s13_contact_probe）
+NOTE_READ = [RIN_X - 10.0, 206.0]       # 拿到胸前看
+SLEEVE_POS = [SLEEVE_X, COUNTER_TOP]
+NOTE_INTO_SLEEVE = [SLEEVE_X, COUNTER_TOP - 10.0]
+SLEEVE_RIN_X = SLEEVE_X + 16.0
+EARPIECE = [SLEEVE_RIN_X + 2.0, FLOOR - 107.0]     # 手心貼著耳朵下緣，不蓋住臉
 
-
-STAGE = replace(PAWNSHOP, ident=STAGE_ID, layers=_layers(), light_states=(
+STAGE = shop_stage(STAGE_ID, (
+    *_SHOP,
+    {"kind": "sprite", "id": SLEEVE, "path": ART % "ch4_note/ch4_note__sleeve", "pos": SLEEVE_POS, "scale": round(SLEEVE_SCALE, 4),
+     "pivot": [90.0, 119.0], "source_width": SLEEVE_TEX[0], "filter": "linear", "support": "立在櫃面右端"},
+    _card(CARD_FIRST, "ch4_note__close_first"),
+    _card(CARD_FULL, "ch4_note__close_full"),
+), SHOT_DOOR, light_states=(
     ("counter", {"layers": {CARD_FIRST: 0.0, CARD_FULL: 0.0}}),
     ("first", {"layers": {CARD_FIRST: 1.0, CARD_FULL: 0.0}}),
     ("full", {"layers": {CARD_FIRST: 1.0, CARD_FULL: 1.0}}),
@@ -90,38 +83,53 @@ def _prop_to(prop: str, to, time: float, wait_for=True) -> dict:
 RIN_READS = "寫了兩次。"   # 畫面看不出來的只有這件事：是誰寫的。其餘交給特寫
 
 
+def _stoop(reason: str) -> tuple:
+    return pose("rin", "stoop", pose_reason=reason, pose_support="兩腳踩著店裡的地板。"), wait(0.8)
+
+
+def _straighten() -> dict:
+    return pose("rin", "idle")
+
+
 def note_steps():
-    """門邊看雨 → 走到櫃台 → 拿起便條 → 特寫第一行（凜認出是老K的字）→ 下面那行淡入，不說話 → 收進防水袋 → 鷺來電 →
+    """進門 → 走到櫃台 → 彎腰拿起便條 → 特寫第一行（凜認出是老K的字）→ 下面那行淡入，不說話 → 收進防水袋 → 鷺來電 →
     看了傘桶一眼，沒有拿。"""
     return (
         fade(1.0, 0.0),
-        stage(STAGE_ID, SHOT_WIDE["x"], SHOT_WIDE["y"], zoom=SHOT_WIDE["zoom"], fade_in=0.0, feet=FLOOR),
+        stage(STAGE_ID, SHOT_DOOR["x"], SHOT_DOOR["y"], zoom=SHOT_DOOR["zoom"], fade_in=0.0, feet=FEET),
         _lights("counter", 0.0),
-        dict(actor("rin", "rin", DOOR_X, FLOOR, facing=1, scale=SCALE), layer=2, hands_still=True),
+        dict(actor("rin", "rin", DOOR_X, FLOOR, facing=1, scale=SCALE), hands_still=True),
         letterbox(), fade(0.0, 1.4),
         wait(1.6),
         face("rin", -1), wait(0.4),
-        move("rin", RIN_X, FLOOR, t=2.4),
+        dict(cam(**SHOT_COUNTER, t=3.4, feet=FEET), wait=False),
+        move("rin", RIN_X, FLOOR, t=3.4),
         wait(0.6),
-        # 拿起便條
-        _reach(NOTE_POS, time=0.6), _reach([74.0, 60.0], time=0.2, prop=NOTE),
-        _prop_to(NOTE, NOTE_READ, 0.7), wait(0.5),
+        # 彎腰拿起便條
+        *_stoop("彎下來拿櫃台上的便條。"),
+        _reach(NOTE_POS, time=0.4), _reach([74.0, 60.0], time=0.2, prop=NOTE),
+        _straighten(), _prop_to(NOTE, NOTE_READ, 0.8), wait(0.5),
         # 特寫：先讀到第一行，往下又是同一句，字更歪
         _lights("first", 0.6), wait(1.6),
         say("rin", RIN_READS), wait(0.8),
         _lights("full", 1.2), wait(4.2),
         _lights("counter", 0.6), wait(0.4),
-        # 摺好，放進防水袋
-        sfx("foley_paper", -12), _prop_to(NOTE, NOTE_INTO_SLEEVE, 0.6), wait(0.2),
-        _prop_to(NOTE, [NOTE_INTO_SLEEVE[0], NOTE_INTO_SLEEVE[1] + 8.0], 0.4), {"do": "prop_visible", "id": NOTE, "visible": False},
-        _let_go(0.4), wait(0.6),
+        # 摺好，放進櫃面右端的防水袋
+        sfx("foley_paper", -12),
+        dict(_prop_to(NOTE, [NOTE_READ[0] + SLEEVE_RIN_X - RIN_X, NOTE_READ[1]], 0.7), wait=False),
+        move("rin", SLEEVE_RIN_X, FLOOR, t=0.7), face("rin", -1),
+        *_stoop("彎下來把便條放進防水袋。"),
+        _prop_to(NOTE, NOTE_INTO_SLEEVE, 0.5), wait(0.2),
+        _prop_to(NOTE, [NOTE_INTO_SLEEVE[0], NOTE_INTO_SLEEVE[1] + 2.0], 0.3), {"do": "prop_visible", "id": NOTE, "visible": False},
+        _let_go(0.3), _straighten(), wait(0.6),
         # 鷺來電
         sfx("phone_ring", -16), wait(0.6),
         _reach(EARPIECE, time=0.5), wait(0.2),   # 按著耳機聽
         say("egret", "起來沒？我在病房外面的櫃檯。……妳慢慢來。"),
         _let_go(0.5), wait(0.4),
         # 看一眼門邊的傘桶，沒有拿
-        face("rin", 1), wait(2.2),
+        dict(cam(**SHOT_SHOP, t=1.4, feet=FEET), wait=False),
+        face("rin", 1), wait(2.4),
         face("rin", -1), wait(1.0),
         fade(1.0, 1.2),
     )

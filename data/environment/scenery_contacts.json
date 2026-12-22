@@ -9061,6 +9061,21 @@
       1.0
     ]
   },
+  "ch4_note__counter": {
+    "spans": [
+      [
+        0.01429,
+        0.99286
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "common__register_note": {
     "spans": [
       [

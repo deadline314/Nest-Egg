@@ -84,7 +84,7 @@ NPCS = {
 # ---------------------------------------------------------------------------
 PORTALS = {
     # 當舖（早上）
-    'F': dict(id='pawn_front', to=AREA('harbor_street'), target='street_home', mode=0, prompt='{interact} 出門', style='door',
+    'F': dict(id='pawn_front', to=AREA('harbor_street'), target='street_home', mode=0, prompt='{interact} 出門', style='door', w=32, h=68,
               requires='ch2_brief_done', locked='鷺在屋頂茶座等你，查核證在她那裡。'),
     'S': dict(id='pawn_stairs', to=AREA('rooftop'), target='roof_stairs', mode=0, prompt='{interact} 上屋頂', style='ladder', w=20, h=152,
               requires='ch2_morning_settled', locked='昨晚的報酬還沒跟老K對完。'),
@@ -140,7 +140,7 @@ THEMES = {
     'pawnshop': ('concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_haze', ['pawnshop_front', 'pawnshop_kitchen', 'basement_door', 'harbor_street', 'radio_workbench', 'anchor_phone_booth']),
     'rooftop': ('rooftop', ['apartment', 'brick_block'], None, 0.22, 'sky_haze', ['rooftop']),
     'harbor_street': ('asphalt', ['shopfront', 'apartment', 'shutter_block'], None, 0.22, 'sky_misty_dawn', ['harbor_street', 'anchor_phone_booth', 'pawnshop_front', 'flood_street']),
-    'market_gate': ('asphalt', ['market_stall'], None, 0.22, 'sky_haze', ['neon_market', 'anchor_phone_booth', 'harbor_street', 'rain_chase_alley']),
+    'market_gate': ('asphalt', ['market_stall'], None, 0.22, 'sky_haze', ['neon_market', 'anchor_phone_booth', 'harbor_street', 'rain_chase_alley', 'night_harbor']),
     'market': ('asphalt', ['market_stall'], None, 0.22, 'sky_haze', ['neon_market', 'harbor_street', 'accounting_lobby', 'rooftop']),
     'ali_home': ('concrete', ['apartment'], 'brick', 0.0, 'sky_storm_steel', ['ali_kitchen']),
     'loading': ('concrete', ['warehouse', 'shutter_block'], None, 0.22, 'sky_haze', ['dock_warehouse', 'neon_market', 'harbor_street']),
@@ -274,7 +274,8 @@ def _build_market_gate_v1():
     a.trigger(88, 'ch2_b_booth_b3')
     a.stand(92, 'C')
     a.prop('anchor_phone_booth__phone_booth', 92)
-    a.prop('anchor_phone_booth__restore_arrow_sign', 95)
+    a.prop('anchor_phone_booth__restore_arrow_sign', 90)   # 箭頭朝右，指著亭子
+    a.prop('night_harbor__harbor_bench_wet', 93, dx=11.5)   # 亭邊的候位長椅：鷺在這裡醒來（S14 的過場演在這裡，NE-575）
     a.stand(96, 'Ⓔ')   # 鷺在 B3 電話亭醒來（S14），搬送完成後才出現
     a.stand(100, 'Ⅲ')
     a.stand(108, 'Ⅳ')

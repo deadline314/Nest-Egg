@@ -98,7 +98,7 @@
     {"id": "pawnshop_kitchen__dish_cabinet", "x": 81, "ground": true},
     {"id": "pawnshop_kitchen__water_urn", "x": 83, "ground": true},
     {"id": "pawnshop_kitchen__dining_table", "x": 90, "ground": true},
-    {"id": "pawnshop_kitchen__lunch_left_for_today", "x": 91, "dy": -19, "ground": true, "support": "prop", "support_id": "pawnshop_kitchen__dining_table", "support_x": 90, "dx": 4, "support_dy": 6.5},
+    {"id": "pawnshop_kitchen__lunch_left_for_today", "x": 91, "dy": -24.7, "ground": true, "support": "prop", "support_id": "pawnshop_kitchen__dining_table", "support_x": 90, "dx": 4, "support_dy": 8.4},
     {"id": "pawnshop_kitchen__hanging_pans", "x": 94, "y": 13, "support": "wall"},
     {"id": "pawnshop_kitchen__paper_shade_lamp", "x": 88, "y": 11, "support": "ceiling", "ceiling_row": 10},
     {"id": "pawnshop_kitchen__kettle_stove", "x": 98, "ground": true},
@@ -108,7 +108,8 @@
     {"id": "harbor_street__umbrella_stand", "x": 12, "y": 19},
     {"id": "harbor_street__steam_manhole", "x": 28, "y": 19},
     {"id": "anchor_phone_booth__trash_bags", "x": 21, "y": 19},
-    {"id": "common__register_note", "x": 52, "dx": 63, "dy": -20, "ground": true, "support": "prop", "support_id": "pawnshop_front__counter_register", "support_x": 52, "support_dy": 16}
+    {"id": "ch4_note__counter", "x": 52, "dx": 63, "dy": -20, "ground": true, "support": "prop", "support_id": "pawnshop_front__counter_register", "support_x": 52, "support_dy": 16},
+    {"id": "ch4_note__coat_hooks", "x": 86, "y": 17, "dy": 3, "support": "wall"}
   ],
   "ground_section": [{"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.4, "from": 0, "to": 34}, {"style": "interior", "start": 14, "min_level": 0.22, "fade_depth": 260, "fade": 0.5, "from": 34, "to": 112, "lip_shadow": 0.85}],
   "lamp_fixtures": {"3,14": "bulkhead_wall", "29,15": "bulkhead_wall"}

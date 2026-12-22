@@ -73,14 +73,13 @@
    "max": 1
   },
   {
-   "occluder": "id=table_front",
+   "occluder": "id=dining_table",
    "codes": [
     "feet_cut",
-    "split",
-    "limb_cut"
+    "split_h"
    ],
-   "reason": "NE-502：餐桌的前緣、桌裙與近側桌腳（舞台的 table_front 層）畫在演員前面，坐在桌邊的人大腿以下本來就在桌子後面；擋到頭與軀幹仍算問題",
-   "max": 83
+   "reason": "NE-575：過場演在關卡的廚房，餐桌在演員前面（舞台的 dining_table 層），坐在桌邊與站在桌子後面的人大腿以下本來就在桌子後面；桌腳直直切開腿、擋到頭與軀幹仍算問題",
+   "max": 14
   }
  ],
  "exceptions": [
@@ -272,7 +271,7 @@
    "occluder": "pos=[256.0, 184.0]",
    "reason": "NE-570：老K在屏風後面換衣服，只露出頭頂；鏡頭照規則停在屏風外側。",
    "ticket": "NE-570",
-   "fingerprint": "863267aa2ad8"
+   "fingerprint": "516b02c4c2a8"
   },
   {
    "scene": "ch6_t_bath_care",
@@ -281,7 +280,97 @@
    "occluder": "id=bath_stool_front",
    "reason": "NE-570：凜單膝跪在凳子後面推它，前腳本來就在凳子腳的後面。",
    "ticket": "NE-570",
-   "fingerprint": "863267aa2ad8"
+   "fingerprint": "516b02c4c2a8"
+  },
+  {
+   "scene": "ch1_c14_home",
+   "actor": "k",
+   "code": "head",
+   "occluder": "id=basement_door",
+   "reason": "NE-575：老K走進櫃台後面的地下室門下樓，經過門洞的那一刻頭本來就在門框後面。",
+   "ticket": "NE-575",
+   "fingerprint": "467dd27c1dbd"
+  },
+  {
+   "scene": "ch5_t_shop_search",
+   "actor": "old_k",
+   "code": "head",
+   "occluder": "id=basement_door",
+   "reason": "NE-575：老K走進櫃台後面的地下室門下樓，經過門洞的那一刻頭本來就在門框後面。",
+   "ticket": "NE-575",
+   "fingerprint": "e951f29fc985"
+  },
+  {
+   "scene": "ch3_t_c22_door",
+   "actor": "k",
+   "code": "split_h",
+   "occluder": "id=kettle",
+   "reason": "NE-575：老K站在餐桌後面說話，桌上的水壺擋住他腰側一小塊；餐桌在他前面，水壺也該在他前面。",
+   "ticket": "NE-575",
+   "fingerprint": "31bbfa079cb3"
+  },
+  {
+   "scene": "ch3_t_c22_room_set",
+   "actor": "k",
+   "code": "split_h",
+   "occluder": "id=kettle",
+   "reason": "NE-575：老K站在餐桌後面說話，桌上的水壺擋住他腰側一小塊；餐桌在他前面，水壺也該在他前面。",
+   "ticket": "NE-575",
+   "fingerprint": "c198835cd7ae"
+  },
+  {
+   "scene": "ch3_t_c22_room_unset",
+   "actor": "k",
+   "code": "split_h",
+   "occluder": "id=kettle",
+   "reason": "NE-575：老K站在餐桌後面說話，桌上的水壺擋住他腰側一小塊；餐桌在他前面，水壺也該在他前面。",
+   "ticket": "NE-575",
+   "fingerprint": "5356bc90f913"
+  },
+  {
+   "scene": "ch4_t_note_open",
+   "actor": "rin",
+   "code": "limb_cut",
+   "occluder": "id=counter_note",
+   "reason": "NE-575：凜拿著便條讀，紙在她手前面。",
+   "ticket": "NE-575",
+   "fingerprint": "d8642b42ceca"
+  },
+  {
+   "scene": "ch4_t_note_open",
+   "actor": "rin",
+   "code": "head",
+   "occluder": "id=note_card_first",
+   "reason": "NE-575：便條的特寫佔滿畫面，本來就蓋住後面的人。",
+   "ticket": "NE-575",
+   "fingerprint": "d8642b42ceca"
+  },
+  {
+   "scene": "ch4_t_note_open",
+   "actor": "rin",
+   "code": "torso",
+   "occluder": "id=note_card_first",
+   "reason": "NE-575：便條的特寫佔滿畫面，本來就蓋住後面的人。",
+   "ticket": "NE-575",
+   "fingerprint": "d8642b42ceca"
+  },
+  {
+   "scene": "ch4_t_note_open",
+   "actor": "rin",
+   "code": "head",
+   "occluder": "id=note_card_full",
+   "reason": "NE-575：便條的特寫佔滿畫面，本來就蓋住後面的人。",
+   "ticket": "NE-575",
+   "fingerprint": "d8642b42ceca"
+  },
+  {
+   "scene": "ch4_t_note_open",
+   "actor": "rin",
+   "code": "torso",
+   "occluder": "id=note_card_full",
+   "reason": "NE-575：便條的特寫佔滿畫面，本來就蓋住後面的人。",
+   "ticket": "NE-575",
+   "fingerprint": "d8642b42ceca"
   }
  ]
 }

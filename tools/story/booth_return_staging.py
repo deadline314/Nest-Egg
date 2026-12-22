@@ -151,7 +151,7 @@ def rise():
         dict(do="move", id="egret", to=[EGRET_PICK_X, FLOOR], time=0.4, pose="walk", then="idle"),
         _pose("egret", "stoop", pose_reason="鷺彎腰拿起放在候位椅座面上的裝備袋。",
               pose_support="雙腳踩地，上身前傾、膝蓋微彎，手到座面高度。"), _wait(0.45),
-        _reach("egret", BAG_GRIP, prop=BAG), _hold(BAG, "egret", BAG_GRIP),
+        _reach("egret", BAG_GRIP, prop=BAG, angle=1.3), _hold(BAG, "egret", BAG_GRIP),
         # 起身的同時把袋子提到身側（手留在座面高度，站直就搆不到）。
         dict(_reach("egret", BAG_IN_HAND, time=0.4), wait=False), _pose("egret", "idle"), _wait(0.75),
         dict(do="move", id="egret", to=[EGRET_STAND, FLOOR], time=0.8, pose="walk", then="idle"),

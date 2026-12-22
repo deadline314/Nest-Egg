@@ -119,7 +119,7 @@ static func view_rect(cam: Vector2, zoom: float, screen: Vector2) -> Rect2:
 	return Rect2(cam - screen * 0.5 / zoom, screen / zoom)
 
 
-## 舞台背景圖（art/environment/scenes/ 的那一層）在舞台座標的範圍；讀不到時用多數舞台的大小。
+## 舞台背景圖（立繪 art/environment/scenes/，或從關卡照的 stages/）在舞台座標的範圍；讀不到時用多數舞台的大小。
 static func stage_art(definition: Dictionary) -> Rect2:
 	var layers: Variant = definition.get("layers", [])
 	if layers is Array:
@@ -127,12 +127,17 @@ static func stage_art(definition: Dictionary) -> Rect2:
 			if not layer is Dictionary or str(layer.get("kind", "")) != "sprite":
 				continue
 			var path := str(layer.get("path", ""))
-			if not path.begins_with("res://art/environment/scenes/"):
+			var is_photo := path.begins_with("res://art/environment/stages/")
+			if not is_photo and not path.begins_with("res://art/environment/scenes/"):
 				continue
 			var native := RigLibrary.texture_size(path)
 			if native == Vector2.ZERO:
 				continue
-			return Rect2(StageLayers.vec2_of(layer.get("pos", [0, 0])), native * float(layer.get("scale", 1.0)))
+			# 貼圖比 source_width 細的時候，scale 是照 source_width 算的（StageLayers）。
+			var drawn := native * float(layer.get("source_width", native.x)) / native.x * float(layer.get("scale", 1.0))
+			if is_photo and drawn.x < DEFAULT_ART.size.x * 0.8:   # stages/ 裡也有只蓋一小塊的前景
+				continue
+			return Rect2(StageLayers.vec2_of(layer.get("pos", [0, 0])), drawn)
 	return DEFAULT_ART
 
 ## 把鏡頭推到看到的範圍完全在 allowed 裡（看得到的範圍比 allowed 大時置中）。

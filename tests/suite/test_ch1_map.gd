@@ -795,7 +795,7 @@ func _test_prefetch() -> void:
 			break
 	check(props_ok, "the listed prop textures exist")
 	var stage_paths := AssetPrefetch.scene_texture_paths(&"ch1_p01_door")
-	check(stage_paths.size() > 0 and stage_paths.has("res://art/environment/scenes/pawnshop_front.webp"), "a scene lists its stage art (%d)" % stage_paths.size())
+	check(stage_paths.size() > 0 and stage_paths.has("res://art/environment/stages/ch1_pawnshop_shop.webp"), "a scene lists its stage art (%d)" % stage_paths.size())
 	var sent := AssetPrefetch.warm_neighbors(_datas["pawnshop"])
 	check(sent > 0, "warming the neighbors of the pawnshop sends requests (%d)" % sent)
 	check(AssetPrefetch.warm_neighbors(_datas["pawnshop"]) == 0, "the same request is not sent twice")

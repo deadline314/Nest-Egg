@@ -114,7 +114,7 @@ description: 做或修改 Nest Egg 的關卡佈景、過場動畫舞台與場景
 - **走位之後要轉回來再說話（NE-503）**：`CutsceneChecker.turned_away_lines` 逐句擋「背對畫面裡所有的人說話」；走到定點後朝向會停在走的方向，說話前加 `face`。故意背對（走出門、看別的東西）的逐句登記在 `data/staging/turned_away_lines.json`，要寫原因。
 - **座位的頂面 y 量看得到的座面中間偏前緣，不是後緣那條線**（天台凳子、屋頂電箱登記在後緣，檢查過了人卻浮著）。改完用 `tools/seat_contact_scan.tscn -- --solve` 重算坐深，再放大看。
 - **檯面上的東西要放在檯面中間、有接觸陰影、和檯面同一階明暗**（復原館的杯子放在後緣又太亮，看起來浮著）。陰影是獨立的 `poly` 層，拿起來用 `prop_visible` 關掉。
-- **鏡頭不拍到立繪外**：鏡頭中心 x ≥ 320 ÷ 縮放 − 64。
+- **鏡頭不拍到立繪外**：鏡頭中心 x ≥ 320 ÷ 縮放 − 64。背景是關卡照片的舞台，`SceneSanitySuite` 會逐步檢查四邊（NE-575）；站著的人配地面 292 的照片，縮放至少 1.36，底邊才不露黑。
 - **舞台補了會發光的道具，角色燈也要補**：在 `stage_lighting.json` 同一個位置放一盞 `practical`，不然坐在電話亭旁的人是黑的。
 - **改手持道具的大小，要重看拿著它的每一拍**：傘縮小後傘柄變短，傘面會壓住頭；跑 `tools/run_occlusion.py`，過期的例外要看過圖再更新指紋。
 - **手搆得到的站位用量的，不用猜（NE-502）**：每個手的接觸（推碗、扶壺蓋、擦椅背、搭門框）先跑 `godot --headless --path . res://tools/s13_contact_probe.tscn -- --queries=<json>`（每筆 kind／pose／facing／hand／target／angle／contact／scale／ground／seat_sag），印出「演員站在哪個 x 範圍內手搆得到」與最好的手的方向，站位取範圍中間、角度照印出來的寫。第三章廚房第一次全憑猜，十幾個接觸搆不到。

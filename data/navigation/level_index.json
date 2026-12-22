@@ -33,7 +33,7 @@
 			"height": 24.0,
 			"id": "ch1_pawnshop",
 			"layout_path": "res://data/levels/ch1_pawnshop_map.json",
-			"sha256": "efbbba0443ee09d8137ec11c0bcda9f8e896957eb21dd744f876caa83caaaa7f",
+			"sha256": "4f9fcf91e38fde939b2ab7bbcf4b367326409d59531b9bb98b70d9f4ffc6e211",
 			"tile_size": 16.0
 		},
 		{
@@ -42,7 +42,7 @@
 			"height": 24.0,
 			"id": "ch1_pawnshop_dawn",
 			"layout_path": "res://data/levels/ch1_pawnshop_map.json",
-			"sha256": "22ecd716388a818c6385397b6fcfa6b382b46086ad7b44514875e088b0b06f24",
+			"sha256": "e59bad389f482af5163c77248f165a28b94f00309448cc1a91cb4902934e6148",
 			"tile_size": 16.0
 		},
 		{
@@ -177,7 +177,7 @@
 			"height": 24.0,
 			"id": "ch2_pawnshop",
 			"layout_path": "res://data/levels/ch2_pawnshop_map.json",
-			"sha256": "5ac1640841c40ceb8432d371e8cbc85112f0ee7d146a278ae39f400de4dd6e4b",
+			"sha256": "bd290f53e0a389976e80a8a93d5daae257b89d7d71a429ccce630f008b7f58f4",
 			"tile_size": 16.0
 		},
 		{
@@ -240,7 +240,7 @@
 			"height": 24.0,
 			"id": "ch3_pawnshop",
 			"layout_path": "res://data/levels/ch3_pawnshop_map.json",
-			"sha256": "f14f14a6e3a126b8e1a5b1397e1b2d5b18c387cebd3d94d05a9ac253da3e2c1e",
+			"sha256": "acb958e880d64cd73b536e8d5b78ec18c8166fb6e6f019025b5c437b135258c9",
 			"tile_size": 16.0
 		},
 		{

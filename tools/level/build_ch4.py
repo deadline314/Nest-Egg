@@ -118,7 +118,7 @@ PORTALS = {
 THEMES = {
     "pawnshop": ("concrete", ["shopfront", "brick_block"], "brick", 0.0, "sky_haze",   # 依劇情時段換天空（畫面線 e18ba7215）
                  ["pawnshop_front", "pawnshop_kitchen", "basement_door", "harbor_street", "radio_workbench",
-                  "anchor_phone_booth", "clinic"]),
+                  "anchor_phone_booth", "clinic", "ch4_note"]),
     "ward_reception": ("facility_floor", ["facility_wall"], "ward_wall", 0.0, "sky_storm_steel", ["clinic", "mezzanine", "nursing_ward"]),
     "nursing_ward": ("facility_floor", ["facility_wall"], "ward_wall", 0.0, "sky_storm_steel", ["nursing_ward", "clinic"]),
     "revival_lounge": ("facility_floor", ["facility_wall"], "lounge_wall", 0.0, "sky_storm_steel", ["revival_lounge"]),   # 同一間復原館：和第一章一樣的暖色木牆（NE-462）
@@ -237,9 +237,11 @@ def _pawnshop():
     area.stand(41, "P")
     area.stand(74, "Ⅰ")
     area.stand(79, "⟹")
-    # 故事小擺設（畫面線 BG-80，scene_props/common；位置照 tools/scenarios/story_props_scenario.gd 的 PLACEMENTS）
-    area.prop("common__register_note", 52, dx=63, dy=-20, ground=True, support="prop",
+    # 老K的便條：和過場（CH4-1）特寫的是同一張紙（NE-575）
+    area.prop("ch4_note__counter", 52, dx=63, dy=-20, ground=True, support="prop",
               support_id="pawnshop_front__counter_register", support_x=52, support_dy=16)
+    # 廚房門邊的掛鉤：兩支鉤子只掛著一件濕外套（CH4-4 老K去替凜拿外套的地方，NE-575）
+    area.prop("ch4_note__coat_hooks", 86, y=17, dy=3, support="wall")
     return area
 
 

@@ -809,9 +809,9 @@
      "id": "ch6_plaza_speaker",
      "pos": [
       321,
-      238
+      239.2
      ],
-     "zoom": 0.85,
+     "zoom": 0.875,
      "fade": 1.6,
      "props": {
       "watcher_black_umbrella": {
@@ -3791,9 +3791,9 @@
      "id": "ch6_plaza_speaker",
      "pos": [
       321,
-      238
+      239.2
      ],
-     "zoom": 0.85,
+     "zoom": 0.875,
      "fade": 0.8,
      "props": {
       "watcher_black_umbrella": {
@@ -4169,9 +4169,9 @@
      "id": "ch6_plaza_speaker",
      "pos": [
       321,
-      238
+      239.2
      ],
-     "zoom": 0.85,
+     "zoom": 0.875,
      "fade": 0.8,
      "props": {
       "watcher_black_umbrella": {
@@ -4550,9 +4550,9 @@
      "id": "ch6_plaza_speaker",
      "pos": [
       321,
-      238
+      239.2
      ],
-     "zoom": 0.85,
+     "zoom": 0.875,
      "fade": 0.8,
      "props": {
       "watcher_black_umbrella": {
@@ -4902,9 +4902,9 @@
      "id": "ch6_plaza_speaker",
      "pos": [
       321,
-      238
+      239.2
      ],
-     "zoom": 0.85,
+     "zoom": 0.875,
      "fade": 0.8,
      "props": {
       "watcher_black_umbrella": {

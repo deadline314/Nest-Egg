@@ -2,120 +2,71 @@
  "camera": {
   "pos": [
    300,
-   196
+   214
   ],
-  "zoom": 1.15
+  "zoom": 1.36
  },
  "floor": 292,
  "layers": [
   {
    "kind": "gradient",
-   "top": "#05080c",
-   "bottom": "#0c141a",
+   "top": "#0a1220",
+   "bottom": "#0c1218",
    "parallax": 0.0
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scenes/anchor_phone_booth.webp",
+   "path": "res://art/environment/stages/ch2_market_booth.webp",
    "pos": [
-    -64,
-    -36.0
+    -298.0,
+    -148.0
    ],
-   "scale": 0.5,
+   "scale": 0.5833,
    "filter": "linear",
-   "source_width": 1536,
-   "modulate": "#c8d2dc"
-  },
-  {
-   "kind": "glow",
-   "pos": [
-    429,
-    186
-   ],
-   "radius": 110,
-   "stretch": [
-    1.0,
-    1.3
-   ],
-   "color": "#8fc4d0",
-   "intensity": 0.5,
-   "additive": true,
-   "alpha": 0.45
-  },
-  {
-   "kind": "glow",
-   "pos": [
-    429,
-    298
-   ],
-   "radius": 70,
-   "stretch": [
-    2.2,
-    0.35
-   ],
-   "color": "#8fc4d0",
-   "intensity": 0.5,
-   "additive": true,
-   "alpha": 0.35
-  },
-  {
-   "kind": "sprite",
-   "path": "res://art/environment/scene_props/lamps/lamps__bulkhead_wall.png",
-   "pos": [
-    422,
-    146
-   ],
-   "scale": 0.2,
-   "filter": "linear",
-   "source_width": 69,
-   "glow": true,
-   "lighting": "baked",
-   "modulate": "#8fb4c0",
-   "support": "鎖在鐵捲門旁的牆上"
+   "source_width": 1536
   },
   {
    "kind": "sprite",
    "path": "res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png",
    "pos": [
-    150,
+    150.0,
     142.0
    ],
    "scale": 0.2492,
    "filter": "linear",
    "source_width": 191,
    "glow": true,
-   "lighting": "baked",
-   "modulate": "#b4c4c8"
+   "support": "放在地面上，和關卡同一個位置"
   },
   {
-   "kind": "glow",
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__restore_arrow_sign.png",
    "pos": [
-    174,
-    190
+    86.0,
+    196.0
    ],
-   "radius": 140,
-   "color": "#7fe0c8",
-   "intensity": 0.8,
-   "additive": true,
-   "alpha": 0.35,
-   "pulse": 0.08,
-   "pulse_depth": 0.25
-  },
-  {
-   "kind": "rain",
-   "depth": "front",
-   "opacity": 0.3
+   "scale": 0.2504,
+   "filter": "linear",
+   "source_width": 123,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
   },
   {
    "kind": "sprite",
    "path": "res://art/environment/scene_props/night_harbor/night_harbor__harbor_bench_wet.png",
    "pos": [
-    205,
+    205.0,
     238.0
    ],
    "scale": 0.2496,
    "filter": "linear",
-   "source_width": 367
+   "source_width": 367,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "rain",
+   "depth": "front",
+   "opacity": 0.3
   },
   {
    "kind": "sprite",

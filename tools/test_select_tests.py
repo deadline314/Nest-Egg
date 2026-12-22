@@ -351,8 +351,8 @@ class OcclusionAffectedTest(unittest.TestCase):
         return run_occlusion.affected([path], "HEAD")
 
     def test_picks_scenes_levels_and_controls(self):
-        for path in ("data/cutscene/stages/ch4_pawnshop_return.json", "art/environment/props/shop_table.png",
-                     "data/environment/props/shop_table.tres", "data/environment/art_motion.json"):
+        for path in ("data/cutscene/stages/ch4_pawnshop_kitchen.json", "art/environment/scene_props/pawnshop_kitchen_contacts/table.png",
+                     "data/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__hanging_pans.tres"):
             self.assertTrue(self.pick(path)[0], path)
         self.assertEqual(self.pick("data/levels/ch1_street.tres"), (set(), {"ch1_street"}, False))
         self.assertTrue(self.pick("data/staging/occlusion_rules.json")[2])

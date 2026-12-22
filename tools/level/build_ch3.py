@@ -117,7 +117,7 @@ NPCS = {
 # ---------------------------------------------------------------------------
 PORTALS = {
     # 當舖
-    'F': dict(id='pawn_front', to=AREA('plaza'), target='plaza_street', mode=0, prompt='{interact} 出門去廣場貨梯', style='door',
+    'F': dict(id='pawn_front', to=AREA('plaza'), target='plaza_street', mode=0, prompt='{interact} 出門去廣場貨梯', style='door', w=32, h=68,
               requires='ch3_departure_done', locked='早飯還沒吃完，跟老K說一聲再出門。'),
     'K': dict(id='pawn_basement', to='', target='', mode=0, prompt='{interact} 地下室', locked='地下室的門鎖著，老K說裡面在漏水。', style='hidden', w=32, h=48),
     # 廣場貨梯

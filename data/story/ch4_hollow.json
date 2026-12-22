@@ -796,10 +796,10 @@
      "do": "scene",
      "id": "ch4_counter_note",
      "pos": [
-      300.0,
-      291.5
+      545.0,
+      214.0
      ],
-     "zoom": 0.88,
+     "zoom": 1.5,
      "fade": 0.0
     },
     {
@@ -813,13 +813,12 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      600.0,
-      348
+      684.0,
+      292
      ],
      "facing": 1,
-     "scale": 3.5,
+     "scale": 2.0,
      "weapon": "",
-     "layer": 2,
      "hands_still": true
     },
     {
@@ -846,13 +845,23 @@
      "time": 0.4
     },
     {
+     "do": "camera",
+     "pos": [
+      300.0,
+      214.0
+     ],
+     "zoom": 1.5,
+     "time": 3.4,
+     "wait": false
+    },
+    {
      "do": "move",
      "id": "rin",
      "to": [
-      332.0,
-      348
+      240.4,
+      292
      ],
-     "time": 2.4,
+     "time": 3.4,
      "wait": true
     },
     {
@@ -860,14 +869,25 @@
      "time": 0.6
     },
     {
+     "do": "pose",
+     "id": "rin",
+     "pose": "stoop",
+     "pose_reason": "彎下來拿櫃台上的便條。",
+     "pose_support": "兩腳踩著店裡的地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
      "do": "reach",
      "id": "rin",
      "hand": "front",
      "to": [
-      316.0,
-      214.0
+      224.4,
+      244.8
      ],
-     "time": 0.6,
+     "time": 0.4,
      "wait": true,
      "contact": [
       73,
@@ -892,13 +912,18 @@
      "prop": "counter_note"
     },
     {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
+    },
+    {
      "do": "prop_move",
      "id": "counter_note",
      "to": [
-      318.0,
-      196.0
+      230.4,
+      206.0
      ],
-     "time": 0.7,
+     "time": 0.8,
      "wait": true
     },
     {
@@ -955,10 +980,46 @@
      "do": "prop_move",
      "id": "counter_note",
      "to": [
-      294.0,
-      196.0
+      292.0,
+      206.0
      ],
-     "time": 0.6,
+     "time": 0.7,
+     "wait": false
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      302.0,
+      292
+     ],
+     "time": 0.7,
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "stoop",
+     "pose_reason": "彎下來把便條放進防水袋。",
+     "pose_support": "兩腳踩著店裡的地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "prop_move",
+     "id": "counter_note",
+     "to": [
+      286.0,
+      242.0
+     ],
+     "time": 0.5,
      "wait": true
     },
     {
@@ -969,10 +1030,10 @@
      "do": "prop_move",
      "id": "counter_note",
      "to": [
-      294.0,
-      204.0
+      286.0,
+      244.0
      ],
-     "time": 0.4,
+     "time": 0.3,
      "wait": true
     },
     {
@@ -985,8 +1046,13 @@
      "id": "rin",
      "hand": "front",
      "release": true,
-     "time": 0.4,
+     "time": 0.3,
      "wait": true
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
     },
     {
      "do": "wait",
@@ -1006,8 +1072,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      336.0,
-      166.0
+      304.0,
+      185.0
      ],
      "time": 0.5,
      "wait": true,
@@ -1040,13 +1106,23 @@
      "time": 0.4
     },
     {
+     "do": "camera",
+     "pos": [
+      400.0,
+      186.3
+     ],
+     "zoom": 1.0,
+     "time": 1.4,
+     "wait": false
+    },
+    {
      "do": "face",
      "id": "rin",
      "dir": 1
     },
     {
      "do": "wait",
-     "time": 2.2
+     "time": 2.4
     },
     {
      "do": "face",
@@ -4750,12 +4826,12 @@
    "steps": [
     {
      "do": "scene",
-     "id": "ch4_pawnshop_return",
+     "id": "ch4_pawnshop_kitchen",
      "pos": [
-      312,
-      292.8
+      214,
+      258.9
      ],
-     "zoom": 0.9,
+     "zoom": 1.5,
      "fade": 1.2
     },
     {
@@ -4768,11 +4844,11 @@
      "id": "old_k",
      "kind": "old_k",
      "pos": [
-      346,
-      348
+      266,
+      292
      ],
-     "facing": -1,
-     "scale": 3.6,
+     "facing": 1,
+     "scale": 2.0,
      "weapon": "",
      "layer": 0,
      "hands_still": true
@@ -4811,8 +4887,8 @@
      "id": "old_k",
      "hand": "front",
      "to": [
-      318,
-      229
+      281.6,
+      226
      ],
      "time": 0.42,
      "wait": true,
@@ -4827,8 +4903,8 @@
      "id": "old_k",
      "hand": "front",
      "to": [
-      316,
-      235
+      282.7,
+      229.3
      ],
      "time": 0.42,
      "wait": true,
@@ -4843,8 +4919,8 @@
      "id": "old_k",
      "hand": "front",
      "to": [
-      318,
-      229
+      281.6,
+      226
      ],
      "time": 0.42,
      "wait": true,
@@ -4859,8 +4935,8 @@
      "id": "old_k",
      "hand": "front",
      "to": [
-      316,
-      235
+      282.7,
+      229.3
      ],
      "time": 0.42,
      "wait": true,
@@ -4875,8 +4951,8 @@
      "id": "old_k",
      "hand": "front",
      "to": [
-      318,
-      229
+      281.6,
+      226
      ],
      "time": 0.42,
      "wait": true,
@@ -4891,8 +4967,8 @@
      "id": "old_k",
      "hand": "front",
      "to": [
-      316,
-      235
+      282.7,
+      229.3
      ],
      "time": 0.42,
      "wait": true,
@@ -4920,8 +4996,8 @@
      "do": "prop_move",
      "id": "copied_ledger",
      "to": [
-      695,
-      238
+      -28,
+      227.8
      ],
      "time": 0
     },
@@ -4930,13 +5006,13 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      715,
-      348
+      -40,
+      292
      ],
-     "facing": -1,
-     "scale": 3.4,
+     "facing": 1,
+     "scale": 2.0,
      "weapon": "",
-     "layer": 2,
+     "layer": 3,
      "hands_still": true
     },
     {
@@ -4978,8 +5054,8 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      -20,
-      -130
+      12,
+      -76
      ],
      "time": 0,
      "wait": true,
@@ -4994,14 +5070,14 @@
      "do": "move",
      "id": "rin",
      "to": [
-      406,
-      348
+      194,
+      292
      ],
-     "time": 2.3
+     "time": 2.9
     },
     {
      "do": "wait",
-     "time": 0.6
+     "time": 1.0
     },
     {
      "do": "reach",
@@ -5014,15 +5090,15 @@
     {
      "do": "face",
      "id": "old_k",
-     "dir": 1
+     "dir": -1
     },
     {
      "do": "reach",
      "id": "old_k",
      "hand": "back",
      "to": [
-      350,
-      228
+      264,
+      225
      ],
      "time": 0.2,
      "wait": true,
@@ -5034,7 +5110,7 @@
     },
     {
      "do": "wait",
-     "time": 0.5
+     "time": 0.4
     },
     {
      "do": "sfx",
@@ -5042,14 +5118,25 @@
      "volume": -16
     },
     {
+     "do": "pose",
+     "id": "old_k",
+     "pose": "stoop",
+     "pose_reason": "餐桌只到大腿，彎腰把標籤放下。",
+     "pose_support": "兩腳踩著廚房的地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
      "do": "reach",
      "id": "old_k",
      "hand": "back",
      "to": [
-      340,
-      246
+      243,
+      233.54999999999998
      ],
-     "time": 0.35,
+     "time": 0.4,
      "wait": true,
      "angle": 1.63,
      "contact": [
@@ -5070,8 +5157,8 @@
      "do": "prop_move",
      "id": "blank_tag",
      "to": [
-      346,
-      265
+      243,
+      243.45
      ],
      "time": 0
     },
@@ -5084,11 +5171,20 @@
      "wait": false
     },
     {
+     "do": "pose",
+     "id": "old_k",
+     "pose": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
      "do": "move",
      "id": "old_k",
      "to": [
-      250,
-      348
+      324,
+      292
      ],
      "time": 0.9,
      "wait": true
@@ -5096,11 +5192,11 @@
     {
      "do": "face",
      "id": "old_k",
-     "dir": 1
+     "dir": -1
     },
     {
      "do": "wait",
-     "time": 0.6
+     "time": 0.5
     },
     {
      "do": "say",
@@ -5112,10 +5208,10 @@
     {
      "do": "camera",
      "pos": [
-      392,
-      185
+      188,
+      196
      ],
-     "zoom": 2.8,
+     "zoom": 3.0,
      "time": 0.0
     },
     {
@@ -5130,10 +5226,10 @@
     {
      "do": "camera",
      "pos": [
-      270,
-      190
+      312,
+      204
      ],
-     "zoom": 2.0,
+     "zoom": 3.0,
      "time": 0.0
     },
     {
@@ -5143,10 +5239,10 @@
     {
      "do": "camera",
      "pos": [
-      312,
-      292.8
+      214,
+      258.9
      ],
-     "zoom": 0.9,
+     "zoom": 1.5,
      "time": 0.0
     },
     {
@@ -5157,8 +5253,8 @@
      "do": "move",
      "id": "rin",
      "to": [
-      372,
-      348
+      214,
+      292
      ],
      "time": 0.5,
      "wait": true
@@ -5168,8 +5264,35 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      351,
-      245
+      234,
+      228
+     ],
+     "time": 0.45,
+     "wait": false,
+     "angle": 1.63,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "stoop",
+     "pose_reason": "餐桌只到大腿，彎腰把帳本放下。",
+     "pose_support": "兩腳踩著廚房的地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.45
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      239.3,
+      231.85
      ],
      "time": 0.5,
      "wait": true,
@@ -5192,8 +5315,8 @@
      "do": "prop_move",
      "id": "copied_ledger",
      "to": [
-      351,
-      265
+      240,
+      243.45
      ],
      "time": 0
     },
@@ -5201,8 +5324,8 @@
      "do": "prop_move",
      "id": "blank_tag",
      "to": [
-      347,
-      262
+      242.4,
+      241.64999999999998
      ],
      "time": 0.12
     },
@@ -5220,8 +5343,13 @@
      "wait": true
     },
     {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
+    },
+    {
      "do": "wait",
-     "time": 0.5
+     "time": 0.6
     },
     {
      "do": "say",
@@ -5237,20 +5365,20 @@
     {
      "do": "camera",
      "pos": [
-      330,
-      290.2
+      184,
+      258.9
      ],
-     "zoom": 0.86,
+     "zoom": 1.5,
      "time": 2.6
     },
     {
      "do": "move",
      "id": "old_k",
      "to": [
-      578,
-      348
+      116,
+      292
      ],
-     "time": 2.6,
+     "time": 2.9,
      "wait": true
     },
     {
@@ -5267,12 +5395,12 @@
      "id": "old_k",
      "hand": "front",
      "to": [
-      530,
-      152
+      102.5,
+      184.0
      ],
      "time": 0.7,
      "wait": true,
-     "angle": 3.9,
+     "angle": -1.63,
      "contact": [
       64,
       39
@@ -5295,6 +5423,15 @@
      "time": 0.8
     },
     {
+     "do": "face",
+     "id": "old_k",
+     "dir": 1
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
      "do": "say",
      "speaker": "old_k",
      "text": "……坐下。先吃飯。她那碗，我蓋起來。",
@@ -5305,14 +5442,25 @@
      "do": "move",
      "id": "old_k",
      "to": [
-      -110,
-      348
+      440,
+      292
      ],
      "time": 4.6
     },
     {
      "do": "wait",
-     "time": 2.6
+     "time": 2.4
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "stoop",
+     "pose_reason": "彎腰拿回桌上的帳本。",
+     "pose_support": "兩腳踩著廚房的地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.45
     },
     {
      "do": "reach",
@@ -5322,7 +5470,7 @@
       44,
       14
      ],
-     "time": 0.5,
+     "time": 0.4,
      "wait": true,
      "angle": 1.63,
      "contact": [
@@ -5352,8 +5500,8 @@
      "do": "prop_move",
      "id": "blank_tag",
      "to": [
-      346,
-      265
+      243,
+      243.45
      ],
      "time": 0.15
     },
@@ -5367,8 +5515,29 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      -20,
-      -130
+      240,
+      226
+     ],
+     "time": 0.3,
+     "wait": true,
+     "angle": 1.63,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      12,
+      -76
      ],
      "time": 0.6,
      "wait": true,
@@ -5387,10 +5556,10 @@
     {
      "do": "camera",
      "pos": [
-      360,
-      215
+      222,
+      214
      ],
-     "zoom": 1.6,
+     "zoom": 2.6,
      "time": 3.5
     },
     {

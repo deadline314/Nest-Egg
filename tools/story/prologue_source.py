@@ -35,8 +35,6 @@ import shop_staging  # noqa: E402
 
 
 def _p01():
-    st = "ch1_pawnshop_front"
-    y = legacy.FLOOR[st]
     steps = [
         {"do": "scene", "id": "rainy_harbor", "pos": [320, 330], "fade": 1.0},
         legacy.narrate(["沉港市的下層港區，雨沒有停過，水位每晚都在漲。", "在這座城市，人死了還可以再來一次。"], 2.6),

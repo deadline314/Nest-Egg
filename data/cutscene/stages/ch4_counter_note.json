@@ -1,216 +1,187 @@
 {
  "camera": {
   "pos": [
-   300,
-   290
+   545.0,
+   214.0
   ],
-  "zoom": 0.88
+  "zoom": 1.5
  },
- "floor": 348,
+ "floor": 292,
  "layers": [
   {
    "kind": "gradient",
-   "top": "#8f979f",
-   "bottom": "#a9b0b7",
+   "top": "#0c0a0a",
+   "bottom": "#0c0a0a",
    "parallax": 0.0
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scenes/pawnshop_front_morning.webp",
+   "path": "res://art/environment/stages/ch4_pawnshop_counter.webp",
    "pos": [
-    -64,
-    -36.0
+    -6.0,
+    -76.0
    ],
    "scale": 0.5,
    "filter": "linear",
-   "source_width": 1536,
-   "glow": false
+   "source_width": 1536
   },
   {
    "kind": "sprite",
-   "id": "shop_floor_apron",
-   "path": "res://art/environment/stages/pawnshop_front_floor.png",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__wall_instruments.png",
    "pos": [
-    -64,
-    396
+    -102.0,
+    100.0
    ],
-   "scale": 0.5,
-   "source_width": 1536,
+   "scale": 0.3337,
    "filter": "linear",
-   "support": "立繪地板往前的延伸"
+   "source_width": 338,
+   "support": "釘在牆上，和關卡同一個位置"
   },
   {
    "kind": "sprite",
-   "id": "shop_leaning_umbrella",
-   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__closed_umbrella.png",
-   "pivot": [
-    51.0,
-    322.0
-   ],
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__counter_register.png",
    "pos": [
-    512,
-    330
+    90.0,
+    220.0
    ],
-   "scale": 0.2833,
-   "source_width": 109,
+   "scale": 0.3333,
    "filter": "linear",
-   "support": "傘尖插在傘桶裡",
-   "angle": -0.3
+   "source_width": 630,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
   },
   {
    "kind": "sprite",
-   "id": "shop_umbrella_stand",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__locked_ledger_box.png",
+   "pos": [
+    122.0,
+    225.0
+   ],
+   "scale": 0.1249,
+   "filter": "linear",
+   "source_width": 477,
+   "support": "放在那張桌子上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__pawn_sign.png",
+   "pos": [
+    116.0,
+    78.0
+   ],
+   "scale": 0.25,
+   "filter": "linear",
+   "source_width": 556,
+   "glow": true,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__arms_workbench.png",
+   "pos": [
+    378.0,
+    229.0
+   ],
+   "scale": 0.3329,
+   "filter": "linear",
+   "source_width": 304,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/radio_workbench/radio_workbench__pegboard_tools.png",
+   "pos": [
+    410.0,
+    115.2
+   ],
+   "scale": 0.181,
+   "filter": "linear",
+   "source_width": 442,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png",
+   "pos": [
+    538.0,
+    91.0
+   ],
+   "scale": 0.3333,
+   "filter": "linear",
+   "source_width": 555,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__leak_bucket.png",
+   "pos": [
+    570.0,
+    247.2
+   ],
+   "scale": 0.1774,
+   "filter": "linear",
+   "source_width": 124,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__crate_pile.png",
+   "pos": [
+    698.0,
+    226.0
+   ],
+   "scale": 0.333,
+   "filter": "linear",
+   "source_width": 182,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
    "path": "res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand.png",
    "pos": [
-    492,
-    244.68
+    634.0,
+    232.0
    ],
-   "scale": 0.42217,
+   "scale": 0.2483,
+   "filter": "linear",
    "source_width": 120,
-   "filter": "linear"
+   "support": "放在地面上，和關卡同一個位置"
   },
   {
    "kind": "sprite",
-   "id": "basement_door",
-   "path": "res://art/environment/scene_props/basement_door/basement_door__locked_iron_door_unlit.png",
+   "path": "res://art/environment/scene_props/ch4_note/ch4_note__counter.png",
    "pos": [
-    -75,
-    104.76
+    224.4,
+    244.8
    ],
-   "scale": 0.4588,
-   "source_width": 249,
+   "scale": 0.12,
    "filter": "linear",
-   "actor_slot": 3,
-   "states": {
-    "lit": {
-     "path": "res://art/environment/scene_props/basement_door/basement_door__locked_iron_door.png"
-    },
-    "open": {
-     "path": "res://art/environment/scene_props/basement_door/basement_door__iron_doorway_open.png"
-    }
-   },
-   "support": "後牆上的門框，站在櫃台後那一層的地面 y=336"
-  },
-  {
-   "kind": "sprite",
-   "id": "shop_counter_front",
-   "path": "res://art/environment/scenes/pawnshop_front_morning.webp",
-   "region": [
-    208,
-    478,
-    892,
-    294
+   "source_width": 140,
+   "support": "放在那張桌子上，和關卡同一個位置",
+   "id": "counter_note",
+   "pivot": [
+    70.0,
+    60.0
    ],
-   "pos": [
-    40,
-    203
-   ],
-   "scale": 0.5,
-   "source_width": 1536,
-   "filter": "linear",
-   "lighting": "baked",
-   "actor_slot": 1,
-   "visible": true,
-   "glow": false
-  },
-  {
-   "kind": "sprite",
-   "id": "rin_notebook",
-   "path": "res://art/environment/scene_props/rin_notebook/rin_notebook__closed.png",
-   "pos": [
-    0,
-    0
-   ],
-   "scale": 0.17,
-   "source_width": 120,
-   "filter": "linear",
-   "visible": false,
-   "depth": "front",
-   "states": {
-    "open": {
-     "path": "res://art/environment/scene_props/rin_notebook/rin_notebook__open.png"
-    }
-   },
-   "support": "凜手上"
-  },
-  {
-   "kind": "glow",
-   "pos": [
-    330,
-    70
-   ],
-   "radius": 230,
-   "color": "#ffb066",
-   "intensity": 0.7,
-   "additive": true,
-   "alpha": 0.158,
-   "pulse": 0.06,
-   "pulse_depth": 0.2
-  },
-  {
-   "kind": "motes",
-   "count": 24,
-   "color": "#cfe0ff",
-   "opacity": 0.3,
-   "area": [
-    0,
-    30,
-    640,
-    280
-   ],
-   "drift": [
-    2,
-    -3
-   ],
-   "size": 1.1,
-   "seed": 7
-  },
-  {
-   "kind": "window_rain",
-   "windows": [
-    [
-     606.0,
-     70.0,
-     90.0,
-     250.0
-    ]
-   ],
-   "inside": true
+   "depth": "front"
   },
   {
    "kind": "sprite",
    "id": "waterproof_sleeve",
    "path": "res://art/environment/scene_props/ch4_note/ch4_note__sleeve.png",
    "pos": [
-    294.0,
-    207.0
+    286.0,
+    252.0
    ],
-   "scale": 0.1667,
+   "scale": 0.0944,
    "pivot": [
     90.0,
     119.0
    ],
    "source_width": 180,
    "filter": "linear",
-   "support": "立在櫃面上，靠著後面的帳本盒"
-  },
-  {
-   "kind": "sprite",
-   "id": "counter_note",
-   "path": "res://art/environment/scene_props/ch4_note/ch4_note__counter.png",
-   "pos": [
-    316.0,
-    214.0
-   ],
-   "scale": 0.0643,
-   "pivot": [
-    70.0,
-    60.0
-   ],
-   "source_width": 140,
-   "filter": "linear",
-   "depth": "front",
-   "support": "貼在櫃台前緣，之後拿在凜手上"
+   "support": "立在櫃面右端"
   },
   {
    "kind": "sprite",
@@ -219,10 +190,10 @@
    "source_width": 1280,
    "filter": "linear",
    "pos": [
-    -63.636363636363626,
-    86.95454545454547
+    86.67,
+    94.0
    ],
-   "scale": 0.5681818181818182,
+   "scale": 0.3333,
    "lighting": "baked",
    "depth": "front"
   },
@@ -233,10 +204,10 @@
    "source_width": 1280,
    "filter": "linear",
    "pos": [
-    -63.636363636363626,
-    86.95454545454547
+    86.67,
+    94.0
    ],
-   "scale": 0.5681818181818182,
+   "scale": 0.3333,
    "lighting": "baked",
    "depth": "front"
   }
@@ -263,14 +234,15 @@
  },
  "furniture": [
   {
-   "id": "shop_counter",
+   "id": "counter_edge",
    "kind": "counter",
    "rect": [
-    36,
-    207,
-    444,
-    129
-   ]
+    90.0,
+    252.0,
+    210.0,
+    40.0
+   ],
+   "exempt": "當舖矮櫃台的桌面；照關卡同一個大小（約 0.34H），上面還有收銀機和檯燈"
   }
  ]
 }

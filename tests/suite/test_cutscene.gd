@@ -623,7 +623,7 @@ func _test_stages() -> void:
 	check(StageLibrary.life_covers_stage({"path": scene_art, "source_width": 1280, "scale": 0.5, "life": true}), "整張背景開 life 會被抓到")
 	check(not StageLibrary.life_covers_stage({"path": scene_art, "source_width": 1280, "scale": 0.5}), "沒開 life 的背景沒有問題")
 	check(not StageLibrary.life_covers_stage({"path": scene_art, "source_width": 1280, "scale": 0.1, "life": true}), "小面積的層可以開 life")
-	for stage_id in ["ch1_pawnshop_front", "ch1_dawn_noodle_stall", "ch1_revival_room", "rainy_harbor", "elevator_rise"]:
+	for stage_id in ["ch1_pawnshop_shop", "ch1_dawn_noodle_stall", "ch1_revival_room", "rainy_harbor", "elevator_rise"]:
 		check(StageLibrary.validate(StringName(stage_id)).is_empty(), "舞台 %s 通過檢查：%s" % [stage_id, StageLibrary.validate(StringName(stage_id))])
 	_test_stage_lighting_rules()
 	_test_stage_floor_range()
@@ -668,44 +668,44 @@ func _test_stage_lighting_rules() -> void:
 	check(stage._ambient != null and stage._local_lights.size() >= 1, "屋頂舞台套上光照表的環境光與主光")
 	stage.free()
 	# 負面：主光搬到另一側、換成別的顏色、拿掉環境光，各自要被指出。
-	var entry: Dictionary = (table["ch1_pawnshop_front"] as Dictionary).duplicate(true)
-	var saved: Variant = table["ch1_pawnshop_front"]
+	var entry: Dictionary = (table["ch1_pawnshop_shop"] as Dictionary).duplicate(true)
+	var saved: Variant = table["ch1_pawnshop_shop"]
 	var flipped := entry.duplicate(true)
 	flipped["lights"][0]["pos"] = [-200, 400]
-	table["ch1_pawnshop_front"] = flipped
-	check(StageLibrary.lighting_consistency_problem(&"ch1_pawnshop_front", Vector2(320, 250)).contains("方向"), "主光放到和畫裡燈泡相反的一側會被指出")
+	table["ch1_pawnshop_shop"] = flipped
+	check(StageLibrary.lighting_consistency_problem(&"ch1_pawnshop_shop", Vector2(320, 250)).contains("方向"), "主光放到和畫裡燈泡相反的一側會被指出")
 	var recolored := entry.duplicate(true)
 	recolored["lights"][0]["color"] = "#4f8dff"
-	table["ch1_pawnshop_front"] = recolored
-	check(StageLibrary.lighting_consistency_problem(&"ch1_pawnshop_front", Vector2(320, 250)).contains("顏色"), "暖色燈泡的舞台用藍色主光會被指出")
+	table["ch1_pawnshop_shop"] = recolored
+	check(StageLibrary.lighting_consistency_problem(&"ch1_pawnshop_shop", Vector2(320, 250)).contains("顏色"), "暖色燈泡的舞台用藍色主光會被指出")
 	var unlit := entry.duplicate(true)
 	unlit.erase("ambient")
-	table["ch1_pawnshop_front"] = unlit
-	check(StageLibrary.lighting_consistency_problem(&"ch1_pawnshop_front", Vector2(320, 250)).contains("環境光"), "有演員的舞台沒有環境光會被指出")
-	var scene := {"steps": [{"do": "scene", "id": "ch1_pawnshop_front"}, {"do": "actor", "id": "rin", "kind": "rin", "pos": [320, 348]}]}
+	table["ch1_pawnshop_shop"] = unlit
+	check(StageLibrary.lighting_consistency_problem(&"ch1_pawnshop_shop", Vector2(320, 250)).contains("環境光"), "有演員的舞台沒有環境光會被指出")
+	var scene := {"steps": [{"do": "scene", "id": "ch1_pawnshop_shop"}, {"do": "actor", "id": "rin", "kind": "rin", "pos": [320, 292]}]}
 	check("
 ".join(CutsceneChecker.validate("unlit_stage", scene, _speakers())).contains("環境光"), "過場檢查指出有演員的舞台沒有光")
-	table["ch1_pawnshop_front"] = saved
-	check(StageLibrary.lighting_consistency_problem(&"ch1_pawnshop_front", Vector2(320, 250)).is_empty(), "還原後通過")
+	table["ch1_pawnshop_shop"] = saved
+	check(StageLibrary.lighting_consistency_problem(&"ch1_pawnshop_shop", Vector2(320, 250)).is_empty(), "還原後通過")
 
 
 ## NE-503：夾在演員之間的家具（櫃台前緣）和演員用同一組圖層時要被指出；不同組（一前一後）通過。
 func _test_actor_slot_furniture() -> void:
-	var front := {"do": "scene", "id": "ch1_pawnshop_front", "props": {"shop_counter_front": {"visible": true}}}
-	var ok := {"steps": [front, {"do": "actor", "id": "k", "kind": "old_k", "pos": [175, 348], "layer": 0},
-			{"do": "actor", "id": "rin", "kind": "rin", "pos": [320, 348], "layer": 2}]}
+	var front := {"do": "scene", "id": "ch1_pawnshop_shop", "props": {}}
+	var ok := {"steps": [front, {"do": "actor", "id": "k", "kind": "old_k", "pos": [175, 292], "layer": 0},
+			{"do": "actor", "id": "rin", "kind": "rin", "pos": [320, 292], "layer": 2}]}
 	check(not "
 ".join(CutsceneChecker.validate("slot_ok", ok, _speakers())).contains("同一組圖層"), "老K在櫃台後（第 0 組）、凜在櫃台前（第 2 組）通過")
-	var clash := {"steps": [front, {"do": "actor", "id": "k", "kind": "old_k", "pos": [175, 348], "layer": 0},
-			{"do": "actor", "id": "rin", "kind": "rin", "pos": [320, 348]}]}
+	var clash := {"steps": [front, {"do": "actor", "id": "k", "kind": "old_k", "pos": [175, 292], "layer": 0},
+			{"do": "actor", "id": "rin", "kind": "rin", "pos": [320, 292]}]}
 	check("
 ".join(CutsceneChecker.validate("slot_clash", clash, _speakers())).contains("同一組圖層"), "沒指定 layer 的第二個演員落在櫃台那一組，會被指出")
-	var hidden := {"steps": [{"do": "scene", "id": "ch1_pawnshop_front"}, {"do": "actor", "id": "k", "kind": "old_k", "pos": [175, 348]},
-			{"do": "actor", "id": "rin", "kind": "rin", "pos": [320, 348]}]}
+	var hidden := {"steps": [{"do": "scene", "id": "ch1_pawnshop_shop", "props": {"shop_counter": {"visible": false}}}, {"do": "actor", "id": "k", "kind": "old_k", "pos": [175, 292]},
+			{"do": "actor", "id": "rin", "kind": "rin", "pos": [320, 292]}]}
 	check(not "
 ".join(CutsceneChecker.validate("slot_hidden", hidden, _speakers())).contains("同一組圖層"), "櫃台前緣沒顯示的段落不受影響")
-	var stage := StageLibrary.build(&"ch1_pawnshop_front")
-	var counter := stage.prop_node("shop_counter_front")
+	var stage := StageLibrary.build(&"ch1_pawnshop_shop")
+	var counter := stage.prop_node("shop_counter")
 	check(counter != null and counter.get_parent() == stage.actors and counter.z_index == WorldLayers.stage_actor_z(1), "櫃台前緣畫在演員之間（第 1 組）")
 	stage.free()
 

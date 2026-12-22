@@ -1,83 +1,80 @@
-"""第三章早飯（C00）與晚飯（C22）在當舖廚房餐桌的演出（NE-502）。
+"""第三章早飯（C00）與晚飯（C22）在當舖廚房餐桌的演出（NE-502；NE-575 改演在關卡的廚房）。
 
 劇本（design/13-story-v2/SCRIPT_CH03.md）：早飯「老K把飯往桌中推」「凜坐在有靠背的椅上」「老K把壺蓋轉正」；
 晚飯「老K拿布擦她椅背」「揭留飯蓋」「端碗坐下」「把壺蓋放正」「兩人各有動作後，老K走到門邊再問一次」。
-台詞不在這裡改，這裡只排站位、坐姿與手和道具的接觸。劇本的雨具桶沒有做：廚房立繪唯一的空牆在後門右邊的暗處，
-放在那裡整段動作會落在畫面邊緣的黑暗裡；第二次問傘改成老K走到後門邊、手搭門框再問。
+台詞不在這裡改，這裡只排站位、坐姿與手和道具的接觸。
 
-量自廚房立繪（舞台座標）：近側餐椅座面 y≈238、x 165～221，椅背立柱在 x≈163；對面餐椅座面 y≈238、x 330～386；
-桌面 y≈190.75、x 200～350，桌上畫好的馬克杯在 x 280～300；後門 x 531～606。
-坐姿的骨盆最低點落在座面上（場景檢查的坐姿規則）：凜縮放 3.9、seat_sag 0.495；老K的外套骨盆垂得較低，seat_sag 0.30。
-站位取 tools/s13_contact_probe.tscn --queries 量出的「手搆得到」範圍中間。
+廚房、餐桌和椅子的位置在 kitchen_level.py（和第三章的關卡同一組擺設、同一套燈，早飯晚飯都照關卡現在的樣子）。
+凜坐左邊的椅子、面向右；老K推碗和扶壺蓋時站在桌子後面，早飯坐右邊的椅子。廚房只有左邊通店面的門洞，
+所以凜從左邊進出，老K第二次問傘時走到那裡、手扶著門邊，凜背對著他坐。
+站位取 tools/s13_contact_probe.tscn --queries 量出的「手搆得到」範圍；坐深用 seat_contact_scan 量。
 """
 from __future__ import annotations
 
-import kitchen_staging as K
+from math import pi
+
+import kitchen_level as L
 from build_ch1_story import actor, face, move, pose, say, stage, wait
+from stage_model import standing_shot
 
-STAGE = "ch1_pawnshop_kitchen"
-MORNING_STAGE = "ch3_pawnshop_kitchen_morning"  # C00 週日早飯（BG-118）；晚飯 C22 留在夜裡
-FLOOR = 304
-RIN_SCALE, K_SCALE = 3.9, 4.0
-RIN_SEAT_X = 181          # 面向右坐：臀部後緣靠到椅背前緣 x 168（seat_contact_scan 量）
-RIN_SAG = 0.495
-K_SEAT_X = 358            # 面向左坐在對面的椅子、背靠椅背前緣 x 384；扶得到壺蓋（坐著 244～372）
-K_PUSH_X = 275            # 推碗時站在桌邊：碗從 300 推到凜面前，兩端都搆得到
-K_SAG = 0.305   # seat_contact_scan --solve 0.310
-K_TABLE_X = 360           # 晚飯站在桌子右端外（不和桌腳疊在一起），扶得到壺蓋（248～369）
-K_CHAIR_X = 150           # 椅背左邊擦椅背（145～197）
-K_CLEAR_X = 374           # 桌子右端外、和桌腳完全不重疊：從這裡繞到桌子後面或前面
-WALK_FLOOR = K.WALK_FLOOR
-# 圖層：坐在桌邊的人在桌子（K.TABLE_SLOT）後面，站著、走過去的人在前面。兩人各坐一頭、不會重疊，共用後面那一組
-K_BEHIND = RIN_BEHIND = K.TABLE_SLOT - 1
-K_BEFORE, RIN_BEFORE = K.TABLE_SLOT + 1, K.TABLE_SLOT + 2
-K_DOOR_X = 575            # 站在後門口，手搭右邊門框（約 559～653）
-RIN_TABLE_X = 240         # 站在桌前揭蓋、放蓋（194～252）
-SHOT = (320, 240, 0.78)  # 同時容得下桌前那條線的腳和站著的凜的頭頂
+STAGE = "ch3_pawnshop_kitchen"
+KITCHEN = L.Kitchen("ch3_kitchen")
+FLOOR = L.FLOOR
+RIN_SEAT_X, RIN_SAG = 204, 0.531
+K_SEAT_X, K_SAG = 306, 0.34
+K_PUSH_X = 268            # 站在桌子後面彎腰推碗，推的起點和終點都搆得到
+K_TABLE_X = 296           # 站在桌子後面、水壺旁邊
+K_CHAIR_X = 172           # 椅子左邊，擦椅背
+K_DOOR_X = -104           # 通店面的門洞旁邊
+RIN_IN_X, RIN_DOOR_X = -20, 104
+SHOT = standing_shot(FLOOR, 230, 1.5)
+SHOT_DOOR = standing_shot(FLOOR, 78, 1.5)   # 再往左就拍到照片外面
 SIT_REASON = "在當舖廚房的餐桌吃飯，坐在有靠背的餐椅上。"
-SIT_SUPPORT = "近側餐椅座面 y=238、x 165～221，背靠椅背；雙腳落在廚房地板 y=304。"
+SIT_SUPPORT = "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
 K_SIT_REASON = "早飯和凜隔著餐桌坐。"
-K_SIT_SUPPORT = "對面餐椅座面 y=238、x 330～386，背靠椅背；雙腳落在廚房地板 y=304。"
+K_SIT_SUPPORT = "右邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+STOOP = dict(pose_reason="彎腰把碗推過桌子。", pose_support="兩腳踩著廚房地板。")
+RIN_PALM, K_PALM = [73, 40], [64, 39]
 
-BOWL_PIVOT, COVER_PIVOT = [139, 157], [139, 8]   # 碗 278×158：碗底與碗口
-BOWL_RIM_LEFT = [22, 42]
-BOWL_RIM_RIGHT = [256, 42]
-COVER_FOOT = [139, 140]   # 倒扣的碗轉了 180 度後，碗底圈在最上面
-DOOR_FRAME = [604, 180]
-BOWL_FAR = [K.BOWL_POS[0] + 54, K.BOWL_POS[1]]   # 碗原本在桌子中間偏老K那側（馬克杯前）
-BREAKFAST_BOWL = list(K.BOWL_POS)                 # 推到凜面前
-
-
-def _at(pos, pivot, point, scale, flipped=False):
-    """道具來源像素 point 在舞台上的位置（支點在 pos；flipped＝轉了 180 度）。"""
-    dx, dy = (point[0] - pivot[0]) * scale, (point[1] - pivot[1]) * scale
-    if flipped:
-        dx, dy = -dx, -dy
-    return [round(pos[0] + dx, 2), round(pos[1] + dy, 2)]
+BOWL_POS = [237.0, L.TABLE_TOP]                   # 凜面前
+BOWL_FAR = [262.0, L.TABLE_TOP + 1.5]             # 推過來之前：桌子中間，菜盤前面
+COVER_REST = [224.0, L.TABLE_TOP + 0.5]           # 蓋子拿下來，口朝下放在桌邊
+KETTLE_POS = [288.0, L.TABLE_TOP]                 # 桌子右端
+CHAIR_BACK = [186.0, 226.0]
+DOOR_FRAME = [-123.0, 222.0]
+CHEST = [226.0, 222.0]                            # 端碗到胸前
 
 
-def _cover_on(bowl):
-    return [bowl[0], round(bowl[1] - 150 * K.BOWL_SCALE, 2)]
+def _reach(who, to, *, prop=None, angle=pi / 2, time=.35, hand="front"):
+    step = dict(do="reach", id=who, hand=hand, time=time, contact=RIN_PALM if who == "rin" else K_PALM, angle=angle, to=list(to))
+    return step | (dict(space="prop", prop=prop) if prop else dict(space="stage"))
 
 
-def _scene(props, cast, opening, morning=False):
-    x, y, zoom = SHOT
-    # 早上的廚房不在 build_ch1_story.FLOOR 表裡，腳底直接給（取桌前那條線，走過去時腳才不會被對話框蓋住），早晚的鏡頭才一樣
-    first = stage(MORNING_STAGE if morning else STAGE, x=x, y=y, zoom=zoom, fade_in=1.0 if opening else 0.25, feet=WALK_FLOOR)
+def _release(who, hand="front"):
+    return dict(do="reach", id=who, hand=hand, release=True, time=.25)
+
+
+def _at(pos, pivot, point, flipped=False):
+    """碗的貼圖像素 point 在舞台上的位置（支點在 pos；flipped＝倒扣）。"""
+    s = -L.BOWL_SCALE if flipped else L.BOWL_SCALE
+    return [round(pos[0] + (point[0] - pivot[0]) * s, 2), round(pos[1] + (point[1] - pivot[1]) * s, 2)]
+
+
+def _scene(props, cast, opening, shot=SHOT):
+    x, y, zoom = shot
+    first = stage(STAGE, x=x, y=y, zoom=zoom, fade_in=1.0 if opening else 0.25, feet=FLOOR)
     first["props"] = props
     return [first, *cast]
 
 
 def _rin(x=RIN_SEAT_X, facing=1, seated=True):
     extra = dict(pose="sit", pose_reason=SIT_REASON, pose_support=SIT_SUPPORT) if seated else {}
-    return actor("rin", "rin", x, FLOOR, facing=facing, scale=RIN_SCALE, speaker="rin", weapon="", seat_sag=RIN_SAG,
-                 **extra) | {"layer": RIN_BEHIND if seated else RIN_BEFORE}
+    return actor("rin", "rin", x, FLOOR, facing=facing, scale=L.SCALE, speaker="rin", weapon="", seat_sag=RIN_SAG, **extra) | {"layer": 1}
 
 
 def _k(x, facing, seated=False):
     extra = dict(pose="sit", pose_reason=K_SIT_REASON, pose_support=K_SIT_SUPPORT) if seated else {}
-    return actor("k", "old_k", x, FLOOR, facing=facing, scale=K_SCALE, speaker="old_k", weapon="", seat_sag=K_SAG,
-                 **extra) | {"layer": K_BEHIND if seated else K_BEFORE}
+    return actor("k", "old_k", x, FLOOR, facing=facing, scale=L.SCALE, speaker="old_k", weapon="", seat_sag=K_SAG, **extra) | {"layer": 0}
 
 
 def _play(items):
@@ -95,130 +92,146 @@ def _play(items):
     return out
 
 
-def _meal_props(bowl, cover, lid=0.0):
-    props = {"kettle": {"pos": list(K.MEAL_KETTLE_POS)}, "meal_bowl": {"visible": True, "pos": list(bowl)},
-             "table_front": {"visible": True}}
-    if cover:
-        props["meal_cover"] = {"visible": True, "pos": cover}
+def _meal_props(bowl, cover=None, lid=0.0):
+    props = {"meal_bowl": {"pos": list(bowl)}, "meal_cover": {"visible": cover is not None, "pos": cover or list(COVER_REST)}}
     if lid:
         props["kettle_lid"] = {"angle": lid}
     return props
 
 
 def _push_bowl():
-    """老K站在桌邊把飯碗往凜那邊推：手扣碗的右緣，碗滑到凜面前，手跟著碗走。"""
+    """老K站在桌子後面彎腰，手扣著碗的右緣把飯碗推到凜面前，手跟著碗走。"""
     return [
-        K.reach("k", "front", "meal_bowl", BOWL_RIM_RIGHT, angle=1.13, time=.4),
-        dict(do="prop_move", id="meal_bowl", to=list(BREAKFAST_BOWL), time=.6, wait=False, ease="linear"),
-        K.reach("k", "front", space="stage", to=_at(BREAKFAST_BOWL, BOWL_PIVOT, BOWL_RIM_RIGHT, K.BOWL_SCALE), angle=1.13, time=.6),
-        K.release("k", "front"),
+        pose("k", "stoop", **STOOP), wait(.6),
+        _reach("k", L.BOWL_RIM_RIGHT, prop="meal_bowl", angle=1.1, time=.4),
+        dict(do="prop_move", id="meal_bowl", to=list(BOWL_POS), time=.7, wait=True),
+        _release("k"), pose("k", "idle"), wait(.3),
     ]
 
 
 def _straighten_lid():
     return [
-        K.reach("k", "back", "kettle_lid", K.LID_GRIP, angle=0.63),
+        _reach("k", L.LID_GRIP, prop="kettle_lid", angle=1.1),
         dict(do="prop_move", id="kettle_lid", angle=0, time=.35),
-        K.release("k", "back"),
+        _release("k"),
     ]
 
 
 def _eat(bowl):
     """坐著端起碗到胸前吃一口，再放回原處。"""
-    rest = _at(bowl, BOWL_PIVOT, BOWL_RIM_LEFT, K.BOWL_SCALE)
+    rest = _at(bowl, L.BOWL_PIVOT, L.BOWL_RIM_LEFT)
     return [
-        K.reach("rin", "front", "meal_bowl", BOWL_RIM_LEFT, angle=0.0, time=.35),
-        dict(do="prop_hold", id="meal_bowl", actor="rin", hand="front", point=BOWL_RIM_LEFT),
-        K.reach("rin", "front", space="stage", to=[rest[0] - 6, rest[1] - 22], angle=-0.2, time=.4),
+        _reach("rin", L.BOWL_RIM_LEFT, prop="meal_bowl", angle=.6),
+        dict(do="prop_hold", id="meal_bowl", actor="rin", hand="front", point=L.BOWL_RIM_LEFT, follow_rotation=False),
+        _reach("rin", CHEST, angle=-.2, time=.4),
         wait(.5),
-        K.reach("rin", "front", space="stage", to=rest, angle=0.0, time=.35),
+        _reach("rin", rest, angle=.6),
         dict(do="prop_release", id="meal_bowl"),
-        K.release("rin", "front"),
+        _release("rin"),
     ]
+
+
+def _uncover():
+    """凜把倒扣的碗拿下來，放在桌邊。"""
+    return [
+        _reach("rin", L.BOWL_FOOT, prop="meal_cover", angle=.9),
+        dict(do="prop_hold", id="meal_cover", actor="rin", hand="front", point=L.BOWL_FOOT, follow_rotation=False),
+        _reach("rin", _at([COVER_REST[0], COVER_REST[1] - 12], L.COVER_PIVOT, L.BOWL_FOOT, flipped=True), angle=1.0, time=.3),
+        _reach("rin", _at(COVER_REST, L.COVER_PIVOT, L.BOWL_FOOT, flipped=True), angle=1.2, time=.3),
+        dict(do="prop_release", id="meal_cover"),
+        _release("rin"),
+    ]
+
+
+def _sit(who):
+    reason, support = (SIT_REASON, SIT_SUPPORT) if who == "rin" else (K_SIT_REASON, K_SIT_SUPPORT)
+    return pose(who, "sit", pose_reason=reason, pose_support=support)
+
+
+def _camera(shot, time):
+    return dict(do="camera", pos=[shot[0], shot[1]], zoom=shot[2], time=time, wait=False)
 
 
 # ---------------------------------------------------------------- C00 早飯
 def breakfast(lines):
-    """老K站在桌邊把碗推到凜面前，再走回對面的椅子坐下；凜靠著椅背坐、端碗吃一口。"""
+    """老K站在桌子後面把碗推到凜面前，再繞到右邊的椅子坐下；凜靠著椅背坐、端碗吃一口。"""
     l = list(lines)
-    return _scene(_meal_props(BOWL_FAR, None), [_rin(), _k(K_PUSH_X, -1)], True, morning=True) + _play([
+    return _scene(_meal_props(BOWL_FAR), [_rin(), _k(K_PUSH_X, -1)], True) + _play([
         wait(.4), _push_bowl(), l[0],
-        move("k", K_CLEAR_X, FLOOR, t=1.1, wait_for=True, then="idle"),
-        move("k", K_SEAT_X, FLOOR, t=.5, wait_for=True, then="idle") | {"layer": K_BEHIND},
-        pose("k", "sit", pose_reason=K_SIT_REASON, pose_support=K_SIT_SUPPORT),
-        _eat(BREAKFAST_BOWL), l[1], *l[2:],
+        move("k", K_SEAT_X, FLOOR, t=.8, wait_for=True, then="idle"), face("k", -1), _sit("k"),
+        _eat(BOWL_POS), l[1], *l[2:],
     ])
 
 
+def _both_seated(lid=0.0):
+    return _scene(_meal_props(BOWL_POS, lid=lid), [_rin(), _k(K_SEAT_X, -1, seated=True)], False)
+
+
 def breakfast_seated(lines):
-    return _scene(_meal_props(BREAKFAST_BOWL, None), [_rin(), _k(K_SEAT_X, -1, seated=True)], False, morning=True) + _play(list(lines))
+    return _both_seated() + _play(list(lines))
 
 
 def breakfast_ask(lines):
     """凜問「你去過上面？」，老K先把歪掉的壺蓋轉正才回答。"""
     l = list(lines)
-    return _scene(_meal_props(BREAKFAST_BOWL, None, lid=0.22), [_rin(), _k(K_SEAT_X, -1, seated=True)], False, morning=True) + _play([
-        l[0], _straighten_lid(), *l[1:]])
+    return _both_seated(lid=0.22) + _play([l[0], _straighten_lid(), *l[1:]])
 
 
 def breakfast_go(lines):
-    """燈的通訊後凜起身往後門走；老K也站起來送她。"""
+    """燈的通訊後凜起身往店面那頭走；老K也站起來送她。"""
     l = list(lines)
-    return _scene(_meal_props(BREAKFAST_BOWL, None), [_rin(), _k(K_SEAT_X, -1, seated=True)], False, morning=True) + _play([
-        # 站穩了、身體離開桌腳，才從桌子前面走過去；老K在桌子後面站起來
-        l[0], pose("rin", "idle"), wait(1.1), l[1], pose("k", "idle"), wait(.4),
-        move("rin", 470, WALK_FLOOR, t=2.2, wait_for=True, then="idle") | {"layer": RIN_BEFORE, "ground_follows": True}, face("rin", -1), l[2],
+    return _both_seated() + _play([
+        l[0], pose("rin", "idle"), wait(.5), l[1], pose("k", "idle"),
+        _camera((190, SHOT[1], SHOT[2]), 1.4),
+        move("rin", RIN_DOOR_X, FLOOR, t=1.2, wait_for=True, then="idle"), face("rin", 1), l[2],
     ])
 
 
 # ---------------------------------------------------------------- C22 晚飯
 def supper_door(lines):
-    """凜從後門進來；老K在椅背後擦椅背問第一次傘；凜在桌前揭開倒扣的碗，坐下端碗；老K把壺蓋放正再問診所。"""
+    """凜從店面那頭進來；老K在擦她的椅背，抬頭問第一次傘；他繞到桌子後面，她坐下揭開倒扣的碗、端碗吃一口；老K把壺蓋放正再問診所。"""
     l = list(lines)
-    chair_back = [163, 196]
-    cover_rest_grip = _at(K.COVER_REST, COVER_PIVOT, COVER_FOOT, K.COVER_SCALE, flipped=True)
-    return _scene(_meal_props(K.BOWL_POS, _cover_on(K.BOWL_POS), lid=0.22), [_k(K_CHAIR_X, 1), _rin(575, -1, seated=False)], True) + _play([
-        move("rin", RIN_TABLE_X, FLOOR, t=2.0, wait_for=False, then="idle"),
-        K.reach("k", "front", space="stage", to=chair_back, angle=1.38, time=.4),
-        K.reach("k", "front", space="stage", to=[chair_back[0], chair_back[1] - 8], angle=1.38, time=.5),
-        l[0],
-        K.reach("k", "front", space="stage", to=chair_back, angle=1.38, time=.5),
-        l[1],
-        K.release("k", "front"),
-        move("k", K_TABLE_X, FLOOR, t=1.8, wait_for=False, then="idle"),
-        K.reach("rin", "front", "meal_cover", COVER_FOOT, angle=0.88, time=.35),
-        dict(do="prop_hold", id="meal_cover", actor="rin", hand="front", point=COVER_FOOT),
-        K.reach("rin", "front", space="stage", to=cover_rest_grip, angle=1.38, time=.5),
-        dict(do="prop_release", id="meal_cover"),
-        K.release("rin", "front"),
-        face("k", -1), face("rin", 1),   # 說話前先轉向他（他已經繞到桌子另一頭）
+    return _scene(_meal_props(BOWL_POS, L.cover_on(BOWL_POS), lid=0.22), [_k(K_CHAIR_X, 1), _rin(RIN_IN_X, 1, seated=False)], True) + _play([
+        move("rin", RIN_DOOR_X, FLOOR, t=1.5, wait_for=False, then="idle"),
+        _reach("k", CHAIR_BACK, angle=1.3, time=.4),
+        _reach("k", [CHAIR_BACK[0], CHAIR_BACK[1] - 5], angle=1.3, time=.5),
+        _reach("k", CHAIR_BACK, angle=1.3, time=.5),
+        _release("k"), face("k", -1),
+        l[0], l[1],
+        face("k", 1), move("k", K_TABLE_X, FLOOR, t=1.4, wait_for=False, then="idle"),
+        wait(.5),
+        move("rin", RIN_SEAT_X, FLOOR, t=1.1, wait_for=True, then="idle"), face("k", -1),
         l[2], l[3],
-        move("rin", RIN_SEAT_X, FLOOR, t=.9, wait_for=True, then="idle"),
-        face("rin", 1),
-        pose("rin", "sit", pose_reason=SIT_REASON, pose_support=SIT_SUPPORT) | {"layer": RIN_BEHIND}, wait(.5),
-        _eat(K.BOWL_POS),
+        _sit("rin"), wait(.5),
+        _uncover(), _eat(BOWL_POS),
         _straighten_lid(),
         l[4], l[5], l[6], l[7],
     ])
 
 
-def supper_seated(lines, k_x=K_TABLE_X):
-    return _scene(_meal_props(K.BOWL_POS, list(K.COVER_REST)), [_rin(), _k(k_x, -1)], False) + _play(list(lines))
+def supper_seated(lines):
+    return _scene(_meal_props(BOWL_POS, list(COVER_REST)), [_rin(), _k(K_TABLE_X, -1)], False) + _play(list(lines))
 
 
 def supper_second(lines):
-    """兩人各有動作之後，老K走到後門口看一眼外面，手搭著門框回頭再問一次；說「好」時手還搭在門框上。"""
+    """兩人各有動作之後，老K走到通店面的門洞看一眼外面，手扶著門邊再問一次；凜背對著他坐，沒有回頭。"""
     l = list(lines)
-    return _scene(_meal_props(K.BOWL_POS, list(K.COVER_REST)), [_rin(), _k(K_TABLE_X, -1)], False) + _play([
-        move("k", K_DOOR_X, FLOOR, t=1.6, wait_for=True, then="idle"),
-        face("k", 1), K.reach("k", "front", space="stage", to=DOOR_FRAME, angle=0.88, time=.4), wait(.6),
-        K.release("k", "front"), face("k", -1),
+    return _scene(_meal_props(BOWL_POS, list(COVER_REST)), [_rin(), _k(K_TABLE_X, -1)], False) + _play([
+        _camera(SHOT_DOOR, 3.0),
+        move("k", K_DOOR_X, FLOOR, t=3.3, wait_for=True, then="idle"),
+        _reach("k", DOOR_FRAME, angle=.9, time=.4), wait(.6),
+        _release("k"), face("k", 1),
         l[0], l[1], l[2],
-        face("k", 1), K.reach("k", "front", space="stage", to=DOOR_FRAME, angle=0.88, time=.4),
+        face("k", -1), _reach("k", DOOR_FRAME, angle=.9, time=.4),
         l[3],
-        K.release("k", "front"), face("k", -1),
+        _release("k"), face("k", 1),
     ])
 
 
 def supper_note(lines):
-    return supper_seated(lines, k_x=K_DOOR_X)
+    return _scene(_meal_props(BOWL_POS, list(COVER_REST)), [_rin(), _k(K_DOOR_X, 1)], False, shot=SHOT_DOOR) + _play(list(lines))
+
+
+def definition():
+    layers = [*KITCHEN.layers(), *KITCHEN.kettle(KETTLE_POS), *L.Kitchen.bowls(BOWL_POS, L.cover_on(BOWL_POS))]
+    return L.kitchen_stage(STAGE, layers, dict(x=SHOT[0], y=SHOT[1], zoom=SHOT[2])).definition()

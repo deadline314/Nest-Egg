@@ -1,0 +1,220 @@
+{
+ "camera": {
+  "pos": [
+   650,
+   256.5
+  ],
+  "zoom": 1.4
+ },
+ "floor": 292,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#0c0a0a",
+   "bottom": "#0c0a0a",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/stages/ch1_pawnshop_shop.webp",
+   "pos": [
+    18.0,
+    -148.0
+   ],
+   "scale": 0.5833,
+   "filter": "linear",
+   "source_width": 1536
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__counter_register.png",
+   "pos": [
+    90.0,
+    220.0
+   ],
+   "scale": 0.3333,
+   "filter": "linear",
+   "source_width": 630,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置",
+   "id": "shop_counter",
+   "actor_slot": 1
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__locked_ledger_box.png",
+   "pos": [
+    122.0,
+    225.0
+   ],
+   "scale": 0.1249,
+   "filter": "linear",
+   "source_width": 477,
+   "support": "放在那張桌子上，和關卡同一個位置",
+   "actor_slot": 1
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__pawn_sign.png",
+   "pos": [
+    116.0,
+    78.0
+   ],
+   "scale": 0.25,
+   "filter": "linear",
+   "source_width": 556,
+   "glow": true,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__arms_workbench.png",
+   "pos": [
+    378.0,
+    229.0
+   ],
+   "scale": 0.3329,
+   "filter": "linear",
+   "source_width": 304,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/radio_workbench/radio_workbench__pegboard_tools.png",
+   "pos": [
+    410.0,
+    115.2
+   ],
+   "scale": 0.181,
+   "filter": "linear",
+   "source_width": 442,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png",
+   "pos": [
+    538.0,
+    91.0
+   ],
+   "scale": 0.3333,
+   "filter": "linear",
+   "source_width": 555,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__leak_bucket.png",
+   "pos": [
+    570.0,
+    247.2
+   ],
+   "scale": 0.1774,
+   "filter": "linear",
+   "source_width": 124,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__crate_pile.png",
+   "pos": [
+    698.0,
+    226.0
+   ],
+   "scale": 0.333,
+   "filter": "linear",
+   "source_width": 182,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "id": "shop_leaning_umbrella",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__closed_umbrella.png",
+   "pivot": [
+    51.0,
+    322.0
+   ],
+   "pos": [
+    646,
+    282.6
+   ],
+   "scale": 0.16665,
+   "source_width": 109,
+   "filter": "linear",
+   "support": "傘尖插在傘桶裡"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand.png",
+   "pos": [
+    634.0,
+    232.0
+   ],
+   "scale": 0.2483,
+   "filter": "linear",
+   "source_width": 120,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "id": "front_door_frame",
+   "path": "res://art/environment/scene_props/door_parts/door_parts__wood_frame.png",
+   "pos": [
+    778.0,
+    156.0
+   ],
+   "scale": 0.2,
+   "source_width": 320,
+   "filter": "linear",
+   "support": "店的前門，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "id": "front_door",
+   "path": "res://art/environment/scene_props/door_parts/door_parts__wood_leaf.png",
+   "pos": [
+    787.2,
+    171.2
+   ],
+   "scale": 0.2,
+   "source_width": 224,
+   "filter": "linear",
+   "actor_slot": 3,
+   "support": "前門的門板"
+  },
+  {
+   "kind": "sprite",
+   "id": "rin_notebook",
+   "path": "res://art/environment/scene_props/rin_notebook/rin_notebook__closed.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.1,
+   "source_width": 120,
+   "filter": "linear",
+   "visible": false,
+   "depth": "front",
+   "states": {
+    "open": {
+     "path": "res://art/environment/scene_props/rin_notebook/rin_notebook__open.png"
+    }
+   },
+   "support": "凜手上"
+  }
+ ],
+ "furniture": [
+  {
+   "id": "counter_edge",
+   "kind": "counter",
+   "rect": [
+    90.0,
+    252.0,
+    210.0,
+    40.0
+   ],
+   "exempt": "當舖矮櫃台的桌面；照關卡同一個大小（約 0.34H），上面還有收銀機和檯燈"
+  }
+ ]
+}

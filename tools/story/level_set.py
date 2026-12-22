@@ -6,10 +6,13 @@
 from __future__ import annotations
 
 import json
+import re
+from pathlib import Path
 
-from ch2_stages import PROP_ART, ROOT, _res_path, prop_layer, prop_size
+from stage_model import PROP_ART, ROOT, _res_path, prop_layer, prop_size
 
 TILE = 16
+HUNG = {"wall": "釘在牆上", "ceiling": "吊在天花板上"}
 PLATE_WIDTH = 1536.0     # 舞台裡照片的登記寬度（同場景立繪）
 
 
@@ -18,8 +21,7 @@ class LevelSet:
 
     def __init__(self, level: str, *, floor: float, scale: float, anchor: str, anchor_x: float, centered: bool = False) -> None:
         self.plate = json.loads((ROOT / "data/cutscene/stage_plates.json").read_text(encoding="utf-8"))["plates"][level]
-        layout = ROOT / f"data/levels/{self.plate['level']}_map.json"
-        self.props = json.loads(layout.read_text(encoding="utf-8"))["props"]
+        self.props = json.loads(self._layout().read_text(encoding="utf-8"))["props"]
         self.floor, self.scale, self.origin = floor, scale, 0.0
         found = [prop for prop in self.props if prop["id"] == anchor]
         if len(found) != 1:
@@ -27,9 +29,23 @@ class LevelSet:
         offset = self._size(anchor)[0] / 2 if centered else 0.0
         self.origin = self._left(found[0]) + offset - anchor_x / scale
 
+    def _layout(self) -> Path:
+        """那一區的地圖檔；同一個空間的不同時段共用一份（例如第一章的當舖和天亮），所以照關卡寫的路徑讀。"""
+        level = ROOT / f"data/levels/{self.plate['level']}.tres"
+        found = re.search(r'^layout_path = "res://([^"]+)"', level.read_text(encoding="utf-8"), re.M)
+        if not found:
+            raise ValueError(f"{level}：沒有 layout_path，不知道擺設在哪一份地圖檔")
+        return ROOT / found[1]
+
     @staticmethod
     def _size(ident: str) -> tuple[float, float]:
         return prop_size(ident.split("__")[0], ident)
+
+    def _hung_bottom(self, prop: dict) -> float:
+        """掛著或站在高層走道的擺設底邊在關卡的 y（和 PropPlacement 同一套：吊在天花板的從天花板往下量）。"""
+        if prop.get("support") == "ceiling" and "ceiling_row" in prop:
+            return prop["ceiling_row"] * TILE + self._size(prop["id"])[1]
+        return (prop["y"] + 1) * TILE
 
     @staticmethod
     def _left(prop: dict) -> float:
@@ -47,20 +63,21 @@ class LevelSet:
         raise ValueError(f"{self.plate['level']}：第 {column} 欄沒有擺設 {ident}")
 
     def layers(self, plate_top: float, walls: bool = False) -> list[dict]:
-        """背景照片（上緣放在 plate_top）和照片範圍裡站在地上的每件擺設；walls＝掛在牆上的（窗、扶手、層架）也放。"""
+        """背景照片（上緣放在 plate_top）和照片範圍裡站在地上的每件擺設；walls＝掛在牆上的（窗、扶手、層架）和吊在天花板的也放。"""
         left, plate_y, width, _ = self.plate["rect"]
         out = [{"kind": "sprite", "path": self.plate["path"], "pos": [self.x(left), plate_top],
                 "scale": round(width * self.scale / PLATE_WIDTH, 4), "filter": "linear", "source_width": int(PLATE_WIDTH)}]
         for prop in self.props:
             start = self._left(prop)
-            hung = walls and prop.get("support") == "wall"
-            if not (prop.get("ground") or hung) or start >= left + width or start + self._size(prop["id"])[0] <= left:
+            hung = walls and prop.get("support") in HUNG
+            deck = not prop.get("ground") and "support" not in prop   # 站在高一層的走道上：地圖直接寫它站的那一列
+            if not (prop.get("ground") or deck or hung) or start >= left + width or start + self._size(prop["id"])[0] <= left:
                 continue
             scene = prop["id"].split("__")[0]
             glow = _res_path(PROP_ART % (scene, prop["id"] + "_glow")).exists()
             on_prop = prop.get("support") == "prop"
-            base = plate_top + ((prop["y"] + 1) * TILE - plate_y) * self.scale if hung else self.floor
+            base = plate_top + (self._hung_bottom(prop) - plate_y) * self.scale if hung or deck else self.floor
             layer = prop_layer(scene, prop["id"], self.x(start), base + prop.get("dy", 0) * self.scale, self.scale, glow=glow)
-            place = "釘在牆上" if hung else f"放在{'那張桌子' if on_prop else '地面'}上"
+            place = HUNG[prop["support"]] if hung else f"放在{'那張桌子' if on_prop else '地面'}上"
             out.append({**layer, "support": f"{place}，和關卡同一個位置"})
         return out

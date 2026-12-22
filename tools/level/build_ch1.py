@@ -100,7 +100,7 @@ PREFIX = 'ch1'
 AREA = lambda name: f'res://data/levels/{PREFIX}_{name}.tres'  # noqa: E731
 PORTALS = {
     # 當舖
-    'F': dict(id='pawn_front', to=AREA('street'), target='street_home', mode=0, prompt='{interact} 出門', style='door',
+    'F': dict(id='pawn_front', to=AREA('street'), target='street_home', mode=0, prompt='{interact} 出門', style='door', w=32, h=68,   # 和第四章起同一扇前門一樣高，人過得去（NE-575）
               requires='ch1_heard_brief', locked='鷺在屋頂等你，先上去。'),
     'S': dict(id='pawn_stairs', to=AREA('rooftop'), target='roof_stairs', mode=0, prompt='{interact} 上屋頂', style='ladder', w=20, h=152,
               requires='ch1_dinner_done', locked='老K在等你吃晚飯。'),

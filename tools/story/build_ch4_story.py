@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "tools/level"))
 from build_ch4 import CHAPTER, POINTS  # noqa: E402
 import ch4_roof_story  # noqa: E402
 from ch4_office_evidence import add_office_evidence  # noqa: E402
-from ch4_pawnshop_return import add_pawnshop_return  # noqa: E402
+from ch4_pawnshop_return import STAGE as RETURN_STAGE, add_pawnshop_return  # noqa: E402
 import ch4_counter_note  # noqa: E402
 import ch4_ledger_page  # noqa: E402
 import ch4_rail_handoff  # noqa: E402
@@ -401,7 +401,7 @@ def main():
     spec = build_spec()
     write_documents(spec.source, CHAPTER, ROOT / "data/story_items", 400)
     missing = write_chapter(spec, ROOT / f"data/story/{CHAPTER}.json")
-    for stage in (ch4_counter_note.STAGE, ch4_bedside_tap.STAGE, ch4_rail_handoff.STAGE, ch4_ledger_page.OFFICE, ch4_ledger_page.INSERT):
+    for stage in (ch4_counter_note.STAGE, RETURN_STAGE, ch4_bedside_tap.STAGE, ch4_rail_handoff.STAGE, ch4_ledger_page.OFFICE, ch4_ledger_page.INSERT):
         write_stage(stage)
     return int(bool(missing))
 

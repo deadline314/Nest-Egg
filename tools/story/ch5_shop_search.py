@@ -1,23 +1,20 @@
-"""CH5-1 調查現場（ST-71；設計 CUTSCENE_PLAN CH5-1）：第五章一進當舖時的開場，約 35 秒。
+"""CH5-1 調查現場（ST-71，NE-575 改演在關卡的店面；設計 CUTSCENE_PLAN CH5-1）：第五章一進當舖時的開場，約 35 秒。
 
-深夜，店裡只亮著櫃台上的吊燈，門外在下雨。老K說樓下又在滲水，打開櫃台後面的鐵門下樓；凜站在櫃台後面聽，
-他的腳步一階一階變小，直到聽不見。她把櫃台的抽屜一格一格拉開，越拉越快；再轉向貨架，把綁在架緣的標籤一張張翻過來：
-前兩張寫著老K的字，第三張只剩印好的格線。切到三張標籤的特寫（貨架上只有幾個像素寬，有字和空白要在特寫裡才分得出來；
+深夜，店裡只亮著櫃台和押品架上的燈。老K說樓下又在滲水，打開櫃台左邊的鐵門下樓；凜站在櫃台後面聽，
+他的腳步一階一階變小，直到聽不見。她把櫃台的抽屜一格一格拉開，越拉越快；再走到左邊的押品架，把架緣的標籤一張張翻過來：
+前兩張寫著老K的字，第三張只剩印好的格線。切到三張標籤的特寫（架上只有幾個像素寬，有字和空白要在特寫裡才分得出來；
 tools/assets/build_ch5_tags_insert.py 畫，和第四章的便條同一種紙、同一支藍色原子筆），停一拍，鏡頭慢慢靠向空白的那張；
 再切回她的臉，她慢慢放手，樓下傳來一聲管子的悶響，淡出。
-老K一句、凜一句；她在查他，這件事交給動作。凜那一句接第四章鷺的承諾（ST-75）：第三章告訴過鷺備份的事，才有「一起去問他」。之後對照四張標籤、盤點板的部分照舊在關卡裡做。
+老K一句、凜一句；她在查他，這件事交給動作。凜那一句接第四章鷺的承諾（ST-75）：第三章告訴過鷺備份的事，才有「一起去問他」。之後店裡跳電、拿燈找痕跡的部分在關卡裡做（NE-586），用的是同一座架子和櫃台。
 """
 from __future__ import annotations
 
-from dataclasses import replace
-
-from build_ch1_story import actor, cam, face, fade, letterbox, move, sfx, stage, wait
+from build_ch1_story import actor, cam, face, fade, letterbox, move, pose, sfx, stage, wait
 from ch1_closure import say
-from ch2_stages import Stage, derived
+from ch2_stages import Stage
+from shop_level import BEHIND_COUNTER, COUNTER, FLOOR, SCALE, shop_layers, shop_stage
 
 STAGE_ID = "ch5_shop_search"
-FLOOR = 348
-RIN_SCALE, K_SCALE = 3.4, 3.6          # 和第一章店面同一套（櫃台後是第 0 組，櫃台前緣夾在中間）
 ART = "res://art/environment/scene_props/ch5_shop/ch5_shop__tag_%s.png"
 INSERT_ID = "ch5_tags_insert"
 INSERT_ART = "res://art/environment/scene_props/ch5_shop/ch5_shop__tags_close.png"
@@ -25,45 +22,45 @@ INSERT_POS, INSERT_SCALE = (64.0, 36.0), 0.4
 INSERT_RIGHT = INSERT_POS[0] + 1280 * INSERT_SCALE
 BLANK_FOCUS = (INSERT_POS[0] + 950 * INSERT_SCALE, INSERT_POS[1] + 420 * INSERT_SCALE)   # 空白的那張（貼圖 950, 420）
 
-K_X = 150.0               # 櫃台後左邊，靠著往地下室的鐵門
-K_DOOR_X = 0.0            # 走到門口
-K_GONE_X = -60.0          # 進門以後
-RIN_X = 400.0             # 櫃台後右邊，收銀抽屜在她身前
-# 櫃台裡面的抽屜把手：她面向左、往左一格一格拉（櫃台前緣擋住，只看到手伸下去）；(站的位置, 把手)
-DRAWERS = ((400.0, (378.0, 240.0)), (374.0, (352.0, 244.0)), (348.0, (326.0, 240.0)))
-DOWN = 1.63               # 手往櫃台裡伸的方向（同第四章回到當舖伸向桌面）
-PULL = 12.0               # 拉開的距離（往她自己那邊，面向左所以是 +x）
-TAG_Y = 176.0             # 貨架下層的架緣
-TAGS = (("tag_a", 306.0, "written"), ("tag_b", 270.0, "written"), ("tag_c", 234.0, "blank"))
-TAG_PIVOT, TAG_SCALE = [32.0, 0.0], 0.16   # 約 7×13 公分（凜 1.7 公尺 ≈ 200 像素）
+DOOR = "basement_door__locked_iron_door"
+ON_COUNTER = ("pawnshop_front__locked_ledger_box", "basement__fee_ledger")
+# 櫃台和檯面上的東西夾在演員之間：凜站在櫃台後面（第 0 組），腿被櫃台擋住
+LEVEL, _SHOP = shop_layers("ch5_pawnshop_shelves", replace={
+    DOOR: {"id": "basement_door", "actor_slot": 3, "states": {"open": {"path": "res://art/environment/scene_props/basement_door/basement_door__iron_doorway_open.png"}}},
+    COUNTER: {"actor_slot": 1}, **{ident: {"actor_slot": 1} for ident in ON_COUNTER}})
+
+K_X = -96.0               # 鐵門右邊，牆上的樂器前面
+K_DOOR_X = -170.0         # 走到門口
+K_GONE_X = -214.0         # 進門以後
+RIN_X = 252.0             # 櫃台後面的右端
+# 櫃台裡面的抽屜：她面向左、往左一格一格拉（櫃台擋住，只看到她彎腰、手伸下去）；(站的位置, 把手)
+DRAWERS = ((252.0, (240.0, 246.0)), (216.0, (204.0, 246.0)), (180.0, (168.0, 246.0)))
+DOWN = 1.6                # 手往櫃台裡伸的方向
+PULL = 8.0                # 拉開的距離（往她自己那邊，面向左所以是 +x）
+TAG_Y = 208.0             # 押品架第四層的架緣，手抬到胸口的高度
+TAGS = (("tag_a", -392.0, "written"), ("tag_b", -428.0, "written"), ("tag_c", -464.0, "blank"))
+TAG_PIVOT, TAG_SCALE = [32.0, 0.0], 0.09   # 約 8 公分寬（凜 1.7 公尺 ≈ 116 像素）
+TAG_STAND = 20.0          # 站在標籤右邊多遠
 RIN_PALM = [73, 40]
 TAG_GRIP = [32, 70]       # 捏著標籤下半部（貼圖像素）
 
-# 兩人都在櫃台後面，腳被櫃台擋住：遠景的地面線用櫃台上緣附近，鏡頭往上拍到吊燈與整面貨架
-SHOT_WIDE = dict(x=300.0, y=215.0, zoom=0.88)
-WIDE_FEET = 262.0
-SHOT_RIN = dict(x=380.0, y=178.0, zoom=2.6)            # 凜的臉，聽樓下的腳步
-RIN_FEET = 196.0
-SHOT_WORK = dict(x=320.0, y=172.0, zoom=1.9)           # 她、櫃台上緣與後面的貨架：拉抽屜、翻標籤；櫃台前緣只留一條
-WORK_FEET = 198.0
-SHOT_TAG = dict(x=250.0, y=180.0, zoom=3.0)            # 空白的那張和她的臉
-TAG_FEET = 197.0
+SHOT_WIDE = dict(x=32.0, y=205.0, zoom=1.3)
+WIDE_FEET = 236.0
+SHOT_RIN = dict(x=198.0, y=216.0, zoom=2.6)            # 凜的臉，聽樓下的腳步
+RIN_FEET = 235.0
+SHOT_WORK = dict(x=162.0, y=220.0, zoom=2.0)           # 她和櫃台：一格一格拉抽屜
+WORK_FEET = 244.0
+SHOT_SHELF = dict(x=-385.0, y=212.0, zoom=1.7)         # 押品架和她：翻標籤
+SHELF_FEET = 241.0
+SHOT_TAG = dict(x=-452.0, y=212.0, zoom=2.8)           # 空白的那張和她的臉
+TAG_FEET = 229.0
 
-
-def _layers() -> tuple[dict, ...]:
-    tags = tuple({"kind": "sprite", "id": ident, "path": ART % "back", "pos": [x, TAG_Y], "scale": TAG_SCALE,
-                  "pivot": TAG_PIVOT, "source_width": 64, "filter": "linear",
-                  "states": {face: {"path": ART % face}},
-                  "support": "用細繩綁在貨架下層的架緣，垂在架子前面"} for ident, x, face in TAGS)
-    return tags + (
-        {"kind": "window_rain", "windows": [[606.0, 70.0, 90.0, 250.0]], "inside": True},   # 門右邊的玻璃窗外在下雨
-    )
-
-
-STAGE = derived(STAGE_ID, "ch1_pawnshop_front", _layers(), scale=RIN_SCALE,
-                shot=(SHOT_WIDE["x"], SHOT_WIDE["y"], SHOT_WIDE["zoom"]))
-STAGE = replace(STAGE, layers=tuple({**layer, "visible": True} if layer.get("id") == "shop_counter_front" else layer
-                                    for layer in STAGE.layers))
+STAGE = shop_stage(STAGE_ID, (
+    *_SHOP,
+    *({"kind": "sprite", "id": ident, "path": ART % "back", "pos": [x, TAG_Y], "scale": TAG_SCALE,
+       "pivot": TAG_PIVOT, "source_width": 64, "filter": "linear", "states": {side: {"path": ART % side}},
+       "support": "用細繩綁在押品架的架緣，垂在架子前面"} for ident, x, side in TAGS),
+), SHOT_WIDE)
 
 
 INSERT = Stage(
@@ -94,16 +91,17 @@ def _door(state: str) -> dict:
 
 
 def _drawer(stand: float, handle, pause: float) -> tuple:
-    """走到那一格前，手伸進櫃台拉開抽屜：伸下去、拉向自己、放開。"""
+    """走到那一格前，彎腰把手伸進櫃台拉開抽屜：伸下去、拉向自己、放開，站直。"""
     x, y = handle
-    return (move("rin", stand, FLOOR, t=0.3), face("rin", -1),
+    return (move("rin", stand, BEHIND_COUNTER, t=0.4), face("rin", -1),
+            pose("rin", "stoop", pose_reason="彎下來拉櫃台裡的抽屜。", pose_support="兩腳踩著櫃台後面的地板。"), wait(0.45),
             _reach([x, y], time=0.3, angle=DOWN), sfx("drawer_pull", -14), _reach([x + PULL, y], time=0.26, angle=DOWN),
-            _let_go(0.18), wait(pause))
+            _let_go(0.18), pose("rin", "idle"), wait(pause))
 
 
 def _flip(ident: str, x: float, face_state: str, look: float) -> tuple:
     """走到那張標籤前、捏住、翻過來看。"""
-    return (move("rin", x + 34.0, FLOOR, t=0.5), face("rin", -1),
+    return (move("rin", x + TAG_STAND, FLOOR, t=0.5), face("rin", -1),
             _reach(TAG_GRIP, time=0.35, prop=ident), sfx("foley_paper", -20),
             dict(do="prop", id=ident, state=face_state), wait(look))
 
@@ -114,7 +112,7 @@ def _back_to_tag() -> tuple:
     scene["props"] = {ident: {"state": state} for ident, _x, state in TAGS}
     return (
         scene,
-        dict(actor("rin", "rin", TAGS[2][1] + 34.0, FLOOR, facing=-1, scale=RIN_SCALE), layer=0, hands_still=True),
+        dict(actor("rin", "rin", TAGS[2][1] + TAG_STAND, FLOOR, facing=-1, scale=SCALE), layer=0, hands_still=True),
         _reach(TAG_GRIP, time=0.0, prop="tag_c"),
     )
 
@@ -127,8 +125,8 @@ def search_steps():
     return (
         fade(1.0, 0.0),
         stage(STAGE_ID, SHOT_WIDE["x"], SHOT_WIDE["y"], zoom=SHOT_WIDE["zoom"], fade_in=0.0, feet=WIDE_FEET),
-        dict(actor("old_k", "old_k", K_X, FLOOR, facing=1, scale=K_SCALE), layer=0, hands_still=True),
-        dict(actor("rin", "rin", RIN_X, FLOOR, facing=-1, scale=RIN_SCALE), layer=0, hands_still=True),
+        dict(actor("old_k", "old_k", K_X, FLOOR, facing=1, scale=SCALE), layer=0, hands_still=True),
+        dict(actor("rin", "rin", RIN_X, BEHIND_COUNTER, facing=-1, scale=SCALE), layer=0, hands_still=True),
         letterbox(), fade(0.0, 1.4),
         wait(0.8),
         say("old_k", K_LINE),
@@ -150,7 +148,12 @@ def search_steps():
         *_drawer(*DRAWERS[0], 0.8),
         *_drawer(*DRAWERS[1], 0.4),
         *_drawer(*DRAWERS[2], 0.5),
-        # 轉向貨架，把標籤一張張翻過來
+        # 走到左邊的押品架，把標籤一張張翻過來
+        dict(cam(SHOT_WIDE["x"] - 102.0, SHOT_WIDE["y"], zoom=SHOT_WIDE["zoom"], t=1.6, feet=WIDE_FEET), wait=False),
+        move("rin", -40.0, BEHIND_COUNTER, t=1.8),
+        actor("rin", "rin", -300.0, FLOOR, facing=-1, scale=SCALE) | {"layer": 0, "hands_still": True},
+        cam(**SHOT_SHELF, t=0.0, feet=SHELF_FEET),
+        move("rin", TAGS[0][1] + TAG_STAND, FLOOR, t=0.7),
         *_flip("tag_a", TAGS[0][1], TAGS[0][2], 1.0), _let_go(0.2),
         *_flip("tag_b", TAGS[1][1], TAGS[1][2], 0.6), _let_go(0.2),
         *_flip("tag_c", TAGS[2][1], TAGS[2][2], 0.5),

@@ -8,12 +8,8 @@
 from __future__ import annotations
 
 import json
-import re
-import struct
-from dataclasses import dataclass, replace
-from pathlib import Path
+from dataclasses import replace
 
-import towel_staging
 import rent_window_staging
 import ledger_dispute_staging
 import medic_transport_staging
@@ -23,136 +19,9 @@ import market_pass_staging
 import roof_watcher_staging
 import roof_tea_staging
 import morning_stages
-from build_ch1_story import actor as stage_actor, stage as stage_scene
-
-ROOT = Path(__file__).resolve().parents[2]
-SCENE_ART = "res://art/environment/scenes/%s.webp"
-PROP_ART = "res://art/environment/scene_props/%s/%s.png"
-PROP_DATA = ROOT / "data/environment/scene_props"
-STAGE_DATA = ROOT / "data/cutscene/stages"
-_SIZE = re.compile(r"size\s*=\s*Vector2\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)")
-
-
-def _res_path(path: str) -> Path:
-    return ROOT / path.removeprefix("res://")
-
-
-def prop_size(scene: str, prop_id: str) -> tuple[float, float]:
-    """擺設的世界大小（PropData.size）；檔案缺了或格式不對就直接報錯，指出是哪個擺設。"""
-    path = PROP_DATA / scene / f"{prop_id}.tres"
-    match = _SIZE.search(path.read_text(encoding="utf-8")) if path.exists() else None
-    if not match:
-        raise ValueError(f"讀不到擺設 {prop_id} 的大小（{path}）")
-    return float(match.group(1)), float(match.group(2))
-
-
-def png_width(path: Path) -> int:
-    """PNG 貼圖的寬（讀檔頭的 IHDR，不依賴影像套件；CI 的劇本檢查沒有安裝 Pillow）。"""
-    with path.open("rb") as handle:
-        header = handle.read(24)
-    if len(header) < 24 or header[:8] != b"\x89PNG\r\n\x1a\n" or header[12:16] != b"IHDR":
-        raise ValueError(f"{path} 不是有效的 PNG，讀不到寬度")
-    return struct.unpack(">I", header[16:20])[0]
-
-
-def background(scene: str, modulate: str | None = None) -> dict:
-    layer = {"kind": "sprite", "path": SCENE_ART % scene, "pos": [-64, -36.0], "scale": 0.5, "filter": "linear", "source_width": 1536}
-    if modulate:
-        layer["modulate"] = modulate
-    return layer
-
-
-def floor_extension(scene: str, modulate: str | None = None, start_row: int | None = None) -> dict:
-    """背景下緣再往下補一段地面（背景最下面 200 列上下翻轉，tools/assets/build_stage_floor_extension.py）：
-    鏡頭要讓腳底在對話框之上，遠景常拍到背景圖底下，補上之後上下黑邊才等高。放在 background() 之後。
-    start_row：背景最下面是一條平塗的帶子時，延伸圖從背景的這一列開始蓋（建圖時用同一個 --continue-from）。"""
-    top = -36.0 + (432.0 if start_row is None else start_row * 0.5)
-    layer = {"kind": "sprite", "path": f"res://art/environment/scenes/{scene}_floor_ext.png", "pos": [-64, top],
-             "scale": 0.5, "filter": "linear", "source_width": 1536}
-    if modulate:
-        layer["modulate"] = modulate
-    return layer
-
-
-def prop_layer(scene: str, prop_id: str, x: float, floor: float, scale: float, *, front: bool = False, glow: bool = False) -> dict:
-    """關卡擺設貼在舞台上：左緣 x、底邊落在 floor；縮放＝演員縮放 × 世界寬 ÷ 貼圖寬（StageFitAudit 依此核對）。"""
-    width, height = prop_size(scene, prop_id)
-    path = PROP_ART % (scene, prop_id)
-    tex_w = png_width(_res_path(path))
-    layer = {"kind": "sprite", "path": path, "pos": [round(x, 1), round(floor - height * scale, 1)],
-             "scale": round(scale * width / tex_w, 4), "filter": "linear", "source_width": tex_w}
-    if glow:
-        layer["glow"] = True
-    if front:
-        layer["depth"] = "front"
-    return layer
-
-
-@dataclass(frozen=True)
-class Cast:
-    """一位演員：id、骨架種類、位置、面向；可選姿勢要附上原因與支撐（劇本檢查要求每個非站姿都說清楚）。"""
-    ident: str
-    x: float
-    facing: int
-    kind: str = ""
-    floor: float | None = None
-    pose: str | None = None
-    pose_reason: str | None = None
-    pose_support: str | None = None
-    scale: float | None = None   # 沒給就用舞台的演員縮放（同一舞台身高不同的人才另外給）
-    ground: float | None = None  # 可走動的另一條地面線。坐姿起點另用 floor。
-    layer: int | None = None     # 演員圖層組（數字大的在前）；沒給照登場順序
-    seat_sag: float | None = None  # 坐姿的下沉（tools/seat_contact_scan --solve 量出，臀部落在座面上）
-    breath: str | None = None      # 指定呼吸方式（art/rigs/body_model.json 的 breath.styles：tense、winded、hurt…）；沒給由姿勢與表情決定
-    hands_still: bool = False      # True：說話時也不比手勢，只點頭（手上有事或很重的戲）
-
-
-@dataclass(frozen=True)
-class Stage:
-    ident: str
-    floor: float
-    scale: float
-    shot: tuple[float, float, float]
-    layers: tuple[dict, ...]
-    furniture: tuple[dict, ...] = ()
-    floors: tuple[float, ...] = ()
-    light_states: tuple[tuple[str, dict], ...] = ()  # 舞台燈光狀態（fx kind=lights 切換，NE-508）
-
-    def definition(self) -> dict:
-        data = {"camera": {"pos": list(self.shot[:2]), "zoom": self.shot[2]}, "floor": self.floor,
-                "layers": [dict(layer) for layer in self.layers]}
-        if self.light_states:
-            data["light_states"] = {name: dict(state) for name, state in self.light_states}
-        if self.floors:
-            data["floors"] = list(self.floors)
-        if self.furniture:
-            data["furniture"] = [dict(item) for item in self.furniture]
-        return data
-
-    def frame(self, cast: tuple[Cast, ...], opening: bool = False) -> list[dict]:
-        """段落開頭的舞台與演員；接續的段落只用很短的淡入，畫面不跳。"""
-        x, y, zoom = self.shot
-        steps = [stage_scene(self.ident, x=x, y=y, zoom=zoom, fade_in=0.8 if opening else 0.25, feet=self.floor)]
-        for member in cast:
-            kind = member.kind or member.ident
-            ground = self.floor if member.floor is None else member.floor
-            scale = self.scale if member.scale is None else member.scale
-            step = stage_actor(member.ident, kind, member.x, ground, facing=member.facing, scale=scale,
-                               speaker=kind, pose=member.pose, weapon="", pose_reason=member.pose_reason,
-                               pose_support=member.pose_support)
-            if member.ground is not None:
-                step["ground"] = member.ground
-            if member.layer is not None:
-                step["layer"] = member.layer
-            if member.seat_sag is not None:
-                step["seat_sag"] = member.seat_sag
-            if member.breath is not None:
-                step["breath"] = member.breath
-            if member.hands_still:
-                step["hands_still"] = True
-            steps.append(step)
-        return steps
-
+from level_set import LevelSet
+from build_ch1_story import actor as stage_actor
+from stage_model import PROP_ART, ROOT, STAGE_DATA, Cast, Stage, _res_path, background, floor_extension, png_width, prop_layer, prop_size  # noqa: F401  其他章的舞台檔也從這裡取
 
 # --- 帳房（S13）：art/environment/scenes/yong_hideout.webp ---------------------------------------------
 # 量自立繪：辦公桌正面 x 217～382、桌面 y≈215、桌腳落地 y≈284（高 69）；木地板前緣 y≈311，演員站在 296。
@@ -244,31 +113,16 @@ LEDGER_CONTROLS = replace(
     ))
 
 
-# --- 市集電話亭（S14）：art/environment/scenes/anchor_phone_booth.webp，疊上關卡裡同一座電話亭 --------------
-# 量自立繪：人行道從牆腳 y≈249 到路緣 y≈304，演員與電話亭都站在 292。捲門高約 180（1.5 身高，車庫門），縮放 2.0。
+# --- 市集電話亭（S14；NE-575 改演在關卡）：市場入口那座 B3 電話亭，亭子右邊是候位長椅 -----------------
+# 長椅左緣對齊 x=205，走位照 booth_return_staging 原本的座標。
 BOOTH_FLOOR = booth_return_staging.FLOOR
-# 電話亭（BG-121）：亭子是關卡裡同一座（門、把手、玻璃、話機、頂蓋都畫在圖上），用畫裡自己的光呈現，
-# 不然只靠遠處的路燈，亭身會暗到只剩頂燈與玻璃。右半邊鐵捲門旁的牆上一盞壓暗的壁燈，照出牆、濕地與三位街坊的輪廓。
-BOOTH_WALL_LAMP_X = 422
-BOOTH_WALL_LAMP_Y = 146
-_BOOTH_WALL_LAMP = {**prop_layer("lamps", "lamps__bulkhead_wall", BOOTH_WALL_LAMP_X, BOOTH_FLOOR, 2.0, glow=True),
-                    "lighting": "baked", "modulate": "#8fb4c0", "support": "鎖在鐵捲門旁的牆上"}
-_BOOTH_WALL_LAMP["pos"] = [BOOTH_WALL_LAMP_X, BOOTH_WALL_LAMP_Y]
+_BOOTH_LEVEL = LevelSet("ch2_market_booth", floor=BOOTH_FLOOR, scale=booth_return_staging.SCALE,
+                        anchor="night_harbor__harbor_bench_wet", anchor_x=205)
 BOOTH = Stage(
-    "ch2_phone_booth", floor=BOOTH_FLOOR, scale=booth_return_staging.SCALE, shot=(300, 196, 1.15),
-    layers=({"kind": "gradient", "top": "#05080c", "bottom": "#0c141a", "parallax": 0.0},
-            background("anchor_phone_booth", modulate="#c8d2dc"),
-            {"kind": "glow", "pos": [BOOTH_WALL_LAMP_X + 7, BOOTH_WALL_LAMP_Y + 40], "radius": 110, "stretch": [1.0, 1.3],
-             "color": "#8fc4d0", "intensity": 0.5, "additive": True, "alpha": 0.45},
-            {"kind": "glow", "pos": [BOOTH_WALL_LAMP_X + 7, BOOTH_FLOOR + 6], "radius": 70, "stretch": [2.2, 0.35],
-             "color": "#8fc4d0", "intensity": 0.5, "additive": True, "alpha": 0.35},
-            _BOOTH_WALL_LAMP,
-            {**prop_layer("anchor_phone_booth", "anchor_phone_booth__phone_booth", 150, BOOTH_FLOOR, 2.0, glow=True),
-             "lighting": "baked", "modulate": "#b4c4c8"},
-            {"kind": "glow", "pos": [174, 190], "radius": 140, "color": "#7fe0c8", "intensity": 0.8, "additive": True, "alpha": 0.35,
-             "pulse": 0.08, "pulse_depth": 0.25},
-            {"kind": "rain", "depth": "front", "opacity": 0.3},
-            prop_layer("night_harbor", "night_harbor__harbor_bench_wet", 205, BOOTH_FLOOR, booth_return_staging.SCALE))
+    "ch2_phone_booth", floor=BOOTH_FLOOR, scale=booth_return_staging.SCALE, shot=(300, 214, 1.36),
+    layers=({"kind": "gradient", "top": "#0a1220", "bottom": "#0c1218", "parallax": 0.0},
+            *_BOOTH_LEVEL.layers(BOOTH_FLOOR - (36 * 16 - _BOOTH_LEVEL.plate["rect"][1]) * booth_return_staging.SCALE),
+            {"kind": "rain", "depth": "front", "opacity": 0.3})
            + booth_return_staging.layers(),
     furniture=(booth_return_staging.SEAT,))
 
@@ -305,17 +159,6 @@ def derived(ident: str, base: str, extra: tuple[dict, ...], scale: float, shot: 
                  furniture=tuple(data.get("furniture", ())), floors=tuple(data.get("floors", ())))
 
 
-# --- 當舖櫃臺（S01）：沿用第一章的 ch1_pawnshop_front，櫃臺上多一條乾毛巾（tools/story/towel_staging.py） ---------
-PAWNSHOP = derived("ch2_pawnshop_counter", "ch1_pawnshop_front", tuple(towel_staging.layers()), scale=3.5, shot=(300, 290, 0.88))
-# 和第一章同一套（NE-500）：櫃台前緣從立繪裁下來夾在演員之間（第 1 組），老K用第 0 組站在櫃台後，凜用第 2 組站在櫃台前；
-# 傘桶裡那把收起的傘照第一章歪著。
-PAWNSHOP = replace(PAWNSHOP, layers=tuple(
-    {**layer, "visible": True} if layer.get("id") == "shop_counter_front"
-    else {**layer, "angle": -0.3} if layer.get("id") == "shop_leaning_umbrella" else layer
-    for layer in PAWNSHOP.layers))
-# S01 是隔天早上（BG-118）：窗外換成雨天的灰白天光，吊燈留著但不是主光；櫃台前緣跟著裁同一張早上的畫。
-PAWNSHOP = replace(PAWNSHOP, layers=morning_stages.layers(PAWNSHOP.layers))
-
 RENT_WINDOW = Stage(
     "ch2_rent_window", floor=rent_window_staging.FLOOR, scale=rent_window_staging.ACTOR_SCALE,
     shot=(345, 251, 1.0),
@@ -349,5 +192,5 @@ ROOF_TEA = replace(ROOF_TEA, layers=tuple(
 # S03 早上的天台喝茶（BG-118）：同一張茶桌與站位，天換成陰雨的早上；S22 晚上那段留在夜景。
 ROOF_TEA_MORNING = replace(ROOF_TEA, ident=roof_tea_staging.MORNING_STAGE, layers=morning_stages.layers(ROOF_TEA.layers, outdoor=True))
 
-STAGES = (LEDGER, LEDGER_DISPUTE, LEDGER_XIAOWEI, LEDGER_CONTROLS, BOOTH, COLLECTION, PAWNSHOP, RENT_WINDOW, MEDIC_LEDGER, MARKET_PASS, ROOF_WATCHER, ROOF_TEA,
+STAGES = (LEDGER, LEDGER_DISPUTE, LEDGER_XIAOWEI, LEDGER_CONTROLS, BOOTH, COLLECTION, RENT_WINDOW, MEDIC_LEDGER, MARKET_PASS, ROOF_WATCHER, ROOF_TEA,
           ROOF_TEA_MORNING)

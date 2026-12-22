@@ -512,10 +512,10 @@
      "do": "scene",
      "id": "ch5_shop_search",
      "pos": [
-      300.0,
-      215.0
+      32.0,
+      205.0
      ],
-     "zoom": 0.88,
+     "zoom": 1.3,
      "fade": 0.0
     },
     {
@@ -523,11 +523,11 @@
      "id": "old_k",
      "kind": "old_k",
      "pos": [
-      150.0,
-      348
+      -96.0,
+      292
      ],
      "facing": 1,
-     "scale": 3.6,
+     "scale": 2.0,
      "weapon": "",
      "layer": 0,
      "hands_still": true
@@ -537,11 +537,11 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      400.0,
-      348
+      252.0,
+      288
      ],
      "facing": -1,
-     "scale": 3.4,
+     "scale": 2.0,
      "weapon": "",
      "layer": 0,
      "hands_still": true
@@ -576,8 +576,8 @@
      "do": "move",
      "id": "old_k",
      "to": [
-      0.0,
-      348
+      -170.0,
+      292
      ],
      "time": 2.2,
      "wait": true
@@ -600,8 +600,8 @@
      "do": "move",
      "id": "old_k",
      "to": [
-      -60.0,
-      348
+      -214.0,
+      292
      ],
      "time": 0.9,
      "wait": true
@@ -623,8 +623,8 @@
     {
      "do": "camera",
      "pos": [
-      380.0,
-      178.0
+      198.0,
+      216.0
      ],
      "zoom": 2.6,
      "time": 0.0
@@ -719,10 +719,10 @@
     {
      "do": "camera",
      "pos": [
-      320.0,
-      172.0
+      162.0,
+      220.0
      ],
-     "zoom": 1.9,
+     "zoom": 2.0,
      "time": 0.0
     },
     {
@@ -733,10 +733,10 @@
      "do": "move",
      "id": "rin",
      "to": [
-      400.0,
-      348
+      252.0,
+      288
      ],
-     "time": 0.3,
+     "time": 0.4,
      "wait": true
     },
     {
@@ -745,12 +745,23 @@
      "dir": -1
     },
     {
+     "do": "pose",
+     "id": "rin",
+     "pose": "stoop",
+     "pose_reason": "彎下來拉櫃台裡的抽屜。",
+     "pose_support": "兩腳踩著櫃台後面的地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.45
+    },
+    {
      "do": "reach",
      "id": "rin",
      "hand": "front",
      "to": [
-      378.0,
-      240.0
+      240.0,
+      246.0
      ],
      "time": 0.3,
      "wait": true,
@@ -758,7 +769,7 @@
       73,
       40
      ],
-     "angle": 1.63
+     "angle": 1.6
     },
     {
      "do": "sfx",
@@ -770,8 +781,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      390.0,
-      240.0
+      248.0,
+      246.0
      ],
      "time": 0.26,
      "wait": true,
@@ -779,7 +790,7 @@
       73,
       40
      ],
-     "angle": 1.63
+     "angle": 1.6
     },
     {
      "do": "reach",
@@ -788,6 +799,11 @@
      "release": true,
      "time": 0.18,
      "wait": true
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
     },
     {
      "do": "wait",
@@ -797,10 +813,10 @@
      "do": "move",
      "id": "rin",
      "to": [
-      374.0,
-      348
+      216.0,
+      288
      ],
-     "time": 0.3,
+     "time": 0.4,
      "wait": true
     },
     {
@@ -809,12 +825,23 @@
      "dir": -1
     },
     {
+     "do": "pose",
+     "id": "rin",
+     "pose": "stoop",
+     "pose_reason": "彎下來拉櫃台裡的抽屜。",
+     "pose_support": "兩腳踩著櫃台後面的地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.45
+    },
+    {
      "do": "reach",
      "id": "rin",
      "hand": "front",
      "to": [
-      352.0,
-      244.0
+      204.0,
+      246.0
      ],
      "time": 0.3,
      "wait": true,
@@ -822,7 +849,7 @@
       73,
       40
      ],
-     "angle": 1.63
+     "angle": 1.6
     },
     {
      "do": "sfx",
@@ -834,8 +861,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      364.0,
-      244.0
+      212.0,
+      246.0
      ],
      "time": 0.26,
      "wait": true,
@@ -843,7 +870,7 @@
       73,
       40
      ],
-     "angle": 1.63
+     "angle": 1.6
     },
     {
      "do": "reach",
@@ -852,6 +879,11 @@
      "release": true,
      "time": 0.18,
      "wait": true
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
     },
     {
      "do": "wait",
@@ -861,10 +893,10 @@
      "do": "move",
      "id": "rin",
      "to": [
-      348.0,
-      348
+      180.0,
+      288
      ],
-     "time": 0.3,
+     "time": 0.4,
      "wait": true
     },
     {
@@ -873,12 +905,23 @@
      "dir": -1
     },
     {
+     "do": "pose",
+     "id": "rin",
+     "pose": "stoop",
+     "pose_reason": "彎下來拉櫃台裡的抽屜。",
+     "pose_support": "兩腳踩著櫃台後面的地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.45
+    },
+    {
      "do": "reach",
      "id": "rin",
      "hand": "front",
      "to": [
-      326.0,
-      240.0
+      168.0,
+      246.0
      ],
      "time": 0.3,
      "wait": true,
@@ -886,7 +929,7 @@
       73,
       40
      ],
-     "angle": 1.63
+     "angle": 1.6
     },
     {
      "do": "sfx",
@@ -898,8 +941,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      338.0,
-      240.0
+      176.0,
+      246.0
      ],
      "time": 0.26,
      "wait": true,
@@ -907,7 +950,7 @@
       73,
       40
      ],
-     "angle": 1.63
+     "angle": 1.6
     },
     {
      "do": "reach",
@@ -918,15 +961,73 @@
      "wait": true
     },
     {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
+    },
+    {
      "do": "wait",
      "time": 0.5
+    },
+    {
+     "do": "camera",
+     "pos": [
+      -70.0,
+      205.0
+     ],
+     "zoom": 1.3,
+     "time": 1.6,
+     "wait": false
     },
     {
      "do": "move",
      "id": "rin",
      "to": [
-      340.0,
-      348
+      -40.0,
+      288
+     ],
+     "time": 1.8,
+     "wait": true
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      -300.0,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 0,
+     "hands_still": true
+    },
+    {
+     "do": "camera",
+     "pos": [
+      -385.0,
+      212.0
+     ],
+     "zoom": 1.7,
+     "time": 0.0
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      -372.0,
+      292
+     ],
+     "time": 0.7,
+     "wait": true
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      -372.0,
+      292
      ],
      "time": 0.5,
      "wait": true
@@ -979,8 +1080,8 @@
      "do": "move",
      "id": "rin",
      "to": [
-      304.0,
-      348
+      -408.0,
+      292
      ],
      "time": 0.5,
      "wait": true
@@ -1033,8 +1134,8 @@
      "do": "move",
      "id": "rin",
      "to": [
-      268.0,
-      348
+      -444.0,
+      292
      ],
      "time": 0.5,
      "wait": true
@@ -1107,10 +1208,10 @@
      "do": "scene",
      "id": "ch5_shop_search",
      "pos": [
-      250.0,
-      180.4
+      -452.0,
+      212.0
      ],
-     "zoom": 3.0,
+     "zoom": 2.8,
      "fade": 0.0,
      "props": {
       "tag_a": {
@@ -1129,11 +1230,11 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      268.0,
-      348
+      -444.0,
+      292
      ],
      "facing": -1,
-     "scale": 3.4,
+     "scale": 2.0,
      "weapon": "",
      "layer": 0,
      "hands_still": true
@@ -4177,16 +4278,16 @@
      "do": "scene",
      "id": "ch5_offer_counter",
      "pos": [
-      320.0,
-      291.5
+      432.0,
+      214.0
      ],
-     "zoom": 0.88,
+     "zoom": 1.5,
      "fade": 1.2,
      "props": {
       "offer_sheet": {
        "pos": [
-        305.0,
-        204.0
+        420.0,
+        250.0
        ]
       }
      }
@@ -4196,13 +4297,12 @@
      "id": "ye",
      "kind": "ye",
      "pos": [
-      250.0,
-      348
+      522.0,
+      292
      ],
-     "facing": 1,
-     "scale": 3.6,
+     "facing": -1,
+     "scale": 2.0,
      "weapon": "",
-     "layer": 2,
      "hands_still": true
     },
     {
@@ -4210,13 +4310,12 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      400.0,
-      348
+      344.0,
+      292
      ],
-     "facing": -1,
-     "scale": 3.4,
+     "facing": 1,
+     "scale": 2.0,
      "weapon": "",
-     "layer": 2,
      "hands_still": true
     },
     {
@@ -4230,16 +4329,16 @@
      "do": "scene",
      "id": "ch5_offer_counter",
      "pos": [
-      388.0,
-      226.0
+      352.0,
+      230.0
      ],
-     "zoom": 1.5,
+     "zoom": 2.2,
      "fade": 0.0,
      "props": {
       "offer_sheet": {
        "pos": [
-        305.0,
-        204.0
+        420.0,
+        250.0
        ]
       }
      }
@@ -4249,13 +4348,12 @@
      "id": "ye",
      "kind": "ye",
      "pos": [
-      250.0,
-      348
+      522.0,
+      292
      ],
-     "facing": 1,
-     "scale": 3.6,
+     "facing": -1,
+     "scale": 2.0,
      "weapon": "",
-     "layer": 2,
      "hands_still": true
     },
     {
@@ -4263,13 +4361,12 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      400.0,
-      348
+      344.0,
+      292
      ],
-     "facing": -1,
-     "scale": 3.4,
+     "facing": 1,
+     "scale": 2.0,
      "weapon": "",
-     "layer": 2,
      "hands_still": true
     },
     {
@@ -4283,16 +4380,16 @@
      "do": "scene",
      "id": "ch5_offer_counter",
      "pos": [
-      262.0,
-      226.0
+      514.0,
+      230.0
      ],
-     "zoom": 1.5,
+     "zoom": 2.2,
      "fade": 0.0,
      "props": {
       "offer_sheet": {
        "pos": [
-        305.0,
-        204.0
+        420.0,
+        250.0
        ]
       }
      }
@@ -4302,13 +4399,12 @@
      "id": "ye",
      "kind": "ye",
      "pos": [
-      250.0,
-      348
+      522.0,
+      292
      ],
-     "facing": 1,
-     "scale": 3.6,
+     "facing": -1,
+     "scale": 2.0,
      "weapon": "",
-     "layer": 2,
      "hands_still": true
     },
     {
@@ -4316,13 +4412,12 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      400.0,
-      348
+      344.0,
+      292
      ],
-     "facing": -1,
-     "scale": 3.4,
+     "facing": 1,
+     "scale": 2.0,
      "weapon": "",
-     "layer": 2,
      "hands_still": true
     },
     {
@@ -4434,16 +4529,16 @@
      "do": "scene",
      "id": "ch5_offer_counter",
      "pos": [
-      320.0,
-      291.5
+      432.0,
+      214.0
      ],
-     "zoom": 0.88,
+     "zoom": 1.5,
      "fade": 1.2,
      "props": {
       "offer_sheet": {
        "pos": [
-        305.0,
-        204.0
+        420.0,
+        250.0
        ]
       }
      }
@@ -4453,13 +4548,12 @@
      "id": "ye",
      "kind": "ye",
      "pos": [
-      250.0,
-      348
+      522.0,
+      292
      ],
-     "facing": 1,
-     "scale": 3.6,
+     "facing": -1,
+     "scale": 2.0,
      "weapon": "",
-     "layer": 2,
      "hands_still": true
     },
     {
@@ -4467,13 +4561,12 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      400.0,
-      348
+      344.0,
+      292
      ],
-     "facing": -1,
-     "scale": 3.4,
+     "facing": 1,
+     "scale": 2.0,
      "weapon": "",
-     "layer": 2,
      "hands_still": true
     },
     {
@@ -4487,16 +4580,16 @@
      "do": "scene",
      "id": "ch5_offer_counter",
      "pos": [
-      388.0,
-      226.0
+      352.0,
+      230.0
      ],
-     "zoom": 1.5,
+     "zoom": 2.2,
      "fade": 0.0,
      "props": {
       "offer_sheet": {
        "pos": [
-        305.0,
-        204.0
+        420.0,
+        250.0
        ]
       }
      }
@@ -4506,13 +4599,12 @@
      "id": "ye",
      "kind": "ye",
      "pos": [
-      250.0,
-      348
+      522.0,
+      292
      ],
-     "facing": 1,
-     "scale": 3.6,
+     "facing": -1,
+     "scale": 2.0,
      "weapon": "",
-     "layer": 2,
      "hands_still": true
     },
     {
@@ -4520,13 +4612,12 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      400.0,
-      348
+      344.0,
+      292
      ],
-     "facing": -1,
-     "scale": 3.4,
+     "facing": 1,
+     "scale": 2.0,
      "weapon": "",
-     "layer": 2,
      "hands_still": true
     },
     {
@@ -4540,16 +4631,16 @@
      "do": "scene",
      "id": "ch5_offer_counter",
      "pos": [
-      262.0,
-      226.0
+      514.0,
+      230.0
      ],
-     "zoom": 1.5,
+     "zoom": 2.2,
      "fade": 0.0,
      "props": {
       "offer_sheet": {
        "pos": [
-        305.0,
-        204.0
+        420.0,
+        250.0
        ]
       }
      }
@@ -4559,13 +4650,12 @@
      "id": "ye",
      "kind": "ye",
      "pos": [
-      250.0,
-      348
+      522.0,
+      292
      ],
-     "facing": 1,
-     "scale": 3.6,
+     "facing": -1,
+     "scale": 2.0,
      "weapon": "",
-     "layer": 2,
      "hands_still": true
     },
     {
@@ -4573,13 +4663,12 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      400.0,
-      348
+      344.0,
+      292
      ],
-     "facing": -1,
-     "scale": 3.4,
+     "facing": 1,
+     "scale": 2.0,
      "weapon": "",
-     "layer": 2,
      "hands_still": true
     },
     {
@@ -4652,16 +4741,16 @@
      "do": "scene",
      "id": "ch5_offer_counter",
      "pos": [
-      320.0,
-      291.5
+      432.0,
+      214.0
      ],
-     "zoom": 0.88,
+     "zoom": 1.5,
      "fade": 0.4,
      "props": {
       "offer_sheet": {
        "pos": [
-        305.0,
-        204.0
+        420.0,
+        250.0
        ]
       }
      }
@@ -4671,13 +4760,12 @@
      "id": "ye",
      "kind": "ye",
      "pos": [
-      250.0,
-      348
+      522.0,
+      292
      ],
-     "facing": 1,
-     "scale": 3.6,
+     "facing": -1,
+     "scale": 2.0,
      "weapon": "",
-     "layer": 2,
      "hands_still": true
     },
     {
@@ -4685,13 +4773,12 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      400.0,
-      348
+      344.0,
+      292
      ],
-     "facing": -1,
-     "scale": 3.4,
+     "facing": 1,
+     "scale": 2.0,
      "weapon": "",
-     "layer": 2,
      "hands_still": true
     },
     {
@@ -4706,26 +4793,33 @@
     {
      "do": "camera",
      "pos": [
-      296.0,
-      196.4
+      430.0,
+      230.0
      ],
      "zoom": 2.2,
-     "time": 0.0
+     "time": 1.0,
+     "wait": false
     },
     {
      "do": "move",
      "id": "rin",
      "to": [
-      324.0,
-      348
+      416.0,
+      292
      ],
-     "time": 0.7,
+     "time": 1.0,
      "wait": true
     },
     {
-     "do": "face",
+     "do": "pose",
      "id": "rin",
-     "dir": -1
+     "pose": "stoop",
+     "pose_reason": "彎下來推桌上的紙。",
+     "pose_support": "兩腳踩著店裡的地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.7
     },
     {
      "do": "reach",
@@ -4737,7 +4831,7 @@
      ],
      "time": 0.4,
      "wait": true,
-     "angle": 1.63,
+     "angle": 1.4,
      "contact": [
       73,
       40
@@ -4766,12 +4860,12 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      284.0,
-      198.96
+      434.0,
+      248.16
      ],
      "time": 0.8,
      "wait": true,
-     "angle": 1.63,
+     "angle": 1.4,
      "contact": [
       73,
       40
@@ -4785,8 +4879,8 @@
      "do": "prop_move",
      "id": "offer_sheet",
      "to": [
-      284.0,
-      204.0
+      434.0,
+      252.0
      ],
      "time": 0
     },
@@ -4799,13 +4893,42 @@
      "wait": true
     },
     {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
      "do": "camera",
      "pos": [
-      388.0,
-      226.0
+      352.0,
+      230.0
      ],
-     "zoom": 1.5,
-     "time": 0.0
+     "zoom": 2.2,
+     "time": 0.9,
+     "wait": false
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      344.0,
+      292
+     ],
+     "time": 1.0,
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
+    },
+    {
+     "do": "wait",
+     "time": 0.2
     },
     {
      "do": "say",
@@ -4817,22 +4940,46 @@
     {
      "do": "camera",
      "pos": [
-      296.0,
-      196.4
+      432.0,
+      214.0
      ],
-     "zoom": 2.2,
+     "zoom": 1.5,
      "time": 0.0
     },
     {
-     "do": "move",
-     "id": "rin",
-     "to": [
-      352.0,
-      348
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "camera",
+     "pos": [
+      430.0,
+      230.0
      ],
-     "time": 0.6,
-     "wait": true,
-     "facing": -1
+     "zoom": 2.2,
+     "time": 1.1,
+     "wait": false
+    },
+    {
+     "do": "move",
+     "id": "ye",
+     "to": [
+      438.0,
+      292
+     ],
+     "time": 1.1,
+     "wait": true
+    },
+    {
+     "do": "pose",
+     "id": "ye",
+     "pose": "stoop",
+     "pose_reason": "彎下來推桌上的紙。",
+     "pose_support": "兩腳踩著店裡的地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.7
     },
     {
      "do": "reach",
@@ -4844,7 +4991,7 @@
      ],
      "time": 0.4,
      "wait": true,
-     "angle": 1.63,
+     "angle": 1.4,
      "contact": [
       64,
       39
@@ -4873,12 +5020,12 @@
      "id": "ye",
      "hand": "front",
      "to": [
-      305.0,
-      198.96
+      420.0,
+      246.16
      ],
      "time": 0.9,
      "wait": true,
-     "angle": 1.63,
+     "angle": 1.4,
      "contact": [
       64,
       39
@@ -4892,8 +5039,8 @@
      "do": "prop_move",
      "id": "offer_sheet",
      "to": [
-      305.0,
-      204.0
+      420.0,
+      250.0
      ],
      "time": 0
     },
@@ -4906,13 +5053,42 @@
      "wait": true
     },
     {
+     "do": "pose",
+     "id": "ye",
+     "pose": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
      "do": "camera",
      "pos": [
-      262.0,
-      226.0
+      514.0,
+      230.0
      ],
-     "zoom": 1.5,
-     "time": 0.0
+     "zoom": 2.2,
+     "time": 1.0,
+     "wait": false
+    },
+    {
+     "do": "move",
+     "id": "ye",
+     "to": [
+      522.0,
+      292
+     ],
+     "time": 1.1,
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "ye",
+     "dir": -1
+    },
+    {
+     "do": "wait",
+     "time": 0.2
     },
     {
      "do": "say",
@@ -4922,9 +5098,18 @@
      "en": "Understood. I will report it as it is."
     },
     {
+     "do": "camera",
+     "pos": [
+      432.0,
+      214.0
+     ],
+     "zoom": 1.5,
+     "time": 0.0
+    },
+    {
      "do": "face",
      "id": "rin",
-     "dir": 1
+     "dir": -1
     },
     {
      "do": "wait",
@@ -4934,16 +5119,16 @@
      "do": "move",
      "id": "rin",
      "to": [
-      420.0,
-      348
+      284.0,
+      292
      ],
-     "time": 1.4
+     "time": 1.8
     },
     {
      "do": "camera",
      "pos": [
-      296.0,
-      196.4
+      430.0,
+      230.0
      ],
      "zoom": 2.2,
      "time": 2.6

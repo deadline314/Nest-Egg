@@ -16,7 +16,6 @@ sys.path.insert(0, str(ROOT / "tools/story"))
 
 import ch3_kitchen  # noqa: E402
 import ch3_source  # noqa: E402
-import morning_stages  # noqa: E402
 import showroom_stamp_staging  # noqa: E402
 import showroom_late_window  # noqa: E402
 from ch1_runtime_backend import DEATH_SEQUENCES  # noqa: E402
@@ -43,8 +42,7 @@ def write_stages():
     """本章自己的過場舞台。格式同第一章的 write_stage：縮排 1、結尾換行。"""
     for stage_id, stage in (
         (ch3_source.MORNING_STAGE, ch3_source.morning_window_stage()),
-        # 週日早飯的廚房（BG-118）：第一章廚房的格局與物件，窗外換成早上的天光
-        (ch3_kitchen.MORNING_STAGE, morning_stages.stage(json.loads((STAGE_DIR / f"{ch3_kitchen.STAGE}.json").read_text(encoding="utf-8")))),
+        (ch3_kitchen.STAGE, ch3_kitchen.definition()),
         (showroom_late_window.STAGE, showroom_late_window.definition()),
         (showroom_stamp_staging.STAGE, showroom_stamp_staging.definition()),
         (ch3_source.OFFICE_STAGE, ch3_source.office_stage()),

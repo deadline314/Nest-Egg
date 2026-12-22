@@ -142,6 +142,7 @@ class Segment:
     cancel_on_skip: bool = False
     reference_items: tuple[str, ...] = ()
     cancel_choice_on_back: bool = False
+    budget: float = 0.0               # 預估秒數上限（CutsceneChecker.estimate_seconds）；自己帶舞台的段落才寫
 
 
 @dataclass(frozen=True)
@@ -637,15 +638,7 @@ def _clinic_and_home(source):
         from . import kitchen_staging as kitchen
     except ImportError:
         import kitchen_staging as kitchen
-    home_steps = [
-        {"do": "scene", "id": "ch1_pawnshop_kitchen", "pos": [320, 245], "zoom": 0.8, "fade": 1.0,
-         "props": {"kettle": {"pos": kitchen.STOVE, "state": "default"},
-                   "stove_dial": {"angle": 0}, "stove_flame": {"visible": True}, "stove_heat": {"visible": True}}},
-        {"do": "actor", "id": "rin", "kind": "rin", "pos": [575, 304], "facing": -1, "scale": 3.9, "pose": "idle", "layer": 1},
-        {"do": "actor", "id": "k", "kind": "old_k", "speaker": "old_k", "pos": [145, 304], "facing": -1, "scale": 4.0, "pose": "idle", "layer": 0},
-        {"do": "move", "id": "rin", "to": [330, 304], "time": 2.0, "wait": True, "then": "idle"},
-        say("rin", "老K！水壺都燒乾了。"),
-    ]
+    home_steps = [*kitchen.arrive(), say("rin", "老K！水壺都燒乾了。")]
     home_steps.extend(kitchen.close_stove())
     home_steps.extend(beats(
         ("old_k", "喔，回來啦。我想說給妳燒壺水。"),
@@ -668,21 +661,15 @@ def _clinic_and_home(source):
     except ImportError:
         import shop_staging
     pause = lambda seconds: {"do": "wait", "time": seconds}
-    home_steps.extend([
-        {"do": "move", "id": "k", "to": [700, 304], "time": 2.0, "wait": True, "then": "idle"},
-        {"do": "remove", "id": "k"},
-        {"do": "wait", "time": 0.6},
-        {"do": "face", "id": "rin", "dir": 1},
-        {"do": "wait", "time": 0.6},
-    ])
+    home_steps.extend(kitchen.leave_for_basement())
     home_steps.extend(shop_staging.basement_light(pause))
     home_steps.extend(shop_staging.notebook_insert(pause))
     # 章末卡只由關卡結尾播一次（章節資訊的 end_title 與 teaser），這裡不再疊一張同樣的完成卡。
     home_steps.extend(shop_staging.basement_last_look(pause, lambda to, time: {"do": "fade", "to": to, "time": time}))
-    source.add("ch1_c14_home", "F09", steps=home_steps, binding="home", mode="animated",
+    source.add("ch1_c14_home", "F09", steps=home_steps, binding="home", mode="animated", budget=70.0,
         when=all_of(flag("ch1_supper_done"), flag("ch1_handoff_done"), negate(flag("ch1_home_done"))),
         completion=(set_flag("ch1_home_done"), set_flag("ch1_complete")),
-        staging="凜真關爐、壺移耐熱墊；老K到現有水缸裝水。段尾爐關且壺有水未沸，乾杯不倒熱水。由正式舞台道具重建；物件不自行發故事結果。")
+        staging="凜真關爐；老K提壺到水缸裝水、放回餐桌。段尾爐關且壺有水未沸，乾杯不倒熱水。由正式舞台道具重建；物件不自行發故事結果。")
     source.add("ch1_t_home_revisit", "F09", (("old_k", "飯在鍋裡，吃了再睡喔。"),),
         binding="home", when=flag("ch1_home_done"))
 

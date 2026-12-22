@@ -40,12 +40,16 @@ func _shoot(id: String, entry: Dictionary) -> void:
 	level._lighting._lightning_gap = 1.0e9
 	await wait(TITLE_CARD_TIME)
 	level._entities.hide()
+	for lamp in level.find_children("*", "LampSearch", true, false):
+		(lamp as LampSearch).hide()   # 掛在哪裡由玩家決定，照下來就會永遠掛在那裡
 	for node: CanvasItem in [level._rain, level._wet_ground]:
 		if is_instance_valid(node):
 			node.hide()
 	for node in level.find_children("*", "CanvasLayer", true, false):
 		if not node is PostProcess:
 			(node as CanvasLayer).hide()
+	for field: CanvasItem in [Fx._soft, Fx._glow]:
+		field.hide()   # 已經冒出來的蒸氣與火花也一樣，照下來就不會動了
 	for prop in get_tree().get_nodes_in_group(PropNode.GROUP):
 		prop.set_process(false)   # 不再冒新的蒸氣：照下來會變成牆上一團不動的煙
 		for part in prop.get_children():
@@ -64,12 +68,30 @@ func _shoot(id: String, entry: Dictionary) -> void:
 	await wait(1.0)
 	var image := preload("res://tools/viewport_capture.gd").image(get_viewport())
 	image.convert(Image.FORMAT_RGB8)
+	if _is_blank(image):
+		failures += 1
+		push_error("[StagePlate] %s 拍到的是一整片同色，沒有存" % id)
+		await finish()
+		return
 	if image.save_webp(ProjectSettings.globalize_path(entry["path"]), true, WEBP_QUALITY) != OK:
 		failures += 1
 		push_error("[StagePlate] 存不了 %s" % entry["path"])
 	entry["source"] = StagePlates.fingerprint(data)
 	print("STAGE_PLATE %s %s %s" % [id, image.get_size(), entry["source"]])
 	await finish()
+
+
+## 整張幾乎同一個顏色：關卡沒有畫出來。
+static func _is_blank(image: Image) -> bool:
+	var small := image.duplicate() as Image
+	small.resize(32, 18, Image.INTERPOLATE_TRILINEAR)
+	var darkest := 1.0
+	var brightest := 0.0
+	for i in 32 * 18:
+		var value := small.get_pixel(i % 32, i / 32).get_luminance()
+		darkest = minf(darkest, value)
+		brightest = maxf(brightest, value)
+	return brightest - darkest < 0.03
 
 
 func _expect_blink(found: bool) -> void:

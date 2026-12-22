@@ -28,7 +28,7 @@ import booth_return_staging  # noqa: E402
 import market_pass_staging  # noqa: E402
 import roof_watcher_staging  # noqa: E402
 import roof_tea_staging  # noqa: E402
-from ch2_stages import BOOTH, COLLECTION, LEDGER, LEDGER_DISPUTE, PAWNSHOP, RENT_WINDOW, MEDIC_LEDGER, MARKET_PASS, Cast, Stage  # noqa: E402
+from ch2_stages import BOOTH, COLLECTION, LEDGER, LEDGER_DISPUTE, RENT_WINDOW, MEDIC_LEDGER, MARKET_PASS, Cast, Stage  # noqa: E402
 from ch2_stages import LEDGER_CONTROLS, LEDGER_XIAOWEI, ledger_xiaowei_actor  # noqa: E402
 from ch2_stages import COLLECTION_BEHIND, COLLECTION_CLERK_X, COLLECTION_RECEIPT_STAMP  # noqa: E402
 import ledger_dispute_staging  # noqa: E402
@@ -987,7 +987,7 @@ class Frame:
     cues: tuple[tuple[int, tuple[dict, ...]], ...] = ()   # （第幾句台詞之前, 動作）
 
 
-_PAWNSHOP_CAST = (Cast("k", towel_staging.K_X, 1, kind="old_k", scale=3.6, layer=0), Cast("rin", 325, -1, scale=3.4, layer=2))
+_PAWNSHOP_CAST = (Cast("k", towel_staging.K_X, 1, kind="old_k"), Cast("rin", towel_staging.RIN_X, -1))
 _COLLECTION_CAST = (Cast("rin", 230, 1), Cast("ali", 300, 1), Cast("vig", COLLECTION_CLERK_X, -1, floor=COLLECTION_BEHIND))
 _COLLECTION_WORK_CAST = (*_COLLECTION_CAST[:-1], replace(_COLLECTION_CAST[-1], ground=COLLECTION_BEHIND))
 # NE-501：阿梨站在凜和利息中間。開場那兩句是對利息說的（面向右），其餘她的台詞都是對凜說的：轉向凜，不背對她說話。
@@ -1009,10 +1009,10 @@ FORMAL_FRAMES = {
     "ch2_t_s08_contract_revisit": Frame(RENT_WINDOW, (Cast("rin", 290, 1),), True,
         ((0, rent_window_staging.opening_steps(revisit=True)),)),
     # S01：老K把乾毛巾推過櫃臺，說「頭髮先擦乾」，凜拿起來按一下頭髮再回話。
-    "ch2_t_s01_settle": Frame(PAWNSHOP, _PAWNSHOP_CAST, True, ((0, tuple(towel_staging.push_steps())), (1, tuple(towel_staging.wipe_steps())))),
-    "ch2_t_s01_settled": Frame(PAWNSHOP, _PAWNSHOP_CAST, cues=_TOWEL_RESTS),
-    "ch2_t_s01_reaction": Frame(PAWNSHOP, _PAWNSHOP_CAST, cues=_TOWEL_RESTS),
-    "ch2_t_s01_reaction_left": Frame(PAWNSHOP, _PAWNSHOP_CAST, cues=_TOWEL_RESTS),
+    "ch2_t_s01_settle": Frame(towel_staging.STAGE, _PAWNSHOP_CAST, True, ((0, tuple(towel_staging.push_steps())), (1, tuple(towel_staging.wipe_steps())))),
+    "ch2_t_s01_settled": Frame(towel_staging.STAGE, _PAWNSHOP_CAST, cues=_TOWEL_RESTS),
+    "ch2_t_s01_reaction": Frame(towel_staging.STAGE, _PAWNSHOP_CAST, cues=_TOWEL_RESTS),
+    "ch2_t_s01_reaction_left": Frame(towel_staging.STAGE, _PAWNSHOP_CAST, cues=_TOWEL_RESTS),
     "ch2_t_s06_open": Frame(COLLECTION, _COLLECTION_CAST, True, ((5, (dict(do="face", id="ali", dir=-1),)),)),
     **{ident: Frame(COLLECTION, _COLLECTION_TO_RIN, ident == "ch2_t_s06_ali_paid_revisit") for ident in (
         "ch2_t_s06_pay_confirm", "ch2_t_s06_open_again", "ch2_t_s06_short", "ch2_t_s06_paid", "ch2_t_s06_ask",

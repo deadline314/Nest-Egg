@@ -7,8 +7,6 @@ class ContactMonitor extends Node:
 	var samples := 0
 	var worst_contact := 0.0
 	var worst_hold := 0.0
-	var witnessed_flow := false
-	var witnessed_lid := false
 	func _init() -> void:
 		process_mode = Node.PROCESS_MODE_ALWAYS
 		process_priority = 100  # Actors 0, held stage props 10, then observations.
@@ -16,8 +14,6 @@ class ContactMonitor extends Node:
 		if not is_instance_valid(player) or player._stage == null:
 			return
 		var stage := player._stage
-		witnessed_flow = witnessed_flow or stage.prop_node("tap_water").visible
-		witnessed_lid = witnessed_lid or stage.prop_node("kettle_lid").rotation > 1.1
 		for id: StringName in player._actors:
 			var actor: CutsceneActor = player._actors[id]
 			for reach: CutsceneReach in actor._reaches:
@@ -49,6 +45,10 @@ static func run(s: TestSuite) -> void:
 			steps[index] = {"do": "wait", "time": .01}
 		elif steps[index]["do"] == "fade":
 			steps[index] = {"do": "wait", "time": 300.0}
+	var rest := Vector2.ZERO  # 壺最後放下的地方（餐桌左端）
+	for step: Dictionary in steps:
+		if step["do"] == "prop_move" and step["id"] == "kettle":
+			rest = Vector2(step["to"][0], step["to"][1])
 	var player := CutscenePlayer.new()
 	var monitor := ContactMonitor.new()
 	monitor.player = player
@@ -59,21 +59,15 @@ static func run(s: TestSuite) -> void:
 	while is_instance_valid(player) and player.steps_run < steps.size() - 1 and Time.get_ticks_msec() < deadline:
 		await s.frames(1)
 	s.check(player.steps_run == steps.size() - 1, "authored kitchen mechanics finish through the real dispatcher")
-	s.check(monitor.witnessed_flow and monitor.witnessed_lid, "actual animated lid opens and local filling flow runs")
 	s.check(monitor.samples > 20 and monitor.worst_contact < .08, "full-weight contacts remain reachable throughout posture and target transitions (%.5f)" % monitor.worst_contact)
 	s.check(monitor.worst_hold < .08, "actual held source point follows the palm throughout authored carry (%.5f)" % monitor.worst_hold)
 	var stage := player._stage
-	s.check(stage.prop_node("kettle").position.distance_to(_mat_support(stage)) < .08 and stage.prop_state("kettle") == "filled", "natural choreography sets the full kettle down on the physical mat")
-	s.check(not stage.prop_held("kettle") and not stage.prop_node("tap_water").visible and not stage.prop_node("stove_flame").visible and absf(stage.prop_node("kettle_lid").rotation) < .001, "natural end releases held ownership with stove tap and lid closed")
+	s.check(stage.prop_node("kettle").position.distance_to(rest) < .08, "natural choreography sets the full kettle down on the table")
+	s.check(not stage.prop_held("kettle") and not stage.prop_node("stove_fire").visible, "natural end releases the kettle and leaves the stove out")
 	player.cancel()
 	monitor.queue_free()
 	await s.frames(3)
 	s.check(facts == var_to_bytes([GameState.world_flags, Progression.snapshot(), StoryItems.snapshot(), Story.progress_snapshot()]), "mechanical playback cannot change story custody or progression")
-	var cold := StageLibrary.build(&"ch1_pawnshop_kitchen")
-	s.check(cold.prop_state("kettle") == "filled" and cold.prop_node("kettle").position.distance_to(_mat_support(cold)) < .001 and not cold.prop_node("tap_water").visible and not cold.prop_node("stove_heat").visible, "fresh stage rebuilds the cold filled state instead of retaining an interrupted flow")
-	cold.free()
-
-
-static func _mat_support(stage: StageLibrary.Stage) -> Vector2:
-	var surface := (stage.prop_node("kettle_mat") as StageLayers._Rect)._rect
-	return Vector2(surface.get_center().x, surface.position.y)
+	var fresh := StageLibrary.build(&"ch1_pawnshop_kitchen")
+	s.check(fresh.prop_node("stove_fire").visible and fresh.prop_node("kettle").position.distance_to(rest) > 100.0, "fresh stage starts again with the kettle on the lit stove")
+	fresh.free()

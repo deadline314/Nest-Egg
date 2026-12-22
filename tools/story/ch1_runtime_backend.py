@@ -24,7 +24,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/story"))
 
 import build_ch1_story as legacy  # noqa: E402
+import kitchen_staging  # noqa: E402
 import meal_staging  # noqa: E402
+import shop_staging  # noqa: E402
 import story_i18n  # noqa: E402
 from ch1_closure import build_source, choice_ui_fields, validate_source  # noqa: E402
 import prologue_source  # noqa: E402
@@ -33,8 +35,8 @@ OUT = ROOT / "data/story/ch1_kasa.json"
 BUBBLE_MAX_CHARS = 30
 BUBBLE_MAX_LINES = 4
 DIALOGUE_MIN_LINES = 3
-# 舊稿裡被正式稿取代的場景；舊開場（試槍與世界說明）由 ST-16 的序章取代，不再出現在遊戲裡。
-SUPERSEDED_LEGACY = {"ch1_t_ali_2", "ch1_t_ali_3", "ch1_c01_open"}
+# 舊稿裡被正式稿取代的場景。
+SUPERSEDED_LEGACY = {"ch1_t_ali_2", "ch1_t_ali_3"}
 # 任務的公開時機：第一章的第一個目標在序章結束（或略過）後才出現，序章期間只看得到序章的目標。
 EXTRA_VISIBLE = {"ch1_meet_egret": ["ch1_prologue_exit"]}
 
@@ -229,6 +231,8 @@ def _compile_segment(segment, source, inside_presentation, base_scene):
         for key in ("budget", "pose_policy"):
             if base_scene and key in base_scene:
                 scene[key] = base_scene[key]
+        if segment.budget:   # 自己帶舞台的正式過場
+            scene.update(budget=segment.budget, pose_policy="supported")
     elif segment.mode in ("radio", "bubbles"):
         scene.update(mode=segment.mode, lines=lines)
     elif len(lines) >= DIALOGUE_MIN_LINES:
@@ -782,6 +786,9 @@ def main():
     os.makedirs(legacy.STAGE_DIR, exist_ok=True)
     for stage_id, (scene, top, bottom, rain, glow, extra) in legacy.STAGES.items():
         legacy.write_stage(stage_id, scene, top, bottom, rain, glow, extra)
+    for shop_or_kitchen in (*shop_staging.STAGES, kitchen_staging.STAGE):   # 當舖的店面與廚房演在關卡裡（NE-575）
+        text = json.dumps(shop_or_kitchen.definition(), ensure_ascii=False, indent=1) + "\n"
+        (Path(legacy.STAGE_DIR) / f"{shop_or_kitchen.ident}.json").write_text(text, encoding="utf-8", newline="\n")
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")

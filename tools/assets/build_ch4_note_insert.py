@@ -13,10 +13,12 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import texture_import
 from insert_paper import handwrite, lamp, wood, worn
+from qwen_matte import normal_map
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "art/environment/scene_props/ch4_note"
@@ -139,7 +141,10 @@ def main() -> int:
     # 櫃台上那張：同一張便條縮小（舞台上只有幾個像素寬，字看不清楚，讀字交給特寫）
     counter = full.convert("RGBA")
     counter.putalpha(shape)
-    counter.crop(NOTE_BOX).resize((140, 120), Image.LANCZOS).save(OUT / "ch4_note__counter.png")
+    counter = counter.crop(NOTE_BOX).resize((140, 120), Image.LANCZOS)
+    counter.save(OUT / "ch4_note__counter.png")
+    normal = normal_map(np.asarray(counter, np.float32) / 255)   # 關卡裡也擺這張，要吃得到燈光
+    Image.fromarray((normal * 255 + 0.5).clip(0, 255).astype(np.uint8)).save(OUT / "ch4_note__counter_n.png")
     print(f"wrote 4 images to {OUT.relative_to(ROOT).as_posix()}")
     return 0
 

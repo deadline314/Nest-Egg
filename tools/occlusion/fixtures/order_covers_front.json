@@ -1,10 +1,10 @@
 {
- "_說明": "負控制（NE-551）：凜站進廚房餐桌的範圍（腳 y=294，桌子基準線 300.25 在她前面），腿畫在畫進背景的桌子上。必須判 covers_front。",
+ "_說明": "負控制（NE-551）：凜站進復原館吧台的範圍（腳 y=244，吧台基準線 250 在她前面），腿畫在畫進背景的吧台上。必須判 covers_front。",
  "mode": "animated",
  "steps": [
   {
    "do": "scene",
-   "id": "ch1_pawnshop_kitchen",
+   "id": "ch1_revival_lounge",
    "fade": 0.0
   },
   {
@@ -12,13 +12,13 @@
    "id": "rin",
    "kind": "rin",
    "pos": [
-    275,
-    294
+    133,
+    244
    ],
    "facing": 1,
-   "scale": 2.95,
+   "scale": 2.0,
    "weapon": "",
-   "ground": 294
+   "ground": 244
   },
   {
    "do": "say",

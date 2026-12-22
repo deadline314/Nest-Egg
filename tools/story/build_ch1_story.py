@@ -17,10 +17,9 @@ import os
 import sys
 
 try:
-    from . import kitchen_staging, meal_staging
+    from . import meal_staging
     from .ch1_closure import ProductionNotReady, build_source, compile_production, source_report
 except ImportError:
-    import kitchen_staging
     import meal_staging
     from ch1_closure import ProductionNotReady, build_source, compile_production, source_report
 
@@ -56,8 +55,6 @@ SPEAKERS = {
 # 舞台座標除了立繪還有：腳底的地面線、各演員的縮放、預設的鏡頭（對話框在畫面下緣約 22%，所以腳底要落在畫面約 70% 以上）。
 STAGES = {
     # 舞台 id: (場景立繪, 底色上, 底色下, 雨, 光暈, 額外圖層)
-    'ch1_pawnshop_front': ('pawnshop_front', '#120d09', '#241810', False, [330, 70, 230, '#ffb066'], []),
-    'ch1_pawnshop_kitchen': ('pawnshop_kitchen', '#0d1410', '#1b241a', False, [300, 40, 200, '#e8e090'], []),
     'ch1_rooftop': ('rooftop', '#06101f', '#0c1c33', True, [560, 40, 200, '#ffd77a'], []),
     'ch1_revival_room': ('revival_room', '#d8e4ee', '#f4f8fb', False, [320, 60, 260, '#8fd8ff'], []),
     'ch1_revival_lounge': ('revival_lounge', '#160812', '#2a1022', False, [320, 120, 240, '#ff3fa4'], []),
@@ -72,7 +69,7 @@ STAGE_TONE = {
 }
 # 地面線（腳底 y）與座位（座面 y；沒有就是 None）。
 FLOOR = {
-    'ch1_pawnshop_front': 348, 'ch1_pawnshop_kitchen': 304, 'ch1_rooftop': 262,
+    'ch1_rooftop': 262,
     'ch1_revival_room': 280, 'ch1_revival_lounge': 262, 'ch1_dawn_noodle_stall': 300,
 }
 # 立繪裡畫好的家具（ST-10）：讓場景檢查知道坐的地方、家具大小與是否落地（規則與比例表見 data/cutscene/stage_proportions.json）。
@@ -89,11 +86,7 @@ FURNITURE = {
     # 診間的復原檢查台：量自立繪（台面 y≈194、台座落在地面 280、x 243～388）。比一般診療台高，凜坐在邊緣腳懸空是劇本要的。
     # high：檢查台比小腿高，坐著腳懸空是正常的（NE-530 的坐姿檢查不要求腳踩地，但要是彎膝的坐姿）。
     'ch1_revival_room': [{"id": "exam_table", "kind": "treatment_bed", "rect": [243, 194, 145, 86], "high": True}],
-    # 以下三個舞台量自立繪（ST-10，2026-10-12；把立繪縮成舞台座標後疊格線量）。演員的縮放要讓這些家具落在比例表內：
-    # 店面的櫃台在演員後面那一層（底邊 y≈336，比地面線 348 遠一點）。
-    'ch1_pawnshop_front': [{"id": "shop_counter", "kind": "counter", "rect": [36, 207, 444, 129]}],
-    # 來源畫布中的實際家具表面；與廚房背景一起轉換。
-    'ch1_pawnshop_kitchen': kitchen_staging.FURNITURE,
+    # 量自立繪（ST-10，2026-10-12；把立繪縮成舞台座標後疊格線量）。演員的縮放要讓家具落在比例表內。
     # 復原館：吧台（檯面 y≈178、底邊 y≈250）與四張吧台凳（座面 y≈203、底座 y≈252，NE-500 疊格線量）。都在演員後面那一層。
     # 凜坐第三張（x 232～262），面向站在吧台邊的阿梨（劇本 C1-12：凜走進來，坐下）。
     'ch1_revival_lounge': [{"id": "bar_counter", "kind": "counter", "rect": [56, 178, 372, 72]},
@@ -102,9 +95,8 @@ FURNITURE = {
                            {"id": "bar_stool_3", "kind": "bar_stool", "rect": [232, 203, 30, 49]},
                            {"id": "bar_stool_4", "kind": "bar_stool", "rect": [327, 203, 30, 49]}],
 }
-# 個別舞台的來源畫布與縮放；廚房採用無烘入壺的立繪，互動道具另層組裝。
+# 個別舞台的來源畫布與縮放。
 STAGE_ART = {
-    'ch1_pawnshop_kitchen': kitchen_staging.BACKGROUND,
     # BG-117：街、攤車、棚子、燈籠、油紙傘、板凳畫在同一張（tools/assets/build_noodle_stall_set.py）。
     # 縮放 0.43 讓畫裡矮凳的座面高（55 像素）等於凜坐下的髖高；矮凳座面正好落在 meal_staging 的 BENCH_X、SEAT_Y。
     'ch1_dawn_noodle_stall': dict(path='dawn_noodle_stall_set.webp', pos=[63.1, -1.0], width=1536, scale=.43),
@@ -168,16 +160,10 @@ LOUNGE_UMBRELLA = {
     "scale": 0.195, "source_width": 152, "filter": "linear", "modulate": "#93706a",
     "support": "斜靠在吧台左端",
 }
-from shop_staging import shop_front_layers  # noqa: E402  店面的櫃台前緣、地下室門、傘桶、凜的本子（NE-500）
 
 
 # 演員縮放：{舞台: {骨架: 縮放}}。同一個舞台上的人高度大致一致。
 SCALE = {
-    # 店面：櫃台約 0.65 個身高。老K用 3.6：3.7 在 21:9 黑邊與對話框之間（畫面 43～232）差 2 像素放不下。
-    'ch1_pawnshop_front': {'rin': 3.4, 'old_k': 3.6},
-    # 廚房的桌椅與門是照 3.9～4.3 畫的（桌面 109 像素）。用 3.9／4.0 搭配延展版立繪把鏡頭拉遠到 0.8，
-    # 人在畫面上的大小不變，桌子回到約 0.48 個身高（原本用 3.0 是把人縮小，桌面高到腰以上）。
-    'ch1_pawnshop_kitchen': {'rin': 3.9, 'old_k': 4.0},
     'ch1_rooftop': {'rin': 2.2, 'night_worker': 2.3},
     'ch1_revival_room': {'rin': 2.5},
     # 復原館的吧台只有 72 像素高：2.4 時吧台只到大腿（0.51 個身高）、吧台凳到膝蓋；2.0 時吧台約 0.62 個身高。
@@ -229,8 +215,6 @@ def write_stage(stage_id, scene, top, bottom, rain, glow, extra):
     ]
     if 'modulate' in tone:
         layers[1]["modulate"] = tone['modulate']
-    if stage_id == 'ch1_pawnshop_front':
-        layers[2:2] = [dict(layer) for layer in shop_front_layers()]
     if stage_id == 'ch1_revival_lounge':
         layers[2:2] = [dict(LOUNGE_UMBRELLA)] + [dict(shadow) for shadow in LOUNGE_SHADOWS]
         for index, (prop, kind) in enumerate(((LOUNGE_POT, "soup_pot"), (LOUNGE_BOWL, "cup"), (LOUNGE_CUP, "cup")), start=3 + len(LOUNGE_SHADOWS)):
@@ -243,12 +227,6 @@ def write_stage(stage_id, scene, top, bottom, rain, glow, extra):
                               "rect": [round(x - px * scale, 2), round(y - py * scale, 2),
                                        round(width * scale, 2), round(height * scale, 2)],
                               "support": "bar_counter"})
-    if stage_id == 'ch1_pawnshop_kitchen':
-        try:
-            from .kitchen_staging import layers as kitchen_layers
-        except ImportError:
-            from kitchen_staging import layers as kitchen_layers
-        layers.extend(kitchen_layers())
     if stage_id == 'ch1_revival_room':
         try:
             from . import clinic_staging
@@ -469,30 +447,6 @@ def build():
     SCENES.clear()
     RESPAWN.clear()
     DEATH_SCENES.clear()
-    # ---------------------------------------------------------------------
-    # 過場 1／3：開場（≤20 秒）：雨、水位、老K、差事、一成照抽。其他劇情都在地圖上（氣泡、廣播、人物對話）。
-    # 設計與逐窗口表見 design/13-story-v2/CH01_NARRATIVE_V2.md。
-    # ---------------------------------------------------------------------
-    st = 'ch1_pawnshop_front'
-    y = FLOOR[st]
-    animated('ch1_c01_open', [
-        {"do": "scene", "id": "rainy_harbor", "pos": [320, 330], "fade": 1.0},
-        narrate(["港區水位三點二公尺，持續上升"], 1.6),
-        fx('lightning', 0.5),
-        title("傘", "かさ　Kasa", 1.8),
-        # 黑邊開著時腳底到框頂 233、頭頂到黑邊 45 之間只有約 184 像素（ST-10）：老K站著約 207，鏡頭拉遠到 0.88。
-        stage(st, 320, 250, 0.88, 1.0),
-        actor('rin', 'rin', 385, y, -1, scale=actor_scale(st, 'rin'), pose='idle'),
-        actor('k', 'old_k', 175, y, 1, scale=actor_scale(st, 'old_k'), speaker='old_k', loop='wipe_hands'),
-        sfx('pickup', -16),
-        wait(0.4),
-        say('old_k', "鷺是接案的，她在屋頂等你。"),
-        pose('rin', 'idle'),
-        say('rin', "管著這座城的天穹又找我？你還抽一成保我復原？"),
-        say('old_k', "保費照抽喔。先去後面試槍。"),
-        fade(1.0, 0.8),
-    ], budget=20.0)
-
     # 晚飯（廚房，進門就開始）：老K站在桌邊。氣泡不鎖操作；說完才寫旗標，樓梯才會開（出入口 S）。
     lines_scene('ch1_b_dinner', 'bubbles', [
         ('old_k', "今天的飯煮好了喔。"),
@@ -554,8 +508,6 @@ def build():
     # 出門「帶傘了嗎」（ST-68，CUTSCENE_PLAN.md CH1-1）：全作的情感核心第一次由老K當面問。
     # 原本是凜走上街時的兩句轉述氣泡；同一個街口觸發點（凜第一次踏上街就播，只播一次），演的是剛才在店門口那一刻。
     # 傘桶、門與雨聲是過場線要補的舞台需求（CH01_STAGING_REQUESTS.md）。
-    st = 'ch1_pawnshop_front'
-    y = FLOOR[st]
     # 走位照 CH01_STAGING_REQUESTS.md（NE-500，shop_staging.umbrella_at_the_door）。
     import shop_staging
     animated('ch1_b_street_in', shop_staging.umbrella_at_the_door(say, wait, fade), budget=20.0)
@@ -713,38 +665,6 @@ def build():
         ('ali', "我住市集後方三樓，敲三下再敲兩下，我就知道是你。"),
     ], flags=['knows_ali_address'])
 
-    # 過場 3／3：回家（章末，≤60 秒）：水燒乾了、空眼神（老K在爐子前，凜從門口走進來）
-    st = 'ch1_pawnshop_kitchen'
-    y = FLOOR[st]
-    animated('ch1_c14_home', [
-        # 廚房與店面是同一棟房子，演員縮放和店面一致（凜約 197、老K約 207 像素）；鏡頭 0.86，
-        # 黑邊開著時兩個人的頭和腳都在黑邊與對話框之間（ST-10）。再拉遠會拍到立繪外面。
-        stage(st, 320, 200, 0.86, 1.4),
-        actor('rin', 'rin', 575, y, -1, scale=actor_scale(st, 'rin')),
-        actor('k', 'old_k', 120, y, -1, scale=actor_scale(st, 'old_k'), speaker='old_k'),
-        move('rin', 330, y, 2.6, True, 'walk'),
-        say('rin', "老K，壺裡沒水了。"),
-        face('k', 1),
-        say('old_k', "你已經回來了啊。"),
-        say('old_k', "水燒乾了喔。"),
-        wait(0.5),
-        say('rin', "水已經燒乾了。"),
-        say('old_k', "我這記性越來越差了喔。"),
-        say('old_k', "我去裝個水。"),
-        move('k', 500, y, 2.8, True, 'walk'),
-        sfx('switch', -10),
-        wait(1.4),
-        face('k', -1),
-        move('k', 190, y, 2.8, True, 'walk'),
-        cam(292, 190, 0.88, 1.6),  # 往爐子推近一點；再近老K的頭會被切，再往左會拍到立繪外面
-        wait(3.0),
-        say('old_k', "…你什麼時候回來的？"),
-        say('rin', "我剛剛才回來。"),
-        say('old_k', "水燒好了喔，來喝一杯。"),
-        wait(1.4),
-        fade(1.0, 1.4),
-    ], budget=70.0)  # CUTSCENE_PLAN.md CH1-3「水燒乾了」上限 80 秒；NE-500 加了地下室門與本子的結尾後預估約 63 秒，第一章過場總佔比仍在 8% 內
-
 
 def build_production_source():
     """Return complete authored source; this does not change loaded game data."""
@@ -755,7 +675,7 @@ def _retained_document(source):
     build()
     # ST-16's P06 owns the upstream exit.  Do not replay the old trial-gun intro
     # after that exit or fabricate a completed prologue in this chapter source.
-    superseded = set(source.segments) | {"ch1_c01_open", "ch1_t_ali_2", "ch1_t_ali_3"}
+    superseded = set(source.segments) | {"ch1_t_ali_2", "ch1_t_ali_3"}
     retained = {ident: scene for ident, scene in SCENES.items() if ident not in superseded}
     return {"chapter": CHAPTER, "speakers": SPEAKERS, "respawn_scenes": RESPAWN,
             "death_scenes": DEATH_SCENES, "scenes": retained}

@@ -53,7 +53,7 @@ PAUSES = (2.0, 1.4, 1.2, 1.0)  # 開頭只有雨聲的廣場、念完名字、�
 SET = LevelSet(LEVEL_ID, floor=FLOOR, scale=SCALE, anchor=POLE, anchor_x=POLE_X, centered=True)
 
 STAGE = Stage(
-    STAGE_ID, floor=FLOOR, scale=SCALE, shot=(321, 238, 0.85),
+    STAGE_ID, floor=FLOOR, scale=SCALE, shot=(321, 238, 0.875),
     layers=({"kind": "gradient", "top": "#04041a", "bottom": "#000000", "parallax": 0.0},
             *SET.layers(-36.0),
             {"kind": "sprite", "id": UMBRELLA, "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__broken_umbrella.png",
@@ -64,7 +64,7 @@ STAGE = Stage(
              "depth": "front", "support": "隊尾的人抱在胸前"},
             {"kind": "rain", "depth": "front", "opacity": 0.38, "rain": 0.95, "wind": 0.3, "floor": FLOOR}))
 
-SHOT_WIDE = dict(x=321, y=238, zoom=0.85)                     # 夜裡下雨的廣場：從申請亭、整條隊伍到喇叭，凜很小，站在喇叭桿前；左右剛好到背景照片的邊
+SHOT_WIDE = dict(x=321, y=238, zoom=0.875)                     # 夜裡下雨的廣場：從申請亭、整條隊伍到喇叭，凜很小，站在喇叭桿前；左右剛好到背景照片的邊
 SHOT_SPEAKER = dict(x=400, y=108, zoom=2.8, feet=120)          # 雨裡的四個號角喇叭，左邊路燈的光掃到喇叭口；凜在畫面下方外面
 # 凜的中景：對話框在下方時胸口以上要在框的上緣之上（TextBoxPlacement），所以鏡頭中心不低於 地面 − 49/zoom − 0.45 身高
 SHOT_RIN = dict(x=372, y=228, zoom=2.2, feet=235)              # 凜在聽，喇叭桿在她旁邊

@@ -1,38 +1,41 @@
-"""店面舞台的物件與三場戲的走位（NE-500，故事線 ST-68 的舞台需求 CH01_STAGING_REQUESTS.md）。
+"""當舖店面三場戲的走位（NE-500，故事線 ST-68 的舞台需求 CH01_STAGING_REQUESTS.md；NE-575 改演在關卡的店面）。
 
-序章 PRO-1「雨裡的燈」、第一章 CH1-1「帶傘了嗎」、CH1-3「水燒乾了」的結尾都在當舖店面。
+序章 PRO-1「雨裡的燈」、第一章 CH1-1「帶傘了嗎」、CH1-3「水燒乾了」的結尾都在當舖店面，擺設和位置照第一章的關卡：
+前門在右邊、傘桶在門和工作桌之間、地下室的鐵門在櫃台左邊。前兩場是晚上，最後一場是天亮（同一間店，兩張背景）。
+圖層：老K第 0 組、櫃台和檯面上的東西第 1 組、凜第 2 組、門板第 3 組（人走進門洞、門關上時被門擋住）。
 """
 from __future__ import annotations
 
-# 店面的舞台物件（NE-500，ST-68 的舞台需求）。尺寸一律用「演員縮放 × 世界尺寸 ÷ 貼圖寬」。
-SHOP_SCALE = 3.4
+from shop_level import COUNTER, FLOOR as SHOP_FLOOR, SCALE as SHOP_SCALE, shop_layers, shop_stage
+from stage_model import standing_shot
+
 SP = "res://art/environment/scene_props/"
-# 櫃台前緣：從立繪裁下來、夾在演員之間（actor_slot 1）。老K用第 0 組站在櫃台後，凜用第 2 組站在櫃台前。
-# 預設不顯示，只有需要「人在櫃台後」的段落打開（其他段落沿用原本的站位）。
-SHOP_COUNTER_FRONT = {
-    "kind": "sprite", "id": "shop_counter_front", "path": "res://art/environment/scenes/pawnshop_front.webp",
-    "region": [208, 478, 892, 294], "pos": [40, 203], "scale": 0.5, "source_width": 1536, "filter": "linear",
-    "lighting": "baked", "actor_slot": 1, "visible": False,
-}
-# 地下室的門：和關卡一樣在櫃台左邊（關卡 x=42、櫃台 x=52），貼著後牆站在櫃台後那一層的地面（y≈336）。
-# 平常關著、沒有光；老K下樓時打開（open），關上後門縫透出暖光（lit）。門用最後一組圖層（3），人走進門洞時被門框擋住。
-SHOP_DOOR_SCALE = round(SHOP_SCALE * 33.6 / 249.0, 5)
-SHOP_BASEMENT_DOOR = {
-    "kind": "sprite", "id": "basement_door", "path": SP + "basement_door/basement_door__locked_iron_door_unlit.png",
-    "pos": [-75, round(336 - 504 * SHOP_DOOR_SCALE, 2)], "scale": SHOP_DOOR_SCALE, "source_width": 249, "filter": "linear", "actor_slot": 3,
-    "states": {"lit": {"path": SP + "basement_door/basement_door__locked_iron_door.png"},
-               "open": {"path": SP + "basement_door/basement_door__iron_doorway_open.png"}},
-    "support": "後牆上的門框，站在櫃台後那一層的地面 y=336",
-}
-# 傘桶：店門內側、櫃台右端旁（凜出門會經過它）。其中一把收起的黑傘歪著，老K從櫃台後伸手扶正。
-SHOP_STAND_SCALE = round(SHOP_SCALE * 14.9 / 120.0, 5)
-SHOP_UMBRELLA_STAND = {
-    "kind": "sprite", "id": "shop_umbrella_stand", "path": SP + "harbor_street/harbor_street__umbrella_stand.png",
-    "pos": [492, round(346 - 240 * SHOP_STAND_SCALE, 2)], "scale": SHOP_STAND_SCALE, "source_width": 120, "filter": "linear",
-}
+NIGHT_STAGE, DAWN_STAGE = "ch1_pawnshop_shop", "ch1_pawnshop_shop_dawn"
+STAND = "harbor_street__umbrella_stand"
+IRON_DOOR = "basement_door__locked_iron_door"
+
+# 前門：關卡的出入口（第 74 欄，32×68），門框和門板是同兩張圖（data/environment/door_looks.json 的 wood）。
+FRONT_DOOR_X = 810.0
+_FRAME_W, _FRAME_H = 32 * SHOP_SCALE, 68 * SHOP_SCALE
+_OPENING = (0.1437, 0.1118, 0.8438, 0.9529)
+
+
+def _front_door() -> list[dict]:
+    left, top = FRONT_DOOR_X - _FRAME_W / 2, SHOP_FLOOR - _FRAME_H
+    leaf_scale = _FRAME_W * (_OPENING[2] - _OPENING[0]) / 224
+    return [
+        {"kind": "sprite", "id": "front_door_frame", "path": SP + "door_parts/door_parts__wood_frame.png", "pos": [round(left, 1), round(top, 1)],
+         "scale": round(_FRAME_W / 320, 4), "source_width": 320, "filter": "linear", "support": "店的前門，和關卡同一個位置"},
+        {"kind": "sprite", "id": "front_door", "path": SP + "door_parts/door_parts__wood_leaf.png",
+         "pos": [round(left + _FRAME_W * _OPENING[0], 1), round(top + _FRAME_H * _OPENING[1], 1)],
+         "scale": round(leaf_scale, 4), "source_width": 224, "filter": "linear", "actor_slot": 3, "support": "前門的門板"},
+    ]
+
+
+# 傘桶裡有一把收起的黑傘歪著，老K伸手扶正。
 SHOP_LEANING_UMBRELLA = {
     "kind": "sprite", "id": "shop_leaning_umbrella", "path": SP + "ch2_medic_transport/ch2_medic_transport__closed_umbrella.png",
-    "pivot": [51.0, 322.0], "pos": [512, 330], "scale": round(27.58 * SHOP_SCALE / 331.0, 5), "source_width": 109,
+    "pivot": [51.0, 322.0], "pos": [646, 282.6], "scale": round(27.58 * SHOP_SCALE / 331.0, 5), "source_width": 109,
     "filter": "linear", "support": "傘尖插在傘桶裡",
 }
 SHOP_UMBRELLA_LEAN = -0.3
@@ -40,39 +43,55 @@ SHOP_UMBRELLA_HANDLE = [54.0, 50.0]
 # 凜的本子：黑色硬皮、角被水泡過。拿在手上（closed）、翻開寫字（open）。
 RIN_NOTEBOOK = {
     "kind": "sprite", "id": "rin_notebook", "path": SP + "rin_notebook/rin_notebook__closed.png",
-    "pos": [0, 0], "scale": 0.17, "source_width": 120, "filter": "linear", "visible": False, "depth": "front",
+    "pos": [0, 0], "scale": 0.1, "source_width": 120, "filter": "linear", "visible": False, "depth": "front",
     "states": {"open": {"path": SP + "rin_notebook/rin_notebook__open.png"}},
     "support": "凜手上",
 }
 RIN_NOTEBOOK_GRIP = [60.0, 42.0]
 
+SHOT_DOOR = standing_shot(SHOP_FLOOR, 650, 1.4)  # 前門和凜
+SHOT_COUNTER = standing_shot(SHOP_FLOOR, 262, 1.5)  # 櫃台兩邊的兩個人
+SHOT_LEAVING = standing_shot(SHOP_FLOOR, 602, 1.36)  # 櫃台右端到前門
+SHOT_STAND = standing_shot(SHOP_FLOOR, 640, 1.55)  # 老K和傘桶
+SHOT_BASEMENT = standing_shot(SHOP_FLOOR, -60, 1.4)  # 鐵門和店裡
+SHOT_LAST = standing_shot(SHOP_FLOOR, -84, 1.55)  # 凜的臉與門縫
+K_COUNTER_X, K_PEEK_X = 200, 236  # 櫃台後面
+RIN_COUNTER_X = 318               # 櫃台右端前面
+K_SEES_OFF_X = 398                # 櫃台和工作桌之間
+K_STAND_X = 622                   # 傘桶左邊
+RIN_WATCH_X = -90                 # 地下室門的右邊
 
-# 立繪下緣之外的地板（tools/story/shop_floor_apron.py 產生）：沒有對話框時鏡頭會拍到那裡。
-SHOP_FLOOR_APRON = {
-    "kind": "sprite", "id": "shop_floor_apron", "path": "res://art/environment/stages/pawnshop_front_floor.png",
-    "pos": [-64, 396], "scale": 0.5, "source_width": 1536, "filter": "linear", "support": "立繪地板往前的延伸",
+
+def _shop(plate: str, ident: str, shot: tuple[float, float, float]):
+    level, base = shop_layers(plate, replace=_ON_COUNTER[plate])
+    layers = []
+    for layer in base:
+        if STAND in str(layer.get("path", "")):
+            layers.append(SHOP_LEANING_UMBRELLA)   # 插在桶子裡：畫在桶子後面
+        layers.append(layer)
+    if plate == "ch1_pawnshop_shop":
+        layers += _front_door()
+    return shop_stage(ident, (*layers, RIN_NOTEBOOK), dict(x=shot[0], y=shot[1], zoom=shot[2]))
+
+
+_COUNTER_SLOT = {COUNTER: {"id": "shop_counter", "actor_slot": 1}, "pawnshop_front__locked_ledger_box": {"actor_slot": 1}}
+_ON_COUNTER = {
+    "ch1_pawnshop_shop": _COUNTER_SLOT,
+    "ch1_dawn_shop": {**_COUNTER_SLOT, IRON_DOOR: {
+        "id": "basement_door", "level_prop": IRON_DOOR, "path": SP + "basement_door/basement_door__locked_iron_door_unlit.png", "glow": False, "actor_slot": 3,
+        "states": {"lit": {"path": SP + "basement_door/basement_door__locked_iron_door.png"},
+                   "open": {"path": SP + "basement_door/basement_door__iron_doorway_open.png"}}}},
 }
+STAGES = (_shop("ch1_pawnshop_shop", NIGHT_STAGE, SHOT_DOOR), _shop("ch1_dawn_shop", DAWN_STAGE, SHOT_BASEMENT))
 
 
-def shop_front_layers():
-    return [SHOP_FLOOR_APRON, SHOP_LEANING_UMBRELLA, SHOP_UMBRELLA_STAND, SHOP_BASEMENT_DOOR, SHOP_COUNTER_FRONT, RIN_NOTEBOOK]
-
-
-SHOP_FLOOR = 348
-RIN_SCALE = 3.4
-K_SCALE = 3.6
-# 21:9 下人在框內最多推到 0.92（老K的頭頂 y≈145 要在上黑邊之下、凜的腳 y=348 要在對話框之上）。
-SHOT_WIDE = (320, 290, 0.88)
-SHOT_COUNTER = (285, 292, 0.92)   # 再往左會拍到立繪左緣外面
-
-
-def _stage(fade, props, shot=SHOT_WIDE):
-    return {"do": "scene", "id": "ch1_pawnshop_front", "pos": [shot[0], shot[1]], "zoom": shot[2], "fade": fade, "props": props}
+def _stage(fade, props, shot, ident=NIGHT_STAGE):
+    return {"do": "scene", "id": ident, "pos": [shot[0], shot[1]], "zoom": shot[2], "fade": fade, "props": props}
 
 
 def _actor(ident, kind, x, facing, layer, **extra):
     step = {"do": "actor", "id": ident, "kind": kind, "pos": [x, SHOP_FLOOR], "facing": facing,
-            "scale": RIN_SCALE if kind == "rin" else K_SCALE, "weapon": "", "layer": layer}
+            "scale": SHOP_SCALE, "weapon": "", "layer": layer}
     step.update(extra)
     return step
 
@@ -96,17 +115,23 @@ def _release(ident, hand="front", time=0.35):
     return {"do": "reach", "id": ident, "hand": hand, "release": True, "time": time, "wait": True}
 
 
-# 凜拿本子：遠側的手在胸前拿著本子，近側的手在本子上寫（面向左，站在櫃台前 x=300 時）。
-NOTEBOOK_AT_CHEST = (302.0, 212.0)
-PEN_STROKES = ((299.0, 208.0), (296.0, 210.5))
+# 凜拿本子：遠側的手在胸前拿著本子，近側的手在本子上寫（面向左；位置相對於她站的地方）。
+NOTEBOOK_AT_CHEST = (-10.6, -80.0)
+PEN_STROKES = ((-12.4, -82.4), (-14.1, -80.9))
+IN_POCKET = (3.5, -5.9)
 
 
-def take_out_notebook(at=NOTEBOOK_AT_CHEST):
+def _by_rin(x, point):
+    return (round(x + point[0], 2), round(SHOP_FLOOR + point[1], 2))
+
+
+def take_out_notebook(x):
+    at = _by_rin(x, NOTEBOOK_AT_CHEST)
     s = RIN_NOTEBOOK["scale"]
     pos = [round(at[0] - RIN_NOTEBOOK_GRIP[0] * s, 2), round(at[1] - RIN_NOTEBOOK_GRIP[1] * s, 2)]
     return [
         {"do": "prop_move", "id": "rin_notebook", "to": pos, "time": 0},
-        _reach("rin", (at[0] + 6, at[1] - 10), hand="back", time=0.35),  # 手伸進外套內袋
+        _reach("rin", (at[0] + IN_POCKET[0], at[1] + IN_POCKET[1]), hand="back", time=0.35),  # 手伸進外套內袋
         {"do": "prop_visible", "id": "rin_notebook", "visible": True},
         _reach("rin", RIN_NOTEBOOK_GRIP, hand="back", prop="rin_notebook", time=0.35),
         {"do": "prop_hold", "id": "rin_notebook", "actor": "rin", "hand": "back", "point": RIN_NOTEBOOK_GRIP, "follow_rotation": False},
@@ -114,15 +139,16 @@ def take_out_notebook(at=NOTEBOOK_AT_CHEST):
     ]
 
 
-def write_in_notebook(strokes=PEN_STROKES):
-    return [_reach("rin", point, time=0.24) for point in strokes]
+def write_in_notebook(x, strokes=PEN_STROKES):
+    return [_reach("rin", _by_rin(x, point), time=0.24) for point in strokes]
 
 
-def put_away_notebook(at=NOTEBOOK_AT_CHEST):
+def put_away_notebook(x):
+    at = _by_rin(x, NOTEBOOK_AT_CHEST)
     return [
         _release("rin", time=0.25),
         {"do": "prop", "id": "rin_notebook", "state": "default"},
-        _reach("rin", (at[0] + 6, at[1] - 10), hand="back", time=0.35),
+        _reach("rin", (at[0] + IN_POCKET[0], at[1] + IN_POCKET[1]), hand="back", time=0.35),
         {"do": "prop_release", "id": "rin_notebook"},
         {"do": "prop_visible", "id": "rin_notebook", "visible": False},
         _release("rin", hand="back"),
@@ -132,9 +158,9 @@ def put_away_notebook(at=NOTEBOOK_AT_CHEST):
 def prologue_shop(say, wait, fade):
     """PRO-1 雨裡的燈：凜進門甩雨、回頭看門扣；走到櫃台前掏本子寫數字；老K在櫃台後擦手、探頭看本子；「保單」那句之後他擦手的動作停住。"""
     return [
-        _stage(1.0, {"shop_counter_front": {"visible": True}, "shop_leaning_umbrella": {"angle": SHOP_UMBRELLA_LEAN}}),
-        _actor("k", "old_k", 175, 1, 0, speaker="old_k", loop="wipe_hands"),
-        _actor("rin", "rin", 600, -1, 2, speaker="rin", pose="idle"),
+        _stage(1.0, {"shop_leaning_umbrella": {"angle": SHOP_UMBRELLA_LEAN}}, SHOT_DOOR),
+        _actor("k", "old_k", K_COUNTER_X, 1, 0, speaker="old_k", loop="wipe_hands"),
+        _actor("rin", "rin", 770, -1, 2, speaker="rin", pose="idle"),
         {"do": "sfx", "id": "door_wood_close", "volume": -10},
         {"do": "gesture", "id": "rin", "name": "hair_sweep"},  # 進門甩雨
         wait(0.6),
@@ -142,28 +168,29 @@ def prologue_shop(say, wait, fade):
         {"do": "face", "id": "rin", "dir": 1},  # 回頭看門
         say("rin", "你那個門扣又鬆了。"),
         {"do": "face", "id": "rin", "dir": -1},
-        _move("rin", 320, 1.4),
-        *take_out_notebook(),
-        *write_in_notebook(),
+        _cam(SHOT_COUNTER, 3.4),
+        _move("rin", RIN_COUNTER_X, 3.4),
+        wait(0.3),
+        *take_out_notebook(RIN_COUNTER_X),
+        *write_in_notebook(RIN_COUNTER_X),
         {"do": "pose", "id": "k", "pose": "idle", "loop": ""},
-        _move("k", 218, 0.8),  # 櫃台後探頭看本子
+        _move("k", K_PEEK_X, 0.6),  # 櫃台後探頭看本子
         {"do": "face", "id": "k", "dir": 1},
         {"do": "pose", "id": "k", "pose": "idle", "loop": "wipe_hands"},
         say("old_k", "又在算晴岸那間喔。那裡光電梯就要換兩趟。"),
-        _cam(SHOT_COUNTER, 2.4),
-        *write_in_notebook(PEN_STROKES[::-1]),
+        *write_in_notebook(RIN_COUNTER_X, PEN_STROKES[::-1]),
         say("rin", "四十八萬，我有兩萬七千四了。那裡下午有太陽，你衣服才乾得了。"),
         say("old_k", "我住這裡好好的。衣服晾久一點，也是會乾啊。"),
-        *write_in_notebook(),
+        *write_in_notebook(RIN_COUNTER_X),
         say("rin", "你上次曬到太陽是什麼時候？……一成我照給，保單別給我停掉。"),
         # 擦手停住：全作第一個伏筆。兩手停在櫃台上方擦到一半的位置約 0.9 秒，不加特寫與音效，再接著擦。
-        dict(_reach("k", (232.0, 196.0), time=0.12), wait=False),
-        _reach("k", (225.0, 199.0), hand="back", time=0.12),
+        dict(_reach("k", (K_PEEK_X + 8.2, SHOP_FLOOR - 89.4), time=0.12), wait=False),
+        _reach("k", (K_PEEK_X + 4.1, SHOP_FLOOR - 87.6), hand="back", time=0.12),
         wait(0.9),
         dict(_release("k", time=0.3), wait=False),
         _release("k", hand="back", time=0.3),
         say("old_k", "後面那批靶妳去試一試，試完吃飯。"),
-        *put_away_notebook(),
+        *put_away_notebook(RIN_COUNTER_X),
         fade(1.0, 0.8),
     ]
 
@@ -178,12 +205,12 @@ def _handle_at(angle):
 
 
 def umbrella_at_the_door(say, wait, fade):
-    """CH1-1 帶傘了嗎：凜往門口走、經過傘桶不看；老K在櫃台後問；凜在門口回頭；出門後老K伸手把歪掉的傘扶正。"""
+    """CH1-1 帶傘了嗎：凜往門口走、經過傘桶不看；老K站在櫃台旁問；凜在門口回頭；出門後老K伸手把歪掉的傘扶正。"""
     return [
-        _stage(1.0, {"shop_counter_front": {"visible": True}, "shop_leaning_umbrella": {"angle": SHOP_UMBRELLA_LEAN}}),
-        _actor("k", "old_k", 175, 1, 0, speaker="old_k", loop="wipe_hands"),
-        _actor("rin", "rin", 300, 1, 2, speaker="rin", pose="idle"),
-        _move("rin", 612, 2.8, wait=False),  # 邊走邊回，經過傘桶不轉頭
+        _stage(1.0, {"shop_leaning_umbrella": {"angle": SHOP_UMBRELLA_LEAN}}, SHOT_LEAVING),
+        _actor("k", "old_k", K_SEES_OFF_X, 1, 0, speaker="old_k", loop="wipe_hands"),
+        _actor("rin", "rin", 470, 1, 2, speaker="rin", pose="idle"),
+        _move("rin", 764, 2.7, wait=False),  # 邊走邊回，經過傘桶不轉頭；停在門板左邊，門板畫在人前面
         wait(0.5),
         say("old_k", "帶傘了嗎？"),
         say("rin", "下面本來就是水。"),
@@ -195,19 +222,22 @@ def umbrella_at_the_door(say, wait, fade):
         {"do": "face", "id": "rin", "dir": 1},
         say("rin", "飯留著，我回來吃。"),
         {"do": "sfx", "id": "door_wood_open", "volume": -10},
-        _move("rin", 720, 0.9),
+        {"do": "prop_visible", "id": "front_door", "visible": False},
+        _move("rin", FRONT_DOOR_X, 0.4),
+        wait(0.2),
+        {"do": "prop_visible", "id": "front_door", "visible": True},
         {"do": "remove", "id": "rin"},
         {"do": "sfx", "id": "door_wood_close", "volume": -12},
-        # 最後只剩老K：他看著傘桶，從櫃台後伸手把歪掉的那把扶正。
+        # 最後只剩老K：他走到傘桶旁，把歪掉的那把扶正。
         {"do": "pose", "id": "k", "pose": "idle", "loop": ""},
-        _move("k", 464, 1.2),
+        _cam(SHOT_STAND, 2.0),
+        _move("k", K_STAND_X, 2.0),
         {"do": "face", "id": "k", "dir": 1},
-        _cam((356, 292, 0.92), 1.4),  # 右緣不超出立繪（704 − 320 ÷ 0.92）
-        {"do": "pose", "id": "k", "pose": "stoop", "pose_reason": "傘柄在大腿高，彎腰伸手扶正傘桶裡歪掉的傘。", "pose_support": "雙腳踩在櫃台後的地面。"},
+        {"do": "pose", "id": "k", "pose": "stoop", "pose_reason": "傘柄在大腿高，彎腰伸手扶正傘桶裡歪掉的傘。", "pose_support": "雙腳踩著店裡的地板。"},
         wait(0.4),
-        _reach("k", SHOP_UMBRELLA_HANDLE, prop="shop_leaning_umbrella", time=0.45),
+        _reach("k", SHOP_UMBRELLA_HANDLE, prop="shop_leaning_umbrella", time=0.45, angle=1.3),
         {"do": "prop_hold", "id": "shop_leaning_umbrella", "actor": "k", "hand": "front", "point": SHOP_UMBRELLA_HANDLE, "follow_rotation": True},
-        _reach("k", _handle_at(0.0), time=0.6, angle=-SHOP_UMBRELLA_LEAN),
+        _reach("k", _handle_at(0.0), time=0.6, angle=1.3),
         {"do": "prop_release", "id": "shop_leaning_umbrella"},
         _release("k", time=0.4),
         {"do": "pose", "id": "k", "pose": "idle"},
@@ -217,25 +247,25 @@ def umbrella_at_the_door(say, wait, fade):
 
 
 def basement_light(wait):
-    """CH1-3 的結尾：老K從廚房到店面，解開櫃台左邊地下室門的鍊子下樓；凜跟到店面，看著門縫的光，掏出本子。"""
+    """CH1-3 的結尾：老K從廚房走回店面，解開櫃台左邊地下室門的鍊子下樓；凜跟到店面，看著門縫的光，掏出本子。"""
     return [
-        _stage(0.4, {"basement_door": {"state": "default"}}, shot=(300, 291, 0.88)),
-        _actor("k", "old_k", 710, -1, 0, speaker="old_k"),  # 整個人在畫面外（右緣 664）：淡入時不能露出半個身體站著等
-        _move("k", 52, 2.16),
-        _reach("k", (40, 232), time=0.4, angle=3.14),  # 解開門上的鍊子
+        _stage(0.4, {"basement_door": {"state": "default"}}, SHOT_BASEMENT, DAWN_STAGE),
+        _actor("k", "old_k", 210, -1, 0, speaker="old_k"),  # 整個人在畫面外（右緣 168）：淡入時不能露出半個身體站著等
+        _move("k", -160, 2.9),
+        _reach("k", (-164, 224), time=0.4, angle=1.38),  # 解開門上的鍊子
         {"do": "sfx", "id": "door_locked", "volume": -14},
         _release("k", time=0.3),
         {"do": "prop", "id": "basement_door", "state": "open"},
         {"do": "sfx", "id": "door_steel_open", "volume": -12},
-        _move("k", -18, 1.0),  # 走進門洞，被門框擋住
+        _move("k", -198, 0.8),  # 走進門洞，被門框擋住
         {"do": "remove", "id": "k"},
         {"do": "prop", "id": "basement_door", "state": "lit"},
         {"do": "sfx", "id": "door_steel_close", "volume": -14},
-        _actor("rin", "rin", 710, -1, 2, speaker="rin", pose="idle"),
-        _move("rin", 170, 1.76),
+        _actor("rin", "rin", 210, -1, 2, speaker="rin", pose="idle"),
+        _move("rin", RIN_WATCH_X, 2.4),
         wait(0.8),  # 看著門縫的光
-        *take_out_notebook((152.0, 212.0)),
-        *write_in_notebook(((149.0, 208.0), (146.0, 210.0))),
+        *take_out_notebook(RIN_WATCH_X),
+        *write_in_notebook(RIN_WATCH_X),
     ]
 
 
@@ -257,9 +287,9 @@ def notebook_insert(wait):
 def basement_last_look(wait, fade):
     """回到店面：凜闔上本子，看著門縫的光；最後一格同時看得到她的臉與門縫。"""
     return [
-        _stage(0.35, {"basement_door": {"state": "lit"}}, shot=(292, 292, 0.9)),  # 本子收好之後切回來：凜看著門縫
-        _actor("rin", "rin", 170, -1, 2, speaker="rin", pose="idle"),
-        _cam((285, 292, 0.92), 2.0),
+        _stage(0.35, {"basement_door": {"state": "lit"}}, standing_shot(SHOP_FLOOR, SHOT_LAST[0] + 14, 1.45), DAWN_STAGE),  # 本子收好之後切回來：凜看著門縫
+        _actor("rin", "rin", RIN_WATCH_X, -1, 2, speaker="rin", pose="idle"),
+        _cam(SHOT_LAST, 2.0),
         wait(1.4),
         fade(1.0, 1.4),
     ]

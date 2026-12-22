@@ -17,7 +17,7 @@
 | `ch6_broadcast_outside`（H16 前庭）、`ch6_recording_booth`（H17） | 6.06 入口、6.11 SQ4、6.12 B10 |
 | `ch6_ali_homefront` 的後門 | 轉接分支回 H16 的市集回路。**後門實際只通回雨巷裡的市集路口（`ch6_rain_chase_alley`），沒有通往第二章市集 `ch2_market` 的門**（2026-12-21 查過出入口資料） |
 | 當舖 `pawnshop_front`、`pawnshop_kitchen`、`pawnshop_bathroom` 背景；浴室道具（板凳與臉盆、浴缸、霧面窗）已做好但沒有放進任何關卡 | 6.09、6.10 |
-| 當舖舞台 `ch1_pawnshop_front`、`ch1_pawnshop_kitchen`、`ch2_pawnshop_counter`、`ch4_pawnshop_return` | CH6-4 的舞台底稿 |
+| 當舖舞台 `ch1_pawnshop_shop`、`ch1_pawnshop_kitchen`、`ch2_pawnshop_counter`、`ch4_pawnshop_kitchen`（NE-575 起都照關卡做） | CH6-4 的舞台底稿 |
 | `ch3_clinic`（M5 診所）、`ch4_nursing_ward`（M2 病房一帶） | 6.11 SQ4、SQ5 |
 | `anchor_phone_booth` 背景與第五章電話亭（B1）的接聽流程 | 6.08 來電、6.12 B10 |
 | 監管者頭目的招式組與「復原連結」（第二章共用） | 6.06 棘（NE-560） |
