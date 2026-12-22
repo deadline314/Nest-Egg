@@ -1,6 +1,6 @@
 """CH6-1 念名單的聲音（ST-72；設計 CUTSCENE_PLAN CH6-1）：第六章開場，港區廣場的喇叭下，約 40 秒。
 
-廣場喇叭在念還在等回覆的名字，凜認出那是第二章收音機裡那個平平的聲音（同樣三個名字）；燈在通訊裡說老 K 今天在店裡睡著，他看著；
+廣場喇叭在念還在等回覆的名字，凜認出那是第二章收音機裡那個平平的聲音（同樣三個名字）；燈在通訊裡說她就是之前打聽帳本的人、他回了她，再說老 K 在店裡睡著；
 接著是原本的兩句（蘇請她到橋頭等白燈、凜問貨梯）和選項。
 這是選項場景：選項前只能有舞台、演員、手上拿的東西和台詞（data/story_contracts/ch6.json），所以換鏡頭用重新載入舞台的切鏡，沒有走位和推鏡。
 
@@ -99,11 +99,11 @@ def _shot(shot: dict, fade: float) -> list[dict]:
 
 
 def offer_steps(say, names: tuple, recognise: tuple, lamp: tuple, offer: tuple) -> tuple:
-    """names：喇叭念名單的兩句；recognise：凜認出聲音；lamp：燈說老 K；offer：原本的蘇、凜兩句。每句是 (說話的人, 台詞)。
+    """names：喇叭念名單的兩句；recognise：凜認出聲音；lamp：燈說是他回了蘇、再說老 K，兩句；offer：原本的蘇、凜兩句。每句是 (說話的人, 台詞)。
     停頓（雨聲裡先只有廣場、念完名字、認出聲音之後）登記在 data/story_contracts/ch6.json 這一場的 waits，位置和秒數要一致。"""
     return tuple(
         _shot(SHOT_WIDE, 1.6) + [wait(PAUSES[0]), say(*names[0])]
         + _shot(SHOT_SPEAKER, 0.4) + [say(*names[1]), wait(PAUSES[1])]
-        + _shot(SHOT_RIN, 0.4) + [say(*recognise), wait(PAUSES[2]), say(*lamp), wait(PAUSES[3])]
+        + _shot(SHOT_RIN, 0.4) + [say(*recognise), wait(PAUSES[2]), *(say(*line) for line in lamp), wait(PAUSES[3])]
         + _shot(SHOT_SPEAKER, 0.4) + [say(*offer[0])]
         + _shot(SHOT_RIN, 0.4) + [say(*offer[1])])

@@ -2,7 +2,9 @@
  "_doc": "由 python tools/story/vo_script.py ch5_paymaster 產生，不要手改。每一句：[音檔名, 中文, 日文, 英文, 語氣]（design/23-dialogue-voice §3）。",
  "scenes": {
   "ch5_t_shop_search": [
-   ["ch5_t_shop_search_01","樓下又在漏了，我去看一下。妳先睡喔。","下がまた漏っとる、ちょっと見てくる。先に寝てろ。","It's leaking downstairs again. I'll go take a look. You get to bed.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch5_t_shop_search_01","樓下又在漏了，我去看一下。妳先睡喔。","下がまた漏っとる、ちょっと見てくる。先に寝てろ。","It's leaking downstairs again. I'll go take a look. You get to bed.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_shop_search_02","說好要一起去問他的。","一緒に聞きに行くって、言ったのに。","We were supposed to ask him together.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_shop_search_03","……每次都說在漏水。","……いっつも、水漏れって言う。","...It's always a leak.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_watch_compare": [
    ["ch5_t_watch_compare_01","這張我以前抄過。","これ、前に書き写したやつだ。","I copied this one down once.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

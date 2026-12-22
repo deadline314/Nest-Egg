@@ -5,9 +5,10 @@
    ["ch6_t_offer_approach_01","還沒有回覆的名字。今天再念一次。","まだ返事のない名前です。今日も、もう一度読みます。","These names have had no reply. I will read them again today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_offer_approach_02","陳海生、周美蘭、林兆安。你們的家人來過。","陳海生、周美蘭、林兆安。あなたがたのご家族が訪ねてきました。","Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families came by.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_offer_approach_03","……是收音機那個人。","……ラジオの人だ。","...It's the woman from the radio.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_offer_approach_04","店裡的線我一直聽著喔。老 K 在打呼，妳放心。","店の回線、ずっと聴いてるからね。老K、いびきかいてる。大丈夫。","I've got the shop line open the whole time. Old K's snoring. He's fine.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_offer_approach_05","我是蘇，現在水位四公分，風向偏東。到橋頭等白燈，高架會放下來。","蘇です。水位四センチ、東の風。橋のたもとで白い灯を待って。高架が下ります。","This is Wake. Water at four centimeters, wind from the east. Wait for the white light.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_offer_approach_06","帳本我帶著。……從貨梯上去？","帳簿は持ってる。……あのリフトから？","I've got the ledger. ...Up the freight lift?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+   ["ch6_t_offer_approach_04","之前有人在打聽帳本，就是她。妳說要給大家看，我就回她了。","前に帳簿のことを聞き回ってた人、この人だよ。みんなに見せたいって言うから、返事しといた。","She's the one who was asking around about the ledger. You said you wanted everyone to see it, so I got back to her.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_offer_approach_05","店裡的線我一直聽著喔。老 K 在打呼，妳放心。","店の回線、ずっと聴いてるからね。老K、いびきかいてる。大丈夫。","I've got the shop line open the whole time. Old K's snoring. He's fine.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_offer_approach_06","我是蘇，現在水位四公分，風向偏東。到橋頭等白燈，高架會放下來。","蘇です。水位四センチ、東の風。橋のたもとで白い灯を待って。高架が下ります。","This is Wake. Water at four centimeters, wind from the east. Wait for the white light.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_offer_approach_07","帳本我帶著。……從貨梯上去？","帳簿は持ってる。……あのリフトから？","I've got the ledger. ...Up the freight lift?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch6_t_confirm_approach": [
    ["ch6_t_confirm_approach_01","高架放下了。貨梯門上的白燈亮著。上面看得到線路，下面也走得到前庭。","高架は下ろした。貨物用エレベーターの扉の白いランプが点いている。上からは配線が見える。下からも前庭へ行ける。","The overpass is down. The white light over the freight lift door is on. You can see the wiring from up top, and the lower way reaches the forecourt too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
@@ -135,11 +136,11 @@
   ],
   "ch6_t_bed_ask_taken_sent": [
    ["ch6_t_bed_ask_taken_sent_01","他們把床收走了。……今天晚上，她要睡哪裡？","ベッド、持っていかれた。……今夜、母さんはどこで寝ればいい？","They took her bed. ...Where's she supposed to sleep tonight?",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch6_t_bed_ask_taken_sent_02","灰道那邊有安養處，我去問。你先去吃飯。","灰の道に療養所がある。聞いてくる。君は先にご飯食べて。","There's a care home off the gray passage. I'll go ask. You go eat something.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_bed_ask_taken_sent_02","灰道那邊有安養處，我去問。你先去吃飯。","灰道に療養所がある。聞いてくる。君は先にご飯食べて。","There's a care home off the service passage. I'll go ask. You go eat something.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_bed_ask_taken": [
    ["ch6_t_bed_ask_taken_01","他們把床收走了。……今天晚上，她要睡哪裡？","ベッド、持っていかれた。……今夜、母さんはどこで寝ればいい？","They took her bed. ...Where's she supposed to sleep tonight?",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch6_t_bed_ask_taken_02","灰道那邊有安養處，我去問。你先去吃飯。","灰の道に療養所がある。聞いてくる。君は先にご飯食べて。","There's a care home off the gray passage. I'll go ask. You go eat something.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_bed_ask_taken_02","灰道那邊有安養處，我去問。你先去吃飯。","灰道に療養所がある。聞いてくる。君は先にご飯食べて。","There's a care home off the service passage. I'll go ask. You go eat something.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_bed_caregiver": [
    ["ch6_t_bed_caregiver_01","今晚先睡外面這床，沒有人會來趕。要搬的話，東西我幫她收好。","今夜はこっちの外のベッドで。追い出す人はいません。移るときは、荷物をまとめておきます。","She can have this outer bed tonight. No one will make her move. I'll pack her things if she goes.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

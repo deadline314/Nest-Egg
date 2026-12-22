@@ -5,7 +5,7 @@
 前兩張寫著老 K 的字，第三張只剩印好的格線。切到三張標籤的特寫（貨架上只有幾個像素寬，有字和空白要在特寫裡才分得出來；
 tools/assets/build_ch5_tags_insert.py 畫，和第四章的便條同一種紙、同一支藍色原子筆），停一拍，鏡頭慢慢靠向空白的那張；
 再切回她的臉，她慢慢放手，樓下傳來一聲管子的悶響，淡出。
-只有老 K 一句台詞；她在查他，這件事交給動作。之後對照四張標籤、盤點板的部分照舊在關卡裡做。
+老 K 一句、凜一句；她在查他，這件事交給動作。凜那一句接第四章鷺的承諾（ST-75）：第三章告訴過鷺備份的事，才有「一起去問他」。之後對照四張標籤、盤點板的部分照舊在關卡裡做。
 """
 from __future__ import annotations
 
@@ -119,6 +119,7 @@ def _back_to_tag() -> tuple:
     )
 
 
+TOLD_EGRET = "ch3_told_egret_trade"
 K_LINE = "樓下又在漏了，我去看一下。妳先睡喔。"
 
 
@@ -139,7 +140,10 @@ def search_steps():
         # 她聽著，腳步一階一階變小
         cam(**SHOT_RIN, t=0.0, feet=RIN_FEET),
         *(step for db in (-16, -19, -22, -25, -28, -31) for step in (sfx("step_concrete", db), wait(0.5))),
-        wait(1.6),
+        wait(1.2),
+        {"do": "branch", "when": {"flag": TOLD_EGRET, "equals": True},
+         "steps": [say("rin", "說好要一起去問他的。")], "else_steps": [say("rin", "……每次都說在漏水。")]},
+        wait(0.6),
         # 抽屜一格一格拉開，越拉越快
         cam(**SHOT_WORK, t=0.0, feet=WORK_FEET),
         wait(0.4),

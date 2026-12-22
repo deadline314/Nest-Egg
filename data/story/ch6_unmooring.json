@@ -213,7 +213,7 @@
       ]
      },
      "title_ja": "広場のスピーカーで蘇に保守路を聞く。",
-     "title_en": "Speak to Wake on the plaza speaker about the service route."
+     "title_en": "Speak to Wake on the plaza speaker about the service passage."
     },
     {
      "title": "從高架進前庭，查看水位尺。",
@@ -687,11 +687,11 @@
    ],
    "completion_requires_steps": true,
    "title_ja": "灯の母親のベッド",
-   "title_en": "Lamp's Mother's Bed",
+   "title_en": "Wick's Mother's Bed",
    "background_ja": "放送のあと、灯は母親が今夜どこで眠るのかをまだ話していない。",
-   "background_en": "Since the broadcast, Lamp has not said where his mother is sleeping tonight.",
+   "background_en": "Since the broadcast, Wick has not said where his mother is sleeping tonight.",
    "reward_ja": "灯の母親が今夜どこで眠るのかが分かった。",
-   "reward_en": "Rin knows where Lamp's mother is sleeping tonight."
+   "reward_en": "Rin knows where Wick's mother is sleeping tonight."
   },
   {
    "id": "ch6_lamp_bed_find",
@@ -712,7 +712,7 @@
       ]
      },
      "title_ja": "灯の母親の世話について、当番の介護員に聞く。",
-     "title_en": "Ask the caregiver on duty how to look after Lamp's mother."
+     "title_en": "Ask the caregiver on duty how to look after Wick's mother."
     },
     {
      "title": "用病房門口的電話問灰道安養處。",
@@ -736,7 +736,7 @@
    "title_ja": "夜を越せるベッドを探す",
    "title_en": "Find a Bed for the Night",
    "background_ja": "天穹が灯の母親のベッドを取り上げた。",
-   "background_en": "Skydome has taken back Lamp's mother's bed.",
+   "background_en": "Skydome has taken back Wick's mother's bed.",
    "reward_ja": "ベッドのある場所と費用が分かった。",
    "reward_en": "Rin knows where there is a bed and what it costs."
   }
@@ -1155,6 +1155,13 @@
     {
      "do": "wait",
      "time": 1.2
+    },
+    {
+     "do": "say",
+     "speaker": "lamp",
+     "text": "之前有人在打聽帳本，就是她。妳說要給大家看，我就回她了。",
+     "ja": "前に帳簿のことを聞き回ってた人、この人だよ。みんなに見せたいって言うから、返事しといた。",
+     "en": "She's the one who was asking around about the ledger. You said you wanted everyone to see it, so I got back to her."
     },
     {
      "do": "say",
@@ -8604,7 +8611,7 @@
      "speaker": "label",
      "text": "燈先提起凜替他送過的那支話筒。",
      "ja": "灯はまず、凛が届けてくれた受話器のことを話した。",
-     "en": "Lamp starts with the receiver Rin once carried for him."
+     "en": "Wick starts with the receiver Rin once carried for him."
     },
     {
      "do": "say",
@@ -8617,8 +8624,8 @@
      "do": "say",
      "speaker": "rin",
      "text": "灰道那邊有安養處，我去問。你先去吃飯。",
-     "ja": "灰の道に療養所がある。聞いてくる。君は先にご飯食べて。",
-     "en": "There's a care home off the gray passage. I'll go ask. You go eat something."
+     "ja": "灰道に療養所がある。聞いてくる。君は先にご飯食べて。",
+     "en": "There's a care home off the service passage. I'll go ask. You go eat something."
     }
    ],
    "overlay": true,
@@ -8667,8 +8674,8 @@
      "do": "say",
      "speaker": "rin",
      "text": "灰道那邊有安養處，我去問。你先去吃飯。",
-     "ja": "灰の道に療養所がある。聞いてくる。君は先にご飯食べて。",
-     "en": "There's a care home off the gray passage. I'll go ask. You go eat something."
+     "ja": "灰道に療養所がある。聞いてくる。君は先にご飯食べて。",
+     "en": "There's a care home off the service passage. I'll go ask. You go eat something."
     }
    ],
    "overlay": true,
@@ -8713,14 +8720,14 @@
      "speaker": "label",
      "text": "燈先提起凜替他送過的那支話筒。",
      "ja": "灯はまず、凛が届けてくれた受話器のことを話した。",
-     "en": "Lamp starts with the receiver Rin once carried for him."
+     "en": "Wick starts with the receiver Rin once carried for him."
     },
     {
      "do": "say",
      "speaker": "label",
      "text": "燈母親的病床還在原位，接線也沒有動過。",
      "ja": "灯の母親のベッドは元の場所にある。回線にも手は加えられていない。",
-     "en": "Lamp's mother still has her bed, and the line has not been touched."
+     "en": "Wick's mother still has her bed, and the line has not been touched."
     }
    ],
    "overlay": true,
@@ -8765,7 +8772,7 @@
      "speaker": "label",
      "text": "燈母親的病床還在原位，接線也沒有動過。",
      "ja": "灯の母親のベッドは元の場所にある。回線にも手は加えられていない。",
-     "en": "Lamp's mother still has her bed, and the line has not been touched."
+     "en": "Wick's mother still has her bed, and the line has not been touched."
     }
    ],
    "overlay": true,
@@ -8921,7 +8928,7 @@
        "ja": "600クレジットを払う。",
        "en": "Pay 600 credits.",
        "explanation_ja": "灯の母親を灰道の療養所に移す。",
-       "explanation_en": "Move Lamp's mother to the care home on the service passage."
+       "explanation_en": "Move Wick's mother to the care home on the service passage."
       },
       {
        "id": "later",
@@ -8974,7 +8981,7 @@
      "speaker": "label",
      "text": "燈的母親已經住進灰道安養處。",
      "ja": "灯の母親は灰道の療養所に入った。",
-     "en": "Lamp's mother has moved into the care home on the service passage."
+     "en": "Wick's mother has moved into the care home on the service passage."
     }
    ],
    "overlay": true,
@@ -8991,7 +8998,7 @@
      "speaker": "label",
      "text": "燈母親的病床還在原位，接線也沒有動過。",
      "ja": "灯の母親のベッドは元の場所にある。回線にも手は加えられていない。",
-     "en": "Lamp's mother still has her bed, and the line has not been touched."
+     "en": "Wick's mother still has her bed, and the line has not been touched."
     }
    ],
    "overlay": true,
@@ -9018,7 +9025,7 @@
      "speaker": "label",
      "text": "轉床辦好了。燈的母親今晚就住進灰道安養處。",
      "ja": "手続きは済んだ。灯の母親は今夜から灰道の療養所に入る。",
-     "en": "The transfer is done. Lamp's mother moves into the care home on the service passage tonight."
+     "en": "The transfer is done. Wick's mother moves into the care home on the service passage tonight."
     }
    ],
    "overlay": true,
@@ -9077,7 +9084,7 @@
      "speaker": "label",
      "text": "凜身上的信用點不夠。燈的母親今晚繼續在病房外側休息。",
      "ja": "凛の手持ちのクレジットが足りない。灯の母親は今夜も病棟の外側で休む。",
-     "en": "Rin does not have enough credits. Lamp's mother keeps resting outside the ward tonight."
+     "en": "Rin does not have enough credits. Wick's mother keeps resting outside the ward tonight."
     }
    ],
    "overlay": true,
@@ -9152,7 +9159,7 @@
      "speaker": "label",
      "text": "當班照護者把簾子拉好，燈的母親在裡面休息。",
      "ja": "当番の介護員がカーテンを引いた。灯の母親は中で休んでいる。",
-     "en": "The caregiver on duty has drawn the curtain. Lamp's mother is resting behind it."
+     "en": "The caregiver on duty has drawn the curtain. Wick's mother is resting behind it."
     }
    ],
    "overlay": true,
@@ -9183,7 +9190,7 @@
      "speaker": "label",
      "text": "當班照護者把燈母親用得上的東西都交給接手的人了。",
      "ja": "当番の介護員は、灯の母親が使う物をすべて引き継ぎの人に渡した。",
-     "en": "The caregiver on duty has handed over everything Lamp's mother needs."
+     "en": "The caregiver on duty has handed over everything Wick's mother needs."
     }
    ],
    "overlay": true,
@@ -9200,7 +9207,7 @@
      "speaker": "label",
      "text": "當班照護者說，燈的母親今晚睡在側窗那張床。",
      "ja": "当番の介護員によると、灯の母親は今夜、窓際のベッドで眠る。",
-     "en": "The caregiver on duty says Lamp's mother is sleeping in the bed by the side window tonight."
+     "en": "The caregiver on duty says Wick's mother is sleeping in the bed by the side window tonight."
     }
    ],
    "overlay": true,

@@ -2546,6 +2546,31 @@
     {
      "do": "say",
      "speaker": "egret",
+     "text": "那本有寫日期吧。我想知道棠是哪一天忘了我的。",
+     "ja": "あれ、日付が書いてあるでしょ。棠がいつあたしを忘れたのか、知りたいの。",
+     "en": "That book has dates in it, right? I want to know what day Linden forgot me."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "……知道了又怎樣？",
+     "ja": "……知って、どうするの。",
+     "en": "...What good would that do?"
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "egret",
+     "text": "看我那天在幹嘛。",
+     "ja": "その日、あたしが何してたか見るだけ。",
+     "en": "See what I was doing that day."
+    },
+    {
+     "do": "say",
+     "speaker": "egret",
      "text": "我上去幫妳看。小鬼，我說跑，妳就跑。",
      "ja": "あたしは上から見てる。お嬢、走れって言ったら走るんだよ。",
      "en": "I'll watch from up top. Kid, when I say run, you run."

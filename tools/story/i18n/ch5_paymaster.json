@@ -564,7 +564,7 @@
   "ja": "必安の引継ぎ票。初回分は凛が支払い済み。"
  },
  "凜為本期交班支付 800 信用點。這張收據適用於當舖地下室到電話亭的服務通道。以後各段另有交班紀錄。": {
-  "en": "Rin paid 800 credits for this handover. This receipt covers the service route from the pawnshop basement to the phone booth. The remaining sections have their own handover records.",
+  "en": "Rin paid 800 credits for this handover. This receipt covers the service passage from the pawnshop basement to the phone booth. The remaining sections have their own handover records.",
   "ja": "凛が今回の引き継ぎに800クレジットを支払った。領収書の対象は質屋の地下室から電話ボックスまでの灰道。ほかの区間には別の引き継ぎ記録がある。"
  },
  "本期工錢是 800 信用點。付清後，可從小桌往外走到電話亭巷。": {
@@ -592,7 +592,7 @@
   "ja": "今回分は清算済み。帰り口は小机側から開ける。"
  },
  "接下第一期灰道工錢": {
-  "en": "Cover the first service shift",
+  "en": "Cover the first service passage shift",
   "ja": "灰道の初回賃金を引き受ける"
  },
  "地下室的交班單可以自願接下。也可以走地面前往電話亭。": {
@@ -600,7 +600,7 @@
   "ja": "地下室の引き継ぎ賃金は任意で引き受けられる。電話ボックスへは地上からも行ける。"
  },
  "打開當舖地下室和電話亭之間的灰道。": {
-  "en": "Open the service route between the basement and the booth.",
+  "en": "Open the service passage between the basement and the booth.",
   "ja": "質屋の地下室と電話ボックスを結ぶ灰道を開く。"
  },
  "查看地下室的交班單，選擇是否付款。": {
@@ -1006,5 +1006,13 @@
  "燈，是老 K。一直都是他在付。簽名的那些人，有誰知道嗎？": {
   "ja": "灯、老Kだった。ずっとあいつが払ってた。署名した人たち、誰か知ってるのかな。",
   "en": "Wick, it's Old K. It's been him paying all along. All those people who sign. Do any of them know?"
+ },
+ "說好要一起去問他的。": {
+  "ja": "一緒に聞きに行くって、言ったのに。",
+  "en": "We were supposed to ask him together."
+ },
+ "……每次都說在漏水。": {
+  "ja": "……いっつも、水漏れって言う。",
+  "en": "...It's always a leak."
  }
 }

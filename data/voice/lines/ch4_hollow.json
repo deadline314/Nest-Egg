@@ -132,8 +132,11 @@
   ],
   "ch4_t_safety_instruction": [
    ["ch4_t_safety_instruction_01","這一班的原帳要留在辦公室。所有人退到黃線外，清理程序已經開始。","今の当番の原簿は事務室に残す。全員、黄色い線の外へ。清掃を開始した。","This shift's original ledger stays in the office. Everyone outside the yellow line. The sweep has started.",{"emotion":"cold","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch4_t_safety_instruction_02","我上去幫妳看。小鬼，我說跑，妳就跑。","あたしは上から見てる。お嬢、走れって言ったら走るんだよ。","I'll watch from up top. Kid, when I say run, you run.",{"emotion":"cold","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch4_t_safety_instruction_03","上面又沒地方躲。……等那個隊長走開再說。","上なんて隠れるとこないよ。……あの隊長が離れてからにして。","There's nowhere to hide up there. ...Wait till that captain moves off.",{"emotion":"cold","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch4_t_safety_instruction_02","那本有寫日期吧。我想知道棠是哪一天忘了我的。","あれ、日付が書いてあるでしょ。棠がいつあたしを忘れたのか、知りたいの。","That book has dates in it, right? I want to know what day Linden forgot me.",{"emotion":"cold","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_safety_instruction_03","……知道了又怎樣？","……知って、どうするの。","...What good would that do?",{"emotion":"cold","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch4_t_safety_instruction_04","看我那天在幹嘛。","その日、あたしが何してたか見るだけ。","See what I was doing that day.",{"emotion":"cold","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_safety_instruction_05","我上去幫妳看。小鬼，我說跑，妳就跑。","あたしは上から見てる。お嬢、走れって言ったら走るんだよ。","I'll watch from up top. Kid, when I say run, you run.",{"emotion":"cold","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_safety_instruction_06","上面又沒地方躲。……等那個隊長走開再說。","上なんて隠れるとこないよ。……あの隊長が離れてからにして。","There's nowhere to hide up there. ...Wait till that captain moves off.",{"emotion":"cold","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_safety_replay": [
    ["ch4_t_safety_replay_01","黃線裡面就是工作帶了。想回頭的話，員工門通到裝卸帶。","黄色い線の中が作業帯。戻りたくなったら、従業員用の扉が荷捌きにつながってるよ。","Inside the yellow line's the work zone. If you want to turn back, the staff door goes to loading.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

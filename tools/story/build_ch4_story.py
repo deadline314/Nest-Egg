@@ -253,6 +253,9 @@ def _factory_safety(source, dispatch):
     dispatch["safety_instruction"] = ["ch4_t_safety_instruction", "ch4_t_safety_replay"]
     source.add("ch4_t_safety_instruction", "09", (
         ("factory_pa", "這一班的原帳要留在辦公室。所有人退到黃線外，清理程序已經開始。"),
+        ("egret", "那本有寫日期吧。我想知道棠是哪一天忘了我的。"),
+        ("rin", "……知道了又怎樣？"),
+        ("egret", "看我那天在幹嘛。"),
         ("egret", "我上去幫妳看。小鬼，我說跑，妳就跑。"),
         ("rin", "上面又沒地方躲。……等那個隊長走開再說。"),
     ), when=negate(flag(BRIEFED)), mode="animated", completion=(set_flag(BRIEFED),))

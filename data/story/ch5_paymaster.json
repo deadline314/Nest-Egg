@@ -403,11 +403,11 @@
    ],
    "completion_requires_steps": true,
    "title_ja": "灰道の初回賃金を引き受ける",
-   "title_en": "Cover the first service shift",
+   "title_en": "Cover the first service passage shift",
    "background_ja": "地下室の引き継ぎ賃金は任意で引き受けられる。電話ボックスへは地上からも行ける。",
    "background_en": "You can choose to cover the basement handover, or take the street to the phone booth.",
    "reward_ja": "質屋の地下室と電話ボックスを結ぶ灰道を開く。",
-   "reward_en": "Open the service route between the basement and the booth."
+   "reward_en": "Open the service passage between the basement and the booth."
   },
   {
    "id": "ch5_ledger_call",
@@ -694,7 +694,36 @@
     },
     {
      "do": "wait",
-     "time": 1.6
+     "time": 1.2
+    },
+    {
+     "do": "branch",
+     "when": {
+      "flag": "ch3_told_egret_trade",
+      "equals": true
+     },
+     "steps": [
+      {
+       "do": "say",
+       "speaker": "rin",
+       "text": "說好要一起去問他的。",
+       "ja": "一緒に聞きに行くって、言ったのに。",
+       "en": "We were supposed to ask him together."
+      }
+     ],
+     "else_steps": [
+      {
+       "do": "say",
+       "speaker": "rin",
+       "text": "……每次都說在漏水。",
+       "ja": "……いっつも、水漏れって言う。",
+       "en": "...It's always a leak."
+      }
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.6
     },
     {
      "do": "camera",
