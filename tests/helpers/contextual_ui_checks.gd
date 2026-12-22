@@ -118,6 +118,8 @@ static func _dialogue(suite: TestSuite) -> void:
 	Story._presentation_context = {"framing_source":"object", "source_id":"fixture-reader"}
 	layer.start_cinematic(&"ui_object_fixture", lines)
 	suite.check(layer._dialogue_kind == "object" and not layer._name.text.contains("/") and not layer._portrait.visible, "real presentation context switches to the reading panel without a kind label and removes empty portrait slot")
+	suite.check((layer._name.get_theme_stylebox(&"normal") as ChamferBox).fill == DialogueMaterial.READING, "the name tag of a read object uses the paper colour, not a person's colour")
+	suite.check(layer._text.position.y >= layer._name.position.y + layer._name.size.y + 2.0, "dialogue text keeps a gap below the name tag")
 	layer.cancel_cinematic()
 	Story._presentation_context = context_before
 	var radio: Array[Dictionary] = [{"name": "通訊員", "color": Palette.CYAN, "portrait": "", "text": "前方道路已確認，請留意屋頂的出口。"}]

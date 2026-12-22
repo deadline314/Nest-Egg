@@ -208,7 +208,7 @@ func _show_line() -> void:
 	var line := _cinematic_lines[_cinematic_index]
 	_name.text = DialogueMaterial.header(_dialogue_kind, _reading_title if not _reading_title.is_empty() else str(line["name"]))
 	# 名牌（NE-512）：講者顏色的實色底、深色粗字；寬度只包住名字。
-	_name.add_theme_stylebox_override(&"normal", DialogueMaterial.nameplate(line["color"]))
+	_name.add_theme_stylebox_override(&"normal", DialogueMaterial.nameplate(_dialogue_kind, line["color"]))
 	_name.add_theme_color_override(&"font_color", UiStyle.color(&"panel"))
 	_text.show_line(str(line["text"]))
 	_speech.say(line, &"dialogue")
@@ -500,7 +500,7 @@ func _layout_cinematic(rect: Rect2) -> void:
 	_portrait.size = Vector2(PORTRAIT_SIZE, PORTRAIT_SIZE)
 	var left := rect.position.x + (92.0 if _portrait.visible else 32.0)
 	var width := maxf(0, rect.end.x - left - 32)
-	_name.position = Vector2(left, top + 7)
+	_name.position = Vector2(left, top + 5)
 	var plate_w := _name.get_theme_font(&"font").get_string_size(_name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _name.get_theme_font_size(&"font_size")).x + 22.0
 	_name.size = Vector2(minf(maxf(0, width - 128), plate_w), 20)
 	_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -510,13 +510,12 @@ func _layout_cinematic(rect: Rect2) -> void:
 	_portrait_plate.size = _portrait.size + Vector2(4, 4)
 	# Scaled labels have a real minimum height; leave a gap beneath the shared
 	# name/continue row rather than trusting the unscaled 16px requested size.
-	var body_top := maxf(27.0, maxf(8.0 + _continue.get_combined_minimum_size().y,
-			7.0 + _name.get_combined_minimum_size().y) + 4.0)
+	var body_top := maxf(5.0 + _name.size.y + 3.0, 6.0 + _continue.get_combined_minimum_size().y + 4.0)
 	_text.position = Vector2(left, top + body_top)
 	_text.custom_minimum_size.x = width
 	_text.size = Vector2(width, maxf(0.0, height - body_top - 7.0))
 	# 控制提示與名牌同列，不占用正文或舞台。
-	_continue.position = Vector2(rect.end.x - 144, top + 8)
+	_continue.position = Vector2(rect.end.x - 144, top + 6)
 	_continue.size = Vector2(112, 16)
 	_layout_radio()
 	_laying_out = false
