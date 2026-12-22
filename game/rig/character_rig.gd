@@ -375,7 +375,13 @@ static func _step_slot_free() -> bool:
 	return true
 
 
+## 腳下不是地形時（鐵梯）由角色指定地面種類；空的就看地形。
+var surface_override: StringName = &""
+
+
 func _ground_surface() -> StringName:
+	if surface_override != &"":
+		return surface_override
 	if _terrain == null or not is_instance_valid(_terrain):
 		_terrain = get_tree().get_first_node_in_group(&"terrain") as Terrain if is_inside_tree() else null
 	var material: StringName = _terrain.material_id_at(global_position + Vector2(0.0, 4.0)) if _terrain != null else &""

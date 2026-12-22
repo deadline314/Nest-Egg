@@ -896,7 +896,7 @@ func _apply_phase(index: int, perform: bool) -> void:
 				RigLibrary.report_once("pattern_boss_hide:%s:%s" % [data.id, part_name], "[PatternBoss] %s 的階段要藏的零件「%s」不在零件式外觀裡" % [data.id, part_name])
 	_refresh_parts()
 	if perform:
-		Fx.burst(_center(), Palette.WARNING, 24, 240.0, 0.5)
+		_phase_burst()
 		_say(StringName(config.get("enter_scene", &"")), BossPattern.phase_message_for(config, Story.language))
 		if not str(config["event"]).is_empty() and _on_phase_event(StringName(str(config["event"]))):
 			return  # 子類別接手（例如劇情暫停），不播一般的階段轉換
@@ -908,6 +908,11 @@ func _apply_phase(index: int, perform: bool) -> void:
 			return
 		fsm.transition(&"phase_shift")
 	_update_health_floor()
+
+
+## 換階段那一刻噴的火花。
+func _phase_burst() -> void:
+	Fx.burst(_center(), Palette.WARNING, 24, 240.0, 0.5)
 
 
 ## 戰鬥中的一則提示（NE-485）：有故事場景就由角色開口（說話者在地圖上用氣泡、不在用通訊框，不鎖操作；整輪遊戲只講一次），
@@ -1061,20 +1066,27 @@ func _tick_summons(delta: float) -> void:
 
 
 func _spawn_summon(x: float) -> void:
-	var parent := get_parent() as Node2D
-	if parent == null:
+	var at := _floor_at(Vector2(x, global_position.y - 8.0))
+	if _make_summon(at) == null:
 		return
+	Fx.burst(at + Vector2(0, -16.0), data.summon.color, 10, 120.0)
+
+
+## 在 at（世界座標）放一名增援，下一格加進場景；資料不對就記錯誤並回傳 null。
+func _make_summon(at: Vector2) -> Enemy:
+	var parent := get_parent() as Node2D
+	if parent == null or data.summon == null or data.summon.behavior == null:
+		return null
 	var minion := data.summon.behavior.new() as Enemy
 	if minion == null:
 		push_error("[PatternBoss] %s 的增援 %s 的 behavior 不是 Enemy" % [data.id, data.summon.id])
-		return
+		return null
 	minion.configure(data.summon)
-	var at := _floor_at(Vector2(x, global_position.y - 8.0))
 	minion.position = parent.to_local(at)
 	parent.add_child.call_deferred(minion)
 	_summons.append(weakref(minion))
 	_summoned += 1
-	Fx.burst(at + Vector2(0, -16.0), data.summon.color, 10, 120.0)
+	return minion
 
 
 ## 還活著的增援數（死掉或移除的會從清單拿掉）。

@@ -96,6 +96,7 @@ const SCENARIOS := {
 	"yong_fight": "res://tools/scenarios/yong_fight_scenario.gd",
 	"thorn_fight": "res://tools/scenarios/thorn_fight_scenario.gd",
 	"thorn_storm": "res://tools/scenarios/thorn_storm_scenario.gd",
+	"thorn_guards": "res://tools/scenarios/thorn_guards_scenario.gd",
 	"thorn_loop": "res://tools/scenarios/thorn_loop_scenario.gd",
 	"boss_shared_rules": "res://tools/scenarios/boss_shared_rules_scenario.gd",
 	"ch2_market_enemies": "res://tools/scenarios/ch2_market_enemies_scenario.gd",

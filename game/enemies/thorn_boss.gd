@@ -2,7 +2,8 @@ class_name ThornBoss
 extends PatternBoss
 ## 廣播站屋頂的守衛長棘（NE-560，設計見 design/15-combat-feel/BOSS_THORN.md）。招式、時間與數值在 data/bosses/thorn.json；
 ## 這裡只有他自己的習慣：站在出場的位置守著身後的椅子，只用走與跑兩段速度，跨得上兩格以內的東西，肩撞把人往門的方向推，
-## 每隔一段時間離開中段去線圈塔召雷（場上的圈與燈在 ThornStorm，積水在 ThornWater）；離得遠就甩纜（ThornWhip），貼著他太久就放電（ThornDischarge）。
+## 每隔一段時間離開中段去線圈塔召雷（場上的圈與燈在 ThornStorm，積水在 ThornWater）；離得遠就甩纜（ThornWhip），貼著他太久就放電（ThornDischarge）；
+## 體力剩一半多一點時叫兩名保全從樓梯上來（ThornGuards），只叫一次。
 
 const TILE := 16.0
 ## 起跳多留的高度，與離東西多遠就起跳（跑步時跳到兩格高要 0.17 秒，太晚跳會先貼到牆上）。
@@ -48,6 +49,10 @@ var cable: ThornCable
 var water: ThornWater
 var whip: ThornWhip
 var discharge: ThornDischarge
+var guards: ThornGuards
+## 該叫人了（換到後段時設定，叫過就清掉）；找不到樓梯或路線時一直是 false。
+var _call_due := false
+var _guards_ready := false
 ## 玩家貼著他站了多久。
 var _hug := 0.0
 ## 剛觸電完站起來：先甩纜把距離拉開。
@@ -56,6 +61,7 @@ var _whip_time := 0.0
 var _whip_hit := false
 ## 場地的東西找得到才召雷。
 var _storm_ready := false
+var _radio_in := 0.0
 var _storm_wait := 10.0
 var _storm_every := 14.0
 var _storm_side := 1
@@ -279,7 +285,7 @@ func _yanked_exit() -> void:
 # ---------------------------------------------------------------------------
 
 func _implements_kind(kind: StringName) -> bool:
-	return kind == &"storm" or kind == &"whip" or kind == &"discharge"
+	return kind in [&"storm", &"whip", &"discharge", &"guards"]
 
 
 func _wake() -> void:
@@ -299,6 +305,10 @@ func _set_the_roof() -> void:
 	whip = ThornWhip.new()
 	add_child(whip)
 	whip.setup(self, cable)
+	if _move_of(&"guards") != &"":
+		guards = ThornGuards.new()
+		add_child(guards)
+		_guards_ready = guards.setup(self, pattern.hooks, _anchor.y)
 	if not _knows_storm():
 		return
 	storm = ThornStorm.new()
@@ -357,6 +367,8 @@ func _tick_storm_late(delta: float) -> void:
 func _custom_move_usable(id: StringName, kind: StringName) -> bool:
 	var target := _target()
 	match kind:
+		&"guards":
+			return _call_due and is_on_floor()
 		&"whip":
 			return target != null and not storm_due() and _whip_reaches(target, pattern.moves[id]["params"])
 		&"discharge":
@@ -373,6 +385,11 @@ func _custom_windup_enter(kind: StringName) -> void:
 	if kind == &"discharge":
 		discharge.begin(telegraph_seconds(_move_id), _param("radius", 52.0))
 		return
+	if kind == &"guards":
+		facing = 1 if guards.global_position.x >= global_position.x else -1  # 轉頭看樓梯口，背對玩家
+		guards.light_up()
+		_radio_in = 0.4
+		return
 	_storm_late = 0.0
 	facing = -_storm_side
 	storm.begin(-_storm_side)
@@ -388,6 +405,11 @@ func _custom_windup_tick(kind: StringName, delta: float) -> void:
 		if discharge.advance(delta):
 			_discharge_strike()
 			fsm.transition(&"act")
+		return
+	if kind == &"guards":
+		if _radio_in > 0.0 and _windup_progress() >= _radio_in:
+			_radio_in = 0.0
+			Sfx.play(&"ch2_radio_static", -3.0, 0.0, 1, 1.15)
 		return
 	facing = -_storm_side
 	storm.throw_progress(_windup_progress())
@@ -409,10 +431,14 @@ func _custom_act_enter(kind: StringName) -> void:
 			discharge.advance(10.0)
 			_discharge_strike()
 		return
+	if kind == &"guards":
+		_call_due = false
+		guards.send(_param("gap", 1.4))
+		return
 	storm.throw_progress(1.0)
 	var ease_factor := telegraph_seconds(_move_id) / maxf(0.01, float(_move()["telegraph"]))
 	var target := _target()
-	storm.call_down(target.global_position if target != null else global_position, int(_param("rings", 3)), _param("spacing", 40.0),
+	storm.call_down(target.global_position if target != null else global_position, int(_param("rings_late", 5) if phase > 0 else _param("rings", 3)), _param("spacing", 40.0),
 			_param("radius", 20.0), _param("ring_gap", 0.4) * ease_factor, _param("fuse", 1.2) * ease_factor)
 
 
@@ -421,7 +447,7 @@ func _custom_act_tick(kind: StringName, delta: float) -> void:
 	match kind:
 		&"whip":
 			_whip_tick(delta)
-		&"discharge":
+		&"discharge", &"guards":
 			if fsm.time_in_state >= 0.12:
 				fsm.transition(&"recover")
 		_:
@@ -509,11 +535,58 @@ func body_center() -> Vector2:
 	return _center()
 
 
-## 落雷打在圈裡，從圈的地面一直到天上都算；格擋擋不住。
+# ---------------------------------------------------------------------------
+# 叫人上樓
+# ---------------------------------------------------------------------------
+
+## 換到後段：下一招就是叫人。不停下來演換階段，他一直在打。
+func _on_phase_event(event: StringName) -> bool:
+	if event != &"call_guards":
+		return false
+	_call_due = _guards_ready
+	return true
+
+
+func _phase_burst() -> void:
+	pass  # 他沒有零件爆開；換段看得出來的是叫人
+
+
+## 樓梯上來一名保全（ThornGuards 排時間）。
+func add_guard(route: Array[Dictionary]) -> void:
+	if _dying:
+		return
+	var guard := _make_summon(route[0]["to"])
+	if guard != null and guard.has_method(&"enter_by"):
+		guard.call(&"enter_by", route)
+
+
+## 到場的保全知道玩家在哪：走到離她 stand_off 的地方開槍，不會自己走開。
+func point_guards(stand_off: float, seconds: float) -> void:
+	var target := _target()
+	if _summons.is_empty() or target == null or _dying:
+		return
+	for ref in _summons:
+		var guard := ref.get_ref() as Enemy
+		if guard == null or not guard.is_inside_tree() or guard.call(&"is_entering"):
+			continue
+		var side := signf(guard.global_position.x - target.global_position.x)
+		guard.raise_alert(target.global_position + Vector2(side * stand_off, 0.0), seconds)
+
+
+## 落雷打在圈裡，從圈的地面一直到天上都算；格擋擋不住。站在圈裡的保全一樣被打到。
 func _on_bolt(point: Vector2) -> void:
 	var height := ThornStorm.SKY
-	_strike_player(point + Vector2(0.0, -height * 0.5), Vector2(_param("radius", 20.0) * 2.0 - 6.0, height), int(_param("damage", 2)),
-			StringName(str(_params().get("source", "thorn_bolt"))), 90.0, true)
+	var size := Vector2(_param("radius", 20.0) * 2.0 - 6.0, height)
+	var source := StringName(str(_params().get("source", "thorn_bolt")))
+	_strike_player(point + Vector2(0.0, -height * 0.5), size, int(_param("damage", 2)), source, 90.0, true)
+	var column := Rect2(point - Vector2(size.x * 0.5, height), size)
+	for ref in _summons:
+		var guard := ref.get_ref() as Enemy
+		if guard != null and not guard.is_dying() and guard.hurtbox.enabled and column.intersects(Rect2(guard.global_position - Vector2(guard.data.body_size.x * 0.5, guard.data.body_size.y), guard.data.body_size)):
+			var info := DamageInfo.create(int(_param("guard_damage", 4)), Combat.Team.PLAYER, source)
+			info.bypass_guard = true
+			info.origin = point + Vector2(0.0, -height)
+			guard.hurtbox.receive(info)
 
 
 ## 主雷：夾子還在，電從銅纜進了屋頂，他收纜；夾子掉了，電出不去，留在他身上。
@@ -633,6 +706,9 @@ func habit_bands() -> PackedStringArray:
 
 
 func choose_move() -> StringName:
+	var call_id := _move_of(&"guards")
+	if _call_due and call_id != &"" and _move_usable(call_id):
+		return call_id  # 叫人排在所有招式前面，包括輪到的召雷
 	var choice := super.choose_move()
 	if choice != &"":
 		_after_stagger = false
@@ -707,4 +783,6 @@ func _play_death() -> void:
 		discharge.cancel()
 	if water != null:
 		water.stop()
+	if guards != null:
+		guards.stop()
 	EventBus.boss_bar_closed.emit()

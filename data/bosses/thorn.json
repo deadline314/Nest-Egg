@@ -15,7 +15,8 @@
   "custom_kinds": [
     "storm",
     "whip",
-    "discharge"
+    "discharge",
+    "guards"
   ],
   "moves": {
     "storm": {
@@ -28,11 +29,13 @@
       "pose_act": "thorn.call",
       "params": {
         "rings": 3,
+        "rings_late": 5,
         "spacing": 40,
         "radius": 20,
         "ring_gap": 0.4,
         "fuse": 1.2,
         "damage": 2,
+        "guard_damage": 4,
         "shock_share": 0.1,
         "shock_stagger": 2.2,
         "source": "thorn_bolt"
@@ -96,16 +99,40 @@
         "knockback": 240,
         "source": "thorn_discharge"
       }
+    },
+    "guards": {
+      "kind": "guards",
+      "telegraph": 1.2,
+      "recover": 0.4,
+      "weight": 1.0,
+      "repeat": false,
+      "pose_windup": "thorn.guards",
+      "pose_act": "thorn.guards",
+      "params": {
+        "gap": 1.4
+      }
     }
   },
   "phases": [
     {
-      "until": 0.0,
+      "until": 0.55,
       "moves": [
         "storm",
         "shove",
         "whip",
         "discharge"
+      ],
+      "speed": 1.0
+    },
+    {
+      "until": 0.0,
+      "event": "call_guards",
+      "moves": [
+        "storm",
+        "shove",
+        "whip",
+        "discharge",
+        "guards"
       ],
       "speed": 1.0
     }
@@ -178,6 +205,12 @@
       [27, 30],
       [35, 39],
       [44, 46]
+    ],
+    "guard_prop": "broadcast_roof__reinforcement_stairs",
+    "guard_lamp": [51.5, -3],
+    "guard_routes": [
+      [[56.6, -30, "climb"], [56.6, 58, "climb"], [56.2, 82, "over"], [54.9, 5, "stair"], [54.5, 0, "walk"], [53.5, 16, "hop"], [52.3, 32, "hop"], [48.2, 32, "walk"], [46.8, 0, "hop"]],
+      [[56.6, -30, "climb"], [56.6, 58, "climb"], [56.2, 82, "over"], [54.9, 5, "stair"], [54.5, 0, "walk"], [53.5, 16, "hop"], [52.3, 32, "hop"], [50.6, 32, "walk"]]
     ],
     "water_live": 1.2,
     "water_damage": 2

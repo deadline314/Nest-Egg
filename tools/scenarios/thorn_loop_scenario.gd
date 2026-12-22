@@ -9,7 +9,7 @@ extends ThornFightScenario
 ##   step   召雷時貼著他，但會躲：身體一閃就退開，放完再貼回去，腳下的圈打下來之前挪開
 ##          --with=pistol|rifle|melee 換成真的武器按住打（不給就是固定的小傷害），--no-discharge 關掉放電當對照，--calm 開減少閃光，--hp=180 體力加倍（自動玩家百發百中，加倍約等於一半打中的人）
 ##   mixed  躲得不好的人：打夾子，但甩纜與放電各吃一次（量特效與影格時間用）
-## 每一次扣血的時間、來源與他當下的狀態寫到 events.csv。其餘錄法和 thorn_fight 相同。
+## --late 從快要叫人的體力開始（第 4 步）。每一次扣血的時間、來源與他當下的狀態寫到 events.csv。其餘錄法和 thorn_fight 相同。
 
 const KEEP := 92.0
 
@@ -36,6 +36,8 @@ func _play() -> void:
 			_boss.health.setup(int(arg.trim_prefix("--hp=")), 0.0)
 		elif arg == "--no-discharge":
 			_boss.pattern.moves[&"discharge"]["params"]["hold"] = 1000.0
+	if "--late" in OS.get_cmdline_user_args():
+		_boss.health.current = roundi(_boss.health.max_health * 0.57)  # 從快要叫人的地方開始
 	if "--calm" in OS.get_cmdline_user_args():
 		Settings._config.set_value(Settings.DISPLAY_SECTION, "reduce_flashes", true)  # 只在這一次有效，不寫進使用者的設定檔
 		Settings.display_changed.emit()
@@ -48,15 +50,23 @@ func _play() -> void:
 		box.hit_received.connect(_note.bind("clamp" if thorn.cable != null and box == thorn.cable.hurtbox else "thorn"))
 	_beat = _style
 	var last := [Time.get_ticks_usec()]
+	var slow: PackedStringArray = []
 	var tick := func() -> void:
 		var now := Time.get_ticks_usec()
 		_frames.append((now - int(last[0])) / 1000.0)
+		if _frames[-1] > 25.0:
+			slow.append("%.1f 秒 %.0f 毫秒（%s）" % [_clock, _frames[-1], thorn.current_move()])
 		last[0] = now
 	get_tree().process_frame.connect(tick)
 	await _go(24.5)
 	thorn._storm_wait = 1000.0 if _style == "cling" else minf(thorn._storm_wait, 4.0)
 	while _clock < _seconds and not _boss.is_dying():
 		_think(thorn)
+		if fmod(_clock, 2.0) < get_physics_process_delta_time():
+			for ref in thorn._summons:
+				var guard := ref.get_ref() as Enemy
+				if guard != null:
+					_events.append("%.2f,guard,%d,,%s,,%.0f,%.0f" % [_clock, guard.health.current, guard.fsm.current, player.global_position.x, guard.global_position.x])
 		await get_tree().physics_frame
 		_clock += get_physics_process_delta_time()
 	get_tree().process_frame.disconnect(tick)
@@ -66,6 +76,7 @@ func _play() -> void:
 	_frames.sort()
 	if not _frames.is_empty():
 		print("[ThornLoop] 影格時間（毫秒）：%d 格，中位 %.1f，95%% %.1f，99%% %.1f，最久 %.1f" % [_frames.size(), _frames[_frames.size() / 2], _frames[int(_frames.size() * 0.95)], _frames[int(_frames.size() * 0.99)], _frames[-1]])
+		print("[ThornLoop] 超過 25 毫秒：%s" % ("%d 格，例如 %s" % [slow.size(), "、".join(slow.slice(0, 6))] if not slow.is_empty() else "沒有"))
 	var file := FileAccess.open(out_dir.path_join("events.csv"), FileAccess.WRITE)
 	file.store_string("\n".join(_events))
 

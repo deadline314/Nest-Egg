@@ -389,6 +389,11 @@ func _test_missing_coil() -> void:
 	pools.setup(_boss, hooks, FLOOR)
 	check(pools.pools.size() == 1, "a puddle with bad columns is left out and the others stay")
 	pools.queue_free()
+	hooks["guard_routes"] = [[[56, 0, "test_missing_prop_kind"], [50, 0, "walk"]]]
+	var stairs := ThornGuards.new()
+	_boss.add_child(stairs)
+	check(not stairs.setup(_boss, hooks, FLOOR), "with a route nobody can walk he fights on alone")
+	stairs.queue_free()
 
 
 ## 玩家站在屋脊前面、在他衝出來時離開：他撞上去跪下，胸口打得到，站起來就收起。
