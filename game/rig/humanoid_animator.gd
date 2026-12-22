@@ -235,6 +235,9 @@ var _action_w := 0.0
 var _action_sharpness := POSE_SHARPNESS
 var _input_melee_feet := Vector4.ZERO
 var _action_skip_ik := false
+var _action_air_legs := false
+var _action_land_kick := 0.0
+var _air_legs_w := 0.0
 var _action_weapon_angle := NAN  # 動作指定的武器角度（NAN＝跟著手轉）
 var _springs: Array[Dictionary] = []
 ## 角色 → [讀進來的原始資料, 補好預設的動作資料]。同一個角色的每副骨架共用一份，只讀不寫。
@@ -1677,7 +1680,7 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 		elif _second_hand_reaches(input, weapon):
 			# 雙手的近戰武器：後手握在桿子上（搆得到才握，不拉長手臂）。
 			_reach_arm(&"arm_back_upper", &"arm_back_lower", &"hand_back",
-					input.melee_second_target - _rig.hand_grip_offset(&"hand_back").rotated(input.melee_second_angle), input.melee_second_angle)
+					input.melee_second_target - _rig.shaft_grip_offset(&"hand_back").rotated(input.melee_second_angle), input.melee_second_angle)
 		else:
 			# 空著的後手自然下垂、隨步伐輕擺。
 			var far_hang := _far_arm_hang()
@@ -1912,7 +1915,7 @@ func place_second_hand(target: Vector2, hand_angle: float) -> bool:
 	var distance: float = (target - (_global_pos[&"arm_back_upper"] as Vector2)).length()
 	if distance > reach * SECOND_HAND_REACH or distance < reach * SECOND_HAND_MIN:
 		return false
-	_reach_arm(&"arm_back_upper", &"arm_back_lower", &"hand_back", target - _rig.hand_grip_offset(&"hand_back").rotated(hand_angle), hand_angle)
+	_reach_arm(&"arm_back_upper", &"arm_back_lower", &"hand_back", target - _rig.shaft_grip_offset(&"hand_back").rotated(hand_angle), hand_angle)
 	for bone_name: StringName in ARM_CHAINS[1]:
 		_rig.bone(bone_name).rotation = wrapf(_rig.bone(bone_name).rotation, -PI, PI)
 	_forward_chain(ARM_CHAINS[1])
@@ -2084,6 +2087,10 @@ func _reach_arm(upper: StringName, lower: StringName, hand: StringName, target: 
 	_rig.bone(hand).rotation = hand_angle - lower_global
 
 
+## 空中招（def.air_legs）著地後，寫好的腿姿每秒放掉多少；def.land_kick 是著地那一格給落地吸收彈簧的初速。
+const AIR_LEGS_RELEASE := 14.0
+
+
 ## 專屬動作：把目前進度的骨頭角度（keys 之間緩動內插）依權重混進目標姿勢；沒有動作時權重淡出到 0。
 func _apply_action(delta: float, input: RigInput, target: Dictionary) -> void:
 	if input.dead:
@@ -2104,6 +2111,8 @@ func _apply_action(delta: float, input: RigInput, target: Dictionary) -> void:
 		_action_w = minf(_action_w, input.melee_clip_weight) if input.melee_clip_weight >= 0.0 else move_toward(_action_w, 0.0, 10.0 * delta)
 	else:
 		_action_skip_ik = bool(def.get("skip_ik", false))
+		_action_air_legs = bool(def.get("air_legs", false))
+		_action_land_kick = float(def.get("land_kick", 0.0))
 		_action_sharpness = clampf(float(def.get("sharpness", POSE_SHARPNESS)), POSE_SHARPNESS, 120.0)
 		_action_weapon_angle = float(def["weapon_angle"]) if def.has("weapon_angle") else NAN
 		if input.melee_clip_weight >= 0.0:
@@ -2113,9 +2122,16 @@ func _apply_action(delta: float, input: RigInput, target: Dictionary) -> void:
 		_action_pose = _sample_action(def, clampf(input.action_t, 0.0, 1.0), input.action)
 	if _action_w <= 0.0:
 		return
+	# 空中招寫的腿只在離地時算數；著地後約 0.07 秒內還給站姿，屈膝吸收的力道才看得到。
+	if input.on_floor and _air_legs_w >= 1.0:
+		_land_v += _action_land_kick
+	_air_legs_w = move_toward(_air_legs_w, 0.0, AIR_LEGS_RELEASE * delta) if input.on_floor else 1.0
 	for key: Variant in _action_pose.keys():
 		var bone_name := StringName(str(key))
 		var goal: float = _action_pose[key]
+		if _action_air_legs and str(key).begins_with("leg_"):
+			target[bone_name] = lerp_angle(float(target.get(bone_name, _angles.get(bone_name, 0.0))), goal, _action_w * _air_legs_w)
+			continue
 		if bone_name == &"_hip_x" or bone_name == &"_hip_y":
 			target[bone_name] = lerpf(float(target.get(bone_name, 0.0)), goal, _action_w)
 		else:

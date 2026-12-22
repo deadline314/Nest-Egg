@@ -48,6 +48,8 @@ const WHIP_ACTIVE_TO := 0.7
 const SECOND_MIN := 5.0
 ## 後手握在桿尾那一段時，離桿的末端至少留多少（世界像素）。
 const SECOND_TAIL_MARGIN := 2.0
+## 握把很短的武器（長刀）做雙手招式時，後手疊在前手後面這麼遠（世界像素）。
+const SECOND_STACKED := -2.5
 const SECOND_STEP := 0.5
 ## 搆不到的點的懲罰（比任何搆得到的點都差）。
 const OUT_OF_REACH := 1000.0
@@ -217,12 +219,14 @@ func _step_whip(delta: float, player: Player, facing: int) -> void:
 	_whip.step(delta, nozzle, _direction, rope, target, pull)
 
 
-## 雙手武器另一隻手要握的地方（世界座標）；單手武器或現在沒有在畫時回傳 false。
+## 雙手武器另一隻手要握的地方（世界座標）；現在沒有在畫、或單手武器不在做雙手招式時回傳 false。
 func has_second_grip() -> bool:
-	return _shown and _settled and float(_spec["second"]) > 0.0
+	return _shown and _settled and (float(_spec["second"]) > 0.0 or _visual.player.melee.two_handed_now())
 
 
 func second_grip() -> Vector2:
+	if float(_spec["second"]) <= 0.0:
+		return _origin + _direction * SECOND_STACKED
 	return _origin + _direction * (_second_along if is_finite(_second_along) else float(_spec["second"]))
 
 
@@ -232,6 +236,8 @@ func second_grip() -> Vector2:
 ## 握把離桿尾不到兩個拳頭的武器（錘）只有前面那一段。每半個像素試一次（最多幾十次，只在雙手招式時算）。
 func second_grip_near(shoulder: Vector2, ideal := 0.0, near := 0.0, far := INF, shaft_side := 0) -> Vector2:
 	var second := float(_spec["second"])
+	if second <= 0.0:
+		return second_grip()
 	var best := -SECOND_MIN if shaft_side < 0 else minf(SECOND_MIN, second)
 	var best_error := INF
 	var tail_end := _butt - SECOND_TAIL_MARGIN

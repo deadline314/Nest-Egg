@@ -48,7 +48,7 @@ static func sample(player: Player, phase: String, progress: float, origin: Vecto
 	frame["grip_gap"] = snappedf(palm.distance_to(held.hold().origin), 0.01)
 	frame["second_gap"] = -1.0
 	if player.melee.two_handed_now() and held.has_second_grip() and rig.has_bone(&"hand_back"):
-		var back := rig.bone(&"hand_back").global_transform * rig.hand_grip_offset(&"hand_back")
+		var back := rig.bone(&"hand_back").global_transform * rig.shaft_grip_offset(&"hand_back")
 		var shaft := held.hold()
 		var along := (back - shaft.origin).dot(shaft.x.normalized())
 		frame["second_gap"] = snappedf(back.distance_to(shaft.origin + shaft.x.normalized() * along), 0.01)

@@ -743,29 +743,44 @@
      "stop": true
     },
     {
-     "t": 0.3,
-     "angle": -1.75,
+     "t": 0.29,
+     "angle": -2.0,
      "reach": 9.8,
-     "tilt": -1.05,
+     "tilt": -1.75,
      "stop": true
     },
     {
-     "t": 0.45,
-     "angle": -0.45,
-     "reach": 12.4,
-     "tilt": 0.25
+     "t": 0.39,
+     "angle": -2.05,
+     "reach": 9.8,
+     "tilt": -1.8,
+     "stop": true
     },
     {
-     "t": 0.57,
-     "angle": 0.7,
-     "reach": 12.4,
-     "tilt": 0.4
+     "t": 0.46,
+     "angle": -0.9,
+     "reach": 11.8,
+     "tilt": -0.6
     },
     {
-     "t": 0.8,
-     "angle": 1.2,
-     "reach": 11.6,
-     "tilt": 0.25
+     "t": 0.52,
+     "angle": 0.3,
+     "reach": 12.4,
+     "tilt": 0.2
+    },
+    {
+     "t": 0.58,
+     "angle": 0.75,
+     "reach": 12.4,
+     "tilt": 0.4,
+     "stop": true
+    },
+    {
+     "t": 0.82,
+     "angle": 0.78,
+     "reach": 12.2,
+     "tilt": 0.28,
+     "stop": true
     },
     {
      "t": 1.0,
@@ -776,7 +791,7 @@
     }
    ],
    "grip": {
-    "hands": 1
+    "hands": 2
    },
    "feedback": {
     "reaction": "light",

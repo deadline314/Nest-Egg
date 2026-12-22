@@ -111,7 +111,7 @@ func _measure(weapon: WeaponData, set: MeleeSet, id: String) -> Dictionary:
 							absf((shoulder - held.hold().origin).dot(held.hold().y))])
 			else:
 				var hand := rig.bone(&"hand_back")
-				var grip := hand.global_transform * rig.hand_grip_offset(&"hand_back")
+				var grip := hand.global_transform * rig.shaft_grip_offset(&"hand_back")
 				var on_shaft := player._visual.second_grip(rig.bone(&"arm_back_upper").global_position)
 				row["second_max"] = maxf(float(row["second_max"]), grip.distance_to(on_shaft))
 		if player.melee.phase == MeleeModule.Phase.ACTIVE:

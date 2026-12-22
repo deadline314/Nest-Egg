@@ -1445,6 +1445,11 @@ func _test_dash_and_air_links() -> void:
 		await _until(func() -> bool: return player._melee_phase != Player.MeleePhase.NONE, 10)
 		var air := set.attack(set.link("air"))
 		check(player.melee_pose() == str(air["pose"]), "%s: a press in the air is the air move" % id)
+		if id == "melee_blade":
+			# 蓄勢收膝、雙手握刀。
+			var rig: CharacterRig = player._visual.rig
+			await _until(func() -> bool: return player.melee_pose_progress() > 0.34)
+			check(rig.bone(&"leg_front_lower").rotation > 1.2 and rig.second_hand_on_weapon, "%s: the air cut tucks the knees with both hands on the blade" % id)
 		if air.has("plunge"):
 			var early := [false]
 			await _until(func() -> bool:
@@ -1460,6 +1465,12 @@ func _test_dash_and_air_links() -> void:
 			await _until(func() -> bool: return player._melee_phase == Player.MeleePhase.ACTIVE or player.is_on_floor())
 			check(player.velocity.y > 0.0 or player.is_on_floor(), "%s: a second air swing cannot hover" % id)
 		await _until(func() -> bool: return player.is_on_floor())
+		if id == "melee_blade":
+			var bent := [0.0]
+			await _until(func() -> bool:
+				bent[0] = maxf(bent[0], player._visual.rig.animator._land_x)
+				return bent[0] > 0.6, 20)
+			check(bent[0] > 0.6, "%s: the landing after the air cut bends the knees (%.2f)" % [id, bent[0]])
 		await _finish_swing(player)
 		await end_level(level)
 

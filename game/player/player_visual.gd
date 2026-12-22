@@ -730,6 +730,8 @@ func _physics_process(delta: float) -> void:
 	if _input.melee_second:
 		_input.melee_second_target = rig.to_local(_melee_held.second_grip())
 		_input.melee_second_angle = _melee_held.angle()
+		if player.melee.two_handed_now():
+			rig.second_hand_on_weapon = true  # 雙手招式的第一格就握拳，不先閃一格張開的手；真的搆不搆得到，姿勢算完會重寫。
 	rig.animate(delta, _input)
 	if _weapon_swapped:
 		# 剛換上的武器與兩隻手直接在新位置出現；不然會從上次收起時的舊角度補間過來，武器浮在空中一格。
