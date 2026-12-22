@@ -35,6 +35,14 @@ const STOOD_DOWN := [&"dormant", &"truce", &"released"]
 const FALLEN := [&"down", &"refuse"]
 ## 打的時候開著：樓梯間的門與檢修梯都鎖上（PortalData.shut_channel）。
 const FIGHT_CHANNEL := &"ch6_roof_fight"
+## 怎麼結束寫在這個旗標（空字串＝還沒打完）；存成一筆結果的是檢修梯那一場（tools/story/ch6_roof_story.py，NE-567）。
+const END_FLAG := &"ch6_roof_end"
+const OUTCOMES := [&"cut_before", &"cut_after", &"refused"]
+## 開打前他背對著她說的三句，與按掉復原時那一句。看過就不再說；說話時她走到這麼近，他就直接轉身。
+const OPENING := &"ch6_t_roof_open"
+const REFUSING := &"ch6_t_roof_refuse"
+const OPENING_NEAR := 112.0
+const OPENING_MAX := 16.0
 const CELLS_TEXT := "母親的記憶"
 const CELLS_TRANSLATIONS: Dictionary[String, String] = {"en": "Mother's memory", "ja": "母の記憶"}
 
@@ -72,6 +80,8 @@ var cut_box: ThornDisconnect
 var reads := 0
 var chair: ThornChair
 var _outcome: StringName = &""
+## 開打前的話還要說多久（說完、走近或挨打就轉身）。
+var _opening_left := 0.0
 ## 倒下後第幾秒椅子讀母親、第幾秒開始爬起來、站好後看椅子多久；看過一次之後用比較短的第二個數字。
 var _read_at := Vector2(2.2, 1.4)
 var _rise_at := Vector2(3.4, 1.8)
@@ -118,6 +128,7 @@ var _stand_off := Vector2(26.0, 22.0)
 
 func _setup_states() -> void:
 	super._setup_states()
+	Story.scene_finished.connect(_on_story_finished)
 	facing = 1  # 開打前背對樓梯間，看著椅子；醒了才轉身
 	_ground = _hook_span("ground_tiles", 10.0)
 	_limit = _hook_span("limit_tiles", 20.0)
@@ -369,6 +380,49 @@ func _yanked_exit() -> void:
 
 func _implements_kind(kind: StringName) -> bool:
 	return kind in [&"storm", &"whip", &"discharge", &"guards"]
+
+
+## 開打前先背對著她把話說完；打完才讀檔回來的，直接是戰後的樣子。
+func _dormant_tick(delta: float) -> void:
+	if cable == null:
+		_set_the_roof()
+		_stay_after_fight()
+		if _outcome != &"":
+			return
+	velocity.x = 0.0
+	if _opening_left > 0.0:
+		_opening_left -= delta
+		if _opening_left <= 0.0 or absf(_target().global_position.x - global_position.x) < OPENING_NEAR:
+			_wake()
+		return
+	if not _can_see_target(pattern.wake_range, 140.0):
+		return
+	if Story.play(OPENING):
+		_opening_left = OPENING_MAX
+		EventBus.mechanism_toggled.emit(FIGHT_CHANNEL, true)
+	else:
+		_wake()
+
+
+func _on_story_finished(scene_id: StringName) -> void:
+	if scene_id == OPENING and _opening_left > 0.0:
+		_opening_left = 0.001
+
+
+func _stay_after_fight() -> void:
+	var end := StringName(str(GameState.get_flag(END_FLAG, "")))
+	if end == &"":
+		return
+	if end not in OUTCOMES:
+		push_warning("[ThornBoss] 旗標 %s 的「%s」不是他結束的方式，這一場重新打" % [END_FLAG, end])
+		return
+	_outcome = end
+	reads = 0 if end == &"cut_before" else 1
+	chair.lit = ThornChair.LAMPS - reads
+	chair.queue_redraw()
+	cut_box.close()
+	global_position.x = _goal_x(null)
+	fsm.transition(&"released")
 
 
 func _wake() -> void:
@@ -783,7 +837,12 @@ func _on_cut() -> void:
 func _end_fight(outcome: StringName) -> void:
 	_outcome = outcome
 	fsm.transition(&"released")
-	resolved.emit(outcome, reads)
+	_report()
+
+
+func _report() -> void:
+	GameState.set_flag(END_FLAG, String(_outcome))
+	resolved.emit(_outcome, reads)
 
 
 func _released_enter() -> void:
@@ -933,6 +992,7 @@ func _resolve_hit_tier(info: DamageInfo) -> HitTier:
 func _refuse_enter() -> void:
 	_fall()
 	cut_box.close()
+	Story.play(REFUSING)
 
 
 ## 單膝跪著看椅子，自己按掉復原，站起來。
@@ -943,7 +1003,7 @@ func _refuse_tick(delta: float) -> void:
 		_outcome = &"refused"
 		Sfx.play(&"switch", -2.0, 0.0, 1, 0.85)
 		EventBus.boss_bar_closed.emit()
-		resolved.emit(_outcome, reads)
+		_report()
 	if fsm.time_in_state >= _refuse_time:
 		fsm.transition(&"released")
 

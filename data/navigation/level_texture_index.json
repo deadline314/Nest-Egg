@@ -5478,7 +5478,7 @@
 		},
 		"res://data/levels/ch6_broadcast_outside.tres": {
 			"layout": "res://data/levels/ch6_broadcast_outside_map.json",
-			"level_sha256": "4c618f5014c0f157c4c18c0d5eae93ffdecd8bc2268c4e94ec23ee7cc5075ce2",
+			"level_sha256": "d606d1b4fbb52c27630a736a4e27ccae3cc7bfe2fd6b103ab4766360c1ca0ba2",
 			"layout_sha256": "e962d2343a754b7bf74adfaa44e184a4342e5856c8d7a1f1fbadcc78c1af9f9d",
 			"paths": {
 				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__antenna_tower.png": true,
@@ -5654,8 +5654,8 @@
 		},
 		"res://data/levels/ch6_broadcast_roof.tres": {
 			"layout": "res://data/levels/ch6_broadcast_roof_map.json",
-			"level_sha256": "028216fcc1097760ad56285c378a29866b656bce96d1edd0a9b9d2bf9107ebe4",
-			"layout_sha256": "7d8115b30f17640d5bfe870e6e95e8a0aea66f51c8b78b88f737221920ac4467",
+			"level_sha256": "a953364a1b81063cb44597f4d0a7dfb174eaacb163b4864835b997bc5d6339a6",
+			"layout_sha256": "6fbbe655c073ee54a39fa71e652378cf13f722359f312e2aaf97084874d924fd",
 			"paths": {
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut_n.png": false,

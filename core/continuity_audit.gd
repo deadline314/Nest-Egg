@@ -274,7 +274,25 @@ static func reachability(model: Dictionary, starts: Array) -> Dictionary:
 				var requires := str((portal as Dictionary).get("requires", ""))
 				if not to.is_empty() and not levels.has(to) and (requires.is_empty() or flags.has(requires)):
 					levels[to] = true
+		var derived: Dictionary = model.get("derived", {})
+		for name: Variant in derived:
+			if _obtainable(derived[name], flags):
+				flags[str(name)] = true
 	return {"levels": levels, "scenes": scenes, "flags": flags}
+
+
+## 推得的旗標拿不拿得到：讀到的旗標拿得到就算，「沒有某旗標」一定做得到。
+static func _obtainable(condition: Variant, flags: Dictionary) -> bool:
+	if not condition is Dictionary:
+		return false
+	var raw: Dictionary = condition
+	if raw.has("flag"):
+		return flags.has(str(raw["flag"]))
+	if raw.get("any") is Array:
+		return (raw["any"] as Array).any(func(child: Variant) -> bool: return _obtainable(child, flags))
+	if raw.get("all") is Array:
+		return (raw["all"] as Array).all(func(child: Variant) -> bool: return _obtainable(child, flags))
+	return raw.has("not")
 
 
 ## 播放一個場景（與它的 then 串）：記下場景、設定的旗標。
@@ -394,7 +412,7 @@ static func level_model(datas: Dictionary, layouts: Dictionary, scenes: Dictiona
 					if id != &"":
 						scene_entries.append({"id": str(id), "after": ""})
 		levels[path] = {"scenes": scene_entries, "portals": portals, "flags": level_flags}
-	return {"levels": levels, "scenes": scenes, "always": always, "code_flags": code_flags}
+	return {"levels": levels, "scenes": scenes, "always": always, "code_flags": code_flags, "derived": Story.outcomes.derived_flags}
 
 
 ## 讀出資料夾下（遞迴）所有指定副檔名的文字檔：路徑 -> 內容。exclude：路徑包含這些字串的略過。

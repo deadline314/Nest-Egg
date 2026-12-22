@@ -9,7 +9,7 @@ const STALL_AREA := "res://data/levels/ch1_stall.tres"
 const SEEN_FLAG := &"ch1_first_death_done"
 
 ## 已經有人讀、寫的人還沒做的旗標：{旗標: 會寫它的票}。
-const WRITTEN_LATER := {"ch6_roof_resolved": "NE-567 屋頂結算"}
+const WRITTEN_LATER := {}
 
 
 func run() -> void:
@@ -196,6 +196,11 @@ func _test_detects_unreachable() -> void:
 	fixed = model.duplicate(true)
 	fixed["code_flags"] = ["f_loop"]
 	check((ContinuityAudit.reachability(fixed, ["a"])["levels"] as Dictionary).has("e"), "a flag the code sets (purchases, pickups) counts as obtainable")
+	fixed = model.duplicate(true)
+	fixed["derived"] = {"f_loop": {"any": [{"flag": "f_never"}, {"all": [{"flag": "f_code"}, {"not": {"flag": "f_other"}}]}]}}
+	check(not (ContinuityAudit.reachability(fixed, ["a"])["levels"] as Dictionary).has("e"), "a derived flag stays out of reach while its sources are")
+	fixed["code_flags"] = ["f_code"]
+	check((ContinuityAudit.reachability(fixed, ["a"])["levels"] as Dictionary).has("e"), "a derived flag counts once its sources can be earned")
 
 
 func _test_real_reachability() -> void:

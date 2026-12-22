@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "tools/level"))
 
 from build_ch6 import CHAPTER, POINTS, REQUEST, WITNESS  # noqa: E402
 from build_ch1_story import sfx  # noqa: E402
-from ch6_broadcast_result import BOARD_STAGE, ROOF, SHEET_STAGE, add_broadcast_result  # noqa: E402
+from ch6_broadcast_result import BOARD_STAGE, SHEET_STAGE, add_broadcast_result  # noqa: E402
 from ch6_control_station_story import add_control_station  # noqa: E402
 from ch6_relay_water_story import add_relay_water  # noqa: E402
 from ch6_rain_route_story import add_rain_route  # noqa: E402
@@ -22,6 +22,7 @@ import ch6_shen_call  # noqa: E402
 from ch6_studio_trial import PEOPLE  # noqa: E402
 from ch6_studio_trial_story import add_studio_trial  # noqa: E402
 import ch6_plaza_speaker  # noqa: E402
+import ch6_roof_story  # noqa: E402
 from ch1_closure import Binding, Option, ProductionSource, Quest, QuestStep, all_of, flag, negate, say, set_flag  # noqa: E402
 from chapter_compiler import ChapterSpec, write_chapter, write_documents, write_transactions  # noqa: E402
 
@@ -97,6 +98,7 @@ def build_spec():
     add_studio_trial(source, dispatch, REQUEST)
     add_control_station(source, dispatch, REQUEST)
     add_rain_route(source, dispatch)
+    ch6_roof_story.add_roof(source, dispatch)
     add_broadcast_result(source, dispatch)
     ch6_shen_call.add_shen_call(source, dispatch, CHAPTER)
     ch6_bath_care.add_bath_care(source, dispatch)
@@ -104,7 +106,8 @@ def build_spec():
     ch6_b10_line.add_b10_line(source, dispatch)
     ch6_lamp_bed.add_lamp_bed(source, dispatch)
     return ChapterSpec(CHAPTER_INFO, source, "ch6", dispatch, {**POINTS, **ch6_shen_call.POINTS},
-                       flag_defaults={ROOF: False, **ch6_bath_care.FLAG_DEFAULTS}, derived_flags=ch6_bath_care.DERIVED)
+                       flag_defaults={**ch6_roof_story.FLAG_DEFAULTS, **ch6_bath_care.FLAG_DEFAULTS},
+                       derived_flags={**ch6_roof_story.DERIVED, **ch6_bath_care.DERIVED})
 
 
 if __name__ == "__main__":

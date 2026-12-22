@@ -528,6 +528,10 @@ func _bubble_anchor(speaker_id: String) -> Node2D:
 		if npc != null and npc.data != null and npc.data.kind == NpcData.Kind.PERSON and npc.is_present() \
 				and (npc.data.speaker == speaker_id or String(npc.data.id) == speaker_id):
 			return npc
+	for node in get_tree().get_nodes_in_group(&"enemies"):
+		var enemy := node as Enemy  # 頭目開打前後說的話（NE-567）
+		if enemy != null and enemy.data != null and String(enemy.data.id) == speaker_id and not enemy.is_dying():
+			return enemy
 	return null
 
 

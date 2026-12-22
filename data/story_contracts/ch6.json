@@ -1474,6 +1474,171 @@
           }
         ]
       }
+    },
+    {
+      "id": "ch6_t_roof_ladder_cut_before",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_roof_latch.tres",
+      "levels": [
+        "res://data/levels/ch6_broadcast_roof.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_roof_end",
+              "equals": "cut_before"
+            },
+            {
+              "not": {
+                "flag": "ch6_roof_resolved",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_roof_end",
+            "value": "cut_before"
+          },
+          {
+            "kind": "flag",
+            "id": "ch6_thorn_present",
+            "value": true
+          },
+          {
+            "kind": "flag",
+            "id": "ch6_mother_read",
+            "value": false
+          },
+          {
+            "kind": "flag",
+            "id": "ch6_roof_ladder_open",
+            "value": true
+          },
+          {
+            "kind": "flag",
+            "id": "ch6_roof_resolved",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_roof_ladder_cut_after",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_roof_latch.tres",
+      "levels": [
+        "res://data/levels/ch6_broadcast_roof.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_roof_end",
+              "equals": "cut_after"
+            },
+            {
+              "not": {
+                "flag": "ch6_roof_resolved",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_roof_end",
+            "value": "cut_after"
+          },
+          {
+            "kind": "flag",
+            "id": "ch6_thorn_present",
+            "value": true
+          },
+          {
+            "kind": "flag",
+            "id": "ch6_mother_read",
+            "value": true
+          },
+          {
+            "kind": "flag",
+            "id": "ch6_roof_ladder_open",
+            "value": true
+          },
+          {
+            "kind": "flag",
+            "id": "ch6_roof_resolved",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch6_t_roof_ladder_refused",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_roof_latch.tres",
+      "levels": [
+        "res://data/levels/ch6_broadcast_roof.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_roof_end",
+              "equals": "refused"
+            },
+            {
+              "not": {
+                "flag": "ch6_roof_resolved",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_roof_end",
+            "value": "refused"
+          },
+          {
+            "kind": "flag",
+            "id": "ch6_thorn_present",
+            "value": true
+          },
+          {
+            "kind": "flag",
+            "id": "ch6_mother_read",
+            "value": true
+          },
+          {
+            "kind": "flag",
+            "id": "ch6_roof_ladder_open",
+            "value": true
+          },
+          {
+            "kind": "flag",
+            "id": "ch6_roof_resolved",
+            "value": true
+          }
+        ]
+      }
     }
   ]
 }

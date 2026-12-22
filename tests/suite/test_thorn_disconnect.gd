@@ -5,6 +5,7 @@ extends ThornSuite
 const BOX := 83.0
 
 var _ended: Array = []
+var _guard_textures: Array[Texture2D] = []
 
 
 func run() -> void:
@@ -13,7 +14,12 @@ func run() -> void:
 	await _test_porch()
 	await _test_truce()
 	await _test_box()
+	check(GameState.get_flag(ThornBoss.END_FLAG) == "cut_before", "how it ended is written down for the ladder")
+	await _test_after()
 	await end_level(_level)
+	await frames(240)
+	check(not _guard_textures.is_empty(), "leaving the roof early does not strand the loading of the guards")
+	_test_gate()
 	await _open()
 	await _test_no_box()
 	await _test_resume()
@@ -25,8 +31,11 @@ func _test_porch() -> void:
 	var door: Portal = _level._portals[&"roof_relay"]
 	var ladder: Portal = _level._portals[&"roof_ladder"]
 	check(door.is_open(), "the stairwell door is open before the fight")
+	check(_boss.facing == 1 and _boss._rig_aim().x > 0.0, "he looks ahead at the chair, not up over his shoulder at her")
 	_place(24.0)
-	check(await wait_state(_boss, &"idle", 240), "he wakes when she walks up")
+	await physics_frames(4)
+	check(Story.was_seen(ThornBoss.OPENING), "he speaks before the fight")
+	check(await wait_state(_boss, &"idle", 1200), "he wakes when he has finished")
 	check(not door.is_open() and not ladder.is_open(), "the door and the ladder lock when the fight starts")
 	_place(3.0)
 	await physics_frames(4)
@@ -78,6 +87,32 @@ func _test_truce() -> void:
 	check(pushed and _level.player.global_position.x < 61.0 * TILE, "he walks her back inside the rail (%s)" % _level.player.global_position)
 	check(_level.player.health.current == health, "and it does not cost her any health")
 	check(_boss.is_engaged() and _boss.health.floor_health < before, "then the fight goes on and he can be hurt again")
+
+
+## 打完才讀檔回來：他坐在椅子旁，燈照讀過的次數，檢修梯的門閂等著她，走過去也不會重打。
+func _test_after() -> void:
+	var roof := _level.data
+	await end_level(_level)
+	_level = await spawn_level(roof)
+	_boss = _thorns()[0] as ThornBoss
+	_guard_textures = _boss.guards._textures
+	await physics_frames(6)
+	check(_boss.fsm.is_in(&"released") and not _boss.is_awake() and _boss.chair.lit == 3, "loading after the fight finds him beside the chair (%s, %d lamps)" % [_boss.fsm.current, _boss.chair.lit])
+	_place(40.0)
+	await physics_frames(60)
+	check(not _boss.is_awake() and (_level._portals[&"roof_relay"] as Portal).is_open(), "and the fight does not start again")
+
+
+## 上屋頂：留線的人控制室決定之後就能上，轉接的人要等雨巷的安全尾聲。
+func _test_gate() -> void:
+	var kept := GameState.world_flags.duplicate()
+	for row: Array in [[false, false, false, false], [true, false, false, true], [true, true, false, false], [true, true, true, true]]:
+		GameState.set_flag(&"ch6_control_call_decided", row[0])
+		GameState.set_flag(&"ali_call_relayed", row[1])
+		GameState.set_flag(&"ch6_ali_rain_arrival_resolved", row[2])
+		Story.outcomes.refresh_derived()
+		check(GameState.has_flag(&"ch6_roof_ready") == row[3], "the way to the roof follows the call: %s" % [row])
+	GameState.world_flags = kept
 
 
 ## 沒有鑰匙打不開；鑰匙掉了走過去就撿到；按住一段時間斷開，這一場結束。

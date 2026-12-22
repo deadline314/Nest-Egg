@@ -65,13 +65,14 @@ func setup(boss: ThornBoss, hooks: Dictionary, floor_y: float) -> bool:
 	_light = LightKit.create_point_light(LAMP_COLOR, 74.0, 0.0, false, false)
 	_light.enabled = false
 	add_child(_light)
-	_warm_up()
+	_warm_up(boss.data.summon.rig_skin, _textures, get_tree())
 	return true
 
 
 ## 保全的貼圖分幾格先讀好，第一名爬上來的那一刻不會頓一下。
-func _warm_up() -> void:
-	_textures = await RigLibrary.prepare_skin_textures(_boss.data.summon.rig_skin, func() -> void: await get_tree().process_frame)
+## 不綁在這個節點上：讀到一半關卡就結束時照樣走完，綁著的話會永遠停在半路，關遊戲時當掉。
+static func _warm_up(skin: String, into: Array[Texture2D], tree: SceneTree) -> void:
+	into.append_array(await RigLibrary.prepare_skin_textures(skin, func() -> void: await tree.process_frame))
 
 
 static func _is_numbers(value: Variant, count: int) -> bool:

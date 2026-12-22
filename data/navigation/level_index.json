@@ -474,7 +474,7 @@
 			"height": 24.0,
 			"id": "ch6_broadcast_outside",
 			"layout_path": "res://data/levels/ch6_broadcast_outside_map.json",
-			"sha256": "4c618f5014c0f157c4c18c0d5eae93ffdecd8bc2268c4e94ec23ee7cc5075ce2",
+			"sha256": "d606d1b4fbb52c27630a736a4e27ccae3cc7bfe2fd6b103ab4766360c1ca0ba2",
 			"tile_size": 16.0
 		},
 		{
@@ -492,7 +492,7 @@
 			"height": 24.0,
 			"id": "ch6_broadcast_roof",
 			"layout_path": "res://data/levels/ch6_broadcast_roof_map.json",
-			"sha256": "028216fcc1097760ad56285c378a29866b656bce96d1edd0a9b9d2bf9107ebe4",
+			"sha256": "a953364a1b81063cb44597f4d0a7dfb174eaacb163b4864835b997bc5d6339a6",
 			"tile_size": 16.0
 		},
 		{

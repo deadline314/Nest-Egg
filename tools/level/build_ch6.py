@@ -23,9 +23,11 @@ GROUND = 20
 WITNESS = "ch6_su_approach_confirmed"
 REQUEST = "ch5_ledger_broadcast_requested"
 LOCK_TEXT = "先到廣場喇叭和蘇確認維修路線。"
-# H19 屋頂（BG-136）：先用雨巷安全尾聲的旗標開門與檢修梯；入口的留線／轉接條件與戰後才開的檢修梯由 NE-567 換掉。
-ROOF_GATE = "ch6_ali_rain_arrival_resolved"
-ROOF_LOCK = "雨巷那邊的事還沒了結。"
+# H19 屋頂（NE-567）：留線時控制室決定完就能上，轉接時要等雨巷的安全尾聲（tools/story/ch6_roof_story.py 推得）；檢修梯打完才從屋頂這一側打開。
+ROOF_GATE = "ch6_roof_ready"
+ROOF_LOCK = "控制室那通來電的事還沒處理完。"
+ROOF_LADDER = "ch6_roof_ladder_open"
+ROOF_LATCH = {"spawn_requires_flag": "ch6_roof_end", "spawn_unless_flag": "ch6_roof_resolved"}
 LADDER_LOCK = "檢修梯從屋頂那一側鎖著。"
 ROOF_FIGHT = "ch6_roof_fight"   # 棘開打後樓梯間的門與檢修梯都上鎖，打完才開（NE-560）
 BOARD_COL = 51         # 廣場大螢幕（廣播牌）的左緣
@@ -44,9 +46,9 @@ PORTALS = (
      ("上屋頂", "Take the stairs to the roof", "屋上へ上がる")),
     ("⇓", "roof_relay", "ch6_broadcast_outside", "relay_roof", "hidden", "", "",
      ("下樓回前庭", "Go down to the relay yard", "中継所前庭へ下りる")),
-    ("⤉", "roof_ladder", "ch6_broadcast_outside", "relay_ladder", "hidden", ROOF_GATE, LADDER_LOCK,
+    ("⤉", "roof_ladder", "ch6_broadcast_outside", "relay_ladder", "hidden", ROOF_LADDER, LADDER_LOCK,
      ("爬檢修梯下去", "Climb down the service ladder", "点検梯子で下りる")),
-    ("⤈", "relay_ladder", "ch6_broadcast_roof", "roof_ladder", "ladder", ROOF_GATE, LADDER_LOCK,
+    ("⤈", "relay_ladder", "ch6_broadcast_roof", "roof_ladder", "ladder", ROOF_LADDER, LADDER_LOCK,
      ("爬檢修梯上屋頂", "Climb the service ladder to the roof", "点検梯子で屋上へ")),
     *water.PORTALS,
     *rain.PORTALS,
@@ -63,6 +65,8 @@ OBJECTS = (
      ("查看中繼站線況", "Read the relay signal", "中継の信号を確認する")),
     ("ⓖ", "yard_gauge", "前庭水位尺", "broadcast_outside", 24, 19,
      ("查看前庭水位", "Check the yard water level", "前庭の水位を調べる")),
+    ("⏏", "roof_latch", "檢修梯的門閂", "broadcast_roof", 60, 19,
+     ("打開檢修梯", "Open the service ladder", "点検梯子を開ける")),
     *water.OBJECTS,
     *studio.OBJECTS,
     *control.OBJECTS,
@@ -110,7 +114,7 @@ def configure():
                        "先に広場のスピーカーで蘇と保守路を確認する。")
     LOCKS[water.LOCK_TEXT] = water.LOCK_COPY
     LOCKS.update(rain.LOCKS)
-    LOCKS[ROOF_LOCK] = ("Things in the rain alley are still unsettled.", "雨の路地の件がまだ片づいていない。")
+    LOCKS[ROOF_LOCK] = ("The call in the control room isn't settled yet.", "制御室にかかってきた電話の件が、まだ片づいていない。")
     LOCKS[LADDER_LOCK] = ("The service ladder is locked from the roof side.", "点検梯子は屋上側から鍵がかかっている。")
     for glyph, name, target, mate, style, gate, locked, (zh, en, ja) in PORTALS:
         PROMPTS[zh] = (en, ja)
@@ -124,6 +128,7 @@ def configure():
         kit.PORTALS[glyph].update(w=20, h=40 if glyph == "⤉" else 152)
     for glyph in ("⇓", "⤉"):
         kit.PORTALS[glyph]["shut"] = ROOF_FIGHT
+    kit.PORTALS["⤉"]["hidden_until_open"] = True   # 屋頂這一端鎖著時讓給門閂
     kit.RES["⍋"] = "res://data/enemies/thorn.tres"
     for glyph, name, label, _, _, _, (zh, en, ja) in OBJECTS:
         key = f"{PREFIX}_{name}"
@@ -134,6 +139,8 @@ def configure():
             kit.NPCS[key].update(speaker="su", rig="su", kind=0, **studio.PEOPLE[name])
         if name == rain.DOOR:
             kit.NPCS[key].update(start_locked_locally=True, spawn_requires_flag=rain.KNOWN, spawn_unless_flag=rain.ARRIVED)
+        if name == "roof_latch":
+            kit.NPCS[key].update(ROOF_LATCH)   # 打完才出現，存好就收掉
         kit.NPCS[key].update(home.STATES.get(name, {}))
         kit.NPCS[key].update(b10.STATES.get(name, {}))
         kit.NPCS[key].update(ward.STATES.get(name, {}))
@@ -195,7 +202,7 @@ def plaza(people):
 
 
 def roof():
-    """H19 廣播站屋頂（BG-136，劇本 6.06）：場地與守在中段的棘（NE-560）；入口、結算與檢修梯開關是 NE-567。"""
+    """H19 廣播站屋頂（BG-136，劇本 6.06）：場地與守在中段的棘（NE-560）；入口、結算與檢修梯開關在 tools/story/ch6_roof_story.py（NE-567）。"""
     room = kit.Area("broadcast_roof", "廣播站屋頂", 86, GROUND)
     # 廣播站是這一帶最高的樓：四周只有到腰的女兒牆和暴雨的天空（背景圖也是這樣）。
     room.buildings = [(0, "street_parapet", "0" * 22, [], "0" * 22)]
@@ -236,9 +243,9 @@ def roof():
     room.prop("broadcast_roof__roof_dish", 48, y=17, support="ground")
     # 增援的樓梯：從屋頂邊緣看得見地爬上來。
     room.prop("broadcast_roof__reinforcement_stairs", 54)
-    # 戰後從內側打開的檢修梯，下到廣播站前庭（NE-567 換成戰後才開）。
+    # 戰後從內側打開的檢修梯，下到廣播站前庭（NE-567）。
     room.stand(59, "⤉")
-    room.prop("broadcast_roof__ladder_head", 59, dx=4.8)   # 屋頂這一側收起、上鎖的檢修梯（NE-567 戰後打開）
+    room.prop("broadcast_roof__ladder_head", 59, dx=4.8, react="ch6_roof_ladder")   # 屋頂這一側收起、上鎖的檢修梯；燈由琥珀轉白＝打開了（prop_reactions.json）
     # 角落的玻璃隔間：護欄、底座上的錨椅、後方照護出口（另一座樓梯間）。
     room.prop("broadcast_roof__roof_railing", 61)
     room.block(66, 71, 19, 19)

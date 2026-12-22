@@ -415,9 +415,34 @@
   "en": "Return to the control panel and decide whether to forward the call.",
   "ja": "制御盤に戻り、着信を転送するか決める。"
  },
+ "上廣播站的屋頂": {
+  "ja": "放送局の屋上へ",
+  "en": "Up to the Station Roof",
+  "note": "6.06 任務名稱"
+ },
+ "通往屋頂的檢修梯從上面鎖著，站裡的人上不去。": {
+  "ja": "屋上への点検はしごは上から鍵がかかっていて、局の中の人が上がれない。",
+  "en": "The service ladder to the roof is locked from above, so nobody inside the station can get up there.",
+  "note": "6.06 任務背景"
+ },
+ "檢修梯打開了，可以回廣場聽公告。": {
+  "ja": "点検はしごが開いた。広場に戻って放送を聞ける。",
+  "en": "The service ladder is open. You can go back to the plaza and hear the announcement.",
+  "note": "6.06 任務完成"
+ },
+ "轉給凜的那通電話還沒處理完。": {
+  "ja": "凜に転送された電話の件が、まだ片づいていない。",
+  "en": "The call that was passed to Rin isn't settled yet.",
+  "note": "6.06 上不了屋頂的原因（轉接）"
+ },
+ "沿市集外街找到阿梨家的門廊。": {
+  "ja": "市場の外通りをたどって、梨の家の玄関先を見つける。",
+  "en": "Follow the street outside the market to Pear's porch.",
+  "note": "6.06 上不了屋頂時的建議"
+ },
  "我是這裡的守衛長。請先離開樓梯，天線旁邊沒有護欄。": {
   "ja": "ここの守衛長です。まず階段から離れてください。アンテナの横には手すりがありません。",
-  "en": "I'm head of security here. Please step off the stairs first. There's no railing by the antenna.",
+  "en": "I'm head of security. Please step off the stairs first. There's no railing by the antenna.",
   "note": "6.06 棘：有禮、照程序，第一次見到凜"
  },
  "椅子坐著誰？我從這裡看得到她。": {

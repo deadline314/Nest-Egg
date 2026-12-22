@@ -36,6 +36,14 @@
    "portrait": "res://art/portraits/system.png",
    "formal": true
   },
+  "thorn": {
+   "name": "棘",
+   "name_en": "Thorn",
+   "name_ja": "棘",
+   "color": "#e2a27c",
+   "portrait": "res://art/portraits/thorn.png",
+   "formal": true
+  },
   "queue_woman": {
    "name": "排隊的女人",
    "name_en": "Woman in Line",
@@ -84,6 +92,7 @@
  },
  "flag_defaults": {
   "ch6_roof_resolved": false,
+  "ch6_roof_end": "",
   "ch6_bath_care_done": false,
   "ch6_counter_care_done": false,
   "ch6_su_approach_confirmed": false,
@@ -97,6 +106,9 @@
   "ch6_control_call_decided": false,
   "ch6_ali_rain_arrived_on_time": false,
   "ch6_ali_rain_arrival_resolved": false,
+  "ch6_thorn_present": false,
+  "ch6_mother_read": false,
+  "ch6_roof_ladder_open": false,
   "ch6_broadcast_complete": false,
   "ch6_broadcast_settled": false,
   "ch6_shen_call_answered": false,
@@ -112,6 +124,7 @@
   "ch6_lamp_bed_found": false,
   "ch6_lamp_bed_moved": false,
   "ch6_lamp_bed_care_agreed": false,
+  "ch6_roof_ready": false,
   "ch6_bath_ready": false,
   "ch6_bath_waiting": false
  },
@@ -121,6 +134,28 @@
   }
  },
  "derived_flags": {
+  "ch6_roof_ready": {
+   "any": [
+    {
+     "flag": "ch6_ali_rain_arrival_resolved",
+     "equals": true
+    },
+    {
+     "all": [
+      {
+       "flag": "ch6_control_call_decided",
+       "equals": true
+      },
+      {
+       "not": {
+        "flag": "ali_call_relayed",
+        "equals": true
+       }
+      }
+     ]
+    }
+   ]
+  },
   "ch6_bath_ready": {
    "all": [
     {
@@ -384,6 +419,48 @@
    "blocked_reason_en": "Call forwarding has not been confirmed in the control room.",
    "suggestion_ja": "制御盤に戻り、着信を転送するか決める。",
    "suggestion_en": "Return to the control panel and decide whether to forward the call."
+  },
+  {
+   "id": "ch6_roof",
+   "kind": "main",
+   "title": "上廣播站的屋頂",
+   "background": "通往屋頂的檢修梯從上面鎖著，站裡的人上不去。",
+   "reward": "檢修梯打開了，可以回廣場聽公告。",
+   "complete_flag": "ch6_roof_resolved",
+   "steps": [
+    {
+     "title": "通過屋頂，決定要不要斷開棘的復原連線。",
+     "complete_flag": "ch6_roof_resolved",
+     "location": {
+      "level": "res://data/levels/ch6_broadcast_roof.tres",
+      "cell": [
+       60,
+       19
+      ]
+     },
+     "title_ja": "屋上を抜ける。棘の復元リンクを切るかどうか決める。",
+     "title_en": "Get across the roof. Decide whether to cut Thorn's restoration link."
+    }
+   ],
+   "visible_flags": [
+    "ch6_control_call_decided"
+   ],
+   "completion_requires_steps": true,
+   "requires_flags": [
+    "ch6_roof_ready"
+   ],
+   "blocked_reason": "轉給凜的那通電話還沒處理完。",
+   "suggestion": "沿市集外街找到阿梨家的門廊。",
+   "title_ja": "放送局の屋上へ",
+   "title_en": "Up to the Station Roof",
+   "background_ja": "屋上への点検はしごは上から鍵がかかっていて、局の中の人が上がれない。",
+   "background_en": "The service ladder to the roof is locked from above, so nobody inside the station can get up there.",
+   "reward_ja": "点検はしごが開いた。広場に戻って放送を聞ける。",
+   "reward_en": "The service ladder is open. You can go back to the plaza and hear the announcement.",
+   "blocked_reason_ja": "凜に転送された電話の件が、まだ片づいていない。",
+   "blocked_reason_en": "The call that was passed to Rin isn't settled yet.",
+   "suggestion_ja": "市場の外通りをたどって、梨の家の玄関先を見つける。",
+   "suggestion_en": "Follow the street outside the market to Pear's porch."
   },
   {
    "id": "ch6_broadcast_result",
@@ -3333,6 +3410,235 @@
      }
     ]
    }
+  },
+  "ch6_t_roof_open": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "thorn",
+     "text": "我是這裡的守衛長。請先離開樓梯，天線旁邊沒有護欄。",
+     "ja": "ここの守衛長です。まず階段から離れてください。アンテナの横には手すりがありません。",
+     "en": "I'm head of security. Please step off the stairs first. There's no railing by the antenna."
+    },
+    {
+     "speaker": "rin",
+     "text": "椅子上那位是誰？",
+     "ja": "あの椅子の人は、誰？",
+     "en": "Who's that in the chair?"
+    },
+    {
+     "speaker": "thorn",
+     "text": "她是我母親。第二，請妳退到門外。",
+     "ja": "私の母です。二つ目に、扉の外まで下がってください。",
+     "en": "She's my mother. Second, please step back outside the door."
+    }
+   ]
+  },
+  "ch6_t_roof_refuse": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "thorn",
+     "text": "媽，這次我自己按。妳先坐好。",
+     "ja": "母さん、今度は自分で押すよ。座ってて。",
+     "en": "Ma, I'll press it myself this time. You stay seated."
+    }
+   ]
+  },
+  "ch6_t_roof_ladder_cut_before": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "梯子開了。你們誰上來一下，這裡有位阿姨。",
+     "ja": "はしご、開いたよ。誰か上がってきて。おばさんが一人いるんだ。",
+     "en": "The ladder's open. Somebody come up here. There's a lady who needs help."
+    },
+    {
+     "do": "sfx",
+     "id": "latch_bolt",
+     "volume": -8.0
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_roof_end",
+      "equals": "cut_before"
+     },
+     {
+      "not": {
+       "flag": "ch6_roof_resolved",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_roof_end",
+     "value": "cut_before"
+    },
+    {
+     "kind": "flag",
+     "id": "ch6_thorn_present",
+     "value": true
+    },
+    {
+     "kind": "flag",
+     "id": "ch6_mother_read",
+     "value": false
+    },
+    {
+     "kind": "flag",
+     "id": "ch6_roof_ladder_open",
+     "value": true
+    },
+    {
+     "kind": "flag",
+     "id": "ch6_roof_resolved",
+     "value": true
+    }
+   ],
+   "cancel_on_skip": true,
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_roof_ladder_cut_after": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "梯子開了。你們誰上來一下，這裡有位阿姨。",
+     "ja": "はしご、開いたよ。誰か上がってきて。おばさんが一人いるんだ。",
+     "en": "The ladder's open. Somebody come up here. There's a lady who needs help."
+    },
+    {
+     "do": "sfx",
+     "id": "latch_bolt",
+     "volume": -8.0
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_roof_end",
+      "equals": "cut_after"
+     },
+     {
+      "not": {
+       "flag": "ch6_roof_resolved",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_roof_end",
+     "value": "cut_after"
+    },
+    {
+     "kind": "flag",
+     "id": "ch6_thorn_present",
+     "value": true
+    },
+    {
+     "kind": "flag",
+     "id": "ch6_mother_read",
+     "value": true
+    },
+    {
+     "kind": "flag",
+     "id": "ch6_roof_ladder_open",
+     "value": true
+    },
+    {
+     "kind": "flag",
+     "id": "ch6_roof_resolved",
+     "value": true
+    }
+   ],
+   "cancel_on_skip": true,
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_roof_ladder_refused": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "梯子開了。你們誰上來一下，這裡有位阿姨。",
+     "ja": "はしご、開いたよ。誰か上がってきて。おばさんが一人いるんだ。",
+     "en": "The ladder's open. Somebody come up here. There's a lady who needs help."
+    },
+    {
+     "do": "sfx",
+     "id": "latch_bolt",
+     "volume": -8.0
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_roof_end",
+      "equals": "refused"
+     },
+     {
+      "not": {
+       "flag": "ch6_roof_resolved",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_roof_end",
+     "value": "refused"
+    },
+    {
+     "kind": "flag",
+     "id": "ch6_thorn_present",
+     "value": true
+    },
+    {
+     "kind": "flag",
+     "id": "ch6_mother_read",
+     "value": true
+    },
+    {
+     "kind": "flag",
+     "id": "ch6_roof_ladder_open",
+     "value": true
+    },
+    {
+     "kind": "flag",
+     "id": "ch6_roof_resolved",
+     "value": true
+    }
+   ],
+   "cancel_on_skip": true,
+   "completion_policy": "main_terminal_results_v1"
   },
   "ch6_t_broadcast_result_complete": {
    "mode": "animated",
@@ -9790,6 +10096,140 @@
       ]
      },
      "target": "ch6_t_ali_porch_choice"
+    }
+   ]
+  },
+  "ch6_dispatch_roof_latch": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_roof_end",
+          "equals": "cut_before"
+         },
+         {
+          "not": {
+           "flag": "ch6_roof_resolved",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_thorn_present",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch6_roof_ladder_open",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch6_roof_resolved",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_roof_ladder_cut_before"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_roof_end",
+          "equals": "cut_after"
+         },
+         {
+          "not": {
+           "flag": "ch6_roof_resolved",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_thorn_present",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch6_mother_read",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch6_roof_ladder_open",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch6_roof_resolved",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_roof_ladder_cut_after"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_roof_end",
+          "equals": "refused"
+         },
+         {
+          "not": {
+           "flag": "ch6_roof_resolved",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_thorn_present",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch6_mother_read",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch6_roof_ladder_open",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch6_roof_resolved",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_roof_ladder_refused"
     }
    ]
   },
