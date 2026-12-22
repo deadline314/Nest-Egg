@@ -2035,12 +2035,12 @@
   "ja": "つけといて。",
   "en": "Put it on the tab."
  },
- "人還站在路口咧，妳繞後面走啦。": {
-  "ja": "まだ角に立ってるぞ。裏から回んな。",
-  "en": "They're still standing on the corner. Go round the back."
- },
  "門帶上，鞋擦一擦。巢蛋當舖不收雨水喔。": {
   "ja": "戸を閉めて、靴を拭きな。巣卵質店は雨水は預からんぞ。",
   "en": "Shut the door and wipe your shoes. Nest Egg Pawnshop doesn't take rainwater."
+ },
+ "人還站在路口咧，你繞後面走啦。": {
+  "ja": "まだ角に立ってるぞ。裏から回んな。",
+  "en": "They're still standing on the corner. Go round the back."
  }
 }

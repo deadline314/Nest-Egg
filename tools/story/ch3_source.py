@@ -500,7 +500,7 @@ def _clinic(source: ProductionSource):
     source.add("ch3_t_c08_result", "C08", (
         ("rin", "一百個人裡面，十一個。"),
         ("rin", "他們寫三個。"),
-        ("zhi", "這是一個月的。別拿去算妳死一次會怎樣，不是這樣算的。"),
+        ("zhi", "這是一個月的量。妳別拿去算自己的。"),
         ("rin", "我沒有在算我。"),
         ("lamp", "……凜，這個可以申請異議。三張都有了。"),
         ("rin", "要交給誰？"),
@@ -581,9 +581,9 @@ def _gate_hall(source: ProductionSource):
         ("janus", "謝謝光臨，歡迎您再來。"),
         ("rin", "你坐一下。門開了。")),
         dict(do="world_action", id="janus_sit_support"), *beats(
-        ("zhi", "老賈，休息了。牌子我幫妳放桌上。"),
+        ("zhi", "老賈，休息了。牌子我幫你放桌上。"),
         ("janus", "請問您有預約嗎？"),
-        ("zhi", "有，她有預約。妳坐。"),
+        ("zhi", "有，她有預約。你坐。"),
         ("zhi", "去吧，電梯在那邊。……他以前記得每一個客人的名字。"))],
         when=all_of(disabled, negate(aftercare)), mode="animated",
         completion=(set_flag("ch3_janus_aftercare_done"), set_flag("ch3_care_passage_open"), set_flag("m3_available"),

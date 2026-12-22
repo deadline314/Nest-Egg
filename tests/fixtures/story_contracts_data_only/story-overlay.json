@@ -3014,7 +3014,7 @@
         {
           "do": "say",
           "speaker": "ali",
-          "text": "申請表上沒有這項。妳上次收的兩筆呢？",
+          "text": "申請表上沒有這項。你上次收的兩筆呢？",
           "ja": "申請書にはその項目がありません。先に、もう受け取った二件を書き出してもらえますか？",
           "en": "That item isn't on the application. Could you list the two payments you've already collected first?"
         },
@@ -3531,7 +3531,7 @@
         {
           "do": "say",
           "speaker": "egret",
-          "text": "利息啊，查核沒完，一毛都不准加。不然我把妳的名字寫大一點。",
+          "text": "利息啊，查核沒完，一毛都不准加。不然我把你的名字寫大一點。",
           "ja": "この件は争いがあるので、委託調査が終わるまでは上乗せできない。署名しないなら、査察の拒否もそのまま記録に書くよ。",
           "en": "This amount is disputed, so nothing can be added until the commissioned audit is finished. If you don't sign, I'll write the refusal to inspect into the record too."
         },
@@ -5797,7 +5797,7 @@
         {
           "do": "say",
           "speaker": "medic",
-          "text": "先停了，今天不會再讀她。要不要接回去，等她吃過飯再談。",
+          "text": "機器先停了，今天不會再抽她的。要不要接回去，等她吃過飯再談。",
           "ja": "リンクは一時停止しました。復元するには、先に代償をお伝えし、その上でご判断いただく必要があります。今日はこれ以上、彼女を読み取りません。",
           "en": "The link is paused. Restoration requires that I tell you the cost first, so you can decide. Nothing will read her again today."
         },
@@ -7567,7 +7567,7 @@
         {
           "do": "say",
           "speaker": "ali",
-          "text": "沒有蔥。帽子也翻好了。",
+          "text": "來，沒有蔥的。小心燙。",
           "ja": "こちらの梨スープにはネギは入っていません。フードは裏返してありますし、上着は掛けて乾かしておけば大丈夫です。",
           "en": "This pear soup has no scallions. Your hood is already turned out, and your coat can just hang to dry."
         },
@@ -7980,7 +7980,7 @@
         {
           "do": "say",
           "speaker": "ali",
-          "text": "我又沒有錨人，倒下去就沒了。……得早點睡。",
+          "text": "又站了一整晚。……我倒下去，可沒人叫我回來。",
           "ja": "私には錨人がいない。本当に倒れたら、次はない。今日の話を最後まで語れる人がいるなら、その人に先に語ってもらう。",
           "en": "I don't have an anchor. If I truly collapse, there's no next time. If someone can finish telling today's story, I'll let them go first."
         }

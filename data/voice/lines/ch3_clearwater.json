@@ -148,7 +148,7 @@
   "ch3_t_c08_result": [
    ["ch3_t_c08_result_01","一百個人裡面，十一個。","百人のうち、十一人。","Eleven, out of a hundred.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c08_result_02","他們寫三個。","あいつらは三人って書いた。","They wrote three.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c08_result_03","這是一個月的。別拿去算妳死一次會怎樣，不是這樣算的。","これは一か月ぶんの話。自分が一回死んだらどうなるかなんて計算しないで。そういうものじゃないの。","That's one month. Don't go working out what it means each time you die. It doesn't add up that way.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c08_result_03","這是一個月的量。妳別拿去算自己的。","これは一か月ぶんよ。自分に当てはめて計算しないこと。","That's one month's worth. Don't go doing the math on yourself.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c08_result_04","我沒有在算我。","自分のことなんか計算してない。","I wasn't thinking about me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c08_result_05","……凜，這個可以申請異議。三張都有了。","……凛、これ、異議申し立てできるよ。三枚揃ってる。","...Rin, you can file a dispute on this. You've got all three pages.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c08_result_06","要交給誰？","誰に出せばいい？","Who do I give it to?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
@@ -207,9 +207,9 @@
   "ch3_t_c12_aftercare": [
    ["ch3_t_c12_aftercare_01","謝謝光臨，歡迎您再來。","ご来店ありがとうございました、またお越しください。","Thank you for visiting, and please come again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c12_aftercare_02","你坐一下。門開了。","座ってて。扉は開いたから。","Sit down a minute. The door's open.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c12_aftercare_03","老賈，休息了。牌子我幫妳放桌上。","賈さん、休憩よ。札は机に置いとくわね。","Break time, Mr. Jia. I'll put your sign on the desk.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c12_aftercare_03","老賈，休息了。牌子我幫你放桌上。","賈さん、休憩よ。札は机に置いとくわね。","Break time, Mr. Jia. I'll put your sign on the desk.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c12_aftercare_04","請問您有預約嗎？","ご予約はございますか？","Do you have an appointment?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch3_t_c12_aftercare_05","有，她有預約。妳坐。","ええ、予約のお客様。座ってて。","Yes. She has an appointment. You sit.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c12_aftercare_05","有，她有預約。你坐。","ええ、予約のお客様。座ってて。","Yes. She has an appointment. You sit.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c12_aftercare_06","去吧，電梯在那邊。……他以前記得每一個客人的名字。","行って、エレベーターはあっち。……前はね、お客さん全員の名前を覚えてたのよ。","Go on, the elevator's over there. ...He used to know every visitor's name.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c12_revisit": [

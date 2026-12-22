@@ -48,7 +48,7 @@
   "ch1_b_street_chatter": [
    ["ch1_b_street_chatter_01","市集那頭被收帳的封了，菜車只好繞去碼頭。","市場のほうは取り立て屋にふさがれた。野菜の車は埠頭へ回るしかない。","The collectors shut the market, so the vegetable carts go around by the docks.",{"emotion":"tired","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"背景閒聊，抱怨"}],
    ["ch1_b_street_chatter_02","十四號又被貼單了。這個月第三張欸。","十四番、また貼り紙されてたよ。今月もう三枚目。","They papered number fourteen again. Third one this month.",{"emotion":"tired","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"背景閒聊，抱怨"}],
-   ["ch1_b_street_chatter_03","人還站在路口咧，妳繞後面走啦。","まだ角に立ってるぞ。裏から回んな。","They're still standing on the corner. Go round the back.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"背景閒聊，提醒對方"}]
+   ["ch1_b_street_chatter_03","人還站在路口咧，你繞後面走啦。","まだ角に立ってるぞ。裏から回んな。","They're still standing on the corner. Go round the back.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch1_t_street_flyer": [
    ["ch1_t_street_flyer_01","禮拜天傍晚，回音派在港口廣場講道。拿一張啦。","日曜の夕方、港の広場で残響派の話があるの。一枚もらってって。","The Echoes are preaching at Harbor Plaza, Sunday evening. Take one, go on.",{"emotion":"tired","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"招呼路人，已經講了很多遍"}],

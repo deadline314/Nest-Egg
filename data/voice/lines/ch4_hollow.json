@@ -49,7 +49,7 @@
    ["ch4_t_linden_meet_01","妳好，我是鷺。","初めまして、鷺です。","Hello. I'm Egret.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch4_t_linden_meet_02","妳好。東西放桌上吧，我右手比較拿得穩。","初めまして。荷物は机にどうぞ、私、右手のほうがしっかり持てるの。","Hello. You can set that on the table. My right hand's the steady one.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch4_t_linden_meet_03","我們每個禮拜都第一次見面。好處是，同一個笑話她每次都笑。","毎週、初対面なのさ。いいこともあるよ、同じ冗談で毎回笑ってくれる。","We meet for the first time every week. The good part is, she laughs at the same joke every time.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch4_t_linden_meet_04","我是凜。……我想借妳床頭櫃裡的一張紙，取件聯。","私は凛。……ベッドの棚にある紙を一枚借りたい。受け取り票。","I'm Rin. ...I want to borrow a sheet of paper from your cabinet. A pickup slip.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_linden_meet_04","我是凜。……護士說，有張取件聯收在妳床頭櫃裡。能借我嗎？","凛です。……看護師さんが、引き取り票がベッドの棚に入ってるって。借りてもいい？","I'm Rin. ...The nurse said there's a pickup slip in your bedside cabinet. Can I borrow it?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch4_t_linden_meet_05","凜。……在下層吧？可是我忘記怎麼開了。護士在走廊跟窗邊有留教學。","凛さん。……下の段かしら。でも開け方を忘れちゃって。看護師さんが廊下と窓際に、お手本を残してくれてるの。","Rin. ...It's in the bottom, I think? But I forget how to open it. The nurses left instructions in the corridor and by the window.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_linden_revisit": [
@@ -133,7 +133,7 @@
   "ch4_t_safety_instruction": [
    ["ch4_t_safety_instruction_01","這一班的原帳要留在辦公室。所有人退到黃線外，清理程序已經開始。","今の当番の原簿は事務室に残す。全員、黄色い線の外へ。清掃を開始した。","This shift's original ledger stays in the office. Everyone outside the yellow line. The sweep has started.",{"emotion":"cold","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch4_t_safety_instruction_02","我上去幫妳看。小鬼，我說跑，妳就跑。","あたしは上から見てる。お嬢、走れって言ったら走るんだよ。","I'll watch from up top. Kid, when I say run, you run.",{"emotion":"cold","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch4_t_safety_instruction_03","妳腳還好吧？……等那個人走開。","足、平気？……あいつがどくまで待つ。","Is your leg okay? ...I'll wait till that guy moves.",{"emotion":"cold","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch4_t_safety_instruction_03","上面又沒地方躲。……等那個隊長走開再說。","上なんて隠れるとこないよ。……あの隊長が離れてからにして。","There's nowhere to hide up there. ...Wait till that captain moves off.",{"emotion":"cold","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_safety_replay": [
    ["ch4_t_safety_replay_01","黃線裡面就是工作帶了。想回頭的話，員工門通到裝卸帶。","黄色い線の中が作業帯。戻りたくなったら、従業員用の扉が荷捌きにつながってるよ。","Inside the yellow line's the work zone. If you want to turn back, the staff door goes to loading.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
@@ -168,8 +168,10 @@
    ["ch4_t_ledger_needs_slip_01","要有取件聯，才知道是哪一頁。","受け取り票がないと、どのページか分からない。","I can't tell which page without the slip.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_ledger_page": [
-   ["ch4_t_ledger_page_01","醒來的人……寫的是我。付的人，塗掉了。","起きた人……私の名前だ。払った人は、塗り潰してある。","The one who wakes up... that's my name. The one who pays is blacked out.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch4_t_ledger_page_02","……妳每醒一次，那個人就少一點。凜，妳死過幾次，他就付了幾次。","……凛が一回起きるたびに、その人が少しずつ減っていく。凛が死んだ回数だけ、その人が払ったんだ。","...Every time you wake up, there's a little less of that person. However many times you've died, Rin, that's how many times they've paid.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch4_t_ledger_page_01","醒來的人，寫我的名字。付的人，塗掉了。","目を覚ます人の欄に、私の名前。払う人は、塗り潰されてる。","Under \"revived,\" it's my name. The one who pays is blacked out.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_ledger_page_02","付的不是錢，凜。妳每醒一次，那個人就忘掉一點。","払ってるのはお金じゃないよ、凛。君が目を覚ますたびに、その人は何かを忘れてく。","It isn't money they pay with, Rin. Every time you wake up, that person forgets a little more.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_ledger_page_03","……所以棠才不記得她。","……だから棠は、鷺のことを覚えてないのか。","...So that's why Linden doesn't remember her.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_ledger_page_04","嗯。……棠那邊，已經沒有東西可以付了。","うん。……棠さんにはもう、払えるものが残ってない。","Yeah. ...Linden doesn't have anything left to pay with.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_ledger_read_again": [
    ["ch4_t_ledger_read_again_01","我以為是保單付的。","保険が払ってるんだと思ってた。","I thought the policy paid for it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

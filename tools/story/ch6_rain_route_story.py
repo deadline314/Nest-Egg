@@ -42,7 +42,7 @@ def add_rain_route(source, dispatch):
 
     dispatch[DOOR] = [EARLY]
     source.add(EARLY, "6.05", (
-        ("rin", "是我，在樓下。……妳要去哪？"),
+        ("rin", "是我，在樓下。那個人走了。……妳要去哪？"),
         ("ali", "到有燈的路口就好。傘我自己拿。"),
     ), when=dry, mode="animated",
         completion=(set_flag(ON_TIME), set_flag(ARRIVED)), cancel_on_skip=True)
@@ -57,7 +57,7 @@ def add_rain_route(source, dispatch):
         Option("leave", "先離開門廊", None, "可以回屋簷路標重試。"),
     ), cancel_choice_on_back=True)
     source.add(PROTECT, "6.05", (
-        ("porch_neighbor", "她走了，傘留在這裡。她說想一個人靜一下。"),
+        ("porch_neighbor", "那個人走了，她也走了，傘留在這裡。她說想一個人靜一下。"),
         ("rin", "傘幫她留著。……跟她說我來過。"),
     ), when=pending, mode="animated",
         completion=(set_flag(ON_TIME, False), set_flag(ARRIVED)), cancel_on_skip=True)

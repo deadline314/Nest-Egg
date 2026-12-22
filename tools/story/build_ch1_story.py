@@ -563,7 +563,7 @@ def build():
     lines_scene('ch1_b_street_chatter', 'bubbles', [
         ('dock_worker', "市集那頭被收帳的封了，菜車只好繞去碼頭。"),
         ('flyer', "十四號又被貼單了。這個月第三張欸。"),
-        ('dock_worker', "人還站在路口咧，妳繞後面走啦。"),
+        ('dock_worker', "人還站在路口咧，你繞後面走啦。"),
     ])
     lines_scene('ch1_t_street_flyer', 'dialogue', [
         ('flyer', "禮拜天傍晚，回音派在港口廣場講道。拿一張啦。"),

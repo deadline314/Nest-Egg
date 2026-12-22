@@ -715,14 +715,6 @@
   "ja": "八百から八十。……その八十、どこに行ってたんだ？",
   "en": "Eighty out of eight hundred. ...Where did all those eighties go?"
  },
- "五萬二。……他一塊都沒花，全寫我的名字。": {
-  "ja": "五万二千。……一つも使ってない。全部、私の名前だ。",
-  "en": "Fifty-two thousand. ...He never spent a coin of it. It's all under my name."
- },
- "那就沒有保費。……復原是誰付的？阿梨見過灰衣人來付錢，去問她。": {
-  "ja": "じゃあ保険料なんてなかった。……復元の金は誰が？　灰色の服のやつを梨が見てる。聞こう。",
-  "en": "So there's no premium. ...Then who pays when I wake up? Pear's seen the man in gray. I'll ask her."
- },
  "妳先把家裡那兩張對完，我幫妳找日期。": {
   "ja": "先におうちの二枚を見比べてきて。日付は私が探しとくから。",
   "en": "You go sort out those two papers at home. I'll look up the dates for you."
@@ -758,10 +750,6 @@
  "搬運費。……沒寫是誰收的。": {
   "ja": "運び賃。……誰が受け取ったか書いてない。",
   "en": "Hauling fee. ...Doesn't say who got it."
- },
- "每次都是他來。可是錢不一定是他的。": {
-  "ja": "来るのは毎回あいつ。でも、あいつの金とは限らない。",
-  "en": "It's always him who comes. Doesn't mean it's his money."
  },
  "付錢的人，還是沒寫。……老 K 會不會知道？": {
   "ja": "払った人は、やっぱり書いてない。……老Kなら知ってるかな。",
@@ -870,10 +858,6 @@
  "我把妳賣給了讓妳活著的人。葉要樣本，我給她備份，她就不來查這張椅子。": {
   "ja": "お前を、生かしてくれるやつに売った。葉はサンプルが欲しい。バックアップを渡せば、この椅子のことは調べない。",
   "en": "I sold you to the people who keep you alive. Ye wanted a sample. I gave her your backup, and she doesn't look into this chair."
- },
- "不是替妳付。是我自己要付的。": {
-  "ja": "お前の代わりに払ったんじゃない。わしが払いたくて払った。",
-  "en": "I didn't pay it for you. I paid because I wanted to."
  },
  "我沒叫你付。": {
   "ja": "払ってなんて、頼んでない。",
@@ -987,10 +971,6 @@
   "ja": "電話は生きてる。……どこから話せばいい？",
   "en": "It's got a dial tone. ...Where do I even start?"
  },
- "燈，是老 K 付的。每個人醒來，就有另一個人在少掉。簽名的時候沒人講。": {
-  "ja": "灯、払ってたのは老Kだった。誰かが起きるたび、別の誰かが減っていく。署名のとき、誰も教えない。",
-  "en": "Wick, it was Old K. Somebody wakes up, somebody else loses a piece. Nobody says so when you sign."
- },
  "好，鷺姐，我……啊。……凜。妳要我做什麼？": {
   "ja": "うん、鷺さん、僕……あ。……凛。僕は何をすればいい？",
   "en": "Okay, Egret, I'll... oh. ...Rin. What do you need me to do?"
@@ -1003,8 +983,28 @@
   "ja": "放送できる場所、探してるよ。帳簿は肌身離さず持ってて。",
   "en": "I'm looking for somewhere we can air it. Don't let that ledger out of your sight."
  },
- "贖回來的話，妳死的那四十次，我要全部再記一遍。……讓我想想。": {
-  "ja": "請け出したら、お前が死んだあの四十回を、全部思い出すことになる。……考えさせてくれ。",
-  "en": "If I buy it back, I get all forty times you died back with it. ...Let me think about it."
+ "五萬二。……全寫我的名字。": {
+  "ja": "五万二千。……全部、私の名前だ。",
+  "en": "Fifty-two thousand. ...All of it under my name."
+ },
+ "那就沒有保費了。……阿梨的吧台誰都坐過，去問她。": {
+  "ja": "じゃあ保険料なんてなかった。……梨のカウンターには誰でも座る。聞いてみよう。",
+  "en": "So there was never any premium. ...Everybody sits at Pear's counter sooner or later. I'll ask her."
+ },
+ "每次都是他。……誰拿錢給他的？": {
+  "ja": "毎回あいつだ。……誰があいつに金を渡してる？",
+  "en": "It's him every time. ...Who gives him the money?"
+ },
+ "椅子那些，不是替妳付的。是我自己要付。": {
+  "ja": "椅子のほうは、お前の代わりに払ったんじゃない。わしが払いたくて払った。",
+  "en": "As for the chair, I didn't pay that for you. I paid because I wanted to."
+ },
+ "忘掉的可以贖。可是妳死的那四十次，我也要再記一遍。……讓我想想。": {
+  "ja": "忘れたもんは請け出せる。だがお前が死んだ四十回も、もう一度思い出すことになる。……考えさせてくれ。",
+  "en": "I could buy back what I forgot. But I'd get the forty times you died back, too. ...Let me think."
+ },
+ "燈，是老 K。一直都是他在付。簽名的那些人，有誰知道嗎？": {
+  "ja": "灯、老Kだった。ずっとあいつが払ってた。署名した人たち、誰か知ってるのかな。",
+  "en": "Wick, it's Old K. It's been him paying all along. All those people who sign. Do any of them know?"
  }
 }

@@ -57,7 +57,7 @@ def build_spec():
     # CH6-1 念名單的聲音（ST-72）：廣場喇叭下的舞台；前四句是擴寫，後兩句是原本的台詞（tools/story/ch6_plaza_speaker.py）
     source.add(OFFER, "6.01", steps=ch6_plaza_speaker.offer_steps(
         say,
-        names=(("su", "還沒有回覆的名字。今天再念一次。"), ("su", "陳海生、周美蘭、林兆安。妳們的家人來過。")),
+        names=(("su", "還沒有回覆的名字。今天再念一次。"), ("su", "陳海生、周美蘭、林兆安。你們的家人來過。")),
         recognise=("rin", "……是收音機那個人。"),
         lamp=("lamp", "店裡的線我一直聽著喔。老 K 在打呼，妳放心。"),
         offer=(("su", "我是蘇，現在水位四公分，風向偏東。到橋頭等白燈，高架會放下來。"),

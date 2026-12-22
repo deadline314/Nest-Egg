@@ -93,7 +93,7 @@ INSERT = Stage(
 )
 
 FACT = "我把妳賣給了讓妳活著的人。葉要樣本，我給她備份，她就不來查這張椅子。"
-DECISION = "贖回來的話，妳死的那四十次，我要全部再記一遍。……讓我想想。"
+DECISION = "忘掉的可以贖。可是妳死的那四十次，我也要再記一遍。……讓我想想。"
 
 
 def _reach(who, to, time=0.5, wait_for=True, angle=0.0):
@@ -157,7 +157,7 @@ def explain_steps(say):
         cam(**CLOSE_RIN, t=0.0, feet=RIN_FEET), wait(2.6),
         cam(**CLOSE_K, t=0.0, feet=K_FEET), wait(1.8),
         cam(**SHOT_K, t=0.0, feet=FLOOR), wait(0.3),
-        say("old_k", "不是替妳付。是我自己要付的。"),
+        say("old_k", "椅子那些，不是替妳付的。是我自己要付。"),
         cam(**SHOT_RIN, t=0.0), wait(0.3),
         say("rin", "我沒叫你付。"),
         cam(**SHOT_K, t=0.0), wait(0.3),

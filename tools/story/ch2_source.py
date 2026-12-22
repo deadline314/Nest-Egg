@@ -280,7 +280,7 @@ def _rooftop(source: ProductionSource):
         ("egret", "查核證拿去，進市集用的。後面的帳房就進不去了，那是阿勇的，這一帶的收帳人都聽他的。"),
         ("egret", "那筆錢有批號，沒收據。妳去把當天的租攤合約跟收款存根找出來。"),
         ("rin", "他們會給我看？"),
-        ("egret", "不會，所以才叫妳去。天穹想知道誰多收了錢。我想知道最後是誰付的。"))
+        ("egret", "不會，所以才叫妳去。天穹只想知道誰多收了。錢是誰掏的，他們問都沒問。"))
         + roof_tea_staging.pass_check_card() + beats(
         ("rin", "查到就有錢拿？"),
         ("egret", "要對得起來才算。妳把人打趴，收據也不會自己長出來。")),
@@ -383,7 +383,7 @@ def _collection_office(source: ProductionSource):
     contact = flag("ch2_market_contact_done")
     source.add("ch2_t_s06_open", "S06", (
         ("vig", "今天的代收款四十，前帳的利息另計。付清了，我才好替您收件。"),
-        ("ali", "申請表上沒有這項。妳上次收的兩筆呢？"),
+        ("ali", "申請表上沒有這項。你上次收的兩筆呢？"),
         ("rin", "她付過了還要再付？"),
         ("vig", "您是？啊，查核的。我是阿勇的副手，大家都叫我利息。帳在他那裡，我只管收。"),
         ("ali", "我要租攤位，他一直叫我續借。"),
@@ -410,7 +410,7 @@ def _collection_office(source: ProductionSource):
         ("ali", "一個可以煮麵的位子，一張許可。妳的錢收回去。"),
         ("rin", "上次付錢的收據給我，我去問他怎麼收兩次。"),
         ("vig", "要查當然可以。今天這四十，還是得收。"),
-        ("egret", "利息啊，查核沒完，一毛都不准加。不然我把妳的名字寫大一點。"),
+        ("egret", "利息啊，查核沒完，一毛都不准加。不然我把你的名字寫大一點。"),
         ("vig", "……存根您請看。原本恕不外借。")),
         when=negate(contact), completion=(set_flag("ch2_ali_need_asked"), transaction("ch2.sq1_need"),
                                          grant("ch2_evidence_receipt"), set_flag("ch2_evidence_receipt")),
@@ -707,7 +707,7 @@ def _ledger(source: ProductionSource):
     source.add("ch2_t_s13_keep", "S13", steps=tuple(beats(
         ("yong", "她連自己的傘都不認得了。滿意了？"),
         ("rin", "是你把她接上去的。"),
-        ("medic", "先停了，今天不會再讀她。要不要接回去，等她吃過飯再談。"),
+        ("medic", "機器先停了，今天不會再抽她的。要不要接回去，等她吃過飯再談。"),
         ("xiaowei", "爸爸，傘給你拿。我要自己走。"),
         ("yong", "好。爸爸走後面。"))) + medic_transport_staging.escort_steps("keep"),
         when=all_of(subdued, negate(flag("yong_link_choice", "cut")), negate(taken)), mode="animated", next_scene="ch2_t_s13_cabinet",
@@ -829,7 +829,7 @@ def _guest_book(source: ProductionSource):
     source.add("ch2_t_s18_dad", "S18", (("zheng", "……先不要。叫我鄭先生。"),), mode="animated", next_scene="ch2_t_s18_ticket")
     source.add("ch2_t_s18_name", "S18", (
         ("ali", "您想讓我怎麼稱呼您？"),
-        ("zheng", "鄭先生就好。妳叫我爸爸，我會一直等她。"),
+        ("zheng", "鄭先生就好。……妳叫我爸爸，我會跑去開門看。"),
         ("zheng", "我今天吃魚，沒吃完。她都把魚刺挑到左邊的小盤子，排得很整齊。")), options=(
             _opt("fish", "照他說的稱呼、沒吃完的魚與左邊的小盤回應他。", "ch2_t_s18_done", "用他剛說過的三件事。"),
             _opt("meat", "問鄭先生今天的肉好不好吃。", "ch2_t_s18_wrong", "和他說的不一樣。")))
@@ -855,7 +855,7 @@ def _guest_book(source: ProductionSource):
             _opt("scallion", "端一碗加了蔥的湯。", "ch2_t_s19_wrong_soup", "忘了她不吃蔥。")))
     source.add("ch2_t_s19_wrong_soup", "S19", (("chen", "啊，有蔥。……可以換一碗嗎？"),), mode="animated", next_scene="ch2_t_s19_quiet")
     source.add("ch2_t_s19_done", "S19", (
-        ("ali", "沒有蔥。帽子也翻好了。"),
+        ("ali", "來，沒有蔥的。小心燙。"),
         ("chen", "好香。……就這樣坐一下。")),
         mode="animated", next_scene="ch2_dispatch_s17_next",
         completion=(set_flag("guest_band_answered"), transaction("ch2.guest_chen")))
@@ -885,8 +885,8 @@ def _guest_book(source: ProductionSource):
     source.add("ch2_t_s21_close", "S21", (
         ("ali", "鄭先生，不叫爸爸。陳女士，不要蔥。洪先生……下次多備幾張郵票。"),
         ("label", "阿梨把一顆梨放進鍋裡。"),
-        ("ali", "梨嬸，今天三個人都把話講完了。"),
-        ("ali", "我又沒有錨人，倒下去就沒了。……得早點睡。")),
+        ("ali", "梨嬸，今天三個人，碗都空了。"),
+        ("ali", "又站了一整晚。……我倒下去，可沒人叫我回來。")),
         when=all_of(all_guests, negate(flag("guest_book_completed"))), mode="animated", cancel_on_skip=True,
         completion=(set_flag("guest_book_completed"), transaction("ch2.guest_book")))
     source.add("ch2_t_s17_revisit", "S17", (("ali", "收工了。妳還沒回去？"),), when=flag("guest_book_completed"))

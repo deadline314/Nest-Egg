@@ -1613,9 +1613,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我是凜。……我想借妳床頭櫃裡的一張紙，取件聯。",
-     "ja": "私は凛。……ベッドの棚にある紙を一枚借りたい。受け取り票。",
-     "en": "I'm Rin. ...I want to borrow a sheet of paper from your cabinet. A pickup slip."
+     "text": "我是凜。……護士說，有張取件聯收在妳床頭櫃裡。能借我嗎？",
+     "ja": "凛です。……看護師さんが、引き取り票がベッドの棚に入ってるって。借りてもいい？",
+     "en": "I'm Rin. ...The nurse said there's a pickup slip in your bedside cabinet. Can I borrow it?"
     },
     {
      "do": "say",
@@ -2553,9 +2553,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "妳腳還好吧？……等那個人走開。",
-     "ja": "足、平気？……あいつがどくまで待つ。",
-     "en": "Is your leg okay? ...I'll wait till that guy moves."
+     "text": "上面又沒地方躲。……等那個隊長走開再說。",
+     "ja": "上なんて隠れるとこないよ。……あの隊長が離れてからにして。",
+     "en": "There's nowhere to hide up there. ...Wait till that captain moves off."
     }
    ],
    "overlay": true,
@@ -3562,9 +3562,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "醒來的人……寫的是我。付的人，塗掉了。",
-     "ja": "起きた人……私の名前だ。払った人は、塗り潰してある。",
-     "en": "The one who wakes up... that's my name. The one who pays is blacked out."
+     "text": "醒來的人，寫我的名字。付的人，塗掉了。",
+     "ja": "目を覚ます人の欄に、私の名前。払う人は、塗り潰されてる。",
+     "en": "Under \"revived,\" it's my name. The one who pays is blacked out."
     },
     {
      "do": "wait",
@@ -3573,9 +3573,31 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "……妳每醒一次，那個人就少一點。凜，妳死過幾次，他就付了幾次。",
-     "ja": "……凛が一回起きるたびに、その人が少しずつ減っていく。凛が死んだ回数だけ、その人が払ったんだ。",
-     "en": "...Every time you wake up, there's a little less of that person. However many times you've died, Rin, that's how many times they've paid."
+     "text": "付的不是錢，凜。妳每醒一次，那個人就忘掉一點。",
+     "ja": "払ってるのはお金じゃないよ、凛。君が目を覚ますたびに、その人は何かを忘れてく。",
+     "en": "It isn't money they pay with, Rin. Every time you wake up, that person forgets a little more."
+    },
+    {
+     "do": "wait",
+     "time": 1.2
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "……所以棠才不記得她。",
+     "ja": "……だから棠は、鷺のことを覚えてないのか。",
+     "en": "...So that's why Linden doesn't remember her."
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "say",
+     "speaker": "lamp",
+     "text": "嗯。……棠那邊，已經沒有東西可以付了。",
+     "ja": "うん。……棠さんにはもう、払えるものが残ってない。",
+     "en": "Yeah. ...Linden doesn't have anything left to pay with."
     },
     {
      "do": "wait",

@@ -81,7 +81,7 @@
    ["ch2_t_s03_brief_01","查核證拿去，進市集用的。後面的帳房就進不去了，那是阿勇的，這一帶的收帳人都聽他的。","照合証だ、市場に入るときに使いな。奥の帳場には入れない。あそこは勇の縄張りで、この辺の取り立て屋はみんなあいつの言うことを聞く。","Here's your audit pass. It gets you into the market, not the counting room in back. That's Yong's. Every collector around here answers to him.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s03_brief_02","那筆錢有批號，沒收據。妳去把當天的租攤合約跟收款存根找出來。","あの金、控え番号はあるのに受領証がない。その日の屋台の契約書と、集金の控えを探してきな。","That money's got a batch number and no receipt. Go find the stall contract and the collection stub from that day.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s03_brief_03","他們會給我看？","見せてくれるの？","They're going to show me?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch2_t_s03_brief_04","不會，所以才叫妳去。天穹想知道誰多收了錢。我想知道最後是誰付的。","見せない。だからあんたを行かせるんだ。天穹が知りたいのは誰が余計に取ったか。あたしが知りたいのは、結局誰が払わされたかだ。","No. That's why I'm sending you. Skydome wants to know who overcharged. I want to know who ended up paying.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s03_brief_04","不會，所以才叫妳去。天穹只想知道誰多收了。錢是誰掏的，他們問都沒問。","見せない。だからあんたを行かせるんだ。天穹が知りたいのは誰が余計に取ったかだけ。誰が払わされたかは、聞きもしなかった。","No. That's why I'm sending you. Skydome just wants to know who overcharged. Who paid? They never even asked.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s03_brief_05","查到就有錢拿？","見つけたら金になる？","If I find it, we get paid?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_s03_brief_06","要對得起來才算。妳把人打趴，收據也不會自己長出來。","数字が合えばね。人をのしたって、受領証は生えてこないよ。","If it adds up. Knocking people flat won't make a receipt grow.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
@@ -162,7 +162,7 @@
   ],
   "ch2_t_s06_open": [
    ["ch2_t_s06_open_01","今天的代收款四十，前帳的利息另計。付清了，我才好替您收件。","本日の代行分が四十、前回の利子は別でございます。お支払いいただければ、申請をお預かりできますので。","That's forty for today's collection, with interest on the old balance separate. Once that's settled, I'd be delighted to take your application.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s06_open_02","申請表上沒有這項。妳上次收的兩筆呢？","申請書にそんな項目はないよ。前に二回払ったぶんは？","That's not on the form. What about the two times I already paid?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch2_t_s06_open_02","申請表上沒有這項。你上次收的兩筆呢？","申請書にそんな項目はないよ。前に二回払ったぶんは？","That's not on the form. What about the two times I already paid?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_s06_open_03","她付過了還要再付？","払ったのに、また取るの？","She paid already, and you want it again?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_s06_open_04","您是？啊，查核的。我是阿勇的副手，大家都叫我利息。帳在他那裡，我只管收。","あなた様は？　ああ、照合の方。勇の右腕で、皆さんには利息と呼ばれております。帳簿は勇のところに。私は集めるだけでして。","And you are? Ah, the auditor. I'm Yong's deputy. Everyone calls me Interest. He keeps the books. I merely collect.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s06_open_05","我要租攤位，他一直叫我續借。","屋台を借りたいのに、この人はお金を借り続けろって言うの。","I'm trying to rent a stall. He keeps telling me to extend my loan.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
@@ -180,7 +180,7 @@
    ["ch2_t_s06_ask_02","一個可以煮麵的位子，一張許可。妳的錢收回去。","麺を茹でられる場所と、許可証。お金はしまって。","A spot where I can cook noodles, and a permit. Put your money away.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s06_ask_03","上次付錢的收據給我，我去問他怎麼收兩次。","前に払ったときの受領証、貸して。なんで二回取るのか聞いてくる。","Give me the receipt from last time. I'll go ask why he charged you twice.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s06_ask_04","要查當然可以。今天這四十，還是得收。","どうぞお調べください。本日の四十は、いただきますけれども。","By all means, look into it. Today's forty is still due.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s06_ask_05","利息啊，查核沒完，一毛都不准加。不然我把妳的名字寫大一點。","利息さんよ、照合が終わるまで一銭も上乗せするな。じゃないと、あんたの名前を大きめに書いとくよ。","Interest, honey. Not one coin gets added till the audit's done. Or I'll write your name in extra big letters.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s06_ask_05","利息啊，查核沒完，一毛都不准加。不然我把你的名字寫大一點。","利息さんよ、照合が終わるまで一銭も上乗せするな。じゃないと、あんたの名前を大きめに書いとくよ。","Interest, honey. Not one coin gets added till the audit's done. Or I'll write your name in extra big letters.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s06_ask_06","……存根您請看。原本恕不外借。","……控えでしたら、どうぞ。原本はお貸しできませんので。","...Please, have a look at the stub. I'm afraid the original stays here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s06_invite": [
@@ -427,7 +427,7 @@
   "ch2_t_s13_keep": [
    ["ch2_t_s13_keep_01","她連自己的傘都不認得了。滿意了？","自分の傘も分からなくなった。満足か？","She doesn't know her own umbrella. Happy now?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_s13_keep_02","是你把她接上去的。","繋いだのはお前だろ。","You're the one who hooked her up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s13_keep_03","先停了，今天不會再讀她。要不要接回去，等她吃過飯再談。","いったん止めました。今日はもう読み取りません。繋ぎ直すかどうかは、この子がご飯を食べてから話しましょう。","It's paused. No more reads today. Whether to hook it back up, we'll talk about that after she's eaten.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s13_keep_03","機器先停了，今天不會再抽她的。要不要接回去，等她吃過飯再談。","機械は止めました。今日はもう、この子から抜き取りません。繋ぎ直すかどうかは、ご飯を食べてからで。","The machine's off. It won't take any more from her today. We'll talk about the rest after she's eaten.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s13_keep_04","爸爸，傘給你拿。我要自己走。","パパ、傘持って。私、自分で歩く。","Daddy, you hold the umbrella. I want to walk by myself.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s13_keep_05","好。爸爸走後面。","ああ。パパは後ろを歩く。","Okay. Daddy'll walk behind you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
@@ -511,7 +511,7 @@
   ],
   "ch2_t_s18_name": [
    ["ch2_t_s18_name_01","您想讓我怎麼稱呼您？","どうお呼びすればよろしいですか？","How would you like me to address you?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch2_t_s18_name_02","鄭先生就好。妳叫我爸爸，我會一直等她。","鄭さんでいい。お父さんなんて呼ばれたら、ずっとあの子を待ってしまう。","Mr. Zheng is fine. If you call me Dad, I'll keep waiting for her.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s18_name_02","鄭先生就好。……妳叫我爸爸，我會跑去開門看。","鄭さんでいい。……お父さんなんて呼ばれたら、玄関まで見に行ってしまう。","Mr. Zheng is fine. ...If you call me Dad, I'll go and check the door.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s18_name_03","我今天吃魚，沒吃完。她都把魚刺挑到左邊的小盤子，排得很整齊。","今日は魚を食べた。残してしまったけど。あの子は骨を左の小皿に取ってくれて、きれいに並べるんだ。","I had fish today. Didn't finish it. She used to pick the bones out onto a little plate on the left. She'd line them all up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s18_wrong": [
@@ -538,7 +538,7 @@
    ["ch2_t_s19_wrong_soup_01","啊，有蔥。……可以換一碗嗎？","あ、ねぎ。……替えてもらえますか？","Oh. Scallions. ...Could I have another bowl?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch2_t_s19_done": [
-   ["ch2_t_s19_done_01","沒有蔥。帽子也翻好了。","ねぎは抜いてあります。フードも出しておきました。","No scallions. And I turned the hood out.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s19_done_01","來，沒有蔥的。小心燙。","はい、ねぎ抜き。熱いから気をつけて。","Here you go, no scallions. Careful, it's hot.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s19_done_02","好香。……就這樣坐一下。","いい匂い。……少し、このままでいて。","It smells good. ...Let's just sit like this a while.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s20_letter": [
@@ -564,8 +564,8 @@
   ],
   "ch2_t_s21_close": [
    ["ch2_t_s21_close_01","鄭先生，不叫爸爸。陳女士，不要蔥。洪先生……下次多備幾張郵票。","鄭さん、お父さんと呼ばない。陳さん、ねぎ抜き。洪さん……次は切手を多めに。","Mr. Zheng, don't call him Dad. Ms. Chen, no scallions. Mr. Hong... get more stamps.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s21_close_02","梨嬸，今天三個人都把話講完了。","梨おばさん、今日は三人とも、ちゃんと話し終えたよ。","Auntie, all three of them got to finish what they wanted to say.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s21_close_03","我又沒有錨人，倒下去就沒了。……得早點睡。","私には錨人がいないから、倒れたらそれっきり。……早く寝なきゃ。","I don't have an anchor. If I go down, that's that. ...I should get some sleep.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch2_t_s21_close_02","梨嬸，今天三個人，碗都空了。","梨おばさん、今日の三人、みんなお椀が空っぽだったよ。","Auntie Li, all three of them today. Every bowl came back empty.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s21_close_03","又站了一整晚。……我倒下去，可沒人叫我回來。","また一晩中立ちっぱなし。……私が倒れても、呼び戻してくれる人、いないんだよね。","On my feet all night again. ...If I go down, there's nobody to call me back.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s17_revisit": [
    ["ch2_t_s17_revisit_01","收工了。妳還沒回去？","今日はおしまい。まだ帰ってなかったの？","All done for tonight. You're still here?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]

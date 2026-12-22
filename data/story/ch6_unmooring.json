@@ -857,7 +857,7 @@
     {
      "do": "say",
      "speaker": "su",
-     "text": "陳海生、周美蘭、林兆安。妳們的家人來過。",
+     "text": "陳海生、周美蘭、林兆安。你們的家人來過。",
      "ja": "陳海生、周美蘭、林兆安。あなたがたのご家族が訪ねてきました。",
      "en": "Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families came by."
     },
@@ -2361,7 +2361,7 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "燈？有人站在我家門口，站很久了。……妳找得到凜嗎？",
+     "text": "燈？有人站在我家門口，站很久了。……你找得到凜嗎？",
      "ja": "灯くん？　うちの前に人が立ってるの、ずっと。……凛、つかまる？",
      "en": "Wick? There's someone outside my door. They won't leave. ...Can you find Rin?"
     },
@@ -2970,9 +2970,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "是我，在樓下。……妳要去哪？",
-     "ja": "私だよ、下にいる。……どこ行く？",
-     "en": "It's me. I'm downstairs. ...Where do you want to go?"
+     "text": "是我，在樓下。那個人走了。……妳要去哪？",
+     "ja": "私だよ、下にいる。あいつはもう行った。……どこ行く？",
+     "en": "It's me, I'm downstairs. He's gone. ...Where do you want to go?"
     },
     {
      "do": "say",
@@ -3098,9 +3098,9 @@
     {
      "do": "say",
      "speaker": "porch_neighbor",
-     "text": "她走了，傘留在這裡。她說想一個人靜一下。",
-     "ja": "もう出てったよ、傘だけ置いて。一人で静かにしたいんだって。",
-     "en": "She's gone. Left the umbrella here. Said she wants to be by herself a while."
+     "text": "那個人走了，她也走了，傘留在這裡。她說想一個人靜一下。",
+     "ja": "あいつは帰ったよ。あの子も出てった、傘だけ置いて。一人で静かにしたいんだって。",
+     "en": "That man's gone. So is she. Left her umbrella here. Said she wants to be by herself a while."
     },
     {
      "do": "say",

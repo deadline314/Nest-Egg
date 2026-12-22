@@ -912,17 +912,9 @@
   "ja": "梨の家は三階、集金所の横に外階段がある。……チョークの矢印、まだ残ってる。",
   "en": "She's on the third floor, up the outside stairs. ...The chalk arrow's still there."
  },
- "是我，在樓下。……妳要去哪？": {
-  "ja": "私だよ、下にいる。……どこ行く？",
-  "en": "It's me. I'm downstairs. ...Where do you want to go?"
- },
  "到有燈的路口就好。傘我自己拿。": {
   "ja": "明るい角まででいいの。傘は自分で持つ。",
   "en": "Just to the corner with the light. I'll hold my own umbrella."
- },
- "她走了，傘留在這裡。她說想一個人靜一下。": {
-  "ja": "もう出てったよ、傘だけ置いて。一人で静かにしたいんだって。",
-  "en": "She's gone. Left the umbrella here. Said she wants to be by herself a while."
  },
  "傘幫她留著。……跟她說我來過。": {
   "ja": "傘、取っといてあげて。……私が来たって伝えて。",
@@ -944,10 +936,6 @@
   "ja": "待ってて。先に家に帰る。",
   "en": "You can wait. I'm going home first."
  },
- "陳海生、周美蘭、林兆安。妳們的家人來過。": {
-  "ja": "陳海生、周美蘭、林兆安。あなたがたのご家族が訪ねてきました。",
-  "en": "Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families came by."
- },
  "進來，這間不漏雨。門上的燈亮著就不要說話。": {
   "ja": "入って。ここは雨漏りしない。扉の灯が点いている間は、話さないこと。",
   "en": "Come in. This room doesn't leak. When the light over the door is on, no talking."
@@ -967,10 +955,6 @@
  "三頁都念完了。要問自己那一筆的人，到廣場來。": {
   "ja": "三枚、読み終わりました。自分の記録を尋ねたい方は、広場へ。",
   "en": "Three pages, all read. If you want to ask about your own entry, come to the plaza."
- },
- "燈？有人站在我家門口，站很久了。……妳找得到凜嗎？": {
-  "ja": "灯くん？　うちの前に人が立ってるの、ずっと。……凛、つかまる？",
-  "en": "Wick? There's someone outside my door. They won't leave. ...Can you find Rin?"
  },
  "毛巾我自己拿。凳子……凳子過來一點，這地會滑喔。": {
   "ja": "手拭いは自分で持つ。腰掛け……腰掛けをもうちょい寄せてくれ、床が滑るぞ。",
@@ -1027,5 +1011,21 @@
  "聽得到。白燈下面這支，我記住了。": {
   "ja": "聞こえる。白い灯の下のやつ、覚えとく。",
   "en": "I can hear you. The one under the white lights. Got it."
+ },
+ "燈？有人站在我家門口，站很久了。……你找得到凜嗎？": {
+  "ja": "灯くん？　うちの前に人が立ってるの、ずっと。……凛、つかまる？",
+  "en": "Wick? There's someone outside my door. They won't leave. ...Can you find Rin?"
+ },
+ "陳海生、周美蘭、林兆安。你們的家人來過。": {
+  "ja": "陳海生、周美蘭、林兆安。あなたがたのご家族が訪ねてきました。",
+  "en": "Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families came by."
+ },
+ "是我，在樓下。那個人走了。……妳要去哪？": {
+  "ja": "私だよ、下にいる。あいつはもう行った。……どこ行く？",
+  "en": "It's me, I'm downstairs. He's gone. ...Where do you want to go?"
+ },
+ "那個人走了，她也走了，傘留在這裡。她說想一個人靜一下。": {
+  "ja": "あいつは帰ったよ。あの子も出てった、傘だけ置いて。一人で静かにしたいんだって。",
+  "en": "That man's gone. So is she. Left her umbrella here. Said she wants to be by herself a while."
  }
 }

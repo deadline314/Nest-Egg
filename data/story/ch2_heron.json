@@ -2419,9 +2419,9 @@
     {
      "do": "say",
      "speaker": "egret",
-     "text": "不會，所以才叫妳去。天穹想知道誰多收了錢。我想知道最後是誰付的。",
-     "ja": "見せない。だからあんたを行かせるんだ。天穹が知りたいのは誰が余計に取ったか。あたしが知りたいのは、結局誰が払わされたかだ。",
-     "en": "No. That's why I'm sending you. Skydome wants to know who overcharged. I want to know who ended up paying."
+     "text": "不會，所以才叫妳去。天穹只想知道誰多收了。錢是誰掏的，他們問都沒問。",
+     "ja": "見せない。だからあんたを行かせるんだ。天穹が知りたいのは誰が余計に取ったかだけ。誰が払わされたかは、聞きもしなかった。",
+     "en": "No. That's why I'm sending you. Skydome just wants to know who overcharged. Who paid? They never even asked."
     },
     {
      "do": "reach",
@@ -4116,7 +4116,7 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "申請表上沒有這項。妳上次收的兩筆呢？",
+     "text": "申請表上沒有這項。你上次收的兩筆呢？",
      "ja": "申請書にそんな項目はないよ。前に二回払ったぶんは？",
      "en": "That's not on the form. What about the two times I already paid?"
     },
@@ -4638,7 +4638,7 @@
     {
      "do": "say",
      "speaker": "egret",
-     "text": "利息啊，查核沒完，一毛都不准加。不然我把妳的名字寫大一點。",
+     "text": "利息啊，查核沒完，一毛都不准加。不然我把你的名字寫大一點。",
      "ja": "利息さんよ、照合が終わるまで一銭も上乗せするな。じゃないと、あんたの名前を大きめに書いとくよ。",
      "en": "Interest, honey. Not one coin gets added till the audit's done. Or I'll write your name in extra big letters."
     },
@@ -9325,9 +9325,9 @@
     {
      "do": "say",
      "speaker": "medic",
-     "text": "先停了，今天不會再讀她。要不要接回去，等她吃過飯再談。",
-     "ja": "いったん止めました。今日はもう読み取りません。繋ぎ直すかどうかは、この子がご飯を食べてから話しましょう。",
-     "en": "It's paused. No more reads today. Whether to hook it back up, we'll talk about that after she's eaten."
+     "text": "機器先停了，今天不會再抽她的。要不要接回去，等她吃過飯再談。",
+     "ja": "機械は止めました。今日はもう、この子から抜き取りません。繋ぎ直すかどうかは、ご飯を食べてからで。",
+     "en": "The machine's off. It won't take any more from her today. We'll talk about the rest after she's eaten."
     },
     {
      "do": "wait",
@@ -14150,9 +14150,9 @@
     {
      "do": "say",
      "speaker": "zheng",
-     "text": "鄭先生就好。妳叫我爸爸，我會一直等她。",
-     "ja": "鄭さんでいい。お父さんなんて呼ばれたら、ずっとあの子を待ってしまう。",
-     "en": "Mr. Zheng is fine. If you call me Dad, I'll keep waiting for her."
+     "text": "鄭先生就好。……妳叫我爸爸，我會跑去開門看。",
+     "ja": "鄭さんでいい。……お父さんなんて呼ばれたら、玄関まで見に行ってしまう。",
+     "en": "Mr. Zheng is fine. ...If you call me Dad, I'll go and check the door."
     },
     {
      "do": "say",
@@ -14993,9 +14993,9 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "沒有蔥。帽子也翻好了。",
-     "ja": "ねぎは抜いてあります。フードも出しておきました。",
-     "en": "No scallions. And I turned the hood out."
+     "text": "來，沒有蔥的。小心燙。",
+     "ja": "はい、ねぎ抜き。熱いから気をつけて。",
+     "en": "Here you go, no scallions. Careful, it's hot."
     },
     {
      "do": "say",
@@ -16058,9 +16058,9 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "梨嬸，今天三個人都把話講完了。",
-     "ja": "梨おばさん、今日は三人とも、ちゃんと話し終えたよ。",
-     "en": "Auntie, all three of them got to finish what they wanted to say."
+     "text": "梨嬸，今天三個人，碗都空了。",
+     "ja": "梨おばさん、今日の三人、みんなお椀が空っぽだったよ。",
+     "en": "Auntie Li, all three of them today. Every bowl came back empty."
     },
     {
      "do": "wait",
@@ -16069,9 +16069,9 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "我又沒有錨人，倒下去就沒了。……得早點睡。",
-     "ja": "私には錨人がいないから、倒れたらそれっきり。……早く寝なきゃ。",
-     "en": "I don't have an anchor. If I go down, that's that. ...I should get some sleep."
+     "text": "又站了一整晚。……我倒下去，可沒人叫我回來。",
+     "ja": "また一晩中立ちっぱなし。……私が倒れても、呼び戻してくれる人、いないんだよね。",
+     "en": "On my feet all night again. ...If I go down, there's nobody to call me back."
     }
    ],
    "pose_policy": "supported",

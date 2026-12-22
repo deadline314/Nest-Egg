@@ -2424,16 +2424,16 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "五萬二。……他一塊都沒花，全寫我的名字。",
-     "ja": "五万二千。……一つも使ってない。全部、私の名前だ。",
-     "en": "Fifty-two thousand. ...He never spent a coin of it. It's all under my name."
+     "text": "五萬二。……全寫我的名字。",
+     "ja": "五万二千。……全部、私の名前だ。",
+     "en": "Fifty-two thousand. ...All of it under my name."
     },
     {
      "do": "say",
      "speaker": "rin",
-     "text": "那就沒有保費。……復原是誰付的？阿梨見過灰衣人來付錢，去問她。",
-     "ja": "じゃあ保険料なんてなかった。……復元の金は誰が？　灰色の服のやつを梨が見てる。聞こう。",
-     "en": "So there's no premium. ...Then who pays when I wake up? Pear's seen the man in gray. I'll ask her."
+     "text": "那就沒有保費了。……阿梨的吧台誰都坐過，去問她。",
+     "ja": "じゃあ保険料なんてなかった。……梨のカウンターには誰でも座る。聞いてみよう。",
+     "en": "So there was never any premium. ...Everybody sits at Pear's counter sooner or later. I'll ask her."
     }
    ],
    "overlay": true,
@@ -2721,9 +2721,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "每次都是他來。可是錢不一定是他的。",
-     "ja": "来るのは毎回あいつ。でも、あいつの金とは限らない。",
-     "en": "It's always him who comes. Doesn't mean it's his money."
+     "text": "每次都是他。……誰拿錢給他的？",
+     "ja": "毎回あいつだ。……誰があいつに金を渡してる？",
+     "en": "It's him every time. ...Who gives him the money?"
     }
    ],
    "overlay": true,
@@ -4344,9 +4344,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "不是替妳付。是我自己要付的。",
-     "ja": "お前の代わりに払ったんじゃない。わしが払いたくて払った。",
-     "en": "I didn't pay it for you. I paid because I wanted to."
+     "text": "椅子那些，不是替妳付的。是我自己要付。",
+     "ja": "椅子のほうは、お前の代わりに払ったんじゃない。わしが払いたくて払った。",
+     "en": "As for the chair, I didn't pay that for you. I paid because I wanted to."
     },
     {
      "do": "camera",
@@ -4553,9 +4553,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "贖回來的話，妳死的那四十次，我要全部再記一遍。……讓我想想。",
-     "ja": "請け出したら、お前が死んだあの四十回を、全部思い出すことになる。……考えさせてくれ。",
-     "en": "If I buy it back, I get all forty times you died back with it. ...Let me think about it."
+     "text": "忘掉的可以贖。可是妳死的那四十次，我也要再記一遍。……讓我想想。",
+     "ja": "忘れたもんは請け出せる。だがお前が死んだ四十回も、もう一度思い出すことになる。……考えさせてくれ。",
+     "en": "I could buy back what I forgot. But I'd get the forty times you died back, too. ...Let me think."
     },
     {
      "do": "wait",
@@ -4822,9 +4822,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "贖回來的話，妳死的那四十次，我要全部再記一遍。……讓我想想。",
-     "ja": "請け出したら、お前が死んだあの四十回を、全部思い出すことになる。……考えさせてくれ。",
-     "en": "If I buy it back, I get all forty times you died back with it. ...Let me think about it."
+     "text": "忘掉的可以贖。可是妳死的那四十次，我也要再記一遍。……讓我想想。",
+     "ja": "忘れたもんは請け出せる。だがお前が死んだ四十回も、もう一度思い出すことになる。……考えさせてくれ。",
+     "en": "I could buy back what I forgot. But I'd get the forty times you died back, too. ...Let me think."
     },
     {
      "do": "wait",
@@ -4901,9 +4901,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "贖回來的話，妳死的那四十次，我要全部再記一遍。……讓我想想。",
-     "ja": "請け出したら、お前が死んだあの四十回を、全部思い出すことになる。……考えさせてくれ。",
-     "en": "If I buy it back, I get all forty times you died back with it. ...Let me think about it."
+     "text": "忘掉的可以贖。可是妳死的那四十次，我也要再記一遍。……讓我想想。",
+     "ja": "忘れたもんは請け出せる。だがお前が死んだ四十回も、もう一度思い出すことになる。……考えさせてくれ。",
+     "en": "I could buy back what I forgot. But I'd get the forty times you died back, too. ...Let me think."
     }
    ],
    "overlay": true,
@@ -6610,9 +6610,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "燈，是老 K 付的。每個人醒來，就有另一個人在少掉。簽名的時候沒人講。",
-     "ja": "灯、払ってたのは老Kだった。誰かが起きるたび、別の誰かが減っていく。署名のとき、誰も教えない。",
-     "en": "Wick, it was Old K. Somebody wakes up, somebody else loses a piece. Nobody says so when you sign."
+     "text": "燈，是老 K。一直都是他在付。簽名的那些人，有誰知道嗎？",
+     "ja": "灯、老Kだった。ずっとあいつが払ってた。署名した人たち、誰か知ってるのかな。",
+     "en": "Wick, it's Old K. It's been him paying all along. All those people who sign. Do any of them know?"
     },
     {
      "do": "say",

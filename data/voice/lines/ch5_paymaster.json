@@ -44,8 +44,8 @@
    ["ch5_t_choose_fee_01","八百抽八十。……那八十，都到哪去了？","八百から八十。……その八十、どこに行ってたんだ？","Eighty out of eight hundred. ...Where did all those eighties go?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch5_t_confirm_fee": [
-   ["ch5_t_confirm_fee_01","五萬二。……他一塊都沒花，全寫我的名字。","五万二千。……一つも使ってない。全部、私の名前だ。","Fifty-two thousand. ...He never spent a coin of it. It's all under my name.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch5_t_confirm_fee_02","那就沒有保費。……復原是誰付的？阿梨見過灰衣人來付錢，去問她。","じゃあ保険料なんてなかった。……復元の金は誰が？　灰色の服のやつを梨が見てる。聞こう。","So there's no premium. ...Then who pays when I wake up? Pear's seen the man in gray. I'll ask her.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch5_t_confirm_fee_01","五萬二。……全寫我的名字。","五万二千。……全部、私の名前だ。","Fifty-two thousand. ...All of it under my name.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_confirm_fee_02","那就沒有保費了。……阿梨的吧台誰都坐過，去問她。","じゃあ保険料なんてなかった。……梨のカウンターには誰でも座る。聞いてみよう。","So there was never any premium. ...Everybody sits at Pear's counter sooner or later. I'll ask her.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_pear_wait": [
    ["ch5_t_pear_wait_01","妳先把家裡那兩張對完，我幫妳找日期。","先におうちの二枚を見比べてきて。日付は私が探しとくから。","You go sort out those two papers at home. I'll look up the dates for you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
@@ -67,7 +67,7 @@
    ["ch5_t_pear_review_receipt_01","搬運費。……沒寫是誰收的。","運び賃。……誰が受け取ったか書いてない。","Hauling fee. ...Doesn't say who got it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_pear_review_dates": [
-   ["ch5_t_pear_review_dates_01","每次都是他來。可是錢不一定是他的。","来るのは毎回あいつ。でも、あいつの金とは限らない。","It's always him who comes. Doesn't mean it's his money.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch5_t_pear_review_dates_01","每次都是他。……誰拿錢給他的？","毎回あいつだ。……誰があいつに金を渡してる？","It's him every time. ...Who gives him the money?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch5_t_pear_review_ledger": [
    ["ch5_t_pear_review_ledger_01","付錢的人，還是沒寫。……老 K 會不會知道？","払った人は、やっぱり書いてない。……老Kなら知ってるかな。","Still doesn't say who paid. ...Would Old K know?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
@@ -155,23 +155,23 @@
    ["ch5_t_explain_backup_trade_02","那句不用寫。","あれは書いておかなくていい。","That one doesn’t need writing down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch5_t_explain_backup_trade_03","椅子上寫你的名字。……你拿我去換了什麼？","椅子に、名前があった。……私と引き換えに、何をもらった？","Your name's on that chair. ...What did you trade me for?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch5_t_explain_backup_trade_04","我把妳賣給了讓妳活著的人。葉要樣本，我給她備份，她就不來查這張椅子。","お前を、生かしてくれるやつに売った。葉はサンプルが欲しい。バックアップを渡せば、この椅子のことは調べない。","I sold you to the people who keep you alive. Ye wanted a sample. I gave her your backup, and she doesn't look into this chair.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch5_t_explain_backup_trade_05","不是替妳付。是我自己要付的。","お前の代わりに払ったんじゃない。わしが払いたくて払った。","I didn't pay it for you. I paid because I wanted to.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_explain_backup_trade_05","椅子那些，不是替妳付的。是我自己要付。","椅子のほうは、お前の代わりに払ったんじゃない。わしが払いたくて払った。","As for the chair, I didn't pay that for you. I paid because I wanted to.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch5_t_explain_backup_trade_06","我沒叫你付。","払ってなんて、頼んでない。","I never asked you to.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch5_t_explain_backup_trade_07","妳也沒問過是誰付的。","誰が払ったかも、聞かなかったろう。","You never asked who did, either.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch5_t_explain_backup_trade_08","那現在怎麼辦？","じゃあ、どうすればいい？","So what do we do now?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch5_t_explain_backup_trade_09","妳去賺妳的錢啊。不是要買房子？","お前は自分の金を稼げ。家を買うんだろう？","You go earn your money. Aren't you buying a house?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch5_t_explain_backup_trade_10","贖回來的話，妳死的那四十次，我要全部再記一遍。……讓我想想。","請け出したら、お前が死んだあの四十回を、全部思い出すことになる。……考えさせてくれ。","If I buy it back, I get all forty times you died back with it. ...Let me think about it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch5_t_explain_backup_trade_10","忘掉的可以贖。可是妳死的那四十次，我也要再記一遍。……讓我想想。","忘れたもんは請け出せる。だがお前が死んだ四十回も、もう一度思い出すことになる。……考えさせてくれ。","I could buy back what I forgot. But I'd get the forty times you died back, too. ...Let me think.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_summarize_backup_trade": [
    ["ch5_t_summarize_backup_trade_01","我把妳賣給了讓妳活著的人。葉要樣本，我給她備份，她就不來查這張椅子。","お前を、生かしてくれるやつに売った。葉はサンプルが欲しい。バックアップを渡せば、この椅子のことは調べない。","I sold you to the people who keep you alive. Ye wanted a sample. I gave her your backup, and she doesn't look into this chair.",{"emotion":"tired","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
-   ["ch5_t_summarize_backup_trade_02","贖回來的話，妳死的那四十次，我要全部再記一遍。……讓我想想。","請け出したら、お前が死んだあの四十回を、全部思い出すことになる。……考えさせてくれ。","If I buy it back, I get all forty times you died back with it. ...Let me think about it.",{"emotion":"tired","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+   ["ch5_t_summarize_backup_trade_02","忘掉的可以贖。可是妳死的那四十次，我也要再記一遍。……讓我想想。","忘れたもんは請け出せる。だがお前が死んだ四十回も、もう一度思い出すことになる。……考えさせてくれ。","I could buy back what I forgot. But I'd get the forty times you died back, too. ...Let me think.",{"emotion":"tired","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_backup_clause_hint": [
    ["ch5_t_backup_clause_hint_01","要贖的話，條件寫在桌上那張。妳自己看。","請け出す条件なら、机の上の紙に書いてある。自分で読め。","If you want it back, the terms are on that sheet on the table. Read it yourself.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_backup_revisit": [
    ["ch5_t_backup_revisit_01","上面寫可以拿回來。……你想要嗎？","取り戻せるって書いてある。……戻したい？","It says you can get it back. ...Do you want it?",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch5_t_backup_revisit_02","贖回來的話，妳死的那四十次，我要全部再記一遍。……讓我想想。","請け出したら、お前が死んだあの四十回を、全部思い出すことになる。……考えさせてくれ。","If I buy it back, I get all forty times you died back with it. ...Let me think about it.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch5_t_backup_revisit_02","忘掉的可以贖。可是妳死的那四十次，我也要再記一遍。……讓我想想。","忘れたもんは請け出せる。だがお前が死んだ四十回も、もう一度思い出すことになる。……考えさせてくれ。","I could buy back what I forgot. But I'd get the forty times you died back, too. ...Let me think.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_redemption_ask_first": [
    ["ch5_t_redemption_ask_first_01","先問他。我不想又偷看。","先に本人に聞く。もう盗み見はしたくない。","I'll ask him first. I don't want to go behind his back again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
@@ -237,7 +237,7 @@
    ["ch5_t_offer_ledger_call_01","電話還通。……要從哪裡講起？","電話は生きてる。……どこから話せばいい？","It's got a dial tone. ...Where do I even start?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch5_t_make_ledger_call": [
-   ["ch5_t_make_ledger_call_01","燈，是老 K 付的。每個人醒來，就有另一個人在少掉。簽名的時候沒人講。","灯、払ってたのは老Kだった。誰かが起きるたび、別の誰かが減っていく。署名のとき、誰も教えない。","Wick, it was Old K. Somebody wakes up, somebody else loses a piece. Nobody says so when you sign.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_make_ledger_call_01","燈，是老 K。一直都是他在付。簽名的那些人，有誰知道嗎？","灯、老Kだった。ずっとあいつが払ってた。署名した人たち、誰か知ってるのかな。","Wick, it's Old K. It's been him paying all along. All those people who sign. Do any of them know?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch5_t_make_ledger_call_02","好，鷺姐，我……啊。……凜。妳要我做什麼？","うん、鷺さん、僕……あ。……凛。僕は何をすればいい？","Okay, Egret, I'll... oh. ...Rin. What do you need me to do?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch5_t_make_ledger_call_03","把帳本給大家看。","帳簿を、みんなに見せる。","Show everybody the ledger.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],

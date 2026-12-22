@@ -254,7 +254,7 @@ def _factory_safety(source, dispatch):
     source.add("ch4_t_safety_instruction", "09", (
         ("factory_pa", "這一班的原帳要留在辦公室。所有人退到黃線外，清理程序已經開始。"),
         ("egret", "我上去幫妳看。小鬼，我說跑，妳就跑。"),
-        ("rin", "妳腳還好吧？……等那個人走開。"),
+        ("rin", "上面又沒地方躲。……等那個隊長走開再說。"),
     ), when=negate(flag(BRIEFED)), mode="animated", completion=(set_flag(BRIEFED),))
     source.add("ch4_t_safety_replay", "09", (
         ("lamp", "黃線裡面就是工作帶了。想回頭的話，員工門通到裝卸帶。"),

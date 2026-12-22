@@ -3,7 +3,7 @@
  "scenes": {
   "ch6_t_offer_approach": [
    ["ch6_t_offer_approach_01","還沒有回覆的名字。今天再念一次。","まだ返事のない名前です。今日も、もう一度読みます。","These names have had no reply. I will read them again today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_offer_approach_02","陳海生、周美蘭、林兆安。妳們的家人來過。","陳海生、周美蘭、林兆安。あなたがたのご家族が訪ねてきました。","Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families came by.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_offer_approach_02","陳海生、周美蘭、林兆安。你們的家人來過。","陳海生、周美蘭、林兆安。あなたがたのご家族が訪ねてきました。","Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families came by.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_offer_approach_03","……是收音機那個人。","……ラジオの人だ。","...It's the woman from the radio.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_offer_approach_04","店裡的線我一直聽著喔。老 K 在打呼，妳放心。","店の回線、ずっと聴いてるからね。老K、いびきかいてる。大丈夫。","I've got the shop line open the whole time. Old K's snoring. He's fine.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_offer_approach_05","我是蘇，現在水位四公分，風向偏東。到橋頭等白燈，高架會放下來。","蘇です。水位四センチ、東の風。橋のたもとで白い灯を待って。高架が下ります。","This is Wake. Water at four centimeters, wind from the east. Wait for the white light.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
@@ -50,7 +50,7 @@
    ["ch6_t_control_diag_01","線我這邊看著。凜，門口幫她顧一下。","回線は僕が見てるよ。凛、入り口を頼む。","I'm watching the lines from here. Rin, can you keep an eye on the door for her?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_control_decision": [
-   ["ch6_t_control_decision_01","燈？有人站在我家門口，站很久了。……妳找得到凜嗎？","灯くん？　うちの前に人が立ってるの、ずっと。……凛、つかまる？","Wick? There's someone outside my door. They won't leave. ...Can you find Rin?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_control_decision_01","燈？有人站在我家門口，站很久了。……你找得到凜嗎？","灯くん？　うちの前に人が立ってるの、ずっと。……凛、つかまる？","Wick? There's someone outside my door. They won't leave. ...Can you find Rin?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch6_t_control_decision_02","線只有一條。……接給凜，蘇那邊就會斷掉。","回線は一本しかない。……凛に回したら、蘇さんのほうが切れる。","There's only one line. ...If I put her through to Rin, Wake gets cut off.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_relay_ali_call": [
@@ -66,11 +66,11 @@
    ["ch6_t_ali_routes_known_01","她家在三樓，代收處旁邊有外梯。……粉筆箭頭還在。","梨の家は三階、集金所の横に外階段がある。……チョークの矢印、まだ残ってる。","She's on the third floor, up the outside stairs. ...The chalk arrow's still there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_ali_at_eaves": [
-   ["ch6_t_ali_at_eaves_01","是我，在樓下。……妳要去哪？","私だよ、下にいる。……どこ行く？","It's me. I'm downstairs. ...Where do you want to go?",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_ali_at_eaves_01","是我，在樓下。那個人走了。……妳要去哪？","私だよ、下にいる。あいつはもう行った。……どこ行く？","It's me, I'm downstairs. He's gone. ...Where do you want to go?",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch6_t_ali_at_eaves_02","到有燈的路口就好。傘我自己拿。","明るい角まででいいの。傘は自分で持つ。","Just to the corner with the light. I'll hold my own umbrella.",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_ali_protective_arrival": [
-   ["ch6_t_ali_protective_arrival_01","她走了，傘留在這裡。她說想一個人靜一下。","もう出てったよ、傘だけ置いて。一人で静かにしたいんだって。","She's gone. Left the umbrella here. Said she wants to be by herself a while.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch6_t_ali_protective_arrival_01","那個人走了，她也走了，傘留在這裡。她說想一個人靜一下。","あいつは帰ったよ。あの子も出てった、傘だけ置いて。一人で静かにしたいんだって。","That man's gone. So is she. Left her umbrella here. Said she wants to be by herself a while.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
    ["ch6_t_ali_protective_arrival_02","傘幫她留著。……跟她說我來過。","傘、取っといてあげて。……私が来たって伝えて。","Hold on to it for her. ...Tell her I came by.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_broadcast_result_complete": [

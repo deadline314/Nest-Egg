@@ -42,7 +42,7 @@ def _decision_steps():
         _shot(ROOM, 0.15), wait(HOLDS[0]),
         _shot(ALERT_WALL), wait(HOLDS[1]),
         _shot(SOS_PANEL), wait(HOLDS[2]),
-        say("ali", "燈？有人站在我家門口，站很久了。……妳找得到凜嗎？"), wait(HOLDS[3]),
+        say("ali", "燈？有人站在我家門口，站很久了。……你找得到凜嗎？"), wait(HOLDS[3]),
         _shot(RELAY_MAP), wait(HOLDS[4]),
         _shot(CONSOLE), wait(HOLDS[5]),
         say("lamp", "線只有一條。……接給凜，蘇那邊就會斷掉。"), wait(HOLDS[6]),

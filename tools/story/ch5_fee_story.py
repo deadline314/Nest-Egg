@@ -80,8 +80,8 @@ def install(source, dispatch):
         ("label", "右頁的 52,000 是歷年累計。請再看每單撥入的比例。"),
     ), when=ready, mode="animated")
     source.add("ch5_t_confirm_fee", "5.02", (
-        ("rin", "五萬二。……他一塊都沒花，全寫我的名字。"),
-        ("rin", "那就沒有保費。……復原是誰付的？阿梨見過灰衣人來付錢，去問她。"),
+        ("rin", "五萬二。……全寫我的名字。"),
+        ("rin", "那就沒有保費了。……阿梨的吧台誰都坐過，去問她。"),
     ), when=ready, mode="animated", cancel_on_skip=True, completion=(set_flag(COMPARED),))
     source.add("ch5_t_fee_compared", "5.02", (
         ("label", "第二道滑扣已開。總帳寫著按單存給凜的手續費。"),
