@@ -4,9 +4,10 @@ extends RefCounted
 ## 與平台下方、牆腳的暗處（Terrain、PlatformDeck）都用這裡的三種筆觸，深淺與邊緣才會一致。
 ##   patch  踩在地面上的一小片：最深的地方就在接觸線上，往下與往兩端散開。
 ##   streak 從腳邊往背光那一側拖出去的影子：靠近腳的一端硬而深，越遠越淡。
+##   pool   畫成有透視的地板（過場舞台）上的一片：地板看得到深度，所以前後左右四邊都是軟的，正中央最深。
 ##   shade  平台底下、牆腳的暗處：貼著遮住光的那條邊最深，往外散開。
 ## 影子不用純黑：帶一點冷藍，疊再多層底下的材質仍然看得出來。
-## 三張小貼圖全部共用、只算一次；沒有每影格配置。
+## 小貼圖全部共用、只算一次；沒有每影格配置。
 
 const TINT := Color(0.012, 0.016, 0.026)
 ## 走道的亮邊在碰撞面上下各約兩像素：影子從這麼多像素以上開始，整條亮邊才會一起暗下去。
@@ -30,6 +31,8 @@ const FEET: Array[StringName] = [&"foot_front", &"foot_back"]
 static var _patch_texture: ImageTexture
 static var _streak_texture: ImageTexture
 static var _shade_texture: ImageTexture
+static var _pool_texture: ImageTexture
+static var _pool_streak_texture: ImageTexture
 
 
 ## 一片影子：[from, to] 是左右範圍；spans 是腳下的支撐面，每筆（左、右、面的高度），跨過台階時每一階各畫自己那一段。
@@ -40,6 +43,13 @@ static func patch(canvas: CanvasItem, from: float, to: float, spans: PackedVecto
 ## 往背光側拖出去的影子：near 是靠腳的一端，far 是遠的一端（可以在左邊）。
 static func streak(canvas: CanvasItem, near: float, far: float, spans: PackedVector3Array, alpha: float) -> void:
 	_across(canvas, _streak(), near, far, spans, alpha)
+
+
+## 有透視的地板上的一片影子，中心線在 y；dragged＝往背光側拖出去的那一道（start 是靠腳的一端，可以往左）。
+static func pool(canvas: CanvasItem, start: float, end: float, y: float, alpha: float, dragged := false) -> void:
+	if absf(end - start) < 0.5 or alpha <= 0.004:
+		return
+	canvas.draw_texture_rect(_pool_streak() if dragged else _pool(), Rect2(minf(start, end), y - HEIGHT * 0.5, end - start, HEIGHT), false, Color(TINT, minf(alpha, 1.0)))
 
 
 static func _across(canvas: CanvasItem, texture: Texture2D, start: float, end: float, spans: PackedVector3Array, alpha: float) -> void:
@@ -137,6 +147,19 @@ static func _streak() -> ImageTexture:
 		_streak_texture = _bake(func(u: float, v: float) -> float:
 			return smoothstep(0.0, 0.06, u) * pow(1.0 - u, 1.4) * _below_lip(minf(v * lerpf(1.0, 1.25, u), 1.0)))
 	return _streak_texture
+
+
+static func _pool() -> ImageTexture:
+	if _pool_texture == null:
+		_pool_texture = _bake(func(u: float, v: float) -> float: return 1.0 - smoothstep(0.1, 1.0, Vector2(u - 0.5, v - 0.5).length() * 2.0))
+	return _pool_texture
+
+
+static func _pool_streak() -> ImageTexture:
+	if _pool_streak_texture == null:
+		_pool_streak_texture = _bake(func(u: float, v: float) -> float:
+			return smoothstep(0.0, 0.12, u) * pow(1.0 - u, 1.4) * (1.0 - smoothstep(0.1, 1.0, absf(v - 0.5) * 2.0)))
+	return _pool_streak_texture
 
 
 static func _shade() -> ImageTexture:

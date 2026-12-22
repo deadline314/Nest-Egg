@@ -7,6 +7,8 @@ extends Node2D
 const STAGE_SHADOW_HALF_WIDTH := 11.0
 const STAGE_SHADOW_LYING := 2.4
 const STAGE_SHADOW_SINK := 4.0
+## 腳底那片的深淺：舞台的地板比關卡亮，用關卡的深度會變成一塊黑。
+const STAGE_FOOT_ALPHA := 0.7
 ## 身體貼著地面的姿勢：影子是整個身體一片，不分兩隻腳。
 const LYING_POSES: Array[StringName] = [&"dead", &"lie", &"lie_pillow", &"lie_hurt", &"carried"]
 const POSES: PackedStringArray = ["idle", "walk", "run", "crouch", "aim_up", "block", "dead", "jump", "sit", "lean", "squat", "stoop", "wave", "listen", "rest", "kneel", "low_kneel", "kneel_both", "lie", "lie_pillow", "lie_hurt", "slump", "carried", "half_squat"]
@@ -41,7 +43,6 @@ var facing := 1
 var rig: CharacterRig
 ## 舞台自己的燈（影子往背光側拖）；由舞台在演員進場時交進來。
 var stage_lights: Array[PointLight2D] = []
-var _shadow_spans := PackedVector3Array([Vector3.ZERO])
 var _shadow_feet := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
 var _drawn_lean := Vector2.ZERO
 var _drawn_feet := Vector2.ZERO
@@ -374,7 +375,7 @@ func _match_both_hands() -> void:
 		_reaches[0].apply(self, 0.0)
 
 
-## 舞台上腳下的影子（只有登記了地面線的舞台才畫）：和關卡同一套畫法（ShadowPaint）——每隻腳一片深影、整個身體一片淡影，
+## 舞台上腳下的影子（只有登記了地面線的舞台才畫）：和關卡同一套規則（ShadowPaint），只是地板有透視，用四邊都軟的 pool——每隻腳一片深影、整個身體一片淡影，
 ## 加上往舞台燈光背面拖出去的一道；離地越高越散越淡。關卡裡的人物由 ContactShadow 依實際地形處理。
 func _draw() -> void:
 	if is_nan(ground_y) or scale.y <= 0.0:
@@ -387,16 +388,15 @@ func _draw() -> void:
 	var half := STAGE_SHADOW_HALF_WIDTH * (STAGE_SHADOW_LYING if lying else 1.0) * lerpf(1.0, ContactShadow.HEIGHT_SPREAD, height)
 	var strength := pow(1.0 - height, 1.5)
 	var grounded := clampf(1.0 - absf(drop) / ContactShadow.LIFT_FADE, 0.0, 1.0)
-	_shadow_spans[0] = Vector3(-half - ShadowPaint.MAX_LEAN, half + ShadowPaint.MAX_LEAN, drop)
 	var lean := _stage_lean()
 	if lean.y > 0.0:
-		ShadowPaint.streak(self, 0.0, signf(lean.x) * half + lean.x, _shadow_spans, ContactShadow.LEAN_ALPHA * lean.y * grounded)
+		ShadowPaint.pool(self, 0.0, signf(lean.x) * half + lean.x, drop, ContactShadow.LEAN_ALPHA * lean.y * grounded, true)
 	var feet := not lying and pose != &"sit" and ShadowPaint.feet_of(rig, self, _shadow_feet)
-	ShadowPaint.patch(self, -half, half, _shadow_spans, (lerpf(ContactShadow.BASE_ALPHA, ContactShadow.BODY_ALPHA, grounded) if feet else ContactShadow.BASE_ALPHA) * strength)
+	ShadowPaint.pool(self, -half, half, drop, ContactShadow.BODY_ALPHA * strength)
 	if feet:
 		for foot in _shadow_feet:
-			ShadowPaint.patch(self, foot.x - ShadowPaint.FOOT_HALF, foot.x + ShadowPaint.FOOT_HALF, _shadow_spans,
-					ContactShadow.BASE_ALPHA * grounded * ShadowPaint.foot_weight(foot.y))
+			ShadowPaint.pool(self, foot.x - ShadowPaint.FOOT_HALF, foot.x + ShadowPaint.FOOT_HALF, drop,
+					STAGE_FOOT_ALPHA * grounded * ShadowPaint.foot_weight(foot.y))
 
 
 ## 站在原地換腳、舞台的燈變亮變暗時，影子也要跟著重畫。
