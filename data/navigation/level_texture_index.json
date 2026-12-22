@@ -5875,8 +5875,8 @@
 		},
 		"res://data/levels/ch6_pawnshop.tres": {
 			"layout": "res://data/levels/ch6_pawnshop_map.json",
-			"level_sha256": "a9180840c7b287c6d8d47f0cc58bf33fb1116e7de5aeed0482068b90bafa37ec",
-			"layout_sha256": "3113cd0ee2c9da56ff1b32b046e17cb42900618476002f19440857c12061751f",
+			"level_sha256": "f5f4a1f9e0a836c3a8899dc2a5a5cd9e3c6981341c3ad355a486169e48f1553b",
+			"layout_sha256": "705fe247e9486ecc0c52ba43034631f53c98aa980f24cdf382024a0022447700",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall_n.png": false,
@@ -5950,6 +5950,12 @@
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__hat_coat_rack.png": true,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__hat_coat_rack_n.png": false,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__hat_coat_rack_glow.png": false,
+				"res://art/environment/scene_props/radio_workbench/radio_workbench__worn_stool_alone.png": true,
+				"res://art/environment/scene_props/radio_workbench/radio_workbench__worn_stool_alone_n.png": false,
+				"res://art/environment/scene_props/radio_workbench/radio_workbench__worn_stool_alone_glow.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__carrot_board.png": true,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__carrot_board_n.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__carrot_board_glow.png": false,
 				"res://art/environment/materials/concrete_body.png": true,
 				"res://art/environment/materials/concrete_body_n.png": false,
 				"res://art/environment/materials/concrete_body_glow.png": false,

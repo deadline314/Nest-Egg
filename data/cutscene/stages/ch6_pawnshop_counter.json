@@ -1,0 +1,202 @@
+{
+ "camera": {
+  "pos": [
+   400.0,
+   214.0
+  ],
+  "zoom": 1.5
+ },
+ "floor": 292,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#0c0a0a",
+   "bottom": "#0c0a0a",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/stages/ch6_pawnshop_counter.webp",
+   "pos": [
+    -6.0,
+    -76.0
+   ],
+   "scale": 0.5,
+   "filter": "linear",
+   "source_width": 1536
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__wall_instruments.png",
+   "pos": [
+    -102.0,
+    100.0
+   ],
+   "scale": 0.3337,
+   "filter": "linear",
+   "source_width": 338,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__counter_register.png",
+   "pos": [
+    90.0,
+    220.0
+   ],
+   "scale": 0.3333,
+   "filter": "linear",
+   "source_width": 630,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__locked_ledger_box.png",
+   "pos": [
+    122.0,
+    225.0
+   ],
+   "scale": 0.1249,
+   "filter": "linear",
+   "source_width": 477,
+   "support": "放在那張桌子上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__pawn_sign.png",
+   "pos": [
+    116.0,
+    78.0
+   ],
+   "scale": 0.25,
+   "filter": "linear",
+   "source_width": 556,
+   "glow": true,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__arms_workbench.png",
+   "pos": [
+    378.0,
+    229.0
+   ],
+   "scale": 0.3329,
+   "filter": "linear",
+   "source_width": 304,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/radio_workbench/radio_workbench__pegboard_tools.png",
+   "pos": [
+    378.0,
+    74.0
+   ],
+   "scale": 0.3335,
+   "filter": "linear",
+   "source_width": 442,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png",
+   "pos": [
+    538.0,
+    91.0
+   ],
+   "scale": 0.3333,
+   "filter": "linear",
+   "source_width": 555,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__leak_bucket.png",
+   "pos": [
+    570.0,
+    208.0
+   ],
+   "scale": 0.3339,
+   "filter": "linear",
+   "source_width": 124,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__crate_pile.png",
+   "pos": [
+    698.0,
+    226.0
+   ],
+   "scale": 0.333,
+   "filter": "linear",
+   "source_width": 182,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand.png",
+   "pos": [
+    634.0,
+    232.0
+   ],
+   "scale": 0.2483,
+   "filter": "linear",
+   "source_width": 120,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/radio_workbench/radio_workbench__worn_stool_alone.png",
+   "pos": [
+    398.0,
+    250.0
+   ],
+   "scale": 0.1667,
+   "filter": "linear",
+   "source_width": 165,
+   "support": "放在地面上，和關卡同一個位置",
+   "id": "counter_stool"
+  },
+  {
+   "kind": "sprite",
+   "id": "counter_rag",
+   "path": "res://art/environment/scene_props/pawnshop_front_contacts/towel.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.0375,
+   "source_width": 480,
+   "filter": "linear",
+   "states": {
+    "hanging": {
+     "path": "res://art/environment/scene_props/pawnshop_front_contacts/towel_hanging.png"
+    },
+    "used": {
+     "path": "res://art/environment/scene_props/pawnshop_front_contacts/towel_used.png"
+    }
+   },
+   "depth": "front",
+   "traces": "老 K 手上的抹布；掉在他靠鏡頭這一側的地上",
+   "support": "老 K 手上的抹布，之後掉在地上"
+  }
+ ],
+ "furniture": [
+  {
+   "id": "counter_edge",
+   "kind": "counter",
+   "rect": [
+    90.0,
+    252.0,
+    210.0,
+    40.0
+   ],
+   "exempt": "當舖矮櫃台的桌面；照關卡同一個大小（約 0.34H），上面還有收銀機和檯燈"
+  }
+ ]
+}

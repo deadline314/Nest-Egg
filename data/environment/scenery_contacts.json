@@ -6539,6 +6539,25 @@
       1.0
     ]
   },
+  "radio_workbench__worn_stool_alone": {
+    "spans": [
+      [
+        0.0,
+        0.08485
+      ],
+      [
+        0.88485,
+        0.97576
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "rain_chase_alley__ac_stack": {
     "spans": [
       [

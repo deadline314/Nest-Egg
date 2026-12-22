@@ -15,6 +15,7 @@ from ch6_control_station_story import add_control_station  # noqa: E402
 from ch6_relay_water_story import add_relay_water  # noqa: E402
 from ch6_rain_route_story import add_rain_route  # noqa: E402
 import ch6_bath_care  # noqa: E402
+import ch6_counter_fall  # noqa: E402
 import ch6_shen_call  # noqa: E402
 from ch6_studio_trial import PEOPLE  # noqa: E402
 from ch6_studio_trial_story import add_studio_trial  # noqa: E402
@@ -97,6 +98,7 @@ def build_spec():
     add_broadcast_result(source, dispatch)
     ch6_shen_call.add_shen_call(source, dispatch, CHAPTER)
     ch6_bath_care.add_bath_care(source, dispatch)
+    ch6_counter_fall.add_counter_fall(source, dispatch)
     return ChapterSpec(CHAPTER_INFO, source, "ch6", dispatch, {**POINTS, **ch6_shen_call.POINTS},
                        flag_defaults={ROOF: False, **ch6_bath_care.FLAG_DEFAULTS}, derived_flags=ch6_bath_care.DERIVED)
 
@@ -104,7 +106,7 @@ def build_spec():
 if __name__ == "__main__":
     missing = write_chapter(build_spec(), ROOT / f"data/story/{CHAPTER}.json")
     import json
-    for stage in (ch6_plaza_speaker.STAGE, BOARD_STAGE, SHEET_STAGE, ch6_bath_care.STAGE):   # 本章自己的過場舞台（格式同第五章：縮排 1、結尾換行）
+    for stage in (ch6_plaza_speaker.STAGE, BOARD_STAGE, SHEET_STAGE, ch6_bath_care.STAGE, ch6_counter_fall.STAGE):   # 本章自己的過場舞台（格式同第五章：縮排 1、結尾換行）
         (ROOT / f"data/cutscene/stages/{stage.ident}.json").write_text(
             json.dumps(stage.definition(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     raise SystemExit(int(bool(missing)))

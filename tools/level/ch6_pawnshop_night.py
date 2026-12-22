@@ -46,11 +46,14 @@ READY = "ch6_bath_ready"          # 推得的旗標：凳子和乾衣都放好�
 WAITING = "ch6_bath_waiting"      # 推得的旗標：都放好了，老 K 在浴室等凜扶他（還沒照護、也沒有在歇）
 RESTING = "ch6_bath_resting"      # 老 K 想先歇一會兒
 CARED = "ch6_bath_care_done"
+COUNTER_DONE = "ch6_counter_care_done"   # 6.10 陪老 K 坐過：tools/story/ch6_counter_fall.py 寫（NE-571）
 JACKET_HUNG = "ch6_jacket_hung"   # 凜把濕外套掛在門邊（可做可不做）；掛著的時候她在店裡和浴室都不穿外套
 JACKET_ROOMS = ("pawnshop", "pawnshop_bath")
 OBJECTS = (
     ("㊀", "old_k_shop", "老 K", "pawnshop", 64, 19, ("和老 K 說話", "Talk to Old K", "老Kと話す")),
-    ("㊁", "old_k_after", "老 K", "pawnshop", 65, 19, ("和老 K 說話", "Talk to Old K", "老Kと話す")),
+    ("㊁", "old_k_after", "老 K", "pawnshop", 65, 19, ("看看老 K", "Check on Old K", "老Kの様子を見る")),
+    ("㊈", "old_k_counter", "老 K", "pawnshop", 59, 19, ("看看老 K", "Check on Old K", "老Kの様子を見る")),
+    ("㊉", "carrot_board", "砧板上的紅蘿蔔", "pawnshop", 95, 19, ("看看紅蘿蔔", "Look at the carrots", "にんじんを見る")),
     ("㊂", "bath_call", "浴室門邊", "pawnshop", 105, 19, ("等老 K 出聲", "Wait for Old K to call", "老Kに呼ばれるのを待つ")),
     ("㊃", "bath_stool", "浴室的凳子", "pawnshop_bath", 10, 19, ("把凳子移到扶手下", "Move the stool under the rail", "腰掛けを手すりの下に移す")),
     ("㊄", "bath_rack", "掛著乾衣與浴巾的架子", "pawnshop_bath", 16, 19,
@@ -64,7 +67,10 @@ _OLD_K = dict(speaker="old_k", rig="old_k", kind=0, bystander=True)
 # 老 K 同一時間只在一個地方：店裡扶著工作桌角 → 浴室扶著扶手（想歇就坐在凳子上）→ 照護完先回店裡。
 STATES = {
     "old_k_shop": dict(_OLD_K, facing=-1, pose="stoop", offset_x=-3.0, hand_rests=[dict(hand="front", at=[-7, -23], angle=2.4)], spawn_unless_flag=READY),
-    "old_k_after": dict(_OLD_K, rig=OLD_K_DRY, facing=-1, loop="wipe_hands", spawn_requires_flag=CARED, prompt="", talks=[]),
+    "old_k_after": dict(_OLD_K, rig=OLD_K_DRY, facing=-1, loop="wipe_hands", spawn_requires_flag=CARED, spawn_unless_flag=COUNTER_DONE),
+    # 6.10 以後：坐在櫃台右端的地上，背靠著櫃台。
+    "old_k_counter": dict(_OLD_K, rig=OLD_K_DRY, facing=1, pose="slump", offset_x=3.5, spawn_requires_flag=COUNTER_DONE),
+    "carrot_board": dict(spawn_requires_flag=COUNTER_DONE),
     # 在凜眼前過來的：從浴室門口走到扶手；想歇的時候從扶手旁走到凳子坐下。
     "old_k_bath": dict(_OLD_K, facing=-1, offset_x=4.0, enter_from_x=-242.0, hand_rests=[dict(hand="front", at=[-5, -35], angle=3.14)], spawn_requires_flag=WAITING),
     "old_k_rest": dict(_OLD_K, facing=-1, pose="sit", offset_x=-0.5, enter_from_x=-11.5, spawn_requires_flag=RESTING),
@@ -97,6 +103,10 @@ def pawnshop(kit):
     room.stand(108, "⍐")    # 廚房最右：第一章是上屋頂的樓梯，第六章是浴室的門
     # 回家先把濕外套掛在門邊（6.09 第一句）：前門內側的衣帽架。
     room.prop("revival_lounge__hat_coat_rack", 76, react="ch6_jacket_rack")
+    # 工作桌前的凳子擋在櫃台右端旁邊：6.10 凜把它推開，老 K 才有地方坐。
+    room.prop("radio_workbench__worn_stool_alone", 61, dx=10, react="ch6_counter_stool")
+    # 廚房爐子左邊的矮桌：切好的紅蘿蔔（6.10 之後的第六段記憶）。
+    room.prop("pawnshop_kitchen__carrot_board", 94)
     # 櫃台黃燈從前門一直照到漏水桶（6.10）：漏水桶上方補一盞。
     room.fixed_lamps({(67, 13): "tin_shade_bulb"}, glow=0.45, energy=0.7)
     # 夜裡店裡只開這幾盞（BG-137）：款式照第一到五章，燈具本身的發光壓低，燈面與門框不過曝。

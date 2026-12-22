@@ -35,6 +35,7 @@
   "ch5_bian_coat_identified": false,
   "ch5_anchor_counterfoil_verified": false,
   "ch5_anchor_identity_confirmed": false,
+  "ch5_carrot_note_read": false,
   "ch5_backup_trade_explained": false,
   "ch5_redemption_clause_read": false,
   "ch5_memory_redemption_status": "unset",
@@ -3932,7 +3933,15 @@
    "when": {
     "flag": "ch5_bian_coat_identified",
     "equals": true
-   }
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch5_carrot_note_read",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
   },
   "ch5_t_anchor_life_shoes": {
    "mode": "animated",

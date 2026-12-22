@@ -1014,6 +1014,31 @@
       }
     },
     {
+      "id": "ch5_t_anchor_life_carrots",
+      "source": "res://data/story/ch5_paymaster.json",
+      "npc": "res://data/npcs/ch5_life_notebook.tres",
+      "levels": [
+        "res://data/levels/ch5_basement_archive.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "flag": "ch5_bian_coat_identified",
+          "equals": true
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch5_carrot_note_read",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
       "id": "ch5_t_ask_backup_trade",
       "source": "res://data/story/ch5_paymaster.json",
       "npc": "res://data/npcs/ch5_archive_old_k.tres",

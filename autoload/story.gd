@@ -46,6 +46,7 @@ const MODE_CINEMATIC := &"cinematic"
 const MODE_RADIO := &"radio"
 ## 動畫過場（資料檔以 steps 描述，見 CutscenePlayer）：與過場一樣暫停遊戲並排隊。
 const MODE_ANIMATED := &"animated"
+const SKIP_THEN_PLAY := "play"
 ## 場景人物對話（玩家主動觸發）：與過場一樣暫停遊戲、逐句推進，但句數上限較高，且不算「看過就不再播」。
 const MODE_DIALOGUE := &"dialogue"
 ## 地圖上的對話氣泡（見 MapBubbles）：不暫停、不鎖操作，講者頭上冒出短句。沒有氣泡宿主（不在關卡裡）或講者不在地圖上時改用通訊。
@@ -547,7 +548,10 @@ func _validate_chain(scene_id: String, scene: Variant) -> PackedStringArray:
 		problems.append("場景 %s 的 cancel_on_skip 需要沒有接續或選擇的動畫收尾" % scene_id)
 	if scene is Dictionary and scene.has("skip_then"):
 		var skip_config: Variant = scene["skip_then"]
-		if not skip_config is bool or (skip_config and _skip_tail_target(scene_id, scene) == &""):
+		if skip_config is String:
+			if not _plays_next_after_skip(scene) or not scene.has("then"):
+				problems.append("場景 %s 的 skip_then 只能是 true 或「%s」，而且要有接續的場景" % [scene_id, SKIP_THEN_PLAY])
+		elif not skip_config is bool or (skip_config and _skip_tail_target(scene_id, scene) == &""):
 			problems.append("場景 %s 的 skip_then 需要同一劇本內沒有選擇、只有旗標結果的最後一段" % scene_id)
 	if typeof(scene) != TYPE_DICTIONARY or not (scene as Dictionary).has("then"):
 		return problems
@@ -1427,6 +1431,12 @@ func _queue_dynamic_scene(next: StringName, request: int, context: Dictionary) -
 	return true
 
 
+## 略過這一段只略過這一段：接著照常播 then（NE-571：跌倒可以略過，之後的對答照樣聽得到）。
+func _plays_next_after_skip(scene: Dictionary) -> bool:
+	var config: Variant = scene.get("skip_then", false)
+	return config is String and config == SKIP_THEN_PLAY and scene.get("mode") == String(MODE_ANIMATED)
+
+
 ## 明示略過可跨過同一門檻下、沒有獨立結果或世界動作的一段演出。
 func _skip_tail_target(id: String, scene: Dictionary) -> StringName:
 	if scene.get("mode") != String(MODE_ANIMATED) or offers_choice(scene):
@@ -1453,14 +1463,14 @@ func _skip_tail_target(id: String, scene: Dictionary) -> StringName:
 	return StringName(next)
 
 
-## 結束後接著播 then。Esc 略過後，只完成明示的旗標收尾。
+## 結束後接著播 then。Esc 略過後，只完成明示的旗標收尾；skip_then 是「play」的照常播下一段。
 ## then 是分派時改依當下進度挑段落。
 func _queue_chained_scene(id: StringName, request: int) -> bool:
 	var scene: Dictionary = _scenes.get(String(id), {})
 	var next := StringName(str(scene.get("then", "")))
 	if next == &"" or not has_scene(next):
 		return false
-	var skipped := is_instance_valid(_player) and _player.user_skipped
+	var skipped := is_instance_valid(_player) and _player.user_skipped and not _plays_next_after_skip(scene)
 	if skipped:
 		var finish_tail: Variant = scene.get("skip_then", false)
 		if not finish_tail is bool or not finish_tail:

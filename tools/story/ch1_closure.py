@@ -138,7 +138,7 @@ class Segment:
     on_cancel: str = "return_without_completion"
     silence_music: bool = False
     ambience_only: str = ""
-    skip_then: bool = False
+    skip_then: bool | str = False     # True＝略過後只寫最後一段的旗標；"play"＝只略過這一段，下一段照常播
     cancel_on_skip: bool = False
     reference_items: tuple[str, ...] = ()
     cancel_choice_on_back: bool = False

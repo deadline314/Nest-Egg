@@ -128,6 +128,13 @@ func _test_skip_tail_policy() -> void:
 	check(not Story._validate_chain(id, invalid).is_empty(), "a skip tail with item grants or another continuation is rejected")
 	invalid["skip_then"] = "true"
 	check(not Story._validate_chain(id, invalid).is_empty(), "malformed skip policy is rejected")
+	invalid["skip_then"] = Story.SKIP_THEN_PLAY
+	check(Story._validate_chain(id, invalid).is_empty(), "a scene may skip only itself and go on to any next scene")
+	invalid.erase("then")
+	check(not Story._validate_chain(id, invalid).is_empty(), "skipping on to the next scene needs one")
+	var fall := _scene(&"ch6_t_counter_fall")
+	check(fall.get("skip_then") == Story.SKIP_THEN_PLAY and Story._plays_next_after_skip(fall)
+			and not _scene(StringName(str(fall["then"]))).has("cancel_on_skip"), "skipping Old K's fall still plays the talk that saves it")
 
 
 	var entrance := "ch2_t_s11_intro"

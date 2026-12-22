@@ -48,6 +48,20 @@
    ],
    "path": "res://art/environment/stages/ch6_pawnshop_bath.webp",
    "source": "c9ba109fe2281cc6"
+  },
+  "ch6_pawnshop_counter": {
+   "level": "ch6_pawnshop",
+   "flags": [
+    "ch6_bath_care_done"
+   ],
+   "rect": [
+    784,
+    136,
+    384,
+    216
+   ],
+   "path": "res://art/environment/stages/ch6_pawnshop_counter.webp",
+   "source": "94ca7069f3834729"
   }
  }
 }

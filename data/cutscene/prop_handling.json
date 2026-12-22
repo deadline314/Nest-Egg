@@ -48,7 +48,8 @@
 			"bag": [0.12, 0.26],
 			"closed_umbrella": [0.42, 0.68],
 			"open_umbrella": [0.55, 0.95],
-			"handset": [0.09, 0.15]
+			"handset": [0.09, 0.15],
+			"stool": [0.30, 0.40]
 		},
 		"props": {
 			"shop_leaning_umbrella": "closed_umbrella",
@@ -87,6 +88,8 @@
 			"ali_closing_pear": "small_item",
 			"clinic_cloth": "folded_cloth",
 			"towel": "folded_cloth",
+			"counter_rag": "folded_cloth",
+			"counter_stool": "stool",
 			"chen_raincoat": "folded_cloth",
 			"tarp_folded": "folded_tarp",
 			"egret_equipment_bag": "bag"

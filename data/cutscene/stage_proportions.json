@@ -206,6 +206,10 @@
   "news_rack": [
    0.7,
    0.85
+  ],
+  "wall_decor": [
+   0.2,
+   0.9
   ]
  },
  "seat_kinds": [
@@ -218,6 +222,9 @@
  ],
  "props": {
   "radio_workbench__worn_stool": {
+   "kind": "stool"
+  },
+  "radio_workbench__worn_stool_alone": {
    "kind": "stool"
   },
   "yong_hideout__xiaowei_chair_umbrella": {
@@ -449,6 +456,37 @@
   },
   "pawnshop_bathroom__bath_stool_basin": {
    "kind": "stool"
+  },
+  "pawnshop_front__counter_register": {
+   "kind": "counter"
+  },
+  "pawnshop_front__arms_workbench": {
+   "kind": "table",
+   "exempt": "工作桌連著桌上的檯燈和虎鉗；照關卡同一個大小（約 0.54H）"
+  },
+  "pawnshop_front__locked_ledger_box": {
+   "kind": "crate"
+  },
+  "pawnshop_front__leak_bucket": {
+   "kind": "crate",
+   "exempt": "水桶連著上方的水滴；照關卡同一個大小（約 0.72H）"
+  },
+  "pawnshop_front__crate_pile": {
+   "kind": "crate",
+   "exempt": "疊起來的幾個箱子；照關卡同一個大小（約 0.57H）"
+  },
+  "pawnshop_front__tag_wall": {
+   "kind": "shelf",
+   "exempt": "頂到天花板的整面貨架；照關卡同一個大小（約 1.73H）"
+  },
+  "pawnshop_front__pawn_sign": {
+   "kind": "wall_decor"
+  },
+  "pawnshop_front__wall_instruments": {
+   "kind": "wall_decor"
+  },
+  "radio_workbench__pegboard_tools": {
+   "kind": "wall_decor"
   },
   "pawnshop_bathroom__slippers_mat": {
    "kind": "crate"

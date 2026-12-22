@@ -1001,6 +1001,41 @@
           }
         ]
       }
+    },
+    {
+      "id": "ch6_t_counter_fall_talk",
+      "source": "res://data/story/ch6_unmooring.json",
+      "npc": "res://data/npcs/ch6_old_k_after.tres",
+      "levels": [
+        "res://data/levels/ch6_pawnshop.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "mode": "animated",
+        "then": "",
+        "when": {
+          "all": [
+            {
+              "flag": "ch6_bath_care_done",
+              "equals": true
+            },
+            {
+              "not": {
+                "flag": "ch6_counter_care_done",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch6_counter_care_done",
+            "value": true
+          }
+        ]
+      }
     }
   ]
 }

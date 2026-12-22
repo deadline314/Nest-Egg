@@ -13,14 +13,13 @@ import json
 from build_ch1_story import cam, face, fade, letterbox, move, pose, sfx, stage, wait
 from ch1_closure import Option, Quest, QuestStep, all_of, flag, negate, say, set_flag
 from ch2_stages import ROOT, Stage, _res_path, png_width
-from ch6_pawnshop_night import ARRIVE, CARED, CLOTHES_SET, JACKET_HUNG, OLD_K_DRY, READY, RESTING, STOOL_SET, WAITING
+from ch6_pawnshop_night import ARRIVE, CARED, CLOTHES_SET, COUNTER_DONE, JACKET_HUNG, OLD_K_DRY, READY, RESTING, STOOL_SET, WAITING
 from level_set import TILE, LevelSet
 import towel_staging as towel_art
 
 ANSWERED = "ch6_shen_call_answered"
 ASKED = "ch6_bath_asked"                 # 老 K 說過浴室的凳子會滑
 HOME = "ch6_home_visited"                # 第一次走進夜裡的當舖（「回當舖」的目標到這裡完成）
-COUNTER_DONE = "ch6_counter_care_done"   # 6.10 陪老 K 坐過（暫名）：NE-571 寫，這裡只給預設值
 CARE = "ch6_t_bath_care"
 
 STAGE_ID = "ch6_pawnshop_bath"

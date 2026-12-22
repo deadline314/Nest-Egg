@@ -6889,6 +6889,850 @@
    "cancel_on_skip": true,
    "completion_policy": "main_terminal_results_v1"
   },
+  "ch6_t_counter_fall_offer": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "老 K 拿著一條抹布，站在架子前面。",
+     "ja": "老Kは布巾を手に、棚の前に立っている。",
+     "en": "Old K stands in front of the shelves with a cloth in his hand."
+    },
+    {
+     "do": "choice",
+     "text": "老 K 拿著一條抹布，站在架子前面。",
+     "default": "leave",
+     "options": [
+      {
+       "id": "look",
+       "text": "看看老 K",
+       "explanation": "留在店裡，看他走去櫃台。",
+       "target": "ch6_t_counter_fall",
+       "ja": "老Kの様子を見る",
+       "en": "Check on Old K",
+       "explanation_ja": "店に残って、カウンターへ歩く彼を見る。",
+       "explanation_en": "Stay in the shop and watch him walk to the counter."
+      },
+      {
+       "id": "leave",
+       "text": "先忙別的",
+       "explanation": "等一下再回來看他。",
+       "ja": "先にほかのことをする",
+       "en": "Do something else first",
+       "explanation_ja": "あとでまた様子を見に来る。",
+       "explanation_en": "Come back to him in a little while."
+      }
+     ],
+     "cancel_choice_on_back": true,
+     "ja": "老Kは布巾を手に、棚の前に立っている。",
+     "en": "Old K stands in front of the shelves with a cloth in his hand."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_bath_care_done",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_counter_care_done",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch6_t_counter_fall": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
+     "do": "scene",
+     "id": "ch6_pawnshop_counter",
+     "pos": [
+      400.0,
+      214.0
+     ],
+     "zoom": 1.5,
+     "fade": 0.0
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k_robe",
+     "pos": [
+      470.0,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "speaker": "old_k",
+     "hands_still": true
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      556.0,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "jacket_off_flag": "ch6_jacket_hung"
+    },
+    {
+     "do": "prop",
+     "id": "counter_rag",
+     "state": "hanging"
+    },
+    {
+     "do": "prop_move",
+     "id": "counter_rag",
+     "to": [
+      453.0,
+      226.9
+     ],
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "space": "prop",
+     "prop": "counter_rag",
+     "to": [
+      240,
+      30
+     ],
+     "angle": 2.4,
+     "time": 0.0,
+     "wait": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "counter_rag",
+     "actor": "k",
+     "hand": "front",
+     "point": [
+      240,
+      30
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "space": "part",
+     "target_actor": "k",
+     "part": "torso",
+     "to": [
+      238,
+      296
+     ],
+     "offset": [
+      -6,
+      0
+     ],
+     "angle": 2.4,
+     "time": 0.1,
+     "wait": true
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 0.8
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "move",
+     "id": "k",
+     "to": [
+      319.0,
+      292
+     ],
+     "time": 3.0,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "camera",
+     "pos": [
+      380.0,
+      226.0
+     ],
+     "zoom": 1.8,
+     "time": 1.6
+    },
+    {
+     "do": "pose",
+     "id": "k",
+     "pose": "half_squat",
+     "pose_reason": "腿軟，還想撐住。",
+     "pose_support": "兩腳踩著地板。"
+    },
+    {
+     "do": "wait",
+     "time": 0.45
+    },
+    {
+     "do": "pose",
+     "id": "k",
+     "pose": "squat",
+     "pose_reason": "腿軟，抓住櫃台的桌沿往下滑。",
+     "pose_support": "兩腳踩著地板，一手抓著櫃台的桌沿。"
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      297.0,
+      252.0
+     ],
+     "time": 0.35,
+     "wait": true,
+     "angle": 2.4
+    },
+    {
+     "do": "wait",
+     "time": 0.7
+    },
+    {
+     "do": "prop_release",
+     "id": "counter_rag"
+    },
+    {
+     "do": "prop",
+     "id": "counter_rag",
+     "state": "used"
+    },
+    {
+     "do": "prop_move",
+     "id": "counter_rag",
+     "to": [
+      312.0,
+      289.1
+     ],
+     "time": 0.3,
+     "wait": true
+    },
+    {
+     "do": "sfx",
+     "id": "brush_cloth",
+     "volume": -20
+    },
+    {
+     "do": "wait",
+     "time": 0.2
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "release": true,
+     "time": 0.25,
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "k",
+     "dir": 1
+    },
+    {
+     "do": "move",
+     "id": "k",
+     "to": [
+      337.0,
+      292
+     ],
+     "time": 0.6,
+     "then": "slump",
+     "wait": false,
+     "pose": "squat",
+     "pose_reason": "站不住，扶著桌沿滑坐下來。",
+     "pose_support": "坐在店裡的地板上，背靠櫃台右端。"
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "sfx",
+     "id": "brush_cloth",
+     "volume": -16
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      397.0,
+      292
+     ],
+     "time": 1.3,
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": 1
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "half_squat",
+     "pose_reason": "彎下來提凳子。",
+     "pose_support": "兩腳踩著店裡的地板。"
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "space": "prop",
+     "prop": "counter_stool",
+     "to": [
+      48,
+      8
+     ],
+     "angle": 1.2,
+     "contact": [
+      73,
+      40
+     ],
+     "time": 0.3,
+     "wait": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "counter_stool",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      48,
+      8
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "space": "part",
+     "target_actor": "rin",
+     "part": "armor_pelvis",
+     "to": [
+      150,
+      60
+     ],
+     "offset": [
+      16,
+      2
+     ],
+     "angle": 1.2,
+     "contact": [
+      73,
+      40
+     ],
+     "time": 0.4,
+     "wait": true
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      485.0,
+      292
+     ],
+     "time": 1.3,
+     "wait": true
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "half_squat",
+     "pose_reason": "彎下來提凳子。",
+     "pose_support": "兩腳踩著店裡的地板。"
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      494.0,
+      251.3
+     ],
+     "time": 0.3,
+     "wait": true,
+     "angle": 1.2,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "prop_release",
+     "id": "counter_stool"
+    },
+    {
+     "do": "prop_move",
+     "id": "counter_stool",
+     "to": [
+      486.0,
+      250.0
+     ],
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "sfx",
+     "id": "felt_slide",
+     "volume": -22
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.3,
+     "wait": true
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
+    },
+    {
+     "do": "move",
+     "id": "rin",
+     "to": [
+      383.0,
+      292
+     ],
+     "time": 1.1,
+     "wait": true
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "kneel_both",
+     "pose_reason": "跪到老 K 跟前，看著他。",
+     "pose_support": "兩膝跪在店裡的地板上，他的靴子前面。"
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      344.0,
+      263.0
+     ],
+     "time": 0.5,
+     "wait": true,
+     "angle": 2.8,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_bath_care_done",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_counter_care_done",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "then": "ch6_t_counter_fall_talk",
+   "skip_then": "play"
+  },
+  "ch6_t_counter_fall_talk": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "scene",
+     "id": "ch6_pawnshop_counter",
+     "pos": [
+      366.0,
+      226.0
+     ],
+     "zoom": 2.0,
+     "fade": 0.0
+    },
+    {
+     "do": "prop_move",
+     "id": "counter_stool",
+     "to": [
+      486.0,
+      250.0
+     ],
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "prop",
+     "id": "counter_rag",
+     "state": "used"
+    },
+    {
+     "do": "prop_move",
+     "id": "counter_rag",
+     "to": [
+      312.0,
+      289.1
+     ],
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k_robe",
+     "pos": [
+      337.0,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "speaker": "old_k",
+     "hands_still": true,
+     "pose": "slump",
+     "pose_reason": "站不住，扶著桌沿滑坐下來。",
+     "pose_support": "坐在店裡的地板上，背靠櫃台右端。"
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      383.0,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "hands_still": true,
+     "jacket_off_flag": "ch6_jacket_hung",
+     "pose": "kneel_both",
+     "pose_reason": "跪到老 K 跟前，看著他。",
+     "pose_support": "兩膝跪在店裡的地板上，他的靴子前面。"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      344.0,
+      263.0
+     ],
+     "time": 0.0,
+     "wait": true,
+     "angle": 2.8,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "gesture",
+     "id": "k",
+     "name": "look_up_slow"
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "gesture",
+     "id": "rin",
+     "name": "look_up_slow"
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "你是誰家的孩子？",
+     "ja": "どこの家の子だい？",
+     "en": "Whose kid are you?"
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "gesture",
+     "id": "rin",
+     "name": "look_up_slow"
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "隔壁的。我常來。",
+     "ja": "隣の子。よく来てるよ。",
+     "en": "From next door. I come by a lot."
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "gesture",
+     "id": "k",
+     "name": "look_up_slow"
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "那妳以後進門就坐一下，我還有一壺水。",
+     "ja": "なら、これからは来たら少し座っていきな。やかんにまだ水がある。",
+     "en": "Then whenever you come in, sit a while. I've still got a pot of water."
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "camera",
+     "pos": [
+      340.0,
+      246.0
+     ],
+     "zoom": 2.8,
+     "time": 2.0
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      305.0,
+      279.0
+     ],
+     "time": 0.8,
+     "wait": true,
+     "angle": 1.4
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      313.0,
+      279.0
+     ],
+     "time": 0.5,
+     "wait": true,
+     "angle": 1.4
+    },
+    {
+     "do": "wait",
+     "time": 0.2
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      306.0,
+      279.0
+     ],
+     "time": 0.6,
+     "wait": true,
+     "angle": 1.4
+    },
+    {
+     "do": "wait",
+     "time": 1.4
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 1.0
+    }
+   ],
+   "pose_policy": "supported",
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_bath_care_done",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_counter_care_done",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch6_counter_care_done",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_counter_fall_now": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "老 K 靠著櫃台坐著，呼吸很平穩。",
+     "ja": "老Kはカウンターにもたれて座っている。呼吸は落ち着いている。",
+     "en": "Old K sits against the counter, breathing evenly."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch6_counter_care_done",
+    "equals": true
+   }
+  },
+  "ch6_t_carrot_known": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "她不吃紅蘿蔔。我每次都切得很細，她每次都挑出來，一根不剩。",
+     "ja": "あの子はにんじんを食べない。毎回細かく刻むのに、毎回よけるんだ。ひとつ残らずな。",
+     "en": "She doesn't eat carrots. I cut them up fine every time, and every time she picks them out, every last one."
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "凜在老 K 的筆記上讀過這件事。",
+     "ja": "凛は老Kのノートでこのことを読んでいる。",
+     "en": "Rin has read about this in Old K's notes."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_counter_care_done",
+      "equals": true
+     },
+     {
+      "flag": "ch5_carrot_note_read",
+      "equals": true
+     }
+    ]
+   }
+  },
+  "ch6_t_carrot": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "她不吃紅蘿蔔。我每次都切得很細，她每次都挑出來，一根不剩。",
+     "ja": "あの子はにんじんを食べない。毎回細かく刻むのに、毎回よけるんだ。ひとつ残らずな。",
+     "en": "She doesn't eat carrots. I cut them up fine every time, and every time she picks them out, every last one."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch6_counter_care_done",
+    "equals": true
+   }
+  },
   "ch6_dispatch_plaza_intercom": {
    "mode": "dispatch",
    "routes": [
@@ -8066,6 +8910,67 @@
       "equals": true
      },
      "target": "ch6_t_bath_called"
+    }
+   ]
+  },
+  "ch6_dispatch_old_k_after": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_bath_care_done",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch6_counter_care_done",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_counter_fall_offer"
+    }
+   ]
+  },
+  "ch6_dispatch_old_k_counter": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "flag": "ch6_counter_care_done",
+      "equals": true
+     },
+     "target": "ch6_t_counter_fall_now"
+    }
+   ]
+  },
+  "ch6_dispatch_carrot_board": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch6_counter_care_done",
+        "equals": true
+       },
+       {
+        "flag": "ch5_carrot_note_read",
+        "equals": true
+       }
+      ]
+     },
+     "target": "ch6_t_carrot_known"
+    },
+    {
+     "when": {
+      "flag": "ch6_counter_care_done",
+      "equals": true
+     },
+     "target": "ch6_t_carrot"
     }
    ]
   }

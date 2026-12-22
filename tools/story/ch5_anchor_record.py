@@ -10,6 +10,7 @@ COUNTERFOIL_CHECKED = "ch5_anchor_counterfoil_verified"
 ANCHOR_CONFIRMED = "ch5_anchor_identity_confirmed"
 ANCHOR_RECORD = "ch5_anchor_record"
 COMPARE = "ch5_t_anchor_record"
+CARROT_NOTE = "ch5_carrot_note_read"     # 讀過買菜那一頁：第六章看到紅蘿蔔時凜認得出來（NE-571）
 
 
 def _counterfoil(source, dispatch):
@@ -83,7 +84,8 @@ def _notebook(source, dispatch):
     for ident, title, explanation, line in pages:
         target = f"ch5_t_anchor_life_{ident}"
         options.append(Option(ident, title, target, explanation))
-        source.add(target, "5.06", (line,), when=known_coat, mode="animated")
+        source.add(target, "5.06", (line,), when=known_coat, mode="animated",
+                   completion=(set_flag(CARROT_NOTE),) if ident == "carrots" else ())
     source.add("ch5_t_anchor_life_notebook", "5.06", (
         ("rin", "桌上有老 K 的生活筆記。想先翻哪一頁？"),
     ), when=known_coat, options=(*options, Option("leave", "先闔上筆記", None, "還可以回來翻讀。")),

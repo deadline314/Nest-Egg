@@ -24,10 +24,12 @@ func run() -> void:
 
 
 func _shoot(id: String, entry: Dictionary) -> void:
+	var data := load("res://data/levels/%s.tres" % entry["level"]) as LevelData
+	if entry.get("source") == StagePlates.fingerprint(data) and FileAccess.file_exists(entry["path"]):
+		return   # 那一區沒有改過，照片還是對的；要重照就刪掉那張圖
 	GameState.start_new_run(GameState.difficulties[1])
 	for flag: String in entry.get("flags", []):
 		GameState.set_flag(StringName(flag))   # 這場戲時那一區的樣子（例如架子已經搬到扶手旁，暖燈跟著過去）
-	var data := load("res://data/levels/%s.tres" % entry["level"]) as LevelData
 	level = Level.new()
 	level.configure(data)
 	add_child(level)
@@ -44,8 +46,8 @@ func _shoot(id: String, entry: Dictionary) -> void:
 	for prop in get_tree().get_nodes_in_group(PropNode.GROUP):
 		prop.set_process(false)   # 不再冒新的蒸氣：照下來會變成牆上一團不動的煙
 		for part in prop.get_children():
-			if part is Sprite2D:
-				(part as Sprite2D).hide()
+			if part is Sprite2D or part is LocalDrip:   # 水桶的漣漪照下來會變成牆上的一條線
+				(part as CanvasItem).hide()
 	var rect := StageLayers.rect_of(entry["rect"])
 	var camera := Camera2D.new()
 	camera.position = rect.get_center()

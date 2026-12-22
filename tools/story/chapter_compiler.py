@@ -266,6 +266,10 @@ def compile_chapter(spec: ChapterSpec) -> dict:
             raise CompileError(f"{ident}: cancel_on_skip 需要沒有接續或選擇的動畫收尾")
         if "skip_then" not in scene:
             continue
+        if scene["skip_then"] == "play":      # 只略過這一段，下一段照常播
+            if scene["mode"] != "animated" or scene.get("then") not in scenes:
+                raise CompileError(f"{ident}: skip_then=\"play\" 需要動畫場景和接續的場景")
+            continue
         tail = _skip_tail(scene, scenes)
         results = tail.get("results", [])
         if (scene["skip_then"] is not True or scene["mode"] != "animated" or tail.get("mode") != "animated"

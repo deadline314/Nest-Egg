@@ -147,6 +147,16 @@ class StoryContracts(unittest.TestCase):
         with self.assertRaisesRegex(CompileError, first + ".*skip_then"):
             compile_chapter(chapter)
 
+    def test_skip_then_play_keeps_the_next_scene(self):
+        first = "ch2_t_s11_intro"
+        chapter = spec()
+        segments = chapter.source.segments
+        segments[first] = dataclasses.replace(segments[first], skip_then="play")
+        self.assertEqual(compile_chapter(chapter)["scenes"][first]["skip_then"], "play")
+        segments[first] = dataclasses.replace(segments[first], next_scene="")
+        with self.assertRaisesRegex(CompileError, first + ".*skip_then"):
+            compile_chapter(chapter)
+
     def test_repeatable_results_match_nested_admission_and_empty_defaults(self):
         source = "res://data/story/ch2_heron.json"
         scene_id = "ch2_t_test_retry"

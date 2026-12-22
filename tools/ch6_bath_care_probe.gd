@@ -9,7 +9,7 @@ const CARED := &"ch6_bath_care_done"
 const STOOL_SET := &"ch6_bath_stool_set"
 const CLOTHES_SET := &"ch6_bath_clothes_set"
 const CARE := &"ch6_t_bath_care"
-const OLD_K := [&"ch6_old_k_shop", &"ch6_old_k_after", &"ch6_old_k_bath", &"ch6_old_k_rest"]
+const OLD_K := [&"ch6_old_k_shop", &"ch6_old_k_after", &"ch6_old_k_bath", &"ch6_old_k_rest", &"ch6_old_k_counter"]
 const ARRIVED := &"ch6_home_visited"
 const JACKET := &"ch6_jacket_hung"
 const DOOR_TEXT := "事情還沒辦完，先不回當舖。"
@@ -224,7 +224,7 @@ func _rest() -> bool:
 
 func _after_care() -> void:
 	_check_old_k(&"ch6_old_k_after")
-	_check(_object(&"ch6_old_k_after").is_silent(), "he has nothing more to say until the next ticket")
+	_check(not _object(&"ch6_old_k_after").is_silent(), "she can check on him at the counter next")
 	_check(_object(&"ch6_old_k_after")._actor.rig.skin_id == "old_k_robe", "he keeps the dry clothes on")
 	_check_jacket(not GameState.has_flag(JACKET))
 	_check_goals("completed", "completed")

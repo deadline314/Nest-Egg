@@ -482,6 +482,12 @@
    "pack": "res://data/environment/scene_props/pawnshop_bathroom"
   }
  },
+ "ch6_counter_stool": {
+  "move": {
+   "flag": "ch6_counter_care_done",
+   "offset": [44, 0]
+  }
+ },
  "ch6_jacket_rack": {
   "swap": {
    "flag": "ch6_jacket_hung",
