@@ -8,6 +8,9 @@ const BOUNCE := 0.34
 const SLIDE := 0.45
 ## 落地後慢到這個速度就停住。
 const REST_SPEED := 26.0
+## 圓團的底邊離中心多遠（寬度的倍數），轉斜時再多一點：量自圖集裡爆炸煙團的輪廓。
+const PUFF_BOTTOM := 0.38
+const PUFF_TILT := 0.2
 
 var _capacity := 256
 var _index := PackedInt32Array()
@@ -74,6 +77,7 @@ func _ready() -> void:
 ## 圖集裡有這個名稱才畫得出來；沒有就回傳 false，呼叫端改用柔光特效。
 ## size 是寬度（世界像素），高度照貼圖比例；size1 是結束時的寬度。顏色可大於 1（發光），alpha 是遮蓋的程度。
 ## grounded：at 是底邊的中間，變大時只往上與兩側長，不會垂到地面以下（貼地的灰塵）。
+## grounded 再給 floor_y：會飛也會轉的圓團（爆炸的火與煙），變大時整團被地面頂起來，不會蓋到地面以下。
 func emit(cell: StringName, at: Vector2, velocity: Vector2, life: float, size0: float, size1: float, col0: Color, col1: Color,
 		rotation := 0.0, spin := 0.0, gravity := 0.0, drag := 0.0, hold := 0.0, floor_y := INF, flip := false, squash := 1.0, follow := Callable(), variant := -1, grounded := false) -> bool:
 	var index := GunfireAtlas.pick(cell, variant)
@@ -206,10 +210,14 @@ func _draw() -> void:
 		if _follow[i].is_valid():
 			_pos[i] = _follow[i].call()
 		var upright := size.y >= 0.0
-		draw_set_transform(_pos[i], _rot[i], Vector2(1.0, 1.0 if upright else -1.0))
+		var at := _pos[i]
+		var puff := _grounded[i] == 1 and _floor[i] < INF
+		if puff:
+			at.y = minf(at.y, _floor[i] - size.x * (PUFF_BOTTOM + PUFF_TILT * absf(sin(_rot[i]))))
+		draw_set_transform(at, _rot[i], Vector2(1.0, 1.0 if upright else -1.0))
 		size.y = absf(size.y)
 		var corner := -GunfireAtlas.anchor(index) * size
-		if _grounded[i] == 1:
+		if _grounded[i] == 1 and not puff:
 			corner.y = -size.y if upright else 0.0
 		draw_texture_rect_region(_texture, Rect2(corner, size), GunfireAtlas.region(index), color)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

@@ -3,7 +3,7 @@ extends ScenarioBase
 ## 截圖情境（NE-579、NE-580）：主角在正式關卡裡用真的射擊鍵開槍，連續影格裁出槍口到目標那一段，拼成一張接觸表；
 ## 接著讓一隻敵人瞄準、鎖定、開火，同樣拼成一張。影格要固定間隔，所以一定要加 --fixed-fps 60：
 ##   godot --path . --fixed-fps 60 res://tools/screenshot.tscn -- --out=<資料夾> --scenario=gunfire --size=1920x1080
-##     [--place=關卡檔:欄] [--weapons=rifle,spread] [--enemies=grunt] [--frames=8] [--every=1] [--target=<敵人檔>|none] [--reach=9] [--low] [--reduce-flashes] [--compare-beam] [--blasts=64,40]
+##     [--place=關卡檔:欄[:列]] [--weapons=rifle,spread] [--enemies=grunt] [--frames=8] [--every=1] [--target=<敵人檔>|none] [--reach=9] [--low] [--reduce-flashes] [--compare-beam] [--blasts=64,40]
 ## --blasts：在前方引爆這些半徑的爆炸，拍起爆後第 1、4、9、16…格。--compare-beam：每種敵人再拍一次關掉瞄準光束的，確認只靠姿勢、紅點與槍口也分得出三個階段。
 ## 錄短片時改用引擎的 --write-movie，並加 --no-sheets。
 
@@ -89,7 +89,8 @@ func _open() -> void:
 	Story._layer.offset = Vector2(0.0, -4000.0)  # 對講機的字幕會擋住畫面
 	var column := int(parts[1]) if parts.size() > 1 else 20
 	_x = (float(column) + 0.5) * TILE
-	_floor = level._layout.floor_below(column, floori(player.global_position.y / TILE) - 3)
+	var row := int(parts[2]) if parts.size() > 2 else floori(player.global_position.y / TILE) - 3
+	_floor = level._layout.floor_below(column, row)
 	await clear_enemies()
 	await _stand()
 	await wait(TITLE_CARD_TIME)

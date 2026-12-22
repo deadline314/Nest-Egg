@@ -645,7 +645,7 @@ func _explosion_visual(position: Vector2, radius: float, color: Color, burning :
 			_blast_ground(Vector2(position.x, floor_y), r)
 		GunFx.chips(BLAST_DEBRIS, _particle_count(8), position, Vector2.UP, color)
 		return true
-	fireball(position, r, color, grounded)
+	fireball(position, r, color, floor_y if grounded else INF)
 	if grounded:
 		# 地面反光：一道壓扁的暖光貼在地上，跟火一起退。
 		var reach := r * 2.6
@@ -660,11 +660,12 @@ func _explosion_visual(position: Vector2, radius: float, color: Color, burning :
 	return true
 
 
-## 火球：翻滾的煙團，每一團疊一張同形狀的火；火先熄，煙留下來。grounded＝貼地，只往上半邊炸開。
+## 火球：翻滾的煙團，每一團疊一張同形狀的火；火先熄，煙留下來。floor_y＝腳下的地面（INF＝在空中）：只往上半邊炸開，火與煙都不會蓋到地面以下。
 ## 冷色的爆炸（被打回去的、電能的）用同一組圖的冷色版，看得出是誰的。
-func fireball(position: Vector2, radius: float, color: Color, grounded := false) -> void:
+func fireball(position: Vector2, radius: float, color: Color, floor_y := INF) -> void:
 	if _sprites == null:
 		return
+	var grounded := floor_y < INF
 	var low := LightQuality.tier() == LightQuality.Tier.LOW
 	var lumps := (3 if low else 5) if radius < SMALL_EXPLOSION_RADIUS else (4 if low else 7)
 	var cold := "_cold" if color.h > 0.2 and color.h < 0.92 else ""
@@ -677,8 +678,10 @@ func fireball(position: Vector2, radius: float, color: Color, grounded := false)
 	var fires: Array[Array] = []
 	for i in lumps:
 		var dir := Vector2.RIGHT.rotated(arc_from + arc_span * (float(i) + randf_range(0.15, 0.85)) / float(lumps))
+		if grounded and i == lumps / 2:
+			dir = Vector2.ZERO  # 正中間這一團留在原地貼著地面燒，其他的往外散開後底下才不會空一塊
 		var at := centre + dir * radius * randf_range(0.08, 0.34)
-		var velocity := dir * radius * randf_range(1.1, 2.3) + Vector2(0.0, -radius * 0.35 if grounded else 0.0)
+		var velocity := dir * radius * randf_range(1.1, 2.3) + Vector2(0.0, -radius * 0.35 if dir.y < 0.0 and grounded else 0.0)
 		var life := BLAST_SMOKE_TIME * randf_range(0.7, 1.12)
 		var from := radius * randf_range(0.6, 0.85)
 		var to := radius * randf_range(1.1, 1.5)
@@ -688,10 +691,10 @@ func fireball(position: Vector2, radius: float, color: Color, grounded := false)
 		var mirrored := i % 2 == 1
 		if mirrored:
 			turn += PI  # 上下翻再轉半圈＝左右相反；火在下、煙在上不變
-		_sprites.emit(&"blast_smoke", at, velocity, life, from, to, soot, gone, turn, spin, -20.0, 4.2, 0.3, INF, mirrored, 1.0, Callable(), variant)
+		_sprites.emit(&"blast_smoke", at, velocity, life, from, to, soot, gone, turn, spin, -20.0, 4.2, 0.3, floor_y, mirrored, 1.0, Callable(), variant, grounded)
 		fires.append([at, velocity, life * BLAST_BURN, from, lerpf(from, to, 1.0 - pow(1.0 - BLAST_BURN, 2.0)), turn, spin, variant, mirrored])
 	for f in fires:  # 火疊在所有的煙上面，火球才是一整團在燒
-		_sprites.emit(StringName("blast_fire" + cold), f[0], f[1], f[2], f[3], f[4], burning, gone, f[5], f[6], -20.0, 4.2, 0.3, INF, f[8], 1.0, Callable(), f[7])
+		_sprites.emit(StringName("blast_fire" + cold), f[0], f[1], f[2], f[3], f[4], burning, gone, f[5], f[6], -20.0, 4.2, 0.3, floor_y, f[8], 1.0, Callable(), f[7], grounded)
 	var heat := BLAST_HEAT if cold.is_empty() else Color(color.r * 0.5, color.g * 0.7, color.b)
 	_glow.emit_ex(centre, Vector2.ZERO, BLAST_HEAT_TIME, VfxAtlas.Cell.GLOW, radius * 1.3, radius * 1.7, Color(heat, 0.6 * Settings.flash_scale()), Color(heat, 0.0))
 	# 起爆的一兩格：中間燒得白黃，邊緣還看得到火的形狀。
@@ -706,8 +709,8 @@ func _blast_ground(at: Vector2, radius: float) -> void:
 	for i in _particle_count(12):
 		var side := 1.0 if i % 2 == 0 else -1.0
 		var size := radius * randf_range(0.35, 0.55)
-		_sprites.emit(&"smoke", at + Vector2(side * radius * randf_range(0.1, 0.5), -2.0), Vector2(side * radius * randf_range(3.0, 7.0), randf_range(-8.0, 0.0)),
-				randf_range(0.55, 1.0), size, size * randf_range(2.0, 2.8), first, Color(0.0, 0.0, 0.0, 0.0), 0.0, 0.0, 0.0, 4.2, 0.1, INF, randf() < 0.5, 0.3)
+		_sprites.emit(&"smoke", at + Vector2(side * radius * randf_range(0.1, 0.5), 0.0), Vector2(side * radius * randf_range(3.0, 7.0), randf_range(-8.0, 0.0)),
+				randf_range(0.55, 1.0), size, size * randf_range(2.0, 2.8), first, Color(0.0, 0.0, 0.0, 0.0), 0.0, 0.0, 0.0, 4.2, 0.1, INF, randf() < 0.5, 0.3, Callable(), -1, true)
 	if LightQuality.tier() == LightQuality.Tier.LOW:
 		return
 	for i in 3:
