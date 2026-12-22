@@ -104,7 +104,7 @@ func _test_styles() -> void:
 	var rig := _rig("old_k")
 	var body := BodyMotion.new()
 	body.setup(rig)
-	check(body.style_for(&"no_such_style", &"", &"") == &"calm", "an unknown breath style falls back to calm")
+	check(body.style_for(&"test_no_such_style", &"", &"") == &"calm", "an unknown breath style falls back to calm")
 	check(body.style_for(&"", &"lie_hurt", &"") == &"hurt", "a hurt pose breathes hurt")
 	for i in 240:
 		body.breathe(DT, &"calm", 1.0, 0.0, 0.0, 160.0)
