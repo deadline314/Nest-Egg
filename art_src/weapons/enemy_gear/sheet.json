@@ -9,6 +9,11 @@
   "sheet2.png": {
    "seed": 58011,
    "prompt": "Prop parts reference sheet for a gritty cyberpunk game, six separate objects laid out in a strict grid of two columns and three rows with very wide empty white gaps between them. Pure flat white background, no shadows on the background. Every object is seen exactly from the front or side with no perspective, painted as detailed semi-realistic game art with crisp dark edges, worn scratched steel, rust, oil stains, chipped paint. Row one left: a long low strip of sharpened steel spikes welded side by side on a flat rusty base plate, eight spikes pointing straight up, uneven heights, dark dried stains on the tips. Row one right: one short thick rusty iron stake standing vertically with a ring near its top and a torn strip of faded yellow and black hazard tape tied around it. Row two left: a compact square industrial laser emitter housing with cooling fins, bolts and one small round dark red glass lens in the middle of its bottom side, cable going up. Row two right: a slim vertical steel marker post with a small amber lamp cap on top and a bolted base plate. Row three left: a long narrow horizontal strip of heavily worn yellow and black diagonal hazard paint, scratched and flaking, ragged edges. Row three right: a row of long crooked steel shark teeth fixed in a torn metal gum plate, teeth pointing down. No people, no hands, no text, no letters, no numbers, no labels, no frames."
+  },
+  "sheet3.png": {
+   "seed": 58021,
+   "prompt": "Prop parts reference sheet for a gritty cyberpunk game, five separate objects laid out in a strict grid of two columns and three rows with very wide empty white gaps between them. Pure flat white background, no shadows on the background. Every object is seen exactly from the side with no perspective, painted as detailed semi-realistic game art with crisp dark edges, worn scratched metal, oil stains, burn marks. Row one left: a heavy duty copper battery clamp lying perfectly horizontal, jaws pointing right and slightly open, coarse teeth, thick coil spring at the pivot, two bare steel handles pointing left, burnt black at the jaw tips. Row one right: a brown glazed ceramic high voltage insulator lying horizontally with four ribs, iron cap at its left end, a short bare copper stud at its right end. Row two left: a perfectly straight horizontal length of thick twisted bare copper power cable, frayed strands, tarnished brown and dark green. Row two right: a small brass key ring lying flat with three old keys of different lengths fanned out to the right. Row three left: a small old marine bulkhead lamp standing upright on a short iron post, domed iron hood on top, wire cage around a dark frosted glass, lamp switched off. No people, no hands, no text, no letters, no numbers, no labels, no frames.",
+   "note": "燈罩上的白色反光壓暗過，才不會被當成透空的洞"
   }
  },
  "pieces": {
@@ -251,6 +256,98 @@
     1088
    ],
    "length": 26
+  },
+  "clamp_jaw": {
+   "sheet": "sheet3.png",
+   "box": [
+    62,
+    142,
+    554,
+    262
+   ],
+   "grip": [
+    376,
+    255
+   ],
+   "tip": [
+    546,
+    250
+   ],
+   "length": 5.5
+  },
+  "insulator": {
+   "sheet": "sheet3.png",
+   "box": [
+    684,
+    134,
+    1152,
+    356
+   ],
+   "grip": [
+    1098,
+    248
+   ],
+   "tip": [
+    690,
+    248
+   ],
+   "length": 9
+  },
+  "copper_cable": {
+   "sheet": "sheet3.png",
+   "box": [
+    60,
+    566,
+    480,
+    622
+   ],
+   "grip": [
+    60,
+    594
+   ],
+   "tip": [
+    480,
+    594
+   ],
+   "length": 18
+  },
+  "key_ring": {
+   "sheet": "sheet3.png",
+   "box": [
+    778,
+    510,
+    1102,
+    722
+   ],
+   "grip": [
+    850,
+    700
+   ],
+   "tip": [
+    1097,
+    600
+   ],
+   "length": 7,
+   "holes": 120
+  },
+  "stair_lamp": {
+   "sheet": "sheet3.png",
+   "box": [
+    186,
+    724,
+    400,
+    1106
+   ],
+   "grip": [
+    293,
+    1100
+   ],
+   "tip": [
+    293,
+    730
+   ],
+   "length": 12,
+   "holes": 100
   }
  }
 }

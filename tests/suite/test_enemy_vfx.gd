@@ -65,7 +65,7 @@ func _test_playback() -> void:
 		for state in vfx.state_names():
 			vfx.play_state(StringName(state), at, at, at)
 		for i in 40:
-			vfx.tick_step(at + Vector2(float(i) * 8.0, 0), true)
+			vfx.tick_step(at + Vector2(float(i) * 8.0, 0), Vector2(120, 0), true)
 		check(true, "%s vfx plays without errors" % id)
 		await frames(1)
 
@@ -75,7 +75,7 @@ func _test_missing_file_is_safe() -> void:
 	check(vfx.is_empty(), "a missing vfx file gives an empty vfx")
 	vfx.play_hit(Vector2.ZERO, Vector2.UP)
 	vfx.play_death(Vector2.ZERO, Vector2.ZERO)
-	vfx.tick_step(Vector2.ZERO, true)
+	vfx.tick_step(Vector2.ZERO, Vector2.ZERO, true)
 	check(true, "an empty vfx can be played safely")
 
 

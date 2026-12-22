@@ -151,8 +151,6 @@ func _process(delta: float) -> void:
 
 ## 鎖在扶手頂端的防水燈：弧形的罩子、一圈護網，亮起來時裡面是暖的。
 func _draw() -> void:
-	draw_line(Vector2(0.0, 6.0), Vector2(0.0, 1.5), Color(0.16, 0.18, 0.23), 1.6)
-	draw_circle(Vector2(0.0, -1.0), 3.0, Color(0.2, 0.22, 0.28).lerp(LightKit.glow(LAMP_COLOR, 1.25), _bright))
-	draw_line(Vector2(0.0, -4.0), Vector2(0.0, 2.0), Color(0.1, 0.11, 0.15), 0.5)
-	draw_arc(Vector2(0.0, -2.6), 2.9, 0.35, PI - 0.35, 8, Color(0.1, 0.11, 0.15), 0.5)
-	draw_arc(Vector2(0.0, -1.0), 3.3, PI, TAU, 10, Color(0.3, 0.33, 0.4), 1.1)
+	GearArt.draw(self, &"stair_lamp", Vector2(0.0, 6.0), 0.0)
+	if _bright > 0.0:
+		draw_texture_rect(LightKit.soft_texture(), Rect2(-4.0, -5.0, 8.0, 9.0), false, Color(LightKit.glow(LAMP_COLOR, 1.25), 0.85 * _bright))

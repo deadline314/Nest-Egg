@@ -63,6 +63,26 @@ static func draw_chain(canvas: CanvasItem, from: Vector2, to: Vector2, sag := 0.
 	canvas.draw_set_transform(Vector2.ZERO)
 
 
+## 一條線（電纜）：沿著折線一段一段貼，紋路接著往下走。thickness 是畫出來的粗細（像素）。
+static func draw_cable(canvas: CanvasItem, id: StringName, points: PackedVector2Array, thickness: float, tint := Color.WHITE) -> void:
+	var piece := _piece(id)
+	if piece.is_empty():
+		return
+	var region: Rect2 = piece["region"]
+	var walked := 0.0
+	for i in range(1, points.size()):
+		var along := points[i] - points[i - 1]
+		var span := along.length()
+		if span < 0.05:
+			continue
+		var width := minf(span / _scale, region.size.x)
+		var from := minf(fposmod(walked, region.size.x), region.size.x - width)
+		canvas.draw_set_transform(points[i - 1], along.angle())
+		canvas.draw_texture_rect_region(_texture, Rect2(-0.3, -thickness * 0.5, span + 0.6, thickness), Rect2(region.position + Vector2(from, 0.0), Vector2(width, region.size.y)), tint)
+		walked += width
+	canvas.draw_set_transform(Vector2.ZERO)
+
+
 static func _hang(from: Vector2, to: Vector2, sag: float, u: float) -> Vector2:
 	return from.lerp(to, u) + Vector2(0.0, 4.0 * sag * u * (1.0 - u))
 

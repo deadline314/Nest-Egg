@@ -332,8 +332,8 @@ func _show_telegraph() -> void:
 	var dir := beam_direction()
 	var spread := dir.orthogonal() * tan(BEAM_HALF_ANGLE) * _beam_length
 	var tip := from + dir * _beam_length
-	telegraph_fx().beam(from, tip + spread, _charge * 0.8, _beam_color(), false)
-	telegraph_fx().beam(from, tip - spread, _charge * 0.8, _beam_color(), false)
+	telegraph_fx().hot_beam(from, tip + spread, _charge * 0.8, _beam_color(), false)
+	telegraph_fx().hot_beam(from, tip - spread, _charge * 0.8, _beam_color(), false)
 	if _charge > 0.0:
 		telegraph_fx().charge(from, _charge, _beam_color(), 14.0)
 

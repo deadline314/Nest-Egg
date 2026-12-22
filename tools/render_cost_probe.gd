@@ -5,6 +5,7 @@ extends Node
 ##   godot --path . --resolution 1920x1080 res://tools/render_cost_probe.tscn -- --out=<絕對資料夾> --tag=<名稱>
 ##     [--scan=ch1_street,ch2_market --step=40]            每隔幾欄量一次，找最重的位置（不拆解）
 ##     [--spots=ch1_street:120:0,ch4_factory_relay:40:10]  關卡:欄:敵人數（敵人站著、主角連續開火、每秒一次爆炸）
+##     [--boom=0.15]  每隔幾秒一次爆炸（預設 1）   [--telegraph]  每個敵人同時畫瞄準、落點與地面預警
 ##     [--quality=high,medium,low] [--only=glow,post] [--pairs=8] [--capture] [--no-breakdown]
 ##     [--check]  不拆解，逐檔和 data/release/render_budget.json 的顯示卡上限比；超過就以非 0 結束
 ## 輸出 <tag>-render-cost.json，並逐項印一行。GPU 時間是這台機器的實測；換算到低階顯示卡只能是推估。
@@ -16,6 +17,7 @@ const KINDS := {
 	"light_shafts": ["LightShaft"], "key_light": ["KeyLight"], "fog": ["FogLayer"], "rain": ["RainLayer"], "wet_ground": ["WetGround"],
 	"window_rain": ["WindowRain"], "near_foreground": ["NearForeground"], "foreground": ["ForegroundLayer"], "ground_section": ["GroundSection"],
 	"contact_shadows": ["ContactShadow", "PropGrounding"], "characters": ["Player", "Enemy", "NpcActor", "Npc"], "hud": ["Hud"],
+	"gunfire": ["SpriteField", "ParticleField", "ArcField", "ShockRing", "Projectile"], "telegraphs": ["TelegraphFx"],
 }
 const SPECIAL: Array[String] = ["glow", "post", "lights", "light_shadows", "normal_maps", "wall_shadows"]
 ## 切換之後先丟掉幾格（GPU 時間晚兩三格才回報）、每一段量幾格。
@@ -40,6 +42,9 @@ var _level: Level
 var _firing := false
 var _shot := 0.0
 var _boom := 0.0
+var _boom_every := 1.0
+var _telegraph := false
+var _warnings: Array[TelegraphFx] = []
 var _enemies := 0
 var _hidden: Array[CanvasItem] = []
 var _shadowed: Array[PointLight2D] = []
@@ -58,6 +63,8 @@ func _ready() -> void:
 			"--pairs": _pairs = maxi(2, int(value))
 			"--step": _step = maxi(4, int(value))
 			"--capture": _capture = true
+			"--boom": _boom_every = maxf(0.05, float(value))
+			"--telegraph": _telegraph = true
 			"--no-breakdown": _breakdown = false
 			"--check":
 				_check = true
@@ -139,6 +146,7 @@ func _open(level_id: String) -> bool:
 
 func _close() -> void:
 	_firing = false
+	_warnings.clear()
 	_level.queue_free()
 	_level = null
 	for i in 6:
@@ -298,7 +306,7 @@ func _process(delta: float) -> void:
 				Vector2.RIGHT.rotated(randf_range(-0.05, 0.05)), Combat.Team.PLAYER)
 	_boom -= delta
 	if _boom <= 0.0:
-		_boom = 1.0
+		_boom = _boom_every
 		Fx.explosion(_level.player.global_position + Vector2(130.0, -10.0), 48.0, 0, Combat.Team.PLAYER, &"render_cost_probe")
 		_fill_enemies()
 
@@ -314,3 +322,19 @@ func _fill_enemies() -> void:
 		enemy.position = _level.player.global_position + Vector2(50.0 + i * 24.0, -2.0)
 		_level._entities.add_child(enemy)
 		enemy.health.setup(5000, 0.0)
+		if _telegraph:
+			_warnings.append(TelegraphFx.attach(enemy))
+
+
+## 每個敵人同時有瞄準、紅點、槍口聚光、眼部反光、地面預警與電弧：比遊戲裡任何一個畫面都重。
+func _physics_process(_delta: float) -> void:
+	for fx in _warnings:
+		if not is_instance_valid(fx) or not fx.can_process():
+			continue
+		var at := (fx.get_parent() as Node2D).global_position
+		var target := _level.player.global_position + Vector2(0.0, -26.0)
+		fx.beam(at + Vector2(-14.0, -34.0), target, 0.8)
+		fx.spot(target, Vector2.ZERO, 0.8)
+		fx.glint(at + Vector2(0.0, -46.0), 0.8)
+		fx.ground(at + Vector2(-32.0, 0.0), at + Vector2(32.0, 0.0), 0.8)
+		fx.arc(at + Vector2(-24.0, -4.0), at + Vector2(24.0, -4.0), 0.8)

@@ -33,8 +33,15 @@ func run() -> void:
 
 func _dummy() -> Enemy:
 	var enemy := spawn_enemy("res://data/enemies/%s.tres" % _target, _x / TILE + 5.0, _floor)
-	enemy.set_physics_process(false)
+	_freeze(enemy)
 	return enemy
+
+
+## 先讓骨架跑過兩格再停：一生出來就停，槍還沒接到手上，會躺在腳邊。
+func _freeze(enemy: Enemy) -> void:
+	await settle(2)
+	if is_instance_valid(enemy):
+		enemy.set_physics_process(false)
 
 
 func _shell() -> Node:

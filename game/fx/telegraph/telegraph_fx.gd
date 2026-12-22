@@ -8,6 +8,7 @@ extends Node2D
 const SHADER := preload("res://game/fx/telegraph/telegraph.gdshader")
 const BEAM_HALF := 6.0
 const DOT_BASE := 10000.0
+const SPOT_BASE := 17000.0
 const GLINT_BASE := 20000.0
 const ARC_BASE := 30000.0
 const GROUND_BASE := 40000.0
@@ -15,10 +16,17 @@ const FLAME_BASE := 50000.0
 const SLASH_BASE := 60000.0
 const RING_BASE := 70000.0
 const SHELL_BASE := 80000.0
-const DOT_SIZE := 7.0
+## 雷射落點的半徑（像素）；落在牆面、地面時沿著法線壓扁，像一片光貼在上面。
+const SPOT_SIZE := 5.0
+const SPOT_FLAT := 0.42
+## 光束的 COLOR.a 加上這個：會傷人的高能光束，整條都亮。
+const SOLID := 2.0
 const ARC_HALF := 9.0
 const GROUND_HEIGHT := 16.0
 const MAX_QUADS := 48
+
+## 檢查用：關掉瞄準光束，只看姿勢、紅點與槍口能不能分出三個階段。
+static var beams_hidden := false
 
 static var _shared: ShaderMaterial
 static var _paint_quad := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
@@ -71,18 +79,45 @@ static func _refresh_shared() -> void:
 	_shared.set_shader_parameter(&"flash", Settings.flash_scale())
 
 
-## 雷射瞄準：from 到 to 一條光，兩端各一個光點。lock 0＝還在追著瞄（斷續、細、暗），1＝鎖定、馬上開火（整條、粗、白）。
-func beam(from: Vector2, to: Vector2, lock: float, color := Palette.DANGER, landed := true) -> void:
+## 雷射瞄準：光路本身幾乎看不見，只有灰塵、煙、雨滴穿過時亮一下；真正要讀的是落點的紅點與槍口的光。
+## lock 0＝還在追著瞄，1＝鎖定、馬上開火（槍口開始聚光）。落點由呼叫端用 spot() 放。
+func beam(from: Vector2, to: Vector2, lock: float, color := Palette.DANGER) -> void:
+	if from.distance_squared_to(to) < 1.0:
+		return
+	if not beams_hidden:
+		_ray(from, to, Color(color, clampf(lock, 0.0, 1.0)))
+	if lock > 0.0:
+		charge(from, lock, color)
+
+
+## 會傷人的高能光束（雷射柵欄、光幕、掃描光）：整條看得見，兩端各有光點。amount 0～1。
+func hot_beam(from: Vector2, to: Vector2, amount: float, color := Palette.DANGER, landed := true) -> void:
+	_ray(from, to, Color(color, SOLID + clampf(amount, 0.0, 1.0)))
+	if landed:
+		spot(to, from.direction_to(to) * -1.0, amount, color)
+	if amount > 0.0:
+		charge(from, amount, color)
+
+
+## 雷射落點。normal 是表面朝外的方向（貼著牆面、地面壓扁）；落在人身上給 ZERO（一小點圓的）。
+func spot(at: Vector2, normal: Vector2, lock: float, color := Palette.DANGER) -> void:
+	var size := SPOT_SIZE * lerpf(0.8, 1.1, lock)
+	if normal == Vector2.ZERO:
+		_square(at, size * 0.62, SPOT_BASE, Color(color, lock))
+		return
+	var along := normal.orthogonal() * size
+	var out := normal * size * SPOT_FLAT
+	_push(at - along + out, at + along + out, at + along - out, at - along - out,
+			Vector2(SPOT_BASE - 1.0, -1.0), Vector2(SPOT_BASE + 1.0, -1.0), Vector2(SPOT_BASE + 1.0, 1.0), Vector2(SPOT_BASE - 1.0, 1.0), Color(color, lock))
+
+
+func _ray(from: Vector2, to: Vector2, tint: Color) -> void:
 	var length := from.distance_to(to)
 	if length < 1.0:
 		return
 	var along := (to - from) / length
 	var side := along.orthogonal() * BEAM_HALF
-	_push(from + side, to + side, to - side, from - side, Vector2(0.0, -1.0), Vector2(length, -1.0), Vector2(length, 1.0), Vector2(0.0, 1.0), Color(color, lock))
-	if landed:
-		_square(to, DOT_SIZE * lerpf(0.75, 1.15, lock), DOT_BASE, Color(color, lock))
-	if lock > 0.0:
-		charge(from, lock, color)
+	_push(from + side, to + side, to - side, from - side, Vector2(0.0, -1.0), Vector2(length, -1.0), Vector2(length, 1.0), Vector2(0.0, 1.0), tint)
 
 
 ## 槍口或砲口充能：越接近開火越大越白。
@@ -90,7 +125,7 @@ func charge(at: Vector2, amount: float, color := Palette.DANGER, size := 6.0) ->
 	_square(at, size * lerpf(0.4, 1.0, amount * amount), DOT_BASE, Color(color, amount))
 
 
-## 面罩、鏡頭、刀刃反光：告訴玩家「這一隻要動手了」。amount 0～1。
+## 面罩、鏡頭、刀刃本身亮起來：告訴玩家「這一隻要動手了」。amount 0～1；眼睛用小的（6 左右），輪廓才看得清楚。
 func glint(at: Vector2, amount: float, color := Palette.WARNING, size := 13.0) -> void:
 	_square(at, size, GLINT_BASE, Color(color, clampf(amount, 0.0, 1.0)))
 
@@ -168,8 +203,8 @@ static func paint_beam(item: CanvasItem, from: Vector2, to: Vector2, tint: Color
 	if landed:
 		for i in 4:
 			var corner := Vector2(-1.0 if i == 0 or i == 3 else 1.0, -1.0 if i < 2 else 1.0)
-			_paint_quad[i] = to + corner * DOT_SIZE * 0.7
-			_paint_uv[i] = Vector2(DOT_BASE + corner.x, corner.y)
+			_paint_quad[i] = to + corner * SPOT_SIZE * 0.8
+			_paint_uv[i] = Vector2(SPOT_BASE + corner.x, corner.y)
 		item.draw_primitive(_paint_quad, _paint_tint, _paint_uv)
 
 

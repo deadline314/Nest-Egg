@@ -243,7 +243,7 @@ func _show_telegraph() -> void:
 	# 鐵鉤要甩過去的方向：斷續的雷射，快出手時變實。
 	if fsm.is_in(&"windup"):
 		var from := to_global(_hand_point())
-		telegraph_fx().beam(from, from + _throw_dir * float(spec["throw_range"]), _lock_from(0.6))
+		_aim_beam(from, _throw_dir, _lock_from(0.6), Palette.DANGER, float(spec["throw_range"]))
 
 
 func _draw_weapon() -> void:

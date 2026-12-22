@@ -202,7 +202,11 @@ func _test_telegraph() -> void:
 	check(enemy._telegraph_fx.material == TelegraphFx.shared_material(), "every enemy shares one telegraph material")
 	enemy._telegraph_fx.beam(enemy.global_position, enemy.global_position + Vector2(80, 0), 1.0)
 	enemy._telegraph_fx.beam(enemy.global_position, enemy.global_position, 1.0)
-	check(enemy._telegraph_fx._count == 3, "a locked beam adds its light, its landing point and the charge at the muzzle; an empty one adds nothing")
+	check(enemy._telegraph_fx._count == 2, "a locked beam adds its light and the charge at the muzzle; an empty one adds nothing")
+	TelegraphFx.beams_hidden = true
+	enemy._telegraph_fx.beam(enemy.global_position, enemy.global_position + Vector2(80, 0), 1.0)
+	TelegraphFx.beams_hidden = false
+	check(enemy._telegraph_fx._count == 3, "without the beam the light at the muzzle still warns")
 	await end_level(level)
 
 
@@ -758,39 +762,43 @@ func _test_blast_shape() -> void:
 	level.player.health.setup(999, 0.0)
 	await physics_frames(2)
 	var feet := level.player.global_position
-	var soft: ParticleField = Fx._soft
-	var before := soft.alive_count()
+	var field := Fx.sprites()
 	var floor_y := Fx._floor_below(feet + Vector2(60, -8), 48.0)
 	check(not is_nan(floor_y) and absf(floor_y - feet.y) < 4.0, "the ground under a blast is found (%.1f vs feet %.1f)" % [floor_y, feet.y])
 	check(is_nan(Fx._floor_below(feet + Vector2(60, -160), 48.0)), "a blast high in the air has no ground under it")
 	Fx.explosion(feet + Vector2(60, -8), 64.0, 0, Combat.Team.PLAYER, &"test_blast_ground")
-	var blobs := _blast_blobs(soft)
-	check(soft.alive_count() - before >= 6 and blobs.size() >= 6, "a blast is built from flat cloud layers (%d blobs)" % blobs.size())
+	var blobs := _blast_lumps(field)
+	check(blobs.size() >= 8, "a blast is built from lumps of smoke with fire on them (%d)" % blobs.size())
 	var sunk := 0
 	var downward := 0
 	for index: int in blobs:
-		if soft._pos[index].y > floor_y + 0.5:
+		if field._pos[index].y > floor_y + 0.5:
 			sunk += 1
-		if soft._vel[index].y > 0.5:
+		if field._vel[index].y > 0.5:
 			downward += 1
 	check(sunk == 0 and downward == 0, "a grounded blast opens upward only (%d below the floor, %d heading down)" % [sunk, downward])
 	await frames(90)
-	check(_blast_blobs(soft).is_empty(), "the fireball and its smoke are gone within 1.5 seconds")
+	check(_blast_lumps(field).is_empty(), "the fireball and its smoke are gone within 1.5 seconds")
 	Fx.explosion(feet + Vector2(60, -160), 40.0, 0, Combat.Team.PLAYER, &"test_blast_air", Palette.CYAN)
 	downward = 0
-	for index: int in _blast_blobs(soft):
-		if soft._vel[index].y > 0.5:
+	for index: int in _blast_lumps(field):
+		if field._vel[index].y > 0.5:
 			downward += 1
 	check(downward > 0, "a blast in the air opens in every direction")
 	await frames(4)
 	await end_level(level)
 
 
-func _blast_blobs(field: ParticleField) -> PackedInt32Array:
+func _blast_lumps(field: SpriteField) -> PackedInt32Array:
 	var result := PackedInt32Array()
-	for index in ParticleField.CAPACITY:
-		if field._life[index] > 0.0 and (field._cell[index] == VfxAtlas.Cell.BLOB_A or field._cell[index] == VfxAtlas.Cell.BLOB_B):
-			result.append(index)
+	var cells: Array[Vector2i] = []
+	for cell: StringName in [&"blast_smoke", &"blast_fire", &"blast_fire_cold"]:
+		var first := GunfireAtlas.pick(cell, 0)
+		cells.append(Vector2i(first, first + GunfireAtlas.variants(cell)))
+	for index in field.capacity():
+		for cell in cells:
+			if field._life[index] > 0.0 and field._index[index] >= cell.x and field._index[index] < cell.y:
+				result.append(index)
 	return result
 
 

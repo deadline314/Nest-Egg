@@ -14,12 +14,11 @@ const MAX_RINGS := 5
 const LEADER_HEIGHT := 46.0
 ## 雷從多高的地方下來，與從多高往下找最上面的地面（側道、天線座、屋頂）。
 const SKY := 230.0
+## 屋頂是濕的：揚不起灰，只有水面跟著震。
+const WET_HEIGHT := 9.0
 const SHEEN_TIME := 0.5
+const STEAM_COLOR := Color(0.62, 0.68, 0.74, 0.3)  # 雷打在水上冒的蒸氣
 const BOLT_COLOR := Color(0.62, 0.86, 1.0)
-const COPPER_EDGE := ThornCable.COPPER_EDGE
-const IRON := ThornCable.IRON
-const IRON_DARK := ThornCable.IRON_DARK
-const BRASS := ThornCable.BRASS
 ## 拋出的時間點（佔預兆的比例）：手擺到前面時離手，到 BITE 時咬上端子。
 const RELEASE := 0.45
 const BITE := 0.8
@@ -253,6 +252,8 @@ func _land_bolt(index: int) -> void:
 		Fx.arc(at + Vector2(randf_range(-24.0, 24.0), -SKY), at, BOLT_COLOR, 0.12, 2.0, 0.06, 1)
 		Fx.flash_light(at + Vector2(0.0, -10.0), BOLT_COLOR, 60.0, 0.8, 0.14)
 	Fx.sparks(at + Vector2(0.0, -1.0), Color(0.8, 0.92, 1.0), 4, 120.0, 0.22, Vector2.UP, 1.6)
+	Fx.splash(at)
+	Fx.smoke(at + Vector2(0.0, -3.0), 1, 4.0, 0.8, 9.0, STEAM_COLOR)
 	Sfx.play(&"zap", -1.0, 0.05, 1)
 	Feel.shake_strength(1.6, 0.1)
 	struck.emit(at)
@@ -368,19 +369,12 @@ func _draw() -> void:
 
 ## 線圈塔底盤兩側的接線端子：一截瓷礙子接一根銅柱。
 func _draw_terminal(at: Vector2, side: float) -> void:
-	draw_line(at + Vector2(-side * 6.0, 2.0), at + Vector2(-side * 1.0, 1.0), IRON_DARK, 3.0)
-	for i in 3:
-		draw_line(at + Vector2(-side * (4.5 - i * 1.8), -1.4), at + Vector2(-side * (4.5 - i * 1.8), 3.0), IRON, 1.0)
-	draw_line(at + Vector2(-side * 0.6, 0.6), at + Vector2(side * 3.0, 0.2), COPPER_EDGE, 1.8)
+	GearArt.draw(self, &"insulator", at, 0.0 if side > 0.0 else PI, side < 0.0)
 
 
 ## 鑰匙圈與三把長短不同的鑰匙，攤在地上。
 func _draw_keys() -> void:
-	draw_arc(keys_at + Vector2(0.0, -1.2), 2.4, 0.0, TAU, 12, BRASS, 0.8)
-	for i in 3:
-		var tip := keys_at + Vector2(3.0 + i * 1.6, 0.6 - i * 0.9)
-		draw_line(keys_at + Vector2(1.8, -0.6), tip, BRASS if i != 1 else IRON, 0.9)
-		draw_circle(tip, 0.8, BRASS if i != 1 else IRON)
+	GearArt.draw(self, &"key_ring", keys_at, 0.0)
 
 
 func _draw_glow() -> void:
@@ -392,7 +386,7 @@ func _draw_glow() -> void:
 		return
 	if keys_at != Vector2.INF and not _keys_falling:
 		var glint := pow(maxf(0.0, sin(_anim * 1.9)), 24.0)
-		_glow.draw_circle(keys_at + Vector2(-1.4, -2.6), 0.9, Color(1.0, 0.95, 0.8, glint))
+		_glow.draw_texture_rect(LightKit.soft_texture(), Rect2(keys_at + Vector2(-3.9, -5.1), Vector2(5.0, 5.0)), false, Color(1.0, 0.95, 0.8, glint))
 
 
 ## 還沒落下的雷：地上的水面先竄電，寬度就是會被打到的範圍；越接近落下越亮，細的電開始往上爬。
@@ -405,7 +399,7 @@ func _physics_process(_delta: float) -> void:
 	for i in range(_landed, _lit):
 		var at := _rings[i]
 		var t := clampf((_time - i * _gap) / _fuse, 0.0, 1.0)
-		_fx.ground(at - side, at + side, 0.35 + 0.6 * t, Palette.DANGER, 20.0)
+		_fx.ground(at - side, at + side, 0.35 + 0.6 * t, Palette.DANGER, WET_HEIGHT)
 		_fx.arc(at - side + Vector2(0.0, -1.5), at + side + Vector2(0.0, -1.5), 0.4 + 0.5 * t, BOLT_COLOR, 5.0)
 		if t > 0.45:
 			_fx.arc(at, at + Vector2(0.0, -LEADER_HEIGHT * t), t * 0.7, BOLT_COLOR, 6.0)

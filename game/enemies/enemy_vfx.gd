@@ -1,10 +1,10 @@
 class_name EnemyVfx
 extends RefCounted
-## 敵人專屬特效（資料驅動，art/vfx/enemies/<敵人 id>.json）：腳步揚塵與震動、受擊火花、死亡演出、招式狀態切換時的特效。
+## 敵人專屬特效（資料驅動，art/vfx/enemies/<敵人 id>.json）：腳步震動、急停與落地的塵土、受擊火花、死亡演出、招式狀態切換時的特效。
 ## 每個敵人自己一份，不共用（測試會檢查：有檔案、死亡演出彼此不同）。檔案缺失或格式錯誤時記錄具體位置並用安全的預設，不會崩潰。
 ##
 ## 檔案格式（所有欄位都可省略）：
-##   step    {every: 腳步間隔（像素）, dust: 揚塵數量, spread: 揚塵散開, color: 揚塵顏色, shake: 每步鏡頭震動, spark: 腳底火花數量, spark_color}
+##   step    {every: 腳步間隔（像素）, dust: 急停與落地時的塵土量（重得會震動地面的才每步都有）, spread: 塵土散開, shake: 每步鏡頭震動, spark: 腳底火花數量, spark_color}
 ##   hit     {color: 火花色, amount: 數量, speed: 速度, light: 受擊閃光強度, kind: spark|arc|smoke|steam}
 ##   death   {bursts: [{kind, color, amount, speed, life}], light: {color, radius, energy, time}, shake, hitstop, shock: {radius, strength}, flare, extras: [smoke|steam|arc|embers|coolant|dust|fire|shards|lightning],
 ##            dissolve: {time, color, rise, edge, delay}（燒融：零件逐塊燒掉、邊緣發光、沿著身體噴餘燼）, sound}
@@ -13,12 +13,19 @@ extends RefCounted
 ## 顏色用 "#rrggbb"。
 
 const PATH := "res://art/vfx/enemies/%s.json"
+## 跑到多快（像素／秒）突然停下、掉下來多快才揚塵；記住剛才的速度，每格忘掉多少。
+const STOP_SPEED := 85.0
+const LANDING_SPEED := 160.0
+const SPEED_MEMORY := 9.0
 
 var _data: Dictionary = {}
 var _owner_id := ""
 var _step_left := 0.0
 var _last_x := 0.0
 var _has_last := false
+var _speed := 0.0
+var _fall := 0.0
+var _grounded := true
 
 
 static func load_for(enemy_id: String) -> EnemyVfx:
@@ -32,25 +39,36 @@ static func load_for(enemy_id: String) -> EnemyVfx:
 	return vfx
 
 
-## 每個物理影格呼叫：依移動距離播放腳步特效。airborne 或不在地面時不播。
-func tick_step(position: Vector2, on_floor: bool) -> void:
+## 每個物理影格呼叫：依移動距離播放腳步特效；走路不揚塵，只有跑著急停和落地才貼地揚起一點。
+func tick_step(position: Vector2, velocity: Vector2, on_floor: bool) -> void:
 	var step: Dictionary = _data.get("step", {})
 	if step.is_empty():
 		return
 	if not _has_last:
 		_last_x = position.x
 		_has_last = true
+	var feet := position + Vector2(0, -1)
+	var dust := int(step.get("dust", 0))
+	var spread := float(step.get("spread", 30.0))
+	if on_floor and dust > 0:
+		if not _grounded and _fall > LANDING_SPEED:
+			Fx.dust(feet, dust + 2, spread * 1.4)
+		elif _speed > STOP_SPEED and absf(velocity.x) < _speed * 0.4:
+			Fx.dust(feet, dust + 1, spread)
+			_speed = 0.0
+	_grounded = on_floor
+	_fall = velocity.y
+	_speed = maxf(absf(velocity.x), move_toward(_speed, 0.0, SPEED_MEMORY))
 	var moved := absf(position.x - _last_x)
 	_last_x = position.x
-	if not on_floor:
+	if not on_floor or absf(velocity.x) <= 8.0:
 		return
 	_step_left -= moved
 	if _step_left > 0.0:
 		return
 	_step_left = maxf(6.0, float(step.get("every", 24.0)))
-	var feet := position + Vector2(0, -1)
-	if int(step.get("dust", 0)) > 0:
-		Fx.dust(feet, int(step["dust"]), float(step.get("spread", 30.0)))
+	if dust > 0 and float(step.get("shake", 0.0)) > 0.0:
+		Fx.dust(feet, dust, spread)
 	if int(step.get("spark", 0)) > 0:
 		Fx.burst(feet, _color(step.get("spark_color", "#ffd070")), int(step["spark"]), 90.0, 0.2)
 	if float(step.get("shake", 0.0)) > 0.0:

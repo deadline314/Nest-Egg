@@ -787,7 +787,7 @@ func _show_telegraph() -> void:
 
 ## 一道水平的掃描雷射。預兆時斷續、昏暗（鎖定前），出招時整條變實。
 func _show_scan(start: float, y: float, f: float, reach: float, t: float, windup: bool) -> void:
-	telegraph_fx().beam(Vector2(start, y), Vector2(start + f * reach, y), (0.0 if t < 0.5 else t * 0.8) if windup else 1.0)
+	telegraph_fx().hot_beam(Vector2(start, y), Vector2(start + f * reach, y), (0.0 if t < 0.5 else t * 0.8) if windup else 1.0)
 
 
 ## 倒帶掃描：預兆前半亮低線，後半亮高線並在線上畫往回指的小箭頭；出招時低線往外長、高線從最遠端往回長。
@@ -801,14 +801,14 @@ func _show_rewind(start: float, t: float, f: float, windup: bool) -> void:
 		var second := clampf(t * 2.0 - 1.0, 0.0, 1.0)
 		if second > 0.0:
 			telegraph_fx().charge(far, second, Palette.DANGER, 10.0)
-			telegraph_fx().beam(far, Vector2(start, high), 0.0 if second < 0.5 else second * 0.8)
+			telegraph_fx().hot_beam(far, Vector2(start, high), 0.0 if second < 0.5 else second * 0.8)
 	elif not _scan_back:
 		_show_scan(start, low, f, _scan_extent, 1.0, false)
 	elif _scan_extent <= 0.0:
 		# 換高度的那一拍：最遠端的發射器先亮起來，回程從那裡開始。
 		telegraph_fx().charge(far, 1.0, Palette.DANGER, 12.0)
 	else:
-		telegraph_fx().beam(far, far + Vector2(-f * _scan_extent, 0), 1.0)
+		telegraph_fx().hot_beam(far, far + Vector2(-f * _scan_extent, 0), 1.0)
 
 
 ## 遺忘迴圈的提示：頭上一個問號，工作架的小螢幕顯示「程式重播」。

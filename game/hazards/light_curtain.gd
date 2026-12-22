@@ -141,6 +141,6 @@ func _show_front() -> void:
 	if _fx == null:
 		_fx = TelegraphFx.attach(self)
 	var top := Vector2(global_position.x, 0.0)
-	_fx.beam(top, top + Vector2(0.0, _height), 0.8 * _fade, data.color, false)
+	_fx.hot_beam(top, top + Vector2(0.0, _height), 0.8 * _fade, data.color, false)
 	var scan := top + Vector2(0.0, fposmod(_time * 60.0, _height))
-	_fx.beam(scan, scan + Vector2(-WIDTH, 0.0), 0.0, data.color, false)
+	_fx.hot_beam(scan, scan + Vector2(-WIDTH, 0.0), 0.0, data.color, false)

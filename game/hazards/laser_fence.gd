@@ -60,7 +60,7 @@ func _physics_process(delta: float) -> void:
 	# 開啟前：光束斷斷續續地試著點燃；開啟後整條變實。
 	var x := rect.size.x * 0.5
 	if on or (_is_warning() and fmod(_time * 8.0, 1.0) < 0.6):
-		_fx.beam(to_global(Vector2(x, 4.0)), to_global(Vector2(x, rect.size.y - 4.0)), 0.8 if on else 0.0)
+		_fx.hot_beam(to_global(Vector2(x, 4.0)), to_global(Vector2(x, rect.size.y - 4.0)), 0.8 if on else 0.0)
 
 
 func _draw() -> void:

@@ -285,5 +285,6 @@ func _show_telegraph() -> void:
 	# 翻越的預告：眼部雷射先點在要落腳的地方（玩家背後），越接近起跳越亮。
 	if fsm.is_in(&"vault_tell"):
 		var t := clampf(fsm.time_in_state / maxf(0.01, _param("vault_tell")), 0.0, 1.0)
-		telegraph_fx().beam(_eye_point(), _vault_target, 0.0 if t < 0.6 else t, Palette.DANGER)
+		telegraph_fx().beam(_eye_point(), _vault_target, 0.0 if t < 0.6 else t)
+		telegraph_fx().spot(_vault_target, Vector2.UP, t)
 		telegraph_fx().ground(_vault_target + Vector2(-8, 0), _vault_target + Vector2(8, 0), t)

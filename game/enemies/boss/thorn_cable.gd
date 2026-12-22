@@ -8,11 +8,8 @@ signal broken
 
 enum State { STOWED, HAND, FLYING, BITING, LOOSE, REELING, SPINNING, LYING }
 
-const COPPER := Color("8a5434")
-const COPPER_EDGE := Color("c98a56")
-const IRON := Color("8f97a6")
-const IRON_DARK := Color("363c49")
-const BRASS := Color("c2a15a")
+## 銅纜畫出來的粗細（像素）。
+const THICKNESS := 2.4
 const LIVE_COLOR := Color(0.62, 0.86, 1.0)
 ## 夾子可以打的橙光：和胸口弱點同一個意思，比預警黃更偏橙，紅圈亮著時也分得出來。
 const CLAMP_GLOW := Color(1.15, 0.56, 0.16)
@@ -80,7 +77,8 @@ func setup(boss: ThornBoss, hooks: Dictionary) -> void:
 	health.died.connect(func(_info: DamageInfo) -> void: _break_off())
 	_front = Node2D.new()
 	_front.z_index = WorldLayers.ABOVE_CHARACTERS - z_index
-	LightKit.mark_emissive(_front)
+	_front.material = TelegraphFx.shared_material()
+	_front.light_mask = 0
 	_front.draw.connect(_draw_front)
 	add_child(_front)
 
@@ -280,8 +278,7 @@ func _hang() -> void:
 
 
 func _draw() -> void:
-	draw_polyline(points, COPPER, 1.8)
-	draw_polyline(points, COPPER_EDGE, 0.6)
+	GearArt.draw_cable(self, &"copper_cable", points, THICKNESS)
 	_draw_clamp()
 
 
@@ -302,15 +299,7 @@ func _draw_clamp() -> void:
 			angle = 0.0 if at.x >= _boss.global_position.x else PI
 	var center := at + (Vector2(facing * 4.0, sin(_anim * 70.0) * _shake * 1.2) if state == State.BITING or state == State.HAND else Vector2.ZERO)
 	for jaw: float in [-1.0, 1.0]:
-		draw_set_transform(center, angle + jaw * open * 0.5)
-		draw_line(Vector2(-6.0, jaw * 2.4), Vector2(0.0, jaw * 0.6), IRON_DARK, 2.0)
-		draw_line(Vector2(0.0, jaw * 0.6), Vector2(6.0, jaw * 1.8), IRON, 2.0)
-		for tooth in 3:
-			var x := 1.8 + tooth * 1.7
-			draw_line(Vector2(x, jaw * 1.4), Vector2(x + 0.5, jaw * 0.3), IRON, 0.8)
-	draw_set_transform(center, angle)
-	draw_circle(Vector2.ZERO, 1.5, BRASS)
-	draw_set_transform(Vector2.ZERO)
+		GearArt.draw(self, &"clamp_jaw", center, angle + jaw * open * 0.5, jaw > 0.0)
 
 
 func _draw_front() -> void:
@@ -332,5 +321,8 @@ func _physics_process(_delta: float) -> void:
 	_fx.arc(joint + Vector2(-7.0, 4.0), joint + Vector2(7.0, -5.0), 0.4 + 0.3 * pulse, CLAMP_GLOW, 6.0)
 
 
+## 電順著銅纜竄過去的那一小段。
 func _draw_bead(t: float) -> void:
-	_front.draw_circle(points[clampi(int(t * (POINTS - 1)), 0, POINTS - 1)], 1.6, LightKit.glow(LIVE_COLOR, 1.2))
+	var head := clampi(int(t * (POINTS - 1)), 1, POINTS - 1)
+	for i in range(maxi(1, head - 2), head + 1):
+		TelegraphFx.paint_arc(_front, points[i - 1], points[i], 0.9, LIVE_COLOR, 5.0)

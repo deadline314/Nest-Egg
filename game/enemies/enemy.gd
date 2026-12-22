@@ -24,6 +24,11 @@ const CASING_PORT := 9.0
 const AIM_BEAM_REACH := 460.0
 const EYE_FORWARD := 3.0
 const EYE_UP := 4.5
+## 眼睛亮起來那一小片的半寬（像素）：只蓋住面罩的開口，頭的輪廓要看得清楚。
+const EYE_GLOW := 6.0
+## 紅點落在人身上時，從碰撞框邊緣往身體中線移多少；追著瞄時紅點飄動的幅度（像素）。
+const SPOT_ON_BODY := 0.7
+const AIM_SWAY := 1.5
 ## 沒戴面罩的外觀共用的待戰設定名稱（見 readiness.json 的 skins）。
 const BARE_FACED := &"thug"
 ## 被引來時眼睛反光一閃的時間。
@@ -435,6 +440,7 @@ func _drive_rig(delta: float) -> void:
 	_rig_input.staggered = _stun_left > 0.0
 	_rig_input.relaxed = _alert_left <= 0.0 and data.relaxed_states.has(String(fsm.current))
 	_rig_input.ready_yields = is_telegraphing()  # 開始瞄準就把手讓出來，預警的雷射不會跟著晃
+	_rig_input.ready_brace = telegraph_progress() if is_telegraphing() else 0.0
 	_rig_input.dead = _dying
 	_update_rig_action()
 	_rig_state(_rig_input)
@@ -465,7 +471,7 @@ func _tick_vfx() -> void:
 	if fsm.current != _vfx_state:
 		_vfx_state = fsm.current
 		vfx.play_state(_vfx_state, global_position, _center(), _muzzle())
-	vfx.tick_step(global_position, is_on_floor() and absf(velocity.x) > 8.0)
+	vfx.tick_step(global_position, velocity, is_on_floor())
 
 
 ## 目前狀態有沒有對應的專屬動作（EnemyData.rig_actions）：有就依停留時間播放進度，沒有就清掉。
@@ -709,7 +715,7 @@ func _show_condition() -> void:
 		telegraph_fx().charge(_center(), 0.6 * beat, Palette.CYAN, 10.0)
 	if _alert_flash > 0.0 and not is_telegraphing():
 		# 被引來了：眼睛先亮一下，之後看姿勢就知道。
-		telegraph_fx().glint(_eye_point(), 0.8 * sin(PI * _alert_flash / ALERT_FLASH_TIME))
+		telegraph_fx().glint(_eye_point(), sin(PI * _alert_flash / ALERT_FLASH_TIME), _eye_color(), EYE_GLOW)
 
 
 # ---------------------------------------------------------------------------
@@ -1221,16 +1227,31 @@ func _aim_beam(origin: Vector2, direction: Vector2, lock := 0.0, color := Palett
 	_aim_ray.from = origin
 	_aim_ray.to = origin + direction * reach
 	var hit := get_world_2d().direct_space_state.intersect_ray(_aim_ray)
-	var end: Vector2 = hit["position"] if not hit.is_empty() else _aim_ray.to
-	telegraph_fx().beam(origin, end, lock, color, not hit.is_empty())
+	if hit.is_empty():
+		telegraph_fx().beam(origin, _aim_ray.to, lock, color)
+		return
+	var end: Vector2 = hit["position"]
+	var normal: Vector2 = hit["normal"]
+	var body := hit["collider"] as Node2D
+	if body == _target():
+		# 碰撞框比身體寬：紅點往身體裡移，才會落在衣服上，不是浮在前面。
+		var inset := absf(body.global_position.x - end.x) * SPOT_ON_BODY
+		end += direction * minf(inset / maxf(0.35, absf(direction.x)), 8.0)
+		normal = Vector2.ZERO
+	telegraph_fx().beam(origin, end, lock, color)
+	if lock <= 0.0:
+		# 還在追著瞄：手會晃，紅點跟著飄；鎖定以後就釘住不動。
+		var sway := Vector2(sin(_anim_time * 5.3) + 0.6 * sin(_anim_time * 8.9), 0.7 * cos(_anim_time * 6.7))
+		end += sway * AIM_SWAY if normal == Vector2.ZERO else normal.orthogonal() * sway.x * AIM_SWAY
+	telegraph_fx().spot(end, normal, lock, color)
 
 
-## 要出手前面罩反光一閃：開頭一閃提醒注意，出手前再亮起來；中間壓低，讀的是動作。
+## 要出手前面罩亮起來：開頭一閃提醒注意，出手前再亮起來；中間壓低，讀的是動作。
 func _telegraph_glint() -> void:
 	var t := telegraph_progress()
 	var amount := maxf(1.0 - smoothstep(0.0, 0.3, t), smoothstep(0.72, 1.0, t) * 0.9)
 	if amount > 0.02:
-		telegraph_fx().glint(_eye_point(), amount, Palette.WARNING)
+		telegraph_fx().glint(_eye_point(), amount, _eye_color(), EYE_GLOW)
 
 
 ## 會反光的地方：面罩或鏡頭；沒戴面罩的人是手上的東西（臉不會反光）。零件式的外觀在資料裡寫 eye，都沒有時在身體上緣。
@@ -1245,6 +1266,11 @@ func _eye_point() -> Vector2:
 	if creature != null and creature.eye_global().is_finite():
 		return creature.eye_global()
 	return global_position + Vector2(facing * data.body_size.x * 0.25, -data.body_size.y * 0.8)
+
+
+## 機械用自己的紅色鏡頭亮起來，人是面罩透出來的暖光。
+func _eye_color() -> Color:
+	return Palette.WARNING if rig != null else Palette.DANGER
 
 
 func is_telegraphing() -> bool:
@@ -1272,7 +1298,7 @@ func _shoot(spec: ProjectileSpec, direction: Vector2, origin := Vector2.INF, fla
 		creature.kick()
 	if ProjectilePool.spawn(spec, from, direction, Combat.Team.ENEMY, _projectile_speed_multiplier()) != null:
 		Fx.flash_light(from, GunFx.light_color(look, spec.color), 40.0 * sqrt(flash), 0.9 * flash * Settings.flash_scale(), GunFx.light_time(look))
-		GunFx.fire(look, from, direction, spec.color, ENEMY_FLASH * sqrt(flash))
+		GunFx.fire(look, from, direction, spec.color, ENEMY_FLASH * sqrt(flash), -1.0, -1, _muzzle)
 		if rig != null and LightQuality.tier() != LightQuality.Tier.LOW:
 			GunFx.eject(look, from - direction * CASING_PORT, facing, global_position.y if is_on_floor() else INF)
 		CharacterSounds.play(data.id, &"attack", -10.0)
