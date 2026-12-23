@@ -82,6 +82,13 @@ func _wait_for(flag: StringName, seconds := 6.0) -> bool:
 	return false
 
 
+func _spot_at(lamp: LampSearch, x: float) -> LampSearch.Spot:
+	for child in lamp.get_children():
+		if child is LampSearch.Spot and is_equal_approx((child as LampSearch.Spot).position.x, x):
+			return child
+	return null
+
+
 func _begin() -> void:
 	GameState.start_new_run(GameState.difficulties[1])
 	Story.outcomes.refresh_derived()
@@ -118,7 +125,15 @@ func _test_whole_search() -> void:
 	check(not GameState.has_flag(LampSearch.LABELS), "one tag is not both")
 	lamp.take()
 	_stand(level, 628.0)
+	await frames(60)
+	check(lamp._view_id == "raincoat" and lamp._view.relief >= LampSearch.HELD_RELIEF * 0.95, "standing beside a pressed tag with the lamp in the hand always shows a trace of the writing")
+	check(lamp._view_rect().end.y <= level.player.global_position.y - 58.0 or not lamp._view_rect().grow_side(SIDE_BOTTOM, 200.0).has_point(level.player.global_position - Vector2(0.0, 58.0)),
+			"the enlarged tag never lies over her head")
+	var spot := _spot_at(lamp, 628.0)
+	check(spot.interaction_available(), "the ladder hook can be used")
 	lamp.hang("shelf_ladder")
+	await frames(3)
+	check(not spot.interaction_available() and spot._prompt.text == lamp._prompt_text("hook"), "no offer to take the lamp while it is still on its way to the hook")
 	check(await _wait_for(LampSearch.LABELS), "the second tag settles the pair")
 	check(not GameState.has_flag(LampSearch.DONE), "the counter is still unread, so the street stays shut")
 	lamp.take()

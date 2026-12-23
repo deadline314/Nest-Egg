@@ -27,6 +27,8 @@ const PAGE := "page"
 const VIEW_SIDE := 52.0
 const VIEW_SWAP := 12.0
 const VIEW_LIFT := 34.0
+## 紙要讓開的高度：從腳底到頭髮上面一點。
+const HEAD_ROOM := 64.0
 ## 近看的那一張離畫面邊緣至少幾個畫面像素；上面讓出血量，下面讓出對話。
 const VIEW_SAFE := Rect2(8, 46, 624, 214)
 ## 提燈的手：從肩膀往前下方伸，手臂留一點彎。
@@ -223,8 +225,9 @@ func _add_spot(at: Vector2, ready: Callable, use: Callable, text: Callable) -> v
 	add_child(spot)
 
 
+## 燈還在手和鉤子之間移動時不能按，也不出提示。
 func _can_act() -> bool:
-	return not _busy and is_instance_valid(player) and not player.is_dead() and not Story.is_cinematic_active()
+	return not _busy and (_move == null or not _move.is_running()) and is_instance_valid(player) and not player.is_dead() and not Story.is_cinematic_active()
 
 
 func _hook_ready(id: String) -> bool:
@@ -325,7 +328,8 @@ func _measure() -> void:
 	var limit := HELD_RELIEF if held else 1.0
 	for id: String in _spec["views"]:
 		var at: Array = _spec["views"][id]["at"]
-		_relief[id] = minf(limit, raking(light, Vector2(at[0], at[1])))
+		# 提著的燈上下晃，不計較高度：站在標籤旁邊就看得到淡淡的筆痕。
+		_relief[id] = minf(limit, raking(Vector2(light.x, at[1]) if held else light, Vector2(at[0], at[1])))
 	var rim: Dictionary = _spec["rim"]
 	var reach := absf(light.x - (float(rim["worn"][0]) + float(rim["worn"][1])) * 0.5)
 	_gleam = minf(limit, (1.0 - smoothstep(9.0, 16.0, absf(light.y - float(rim["y"])))) * (1.0 - smoothstep(86.0, 120.0, reach)))
@@ -484,6 +488,11 @@ func _place_view(tag: Vector2) -> void:
 	var lift := float(_paper(_view_id).get("lift", VIEW_LIFT))
 	var at := screen * (tag + Vector2(VIEW_SIDE * (-1.0 if _view_left else 1.0), -lift))
 	at = at.clamp(VIEW_SAFE.position + half, VIEW_SAFE.end - half)
+	# 人靠在畫面邊上時紙沒有地方讓，就抬到頭頂上面。
+	if is_instance_valid(player):
+		var head := screen * (player.global_position + Vector2(0.0, -HEAD_ROOM))
+		if absf(head.x - at.x) < half.x + 14.0 and at.y - half.y < (screen * player.global_position).y:
+			at.y = maxf(minf(at.y, head.y - half.y), VIEW_SAFE.position.y + half.y)
 	_view.global_position = screen.affine_inverse() * at
 	_view.tag_from = (tag - _view.global_position) / unit
 
@@ -610,7 +619,7 @@ class Spot extends Node2D:
 
 	func _physics_process(_delta: float) -> void:
 		var now: String = text.call()
-		if _prompt.text != now:
+		if _prompt.text != now and interaction_available():   # 正在淡出的提示不換字
 			_prompt.text = now
 		if get_tree().paused or GameplayLock.is_locked():
 			return
