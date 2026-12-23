@@ -14,6 +14,8 @@ const BOB_SPEED := 3.0
 const BOB_HEIGHT := 2.0
 ## 玩家停留在道具上時（例如原本滿血後受傷）重新嘗試拾取的間隔。
 const RETRY_INTERVAL := 0.3
+## 撿不起來的原因剛寫出來的這幾秒算公告：有人講話、旁邊有別的提示時也看得到；之後和一般說明一樣排隊。
+const REFUSED_SECONDS := 2.2
 
 ## 拾取物偶爾閃一下星芒：週期與閃爍秒數（每個拾取物的起始時間錯開）。
 const GLINT_PERIOD := 2.8
@@ -42,6 +44,7 @@ var _world_sprite: Dictionary = {}
 var _placed := false
 var _near := 0.0
 var _player_ref := PlayerRef.new()
+var _prompt: WorldPrompt
 
 ## 從敵人身上彈出來的掉落物（NE-578）：飛一小段落到撿得到的地面，玩家走近時自己靠過去。
 ## 每一個的時間與高度不同，才不會排成一列飛出去。
@@ -111,13 +114,13 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	var hint := hint_text()
 	if not hint.is_empty():
-		var prompt := WorldPrompt.new()
-		prompt.text = hint
+		_prompt = WorldPrompt.new()
+		_prompt.text = hint
 		# 拾取物的說明：和其他世界文字同一套大小（NE-493）；不排隊，但讓位給正在講話的氣泡（PromptLayout）。
-		prompt.text_kind = &"pickup"
-		prompt.radius = 56.0
-		prompt.offset = Vector2(0, -26)
-		add_child(prompt)
+		_prompt.text_kind = &"pickup"
+		_prompt.radius = 56.0
+		_prompt.offset = Vector2(0, -26)
+		add_child(_prompt)
 	if _tossed:
 		_toss_from = global_position
 		_toss_to = _landing_spot()
@@ -183,6 +186,27 @@ static func _describe(title: String, description: String) -> String:
 	if description.is_empty():
 		return title
 	return title + _pickup_text("separator") + description
+
+
+## 撿不起來：原因直接寫在東西旁邊，不另外跳橫幅（NE-591）。
+func _refuse(reason: String) -> void:
+	if _prompt == null:
+		return
+	_prompt.text = reason
+	_prompt.voice = TextTraffic.Voice.ANNOUNCE
+	_prompt.reject()
+	UiCue.fire(&"ui_notify", self)
+	get_tree().create_timer(REFUSED_SECONDS, false).timeout.connect(_quiet_prompt)
+
+
+func _quiet_prompt() -> void:
+	_prompt.voice = TextTraffic.Voice.INTERACTION
+
+
+## 離開之後換回平常的說明。
+func _restore_hint() -> void:
+	if _prompt != null:
+		_prompt.text = hint_text()
 
 
 ## 拾取特效的顏色與種類（PickupFx.KINDS）；子類別依道具覆寫。

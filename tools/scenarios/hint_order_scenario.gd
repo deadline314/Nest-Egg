@@ -1,6 +1,7 @@
 class_name HintOrderScenario
 extends ScenarioBase
-## 提示的先後（NE-591）：市場口有人講電話、頭目登場、阿勇的利息標記、第一章街道的公告。每一段拍下字最多的那幾格。
+## 提示的先後（NE-591）：市場口有人講電話、頭目登場、阿勇的利息標記、第一章街道的公告、開完閘門走到抽水機、背包滿了踩到補給品。每一段拍下字最多的那幾格。
+## 只拍其中一段：環境變數 HINT_ORDER_PART=office、market、street、pump 或 full_bag。
 ## 用法：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=hint_order --lang=zh
 
 
@@ -8,9 +9,11 @@ func run() -> void:
 	# 操作說明卡只在新玩家身上出現；不動玩家的設定檔，只在這裡當作沒教過。
 	HudRules.override({"densities": {"minimal": {"board_repeat": true}}, "_origin": "hint_order_scenario"})
 	Story.auto_skip = false
-	await _office()
-	await _market()
-	await _street()
+	var parts: Dictionary[String, Callable] = {"office": _office, "market": _market, "street": _street, "pump": _pump, "full_bag": _full_bag}
+	var only := OS.get_environment("HINT_ORDER_PART")
+	for part in parts:
+		if only.is_empty() or only == part:
+			await parts[part].call()
 	HudRules.override({})
 	await finish()
 
@@ -113,3 +116,58 @@ func _street() -> void:
 			enemy.global_position = Vector2((get_viewport().get_canvas_transform().affine_inverse() * Vector2(320.0, 0.0)).x, enemy.global_position.y - 22.0)
 	await wait(0.4)
 	await _strip("street", 4)
+
+
+## 開關回報狀態的公告還亮著時，旁邊抽水機的按鍵提示要看得到，兩則不重疊。
+func _pump() -> void:
+	await _open("ch1_warehouse")
+	for enemy: Node in _enemies():
+		enemy.queue_free()
+	GameState.set_flag(&"watchdog_defeated")
+	var gate_switch: ChannelSwitch
+	var pump: NpcActor
+	for node in level._entities.get_children():
+		if node is ChannelSwitch and node.data.id == &"ch1_switch_a":
+			gate_switch = node
+		elif node is NpcActor and node.data.id == &"ch1_pump_service":
+			pump = node
+	if gate_switch == null or pump == null:
+		failures += 1
+		push_error("[HintOrderScenario] ch1_warehouse 沒有 ch1_switch_a 或 ch1_pump_service")
+		return
+	player.teleport_to(gate_switch.global_position + Vector2(1.0, 0.0))
+	await _aim_right()
+	await wait(1.0)
+	# 地上的文件會先接走第一下，按到開關動了為止。
+	for attempt in 5:
+		if gate_switch.active:
+			break
+		Input.action_press(&"interact")
+		await settle(3)
+		Input.action_release(&"interact")
+		await settle(6)
+	player.teleport_to(pump.global_position)
+	await _aim_right()
+	# 閘門在畫面內時開關不報狀態；這裡要看的是兩則字的位置，直接報同一句。
+	EventBus.toast_requested.emit("%s：啟動" % gate_switch.data.display_name_for(Story.language))
+	if not gate_switch.active:
+		failures += 1
+		push_error("[HintOrderScenario] ch1_switch_a 沒有打開")
+	await _strip("pump", 5)
+
+
+## 背包滿了踩到補給品：原因寫在東西旁邊，畫面上方沒有另一句。
+func _full_bag() -> void:
+	await _open("ch1_warehouse")
+	for enemy: Node in _enemies():
+		enemy.queue_free()
+	var item := ConsumableBag.find(&"med_injector")
+	while player.consumables.add(item):
+		pass
+	await _aim_right()
+	var supply := ConsumablePickup.new()
+	supply.configure(item)
+	supply.position = level._entities.to_local(player.global_position)
+	level._entities.add_child(supply)
+	await wait(0.5)
+	await _strip("full_bag", 5)

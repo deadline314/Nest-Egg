@@ -165,9 +165,16 @@ func _test_pickup_prompt_lifecycle() -> void:
 	supply.position = player.position + Vector2(30, 0)
 	level._entities.add_child(supply)
 	var supply_prompt := supply.get_child(1) as WorldPrompt
+	var reason := Pickup._pickup_text("full") % [med.display_name_for(Story.language), med.max_carry]
 	supply._on_body_entered(player)
+	TextTraffic.claim(self, TextTraffic.Voice.ADDRESSED)
+	check(supply_prompt._player_near(), "the reason shows even while somebody speaks")
+	TextTraffic.release(self)
 	await frames(30)
 	check(is_instance_valid(supply) and supply_prompt.is_showing(), "a full bag retains the item and its nearby hint")
+	check(supply_prompt.shown_text() == reason and level.hud.toast_banner.shown_text() != reason, "the reason is written next to the item, and only there (%s)" % supply_prompt.shown_text())
+	supply.body_exited.emit(player)
+	check(supply_prompt.shown_text() == supply.hint_text(), "stepping off brings the usual description back")
 	player.consumables.restore({str(med.id): med.max_carry - 1})
 	supply._on_body_entered(player)
 	await frames(2)

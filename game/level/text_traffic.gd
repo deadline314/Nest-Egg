@@ -3,6 +3,7 @@ extends RefCounted
 ## 文字的交通管制（NE-491、NE-591）：同一時間最多一則對話加一則提示，而且重要的先出。
 ## 每一種文字屬於一個種類；種類的先後（order）與哪些可以和對話並存（beside）寫在 data/ui/hud_rules.json 的 text_priority。
 ## 想出現的來源每一格提出一次要求；有更重要、又不能並存的文字在場時就先不出（還沒出的延後，已經出來的淡掉）。
+## 就算兩兩都能並存，畫面上也最多兩種：公告加按鍵提示時又有人講話，按鍵提示先等。
 ## 同一種類先來的先出，不會兩邊搶著閃動。位置不重疊由 PromptLayout 負責。
 
 ## NONE 是讀數（例如倒數），不排隊；其餘的名稱對應資料檔裡的種類（NAMES）。
@@ -29,12 +30,19 @@ static func claim(owner: Object, voice: int) -> bool:
 	var since := _claims[id][2] if _claims.has(id) and _claims[id][0] == voice else frame
 	_claims[id] = PackedInt64Array([voice, frame, since])
 	# 通訊不在這裡排隊，但它就是有人在講話。
-	if voice != Voice.ADDRESSED and DialogueLayer.radio_visible() and not _together(Voice.ADDRESSED, voice):
-		return false
+	var beside := Voice.NONE as int
+	if voice != Voice.ADDRESSED and DialogueLayer.radio_visible():
+		if not _together(Voice.ADDRESSED, voice):
+			return false
+		beside = Voice.ADDRESSED
 	_drop_stale()
 	for other: int in _claims:
-		if other != id and _ahead(other, id) and not _together(_claims[other][0], voice):
+		if other == id or not _ahead(other, id):
+			continue
+		var kind := int(_claims[other][0])
+		if not _together(kind, voice) or (beside != Voice.NONE and beside != kind):
 			return false
+		beside = kind
 	return true
 
 

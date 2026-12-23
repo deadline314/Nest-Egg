@@ -1,6 +1,6 @@
 class_name ConsumablePickup
 extends Pickup
-## 消耗品道具：放進背包；已達攜帶上限時保留在原地並提示一次。
+## 消耗品道具：放進背包；已達攜帶上限時保留在原地，旁邊寫出原因。
 
 var item: ConsumableData
 var _full_notified := false
@@ -22,7 +22,10 @@ func _ready() -> void:
 		queue_free()
 		return
 	super._ready()
-	body_exited.connect(func(_body: Node2D) -> void: _full_notified = false)
+	body_exited.connect(func(_body: Node2D) -> void:
+		if _full_notified:
+			_full_notified = false
+			_restore_hint())
 
 
 func _apply(player: Player) -> bool:
@@ -33,7 +36,7 @@ func _apply(player: Player) -> bool:
 		return true
 	if not _full_notified:
 		_full_notified = true
-		EventBus.toast_requested.emit(_pickup_text("full") % [item.display_name_for(Story.language), item.max_carry])
+		_refuse(_pickup_text("full") % [item.display_name_for(Story.language), item.max_carry])
 	return false
 
 

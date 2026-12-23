@@ -31,7 +31,7 @@ const DEFAULTS := {
 	"limits": {"max_text_elements": 3, "max_boards_per_chapter": 3},
 	"text_priority": {
 		"order": ["speech", "key_move", "notice", "interaction", "challenge", "ambient", "object_hint", "board"],
-		"beside": {"speech": ["key_move", "notice", "interaction"], "ambient": ["key_move", "interaction"]},
+		"beside": {"speech": ["key_move", "notice", "interaction"], "notice": ["interaction"], "ambient": ["key_move", "interaction"]},
 		"notice_wait_seconds": 6.0, "challenge_settle_seconds": 0.8, "banner_rows": [112, 48, 72, 96, 136],
 	},
 }

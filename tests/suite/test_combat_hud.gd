@@ -362,7 +362,7 @@ func _test_localized_pickups() -> void:
 	level._entities.add_child(injector)
 	await frames(8)
 	check(is_instance_valid(injector) and not injector.is_queued_for_deletion() and injector._full_notified
-			and hud.toast_banner._label.text == "Med injector at carrying limit (%d)." % item.max_carry,
+			and injector._prompt.shown_text() == "Med injector at carrying limit (%d)." % item.max_carry,
 			"a full inventory still leaves the pickup in place and gives the localized reason")
 	Story.language = previous
 	await end_level(level)

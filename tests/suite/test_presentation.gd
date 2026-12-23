@@ -426,21 +426,26 @@ func _test_banner_takes_the_floor() -> void:
 	banner.show_text("區域挑戰：用環境機關擊倒 3 名敵人", UiBanner.Kind.INFO, 0.4)
 	# 公告每個畫面影格要一次發言；物理影格可能在第一個畫面影格前就跑完，所以等畫面影格。
 	await _process_frames(2)
-	check(not TextTraffic.claim(hint, TextTraffic.Voice.INTERACTION), "公告亮著時，按鍵提示與「戰鬥中不能交談」先等")
+	check(not TextTraffic.claim(hint, TextTraffic.Voice.OBJECT_HINT), "公告亮著時，「戰鬥中不能交談」這類說明先等")
+	var key := RefCounted.new()
+	check(TextTraffic.claim(key, TextTraffic.Voice.INTERACTION), "公告亮著時，身邊東西的按鍵提示照常出現")
 	check(TextTraffic.claim(self, TextTraffic.Voice.ADDRESSED), "對主角說的話不用等公告")
+	check(not TextTraffic.claim(key, TextTraffic.Voice.INTERACTION), "有人講話又有公告時，按鍵提示先等，畫面上最多兩則")
 	TextTraffic.release(self)
+	check(TextTraffic.claim(key, TextTraffic.Voice.INTERACTION), "話講完，按鍵提示就回來")
+	TextTraffic.release(key)
 	# 停留 0.4 秒結束、開始滑出時就讓出發言（等著的說明邊淡入邊接上）。
 	var released := false
 	for i in 240:
 		await _process_frames(1)
-		if TextTraffic.claim(hint, TextTraffic.Voice.INTERACTION):
+		if TextTraffic.claim(hint, TextTraffic.Voice.OBJECT_HINT):
 			released = true
 			break
 	check(released and banner.is_showing(), "公告開始滑出時說明就拿到發言（公告還在淡出：%s）" % banner.is_showing())
 	TextTraffic.release(hint)
 	banner.show_text("取得 繃帶", UiBanner.Kind.ITEM, 0.4)
 	await _process_frames(2)
-	check(TextTraffic.claim(hint, TextTraffic.Voice.INTERACTION), "取得物品的橫幅不佔發言")
+	check(TextTraffic.claim(hint, TextTraffic.Voice.OBJECT_HINT), "取得物品的橫幅不佔發言")
 	banner.queue_free()
 	TextTraffic.reset()
 	await frames(1)
