@@ -290,7 +290,8 @@ func _ready() -> void:
 	_shaft.source = _light
 	_shaft.position = Vector2(0, 3)
 	add_child(_shaft)
-	shootable = shootable and not bool(_fixture.get("tough", false))
+	# 籠燈打不壞，每一段才留得住光；專門教玩家射燈的區域（hinted）每一盞都要打得壞。
+	shootable = shootable and (hinted or not bool(_fixture.get("tough", false)))
 	if LampFlicker.sparks(flicker_state) or shootable:
 		_sparks = LampSparks.new()
 		add_child(_sparks)
