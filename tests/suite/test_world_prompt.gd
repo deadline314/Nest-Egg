@@ -55,6 +55,13 @@ func _test_far_prompt_rests() -> void:
 		if walker.position.x > 1960.0 and prompt.display_alpha() <= 0.0:
 			late += 1
 	check(late == 0 and prompt.display_alpha() > 0.0, "it opens on the very frame a fast player comes into reach (%d frames late)" % late)
+	walker.position.x = 0.0
+	for i in 60:
+		prompt._process(1.0 / 60.0)
+	prompt._rest_left = WorldPrompt.REST_TIME.y
+	walker.position.x = 2000.0
+	prompt._process(1.0 / 60.0)
+	check(prompt.layout_requested() and prompt.display_alpha() > 0.0, "it wakes on the same frame when the player is put next to it")
 	stage.queue_free()
 	await frames(2)
 

@@ -294,9 +294,11 @@ func _reject_offset() -> float:
 
 
 func _process(delta: float) -> void:
-	_rest_left -= delta
-	if _rest_left > 0.0 and _reject_left <= 0.0:
-		return
+	if _rest_left > 0.0:
+		_rest_left -= delta
+		if _rest_left > 0.0 and _reject_left <= 0.0 and _far_away():
+			return
+		_rest_left = 0.0  # 玩家被移到附近（傳送、讀檔）時當格就醒，不等休息結束
 	if _reject_left > 0.0:
 		_reject_left = maxf(0.0, _reject_left - delta)
 		queue_redraw()
