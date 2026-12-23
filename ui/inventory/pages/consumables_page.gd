@@ -4,9 +4,9 @@ extends CardListPage
 
 
 const TEXT := {
-	"zh": {"title": "消耗品", "help": "查看攜帶的消耗品並直接使用", "empty": "沒有可用的消耗品。",
+	"zh": {"title": "消耗品", "help": "看你帶了哪些消耗品，可以直接用", "empty": "沒有消耗品可以用。",
 		"count": "持有 %d／%d", "count_detail": "持有　%d ／ %d", "quick": "・快速鍵 %s",
-		"use": "使用", "use_item": "使用一個%s", "pick_up": "沒有存貨，到關卡中撿取"},
+		"use": "使用", "use_item": "使用一個%s", "pick_up": "已經用完了，路上可以撿到"},
 	"ja": {"title": "消耗品", "help": "所持している消耗品を確認して使う", "empty": "使える消耗品がありません。",
 		"count": "所持 %d／%d", "count_detail": "所持　%d ／ %d", "quick": "・クイックキー %s",
 		"use": "使う", "use_item": "%sを1個使う", "pick_up": "ステージで拾うと使えます"},

@@ -8,7 +8,7 @@ const RESUME_COPY := {
 	"en": "Continue from %s, %s.",
 }
 const RESUME_FALLBACK := {
-	"zh": "恢復上次保存的整輪進度",
+	"zh": "從上次存檔接著玩",
 	"ja": "最後に保存した進行状況を再開",
 	"en": "Restore your last campaign save.",
 }

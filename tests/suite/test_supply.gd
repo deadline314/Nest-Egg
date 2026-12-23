@@ -315,7 +315,7 @@ func _test_shop_invalid_stock() -> void:
 	if empty._pages.size() == 1:
 		var empty_shelf := empty._pages[0] as ShopPage
 		check(empty_shelf != null and empty_shelf._detail._empty.visible
-			and empty_shelf._detail._empty.text == "這個補給點沒有商品。", "the open shelf explains that it has no stock")
+			and empty_shelf._detail._empty.text == "這裡沒有賣東西。", "the open shelf explains that it has no stock")
 		await runner._press_action(&"ui_accept")
 		check(Progression.credits == credits, "confirm on the empty shelf does not charge anything")
 	await runner._press_action(&"ui_cancel")

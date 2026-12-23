@@ -1,6 +1,6 @@
 class_name DeathScreen
 extends CanvasLayer
-## 失敗畫面：雜訊溶解進入、標題「NEST 回溯紀錄 #n」（n 是本輪累計死亡次數）、敗北圖鑑卡片像檔案一樣展開。
+## 失敗畫面：雜訊溶解進入、標題「NEST 復原紀錄 #n」（n 是本輪累計死亡次數）、敗北圖鑑卡片像檔案一樣展開。
 ## 累計死亡達到章節劇本設定的次數後，標題下多一行小字（Story.death_note），不解釋。
 ## 第四章起，凜知道有人在付：標題只留名稱，下面換成累計次數與付的那一格（sequence.record，見 RestorationRecord）；
 ## 這時燈的話和按鈕同時出現（sequence.instant），不用等。
@@ -15,20 +15,20 @@ const BRIEF_MANDATORY_MAX := 1.2
 const CARD_WIDTH := 380.0
 const VERTICAL_INSET := 6.0
 const COPY := {
-	"record": ["NEST 回溯紀錄 #%d", "NEST 復元記録 #%d", "NEST Restoration Log #%d"],
-	"record_plain": ["NEST 回溯紀錄", "NEST 復元記録", "NEST Restoration Log"],
+	"record": ["NEST 復原紀錄 #%d", "NEST 復元記録 #%d", "NEST Restoration Log #%d"],
+	"record_plain": ["NEST 復原紀錄", "NEST 復元記録", "NEST Restoration Log"],
 	"failed": ["任務失敗", "任務失敗", "Mission failed"],
 	"retry": ["從檢查點重來", "チェックポイントから再開", "Retry from checkpoint"],
 	"retry_hint": ["回到最近的檢查點", "最後のチェックポイントに戻ります。", "Return to your last checkpoint."],
-	"restart": ["重新開始關卡", "エリアの最初から再開", "Restart area"],
-	"restart_hint": ["從目前區域的開頭重新開始", "現在のエリアを最初からやり直します。", "Start this area again."],
+	"restart": ["從這一區開頭重來", "エリアの最初から再開", "Restart area"],
+	"restart_hint": ["回到這一區的入口", "現在のエリアを最初からやり直します。", "Start this area again."],
 	"menu": ["回主選單", "メインメニューへ", "Main menu"],
-	"menu_hint": ["可在主選單查看所有敗北圖鑑", "メインメニューから敗北図鑑を開けます。", "Open the defeat codex from the main menu."],
-	"codex": ["敗北圖鑑 No.%02d", "敗北図鑑 No.%02d", "Defeat Codex No.%02d"],
+	"menu_hint": ["看過的死法都收在主選單的圖鑑裡", "メインメニューから敗北図鑑を開けます。", "Open the defeat codex from the main menu."],
+	"codex": ["死法圖鑑 No.%02d", "敗北図鑑 No.%02d", "Defeat Codex No.%02d"],
 	"new": ["NEW　新解鎖", "新規解放", "New entry"],
 	"tip": ["攻略　%s", "攻略　%s", "Tip: %s"],
-	"out_of_lives": ["殘機用盡，將從關卡開頭重新開始。", "残機が尽きました。エリアの最初から再開します。", "No lives left. Restart from the beginning of the area."],
-	"sequence_pending": ["復原程序正在啟動。", "復元を開始します。", "Starting restoration."],
+	"out_of_lives": ["命用完了，從這一區開頭重來。", "残機が尽きました。エリアの最初から再開します。", "No lives left. Restart from the beginning of the area."],
+	"sequence_pending": ["正在復原。", "復元を開始します。", "Starting restoration."],
 }
 
 var _card: Dictionary = {}

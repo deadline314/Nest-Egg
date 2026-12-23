@@ -394,7 +394,7 @@ func _test_paused_controller_notice() -> void:
 	pause.open()
 	await frames(3)
 	var copy := {
-		"zh": "手把已斷線，請改用鍵盤。",
+		"zh": "手把斷線了，請先用鍵盤。",
 		"ja": "接続切れ。キーボードで操作。",
 		"en": "Controller disconnected. Use keyboard.",
 	}
@@ -468,7 +468,7 @@ func _test_controller_interruption() -> void:
 	check(InputBindings.is_controller_interrupted(), "reconnecting alone does not resume gameplay")
 	check(prompt._title.text == available_text, "recovery visibly acknowledges a usable controller")
 	InputBindings._on_joy_connection_changed(999, false)
-	check(InputBindings.is_controller_interrupted() and InputBindings._recovery_prompt == prompt and prompt._title.text == prompt.copy("手把已斷線", "接続が切れました", "Controller disconnected"), "repeated disconnect keeps one prompt and one pause")
+	check(InputBindings.is_controller_interrupted() and InputBindings._recovery_prompt == prompt and prompt._title.text == prompt.copy("手把斷線了", "接続が切れました", "Controller disconnected"), "repeated disconnect keeps one prompt and one pause")
 	Input.parse_input_event(_joy_button(JOY_BUTTON_A))
 	await runner.get_tree().process_frame
 	await runner.get_tree().process_frame

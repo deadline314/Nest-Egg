@@ -9,7 +9,7 @@ extends VBoxContainer
 const ROW_SIZE := Vector2(132, 18)
 const LOW_RATIO := 0.25
 const EMPTY_SLOT_HELP := {
-	"zh": "空欄位，按 {weapon_prev} 或 {weapon_next} 切換已裝備的武器。",
+	"zh": "這格是空的，按 {weapon_prev} 或 {weapon_next} 換武器。",
 	"ja": "空き枠です。装備した武器は {weapon_prev}／{weapon_next} で切り替えます。",
 	"en": "Empty slot. Use {weapon_prev} or {weapon_next} to switch equipped weapons.",
 }

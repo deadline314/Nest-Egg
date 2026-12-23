@@ -506,7 +506,7 @@ func _test_localized_hud_help() -> void:
 		"en": ["reflect bullets.", "Guard broken."],
 	}
 	var locales := {
-		"zh": ["開啟操作說明", "殘機 ×3", "快速道具", "消耗品", "擊敗敵人"],
+		"zh": ["開啟操作說明", "剩 3 條命", "快速道具", "消耗品", "擊敗敵人"],
 		"ja": ["操作ガイド", "残機 ×3", "クイックアイテム", "消耗品", "敵撃破"],
 		"en": ["Controls", "Lives ×3", "quick item", "consumables", "defeating enemies"],
 	}

@@ -2,7 +2,7 @@ class_name DeathReactionSuite
 extends TestSuite
 ## 依死亡次數變化的劇情與回溯紀錄（NE-51）：死亡次數是本輪進度（不隨檢查點回溯、新一輪歸零）、
 ## 場景的「死亡次數達到 N 次時改用的台詞」、3／8／15／30／50 次的反應、世界時鐘、重生後的廣播、
-## 死亡畫面的「NEST 回溯紀錄 #n」、壞資料的容錯；這些只影響措辭，不影響流程。
+## 死亡畫面的「NEST 復原紀錄 #n」、壞資料的容錯；這些只影響措辭，不影響流程。
 
 const LEVEL_1 := "res://data/levels/level_01.tres"
 const LEVEL_2 := "res://data/levels/level_02.tres"
@@ -428,8 +428,8 @@ func _test_death_screen() -> void:
 		runner.get_tree().root.add_child(screen)
 		await frames(3)
 		var titles: Array[Label] = []
-		_find_labels(screen, "NEST 回溯紀錄 #%d" % deaths, titles)
-		check(titles.size() == 1, "death %d: the screen shows 「NEST 回溯紀錄 #%d」" % [deaths, deaths])
+		_find_labels(screen, "NEST 復原紀錄 #%d" % deaths, titles)
+		check(titles.size() == 1, "death %d: the screen shows 「NEST 復原紀錄 #%d」" % [deaths, deaths])
 		var old_style: Array[Label] = []
 		_find_labels(screen, "回溯 #", old_style)
 		check(old_style.is_empty(), "the old 「回溯 #n」 title is replaced, not kept beside the new one")
@@ -440,7 +440,7 @@ func _test_death_screen() -> void:
 		screen.free()
 	# The recovery screen and the real retry transition use this shared title.
 	var caption := DeathScreen.record_title(12)
-	check(caption == "NEST 回溯紀錄 #12", "the shared recovery title retains the correct record number")
+	check(caption == "NEST 復原紀錄 #12", "the shared recovery title retains the correct record number")
 	# 真的死一次：死亡畫面顯示本輪累計的次數。
 	GameState.start_new_run(GameState.difficulties[1])
 	var level := await start_level(load(LEVEL_1) as LevelData)
@@ -449,7 +449,7 @@ func _test_death_screen() -> void:
 	level.player.health.take_damage(lethal)
 	await frames(130)
 	var found: Array[Label] = []
-	_find_labels(level, "NEST 回溯紀錄 #1", found)
+	_find_labels(level, "NEST 復原紀錄 #1", found)
 	check(found.size() == 1 and GameState.deaths == 1, "a real death shows the first record")
 	await end_level(level)
 	GameState.start_new_run(GameState.difficulties[1])

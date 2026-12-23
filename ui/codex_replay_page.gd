@@ -5,7 +5,7 @@ signal replay_requested(id: StringName)
 
 const DESCRIPTIONS := {
 	&"ch1_p01_door": ["重看凜在雨夜來到店門口的那一刻。", "雨の夜、凜が店の戸口に来た瞬間を振り返る。", "Rin reaches the shop on a rainy night."],
-	&"ch1_c09_wake": ["重看凜醒來後第一次建檔的經過。", "凜が目覚め、初めて登録される場面を振り返る。", "Rin wakes up for her first registration."],
+	&"ch1_c09_wake": ["重看凜醒來之後第一次建檔。", "凜が目覚め、初めて登録される場面を振り返る。", "Rin wakes up for her first registration."],
 	&"ch1_c14_home": ["重看第一章結束時，凜回到店裡的那一刻。", "第一章の終わり、凜が店に帰る瞬間を振り返る。", "Rin returns to the shop after Chapter 1."],
 }
 
@@ -71,13 +71,13 @@ func _ready() -> void:
 	_description = UiKit.label("")
 	_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.add_child(_description)
-	var note := UiKit.label(copy("不影響本輪進度。", "進行状況は変わりません。", "Progress stays unchanged."), UiKit.FS_BODY, UiStyle.color(&"muted"))
+	var note := UiKit.label(copy("不會動到你的進度。", "進行状況は変わりません。", "Progress stays unchanged."), UiKit.FS_BODY, UiStyle.color(&"muted"))
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	detail.body.add_child(note)
 	_play = UiKit.button(copy("重看", "もう一度見る", "Rewatch"), _request_selected)
 	detail.body.add_child(_play)
 	if entries.is_empty():
-		var empty := UiKit.label(copy("看完的過場會收錄在這裡。", "見終えた場面がここに並びます。", "Story scenes you finish appear here."), UiKit.FS_BODY, UiStyle.color(&"ink"))
+		var empty := UiKit.label(copy("看過的過場會放在這裡。", "見終えた場面がここに並びます。", "Story scenes you finish appear here."), UiKit.FS_BODY, UiStyle.color(&"ink"))
 		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		list.add_child(empty)
 		# 「還沒有」由左邊這句和右上的「已收錄 0 段」說過；右側說明欄沒有可重看的項目，整個收起。
@@ -118,4 +118,4 @@ func _request_selected() -> void:
 
 
 func show_failure(reading := false) -> void:
-	_description.text = copy("對話進行中，暫時不能重看。", "今の会話を読み終えてから、回想してください。", "Finish the current conversation before rewatching.") if reading else copy("目前無法重看，請稍後再試。", "今は回想できません。後でもう一度お試しください。", "This scene cannot be replayed right now. Try again later.")
+	_description.text = copy("正在對話，等一下再看。", "今の会話を読み終えてから、回想してください。", "Finish the current conversation before rewatching.") if reading else copy("現在不能重看，等一下再試。", "今は回想できません。後でもう一度お試しください。", "This scene cannot be replayed right now. Try again later.")

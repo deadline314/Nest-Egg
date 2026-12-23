@@ -26,7 +26,7 @@ func _ready() -> void:
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
-	var panel := UiPanel.new(_copy("進度尚未保存", "進行状況を保存できませんでした", "Progress could not be saved"), UiStyle.color(&"accent"))
+	var panel := UiPanel.new(_copy("進度還沒存到", "進行状況を保存できませんでした", "Progress could not be saved"), UiStyle.color(&"accent"))
 	panel.custom_minimum_size.x = 420
 	center.add_child(panel)
 	message = UiKit.label(_body(), UiKit.FS_BODY)
@@ -34,9 +34,9 @@ func _ready() -> void:
 	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.body.add_child(message)
 	panel.body.add_child(UiDivider.new())
-	retry_button = UiKit.button(_copy("重試保存", "保存を再試行", "Retry saving"), retry_requested.emit)
+	retry_button = UiKit.button(_copy("再存一次", "保存を再試行", "Retry saving"), retry_requested.emit)
 	panel.body.add_child(retry_button)
-	cancel_button = UiKit.button(_copy("留在目前區域", "現在のエリアに留まる", "Stay in this area"), cancel_requested.emit)
+	cancel_button = UiKit.button(_copy("留在這一區", "現在のエリアに留まる", "Stay in this area"), cancel_requested.emit)
 	cancel_button.visible = can_stay
 	panel.body.add_child(cancel_button)
 	for button: Button in [retry_button, cancel_button]:
@@ -53,14 +53,14 @@ func _focus() -> void:
 func _body() -> String:
 	match purpose:
 		"ending":
-			return _copy("本章完成記錄沒存到，重試後進入結算。", "章の完了記録は未保存。再試行後にリザルトへ。", "Chapter completion was not saved. Retry to see the results.")
+			return _copy("這一章沒有存到，存好之後會進結算。", "章の完了記録は未保存。再試行後にリザルトへ。", "Chapter completion was not saved. Retry to see the results.")
 		"respawn":
-			return _copy("復原沒存到，原存檔還在。", "復元は未保存。元のセーブは無事です。", "Your revival was not saved. Your original save is intact.")
+			return _copy("復原沒有存到，原本的存檔還在。", "復元は未保存。元のセーブは無事です。", "Your revival was not saved. Your original save is intact.")
 		"chapter":
-			return _copy("下一章沒存到，原存檔還在。", "次の章は未保存。元のセーブは無事です。", "The next chapter was not saved. Your original save is intact.")
+			return _copy("下一章沒有存到，原本的存檔還在。", "次の章は未保存。元のセーブは無事です。", "The next chapter was not saved. Your original save is intact.")
 		"retry":
-			return _copy("回溯沒存到，目前區域與原存檔都還在。", "復帰は未保存。現在のエリアと元のセーブは無事です。", "Your checkpoint return was not saved. Your area and original save are intact.")
-	return _copy("區域沒存到，目前區域與原存檔都還在。", "エリアは未保存。現在のエリアと元のセーブは無事です。", "The area entry was not saved. Your area and original save are intact.")
+			return _copy("這次重來沒有存到，原本的存檔還在。", "復帰は未保存。現在のエリアと元のセーブは無事です。", "Your checkpoint return was not saved. Your area and original save are intact.")
+	return _copy("這一區沒有存到，原本的存檔還在。", "エリアは未保存。現在のエリアと元のセーブは無事です。", "The area entry was not saved. Your area and original save are intact.")
 
 static func _copy(zh: String, ja: String, en: String) -> String:
 	return ja if Story.language == "ja" else (en if Story.language == "en" else zh)

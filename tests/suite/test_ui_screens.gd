@@ -154,7 +154,7 @@ func _test_title_language() -> void:
 	var previous_device := InputBindings.active_device
 	Settings.set_ui_text_scale(1.2)
 	Settings.set_reduce_ui_motion(true)
-	for entry: Array in [["zh", "開始任務", "硬核", "檢查點回血　沒有"],
+	for entry: Array in [["zh", "開始任務", "硬核", "檢查點補血　沒有"],
 			["ja", "任務を開始", "ハードコア", "チェックポイント回復なし"],
 			["en", "New game", "Hardcore", "Checkpoint healing: Off"]]:
 		Story.language = entry[0]
@@ -756,7 +756,7 @@ func _test_release_victory_layout() -> void:
 				runner.add_child(screen)
 				await frames(4)
 				var teaser := screen._rows.back() as Label
-				var notices := {"zh": "本版本收錄到這裡，進度已保存。", "en": "This edition ends here. Your progress is saved.",
+				var notices := {"zh": "故事目前只做到這裡，進度已經存好了。", "en": "This edition ends here. Your progress is saved.",
 					"ja": "このエディションはここまでです。進行状況を保存しました。"}
 				var separator := " " if locale == "en" else "　"
 				var expected := str(Story.chapter_info(chapter_id).get("teaser", "")) + separator + str(notices[locale])
@@ -894,7 +894,7 @@ func _test_side_portrait() -> void:
 func _test_overwrite_prompt_language() -> void:
 	var previous_language := Story.language
 	for entry: Array in [
-		["zh", "保留原進度", "覆寫並出發", "返回難度選擇，保留原存檔。"],
+		["zh", "留著原本的進度", "蓋掉，重新開始", "回去選難度，存檔不變。"],
 		["ja", "現在のセーブを保持", "上書きして開始", "セーブを保持して難易度選択に戻ります。"],
 		["en", "Keep save", "Replace and start", "Return to difficulty selection and keep your save."],
 	]:

@@ -63,7 +63,7 @@ func _ready() -> void:
 	layout.add_child(tabs)
 	var group := ButtonGroup.new()
 	var tab_copy := [
-		[ReplayPage.copy("敗北紀錄", "敗北の記録", "Defeats"), ReplayPage.copy("每種倒下的方式和躲開它的辦法。", "やられ方ごとの対策。", "Each way you went down, and how to avoid it.")],
+		[ReplayPage.copy("死法紀錄", "敗北の記録", "Defeats"), ReplayPage.copy("你死過的方式，還有怎麼躲。", "やられ方ごとの対策。", "Each way you went down, and how to avoid it.")],
 		[ReplayPage.copy("回顧", "回想", "Memories"), ReplayPage.copy("重看看過的過場。", "見たムービーをもう一度見る。", "Rewatch cutscenes you have seen.")],
 	]
 	for entry: Array in tab_copy:
@@ -279,12 +279,12 @@ func _show_detail(card: Dictionary) -> void:
 		_detail_hint.text = ReplayPage.copy("攻略　%s", "攻略　%s", "Tip   %s") % hint if not hint.is_empty() else ""
 	else:
 		_detail_title.text = "？？？"
-		_detail_text.text = ReplayPage.copy("尚未解鎖。", "未解放。", "Locked.")
+		_detail_text.text = ReplayPage.copy("還沒解鎖。", "未解放。", "Locked.")
 		_detail_hint.text = _unlock_hint()
 
 
 func _unlock_hint() -> String:
-	return ReplayPage.copy("被這招打倒一次後解鎖。", "この敗因で一度倒れると解放されます。", "Unlocks the first time this defeats you.")
+	return ReplayPage.copy("被這招打死一次解鎖。", "この敗因で一度倒れると解放されます。", "Unlocks the first time this defeats you.")
 
 
 func _unhandled_input(event: InputEvent) -> void:

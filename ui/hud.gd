@@ -21,10 +21,10 @@ const HUD_TEXT := {
 		"quick_controls": "{pause} 開啟操作說明",
 		"vehicle_gauge": "機甲",
 		"full_controls": "移動 {move_left}/{move_right}　跳 {jump}　射擊 {shoot}　格擋 {block}　衝刺 {dash}　近戰／終結 {melee}　換彈 {reload}　換武器 {weapon_next}／1～4　搭乘 {interact}　背包 {inventory}　暫停 {pause}",
-		 "lives": "殘機 ×%d", "lives_help": "殘機用完會從關卡開頭重來",
-		"items_help": "按 {inventory} 開啟背包來使用消耗品。",
-		"quick_item_help": "按 {use_item} 使用快速道具，其餘在背包使用。",
-		"cyber_help": "就緒時按 {ability}，電量隨時間與擊敗敵人回復。",
+		 "lives": "剩 %d 條命", "lives_help": "命用完要從這一區開頭重來",
+		"items_help": "按 {inventory} 打開背包，用消耗品。",
+		"quick_item_help": "按 {use_item} 用快速道具，其他的到背包裡用。",
+		"cyber_help": "充滿了按 {ability}，放著或打倒敵人都會充電。",
 	},
 	"ja": {
 		"quick_controls": "{pause} 操作ガイド",
@@ -48,10 +48,10 @@ const HUD_TEXT := {
 ## 按住與連按的規則（NE-229），一行一件事；設定的「按鍵」「手把」分頁顯示，按鍵名稱跟著目前裝置與改鍵。
 ## 放開跳躍會截短跳躍，射擊與格擋能持續按住，近戰與衝刺有輸入緩衝（data/feel/input.json）。
 const HOLD_RULES: Array[String] = [
-	"按住 {jump} 跳得更高，提早放開就跳得低。",
+	"{jump} 按久一點跳得高，早點放開跳得低。",
 	"按住 {move_down}，用 {move_left}／{move_right} 蹲行。",
-	"按住 {shoot} 連射。按住 {block} 維持正面格擋。",
-	"出招中先按 {melee} 會接下一段；衝刺快冷卻完時先按 {dash} 會排隊。",
+	"按住 {shoot} 連射，按住 {block} 擋住正面。",
+	"出招時按 {melee} 會接下一招。衝刺快好的時候，可以先按 {dash}。",
 ]
 
 const HOLD_RULE_TRANSLATIONS := {

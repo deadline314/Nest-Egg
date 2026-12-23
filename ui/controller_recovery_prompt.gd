@@ -28,7 +28,7 @@ func _ready() -> void:
 	var panel := UiPanel.new(copy("遊戲已暫停", "ゲームは一時停止中です", "Game paused"), UiStyle.color(&"accent"))
 	panel.custom_minimum_size.x = 380
 	center.add_child(panel)
-	_title = UiKit.heavy(UiKit.label(copy("手把已斷線", "接続が切れました", "Controller disconnected"), UiKit.FS_TITLE, UiStyle.color(&"ink"))) as Label
+	_title = UiKit.heavy(UiKit.label(copy("手把斷線了", "接続が切れました", "Controller disconnected"), UiKit.FS_TITLE, UiStyle.color(&"ink"))) as Label
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.body.add_child(_title)
 	_message = UiKit.label(copy("重新接上手把，或改用鍵盤與滑鼠。", "コントローラーを再接続するか、キーボードとマウスを使ってください。", "Reconnect your controller, or use keyboard and mouse."), UiKit.FS_BODY)
@@ -59,7 +59,7 @@ func _focus_resume() -> void:
 
 func set_connected(connected: bool) -> void:
 	_controller_available = connected
-	_title.text = copy("手把可用", "コントローラーを使えます", "Controller available") if connected else copy("手把已斷線", "接続が切れました", "Controller disconnected")
+	_title.text = copy("手把可用", "コントローラーを使えます", "Controller available") if connected else copy("手把斷線了", "接続が切れました", "Controller disconnected")
 	_message.visible = not connected
 	_refresh_legend()
 
@@ -70,7 +70,7 @@ func _refresh_legend() -> void:
 		var pad := InputBindings.joy_label(&"ui_accept")
 		_legend.text = copy("%s 或 %s 繼續", "%s または %s で再開", "%s or %s to continue") % [pad, keyboard]
 	else:
-		_legend.text = copy("%s 確認後繼續", "%s で再開", "%s to continue") % keyboard
+		_legend.text = copy("按 %s 繼續", "%s で再開", "%s to continue") % keyboard
 
 
 func _on_device_changed(_gamepad: bool, _device: int) -> void:

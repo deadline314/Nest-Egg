@@ -150,7 +150,7 @@ func _test_font_switch_keeps_shaped_glyphs_alive() -> void:
 ## 短標題用像素字；整句當標題時用加粗的內文字。
 func _test_small_heavy_text() -> void:
 	var title := UiKit.screen_title("暫停")
-	var heading := UiKit.heavy(UiKit.heading("重新開始區域"))
+	var heading := UiKit.heavy(UiKit.heading("從這一區開頭重來"))
 	var sentence := UiKit.heavy(UiKit.label("轉床費用是 600 信用點。", UiKit.FS_TITLE))
 	check(title.get_theme_font(&"font") != UiStyle.strong_font() and heading.get_theme_font(&"font") != UiStyle.strong_font()
 		and sentence.get_theme_font(&"font") == UiStyle.strong_font(), "screen titles use the pixel face, sentences the bold body face")

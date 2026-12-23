@@ -129,12 +129,12 @@ const RESERVED_CODES: Array[int] = [KEY_ESCAPE, KEY_1, KEY_2, KEY_3, KEY_4, KEY_
 
 const BINDING_MESSAGES := {
 	"zh": {
-		"key_invalid": "這個鍵位無法綁定。",
-		"key_reserved": "Esc、數字鍵 1～4 與部分 F 鍵保留給系統。",
-		"key_only": "這是「%s」唯一的鍵位。請換一個鍵。",
-		"pad_invalid": "這個手把按鈕無法綁定。",
-		"pad_required": "「%s」必須保留一個手把按鈕。",
-		"pad_only": "這是「%s」唯一的手把按鈕。請換一個按鈕。",
+		"key_invalid": "這個鍵不能用。",
+		"key_reserved": "Esc、數字鍵 1～4 和部分 F 鍵不能改。",
+		"key_only": "「%s」只剩這個鍵了，請換別的。",
+		"pad_invalid": "這個手把按鈕不能用。",
+		"pad_required": "「%s」至少要有一個手把按鈕。",
+		"pad_only": "「%s」只剩這個按鈕了，請換別的。",
 	},
 	"ja": {
 		"key_invalid": "このキーは割り当てられません。",
@@ -224,7 +224,7 @@ const DISCONNECT_NOTICE: Dictionary[String, String] = {
 	"en": "Controller disconnected. Use keyboard.",
 	"ja": "接続切れ。キーボードで操作。",
 }
-const DISCONNECT_NOTICE_ZH := "手把已斷線，請改用鍵盤。"
+const DISCONNECT_NOTICE_ZH := "手把斷線了，請先用鍵盤。"
 const DISCONNECT_NOTICE_SECONDS := 2.2
 
 var _disconnect_token := 0

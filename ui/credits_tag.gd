@@ -5,7 +5,7 @@ extends Control
 const SIZE := Vector2(110, 16)
 const COUNT_TIME := 0.45
 const FLASH_TIME := 0.25
-const DEFAULT_HELP := "撿拾或擊敗敵人取得信用點，用來改裝武器。"
+const DEFAULT_HELP := "打倒敵人會掉信用點，可以拿來改裝武器。"
 const HELP: Dictionary[String, String] = {
 	"ja": "拾うか敵を倒してクレジットを獲得し、武器を改造できます。",
 	"en": "Collect or earn credits from enemies to upgrade weapons.",
