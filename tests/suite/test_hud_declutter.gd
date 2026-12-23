@@ -17,6 +17,7 @@ func run() -> void:
 	await _test_street_budget()
 	_test_text_priority()
 	await _test_text_priority_in_play()
+	await _test_notices_stop_outside_tree()
 	Settings.set_hud_density(previous)
 	HudRules.combat_override = -1
 
@@ -259,6 +260,23 @@ func _test_text_priority_in_play() -> void:
 	var world := banner.get_viewport().get_canvas_transform().affine_inverse() * Rect2(banner.position, banner.size)
 	check(banner.is_speaking() and not world.intersects(caller.prompt_obstacle_rect()), "a banner moves off somebody's head (%s, %s)" % [world, caller.prompt_obstacle_rect()])
 	Story.auto_skip = skipping
+	await end_level(level)
+
+
+## 換區時舊的 HUD 已經離開場景樹但還活著：不再接收公告，也不計算位置；放回來後照常。
+func _test_notices_stop_outside_tree() -> void:
+	var level := await start_level(PropsSuite.level_data())
+	var hud := level.hud
+	var parent := hud.get_parent()
+	EventBus.challenge_notice_requested.emit("排隊中的挑戰")
+	check(not hud._notices.is_empty(), "a challenge waits in the queue")
+	parent.remove_child(hud)
+	EventBus.toast_requested.emit("離開後的公告")
+	EventBus.challenge_notice_requested.emit("離開後的挑戰")
+	check(hud._notices.is_empty() and hud.toast_banner.shown_text() != "離開後的公告", "a HUD outside the tree drops its queue and hears no notices")
+	parent.add_child(hud)
+	EventBus.toast_requested.emit("回來後的公告")
+	check(hud.toast_banner.shown_text() == "回來後的公告", "back in the tree it shows notices again")
 	await end_level(level)
 
 

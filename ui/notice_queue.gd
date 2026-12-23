@@ -18,6 +18,11 @@ func remove(text: String) -> void:
 		TextTraffic.release(self)
 
 
+func clear() -> void:
+	_waiting.clear()
+	TextTraffic.release(self)
+
+
 func is_empty() -> bool:
 	return _waiting.is_empty()
 

@@ -106,6 +106,13 @@ var _hint_caps: Array[PanelContainer] = []
 var _fades: Array[Array] = []
 ## 還在等的橫幅文字，與橫幅目前該在的高度（NE-591）。
 var _notices := NoticeQueue.new()
+## 通知的來源與接收的函式；進出場景樹時一起接上、斷開。
+var _notice_links: Array[Array] = [
+	[EventBus.toast_requested, show_toast],
+	[EventBus.challenge_notice_requested, show_toast.bind(TextTraffic.Voice.CHALLENGE)],
+	[EventBus.pickup_notice_requested, _show_pickup_notice],
+	[EventBus.toast_dismiss_requested, _dismiss_toast],
+]
 var _toast_y := TOAST_HOME.y
 var _toast_obstacles: Array[Rect2] = []
 var _loadout_signature := ""
@@ -240,11 +247,7 @@ func _ready() -> void:
 	EventBus.boss_defeated.connect(_on_boss_defeated)
 	EventBus.boss_bar_closed.connect(boss_bar.close)
 	EventBus.boss_cells_changed.connect(boss_bar.set_cells)
-	EventBus.toast_requested.connect(show_toast)
-	EventBus.challenge_notice_requested.connect(show_toast.bind(TextTraffic.Voice.CHALLENGE))
-	EventBus.pickup_notice_requested.connect(_show_pickup_notice)
 	EventBus.weapon_acquired.connect(weapon_bar.announce)
-	EventBus.toast_dismiss_requested.connect(_dismiss_toast)
 	EventBus.lives_changed.connect(_on_lives_changed)
 	# 剛打中敵人、剛受傷也算交戰（HudRules.hud_combat），非戰鬥資訊先讓位。
 	EventBus.hit_confirmed.connect(func(_at: Vector2, _killed: bool) -> void: HudRules.note_combat())
@@ -548,8 +551,17 @@ func _render_hint() -> void:
 	_controls.text = instruction.strip_edges()
 
 
+## 通知只在 HUD 在場景樹裡時接收：換區時舊的 HUD 已經拿下來，但還活著，這時的公告由新的 HUD 顯示。
+func _enter_tree() -> void:
+	for link in _notice_links:
+		(link[0] as Signal).connect(link[1])
+
+
 func _exit_tree() -> void:
 	_detach_hint_owner()
+	for link in _notice_links:
+		(link[0] as Signal).disconnect(link[1])
+	_notices.clear()
 
 
 func _on_framing_safe_rect(rect: Rect2) -> void:
