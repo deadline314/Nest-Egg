@@ -28,7 +28,7 @@ PAPERS_POS, TAG_POS, TAG_ON_PAPERS = [240, TABLE_Y], [243, TABLE_Y], [242.4, TAB
 PAPERS_SCALE, TAG_SCALE = 0.165, 0.118       # 約 0.14、0.065 個身高
 PAPERS_TOP, TAG_TOP = [44, 14], [32, 14]     # 手拿著的地方（貼圖像素）
 TABLE_EDGE = [223.0, TABLE_TOP]              # 彎腰時空著的手撐的地方
-PAPERS_NEAR = [PAPERS_POS[0] - 3.5, TABLE_Y - 4]  # 紙平放時靠她這一側的邊
+PAPERS_PIVOT = [48, 84]
 PAPERS_FLAT_EDGE = [27, 66]                  # 紙平放時靠她這一側的邊（貼圖像素）
 PAPERS_HUG = [13, -69.5]                       # 站定後另一隻手托著紙的下緣
 PAPERS_HOLD = [17, -82]                      # 抱在胸前（相對她的腳底）
@@ -48,7 +48,7 @@ STAGES_ART = "res://art/environment/stages/"
 STAGE = kitchen_stage(STAGE_ID, (
     *KITCHEN.layers(chairs=()), *KITCHEN.kettle(),
     dict(kind="sprite", id=PAPERS, path="res://art/items/world/document.png", pos=list(PAPERS_POS), scale=PAPERS_SCALE,
-         source_width=96, filter="linear", depth="front", pivot=[48, 84], visible=False, modulate="#c7b795",
+         source_width=96, filter="linear", depth="front", pivot=PAPERS_PIVOT, visible=False, modulate="#c7b795",
          states={"flat": {"path": STAGES_ART + "ch4_homecoming_ledger_flat.png"}}, support="凜手上；放下時平放在餐桌上"),
     dict(kind="sprite", id=TAG, path=STAGES_ART + "ch4_homecoming_tag.png", pos=list(TAG_POS), scale=TAG_SCALE,
          source_width=64, filter="linear", depth="front", pivot=[32, 98],
@@ -65,11 +65,11 @@ def reach(who, to, time=0.4, hand="front", prop=None, actor_space=False, angle=D
     return step
 
 
-def paper(to, time=0.4, prop=None, actor_space=False, wait_for=True):
-    """凜的遠側手捏著帳本的上緣：手指蓋住紙邊，紙垂在手的後面。"""
+def paper(to, time=0.4, prop=None, actor_space=False, wait_for=True, via=False):
+    """凜的遠側手捏著帳本的上緣：手指蓋住紙邊，紙垂在手的後面。via 是只經過這一點，手先不合。"""
     step = reach("rin", to, time=time, hand="back", prop=prop, actor_space=actor_space, wait_for=wait_for)
     del step["contact"]
-    return dict(step, grip=True)
+    return dict(step, grip=True, **({"via": True} if via else {}))
 
 
 def lean_on_table(wait_for=False):
@@ -83,6 +83,20 @@ def let_go(who, hand="front", time=0.3, wait_for=True):
 
 def hold(prop, who, hand, point):
     return dict(do="prop_hold", id=prop, actor=who, hand=hand, point=point, follow_rotation=False)
+
+
+def papers_spot(point, at=PAPERS_POS):
+    """紙放在 at 時，紙上 point（貼圖像素）落在舞台的哪裡。"""
+    return [round(at[i] + (point[i] - PAPERS_PIVOT[i]) * PAPERS_SCALE, 2) for i in (0, 1)]
+
+
+FLAT_IN_HAND = [round(PAPERS_POS[i] + (PAPERS_TOP[i] - PAPERS_FLAT_EDGE[i]) * PAPERS_SCALE, 2) for i in (0, 1)]  # 直拿的手改捏平放的邊時，紙在哪裡
+
+
+def swap_grip(state, at, point):
+    """手不動，紙在手裡換成平的或直的，改捏 point。"""
+    return [dict(do="prop_release", id=PAPERS), dict(do="prop", id=PAPERS, state=state), dict(do="prop_move", id=PAPERS, to=at, time=0),
+            hold(PAPERS, "rin", "back", point)]
 
 
 def put_down(prop, to):
@@ -134,10 +148,11 @@ def homecoming(say):
         move("rin", RIN_X, FLOOR, t=0.5),
         paper([PAPERS_POS[0] - 6, 228], time=0.45, wait_for=False),
         bend("rin", "餐桌只到大腿，彎腰把帳本放下。"), wait(0.3), lean_on_table(), wait(0.2),
-        paper([PAPERS_POS[0] - 0.7, PAPERS_POS[1] - 11.6], time=0.5), *put_down(PAPERS, PAPERS_POS), paper(PAPERS_NEAR, time=0.18),
+        # 紙的下緣碰到桌面就放平，一路捏著邊貼到桌上；手要離開時才鬆開
+        paper(papers_spot(PAPERS_TOP), time=0.5), *swap_grip("flat", FLAT_IN_HAND, PAPERS_FLAT_EDGE), paper(papers_spot(PAPERS_FLAT_EDGE), time=0.25),
         dict(do="prop_move", id=TAG, to=TAG_ON_PAPERS, time=0.12), sfx("foley_paper", -18),
         # 兩隻手跟著起身才離開桌面，先放手的話會垂到桌子前面
-        pose("rin", "idle"), wait(0.25), let_go("rin", hand="back", time=0.4, wait_for=False), let_go("rin", time=0.35, wait_for=False),
+        pose("rin", "idle"), wait(0.25), dict(do="prop_release", id=PAPERS), let_go("rin", hand="back", time=0.4, wait_for=False), let_go("rin", time=0.35, wait_for=False),
         wait(0.7),
         say("rin", "……鷺沒回來。"),
         wait(1.6),
@@ -152,14 +167,12 @@ def homecoming(say):
         move("old_k", K_STOVE_X, FLOOR, t=4.6, wait_for=False),
         # 他還在往爐子走，她就把帳本從標籤底下抽回來，抱在懷裡，沒有坐下
         wait(2.4),
-        paper([PAPERS_POS[0] - 6, 231], time=0.55, wait_for=False),  # 手跟著身體一起下去，不會先垂到桌面下
+        paper([PAPERS_POS[0] - 6, 235], time=0.4, wait_for=False, via=True),  # 先伸平到帳本上方，身體跟著彎，再一次落下去捏
         bend("rin", "彎腰拿回桌上的帳本。"), wait(0.3), lean_on_table(), wait(0.25),
         # 先捏住邊平平地提起來，離桌一個紙高時才垂成直的
         paper(PAPERS_FLAT_EDGE, time=0.3, prop=PAPERS), hold(PAPERS, "rin", "back", PAPERS_FLAT_EDGE),
         dict(do="prop_move", id=TAG, to=TAG_POS, time=0.15), sfx("foley_paper", -20),
-        paper([PAPERS_POS[0] + (PAPERS_TOP[0] - 48) * PAPERS_SCALE, PAPERS_POS[1] + (PAPERS_TOP[1] - 84) * PAPERS_SCALE], time=0.25),
-        dict(do="prop_release", id=PAPERS), dict(do="prop", id=PAPERS, state="default"), dict(do="prop_move", id=PAPERS, to=PAPERS_POS, time=0),
-        hold(PAPERS, "rin", "back", PAPERS_TOP),  # 手已經在那個點上，不用再伸一次
+        paper(papers_spot(PAPERS_TOP), time=0.25), *swap_grip("default", PAPERS_POS, PAPERS_TOP),
         paper([PAPERS_POS[0], 226], time=0.2), let_go("rin", time=0.35, wait_for=False),
         pose("rin", "idle"), paper(PAPERS_HOLD, time=0.6, actor_space=True),
         reach("rin", PAPERS_HUG, time=0.5, actor_space=True, angle=-0.4, wait_for=False),

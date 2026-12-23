@@ -250,6 +250,8 @@ func set_hand_target(step: Dictionary, binding: StagePropBinding = null) -> bool
 		contact = rig.hand_source_point(StringName(step["hand"]), Vector2(step["contact"][0], step["contact"][1]))
 		if not (contact as Vector2).is_finite():
 			return false
+	elif grip and not step.get("release", false):
+		contact = rig.closed_grip_offset(StringName(step["hand"]))  # 手還張著就照握住時的位置伸過去，合起來時手腕不動
 	reach.configure(resolved, position)
 	if not step.get("release", false):
 		reach.set_contact_offset(contact)

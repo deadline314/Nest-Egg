@@ -92,6 +92,8 @@ static func run(s: TestSuite) -> void:
 					s.check(is_equal_approx(slot.weight, 0.5), label + " releasing preserves its previous coordinate space while fading out")
 					actor._process(0.175)
 					s.check(slot.weight == 0.0 and wrist.global_position.distance_to(stage.to_global(moved_target + Vector2(20, 0))) > 1.0, label + " release returns control to the original animation")
+					if pose == &"idle" and rig.has_hand_grip(hand):
+						_grip_timing_checks(s, actor, hand, wrist, stage_target, label)
 				var saved_scale := rig.scale
 				rig.scale = Vector2.ZERO
 				s.check(not rig.place_hand(&"front", Vector2.ZERO, 0.0), "%s rejects a singular world transform before affine inversion" % kind)
@@ -99,6 +101,38 @@ static func run(s: TestSuite) -> void:
 				s.check(not rig.place_hand(&"third", Vector2.ZERO, 0.0) and not rig.place_hand(&"front", Vector2.ZERO, 0.0, NAN), "%s rejects an unknown chain and a nonfinite blend weight" % kind)
 				actor.free()
 	stage.free()
+
+
+## 張著手伸過去，碰到才合；拿著移動不鬆；開始收手才張開。合起來那一格手腕不能跳。
+static func _grip_timing_checks(s: Variant, actor: CutsceneActor, hand: StringName, wrist: Node2D, at: Vector2, label: String) -> void:
+	var fist := func() -> bool:
+		return actor.rig.hand_grip_offset(StringName(wrist.name)) != Vector2.ZERO
+	var early := false
+	actor.set_hand_target({"hand": String(hand), "to": [at.x - 4.0, at.y - 4.0], "time": 0.1, "grip": true, "via": true})
+	for frame in 12:
+		actor._process(1.0 / 60.0)
+		early = early or fist.call()
+	actor.set_hand_target({"hand": String(hand), "to": [at.x, at.y], "time": 0.4, "grip": true})
+	for frame in 40:
+		actor._process(1.0 / 60.0)
+		early = early or fist.call()
+		if actor.hand_target_settled(hand):
+			break
+	s.check(not early and actor.hand_target_settled(hand), label + " the hand stays open all the way, past the point it only passes through, to the thing it is going to take")
+	var arrived := wrist.global_position
+	actor._process(1.0 / 60.0)
+	s.check(fist.call() and wrist.global_position.distance_to(arrived) < 1.0, label + " the hand closes on contact without moving the wrist")
+	actor.set_hand_target({"hand": String(hand), "to": [at.x + 3.0, at.y - 3.0], "time": 0.2, "grip": true})
+	var kept := true
+	for frame in 14:
+		actor._process(1.0 / 60.0)
+		kept = kept and fist.call()
+	s.check(kept, label + " the hand stays closed while it carries the thing")
+	actor.set_hand_target({"hand": String(hand), "release": true, "time": 0.2})
+	actor._process(1.0 / 60.0)
+	s.check(not fist.call(), label + " the hand opens as it lets go")
+	for frame in 14:
+		actor._process(1.0 / 60.0)
 
 
 ## 差一點搆不到時上身往前傾：沒開傾身就照舊拒絕，開了就真的碰到；太遠仍然拒絕，而且身體不動。

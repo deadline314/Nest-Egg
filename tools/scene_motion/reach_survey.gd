@@ -88,7 +88,7 @@ func _measure(id: StringName, steps: Array, player: CutscenePlayer) -> void:
 			var wrist := rad_to_deg(wrapf(actor.rig.bone(chain[2]).rotation - PI * 0.5, -PI, PI))
 			var key := "%s|%d" % [id, index]
 			var limits := SoftBody.tuning("arms", actor.rig.skin_id)
-			var excess := maxf(absf(wrist) - (_wrist_limit if _wrist_limit > 0.0 else float(limits["fist" if reach.gripping() and actor.rig.has_hand_grip(reach.hand) else "wrist"])), float(limits["elbow"]) - elbow)
+			var excess := maxf(absf(wrist) - (_wrist_limit if _wrist_limit > 0.0 else float(limits["fist" if reach.closing() and actor.rig.has_hand_grip(reach.hand) else "wrist"])), float(limits["elbow"]) - elbow)
 			var back := _lean_back(actor) if steps[index].get("space", "stage") != "carry" else 0.0
 			excess = maxf(excess, back - float(limits["lean_back"]))
 			var row: Dictionary = _found.get(key, {"scene": id, "step": index, "who": who, "hand": reach.hand, "pose": actor.pose, "wrist": 0.0, "elbow": 180.0, "back": 0.0, "excess": -INF, "missed": false, "space": steps[index].get("space", "stage")})

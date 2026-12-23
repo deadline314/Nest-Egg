@@ -5419,8 +5419,8 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      239.3,
-      231.85
+      239.34,
+      231.9
      ],
      "time": 0.5,
      "wait": true,
@@ -5440,20 +5440,31 @@
      "do": "prop_move",
      "id": "copied_ledger",
      "to": [
-      240,
-      243.45
+      242.81,
+      234.87
      ],
      "time": 0
+    },
+    {
+     "do": "prop_hold",
+     "id": "copied_ledger",
+     "actor": "rin",
+     "hand": "back",
+     "point": [
+      27,
+      66
+     ],
+     "follow_rotation": false
     },
     {
      "do": "reach",
      "id": "rin",
      "hand": "back",
      "to": [
-      236.5,
-      239.45
+      236.53,
+      240.48
      ],
-     "time": 0.18,
+     "time": 0.25,
      "wait": true,
      "angle": 1.63,
      "grip": true
@@ -5480,6 +5491,10 @@
     {
      "do": "wait",
      "time": 0.25
+    },
+    {
+     "do": "prop_release",
+     "id": "copied_ledger"
     },
     {
      "do": "reach",
@@ -5607,12 +5622,13 @@
      "hand": "back",
      "to": [
       234,
-      231
+      235
      ],
-     "time": 0.55,
+     "time": 0.4,
      "wait": false,
      "angle": 1.63,
-     "grip": true
+     "grip": true,
+     "via": true
     },
     {
      "do": "pose",
@@ -5691,7 +5707,7 @@
      "hand": "back",
      "to": [
       239.34,
-      231.89999999999998
+      231.9
      ],
      "time": 0.25,
      "wait": true,

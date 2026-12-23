@@ -346,6 +346,15 @@ func hand_grip_offset(hand: StringName) -> Vector2:
 	return Vector2.ZERO
 
 
+## 手握起來時的握點，不管現在是張著還是握著；沒有握持圖的手是零。
+func closed_grip_offset(which: StringName) -> Vector2:
+	var hand := &"hand_front" if which == &"front" else &"hand_back"
+	for entry in _hand_grips:
+		if entry["bone"] == hand:
+			return entry["offset"]
+	return Vector2.ZERO
+
+
 ## 握近戰武器的桿子時，桿子穿過拳頭的哪裡：握點加上部件的 shaft_offset（沒寫就是握點）。
 ## 後手的握點在虎口，是從下面托槍用的；握桿子照它放，整個拳頭會掛在桿子下面。
 func shaft_grip_offset(hand: StringName) -> Vector2:

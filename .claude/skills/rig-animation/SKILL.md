@@ -390,7 +390,7 @@ runtime原有limb_zone範圍0.05至0.6，可由來源spec經cut_layers登記到r
 - 手臂的父骨頭是鎖骨，不是 `chest`；要判斷手臂掛在上身，用祖先檢查。
 - `body_meshes()` 是骨盆、軀幹與長下襬，`limb_meshes()` 仍只有四肢。新的長外套、圍裙零件要登記在 `body_model.json` 的 `skirts`。
 - 手要拿的東西放在肩膀前方至少一個手掌遠。貼著身體或在肩膀後方時手肘會翹到背後；程式只能讓上身讓開一點，剩下的要改站位或道具位置。
-- 手腕與手肘有上限（`body_model.json` 的 `arms`），劇本的 `angle` 只是偏好。拿東西：握點放在靠身體那側的邊緣，凜一律握拳，要攤開手才寫 `"grip": false`；東西要轉就用 `prop_move` 的 `angle`，不要用手腕帶。站著往後仰超過 11 度就是東西離身體太近，往身前移；彎腰（`stoop`）只用在膝到大腿高的東西，和胸口一樣高就站著拿。改完過場跑 `ReachLimitsSuite`，再用 `reach_survey.tscn -- --out=<資料夾>` 拍近照逐張看。
+- 手腕與手肘有上限（`body_model.json` 的 `arms`），劇本的 `angle` 只是偏好。拿東西：握點放在靠身體那側的邊緣，凜張著手伸過去、碰到才握、收手才張開，要一直攤開手才寫 `"grip": false`；`prop_release` 放在收手的前一步；東西要轉就用 `prop_move` 的 `angle`，不要用手腕帶。站著往後仰超過 11 度就是東西離身體太近，往身前移；彎腰（`stoop`）只用在膝到大腿高的東西，和胸口一樣高就站著拿。改完過場跑 `ReachLimitsSuite`，再用 `reach_survey.tscn -- --out=<資料夾>` 拍近照逐張看。
 - 換姿勢時腳和手的目標都要平滑：抬腳用 `sin²`（`sin` 起步那格速度突跳），手放腿上用趨近，不要直接套 IK 結果（目標靠近肩膀時手肘會跳）。
 - 跪姿寫離地高度（`hip_height`、`ankle_height`），不要用 `sag` 硬壓；膝蓋與腳的厚度是角色資料 `npc.body.kneel` 的 `knee_radius`、`toe_lift`。單膝跪的後腳要寫 `ankle`，不然腳掌會在橫著的小腿後面踩平，像腳踝斷掉。
 - 有人從另一個人身邊走過時，讓前面那個人的地板線往鏡頭近一點（`move` 的 y 加大、`ground_follows`、圖層較前），並把鏡頭中心往下移，不然腳會被對話框擋到。

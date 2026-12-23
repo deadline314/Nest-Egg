@@ -28,13 +28,14 @@ var _lean_share := 1.0  ## 上身可以讓開多少：摸自己時不讓，頭�
 var _contact_offset: Variant = null
 var _follow_rotation := false
 var _grip := false
+var _via := false  ## 只是經過這一點，到了也不合手
+var _shut := false  ## 手指已經合起來：碰到東西那一刻才合，收手那一刻張開
 var _published := false
 ## 提著東西（space: carry）：手垂在身側、跟著肩膀走，不是舞台上的定點（NE-585）。
 var _carry := false
 var _was_carry := false
 var _load := 0.0
 var _slip := 0.0  ## 翻面那一格手還在原來那一側，慢慢盪到新的一側
-const GRIP_AT := 0.75
 const DEFAULT_LOAD := 0.4
 const SLIP_SPEED := 9.0
 
@@ -50,6 +51,8 @@ static func problem(step: Dictionary) -> String:
 		return "reach release must be boolean"
 	if step.has("wait") and not step["wait"] is bool:
 		return "reach wait must be boolean"
+	if step.has("via") and not step["via"] is bool:
+		return "reach via must be boolean"
 	if step.has("grip"):
 		if not step["grip"] is bool:
 			return "reach grip must be boolean"
@@ -117,6 +120,8 @@ func configure(step: Dictionary, actor_position := Vector2.ZERO) -> void:
 	_wanted = 0.0 if step.get("release", false) else 1.0
 	if _wanted > 0.0:
 		_grip = bool(step.get("grip", _grip if weight > 0.0 else false))
+		_via = bool(step.get("via", false))
+		_shut = _shut and _grip and weight > 0.0  # 已經握著的，拿去別的地方途中不鬆手
 		var previous_stage_point := target + actor_position if _actor_space else target
 		_actor_space = _carry or step.get("space", "stage") == "actor"
 		_to_target = previous_stage_point - actor_position if _carry else Vector2(step["to"][0], step["to"][1])
@@ -128,6 +133,7 @@ func configure(step: Dictionary, actor_position := Vector2.ZERO) -> void:
 		angle = _from_angle
 	else:
 		# 路徑走到一半就收手時，從當下接觸點放開，不能繼續追尚未到達的目標。
+		_shut = false
 		_from_target = target
 		_to_target = target
 		_from_angle = angle
@@ -138,6 +144,7 @@ func configure(step: Dictionary, actor_position := Vector2.ZERO) -> void:
 		weight = _wanted
 		target = _to_target
 		angle = _to_angle
+		_shut = _shut or (closing() and not _via)
 
 
 func apply(actor: CutsceneActor, delta: float) -> void:
@@ -174,6 +181,7 @@ func apply(actor: CutsceneActor, delta: float) -> void:
 		target += actor.body_ride(hand)
 	angle = lerp_angle(_from_angle, _to_angle, progress)
 	weight = move_toward(weight, _wanted, delta / maxf(_duration, 0.0001))
+	_shut = _shut or (closing() and settled() and not _via)
 	if weight <= 0.0:
 		_published = true
 		return
@@ -254,9 +262,9 @@ func closing() -> bool:
 	return _grip and _wanted > 0.0
 
 
-## 手快碰到東西才收指，放開的那一刻就張開；不會握著空拳伸過去、收回來。
+## 張著手伸過去，碰到東西才合起來，放開的那一刻就張開；不會握著空拳伸過去、收回來。
 func gripping() -> bool:
-	return closing() and weight >= GRIP_AT
+	return _shut
 
 
 func settled() -> bool:
