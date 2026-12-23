@@ -8,6 +8,7 @@ const SPEC := "res://data/meal_round/clinic.json"
 
 func run() -> void:
 	_test_data()
+	await _test_feet_when_she_stops()
 	await _test_greedy_round()
 	await _test_careful_round()
 	await _test_old_saves()
@@ -105,6 +106,35 @@ func _watch_scoop(level: Level, meal: MealRound, i: int, what: String) -> void:
 	check(elbow > 1.0, "%s: the elbow stays below the shoulder (%.1f)" % [what, elbow])
 	check(rim < 3.0, "%s: the other hand holds the pot (%.1f)" % [what, rim])
 	check(moved < 3.0, "%s: the hand never jumps (%.1f px in one frame)" % [what, moved])
+
+
+## 推車時跨步，停下來 0.3 秒之後兩腳收到肩膀底下；放開推車才回到平常的站距。
+func _test_feet_when_she_stops() -> void:
+	_begin()
+	var level := await _open()
+	var meal := await _start(level)
+	var rig: CharacterRig = (level.player._visual as PlayerVisual).rig
+	var shoulders := rig.bone(&"arm_front_upper").global_position.distance_to(rig.bone(&"arm_back_upper").global_position)
+	var apart := func() -> float: return absf(rig.bone(&"foot_front").global_position.x - rig.bone(&"foot_back").global_position.x)
+	var stride := 0.0
+	for turn in 2:
+		var key: StringName = &"move_right" if turn == 0 else &"move_left"
+		Input.action_press(key)
+		for n in 50:
+			await frames(1)
+			stride = maxf(stride, apart.call())
+		Input.action_release(key)
+		for n in 60:
+			await frames(1)
+			if absf(level.player.velocity.x) < 1.0:
+				break
+		await frames(18)
+		check(apart.call() <= shoulders * 1.3, "stopping brings her feet under her shoulders (%.1f apart, shoulders %.1f)" % [apart.call(), shoulders])
+	check(stride > shoulders * 2.0, "pushing the cart is a real stride (%.1f)" % stride)
+	meal.let_go()
+	await frames(40)
+	check(apart.call() > shoulders * 1.3, "away from the cart she stands as before (%.1f)" % apart.call())
+	await end_level(level)
 
 
 func _start(level: Level) -> MealRound:

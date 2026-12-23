@@ -27,13 +27,15 @@ const HANDS_STAY := 0.5
 ## 勺子的動作：[第幾成, 勺尖離鍋面或碗口多遠 x, y, 柄往後上方抬幾度, 勺口往前倒多少, 0 在鍋裡～1 在碗上]。
 ## 在鍋裡柄是直的、手在鍋的上方；到碗邊柄放平，手才不會高過下巴。
 const GIVE := [[0.0, -2.5, 0.6, 72.0, 0.5, 0.0], [0.13, -0.6, 1.8, 63.0, 0.3, 0.0], [0.25, -0.6, -2.0, 42.0, 0.0, 0.0],
-	[0.45, -3.8, -3.0, 5.0, 0.0, 1.0], [0.53, -2.8, -2.8, 3.0, 0.1, 1.0], [0.66, -2.4, -2.8, 4.0, 1.25, 1.0],
-	[0.76, -3.6, -2.6, 8.0, 0.4, 1.0], [1.0, -2.5, 0.6, 72.0, 0.5, 0.0]]
-const TAKE_BACK := [[0.0, -2.5, 0.6, 72.0, 0.5, 0.0], [0.15, -1.0, -2.6, 48.0, 0.4, 0.0], [0.32, -2.6, -1.4, 7.0, 0.3, 1.0], [0.44, -2.2, 0.6, 9.0, 0.45, 1.0],
-	[0.56, -1.8, -1.2, 5.0, 0.0, 1.0], [0.76, -1.0, -3.4, 44.0, 0.1, 0.0], [0.87, -0.5, -3.0, 50.0, 1.2, 0.0], [1.0, -2.5, 0.6, 72.0, 0.5, 0.0]]
+	[0.45, -2.7, -2.4, 5.0, 0.0, 1.0], [0.53, -1.7, -2.2, 3.0, 0.1, 1.0], [0.66, -1.2, -2.2, 4.0, 1.25, 1.0],
+	[0.76, -2.4, -2.1, 8.0, 0.4, 1.0], [1.0, -2.5, 0.6, 72.0, 0.5, 0.0]]
+const TAKE_BACK := [[0.0, -2.5, 0.6, 72.0, 0.5, 0.0], [0.15, -1.0, -2.6, 48.0, 0.4, 0.0], [0.32, -1.6, -1.2, 7.0, 0.3, 1.0], [0.44, -0.8, 0.4, 9.0, 0.45, 1.0],
+	[0.56, -1.2, -1.6, 5.0, 0.0, 1.0], [0.76, -1.0, -3.4, 44.0, 0.1, 0.0], [0.87, -0.5, -3.0, 50.0, 1.2, 0.0], [1.0, -2.5, 0.6, 72.0, 0.5, 0.0]]
 const SCRAPE := [[0.0, -2.5, 0.6, 72.0, 0.5, 0.0], [0.16, 0.4, 4.6, 62.0, 0.2, 0.0], [0.32, -3.5, 5.0, 76.0, 0.5, 0.0], [0.46, 0.8, 4.8, 60.0, 0.2, 0.0],
 	[0.62, -2.0, -3.0, 34.0, 0.0, 0.0], [0.82, -2.0, -3.4, 30.0, 0.55, 0.0], [1.0, -2.5, 0.6, 72.0, 0.5, 0.0]]
 const LADLE := 9.5
+## 勺口的半徑：碗口的一半多一點，舀得進碗裡。
+const CUP := 1.25
 ## 離開窗口多久、下一盞燈才亮。
 const NEXT_LAMP := 0.7
 ## 窗口在她前面這個範圍內就搆得到；停下來會自己把車推到剛好的距離（鍋在前，碗在鍋的正上方）。
@@ -54,7 +56,7 @@ const CHORE_SECONDS := 3.2
 const CHORE_REST := 0.7
 const NURSE_AT := 15.0
 ## 遞碗時手扶在碗的哪裡（從碗口算）。
-const HANDED_AT := Vector2(-6.5, 3.0)
+const HANDED_AT := Vector2(-3.2, 1.6)
 const POT_SIZE := Vector2(17.0, 13.0)
 ## 鍋底坐進檯面的圍邊裡。
 const POT_AT := Vector2(-3.0, 1.1)
@@ -263,6 +265,7 @@ func _grip_ready() -> bool:
 func take() -> void:
 	held = true
 	player.pushing_cart = true
+	_stand_close(true)
 	player.load_scale = LOAD
 	player.global_position.x = clampf(_cart_x - float(_spec["cart"]["ahead"]), player.global_position.x - 6.0, player.global_position.x + 6.0)
 	_last_x = player.global_position.x
@@ -270,6 +273,13 @@ func take() -> void:
 	if bowls.is_empty() and windows[0].stage == MealWindow.Stage.DARK:
 		_say("taken")
 		_wait = NEXT_LAMP
+
+
+## 扶著推車停下來時兩腳收到肩膀底下，不是持槍的寬步。
+func _stand_close(on: bool) -> void:
+	var visual := player._visual as PlayerVisual
+	if visual != null:
+		visual._input.stand_close = on
 
 
 func let_go() -> void:
@@ -285,6 +295,7 @@ func let_go() -> void:
 		if visual != null:
 			visual._input.hand_grip_front = false
 		player.load_scale = 1.0
+		_stand_close(false)
 	if _camera != null:
 		_camera.release_presentation_focus(self)
 		_camera = null
@@ -357,7 +368,7 @@ func _help(delta: float) -> void:
 		_end_chore()
 	elif _chore == &"hand":
 		# 先捧出來一點，再推進去；手一直扶著碗邊
-		_chore_window.handed = 1.4 * smoothstep(0.4, 1.0, _chore_time) - 3.0 * smoothstep(1.3, 2.2, _chore_time)
+		_chore_window.handed = 0.9 * smoothstep(0.4, 1.0, _chore_time) - 1.8 * smoothstep(1.3, 2.2, _chore_time)
 		if _chore_time > 0.4:
 			_nurse_hand(&"front", _chore_window.bowl_mouth() + HANDED_AT, -0.2, 0.0)
 
@@ -705,13 +716,11 @@ func _draw_ladle() -> void:
 		open.append(mouth + Vector2(40.0, 40.0))
 	var cup := PackedVector2Array()
 	for i in 11:
-		cup.append(tip + (Vector2.from_angle(PI * i / 10.0) * Vector2(2.3, 2.1)).rotated(tilt))
-	for line: Array in [[1.5, STEEL.darkened(0.62)], [0.8, STEEL.darkened(0.05)]]:
+		cup.append(tip + (Vector2.from_angle(PI * i / 10.0) * Vector2(CUP, CUP * 0.92)).rotated(tilt))
+	for line: Array in [[1.2, STEEL.darkened(0.62)], [0.65, STEEL.darkened(0.05)]]:
 		for part in Geometry2D.intersect_polyline_with_polygon(PackedVector2Array([cup[10].lerp(tip, 0.2), end]), open):
 			_ladle.draw_polyline(part, line[1], line[0])   # 不柔邊：放大以後柔邊會糊成一片
 	for shape in Geometry2D.intersect_polygons(cup, open):
-		if Geometry2D.triangulate_polygon(shape).is_empty():
-			continue  # 只露出一條線那麼薄
 		if Geometry2D.triangulate_polygon(shape).is_empty():
 			continue  # 只露出一條線那麼薄
 		_ladle.draw_colored_polygon(shape, STEEL.darkened(0.35))
@@ -720,18 +729,18 @@ func _draw_ladle() -> void:
 	# 勺口：裝著粥是滿的，空的看得到裡面的暗處
 	var brim := PackedVector2Array()
 	for i in 14:
-		brim.append(tip + (Vector2.from_angle(TAU * i / 14.0) * Vector2(2.2, 0.75)).rotated(tilt))
+		brim.append(tip + (Vector2.from_angle(TAU * i / 14.0) * Vector2(CUP * 0.96, CUP * 0.33)).rotated(tilt))
 	for shape in Geometry2D.intersect_polygons(brim, open):
 		if not Geometry2D.triangulate_polygon(shape).is_empty():
 			_ladle.draw_colored_polygon(shape, PORRIDGE if _loaded() else STEEL.darkened(0.6))
 	for part in Geometry2D.intersect_polyline_with_polygon(cup, open):
-		_ladle.draw_polyline(part, STEEL.lightened(0.15), 0.45)
+		_ladle.draw_polyline(part, STEEL.lightened(0.15), 0.35)
 	if _loaded() and tilt > 0.5:
 		var over_bowl := float(pose[3]) > 0.5
-		var into := _scooping.bowl_mouth().y + 1.6 if over_bowl else minf(deep.y, mouth.y + 1.2)
-		_ladle.draw_line(cup[0], Vector2(cup[0].x + 0.3, into), PORRIDGE, 1.3, true)
+		var into := _scooping.bowl_mouth().y + 0.8 if over_bowl else minf(deep.y, mouth.y + 1.2)
+		_ladle.draw_line(cup[0], Vector2(cup[0].x + 0.3, into), PORRIDGE, 0.8, true)
 		if over_bowl:
-			_ladle.draw_circle(Vector2(cup[0].x + 0.3, into), 1.1, PORRIDGE)
+			_ladle.draw_circle(Vector2(cup[0].x + 0.3, into), 0.65, PORRIDGE)
 
 
 func _exit_tree() -> void:

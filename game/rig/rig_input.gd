@@ -29,6 +29,8 @@ var recoil_rise := 0.0
 var recoil_strain := 0.0
 ## 是否雙手持槍（後手扶護木）；false 時後手自然擺動或持盾。
 var two_handed := true
+## 站著時兩腳收到肩膀底下（平常站著做事），不用動作資料裡的站距（NE-588）。
+var stand_close := false
 ## 前手握著近戰武器的握把（武器由別的節點畫）：前手換成握拳的手，握點生效。
 var melee_grip := false
 ## Carry target relative to the leading shoulder, followed by weapon angle.

@@ -10,17 +10,19 @@ const FRAME := Vector2(37.0, 29.5)
 const HOLE := Rect2(0.146, 0.182, 0.704, 0.615)
 ## 小燈在窗框圖裡的位置（圖的比例）。
 const LAMP_AT := Vector2(0.491, 0.133)
-const HANDS_WIDTH := 27.0
-const BOWL_WIDTH := 9.5
+## 大小以凜的頭高（約 6.7）為準：手掌長約 0.7 個頭高，碗口寬約 0.7 個頭高。
+const BOWL_WIDTH := 4.9
+## 碗底離檯面中央多高：擱在窗台上面。
+const BOWL_REST := 1.5
 const LAMP_LIT := Color("ffcf87")
 const OPEN_SECONDS := 0.5
 
-## 每張手的圖裡，碗口在哪裡（圖的比例：中心、半徑）；沒有登記就用預設。
+## 每張手的圖裡，碗口在哪裡（圖的比例：中心、半徑）與整張圖畫多寬；沒有登記就用預設。
 const MOUTHS := {
-	"old": [Vector2(0.481, 0.7), Vector2(0.165, 0.265)],
-	"iv": [Vector2(0.498, 0.77), Vector2(0.145, 0.2)],
-	"young": [Vector2(0.503, 0.71), Vector2(0.145, 0.26)],
-	"bowl": [Vector2(0.497, 0.385), Vector2(0.43, 0.32)],
+	"old": [Vector2(0.481, 0.7), Vector2(0.165, 0.265), 12.6],
+	"iv": [Vector2(0.498, 0.77), Vector2(0.145, 0.2), 14.6],
+	"young": [Vector2(0.503, 0.71), Vector2(0.145, 0.26), 15.4],
+	"bowl": [Vector2(0.497, 0.385), Vector2(0.43, 0.32), BOWL_WIDTH],
 }
 
 static var _cache := {}
@@ -99,7 +101,7 @@ func _art_id() -> String:
 
 func _hands_size() -> Vector2:
 	var texture := art(_art_id() if is_empty_room() else "hands_" + _art_id())
-	var width := BOWL_WIDTH if is_empty_room() else HANDS_WIDTH
+	var width := float((MOUTHS.get(_art_id(), MOUTHS["bowl"]) as Array)[2])
 	return Vector2(width, width * texture.get_height() / texture.get_width()) if texture != null else Vector2(width, width * 0.7)
 
 
@@ -174,9 +176,9 @@ func _show() -> void:
 	_hands.visible = _out > 0.0
 	# 從暗處伸出來；粥倒進來時碗往下沉一點，收下之後捧近一些，不肯勻的人往回縮。
 	var ease_out := smoothstep(0.0, 1.0, _out)
-	var pulled := (1.6 if taken else 0.0) + _shake * 2.2
-	var sway := sin(_time * 1.3 + position.x) * 0.25
-	_hands.position = Vector2(sin(_shake * 18.0) * _shake * 0.9, -_hands_size().y * 0.5 + 1.2 + sway - (1.0 - ease_out) * 7.0 - pulled + _reach * 0.7 + handed)
+	var pulled := (0.8 if taken else 0.0) + _shake * 1.4
+	var sway := sin(_time * 1.3 + position.x) * 0.15
+	_hands.position = Vector2(sin(_shake * 18.0) * _shake * 0.6, -_hands_size().y * 0.5 - BOWL_REST + sway - (1.0 - ease_out) * 5.0 - pulled + _reach * 0.4 + handed)
 	_hands.modulate = Color(0.12, 0.13, 0.17).lerp(Color.WHITE, ease_out * (0.86 if taken else 1.0))
 	queue_redraw()
 	_front.queue_redraw()
@@ -209,10 +211,7 @@ func _draw_lamp() -> void:
 		_lamp.draw_circle(Vector2.ZERO, 1.7, Color("15181d"))
 		_lamp.draw_circle(Vector2.ZERO, 1.2, Color("3a342c"))
 		return
-	for i in 20:
-		var a := Vector2.from_angle(TAU * i / 20.0) * 15.0
-		var b := Vector2.from_angle(TAU * (i + 1) / 20.0) * 15.0
-		_lamp.draw_primitive(PackedVector2Array([Vector2.ZERO, a, b]), PackedColorArray([Color(LAMP_LIT, 0.34), Color(LAMP_LIT, 0.0), Color(LAMP_LIT, 0.0)]), PackedVector2Array())
+	_lamp.draw_texture_rect(LightKit.soft_texture(), Rect2(-15.0, -15.0, 30.0, 30.0), false, Color(LAMP_LIT, 0.2))
 	_lamp.draw_circle(Vector2.ZERO, 1.7, LAMP_LIT.darkened(0.25))
 	_lamp.draw_circle(Vector2(0.0, -0.2), 1.1, LAMP_LIT.lightened(0.45))
 
@@ -225,14 +224,14 @@ func _draw_front() -> void:
 	if _out > 0.0 and _hands.texture != null:
 		var id := _art_id()
 		var place: Array = MOUTHS[id]
-		draw_surface(_front, _front.to_local(bowl_mouth()), (place[1] as Vector2) * _hands_size(), amount / 8.0, 2.4)
+		draw_surface(_front, _front.to_local(bowl_mouth()), (place[1] as Vector2) * _hands_size(), amount / 8.0, 1.3)
 		if not is_empty_room():   # 手臂從窗裡的暗處伸出來
 			var hole := _hole()
-			var solid := _hands.position.y - _hands_size().y * 0.5 + 0.6
+			var solid := _hands.position.y - _hands_size().y * 0.5 + 0.3
 			var dark := Color("0d1016")
 			_front.draw_rect(Rect2(hole.position, Vector2(hole.size.x, maxf(0.0, solid - hole.position.y))), dark)
 			# HDR 是線性混色，透明度要降得慢，袖子才看得出是一路暗進去的。
-			var bands := [[0.0, 1.0], [1.5, 0.985], [4.0, 0.9], [7.0, 0.55], [10.0, 0.0]]
+			var bands := [[0.0, 1.0], [0.8, 0.97], [2.1, 0.8], [3.4, 0.4], [4.8, 0.0]]
 			var from := maxf(solid, hole.position.y)
 			for i in bands.size() - 1:
 				var top: float = from + bands[i][0]

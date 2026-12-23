@@ -270,6 +270,11 @@ var _brace_angle_aim := 0.34
 var _brace_hip_drop := 0.0
 var _brace_head := 0.0
 var _idle_foot_x: Array[float] = [0.0, 0.0]
+# 站距收窄（NE-588）：兩腳收到肩膀底下的位置（骨架座標，前腳、後腳）；0→1 時前腳先收、後腳跟上，各抬一下腳。
+const CLOSE_FEET: Array[float] = [3.0, -2.2]
+const CLOSE_TIME := 0.3
+const CLOSE_LIFT := 1.4
+var _close_t := 0.0
 ## Reused leg IK blend base; do not allocate a temporary pose for each chain each frame.
 var _feet_base: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 ## 放鬆程度 0（舉槍）～1（槍垂下）。
@@ -541,6 +546,7 @@ func update(delta: float, input: RigInput) -> void:
 	aim_angle += _carry_sway * CARRY_SWAY.x
 
 	_input_melee_feet = input.melee_feet if not input.dead else Vector4.ZERO
+	_close_t = move_toward(_close_t, 1.0 if input.stand_close else 0.0, delta / CLOSE_TIME)
 	_heel_up = input.melee_flow and not input.dead
 	if not input.dead:
 		_input_melee_feet += readiness.feet()
@@ -1118,8 +1124,8 @@ func _step_legs(stage_grounded: bool) -> void:
 	var reach := lerpf(_gait_reach, float(_slow.tune["reach"]), _slow_w) if _slow_w > 0.0 else _gait_reach
 	if _idle_pin_w > 0.0:
 		for i in LEG_CHAINS.size():
-			var idle_x: float = _idle_foot_x[i] - _global_pos[LEG_CHAINS[i][0]].x
-			offsets[i] = Vector2(lerpf(idle_x, offsets[i].x, gait), offsets[i].y * gait)
+			var idle := _idle_foot(i)
+			offsets[i] = Vector2(lerpf(idle.x, offsets[i].x, gait), lerpf(idle.y, offsets[i].y, gait))
 			angles[i] *= gait
 		reach = lerpf(float((_motion["idle"] as Dictionary)["pin_reach"]), reach, gait)
 		floor_sag *= gait
@@ -1145,12 +1151,23 @@ func _step_legs(stage_grounded: bool) -> void:
 			_forward_kinematics()
 
 
+## 待機時第 i 隻腳相對髖關節的目標（x 前後、y 抬高）；收窄站距時一隻腳先踏、另一隻再踏。
+func _idle_foot(i: int) -> Vector2:
+	var x := _idle_foot_x[i]
+	var lift := 0.0
+	if _close_t > 0.0:
+		var t := clampf(_close_t * 2.0 - float(i), 0.0, 1.0)
+		x = lerpf(x, _rig.rest(&"hip").x + CLOSE_FEET[i], smoothstep(0.0, 1.0, t))
+		lift = sin(t * PI) * CLOSE_LIFT
+	return Vector2(x - _global_pos[LEG_CHAINS[i][0]].x, lift)
+
+
 ## 待機時兩腳固定在地上：骨盆左右微移、身體隨之起伏，膝蓋自然彎曲（重心轉移），腳不滑。
 func _pin_feet() -> void:
 	var offsets: Array[Vector2] = []
 	var angles: Array[float] = []
 	for i in LEG_CHAINS.size():
-		offsets.append(Vector2(_idle_foot_x[i] - _global_pos[LEG_CHAINS[i][0]].x, 0.0))
+		offsets.append(_idle_foot(i))
 		angles.append(0.0)
 	if _input_melee_feet != Vector4.ZERO:
 		# 近戰踏步（NE-488）：前腳／後腳相對待機站位的位移與抬起高度。
