@@ -70,10 +70,14 @@ func _test_flamer_attack() -> void:
 	var burning := await wait_state(flamer, &"burn", 60 * 3)
 	check(burning, "the flame jets after the warm-up")
 	check(flamer._flame_box.active and early_length < flamer.data.attack_range * 0.5, "the flame grows during the warm-up (%.0f) and is live while burning" % early_length)
+	var fire := flamer._fire
+	var met_body := false
 	for i in 240:
 		if flamer.fsm.time_in_state >= 0.4:
 			break
 		await physics_frames(1)
+		met_body = met_body or fire._stop_kind == FireFx.Stop.BODY
+	check(met_body, "the flame breaks against the body it burns instead of drawing through it")
 	check(absf(flamer.flame_length - flamer.data.attack_range) < 1.0, "the flame reaches its full length (%.1f)" % flamer.flame_length)
 	check(flamer._flame_light.enabled, "the flame lights its surroundings")
 	check(level.player.health.current < before, "standing in the flame hurts")
@@ -84,9 +88,12 @@ func _test_flamer_attack() -> void:
 		burn_seconds = flamer.fsm.time_in_state
 		await physics_frames(1)
 	check(flamer.fsm.is_in(&"recover") and not flamer._flame_box.active, "the flame goes out after its duration")
+	check(fire.is_burning(), "fire already in the air flies on after the jet stops")
 	check(absf(burn_seconds - flamer.data.ability_time) < 0.15, "the burn lasts the configured time (%.2f s of %.1f)" % [burn_seconds, flamer.data.ability_time])
 	var back := await wait_state(flamer, &"patrol", 60 * 3)
 	check(back and flamer._cooldown > 0.0, "the flamer has a cooldown after burning")
+	await physics_frames(30)
+	check(not fire.is_burning() and not fire.is_physics_processing(), "nothing is left burning or ticking once the last tongues are gone")
 	flamer.hurtbox.receive(lethal())
 	await physics_frames(90)
 	await end_level(level)
@@ -105,6 +112,11 @@ func _test_flamer_range_and_interrupt() -> void:
 		await physics_frames(1)
 		place_player(40.0 - 11.0)
 	check(level.player.health.current == before, "a player beyond the flame's reach is not hurt (11 tiles away)")
+	var tip := 0.0
+	for i in FireFx.MAX_PUFFS:
+		if flamer._fire._age[i] < flamer._fire._life[i]:
+			tip = maxf(tip, absf(flamer._fire._pos[i].x - flamer._muzzle().x))
+	check(FireFx._texture != null and tip > flamer.data.attack_range * 0.5 and tip < flamer.data.attack_range * 1.15, "the flame that is seen ends where the damage ends (%.0f of %.0f)" % [tip, flamer.data.attack_range])
 	# 暈眩中斷：噴射中被格擋。
 	flamer.fsm.transition(&"burn")
 	flamer.stun(0.5)

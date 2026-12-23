@@ -22,6 +22,16 @@ const TANK_OFFSET := Vector2(16.0, -28.0)
 const MUZZLE_OFFSET := 30.0
 const FLAME_COLOR := Color(1.0, 0.5, 0.12)
 const SOUND_INTERVAL := 0.22
+## 火衝到最遠要這麼久：會燒到的範圍跟著看得到的火前緣一起長。
+const RAMP_TIME := 0.3
+## 收火：油路裡剩下的油在噴口嗆兩下（開始、結束的秒數），只有一小截，不傷人。
+const SPUTTERS: Array[Vector2] = [Vector2(0.3, 0.35), Vector2(0.46, 0.49)]
+const SPUTTER_REACH := 22.0
+const EMBER_TIME := 0.35
+## 火碰到人時往身體裡多吃進幾像素，看起來是貼著身體散開。
+const BODY_SINK := 2.0
+const CLING_SECONDS := 0.6
+const LIGHT_ENERGY := 1.1
 
 var tank: FuelTank
 var flame_length := 0.0
@@ -29,6 +39,11 @@ var flame_length := 0.0
 var _cooldown := 0.6
 var _flame_box: ContactHitbox
 var _flame_light: PointLight2D
+var _fire: FireFx
+var _flicker := 1.0
+var _flicker_left := 0.0
+## 剛燒過的人身上的小火苗還剩幾秒。
+var _cling_left := 0.0
 var _sound_left := 0.0
 var _burn_progress := 0.0
 
@@ -52,6 +67,7 @@ func _ready() -> void:
 	_flame_light = LightKit.create_point_light(FLAME_COLOR, 90.0, 0.0, false, false)
 	_flame_light.enabled = false
 	add_child(_flame_light)
+	_fire = FireFx.attach(self)
 	tank = FuelTank.new()
 	add_child(tank)
 	tank.setup(maxi(1, data.ability_damage), data.projectile)
@@ -91,6 +107,10 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	if tank != null and is_instance_valid(tank):
 		tank.follow(facing, TANK_OFFSET, rig.turn.upper_width() if rig != null and rig.turn != null else 1.0)
+	_cling_left = maxf(0.0, _cling_left - delta)
+	var target := _target() as Player
+	if _cling_left > 0.0 and target != null:
+		_fire.cling(target.hurtbox.contact_bounds(), target.velocity, _cling_left / CLING_SECONDS)
 
 
 # ---------------------------------------------------------------------------
@@ -121,12 +141,15 @@ func _ignite_enter() -> void:
 	_flame_light.enabled = true
 
 
-func _ignite_tick(_delta: float) -> void:
+func _ignite_tick(delta: float) -> void:
 	velocity.x = 0.0
 	var t := clampf(fsm.time_in_state / maxf(0.05, data.telegraph_time), 0.0, 1.0)
-	flame_length = lerpf(6.0, data.attack_range * 0.3, t)
+	# 先是噴口一小截藍火，越燒越旺，中間斷一下才整股噴出來。
+	flame_length = 0.0 if t > 0.86 else lerpf(5.0, data.attack_range * 0.3, t * t)
+	if flame_length > 0.0:
+		_fire.jet(_muzzle(), Vector2(facing, 0.0), flame_length)
 	_flame_light.global_position = _muzzle() + Vector2(facing * 10.0, 0)
-	_flame_light.energy = 0.4 + 0.5 * t + 0.15 * sin(_anim_time * 30.0)
+	_flame_light.energy = (0.25 + 0.45 * t) * _flicker_scale(delta)
 	if not is_telegraphing():
 		fsm.transition(&"burn")
 
@@ -138,7 +161,8 @@ func _burn_enter() -> void:
 
 
 func _burn_exit() -> void:
-	_stop_flame()
+	flame_length = 0.0
+	_flame_box.active = false
 
 
 func _burn_tick(delta: float) -> void:
@@ -146,24 +170,32 @@ func _burn_tick(delta: float) -> void:
 	var blocked := is_on_wall() or (is_on_floor() and _is_ledge_ahead())
 	velocity.x = 0.0 if blocked else facing * data.ability_speed
 	# 火舌先衝出去，再維持；被牆擋住就截短。
-	var reach := data.attack_range * clampf(fsm.time_in_state / 0.18, 0.3, 1.0)
-	flame_length = _clip_to_wall(reach)
+	var reach := data.attack_range * clampf(fsm.time_in_state / RAMP_TIME, 0.2, 1.0)
+	var wall := _clip_to_wall(data.attack_range)
+	flame_length = minf(reach, wall)
+	_feed_fire(reach, wall)
 	var length := maxf(MIN_FLAME_LENGTH, flame_length)
 	var origin := to_local(_muzzle())
 	_flame_box.resize(Vector2(length, FLAME_HEIGHT), origin + Vector2(facing * (length * 0.5), 0.0))
 	_flame_light.global_position = _muzzle() + Vector2(facing * length * 0.5, 0)
-	_flame_light.energy = 1.5 + 0.4 * sin(_anim_time * 40.0)
+	_flame_light.energy = LIGHT_ENERGY * _flicker_scale(delta)
 	_sound_left -= delta
 	if _sound_left <= 0.0:
 		_sound_left = SOUND_INTERVAL
 		Sfx.play(&"flame", -9.0, 0.1)
-		Fx.burst(_muzzle() + Vector2(facing * length * randf(), randf_range(-6.0, 6.0)), FLAME_COLOR, 2, 40.0, 0.3)
+		Fx.embers(_muzzle() + Vector2(facing * length * randf_range(0.5, 0.9), -4.0), FLAME_COLOR, 2, 60.0, 0.6, 6.0)
 	if fsm.time_in_state >= data.ability_time:
 		fsm.transition(&"recover")
 
 
 func _recover_tick(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
+	var glow := 1.0 - fsm.time_in_state / EMBER_TIME
+	_flame_light.enabled = glow > 0.0
+	_flame_light.energy = LIGHT_ENERGY * 0.6 * maxf(0.0, glow) * _flicker_scale(delta)
+	for sputter in SPUTTERS:
+		if fsm.time_in_state >= sputter.x and fsm.time_in_state < sputter.y:
+			_fire.jet(_muzzle(), Vector2(facing, 0.0), SPUTTER_REACH)
 	if fsm.time_in_state >= RECOVER_TIME:
 		_cooldown = _scaled_cooldown(data.attack_cooldown)
 		fsm.transition(&"patrol")
@@ -175,6 +207,31 @@ func _stop_flame() -> void:
 		_flame_box.active = false
 	if _flame_light != null:
 		_flame_light.enabled = false
+
+
+## 把這一格的火交給 FireFx：燒到人就在身前散開、包過去，燒到牆就沿牆攤開。會燒到的範圍不變，看到的火也停在同一個地方。
+func _feed_fire(reach: float, wall: float) -> void:
+	var from := _muzzle()
+	var stop := wall
+	var kind := FireFx.Stop.WALL if wall < data.attack_range else FireFx.Stop.NONE
+	var target := _target() as Player
+	if target != null:
+		var body := target.hurtbox.contact_bounds()
+		var near := (body.position.x if facing > 0 else body.end.x) - from.x
+		if near * facing > -body.size.x and near * facing < stop and absf(body.get_center().y - from.y) < (body.size.y + FLAME_HEIGHT) * 0.5:
+			stop = maxf(4.0, near * facing + BODY_SINK)
+			kind = FireFx.Stop.BODY
+			_cling_left = CLING_SECONDS
+	_fire.jet(from, Vector2(facing, 0.0), reach, stop, kind)
+
+
+## 火光的明暗：每隔幾格跳一次，不是平滑的脈動；減少閃光時幾乎不動。
+func _flicker_scale(delta: float) -> float:
+	_flicker_left -= delta
+	if _flicker_left <= 0.0:
+		_flicker_left = FireFx.FRAME_TIME
+		_flicker = lerpf(1.0, randf_range(0.78, 1.12), Settings.flash_scale())
+	return _flicker
 
 
 ## 火焰沿面向方向的實際長度：碰到牆就截斷。
@@ -192,15 +249,6 @@ func _rig_aim() -> Vector2:
 # ---------------------------------------------------------------------------
 # 外觀
 # ---------------------------------------------------------------------------
-
-func _show_telegraph() -> void:
-	if flame_length <= 1.0 or not (fsm.is_in(&"ignite") or fsm.is_in(&"burn")):
-		return
-	# 點火時只有噴口一小段火苗；噴射時火焰的長度與高度就是會燒到的範圍。
-	var burning := fsm.is_in(&"burn")
-	var origin := _muzzle()
-	telegraph_fx().flame(origin, origin + Vector2(facing * flame_length, 0.0), 0.99 if burning else 0.6, FLAME_HEIGHT * (0.66 if burning else 0.3))
-
 
 func _draw_body(color: Color) -> void:
 	# 骨架載入失敗時的備用外觀：圓厚的身形與橘色護目鏡。

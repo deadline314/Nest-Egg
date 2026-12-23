@@ -27,8 +27,9 @@ const GHOST_LIFETIME := DashSilhouettePool.LIFETIME
 const MAX_GHOSTS := DashSilhouettePool.CAPACITY
 ## 受傷無敵的提亮：一秒三下；減少閃光時用較低的固定亮度。
 const SAFE_PULSE := 1.0 / 3.0
-const SAFE_LIFT := 5.0
-const SAFE_LIFT_STEADY := 2.0
+## 不能再高：深色的絲襪與夾克會被洗成粉紅與灰白，站在火裡或燈下特別明顯（NE-601）。
+const SAFE_LIFT := 2.5
+const SAFE_LIFT_STEADY := 1.2
 ## 重生淡入秒數。
 const MATERIALIZE_TIME := 0.7
 ## 槍口在換彈前段放低，最後一段抬回瞄準線。

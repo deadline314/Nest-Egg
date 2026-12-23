@@ -1,0 +1,38 @@
+{
+ "model": "Qwen Image 2.1（本機 ComfyUI）",
+ "image": "tongues.png",
+ "size": [
+  1344,
+  1024
+ ],
+ "seed": 60101,
+ "prompt": "This is an RGBA image with transparency. A sheet of nine separate hand-drawn anime fire shapes for 2D effects animation, arranged in three rows and three columns with wide empty gaps between them. Every shape is a burst of flame blown from left to right: a rounded mass on the left side that tears into three to five long pointed tongues at the right end, the tips curling upward, with one or two small detached flakes of fire beyond the tips. Drawn like the effects animation of a Japanese hand-drawn action film: completely flat colour, crisp razor-sharp edges between the colours, exactly four flat tones nested inside each other like contour lines: a thin dark crimson outer rim, a broad flat orange band, a flat golden yellow band, and a small pale cream core near the left side. The outline is confident and varied, sharp points and smooth hooked curves, with a few holes torn through the body. No gradients, no blur, no glow, no texture. First row: long and slender shapes, three times as wide as high. Second row: full rolling shapes with hooked curls, one and a half times as wide as high. Third row: shapes that are falling apart into separate hooked pieces. All nine have clearly different outlines. The image has alpha channel and the background is transparent.",
+ "rows": [
+  [
+   10,
+   300
+  ],
+  [
+   350,
+   625
+  ],
+  [
+   690,
+   925
+  ]
+ ],
+ "columns": [
+  [
+   10,
+   440
+  ],
+  [
+   470,
+   895
+  ],
+  [
+   905,
+   1300
+  ]
+ ]
+}
