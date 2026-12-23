@@ -232,6 +232,11 @@ def supper_note(lines):
     return _scene(_meal_props(BOWL_POS, list(COVER_REST)), [_rin(), _k(K_DOOR_X, 1)], False, shot=SHOT_DOOR) + _play(list(lines))
 
 
+def covered_meal():
+    """桌上留著一份蓋好的飯，老K站在桌邊看著門口。第五章洪水那一夜用（ST-84）。"""
+    return _scene(_meal_props(BOWL_POS, L.cover_on(BOWL_POS)), [_k(K_SEAT_X, -1) | {"hands_still": True}], opening=False)
+
+
 def definition():
     layers = [*KITCHEN.layers(), *KITCHEN.kettle(KETTLE_POS), *L.Kitchen.bowls(BOWL_POS, L.cover_on(BOWL_POS))]
     return L.kitchen_stage(STAGE, layers, dict(x=SHOT[0], y=SHOT[1], zoom=SHOT[2])).definition()

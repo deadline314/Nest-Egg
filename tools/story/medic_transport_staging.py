@@ -48,6 +48,11 @@ LOCK = 'medic_pause_lock'
 PANEL = 'family_exit_panel'
 CLOSED = 'egret_umbrella_closed'
 TUCKED = 'egret_umbrella_tucked'
+YELLOW = 'xiaowei_umbrella'
+YELLOW_SCALE = .2
+YELLOW_TIP = [27.0, 250.0]
+YELLOW_HANDLE = [26.0, 45.0]
+YELLOW_CROOK = [22.0, 12.0]    # 阿勇從上面接過去的地方
 DECK = 'transport_cot'
 LEGS = 'transport_cot_legs'
 LEGS_FOLDED = 'transport_cot_legs_folded'
@@ -211,7 +216,7 @@ REACH_OVER = ['arm_front_lower', 'hand_front']
 # 手掌的方向（舞台座標，0＝朝右、正＝往下轉）：手順著伸過去的方向，掌心才搆得到（手長也算進去）。
 DOWN = 1.45
 DOWN_LEFT = 1.7
-WIDTHS = {'closed_umbrella': 109, 'stretcher': 545, 'restraint': 14, 'strap_over': 144, 'equipment_bag': 76, 'broken_umbrella': 364,
+WIDTHS = {'closed_umbrella': 109, 'yellow_umbrella': 56, 'stretcher': 545, 'restraint': 14, 'strap_over': 144, 'equipment_bag': 76, 'broken_umbrella': 364,
           'pause_box': 243, 'pause_lock': 56, 'maintenance_key': 36, 'exit_frame': 271, 'exit_panel': 206, 'exit_sill': 300,
           'loader_body': 450, 'loader_arm': png_size('loader_arm')[0], 'breaker_lever': png_size('breaker_lever')[0],
           'tarp_folded': png_size('tarp_folded')[0], 'tarp_draped': 352,
@@ -289,6 +294,8 @@ def layers():
                  pivot=[36.0, float(region[3])], region=region) for strap, x, region in STRAPS),
         # 鷺的傘：開場拿在她手上，被打倒時掉下、斜靠在裝卸機旁
         sprite('closed_umbrella', CLOSED, CLOSED_REST, CLOSED_SCALE, visible=False, pivot=CLOSED_TIP, support='鷺的手；掉下後傘尖著地斜靠在裝卸機左側'),
+        # 小薇的黃色小傘（ST-84）：台詞講到它，她手上就要有它
+        sprite('yellow_umbrella', YELLOW, [0, 0], YELLOW_SCALE, visible=False, pivot=YELLOW_TIP, support='小薇的手，傘尖點在地上；keep 路交給阿勇'),
         # 舊稿保留：S14 電話亭與測試的開傘
         sprite('broken_umbrella', UMBRELLA, [550, FLOOR - 247.5 * UMBRELLA_SCALE], UMBRELLA_SCALE, visible=False, front=True),
     )
@@ -314,7 +321,7 @@ LIGHT_STATES = {
 # --- 指令小工具 ----------------------------------------------------------------------------------------
 def hand_point(kind):
     # 綁定開手掌的既有不透明中心，不生成或疊加新手。
-    points = {'ch2_greycoat': [75.5, 48.5], 'ch2_medic': [43.5, 47.5], 'rin': [96.5, 37.5], 'yong': [70.5, 40.5]}   # yong：手掌正中（hand.png 139×82）
+    points = {'ch2_greycoat': [75.5, 48.5], 'ch2_medic': [43.5, 47.5], 'rin': [96.5, 37.5], 'yong': [70.5, 40.5], 'xiaowei': [42.0, 24.5]}   # yong：手掌正中（hand.png 139×82）
     return points[kind]
 
 
@@ -412,15 +419,36 @@ FALL_POSE = 'lie_hurt'   # 一膝微彎、頭偏一側（stand>lie_hurt，ST-69 
 # lie_hurt 的骨盆比 lie 往後 4.6（骨架單位）：坐倒時骨盆落到腳跟後面、再往後躺，不往前滑；倒地的落點補回來，身體仍躺在 EGRET_LIE_X
 FALL_ROOT_X = EGRET_LIE_X + (12.6 - 8.0) * SCALE
 CUT_ROUTE = {'flag': 'yong_link_choice', 'equals': 'cut'}
+UMBRELLA_HANDOFF = [474.0, FLOOR - 68.0]   # 阿勇跨半步到 452、小薇在 490，兩人中間（s13_contact_probe 量過都搆得到）
 YONG_CHAIR_X = 172.0   # 面向右坐：臀部後緣靠到椅背（座面左端 x≈156，seat_contact_scan 量）
 CHAIR = 'restraint_chair'
+
+
+def xiaowei_holds_umbrella(x):
+    """小薇一手扶著自己的小傘，傘尖點在地上。x 是她站的位置，面向左。"""
+    return (prop_to(YELLOW, [x - 10.0, FLOOR - 1.0], angle=0.0), show(YELLOW), wait(.05),
+            reach('xiaowei', 'xiaowei', prop=YELLOW, to=YELLOW_HANDLE, time=0, angle=.9),
+            dict(do='prop_hold', id=YELLOW, actor='xiaowei', hand='front', point=YELLOW_HANDLE, follow_rotation=False))
+
+
+def xiaowei_gives_umbrella():
+    """keep 路，「傘給你拿」之後：她把傘往前遞，阿勇轉過來接住彎彎的傘柄，提在身側。"""
+    return (
+        reach('xiaowei', 'xiaowei', to=UMBRELLA_HANDOFF, time=.5, angle=.3),
+        move('yong', [452.0, FLOOR], .5), dict(do='face', id='yong', dir=1),
+        reach('yong', 'yong', prop=YELLOW, to=YELLOW_CROOK, time=.45, angle=.6),
+        dict(do='prop_release', id=YELLOW), reach('xiaowei', 'xiaowei', release=True, time=.35, wait=False),
+        dict(do='prop_hold', id=YELLOW, actor='yong', hand='front', point=YELLOW_CROOK, follow_rotation=False),
+        carry('yong', 'yong', .05, time=.5),
+    )
 
 
 def medic_opening(*, keep):
     """救護員（keep 才有暫停閂與鑰匙的動作）與鷺登場；開場燈光。"""
     steps = [lights('on'), *(() if keep else (show(CHAIR),)),
              {**actor('medic', 'ch2_medic', 652, FLOOR, facing=-1, scale=SCALE, speaker='medic', weapon=''), 'layer': 0},
-             {**actor('egret', 'egret/transport', 372, FLOOR, facing=1, scale=SCALE, speaker='egret', weapon=''), 'layer': LAYER['egret']}]
+             {**actor('egret', 'egret/transport', 372, FLOOR, facing=1, scale=SCALE, speaker='egret', weapon=''), 'layer': LAYER['egret']},
+             *xiaowei_holds_umbrella(490.0 if keep else 430.0)]
     if keep:
         lock_grip = [28.5, 8.5]
         key_grip = [8.5, 12.5]  # 原鑰匙環的實心金屬邊，不取透明環心或齒尖。
@@ -446,33 +474,31 @@ def medic_opening(*, keep):
     return tuple(steps)
 
 
-def _open_gate(who, kind):
+def _open_gate(who, kind, walk=.6, hand='front'):
     """拉開鐵柵門：手握門板、滑到左邊靠著牆柱。"""
-    return (move(who, [PANEL_POS[0] + PANEL_GRIP[0] * DOOR_SCALE + 6, FLOOR], .6), dict(do='face', id=who, dir=-1),
-            reach(who, kind, prop=PANEL, to=PANEL_GRIP, time=.35),
+    return (move(who, [PANEL_POS[0] + PANEL_GRIP[0] * DOOR_SCALE + 6, FLOOR], walk), dict(do='face', id=who, dir=-1),
+            reach(who, kind, hand=hand, prop=PANEL, to=PANEL_GRIP, time=.35),
             sfx('gate', -10),
             prop_to(PANEL, PANEL_OPEN, time=.8),
             move(who, [PANEL_OPEN[0] + PANEL_GRIP[0] * DOOR_SCALE + 8, FLOOR], .8, pose='walk'),
-            reach(who, kind, release=True, time=.3))
+            reach(who, kind, hand=hand, release=True, time=.3))
 
 
 def escort_steps(route):
-    """小薇從家屬出口走出去；鷺先看一眼還在閃的裝卸機，站到小薇和機器之間，等她走過才退開。
+    """小薇從家屬出口走出去：鷺站在原地攤手讓路，救護員開門後先出去，小薇跟著走，誰都不用穿過誰。
     keep：阿勇跟到門口停下看她走遠（取帳那句他在門口回頭講）。cut：阿勇綁在椅子上，整場都在。"""
     steps = [
-        # 鷺走到裝卸機前，看一眼機器，再轉身擋在小薇和機器之間
-        move('egret', [548, FLOOR], 1.6), dict(do='face', id='egret', dir=1), wait(.5),
-        dict(do='face', id='egret', dir=-1), dict(do='gesture', id='egret', name='open_palm'),
-        # 救護員拉開鐵柵門
+        dict(do='gesture', id='egret', name='open_palm'),
+        # 救護員拉開鐵柵門，先走出去等她
         *_open_gate('medic', 'ch2_medic'),
-        move('medic', [672, FLOOR], .7), dict(do='face', id='medic', dir=-1),
-        # 小薇從鷺的前面走過、出門；救護員跟著出去
+        move('medic', [MEDIC_OUTSIDE_X, FLOOR], 1.7, wait=False), wait(.7),
+        # 傘比她的手到地面還長，走路要稍微提著；她起步才轉身，位置會跟著左右對調，所以寫轉身前的那一側
+        *(() if route == 'keep' else (reach('xiaowei', 'xiaowei', to=[-11.0, -46.0], space='actor', angle=.9, time=.4, wait=False),)),
         move('xiaowei', [722, FLOOR], 3.4, wait=False),
     ]
     if route == 'keep':
         steps.append(move('yong', [YONG_GATE_X, FLOOR], 3.0, wait=False))   # 取帳那一段從這裡接著講
-    steps += [wait(1.6), move('egret', [512, FLOOR], .9), dict(do='face', id='egret', dir=1),
-              wait(1.0), move('medic', [722, FLOOR], 1.2),
+    steps += [wait(3.4), *(() if route == 'keep' else (dict(do='prop_release', id=YELLOW), show(YELLOW, False))),
               dict(do='remove', id='xiaowei'), dict(do='remove', id='medic'),
               # 鍊子沒勾住：門板自己彈回去關上
               prop_to(PANEL, PANEL_POS, time=.35, wait_for=True), sfx('gate', -6)]
@@ -496,6 +522,7 @@ YONG_GATE_X = 568.0   # keep 路：阿勇站在裝卸機右端、牆柱前面（
 # keep 路在開場淡入時移到門邊，講完那句自己出門，走到門外畫面右緣外。
 YONG_OFFSTAGE_X = 60.0
 YONG_OUTSIDE_X = 722.0
+MEDIC_OUTSIDE_X = 740.0   # 門外、畫面右緣外：比小薇走到的地方再過去一點
 
 
 def _staging_branch(when, steps):
@@ -512,7 +539,12 @@ def cabinet_opening():
     return (
         lights('on'),
         camera(372, 262, 1.38),
-        _staging_branch(KEEP_ROUTE, [move('yong', [YONG_GATE_X, FLOOR], .05, pose='idle', wait=False)]),
+        _staging_branch(KEEP_ROUTE, [
+            move('yong', [YONG_GATE_X, FLOOR], .05, pose='idle', wait=False),
+            prop_to(YELLOW, [YONG_GATE_X - 1.0, FLOOR - 10.0], angle=0.0), show(YELLOW), wait(.3),
+            reach('yong', 'yong', prop=YELLOW, to=YELLOW_CROOK, time=0, angle=DOWN),
+            dict(do='prop_hold', id=YELLOW, actor='yong', hand='front', point=YELLOW_CROOK, follow_rotation=False),
+            carry('yong', 'yong', .05, time=0)]),
         pose('rin', 'stoop'),
         *egret_holds_umbrella(420.0),
     )
@@ -521,8 +553,8 @@ def cabinet_opening():
 def cabinet_keep_exit():
     """keep 路：阿勇講完取帳那句，轉身拉開鐵柵門出去，門板彈回關上（下一段的門是關著的）。"""
     return (_staging_branch(KEEP_ROUTE, [
-        wait(.4), *_open_gate('yong', 'yong'),
-        move('yong', [YONG_OUTSIDE_X, FLOOR], 1.0),
+        wait(.4), *_open_gate('yong', 'yong', walk=1.3, hand='back'),
+        move('yong', [YONG_OUTSIDE_X, FLOOR], 1.6),
         prop_to(PANEL, PANEL_POS, time=.35, wait_for=True), sfx('gate', -6), wait(.3)]),)
 
 
@@ -736,7 +768,7 @@ def fall_clear():
         pose('rin', 'idle'),
         reach('rin', 'rin', to=RIN_RISE_HOLD, time=.6, angle=1.6), wait(.6),
         # 拍 14：後面那人走過來，凜把傘舉到胸前遞過去（台詞在這裡）
-        move('porter_rear', [HANDOFF_PORTER_X, FLOOR], .8), dict(do='face', id='porter_rear', dir=1),
+        move('porter_rear', [HANDOFF_PORTER_X, FLOOR], 1.4), dict(do='face', id='porter_rear', dir=1),
         dict(do='face', id='rin', dir=-1),
         reach('rin', 'rin', to=HANDOFF_POINT, time=.5, angle=1.38),
     )
@@ -753,7 +785,7 @@ def transport_tail():
         carry('porter_rear', 'ch2_medic', .05, time=.4, wait=False),
         dict(do='gesture', id='porter_rear', name='nod'), wait(.5),
         # 走到擔架中段，把傘塞進綁帶下（擔架已經架高，站著就搆得到）
-        dict(do='face', id='porter_rear', dir=-1), move('porter_rear', [TUCK_X, FLOOR], .9), dict(do='face', id='porter_rear', dir=-1),
+        dict(do='face', id='porter_rear', dir=-1), move('porter_rear', [TUCK_X, FLOOR], 1.4), dict(do='face', id='porter_rear', dir=-1),
         dict(do='part_layer', id='porter_rear', parts=REACH_OVER, over='egret'),   # 塞傘的手從她身上伸過來
         reach('porter_rear', 'ch2_medic', to=TUCK_POINT, time=.45, angle=1.0),
         dict(do='prop_release', id=CLOSED), show(CLOSED, False), show(TUCKED), reach('porter_rear', 'ch2_medic', release=True, time=.3),
@@ -761,8 +793,9 @@ def transport_tail():
         sfx('latch_bolt', -18),
         # 拍 15：兩人握住頭尾的把手；後面那人轉身在前面拉，凜走到擔架另一側
         reach('porter_front', 'ch2_greycoat', prop=DECK, to=DECK_LEFT_GRIP, time=.3, wait=False, angle=0.6),
-        move('porter_rear', [DECK_UNDER_X + DECK_RIGHT_GRIP[0] * DECK_SCALE + REAR_PULL, FLOOR], .8), dict(do='face', id='porter_rear', dir=1),
-        move('rin', [DECK_UNDER_X + DECK_RAIL[0] * DECK_SCALE + RAIL_BEHIND, FLOOR], .6), dict(do='face', id='rin', dir=1),
+        move('porter_rear', [DECK_UNDER_X + DECK_RIGHT_GRIP[0] * DECK_SCALE + REAR_PULL, FLOOR], .8, wait=False),
+        move('rin', [DECK_UNDER_X + DECK_RAIL[0] * DECK_SCALE + RAIL_BEHIND, FLOOR], 1.8),   # 用走的，不要衝
+        dict(do='face', id='porter_rear', dir=1), dict(do='face', id='rin', dir=1),
         # 拍 16：推向門口；凜一手扶著側欄
         reach('porter_rear', 'ch2_medic', hand='back', prop=DECK, to=DECK_RIGHT_GRIP, time=.3, angle=2.6),
         reach('rin', 'rin', prop=DECK, to=DECK_RAIL, time=.4, angle=0.9),

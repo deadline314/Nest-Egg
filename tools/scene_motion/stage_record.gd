@@ -4,6 +4,7 @@ extends Node
 ##   --scenes=ch2_t_s03_tea：改成照劇本真的播一場（演員、鏡頭、台詞），台詞講完停一秒自動往下，遇到選項就停；每場最多 --seconds 秒。
 ##   --draft=<json>：播一份還沒進劇本的草稿（{"steps": [...]}），用來只看一小段、把鏡頭拉近。
 ##   --frames=<資料夾>：不用 --write-movie，每格存一張 JPG 再用 ffmpeg 接起來。--write-movie 先壓成 8 位元才轉亮度，暗的畫面會多出一圈圈色階。
+##   --zone=basement_amber：放這個光影區段的環境音（玩的時候由關卡放，單獨錄過場時沒有）。
 ##   --flags=a,b：先設好這些旗標（分段的過場從後面的段落開始錄）。可以操作的段落由程式自己走。
 ## 只有開發工具用，不進遊戲。
 
@@ -37,6 +38,8 @@ func _ready() -> void:
 				push_error("[stage_record] 讀不到草稿 %s" % arg)
 		elif arg.begins_with("--frames="):
 			_save_frames(arg.trim_prefix("--frames="))
+		elif arg.begins_with("--zone="):
+			Ambience.set_zone(StringName(arg.trim_prefix("--zone=")))
 		elif arg.begins_with("--seconds="):
 			seconds = float(arg.trim_prefix("--seconds="))
 	for id in stages:
@@ -64,6 +67,7 @@ func _play(id: String, seconds: float) -> void:
 func _play_steps(id: StringName, scene: Dictionary, seconds: float) -> void:
 	var player := CutscenePlayer.new()
 	add_child(player)
+	Story._current_cinematic = id   # 和遊戲裡一樣，過場時環境音與配樂壓低
 	player.play(id, scene)
 	var read := 0
 	for i in int(seconds * 60.0):
@@ -78,6 +82,7 @@ func _play_steps(id: StringName, scene: Dictionary, seconds: float) -> void:
 		if player.is_running():
 			player.cancel()
 		player.queue_free()
+	Story._current_cinematic = &""
 	await get_tree().process_frame
 
 

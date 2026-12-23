@@ -47,6 +47,7 @@
 			"folded_tarp": [0.25, 0.42],
 			"bag": [0.12, 0.26],
 			"closed_umbrella": [0.42, 0.68],
+			"child_umbrella": [0.30, 0.68],
 			"open_umbrella": [0.55, 0.95],
 			"handset": [0.09, 0.15],
 			"stool": [0.30, 0.40]
@@ -55,6 +56,7 @@
 			"shop_leaning_umbrella": "closed_umbrella",
 			"egret_umbrella_closed": "closed_umbrella",
 			"egret_closed_umbrella": "closed_umbrella",
+			"xiaowei_umbrella": "child_umbrella",
 			"watcher_closed_umbrella": "closed_umbrella",
 			"watcher_black_umbrella": "open_umbrella",
 			"ali_lounge_soup_bowl": "bowl",

@@ -483,8 +483,8 @@ STAGED_TALKS = {
                    "ch1_t_supper_stay_host_none", "ch1_t_supper_stay_meal", "ch1_t_supper_stay_address"),
         # 結果要看得見（ST-9）：付清時凜走到攤前把錢交給阿梨、留欠條時把紙交過去、阿梨答應留人時把麵端到桌上，說完話再做、做完回到原位。
         "actions": {
-            "ch1_t_supper_pay": (("move", "rin", 392, 0.9), ("sfx", "pickup"), ("wait", 0.4), ("move", "rin", 270, 0.9), ("face", "rin", 1)),
-            "ch1_t_supper_tab": (("move", "rin", 392, 0.9), ("sfx", "pickup"), ("wait", 0.4), ("move", "rin", 270, 0.9), ("face", "rin", 1)),
+            "ch1_t_supper_pay": (("move", "rin", 392, 1.6), ("sfx", "pickup"), ("wait", 0.4), ("move", "rin", 270, 1.6), ("face", "rin", 1)),
+            "ch1_t_supper_tab": (("move", "rin", 392, 1.6), ("sfx", "pickup"), ("wait", 0.4), ("move", "rin", 270, 1.6), ("face", "rin", 1)),
             "ch1_t_supper_stay_host": (("move", "ali", 366, 0.9), ("sfx", "pickup"), ("wait", 0.3), ("move", "ali", 446, 0.9), ("face", "ali", -1)),
             "ch1_t_supper_stay_host_none": (("move", "ali", 366, 0.9), ("sfx", "pickup"), ("wait", 0.3), ("move", "ali", 446, 0.9), ("face", "ali", -1)),
         },

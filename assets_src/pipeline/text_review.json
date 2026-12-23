@@ -1184,6 +1184,7 @@
   "art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__tarp_folded.png": {"sha": "f45c653502e593c5", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__vent_shaft.png": {"sha": "d571d89a539fd811", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__vent_window.png": {"sha": "02e8a934d9a42904", "verdict": "none", "read": "whole"},
+  "art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__yellow_umbrella.png": {"sha": "a1c164f5c99c5529", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/ch4_ledger/ch4_ledger__cover.png": {"sha": "284eaeb12f44be53", "verdict": "ok", "read": "marks", "text": "17、17 / 01-15"},
   "art/environment/scene_props/ch4_ledger/ch4_ledger__page.png": {"sha": "fe1752ad47311492", "verdict": "ok", "read": "marks", "text": "帳冊編號表"},
   "art/environment/scene_props/ch4_note/ch4_note__close_first.png": {"sha": "ee0defce3eededea", "verdict": "ok", "read": "marks", "text": "今天下雨，帶傘了嗎？"},

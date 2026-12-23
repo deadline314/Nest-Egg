@@ -384,7 +384,7 @@ func _setup_pause_filters() -> void:
 
 ## 臨時靜音沿用音樂增益效果，保留曲目進度與玩家設定。
 func _update_filters(delta: float) -> void:
-	var paused := get_tree().paused
+	var paused := GameplayLock.base_paused()   # 過場自己也會讓遊戲停住，那不是玩家按了暫停，不能變悶
 	var cutoff_goal := PAUSE_CUTOFF_HZ if paused else OPEN_CUTOFF_HZ
 	var duck_goal := (PAUSE_DUCK_DB if paused else 0.0) + (CINEMATIC_DUCK_DB if Story.is_cinematic_active() else 0.0)
 	_cutoff = move_toward(_cutoff, cutoff_goal, FILTER_RATE_HZ * delta)

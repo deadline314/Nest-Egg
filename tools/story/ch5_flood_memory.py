@@ -11,6 +11,7 @@ game/cutscene/play/flood_carry.gd。沒有獨立的失敗：時間走完會從�
 """
 from __future__ import annotations
 
+import ch3_kitchen as kitchen
 from build_ch1_story import actor, cam, face, fade, letterbox, move, sfx, stage, title, wait
 from ch1_closure import Binding, any_of, flag, negate, say, set_flag
 from ch2_stages import Stage
@@ -166,7 +167,7 @@ def _chair_scene() -> tuple:
         fade(1.0, 0.0),
         stage(CHAIR_ID, SHOT_CHAIR["x"], SHOT_CHAIR["y"], zoom=SHOT_CHAIR["zoom"], fade_in=0.0),
         dict(actor("old_k", "old_k", K_X, CFLOOR, facing=-1, scale=CK), hands_still=True, breath="winded"),
-        letterbox(), sfx("amb_generator", -14), fade(0.0, 1.4), wait(1.0),
+        letterbox(), sfx("amb_generator", -8), fade(0.0, 1.4), wait(1.0),
         say("factory_terminal", "凜的記憶已讀取完成，可以復原。"),
         wait(0.5),
         say("factory_terminal", "復原會用掉錨人的記憶，用掉的不會還。請本人確認。"),
@@ -177,9 +178,11 @@ def _chair_scene() -> tuple:
         {"do": "press", "text": "確認復原"},
         dict(do="reach", id="old_k", hand="front", to=BUTTON, time=0.6, wait=True, angle=2.5, contact=K_PALM),
         sfx("switch", -4), wait(0.5),
-        sfx("power_up", -8), fade(1.0, 1.6), wait(1.0),
+        sfx("power_up", -4), fade(1.0, 1.6), wait(0.6),
+        # 三天後的廚房：從她的位置看出去，只有他和桌上那份蓋著的飯
+        *kitchen.covered_meal(), letterbox(), sfx("ch2_roof_cup", 0), fade(0.0, 1.0), wait(0.5),
         say("old_k", "妳醒啦？妳睡了三天。先吃飯，菜要涼了。"),
-        wait(0.8),
+        wait(0.6), fade(1.0, 0.8),
         # 現在：同一個角度，椅子空了
         stage(CHAIR_ID, SHOT_EMPTY["x"], SHOT_EMPTY["y"], zoom=SHOT_EMPTY["zoom"], fade_in=0.0),
         {"do": "prop_visible", "id": "child", "visible": False},

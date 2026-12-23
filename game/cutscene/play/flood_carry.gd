@@ -44,6 +44,7 @@ const DAYLIGHT := {"lit": 1.0, "dark": 0.4, "glimmer": 0.6, "flash": 0.95}   ## 
 const GLIMMER_EVERY := Vector2(4.0, 7.0)
 const DANGER_SECONDS := 45.0
 const AFLOAT_DEPTH := 30.0   ## 舞台檔裡漂著的東西是照這個水深擺的（骨架像素）
+const STORM := &"amb_rain_heavy"   ## 整段都是大雨，雨聲裡有屋簷往下瀉的水
 const SPLASH_EVERY := 0.62
 
 enum Phase { WALK, PUSHED, HITCH, RESET, LEAVE }
@@ -125,6 +126,7 @@ func begin() -> bool:
 	_rain = stage.prop_node("rain")
 	_camera_y = host.cam_pos.y
 	_ambience = Ambience.current_zone()
+	Ambience.restrict_layers(host, STORM)   # 從圖鑑在別的地圖回看時，那張地圖的雨聲要讓開
 	Ambience.set_zone(&"flood_night")
 	if step.get("dark", false) == true:
 		_go_dark(0.0)
@@ -137,6 +139,7 @@ func begin() -> bool:
 
 func close() -> void:
 	Ambience.set_zone(_ambience)
+	Ambience.release_layers(host)
 	host.hush()
 	for node: Node in [_water, _hud, _passenger]:
 		if is_instance_valid(node):
@@ -213,7 +216,7 @@ func _walk(delta: float) -> void:
 		if _splash_in <= 0.0:
 			_splash_in = SPLASH_EVERY
 			_water.splash(Vector2(x + _heading * 7.0 * _unit, _water.surface_at(x)), _speed * 0.4, 2)
-			Sfx.play(&"step_wet", -12.0, 0.12, 0, 0.8)
+			Sfx.play(&"step_wet", -6.0, 0.12, 0, 0.8)
 	var next: Array = step.get("surges", [])
 	if _wave < next.size() and (x - float(next[_wave])) * _heading >= 0.0 and not wave_near():
 		_wave += 1
@@ -222,8 +225,8 @@ func _walk(delta: float) -> void:
 		_struck = false
 		if _dark:
 			_lightning()
-		Sfx.play(&"thunder_far", -10.0)
-		Sfx.play(&"mat_water", -8.0, 0.1, 0, 0.6)
+		Sfx.play(&"thunder", -4.0 if _dark else -10.0)
+		Sfx.play(&"mat_water", -2.0, 0.1, 0, 0.6)
 	if step.has("dark_at") and not _dark and (x - float(step["dark_at"])) * _heading >= 0.0:
 		_go_dark(0.25)
 	if absf(x - _goal_x) < 1.0 and not wave_near():
@@ -246,7 +249,7 @@ func _roll_wave(delta: float) -> void:
 		_struck = true
 		var at := Vector2(_actor.position.x + _heading * 8.0 * _unit, _water.surface_at(_actor.position.x))
 		_water.strike(at, -_heading * 120.0)
-		Sfx.play(&"land_wet", -2.0 if not gripping else -6.0, 0.06, 0, 0.75)
+		Sfx.play(&"land_wet", 0.0 if not gripping else -4.0, 0.06, 0, 0.75)
 		host.shake(2.0 if gripping else 4.0, 0.35)
 		if not gripping and phase == Phase.WALK:
 			phase = Phase.PUSHED

@@ -24,6 +24,7 @@
   "factory_office__bulletin_board": {"should": false, "react": false, "why": "室內的公布欄"},
   "harbor_street__umbrella_stand": {"should": false, "react": false, "why": "收著插在桶裡的傘"},
   "ch2_medic_transport__closed_umbrella": {"should": false, "react": false, "why": "收起的傘"},
+  "ch2_medic_transport__yellow_umbrella": {"should": false, "react": false, "why": "小薇收著的傘"},
   "yong_hideout__xiaowei_chair_umbrella": {"should": false, "react": false, "why": "室內撐著的傘，沒有風"},
   "ali_kitchen__patched_umbrella": {"should": false, "react": false, "why": "掛在門口收著的傘"},
   "ch2_medic_transport__broken_umbrella": {"should": false, "react": false, "why": "折骨的傘躺在地上，舞台演出另外處理"},

@@ -230,6 +230,17 @@ func _test_pause_and_cinematic() -> void:
 	check(float(state["cutoff_hz"]) >= Music.OPEN_CUTOFF_HZ - 1.0 and float(state["duck_db"]) >= -0.01, "resuming restores the music (%s)" % [state])
 	Music._update_filters(0.0)
 	check(is_equal_approx(float(Music.filter_state()["cutoff_hz"]), Music.OPEN_CUTOFF_HZ), "no time passing changes nothing")
+	# 過場的鎖會讓遊戲停住，但音樂和環境音不能像開了暫停選單一樣變悶；在過場裡真的按暫停才會
+	var lock := GameplayLock.acquire(runner)
+	Music._update_filters(1.0)
+	state = Music.filter_state()
+	check(runner.get_tree().paused and float(state["cutoff_hz"]) >= Music.OPEN_CUTOFF_HZ - 1.0 and float(state["duck_db"]) >= -0.01, "a cutscene lock does not muffle the music (%s)" % [state])
+	GameplayLock.set_base_paused(true)
+	Music._update_filters(1.0)
+	check(float(Music.filter_state()["cutoff_hz"]) <= Music.PAUSE_CUTOFF_HZ + 1.0, "pausing on top of a cutscene still muffles the music")
+	GameplayLock.set_base_paused(false)
+	GameplayLock.release(lock)
+	Music._update_filters(1.0)
 
 
 func _test_cinematic_silence() -> void:

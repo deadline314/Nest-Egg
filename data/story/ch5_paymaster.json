@@ -3576,7 +3576,7 @@
     {
      "do": "sfx",
      "id": "amb_generator",
-     "volume": -14
+     "volume": -8
     },
     {
      "do": "fade",
@@ -3667,7 +3667,7 @@
     {
      "do": "sfx",
      "id": "power_up",
-     "volume": -8
+     "volume": -4
     },
     {
      "do": "fade",
@@ -3676,7 +3676,67 @@
     },
     {
      "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "scene",
+     "id": "ch3_pawnshop_kitchen",
+     "pos": [
+      230,
+      258.9
+     ],
+     "zoom": 1.5,
+     "fade": 0.25,
+     "props": {
+      "meal_bowl": {
+       "pos": [
+        237.0,
+        243.95
+       ]
+      },
+      "meal_cover": {
+       "visible": true,
+       "pos": [
+        237.0,
+        238.71
+       ]
+      }
+     }
+    },
+    {
+     "do": "actor",
+     "id": "k",
+     "kind": "old_k",
+     "pos": [
+      306,
+      292
+     ],
+     "facing": -1,
+     "scale": 2.0,
+     "weapon": "",
+     "seat_sag": 0.34,
+     "speaker": "old_k",
+     "layer": 0,
+     "hands_still": true
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "sfx",
+     "id": "ch2_roof_cup",
+     "volume": 0
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
      "time": 1.0
+    },
+    {
+     "do": "wait",
+     "time": 0.5
     },
     {
      "do": "say",
@@ -3687,6 +3747,11 @@
     },
     {
      "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
      "time": 0.8
     },
     {

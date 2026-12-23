@@ -123,6 +123,10 @@
    0.38,
    0.5
   ],
+  "child_umbrella": [
+   0.25,
+   0.45
+  ],
   "closed_umbrella": [
    0.4,
    0.55
@@ -316,6 +320,9 @@
   },
   "ali_kitchen__patched_umbrella": {
    "kind": "closed_umbrella"
+  },
+  "ch2_medic_transport__yellow_umbrella": {
+   "kind": "child_umbrella"
   },
   "ch2_medic_transport__closed_umbrella": {
    "kind": "closed_umbrella"

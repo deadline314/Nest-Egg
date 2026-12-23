@@ -621,6 +621,27 @@
   },
   {
    "kind": "sprite",
+   "id": "xiaowei_umbrella",
+   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__yellow_umbrella.png",
+   "pos": [
+    0,
+    0
+   ],
+   "scale": 0.2,
+   "source_width": 56,
+   "filter": "linear",
+   "glow": false,
+   "visible": false,
+   "depth": "back",
+   "lighting": "physical",
+   "pivot": [
+    27.0,
+    250.0
+   ],
+   "support": "小薇的手，傘尖點在地上；keep 路交給阿勇"
+  },
+  {
+   "kind": "sprite",
    "id": "egret_broken_umbrella",
    "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__broken_umbrella.png",
    "pos": [

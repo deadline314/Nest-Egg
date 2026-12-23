@@ -228,44 +228,20 @@
   ],
   "flood_night": [
    {
-    "sound": "amb_rain",
-    "volume_db": -4
-   },
-   {
-    "sound": "amb_drip",
-    "volume_db": -10
-   },
-   {
-    "sound": "amb_wind",
-    "volume_db": -14
+    "sound": "amb_rain_heavy",
+    "volume_db": 8
    }
   ],
   "flood_blackout": [
    {
-    "sound": "amb_rain",
-    "volume_db": -4
-   },
-   {
-    "sound": "amb_drip",
-    "volume_db": -10
-   },
-   {
-    "sound": "amb_wind",
-    "volume_db": -14
+    "sound": "amb_rain_heavy",
+    "volume_db": 8
    }
   ],
   "flood_lightning": [
    {
-    "sound": "amb_rain",
-    "volume_db": -4
-   },
-   {
-    "sound": "amb_drip",
-    "volume_db": -10
-   },
-   {
-    "sound": "amb_wind",
-    "volume_db": -14
+    "sound": "amb_rain_heavy",
+    "volume_db": 8
    }
   ],
   "garden_day": [

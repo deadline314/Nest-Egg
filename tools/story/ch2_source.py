@@ -1005,7 +1005,7 @@ FORMAL_FRAMES = {
     )),
     # S13（導演稿 CH02_S13_DIRECTION）：cut 路的阿勇綁在帳桌左邊的椅子上；keep 路的阿勇站著，之後跟到門口。
     "ch2_t_s13_cut": Frame(MEDIC_LEDGER, _S13_CUT_CAST, True, ((0, medic_transport_staging.medic_opening(keep=False)),)),
-    "ch2_t_s13_keep": Frame(MEDIC_LEDGER, _S13_KEEP_CAST, True, ((0, medic_transport_staging.medic_opening(keep=True)),)),
+    "ch2_t_s13_keep": Frame(MEDIC_LEDGER, _S13_KEEP_CAST, True, ((0, medic_transport_staging.medic_opening(keep=True)), (4, medic_transport_staging.xiaowei_gives_umbrella()))),
     # 取帳：凜在帳桌前背對房間翻帳，鷺拿著傘走向裝卸機；cut 路阿勇綁在畫面外左邊的椅子上，keep 路他站在門邊講完那句才出門。
     "ch2_t_s13_cabinet": Frame(MEDIC_LEDGER, (Cast("rin", 300, -1, layer=medic_transport_staging.LAYER["rin"]), Cast("egret", 420, 1, kind="egret/transport", layer=medic_transport_staging.LAYER["egret"]),
                                                 Cast("yong", medic_transport_staging.YONG_OFFSTAGE_X, -1, layer=2)), cues=(
