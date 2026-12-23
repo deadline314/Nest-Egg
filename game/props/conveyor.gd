@@ -2,7 +2,7 @@ class_name Conveyor
 extends Node2D
 ## 輸送帶（NE-401）：站在帶面上的人（玩家與敵人都一樣）每一個物理影格被往帶子的方向推一段（用 move_and_collide，
 ## 撞到牆就停，不會穿牆）；跳起來就不受影響。右端的馬達被玩家的子彈、近戰或爆炸打中時，帶子反轉。
-## 帶面上的箭頭紋路跟著方向移動，只在畫面內才重畫。原點在輸送帶左端的地面上；方向跟著檢查點保存。
+## 帶面、滾筒跟著方向轉，馬達會抖；反轉時先煞停再反跑。原點在輸送帶左端的地面上；方向跟著檢查點保存。
 
 signal reversed(conveyor: Conveyor)
 
@@ -10,14 +10,23 @@ const GROUP := &"conveyors"
 const BELT_HEIGHT := 4.0
 ## 帶面上方多高以內的腳底算「站在帶子上」。
 const STAND_BAND := 6.0
-const CHEVRON_SPACING := 12.0
-const BELT_COLOR := Color("22272f")
-const BELT_EDGE := Color("566170")
-const ARROW_COLOR := Color(0.95, 0.72, 0.25, 0.75)
-const MOTOR_SIZE := Vector2(18.0, 16.0)
-const MOTOR_COLOR := Color("3a414c")
-## 馬達帶動輪的半徑（像素）。
-const MOTOR_PULLEY := 5.0
+const ART := "res://art/props/conveyor/%s.png"
+## 圖片一個像素等於幾個世界像素。
+const SCALE := 0.11
+## 圖片裡輪軸與燈的位置（圖片像素）。
+const TAIL_DRUM := Vector2(61.0, 38.0)
+const HEAD_DRUM := Vector2(94.0, 37.0)
+const SPAN_ROLLERS: Array[Vector2] = [Vector2(88.0, 33.0), Vector2(265.0, 33.0)]
+const MOTOR_LAMP := Vector2(242.0, 88.0)
+## 鐵樑那張圖的上緣高度：膠帶的近側邊緣剛好落在這條線上。
+const BEAM_TOP := -1.4
+const HEAD_OVERHANG := 4.0
+const BELT_INSET := 5.0
+const PIT_COLOR := Color("0b0c0f")
+const MOTOR_SIZE := Vector2(30.0, 18.0)
+const MOTOR_SHAKE := 0.2
+## 反轉時從全速到反向全速要幾秒。
+const TURN_TIME := 0.35
 const LAMP_FORWARD := Color(0.35, 0.95, 1.0)
 const LAMP_BACK := Color(1.0, 0.55, 0.2)
 ## 玩家離帶子兩端多遠以內顯示提示（像素）。
@@ -31,7 +40,14 @@ var length := 256.0
 var health: HealthComponent
 var hurtbox: Hurtbox
 
+## 帶子現在真正跑多快：反轉後往 speed 靠過去。
+var _pace := 0.0
 var _scroll := 0.0
+var _shake := 0.0
+var _belt: Sprite2D
+var _motor: Node2D
+var _lamp: Node2D
+var _wheels: Array[Sprite2D] = []
 var _cooldown := 0.0
 var _flipped := false
 var _sensor: Area2D
@@ -46,6 +62,7 @@ func configure(p_data: ConveyorData, p_cell: Vector2i, tile_size: int) -> void:
 	cell = p_cell
 	length = float(data.length_tiles * tile_size)
 	speed = data.speed
+	_pace = speed
 	_half_tile = tile_size * 0.5
 
 
@@ -57,6 +74,7 @@ func _ready() -> void:
 	add_to_group(GROUP)
 	add_to_group(WorldState.GROUP)
 	position.x -= _half_tile  # 關卡把生成物放在格子中央；帶子從格子左緣開始
+	_build_picture()
 	# 只用來找出帶面上方的人；不擋任何東西。
 	_sensor = Area2D.new()
 	_sensor.collision_layer = 0
@@ -130,13 +148,14 @@ func reverse() -> bool:
 	Fx.sparks(motor_center(), Palette.WARNING, 6, 120.0, 0.3)
 	Sfx.play(&"switch", -4.0)
 	reversed.emit(self)
-	queue_redraw()
+	_lamp.queue_redraw()
 	return true
 
 
 func _physics_process(delta: float) -> void:
 	_cooldown = maxf(0.0, _cooldown - delta)
-	var push := Vector2(speed * delta, 0.0)
+	_pace = move_toward(_pace, speed, absf(data.speed) * 2.0 / TURN_TIME * delta)
+	var push := Vector2(_pace * delta, 0.0)
 	for body in _sensor.get_overlapping_bodies():
 		var mover := body as CharacterBody2D
 		if mover == null or not mover.is_on_floor():
@@ -148,54 +167,86 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	if not _on_screen:
+	if not _on_screen or Settings.get_reduce_ui_motion():
 		return
-	if not Settings.get_reduce_ui_motion():
-		_scroll = fposmod(_scroll + speed * delta, CHEVRON_SPACING)
-	queue_redraw()
+	_scroll = fposmod(_scroll + _pace * delta, _belt.texture.get_width() * SCALE)
+	_belt.region_rect.position.x = -_scroll / SCALE
+	for wheel in _wheels:
+		wheel.rotation += _pace * delta / (wheel.texture.get_width() * SCALE * 0.5)
+	_shake += delta * 90.0
+	_motor.position.y = sin(_shake) * MOTOR_SHAKE * absf(_pace / data.speed)
 
 
-func _draw() -> void:
-	if data == null:
-		return
-	# 帶面：一條低矮的深色帶子，上緣一條受光的亮邊，兩端是會轉的滾輪。
-	draw_rect(Rect2(0.0, -BELT_HEIGHT, length, BELT_HEIGHT), BELT_COLOR)
-	draw_line(Vector2(0.0, -BELT_HEIGHT + 0.5), Vector2(length, -BELT_HEIGHT + 0.5), BELT_EDGE, 1.0)
-	_draw_pulley(Vector2(0.0, -BELT_HEIGHT * 0.5), BELT_HEIGHT * 0.75)
-	# 箭頭紋路：指向目前的方向，跟著帶子移動。
-	var direction := signf(speed) if not is_zero_approx(speed) else 1.0
-	var x := _scroll
-	while x < length:
-		var tip := Vector2(x + 2.0 * direction, -BELT_HEIGHT * 0.5)
-		draw_line(tip, tip + Vector2(-3.0 * direction, -1.4), ARROW_COLOR, 1.0)
-		draw_line(tip, tip + Vector2(-3.0 * direction, 1.4), ARROW_COLOR, 1.0)
-		x += CHEVRON_SPACING
-	# 馬達：右端切角的機殼（不是方塊），上緣受光、側面散熱槽，帶動輪露在帶子末端；方向燈青色＝原方向、橘色＝反轉中。
-	var w := MOTOR_SIZE.x
-	var h := MOTOR_SIZE.y
-	var c := 4.0
-	var shell := PackedVector2Array([
-		Vector2(length + 2.0, 0.0), Vector2(length + 2.0, -h + c), Vector2(length + 2.0 + c, -h),
-		Vector2(length + w - c, -h), Vector2(length + w, -h + c), Vector2(length + w, 0.0)])
-	draw_colored_polygon(shell, MOTOR_COLOR)
-	draw_polyline(PackedVector2Array([shell[1], shell[2], shell[3], shell[4]]), BELT_EDGE, 1.0)  # 上緣受光
-	for i in 3:
-		var y := -h * 0.45 + i * 3.0
-		draw_line(Vector2(length + w * 0.45, y), Vector2(length + w - 3.0, y), BELT_COLOR, 1.0)
-	draw_rect(Rect2(length + 1.0, -1.5, w, 1.5), BELT_COLOR)  # 底座
-	_draw_pulley(Vector2(length + 1.0, -MOTOR_PULLEY), MOTOR_PULLEY)  # 輪子坐在地面上
-	var lamp := Vector2(length + w * 0.5 + 1.0, -h + 3.5)
-	draw_circle(lamp, 1.6, LightKit.glow(LAMP_BACK if _flipped else LAMP_FORWARD, 1.4))
+## 圖由 art_src/props/conveyor/cut.py 切好：鐵樑嵌在地面裡，膠帶略高於地面，滾筒跟著帶子轉。
+func _build_picture() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	var tail_art := _art("tail")
+	var span_art := _art("span")
+	var head_art := _art("head")
+	var motor_art := _art("motor")
+	var belt_art := _art("belt")
+	var ends := (tail_art.get_width() + head_art.get_width()) * SCALE
+	var spans := maxi(1, roundi((length + HEAD_OVERHANG - ends) / (span_art.get_width() * SCALE)))
+	var stretch := (length + HEAD_OVERHANG - ends) / (spans * span_art.get_width() * SCALE)
+	var pit := ColorRect.new()  # 帶子底下是空的坑
+	pit.color = PIT_COLOR
+	pit.position = Vector2(2.0, BEAM_TOP)
+	pit.size = Vector2(length, (tail_art.get_height() - 6.0) * SCALE)
+	pit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(pit)
+	var middle := _picture(span_art, Vector2(tail_art.get_width() * SCALE, BEAM_TOP))
+	middle.region_enabled = true
+	middle.region_rect = Rect2(0.0, 0.0, span_art.get_width() * spans, span_art.get_height())
+	middle.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	middle.scale.x *= stretch
+	_picture(tail_art, Vector2(0.0, BEAM_TOP))
+	var head := _picture(head_art, Vector2(length + HEAD_OVERHANG - head_art.get_width() * SCALE, BEAM_TOP))
+	for i in spans:
+		for at in SPAN_ROLLERS:
+			_wheel(_art("roller"), middle.position + Vector2((i * span_art.get_width() + at.x) * stretch, at.y) * SCALE)
+	_wheel(_art("drum"), Vector2(TAIL_DRUM.x * SCALE, BEAM_TOP + TAIL_DRUM.y * SCALE))
+	_wheel(_art("drum"), head.position + HEAD_DRUM * SCALE)
+	_belt = _picture(belt_art, Vector2(BELT_INSET, BEAM_TOP - (belt_art.get_height() - 5.0) * SCALE))
+	_belt.region_enabled = true
+	_belt.region_rect = Rect2(0.0, 0.0, (length - BELT_INSET * 2.0) / SCALE, belt_art.get_height())
+	_belt.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	_motor = Node2D.new()
+	add_child(_motor)
+	var shell := _picture(motor_art, Vector2(length + 1.0, -MOTOR_SIZE.y), _motor)
+	shell.scale = MOTOR_SIZE / motor_art.get_size()
+	_lamp = Node2D.new()
+	_lamp.position = shell.position + MOTOR_LAMP * shell.scale
+	_lamp.draw.connect(_draw_lamp)
+	_motor.add_child(_lamp)
 
 
-## 滾輪：圓盤加三根跟著帶子轉的輻條。
-func _draw_pulley(center: Vector2, radius: float) -> void:
-	draw_circle(center, radius, BELT_COLOR)
-	draw_arc(center, radius, 0.0, TAU, 12, BELT_EDGE, 1.0)
-	var spin := -_scroll / radius
-	for i in 3:
-		var angle := spin + i * TAU / 3.0
-		draw_line(center, center + Vector2.from_angle(angle) * (radius - 0.5), BELT_EDGE, 1.0)
+## 方向燈：青色＝原方向、橘色＝反轉中；中間亮、外圈淡，不是一塊平的圓。
+func _draw_lamp() -> void:
+	var colour := LAMP_BACK if _flipped else LAMP_FORWARD
+	_lamp.draw_circle(Vector2.ZERO, 3.0, Color(colour, 0.16))
+	_lamp.draw_circle(Vector2.ZERO, 1.5, Color(colour, 0.75))
+	_lamp.draw_circle(Vector2(-0.2, -0.2), 0.7, LightKit.glow(colour, 1.4))
+
+
+static func _art(piece: String) -> Texture2D:
+	return LitTextures.load_texture(ART % piece, Vector2i(32, 32))
+
+
+func _picture(texture: Texture2D, at: Vector2, parent: Node = self) -> Sprite2D:
+	var sprite := Sprite2D.new()
+	sprite.texture = texture
+	sprite.centered = false
+	sprite.position = at
+	sprite.scale = Vector2(SCALE, SCALE)
+	parent.add_child(sprite)
+	return sprite
+
+
+func _wheel(texture: Texture2D, center: Vector2) -> void:
+	var sprite := _picture(texture, center)
+	sprite.centered = true
+	sprite.rotation = center.x  # 每個滾筒的刻痕朝不同方向
+	_wheels.append(sprite)
 
 
 # 檢查點狀態（WorldState）：方向。
@@ -211,4 +262,6 @@ func restore_state(saved: Variant) -> void:
 	if saved is bool and saved != _flipped:
 		_flipped = saved
 		speed = -data.speed if _flipped else data.speed
-		queue_redraw()
+		_pace = speed
+		if _lamp != null:
+			_lamp.queue_redraw()
