@@ -56,6 +56,8 @@ static func _check_level(suite: TestSuite) -> void:
 	var material := wet.material as ShaderMaterial
 	suite.check(float(material.get_shader_parameter(&"reflect_strength")) > 0.0 and float(material.get_shader_parameter(&"break_up")) > 0.0 and wet._copy != null and wet._copy.visible,
 			"high quality mirrors the scene in the wet ground and breaks lamp reflections with ripples")
+	suite.check(wet._copy != null and wet._copy.copy_mode == BackBufferCopy.COPY_MODE_VIEWPORT,
+			"the mirrored picture is copied whole on every frame, so the wet ground never reads its own last frame and burns out")
 	# 燈的倒影與燈下的雨絲：把鏡頭附近的燈交給著色器。
 	# 挑一盞現在亮著的燈（鏡頭外的燈會被光源預算暫時關掉）。會閃的燈先固定在正常亮度（量的時候不會剛好閃到最暗），
 	# 再等光源預算把燈打開（負載高時要多幾格），條件成立才量，不靠固定格數。

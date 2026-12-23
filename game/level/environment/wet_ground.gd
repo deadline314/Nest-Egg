@@ -50,6 +50,8 @@ func _ready() -> void:
 	_material.set_shader_parameter(&"surfaces", _surface_texture())
 	material = _material
 	# 倒映要讀到「角色已經畫好」的畫面：在這一層前面複製一次畫面（只有高畫質需要）。
+	# 一定要整張：引擎把 COPY_MODE_RECT 的範圍當成畫面像素，用節點座標等於沒複製，倒映會讀到上一格的自己，
+	# 一出現無效數值（NaN）就永遠留著，地面整片爆白（NE-581）。整張只多 0.014 毫秒。
 	_copy = BackBufferCopy.new()
 	_copy.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
 	_copy.show_behind_parent = true  # 在這一層畫之前複製
@@ -114,7 +116,6 @@ func _process(delta: float) -> void:
 	scale = Vector2(view.size.x, maxf(strip.y - strip.x, 0.001))
 	_material.set_shader_parameter(&"origin", position)
 	_material.set_shader_parameter(&"size", scale)
-	_fit_copy()
 	_material.set_shader_parameter(&"clock", _clock)
 	_material.set_shader_parameter(&"pixels_per_unit", absf(to_screen.get_scale().y))
 	var count := WeatherLights.update(get_tree(), view) if _tier != LightQuality.Tier.LOW else 0
@@ -148,17 +149,6 @@ func wet_strip(view: Rect2) -> Vector2:
 				bottom = maxf(bottom, rain._stops[index].z)
 	top = clampf(top, view.position.y, view.end.y)
 	return Vector2(top, clampf(bottom + BAND, top, view.end.y))
-
-
-## 倒映只需要濕地那一條和它上方 BAND 以內的畫面，不必整張複製。
-## 衝擊波也讀同一份複製，它出現時才複製整張。
-func _fit_copy() -> void:
-	if not is_instance_valid(_copy) or not _copy.visible:
-		return
-	var ring := Fx._rings.any(func(each: ShockRing) -> bool: return is_instance_valid(each) and each.visible)
-	_copy.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT if ring else BackBufferCopy.COPY_MODE_RECT
-	var above := (BAND * SQUASH + 4.0) / scale.y
-	_copy.rect = Rect2(0.0, -above, 1.0, 1.0 + above)
 
 
 func _draw() -> void:
