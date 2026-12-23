@@ -140,6 +140,8 @@ class Segment:
     ambience_only: str = ""
     skip_then: bool | str = False     # True＝略過後只寫最後一段的旗標；"play"＝只略過這一段，下一段照常播
     cancel_on_skip: bool = False
+    skip_once_seen: bool = False      # 搭配 cancel_on_skip：第一次要看完；完整看過一次以後（跨輪）可以整段跳過
+    title: str = ""                   # 圖鑑回看時的名稱；空白＝圖鑑不列
     reference_items: tuple[str, ...] = ()
     cancel_choice_on_back: bool = False
     budget: float = 0.0               # 預估秒數上限（CutsceneChecker.estimate_seconds）；自己帶舞台的段落才寫

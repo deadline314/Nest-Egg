@@ -5,12 +5,14 @@ OBJECTS = {
     "anchor_counterfoil": ("☰", 20, "搬運回單", "查看搬運回單"),
     "anchor_chair": ("♮", 34, "錨椅記錄板", "比對錨椅記錄"),
     "life_notebook": ("▤", 48, "生活筆記", "翻開生活筆記"),
+    "flood_chip": ("⏵", 57, "讀片機", "用讀片機"),
 }
 POINTS = {name: (AREA, x, 19) for name, (_, x, _, _) in OBJECTS.items()}
 PROMPTS = {
     "查看搬運回單": ("Look at the hauling counterfoil", "運搬控えを見る"),
     "比對錨椅記錄": ("Compare the anchor chair record", "錨の椅子の記録を照合する"),
     "翻開生活筆記": ("Open the household notebook", "暮らしの手帳を開く"),
+    "用讀片機": ("Use the chip reader", "チップリーダーを使う"),
 }
 
 

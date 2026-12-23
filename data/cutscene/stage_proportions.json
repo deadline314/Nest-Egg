@@ -420,6 +420,10 @@
    "kind": "notebook",
    "exempt": "照關卡同一個大小：一疊鈔票和信封，比一般筆記本高"
   },
+  "basement__chip_reader": {
+   "kind": "low_table",
+   "exempt": "讀片機沒有通用尺寸；照關卡同一個大小（約 0.35H，放在地上）"
+  },
   "basement__kerosene_heater": {
    "kind": "low_table",
    "exempt": "煤油暖爐沒有通用尺寸；照關卡同一個大小（約 0.4H）"

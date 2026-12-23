@@ -1640,6 +1640,112 @@
     290,
     294
    ]
+  },
+  "ch5_flood_street": {
+   "ambient": "#6a7690",
+   "source": {
+    "pos": [
+     1108.8,
+     61.6
+    ],
+    "color": "#ffc98a",
+    "what": "街中間還亮著的路燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      1108.8,
+      61.6
+     ],
+     "color": "#ffc98a",
+     "radius": 420,
+     "energy": 0.5,
+     "role": "key"
+    },
+    {
+     "pos": [
+      510.4,
+      61.6
+     ],
+     "color": "#ffc98a",
+     "radius": 380,
+     "energy": 0.4,
+     "role": "practical"
+    },
+    {
+     "pos": [
+      1425.6,
+      132.0
+     ],
+     "color": "#ffc98a",
+     "radius": 380,
+     "energy": 0.4,
+     "role": "practical"
+    },
+    {
+     "pos": [
+      202.4,
+      212.0
+     ],
+     "color": "#ffc07a",
+     "radius": 320,
+     "energy": 0.45,
+     "role": "practical"
+    }
+   ],
+   "note": "洪水夜的港區街道：背景照片裡已經有光，這裡只照演員。三盞路燈和當舖門口的燈；停電（dark）以後只剩當舖那盞。",
+   "floor_range": [
+    297.5,
+    302.5
+   ]
+  },
+  "ch5_flood_chair": {
+   "ambient": "#747888",
+   "source": {
+    "pos": [
+     350,
+     31
+    ],
+    "color": "#ffd59a",
+    "what": "錨椅正上方垂下來的吊燈"
+   },
+   "lights": [
+    {
+     "pos": [
+      350,
+      31
+     ],
+     "color": "#ffd59a",
+     "radius": 460,
+     "energy": 0.5,
+     "role": "key"
+    },
+    {
+     "pos": [
+      630,
+      300
+     ],
+     "color": "#ff9a4a",
+     "radius": 200,
+     "energy": 0.3,
+     "role": "fill"
+    },
+    {
+     "pos": [
+      1256.8000000000002,
+      240
+     ],
+     "color": "#9fd8e8",
+     "radius": 200,
+     "energy": 0.35,
+     "role": "practical"
+    }
+   ],
+   "note": "七年前與現在的地下室檔案間，同一個位置：背景照片裡已經有光，這裡只照演員。錨椅正上方的吊燈是主光，暖爐補低處的橘光，讀片機的螢幕照到現在的凜。",
+   "floor_range": [
+    317.5,
+    322.5
+   ]
   }
  }
 }

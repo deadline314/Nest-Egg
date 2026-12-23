@@ -20,6 +20,8 @@ const ChoicePanel := preload("res://game/cutscene/cutscene_choice_panel.gd")
 const ROOM_CAMERA_TIME := 0.35
 ## 效果層（色調、閃光、雜訊、淡入淡出、黑邊、字幕、對話）的 z_index 起點，需高於任何角色零件。
 const EFFECT_Z := 200
+## 按鍵提示（press 步驟）在畫面上的高度：下黑邊上面一點。
+const PRESS_Y := 292.0
 ## 過場閃電預設的距離（公里）：雷聲約 3 秒後到。
 const LIGHTNING_KM := 1.0
 
@@ -96,6 +98,7 @@ var _choice_options: Array[Dictionary] = []
 var _choice_step: Dictionary = {}
 var _chosen := -1
 var _pending_steps: Array = []
+var _playable: CutscenePlayable   ## 正在玩的那一段（play 步驟）
 var _skip_defaults_pending := false
 var _skip_defaults_request := 0
 var _skip_defaults_payload: Dictionary = {}
@@ -118,6 +121,7 @@ func _init() -> void:
 		"prop_release": _do_prop_release, "prop_visible": _do_prop_visible,
 		"part_layer": _do_part_layer,
 		"world_action": _do_world_action,
+		"play": _do_play, "press": _do_press, "part": _do_part, "part_done": _do_part_done,
 	}
 
 
@@ -366,6 +370,11 @@ func _input(event: InputEvent) -> void:
 		return  # focused buttons handle keyboard, controller and pointer confirmation
 	if event.is_action_pressed(&"pause") or event.is_action_pressed(&"ui_cancel"):
 		skip()
+		get_viewport().set_input_as_handled()
+	elif _playable != null:
+		get_viewport().set_input_as_handled()   # 走路與互動由那一段自己讀，這裡只是不讓底下的關卡收到
+	elif _pressing and event.is_action_pressed(&"interact"):
+		_advance_requested = true
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed(&"ui_accept") or shoot_pressed or event.is_action_pressed(&"jump") \
 			or (event.is_action_pressed(&"interact") and _overlay_mode and _dialogue.visible \
@@ -1550,6 +1559,122 @@ func _show_reference_map(level: Level, location: Dictionary, title: String) -> v
 	map.closed.connect(func() -> void: _choice_map = null)
 	UiOverlay.open(_root, map)
 	_isolate_ui_lighting(map)
+
+
+# ---------------------------------------------------------------------------
+# 玩家操作的段落（ST-83）
+# ---------------------------------------------------------------------------
+
+## 分段：做完就記下 done 旗標，離開或讀檔後再回來從下一段接著演。回看時整場重演，不看也不寫旗標。
+func _do_part(step: Dictionary) -> void:
+	var done := StringName(str(step.get("done", "")))
+	if GameState.has_flag(done) and not _replaying():
+		return
+	_pending_steps = (step.get("steps", []) as Array).duplicate(true)
+	_pending_steps.append({"do": "part_done", "done": done})
+
+
+func _do_part_done(step: Dictionary) -> void:
+	if not _replaying():
+		GameState.set_flag(step["done"])
+
+
+func _replaying() -> bool:
+	return Story.is_replay_player(self)
+
+
+## 交給玩家操作的一段（CutscenePlayable）；略過、中斷時一起收掉。
+func _do_play(step: Dictionary) -> void:
+	var game := CutscenePlayable.open(self, step)
+	if game == null:
+		return
+	add_child(game)
+	if not game.begin():
+		push_error("[Cutscene] %s：「%s」開不起來，已略過" % [_current_where, step.get("game", "")])
+		game.free()
+		return
+	_playable = game
+	while _running and not skipping and not game.finished:
+		await get_tree().process_frame
+	if is_instance_valid(game):
+		game.close()
+		game.queue_free()
+	_playable = null
+
+
+var _pressing := false
+
+
+## 等玩家按一下互動鍵才往下演；text 是按下去會做的事。
+func _do_press(step: Dictionary) -> void:
+	var hint := UiKit.heading(InputBindings.format("{interact} " + str(step.get("text", ""))), UiStyle.color(&"ink"), HORIZONTAL_ALIGNMENT_CENTER)
+	KeyLegend.attach_key(hint, &"interact")
+	add_hud(hint)
+	hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	hint.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	hint.offset_top = PRESS_Y - SCREEN.y
+	_advance_requested = false
+	_pressing = true
+	while _running and not skipping and not _advance_requested and is_equal_approx(speed, 1.0):
+		await get_tree().process_frame
+	_pressing = false
+	_advance_requested = false
+	if is_instance_valid(hint):
+		hint.queue_free()
+
+
+# 給可操作段落用的：舞台、演員、鏡頭範圍、不擋操作的台詞。
+
+func stage() -> StageLibrary.Stage:
+	return _stage
+
+
+func actor_named(id: StringName) -> CutsceneActor:
+	return _actors.get(id)
+
+
+## 背景圖蓋得到的範圍（舞台座標）。
+func stage_rect() -> Rect2:
+	return _stage_art
+
+
+func to_screen(point: Vector2) -> Vector2:
+	return _stage_holder.position + point * _stage_holder.scale
+
+
+func add_hud(node: Control) -> void:
+	node.z_index = _fade.z_index - 1   # 淡出時跟畫面一起黑掉
+	_root.add_child(node)
+	_isolate_ui_lighting(node)
+
+
+## 邊走邊說的台詞：不等玩家按鍵，出完字由叫的人決定什麼時候收（hush）。
+func speak(step: Dictionary) -> void:
+	var id := str(step.get("speaker", ""))
+	var speaker := Story.speaker(id)
+	_set_talkers(StringName(id))
+	_dialogue.waits = false
+	_dialogue.show_line(speaker, str(step.get("text", "")), str(step.get("style", "normal")), _voice_of(step, speaker))
+
+
+func line_done() -> bool:
+	return _dialogue.is_complete()
+
+
+func hush() -> void:
+	_dialogue.waits = true
+	_dialogue.hide_box()
+	_set_talkers(&"")
+
+
+func cover(amount: float, time: float) -> void:
+	await _wait_tween(_start_fade({"to": amount, "time": time}))
+
+
+func shake(strength: float, time: float) -> void:
+	if not Settings.get_reduce_ui_motion():
+		_shake = strength
+		_shake_time = time
 
 
 func _do_branch(step: Dictionary) -> void:

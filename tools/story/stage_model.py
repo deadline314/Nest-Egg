@@ -63,10 +63,17 @@ def floor_extension(scene: str, modulate: str | None = None, start_row: int | No
     return layer
 
 
+def prop_art(scene: str, prop_id: str) -> str:
+    """擺設用的貼圖（PropData.texture）：同一張圖可以是好幾件擺設（街上和店裡的招牌）。沒寫就照 id 找。"""
+    path = PROP_DATA / scene / f"{prop_id}.tres"
+    match = re.search(r'^texture = "([^"]+)"', path.read_text(encoding="utf-8"), re.M) if path.exists() else None
+    return match[1] if match else PROP_ART % (scene, prop_id)
+
+
 def prop_layer(scene: str, prop_id: str, x: float, floor: float, scale: float, *, front: bool = False, glow: bool = False) -> dict:
     """關卡擺設貼在舞台上：左緣 x、底邊落在 floor；縮放＝演員縮放 × 世界寬 ÷ 貼圖寬（StageFitAudit 依此核對）。"""
     width, height = prop_size(scene, prop_id)
-    path = PROP_ART % (scene, prop_id)
+    path = prop_art(scene, prop_id)
     tex_w = png_width(_res_path(path))
     layer = {"kind": "sprite", "path": path, "pos": [round(x, 1), round(floor - height * scale, 1)],
              "scale": round(scale * width / tex_w, 4), "filter": "linear", "source_width": tex_w}

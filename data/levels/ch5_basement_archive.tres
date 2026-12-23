@@ -2,15 +2,16 @@
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
-[ext_resource type="Resource" path="res://data/npcs/ch5_life_notebook.tres" id="3_ch5_life_notebook"]
-[ext_resource type="Resource" path="res://data/npcs/ch5_gray_wage_notice.tres" id="4_ch5_gray_wage_notice"]
-[ext_resource type="Resource" path="res://data/npcs/ch5_redemption_appendix.tres" id="5_ch5_redemption_appendix"]
-[ext_resource type="Resource" path="res://data/npcs/ch5_anchor_counterfoil.tres" id="6_ch5_anchor_counterfoil"]
-[ext_resource type="Resource" path="res://data/npcs/ch5_archive_old_k.tres" id="7_ch5_archive_old_k"]
-[ext_resource type="Resource" path="res://data/npcs/ch5_anchor_chair.tres" id="8_ch5_anchor_chair"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="9_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/basement_amber.tres" id="10_basement_amber"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch5_basement_archive.tres" id="11_ch5_basement_archive"]
+[ext_resource type="Resource" path="res://data/npcs/ch5_flood_chip.tres" id="3_ch5_flood_chip"]
+[ext_resource type="Resource" path="res://data/npcs/ch5_life_notebook.tres" id="4_ch5_life_notebook"]
+[ext_resource type="Resource" path="res://data/npcs/ch5_gray_wage_notice.tres" id="5_ch5_gray_wage_notice"]
+[ext_resource type="Resource" path="res://data/npcs/ch5_redemption_appendix.tres" id="6_ch5_redemption_appendix"]
+[ext_resource type="Resource" path="res://data/npcs/ch5_anchor_counterfoil.tres" id="7_ch5_anchor_counterfoil"]
+[ext_resource type="Resource" path="res://data/npcs/ch5_archive_old_k.tres" id="8_ch5_archive_old_k"]
+[ext_resource type="Resource" path="res://data/npcs/ch5_anchor_chair.tres" id="9_ch5_anchor_chair"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="10_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/basement_amber.tres" id="11_basement_amber"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch5_basement_archive.tres" id="12_ch5_basement_archive"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("2_portal_data")
@@ -38,23 +39,10 @@ height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]
-script = ExtResource("2_portal_data")
-id = &"flood_memory_chip"
-local_replay = "res://game/cutscene/local_replay/flood_memory.tscn"
-requires_flag = &"ch5_anchor_identity_confirmed"
-locked_text = "先看錨椅旁邊的登記。"
-localized_locked_text = Dictionary[String, String]({"en": "Check the registration record beside the chair first.", "ja": "先に椅子のそばの登録記録を照合する。"})
-prompt = "{interact} 看洪水那一夜"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Play the flood memory", "ja": "{interact} 洪水の記憶を再生する"})
-width = 28
-height = 44
-style = "hidden"
-
-[sub_resource type="Resource" id="Resource_3"]
-script = ExtResource("9_lighting_zone")
+script = ExtResource("10_lighting_zone")
 start_tile = 14
 blend_tiles = 5
-profile = ExtResource("10_basement_amber")
+profile = ExtResource("11_basement_amber")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -66,20 +54,20 @@ height = 24
 legend = Dictionary[String, Resource]({
 "Ⅵ": SubResource("Resource_0"),
 "⇖": SubResource("Resource_1"),
-"⏵": SubResource("Resource_2"),
-"▤": ExtResource("3_ch5_life_notebook"),
-"▧": ExtResource("4_ch5_gray_wage_notice"),
-"◫": ExtResource("5_ch5_redemption_appendix"),
-"☰": ExtResource("6_ch5_anchor_counterfoil"),
-"♜": ExtResource("7_ch5_archive_old_k"),
-"♮": ExtResource("8_ch5_anchor_chair")
+"⏵": ExtResource("3_ch5_flood_chip"),
+"▤": ExtResource("4_ch5_life_notebook"),
+"▧": ExtResource("5_ch5_gray_wage_notice"),
+"◫": ExtResource("6_ch5_redemption_appendix"),
+"☰": ExtResource("7_ch5_anchor_counterfoil"),
+"♜": ExtResource("8_ch5_archive_old_k"),
+"♮": ExtResource("9_ch5_anchor_chair")
 })
 hints = PackedStringArray()
 chapter = &"ch5_paymaster"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("11_ch5_basement_archive")
+environment = ExtResource("12_ch5_basement_archive")
 layout_path = "res://data/levels/ch5_basement_archive_map.json"
-lighting_zones = Array[ExtResource("9_lighting_zone")]([SubResource("Resource_3")])
+lighting_zones = Array[ExtResource("10_lighting_zone")]([SubResource("Resource_2")])
 story_triggers = PackedStringArray()
 death_credit_cap = 250

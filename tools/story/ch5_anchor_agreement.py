@@ -3,6 +3,7 @@
 from ch1_closure import Binding, Option, Quest, QuestStep, all_of, flag, negate, say, set_flag
 from ch5_agreement_layout import APPENDIX, CONFIRMED, OLD_K
 import ch5_backup_trade
+import ch5_flood_memory
 
 EXPLAINED = "ch5_backup_trade_explained"
 CLAUSE_READ = "ch5_redemption_clause_read"
@@ -23,9 +24,12 @@ CLAUSE = (
 
 
 def _old_k(source, dispatch):
-    ready = all_of(flag(CONFIRMED), negate(flag(EXPLAINED)))
+    ready = all_of(flag(ch5_flood_memory.SEEN), negate(flag(EXPLAINED)))
     dispatch[OLD_K] = ["ch5_t_backup_revisit", "ch5_t_backup_clause_hint", OFFER]
-    source.add(OFFER, "5.08", (("rin", "老K。……椅子我看到了。"),),
+    source.add(OFFER, "5.08", (
+        ("rin", "你那天晚上揹我回來，我看到了。"),
+        ("old_k", "……妳看到了喔。"),
+    ),
                when=ready, cancel_choice_on_back=True, options=(
                    Option("explain", "問他為什麼把備份給別人。", EXPLAIN, "聽老K怎麼說。"),
                    Option("summary", "只問他拿去換了什麼。", SUMMARY, "先弄清楚他跟葉講好的條件。"),
@@ -64,10 +68,11 @@ def install(source, dispatch, chapter):
     _old_k(source, dispatch)
     _appendix(source, dispatch)
     source.quests.append(Quest(
-        "ch5_anchor_agreement", "main", "問清楚那筆交易，看完贖回附頁",
-        "錨椅的登記看過了。老K在樓梯旁邊，桌上有一份贖回附頁。",
+        "ch5_anchor_agreement", "main", "看完那張記憶片，再去問老K",
+        "錨椅是老K的。椅子旁邊留著一張記憶片，標籤寫著洪水那一夜。",
         "知道備份換了什麼，還有怎麼贖回來。", CLAUSE_READ,
-        (QuestStep("到地下室樓梯旁邊，問老K備份的事。", EXPLAINED, OLD_K),
+        (QuestStep("到地下室右邊的讀片機，看洪水那一夜。", ch5_flood_memory.KNOWN, ch5_flood_memory.CHIP),
+         QuestStep("到地下室樓梯旁邊，問老K備份的事。", EXPLAINED, OLD_K),
          QuestStep("看檯燈下那份記憶贖回附頁。", CLAUSE_READ, APPENDIX)),
         visible_flags=(CONFIRMED,), completion_requires_steps=True,
     ))

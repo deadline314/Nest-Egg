@@ -461,6 +461,31 @@
       }
     },
     {
+      "id": "ch5_t_flood_memory",
+      "source": "res://data/story/ch5_paymaster.json",
+      "npc": "res://data/npcs/ch5_flood_chip.tres",
+      "levels": [
+        "res://data/levels/ch5_basement_archive.tres"
+      ],
+      "role": "boundary",
+      "rule": {
+        "policy": "main_terminal_results_v1",
+        "then": "",
+        "mode": "animated",
+        "when": {
+          "flag": "ch5_anchor_identity_confirmed",
+          "equals": true
+        },
+        "operations": [
+          {
+            "kind": "flag",
+            "id": "ch5_flood_memory_seen",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
       "id": "ch5_t_ask_backup_trade",
       "source": "res://data/story/ch5_paymaster.json",
       "npc": "res://data/npcs/ch5_archive_old_k.tres",
@@ -504,7 +529,7 @@
         "when": {
           "all": [
             {
-              "flag": "ch5_anchor_identity_confirmed",
+              "flag": "ch5_flood_memory_seen",
               "equals": true
             },
             {
@@ -539,7 +564,7 @@
         "when": {
           "all": [
             {
-              "flag": "ch5_anchor_identity_confirmed",
+              "flag": "ch5_flood_memory_seen",
               "equals": true
             },
             {

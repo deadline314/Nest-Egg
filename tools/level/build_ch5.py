@@ -55,15 +55,6 @@ def _configure():
     anchor_layout.configure(kit)
     agreement_layout.configure(kit)
     TRANSLATIONS.update(agreement_layout.PROMPTS)
-    memory_key = "⏵"
-    if memory_key in kit.PORTALS or memory_key in kit.RES:
-        raise ValueError("Chapter Five flood memory glyph already in use")
-    kit.PORTALS[memory_key] = dict(
-        id="flood_memory_chip", to="", mode=0, style="hidden", w=28, h=44,
-        prompt="{interact} 看洪水那一夜", requires="ch5_anchor_identity_confirmed",
-        locked="先看錨椅旁邊的登記。",
-        local_replay="res://game/cutscene/local_replay/flood_memory.tscn",
-    )
     TRANSLATIONS.update(anchor_layout.PROMPTS)
 
     service_route.configure(kit, TRANSLATIONS, PORTAL_PROMPTS, PORTAL_LOCKS)
@@ -85,7 +76,6 @@ def main():
     areas = stair.extend(kit, alley.join(kit, revival.areas(area, GROUND)))
     anchor_layout.furnish(areas)
     archive = next(room for room in areas if room.id == "basement_archive")
-    archive.stand(57, "⏵")
     agreement_layout.furnish(archive)
 
     offer_layout.furnish(areas)

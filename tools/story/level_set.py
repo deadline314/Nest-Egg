@@ -9,7 +9,7 @@ import json
 import re
 from pathlib import Path
 
-from stage_model import PROP_ART, ROOT, _res_path, prop_layer, prop_size
+from stage_model import ROOT, _res_path, prop_art, prop_layer, prop_size
 
 TILE = 16
 HUNG = {"wall": "釘在牆上", "ceiling": "吊在天花板上"}
@@ -74,7 +74,7 @@ class LevelSet:
             if not (prop.get("ground") or deck or hung) or start >= left + width or start + self._size(prop["id"])[0] <= left:
                 continue
             scene = prop["id"].split("__")[0]
-            glow = _res_path(PROP_ART % (scene, prop["id"] + "_glow")).exists()
+            glow = _res_path(prop_art(scene, prop["id"]).replace(".png", "_glow.png")).exists()
             on_prop = prop.get("support") == "prop"
             base = plate_top + (self._hung_bottom(prop) - plate_y) * self.scale if hung or deck else self.floor
             layer = prop_layer(scene, prop["id"], self.x(start), base + prop.get("dy", 0) * self.scale, self.scale, glow=glow)

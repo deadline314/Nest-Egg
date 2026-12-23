@@ -59,7 +59,7 @@ static func _check_cameras(s: TestSuite, stages: Dictionary) -> void:
 		for user: Array in stages.get(plate["path"], []):
 			var layer: Dictionary = user[2]
 			var width := float(layer["scale"]) * float(layer["source_width"])
-			photos[StringName(user[0])] = Rect2(StageLayers.vec2_of(layer["pos"]), Vector2(width, width * 9.0 / 16.0)).grow(0.5)
+			photos[StringName(user[0])] = Rect2(StageLayers.vec2_of(layer["pos"]), Vector2(width, width * float(plate["rect"][3]) / float(plate["rect"][2]))).grow(0.5)
 	var outside := PackedStringArray()
 	var seen := 0
 	var scenes: Dictionary = Story.audit_data()["scenes"]

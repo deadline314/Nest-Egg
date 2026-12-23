@@ -4143,21 +4143,8 @@ width = 32
 height = 68
 
 [sub_resource type="Resource" id="Resource_urw7o"]
-script = ExtResource("3_sfgi7")
-id = &"flood_memory_chip"
-prompt = "{interact} 看洪水那一夜"
-localized_prompts = Dictionary[String, String]({
-"en": "{interact} Play the flood memory",
-"ja": "{interact} 洪水の記憶を再生する"
-})
-requires_flag = &"ch5_anchor_identity_confirmed"
-locked_text = "先看錨椅旁邊的登記。"
-localized_locked_text = Dictionary[String, String]({
-"en": "Check the registration record beside the chair first.",
-"ja": "先に椅子のそばの登録記録を照合する。"
-})
-width = 28
-style = "hidden"
+script = ExtResource("7_04qia")
+id = &"ch5_flood_chip"
 
 [sub_resource type="Resource" id="Resource_f1lrm"]
 script = ExtResource("7_04qia")
@@ -6082,7 +6069,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch4_ward_lamp_bay.tres": "833b7d73b8de25d4500126921e68db15e11af3789bd122624f39e9d9e50636d1",
 "res://data/levels/ch4_ward_reception.tres": "d2f11793d78ea818824c8ccb58ef70d531ece4deda13ccd63c2b2d82a3c9c4df",
 "res://data/levels/ch5_back_alley.tres": "ddec3ff0a037567bf39fef103332c9f5c95a6f601de591104a50cfb481c59996",
-"res://data/levels/ch5_basement_archive.tres": "456518fade1a9fefbe28d257aafb835da6ee11cc03de3301f69ba95d16da1370",
+"res://data/levels/ch5_basement_archive.tres": "fa23723a077eaffa5b1349542be44890a4ed6de3bf8c18749093e23be34c5fbc",
 "res://data/levels/ch5_basement_stair.tres": "3d51ffd9e93d2b2a073700ffa00dddc8003befd4e8dad44b258e990f1bc70e7d",
 "res://data/levels/ch5_gray_path.tres": "bce883bb94553d60d39dcbadb0b4a6a1fa9a504bc487e3060de5d24f11120655",
 "res://data/levels/ch5_harbor_street.tres": "f14a18b9ef9e05755f162f6273d8e86180ed4aa887e131e746365467170b44c3",
@@ -6210,10 +6197,11 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch4_workbench.tres": "046b51568c3414f99e0c167ffe325d0da293d2088c7cc66c4c2be8af86a65152",
 "res://data/npcs/ch5_anchor_chair.tres": "25f64ed2d5b966bf1bacfb12d1136de7d98c9f63ce6e4644df28e4efa0ad302e",
 "res://data/npcs/ch5_anchor_counterfoil.tres": "1540e1dfc8b7d7ccd8b5f2a17cdba58fa3bfb1173e161d7260e49735abe6d5f1",
-"res://data/npcs/ch5_archive_old_k.tres": "c09563810757988042d0358788cfd144076d51b0eda4e4e42547e4600cea8436",
+"res://data/npcs/ch5_archive_old_k.tres": "c79e31939b1226459f2a581c6dc730861b7f42bff3a370cfa07c2ab3ebc21ad8",
 "res://data/npcs/ch5_bian_coat.tres": "279aa7a5f69d7b88fd17d63eef9cccedabd664d5f826ca9599dd69199075fb86",
 "res://data/npcs/ch5_door_notice.tres": "e636fd19a118938fed46f7eb998754069539231553d3037b53826c976f9549ba",
 "res://data/npcs/ch5_fee_ledger.tres": "06a43efc3359fa1688a42b3504c689b0ffd3e4ec4edbea6f0b91049eca851025",
+"res://data/npcs/ch5_flood_chip.tres": "462748e7ff460a845398d0860d289682b8d2d91978cf5f48d986f116aad40ecc",
 "res://data/npcs/ch5_gray_return_latch.tres": "bdb784103eb747bd333b16fe6ab3928eb080ccb3cb0ef7a4fa80decb2b99b214",
 "res://data/npcs/ch5_gray_wage_notice.tres": "15717a8c4a53c753d0f45d1c0d9b4e0f59ef0972a278f05ef443bc46ae80e9da",
 "res://data/npcs/ch5_life_notebook.tres": "68de3ab19c8a3a959a33156277a31ce36ed9968eadddb41dddca093bd0401ca6",

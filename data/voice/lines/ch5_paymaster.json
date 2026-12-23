@@ -123,7 +123,8 @@
   ],
   "ch5_t_anchor_record": [
    ["ch5_t_anchor_record_01","……是老K。","……老Kだ。","...It's Old K.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch5_t_anchor_record_02","……椅墊都坐凹了。","……座面が、へこんでる。","...The seat's all worn down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch5_t_anchor_record_02","……椅墊都坐凹了。","……座面が、へこんでる。","...The seat's all worn down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_anchor_record_03","那天的事我都不記得。右邊那台應該能讀。","あの日のこと、何も覚えてない。右のあれで読めるはず。","I don't remember anything from that day. That machine on the right should read it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_anchor_life_blank": [
    ["ch5_t_anchor_life_blank_01","最後一頁……是空的。","最後のページ……何も書いてない。","The last page... it's empty.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
@@ -131,8 +132,30 @@
   "ch5_t_anchor_life_notebook": [
    ["ch5_t_anchor_life_notebook_01","這是他的字。……他在寫我？","あいつの字だ。……私のこと？","That's his writing. ...Is this about me?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
+  "ch5_t_flood_chair_first": [
+   ["ch5_t_flood_chair_first_01","讀片機。……先看那張椅子。","チップリーダー。……先にあの椅子を見よう。","A chip reader. …I'll look at that chair first.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_flood_revisit": [
+   ["ch5_t_flood_revisit_01","看一次就夠了。","一回見れば、もういい。","Once was enough.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_flood_memory": [
+   ["ch5_t_flood_memory_01","凜。……妳有聽到嗎？","凜。……聞こえるか？","Rin. …Can you hear me?",{"emotion":"tense","intensity":2,"volume":"soft","pace":"fast","contour":"question"}],
+   ["ch5_t_flood_memory_02","復原館沒有人了，還好我店裡有一台。","復元館にはもう誰もいない。うちの店に一台あってよかった。","Nobody's left at the restoration hall. Good thing I've got one at the shop.",{"emotion":"tense","intensity":2,"volume":"soft","pace":"fast","contour":"statement"}],
+   ["ch5_t_flood_memory_03","水退了我再回去找妳爸媽。妳先跟我回店裡。","水が引いたら、父さんと母さんは俺が探しに戻る。お前は先に、店へ来い。","I'll go back for your mum and dad when the water's down. You come to the shop with me first.",{"emotion":"tense","intensity":2,"volume":"soft","pace":"fast","contour":"statement"}],
+   ["ch5_t_flood_memory_04","妳抓好喔。沒關係，我抓著就好。","しっかりつかまってろよ。いい、俺がつかんでる。","Hold on tight, now. That's all right, I've got you.",{"emotion":"tense","intensity":2,"volume":"soft","pace":"fast","contour":"statement"}],
+   ["ch5_t_flood_memory_05","電停了。店裡有發電機，不用怕。","停電だ。店には発電機がある、心配いらん。","Power's out. The shop has a generator, don't you worry.",{"emotion":"tense","intensity":2,"volume":"soft","pace":"fast","contour":"statement"}],
+   ["ch5_t_flood_memory_06","妳的作業本還在我店裡，明天要交的吧？","お前の宿題、うちの店に置きっぱなしだぞ。明日出すんだろう？","Your homework's still at my shop. It's due tomorrow, isn't it?",{"emotion":"tense","intensity":2,"volume":"soft","pace":"fast","contour":"question"}],
+   ["ch5_t_flood_memory_07","到了。今天不用脫鞋。","着いたぞ。今日は、靴は脱がなくていい。","We're here. You don't have to take your shoes off today.",{"emotion":"tense","intensity":2,"volume":"soft","pace":"fast","contour":"statement"}],
+   ["ch5_t_flood_memory_08","妳現在答不了。我來按吧。","お前は今、返事ができないな。俺が押そう。","You can't answer right now. I'll press it.",{"emotion":"tense","intensity":2,"volume":"soft","pace":"fast","contour":"statement"}],
+   ["ch5_t_flood_memory_09","妳醒啦？妳睡了三天。先吃飯，菜要涼了。","起きたか。三日も寝てたぞ。先に飯を食え、冷めるから。","You're up? You slept three days. Eat first, it's getting cold.",{"emotion":"tense","intensity":2,"volume":"soft","pace":"fast","contour":"statement"}],
+   ["ch5_t_flood_memory_10","我那天就死了。","私、あの日に死んだんだ。","I died that day.",{"emotion":"tense","intensity":2,"volume":"soft","pace":"fast","contour":"statement"}],
+   ["ch5_t_flood_memory_11","我問他我爸媽在哪裡，他叫我先吃飯。","父さんと母さんはどこって聞いたら、先に飯を食えって。","I asked him where my parents were. He told me to eat first.",{"emotion":"tense","intensity":2,"volume":"soft","pace":"fast","contour":"statement"}],
+   ["ch5_t_flood_memory_12","後來我也沒再問。","そのあとは、私も聞かなかった。","I never asked again after that.",{"emotion":"tense","intensity":2,"volume":"soft","pace":"fast","contour":"statement"}],
+   ["ch5_t_flood_memory_13","……他下來了。","……下りてきた。","…He's coming down.",{"emotion":"tense","intensity":2,"volume":"soft","pace":"fast","contour":"statement"}]
+  ],
   "ch5_t_ask_backup_trade": [
-   ["ch5_t_ask_backup_trade_01","老K。……椅子我看到了。","老K。……椅子、見たよ。","Old K. ...I saw the chair.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch5_t_ask_backup_trade_01","你那天晚上揹我回來，我看到了。","あの夜、私を背負って帰ってきたの、見たよ。","I saw you carry me back that night.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_ask_backup_trade_02","……妳看到了喔。","……見たのか。","…You saw that, huh.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_explain_backup_trade": [
    ["ch5_t_explain_backup_trade_01","筆記最後一頁是空的。你每天問我的那句，怎麼沒寫？","ノートの最後、空だった。毎日私に聞くあれ、なんで書いてないの？","The last page of your notebook's empty. That thing you ask me every day. Why isn't it in there?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],

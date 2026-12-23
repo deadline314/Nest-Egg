@@ -32,6 +32,8 @@ var _box_rect := BOX_RECT
 var _safe_rect := Rect2()
 ## 對話框在上方（下方會蓋住演員時，NE-492）。
 var at_top := false
+## 等玩家按鍵才換句（右下角的 ▼）；邊走邊說的台詞（play 步驟）不等。
+var waits := true
 var _frame_slide := 0.0:
 	set(value):
 		_frame_slide = value
@@ -149,7 +151,7 @@ func _process(delta: float) -> void:
 		_text.follow(_speech)
 	elif not _text.is_revealed():
 		_text.reveal_all()
-	_continue.visible = is_complete() and (Settings.get_reduce_ui_motion() or int(_time * 3.0) % 2 == 0)
+	_continue.visible = waits and is_complete() and (Settings.get_reduce_ui_motion() or int(_time * 3.0) % 2 == 0)
 	_apply_style_motion()
 
 

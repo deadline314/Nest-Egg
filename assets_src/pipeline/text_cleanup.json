@@ -25441,6 +25441,83 @@
     "dawn_noodle_stall__noodle_table_world_empty.png": "1d2367ea9c922a99bbf9338c815251e299ab61c6fbc3c19679d517b7c71559c3",
     "dawn_noodle_stall__noodle_table_world_empty_n.png": "d272da8f085531362e307f223e5e6093a46f2b6f74a5a65ab069abfa8c175b3e"
    }
+  },
+  "flood_street__drowned_van": {
+   "texture": "art/environment/scene_props/flood_street/flood_street__drowned_van.png",
+   "source_sha256": "74fdc17f028c30a76f2066c7c2f2d7259f71dc0ea512ab57bb25de320afda594",
+   "source_commit": "fa1ce52cad8b",
+   "steps": [
+    {
+     "name": "door_sticker_bowl",
+     "polys": [
+      [
+       [
+        348,
+        183
+       ],
+       [
+        399,
+        181
+       ],
+       [
+        398,
+        195
+       ],
+       [
+        387,
+        200
+       ],
+       [
+        360,
+        200
+       ],
+       [
+        349,
+        196
+       ]
+      ]
+     ],
+     "fill": 25,
+     "record": {
+      "pixels_sha256": "b4080cd48cd4df2be500ebeec708c914606d2c5ca54de72af2c86b864aebdf5f"
+     }
+    },
+    {
+     "name": "rear_window_nobody",
+     "polys": [
+      [
+       [
+        527,
+        80
+       ],
+       [
+        575,
+        81
+       ],
+       [
+        577,
+        84
+       ],
+       [
+        577,
+        126
+       ],
+       [
+        527,
+        126
+       ]
+      ]
+     ],
+     "fill": 75,
+     "record": {
+      "pixels_sha256": "5a32ec0e35829c16ae45d8be4cb4d97a5031c64c286063fb549de6221e26b112"
+     }
+    }
+   ],
+   "result_sha256": {
+    "flood_street__drowned_van.png": "49950a9eb7d07699604187fd1bbedafc5730888485c8f0a404f6e4d015dfc8fa",
+    "flood_street__drowned_van_n.png": "0a2e54a454161df02eb6cc5ec92fd0d83bb943f3c18bef13aa640b1d661313f5"
+   }
   }
  }
 }

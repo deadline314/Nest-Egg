@@ -32,12 +32,15 @@
   "ch5_pawnshop_watch_read": false,
   "ch5_pawnshop_raincoat_read": false,
   "ch5_lamp_hook": "unset",
+  "ch5_flood_street_half": false,
+  "ch5_flood_street_done": false,
   "ch5_pear_dates_confirmed": false,
   "ch5_basement_voice_unlocked": false,
   "ch5_bian_coat_identified": false,
   "ch5_anchor_counterfoil_verified": false,
   "ch5_anchor_identity_confirmed": false,
   "ch5_carrot_note_read": false,
+  "ch5_flood_memory_seen": false,
   "ch5_backup_trade_explained": false,
   "ch5_redemption_clause_read": false,
   "ch5_memory_redemption_status": "unset",
@@ -47,7 +50,8 @@
   "ch5_gray_return_unlatched": false,
   "ch5_inspection_notice_read": false,
   "ch5_ledger_broadcast_requested": false,
-  "ch5_shop_searched": false
+  "ch5_shop_searched": false,
+  "ch5_flood_known": false
  },
  "transactions": {
   "ch5.gray_path.first_wage": {
@@ -63,6 +67,18 @@
     },
     {
      "flag": "ch5_fee_ledger_compared",
+     "equals": true
+    }
+   ]
+  },
+  "ch5_flood_known": {
+   "any": [
+    {
+     "flag": "ch5_flood_memory_seen",
+     "equals": true
+    },
+    {
+     "flag": "ch5_backup_trade_explained",
      "equals": true
     }
    ]
@@ -278,11 +294,24 @@
   {
    "id": "ch5_anchor_agreement",
    "kind": "main",
-   "title": "問清楚那筆交易，看完贖回附頁",
-   "background": "錨椅的登記看過了。老K在樓梯旁邊，桌上有一份贖回附頁。",
+   "title": "看完那張記憶片，再去問老K",
+   "background": "錨椅是老K的。椅子旁邊留著一張記憶片，標籤寫著洪水那一夜。",
    "reward": "知道備份換了什麼，還有怎麼贖回來。",
    "complete_flag": "ch5_redemption_clause_read",
    "steps": [
+    {
+     "title": "到地下室右邊的讀片機，看洪水那一夜。",
+     "complete_flag": "ch5_flood_known",
+     "location": {
+      "level": "res://data/levels/ch5_basement_archive.tres",
+      "cell": [
+       57,
+       19
+      ]
+     },
+     "title_ja": "地下室の右にあるチップリーダーで、洪水の夜を見る。",
+     "title_en": "Go to the chip reader at the right end of the basement and watch the night of the flood."
+    },
     {
      "title": "到地下室樓梯旁邊，問老K備份的事。",
      "complete_flag": "ch5_backup_trade_explained",
@@ -314,10 +343,10 @@
     "ch5_anchor_identity_confirmed"
    ],
    "completion_requires_steps": true,
-   "title_ja": "取引の事情を聞き、買い戻しの付則を読む",
-   "title_en": "Ask about the deal and read the redemption appendix",
-   "background_ja": "椅子の登録は照合済み。老Kは階段のそばに戻り、机には買い戻しの付則が置いてある。",
-   "background_en": "The chair’s registration is verified. Old K is back by the stairs and a redemption appendix lies on the desk.",
+   "title_ja": "記憶チップを見てから、老Kに聞く",
+   "title_en": "Watch the memory chip, then ask Old K",
+   "background_ja": "錨の椅子は老Kのもの。そばに記憶チップが残っていて、ラベルには「洪水の夜」とある。",
+   "background_en": "The anchor chair is Old K's. A memory chip was left beside it, labelled the night of the flood.",
    "reward_ja": "バックアップの取引と買い戻しの条件を記録し、本人の同意を待つ。",
    "reward_en": "Record the backup deal and redemption terms, then wait for personal consent."
   },
@@ -3078,6 +3107,24 @@
      "text": "……椅墊都坐凹了。",
      "ja": "……座面が、へこんでる。",
      "en": "...The seat's all worn down."
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "第一筆在旁邊的記憶片裡。七年前，洪水那一夜。",
+     "ja": "最初の一件は、そばの記憶チップの中。七年前、洪水の夜。",
+     "en": "The first entry is on the memory chip beside it. Seven years ago, the night of the flood."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "那天的事我都不記得。右邊那台應該能讀。",
+     "ja": "あの日のこと、何も覚えてない。右のあれで読めるはず。",
+     "en": "I don't remember anything from that day. That machine on the right should read it."
     }
    ],
    "overlay": true,
@@ -3266,19 +3313,588 @@
     "equals": true
    }
   },
+  "ch5_t_flood_chair_first": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "讀片機。……先看那張椅子。",
+     "ja": "チップリーダー。……先にあの椅子を見よう。",
+     "en": "A chip reader. …I'll look at that chair first."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "not": {
+     "flag": "ch5_anchor_identity_confirmed",
+     "equals": true
+    }
+   }
+  },
+  "ch5_t_flood_revisit": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "看一次就夠了。",
+     "ja": "一回見れば、もういい。",
+     "en": "Once was enough."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch5_flood_memory_seen",
+    "equals": true
+   }
+  },
+  "ch5_t_flood_memory": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "part",
+     "done": "ch5_flood_street_half",
+     "steps": [
+      {
+       "do": "fade",
+       "to": 1.0,
+       "time": 0.0
+      },
+      {
+       "do": "scene",
+       "id": "ch5_flood_street",
+       "pos": [
+        1584.4,
+        249.0
+       ],
+       "zoom": 1.0,
+       "fade": 0.0
+      },
+      {
+       "do": "actor",
+       "id": "old_k",
+       "kind": "old_k",
+       "pos": [
+        1654.4,
+        300.0
+       ],
+       "facing": -1,
+       "scale": 2.329,
+       "weapon": "",
+       "hands_still": true,
+       "breath": "tense"
+      },
+      {
+       "do": "letterbox",
+       "on": true,
+       "time": 0.6
+      },
+      {
+       "do": "title",
+       "text": "七年前",
+       "sub": "港區街道",
+       "time": 2.2,
+       "color": "#dfe8f0",
+       "ja": "七年前",
+       "en": "Seven Years Ago",
+       "sub_ja": "港の通り",
+       "sub_en": "Harbor Street"
+      },
+      {
+       "do": "play",
+       "game": "flood_carry",
+       "id": "old_k",
+       "to": 1100.0,
+       "depth": [
+        9,
+        20
+       ],
+       "clock": 240,
+       "surges": [
+        1408.0
+       ],
+       "text": "揹凜回當舖。",
+       "title": "復原時限",
+       "prompt": "抓住繩子",
+       "sub": "把她往上托",
+       "steps": [
+        {
+         "do": "say",
+         "speaker": "old_k",
+         "text": "凜。……妳有聽到嗎？",
+         "at": 1634.4,
+         "ja": "凜。……聞こえるか？",
+         "en": "Rin. …Can you hear me?"
+        },
+        {
+         "do": "say",
+         "speaker": "old_k",
+         "text": "復原館沒有人了，還好我店裡有一台。",
+         "at": 1551.0,
+         "ja": "復元館にはもう誰もいない。うちの店に一台あってよかった。",
+         "en": "Nobody's left at the restoration hall. Good thing I've got one at the shop."
+        },
+        {
+         "do": "say",
+         "speaker": "old_k",
+         "text": "水退了我再回去找妳爸媽。妳先跟我回店裡。",
+         "at": 1287.0,
+         "ja": "水が引いたら、父さんと母さんは俺が探しに戻る。お前は先に、店へ来い。",
+         "en": "I'll go back for your mum and dad when the water's down. You come to the shop with me first."
+        }
+       ],
+       "ja": "凜を背負って質屋へ帰る。",
+       "en": "Carry Rin back to the pawnshop.",
+       "title_ja": "復元できる時間",
+       "title_en": "Time left to restore her",
+       "prompt_ja": "ロープをつかむ",
+       "prompt_en": "Hold the rope",
+       "sub_ja": "背負い直す",
+       "sub_en": "Hitch her up"
+      }
+     ]
+    },
+    {
+     "do": "part",
+     "done": "ch5_flood_street_done",
+     "steps": [
+      {
+       "do": "fade",
+       "to": 1.0,
+       "time": 0.0
+      },
+      {
+       "do": "scene",
+       "id": "ch5_flood_street",
+       "pos": [
+        1000.0,
+        249.0
+       ],
+       "zoom": 1.0,
+       "fade": 0.0
+      },
+      {
+       "do": "actor",
+       "id": "old_k",
+       "kind": "old_k",
+       "pos": [
+        1070.0,
+        300.0
+       ],
+       "facing": -1,
+       "scale": 2.329,
+       "weapon": "",
+       "hands_still": true,
+       "breath": "tense"
+      },
+      {
+       "do": "letterbox",
+       "on": true,
+       "time": 0.6
+      },
+      {
+       "do": "play",
+       "game": "flood_carry",
+       "id": "old_k",
+       "to": 206.8,
+       "depth": [
+        20,
+        30
+       ],
+       "clock": 150,
+       "surges": [
+        968.0,
+        715.0
+       ],
+       "dark_at": 805.2,
+       "text": "揹凜回當舖。",
+       "title": "復原時限",
+       "prompt": "抓住繩子",
+       "steps": [
+        {
+         "do": "say",
+         "speaker": "old_k",
+         "text": "妳抓好喔。沒關係，我抓著就好。",
+         "at": 1050.0,
+         "ja": "しっかりつかまってろよ。いい、俺がつかんでる。",
+         "en": "Hold on tight, now. That's all right, I've got you."
+        },
+        {
+         "do": "say",
+         "speaker": "old_k",
+         "text": "電停了。店裡有發電機，不用怕。",
+         "at": 774.4,
+         "ja": "停電だ。店には発電機がある、心配いらん。",
+         "en": "Power's out. The shop has a generator, don't you worry."
+        },
+        {
+         "do": "say",
+         "speaker": "old_k",
+         "text": "妳的作業本還在我店裡，明天要交的吧？",
+         "at": 576.4,
+         "ja": "お前の宿題、うちの店に置きっぱなしだぞ。明日出すんだろう？",
+         "en": "Your homework's still at my shop. It's due tomorrow, isn't it?"
+        },
+        {
+         "do": "say",
+         "speaker": "old_k",
+         "text": "到了。今天不用脫鞋。",
+         "at": 330.0,
+         "ja": "着いたぞ。今日は、靴は脱がなくていい。",
+         "en": "We're here. You don't have to take your shoes off today."
+        }
+       ],
+       "ja": "凜を背負って質屋へ帰る。",
+       "en": "Carry Rin back to the pawnshop.",
+       "title_ja": "復元できる時間",
+       "title_en": "Time left to restore her",
+       "prompt_ja": "ロープをつかむ",
+       "prompt_en": "Hold the rope"
+      },
+      {
+       "do": "sfx",
+       "id": "door_wood_close",
+       "volume": -8
+      },
+      {
+       "do": "wait",
+       "time": 0.9
+      }
+     ]
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
+     "do": "scene",
+     "id": "ch5_flood_chair",
+     "pos": [
+      410,
+      282
+     ],
+     "zoom": 1.15,
+     "fade": 0.0
+    },
+    {
+     "do": "actor",
+     "id": "old_k",
+     "kind": "old_k",
+     "pos": [
+      434.0,
+      320.0
+     ],
+     "facing": -1,
+     "scale": 2.753,
+     "weapon": "",
+     "hands_still": true,
+     "breath": "winded"
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "sfx",
+     "id": "amb_generator",
+     "volume": -14
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 1.4
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "say",
+     "speaker": "factory_terminal",
+     "text": "凜的記憶已讀取完成，可以復原。",
+     "ja": "凜、記憶の読み取り完了。復元できます。",
+     "en": "Rin: memory read. Restoration is possible."
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "say",
+     "speaker": "factory_terminal",
+     "text": "復原會用掉錨人的記憶，用掉的不會還。請本人確認。",
+     "ja": "復元には錨人の記憶を使います。使った記憶は戻りません。ご本人が確認してください。",
+     "en": "Restoration uses up the anchor's memories. They are not returned. The person herself must confirm."
+    },
+    {
+     "do": "wait",
+     "time": 2.6
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "妳現在答不了。我來按吧。",
+     "ja": "お前は今、返事ができないな。俺が押そう。",
+     "en": "You can't answer right now. I'll press it."
+    },
+    {
+     "do": "move",
+     "id": "old_k",
+     "to": [
+      426.0,
+      320.0
+     ],
+     "time": 0.5,
+     "then": "kneel",
+     "wait": true,
+     "pose_reason": "確認鍵在錨椅的扶手前端，跪下來才按得到，也才和坐著的她一樣高。",
+     "pose_support": "一邊膝蓋跪在地下室的地上，另一腳踩穩。"
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "press",
+     "text": "確認復原",
+     "ja": "復元を確認する",
+     "en": "Confirm restoration"
+    },
+    {
+     "do": "reach",
+     "id": "old_k",
+     "hand": "front",
+     "to": [
+      392.9,
+      264.1
+     ],
+     "time": 0.6,
+     "wait": true,
+     "angle": 2.5,
+     "contact": [
+      64,
+      39
+     ]
+    },
+    {
+     "do": "sfx",
+     "id": "switch",
+     "volume": -4
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "sfx",
+     "id": "power_up",
+     "volume": -8
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 1.6
+    },
+    {
+     "do": "wait",
+     "time": 1.0
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "妳醒啦？妳睡了三天。先吃飯，菜要涼了。",
+     "ja": "起きたか。三日も寝てたぞ。先に飯を食え、冷めるから。",
+     "en": "You're up? You slept three days. Eat first, it's getting cold."
+    },
+    {
+     "do": "wait",
+     "time": 0.8
+    },
+    {
+     "do": "scene",
+     "id": "ch5_flood_chair",
+     "pos": [
+      410,
+      282
+     ],
+     "zoom": 1.15,
+     "fade": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "child",
+     "visible": false
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "pos": [
+      1260.8,
+      320.0
+     ],
+     "facing": 1,
+     "scale": 2.6,
+     "weapon": "",
+     "hands_still": true
+    },
+    {
+     "do": "letterbox",
+     "on": true,
+     "time": 0.6
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 1.4
+    },
+    {
+     "do": "wait",
+     "time": 1.2
+    },
+    {
+     "do": "camera",
+     "pos": [
+      1052,
+      282
+     ],
+     "zoom": 1.15,
+     "time": 3.4,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "我那天就死了。",
+     "ja": "私、あの日に死んだんだ。",
+     "en": "I died that day."
+    },
+    {
+     "do": "wait",
+     "time": 1.2
+    },
+    {
+     "do": "face",
+     "id": "rin",
+     "dir": -1
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "我問他我爸媽在哪裡，他叫我先吃飯。",
+     "ja": "父さんと母さんはどこって聞いたら、先に飯を食えって。",
+     "en": "I asked him where my parents were. He told me to eat first."
+    },
+    {
+     "do": "wait",
+     "time": 0.4
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "後來我也沒再問。",
+     "ja": "そのあとは、私も聞かなかった。",
+     "en": "I never asked again after that."
+    },
+    {
+     "do": "wait",
+     "time": 0.9
+    },
+    {
+     "do": "sfx",
+     "id": "step_wood",
+     "volume": -14
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "sfx",
+     "id": "step_wood",
+     "volume": -12
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "sfx",
+     "id": "step_wood",
+     "volume": -10
+    },
+    {
+     "do": "wait",
+     "time": 0.6
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "……他下來了。",
+     "ja": "……下りてきた。",
+     "en": "…He's coming down."
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 1.0
+    }
+   ],
+   "pose_policy": "supported",
+   "silence_music": true,
+   "when": {
+    "flag": "ch5_anchor_identity_confirmed",
+    "equals": true
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch5_flood_memory_seen",
+     "value": true
+    }
+   ],
+   "cancel_on_skip": true,
+   "skip_once_seen": true,
+   "title": "洪水那一夜",
+   "completion_policy": "main_terminal_results_v1",
+   "title_ja": "洪水の夜",
+   "title_en": "The Night of the Flood"
+  },
   "ch5_t_ask_backup_trade": {
    "mode": "animated",
    "steps": [
     {
      "do": "say",
      "speaker": "rin",
-     "text": "老K。……椅子我看到了。",
-     "ja": "老K。……椅子、見たよ。",
-     "en": "Old K. ...I saw the chair."
+     "text": "你那天晚上揹我回來，我看到了。",
+     "ja": "あの夜、私を背負って帰ってきたの、見たよ。",
+     "en": "I saw you carry me back that night."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "……妳看到了喔。",
+     "ja": "……見たのか。",
+     "en": "…You saw that, huh."
     },
     {
      "do": "choice",
-     "text": "老K。……椅子我看到了。",
+     "text": "……妳看到了喔。",
      "default": "leave",
      "options": [
       {
@@ -3312,15 +3928,15 @@
       }
      ],
      "cancel_choice_on_back": true,
-     "ja": "老K。……椅子、見たよ。",
-     "en": "Old K. ...I saw the chair."
+     "ja": "……見たのか。",
+     "en": "…You saw that, huh."
     }
    ],
    "overlay": true,
    "when": {
     "all": [
      {
-      "flag": "ch5_anchor_identity_confirmed",
+      "flag": "ch5_flood_memory_seen",
       "equals": true
      },
      {
@@ -3794,7 +4410,7 @@
    "when": {
     "all": [
      {
-      "flag": "ch5_anchor_identity_confirmed",
+      "flag": "ch5_flood_memory_seen",
       "equals": true
      },
      {
@@ -4063,7 +4679,7 @@
    "when": {
     "all": [
      {
-      "flag": "ch5_anchor_identity_confirmed",
+      "flag": "ch5_flood_memory_seen",
       "equals": true
      },
      {
@@ -6706,6 +7322,44 @@
     }
    ]
   },
+  "ch5_dispatch_flood_chip": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "not": {
+       "flag": "ch5_anchor_identity_confirmed",
+       "equals": true
+      }
+     },
+     "target": "ch5_t_flood_chair_first"
+    },
+    {
+     "when": {
+      "flag": "ch5_flood_memory_seen",
+      "equals": true
+     },
+     "target": "ch5_t_flood_revisit"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch5_anchor_identity_confirmed",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch5_flood_memory_seen",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch5_t_flood_memory"
+    }
+   ]
+  },
   "ch5_dispatch_archive_old_k": {
    "mode": "dispatch",
    "routes": [
@@ -6737,7 +7391,7 @@
      "when": {
       "all": [
        {
-        "flag": "ch5_anchor_identity_confirmed",
+        "flag": "ch5_flood_memory_seen",
         "equals": true
        },
        {

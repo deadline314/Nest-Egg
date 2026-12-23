@@ -65,6 +65,8 @@ def _chair(source, dispatch):
         ("label", "第十七批次。登記錨人是老K，受錨者是凜。"),
         ("rin", "……是老K。"),
         ("rin", "……椅墊都坐凹了。"),
+        ("label", "第一筆在旁邊的記憶片裡。七年前，洪水那一夜。"),
+        ("rin", "那天的事我都不記得。右邊那台應該能讀。"),
     ), when=ready, mode="animated", completion=(grant(ANCHOR_RECORD), set_flag(ANCHOR_CONFIRMED)),
         cancel_on_skip=True)
     source.add("ch5_t_anchor_revisit", "5.06", (

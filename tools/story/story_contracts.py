@@ -279,7 +279,7 @@ def validate_generated(scenes, source, records):
 
 # Sealed migration projection: keep effects/flow, not dialogue or visual poses.
 # This does not authorize new scene IDs or add a legacy role to the catalog.
-PURE_STEPS = {"scene", "letterbox", "camera", "actor", "pose", "gesture", "move", "face", "remove", "say", "narrate", "title", "fx", "sfx", "wait", "fade"}
+PURE_STEPS = {"scene", "letterbox", "camera", "actor", "pose", "gesture", "move", "face", "remove", "say", "narrate", "title", "fx", "sfx", "wait", "fade", "play", "press"}
 EFFECT_FIELDS = {"when", "requires_flag", "unless_flag", "requires_item", "requires_held_item", "unless_held_item", "requires_transferred_item", "results", "set_flags", "transfer_items", "then", "on_failure", "target", "default", "completion_policy"}
 DISPLAY_FIELDS = {"text", "explanation", "title", "subtitle", "end_title", "teaser", "release_note", "end_card", "background", "reward", "blocked_reason", "suggestion", "prompt", "sub"}
 CONTAINERS = {"steps", "else_steps", "options", "routes"}
@@ -323,7 +323,7 @@ def effect_projection(raw):
                 out[key] = children
         elif key in {"reference_items", "cancel_choice_on_back"} and raw.get("do") == "choice":
             continue
-        elif key == "lines" or key in DISPLAY_FIELDS or key in {"ja", "en", "pose_policy", "overlay", "budget", "gallery_order", "silence_music", "ambience_only", "skip_then", "cancel_on_skip"} or any(key == field + "_" + lang for field in DISPLAY_FIELDS for lang in ("ja", "en")):
+        elif key == "lines" or key in DISPLAY_FIELDS or key in {"ja", "en", "pose_policy", "overlay", "budget", "gallery_order", "silence_music", "ambience_only", "skip_then", "cancel_on_skip", "skip_once_seen"} or any(key == field + "_" + lang for field in DISPLAY_FIELDS for lang in ("ja", "en")):
             continue
         else:
             out[key] = copy.deepcopy(value)

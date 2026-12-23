@@ -26,6 +26,7 @@ from ch1_closure import Binding, ProductionSource  # noqa: E402
 from chapter_compiler import ChapterSpec, write_chapter, write_documents, write_transactions
 import ch5_fee_story  # noqa: E402
 import ch5_backup_trade  # noqa: E402
+import ch5_flood_memory  # noqa: E402
 import ch5_lamp_search  # noqa: E402
 import ch5_shop_search  # noqa: E402
 import ch5_offer_counter  # noqa: E402
@@ -58,6 +59,7 @@ def build_spec():
     ch5_voice_lock.install(source, dispatch, CHAPTER)
     ch5_bian_coat.install(source, dispatch, CHAPTER)
     install_anchor_record(source, dispatch, CHAPTER)
+    ch5_flood_memory.install(source, dispatch, CHAPTER)
     install_agreement(source, dispatch, CHAPTER)
     install_offer(source, dispatch, CHAPTER)
     gray_wages.install(source, dispatch, CHAPTER)
@@ -67,8 +69,8 @@ def build_spec():
     source.quests.extend(ch6_shen_call.guidance("ch5", ch5_ledger_call.BOOTH, ch6_shen_call.ALLEY_STAIRS))
     spec = ChapterSpec(CHAPTER_INFO, source, "ch5", dispatch,
                        {**POINTS, "pear": PEAR, ch5_voice_lock.SOURCE: VOICE_LOCK_POINT,
-                        ch5_bian_coat.COAT: COAT_POINT}, derived_flags=ch5_lamp_search.DERIVED,
-                       flag_defaults=ch5_lamp_search.DEFAULTS)
+                        ch5_bian_coat.COAT: COAT_POINT}, derived_flags={**ch5_lamp_search.DERIVED, **ch5_flood_memory.DERIVED},
+                       flag_defaults={**ch5_lamp_search.DEFAULTS, **ch5_flood_memory.DEFAULTS})
     spec.quest_locations.update(LAMP_POINTS)
     spec.quest_locations.update(ANCHOR_POINTS)
     spec.quest_locations.update(AGREEMENT_POINTS)
@@ -85,6 +87,7 @@ if __name__ == "__main__":
                        ROOT / "data/story_transactions", "ch5.")
     missing = write_chapter(spec, ROOT / f"data/story/{CHAPTER}.json")
     for stage in (ch5_shop_search.STAGE, ch5_shop_search.INSERT, ch5_backup_trade.STAGE, ch5_backup_trade.INSERT,
+                  ch5_flood_memory.STREET, ch5_flood_memory.CHAIR,
                   ch5_offer_counter.STAGE, ch5_offer_counter.INSERT, ch5_booth_call.STAGE, ch6_home_papers.NOTICE_STAGE):   # 本章自己的過場舞台（格式同第四章：縮排 1、結尾換行）
         (ROOT / f"data/cutscene/stages/{stage.ident}.json").write_text(
             json.dumps(stage.definition(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")

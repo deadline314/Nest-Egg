@@ -240,6 +240,20 @@
     "volume_db": -14
    }
   ],
+  "flood_blackout": [
+   {
+    "sound": "amb_rain",
+    "volume_db": -4
+   },
+   {
+    "sound": "amb_drip",
+    "volume_db": -10
+   },
+   {
+    "sound": "amb_wind",
+    "volume_db": -14
+   }
+  ],
   "garden_day": [
    {
     "sound": "amb_wind",

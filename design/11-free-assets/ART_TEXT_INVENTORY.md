@@ -114,7 +114,6 @@
 | `art/environment/scene_props/dock_warehouse/dock_warehouse__sluice_gate.png` | 刻度 1 2 6 5 (反 3) 0 7 8 不照順序又反寫 |
 | `art/environment/scene_props/ending_a_stall/ending_a_stall__half_washed_tags.png` | 泡糊的字像真字又不成字 |
 | `art/environment/scene_props/factory_office/factory_office__team_photo_frame.png` | 照片布條假字 |
-| `art/environment/scene_props/flood_street/flood_street__drowned_van.png` | 車門貼畫一行大假字 |
 | `art/environment/scene_props/guest_book_room/guest_book_room__keepsakes_tray.png` | 紙條上像真字又不成字 |
 | `art/environment/scene_props/ledger_hall/ledger_hall__cell_wall.png` | 暗格裡淡淡的假數字 |
 | `art/environment/scene_props/ledger_hall/ledger_hall__floating_glass_panels.png` | 三片玻璃整片假字 |

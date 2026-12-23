@@ -2,6 +2,7 @@ class_name StagePlateScenario
 extends ScenarioBase
 ## 照過場的背景（StagePlates）：開那一區，藏起人、雨、介面與擺設本體（光和影子留著），把 rect 那一塊照下來存成舞台的圖，並更新指紋。
 ## 用法（原生 Forward+）：godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --size=3840x2160 --scenario=stage_plate（過場近景會放大到 2.2 倍以上，照小了牆會比人糊）
+## 加 --only=<id>,<id> 只照這幾張。
 
 const WEBP_QUALITY := 0.93
 ## 屋頂信標照格子明滅，照相時會剛好只亮一半：照的時候讓它一直亮。
@@ -17,8 +18,13 @@ func run() -> void:
 	_expect_blink(windows.code.contains(BEACON_BLINK))
 	windows.code = windows.code.replace(BEACON_BLINK, "1.0")
 	var file: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(StagePlates.DATA_PATH))
+	var only := PackedStringArray()
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--only="):
+			only = arg.trim_prefix("--only=").split(",", false)
 	for id: String in file["plates"]:
-		await _shoot(id, file["plates"][id])
+		if only.is_empty() or only.has(id):
+			await _shoot(id, file["plates"][id])
 	var out := FileAccess.open(StagePlates.DATA_PATH, FileAccess.WRITE)
 	out.store_string(JSON.stringify(file, " ", false).replace(".0,", ",").replace(".0\n", "\n") + "\n")
 	out.close()
@@ -34,12 +40,12 @@ func _shoot(id: String, entry: Dictionary) -> void:
 	for flag: String in entry.get("flags", []):
 		GameState.set_flag(StringName(flag))   # 這場戲時那一區的樣子（例如架子已經搬到扶手旁，暖燈跟著過去）
 	level = Level.new()
-	level.configure(data)
+	level.configure(_in_light(data, str(entry.get("lighting", ""))))
 	add_child(level)
 	await settle(30)
 	level._lighting._lightning_gap = 1.0e9
 	await wait(TITLE_CARD_TIME)
-	level._entities.hide()
+	_hide_entities(entry.get("doors", []))
 	for lamp in level.find_children("*", "LampSearch", true, false):
 		(lamp as LampSearch).hide()   # 掛在哪裡由玩家決定，照下來就會永遠掛在那裡
 	for node: CanvasItem in [level._rain, level._wet_ground]:
@@ -55,7 +61,7 @@ func _shoot(id: String, entry: Dictionary) -> void:
 		for part in prop.get_children():
 			if part is Sprite2D or part is LocalDrip or part is PropReaction or part is WindowRain:   # 水桶的漣漪、水位尺的刻針、指示燈照下來會變成浮在牆上的記號
 				(part as CanvasItem).hide()
-	var rect := StageLayers.rect_of(entry["rect"])
+	var rect := StageLayers.rect_of(entry["rect"])   # 比 16:9 還寬的（一整條街）照 16:9 拍，再裁出 rect 那一條
 	var camera := Camera2D.new()
 	camera.position = rect.get_center()
 	camera.zoom = Vector2.ONE * (get_viewport().get_visible_rect().size.x / rect.size.x)
@@ -68,6 +74,8 @@ func _shoot(id: String, entry: Dictionary) -> void:
 	await wait(1.0)
 	var image := preload("res://tools/viewport_capture.gd").image(get_viewport())
 	image.convert(Image.FORMAT_RGB8)
+	var strip := mini(image.get_height(), roundi(image.get_width() * rect.size.y / rect.size.x))
+	image = image.get_region(Rect2i(0, (image.get_height() - strip) / 2, image.get_width(), strip))
 	if _is_blank(image):
 		failures += 1
 		push_error("[StagePlate] %s 拍到的是一整片同色，沒有存" % id)
@@ -79,6 +87,37 @@ func _shoot(id: String, entry: Dictionary) -> void:
 	entry["source"] = StagePlates.fingerprint(data)
 	print("STAGE_PLATE %s %s %s" % [id, image.get_size(), entry["source"]])
 	await finish()
+
+
+## doors：這些出入口的門要照進去（門是走的人要去的地方，不能只剩一面牆）；提示和其他實體照舊藏起來。
+func _hide_entities(doors: Array) -> void:
+	for entity: Node in level._entities.get_children():
+		var door := entity as Portal
+		if door != null and door.data != null and doors.has(String(door.data.id)):
+			door._prompt.hide()
+			door.set_process(false)
+		elif entity is CanvasItem:
+			(entity as CanvasItem).hide()
+
+
+## lighting：同一個地方在別的時候的光（七年前的洪水夜）；色彩腳本是照區域 id 記的，換了光就不套。
+func _in_light(data: LevelData, path: String) -> LevelData:
+	if path.is_empty():
+		return data
+	var profile := load(path) as LightingProfile if ResourceLoader.exists(path) else null
+	if profile == null:
+		failures += 1
+		push_error("[StagePlate] 沒有這份光影設定：%s" % path)
+		return data
+	var other := data.duplicate() as LevelData
+	other.id = StringName("%s_other_light" % data.id)
+	var zones: Array[LightingZone] = []
+	for zone in data.lighting_zones:
+		var copy := zone.duplicate() as LightingZone
+		copy.profile = profile
+		zones.append(copy)
+	other.lighting_zones = zones
+	return other
 
 
 ## 整張幾乎同一個顏色：關卡沒有畫出來。

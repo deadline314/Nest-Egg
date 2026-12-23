@@ -4,6 +4,7 @@ AREA = "basement_archive"
 OLD_K = "archive_old_k"
 APPENDIX = "redemption_appendix"
 CONFIRMED = "ch5_anchor_identity_confirmed"
+FLOOD_KNOWN = "ch5_flood_known"   # 看過洪水那一夜，或舊存檔已經跟老K談過（tools/story/ch5_flood_memory.py）
 OBJECTS = {
     OLD_K: ("♜", 16, "老K", "向老K問備份交易"),
     APPENDIX: ("◫", 44, "記憶贖回附頁", "翻讀記憶贖回附頁"),
@@ -24,7 +25,7 @@ def configure(kit):
         kit.NPCS[ident] = dict(name=display_name, speaker="label", rig="", loop="", facing=1, kind=1,
                                prompt=f"{{interact}} {prompt}", talks=[(f"ch5_dispatch_{name}", 0)])
     kit.NPCS[f"ch5_{OLD_K}"].update(speaker="old_k", rig="old_k", loop="wipe_hands", kind=0,
-                                    spawn_requires_flag=CONFIRMED, pause_work_near_player=True)
+                                    spawn_requires_flag=FLOOD_KNOWN, pause_work_near_player=True)
 
 
 def furnish(room):

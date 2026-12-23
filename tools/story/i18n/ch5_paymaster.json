@@ -319,14 +319,6 @@
   "en": "That one doesn’t need writing down.",
   "ja": "あれは書いておかなくていい。"
  },
- "問清楚那筆交易，看完贖回附頁": {
-  "en": "Ask about the deal and read the redemption appendix",
-  "ja": "取引の事情を聞き、買い戻しの付則を読む"
- },
- "錨椅的登記看過了。老K在樓梯旁邊，桌上有一份贖回附頁。": {
-  "en": "The chair’s registration is verified. Old K is back by the stairs and a redemption appendix lies on the desk.",
-  "ja": "椅子の登録は照合済み。老Kは階段のそばに戻り、机には買い戻しの付則が置いてある。"
- },
  "知道備份換了什麼，還有怎麼贖回來。": {
   "en": "Record the backup deal and redemption terms, then wait for personal consent.",
   "ja": "バックアップの取引と買い戻しの条件を記録し、本人の同意を待つ。"
@@ -635,10 +627,6 @@
   "ja": "あいつの字だ。……私のこと？",
   "en": "That's his writing. ...Is this about me?"
  },
- "老K。……椅子我看到了。": {
-  "ja": "老K。……椅子、見たよ。",
-  "en": "Old K. ...I saw the chair."
- },
  "筆記最後一頁是空的。你每天問我的那句，怎麼沒寫？": {
   "ja": "ノートの最後、空だった。毎日私に聞くあれ、なんで書いてないの？",
   "en": "The last page of your notebook's empty. That thing you ask me every day. Why isn't it in there?"
@@ -882,5 +870,133 @@
  "……他們說好不會來查的。": {
   "ja": "……調べないって約束だったのに。",
   "en": "...They said they'd leave it alone."
+ },
+ "看完那張記憶片，再去問老K": {
+  "ja": "記憶チップを見てから、老Kに聞く",
+  "en": "Watch the memory chip, then ask Old K"
+ },
+ "錨椅是老K的。椅子旁邊留著一張記憶片，標籤寫著洪水那一夜。": {
+  "ja": "錨の椅子は老Kのもの。そばに記憶チップが残っていて、ラベルには「洪水の夜」とある。",
+  "en": "The anchor chair is Old K's. A memory chip was left beside it, labelled the night of the flood."
+ },
+ "到地下室右邊的讀片機，看洪水那一夜。": {
+  "ja": "地下室の右にあるチップリーダーで、洪水の夜を見る。",
+  "en": "Go to the chip reader at the right end of the basement and watch the night of the flood."
+ },
+ "第一筆在旁邊的記憶片裡。七年前，洪水那一夜。": {
+  "ja": "最初の一件は、そばの記憶チップの中。七年前、洪水の夜。",
+  "en": "The first entry is on the memory chip beside it. Seven years ago, the night of the flood."
+ },
+ "那天的事我都不記得。右邊那台應該能讀。": {
+  "ja": "あの日のこと、何も覚えてない。右のあれで読めるはず。",
+  "en": "I don't remember anything from that day. That machine on the right should read it."
+ },
+ "讀片機。……先看那張椅子。": {
+  "ja": "チップリーダー。……先にあの椅子を見よう。",
+  "en": "A chip reader. …I'll look at that chair first."
+ },
+ "看一次就夠了。": {
+  "ja": "一回見れば、もういい。",
+  "en": "Once was enough."
+ },
+ "洪水那一夜": {
+  "ja": "洪水の夜",
+  "en": "The Night of the Flood"
+ },
+ "七年前": {
+  "ja": "七年前",
+  "en": "Seven Years Ago"
+ },
+ "港區街道": {
+  "ja": "港の通り",
+  "en": "Harbor Street"
+ },
+ "凜。……妳有聽到嗎？": {
+  "ja": "凜。……聞こえるか？",
+  "en": "Rin. …Can you hear me?"
+ },
+ "復原館沒有人了，還好我店裡有一台。": {
+  "ja": "復元館にはもう誰もいない。うちの店に一台あってよかった。",
+  "en": "Nobody's left at the restoration hall. Good thing I've got one at the shop."
+ },
+ "水退了我再回去找妳爸媽。妳先跟我回店裡。": {
+  "ja": "水が引いたら、父さんと母さんは俺が探しに戻る。お前は先に、店へ来い。",
+  "en": "I'll go back for your mum and dad when the water's down. You come to the shop with me first."
+ },
+ "揹凜回當舖。": {
+  "ja": "凜を背負って質屋へ帰る。",
+  "en": "Carry Rin back to the pawnshop."
+ },
+ "抓住繩子": {
+  "ja": "ロープをつかむ",
+  "en": "Hold the rope"
+ },
+ "把她往上托": {
+  "ja": "背負い直す",
+  "en": "Hitch her up"
+ },
+ "妳抓好喔。沒關係，我抓著就好。": {
+  "ja": "しっかりつかまってろよ。いい、俺がつかんでる。",
+  "en": "Hold on tight, now. That's all right, I've got you."
+ },
+ "電停了。店裡有發電機，不用怕。": {
+  "ja": "停電だ。店には発電機がある、心配いらん。",
+  "en": "Power's out. The shop has a generator, don't you worry."
+ },
+ "到了。今天不用脫鞋。": {
+  "ja": "着いたぞ。今日は、靴は脱がなくていい。",
+  "en": "We're here. You don't have to take your shoes off today."
+ },
+ "凜的記憶已讀取完成，可以復原。": {
+  "ja": "凜、記憶の読み取り完了。復元できます。",
+  "en": "Rin: memory read. Restoration is possible."
+ },
+ "復原會用掉錨人的記憶，用掉的不會還。請本人確認。": {
+  "ja": "復元には錨人の記憶を使います。使った記憶は戻りません。ご本人が確認してください。",
+  "en": "Restoration uses up the anchor's memories. They are not returned. The person herself must confirm."
+ },
+ "妳現在答不了。我來按吧。": {
+  "ja": "お前は今、返事ができないな。俺が押そう。",
+  "en": "You can't answer right now. I'll press it."
+ },
+ "確認復原": {
+  "ja": "復元を確認する",
+  "en": "Confirm restoration"
+ },
+ "妳醒啦？妳睡了三天。先吃飯，菜要涼了。": {
+  "ja": "起きたか。三日も寝てたぞ。先に飯を食え、冷めるから。",
+  "en": "You're up? You slept three days. Eat first, it's getting cold."
+ },
+ "我那天就死了。": {
+  "ja": "私、あの日に死んだんだ。",
+  "en": "I died that day."
+ },
+ "我問他我爸媽在哪裡，他叫我先吃飯。": {
+  "ja": "父さんと母さんはどこって聞いたら、先に飯を食えって。",
+  "en": "I asked him where my parents were. He told me to eat first."
+ },
+ "後來我也沒再問。": {
+  "ja": "そのあとは、私も聞かなかった。",
+  "en": "I never asked again after that."
+ },
+ "……他下來了。": {
+  "ja": "……下りてきた。",
+  "en": "…He's coming down."
+ },
+ "你那天晚上揹我回來，我看到了。": {
+  "ja": "あの夜、私を背負って帰ってきたの、見たよ。",
+  "en": "I saw you carry me back that night."
+ },
+ "……妳看到了喔。": {
+  "ja": "……見たのか。",
+  "en": "…You saw that, huh."
+ },
+ "復原時限": {
+  "ja": "復元できる時間",
+  "en": "Time left to restore her"
+ },
+ "妳的作業本還在我店裡，明天要交的吧？": {
+  "ja": "お前の宿題、うちの店に置きっぱなしだぞ。明日出すんだろう？",
+  "en": "Your homework's still at my shop. It's due tomorrow, isn't it?"
  }
 }

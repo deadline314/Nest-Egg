@@ -133,6 +133,12 @@ def _compile_segment(segment, spec: ChapterSpec, inside_presentation: bool) -> d
         scene["skip_then"] = segment.skip_then
     if segment.cancel_on_skip:
         scene["cancel_on_skip"] = segment.cancel_on_skip
+    if segment.skip_once_seen:
+        if not segment.cancel_on_skip:
+            raise CompileError(f"{segment.id}: skip_once_seen 要搭配 cancel_on_skip")
+        scene["skip_once_seen"] = True
+    if segment.title:
+        scene["title"] = segment.title
     return scene
 
 

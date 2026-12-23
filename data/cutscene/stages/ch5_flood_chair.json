@@ -1,0 +1,200 @@
+{
+ "camera": {
+  "pos": [
+   410,
+   282
+  ],
+  "zoom": 1.15
+ },
+ "floor": 320.0,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#000000",
+   "bottom": "#000000",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/stages/ch5_basement_reader.webp",
+   "pos": [
+    59.6,
+    -262.4
+   ],
+   "scale": 0.8667,
+   "filter": "linear",
+   "source_width": 1536
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/basement/basement__notebook_desk.png",
+   "pos": [
+    38.8,
+    253.7
+   ],
+   "scale": 0.26,
+   "filter": "linear",
+   "source_width": 206,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/basement/basement__cash_envelopes.png",
+   "pos": [
+    38.8,
+    247.2
+   ],
+   "scale": 0.1628,
+   "filter": "linear",
+   "source_width": 369,
+   "support": "放在那張桌子上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/basement/basement__anchor_chair.png",
+   "pos": [
+    330.0,
+    218.6
+   ],
+   "scale": 0.3255,
+   "filter": "linear",
+   "source_width": 250,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置",
+   "depth": "front"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/basement/basement__anchor_helmet.png",
+   "pos": [
+    454.8,
+    242.0
+   ],
+   "scale": 0.26,
+   "filter": "linear",
+   "source_width": 150,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/basement/basement__kerosene_heater.png",
+   "pos": [
+    621.2,
+    261.5
+   ],
+   "scale": 0.217,
+   "filter": "linear",
+   "source_width": 248,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/basement/basement__notebook_desk.png",
+   "pos": [
+    912.4,
+    253.7
+   ],
+   "scale": 0.26,
+   "filter": "linear",
+   "source_width": 206,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/basement/basement__chip_reader.png",
+   "pos": [
+    1286.8,
+    265.4
+   ],
+   "scale": 0.1621,
+   "filter": "linear",
+   "source_width": 332,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/basement/basement__notebook_desk.png",
+   "pos": [
+    746.0,
+    253.7
+   ],
+   "scale": 0.26,
+   "filter": "linear",
+   "source_width": 206,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/basement/basement__fee_ledger.png",
+   "pos": [
+    746.0,
+    247.2
+   ],
+   "scale": 0.1631,
+   "filter": "linear",
+   "source_width": 279,
+   "support": "放在那張桌子上，和關卡同一個位置"
+  },
+  {
+   "id": "child",
+   "kind": "sprite",
+   "depth": "front",
+   "path": "res://art/environment/stages/flood_memory_child.png",
+   "pos": [
+    354.7,
+    215.8
+   ],
+   "scale": 0.0975,
+   "source_width": 480,
+   "filter": "linear",
+   "modulate": "#b4b0ac",
+   "support": "坐在錨椅的座墊上"
+  },
+  {
+   "id": "armrest",
+   "kind": "sprite",
+   "depth": "front",
+   "path": "res://art/environment/stages/ch5_anchor_armrest.png",
+   "pos": [
+    330.0,
+    218.6
+   ],
+   "scale": 0.3255,
+   "source_width": 250,
+   "filter": "linear",
+   "support": "錨椅的扶手"
+  },
+  {
+   "kind": "glow",
+   "pos": [
+    350.0,
+    31.0
+   ],
+   "radius": 130,
+   "color": "#ffd59a",
+   "intensity": 0.6,
+   "additive": true,
+   "alpha": 0.22,
+   "pulse": 0.04,
+   "pulse_depth": 0.1
+  }
+ ],
+ "furniture": [
+  {
+   "id": "anchor_chair",
+   "kind": "high_back_chair",
+   "rect": [
+    330.0,
+    218.6,
+    81.4,
+    101.4
+   ]
+  }
+ ]
+}

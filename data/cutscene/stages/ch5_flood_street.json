@@ -1,0 +1,284 @@
+{
+ "camera": {
+  "pos": [
+   1584.4,
+   249.0
+  ],
+  "zoom": 1.0
+ },
+ "floor": 300.0,
+ "layers": [
+  {
+   "kind": "gradient",
+   "top": "#05080d",
+   "bottom": "#05080d",
+   "parallax": 0.0
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/stages/ch5_flood_blackout.webp",
+   "pos": [
+    52.8,
+    -122.4
+   ],
+   "scale": 1.2375,
+   "filter": "linear",
+   "source_width": 1536
+  },
+  {
+   "id": "street_lit",
+   "kind": "sprite",
+   "path": "res://art/environment/stages/ch5_flood_street.webp",
+   "pos": [
+    52.8,
+    -122.4
+   ],
+   "scale": 1.2375,
+   "filter": "linear",
+   "source_width": 1536
+  },
+  {
+   "id": "outage",
+   "kind": "poly",
+   "color": "#111a27",
+   "alpha": 0.0,
+   "points": [
+    [
+     228.8,
+     -122.4
+    ],
+    [
+     1953.6,
+     -122.4
+    ],
+    [
+     1953.6,
+     300.0
+    ],
+    [
+     228.8,
+     300.0
+    ]
+   ]
+  },
+  {
+   "id": "lightning",
+   "kind": "poly",
+   "color": "#48668c",
+   "alpha": 0.0,
+   "points": [
+    [
+     228.8,
+     -122.4
+    ],
+    [
+     1953.6,
+     -122.4
+    ],
+    [
+     1953.6,
+     300.0
+    ],
+    [
+     228.8,
+     300.0
+    ]
+   ]
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_street/harbor_street__fish_cart.png",
+   "pos": [
+    598.4,
+    201.0
+   ],
+   "scale": 0.3669,
+   "filter": "linear",
+   "source_width": 268,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_front/pawnshop_front__pawn_sign.png",
+   "pos": [
+    123.2,
+    64.6
+   ],
+   "scale": 0.275,
+   "filter": "linear",
+   "source_width": 556,
+   "glow": true,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/harbor_street/harbor_street__restore_queue_sign.png",
+   "pos": [
+    1698.4,
+    181.2
+   ],
+   "scale": 0.2758,
+   "filter": "linear",
+   "source_width": 146,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe.png",
+   "pos": [
+    1496.0,
+    115.2
+   ],
+   "scale": 0.2754,
+   "filter": "linear",
+   "source_width": 147,
+   "glow": true,
+   "support": "放在地面上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/flood_street/flood_street__half_sunk_sign.png",
+   "pos": [
+    1452.0,
+    194.4
+   ],
+   "scale": 0.2752,
+   "filter": "linear",
+   "source_width": 466,
+   "support": "立在地上，下半截泡在水裡"
+  },
+  {
+   "id": "van",
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/flood_street/flood_street__drowned_van.png",
+   "pos": [
+    862.4,
+    170.2
+   ],
+   "scale": 0.2751,
+   "filter": "linear",
+   "source_width": 855,
+   "support": "漂在水面上"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/flood_street/flood_street__rescue_rope_line.png",
+   "pos": [
+    1168.2,
+    176.8
+   ],
+   "scale": 0.4189,
+   "filter": "linear",
+   "source_width": 1023,
+   "support": "拉在兩面牆之間的救生繩"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/flood_street/flood_street__rescue_rope_line.png",
+   "pos": [
+    629.2,
+    176.8
+   ],
+   "scale": 0.4189,
+   "filter": "linear",
+   "source_width": 1023,
+   "support": "拉在兩面牆之間的救生繩"
+  },
+  {
+   "id": "umbrellas",
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/flood_street/flood_street__floating_umbrellas.png",
+   "pos": [
+    726.0,
+    207.6
+   ],
+   "scale": 0.22,
+   "filter": "linear",
+   "source_width": 731,
+   "support": "漂在水面上"
+  },
+  {
+   "id": "door",
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/flood_street/flood_street__floating_door.png",
+   "pos": [
+    325.6,
+    207.6
+   ],
+   "scale": 0.275,
+   "filter": "linear",
+   "source_width": 720,
+   "support": "漂在水面上"
+  },
+  {
+   "id": "shop_light",
+   "kind": "glow",
+   "pos": [
+    202.4,
+    212.0
+   ],
+   "radius": 230,
+   "color": "#ffd0a0",
+   "intensity": 0.5,
+   "additive": true,
+   "alpha": 0.3,
+   "pulse": 0.35,
+   "pulse_depth": 0.08
+  },
+  {
+   "id": "rain",
+   "kind": "rain",
+   "depth": "front",
+   "opacity": 0.42,
+   "rain": 0.95,
+   "wind": 0.35,
+   "gust": 0.7
+  }
+ ],
+ "light_states": {
+  "dark": {
+   "ambient": "#5a6680",
+   "lights": [
+    0.0,
+    0.0,
+    0.0,
+    1.6
+   ],
+   "layers": {
+    "street_lit": 0.0,
+    "outage": 0.94,
+    "lightning": 0.0
+   }
+  },
+  "flash": {
+   "ambient": "#8ea2c4",
+   "lights": [
+    0.0,
+    0.0,
+    0.0,
+    1.6
+   ],
+   "layers": {
+    "street_lit": 0.0,
+    "outage": 0.94,
+    "lightning": 0.55
+   }
+  },
+  "lit": {
+   "ambient": "#6a7690",
+   "lights": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "layers": {
+    "street_lit": 1.0,
+    "outage": 0.0,
+    "lightning": 0.0
+   }
+  }
+ }
+}

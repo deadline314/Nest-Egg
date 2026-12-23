@@ -5,6 +5,7 @@ extends RefCounted
 
 const MAX_SAYS := 16
 const MAX_SAY_RUN := 3
+const PLAY_WALK := 3.0          ## 可操作的段落裡，兩句台詞之間大概走幾秒
 const MAX_SAY_LENGTH := 56
 const MAX_TIME := 60.0
 ## 預估播放秒數的讀速：一句台詞 = SAY_BASE + SAY_PER_CHAR × 字數（玩家一般的閱讀與點擊速度）。場景可以用 budget 宣告預算（秒），超過就是問題。
@@ -46,6 +47,9 @@ const STEP_FIELDS: Dictionary = {
 	"end": [],
 	"choice": ["options", "default"],
 	"branch": ["steps"],
+	"part": ["done", "steps"],
+	"play": ["game"],
+	"press": ["text"],
 }
 ## 畫面（舞台座標）的大小與中心；鏡頭預設在中心、縮放 1。
 const STAGE_SIZE := Vector2(640, 360)
@@ -62,7 +66,7 @@ const HEAD_MARGIN := 2.0
 const SETTLED_STEPS: PackedStringArray = ["say", "wait", "narrate", "choice", "title"]
 const POSE_HEIGHT := {"sit": 0.8, "crouch": 0.7, "squat": 0.7, "stoop": 0.8, "kneel": 0.7, "lean": 0.95, "dead": 0.3, "lie": 0.3, "lie_pillow": 0.3, "lie_hurt": 0.3, "slump": 0.55, "carried": 0.45, "half_squat": 0.85, "low_kneel": 0.6, "kneel_both": 0.6}
 ## 這些步驟需要先有舞台。
-const NEEDS_STAGE: PackedStringArray = ["camera", "actor", "pose", "gesture", "move", "face", "remove", "prop", "reach", "prop_move", "prop_hold", "prop_release", "prop_visible", "part_layer"]
+const NEEDS_STAGE: PackedStringArray = ["camera", "actor", "pose", "gesture", "move", "face", "remove", "prop", "reach", "prop_move", "prop_hold", "prop_release", "prop_visible", "part_layer", "play", "press"]
 
 
 ## 檢查一份動畫場景。speakers 是講者表（Story 的合併結果）。
@@ -717,6 +721,15 @@ static func _check_step(where: String, kind: String, step: Dictionary, defined: 
 		"transition":
 			if Transition.kind_from_name(str(step.get("kind", ""))) < 0:
 				problems.append("%s 的轉場「%s」不存在" % [where, step.get("kind", "")])
+		"play":
+			if not defined.has(str(step.get("id", ""))):
+				problems.append("%s 引用了尚未出現的角色「%s」" % [where, step.get("id", "")])
+			_append_issue(problems, where, CutscenePlayable.problem(step))
+			if not step.get("steps", []) is Array or not (step.get("steps", []) as Array).all(func(line: Variant) -> bool: return line is Dictionary and line.get("do") == "say"):
+				problems.append("%s 的 steps 只能放台詞（say）" % where)
+		"part":
+			if not step.get("done") is String or not String(step["done"]).is_valid_identifier():
+				problems.append("%s 的 done 必須是一個旗標名稱" % where)
 		"narrate":
 			var lines: Variant = step.get("lines", [])
 			if typeof(lines) != TYPE_ARRAY or (lines as Array).is_empty() or (lines as Array).size() > 3:
@@ -736,6 +749,14 @@ static func _expanded_steps(raw: Array) -> Array:
 				for option: Variant in options:
 					if option is Dictionary and option.get("steps") is Array:
 						result.append_array(_expanded_steps(option.steps))
+		elif step.get("do") == "part":
+			if step.get("steps") is Array:
+				result.append_array(_expanded_steps(step["steps"]))
+		elif step.get("do") == "play":
+			if step.get("steps") is Array:
+				for line: Variant in step["steps"]:   # 走一段才說一句：中間玩家在走，不是連續對白
+					result.append(line)
+					result.append({"do": "wait", "time": PLAY_WALK})
 		elif step.get("do") == "branch":
 			for key in ["steps", "else_steps"]:
 				if step.get(key) is Array:

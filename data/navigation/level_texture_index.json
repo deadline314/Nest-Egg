@@ -4885,7 +4885,7 @@
 		},
 		"res://data/levels/ch5_basement_archive.tres": {
 			"layout": "res://data/levels/ch5_basement_archive_map.json",
-			"level_sha256": "456518fade1a9fefbe28d257aafb835da6ee11cc03de3301f69ba95d16da1370",
+			"level_sha256": "fa23723a077eaffa5b1349542be44890a4ed6de3bf8c18749093e23be34c5fbc",
 			"layout_sha256": "292767871754d7c726c7d7e479008748c7801670899f5e7075564262ba521fcc",
 			"paths": {
 				"res://art/environment/scene_props/basement_door/basement_door__caged_bulb.png": true,

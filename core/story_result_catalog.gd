@@ -561,7 +561,7 @@ static func _projection_equal(actual: Variant, expected: Variant) -> bool:
 		return true
 	return actual == null and expected == null
 
-const PURE_STEPS := ["scene","letterbox","camera","actor","pose","gesture","move","face","remove","say","narrate","title","fx","sfx","wait","fade"]
+const PURE_STEPS := ["scene","letterbox","camera","actor","pose","gesture","move","face","remove","say","narrate","title","fx","sfx","wait","fade","play","press"]
 const EFFECT_FIELDS := ["when","requires_flag","unless_flag","requires_item","requires_held_item","unless_held_item","requires_transferred_item","results","set_flags","transfer_items","then","on_failure","target","default","completion_policy"]
 const CONTAINERS := ["steps","else_steps","options","routes"]
 const STAGING_BRANCH_FIELDS := ["do", "when", "requires_flag", "unless_flag", "requires_item", "steps", "else_steps"]
@@ -616,7 +616,7 @@ static func _effects(raw: Variant) -> Variant:
 			if not (children is Array and children.is_empty()): out[key] = children
 		elif key in ["reference_items", "cancel_choice_on_back"] and raw.get("do") == "choice":
 			continue
-		elif key == "lines" or key in StoryLocale.VISIBLE_FIELDS or key in ["ja","en","pose_policy","overlay","budget","gallery_order","silence_music","ambience_only","skip_then","cancel_on_skip"]:
+		elif key == "lines" or key in StoryLocale.VISIBLE_FIELDS or key in ["ja","en","pose_policy","overlay","budget","gallery_order","silence_music","ambience_only","skip_then","cancel_on_skip","skip_once_seen"]:
 			continue
 		else:
 			var translated := false

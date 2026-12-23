@@ -20,7 +20,7 @@
 | ch5_back_alley 當舖後巷 | 已有地面與維修架兩層，可再加高差，或從上層掩體回底層排水溝的路 | 聲音鎖（x41）與籠燈在通往樓梯口的出口前；樓梯口要 `ch5_basement_voice_unlocked` 才開；不加戰鬥 | `CH5_BACK_ALLEY_VOICE_LOCK.md`、`SCRIPT_CH05.md` 28 行 |
 | ch5_basement_stair 地下室樓梯口 | 只能調三段維修架的高度與外觀，改了要重新驗躲避的手感 | 灰衣人躲避戰的定位（home 20、retry 8、start 13）；上下兩層都能回到梯口；灰外套在 x29 的退場位置；被抓時短距離帶回有地面的巷口側；不能換成一般敵人 | `CH05_STAIR_ENCOUNTER.md`、`data/encounters/ch5_stair_avoidance.tres` |
 | ch5_basement_archive 地下室檔案間 | 只加天花板或背景細節 | 由西往東的順序固定：老 K（西側樓梯旁）→ 回單 → 錨椅 → 附頁（東側檯燈小桌）→ 記憶片；物件留原位；不放敵人 | `CH05_ANCHOR_AGREEMENT.md`、`CH05_ANCHOR_CHAIR.md` |
-| 洪水回放（`game/cutscene/local_replay/flood_memory_stage.gd`，不在地圖上） | 不能從地圖改 | 踏面、扶欄、當舖燈、座椅座標寫在程式裡；低街與乾梯兩條路和十分鐘倒數綁在一起 | `CH5_FLOOD_MEMORY.md` |
+| 洪水那一夜（`tools/story/ch5_flood_memory.py`，過場裡一段可以操作的路） | 可以，改完重照背景 | 舞台就是港區街道與地下室檔案間；搬動街道的擺設、路燈、錨椅或讀片機，要重照 `ch5_flood_street`、`ch5_flood_blackout`、`ch5_basement_reader` 再重新產生第五章 | `CH5_FLOOD_MEMORY.md` |
 | ch5_gray_path 灰道換班廊 | 檢修廊中段可加高差；不建議放戰鬥 | 回口閂（x46）留在遠端、從內側打開；小桌與暖燈是安全歇腳點；按閂的站位跟著道具 | `CH5_GRAY_PATH.md`、`world_prop_actions.json` 的 `ch5_gray_latch_press` |
 | ch5_phone_alley 電話亭巷 | 西段可加小落差 | 電話亭（x29）留原位；街道回口、灰道回口、東側鐵網階梯三者分開；入口與電話亭周圍 18 格內不放敵人 | `CH5_LEDGER_CALL.md`、`SCRIPT_CH05.md` 206 行、`CH01_LEVEL.md` 電話亭規則 |
 | ch6_harbor_plaza 港區廣場 | 高差、屋頂支線；要加遭遇戰只能是可選、可退的 | 喇叭（x30）與貨梯（要 `ch6_su_approach_confirmed`）不動；復原排隊的人龍保留 | `SCRIPT_CH06.md` 44、50 行 |

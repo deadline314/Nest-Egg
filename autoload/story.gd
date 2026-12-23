@@ -850,6 +850,10 @@ func is_replaying() -> bool:
 	return is_instance_valid(_replay)
 
 
+func is_replay_player(player: CutscenePlayer) -> bool:
+	return player == _replay and is_instance_valid(_replay)
+
+
 ## 開始回看；不能回看、正式演出進行中或已經在回看時回傳 false。播完或被中斷時發 replay_finished。
 func replay(id: StringName) -> bool:
 	if not can_replay(id) or is_cinematic_active() or is_replaying():
@@ -1305,8 +1309,10 @@ func skip_cinematic() -> void:
 		_layer.finish_cinematic()
 
 
+## 略過這一場是離開（什麼都不算）還是跳過（照看完算）。skip_once_seen 的場景第一次要看完，看過一次以後（跨輪）可以跳過。
 func cancels_on_skip(id: StringName) -> bool:
-	return _can_cancel_on_skip(_scenes.get(String(id), {}))
+	var scene: Dictionary = _scenes.get(String(id), {})
+	return _can_cancel_on_skip(scene) and not (scene.get("skip_once_seen", false) == true and WatchedScenes.has(id))
 
 
 func _can_cancel_on_skip(scene: Dictionary) -> bool:
@@ -1329,7 +1335,7 @@ func _start_cinematic(id: StringName, context: Dictionary = {}, request := 0, sk
 		_context_request = request
 	scene_started.emit(id, MODE_ANIMATED if animated else MODE_CINEMATIC)
 	# 「略過過場動畫」只略過看的部分：要玩家做決定的場景照常播，不然預設選項會讓出門、交付這類決定永遠選不到。
-	if skip_tail or auto_skip or (Settings.get_skip_cutscenes() and not _can_cancel_on_skip(scene) and not offers_choice(scene)):
+	if skip_tail or auto_skip or (Settings.get_skip_cutscenes() and not cancels_on_skip(id) and not offers_choice(scene)):
 		_retry_auto_skip_choices(id, request, _presentation_generation)
 		return
 	if not animated and uses_cinematic_framing(id, _presentation_context):
@@ -1364,6 +1370,8 @@ func _on_cinematic_finished(id: StringName, expected_request := 0) -> void:
 	if is_instance_valid(_player) and _player.scene_id == id and _player.user_skipped and cancels_on_skip(id):
 		_cancel_skipped_cinematic(id)
 		return
+	if is_instance_valid(_player) and not _player.user_skipped and _scenes.get(String(id), {}).get("skip_once_seen", false) == true:
+		WatchedScenes.mark(id)
 	var guarded: Dictionary = result_completion.complete(id, _current_request) if is_instance_valid(result_completion) else {}
 	if not guarded.get("handled", false):
 		guarded = cinematic_completion_gate.call(id, _current_request) if cinematic_completion_gate.is_valid() else {}
