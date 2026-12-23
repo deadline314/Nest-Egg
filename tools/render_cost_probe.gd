@@ -191,6 +191,7 @@ func _measure_spot(tier: String, level_id: String, column: int, enemies: int, br
 			continue
 		var gpu := PackedFloat32Array()
 		var frame := PackedFloat32Array()
+		var cpu := PackedFloat32Array()
 		for pair in _pairs:
 			var on := await _sample(WINDOW)
 			_toggle(kind, false)
@@ -198,8 +199,9 @@ func _measure_spot(tier: String, level_id: String, column: int, enemies: int, br
 			_toggle(kind, true)
 			gpu.append(on.x - off.x)
 			frame.append(on.y - off.y)
-		costs[kind] = {"gpu_ms": _median(gpu), "frame_ms": _median(frame)}
-		print("  COST %-16s GPU %+.3f ms  frame %+.2f ms" % [kind, _median(gpu), _median(frame)])
+			cpu.append(on.z - off.z)
+		costs[kind] = {"gpu_ms": _median(gpu), "frame_ms": _median(frame), "render_cpu_ms": _median(cpu)}
+		print("  COST %-16s GPU %+.3f ms  render-cpu %+.3f ms  frame %+.2f ms" % [kind, _median(gpu), _median(cpu), _median(frame)])
 	_level._light_budget.set_process(true)
 	return result
 

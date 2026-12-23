@@ -4,6 +4,7 @@ extends Node2D
 ##   天空漸層 → 遠方「天穹」巨塔（紅色信標）→ 探照燈 → 遠景樓群（細密窗光）
 ##   → 飛行車流 → 中景樓群（霓虹招牌、全像廣告）→ 近景剪影
 ## 所有層都只繪製一次（BG-66）：會動的東西（信標、探照燈、車流）各自畫在子節點上，每影格只改子節點的位置、角度或亮度，不重畫。
+## 同一個節點裡的多邊形、線與圓收成一份三角形送出（NE-581）：每一個單獨畫都是一次繪製指令，橫向重複的層還要再乘三。
 ## 背景不受場景光源影響（light_mask = 0）。
 
 const PATTERN_WIDTH := 1280.0
@@ -247,12 +248,14 @@ class _Sky:
 
 	func _draw() -> void:
 		var rect := PackedVector2Array([Vector2(-400, -300), Vector2(1100, -300), Vector2(1100, LevelBackground.HORIZON + 200), Vector2(-400, LevelBackground.HORIZON + 200)])
-		draw_polygon(rect, PackedColorArray([Palette.SKY_TOP, Palette.SKY_TOP, Palette.SKY_HORIZON, Palette.SKY_HORIZON]))
+		var batch := GroundSection.Batch.new()
+		batch.draw_polygon(rect, PackedColorArray([Palette.SKY_TOP, Palette.SKY_TOP, Palette.SKY_HORIZON, Palette.SKY_HORIZON]))
 		# 低垂雲層
 		var rng := RandomNumberGenerator.new()
 		rng.seed = 3
 		for i in 14:
-			draw_circle(Vector2(rng.randf_range(-300, 1000), rng.randf_range(-40, 90)), rng.randf_range(60, 140), Color(0.2, 0.12, 0.3, 0.12))
+			batch.draw_circle(Vector2(rng.randf_range(-300, 1000), rng.randf_range(-40, 90)), rng.randf_range(60, 140), Color(0.2, 0.12, 0.3, 0.12), 64)
+		batch.send(self)
 
 
 ## 遠方的天穹集團巨塔（劇情地標）：頂端紅色信標閃爍、垂直光帶。塔身只畫一次；信標是三個小節點，每影格只改大小與亮度。
@@ -299,18 +302,23 @@ class _Arcology:
 		var horizon := LevelBackground.HORIZON
 		var tower := PackedVector2Array([Vector2(BASE_X - 70, horizon), Vector2(BASE_X - 26, -60), Vector2(BASE_X - 10, -150),
 				Vector2(BASE_X + 10, -150), Vector2(BASE_X + 26, -60), Vector2(BASE_X + 70, horizon)])
+		var batch := GroundSection.Batch.new()
+		var body := PackedColorArray()
+		body.resize(tower.size())
+		body.fill(DAY_BODY if daytime else Color("100c22"))
+		batch.draw_polygon(tower, body)
 		if daytime:
-			draw_colored_polygon(tower, DAY_BODY)
 			var y := -40.0
 			while y < horizon:
 				var half := lerpf(26.0, 70.0, clampf((y + 60.0) / (horizon + 60.0), 0.0, 1.0))
-				draw_line(Vector2(BASE_X - half + 4.0, y), Vector2(BASE_X + half - 4.0, y), DAY_LINES, 1.0)
+				batch.draw_line(Vector2(BASE_X - half + 4.0, y), Vector2(BASE_X + half - 4.0, y), DAY_LINES, 1.0)
 				y += 14.0
+			batch.send(self)
 			return
-		draw_colored_polygon(tower, Color("100c22"))
 		for i in 5:
 			var x := BASE_X - 18.0 + i * 9.0
-			draw_line(Vector2(x, -40), Vector2(x * 0.98 + BASE_X * 0.02, horizon), Color(Palette.MAGENTA, 0.08), 2.0)
+			batch.draw_line(Vector2(x, -40), Vector2(x * 0.98 + BASE_X * 0.02, horizon), Color(Palette.MAGENTA, 0.08), 2.0)
+		batch.send(self)
 		# 頂部光環
 		draw_arc(Vector2(BASE_X, -110), 34.0, PI, TAU, 24, Color(Palette.CYAN, 0.18), 2.0)
 
@@ -455,11 +463,13 @@ class _Traffic:
 
 		func _draw() -> void:
 			# 同一排車畫兩段（一段在原位、一段往右一個循環寬度），節點在 [-寬度, 0) 之間平移時永遠接得起來。
+			var batch := GroundSection.Batch.new()
 			for copy in 2:
 				for i in cars:
 					var x := fposmod(i * SPACING, LevelBackground.PATTERN_WIDTH) + copy * LevelBackground.PATTERN_WIDTH
-					draw_line(Vector2(x, 0.0), Vector2(x - heading * 10.0, 0.0), Color(Palette.DANGER, 0.6), 1.5)
-					draw_circle(Vector2(x, 0.0), 1.2, LightKit.glow(Palette.WHITE, 1.5))
+					batch.draw_line(Vector2(x, 0.0), Vector2(x - heading * 10.0, 0.0), Color(Palette.DANGER, 0.6), 1.5)
+					batch.draw_circle(Vector2(x, 0.0), 1.2, LightKit.glow(Palette.WHITE, 1.5))
+			batch.send(self)
 
 
 ## 遠景窗光的亮度（0～1，光影設定的 lamp_power）：白天的室外多半不開燈。只有值變了才更新。

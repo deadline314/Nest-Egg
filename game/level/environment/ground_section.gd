@@ -138,11 +138,11 @@ class Batch:
 		draw_polygon(PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)]),
 			PackedColorArray([color, color, color, color]))
 
-	func draw_circle(center: Vector2, radius: float, color: Color) -> void:
+	func draw_circle(center: Vector2, radius: float, color: Color, sides := ROUND) -> void:
 		var points := PackedVector2Array()
 		var colors := PackedColorArray()
-		for i in ROUND:
-			points.append(center + Vector2.from_angle(TAU * i / ROUND) * radius)
+		for i in sides:
+			points.append(center + Vector2.from_angle(TAU * i / sides) * radius)
 			colors.append(color)
 		draw_polygon(points, colors)
 
