@@ -23,6 +23,9 @@ var _fx: TelegraphFx
 var _flash := 0.0
 var _time := randf() * TAU
 var _facing := 1
+## 圖畫在哪裡、朝哪一邊（轉身途中和受擊框不同邊）。
+var _drawn_x := TOWARD_BACK
+var _drawn_facing := 1
 
 
 ## hits：能承受幾次攻擊；blast：爆炸規格（缺少時只會消失，不爆炸，並記錄錯誤）。
@@ -47,10 +50,16 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
-## 擺到持有者背後：facing 是持有者面向（1 右、-1 左）。
-func follow(facing: int, offset: Vector2) -> void:
+## 擺到持有者背後：facing 是持有者面向（1 右、-1 左）。turned＝畫面上的身體轉了幾成（-1 還朝原本那邊、1 轉完）：
+## 受擊框馬上到位，只有圖跟著身體繞過去。
+func follow(facing: int, offset: Vector2, turned := 1.0) -> void:
 	_facing = facing
 	position = Vector2(-facing * offset.x, offset.y)
+	var x := facing * (offset.x - (offset.x - TOWARD_BACK) * turned)
+	if x != _drawn_x:
+		_drawn_x = x
+		_drawn_facing = facing if turned >= 0.0 else -facing
+		queue_redraw()
 
 
 func world_center() -> Vector2:
@@ -93,7 +102,7 @@ func _draw() -> void:
 		return
 	var tint := Color.WHITE.lerp(Color(2.2, 2.0, 1.8), _flash / FLASH_TIME)
 	# 直立背在背上，管線在上面、壓力表朝外。
-	GearArt.draw(self, &"tank", Vector2(_facing * TOWARD_BACK, 0.0), -PI * 0.5 + _facing * LEAN, _facing > 0, tint)
+	GearArt.draw(self, &"tank", Vector2(_drawn_x, 0.0), -PI * 0.5 + _drawn_facing * LEAN, _drawn_facing > 0, tint)
 
 
 ## 壓力表自己會亮，暗處也看得到「這是燃料罐」；受損後閃得更急、帶紅，破口往外噴火。
@@ -104,7 +113,7 @@ func _physics_process(_delta: float) -> void:
 		_fx = TelegraphFx.attach(self)
 	var hurt := health != null and health.current < health.max_health
 	var pulse := 0.6 + 0.4 * sin(_time * (14.0 if hurt else 4.0))
-	_fx.charge(to_global(Vector2(_facing * (TOWARD_BACK - 1.0), -5.0)), pulse * 0.6, Palette.DANGER if hurt else Palette.WARNING, 4.0)
+	_fx.charge(to_global(Vector2(_drawn_x - _drawn_facing, -5.0)), pulse * 0.6, Palette.DANGER if hurt else Palette.WARNING, 4.0)
 	if hurt:
 		var leak := Vector2(-_facing * 3.0, 3.0 + sin(_time * 20.0))
 		_fx.flame(to_global(leak), to_global(leak + Vector2(-_facing * 11.0, -5.0)), 0.7, 4.0)

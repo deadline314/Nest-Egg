@@ -90,7 +90,7 @@ func _on_tank_exploded(_tank: FuelTank) -> void:
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	if tank != null and is_instance_valid(tank):
-		tank.follow(facing, TANK_OFFSET)
+		tank.follow(facing, TANK_OFFSET, rig.turn.upper_width() if rig != null and rig.turn != null else 1.0)
 
 
 # ---------------------------------------------------------------------------

@@ -46,6 +46,7 @@ var use_enemy_fill := false
 var animator: HumanoidAnimator  # 或它的子類別（NpcAnimator）
 ## 轉身的演出（NE-590）；null＝翻面就翻面。用 enable_turn() 打開，並在每格最後呼叫 present_turn()。
 var turn: RigTurn
+var _limbs_wait := false  ## 這一格還要轉身，四肢的網格等轉完再算一次就好
 ## 腳步聲（BG-132）：NAN＝不播（玩家自己領落腳事件播）；敵人、NPC、過場演員設成相對音量，每次腳掌著地依腳下地面播一聲，
 ## 離鏡頭中心越遠越小、FOOTSTEP_RANGE 外不播；全場其他角色的腳步每 FOOTSTEP_WINDOW 秒最多 FOOTSTEP_MAX 聲。
 var footstep_db := NAN
@@ -414,7 +415,9 @@ func animate(delta: float, input: RigInput) -> void:
 	var scene_tree := get_tree()
 	if scene_tree == null or not scene_tree.paused:
 		_update_eye_states(delta, input)
-	refresh_limbs()
+	_limbs_wait = turn != null and turn.will_show()
+	if not _limbs_wait:
+		refresh_limbs()
 	_fade_flash(delta)
 
 
@@ -530,6 +533,9 @@ func present_turn(delta: float, input: RigInput, kind: StringName, lag := 0.0) -
 	turn.present(delta, input, kind, lag)
 	if turn.is_active():
 		refresh_limbs(true)
+	elif _limbs_wait:
+		refresh_limbs()
+	_limbs_wait = false
 
 
 ## 衣服與裝甲都還在身上（轉身的正面圖畫的是穿好的樣子）。

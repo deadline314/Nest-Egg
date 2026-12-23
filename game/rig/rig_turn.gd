@@ -33,6 +33,9 @@ const DEFAULTS := {
 	"front_from": 60.0,
 	"foot_min_width": 0.5,
 	"weapon_min_length": 0.34,
+	## 沒有正面圖的角色：轉到正面時，頭與軀幹收窄到幾成、整個人暗到幾成（只有幾格，換邊那一格才不會跳）。
+	"narrow": {"head": 0.8, "trunk": 0.88},
+	"shade": 0.8,
 }
 ## 胸前的手臂離身體這麼遠以上（骨架像素）才畫到身體前面。
 const FRONT_MARGIN := 2.0
@@ -40,6 +43,8 @@ const FAR_HAND_Z := 6
 ## 轉離正側面這麼多（sin）以上，兩條腿才照斜角排前後。
 const LAYER_SWAP_FROM := 0.3
 const LEG_REACH := 0.985
+const LEGS := 0
+const FAR_HAND := 1
 const MAX_EXTRA_DROP := 5.0
 ## 正面的靴筒跟著小腿斜幾成、最多多斜（每高 1 往旁邊多少）。
 const BOOT_LEAN := 0.7
@@ -71,6 +76,10 @@ var _glides := PackedByteArray()
 var _saved: Array[Transform2D] = []
 var _flat: Array[Transform2D] = []
 var _shown: Array[Transform2D] = []
+## 這一格每一組轉角的 cos、sin，與每根骨頭因厚度往旁邊移多少。
+var _cos := PackedFloat32Array([1.0, 1.0, 1.0, 1.0])
+var _sin := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
+var _shift := PackedFloat32Array()
 var _saved_weapon := Transform2D.IDENTITY
 var _applied := false
 
@@ -112,9 +121,19 @@ var _facing := 0
 ## 腿的圖層對調：前半圈，轉身後的前腿還在遠的那一側。[零件, 平常的 z, 對調的 z]
 var _leg_layers: Array[Array] = []
 var _far_hand_layers: Array[Array] = []
+## 這兩組圖層現在有沒有對調。
+var _moved := PackedByteArray([0, 0])
 var _holster: Array[Node2D] = []
 var _holster_rest: Array[Transform2D] = []
 var _art: Array[Dictionary] = []
+## 常用的骨頭編號，每格不必用名字找。
+var _hip := -1
+var _chest := -1
+var _hand_back := -1
+## [上臂, 前臂, 手]，前後各一條。
+var _arms: Array[PackedInt32Array] = []
+## 沒有正面圖時要收窄的頭與軀幹；有圖的角色是空的。
+var _narrowed: Array[Vector2] = []
 
 
 func _init(rig: CharacterRig) -> void:
@@ -130,6 +149,7 @@ func _init(rig: CharacterRig) -> void:
 		_groups.append(_group_of(name))
 		_glides.append(0)
 		_depths.append(0.0)
+		_shift.append(0.0)
 		_saved.append(Transform2D.IDENTITY)
 		_flat.append(Transform2D.IDENTITY)
 		_shown.append(Transform2D.IDENTITY)
@@ -139,19 +159,37 @@ func _init(rig: CharacterRig) -> void:
 		_set_depth("arm_%s_upper" % side, sign * float(depth["shoulder"]), false)
 		_set_depth("arm_%s_lower" % side, sign * float(depth["elbow"]), true)
 		_set_depth("hand_%s" % side, sign * float(depth["hand"]), true)
+		var arm := PackedInt32Array()
+		for part: String in ["arm_%s_upper", "arm_%s_lower", "hand_%s"]:
+			arm.append(_names.find(StringName(part % side)))
+		if not arm.has(-1):
+			_arms.append(arm)
 		var leg := PackedInt32Array()
 		for part: String in ["leg_%s_upper", "leg_%s_lower", "foot_%s"]:
 			leg.append(_names.find(StringName(part % side)))
 		if not leg.has(-1):
 			_legs.append(leg)
 			_depths[leg[0]] = sign * float(depth["hip"])
+	_hip = _names.find(&"hip")
+	_chest = _names.find(&"chest")
+	_hand_back = _names.find(&"hand_back")
 	_collect_layers()
 	_load_art(path)
+	if _art.is_empty():
+		var narrow: Dictionary = _spec["narrow"]
+		for i in _names.size():
+			if i == _hip or i == _chest or _groups[i] == Group.HEAD:
+				_narrowed.append(Vector2(i, narrow["head"] if _groups[i] == Group.HEAD else narrow["trunk"]))
 
 
 ## 有沒有在轉（畫出來的樣子和動畫器的姿勢不一樣）。
 func is_active() -> bool:
 	return _angle[Group.HEAD] > 0.0 or _angle[Group.CHEST] > 0.0 or _angle[Group.HIP] > 0.0 or _angle[Group.HAIR] > 0.0 or _leg_time < _leg_length or _lean != 0.0 or _tuck > 0.0
+
+
+## 這一格的 present() 會改骨頭。
+func will_show() -> bool:
+	return _starting or is_active()
 
 
 ## 上半身還在轉，或這一格剛翻面。
@@ -199,8 +237,10 @@ func restore() -> void:
 	for i in _bones.size():
 		_bones[i].transform = _saved[i]
 	_rig.weapon_root().transform = _saved_weapon
-	_move_layers(_leg_layers, false)
-	_move_layers(_far_hand_layers, false)
+	if not _narrowed.is_empty():
+		_bones[_hip].modulate = Color.WHITE
+	_move_layers(LEGS, false)
+	_move_layers(FAR_HAND, false)
 	for i in _holster.size():
 		_holster[i].transform = _holster_rest[i]
 	for entry in _art:
@@ -321,14 +361,20 @@ func _advance(delta: float) -> void:
 # ---------------------------------------------------------------------------
 
 func _project(input: RigInput) -> void:
+	for g in _angle.size():
+		_cos[g] = cos(_angle[g])
+		_sin[g] = sin(_angle[g])
 	for i in _bones.size():
-		_saved[i] = _bones[i].transform
-		_flat[i] = _saved[i] if _parents[i] < 0 else _flat[_parents[i]] * _saved[i]
+		var local := _bones[i].transform
+		var parent := _parents[i]
+		_saved[i] = local
+		_flat[i] = local if parent < 0 else _flat[parent] * local
+		if _depths[i] != 0.0:
+			_shift[i] = _offset(i)
 	_saved_weapon = _rig.weapon_root().transform
 	_applied = true
-	var hip := _names.find(&"hip")
-	var hip_width := cos(_angle[Group.HIP])
-	var origin := Vector2(_flat[hip].origin.x * hip_width, _flat[hip].origin.y)
+	var hip_width := _cos[Group.HIP]
+	var origin := Vector2(_flat[_hip].origin.x * hip_width, _flat[_hip].origin.y)
 	var u := clampf(_time / _length[Group.HIP], 0.0, 1.0)
 	origin.y += _drop * sin(PI * u) + _brake("drop") * absf(_leaned())
 	origin.x += _brake("shift") * _leaned()
@@ -336,40 +382,54 @@ func _project(input: RigInput) -> void:
 	origin.y = _reachable(origin)
 	for i in _bones.size():
 		var at := origin
+		var flat := _flat[i]
+		var group := _groups[i]
 		var parent := _parents[i]
 		if parent >= 0:
-			var along := _flat[i].origin - _flat[parent].origin
-			at = _shown[parent].origin + Vector2(along.x * cos(_angle[_groups[parent]]) - (_offset(i) - _offset(parent)), along.y)
-		_shown[i] = _turned(_flat[i], cos(_angle[_groups[i]]), at)
+			var along := flat.origin - _flat[parent].origin
+			at = _shown[parent].origin + Vector2(along.x * _cos[_groups[parent]] - _shift[i] + _shift[parent], along.y)
+		_shown[i] = _turned(flat, _cos[group], at) if _angle[group] > 0.0 else Transform2D(flat.x, flat.y, at)
 	_stretch_arms(input)
 	_tilt_upper(origin)
 	_bend_legs()
+	_narrow_trunk()
 	for i in _bones.size():
 		_bones[i].transform = _shown[i] if _parents[i] < 0 else _shown[_parents[i]].affine_inverse() * _shown[i]
 	_project_weapon(origin)
 	var turned_past := _angle[Group.HIP] > PI * 0.5 and _legs.size() == 2 and not _brakes
 	# 髖換到腳那一側站開時，斜著看，後面那條腿離鏡頭比較近。
 	var swapped := turned_past != (_hip_side < 0.0 and not _brakes and sin(_angle[Group.HIP]) > LAYER_SWAP_FROM)
-	_move_layers(_leg_layers, swapped and _legs.size() == 2)
+	_move_layers(LEGS, swapped and _legs.size() == 2)
 	for i in _holster.size():
 		if turned_past:  # 槍套留在原本那條腿上，過了正面才換邊
 			_holster[i].transform = _shown[_legs[0][0]].affine_inverse() * _shown[_legs[1][0]] * _holster_rest[i]
 		else:
 			_holster[i].transform = _holster_rest[i]
-	_move_layers(_far_hand_layers, _far_arm_in_front(input))
+	_move_layers(FAR_HAND, _far_arm_in_front(input))
 	for entry in _art:
 		_show_art(entry, _art_index(_angle[int(entry["group"])]))
+
+
+## 沒有正面圖的頭與軀幹：越朝鏡頭越窄、越暗。
+func _narrow_trunk() -> void:
+	for entry in _narrowed:
+		var i := int(entry.x)
+		_shown[i].x *= lerpf(entry.y, 1.0, absf(cos(_angle[_groups[i]])))
+	if not _narrowed.is_empty():
+		var light := lerpf(1.0, float(_spec["shade"]), sin(_angle[Group.CHEST]))
+		_bones[_hip].modulate = Color(light, light, light)
 
 
 ## 這根骨頭因為厚度而往旁邊移多少。前半圈，近的一側在另一邊；手肘與手平順地換過去。
 func _offset(i: int) -> float:
 	if _depths[i] == 0.0:
 		return 0.0
-	var a := _angle[_groups[i]]
-	if _groups[i] == Group.HIP:
-		return _depths[i] * sin(a) * _hip_side  # 腿是同一條留在原地，轉過去的途中不換邊
-	var side := clampf(cos(a) * 3.0, -1.0, 1.0) if _glides[i] else (1.0 if cos(a) >= 0.0 else -1.0)
-	return _depths[i] * sin(a) * side
+	var group := _groups[i]
+	var width := _cos[group]
+	if group == Group.HIP:
+		return _depths[i] * _sin[group] * _hip_side  # 腿是同一條留在原地，轉過去的途中不換邊
+	var side := clampf(width * 3.0, -1.0, 1.0) if _glides[i] else (1.0 if width >= 0.0 else -1.0)
+	return _depths[i] * _sin[group] * side
 
 
 ## 轉過去的一塊剛體零件：左右翻面，前後傾斜隨轉角變成直立，寬度不壓扁。
@@ -385,20 +445,19 @@ static func _turned(flat: Transform2D, width: float, at: Vector2) -> Transform2D
 func _stretch_arms(input: RigInput) -> void:
 	if _angle[Group.CHEST] <= 0.0 and _tuck <= 0.0:
 		return
-	for side: StringName in [&"front", &"back"]:
-		var upper := _names.find(StringName("arm_%s_upper" % side))
-		var lower := _names.find(StringName("arm_%s_lower" % side))
-		var hand := _names.find(StringName("hand_%s" % side))
-		if upper < 0 or lower < 0 or hand < 0:
-			continue
-		if side == &"back" and not _holds_with_far_hand(input):
+	for arm in _arms:
+		var upper := arm[0]
+		var lower := arm[1]
+		var hand := arm[2]
+		var far := hand == _hand_back
+		if far and not _holds_with_far_hand(input):
 			# 垂在身邊的手留在肩膀下面，不靠到中間來。
 			var hang := float((_spec["depth"] as Dictionary)["hang"]) - float((_spec["depth"] as Dictionary)["hand"])
 			var move := hang * sin(_angle[Group.CHEST]) * clampf(cos(_angle[Group.CHEST]) * 3.0, -1.0, 1.0)
 			_shown[hand].origin.x += move
-			var behind := _shown[_names.find(&"hip")].origin + TUCK_SIDE.lerp(TUCK_FRONT, sin(_angle[Group.CHEST]))
+			var behind := _shown[_hip].origin + TUCK_SIDE.lerp(TUCK_FRONT, sin(_angle[Group.CHEST]))
 			_shown[hand].origin = _shown[hand].origin.lerp(behind, smoothstep(0.0, 1.0, _tuck))
-		if side == &"back":
+		if far:
 			# 側面時藏在身體後面的手肘可能抬得比肩膀高；轉過來看得到，就垂到肩與手之間。
 			var low := maxf(_shown[lower].origin.y, (_shown[upper].origin.y + _shown[hand].origin.y) * 0.5)
 			_shown[lower].origin.y = lerpf(_shown[lower].origin.y, low, sqrt(maxf(0.0, sin(_angle[Group.CHEST]))))
@@ -449,13 +508,12 @@ func _project_weapon(pivot: Vector2) -> void:
 	var weapon := _rig.weapon_root()
 	if (_angle[Group.CHEST] <= 0.0 and _lean == 0.0) or not weapon.visible:
 		return
-	var chest := _names.find(&"chest")
 	var width := cos(_angle[Group.CHEST])
-	var from_chest := _saved_weapon.origin - _flat[chest].origin
+	var from_chest := _saved_weapon.origin - _flat[_chest].origin
 	var least := float(_spec["weapon_min_length"])
 	var length := maxf(absf(width), least) * (1.0 if width >= 0.0 else -1.0)
 	# 胸口已經跟著上身倒過去了：先退回直立的位置擺好，再整把一起倒。
-	var upright := _around(pivot, -_tilt()) * _shown[chest].origin
+	var upright := _around(pivot, -_tilt()) * _shown[_chest].origin
 	weapon.transform = _around(pivot, _tilt()) * Transform2D(Vector2(_saved_weapon.x.x * length, _saved_weapon.x.y),
 			Vector2(_saved_weapon.y.x * length, _saved_weapon.y.y), upright + Vector2(from_chest.x * width, from_chest.y))
 
@@ -536,7 +594,7 @@ func _reachable(origin: Vector2) -> float:
 	var y := origin.y
 	for i in _legs.size() if _leg_time < _leg_length and _planted else 0:
 		var reach := _leg_span(i) * LEG_REACH
-		var across := _leg_now[i].x - (origin.x - _offset(_legs[i][0]))
+		var across := _leg_now[i].x - (origin.x - _shift[_legs[i][0]])
 		var tall := sqrt(maxf(0.0, reach * reach - across * across))
 		y = maxf(y, minf(_leg_now[i].y - tall, origin.y + MAX_EXTRA_DROP))
 	return y
@@ -609,8 +667,11 @@ func _collect_layers() -> void:
 		entry[2] = int(entry[1]) + (0 if stays_near else (-apart if entry[3] else apart))
 
 
-func _move_layers(entries: Array[Array], moved: bool) -> void:
-	for entry in entries:
+func _move_layers(which: int, moved: bool) -> void:
+	if _moved[which] == int(moved):
+		return
+	_moved[which] = int(moved)
+	for entry in _leg_layers if which == LEGS else _far_hand_layers:
 		(entry[0] as Node2D).z_index = int(entry[2] if moved else entry[1])
 
 
@@ -621,11 +682,9 @@ func _holds_with_far_hand(input: RigInput) -> bool:
 ## 遠的那隻手伸在胸前時，轉到正面會在身體前面。
 func _far_arm_in_front(input: RigInput) -> bool:
 	var a := _angle[Group.CHEST]
-	var hand := _names.find(&"hand_back")
-	var chest := _names.find(&"chest")
-	if a <= 0.0 or hand < 0 or chest < 0 or not _holds_with_far_hand(input):
+	if a <= 0.0 or _hand_back < 0 or _chest < 0 or not _holds_with_far_hand(input):
 		return false
-	var ahead := _flat[hand].origin.x - _flat[chest].origin.x
+	var ahead := _flat[_hand_back].origin.x - _flat[_chest].origin.x
 	return ahead * sin(a) - absf(cos(a)) * float((_spec["depth"] as Dictionary)["shoulder"]) > FRONT_MARGIN
 
 

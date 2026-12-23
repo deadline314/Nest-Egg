@@ -453,6 +453,7 @@ func _build_rig() -> void:
 		rig = null
 		return
 	rig.set_weapon(data.rig_weapon)
+	rig.enable_turn()
 	rig.footstep_db = ENEMY_FOOTSTEP_DB
 	# 骨架畫在敵人自身的疊加圖層（預兆線、標記）之下。
 	rig.show_behind_parent = true
@@ -481,13 +482,54 @@ func _drive_rig(delta: float) -> void:
 	_update_rig_action()
 	_rig_state(_rig_input)
 	_rig_wait += delta
-	if _pose_can_wait():
+	if rig.facing != facing and _posed and rig.turn != null and (_turn_waits or not rig.turn.is_active()):
+		_turn_waits = _turn_waits or _turn_can_wait()
+	if _turn_waits or _pose_can_wait():
 		return
 	rig.animate(_rig_wait, _rig_input)
 	_rig_wait = 0.0
 	_posed = true
 	_rig_input.clear_recoil()
 	_rig_input.hurt = false
+
+
+## 轉身的樣子（NE-590）最後才畫。出手的那一刻上半身立刻到位；畫面外的不演。
+func _present_turn(delta: float) -> void:
+	if rig == null or rig.turn == null:
+		return
+	_turn_delta += delta
+	if _turn_waits:
+		return
+	if rig.turn.will_show():
+		if rig.out_of_view(0.0):
+			rig.turn.finish()
+		elif _rig_input.action != &"" and not is_telegraphing():
+			rig.turn.snap_upper()
+	rig.present_turn(_turn_delta, _rig_input, &"flick" if is_telegraphing() else &"stand")
+	_turn_delta = 0.0
+
+
+## 同時轉身的人太多時輪流畫：平常每格都畫，一格最多約 SMOOTH_TURNS 個，其他人停在上一格的樣子等下一輪。
+func _turn_can_wait() -> bool:
+	var tick := Engine.get_physics_frames()
+	if tick != _turn_tick:
+		_turned_before = _turning if tick == _turn_tick + 1 else 0
+		_turning = 0
+		_turn_tick = tick
+	_turning += 1
+	if _dying or data.is_boss or is_telegraphing() or _rig_input.action != &"" or _stun_left > 0.0:
+		return false
+	if _turned_before <= SMOOTH_TURNS:
+		return _turning > SMOOTH_TURNS
+	return (tick + _pose_turn) % ceili(float(_turned_before) / SMOOTH_TURNS) != 0
+
+
+const SMOOTH_TURNS := 4
+static var _turn_tick := -1
+static var _turning := 0  ## 這一格有幾個人在轉
+static var _turned_before := 0  ## 上一格有幾個人在轉
+var _turn_waits := false
+var _turn_delta := 0.0
 
 
 static var _pose_turns := 0
@@ -651,6 +693,10 @@ func _fade_corpse_now() -> void:
 # ---------------------------------------------------------------------------
 
 func _physics_process(delta: float) -> void:
+	if rig != null and rig.turn != null:
+		_turn_waits = rig.turn.is_active() and _turn_can_wait()
+		if not _turn_waits:
+			rig.turn.restore()  # 判定、瞄準與出招照擺好的姿勢算，不看轉到一半的樣子
 	if _dying:
 		if rig != null:
 			velocity.x = move_toward(velocity.x, 0.0, 400.0 * delta)
@@ -708,7 +754,14 @@ func _physics_process(delta: float) -> void:
 		_telegraph_glint()
 	_show_telegraph()
 	_show_condition()
-	_update_hurt_parts()
+	if not _turn_waits:
+		_update_hurt_parts()
+	elif rig.facing != facing:  # 畫面晚一點才開始轉，受擊框照樣馬上換邊
+		var shown := rig.facing
+		rig.facing = facing
+		_update_hurt_parts()
+		rig.facing = shown
+	_present_turn(delta)
 	queue_redraw()
 
 
@@ -1069,6 +1122,10 @@ func _on_died(info: DamageInfo) -> void:
 	if _dying:
 		return
 	_dying = true
+	if rig != null and rig.turn != null:  # 倒下的動作不演轉身：轉到一半的就當場接回來
+		rig.turn.finish()
+		rig.turn = null
+		rig.reset_physics_interpolation()
 	AttackTokens.enemy_release(self)
 	set_deferred(&"collision_layer", 0)
 	hurtbox.enabled = false

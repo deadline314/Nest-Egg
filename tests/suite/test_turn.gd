@@ -29,6 +29,8 @@ func run() -> void:
 	_test_art()
 	_test_without_art()
 	await _test_player()
+	await _test_enemies()
+	await _test_crowd()
 
 
 func _test_data() -> void:
@@ -314,4 +316,74 @@ func _test_player() -> void:
 	check(not rig.turn.is_active(), "the player's turn ends by itself")
 	AimInput.using_gamepad = was_gamepad
 	AimInput._last_stick_dir = was_stick
+	await end_level(level)
+
+
+func _still_enemy(path: String, tile: float) -> Enemy:
+	var enemy := spawn(path, tile)
+	enemy.data = enemy.data.duplicate()
+	enemy.data.move_speed = 0.0
+	enemy.data.attack_range = 0.0
+	enemy.data.detect_range = 0.0
+	return enemy
+
+
+## 敵人轉身只改畫面：弱點的受擊框、槍口在每一格都和不演轉身的同一個敵人一樣。
+func _test_enemies() -> void:
+	await open_level(12.0)
+	for name: String in ["grunt", "collector_gunner", "collector_brute"]:
+		var pair: Array[Enemy] = []
+		for i in 2:
+			pair.append(_still_enemy("res://data/enemies/%s.tres" % name, 14.0))
+			pair[i]._pose_turn = 0
+			pair[i]._rig_input.ready_seed = 1
+		await physics_frames(20)
+		pair[1].rig.turn = null
+		for enemy in pair:
+			enemy.facing = -enemy.facing
+		var apart := 0.0
+		var shown := 0
+		for i in 30:
+			await physics_frames(1)
+			shown += int(pair[0].rig.turn.is_active())
+			for k in pair[0]._parts.size():
+				apart = maxf(apart, (pair[0]._parts[k]["box"] as Node2D).position.distance_to((pair[1]._parts[k]["box"] as Node2D).position))
+			pair[0].rig.turn.restore()  # 出招前就是先還原再算槍口
+			apart = maxf(apart, pair[0]._muzzle().distance_to(pair[1]._muzzle()))
+		check(shown >= 7 and shown <= MAX_FRAMES and not pair[0].rig.turn.is_active(), "%s: the turn is shown and ends (%d frames)" % [name, shown])
+		check(apart < 0.01, "%s: weak spots and muzzle are where they were without the turn (%.3f px)" % [name, apart])
+		pair[0].facing = -pair[0].facing
+		await physics_frames(3)
+		var mid_turn := pair[0].rig.turn.is_active()
+		pair[0].hurtbox.receive(lethal())
+		await physics_frames(3)
+		check(mid_turn and pair[0].is_dying() and pair[0].rig.turn == null and not pair[0].rig._limbs_wait, "%s: killed in the middle of a turn, the body falls with its limbs following" % name)
+		for enemy in pair:
+			enemy.free()
+	await end_level(level)
+
+
+## 一群人同時轉身：一格最多幾個人重算，每個人還是很快轉完，受擊框當格就換邊。
+func _test_crowd() -> void:
+	await open_level(12.0)
+	var crowd: Array[Enemy] = []
+	for i in 10:
+		crowd.append(_still_enemy("res://data/enemies/grunt.tres", 13.0 + i * 0.5))
+	await physics_frames(20)
+	for enemy in crowd:
+		enemy.facing = -enemy.facing
+	var most := 0
+	var ticks := 0
+	var turned := {}
+	while ticks < 40:
+		ticks += 1
+		await physics_frames(1)
+		var drawn := 0
+		for enemy in crowd:
+			drawn += int(enemy.rig.turn.is_active() and not enemy._turn_waits)
+			if enemy.rig.facing == enemy.facing and not enemy.rig.turn.is_active():
+				turned[enemy] = ticks if not turned.has(enemy) else turned[enemy]
+		most = maxi(most, drawn)
+	check(most > 0 and most <= Enemy.SMOOTH_TURNS + 1, "ten turning at once: at most a few are worked out in one tick (%d)" % most)
+	check(turned.size() == crowd.size() and int(turned.values().max()) <= 24, "ten turning at once: all are done quickly (%s)" % [turned.values()])
 	await end_level(level)
