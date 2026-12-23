@@ -544,6 +544,7 @@
       "prompt": "Shorten the girl's long yellow raincoat into a short jacket that ends at her waist: remove the whole lower part of the raincoat that hangs from the waist down over her hips and thighs completely, nothing of the raincoat is left below the waist. In its place paint what was hidden behind it: the hem of her grey top at the waist and her dark blue jeans on the hips and both thighs down to the knees, with a few wrinkles, in exactly the same art style and colors as the jeans below. There is no hole and nothing see-through. Keep everything else exactly unchanged: the pose, the proportions, the position, the head, the upper body, the lower legs and the boots."
     }
   ],
+  "neck_trim": true,
   "refine": {
     "defringe": {
       "width": 2

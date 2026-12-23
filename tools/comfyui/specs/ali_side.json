@@ -550,6 +550,7 @@
       "prompt": "Remove the black waist apron completely from the picture, including its waistband and the beige towel tucked into it, nothing of the apron is left. In its place paint what was hidden behind it: the hem of her mint-green work shirt at the waist and her plain grey work trousers on both thighs from the waist down to the knees, with a few wrinkles, in exactly the same art style and colors as the trousers below the knees. There is no hole and nothing see-through. Keep everything else exactly unchanged: the pose, the proportions, the position, the head, the upper body, the lower legs and the shoes."
     }
   ],
+  "neck_trim": true,
   "refine": {
     "defringe": {
       "width": 2

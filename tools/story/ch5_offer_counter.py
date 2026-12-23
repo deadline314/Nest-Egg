@@ -26,7 +26,7 @@ SHEET_BACK = [434.0, 252.0]       # 凜推回葉那一側
 SHEET_GRIP = [48.0, 60.0]         # 手按在紙上（貼圖像素）
 SHEET_PIVOT = [48.0, 84.0]
 RIN_X, YE_X = 344.0, 522.0        # 桌子左邊、右邊
-RIN_PUSH_X, YE_PUSH_X = 416.0, 438.0   # 彎腰推紙時站的地方
+RIN_PUSH_X, YE_PUSH_X = 416.0, 447.0   # 彎腰推紙時站的地方；手要落在膝蓋前面，不然看起來像撐著膝蓋
 DOWN = 1.4
 RIN_PALM, YE_PALM = [73, 40], [64, 39]
 
@@ -137,7 +137,7 @@ def decline_steps(say, lines) -> tuple:
         wait(0.6),
         dict(cam(**SHOT_TABLE, t=1.1, feet=TALK_FEET), wait=False),
         move("ye", YE_PUSH_X, FLOOR, t=1.1),
-        *_slide("ye", YE_PUSH_X - 2.0, SHEET_SPOT, 0.9, volume=-20.0),
+        *_slide("ye", YE_PUSH_X - 9.0, SHEET_SPOT, 0.9, volume=-20.0),
         dict(cam(**SHOT_YE, t=1.0, feet=TALK_FEET), wait=False),
         move("ye", YE_X, FLOOR, t=1.1), face("ye", -1), wait(0.2),
         say(ye_who, ye),

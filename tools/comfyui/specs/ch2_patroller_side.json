@@ -494,6 +494,7 @@
       "resolution": 0
     }
   ],
+  "neck_trim": true,
   "refine": {
     "speckle": 30,
     "close_fill": {

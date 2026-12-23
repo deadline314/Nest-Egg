@@ -309,6 +309,39 @@ def limb_zone(spec: dict) -> float | None:
     return value
 
 
+def trim_neck(torso: Image.Image, head: Image.Image, base: Image.Image, joints: dict) -> Image.Image:
+    """spec.neck_trim: the neck painted under the head (refine.underlap) is a disc and reaches past the throat and the nape; it hangs out
+    below the chin when the head tips back and behind the neck when it nods. Throat: the most hollow point of the drawing's outline between
+    the mouth and the collar; nape: the highest point of the collar that shows behind the neck. Drop what lies outside the two lines that
+    rise from them, leaning outwards a little, and is covered by the head at rest."""
+    neck_x, neck_y = (int(round(v)) for v in joints["neck"])
+    mouth_y = int(neck_y - 0.42 * (neck_y - joints["head_top"][1]))
+    solid = np.asarray(base.convert("RGBA"))[:, :, 3] > 127
+    outline = [(neck_x + (len(run) if run.all() else int(np.argmin(run))) - 1, -y)
+               for y in range(max(0, mouth_y), min(solid.shape[0], neck_y + 60)) if (run := solid[y, neck_x:]).size and run[0]]
+    if not outline:
+        raise ValueError("neck_trim: base_rgba.png has no outline in front of joints.neck")
+    throat_x, throat_y = min(outline)
+    throat_y = -throat_y
+    out = np.array(torso.convert("RGBA"))
+    ys, xs = np.mgrid[0:out.shape[0], 0:out.shape[1]]
+    covered = np.asarray(head.convert("RGBA"))[:, :, 3]
+    outside = (ys < throat_y) & (xs > throat_x + 0.25 * (throat_y - ys))
+    collar_y, collar_x = np.nonzero((out[:neck_y + 60, :neck_x, 3] > 127) & (covered[:neck_y + 60, :neck_x] < 128))
+    if collar_y.size:
+        nape_y = collar_y.min()
+        nape_x = collar_x[collar_y <= nape_y + 3].min()
+        outside |= (ys < nape_y) & (xs < nape_x - 0.1 * (nape_y - ys))
+    outside &= out[:, :, 3] > 0
+    drop = outside & (covered >= 250)
+    count, labels, stats, _ = cv2.connectedComponentsWithStats((outside & ~drop).astype(np.uint8), connectivity=8)
+    for i in range(1, count):  # crumbs of the disc between the strands of hair
+        if stats[i, cv2.CC_STAT_AREA] <= 60:
+            drop |= labels == i
+    out[drop] = 0
+    return Image.fromarray(out)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--spec", required=True)
@@ -365,6 +398,9 @@ def main() -> None:
             print("WARN empty part", name)
             continue
         A, cw, ch, piv = transform
+        if name == "torso" and spec.get("neck_trim"):  # after part_transform: size and pivot stay what they were
+            with Image.open(overrides.get("head", src_dir / "head.png")) as head, Image.open(work / "base_rgba.png") as base:
+                src = trim_neck(src, head, base, spec["joints"])
         rgba = render_part(src, transform, k, crop_phase=p.get("crop_phase"))
         Image.fromarray(rgba).save(out_parts / f"{name}.png")
         entry = {"file": f"parts/{name}.png", "size": [cw, ch], "pivot": [round(float(piv[0]), 2), round(float(piv[1]), 2)], "note": NOTE}

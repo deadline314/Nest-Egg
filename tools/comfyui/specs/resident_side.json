@@ -397,6 +397,7 @@
     ],
     "out": "art/portraits/resident.png"
   },
+  "neck_trim": true,
   "refine": {
     "defringe": {
       "width": 2

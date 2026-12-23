@@ -1009,6 +1009,7 @@ func _test_real_data() -> void:
 			if steps[index]["do"] == "scene":
 				walk_ins += _check_walk_ins(id, steps, index)
 	check(walk_ins > 0, "找得到淡入後走動的演員（%d 個）" % walk_ins)
+	check(CutscenePlayer._is_entrance({"do": "prop_move", "time": 0}) and not CutscenePlayer._is_entrance({"do": "prop_move", "time": 0.4}), "手上的東西在淡入前就放到手邊，要花時間移動的等淡入完")
 
 
 ## 淡入時演員已經在場上：接著要走進來的人，起點不能卡在畫面邊緣露出半個身體。回傳檢查了幾個人。

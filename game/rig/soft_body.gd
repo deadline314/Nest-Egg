@@ -23,7 +23,7 @@ const NONE := &""
 const COAT := &"coat"
 const APRON := &"apron"
 
-const DEFAULTS := {"upper_chest": 0.45, "lumbar_zone": 0.33, "thoracic_zone": 0.3, "shoulder_reach": 0.42, "shoulder_weight": 0.7, "grid": 1.5}
+const DEFAULTS := {"upper_chest": 0.45, "lumbar_zone": 0.33, "thoracic_zone": 0.3, "shoulder_reach": 0.42, "shoulder_weight": 0.7, "far_shoulder": 0.0, "grid": 1.5}
 ## 腹部、胸廓：中心相對關節的位置（腰到頸根的比例）、半徑、最大權重。
 const BUMPS := {"belly": [0.24, -0.06, 0.42, 0.9], "ribs": [0.26, 0.02, 0.44, 0.9]}
 
@@ -78,6 +78,7 @@ static func extend(definition: Dictionary, skin_id: String, skirted: bool) -> Di
 	var waist: Vector2 = at[&"chest"]
 	var length := waist.distance_to(at[&"neck"])
 	var upper := waist.lerp(at[&"neck"], clampf(number(tune, "upper_chest", DEFAULTS["upper_chest"], "skeleton", skin_id), 0.2, 0.8))
+	var far_shoulder := Vector2(number(tune, "far_shoulder", DEFAULTS["far_shoulder"], "skeleton", skin_id) * length, 0.0)
 	var belly := numbers(tune, "belly", BUMPS["belly"], "skeleton", skin_id)
 	var ribs := numbers(tune, "ribs", BUMPS["ribs"], "skeleton", skin_id)
 	var knee: Vector2 = (at[&"leg_front_lower"] as Vector2) - (at[&"leg_front_upper"] as Vector2)
@@ -86,7 +87,7 @@ static func extend(definition: Dictionary, skin_id: String, skirted: bool) -> Di
 		var bone_name := StringName(str(entry["name"]))
 		var side := ARMS.find(bone_name)
 		if side >= 0:
-			list.append(_bone(SHOULDERS[side], UPPER_CHEST, (at[bone_name] as Vector2) - upper))
+			list.append(_bone(SHOULDERS[side], UPPER_CHEST, (at[bone_name] as Vector2) - upper + (far_shoulder if side == 1 else Vector2.ZERO)))
 			list.append(_bone(bone_name, SHOULDERS[side], Vector2.ZERO))
 		elif bone_name == &"neck":
 			list.append(_bone(bone_name, UPPER_CHEST, (at[bone_name] as Vector2) - upper))

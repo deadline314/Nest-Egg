@@ -494,7 +494,9 @@
       "resolution": 0
     }
   ],
+  "neck_trim": true,
   "refine": {
+    "erase": [{"part": "torso", "poly": [[350, 316], [374, 316], [377, 345], [380, 362], [383, 385], [385, 405], [350, 405]]}],
     "speckle": 30,
     "close_fill": {
       "parts": [

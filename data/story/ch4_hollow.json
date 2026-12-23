@@ -4971,6 +4971,15 @@
      "hands_still": true
     },
     {
+     "do": "prop_move",
+     "id": "blank_tag",
+     "to": [
+      281.5,
+      230
+     ],
+     "time": 0
+    },
+    {
      "do": "reach",
      "id": "old_k",
      "hand": "back",

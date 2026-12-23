@@ -261,7 +261,7 @@ static func _is_entrance(step: Variant) -> bool:
 	match kind:
 		"actor", "prop_hold":
 			return true
-		"reach":
+		"reach", "prop_move":
 			return is_zero_approx(float(step.get("time", 1.0)))
 		"letterbox":
 			return not bool(step.get("wait", false))   # 不等待的黑邊步驟什麼都不做，不能擋在人登場之前

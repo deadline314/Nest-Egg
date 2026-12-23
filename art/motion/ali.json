@@ -116,6 +116,7 @@
   ]
  },
  "npc": {
+  "body": {"skeleton": {"far_shoulder": 0.15}},
   "stand": {
    "head": 0.03
   },

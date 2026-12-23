@@ -25,6 +25,7 @@ RIN_STOP_X = RIN_X - 20
 PAPERS, TAG = "copied_ledger", "blank_tag"
 TABLE_Y = TABLE_TOP - 0.5
 PAPERS_POS, TAG_POS, TAG_ON_PAPERS = [240, TABLE_Y], [243, TABLE_Y], [242.4, TABLE_Y - 1.8]   # 平放時紙的中間落在桌面上
+TAG_AT_CHEST = [K_WORK_X + 15.5, FLOOR - 62]
 PAPERS_SCALE, TAG_SCALE = 0.165, 0.118       # 約 0.14、0.065 個身高
 PAPERS_TOP, TAG_TOP = [44, 14], [32, 14]     # 手拿著的地方（貼圖像素）
 TABLE_EDGE = [223.0, TABLE_TOP]              # 彎腰時空著的手撐的地方
@@ -116,6 +117,7 @@ def homecoming(say):
     return (
         stage(STAGE_ID, SHOT["x"], SHOT["y"], zoom=SHOT["zoom"], feet=FLOOR), letterbox(),
         dict(actor("old_k", "old_k", K_WORK_X, FLOOR, facing=1, scale=SCALE), layer=0, hands_still=True),
+        dict(do="prop_move", id=TAG, to=TAG_AT_CHEST, time=0),  # 標籤拿在胸前擦，不是放在背後的桌上
         reach("old_k", TAG_TOP, time=0, hand="back", prop=TAG), hold(TAG, "old_k", "back", TAG_TOP),
         *(reach("old_k", [K_WORK_X + x, FLOOR + y], time=0.42) for x, y in ((15.6, -66), (16.7, -62.7)) * 3),
         sfx("door_wood_open", -12), sfx("shop_bell", -20), wait(0.3),

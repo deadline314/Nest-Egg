@@ -247,6 +247,7 @@ def main() -> None:
         "weapon_anchor": {"bone": "chest", "from": "waist", "to": "shoulder", "dx": 0.8, "dy": 0.6,
                           "reach": round(0.57 * (upper_arm + math.dist(J["elbow"], J["palm"])) / px_wp, 2)},
         "stages": [{"name": "P", "from": None, "seed": 54, "prompt": STAGE_P}],
+        "neck_trim": True,
         "refine": {"defringe": {"width": 2}, "speckle": 600, "smooth_alpha": {"parts": body_parts, "sigma": 1.0},
                    "fill_holes": {"parts": body_parts + ["head"], "max_area": 800}, "close_fill": {"parts": ["hand", "foot", "arm_lower", "arm_upper", "torso", "head", "pelvis", "leg_upper"], "radius": 4},
                    # stage P leaves a dark or skin-coloured armhole on the torso; it shows as a hole in the clothes once the arm swings away

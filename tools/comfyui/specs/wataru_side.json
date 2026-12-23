@@ -392,6 +392,7 @@
     ],
     "out": "art/portraits/wataru.png"
   },
+  "neck_trim": true,
   "refine": {
     "defringe": {
       "width": 2

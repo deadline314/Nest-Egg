@@ -5,7 +5,7 @@ from io import BytesIO
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy.ndimage import distance_transform_edt
 
 
@@ -51,3 +51,32 @@ def extend_pixels(original: np.ndarray, contacts: tuple, *,
         local[mask, :3] = original[source_y[region][mask], source_x[region][mask], :3]
         local[mask, 3] = coverage[mask]
     return Image.fromarray(result)
+
+
+def plain_cloth(original: np.ndarray, *, erase: tuple = (), paint: tuple = ()) -> np.ndarray:
+    """Clean the side of the clothes that the arm hides at rest. erase: polygons to clear (a sleeve that was cut out with the torso);
+    paint: ({"poly" or "line": points, "color": rgb, "width": px}, ...) in drawing order, only on pixels the part already has;
+    "adds": True also covers empty pixels (cloth that the cut lost)."""
+    fine, result = 4, original.copy()
+
+    def coverage(shape: dict) -> np.ndarray:
+        area = Image.new("L", (original.shape[1] * fine, original.shape[0] * fine))
+        points = [(x * fine, y * fine) for x, y in shape.get("poly") or shape["line"]]
+        if "poly" in shape:
+            ImageDraw.Draw(area).polygon(points, fill=255)
+        else:
+            ImageDraw.Draw(area).line(points, fill=255, width=round(shape["width"] * fine), joint="curve")
+        return np.asarray(area.resize((original.shape[1], original.shape[0]), Image.Resampling.BOX), np.float32) / 255.0
+
+    for points in erase:
+        result[:, :, 3] = np.rint(result[:, :, 3] * (1.0 - coverage({"poly": points})))
+    for shape in paint:
+        area = coverage(shape)
+        if shape.get("adds"):
+            empty = result[:, :, 3] == 0
+            result[empty, :3] = shape["color"]
+            result[:, :, 3] = np.maximum(result[:, :, 3], np.rint(area * 255.0))
+        share = (area * (result[:, :, 3] > 0))[:, :, None]
+        result[:, :, :3] = np.rint(result[:, :, :3] * (1.0 - share) + np.array(shape["color"]) * share)
+    result[result[:, :, 3] == 0] = 0
+    return result

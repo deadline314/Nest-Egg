@@ -391,6 +391,7 @@
     "dy": 0.6,
     "reach": 10.66
   },
+  "neck_trim": true,
   "refine": {
     "defringe": {
       "width": 2
