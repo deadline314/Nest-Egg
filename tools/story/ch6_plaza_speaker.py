@@ -23,7 +23,7 @@ POLE_X = 400         # 擴音喇叭桿的中心；關卡的座標以這根桿子
 POLE = "harbor_plaza__loudspeaker_pole"
 LEVEL_ID = "ch6_harbor_plaza"
 RIN_X = 350          # 站在喇叭桿左邊、面向它
-# 復原隊伍：五個人面向左邊的申請亭，間距約三分之一個身高；看得到的那幾個人每個鏡頭都在同一個位置。
+# 復原隊伍：五個人面向左邊的申請亭，間距約三分之一個身高，蹲著的人前後各留半個身高，膝蓋和背都不碰到別人；看得到的那幾個人每個鏡頭都在同一個位置。
 # 圖層組只有四組，凜用最前面一組，相鄰的人用不同組。phase 讓每個人的呼吸和小動作不同拍。
 UMBRELLA = "watcher_black_umbrella"   # 道具 id 是 prop_handling.json 登記的種類（撐開的傘、摺起來的衣物）
 COAT = "chen_raincoat"
@@ -37,14 +37,14 @@ COAT_FAR_HAND = [3.0, -62.0]
 PALM = [75.5, 40.0]
 KNEES = dict(front=[-13.0, -33.0], back=[-16.0, -34.0])     # 蹲著的人兩隻手擱在自己膝上，不碰到前面的人
 QUEUE = (
-    dict(ident="queue_worker", kind="night_worker", x=82, loop="yawn", phase=1.0),        # 下工直接來排，輪到申請亭前了
-    dict(ident="queue_hawker", kind="ch2_hawker", x=123, facing=1, phase=5.6),   # 回頭陪後面蹲著的人說話
-    dict(ident="queue_nurse", kind="nurse", x=171, pose="squat", phase=2.9, hands=KNEES,
+    dict(ident="queue_worker", kind="night_worker", x=49, loop="yawn", phase=1.0),        # 下工直接來排，輪到申請亭前了
+    dict(ident="queue_hawker", kind="ch2_hawker", x=92, facing=1, phase=5.6),   # 回頭陪後面蹲著的人說話
+    dict(ident="queue_nurse", kind="nurse", x=151, pose="squat", phase=2.9, hands=KNEES,
          pose_reason="值完夜班來排，隊伍半天沒動，蹲下來歇腳。", pose_support="兩腳踩在廣場地磚上，後面的人把傘撐在她頭上。"),
-    dict(ident="queue_umbrella", kind="resident", x=205, phase=4.2, holds=(UMBRELLA, UMBRELLA_GRIP, UMBRELLA_HAND)),
+    dict(ident="queue_umbrella", kind="resident", x=206, phase=4.2, holds=(UMBRELLA, UMBRELLA_GRIP, UMBRELLA_HAND)),
     # 隊尾：聽見開始念名字，轉過來看喇叭；手上抱著要給裡面那個人換的外套。
     # 外觀不能用當過有名字或有台詞角色的人（玩家會認成同一個人）
-    dict(ident="queue_last", kind="harbor_lamplighter_demo", x=250, facing=1, phase=3.5, holds=(COAT, COAT_GRIP, COAT_HAND),
+    dict(ident="queue_last", kind="harbor_lamplighter_demo", x=254, facing=1, phase=3.5, holds=(COAT, COAT_GRIP, COAT_HAND),
          hands=dict(back=COAT_FAR_HAND)),
 )
 PAUSES = (2.0, 1.4, 1.2, 1.0)  # 開頭只有雨聲的廣場、念完名字、認出聲音、燈說完

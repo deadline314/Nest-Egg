@@ -165,8 +165,8 @@ def plaza(people):
     room.prop("mezzanine__grating_stairs", 2, dx=11.2, flip=True)
     # 復原隊伍（NE-568）：和 CH6-1 過場同一側、同一批人。從樓梯走過來先看到「復原申請排隊 →」的牌子，
     # 再是申請亭、往右排的五個人，隊尾之後是路燈和喇叭桿；圍欄在人的後面。
-    room.prop("harbor_plaza__queue_barriers", 15, dx=9)   # 柱腳落在人與人之間
-    room.prop("harbor_plaza__apply_kiosk", 18)
+    room.prop("harbor_plaza__queue_barriers", 15, dx=5)   # 柱腳落在人與人之間
+    room.prop("harbor_plaza__apply_kiosk", 17)
     for glyph, col in people:
         room.stand(col, glyph)
     room.prop("anchor_phone_booth__flicker_lamp_post", 26, dx=9.5)  # 排隊的人站在路燈底下（BG-124：矮牆後的樓退遠了，排隊那一段要有自己的光）

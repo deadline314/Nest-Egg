@@ -22,6 +22,7 @@ func run() -> void:
 	_test_walking()
 	_test_running_on_a_slow_machine()
 	_test_start_and_stop()
+	_test_easing_in_and_out()
 	_test_hems()
 	_test_carrying()
 	_test_opening_step()
@@ -341,6 +342,49 @@ func _test_start_and_stop() -> void:
 			check(slide < 1.5 + 0.1 * body, "%s: planted feet stay put from the first step to the last at %.0f px/s (%.1f of %.1f px)" % [skin, speed, slide, body])
 			check(hand < 2.5, "%s: hands do not jump between standing and walking at %.0f px/s (%.1f px in one frame)" % [skin, speed, hand])
 			rig.free()
+
+
+## 過場的走位有緩起緩停：加速與減速時踩著的腳釘在地上，走和小跑互換時沒有一格跳開。
+func _test_easing_in_and_out() -> void:
+	for skin in SKINS:
+		for speed: float in [20.0, 55.0]:
+			var got := _ease_walk(skin, speed)
+			check(got["slide"] < 2.5, "%s: planted feet stay put while the walk speeds up and slows down at %.0f px/s (%.1f px)" % [skin, speed, got["slide"]])
+			check(got["jump"] < 1.6, "%s: no limb jerks while the walk speeds up and slows down at %.0f px/s (%.1f px in one frame)" % [skin, speed, got["jump"]])
+			check(got["apart"] > 2.0, "%s: ends with one foot ahead of the other at %.0f px/s (%.1f px)" % [skin, speed, got["apart"]])
+	var fast := _ease_walk("rin", 75.0)
+	check(fast["jump"] < 2.2, "rin: breaking into a jog and slowing back to a walk do not jerk (%.1f px in one frame)" % fast["jump"])
+
+
+func _ease_walk(skin: String, speed: float) -> Dictionary:
+	const EASE := 0.35
+	var rig := _rig(skin)
+	var input := _input()
+	_run(rig, input, 1.0)
+	var ground := maxf(_at(rig, &"foot_front").y, _at(rig, &"foot_back").y)
+	var got := {"slide": 0.0, "jump": 0.0, "apart": 0.0}
+	var body := 0.0
+	var before := {}
+	var moved := {}
+	for i in 160:
+		var t := i * DT
+		input.velocity.x = speed * minf(clampf(t / EASE, 0.0, 1.0), clampf((1.6 - t) / EASE, 0.0, 1.0))
+		rig.animate(DT, input)
+		body += input.velocity.x * DT
+		var easing := t < EASE or t > 1.6 - EASE
+		for bone: StringName in [&"foot_front", &"foot_back", &"hand_front", &"hand_back", &"leg_front_lower", &"leg_back_lower"]:
+			var now := _at(rig, bone) + Vector2(body, 0.0)
+			if before.has(bone):
+				var step: Vector2 = now - before[bone]
+				if moved.has(bone) and (t < EASE + 0.1 or t > 1.6 - EASE):
+					got["jump"] = maxf(got["jump"], step.distance_to(moved[bone]))
+				moved[bone] = step
+				if easing and str(bone).begins_with("foot") and ground - now.y < 0.02 and ground - (before[bone] as Vector2).y < 0.02:
+					got["slide"] += absf(step.x)
+			before[bone] = now
+	got["apart"] = absf(_at(rig, &"foot_front").x - _at(rig, &"foot_back").x)
+	rig.free()
+	return got
 
 
 ## 長衣坐、跪、癱在地上時攤開，不穿到地板下。

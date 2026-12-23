@@ -21,4 +21,4 @@ talks = Array[ExtResource("2_npc_talk")]([])
 reactions = Array[ExtResource("3_npc_reaction")]([SubResource("Resource_0")])
 bystander = true
 start_phase = 1
-offset_x = 1
+offset_x = 0.5

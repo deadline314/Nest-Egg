@@ -29,7 +29,7 @@
    "kind": "sprite",
    "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__queue_barriers.png",
    "pos": [
-    -78.0,
+    -86.0,
     236.0
    ],
    "scale": 0.3119,
@@ -41,7 +41,7 @@
    "kind": "sprite",
    "path": "res://art/environment/scene_props/harbor_plaza/harbor_plaza__apply_kiosk.png",
    "pos": [
-    0.0,
+    -32.0,
     164.0
    ],
    "scale": 0.2494,

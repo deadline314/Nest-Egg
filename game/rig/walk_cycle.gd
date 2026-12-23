@@ -45,7 +45,7 @@ func foot(p: float, stride_length: float, leg: float, ankle: float) -> Vector3:
 	var front := float(tune["front"]) * travel
 	if p < duty:
 		var angle: float = heel * (1.0 - smoothstep(0.0, float(tune["flat_from"]), p)) + toe_off * _push(p, duty)
-		return _rolled(front - travel * p / duty, angle, leg, ankle)
+		return _rolled(planted(p, stride_length), angle, leg, ankle)
 	var t := (p - duty) / (1.0 - duty)
 	var from := _rolled(front - travel, toe_off, leg, ankle)
 	var to := _rolled(front, heel, leg, ankle)
@@ -54,6 +54,12 @@ func foot(p: float, stride_length: float, leg: float, ankle: float) -> Vector3:
 	var x := _hermite(from.x, to.x, slope, t)
 	var clear := float(tune["lift"]) * size * leg * sin(PI * t)
 	return Vector3(x, lerpf(from.y, to.y, smoothstep(0.0, 1.0, t)) + clear, toe_off * (1.0 - smoothstep(0.1, 0.8, t)) + heel * smoothstep(0.6, 1.0, t))
+
+
+## 踩著的腳放平時在髖關節前方多遠（p 在踩地段）。
+func planted(p: float, stride_length: float) -> float:
+	var duty: float = tune["duty"]
+	return stride_length * duty * (float(tune["front"]) - p / duty)
 
 
 func _push(p: float, duty: float) -> float:

@@ -40,4 +40,4 @@ reactions = Array[ExtResource("3_npc_reaction")]([SubResource("Resource_1")])
 bystander = true
 hand_rests = Array[ExtResource("4_npc_hand_rest")]([SubResource("Resource_2"), SubResource("Resource_3")])
 start_phase = 2.9
-offset_x = -2.5
+offset_x = 3.5

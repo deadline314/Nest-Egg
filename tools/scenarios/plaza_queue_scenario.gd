@@ -67,7 +67,7 @@ func run() -> void:
 	capture("queue-5-turned-around")
 	player.global_position.x = speaker.global_position.x + 200.0
 	await wait(NpcAwareness.REACTION_COOLDOWN + 0.5)
-	player.global_position.x = _people[-1].global_position.x + 20.0
+	player.global_position.x = _people[-1].global_position.x  # 站在隊尾，排在最前面的人也看得到她
 	snap_camera()
 	await wait(0.4)
 	capture("queue-6-notice")

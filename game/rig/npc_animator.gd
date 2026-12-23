@@ -125,6 +125,21 @@ var _speed := 0.0
 ## 腳在原地時的位置（相對各自髖關節）與骨盆下沉；起步、停下時從這裡接到步伐。
 var _rest_offsets: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
 var _rest_sag := 0.0
+## 每隻腳離步態算出的位置多遠（x 前後、y 高度、z 腳掌角度）：踩著時跟著地面走，抬起來以後在前擺途中收掉。
+var _step_keep: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+var _step_from: Array[float] = [0.0, 0.0]  ## 這次前擺從哪裡（0～1）開始收
+var _planted: Array[float] = [NAN, NAN]  ## 上一格踩著的腳在髖關節前方多遠；沒踩著是 NAN
+var _stance_keep: Array[float] = [0.0, 0.0]  ## 停下後腳和站姿差多遠
+var _first_step := false
+var _was_walking := false
+var _gait_change := 1.0
+var _gait_moved: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]  ## 每隻腳上一格動了多少（x、離地、腳掌角度）
+var _gait_rate: Dictionary[StringName, float] = {}  ## 每根骨頭上一格轉了多少
+var _slow_sag := 0.0  ## 從小跑慢下來那一格，骨盆比走路低多少
+var _gait_last: Dictionary[StringName, float] = {}  ## 上一格手腳每根骨頭的角度與骨盆位置
+var _gait_last_hip := Vector2.ZERO
+var _gait_diff: Dictionary[StringName, float] = {}  ## 換步態那一格，舊姿勢和新姿勢差多少
+var _gait_diff_hip := Vector2.ZERO
 var _balance: Dictionary = {}
 var _balance_poses: Array = []
 var _base_def := {}  ## 上一次讀的姿勢資料與結果：同一個姿勢每格都一樣，不重讀
@@ -167,10 +182,13 @@ const KNEE_RADIUS := 0.13  ## 膝蓋中心離地多高（大腿長的比例）�
 const STAND_REACH := 0.997
 const SETTLED_SAG_BLEND := 0.008
 const BALANCE_EVERY := 3  ## 全身重心幾格算一次；骨盆本來就慢慢移過去，不必每格算
-const LEG_LOCK_TIME := 1.1
+const LEG_LOCK_TIME := 0.7
 const STEP_OPEN_TIME := 0.45  ## 起步後多久步幅張到平常大小
 const RIDE_SETTLE := 2.5
-const START_CYCLE := 0.31  ## 起步時步態從哪裡開始
+const START_CYCLE := 0.17  ## 起步時步態從哪裡開始：前腳踩著、後腳剛要離地
+const STEP_KEEP := 0.4  ## 踩著的腳最多離步態算出的位置多遠（腿長比例），再遠就讓它跟著步態走
+const STANCE_KEEP := 0.1  ## 停下時踩在前面的腳，離站姿不到這麼遠就留在原地（腿長比例）
+const GAIT_CHANGE_TIME := 0.22  ## 走和小跑互換時，前一種姿勢多久淡掉（秒）
 const ARM_EASE_TIME := 0.3
 const NPC_KNEEL_SPEED := 2.0
 const TURN_TIME := 0.4  ## 原地轉身：身體先轉，兩腳一前一後踏過去
@@ -265,7 +283,13 @@ func _moving_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -
 	_turn_t = 1.0
 	if _gait_w <= 0.0:
 		_step_open = 0.0
-		_phase = START_CYCLE * TAU  # 起步：前腳正踩在身體下面、後腳正要跨出去，和站著的樣子最接近，腳不用貼地滑過去
+		_first_step = true
+		_was_walking = _walk.is_walk(v.x, _leg_length)
+		_gait_change = 1.0
+		_slow_sag = 0.0
+		_gait_last.clear()
+		var back_first := _rest_offsets[1].x + _rig.rest(LEG_CHAINS[1][0]).x > _rest_offsets[0].x + _rig.rest(LEG_CHAINS[0][0]).x
+		_phase = (START_CYCLE + (0.5 if back_first else 0.0)) * TAU  # 起步：前腳正踩在身體下面、後腳正要跨出去，和站著的樣子最接近，腳不用貼地滑過去
 	var phase := _phase
 	var pose := super._body_pose(delta, input, v, aim_angle)
 	_balance_x = lerpf(_balance_x, 0.0, 1.0 - exp(-6.0 * delta))
@@ -457,6 +481,8 @@ func _post_pose(delta: float, _input: RigInput) -> void:
 	if _body != null and _use_npc:
 		if _gait_w > 0.0:
 			_stop_walking()
+			_choose_stance(offsets)
+		_keep_stance(offsets)
 		sag += _step_turn(offsets, angles, delta)
 	# _place_feet 取「姿勢下沉」與「腳搆得到目標所需的下沉」較大的一個；起身時兩者交叉會讓骨盆突然停住（折角）。
 	# 這裡先用平滑的最大值，交叉處圓滑過渡（_place_feet 是主角也用的共用流程，不改它）。
@@ -587,17 +613,88 @@ func _step_legs(stage_grounded: bool) -> void:
 		if _gait_on and _stance_known and stance and not _was_stance[i]:
 			_footfalls = mini(_footfalls + 1, MAX_PENDING_FOOTFALLS)
 		_was_stance[i] = stance
-		var step := _walk.foot(p, _walk_stride, _leg_length, -_ground_y)
-		var at := _rest_offsets[i].lerp(Vector2(step.x, step.y), w)
-		if w < 1.0:
-			at.y += sin(PI * w) * 0.05 * _leg_length * minf(1.0, absf(step.x - _rest_offsets[i].x) / (0.2 * _leg_length))
+		var step := _keep_step(i, p, _walk.foot(p, _walk_stride, _leg_length, -_ground_y))
+		var at := Vector2(step.x, step.y)
 		offsets.append(at)
-		angles.append(step.z * w)
+		angles.append(step.z)
 		sag = _smooth_max(sag, _leg_length - at.y - sqrt(maxf(0.0, reach * reach - at.x * at.x)), 0.03 * _leg_length)
+	if _walking and not _was_walking:
+		_slow_sag = _walk_shift - sag
+	sag += _slow_sag * (1.0 - _smoother(_gait_change if _was_walking else 0.0))
 	_stance_known = _gait_on
+	_first_step = false
 	_place_feet(offsets, angles, 1.0, lerpf(_rest_sag, sag, w), lerpf(STAND_REACH, float(_walk.tune["reach"]), w), false, _land_sag())
 	_note_step()
 	_body.set_twist(cos(_phase) * w * float(_walk.tune["twist"]) * (1.0 - 0.5 * maxf(_load.x, _load.y)))
+
+
+## 踩著的腳釘在地上：步幅隨速度變大變小時，步態算出的落腳點會跟著動，差多少就補多少；抬起來以後在這次前擺裡收掉。
+## 起步的第一步從站著的位置開始，兩隻腳都不會貼地滑過去。
+func _keep_step(i: int, p: float, step: Vector3) -> Vector3:
+	var duty: float = _walk.tune["duty"]
+	var t := clampf((p - duty) / (1.0 - duty), 0.0, 1.0)
+	if _first_step:
+		_step_keep[i] = Vector3(_rest_offsets[i].x, _rest_offsets[i].y, 0.0) - step
+		_step_from[i] = t
+		_planted[i] = NAN
+	elif _walking and not _was_walking:
+		# 從小跑慢下來：從小跑最後踩的地方接著走，踩著的腳不會被拉到走路的位置
+		# 照上一格的動法再走一格（_gait_moved），前擺中的腳才不會頓一下
+		_step_keep[i] = Vector3(_gait_offsets[i].x - (_leg_turn if i == 0 else -_leg_turn), _gait_offsets[i].y, _gait_angles[i]) + _gait_moved[i] - step
+		_step_from[i] = t
+		_planted[i] = NAN
+	if p < duty:
+		var flat := _walk.planted(p, _walk_stride) + (_global_pos[LEG_CHAINS[i][0]] as Vector2).x  # 髖關節自己也會前後擺
+		if is_finite(_planted[i]):
+			var limit := STEP_KEEP * _leg_length
+			_step_keep[i].x = clampf(_step_keep[i].x - (flat - _planted[i] + _speed * _delta), -limit, limit)
+		elif not _first_step and _was_walking:
+			_step_keep[i] = Vector3.ZERO  # 剛著地：前擺時已經收完
+		_planted[i] = flat
+		_step_from[i] = 0.0
+		# 高度與角度只有起步那一格有差，踩著時很快收掉
+		_step_keep[i].y = move_toward(_step_keep[i].y, 0.0, 0.3 * _leg_length * _delta)
+		_step_keep[i].z = move_toward(_step_keep[i].z, 0.0, 2.0 * _delta)
+		return step + _step_keep[i]
+	_planted[i] = NAN
+	var swung := clampf((t - _step_from[i]) / maxf(0.05, 1.0 - _step_from[i]), 0.0, 1.0)
+	var left := 1.0 - _smoother(swung)
+	var low := 1.0 - _smoother(minf(1.0, swung * 3.0))  # 先抬腳，再往前送
+	return step + _step_keep[i] * Vector3(left, low, low)
+
+
+## 走和小跑是兩種算法，速度跨過界線那一格姿勢會跳：記住換之前的樣子，差多少在幾格裡淡掉。
+func _ease_gait_change() -> void:
+	var hip := _rig.bone(&"hip")
+	if hip == null or _gait_w <= 0.0:
+		return
+	if _walking != _was_walking:
+		_was_walking = _walking
+		if not _gait_last.is_empty():
+			_gait_change = 0.0
+			_gait_diff.clear()
+			# 慢下來時腳與骨盆由步伐自己接（_keep_step），這裡只管手臂
+			for chain: Array in (ARM_CHAINS if _walking else LEG_CHAINS + ARM_CHAINS):
+				for bone_name: StringName in chain:
+					_gait_diff[bone_name] = angle_difference(_rig.bone(bone_name).rotation, _gait_last[bone_name] + float(_gait_rate.get(bone_name, 0.0)))
+			_gait_diff_hip = Vector2.ZERO if _walking else _gait_last_hip - hip.position
+	if _gait_change < 1.0:
+		var left := 1.0 - _smoother(_gait_change)
+		for bone_name: StringName in _gait_diff:
+			_rig.bone(bone_name).rotation += _gait_diff[bone_name] * left
+		hip.position += _gait_diff_hip * left
+		_gait_change = minf(1.0, _gait_change + _delta / GAIT_CHANGE_TIME)
+		_forward_kinematics()
+		var under := _lowest_foot_y() - _ground_y
+		if under > 0.0:
+			hip.position.y -= under
+			_forward_kinematics()
+	for chain: Array in LEG_CHAINS + ARM_CHAINS:
+		for bone_name: StringName in chain:
+			var angle := _rig.bone(bone_name).rotation
+			_gait_rate[bone_name] = angle_difference(float(_gait_last.get(bone_name, angle)), angle)
+			_gait_last[bone_name] = angle
+	_gait_last_hip = hip.position
 
 
 ## 記下這一格兩腳實際踩在哪、骨盆多低；停下來時從這裡接著踏。
@@ -605,8 +702,12 @@ func _note_step() -> void:
 	_walk_shift = _ground_shift
 	for i in 2:
 		var foot: Vector2 = _global_pos[LEG_CHAINS[i][2]]
-		_gait_offsets[i] = Vector2(foot.x - (_global_pos[LEG_CHAINS[i][0]] as Vector2).x, _ground_y - foot.y)
-		_gait_angles[i] = _global_angle[LEG_CHAINS[i][2]]
+		# 停下時腿根不再前後擺：換算成腿根在正中間時的位置，腳才留在原地
+		var at := Vector2(foot.x - (_global_pos[LEG_CHAINS[i][0]] as Vector2).x + (_leg_turn if i == 0 else -_leg_turn), _ground_y - foot.y)
+		var angle := float(_global_angle[LEG_CHAINS[i][2]])
+		_gait_moved[i] = Vector3(at.x - _gait_offsets[i].x, at.y - _gait_offsets[i].y, angle - _gait_angles[i])
+		_gait_offsets[i] = at
+		_gait_angles[i] = angle
 
 
 func _drape_hems() -> void:
@@ -1040,6 +1141,8 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 	_pose_arms(input, aim_angle)
 	if _body != null:
 		_ease_arms(input)
+		if not _use_npc:
+			_ease_gait_change()
 		_step_ride()
 
 
@@ -1331,6 +1434,7 @@ func _on_turned() -> void:
 		_turn_from[i] = _rest_offsets[i] + Vector2(_hip_offset.x, 0.0)
 		_turn_angles[i] = 0.0
 	_balance_x = -_balance_x
+	_stance_keep.fill(0.0)
 	_turn_t = 0.0
 	_turn_from_walk = false
 	_angles[&"chest"] = float(_angles.get(&"chest", 0.0)) - TURN_LEAN
@@ -1346,6 +1450,26 @@ func _stop_walking() -> void:
 	_turn_carry = NAN
 	_gait_w = 0.0
 	_stance_known = false
+
+
+## 停下時哪隻腳在前面就讓它留在前面：硬換回站姿的左右，腳會往後退、兩條腿疊成一條。
+func _choose_stance(offsets: Array[Vector2]) -> void:
+	var roots: Array[float] = [_rig.rest(LEG_CHAINS[0][0]).x, _rig.rest(LEG_CHAINS[1][0]).x]
+	var other: Array[float] = [offsets[1].x + roots[1] - roots[0], offsets[0].x + roots[0] - roots[1]]
+	var same := absf(_gait_offsets[0].x - offsets[0].x) + absf(_gait_offsets[1].x - offsets[1].x)
+	var swapped := absf(_gait_offsets[0].x - other[0]) + absf(_gait_offsets[1].x - other[1])
+	for i in 2:
+		var place := other[i] if swapped < same else offsets[i].x
+		_stance_keep[i] = place + clampf(_gait_offsets[i].x - place, -0.4 * STANCE_KEEP * _leg_length, STANCE_KEEP * _leg_length) - offsets[i].x
+
+
+## 走到定位後腳就踩在那裡，不為了對準站姿再縮回來；換成別的姿勢時跟著收掉。
+func _keep_stance(offsets: Array[Vector2]) -> void:
+	var standing := posture_progress() if _pose_now == &"stand" else (1.0 - posture_progress() if _pose_before == &"stand" else 0.0)
+	for i in 2:
+		if standing <= 0.0:
+			_stance_keep[i] = 0.0
+		offsets[i].x += _stance_keep[i] * standing
 
 
 ## 踏步：在空中或比較遠的那隻腳先動，另一隻在它快落地時跟上。轉身只有站著時才踏，坐、跪的人不動腳。

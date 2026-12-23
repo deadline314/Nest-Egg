@@ -170,7 +170,9 @@ func apply(actor: CutsceneActor, delta: float) -> void:
 		var hang := actor.carry_point(hand, _contact_offset)
 		if hang.is_finite():
 			var pivot := actor.shoulder_point(hand) + actor.palm_drop(hand, _contact_offset)  # 手腕繞著肩膀盪，手掌始終朝下
-			_to_target = pivot + (hang + Vector2(_slip, 0.0) - pivot).normalized() * hang.distance_to(pivot)
+			# 轉身那幾格人會變窄：在骨架自己的比例裡盪，手臂才不會被算得比實際長
+			var squash := actor.rig.scale.abs().max(Vector2.ONE * 0.01)
+			_to_target = pivot + ((hang + Vector2(_slip, 0.0) - pivot) / squash).normalized() * ((hang - pivot) / squash).length() * squash
 			_slip *= exp(-SLIP_SPEED * delta)
 			if weight <= 0.0:
 				_from_target = _to_target

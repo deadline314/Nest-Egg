@@ -820,7 +820,7 @@
      "id": "queue_worker",
      "kind": "night_worker",
      "pos": [
-      82,
+      49,
       296
      ],
      "facing": -1,
@@ -835,7 +835,7 @@
      "id": "queue_hawker",
      "kind": "ch2_hawker",
      "pos": [
-      123,
+      92,
       296
      ],
      "facing": 1,
@@ -849,7 +849,7 @@
      "id": "queue_nurse",
      "kind": "nurse",
      "pos": [
-      171,
+      151,
       296
      ],
      "facing": -1,
@@ -890,7 +890,7 @@
      "id": "queue_umbrella",
      "kind": "resident",
      "pos": [
-      205,
+      206,
       296
      ],
      "facing": -1,
@@ -950,7 +950,7 @@
      "id": "queue_last",
      "kind": "harbor_lamplighter_demo",
      "pos": [
-      250,
+      254,
       296
      ],
      "facing": 1,
@@ -1097,7 +1097,7 @@
      "id": "queue_last",
      "kind": "harbor_lamplighter_demo",
      "pos": [
-      250,
+      254,
       296
      ],
      "facing": 1,
@@ -1258,7 +1258,7 @@
      "id": "queue_last",
      "kind": "harbor_lamplighter_demo",
      "pos": [
-      250,
+      254,
       296
      ],
      "facing": 1,
@@ -3856,7 +3856,7 @@
      "id": "queue_worker",
      "kind": "night_worker",
      "pos": [
-      82,
+      49,
       296
      ],
      "facing": -1,
@@ -3871,7 +3871,7 @@
      "id": "queue_hawker",
      "kind": "ch2_hawker",
      "pos": [
-      123,
+      92,
       296
      ],
      "facing": 1,
@@ -3885,7 +3885,7 @@
      "id": "queue_nurse",
      "kind": "nurse",
      "pos": [
-      171,
+      151,
       296
      ],
      "facing": -1,
@@ -3926,7 +3926,7 @@
      "id": "queue_umbrella",
      "kind": "resident",
      "pos": [
-      205,
+      206,
       296
      ],
      "facing": -1,
@@ -3986,7 +3986,7 @@
      "id": "queue_last",
      "kind": "harbor_lamplighter_demo",
      "pos": [
-      250,
+      254,
       296
      ],
      "facing": 1,
@@ -4234,7 +4234,7 @@
      "id": "queue_worker",
      "kind": "night_worker",
      "pos": [
-      82,
+      49,
       296
      ],
      "facing": -1,
@@ -4249,7 +4249,7 @@
      "id": "queue_hawker",
      "kind": "ch2_hawker",
      "pos": [
-      123,
+      92,
       296
      ],
      "facing": 1,
@@ -4263,7 +4263,7 @@
      "id": "queue_nurse",
      "kind": "nurse",
      "pos": [
-      171,
+      151,
       296
      ],
      "facing": -1,
@@ -4304,7 +4304,7 @@
      "id": "queue_umbrella",
      "kind": "resident",
      "pos": [
-      205,
+      206,
       296
      ],
      "facing": -1,
@@ -4364,7 +4364,7 @@
      "id": "queue_last",
      "kind": "harbor_lamplighter_demo",
      "pos": [
-      250,
+      254,
       296
      ],
      "facing": 1,
@@ -4615,7 +4615,7 @@
      "id": "queue_worker",
      "kind": "night_worker",
      "pos": [
-      82,
+      49,
       296
      ],
      "facing": -1,
@@ -4630,7 +4630,7 @@
      "id": "queue_hawker",
      "kind": "ch2_hawker",
      "pos": [
-      123,
+      92,
       296
      ],
      "facing": 1,
@@ -4644,7 +4644,7 @@
      "id": "queue_nurse",
      "kind": "nurse",
      "pos": [
-      171,
+      151,
       296
      ],
      "facing": -1,
@@ -4685,7 +4685,7 @@
      "id": "queue_umbrella",
      "kind": "resident",
      "pos": [
-      205,
+      206,
       296
      ],
      "facing": -1,
@@ -4745,7 +4745,7 @@
      "id": "queue_last",
      "kind": "harbor_lamplighter_demo",
      "pos": [
-      250,
+      254,
       296
      ],
      "facing": 1,
@@ -4967,7 +4967,7 @@
      "id": "queue_worker",
      "kind": "night_worker",
      "pos": [
-      82,
+      49,
       296
      ],
      "facing": -1,
@@ -4982,7 +4982,7 @@
      "id": "queue_hawker",
      "kind": "ch2_hawker",
      "pos": [
-      123,
+      92,
       296
      ],
      "facing": 1,
@@ -4996,7 +4996,7 @@
      "id": "queue_nurse",
      "kind": "nurse",
      "pos": [
-      171,
+      151,
       296
      ],
      "facing": -1,
@@ -5037,7 +5037,7 @@
      "id": "queue_umbrella",
      "kind": "resident",
      "pos": [
-      205,
+      206,
       296
      ],
      "facing": -1,
@@ -5097,7 +5097,7 @@
      "id": "queue_last",
      "kind": "harbor_lamplighter_demo",
      "pos": [
-      250,
+      254,
       296
      ],
      "facing": 1,
@@ -5694,7 +5694,7 @@
      "id": "queue_worker",
      "kind": "night_worker",
      "pos": [
-      82,
+      49,
       296
      ],
      "facing": -1,
@@ -5709,7 +5709,7 @@
      "id": "queue_hawker",
      "kind": "ch2_hawker",
      "pos": [
-      123,
+      92,
       296
      ],
      "facing": 1,
@@ -5723,7 +5723,7 @@
      "id": "queue_nurse",
      "kind": "nurse",
      "pos": [
-      171,
+      151,
       296
      ],
      "facing": -1,
@@ -5765,7 +5765,7 @@
      "id": "queue_umbrella",
      "kind": "resident",
      "pos": [
-      205,
+      206,
       296
      ],
      "facing": -1,
@@ -5825,7 +5825,7 @@
      "id": "queue_last",
      "kind": "harbor_lamplighter_demo",
      "pos": [
-      250,
+      254,
       296
      ],
      "facing": 1,
