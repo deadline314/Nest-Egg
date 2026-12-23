@@ -57,6 +57,27 @@ func pixel_size() -> Vector2:
 	return Vector2(width, height) * tile_size
 
 
+## 鏡頭看得到的範圍：左右兩端整欄實心的邊界牆不進畫面，走到底看到的是牆邊，不是一條黑（BG-144）。
+const MIN_VIEW_TILES := 30
+
+
+func view_rect() -> Rect2:
+	var left := 0
+	var right := width
+	while right - left > MIN_VIEW_TILES and _solid_column(left):
+		left += 1
+	while right - left > MIN_VIEW_TILES and _solid_column(right - 1):
+		right -= 1
+	return Rect2(left * tile_size, 0.0, (right - left) * tile_size, height * tile_size)
+
+
+func _solid_column(x: int) -> bool:
+	for y in height:
+		if cell(x, y) != LevelBuilder.SOLID:
+			return false
+	return true
+
+
 func cells_to_pixels(rect: Rect2i) -> Rect2:
 	return Rect2(Vector2(rect.position) * tile_size, Vector2(rect.size) * tile_size)
 

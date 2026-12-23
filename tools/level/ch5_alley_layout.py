@@ -62,7 +62,6 @@ def build(kit):
     alley.stand(30, "⇵")
     alley.stand(POINT[1], OBJECT)
     alley.stand(47, "⤋")
-    alley.ceiling(16, 23, 3)
     alley.zone(0, "alley_calm")   # 和外面的街同一場雨（BG-140）
     for segment in ((12, 16, 18), (18, 22, 16), (23, 29, 14), (31, 35, 16), (37, 40, 18)):
         alley.platform(*segment)
@@ -73,14 +72,12 @@ def build(kit):
               react="ch5_voice_lock_status")
     alley.prop("basement_door__caged_bulb", 43, y=14, support="wall")
     # 整條後巷原本沒有燈，平台底面、鐵捲門和牆都糊在黑裡（BG-140）。燈只裝在有人要用的地方，環境光不動：
-    # 有頂那段的燈管、維修架底下照著棧板的壁燈、第二面鐵捲門邊與回街道那扇門邊各一盞壁燈。濕地面會映出它們。
-    alley.fixed_lamps({(20, 9): "tube_batten", (26, 16): "bulkhead_wall", (37, 15): "bulkhead_wall", (8, 15): "bulkhead_wall"}, glow=0.7)
+    # 漏水管上方的壁燈、維修架底下照著棧板的壁燈、第二面鐵捲門邊與回街道那扇門邊各一盞壁燈。濕地面會映出它們。
+    alley.fixed_lamps({(22, 15): "bulkhead_wall", (26, 16): "bulkhead_wall", (37, 15): "bulkhead_wall", (8, 15): "bulkhead_wall"}, glow=0.7)
     # 混合版（BG-124）：後巷窄，維修架的托架、漏水管、聲音鎖和籠燈都掛在牆上，所以整條是正常大小的平房牆，
     # 上面照舊看得到天空。用當舖後面那兩棟鄰樓（紅磚樓、灰藍灰泥樓）和一面鐵捲門灰牆：
     # 門前都是空牆（往港區街道第 4 欄、當舖後門第 30 欄、地下室樓梯第 47 欄），聲音鎖掛在空牆上。
-    # 有頂那段的內牆磚和旁邊正常大小的紅磚樓放在一起：預設縮放 4 時一層磚 8 像素（凜身高的 1/7），紅磚樓是 2 像素；
-    # 用第二章主題的 8（1/14），還是同一種手繪塊面（BG-124）。
-    alley.interior_scale = 8
+    # 整條都是露天：原本中段頭上有一塊頂，後面換成室內的亮磚，紅磚樓走到一半被硬切成另一種牆（BG-144）。
     alley.buildings = [(0, "street_brick", "331", [], "010"),      # 回港區街道的門
                        (12, "street_slate", "13323", [], "01010"),  # 維修架後面：鐵窗、空牆、捲門；當舖後門在第 30 欄
                        (32, "street_depot", "01", [], "00"),        # 「小心地滑」牌後面的鐵捲門

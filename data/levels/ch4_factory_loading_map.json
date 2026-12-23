@@ -56,11 +56,14 @@
   "props": [
     {"id": "abandoned_factory__press_machine", "x": 13, "ground": true},
     {"id": "abandoned_factory__cleaner_gear_case", "x": 60, "ground": true},
-    {"id": "hazard_sign", "x": 65, "support": "wall", "ground": true},
+    {"id": "abandoned_factory__sash_window_bank", "x": 13, "y": 12, "support": "wall"},
+    {"id": "abandoned_factory__sash_window_bank", "x": 61, "y": 12, "support": "wall"},
+    {"id": "abandoned_factory__ruin_view_brick", "x": 50, "y": 12, "support": "wall"},
+    {"id": "abandoned_factory__dock_shutter_bent", "x": 38, "y": 19, "support": "wall"},
     {"id": "abandoned_factory__scrap_pile", "x": 67, "ground": true},
-    {"id": "abandoned_factory__power_panel", "x": 71, "y": 15, "support": "wall"},
-    {"id": "common__mark_lockers", "x": 40, "y": 19, "support": "wall"},
-    {"id": "common__notice_frame", "x": 21, "y": 13, "support": "wall"}
+    {"id": "abandoned_factory__power_panel", "x": 69, "y": 15, "support": "wall"},
+    {"id": "common__mark_lockers", "x": 75, "y": 19, "support": "wall"},
+    {"id": "common__notice_frame", "x": 21, "y": 15, "support": "wall"}
   ],
   "ground_section": {"style": "mains", "start": 14, "min_level": 0.15, "fade_depth": 260, "fade": 0.5, "lip_shadow": 0.7},
   "staged_enemies": [{"cell": [45, 13], "flag": "ch4_demo_cover_cleared", "door": [44, 13]}]

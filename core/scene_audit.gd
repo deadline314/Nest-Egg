@@ -432,10 +432,8 @@ static func _check_doors(data: LevelData, layout: LevelLayout, issues: Array[Dic
 			_add(issues, ERROR, "door_no_wall", where, "門 %s 後面沒有牆，看起來獨自立著：接到樓上，或改用畫了門的小屋（style hidden）" % portal.id)
 			continue
 		for x: float in [feet.x - portal.width * 0.5, feet.x + portal.width * 0.5 - 1.0]:
-			var column := clampi(int(x / (BackWallGeometry.PANEL_TILES * layout.tile_size)), 0, walls.columns - 1)
-			var parts: Array = walls.modules[column] if walls.outdoor[column] == 1 and walls.modules[column] != null else []
-			if not parts.is_empty() and (parts[0]["rect"] as Rect2).size.y < portal.height:
-				_add(issues, ERROR, "door_far_wall", where, "門 %s 後面的樓一樓只有 %d 像素高，是遠處的樓：在區域的 buildings 排一棟正常大小的樓" % [portal.id, (parts[0]["rect"] as Rect2).size.y])
+			if walls.storey_height(x) < portal.height:
+				_add(issues, ERROR, "door_far_wall", where, "門 %s 後面的樓一樓只有 %d 像素高，是遠處的樓：在區域的 buildings 排一棟正常大小的樓" % [portal.id, walls.storey_height(x)])
 				break
 
 

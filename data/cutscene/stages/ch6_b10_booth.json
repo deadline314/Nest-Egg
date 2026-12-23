@@ -52,18 +52,6 @@
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scene_props/broadcast_outside/broadcast_outside__cable_reel.png",
-   "pos": [
-    560.0,
-    232.0
-   ],
-   "scale": 0.2504,
-   "filter": "linear",
-   "source_width": 270,
-   "support": "放在地面上，和關卡同一個位置"
-  },
-  {
-   "kind": "sprite",
    "path": "res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png",
    "pos": [
     150.0,

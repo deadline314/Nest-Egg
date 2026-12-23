@@ -50,7 +50,7 @@ SPEC = "res://data/levels/features/ch6_rain_time_trial.tres"
 
 
 def extend_yard(room):
-    room.stand(47, "ⅷ", 16)
+    room.stand(44, "ⅷ", 16)   # 和檢修梯隔開兩格，門要整扇露出來（BG-144）
 
 
 def rain_alley(kit, ground):
@@ -104,7 +104,7 @@ def porch(kit, ground):
     room.stand(7, "◈")
     room.stand(10, "P")
     room.stand(28, "◇")
-    room.prop("rain_chase_alley__ali_window", 16, y=16, support="wall")
+    room.prop("rain_chase_alley__ali_window", 16, y=17, support="wall")   # 窗台到腰，和門一樣是真的尺寸（BG-144）
     room.prop("harbor_plaza__fallen_umbrellas", 21)
     # 「亮門廊」的兩盞燈（NE-462）：原本是兩支日光燈管、整片過曝；換成門廊頂下垂著的暖色燈泡，發光壓低。
     room.fixed_lamps({(14, 14): "tin_shade_bulb", (25, 14): "tin_shade_bulb"}, glow=0.45, color="#ffc878")

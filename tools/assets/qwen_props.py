@@ -29,7 +29,8 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from scipy import ndimage
+from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comfyui"))
@@ -227,6 +228,17 @@ def process(e: dict, cfg: dict, regen: bool, no_gen: bool) -> bool:
         rgba[..., :3] = np.array(e.get("silhouette_color", [0.02, 0.025, 0.04]), dtype=np.float32)
     else:  # plain picture on a flat background ("native_alpha": false): cut the background out
         rgba = qm.matte(rgb, e.get("bg", "white"), float(e.get("tol", 0.10)), float(e.get("soft", 0.12)))
+    if e.get("keep"):  # polygon in fractions of the raw picture; the rest fades out over keep_soft px, so a patch of damage melts into the wall
+        size = (rgba.shape[1], rgba.shape[0])
+        mask = Image.new("L", size, 0)
+        ImageDraw.Draw(mask).polygon([(x * size[0], y * size[1]) for x, y in e["keep"]], fill=255)
+        mask = mask.filter(ImageFilter.GaussianBlur(float(e.get("keep_soft", 10))))
+        rgba[..., 3] *= np.asarray(mask).astype(np.float32) / 255.0
+        if e.get("keep_bg"):  # also cut the flat backdrop (colour of the top left corner) that is joined to the outside, within this distance (0-1)
+            flat = np.abs(rgb - rgb[4, 4]).max(axis=2) < float(e["keep_bg"])
+            labels, _ = ndimage.label(flat | (np.asarray(mask) < 8))
+            edge = Image.fromarray(np.where(labels == labels[0, 0], 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))
+            rgba[..., 3] *= np.asarray(edge).astype(np.float32) / 255.0
     if e.get("flip"):
         rgba = rgba[:, ::-1].copy()
     rgba[..., 3] = drop_specks(rgba[..., 3])

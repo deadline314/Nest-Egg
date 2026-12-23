@@ -57,7 +57,7 @@ func _test_drain_credit(area: String, key: String) -> void:
 
 func _test_elevated_credit() -> void:
 	var level := await start_level(load("res://data/levels/ch3_pump.tres") as LevelData)
-	var pile := level._tracked.get("credits_small@41,7") as CreditPickup
+	var pile := level._tracked.get("credits_small@62,7") as CreditPickup
 	check(pile != null, "the original pump gallery credit exists")
 	if pile == null:
 		await end_level(level)

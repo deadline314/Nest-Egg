@@ -2109,7 +2109,7 @@ def build_street():
     # 夜裡霧色比天空亮，立面霧只加一點（BG-69）。
     area.map_extra = {'facade_haze': 0.1, 'midground': {'pieces': ['vending_machine', 'trash_can', 'crates_stack', 'barrels'], 'from': 36, 'to': 206,
                                                                                 # 中景（BG-69）：一件一個理由（BG-114）
-                                                                                'at': [['vending_machine', 60.4, 51], ['trash_can', 72.4, 31], ['vending_machine', 127], ['trash_can', 152], ['trash_can', 190.4]]},
+                                                                                'at': [['vending_machine', 60.4, 51], ['trash_can', 72.4, 31], ['trash_can', 152], ['trash_can', 190.4]]},
                       'near_foreground': [{'anchor': 'bottom', 'base': ['railing'], 'deck_base': ['curb_bollards', 'deck_beam'], 'rise': 13, 'from': x0, 'to': x1} for x0, x1 in ((186, 196),)]   # 只有碼頭臨水的那一段有欄杆（BG-114）
                                          + [{'anchor': 'top', 'pieces': ['cables', 'lanterns'], 'above': 175, 'spacing': [360, 520], 'from': 64, 'to': 122}]}
     # 路障高台裡的秘密房（NE-458）：挖空的實心地形畫室內牆，不透出街景（畫面線 BG-85 的 interior_backs）。
@@ -2192,7 +2192,7 @@ def build_warehouse_pair():
     back.prop('pallet_stack', 108)
     back.prop('abandoned_factory__broken_conveyor', 21)
     back.prop('gantry_crane', 82)
-    back.prop('abandoned_factory__power_panel', 44)
+    back.prop('abandoned_factory__power_panel', 44, support='wall', dy=-15)   # 掛在牆上、手搆得到的高度；站在地上像一扇門（BG-144）
     back.prop('sluice_hall__maintenance_locker', 18)
     back.prop('abandoned_factory__hook_chain', 70, y=14, support='ceiling')   # 上層走道底下
     # 上層走道與中段平台也是一個畫面寬：各要一件會動、一件碰得到的（避開敵人出生點）
@@ -2324,8 +2324,8 @@ WALL_PARTS = {
     'ch3_clinic': (('mark_screen', 69, 15), ('conduit_cut', 88, 14)),   # 夾層診所的監看螢幕與儀器被收走
     'ch3_gate_hall': (('seep', 48, 19),),
     'ch4_factory_cleaning': (('conduit_cut', 70, 15), ('vent_loose', 27, 12)),   # 清掃機停用後拆走
-    'ch4_factory_loading': (('mark_lockers', 40, 19), ('notice_frame', 21, 13)),   # 裝卸工的置物櫃
-    'ch4_factory_work': (('vent_loose', 66, 12),),
+    'ch4_factory_loading': (('mark_lockers', 75, 19), ('notice_frame', 21, 15)),   # 裝卸工的置物櫃
+    'ch4_factory_work': (('vent_loose', 76, 12),),
     'ch4_factory_office': (('mark_screen', 8, 15),),
     'ch4_factory_relay': (('conduit_cut', 63, 17),),   # 接線廊被剪斷的主線
     'ch4_factory_safety': (('mark_lockers', 8, 19),),   # 安全帽與防護具的櫃子

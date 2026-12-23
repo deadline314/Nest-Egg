@@ -426,11 +426,28 @@ func _draw() -> void:
 				var s := minf(rect.size.x, rect.size.y) * 0.24
 				draw_colored_polygon(PackedVector2Array([c + Vector2(0, -s), c + Vector2(s, s * 0.8), c + Vector2(-s, s * 0.8)]), Palette.WARNING.darkened(0.1))
 		ThrowableData.Look.PIPE:
-			draw_rect(rect, data.color.darkened(0.25))
-			draw_line(Vector2(rect.position.x, rect.position.y + 1.0), Vector2(rect.end.x, rect.position.y + 1.0), data.color.lightened(0.35), 1.0)
+			_draw_pipe(rect)
 		ThrowableData.Look.CHUNK:
 			draw_colored_polygon(PackedVector2Array([rect.position + Vector2(1, 2), Vector2(rect.end.x - 2, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)]), data.color)
 
+
+
+## 一截拆下來的水管（BG-144）：圓管上亮下暗、左端一圈法蘭、右端看得到管口，中間兩塊鏽。
+func _draw_pipe(rect: Rect2) -> void:
+	var ink := data.color.darkened(0.82)
+	var rust := Color(0.36, 0.2, 0.12)
+	var tube := rect.grow_individual(-1.0, -0.6, -1.0, -0.4)
+	draw_rect(tube, ink)
+	for band: Array in [[0.12, 0.2, data.color.darkened(0.15)], [0.32, 0.3, data.color.darkened(0.42)], [0.62, 0.24, data.color.darkened(0.64)]]:
+		draw_rect(Rect2(tube.position.x, tube.position.y + tube.size.y * float(band[0]), tube.size.x, tube.size.y * float(band[1])), band[2])
+	for patch: Vector2 in [Vector2(0.3, 0.12), Vector2(0.62, 0.2)]:
+		draw_rect(Rect2(tube.position.x + tube.size.x * patch.x, tube.position.y + tube.size.y * 0.3, tube.size.x * patch.y, tube.size.y * 0.5), rust)
+	draw_rect(Rect2(rect.position.x, rect.position.y, 2.4, rect.size.y), ink)
+	draw_rect(Rect2(rect.position.x + 0.5, rect.position.y + 0.5, 1.4, rect.size.y - 1.0), data.color.darkened(0.3))
+	draw_set_transform(Vector2(tube.end.x, tube.get_center().y), 0.0, Vector2(0.45, 1.0))
+	draw_circle(Vector2.ZERO, tube.size.y * 0.5, data.color.darkened(0.3))
+	draw_circle(Vector2.ZERO, tube.size.y * 0.5 - 0.7, ink)
+	draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
 ## Two smooth pulses per second; reduced flashes retains a steady warning.
@@ -454,7 +471,7 @@ class _Emission:
 		if prop.data.look == ThrowableData.Look.BARREL:
 			draw_rect(Rect2(Vector2(-1.5, rect.position.y - 2.0), Vector2(3, 2)), LightKit.glow(Palette.DANGER, prop.fuse_light_energy()))
 		# 可撿的提示：上緣一條細亮線（與可破壞物的語言一致）。
-		if prop.state == State.REST:
+		if prop.state == State.REST and prop.data.look != ThrowableData.Look.PIPE:   # 圓管自己畫亮面，不再壓一條直線
 			draw_line(rect.position, Vector2(rect.end.x, rect.position.y), Color(Palette.TERRAIN_TOP, 0.8), 1.0)
 		if prop._flash > 0.0:
 			draw_rect(rect, Color(1, 1, 1, 0.5))

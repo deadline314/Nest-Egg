@@ -125,14 +125,14 @@ THEMES = {
     # 廠外和屋頂是同一片舊工業區（NE-462）：原本的鐵捲門樓與倉庫立面滿牆彩色圓窗，像公寓區；換成屋頂那套廠房立面。
     "factory_approach": ("asphalt", ["factory_roof"], "hangar_wall", 0.19, "sky_storm_steel",
                          ["abandoned_factory", "factory_office"]),
-    "factory_relay": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm_steel", ["abandoned_factory"]),
-    "factory_cleaning": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm_steel",
+    "factory_relay": ("steel_plate", ["warehouse"], "pier_concrete", 0.0, "sky_storm_steel", ["abandoned_factory"]),
+    "factory_cleaning": ("steel_plate", ["warehouse"], "gray_brick", 0.0, "sky_storm_steel",
                          ["abandoned_factory", "factory_office", "rain_chase_alley", "basement_door"]),
     # 舊廠的原帳辦公室（NE-462）：原本是診所的灰色櫃板加青色燈條，看起來像病房；換成上漆的綠色木板牆，對上色彩表的灰綠（#46504a）。
     "factory_office": ("facility_floor", ["facility_wall"], "kitchen_green_panel", 0.0, "sky_storm_steel", ["factory_office", "recording_booth"]),
-    "factory_work": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm_steel", ["abandoned_factory", "factory_office"]),
+    "factory_work": ("steel_plate", ["warehouse"], "factory_sheet", 0.0, "sky_storm_steel", ["abandoned_factory", "factory_office"]),
     "factory_safety": ("steel_plate", ["warehouse"], "maintenance_wall", 0.0, "sky_storm_steel", ["abandoned_factory", "factory_office"]),
-    "factory_loading": ("steel_plate", ["warehouse"], "hangar_wall", 0.0, "sky_storm_steel",
+    "factory_loading": ("steel_plate", ["warehouse"], "dark_brick", 0.0, "sky_storm_steel",
                         ["abandoned_factory", "factory_office"]),
 }
 
@@ -390,9 +390,13 @@ def _factory_loading():
     area.stand(53, "▧")
     area.prop("abandoned_factory__press_machine", 13)
     area.prop("abandoned_factory__cleaner_gear_case", 60)
-    area.prop("hazard_sign", 65, y=15, support="wall")
+    # 廢掉的貨場（BG-144）：破掉的高窗、牆上的破洞、被撞歪的貨門；都放在兩根柱子之間，不壓到平台上的門與砲位。
+    area.prop("abandoned_factory__sash_window_bank", 13, y=12, support="wall")
+    area.prop("abandoned_factory__sash_window_bank", 61, y=12, support="wall")
+    area.prop("abandoned_factory__ruin_view_brick", 50, y=12, support="wall")
+    area.prop("abandoned_factory__dock_shutter_bent", 38, y=GROUND - 1, support="wall")
     area.prop("abandoned_factory__scrap_pile", 67)
-    area.prop("abandoned_factory__power_panel", 71, y=15, support="wall")
+    area.prop("abandoned_factory__power_panel", 69, y=15, support="wall")
     for x in (10, 25, 45, 58, 72):
         area.lamp(x, 5)
     area.features = {"landmark": "入口可見的鏽蝕沖壓機。", "loop": "維修棘輪通往外廊上層。",
@@ -432,7 +436,11 @@ def _factory_relay():
     area.encounter("高處探頭", 58, 73, [(63, "d", 10), (70, "Ф", 13)])
     area.prop("abandoned_factory__broken_conveyor", 39, y=GROUND - 1)
     area.prop("abandoned_factory__rust_tank", 51)
-    area.prop("hazard_sign", 69, y=15, support="wall")
+    # 管線與電纜的一區（BG-144）：爆開的主管、掉下來的線槽、剝落露筋的牆，水從這些地方漏下來。
+    area.prop("abandoned_factory__burst_main_pipe", 44, y=9, support="wall")
+    area.prop("abandoned_factory__fallen_cable_tray", 25, y=10, support="wall")
+    area.prop("abandoned_factory__spalled_concrete", 14, y=13, support="wall")
+    area.prop("abandoned_factory__spalled_concrete", 74, y=11, support="wall")
     area.prop("abandoned_factory__power_panel", 80, y=13, support="wall")
     for x in (10, 28, 47, 69, 87):
         area.lamp(x, 5)
@@ -455,7 +463,7 @@ def _factory_safety():
     area.stand(41, "↦")
     area.prop("abandoned_factory__cleaner_gear_case", 14)
     area.prop("abandoned_factory__power_panel", 19, y=13, support="wall")
-    area.prop("hazard_sign", 24, y=14, support="wall")
+    area.prop("abandoned_factory__patched_plates", 27, y=13, support="wall")   # 有人在用、補過的牆（BG-144）
     area.prop("floor_marking", 30, y=GROUND - 1)
     area.prop("factory_office__bulletin_board", 36, y=9, support="wall")
     for x in (9, 20, 31, 39):
@@ -479,7 +487,13 @@ def _factory_work():
     area.stand(30, "⧈")
     area.stand(60, "⭗", row=13)
     area.stand(84, "↪")
-    area.prop("hazard_sign", 22, y=15, support="wall")
+    # 鏽浪板牆被撕開（BG-144）；小警示鐵牌只釘在清掃線前面。
+    area.prop("abandoned_factory__danger_plate", 26, y=18, support="wall")
+    area.prop("abandoned_factory__danger_plate", 54, y=10, support="wall")
+    area.prop("abandoned_factory__sash_window_bank", 1, y=12, support="wall")
+    area.prop("abandoned_factory__torn_sheet_wall", 39, y=13, support="wall")
+    area.prop("abandoned_factory__torn_sheet_wall", 63, y=13, support="wall")
+    area.prop("abandoned_factory__fallen_beam_rubble", 56, y=GROUND - 1)
     area.prop("floor_marking", 24, y=GROUND - 1)
     area.prop("floor_marking", 34, y=GROUND - 1)
     area.prop("floor_marking", 55, y=13)
@@ -510,6 +524,12 @@ def _factory_cleaning():
     area.stand(42, "⏛", row=13)
     area.prop("floor_marking", 16, y=GROUND - 1)
     area.prop("abandoned_factory__press_machine", 30, y=GROUND - 1)
+    # 屋頂塌下一角（BG-144）：樑和浪板垂在空地上方，掉下來的碎塊堆在正下方。
+    area.prop("abandoned_factory__collapsed_roof", 53, support="ceiling", ceiling_row=4)
+    area.prop("abandoned_factory__fallen_beam_rubble", 57, y=GROUND - 1)
+    area.prop("abandoned_factory__ruin_view_gray", 75, y=13, support="wall")
+    area.prop("abandoned_factory__sash_window_bank", 13, y=12, support="wall")
+    area.prop("abandoned_factory__sash_window_bank", 37, y=12, support="wall")
     # 平台底下的牆管一直在滴，桶子和拖把就放在底下，沒有人來修（BG-140）
     area.prop("rain_chase_alley__wall_pipe_run", 49, y=GROUND - 1, support="wall")
     area.prop("basement_door__junk_pile", 47, y=GROUND - 1)

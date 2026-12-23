@@ -8,7 +8,7 @@ OBJECTS = (
      ("轉分流手輪", "Operate the diversion valve", "分流弁を操作する")),
     ("ⓡ", "relay_drain", "退水控制盒", "broadcast_outside", 35, 18,
      ("開退水控制盒", "Operate the drain control", "排水盤を操作する")),
-    ("ⓟ", "relay_backup", "備援電源箱", "broadcast_outside", 45, 16,
+    ("ⓟ", "relay_backup", "備援電源箱", "broadcast_outside", 42, 16,
      ("看備援電源", "Check the backup power", "予備電源を確認する")),
 )
 PORTALS = (
@@ -34,9 +34,9 @@ def extend_forecourt(room):
     room.stand(50, "ⅵ")
     room.prop("broadcast_outside__cooling_valve", 28, y=19, support="ground", react="ch6_diversion_wheel")
     room.prop("sluice_hall__release_console", 35, y=18, support="ground", react="ch6_drain_indicator")
-    room.prop("abandoned_factory__power_panel", 45, y=16, support="ground", react="ch6_backup_indicator")
+    room.prop("abandoned_factory__power_panel", 41, y=16, support="ground", react="ch6_backup_indicator")
     # 前庭的路燈（NE-462）：雨棚的光影區段從第 49 欄起，這一盞在區段外，燈色原本輪到青色、燈具一片全白；寫明、壓低。
-    room.fixed_lamps({(39, 13): "street_head"}, glow=0.4, color="#dfe8f2")
+    room.fixed_lamps({(36, 13): "street_head"}, glow=0.4, color="#dfe8f2")
 
 
 def recording_booth(kit, ground):

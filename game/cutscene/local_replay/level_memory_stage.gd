@@ -62,8 +62,8 @@ func build(data: LevelData, from_id: StringName, to_id: StringName, start_before
 	_camera = Camera2D.new()
 	_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_camera.zoom = Vector2.ONE * CAMERA_ZOOM
-	_camera.limit_left = 0
-	_camera.limit_right = int(layout.pixel_size().x)
+	_camera.limit_left = int(layout.view_rect().position.x)
+	_camera.limit_right = int(layout.view_rect().end.x)
 	_camera.position_smoothing_enabled = not Settings.get_reduce_ui_motion()
 	_camera.position_smoothing_speed = 8.0
 	_camera.position = start - Vector2(0, 49)

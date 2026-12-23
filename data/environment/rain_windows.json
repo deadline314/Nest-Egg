@@ -7,6 +7,6 @@
   "ali_kitchen__window_apron": {"glass": [0.10, 0.07, 0.90, 0.90], "inside": true},
   "window_rain": {"glass": [0.12, 0.05, 0.85, 0.88], "inside": true},
   "ch2_medic_transport__vent_window": {"glass": [0.15, 0.14, 0.85, 0.82], "inside": true, "open": true},
-  "rain_chase_alley__ali_window": {"glass": [0.12, 0.10, 0.88, 0.55], "inside": false}
+  "rain_chase_alley__ali_window": {"glass": [0.12, 0.16, 0.88, 0.76], "inside": false}
  }
 }

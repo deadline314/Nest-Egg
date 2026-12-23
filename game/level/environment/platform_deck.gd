@@ -21,6 +21,8 @@ const POST_CAP := Vector2(11.0, 3.0)
 ## 落地柱要離地圖上放的東西（門、電話亭、人物、拾取物、互動物件、敵人出生點）至少這麼遠（像素）；
 ## 落在上面就沿著走道挪一格一格找空位，走道上找不到就不立這根（NE-462：廣場水尺左邊那根壓在拾取標記上）。
 const POST_CLEAR := 14.0
+## 燈具比較寬，柱子離燈至少這麼遠，不壓在燈籠或燈頭上（BG-144）。
+const POST_LAMP_CLEAR := 26.0
 const MODULE_SPACING := 36
 const OUTLINE := Color("#151c25")
 const STEEL := Color("#4c5869")
@@ -96,7 +98,7 @@ func _shade_under(canvas: CanvasItem, area: Rect2) -> void:
 		var top := deck.position.y + BEAM_DEPTH - 1.0
 		var band := Rect2(deck.position.x, top, deck.size.x, UNDER_DEPTH).intersection(area)
 		for wall in _walls.support_rects:
-			if wall.intersects(band):
+			if wall.intersects(band) and _walls.is_near(wall.get_center().x):
 				ShadowPaint.shade(canvas, Vector3(deck.position.x, deck.end.x, top), UNDER_DEPTH, wall.intersection(area), UNDER_ALPHA)
 
 
@@ -194,7 +196,7 @@ func _add_supports(deck: Rect2, walls: BackWallGeometry) -> void:
 		var direction := 1.0 if ratio <= 0.5 else -1.0
 		support.reach = direction * minf(MOUNT_REACH, deck.size.x - inset)
 		var mount := Rect2(support.x - 2.0, support.top, 4.0, 16.0)
-		if walls != null and walls.covers(mount):
+		if walls != null and walls.covers(mount) and walls.is_near(support.x):
 			support.kind = SupportKind.WALL
 			support.end = mount.end.y
 		elif not _resolve_open_support(support, floori(deck.position.y / _tile)):
@@ -238,6 +240,13 @@ func _post_blocked(support: Support) -> bool:
 		var at: Vector2 = spawn["position"]
 		if absf(at.x - support.x) < POST_CLEAR and at.y >= support.top - 4.0 and at.y <= support.end + 4.0:
 			return true
+	for lamp in _layout.lamps:
+		if absf(lamp.x - support.x) < POST_LAMP_CLEAR and lamp.y >= support.top - 4.0 and lamp.y <= support.end + 4.0:
+			return true
+	# 下面的小平台就吊在這條走道上：柱子踩在它上面等於自己撐自己（BG-144）。
+	var landing := floori(support.end / _tile)
+	if landing < _layout.height and _layout.cell(column, landing) == LevelBuilder.PLATFORM and support.end - support.top <= MAX_HANG_TILES * _tile:
+		return true
 	return false
 
 

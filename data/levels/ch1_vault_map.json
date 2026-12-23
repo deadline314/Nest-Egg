@@ -197,7 +197,7 @@
     {"id": "pallet_stack", "x": 108, "ground": false, "y": 35, "dy": 0.0},
     {"id": "abandoned_factory__broken_conveyor", "x": 21, "ground": false, "y": 48, "dy": 0.0},
     {"id": "gantry_crane", "x": 82, "ground": false, "y": 48, "dy": 0.0},
-    {"id": "abandoned_factory__power_panel", "x": 44, "ground": false, "y": 20, "dy": 0.0},
+    {"id": "abandoned_factory__power_panel", "x": 44, "support": "wall", "dy": -15.0, "ground": false, "y": 20},
     {"id": "sluice_hall__maintenance_locker", "x": 18, "ground": false, "y": 48, "dy": 0.0},
     {"id": "abandoned_factory__hook_chain", "x": 70, "y": 14, "support": "ceiling", "ceiling_row": 14},
     {"id": "dock_warehouse__wrapped_pallets", "x": 106, "y": 12},

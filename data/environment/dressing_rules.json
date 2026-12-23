@@ -143,6 +143,13 @@
    ],
    "note": "大螢幕、看板"
   },
+  "wall_damage": {
+   "h": [
+    0.8,
+    2.5
+   ],
+   "note": "牆和屋頂的大片破損：牆洞、剝落、撕開的鐵皮、補丁、塌下來的屋頂"
+  },
   "sculpture": {
    "h": [
     0.4,
@@ -489,6 +496,18 @@
   }
  },
  "props": {
+  "abandoned_factory__burst_main_pipe": "machine",
+  "abandoned_factory__collapsed_roof": "wall_damage",
+  "abandoned_factory__danger_plate": "wall_decor",
+  "abandoned_factory__dock_shutter_bent": "shutter",
+  "abandoned_factory__fallen_beam_rubble": "structure",
+  "abandoned_factory__fallen_cable_tray": "hanging",
+  "abandoned_factory__patched_plates": "wall_damage",
+  "abandoned_factory__ruin_view_brick": "wall_damage",
+  "abandoned_factory__ruin_view_gray": "wall_damage",
+  "abandoned_factory__sash_window_bank": "wall_decor",
+  "abandoned_factory__spalled_concrete": "wall_damage",
+  "abandoned_factory__torn_sheet_wall": "wall_damage",
   "abandoned_factory__broken_conveyor": "machine",
   "abandoned_factory__cleaner_gear_case": "floor_item",
   "abandoned_factory__oil_drum_spill": "floor_item",

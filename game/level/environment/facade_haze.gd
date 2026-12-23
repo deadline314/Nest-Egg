@@ -12,24 +12,28 @@ const CLEAR := 80.0
 ## 預設濃度（立面最上緣的不透明度）；地圖 JSON 的 "facade_haze" 可以改（0 = 不加）。
 const DEFAULT_STRENGTH := 0.22
 const MAX_STRENGTH := 0.6
-## 頂點色的紅是高度（0＝立面最上緣、1＝走道往上 CLEAR）；霧色與濃度是 tint（節點的 modulate 會乘進頂點色，不能用）。
+## 同一區又有遠處小樓、又有近處正常大小的樓時，近的那棟只留這麼多霧（BG-144）：不然它和遠處的一樣灰，像一塊面板。
+const NEAR_SHARE := 0.25
+## 頂點色的紅是高度（0＝立面最上緣、1＝走道往上 CLEAR）、綠是這一塊的霧要留多少；霧色與濃度是 tint（節點的 modulate 會乘進頂點色，不能用）。
 const SHADER := """shader_type canvas_item;
 render_mode unshaded;
 uniform vec4 tint = vec4(1.0, 1.0, 1.0, 0.0);
 varying float depth;
+varying float share;
 void vertex() {
 	depth = COLOR.r;
+	share = COLOR.g;
 }
 void fragment() {
 	float fade = depth < 0.5 ? mix(1.0, 0.4, depth * 2.0) : mix(0.4, 0.0, depth * 2.0 - 1.0);
-	COLOR = vec4(tint.rgb, tint.a * texture(TEXTURE, UV).a * fade);
+	COLOR = vec4(tint.rgb, tint.a * texture(TEXTURE, UV).a * fade * share);
 }
 """
 
 static var _shader: Shader
 
 var strength := DEFAULT_STRENGTH
-## 每一塊：rect（世界座標）、from 與 to（那一塊上緣與下緣的高度 0～1）、path（立面貼圖；空字串＝實心）。
+## 每一塊：share（霧留多少）、rect（世界座標）、from 與 to（那一塊上緣與下緣的高度 0～1）、path（立面貼圖；空字串＝實心）。
 var _pieces: Array[Dictionary] = []
 var _walls: BackWall
 var _tint := Color(0, 0, 0, 0)
@@ -44,6 +48,7 @@ func setup(walls: BackWall, panel_width: float, p_strength: float) -> void:
 	z_index = WorldLayers.BACK_WALL
 	var geometry := walls.geometry
 	var bounds := Rect2()
+	var has_far := range(geometry.columns).any(func(col: int) -> bool: return not geometry.is_near((col + 0.5) * panel_width))
 	for col in geometry.columns:
 		if col >= geometry.outdoor.size() or geometry.outdoor[col] == 0:
 			continue
@@ -54,10 +59,11 @@ func setup(walls: BackWall, panel_width: float, p_strength: float) -> void:
 			top = minf(top, (module["rect"] as Rect2).position.y)
 		if not is_finite(top) or not is_finite(bottom) or bottom - top < 8.0:
 			continue
+		var share := NEAR_SHARE if has_far and geometry.is_near((col + 0.5) * panel_width) else 1.0
 		if modules.is_empty():
-			_add(Rect2(col * panel_width, top, panel_width, bottom - top), top, bottom, "")
+			_add(Rect2(col * panel_width, top, panel_width, bottom - top), top, bottom, "", share)
 		for module: Dictionary in modules:
-			_add(module["rect"], top, bottom, str(module["path"]))
+			_add(module["rect"], top, bottom, str(module["path"]), share)
 	for piece in _pieces:
 		bounds = piece["rect"] if bounds.size == Vector2.ZERO else bounds.merge(piece["rect"])
 	if _shader == null:
@@ -70,9 +76,9 @@ func setup(walls: BackWall, panel_width: float, p_strength: float) -> void:
 	_refresh()
 
 
-func _add(rect: Rect2, top: float, bottom: float, path: String) -> void:
+func _add(rect: Rect2, top: float, bottom: float, path: String, share: float) -> void:
 	if rect.position.y < bottom:
-		_pieces.append({"rect": rect, "from": (rect.position.y - top) / (bottom - top), "to": (rect.end.y - top) / (bottom - top), "path": path})
+		_pieces.append({"rect": rect, "from": (rect.position.y - top) / (bottom - top), "to": (rect.end.y - top) / (bottom - top), "path": path, "share": share})
 
 
 func band_count() -> int:
@@ -102,7 +108,7 @@ func _draw_chunk(canvas: CanvasItem, rect: Rect2) -> void:
 		var cut := minf(1.0, (1.0 - from) / (to - from))  # 走道往上 CLEAR 以內不畫
 		var bottom := area.position.y + area.size.y * cut
 		var texture: Texture2D = null if str(piece["path"]).is_empty() else _walls.lit_texture(str(piece["path"]), Vector2i(area.size) * 4)
-		var high := Color(from, 0.0, 0.0)
-		var low := Color(minf(to, 1.0), 0.0, 0.0)
+		var high := Color(from, float(piece["share"]), 0.0)
+		var low := Color(minf(to, 1.0), float(piece["share"]), 0.0)
 		canvas.draw_primitive(PackedVector2Array([area.position, Vector2(area.end.x, area.position.y), Vector2(area.end.x, bottom), Vector2(area.position.x, bottom)]),
 				PackedColorArray([high, high, low, low]), PackedVector2Array([Vector2.ZERO, Vector2.RIGHT, Vector2(1.0, cut), Vector2(0.0, cut)]), texture)

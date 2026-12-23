@@ -324,13 +324,13 @@ def relay():
     room.stand(8, "P")
     room.prop("broadcast_outside__antenna_tower", 15)
     room.prop("broadcast_outside__pond_gauge_pole", 24, dx=-3.25, react="ch6_cooling_gauge")
-    room.prop("broadcast_outside__cable_reel", 32)
-    room.prop("broadcast_outside__pump_hut", 42, y=GROUND - 1, support="ground")
-    room.prop("broadcast_outside__lamp_mast", 47, y=GROUND - 1, support="ground")
+    # 泵房在退水盒後面：台詞說的「泵房第一階」就是那一階（BG-144）。右邊乾台上已經有備援電箱、雨路的門與檢修梯，後面不再塞東西。
+    room.prop("broadcast_outside__pump_hut", 32, y=GROUND - 1, support="ground")
+    room.prop("broadcast_outside__cable_reel", 44, y=GROUND - 1, support="ground")
     room.prop("broadcast_outside__studio_door", 50, react="ch6_recording_door")
     # 外牆（BG-140）：線燈多半壞了，還亮的只在泵房旁與錄音室門上方；其餘是補釘、鏽水和拆掉機器留下的痕跡，光讓給電話亭、門與公告。
     room.buildings = [(0, "station_wall", "31000023", ["01302041"], "00010000"),
-                      (32, "station_wall", "300140", ["205350", "104102"], "010001")]
+                      (32, "station_wall", "300140", ["200350", "104102"], "010001")]
     room.stand(11, "⇑")   # 上屋頂的維修樓梯門，開在廣播站的外牆上（BG-136）
     room.stand(48, "⤈")   # 屋頂的檢修梯沿廣播站外牆垂下來
     # B10 電話亭（BG-138，劇本 6.12）：站房外牆上門與機櫃門之間沒有東西的牆面（第 18.9～20.4 欄，機櫃門與通風百葉之間）立電話亭，

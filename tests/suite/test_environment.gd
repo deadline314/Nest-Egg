@@ -1417,6 +1417,14 @@ func _test_local_drip() -> void:
 	bad.drip_to = Vector2(0.5, 0.9)
 	bad.drip_period = 0.2
 	check(not bad.drip_valid(), "a drip faster than one drop cycle is rejected")
+	bad.drip_period = 1.6
+	bad.drip_to = Vector2(0.5, 5.0)
+	check(bad.drip_valid(), "a burst pipe high on the wall may drip onto the floor below the picture")
+	var tall := LocalDrip.new()
+	tall.setup(bad, false)
+	tall.clock = LocalDrip.FALL_TIME
+	check(tall.stage() == &"fall", "a longer drop takes longer to land")
+	tall.free()
 	var node := PropNode.new()
 	node.setup(bucket, Vector2(-5000.0, -5000.0))
 	runner.add_child(node)
@@ -1450,7 +1458,7 @@ func _test_local_drip() -> void:
 	node.queue_free()
 	var broken := PropNode.new()
 	var broken_data := bucket.duplicate() as PropData
-	broken_data.drip_to = Vector2(0.5, 1.5)   # 承接面在貼圖外
+	broken_data.drip_to = Vector2(1.5, 0.9)   # 承接面在貼圖外側
 	broken.setup(broken_data, Vector2(-5000.0, -5000.0))
 	runner.add_child(broken)
 	check(broken.get_node_or_null("LocalDrip") == null, "invalid drip data keeps the static image")

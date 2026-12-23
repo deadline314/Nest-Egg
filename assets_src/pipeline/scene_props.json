@@ -8035,23 +8035,29 @@
     "light_radius": 60,
     "light_energy": 0.7
    },
-   "texture_scale": 8,
+   "texture_scale": 5,
    "prompt": "A small second-floor apartment window seen from the front: a pale wooden frame with a flower box of small red flowers, gentle yellow checkered curtains with warm yellow lamp light glowing through them, rain beads on the glass, a thin string of paper stars hanging inside, a concrete wall below, proportions about four wide to five tall.",
    "anchor": {
     "size": [
-     28.8,
-     36.0
+     44.3,
+     39.0
     ],
     "light_offset": [
-     14.4,
-     18.0
+     22.1,
+     17.6
     ]
    },
-   "height_m": 1.2,
+   "height_m": 1.3,
    "new": {
     "display_name": "阿梨家的黃窗",
     "category": "scene"
-   }
+   },
+   "crop": [
+    0,
+    0,
+    1,
+    0.69
+   ]
   },
   {
    "id": "rain_chase_alley__wall_pipe_run",
@@ -12978,6 +12984,968 @@
     "drip_to": "Vector2(0.335, 0.95)",
     "drip_period": 1.9
    }
+  },
+  {
+   "id": "abandoned_factory__ruin_view_brick",
+   "scene": "abandoned_factory",
+   "style": "worn",
+   "seed": 71101,
+   "fit": "meters",
+   "texture_scale": 6,
+   "height_m": 3.7,
+   "anchor": {
+    "size": [
+     240.0,
+     150.0
+    ]
+   },
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "A large ragged hole broken through the thick dark red brick wall of an abandoned factory: an irregular ring of broken staggered bricks and crumbling mortar around the opening, a few bent rusty reinforcing bars and one snapped steel channel sticking into the opening, some bricks missing deeper inside showing the wall thickness; through the opening an opaque view of a very dark stormy blue-grey night with black silhouettes of ruined factory halls and one leaning chimney. The outer outline of the brick ring is irregular and stepped, nothing outside of it. Seen straight from the front as a perfectly flat orthographic elevation. All plates and surfaces are blank, no text, no letters, no numbers. Proportions about eight wide to five tall.",
+   "new": {
+    "display_name": "牆上的破洞",
+    "category": "scene"
+   },
+   "keep": [
+    [
+     0.244,
+     0.211
+    ],
+    [
+     0.357,
+     0.125
+    ],
+    [
+     0.476,
+     0.115
+    ],
+    [
+     0.56,
+     0.086
+    ],
+    [
+     0.643,
+     0.115
+    ],
+    [
+     0.732,
+     0.211
+    ],
+    [
+     0.774,
+     0.365
+    ],
+    [
+     0.8,
+     0.557
+    ],
+    [
+     0.78,
+     0.71
+    ],
+    [
+     0.69,
+     0.825
+    ],
+    [
+     0.5,
+     0.893
+    ],
+    [
+     0.357,
+     0.845
+    ],
+    [
+     0.244,
+     0.758
+    ],
+    [
+     0.205,
+     0.633
+    ],
+    [
+     0.205,
+     0.384
+    ]
+   ],
+   "keep_soft": 9,
+   "grade": {
+    "brightness": 0.72,
+    "saturation": 0.8,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   },
+   "glow": [
+    {
+     "hue": [
+      195,
+      262
+     ],
+     "smin": 0.25,
+     "vmin": 0.02,
+     "boost": 0.85,
+     "soft": 0.8
+    }
+   ]
+  },
+  {
+   "id": "abandoned_factory__sash_window_bank",
+   "scene": "abandoned_factory",
+   "style": "worn",
+   "seed": 71102,
+   "fit": "meters",
+   "texture_scale": 6,
+   "height_m": 2.3,
+   "anchor": {
+    "size": [
+     228.0,
+     114.0
+    ]
+   },
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "A long bank of old industrial steel sash windows from an abandoned factory: one wide rusty steel frame divided into many small rectangular panes, about half of the panes are broken with jagged shards left in the corners, some panes are grimy grey-green, two are covered with bent sheet metal and one with a nailed board, dark rust streaks run down from the frame, through the broken panes an opaque very dark stormy blue-grey night sky. Seen straight from the front as a perfectly flat orthographic elevation. All plates and surfaces are blank, no text, no letters, no numbers. Proportions about two wide to one tall.",
+   "new": {
+    "display_name": "破掉的鋼窗",
+    "category": "scene"
+   },
+   "alpha_floor": 0.45,
+   "crop": [
+    0,
+    0,
+    0.592,
+    1
+   ],
+   "grade": {
+    "brightness": 0.9,
+    "saturation": 0.85,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   },
+   "glow": [
+    {
+     "hue": [
+      195,
+      262
+     ],
+     "smin": 0.25,
+     "vmin": 0.02,
+     "boost": 0.85,
+     "soft": 0.8
+    }
+   ]
+  },
+  {
+   "id": "abandoned_factory__dock_shutter_bent",
+   "scene": "abandoned_factory",
+   "style": "worn",
+   "seed": 71103,
+   "fit": "meters",
+   "texture_scale": 6,
+   "height_m": 2.5,
+   "anchor": {
+    "size": [
+     165.0,
+     114.0
+    ]
+   },
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "A big abandoned loading dock roller shutter door of horizontal steel slats in its heavy rusty steel frame: the shutter was rammed from outside, the lower right half is buckled and torn out of its guide rail and hangs crooked, leaving a black opening at the lower right corner, faded dark green paint flaking to rust, dents, a broken chain hoist at the side, a scraped yellow and black warning edge along the bottom slat. Seen straight from the front as a perfectly flat orthographic elevation. All plates and surfaces are blank, no text, no letters, no numbers. Proportions about three wide to two tall.",
+   "new": {
+    "display_name": "撞壞的貨門",
+    "category": "scene"
+   },
+   "keep": [
+    [
+     0.112,
+     0.071
+    ],
+    [
+     0.89,
+     0.071
+    ],
+    [
+     0.893,
+     0.867
+    ],
+    [
+     0.948,
+     0.908
+    ],
+    [
+     0.952,
+     0.932
+    ],
+    [
+     0.048,
+     0.932
+    ],
+    [
+     0.055,
+     0.908
+    ],
+    [
+     0.11,
+     0.867
+    ]
+   ],
+   "keep_soft": 0.8,
+   "grade": {
+    "brightness": 0.85,
+    "saturation": 0.85,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   }
+  },
+  {
+   "id": "abandoned_factory__spalled_concrete",
+   "scene": "abandoned_factory",
+   "style": "worn",
+   "seed": 71104,
+   "fit": "meters",
+   "texture_scale": 6,
+   "height_m": 3.4,
+   "anchor": {
+    "size": [
+     162.0,
+     108.0
+    ]
+   },
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "A damaged patch of a dark grey concrete factory wall as an irregular shape: the concrete surface has burst off in a big jagged area and shows a grid of thick rusty reinforcing bars and rough darker concrete behind, two bars are bent outward, long orange rust streaks and dark water stains run down below it, fine cracks at the edge. The outer outline is irregular and jagged, nothing outside of it. Seen straight from the front as a perfectly flat orthographic elevation. All plates and surfaces are blank, no text, no letters, no numbers. Proportions about three wide to two tall.",
+   "new": {
+    "display_name": "剝落的混凝土",
+    "category": "scene"
+   },
+   "keep": [
+    [
+     0.252,
+     0.352
+    ],
+    [
+     0.276,
+     0.246
+    ],
+    [
+     0.345,
+     0.15
+    ],
+    [
+     0.452,
+     0.102
+    ],
+    [
+     0.536,
+     0.127
+    ],
+    [
+     0.601,
+     0.162
+    ],
+    [
+     0.696,
+     0.208
+    ],
+    [
+     0.732,
+     0.246
+    ],
+    [
+     0.762,
+     0.361
+    ],
+    [
+     0.786,
+     0.511
+    ],
+    [
+     0.714,
+     0.563
+    ],
+    [
+     0.667,
+     0.704
+    ],
+    [
+     0.571,
+     0.827
+    ],
+    [
+     0.393,
+     0.845
+    ],
+    [
+     0.312,
+     0.722
+    ],
+    [
+     0.281,
+     0.581
+    ],
+    [
+     0.214,
+     0.467
+    ]
+   ],
+   "keep_soft": 20,
+   "grade": {
+    "brightness": 0.85,
+    "saturation": 0.8,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   }
+  },
+  {
+   "id": "abandoned_factory__fallen_cable_tray",
+   "scene": "abandoned_factory",
+   "style": "worn",
+   "seed": 71125,
+   "fit": "meters",
+   "texture_scale": 4,
+   "height_m": 3.0,
+   "anchor": {
+    "size": [
+     240.0,
+     90.0
+    ]
+   },
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "A long steel ladder-type cable tray from a factory wall that has come loose: the left half is still held level by two wall brackets, the right half has broken off its bracket and slopes down, thick black and dull red cables spill out over the broken end and hang down in loose loops with cut copper ends, dust and rust. Seen straight from the front as a perfectly flat orthographic elevation. All plates and surfaces are blank, no text, no letters, no numbers. Proportions about eight wide to three tall.",
+   "new": {
+    "display_name": "掉下來的線槽",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "abandoned_factory__burst_main_pipe",
+   "scene": "abandoned_factory",
+   "style": "worn",
+   "seed": 71106,
+   "fit": "meters",
+   "texture_scale": 4,
+   "height_m": 2.6,
+   "anchor": {
+    "size": [
+     272.0,
+     102.0
+    ]
+   },
+   "normal": {
+    "profile": "cylinder_h"
+   },
+   "prompt": "A run of three thick old rusty factory pipes on heavy wall brackets: the largest pipe is horizontal with riveted flanges and has burst open in the middle with torn metal petals bent outward, a thinner pipe above it has a red hand-wheel valve, a third pipe turns down at the right end and is broken off, peeling grey-green paint, orange rust, wet dark streaks and dripping water under every joint. Seen straight from the front as a perfectly flat orthographic elevation. All plates and surfaces are blank, no text, no letters, no numbers. Proportions about eight wide to three tall.",
+   "new": {
+    "display_name": "爆開的主管",
+    "category": "scene"
+   },
+   "alpha_floor": 0.35,
+   "grade": {
+    "brightness": 0.8,
+    "saturation": 0.8,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   },
+   "data": {
+    "drip_from": "Vector2(0.925, 0.97)",
+    "drip_to": "Vector2(0.925, 3.05)",
+    "drip_period": 1.3
+   }
+  },
+  {
+   "id": "abandoned_factory__patched_plates",
+   "scene": "abandoned_factory",
+   "style": "worn",
+   "seed": 71107,
+   "fit": "meters",
+   "texture_scale": 8,
+   "height_m": 2.3,
+   "anchor": {
+    "size": [
+     140.0,
+     102.0
+    ]
+   },
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "A hole in a factory wall that somebody closed with scrap: seven mismatched overlapping steel sheets of different sizes welded and bolted together at odd angles, one is a dented old car door panel without handle, one is corrugated, one is a road plate with a tread pattern, thick uneven weld beads, different faded paint colours (grey, dull green, dull red, bare steel), rust along the seams. The outer outline is irregular. Seen straight from the front as a perfectly flat orthographic elevation. All plates and surfaces are blank, no text, no letters, no numbers. Proportions about four wide to three tall.",
+   "new": {
+    "display_name": "焊上的補丁板",
+    "category": "scene"
+   },
+   "keep": [
+    [
+     0.205,
+     0.071
+    ],
+    [
+     0.312,
+     0.061
+    ],
+    [
+     0.452,
+     0.048
+    ],
+    [
+     0.5,
+     0.042
+    ],
+    [
+     0.657,
+     0.055
+    ],
+    [
+     0.664,
+     0.068
+    ],
+    [
+     0.79,
+     0.069
+    ],
+    [
+     0.793,
+     0.177
+    ],
+    [
+     0.81,
+     0.181
+    ],
+    [
+     0.807,
+     0.484
+    ],
+    [
+     0.805,
+     0.653
+    ],
+    [
+     0.795,
+     0.919
+    ],
+    [
+     0.601,
+     0.923
+    ],
+    [
+     0.601,
+     0.939
+    ],
+    [
+     0.426,
+     0.939
+    ],
+    [
+     0.417,
+     0.926
+    ],
+    [
+     0.232,
+     0.929
+    ],
+    [
+     0.224,
+     0.895
+    ],
+    [
+     0.214,
+     0.653
+    ],
+    [
+     0.205,
+     0.29
+    ],
+    [
+     0.196,
+     0.242
+    ]
+   ],
+   "keep_soft": 1.0,
+   "grade": {
+    "brightness": 0.75,
+    "saturation": 0.65,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   }
+  },
+  {
+   "id": "abandoned_factory__torn_sheet_wall",
+   "scene": "abandoned_factory",
+   "style": "worn",
+   "seed": 71108,
+   "fit": "meters",
+   "texture_scale": 6,
+   "height_m": 4.6,
+   "anchor": {
+    "size": [
+     216.0,
+     144.0
+    ]
+   },
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "A wall of vertical dark rusty corrugated steel sheets that has been ripped open: three sheets are torn and curled outward like peeled strips around a tall irregular gap, inside the gap an opaque view of a riveted steel girder, a diagonal brace and old dark bricks behind them, sharp bent edges, popped rivets, orange and brown rust, one sheet hangs from its last bolt. The outer outline follows the bent sheets and is irregular. Seen straight from the front as a perfectly flat orthographic elevation. All plates and surfaces are blank, no text, no letters, no numbers. Proportions about three wide to two tall.",
+   "new": {
+    "display_name": "撕開的浪板",
+    "category": "scene"
+   },
+   "keep": [
+    [
+     0.345,
+     0.074
+    ],
+    [
+     0.667,
+     0.074
+    ],
+    [
+     0.702,
+     0.317
+    ],
+    [
+     0.714,
+     0.528
+    ],
+    [
+     0.667,
+     0.739
+    ],
+    [
+     0.595,
+     0.94
+    ],
+    [
+     0.357,
+     0.94
+    ],
+    [
+     0.321,
+     0.757
+    ],
+    [
+     0.312,
+     0.563
+    ],
+    [
+     0.345,
+     0.317
+    ]
+   ],
+   "keep_soft": 14,
+   "grade": {
+    "brightness": 0.95,
+    "saturation": 0.85,
+    "tint": [
+     1.06,
+     1,
+     0.92
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   }
+  },
+  {
+   "id": "abandoned_factory__collapsed_roof",
+   "scene": "abandoned_factory",
+   "style": "worn",
+   "seed": 71109,
+   "fit": "meters",
+   "texture_scale": 3,
+   "height_m": 4.6,
+   "anchor": {
+    "size": [
+     320.0,
+     162.0
+    ]
+   },
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "The underside of a collapsed factory roof seen as a flat side elevation, hanging down from the top edge of the picture: snapped riveted steel roof trusses, broken concrete slabs still dangling on bent reinforcing bars, torn roofing sheets and loose cables hanging down at different lengths, longest in the middle and left, a ragged opening among them with an opaque very dark stormy blue-grey night sky. The top edge is straight and the lower outline is very ragged. Seen straight from the front as a perfectly flat orthographic elevation. All plates and surfaces are blank, no text, no letters, no numbers. Proportions about two wide to one tall.",
+   "new": {
+    "display_name": "塌下來的屋頂",
+    "category": "scene"
+   },
+   "alpha_floor": 0.3,
+   "grade": {
+    "brightness": 0.7,
+    "saturation": 0.6,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   },
+   "glow": [
+    {
+     "hue": [
+      195,
+      262
+     ],
+     "smin": 0.25,
+     "vmin": 0.02,
+     "boost": 0.85,
+     "soft": 0.8
+    }
+   ],
+   "data": {
+    "drip_from": "Vector2(0.43, 0.86)",
+    "drip_to": "Vector2(0.43, 1.85)",
+    "drip_period": 1.9
+   }
+  },
+  {
+   "id": "abandoned_factory__fallen_beam_rubble",
+   "scene": "abandoned_factory",
+   "style": "worn",
+   "seed": 71110,
+   "fit": "meters",
+   "texture_scale": 5,
+   "height_m": 1.7,
+   "anchor": {
+    "size": [
+     230.0,
+     69.0
+    ]
+   },
+   "normal": {
+    "profile": "pillow"
+   },
+   "prompt": "A long low heap of factory collapse rubble lying on a flat floor: one big riveted rusty steel I-beam lies tilted across broken concrete slabs, bricks, twisted reinforcing bars, a crushed ventilation duct and shards of glass, dusty and dark, low at both ends. Seen straight from the front as a perfectly flat orthographic elevation. All plates and surfaces are blank, no text, no letters, no numbers. Proportions about ten wide to three tall.",
+   "new": {
+    "display_name": "樑柱碎塊",
+    "category": "scene"
+   },
+   "keep": [
+    [
+     0.01,
+     0.86
+    ],
+    [
+     0.065,
+     0.686
+    ],
+    [
+     0.14,
+     0.561
+    ],
+    [
+     0.179,
+     0.354
+    ],
+    [
+     0.226,
+     0.317
+    ],
+    [
+     0.298,
+     0.273
+    ],
+    [
+     0.363,
+     0.31
+    ],
+    [
+     0.379,
+     0.118
+    ],
+    [
+     0.393,
+     0.118
+    ],
+    [
+     0.583,
+     0.295
+    ],
+    [
+     0.667,
+     0.244
+    ],
+    [
+     0.724,
+     0.31
+    ],
+    [
+     0.752,
+     0.399
+    ],
+    [
+     0.78,
+     0.413
+    ],
+    [
+     0.8,
+     0.31
+    ],
+    [
+     0.826,
+     0.325
+    ],
+    [
+     0.821,
+     0.461
+    ],
+    [
+     0.89,
+     0.568
+    ],
+    [
+     0.879,
+     0.664
+    ],
+    [
+     0.926,
+     0.679
+    ],
+    [
+     0.919,
+     0.756
+    ],
+    [
+     0.99,
+     0.867
+    ]
+   ],
+   "keep_bg": 0.03,
+   "keep_soft": 1.2,
+   "grade": {
+    "brightness": 0.75,
+    "saturation": 0.75,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   }
+  },
+  {
+   "id": "abandoned_factory__danger_plate",
+   "scene": "abandoned_factory",
+   "style": "worn",
+   "seed": 71121,
+   "fit": "meters",
+   "texture_scale": 16,
+   "height_m": 0.5,
+   "anchor": {
+    "size": [
+     18.0,
+     16.5
+    ]
+   },
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "A small old enamelled steel warning plate bolted flat to a wall: a triangle with rounded corners, faded ochre yellow with a worn black border and one plain black exclamation bar with a dot below it, chipped enamel, rust around the three bolt holes, one corner bent. Seen straight from the front as a perfectly flat orthographic elevation. No other marks, no letters, no numbers. Proportions about one wide to one tall.",
+   "new": {
+    "display_name": "小警示鐵牌",
+    "category": "scene"
+   },
+   "grade": {
+    "brightness": 0.85,
+    "saturation": 0.8,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   },
+   "keep": [
+    [
+     0.4903,
+     0.2789
+    ],
+    [
+     0.5194,
+     0.2789
+    ],
+    [
+     0.5388,
+     0.2986
+    ],
+    [
+     0.7069,
+     0.6505
+    ],
+    [
+     0.7047,
+     0.6748
+    ],
+    [
+     0.6875,
+     0.6933
+    ],
+    [
+     0.3222,
+     0.6933
+    ],
+    [
+     0.3039,
+     0.6748
+    ],
+    [
+     0.3028,
+     0.6505
+    ],
+    [
+     0.4709,
+     0.2986
+    ]
+   ],
+   "keep_soft": 1.0
+  },
+  {
+   "id": "abandoned_factory__ruin_view_gray",
+   "scene": "abandoned_factory",
+   "style": "worn",
+   "seed": 71101,
+   "fit": "meters",
+   "texture_scale": 6,
+   "height_m": 3.0,
+   "anchor": {
+    "size": [
+     240.0,
+     150.0
+    ]
+   },
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "A large ragged hole broken through the thick dark red brick wall of an abandoned factory: an irregular ring of broken staggered bricks and crumbling mortar around the opening, a few bent rusty reinforcing bars and one snapped steel channel sticking into the opening, some bricks missing deeper inside showing the wall thickness; through the opening an opaque view of a very dark stormy blue-grey night with black silhouettes of ruined factory halls and one leaning chimney. The outer outline of the brick ring is irregular and stepped, nothing outside of it. Seen straight from the front as a perfectly flat orthographic elevation. All plates and surfaces are blank, no text, no letters, no numbers. Proportions about eight wide to five tall.",
+   "new": {
+    "display_name": "灰磚牆破口",
+    "category": "scene"
+   },
+   "keep": [
+    [
+     0.244,
+     0.211
+    ],
+    [
+     0.357,
+     0.125
+    ],
+    [
+     0.476,
+     0.115
+    ],
+    [
+     0.56,
+     0.086
+    ],
+    [
+     0.643,
+     0.115
+    ],
+    [
+     0.732,
+     0.211
+    ],
+    [
+     0.774,
+     0.365
+    ],
+    [
+     0.8,
+     0.557
+    ],
+    [
+     0.78,
+     0.71
+    ],
+    [
+     0.69,
+     0.825
+    ],
+    [
+     0.5,
+     0.893
+    ],
+    [
+     0.357,
+     0.845
+    ],
+    [
+     0.244,
+     0.758
+    ],
+    [
+     0.205,
+     0.633
+    ],
+    [
+     0.205,
+     0.384
+    ]
+   ],
+   "keep_soft": 9,
+   "grade": {
+    "brightness": 0.8,
+    "saturation": 0.22,
+    "tint": [
+     1,
+     0.98,
+     0.93
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   },
+   "glow": [
+    {
+     "hue": [
+      195,
+      262
+     ],
+     "smin": 0.25,
+     "vmin": 0.02,
+     "boost": 0.85,
+     "soft": 0.8
+    }
+   ],
+   "flip": true
   }
  ]
 }

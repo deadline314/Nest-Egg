@@ -30,7 +30,7 @@
   "props": [
     {"id": "abandoned_factory__cleaner_gear_case", "x": 14, "ground": true},
     {"id": "abandoned_factory__power_panel", "x": 19, "y": 13, "support": "wall"},
-    {"id": "hazard_sign", "x": 24, "support": "wall", "ground": true},
+    {"id": "abandoned_factory__patched_plates", "x": 27, "y": 13, "support": "wall"},
     {"id": "floor_marking", "x": 30, "y": 19},
     {"id": "factory_office__bulletin_board", "x": 36, "y": 9, "support": "wall"},
     {"id": "common__mark_lockers", "x": 8, "y": 19, "support": "wall"}

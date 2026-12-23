@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"abandoned_factory__burst_main_pipe"
+display_name = "爆開的主管"
+texture = "res://art/environment/scene_props/abandoned_factory/abandoned_factory__burst_main_pipe.png"
+drip_period = 1.3
+drip_to = Vector2(0.925, 3.05)
+drip_from = Vector2(0.925, 0.97)
+size = Vector2(212.2, 78)
+category = &"scene"

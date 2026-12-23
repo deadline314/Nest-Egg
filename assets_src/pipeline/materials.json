@@ -872,6 +872,35 @@
     "rivet_inset": 3
    },
    "texture_scale": 4
+  },
+  {
+   "id": "factory_sheet",
+   "tile_world": 96,
+   "grade": {
+    "brightness": 1.0,
+    "saturation": 1.0,
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "contrast": 1.0,
+    "gamma": 1.0
+   },
+   "cel": {
+    "kind": "corrugated",
+    "pal": {
+     "ink": "#14100f",
+     "base": "#3d3430",
+     "rust": "#453029",
+     "light": "#74655a"
+    },
+    "ribs": 14,
+    "rust": 4,
+    "streaks": 46
+   },
+   "normal_strength": 8.0,
+   "texture_scale": 4
   }
  ]
 }

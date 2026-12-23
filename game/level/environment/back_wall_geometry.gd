@@ -3,8 +3,11 @@ extends RefCounted
 ## The exact wall rectangles and holes used by both drawing and scenery placement.
 
 const PANEL_TILES := 4
+## 一層樓至少這麼高（像素，約一扇門）才是走道旁邊的樓。
+const NEAR_STOREY := 56.0
 static var _facade_support: Dictionary = {}
 var columns := 0
+var _panel := 64.0
 var rows := 0
 var holes := PackedByteArray()
 var outdoor := PackedByteArray()
@@ -21,6 +24,7 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 	var tile := layout.tile_size
 	var panel := float(tile * PANEL_TILES)
 	var size := layout.pixel_size()
+	_panel = panel
 	columns = ceili(size.x / panel)
 	rows = ceili(size.y / panel)
 	var rng := RandomNumberGenerator.new()
@@ -170,6 +174,19 @@ static func _opaque_wall_rect(part: Dictionary) -> Rect2:
 	rect.position.y += rect.size.y * fraction
 	rect.size.y *= 1.0 - fraction
 	return rect
+
+
+## x 這裡的樓一層多高（像素）；室內的牆沒有樓層，回傳 INF。
+func storey_height(x: float) -> float:
+	var column := int(x / _panel)
+	if column < 0 or column >= modules.size() or modules[column].is_empty():
+		return INF
+	return (modules[column][0]["rect"] as Rect2).size.y
+
+
+## x 這裡的牆是不是近在走道旁邊（一層樓至少一扇門高）。遠處的小樓只是背景：不能把托架鎖在上面，也不會接到走道的影子。
+func is_near(x: float) -> bool:
+	return storey_height(x) >= NEAR_STOREY
 
 
 func covers(rect: Rect2) -> bool:

@@ -56,7 +56,10 @@
   "props": [
     {"id": "abandoned_factory__broken_conveyor", "x": 39, "y": 19},
     {"id": "abandoned_factory__rust_tank", "x": 51, "ground": true},
-    {"id": "hazard_sign", "x": 69, "support": "wall", "ground": true},
+    {"id": "abandoned_factory__burst_main_pipe", "x": 44, "y": 9, "support": "wall"},
+    {"id": "abandoned_factory__fallen_cable_tray", "x": 25, "y": 10, "support": "wall"},
+    {"id": "abandoned_factory__spalled_concrete", "x": 14, "y": 13, "support": "wall"},
+    {"id": "abandoned_factory__spalled_concrete", "x": 74, "y": 11, "support": "wall"},
     {"id": "abandoned_factory__power_panel", "x": 80, "y": 13, "support": "wall"},
     {"id": "common__conduit_cut", "x": 63, "y": 17, "support": "wall"}
   ],

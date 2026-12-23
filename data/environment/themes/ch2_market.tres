@@ -23,7 +23,7 @@ script = ExtResource("7_facade_building")
 from_tile = 112
 facade = ExtResource("8_street_slate")
 ground = PackedInt32Array(1, 3)
-floors = Array[PackedInt32Array]([PackedInt32Array(0, 1), PackedInt32Array(1, 2), PackedInt32Array(0, 2)])
+floors = Array[PackedInt32Array]([PackedInt32Array(0, 1), PackedInt32Array(2, 2), PackedInt32Array(0, 1)])
 cap = PackedInt32Array(0, 1)
 
 [sub_resource type="Resource" id="Resource_2"]

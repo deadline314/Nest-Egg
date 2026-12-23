@@ -269,7 +269,7 @@ def _build_plaza_v1():
     a.stand(75, MAINTENANCE_CREDIT, row=13)
     a.prop('harbor_plaza__queue_barriers', 82)
     a.stand(93, 'Ⅰ')
-    for x in (12, 28, 66, 86):
+    for x in (10, 28, 66, 86):
         a.lamp(x, 12)  # 戶外街燈約 4 公尺高（BG-36）
     a.zone(0, 'plaza_day_rain')   # 劇本是白天小雨（STORY_CONSTRAINTS.md 第 90 行），原本是洋紅霓虹的夜配色
     a.features = {'landmark': '貨梯纜輪與導軌（x=48）', 'reward': '高架維修盒（x=75，第 13 列）',
@@ -317,7 +317,6 @@ def _build_mezzanine_v1():
     a.stand(7, 'P')
     a.prop('mezzanine__pipe_manifold', 14, support='ceiling', ceiling_row=8)
     a.stand(22, 'C')
-    a.prop('anchor_phone_booth__phone_booth', 22)
     a.stand(32, 'ⓝ')
     a.prop('mezzanine__notice_terminal', 32)   # 公共通知終端（BG-44）
     # 照護步道：維修帶上方的平臺，可以繞過巡檢器
@@ -583,9 +582,9 @@ def build_pump():
     # 第三章的維修切割光束（玩法線 NE-433）：上橋的維修推車，乾的那一層，排水前就拿得到。字元只在這裡用（MAP_GLYPHS.md）。
     kit.RES['⥤'] = 'res://data/weapon_grants/ch3_laser.tres'
     a.put(40, 28, '⥤')
-    # 管線廊後半段原本一整面空牆（BG-140）：排水輪與油壓柱的電從這裡出來——泵室的總配電盤，指示燈還亮著，
+    # 排水輪與油壓柱的電從這裡出來（BG-140）——泵室的總配電盤，指示燈還亮著，
     # 有一扇門被拆走、線是後來補接的；旁邊地上那束電纜就是從它底下拉出去的。錶燈自己照亮盤面，不另外裝燈。
-    a.prop('sluice_hall__main_switchboard', 52, y=15)
+    a.prop('sluice_hall__main_switchboard', 61, y=15, dx=5)   # 維修門與豎井之間（BG-144：管線廊縮短，後半段的空走廊封掉了）
     # 故事小擺設（畫面線 BG-80，scene_props/common；位置照 tools/scenarios/story_props_scenario.gd 的 PLACEMENTS）
     a.prop('common__taped_duty_roster', 74, y=35, dx=2, dy=-40, support='prop',
            support_id='sluice_hall__maintenance_locker', support_x=74, support_dy=17)
@@ -606,7 +605,7 @@ def build_pump():
     a.fixed_lamps({(12, 30): 'cage_worklight', (30, 30): 'cage_worklight', (68, 30): 'cage_worklight', (76, 30): 'cage_worklight'})
     a.features.update(vertical='集水槽底、下槽乾地、乾燥上橋與天花板上的管線廊四層', reward='管線廊上方第 7 列信用點：空中再躍',
                       secret='下槽背面工具櫃的維修備料（x=74，水退到低線後）',
-                      shortcut='管線廊左端的維修豎井 ↔ 夾層（貨梯接通後）')
+                      shortcut='管線廊（只有豎井旁一小段，BG-144）的維修豎井 ↔ 夾層（貨梯接通後）')
     return a
 
 
@@ -621,7 +620,7 @@ def build_mezzanine():
     a.fixed_lamps({(50, 31): 'bulkhead_wall'}, glow=0.5, energy=0.75)   # 壁燈掛在步道下的牆上（不立桿），和上方的日光燈分開
     _storeroom_puzzle(a)
     a.features.update(vertical='維修帶、照護步道與天花板上的豎井廊三層', reward='豎井廊上方第 7 列信用點：空中再躍',
-                      loop='貨梯口旁的豎井往上、豎井廊右端下到泵室管線廊，再經外梯或下路回廣場')
+                      loop='貨梯口旁的豎井往上、豎井廊（只有豎井旁一小段，BG-144）下到泵室管線廊，再經外梯或下路回廣場')
     return a
 
 
@@ -672,11 +671,11 @@ def route_checks(a):
     scenarios = {
         'plaza': [(normal, [('control_box', (40, 35)), ('lift', (48, 35)), ('pump', (93, 35)), ('deck', (60, 23)), ('box', (75, 29))],
                    [('reward', (31, 15))]), (late, [('reward', (31, 15))], [])],
-        'pump': [(normal, [('wheel', (30, 28)), ('panel', (64, 35)), ('ladder', (76, 28)), ('shaft', (4, 15))], [('reward', (41, 7))]),
-                 (late, [('reward', (41, 7))], [])],
-        'mezzanine': [(normal, [('booth', (22, 35)), ('clinic', (76, 35)), ('care', (66, 35)), ('shaft', (74, 15))],
-                       [('reward', (57, 7)), ('storeroom', (31, 21))]),
-                      (late, [('reward', (57, 7))], [('storeroom', (31, 21))]),   # 備品室（NE-563）：空中再躍也上不去
+        'pump': [(normal, [('wheel', (30, 28)), ('panel', (64, 35)), ('ladder', (76, 28)), ('shaft', (59, 15))], [('reward', (62, 7))]),
+                 (late, [('reward', (62, 7))], [])],
+        'mezzanine': [(normal, [('booth', (22, 35)), ('clinic', (76, 35)), ('care', (66, 35)), ('shaft', (28, 15))],
+                       [('reward', (20, 7)), ('storeroom', (31, 21))]),
+                      (late, [('reward', (20, 7))], [('storeroom', (31, 21))]),   # 備品室（NE-563）：空中再躍也上不去
                       (kit.RouteState('storeroom_lift', mechanisms={**mezz_lift, 'mezz_storeroom_lift': True}), [('storeroom', (31, 21))], []),
                       (kit.RouteState('lift_held_mid', jump_tiles=10, mechanisms={**mezz_lift, 'mezz_storeroom_lift_held_mid': True}),
                        [('storeroom', (31, 21))], []),
