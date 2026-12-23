@@ -12,6 +12,8 @@ const WORD_ROWS: Array[StringName] = [&"difficulty", &"kills"]
 ## Status rows in reading order. The same key supplies each title and its hover help.
 const ROWS: Array[StringName] = [&"health", &"guard", &"lives", &"difficulty", &"time", &"kills"]
 
+## 角色的位置；角色本身只在這一頁看得見時才有。
+var _portrait_slot: Control
 var _portrait: HdPortrait
 var _name_label: Label
 var _identity_label: Label
@@ -41,10 +43,12 @@ func _ready() -> void:
 	column.add_child(_identity_label)
 	for id in ROWS:
 		column.add_child(_make_row(id))
-	_portrait = HdPortrait.new()
-	_portrait.custom_minimum_size = PORTRAIT_SIZE
-	_portrait.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(_portrait)
+	_portrait_slot = Control.new()
+	_portrait_slot.custom_minimum_size = PORTRAIT_SIZE
+	_portrait_slot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_portrait_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(_portrait_slot)
+	visibility_changed.connect(_refresh_portrait)
 	_refresh_labels()
 
 
@@ -88,8 +92,21 @@ func page_shown(_animate: bool) -> void:
 
 
 func refresh() -> void:
-	if _portrait != null:
+	if _portrait_slot != null:
 		_update(false)
+
+
+## 換到別頁或背包收起來之後放掉角色與它的子視窗，再看到這一頁時重建。
+func _refresh_portrait() -> void:
+	if is_visible_in_tree() == (_portrait != null):
+		return
+	if _portrait != null:
+		_portrait.queue_free()
+		_portrait = null
+		return
+	_portrait = HdPortrait.new()
+	_portrait.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_portrait_slot.add_child(_portrait)
 
 
 func current_hint() -> String:

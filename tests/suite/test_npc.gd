@@ -873,7 +873,7 @@ func _test_rewards_once() -> void:
 	npc._talk()
 	await frames(3)
 	check(not npc.claimed.has(1), "a full bag keeps the reward for later")
-	check(toasts.any(func(t: String) -> bool: return t.contains("已達上限")), "the player is told the bag is full")
+	check(toasts.any(func(t: String) -> bool: return t.contains("帶滿了")), "the player is told the bag is full")
 	player.consumables.take(med.id)
 	npc._talk()
 	await frames(3)

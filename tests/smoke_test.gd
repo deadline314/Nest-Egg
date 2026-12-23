@@ -1097,7 +1097,7 @@ func _test_inventory() -> void:
 	status.refresh()
 	await get_tree().create_timer(0.1, true).timeout
 	_check(status._values[&"kills"].text.begins_with("7"), "status tab shows kills")
-	_check(status._values[&"health"].text == "%d / %d" % [player.health.current, player.health.max_health], "status tab shows health")
+	_check(status._values[&"health"].text == "%d/%d" % [player.health.current, player.health.max_health], "status tab shows health")
 	_check(status._values[&"difficulty"].text == GameState.difficulty.display_name, "status tab shows difficulty")
 	inventory.select_tab(0)
 	await _frames(3)
@@ -1472,14 +1472,15 @@ func _test_lighting() -> void:
 		hit_light = hit_light or (fx_light.enabled and fx_light.texture_scale < 1.0)
 	_check(hit_light, "a hit spawns a small point light")
 
-	# 低血量：暗角收緊並紅色脈動，血量回復後淡出。
-	_check(is_zero_approx(post.danger_level()), "no danger vignette at full health")
+	# 低血量：畫面最外圈泛一點紅，血量回復後消失。
+	var red_edge: TextureRect = level.hud.instruments._edge
+	_check(not red_edge.visible, "no red edge at full health")
 	EventBus.player_health_changed.emit(1, 6)
 	await get_tree().create_timer(1.2, true).timeout
-	_check(post.danger_level() > 0.9 and absf(float(post.parameter(&"danger"))) > 0.0, "low health tightens the vignette and turns it red")
+	_check(red_edge.visible and red_edge.modulate.a < 0.35, "low health puts a faint red edge on the screen")
 	EventBus.player_health_changed.emit(6, 6)
-	await get_tree().create_timer(1.2, true).timeout
-	_check(is_zero_approx(post.danger_level()), "danger fades out when health recovers")
+	await get_tree().create_timer(1.6, true).timeout
+	_check(not red_edge.visible, "the red edge goes away when health recovers")
 
 	# 攻擊預兆的紅光。
 	var teller: Enemy = null

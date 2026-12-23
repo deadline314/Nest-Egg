@@ -436,7 +436,7 @@ func _test_upgrades() -> void:
 	var rifle := load(RIFLE_PATH) as WeaponData
 	var cannon := load(CANNON_PATH) as WeaponData
 	var mag := _upgrade(MAG_ID)
-	check(Progression.upgrade_block_reason(rifle, mag).contains("不足"), "cannot buy without credits")
+	check(Progression.upgrade_block_reason(rifle, mag).contains("不夠"), "cannot buy without credits")
 	check(not Progression.buy_upgrade(rifle, mag) and Progression.credits == 0, "failed purchase does not charge")
 	check(Progression.upgrade_block_reason(cannon, mag).contains("用不到"), "mag upgrade does not apply to magazine-less weapons")
 	Progression.add_credits(1000)

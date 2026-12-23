@@ -13,7 +13,6 @@ uniform float vignette = 0.0;
 uniform vec3 vignette_color = vec3(0.0);
 uniform float grain = 0.0;
 uniform float brightness = 1.0;
-uniform float danger = 0.0;
 uniform float grain_seed = 0.0;
 // 全螢幕效果（受傷、格擋、擊殺…）：疊加色、強度、額外色差與暗角；強度已由 FlashGuard 限制。
 uniform vec3 pulse_color = vec3(1.0);
@@ -122,14 +121,9 @@ void fragment() {
 	float radius = length(centered) * 1.7;
 	float falloff = smoothstep(0.3, 1.05, radius);
 	color = mix(color, vignette_color, clamp(falloff * vignette, 0.0, 1.0));
-	// 受傷與低血量只出現在外圈（NE-428）：中間的角色、敵人與提示文字保持乾淨。
-	// 低血量：外圈先去飽和再壓暗，紅色只留一點，在任何色調的場景都看得出來；脈動由程式端控制。
+	// 受傷只出現在外圈（NE-428）：中間的角色、敵人與提示文字保持乾淨。低血量的紅由介面畫（NE-592）。
 	float rim = smoothstep(0.56, 1.12, radius);
-	float threat = clamp(danger, 0.0, 1.0);
-	float rim_luma = dot(color, vec3(0.2126, 0.7152, 0.0722));
-	color = mix(color, vec3(rim_luma) * 0.45, rim * threat * 0.95);
-	vec3 rim_color = mix(vignette_color, vec3(0.3, 0.02, 0.03), threat);
-	color = mix(color, rim_color, clamp(rim * (pulse_vignette + threat * 0.25), 0.0, 1.0));
+	color = mix(color, vignette_color, clamp(rim * pulse_vignette, 0.0, 1.0));
 	// 全螢幕的閃（擊殺、格擋、頭目倒下）只加亮本來就亮的地方：整片一起加，黑的地方會變灰，像蒙了一層霧。
 	float lit = clamp(dot(color, vec3(0.2126, 0.7152, 0.0722)) * PULSE_LIT_GAIN, 0.0, 1.0);
 	color += pulse_color * pulse_amount * mix(lit, rim, pulse_edge_mix);

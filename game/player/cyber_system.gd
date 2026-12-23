@@ -89,13 +89,15 @@ func is_ready() -> bool:
 ## 回傳不能使用的原因（空字串代表可以）。
 func block_reason() -> String:
 	if _ability == null:
-		return "還沒有裝備義體能力（背包的「義體」分頁）"
+		return StoryLocale.optional_text({"ja": "義体能力がない。バッグの「義体」で装備する。", "en": "No cyberware equipped. Pick one in your bag."},
+				Story.language, "還沒裝義體能力，到背包的「義體」裝。")
 	if player == null or player.is_dead() or player.state == Player.State.MOUNTED:
-		return "現在不能使用"
+		return StoryLocale.optional_text({"ja": "今は使えない", "en": "You can't use it now"}, Story.language, "現在不能用")
 	if _cooldown_left > 0.0:
-		return "%s 冷卻中（%.1f 秒）" % [_ability.display_name, _cooldown_left]
+		return StoryLocale.optional_text({"ja": "%sはあと%.1f秒で使える", "en": "%s is ready in %.1f s"},
+				Story.language, "%s再等 %.1f 秒才能用") % [_ability.display_name_for(Story.language), _cooldown_left]
 	if charge < _ability.charge_cost:
-		return "義體電量不足"
+		return StoryLocale.optional_text({"ja": "義体の電力が足りない", "en": "Your cyberware is out of charge"}, Story.language, "義體沒電了")
 	return ""
 
 

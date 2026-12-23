@@ -9,6 +9,7 @@ extends ScenarioBase
 ##   sample_pause：暫停選單；sample_pause_enter_0..3：打開暫停選單的進場連拍（放慢 10 倍）
 ## 檔名加上 --tag 的字（修前修後各拍一次）。用法（原生 Forward+）：
 ## godot --path . res://tools/screenshot.tscn -- --out=<絕對資料夾> --scenario=ui_samples [--tag=before]
+## 加 --health 只拍血量：sample_health_full、_half、_last（滿血、一半、剩一格）；再加 --clip 改錄從滿血一格一格被打到剩一格、最後補滿的一段。
 ## 加 --clip 改錄短片用的一段：開槍、受傷到剩一格、換彈、背包切分類、暫停（搭配引擎的 --write-movie 與 --fixed-fps 60）。
 
 const LEVEL := "res://data/levels/ch1_street.tres"
@@ -29,6 +30,11 @@ func run() -> void:
 	player = level.player
 	player.health.setup(6, 0.0)
 	level._next_story_trigger = level._layout.story_triggers.size()
+	if "--health" in OS.get_cmdline_user_args():
+		await _health(tag, "--clip" in OS.get_cmdline_user_args())
+		await finish()
+		Settings.use_storage(original)
+		return
 	if "--clip" in OS.get_cmdline_user_args():
 		await _clip()
 		await finish()
@@ -137,6 +143,32 @@ func _hurt(amount: int) -> void:
 	var info := DamageInfo.create(amount, Combat.Team.ENEMY, &"ui_samples")
 	info.ignore_invulnerability = true
 	player.health.take_damage(info)
+
+
+## 沒有敵人出手，血量由這裡扣：看得到顏色、波形與畫面邊緣怎麼連續變。
+func _health(tag: String, clip: bool) -> void:
+	if not await _face_enemy():
+		return
+	Input.action_press(&"shoot")
+	await wait(2.6)
+	if clip:
+		for i in 5:
+			_hurt(1)
+			await wait(2.0)
+		await wait(2.0)
+		player.health.heal(5)
+		await wait(2.5)
+	else:
+		capture("sample_health_full_%s" % tag)
+		_hurt(3)
+		await wait(3.0)
+		capture("sample_health_half_%s" % tag)
+		_hurt(2)
+		await wait(3.0)
+		capture("sample_health_last_%s" % tag)
+	Input.action_release(&"shoot")
+	Input.action_release(&"aim_right")
+	AimInput.set_virtual_gamepad(player, false)
 
 
 func _clip() -> void:

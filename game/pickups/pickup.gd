@@ -5,9 +5,9 @@ extends Area2D
 ## 子類別覆寫：_apply(player)、_draw_icon()、hint_text()
 
 const NOTICE_COPY := {
-	"zh": {"picked": "取得 %s", "count": "（%d/%d）", "full": "%s 已達上限 %d", "separator": "："},
-	"ja": {"picked": "%sを入手", "count": "（%d/%d）", "full": "%sは所持上限です（%d）。", "separator": "："},
-	"en": {"picked": "Picked up %s", "count": " (%d/%d)", "full": "%s at carrying limit (%d).", "separator": ": "},
+	"zh": {"picked": "取得 %s", "count": "（%d/%d）", "full": "%s帶滿了，最多 %d 個", "separator": "："},
+	"ja": {"picked": "%sを入手", "count": "（%d/%d）", "full": "%sはもう持てない（最大%d個）", "separator": "："},
+	"en": {"picked": "Picked up %s", "count": " (%d/%d)", "full": "No room for another %s (max %d)", "separator": ": "},
 }
 
 const BOB_SPEED := 3.0

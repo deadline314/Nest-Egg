@@ -61,8 +61,8 @@ func _test_progression() -> void:
 	var emp := _ability(EMP_PATH)
 	var overclock := _ability(OVERCLOCK_PATH)
 	check(Progression.equipped_ability() == null, "no ability is equipped at the start")
-	check(Progression.ability_unlock_block_reason(emp).contains("不足"), "cannot unlock without credits")
-	check(Progression.ability_unlock_block_reason(emp, "en").contains("¥%d" % emp.unlock_cost), "translated unlock warning includes the exact shortage")
+	check(Progression.ability_unlock_block_reason(emp).contains("不夠"), "cannot unlock without credits")
+	check(Progression.ability_unlock_block_reason(emp, "en").contains("%d more" % (emp.unlock_cost - Progression.credits)), "translated unlock warning includes the exact shortage")
 	check(not Progression.unlock_ability(emp), "failed unlock does not charge")
 	Progression.add_credits(1000)
 	check(Progression.unlock_ability(emp) and Progression.credits == 1000 - emp.unlock_cost, "unlock charges the price")
@@ -110,7 +110,7 @@ func _test_cyber_system() -> void:
 	check(cyber.ability() == _ability(EMP_PATH), "the cyber system follows the equipped ability")
 	var emp := _ability(EMP_PATH)
 	cyber.charge = 10.0
-	check(not cyber.is_ready() and cyber.block_reason().contains("不足"), "not enough charge is refused")
+	check(not cyber.is_ready() and cyber.block_reason().contains("沒電"), "not enough charge is refused")
 	# 電量隨時間回復，擊敗敵人額外回復。
 	var before := cyber.charge
 	await physics_frames(60)
@@ -125,7 +125,7 @@ func _test_cyber_system() -> void:
 	EventBus.player_cyber_changed.connect(on_report)
 	check(cyber.try_activate(), "full charge activates the ability")
 	check(reported[0] == false and is_equal_approx(cyber.charge, CyberSystem.MAX_CHARGE - emp.charge_cost), "activation consumes the charge")
-	check(not cyber.try_activate() and cyber.block_reason().contains("冷卻"), "cooldown blocks the next use")
+	check(not cyber.try_activate() and cyber.block_reason().contains("再等"), "cooldown blocks the next use")
 	EventBus.player_cyber_changed.disconnect(on_report)
 	check(level.hud.cyber_gauge.visible, "the HUD shows the cyber gauge while an ability is equipped")
 	# 倒下的玩家不能使用。
@@ -241,7 +241,7 @@ func _test_shop() -> void:
 	var credits := Progression.credits
 	check(not page._activate_entry(0) and Progression.credits == credits, "the carry limit blocks buying without charging")
 	entries = page._build_entries()
-	check(not entries[0].action_enabled and entries[0].action_hint.contains("上限"), "a full item shows the limit as the reason")
+	check(not entries[0].action_enabled and entries[0].action_hint.contains("帶滿了"), "a full item shows the limit as the reason")
 	page.refresh()
 	check(page.current_hint() == entries[0].action_hint, "a full item announces the carry limit when selected")
 	page.navigate(Vector2i.DOWN)

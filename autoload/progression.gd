@@ -314,7 +314,7 @@ func redeem_block(item: ConsumableData) -> PawnBlock:
 func redeem_block_reason(item: ConsumableData) -> String:
 	match redeem_block(item):
 		PawnBlock.NO_TICKET: return "沒有這張當票"
-		PawnBlock.SHORT_CREDITS: return "信用點不足（還差 %d）" % (redeem_cost(item) - credits)
+		PawnBlock.SHORT_CREDITS: return "信用點不夠，還差 %d" % (redeem_cost(item) - credits)
 	return ""
 
 
@@ -397,7 +397,7 @@ func upgrade_block_reason(weapon: WeaponData, upgrade: WeaponUpgradeData) -> Str
 		UpgradeBlock.MISSING: return "沒有這項改裝"
 		UpgradeBlock.INCOMPATIBLE: return "這把武器用不到這項改裝"
 		UpgradeBlock.OWNED: return "已經改裝過了"
-		UpgradeBlock.SHORT_CREDITS: return "信用點不足（還差 %d）" % (upgrade.cost - credits)
+		UpgradeBlock.SHORT_CREDITS: return "信用點不夠，還差 %d" % (upgrade.cost - credits)
 	return ""
 
 
@@ -472,7 +472,7 @@ func arm_shield_block_reason(part: ArmShieldPartData) -> String:
 	match arm_shield_block(part):
 		UpgradeBlock.MISSING: return "沒有這個零件"
 		UpgradeBlock.OWNED: return "已經裝上了"
-		UpgradeBlock.SHORT_CREDITS: return "信用點不足（還差 %d）" % (part.cost - credits)
+		UpgradeBlock.SHORT_CREDITS: return "信用點不夠，還差 %d" % (part.cost - credits)
 	return ""
 
 
@@ -523,8 +523,8 @@ func ability_unlock_block_reason(ability: CyberAbilityData, language: String = S
 	if is_ability_unlocked(ability.id):
 		return StoryLocale.optional_text({"ja": "解放済み", "en": "Already unlocked"}, language, "已經解鎖了")
 	if not can_afford(ability.unlock_cost):
-		return StoryLocale.optional_text({"ja": "クレジット不足（あと ¥%d）", "en": "Not enough credits (need ¥%d more)"},
-				language, "信用點不足（還差 %d）") % (ability.unlock_cost - credits)
+		return StoryLocale.optional_text({"ja": "クレジットがあと%d足りない", "en": "You need %d more credits"},
+				language, "信用點不夠，還差 %d") % (ability.unlock_cost - credits)
 	return ""
 
 

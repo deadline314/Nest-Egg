@@ -672,7 +672,8 @@ func _give_reward(index: int, player: Player) -> void:
 	if claimed.has(index) or not talk.has_reward():
 		return
 	if talk.consumable != null and player.consumables.is_full(talk.consumable):
-		EventBus.toast_requested.emit("%s已達上限 %d，先用掉再來" % [talk.consumable.display_name_for(Story.language), talk.consumable.max_carry])
+		EventBus.toast_requested.emit(StoryLocale.optional_text({"ja": "%sはもう持てない（最大%d個）。使ってからまた来て。", "en": "No room for another %s (max %d). Use one and come back."},
+				Story.language, "%s帶滿了，最多 %d 個。用掉再來拿。") % [talk.consumable.display_name_for(Story.language), talk.consumable.max_carry])
 		return
 	claimed[index] = true
 	var parts := PackedStringArray()

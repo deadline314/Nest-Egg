@@ -362,7 +362,7 @@ func _test_localized_pickups() -> void:
 	level._entities.add_child(injector)
 	await frames(8)
 	check(is_instance_valid(injector) and not injector.is_queued_for_deletion() and injector._full_notified
-			and injector._prompt.shown_text() == "Med injector at carrying limit (%d)." % item.max_carry,
+			and injector._prompt.shown_text() == "No room for another Med injector (max %d)" % item.max_carry,
 			"a full inventory still leaves the pickup in place and gives the localized reason")
 	Story.language = previous
 	await end_level(level)
@@ -782,10 +782,76 @@ func _test_ammo_and_pulse() -> void:
 	var view := Rect2(Vector2.ZERO, Vector2(640, 360))
 	check(view.encloses(board._weapon_rect()), "a three-digit magazine stays on screen (%s)" % board._weapon_rect())
 	EventBus.player_health_changed.emit(1, 6)
-	check(board.is_low() and board._pulse._beats == 1, "one heart left is one beat and counts as low")
+	check(board.is_low(), "one heart left counts as low")
+	for i in 60:
+		board._pulse.advance(1.0 / 60.0, 1.0)
+	check(board._pulse.h < 0.01, "the line catches up with one heart left (%.3f)" % board._pulse.h)
 	EventBus.player_health_changed.emit(6, 6)
-	check(not board.is_low() and board._pulse._beats == 6, "full health shows a beat for every heart")
+	check(not board.is_low(), "full health is not low")
 	await end_level(level)
+	_test_pulse_style()
+
+
+## 血量的樣子只看比例：從滿血到剩一格每一步都朝同一個方向變，沒有一步跳很多；上限是多少都算得出來。
+func _test_pulse_style() -> void:
+	var looks := {
+		"hue": func(at: float) -> float: return HealthPulse.color_at(at).h * 360.0,
+		"height": HealthPulse.height_at,
+		"calm": func(at: float) -> float: return -HealthPulse.bpm_at(at),
+		"clean": func(at: float) -> float: return -HealthPulse.noise_at(at),
+		"even": func(at: float) -> float: return -HealthPulse.uneven_at(at),
+		"clear edge": func(at: float) -> float: return -HealthPulse.edge_at(at),
+	}
+	for name: String in looks:
+		var look: Callable = looks[name]
+		var span: float = look.call(1.0) - look.call(0.0)
+		var worst := 0.0
+		var steady := true
+		for i in range(200, 0, -1):
+			var step: float = look.call(i / 200.0) - look.call((i - 1) / 200.0)
+			steady = steady and step >= -0.001
+			worst = maxf(worst, step / span)
+		check(span > 0.0 and steady and worst < 0.03, "%s follows health without steps (range %.2f, largest step %.3f of it)" % [name, span, worst])
+	check(HealthPulse.edge_at(0.4) == 0.0 and HealthPulse.edge_at(0.0) == 1.0, "the red edge starts below about a third")
+	for maximum in [1, 6, 99]:
+		check(HealthPulse.fraction(maximum, maximum) == 1.0 and HealthPulse.fraction(0, maximum) == 0.0, "full and empty are the ends with %d hearts" % maximum)
+		if maximum > 1:
+			check(HealthPulse.fraction(1, maximum) == 0.0, "one heart left of %d is the low end" % maximum)
+		var pulse := HealthPulse.new()
+		pulse.set_health(maximum, maximum)
+		check(pulse._samples.count(0.0) < HealthPulse.SAMPLES / 2, "the line is drawn from the first frame")
+		var before := pulse._samples.size()
+		for i in 90:
+			pulse.set_health(maximum - i * maximum / 90, maximum)
+			pulse.advance(1.0 / 60.0, 1.0)
+		check(is_finite(pulse.h) and pulse._samples.size() == before, "a maximum of %d works all the way down" % maximum)
+		pulse.free()
+	var motion := Settings.get_reduce_ui_motion()
+	var flashes := Settings.get_reduce_flashes()
+	var calm := HealthPulse.new()
+	Settings.set_reduce_ui_motion(false)
+	Settings.set_reduce_flashes(true)
+	calm.set_health(6, 6)
+	calm.set_health(1, 6)
+	var least := INF
+	var most := 0.0
+	for i in 180:
+		calm.advance(1.0 / 60.0, 1.0)
+		if i > 90:
+			least = minf(least, calm.edge_alpha())
+			most = maxf(most, calm.edge_alpha())
+	check(calm._hit == 0.0 and least > 0.0 and most - least < 0.0005, "reduced flashes keep the red edge steady and the line unshaken (%.4f to %.4f)" % [least, most])
+	Settings.set_reduce_ui_motion(true)
+	calm.advance(1.0 / 60.0, 1.0)
+	var line := calm._samples.duplicate()
+	for i in 30:
+		calm.advance(1.0 / 60.0, 1.0)
+	check(calm._samples == line, "reduced motion keeps the line still")
+	calm.free()
+	Settings.set_reduce_ui_motion(motion)
+	Settings.set_reduce_flashes(flashes)
+	var broken := HealthPulse.validated({"bpm": [150], "hue_curve": "x", "beat": [[0.4, 0.0, 1.0]], "follow": 9.0}, "test_health_pulse_bad")
+	check(broken["bpm"] == HealthPulse.DEFAULTS["bpm"] and broken["beat"] == HealthPulse.DEFAULTS["beat"] and broken["follow"] == 9.0, "broken fields fall back one by one")
 
 
 ## 角落儀表（NE-512）：左上生命與右下武器各登記一塊避讓範圍，都留在自己的角落，畫面中央留給世界提示。
