@@ -86,6 +86,7 @@ const SCENARIOS := {
 	"janus_rewind": "res://tools/scenarios/janus_rewind_scenario.gd",
 	"inspector_grab": "res://tools/scenarios/inspector_grab_scenario.gd",
 	"watchdog_fight": "res://tools/scenarios/watchdog_fight_scenario.gd",
+	"boss_upgrade": "res://tools/scenarios/boss_upgrade_scenario.gd",
 	"watchdog_moves": "res://tools/scenarios/watchdog_moves_scenario.gd",
 	"watchdog_rhythm": "res://tools/scenarios/watchdog_rhythm_scenario.gd",
 	"watchdog_glare": "res://tools/scenarios/watchdog_glare_scenario.gd",
