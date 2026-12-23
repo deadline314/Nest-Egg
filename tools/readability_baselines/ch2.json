@@ -61,7 +61,7 @@
  },
  "ch2_ali_home/小廚房": {
   "player": 4.06,
-  "edge": 3.32
+  "edge": 2.02
  },
  "ch2_loading/下層貨道": {
   "player": 3.76,
@@ -75,25 +75,25 @@
  },
  "ch2_loading/裝卸間": {
   "player": 6.7,
-  "edge": 1.92,
+  "edge": 1.24,
   "enemy": 5.35
  },
  "ch2_ledger_front/前室": {
   "player": 7.13,
-  "edge": 2.98
+  "edge": 1.9
  },
  "ch2_ledger_office/帳房戰區": {
   "player": 5.09,
-  "edge": 3.43,
+  "edge": 1.37,
   "enemy": 4.13
  },
  "ch2_ledger_office/帳櫃": {
   "player": 6.96,
-  "edge": 2.55,
+  "edge": 2.12,
   "enemy": 4.06
  },
  "ch2_lounge_front/委託終端": {
   "player": 12.21,
-  "edge": 5.06
+  "edge": 4.01
  }
 }

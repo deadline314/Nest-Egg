@@ -39,6 +39,7 @@ func run() -> void:
 	await _test_near_foreground()
 	await _test_midground_and_haze()
 	await _test_ground_section()
+	_test_floor_lips()
 	_test_color_script()
 	_test_story_times()
 	_test_common_props()
@@ -2830,6 +2831,24 @@ func _test_ground_section() -> void:
 		check(covered > level._layout.pixel_size().x * 0.6, "the section covers most of the walkway (%.0f px)" % covered)
 		check(not section.is_processing(), "the ground section is drawn once and never redrawn")
 	await end_level(level)
+
+
+## 地板的亮邊是材質的反光（BG-141）：每種材質都不亮到發光、不是鮮豔的介面色；明暗沿線固定變化，一個區塊只送一次。
+func _test_floor_lips() -> void:
+	for file in DirAccess.get_files_at("res://data/environment/materials"):
+		if not file.ends_with(".tres"):
+			continue
+		var lip := (load("res://data/environment/materials/" + file) as TerrainMaterialData).edge_color
+		check(maxf(lip.r, maxf(lip.g, lip.b)) <= 1.0, "%s: the floor lip does not glow" % file)
+		check(not file.begins_with("facility") or lip.s < 0.4, "%s: the floor lip has the colour of steel, not of the interface" % file)
+	var least := 1.0
+	var most := 0.0
+	for x in range(0, 900, 3):
+		var wear := TerrainEdges.wear_at(x, 320.0)
+		least = minf(least, wear)
+		most = maxf(most, wear)
+	check(least >= TerrainEdges.WEAR_LOW and most <= 1.0 and most - least > 0.3, "the lip is worn unevenly along the floor (%.2f to %.2f)" % [least, most])
+	check(absf(TerrainEdges.wear_at(511.99, 320.0) - TerrainEdges.wear_at(512.01, 320.0)) < 0.01, "neighbouring chunks meet without a jump")
 
 
 ## 色彩腳本（BG-74）：每個寫到的區域都存在；套用後環境光與暗部色的亮度不變、邊緣光是主光色；向陽區樣板不變；
