@@ -42,8 +42,8 @@ static func textures() -> Dictionary:
 		if not enemy.rig_skin.is_empty():
 			var skin := RigLibrary.character(enemy.rig_skin)
 			var art: Dictionary = skin.get("textures", {})
-			for part: Dictionary in skin.get("parts", []):
-				for key: String in ["texture", "grip_texture"]:
+			for part: Dictionary in skin.get("parts", []) + (skin.get("broken", {}) as Dictionary).values():
+				for key: String in ["texture", "grip_texture", "stump"]:
 					var entry: Dictionary = art.get(str(part.get(key, "")), {})
 					if not entry.is_empty():
 						result[RigLibrary.character_dir(enemy.rig_skin).path_join(str(entry["file"]))] = float(entry.get("texture_scale", skin.get("texture_scale", 0.25)))

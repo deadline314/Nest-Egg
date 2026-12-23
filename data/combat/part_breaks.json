@@ -1,0 +1,8 @@
+{
+ "description": "打得壞的部位（PartWear 讀取，NE-604、NE-610）。enemies.<敵人 id>.<部位名>：bones 是骨頭名的開頭（打中這些骨頭都算這個部位，骨頭名見 art/rigs/<外觀>.json）；health 是總生命的幾成，累積打掉這麼多就壞；worn_at 是剩下幾成時先看得出快壞了。這些傷害照樣從總生命扣，不會多出血量。壞了之後做什麼寫在敵人自己的 _on_limb_broken。沒寫的敵人和以前一樣。data/bosses 裡已經寫了 parts 的頭目不要寫在這裡，不然同一發會算兩次。",
+ "enemies": {
+  "reclaimer": {
+   "legs": {"bones": ["leg_", "foot_"], "health": 0.3, "worn_at": 0.5}
+  }
+ }
+}

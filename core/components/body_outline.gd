@@ -106,6 +106,13 @@ func distance_to(point: Vector2, within := INF) -> float:
 	return point.distance_to(closest_point(point, within))
 
 
+## 離 point 最近的是哪一根骨頭（刀、爆炸用；子彈看 hit_bone）。
+func bone_at(point: Vector2) -> StringName:
+	hit_bone = &""
+	closest_point(point)
+	return hit_bone
+
+
 ## 身體上離 point 最近的點；within 以外的不找，回傳 INF 的點。
 func closest_point(point: Vector2, within := INF) -> Vector2:
 	var best := Vector2.INF
@@ -115,6 +122,7 @@ func closest_point(point: Vector2, within := INF) -> Vector2:
 			continue
 		for shape in part.world():
 			if Geometry2D.is_point_in_polygon(point, shape):
+				hit_bone = part.bone
 				return point
 			for i in shape.size():
 				var at := Geometry2D.get_closest_point_to_segment(point, shape[i - 1], shape[i])
@@ -122,6 +130,7 @@ func closest_point(point: Vector2, within := INF) -> Vector2:
 				if distance < best_distance:
 					best_distance = distance
 					best = at
+					hit_bone = part.bone
 	return best
 
 

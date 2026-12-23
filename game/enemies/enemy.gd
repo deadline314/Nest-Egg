@@ -170,6 +170,7 @@ var _rig_input := RigInput.new()
 ## 部位受擊框的資料（box、bone、offset、size、mult），給 _update_hurt_parts 與弱點標記用。
 var _parts: Array[Dictionary] = []
 ## 專屬特效（art/vfx/enemies/<id>.json）：腳步、受擊、死亡、招式狀態切換。
+var _wear: PartWear  ## 會壞的部位（data/combat/part_breaks.json）；沒寫的敵人是 null
 var vfx: EnemyVfx
 var _vfx_state: StringName = &""
 
@@ -336,6 +337,7 @@ func _build_components() -> void:
 	_build_hurt_parts()
 	_update_hurt_parts()  # 還沒走過第一格就先歸位，頭的受擊框不會留在腳底
 	_build_outline()
+	_wear = PartWear.for_enemy(data.id, data.max_health)
 	# 自帶光源的敵人（資料的 Light 群組有設定才會有）。
 	EnemyGlow.attach(self)
 
@@ -559,7 +561,7 @@ func _present_turn(delta: float) -> void:
 	if rig.turn.will_show():
 		if rig.out_of_view(0.0):
 			rig.turn.finish()
-		elif _rig_input.action != &"" and not is_telegraphing():
+		elif _rig_input.action != &"" and not is_telegraphing() and not rig.animator.is_lying():  # 趴著爬不是出招，整個人用手撐著轉
 			rig.turn.snap_upper()
 	rig.present_turn(_turn_delta, _rig_input, &"flick" if is_telegraphing() else &"stand")
 	_turn_delta = 0.0
@@ -712,6 +714,16 @@ func _on_stunned() -> void:
 
 
 func _on_defeated(_info: DamageInfo) -> void:
+	pass
+
+
+## 部位快壞了：要讓人看得出來（data/combat/part_breaks.json）。
+func _on_limb_worn(_part: StringName, _bone: StringName) -> void:
+	pass
+
+
+## 部位壞了：換一種打法。每個部位只會呼叫一次，最後一擊打死的不呼叫。
+func _on_limb_broken(_part: StringName, _bone: StringName, _info: DamageInfo) -> void:
 	pass
 
 
@@ -1127,16 +1139,32 @@ func _on_damaged(info: DamageInfo) -> void:
 	if info.launch != null:
 		_take_launch(info)
 	_on_hit(info)
+	if _wear != null and health.current > 0:
+		_wear_part(info)
+
+
+## 會壞的部位累積挨的傷害（PartWear）。子彈自己知道打中哪根骨頭；刀和爆炸看碰到的點。
+func _wear_part(info: DamageInfo) -> void:
+	if info.bone == &"" and hurtbox.outline != null and info.contact_point.is_finite():
+		info.bone = hurtbox.outline.bone_at(info.contact_point)
+	match _wear.take(info.bone, info.amount):
+		PartWear.Change.WORN:
+			_on_limb_worn(_wear.part, _wear.bone)
+		PartWear.Change.BROKEN:
+			_on_limb_broken(_wear.part, _wear.bone, info)
 
 
 ## 命中的火花放在哪裡：往子彈來的那一側退一點、不高過肩膀，不蓋住臉。打中頭（弱點）時留在頭的高度，只退開。
 func spark_point(contact: Vector2, travel: Vector2, weak: bool) -> Vector2:
 	if rig == null or creature != null:
 		return contact
-	# 高速的子彈會停在離身體還有一段的地方：火花最遠只到身體前緣，不飄在空中。
 	var side := -signf(travel.x)
 	var clear := SPARK_CLEAR_HEAD if weak else SPARK_CLEAR
-	var at := Vector2(global_position.x + side * minf((contact.x - global_position.x) * side + clear, data.body_size.x * 0.5 + clear), contact.y)
+	var out := (contact.x - global_position.x) * side + clear
+	if hurtbox.outline == null:
+		# 只有長方形可以判定時，子彈會停在離身體還有一段的地方：火花最遠只到身體前緣，不飄在空中。
+		out = minf(out, data.body_size.x * 0.5 + clear)
+	var at := Vector2(global_position.x + side * out, contact.y)
 	if not weak:
 		at.y = maxf(at.y, global_position.y - data.body_size.y * SPARK_TOP)
 	return at

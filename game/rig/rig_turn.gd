@@ -15,13 +15,13 @@ enum Group { HEAD, CHEST, HIP, HAIR }
 const FILE := "turn.json"
 const DEFAULTS := {
 	## 每一種轉身，骨盆轉完要幾格；頭、肩膀早幾格轉完，頭髮晚幾格。
-	"frames": {"stand": 7.0, "run": 7.0, "flick": 5.0},
+	"frames": {"stand": 7.0, "run": 7.0, "flick": 5.0, "lying": 18.0},
 	"early": {"head": 2.0, "chest": 1.0},
 	"hair_late": 4.0,
 	## 兩隻腳換好位置要幾格。
-	"feet": {"stand": 9.0, "run": 18.0, "flick": 8.0},
+	"feet": {"stand": 9.0, "run": 18.0, "flick": 8.0, "lying": 0.0},
 	## 途中身體最多壓低多少（骨架像素）。
-	"drop": {"stand": 0.7, "run": 0.0, "flick": 0.5},
+	"drop": {"stand": 0.7, "run": 0.0, "flick": 0.5, "lying": 0.0},
 	## 跑步急轉：煞車的腳踩在骨盆的舊方向外側多遠、另一隻腳往新方向跨多遠（骨架像素，從翻面那一刻的位置算）；
 	## 撐住時身體壓低、骨盆往新方向挪多少，上身往新方向倒幾弧度。
 	"brake": {"plant": 11.0, "stride": 10.0, "drop": 4.0, "shift": 2.5, "lean": 0.3},
@@ -49,6 +49,8 @@ const MAX_EXTRA_DROP := 5.0
 ## 正面的靴筒跟著小腿斜幾成、最多多斜（每高 1 往旁邊多少）。
 const BOOT_LEAN := 0.7
 const BOOT_LEAN_MAX := 0.7
+## 趴著轉到正對鏡頭時，腿在畫面上最少剩幾成長。
+const LYING_MIN := 0.25
 ## 跨步的那隻腳在前面這一段時間走完，支撐腳才起步。
 const FIRST_STEP := 0.55
 ## 急轉的時間表（格）：煞車的腳第幾格踩下、第幾格推離；另一隻腳第幾格起步、第幾格踩下、第幾格交還給跑步動作。
@@ -137,6 +139,10 @@ var _hand_back := -1
 var _arms: Array[PackedInt32Array] = []
 ## 沒有正面圖時要收窄的頭與軀幹；有圖的角色是空的。
 var _narrowed: Array[Vector2] = []
+
+
+## 趴在地上轉（NE-604）：腿跟著身體一起橫過去，不跨步也不找地面。
+var _lying := false
 
 
 func _init(rig: CharacterRig) -> void:
@@ -266,7 +272,8 @@ func present(delta: float, input: RigInput, kind: StringName, lag := 0.0) -> voi
 	unblended = _starting or _was_applied
 	_root_x = _rig.global_position.x - lag
 	if _starting:
-		_start_clock(input, kind)
+		_lying = _rig.animator.is_lying()
+		_start_clock(input, &"lying" if _lying else kind)
 	if input.dead or input.dashing or input.staggered or input.hurt:
 		finish()
 	if is_active():
@@ -394,7 +401,10 @@ func _project(input: RigInput) -> void:
 		if parent >= 0:
 			var along := flat.origin - _flat[parent].origin
 			at = _shown[parent].origin + Vector2(along.x * _cos[_groups[parent]] - _shift[i] + _shift[parent], along.y)
-		_shown[i] = _turned(flat, _cos[group], at) if _angle[group] > 0.0 else Transform2D(flat.x, flat.y, at)
+		if _angle[group] <= 0.0:
+			_shown[i] = Transform2D(flat.x, flat.y, at)
+		else:
+			_shown[i] = _shortened(flat, _cos[group], at) if _lying and group == Group.HIP else _turned(flat, _cos[group], at)
 	_stretch_arms(input)
 	_tilt_upper(origin)
 	_bend_legs()
@@ -445,6 +455,12 @@ static func _turned(flat: Transform2D, width: float, at: Vector2) -> Transform2D
 	down = down / length if length > 0.001 else Vector2.DOWN
 	var side := 1.0 if width >= 0.0 else -1.0
 	return Transform2D(Vector2(down.y, -down.x) * side, down, at)
+
+
+## 躺平的一塊朝鏡頭轉：在畫面上變短，不會豎起來。
+static func _shortened(flat: Transform2D, width: float, at: Vector2) -> Transform2D:
+	var narrow := Vector2(maxf(absf(width), LYING_MIN) * (1.0 if width >= 0.0 else -1.0), 1.0)
+	return Transform2D(flat.x * narrow, flat.y * narrow, at)
 
 
 ## 手臂朝鏡頭伸的時候在畫面上變短：長度跟著兩個關節在畫面上的距離。
@@ -613,7 +629,7 @@ func _leg_span(i: int) -> float:
 
 
 func _bend_legs() -> void:
-	if _legs.size() != 2 or (_leg_time >= _leg_length and _angle[Group.HIP] <= 0.0 and _lean == 0.0):
+	if _lying or _legs.size() != 2 or (_leg_time >= _leg_length and _angle[Group.HIP] <= 0.0 and _lean == 0.0):
 		return
 	var width := _cos[Group.HIP]
 	for i in 2:

@@ -1,0 +1,6 @@
+{
+ "_說明": "敵人斷腿試玩（NE-604）的清單。foe 是敵人資料的路徑，distance 是站在玩家右邊幾格。場地和霰彈槍重彈試玩同一塊：有箱子、有落差、右邊有牆。",
+ "fights": [
+  {"id": "reclaimer", "name": "回收員：斷一條腿，爬過來抓腳踝", "level": "res://tools/dev_jump/heavy_shot_level.tres", "foe": "res://data/enemies/reclaimer.tres", "distance": 12}
+ ]
+}

@@ -187,6 +187,9 @@
       ]
     }
   },
+  "broken": {
+    "leg": {"stump": "leg_stump", "dropped": "leg_dropped"}
+  },
   "parts": [
     {
       "name": "arm_back_upper",

@@ -22,6 +22,7 @@ var _sprite: Sprite2D
 var _live := false
 var _lies_flat := false
 var _tumbling := false
+var _front_up := false
 var _light_material: ShaderMaterial
 
 
@@ -71,6 +72,7 @@ func setup(texture: Texture2D, source: Transform2D, offset: Vector2, velocity: V
 	set_physics_process(true)
 	_lies_flat = false
 	_tumbling = false
+	_front_up = false
 	_live = true
 	_active += 1
 
@@ -107,12 +109,18 @@ func _physics_process(delta: float) -> void:
 
 
 ## 大片的東西（盾牌）不亂轉：邊掉邊轉到長邊貼地，並且用最低的一角碰地，不沉進地板。tumble_first 是在空中照樣翻滾，碰到地才躺平。
-func lie_flat(tumble_first := false) -> void:
+## front_up 是正面（圖的右邊）朝上：小腿落地時腳跟著地、腳尖朝天。
+func lie_flat(tumble_first := false, front_up := false) -> void:
 	_lies_flat = true
 	_tumbling = tumble_first
+	_front_up = front_up
+	if front_up:
+		_spin = absf(_spin) * signf(angle_difference(rotation, _flat_angle()))
 
 
 func _flat_angle() -> float:
+	if _front_up:
+		return -PI * 0.5
 	var size := _sprite.get_rect().size * scale.abs()
 	var quarter := PI * 0.5 if size.y > size.x else 0.0
 	return quarter + PI * roundf((rotation - quarter) / PI)

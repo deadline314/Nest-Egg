@@ -1108,6 +1108,53 @@ func armor_count() -> int:
 	return _armor.size()
 
 
+## 肢體斷掉（NE-604）：limb 是骨頭名開頭（leg_front、arm_back），斷口與掉下來那截的圖寫在 character.json 的 broken.<leg|arm>。
+## 斷掉的那截落在地上。回傳留在身上的斷口零件；沒有圖就記錄下來、外觀不變，回傳 null。
+func break_limb(limb: StringName, push: Vector2) -> Sprite2D:
+	if turn != null:
+		turn.restore()
+	var skin := RigLibrary.character(skin_id)
+	var entry: Variant = (skin.get("broken", {}) as Dictionary).get(String(limb).get_slice("_", 0), {})
+	var upper := _bones.get(StringName(String(limb) + "_upper")) as Bone2D
+	var lower := _bones.get(StringName(String(limb) + "_lower")) as Bone2D
+	var stump := _broken_sprite(skin, str((entry as Dictionary).get("stump", "")))
+	var dropped := _broken_sprite(skin, str((entry as Dictionary).get("dropped", "")))
+	if upper == null or lower == null or stump == null or dropped == null:
+		push_error("[CharacterRig] %s 的 broken.%s 缺少斷口圖（stump、dropped）或骨頭，%s 的外觀不變" % [skin_id, String(limb).get_slice("_", 0), limb])
+		for sprite: Sprite2D in [stump, dropped]:
+			if sprite != null:
+				sprite.free()
+		return null
+	for part in _parts:
+		var host := _host_bone(part)
+		if host != upper and host != lower and not lower.is_ancestor_of(host):
+			continue
+		if host == upper and part.name == upper.name:
+			stump.z_index = part.z_index
+			stump.self_modulate = part.self_modulate
+		_set_base_part_visible(part, false)
+	stump.name = String(limb) + "_stump"
+	stump.material = _light_material
+	upper.add_child(stump)
+	_parts.append(stump)
+	_part_tints.append(stump.self_modulate.r)
+	var debris := RigDebris.spawn(dropped.texture, lower.global_transform * Transform2D(0.0, dropped.scale, 0.0, Vector2.ZERO), dropped.offset, push, Color(_fill, _fill, _fill), _fill, _light_cap, stump.light_mask)  # 掉到地上就不在身體的遠側，不跟著壓暗
+	dropped.free()
+	if debris != null:
+		debris.lie_flat(true, String(limb).begins_with("leg"))
+		if not Fx.add_world_node(debris):
+			debris.cancel()
+	return stump
+
+
+func _broken_sprite(skin: Dictionary, texture_name: String) -> Sprite2D:
+	var def: Variant = (skin.get("textures", {}) as Dictionary).get(texture_name)
+	if not def is Dictionary:
+		return null
+	var texture := LitTextures.load_texture(RigLibrary.character_dir(skin_id).path_join(str(def.get("file", ""))), Vector2i(RigLibrary.vec2(def.get("size"))))
+	return _make_sprite(texture, null, RigLibrary.vec2(def.get("pivot")), Vector2.ZERO, 0.0, 1.0) if texture != null else null
+
+
 ## 還穿在身上的有幾步（armor_count 是全部幾步）。
 func armor_worn() -> int:
 	return _armor_visible

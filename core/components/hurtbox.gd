@@ -38,6 +38,7 @@ var enabled: bool = true:
 		enabled = value
 		set_deferred(&"monitorable", value)
 
+var _around: Hurtbox  ## 包住每個姿勢的大框，子彈只碰這個
 var _shape: RectangleShape2D
 var _shape_node: CollisionShape2D
 
@@ -99,12 +100,18 @@ func use_outline(shape: BodyOutline, reach: Rect2) -> void:
 	outline = shape
 	for box: Hurtbox in [self] + parts:
 		box.collision_layer = Layers.ENEMY_HURTBOX
-	var around := Hurtbox.new()
-	around.name = "BulletReach"
-	around.main = self
-	add_child(around)
-	around.setup(team, health, reach.size, reach.get_center())
-	around.collision_layer = Layers.ENEMY_BULLET_TARGET
+	_around = Hurtbox.new()
+	_around.name = "BulletReach"
+	_around.main = self
+	add_child(_around)
+	_around.setup(team, health, reach.size, reach.get_center())
+	_around.collision_layer = Layers.ENEMY_BULLET_TARGET
+
+
+## 身體變得比原本長（趴下來爬）時，改變子彈開始細算的範圍。
+func set_reach(reach: Rect2) -> void:
+	if _around != null:
+		_around.resize(reach.size, reach.get_center())
 
 
 ## 長方形的四個角（世界座標）。

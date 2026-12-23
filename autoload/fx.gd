@@ -49,6 +49,7 @@ const BLAST_LIGHT_ENERGY := 2.0
 const BLAST_DUST_SHADE := 0.6
 const DUST_COLOR := Color(0.62, 0.62, 0.64)
 const CLOTH_TEAR_COLOR := Color(0.24, 0.27, 0.32, 0.9)
+const OIL_COLOR := Color(0.055, 0.045, 0.035, 0.95)
 ## 特效的 HDR 亮度上限（同 LightKit.HDR_PEAK_MAX，LightKit.glow 本身就會夾住）：測試（FxUpgradesSuite）會掃描程式裡寫死的倍率，
 ## 並對每個光影設定檢查泛光超出量在預算內。Fx.hdr() 只是讓呼叫端更明白「這裡有上限」。
 const HDR_PEAK_MAX := LightKit.HDR_PEAK_MAX
@@ -413,6 +414,16 @@ func shards(position: Vector2, color: Color, amount := 6, speed := 200.0, life :
 		var c := Color(color.r * 0.55 + 0.1, color.g * 0.55 + 0.1, color.b * 0.55 + 0.12, 1.0)
 		_soft.emit_ex(position, v, life * randf_range(0.7, 1.3), VfxAtlas.Cell.SHARD, size * randf_range(0.6, 1.3), size * 0.5, c,
 				Color(c.r * 0.35, c.g * 0.35, c.b * 0.35, 0.0), 620.0, 0.9, randf() * TAU, randf_range(-14.0, 14.0))
+
+
+## 機器漏油：幾滴深色的油往下掉，不發光。
+func oil(position: Vector2, amount := 4, push := Vector2.ZERO) -> void:
+	if _soft == null:
+		return
+	for i in clampi(particles(amount), 1, 12):
+		var size := randf_range(1.6, 3.0)
+		_soft.emit_ex(position, push * randf_range(0.4, 1.0) + Vector2(randf_range(-22.0, 22.0), randf_range(-50.0, 10.0)), randf_range(0.35, 0.6),
+				VfxAtlas.Cell.PUFF_A, size, size * 0.8, OIL_COLOR, Color(OIL_COLOR, 0.0), 560.0, 0.4, randf() * TAU, 0.0)
 
 
 ## 布料脫落：少量暗色碎布沿角色面向外散開，不使用發光層或整件身體碎片。

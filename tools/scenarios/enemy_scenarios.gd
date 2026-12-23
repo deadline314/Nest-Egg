@@ -128,6 +128,7 @@ const SCENARIOS := {
 	"combat_reel": "res://tools/scenarios/combat_reel_scenario.gd",
 	"field_fights": "res://tools/scenarios/field_fights_scenario.gd",
 	"boss_fights": "res://tools/scenarios/boss_fights_scenario.gd",
+	"broken_legs": "res://tools/scenarios/broken_legs_scenario.gd",
 	"hit_outline": "res://tools/scenarios/hit_outline_scenario.gd",
 	"hit_outline_sheet": "res://tools/scenarios/hit_outline_sheet_scenario.gd",
 	"readiness": "res://tools/scenarios/readiness_scenario.gd",

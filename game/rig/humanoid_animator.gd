@@ -587,7 +587,7 @@ func update(delta: float, input: RigInput) -> void:
 	_forward_kinematics()
 	_feet_placed = false
 	_post_pose(delta, input)
-	var floor_pose := input.on_floor and not input.dead and not input.dashing
+	var floor_pose := input.on_floor and not input.dead and not input.dashing and not is_lying()
 	var ground_idle := bool(_motion["grounding"])
 	# A braced guard uses the same planted targets when still and the normal stance/swing cycle when moving.
 	var can_pin := floor_pose and ground_idle and not input.crouching and _idle_on and not input.staggered \
@@ -2450,6 +2450,16 @@ func _reach_arm(upper: StringName, lower: StringName, hand: StringName, target: 
 	_rig.bone(hand).rotation = hand_angle - lower_global
 
 
+## 趴在地上的動作（def.lying，NE-604）：腿照寫好的角度拖著，不走步態、不把腳放回地面。
+var _action_lying := false
+
+
+## 正在做趴在地上的動作。
+func is_lying() -> bool:
+	return _action_lying and _action_w > 0.0
+
+
+
 ## 空中招（def.air_legs）著地後，寫好的腿姿每秒放掉多少；def.land_kick 是著地那一格給落地吸收彈簧的初速。
 const AIR_LEGS_RELEASE := 14.0
 
@@ -2475,6 +2485,7 @@ func _apply_action(delta: float, input: RigInput, target: Dictionary) -> void:
 	else:
 		_action_skip_ik = bool(def.get("skip_ik", false))
 		_action_air_legs = bool(def.get("air_legs", false))
+		_action_lying = bool(def.get("lying", false))
 		_action_land_kick = float(def.get("land_kick", 0.0))
 		_action_sharpness = clampf(float(def.get("sharpness", POSE_SHARPNESS)), POSE_SHARPNESS, 120.0)
 		_action_weapon_angle = float(def["weapon_angle"]) if def.has("weapon_angle") else NAN
