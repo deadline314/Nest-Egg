@@ -30,6 +30,33 @@ func _run_all() -> void:
 	await _test_dead_player_suppression()
 	await _test_long_text()
 	await _test_framing_bounds()
+	await _test_far_prompt_rests()
+
+
+## 離玩家很遠的提示不每格算，走近時照樣立刻展開（NE-581）。
+func _test_far_prompt_rests() -> void:
+	var stage := Node2D.new()
+	runner.add_child(stage)
+	var walker := Node2D.new()
+	stage.add_child(walker)
+	var asked := [0]
+	var prompt := _spawn_prompt(stage, 2000.0, "{interact} 查看")
+	prompt._player_ref = weakref(walker)
+	prompt.reach_check = func() -> bool:
+		asked[0] += 1
+		return walker.position.x > 1960.0
+	for i in 120:
+		prompt._process(1.0 / 60.0)
+	check(asked[0] > 0 and asked[0] <= 40, "a prompt far from the player only looks up now and then (%d of 120 frames)" % asked[0])
+	var late := 0
+	while walker.position.x <= 2000.0:
+		walker.position.x += 8.0
+		prompt._process(1.0 / 60.0)
+		if walker.position.x > 1960.0 and prompt.display_alpha() <= 0.0:
+			late += 1
+	check(late == 0 and prompt.display_alpha() > 0.0, "it opens on the very frame a fast player comes into reach (%d frames late)" % late)
+	stage.queue_free()
+	await frames(2)
 
 
 ## 全像字幕與看板螢幕（NE-390）：由一條線展開、文字後到、完全顯示時整片到位；「減少動態」直接淡入；看板離開畫面不重畫。

@@ -42,6 +42,9 @@ const REJECT_TIME := 0.4
 const REJECT_HOLD := 0.6
 const REJECT_SHAKE := 2.0
 const REJECT_SWINGS := 3.0
+## 沒有展開、玩家又在範圍外這麼遠（像素）的提示，隔一小段時間才看一次（NE-581）；快走到時已經恢復每格更新。
+const FAR_AWAY := 160.0
+const REST_TIME := Vector2(0.06, 0.12)  ## 秒；取亂數，一張地圖的提示才不會擠在同一格
 
 @export var text: String = "":
 	set(value):
@@ -92,6 +95,7 @@ var _leader_spans: Array[Vector2] = []
 ## keycaps 模式的排版（文字或綁定改變時重算）：每段 {text, x, cap}，x 是相對文字框左緣的起點。
 var _segments: Array[Dictionary] = []
 var _reject_left := 0.0
+var _rest_left := 0.0
 static var _token_regex: RegEx
 ## 兩端淡出用的橫向漸層（左透明、右不透明）；所有提示共用一張。
 static var _wing_texture: GradientTexture2D
@@ -243,7 +247,7 @@ func shown_text() -> String:
 
 ## Hidden for lack of space is still eligible for the next layout pass.
 func layout_requested() -> bool:
-	return enabled and visible and not _presentation_blocked() and not _display_text.is_empty() \
+	return _rest_left <= 0.0 and enabled and visible and not _presentation_blocked() and not _display_text.is_empty() \
 			and ((_alpha > 0.0 and not _interaction_superseded()) or _player_near())
 
 
@@ -290,6 +294,9 @@ func _reject_offset() -> float:
 
 
 func _process(delta: float) -> void:
+	_rest_left -= delta
+	if _rest_left > 0.0 and _reject_left <= 0.0:
+		return
 	if _reject_left > 0.0:
 		_reject_left = maxf(0.0, _reject_left - delta)
 		queue_redraw()
@@ -309,6 +316,8 @@ func _process(delta: float) -> void:
 		PromptLayout.update()
 	else:
 		_nudge_target = Vector2.ZERO
+		if _far_away():
+			_rest_left = randf_range(REST_TIME.x, REST_TIME.y)
 	var target := 1.0 if near and _layout_allowed else 0.0
 	var previous := _alpha
 	var previous_nudge := _nudge
@@ -322,6 +331,11 @@ func _process(delta: float) -> void:
 	if _alpha != previous or _alpha > 0.0 or _nudge != previous_nudge:
 		queue_redraw()
 		_leader.queue_redraw()
+
+
+func _far_away() -> bool:
+	var player := _player_ref.get_ref() as Node2D if _player_ref != null else null
+	return player != null and player.global_position.distance_squared_to(global_position - offset) > pow(radius + FAR_AWAY, 2.0)
 
 
 func _presentation_blocked() -> bool:
