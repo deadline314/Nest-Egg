@@ -98,6 +98,30 @@ class RefineFillTests(unittest.TestCase):
                     self.run_refine(self.fixture("close_fill", (0, 0, 0)), "close_fill", value)
                 self.assertEqual(error.exception.code, 2)
 
+    def test_restage_takes_stage_colours_above_the_cut_only(self):
+        layer = np.zeros((60, 40, 4), np.uint8)
+        layer[5:55, 5:35] = (80, 100, 120, 255)
+        stage = layer.copy()
+        stage[5:55, 5:35, :3] = (10, 20, 30)
+        stage[20:24, 18:22, 3] = 0  # a gap of the stage picture keeps the part's own colour
+        with tempfile.TemporaryDirectory(prefix="restage-") as directory:
+            work = Path(directory)
+            for folder in ("06_parts", "04_stages"):
+                (work / folder).mkdir()
+            Image.fromarray(layer).save(work / "base_rgba.png")
+            Image.fromarray(layer).save(work / "06_parts/leg.png")
+            Image.fromarray(stage).save(work / "04_stages/Q.png")
+            spec_path = work / "spec.json"
+            spec_path.write_text(json.dumps({"parts": {"leg": {}}, "refine": {"restage": [{"parts": ["leg"], "stage": "Q", "until": 40}]}}), encoding="utf-8")
+            with patch.object(sys, "argv", ["refine", "--spec", str(spec_path), "--work", str(work)]), contextlib.redirect_stdout(io.StringIO()):
+                refine_parts.main()
+            with Image.open(work / "07_refined/leg.png") as image:
+                result = np.array(image)
+        np.testing.assert_array_equal(result[:, :, 3], layer[:, :, 3])
+        np.testing.assert_array_equal(result[40:], layer[40:])
+        np.testing.assert_array_equal(result[12, 20, :3], (10, 20, 30))
+        np.testing.assert_array_equal(result[22, 20, :3], (80, 100, 120))
+
 
 if __name__ == "__main__":
     unittest.main()

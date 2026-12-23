@@ -842,6 +842,16 @@
           "armor_chest"
         ]
       }
+    ],
+    "restage": [
+      {
+        "parts": [
+          "pelvis",
+          "leg_upper"
+        ],
+        "stage": "Q",
+        "until": 850
+      }
     ]
   },
   "stages": [

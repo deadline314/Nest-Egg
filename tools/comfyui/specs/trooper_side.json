@@ -842,6 +842,16 @@
         "to": "knee",
         "radius": 77
       }
+    ],
+    "restage": [
+      {
+        "parts": [
+          "pelvis",
+          "leg_upper"
+        ],
+        "stage": "Q",
+        "until": 740
+      }
     ]
   },
   "stages": [

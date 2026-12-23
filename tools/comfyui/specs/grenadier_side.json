@@ -204,7 +204,7 @@
         {
           "name": "leg_front_upper",
           "bone": "leg_front_upper",
-          "z": 3,
+          "z": -1,
           "tint": 1.11
         }
       ],
@@ -770,6 +770,55 @@
         "joint": "hip",
         "to": "knee",
         "radius": 70
+      }
+    ],
+    "restage": [
+      {
+        "parts": [
+          "pelvis",
+          "leg_upper"
+        ],
+        "stage": "Q",
+        "until": 750
+      }
+    ],
+    "claim": [
+      {
+        "part": "pelvis",
+        "stage": "Q",
+        "ignore": [
+          "leg_upper",
+          "hand",
+          "arm_lower",
+          "arm_upper",
+          "armor_forearm"
+        ],
+        "poly": [
+          [
+            300,
+            612
+          ],
+          [
+            532,
+            612
+          ],
+          [
+            532,
+            672
+          ],
+          [
+            430,
+            671
+          ],
+          [
+            330,
+            668
+          ],
+          [
+            300,
+            663
+          ]
+        ]
       }
     ]
   },

@@ -33,6 +33,12 @@ spec["refine"] (every key is optional):
                                                       colours, continued up to the joint: what shows when q swings away from a flat-cut p
   repaint    [{"parts": [...], "group": g, "y": [lo, hi]}] throw away what Qwen painted into the hidden gap of group g inside the y range and
                                                       refill it with a colour ramp from the visible pixels above and below (removes the seams drawn on the thigh)
+  restage    [{"parts": [...], "stage": "Q", "until": y}]  the listed parts keep their outline but take the colours of a stage picture above row
+                                                      y (blended over the last 8 px): a hand that hung in front of the thigh left a smear
+                                                      and cracks on the trousers, the stage without the arm shows whole cloth. Runs after
+                                                      extend and cap_from, so the hidden round ends match too. Choose y where both pictures agree
+             {..., "like": "pelvis", "fade": [y0, y1]}  for a part drawn with another brightness (uses[].tint) than the part it hangs
+                                                      from: as bright as that one down to row y0, its own brightness from row y1 (y1 <= until)
   close_fill {"parts": [...], "radius": N}           close holes cut into a part by something in front of it (the holster behind the hand);
                                                       a list of such entries gives some parts a wider radius (a watch that bit into the hip)
   fill_holes {"parts": [...], "max_area": N}         paint enclosed transparent holes smaller than N px (default 200) from the colours around them:
@@ -342,6 +348,9 @@ def main() -> None:
         new |= closed & ~solid & (s < start + 3 * k_)
         return sample, new, start
 
+    def front_tint(name: str) -> float:
+        return float(max(spec["parts"][name]["uses"], key=lambda u: u.get("z", 0)).get("tint", 1.0))
+
     for e in cfg.get("extend", []):  # a limb part that begins far from its joint (only the cuff of a far forearm was drawn)
         L = layers[e["part"]]
         if e.get("drop_rim"):  # the part's first rows carry the rim of what covered them (a shirt hem's pale edge, lit like a streak once
@@ -360,8 +369,6 @@ def main() -> None:
             L[seen] = layers[other][seen]
             # each part is drawn with its own brightness (uses[].tint; the front use counts, the far copy is hidden behind it):
             # divide it out, or the copied pixels show as a lighter or darker disc
-            def front_tint(name: str) -> float:
-                return float(max(spec["parts"][name]["uses"], key=lambda u: u.get("z", 0)).get("tint", 1.0))
             ratio = front_tint(other) / front_tint(e["part"])
             L[:, :, :3][seen] = np.clip(L[:, :, :3][seen].astype(np.float32) * ratio, 0, 255).astype(np.uint8)
         print(f"  extend {e['part']} to {e['joint']}: +{int(new.sum())} px")
@@ -379,6 +386,19 @@ def main() -> None:
         take = disc & (limb[:, :, 3] > 127) & (L[:, :, 3] <= 127)
         L[take] = limb[take]
         print(f"  cap_from {e['part']} <- {e['from']} at {e['joint']}: +{int(take.sum())} px")
+
+    for e in cfg.get("restage", []):
+        stage = np.array(Image.open(work / "04_stages" / f"{e['stage']}.png").convert("RGBA").resize((W, H)))
+        inner = cv2.erode((stage[:, :, 3] >= 250).astype(np.uint8), ell(3)) > 0  # Qwen's edit leaves a pale rim on the outline
+        weight = np.clip((e["until"] - yy) / 8.0, 0.0, 1.0) * inner
+        for n in e["parts"]:
+            L = layers[n]
+            colour = stage[:, :, :3].astype(np.float32)
+            if "like" in e:  # the part's own brightness (uses[].tint) starts at `fade` instead of at the joint
+                f0, f1 = e["fade"]
+                colour *= np.interp(yy, [f0, f1], [front_tint(e["like"]) / front_tint(n), 1.0])[:, :, None]
+            L[:, :, :3] = np.clip(np.round(L[:, :, :3] * (1.0 - weight[:, :, None]) + colour * weight[:, :, None]), 0, 255).astype(np.uint8)
+            print(f"  restage {n} from {e['stage']}: {int(((weight > 0) & (L[:, :, 3] > 127)).sum())} px")
 
     sm = cfg.get("smooth_alpha")
     for n, L in layers.items():

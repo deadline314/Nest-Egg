@@ -10,7 +10,7 @@
       "file": "parts/pelvis.png",
       "size": [
         258,
-        184
+        185
       ],
       "pivot": [
         99.98,
@@ -213,6 +213,13 @@
       "tint": 1.6
     },
     {
+      "name": "leg_front_upper",
+      "texture": "leg_upper",
+      "bone": "leg_front_upper",
+      "z": -1,
+      "tint": 1.11
+    },
+    {
       "name": "pelvis",
       "texture": "pelvis",
       "bone": "hip",
@@ -230,13 +237,6 @@
       "bone": "chest",
       "z": 2,
       "armor_order": 3
-    },
-    {
-      "name": "leg_front_upper",
-      "texture": "leg_upper",
-      "bone": "leg_front_upper",
-      "z": 3,
-      "tint": 1.11
     },
     {
       "name": "leg_front_lower",

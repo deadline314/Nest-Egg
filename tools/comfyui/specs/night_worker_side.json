@@ -714,6 +714,16 @@
           "torso"
         ]
       }
+    ],
+    "restage": [
+      {
+        "parts": [
+          "pelvis",
+          "leg_upper"
+        ],
+        "stage": "P",
+        "until": 860
+      }
     ]
   },
   "dialog_portrait": {

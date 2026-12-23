@@ -880,6 +880,27 @@
         "to": "knee",
         "radius": 50
       }
+    ],
+    "restage": [
+      {
+        "parts": [
+          "pelvis"
+        ],
+        "stage": "Q",
+        "until": 740
+      },
+      {
+        "parts": [
+          "leg_upper"
+        ],
+        "stage": "Q",
+        "until": 740,
+        "like": "pelvis",
+        "fade": [
+          571,
+          740
+        ]
+      }
     ]
   },
   "stages": [
