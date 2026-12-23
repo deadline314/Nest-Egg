@@ -235,13 +235,12 @@
           "name": "leg_back_upper",
           "bone": "leg_back_upper",
           "z": -5,
-          "tint": 1.5
+          "tint": 0.8
         },
         {
           "name": "leg_front_upper",
           "bone": "leg_front_upper",
-          "z": 3,
-          "tint": 1.5
+          "z": 3
         }
       ],
       "y": [
@@ -260,13 +259,12 @@
           "name": "leg_back_lower",
           "bone": "leg_back_lower",
           "z": -5,
-          "tint": 1.49
+          "tint": 0.8
         },
         {
           "name": "leg_front_lower",
           "bone": "leg_front_lower",
-          "z": 3,
-          "tint": 1.5
+          "z": 3
         }
       ],
       "y": [
@@ -285,13 +283,12 @@
           "name": "foot_back",
           "bone": "foot_back",
           "z": -5,
-          "tint": 1.44
+          "tint": 0.8
         },
         {
           "name": "foot_front",
           "bone": "foot_front",
-          "z": 3,
-          "tint": 1.5
+          "z": 3
         }
       ],
       "pivot": "ankle",
@@ -853,5 +850,6 @@
       "ragged:arm_upper": "肩甲的輪廓",
       "block": "belt armour and ammunition pouches ride the pelvis"
     }
-  }
+  },
+  "whole_limbs": {"body": "U", "leg": {"cut": "body", "add": [[[370, 520], [492, 520], [512, 570], [518, 620], [512, 690], [492, 740], [472, 775], [440, 800], [340, 800], [330, 700], [333, 630], [352, 590]]]}, "arm": {"cut": "P", "add": [[[310, 578], [299, 592], [303, 625], [308, 655], [318, 672], [332, 686], [355, 690], [395, 687], [412, 680], [418, 667], [432, 662], [430, 650], [437, 632], [432, 615], [428, 600], [415, 585], [402, 572], [395, 563], [365, 565], [330, 572]]]}, "scrap": [[[575, 258], [610, 258], [610, 342], [574, 342]], [[573, 425], [610, 425], [610, 508], [573, 508]]]}
 }

@@ -1208,5 +1208,6 @@
       "block": "the belly and the vest hang over the belt",
       "overhang:front": "the belly and the vest hang over the belt"
     }
-  }
+  },
+  "whole_limbs": {"mend": {"torso": {"from": "P", "area": [[212, 166], [428, 166], [428, 486], [212, 486]]}}, "line": 2, "arm": {"cut": "base", "over": "sleeve"}}
 }

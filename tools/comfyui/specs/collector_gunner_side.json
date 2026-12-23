@@ -865,5 +865,6 @@
     "allow": {
       "block": "the jacket's hem hangs over the hip"
     }
-  }
+  },
+  "whole_limbs": {"mend": {"torso": {"from": "P", "area": [[289, 182], [324, 159], [419, 171], [430, 288], [430, 456], [289, 456]]}}, "line": 2, "arm": {"cut": "base", "over": "sleeve"}}
 }

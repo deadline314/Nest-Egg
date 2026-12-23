@@ -87,38 +87,38 @@
     "arm_upper": {
       "file": "parts/arm_upper.png",
       "size": [
-        101,
-        189
+        106,
+        257
       ],
       "pivot": [
-        47.78,
-        -3.96
+        51.32,
+        13.99
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "arm_lower": {
       "file": "parts/arm_lower.png",
       "size": [
-        103,
-        202
+        106,
+        252
       ],
       "pivot": [
-        50.71,
-        9.8
+        51.32,
+        61.04
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "hand": {
       "file": "parts/hand.png",
       "size": [
-        88,
-        68
+        130,
+        69
       ],
       "pivot": [
-        -12.99,
-        33.33
+        29.34,
+        34.78
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "head_half": {
       "file": "parts/head_half.png",
@@ -157,14 +157,14 @@
       "name": "arm_back_lower",
       "texture": "arm_lower",
       "bone": "arm_back_lower",
-      "z": -7,
+      "z": -6,
       "tint": 0.9
     },
     {
       "name": "hand_back",
       "texture": "hand",
       "bone": "hand_back",
-      "z": -6,
+      "z": -7,
       "tint": 0.62
     },
     {
@@ -237,14 +237,14 @@
       "name": "arm_front_lower",
       "texture": "arm_lower",
       "bone": "arm_front_lower",
-      "z": 8,
+      "z": 10,
       "tint": 1.2
     },
     {
       "name": "hand_front",
       "texture": "hand",
       "bone": "hand_front",
-      "z": 10
+      "z": 9
     }
   ]
 }

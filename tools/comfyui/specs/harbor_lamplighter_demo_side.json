@@ -1027,5 +1027,6 @@
       ]
     ]
   },
-  "limb_zone": 0.2
+  "limb_zone": 0.2,
+  "whole_limbs": {"line": 2, "arm": {"cut": "base", "over": "sleeve"}}
 }

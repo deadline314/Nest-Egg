@@ -9,26 +9,26 @@
     "pelvis": {
       "file": "parts/pelvis.png",
       "size": [
-        324,
-        241
+        342,
+        331
       ],
       "pivot": [
-        138.87,
-        130.17
+        144.87,
+        188.17
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "torso": {
       "file": "parts/torso.png",
       "size": [
-        355,
-        366
+        359,
+        386
       ],
       "pivot": [
-        172.78,
+        173.78,
         336.28
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "head": {
       "file": "parts/head.png",
@@ -45,74 +45,74 @@
     "leg_upper": {
       "file": "parts/leg_upper.png",
       "size": [
-        244,
-        319
+        266,
+        397
       ],
       "pivot": [
-        120.2,
-        101.17
+        128.68,
+        126.84
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "leg_lower": {
       "file": "parts/leg_lower.png",
       "size": [
-        184,
-        252
+        198,
+        404
       ],
       "pivot": [
-        102.77,
-        10.37
+        105.23,
+        67.53
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "foot": {
       "file": "parts/foot.png",
       "size": [
-        216,
-        127
+        228,
+        151
       ],
       "pivot": [
-        63.87,
-        45.94
+        68.87,
+        68.94
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "arm_upper": {
       "file": "parts/arm_upper.png",
       "size": [
-        181,
-        257
+        193,
+        315
       ],
       "pivot": [
-        95.54,
-        49.62
+        109.47,
+        53.24
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "arm_lower": {
       "file": "parts/arm_lower.png",
       "size": [
-        130,
-        201
+        152,
+        281
       ],
       "pivot": [
-        71.04,
-        10.57
+        97.59,
+        65.52
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "hand": {
       "file": "parts/hand.png",
       "size": [
-        98,
-        122
+        155,
+        120
       ],
       "pivot": [
-        -13.04,
-        69.78
+        44.32,
+        66.54
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "armor_chest": {
       "file": "parts/armor_chest.png",
@@ -182,7 +182,7 @@
       "name": "hand_back",
       "texture": "hand",
       "bone": "hand_back",
-      "z": -6,
+      "z": -7,
       "tint": 0.62
     },
     {
@@ -213,14 +213,14 @@
       "texture": "leg_lower",
       "bone": "leg_back_lower",
       "z": -5,
-      "tint": 0.79
+      "tint": 0.62
     },
     {
       "name": "foot_back",
       "texture": "foot",
       "bone": "foot_back",
       "z": -5,
-      "tint": 1.47
+      "tint": 0.62
     },
     {
       "name": "armor_knee_back",
@@ -259,15 +259,13 @@
       "name": "leg_front_lower",
       "texture": "leg_lower",
       "bone": "leg_front_lower",
-      "z": 3,
-      "tint": 1.06
+      "z": 3
     },
     {
       "name": "foot_front",
       "texture": "foot",
       "bone": "foot_front",
-      "z": 3,
-      "tint": 1.96
+      "z": 3
     },
     {
       "name": "armor_knee",
@@ -305,14 +303,14 @@
       "name": "armor_forearm",
       "texture": "armor_forearm",
       "bone": "arm_front_lower",
-      "z": 9,
+      "z": 10,
       "armor_order": 2
     },
     {
       "name": "hand_front",
       "texture": "hand",
       "bone": "hand_front",
-      "z": 10
+      "z": 9
     }
   ]
 }

@@ -75,6 +75,8 @@
         "forearm armor guard"
       ]
     },
+    "armor_belt": {"sam": ["armor belt"]},
+    "armor_thigh": {"sam": ["thigh armor plate"]},
     "armor_knee": {
       "sam": [
         "knee armor pad"
@@ -242,7 +244,7 @@
           "name": "foot_back",
           "bone": "foot_back",
           "z": -5,
-          "tint": 0.65
+          "tint": 0.62
         },
         {
           "name": "foot_front",
@@ -311,13 +313,13 @@
         {
           "name": "hand_back",
           "bone": "hand_back",
-          "z": -6,
+          "z": -7,
           "tint": 0.62
         },
         {
           "name": "hand_front",
           "bone": "hand_front",
-          "z": 10
+          "z": 9
         }
       ],
       "pivot": "palm"
@@ -380,8 +382,45 @@
         {
           "name": "armor_forearm",
           "bone": "arm_front_lower",
-          "z": 9,
+          "z": 10,
           "armor_order": 2
+        }
+      ]
+    },
+    "armor_belt": {
+      "group": "armor_belt",
+      "from": "waist",
+      "to": "hip",
+      "mode": "upright",
+      "pivot": "hip",
+      "uses": [
+        {
+          "name": "armor_belt",
+          "bone": "hip",
+          "z": 2,
+          "armor_order": 3
+        }
+      ]
+    },
+    "armor_thigh": {
+      "group": "armor_thigh",
+      "from": "hip",
+      "to": "knee",
+      "mode": "bone",
+      "pivot": "hip",
+      "uses": [
+        {
+          "name": "armor_thigh_back",
+          "bone": "leg_back_upper",
+          "z": -4,
+          "tint": 0.62,
+          "armor_order": 3
+        },
+        {
+          "name": "armor_thigh",
+          "bone": "leg_front_upper",
+          "z": 4,
+          "armor_order": 3
         }
       ]
     },
@@ -920,5 +959,6 @@
       "block": "the armour skirt rides the pelvis",
       "front:knee": "the knee plate is a separate part that covers the knee front"
     }
-  }
+  },
+  "whole_limbs": {"body": "U", "leg": {"cut": "body"}, "arm": {"cut": "P", "add": [[[300, 560], [395, 545], [405, 570], [425, 580], [430, 605], [437, 630], [428, 665], [415, 665], [405, 690], [370, 695], [340, 690], [310, 665], [290, 650], [290, 585]]]}, "neck": [[230, 200], [230, 150], [350, 128], [385, 118], [392, 96], [420, 96], [440, 122], [470, 140], [498, 152], [480, 156], [476, 165], [478, 186], [540, 200]], "plates": {"from": "base", "seed": 602, "parts": {"armor_thigh": {"add": [[[336, 560], [388, 528], [468, 476], [496, 476], [518, 528], [524, 584], [520, 640], [506, 696], [452, 684], [424, 708], [392, 720], [376, 730], [330, 716]]]}, "armor_knee": {"add": [[[316, 764], [384, 768], [420, 816], [470, 828], [468, 848], [452, 896], [416, 968], [400, 1032], [424, 1056], [420, 1080], [364, 1080], [328, 1108], [320, 1072], [308, 1092], [272, 1080], [268, 1056], [284, 1028], [296, 1028], [296, 912], [278, 864], [288, 800]]]}, "armor_belt": {"add": [[[336, 452], [340, 430], [378, 410], [430, 404], [515, 418], [562, 435], [568, 455], [566, 490], [556, 513], [535, 495], [515, 462], [470, 452], [425, 455], [380, 460], [337, 478]]]}}}}
 }

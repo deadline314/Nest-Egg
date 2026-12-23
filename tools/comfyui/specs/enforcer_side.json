@@ -74,6 +74,7 @@
         "forearm armor guard"
       ]
     },
+    "armor_thigh": {"sam": ["thigh armor plate"]},
     "armor_knee": {
       "sam": [
         "knee armor pad"
@@ -216,13 +217,12 @@
           "name": "leg_back_upper",
           "bone": "leg_back_upper",
           "z": -5,
-          "tint": 1.05
+          "tint": 0.8
         },
         {
           "name": "leg_front_upper",
           "bone": "leg_front_upper",
-          "z": 3,
-          "tint": 1.4
+          "z": 3
         }
       ],
       "y": [
@@ -241,13 +241,12 @@
           "name": "leg_back_lower",
           "bone": "leg_back_lower",
           "z": -5,
-          "tint": 1.27
+          "tint": 0.8
         },
         {
           "name": "leg_front_lower",
           "bone": "leg_front_lower",
-          "z": 3,
-          "tint": 1.7
+          "z": 3
         }
       ],
       "y": [
@@ -266,13 +265,12 @@
           "name": "foot_back",
           "bone": "foot_back",
           "z": -5,
-          "tint": 1.26
+          "tint": 0.8
         },
         {
           "name": "foot_front",
           "bone": "foot_front",
-          "z": 3,
-          "tint": 1.68
+          "z": 3
         }
       ],
       "pivot": "ankle",
@@ -429,6 +427,28 @@
         }
       ]
     },
+    "armor_thigh": {
+      "group": "armor_thigh",
+      "from": "hip",
+      "to": "knee",
+      "mode": "bone",
+      "pivot": "hip",
+      "uses": [
+        {
+          "name": "armor_thigh_back",
+          "bone": "leg_back_upper",
+          "z": -4,
+          "tint": 0.62,
+          "armor_order": 3
+        },
+        {
+          "name": "armor_thigh",
+          "bone": "leg_front_upper",
+          "z": 4,
+          "armor_order": 3
+        }
+      ]
+    },
     "armor_knee": {
       "group": "armor_knee",
       "from": "knee",
@@ -441,21 +461,13 @@
           "bone": "leg_back_lower",
           "z": -4,
           "tint": 0.62,
-          "armor_order": 3,
-          "offset": [
-            -1.6,
-            0.0
-          ]
+          "armor_order": 3
         },
         {
           "name": "armor_knee",
           "bone": "leg_front_lower",
           "z": 4,
-          "armor_order": 3,
-          "offset": [
-            -1.6,
-            0.0
-          ]
+          "armor_order": 3
         }
       ]
     }
@@ -833,5 +845,6 @@
       "ragged:leg_upper": "大腿護甲的邊緣",
       "block": "tasset plates hang from the belt in front of the thigh"
     }
-  }
+  },
+  "whole_limbs": {"body": "U", "leg": {"cut": "body"}, "arm": {"cut": "P", "drop": [[[300, 120], [460, 120], [460, 168], [300, 168]]]}, "plates": {"from": "base", "seed": 602, "parts": {"armor_thigh": {"add": [[[336, 592], [464, 560], [500, 572], [518, 612], [514, 672], [488, 736], [480, 756], [388, 790], [330, 782]]]}, "armor_knee": {"drop": [[[300, 1052], [444, 1036], [444, 1160], [284, 1160]]]}}}}
 }

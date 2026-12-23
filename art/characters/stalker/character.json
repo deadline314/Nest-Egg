@@ -9,26 +9,26 @@
     "pelvis": {
       "file": "parts/pelvis.png",
       "size": [
-        171,
-        162
+        170,
+        254
       ],
       "pivot": [
-        110.1,
-        112.58
+        108.1,
+        167.58
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "torso": {
       "file": "parts/torso.png",
       "size": [
-        165,
-        323
+        167,
+        332
       ],
       "pivot": [
-        84.1,
+        85.1,
         294.0
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "head": {
       "file": "parts/head.png",
@@ -46,74 +46,74 @@
     "leg_upper": {
       "file": "parts/leg_upper.png",
       "size": [
-        106,
-        317
+        119,
+        382
       ],
       "pivot": [
-        50.48,
-        44.8
+        61.24,
+        38.32
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "leg_lower": {
       "file": "parts/leg_lower.png",
       "size": [
-        99,
-        285
+        102,
+        396
       ],
       "pivot": [
-        59.61,
-        10.45
+        61.24,
+        84.32
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "foot": {
       "file": "parts/foot.png",
       "size": [
-        158,
-        103
+        162,
+        116
       ],
       "pivot": [
-        38.63,
-        24.13
+        40.63,
+        34.13
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "arm_upper": {
       "file": "parts/arm_upper.png",
       "size": [
-        81,
-        206
+        104,
+        271
       ],
       "pivot": [
-        39.11,
-        12.78
+        55.11,
+        27.91
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "arm_lower": {
       "file": "parts/arm_lower.png",
       "size": [
-        62,
-        204
+        76,
+        254
       ],
       "pivot": [
-        31.03,
-        10.49
+        34.98,
+        60.8
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "hand": {
       "file": "parts/hand.png",
       "size": [
-        90,
-        63
+        113,
+        67
       ],
       "pivot": [
-        1.23,
-        36.82
+        20.62,
+        33.31
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "armor_shoulder": {
       "file": "parts/armor_shoulder.png",
@@ -189,7 +189,7 @@
       "texture": "foot",
       "bone": "foot_back",
       "z": -5,
-      "tint": 0.72
+      "tint": 0.62
     },
     {
       "name": "armor_knee_back",

@@ -822,5 +822,6 @@
     ],
     "out": "art/portraits/ch2_patroller.png",
     "size": 256
-  }
+  },
+  "whole_limbs": {"mend": {"torso": {"drop": [[380, 0], [700, 0], [700, 150], [380, 150]]}, "head": {"from": "base", "inside": false, "area": [[380, 0], [700, 0], [700, 140], [380, 140]]}}, "line": 2, "arm": {"cut": "base", "over": "sleeve"}}
 }

@@ -22,25 +22,25 @@
       "file": "parts/torso.png",
       "size": [
         259,
-        475
+        362
       ],
       "pivot": [
         123.48,
-        449.02
+        334.02
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "head": {
       "file": "parts/head.png",
       "size": [
-        145,
-        119
+        175,
+        167
       ],
       "pivot": [
-        50.49,
-        145.23
+        55.49,
+        193.23
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "leg_upper": {
       "file": "parts/leg_upper.png",
@@ -81,38 +81,38 @@
     "arm_upper": {
       "file": "parts/arm_upper.png",
       "size": [
-        126,
-        231
+        124,
+        277
       ],
       "pivot": [
-        63.62,
-        47.21
+        62.68,
+        46.09
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "arm_lower": {
       "file": "parts/arm_lower.png",
       "size": [
-        110,
-        189
+        119,
+        251
       ],
       "pivot": [
-        53.86,
-        10.36
+        60.07,
+        57.95
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "hand": {
       "file": "parts/hand.png",
       "size": [
-        130,
-        92
+        141,
+        79
       ],
       "pivot": [
-        20.14,
-        46.38
+        33.51,
+        39.05
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     }
   },
   "parts": [
@@ -128,14 +128,14 @@
       "name": "arm_back_lower",
       "texture": "arm_lower",
       "bone": "arm_back_lower",
-      "z": -7,
+      "z": -6,
       "tint": 0.8
     },
     {
       "name": "hand_back",
       "texture": "hand",
       "bone": "hand_back",
-      "z": -6,
+      "z": -7,
       "tint": 0.8
     },
     {
@@ -206,13 +206,13 @@
       "name": "arm_front_lower",
       "texture": "arm_lower",
       "bone": "arm_front_lower",
-      "z": 8
+      "z": 10
     },
     {
       "name": "hand_front",
       "texture": "hand",
       "bone": "hand_front",
-      "z": 10
+      "z": 9
     }
   ]
 }

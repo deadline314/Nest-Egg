@@ -949,5 +949,6 @@
       "ragged:leg_lower": "褲管上緣的布摺",
       "block": "the long coat hangs over the hip"
     }
-  }
+  },
+  "whole_limbs": {"line": 2, "arm": {"cut": "base", "over": "sleeve"}}
 }

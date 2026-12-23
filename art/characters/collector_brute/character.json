@@ -22,13 +22,13 @@
       "file": "parts/torso.png",
       "size": [
         372,
-        407
+        409
       ],
       "pivot": [
         179.0,
         375.0
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "head": {
       "file": "parts/head.png",
@@ -81,38 +81,38 @@
     "arm_upper": {
       "file": "parts/arm_upper.png",
       "size": [
-        170,
-        242
+        160,
+        288
       ],
       "pivot": [
-        78.21,
-        56.17
+        77.44,
+        57.17
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "arm_lower": {
       "file": "parts/arm_lower.png",
       "size": [
-        145,
-        189
+        143,
+        225
       ],
       "pivot": [
-        72.99,
-        12.25
+        73.28,
+        58.03
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "hand": {
       "file": "parts/hand.png",
       "size": [
-        148,
-        105
+        164,
+        106
       ],
       "pivot": [
-        26.62,
-        49.95
+        44.46,
+        52.34
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "hip_trim": {
       "file": "parts/hip_trim.png",
@@ -139,14 +139,14 @@
       "name": "arm_back_lower",
       "texture": "arm_lower",
       "bone": "arm_back_lower",
-      "z": -7,
+      "z": -6,
       "tint": 0.8
     },
     {
       "name": "hand_back",
       "texture": "hand",
       "bone": "hand_back",
-      "z": -6,
+      "z": -7,
       "tint": 0.8
     },
     {
@@ -230,13 +230,13 @@
       "name": "arm_front_lower",
       "texture": "arm_lower",
       "bone": "arm_front_lower",
-      "z": 8
+      "z": 10
     },
     {
       "name": "hand_front",
       "texture": "hand",
       "bone": "hand_front",
-      "z": 10
+      "z": 9
     }
   ]
 }

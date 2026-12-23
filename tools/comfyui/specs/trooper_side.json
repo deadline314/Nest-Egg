@@ -241,13 +241,12 @@
           "name": "foot_back",
           "bone": "foot_back",
           "z": -5,
-          "tint": 1.2
+          "tint": 0.62
         },
         {
           "name": "foot_front",
           "bone": "foot_front",
-          "z": 3,
-          "tint": 1.78
+          "z": 3
         }
       ],
       "pivot": "ankle",
@@ -1063,5 +1062,6 @@
     "allow": {
       "front:knee": "the knee pad is drawn across the thigh and shin pictures"
     }
-  }
+  },
+  "whole_limbs": {"body": "Q", "leg": {"from": "base", "seed": 602}, "arm": {"cut": "P", "add": [[[283, 250], [300, 220], [330, 210], [360, 208], [390, 215], [408, 235], [416, 262], [410, 275], [283, 275]]]}}
 }

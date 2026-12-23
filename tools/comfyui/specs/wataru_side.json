@@ -907,5 +907,6 @@
     "allow": {
       "block": "the jacket's hem hangs over the hip"
     }
-  }
+  },
+  "whole_limbs": {"line": 2, "arm": {"cut": "base", "over": "sleeve"}}
 }

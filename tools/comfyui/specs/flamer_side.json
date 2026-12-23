@@ -227,13 +227,12 @@
           "name": "leg_back_lower",
           "bone": "leg_back_lower",
           "z": -5,
-          "tint": 0.79
+          "tint": 0.62
         },
         {
           "name": "leg_front_lower",
           "bone": "leg_front_lower",
-          "z": 3,
-          "tint": 1.06
+          "z": 3
         }
       ],
       "y": [
@@ -251,13 +250,12 @@
           "name": "foot_back",
           "bone": "foot_back",
           "z": -5,
-          "tint": 1.47
+          "tint": 0.62
         },
         {
           "name": "foot_front",
           "bone": "foot_front",
-          "z": 3,
-          "tint": 1.96
+          "z": 3
         }
       ],
       "pivot": "ankle",
@@ -321,13 +319,13 @@
         {
           "name": "hand_back",
           "bone": "hand_back",
-          "z": -6,
+          "z": -7,
           "tint": 0.62
         },
         {
           "name": "hand_front",
           "bone": "hand_front",
-          "z": 10
+          "z": 9
         }
       ],
       "pivot": "palm"
@@ -386,7 +384,7 @@
         {
           "name": "armor_forearm",
           "bone": "arm_front_lower",
-          "z": 9,
+          "z": 10,
           "armor_order": 2
         }
       ]
@@ -1001,5 +999,6 @@
     "allow": {
       "block": "the padded suit is wider at the hip than at the thigh"
     }
-  }
+  },
+  "whole_limbs": {"body": "Q", "leg": {"cut": "body", "add": [[[300, 560], [520, 560], [528, 610], [518, 650], [503, 690], [498, 745], [490, 800], [470, 845], [320, 845], [300, 760], [270, 700], [250, 620], [260, 560]]]}, "arm": {"cut": "P"}}
 }

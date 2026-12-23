@@ -863,5 +863,6 @@
     "allow": {
       "block": "the hoodie's hem is wider than the legs"
     }
-  }
+  },
+  "whole_limbs": {"line": 2, "arm": {"cut": "base", "add": [[[318, 352], [321, 292], [332, 267], [347, 250], [367, 240], [387, 250], [402, 274], [416, 307], [414, 352]]], "over": "sleeve"}}
 }

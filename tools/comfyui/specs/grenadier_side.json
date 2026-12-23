@@ -199,13 +199,12 @@
           "name": "leg_back_upper",
           "bone": "leg_back_upper",
           "z": -5,
-          "tint": 0.83
+          "tint": 0.62
         },
         {
           "name": "leg_front_upper",
           "bone": "leg_front_upper",
-          "z": -1,
-          "tint": 1.11
+          "z": -1
         }
       ],
       "y": [
@@ -223,13 +222,12 @@
           "name": "leg_back_lower",
           "bone": "leg_back_lower",
           "z": -5,
-          "tint": 0.93
+          "tint": 0.62
         },
         {
           "name": "leg_front_lower",
           "bone": "leg_front_lower",
-          "z": 3,
-          "tint": 1.24
+          "z": 3
         }
       ],
       "y": [864, 1104]
@@ -244,13 +242,12 @@
           "name": "foot_back",
           "bone": "foot_back",
           "z": -5,
-          "tint": 1.6
+          "tint": 0.62
         },
         {
           "name": "foot_front",
           "bone": "foot_front",
-          "z": 3,
-          "tint": 2.0
+          "z": 3
         }
       ],
       "pivot": "ankle",
@@ -987,5 +984,6 @@
       "check_removed_share": "橄欖綠袖子疊在橄欖綠上衣上，顏色比對分不出來；底層圖 Q 已人工看過，手臂與手確實拿掉了"
     }
   },
-  "pinned_masks": true
+  "pinned_masks": true,
+  "whole_limbs": {"rim": 4, "body": "Q", "leg": {"cut": "body", "patch": [[372, 812], [420, 800], [474, 808], [476, 880], [440, 922], [392, 918], [372, 880], [330, 866], [330, 838], [372, 836]], "add": [[[320, 664], [455, 664], [450, 700], [440, 760], [444, 800], [330, 800]]]}, "arm": {"cut": "P"}, "hem": 662}
 }

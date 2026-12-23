@@ -1200,5 +1200,6 @@
       }
     ]
   },
-  "preserve_source_alpha": true
+  "preserve_source_alpha": true,
+  "whole_limbs": {"line": 2, "arm": {"cut": "base", "over": "sleeve"}}
 }

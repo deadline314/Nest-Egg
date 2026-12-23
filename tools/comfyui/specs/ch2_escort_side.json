@@ -847,5 +847,6 @@
       "name": "riot_shield",
       "dir": "art_src/characters/ch2_escort/carry"
     }
-  ]
+  ],
+  "whole_limbs": {"line": 2, "arm": {"cut": "base", "over": "glove"}}
 }

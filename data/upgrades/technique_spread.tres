@@ -10,6 +10,6 @@ localized_names = Dictionary[String, String]({"en": "Heavy Slug", "ja": "重い�
 effect = 4
 optional_purchase = true
 cost = 140
-description = "按住蓄力，放開轟出重彈，把人打飛。"
+description = "按住可以蓄力，放開把人打飛。"
 localized_descriptions = Dictionary[String, String]({"en": "Hold to charge, release to send someone flying.", "ja": "長押しで溜めて、離すと人を吹き飛ばす。"})
 order = 10

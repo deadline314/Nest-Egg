@@ -1086,5 +1086,6 @@
     "allow": {
       "block": "the vest and belt pouches ride the hip"
     }
-  }
+  },
+  "whole_limbs": {"line": 2, "arm": {"cut": "base", "over": "glove", "dim": {"area": [[312, 590], [345, 573], [376, 569], [386, 652], [343, 664]], "by": 1.7}}}
 }

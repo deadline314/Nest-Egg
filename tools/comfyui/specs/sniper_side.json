@@ -201,13 +201,12 @@
           "name": "leg_back_upper",
           "bone": "leg_back_upper",
           "z": -5,
-          "tint": 1.04
+          "tint": 0.8
         },
         {
           "name": "leg_front_upper",
           "bone": "leg_front_upper",
-          "z": 3,
-          "tint": 1.38
+          "z": 3
         }
       ],
       "y": [
@@ -225,13 +224,12 @@
           "name": "leg_back_lower",
           "bone": "leg_back_lower",
           "z": -5,
-          "tint": 1.6
+          "tint": 0.8
         },
         {
           "name": "leg_front_lower",
           "bone": "leg_front_lower",
-          "z": 3,
-          "tint": 2.0
+          "z": 3
         }
       ],
       "y": [823, 1096]
@@ -246,13 +244,12 @@
           "name": "foot_back",
           "bone": "foot_back",
           "z": -5,
-          "tint": 1.46
+          "tint": 0.8
         },
         {
           "name": "foot_front",
           "bone": "foot_front",
-          "z": 3,
-          "tint": 1.95
+          "z": 3
         }
       ],
       "pivot": "ankle",
@@ -968,5 +965,6 @@
     "allow": {
       "front:knee": "the knee pad is a separate part that covers the knee front"
     }
-  }
+  },
+  "whole_limbs": {"body": "Q", "leg": {"cut": "body", "drop": [[[474, 560], [469, 600], [461, 640], [451, 700], [434, 760], [414, 820], [407, 850], [403, 880], [400, 900], [396, 950], [390, 1000], [388, 1050], [400, 1052], [520, 1040], [520, 560]]]}, "arm": {"cut": "P"}}
 }

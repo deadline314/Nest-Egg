@@ -964,5 +964,6 @@
         120
       ]
     ]
-  }
+  },
+  "whole_limbs": {"line": 2, "arm": {"cut": "base", "over": "sleeve"}}
 }

@@ -822,5 +822,6 @@
     ],
     "out": "art/portraits/ch2_greycoat.png",
     "size": 256
-  }
+  },
+  "whole_limbs": {"line": 2, "arm": {"cut": "base", "over": "sleeve"}}
 }

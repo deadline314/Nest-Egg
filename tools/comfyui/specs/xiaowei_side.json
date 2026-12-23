@@ -991,5 +991,6 @@
       "min": -0.1,
       "max": 0.18
     }
-  ]
+  ],
+  "whole_limbs": {"line": 2, "arm": {"cut": "base"}}
 }

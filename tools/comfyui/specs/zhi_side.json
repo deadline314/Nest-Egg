@@ -941,5 +941,6 @@
     "allow": {
       "block": "the cardigan's hem hangs over the hip"
     }
-  }
+  },
+  "whole_limbs": {"mend": {"torso": {"drop": [[300, 60], [388, 60], [390, 150], [378, 185], [350, 196], [300, 196]]}}, "line": 2, "arm": {"cut": "base", "over": "sleeve"}}
 }

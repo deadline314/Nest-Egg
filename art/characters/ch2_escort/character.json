@@ -81,38 +81,38 @@
     "arm_upper": {
       "file": "parts/arm_upper.png",
       "size": [
-        143,
-        240
+        131,
+        280
       ],
       "pivot": [
-        69.04,
-        54.06
+        66.15,
+        48.43
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "arm_lower": {
       "file": "parts/arm_lower.png",
       "size": [
-        101,
-        189
+        105,
+        256
       ],
       "pivot": [
-        48.34,
-        12.05
+        51.28,
+        58.23
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "hand": {
       "file": "parts/hand.png",
       "size": [
-        143,
-        102
+        168,
+        104
       ],
       "pivot": [
-        23.06,
-        57.77
+        49.26,
+        58.19
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "riot_shield": {
       "file": "parts/riot_shield.png",
