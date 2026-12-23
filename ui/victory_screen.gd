@@ -110,6 +110,7 @@ func _ready() -> void:
 	replay.grab_focus.call_deferred()
 	# 鍵盤與手把移動焦點時，在底部顯示同一句說明。
 	FocusHintBar.attach(self, FocusHintBar.Placement.INLINE, buttons)
+	panel.body.add_child(KeyLegend.choices(true))
 	_run_reveal.call_deferred()
 
 

@@ -8,8 +8,8 @@ const LOOK_PANEL := &"panel"
 const LOOK_OPEN := &"open"
 const TITLE_SIZE := 24
 const PADDING := Vector4(14, 10, 14, 10)
-## 疊在別的文字上，暗暈要比世界裡的提示更實。
-const SHADE := 0.96
+## 疊在別的文字與發亮的招牌上，暗暈中間要完全不透。
+const SHADE := 1.0
 
 var body: VBoxContainer
 var look: StringName = LOOK_PANEL

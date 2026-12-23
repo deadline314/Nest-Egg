@@ -39,6 +39,7 @@ func _ready() -> void:
 	panel.body.add_child(retry_button)
 	cancel_button = UiKit.button(copy("取消這次通訊", "今回の通信を取り消す", "Cancel this radio"), cancel_requested.emit)
 	panel.body.add_child(cancel_button)
+	panel.body.add_child(KeyLegend.choices(false))
 	for button: Button in [retry_button, cancel_button]:
 		button.custom_minimum_size.y = 32
 	for property: StringName in [&"focus_neighbor_top", &"focus_neighbor_left", &"focus_previous"]:

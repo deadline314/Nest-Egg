@@ -98,7 +98,7 @@ const COPY := {
 	"controller_tab_hint": ["搖桿死區、反轉和震動。", "照準の遊び・反転・振動。", "Aim deadzone, inversion and vibration."],
 	"hold": ["按住與連按", "長押しと先行入力", "Hold and queue"],
 	"aim_deadzone": ["瞄準死區", "照準のデッドゾーン", "Aim deadzone"],
-	"aim_deadzone_hint": ["右搖桿沒推卻自己跑，就調大。", "右スティックのわずかなずれを無視します。", "Ignore small movements near the right stick’s center."],
+	"aim_deadzone_hint": ["右搖桿沒推卻自己跑，就調大。", "右スティックのわずかなずれを無視します。", "Ignore small movements near the right stick's center."],
 	"invert": ["瞄準上下反轉", "上下の照準反転", "Invert vertical aim"],
 	"invert_hint": ["右搖桿的上下反過來。", "右スティックで照準する上下方向を反転します。", "Reverse vertical aiming on the right stick."],
 	"vibration": ["震動強度", "振動の強さ", "Vibration"],

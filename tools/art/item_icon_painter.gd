@@ -14,6 +14,11 @@ const GOLD := Color("f6c64f")
 const GOLD_DARK := Color("b9842a")
 const INK := Color("2a2622")
 const CYAN := Color("35e0ff")
+## 只出現在選單裡的圖示用介面的綠（data/ui/ui_style.json 的 accent、muted、line、panel）。
+const UI_ACCENT := Color("a8ffc8")
+const UI_MUTED := Color("94b8a4")
+const UI_LINE := Color("5f9477")
+const UI_DARK := Color("04140b")
 const CYAN_DARK := Color("0f7f99")
 const MAGENTA := Color("ff2e88")
 
@@ -292,7 +297,7 @@ static func _recording(c: PixelCanvas) -> void:
 	c.px(24, 10, MAGENTA)
 
 
-## 電磁脈衝：中心一顆晶體，向外擴散的青色同心圓弧與閃電。
+## 電磁脈衝：中心一顆晶體，向外擴散的同心圓弧與閃電。
 static func _ability_emp(c: PixelCanvas) -> void:
 	for r in [13.0, 9.0]:
 		for deg in range(0, 360, 4):
@@ -301,21 +306,21 @@ static func _ability_emp(c: PixelCanvas) -> void:
 			var y: float = 16.0 + sin(a) * r
 			# 弧上留缺口，像在擴散。
 			if (deg / 40) % 3 != 0:
-				c.px(int(x), int(y), CYAN if r > 10.0 else Color("9ff3ff"))
-	c.circle(16.0, 16.0, 4.5, CYAN_DARK)
-	c.circle(16.0, 16.0, 3.2, CYAN)
-	c.polygon(PackedVector2Array([Vector2(17, 11), Vector2(13, 17), Vector2(16, 17), Vector2(15, 22), Vector2(20, 15), Vector2(17, 15)]), Color("fff8c0"))
+				c.px(int(x), int(y), UI_ACCENT if r > 10.0 else UI_MUTED)
+	c.circle(16.0, 16.0, 4.5, UI_LINE)
+	c.circle(16.0, 16.0, 3.2, UI_ACCENT)
+	c.polygon(PackedVector2Array([Vector2(17, 11), Vector2(13, 17), Vector2(16, 17), Vector2(15, 22), Vector2(20, 15), Vector2(17, 15)]), UI_DARK)
 
 
-## 超頻：洋紅色的齒輪加上向右的速度線。
+## 超頻：齒輪加上向右的速度線。
 static func _ability_overclock(c: PixelCanvas) -> void:
-	c.circle(15.0, 16.0, 9.5, Color("7a1a45"))
-	c.circle(15.0, 16.0, 7.5, MAGENTA)
-	c.circle(15.0, 16.0, 3.5, Color("1d1018"))
+	c.circle(15.0, 16.0, 9.5, UI_LINE)
+	c.circle(15.0, 16.0, 7.5, UI_ACCENT)
+	c.circle(15.0, 16.0, 3.5, UI_DARK)
 	for i in 8:
 		var a := TAU * i / 8.0
 		var tooth := Vector2(15.0, 16.0) + Vector2(cos(a), sin(a)) * 10.5
-		c.rect(int(tooth.x) - 1, int(tooth.y) - 1, 3, 3, MAGENTA)
+		c.rect(int(tooth.x) - 1, int(tooth.y) - 1, 3, 3, UI_ACCENT)
 	for i in 3:
-		c.line(Vector2i(2, 10 + i * 6), Vector2i(8 - i, 10 + i * 6), Color("ffb0d4"))
-	c.px(15, 16, Color("ffd0e4"))
+		c.line(Vector2i(2, 10 + i * 6), Vector2i(8 - i, 10 + i * 6), UI_MUTED)
+	c.px(15, 16, UI_ACCENT)

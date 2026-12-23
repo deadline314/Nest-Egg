@@ -42,10 +42,13 @@ func _ready() -> void:
 	panel.body.add_child(resume_button)
 	for direction in [&"focus_neighbor_left", &"focus_neighbor_right", &"focus_neighbor_top", &"focus_neighbor_bottom", &"focus_next", &"focus_previous"]:
 		resume_button.set(direction, resume_button.get_path())
-	_legend = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_CENTER)
+	_legend = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"muted"))
 	_legend.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_legend.draw.connect(KeyLegend.draw_key.bind(_legend, &"ui_accept"))
-	panel.body.add_child(_legend)
+	KeyLegend.attach_key(_legend, &"ui_accept")
+	var inset := MarginContainer.new()
+	inset.add_theme_constant_override(&"margin_left", 9)  # 反白塊比字寬，往右讓，和上面的字對齊
+	inset.add_child(_legend)
+	panel.body.add_child(inset)
 	InputBindings.bindings_changed.connect(_refresh_legend)
 	InputBindings.device_changed.connect(_on_device_changed)
 	_refresh_legend()
@@ -70,7 +73,7 @@ func _refresh_legend() -> void:
 		var pad := InputBindings.joy_label(&"ui_accept")
 		_legend.text = copy("%s 或 %s 繼續", "%s または %s で再開", "%s or %s to continue") % [pad, keyboard]
 	else:
-		_legend.text = copy("按 %s 繼續", "%s で再開", "%s to continue") % keyboard
+		_legend.text = copy("%s 繼續", "%s で再開", "%s Continue") % keyboard
 
 
 func _on_device_changed(_gamepad: bool, _device: int) -> void:

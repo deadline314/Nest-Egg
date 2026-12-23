@@ -55,13 +55,14 @@ static func _buttons(t: Theme) -> void:
 
 static func _tabs(t: Theme) -> void:
 	var accent := UiStyle.color(&"accent")
-	t.set_stylebox(&"tab_selected", &"TabContainer", UiStyle.block(accent, ROW_PADDING))
+	# 和任務、地圖、圖鑑的分頁同一種：目前這一頁是亮綠字加底線，反白只留給焦點。
+	t.set_stylebox(&"tab_selected", &"TabContainer", UiStyle.line_box(ROW_PADDING, SIDE_BOTTOM, 1.0))
 	t.set_stylebox(&"tab_unselected", &"TabContainer", UiStyle.empty_box(ROW_PADDING))
 	t.set_stylebox(&"tab_hovered", &"TabContainer", UiStyle.line_box(ROW_PADDING, SIDE_BOTTOM, 1.0))
-	t.set_stylebox(&"tab_focus", &"TabContainer", UiStyle.line_box(ROW_PADDING, SIDE_BOTTOM, 1.0))
+	t.set_stylebox(&"tab_focus", &"TabContainer", UiStyle.empty_box(ROW_PADDING))
 	t.set_stylebox(&"panel", &"TabContainer", UiStyle.line_box(Vector4(12, 10, 12, 10)))
 	t.set_font(&"font", &"TabContainer", UiStyle.inverse_font())  # 分頁只有一種字型，跟著反白的那一個
-	t.set_color(&"font_selected_color", &"TabContainer", UiStyle.color(&"panel"))
+	t.set_color(&"font_selected_color", &"TabContainer", accent)
 	t.set_color(&"font_unselected_color", &"TabContainer", UiStyle.color(&"muted"))
 	t.set_color(&"font_hovered_color", &"TabContainer", UiStyle.color(&"ink"))
 

@@ -108,7 +108,7 @@ const TEXT := {
 	&"story_transcript_help": ["看這段錄音說了什麼", "録音の文字起こしを読む", "Read the transcript of this recording"],
 	&"story_readonly": ["劇情道具只能看，不會用掉", "閲覧のみ。アイテムは残ります", "View this key item without using it"],
 	&"status": ["狀態", "状態", "Status"],
-	&"status_help": ["看凜的狀態和這次玩的紀錄", "リンの状態と今回の記録を確認する", "View Rin’s status and run statistics"],
+	&"status_help": ["看凜的狀態和這次玩的紀錄", "リンの状態と今回の記録を確認する", "View Rin's status and run statistics"],
 	&"pawn": ["典當", "質入れ", "Pawn"],
 	&"pawn_help": ["拿補給換錢，之後加利息贖回來（你有 ¥%d，當票 %d／%d）", "補給品を質に入れ、利息を払って買い戻す（残高 ¥%d、質札 %d／%d）", "Pawn or redeem supplies with interest (¥%d, %d/%d tickets)"],
 	&"stock": ["補給", "補給", "Stock"],

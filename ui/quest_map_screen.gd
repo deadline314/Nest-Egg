@@ -543,7 +543,7 @@ func _select(id: String, focus_details := false) -> void:
 	if data != null:
 		var jump_text := _text(["前往%s的地圖" % data.display_name_for(_display_language), "地図を開く", "Open map"])
 		var jump := UiKit.button(jump_text, _jump_to_map.bind(location["level"]),
-			_text(["查看選中任務的目的地。", "選んだクエストの目的地を地図で確認します。", "Open the selected quest’s destination on the map."]))
+			_text(["查看選中任務的目的地。", "選んだクエストの目的地を地図で確認します。", "Open the selected quest's destination on the map."]))
 		jump.set_meta(&"nav_key", "action:destination")
 		FlatStyle.chip(jump)
 		_actions.add_child(jump)

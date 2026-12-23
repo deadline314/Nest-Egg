@@ -51,6 +51,7 @@ func _ready() -> void:
 	var overwrite := UiKit.button(_text("replace"), _confirm, _text("replace_hint"))
 	overwrite.custom_minimum_size = Vector2(170, 32)
 	row.add_child(overwrite)
+	content.add_child(KeyLegend.choices(true, true))
 	cancel_button.grab_focus.call_deferred()
 
 

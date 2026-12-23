@@ -174,7 +174,12 @@ static func _radio_identity_after_authored_reading(suite: TestSuite) -> void:
 	level.player.velocity = Vector2.ZERO
 	var resume_before := _header_resume_state(level)
 	await suite.runner.get_tree().create_timer(CinematicFraming.CHECK_INTERVAL + CinematicFraming.EASE_SECONDS + 0.1).timeout
-	level.hud._process(0.0)
+	# 機器忙時計時器會比黑邊先到；再等到黑邊真的收完，最多 120 格。
+	for frame in 120:
+		level.hud._process(0.0)
+		if level.hud._framing_edge_root.visible:
+			break
+		await suite.frames(1)
 	if Story.is_cinematic_active() or GameplayLock.is_locked() or Story.framing.selected_target() != null or not level.hud._framing_edge_root.visible:
 		print("HEADER_RESTORE_STATE ", JSON.stringify({"before": resume_before, "after": _header_resume_state(level)}))
 	suite.check(not Story.is_cinematic_active() and not GameplayLock.is_locked() and Story.framing.selected_target() == null and level.hud._framing_edge_root.visible, "leaving actual object reading and cinematic preview range restores the gameplay header")

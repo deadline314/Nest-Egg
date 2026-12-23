@@ -35,6 +35,21 @@ func _init(initial := "") -> void:
 	template = initial
 
 
+const CHOICES := [
+	"{ui_left}/{ui_right} 選擇　{ui_accept} 確認　{ui_cancel} 返回",
+	"{ui_left}/{ui_right} 選択　{ui_accept} 決定　{ui_cancel} 戻る",
+	"{ui_left}/{ui_right} Move   {ui_accept} Select   {ui_cancel} Back",
+]
+
+
+## 只有兩三個選擇的畫面（倒下、結算、存檔問題）共用的一列：方向鍵選擇、確認，能取消時再加返回。
+static func choices(sideways: bool, can_cancel := false) -> KeyLegend:
+	var line: String = CHOICES[maxi(0, StoryLocale.LANGUAGES.find(Story.language))]
+	if not can_cancel:
+		line = line.left(line.find("{ui_cancel}")).strip_edges()
+	return KeyLegend.new(line if sideways else line.replace("{ui_left}/{ui_right}", "{ui_up}/{ui_down}"))
+
+
 func _ready() -> void:
 	InputBindings.bindings_changed.connect(_rebuild)
 	InputBindings.device_changed.connect(_on_device_changed)
@@ -49,8 +64,13 @@ func _on_device_changed(_gamepad: bool, _device: int) -> void:
 func items() -> Array[PackedStringArray]:
 	var result: Array[PackedStringArray] = []
 	for item in _raw_items():
-		result.append(PackedStringArray([InputBindings.format(item[0].trim_prefix(DIM_MARK)), item[1]]))
+		result.append(PackedStringArray([_key_text(item[0]), item[1]]))
 	return result
+
+
+## 按鍵塊裡的字。寫法只有一種：兩個箭頭緊接（↑↓、←→），其他兩個鍵用半形斜線隔開（Q/E）。
+static func _key_text(raw: String) -> String:
+	return InputBindings.format(raw.trim_prefix(DIM_MARK)).replace("／", "/").replace("↑/↓", "↑↓").replace("←/→", "←→")
 
 
 ## 範本原文拆成「按鍵範本、動詞」（按鍵還是 {動作} 寫法）。
@@ -92,7 +112,7 @@ func _rebuild() -> void:
 		item.add_theme_constant_override(&"separation", get_theme_constant(&"separation"))
 		item.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var dimmed := raw[0].begins_with(DIM_MARK)
-		item.add_child(Keycap.node(InputBindings.format(raw[0].trim_prefix(DIM_MARK))))
+		item.add_child(Keycap.node(_key_text(raw[0])))
 		if not raw[1].is_empty():
 			var verb := UiKit.label(raw[1], UiKit.FS_CAPTION, UiStyle.color(&"muted"))
 			verb.custom_minimum_size.x = 0

@@ -39,6 +39,7 @@ func _ready() -> void:
 	cancel_button = UiKit.button(_copy("留在這一區", "現在のエリアに留まる", "Stay in this area"), cancel_requested.emit)
 	cancel_button.visible = can_stay
 	panel.body.add_child(cancel_button)
+	panel.body.add_child(KeyLegend.choices(false))
 	for button: Button in [retry_button, cancel_button]:
 		button.custom_minimum_size.y = 32
 	for key: StringName in [&"focus_neighbor_top", &"focus_neighbor_bottom", &"focus_neighbor_left", &"focus_neighbor_right", &"focus_next", &"focus_previous"]:

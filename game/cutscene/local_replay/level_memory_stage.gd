@@ -115,7 +115,7 @@ func mark(point: Vector2) -> void:
 		_marker = Polygon2D.new()
 		_marker.name = "MemoryWaypoint"
 		_marker.polygon = PackedVector2Array([Vector2(-4, -2), Vector2(0, 3), Vector2(4, -2)])
-		_marker.color = Color("ffe0a6")
+		_marker.color = UiStyle.color(&"accent")
 		_marker.z_index = WorldLayers.PROPS + 1
 		add_child(_marker)
 	_marker.visible = point.is_finite()

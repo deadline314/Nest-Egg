@@ -125,6 +125,9 @@ func _ready() -> void:
 	column.add_child(hint_slot)
 	FocusHintBar.attach(root, FocusHintBar.Placement.INLINE, hint_slot)
 	_hint_slot = hint_slot
+	var legend := KeyLegend.choices(true)
+	legend.alignment = BoxContainer.ALIGNMENT_CENTER
+	column.add_child(legend)
 
 	# Recompute only after geometry or content changes, preserving space outside the file.
 	var fit := _fit_file_height.bind(center, recovery, file)
