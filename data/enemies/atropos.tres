@@ -3,12 +3,15 @@
 [ext_resource type="Script" path="res://data/scripts/enemy_data.gd" id="1"]
 [ext_resource type="Script" path="res://game/enemies/atropos_boss.gd" id="2"]
 [ext_resource type="Resource" path="res://data/projectiles/atropos_burst.tres" id="3"]
+[ext_resource type="Script" path="res://data/scripts/projectile_spec.gd" id="4_spec"]
+[ext_resource type="Resource" path="res://data/projectiles/mortar_shell.tres" id="5_drop"]
 
 [resource]
 script = ExtResource("1")
 id = &"atropos"
 behavior = ExtResource("2")
 projectile = ExtResource("3")
+extra_projectiles = Array[ExtResource("4_spec")]([ExtResource("5_drop")])
 display_name = "清理隊隊長　裁"
 localized_names = Dictionary[String, String]({"en": "Cleanup Captain Atropos", "ja": "清掃隊長 裁"})
 attack_category = &"melee"

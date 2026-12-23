@@ -4,6 +4,7 @@
   "rig": "res://art/rigs/janus.json",
   "texture_scale": 0.05,
   "scale": 1.0,
+  "light_cap_scale": 0.625,
   "eye_states": {
     "part": "head",
     "half_texture": "head_half",

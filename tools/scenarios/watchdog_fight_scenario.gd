@@ -98,6 +98,7 @@ func run() -> void:
 	_release_all()
 	AimInput.set_virtual_gamepad(player, false)
 	var won := not is_instance_valid(_dog) or _dog.is_dying()
+	await wait(3.0)  # 錄影要看得到牠倒下
 	print("WATCHDOG_FIGHT weapon=%s%s difficulty=%s result=%s time=%.1fs damage_taken=%d hits=%d deaths_equiv=%d yanks=%d back_hits=%d blocked_shots=%d" % [
 			player.loadout.active_weapon().id, "+" if _upgraded else "",
 			GameState.difficulty.id, "win" if won else "timeout", _elapsed, _damage_taken, _hits_taken, _damage_taken / maxi(1, max_hp),

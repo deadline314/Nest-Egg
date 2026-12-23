@@ -23,6 +23,7 @@ telegraph_time = 0.65
 ability_speed = 230.0
 ability_time = 0.95
 ability_damage = 2
+armor_states = PackedStringArray("windup", "leap", "grab_windup", "grab")
 behavior_params = {"grab_range": 52.0, "grab_reach": 46.0, "grab_height": 64.0, "grab_telegraph": 0.7, "grab_damage": 2, "grab_cooldown": 2.2, "grab_pull_speed": 240.0, "grab_hold": 0.4, "grab_shove": [260.0, -120.0], "grab_source": "ch1_inspector_grab"}
 knockback_scale = 0.2
 hurt_parts = Array[Dictionary]([{"id": "head", "bone": "head", "offset": Vector2(0, -4), "size": Vector2(9, 10), "mult": 1.5}])

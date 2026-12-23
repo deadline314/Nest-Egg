@@ -26,6 +26,10 @@ const POUNCE_MAX_SPEED := 260.0
 const POUNCE_MIN_AIR := 0.2
 const MISSILE_SOURCE := &"boss_missile"
 const MISSILE_COLOR := Color(1.0, 0.45, 0.2)
+## 標記轟炸看得到東西掉下來：從多高落下（像素）；先落地的那種每隔多久閃一下（秒，越接近爆炸越快）。
+const DROP_HEIGHT := 190.0
+const DROP_BLINK := 0.3
+const ProjectileArt := preload("res://game/projectiles/projectile_art.gd")
 ## 每個頭目共用的回饋（沒有說話者，NE-485 故事線的講法）。
 const OPEN_POWER_TEXT: Dictionary[String, String] = {
 	"ja": "背中の電源が見えた。",
@@ -45,6 +49,9 @@ const SLAM_MAX_TIME := 0.6
 const SLAM_STOP_GAP := 12.0
 ## 有倒地姿勢的頭目：倒下多久之後才開始小爆炸。
 const DEATH_COLLAPSE := 0.6
+## 倒下的機體留在原地多久、之後花多久淡掉（秒）。
+const WRECK_REST := 3.0
+const WRECK_FADE := 0.8
 ## 衝向地點：最長時間（撞牆或到不了就停）。
 const RUSH_MAX_TIME := 1.6
 
@@ -297,12 +304,14 @@ func _idle_tick(delta: float) -> void:
 	_face_target()
 	var target := _target()
 	if _retreat_left > 0.0:
-		# 被扯回後退回狗屋喘口氣，這段時間不出招。
+		# 被扯回後退回狗屋喘口氣，這段時間不出招；拴著時冷卻照算，不再從頭等一次（NE-595：以前倒地之後還要空站三秒）。
+		# 鍊子斷了以後牠一路貼著人撞，喘息照舊從頭算，不然這一段會太難。
+		if not is_leashed():
+			fsm.time_in_state = 0.0
 		_retreat_left -= delta
 		var back := _anchor.x - global_position.x
 		var speed := data.move_speed * IDLE_SPEED_SCALE * _speed()
 		velocity.x = move_toward(velocity.x, signf(back) * speed * 1.6 if absf(back) > HOME_TOLERANCE else 0.0, IDLE_ACCEL * delta)
-		fsm.time_in_state = 0.0
 		return
 	var desired := _leash_velocity(_idle_speed(target))  # 先算完再寫 velocity.x：子類別可能在裡面起跳，寫在同一行會把 velocity.y 蓋回去
 	velocity.x = move_toward(velocity.x, desired, IDLE_ACCEL * delta)
@@ -1234,7 +1243,8 @@ func _play_death() -> void:
 
 
 func _death_blast() -> void:
-	var offset := Vector2(randf_range(-1.0, 1.0) * data.body_size.x * 0.6, -randf() * data.body_size.y)
+	var tall := 0.45 if pattern != null and pattern.state_poses.has(&"dying") else 1.0  # 已經趴平的炸在機體上，不炸在半空
+	var offset := Vector2(randf_range(-1.0, 1.0) * data.body_size.x * 0.6, -randf() * data.body_size.y * tall)
 	Fx.explosion(global_position + offset, 22.0, 0, Combat.Team.PLAYER, &"", Palette.WARNING)
 
 
@@ -1256,7 +1266,20 @@ func _finish_death() -> void:
 		var message := pattern.unlock_message_for(Story.language)
 		if not message.is_empty():
 			EventBus.toast_requested.emit(message)
-	queue_free()
+	if pattern.state_poses.has(&"dying"):
+		_leave_wreck()
+	else:
+		queue_free()
+
+
+## 有倒下姿勢的頭目不會炸完就瞬間不見：機體趴在原地冒煙，過一會才淡掉（NE-595）。
+func _leave_wreck() -> void:
+	var tween := create_tween()
+	for i in 3:
+		tween.tween_callback(func() -> void: Fx.smoke(_center(), 5, data.body_size.x * 0.4))
+		tween.tween_interval(WRECK_REST / 3.0)
+	tween.tween_property(self, "modulate:a", 0.0, WRECK_FADE)
+	tween.tween_callback(queue_free)
 
 
 # ---------------------------------------------------------------------------
@@ -1321,7 +1344,34 @@ func _draw_overlay() -> void:
 		_draw_leash(true)  # 繃斷前：鍊子拉直發亮
 	elif pattern.leash_length > 0.0:
 		_draw_chain_stub()
+	_draw_drops()
 	_draw_custom()
+
+
+## 標記轟炸的彈體（資料 params.drop：投射物的 id、預兆進行到幾成開始落、幾成落地）：
+## 先落地的躺在地上越閃越快，最後才落地的一碰地就爆。只有畫面，傷害仍在預兆結束時。
+func _draw_drops() -> void:
+	var drop: Variant = _params().get("drop", [])
+	if _marks.is_empty() or not fsm.is_in(&"windup") or not drop is Array or (drop as Array).size() != 3:
+		return
+	var spec := _projectile(str(drop[0]))
+	if spec == null:
+		return
+	var t := _windup_amount()
+	for i in _marks.size():
+		# 一顆接一顆，同一輪的最後一顆仍在期限內落地。
+		var late := 0.25 * float(i) / float(_marks.size()) * (float(drop[2]) - float(drop[1]))
+		var fall := clampf(inverse_lerp(float(drop[1]) + late, float(drop[2]) - 0.25 * (float(drop[2]) - float(drop[1])) + late, t), 0.0, 1.0)
+		if fall <= 0.0:
+			continue
+		var at := _marks[i] + Vector2(0.0, -spec.radius - DROP_HEIGHT * (1.0 - fall * fall))
+		draw_set_transform(to_local(at), PI * 0.5 if fall < 1.0 else 0.35 * (i % 3 - 1), Vector2.ONE)
+		ProjectileArt.paint(self, spec, spec.color, Combat.Team.ENEMY, 24.0 if fall < 1.0 else 0.0)
+		draw_set_transform(Vector2.ZERO)
+		if fall >= 1.0:
+			var period := DROP_BLINK * lerpf(1.0, 0.35, t)
+			var lit := 0.75 if Settings.get_reduce_flashes() else 1.0 - fmod(fsm.time_in_state, period) / period
+			telegraph_fx().charge(at + Vector2(0.0, -spec.radius), lit, Palette.DANGER, 7.0)
 
 
 ## 鍊子：從錨點（狗屋）到脖子；鬆的時候下垂、拉直時發亮。地上的黃黑警示線標出鍊子的盡頭。
@@ -1365,7 +1415,8 @@ func _tick_stake(delta: float) -> void:
 ## 鍊斷之後：項圈上垂著一小截斷鍊（提醒牠已經不受地盤限制）。
 func _draw_chain_stub() -> void:
 	var start := to_local(_chain_end())
-	GearArt.draw_chain(self, start, start + Vector2(-facing * 4.0, CHAIN_STUB))
+	var below := maxf(0.0, start.y + CHAIN_STUB + 1.0)  # 趴下時垂不下去的那一段攤在地上
+	GearArt.draw_chain(self, start, start + Vector2(-facing * (4.0 + below), CHAIN_STUB - below))
 
 
 ## 鍊子盡頭的地面標記：地上一段黃黑相間的警示帶，加一根短樁（往地盤外側延伸，玩家站在帶子外面就安全）。

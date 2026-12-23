@@ -25,6 +25,7 @@ func run() -> void:
 	await _test_visible_heads_are_hittable()
 	await _test_atropos_head_shot()
 	await _test_atropos_overreach()
+	_test_drop_data()
 	await _test_atropos_swept()
 	await _test_watchdog_head_shot()
 	await _test_core_hit_along_path()
@@ -487,6 +488,23 @@ func _test_atropos_head_shot() -> void:
 
 
 ## 裁（NE-557）：突刺撲空會往前踉蹌、失衡約一秒，胸口的弱點這段時間打開（傷害加倍）；突刺打中玩家就照常收招。
+## 標記轟炸要看得到東西掉下來（NE-595）：彈體登記在那個敵人的清單裡、時間在預兆之內；連段接的招存在，裁的第二輪真的接得到。
+func _test_drop_data() -> void:
+	for path: String in [ATROPOS_PATH, "res://data/enemies/watchdog.tres"]:
+		var enemy := load(path) as EnemyData
+		var pattern := BossPattern.load_for(enemy.id)
+		for id: StringName in pattern.moves:
+			var move: Dictionary = pattern.moves[id]
+			var params: Dictionary = move.get("params", {})
+			check(not params.has("next") or pattern.moves.has(StringName(str(params["next"]))), "%s/%s chains into a move that exists" % [enemy.id, id])
+			if str(move["kind"]) != "missiles":
+				continue
+			var drop: Array = params.get("drop", [])
+			check(drop.size() == 3 and enemy.find_projectile(StringName(str(drop[0]))) != null and 0.0 <= float(drop[1]) and float(drop[1]) < float(drop[2]) and float(drop[2]) <= 1.0,
+					"%s/%s shows what is falling: %s" % [enemy.id, id, drop])
+	check(str(BossPattern.load_for(&"atropos").moves[&"mark_double"]["params"].get("next", "")) == "mark_again", "the double mark really drops a second round, as the hint says")
+
+
 func _test_atropos_overreach() -> void:
 	await open_level(10.0)
 	var boss := spawn(ATROPOS_PATH, 45.0) as PatternBoss

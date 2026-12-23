@@ -21,11 +21,15 @@ const HOLD_CLOSE := 24.0
 const SHOVE_TIME := 0.22
 ## 預兆最後這段比例不再轉向。
 const GRAB_LOCK := 0.6
+## 被打到失衡之後：站穩這麼久就還手，不再等整段收招與冷卻。
+const RETORT_TIME := 0.25
 
 var _grab_cooldown := 0.0
 var _held: Player
 ## 要推開的人：離開 grab_hold 時會先放手（_release），推開那一下另外記著。
 var _shove_target: Player
+## 這次收招是被打退的，不是自己出完招。
+var _retort := false
 
 
 func _setup_states() -> void:
@@ -46,6 +50,9 @@ func _exit_tree() -> void:
 
 
 func _on_stunned() -> void:
+	_retort = true
+	_cooldown = 0.0
+	_grab_cooldown = 0.0
 	if fsm.is_in(&"grab_windup") or fsm.is_in(&"grab") or fsm.is_in(&"grab_hold"):
 		_release()
 		fsm.transition(&"recover")
@@ -53,8 +60,22 @@ func _on_stunned() -> void:
 	super._on_stunned()
 
 
-func _patrol_tick(delta: float) -> void:
+## 揪領子的冷卻一直算，不因為他正在挨打或收招就停下來。
+func _physics_process(delta: float) -> void:
 	_grab_cooldown = maxf(0.0, _grab_cooldown - delta)
+	super._physics_process(delta)
+
+
+func _recover_tick(delta: float) -> void:
+	if _retort and fsm.time_in_state >= RETORT_TIME:
+		_face_target()
+		fsm.transition(&"patrol")
+		return
+	super._recover_tick(delta)
+
+
+func _patrol_tick(delta: float) -> void:
+	_retort = false
 	if _grab_cooldown <= 0.0 and _target_in_grab_range() and _token_free():
 		fsm.transition(&"grab_windup")
 		return

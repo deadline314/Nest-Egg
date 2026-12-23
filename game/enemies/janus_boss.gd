@@ -47,7 +47,18 @@ const CLASP_STEEL := Color("3a414b")
 const CLASP_EDGE := Color("66707c")
 const CLASP_DARK := Color("1c2026")
 
+## 掃描頭沿著盾架前緣上下滑（NE-595）：預兆時先滑到要掃的高度，看它停在腳邊還是胸口就知道要跳還是蹲。
+const SCAN_HEAD_HOME := 22.0
+const SCAN_HEAD_SPEED := 130.0
+const SCAN_HEAD_SIZE := Vector2(9.0, 11.0)
+const SCAN_RAIL_TOP := 44.0
+## 鏡頭離身體前緣多遠（掃描光從鏡頭射出來，判定仍從身體前緣算）。
+const SCAN_LENS := 14.0
+## 預兆的光有多亮（TelegraphFx.hot_beam 的 amount，0.99 是真的掃出去）：整條路徑都看得到，又不會看成已經出招。
+const SCAN_HINT := 0.58
+
 var config: Dictionary = {}
+var _scan_head := SCAN_HEAD_HOME
 var shield_misses := 0
 var shield_cracked := false
 var comm_broken := false
@@ -534,10 +545,28 @@ func _physics_process(delta: float) -> void:
 	if _dying or pattern == null:
 		return
 	_question_left = maxf(0.0, _question_left - delta)
+	if not halted:
+		_scan_head = move_toward(_scan_head, _scan_head_goal(), SCAN_HEAD_SPEED * delta)
 	if _comm_exposed != _player_behind():
 		_refresh_parts()
 	if _strike != null and _strike.is_armed() and not fsm.is_in(&"act"):
 		_strike.disarm()
+
+
+func _scan_head_goal() -> float:
+	if fsm.is_in(&"phase_shift"):
+		return _rewind_height(&"height") if _shift_progress() < 0.5 else _rewind_height(&"return_height")
+	if (fsm.is_in(&"windup") or fsm.is_in(&"act")) and StringName(_move().get("kind", &"")) in [&"scan_sweep", &"scan_rewind"]:
+		return _scan_height
+	return SCAN_HEAD_HOME
+
+
+func _shift_progress() -> float:
+	return clampf(fsm.time_in_state / maxf(0.01, shift_seconds()), 0.0, 1.0)
+
+
+func _rewind_height(key: StringName) -> float:
+	return float(((pattern.moves.get(&"scan_rewind", {}) as Dictionary).get("params", {}) as Dictionary).get(key, SCAN_HEAD_HOME))
 
 
 # ---------------------------------------------------------------------------
@@ -671,7 +700,8 @@ func _draw_custom() -> void:
 	if not comm_broken:
 		var calling := fsm.is_in(&"windup") and StringName(_move().get("kind", &"")) == &"call_backup"
 		var blink := calling and int(_anim_time * 10.0) % 2 == 0
-		var lamp := LightKit.glow(Palette.WARNING, 1.8) if blink else LightKit.glow(Palette.CYAN, 1.2 * power)
+		# 第二階段起燈一直是紅的：看他一眼就知道換了一套程式。
+		var lamp := LightKit.glow(Palette.WARNING, 1.8) if blink else LightKit.glow(Palette.DANGER if phase > 0 else Palette.CYAN, 1.2 * power)
 		draw_circle(comm + Vector2(0, -16), 1.6, lamp)
 	# 維修插銷：停住後亮起提示色。
 	var pin := _pin_local()
@@ -701,6 +731,11 @@ func _draw_custom() -> void:
 		if shield_cracked:
 			draw_polyline(PackedVector2Array([shield + Vector2(-3, -14), shield + Vector2(1, -6), shield + Vector2(-2, 2), shield + Vector2(3, 12)]), dark, 1.0)
 	_draw_clasp(SHIELD_LOCK, _part_offset(SHIELD_LOCK), Vector2(6, 6))
+	GearArt.fit(self, &"post", Rect2(shield.x + f * 2.0 - 1.5, -SCAN_RAIL_TOP, 3.0, SCAN_RAIL_TOP - 2.0))  # 掃描頭的滑軌
+	var head := Vector2(shield.x - f * 1.0, -_scan_head)
+	GearArt.fit(self, &"emitter", Rect2(head - Vector2(SCAN_HEAD_SIZE.x if f < 0.0 else 0.0, SCAN_HEAD_SIZE.y * 0.5), Vector2(SCAN_HEAD_SIZE.x * f, SCAN_HEAD_SIZE.y)), Color(0.55, 0.55, 0.6) if halted else Color.WHITE)
+	if not halted:
+		draw_circle(head + Vector2(f * SCAN_HEAD_SIZE.x * 0.8, 0.0), 1.2, LightKit.glow(Palette.DANGER if phase > 0 else Palette.CYAN, 1.2))
 	if _question_left > 0.0 or (_replaying and (fsm.is_in(&"windup") or fsm.is_in(&"act"))):
 		_draw_replay_mark()
 	elif StringName(_move().get("kind", &"")) == &"scan_rewind" and (fsm.is_in(&"windup") or fsm.is_in(&"act")):
@@ -769,6 +804,9 @@ func _part_offset(id: StringName) -> Vector2:
 ## 預兆：盾擊會推到的地面先震起塵土；掃描在要掃的高度先亮起雷射。
 func _show_telegraph() -> void:
 	super._show_telegraph()
+	if fsm.is_in(&"phase_shift"):
+		_show_rewind_demo()
+		return
 	if not (fsm.is_in(&"windup") or fsm.is_in(&"act")):
 		return
 	var windup := fsm.is_in(&"windup")
@@ -788,9 +826,24 @@ func _show_telegraph() -> void:
 
 ## 一道水平的掃描光。預兆時只有發射口漏光、那個高度的灰被點亮；出招時整條燒起來往外推。
 func _show_scan(start: float, y: float, f: float, reach: float, t: float, windup: bool) -> void:
-	telegraph_fx().hot_beam(Vector2(start, y), Vector2(start + f * reach, y), 0.42 * t if windup else 0.99, Palette.DANGER, false)
+	var lens := start + f * minf(SCAN_LENS, reach)
+	telegraph_fx().hot_beam(Vector2(lens, y), Vector2(start + f * reach, y), lerpf(SCAN_HINT * 0.4, SCAN_HINT, t) if windup else 0.99, Palette.DANGER, false)
 	if windup:
-		telegraph_fx().charge(Vector2(start, y), t, Palette.DANGER, 6.0 + 6.0 * t)
+		telegraph_fx().charge(Vector2(lens, y), t, Palette.DANGER, 6.0 + 6.0 * t)
+
+
+## 換階段時工作架自己跑一次新程式給玩家看：低的掃出去、高的掃回來。只有灰被點亮，不傷人。
+func _show_rewind_demo() -> void:
+	var t := _shift_progress()
+	var f := float(facing)
+	var start := global_position.x + f * data.body_size.x * 0.5
+	var reach := float(((pattern.moves.get(&"scan_rewind", {}) as Dictionary).get("params", {}) as Dictionary).get("reach", 200.0))
+	if t < 0.5:
+		_show_scan(start, global_position.y - _rewind_height(&"height"), f, reach * smoothstep(0.1, 0.45, t), 1.0, true)
+	else:
+		var far := Vector2(start + f * reach, global_position.y - _rewind_height(&"return_height"))
+		telegraph_fx().charge(far, 1.0, Palette.DANGER, 10.0)
+		telegraph_fx().hot_beam(far, far + Vector2(-f * (reach - SCAN_LENS) * smoothstep(0.55, 0.9, t), 0.0), SCAN_HINT, Palette.DANGER, false)
 
 
 ## 倒帶掃描：預兆前半亮低線，後半最遠端的發射器亮起來、高線的灰被點亮；出招時低線往外長、高線從最遠端往回長。
@@ -804,7 +857,7 @@ func _show_rewind(start: float, t: float, f: float, windup: bool) -> void:
 		var second := clampf(t * 2.0 - 1.0, 0.0, 1.0)
 		if second > 0.0:
 			telegraph_fx().charge(far, second, Palette.DANGER, 10.0)
-			telegraph_fx().hot_beam(far, Vector2(start, high), 0.42 * second, Palette.DANGER, false)
+			telegraph_fx().hot_beam(far, Vector2(start, high), lerpf(SCAN_HINT * 0.4, SCAN_HINT, second), Palette.DANGER, false)
 	elif not _scan_back:
 		_show_scan(start, low, f, _scan_extent, 1.0, false)
 	elif _scan_extent <= 0.0:

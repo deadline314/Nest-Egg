@@ -394,12 +394,15 @@ func _test_janus_scan_rewind() -> void:
 	check(not bool(janus.get("_rewind_beeped")), "the second beep waits for the second half of the telegraph")
 	check(await wait_state(janus, &"act", 120), "the rewind scan fires after its telegraph")
 	check(bool(janus.get("_rewind_beeped")), "the second, lower beep sounded before it fired")
+	check(is_equal_approx(float(janus.get("_scan_head")), float(janus.pattern.moves[&"scan_rewind"]["params"]["height"])), "the scanner head has slid to the height it is about to sweep")
 	var strike: BossStrikeArea = janus.get("_strike")
 	var params: Dictionary = janus.pattern.moves[&"scan_rewind"]["params"]
 	check(strike.is_armed() and strike.source_id == &"janus_scan" and is_equal_approx(float(janus.get("_scan_height")), float(params["height"])),
 			"it first sweeps the low line outward")
-	var out_frames := ceili((float(params["sweep_time"]) + float(params["gap"])) * Engine.physics_ticks_per_second) + 8
-	await physics_frames(out_frames)
+	for i in 180:  # 等到第二條線出來：低線打到人會頓格，固定等幾格在忙碌的機器上會不夠
+		await physics_frames(1)
+		if strike.source_id == &"janus_scan_rewind":
+			break
 	check(janus.fsm.is_in(&"act") and strike.is_armed() and strike.source_id == &"janus_scan_rewind", "then a second line comes back as its own attack (state %s, armed %s, source %s, t %.2f)" % [janus.fsm.current, strike.is_armed(), strike.source_id, janus.fsm.time_in_state])
 	check(is_equal_approx(float(janus.get("_scan_height")), float(params["return_height"])), "the return line is high, so the player ducks it")
 	var far_x := janus.global_position.x - (janus.data.body_size.x * 0.5 + float(params["reach"]))

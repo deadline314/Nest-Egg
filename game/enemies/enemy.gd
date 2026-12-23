@@ -755,6 +755,7 @@ func _physics_process(delta: float) -> void:
 				queue_redraw()  # 手上的刀、鉤子跟著手倒下，不留在半空
 		elif creature != null and creature.motion() != null:
 			_drive_creature(delta)  # 四足動作層有倒地的動作（NE-532）；其他零件式生物照舊停在原姿勢
+			queue_redraw()  # 脖子上的斷鍊跟著身體倒下，不留在半空
 		return
 	_anim_time += delta
 	_flash_left = maxf(0.0, _flash_left - delta)

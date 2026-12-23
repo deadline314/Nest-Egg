@@ -3,6 +3,7 @@
   "id": "janus",
   "display_name": "守門人",
   "scale": 1.0,
+  "light_cap_scale": 0.625,
   "height": 56.0,
   "seam": 12,
   "illustration_px_per_wp": 20.62,

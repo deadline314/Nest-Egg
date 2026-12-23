@@ -84,6 +84,10 @@ func _ready() -> void:
 			get_tree().process_frame.connect(func() -> void:
 				if not InputBindings.using_gamepad:
 					InputBindings._set_device(true, 0))
+		elif arg.begins_with("--boss-trace="):
+			var trace := BossTrace.new()
+			trace.path = arg.trim_prefix("--boss-trace=")
+			add_child(trace)
 		elif arg == "--hurtboxes":
 			Enemy.debug_hurtboxes = true  # 開發檢查：畫出敵人的部位受擊框（黃＝弱點、青＝一般部位）
 		elif arg.begins_with("--text-scale="):

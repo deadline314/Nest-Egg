@@ -163,7 +163,7 @@ func _death(name: String) -> void:
 	_dog.call(&"_apply_phase", 2, false)
 	_dog.health.floor_health = 0
 	_dog.hurtbox.receive(info)
-	await _strip(name, 0.12, 1)
+	await _strip(name, 0.75, 1)  # 倒下、連爆、趴在原地冒煙、淡掉
 
 
 # ---------------------------------------------------------------------------

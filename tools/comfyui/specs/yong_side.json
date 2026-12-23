@@ -3,6 +3,7 @@
   "id": "yong",
   "display_name": "阿勇",
   "scale": 1.0,
+  "light_cap_scale": 0.625,
   "height": 62.0,
   "seam": 12,
   "illustration_px_per_wp": 18.69,

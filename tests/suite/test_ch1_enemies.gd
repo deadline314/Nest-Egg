@@ -86,8 +86,15 @@ func _test_watchdog_flow() -> void:
 	dog.hurtbox.receive(lethal())
 	for i in 60 * 4:
 		await physics_frames(1)
-		if not is_instance_valid(dog) or dog.is_queued_for_deletion():
+		if toggled.has(&"watchdog_gate"):
 			break
+	await physics_frames(60)
+	check(is_instance_valid(dog) and dog.is_dying() and dog.modulate.a > 0.9, "its wreck stays on the floor after the last blast")
+	for i in 60 * 4:
+		await physics_frames(1)
+		if not is_instance_valid(dog):
+			break
+	check(not is_instance_valid(dog), "the wreck is gone a few seconds later")
 	await physics_frames(2)
 	check(toggled.has(&"watchdog_gate"), "defeating it raises the bulkhead %s" % [toggled])
 	check(not toggled.has(&"custodian_gate"), "it does not touch the chapter 2 gate")
@@ -420,6 +427,7 @@ func _test_watchdog_leash_yank() -> void:
 	var gap_before := absf(dog.global_position.x - dog.anchor().x)
 	await physics_frames(30)
 	check(dog.fsm.is_in(&"idle") and absf(dog.global_position.x - dog.anchor().x) < gap_before - 4.0, "after a yank it backs off toward its kennel before attacking again")
+	check(dog.fsm.time_in_state > 0.4, "backing off counts toward the wait, so it does not stand around for three seconds (%.2f s)" % dog.fsm.time_in_state)
 	place_player((reach - 8.0) / 16.0)
 	dog.set("_last_move", &"")
 	var after := dog.choose_move()

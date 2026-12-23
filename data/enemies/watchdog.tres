@@ -1,17 +1,18 @@
-[gd_resource type="Resource" script_class="EnemyData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="EnemyData" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/enemy_data.gd" id="1_script"]
 [ext_resource type="Script" path="res://game/enemies/watchdog.gd" id="2_behavior"]
 [ext_resource type="Resource" path="res://data/projectiles/watchdog_burst.tres" id="3_proj"]
 [ext_resource type="Script" path="res://data/scripts/projectile_spec.gd" id="4_spec_script"]
 [ext_resource type="Resource" path="res://data/projectiles/watchdog_bark.tres" id="5_extra1"]
+[ext_resource type="Resource" path="res://data/projectiles/cannon_shell.tres" id="6_drop"]
 
 [resource]
 script = ExtResource("1_script")
 id = &"watchdog"
 behavior = ExtResource("2_behavior")
 projectile = ExtResource("3_proj")
-extra_projectiles = Array[ExtResource("4_spec_script")]([ExtResource("5_extra1")])
+extra_projectiles = Array[ExtResource("4_spec_script")]([ExtResource("5_extra1"), ExtResource("6_drop")])
 display_name = "看門狗"
 localized_names = Dictionary[String, String]({"en": "Watchdog", "ja": "番犬"})
 attack_category = &"melee"
