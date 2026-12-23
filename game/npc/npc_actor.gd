@@ -282,6 +282,7 @@ func _build_visual() -> void:
 		_actor = null
 		return
 	# This actor lives on the level canvas, unlike independent cutscene actors.
+	_actor.in_level = true
 	if _actor.rig != null:
 		_actor.rig.use_level_lighting = true
 	_actor.set_pose(data.current_pose(GameState.has_flag))

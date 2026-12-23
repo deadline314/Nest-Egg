@@ -417,8 +417,41 @@ func _process(delta: float) -> void:
 	var credit := _stage_move_render_credit
 	var step_delta := maxf(0.0, delta - credit)
 	_stage_move_render_credit = 0.0
-	if step_delta > 0.0 or credit == 0.0:
+	if in_level and rig != null:
+		_waited += step_delta
+		if _waited < _level_step():
+			return
+		step_delta = _waited
+		_waited = 0.0
 		_advance_stage_actor(step_delta)
+		_calm = rig.pose_change() < CALM_SPEED * step_delta
+	elif step_delta > 0.0 or credit == 0.0:
+		_advance_stage_actor(step_delta)
+
+
+## 站在關卡裡的人（NE-581）：姿勢用自己的更新率，不跟著螢幕更新率跑。動作慢到兩次更新之間差不到半個像素時減半；
+## 畫面外只偶爾動一次，讓做到一半的動作有頭有尾。說話與手在動的時候不減半；走動與轉身每格都算。
+const LEVEL_STEP := 0.9 / 60.0  ## 比一格 60 FPS 短一點，計時有誤差也不會漏一格
+const CALM_STEP := 0.9 / 30.0
+const HIDDEN_STEP := 0.5
+const LEVEL_MARGIN := 0.1  ## 進到畫面以前就恢復，看不到補上的那一下
+const CALM_SPEED := 0.24  ## 轉得最快的骨頭每秒不到這麼多弧度，就算動作很慢
+var in_level := false
+var _waited := 0.0
+var _calm := false
+
+
+func _level_step() -> float:
+	if not _position_known or position != _last_position or _settling or _turn_t != INF:
+		return 0.0  # 走動與轉身跟著畫面：腳才不會在地上滑
+	if _waited < LEVEL_STEP or _input.talking:
+		return LEVEL_STEP
+	for reach: CutsceneReach in _reaches:
+		if reach.active() and not reach.complete():
+			return LEVEL_STEP
+	if _out_of_view(LEVEL_MARGIN):
+		return HIDDEN_STEP
+	return CALM_STEP if _calm else LEVEL_STEP
 
 
 ## 登場前先讓待機動作走 seconds 秒（actor 步驟的 phase）：同時登場的一群人，呼吸、重心與小動作才不會同一個拍子。
@@ -437,10 +470,14 @@ var _unseen_time := 0.0
 
 ## 站在畫面外、沒有在走也沒有拿東西的人，不必每格算呼吸與小動作。
 func _can_rest_unseen(velocity: Vector2) -> bool:
-	if not velocity.is_zero_approx() or _settling or turning() or hand_targets_active() or not is_inside_tree():
+	return velocity.is_zero_approx() and not (_settling or turning() or hand_targets_active()) and _out_of_view(UNSEEN_MARGIN)
+
+
+func _out_of_view(margin: float) -> bool:
+	if not is_inside_tree():
 		return false
 	var screen := get_viewport_rect()
-	var reach := screen.size * UNSEEN_MARGIN + Vector2.ONE * absf(get_global_transform_with_canvas().get_scale().y) * rig.body_scale() * UNSEEN_HEIGHT
+	var reach := screen.size * margin + Vector2.ONE * absf(get_global_transform_with_canvas().get_scale().y) * rig.body_scale() * UNSEEN_HEIGHT
 	return not screen.grow_individual(reach.x, reach.y, reach.x, reach.y).has_point(get_global_transform_with_canvas().origin)
 
 

@@ -16,6 +16,7 @@ func run() -> void:
 	await _test_whole_cast_cover()
 	_test_cover_survives_repeated_noise()
 	_test_cower_restores_current_story_pose()
+	_test_level_people_keep_their_own_rate()
 	await _test_talking_and_listening()
 	await _test_seated_gestures_clear_the_face()
 	await _test_loops()
@@ -200,6 +201,40 @@ func _test_cover_survives_repeated_noise() -> void:
 		check(not awareness.is_cowering() and animator._head_cover == 0.0 and actor.pose == data.pose,
 			"quiet releases the cover and restores the NPC's authored pose")
 	actor.free()
+
+
+## 站在關卡裡的人用自己的更新率（NE-581）：畫面更新再快也不多算，而且一秒鐘動完一秒鐘的動作。
+func _test_level_people_keep_their_own_rate() -> void:
+	var data := load("res://data/npcs/resident.tres") as NpcData
+	var actors: Array[CutsceneActor] = []
+	for i in 2:
+		var actor := CutsceneActor.new()
+		runner.get_tree().root.add_child(actor)
+		check(actor.setup(data.id, data.rig_id, "", 1.0, ""), "resident stands in the level")
+		actor.in_level = i == 1
+		actor.position = runner.get_viewport().get_visible_rect().get_center()
+		actor._advance_stage_actor(1.0 / 60.0)
+		actors.append(actor)
+	var updates := 0
+	var widest := 0.0
+	for i in 960:
+		for actor in actors:
+			actor._process(1.0 / 240.0)
+		updates += 1 if actors[1]._waited == 0.0 else 0
+		for bone_name: StringName in [&"head", &"hand_front", &"hand_back"]:
+			widest = maxf(widest, actors[0].rig.bone(bone_name).global_position.distance_to(actors[1].rig.bone(bone_name).global_position))
+	check(updates >= 110 and updates <= 260, "a person standing in the level updates 30 to 60 times a second on a 240 Hz screen (%d in four seconds)" % updates)
+	check(absf(actors[0]._t - actors[1]._t) <= CutsceneActor.CALM_STEP, "no time is lost between updates (%.3f / %.3f)" % [actors[0]._t, actors[1]._t])
+	check(widest < 1.0, "the pose never strays a pixel from one that updates every frame (%.2f)" % widest)
+	actors[1].position.x += 10000.0
+	actors[1]._process(1.0 / 60.0)
+	updates = 0
+	for i in 120:
+		actors[1]._process(1.0 / 60.0)
+		updates += 1 if actors[1]._waited == 0.0 else 0
+	check(updates >= 2 and updates <= 6, "out of view it only moves now and then (%d in two seconds)" % updates)
+	for actor in actors:
+		actor.free()
 
 
 func _test_cower_restores_current_story_pose() -> void:
