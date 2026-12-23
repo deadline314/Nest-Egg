@@ -14,10 +14,10 @@ from unittest.mock import patch
 sys.path.insert(0, os.path.dirname(__file__))
 sys.dont_write_bytecode = True
 import build_ch1 as kit  # noqa: E402
-from level_kit import RouteState  # noqa: E402
 
 TALL = ('plaza', 'pump', 'mezzanine')
 TERRAIN = '.#='
+LAMP = '*'  # 燈可以搬：存檔不記燈的位置
 
 
 class ChapterThreeLayoutTests(unittest.TestCase):
@@ -47,7 +47,7 @@ class ChapterThreeLayoutTests(unittest.TestCase):
                 self.assertEqual(new.legacy_layout['cells'], {})
                 for y, row in enumerate(old.grid.rows()):
                     for x, char in enumerate(row):
-                        if char not in TERRAIN:
+                        if char not in TERRAIN + LAMP:
                             self.assertEqual(new.grid.at(x, y + 16), char, (ident, x, y))
 
     def test_notice_terminal_stands_at_its_interaction_floor(self):
@@ -77,17 +77,15 @@ class ChapterThreeLayoutTests(unittest.TestCase):
         self.assertEqual(ports['pump_ladder'][3]['requires'], 'ch3_outer_ladder_down')
         self.assertEqual(ports['mezz_care'][3]['requires'], 'ch3_care_passage_open')
 
-    def test_new_layers_need_only_ordinary_jumps_and_rewards_need_the_air_jump(self):
-        cases = {'plaza': ([('deck', (60, 23))], (31, 15)), 'pump': ([('gallery', (4, 15))], (41, 7)),
-                 'mezzanine': ([('gallery', (74, 15))], (57, 7))}
-        for ident, (goals, reward) in cases.items():
+    def test_routes_hold_and_rewards_need_the_air_jump(self):
+        # 路線的起點、目標與升降梯狀態只寫在產生器裡，這裡不再抄一份座標。
+        for ident in TALL:
             with self.subTest(area=ident):
                 area = self.build(ident)
-                start = self.start(area)
-                self.assertEqual(kit.reachable(area, start, goals, state=RouteState('ordinary')), [])
-                self.assertTrue(kit.reachable(area, start, [('reward', reward)], state=RouteState('ordinary')))
-                self.assertEqual(kit.reachable(area, start, [('reward', reward)], state=RouteState('late', jump_tiles=10)), [])
-                self.assertEqual(area.capability_targets[f'{reward[0]},{reward[1]}']['ability'], 'air_jump')
+                self.assertEqual(self.ch3.route_checks(area), [])
+                self.assertTrue(area.capability_targets)
+                for target in area.capability_targets.values():
+                    self.assertEqual(target['ability'], 'air_jump')
 
     def test_indoor_rooms_keep_a_full_roof(self):
         for ident in ('pump', 'mezzanine'):
