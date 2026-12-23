@@ -194,6 +194,10 @@ func _run() -> void:
 		_check(GameState.deaths == 0 and not _player().is_dead(), "original recovery restores the original life/death state too")
 		await _done()
 		return
+	if _kind == "boss":
+		print("FIXTURE: remove the wreck now; it normally smokes for a while and fades out, but the prompt pauses the game")
+		_actor.queue_free()
+		await _frames(2)
 	if _prompt() != null: _prompt().get("retry_button").pressed.emit()
 	await _frames(3)
 	_check(not GameState.has_flag(_flag) and FileAccess.get_file_as_bytes(store.path) == _before, "second refusal keeps the same whole original run")

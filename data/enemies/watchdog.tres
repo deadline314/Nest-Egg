@@ -5,7 +5,7 @@
 [ext_resource type="Resource" path="res://data/projectiles/watchdog_burst.tres" id="3_proj"]
 [ext_resource type="Script" path="res://data/scripts/projectile_spec.gd" id="4_spec_script"]
 [ext_resource type="Resource" path="res://data/projectiles/watchdog_bark.tres" id="5_extra1"]
-[ext_resource type="Resource" path="res://data/projectiles/cannon_shell.tres" id="6_drop"]
+[ext_resource type="Resource" path="res://data/projectiles/watchdog_missile.tres" id="6_drop"]
 
 [resource]
 script = ExtResource("1_script")

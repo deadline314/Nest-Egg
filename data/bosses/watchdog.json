@@ -18,9 +18,9 @@
     "bark": {"kind": "bark", "telegraph": 0.8, "recover": 0.5, "weight": 1.0, "pose_windup": "fan_windup", "pose_act": "fan_windup", "pose_recover": "bark",
       "params": {"projectile": "watchdog_bark", "break_part": "head", "break_hits": 3, "break_stagger": 1.2}},
     "missiles": {"kind": "missiles", "telegraph": 1.0, "recover": 0.6, "weight": 1.0, "pose_windup": "fan_windup", "pose_act": "burst", "pose_recover": "missile_recoil",
-      "params": {"count": 3, "spacing": 40, "radius": 22, "damage": 1, "source": "watchdog_missile", "drop": ["player_cannon", 0.62, 1.0]}},
+      "params": {"count": 3, "spacing": 40, "radius": 22, "damage": 1, "source": "watchdog_missile", "drop": ["watchdog_missile", 0.62, 1.0]}},
     "siege": {"kind": "missiles", "telegraph": 1.0, "recover": 0.35, "weight": 1.2, "pose_windup": "fan_windup", "pose_act": "burst", "pose_recover": "missile_recoil",
-      "params": {"count": 3, "spacing": 40, "radius": 22, "damage": 1, "source": "watchdog_missile", "drop": ["player_cannon", 0.62, 1.0], "next": "lunge"}},
+      "params": {"count": 3, "spacing": 40, "radius": 22, "damage": 1, "source": "watchdog_missile", "drop": ["watchdog_missile", 0.62, 1.0], "next": "lunge"}},
     "pounce": {"kind": "pounce", "telegraph": 0.8, "recover": 0.3, "weight": 1.0, "pose_windup": "leap_windup", "pose_act": "leap",
       "params": {"projectile": "watchdog_bark", "stagger": 1.0}}
   },

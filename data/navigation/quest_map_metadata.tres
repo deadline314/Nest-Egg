@@ -6033,7 +6033,7 @@ digests = Dictionary[String, String]({
 "res://data/enemies/turret.tres": "6b750bf1d944620d00e53561924aea0994781ac1a11fe0df94364f1c7d12124f",
 "res://data/enemies/wall_gecko.tres": "cf1dbd41e2a771189f5606f0916e77acb91388bcf807ead69bd7b50440ca2914",
 "res://data/enemies/warden.tres": "f948897bc6c2619bdeeacf3a99590167c92706bb058110ade6d8ecd3933e46e7",
-"res://data/enemies/watchdog.tres": "aa162e26032a2045a09e450352e9aff08bf0080916f90979fc2a8fc82de40314",
+"res://data/enemies/watchdog.tres": "ff8ed33894cef2f82b6550f62dafd273da8a1261d3dd7bed522b179327eca5e6",
 "res://data/enemies/yong.tres": "75a45e43f728688983ef04d641dbc8768dce89a83ee8d29b8247c7b1232158cd",
 "res://data/levels/ch1_booth_alley.tres": "1c2033dd7f71eea8e40214de179087fd1423929c166126c000fb02296d1784f2",
 "res://data/levels/ch1_handoff.tres": "6d314254536308a22ddcabdecc56ed1f3539fa944f8b17f9487a2ef123c42a5d",
