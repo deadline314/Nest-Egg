@@ -371,6 +371,11 @@ var _shown_facing := 1  ## 畫面上現在朝哪邊；facing 是劇本要他朝�
 var _turn_t := INF
 
 
+## 演員站的節點自己移動了 step：位置沒有變，腳還是要跟著走這一段（NE-587）。
+func carried(step: Vector2) -> void:
+	_last_position -= step
+
+
 ## 還沒翻到新的那一面。
 func turning() -> bool:
 	return _shown_facing != facing

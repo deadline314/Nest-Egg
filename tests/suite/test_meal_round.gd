@@ -42,7 +42,7 @@ func _begin() -> void:
 
 
 func _stand_at(level: Level, meal: MealRound, i: int) -> void:
-	level.player.global_position = Vector2(meal.windows[i].position.x - 16.0, 320.0)
+	level.player.global_position = Vector2(meal.windows[i].position.x - MealRound.STEP_IN, 320.0)
 	level.player.velocity = Vector2.ZERO
 
 
@@ -61,8 +61,50 @@ func _give(level: Level, meal: MealRound, i: int, count: int) -> bool:
 		if not meal._window_ready(i):
 			return n > 0
 		meal._use_window(i)
-		await frames(int(MealRound.SCOOP_SECONDS * 60.0) + 4)
+		await _until_done(meal)
 	return true
+
+
+func _until_done(meal: MealRound) -> void:
+	for n in 300:
+		if meal._scooping == null:
+			return
+		await frames(1)
+	check(false, "a ladle never came back to the pot")
+
+
+## 看一整勺：手一直握著柄、不高過下巴、不貼在臉前，手肘低於肩膀，另一隻手扶著鍋邊。
+func _watch_scoop(level: Level, meal: MealRound, i: int, what: String) -> void:
+	var rig: CharacterRig = (level.player._visual as PlayerVisual).rig
+	var off_grip := 0.0
+	var chin := INF
+	var ahead := INF
+	var elbow := INF
+	var rim := 0.0
+	var moved := 0.0
+	var last := Vector2.INF
+	meal._use_window(i)
+	for n in 300:
+		await runner.get_tree().physics_frame
+		if meal._scooping == null:
+			break
+		if meal._hands < 1.0:
+			continue
+		var hand := rig.hand_contact_global(&"front")
+		off_grip = maxf(off_grip, hand.distance_to(meal._grip_of(meal.ladle_pose())))
+		chin = minf(chin, hand.y - rig.bone(&"head").global_position.y)
+		ahead = minf(ahead, hand.x - rig.bone(&"head").global_position.x)
+		elbow = minf(elbow, rig.bone(&"arm_front_lower").global_position.y - rig.bone(&"arm_front_upper").global_position.y)
+		rim = maxf(rim, rig.hand_contact_global(&"back").distance_to(meal._pot_mouth() + Vector2(-7.4, 0.5)))
+		if last.is_finite():
+			moved = maxf(moved, (hand - last).length())
+		last = hand
+	check(off_grip < 3.0, "%s: her hand stays on the ladle (%.1f)" % [what, off_grip])
+	check(chin > 0.0, "%s: the hand never rises above her chin (%.1f)" % [what, chin])
+	check(ahead > 5.0, "%s: the hand works in front of her, not in her face (%.1f)" % [what, ahead])
+	check(elbow > 1.0, "%s: the elbow stays below the shoulder (%.1f)" % [what, elbow])
+	check(rim < 3.0, "%s: the other hand holds the pot (%.1f)" % [what, rim])
+	check(moved < 3.0, "%s: the hand never jumps (%.1f px in one frame)" % [what, moved])
 
 
 func _start(level: Level) -> MealRound:
@@ -87,15 +129,29 @@ func _test_greedy_round() -> void:
 	var bar := Vector2(meal._handle_x(), MealRound.FLOOR_Y - MealRound.CART_SIZE.y)
 	for hand: StringName in [&"front", &"back"]:
 		check(rig.hand_contact_global(hand).distance_to(bar) < 4.0, "her %s hand stays on the push bar" % hand)
-	# 站在搆得到的最遠處舀：碗上方那一刻，手要握著勺子
-	level.player.global_position.x = meal.windows[0].position.x - MealRound.REACH.y + 1.0
-	await frames(20)
+	Input.action_press(&"move_left")
+	await frames(24)
+	bar = Vector2(meal._handle_x(), MealRound.FLOOR_Y - MealRound.CART_SIZE.y)
+	check(level.player.facing == 1 and level.player.velocity.x < -5.0 and rig.hand_contact_global(&"front").distance_to(bar) < 5.0, "pulling the cart back she walks backwards with her hands on it")
+	Input.action_release(&"move_left")
+	# 站得太遠或太近，車都會自己推到剛好的距離
+	for at: float in [MealRound.REACH.y - 1.0, MealRound.REACH.x + 1.0]:
+		level.player.global_position.x = meal.windows[0].position.x - at
+		level.player.velocity = Vector2.ZERO
+		await frames(90)
+		check(absf(meal._off(0)) < 2.0, "from %.0f px away the cart rolls to where the bowl is over the pot (%.1f)" % [at, meal._off(0)])
+	await _watch_scoop(level, meal, 0, "giving")
+	check(meal.bowls == PackedInt32Array([1]), "one press is one ladle")
+	# 還沒舀完又按一次：接著再舀一勺，不會白按
 	meal._use_window(0)
-	await frames(int(MealRound.SCOOP_SECONDS * 60.0 * 0.75))
-	check(meal._scooping != null and rig.hand_contact_global(&"front").distance_to(meal.ladle_tip()) < 12.0, "her hand is on the ladle over the bowl")
-	await frames(30)
-	for i in 3:
-		check(await _give(level, meal, i, 8), "bowl %d takes a whole portion" % (i + 1))
+	await frames(40)
+	meal._use_window(0)
+	await _until_done(meal)
+	check(meal.bowls == PackedInt32Array([3]), "a press in the middle of a ladle is kept (%s)" % meal.bowls)
+	check(await _give(level, meal, 0, 5), "bowl 1 takes a whole portion")
+	for i in range(1, 3):
+		check(await _give(level, meal, i, 7), "bowl %d takes a whole portion" % (i + 1))
+		await _watch_scoop(level, meal, i, "ladle %d of the pot" % (i * 8 + 8))
 		check(_lit(meal) == i + 1, "only one lamp comes on at a time")
 	check(meal.pot == 0 and meal.bowls == PackedInt32Array([8, 8, 8]), "three full bowls empty the pot")
 	_stand_at(level, meal, 3)
@@ -122,8 +178,7 @@ func _test_greedy_round() -> void:
 	# 回頭勻：婆婆自己推出來兩勺，貼膠布的人不給。
 	_stand_at(level, meal, 0)
 	await frames(10)
-	meal._use_window(0)
-	await frames(40)
+	await _watch_scoop(level, meal, 0, "taking back")
 	check(meal.bowls[0] == 6 and meal.pot == 2, "the first bowl gives two ladles back")
 	_stand_at(level, meal, 1)
 	await frames(10)
@@ -133,7 +188,7 @@ func _test_greedy_round() -> void:
 	check(await _give(level, meal, 3, 2), "what came back feeds the fourth person")
 	_stand_at(level, meal, 4)
 	await frames(120)
-	meal._use_window(4)
+	await _watch_scoop(level, meal, 4, "scraping")
 	check(GameState.has_flag(MealRound.SHARED) and meal.pot == 7, "scraping the pot brings out Sister Zhi's own lunch")
 	# 讀檔：從第五扇接著送。
 	var saved := GameState.story_progress_snapshot()

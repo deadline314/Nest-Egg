@@ -10,6 +10,7 @@ const ROOF := 431.0
 func run() -> void:
 	_test_data()
 	await _test_listening()
+	await _test_feet()
 	await _test_whole_round()
 	await _test_resume_and_old_saves()
 	await _test_hand_over()
@@ -93,6 +94,30 @@ func _test_listening() -> void:
 	await frames(40)
 	Input.action_release(&"move_right")
 	check(round.caught == 1, "running in the loud rain is not heard")
+	await end_level(level)
+
+
+## 他出發、雨小時停下來抬頭、再出發：身體往前移，腳就要跟著換。
+func _test_feet() -> void:
+	var level := await _start()
+	var round := _round(level)
+	var watch := StepsWatch.new()
+	level.add_child(watch)
+	level.player.global_position = Vector2(round._at() - 40.0, ROOF)
+	round.state = CollectorRound.State.WALK
+	round.sky = CollectorRound.Downpour.LOUD
+	round._sky_time = 0.0
+	await runner.get_tree().create_timer(1.6).timeout
+	var first := round._at()
+	round.sky = CollectorRound.Downpour.FADE
+	round._sky_time = 0.0
+	for i in 600:
+		if round.sky == CollectorRound.Downpour.LOUD:
+			break
+		await frames(1)
+	await runner.get_tree().create_timer(1.6).timeout
+	check(round.caught == 0 and round._at() > first + 30.0, "he sets off again after listening (%.0f -> %.0f)" % [first, round._at()])
+	check(watch.slides.is_empty(), "his feet take turns both times: %s" % "；".join(watch.slides))
 	await end_level(level)
 
 

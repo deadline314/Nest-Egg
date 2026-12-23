@@ -23,6 +23,7 @@ func run() -> void:
 	_test_state_snapshot()
 	_test_placement()
 	await _test_walking_in()
+	await _test_strolling_feet()
 	await _test_conversation()
 	await _test_interaction_input()
 	await _test_combat_blocks_talk()
@@ -536,6 +537,46 @@ func _test_walking_in() -> void:
 			check(not npc.visible and not npc.monitoring, "the walker is gone with the flag")
 		npc.queue_free()
 	GameState.set_flag(HERE, false)
+
+
+## 每一種外觀的人都走一段、停下來抬頭聽、再走一段（陪走的人都這樣用）：身體往前移，兩隻腳就要輪流往前。
+func _test_strolling_feet() -> void:
+	var walkers: Array[NpcActor] = []
+	var skins := {}
+	for file in ResourceLoader.list_directory("res://data/npcs"):
+		var source := load("res://data/npcs/" + file) as NpcData
+		if source == null or source.kind != NpcData.Kind.PERSON or source.rig_id.is_empty() or skins.has(source.rig_id):
+			continue
+		skins[source.rig_id] = true
+		var data := source.duplicate() as NpcData
+		data.id = StringName(source.rig_id)
+		data.spawn_requires_flag = &""
+		data.spawn_unless_flag = &""
+		data.enter_from_x = 0.0
+		var npc := NpcActor.new()
+		npc.configure(data, Vector2i(walkers.size() * 2, 0))
+		runner.add_child(npc)
+		walkers.append(npc)
+	var watch := StepsWatch.new()
+	runner.add_child(watch)
+	await frames(6)
+	for leg in 2:
+		for npc in walkers:
+			npc.stroll_to(npc.global_position.x + 90.0, 56.0)
+		await runner.get_tree().create_timer(1.2).timeout
+		for npc in walkers:
+			npc.halt()
+			npc.act(&"chin_up")
+		await runner.get_tree().create_timer(0.7).timeout
+		for npc in walkers:
+			npc.act(&"")
+	check(walkers.size() >= 12, "every kind of person is tried (%d)" % walkers.size())
+	for npc in walkers:
+		check(float(watch.walked.get(npc.data.id, 0.0)) > 80.0, "%s walks both legs (%.0f px)" % [npc.data.id, watch.walked.get(npc.data.id, 0.0)])
+	check(watch.slides.is_empty(), "nobody slides along without stepping: %s" % "；".join(watch.slides))
+	watch.queue_free()
+	for npc in walkers:
+		npc.queue_free()
 
 
 # ---------------------------------------------------------------------------

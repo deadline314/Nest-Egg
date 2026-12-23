@@ -215,6 +215,7 @@ func _set_reachable(reachable: bool) -> void:
 func _start_entering() -> void:
 	_set_reachable(false)
 	_entering = data.enter_from_x
+	set_process(true)
 	for rest in _rests():
 		_actor.set_hand_target({"hand": rest.hand, "release": true, "time": 0.2})
 	_actor.set_loop(&"")
@@ -260,12 +261,17 @@ func stroll_to(x: float, speed := ENTER_SPEED * 1.5) -> void:
 		_actor.set_loop(&"")
 		_actor.set_pose(&"walk")
 	_stroll_x = x
+	set_process(true)
 	queue_redraw()
 	_actor.face(1 if x > global_position.x else -1)
 
 
 func _step_stroll(delta: float) -> void:
-	global_position.x = move_toward(global_position.x, _stroll_x, _stroll_speed * delta)
+	if _actor.turning():
+		return  # 先轉過來再邁步，不會倒著走
+	var from := global_position.x
+	global_position.x = move_toward(from, _stroll_x, _stroll_speed * delta)
+	_actor.carried(Vector2(global_position.x - from, 0.0))
 	if is_equal_approx(global_position.x, _stroll_x):
 		halt()
 
@@ -435,15 +441,21 @@ func is_silent() -> bool:
 	return data.bystander and current_talk_index() < 0
 
 
+## 走路跟著畫面更新：腳步是照兩次更新之間的位移算的，跟著物理更新會有一格沒動，那一格就站直了。
+func _process(delta: float) -> void:
+	if _entering != 0.0:
+		_step_entering(delta)
+	elif is_strolling():
+		_step_stroll(delta)
+	else:
+		set_process(false)
+
+
 func _physics_process(delta: float) -> void:
 	_time += delta
 	_cooldown = maxf(0.0, _cooldown - delta)
 	_refresh_combat_prompt()
-	if _entering != 0.0:
-		_step_entering(delta)
-		return
-	if not is_nan(_stroll_x):
-		_step_stroll(delta)
+	if _entering != 0.0 or is_strolling():
 		return
 	if _actor != null and data.kind == NpcData.Kind.PERSON:
 		_actor.set_listening(_player_in_range and not _talking and not is_silent() and (awareness == null or not awareness.is_cowering()))

@@ -91,6 +91,8 @@ var _noncombat_room := false
 var load_scale := 1.0
 ## 兩手推著推車（NE-588）：旁邊的人和櫃子不跳互動提示。
 var pushing_cart := false
+## 推著車挨近窗口時往哪邊走、走多快（-1～1）；NAN 是照玩家的操作。
+var cart_drive := NAN
 var _avoidance_held := false
 ## 看頭目登場（NE-577）：不收輸入，但照常落地、站好，不會停在半空。
 var _watching := false
@@ -593,7 +595,7 @@ func _tick_timers(delta: float) -> void:
 
 
 func _process_normal(delta: float) -> void:
-	var input_x := Input.get_axis(&"move_left", &"move_right")
+	var input_x := Input.get_axis(&"move_left", &"move_right") if is_nan(cart_drive) else cart_drive
 	var down := Input.is_action_pressed(&"move_down")
 	var on_floor := is_on_floor()
 
@@ -647,7 +649,7 @@ func _process_normal(delta: float) -> void:
 	_apply_gravity(delta)
 
 	if _noncombat_room:
-		if absf(input_x) > 0.05:
+		if absf(input_x) > 0.05 and not pushing_cart:  # 拉車往回走是倒退，手不離開車子
 			facing = 1 if input_x > 0.0 else -1
 		if Input.is_action_just_pressed(&"dash"):
 			_try_dash(input_x)

@@ -14,11 +14,31 @@ const FULLEST := &"ch3_meal_fullest"
 const SERVED := &"ch3_meal_served"
 const DONE := &"ch3_report_reconciled"
 const ART := "res://art/minigames/meal_round/%s.png"
-const SCOOP_SECONDS := 0.46
+## 舀一勺多久；連著按的時候快一點。
+const SCOOP_SECONDS := 0.9
+const HURRY := 1.25
+## 粥在這一刻落進碗裡（拿回來的是在這一刻舀起來）。
+const POURED := 0.64
+const TAKEN_BACK := 0.5
+const SCRAPE_SECONDS := 1.5
+## 手從把手移到勺子、再移回去要多久；停手多久才移回去。
+const HANDS_MOVE := 0.24
+const HANDS_STAY := 0.5
+## 勺子的動作：[第幾成, 勺尖離鍋面或碗口多遠 x, y, 柄往後上方抬幾度, 勺口往前倒多少, 0 在鍋裡～1 在碗上]。
+## 在鍋裡柄是直的、手在鍋的上方；到碗邊柄放平，手才不會高過下巴。
+const GIVE := [[0.0, -2.5, 0.6, 72.0, 0.5, 0.0], [0.13, -0.6, 1.8, 63.0, 0.3, 0.0], [0.25, -0.6, -2.0, 42.0, 0.0, 0.0],
+	[0.45, -3.8, -3.0, 5.0, 0.0, 1.0], [0.53, -2.8, -2.8, 3.0, 0.1, 1.0], [0.66, -2.4, -2.8, 4.0, 1.25, 1.0],
+	[0.76, -3.6, -2.6, 8.0, 0.4, 1.0], [1.0, -2.5, 0.6, 72.0, 0.5, 0.0]]
+const TAKE_BACK := [[0.0, -2.5, 0.6, 72.0, 0.5, 0.0], [0.15, -1.0, -2.6, 48.0, 0.4, 0.0], [0.32, -2.6, -1.4, 7.0, 0.3, 1.0], [0.44, -2.2, 0.6, 9.0, 0.45, 1.0],
+	[0.56, -1.8, -1.2, 5.0, 0.0, 1.0], [0.76, -1.0, -3.4, 44.0, 0.1, 0.0], [0.87, -0.5, -3.0, 50.0, 1.2, 0.0], [1.0, -2.5, 0.6, 72.0, 0.5, 0.0]]
+const SCRAPE := [[0.0, -2.5, 0.6, 72.0, 0.5, 0.0], [0.16, 0.4, 4.6, 62.0, 0.2, 0.0], [0.32, -3.5, 5.0, 76.0, 0.5, 0.0], [0.46, 0.8, 4.8, 60.0, 0.2, 0.0],
+	[0.62, -2.0, -3.0, 34.0, 0.0, 0.0], [0.82, -2.0, -3.4, 30.0, 0.55, 0.0], [1.0, -2.5, 0.6, 72.0, 0.5, 0.0]]
+const LADLE := 9.5
 ## 離開窗口多久、下一盞燈才亮。
 const NEXT_LAMP := 0.7
-const REACH := Vector2(-6.0, 24.0)
-const STEP_IN := 13.0
+## 窗口在她前面這個範圍內就搆得到；停下來會自己把車推到剛好的距離（鍋在前，碗在鍋的正上方）。
+const REACH := Vector2(4.0, 40.0)
+const STEP_IN := 23.0
 const LOAD := 0.52
 const VIEW := 1.35
 const FLOOR_Y := 320.0
@@ -36,6 +56,8 @@ const NURSE_AT := 15.0
 ## 遞碗時手扶在碗的哪裡（從碗口算）。
 const HANDED_AT := Vector2(-6.5, 3.0)
 const POT_SIZE := Vector2(17.0, 13.0)
+## 鍋底坐進檯面的圍邊裡。
+const POT_AT := Vector2(-3.0, 1.1)
 const PORRIDGE := Color("c4b48c")
 const STEEL := Color("9aa3ad")
 
@@ -54,6 +76,14 @@ var _last_x := 0.0
 var _scoop := 0.0
 var _scooping: MealWindow
 var _back := false
+var _scrape := false
+var _queued := false
+var _landed := false
+## 手在勺子上的程度（0 是都在把手上）。
+var _hands := 0.0
+var _idle := 0.0
+## 畫出來的粥面，慢慢跟上鍋裡的勺數。
+var _level := 0.0
 var _wait := 0.0
 var _camera: LevelCamera
 var _nurse: NpcActor
@@ -141,6 +171,7 @@ func _ready() -> void:
 			window.person = people[order]
 			windows.append(window)
 		add_child(window)
+	_level = pot
 	_cart_x = float(_spec["cart"]["start"]) + float(_spec["cart"]["ahead"])
 	_build_cart()
 	# 送完的（含舊存檔）：燈都亮著，碗收走了。
@@ -155,7 +186,7 @@ func _ready() -> void:
 		if not bowls.is_empty():
 			_cart_x = windows[bowls.size() - 1].position.x
 	for i in windows.size():
-		_add_spot(windows[i].position.x - 16.0, _window_ready.bind(i), _use_window.bind(i), _window_prompt.bind(i))
+		_add_spot(windows[i].position.x - STEP_IN, _window_ready.bind(i), _use_window.bind(i), _window_prompt.bind(i))
 	_grip = _add_spot(_handle_x(), _grip_ready, take, _text.bind("push"))
 	_place_cart()
 
@@ -165,8 +196,7 @@ func _build_cart() -> void:
 	_pot_layer.z_as_relative = false
 	_pot_layer.z_index = WorldLayers.PROPS + 3
 	add_child(_pot_layer)
-	_sprite(_pot_layer, "trolley", CART_SIZE, Vector2(0.0, -CART_SIZE.y * 0.5))
-	var pot_at := Vector2(-CART_SIZE.x * 0.5 + 12.0, -CART_SIZE.y + CART_TOP)
+	var pot_at := POT_AT + Vector2(0.0, -CART_SIZE.y + CART_TOP)
 	var stew := Node2D.new()
 	stew.name = "Pot"
 	stew.position = pot_at
@@ -176,11 +206,12 @@ func _build_cart() -> void:
 	surface.name = "Surface"
 	surface.draw.connect(_draw_porridge.bind(surface))
 	stew.add_child(surface)
-	_tin = _sprite(_pot_layer, "lunchbox", Vector2(11.5, 10.2), Vector2(9.0, -CART_SIZE.y + CART_TOP - 5.0))
+	_tin = _sprite(_pot_layer, "lunchbox", Vector2(11.5, 10.2), Vector2(11.5, -CART_SIZE.y + CART_TOP - 4.4))
+	_sprite(_pot_layer, "trolley", CART_SIZE, Vector2(0.0, -CART_SIZE.y * 0.5))   # 檯面的圍邊在鍋子前面
 	_tin.visible = GameState.has_flag(SHARED)
 	_ladle = Node2D.new()
 	_ladle.z_as_relative = false
-	_ladle.z_index = WorldLayers.ABOVE_CHARACTERS - 3
+	_ladle.z_index = WorldLayers.PROPS + 4   # 在鍋子與碗的前面、人的後面：柄握在手裡
 	_ladle.draw.connect(_draw_ladle)
 	add_child(_ladle)
 
@@ -245,8 +276,14 @@ func let_go() -> void:
 	held = false
 	_scoop = 0.0
 	_scooping = null
+	_queued = false
+	_hands = 0.0
 	if is_instance_valid(player):
 		player.pushing_cart = false
+		player.cart_drive = NAN
+		var visual := player._visual as PlayerVisual
+		if visual != null:
+			visual._input.hand_grip_front = false
 		player.load_scale = 1.0
 	if _camera != null:
 		_camera.release_presentation_focus(self)
@@ -261,8 +298,12 @@ func _physics_process(delta: float) -> void:
 		else:
 			_push(delta)
 			_serve(delta)
+			if held:
+				_hold(delta)   # 勺子先動，手再放上去，才不會慢一格
 	_slosh_speed += (-_slosh * 90.0 - _slosh_speed * 3.4) * delta
 	_slosh = clampf(_slosh + _slosh_speed * delta, -1.0, 1.0)
+	if _scooping == null or not _back or _scoop > 0.86:
+		_level = move_toward(_level, float(pot), delta * 9.0)
 	_place_cart()
 
 
@@ -376,7 +417,7 @@ func _push(delta: float) -> void:
 	if absf(_wheel) >= 46.0:
 		_wheel = 0.0
 		Sfx.play(&"rattle", -26.0)
-	_hold_handle()
+	_draw_near()
 	if _camera == null:
 		var camera := get_viewport().get_camera_2d() as LevelCamera
 		if camera != null and camera.acquire_presentation_focus(self, _view_point(), VIEW):
@@ -390,17 +431,40 @@ func _view_point() -> Vector2:
 	return Vector2(player.global_position.x + 34.0, FLOOR_Y - 44.0)
 
 
-func _hold_handle() -> void:
-	var rig: CharacterRig = (player._visual as PlayerVisual).rig
+## 停在窗口前就把車推到剛好的距離；舀到一半不讓人走開。真的用腳走過去，不是滑過去。
+func _draw_near() -> void:
+	var here := windows.find(_scooping) if _scooping != null else _at_window()
+	player.cart_drive = NAN
+	if here < 0 or _scooping == null and (windows[here].taken or not windows[here].is_ready() or not is_zero_approx(Input.get_axis(&"move_left", &"move_right"))):
+		return
+	var off := _off(here)
+	player.cart_drive = 0.0 if absf(off) < 1.0 else clampf(off / 12.0, -0.7, 0.7)
+
+
+## 離剛好的距離還差多少（正的是要再往前）。
+func _off(i: int) -> float:
+	return windows[i].position.x - STEP_IN - player.global_position.x
+
+
+## 推車時兩隻手在把手上；盛粥時前手握勺、後手扶著鍋邊，眼睛看著碗。
+func _hold(delta: float) -> void:
+	_idle = 0.0 if _scooping != null else _idle + delta
+	var serving := _scooping != null or _hands > 0.0 and _idle < HANDS_STAY and absf(player.velocity.x) < 8.0
+	_hands = move_toward(_hands, 1.0 if serving else 0.0, delta / HANDS_MOVE)
+	var visual := player._visual as PlayerVisual
+	var rig := visual.rig
 	if rig == null or not rig.has_bone(&"arm_front_upper"):
 		return
+	visual._input.hand_grip_front = _hands >= 0.9
 	var bar := Vector2(_handle_x() + 1.0, FLOOR_Y - CART_SIZE.y + 2.0)
+	var w := smoothstep(0.0, 1.0, _hands)
+	var pose := ladle_pose()
+	var up: float = pose[3]
+	if w > 0.0:
+		rig.bow(lerpf(0.16, 0.07, up) * w, lerpf(0.22, 0.1, up) * w)
 	# 前手先放（搆不到就稍微前傾），後手跟著傾過的肩膀放
-	if _scooping == null:
-		rig.place_hand(&"front", bar, 0.0, 1.0, null, LEAN)
-	else:
-		rig.place_hand(&"front", ladle_tip() + Vector2(-6.0, -7.0), 0.6, 1.0, null, LEAN_FAR)
-	rig.place_hand(&"back", bar + Vector2(1.5, -0.6), 0.0)
+	rig.place_hand(&"front", bar.lerp(_grip_of(pose), w), lerpf(0.0, lerpf(0.55, -0.3, up), w), 1.0, null, LEAN_FAR if w > 0.0 else LEAN)
+	rig.place_hand(&"back", (bar + Vector2(1.5, -0.6)).lerp(_pot_mouth() + Vector2(-7.4, 0.5), w), 0.0)
 
 
 # ---------------------------------------------------------------------------
@@ -436,6 +500,7 @@ func _window_prompt(i: int) -> String:
 
 func _use_window(i: int) -> void:
 	if _scooping != null:
+		_queued = true   # 還沒舀完就又按了：這一勺做完馬上接下一勺
 		return
 	if i < bowls.size() and windows[i].taken:
 		if int(windows[i].person.get("back", 1)) <= 0:
@@ -444,12 +509,14 @@ func _use_window(i: int) -> void:
 			return
 		_back = true
 	else:
-		if pot <= 0:
-			_share_lunch()
-			return
 		_back = false
+	_scrape = pot <= 0 and not _back
 	_scooping = windows[i]
 	_scoop = 0.0
+	_landed = false
+	_queued = false
+	if _scrape:
+		Sfx.play(&"rattle", -20.0)
 
 
 ## 鍋子見底、後面還有人：芷姐把自己的便當分出去，之後一人一勺，一定送得完。
@@ -464,13 +531,17 @@ func _share_lunch() -> void:
 func _serve(delta: float) -> void:
 	var here := _at_window()
 	if _scooping != null:
-		_scoop += delta / SCOOP_SECONDS
-		# 站得遠就連人帶車挨近一點，手一定搆得到碗
-		var near := _scooping.position.x - STEP_IN
-		if player.global_position.x < near:
-			player.global_position.x = move_toward(player.global_position.x, near, 36.0 * delta)
+		var hurry := HURRY if _queued or Input.is_action_pressed(&"interact") else 1.0
+		var next_scoop := _scoop + delta / (SCRAPE_SECONDS if _scrape else SCOOP_SECONDS) * hurry
+		# 手還沒握到勺子、車還沒推到位以前，勺子留在鍋裡
+		if _hands >= 1.0 and (absf(_off(windows.find(_scooping))) < 1.5 or next_scoop < 0.14):
+			_scoop = next_scoop
+		if not _landed and _scoop >= (0.62 if _scrape else TAKEN_BACK if _back else POURED):
+			_landed = true
+			if not _scrape:
+				_land()
 		if _scoop >= 1.0:
-			_land()
+			_end_scoop()
 		return
 	# 按住就一勺接一勺；剛亮起來的這一扇才會連續舀，勻回來的要一勺一勺按；分便當之後一人一勺。
 	if here >= 0 and here == bowls.size() - 1 and not windows[here].taken and not GameState.has_flag(SHARED) and Input.is_action_pressed(&"interact") and _window_ready(here) and not GameplayLock.is_locked():
@@ -501,10 +572,22 @@ func _light(i: int) -> void:
 		_say("empty")
 
 
-func _land() -> void:
+## 勺子回到鍋裡：還按著或又按過就接著下一勺，鍋底刮過了就知道沒有了。
+func _end_scoop() -> void:
 	var i := windows.find(_scooping)
+	var again := _queued
 	_scooping = null
 	_scoop = 0.0
+	_queued = false
+	if _scrape:
+		_scrape = false
+		_share_lunch()
+	elif again and _window_ready(i):
+		_use_window(i)
+
+
+func _land() -> void:
+	var i := windows.find(_scooping)
 	if _back:
 		var amount := mini(int(windows[i].person.get("back", 1)), bowls[i] - 1)
 		bowls[i] -= amount
@@ -556,46 +639,99 @@ func _pot_mouth() -> Vector2:
 
 
 func pot_share() -> float:
-	return clampf(float(pot) / (float(_spec["bowl"]) * float(_spec["portions"])), 0.0, 1.0)
+	return clampf(_level / (float(_spec["bowl"]) * float(_spec["portions"])), 0.0, 1.0)
 
 
 func _draw_porridge(on: Node2D) -> void:
 	MealWindow.draw_surface(on, Vector2(0.0, -POT_SIZE.y * 0.837), Vector2(POT_SIZE.x * 0.385, 1.75), pot_share(), 6.0, _slosh * 0.16)
 
 
-## 勺子從鍋裡舀起來、送到碗上、翻過去；勻回來時路線反過來。
+## 勺子現在的樣子：[勺尖位置, 柄的方向（弧度，0 往後、越大越直）, 勺口往前倒多少, 0 在鍋裡～1 在碗上]。
+func ladle_pose() -> Array:
+	var keys: Array = SCRAPE if _scrape else TAKE_BACK if _back else GIVE
+	var t := _scoop if _scooping != null else 0.0
+	var k := 1
+	while k < keys.size() - 1 and t > float(keys[k][0]):
+		k += 1
+	var at: Array = [keys[maxi(k - 2, 0)], keys[k - 1], keys[k], keys[mini(k + 1, keys.size() - 1)]]
+	var u := (t - float(at[1][0])) / (float(at[2][0]) - float(at[1][0]))
+	var v := []
+	for n in range(1, 6):
+		v.append(cubic_interpolate_in_time(float(at[1][n]), float(at[2][n]), float(at[0][n]), float(at[3][n]), u,
+			float(at[2][0]) - float(at[1][0]), float(at[0][0]) - float(at[1][0]), float(at[3][0]) - float(at[1][0])))
+	var over := clampf(v[4], 0.0, 1.0)
+	# 粥少了要伸得深一點
+	var from := _pot_mouth() + Vector2(0.0, 3.4 * (1.0 - pot_share()) if not _scrape else 0.0)
+	var to := _scooping.bowl_mouth() if _scooping != null else from
+	return [from.lerp(to, over) + Vector2(v[0], v[1]), deg_to_rad(v[2]), v[3], over]
+
+
 func ladle_tip() -> Vector2:
-	var pot_at := _pot_mouth() + Vector2(1.0, 1.0)
-	if _scooping == null:
-		return pot_at
-	var bowl_at := _scooping.bowl_mouth() + Vector2(0.0, -2.5)
-	var t := 1.0 - _scoop if _back else _scoop
-	if t < 0.25:
-		return pot_at + Vector2(0.0, sin(t / 0.25 * PI) * 2.0)
-	var way := smoothstep(0.25, 0.7, t)
-	return pot_at.lerp(bowl_at, way) - Vector2(0.0, sin(way * PI) * 4.0)
+	return ladle_pose()[0]
+
+
+func _grip_of(pose: Array) -> Vector2:
+	return (pose[0] as Vector2) + Vector2.from_angle(PI + float(pose[1])) * LADLE
+
+
+## 勺子裡有沒有粥。
+func _loaded() -> bool:
+	if _scooping == null or _scrape:
+		return false
+	return _scoop > TAKEN_BACK - 0.06 and _scoop < 0.92 if _back else _scoop > 0.18 and _scoop < POURED + 0.08
 
 
 func _draw_ladle() -> void:
 	if _ladle == null or not _playable or not GameState.has_flag(STARTED) or GameState.has_flag(DONE):
 		return
-	var tip := ladle_tip()
-	var t := 1.0 - _scoop if _back else _scoop
-	var tilt := 0.0 if _scooping == null else smoothstep(0.72, 0.95, t) * 1.1
-	var grip := tip + Vector2(-6.5, -7.5) if _scooping != null else tip + Vector2(-3.4, -8.0)
-	_ladle.draw_line(tip + Vector2(-1.4, -0.6), grip, STEEL.darkened(0.6), 1.5, true)
-	_ladle.draw_line(tip + Vector2(-1.4, -0.6), grip, STEEL, 0.8, true)
-	if _scooping == null:
-		return
+	var pose := ladle_pose()
+	var tip: Vector2 = pose[0]
+	var tilt: float = pose[2]
+	var back := Vector2.from_angle(PI + float(pose[1]))
+	var end := tip + back * (LADLE + 2.2)
+	# 鍋子的前緣與粥面擋住伸進去的那一段
+	var mouth := _pot_mouth()
+	var deep := mouth + Vector2(0.0, (1.0 - pot_share()) * 6.0)
+	var open := PackedVector2Array([mouth + Vector2(40.0, -40.0), mouth + Vector2(-40.0, -40.0), mouth + Vector2(-40.0, 0.0)])
+	if float(pose[3]) < 0.5:
+		var wide := POT_SIZE.x * 0.385
+		for i in 13:
+			var side := cos(PI - PI * i / 12.0)
+			var low := sqrt(maxf(0.0, 1.0 - side * side)) * 1.75
+			open.append(Vector2(mouth.x + side * wide, minf(mouth.y + low, deep.y + low if pot_share() > 0.0 else INF)))
+		open.append(mouth + Vector2(40.0, 0.0))
+	else:
+		open.append(mouth + Vector2(-40.0, 40.0))
+		open.append(mouth + Vector2(40.0, 40.0))
 	var cup := PackedVector2Array()
-	for i in 9:
-		cup.append(tip + Vector2.from_angle(PI * i / 8.0 + tilt) * Vector2(1.9, 1.7))
-	_ladle.draw_colored_polygon(cup, STEEL.darkened(0.25))
-	if t > 0.2 and t < 0.9:
-		_ladle.draw_line(cup[0], cup[8], PORRIDGE, 1.1, true)
-	if t > 0.78 and not _back:
-		var bowl := _scooping.bowl_mouth()
-		_ladle.draw_line(cup[0], Vector2(cup[0].x + 0.2, bowl.y + 0.4), PORRIDGE, 1.2, true)
+	for i in 11:
+		cup.append(tip + (Vector2.from_angle(PI * i / 10.0) * Vector2(2.3, 2.1)).rotated(tilt))
+	for line: Array in [[1.5, STEEL.darkened(0.62)], [0.8, STEEL.darkened(0.05)]]:
+		for part in Geometry2D.intersect_polyline_with_polygon(PackedVector2Array([cup[10].lerp(tip, 0.2), end]), open):
+			_ladle.draw_polyline(part, line[1], line[0])   # 不柔邊：放大以後柔邊會糊成一片
+	for shape in Geometry2D.intersect_polygons(cup, open):
+		if Geometry2D.triangulate_polygon(shape).is_empty():
+			continue  # 只露出一條線那麼薄
+		if Geometry2D.triangulate_polygon(shape).is_empty():
+			continue  # 只露出一條線那麼薄
+		_ladle.draw_colored_polygon(shape, STEEL.darkened(0.35))
+	if float(pose[3]) < 0.5 and tip.y > deep.y - 0.5:
+		return
+	# 勺口：裝著粥是滿的，空的看得到裡面的暗處
+	var brim := PackedVector2Array()
+	for i in 14:
+		brim.append(tip + (Vector2.from_angle(TAU * i / 14.0) * Vector2(2.2, 0.75)).rotated(tilt))
+	for shape in Geometry2D.intersect_polygons(brim, open):
+		if not Geometry2D.triangulate_polygon(shape).is_empty():
+			_ladle.draw_colored_polygon(shape, PORRIDGE if _loaded() else STEEL.darkened(0.6))
+	for part in Geometry2D.intersect_polyline_with_polygon(cup, open):
+		_ladle.draw_polyline(part, STEEL.lightened(0.15), 0.45)
+	if _loaded() and tilt > 0.5:
+		var over_bowl := float(pose[3]) > 0.5
+		var into := _scooping.bowl_mouth().y + 1.6 if over_bowl else minf(deep.y, mouth.y + 1.2)
+		_ladle.draw_line(cup[0], Vector2(cup[0].x + 0.3, into), PORRIDGE, 1.3, true)
+		if over_bowl:
+			_ladle.draw_circle(Vector2(cup[0].x + 0.3, into), 1.1, PORRIDGE)
 
 
 func _exit_tree() -> void:

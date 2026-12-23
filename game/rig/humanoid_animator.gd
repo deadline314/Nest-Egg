@@ -2089,6 +2089,13 @@ func place_hand(which: StringName, target: Vector2, hand_angle: float, weight :=
 	return true
 
 
+func bow(chest: float, head: float) -> void:
+	_rig.bone(&"chest").rotation += chest
+	if _rig.has_bone(&"head"):
+		_rig.bone(&"head").rotation += head
+	_forward_kinematics()
+
+
 ## 手掌朝哪裡：預設照指定的角度。過場與場景人物另外限制手腕彎多少（NpcAnimator）。
 func _palm_angle(_chain: Array, _target: Vector2, _offset: Vector2, hand_angle: float) -> float:
 	return hand_angle

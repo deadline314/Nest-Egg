@@ -604,6 +604,14 @@ func place_hand(which: StringName, world_target: Vector2, world_angle: float, we
 	return placed
 
 
+## 看著手上的事：上身往前傾一點、頭再低一點（弧度）。先傾再 place_hand，手才會放在傾過的肩膀搆得到的地方。
+func bow(chest: float, head: float) -> void:
+	if not _valid or animator == null or not is_finite(chest) or not is_finite(head):
+		return
+	animator.bow(chest, head)
+	refresh_limbs()
+
+
 ## 目前可見手圖的來源像素 → 手骨本地點。只在配置接觸時量，不讀回整張圖片。
 func hand_source_point(which: StringName, point: Vector2) -> Vector2:
 	if not point.is_finite():

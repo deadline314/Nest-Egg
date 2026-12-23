@@ -68,7 +68,11 @@ static func draw_surface(on: CanvasItem, mouth: Vector2, radius: Vector2, share:
 		on.draw_colored_polygon(shape, MealRound.PORRIDGE)
 	if share > 0.12:
 		var top := mouth + Vector2(0.0, (1.0 - share) * depth)
-		on.draw_arc(top, radius.x * shrink * 0.55, PI * 1.15, PI * 1.6, 8, Color(1, 1, 1, 0.55), radius.y * 0.2, true)
+		var shine := PackedVector2Array()
+		for i in 9:
+			shine.append(top + (Vector2.from_angle(lerpf(PI * 1.15, PI * 1.6, i / 8.0)) * radius * shrink * 0.55).rotated(tilt))
+		for line in Geometry2D.intersect_polyline_with_polygon(shine, rim):  # 快見底時不能亮到鍋子外面
+			on.draw_polyline(line, Color(1, 1, 1, 0.45), radius.y * 0.2, true)
 
 
 func is_empty_room() -> bool:
