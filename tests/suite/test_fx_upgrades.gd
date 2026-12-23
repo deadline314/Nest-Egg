@@ -1127,6 +1127,11 @@ func _test_guard_arm_transition() -> void:
 	await end_level(level)
 
 
+## 舉盾、放盾時手腕一格最多移動多少（像素）；轉身途中舉盾另計。
+const GUARD_STEP := 6.0
+const GUARD_TURN_STEP := 10.0
+
+
 ## 格擋時拿著長柄、短刃或軟鞭，板身與武器不能交叉。
 func _test_melee_guard_clearance() -> void:
 	await open_level(20.0)
@@ -1149,6 +1154,8 @@ func _test_melee_guard_clearance() -> void:
 				await physics_frames(3)
 				var previous := visual.shield_wrist_local()
 				var largest_step := 0.0
+				# 剛換邊就舉盾：手正跟著轉身繞過身前（NE-590），走得比平常舉盾快。
+				var step_limit := GUARD_TURN_STEP if visual.rig.turn.is_active() else GUARD_STEP
 				Input.action_press(&"block")
 				for frame in 12:
 					await physics_frames(1)
@@ -1175,7 +1182,7 @@ func _test_melee_guard_clearance() -> void:
 					var wrist_at := visual.shield_wrist_local()
 					largest_step = maxf(largest_step, previous.distance_to(wrist_at))
 					previous = wrist_at
-				if largest_step > 6.0 or visual._input.shield_forward:
+				if largest_step > step_limit or visual._input.shield_forward:
 					failures.append("%s facing %d pitch %.2f: wrist step %.2f" % [weapon.id if weapon != null else "unarmed", facing, pitch, largest_step])
 	check(failures.is_empty(), "the reinforced forearm clears held melee gear in all checked poses: %s" % [failures.slice(0, 8)])
 	_press_stick(Vector2.ZERO)
