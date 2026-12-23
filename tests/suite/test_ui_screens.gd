@@ -581,7 +581,7 @@ func _test_story_language_preference() -> void:
 	check(menu.item_count == StoryLocale.LANGUAGES.size() and menu.get_item_text(1) == "日本語",
 			"display settings offer all supported story languages")
 	menu.get_popup().index_pressed.emit(1)
-	check(Settings.get_story_language() == "ja" and Story.language == active and screen._status.text.contains("重新啟動"),
+	check(Settings.get_story_language() == "ja" and Story.language == active and screen._status.text.contains("下次開遊戲"),
 			"choosing a language persists it for restart without resetting the current story")
 	check(not Settings.set_story_language("unknown") and Settings.get_story_language() == "ja",
 			"unsupported preferences cannot overwrite the saved language")

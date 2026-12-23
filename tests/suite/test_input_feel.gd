@@ -107,7 +107,7 @@ func _test_air_jump() -> void:
 	await physics_frames(90)
 	GameState.set_flag(&"ledger_disk_obtained", true, false)
 	check(player.has_air_jump(), "the actual persisted disk milestone unlocks aerial movement")
-	check(level.hud._hint_template.contains("{jump}") and level.hud._hint_template.contains("空中再躍"), "unlock guidance uses the player's current jump binding")
+	check(level.hud._hint_template.contains("{jump}") and level.hud._hint_template.contains("跳兩次"), "unlock guidance uses the player's current jump binding")
 	await _air_jump_press()
 	Input.action_release(&"jump")
 	await physics_frames(8)

@@ -48,7 +48,7 @@ const HUD_TEXT := {
 ## 按住與連按的規則（NE-229），一行一件事；設定的「按鍵」「手把」分頁顯示，按鍵名稱跟著目前裝置與改鍵。
 ## 放開跳躍會截短跳躍，射擊與格擋能持續按住，近戰與衝刺有輸入緩衝（data/feel/input.json）。
 const HOLD_RULES: Array[String] = [
-	"{jump} 按久一點跳得高，早點放開跳得低。",
+	"按住 {jump} 跳得高，早點放開跳得低。",
 	"按住 {move_down}，用 {move_left}／{move_right} 蹲行。",
 	"按住 {shoot} 連射，按住 {block} 擋住正面。",
 	"出招時按 {melee} 會接下一招。衝刺快好的時候，可以先按 {dash}。",

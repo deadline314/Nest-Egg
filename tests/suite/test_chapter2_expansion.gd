@@ -115,7 +115,7 @@ func _test_curtain_kills_a_player_who_stops() -> void:
 	await physics_frames(6)
 	EventBus.toast_requested.disconnect(listener)
 	check(curtain.phase == LightCurtain.Phase.RUNNING, "crossing the start sets the curtain off")
-	check(toasts.any(func(t: String) -> bool: return t.contains("持續前進")), "the player is told to keep moving")
+	check(toasts.any(func(t: String) -> bool: return t.contains("一直往前走")), "the player is told to keep moving")
 	var gap := curtain.gap_to_player()
 	check(gap > 14.0 * 16.0 and gap < 19.0 * 16.0, "the curtain starts well behind the player (%.0f px)" % gap)
 	for i in 60 * 7:

@@ -400,7 +400,7 @@ func _test_tooltips() -> void:
 	check(hud.boss_bar.tooltip_text != "", "頭目血條有說明")
 	var original := Story.language
 	var help := {
-		"zh": ["改裝武器", "頭目轉階"],
+		"zh": ["改裝武器", "頭目會變招"],
 		"ja": ["武器を改造", "次の段階"],
 		"en": ["upgrade weapons", "phase changes"],
 	}
@@ -506,7 +506,7 @@ func _test_localized_hud_help() -> void:
 		"en": ["reflect bullets.", "Guard broken."],
 	}
 	var locales := {
-		"zh": ["開啟操作說明", "剩 3 條命", "快速道具", "消耗品", "擊敗敵人"],
+		"zh": ["開啟操作說明", "剩 3 條命", "快速道具", "消耗品", "打倒敵人"],
 		"ja": ["操作ガイド", "残機 ×3", "クイックアイテム", "消耗品", "敵撃破"],
 		"en": ["Controls", "Lives ×3", "quick item", "consumables", "defeating enemies"],
 	}
