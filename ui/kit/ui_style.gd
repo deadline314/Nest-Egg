@@ -9,6 +9,7 @@ const PATH := "res://data/ui/ui_style.json"
 const DEFAULTS := {
 	"colors": {
 		"ink": "eafff2", "muted": "94b8a4", "accent": "a8ffc8", "danger": "ff3a2f", "panel": "04140b", "line": "5f9477",
+		"on": "04140b", "data": "eafff2", "glow_a": "a8ffc8", "glow_b": "a8ffc8", "glow_c": "a8ffc8", "spark": "eafff2", "trace": "5f9477",
 	},
 	"shade": {"alpha": 0.78, "feather": 14.0, "menu": 0.92},
 	"keycap": {"pad_x": 3.0, "pad_y": 0.0},
@@ -16,7 +17,13 @@ const DEFAULTS := {
 	"type": {"strong_embolden": 0.4, "inverse_embolden": 0.65},
 	"scan": {"dark": 0.16},
 	"motion": {"snap": 0.08, "enter": 0.12, "move": 0.18, "emphasis": 0.3, "exit": 0.16, "stagger": 0.04},
+	"fx": {
+		"on": 0.0, "lift": 0.12, "flow": 0.05, "open": 0.22, "slide": 0.1, "reveal": 0.13, "scramble": 0.26, "roll": 0.34, "pulse": 0.34,
+		"chroma": 0.0, "brackets": 0.0, "haze": 0.0, "trace": 0.0, "band_every": 9.0, "band": 0.0, "bob": 2.0, "sheen_every": 4.5,
+	},
 }
+## 開發時換一套樣式來看：--ui-look=<looks 裡的名稱>。
+const LOOK_ARG := "--ui-look="
 const SCAN_SHADER := preload("res://ui/kit/scan_lines.gdshader")
 ## 暗暈貼圖的邊長與柔邊寬度（貼圖像素）。
 const SHADE_PX := 48
@@ -29,15 +36,25 @@ static var _inverse: FontVariation
 static var _shade_texture: ImageTexture
 static var _shade: StyleBoxTexture
 static var _scan: ShaderMaterial
+static var _title: ShaderMaterial
+## 測試用：指定一套樣式（空字串＝照檔案）。
+static var _look_override := ""
 
 
 ## 測試用：換一份樣式（傳空字典回到檔案）。
 static func override(data: Dictionary) -> void:
 	_data = _validated(data, str(data.get("_origin", "override"))) if not data.is_empty() else {}
+	_look_override = ""
 	_colors.clear()
 
 
-## 色彩角色：ink、muted、accent、danger、panel、line。
+## 測試用：換成檔案裡的某一套樣式（空字串回到檔案指定的那套）。已建立的主題不會跟著變。
+static func override_look(look: String) -> void:
+	override({})
+	_look_override = look
+
+
+## 色彩角色：ink、muted、accent、danger、panel、line；on（選取列上的字）、data（數據）、glow_a～c（漸層）、spark（電弧與亮線）、trace（背景走線）。
 static func color(role: StringName) -> Color:
 	if _colors.is_empty():
 		var section: Dictionary = _style()["colors"]
@@ -126,7 +143,22 @@ static func shade(canvas: CanvasItem, rect: Rect2, alpha := 1.0) -> void:
 	_shade.draw(canvas.get_canvas_item(), rect)
 
 
-## 反白塊：選到的那一列、按鍵、講者名字。字用 panel 色。
+## 選到的那一列的底：舊螢幕綠是一整塊；有漸層的樣式是三色漸層。字用 on 色。
+static func select_box(padding := Vector4(3, 0, 3, 0)) -> StyleBox:
+	if value("fx", "on") <= 0.0:
+		return block(color(&"accent"), padding)
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+	gradient.colors = PackedColorArray([color(&"glow_a"), color(&"glow_b"), color(&"glow_c")])
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.height = 1
+	var box := StyleBoxTexture.new()
+	box.texture = texture
+	return _pad(box, padding)
+
+
+## 反白塊：按鍵、講者名字。字用 panel 色。
 static func block(fill: Color, padding := Vector4(3, 0, 3, 0)) -> StyleBoxFlat:
 	var box := StyleBoxFlat.new()
 	box.bg_color = fill
@@ -175,6 +207,25 @@ static func scan_material() -> ShaderMaterial:
 	return _scan
 
 
+## 標題的材質：掃描線加上流動的漸層；沒有漸層的樣式就是一般的掃描線。
+static func title_material() -> ShaderMaterial:
+	if value("fx", "on") <= 0.0:
+		return scan_material()
+	if _title == null:
+		_title = scan_material().duplicate()
+		apply_glow(_title)
+		_title.set_shader_parameter(&"gradient", 1.0)
+	return _title
+
+
+## 把漸層的三個顏色與流速交給著色器（ui_glow.gdshaderinc）。
+static func apply_glow(material: ShaderMaterial) -> void:
+	for role: StringName in [&"glow_a", &"glow_b", &"glow_c", &"spark"]:
+		material.set_shader_parameter(role, color(role))
+	material.set_shader_parameter(&"lift", value("fx", "lift"))
+	material.set_shader_parameter(&"flow", value("fx", "flow"))
+
+
 static func _style() -> Dictionary:
 	if _data.is_empty():
 		var text := FileAccess.get_file_as_string(PATH)
@@ -183,11 +234,22 @@ static func _style() -> Dictionary:
 			push_error("[UiStyle] %s：讀不到或不是 JSON 物件，使用內建預設。" % PATH)
 			parsed = {}
 		_data = _validated(parsed, PATH)
+		var look := _look_override if not _look_override.is_empty() else str((parsed as Dictionary).get("look", ""))
+		if OS.is_debug_build():
+			for arg in OS.get_cmdline_user_args():
+				if arg.begins_with(LOOK_ARG):
+					look = arg.trim_prefix(LOOK_ARG)
+		if not look.is_empty():
+			var looks: Variant = (parsed as Dictionary).get("looks")
+			if looks is Dictionary and (looks as Dictionary).get(look) is Dictionary:
+				_data = _validated(looks[look], "%s looks.%s" % [PATH, look], _data)
+			else:
+				push_error("[UiStyle] %s look：沒有「%s」這套樣式，使用舊螢幕綠。" % [PATH, look])
 	return _data
 
 
-static func _validated(source: Dictionary, origin: String) -> Dictionary:
-	var out: Dictionary = DEFAULTS.duplicate(true)
+static func _validated(source: Dictionary, origin: String, base: Dictionary = DEFAULTS) -> Dictionary:
+	var out: Dictionary = base.duplicate(true)
 	for section: String in out:
 		var given: Variant = source.get(section, {})
 		if not given is Dictionary:

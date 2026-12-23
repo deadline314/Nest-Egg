@@ -194,13 +194,16 @@ func _build_layout() -> void:
 	_title = UiKit.pixel("", 12, UiStyle.color(&"muted"))
 	_title.position = TITLE_AT
 	_frame.add_child(_title)
-	_sweep = UiStyle.scan_material().duplicate()
+	_sweep = UiStyle.title_material().duplicate()
 	_tabs = VBoxContainer.new()
 	_tabs.position = CATEGORY_AREA.position
 	_tabs.size = CATEGORY_AREA.size
 	_tabs.add_theme_constant_override(&"separation", 0)
 	_frame.add_child(_tabs)
 
+	var selector := UiSelector.attach(_frame)
+	if selector != null:
+		selector.pick = func() -> Control: return _pages[_current].selected_control()
 	_page_host = Control.new()
 	_page_host.position = PAGE_AREA.position
 	_page_host.size = PAGE_AREA.size
@@ -210,7 +213,7 @@ func _build_layout() -> void:
 	_credits_name = UiKit.caption("")
 	_credits_name.position = CREDITS_AT
 	_frame.add_child(_credits_name)
-	_credits = UiKit.pixel("", 24)
+	_credits = UiKit.pixel("", 24, UiStyle.color(&"data"))
 	_credits.position = CREDITS_AT + Vector2(0, 11)
 	_credits.mouse_filter = Control.MOUSE_FILTER_PASS
 	_frame.add_child(_credits)
@@ -320,6 +323,9 @@ func _sweep_in() -> void:
 	if _sweep_tween != null and _sweep_tween.is_valid():
 		_sweep_tween.kill()
 	_sweep.set_shader_parameter(&"reveal", 1.0)
+	if UiFx.on():
+		UiFx.scramble(_frame, _tab_buttons[_current])
+		return
 	if Settings.get_reduce_ui_motion():
 		return
 	_sweep.set_shader_parameter(&"extent", _tab_buttons[_current].get_combined_minimum_size())
@@ -399,6 +405,10 @@ func _set_open_state(open_state: bool) -> void:
 func _play_open_animation() -> void:
 	_kill_open_tween()
 	_root.modulate.a = 1.0
+	if UiFx.on():
+		UiFx.power_on(_root)
+		UiFx.roll(_credits)
+		return
 	_sweep_in()
 	if Settings.get_reduce_ui_motion():
 		return

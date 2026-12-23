@@ -48,7 +48,7 @@ static func invert_labels(root: Node, on: bool) -> void:
 		if on:
 			if not label.has_meta(PLAIN_COLOR):
 				label.set_meta(PLAIN_COLOR, label.get_theme_color(&"font_color"))
-			label.add_theme_color_override(&"font_color", UiStyle.color(&"panel"))
+			label.add_theme_color_override(&"font_color", UiStyle.color(&"on"))
 		elif label.has_meta(PLAIN_COLOR):
 			label.add_theme_color_override(&"font_color", label.get_meta(PLAIN_COLOR))
 			label.remove_meta(PLAIN_COLOR)

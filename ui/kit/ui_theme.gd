@@ -28,14 +28,14 @@ static func build(font: Font, base_size: int) -> Theme:
 ## 平常只有字；停留與焦點是整列反白；按住（或切換鈕開著）是暗一階的反白，焦點疊上去仍分得出來。
 static func _buttons(t: Theme) -> void:
 	var accent := UiStyle.color(&"accent")
-	var dark := UiStyle.color(&"panel")
-	var on := UiStyle.block(accent, ROW_PADDING)
+	var dark := UiStyle.color(&"on")
+	var on := UiStyle.select_box(ROW_PADDING)
 	t.set_stylebox(&"normal", &"Button", UiStyle.empty_box(ROW_PADDING))
 	t.set_stylebox(&"disabled", &"Button", UiStyle.empty_box(ROW_PADDING))
 	t.set_stylebox(&"hover", &"Button", on)
 	t.set_stylebox(&"focus", &"Button", on)
 	t.set_stylebox(&"hover_pressed", &"Button", on)
-	t.set_stylebox(&"pressed", &"Button", UiStyle.block(accent.darkened(0.35), ROW_PADDING))
+	t.set_stylebox(&"pressed", &"Button", UiStyle.block(Color(UiStyle.color(&"glow_b"), 0.45) if UiFx.on() else accent.darkened(0.35), ROW_PADDING))
 	t.set_color(&"font_color", &"Button", UiStyle.color(&"ink"))
 	for state: StringName in [&"font_hover_color", &"font_focus_color", &"font_pressed_color", &"font_hover_pressed_color"]:
 		t.set_color(state, &"Button", dark)
@@ -47,8 +47,8 @@ static func _buttons(t: Theme) -> void:
 	# 下拉選單沿用按鈕外觀。
 	for state: StringName in [&"normal", &"hover", &"pressed", &"focus", &"disabled"]:
 		t.set_stylebox(state, &"OptionButton", t.get_stylebox(state, &"Button"))
-	t.set_stylebox(&"panel", &"PopupMenu", UiStyle.block(dark, Vector4(4, 4, 4, 4)))
-	t.set_stylebox(&"hover", &"PopupMenu", UiStyle.block(accent, Vector4()))
+	t.set_stylebox(&"panel", &"PopupMenu", UiStyle.block(UiStyle.color(&"panel"), Vector4(4, 4, 4, 4)))
+	t.set_stylebox(&"hover", &"PopupMenu", UiStyle.select_box(Vector4()))
 	t.set_color(&"font_color", &"PopupMenu", UiStyle.color(&"ink"))
 	t.set_color(&"font_hover_color", &"PopupMenu", dark)
 

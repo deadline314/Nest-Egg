@@ -230,7 +230,10 @@ static func caption(text: String, color := UiStyle.color(&"muted"), align := HOR
 
 ## 整頁畫面的標題：像素大字，一頁只有一個。危險畫面才換顏色。
 static func screen_title(text: String, tint := Color.TRANSPARENT, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
-	return pixel(text, SCREEN_TITLE_SIZE, UiStyle.color(&"accent") if tint.a <= 0.0 else tint, align)
+	var title := pixel(text, SCREEN_TITLE_SIZE, UiStyle.color(&"accent") if tint.a <= 0.0 else tint, align)
+	if tint.a <= 0.0:
+		title.material = UiStyle.title_material()
+	return title
 
 
 ## 像素字的標籤：大數字、分類名稱、按鍵、人名、武器代號。缺字時整串改用內文粗體。

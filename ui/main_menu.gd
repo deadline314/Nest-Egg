@@ -157,8 +157,10 @@ func _build_main_page() -> void:
 	_main_page = Control.new()
 	_main_page.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_ui.add_child(_main_page)
+	UiSelector.attach(_main_page)
 
 	var title := UiKit.pixel("NEST EGG", TITLE_SIZE, UiStyle.color(&"accent"))
+	title.material = UiStyle.title_material()
 	title.position = TITLE_AT
 	_main_page.add_child(title)
 	var subtitle := UiKit.pixel(_text("subtitle"), 12)
@@ -290,9 +292,12 @@ func _build_difficulty_page() -> void:
 
 	var shade := ColorRect.new()
 	shade.color = Color(UiStyle.color(&"panel").darkened(0.5), 0.86)
+	if UiFx.on():
+		shade.material = UiFx.backdrop(false)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_difficulty_page.add_child(shade)
+	UiSelector.attach(_difficulty_page, 1)
 
 	var heading := UiKit.screen_title(_text("difficulty"))
 	heading.position = Vector2(36, 28)
@@ -398,7 +403,10 @@ func _open_difficulty() -> void:
 		if card.button_pressed:
 			card.grab_focus()
 			break
-	UiMotion.stagger_in(_cards)
+	if UiFx.on():
+		UiFx.power_on(_difficulty_page, _start_button.get_global_rect().get_center().y / size.y)
+	else:
+		UiMotion.stagger_in(_cards)
 
 
 func _on_back() -> void:

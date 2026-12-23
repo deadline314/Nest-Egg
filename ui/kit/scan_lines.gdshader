@@ -1,4 +1,5 @@
 shader_type canvas_item;
+#include "res://ui/kit/ui_glow.gdshaderinc"
 // 舊螢幕的掃描線與「一格一格刷出來」（NE-592）。只算自己畫的像素，不讀畫面。
 // 線距以實際畫面像素計（1080p 一條 4 像素），720p 到 4K 看起來一樣粗。
 
@@ -11,6 +12,9 @@ uniform float reveal : hint_range(0.0, 1.0) = 1.0;
 uniform vec2 extent = vec2(1.0);
 uniform float cell = 6.0;
 
+/** 1 = 字的顏色改成流動的漸層（標題）。 */
+uniform float gradient : hint_range(0.0, 1.0) = 0.0;
+
 varying vec2 local;
 
 void vertex() {
@@ -18,6 +22,9 @@ void vertex() {
 }
 
 void fragment() {
+	if (gradient > 0.0) {
+		COLOR.rgb = mix(COLOR.rgb, title_glow(SCREEN_UV, TIME), gradient);
+	}
 	float period = max(2.0, floor(1.0 / SCREEN_PIXEL_SIZE.y / 270.0));
 	float line = step(period * 0.5, mod(FRAGCOORD.y, period));
 	if (overlay) {

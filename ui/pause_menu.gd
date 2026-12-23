@@ -96,6 +96,7 @@ func _ready() -> void:
 	# Keep the pause modal's existing click barrier over the frozen world.
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	_root.add_child(shade)
+	UiSelector.attach(_root, 1)
 
 	# 整頁版面（NE-592）：左邊大標題與選項，右邊進度與操作，下方按鍵列。沒有框。
 	var menu := UiPanel.new(_text("title"), Color.TRANSPARENT, UiPanel.LOOK_OPEN, UiKit.SCREEN_TITLE_SIZE)
@@ -300,7 +301,12 @@ func open() -> void:
 	UiCue.fire(&"ui_panel_open", self)
 	_refresh_info()
 	_resume_button.grab_focus()
-	UiMotion.stagger_in([_menu_panel, _info_panel])
+	if UiFx.on():
+		UiFx.power_on(_root)
+		for value: Label in _status_grid.find_children("*", "Label", true, false):
+			UiFx.roll(value)
+	else:
+		UiMotion.stagger_in([_menu_panel, _info_panel])
 
 
 func close() -> void:
@@ -367,7 +373,7 @@ func _rebuild_status(lines: Array[String]) -> void:
 		name.custom_minimum_size.x = 0
 		_status_grid.add_child(name)
 		# 用版面角色的字級（UiKit.label 會把任意字級吸附到 11／標題級，文字放大時會忽大忽小）。
-		var value := UiKit.styled(found.get_string(2) if found != null else "", &"title", UiStyle.color(&"ink"))
+		var value := UiKit.styled(found.get_string(2) if found != null else "", &"title", UiStyle.color(&"data"))
 		value.custom_minimum_size.x = 0
 		values.append(value)
 	for value in values:

@@ -54,6 +54,11 @@ func activate() -> void:
 	pass
 
 
+## 目前選到的那一列（選取底跟著它走）；沒有清單的頁是 null。
+func selected_control() -> Control:
+	return null
+
+
 ## 目前選取項目的一句說明（沒有則為空字串）。
 func current_hint() -> String:
 	return ""

@@ -102,6 +102,10 @@ func confirm_item() -> Variant:
 	return ("" if entry.action_enabled else KeyLegend.DIM_MARK) + "{ui_accept} " + verb.strip_edges()
 
 
+func selected_control() -> Control:
+	return _cards[_selected] if _selected < _cards.size() else null
+
+
 func legend_extra() -> String:
 	return _detail.scroll_legend() if _detail != null else ""
 

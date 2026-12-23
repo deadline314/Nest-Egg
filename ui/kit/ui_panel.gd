@@ -24,6 +24,8 @@ func _init(title := "", tint := Color.TRANSPARENT, p_look: StringName = LOOK_PAN
 	add_child(column)
 	if title != "":
 		_title_label = UiKit.pixel(title, title_size, UiStyle.color(&"accent") if tint.a <= 0.0 else tint)
+		if tint.a <= 0.0:
+			_title_label.material = UiStyle.title_material()
 		column.add_child(_title_label)
 	body = VBoxContainer.new()
 	body.add_theme_constant_override(&"separation", 6)

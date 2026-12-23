@@ -71,7 +71,7 @@ func show_entry(entry: InventoryEntry, empty_text := "", animate := true) -> voi
 		child.visible = (child == _empty) == (entry == null)
 	if entry == null:
 		return
-	_show_picture(entry)
+	_show_picture(entry, animate)
 	set_tag(entry.detail_tag)
 	for child in _stats.get_children():
 		_stats.remove_child(child)
@@ -84,6 +84,9 @@ func show_entry(entry: InventoryEntry, empty_text := "", animate := true) -> voi
 	_body.text = UiKit.keep_tail(entry.detail_body)
 	if animate:
 		_fade_in()
+		for value: Label in _stats.find_children("*", "Label", true, false):
+			if value.has_meta(PixelText.META):
+				UiFx.roll(value)
 
 
 ## 更新標籤，同時保留選取項目的詳情與捲動位置。
@@ -93,12 +96,13 @@ func set_tag(text: String) -> void:
 
 
 ## 高清圖等比縮放填滿；像素圖示只放大整數倍，邊緣不糊。
-func _show_picture(entry: InventoryEntry) -> void:
+func _show_picture(entry: InventoryEntry, animate: bool) -> void:
 	var sharp := entry.detail_icon == null
 	_picture.texture = entry.icon if sharp else entry.detail_icon
 	_picture.visible = show_picture and _picture.texture != null
 	_picture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if sharp else CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_picture.modulate.a = 0.4 if entry.dimmed else 1.0
+	UiFx.show_picture(_picture, animate)
 
 
 ## 「名稱　數值單位」拆成三段：名稱小字在上，數字用像素大字，單位小字跟在後面。
@@ -116,7 +120,7 @@ static func _stat(line: String) -> Control:
 	if parts[1].is_empty():
 		row.add_child(UiKit.label(parts[2]))
 		return cell
-	row.add_child(UiKit.pixel(parts[1], VALUE_SIZE))
+	row.add_child(UiKit.pixel(parts[1], VALUE_SIZE, UiStyle.color(&"data")))
 	var unit := UiKit.caption(parts[2])
 	unit.size_flags_vertical = Control.SIZE_SHRINK_END
 	row.add_child(unit)

@@ -14,6 +14,9 @@ static func open(host: Control, overlay: Control) -> void:
 			covered.append(child)
 			(child as Control).visible = false
 	host.add_child(overlay)
+	# 亮線從剛才按下的那一列拉開。
+	var row := previous_focus.get_global_rect().get_center().y / maxf(host.size.y, 1.0) if previous_focus != null else 0.5
+	UiFx.power_on(overlay, row)
 	overlay.tree_exited.connect(_restore.bind(covered, previous_focus), CONNECT_ONE_SHOT)
 
 

@@ -6,6 +6,7 @@ extends TestSuite
 func run() -> void:
 	_test_data()
 	_test_contrast()
+	_test_looks()
 	_test_min_size()
 	_test_cues()
 	_test_pixel_text()
@@ -46,6 +47,31 @@ func _test_contrast() -> void:
 		var ratio := Typography.contrast_ratio(UiStyle.color(entry[0]), entry[1])
 		check(ratio >= Typography.MIN_CONTRAST, "%s text over a white scene has contrast %.2f (at least 4.5)" % [entry[0], ratio])
 	check(Typography.contrast_ratio(UiStyle.color(&"panel"), UiStyle.color(&"accent")) >= 7.0, "dark text reads clearly on an inverted row or key")
+
+
+## 每一套樣式（NE-611）：字壓在選單底上、白字壓在漸層的每一段上都讀得清楚；選單的紅和危險的純紅分得開；名稱寫錯退回舊螢幕綠。
+func _test_looks() -> void:
+	var looks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(UiStyle.PATH))["looks"]
+	for look: String in looks:
+		UiStyle.override_look(look)
+		var menu := Typography.blend(UiStyle.color(&"panel").darkened(0.5), UiStyle.value("shade", "menu"), Color.WHITE)
+		for role: StringName in [&"ink", &"accent", &"muted", &"data"]:
+			var ratio := Typography.contrast_ratio(UiStyle.color(role), menu)
+			check(ratio >= Typography.MIN_CONTRAST, "%s: %s text on the menu has contrast %.2f (at least 4.5)" % [look, role, ratio])
+		var stops: Array[Color] = [UiStyle.color(&"glow_a"), UiStyle.color(&"glow_b"), UiStyle.color(&"glow_c")]
+		for i in 9:
+			var stop := stops[i / 4].lerp(stops[mini(i / 4 + 1, 2)], (i % 4) / 4.0)
+			var ratio := Typography.contrast_ratio(UiStyle.color(&"on"), stop)
+			check(ratio >= Typography.MIN_CONTRAST, "%s: selected text reads at step %d of the gradient (%.2f)" % [look, i, ratio])
+			var apart := absf(wrapf(stop.h - UiStyle.color(&"danger").h, -0.5, 0.5)) * 360.0
+			check(apart >= 20.0, "%s: gradient step %d is %.0f degrees away from the danger red" % [look, i, apart])
+		check(Typography.contrast_ratio(UiStyle.color(&"panel"), UiStyle.color(&"accent")) >= Typography.MIN_CONTRAST, "%s: dark text reads on a key" % look)
+		check(UiStyle.color(&"danger") == Color("ff3a2f") and UiFx.on(), "%s keeps the danger red and turns the motion on" % look)
+	UiStyle.override_look("no_such_look")
+	check(UiStyle.color(&"accent") == Color("a8ffc8") and not UiFx.on(), "an unknown look falls back to the green")
+	UiStyle.override({})
+	check(UiFx._rolled("¥420", 3, 1.0) == "¥420" and UiFx._rolled("¥420", 3, 0.0).length() == 4 and UiFx._rolled("¥420", 3, 0.4).begins_with("¥4"),
+		"rolling digits stop from left to right on the real number")
 
 
 ## 像素字：換算成實際畫面像素後一定是 12 的整數倍；有缺字就整串改用內文粗體，不會一串兩種字。

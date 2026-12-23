@@ -12,7 +12,7 @@ static var _shared: ShaderMaterial
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	color = UiStyle.color(&"panel").darkened(0.5)
-	material = _backdrop_material()
+	material = UiFx.backdrop(true) if UiFx.on() else _backdrop_material()
 
 
 func _ready() -> void:

@@ -72,10 +72,11 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	if entry == null:
 		return
-	var tint := UiStyle.color(&"panel") if selected else UiStyle.color(&"ink")
+	var tint := UiStyle.color(&"on") if selected else UiStyle.color(&"ink")
 	var alpha := 1.0 if selected else DIM_ALPHA if entry.dimmed else IDLE_ALPHA
 	if selected:
-		draw_rect(Rect2(Vector2.ZERO, size), UiStyle.color(&"accent").lerp(UiStyle.color(&"ink"), _flash))
+		if not UiFx.on():  # 有漸層的樣式由 UiSelector 畫底，才能滑過去
+			draw_rect(Rect2(Vector2.ZERO, size), UiStyle.color(&"accent").lerp(UiStyle.color(&"ink"), _flash))
 	else:
 		draw_line(Vector2(0, 0.5), Vector2(size.x, 0.5), Color(UiStyle.color(&"line"), 0.5 + 0.5 * _flash), 1.0)
 	var ink := Color(tint, alpha)

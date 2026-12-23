@@ -1,12 +1,19 @@
 {
-	"_doc": "介面的設計語言（NE-592，design/22-living-scenes/UI_SYSTEM.md）：舊螢幕綠、無框、大字。色彩角色、暗暈、按鍵、字與動態。數值是 640×360 畫面像素。欄位缺或錯時記錄錯誤並用程式內建預設。",
+	"_doc": "介面的設計語言（NE-592，design/22-living-scenes/UI_SYSTEM.md）：舊螢幕綠、無框、大字。色彩角色、暗暈、按鍵、字與動態。數值是 640×360 畫面像素。欄位缺或錯時記錄錯誤並用程式內建預設。 look 是目前用的整套樣式（空字串＝舊螢幕綠）；looks 裡每一套只寫和上面不同的欄位。fx 是選單的動態：on 0 關 1 開，時間單位秒、距離單位畫面像素。開發時可用 --ui-look=<名稱> 試別套。",
 	"colors": {
 		"ink": "eafff2",
 		"muted": "94b8a4",
 		"accent": "a8ffc8",
 		"danger": "ff3a2f",
 		"panel": "04140b",
-		"line": "5f9477"
+		"line": "5f9477",
+		"on": "04140b",
+		"data": "eafff2",
+		"glow_a": "a8ffc8",
+		"glow_b": "a8ffc8",
+		"glow_c": "a8ffc8",
+		"spark": "eafff2",
+		"trace": "5f9477"
 	},
 	"shade": {
 		"alpha": 0.78,
@@ -34,5 +41,99 @@
 		"emphasis": 0.3,
 		"exit": 0.16,
 		"stagger": 0.04
+	},
+	"fx": {
+		"on": 0,
+		"lift": 0.12,
+		"flow": 0.05,
+		"open": 0.22,
+		"slide": 0.1,
+		"reveal": 0.13,
+		"scramble": 0.26,
+		"roll": 0.34,
+		"pulse": 0.34,
+		"chroma": 0.0,
+		"brackets": 0,
+		"haze": 0.0,
+		"trace": 0.0,
+		"band_every": 9.0,
+		"band": 0.0,
+		"bob": 2.0,
+		"sheen_every": 4.5
+	},
+	"look": "",
+	"looks": {
+		"neon": {
+			"_doc": "樣本一：紅到紫的漸層為主，選取列慢慢流動，綠色只剩數據字。",
+			"colors": {
+				"ink": "fbeefb",
+				"muted": "c3a3cb",
+				"accent": "ff86ae",
+				"panel": "12050f",
+				"line": "8c4a86",
+				"on": "ffffff",
+				"data": "a8ffc8",
+				"glow_a": "d3205f",
+				"glow_b": "a324b8",
+				"glow_c": "6a30e8",
+				"spark": "ffd9ec",
+				"trace": "ff5c9a"
+			},
+			"fx": {
+				"on": 1,
+				"flow": 0.09,
+				"haze": 0.42,
+				"trace": 0.8,
+				"band": 0.5
+			}
+		},
+		"signal": {
+			"_doc": "樣本二：深紫底，紅與洋紅強調，青色點綴；選取時像訊號鎖定。",
+			"colors": {
+				"ink": "f1e9ff",
+				"muted": "b8a8e0",
+				"accent": "ff5fc4",
+				"panel": "2a1160",
+				"line": "7a57d0",
+				"on": "ffffff",
+				"data": "6af2ff",
+				"glow_a": "d11a5c",
+				"glow_b": "c4188c",
+				"glow_c": "a81cae",
+				"spark": "6af2ff",
+				"trace": "4fd8ee"
+			},
+			"fx": {
+				"on": 1,
+				"flow": 0.02,
+				"haze": 0.14,
+				"trace": 0.8,
+				"band": 0.7,
+				"band_every": 6.0,
+				"chroma": 5.0,
+				"brackets": 1
+			}
+		},
+		"duet": {
+			"_doc": "樣本三：內文、按鍵、數據保留螢幕綠；標題、選取列、分隔線是紅紫漸層。",
+			"colors": {
+				"panel": "050d0c",
+				"line": "a0448c",
+				"on": "ffffff",
+				"data": "a8ffc8",
+				"glow_a": "d3205f",
+				"glow_b": "a324b8",
+				"glow_c": "6a30e8",
+				"spark": "ffd9ec",
+				"trace": "6fcf97"
+			},
+			"fx": {
+				"on": 1,
+				"flow": 0.05,
+				"haze": 0.26,
+				"trace": 0.6,
+				"band": 0.5
+			}
+		}
 	}
 }

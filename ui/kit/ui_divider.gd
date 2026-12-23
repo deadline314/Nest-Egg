@@ -8,6 +8,7 @@ extends Control
 func _init() -> void:
 	custom_minimum_size = Vector2(0, 5)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	material = UiStyle.title_material()
 
 
 func _draw() -> void:
