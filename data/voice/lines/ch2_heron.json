@@ -79,7 +79,7 @@
   ],
   "ch2_t_s03_brief": [
    ["ch2_t_s03_brief_01","這張查核證給妳，進市集要用。後面的帳房妳還進不去，那是阿勇的地方，這一帶的收帳人都聽他的。","照合証だ、市場に入るときに使いな。奥の帳場には入れない。あそこは勇の縄張りで、この辺の取り立て屋はみんなあいつの言うことを聞く。","Here's your audit pass. It gets you into the market, not the counting room in back. That's Yong's. Every collector around here answers to him.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s03_brief_02","那筆錢有批號，就是沒有收據。妳去幫我把那天的租攤合約跟收款存根找出來。","あの金、控え番号はあるのに受領証がない。その日の屋台の契約書と、集金の控えを探してきな。","That money's got a batch number and no receipt. Go find the stall contract and the collection stub from that day.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s03_brief_02","那筆錢有批號，就是沒有收據。妳去市集找收錢的那個人，看他到底是怎麼收的。","あの金、控え番号はあるのに受領証がない。市場で集金してる男を探して、どうやって取ってるのか見てきな。","That money's got a batch number and no receipt. Go find the man who collects at the market and see how he really does it.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s03_brief_03","他們會肯給我看嗎？","見せてくれるの？","They're going to show me?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_s03_brief_04","當然不肯，所以才叫妳去啊。天穹只想知道是誰多收了錢，付錢的是誰，他們連問都沒問。","見せない。だからあんたを行かせるんだ。天穹が知りたいのは誰が余計に取ったかだけ。誰が払わされたかは、聞きもしなかった。","No. That's why I'm sending you. Skydome just wants to know who overcharged. Who paid? They never even asked.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s03_brief_05","查到就有錢可以拿？","見つけたら金になる？","If I find it, we get paid?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
@@ -97,7 +97,7 @@
    ["ch2_t_s03_heavy_01","樓梯旁邊有靶，妳去砍幾刀看看。連續砍不要停，最後那一刀會最重。","階段の脇に的がある、斬ってみな。手を止めるな、最後の一発が一番重い。","There's a target by the stairs. Go take a few swings. Don't stop. The last one hits hardest.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s03_brief_again": [
-   ["ch2_t_s03_brief_again_01","妳又忘了啊？收據去代收處拿，合約去租攤窗口拿，代收簿放在裝卸間。總共三樣，這次要記好。","またかい。受領証は代行収納所、契約書は貸し屋台の窓口、集金簿は荷捌き場。三枚だよ、指を貸してやろうか。","Again? Receipt's at the collection office, contract's at the stall window, ledger's in the loading room. That's three. Want to borrow my fingers?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch2_t_s03_brief_again_01","妳又忘了啊？先去代收處拿收據，再跟著那個收帳的走，看他的簿子最後送到哪裡去。","またかい。まず代行収納所で受領証をもらう。それから集金の男についていって、帳簿がどこに運ばれるか見てきな。","Again? Get the receipt at the collection office first, then follow that collector and see where his ledger ends up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s04_asked": [
    ["ch2_t_s04_asked_01","妳昨天晚上是去看誰？","昨日の夜、誰に会いに行った？","Who'd you go see last night?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
@@ -317,8 +317,56 @@
   "ch2_t_s08_rumor_revisit": [
    ["ch2_t_s08_rumor_revisit_01","我就說我是聽別人講的啊，妳問我我也不知道。","だから噂だって、俺が知るかよ。","It's just what people say. How would I know?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
-  "ch2_t_s08_collection": [
-   ["ch2_t_s08_collection_01","一百還了，利息二十也付了……結果他又多算二十？","百は返した、二十も払った……また二十足してる？","Paid the hundred, paid the twenty... and he added another twenty?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  "ch2_b_round_start": [
+   ["ch2_b_round_start_01","凜，那個收帳的要走了，他還要去收別攤的錢。","凛、あの集金の人が動くよ。ほかの屋台にも回るみたい。","Rin, the collector's leaving. He still has other stalls to collect from.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_b_round_start_02","我從雨棚上面跟著他，看他到底怎麼收。","ひさしの上からついていく。どうやって集めてるのか見てくる。","I'll follow him from up on the awnings and see how he really does it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_round_climb": [
+   ["ch2_b_round_climb_01","妳站在下面他會看到妳，先爬到雨棚上面啦。","下にいたら見つかっちゃうよ。先にひさしの上に登って。","He'll see you if you stay down there. Get up on the awnings first.",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
+  "ch2_b_round_rain": [
+   ["ch2_b_round_rain_01","雨變小了，他聽得到妳在走路，先停下來！","雨が弱くなった。足音が聞こえちゃう、いったん止まって！","The rain's letting up and he can hear you walking. Stop for a second!",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"exclaim"}]
+  ],
+  "ch2_b_round_window": [
+   ["ch2_b_round_window_01","小姐辛苦了，今天要收的名單麻煩給我一份。","お疲れさまです。今日集金する方の名簿を一部いただけますか。","Long day, miss? Could I trouble you for today's collection list?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_b_round_window_02","打勾的這幾個，都是已經繳清的吧？","印が付いているのは、もう払い終わった方ですね？","These ones with a check mark have already paid, haven't they?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch2_b_round_window_03","繳清的才好，繳得出來就表示他還有錢。","払い終わった方がいいんです。払えたなら、まだお金があるってことですから。","Those are the good ones. If they could pay, they still have money.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_round_banyan": [
+   ["ch2_b_round_banyan_01","我早上就繳過了，你看，章都蓋在這裡。","今朝もう払ったよ。ほら、ここに判子も押してある。","I paid this morning. Look, it's stamped right here.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_b_round_banyan_02","這張沒有錯。可是簿子上，您還欠我二十。","これは間違いありません。ただ、帳簿ではまだ二十残っているんですよ。","Nothing wrong with this one. But in my book, you still owe me twenty.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_b_round_banyan_03","每次都這樣。……拿去啦，我還要做生意。","毎回これだ。……持ってけ。こっちは商売があるんだ。","It's like this every time. ...Take it. I've got a stall to run.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_round_hawker": [
+   ["ch2_b_round_hawker_01","這二十我昨天付過了，收據還在我手上。","この二十は昨日払った。受領証もここにある。","I paid that twenty yesterday. I've still got the receipt.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_b_round_hawker_02","您覺得不對的話，明天可以去帳房排隊問。","おかしいと思われるなら、明日、帳場に並んで聞いてみてください。","If you think it's wrong, you're welcome to line up at the counting house tomorrow and ask.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_b_round_hawker_03","排隊要排一整天，我的攤子誰幫我顧？","並んだら一日つぶれる。その間、誰がうちの屋台を見るんだ？","That line takes all day. Who's going to watch my stall?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch2_b_round_basket": [
+   ["ch2_b_round_basket_01","今天的都收齊了，麻煩幫我拉上去。","今日の分は全部集まりました。引き上げてもらえますか。","That's everyone for today. Pull it up for me, please.",{"emotion":"neutral","intensity":2,"volume":"shout","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_round_gone": [
+   ["ch2_b_round_gone_01","他把簿子送到後面的裝卸間去了，我們去拿。","帳簿、裏の積込場に送っちゃったよ。取りに行こう。","He sent the ledger to the loading bay in back. Let's go get it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_round_seen1": [
+   ["ch2_b_round_seen1_01","這麼巧，您也走這邊？您先請。","奇遇ですね、こちらへ？ どうぞ、お先に。","What a coincidence, going this way too? After you.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_round_seen2": [
+   ["ch2_b_round_seen2_01","雨棚上面很滑，您走路要小心一點。","ひさしの上は滑りますから、足元にお気をつけて。","It's slippery up on those awnings. Do watch your step.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_round_seen3": [
+   ["ch2_b_round_seen3_01","您是不是有事要找我？沒有的話，我先去忙了。","私に何かご用でしょうか？ なければ、仕事に戻りますね。","Is there something you need from me? If not, I'll get back to work.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_round_avoid": [
+   ["ch2_b_round_avoid_01","哎呀，我突然想到還有別的事，先走一步。","おっと、別の用事を思い出しました。お先に失礼します。","Oh dear, I just remembered something else. I'll be going.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_t_s08_banyan_paid": [
+   ["ch2_t_s08_banyan_paid_01","你剛剛又給他二十了？","さっき、また二十渡したの？","You gave him another twenty just now?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch2_t_s08_banyan_paid_02","收據都拿給他看了，他還是要收。我一個賣茶的，能拿他怎麼辦？","受領証を見せても取っていくんだ。茶売りの私に、何ができる？","I showed him the receipt and he took it anyway. I sell tea. What can I do about him?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch2_t_s08_hawker_paid": [
+   ["ch2_t_s08_hawker_paid_01","妳剛剛有看到吧？同一筆錢，他昨天收一次，今天又收一次。","さっき見てたよね？ 同じ金を、昨日も今日も取っていったんだ。","You saw that, right? Same money. He took it yesterday and he took it again today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s08_hawker_paid_02","我看到了。他把簿子送走了，我現在去拿。","見てた。帳簿はもう送られたから、今から取りに行く。","I saw. He sent the ledger off, so I'm going to get it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s07_door": [
    ["ch2_t_s07_door_01","妳找到我家了！鞋子脫下來，放在那把補過的傘旁邊就好。","見つけられたんだ！　靴は脱いで、あのつぎはぎの傘の横に置いといて。","You found my place! Take your shoes off and leave them next to the patched umbrella.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
@@ -382,22 +430,16 @@
   "ch2_t_s09_lever": [
    ["ch2_t_s09_lever_01","把這個放下來，之後就不用再繞路了。","下ろしとけば、もう回り道しなくていい。","With this down, I don't have to go around anymore.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
-  "ch2_t_s10_principal": [
-   ["ch2_t_s10_principal_01","本金跟利息要分開算，不要看到一百二，就把一百二全部扣掉。","元金は元金、利子は利子。百二十をそのまま引くんじゃないよ。","Principal's principal, interest is interest. Don't just take the whole one-twenty off.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  "ch2_t_s08_collection": [
+   ["ch2_t_s08_collection_01","每一攤他都多收一次。","どの屋台からも、一回ずつ余分に取ってる。","He's charging every stall one extra time.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
-  "ch2_t_s10_interest": [
-   ["ch2_t_s10_interest_01","所以本金還剩一百，利息那二十已經付過了。","元金は残り百。利子の二十は払ってある。","A hundred left on the principal. The twenty interest's paid.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
-  ],
-  "ch2_t_s10_batch": [
-   ["ch2_t_s10_batch_01","可是這本簿子上還是寫一百二。那二十早就付過了，他又再收了一次。","帳面はまだ百二十。払った二十を、もう一回取ろうとしてる。","The book still says one-twenty. He's charging the twenty all over again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
-  ],
-  "ch2_t_s10_done": [
-   ["ch2_t_s10_done_01","這三張的批號都一樣，錢都是送到北棟二樓。","三枚とも同じ控え番号。送り先は北棟の二階だ。","Same batch number on all three. They go to the second floor of the north building.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s10_done_02","一攤是才多二十沒錯，可是小鬼，妳算算看這個市場有多少攤。","たった二十だ。お嬢、この市場に屋台がいくつあるか数えてみな。","Twenty, that's all. Kid, count how many stalls there are in this market.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s10_done_03","……所以他人就在二樓？","……あいつ、二階にいる？","...He's on the second floor?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  "ch2_t_s10_upstairs": [
+   ["ch2_t_s10_upstairs_01","簿子最後面寫著，收來的錢都送到北棟二樓。","帳簿の最後に、集めたお金は全部北棟の二階に送るって書いてある。","The last page says all the money goes to the second floor of the north building.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s10_upstairs_02","一攤是才多二十沒錯，可是小鬼，妳算算看這個市場有多少攤。","たった二十だ。お嬢、この市場に屋台がいくつあるか数えてみな。","Twenty, that's all. Kid, count how many stalls there are in this market.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s10_upstairs_03","那我就上二樓去問他們。","じゃあ、二階に行って聞いてくる。","Then I'll go up to the second floor and ask them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s11_intro": [
-   ["ch2_t_s11_intro_01","妳拿三張影印的紙來，就想叫我不要收錢？","写しを三枚持ってきて、金を取るなってか？","You bring me three photocopies and tell me not to collect?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch2_t_s11_intro_01","妳拿幾張影印的紙來，就想叫我不要收錢？","写しを何枚か持ってきて、金を取るなってか？","You bring me a few photocopies and tell me not to collect?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_s11_intro_02","這二十她付過了。","この二十は、もう払ってる。","She already paid this twenty.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s11_intro_03","你把原本的帳拿出來，我們對一下就知道了。","原簿を出しな。突き合わせりゃ分かる。","Get the original ledger out. We compare them, and then we'll know.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s11_intro_04","上面每天都會給我一張表，上面寫多少，我就收多少。昨天的帳妳現在才來跟我吵？","上から毎日表が来る。書いてあるだけ取る。昨日の話なんか知るか。","They send me a sheet every day. What it says, I collect. And you want to talk about yesterday?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],

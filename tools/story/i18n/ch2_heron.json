@@ -2230,5 +2230,161 @@
  "聯絡員": {
   "ja": "連絡係",
   "en": "Caller"
+ },
+ "爬到市集的雨棚上，跟著利息去收帳。": {
+  "ja": "市場のひさしに上って、集金に回る利息のあとをつける。",
+  "en": "Climb onto the market awnings and follow Vig on his rounds."
+ },
+ "到雨棚後面的裝卸間拿今天的代收簿。": {
+  "ja": "ひさしの裏の積込場で、今日の代収簿を手に入れる。",
+  "en": "Get today's collection ledger from the loading bay behind the awnings."
+ },
+ "凜，那個收帳的要走了，他還要去收別攤的錢。": {
+  "ja": "凛、あの集金の人が動くよ。ほかの屋台にも回るみたい。",
+  "en": "Rin, the collector's leaving. He still has other stalls to collect from."
+ },
+ "我從雨棚上面跟著他，看他到底怎麼收。": {
+  "ja": "ひさしの上からついていく。どうやって集めてるのか見てくる。",
+  "en": "I'll follow him from up on the awnings and see how he really does it."
+ },
+ "妳站在下面他會看到妳，先爬到雨棚上面啦。": {
+  "ja": "下にいたら見つかっちゃうよ。先にひさしの上に登って。",
+  "en": "He'll see you if you stay down there. Get up on the awnings first."
+ },
+ "雨變小了，他聽得到妳在走路，先停下來！": {
+  "ja": "雨が弱くなった。足音が聞こえちゃう、いったん止まって！",
+  "en": "The rain's letting up and he can hear you walking. Stop for a second!"
+ },
+ "小姐辛苦了，今天要收的名單麻煩給我一份。": {
+  "ja": "お疲れさまです。今日集金する方の名簿を一部いただけますか。",
+  "en": "Long day, miss? Could I trouble you for today's collection list?"
+ },
+ "繳清的才好，繳得出來就表示他還有錢。": {
+  "ja": "払い終わった方がいいんです。払えたなら、まだお金があるってことですから。",
+  "en": "Those are the good ones. If they could pay, they still have money."
+ },
+ "我早上就繳過了，你看，章都蓋在這裡。": {
+  "ja": "今朝もう払ったよ。ほら、ここに判子も押してある。",
+  "en": "I paid this morning. Look, it's stamped right here."
+ },
+ "這張沒有錯。可是簿子上，您還欠我二十。": {
+  "ja": "これは間違いありません。ただ、帳簿ではまだ二十残っているんですよ。",
+  "en": "Nothing wrong with this one. But in my book, you still owe me twenty."
+ },
+ "每次都這樣。……拿去啦，我還要做生意。": {
+  "ja": "毎回これだ。……持ってけ。こっちは商売があるんだ。",
+  "en": "It's like this every time. ...Take it. I've got a stall to run."
+ },
+ "這二十我昨天付過了，收據還在我手上。": {
+  "ja": "この二十は昨日払った。受領証もここにある。",
+  "en": "I paid that twenty yesterday. I've still got the receipt."
+ },
+ "您覺得不對的話，明天可以去帳房排隊問。": {
+  "ja": "おかしいと思われるなら、明日、帳場に並んで聞いてみてください。",
+  "en": "If you think it's wrong, you're welcome to line up at the counting house tomorrow and ask."
+ },
+ "排隊要排一整天，我的攤子誰幫我顧？": {
+  "ja": "並んだら一日つぶれる。その間、誰がうちの屋台を見るんだ？",
+  "en": "That line takes all day. Who's going to watch my stall?"
+ },
+ "今天的都收齊了，麻煩幫我拉上去。": {
+  "ja": "今日の分は全部集まりました。引き上げてもらえますか。",
+  "en": "That's everyone for today. Pull it up for me, please."
+ },
+ "這麼巧，您也走這邊？您先請。": {
+  "ja": "奇遇ですね、こちらへ？ どうぞ、お先に。",
+  "en": "What a coincidence, going this way too? After you."
+ },
+ "雨棚上面很滑，您走路要小心一點。": {
+  "ja": "ひさしの上は滑りますから、足元にお気をつけて。",
+  "en": "It's slippery up on those awnings. Do watch your step."
+ },
+ "您是不是有事要找我？沒有的話，我先去忙了。": {
+  "ja": "私に何かご用でしょうか？ なければ、仕事に戻りますね。",
+  "en": "Is there something you need from me? If not, I'll get back to work."
+ },
+ "哎呀，我突然想到還有別的事，先走一步。": {
+  "ja": "おっと、別の用事を思い出しました。お先に失礼します。",
+  "en": "Oh dear, I just remembered something else. I'll be going."
+ },
+ "你剛剛又給他二十了？": {
+  "ja": "さっき、また二十渡したの？",
+  "en": "You gave him another twenty just now?"
+ },
+ "收據都拿給他看了，他還是要收。我一個賣茶的，能拿他怎麼辦？": {
+  "ja": "受領証を見せても取っていくんだ。茶売りの私に、何ができる？",
+  "en": "I showed him the receipt and he took it anyway. I sell tea. What can I do about him?"
+ },
+ "妳剛剛有看到吧？同一筆錢，他昨天收一次，今天又收一次。": {
+  "ja": "さっき見てたよね？ 同じ金を、昨日も今日も取っていったんだ。",
+  "en": "You saw that, right? Same money. He took it yesterday and he took it again today."
+ },
+ "我看到了。他把簿子送走了，我現在去拿。": {
+  "ja": "見てた。帳簿はもう送られたから、今から取りに行く。",
+  "en": "I saw. He sent the ledger off, so I'm going to get it."
+ },
+ "攤開的這一本是昨天的。今天的那一本還在利息手上。": {
+  "ja": "開いてあるのは昨日の帳簿。今日の分は、まだ利息が持っている。",
+  "en": "The one lying open is yesterday's. Vig still has today's."
+ },
+ "今天的代收簿，剛剛從市集那邊吊過來的。榕伯和小販的名字後面，都收了兩次二十。": {
+  "ja": "市場から吊り上げられてきたばかりの、今日の代収簿。榕じいも物売りも、名前の後ろで二十を二回取られている。",
+  "en": "Today's collection ledger, just hoisted over from the market. Old Banyan and the hawker were each charged twenty twice."
+ },
+ "每一攤他都多收一次。": {
+  "ja": "どの屋台からも、一回ずつ余分に取ってる。",
+  "en": "He's charging every stall one extra time."
+ },
+ "簿子最後面寫著，收來的錢都送到北棟二樓。": {
+  "ja": "帳簿の最後に、集めたお金は全部北棟の二階に送るって書いてある。",
+  "en": "The last page says all the money goes to the second floor of the north building."
+ },
+ "那我就上二樓去問他們。": {
+  "ja": "じゃあ、二階に行って聞いてくる。",
+  "en": "Then I'll go up to the second floor and ask them."
+ },
+ "作業桌的線上晾著幾張單子，紙都還是濕的。": {
+  "ja": "作業机の上の紐に伝票が何枚か干してある。まだ濡れている。",
+  "en": "A few slips hang on the line above the desk. They're still wet."
+ },
+ "晾著的單子都乾了。每一張都寫著：送到北棟二樓。": {
+  "ja": "干してあった伝票は乾いている。どれにも「北棟二階へ」と書いてある。",
+  "en": "The slips have dried. Every one of them says: to the second floor, north building."
+ },
+ "聽鷺再講一次。": {
+  "ja": "鷺にもう一度説明してもらう。",
+  "en": "Have Egret go over it again."
+ },
+ "上傳要有收據、代收簿和原帳。原帳在北棟二樓的帳櫃裡。": {
+  "ja": "アップロードには受領証、代収簿、原本の帳簿が必要です。原本は北棟二階の帳簿棚にあります。",
+  "en": "Uploading requires the receipt, the collection ledger and the original ledger. The original is in the cabinet on the second floor of the north building."
+ },
+ "利息今天用的代收簿副本：同一筆利息，每一攤都收了兩次。": {
+  "ja": "利息が今日使っていた代収簿の写し。同じ利子を、どの屋台からも二回取っている。",
+  "en": "A copy of the ledger Vig used today. He charged every stall the same interest twice."
+ },
+ "今天收的錢：榕伯20、小販20，前面各有一筆20，日期是昨天和今天早上。阿梨那一筆是批號M17，已經收了120，其中20是利息。後面又寫還要收120，可是照收據算只剩100。最後一行：送北棟二樓。": {
+  "ja": "今日の集金：榕じい20、物売り20。その前にも20ずつあり、日付は昨日と今朝。梨の分はロット番号M17：回収済み120（元本100、利子20）。そのあとに未収120とあるが、受領証どおりなら残りは100。最後の行：北棟2階へ。",
+  "en": "Collected today: Old Banyan 20, the hawker 20. Each already has another 20 above it, dated this morning and yesterday. Pear's line is batch M17: 120 collected (100 principal, 20 interest), then 120 still due. By the receipt only 100 is left. Last line: to North Building, 2nd floor."
+ },
+ "打勾的這幾個，都是已經繳清的吧？": {
+  "ja": "印が付いているのは、もう払い終わった方ですね？",
+  "en": "These ones with a check mark have already paid, haven't they?"
+ },
+ "他把簿子送到後面的裝卸間去了，我們去拿。": {
+  "ja": "帳簿、裏の積込場に送っちゃったよ。取りに行こう。",
+  "en": "He sent the ledger to the loading bay in back. Let's go get it."
+ },
+ "那筆錢有批號，就是沒有收據。妳去市集找收錢的那個人，看他到底是怎麼收的。": {
+  "ja": "あの金、控え番号はあるのに受領証がない。市場で集金してる男を探して、どうやって取ってるのか見てきな。",
+  "en": "That money's got a batch number and no receipt. Go find the man who collects at the market and see how he really does it."
+ },
+ "妳又忘了啊？先去代收處拿收據，再跟著那個收帳的走，看他的簿子最後送到哪裡去。": {
+  "ja": "またかい。まず代行収納所で受領証をもらう。それから集金の男についていって、帳簿がどこに運ばれるか見てきな。",
+  "en": "Again? Get the receipt at the collection office first, then follow that collector and see where his ledger ends up."
+ },
+ "妳拿幾張影印的紙來，就想叫我不要收錢？": {
+  "ja": "写しを何枚か持ってきて、金を取るなってか？",
+  "en": "You bring me a few photocopies and tell me not to collect?"
  }
 }

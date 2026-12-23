@@ -1451,10 +1451,10 @@ localized_prompts = Dictionary[String, String]({
 "ja": "{interact} 北棟の搬入扉から入る"
 })
 requires_flag = &"ch2_market_reconciled"
-locked_text = "先在作業桌把三張單子對完。"
+locked_text = "先拿到今天的代收簿，才知道錢送去哪裡。"
 localized_locked_text = Dictionary[String, String]({
-"en": "Match the three unloading slips at the work table first.",
-"ja": "先に作業台で3枚の荷下ろし票を照合する。"
+"en": "Get today's collection ledger first. It says where the money goes.",
+"ja": "先に今日の代収簿を手に入れよう。お金の送り先が書いてある。"
 })
 width = 32
 height = 68
@@ -6040,9 +6040,9 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch2_harbor_street.tres": "1534c21541f06a8b37ff8529322f80f0aaf28430c5c3285c6b0e8445a1c1e53c",
 "res://data/levels/ch2_ledger_front.tres": "32764c90285129d9afab3cd2a55397f211f0374f47069184fd21fbb2c6e6e8fa",
 "res://data/levels/ch2_ledger_office.tres": "3b95f81a76dbd79aeeddae574d4eec6633a9c768cec6e2fcc9c1ac9ca9a9f473",
-"res://data/levels/ch2_loading.tres": "b5679092477f49bbaedfcc724fa349083f922c020b1f93ab8bb189029bc660f7",
+"res://data/levels/ch2_loading.tres": "44d52c54520b6c99a287c07bfa27fbda44e11a90732ef79b225f152d478417a2",
 "res://data/levels/ch2_lounge_front.tres": "c1360ab4e8f9c5791fbae09f21dd7168172ae7a269f9db0531c750290f584343",
-"res://data/levels/ch2_market.tres": "66032d823934ae9081917b4a4d02ead08059d9ec3f02a17c26130b21bd17a27e",
+"res://data/levels/ch2_market.tres": "fc71163341173cd3468e25257e311e984abdcb473c2ab38fb2998b41f4c77b27",
 "res://data/levels/ch2_market_gate.tres": "626845e59fda4b4f66815d895b57023dea77f22a3826624dcd954323c4cbfa95",
 "res://data/levels/ch2_pawnshop.tres": "bd290f53e0a389976e80a8a93d5daae257b89d7d71a429ccce630f008b7f58f4",
 "res://data/levels/ch2_rooftop.tres": "a6201d13122063e8aa39317cfebc3624af1f0b22f15af142ba0955623bc0e1ab",
@@ -6116,7 +6116,7 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch2_ali_market.tres": "aefda54e7fabd27729e1bbf5e694ed0c2785123852df4df47e1b375d05280bdd",
 "res://data/npcs/ch2_banyan.tres": "a28a44dd0ef16afcdcbfac07fcadfeb951dbdfeb1ca4388d8f23a69cc9153702",
 "res://data/npcs/ch2_collection_book.tres": "e53688626f61fe472fc1d5c877e935b56ef6d736a738c780886d0b071b9fabdb",
-"res://data/npcs/ch2_drying_desk.tres": "34e6a506feac130f7bef9577bf1ec470c69571e4d43c9a4bdd62bc3039c04724",
+"res://data/npcs/ch2_drying_desk.tres": "d619b28315d03db23e48ea2a7fb885aff77df596715d2770b6a1423604bc5806",
 "res://data/npcs/ch2_egret.tres": "51a82f568b7df6970505c433e9abc509e3018b895eb09badfee2caae2eef93ed",
 "res://data/npcs/ch2_egret_booth.tres": "d8c48c5a06bfbde9003bf1e83fd51ee2620115ebed34ff906bcd419ccc6fbafc",
 "res://data/npcs/ch2_guard.tres": "53b5aaca1390fad4f4fbe0c08b999e43cd6d7f8da0b58a4ae411d096770bcc08",

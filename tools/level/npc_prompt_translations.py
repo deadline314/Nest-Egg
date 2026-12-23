@@ -48,7 +48,7 @@ TRANSLATIONS = {
     "和芷姐說話": ("Talk to Sister Zhi", "芷さんと話す"),
     "和阿梨說話": ("Talk to Pear", "梨と話す"),
     "和鷺說話": ("Talk to Egret", "鷺と話す"),
-    "在作業桌上對帳": ("Check the accounts at the worktable", "作業台で帳簿を照合する"),
+    "看晾著的單子": ("Look at the slips hung up to dry", "干してある伝票を見る"),
     "在委託終端上傳證據": ("Upload evidence at the job terminal", "依頼端末に証拠をアップロードする"),
     "在等候臺停一下": ("Pause at the waiting platform", "待合台で少し立ち止まる"),
     "從觀景框看遠處": ("Look through the viewing frame", "展望枠から遠くを見る"),

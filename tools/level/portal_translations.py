@@ -157,7 +157,7 @@ LOCKS = {
     "先讓門禁工作架停下來。": ("Stop the gate rig first.", "先に門の作業フレームを止めよう。"),
     "先把水排掉，讓貨梯接通。": ("Drain the water and restore the freight lift first.", "先に排水して貨物リフトをつなぐ。"),
     "先到泵室把水排掉。": ("Drain the pump room first.", "先にポンプ室を排水しよう。"),
-    "先在作業桌把三張單子對完。": ("Match the three unloading slips at the work table first.", "先に作業台で3枚の荷下ろし票を照合する。"),
+    "先拿到今天的代收簿，才知道錢送去哪裡。": ("Get today's collection ledger first. It says where the money goes.", "先に今日の代収簿を手に入れよう。お金の送り先が書いてある。"),
     "盤還在保險箱裡，拿了再走上層通道。": ("The disk is still in the safe. Take it, then use the upper passage.", "ディスクはまだ金庫の中。取ってから上の通路へ。"),
     "進辦公區要有職員證，你只能走到等候臺。": ("The inner office needs a staff pass. The corridor only reaches the waiting desk.", "オフィスの内扉には職員証が必要。回廊は待合台まで。"),
     "先幫芷姐把午飯送完。": ("Finish the lunch round for Sister Zhi first.", "先に芷さんの昼食配りを終わらせる。"),

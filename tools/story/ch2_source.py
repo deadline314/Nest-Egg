@@ -1,7 +1,7 @@
 """第二章「鷺」的作者來源（ST-19）：劇本 design/13-story-v2/SCRIPT_CH02.md 的 S01～S22 落成段落、選擇、結果與任務。
 
 台詞照劇本；劇本描述的動作（遞毛巾、偏傘、洗碗）由演出與擺設表現，不寫成台詞。
-新動詞一律用既有的選擇演出：修收音機是三個接點與一次調頻、對帳是依序選欄位、客人簿是問聽記與回答；選錯有一句完整的提示，再選一次，不扣東西。
+新動詞一律用既有的選擇演出：修收音機是三個接點與一次調頻、客人簿是問聽記與回答；選錯有一句完整的提示，再選一次，不扣東西。
 轉譯與寫檔：python3 tools/story/build_ch2_story.py
 """
 from __future__ import annotations
@@ -17,6 +17,7 @@ from ch1_closure import (Option, ProductionSource, Quest, QuestStep, all_of, any
                          negate, receipt, say, set_flag, transaction, transfer)
 from build_ch1_story import actor as stage_actor, stage as stage_scene  # noqa: E402
 from chapter_compiler import route_back_to_choices  # noqa: E402
+import ch2_collector_round  # noqa: E402
 import towel_staging  # noqa: E402
 import guest_ticket_staging  # noqa: E402
 import guest_letter_staging  # noqa: E402
@@ -125,9 +126,9 @@ DOCUMENTS = {
         "source_actor": "ch2_vig",
         "body": "市場修繕代收／批號M17／本金200／本期利息20／已付120／本期應付100。蓋章日期清楚。若當天代墊，另有一行「今日代墊40，待查核抵扣」。"},
     "ch2_evidence_collection": {
-        "name": "代收簿副本", "icon": "doc_log", "description": "裝卸間代收簿的副本：同一批還寫著要收120。",
+        "name": "代收簿副本", "icon": "doc_log", "description": "利息今天用的代收簿副本：同一筆利息，每一攤都收了兩次。",
         "source_actor": "ch2_collection_book",
-        "body": "批號M17／已收120，本金100、利息20／送北棟二樓／還要收120。照合約和收據算，應該只剩100。"},
+        "body": "今天收的錢：榕伯20、小販20，前面各有一筆20，日期是昨天和今天早上。阿梨那一筆是批號M17，已經收了120，其中20是利息。後面又寫還要收120，可是照收據算只剩100。最後一行：送北棟二樓。"},
     "ch2_original_ledger": {
         "name": "公開原帳副本", "icon": "doc_log", "description": "帳櫃裡的原帳：還要收100。代收簿多寫的20不知道哪來的。",
         "body": "批號M17：還要收100，代收簿多加20。收費標準請看夾層診所月報17。"},
@@ -280,7 +281,7 @@ def _rooftop(source: ProductionSource):
         when=negate(brief), next_scene="ch2_t_s03_brief", mode="animated")
     source.add("ch2_t_s03_brief", "S03", steps=_roof_cast(0.25, cup_shifted=True, morning=True) + roof_tea_staging.show_check_card() + beats(
         ("egret", "這張查核證給妳，進市集要用。後面的帳房妳還進不去，那是阿勇的地方，這一帶的收帳人都聽他的。"),
-        ("egret", "那筆錢有批號，就是沒有收據。妳去幫我把那天的租攤合約跟收款存根找出來。"),
+        ("egret", "那筆錢有批號，就是沒有收據。妳去市集找收錢的那個人，看他到底是怎麼收的。"),
         ("rin", "他們會肯給我看嗎？"),
         ("egret", "當然不肯，所以才叫妳去啊。天穹只想知道是誰多收了錢，付錢的是誰，他們連問都沒問。"))
         + roof_tea_staging.pass_check_card() + beats(
@@ -298,11 +299,11 @@ def _rooftop(source: ProductionSource):
                when=all_of(brief, negate(flag("ch2_audit_submitted"))), options=(
                    _opt("sunday", "問她禮拜天都去哪。", "ch2_dispatch_sunday", "想問再問，不影響主線。", when=negate(flag("sq2_sunday_heard"))),
                    _opt("heavy", "問重擊怎麼打。", "ch2_t_s03_heavy", "鷺會告訴你在哪裡試重擊。"),
-                   _opt("brief", "再問一次要找什麼。", "ch2_t_s03_brief_again", "再聽一次要找哪三張紙。"),
+                   _opt("brief", "再問一次要找什麼。", "ch2_t_s03_brief_again", "聽鷺再講一次。"),
                    _opt("leave", "先這樣，我去市集。", None, "結束對話，之後可以再來。")))
     source.add("ch2_t_s03_heavy", "S03", (("egret", "樓梯旁邊有靶，妳去砍幾刀看看。連續砍不要停，最後那一刀會最重。"),), mode="animated", next_scene="ch2_t_egret_hub")
     source.add("ch2_t_s03_brief_again", "S03", (
-        ("egret", "妳又忘了啊？收據去代收處拿，合約去租攤窗口拿，代收簿放在裝卸間。總共三樣，這次要記好。"),),
+        ("egret", "妳又忘了啊？先去代收處拿收據，再跟著那個收帳的走，看他的簿子最後送到哪裡去。"),),
         mode="animated", next_scene="ch2_t_egret_hub")
     source.add("ch2_t_s04_asked", "S04", (
         ("rin", "妳昨天晚上是去看誰？"),
@@ -528,12 +529,7 @@ def _collection_office(source: ProductionSource):
         when=all_of(delivered, negate(paid)), completion=(set_flag("sq8_soup_paid"), transaction("ch2.sq8_soup")))
     source.add("ch2_t_sq8_after", "S05", (("flyer", "他還是一直說很冷，不過湯都有喝完。"),), when=paid, mode="animated")
     source.add("ch2_t_s08_rumor_revisit", "S08", (("hawker", "我就說我是聽別人講的啊，妳問我我也不知道。"),), when=flag("ch2_rumor_heard"))
-    source.add("ch2_t_s08_collection", "S08", (
-        ("label", "批號M17：收款120，本金100、利息20，轉送北棟二樓。待收欄還是寫120。"),
-        ("rin", "一百還了，利息二十也付了……結果他又多算二十？")),
-        when=negate(flag("ch2_evidence_collection")), completion=(grant("ch2_evidence_collection"), set_flag("ch2_evidence_collection")))
-    source.add("ch2_t_s08_collection_revisit", "S08", (("label", "代收簿的副本在筆記裡，正本留在裝卸間。"),),
-               when=flag("ch2_evidence_collection"))
+    ch2_collector_round.install_market(source)
 
 
 # ---------------------------------------------------------------------------
@@ -589,7 +585,7 @@ def _ali_home(source: ProductionSource):
 
 
 # ---------------------------------------------------------------------------
-# H12c 雨棚背面：S09 路痕、SC1 捷徑、S10 對帳
+# H12c 雨棚背面：S09 路痕、SC1 捷徑、S10 拿到代收簿
 # ---------------------------------------------------------------------------
 
 def _loading(source: ProductionSource):
@@ -610,45 +606,7 @@ def _loading(source: ProductionSource):
         when=negate(flag("ch2_sc1_open")), completion=(set_flag("ch2_sc1_open"),))
     source.add("ch2_t_s09_lever_revisit", "S09", (("label", "橋梯放下來了，可以直接走到代收處。"),), when=flag("ch2_sc1_open"))
 
-    have_all = all_of(flag("ch2_evidence_contract"), flag("ch2_evidence_receipt"), flag("ch2_evidence_collection"))
-    evidence = ("ch2_evidence_contract", "ch2_evidence_receipt", "ch2_evidence_collection")
-    done = flag("ch2_market_reconciled")
-    source.add("ch2_t_s10_missing_receipt", "S10", (("label", "還缺付過錢的收據，去代收處問阿梨。"),),
-               when=all_of(negate(done), negate(flag("ch2_evidence_receipt"))))
-    source.add("ch2_t_s10_missing_collection", "S10", (("label", "還缺代收簿，去雨棚後面的裝卸間找。"),),
-               when=all_of(negate(done), flag("ch2_evidence_receipt"), negate(flag("ch2_evidence_collection"))))
-    source.add("ch2_t_s10_missing_contract", "S10", (("label", "還缺租攤合約，去租攤窗口要。"),),
-               when=all_of(negate(done), flag("ch2_evidence_receipt"), flag("ch2_evidence_collection"), negate(flag("ch2_evidence_contract"))))
-    source.add("ch2_t_s10_principal", "S10", (
-        ("egret", "本金跟利息要分開算，不要看到一百二，就把一百二全部扣掉。"),
-        ("label", "三張紙攤在桌上。先找出本金還剩多少。")),
-        when=all_of(have_all, negate(done)), reference_items=evidence, cancel_choice_on_back=True, options=(
-            _opt("principal", "選收據的本金欄：本金還剩100。", "ch2_t_s10_interest", "收據寫本金200、已付的120裡有100是本金。"),
-            _opt("total", "把已付的120整筆當本金減掉。", "ch2_t_s10_principal_wrong", "已付的120裡還有利息。")))
-    source.add("ch2_t_s10_principal_wrong", "S10", (("label", "收據的120裡，100是本金，20是利息，要分開算。"),),
-               mode="animated", next_scene="ch2_t_s10_principal")
-    source.add("ch2_t_s10_interest", "S10", (
-        ("rin", "所以本金還剩一百，利息那二十已經付過了。"),
-        ("label", "再找哪一欄把付過的利息又算了一次。")),
-        reference_items=evidence, cancel_choice_on_back=True, options=(
-            _opt("collection", "選代收簿的待收欄：120。", "ch2_t_s10_batch", "利息已經付過了，這裡又算一次。"),
-            _opt("contract", "選合約的利息欄：20。", "ch2_t_s10_interest_wrong", "合約的20是這期本來就要付的。")))
-    source.add("ch2_t_s10_interest_wrong", "S10", (("label", "合約的20是這期利息，收據上寫付過了。再找又算一次的那一欄。"),),
-               mode="animated", next_scene="ch2_t_s10_interest")
-    source.add("ch2_t_s10_batch", "S10", (
-        ("rin", "可是這本簿子上還是寫一百二。那二十早就付過了，他又再收了一次。"),
-        ("label", "最後看這筆帳送到哪裡。")),
-        reference_items=evidence, cancel_choice_on_back=True, options=(
-            _opt("north", "選代收簿的批號：轉送北棟二樓。", "ch2_t_s10_done", "三張的批號都一樣。"),
-            _opt("window", "選租攤窗口的地址。", "ch2_t_s10_batch_wrong", "租攤窗口只開合約，帳不是送到那裡。")))
-    source.add("ch2_t_s10_batch_wrong", "S10", (("label", "租攤窗口只開合約。帳送去哪裡，寫在代收簿的批號旁邊。"),),
-               mode="animated", next_scene="ch2_t_s10_batch")
-    source.add("ch2_t_s10_done", "S10", (
-        ("lamp", "這三張的批號都一樣，錢都是送到北棟二樓。"),
-        ("egret", "一攤是才多二十沒錯，可是小鬼，妳算算看這個市場有多少攤。"),
-        ("rin", "……所以他人就在二樓？")),
-        mode="animated", completion=(set_flag("ch2_market_reconciled"),))
-    source.add("ch2_t_s10_revisit", "S10", (("label", "重複的20已經對出來了，可以從貨門上北棟二樓。"),), when=done)
+    ch2_collector_round.install_loading(source)
 
 
 # ---------------------------------------------------------------------------
@@ -661,7 +619,7 @@ def _ledger(source: ProductionSource):
         ("label", "安全撤銷會永久切斷這條復原連結，動力也會一起停。座位上的人不會受傷。"),
         ("label", "維修用的暫停閂在側箱裡。側箱被帶電的護板擋住，手伸不進去。")))
     source.add("ch2_t_s11_intro", "S11", (
-        ("yong", "妳拿三張影印的紙來，就想叫我不要收錢？"),
+        ("yong", "妳拿幾張影印的紙來，就想叫我不要收錢？"),
         ("rin", "這二十她付過了。"),
         ("egret", "你把原本的帳拿出來，我們對一下就知道了。"),
         ("yong", "上面每天都會給我一張表，上面寫多少，我就收多少。昨天的帳妳現在才來跟我吵？"),
@@ -765,7 +723,7 @@ def _return_and_audit(source: ProductionSource):
 
     ready = all_of(returned, flag("ch2_original_ledger_taken"), flag("ch2_market_reconciled"))
     submitted = flag("ch2_audit_submitted")
-    source.add("ch2_t_s15_not_ready", "S15", (("terminal", "上傳要三份證據跟原帳。原帳在北棟二樓的帳櫃裡。"),),
+    source.add("ch2_t_s15_not_ready", "S15", (("terminal", "上傳要有收據、代收簿和原帳。原帳在北棟二樓的帳櫃裡。"),),
                when=all_of(negate(submitted), negate(flag("ch2_original_ledger_taken"))))
     source.add("ch2_t_s15_wait_egret", "S15", (("lamp", "我們先等一下鷺姐吧。她在市集的電話亭，應該快醒了。"),),
                when=all_of(negate(submitted), flag("ch2_original_ledger_taken"), negate(returned)))
@@ -1114,17 +1072,16 @@ DISPATCH = {
     "ali_market": ["ch2_t_s06_open", "ch2_t_s06_ali_paid_revisit", "ch2_t_s06_ali_revisit"],
     "s06_supper": ["ch2_t_s06_invite_stayed", "ch2_t_s06_invite_left"],
     "rent_window": ["ch2_t_s08_contract", "ch2_t_s08_contract_revisit"],
-    "banyan": ["ch2_t_s08_banyan", "ch2_t_s08_banyan_revisit_watch_taken", "ch2_t_s08_banyan_revisit_watch_returned",
+    "banyan": ["ch2_t_s08_banyan", "ch2_t_s08_banyan_paid", "ch2_t_s08_banyan_revisit_watch_taken", "ch2_t_s08_banyan_revisit_watch_returned",
                "ch2_t_s08_banyan_revisit"],
     "notice": ["ch2_t_s08_screen"],
-    "hawker": ["ch2_t_s08_rumor", "ch2_t_s08_rumor_revisit"],
+    "hawker": ["ch2_t_s08_rumor", "ch2_t_s08_hawker_paid", "ch2_t_s08_rumor_revisit"],
     "ali_home": ["ch2_t_s07_door", "ch2_t_s07_revisit"],
     "s07_address": ["ch2_t_s07_address_known", "ch2_t_s07_address_new"],
-    "collection_book": ["ch2_t_s08_collection", "ch2_t_s08_collection_revisit"],
+    "collection_book": ["ch2_t_s08_collection_old", "ch2_t_s08_collection", "ch2_t_s08_collection_revisit"],
     "guard": ["ch2_t_s09_guard", "ch2_t_s09_guard_revisit"],
     "sc1": ["ch2_t_s09_lever", "ch2_t_s09_lever_revisit"],
-    "reconcile": ["ch2_t_s10_missing_receipt", "ch2_t_s10_missing_collection", "ch2_t_s10_missing_contract", "ch2_t_s10_principal",
-                  "ch2_t_s10_revisit"],
+    "reconcile": ["ch2_t_s10_revisit", "ch2_t_s10_desk"],
     "diagram": ["ch2_t_s11_diagram"],
     "ledger_door": ["ch2_t_s11_intro", "ch2_t_s11_revisit"],
     "xiaowei": ["ch2_t_xiaowei_line"],
@@ -1148,13 +1105,7 @@ def _quests(source: ProductionSource):
     q.append(Quest("ch2_settle", "main", "跟老K算昨晚的報酬", "盤已經交了，錢還沒算。", "實拿720信用點。", "ch2_brief_done", (
         QuestStep("到櫃台跟老K算報酬。", "ch2_morning_settled", "old_k"),
         QuestStep("上屋頂跟鷺拿查核證。", "ch2_brief_done", "egret"))))
-    q.append(Quest("ch2_reconcile", "main", "查市集為什麼多收一次利息", "那筆帳少了付款附件，要去市集找單據。", "知道原帳在哪裡。", "ch2_market_reconciled", (
-        QuestStep("拿查核證給巡帳員看，進市集。", "ch2_gate_checked", "patroller"),
-        QuestStep("到代收處問這筆錢是怎麼算的。", "ch2_market_contact_done", "vig"),
-        QuestStep("到租攤窗口拿合約副本。", "ch2_evidence_contract", "rent_window"),
-        QuestStep("到雨棚後面的裝卸間翻代收簿。", "ch2_evidence_collection", "collection_book"),
-        QuestStep("到作業桌把三張單子對一遍。", "ch2_market_reconciled", "reconcile")),
-        visible_flags=("ch2_brief_done",)))
+    q.append(ch2_collector_round.quest())
     q.append(Quest("ch2_ledger", "main", "到北棟二樓找原帳", "照收據看，錢送到阿勇管的帳房去了。", "制伏阿勇的報酬120信用點。", "ch2_egret_returned", (
         QuestStep("進帳房，問阿勇這筆帳。", "ch2_yong_intro_seen", "ledger_door"),
         QuestStep("制伏阿勇，打開帳櫃。", "ch2_original_ledger_taken", "cabinet"),
@@ -1192,6 +1143,7 @@ def build_source() -> ProductionSource:
                             "ch2_roof_combo_practiced": False,
                             # 市集入口的聯絡員講完幾通電話（NE-583）。
                             "ch2_named_1": False, "ch2_named_2": False,
+                            **ch2_collector_round.DEFAULTS,
                             # 早上的櫃台（NE-562）的結果：taken／returned；沒接櫃台就一直是 unset。
                             "appraisal_watch": "unset", "appraisal_camera": "unset", "appraisal_ring": "unset"}
     _documents_and_transactions(source)

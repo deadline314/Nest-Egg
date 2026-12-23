@@ -1,0 +1,148 @@
+class_name CollectorRoundSuite
+extends TestSuite
+## 跟著收帳人走一圈（NE-587）：雨大時跑不會被發現、雨小時要停；被發現只退回上一攤；讀檔接著走；舊存檔不必重做。
+
+const MARKET := "res://data/levels/ch2_market.tres"
+const LOADING := "res://data/levels/ch2_loading.tres"
+const ROOF := 383.0
+
+
+func run() -> void:
+	_test_data()
+	await _test_listening()
+	await _test_whole_round()
+	await _test_resume_and_old_saves()
+	await _test_hand_over()
+
+
+func _test_data() -> void:
+	for level: String in [MARKET, LOADING]:
+		var path := (load(level) as LevelData).collector_round
+		check(not CollectorRound.read(path).is_empty(), "%s: the round's data loads" % level)
+		for id in CollectorRound.scene_ids(path):
+			check(Story._scenes.has(id), "the scene %s exists" % id)
+	var spec := CollectorRound.read((load(MARKET) as LevelData).collector_round)
+	for leg: Dictionary in spec["stops"]:
+		check(str(leg["npc"]).is_empty() or ResourceLoader.exists("res://data/npcs/%s.tres" % leg["npc"]), "stop %s has a person" % leg["flag"])
+
+
+func _start(flags: Array = [], where := 480.0) -> Level:
+	GameState.start_new_run(GameState.difficulties[1])
+	GameState.set_flag(CollectorRound.STARTED)
+	for flag: StringName in flags:
+		GameState.set_flag(flag)
+	var data := (load(MARKET) as LevelData).duplicate() as LevelData
+	data.intro_scene = &""
+	var level := await spawn_level(data)
+	level.player.global_position = Vector2(where, ROOF)
+	await frames(6)
+	return level
+
+
+func _round(level: Level) -> CollectorRound:
+	return level.get_node_or_null("CollectorRound") as CollectorRound
+
+
+## 站到利息上方的雨棚，並把天氣直接切到要測的時候。
+func _quiet(level: Level, round: CollectorRound) -> void:
+	round.state = CollectorRound.State.WALK
+	round.sky = CollectorRound.Downpour.QUIET
+	round._sky_time = 0.0
+	round._noise = 0.0
+	level.player.global_position = Vector2(round._at() + 40.0, ROOF)
+	level.player.velocity = Vector2.ZERO
+
+
+func _test_listening() -> void:
+	var level := await _start()
+	var round := _round(level)
+	check(round != null and round.state != CollectorRound.State.OFF, "the collector sets out once his business with Rin is over")
+	if round == null or round.state == CollectorRound.State.OFF:
+		await end_level(level)
+		return
+	_quiet(level, round)
+	await frames(50)
+	check(round.caught == 0, "standing still in the quiet is safe")
+	Input.action_press(&"move_down")
+	await frames(20)
+	_quiet(level, round)
+	var from := level.player.global_position.x
+	Input.action_press(&"move_right")
+	await frames(50)
+	Input.action_release(&"move_right")
+	Input.action_release(&"move_down")
+	check(round.caught == 0 and level.player.global_position.x > from + 15.0, "so is creeping along crouched")
+	await frames(20)
+	_quiet(level, round)
+	round._was_airborne = false
+	Input.action_press(&"move_right")
+	await frames(40)
+	Input.action_release(&"move_right")
+	check(round.caught == 1 and round.state == CollectorRound.State.CAUGHT, "running in the quiet is heard")
+	check(not level.player.is_dead() and round.stop == 0 and level.get_tree().get_nodes_in_group(&"enemies").is_empty(), "being heard starts no fight")
+	round.state = CollectorRound.State.WALK
+	round.sky = CollectorRound.Downpour.LOUD
+	round._sky_time = 0.0
+	level.player.global_position = Vector2(round._at() + 40.0, ROOF)
+	Input.action_press(&"move_right")
+	await frames(40)
+	Input.action_release(&"move_right")
+	check(round.caught == 1, "running in the loud rain is not heard")
+	await end_level(level)
+
+
+## 每一站直接把他放到定點：做完該做的事、寫旗標，最後把雨與鏡頭還回去。
+func _test_whole_round() -> void:
+	var level := await _start()
+	var round := _round(level)
+	var rain := round._rain_was.x
+	for i in round._stops.size():
+		round.state = CollectorRound.State.WALK
+		round.sky = CollectorRound.Downpour.LOUD
+		round._sky_time = 0.0
+		round._npc.halt()
+		round._npc.global_position.x = float(round._stops[i]["x"])
+		level.player.global_position = Vector2(float(round._stops[i]["x"]) - 60.0, ROOF)
+		for step in 30:
+			if round.stop > i:
+				break
+			await frames(40)
+		check(GameState.has_flag(StringName(str(round._stops[i]["flag"]))), "stop %d is finished and kept" % i)
+	check(round.state == CollectorRound.State.OFF and is_equal_approx(round._rain.rain, rain), "afterwards the rain is as before")
+	check(not round._npc.occupied, "and he can be spoken to again")
+	await end_level(level)
+
+
+func _test_resume_and_old_saves() -> void:
+	var level := await _start([&"ch2_round_window", &"ch2_round_banyan"], 1185.0)
+	var round := _round(level)
+	check(round.stop == 2 and absf(round._at() - 1185.0) < 60.0, "coming back starts from the last stall he finished")
+	await end_level(level)
+	level = await _start([&"ch2_evidence_collection"])
+	round = _round(level)
+	check(round.state == CollectorRound.State.OFF and GameState.has_flag(&"ch2_round_done"), "a save that already has the book does not walk the round")
+	await end_level(level)
+	level = await _start([&"ch2_round_done", CollectorRound.AFTER], 700.0)
+	round = _round(level)
+	check(round.find_children("*", "Sprite2D", false, false).size() == 4, "after the audit the stamped receipts hang outside")
+	level.player.global_position = Vector2(round._at() - 60.0, 575.0)
+	await frames(30)
+	check(round._npc.is_strolling(), "and Vig walks off when Rin comes near")
+	await end_level(level)
+
+
+func _test_hand_over() -> void:
+	GameState.start_new_run(GameState.difficulties[1])
+	GameState.set_flag(&"ch2_evidence_collection")
+	var skip := Story.auto_skip
+	Story.auto_skip = true
+	var data := (load(LOADING) as LevelData).duplicate() as LevelData
+	data.intro_scene = &""
+	var level := await spawn_level(data)
+	for step in 20:
+		if GameState.has_flag(&"ch2_market_reconciled"):
+			break
+		await frames(20)
+	check(GameState.has_flag(&"ch2_market_reconciled"), "with the book in hand the way north opens, also for older saves")
+	Story.auto_skip = skip
+	await end_level(level)

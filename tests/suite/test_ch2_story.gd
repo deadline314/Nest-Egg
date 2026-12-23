@@ -80,7 +80,7 @@ func _test_s13_routes() -> void:
 	Story.restore_progress(previous_progress)
 
 
-## 劇情依進度挑段落：鷺（簡報→話題→章末）、對帳桌（缺什麼說什麼→對帳→回訪）、早上的反應依昨晚的宵夜。
+## 劇情依進度挑段落：鷺（簡報→話題→章末）、裝卸間的代收簿（昨天的→今天的→回訪）、早上的反應依昨晚的宵夜。
 func _test_story_gates() -> void:
 	GameState.start_new_run(GameState.difficulties[1])
 	check(Story.resolve_dispatch(&"ch2_dispatch_egret") == &"ch2_t_s03_tea", "Egret starts with the rooftop tea")
@@ -89,14 +89,14 @@ func _test_story_gates() -> void:
 	GameState.set_flag(&"ch2_audit_submitted")
 	GameState.set_flag(&"ch2_egret_returned")
 	check(Story.resolve_dispatch(&"ch2_dispatch_egret") == &"ch2_t_s22_tea", "after the audit the rooftop tea ends the chapter")
-	check(Story.resolve_dispatch(&"ch2_dispatch_reconcile") == &"ch2_t_s10_missing_receipt", "the desk first asks for the paid receipt")
-	GameState.set_flag(&"ch2_evidence_receipt")
-	check(Story.resolve_dispatch(&"ch2_dispatch_reconcile") == &"ch2_t_s10_missing_collection", "then for the collection book")
+	check(Story.resolve_dispatch(&"ch2_dispatch_reconcile") == &"ch2_t_s10_desk", "the desk only has slips hung up to dry")
+	check(Story.resolve_dispatch(&"ch2_dispatch_collection_book") == &"ch2_t_s08_collection_old", "before the round the open book is yesterday's")
+	GameState.set_flag(&"ch2_round_done")
+	check(Story.resolve_dispatch(&"ch2_dispatch_collection_book") == &"ch2_t_s08_collection", "after the round today's book has arrived")
 	GameState.set_flag(&"ch2_evidence_collection")
-	GameState.set_flag(&"ch2_evidence_contract")
-	check(Story.resolve_dispatch(&"ch2_dispatch_reconcile") == &"ch2_t_s10_principal", "with all three papers the reconciliation starts")
+	check(Story.resolve_dispatch(&"ch2_dispatch_collection_book") == &"ch2_t_s08_collection_revisit", "the book is read once")
 	GameState.set_flag(&"ch2_market_reconciled")
-	check(Story.resolve_dispatch(&"ch2_dispatch_reconcile") == &"ch2_t_s10_revisit", "a finished reconciliation only has a short revisit")
+	check(Story.resolve_dispatch(&"ch2_dispatch_reconcile") == &"ch2_t_s10_revisit", "later the slips have dried")
 	check(Story.resolve_dispatch(&"ch2_dispatch_s01_reaction") == &"ch2_t_s01_reaction_left", "without last night's address Old K mentions the receipt")
 	GameState.set_flag(&"knows_ali_address")
 	check(Story.resolve_dispatch(&"ch2_dispatch_s01_reaction") == &"ch2_t_s01_reaction", "after staying for noodles Old K mentions the noodles")
@@ -108,14 +108,12 @@ func _test_story_gates() -> void:
 
 
 func _test_reconcile_documents() -> void:
-	const SCENE := &"ch2_t_s10_principal"
+	const SCENE := &"ch2_t_s10_desk"
 	const IDS := [&"ch2_evidence_contract", &"ch2_evidence_receipt", &"ch2_evidence_collection"]
 	const MARKET := "res://data/levels/ch2_market.tres"
 	const LOADING := "res://data/levels/ch2_loading.tres"
-	var steps: Array = Story._scenes[SCENE].get("steps", [])
-	var step: Dictionary = steps.back()
-	check(step.get("reference_items", []) == Array(IDS).map(func(id: StringName) -> String: return str(id)),
-		"the actual reconciliation choice references the three acquired records in author order")
+	var step := {"do": "choice", "id": "papers", "reference_items": Array(IDS).map(func(id: StringName) -> String: return str(id)),
+		"options": [{"id": "a", "text": "先看收據。", "target": ""}, {"id": "b", "text": "先看代收簿。", "target": ""}]}
 	var origin := QuestMapIndex.for_chapter(&"ch2_heron")
 	var locations := [
 		{"level": MARKET, "cell": [53, 35]},
@@ -136,7 +134,7 @@ func _test_reconcile_documents() -> void:
 		if cutscene.choice_active():
 			break
 		await frames(1)
-	check(cutscene.choice_active(), "the actual choice shows the reconciliation actions")
+	check(cutscene.choice_active(), "the choice with papers opens")
 	if cutscene.choice_active():
 		var receipt := StoryItems.find(IDS[1])
 		var anchor: Button

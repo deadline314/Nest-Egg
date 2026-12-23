@@ -28,7 +28,7 @@ func _run() -> void:
 		"ch2_t_s17_book": "BG-46-book", "ch2_t_s17_open:choice": "BG-46-reservations", "ch2_t_s21_close": "BG-46-close",
 		"ch2_t_s01_settle:choice": "ST-19-s01-settle", "ch2_t_s02_power:choice": "ST-19-s02-radio",
 		"ch2_t_s03_brief": "ST-19-s03-brief", "ch2_t_s06_open:choice": "ST-19-s06-ask-or-pay",
-		"ch2_t_s07_bowls:choice": "ST-19-s07-bowls", "ch2_t_s10_principal:choice": "ST-19-s10-reconcile",
+		"ch2_t_s07_bowls:choice": "ST-19-s07-bowls",
 		"ch2_t_s11_xiaowei": "ST-19-s11-xiaowei", "ch2_t_s12_choice:choice": "ST-19-s12-choice",
 		"ch2_t_s14_return": "ST-19-s14-214", "ch2_t_s15_upload": "ST-19-s15-ye",
 		"ch2_t_s16_page:choice": "ST-19-s16-page", "ch2_t_s18_name:choice": "ST-19-s18-zheng", "ch2_t_s22_tea:choice": "ST-19-s22-tea",
@@ -108,15 +108,19 @@ func _play_chapter() -> void:
 	_check(_action_phases.has("ali_bowl_wet_end:place") and _action_phases.has("ali_bowl_rack:scrub") and _action_phases.has("ali_bowl_rack:place"),
 			"Rin rinses a bowl and puts it on the rack, first on the wet end (phases seen: %s)" % [_action_phases.keys()])
 	_check(GameState.has_flag(&"sq1_soup_practice_done") and GameState.has_flag(&"knows_ali_address"), "washing and tasting completes the soup node and leaves the address known")
-	# H12c 貨道：守衛、橋梯、代收簿、對帳（先犯兩種錯）。
+	# H12c 貨道：守衛、橋梯、代收簿。
 	await _enter("loading")
 	await _talk(&"ch2_guard")
 	await _talk(&"ch2_sc1_lever")
 	await _talk(&"ch2_drying_desk")
-	_check(not GameState.has_flag(&"ch2_market_reconciled"), "the desk points to the missing collection book first")
 	await _talk(&"ch2_collection_book")
-	await _talk(&"ch2_drying_desk", ["total", "principal", "contract", "collection", "north"])
-	_check(GameState.has_flag(&"ch2_sc1_open") and GameState.has_flag(&"ch2_market_reconciled"), "the shortcut opens and the reconciliation proves the double 20")
+	_check(not GameState.has_flag(&"ch2_market_reconciled"), "today's book is still with Vig")
+	# 跟著收帳人走的那一圈由 CollectorRoundSuite 驗，這裡直接給走完的結果。
+	GameState.set_flag(&"ch2_round_done")
+	await _talk(&"ch2_collection_book")
+	while not GameState.has_flag(&"ch2_market_reconciled") and Story.is_cinematic_active():
+		await get_tree().process_frame
+	_check(GameState.has_flag(&"ch2_sc1_open") and StoryItems.holds(&"ch2_evidence_collection"), "the shortcut opens and today's book is in hand")
 	# H13 前室與帳房：登場、頭目戰的選擇（頭目戰呼叫）、制伏結果（頭目戰交出的旗標）。
 	await _enter("ledger_front")
 	await _talk(&"ch2_isolation_diagram")

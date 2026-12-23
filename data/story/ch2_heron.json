@@ -235,6 +235,10 @@
   "ch2_roof_combo_practiced": false,
   "ch2_named_1": false,
   "ch2_named_2": false,
+  "ch2_round_window": false,
+  "ch2_round_banyan": false,
+  "ch2_round_hawker": false,
+  "ch2_round_done": false,
   "appraisal_watch": "unset",
   "appraisal_camera": "unset",
   "appraisal_ring": "unset",
@@ -256,12 +260,12 @@
   "sq8_soup_taken": false,
   "sq8_soup_delivered": false,
   "sq8_soup_paid": false,
-  "ch2_evidence_collection": false,
   "knows_ali_address": false,
   "ch2_ali_home_visit": false,
   "sq1_soup_practice_done": false,
   "ch2_guard_seen": false,
   "ch2_sc1_open": false,
+  "ch2_evidence_collection": false,
   "ch2_market_reconciled": false,
   "ch2_yong_intro_seen": false,
   "yong_revival_done": false,
@@ -400,21 +404,21 @@
      "title_en": "Ask the collection desk about this charge."
     },
     {
-     "title": "到租攤窗口拿合約副本。",
-     "complete_flag": "ch2_evidence_contract",
+     "title": "爬到市集的雨棚上，跟著利息去收帳。",
+     "complete_flag": "ch2_round_done",
      "location": {
       "level": "res://data/levels/ch2_market.tres",
       "cell": [
-       53,
+       30,
        35
       ]
      },
-     "title_ja": "賃貸屋台の窓口で契約書の控えを受け取る。",
-     "title_en": "Get the contract at the stall rental window."
+     "title_ja": "市場のひさしに上って、集金に回る利息のあとをつける。",
+     "title_en": "Climb onto the market awnings and follow Vig on his rounds."
     },
     {
-     "title": "到雨棚後面的裝卸間翻代收簿。",
-     "complete_flag": "ch2_evidence_collection",
+     "title": "到雨棚後面的裝卸間拿今天的代收簿。",
+     "complete_flag": "ch2_market_reconciled",
      "location": {
       "level": "res://data/levels/ch2_loading.tres",
       "cell": [
@@ -422,21 +426,8 @@
        35
       ]
      },
-     "title_ja": "積み下ろし室で取り立て台帳を調べる。",
-     "title_en": "Check the collection ledger in the loading room."
-    },
-    {
-     "title": "到作業桌把三張單子對一遍。",
-     "complete_flag": "ch2_market_reconciled",
-     "location": {
-      "level": "res://data/levels/ch2_loading.tres",
-      "cell": [
-       128,
-       35
-      ]
-     },
-     "title_ja": "乾燥作業台で書類3枚を照らし合わせる。",
-     "title_en": "Compare the three papers at the drying bench."
+     "title_ja": "ひさしの裏の積込場で、今日の代収簿を手に入れる。",
+     "title_en": "Get today's collection ledger from the loading bay behind the awnings."
     }
    ],
    "visible_flags": [
@@ -2606,9 +2597,9 @@
     {
      "do": "say",
      "speaker": "egret",
-     "text": "那筆錢有批號，就是沒有收據。妳去幫我把那天的租攤合約跟收款存根找出來。",
-     "ja": "あの金、控え番号はあるのに受領証がない。その日の屋台の契約書と、集金の控えを探してきな。",
-     "en": "That money's got a batch number and no receipt. Go find the stall contract and the collection stub from that day."
+     "text": "那筆錢有批號，就是沒有收據。妳去市集找收錢的那個人，看他到底是怎麼收的。",
+     "ja": "あの金、控え番号はあるのに受領証がない。市場で集金してる男を探して、どうやって取ってるのか見てきな。",
+     "en": "That money's got a batch number and no receipt. Go find the man who collects at the market and see how he really does it."
     },
     {
      "do": "say",
@@ -2908,12 +2899,12 @@
       {
        "id": "brief",
        "text": "再問一次要找什麼。",
-       "explanation": "再聽一次要找哪三張紙。",
+       "explanation": "聽鷺再講一次。",
        "target": "ch2_t_s03_brief_again",
        "ja": "監査の要点をもう一度確認する。",
        "en": "Go over the key points of the audit once more.",
-       "explanation_ja": "代収所で探すべきものをもう一度聴く。",
-       "explanation_en": "Hear again what to look for at the collection desk."
+       "explanation_ja": "鷺にもう一度説明してもらう。",
+       "explanation_en": "Have Egret go over it again."
       },
       {
        "id": "leave",
@@ -2965,9 +2956,9 @@
     {
      "do": "say",
      "speaker": "egret",
-     "text": "妳又忘了啊？收據去代收處拿，合約去租攤窗口拿，代收簿放在裝卸間。總共三樣，這次要記好。",
-     "ja": "またかい。受領証は代行収納所、契約書は貸し屋台の窓口、集金簿は荷捌き場。三枚だよ、指を貸してやろうか。",
-     "en": "Again? Receipt's at the collection office, contract's at the stall window, ledger's in the loading room. That's three. Want to borrow my fingers?"
+     "text": "妳又忘了啊？先去代收處拿收據，再跟著那個收帳的走，看他的簿子最後送到哪裡去。",
+     "ja": "またかい。まず代行収納所で受領証をもらう。それから集金の男についていって、帳簿がどこに運ばれるか見てきな。",
+     "en": "Again? Get the receipt at the collection office first, then follow that collector and see where his ledger ends up."
     }
    ],
    "overlay": true,
@@ -6532,59 +6523,246 @@
     "equals": true
    }
   },
-  "ch2_t_s08_collection": {
+  "ch2_b_round_start": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "lamp",
+     "text": "凜，那個收帳的要走了，他還要去收別攤的錢。",
+     "ja": "凛、あの集金の人が動くよ。ほかの屋台にも回るみたい。",
+     "en": "Rin, the collector's leaving. He still has other stalls to collect from."
+    },
+    {
+     "speaker": "rin",
+     "text": "我從雨棚上面跟著他，看他到底怎麼收。",
+     "ja": "ひさしの上からついていく。どうやって集めてるのか見てくる。",
+     "en": "I'll follow him from up on the awnings and see how he really does it."
+    }
+   ]
+  },
+  "ch2_b_round_climb": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "lamp",
+     "text": "妳站在下面他會看到妳，先爬到雨棚上面啦。",
+     "ja": "下にいたら見つかっちゃうよ。先にひさしの上に登って。",
+     "en": "He'll see you if you stay down there. Get up on the awnings first."
+    }
+   ]
+  },
+  "ch2_b_round_rain": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "lamp",
+     "text": "雨變小了，他聽得到妳在走路，先停下來！",
+     "ja": "雨が弱くなった。足音が聞こえちゃう、いったん止まって！",
+     "en": "The rain's letting up and he can hear you walking. Stop for a second!"
+    }
+   ]
+  },
+  "ch2_b_round_window": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "vig",
+     "text": "小姐辛苦了，今天要收的名單麻煩給我一份。",
+     "ja": "お疲れさまです。今日集金する方の名簿を一部いただけますか。",
+     "en": "Long day, miss? Could I trouble you for today's collection list?"
+    },
+    {
+     "speaker": "vig",
+     "text": "打勾的這幾個，都是已經繳清的吧？",
+     "ja": "印が付いているのは、もう払い終わった方ですね？",
+     "en": "These ones with a check mark have already paid, haven't they?"
+    },
+    {
+     "speaker": "vig",
+     "text": "繳清的才好，繳得出來就表示他還有錢。",
+     "ja": "払い終わった方がいいんです。払えたなら、まだお金があるってことですから。",
+     "en": "Those are the good ones. If they could pay, they still have money."
+    }
+   ]
+  },
+  "ch2_b_round_banyan": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "banyan",
+     "text": "我早上就繳過了，你看，章都蓋在這裡。",
+     "ja": "今朝もう払ったよ。ほら、ここに判子も押してある。",
+     "en": "I paid this morning. Look, it's stamped right here."
+    },
+    {
+     "speaker": "vig",
+     "text": "這張沒有錯。可是簿子上，您還欠我二十。",
+     "ja": "これは間違いありません。ただ、帳簿ではまだ二十残っているんですよ。",
+     "en": "Nothing wrong with this one. But in my book, you still owe me twenty."
+    },
+    {
+     "speaker": "banyan",
+     "text": "每次都這樣。……拿去啦，我還要做生意。",
+     "ja": "毎回これだ。……持ってけ。こっちは商売があるんだ。",
+     "en": "It's like this every time. ...Take it. I've got a stall to run."
+    }
+   ]
+  },
+  "ch2_b_round_hawker": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "hawker",
+     "text": "這二十我昨天付過了，收據還在我手上。",
+     "ja": "この二十は昨日払った。受領証もここにある。",
+     "en": "I paid that twenty yesterday. I've still got the receipt."
+    },
+    {
+     "speaker": "vig",
+     "text": "您覺得不對的話，明天可以去帳房排隊問。",
+     "ja": "おかしいと思われるなら、明日、帳場に並んで聞いてみてください。",
+     "en": "If you think it's wrong, you're welcome to line up at the counting house tomorrow and ask."
+    },
+    {
+     "speaker": "hawker",
+     "text": "排隊要排一整天，我的攤子誰幫我顧？",
+     "ja": "並んだら一日つぶれる。その間、誰がうちの屋台を見るんだ？",
+     "en": "That line takes all day. Who's going to watch my stall?"
+    }
+   ]
+  },
+  "ch2_b_round_basket": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "vig",
+     "text": "今天的都收齊了，麻煩幫我拉上去。",
+     "ja": "今日の分は全部集まりました。引き上げてもらえますか。",
+     "en": "That's everyone for today. Pull it up for me, please."
+    }
+   ]
+  },
+  "ch2_b_round_gone": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "lamp",
+     "text": "他把簿子送到後面的裝卸間去了，我們去拿。",
+     "ja": "帳簿、裏の積込場に送っちゃったよ。取りに行こう。",
+     "en": "He sent the ledger to the loading bay in back. Let's go get it."
+    }
+   ]
+  },
+  "ch2_b_round_seen1": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "vig",
+     "text": "這麼巧，您也走這邊？您先請。",
+     "ja": "奇遇ですね、こちらへ？ どうぞ、お先に。",
+     "en": "What a coincidence, going this way too? After you."
+    }
+   ]
+  },
+  "ch2_b_round_seen2": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "vig",
+     "text": "雨棚上面很滑，您走路要小心一點。",
+     "ja": "ひさしの上は滑りますから、足元にお気をつけて。",
+     "en": "It's slippery up on those awnings. Do watch your step."
+    }
+   ]
+  },
+  "ch2_b_round_seen3": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "vig",
+     "text": "您是不是有事要找我？沒有的話，我先去忙了。",
+     "ja": "私に何かご用でしょうか？ なければ、仕事に戻りますね。",
+     "en": "Is there something you need from me? If not, I'll get back to work."
+    }
+   ]
+  },
+  "ch2_b_round_avoid": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "vig",
+     "text": "哎呀，我突然想到還有別的事，先走一步。",
+     "ja": "おっと、別の用事を思い出しました。お先に失礼します。",
+     "en": "Oh dear, I just remembered something else. I'll be going."
+    }
+   ]
+  },
+  "ch2_t_s08_banyan_paid": {
    "mode": "animated",
    "overlay": true,
    "steps": [
     {
      "do": "say",
-     "speaker": "label",
-     "text": "批號M17：收款120，本金100、利息20，轉送北棟二樓。待收欄還是寫120。",
-     "ja": "ロット番号M17。回収額120、うち元本100、利息20。北棟2階へ転送。未収欄には120と記載されている。",
-     "en": "Batch M17. Collection amount 120: principal 100, interest 20. Forwarded to North Building, 2nd floor. The receivable column reads 120."
+     "speaker": "rin",
+     "text": "你剛剛又給他二十了？",
+     "ja": "さっき、また二十渡したの？",
+     "en": "You gave him another twenty just now?"
+    },
+    {
+     "do": "say",
+     "speaker": "banyan",
+     "text": "收據都拿給他看了，他還是要收。我一個賣茶的，能拿他怎麼辦？",
+     "ja": "受領証を見せても取っていくんだ。茶売りの私に、何ができる？",
+     "en": "I showed him the receipt and he took it anyway. I sell tea. What can I do about him?"
+    }
+   ],
+   "when": {
+    "all": [
+     {
+      "flag": "ch2_round_banyan",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch2_market_reconciled",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch2_t_s08_hawker_paid": {
+   "mode": "animated",
+   "overlay": true,
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "hawker",
+     "text": "妳剛剛有看到吧？同一筆錢，他昨天收一次，今天又收一次。",
+     "ja": "さっき見てたよね？ 同じ金を、昨日も今日も取っていったんだ。",
+     "en": "You saw that, right? Same money. He took it yesterday and he took it again today."
     },
     {
      "do": "say",
      "speaker": "rin",
-     "text": "一百還了，利息二十也付了……結果他又多算二十？",
-     "ja": "百は返した、二十も払った……また二十足してる？",
-     "en": "Paid the hundred, paid the twenty... and he added another twenty?"
+     "text": "我看到了。他把簿子送走了，我現在去拿。",
+     "ja": "見てた。帳簿はもう送られたから、今から取りに行く。",
+     "en": "I saw. He sent the ledger off, so I'm going to get it."
     }
    ],
    "when": {
-    "not": {
-     "flag": "ch2_evidence_collection",
-     "equals": true
-    }
-   },
-   "results": [
-    {
-     "kind": "item_acquire",
-     "id": "ch2_evidence_collection"
-    },
-    {
-     "kind": "flag",
-     "id": "ch2_evidence_collection",
-     "value": true
-    }
-   ],
-   "completion_policy": "main_terminal_results_v1"
-  },
-  "ch2_t_s08_collection_revisit": {
-   "mode": "animated",
-   "overlay": true,
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "代收簿的副本在筆記裡，正本留在裝卸間。",
-     "ja": "代収簿の写しはすでにメモにある。原本は積込場に残っていた。",
-     "en": "A copy of the collection ledger is already in your notes. The original was left in the loading bay."
-    }
-   ],
-   "when": {
-    "flag": "ch2_evidence_collection",
-    "equals": true
+    "all": [
+     {
+      "flag": "ch2_round_hawker",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch2_market_reconciled",
+       "equals": true
+      }
+     }
+    ]
    }
   },
   "ch2_t_s07_door": {
@@ -7200,347 +7378,107 @@
     "equals": true
    }
   },
-  "ch2_t_s10_missing_receipt": {
+  "ch2_t_s08_collection_old": {
    "mode": "animated",
-   "overlay": true,
    "steps": [
     {
      "do": "say",
      "speaker": "label",
-     "text": "還缺付過錢的收據，去代收處問阿梨。",
-     "ja": "まず代収処で支払い済みの領収書をもらう。相手の帳簿だけで、相手の正しさは証明できない。",
-     "en": "First get a paid receipt from the collection desk. You can't prove their account using only their own books."
+     "text": "攤開的這一本是昨天的。今天的那一本還在利息手上。",
+     "ja": "開いてあるのは昨日の帳簿。今日の分は、まだ利息が持っている。",
+     "en": "The one lying open is yesterday's. Vig still has today's."
     }
    ],
-   "when": {
-    "all": [
-     {
-      "not": {
-       "flag": "ch2_market_reconciled",
-       "equals": true
-      }
-     },
-     {
-      "not": {
-       "flag": "ch2_evidence_receipt",
-       "equals": true
-      }
-     }
-    ]
-   }
-  },
-  "ch2_t_s10_missing_collection": {
-   "mode": "animated",
    "overlay": true,
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "還缺代收簿，去雨棚後面的裝卸間找。",
-     "ja": "代収簿がまだ足りない。雨よけの後ろの積込場へ行き、未収欄を確かめる。",
-     "en": "The collection ledger is still missing. Go to the loading bay behind the rain shelter and check the receivable column."
-    }
-   ],
    "when": {
     "all": [
-     {
-      "not": {
-       "flag": "ch2_market_reconciled",
-       "equals": true
-      }
-     },
-     {
-      "flag": "ch2_evidence_receipt",
-      "equals": true
-     },
      {
       "not": {
        "flag": "ch2_evidence_collection",
        "equals": true
       }
+     },
+     {
+      "not": {
+       "flag": "ch2_round_done",
+       "equals": true
+      }
      }
     ]
    }
   },
-  "ch2_t_s10_missing_contract": {
+  "ch2_t_s08_collection": {
    "mode": "animated",
    "overlay": true,
    "steps": [
     {
      "do": "say",
      "speaker": "label",
-     "text": "還缺租攤合約，去租攤窗口要。",
-     "ja": "屋台の賃貸契約書がまだ足りない。屋台の貸出窓口で、今期の利息を確認する。",
-     "en": "The stall lease contract is still missing. Check this period's interest at the stall rental window."
+     "text": "今天的代收簿，剛剛從市集那邊吊過來的。榕伯和小販的名字後面，都收了兩次二十。",
+     "ja": "市場から吊り上げられてきたばかりの、今日の代収簿。榕じいも物売りも、名前の後ろで二十を二回取られている。",
+     "en": "Today's collection ledger, just hoisted over from the market. Old Banyan and the hawker were each charged twenty twice."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "每一攤他都多收一次。",
+     "ja": "どの屋台からも、一回ずつ余分に取ってる。",
+     "en": "He's charging every stall one extra time."
     }
    ],
    "when": {
     "all": [
      {
       "not": {
-       "flag": "ch2_market_reconciled",
+       "flag": "ch2_evidence_collection",
        "equals": true
       }
      },
      {
-      "flag": "ch2_evidence_receipt",
+      "flag": "ch2_round_done",
       "equals": true
-     },
-     {
-      "flag": "ch2_evidence_collection",
-      "equals": true
-     },
-     {
-      "not": {
-       "flag": "ch2_evidence_contract",
-       "equals": true
-      }
      }
     ]
-   }
+   },
+   "results": [
+    {
+     "kind": "item_acquire",
+     "id": "ch2_evidence_collection"
+    },
+    {
+     "kind": "flag",
+     "id": "ch2_evidence_collection",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
   },
-  "ch2_t_s10_principal": {
+  "ch2_t_s08_collection_revisit": {
    "mode": "animated",
+   "overlay": true,
    "steps": [
     {
      "do": "say",
-     "speaker": "egret",
-     "text": "本金跟利息要分開算，不要看到一百二，就把一百二全部扣掉。",
-     "ja": "元金は元金、利子は利子。百二十をそのまま引くんじゃないよ。",
-     "en": "Principal's principal, interest is interest. Don't just take the whole one-twenty off."
-    },
-    {
-     "do": "say",
      "speaker": "label",
-     "text": "三張紙攤在桌上。先找出本金還剩多少。",
-     "ja": "紙が三枚、机の上に広げてある。まず元本があといくら残っているかを探せ。",
-     "en": "Three slips lie on the table. First, find out how much principal is still left."
-    },
-    {
-     "do": "choice",
-     "text": "三張紙攤在桌上。先找出本金還剩多少。",
-     "default": "principal",
-     "options": [
-      {
-       "id": "principal",
-       "text": "選收據的本金欄：本金還剩100。",
-       "explanation": "收據寫本金200、已付的120裡有100是本金。",
-       "target": "ch2_t_s10_interest",
-       "ja": "領収書の元本欄を選ぶ：元本は残り100。",
-       "en": "Select the principal column on the receipt: 100 of principal remains.",
-       "explanation_ja": "領収書には元本200とあり、支払い済みの120のうち100が元本だった。",
-       "explanation_en": "The receipt lists principal of 200, and 100 of the 120 paid was principal."
-      },
-      {
-       "id": "total",
-       "text": "把已付的120整筆當本金減掉。",
-       "explanation": "已付的120裡還有利息。",
-       "target": "ch2_t_s10_principal_wrong",
-       "ja": "支払い済みの120を、まるごと元本として差し引く。",
-       "en": "Subtract the full 120 paid as principal.",
-       "explanation_ja": "支払い済みの120には、まだ利息が含まれている。",
-       "explanation_en": "The 120 paid still includes interest."
-      }
-     ],
-     "cancel_choice_on_back": true,
-     "reference_items": [
-      "ch2_evidence_contract",
-      "ch2_evidence_receipt",
-      "ch2_evidence_collection"
-     ],
-     "ja": "紙が三枚、机の上に広げてある。まず元本があといくら残っているかを探せ。",
-     "en": "Three slips lie on the table. First, find out how much principal is still left."
+     "text": "代收簿的副本在筆記裡，正本留在裝卸間。",
+     "ja": "代収簿の写しはすでにメモにある。原本は積込場に残っていた。",
+     "en": "A copy of the collection ledger is already in your notes. The original was left in the loading bay."
     }
    ],
-   "overlay": true,
    "when": {
-    "all": [
-     {
-      "all": [
-       {
-        "flag": "ch2_evidence_contract",
-        "equals": true
-       },
-       {
-        "flag": "ch2_evidence_receipt",
-        "equals": true
-       },
-       {
-        "flag": "ch2_evidence_collection",
-        "equals": true
-       }
-      ]
-     },
-     {
-      "not": {
-       "flag": "ch2_market_reconciled",
-       "equals": true
-      }
-     }
-    ]
+    "flag": "ch2_evidence_collection",
+    "equals": true
    }
   },
-  "ch2_t_s10_principal_wrong": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "收據的120裡，100是本金，20是利息，要分開算。",
-     "ja": "領収書の120には元本100と利息20が含まれている。それぞれ分けて比べよ。",
-     "en": "The receipt's 120 includes 100 of principal and 20 of interest. Compare them separately."
-    }
-   ],
-   "overlay": true,
-   "then": "ch2_dispatch_back_s10_principal"
-  },
-  "ch2_t_s10_interest": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "所以本金還剩一百，利息那二十已經付過了。",
-     "ja": "元金は残り百。利子の二十は払ってある。",
-     "en": "A hundred left on the principal. The twenty interest's paid."
-    },
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "再找哪一欄把付過的利息又算了一次。",
-     "ja": "次に、払い済みの利息をもう一度計上している欄を見つけよ。",
-     "en": "Next, find which column counts the interest already paid a second time."
-    },
-    {
-     "do": "choice",
-     "text": "再找哪一欄把付過的利息又算了一次。",
-     "default": "collection",
-     "options": [
-      {
-       "id": "collection",
-       "text": "選代收簿的待收欄：120。",
-       "explanation": "利息已經付過了，這裡又算一次。",
-       "target": "ch2_t_s10_batch",
-       "ja": "代収簿の未収欄を選ぶ：120。",
-       "en": "Select the receivable column in the collection ledger: 120.",
-       "explanation_ja": "契約書と領収書の両方に、利息は支払い済みと書かれている。",
-       "explanation_en": "The contract and the receipt both say the interest has been paid."
-      },
-      {
-       "id": "contract",
-       "text": "選合約的利息欄：20。",
-       "explanation": "合約的20是這期本來就要付的。",
-       "target": "ch2_t_s10_interest_wrong",
-       "ja": "契約書の利息欄を選ぶ：20。",
-       "en": "Select the interest column on the contract: 20.",
-       "explanation_ja": "契約書の20は今期に支払うべき利息で、二重に計上されたものではない。",
-       "explanation_en": "The 20 on the contract is this period's interest due, not the duplicate charge."
-      }
-     ],
-     "cancel_choice_on_back": true,
-     "reference_items": [
-      "ch2_evidence_contract",
-      "ch2_evidence_receipt",
-      "ch2_evidence_collection"
-     ],
-     "ja": "次に、払い済みの利息をもう一度計上している欄を見つけよ。",
-     "en": "Next, find which column counts the interest already paid a second time."
-    }
-   ],
-   "overlay": true
-  },
-  "ch2_t_s10_interest_wrong": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "合約的20是這期利息，收據上寫付過了。再找又算一次的那一欄。",
-     "ja": "契約書の20は今期の利息で、領収書には支払い済みとある。もう一度請求している欄を探せ。",
-     "en": "The contract's 20 is this period's interest, and the receipt says it has already been paid. Find the column that charges it again."
-    }
-   ],
-   "overlay": true,
-   "then": "ch2_dispatch_back_s10_interest"
-  },
-  "ch2_t_s10_batch": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "rin",
-     "text": "可是這本簿子上還是寫一百二。那二十早就付過了，他又再收了一次。",
-     "ja": "帳面はまだ百二十。払った二十を、もう一回取ろうとしてる。",
-     "en": "The book still says one-twenty. He's charging the twenty all over again."
-    },
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "最後看這筆帳送到哪裡。",
-     "ja": "最後に、この帳簿がどこへ送られるかを確かめる。",
-     "en": "Finally, confirm where this account is sent."
-    },
-    {
-     "do": "choice",
-     "text": "最後看這筆帳送到哪裡。",
-     "default": "window",
-     "options": [
-      {
-       "id": "north",
-       "text": "選代收簿的批號：轉送北棟二樓。",
-       "explanation": "三張的批號都一樣。",
-       "target": "ch2_t_s10_done",
-       "ja": "代収簿のロット番号を選ぶ：北棟2階へ転送。",
-       "en": "Select the batch number on the collection ledger: forwarded to North Building, 2nd floor.",
-       "explanation_ja": "三枚とも同じロット番号が付いている。",
-       "explanation_en": "All three carry the same batch number."
-      },
-      {
-       "id": "window",
-       "text": "選租攤窗口的地址。",
-       "explanation": "租攤窗口只開合約，帳不是送到那裡。",
-       "target": "ch2_t_s10_batch_wrong",
-       "ja": "屋台の貸出窓口の住所を選ぶ。",
-       "en": "Select the address of the stall rental window.",
-       "explanation_ja": "屋台の貸出窓口は契約書しか扱わない。帳簿はそこへ送られない。",
-       "explanation_en": "The stall rental window only handles contracts. The account isn't sent there."
-      }
-     ],
-     "cancel_choice_on_back": true,
-     "reference_items": [
-      "ch2_evidence_contract",
-      "ch2_evidence_receipt",
-      "ch2_evidence_collection"
-     ],
-     "ja": "最後に、この帳簿がどこへ送られるかを確かめる。",
-     "en": "Finally, confirm where this account is sent."
-    }
-   ],
-   "overlay": true
-  },
-  "ch2_t_s10_batch_wrong": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "租攤窗口只開合約。帳送去哪裡，寫在代收簿的批號旁邊。",
-     "ja": "屋台の貸出窓口は契約書しか扱わない。代収簿のロット番号の横に、帳簿の送り先が書いてある。",
-     "en": "The stall rental window only handles contracts. The collection ledger's batch number shows where the account is sent."
-    }
-   ],
-   "overlay": true,
-   "then": "ch2_dispatch_back_s10_batch"
-  },
-  "ch2_t_s10_done": {
+  "ch2_t_s10_upstairs": {
    "mode": "animated",
    "steps": [
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "這三張的批號都一樣，錢都是送到北棟二樓。",
-     "ja": "三枚とも同じ控え番号。送り先は北棟の二階だ。",
-     "en": "Same batch number on all three. They go to the second floor of the north building."
+     "text": "簿子最後面寫著，收來的錢都送到北棟二樓。",
+     "ja": "帳簿の最後に、集めたお金は全部北棟の二階に送るって書いてある。",
+     "en": "The last page says all the money goes to the second floor of the north building."
     },
     {
      "do": "say",
@@ -7552,12 +7490,26 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……所以他人就在二樓？",
-     "ja": "……あいつ、二階にいる？",
-     "en": "...He's on the second floor?"
+     "text": "那我就上二樓去問他們。",
+     "ja": "じゃあ、二階に行って聞いてくる。",
+     "en": "Then I'll go up to the second floor and ask them."
     }
    ],
    "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch2_evidence_collection",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch2_market_reconciled",
+       "equals": true
+      }
+     }
+    ]
+   },
    "results": [
     {
      "kind": "flag",
@@ -7566,6 +7518,19 @@
     }
    ]
   },
+  "ch2_t_s10_desk": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "作業桌的線上晾著幾張單子，紙都還是濕的。",
+     "ja": "作業机の上の紐に伝票が何枚か干してある。まだ濡れている。",
+     "en": "A few slips hang on the line above the desk. They're still wet."
+    }
+   ],
+   "overlay": true
+  },
   "ch2_t_s10_revisit": {
    "mode": "animated",
    "overlay": true,
@@ -7573,9 +7538,9 @@
     {
      "do": "say",
      "speaker": "label",
-     "text": "重複的20已經對出來了，可以從貨門上北棟二樓。",
-     "ja": "重複していた20が照合できた。北棟2階の貨物扉が通してくれる。",
-     "en": "The duplicate 20 has been matched. The cargo door on North Building's 2nd floor will let you through."
+     "text": "晾著的單子都乾了。每一張都寫著：送到北棟二樓。",
+     "ja": "干してあった伝票は乾いている。どれにも「北棟二階へ」と書いてある。",
+     "en": "The slips have dried. Every one of them says: to the second floor, north building."
     }
    ],
    "when": {
@@ -7659,9 +7624,9 @@
     {
      "do": "say",
      "speaker": "yong",
-     "text": "妳拿三張影印的紙來，就想叫我不要收錢？",
-     "ja": "写しを三枚持ってきて、金を取るなってか？",
-     "en": "You bring me three photocopies and tell me not to collect?"
+     "text": "妳拿幾張影印的紙來，就想叫我不要收錢？",
+     "ja": "写しを何枚か持ってきて、金を取るなってか？",
+     "en": "You bring me a few photocopies and tell me not to collect?"
     },
     {
      "do": "reach",
@@ -13177,9 +13142,9 @@
     {
      "do": "say",
      "speaker": "terminal",
-     "text": "上傳要三份證據跟原帳。原帳在北棟二樓的帳櫃裡。",
-     "ja": "アップロードには証拠三点と原本の帳簿が必要です。原本は北棟二階の帳簿棚にあります。",
-     "en": "Uploading requires three pieces of evidence and the original ledger. The original ledger is in the ledger cabinet on the second floor of the north building."
+     "text": "上傳要有收據、代收簿和原帳。原帳在北棟二樓的帳櫃裡。",
+     "ja": "アップロードには受領証、代収簿、原本の帳簿が必要です。原本は北棟二階の帳簿棚にあります。",
+     "en": "Uploading requires the receipt, the collection ledger and the original ledger. The original is in the cabinet on the second floor of the north building."
     }
    ],
    "when": {
@@ -16724,6 +16689,23 @@
      "when": {
       "all": [
        {
+        "flag": "ch2_round_banyan",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch2_market_reconciled",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch2_t_s08_banyan_paid"
+    },
+    {
+     "when": {
+      "all": [
+       {
         "flag": "ch2_banyan_heard",
         "equals": true
        },
@@ -16789,6 +16771,23 @@
       ]
      },
      "target": "ch2_t_s08_rumor"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch2_round_hawker",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch2_market_reconciled",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch2_t_s08_hawker_paid"
     },
     {
      "when": {
@@ -16862,6 +16861,33 @@
          "flag": "ch2_evidence_collection",
          "equals": true
         }
+       },
+       {
+        "not": {
+         "flag": "ch2_round_done",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch2_t_s08_collection_old"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "not": {
+           "flag": "ch2_evidence_collection",
+           "equals": true
+          }
+         },
+         {
+          "flag": "ch2_round_done",
+          "equals": true
+         }
+        ]
        },
        {
         "not": {
@@ -16949,108 +16975,14 @@
    "routes": [
     {
      "when": {
-      "all": [
-       {
-        "not": {
-         "flag": "ch2_market_reconciled",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch2_evidence_receipt",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch2_t_s10_missing_receipt"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "not": {
-         "flag": "ch2_market_reconciled",
-         "equals": true
-        }
-       },
-       {
-        "flag": "ch2_evidence_receipt",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch2_evidence_collection",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch2_t_s10_missing_collection"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "not": {
-         "flag": "ch2_market_reconciled",
-         "equals": true
-        }
-       },
-       {
-        "flag": "ch2_evidence_receipt",
-        "equals": true
-       },
-       {
-        "flag": "ch2_evidence_collection",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch2_evidence_contract",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch2_t_s10_missing_contract"
-    },
-    {
-     "when": {
-      "all": [
-       {
-        "all": [
-         {
-          "flag": "ch2_evidence_contract",
-          "equals": true
-         },
-         {
-          "flag": "ch2_evidence_receipt",
-          "equals": true
-         },
-         {
-          "flag": "ch2_evidence_collection",
-          "equals": true
-         }
-        ]
-       },
-       {
-        "not": {
-         "flag": "ch2_market_reconciled",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch2_t_s10_principal"
-    },
-    {
-     "when": {
       "flag": "ch2_market_reconciled",
       "equals": true
      },
      "target": "ch2_t_s10_revisit"
+    },
+    {
+     "when": {},
+     "target": "ch2_t_s10_desk"
     }
    ]
   },
@@ -17725,58 +17657,6 @@
     {
      "when": {},
      "target": "ch2_t_s07_wash"
-    }
-   ]
-  },
-  "ch2_dispatch_back_s10_principal": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {
-      "all": [
-       {
-        "all": [
-         {
-          "flag": "ch2_evidence_contract",
-          "equals": true
-         },
-         {
-          "flag": "ch2_evidence_receipt",
-          "equals": true
-         },
-         {
-          "flag": "ch2_evidence_collection",
-          "equals": true
-         }
-        ]
-       },
-       {
-        "not": {
-         "flag": "ch2_market_reconciled",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch2_t_s10_principal"
-    }
-   ]
-  },
-  "ch2_dispatch_back_s10_interest": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {},
-     "target": "ch2_t_s10_interest"
-    }
-   ]
-  },
-  "ch2_dispatch_back_s10_batch": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {},
-     "target": "ch2_t_s10_batch"
     }
    ]
   },

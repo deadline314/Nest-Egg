@@ -63,7 +63,7 @@ NPCS = {
     'ch2_guard': dict(name='靠著牆的守衛', speaker='label', kind=O, rig='ch2_patroller', pose='rest',
                       prompt='{interact} 查看靠著牆的守衛', talks=[('ch2_dispatch_guard', 0)]),
     'ch2_sc1_lever': dict(name='橋梯拉桿', speaker='label', kind=O, prompt='{interact} 放下通往代收處的橋梯', talks=[('ch2_dispatch_sc1', 0)]),
-    'ch2_drying_desk': dict(name='乾燥作業桌', speaker='label', kind=O, prompt='{interact} 在作業桌上對帳', talks=[('ch2_dispatch_reconcile', 0)]),
+    'ch2_drying_desk': dict(name='乾燥作業桌', speaker='label', kind=O, prompt='{interact} 看晾著的單子', talks=[('ch2_dispatch_reconcile', 0)]),
     'ch2_isolation_diagram': dict(name='隔離箱示意圖', speaker='label', kind=O, prompt='{interact} 看隔離箱示意圖', talks=[('ch2_dispatch_diagram', 0)]),
     'ch2_ledger_door': dict(name='帳房的門', speaker='label', kind=O, prompt='{interact} 進帳房找阿勇', talks=[('ch2_dispatch_ledger_door', 0)]),
     'ch2_ledger_cabinet': dict(name='帳櫃', speaker='label', kind=O, prompt='{interact} 查看帳櫃', talks=[('ch2_dispatch_cabinet', 0)]),
@@ -115,7 +115,7 @@ PORTALS = {
     'Ⅺ': dict(id='loading_sc1', to=AREA('market'), target='market_sc1', mode=0, prompt='{interact} 走橋梯回代收處', style='hidden', w=32, h=56,
               requires='ch2_sc1_open', locked='橋梯還收著，旁邊的拉桿可以放下來。'),
     'Ⅻ': dict(id='loading_ledger', to=AREA('ledger_front'), target='front_loading', mode=0, prompt='{interact} 進北棟貨門', style='door', w=28, h=56,
-              requires='ch2_market_reconciled', locked='先在作業桌把三張單子對完。'),
+              requires='ch2_market_reconciled', locked='先拿到今天的代收簿，才知道錢送去哪裡。'),
     # 帳房前室
     'ⅰ': dict(id='front_loading', to=AREA('loading'), target='loading_ledger', mode=0, prompt='{interact} 回裝卸間', style='door', w=28, h=56),
     'ⅱ': dict(id='front_office', to=AREA('ledger_office'), target='office_front', mode=0, prompt='{interact} 進二樓帳房', style='door', w=28, h=56,
@@ -580,6 +580,11 @@ def build_market():
     a.backdrop = MARKET_BACKDROP
     a.daytime = True
     a.prop('rooftop__stairwell_hut', 126, y=23)
+    # 跟著收帳人走一圈（NE-587）：每一攤旁邊都能爬回雨棚上。
+    for x in (62, 80, 106):
+        a.platform(x, x + 3, 32)
+        a.platform(x + 4, x + 7, 28)
+    a.level_options = {'collector_round': 'res://data/collector_round/market.json'}
     # 市集的街燈照過場舞台換成紅燈籠（NE-462：舞台是一串串紅燈籠下的攤子）；燈在第二版版面裡的新位置照格子找。
     a.map_extra = getattr(a, 'map_extra', {})
     for y, row in enumerate(a.grid.rows()):
@@ -611,7 +616,7 @@ def build_loading():
     # 放在入口，裝卸區前段的押運手是它第一個用武之地。字元只在這裡用（MAP_GLYPHS.md）。
     kit.RES['⇉'] = 'res://data/weapon_grants/ch2_shotgun.tres'
     a.put(12, 35, '⇉')
-    a.level_options = {'shootable_lamps': 'true'}
+    a.level_options = {'shootable_lamps': 'true', 'collector_round': 'res://data/collector_round/loading.json'}
     a.challenges = ['res://data/challenges/ch2_loading_unseen.tres']
     a.features.update(loop='下層貨道、雨棚上層與公眾攤道雨棚成環', reward='電線橋上方第 20 列信用點：空中再躍',
                       vertical='地面、雨棚與高處三層')

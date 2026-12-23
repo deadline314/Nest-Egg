@@ -219,10 +219,14 @@ class StoryContracts(unittest.TestCase):
         from ch1_closure import set_flag
         migration=json.loads((contracts.ROOT/"data/story_contracts/migration-5a.json").read_text())
         self.assertEqual(len(migration["legacy"]),30)
-        for ident,record in migration["legacy"].items():
+        # 作業桌的三題對帳已經退場（NE-587）；其餘 29 場的結果與入口照舊鎖住。
+        retired={"ch2_t_s10_done"}
+        self.assertFalse(retired & set(self.chapter["scenes"]))
+        kept={ident:record for ident,record in migration["legacy"].items() if ident not in retired}
+        for ident,record in kept.items():
             self.assertTrue(contracts.same_effects(self.chapter["scenes"][ident],record["effects"]),ident)
         source=spec();ident="ch2_t_s01_settled";segment=source.source.segments[ident]
-        for name in migration["legacy"]:
+        for name in kept:
             original=source.source.segments[name]
             steps=copy.deepcopy(original.steps)
             spoken=next(step for step in steps if step.get("do")=="say")

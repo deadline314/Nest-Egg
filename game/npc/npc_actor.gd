@@ -71,6 +71,13 @@ var _fade: Tween
 ## 正在走進來（NpcData.enter_from_x）：人物離站位還有多遠（像素）；0＝已經站定。
 var _entering := 0.0
 var _stroll_x := NAN
+var _stroll_speed := ENTER_SPEED
+## 正在忙別的事（例如收帳那一圈）：站著也不能搭話。
+var occupied := false:
+	set(value):
+		occupied = value
+		if is_inside_tree() and not is_strolling():
+			_set_reachable(_present and not occupied)
 var _shadow: ContactShadow
 ## 提示目前是否換成「戰鬥中不能交談」（NE-432）；只用來在切換時改一次提示，互動本身每次都即時判斷。
 var _combat_prompt_shown := false
@@ -241,7 +248,8 @@ func _place_figure(x: float) -> void:
 
 
 ## 走到另一個位置再停下來（陪玩家走一段路的人）；走路時不能搭話。
-func stroll_to(x: float) -> void:
+func stroll_to(x: float, speed := ENTER_SPEED * 1.5) -> void:
+	_stroll_speed = speed
 	if _actor == null or _actor.rig == null or not _present or is_entering() or absf(x - global_position.x) < 2.0:
 		return
 	if is_nan(_stroll_x):
@@ -254,12 +262,41 @@ func stroll_to(x: float) -> void:
 
 
 func _step_stroll(delta: float) -> void:
-	global_position.x = move_toward(global_position.x, _stroll_x, ENTER_SPEED * 1.5 * delta)
+	global_position.x = move_toward(global_position.x, _stroll_x, _stroll_speed * delta)
 	if is_equal_approx(global_position.x, _stroll_x):
-		_stroll_x = NAN
-		_finish_entering()
-		_set_reachable(true)
-		queue_redraw()
+		halt()
+
+
+## 走到一半站住。
+func halt() -> void:
+	if not is_strolling():
+		return
+	_stroll_x = NAN
+	_finish_entering()
+	_set_reachable(not occupied)
+	queue_redraw()
+
+
+## 轉身。
+func turn(direction: int) -> void:
+	if _actor != null and _actor.facing != direction:
+		_actor.face(direction)
+
+
+## 把一樣東西交到他手上（跟著身體的圖層與光）；位置由拿著它的玩法每一影格擺。
+func give(item: Sprite2D, hand: StringName) -> void:
+	if _actor == null or _actor.rig == null:
+		return
+	if item.get_parent() != null:
+		item.get_parent().remove_child(item)
+	_actor.add_child(item)
+	item.z_index = _actor.rig.held_draw_z(hand) - 1
+	_actor.rig.bind_attachment(item)
+
+
+## 掌心現在在哪裡（世界座標）；沒有骨架時是 INF。
+func palm(hand: StringName) -> Vector2:
+	return _actor.hand_contact_global(hand) if _actor != null else Vector2.INF
 
 
 ## 手邊的事（NE-588 芷姐幫忙送飯）：伸手扶住東西，或換一個循環、做一個手勢；都空白＝回到平常。

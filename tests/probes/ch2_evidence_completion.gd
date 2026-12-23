@@ -52,6 +52,7 @@ func _run() -> void:
 	await _wait_control()
 	var npc:=_evidence_actor()
 	_check(npc!=null,"real Main owns the original authored evidence object")
+	GameState.set_flag(&"ch2_round_done")  # 今天的代收簿要等收帳人那一圈走完
 	if npc==null:await _done();return
 	_player().global_position=npc.global_position+Vector2(-32,0)
 	_player().velocity=Vector2.ZERO

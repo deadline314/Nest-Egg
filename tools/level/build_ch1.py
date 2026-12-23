@@ -1801,6 +1801,7 @@ def write_level(area, theme_key=None, level_id=None, map_name=None, persist=True
     traversal = opts.pop('traversal_resource', '')
     lamp_search = opts.pop('lamp_search', '')
     meal_round = opts.pop('meal_round', '')
+    collector_round = opts.pop('collector_round', '')
     display_name = opts.pop("display_name", area.name)
     res = [f'script = ExtResource("{w.script_id}")', f'id = &"{PREFIX}_{level_id}"', f'display_name = {json.dumps(display_name, ensure_ascii=False)}',
            'tile_size = 16', f'height = {area.h}',
@@ -1820,6 +1821,8 @@ def write_level(area, theme_key=None, level_id=None, map_name=None, persist=True
         res.append(f'lamp_search = "{lamp_search}"')
     if meal_round:
         res.append(f'meal_round = "{meal_round}"')
+    if collector_round:
+        res.append(f'collector_round = "{collector_round}"')
     if lighting_events:
         event_script = w.ext('res://data/scripts/lighting_event.gd', 'Script')
         events = []

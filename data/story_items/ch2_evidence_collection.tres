@@ -6,12 +6,12 @@
 script = ExtResource("1_script")
 id = &"ch2_evidence_collection"
 display_name = "代收簿副本"
-description = "裝卸間代收簿的副本：同一批還寫著要收120。"
+description = "利息今天用的代收簿副本：同一筆利息，每一攤都收了兩次。"
 color = Color(0.78, 0.86, 0.92, 1.0)
 category = 0
 order = 203
 chapter = &"ch2_heron"
-body = "批號M17／已收120，本金100、利息20／送北棟二樓／還要收120。照合約和收據算，應該只剩100。"
+body = "今天收的錢：榕伯20、小販20，前面各有一筆20，日期是昨天和今天早上。阿梨那一筆是批號M17，已經收了120，其中20是利息。後面又寫還要收120，可是照收據算只剩100。最後一行：送北棟二樓。"
 trigger = 3
 source_actor = &"ch2_collection_book"
 icon = "doc_log"

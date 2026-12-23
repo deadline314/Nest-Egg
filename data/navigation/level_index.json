@@ -141,7 +141,7 @@
 			"height": 40.0,
 			"id": "ch2_loading",
 			"layout_path": "res://data/levels/ch2_loading_map.json",
-			"sha256": "b5679092477f49bbaedfcc724fa349083f922c020b1f93ab8bb189029bc660f7",
+			"sha256": "44d52c54520b6c99a287c07bfa27fbda44e11a90732ef79b225f152d478417a2",
 			"tile_size": 16.0
 		},
 		{
@@ -159,7 +159,7 @@
 			"height": 40.0,
 			"id": "ch2_market",
 			"layout_path": "res://data/levels/ch2_market_map.json",
-			"sha256": "66032d823934ae9081917b4a4d02ead08059d9ec3f02a17c26130b21bd17a27e",
+			"sha256": "fc71163341173cd3468e25257e311e984abdcb473c2ab38fb2998b41f4c77b27",
 			"tile_size": 16.0
 		},
 		{

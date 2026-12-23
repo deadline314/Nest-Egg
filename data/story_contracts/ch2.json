@@ -80,10 +80,18 @@
         "then": "",
         "mode": "animated",
         "when": {
-          "not": {
-            "flag": "ch2_evidence_collection",
-            "equals": true
-          }
+          "all": [
+            {
+              "not": {
+                "flag": "ch2_evidence_collection",
+                "equals": true
+              }
+            },
+            {
+              "flag": "ch2_round_done",
+              "equals": true
+            }
+          ]
         },
         "operations": [
           {
