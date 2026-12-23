@@ -987,15 +987,8 @@ func _test_attack_language() -> void:
 	for pitch in base_pitches:
 		distinct[snappedf(pitch, 0.05)] = true
 	check(distinct.size() == base_pitches.size(), "each attack category has its own telegraph pitch (%s)" % str(base_pitches))
-	# 連殺升音有上限、清場慢動作走白名單。
-	var chain: Dictionary = Sfx._events["kill_enemy"]["chain"]
-	check(int(chain["max"]) <= 6 and int(chain["max"]) >= 1, "the kill streak pitch rise is capped (%d steps)" % int(chain["max"]))
-	var pitches: Array[float] = []
-	Sfx._chains.clear()
-	var now := Time.get_ticks_msec()
-	for i in 12:
-		pitches.append(Sfx._chain_pitch("kill_enemy", chain, now + i * 100))
-	check(is_equal_approx(pitches[11], pitches[int(chain["max"])]) and pitches[1] > pitches[0], "twelve quick kills stop rising at the cap")
+	# 擊殺聲不隨連殺升音（NE-600，那是街機的做法）、清場慢動作走白名單。升音機制本身的上限在 _chain_pitch 那段測。
+	check(not (Sfx._events["kill_enemy"] as Dictionary).has("chain"), "a streak of kills does not raise the pitch of the kill sound")
 	check(Fx.SLOWMO_WHITELIST.has(str(Feel.event_def(&"clear_out")["slowmo"]["reason"])), "the clear-out slow motion is on the whitelist")
 
 

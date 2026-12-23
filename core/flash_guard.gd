@@ -14,7 +14,7 @@ static var accepted := 0
 
 
 ## 申請一次全螢幕閃光：回傳實際可用的強度（0 = 被丟棄）。
-static func request(amount: float, now_msec: int = Time.get_ticks_msec()) -> float:
+static func request(amount: float, now_msec: int = GameClock.msec()) -> float:
 	while not _starts.is_empty() and now_msec - _starts[0] > WINDOW_MSEC:
 		_starts.pop_front()
 	if _starts.size() >= MAX_PER_SECOND:
@@ -30,7 +30,7 @@ static func request(amount: float, now_msec: int = Time.get_ticks_msec()) -> flo
 
 
 ## 最近一秒內的閃光次數。
-static func rate(now_msec: int = Time.get_ticks_msec()) -> int:
+static func rate(now_msec: int = GameClock.msec()) -> int:
 	var count := 0
 	for start in _starts:
 		if now_msec - start <= WINDOW_MSEC:

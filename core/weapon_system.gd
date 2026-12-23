@@ -65,7 +65,7 @@ static func muzzle_feedback(weapon: WeaponData, muzzle: Vector2, direction: Vect
 		return false
 	Fx.kick(-direction, weapon.camera_kick)
 	Feel.shake_strength(weapon.screen_shake, weapon.screen_shake_time, -direction, muzzle)
-	var now := Time.get_ticks_msec()
+	var now := GameClock.msec()
 	if float(now - int(_last_muzzle_fx.get(weapon.id, -100000))) < weapon.muzzle_fx_interval * 1000.0:
 		return false
 	_last_muzzle_fx[weapon.id] = now

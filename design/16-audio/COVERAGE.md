@@ -99,7 +99,7 @@
 | swarm_bee | 蜂群 | charge | 共用（alert_machine，9 種敵人） | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
 | sweeper | 清掃兵 | ranged | 共用（alert_humanoid，18 種敵人） | 共用（telegraph_ranged，11 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_humanoid，22 種敵人） | 共用（death_humanoid，21 種敵人） | — |
 | tangle_wire | 纏絲 | melee | 共用（alert_creature，8 種敵人） | 共用（telegraph_melee，16 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
-| thorn | 守衛長　棘 | melee | 沒有 | 共用（telegraph_melee，16 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_humanoid，22 種敵人） | 共用（death_humanoid，21 種敵人） | land_wet、rattle、thunder_near |
+| thorn | 守衛長　棘 | melee | 沒有 | 共用（telegraph_melee，16 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_humanoid，22 種敵人） | 共用（death_humanoid，21 種敵人） | ch2_radio_static、land_wet、rattle、switch、thunder_near |
 | turret | 哨戒砲台 | beam | 共用（alert_machine，9 種敵人） | 共用（telegraph_beam，5 種敵人） | 有（shot_enemy_turret） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | — |
 | wall_gecko | 攀牆者 | charge | 共用（alert_creature，8 種敵人） | 共用（telegraph_charge，9 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_creature，10 種敵人） | 共用（death_creature，10 種敵人） | — |
 | warden（頭目） | 監管者 WARDEN | melee | 沒有 | 共用（telegraph_melee，16 種敵人） | 共用（shot_enemy，41 種敵人） | 沒有 | 共用（hurt_machine，13 種敵人） | 共用（death_machine，13 種敵人） | explosion、shot_spread |
@@ -163,7 +163,9 @@
 | clinic_ward | 有（amb_ventilation） |
 | facility | 有（amb_ventilation、amb_machine_room） |
 | factory_rust | 有（amb_generator、amb_ventilation） |
-| flood_night | 有（amb_rain、amb_drip、amb_wind） |
+| flood_blackout | 有（amb_rain_heavy） |
+| flood_lightning | 有（amb_rain_heavy） |
+| flood_night | 有（amb_rain_heavy） |
 | freight | 有（amb_rain_light、amb_generator） |
 | garden_day | 有（amb_wind） |
 | hangar | 有（amb_machine_room、amb_ventilation） |
@@ -177,6 +179,7 @@
 | market_gate | 有（amb_rain、amb_city_night） |
 | mezzanine_gray | 有（amb_ventilation、amb_city_night） |
 | neutral | 沒有 |
+| pawnshop_blackout | 有（amb_rain_light、amb_city_night） |
 | pawnshop_warm | 有（amb_rain_light、amb_city_night） |
 | plaza | 有（amb_rain、amb_city_night） |
 | plaza_day_rain | 有（amb_rain、amb_city_night） |

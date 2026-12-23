@@ -27,7 +27,7 @@ static func reload() -> void:
 	_ensure_loaded()
 
 
-## 招式的輕重設定：{volume_db, pitch, weight}。label 只用在警告訊息（指出是哪一招）。
+## 招式的輕重設定：{volume_db, pitch, weight, low_layer, music_db, music_time}。label 只用在警告訊息（指出是哪一招）。
 static func for_reaction(reaction: String, label := "") -> Dictionary:
 	_ensure_loaded()
 	var reactions: Dictionary = _data.get("reactions", {})
@@ -39,18 +39,21 @@ static func for_reaction(reaction: String, label := "") -> Dictionary:
 			push_warning("[MeleeHitSounds] %s 沒有 reaction「%s」（%s），改用「%s」" % [PATH, key, label, fallback])
 		key = fallback
 	var entry: Dictionary = reactions.get(key, {})
-	return {"volume_db": float(entry.get("volume_db", -3.0)), "pitch": float(entry.get("pitch", 1.0)), "weight": StringName(str(entry.get("weight", "")))}
+	return {"volume_db": float(entry.get("volume_db", -3.0)), "pitch": float(entry.get("pitch", 1.0)), "weight": StringName(str(entry.get("weight", ""))),
+			"low_layer": bool(entry.get("low_layer", true)), "music_db": float(entry.get("music_db", 0.0)), "music_time": float(entry.get("music_time", 0.0))}
 
 
-## 播一招的命中聲：招式自己的各層（MeleeMove.hit_layers）照輕重的音量與音高，重招再疊重量層。
+## 播一招的命中聲：招式自己的各層（MeleeMove.hit_layers，低頻層在前）照輕重的音量與音高，重招再疊重量層；同時讓音樂讓開一點。
 static func play(def: Dictionary, layers: Array[StringName]) -> void:
 	var feedback: Variant = def.get("feedback")
 	var reaction := str((feedback as Dictionary).get("reaction", "")) if feedback is Dictionary else ""
 	var chosen := for_reaction(reaction, str(def.get("id", "")))
-	for layer in layers:
+	for layer in (layers if chosen["low_layer"] else layers.slice(-1)):
 		Sfx.play_named(layer, chosen["volume_db"], chosen["pitch"])
 	if chosen["weight"] != &"":
 		Sfx.play_named(chosen["weight"], chosen["volume_db"])
+	if chosen["music_db"] < 0.0:
+		Music.duck(chosen["music_db"], chosen["music_time"])
 
 
 ## 資料檢查：回傳錯誤訊息清單（空 = 沒問題）。
@@ -69,6 +72,8 @@ static func validate() -> PackedStringArray:
 			continue
 		if float((entry as Dictionary).get("pitch", 1.0)) <= 0.0:
 			errors.append("%s 的 reaction「%s」的 pitch 要大於 0" % [PATH, key])
+		if float((entry as Dictionary).get("music_db", 0.0)) > 0.0:
+			errors.append("%s 的 reaction「%s」的 music_db 是讓開的量，不能是正的" % [PATH, key])
 		var weight := StringName(str((entry as Dictionary).get("weight", "")))
 		if weight != &"" and not Sfx.has_named(weight):
 			errors.append("%s 的 reaction「%s」的 weight「%s」不是音效或聲音事件" % [PATH, key, weight])

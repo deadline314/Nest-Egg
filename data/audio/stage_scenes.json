@@ -1989,6 +1989,169 @@
     "gap": 3.5
    },
    "tip": "第六章轉床辦好後，簾子拉開、床被推走"
+  },
+  "music_boss_watchdog": {
+   "name": "頭目戰：看門狗",
+   "group": "音樂",
+   "action": "zone",
+   "params": {
+    "zone": "hangar",
+    "state": "boss",
+    "level": "ch1_warehouse",
+    "seconds": 4
+   },
+   "tip": "第一章倉庫的頭目戰開始，音樂切到看門狗的曲子"
+  },
+  "music_boss_yong": {
+   "name": "頭目戰：阿勇",
+   "group": "音樂",
+   "action": "zone",
+   "params": {
+    "zone": "hangar",
+    "state": "boss",
+    "level": "ch2_ledger_office",
+    "seconds": 4
+   },
+   "tip": "第二章帳房的頭目戰開始，音樂切到阿勇的曲子"
+  },
+  "music_boss_janus": {
+   "name": "頭目戰：守門人",
+   "group": "音樂",
+   "action": "zone",
+   "params": {
+    "zone": "hangar",
+    "state": "boss",
+    "level": "ch3_gate_hall",
+    "seconds": 4
+   },
+   "tip": "第三章閘門大廳的頭目戰開始，音樂切到守門人的曲子"
+  },
+  "music_boss_atropos": {
+   "name": "頭目戰：裁",
+   "group": "音樂",
+   "action": "zone",
+   "params": {
+    "zone": "hangar",
+    "state": "boss",
+    "level": "ch4_factory_cleaning",
+    "seconds": 4
+   },
+   "tip": "第四章清洗廠的頭目戰開始，音樂切到裁的曲子"
+  },
+  "music_boss_thorn": {
+   "name": "頭目戰：棘",
+   "group": "音樂",
+   "action": "zone",
+   "params": {
+    "zone": "hangar",
+    "state": "boss",
+    "level": "ch6_broadcast_roof",
+    "seconds": 4
+   },
+   "tip": "第六章廣播塔屋頂的頭目戰開始，音樂切到棘的曲子"
+  },
+  "music_boss_watchdog_2": {
+   "name": "換階段：看門狗",
+   "group": "音樂",
+   "action": "zone",
+   "params": {
+    "zone": "hangar",
+    "state": "boss",
+    "level": "ch1_warehouse",
+    "phase": 2,
+    "seconds": 4
+   },
+   "tip": "打三秒之後換階段，音樂在拍點上換到更重的段落"
+  },
+  "music_boss_yong_2": {
+   "name": "換階段：阿勇",
+   "group": "音樂",
+   "action": "zone",
+   "params": {
+    "zone": "hangar",
+    "state": "boss",
+    "level": "ch2_ledger_office",
+    "phase": 2,
+    "seconds": 4
+   },
+   "tip": "打三秒之後換階段，音樂在拍點上換到更重的段落"
+  },
+  "music_boss_janus_2": {
+   "name": "換階段：守門人",
+   "group": "音樂",
+   "action": "zone",
+   "params": {
+    "zone": "hangar",
+    "state": "boss",
+    "level": "ch3_gate_hall",
+    "phase": 2,
+    "seconds": 4
+   },
+   "tip": "打三秒之後換階段，音樂在拍點上換到更重的段落"
+  },
+  "music_boss_atropos_2": {
+   "name": "換階段：裁",
+   "group": "音樂",
+   "action": "zone",
+   "params": {
+    "zone": "hangar",
+    "state": "boss",
+    "level": "ch4_factory_cleaning",
+    "phase": 2,
+    "seconds": 4
+   },
+   "tip": "打三秒之後換階段，音樂在拍點上換到更重的段落"
+  },
+  "music_boss_thorn_2": {
+   "name": "換階段：棘",
+   "group": "音樂",
+   "action": "zone",
+   "params": {
+    "zone": "hangar",
+    "state": "boss",
+    "level": "ch6_broadcast_roof",
+    "phase": 2,
+    "seconds": 4
+   },
+   "tip": "打三秒之後換階段，音樂在拍點上換到更重的段落"
+  },
+  "music_boss_warden_2": {
+   "name": "換階段：監管者",
+   "group": "音樂",
+   "action": "zone",
+   "params": {
+    "zone": "hangar",
+    "state": "boss",
+    "level": "level_01",
+    "phase": 2,
+    "seconds": 4
+   },
+   "tip": "打三秒之後換階段，音樂在拍點上換到更重的段落"
+  },
+  "music_boss_reclaimer_2": {
+   "name": "換階段：回收員",
+   "group": "音樂",
+   "action": "zone",
+   "params": {
+    "zone": "hangar",
+    "state": "boss",
+    "level": "level_02",
+    "phase": 2,
+    "seconds": 4
+   },
+   "tip": "打三秒之後換階段，音樂在拍點上換到更重的段落"
+  },
+  "music_calm_warehouse": {
+   "name": "平靜：倉庫與工廠",
+   "group": "音樂",
+   "action": "zone",
+   "params": {
+    "zone": "freight",
+    "state": "calm",
+    "level": "ch1_warehouse",
+    "seconds": 4
+   },
+   "tip": "倉庫沒有戰鬥時的曲子"
   }
  },
  "slots": {
@@ -2100,6 +2263,45 @@
   ],
   "P-BGM-022": [
    "music_boss_reclaimer"
+  ],
+  "P-BGM-023": [
+   "music_boss_watchdog"
+  ],
+  "P-BGM-024": [
+   "music_boss_yong"
+  ],
+  "P-BGM-025": [
+   "music_boss_janus"
+  ],
+  "P-BGM-026": [
+   "music_boss_atropos"
+  ],
+  "P-BGM-027": [
+   "music_boss_thorn"
+  ],
+  "P-BGM-028": [
+   "music_boss_watchdog_2"
+  ],
+  "P-BGM-029": [
+   "music_boss_yong_2"
+  ],
+  "P-BGM-030": [
+   "music_boss_janus_2"
+  ],
+  "P-BGM-031": [
+   "music_boss_atropos_2"
+  ],
+  "P-BGM-032": [
+   "music_boss_thorn_2"
+  ],
+  "P-BGM-033": [
+   "music_boss_warden_2"
+  ],
+  "P-BGM-034": [
+   "music_boss_reclaimer_2"
+  ],
+  "P-BGM-035": [
+   "music_calm_warehouse"
   ],
   "P-CHR-001": [
    "chr_player_hurt"
@@ -2218,9 +2420,9 @@
   "P-HIT-001": [
    "hit_crate"
   ],
-  "P-HIT-005": [
-   "wpn_melee_light_hit"
-  ],
+  "P-HIT-005": {
+   "none": "近戰命中的低頻層預設關掉（data/audio/melee_hits.json 的 low_layer），打開才會響"
+  },
   "P-HIT-006": [
    "hit_weak_point"
   ],

@@ -4,7 +4,7 @@ extends HBoxContainer
 ## 下面是它的備選曲目，可試聽、選用（寫回位置清單文件）；右欄查某個光影區段與狀態會播哪首，並試聽那一區的環境音。
 
 const SEAM_LEAD := 5.0
-const STATE_NAMES := {"calm": "平靜", "safe": "安全區", "combat": "戰鬥", "boss": "頭目"}
+const STATE_NAMES := {"calm": "平靜", "safe": "安全區", "combat": "戰鬥", "boss": "頭目", "boss_2": "頭目第二階段", "boss_3": "頭目第三階段"}
 ## 光影設定 id → 中文名稱。
 const ZONE_NAMES_PATH := "res://tools/sound_lab/zone_names.json"
 

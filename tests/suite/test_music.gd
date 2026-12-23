@@ -19,6 +19,11 @@ func run() -> void:
 	await _test_death_and_screens()
 	await _test_pause_and_cinematic()
 	await _test_cinematic_silence()
+	_test_beat_math()
+	await _test_beat_switch()
+	await _test_boss_phases()
+	_test_hit_duck()
+	await _test_recording_clock()
 	_test_music_bus()
 	_restore()
 
@@ -273,6 +278,86 @@ func _test_cinematic_silence() -> void:
 	await frames(2)
 	Music._update_filters(1.0)
 	check(music_gain.volume_linear > 0.0, "discarding a quiet movie restores Music")
+
+
+func _test_beat_math() -> void:
+	var track := {"bpm": 120.0, "downbeat": 0.25}
+	check(Music.beat_index(track, 0.25) == 0 and Music.beat_index(track, 0.74) == 0 and Music.beat_index(track, 0.76) == 1, "beats are counted from the downbeat")
+	check(is_equal_approx(Music.beat_time(track, 4), 2.25), "a beat number gives its time back")
+	check(is_equal_approx(Music.bar_start(track, 5.0), 4.25), "a remembered position snaps to the start of its bar (%.2f)" % Music.bar_start(track, 5.0))
+	check(Music.bar_start(track, 0.0) == 0.0, "a bar start is never negative")
+
+
+## 有拍子的曲目換曲要等到下一拍；同一首歌的不同強度沿用播放位置。
+func _test_beat_switch() -> void:
+	Music.load_data(FIXTURE_OK, true)
+	Music.stop(0.0)
+	Music._positions.clear()
+	Music._tracks["t_a"].merge({"bpm": 60.0}, true)
+	Music._tracks["t_b"].merge({"bpm": 60.0}, true)
+	Music.play_cue(&"calm_a")
+	await frames(2)
+	var heard: Array[StringName] = []
+	var listen := func(id: StringName) -> void: heard.append(id)
+	Music.track_started.connect(listen)
+	Music.play_cue(&"combat_a")
+	check(Music.current_cue() == &"combat_a" and heard.is_empty(), "the next track waits for the beat")
+	Music._pending["beat"] = int(Music._pending["beat"]) - 1
+	Music._update_pending()
+	check(heard == [&"t_b"] and Music._pending.is_empty(), "the next track starts when the beat arrives (%s)" % [heard])
+	Music._tracks["t_a"]["song"] = "s"
+	Music._tracks["t_b"]["song"] = "s"
+	Music.play_cue(&"calm_a")
+	check(heard == [&"t_b", &"t_a"] and Music._pending.is_empty(), "another version of the same song takes over at once, at the same place")
+	Music.track_started.disconnect(listen)
+	Music.stop(0.0)
+
+
+func _test_boss_phases() -> void:
+	Music.load_data(Music.PATH, true)
+	for boss in ["watchdog", "yong", "janus", "atropos", "thorn", "warden", "reclaimer"]:
+		var first := Music.track_def(StringName("boss_" + boss))
+		var second := Music.track_def(StringName("boss_%s_2" % boss))
+		check(not first.is_empty() and not second.is_empty() and first.get("pack") == second.get("pack") and first.get("bpm") == second.get("bpm"),
+			"%s has a second section of the same piece, at the same tempo" % boss)
+	check(Music.resolve_cue(&"ch3_gate_hall", &"", &"boss_2") == &"boss_janus_2" and Music.resolve_cue(&"ch3_gate_hall", &"", &"boss_3") == &"boss_janus_2",
+		"a phase without its own music keeps the previous phase's")
+	await open_level(10.0)
+	Music._level_id = &"ch3_gate_hall"
+	EventBus.boss_started.emit("測試頭目", 100)
+	check(Music.current_cue() == &"boss_janus", "the boss starts with its own track (%s)" % Music.current_cue())
+	Feel.play(Music.PHASE_EVENT)
+	check(Music.current_cue() == &"boss_janus_2", "the music changes when the boss changes phase (%s)" % Music.current_cue())
+	EventBus.boss_defeated.emit()
+	check(Music.current_state() != &"boss", "the boss music ends with the fight")
+	await end_level(level)
+
+
+## 錄影用的時鐘跟著畫面走，慢動作不會讓它變慢：否則影片裡的停頓和壓低音樂會跟遊戲不一樣長。
+func _test_recording_clock() -> void:
+	check(absi(GameClock.msec() - Time.get_ticks_msec()) <= 1, "the clock is real time when nothing is being recorded")
+	var start := GameClock.movie_msec()
+	Engine.time_scale = 0.2
+	for i in 30:
+		await runner.get_tree().physics_frame
+	Engine.time_scale = 1.0
+	var passed := GameClock.movie_msec() - start
+	var expected := 30000.0 / Engine.physics_ticks_per_second
+	check(absf(passed - expected) <= 34.0, "the recording clock counts frames of the film even in slow motion (%d ms)" % passed)
+
+
+func _test_hit_duck() -> void:
+	Music._update_filters(1.0)
+	Music.duck(-4.0, 0.0)
+	Music.duck(-2.0, 0.0)
+	Music._update_filters(0.0)
+	var gain := Music._filters[&"Music"][1] as AudioEffectAmplify
+	var ambience := Music._filters[&"Ambience"][1] as AudioEffectAmplify
+	check(is_equal_approx(gain.volume_db, -4.0) and is_equal_approx(ambience.volume_db, 0.0), "a hit lowers the music only, by the deepest request (%.1f)" % gain.volume_db)
+	Music.duck(-40.0, 0.0)
+	check(is_equal_approx(float(Music.filter_state()["hit_duck_db"]), Music.HIT_DUCK_FLOOR_DB), "hits never push the music lower than the floor")
+	Music._update_filters(1.0)
+	check(is_equal_approx(gain.volume_db, 0.0), "the music comes back after the hit")
 
 
 func _test_music_bus() -> void:

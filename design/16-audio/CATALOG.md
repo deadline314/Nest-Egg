@@ -130,8 +130,8 @@
 | AMB-0120 | 41.3 | oga_sirens-and-alarm-noise／siren_0.mp3 |  |  |
 | AMB-0121 | 30.0 | oga_static／ScatterNoise1.mp3 |  |  |
 | AMB-0122 | 22.1 | oga_steam-boiler-sound-loop／generator_loop.wav |  | P-AMB-007 |
-| AMB-0123 | 1.9 | oga_steam-release-sounds／steam hisses - Marker #1.wav | gas/flame hiss texture | P-WPN-045、P-WPN-046、P-CHR-010、P-CHR-016、P-MOV-009 |
-| AMB-0124 | 1.9 | oga_steam-release-sounds／steam hisses - Marker #2.wav | gas/flame hiss texture | P-WPN-005、P-WPN-045、P-WPN-046、P-CHR-010、P-CHR-016、P-MOV-009 |
+| AMB-0123 | 1.9 | oga_steam-release-sounds／steam hisses - Marker #1.wav | gas/flame hiss texture | P-CHR-010、P-CHR-016、P-MOV-009 |
+| AMB-0124 | 1.9 | oga_steam-release-sounds／steam hisses - Marker #2.wav | gas/flame hiss texture | P-WPN-005、P-CHR-010、P-CHR-016、P-MOV-009 |
 | AMB-0125 | 1.9 | oga_steam-release-sounds／steam hisses - Marker #3.wav |  | P-CHR-010、P-CHR-016 |
 | AMB-0126 | 1.9 | oga_steam-release-sounds／steam hisses - Marker #4.wav |  |  |
 | AMB-0127 | 1.9 | oga_steam-release-sounds／steam hisses - Marker #5.wav |  |  |
@@ -941,7 +941,7 @@
 | ELC-0675 | 5.8 | fs_cc0-emp／580306_11785387-hq.mp3 | System shutdown - 2（colorsCrimsonTears，5.8 秒） |  |
 | ELC-0676 | 1.7 | fs_cc0-emp／609025_11785387-hq.mp3 | Power down 2 - Rpg（colorsCrimsonTears，1.7 秒） |  |
 | ELC-0677 | 2.6 | fs_cc0-emp／630033_9129912-hq.mp3 | Space Ship Shutdown（el_boss，2.6 秒） |  |
-| ELC-0678 | 0.4 | fs_cc0-emp／651471_3379512-hq.mp3 | DCA Impact Short Circuit.wav（darcyadam，0.4 秒） | P-WPN-056 |
+| ELC-0678 | 0.4 | fs_cc0-emp／651471_3379512-hq.mp3 | DCA Impact Short Circuit.wav（darcyadam，0.4 秒） |  |
 | ELC-0679 | 1.6 | fs_cc0-emp／683828_6384533-hq.mp3 | Electromagnetic pulse sound（User391915396，1.6 秒） |  |
 | ELC-0680 | 1.9 | fs_cc0-emp／686296_4469311-hq.mp3 | Quest2 Shutdown.wav（4187appaloosa，1.9 秒） |  |
 | ELC-0681 | 2.3 | fs_cc0-emp／740268_14631530-hq.mp3 | switch on power surge outlet 1（FOSSarts，2.3 秒） |  |
@@ -1054,10 +1054,10 @@
 | ELC-0788 | 0.1 | synth_devices／sensor_beep_02.wav | 程式合成：無人機感測器：工業蜂鳴片的單音，從塑膠殼裡傳出來，偏悶。快鎖定時 0.09 秒一次，所以很短。 | P-CHR-018 |
 | ELC-0789 | 0.1 | synth_devices／sensor_beep_03.wav | 程式合成：無人機感測器：工業蜂鳴片的單音，從塑膠殼裡傳出來，偏悶。快鎖定時 0.09 秒一次，所以很短。 | P-CHR-018 |
 | ELC-0790 | 1.1 | synth_devices／two_tone_alarm_01.wav | 程式合成：老喇叭放出來的雙音警報：高、低、高、低，喇叭破了一點。 | P-CHR-019 |
-| ELC-0791 | 0.4 | synth_devices／shock_01.wav | 程式合成：電擊打進身體：先一下爆開，電弧跟著 120 Hz 抖，底下有一下悶震。 | P-WPN-055、P-CHR-012 |
-| ELC-0792 | 0.4 | synth_devices／shock_02.wav | 程式合成：電擊打進身體：先一下爆開，電弧跟著 120 Hz 抖，底下有一下悶震。 | P-WPN-056、P-CHR-012 |
-| ELC-0793 | 0.4 | synth_devices／shock_03.wav | 程式合成：電擊打進身體：先一下爆開，電弧跟著 120 Hz 抖，底下有一下悶震。 | P-WPN-055、P-CHR-012 |
-| ELC-0794 | 0.4 | synth_devices／shock_04.wav | 程式合成：電擊打進身體：先一下爆開，電弧跟著 120 Hz 抖，底下有一下悶震。 | P-WPN-056、P-CHR-012 |
+| ELC-0791 | 0.4 | synth_devices／shock_01.wav | 程式合成：電擊打進身體：先一下爆開，電弧跟著 120 Hz 抖，底下有一下悶震。 | P-CHR-012 |
+| ELC-0792 | 0.4 | synth_devices／shock_02.wav | 程式合成：電擊打進身體：先一下爆開，電弧跟著 120 Hz 抖，底下有一下悶震。 | P-CHR-012 |
+| ELC-0793 | 0.4 | synth_devices／shock_03.wav | 程式合成：電擊打進身體：先一下爆開，電弧跟著 120 Hz 抖，底下有一下悶震。 | P-CHR-012 |
+| ELC-0794 | 0.4 | synth_devices／shock_04.wav | 程式合成：電擊打進身體：先一下爆開，電弧跟著 120 Hz 抖，底下有一下悶震。 | P-CHR-012 |
 | ELC-0795 | 0.6 | synth_devices／gas_ignite_01.wav | 程式合成：點火：壓電打火兩下，瓦斯「噗」地燒起來。 | P-CHR-013、P-CHR-014 |
 | ELC-0796 | 0.6 | synth_devices／gas_ignite_02.wav | 程式合成：點火：壓電打火兩下，瓦斯「噗」地燒起來。 | P-CHR-013、P-CHR-014 |
 | ELC-0797 | 0.6 | synth_devices／gas_ignite_03.wav | 程式合成：點火：壓電打火兩下，瓦斯「噗」地燒起來。 | P-CHR-013、P-CHR-014 |
@@ -1647,13 +1647,13 @@
 | IMP-0116 | 0.4 | oga_100-cc0-metal-and-wood-sfx／metal_hit_04.ogg | metal hits |  |
 | IMP-0117 | 0.3 | oga_100-cc0-metal-and-wood-sfx／metal_hit_05.ogg |  |  |
 | IMP-0118 | 1.1 | oga_100-cc0-metal-and-wood-sfx／metal_open_01.ogg |  |  |
-| IMP-0119 | 0.4 | oga_100-cc0-metal-and-wood-sfx／metal_sheet_01.ogg |  | P-HIT-024、P-HIT-018 |
+| IMP-0119 | 0.4 | oga_100-cc0-metal-and-wood-sfx／metal_sheet_01.ogg |  | P-HIT-024 |
 | IMP-0120 | 0.4 | oga_100-cc0-metal-and-wood-sfx／metal_sheet_02.ogg |  | P-HIT-024 |
-| IMP-0121 | 0.6 | oga_100-cc0-metal-and-wood-sfx／metal_sheet_03.ogg |  | P-HIT-024、P-HIT-018 |
+| IMP-0121 | 0.6 | oga_100-cc0-metal-and-wood-sfx／metal_sheet_03.ogg |  | P-HIT-024 |
 | IMP-0122 | 0.4 | oga_100-cc0-metal-and-wood-sfx／metal_sheet_04.ogg |  |  |
 | IMP-0123 | 0.3 | oga_100-cc0-metal-and-wood-sfx／metal_sheet_05.ogg |  |  |
 | IMP-0124 | 0.6 | oga_100-cc0-metal-and-wood-sfx／metal_sheet_06.ogg |  |  |
-| IMP-0125 | 0.6 | oga_100-cc0-metal-and-wood-sfx／metal_slam_01.ogg |  | P-WPN-027、P-WPN-060、P-WPN-061、P-CHR-010、P-ENV-002、P-ENV-027 |
+| IMP-0125 | 0.6 | oga_100-cc0-metal-and-wood-sfx／metal_slam_01.ogg |  | P-WPN-027、P-CHR-010、P-ENV-002、P-ENV-027 |
 | IMP-0126 | 0.6 | oga_100-cc0-metal-and-wood-sfx／metal_spring_01.ogg |  |  |
 | IMP-0127 | 0.5 | oga_100-cc0-metal-and-wood-sfx／metal_spring_02.ogg |  |  |
 | IMP-0128 | 1.0 | oga_100-cc0-metal-and-wood-sfx／misc_01.ogg |  |  |
@@ -1687,8 +1687,8 @@
 | IMP-0156 | 0.4 | oga_100-cc0-metal-and-wood-sfx／tools_12.ogg |  |  |
 | IMP-0157 | 0.6 | oga_100-cc0-metal-and-wood-sfx／wood_breaking_01.ogg |  [peak-clip heuristic flag] |  |
 | IMP-0158 | 0.6 | oga_100-cc0-metal-and-wood-sfx／wood_breaking_02.ogg |  |  |
-| IMP-0159 | 0.4 | oga_100-cc0-metal-and-wood-sfx／wood_close_01.ogg |  | P-HIT-008 |
-| IMP-0160 | 0.4 | oga_100-cc0-metal-and-wood-sfx／wood_close_02.ogg |  | P-HIT-008 |
+| IMP-0159 | 0.4 | oga_100-cc0-metal-and-wood-sfx／wood_close_01.ogg |  |  |
+| IMP-0160 | 0.4 | oga_100-cc0-metal-and-wood-sfx／wood_close_02.ogg |  |  |
 | IMP-0161 | 0.2 | oga_100-cc0-metal-and-wood-sfx／wood_cracking_01.ogg |  |  |
 | IMP-0162 | 0.2 | oga_100-cc0-metal-and-wood-sfx／wood_cracking_02.ogg |  |  |
 | IMP-0163 | 0.3 | oga_100-cc0-metal-and-wood-sfx／wood_cracking_03.ogg |  |  |
@@ -1767,27 +1767,27 @@
 | IMP-0236 | 0.5 | oga_12-wet-towel-hittingfallingpunching-floor-sounds／wet_towel_on_floor/wet_towel_on_floor-02.flac | dull body-thud on floor |  |
 | IMP-0237 | 0.6 | oga_12-wet-towel-hittingfallingpunching-floor-sounds／wet_towel_on_floor/wet_towel_on_floor-03.flac | dull body-thud on floor [peak-clip heuristic flag] |  |
 | IMP-0238 | 0.5 | oga_12-wet-towel-hittingfallingpunching-floor-sounds／wet_towel_on_floor/wet_towel_on_floor-04.flac | dull body-thud on floor |  |
-| IMP-0239 | 0.4 | oga_12-wet-towel-hittingfallingpunching-floor-sounds／wet_towel_on_floor/wet_towel_on_floor-05.flac |  |  |
-| IMP-0240 | 0.6 | oga_12-wet-towel-hittingfallingpunching-floor-sounds／wet_towel_on_floor/wet_towel_on_floor-06.flac |  |  |
+| IMP-0239 | 0.4 | oga_12-wet-towel-hittingfallingpunching-floor-sounds／wet_towel_on_floor/wet_towel_on_floor-05.flac |  | P-HIT-019 |
+| IMP-0240 | 0.6 | oga_12-wet-towel-hittingfallingpunching-floor-sounds／wet_towel_on_floor/wet_towel_on_floor-06.flac |  | P-HIT-019 |
 | IMP-0241 | 0.7 | oga_12-wet-towel-hittingfallingpunching-floor-sounds／wet_towel_on_floor/wet_towel_on_floor-07.flac |  |  |
 | IMP-0242 | 0.5 | oga_12-wet-towel-hittingfallingpunching-floor-sounds／wet_towel_on_floor/wet_towel_on_floor-08.flac |  |  |
 | IMP-0243 | 0.6 | oga_12-wet-towel-hittingfallingpunching-floor-sounds／wet_towel_on_floor/wet_towel_on_floor-09.flac |  |  |
 | IMP-0244 | 0.7 | oga_12-wet-towel-hittingfallingpunching-floor-sounds／wet_towel_on_floor/wet_towel_on_floor-10.flac |  |  |
 | IMP-0245 | 0.7 | oga_12-wet-towel-hittingfallingpunching-floor-sounds／wet_towel_on_floor/wet_towel_on_floor-11.flac |  |  |
 | IMP-0246 | 0.8 | oga_12-wet-towel-hittingfallingpunching-floor-sounds／wet_towel_on_floor/wet_towel_on_floor-12.flac |  |  |
-| IMP-0247 | 0.3 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_01_44k_32bit_stereo.wav |  | P-WPN-016、P-WPN-017、P-WPN-018、P-WPN-026、P-WPN-035、P-HIT-011、P-HIT-016、P-HIT-028、P-CHR-005、P-CHR-011 |
-| IMP-0248 | 0.7 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_02_44k_32bit_stereo.wav |  | P-WPN-060、P-WPN-061 |
-| IMP-0249 | 0.2 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_03_44k_32bit_stereo.wav |  |  |
-| IMP-0250 | 0.3 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_04_44k_32bit_stereo.wav |  | P-HIT-011 |
+| IMP-0247 | 0.3 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_01_44k_32bit_stereo.wav |  | P-WPN-016、P-WPN-017、P-WPN-018、P-WPN-026、P-WPN-035、P-HIT-010、P-HIT-016、P-CHR-005、P-CHR-011 |
+| IMP-0248 | 0.7 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_02_44k_32bit_stereo.wav |  |  |
+| IMP-0249 | 0.2 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_03_44k_32bit_stereo.wav |  | P-HIT-010、P-CHR-005 |
+| IMP-0250 | 0.3 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_04_44k_32bit_stereo.wav |  | P-HIT-010、P-CHR-005 |
 | IMP-0251 | 0.3 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_05_44k_32bit_stereo.wav |  |  |
-| IMP-0252 | 0.3 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_06_44k_32bit_stereo.wav |  | P-WPN-025、P-WPN-035、P-HIT-011、P-CHR-005、P-CHR-010、P-CHR-011 |
-| IMP-0253 | 0.9 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_07_44k_32bit_stereo.wav |  |  |
-| IMP-0254 | 0.8 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_08_44k_32bit_stereo.wav |  |  |
-| IMP-0255 | 0.2 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_09_44k_32bit_stereo.wav |  | P-HIT-011、P-CHR-005 |
-| IMP-0256 | 1.4 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_10_44k_32bit_stereo.wav |  |  |
-| IMP-0257 | 1.1 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_11_44k_32bit_stereo.wav |  |  |
+| IMP-0252 | 0.3 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_06_44k_32bit_stereo.wav |  | P-WPN-025、P-WPN-035、P-HIT-010、P-CHR-010、P-CHR-011 |
+| IMP-0253 | 0.9 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_07_44k_32bit_stereo.wav |  | P-HIT-011、P-HIT-018、P-CHR-005 |
+| IMP-0254 | 0.8 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_08_44k_32bit_stereo.wav |  | P-HIT-011、P-CHR-005 |
+| IMP-0255 | 0.2 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_09_44k_32bit_stereo.wav |  | P-HIT-011、P-HIT-018 |
+| IMP-0256 | 1.4 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_10_44k_32bit_stereo.wav |  | P-HIT-011、P-HIT-018、P-CHR-005 |
+| IMP-0257 | 1.1 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_11_44k_32bit_stereo.wav |  | P-HIT-011、P-HIT-018、P-CHR-005 |
 | IMP-0258 | 1.0 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_12_44k_32bit_stereo.wav |  |  |
-| IMP-0259 | 0.6 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_13_44k_32bit_stereo.wav |  |  |
+| IMP-0259 | 0.6 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_13_44k_32bit_stereo.wav |  | P-HIT-010、P-CHR-005 |
 | IMP-0260 | 1.0 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/dull_metal_collision_14_44k_32bit_stereo.wav |  |  |
 | IMP-0261 | 1.5 | oga_27-metal-audio-samples-sfx／27-Metal-Audio-Samples-blacklodgegames.com/rapid_clangs_01_44k_32bit_stereo.wav |  |  |
 | IMP-0262 | 1.9 | oga_33-metal-clang-sounds-cast-iron-pans／cast iron clangs - Marker #1.wav | metal clang |  |
@@ -1859,12 +1859,12 @@
 | IMP-0328 | 1.6 | oga_35-wooden-crackshitsdestructions／wood_impact/impactwood24.mp3.flac |  |  |
 | IMP-0329 | 2.9 | oga_35-wooden-crackshitsdestructions／wood_impact/impactwood25.mp3.flac |  |  |
 | IMP-0330 | 1.1 | oga_37-hitspunches／hits/hit01.mp3.flac | hits/punches |  |
-| IMP-0331 | 1.2 | oga_37-hitspunches／hits/hit02.mp3.flac |  | P-WPN-061 |
-| IMP-0332 | 1.1 | oga_37-hitspunches／hits/hit03.mp3.flac |  |  |
+| IMP-0331 | 1.2 | oga_37-hitspunches／hits/hit02.mp3.flac |  | P-WPN-040、P-WPN-046、P-WPN-056、P-WPN-060、P-WPN-061、P-WPN-041、P-HIT-029、P-HIT-019、P-CHR-022、P-CHR-023 |
+| IMP-0332 | 1.1 | oga_37-hitspunches／hits/hit03.mp3.flac |  | P-WPN-040、P-WPN-046、P-WPN-056、P-WPN-060、P-WPN-061、P-WPN-041、P-HIT-019、P-CHR-022 |
 | IMP-0333 | 1.1 | oga_37-hitspunches／hits/hit04.mp3.flac |  |  |
 | IMP-0334 | 1.4 | oga_37-hitspunches／hits/hit05.mp3.flac |  |  |
 | IMP-0335 | 1.1 | oga_37-hitspunches／hits/hit06.mp3.flac |  |  |
-| IMP-0336 | 1.1 | oga_37-hitspunches／hits/hit07.mp3.flac |  | P-WPN-061、P-CHR-023 |
+| IMP-0336 | 1.1 | oga_37-hitspunches／hits/hit07.mp3.flac |  | P-WPN-040、P-WPN-046、P-WPN-056、P-WPN-060、P-WPN-061、P-WPN-041、P-CHR-022、P-CHR-023 |
 | IMP-0337 | 1.5 | oga_37-hitspunches／hits/hit08.mp3.flac |  |  |
 | IMP-0338 | 0.6 | oga_37-hitspunches／hits/hit09.mp3.flac |  |  |
 | IMP-0339 | 1.1 | oga_37-hitspunches／hits/hit10.mp3.flac |  |  |
@@ -1877,10 +1877,10 @@
 | IMP-0346 | 0.9 | oga_37-hitspunches／hits/hit17.mp3.flac |  |  |
 | IMP-0347 | 0.9 | oga_37-hitspunches／hits/hit18.mp3.flac |  |  |
 | IMP-0348 | 1.1 | oga_37-hitspunches／hits/hit19.mp3.flac |  |  |
-| IMP-0349 | 1.2 | oga_37-hitspunches／hits/hit20.mp3.flac |  | P-CHR-023 |
-| IMP-0350 | 1.2 | oga_37-hitspunches／hits/hit21.mp3.flac |  |  |
-| IMP-0351 | 1.0 | oga_37-hitspunches／hits/hit22.mp3.flac |  |  |
-| IMP-0352 | 0.8 | oga_37-hitspunches／hits/hit23.mp3.flac |  |  |
+| IMP-0349 | 1.2 | oga_37-hitspunches／hits/hit20.mp3.flac |  |  |
+| IMP-0350 | 1.2 | oga_37-hitspunches／hits/hit21.mp3.flac |  | P-HIT-029 |
+| IMP-0351 | 1.0 | oga_37-hitspunches／hits/hit22.mp3.flac |  | P-HIT-029 |
+| IMP-0352 | 0.8 | oga_37-hitspunches／hits/hit23.mp3.flac |  | P-WPN-040、P-WPN-046、P-WPN-056、P-WPN-060、P-WPN-061、P-WPN-041、P-HIT-019、P-CHR-022、P-CHR-023 |
 | IMP-0353 | 1.2 | oga_37-hitspunches／hits/hit24.mp3.flac |  |  |
 | IMP-0354 | 0.7 | oga_37-hitspunches／hits/hit25.mp3.flac |  |  |
 | IMP-0355 | 0.8 | oga_37-hitspunches／hits/hit26.mp3.flac |  |  |
@@ -1891,8 +1891,8 @@
 | IMP-0360 | 0.8 | oga_37-hitspunches／hits/hit31.mp3.flac |  |  |
 | IMP-0361 | 0.7 | oga_37-hitspunches／hits/hit32.mp3.flac |  |  |
 | IMP-0362 | 0.9 | oga_37-hitspunches／hits/hit33.mp3.flac |  |  |
-| IMP-0363 | 1.1 | oga_37-hitspunches／hits/hit34.mp3.flac |  |  |
-| IMP-0364 | 1.0 | oga_37-hitspunches／hits/hit35.mp3.flac |  | P-CHR-023 |
+| IMP-0363 | 1.1 | oga_37-hitspunches／hits/hit34.mp3.flac |  | P-WPN-040、P-WPN-046、P-WPN-056、P-WPN-060、P-WPN-061、P-HIT-019、P-CHR-022、P-CHR-023 |
+| IMP-0364 | 1.0 | oga_37-hitspunches／hits/hit35.mp3.flac |  | P-HIT-029 |
 | IMP-0365 | 0.9 | oga_37-hitspunches／hits/hit36.mp3.flac |  |  |
 | IMP-0366 | 0.8 | oga_37-hitspunches／hits/hit37.mp3.flac |  |  |
 | IMP-0367 | 2.8 | oga_4-metal-dingsrings／ding.1.ogg | metal ping - pitch-shift/sweep for ricochet |  |
@@ -1965,11 +1965,11 @@
 | IMP-0434 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_falling_04.ogg |  |  |
 | IMP-0435 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_falling_05.ogg |  |  |
 | IMP-0436 | 0.2 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_01.ogg | metal hits |  |
-| IMP-0437 | 0.6 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_02.ogg | metal hits | P-HIT-016、P-HIT-017、P-HIT-028、P-CHR-010 |
+| IMP-0437 | 0.6 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_02.ogg | metal hits | P-HIT-016、P-CHR-010 |
 | IMP-0438 | 0.5 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_03.ogg | metal hits |  |
-| IMP-0439 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_04.ogg |  | P-HIT-011、P-HIT-016、P-HIT-017、P-HIT-028、P-CHR-010 |
+| IMP-0439 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_04.ogg |  | P-HIT-016、P-CHR-010 |
 | IMP-0440 | 0.3 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_05.ogg |  | P-WPN-008、P-WPN-012、P-WPN-026 |
-| IMP-0441 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_06.ogg |  | P-HIT-007、P-HIT-016、P-HIT-017、P-HIT-028、P-CHR-010、P-ENV-031 |
+| IMP-0441 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_metal_hit_06.ogg |  | P-HIT-007、P-HIT-016、P-CHR-010、P-ENV-031 |
 | IMP-0442 | 0.5 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_misc_01.ogg |  |  |
 | IMP-0443 | 0.9 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_misc_02.ogg |  |  |
 | IMP-0444 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_misc_03.ogg |  |  |
@@ -1983,13 +1983,13 @@
 | IMP-0452 | 0.9 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_falling_01.ogg |  | P-HIT-012、P-HIT-020 |
 | IMP-0453 | 0.5 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_falling_02.ogg |  | P-HIT-012、P-HIT-030 |
 | IMP-0454 | 0.8 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_falling_03.ogg |  | P-HIT-012、P-HIT-020 |
-| IMP-0455 | 0.3 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_falling_04.ogg |  | P-HIT-008、P-HIT-010、P-HIT-012 |
+| IMP-0455 | 0.3 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_falling_04.ogg |  | P-HIT-012 |
 | IMP-0456 | 0.6 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_falling_05.ogg |  |  |
 | IMP-0457 | 0.5 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_falling_06.ogg |  |  |
 | IMP-0458 | 0.3 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_falling_07.ogg |  |  |
-| IMP-0459 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_falling_08.ogg |  | P-HIT-010、P-HIT-012、P-HIT-030、P-HIT-018 |
+| IMP-0459 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_falling_08.ogg |  | P-HIT-012、P-HIT-030 |
 | IMP-0460 | 0.7 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_falling_09.ogg |  |  |
-| IMP-0461 | 0.1 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_hit_01.ogg | rock hit/break | P-HIT-022、P-HIT-007、P-HIT-008、P-HIT-010、P-HIT-012、P-HIT-030 |
+| IMP-0461 | 0.1 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_rock_hit_01.ogg | rock hit/break | P-HIT-007、P-HIT-012、P-HIT-030 |
 | IMP-0462 | 0.3 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_wood_breaking_01.ogg |  |  |
 | IMP-0463 | 0.2 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_wood_breaking_02.ogg |  |  |
 | IMP-0464 | 0.5 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_wood_breaking_03.ogg |  |  |
@@ -1997,7 +1997,7 @@
 | IMP-0466 | 0.7 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_wood_falling_01.ogg |  |  |
 | IMP-0467 | 0.5 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_wood_falling_02.ogg |  |  |
 | IMP-0468 | 0.2 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_wood_hit_01.ogg |  | P-HIT-013、P-ENV-047 |
-| IMP-0469 | 0.3 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_wood_hit_02.ogg |  | P-HIT-008、P-HIT-013、P-HIT-014 |
+| IMP-0469 | 0.3 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_wood_hit_02.ogg |  | P-HIT-013、P-HIT-014 |
 | IMP-0470 | 0.4 | oga_75-cc0-breaking-falling-hit-sfx／bfh1_wood_hit_03.ogg |  | P-HIT-014 |
 | IMP-0471 | 1.0 | oga_8-wet-squish-slurp-impacts／impsplat/impactsplat01.mp3.flac | wet squish impacts [peak-clip heuristic flag] |  |
 | IMP-0472 | 1.2 | oga_8-wet-squish-slurp-impacts／impsplat/impactsplat02.mp3.flac | wet squish impacts |  |
@@ -2005,33 +2005,33 @@
 | IMP-0474 | 0.9 | oga_8-wet-squish-slurp-impacts／impsplat/impactsplat04.mp3.flac | wet squish impacts |  |
 | IMP-0475 | 1.8 | oga_8-wet-squish-slurp-impacts／impsplat/impactsplat05.mp3.flac |  |  |
 | IMP-0476 | 1.1 | oga_8-wet-squish-slurp-impacts／impsplat/impactsplat06.mp3.flac |  |  |
-| IMP-0477 | 0.5 | oga_8-wet-squish-slurp-impacts／impsplat/impactsplat07.mp3.flac |  | P-WPN-051、P-WPN-066、P-WPN-041 |
+| IMP-0477 | 0.5 | oga_8-wet-squish-slurp-impacts／impsplat/impactsplat07.mp3.flac |  |  |
 | IMP-0478 | 0.7 | oga_8-wet-squish-slurp-impacts／impsplat/impactsplat08.mp3.flac |  |  |
 | IMP-0479 | 0.2 | oga_80-cc0-rpg-sfx／wood_01.ogg |  |  |
 | IMP-0480 | 0.2 | oga_80-cc0-rpg-sfx／wood_02.ogg |  |  |
 | IMP-0481 | 0.3 | oga_80-cc0-rpg-sfx／wood_03.ogg |  |  |
 | IMP-0482 | 0.7 | oga_80-cc0-rpg-sfx／wood_04.ogg |  |  |
 | IMP-0483 | 0.4 | oga_80-cc0-rpg-sfx／wood_05.ogg |  |  |
-| IMP-0484 | 0.9 | oga_deep-bone-crackbreak-sfx／Deep Break 1.wav |  | P-WPN-061 |
-| IMP-0485 | 0.7 | oga_deep-bone-crackbreak-sfx／Deep Break 10.wav |  | P-HIT-019 |
-| IMP-0486 | 0.8 | oga_deep-bone-crackbreak-sfx／Deep Break 2.wav |  | P-WPN-060、P-HIT-019 |
-| IMP-0487 | 0.8 | oga_deep-bone-crackbreak-sfx／Deep Break 3.wav |  | P-WPN-061 |
+| IMP-0484 | 0.9 | oga_deep-bone-crackbreak-sfx／Deep Break 1.wav |  |  |
+| IMP-0485 | 0.7 | oga_deep-bone-crackbreak-sfx／Deep Break 10.wav |  | P-WPN-040、P-WPN-055、P-WPN-056、P-WPN-060、P-WPN-061、P-WPN-041、P-HIT-006、P-HIT-018、P-HIT-019、P-CHR-023 |
+| IMP-0486 | 0.8 | oga_deep-bone-crackbreak-sfx／Deep Break 2.wav |  | P-WPN-040、P-WPN-055、P-WPN-056、P-WPN-060、P-WPN-061、P-WPN-041、P-HIT-006、P-HIT-018、P-HIT-019 |
+| IMP-0487 | 0.8 | oga_deep-bone-crackbreak-sfx／Deep Break 3.wav |  | P-WPN-040、P-WPN-055、P-WPN-056、P-WPN-060、P-WPN-061、P-WPN-041、P-HIT-006、P-HIT-019、P-CHR-023 |
 | IMP-0488 | 0.9 | oga_deep-bone-crackbreak-sfx／Deep Break 4.wav |  |  |
-| IMP-0489 | 0.8 | oga_deep-bone-crackbreak-sfx／Deep Break 5.wav |  | P-HIT-006 |
+| IMP-0489 | 0.8 | oga_deep-bone-crackbreak-sfx／Deep Break 5.wav |  |  |
 | IMP-0490 | 0.8 | oga_deep-bone-crackbreak-sfx／Deep Break 6.wav |  |  |
-| IMP-0491 | 0.9 | oga_deep-bone-crackbreak-sfx／Deep Break 7.wav |  | P-WPN-060、P-HIT-019 |
+| IMP-0491 | 0.9 | oga_deep-bone-crackbreak-sfx／Deep Break 7.wav |  | P-WPN-040、P-WPN-055、P-WPN-056、P-WPN-060、P-WPN-061、P-WPN-041、P-HIT-006、P-HIT-018、P-HIT-019、P-CHR-023 |
 | IMP-0492 | 0.8 | oga_deep-bone-crackbreak-sfx／Deep Break 8.wav |  |  |
-| IMP-0493 | 0.6 | oga_deep-bone-crackbreak-sfx／Deep Break 9.wav |  | P-HIT-006、P-HIT-019 |
-| IMP-0494 | 1.0 | oga_fleshy-bone-breaksnap-sfx／Wet Break 1.wav |  |  |
+| IMP-0493 | 0.6 | oga_deep-bone-crackbreak-sfx／Deep Break 9.wav |  | P-WPN-040、P-WPN-055、P-WPN-056、P-WPN-060、P-WPN-061、P-HIT-006、P-HIT-018、P-CHR-023 |
+| IMP-0494 | 1.0 | oga_fleshy-bone-breaksnap-sfx／Wet Break 1.wav |  | P-WPN-046、P-WPN-050、P-WPN-051、P-WPN-061、P-WPN-041 |
 | IMP-0495 | 0.7 | oga_fleshy-bone-breaksnap-sfx／Wet Break 10.wav |  |  |
-| IMP-0496 | 0.8 | oga_fleshy-bone-breaksnap-sfx／Wet Break 2.wav |  |  |
+| IMP-0496 | 0.8 | oga_fleshy-bone-breaksnap-sfx／Wet Break 2.wav |  | P-WPN-046、P-WPN-050、P-WPN-051、P-WPN-061、P-WPN-041 |
 | IMP-0497 | 0.8 | oga_fleshy-bone-breaksnap-sfx／Wet Break 3.wav |  |  |
-| IMP-0498 | 0.9 | oga_fleshy-bone-breaksnap-sfx／Wet Break 4.wav |  |  |
+| IMP-0498 | 0.9 | oga_fleshy-bone-breaksnap-sfx／Wet Break 4.wav |  | P-WPN-046、P-WPN-050、P-WPN-051、P-WPN-061 |
 | IMP-0499 | 0.8 | oga_fleshy-bone-breaksnap-sfx／Wet Break 5.wav |  |  |
 | IMP-0500 | 0.8 | oga_fleshy-bone-breaksnap-sfx／Wet Break 6.wav |  |  |
-| IMP-0501 | 0.9 | oga_fleshy-bone-breaksnap-sfx／Wet Break 7.wav |  |  |
+| IMP-0501 | 0.9 | oga_fleshy-bone-breaksnap-sfx／Wet Break 7.wav |  | P-WPN-046、P-WPN-050、P-WPN-051、P-WPN-061、P-WPN-041 |
 | IMP-0502 | 0.9 | oga_fleshy-bone-breaksnap-sfx／Wet Break 8.wav |  |  |
-| IMP-0503 | 0.6 | oga_fleshy-bone-breaksnap-sfx／Wet Break 9.wav |  |  |
+| IMP-0503 | 0.6 | oga_fleshy-bone-breaksnap-sfx／Wet Break 9.wav |  | P-WPN-046、P-WPN-050、P-WPN-051、P-WPN-061、P-WPN-041 |
 | IMP-0504 | 1.3 | oga_glass-break／glass_breaking.wav |  |  |
 | IMP-0505 | 2.0 | oga_hit-sounds／Hits/Hard Hits.wav |  |  |
 | IMP-0506 | 4.4 | oga_hit-sounds／Hits/Hard Metal Hits.wav |  |  |
@@ -2053,10 +2053,10 @@
 | IMP-0522 | 2.5 | oga_hit-sounds／Hits/Wood Hits 1.wav |  |  |
 | IMP-0523 | 1.4 | oga_hit-sounds／Hits/Wood Hits 2.wav |  |  |
 | IMP-0524 | 3.1 | oga_hit-sounds／Hits/Wood Hits.wav |  |  |
-| IMP-0525 | 0.5 | oga_impact／qubodupImpact/qubodupImpactMeat01.ogg | qubodup meat impact | P-WPN-040、P-WPN-046 |
-| IMP-0526 | 0.5 | oga_impact／qubodupImpact/qubodupImpactMeat02.ogg |  | P-WPN-039、P-WPN-040、P-WPN-045、P-WPN-046、P-WPN-051、P-WPN-041、P-HIT-009 |
+| IMP-0525 | 0.5 | oga_impact／qubodupImpact/qubodupImpactMeat01.ogg | qubodup meat impact | P-HIT-010 |
+| IMP-0526 | 0.5 | oga_impact／qubodupImpact/qubodupImpactMeat02.ogg |  | P-WPN-039、P-WPN-045、P-WPN-050、P-WPN-051、P-WPN-065、P-WPN-066、P-HIT-009、P-HIT-010、P-HIT-025、P-CHR-022 |
 | IMP-0527 | 0.5 | oga_impact／qubodupImpact/qubodupImpactMetal.ogg |  |  |
-| IMP-0528 | 0.5 | oga_impact／qubodupImpact/qubodupImpactWood.ogg |  |  |
+| IMP-0528 | 0.5 | oga_impact／qubodupImpact/qubodupImpactWood.ogg |  | P-HIT-008、P-HIT-010 |
 | IMP-0529 | 5.4 | oga_metal-clang-sounds／clang - Marker #1.wav |  |  |
 | IMP-0530 | 5.4 | oga_metal-clang-sounds／clang - Marker #10.wav |  |  |
 | IMP-0531 | 5.4 | oga_metal-clang-sounds／clang - Marker #11.wav |  |  |
@@ -2069,18 +2069,18 @@
 | IMP-0538 | 5.4 | oga_metal-clang-sounds／clang - Marker #7.wav |  |  |
 | IMP-0539 | 5.4 | oga_metal-clang-sounds／clang - Marker #8.wav |  |  |
 | IMP-0540 | 5.4 | oga_metal-clang-sounds／clang - Marker #9.wav |  |  |
-| IMP-0541 | 0.7 | oga_metal-impact-sounds／bing1.wav |  | P-CHR-023 |
+| IMP-0541 | 0.7 | oga_metal-impact-sounds／bing1.wav |  |  |
 | IMP-0542 | 2.1 | oga_metal-impact-sounds／bong1.wav |  |  |
 | IMP-0543 | 0.3 | oga_metal-impact-sounds／clink1_0.wav |  |  |
 | IMP-0544 | 0.3 | oga_metal-impact-sounds／clink2.wav |  |  |
 | IMP-0545 | 0.3 | oga_metal-impact-sounds／clink3.wav |  |  |
 | IMP-0546 | 0.6 | oga_metal-impact-sounds／thud2.wav |  |  |
-| IMP-0547 | 0.4 | oga_metal-impact-sounds／thud3.wav |  | P-WPN-050 |
-| IMP-0548 | 0.5 | oga_punch／qubodupPunch/qubodupPunch01.ogg |  | P-WPN-039、P-WPN-045、P-WPN-051、P-WPN-055、P-HIT-001、P-HIT-009、P-HIT-016、P-HIT-025、P-CHR-022 |
-| IMP-0549 | 0.5 | oga_punch／qubodupPunch/qubodupPunch02.ogg |  | P-WPN-056、P-WPN-060、P-HIT-005、P-HIT-031、P-HIT-029、P-ENV-028、P-ENV-009 |
-| IMP-0550 | 0.5 | oga_punch／qubodupPunch/qubodupPunch03.ogg |  | P-HIT-005、P-HIT-025、P-HIT-028、P-HIT-029、P-CHR-022、P-MOV-004、P-MOV-005、P-MOV-006、P-MOV-012、P-MOV-013、P-MOV-007、P-ENV-002、P-ENV-009 |
-| IMP-0551 | 0.5 | oga_punch／qubodupPunch/qubodupPunch04.ogg |  | P-WPN-040、P-WPN-046、P-WPN-055、P-WPN-060、P-HIT-001、P-HIT-005、P-HIT-031、P-HIT-016、P-HIT-025、P-HIT-029、P-CHR-022、P-ENV-028、P-ENV-009 |
-| IMP-0552 | 0.5 | oga_punch／qubodupPunch/qubodupPunch05.ogg |  | P-WPN-040、P-WPN-046、P-WPN-056、P-HIT-001、P-HIT-016、P-HIT-025、P-CHR-022 |
+| IMP-0547 | 0.4 | oga_metal-impact-sounds／thud3.wav |  |  |
+| IMP-0548 | 0.5 | oga_punch／qubodupPunch/qubodupPunch01.ogg |  | P-WPN-039、P-WPN-045、P-WPN-050、P-WPN-051、P-WPN-065、P-WPN-066、P-HIT-001、P-HIT-009、P-HIT-010、P-HIT-016、P-HIT-028、P-CHR-022 |
+| IMP-0549 | 0.5 | oga_punch／qubodupPunch/qubodupPunch02.ogg |  | P-WPN-039、P-WPN-045、P-WPN-050、P-WPN-051、P-WPN-065、P-WPN-066、P-HIT-005、P-HIT-009、P-HIT-010、P-HIT-031、P-HIT-025、P-HIT-028、P-CHR-022、P-ENV-028、P-ENV-009 |
+| IMP-0550 | 0.5 | oga_punch／qubodupPunch/qubodupPunch03.ogg |  | P-HIT-005、P-MOV-004、P-MOV-005、P-MOV-006、P-MOV-012、P-MOV-013、P-MOV-007、P-ENV-002、P-ENV-009 |
+| IMP-0551 | 0.5 | oga_punch／qubodupPunch/qubodupPunch04.ogg |  | P-WPN-039、P-WPN-045、P-WPN-050、P-WPN-051、P-WPN-065、P-WPN-066、P-HIT-001、P-HIT-005、P-HIT-009、P-HIT-010、P-HIT-031、P-HIT-016、P-HIT-025、P-HIT-028、P-CHR-022、P-ENV-028、P-ENV-009 |
+| IMP-0552 | 0.5 | oga_punch／qubodupPunch/qubodupPunch05.ogg |  | P-WPN-039、P-WPN-045、P-WPN-050、P-WPN-051、P-WPN-065、P-WPN-066、P-HIT-001、P-HIT-009、P-HIT-010、P-HIT-016、P-HIT-025、P-HIT-028、P-CHR-022 |
 | IMP-0553 | 29.4 | oga_ripping-into-meat／rippingintomeat_0.mp3 |  |  |
 | IMP-0554 | 0.9 | oga_sfx-circuit-breaker／switch off.wav |  |  |
 | IMP-0555 | 0.9 | oga_sfx-circuit-breaker／switch on.wav |  |  |
@@ -2088,23 +2088,23 @@
 | IMP-0557 | 3.4 | ia_red-library-doors／R09-03-Slide and Door Slam.flac |  |  |
 | IMP-0558 | 18.0 | ia_red-library-fights／R09-75-Series of Falls on Wooden Floor.mp3 |  |  |
 | IMP-0559 | 3.9 | ia_red-library-fights／R09-79-Fall on Gravel.flac |  |  |
-| IMP-0560 | 23.9 | ia_red-library-fights／R15-12-Loud Slaps or Whacks.mp3 |  |  |
+| IMP-0560 | 23.9 | ia_red-library-fights／R15-12-Loud Slaps or Whacks.mp3 |  | P-WPN-039、P-WPN-040、P-WPN-065、P-WPN-066、P-CHR-022 |
 | IMP-0561 | 11.1 | ia_red-library-fights／R15-14-Soft Punches.mp3 |  |  |
 | IMP-0562 | 2.6 | ia_red-library-fights／R15-16-One Slap.flac |  |  |
 | IMP-0563 | 5.3 | ia_red-library-fights／R15-18-Shot or Hit with Debris.mp3 |  |  |
 | IMP-0564 | 14.2 | ia_red-library-fights／R15-20-Padded Hits.mp3 |  |  |
-| IMP-0565 | 16.2 | ia_red-library-fights／R15-23-Short, Quick Hits.mp3 |  |  |
+| IMP-0565 | 16.2 | ia_red-library-fights／R15-23-Short, Quick Hits.mp3 |  | P-WPN-040、P-WPN-055、P-HIT-008 |
 | IMP-0566 | 21.5 | ia_red-library-fights／R17-40-Padded Punches.mp3 |  |  |
-| IMP-0567 | 37.3 | ia_red-library-fights／R17-50-Slaps or Smacks.mp3 |  |  |
+| IMP-0567 | 37.3 | ia_red-library-fights／R17-50-Slaps or Smacks.mp3 |  | P-WPN-039、P-WPN-040、P-WPN-065、P-WPN-066、P-CHR-022 |
 | IMP-0568 | 35.4 | ia_red-library-foley-props-5／R27-14-Break Sticks and Twigs.mp3 |  |  |
 | IMP-0569 | 21.1 | ia_red-library-impacts／R27-18-Axe Hits Wood Door.mp3 |  |  |
 | IMP-0570 | 15.6 | ia_red-library-impacts／R28-55-Thumps on Large Hollow Wooden Surface.mp3 |  |  |
-| IMP-0571 | 13.2 | ia_red-library-impacts／R28-56-Sand Bags Dropped onto Wood Floor.mp3 |  |  |
+| IMP-0571 | 13.2 | ia_red-library-impacts／R28-56-Sand Bags Dropped onto Wood Floor.mp3 |  | P-HIT-019 |
 | IMP-0572 | 16.8 | ia_red-library-impacts／R29-27-Short Impact Sweeteners.mp3 |  |  |
 | IMP-0573 | 69.3 | ia_red-library-machines-2／R18-26-Open and Close Latches on Wooden Case.mp3 |  |  |
 | IMP-0574 | 3.9 | ia_red-library-weapons-misc／R01-03-Catapult Launch and Hit Target.flac |  |  |
 | IMP-0575 | 12.7 | ia_red-library-weapons-misc／R12-27-Falling Bombs Whistle.mp3 |  |  |
-| IMP-0576 | 21.3 | ia_red-library-weapons-misc／R21-43-Whip Cracks.mp3 |  |  |
+| IMP-0576 | 21.3 | ia_red-library-weapons-misc／R21-43-Whip Cracks.mp3 |  | P-WPN-065、P-WPN-066 |
 | IMP-0610 | 1.1 | oga_6-user-interface-ding-clicks／dingClicks/dingCling-levelup.ogg |  |  |
 | IMP-0611 | 0.5 | oga_6-user-interface-ding-clicks／dingClicks/dingCling-negative.ogg |  |  |
 | IMP-0612 | 0.2 | oga_6-user-interface-ding-clicks／dingClicks/dingCling-neutral.ogg |  |  |
@@ -2269,7 +2269,7 @@
 | IMP-0771 | 2.8 | fs_cc0-crate-break／351422_5690194-hq.mp3 | Wood crack（Diramus，2.8 秒） |  |
 | IMP-0772 | 0.8 | fs_cc0-crate-break／403646_3012788-hq.mp3 | Wood_Bones_Break_Slow_Juicy - 02.ogg（LamaMakesMusic，0.8 秒） |  |
 | IMP-0773 | 0.9 | fs_cc0-crate-break／443293_5701973-hq.mp3 | Wood Break.wav（Deathscyp，0.9 秒） | P-ENV-009 |
-| IMP-0774 | 0.4 | fs_cc0-crate-break／447922_9159316-hq.mp3 | Thud / Falling on wooden floor / Snapping, breaking neck（Breviceps，0.4 秒） |  |
+| IMP-0774 | 0.4 | fs_cc0-crate-break／447922_9159316-hq.mp3 | Thud / Falling on wooden floor / Snapping, breaking neck（Breviceps，0.4 秒） | P-HIT-019 |
 | IMP-0775 | 1.4 | fs_cc0-crate-break／463829_9749548-hq.mp3 | snd_box_smash_splatter.wav（mustardmuffin，1.4 秒） |  |
 | IMP-0776 | 3.8 | fs_cc0-crate-break／520720_11452660-hq.mp3 | Wood Break.boaay（BOAAY，3.8 秒） |  |
 | IMP-0777 | 2.2 | fs_cc0-crate-break／537459_1068206-hq.mp3 | wood crackling-31.wav（wavecal22，2.2 秒） |  |
@@ -2326,14 +2326,14 @@
 | IMP-0828 | 1.8 | fs_cc0-headshot／355052_2474574-hq.mp3 | Bone Crunch.wav（GreatNate98，1.8 秒） |  |
 | IMP-0829 | 1.0 | fs_cc0-headshot／363939_6068688-hq.mp3 | headshot.wav（lordpoque25，1.0 秒） |  |
 | IMP-0830 | 1.1 | fs_cc0-headshot／392883_3530854-hq.mp3 | Hard Candy / Bone Crunch（clif_creates，1.1 秒） |  |
-| IMP-0831 | 0.5 | fs_cc0-headshot／413430_8026141-hq.mp3 | Bone Breaking（wackoME，0.5 秒） | P-WPN-040 |
+| IMP-0831 | 0.5 | fs_cc0-headshot／413430_8026141-hq.mp3 | Bone Breaking（wackoME，0.5 秒） | P-HIT-006、P-HIT-022 |
 | IMP-0832 | 0.2 | fs_cc0-headshot／477640_9961300-hq.mp3 | Knuckles Bone Crack 1_2（Joao_Janz，0.2 秒） |  |
-| IMP-0833 | 0.4 | fs_cc0-headshot／484025_9961300-hq.mp3 | Bone Cracking 1_5（Joao_Janz，0.4 秒） | P-WPN-040 |
-| IMP-0834 | 1.0 | fs_cc0-headshot／511194_5701403-hq.mp3 | Headshot.wav（Pablobd，1.0 秒） |  |
+| IMP-0833 | 0.4 | fs_cc0-headshot／484025_9961300-hq.mp3 | Bone Cracking 1_5（Joao_Janz，0.4 秒） | P-HIT-006、P-HIT-022 |
+| IMP-0834 | 1.0 | fs_cc0-headshot／511194_5701403-hq.mp3 | Headshot.wav（Pablobd，1.0 秒） | P-WPN-041、P-HIT-029 |
 | IMP-0835 | 0.7 | fs_cc0-headshot／578874_7061575-hq.mp3 | BoneSnaping.mp3（samueleunimancer，0.7 秒） |  |
 | IMP-0836 | 1.8 | fs_cc0-headshot／608804_13131593-hq.mp3 | Headshot.wav（KeenanAXQuinn，1.8 秒） |  |
 | IMP-0837 | 2.3 | fs_cc0-headshot／621977_13685159-hq.mp3 | Multiple Bones Cracking（rydra_wong，2.3 秒） |  |
-| IMP-0838 | 0.6 | fs_cc0-headshot／641074_12993943-hq.mp3 | Bone Snap/Break（Ryanz-Official，0.6 秒） |  |
+| IMP-0838 | 0.6 | fs_cc0-headshot／641074_12993943-hq.mp3 | Bone Snap/Break（Ryanz-Official，0.6 秒） | P-HIT-006、P-HIT-022 |
 | IMP-0839 | 1.8 | fs_cc0-headshot／646188_6114921-hq.mp3 | Head Shot Fatality.ogg（DeniZZZka90，1.8 秒） |  |
 | IMP-0840 | 0.4 | fs_cc0-headshot／660769_5334162-hq.mp3 | Headshot sound（MadPanCake，0.4 秒） |  |
 | IMP-0841 | 0.5 | fs_cc0-headshot／691824_1540717-hq.mp3 | DFAM perc - Marker #12.wav（nfrae，0.5 秒） |  |
@@ -2342,8 +2342,8 @@
 | IMP-0844 | 0.1 | fs_cc0-headshot／792928_71257-hq.mp3 | Mouth Pop Short（qubodup，0.1 秒） |  |
 | IMP-0845 | 0.7 | fs_cc0-headshot／819900_14043346-hq.mp3 | Bone Snapping（DarkDelight，0.7 秒） |  |
 | IMP-0846 | 1.1 | fs_cc0-headshot／850645_5287430-hq.mp3 | IR Caravan Ballon POP 1.5m away（Sadiquecat，1.1 秒） |  |
-| IMP-0847 | 0.3 | fs_cc0-headshot／869107_15176424-hq.mp3 | Bone Crack!（Robo9418，0.3 秒） |  |
-| IMP-0848 | 0.3 | fs_cc0-headshot／872378_19181807-hq.mp3 | Bone Crack（cb9382，0.3 秒） |  |
+| IMP-0847 | 0.3 | fs_cc0-headshot／869107_15176424-hq.mp3 | Bone Crack!（Robo9418，0.3 秒） | P-HIT-006、P-HIT-022 |
+| IMP-0848 | 0.3 | fs_cc0-headshot／872378_19181807-hq.mp3 | Bone Crack（cb9382，0.3 秒） | P-HIT-006、P-HIT-022 |
 | IMP-0849 | 0.7 | fs_cc0-kill-burst／134710_2394357-hq.mp3 | squishy_splat.wav（reg7783，0.7 秒） |  |
 | IMP-0850 | 0.4 | fs_cc0-kill-burst／147017_758593-hq.mp3 | Splat（JustInvoke，0.4 秒） |  |
 | IMP-0851 | 2.0 | fs_cc0-kill-burst／248255_3874107-hq.mp3 | Fall to splat.wav（jameswrowles，2.0 秒） |  |
@@ -2377,7 +2377,7 @@
 | IMP-0879 | 2.2 | fs_cc0-shield-break／570853_12068810-hq.mp3 | magicShield_block.wav（rafaelzimrp，2.2 秒） |  |
 | IMP-0880 | 1.7 | fs_cc0-shield-break／584173_1038806-hq.mp3 | Landing Forcefield（unfa，1.7 秒） |  |
 | IMP-0881 | 1.2 | fs_cc0-shield-break／608685_8905624-hq.mp3 | Wham n Shatter（eben-frostey，1.2 秒） |  |
-| IMP-0882 | 1.8 | fs_cc0-shield-break／636104_11705708-hq.mp3 | SHIELDGET WEAR.wav（fonografico，1.8 秒） |  |
+| IMP-0882 | 1.8 | fs_cc0-shield-break／636104_11705708-hq.mp3 | SHIELDGET WEAR.wav（fonografico，1.8 秒） | P-WPN-060、P-WPN-061、P-HIT-011、P-HIT-025、P-HIT-017、P-HIT-018、P-HIT-028 |
 | IMP-0883 | 0.5 | fs_cc0-shield-break／668786_2397507-hq.mp3 | ice break on ice.wav（itinerantmonk108，0.5 秒） |  |
 | IMP-0884 | 2.1 | fs_cc0-shield-break／699697_11537497-hq.mp3 | PULSER SHIELD（magnuswaker，2.1 秒） |  |
 | IMP-0885 | 3.0 | fs_cc0-shield-break／702771_6142149-hq.mp3 | Force Field 01.wav（LilMati，3.0 秒） |  |
@@ -2389,67 +2389,67 @@
 | IMP-0891 | 0.5 | fs_cc0-kill-burst／515621_6769489-hq.mp3 | Splat/Squish 4（mrickey13，0.5 秒） |  |
 | IMP-0892 | 1.2 | fs_cc0-kill-burst／55234_664701-hq.mp3 | Splattt.mp3（SlykMrByches，1.3 秒） |  |
 | IMP-0893 | 0.4 | fs_cc0-kill-burst／56262_91374-hq.mp3 | Shatter.wav（Q.K.，0.4 秒） |  |
-| IMP-0894 | 1.3 | fs_cc0-kill-burst／581092_11537497-hq.mp3 | Burst Flesh（magnuswaker，1.3 秒） | P-HIT-009 |
+| IMP-0894 | 1.3 | fs_cc0-kill-burst／581092_11537497-hq.mp3 | Burst Flesh（magnuswaker，1.3 秒） |  |
 | IMP-0895 | 1.1 | fs_cc0-kill-burst／634619_13854300-hq.mp3 | Crush.wav（halogiw946，1.1 秒） |  |
 | IMP-0896 | 0.8 | fs_cc0-kill-burst／686849_14918565-hq.mp3 | glass shatter（ccen18，0.8 秒） |  |
 | IMP-0897 | 3.4 | fs_cc0-shield-break／350602_6429373-hq.mp3 | Ship_Hit_Shields.wav（Lambich，3.4 秒） |  |
 | IMP-0898 | 4.0 | fs_cc0-shield-break／350604_6429373-hq.mp3 | 2Ship_Hit_Shields.wav（Lambich，4.0 秒） |  |
 | IMP-0899 | 3.3 | fs_cc0-shield-break／570852_12068810-hq.mp3 | magicShield_down.wav（rafaelzimrp，3.3 秒） |  |
 | IMP-0900 | 1.1 | fs_cc0-shield-break／611804_13564385-hq.mp3 | shield_down.wav（metalfortress，1.1 秒） |  |
-| IMP-0901 | 1.4 | fs_cc0-shield-break／636103_11705708-hq.mp3 | SHIELDHIT1.wav（fonografico，1.4 秒） |  |
+| IMP-0901 | 1.4 | fs_cc0-shield-break／636103_11705708-hq.mp3 | SHIELDHIT1.wav（fonografico，1.4 秒） | P-WPN-060、P-WPN-061、P-HIT-011、P-HIT-025、P-HIT-017、P-HIT-018、P-HIT-028 |
 | IMP-0902 | 1.4 | fs_cc0-shield-break／755506_16356926-hq.mp3 | ice break（thatonecode，1.4 秒） |  |
 | IMP-0903 | 1.4 | fs_cc0-shield-break／787641_735966-hq.mp3 | Shields down（Lyubomir_Ikonomov，1.4 秒） |  |
-| IMP-0904 | 0.1 | synth_hits／bullet_snap_01.wav | 程式合成：子彈命中的瞬態：2.5～7 kHz 的短噪音加硬點擊，60 毫秒內結束。疊在材質聲上，讓每一發命中都清脆可辨。 | P-HIT-001、P-HIT-022 |
-| IMP-0905 | 0.1 | synth_hits／bullet_snap_02.wav | 程式合成：子彈命中的瞬態：2.5～7 kHz 的短噪音加硬點擊，60 毫秒內結束。疊在材質聲上，讓每一發命中都清脆可辨。 | P-HIT-001、P-HIT-022 |
-| IMP-0906 | 0.1 | synth_hits／bullet_snap_03.wav | 程式合成：子彈命中的瞬態：2.5～7 kHz 的短噪音加硬點擊，60 毫秒內結束。疊在材質聲上，讓每一發命中都清脆可辨。 | P-HIT-001、P-HIT-022 |
-| IMP-0907 | 0.1 | synth_hits／bullet_snap_04.wav | 程式合成：子彈命中的瞬態：2.5～7 kHz 的短噪音加硬點擊，60 毫秒內結束。疊在材質聲上，讓每一發命中都清脆可辨。 | P-HIT-022 |
-| IMP-0908 | 0.1 | synth_hits／bullet_snap_05.wav | 程式合成：子彈命中的瞬態：2.5～7 kHz 的短噪音加硬點擊，60 毫秒內結束。疊在材質聲上，讓每一發命中都清脆可辨。 | P-HIT-022 |
-| IMP-0909 | 0.2 | synth_hits／flesh_thump_01.wav | 程式合成：肉身的低頻悶擊：150 Hz 滑到 55 Hz 的正弦加 900 Hz 以下的噪音，濕潤的表層交給錄音素材。 | P-HIT-009 |
-| IMP-0910 | 0.2 | synth_hits／flesh_thump_02.wav | 程式合成：肉身的低頻悶擊：150 Hz 滑到 55 Hz 的正弦加 900 Hz 以下的噪音，濕潤的表層交給錄音素材。 | P-HIT-009 |
-| IMP-0911 | 0.2 | synth_hits／flesh_thump_03.wav | 程式合成：肉身的低頻悶擊：150 Hz 滑到 55 Hz 的正弦加 900 Hz 以下的噪音，濕潤的表層交給錄音素材。 | P-HIT-009 |
-| IMP-0912 | 0.2 | synth_hits／flesh_thump_04.wav | 程式合成：肉身的低頻悶擊：150 Hz 滑到 55 Hz 的正弦加 900 Hz 以下的噪音，濕潤的表層交給錄音素材。 | P-HIT-009 |
-| IMP-0913 | 0.2 | synth_hits／flesh_thump_05.wav | 程式合成：肉身的低頻悶擊：150 Hz 滑到 55 Hz 的正弦加 900 Hz 以下的噪音，濕潤的表層交給錄音素材。 | P-HIT-009 |
-| IMP-0914 | 0.2 | synth_hits／armor_plate_01.wav | 程式合成：護甲板（賽博保全的聚合物與金屬複合護甲）：短促的板材模態，衰減 30～70 毫秒，聽起來是「打在硬殼上」而不是空心金屬。 | P-HIT-010、P-HIT-028 |
-| IMP-0915 | 0.2 | synth_hits／armor_plate_02.wav | 程式合成：護甲板（賽博保全的聚合物與金屬複合護甲）：短促的板材模態，衰減 30～70 毫秒，聽起來是「打在硬殼上」而不是空心金屬。 | P-HIT-010、P-HIT-028 |
-| IMP-0916 | 0.2 | synth_hits／armor_plate_03.wav | 程式合成：護甲板（賽博保全的聚合物與金屬複合護甲）：短促的板材模態，衰減 30～70 毫秒，聽起來是「打在硬殼上」而不是空心金屬。 | P-HIT-010、P-HIT-028 |
-| IMP-0917 | 0.2 | synth_hits／armor_plate_04.wav | 程式合成：護甲板（賽博保全的聚合物與金屬複合護甲）：短促的板材模態，衰減 30～70 毫秒，聽起來是「打在硬殼上」而不是空心金屬。 | P-HIT-010、P-HIT-028 |
-| IMP-0918 | 0.2 | synth_hits／armor_plate_05.wav | 程式合成：護甲板（賽博保全的聚合物與金屬複合護甲）：短促的板材模態，衰減 30～70 毫秒，聽起來是「打在硬殼上」而不是空心金屬。 | P-HIT-010 |
-| IMP-0919 | 0.3 | synth_hits／metal_ring_01.wav | 程式合成：機械與金屬外殼：不和諧的金屬模態，衰減 120～260 毫秒，帶拍頻；無人機、砲台被打的「鏘」。 | P-HIT-011 |
-| IMP-0920 | 0.3 | synth_hits／metal_ring_02.wav | 程式合成：機械與金屬外殼：不和諧的金屬模態，衰減 120～260 毫秒，帶拍頻；無人機、砲台被打的「鏘」。 | P-HIT-011 |
-| IMP-0921 | 0.3 | synth_hits／metal_ring_03.wav | 程式合成：機械與金屬外殼：不和諧的金屬模態，衰減 120～260 毫秒，帶拍頻；無人機、砲台被打的「鏘」。 | P-HIT-011 |
-| IMP-0922 | 0.3 | synth_hits／metal_ring_04.wav | 程式合成：機械與金屬外殼：不和諧的金屬模態，衰減 120～260 毫秒，帶拍頻；無人機、砲台被打的「鏘」。 | P-HIT-011 |
-| IMP-0923 | 0.3 | synth_hits／metal_ring_05.wav | 程式合成：機械與金屬外殼：不和諧的金屬模態，衰減 120～260 毫秒，帶拍頻；無人機、砲台被打的「鏘」。 | P-HIT-011 |
+| IMP-0904 | 0.1 | synth_hits／bullet_snap_01.wav | 程式合成：子彈命中的瞬態：2.5～7 kHz 的短噪音加硬點擊，60 毫秒內結束。疊在材質聲上，讓每一發命中都清脆可辨。 | P-HIT-001 |
+| IMP-0905 | 0.1 | synth_hits／bullet_snap_02.wav | 程式合成：子彈命中的瞬態：2.5～7 kHz 的短噪音加硬點擊，60 毫秒內結束。疊在材質聲上，讓每一發命中都清脆可辨。 | P-HIT-001 |
+| IMP-0906 | 0.1 | synth_hits／bullet_snap_03.wav | 程式合成：子彈命中的瞬態：2.5～7 kHz 的短噪音加硬點擊，60 毫秒內結束。疊在材質聲上，讓每一發命中都清脆可辨。 | P-HIT-001 |
+| IMP-0907 | 0.1 | synth_hits／bullet_snap_04.wav | 程式合成：子彈命中的瞬態：2.5～7 kHz 的短噪音加硬點擊，60 毫秒內結束。疊在材質聲上，讓每一發命中都清脆可辨。 |  |
+| IMP-0908 | 0.1 | synth_hits／bullet_snap_05.wav | 程式合成：子彈命中的瞬態：2.5～7 kHz 的短噪音加硬點擊，60 毫秒內結束。疊在材質聲上，讓每一發命中都清脆可辨。 |  |
+| IMP-0909 | 0.2 | synth_hits／flesh_thump_01.wav | 程式合成：肉身的低頻悶擊：150 Hz 滑到 55 Hz 的正弦加 900 Hz 以下的噪音，濕潤的表層交給錄音素材。 |  |
+| IMP-0910 | 0.2 | synth_hits／flesh_thump_02.wav | 程式合成：肉身的低頻悶擊：150 Hz 滑到 55 Hz 的正弦加 900 Hz 以下的噪音，濕潤的表層交給錄音素材。 |  |
+| IMP-0911 | 0.2 | synth_hits／flesh_thump_03.wav | 程式合成：肉身的低頻悶擊：150 Hz 滑到 55 Hz 的正弦加 900 Hz 以下的噪音，濕潤的表層交給錄音素材。 |  |
+| IMP-0912 | 0.2 | synth_hits／flesh_thump_04.wav | 程式合成：肉身的低頻悶擊：150 Hz 滑到 55 Hz 的正弦加 900 Hz 以下的噪音，濕潤的表層交給錄音素材。 |  |
+| IMP-0913 | 0.2 | synth_hits／flesh_thump_05.wav | 程式合成：肉身的低頻悶擊：150 Hz 滑到 55 Hz 的正弦加 900 Hz 以下的噪音，濕潤的表層交給錄音素材。 |  |
+| IMP-0914 | 0.2 | synth_hits／armor_plate_01.wav | 程式合成：護甲板（賽博保全的聚合物與金屬複合護甲）：短促的板材模態，衰減 30～70 毫秒，聽起來是「打在硬殼上」而不是空心金屬。 |  |
+| IMP-0915 | 0.2 | synth_hits／armor_plate_02.wav | 程式合成：護甲板（賽博保全的聚合物與金屬複合護甲）：短促的板材模態，衰減 30～70 毫秒，聽起來是「打在硬殼上」而不是空心金屬。 |  |
+| IMP-0916 | 0.2 | synth_hits／armor_plate_03.wav | 程式合成：護甲板（賽博保全的聚合物與金屬複合護甲）：短促的板材模態，衰減 30～70 毫秒，聽起來是「打在硬殼上」而不是空心金屬。 |  |
+| IMP-0917 | 0.2 | synth_hits／armor_plate_04.wav | 程式合成：護甲板（賽博保全的聚合物與金屬複合護甲）：短促的板材模態，衰減 30～70 毫秒，聽起來是「打在硬殼上」而不是空心金屬。 |  |
+| IMP-0918 | 0.2 | synth_hits／armor_plate_05.wav | 程式合成：護甲板（賽博保全的聚合物與金屬複合護甲）：短促的板材模態，衰減 30～70 毫秒，聽起來是「打在硬殼上」而不是空心金屬。 |  |
+| IMP-0919 | 0.3 | synth_hits／metal_ring_01.wav | 程式合成：機械與金屬外殼：不和諧的金屬模態，衰減 120～260 毫秒，帶拍頻；無人機、砲台被打的「鏘」。 |  |
+| IMP-0920 | 0.3 | synth_hits／metal_ring_02.wav | 程式合成：機械與金屬外殼：不和諧的金屬模態，衰減 120～260 毫秒，帶拍頻；無人機、砲台被打的「鏘」。 |  |
+| IMP-0921 | 0.3 | synth_hits／metal_ring_03.wav | 程式合成：機械與金屬外殼：不和諧的金屬模態，衰減 120～260 毫秒，帶拍頻；無人機、砲台被打的「鏘」。 |  |
+| IMP-0922 | 0.3 | synth_hits／metal_ring_04.wav | 程式合成：機械與金屬外殼：不和諧的金屬模態，衰減 120～260 毫秒，帶拍頻；無人機、砲台被打的「鏘」。 |  |
+| IMP-0923 | 0.3 | synth_hits／metal_ring_05.wav | 程式合成：機械與金屬外殼：不和諧的金屬模態，衰減 120～260 毫秒，帶拍頻；無人機、砲台被打的「鏘」。 |  |
 | IMP-0924 | 0.3 | synth_hits／rail_crack_01.wav | 程式合成：磁軌槍命中：全頻的爆裂瞬態、90→38 Hz 的次低頻轟、加一條很小聲的高頻金屬嗡（電磁餘韻）。重而短，不拖長。 | P-HIT-024 |
 | IMP-0925 | 0.3 | synth_hits／rail_crack_02.wav | 程式合成：磁軌槍命中：全頻的爆裂瞬態、90→38 Hz 的次低頻轟、加一條很小聲的高頻金屬嗡（電磁餘韻）。重而短，不拖長。 | P-HIT-024 |
 | IMP-0926 | 0.3 | synth_hits／rail_crack_03.wav | 程式合成：磁軌槍命中：全頻的爆裂瞬態、90→38 Hz 的次低頻轟、加一條很小聲的高頻金屬嗡（電磁餘韻）。重而短，不拖長。 | P-HIT-024 |
-| IMP-0927 | 0.2 | synth_hits／crit_ping_01.wav | 程式合成：打中弱點：明亮的兩三個不和諧泛音，140 毫秒內收掉；頻段高於所有命中聲，疊上去也聽得出來。 | P-HIT-006 |
-| IMP-0928 | 0.2 | synth_hits／crit_ping_02.wav | 程式合成：打中弱點：明亮的兩三個不和諧泛音，140 毫秒內收掉；頻段高於所有命中聲，疊上去也聽得出來。 | P-HIT-006 |
-| IMP-0929 | 0.2 | synth_hits／crit_ping_03.wav | 程式合成：打中弱點：明亮的兩三個不和諧泛音，140 毫秒內收掉；頻段高於所有命中聲，疊上去也聽得出來。 | P-HIT-006 |
-| IMP-0930 | 0.3 | synth_hits／kill_drop_01.wav | 程式合成：擊殺確認：「結束」的句點，比命中低沉——110→42 Hz 的次低頻下沉加中頻的碎裂，有短尾音；和命中的清脆瞬態完全不同頻段。 | P-HIT-019 |
-| IMP-0931 | 0.3 | synth_hits／kill_drop_02.wav | 程式合成：擊殺確認：「結束」的句點，比命中低沉——110→42 Hz 的次低頻下沉加中頻的碎裂，有短尾音；和命中的清脆瞬態完全不同頻段。 | P-HIT-019 |
-| IMP-0932 | 0.3 | synth_hits／kill_drop_03.wav | 程式合成：擊殺確認：「結束」的句點，比命中低沉——110→42 Hz 的次低頻下沉加中頻的碎裂，有短尾音；和命中的清脆瞬態完全不同頻段。 | P-HIT-019 |
-| IMP-0933 | 0.3 | synth_hits／kill_drop_04.wav | 程式合成：擊殺確認：「結束」的句點，比命中低沉——110→42 Hz 的次低頻下沉加中頻的碎裂，有短尾音；和命中的清脆瞬態完全不同頻段。 | P-HIT-019 |
-| IMP-0934 | 0.2 | synth_hits／player_hit_01.wav | 程式合成：玩家被打中（輕）：胸口的低頻悶擊（比敵人的肉聲更低、更近）加義體受損的數位碎裂（1～3 kHz 降取樣噪音）。 | P-CHR-022 |
-| IMP-0935 | 0.2 | synth_hits／player_hit_02.wav | 程式合成：玩家被打中（輕）：胸口的低頻悶擊（比敵人的肉聲更低、更近）加義體受損的數位碎裂（1～3 kHz 降取樣噪音）。 | P-CHR-022 |
-| IMP-0936 | 0.2 | synth_hits／player_hit_03.wav | 程式合成：玩家被打中（輕）：胸口的低頻悶擊（比敵人的肉聲更低、更近）加義體受損的數位碎裂（1～3 kHz 降取樣噪音）。 | P-CHR-022 |
-| IMP-0937 | 0.2 | synth_hits／player_hit_04.wav | 程式合成：玩家被打中（輕）：胸口的低頻悶擊（比敵人的肉聲更低、更近）加義體受損的數位碎裂（1～3 kHz 降取樣噪音）。 | P-CHR-022 |
-| IMP-0938 | 0.2 | synth_hits／player_hit_05.wav | 程式合成：玩家被打中（輕）：胸口的低頻悶擊（比敵人的肉聲更低、更近）加義體受損的數位碎裂（1～3 kHz 降取樣噪音）。 | P-CHR-022 |
-| IMP-0939 | 0.4 | synth_hits／player_hit_heavy_01.wav | 程式合成：玩家被打中（重）：更低更長的悶擊（95→35 Hz）、更重的數位碎裂（兩截），尾端一點低頻轟；響度與輕的一樣，靠音色區分輕重。 | P-CHR-023 |
-| IMP-0940 | 0.4 | synth_hits／player_hit_heavy_02.wav | 程式合成：玩家被打中（重）：更低更長的悶擊（95→35 Hz）、更重的數位碎裂（兩截），尾端一點低頻轟；響度與輕的一樣，靠音色區分輕重。 | P-CHR-023 |
-| IMP-0941 | 0.4 | synth_hits／player_hit_heavy_03.wav | 程式合成：玩家被打中（重）：更低更長的悶擊（95→35 Hz）、更重的數位碎裂（兩截），尾端一點低頻轟；響度與輕的一樣，靠音色區分輕重。 | P-CHR-023 |
+| IMP-0927 | 0.2 | synth_hits／crit_ping_01.wav | 程式合成：打中弱點：明亮的兩三個不和諧泛音，140 毫秒內收掉；頻段高於所有命中聲，疊上去也聽得出來。 |  |
+| IMP-0928 | 0.2 | synth_hits／crit_ping_02.wav | 程式合成：打中弱點：明亮的兩三個不和諧泛音，140 毫秒內收掉；頻段高於所有命中聲，疊上去也聽得出來。 |  |
+| IMP-0929 | 0.2 | synth_hits／crit_ping_03.wav | 程式合成：打中弱點：明亮的兩三個不和諧泛音，140 毫秒內收掉；頻段高於所有命中聲，疊上去也聽得出來。 |  |
+| IMP-0930 | 0.3 | synth_hits／kill_drop_01.wav | 程式合成：擊殺確認：「結束」的句點，比命中低沉——110→42 Hz 的次低頻下沉加中頻的碎裂，有短尾音；和命中的清脆瞬態完全不同頻段。 |  |
+| IMP-0931 | 0.3 | synth_hits／kill_drop_02.wav | 程式合成：擊殺確認：「結束」的句點，比命中低沉——110→42 Hz 的次低頻下沉加中頻的碎裂，有短尾音；和命中的清脆瞬態完全不同頻段。 |  |
+| IMP-0932 | 0.3 | synth_hits／kill_drop_03.wav | 程式合成：擊殺確認：「結束」的句點，比命中低沉——110→42 Hz 的次低頻下沉加中頻的碎裂，有短尾音；和命中的清脆瞬態完全不同頻段。 |  |
+| IMP-0933 | 0.3 | synth_hits／kill_drop_04.wav | 程式合成：擊殺確認：「結束」的句點，比命中低沉——110→42 Hz 的次低頻下沉加中頻的碎裂，有短尾音；和命中的清脆瞬態完全不同頻段。 |  |
+| IMP-0934 | 0.2 | synth_hits／player_hit_01.wav | 程式合成：玩家被打中（輕）：胸口的低頻悶擊（比敵人的肉聲更低、更近）加義體受損的數位碎裂（1～3 kHz 降取樣噪音）。 |  |
+| IMP-0935 | 0.2 | synth_hits／player_hit_02.wav | 程式合成：玩家被打中（輕）：胸口的低頻悶擊（比敵人的肉聲更低、更近）加義體受損的數位碎裂（1～3 kHz 降取樣噪音）。 |  |
+| IMP-0936 | 0.2 | synth_hits／player_hit_03.wav | 程式合成：玩家被打中（輕）：胸口的低頻悶擊（比敵人的肉聲更低、更近）加義體受損的數位碎裂（1～3 kHz 降取樣噪音）。 |  |
+| IMP-0937 | 0.2 | synth_hits／player_hit_04.wav | 程式合成：玩家被打中（輕）：胸口的低頻悶擊（比敵人的肉聲更低、更近）加義體受損的數位碎裂（1～3 kHz 降取樣噪音）。 |  |
+| IMP-0938 | 0.2 | synth_hits／player_hit_05.wav | 程式合成：玩家被打中（輕）：胸口的低頻悶擊（比敵人的肉聲更低、更近）加義體受損的數位碎裂（1～3 kHz 降取樣噪音）。 |  |
+| IMP-0939 | 0.4 | synth_hits／player_hit_heavy_01.wav | 程式合成：玩家被打中（重）：更低更長的悶擊（95→35 Hz）、更重的數位碎裂（兩截），尾端一點低頻轟；響度與輕的一樣，靠音色區分輕重。 |  |
+| IMP-0940 | 0.4 | synth_hits／player_hit_heavy_02.wav | 程式合成：玩家被打中（重）：更低更長的悶擊（95→35 Hz）、更重的數位碎裂（兩截），尾端一點低頻轟；響度與輕的一樣，靠音色區分輕重。 |  |
+| IMP-0941 | 0.4 | synth_hits／player_hit_heavy_03.wav | 程式合成：玩家被打中（重）：更低更長的悶擊（95→35 Hz）、更重的數位碎裂（兩截），尾端一點低頻轟；響度與輕的一樣，靠音色區分輕重。 |  |
 | IMP-0942 | 0.6 | synth_hits／low_health_01.wav | 程式合成：進入低血量（只響一次，不循環）：兩下心跳（撲通），很低、悶，和介面上的心跳閃爍同步。 | P-CHR-024 |
-| IMP-0943 | 0.2 | synth_hits／guard_block_01.wav | 程式合成：玩家的能量格擋擋下一擊：短的「鏘嗡」——兩個中頻模態快速收掉、低頻的頂一下、細碎的電弧；比命中更亮，但比完美格擋鈍。 | P-HIT-025 |
-| IMP-0944 | 0.2 | synth_hits／guard_block_02.wav | 程式合成：玩家的能量格擋擋下一擊：短的「鏘嗡」——兩個中頻模態快速收掉、低頻的頂一下、細碎的電弧；比命中更亮，但比完美格擋鈍。 | P-HIT-025 |
-| IMP-0945 | 0.2 | synth_hits／guard_block_03.wav | 程式合成：玩家的能量格擋擋下一擊：短的「鏘嗡」——兩個中頻模態快速收掉、低頻的頂一下、細碎的電弧；比命中更亮，但比完美格擋鈍。 | P-HIT-025 |
-| IMP-0946 | 0.2 | synth_hits／guard_block_04.wav | 程式合成：玩家的能量格擋擋下一擊：短的「鏘嗡」——兩個中頻模態快速收掉、低頻的頂一下、細碎的電弧；比命中更亮，但比完美格擋鈍。 | P-HIT-025 |
-| IMP-0947 | 0.5 | synth_hits／parry_ring_01.wav | 程式合成：完美格擋：清亮的「鏘——」，高頻泛音持續 0.35 秒，加一道向上掃的氣流；是整組裡最明亮、最「好聽」的一聲（獎勵）。 | P-HIT-017 |
-| IMP-0948 | 0.5 | synth_hits／parry_ring_02.wav | 程式合成：完美格擋：清亮的「鏘——」，高頻泛音持續 0.35 秒，加一道向上掃的氣流；是整組裡最明亮、最「好聽」的一聲（獎勵）。 | P-HIT-017 |
-| IMP-0949 | 0.5 | synth_hits／parry_ring_03.wav | 程式合成：完美格擋：清亮的「鏘——」，高頻泛音持續 0.35 秒，加一道向上掃的氣流；是整組裡最明亮、最「好聽」的一聲（獎勵）。 | P-HIT-017 |
-| IMP-0950 | 0.6 | synth_hits／guard_shatter_01.wav | 程式合成：玩家破防：能量格擋碎掉——下墜的電子音（900→120 Hz）、碎裂、次低頻，0.6 秒；聽起來是「防線垮了」。 | P-HIT-018 |
-| IMP-0951 | 0.6 | synth_hits／guard_shatter_02.wav | 程式合成：玩家破防：能量格擋碎掉——下墜的電子音（900→120 Hz）、碎裂、次低頻，0.6 秒；聽起來是「防線垮了」。 | P-HIT-018 |
-| IMP-0952 | 0.4 | synth_hits／melee_weight_01.wav | 程式合成：近戰重招命中的重量層：85→36 Hz 的次低頻撞擊加 600 Hz 以下的悶響，尾音約 0.3 秒；只疊在重招上，讓重的比輕的沉、長。 | P-HIT-029 |
-| IMP-0953 | 0.4 | synth_hits／melee_weight_02.wav | 程式合成：近戰重招命中的重量層：85→36 Hz 的次低頻撞擊加 600 Hz 以下的悶響，尾音約 0.3 秒；只疊在重招上，讓重的比輕的沉、長。 | P-HIT-029 |
-| IMP-0954 | 0.4 | synth_hits／melee_weight_03.wav | 程式合成：近戰重招命中的重量層：85→36 Hz 的次低頻撞擊加 600 Hz 以下的悶響，尾音約 0.3 秒；只疊在重招上，讓重的比輕的沉、長。 | P-HIT-029 |
+| IMP-0943 | 0.2 | synth_hits／guard_block_01.wav | 程式合成：玩家的能量格擋擋下一擊：短的「鏘嗡」——兩個中頻模態快速收掉、低頻的頂一下、細碎的電弧；比命中更亮，但比完美格擋鈍。 |  |
+| IMP-0944 | 0.2 | synth_hits／guard_block_02.wav | 程式合成：玩家的能量格擋擋下一擊：短的「鏘嗡」——兩個中頻模態快速收掉、低頻的頂一下、細碎的電弧；比命中更亮，但比完美格擋鈍。 |  |
+| IMP-0945 | 0.2 | synth_hits／guard_block_03.wav | 程式合成：玩家的能量格擋擋下一擊：短的「鏘嗡」——兩個中頻模態快速收掉、低頻的頂一下、細碎的電弧；比命中更亮，但比完美格擋鈍。 |  |
+| IMP-0946 | 0.2 | synth_hits／guard_block_04.wav | 程式合成：玩家的能量格擋擋下一擊：短的「鏘嗡」——兩個中頻模態快速收掉、低頻的頂一下、細碎的電弧；比命中更亮，但比完美格擋鈍。 |  |
+| IMP-0947 | 0.5 | synth_hits／parry_ring_01.wav | 程式合成：完美格擋：清亮的「鏘——」，高頻泛音持續 0.35 秒，加一道向上掃的氣流；是整組裡最明亮、最「好聽」的一聲（獎勵）。 |  |
+| IMP-0948 | 0.5 | synth_hits／parry_ring_02.wav | 程式合成：完美格擋：清亮的「鏘——」，高頻泛音持續 0.35 秒，加一道向上掃的氣流；是整組裡最明亮、最「好聽」的一聲（獎勵）。 |  |
+| IMP-0949 | 0.5 | synth_hits／parry_ring_03.wav | 程式合成：完美格擋：清亮的「鏘——」，高頻泛音持續 0.35 秒，加一道向上掃的氣流；是整組裡最明亮、最「好聽」的一聲（獎勵）。 |  |
+| IMP-0950 | 0.6 | synth_hits／guard_shatter_01.wav | 程式合成：玩家破防：能量格擋碎掉——下墜的電子音（900→120 Hz）、碎裂、次低頻，0.6 秒；聽起來是「防線垮了」。 |  |
+| IMP-0951 | 0.6 | synth_hits／guard_shatter_02.wav | 程式合成：玩家破防：能量格擋碎掉——下墜的電子音（900→120 Hz）、碎裂、次低頻，0.6 秒；聽起來是「防線垮了」。 |  |
+| IMP-0952 | 0.4 | synth_hits／melee_weight_01.wav | 程式合成：近戰重招命中的重量層：85→36 Hz 的次低頻撞擊加 600 Hz 以下的悶響，尾音約 0.3 秒；只疊在重招上，讓重的比輕的沉、長。 |  |
+| IMP-0953 | 0.4 | synth_hits／melee_weight_02.wav | 程式合成：近戰重招命中的重量層：85→36 Hz 的次低頻撞擊加 600 Hz 以下的悶響，尾音約 0.3 秒；只疊在重招上，讓重的比輕的沉、長。 |  |
+| IMP-0954 | 0.4 | synth_hits／melee_weight_03.wav | 程式合成：近戰重招命中的重量層：85→36 Hz 的次低頻撞擊加 600 Hz 以下的悶響，尾音約 0.3 秒；只疊在重招上，讓重的比輕的沉、長。 |  |
 | IMP-0955 | 0.3 | synth_devices／ricochet_01.wav | 程式合成：跳彈：彈頭擦過硬物的一下脆響，變形的彈頭翻滾著飛走，嗡鳴一路往下掉。 | P-HIT-007 |
 | IMP-0956 | 0.4 | synth_devices／ricochet_02.wav | 程式合成：跳彈：彈頭擦過硬物的一下脆響，變形的彈頭翻滾著飛走，嗡鳴一路往下掉。 | P-HIT-007 |
 | IMP-0957 | 0.4 | synth_devices／ricochet_03.wav | 程式合成：跳彈：彈頭擦過硬物的一下脆響，變形的彈頭翻滾著飛走，嗡鳴一路往下掉。 | P-HIT-007 |
@@ -2776,7 +2776,7 @@
 | MEC-0088 | 13.1 | oga_68-workshop-sounds／workshop/workshop - dragging metal.wav |  |  |
 | MEC-0089 | 5.3 | oga_68-workshop-sounds／workshop/workshop - drill long.wav | power tool / ratchet, usable as servo |  |
 | MEC-0090 | 1.9 | oga_68-workshop-sounds／workshop/workshop - drill short 1.wav | power tool / ratchet, usable as servo |  |
-| MEC-0091 | 1.2 | oga_68-workshop-sounds／workshop/workshop - drill short 2.wav | power tool / ratchet, usable as servo | P-CHR-005 |
+| MEC-0091 | 1.2 | oga_68-workshop-sounds／workshop/workshop - drill short 2.wav | power tool / ratchet, usable as servo |  |
 | MEC-0092 | 2.9 | oga_68-workshop-sounds／workshop/workshop - drill1.wav | power tool / ratchet, usable as servo |  |
 | MEC-0093 | 4.8 | oga_68-workshop-sounds／workshop/workshop - drill2.wav |  |  |
 | MEC-0094 | 2.0 | oga_68-workshop-sounds／workshop/workshop - drill3.wav |  |  |
@@ -3364,10 +3364,10 @@
 | MEC-0695 | 13.4 | fs_cc0-phone-ring／726452_11133212-hq.mp3 | landline phone_calling（Anonio82，13.4 秒） |  |
 | MEC-0696 | 12.9 | fs_cc0-phone-ring／805172_17325486-hq.mp3 | Old Phone Ring（mrspivey，12.9 秒） |  |
 | MEC-0697 | 9.8 | fs_cc0-phone-ring／828203_9616576-hq.mp3 | Old Digital Phone Ring（IENBA，9.8 秒） |  |
-| MEC-0698 | 0.2 | synth_hits／servo_glitch_01.wav | 程式合成：機械敵人受傷：伺服馬達的短促卡頓（180～260 Hz 的方波斷成 3～5 截）加繼電器的喀，代替原本的法術音。 | P-CHR-005 |
-| MEC-0699 | 0.2 | synth_hits／servo_glitch_02.wav | 程式合成：機械敵人受傷：伺服馬達的短促卡頓（180～260 Hz 的方波斷成 3～5 截）加繼電器的喀，代替原本的法術音。 | P-CHR-005 |
-| MEC-0700 | 0.2 | synth_hits／servo_glitch_03.wav | 程式合成：機械敵人受傷：伺服馬達的短促卡頓（180～260 Hz 的方波斷成 3～5 截）加繼電器的喀，代替原本的法術音。 | P-CHR-005 |
-| MEC-0701 | 0.2 | synth_hits／servo_glitch_04.wav | 程式合成：機械敵人受傷：伺服馬達的短促卡頓（180～260 Hz 的方波斷成 3～5 截）加繼電器的喀，代替原本的法術音。 | P-CHR-005 |
+| MEC-0698 | 0.2 | synth_hits／servo_glitch_01.wav | 程式合成：機械敵人受傷：伺服馬達的短促卡頓（180～260 Hz 的方波斷成 3～5 截）加繼電器的喀，代替原本的法術音。 |  |
+| MEC-0699 | 0.2 | synth_hits／servo_glitch_02.wav | 程式合成：機械敵人受傷：伺服馬達的短促卡頓（180～260 Hz 的方波斷成 3～5 截）加繼電器的喀，代替原本的法術音。 |  |
+| MEC-0700 | 0.2 | synth_hits／servo_glitch_03.wav | 程式合成：機械敵人受傷：伺服馬達的短促卡頓（180～260 Hz 的方波斷成 3～5 截）加繼電器的喀，代替原本的法術音。 |  |
+| MEC-0701 | 0.2 | synth_hits／servo_glitch_04.wav | 程式合成：機械敵人受傷：伺服馬達的短促卡頓（180～260 Hz 的方波斷成 3～5 截）加繼電器的喀，代替原本的法術音。 |  |
 | MEC-0702 | 8.0 | synth_devices／rotor_loop_01.wav | 程式合成：四顆小旋翼：槳葉頻率各差一點，懸停時慢慢互相追，加上風切。 | P-ENV-043 |
 | MEC-0703 | 6.0 | synth_devices／maul_loop_01.wav | 程式合成：液壓錘：泵浦低轉，齒輪的倍頻很輕，油壓在管子裡走。 | P-AMB-013 |
 | MEC-0704 | 0.5 | synth_devices／servo_charge_01.wav | 程式合成：出招預兆：關節馬達繃緊，轉速一路拉高，到頂卡住。 | P-CHR-017 |
@@ -3501,18 +3501,18 @@
 | MLE-0111 | 0.2 | oga_thwack-sounds／PCM/thwack-03.wav |  |  |
 | MLE-0112 | 0.6 | oga_thwack-sounds／PCM/thwack-04.wav |  |  |
 | MLE-0113 | 0.3 | oga_thwack-sounds／PCM/thwack-05.wav |  |  |
-| MLE-0114 | 0.4 | oga_thwack-sounds／PCM/thwack-06.wav |  | P-WPN-065 |
-| MLE-0115 | 0.4 | oga_thwack-sounds／PCM/thwack-07.wav |  | P-WPN-065 |
+| MLE-0114 | 0.4 | oga_thwack-sounds／PCM/thwack-06.wav |  |  |
+| MLE-0115 | 0.4 | oga_thwack-sounds／PCM/thwack-07.wav |  |  |
 | MLE-0116 | 0.7 | oga_thwack-sounds／PCM/thwack-08.wav |  |  |
 | MLE-0117 | 0.5 | oga_thwack-sounds／PCM/thwack-09.wav |  |  |
-| MLE-0118 | 0.5 | oga_thwack-sounds／PCM/thwack-10.wav |  | P-WPN-066 |
+| MLE-0118 | 0.5 | oga_thwack-sounds／PCM/thwack-10.wav |  |  |
 | MLE-0119 | 14.1 | ia_red-library-weapons-swords／R16-27-Sword Unsheathed.mp3 |  |  |
 | MLE-0120 | 49.3 | ia_red-library-weapons-swords／R19-47-Sword Fight with Movement and Footsteps.mp3 |  |  |
 | MLE-0121 | 31.1 | ia_red-library-weapons-swords／R26-26-Sword Fight.mp3 |  |  |
 | MLE-0122 | 23.2 | ia_red-library-weapons-swords／R26-28-Sword Whooshes.mp3 |  |  |
 | MLE-0123 | 21.7 | ia_red-library-weapons-swords／R26-31-Large Sword Whooshes.mp3 |  |  |
 | MLE-0124 | 47.6 | ia_red-library-weapons-swords／R26-33-Single Large Sword Hits.mp3 |  |  |
-| MLE-0125 | 29.3 | ia_red-library-weapons-swords／R27-01-Large Sword Stab and Slide.mp3 |  |  |
+| MLE-0125 | 29.3 | ia_red-library-weapons-swords／R27-01-Large Sword Stab and Slide.mp3 |  | P-HIT-017 |
 | MLE-0126 | 44.7 | ia_red-library-weapons-swords／R27-03-Large Sword Rings.mp3 |  |  |
 | MLE-0135 | 1.6 | oga_bub-block-sound-effects／blade1.wav |  |  |
 | MLE-0136 | 2.2 | oga_bub-block-sound-effects／blade2.wav |  |  |
@@ -3593,14 +3593,14 @@
 | MLE-0211 | 1.7 | fs_cc0-sword-cut／353708_5487341-hq.mp3 | Sword Swings（SamsterBirdies，1.7 秒） | P-WPN-038、P-WPN-058 |
 | MLE-0212 | 1.9 | fs_cc0-sword-cut／364530_3908740-hq.mp3 | Swords Clash - High Quality #2（Christopherderp，1.9 秒） |  |
 | MLE-0213 | 0.3 | fs_cc0-sword-cut／390777_7350412-hq.mp3 | FX_015_sword_swing_1.wav（d00121058，0.3 秒） |  |
-| MLE-0214 | 1.1 | fs_cc0-sword-cut／395372_1675920-hq.mp3 | Sword stab 3（ihitokage，1.1 秒） |  |
-| MLE-0215 | 1.8 | fs_cc0-sword-cut／395373_1675920-hq.mp3 | Sword stab 2（ihitokage，1.8 秒） |  |
-| MLE-0216 | 1.7 | fs_cc0-sword-cut／411122_1424100-hq.mp3 | Sword hits the body.wav（vdovitsky，1.7 秒） |  |
+| MLE-0214 | 1.1 | fs_cc0-sword-cut／395372_1675920-hq.mp3 | Sword stab 3（ihitokage，1.1 秒） | P-WPN-045、P-WPN-046、P-WPN-050、P-WPN-051、P-WPN-055、P-WPN-056、P-WPN-066、P-WPN-041 |
+| MLE-0215 | 1.8 | fs_cc0-sword-cut／395373_1675920-hq.mp3 | Sword stab 2（ihitokage，1.8 秒） | P-WPN-045、P-WPN-046、P-WPN-050、P-WPN-051、P-WPN-055、P-WPN-056、P-WPN-066、P-WPN-041 |
+| MLE-0216 | 1.7 | fs_cc0-sword-cut／411122_1424100-hq.mp3 | Sword hits the body.wav（vdovitsky，1.7 秒） | P-WPN-045、P-WPN-046、P-WPN-051、P-WPN-055、P-WPN-056、P-WPN-066、P-WPN-041 |
 | MLE-0217 | 0.8 | fs_cc0-sword-cut／426322_8522109-hq.mp3 | Single Sword Hit.wav（MTJohnson，0.8 秒） |  |
 | MLE-0218 | 0.7 | fs_cc0-sword-cut／434896_6090639-hq.mp3 | Sword Impact（TheBuilder15，0.7 秒） |  |
 | MLE-0219 | 1.4 | fs_cc0-sword-cut／441666_3928631-hq.mp3 | sword slash.wav（ethanchase7744，1.3 秒） |  |
 | MLE-0220 | 0.8 | fs_cc0-sword-cut／442769_71257-hq.mp3 | Sword Hit（qubodup，0.8 秒） |  |
-| MLE-0221 | 0.5 | fs_cc0-sword-cut／443762_7262854-hq.mp3 | 34. Clavada de espada Sword soft stab.wav（cabusta9，0.5 秒） | P-WPN-039、P-WPN-045、P-WPN-050、P-WPN-051 |
+| MLE-0221 | 0.5 | fs_cc0-sword-cut／443762_7262854-hq.mp3 | 34. Clavada de espada Sword soft stab.wav（cabusta9，0.5 秒） |  |
 | MLE-0222 | 0.6 | fs_cc0-sword-cut／464438_6613454-hq.mp3 | S21_Sword_Strike_1.wav（kaygrum，0.6 秒） |  |
 | MLE-0223 | 0.5 | fs_cc0-sword-cut／470175_9982371-hq.mp3 | 44_Espada_Clavandose.wav (Sword Clash)（Atrius1，0.5 秒） |  |
 | MLE-0224 | 2.8 | fs_cc0-sword-cut／471095_9856191-hq.mp3 | Sword clash 1.wav（spycrah，2.8 秒） |  |
@@ -3609,17 +3609,17 @@
 | MLE-0227 | 4.0 | fs_cc0-sword-cut／475416_7009965-hq.mp3 | Metal hit_1(sword, hammer, blacksmith).wav（o_ciz，4.0 秒） |  |
 | MLE-0228 | 1.6 | fs_cc0-sword-cut／522701_11584853-hq.mp3 | Weapon, Sword, Metal sword, Swing, fast, impact（julianmateo_，1.6 秒） | P-WPN-038、P-WPN-044、P-WPN-059 |
 | MLE-0229 | 1.0 | fs_cc0-sword-cut／547038_7614679-hq.mp3 | Hit Swing Sword（CogFireStudios，1.0 秒） |  |
-| MLE-0230 | 1.3 | fs_cc0-sword-cut／547041_7614679-hq.mp3 | Hit Swing Sword Small 3（CogFireStudios，1.3 秒） |  |
+| MLE-0230 | 1.3 | fs_cc0-sword-cut／547041_7614679-hq.mp3 | Hit Swing Sword Small 3（CogFireStudios，1.3 秒） | P-WPN-045、P-WPN-046、P-WPN-051、P-WPN-055、P-WPN-056、P-WPN-066 |
 | MLE-0231 | 2.6 | fs_cc0-sword-cut／591155_11076342-hq.mp3 | Sword Contact (with swipe)（ultraaxvii，2.6 秒） |  |
 | MLE-0232 | 0.6 | fs_cc0-sword-cut／60024_71257-hq.mp3 | swosh swinging sword 37.flac（qubodup，0.6 秒） |  |
 | MLE-0233 | 2.4 | fs_cc0-sword-cut／611766_13131817-hq.mp3 | Sword Swings.mp3（Sam300Productions，2.4 秒） | P-WPN-048 |
-| MLE-0234 | 0.2 | fs_cc0-sword-cut／702942_1823770-hq.mp3 | swordhit1.wav（franzzle，0.2 秒） | P-WPN-039、P-WPN-045、P-WPN-050、P-WPN-051、P-WPN-041 |
+| MLE-0234 | 0.2 | fs_cc0-sword-cut／702942_1823770-hq.mp3 | swordhit1.wav（franzzle，0.2 秒） | P-WPN-045、P-WPN-046、P-WPN-050、P-WPN-051、P-WPN-055、P-WPN-056、P-WPN-066、P-WPN-041 |
 | MLE-0235 | 3.0 | fs_cc0-sword-cut／706204_13504080-hq.mp3 | Nice anime sword hit（xkeril，3.0 秒） |  |
 | MLE-0236 | 3.2 | fs_cc0-sword-cut／723151_15687753-hq.mp3 | starGroundSwordSwing（olliefuzion，3.2 秒） |  |
 | MLE-0237 | 0.4 | fs_cc0-sword-cut／724716_15139380-hq.mp3 | sword slash energy wave（greyfeather，0.4 秒） |  |
 | MLE-0238 | 1.4 | fs_cc0-sword-cut／733887_6703998-hq.mp3 | Sword Impact（velcronator，1.4 秒） |  |
 | MLE-0239 | 3.2 | fs_cc0-sword-cut／782966_4501195-hq.mp3 | Sword Swing Connect（GrayEpic，3.2 秒） |  |
-| MLE-0240 | 0.2 | fs_cc0-sword-cut／783059_16503936-hq.mp3 | Sword Hitting Wood（hushless，0.2 秒） |  |
+| MLE-0240 | 0.2 | fs_cc0-sword-cut／783059_16503936-hq.mp3 | Sword Hitting Wood（hushless，0.2 秒） | P-HIT-008、P-HIT-010 |
 | MLE-0241 | 0.8 | fs_cc0-sword-cut／840716_18136826-hq.mp3 | Sword Swing 1（Nomagician，0.8 秒） | P-WPN-037、P-WPN-043、P-WPN-049、P-WPN-062 |
 | MLE-0242 | 0.8 | fs_cc0-sword-cut／840717_18136826-hq.mp3 | Sword Swing 3（Nomagician，0.8 秒） | P-WPN-037、P-WPN-038、P-WPN-042、P-WPN-044、P-WPN-054、P-WPN-063、P-WPN-064 |
 | MLE-0243 | 3.4 | fs_cc0-sword-cut／842363_18255452-hq.mp3 | Sword Charge Double Slash（gulfstreamav，3.4 秒） |  |
@@ -3657,7 +3657,7 @@
 | MLE-0275 | 2.8 | fs_cc0-sword-ring／276872_1989929-hq.mp3 | Sword Unsheath（lucabia，2.8 秒） |  |
 | MLE-0276 | 1.9 | fs_cc0-sword-ring／395371_1675920-hq.mp3 | Sword sheathing（ihitokage，1.8 秒） |  |
 | MLE-0277 | 2.0 | fs_cc0-sword-ring／432821_522747-hq.mp3 | Drag/Scrape Ceramic Mug over Metal Grating on Coffee Machine (Sword Sound) #4（Erbsland-Music，2.0 秒） |  |
-| MLE-0278 | 0.4 | fs_cc0-sword-ring／545695_11785387-hq.mp3 | Sword drawn（colorsCrimsonTears，0.4 秒） | P-WPN-041 |
+| MLE-0278 | 0.4 | fs_cc0-sword-ring／545695_11785387-hq.mp3 | Sword drawn（colorsCrimsonTears，0.4 秒） |  |
 | MLE-0279 | 4.2 | fs_cc0-sword-ring／668607_621042-hq.mp3 | Sword or knife draw（2create，4.2 秒） |  |
 | MLE-0280 | 0.6 | fs_cc0-sword-ring／684749_13091475-hq.mp3 | Drawing Sword Sound 03（Robhog，0.6 秒） |  |
 | MLE-0281 | 0.4 | fs_cc0-sword-ring／707339_15272986-hq.mp3 | Unsheathing sword, slow, dramatic.wav（mht23SD，0.4 秒） |  |
@@ -3675,9 +3675,9 @@
 | MLE-0293 | 0.3 | synth_devices／oil_ram_02.wav | 程式合成：液壓推動：閥門打開，油壓把錘頭推出去。後兩個是重招，更低更長。 | P-WPN-058 |
 | MLE-0294 | 0.5 | synth_devices／oil_ram_03.wav | 程式合成：液壓推動：閥門打開，油壓把錘頭推出去。後兩個是重招，更低更長。 | P-WPN-059 |
 | MLE-0295 | 0.5 | synth_devices／oil_ram_04.wav | 程式合成：液壓推動：閥門打開，油壓把錘頭推出去。後兩個是重招，更低更長。 |  |
-| MLE-0296 | 0.2 | synth_devices／line_snap_01.wav | 程式合成：單分子線甩到底：線尾超過音速的一下脆響，後面跟著很短的街道回聲。 | P-WPN-062、P-WPN-065、P-WPN-066 |
-| MLE-0297 | 0.2 | synth_devices／line_snap_02.wav | 程式合成：單分子線甩到底：線尾超過音速的一下脆響，後面跟著很短的街道回聲。 | P-WPN-063、P-WPN-065 |
-| MLE-0298 | 0.2 | synth_devices／line_snap_03.wav | 程式合成：單分子線甩到底：線尾超過音速的一下脆響，後面跟著很短的街道回聲。 | P-WPN-064、P-WPN-066 |
+| MLE-0296 | 0.2 | synth_devices／line_snap_01.wav | 程式合成：單分子線甩到底：線尾超過音速的一下脆響，後面跟著很短的街道回聲。 | P-WPN-062 |
+| MLE-0297 | 0.2 | synth_devices／line_snap_02.wav | 程式合成：單分子線甩到底：線尾超過音速的一下脆響，後面跟著很短的街道回聲。 | P-WPN-063 |
+| MLE-0298 | 0.2 | synth_devices／line_snap_03.wav | 程式合成：單分子線甩到底：線尾超過音速的一下脆響，後面跟著很短的街道回聲。 | P-WPN-064 |
 
 ## MOV 移動與衣物（503）
 
@@ -4232,27 +4232,27 @@
 | MUS-0039 | 19.0 | emma-ma_sad-game-over／sad_game_over.wav | sad game over |  |
 | MUS-0040 | 192.4 | fupi_bird-in-hand-night／bird_in_hand_night_0.ogg | sleepy soft night, sad/soft |  |
 | MUS-0041 | 59.1 | fupi_safety-2-versions／Safety_0.ogg | calm electronic with xylophone |  |
-| MUS-0042 | 62.9 | fupi_the-underground-has-been-sealed／the_underground_has_been_sealed_2.ogg | sad emotional synth | P-BGM-011 |
+| MUS-0042 | 62.9 | fupi_the-underground-has-been-sealed／the_underground_has_been_sealed_2.ogg | sad emotional synth |  |
 | MUS-0043 | 18.6 | gearfox98_something-sad／something_sad_pizzicato_and_glissando.mp3 | sad pizzicato strings |  |
 | MUS-0044 | 20.6 | haeldb_loading-screen-loop／b423b42.wav | evil dark futuristic loading loop |  |
 | MUS-0045 | 174.9 | holizna_chills／01_holiznacc0_-_chills.ogg | noir chillhop lo-fi with sax, nostalgic |  |
-| MUS-0046 | 243.6 | iamoneabe_cyber-march／cybermarch_0.mp3 | emotional epic synthwave march | P-BGM-003 |
+| MUS-0046 | 243.6 | iamoneabe_cyber-march／cybermarch_0.mp3 | emotional epic synthwave march |  |
 | MUS-0047 | 128.0 | iamoneabe_dimly-lit／dimlylit_0.mp3 | blues lo-fi, loopable, dim | P-BGM-017 |
 | MUS-0048 | 170.7 | iamoneabe_drunken-saloon／drunken_saloon_0.mp3 | noir detective blues bar, jazzy |  |
 | MUS-0049 | 236.6 | indieteur_long-winter／Long Winter_0.mp3 | sad lonely depressing |  |
 | MUS-0050 | 84.8 | indieteur_revelation／Revelation_0.mp3 | calm meditative gentle |  |
 | MUS-0051 | 24.5 | isaiah658_ambient-relaxing-loop／Ambient-Loop-isaiah658_0.ogg | heavenly ambient loop |  |
 | MUS-0052 | 48.0 | isaiah658_unsolved-investigation／Unsolved-Investigation-isaiah658_0.ogg | dark mysterious investigation score |  |
-| MUS-0053 | 170.7 | joth_the-9th-circle／The 9th Circle V2.mp3 | industrial dark nightclub, spooky loop |  |
+| MUS-0053 | 170.7 | joth_the-9th-circle／The 9th Circle V2.mp3 | industrial dark nightclub, spooky loop | P-BGM-024、P-BGM-029 |
 | MUS-0054 | 192.0 | kiluaboy_frustration／Frustration_0.ogg | sad piano background |  |
 | MUS-0055 | 76.8 | kiluaboy_sunset-walk-ambient-quiet-sweet-loop／SunsetWalk.ogg | quiet sweet ambient loop |  |
-| MUS-0056 | 154.7 | kistol_catmint／catmint_in_c_major_looped.ogg | gentle neoclassical piano, soft | P-BGM-016 |
+| MUS-0056 | 154.7 | kistol_catmint／catmint_in_c_major_looped.ogg | gentle neoclassical piano, soft |  |
 | MUS-0057 | 15.0 | kistol_game-over／Game Over_1.ogg | sad strings game over |  |
 | MUS-0058 | 21.0 | kistol_game-over-ii／Game Over II_2.ogg | sad strings game over II |  |
 | MUS-0059 | 21.0 | kistol_game-over-iv／game_over_iv_0.mp3 | sad tragic spooky game over |  |
 | MUS-0060 | 124.0 | kistol_glutton／Glutton_0.ogg | industrial synth rock |  |
 | MUS-0061 | 25.0 | kistol_sadness／Sadness_0.ogg | seamless sad piano |  |
-| MUS-0062 | 49.5 | kistol_snowfall／Snowfall (Looped ver.)_0.ogg | piano waltz, soft, loopable | P-BGM-015 |
+| MUS-0062 | 49.5 | kistol_snowfall／Snowfall (Looped ver.)_0.ogg | piano waltz, soft, loopable |  |
 | MUS-0063 | 20.6 | kresiek-the-furry_dark-stinger-1／dark_stinger_0.ogg | dark stinger |  |
 | MUS-0064 | 128.0 | mintodog_darkness-road-remake／darkness_road_bpm165_0.ogg | dark synth driving, 165 bpm |  |
 | MUS-0065 | 120.0 | mintodog_darkness-road-remake／darkness_road_climax_remake_bpm180_0.ogg | dark synth driving climax remake |  |
@@ -4283,9 +4283,9 @@
 | MUS-0090 | 198.5 | ruskerdax_cybershaman／ruskerdax_-_cybershaman.flac | cyberpunk hacking duel, metal guitar over digital |  |
 | MUS-0091 | 243.3 | ruskerdax_menacing-otherworld／ruskerdax_-_menacing_otherworld.mp3 | creepy industrial ambient exploration |  |
 | MUS-0092 | 184.9 | ruskerdax_moil／ruskerdax_-_moil.mp3 | noir jazz mystery detective night |  |
-| MUS-0093 | 307.8 | ruskerdax_pondering-the-cosmos／Ruskerdax - Pondering the Cosmos_0.mp3 | slow dark cyberpunk ambient, night, looping |  |
-| MUS-0094 | 121.8 | ruskerdax_savage-ambush／ruskerdax_-_savage_ambush.mp3 | cyberpunk action sneaking/ambush |  |
-| MUS-0095 | 232.6 | ruskerdax_soul-release／ruskerdax_-_soul_release.mp3 | sad piano game-over style | P-BGM-004 |
+| MUS-0093 | 307.8 | ruskerdax_pondering-the-cosmos／Ruskerdax - Pondering the Cosmos_0.mp3 | slow dark cyberpunk ambient, night, looping | P-BGM-001、P-BGM-002 |
+| MUS-0094 | 121.8 | ruskerdax_savage-ambush／ruskerdax_-_savage_ambush.mp3 | cyberpunk action sneaking/ambush | P-BGM-018 |
+| MUS-0095 | 232.6 | ruskerdax_soul-release／ruskerdax_-_soul_release.mp3 | sad piano game-over style |  |
 | MUS-0096 | 14.0 | samza_game-over-instrumental／death_0.wav | death instrumental |  |
 | MUS-0097 | 209.4 | section31_dark-alleys-dark-times／S31-Dark Alleys, Dark Times.ogg | futuristic electronic beats, dark |  |
 | MUS-0098 | 147.4 | section31_heavy-steroid-use／S31-Heavy Steroid Use.ogg | futuristic electronic beats, heavy |  |
@@ -4304,11 +4304,11 @@
 | MUS-0111 | 8.4 | sudocolon_icy-game-over／Icy Game Over.mp3 | icy game over |  |
 | MUS-0112 | 7.1 | sudocolon_icy-level-up／Icy Level Up.mp3 | icy short level-up |  |
 | MUS-0113 | 59.1 | sudocolon_sunrise／Sunrise over Clear Skies_0.mp3 | sunrise piano loop |  |
-| MUS-0114 | 173.6 | sudocolon_the-hunt／The Hunt.ogg | dark electronic chase action |  |
+| MUS-0114 | 173.6 | sudocolon_the-hunt／The Hunt.ogg | dark electronic chase action | P-BGM-023、P-BGM-028 |
 | MUS-0115 | 232.3 | symphony_donnie／cubedcanada+donnie_0.mp3 | electronic dark guitar melancholy |  |
 | MUS-0116 | 149.1 | symphony_invaderloop／cubedcanada+invaderloop_0.mp3 | dark industrial electronic tension |  |
 | MUS-0117 | 224.1 | tad_last-fight-dead-z-pandemic／last_fight.mp3 | sad piano+beats |  |
-| MUS-0118 | 256.6 | tad_since-2-a-m／since_2_a.m_0.mp3 | sad lo-fi beat, 8-bit flavoured, loop | P-BGM-002 |
+| MUS-0118 | 256.6 | tad_since-2-a-m／since_2_a.m_0.mp3 | sad lo-fi beat, 8-bit flavoured, loop |  |
 | MUS-0119 | 230.5 | tad_the-end-dead-z-pandemic／the_end_piano_0.mp3 | sad piano version |  |
 | MUS-0120 | 93.7 | tarush-singhal_cyberpunk-beauty／cyberpunk.mp3 | neon night cyberpunk, heavy kicks, aesthetic |  |
 | MUS-0121 | 87.3 | tarush-singhal_epic-fight-theme-boss-battle／epc.mp3 | epic fight theme |  |
@@ -4316,7 +4316,7 @@
 | MUS-0123 | 181.4 | tinyworlds_narrow-corridors／narrow_corridors_short.ogg | dark scary horror corridors | P-BGM-009 |
 | MUS-0124 | 202.2 | tozan_sewer-tunnel-ii／Sewertunnel2_0.ogg | dark damp cold sewer |  |
 | MUS-0125 | 156.4 | tozan_tesseract-outside-the-laboratory／teslabsbgm_0.ogg | laboratory area ambient |  |
-| MUS-0126 | 130.2 | tricksntraps_t-t-free-cyberpunk-pack-2／new_factory_129bpm_0.ogg | cyberpunk industrial factory, 129 bpm |  |
+| MUS-0126 | 130.2 | tricksntraps_t-t-free-cyberpunk-pack-2／new_factory_129bpm_0.ogg | cyberpunk industrial factory, 129 bpm | P-BGM-026、P-BGM-031 |
 | MUS-0127 | 189.9 | tsorthan-grove_corrupt-data-stream／corrupt_data_stream.mp3 | cyberpunk dark electronic |  |
 | MUS-0128 | 257.1 | tsorthan-grove_lights-at-night／lights_at_night.mp3 | ambient melodic neon skyline, quiet pulse | P-BGM-013 |
 | MUS-0129 | 153.6 | tsorthan-grove_when-the-shadows-gather／when_the_shadows_gather_0.ogg | dark dystopian drone, pulsing |  |
@@ -4351,7 +4351,7 @@
 | MUS-0158 | 38.5 | centurion-of-war_space-echo／space_echo.ogg | retro, space, ambience, spacesynth, mysterious, slow, adventure |  |
 | MUS-0159 | 64.0 | centurion-of-war_strange-inspiration／strange_inspiraton_0.ogg | synth, mystery; a small piece of music with upbeat undertune. |  |
 | MUS-0160 | 62.4 | centurion-of-war_too-strong／too_strong1.2_0.ogg | combat, retro synth, retro, boss, Platformer, upbeat, melodic |  |
-| MUS-0161 | 212.3 | cinameng_access／access_1.mp3 | Techno, synth, lo-fi, dub techno, dub, cyber |  |
+| MUS-0161 | 212.3 | cinameng_access／access_1.mp3 | Techno, synth, lo-fi, dub techno, dub, cyber | P-BGM-016 |
 | MUS-0162 | 103.8 | cinameng_chiovasn／chiovasn_1.mp3 | Ambient, lo-fi, horror, space |  |
 | MUS-0163 | 67.5 | cinameng_circuit-veil／circuitveil_4.mp3 | synth, cyberpunk; circuit veil |  |
 | MUS-0164 | 7.9 | cinameng_cosmosis／cosmosis.wav | Sci-Fi, emergency, drums, outer space |  |
@@ -4363,11 +4363,11 @@
 | MUS-0170 | 180.7 | cinameng_fuhuiyolo／fuhuiyolo_2.mp3 | space, horror, drone, synth |  |
 | MUS-0171 | 8.1 | cinameng_high-castle／high_castle.wav | BANGING SHORT TECHNO LOOP |  |
 | MUS-0172 | 35.9 | cinameng_jibsherg／jibsh_0.mp3 | dub, Techno, space, city, night |  |
-| MUS-0173 | 83.5 | cinameng_k-opal-7451／k-opal-7451.mp3 | space, Ambient, soundscape, atmosphere |  |
+| MUS-0173 | 83.5 | cinameng_k-opal-7451／k-opal-7451.mp3 | space, Ambient, soundscape, atmosphere | P-BGM-011 |
 | MUS-0174 | 54.0 | cinameng_kinagdo／kinagdo.mp3 | short, mysterious, synth, Sci-Fi, lo-fi |  |
 | MUS-0175 | 32.0 | cinameng_linn／linn.mp3 | retro, synth; 16 bar loop |  |
 | MUS-0176 | 35.9 | cinameng_loaben／loaben_3.mp3 | lo-fi, futuresynth, cyberpunk |  |
-| MUS-0177 | 44.1 | cinameng_lp-daac／lp-daac.mp3 | space, Ambient, deep space, atmosphere, soundscape, functional |  |
+| MUS-0177 | 44.1 | cinameng_lp-daac／lp-daac.mp3 | space, Ambient, deep space, atmosphere, soundscape, functional | P-BGM-015 |
 | MUS-0178 | 64.0 | cinameng_lyserb／lyserb_6.mp3 | Techno, lo-fi, short, drums |  |
 | MUS-0179 | 214.5 | cinameng_pliocene／pliocene_0.mp3 | space, soundscape, Ambient |  |
 | MUS-0180 | 17.4 | cinameng_propertius／propertius_4.mp3 | Techno, soundscape, Ambient, mysterious |  |
@@ -4395,7 +4395,7 @@
 | MUS-0202 | 17.4 | etrock_menu-chill-music／menu_chill.wav | main menu, app menu, menu, arcade |  |
 | MUS-0203 | 199.8 | fupi_alison-night／alison_night_0.ogg | night, sleepy, tired, sleep, sad, soft, Rock |  |
 | MUS-0204 | 76.3 | fupi_sleepy-clouds／Sleepy_0.ogg | electronic, soft, calm, sleepy, sad, emotional |  |
-| MUS-0205 | 226.9 | fupi_sz-evil／SZ Evil_0.ogg | evil, electronic, Bass, drum |  |
+| MUS-0205 | 226.9 | fupi_sz-evil／SZ Evil_0.ogg | evil, electronic, Bass, drum | P-BGM-025、P-BGM-030 |
 | MUS-0206 | 168.4 | fupi_vaata／Vaata.ogg | dream, sleepy, calm, electronic |  |
 | MUS-0207 | 92.8 | fupi_wtf-its-the-big-bads-final-form／wtf_its_the_big_bads_final_form_0.ogg | electronic, Saw, boss, fight, intense, Battle |  |
 | MUS-0208 | 40.0 | gboxmikefozzy_title-screen-loop／rts_menumusic_redux_0.ogg | 40s, ominous; Was originally made for a title screen loop on my personal game project but it's not going |  |
@@ -4447,7 +4447,7 @@
 | MUS-0254 | 88.6 | mintodog_space-battle／space_battle_bpm130_0.ogg | space, Battle, synth |  |
 | MUS-0255 | 104.2 | mintodog_space-boss-battle／space_boss_battle_bpm175_0.ogg | space, boss, Battle, synth, exciting |  |
 | MUS-0256 | 164.6 | mintodog_trance-battle／trance_battle_bpm140_0.ogg | Trance, Battle, synth, edm |  |
-| MUS-0257 | 102.4 | mintodog_trance-boss-battle／trance_boss_battle_bpm150_0.ogg | Trance, boss, Battle, synth, edm, uplifting | P-BGM-018 |
+| MUS-0257 | 102.4 | mintodog_trance-boss-battle／trance_boss_battle_bpm150_0.ogg | Trance, boss, Battle, synth, edm, uplifting |  |
 | MUS-0258 | 118.2 | mintodog_trance-city／trance_city_bpm130_0.ogg | Trance, city, synth, edm |  |
 | MUS-0259 | 147.7 | mintodog_trance-dungeon／trance_dungeon_bpm130_0.ogg | dungeon, synth, edm, Sci-Fi |  |
 | MUS-0260 | 24.6 | nbjdlukasabsolute_game-over-diamond-dust／gameover_0.wav | synthwave, horror, distorted, chiptune, game over, short loop, spooky |  |
@@ -4464,12 +4464,12 @@
 | MUS-0271 | 140.3 | rizy_rizy-s-sleep-music／sleep_music2_0.ogg | relaxation, storm; light rain.echoes of Rhodes, bell pad and fm sitar New Sleep Music Remix added |  |
 | MUS-0272 | 118.4 | rubberduck_west-winds／west-winds(storm-version).ogg | west winds, lmms, organ |  |
 | MUS-0273 | 195.5 | ruskerdax_ancient-grudge／ruskerdax_-_ancient_grudge.mp3 | dark, scifi, horror | P-BGM-014 |
-| MUS-0274 | 225.8 | ruskerdax_omen／ruskerdax_-_omen.mp3 | nine inch nails, horror; A track inspired by FILMMAKER, early Nine Inch Nails, and horror movies. |  |
+| MUS-0274 | 225.8 | ruskerdax_omen／ruskerdax_-_omen.mp3 | nine inch nails, horror; A track inspired by FILMMAKER, early Nine Inch Nails, and horror movies. | P-BGM-020、P-BGM-035 |
 | MUS-0275 | 114.5 | ruskerdax_open-warfare／ruskerdax_-_open_warfare.mp3 | cyberpunk, combat, Action |  |
-| MUS-0276 | 273.9 | ruskerdax_the-creep／ruskerdax_-_the_creep.mp3 | creepy, horror, Ambient, Quake |  |
+| MUS-0276 | 273.9 | ruskerdax_the-creep／ruskerdax_-_the_creep.mp3 | creepy, horror, Ambient, Quake | P-BGM-003 |
 | MUS-0277 | 147.6 | ruskerdax_we-re-lost／ruskerdax_-_were_lost.mp3 | Ambient, horror, scary, lost, Quake |  |
 | MUS-0278 | 99.6 | section31_going-deep／S31-Going Deep.ogg | futuristic, Sci-Fi, electronic, beats, drum, Techno, jrpg |  |
-| MUS-0279 | 176.6 | section31_internal-reflection／S31-Internal Reflection.ogg | futuristic, Sci-Fi, electronic, beats, drum, Techno, jrpg | P-BGM-001 |
+| MUS-0279 | 176.6 | section31_internal-reflection／S31-Internal Reflection.ogg | futuristic, Sci-Fi, electronic, beats, drum, Techno, jrpg |  |
 | MUS-0280 | 199.4 | section31_our-last-chance／S31-Our Last Chance.ogg | futuristic, Sci-Fi, electronic, beats, drum, Techno, jrpg |  |
 | MUS-0281 | 168.0 | section31_reflection-of-progress／S31-Reflection of Progress.ogg | futuristic, Sci-Fi, electronic, beats, drum, Techno, jrpg |  |
 | MUS-0282 | 139.6 | section31_sewer-nightclub／S31-Sewer Nightclub.ogg | futuristic, Sci-Fi, electronic, beats, drum, Techno, jrpg |  |
@@ -4493,20 +4493,20 @@
 | MUS-0300 | 218.2 | tozan_tyhosi-garden-3／tyhosigarden3_0.ogg | peaceful koto and shakuhachi garden tune, quiet |  |
 | MUS-0301 | 72.3 | tozan_victory-tune-all-out-of-sorts／victoryalloutofsorts_0.ogg | Congratory Victory Tune that plays after defeating the Mini-Boss All Out Of Sorts. For Tes |  |
 | MUS-0302 | 170.1 | tsorthan-grove_blue-moon-beach／blue_moon_beach_0.ogg | Ambient, beach, moon, blue |  |
-| MUS-0303 | 143.6 | tsorthan-grove_the-world-fell-silent／dirty_rain_loop.flac | Ambient, dark, challenge, Post-Apocalyptic |  |
+| MUS-0303 | 143.6 | tsorthan-grove_the-world-fell-silent／dirty_rain_loop.flac | Ambient, dark, challenge, Post-Apocalyptic | P-BGM-004 |
 | MUS-0304 | 27.4 | umplix_credits-game-over-short-loop／game_overcredits.wav | game over, credits, piano, choir, menu |  |
 | MUS-0305 | 19.3 | umplix_evil-deed／evil_deed.wav | evil, boss, villain |  |
 | MUS-0306 | 26.3 | umplix_hunted-by-the-evil／hunted_by_evil.wav | evil, villain, dark, hunt, horror |  |
 | MUS-0307 | 100.4 | umplix_into-the-caves／into_the_caves.mp3 | Ambient, ambience, dark, crystals |  |
-| MUS-0308 | 208.0 | vitalezzz_apparatus-overlord／apparatus_overlord_4.mp3 | electronic, Sci-Fi, electric guitar |  |
-| MUS-0309 | 148.4 | vitalezzz_brute-force／brute_force_loop.mp3 | electronic, Sci-Fi, 2023, Shoot 'em up |  |
+| MUS-0308 | 208.0 | vitalezzz_apparatus-overlord／apparatus_overlord_4.mp3 | electronic, Sci-Fi, electric guitar | P-BGM-027、P-BGM-032 |
+| MUS-0309 | 148.4 | vitalezzz_brute-force／brute_force_loop.mp3 | electronic, Sci-Fi, 2023, Shoot 'em up | P-BGM-019 |
 | MUS-0310 | 190.2 | vitalezzz_celestial-harmony／celestial_harmony_0.mp3 | electronic, piano, space, Sci-Fi, tranquil, upbeat |  |
 | MUS-0311 | 198.0 | vitalezzz_corrupted-minds／corrupted_minds_2.mp3 | orchestral, Sci-Fi, space, epic |  |
 | MUS-0312 | 191.4 | vitalezzz_descent／descent_2.mp3 | electronic, orchestral, Sci-Fi, space, epic |  |
 | MUS-0313 | 208.9 | vitalezzz_e-q-city／e.q._city_0.mp3 | electronic, Sci-Fi; Electronic Music Other electronic music:https://opengameart.org/content/electronic-music |  |
-| MUS-0314 | 148.9 | vitalezzz_hunter-class-lifeform／hunter-class_lifeform_1.mp3 | electronic, Sci-Fi, horror, Action, Battle |  |
+| MUS-0314 | 148.9 | vitalezzz_hunter-class-lifeform／hunter-class_lifeform_1.mp3 | electronic, Sci-Fi, horror, Action, Battle | P-BGM-021、P-BGM-033 |
 | MUS-0315 | 181.7 | vitalezzz_net-infiltration／net_infiltration_loop.mp3 | electronic, Sci-Fi; Electronic soundtrackIncludes version for looping |  |
-| MUS-0316 | 153.0 | vitalezzz_neural-malfunction／neural_malfunction_0.mp3 | electronic, Sci-Fi, Action |  |
+| MUS-0316 | 153.0 | vitalezzz_neural-malfunction／neural_malfunction_0.mp3 | electronic, Sci-Fi, Action | P-BGM-022、P-BGM-034 |
 | MUS-0317 | 203.9 | vitalezzz_singularity／singularity_action_0.mp3 | electronic, adaptive, Action, calm, Sci-Fi, space |  |
 | MUS-0318 | 206.8 | vitalezzz_specular-city／specular_city_1.mp3 | electronic, synth, Sci-Fi, arcade, Action, energetic |  |
 | MUS-0319 | 200.8 | vitalezzz_star-on-the-horizon／star_on_the_horizon_0.mp3 | orchestral, Sci-Fi, space |  |
@@ -4562,11 +4562,11 @@
 | MUS-0370 | 149.7 | dragonseb71_war-on-water-tracks／WoWChapter3.ogg | A set of short and loopable (?) tracks for a small war game me and and my friend have been working on. It is out Google Play (called War on Water). Created with |  |
 | MUS-0371 | 41.5 | dragonseb71_war-on-water-tracks／wowmenu.ogg | A set of short and loopable (?) tracks for a small war game me and and my friend have been working on. It is out Google Play (called War on Water). Created with |  |
 | MUS-0372 | 20.5 | dragonseb71_war-on-water-tracks／wowoptions.ogg | A set of short and loopable (?) tracks for a small war game me and and my friend have been working on. It is out Google Play (called War on Water). Created with |  |
-| MUS-0373 | 42.7 | draymadev_final-stand-0／final_stand_0.ogg | A boss Battle theme for Multiple Phase type battle. | P-BGM-019 |
+| MUS-0373 | 42.7 | draymadev_final-stand-0／final_stand_0.ogg | A boss Battle theme for Multiple Phase type battle. |  |
 | MUS-0374 | 85.3 | draymadev_final-stand-0／final_stand_phase_1.3_0.ogg | A boss Battle theme for Multiple Phase type battle. |  |
 | MUS-0375 | 74.7 | draymadev_final-stand-0／final_stand_phase_2.2.heavy_drums_0.ogg | A boss Battle theme for Multiple Phase type battle. |  |
 | MUS-0376 | 74.7 | draymadev_final-stand-0／final_stand_phase_2.2_0.ogg | A boss Battle theme for Multiple Phase type battle. |  |
-| MUS-0377 | 53.3 | draymadev_final-stand-0／final_stand_phase_3.3.piano__0.ogg | A boss Battle theme for Multiple Phase type battle. | P-BGM-020 |
+| MUS-0377 | 53.3 | draymadev_final-stand-0／final_stand_phase_3.3.piano__0.ogg | A boss Battle theme for Multiple Phase type battle. |  |
 | MUS-0378 | 64.0 | draymadev_final-stand-0／final_stand_phase_4.1final_0.ogg | A boss Battle theme for Multiple Phase type battle. |  |
 | MUS-0379 | 64.0 | draymadev_final-stand-0／final_stand_phase_4.1finalmax_0.ogg | A boss Battle theme for Multiple Phase type battle. |  |
 | MUS-0380 | 64.4 | draymadev_lonely-night／night_tune3_0.ogg | A small slight calm music, |  |
@@ -4868,14 +4868,14 @@
 | MUS-0693 | 107.4 | oga_predynastic-dawn／6-predynastic_dawn-2023.ogg |  |  |
 | MUS-0694 | 75.8 | oga_predynastic-dawn／7-predynastic_dawn_accoustic_-_loop.mp3 |  |  |
 | MUS-0695 | 75.8 | oga_predynastic-dawn／8-predynastic_dawn_accoustic_-_loop.ogg |  |  |
-| MUS-0696 | 130.1 | oga_predynastic-dawn／predynastic_dawn_2025_battle_for_mars_0.mp3 | Inspired by the ancient-advanced version of ourselves predating dynastic egyptians, whom modern archeology recognize as the pyramid builders, despite much evide | P-BGM-022 |
+| MUS-0696 | 130.1 | oga_predynastic-dawn／predynastic_dawn_2025_battle_for_mars_0.mp3 | Inspired by the ancient-advanced version of ourselves predating dynastic egyptians, whom modern archeology recognize as the pyramid builders, despite much evide |  |
 | MUS-0697 | 130.0 | oga_predynastic-dawn／predynastic_dawn_2025_battle_for_mars_320kbps.ogg | Inspired by the ancient-advanced version of ourselves predating dynastic egyptians, whom modern archeology recognize as the pyramid builders, despite much evide |  |
 | MUS-0698 | 35.7 | oga_sad-rpg-theme-lonely-village／lonely_village.wav | Explore the story of a lonely village nestled in a sad and gloomy atmosphere, with constant rain and a sense of melancholy. Welcome to the Lonely Village There  |  |
 | MUS-0699 | 29.2 | oga_sad-rpg-theme-lonely-village／lonely_village_-_no_rain_-.wav | Explore the story of a lonely village nestled in a sad and gloomy atmosphere, with constant rain and a sense of melancholy. Welcome to the Lonely Village There  |  |
 | MUS-0700 | 129.4 | oga_the-fire-dragon／the_fire_dragon_full_version.wav | The five adventureres approached the massive Cave of Doom. To complete their quest they had to fight their way past the mighty Fire Dragon. The battle was fierc |  |
 | MUS-0701 | 111.4 | oga_the-fire-dragon／the_fire_dragon_loop.wav | The five adventureres approached the massive Cave of Doom. To complete their quest they had to fight their way past the mighty Fire Dragon. The battle was fierc |  |
 | MUS-0702 | 111.4 | oga_the-fire-dragon／the_fire_dragon_loopv2.wav | The five adventureres approached the massive Cave of Doom. To complete their quest they had to fight their way past the mighty Fire Dragon. The battle was fierc |  |
-| MUS-0703 | 136.0 | oga_the-fire-dragon／the_fire_dragon_v2.wav | The five adventureres approached the massive Cave of Doom. To complete their quest they had to fight their way past the mighty Fire Dragon. The battle was fierc | P-BGM-021 |
+| MUS-0703 | 136.0 | oga_the-fire-dragon／the_fire_dragon_v2.wav | The five adventureres approached the massive Cave of Doom. To complete their quest they had to fight their way past the mighty Fire Dragon. The battle was fierc |  |
 | MUS-0704 | 219.2 | oga_the-hope／Hope.mp3 | Easy cheap orchestra music. |  |
 | MUS-0705 | 263.0 | oga_thor-bring-me-victory／03_thor_bring_me_victory.flac | A track by Kaiser that falls in to the symphonic black metal / Gothic doom metal genreContains Viking themed lyrics |  |
 | MUS-0706 | 123.4 | oga_unstable-pulse／unstable_pulse_0.mp3 | lmms music |  |
@@ -6037,9 +6037,9 @@
 | VOX-0059 | 0.5 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-01.flac |  |  |
 | VOX-0060 | 0.5 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-02.flac |  |  |
 | VOX-0061 | 0.6 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-03.flac |  |  |
-| VOX-0062 | 0.4 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-04.flac |  |  |
-| VOX-0063 | 0.4 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-05.flac |  |  |
-| VOX-0064 | 0.4 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-06.flac |  |  |
+| VOX-0062 | 0.4 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-04.flac |  | P-WPN-039、P-WPN-045、P-WPN-046、P-WPN-056、P-HIT-022、P-HIT-009、P-CHR-023 |
+| VOX-0063 | 0.4 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-05.flac |  | P-WPN-039、P-WPN-045、P-WPN-046、P-WPN-056、P-WPN-041、P-HIT-022、P-HIT-009 |
+| VOX-0064 | 0.4 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-06.flac |  | P-WPN-039、P-WPN-045、P-WPN-046、P-WPN-056、P-WPN-041、P-HIT-022、P-HIT-009、P-CHR-023 |
 | VOX-0065 | 0.6 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-07.flac |  |  |
 | VOX-0066 | 0.6 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-08.flac |  |  |
 | VOX-0067 | 0.4 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-09.flac |  |  |
@@ -6058,7 +6058,7 @@
 | VOX-0080 | 0.4 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-22.flac |  |  |
 | VOX-0081 | 0.3 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-23.flac |  |  |
 | VOX-0082 | 0.3 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-24.flac |  |  |
-| VOX-0083 | 0.4 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-25.flac |  |  |
+| VOX-0083 | 0.4 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-25.flac |  | P-WPN-039、P-WPN-045、P-WPN-046、P-WPN-056、P-WPN-041、P-HIT-022、P-HIT-009、P-CHR-023 |
 | VOX-0084 | 0.5 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-26.flac |  |  |
 | VOX-0085 | 0.6 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-27.flac |  |  |
 | VOX-0086 | 0.5 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-28.flac |  |  |
@@ -6067,7 +6067,7 @@
 | VOX-0089 | 0.4 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-31.flac |  |  |
 | VOX-0090 | 0.5 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-32.flac |  |  |
 | VOX-0091 | 0.4 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-33.flac |  |  |
-| VOX-0092 | 0.6 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-34.flac |  |  |
+| VOX-0092 | 0.6 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-34.flac |  | P-WPN-039、P-WPN-045、P-WPN-046、P-WPN-056、P-WPN-041、P-HIT-022、P-HIT-009、P-CHR-023 |
 | VOX-0093 | 0.7 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-35.flac |  |  |
 | VOX-0094 | 0.6 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-36.flac |  |  |
 | VOX-0095 | 0.5 | oga_40-wet-towel-clubpoundhitattack-sounds／wet_towel_on_body/wet_towel_on_body-37.flac |  |  |

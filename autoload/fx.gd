@@ -145,7 +145,7 @@ func _on_container_exiting(container: Node2D) -> void:
 
 
 func _process(_delta: float) -> void:
-	var now := Time.get_ticks_msec()
+	var now := GameClock.msec()
 	if _slowmo_until_msec > 0 and now >= _slowmo_until_msec:
 		reset_time()
 	if not _frozen.is_empty():
@@ -164,7 +164,7 @@ func hitstop(seconds: float) -> void:
 	var granted := minf(minf(seconds, HITSTOP_MAX), hitstop_budget_left())
 	if granted <= 0.0:
 		return
-	var now := Time.get_ticks_msec()
+	var now := GameClock.msec()
 	_hitstop_log.append(Vector2(now, granted))
 	var nodes: Array = []
 	for group in [&"player", &"enemies", &"vehicles"]:
@@ -176,7 +176,7 @@ func hitstop(seconds: float) -> void:
 
 ## 這一秒內還能用的全域頓幀秒數。
 func hitstop_budget_left() -> float:
-	var now := Time.get_ticks_msec()
+	var now := GameClock.msec()
 	var used := 0.0
 	for i in range(_hitstop_log.size() - 1, -1, -1):
 		if float(now) - _hitstop_log[i].x > HITSTOP_WINDOW * 1000.0:
@@ -188,7 +188,7 @@ func hitstop_budget_left() -> float:
 
 ## 慢動作：只有白名單情境、且過了冷卻才會播；回傳是否真的播放。
 func slowmo(reason: String, scale: float, seconds: float) -> bool:
-	var now := Time.get_ticks_msec()
+	var now := GameClock.msec()
 	if not SLOWMO_WHITELIST.has(reason) or seconds <= 0.0 or now < _slowmo_ready_msec or get_tree().paused:
 		return false
 	_slowmo_until_msec = now + int(seconds * 1000.0)  # seconds 是實際時間
@@ -241,7 +241,7 @@ func reset_time() -> void:
 func freeze(nodes: Array, seconds: float) -> void:
 	if seconds <= 0.0 or get_tree().paused:
 		return
-	var until := Time.get_ticks_msec() + int(seconds * 1000.0)
+	var until := GameClock.msec() + int(seconds * 1000.0)
 	for target: Variant in nodes:
 		if target == null or not is_instance_valid(target):
 			continue
@@ -650,6 +650,7 @@ func explosion(position: Vector2, radius: float, damage: int, team: Combat.Team,
 	EventBus.ambient_flash_requested.emit(color.lerp(Palette.WHITE, 0.3), clampf(0.08 + radius / 260.0, 0.12, 0.32), BLAST_FIRE_TIME)
 	Feel.shake_strength(clampf(radius / 6.0, 2.0, 8.0), 0.25)
 	Sfx.play(&"explosion_small" if radius < SMALL_EXPLOSION_RADIUS else &"explosion", -2.0, 0.1)
+	Music.duck(-3.5 if radius < SMALL_EXPLOSION_RADIUS else -6.0, 0.35)
 
 
 ## 爆炸的視覺：一兩格白黃色的閃光，接著是翻滾的濃煙、縫裡透出暗橘色的火，火先熄、煙往上散；
@@ -658,7 +659,7 @@ func _explosion_visual(position: Vector2, radius: float, color: Color, burning :
 	if _glow == null:
 		return false
 	# 同一處同時間的第二次爆炸（玩家陣營與敵人陣營各炸一次）只畫一次。
-	var now := Time.get_ticks_msec()
+	var now := GameClock.msec()
 	if now - _last_blast_msec < 60 and position.distance_to(_last_blast_position) < 4.0:
 		return false
 	_last_blast_msec = now

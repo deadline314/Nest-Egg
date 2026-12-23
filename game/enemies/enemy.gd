@@ -1232,7 +1232,7 @@ const CLEAR_OUT_WINDOW_MSEC := 6000
 
 
 func _note_kill() -> void:
-	var now := Time.get_ticks_msec()
+	var now := GameClock.msec()
 	_recent_kills.append(now)
 	while not _recent_kills.is_empty() and now - _recent_kills[0] > CLEAR_OUT_WINDOW_MSEC:
 		_recent_kills.pop_front()

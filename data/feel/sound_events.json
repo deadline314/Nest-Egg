@@ -1,12 +1,13 @@
 {
- "_說明": "聲音事件：layers 每層有 sounds（變體，輪播且不連續重複）、pitch [最小,最大]、volume_db、delay；priority 越大越不會被丟棄；chain 連鎖升音（step 半音、max 最多幾次、window 秒）；duck 壓低優先級較低的其他聲音（db、time）；limit 發聲上限 {count, window}：window 秒內最多響 count 次（寫在事件上管整個事件，寫在層上只管那一層）；volume_range [最小,最大] 每次發聲的音量隨機（分貝）。遊戲內用 Sfx.play_event(&\"事件名\")。",
+ "_說明": "聲音事件：layers 每層有 sounds（變體，輪播且不連續重複）、pitch [最小,最大]、volume_db、delay；priority 越大越不會被丟棄；chain 連鎖升音（step 半音、max 最多幾次、window 秒）；duck 壓低優先級較低的其他聲音（db、time；music_db 另外讓配樂退開多少）；limit 發聲上限 {count, window}：window 秒內最多響 count 次（寫在事件上管整個事件，寫在層上只管那一層）；volume_range [最小,最大] 每次發聲的音量隨機（分貝）。遊戲內用 Sfx.play_event(&\"事件名\")。",
  "fallback_sound": "hit",
  "events": {
   "kill_enemy": {
    "priority": 9,
    "duck": {
     "db": -5,
-    "time": 0.25
+    "time": 0.25,
+    "music_db": -5
    },
    "layers": [
     {
@@ -19,12 +20,7 @@
      ],
      "volume_db": -3
     }
-   ],
-   "chain": {
-    "step": 1.0,
-    "max": 6,
-    "window": 2.0
-   }
+   ]
   },
   "impact_bullet": {
    "_說明": "子彈命中的瞬態（BG-109）：疊在材質聲上，玩家的實彈打中任何東西都有；依子彈外觀對應（data/feel/materials.json 的 impacts）",
@@ -103,7 +99,8 @@
    "priority": 7,
    "duck": {
     "db": -4,
-    "time": 0.15
+    "time": 0.15,
+    "music_db": -5
    },
    "layers": [
     {
@@ -431,7 +428,7 @@
    ]
   },
   "hit_weak": {
-   "_說明": "打中弱點：明亮的不和諧泛音，頻段高於所有命中聲",
+   "_說明": "打中弱點：短而脆的骨裂，疊在命中聲上",
    "priority": 7,
    "limit": {
     "count": 2,

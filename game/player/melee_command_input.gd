@@ -65,4 +65,4 @@ func clear() -> void:
 ## Real monotonic time keeps commands expiring during local hitstop and pause.
 ## A deterministic input fixture may override the clock without changing expiry rules.
 func _now_msec() -> int:
-	return Time.get_ticks_msec()
+	return GameClock.msec()

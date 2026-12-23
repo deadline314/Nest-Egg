@@ -899,12 +899,18 @@ func act_zone(params: Dictionary) -> void:
 	await arena.build(StringName(_text(params, "zone", "neutral")), true)
 	if not await _wait(1.0):
 		return
+	if params.has("level"):
+		Music.enter_level(StringName(_text(params, "level", "")))
 	match _text(params, "state", "calm"):
 		"combat":
 			for i in 3:
 				arena.spawn_enemy("grunt", 5.0 + float(i) * 1.5)
 		"boss":
 			EventBus.boss_started.emit("實驗室頭目", 100)
+			for i in int(params.get("phase", 1)) - 1:
+				if not await _wait(3.0):
+					return
+				Feel.play(Music.PHASE_EVENT)
 		"safe":
 			_place_booth()
 		"death":

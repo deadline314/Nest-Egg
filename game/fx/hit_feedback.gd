@@ -183,7 +183,7 @@ static func _spend(wanted: int) -> int:
 		return 0
 	var budget: Dictionary = _data.get("budget", {})
 	var capacity := float(budget.get("capacity", 60))
-	var now := Time.get_ticks_msec()
+	var now := GameClock.msec()
 	if _tokens < 0.0:
 		_tokens = capacity
 	else:

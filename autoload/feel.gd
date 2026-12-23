@@ -4,6 +4,9 @@ extends Node
 ## ctx 可帶：targets（局部頓幀要凍結的節點）、freeze（覆寫凍結秒數）、scale（整體倍率）。
 ## 資料缺漏或損毀時記錄「檔案、事件、欄位」並略過該項，不會崩潰。
 
+## 播了一個回饋事件（音樂用它知道頭目換階段）。
+signal played(event_id: StringName)
+
 const PATH := "res://data/feel/events.json"
 ## 舊的震動「強度」換成像素的係數（強度 1 = 0.8 px）。
 const STRENGTH_TO_PX := 0.8
@@ -128,6 +131,7 @@ func play(id: StringName, ctx: Dictionary = {}) -> void:
 	var scale := float(ctx.get("scale", 1.0))
 	_count("events")
 	record("回饋", String(id))
+	played.emit(id)
 	if FeelRecord.active != null:
 		var payload: Dictionary = {}
 		if ctx.has("dir"):

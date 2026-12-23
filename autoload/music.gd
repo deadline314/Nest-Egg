@@ -5,6 +5,9 @@ extends Node
 ## 某個狀態的值可以是一個 cue 或一串 cue：一串時每次進入該狀態輪流使用（戰鬥曲不會每次都一樣）。
 ## 安全：玩家在電話亭或場景人物旁（沒有戰鬥時）播安靜的曲子。
 ## 戰鬥：玩家附近有進入戰鬥的敵人就切過去，附近都沒有之後再過一陣子才退回，避免來回跳。
+## 頭目換階段：boss_2、boss_3…是各階段的 cue，沒寫就沿用前一階段；換階段由 Feel 的 boss_phase_shift 事件通知。
+## 拍點：曲目寫了 bpm（與 downbeat 第一個重拍的秒數）時，換曲等到目前這首的下一拍，新曲從小節開頭接上。
+## 同一首歌的不同強度：曲目寫相同的 song，互換時沿用播放位置，只換強度。
 ## 暫停與背包開啟時音樂變悶且變小，過場動畫時壓低；曲目遺失或格式錯誤時記錄具體位置並維持靜音，不崩潰。
 
 ## 換到一首曲目開始播放時送出（曲目 id）；實驗室用它記錄「這個情境實際播了哪首曲子」。
@@ -13,7 +16,7 @@ signal track_started(track_id: StringName)
 const PATH := "res://data/audio/music.json"
 const BUS := &"Music"
 const TAG := "Music"
-const STATES: PackedStringArray = ["calm", "safe", "combat", "boss"]
+const STATES: PackedStringArray = ["calm", "safe", "combat", "boss", "boss_2", "boss_3"]
 const SCREENS: PackedStringArray = ["menu", "victory", "death"]
 ## 戰鬥偵測：每隔多久檢查一次、敵人離玩家多近算數、都沒有敵人後多久才退回平靜（秒）。
 const COMBAT_CHECK_INTERVAL := 0.25
@@ -26,6 +29,11 @@ const PAUSE_DUCK_DB := -6.0
 const CINEMATIC_DUCK_DB := -8.0
 const FILTER_RATE_HZ := 40000.0
 const DUCK_RATE_DB := 24.0
+## 命中與爆炸讓開之後，回到原音量的速度（dB／秒），以及最多讓開多少。
+const HIT_DUCK_RELEASE_DB := 16.0
+const HIT_DUCK_FLOOR_DB := -8.0
+const BEATS_PER_BAR := 4
+const PHASE_EVENT := &"boss_phase_shift"
 const FILTERED_BUSES: Array[StringName] = [&"Music", &"Ambience"]
 const SILENCE_GROUP := &"cutscene_music_silence"
 
@@ -42,6 +50,7 @@ var _level_id: StringName = &""
 var _zone_id: StringName = &""
 var _state: StringName = &"calm"
 var _boss := false
+var _boss_phase := 1
 var _cue: StringName = &""
 var _positions: Dictionary = {}
 var _check_left := 0.0
@@ -50,6 +59,9 @@ var _rotation: Dictionary = {}  # 一串 cue 的鍵 -> 上次用到第幾個
 var _safe_sources: Dictionary = {}  # 正在安全區內的來源（instance id -> true）
 var _cutoff := OPEN_CUTOFF_HZ
 var _duck_db := 0.0
+var _hit_duck_db := 0.0
+var _hit_duck_until_msec := 0
+var _pending: Dictionary = {}  # 等下一拍才開始的曲目；空的＝沒有在等
 var _filters: Dictionary = {}  # 匯流排 -> [低通效果, 增益效果]
 var _data_path := PATH
 
@@ -63,6 +75,7 @@ func _ready() -> void:
 	EventBus.zone_changed.connect(_on_zone_changed)
 	EventBus.boss_started.connect(_on_boss_started)
 	EventBus.boss_defeated.connect(_on_boss_defeated)
+	Feel.played.connect(_on_feel_played)
 	EventBus.player_died.connect(_on_player_died)
 
 
@@ -102,6 +115,7 @@ func enter_level(level_id: StringName) -> void:
 	_zone_id = &""
 	_state = &"calm"
 	_boss = false
+	_boss_phase = 1
 	_no_enemy_time = 0.0
 	_refresh_level_cue()
 
@@ -114,12 +128,14 @@ func leave_level() -> void:
 	_zone_id = &""
 	_remember_position()
 	_cue = &""
+	_pending = {}
 	_player.stop(1.0)
 
 
 func stop(fade := 1.0) -> void:
 	_context = Context.NONE
 	_cue = &""
+	_pending = {}
 	_player.stop(fade)
 
 
@@ -151,7 +167,11 @@ func play_cue(cue_id: StringName, force := false) -> bool:
 ## 這個關卡、區段、狀態該播哪個 cue；找不到回傳空字串。值是一串 cue 時 advance 為 true 才換下一個（進入狀態時用），否則維持上次的。
 func resolve_cue(level_id: StringName, zone_id: StringName, state: StringName, advance := false) -> StringName:
 	var order: Array[StringName] = [state]
-	if state == &"boss":
+	if String(state).begins_with("boss"):
+		for phase in range(int(String(state).trim_prefix("boss_")) - 1, 1, -1):
+			order.append(StringName("boss_%d" % phase))
+		if state != &"boss":
+			order.append(&"boss")
 		order.append(&"combat")
 	if state != &"calm":
 		order.append(&"calm")
@@ -223,7 +243,11 @@ func _play_screen(screen: StringName) -> void:
 
 func _refresh_level_cue(advance := false) -> void:
 	if _context == Context.LEVEL:
-		_switch_to(resolve_cue(_level_id, _zone_id, &"boss" if _boss else _state, advance))
+		_switch_to(resolve_cue(_level_id, _zone_id, _boss_state() if _boss else _state, advance))
+
+
+func _boss_state() -> StringName:
+	return &"boss" if _boss_phase <= 1 else StringName("boss_%d" % _boss_phase)
 
 
 ## 換到某個 cue。空字串 = 淡出成靜音。回傳是否真的換了。
@@ -235,6 +259,7 @@ func _switch_to(cue_id: StringName, force := false) -> bool:
 		if _cue != &"":
 			_remember_position()
 			_cue = &""
+			_pending = {}
 			_player.stop(1.5)
 		return false
 	if cue_id == _cue and _player.is_playing() and not force:
@@ -249,20 +274,72 @@ func _switch_to(cue_id: StringName, force := false) -> bool:
 	if stream == null:
 		return false
 	_remember_position()
+	var current := _track_playing()
 	var loop := bool(track.get("loop", true))
 	var start := float(_positions.get(String(cue_id), 0.0)) if loop else 0.0
 	if start >= stream.get_length() - 1.0:
 		start = 0.0
+	var same_song: bool = str(track.get("song", "")) != "" and track.get("song") == current.get("song")
+	if same_song:
+		start = fposmod(_player.playback_position(), stream.get_length())
+	elif float(track.get("bpm", 0.0)) > 0.0:
+		start = bar_start(track, start)
 	_cue = cue_id
-	var started := _player.play(stream, float(def.get("volume_db", 0.0)) + float(track.get("volume_db", 0.0)),
-			float(def.get("fade_in", 1.5)), float(def.get("fade_out", 1.5)), loop, start)
+	_pending = {"stream": stream, "track": track_id, "loop": loop, "start": start,
+			"volume_db": float(def.get("volume_db", 0.0)) + float(track.get("volume_db", 0.0)),
+			"fade_in": float(def.get("fade_in", 1.5)), "fade_out": float(def.get("fade_out", 1.5)), "beat": -1}
+	if not same_song and float(track.get("bpm", 0.0)) > 0.0 and float(current.get("bpm", 0.0)) > 0.0:
+		_pending["beat"] = beat_index(current, _player.playback_position())
+		_pending["clock"] = current
+		return true
+	return _start_pending(0.0)
+
+
+## 開始播等著的曲目；late 是已經超過拍點的秒數，新曲從同樣晚的位置接上，拍子才對得齊。
+func _start_pending(late: float) -> bool:
+	var next := _pending
+	_pending = {}
+	var started := _player.play(next["stream"], next["volume_db"], next["fade_in"], next["fade_out"], next["loop"], float(next["start"]) + late)
 	if started:
-		track_started.emit(track_id)
+		track_started.emit(next["track"])
 	return started
 
 
+func _update_pending() -> void:
+	if _pending.is_empty():
+		return
+	var position := _player.playback_position()
+	var beat := beat_index(_pending["clock"], position)
+	if beat == int(_pending["beat"]) and _player.is_playing():
+		return
+	_start_pending(clampf(position - beat_time(_pending["clock"], beat), 0.0, 0.1) if _player.is_playing() else 0.0)
+
+
+## 正在播的曲目定義；沒有在播，或正在等下一拍時，回傳真正發聲的那一首。
+func _track_playing() -> Dictionary:
+	if not _player.is_playing():
+		return {}
+	if not _pending.is_empty():
+		return _pending["clock"]
+	return track_def(StringName(str(cue_def(_cue).get("track", ""))))
+
+
+static func beat_index(track: Dictionary, position: float) -> int:
+	return floori((position - float(track.get("downbeat", 0.0))) * float(track.get("bpm", 0.0)) / 60.0 + 0.0001)
+
+
+static func beat_time(track: Dictionary, beat: int) -> float:
+	return float(track.get("downbeat", 0.0)) + beat * 60.0 / maxf(1.0, float(track.get("bpm", 0.0)))
+
+
+## position 所在小節的開頭（秒）。
+static func bar_start(track: Dictionary, position: float) -> float:
+	var beat := beat_index(track, position)
+	return maxf(0.0, beat_time(track, beat - posmod(beat, BEATS_PER_BAR)))
+
+
 func _remember_position() -> void:
-	if _cue != &"" and _player.is_playing() and bool(track_def(StringName(str(cue_def(_cue).get("track", "")))).get("loop", true)):
+	if _cue != &"" and _pending.is_empty() and _player.is_playing() and bool(track_def(StringName(str(cue_def(_cue).get("track", "")))).get("loop", true)):
 		_positions[String(_cue)] = _player.playback_position()
 
 
@@ -291,7 +368,15 @@ func _on_zone_changed(zone_id: StringName) -> void:
 func _on_boss_started(_name: String, _max_health: int) -> void:
 	if _context == Context.LEVEL:
 		_boss = true
+		_boss_phase = 1
 		_refresh_level_cue(true)
+
+
+## 頭目換階段：換到那一階段的曲子（沒寫的階段沿用前一首）。
+func _on_feel_played(event_id: StringName) -> void:
+	if event_id == PHASE_EVENT and _boss and _context == Context.LEVEL:
+		_boss_phase += 1
+		_refresh_level_cue()
 
 
 func _on_boss_defeated() -> void:
@@ -313,6 +398,7 @@ func _on_player_died(_cause: StringName) -> void:
 
 func _process(delta: float) -> void:
 	_update_filters(delta)
+	_update_pending()
 	if _context != Context.LEVEL or _boss:
 		return
 	_check_left -= delta
@@ -389,6 +475,8 @@ func _update_filters(delta: float) -> void:
 	var duck_goal := (PAUSE_DUCK_DB if paused else 0.0) + (CINEMATIC_DUCK_DB if Story.is_cinematic_active() else 0.0)
 	_cutoff = move_toward(_cutoff, cutoff_goal, FILTER_RATE_HZ * delta)
 	_duck_db = move_toward(_duck_db, duck_goal, DUCK_RATE_DB * delta)
+	if _hit_duck_db < 0.0 and GameClock.msec() >= _hit_duck_until_msec:
+		_hit_duck_db = move_toward(_hit_duck_db, 0.0, HIT_DUCK_RELEASE_DB * delta)
 	var silence := get_tree().has_group(SILENCE_GROUP)
 	for bus: StringName in _filters:
 		var pair: Array = _filters[bus]
@@ -397,11 +485,17 @@ func _update_filters(delta: float) -> void:
 		if silence and bus == BUS:
 			gain.volume_linear = 0.0
 		else:
-			gain.volume_db = _duck_db
+			gain.volume_db = _duck_db + (_hit_duck_db if bus == BUS else 0.0)
+
+
+## 命中與爆炸時讓開：立刻降 db（負值），維持 time 秒後平滑回復；同時有好幾個時取最深的。
+func duck(db: float, time: float) -> void:
+	_hit_duck_db = clampf(minf(_hit_duck_db, db), HIT_DUCK_FLOOR_DB, 0.0)
+	_hit_duck_until_msec = maxi(_hit_duck_until_msec, GameClock.msec() + int(time * 1000.0))
 
 
 func filter_state() -> Dictionary:
-	return {"cutoff_hz": _cutoff, "duck_db": _duck_db}
+	return {"cutoff_hz": _cutoff, "duck_db": _duck_db, "hit_duck_db": _hit_duck_db}
 
 
 # ---------------------------------------------------------------------------
@@ -422,6 +516,8 @@ func validate(path := "") -> PackedStringArray:
 			errors.append("%s 的曲目「%s」找不到檔案：%s" % [where, id, file])
 		elif not (load(file) is AudioStream):
 			errors.append("%s 的曲目「%s」不是音訊檔：%s" % [where, id, file])
+		if float((track as Dictionary).get("bpm", 0.0)) < 0.0 or float((track as Dictionary).get("downbeat", 0.0)) < 0.0:
+			errors.append("%s 的曲目「%s」的 bpm、downbeat 不能是負的" % [where, id])
 	for id: String in _cues.keys():
 		var cue: Variant = _cues[id]
 		if typeof(cue) != TYPE_DICTIONARY:

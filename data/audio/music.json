@@ -1,27 +1,27 @@
 {
- "_說明": "背景音樂。tracks：曲目（file 是 res://audio 的檔案，volume_db 微調，loop 為 false 代表只播一次的短音樂，pack 對應 assets_src/audio/LICENSES.json）。cues：曲目加淡入淡出秒數（fade_in、fade_out）與音量。map：screens（menu、victory、death）指定畫面的 cue；levels／zones 以關卡 id／光影設定 id 為鍵，各自可寫 calm（平靜）、safe（安全區）、combat（戰鬥）、boss（頭目）；狀態的值可以是一個 cue 或一串 cue（一串時每次進入該狀態輪流使用）；default 是都沒寫時的預設。找不到某狀態時，頭目退回戰鬥、戰鬥與安全退回平靜。曲目由 tools/audio/build_audio.py 依 assets_src/audio/pipeline.json 加工（響度統一 -18 LUFS）。",
+ "_說明": "背景音樂。tracks：曲目（file 是 res://audio 的檔案，volume_db 微調，loop 為 false 代表只播一次的短音樂，pack 對應 assets_src/audio/LICENSES.json；bpm 與 downbeat（第一個重拍的秒數）寫了就在拍點上換曲；song 相同的曲目是同一首的不同強度，互換時沿用播放位置）。cues：曲目加淡入淡出秒數（fade_in、fade_out）與音量。map：screens（menu、victory、death）指定畫面的 cue；levels／zones 以關卡 id／光影設定 id 為鍵，各自可寫 calm（平靜）、safe（安全區）、combat（戰鬥）、boss（頭目）、boss_2／boss_3（頭目第二、三階段，沒寫就沿用前一階段）；狀態的值可以是一個 cue 或一串 cue（一串時每次進入該狀態輪流使用）；default 是都沒寫時的預設。找不到某狀態時，頭目退回戰鬥、戰鬥與安全退回平靜。曲目由 tools/audio/build_audio.py 依 assets_src/audio/pipeline.json 加工（響度統一 -18 LUFS）。",
  "tracks": {
   "menu_dark": {
    "file": "res://audio/music/menu_dark.ogg",
-   "title": "Internal Reflection",
-   "pack": "section31_internal-reflection"
+   "title": "Pondering the Cosmos",
+   "pack": "ruskerdax_pondering-the-cosmos"
   },
   "victory_sting": {
    "file": "res://audio/music/victory_sting.ogg",
-   "title": "Since 2 A.M.",
-   "pack": "tad_since-2-a-m",
+   "title": "Pondering the Cosmos",
+   "pack": "ruskerdax_pondering-the-cosmos",
    "loop": false
   },
   "death_sting": {
    "file": "res://audio/music/death_sting.ogg",
-   "title": "Cyber March",
-   "pack": "iamoneabe_cyber-march",
+   "title": "The Creep",
+   "pack": "ruskerdax_the-creep",
    "loop": false
   },
   "calm_rooftop": {
    "file": "res://audio/music/calm_rooftop.ogg",
-   "title": "Soul Release",
-   "pack": "ruskerdax_soul-release"
+   "title": "The World Fell Silent",
+   "pack": "tsorthan-grove_the-world-fell-silent"
   },
   "calm_market": {
    "file": "res://audio/music/calm_market.ogg",
@@ -55,8 +55,8 @@
   },
   "calm_residential": {
    "file": "res://audio/music/calm_residential.ogg",
-   "title": "The underground has been sealed",
-   "pack": "fupi_the-underground-has-been-sealed"
+   "title": "k-opal-7451",
+   "pack": "cinameng_k-opal-7451"
   },
   "calm_power_room": {
    "file": "res://audio/music/calm_power_room.ogg",
@@ -75,13 +75,15 @@
   },
   "safe_booth": {
    "file": "res://audio/music/safe_booth.ogg",
-   "title": "Snowfall",
-   "pack": "kistol_snowfall"
+   "title": "LP-DAAC",
+   "pack": "cinameng_lp-daac"
   },
   "safe_clinic": {
    "file": "res://audio/music/safe_clinic.ogg",
-   "title": "Catmint",
-   "pack": "kistol_catmint"
+   "title": "Access",
+   "pack": "cinameng_access",
+   "bpm": 104,
+   "downbeat": 0.0
   },
   "safe_pawnshop": {
    "file": "res://audio/music/safe_pawnshop.ogg",
@@ -90,28 +92,131 @@
   },
   "combat_alleys": {
    "file": "res://audio/music/combat_alleys.ogg",
-   "title": "Trance Boss Battle",
-   "pack": "mintodog_trance-boss-battle"
+   "title": "Savage Ambush",
+   "pack": "ruskerdax_savage-ambush",
+   "bpm": 104,
+   "downbeat": 0.0
   },
   "combat_dungeon": {
    "file": "res://audio/music/combat_dungeon.ogg",
-   "title": "Final Stand",
-   "pack": "draymadev_final-stand-0"
+   "title": "Brute Force",
+   "pack": "vitalezzz_brute-force",
+   "bpm": 110,
+   "downbeat": 0.0
   },
   "combat_robotic": {
    "file": "res://audio/music/combat_robotic.ogg",
-   "title": "Final Stand",
-   "pack": "draymadev_final-stand-0"
+   "title": "Omen",
+   "pack": "ruskerdax_omen",
+   "bpm": 100,
+   "downbeat": 0.0,
+   "song": "omen"
   },
   "boss_warden": {
    "file": "res://audio/music/boss_warden.ogg",
-   "title": "The Fire Dragon",
-   "pack": "oga_the-fire-dragon"
+   "title": "Hunter-class Lifeform",
+   "pack": "vitalezzz_hunter-class-lifeform",
+   "bpm": 129,
+   "downbeat": 0.0
   },
   "boss_reclaimer": {
    "file": "res://audio/music/boss_reclaimer.ogg",
-   "title": "Predynastic Dawn",
-   "pack": "oga_predynastic-dawn"
+   "title": "Neural Malfunction",
+   "pack": "vitalezzz_neural-malfunction",
+   "bpm": 113,
+   "downbeat": 0.0
+  },
+  "calm_warehouse": {
+   "file": "res://audio/music/calm_warehouse.ogg",
+   "title": "Omen",
+   "pack": "ruskerdax_omen",
+   "bpm": 100,
+   "downbeat": 0.0,
+   "song": "omen"
+  },
+  "boss_watchdog": {
+   "file": "res://audio/music/boss_watchdog.ogg",
+   "title": "The Hunt",
+   "pack": "sudocolon_the-hunt",
+   "bpm": 90,
+   "downbeat": 0.0
+  },
+  "boss_watchdog_2": {
+   "file": "res://audio/music/boss_watchdog_2.ogg",
+   "title": "The Hunt",
+   "pack": "sudocolon_the-hunt",
+   "bpm": 90,
+   "downbeat": 0.0
+  },
+  "boss_yong": {
+   "file": "res://audio/music/boss_yong.ogg",
+   "title": "The 9th Circle",
+   "pack": "joth_the-9th-circle",
+   "bpm": 90,
+   "downbeat": 0.0
+  },
+  "boss_yong_2": {
+   "file": "res://audio/music/boss_yong_2.ogg",
+   "title": "The 9th Circle",
+   "pack": "joth_the-9th-circle",
+   "bpm": 90,
+   "downbeat": 0.0
+  },
+  "boss_janus": {
+   "file": "res://audio/music/boss_janus.ogg",
+   "title": "SZ Evil",
+   "pack": "fupi_sz-evil",
+   "bpm": 110,
+   "downbeat": 0.0
+  },
+  "boss_janus_2": {
+   "file": "res://audio/music/boss_janus_2.ogg",
+   "title": "SZ Evil",
+   "pack": "fupi_sz-evil",
+   "bpm": 110,
+   "downbeat": 0.0
+  },
+  "boss_atropos": {
+   "file": "res://audio/music/boss_atropos.ogg",
+   "title": "T & T Free Cyberpunk Pack 2",
+   "pack": "tricksntraps_t-t-free-cyberpunk-pack-2",
+   "bpm": 129,
+   "downbeat": 0.0
+  },
+  "boss_atropos_2": {
+   "file": "res://audio/music/boss_atropos_2.ogg",
+   "title": "T & T Free Cyberpunk Pack 2",
+   "pack": "tricksntraps_t-t-free-cyberpunk-pack-2",
+   "bpm": 129,
+   "downbeat": 0.0
+  },
+  "boss_thorn": {
+   "file": "res://audio/music/boss_thorn.ogg",
+   "title": "Apparatus Overlord",
+   "pack": "vitalezzz_apparatus-overlord",
+   "bpm": 90,
+   "downbeat": 0.0
+  },
+  "boss_thorn_2": {
+   "file": "res://audio/music/boss_thorn_2.ogg",
+   "title": "Apparatus Overlord",
+   "pack": "vitalezzz_apparatus-overlord",
+   "bpm": 90,
+   "downbeat": 0.0
+  },
+  "boss_reclaimer_2": {
+   "file": "res://audio/music/boss_reclaimer_2.ogg",
+   "title": "Neural Malfunction",
+   "pack": "vitalezzz_neural-malfunction",
+   "bpm": 113,
+   "downbeat": 0.0
+  },
+  "boss_warden_2": {
+   "file": "res://audio/music/boss_warden_2.ogg",
+   "title": "Hunter-class Lifeform",
+   "pack": "vitalezzz_hunter-class-lifeform",
+   "bpm": 129,
+   "downbeat": 0.0
   }
  },
  "cues": {
@@ -220,32 +325,110 @@
   "combat_alleys": {
    "track": "combat_alleys",
    "volume_db": 0.0,
-   "fade_in": 1.2,
+   "fade_in": 0.15,
    "fade_out": 2.0
   },
   "combat_dungeon": {
    "track": "combat_dungeon",
    "volume_db": 0.0,
-   "fade_in": 1.2,
+   "fade_in": 0.15,
    "fade_out": 2.0
   },
   "combat_robotic": {
    "track": "combat_robotic",
    "volume_db": 0.0,
-   "fade_in": 1.2,
+   "fade_in": 0.15,
    "fade_out": 2.0
   },
   "boss_warden": {
    "track": "boss_warden",
-   "volume_db": 0.0,
-   "fade_in": 0.8,
-   "fade_out": 1.5
+   "volume_db": 0.5,
+   "fade_in": 0.08,
+   "fade_out": 0.8
   },
   "boss_reclaimer": {
    "track": "boss_reclaimer",
-   "volume_db": 0.0,
-   "fade_in": 0.8,
-   "fade_out": 1.5
+   "volume_db": 0.5,
+   "fade_in": 0.08,
+   "fade_out": 0.8
+  },
+  "boss_watchdog": {
+   "track": "boss_watchdog",
+   "volume_db": 0.5,
+   "fade_in": 0.08,
+   "fade_out": 0.8
+  },
+  "boss_watchdog_2": {
+   "track": "boss_watchdog_2",
+   "volume_db": 2.0,
+   "fade_in": 0.05,
+   "fade_out": 0.4
+  },
+  "boss_yong": {
+   "track": "boss_yong",
+   "volume_db": 0.5,
+   "fade_in": 0.08,
+   "fade_out": 0.8
+  },
+  "boss_yong_2": {
+   "track": "boss_yong_2",
+   "volume_db": 2.0,
+   "fade_in": 0.05,
+   "fade_out": 0.4
+  },
+  "boss_janus": {
+   "track": "boss_janus",
+   "volume_db": 0.5,
+   "fade_in": 0.08,
+   "fade_out": 0.8
+  },
+  "boss_janus_2": {
+   "track": "boss_janus_2",
+   "volume_db": 2.0,
+   "fade_in": 0.05,
+   "fade_out": 0.4
+  },
+  "boss_atropos": {
+   "track": "boss_atropos",
+   "volume_db": 0.5,
+   "fade_in": 0.08,
+   "fade_out": 0.8
+  },
+  "boss_atropos_2": {
+   "track": "boss_atropos_2",
+   "volume_db": 2.0,
+   "fade_in": 0.05,
+   "fade_out": 0.4
+  },
+  "boss_thorn": {
+   "track": "boss_thorn",
+   "volume_db": 0.5,
+   "fade_in": 0.08,
+   "fade_out": 0.8
+  },
+  "boss_thorn_2": {
+   "track": "boss_thorn_2",
+   "volume_db": 2.0,
+   "fade_in": 0.05,
+   "fade_out": 0.4
+  },
+  "boss_reclaimer_2": {
+   "track": "boss_reclaimer_2",
+   "volume_db": 2.0,
+   "fade_in": 0.05,
+   "fade_out": 0.4
+  },
+  "boss_warden_2": {
+   "track": "boss_warden_2",
+   "volume_db": 2.0,
+   "fade_in": 0.05,
+   "fade_out": 0.4
+  },
+  "calm_warehouse": {
+   "track": "calm_warehouse",
+   "volume_db": -3.0,
+   "fade_in": 2.0,
+   "fade_out": 0.6
   }
  },
  "map": {
@@ -262,11 +445,13 @@
     "combat_dungeon",
     "combat_robotic"
    ],
-   "boss": "boss_warden"
+   "boss": "boss_warden",
+   "boss_2": "boss_warden_2"
   },
   "levels": {
    "level_02": {
-    "boss": "boss_reclaimer"
+    "boss": "boss_reclaimer",
+    "boss_2": "boss_reclaimer_2"
    },
    "ch1_pawnshop": {
     "calm": "safe_pawnshop",
@@ -285,12 +470,15 @@
     "safe": "safe_booth"
    },
    "ch1_warehouse": {
-    "calm": "calm_freight",
-    "boss": "boss_warden"
+    "calm": "calm_warehouse",
+    "boss": "boss_watchdog",
+    "boss_2": "boss_watchdog_2",
+    "combat": "combat_robotic"
    },
    "ch1_vault": {
     "calm": "calm_freight",
-    "boss": "boss_warden"
+    "boss": "boss_watchdog",
+    "boss_2": "boss_watchdog_2"
    },
    "ch1_lounge": {
     "calm": "safe_clinic",
@@ -323,13 +511,17 @@
     "safe": "safe_pawnshop"
    },
    "ch2_loading": {
-    "calm": "calm_freight"
+    "calm": "calm_warehouse",
+    "combat": "combat_robotic"
    },
    "ch2_ledger_front": {
-    "calm": "calm_freight"
+    "calm": "calm_warehouse",
+    "combat": "combat_robotic"
    },
    "ch2_ledger_office": {
-    "calm": "calm_freight"
+    "calm": "calm_freight",
+    "boss": "boss_yong",
+    "boss_2": "boss_yong_2"
    },
    "ch2_lounge_front": {
     "calm": "safe_clinic",
@@ -353,7 +545,9 @@
     "safe": "safe_clinic"
    },
    "ch3_gate_hall": {
-    "calm": "calm_facility"
+    "calm": "calm_facility",
+    "boss": "boss_janus",
+    "boss_2": "boss_janus_2"
    },
    "ch3_glass_edge": {
     "calm": "calm_residential",
@@ -365,6 +559,20 @@
    },
    "ch3_office_hall": {
     "calm": "calm_facility"
+   },
+   "ch4_factory_cleaning": {
+    "boss": "boss_atropos",
+    "boss_2": "boss_atropos_2",
+    "calm": "calm_warehouse",
+    "combat": "combat_robotic"
+   },
+   "ch6_broadcast_roof": {
+    "boss": "boss_thorn",
+    "boss_2": "boss_thorn_2"
+   },
+   "level_01": {
+    "boss": "boss_warden",
+    "boss_2": "boss_warden_2"
    }
   },
   "zones": {
@@ -418,11 +626,13 @@
    },
    "hangar": {
     "calm": "calm_hangar",
-    "boss": "boss_warden"
+    "boss": "boss_warden",
+    "boss_2": "boss_warden_2"
    },
    "reclaimer_arena": {
     "calm": "calm_arena",
-    "boss": "boss_reclaimer"
+    "boss": "boss_reclaimer",
+    "boss_2": "boss_reclaimer_2"
    },
    "clinic_ward": {
     "calm": "safe_clinic",

@@ -426,17 +426,21 @@
    "files": [
     "enemy_guard_block_01.ogg",
     "enemy_guard_block_02.ogg",
-    "enemy_guard_block_03.ogg"
+    "enemy_guard_block_03.ogg",
+    "enemy_guard_block_04.ogg"
    ],
    "assets": [
     "IMP-0914",
-    "IMP-0546",
+    "IMP-0437",
     "IMP-0915",
-    "IMP-0547",
+    "IMP-0439",
     "IMP-0916",
-    "IMP-0544"
+    "IMP-0441",
+    "IMP-0917",
+    "IMP-0247",
+    "IMP-0550"
    ],
-   "match_db": -1.0
+   "match_db": -2.0
   },
   "enemy_shield_absorb": {
    "files": [
@@ -527,9 +531,12 @@
     "finisher_01.ogg"
    ],
    "assets": [
-    "IMP-0406"
+    "MLE-0234",
+    "IMP-0526",
+    "MLE-0278",
+    "IMP-0477"
    ],
-   "match_db": 2.0
+   "match_db": -2.6
   },
   "flame": {
    "files": [
@@ -597,9 +604,12 @@
    ],
    "assets": [
     "IMP-0950",
-    "IMP-0951"
+    "IMP-0121",
+    "IMP-0951",
+    "IMP-0119",
+    "IMP-0459"
    ],
-   "match_db": 0.5
+   "match_db": -3.5
   },
   "hit": {
    "files": [
@@ -620,12 +630,13 @@
    ],
    "assets": [
     "IMP-0904",
+    "IMP-0461",
     "IMP-0905",
     "IMP-0906",
     "IMP-0907",
     "IMP-0908"
    ],
-   "match_db": 1.2
+   "match_db": -0.3
   },
   "hit_laser": {
    "files": [
@@ -674,10 +685,12 @@
    ],
    "assets": [
     "IMP-0927",
+    "IMP-0493",
     "IMP-0928",
+    "IMP-0489",
     "IMP-0929"
    ],
-   "match_db": -1.0
+   "match_db": -3.7
   },
   "hurt": {
    "files": [
@@ -744,11 +757,15 @@
    ],
    "assets": [
     "MEC-0698",
+    "IMP-0255",
+    "MEC-0091",
     "MEC-0699",
+    "IMP-0252",
     "MEC-0700",
+    "IMP-0247",
     "MEC-0701"
    ],
-   "match_db": 0.5
+   "match_db": -0.0
   },
   "ignite": {
    "files": [
@@ -786,11 +803,15 @@
    ],
    "assets": [
     "IMP-0930",
+    "IMP-0493",
     "IMP-0931",
+    "IMP-0485",
     "IMP-0932",
-    "IMP-0933"
+    "IMP-0486",
+    "IMP-0933",
+    "IMP-0491"
    ],
-   "match_db": 0.3
+   "match_db": -2.1
   },
   "lamp_buzz": {
    "files": [
@@ -894,17 +915,15 @@
    ],
    "assets": [
     "IMP-0914",
-    "VOX-0071",
+    "IMP-0455",
     "IMP-0915",
-    "VOX-0084",
+    "IMP-0461",
     "IMP-0916",
-    "VOX-0059",
+    "IMP-0459",
     "IMP-0917",
-    "VOX-0077",
-    "IMP-0918",
-    "VOX-0090"
+    "IMP-0918"
    ],
-   "match_db": -0.2
+   "match_db": -3.4
   },
   "mat_concrete": {
    "files": [
@@ -961,26 +980,30 @@
    ],
    "assets": [
     "IMP-0909",
-    "VOX-0070",
+    "IMP-0526",
     "IMP-0910",
-    "VOX-0082",
+    "IMP-0894",
     "IMP-0911",
-    "VOX-0087",
     "IMP-0912",
-    "VOX-0095",
-    "IMP-0913",
-    "VOX-0097"
+    "IMP-0548",
+    "IMP-0913"
    ],
-   "match_db": 1.0
+   "match_db": -0.3
   },
   "mat_generic": {
    "files": [
-    "mat_generic_01.ogg"
+    "mat_generic_01.ogg",
+    "mat_generic_02.ogg",
+    "mat_generic_03.ogg"
    ],
    "assets": [
-    "IMP-0179"
+    "IMP-0160",
+    "IMP-0455",
+    "IMP-0159",
+    "IMP-0461",
+    "IMP-0469"
    ],
-   "match_db": 1.4
+   "match_db": -0.8
   },
   "mat_glass": {
    "files": [
@@ -1006,18 +1029,18 @@
     "mat_metal_05.ogg"
    ],
    "assets": [
+    "IMP-0255",
     "IMP-0919",
-    "IMP-0543",
+    "IMP-0250",
     "IMP-0920",
-    "IMP-0544",
+    "IMP-0247",
     "IMP-0921",
-    "IMP-0545",
+    "IMP-0252",
     "IMP-0922",
-    "IMP-0546",
-    "IMP-0923",
-    "IMP-0547"
+    "IMP-0439",
+    "IMP-0923"
    ],
-   "match_db": -2.7
+   "match_db": -0.2
   },
   "mat_water": {
    "files": [
@@ -1066,23 +1089,35 @@
   },
   "melee_blade_hit": {
    "files": [
-    "melee_blade_hit_01.ogg"
+    "melee_blade_hit_01.ogg",
+    "melee_blade_hit_02.ogg",
+    "melee_blade_hit_03.ogg"
    ],
    "assets": [
-    "MLE-0011",
-    "AMB-0123"
+    "IMP-0526",
+    "MLE-0221",
+    "AMB-0123",
+    "IMP-0548",
+    "MLE-0234",
+    "AMB-0124"
    ],
-   "match_db": -3.3
+   "match_db": -2.1
   },
   "melee_blade_hit_heavy": {
    "files": [
-    "melee_blade_hit_heavy_01.ogg"
+    "melee_blade_hit_heavy_01.ogg",
+    "melee_blade_hit_heavy_02.ogg",
+    "melee_blade_hit_heavy_03.ogg"
    ],
    "assets": [
-    "MLE-0012",
+    "IMP-0552",
+    "IMP-0525",
+    "AMB-0123",
+    "IMP-0551",
+    "IMP-0526",
     "AMB-0124"
    ],
-   "match_db": -1.3
+   "match_db": -4.2
   },
   "melee_blade_idle": {
    "files": [
@@ -1122,21 +1157,31 @@
   },
   "melee_dagger_hit": {
    "files": [
-    "melee_dagger_hit_01.ogg"
+    "melee_dagger_hit_01.ogg",
+    "melee_dagger_hit_02.ogg",
+    "melee_dagger_hit_03.ogg"
    ],
    "assets": [
-    "IMP-0544"
+    "MLE-0234",
+    "IMP-0547",
+    "MLE-0221"
    ],
-   "match_db": -0.5
+   "match_db": -0.6
   },
   "melee_dagger_hit_heavy": {
    "files": [
-    "melee_dagger_hit_heavy_01.ogg"
+    "melee_dagger_hit_heavy_01.ogg",
+    "melee_dagger_hit_heavy_02.ogg",
+    "melee_dagger_hit_heavy_03.ogg"
    ],
    "assets": [
-    "IMP-0543"
+    "MLE-0234",
+    "IMP-0526",
+    "IMP-0477",
+    "MLE-0221",
+    "IMP-0548"
    ],
-   "match_db": 1.0
+   "match_db": 0.0
   },
   "melee_dagger_idle": {
    "files": [
@@ -1176,21 +1221,32 @@
   },
   "melee_glaive_hit": {
    "files": [
-    "melee_glaive_hit_01.ogg"
+    "melee_glaive_hit_01.ogg",
+    "melee_glaive_hit_02.ogg",
+    "melee_glaive_hit_03.ogg"
    ],
    "assets": [
-    "ELC-0269"
+    "ELC-0791",
+    "IMP-0548",
+    "ELC-0793",
+    "IMP-0551"
    ],
-   "match_db": 3.8
+   "match_db": -1.2
   },
   "melee_glaive_hit_heavy": {
    "files": [
-    "melee_glaive_hit_heavy_01.ogg"
+    "melee_glaive_hit_heavy_01.ogg",
+    "melee_glaive_hit_heavy_02.ogg",
+    "melee_glaive_hit_heavy_03.ogg"
    ],
    "assets": [
-    "ELC-0274"
+    "ELC-0792",
+    "IMP-0552",
+    "ELC-0678",
+    "ELC-0794",
+    "IMP-0549"
    ],
-   "match_db": -1.7
+   "match_db": -2.5
   },
   "melee_glaive_idle": {
    "files": [
@@ -1230,39 +1286,65 @@
   },
   "melee_hit": {
    "files": [
-    "melee_hit_01.ogg"
+    "melee_hit_01.ogg",
+    "melee_hit_02.ogg",
+    "melee_hit_03.ogg"
    ],
    "assets": [
-    "VOX-0618"
+    "IMP-0526",
+    "MLE-0221",
+    "MLE-0234",
+    "IMP-0548"
    ],
-   "match_db": -5.6
+   "match_db": -1.0
   },
   "melee_hit_heavy": {
    "files": [
-    "melee_hit_heavy_01.ogg"
+    "melee_hit_heavy_01.ogg",
+    "melee_hit_heavy_02.ogg",
+    "melee_hit_heavy_03.ogg"
    ],
    "assets": [
-    "MLE-0229"
+    "IMP-0552",
+    "IMP-0526",
+    "IMP-0831",
+    "IMP-0551",
+    "IMP-0525",
+    "IMP-0833"
    ],
-   "match_db": -5.3
+   "match_db": -1.9
   },
   "melee_maul_hit": {
    "files": [
-    "melee_maul_hit_01.ogg"
+    "melee_maul_hit_01.ogg",
+    "melee_maul_hit_02.ogg",
+    "melee_maul_hit_03.ogg"
    ],
    "assets": [
-    "IMP-0546"
+    "IMP-0248",
+    "IMP-0551",
+    "IMP-0486",
+    "IMP-0125",
+    "IMP-0549",
+    "IMP-0491"
    ],
-   "match_db": 2.5
+   "match_db": -2.6
   },
   "melee_maul_hit_heavy": {
    "files": [
-    "melee_maul_hit_heavy_01.ogg"
+    "melee_maul_hit_heavy_01.ogg",
+    "melee_maul_hit_heavy_02.ogg",
+    "melee_maul_hit_heavy_03.ogg"
    ],
    "assets": [
-    "ITM-0117"
+    "IMP-0125",
+    "IMP-0331",
+    "IMP-0487",
+    "IMP-0248",
+    "IMP-0336",
+    "IMP-0484"
    ],
-   "match_db": -4.0
+   "match_db": -1.5
   },
   "melee_maul_idle": {
    "files": [
@@ -1331,28 +1413,41 @@
    ],
    "assets": [
     "IMP-0952",
+    "IMP-0549",
     "IMP-0953",
-    "IMP-0954"
+    "IMP-0550",
+    "IMP-0954",
+    "IMP-0551"
    ],
-   "match_db": 0.2
+   "match_db": -3.2
   },
   "melee_whip_hit": {
    "files": [
-    "melee_whip_hit_01.ogg"
+    "melee_whip_hit_01.ogg",
+    "melee_whip_hit_02.ogg",
+    "melee_whip_hit_03.ogg"
    ],
    "assets": [
-    "MLE-0109"
+    "MLE-0296",
+    "MLE-0115",
+    "MLE-0297",
+    "MLE-0114"
    ],
-   "match_db": -0.0
+   "match_db": -0.5
   },
   "melee_whip_hit_heavy": {
    "files": [
-    "melee_whip_hit_heavy_01.ogg"
+    "melee_whip_hit_heavy_01.ogg",
+    "melee_whip_hit_heavy_02.ogg",
+    "melee_whip_hit_heavy_03.ogg"
    ],
    "assets": [
-    "MLE-0112"
+    "MLE-0298",
+    "MLE-0118",
+    "IMP-0477",
+    "MLE-0296"
    ],
-   "match_db": 2.2
+   "match_db": -0.3
   },
   "melee_whip_idle": {
    "files": [
@@ -1407,10 +1502,13 @@
    ],
    "assets": [
     "IMP-0947",
+    "IMP-0439",
     "IMP-0948",
-    "IMP-0949"
+    "IMP-0437",
+    "IMP-0949",
+    "IMP-0441"
    ],
-   "match_db": -0.3
+   "match_db": -6.3
   },
   "phone_dial": {
    "files": [
@@ -1495,11 +1593,15 @@
    ],
    "assets": [
     "IMP-0943",
+    "IMP-0551",
     "IMP-0944",
+    "IMP-0548",
     "IMP-0945",
-    "IMP-0946"
+    "IMP-0552",
+    "IMP-0946",
+    "IMP-0550"
    ],
-   "match_db": -0.9
+   "match_db": -3.3
   },
   "player_hit": {
    "files": [
@@ -1511,17 +1613,16 @@
    ],
    "assets": [
     "IMP-0934",
-    "VOX-0062",
+    "IMP-0548",
     "IMP-0935",
-    "VOX-0072",
+    "IMP-0551",
     "IMP-0936",
-    "VOX-0079",
+    "IMP-0552",
     "IMP-0937",
-    "VOX-0083",
-    "IMP-0938",
-    "VOX-0091"
+    "IMP-0550",
+    "IMP-0938"
    ],
-   "match_db": -1.0
+   "match_db": -0.8
   },
   "player_hit_heavy": {
    "files": [
@@ -1531,13 +1632,14 @@
    ],
    "assets": [
     "IMP-0939",
-    "IMP-0237",
+    "IMP-0349",
+    "IMP-0541",
     "IMP-0940",
-    "IMP-0239",
+    "IMP-0336",
     "IMP-0941",
-    "IMP-0241"
+    "IMP-0364"
    ],
-   "match_db": -0.2
+   "match_db": -0.3
   },
   "power_down": {
    "files": [

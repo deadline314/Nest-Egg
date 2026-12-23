@@ -1,7 +1,9 @@
 extends GunfireScenario
 ## 戰鬥短片（NE-579、NE-580）：手槍、步槍、霰彈、近戰、液壓錘、頭目跳壓、打撈臂、纏絲、火焰兵各打一段，敵人照常行動，主角只用玩家的按鍵。
 ## 給人看的連續畫面，用引擎的 --write-movie 錄（聲音會一起寫進影片）：
-##   godot --path . --audio-driver Dummy --fixed-fps 60 --resolution 1920x1080 --write-movie <檔案>.avi res://tools/screenshot.tscn -- --out=<資料夾> --scenario=combat_reel [--place=關卡檔:欄] [--only=0,3]
+##   godot --path . --audio-driver Dummy --fixed-fps 60 --resolution 1920x1080 --write-movie <檔案>.avi res://tools/screenshot.tscn -- --out=<資料夾> --scenario=combat_reel [--place=關卡檔:欄] [--only=0,3] [--sounds=<一套聲音的絕對資料夾>] [--duel=yong,janus]
+## --duel：改成一對一，依序和這幾個敵人各打八秒（配樂介紹用）。
+## --sounds：同一段打鬥換一套受擊音與配樂來比（NE-600）。資料夾裡有 set.json：sfx 是音效 id → {volume_db, files}，music 是曲目 id → 檔名，路徑都相對於資料夾。
 
 ## 武器、敵人與站的距離（格）、主角想保持的距離（像素）、最長幾秒、打不打得死；calm 是先不開火幾秒，看得清楚敵人怎麼出招。
 const ROUNDS: Array[Dictionary] = [
@@ -10,6 +12,7 @@ const ROUNDS: Array[Dictionary] = [
 	{"weapon": "spread", "enemies": {"collector_heavy": 8.0}, "keep": 62.0, "seconds": 4.0},
 	{"weapon": "melee_blade", "enemies": {"grunt": 6.0, "slasher": 10.0}, "keep": 30.0, "seconds": 4.5},
 	{"weapon": "melee_maul", "enemies": {"grunt": 5.0, "collector_heavy": 8.5}, "keep": 34.0, "seconds": 5.5},
+	{"weapon": "melee_dagger", "enemies": {"grunt": 5.0, "collector_heavy": 8.0}, "keep": 24.0, "seconds": 4.0},
 	{"weapon": "rifle", "enemies": {"warden": 9.0}, "keep": 150.0, "seconds": 5.5, "tough": true, "move": "leap_windup"},
 	{"weapon": "spread", "enemies": {"salvage_arm": 7.0}, "keep": 80.0, "seconds": 6.0, "tough": true, "calm": 2.6},
 	{"weapon": "smg", "enemies": {"tangle_wire": 10.6}, "keep": 66.0, "seconds": 5.0, "tough": true, "height": 34.0, "calm": 2.4},
@@ -20,6 +23,8 @@ const REST := 0.35
 const JUMP_AHEAD := 0.2
 
 var _only: PackedStringArray = []
+var _duel: PackedStringArray = []
+var _kept: Array[AudioStream] = []
 
 
 func run() -> void:
@@ -27,6 +32,10 @@ func run() -> void:
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--only="):
 			_only = argument.trim_prefix("--only=").split(",", false)
+		elif argument.begins_with("--duel="):
+			_duel = argument.trim_prefix("--duel=").split(",", false)
+		elif argument.begins_with("--sounds="):
+			_use_sounds(argument.trim_prefix("--sounds="))
 	seed(580)
 	await _open()
 	for actor in get_tree().get_nodes_in_group(NpcActor.GROUP):
@@ -34,11 +43,43 @@ func run() -> void:
 	level.child_entered_tree.connect(_hide_prompt)
 	for prompt: Node in find_children("*", "WorldPrompt", true, false):
 		_hide_prompt(prompt)
-	for i in ROUNDS.size():
+	for id in _duel:
+		await _fight({"weapon": "rifle", "enemies": {id: 9.0}, "keep": 130.0, "seconds": 7.1, "tough": true})
+	for i in ROUNDS.size() if _duel.is_empty() else 0:
 		if _only.is_empty() or str(i) in _only:
 			await _fight(ROUNDS[i])
 	await wait(0.5)
 	await finish()
+
+
+## 用資料夾裡的檔蓋過音效庫與配樂（只在這次錄影有效）；讀不到的檔記錄路徑並沿用遊戲裡的。
+func _use_sounds(folder: String) -> void:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("set.json")))
+	if typeof(parsed) != TYPE_DICTIONARY:
+		push_error("戰鬥短片：讀不到 %s/set.json，沿用遊戲裡的聲音" % folder)
+		return
+	var sounds: Dictionary = (parsed as Dictionary).get("sfx", {})
+	for id: String in sounds:
+		var streams: Array[AudioStream] = []
+		for file: String in sounds[id]["files"]:
+			var stream := _read_ogg(folder.path_join(file))
+			if stream != null:
+				streams.append(stream)
+		if not streams.is_empty():
+			Sfx.set_preview(StringName(id), streams, float(sounds[id]["volume_db"]))
+	var tracks: Dictionary = (parsed as Dictionary).get("music", {})
+	for id: String in tracks:
+		var stream := _read_ogg(folder.path_join(str(tracks[id])))
+		if stream != null:
+			stream.take_over_path(str(Music.track_def(StringName(id)).get("file", "")))
+			_kept.append(stream)
+
+
+func _read_ogg(path: String) -> AudioStream:
+	var stream := AudioStreamOggVorbis.load_from_file(path) if FileAccess.file_exists(path) else null
+	if stream == null:
+		push_error("戰鬥短片：讀不到 %s" % path)
+	return stream
 
 
 func _hide_prompt(node: Node) -> void:

@@ -552,7 +552,7 @@ func _play_voice(id: StringName, volume_db: float, pitch: float, priority: int, 
 		var pitch_range := _bank.pitch_range(id)
 		if pitch_range != Vector2.ONE:
 			pitch *= _random_between(pitch_range.x, pitch_range.y)
-	var now := Time.get_ticks_msec()
+	var now := GameClock.msec()
 	if now - int(_last_play_msec.get(id, -1000)) < MIN_INTERVAL_MSEC:
 		return false
 	var choke := _bank.choke_ms(id)
@@ -582,7 +582,7 @@ func _play_voice(id: StringName, volume_db: float, pitch: float, priority: int, 
 
 ## 同一個音效的上一發還沒播完時，讓它在 fade_ms 內淡出（不再蓋住新的一發）；淡完停掉並釋放發聲位。
 func _choke_previous(id: StringName, fade_ms: float) -> void:
-	var now := Time.get_ticks_msec()
+	var now := GameClock.msec()
 	for i in _players.size():
 		if _voice_sound[i] != id or _voice_choke[i] != null or not _players[i].playing or now >= _voice_end_msec[i]:
 			continue
@@ -611,7 +611,7 @@ func _acquire_voice(priority: int, now: int) -> int:
 
 func voices_playing() -> int:
 	var count := 0
-	var now := Time.get_ticks_msec()
+	var now := GameClock.msec()
 	for i in _players.size():
 		if _players[i].playing and now < _voice_end_msec[i]:
 			count += 1
@@ -725,7 +725,7 @@ func play_event(id: StringName, ctx: Dictionary = {}) -> void:
 		play(_fallback_sound)
 		return
 	var d := def as Dictionary
-	var now := Time.get_ticks_msec()
+	var now := GameClock.msec()
 	var key := String(id)
 	if not limit_allows(key, d.get("limit"), now):
 		return
@@ -756,6 +756,8 @@ func play_event(id: StringName, ctx: Dictionary = {}) -> void:
 	var duck: Variant = d.get("duck")
 	if played and typeof(duck) == TYPE_DICTIONARY:
 		_start_duck(float((duck as Dictionary).get("db", -6.0)), float((duck as Dictionary).get("time", 0.15)), priority, now)
+		if (duck as Dictionary).has("music_db"):
+			Music.duck(float((duck as Dictionary)["music_db"]), float((duck as Dictionary).get("time", 0.15)))
 
 
 func _random_between(low: float, high: float) -> float:
@@ -806,7 +808,7 @@ func _duck_at(now: int) -> float:
 
 
 func _process(_delta: float) -> void:
-	var now := Time.get_ticks_msec()
+	var now := GameClock.msec()
 	if _duck_db == 0.0 or now < _duck_until_msec:
 		return
 	_duck_db = _duck_at(now)
