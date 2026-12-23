@@ -9,3 +9,4 @@ display_name = "棧板堆"
 texture = "res://art/environment/props/pallet_stack.png"
 size = Vector2(57.1, 45)
 category = &"cargo"
+impacts = PackedStringArray("wood")

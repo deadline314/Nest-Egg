@@ -17,6 +17,10 @@ static func remove(node: Node2D) -> void:
 	_nodes.erase(node)
 
 
+static func all() -> Array[Node2D]:
+	return _nodes
+
+
 static func is_empty() -> bool:
 	return _nodes.is_empty()
 

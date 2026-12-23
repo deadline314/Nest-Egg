@@ -41,6 +41,8 @@ const SHOOT_HINT := {
 ## 目前關卡裡所有的燈與被射暗的燈。沒有燈被射暗時，敵人的視野檢查直接略過，不花任何成本。
 static var _all: Array[Lamp] = []
 static var _dark: Array[Lamp] = []
+## 不是場景燈、但被打壞的光（擺設上的燈，PropImpact）：節點 → 位置與變暗的半徑。
+static var _dark_spots: Dictionary[Node2D, Vector3] = {}
 
 ## 所在區段給的基準：色調、光池半徑、亮度。實際照出來的光見 light_color、light_radius、light_energy。
 var color := Palette.CYAN
@@ -55,6 +57,9 @@ var light_color := Palette.CYAN
 var zone_tint := 0.18
 var light_radius := 190.0
 var light_energy := 1.5
+## 被射暗的那一刻（包括讀檔還原）：錨在這盞燈上的主光跟著熄。
+signal went_out
+
 ## 閃爍的狀態（LampFlicker：stable 穩定、loose 接觸不良、dying 快壞了）。用 use_flicker() 指定。
 var flicker_state: StringName = LampFlicker.STABLE
 ## 量測用：>= 0 時所有會閃的燈固定在「最暗的那一刻」（0）到「正常亮度」（1）之間的這個位置，不再照閃法走。
@@ -76,6 +81,8 @@ var support_floor_y := INF
 var flipped := false
 ## 可以射暗（關卡依 LevelData.shootable_lamps 指定，要在加入場景樹之前設定）。
 var shootable := false
+## 可以射暗的燈旁邊要不要跳一次提示（只有專門教這件事的區域要）。
+var hinted := true
 ## 被玩家射暗了（和本來就壞掉的 dead 分開：射暗的燈會讓沒察覺的敵人看不遠）。
 var shot_out := false
 var _health: HealthComponent
@@ -283,6 +290,7 @@ func _ready() -> void:
 	_shaft.source = _light
 	_shaft.position = Vector2(0, 3)
 	add_child(_shaft)
+	shootable = shootable and not bool(_fixture.get("tough", false))
 	if LampFlicker.sparks(flicker_state) or shootable:
 		_sparks = LampSparks.new()
 		add_child(_sparks)
@@ -342,6 +350,8 @@ func _make_shootable() -> void:
 	var size := _prop.size if _prop != null else SHOOT_HURTBOX
 	_hurtbox.setup(Combat.Team.ENEMY, _health, size.max(SHOOT_HURTBOX), _top_left() + size * 0.5 if _prop != null else Vector2.ZERO)
 	_hurtbox.hit_material = &"glass"
+	if not hinted:
+		return
 	_prompt = WorldPrompt.new()
 	_prompt.text = SHOOT_HINT.get(Story.language, SHOOT_HINT["zh"])
 	_prompt.radius = 80.0
@@ -367,6 +377,7 @@ func shoot_out(with_effects := false) -> void:
 		_prompt.enabled = false
 	set_process(false)
 	_show_level(0.0)
+	went_out.emit()
 	if with_effects:
 		if _sparks != null:
 			_sparks.burst(int(global_position.x * 7.0 + global_position.y))
@@ -378,9 +389,11 @@ func shoot_out(with_effects := false) -> void:
 ## 點 point 是不是在玩家射暗的燈下：離某一盞射暗的燈夠近，而且沒有其他還亮著的燈照得夠亮。
 ## 沒有燈被射暗時直接回傳 false（敵人每格都會問，平常不花成本）。
 static func in_shot_out_dark(point: Vector2) -> bool:
-	if _dark.is_empty():
+	if _dark.is_empty() and _dark_spots.is_empty():
 		return false
 	var near := false
+	for spot: Vector3 in _dark_spots.values():
+		near = near or Vector2(spot.x, spot.y).distance_to(point) <= spot.z * DARK_REACH
 	for lamp in _dark:
 		if is_instance_valid(lamp) and lamp.global_position.distance_to(point) <= lamp.light_radius * DARK_REACH:
 			near = true
@@ -391,6 +404,25 @@ static func in_shot_out_dark(point: Vector2) -> bool:
 		if is_instance_valid(lamp) and not lamp.shot_out and lamp.light_at(point) >= LIT_ENOUGH:
 			return false
 	return true
+
+
+## 離 point 最近、在 reach 以內的燈；沒有時回傳 null。
+static func nearest(point: Vector2, reach: float) -> Lamp:
+	var best: Lamp = null
+	for lamp in _all:
+		if is_instance_valid(lamp) and lamp.global_position.distance_to(point) <= reach:
+			best = lamp
+			reach = lamp.global_position.distance_to(point)
+	return best
+
+
+## 擺設上的燈被打壞：那一帶和射暗的場景燈一樣算暗處。
+static func add_dark(source: Node2D, at: Vector2, reach: float) -> void:
+	_dark_spots[source] = Vector3(at.x, at.y, reach)
+
+
+static func clear_dark(source: Node2D) -> void:
+	_dark_spots.erase(source)
 
 
 # 檢查點狀態（WorldState）：只有可以射暗的燈參與。

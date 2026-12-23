@@ -9,3 +9,4 @@ display_name = "歪掉的電線桿"
 texture = "res://art/environment/scene_props/harbor_street/harbor_street__leaning_pole.png"
 size = Vector2(65.1, 129)
 category = &"scene"
+impacts = PackedStringArray("power")

@@ -9,3 +9,4 @@ display_name = "水位標尺"
 texture = "res://art/environment/scene_props/harbor_street/harbor_street__tide_gauge.png"
 size = Vector2(8.2, 66)
 category = &"scene"
+impacts = PackedStringArray("metal")

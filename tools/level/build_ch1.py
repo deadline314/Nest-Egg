@@ -1010,7 +1010,7 @@ def build_warehouse_full():
     # 擺設總檢（NE-462）：棧板移到門口探照燈下（等著進倉的貨；原本在鐵管與箱子後面，和投擲物搶眼）；
     # 警示燈移出第 52～56 欄的保留區，放在看門狗地盤的右緣、隔牆前。
     a.prop('dock_warehouse__wrapped_pallets', 8)
-    a.prop('dock_warehouse__rotating_beacon', 63)
+    a.prop('dock_warehouse__rotating_beacon', 65)
     # 閘門廳 x=74～160
     a.stand(77, 'C')
     a.stand(83, 'A')
@@ -1626,9 +1626,9 @@ THEMES = {
     # 區域 -> (地形材質, 立面清單, 室內牆面貼圖, 鏤空機率, 天空, 道具資料夾)
     'pawnshop': ('concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_storm_steel', ['pawnshop_front', 'pawnshop_kitchen', 'basement_door', 'harbor_street', 'radio_workbench']),
     'rooftop': ('rooftop', ['apartment', 'brick_block'], None, 0.22, 'sky_storm_steel', ['rooftop']),
-    'street': ('asphalt', ['shopfront', 'apartment', 'shutter_block'], None, 0.22, 'sky_storm_steel', ['harbor_street', 'neon_market', 'night_harbor', 'pawnshop_front', 'rooftop']),
+    'street': ('asphalt', ['shopfront', 'apartment', 'shutter_block'], None, 0.22, 'sky_storm_steel', ['harbor_street', 'neon_market', 'night_harbor', 'pawnshop_front', 'rooftop', 'dawn_noodle_stall', 'door_parts']),
     'booth_alley': ('asphalt', ['shutter_block', 'apartment'], None, 0.22, 'sky_storm_steel', ['anchor_phone_booth', 'rain_chase_alley']),
-    'warehouse': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm_steel', ['dock_warehouse', 'abandoned_factory', 'mezzanine', 'sluice_hall']),
+    'warehouse': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm_steel', ['dock_warehouse', 'abandoned_factory', 'mezzanine', 'sluice_hall', 'door_parts']),
     'vault': ('concrete', ['warehouse'], 'hangar_wall', 0.0, 'sky_storm_steel', ['dock_warehouse', 'abandoned_factory', 'mezzanine', 'sluice_hall']),
     'lounge': ('facility_floor', ['facility_wall'], 'lounge_wall', 0.0, 'sky_storm_steel', ['revival_lounge']),   # 牆照過場舞台：暖色木牆（NE-462）
     'prologue': ('prologue_concrete', ['shopfront', 'brick_block'], 'brick', 0.0, 'sky_storm_steel', ['pawnshop_front', 'pawnshop_kitchen', 'harbor_street', 'radio_workbench', 'revival_lounge', 'weapon_racks']),
@@ -2074,7 +2074,7 @@ def build_street():
                       (56, 'street_tower', '34', [], '20'),     # 往上爬的那幾段踏板旁的窄樓
                       # 市集高台
                       (64, 'street_flat', '65', [], '01'),                      # 平房，上面看得到天際線
-                      (72, 'street_flat', '340', ['504'], '120'),
+                      (72, 'street_flat', '346', ['504'], '120'),
                       (84, 'street_wall', '0', [], '0'),
                       (88, 'street_tower', '012', ['214', '421', '142'], '102'),       # 開著燈的小店；樓上全暗
                       (100, 'street_flat', '568', [], '104'),                   # 重生看板後面留一面空牆，看板才讀得清楚；牆的右上角垮掉
@@ -2095,16 +2095,29 @@ def build_street():
     area.clear_fronts = [(37, 43), (91, 108), (110, 119)]   # 魚車、小店與重生看板、食堂櫃台前面不立走道的柱子
     area.prop('pawnshop_front__pawn_sign_street', 4, y=46, dx=5, dy=9, support='wall')  # 當舖的招牌掛在門楣上方
     area.prop('harbor_street__umbrella_stand', 8, y=51, dx=2)                    # 門邊的傘架，走過會晃
-    # 每個畫面寬至少一件自己會動的東西（BG-124），只用現成的：公寓外牆垂下的電線、小店門口吊著的燈泡、倉庫外牆與門燈的電線，風一吹就晃。
-    # 電線平常吊在天花板下，這裡掛在牆上（assets_src/pipeline/scenery_placement.json 的 ch1_street）。
-    area.prop('clothesline', 76, y=31, dx=-24)                                       # 市集高台公寓門外住戶晾的衣服，架子讓開門口
+    # 每個畫面寬至少一件自己會動的東西（BG-124），只用現成的：公寓外牆垂下的電線、小店門口吊著的燈泡，風一吹就晃。
+    area.prop('clothesline', 74, y=31, dx=8)                                         # 市集高台二樓住戶晾的衣服；右邊的牆面留空，再過去是矮牆前的棚子
     area.prop('pawnshop_front__hanging_bulb', 88, y=27, dy=5, dx=8, support='wall')  # 開著燈的小店門口
     area.prop('pawnshop_front__hanging_bulb', 132, y=47, dy=5, dx=8, support='wall') # 低街平房的門口
     area.prop('harbor_street__pole_wire_knot', 148, y=51)                            # 低街盡頭的電線桿，電線在這裡打結
     area.prop('harbor_street__leaning_pole', 184, y=51)                              # 碼頭邊的電線桿：漲水沖鬆了地基，歪了一直沒人扶
     area.prop('harbor_street__fallen_awning', 65, y=31, dx=-8)                       # 倒掉的攤子留下的雨棚，一邊的架子斷了
     area.prop('harbor_street__broken_sign_frame', 46, y=45, dy=2, support='roof')    # 食堂屋頂的招牌鋼架，風災後只剩兩片板
-    area.prop('cables_hang', 189, y=49, dy=-6, support='wall')                       # 倉庫門燈的電線
+    # 每件東西說得出是誰放的（BG-147）：
+    # 發傳單那一家的棚子收在公寓門口，平常沒開燈（她被趕走以後才再點起來的那條線，見 design/27-one-loop/DESIGN.md 第 7 節）；
+    # 市集高台那座架在兩棟樓中間的矮牆前，是她白天擺東西的地方，打架時人會從底下經過。店家自己有雨棚，棚子不立在店門前。
+    area.prop('harbor_street__tin_shelter', 18, y=51, dx=2)
+    area.prop('dawn_noodle_stall__stool_stack', 19, y=51, dx=8)
+    area.prop('harbor_street__tin_shelter', 84, y=31, dx=-8)
+    # 倉庫後門：守衛出來吃宵夜走的小門，門外一張矮桌，麵是隔壁巷子的麵攤送來的。
+    area.prop('door_parts__steel_frame', 191, y=51, support='wall')
+    area.prop('door_parts__steel_leaf', 191, y=51, dx=5, support='wall')
+    area.prop('dawn_noodle_stall__noodle_bowls_table', 188, y=51, dx=2)
+    area.prop('trash_can', 186, y=51, dx=10)
+    area.prop('harbor_street__tin_eave', 188, y=46, dx=2, support='wall')           # 桌子和門上面的鐵皮雨遮，不然麵是淋著雨吃
+    # 低的地方排不掉的水，都在電線桿與看板的底下：電打下來會傳過去（BG-146）。
+    for x, row in ((51, 51), (99, 31), (108, 31), (145, 51), (181, 51)):
+        area.prop('puddle', x, y=row)
     # 高處往倉庫維修道的門開在樓梯間上（BG-140）：原本只有一扇門框立在半空，後面是天空。門畫在擺設裡，出入口不另外畫門。
     area.prop('rooftop__stairwell_hut', 118, y=15)
     area.prop('rooftop__stairwell_hut', 43, y=15, dx=2)    # 往屋頂維修道的門也一樣（BG-143）
@@ -2112,7 +2125,7 @@ def build_street():
     # 夜裡霧色比天空亮，立面霧只加一點（BG-69）。
     area.map_extra = {'facade_haze': 0.1, 'midground': {'pieces': ['vending_machine', 'trash_can', 'crates_stack', 'barrels'], 'from': 36, 'to': 206,
                                                                                 # 中景（BG-69）：一件一個理由（BG-114）
-                                                                                'at': [['vending_machine', 60.4, 51], ['trash_can', 72.4, 31], ['trash_can', 152], ['trash_can', 190.4]]},
+                                                                                'at': [['vending_machine', 60.4, 51], ['trash_can', 71.6, 31], ['trash_can', 152]]},
                       'near_foreground': [{'anchor': 'bottom', 'base': ['railing'], 'deck_base': ['curb_bollards', 'deck_beam'], 'rise': 13, 'from': x0, 'to': x1} for x0, x1 in ((186, 196),)]   # 只有碼頭臨水的那一段有欄杆（BG-114）
                                          + [{'anchor': 'top', 'pieces': ['cables', 'lanterns'], 'above': 175, 'spacing': [360, 520], 'from': 64, 'to': 122}]}
     # 路障高台裡的秘密房（NE-458）：挖空的實心地形畫室內牆，不透出街景（畫面線 BG-85 的 interior_backs）。
@@ -2122,7 +2135,9 @@ def build_street():
     # 一段路一種燈（BG-114）：住家這段是牆上的鵝頸燈，低街是招牌的粉紅燈管，收帳人的路障掛紅燈籠；電線桿上維持原本的路燈。燈色照區段的，不動。
     # 重生看板的燈裝在看板上方的牆上，看板前面不立桿子。
     area.fixed_lamps({(11, 44): 'gooseneck_sign', (31, 44): 'gooseneck_sign', (54, 44): 'street_head', (78, 27): 'gooseneck_sign',
-                      (126, 44): 'street_head', (150, 44): 'neon_tube_bracket', (176, 32): 'led_lantern'}, existing=True)
+                      (126, 44): 'neon_tube_bracket', (150, 44): 'street_head', (176, 32): 'led_lantern', (201, 44): 'bulkhead_wall'}, existing=True)
+    # 其餘的燈都打得壞；每一段路留一盞打不壞的（BG-147）：市政路燈是鋼殼的（54、150），看板旁的燈桿與倉庫門邊是防水的籠燈（109、201）。
+    area.fixed_lamps({(109, 27): 'bulkhead_wall'}, energy=0.8, wall_shadow=False)
     # 倒掉的攤子還沒拆完，拆工留下一支工作燈（BG-140）。
     area.fixed_lamps({(69, 27): 'tripod_flood'}, glow=0.5, energy=0.6)
     # 街後面的工業區冷光：遠樓、中景樓前面各一層霧，缺角的屋簷、鋼架與歪掉的電線桿才從背景浮出來（BG-140）。
@@ -2184,6 +2199,12 @@ def build_warehouse_pair():
     pipe_ends(front, ((60, 72), (100, None), (148, 160)), 40)   # 第 100 段右端收進輸送道後面
     for x in (36, 162):
         front.prop('sluice_hall__pillar_stencil', x)
+    # 守衛的一角（BG-147）：看門狗吃電，配電箱就立在狗屋旁邊，門板凹了一塊（牠撞的）；後門旁邊一張摺疊桌，守衛背對著門坐。
+    front.prop('dock_warehouse__dog_power_box', 62, y=48, dx=2)
+    front.prop('dock_warehouse__guard_table', 67, y=48, dx=-12)
+    front.prop('dock_warehouse__guard_chair', 68, y=48, dx=6)
+    front.prop('door_parts__steel_frame', 70, y=48, support='wall')
+    front.prop('door_parts__steel_leaf', 70, y=48, dx=5, support='wall')
     front.prop('pallet_stack', 4)
     front.prop('mezzanine__abandoned_cart', 112)
     front.prop('forklift', 143)
@@ -2224,6 +2245,9 @@ def build_warehouse_pair():
         front.lamp(x, y)
     front.map_extra = getattr(front, 'map_extra', {})
     front.map_extra['lamp_fixtures'] = {f'{x},{y}': fixture for (x, y), fixture in added_lamps.items()}
+    # 每一段留一盞打不壞的（BG-147）：水泵上方的籠燈；守衛的後門上一盞壁燈，桌子、配電箱和門才看得見；中段架子旁一盞，水管與電纜才打得到。
+    front.fixed_lamps({(87, 37): 'cage_worklight'}, existing=True)
+    front.fixed_lamps({(71, 42): 'bulkhead_wall', (105, 41): 'bulkhead_wall'}, energy=0.8, wall_shadow=False)
     back.features.update(loop='上層維修門回港區街道；原交接出口仍保留', vertical='入口、資料盤平台、上層走道')
     # 補光（NE-462）：倉庫深處的燈都在第 37 列，資料盤所在的保險箱平台（第 29 列）與上層走道（第 13 列，鎖場）照不到：
     # 保險箱天花板下一盞日光燈、走道後牆三盞壁燈；燈具寫明、不壞不閃（見 Level._lamp_fixture_overrides）。
@@ -2442,9 +2466,9 @@ def main():
                 skip_note_i18n='Dictionary[String, String]({"ja": "店に戻って夕食へ。操作説明はポーズ画面にある。", "en": "Return to the shop for dinner. Controls are in the pause menu."})')
     write_level(by_id['pawnshop'], show_card=True, display_name='當舖')
     write_level(by_id['rooftop'])
-    write_level(by_id['street'])
+    write_level(by_id['street'], scenery_reacts='true')
     write_level(by_id['booth_alley'])
-    write_level(by_id['warehouse'], restrained_view_columns='Vector2i(3, 19)')
+    write_level(by_id['warehouse'], restrained_view_columns='Vector2i(3, 19)', scenery_reacts='true')
     write_level(by_id['vault'])
     write_level(by_id['handoff'])
     write_level(by_id['lounge'])

@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scene_motion"))
 import inventory  # noqa: E402
-from prop_survey import KINDS, METRES, REALITY, ROOT, SIZE_SLACK, placements, props
+from prop_survey import KINDS, METRES, REALITY, ROOT, SIZE_SLACK, placements, props, reacting
 
 SCALED = ("size", "light_offset", "platform", "backstop", "steam_offset", "steam_wisp_size", "caption_rect")
 
@@ -26,7 +26,7 @@ def alive(prop: str) -> bool:
     """這件擺設的資料裡有沒有自己會動或碰到有反應的東西。"""
     row = MOTION[prop]
     return any(row[field] for field in inventory.LABELS) or any(row.get(k) for k in ("sway", "parts", "nudge", "critter")) or prop in RAIN_WINDOWS \
-        or bool(re.search(r"^(spin_region|glow_scan|caption) = ", (ROOT / DATA[prop]["file"]).read_text(encoding="utf-8"), re.M))
+        or bool(re.search(r"^(spin_region|glow_scan|caption|impacts) = ", (ROOT / DATA[prop]["file"]).read_text(encoding="utf-8"), re.M))
 
 
 def check(data: dict, used, truths: dict) -> list[str]:
@@ -46,6 +46,12 @@ def check(data: dict, used, truths: dict) -> list[str]:
             found.append(f"{prop}：大小已經對了，把 later 拿掉")
         if truth["kind"] in ("moves", "reacts") and not truth.get("todo") and not alive(prop):
             found.append(f"{prop}：寫了{KINDS[truth['kind']]}，資料裡沒有任何動態；加上動態，或寫成靜止")
+    for area, kinds in reacting().items():
+        for prop in sorted(kinds & set(truths) & set(data)):
+            missing = [label for key, label in (("who", "誰放的（who）"), ("use", "平常拿來做什麼（use）")) if not truths[prop].get(key)]
+            if not data[prop]["impacts"] and not truths[prop].get("no_impact"):
+                missing.append("打起來會怎樣（.tres 的 impacts，或 no_impact 寫為什麼沒有反應）")
+            found += [f"{area} {prop}：沒有寫{'、'.join(missing)}；答不出誰放的就拿掉"] if missing else []
     found += [f"{prop}：{REALITY.name} 有寫，關卡裡沒有用到" for prop in sorted(set(truths) - set(used))]
     return found
 

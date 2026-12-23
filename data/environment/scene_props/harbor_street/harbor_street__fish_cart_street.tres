@@ -17,3 +17,4 @@ sway_parts = Array[Rect2]([Rect2(0.02, 0.08, 0.86, 0.1), Rect2(0.4, 0.13, 0.11, 
 part_sway = 1.6
 category = &"scene"
 wall_shadow = true
+impacts = PackedStringArray("light", "water", "wood")

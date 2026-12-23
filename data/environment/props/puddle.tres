@@ -10,3 +10,4 @@ texture = "res://art/environment/props/puddle.png"
 ripple = true
 size = Vector2(40, 4)
 has_glow = true
+impacts = PackedStringArray("puddle")

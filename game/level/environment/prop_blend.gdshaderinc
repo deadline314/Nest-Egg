@@ -6,6 +6,7 @@
 uniform float density = 8.0;        // 一個世界像素有幾個貼圖像素
 uniform float rim = 0.0;            // 外框寬（世界像素）；0＝不處理外框
 instance uniform float stand_px = 0.0; // 站在地上的擺設：圖有多高（世界像素）；0＝掛著的，沒有髒污。同一種可能有的站有的掛，所以每件各一個
+instance uniform vec3 bite = vec3(0.0); // 打破的洞（PropImpact）：xy 是位置（UV），z 是半徑（世界像素），0＝沒有
 uniform float foot = 1.0;           // 腳底在圖上的 V
 uniform vec3 air : source_color = vec3(0.5, 0.55, 0.62); // 這一區空氣的顏色
 uniform float settle = 0.0;         // 鮮豔的顏色往空氣色收多少
@@ -34,6 +35,15 @@ vec3 prop_blend(vec4 color, vec4 sides, vec4 inner, vec2 uv, vec3 tint, float ac
 	return rgb;
 }
 
+// 打破的洞：參差的邊，裡面是暗的，右下緣有一道露出的斷面。from 是離洞中心幾個世界像素。
+vec3 prop_bite(vec3 rgb, vec2 from) {
+	float angle = atan(from.y, from.x);
+	float edge = bite.z * (1.0 + 0.24 * sin(angle * 5.0 + bite.x * 40.0) + 0.16 * sin(angle * 9.0 + bite.y * 60.0));
+	float inside = edge - length(from);
+	vec3 broken = rgb * 1.5 + 0.05;
+	return mix(rgb, mix(broken, vec3(0.018, 0.02, 0.026), smoothstep(0.5, 0.9, inside + 0.5 * step(from.x + from.y, 0.0))), smoothstep(-0.25, 0.25, inside));
+}
+
 // 在 fragment() 裡用。內建的 TEXTURE 不能當參數傳進函式（無畫面模式會報錯），所以取樣寫在巨集裡。
 #define PROP_BLEND(at, tint, across) \
 	vec4 blend_sides = vec4(1.0); \
@@ -47,4 +57,7 @@ vec3 prop_blend(vec4 color, vec4 sides, vec4 inner, vec2 uv, vec3 tint, float ac
 			blend_inner = texture(TEXTURE, at + blend_dir / max(length(blend_dir), 0.001) * blend_step * 2.0); \
 		} \
 	} \
-	COLOR.rgb = prop_blend(COLOR, blend_sides, blend_inner, at, tint, across);
+	COLOR.rgb = prop_blend(COLOR, blend_sides, blend_inner, at, tint, across); \
+	if (bite.z > 0.0) { \
+		COLOR.rgb = prop_bite(COLOR.rgb, (at - bite.xy) / (TEXTURE_PIXEL_SIZE * density)); \
+	}

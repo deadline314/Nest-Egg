@@ -14,3 +14,4 @@ light_radius = 70.0
 light_energy = 0.5
 light_offset = Vector2(19.6, 22.5)
 category = &"interior"
+impacts = PackedStringArray("glass", "light")

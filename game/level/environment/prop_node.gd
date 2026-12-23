@@ -34,7 +34,10 @@ var data: PropData
 var flip := false
 ## 站在地上（不是掛著）：底部有髒污。關卡擺放時給。
 var standing := false
+## 關卡擺放的位置（被射斷掉下去之後，存檔仍認得是哪一件）。
+var home := Vector2.ZERO
 
+var _sprite: Sprite2D
 var _glow_sprite: Sprite2D
 var _caption: PropCaption
 var _light: PointLight2D
@@ -52,6 +55,7 @@ func setup(p_data: PropData, top_left: Vector2, p_flip := false, p_standing := f
 	standing = p_standing
 	flip = p_flip
 	position = top_left
+	home = top_left
 	name = String(data.id)
 
 
@@ -62,6 +66,7 @@ func _ready() -> void:
 	var size := data.size
 	var tex := LitTextures.load_texture(data.texture, Vector2i(size) * PropData.TEXTURE_SCALE)
 	var sprite := Sprite2D.new()
+	_sprite = sprite
 	sprite.texture = tex
 	sprite.centered = false
 	sprite.scale = _scale_for(tex)
@@ -346,6 +351,39 @@ func _add_body(rect: Rect2, layer: int, one_way: bool) -> void:
 	collision.one_way_collision = one_way
 	body.add_child(collision)
 	add_child(body)
+
+
+## 燈被打壞（PropImpact）：光與發光層都熄掉，不再亮。
+func put_out() -> void:
+	supply = 0.0
+	if _light != null:
+		_light.enabled = false
+	if _glow_sprite != null:
+		_glow_sprite.hide()
+	if _caption != null:
+		_caption.modulate.a = 0.25  # 字還在板子上，只是不亮了
+	set_process(data.steam and data.steam_wisps.is_empty())
+
+
+## 打破的洞（PropImpact）：xy 是洞在貼圖上的位置（0～1），z 是半徑（世界像素）。
+func open_hole(hole: Vector3) -> void:
+	if _sprite != null:
+		_sprite.set_instance_shader_parameter(&"bite", hole)
+
+
+## 吊繩斷了（PropImpact）：不再隨風擺動。
+func hang_loose() -> void:
+	if _sprite == null:
+		return
+	var still := motion_material("%s:fallen" % data.id, BLEND_SHADER, {})
+	var before := _sprite.material as ShaderMaterial
+	for parameter: StringName in [&"density", &"foot", &"settle", &"air"]:
+		still.set_shader_parameter(parameter, before.get_shader_parameter(parameter))
+	still.set_meta(&"rim", before.get_meta(&"rim", 0.0))
+	_sync_material(still)
+	_sprite.material = still
+	if _glow_sprite != null:
+		_glow_sprite.hide()
 
 
 ## 只在畫面內才冒蒸汽（離開畫面就不再發射粒子）。

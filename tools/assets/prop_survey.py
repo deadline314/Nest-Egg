@@ -26,6 +26,8 @@ STAND = 58.0  # 主角站立身高（世界像素）
 METRES = 1.7 / STAND
 REALITY = ROOT / "data/environment/prop_reality.json"  # 每一種的真實高度、為什麼在這裡、動靜（人工判斷）
 SIZE_SLACK = 0.15
+IMPACTS = {"light": "打得壞、變暗", "bell": "會響、引人來看", "power": "冒火花、通到水裡", "puddle": "會導電", "water": "漏水", "steam": "噴蒸汽", "hang": "射斷掉下來",
+           "glass": "玻璃碎", "wood": "木板破", "box": "紙箱破", "paper": "紙飛", "metal": "鐵皮凹、掉屑", "stone": "掉石屑"}
 KINDS = {"moves": "自己會動", "reacts": "碰到有反應", "used": "可以互動", "still": "靜止"}
 
 
@@ -41,14 +43,35 @@ def props() -> dict[str, dict]:
         size = [float(v) for v in get(r"^size = Vector2\(([^)]*)\)", "16, 16").split(",")]
         found[get(r'^id = &"([^"]*)"')] = {
             "file": Path(path).relative_to(ROOT).as_posix(), "name": get(r'^display_name = "([^"]*)"'), "texture": get(r'^texture = "res://([^"]*)"'), "size": size,
-            "wall_shadow": "wall_shadow = true" in text, "light": float(get(r"^light_radius = ([0-9.]+)", "0")) > 0}
+            "wall_shadow": "wall_shadow = true" in text, "impacts": re.findall(r'"([^"]+)"', get(r"^impacts = PackedStringArray\(([^)]*)\)")), "light": float(get(r"^light_radius = ([0-9.]+)", "0")) > 0}
+    return found
+
+
+def midground(level: dict) -> list[str]:
+    """中景擺的：指定位置的（at），或沒有指定時由遊戲在 pieces 裡輪流擺的。"""
+    spec = level.get("midground") or {}
+    return [item[0] for item in spec["at"]] if "at" in spec else list(spec.get("pieces", []))
+
+
+def reacting() -> dict[str, set[str]]:
+    """打起來有反應的區域（LevelData.scenery_reacts，BG-147）：區域 → 用到的擺設。"""
+    found = {}
+    for path in glob.glob(str(ROOT / "data/levels/ch*.tres")):
+        text = Path(path).read_text(encoding="utf-8")
+        if re.search(r"^scenery_reacts = true", text, re.M):
+            level = json.loads((ROOT / re.search(r'^layout_path = "res://([^"]+)"', text, re.M).group(1)).read_text(encoding="utf-8"))
+            found[Path(path).stem] = {entry["id"] for entry in level.get("props", [])} | set(midground(level))
     return found
 
 
 def placements() -> tuple[Counter, dict, dict]:
     count, chapters, supports = Counter(), defaultdict(set), defaultdict(Counter)
     for path in glob.glob(str(ROOT / "data/levels/ch*_map.json")):
-        for entry in json.loads(Path(path).read_text(encoding="utf-8")).get("props", []):
+        level = json.loads(Path(path).read_text(encoding="utf-8"))
+        for prop in midground(level):
+            count[prop] += 1
+            chapters[prop].add(Path(path).name[2])
+        for entry in level.get("props", []):
             count[entry["id"]] += 1
             chapters[entry["id"]].add(Path(path).name[2])
             supports[entry["id"]][entry.get("support", "ground" if "y" not in entry else "row")] += 1
@@ -149,11 +172,13 @@ def table(rows: list[dict], truths: dict) -> str:
            f"{sum(1 for t in ranked if any(p[1].startswith('大小') for p in t[2]))}、有白邊 {sum(1 for t in ranked if any(p[1].startswith('白邊') for p in t[2]))}、"
            f"該動沒動 {sum(1 for t in ranked if any(p[1].startswith('該動') for p in t[2]))}。動靜分類："
            + "、".join(f"{label} {sum(1 for r in rows if truths[r['id']]['kind'] == key)}" for key, label in KINDS.items()) + "。", "",
-           "| 分數 | 擺設 | 次數（章） | 問題 | 真實高度 | 為什麼在這裡 | 動靜 |", "|---|---|---|---|---|---|---|"]
+           "「誰放的、平常拿來做什麼、打起來會怎樣」三欄（BG-147）目前填完第一章的街道與倉庫，其他章整理到的時候填；答不出誰放的就拿掉。", "",
+           "| 分數 | 擺設 | 次數（章） | 問題 | 真實高度 | 為什麼在這裡 | 動靜 | 誰放的 | 平常拿來做什麼 | 打起來會怎樣 |", "|---|---|---|---|---|---|---|---|---|---|"]
     for score, row, found in ranked:
         truth = truths[row["id"]]
         out.append(f"| {score or '—'} | {row['name']} `{row['id']}` | {row['count']}（{'、'.join(row['chapters'])}） | {'；'.join(p[1] for p in found) or '—'} | "
-                   f"{truth['m']} | {truth['why']} | {KINDS[truth['kind']]}{'：' + truth['note'] if 'note' in truth else ''} |")
+                   f"{truth['m']} | {truth['why']} | {KINDS[truth['kind']]}{'：' + truth['note'] if 'note' in truth else ''} | "
+                   f"{truth.get('who', '')} | {truth.get('use', '')} | {'、'.join(IMPACTS[k] for k in row['impacts']) or truth.get('no_impact', '')} |")
     return "\n".join(out) + "\n"
 
 

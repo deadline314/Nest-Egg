@@ -674,11 +674,20 @@ func _resolve_hit_windows(previous_time: float, current_time: float) -> void:
 			hit_ids.clear()
 		_window_sound_done = false
 		_window_contact(windows[hit_window], previous_time, current_time)
+	if opened and hit_window == 0:
+		_sweep_scenery()
 	if opened or hit_window < 0 or not bool(attack["sweep"]):
 		return
 	var window: Dictionary = windows[hit_window]
 	if previous_time < float(window["at"]) + float(window["length"]):
 		_window_contact(window, previous_time, current_time)
+
+
+## 揮過的擺設也會有反應（BG-146），一招一次。
+func _sweep_scenery() -> void:
+	var reach := float(attack["range"])
+	var toward := direction(attack)
+	PropImpact.swept(host.get_world_2d().direct_space_state, _chest() + toward * reach * 0.5, Vector2(maxf(absf(toward.x) * reach, 24.0), maxf(absf(toward.y) * reach, 30.0)), toward)
 
 
 ## 這一瞬間判定範圍內、還沒被這一段打過的目標；命中時給傷害、衝擊與回饋。

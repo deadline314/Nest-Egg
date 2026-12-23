@@ -127,8 +127,8 @@ func push(strength: float) -> void:
 
 
 ## 子彈這一格從 from 飛到 to：碰到會晃的擺設就推它一下。射線從擺設裡面出發時不算，所以一發子彈穿過一件只推一次。
-static func graze(space: PhysicsDirectSpaceState2D, from: Vector2, to: Vector2) -> void:
-	if Settings.get_reduce_ui_motion() or from.is_equal_approx(to):
+static func graze(space: PhysicsDirectSpaceState2D, from: Vector2, to: Vector2, by_player := true) -> void:
+	if from.is_equal_approx(to):
 		return
 	if _shot_ray == null:
 		_shot_ray = PhysicsRayQueryParameters2D.new()
@@ -137,12 +137,24 @@ static func graze(space: PhysicsDirectSpaceState2D, from: Vector2, to: Vector2) 
 		_shot_ray.collide_with_bodies = false
 	_shot_ray.from = from
 	_shot_ray.to = to
-	var kick := space.intersect_ray(_shot_ray).get("collider") as SwayKick
-	if kick == null:
+	var hit := space.intersect_ray(_shot_ray)
+	if not hit.is_empty():
+		touch(hit["collider"] as Node, hit["position"], to - from, by_player, false)
+
+
+## 一件擺設被打到（子彈、近戰）：會晃的晃一下，有反應的照資料反應（PropImpact）。兩個元件範圍相同，碰到哪一個都算同一件。
+static func touch(area: Node, at: Vector2, along: Vector2, by_player: bool, wide: bool) -> void:
+	if area == null or area.get_parent() == null:
 		return
-	var strength := SHOT_PUSH * (1.0 if to.x >= from.x else -1.0)
-	kick.brush(strength)
-	kick.push(strength)
+	var prop := area.get_parent()
+	var kick := area as SwayKick if area is SwayKick else prop.get_node_or_null(^"SwayKick") as SwayKick
+	if kick != null:
+		var strength := SHOT_PUSH * (1.0 if along.x >= 0.0 else -1.0)
+		kick.brush(strength)
+		kick.push(strength)
+	var impact := area as PropImpact if area is PropImpact else prop.get_node_or_null(^"PropImpact") as PropImpact
+	if impact != null:
+		impact.struck(at, along, by_player, wide)
 
 
 ## 爆炸（Fx.explosion 對整個群組呼叫）：範圍內的擺設往遠離爆炸的方向擺，越近越大。

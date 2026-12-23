@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"harbor_street__tin_eave"
+display_name = "鐵皮雨遮"
+texture = "res://art/environment/scene_props/harbor_street/harbor_street__tin_eave.png"
+size = Vector2(84.6, 15.5)
+category = &"scene"
+impacts = PackedStringArray("metal")

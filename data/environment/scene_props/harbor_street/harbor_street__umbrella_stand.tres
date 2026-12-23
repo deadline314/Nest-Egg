@@ -11,3 +11,4 @@ size = Vector2(14.9, 30)
 nudge = 1.6
 category = &"scene"
 wall_shadow = true
+impacts = PackedStringArray("metal")

@@ -2,12 +2,16 @@
  "pipe_horizontal": {
   "m": 0.2,
   "kind": "still",
-  "why": "沿牆走的給水管，兩端接進牆或直管"
+  "why": "沿牆走的給水管，兩端接進牆或直管",
+  "who": "水電工",
+  "use": "整個倉庫的用水，接到水泵"
  },
  "dock_warehouse__wrapped_pallets": {
   "m": 1.23,
   "kind": "reacts",
-  "why": "貨主還沒來領的貨，倉庫與碼頭堆貨處"
+  "why": "貨主還沒來領的貨，倉庫與碼頭堆貨處",
+  "who": "搬運工，貨主還沒來領",
+  "use": "一板貨包好膜等堆高機"
  },
  "pawnshop_front__tag_wall": {
   "m": 2.95,
@@ -17,12 +21,16 @@
  "harbor_street__umbrella_stand": {
   "m": 0.88,
   "kind": "reacts",
-  "why": "進門放濕傘的地方，門邊"
+  "why": "進門放濕傘的地方，門邊",
+  "who": "老K放在門邊",
+  "use": "客人進門前放濕傘，傘柄到大腿"
  },
  "pipe_vertical": {
   "m": 1.88,
   "kind": "still",
-  "why": "樓板之間的直管，上下接橫管"
+  "why": "樓板之間的直管，上下接橫管",
+  "who": "水電工",
+  "use": "把上下兩層的水管接起來"
  },
  "pawnshop_front__crate_pile": {
   "m": 0.97,
@@ -42,12 +50,16 @@
  "rooftop__stairwell_hut": {
   "m": 3.1,
   "kind": "moves",
-  "why": "上屋頂的門就在這裡"
+  "why": "上屋頂的門就在這裡",
+  "who": "蓋樓的人",
+  "use": "上下屋頂的門，要走的出入口"
  },
  "dock_warehouse__rotating_beacon": {
   "m": 0.97,
   "kind": "moves",
-  "why": "貨門開關時的警示燈"
+  "why": "貨門開關時的警示燈",
+  "who": "裝閘門的廠商",
+  "use": "閘門、水泵要動之前先亮給人看"
  },
  "pawnshop_front__arms_workbench": {
   "m": 0.92,
@@ -177,12 +189,16 @@
  "pawnshop_front__hanging_bulb": {
   "m": 0.79,
   "kind": "moves",
-  "why": "照走道的燈泡"
+  "why": "照走道的燈泡",
+  "who": "那家店自己接的",
+  "use": "照門口，伸手剛好換得到燈泡"
  },
  "dock_warehouse__hoist_chain": {
   "m": 2.81,
   "kind": "moves",
-  "why": "倉庫吊貨的吊鏈，掛在天花板"
+  "why": "倉庫吊貨的吊鏈，掛在天花板",
+  "who": "倉庫吊貨的工人",
+  "use": "把貨吊上貨櫃頂，鉤子停在搆得到的高度"
  },
  "anchor_phone_booth__trash_bags": {
   "m": 0.79,
@@ -207,7 +223,9 @@
  "harbor_street__steam_manhole": {
   "m": 0.79,
   "kind": "moves",
-  "why": "地下熱水管的排氣孔"
+  "why": "地下熱水管的排氣孔",
+  "who": "市政府，地下是熱水管",
+  "use": "冷天有人蹲在旁邊取暖"
  },
  "abandoned_factory__sash_window_bank": {
   "m": 2.02,
@@ -232,7 +250,9 @@
  "harbor_street__restore_queue_sign": {
   "m": 1.58,
   "kind": "moves",
-  "why": "排隊的人看的牌子"
+  "why": "排隊的人看的牌子",
+  "who": "復原館的人，每天開門前推出來",
+  "use": "告訴排隊的人站哪裡，桿子跟人差不多高"
  },
  "revival_lounge__booth_sofa": {
   "m": 1.06,
@@ -242,7 +262,9 @@
  "mezzanine__hanging_cables": {
   "m": 1.93,
   "kind": "moves",
-  "why": "沒收好的線，掛在線槽下"
+  "why": "沒收好的線，掛在線槽下",
+  "who": "電工接閘門時多留的線",
+  "use": "上面線槽的備用線，還通著電"
  },
  "facility_pipes": {
   "m": 0.45,
@@ -308,12 +330,16 @@
  "harbor_street__pole_wire_knot": {
   "m": 3.96,
   "kind": "reacts",
-  "why": "附近幾棟樓的電線"
+  "why": "附近幾棟樓的電線",
+  "who": "電力公司立的桿子，線是住戶自己偷接的",
+  "use": "附近幾棟樓的電都從這裡來"
  },
  "pawnshop_front__pawn_sign_street": {
   "m": 0.79,
   "kind": "moves",
-  "why": "當舖門口的招牌"
+  "why": "當舖門口的招牌",
+  "who": "老K掛在自己門楣上",
+  "use": "讓人找得到當舖"
  },
  "abandoned_factory__broken_conveyor": {
   "m": 1.23,
@@ -325,7 +351,9 @@
   "m": 1.32,
   "kind": "moves",
   "why": "房間的窗",
-  "note": "玻璃上的雨"
+  "note": "玻璃上的雨",
+  "who": "蓋倉庫的人",
+  "use": "高處透氣、白天採光"
  },
  "common__mark_lockers": {
   "m": 1.64,
@@ -470,19 +498,25 @@
  "harbor_street__fish_cart_street": {
   "m": 2.1,
   "kind": "moves",
-  "why": "魚販的攤車"
+  "why": "魚販的攤車",
+  "who": "魚販，收攤前還停在食堂牆邊",
+  "use": "養魚、切魚；棚子高過頭，人站在後面"
  },
  "harbor_street__tide_gauge": {
   "m": 1.93,
   "kind": "still",
   "why": "看淹水多深",
-  "todo": "水線以下反光"
+  "todo": "水線以下反光",
+  "who": "港務局釘在防潮牆前面",
+  "use": "住戶出門前看今天淹到哪"
  },
  "neon_market__debt_desk": {
   "m": 1.2,
   "kind": "moves",
   "why": "收帳人在街上擺的桌子",
-  "later": true
+  "later": true,
+  "who": "收帳人搬來擋在路障後面",
+  "use": "欠錢的人站在桌前簽單子"
  },
  "dock_warehouse__open_container": {
   "m": 2.37,
@@ -492,12 +526,16 @@
  "dock_warehouse__searchlight_post": {
   "m": 2.11,
   "kind": "moves",
-  "why": "巡邏用的探照燈"
+  "why": "巡邏用的探照燈",
+  "who": "夜班守衛",
+  "use": "照進貨口，換燈泡要爬梯子"
  },
  "pallet_stack": {
   "m": 1.32,
   "kind": "still",
-  "why": "空棧板疊在牆邊"
+  "why": "空棧板疊在牆邊",
+  "who": "搬運工收在門口",
+  "use": "空的棧板等下一批貨"
  },
  "sluice_hall__maintenance_locker": {
   "m": 1.67,
@@ -507,12 +545,16 @@
  "abandoned_factory__hook_chain": {
   "m": 2.64,
   "kind": "moves",
-  "why": "吊貨的吊鉤"
+  "why": "吊貨的吊鉤",
+  "who": "倉庫吊貨的工人",
+  "use": "把貨從船上吊過卸貨坑"
  },
  "mezzanine__abandoned_cart": {
   "m": 0.88,
   "kind": "still",
-  "why": "維修做到一半丟下的推車"
+  "why": "維修做到一半丟下的推車",
+  "who": "修閘門的工人，做到一半走了",
+  "use": "推工具，把手到腰"
  },
  "common__taped_duty_roster": {
   "m": 0.41,
@@ -523,22 +565,30 @@
   "m": 0.88,
   "kind": "reacts",
   "why": "碼頭備用的浮筒",
-  "todo": "碰到會晃一下"
+  "todo": "碰到會晃一下",
+  "who": "維修工放在開關平台上",
+  "use": "浮筒漏氣時換上去用"
  },
  "sluice_hall__pillar_stencil": {
   "m": 2.99,
   "kind": "still",
-  "why": "看水位的鋼柱"
+  "why": "看水位的鋼柱",
+  "who": "蓋倉庫的人，刻度是後來漆的",
+  "use": "撐屋頂；工人看水淹到哪一格"
  },
  "forklift": {
   "m": 1.93,
   "kind": "moves",
-  "why": "倉庫搬貨用，停在走道邊"
+  "why": "倉庫搬貨用，停在走道邊",
+  "who": "倉庫的，司機下班停在閘門邊",
+  "use": "搬貨；座位和人的大小對得上"
  },
  "mezzanine__exhaust_fan": {
   "m": 2.11,
   "kind": "moves",
-  "why": "廠房排風"
+  "why": "廠房排風",
+  "who": "蓋倉庫的人",
+  "use": "抽掉坑裡的濕氣"
  },
  "gate_hall__waiting_bench": {
   "m": 0.79,
@@ -831,12 +881,18 @@
  "dawn_noodle_stall__noodle_bowls_table": {
   "m": 0.98,
   "kind": "used",
-  "why": "客人的麵"
+  "why": "客人的麵",
+  "who": "麵攤送來給守衛的宵夜",
+  "use": "蹲著或坐矮凳吃",
+  "no_impact": "桌上兩碗熱湯會冒煙；碗被撞翻留給錄音機那條線"
  },
  "dawn_noodle_stall__stool_stack": {
   "m": 1.06,
   "kind": "reacts",
-  "why": "收起來的椅子"
+  "why": "收起來的椅子",
+  "who": "發傳單那一家收攤疊起來的",
+  "use": "等人的時候坐",
+  "no_impact": "軟的一疊：擦過會晃"
  },
  "dawn_noodle_stall__hanging_lantern": {
   "m": 0.7,
@@ -861,43 +917,53 @@
  "harbor_street__chained_stall": {
   "m": 1.9,
   "kind": "reacts",
-  "why": "被收帳人鎖住"
+  "why": "被收帳人鎖住",
+  "who": "攤主收攤推回來，收帳人半夜上鎖",
+  "use": "白天賣乾貨；鎖著以後攤主每天來看一眼"
  },
  "harbor_street__rebirth_billboard": {
   "m": 2.64,
   "kind": "moves",
-  "why": "復原公司的看板"
+  "why": "復原公司的看板",
+  "who": "復原公司租了小店上面整面牆",
+  "use": "整條街抬頭就看得到的廣告"
  },
  "night_harbor__buoy_lamp": {
   "m": 1.14,
   "kind": "moves",
-  "why": "碼頭邊界"
+  "why": "碼頭邊界",
+  "who": "碼頭工人拖上岸來修",
+  "use": "修好要放回水道；晚上拿來照路"
  },
  "clothesline": {
   "m": 1.58,
   "kind": "moves",
-  "why": "住戶曬衣"
+  "why": "住戶曬衣",
+  "who": "二樓的住戶",
+  "use": "晾衣服，竿子高過頭",
+  "no_impact": "軟的：人跑過、子彈飛過會晃"
  },
  "harbor_street__leaning_pole": {
   "m": 3.78,
   "kind": "still",
-  "why": "地基泡壞歪掉"
+  "why": "地基泡壞歪掉",
+  "who": "電力公司立的，漲水沖鬆地基之後沒人來扶",
+  "use": "碼頭這幾盞燈的電還靠它"
  },
  "harbor_street__fallen_awning": {
   "m": 2.02,
   "kind": "reacts",
-  "why": "垮掉的雨棚"
+  "why": "垮掉的雨棚",
+  "who": "賣菜的攤子留下的，人搬走了",
+  "use": "以前遮雨，現在拆工慢慢在拆"
  },
  "harbor_street__broken_sign_frame": {
   "m": 2.29,
   "kind": "still",
   "why": "招牌拆了一半",
-  "todo": "鬆脫的鐵片會晃"
- },
- "cables_hang": {
-  "m": 1.41,
-  "kind": "reacts",
-  "why": "沒收好的線"
+  "todo": "鬆脫的鐵片會晃",
+  "who": "食堂老闆以前架在屋頂",
+  "use": "招牌被風吹走，只剩鋼架和兩片板"
  },
  "container_back": {
   "m": 5.2,
@@ -909,13 +975,15 @@
   "m": 0.84,
   "kind": "reacts",
   "why": "倉庫的周轉箱",
-  "todo": "碰到會晃"
+  "who": "搬運工",
+  "use": "還沒送走的貨"
  },
  "barrels": {
   "m": 0.84,
   "kind": "reacts",
   "why": "柴油桶",
-  "todo": "子彈打到有悶響與火花"
+  "who": "搬運工",
+  "use": "空的柴油桶，等人回收"
  },
  "gantry_crane": {
   "m": 6.0,
@@ -926,17 +994,25 @@
  "dock_warehouse__watchdog_dock": {
   "m": 1.76,
   "kind": "moves",
-  "why": "看門狗充電"
+  "why": "看門狗充電",
+  "who": "倉庫的保全公司",
+  "use": "看門狗睡覺充電的地方",
+  "no_impact": "看門狗的家，頭目的規則自己管"
  },
  "dock_warehouse__floor_switch_plate": {
   "m": 0.48,
   "kind": "moves",
-  "why": "水底的開關"
+  "why": "水底的開關",
+  "who": "蓋排水坑的人",
+  "use": "水浮起貨櫃時踩住的開關",
+  "no_impact": "要走的機關，打不壞"
  },
  "dock_warehouse__water_pump": {
   "m": 1.06,
   "kind": "used",
-  "why": "抽走倉庫的水"
+  "why": "抽走倉庫的水",
+  "who": "維修工，現在有人蹲在旁邊修",
+  "use": "把坑裡的水抽出去"
  },
  "ali_kitchen__patched_umbrella": {
   "m": 0.92,
@@ -1941,5 +2017,92 @@
   "m": 1.67,
   "kind": "used",
   "why": "點滴"
+ },
+ "puddle": {
+  "m": 0.12,
+  "kind": "reacts",
+  "why": "低的地方排不掉的水",
+  "who": "雨水和漲水，低的地方排不掉",
+  "use": "沒有人放；走過會濺水"
+ },
+ "vending_machine": {
+  "m": 1.98,
+  "kind": "moves",
+  "why": "人會停下來的牆角",
+  "who": "飲料公司，跟食堂租了牆角",
+  "use": "工人下班買飲料，投幣口在胸口"
+ },
+ "trash_can": {
+  "m": 0.8,
+  "kind": "reacts",
+  "why": "路口與門邊",
+  "who": "清潔隊，每幾棟樓一個",
+  "use": "丟垃圾，桶口到腰"
+ },
+ "sunlit_district__sorting_bins": {
+  "m": 0.88,
+  "kind": "still",
+  "why": "人行道的分類回收桶"
+ },
+ "sunlit_district__street_tree_planter": {
+  "m": 2.81,
+  "kind": "still",
+  "why": "行道樹"
+ },
+ "sunlit_district__cafe_awning_set": {
+  "m": 2.02,
+  "kind": "still",
+  "why": "咖啡店門口的座位"
+ },
+ "harbor_street__tin_eave": {
+  "m": 0.46,
+  "kind": "reacts",
+  "why": "倉庫後門上方",
+  "who": "倉庫守衛",
+  "use": "下雨時在門口吃宵夜、抽菸不會淋到"
+ },
+ "harbor_street__tin_shelter": {
+  "m": 2.29,
+  "kind": "reacts",
+  "why": "公寓門口與兩棟樓中間的矮牆前",
+  "who": "發傳單那一家，白天擺東西、下雨躲人",
+  "use": "人站得進去，棚頂高過頭一個手掌"
+ },
+ "dock_warehouse__guard_table": {
+  "m": 0.75,
+  "kind": "reacts",
+  "why": "倉庫後門旁邊",
+  "who": "夜班守衛從家裡帶來的",
+  "use": "吃便當、放東西，桌面到腰下"
+ },
+ "dock_warehouse__guard_chair": {
+  "m": 0.85,
+  "kind": "reacts",
+  "why": "守衛的桌子旁邊",
+  "who": "夜班守衛",
+  "use": "背對後門坐著"
+ },
+ "dock_warehouse__dog_power_box": {
+  "m": 1.17,
+  "kind": "reacts",
+  "why": "狗屋旁邊",
+  "who": "倉庫的保全公司",
+  "use": "看門狗的充電座從這裡接電"
+ },
+ "door_parts__steel_frame": {
+  "m": 1.99,
+  "kind": "still",
+  "why": "倉庫後門",
+  "who": "蓋倉庫的人",
+  "use": "守衛出去吃宵夜走的小門",
+  "no_impact": "牆上的門，現在鎖著"
+ },
+ "door_parts__steel_leaf": {
+  "m": 1.61,
+  "kind": "still",
+  "why": "倉庫後門",
+  "who": "蓋倉庫的人",
+  "use": "門把到腰，鎖著",
+  "no_impact": "牆上的門，現在鎖著"
  }
 }

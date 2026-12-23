@@ -107,4 +107,5 @@ channel_scenes = Dictionary[StringName, StringName]({&"watchdog_gate": &"ch1_c11
 channel_done_flags = Dictionary[StringName, StringName]({&"watchdog_gate": &"watchdog_defeated", &"flood_c": &"ch1_flood_gate_open"})
 story_triggers = PackedStringArray("ch1_g07_dog", "ch1_g10_pit", "ch1_g10_pit2", "ch1_g10_cross")
 restrained_view_columns = Vector2i(3, 19)
+scenery_reacts = true
 death_credit_cap = 250

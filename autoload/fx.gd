@@ -630,6 +630,7 @@ func explosion(position: Vector2, radius: float, damage: int, team: Combat.Team,
 		return
 	# 附近會搖的擺設被震得往外擺（BG-64）。
 	get_tree().call_group(SwayKick.GROUP, &"blast", position, radius)
+	get_tree().call_group(PropImpact.GROUP, &"blast", position, radius)
 	var blast := Explosion.new()
 	blast.radius = radius
 	blast.damage = damage

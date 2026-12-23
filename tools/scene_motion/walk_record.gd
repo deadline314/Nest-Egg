@@ -4,7 +4,8 @@ extends Node
 ##   godot --path . --write-movie <out.avi> --fixed-fps 30 res://tools/scene_motion/walk_record.tscn -- --level=ch1_stall --from=8 --route="walk:24,wait:1.5,jump,wait:1,shoot,close:26:18:3:5"
 ## --from 是出發的欄；--row 是腳底的列（多層的區域要寫，不寫就是入口的高度）。
 ## 步驟：walk:欄、leap:欄（起跳並走到那一欄，上平台或跨過東西）、wait:秒、jump、shoot（往面向的前方開一槍）、close:欄:列:倍率:秒（鏡頭拉近停著看，再回到主角）、
-## hold:欄:列:倍率（鏡頭停在那裡，主角照常走過去，看被碰到的反應）、free（鏡頭還給主角）。
+## hold:欄:列:倍率（鏡頭停在那裡，主角照常走過去，看被碰到的反應）、free（鏡頭還給主角）、
+## aim:欄:列（瞄準那一格，到下一次走路為止）、fire:秒（按住開槍）、melee（近戰一下）。--enemies=1 留著敵人（主角不會倒下）。--flags=甲,乙 先立好的劇情旗標。
 ## 錄影每格都寫進檔案：走不動半秒就算到了，整段最多 MAX_SECONDS 秒。只有開發工具用，不進遊戲。
 
 const MAX_SECONDS := 120.0
@@ -13,6 +14,8 @@ var _level_id := "ch1_stall"
 var _from := 8
 var _row := -1
 var _route := "walk:40,wait:1,walk:8"
+var _keep_enemies := false
+var _flags := PackedStringArray()
 
 
 func _ready() -> void:
@@ -25,8 +28,12 @@ func _ready() -> void:
 			"from": _from = int(parts[1])
 			"row": _row = int(parts[1])
 			"route": _route = parts[1]
+			"enemies": _keep_enemies = parts[1] == "1"
+			"flags": _flags = parts[1].split(",", false)
 	get_tree().create_timer(MAX_SECONDS).timeout.connect(get_tree().quit)
 	GameState.start_new_run(GameState.difficulties[1])
+	for flag in _flags:
+		GameState.set_flag(StringName(flag))
 	var data := (load("res://data/levels/%s.tres" % _level_id) as LevelData).duplicate()
 	data.announce_area = false
 	data.show_chapter_card = false
@@ -38,10 +45,13 @@ func _ready() -> void:
 	for i in 40:
 		await get_tree().process_frame
 	level.hud.visible = false
-	for node in get_tree().get_nodes_in_group(&"enemies"):
-		node.queue_free()
+	if not _keep_enemies:
+		for node in get_tree().get_nodes_in_group(&"enemies"):
+			node.queue_free()
 	var tile := float(level._layout.tile_size)
 	var player := level.player
+	if _keep_enemies:
+		player.health.grant_invulnerability(MAX_SECONDS, false)
 	AimInput.set_virtual_gamepad(player, true)  # 瞄準跟著走的方向，不讀也不動真的滑鼠
 	AimInput.restore_direction(Vector2.RIGHT)
 	player.global_position = Vector2(_from * tile + tile * 0.5, player.global_position.y if _row < 0 else float(_row) * tile - 2.0)
@@ -58,6 +68,12 @@ func _ready() -> void:
 			"wait": await _wait(float(words[1]))
 			"jump": await _press(&"jump", 0.35)
 			"shoot": await _press(&"shoot", 0.1)
+			"fire": await _press(&"shoot", float(words[1]))
+			"melee": await _press(&"melee", 0.1)
+			"aim":
+				var target := Vector2(float(words[1]) + 0.5, float(words[2]) + 0.5) * tile
+				AimInput.restore_direction((target - player.global_position - Vector2(0.0, -Player.BODY_SIZE.y * 0.62)).normalized())
+				await _wait(0.25)
 			"close":
 				_hold(Vector2(float(words[1]), float(words[2])) * tile, float(words[3]))
 				await _wait(float(words[4]))

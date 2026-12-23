@@ -7,4 +7,5 @@ script = ExtResource("1_arec8")
 id = &"trash_can"
 display_name = "垃圾桶"
 texture = "res://art/environment/props/trash_can.png"
-size = Vector2(9.6, 16.5)
+size = Vector2(15.7, 27)
+impacts = PackedStringArray("bell")

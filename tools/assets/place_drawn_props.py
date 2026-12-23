@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Hand-delivered drawings of single objects -> game pictures (BG-147).
+
+    python tools/assets/place_drawn_props.py [id ...]
+
+Sources: assets_src/generated/drawn_props/<id>.png (transparent, larger than needed). The picture is cut to its outline, scaled to
+`TEXELS` texture pixels per world pixel at the real height in LIST, given a normal map, and its .tres is created or resized.
+"""
+from __future__ import annotations
+
+import sys
+
+import numpy as np
+from PIL import Image
+
+from build_props import ROOT, fmt, set_field
+from depth_normals import depth_normal_map
+
+TEXELS = 8.0
+# id: (display name, world height in px (58 px = 1.7 m), normal profile, extra fields of a new .tres)
+LIST = {
+    "harbor_street__tin_shelter": ("鐵皮棚", 78.0, "flat", 'impacts = PackedStringArray("metal")\n'),
+    "harbor_street__tin_eave": ("鐵皮雨遮", 15.5, "flat", 'impacts = PackedStringArray("metal")\n'),   # 鐵皮棚的棚頂，裁掉柱子，裝在牆上
+    "dock_warehouse__guard_table": ("守衛的摺疊桌", 25.5, "pillow", 'wall_shadow = true\nimpacts = PackedStringArray("metal")\n'),
+    "dock_warehouse__guard_chair": ("守衛的摺疊椅", 29.0, "pillow", 'wall_shadow = true\nnudge = 1.2\nimpacts = PackedStringArray("metal")\n'),
+    "dock_warehouse__dog_power_box": ("狗屋的配電箱", 40.0, "pillow", 'wall_shadow = true\nimpacts = PackedStringArray("power", "metal")\n'),
+    "common__splinter_pile": ("碎木板", 6.0, "pillow", ""),
+    "common__glass_pile": ("碎玻璃", 2.4, "pillow", ""),
+    "common__crushed_boxes": ("壓扁的紙箱", 11.5, "pillow", ""),
+}
+TRES = """[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"{id}"
+display_name = "{name}"
+texture = "res://{art}"
+size = Vector2(1, 1)
+category = &"scene"
+{extra}"""
+
+
+def place(ident: str) -> None:
+    name, height, profile, extra = LIST[ident]
+    scene = ident.split("__")[0]
+    source = Image.open(ROOT / f"assets_src/generated/drawn_props/{ident}.png").convert("RGBA")
+    a = np.asarray(source).astype(np.float32) / 255.0
+    ys, xs = np.nonzero(a[..., 3] > 0.25)
+    a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    size = (round(a.shape[1] * height * TEXELS / a.shape[0]), round(height * TEXELS))
+    # premultiplied, so the colour under transparent pixels does not bleed into the edge
+    pre = np.dstack([a[..., :3] * a[..., 3:], a[..., 3]])
+    small = np.dstack([np.asarray(Image.fromarray(pre[..., c]).resize(size, Image.LANCZOS)) for c in range(4)])
+    alpha = np.clip(small[..., 3:], 0.0, 1.0)
+    out = np.dstack([np.clip(small[..., :3] / np.maximum(alpha, 1e-3), 0.0, 1.0), alpha])
+    art = ROOT / f"art/environment/scene_props/{scene}/{ident}.png"
+    Image.fromarray((out * 255.0 + 0.5).astype(np.uint8), "RGBA").save(art)
+    Image.fromarray((depth_normal_map(out, profile) * 255.0 + 0.5).astype(np.uint8), "RGBA").save(art.with_name(f"{ident}_n.png"))
+    tres = ROOT / f"data/environment/scene_props/{scene}/{ident}.tres"
+    text = tres.read_text(encoding="utf-8") if tres.exists() else TRES.format(id=ident, name=name, art=art.relative_to(ROOT).as_posix(), extra=extra)
+    text = set_field(text, "size", f"Vector2({fmt(size[0] / TEXELS)}, {fmt(size[1] / TEXELS)})")
+    tres.write_text(text, encoding="utf-8", newline="\n")
+    print(ident, size[0] / TEXELS, size[1] / TEXELS)
+
+
+if __name__ == "__main__":
+    wanted = sys.argv[1:] or [i for i in LIST if (ROOT / f"assets_src/generated/drawn_props/{i}.png").exists()]
+    for one in wanted:
+        place(one)

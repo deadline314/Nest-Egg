@@ -126,6 +126,23 @@ func _ready() -> void:
 	_on_display_changed()
 
 
+## 光來自一盞燈（source = lamp）：那盞燈被射暗，主光的光暈與光柱一起熄。
+func follow(lamp: Lamp) -> void:
+	if lamp == null:
+		return
+	lamp.went_out.connect(_go_out)
+	if lamp.shot_out:
+		_go_out()
+
+
+func _go_out() -> void:
+	set_process(false)
+	Settings.display_changed.disconnect(_on_display_changed)
+	_light.enabled = false
+	for layer: Node2D in [_back, _sheen, _front]:
+		layer.hide()
+
+
 func _process(delta: float) -> void:
 	_time += delta
 	occlusion = _target_occlusion()

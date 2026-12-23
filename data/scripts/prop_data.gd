@@ -102,6 +102,9 @@ const DRIP_HEIGHT_MAX := 8.0
 @export var caption_color: Color = Color(0.9, 0.96, 1.0)
 ## 裝飾分類（預覽與檢查用）。
 @export var category: StringName = &"street"
+## 打起來會怎樣（BG-146，PropImpact）：light 打得壞、bell 引得到人、power 通電、puddle 導電的積水、water 水管漏水、steam 噴蒸汽、hang 射斷掉下來、
+## glass／wood／box／paper／metal／stone 掉碎塊破洞。可以寫好幾種；每一種的樣子在 data/environment/prop_impacts.json。
+@export var impacts: PackedStringArray = PackedStringArray()
 
 
 func validate() -> PackedStringArray:
@@ -118,6 +121,8 @@ func validate() -> PackedStringArray:
 		problems.append("道具 %s 蒸汽散布無效" % id)
 	if has_local_flow() and not local_flow_valid():
 		problems.append("道具 %s 局部水流 UV 無效" % id)
+	if not impacts.is_empty() and not PropImpact.problem(self).is_empty():
+		problems.append("道具 %s 的反應有問題：%s" % [id, PropImpact.problem(self)])
 	if not caption.is_empty() and not caption_problem().is_empty():
 		problems.append("道具 %s 的看板字有問題：%s" % [id, caption_problem()])
 	for check: Array in [["熱氣", steam_wisps_problem() if not steam_wisps.is_empty() else ""], ["呼吸", breathe_problem() if breathe_region.size.x > 0.0 else ""],

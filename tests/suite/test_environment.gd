@@ -51,6 +51,7 @@ func run() -> void:
 	await preload("res://tests/helpers/wet_ground_checks.gd").run(self)
 	await preload("res://tests/helpers/weather_audio_checks.gd").run(self)
 	await preload("res://tests/helpers/living_props_checks.gd").run(self)
+	await preload("res://tests/helpers/prop_impact_checks.gd").run(self)
 	preload("res://tests/helpers/visual_clutter_checks.gd").run(self)
 	await preload("res://tests/helpers/window_rain_checks.gd").run(self)
 	await _test_training_art()

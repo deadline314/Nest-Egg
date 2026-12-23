@@ -12,6 +12,8 @@ const LIT := 0.14
 const VIVID := 0.22
 ## 和主角站在同一條地面線上的樓，一樓至少要放得下一扇她走得進去的門（主角身高 1.25 倍，BG-124）。
 const DOOR_ROOM := 58.0 * 1.25
+## 貼在地上的水窪這麼矮，不占畫面，不算一件擺設。
+const FLAT := 6.0
 
 static var _lights: Dictionary = {}
 
@@ -91,7 +93,7 @@ static func count_windows(data: LevelData, layout: LevelLayout, theme: Environme
 	var occupied: Array[Vector2i] = []
 	for entry in props:
 		var prop := _prop(str(entry["id"]), theme)
-		if prop == null:
+		if prop == null or prop.size.y <= FLAT:
 			continue
 		occupied.append(Vector2i(int(entry["x"]), int(entry["x"]) + ceili(prop.size.x / layout.tile_size)))
 		if _moves(prop):

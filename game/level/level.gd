@@ -799,7 +799,8 @@ func _spawn_static_entities() -> void:
 			lamp.use_flicker(state, hash(Vector2i(tile, lamp_row)))
 			if LampFlicker.buzz(lamp.flicker_state) > 0.0:
 				buzzing.append(lamp)
-		lamp.shootable = data.shootable_lamps
+		lamp.shootable = data.shootable_lamps or data.scenery_reacts
+		lamp.hinted = data.shootable_lamps
 		_world.add_child(lamp)
 	if not buzzing.is_empty():
 		var buzz := LampBuzz.new()
@@ -1060,6 +1061,8 @@ func _place_prop(prop: PropData, top_left: Vector2, flip: bool, standing: bool) 
 	var node := PropNode.new()
 	node.setup(prop, top_left, flip, standing)
 	_world.add_child(node)
+	if data.scenery_reacts and not prop.impacts.is_empty():
+		PropImpact.attach(node)
 	return node
 
 
@@ -1165,6 +1168,8 @@ func _spawn_key_light() -> void:
 		return _layout.surface_heights[clampi(int(x / _layout.tile_size), 0, _layout.surface_heights.size() - 1)])
 	_world.add_child(key)
 	_lighting.key_light = key
+	if key_data.source == "lamp":
+		key.follow(Lamp.nearest(key.global_position, KeyLightData.LAMP_REACH * _layout.tile_size))
 	# 立面的窗光往主光色靠，只留少數原色當點綴（BG-69）。一棟一棟排好的區域（BG-114）窗光的顏色已經成組，不再改。
 	if is_instance_valid(_back_wall) and (data.environment == null or not data.environment.is_arranged(_layout.width)):
 		_back_wall.tint_windows(key_data.color, WINDOW_KEY_MIX)

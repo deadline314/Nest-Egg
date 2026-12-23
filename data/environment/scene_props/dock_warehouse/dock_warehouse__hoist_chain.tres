@@ -11,3 +11,4 @@ sway_hang = true
 sway = 1.4
 size = Vector2(11, 96)
 category = &"scene"
+impacts = PackedStringArray("hang")

@@ -78,7 +78,7 @@
 			"height": 56.0,
 			"id": "ch1_street",
 			"layout_path": "res://data/levels/ch1_street_map.json",
-			"sha256": "e6876aae247dd5f748c19f55cbeee6dcd0b363f1a71e53cd28e955e67ec24f28",
+			"sha256": "3fad2fc1c2c7a7304cf8aaaae1c27699bf576d20ff5fde598fcde1f55646c852",
 			"tile_size": 16.0
 		},
 		{
@@ -96,7 +96,7 @@
 			"height": 56.0,
 			"id": "ch1_warehouse",
 			"layout_path": "res://data/levels/ch1_warehouse_map.json",
-			"sha256": "6a865c3c55598053f74a2c24df3c6db4df1b47548d92be25e53a4ea2064f2cd9",
+			"sha256": "545170c5187bca682b871896a5973c32664b9233811708877e13289c75e35c9f",
 			"tile_size": 16.0
 		},
 		{

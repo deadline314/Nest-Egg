@@ -136,6 +136,7 @@ static func _load() -> void:
 			"emit": clampf(float(entry.get("emit", 0.0)), 0.0, 1.0),
 			"aim_x": clampf(float(entry.get("aim_x", 0.0)), -1.0, 1.0),
 			"pole": StringName(str(entry.get("pole", ""))),
+			"tough": bool(entry.get("tough", false)),
 		}
 	var fallback: Variant = raw.get("fallback", {})
 	if fallback is Dictionary:

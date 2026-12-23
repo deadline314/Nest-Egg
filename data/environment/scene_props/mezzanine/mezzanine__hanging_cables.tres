@@ -13,3 +13,4 @@ sway = 1.0
 has_glow = true
 size = Vector2(26.6, 66)
 category = &"scene"
+impacts = PackedStringArray("power")
