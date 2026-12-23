@@ -635,6 +635,11 @@ func _test_world_text_fits() -> void:
 				over.append("%s（%s %d 行）" % [id, kind, count])
 	var opening := WorldText.paragraph("我是這裡的守衛長。請先離開樓梯，天線旁邊沒有欄杆，會掉下去。", &"ambient")
 	check(opening.get_line_range(opening.get_line_count() - 1).y - opening.get_line_range(opening.get_line_count() - 1).x > 3, "最後一行不會只剩一兩個字（%s）" % opening.get_line_range(opening.get_line_count() - 1))
+	var waiting := "先生不好意思，我在等我兒子，他下班就會來接我了。"
+	var broken := WorldText.paragraph(waiting, &"addressed")
+	var letters: PackedInt32Array = MapBubbles.glyph_layout(broken)["char"]
+	check(broken.get_line_count() == 2 and broken.get_line_range(1).x == waiting.find("他下班") + 1, "兩行的話在標點後面換行，不拆開詞（%s）" % broken.get_line_range(1))
+	check(range(waiting.length()).all(func(i: int) -> bool: return letters.has(i)) and letters[-1] == waiting.length() - 1, "換行不影響逐字出現的順序（%s）" % [letters])
 	check(bubble_lines > 40, "檢查到地圖氣泡的台詞（%d 句）" % bubble_lines)
 	var pickups := 0
 	for folder: String in ["res://data/consumables", "res://data/weapons", "res://data/weapons/melee", "res://data/story_items"]:

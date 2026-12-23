@@ -4,22 +4,31 @@ extends ThornSuite
 
 var _ended: Array = []
 var _cells: Array = []
+var _said: Array = []
 
 
 func run() -> void:
 	EventBus.boss_cells_changed.connect(_on_cells)
+	Story.scene_started.connect(_on_said)
 	await _open()
 	_boss.resolved.connect(func(outcome: StringName, reads: int) -> void: _ended.append([outcome, reads]))
 	await _test_first_fall()
 	await _test_wait()
+	await _test_answers()
 	await _test_refuse()
 	await end_level(_level)
 	await _open()
 	_boss.resolved.connect(func(outcome: StringName, reads: int) -> void: _ended.append([outcome, reads]))
 	await _test_cut_while_down()
 	_test_no_chair()
+	_test_defeat_cards()
 	await end_level(_level)
 	EventBus.boss_cells_changed.disconnect(_on_cells)
+	Story.scene_started.disconnect(_on_said)
+
+
+func _on_said(id: StringName, _mode: StringName) -> void:
+	_said.append(String(id))
 
 
 func _on_cells(left: int, total: int, _label: String) -> void:
@@ -51,6 +60,7 @@ func _test_first_fall() -> void:
 	check(_boss.health.current == health and _boss.chair.lit == 3 and _cells.is_empty(), "nothing hurts him on the ground and the chair has not read her yet")
 	await physics_frames(int(_boss._read_at.x * 60.0) + 10)
 	check(_boss.reads == 1 and _boss.chair.lit == 2 and _cells == [[3, 3], [2, 3]], "the chair reads his mother once: one lamp and one cell go out")
+	check(_said.has(String(ThornBoss.RISING)), "the heroine says once what the chair did")
 	check(await wait_state(_boss, &"idle", 600), "he gets up by himself")
 	check(_boss.health.current == roundi(_boss.health.max_health * 0.6) and _boss.phase_set == "second" and is_equal_approx(_boss._walk, 40.0), "he goes on with six tenths of his health and walks slower")
 
@@ -75,6 +85,23 @@ func _test_wait() -> void:
 	_hit(1)
 	await physics_frames(30)
 	check(not _boss._call_due, "he does not call anybody in the second life")
+
+
+## 他等的時候她回話：三句，照順序，隔一陣子才有下一句；她開口的那次他聽得比較久。椅子在畫面外時，話從畫面邊緣傳來。
+func _test_answers() -> void:
+	check(_boss._answered == 1 and _said.has(ThornBoss.ANSWERS[0]) and not _said.has(ThornBoss.ANSWERS[1]), "his mother answers the first wait and stays quiet for the next one")
+	for i in [1, 2]:
+		await wait_state(_boss, &"idle", 600)
+		_boss._answer_rest = 0.0
+		_place(33.0)
+		check(await wait_state(_boss, &"listen", 900), "he stops again")
+		check(_boss._answered == i + 1 and _said.back() == ThornBoss.ANSWERS[i] and is_equal_approx(_boss._listen_for, 1.4), "answer %d comes and he listens longer (%s)" % [i + 1, _said])
+		var voice := _boss.chair.voice
+		var view := voice.get_viewport().get_canvas_transform().affine_inverse() * voice.get_viewport_rect()
+		check(view.has_point(voice.global_position) and _level._bubble_anchor(String(ThornChair.SPEAKER)) == voice and int(voice.get_meta(MapBubbles.VOICE_SIDE)) == 1, "her words come from the side of the screen she is on (%s in %s)" % [voice.global_position, view])
+	await wait_state(_boss, &"idle", 600)
+	_boss._answer_rest = 0.0
+	check(await wait_state(_boss, &"listen", 900) and _boss._answered == 3 and is_equal_approx(_boss._listen_for, 0.8), "after three answers he waits and hears nothing")
 
 
 ## 第二次倒下：單膝跪著自己按掉，只回報一次，椅子的燈不再減少，走到椅座邊坐下。
@@ -107,6 +134,17 @@ func _test_cut_while_down() -> void:
 	_boss.cut_box.opened.emit()
 	check(_ended.is_empty(), "cutting the link while he is down waits")
 	check(await wait_state(_boss, &"released", 600) and _ended == [[&"cut_after", 1]], "he gets up and it ends as cut after one fall (%s)" % [_ended])
+	check(_said.back() == String(ThornBoss.CUT_ANSWER), "his mother has the last word (%s)" % [_said])
+
+
+## 他的每一種傷害都有自己的敗北卡。
+func _test_defeat_cards() -> void:
+	var sources: Array[StringName] = [ThornWater.SOURCE]
+	for id: StringName in _boss.pattern.moves:
+		var source := str((_boss.pattern.moves[id]["params"] as Dictionary).get("source", ""))
+		if source != "":
+			sources.append(StringName(source))
+	check(sources.size() == 5 and sources.all(DefeatCodex.has_card), "every way he can kill has its own card (%s)" % [sources])
 
 
 ## 找不到椅子：記下來，讀取照樣算，只是沒有燈。

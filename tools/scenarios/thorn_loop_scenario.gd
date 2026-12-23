@@ -66,6 +66,7 @@ func _play() -> void:
 		last[0] = now
 	get_tree().process_frame.connect(tick)
 	await _go(24.5)
+	await _until(&"idle", 20.0)  # 等他登場完
 	thorn._storm_wait = 1000.0 if _style == "cling" else minf(thorn._storm_wait, 4.0)
 	while _clock < _seconds and thorn.is_fighting():
 		_think(thorn)

@@ -426,9 +426,29 @@
   "note": "6.06 凜：看見錨椅上的母親"
  },
  "她是我母親。請妳退到門外面去。": {
-  "ja": "私の母です。二つ目に、扉の外まで下がってください。",
-  "en": "She's my mother. Second, please step back outside the door.",
-  "note": "6.06 棘：「第二」接他前一句的第一個請求（離開樓梯），照逐條指示的口氣"
+  "ja": "私の母です。扉の外まで下がってください。",
+  "en": "She's my mother. Please step back outside the door.",
+  "note": "6.06 棘：回答凜問的人，再請她離開"
+ },
+ "……他爬得起來，是因為椅子拿走了他媽媽的一段記憶。": {
+  "ja": "……立てたのは、あの椅子がお母さんの記憶を持っていったからだ。",
+  "en": "...He only got up because that chair took one of his mother's memories.",
+  "note": "6.06 棘第一次倒下後爬起來，凜看懂了"
+ },
+ "你今天怎麼這麼早就回來了？肚子餓不餓？": {
+  "ja": "今日はずいぶん早いのねえ。お腹、空いてない？",
+  "en": "You're home so early today. Are you hungry?",
+  "note": "6.06 棘的母親：還認得兒子，以為他下班回家"
+ },
+ "先生不好意思，我在等我兒子，他下班就會來接我了。": {
+  "ja": "すみませんねえ、息子を待ってるんです。仕事が終わったら、迎えに来てくれるので。",
+  "en": "Excuse me, sir. I'm waiting for my son. He's coming to pick me up after work.",
+  "note": "6.06 棘的母親：記得有兒子，把眼前的他當成別人"
+ },
+ "請問你是哪位？是來修燈的嗎？": {
+  "ja": "あの、どちらさま？　電気を直しに来た方？",
+  "en": "I'm sorry, who are you? Are you here to fix the light?",
+  "note": "6.06 棘的母親：不記得在等誰了；召雷時燈會變暗，所以以為他是來修燈的"
  },
  "媽，這次我自己來按。妳坐著就好。": {
   "ja": "母さん、今度は自分で押すよ。座ってて。",
@@ -489,6 +509,11 @@
   "ja": "帽子のつばの名前で、診療所の記録を照合する。",
   "en": "Check the clinic records against the name on the hat brim.",
   "note": "6.11 SQ4 支線目標"
+ },
+ "你擋到門了，讓我看一下外面。我兒子應該快回來了。": {
+  "ja": "ちょっと、ドアの前を空けてくれる？　外が見たいの。息子がそろそろ帰ってくるから。",
+  "en": "You're in front of the door. Let me see outside. My son should be home soon.",
+  "note": "6.06 斷線時，棘的母親不知道擋在前面的是兒子"
  },
  "你擋著門了，讓我看一眼外面。": {
   "ja": "ドアの前に立ってるわよ。ちょっと外を見せてちょうだい。",

@@ -8,6 +8,9 @@ extends RefCounted
 ## 畫面像素是 640×360 的設計畫布（720p 乘 2、1080p 乘 3），和 HUD、選單的字級同一套單位。
 
 const CANVAS_WIDTH := 640.0
+const CLAUSE_ENDS := "，。？！；"
+## 段落上的記號：在第幾個字前面多加了一個換行。
+const CUT := &"cut"
 ## 每一類世界文字：字體角色、最大寬度（畫面寬度的比例）、最多幾行（文字大小 1.2 倍時也要放得下）。
 const KINDS := {
 	## 互動提示（按鍵邀請）：一句話講重點。
@@ -78,8 +81,31 @@ static func paragraph(text: String, kind: StringName, width := -1.0) -> TextPara
 	result.break_flags = TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE
 	result.width = minf(limit, maxf(1.0, face.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x))
 	result.add_string(text, face, size)
-	_even_lines(result, size)
+	var cut := _clause_cut(text, face, size, limit) if result.get_line_count() == 2 else 0
+	if cut > 0:
+		result.clear()
+		result.width = limit
+		result.add_string(text.insert(cut, "\n"), face, size)
+		result.set_meta(CUT, cut)
+	else:
+		_even_lines(result, size)
 	return result
+
+
+## 兩行的話在標點後面換行，不把一個詞拆成兩半：回傳第二行從第幾個字開始；沒有兩行差不多長的斷法就是 0。
+static func _clause_cut(text: String, face: Font, size: int, limit: float) -> int:
+	var best := 0
+	var best_width := INF
+	for i in range(1, text.length()):
+		if not text[i - 1] in CLAUSE_ENDS or text[i] in CLAUSE_ENDS or text[i] in "」』）":
+			continue
+		var first := face.get_string_size(text.left(i), HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+		var second := face.get_string_size(text.substr(i), HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+		var longer := maxf(first, second)
+		if longer <= limit and minf(first, second) >= longer * 0.4 and longer < best_width:
+			best = i
+			best_width = longer
+	return best
 
 
 ## 最後一行只剩一兩個字時，把整段收窄到各行差不多長（行數不變）。

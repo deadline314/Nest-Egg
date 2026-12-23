@@ -564,6 +564,10 @@ func _bubble_anchor(speaker_id: String) -> Node2D:
 			continue
 		if nearest == null or is_instance_valid(player) and enemy.global_position.distance_squared_to(player.global_position) < nearest.global_position.distance_squared_to(player.global_position):
 			nearest = enemy
+	if nearest == null:
+		for node in get_tree().get_nodes_in_group(MapBubbles.VOICES):
+			if String(node.get_meta(MapBubbles.VOICE_OF, &"")) == speaker_id:
+				return node as Node2D
 	return nearest
 
 

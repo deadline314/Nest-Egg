@@ -1,7 +1,7 @@
 class_name ThornChair
 extends Node2D
 ## 棘身後那張椅子的三盞小燈（NE-560 第 6 步）：母親每被讀一次就滅一盞，玻璃罩亮一下、低鳴一聲。
-## 找不到椅子時燈不畫，其餘照常。
+## 她說的話也從這裡出來（voice）：椅子不在畫面裡時，話從靠近她的那一邊傳來。找不到椅子時燈不畫、話不說，其餘照常。
 
 const LAMPS := 3
 const GAP := 7.0
@@ -9,8 +9,12 @@ const DROP := 7.0
 const READ_TIME := 1.4
 const LIT := Color(0.55, 0.95, 0.9)
 const OFF := Color(0.16, 0.2, 0.22)
+## 她在劇本裡的講者代號；聲音離畫面邊緣至少這麼遠。
+const SPEAKER := &"thorn_mother"
+const VOICE_EDGE := 24.0
 
 var lit := LAMPS
+var voice: Node2D
 
 var _chair: PropNode
 var _reading := 0.0
@@ -37,7 +41,27 @@ func setup(boss_id: StringName, hooks: Dictionary) -> bool:
 		return false
 	LightKit.mark_emissive(self)
 	global_position = _chair.to_global(Vector2(_chair.data.size.x * 0.5, _chair.data.size.y + DROP))
+	voice = Node2D.new()
+	voice.set_meta(MapBubbles.LISTENED, true)
+	voice.set_meta(MapBubbles.VOICE_OF, SPEAKER)
+	voice.add_to_group(MapBubbles.VOICES)
+	add_child(voice)
 	return true
+
+
+## 她說一句話。椅子不在就不說。
+func say(scene: StringName) -> bool:
+	if _chair == null:
+		return false
+	_place_voice()
+	set_process(true)
+	return Story.play(scene, false)
+
+
+func _place_voice() -> void:
+	var view := get_viewport().get_canvas_transform().affine_inverse() * get_viewport_rect()
+	voice.global_position = Vector2(clampf(global_position.x, view.position.x + VOICE_EDGE, view.end.x - VOICE_EDGE), clampf(global_position.y, view.position.y, view.end.y))
+	voice.set_meta(MapBubbles.VOICE_SIDE, int(signf(global_position.x - voice.global_position.x)))
 
 
 ## 讀走一格：玻璃罩亮一下再暗回來，最右邊那一盞閃兩下熄掉。
@@ -51,11 +75,12 @@ func read_once() -> void:
 
 
 func _process(delta: float) -> void:
+	_place_voice()  # 讀過一次之後她隨時會開口，位置一直跟著鏡頭
+	if _reading <= 0.0:
+		return
 	_reading = maxf(0.0, _reading - delta)
 	_chair.supply = 1.0 + 0.7 * sin(PI * _reading / READ_TIME)
 	queue_redraw()
-	if _reading <= 0.0:
-		set_process(false)
 
 
 func _draw() -> void:

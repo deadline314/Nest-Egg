@@ -239,6 +239,8 @@
     "second_share": 0.6,
     "second_walk": 40,
     "listen": 0.8,
+    "listen_answered": 1.4,
+    "answer_gap": 6,
     "listen_poise": 2,
     "read_at": [2.2, 1.4],
     "rise_at": [3.4, 1.8],
@@ -247,6 +249,7 @@
     "refuse_press": 3.7,
     "refuse_time": 5.4,
     "seat": 65.3,
+    "aside": 57.5,
     "water_live": 1.2,
     "water_damage": 2
   }

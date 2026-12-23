@@ -59,6 +59,11 @@ const SPEAKERS := 2
 const AMBIENT_VOICE_DB := -6.0
 ## 凜正在跟蹤、偷聽的人帶著這個記號：他的話是這一段的重點，字照對凜說的話那樣大。
 const LISTENED := &"listened_to"
+## 不是人物、也會說話的東西：放進這個群組，並用 VOICE_OF 記下它是哪一位講者。
+const VOICES := &"bubble_voices"
+const VOICE_OF := &"voice_of"
+## 說話的東西不在畫面裡：這個記號是它在哪一邊（-1 左、1 右），0 是看得到。看不到人的話要寫出是誰說的。
+const VOICE_SIDE := &"voice_side"
 const READ_TAIL := 0.9
 var _speeches: Array[LineSpeech] = []
 
@@ -537,10 +542,19 @@ func _draw() -> void:
 		draw_set_transform(box.position, 0.0, Vector2.ONE * unit)
 		UiStyle.shade(self, Rect2(Vector2.ZERO, box.size / unit), alpha)
 		draw_set_transform_matrix(Transform2D.IDENTITY)
-		# 指向線：從最靠近講者的那一邊到講者頭頂，看得出是誰在講。
-		var head: Vector2 = bubble["pos"] + Vector2(0.0, -HEAD_HEIGHT + 2.0)
-		var tip := Vector2(clampf(head.x, box.position.x + 6.0 * unit, box.end.x - 6.0 * unit), box.end.y)
-		draw_line(tip, head if head.y > tip.y + 2.0 * unit else tip + Vector2(0.0, TAIL * unit), Color(UiStyle.color(&"accent"), 0.7 * alpha), unit)
+		# 指向線：從最靠近講者的那一邊到講者頭頂，看得出是誰在講；講者在畫面外就朝那一邊畫，上面寫名字。
+		var target: Node2D = (bubble["target"] as WeakRef).get_ref() as Node2D
+		var away := int(target.get_meta(VOICE_SIDE, 0)) if target != null else 0
+		var line_ink := Color(UiStyle.color(&"accent"), 0.7 * alpha)
+		if away != 0:
+			var edge := Vector2(box.end.x if away > 0 else box.position.x, box.get_center().y)
+			draw_line(edge, edge + Vector2(away * TAIL * 2.0 * unit, 0.0), line_ink, unit)
+			draw_set_transform(box.position, 0.0, Vector2.ONE * unit)
+			draw_string(_font, Vector2(PADDING.x, -NAME_GAP), str(bubble["name"]), HORIZONTAL_ALIGNMENT_LEFT, -1.0, WorldText.font_size(&"ambient"), Color(UiStyle.color(&"accent"), alpha))
+		else:
+			var head: Vector2 = bubble["pos"] + Vector2(0.0, -HEAD_HEIGHT + 2.0)
+			var tip := Vector2(clampf(head.x, box.position.x + 6.0 * unit, box.end.x - 6.0 * unit), box.end.y)
+			draw_line(tip, head if head.y > tip.y + 2.0 * unit else tip + Vector2(0.0, TAIL * unit), line_ink, unit)
 		draw_set_transform(box.position, 0.0, Vector2.ONE * unit)
 		var paragraph: TextParagraph = bubble["paragraph"]
 		var origin := PADDING
@@ -585,6 +599,7 @@ static func glyph_layout(paragraph: TextParagraph) -> Dictionary:
 	var sizes := PackedInt32Array()
 	var fonts: Array[RID] = []
 	var y := 0.0
+	var cut := int(paragraph.get_meta(WorldText.CUT, -1))
 	for line in paragraph.get_line_count():
 		var rid := paragraph.get_line_rid(line)
 		y += server.shaped_text_get_ascent(rid)
@@ -593,10 +608,10 @@ static func glyph_layout(paragraph: TextParagraph) -> Dictionary:
 			var advance := float(glyph.get("advance", 0.0))
 			for r in int(glyph.get("repeat", 1)):
 				var font: RID = glyph.get("font_rid", RID())
-				if font.is_valid():
+				if font.is_valid() and int(glyph.get("start", 0)) != cut:
 					positions.append(Vector2(x, y) + (glyph.get("offset", Vector2.ZERO) as Vector2))
 					indices.append(int(glyph.get("index", 0)))
-					chars.append(int(glyph.get("start", 0)))
+					chars.append(int(glyph.get("start", 0)) - (1 if cut > 0 and int(glyph.get("start", 0)) > cut else 0))  # 換行是後來加的，字的順序照原句
 					sizes.append(int(glyph.get("font_size", 0)))
 					fonts.append(font)
 				x += advance

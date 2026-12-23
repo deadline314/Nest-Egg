@@ -2,7 +2,7 @@
 
 打的過程在 data/bosses/thorn.json 與 game/enemies/thorn_boss.gd；頭目只寫 END（怎麼結束），存成一筆的是檢修梯這一場：
 凜從內側打開檢修梯，結束方式、棘後續在場、母親被讀過沒有、檢修梯已開，連同 ROOF 一次寫入。中途離開什麼都不寫，梯子還在那裡等。
-斷線時母親那一句等她的名字與外觀定下來（BOSS_THORN.md）再放。
+母親的名字與外觀還沒定（BOSS_THORN.md），她說的話從椅子那裡傳出來；護理員接她走的那一段等她有外觀再放。
 """
 from __future__ import annotations
 
@@ -18,6 +18,8 @@ THORN = "ch6_thorn_present"         # 棘後續在場
 READ = "ch6_mother_read"            # 母親這一場被讀走過一次
 LADDER = "ch6_roof_ladder_open"
 LATCH = "roof_latch"
+RISING = "ch6_t_roof_rise"          # 椅子讀了她、他爬起來時凜說的
+MOTHER = "thorn_mother"             # 名字與外觀還沒定（BOSS_THORN.md），只有地圖上的氣泡用得到
 OPENING, REFUSE = "ch6_t_roof_open", "ch6_t_roof_refuse"
 ENDS = {"cut_before": False, "cut_after": True, "refused": True}    # 結束方式 → 母親被讀過沒有
 DERIVED = {READY: any_of(flag(ARRIVED), all_of(flag(DECIDED), negate(flag(RELAYED))))}
@@ -33,6 +35,16 @@ def add_roof(source, dispatch):
         ("thorn", "她是我母親。請妳退到門外面去。"),
     ), mode="bubbles")
     source.add(REFUSE, "6.06", (("thorn", "媽，這次我自己來按。妳坐著就好。"),), mode="bubbles")
+    source.speakers[MOTHER] = {"name": "棘的母親", "name_en": "Thorn's Mother", "name_ja": "棘の母", "color": "#d8c7b4",
+                               "portrait": "res://art/portraits/system.png"}
+    source.add(RISING, "6.06", (("rin", "……他爬得起來，是因為椅子拿走了他媽媽的一段記憶。"),), mode="bubbles")
+    for number, answer in enumerate((
+        "你今天怎麼這麼早就回來了？肚子餓不餓？",
+        "先生不好意思，我在等我兒子，他下班就會來接我了。",
+        "請問你是哪位？是來修燈的嗎？",
+    ), 1):
+        source.add(f"ch6_t_roof_mother_{number}", "6.06", ((MOTHER, answer),), mode="bubbles")
+    source.add("ch6_t_roof_mother_cut", "6.06", ((MOTHER, "你擋到門了，讓我看一下外面。我兒子應該快回來了。"),), mode="bubbles")
     dispatch[LATCH] = []
     for end, read in ENDS.items():
         scene = f"ch6_t_roof_ladder_{end}"

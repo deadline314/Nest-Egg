@@ -41,6 +41,11 @@ const OUTCOMES := [&"cut_before", &"cut_after", &"refused"]
 ## 開打前他背對著她說的三句，與按掉復原時那一句。看過就不再說；說話時她走到這麼近，他就直接轉身。
 const OPENING := &"ch6_t_roof_open"
 const REFUSING := &"ch6_t_roof_refuse"
+## 椅子讀了她、他爬起來的時候，凜說的那一句（看過就不再說）；第二條命他停下來等的時候，她的三句回話，一句比一句不認得他。
+const RISING := &"ch6_t_roof_rise"
+const ANSWERS := ["ch6_t_roof_mother_1", "ch6_t_roof_mother_2", "ch6_t_roof_mother_3"]
+## 斷線箱打開、他停手之後，她說的那一句。
+const CUT_ANSWER := &"ch6_t_roof_mother_cut"
 const OPENING_NEAR := 112.0
 const OPENING_MAX := 16.0
 const CELLS_TEXT := "母親的記憶"
@@ -90,10 +95,18 @@ var _rise_time := 2.2
 var _second_share := 0.6
 var _second_walk := 40.0
 var _listen := 0.8
+## 她開口的那幾次他聽得比較久；兩句回話至少隔這麼久，其餘的等待只有動作。
+var _listen_answered := 1.4
+var _answer_gap := 6.0
+var _answer_rest := 0.0
+var _answered := 0
+var _listen_for := 0.8
 var _listen_poise := 2.0
 var _refuse_press := 3.7
 var _refuse_time := 5.4
 var _seat := 0.0
+## 斷線之後站的地方：離檢修梯的門閂兩格多，凜開門時兩個人不會疊在一起。
+var _aside := 0.0
 var _rising := false
 ## 倒著的時候斷線箱被打開：等他站起來再結束。
 var _cut_late := false
@@ -148,9 +161,12 @@ func _setup_states() -> void:
 	_second_walk = _hook_number("second_walk", _second_walk)
 	_listen = _hook_number("listen", _listen)
 	_listen_poise = _hook_number("listen_poise", _listen_poise)
+	_listen_answered = _hook_number("listen_answered", _listen_answered)
+	_answer_gap = _hook_number("answer_gap", _answer_gap)
 	_refuse_press = _hook_number("refuse_press", _refuse_press)
 	_refuse_time = _hook_number("refuse_time", _refuse_time)
 	_seat = _hook_number("seat", 0.0) * TILE
+	_aside = _hook_number("aside", 0.0) * TILE
 	health.floor_health = 1  # 兩條命都是倒下，不是死
 	fsm.add(&"down", _down_tick, _down_enter, _fallen_exit)
 	fsm.add(&"listen", _listen_tick, _listen_enter)
@@ -199,7 +215,9 @@ func _goal_x(target: Node2D) -> float:
 	if _standing_by():
 		if _escorting and target != null:
 			return target.global_position.x + PUSH_NEAR * 0.65
-		return _anchor.x if _on_porch() else _limit.y
+		if _on_porch():
+			return _anchor.x
+		return _aside if fsm.is_in(&"released") and _aside > 0.0 else _limit.y
 	if target == null:
 		return _anchor.x
 	if storm_due():
@@ -416,8 +434,8 @@ func _stay_after_fight() -> void:
 	chair.lit = ThornChair.LAMPS - reads
 	chair.queue_redraw()
 	cut_box.close()
-	global_position.x = _goal_x(null)
 	fsm.transition(&"released")
+	global_position.x = _goal_x(null)
 
 
 func _wake() -> void:
@@ -851,6 +869,8 @@ func _end_fight(outcome: StringName) -> void:
 	_outcome = outcome
 	fsm.transition(&"released")
 	_report()
+	Story.drop_bubbles(ANSWERS)
+	chair.say(CUT_ANSWER)
 
 
 func _report() -> void:
@@ -967,6 +987,7 @@ func _read_mother() -> void:
 	reads = 1
 	chair.read_once()
 	_show_cells(reads)
+	Story.play(RISING)
 	var level := _level()
 	if level != null and level.strike_lightning():
 		Sfx.play(&"thunder_near", -5.0, 0.04, 2)
@@ -985,11 +1006,16 @@ func _listen_enter() -> void:
 	_poise_load = 0.0
 	_storm_late = 0.0
 	facing = 1
+	_listen_for = _listen
+	if _answered < ANSWERS.size() and _answer_rest <= 0.0 and chair.say(StringName(str(ANSWERS[_answered]))):
+		_answered += 1
+		_answer_rest = _answer_gap
+		_listen_for = _listen_answered
 
 
 func _listen_tick(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, 0.0, LUNGE_BRAKE * delta)
-	if fsm.time_in_state < _listen:
+	if fsm.time_in_state < _listen_for:
 		return
 	# 聽的時候玩家可能走開了：原本那一招用不上就換一招
 	if not _move_usable(_move_id):
@@ -1009,6 +1035,7 @@ func _refuse_enter() -> void:
 	_fall()
 	Sfx.play(&"land_wet", -6.0, 0.05, 0, 0.85)
 	cut_box.close()
+	Story.drop_bubbles(ANSWERS)
 	Story.play(REFUSING)
 
 
@@ -1141,6 +1168,7 @@ func _storm_pose_t() -> float:
 
 func _physics_process(delta: float) -> void:
 	_keys_rest = maxf(0.0, _keys_rest - delta)
+	_answer_rest = maxf(0.0, _answer_rest - delta)
 	_fall_speed = velocity.y if not is_on_floor() else 0.0
 	super._physics_process(delta)
 	_check_rail()

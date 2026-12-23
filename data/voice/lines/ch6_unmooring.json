@@ -77,10 +77,25 @@
   "ch6_t_roof_open": [
    ["ch6_t_roof_open_01","我是這裡的守衛長。請先離開樓梯，天線旁邊沒有欄杆，會掉下去。","ここの守衛長です。まず階段から離れてください。アンテナの横には手すりがありません。","I'm head of security. Please step off the stairs first. There's no railing by the antenna.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_roof_open_02","坐在椅子上的那位是誰？","あの椅子の人は、誰？","Who's that in the chair?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch6_t_roof_open_03","她是我母親。請妳退到門外面去。","私の母です。二つ目に、扉の外まで下がってください。","She's my mother. Second, please step back outside the door.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_roof_open_03","她是我母親。請妳退到門外面去。","私の母です。扉の外まで下がってください。","She's my mother. Please step back outside the door.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_roof_refuse": [
    ["ch6_t_roof_refuse_01","媽，這次我自己來按。妳坐著就好。","母さん、今度は自分で押すよ。座ってて。","Ma, I'll press it myself this time. You stay seated.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_roof_rise": [
+   ["ch6_t_roof_rise_01","……他爬得起來，是因為椅子拿走了他媽媽的一段記憶。","……立てたのは、あの椅子がお母さんの記憶を持っていったからだ。","...He only got up because that chair took one of his mother's memories.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_roof_mother_1": [
+   ["ch6_t_roof_mother_1_01","你今天怎麼這麼早就回來了？肚子餓不餓？","今日はずいぶん早いのねえ。お腹、空いてない？","You're home so early today. Are you hungry?",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"slow","contour":"question"}]
+  ],
+  "ch6_t_roof_mother_2": [
+   ["ch6_t_roof_mother_2_01","先生不好意思，我在等我兒子，他下班就會來接我了。","すみませんねえ、息子を待ってるんです。仕事が終わったら、迎えに来てくれるので。","Excuse me, sir. I'm waiting for my son. He's coming to pick me up after work.",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
+  ],
+  "ch6_t_roof_mother_3": [
+   ["ch6_t_roof_mother_3_01","請問你是哪位？是來修燈的嗎？","あの、どちらさま？　電気を直しに来た方？","I'm sorry, who are you? Are you here to fix the light?",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"slow","contour":"question"}]
+  ],
+  "ch6_t_roof_mother_cut": [
+   ["ch6_t_roof_mother_cut_01","你擋到門了，讓我看一下外面。我兒子應該快回來了。","ちょっと、ドアの前を空けてくれる？　外が見たいの。息子がそろそろ帰ってくるから。","You're in front of the door. Let me see outside. My son should be home soon.",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
   ],
   "ch6_t_roof_ladder_cut_before": [
    ["ch6_t_roof_ladder_cut_before_01","梯子放下去了。你們快點上來一個人，這裡有一個阿姨要人幫忙。","はしご、開いたよ。誰か上がってきて。おばさんが一人いるんだ。","The ladder's open. Somebody come up here. There's a lady who needs help.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

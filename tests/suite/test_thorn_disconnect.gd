@@ -102,6 +102,7 @@ func _test_after() -> void:
 	_guard_textures = _boss.guards._textures
 	await physics_frames(6)
 	check(_boss.fsm.is_in(&"released") and not _boss.is_awake() and _boss.chair.lit == 3, "loading after the fight finds him beside the chair (%s, %d lamps)" % [_boss.fsm.current, _boss.chair.lit])
+	check(absf(_boss.global_position.x - 60.5 * TILE) >= 40.0 and _boss.facing == 1, "and he leaves the ladder latch free, facing the chair (%s)" % _boss.global_position)
 	_place(40.0)
 	await physics_frames(60)
 	check(not _boss.is_awake() and (_level._portals[&"roof_relay"] as Portal).is_open(), "and the fight does not start again")

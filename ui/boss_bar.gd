@@ -57,7 +57,7 @@ func _init() -> void:
 	_cells.slant = 0
 	_cells.trail_hold = 1.0
 	_cells.trail_fade = 0.9
-	_cells.position = Vector2(0, BAR_TOP + BAR_HEIGHT + 6.0)
+	_cells.position = Vector2(0, BAR_TOP + BAR_HEIGHT + 8.0)
 	_cells.visible = false
 	add_child(_cells)
 	set_process(false)

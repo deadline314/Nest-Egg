@@ -53,7 +53,7 @@ func _test_wrapped_bubble_bounds() -> void:
 	var rect: Rect2 = bubble.get("rect", Rect2())
 	check(rect.has_area() and view.encloses(rect) and rect.size.x <= view.size.x * 0.6, "complete ambient sentence uses a bounded on-screen bubble")
 	var paragraph: TextParagraph = bubble.get("paragraph")
-	check(paragraph != null and paragraph.get_range().y == text.length() and paragraph.get_line_count() > 1, "wrapped ambient sentence preserves every character")
+	check(paragraph != null and paragraph.get_range().y - int(paragraph.has_meta(WorldText.CUT)) == text.length() and paragraph.get_line_count() > 1, "wrapped ambient sentence preserves every character")
 	check(rect.has_area() and not rect.intersects(Rect2(prompt.base_rect().position + prompt._nudge, prompt.base_rect().size)), "nearby world invitation avoids the actual ambient bubble: %s" % [{"bubble": rect, "prompt": prompt.base_rect(), "nudge": prompt._nudge, "target": prompt._nudge_target, "obstacles": PromptLayout._obstacle_rects}])
 	check(rect.has_area() and PromptLayout.covers(rect), "ambient reading participates in the existing HUD goal yielding rule")
 	var other := Node2D.new()
