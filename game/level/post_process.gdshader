@@ -19,6 +19,7 @@ uniform float grain_seed = 0.0;
 // 全螢幕效果（受傷、格擋、擊殺…）：疊加色、強度、額外色差與暗角；強度已由 FlashGuard 限制。
 uniform vec3 pulse_color = vec3(1.0);
 uniform float pulse_amount = 0.0;
+const float PULSE_LIT_GAIN = 4.0;
 uniform float pulse_edge_mix = 0.0;
 uniform float pulse_aberration = 0.0;
 uniform float pulse_vignette = 0.0;
@@ -130,7 +131,9 @@ void fragment() {
 	color = mix(color, vec3(rim_luma) * 0.45, rim * threat * 0.95);
 	vec3 rim_color = mix(vignette_color, vec3(0.3, 0.02, 0.03), threat);
 	color = mix(color, rim_color, clamp(rim * (pulse_vignette + threat * 0.25), 0.0, 1.0));
-	color += pulse_color * pulse_amount * mix(1.0, rim, pulse_edge_mix);
+	// 全螢幕的閃（擊殺、格擋、頭目倒下）只加亮本來就亮的地方：整片一起加，黑的地方會變灰，像蒙了一層霧。
+	float lit = clamp(dot(color, vec3(0.2126, 0.7152, 0.0722)) * PULSE_LIT_GAIN, 0.0, 1.0);
+	color += pulse_color * pulse_amount * mix(lit, rim, pulse_edge_mix);
 
 	// 玩家的亮度設定（gamma）：大於 1 提亮暗部，黑色與暗角的黑維持不變。沒有調過就不用算。
 	color = max(color, vec3(0.0));
