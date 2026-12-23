@@ -59,7 +59,7 @@ func _enter(fight: Dictionary) -> void:
 	add_child(level)
 	await settle(30)
 	player = level.player
-	player.health.setup(999, player.tuning.hurt_invulnerability)
+	_protect()
 	AimInput.set_virtual_gamepad(player, true)
 	Story._layer.offset = Vector2(0.0, -4000.0)
 	var weapon := str(fight["weapon"])

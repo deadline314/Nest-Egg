@@ -44,7 +44,11 @@ func is_invulnerable() -> bool:
 	return _invulnerable_left > 0.0 or _guarded_left > 0.0
 
 
-## 無敵要不要讓外觀閃爍：受傷後要，演出的保護不要。
+## 要讓玩家看得出來的無敵還剩幾秒：受傷後的算，演出的保護不算。
+func shown_invulnerability_left() -> float:
+	return _invulnerable_left
+
+
 func shows_invulnerability() -> bool:
 	return _invulnerable_left > 0.0
 

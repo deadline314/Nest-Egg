@@ -512,7 +512,7 @@ func _set_concealed(value: bool) -> void:
 		return
 	_concealed = value
 	if _visual != null:
-		var alpha := _visual.modulate.a  # 透明度由閃爍與出現演出管，這裡只改顏色
+		var alpha := _visual.modulate.a  # 透明度由出現演出管，這裡只改顏色
 		_visual.modulate = Color(CONCEALED_TINT, alpha) if value else Color(1.0, 1.0, 1.0, alpha)
 
 

@@ -16,6 +16,8 @@ instance uniform vec2 sway_b_shape = vec2(0.0);
 instance uniform float sway_padding = 24.0;
 // 每個區域是否只彎根部到末端這一段（1＝超過末端逐漸回到不動；0＝末端之後整片跟著轉，衣襬、頭髮用）。
 instance uniform vec2 sway_bounds = vec2(0.0);
+// 受傷無敵的提亮（NE-596）：越暗的地方放大越多倍，最亮的地方維持原樣（分母就是上限），才不會過曝；用乘的才留得住對比，不會灰成一片。0＝不提亮。
+uniform float safe_lift = 0.0;
 varying vec4 sway_tint;
 varying vec2 normal_surface_position;
 
@@ -57,6 +59,7 @@ void fragment() {
 		NORMAL_MAP = texture(NORMAL_TEXTURE, uv).rgb;
 		sampled_normal_uv = uv;
 	}
+	COLOR.rgb *= max(1.0, (1.0 + safe_lift) / (1.0 + safe_lift * max(COLOR.r, max(COLOR.g, COLOR.b)) / max(fill, 0.0001)));
 	NORMAL_MAP = character_mesh_normal(NORMAL_MAP, normal_surface_position, sampled_normal_uv);
 }
 

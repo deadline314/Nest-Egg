@@ -119,6 +119,7 @@ var _dissolve_material: ShaderMaterial
 var _light_material: ShaderMaterial
 var _light_cap := LightKit.CHARACTER_LIGHT_CAP_MAX
 var _fill := 1.0
+var _safe_lift := 0.0
 var _armor_visible := 0
 var _armor_ratio := 1.0
 ## 最外層由誰決定：FOLLOWS 照生命（平常）、WORN 穿好、OFF 脫下來了。
@@ -1005,6 +1006,13 @@ func flash(strength := 1.0, tint := Color.WHITE) -> void:
 	var level := lerpf(1.0, FLASH_BRIGHTNESS, clampf(strength, 0.0, 1.0) * Settings.flash_scale())
 	_skeleton.modulate = Color(level * tint.r, level * tint.g, level * tint.b, 1)
 	_sync_attachments(_fill)
+
+
+## 受傷無敵的提亮（0＝不提亮）：身體從頭到尾不透明，只把暗的地方抬亮。
+func set_safe_lift(amount: float) -> void:
+	if _light_material != null and not is_equal_approx(amount, _safe_lift):
+		_safe_lift = amount
+		_light_material.set_shader_parameter("safe_lift", amount)
 
 
 ## 設定手持武器外觀（weapons.json 的 id）；空字串代表空手。

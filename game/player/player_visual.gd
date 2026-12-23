@@ -25,6 +25,10 @@ const GUARD_ABSORPTION_TIME := 0.16
 const GUARD_BREAK_POSE_TIME := 0.29
 const GHOST_LIFETIME := DashSilhouettePool.LIFETIME
 const MAX_GHOSTS := DashSilhouettePool.CAPACITY
+## 受傷無敵的提亮：一秒三下；減少閃光時用較低的固定亮度。
+const SAFE_PULSE := 1.0 / 3.0
+const SAFE_LIFT := 5.0
+const SAFE_LIFT_STEADY := 2.0
 ## 重生淡入秒數。
 const MATERIALIZE_TIME := 0.7
 ## 槍口在換彈前段放低，最後一段抬回瞄準線。
@@ -871,10 +875,9 @@ func _process(delta: float) -> void:
 	_shield.update(delta, player.is_blocking, player.is_guard_broken(), player.aim_dir, player.guard_stats.block_arc_degrees())
 	_squash = _squash.lerp(Vector2.ONE, minf(1.0, SQUASH_RECOVERY * delta))
 	scale = _squash
-	# 受傷無敵期間閃爍（衝刺／終結技的無敵不閃爍）。
-	var blinking := player.health != null and player.health.shows_invulnerability() \
-			and player.state == Player.State.NORMAL and int(_time * 20.0) % 2 == 0
-	modulate.a = 0.4 if blinking else 1.0
+	modulate.a = 1.0
+	if rig != null:
+		rig.set_safe_lift(_safe_lift())
 	if _materialize_left > 0.0:
 		_materialize_left = maxf(0.0, _materialize_left - delta)
 		modulate.a = minf(modulate.a, 1.0 - _materialize_left / MATERIALIZE_TIME)
@@ -884,6 +887,18 @@ func _process(delta: float) -> void:
 	# Redraw once after the last effect expires to clear cached drawing commands.
 	if _drew_effects or _has_effects():
 		queue_redraw()
+
+
+## 受傷後的無敵用提亮表示，人從頭到尾不透明（NE-596）：短短亮一下再暗回來，最後一下暗完剛好就是保護結束。
+## 減少閃光時不跳動，整段穩定亮著，最後才暗回來。衝刺與終結技的無敵不表示。
+func _safe_lift() -> float:
+	if player.health == null or player.state != Player.State.NORMAL:
+		return 0.0
+	var left := player.health.shown_invulnerability_left()
+	if Settings.get_reduce_flashes():
+		return SAFE_LIFT_STEADY * minf(1.0, left / SAFE_PULSE)
+	var beat := fposmod(left, SAFE_PULSE) / SAFE_PULSE
+	return SAFE_LIFT * beat * beat
 
 
 func _update_ghosts(delta: float) -> void:

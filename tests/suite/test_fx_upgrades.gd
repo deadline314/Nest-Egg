@@ -678,7 +678,28 @@ func _test_dash_and_materialize() -> void:
 	check(is_equal_approx(visual.modulate.a, 0.5), "a respawn fades the body in")
 	visual._process(half_duration)
 	check(visual._materialize_left == 0.0 and visual.modulate.a >= 0.99, "the fade-in ends fully visible")
+	_check_safe_lift(player, visual)
 	await end_level(level)
+
+
+## 受傷無敵（NE-596）：人一直不透明，一秒亮三下，保護結束時剛好暗回原樣；減少閃光時穩定亮著。
+func _check_safe_lift(player: Player, visual: PlayerVisual) -> void:
+	var reduced := Settings.get_reduce_flashes()
+	for calm: bool in [false, true]:
+		Settings.set_reduce_flashes(calm)
+		var peaks := 0
+		var last := 0.0
+		var solid := true
+		for step in range(60, -1, -1):
+			player.health._invulnerable_left = step / 60.0
+			visual._process(0.0)
+			solid = solid and visual.modulate.a == 1.0
+			peaks += int(visual.rig._safe_lift > last + 1.0)
+			last = visual.rig._safe_lift
+		check(solid, "she stays solid all through the safe second (calm %s)" % calm)
+		check(peaks == (1 if calm else 3), "the safe second reads as %d lift(s) (calm %s)" % [peaks, calm])
+		check(last == 0.0, "the lift is gone the moment the protection ends")
+	Settings.set_reduce_flashes(reduced)
 
 
 # ---------------------------------------------------------------------------

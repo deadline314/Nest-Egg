@@ -46,6 +46,17 @@ func _hide_prompt(node: Node) -> void:
 		(node as WorldPrompt).modulate.a = 0.0
 
 
+## 挨打的動作照演，之後一秒的保護不顯示在身上：錄影裡一直挨打也不會整段閃。
+func _protect() -> void:
+	player.health.setup(999, 0.0)
+	if not player.health.damaged.is_connected(_guard_quietly):
+		player.health.damaged.connect(_guard_quietly)
+
+
+func _guard_quietly(_info: DamageInfo) -> void:
+	player.health.grant_invulnerability(player.tuning.hurt_invulnerability, false)
+
+
 func _fight(entry: Dictionary) -> void:
 	await clear_enemies()
 	Fx.marks().clear()
@@ -53,7 +64,7 @@ func _fight(entry: Dictionary) -> void:
 	var folder := "melee/" if id.begins_with("melee_") else ""
 	player.loadout.select(player.loadout.equip(load("res://data/weapons/%s%s.tres" % [folder, id]) as WeaponData))
 	player.loadout.refill_all()
-	player.health.setup(999, player.tuning.hurt_invulnerability)
+	_protect()
 	await _stand()
 	var foes: Array[Enemy] = []
 	var wanted: Dictionary = entry["enemies"]
