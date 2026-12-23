@@ -57,14 +57,14 @@ def install(source, dispatch):
     source.quests.append(Quest(
         "ch4_roof_transmission", "main", "上屋頂聽燈現在的聲音",
         "辦公室的維修樓梯通到屋頂。那邊有天線，收得到燈的聲音。",
-        "知道電話亭那段錄音是怎麼來的。", ROOF_HEARD,
+        "", ROOF_HEARD,
         (QuestStep("上屋頂找天線旁的收訊箱。", ROOF_HEARD, "roof_lantern"),),
         visible_flags=(LEDGER_SAVED,),
     ))
     source.quests.append(Quest(
         "ch4_lamp_bedside", "side", "替燈把話筒帶到母親床邊",
         "燈想錄一段現在的聲音給媽媽。她睡在公用病房最東邊那張床。",
-        "把燈的錄音留在床邊。", MESSAGE_RECORDED,
+        "", MESSAGE_RECORDED,
         (QuestStep("把話筒放到側窗的床邊，讓燈錄音。", MESSAGE_RECORDED, "lamp_bedside"),),
         visible_flags=(MIC_REQUESTED,),
     ))

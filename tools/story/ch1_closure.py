@@ -786,33 +786,33 @@ def _quests(source):
         return QuestStep(title, complete_flag, binding)
 
     source.quests = [
-        Quest("ch1_meet_egret", "main", "吃完飯，上屋頂找鷺", "鷺有個碼頭的工作要給你。老K留了晚飯，吃完再上屋頂找她。", "交了貨才有報酬。", "ch1_heard_brief",
+        Quest("ch1_meet_egret", "main", "吃完飯，上屋頂找鷺", "鷺有個碼頭的工作要給你。老K留了晚飯，吃完再上屋頂找她。", "", "ch1_heard_brief",
             (step("回廚房吃老K留的晚飯", "ch1_dinner_done", "dinner"), step("上屋頂聽鷺講工作的事", "ch1_heard_brief", "brief"))),
-        Quest("ch1_take_disk", "main", "到碼頭倉庫取回資料盤", "賺到這筆，離晴岸的房子又近一點。資料盤在倉庫的保險箱裡。市集今晚封路，燈會帶你走碼頭。", "拿到以後，送去復原館外的交接櫃。", "ledger_disk_obtained",
+        Quest("ch1_take_disk", "main", "到碼頭倉庫取回資料盤", "賺到這筆，離晴岸的房子又近一點。資料盤在倉庫的保險箱裡。市集今晚封路，燈會帶你走碼頭。", "", "ledger_disk_obtained",
             (step("擊倒看門狗，打開倉庫隔牆", "watchdog_defeated", "watchdog"),
              step("打開水閘，看浮橋還在不在", "ch1_flood_gate_open", "flood"), step("打開保險箱，取出資料盤", "ledger_disk_obtained", "disk_pickup")),
             ("ch1_heard_brief",), ("ch1_heard_brief",), "還沒聽鷺講完。", "上屋頂找鷺，聽她講完怎麼回來。", completion_requires_steps=True),
-        Quest("ch1_handoff_disk", "main", "把資料盤交到館外交接櫃", "從倉庫上層的出口走，就會到復原館外。櫃子收了盤會給你回執，明天早上拿它領錢。", "回執要收好，800 的報酬明天早上再算。", "ch1_handoff_done",
+        Quest("ch1_handoff_disk", "main", "把資料盤交到館外交接櫃", "從倉庫上層的出口走，就會到復原館外。櫃子收了盤會給你回執，明天早上拿它領錢。", "", "ch1_handoff_done",
             (step("走上層回去，把盤交給館外的交接櫃", "ch1_disk_delivered", "cabinet"), step("從交接櫃拿驗收回執", "ch1_disk_receipt_taken", "cabinet"),
              step("把批號 M17 那筆帳留一份摘要", "ch1_handoff_done", "cabinet")), ("ledger_disk_obtained",), ("ledger_disk_obtained",), "還沒拿到資料盤。", "回保險箱拿盤。盤已經交了，可以到櫃子補印回執。"),
-        Quest("ch1_close_evening", "main", "去麵攤找阿梨", "盤交出去了。阿梨下班了，找你一起吃麵。", "要留下來還是先回家都可以。", "ch1_supper_done",
+        Quest("ch1_close_evening", "main", "去麵攤找阿梨", "盤交出去了。阿梨下班了，找你一起吃麵。", "", "ch1_supper_done",
             (step("進復原館，到吧台找阿梨", "ch1_met_ali", "ali_lounge"), step("問阿梨怎麼還沒回家", "ch1_lounge_evening_done", "ali_lounge"),
              step("到麵攤，決定要不要留下來", "ch1_supper_done", "ali_stall")), ("ch1_handoff_done",), ("ch1_handoff_done",), "還沒決定要不要留下來。", "到麵攤找阿梨。錢不夠可以先欠著。"),
-        Quest("ch1_go_home", "main", "回當舖，把回執收好", "很晚了，當舖的燈還亮著。", "第一章結束，明天早上拿回執領錢。", "ch1_complete",
+        Quest("ch1_go_home", "main", "回當舖，把回執收好", "很晚了，當舖的燈還亮著。", "", "ch1_complete",
             (step("從麵攤回當舖，和老K說話", "ch1_home_done", "home"), step("把回執收好，結束今晚", "ch1_complete", "home")),
             ("ch1_supper_done",), ("ch1_supper_done",), "還沒跟阿梨道別。", "先到麵攤找阿梨。"),
         Quest("ch1_next_morning", "main", "明早核對回執與市集附件", "原盤已交，摘要顯示代收缺付款附件。鷺約好明早核對800報酬與80抽成。", "淨額720只在次晨確認後入帳。", "ch2_previous_job_settled",
             (step("次晨在當舖核對交盤回執與報酬", "ch2_previous_job_settled", "next_morning"),), ("ch1_complete",), ("ch1_complete",), "這個版本尚未包含第二章。", "第一章進度已保存；待正式第二章入口繼續。"),
-        Quest("sq8_ch1_labels", "side", "讀老K留下的四張標籤", "貨架上有些東西一直沒賣，老K還記得是誰的。", "四張標籤都記下來了，東西還留在當舖。", "sq8_first_labels_done",
+        Quest("sq8_ch1_labels", "side", "讀老K留下的四張標籤", "貨架上有些東西一直沒賣，老K還記得是誰的。", "", "sq8_first_labels_done",
             tuple(step(f"讀{label}的標籤", f"ch1_label_{name}_seen", f"label_{name}") for name, label in (("watch", "懷錶"), ("guitar", "吉他"), ("raincoat", "雨衣"), ("fare", "船錢罐"))), ("ch1_labels_started",)),
-        Quest("sq2_ch1_sunday", "side", "問鷺禮拜天要做什麼", "鷺今晚不一起去，也沒說要去哪裡。", "知道她禮拜天不工作。", "asked_egret_sunday",
+        Quest("sq2_ch1_sunday", "side", "問鷺禮拜天要做什麼", "鷺今晚不一起去，也沒說要去哪裡。", "", "asked_egret_sunday",
             (step("在屋頂問鷺今晚跟禮拜天的事", "asked_egret_sunday", "brief"),), ("ch1_sunday_accepted",), ("ch1_heard_brief",), "還沒聽鷺講工作的事。", "先聽鷺講完工作的事，之後再問。"),
-        Quest("sq5_ch1_voice", "side", "問燈為什麼像電話亭錄音", "電話亭的錄音，聽起來跟耳機裡的燈很像。", "把燈的反應記在本子裡。", "sq5_lamp_voice_noticed",
+        Quest("sq5_ch1_voice", "side", "問燈為什麼像電話亭錄音", "電話亭的錄音，聽起來跟耳機裡的燈很像。", "", "sq5_lamp_voice_noticed",
             (step("聽過電話亭的錄音，去問燈", "ch1_lamp_voice_asked", "voice"), step("決定要不要再問一次錄音是不是他", "sq5_lamp_voice_noticed", "voice")),
             ("ch1_voice_accepted",), ("ch1_recording_heard",), "還沒聽過電話亭的錄音。", "到電話亭聽錄音，不用再死一次。"),
         Quest("sq6_ch1_cloth", "side", "看看診間茶杯邊的灰布", "送凜來的人留下熱茶，布角沒有名字。你可以收起，也可以留下。", "實際收起後保留灰布，不自動知道送來的人。", "has_grey_cloth",
             (step("初次建檔時查看托盤，選擇收布", "has_grey_cloth", "first_clinic"),), ("ch1_grey_cloth_examined",)),
-        Quest("sq1_ch1_supper", "side", "留下吃麵，聽阿梨說自己的事", "阿梨下班了，麵攤留了一碗麵給她。", "知道阿梨住哪裡，還有怎麼敲門。", "sq1_first_supper_done",
+        Quest("sq1_ch1_supper", "side", "留下吃麵，聽阿梨說自己的事", "阿梨下班了，麵攤留了一碗麵給她。", "", "sq1_first_supper_done",
             (step("答應阿梨，留下來吃麵", "ch1_supper_meal_done", "ali_stall"), step("聽她把話說完，記下她住哪裡", "sq1_first_supper_done", "ali_stall")), ("ch1_lounge_evening_done",)),
     ]
 
@@ -995,7 +995,7 @@ def validate_source(source: ProductionSource) -> list[str]:
         quest_ids.add(quest.id)
         if len(quest.title) > 16 or not quest.title or quest.kind not in {"main", "side"}:
             problems.append(f"{quest.id}: title/kind budget invalid")
-        if not quest.background or not quest.reward or not quest.steps:
+        if not quest.background or not quest.steps:
             problems.append(f"{quest.id}: missing complete player-facing quest description")
         if quest.requires_flags and (not quest.blocked_reason or not quest.suggestion):
             problems.append(f"{quest.id}: no blocked explanation/suggestion")

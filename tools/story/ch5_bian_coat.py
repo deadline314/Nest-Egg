@@ -28,7 +28,7 @@ def install(source, dispatch, chapter):
     source.quests.append(Quest(
         "ch5_basement_avoidance", "main", "繞過灰衣人，查看梯口的外套",
         "走下面要閃開他，走上面的維修架可以從他頭上過去。",
-        "知道灰衣人是誰，打開地下室的門。", COAT_KNOWN,
+        "", COAT_KNOWN,
         (QuestStep("躲開灰衣人，等他走了再看外套。", COAT_KNOWN, COAT),),
         visible_flags=(LOCK,),
     ))

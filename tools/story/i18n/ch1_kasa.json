@@ -59,10 +59,6 @@
   "ja": "閲覧用の要約を保存する。",
   "en": "Keep the readable summary."
  },
- "回執要收好，800 的報酬明天早上再算。": {
-  "ja": "受領証を持っておく。報酬800は明朝精算。",
-  "en": "Keep the receipt. The 800 is settled tomorrow morning."
- },
  "把批號 M17 那筆帳留一份摘要": {
   "ja": "バッチM17の市場の記録の要約を残す",
   "en": "Save a summary of the market entry, batch M17"
@@ -159,10 +155,6 @@
   "ja": "受領証と電子の控えを受け取る。お金は明日。",
   "en": "Take the receipt and the electronic copy. The money comes tomorrow."
  },
- "拿到以後，送去復原館外的交接櫃。": {
-  "ja": "手に入れたら、復元館の外の受け渡しロッカーで検収を受ける。",
-  "en": "Once you have it, take it to the drop locker outside the Restoration Hall for inspection."
- },
  "只吃這碗麵，不用付錢。": {
   "ja": "麺だけ食べる。食事と酒の勘定はない。",
   "en": "Just the noodles. There's no bill for food or drink."
@@ -250,14 +242,6 @@
  "妳不問我今天怎麼死的？": {
   "ja": "今日どうやって死んだか、聞かないの？",
   "en": "Aren't you going to ask how I died today?"
- },
- "第一章結束，明天早上拿回執領錢。": {
-  "ja": "第一章終了。明朝、受領証を確認する。",
-  "en": "End of chapter one. Check the receipt tomorrow morning."
- },
- "知道阿梨住哪裡，還有怎麼敲門。": {
-  "ja": "梨に教えてもらったら、住まいとノックの合図を手帳に書く。",
-  "en": "Once Pear tells you, write her address and knock code in your notebook."
  },
  "拿走布角，茶留著。": {
   "ja": "湯呑みをどけて布の切れ端をしまう。お茶はそのまま。",
@@ -347,10 +331,6 @@
   "ja": "布の端をしまう。",
   "en": "Put the cloth corner away."
  },
- "四張標籤都記下來了，東西還留在當舖。": {
-  "ja": "四枚の札を書き留めた。品物は質屋に残る。",
-  "en": "All four tags are noted. The items stay in the pawnshop."
- },
  "答應阿梨，留下來吃麵": {
   "ja": "梨の誘いを受けて、残って麺を食べる",
   "en": "Say yes to Pear and stay for noodles"
@@ -402,10 +382,6 @@
  "湯跟酒都要，一共200": {
   "ja": "スープと酒、両方もらう。合計200。",
   "en": "I'll take the soup and the wine. 200 total."
- },
- "把基本動作練過一遍，這次沒有報酬。": {
-  "ja": "基本動作を練習した。今回は報酬なし。",
-  "en": "Basic moves practiced. No pay this time."
  },
  "燈": {
   "ja": "灯",
@@ -511,10 +487,6 @@
   "ja": "話を最後まで聞いて、住所を書き留める",
   "en": "Hear her out and write down her address"
  },
- "交了貨才有報酬。": {
-  "ja": "報酬は検収後に精算する。",
-  "en": "Pay is settled after the delivery is checked."
- },
  "聽過電話亭的錄音，去問燈": {
   "ja": "電話ボックスの録音を聞いてから灯に聞く",
   "en": "Listen to the phone booth recording, then ask Wick"
@@ -522,10 +494,6 @@
  "船錢，留給回不來的人渡河用的。": {
   "ja": "渡し賃。戻ってこられなかった人が川を渡るために残しておくもの。",
   "en": "The Fare. Kept for those who never came back, to pay their way across the river."
- },
- "知道她禮拜天不工作。": {
-  "ja": "日曜は依頼を受けないと記録する。",
-  "en": "Note that she takes no jobs on Sundays."
  },
  "記得回來吃飯。": {
   "ja": "戻って飯を食うのを忘れるなよ。",
@@ -1967,10 +1935,6 @@
   "ja": "ディスクは渡した。仕事を終えた梨が、一緒に麺を食べようと誘っている。",
   "en": "The disk is delivered. Pear is off work and wants to share her noodles."
  },
- "要留下來還是先回家都可以。": {
-  "ja": "残っても残らなくても、家に帰れる。",
-  "en": "Stay or not, you can go home afterward."
- },
  "還沒決定要不要留下來。": {
   "ja": "残るかどうか、まだ決めていない。",
   "en": "You haven't decided whether to stay."
@@ -2002,10 +1966,6 @@
  "電話亭的錄音，聽起來跟耳機裡的燈很像。": {
   "ja": "電話ボックスの録音は、イヤホンの灯の声によく似ている。",
   "en": "The recording in the phone booth sounds a lot like Wick."
- },
- "把燈的反應記在本子裡。": {
-  "ja": "灯の反応を手帳に書き留める。",
-  "en": "Wick's reaction, noted in the notebook."
  },
  "阿梨下班了，麵攤留了一碗麵給她。": {
   "ja": "梨は仕事上がり。外の屋台が麺を一杯取っておいてくれている。",

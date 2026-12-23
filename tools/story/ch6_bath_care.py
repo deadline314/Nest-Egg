@@ -232,12 +232,12 @@ def care_steps() -> tuple[dict, ...]:
 def home_quests(source) -> None:
     source.quests.append(Quest(
         "ch6_bath_care", "main", "浴室的凳子",
-        "老K說浴室那張凳子會滑，他想自己來。", "老K換好乾衣服，先回店裡了。", CARED,
+        "老K說浴室那張凳子會滑，他想自己來。", "", CARED,
         (QuestStep("聽老K說需要什麼，再到浴室幫他。", CARED, "old_k_bath"),),
         visible_flags=(HOME,), completion_requires_steps=True))
     source.quests.append(Quest(
         "ch6_counter_care", "main", "陪老K坐一會兒",
-        "老K換好衣服，先回店裡了。", "老K坐穩了，凜陪他坐了一會兒。", COUNTER_DONE,
+        "老K換好衣服，先回店裡了。", "", COUNTER_DONE,
         (QuestStep("回櫃台看老K坐好了沒，陪他坐一會兒。", COUNTER_DONE, "old_k_after"),),
         visible_flags=(CARED,), completion_requires_steps=True))
 

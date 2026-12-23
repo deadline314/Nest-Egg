@@ -239,7 +239,7 @@
    "kind": "main",
    "title": "從港區廣場到中繼站",
    "background": "公開帳本的事，燈已經跟蘇說了。蘇在廣場的喇叭那頭等你。",
-   "reward": "到了中繼站前庭，看過水位。",
+   "reward": "",
    "complete_flag": "ch6_yard_gauge_read",
    "steps": [
     {
@@ -276,16 +276,14 @@
    "title_ja": "港の広場から中継所へ",
    "title_en": "Reach the relay from Harbor Plaza",
    "background_ja": "灯が帳簿公開の頼みを伝えた。蘇が広場のスピーカーで凛を待っている。",
-   "background_en": "Wick passed on the request. Wake is waiting on the plaza speaker.",
-   "reward_ja": "中継所の前庭に着き、水位を確認した。",
-   "reward_en": "Reached the relay yard and checked the water level."
+   "background_en": "Wick passed on the request. Wake is waiting on the plaza speaker."
   },
   {
    "id": "ch6_relay_water",
    "kind": "main",
    "title": "讓廣播站恢復供電",
    "background": "雨水一直往泵房流。要先把雨水引開，等水退到白線下面，才能接備援電源。",
-   "reward": "可以進錄音室了。",
+   "reward": "",
    "complete_flag": "ch6_relay_powered",
    "steps": [
     {
@@ -335,16 +333,14 @@
    "title_ja": "放送局の中継電源を復旧する",
    "title_en": "Restore power to the broadcast relay",
    "background_ja": "雨どいの水を逃がし、指針が白線より下がってから予備電源をつなごう。",
-   "background_en": "Divert the gutter, drain below the white mark, then connect backup power.",
-   "reward_ja": "前庭から録音室に入れる。",
-   "reward_en": "The recording booth is accessible from the yard."
+   "background_en": "Divert the gutter, drain below the white mark, then connect backup power."
   },
   {
    "id": "ch6_studio_trial",
    "kind": "main",
    "title": "在廣播站試音",
    "background": "蘇在錄音室門口。先試音，確定麥克風跟字幕都沒問題。",
-   "reward": "試音沒問題，可以聯絡控制室。",
+   "reward": "",
    "complete_flag": "ch6_trial_broadcast_confirmed",
    "steps": [
     {
@@ -381,16 +377,14 @@
    "title_ja": "放送局の音声テストを確認",
    "title_en": "Verify the studio test",
    "background_ja": "扉のそばで蘇に会う。録音室で室内マイクと字幕を確認する。",
-   "background_en": "Meet Wake by the door. Check the local microphone and captions inside the booth.",
-   "reward_ja": "音声テストは確認済み。制御室に連絡できる。",
-   "reward_en": "The booth test is confirmed. The control room can now be contacted."
+   "background_en": "Meet Wake by the door. Check the local microphone and captions inside the booth."
   },
   {
    "id": "ch6_control_call",
    "kind": "main",
    "title": "看控制室接到的電話",
    "background": "從錄音室接上控制室，看是誰打來的，再決定電話給誰接。",
-   "reward": "決定了電話給誰接。",
+   "reward": "",
    "complete_flag": "ch6_control_call_decided",
    "steps": [
     {
@@ -414,16 +408,14 @@
    "title_ja": "制御室の来電を確認する",
    "title_en": "Check the control-room call",
    "background_ja": "録音室から灯の監聴画面に接続し、来電をどう扱うか決める。",
-   "background_en": "Connect to Wick's monitor feed from the booth and decide what to do with the call.",
-   "reward_ja": "来電の転送先を保存した。",
-   "reward_en": "Call routing saved."
+   "background_en": "Connect to Wick's monitor feed from the booth and decide what to do with the call."
   },
   {
    "id": "ch6_ali_rain_route",
    "kind": "main",
    "title": "沿雨巷找阿梨",
    "background": "阿梨的電話接過來了。從前庭去市集外街，沿路找她家的門牌。",
-   "reward": "知道阿梨去哪裡了，可以從市集路口回來。",
+   "reward": "",
    "complete_flag": "ch6_ali_rain_arrival_resolved",
    "steps": [
     {
@@ -453,8 +445,6 @@
    "title_en": "Find Pear through the rain",
    "background_ja": "灯が電話を凜につないだ。前庭から市場の外通りに出て、家の番地を探そう。",
    "background_en": "Wick forwarded the call. Leave the relay yard for the market side street and look for the right door.",
-   "reward_ja": "玄関先で返事を受け取った。市場の角を通って戻れる。",
-   "reward_en": "The porch reply is recorded. Return via the market corner.",
    "blocked_reason_ja": "制御室で転送がまだ確認されていない。",
    "blocked_reason_en": "Call forwarding has not been confirmed in the control room.",
    "suggestion_ja": "制御盤に戻り、着信を転送するか決める。",
@@ -465,7 +455,7 @@
    "kind": "main",
    "title": "上廣播站的屋頂",
    "background": "通往屋頂的檢修梯從上面鎖著，站裡的人上不去。",
-   "reward": "檢修梯打開了，可以回廣場聽結果。",
+   "reward": "",
    "complete_flag": "ch6_roof_resolved",
    "steps": [
     {
@@ -495,8 +485,6 @@
    "title_en": "Up to the Station Roof",
    "background_ja": "屋上への点検はしごは上から鍵がかかっていて、局の中の人が上がれない。",
    "background_en": "The service ladder to the roof is locked from above, so nobody inside the station can get up there.",
-   "reward_ja": "点検はしごが開いた。広場に戻って放送を聞ける。",
-   "reward_en": "The service ladder is open. You can go back to the plaza and hear the announcement.",
    "blocked_reason_ja": "凜に転送された電話の件が、まだ片づいていない。",
    "blocked_reason_en": "The call that was passed to Rin isn't settled yet.",
    "suggestion_ja": "市場の外通りをたどって、梨の家の玄関先を見つける。",
@@ -507,7 +495,7 @@
    "kind": "main",
    "title": "聽播出的結果",
    "background": "屋頂的事結束了。蘇會在廣場的喇叭報這次播出的結果。",
-   "reward": "知道播出去之後怎麼樣了。",
+   "reward": "",
    "complete_flag": "ch6_broadcast_settled",
    "steps": [
     {
@@ -531,16 +519,14 @@
    "title_ja": "放送の結果を確かめる",
    "title_en": "Check the broadcast result",
    "background_ja": "屋上の件は片づいた。蘇が広場のスピーカーで放送の結果を伝えている。",
-   "background_en": "The business on the roof is over. Wake is giving the broadcast result over the plaza speaker.",
-   "reward_ja": "放送の結果を確認した。",
-   "reward_en": "The broadcast result is confirmed."
+   "background_en": "The business on the roof is over. Wake is giving the broadcast result over the plaza speaker."
   },
   {
    "id": "ch6_booth_call",
    "kind": "main",
    "title": "接電話亭的電話",
    "background": "播完以後，電話亭巷的電話響了。",
-   "reward": "接了沈望的電話。",
+   "reward": "",
    "complete_flag": "ch6_shen_call_answered",
    "steps": [
     {
@@ -564,16 +550,14 @@
    "title_ja": "電話ボックスの着信に出る",
    "title_en": "Answer the Booth Phone",
    "background_ja": "放送の結果が出たあと、電話ボックスの路地で電話が鳴りだした。",
-   "background_en": "After the broadcast result came in, the phone in the phone alley started ringing.",
-   "reward_ja": "沈望からの電話に出た。",
-   "reward_en": "Shen Wang's call has been answered."
+   "background_en": "After the broadcast result came in, the phone in the phone alley started ringing."
   },
   {
    "id": "ch6_go_home",
    "kind": "main",
    "title": "回當舖",
    "background": "沈望的電話講完了，先回當舖。",
-   "reward": "回到當舖了。",
+   "reward": "",
    "complete_flag": "ch6_home_visited",
    "steps": [
     {
@@ -597,16 +581,14 @@
    "title_ja": "質屋に戻る",
    "title_en": "Back to the Pawnshop",
    "background_ja": "沈望との電話が終わった。凜はまず質屋に戻る。",
-   "background_en": "The call with Shen Wang is over. Rin is going back to the pawnshop first.",
-   "reward_ja": "凜は質屋に戻った。",
-   "reward_en": "Rin is back at the pawnshop."
+   "background_en": "The call with Shen Wang is over. Rin is going back to the pawnshop first."
   },
   {
    "id": "ch6_bath_care",
    "kind": "main",
    "title": "浴室的凳子",
    "background": "老K說浴室那張凳子會滑，他想自己來。",
-   "reward": "老K換好乾衣服，先回店裡了。",
+   "reward": "",
    "complete_flag": "ch6_bath_care_done",
    "steps": [
     {
@@ -630,16 +612,14 @@
    "title_ja": "浴室の腰掛け",
    "title_en": "The Bathroom Stool",
    "background_ja": "老Kが、浴室の腰掛けは滑ると言う。自分でやりたいらしい。",
-   "background_en": "Old K says the bathroom stool slips. He wants to manage by himself.",
-   "reward_ja": "老Kは乾いた服に着替えて、先に店へ戻った。",
-   "reward_en": "Old K has changed into dry clothes and gone back to the shop."
+   "background_en": "Old K says the bathroom stool slips. He wants to manage by himself."
   },
   {
    "id": "ch6_counter_care",
    "kind": "main",
    "title": "陪老K坐一會兒",
    "background": "老K換好衣服，先回店裡了。",
-   "reward": "老K坐穩了，凜陪他坐了一會兒。",
+   "reward": "",
    "complete_flag": "ch6_counter_care_done",
    "steps": [
     {
@@ -663,16 +643,14 @@
    "title_ja": "老Kとしばらく座る",
    "title_en": "Sit with Old K",
    "background_ja": "老Kは着替えて、先に店へ戻った。",
-   "background_en": "Old K has changed and gone back to the shop.",
-   "reward_ja": "老Kは落ち着いて座り、凜はしばらくそばにいた。",
-   "reward_en": "Old K is sitting safely, and Rin stayed with him a while."
+   "background_en": "Old K has changed and gone back to the shop."
   },
   {
    "id": "ch6_b10_register",
    "kind": "side",
    "title": "廣播站外的電話亭",
    "background": "廣播站外的電話亭有訊號了。",
-   "reward": "死了以後，會在廣播站外的電話亭醒來。",
+   "reward": "",
    "complete_flag": "ch6_b10_registered",
    "steps": [
     {
@@ -696,16 +674,14 @@
    "title_ja": "放送局の外の電話ボックス",
    "title_en": "The Booth Outside the Station",
    "background_ja": "放送局の外の電話ボックスが港区の回線につながった。",
-   "background_en": "The booth outside the station is connected to the harbor lines.",
-   "reward_ja": "放送局の外の電話ボックスを登録した。",
-   "reward_en": "The booth outside the station is registered."
+   "background_en": "The booth outside the station is connected to the harbor lines."
   },
   {
    "id": "ch6_lamp_bed_ask",
    "kind": "side",
    "title": "燈的媽媽今晚睡哪裡",
    "background": "播完以後，燈一直沒說媽媽今晚睡哪裡。",
-   "reward": "知道燈的媽媽今晚睡哪裡。",
+   "reward": "",
    "complete_flag": "ch6_lamp_bed_asked",
    "steps": [
     {
@@ -729,16 +705,14 @@
    "title_ja": "灯の母親のベッド",
    "title_en": "Wick's Mother's Bed",
    "background_ja": "放送のあと、灯は母親が今夜どこで眠るのかをまだ話していない。",
-   "background_en": "Since the broadcast, Wick has not said where his mother is sleeping tonight.",
-   "reward_ja": "灯の母親が今夜どこで眠るのかが分かった。",
-   "reward_en": "Rin knows where Wick's mother is sleeping tonight."
+   "background_en": "Since the broadcast, Wick has not said where his mother is sleeping tonight."
   },
   {
    "id": "ch6_lamp_bed_find",
    "kind": "side",
    "title": "找一張今晚能睡的床",
    "background": "天穹把燈的媽媽的床位收回去了。",
-   "reward": "知道哪裡有床，也知道要多少錢。",
+   "reward": "",
    "complete_flag": "ch6_lamp_bed_found",
    "steps": [
     {
@@ -776,9 +750,7 @@
    "title_ja": "夜を越せるベッドを探す",
    "title_en": "Find a Bed for the Night",
    "background_ja": "天穹が灯の母親のベッドを取り上げた。",
-   "background_en": "Skydome has taken back Wick's mother's bed.",
-   "reward_ja": "ベッドのある場所と費用が分かった。",
-   "reward_en": "Rin knows where there is a bed and what it costs."
+   "background_en": "Skydome has taken back Wick's mother's bed."
   }
  ],
  "scenes": {

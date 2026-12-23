@@ -81,7 +81,7 @@ static func _test_quick_use_hint(suite: TestSuite, bag: InventoryScreen) -> void
 
 
 static func _pad_legend(bag: InventoryScreen) -> bool:
-	return bag._legend_label.text.contains(InputBindings.joy_label(&"ui_cancel")) and bag._legend_label.text.contains(InputBindings.joy_label(&"inventory_prev_tab")) and bag._legend_label.text.contains(InputBindings.joy_label(&"inventory_next_tab"))
+	return bag._legend_label.text.contains(InputBindings.primary_label(&"ui_cancel")) and bag._legend_label.text.contains(InputBindings.primary_label(&"inventory_prev_tab")) and bag._legend_label.text.contains(InputBindings.primary_label(&"inventory_next_tab"))
 
 
 static func _mouse(suite: TestSuite) -> void:

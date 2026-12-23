@@ -70,7 +70,7 @@ def install(source, dispatch, chapter):
     source.quests.append(Quest(
         "ch5_anchor_agreement", "main", "看完那張記憶片，再去問老K",
         "錨椅是老K的。椅子旁邊留著一張記憶片，標籤寫著洪水那一夜。",
-        "知道備份換了什麼，還有怎麼贖回來。", CLAUSE_READ,
+        "", CLAUSE_READ,
         (QuestStep("到地下室右邊的讀片機，看洪水那一夜。", ch5_flood_memory.KNOWN, ch5_flood_memory.CHIP),
          QuestStep("到地下室樓梯旁邊，問老K備份的事。", EXPLAINED, OLD_K),
          QuestStep("看檯燈下那份記憶贖回附頁。", CLAUSE_READ, APPENDIX)),

@@ -49,11 +49,11 @@ def _call_steps() -> tuple[dict, ...]:
 def guidance(prefix: str, phone: str, way_home: str) -> tuple[Quest, Quest]:
     return (
         Quest(f"{prefix}_booth_call", "main", "接電話亭的電話",
-              "播完以後，電話亭巷的電話響了。", "接了沈望的電話。", ANSWERED,
+              "播完以後，電話亭巷的電話響了。", "", ANSWERED,
               (QuestStep("到電話亭接沈望的電話，再回當舖。", ANSWERED, phone),),
               visible_flags=(SETTLED,), completion_requires_steps=True),
         Quest(f"{prefix}_go_home", "main", "回當舖",
-              "沈望的電話講完了，先回當舖。", "回到當舖了。", HOME,
+              "沈望的電話講完了，先回當舖。", "", HOME,
               (QuestStep("從港區廣場回當舖。", HOME, way_home),),
               visible_flags=(ANSWERED,), completion_requires_steps=True),
     )

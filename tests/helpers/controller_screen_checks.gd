@@ -218,7 +218,7 @@ static func _check_bag(suite: TestSuite) -> void:
 	await _joy(suite, JOY_BUTTON_BACK)
 	await suite.frames(4)
 	suite.check(bag.is_open() and bag._current == 0, "手把 Back 打開背包，停在第一頁")
-	suite.check(bag._legend_label.text.contains(InputBindings.joy_label(&"ui_cancel")) and not bag._legend_label.text.contains("Tab"), "用手把時底部提示改成手把按鍵")
+	suite.check(bag._legend_label.text.contains(InputBindings.primary_label(&"ui_cancel")) and not bag._legend_label.text.contains("Tab"), "用手把時底部提示改成手把按鍵")
 	var upgrades := bag.page_index(UpgradesPage)
 	for i in upgrades:
 		await _joy(suite, JOY_BUTTON_RIGHT_SHOULDER)
@@ -259,7 +259,7 @@ static func _check_hold_rules(suite: TestSuite) -> void:
 	var labels: Array[Label] = settings._hold_rule_labels
 	suite.check(labels.size() == 2 and labels.all(func(label: Label) -> bool: return label.text.split("\n").size() == Hud.HOLD_RULES.size()), "按鍵與手把分頁都有按住與連按的規則")
 	await _joy(suite, JOY_BUTTON_DPAD_DOWN)
-	suite.check(labels[0].text.contains(InputBindings.joy_label(&"jump")) and labels[0].text.contains(InputBindings.joy_label(&"block")), "用手把時規則顯示手把按鍵（%s）" % labels[0].text.get_slice("\n", 0))
+	suite.check(labels[0].text.contains(InputBindings.primary_label(&"jump")) and labels[0].text.contains(InputBindings.primary_label(&"block")), "用手把時規則顯示手把按鍵（%s）" % labels[0].text.get_slice("\n", 0))
 	InputBindings._set_device(false, -1)
 	var original := InputBindings.get_code(&"jump", 0)
 	InputBindings.set_code(&"jump", 0, KEY_K)

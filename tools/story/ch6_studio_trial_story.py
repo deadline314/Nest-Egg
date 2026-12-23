@@ -69,7 +69,7 @@ def add_studio_trial(source, dispatch, request):
     source.quests.append(Quest(
         "ch6_studio_trial", "main", "在廣播站試音",
         "蘇在錄音室門口。先試音，確定麥克風跟字幕都沒問題。",
-        "試音沒問題，可以聯絡控制室。", TRIAL,
+        "", TRIAL,
         (QuestStep("到錄音室門外找蘇。", MET, YARD_SU),
          QuestStep("進錄音室試音。", TRIAL, BOOTH_SU)),
         visible_flags=(POWERED,), completion_requires_steps=True,

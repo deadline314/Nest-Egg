@@ -79,7 +79,7 @@ var _reward: Label
 var _detail_scroll: ScrollContainer
 ## 細節較長時，操作列尾端說明怎麼往下讀（手把聚焦在按鈕上，內文本身沒有焦點）。
 var _scroll_note: HBoxContainer
-var _scroll_keys: Label
+var _scroll_keys: Control
 var _details_overflow := false
 var _detail_head: VBoxContainer
 var _area_info: VBoxContainer
@@ -199,10 +199,9 @@ func _refresh_footer() -> void:
 	# 說明超出時，「捲動說明」和其他按鍵提示放在同一列。
 	_scroll_note = FlatStyle.prompt(&"", _text(["捲動說明", "説明をスクロール", "Scroll details"]), Callable(),
 		_text(["說明比面板長，可以往下捲動。", "説明が長いのでスクロールできます。", "The details are longer than the panel."]))
-	var keys := FlatStyle.keycap(_scroll_key_text())
-	_scroll_keys = keys.get_child(0) as Label
-	_scroll_note.add_child(keys)
-	_scroll_note.move_child(keys, 0)
+	_scroll_keys = FlatStyle.keycap(_scroll_key_text())
+	_scroll_note.add_child(_scroll_keys)
+	_scroll_note.move_child(_scroll_keys, 0)
 	_scroll_note.visible = _details_overflow and _page == "quests"
 	_footer.add_child(_scroll_note)
 	_footer.add_child(FlatStyle.prompt(&"ui_accept", _text(["選擇", "選択", "Select"]), Callable(),
@@ -481,6 +480,7 @@ func _filter(value: String) -> void:
 
 func _select(id: String, focus_details := false) -> void:
 	_selected = id
+	_reward = null
 	for box: Control in [_detail_head, _details, _actions]:
 		for child in box.get_children():
 			box.remove_child(child)
@@ -877,7 +877,7 @@ func _bind_hints(node: Node) -> void:
 func _refresh_prompts() -> void:
 	FlatStyle.refresh_prompts(self)
 	if is_instance_valid(_scroll_keys):
-		_scroll_keys.text = _scroll_key_text()
+		_scroll_keys = Keycap.renew(_scroll_keys, _scroll_key_text())
 
 
 func _scroll_key_text() -> String:

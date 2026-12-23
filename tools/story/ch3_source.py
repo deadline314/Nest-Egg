@@ -1085,16 +1085,16 @@ def _quests(source: ProductionSource):
         QuestStep("到門禁大廳掃夾層證。", "ch3_janus_intro_seen", "scanner_gate"),
         QuestStep("讓門禁工作架停下來，扶守門人回櫃檯坐。", "ch3_janus_aftercare_done", "gatekeeper")),
         visible_flags=("ch3_report_reconciled",)))
-    q.append(Quest("ch3_petition", "main", "到晴岸展示層送異議", "風控接待在玻璃邊緣，展示層旁邊。", "風控接待收下異議。", "ch3_petition_receipt_taken", (
+    q.append(Quest("ch3_petition", "main", "到晴岸展示層送異議", "風控接待在玻璃邊緣，展示層旁邊。", "", "ch3_petition_receipt_taken", (
         QuestStep("到晴岸接待桌，把異議交出去。", "ch3_clearwater_tour_started", "lin"),
         QuestStep("看一扇樣品房的窗，再跟林小姐說看完了。", "ch3_clearwater_tour_done", "lin"),
         QuestStep("到候梯迴廊的取件格拿回執。", "ch3_petition_receipt_taken", "petition_box")),
         visible_flags=("ch3_janus_aftercare_done",)))
-    q.append(Quest("ch3_k_office", "main", "查清老K在辦公廊做什麼", "去拿回執的路上，看到老K走進葉的辦公室。", "知道他今天上來做什麼。", "ch3_trade_overheard", (
+    q.append(Quest("ch3_k_office", "main", "查清老K在辦公廊做什麼", "去拿回執的路上，看到老K走進葉的辦公室。", "", "ch3_trade_overheard", (
         QuestStep("在等候臺看葉在手背上寫什麼。", "ye_handwriting_seen", "bench"),
         QuestStep("聽完門裡的人講話，記進筆記。", "ch3_trade_overheard", "bench")),
         visible_flags=("ch3_k_at_office_seen",)))
-    q.append(Quest("ch3_home", "main", "回家收好副本，問下個禮拜天的事", "光看公開的月報，看不到整本帳。", "知道下個禮拜天要去哪裡。", "ch3_shore_closed", (
+    q.append(Quest("ch3_home", "main", "回家收好副本，問下個禮拜天的事", "光看公開的月報，看不到整本帳。", "", "ch3_shore_closed", (
         QuestStep("回當舖廚房吃老K留的飯。", "ch3_home_supper_done", "old_k_kitchen"),
         QuestStep("在店裡接鷺的電話，約下個禮拜天。", "ch3_shore_closed", "shop_radio")),
         visible_flags=("ch3_trade_overheard",)))

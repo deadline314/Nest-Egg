@@ -13,6 +13,8 @@ func _init() -> void:
 	alignment = HORIZONTAL_ALIGNMENT_LEFT
 	pressed.connect(func() -> void: UiCue.fire(&"ui_confirm"))
 	focus_entered.connect(func() -> void: UiCue.fire(&"ui_cursor"))
+	focus_entered.connect(func() -> void: UiStyle.invert_font(self, true))
+	focus_exited.connect(func() -> void: UiStyle.invert_font(self, false))
 	mouse_entered.connect(_on_hover)
 
 

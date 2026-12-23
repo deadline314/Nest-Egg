@@ -153,9 +153,9 @@ func _ready() -> void:
 	_root.add_child(keys)
 	keys.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	keys.offset_left = -260
-	keys.offset_top = -22
+	keys.offset_top = -30
 	keys.offset_right = -28
-	keys.offset_bottom = -6
+	keys.offset_bottom = -8
 	keys.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	# 鍵盤與手把移動焦點時，在底部顯示同一句說明。
 	_menu_hints = FocusHintBar.attach(_root, FocusHintBar.Placement.BELOW, menu)

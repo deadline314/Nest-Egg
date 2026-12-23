@@ -71,7 +71,7 @@ def add_relay_water(source, dispatch, gauge):
     source.quests.append(Quest(
         "ch6_relay_water", "main", "讓廣播站恢復供電",
         "雨水一直往泵房流。要先把雨水引開，等水退到白線下面，才能接備援電源。",
-        "可以進錄音室了。", POWERED,
+        "", POWERED,
         (QuestStep("轉水位尺旁邊的分流手輪。", DIVERTED, "relay_diverter"),
          QuestStep("到泵房第一階把水排掉。", DRAINED, "relay_drain"),
          QuestStep("到上層乾台接備援電源。", POWERED, "relay_backup")),

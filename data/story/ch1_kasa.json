@@ -410,7 +410,7 @@
    "kind": "main",
    "title": "試完器材，回店吃飯",
    "background": "老K今天收了一批靶和訓練器，要你幫忙試。試完去廚房吃晚飯，鷺說有工作要給你。",
-   "reward": "把基本動作練過一遍，這次沒有報酬。",
+   "reward": "",
    "complete_flag": "ch1_prologue_exit",
    "steps": [
     {
@@ -521,16 +521,14 @@
    "title_ja": "器材を試して、店に戻って夕飯",
    "title_en": "Finish testing the gear, go back for dinner",
    "background_ja": "今日、老Kが的と訓練器具をまとめて引き取った。試すのを手伝ってほしいそうだ。試し終えたら夕飯は台所で保温してある。鷺が仕事の話があると言っていた。",
-   "background_en": "Old K took in a batch of targets and training gear today and wants you to test them. Once you're done, dinner is keeping warm in the kitchen. Egret says there's a job.",
-   "reward_ja": "基本動作を練習した。今回は報酬なし。",
-   "reward_en": "Basic moves practiced. No pay this time."
+   "background_en": "Old K took in a batch of targets and training gear today and wants you to test them. Once you're done, dinner is keeping warm in the kitchen. Egret says there's a job."
   },
   {
    "id": "ch1_meet_egret",
    "kind": "main",
    "title": "吃完飯，上屋頂找鷺",
    "background": "鷺有個碼頭的工作要給你。老K留了晚飯，吃完再上屋頂找她。",
-   "reward": "交了貨才有報酬。",
+   "reward": "",
    "complete_flag": "ch1_heard_brief",
    "steps": [
     {
@@ -566,16 +564,14 @@
    "title_ja": "食べ終えたら屋上へ上がり、鷺を探す",
    "title_en": "After eating, go up to the roof and find Egret",
    "background_ja": "鷺が埠頭の仕事を持ってきた。老Kが夕飯を取っておいてくれた。食べてから屋上で説明を聞こう。",
-   "background_en": "Egret has a job at the docks. Old K saved your dinner. Eat first, then go up to the roof for the briefing.",
-   "reward_ja": "報酬は検収後に精算する。",
-   "reward_en": "Pay is settled after the delivery is checked."
+   "background_en": "Egret has a job at the docks. Old K saved your dinner. Eat first, then go up to the roof for the briefing."
   },
   {
    "id": "ch1_take_disk",
    "kind": "main",
    "title": "到碼頭倉庫取回資料盤",
    "background": "賺到這筆，離晴岸的房子又近一點。資料盤在倉庫的保險箱裡。市集今晚封路，燈會帶你走碼頭。",
-   "reward": "拿到以後，送去復原館外的交接櫃。",
+   "reward": "",
    "complete_flag": "ledger_disk_obtained",
    "steps": [
     {
@@ -631,8 +627,6 @@
    "title_en": "Retrieve the data disc from the dock warehouse",
    "background_ja": "この仕事の報酬で、晴岸のページにまた一行書き足せる。データディスクは倉庫の金庫の中。今夜はマーケットが封鎖されているので、灯が波止場の道を案内する。",
    "background_en": "This job's pay means one more line on the Far Shore page. The data disk is in the warehouse safe. The market is closed off tonight, so Wick will guide you along the docks.",
-   "reward_ja": "手に入れたら、復元館の外の受け渡しロッカーで検収を受ける。",
-   "reward_en": "Once you have it, take it to the drop locker outside the Restoration Hall for inspection.",
    "blocked_reason_ja": "まだ仕事の説明を聞き終えていない。",
    "blocked_reason_en": "You haven't heard the full job yet.",
    "suggestion_ja": "屋上で鷺を探し、帰りの段取りを聞こう。",
@@ -643,7 +637,7 @@
    "kind": "main",
    "title": "把資料盤交到館外交接櫃",
    "background": "從倉庫上層的出口走，就會到復原館外。櫃子收了盤會給你回執，明天早上拿它領錢。",
-   "reward": "回執要收好，800 的報酬明天早上再算。",
+   "reward": "",
    "complete_flag": "ch1_handoff_done",
    "steps": [
     {
@@ -698,8 +692,6 @@
    "title_en": "Hand the data disc over at the outside handover locker",
    "background_ja": "倉庫の上の出口から出れば復元館の外に出る。ロッカーはディスクを受け取ると受領証を出す。明日の朝、それで精算する。",
    "background_en": "The warehouse's upper exit leads out by the Restoration Hall. The locker gives a receipt for the disk, and you settle the money with it tomorrow morning.",
-   "reward_ja": "受領証を持っておく。報酬800は明朝精算。",
-   "reward_en": "Keep the receipt. The 800 is settled tomorrow morning.",
    "blocked_reason_ja": "まだ実物の資料ディスクを受け取っていない。",
    "blocked_reason_en": "You haven't retrieved the physical data disc yet.",
    "suggestion_ja": "金庫に戻ってディスクを取る。すでに引き渡し済みなら、ロッカーで受領証を再発行できる。",
@@ -710,7 +702,7 @@
    "kind": "main",
    "title": "去麵攤找阿梨",
    "background": "盤交出去了。阿梨下班了，找你一起吃麵。",
-   "reward": "要留下來還是先回家都可以。",
+   "reward": "",
    "complete_flag": "ch1_supper_done",
    "steps": [
     {
@@ -765,8 +757,6 @@
    "title_en": "Meet Pear at the Noodle Stall",
    "background_ja": "ディスクは渡した。仕事を終えた梨が、一緒に麺を食べようと誘っている。",
    "background_en": "The disk is delivered. Pear is off work and wants to share her noodles.",
-   "reward_ja": "残っても残らなくても、家に帰れる。",
-   "reward_en": "Stay or not, you can go home afterward.",
    "blocked_reason_ja": "残るかどうか、まだ決めていない。",
    "blocked_reason_en": "You haven't decided whether to stay.",
    "suggestion_ja": "屋台で梨に話しかける。お金が足りなければつけにできる。",
@@ -777,7 +767,7 @@
    "kind": "main",
    "title": "回當舖，把回執收好",
    "background": "很晚了，當舖的燈還亮著。",
-   "reward": "第一章結束，明天早上拿回執領錢。",
+   "reward": "",
    "complete_flag": "ch1_complete",
    "steps": [
     {
@@ -819,8 +809,6 @@
    "title_en": "Return to the pawnshop and put the receipt away safely",
    "background_ja": "もう遅い。質屋の明かりはまだついている。",
    "background_en": "It's late. The pawnshop light is still on.",
-   "reward_ja": "第一章終了。明朝、受領証を確認する。",
-   "reward_en": "End of chapter one. Check the receipt tomorrow morning.",
    "blocked_reason_ja": "まだ梨に別れを告げていない。",
    "blocked_reason_en": "You haven't said goodnight to Pear.",
    "suggestion_ja": "まず屋台で梨に会う。",
@@ -831,7 +819,7 @@
    "kind": "side",
    "title": "讀老K留下的四張標籤",
    "background": "貨架上有些東西一直沒賣，老K還記得是誰的。",
-   "reward": "四張標籤都記下來了，東西還留在當舖。",
+   "reward": "",
    "complete_flag": "sq8_first_labels_done",
    "steps": [
     {
@@ -893,16 +881,14 @@
    "title_ja": "老Kが残した四つの札を読む",
    "title_en": "Read the four tags Old K left behind",
    "background_ja": "棚には売れずに残った古物がある。老Kは、それぞれが誰を待っているのかまだ覚えている。",
-   "background_en": "Unsold old goods sit on the shelves. Old K still remembers who each one is waiting for.",
-   "reward_ja": "四枚の札を書き留めた。品物は質屋に残る。",
-   "reward_en": "All four tags are noted. The items stay in the pawnshop."
+   "background_en": "Unsold old goods sit on the shelves. Old K still remembers who each one is waiting for."
   },
   {
    "id": "sq2_ch1_sunday",
    "kind": "side",
    "title": "問鷺禮拜天要做什麼",
    "background": "鷺今晚不一起去，也沒說要去哪裡。",
-   "reward": "知道她禮拜天不工作。",
+   "reward": "",
    "complete_flag": "asked_egret_sunday",
    "steps": [
     {
@@ -931,8 +917,6 @@
    "title_en": "Ask Egret why she keeps Sundays open",
    "background_ja": "鷺は今夜は同行しない。どこへ行くのかも言わなかった。",
    "background_en": "Egret isn't coming along tonight. She didn't say where she's going.",
-   "reward_ja": "日曜は依頼を受けないと記録する。",
-   "reward_en": "Note that she takes no jobs on Sundays.",
    "blocked_reason_ja": "まだ仕事の話を聞いていない。",
    "blocked_reason_en": "You haven't heard the job yet.",
    "suggestion_ja": "まず説明を聞こう。あとから追加で質問することもできる。",
@@ -943,7 +927,7 @@
    "kind": "side",
    "title": "問燈為什麼像電話亭錄音",
    "background": "電話亭的錄音，聽起來跟耳機裡的燈很像。",
-   "reward": "把燈的反應記在本子裡。",
+   "reward": "",
    "complete_flag": "sq5_lamp_voice_noticed",
    "steps": [
     {
@@ -985,8 +969,6 @@
    "title_en": "Ask Wick why he sounds like the phone booth recording",
    "background_ja": "電話ボックスの録音は、イヤホンの灯の声によく似ている。",
    "background_en": "The recording in the phone booth sounds a lot like Wick.",
-   "reward_ja": "灯の反応を手帳に書き留める。",
-   "reward_en": "Wick's reaction, noted in the notebook.",
    "blocked_reason_ja": "電話ボックスの録音をまだ実際に聞いていない。",
    "blocked_reason_en": "You haven't actually listened to the phone booth recording yet.",
    "suggestion_ja": "安全な電話ボックスで録音を聞こう。もう一度死ぬ必要はない。",
@@ -997,7 +979,7 @@
    "kind": "side",
    "title": "留下吃麵，聽阿梨說自己的事",
    "background": "阿梨下班了，麵攤留了一碗麵給她。",
-   "reward": "知道阿梨住哪裡，還有怎麼敲門。",
+   "reward": "",
    "complete_flag": "sq1_first_supper_done",
    "steps": [
     {
@@ -1033,9 +1015,7 @@
    "title_ja": "麺を食べていき、梨が自分のことを話すのを聞く",
    "title_en": "Stay for noodles and hear Pear talk about herself",
    "background_ja": "梨は仕事上がり。外の屋台が麺を一杯取っておいてくれている。",
-   "background_en": "Pear is off work. The stall outside saved her a bowl of noodles.",
-   "reward_ja": "梨に教えてもらったら、住まいとノックの合図を手帳に書く。",
-   "reward_en": "Once Pear tells you, write her address and knock code in your notebook."
+   "background_en": "Pear is off work. The stall outside saved her a bowl of noodles."
   }
  ],
  "scenes": {

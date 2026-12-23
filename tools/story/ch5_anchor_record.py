@@ -110,7 +110,7 @@ def install(source, dispatch, chapter):
     source.quests.append(Quest(
         "ch5_anchor_chair_record", "main", "到地下室看錨椅的登記",
         "必安的衣領上有收件章。地下室有搬運單，還有同一批椅子的紀錄。",
-        "把第十七批的登記抄進帳冊。", ANCHOR_CONFIRMED,
+        "", ANCHOR_CONFIRMED,
         (QuestStep("到地下室看錨椅上的第十七批登記。", ANCHOR_CONFIRMED, "anchor_chair"),),
         visible_flags=(COAT_KNOWN,), completion_requires_steps=True,
     ))

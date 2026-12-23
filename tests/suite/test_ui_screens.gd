@@ -359,7 +359,7 @@ func _test_codex() -> void:
 	# 沒有另外的返回按鈕：按鍵列的「{ui_cancel} 返回」可以用滑鼠點。
 	var back_item: Control = null
 	for item: Control in codex._legend.get_children():
-		if item.mouse_filter == Control.MOUSE_FILTER_STOP and (item.get_child(0).get_child(0) as Label).text == InputBindings.primary_label(&"ui_cancel"):
+		if item.mouse_filter == Control.MOUSE_FILTER_STOP and Keycap.text_of(item.get_child(0)) == InputBindings.primary_label(&"ui_cancel"):
 			back_item = item
 	check(back_item != null and back_item.mouse_default_cursor_shape == Control.CURSOR_POINTING_HAND, "the codex legend's back key is clickable")
 	if back_item != null:

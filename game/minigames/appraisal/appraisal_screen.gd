@@ -236,7 +236,7 @@ func _ready() -> void:
 	root.add_child(_canvas)
 	root.gui_input.connect(_on_gui_input)
 	_legend = KeyLegend.new()
-	_legend.position = Vector2(24, 342)
+	_legend.position = Vector2(60, 334)
 	root.add_child(_legend)
 	_begin_customer(0)
 

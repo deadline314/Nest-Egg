@@ -20,16 +20,16 @@ static func _hints(suite: TestSuite) -> void:
 	var flags := GameState.world_flags.duplicate(true)
 	var token := hud.show_context_hint(owner, "跨過矮牆。 {jump}", 8.0)
 	suite.check(token > 0 and hud._hint_caps.size() == 1 and hud._controls.text == "跨過矮牆。", "cue displays one action and readable instruction, without the six-action table")
-	var cap := hud._hint_caps[0].get_child(0) as Label
-	suite.check(cap.text == InputBindings.primary_label(&"jump"), "keycap names the currently rebound input")
+	var cap := Keycap.text_of(hud._hint_caps[0])
+	suite.check(cap == InputBindings.primary_label(&"jump"), "keycap names the currently rebound input")
 	var previous_device := InputBindings.using_gamepad
 	var previous_device_id := InputBindings.active_device
 	InputBindings._set_device(true, -1)
-	cap = hud._hint_caps[0].get_child(0) as Label
+	cap = Keycap.text_of(hud._hint_caps[0])
 	for item in Hud.controls_items():
 		suite.check(not item[0].is_empty() and not item[1].is_empty() and Hud.controls_hint().contains(item[0] + " " + item[1]),
 			"操作清單的動詞與按鍵沒有切錯：%s" % [item])
-	suite.check(cap.text == InputBindings.joy_label(&"jump") and Hud.controls_hint().contains(InputBindings.joy_label(&"reload")), "device switch refreshes cue and retains complete pause controls")
+	suite.check(cap == InputBindings.primary_label(&"jump") and Hud.controls_hint().contains(InputBindings.primary_label(&"reload")), "device switch refreshes cue and retains complete pause controls")
 	InputBindings._set_device(previous_device, previous_device_id)
 	var event := InputEventAction.new()
 	event.action = &"jump"

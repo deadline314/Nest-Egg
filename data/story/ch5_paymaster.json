@@ -90,7 +90,7 @@
    "kind": "main",
    "title": "用電池燈照貨架上的標籤",
    "background": "老K到樓下看漏水，店裡跳電了，只剩工作檯上那盞電池燈。",
-   "reward": "看出哪兩張標籤的字不見了。",
+   "reward": "",
    "complete_flag": "ch5_pawnshop_labels_matched",
    "steps": [
     {
@@ -124,16 +124,14 @@
    "title_ja": "電池ランプで棚の札を照らす",
    "title_en": "Light the shelf tags with the battery lamp",
    "background_ja": "老Kは下の階へ水漏れを見に行った。店は停電で、残っている明かりは作業台の電池ランプだけだ。",
-   "background_en": "Old K went downstairs to check a leak. The shop has lost power, and only the battery lamp at the workbench is still on.",
-   "reward_ja": "どの二枚の札から字が消えたのか分かる。",
-   "reward_en": "You see which two tags have lost their writing."
+   "background_en": "Old K went downstairs to check a leak. The shop has lost power, and only the battery lamp at the workbench is still on."
   },
   {
    "id": "ch5_fee_ledger",
    "kind": "main",
    "title": "用電池燈照櫃台",
    "background": "老K每晚都在櫃台後面記帳，卻從來不讓凜看那一本。",
-   "reward": "知道手續費存到哪裡去了。",
+   "reward": "",
    "complete_flag": "ch5_fee_ledger_compared",
    "steps": [
     {
@@ -157,16 +155,14 @@
    "title_ja": "電池ランプでカウンターを照らす",
    "title_en": "Light the counter with the battery lamp",
    "background_ja": "老Kは毎晩カウンターの奥で帳面をつけるが、その一冊だけは凛に見せたことがない。",
-   "background_en": "Old K writes in a ledger behind the counter every night, and he has never let Rin see it.",
-   "reward_ja": "手数料がどこに積まれていたか分かる。",
-   "reward_en": "You learn where the fees have been going."
+   "background_en": "Old K writes in a ledger behind the counter every night, and he has never let Rin see it."
   },
   {
    "id": "ch5_pear_testimony",
    "kind": "main",
    "title": "到復原館跟阿梨對日期",
    "background": "當舖的帳看過了。原帳上的搬運費是誰付的，去復原館問阿梨。",
-   "reward": "把阿梨留的日期抄進帳冊。",
+   "reward": "",
    "complete_flag": "ch5_pear_dates_confirmed",
    "steps": [
     {
@@ -190,16 +186,14 @@
    "title_ja": "復元館で梨に日付を確かめる",
    "title_en": "Ask Pear about the dates at Restoration Hall",
    "background_ja": "質屋の帳簿は照合できた。原簿の運搬料を追うため、復元館で梨に聞く。",
-   "background_en": "The pawnshop accounts match. Ask Pear at Restoration Hall about the hauling fees in the original ledger.",
-   "reward_ja": "梨の控えにある交代日を帳面に写す。",
-   "reward_en": "Record Pear's shift dates in the notebook."
+   "background_en": "The pawnshop accounts match. Ask Pear at Restoration Hall about the hauling fees in the original ledger."
   },
   {
    "id": "ch5_voice_lock",
    "kind": "main",
    "title": "打開後巷的聲音鎖",
    "background": "阿梨的日期查到當舖後巷。那裡的門鎖要聽聲音，裡面存著一段錄音。",
-   "reward": "後巷的門打開，可以下地下室。",
+   "reward": "",
    "complete_flag": "ch5_basement_voice_unlocked",
    "steps": [
     {
@@ -222,16 +216,14 @@
    "title_ja": "裏路地の声紋錠を開ける",
    "title_en": "Open the back-alley voice lock",
    "background_ja": "梨の引き継ぎ記録は質屋の裏路地を指している。声紋錠には玄関先の録音が残っている。",
-   "background_en": "Pear's shift record points to the pawnshop's back alley. The lock holds a porch recording.",
-   "reward_ja": "裏路地から地下室の階段へ続いている。",
-   "reward_en": "The back alley opens onto the basement stairs."
+   "background_en": "Pear's shift record points to the pawnshop's back alley. The lock holds a porch recording."
   },
   {
    "id": "ch5_basement_avoidance",
    "kind": "main",
    "title": "繞過灰衣人，查看梯口的外套",
    "background": "走下面要閃開他，走上面的維修架可以從他頭上過去。",
-   "reward": "知道灰衣人是誰，打開地下室的門。",
+   "reward": "",
    "complete_flag": "ch5_bian_coat_identified",
    "steps": [
     {
@@ -254,16 +246,14 @@
    "title_ja": "灰色のコートの男をかわして階段口の服を調べる",
    "title_en": "Get around the man in gray and examine the coat",
    "background_ja": "下では回避、上の足場なら縄や通せんぼを飛び越えられる。",
-   "background_en": "Dodge on the lower lane, or use the catwalk to get over the rope and the blockade.",
-   "reward_ja": "襟から灰色のコートの男の身元を確かめ、地下への入口を開ける。",
-   "reward_en": "Identify the man from his collar and open the basement entrance."
+   "background_en": "Dodge on the lower lane, or use the catwalk to get over the rope and the blockade."
   },
   {
    "id": "ch5_anchor_chair_record",
    "kind": "main",
    "title": "到地下室看錨椅的登記",
    "background": "必安的衣領上有收件章。地下室有搬運單，還有同一批椅子的紀錄。",
-   "reward": "把第十七批的登記抄進帳冊。",
+   "reward": "",
    "complete_flag": "ch5_anchor_identity_confirmed",
    "steps": [
     {
@@ -287,16 +277,14 @@
    "title_ja": "地下室で錨の椅子を照合する",
    "title_en": "Check the anchor chair in the basement",
    "background_ja": "必安の襟元には受領印がある。地下室には同じ便の運搬控えと椅子の記録がある。",
-   "background_en": "Bian's collar bears a receiving stamp. The basement holds a hauling slip and chair record from the same batch.",
-   "reward_ja": "第十七便の座椅子登録を帳面に写す。",
-   "reward_en": "Copy the Batch Seventeen registration into the notebook."
+   "background_en": "Bian's collar bears a receiving stamp. The basement holds a hauling slip and chair record from the same batch."
   },
   {
    "id": "ch5_anchor_agreement",
    "kind": "main",
    "title": "看完那張記憶片，再去問老K",
    "background": "錨椅是老K的。椅子旁邊留著一張記憶片，標籤寫著洪水那一夜。",
-   "reward": "知道備份換了什麼，還有怎麼贖回來。",
+   "reward": "",
    "complete_flag": "ch5_redemption_clause_read",
    "steps": [
     {
@@ -346,16 +334,14 @@
    "title_ja": "記憶チップを見てから、老Kに聞く",
    "title_en": "Watch the memory chip, then ask Old K",
    "background_ja": "錨の椅子は老Kのもの。そばに記憶チップが残っていて、ラベルには「洪水の夜」とある。",
-   "background_en": "The anchor chair is Old K's. A memory chip was left beside it, labelled the night of the flood.",
-   "reward_ja": "バックアップの取引と買い戻しの条件を記録し、本人の同意を待つ。",
-   "reward_en": "Record the backup deal and redemption terms, then wait for personal consent."
+   "background_en": "The anchor chair is Old K's. A memory chip was left beside it, labelled the night of the flood."
   },
   {
    "id": "ch5_ye_pawnshop_offer",
    "kind": "main",
    "title": "回當舖聽葉開什麼條件",
    "background": "贖回的條件看過了。葉在當舖，帶了一份保密要約，金額一模一樣。",
-   "reward": "不簽的話，帳本要怎麼辦由凜自己決定。",
+   "reward": "",
    "complete_flag": "ch5_ye_offer_declined",
    "steps": [
     {
@@ -379,16 +365,14 @@
    "title_ja": "質屋に戻って葉の条件を聞く",
    "title_en": "Hear Ye's terms at the pawnshop",
    "background_ja": "凛は買い戻し条項を読んだ。質屋にいる葉が、同じ額で守秘を求めている。",
-   "background_en": "Rin has read the redemption clause. Ye is at the pawnshop, offering the same sum for silence.",
-   "reward_ja": "署名を断り、帳簿をどうするかは凛が決める。",
-   "reward_en": "Refuse the offer and keep the decision about the ledger with Rin."
+   "background_en": "Rin has read the redemption clause. Ye is at the pawnshop, offering the same sum for silence."
   },
   {
    "id": "ch5_gray_first_wage",
    "kind": "side",
    "title": "付灰道第一期的工錢",
    "background": "地下室有一張交班單，要不要付都可以。不付就走上面的街去電話亭。",
-   "reward": "從當舖地下室可以走灰道到電話亭。",
+   "reward": "",
    "complete_flag": "ch5_gray_return_unlatched",
    "steps": [
     {
@@ -425,16 +409,14 @@
    "title_ja": "灰道の初回賃金を引き受ける",
    "title_en": "Cover the first service passage shift",
    "background_ja": "地下室の引き継ぎ賃金は任意で引き受けられる。電話ボックスへは地上からも行ける。",
-   "background_en": "You can choose to cover the basement handover, or take the street to the phone booth.",
-   "reward_ja": "質屋の地下室と電話ボックスを結ぶ灰道を開く。",
-   "reward_en": "Open the service passage between the basement and the booth."
+   "background_en": "You can choose to cover the basement handover, or take the street to the phone booth."
   },
   {
    "id": "ch5_ledger_call",
    "kind": "main",
    "title": "請燈準備公開帳本",
    "background": "保密要約沒有簽。電話亭巷的電話還打得到燈那裡。",
-   "reward": "燈開始想辦法讓大家看到帳本。",
+   "reward": "",
    "complete_flag": "ch5_ledger_broadcast_requested",
    "steps": [
     {
@@ -457,16 +439,14 @@
    "title_ja": "帳簿の公開準備を灯に頼む",
    "title_en": "Ask Wick to prepare the broadcast",
    "background_ja": "凛は買収の申し出を断った。横丁の電話から、まだ灯につながる。",
-   "background_en": "Rin turned down the buyout offer. The phone in the alley can still reach Wick.",
-   "reward_ja": "灯が帳簿を公開する準備を始める。",
-   "reward_en": "Wick starts preparing to share the ledger."
+   "background_en": "Rin turned down the buyout offer. The phone in the alley can still reach Wick."
   },
   {
    "id": "ch5_booth_call",
    "kind": "main",
    "title": "接電話亭的電話",
    "background": "播完以後，電話亭巷的電話響了。",
-   "reward": "接了沈望的電話。",
+   "reward": "",
    "complete_flag": "ch6_shen_call_answered",
    "steps": [
     {
@@ -490,16 +470,14 @@
    "title_ja": "電話ボックスの着信に出る",
    "title_en": "Answer the Booth Phone",
    "background_ja": "放送の結果が出たあと、電話ボックスの路地で電話が鳴りだした。",
-   "background_en": "After the broadcast result came in, the phone in the phone alley started ringing.",
-   "reward_ja": "沈望からの電話に出た。",
-   "reward_en": "Shen Wang's call has been answered."
+   "background_en": "After the broadcast result came in, the phone in the phone alley started ringing."
   },
   {
    "id": "ch5_go_home",
    "kind": "main",
    "title": "回當舖",
    "background": "沈望的電話講完了，先回當舖。",
-   "reward": "回到當舖了。",
+   "reward": "",
    "complete_flag": "ch6_home_visited",
    "steps": [
     {
@@ -523,9 +501,7 @@
    "title_ja": "質屋に戻る",
    "title_en": "Back to the Pawnshop",
    "background_ja": "沈望との電話が終わった。凜はまず質屋に戻る。",
-   "background_en": "The call with Shen Wang is over. Rin is going back to the pawnshop first.",
-   "reward_ja": "凜は質屋に戻った。",
-   "reward_en": "Rin is back at the pawnshop."
+   "background_en": "The call with Shen Wang is over. Rin is going back to the pawnshop first."
   }
  ],
  "scenes": {

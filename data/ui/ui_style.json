@@ -21,7 +21,8 @@
 		"margin": 12.0
 	},
 	"type": {
-		"strong_embolden": 0.4
+		"strong_embolden": 0.4,
+		"inverse_embolden": 0.65
 	},
 	"scan": {
 		"dark": 0.16

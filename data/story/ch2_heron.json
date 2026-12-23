@@ -374,7 +374,7 @@
    "kind": "main",
    "title": "查市集為什麼多收一次利息",
    "background": "那筆帳少了付款附件，要去市集找單據。",
-   "reward": "知道原帳在哪裡。",
+   "reward": "",
    "complete_flag": "ch2_market_reconciled",
    "steps": [
     {
@@ -436,9 +436,7 @@
    "title_ja": "マーケットで二重に計上された利息を調べる。",
    "title_en": "Track down the duplicate interest at the market.",
    "background_ja": "代理徴収の記録に支払いの添付がない。元の証拠を探す。",
-   "background_en": "The collection entry has no payment attachment. You need the original evidence.",
-   "reward_ja": "原本の帳簿の所在を突き止める。",
-   "reward_en": "Find where the original ledger is kept."
+   "background_en": "The collection entry has no payment attachment. You need the original evidence."
   },
   {
    "id": "ch2_ledger",

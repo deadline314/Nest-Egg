@@ -385,7 +385,7 @@
    "kind": "main",
    "title": "到晴岸展示層送異議",
    "background": "風控接待在玻璃邊緣，展示層旁邊。",
-   "reward": "風控接待收下異議。",
+   "reward": "",
    "complete_flag": "ch3_petition_receipt_taken",
    "steps": [
     {
@@ -434,16 +434,14 @@
    "title_ja": "晴岸の展示フロアで異議を提出する。",
    "title_en": "Submit the objection on the Far Shore show floor.",
    "background_ja": "リスク管理の受付は、ガラスの縁の展示フロアの脇にいる。",
-   "background_en": "Risk Control reception is beside the show floor at the glass edge.",
-   "reward_ja": "異議をリスク管理の受付に届ける。",
-   "reward_en": "Deliver the objection to Risk Control reception."
+   "background_en": "Risk Control reception is beside the show floor at the glass edge."
   },
   {
    "id": "ch3_k_office",
    "kind": "main",
    "title": "查清老K在辦公廊做什麼",
    "background": "去拿回執的路上，看到老K走進葉的辦公室。",
-   "reward": "知道他今天上來做什麼。",
+   "reward": "",
    "complete_flag": "ch3_trade_overheard",
    "steps": [
     {
@@ -479,16 +477,14 @@
    "title_ja": "老Kが事務廊下で何をしているか確かめる。",
    "title_en": "Find out what Old K is doing in the office corridor.",
    "background_ja": "受領票を取りに行く途中、老Kが葉の事務室に入るのを見かける。",
-   "background_en": "On your way to get the receipt, you see Old K walk into Folio's office.",
-   "reward_ja": "彼が今日上に来た理由を知る。",
-   "reward_en": "Learn why he came up here today."
+   "background_en": "On your way to get the receipt, you see Old K walk into Folio's office."
   },
   {
    "id": "ch3_home",
    "kind": "main",
    "title": "回家收好副本，問下個禮拜天的事",
    "background": "光看公開的月報，看不到整本帳。",
-   "reward": "知道下個禮拜天要去哪裡。",
+   "reward": "",
    "complete_flag": "ch3_shore_closed",
    "steps": [
     {
@@ -524,9 +520,7 @@
    "title_ja": "家に戻って写しをしまい、次の日曜を確認する。",
    "title_en": "Go home, put away the copy, and confirm next Sunday.",
    "background_ja": "公開の月報だけでは、帳簿の全体は見つからない。",
-   "background_en": "The public report alone isn't enough to find the full accounts.",
-   "reward_ja": "次の日曜にどこへ行くかが分かる。",
-   "reward_en": "Where you're going next Sunday."
+   "background_en": "The public report alone isn't enough to find the full accounts."
   },
   {
    "id": "sq3_room_proposal",

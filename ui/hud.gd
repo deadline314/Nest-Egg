@@ -100,7 +100,7 @@ var _hint_token := 0
 var _hint_tween: Tween
 var _hint_expired := false
 var _hint_row: HBoxContainer
-var _hint_caps: Array[PanelContainer] = []
+var _hint_caps: Array[Control] = []
 ## 資訊減法（NE-510）：數值類元素各自一層淡出容器與一份顯示規則；精簡模式下只在改變後出現（HudRules）。
 ## [規則欄位, 淡出容器, HudPresence]
 var _fades: Array[Array] = []
@@ -578,8 +578,9 @@ func _notification(what: int) -> void:
 
 
 func _process(delta: float) -> void:
-	_timer_label.text = UiKit.format_time(GameState.run_time)
 	_update_fades(delta)
+	if (_timer_label.get_parent() as CanvasItem).modulate.a > 0.0:  # 看不見時不換字：每換一次都要重新挑字型、排版
+		_timer_label.text = UiKit.format_time(GameState.run_time)
 	_update_toast(delta)
 	# Object reading has no black bars, but still owns a modal's header and skip key.
 	_framing_edge_root.visible = not _controls_framed and not Story.is_cinematic_active()

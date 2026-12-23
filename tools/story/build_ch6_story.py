@@ -90,7 +90,7 @@ def build_spec():
     source.quests.append(Quest(
         "ch6_approach_relay", "main", "從港區廣場到中繼站",
         "公開帳本的事，燈已經跟蘇說了。蘇在廣場的喇叭那頭等你。",
-        "到了中繼站前庭，看過水位。",
+        "",
         GAUGE,
         (QuestStep("用廣場的喇叭問蘇怎麼走。", WITNESS, "plaza_intercom"),
          QuestStep("從高架進前庭，看水位尺。", GAUGE, "yard_gauge")),

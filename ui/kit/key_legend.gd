@@ -31,6 +31,7 @@ static var _single: RegEx
 func _init(initial := "") -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_theme_constant_override(&"separation", 6)
+	custom_minimum_size.y = Keycap.GLYPH  # 鍵盤與手把一樣高，換裝置時畫面不重排
 	template = initial
 
 
@@ -162,6 +163,14 @@ static func draw_key(label: Label, action: StringName, secondary := false) -> vo
 			x = (label.size.x - total) * 0.5
 	var right := x + font.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	var extent := Keycap.size_of(key)
+	var fill := UiStyle.color(&"muted") if secondary else UiStyle.color(&"accent")
+	if Keycap.glyph_count(key) > 0:
+		# 小圖示蓋在底下寫著的鍵名正中央；墊一個深色圓底，字才不會從空隙露出來。
+		var center := Vector2((x + right) * 0.5, label.size.y * 0.5)
+		label.draw_circle(center, extent.y * 0.5 + 1.0, UiStyle.color(&"panel"))
+		Keycap.draw(label, Rect2(center - extent * 0.5, extent), key, 1.0, 12.0, fill)
+		return
 	extent.x = maxf(extent.x, right - x + 2.0)
 	extent.y = maxf(extent.y, font.get_height(font_size))
-	Keycap.draw(label, Rect2(Vector2(right - extent.x, (label.size.y - extent.y) * 0.5), extent), key, 1.0, 12.0, UiStyle.color(&"muted") if secondary else UiStyle.color(&"accent"))
+	var rect := Rect2(Vector2(right - extent.x, (label.size.y - extent.y) * 0.5), extent)
+	Keycap.draw(label, rect, key, 1.0, 12.0, fill)

@@ -42,13 +42,13 @@ def install(source):
     source.quests.extend((
         Quest("ch5_blank_labels", "main", "用電池燈照貨架上的標籤",
               "老K到樓下看漏水，店裡跳電了，只剩工作檯上那盞電池燈。",
-              "看出哪兩張標籤的字不見了。", MATCHED,
+              "", MATCHED,
               (QuestStep("拿工作檯旁邊那盞電池燈。", TAKEN, "lamp_bench"),
                QuestStep("把燈掛在貨架旁邊，找出字不見的標籤。", MATCHED, "lamp_shelf")),
               completion_requires_steps=True),
         Quest("ch5_fee_ledger", "main", "用電池燈照櫃台",
               "老K每晚都在櫃台後面記帳，卻從來不讓凜看那一本。",
-              "知道手續費存到哪裡去了。", LEDGER_OPENED,
+              "", LEDGER_OPENED,
               (QuestStep("把燈放在櫃台上，找出他常摸的地方。", LEDGER_OPENED, "lamp_counter"),),
               visible_flags=(TAKEN,), completion_requires_steps=True),
     ))

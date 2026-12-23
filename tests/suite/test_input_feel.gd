@@ -35,8 +35,11 @@ func _test_generic_face_button_labels() -> void:
 		for index in buttons.size():
 			check(InputBindings._button_label(buttons[index]) == expected[index],
 					"generic face button uses an unambiguous position in " + language)
-		check(InputBindings.primary_label(&"ui_accept") == expected[0] and InputBindings.primary_label(&"ui_cancel") == expected[1],
+		check(InputBindings.joy_label(&"ui_accept") == expected[0] and InputBindings.joy_label(&"ui_cancel") == expected[1],
 				"confirm and cancel get their face button labels from the same source in " + language)
+		check(InputBindings.primary_label(&"ui_accept") == "A" and Keycap.glyph_count("A") == 1 and Keycap.glyph_count("A/B") == 2
+				and Keycap.glyph_count("↑↓") == 1 and Keycap.glyph_count("LB/RB") == 0,
+				"on-screen prompts use the short name and draw the position as an icon in " + language)
 	Story.language = previous
 	InputBindings._set_device(last_pad, device)
 
@@ -57,7 +60,7 @@ func _test_localized_controller_directions() -> void:
 		Story.language = language
 		var expected: Array = labels[language]
 		for index in actions.size():
-			check(InputBindings.primary_label(actions[index]) == expected[0] + arrows[index],
+			check(InputBindings.joy_label(actions[index]) == expected[0] + arrows[index],
 					"controller navigation direction is localized in " + language)
 		check(InputBindings.joy_label(&"aim_up") == expected[2] + "↑", "controller vertical aim label is localized in " + language)
 		check(InputBindings.joy_label(&"aim_right") == expected[2] + "→", "controller horizontal aim label is localized in " + language)
@@ -456,7 +459,7 @@ func _test_controller_interruption() -> void:
 	InputBindings._on_joy_connection_changed(998, false)
 	check(prompt._title.text == available_text and InputBindings.is_controller_interrupted(),
 		"unplugging the last added pad keeps recovery ready when another is still connected")
-	var pad_confirm := InputBindings.joy_label(&"ui_accept")
+	var pad_confirm := InputBindings.primary_label(&"ui_accept")
 	var keyboard_confirm := InputBindings.code_label(InputBindings.UI_ACTIONS[&"ui_accept"][0])
 	check(prompt._legend.text.contains(pad_confirm) and prompt._legend.text.contains(keyboard_confirm),
 		"recovery labels both confirm inputs before a player chooses which to use")

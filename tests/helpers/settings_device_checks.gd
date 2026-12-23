@@ -33,12 +33,12 @@ static func _exercise(suite: TestSuite, settings: SettingsScreen) -> bool:
 	await _joy(suite, JOY_BUTTON_RIGHT_SHOULDER)
 	suite.check(settings._tabs.current_tab == 1, "consumed RB changes exactly one settings page")
 	suite.check(InputBindings.using_gamepad and InputBindings.active_device == 999, "consumed settings RB records the actual controller")
-	suite.check(settings._hold_rule_labels[0].text.contains(InputBindings.joy_label(&"jump")), "settings hold rules immediately use the controller after RB")
+	suite.check(settings._hold_rule_labels[0].text.contains(InputBindings.primary_label(&"jump")), "settings hold rules immediately use the controller after RB")
 	suite.check(_visible_focus(suite, settings), "settings page change retains focus in the visible tab")
 	await _joy(suite, JOY_BUTTON_RIGHT_SHOULDER)
 	await _joy(suite, JOY_BUTTON_RIGHT_SHOULDER)
 	suite.check(settings._tabs.current_tab == 3 and _visible_focus(suite, settings), "controller settings page is reachable with visible focus")
-	suite.check(settings._controller_note.text.begins_with(InputBindings.joy_label(&"inventory_prev_tab") + "/" + InputBindings.joy_label(&"inventory_next_tab")), "controller page note follows consumed shoulder-key events")
+	suite.check(settings._controller_note.text.begins_with(InputBindings.primary_label(&"inventory_prev_tab") + "/" + InputBindings.primary_label(&"inventory_next_tab")), "controller page note follows consumed shoulder-key events")
 	suite.check(settings._controller_note.text.contains("右搖桿") and not settings._controller_note.text.contains("PgDn")
 		and not settings._controller_note.text.contains("Page Up"), "settings show only the right stick after controller navigation")
 	await _mouse(suite)
@@ -48,7 +48,7 @@ static func _exercise(suite: TestSuite, settings: SettingsScreen) -> bool:
 	if not await _begin(suite, settings, SettingsScreen.JOY_SLOT, false): return false
 	await _joy(suite, JOY_BUTTON_B)
 	suite.check(not settings._capturing and InputBindings.get_joy_button(&"jump") == JOY_BUTTON_B, "short B retains the original controller-binding behavior")
-	suite.check(InputBindings.using_gamepad and settings._hold_rule_labels[0].text.contains(InputBindings.joy_label(&"jump")), "consumed short B refreshes controller identity and hold rules")
+	suite.check(InputBindings.using_gamepad and settings._hold_rule_labels[0].text.contains(InputBindings.primary_label(&"jump")), "consumed short B refreshes controller identity and hold rules")
 	InputBindings.set_joy_button(&"jump", original_joy)
 	if not await _begin(suite, settings, SettingsScreen.JOY_SLOT, false): return false
 	var capture_button := suite.runner.get_viewport().gui_get_focus_owner()

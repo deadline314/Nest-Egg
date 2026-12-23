@@ -55,10 +55,6 @@
   "en": "Wick passed on the request. Wake is waiting on the plaza speaker.",
   "ja": "灯が帳簿公開の頼みを伝えた。蘇が広場のスピーカーで凛を待っている。"
  },
- "到了中繼站前庭，看過水位。": {
-  "en": "Reached the relay yard and checked the water level.",
-  "ja": "中継所の前庭に着き、水位を確認した。"
- },
  "用廣場的喇叭問蘇怎麼走。": {
   "en": "Speak to Wake on the plaza speaker about the service passage.",
   "ja": "広場のスピーカーで蘇に保守路を聞く。"
@@ -127,10 +123,6 @@
   "ja": "雨どいの水を逃がし、指針が白線より下がってから予備電源をつなごう。",
   "en": "Divert the gutter, drain below the white mark, then connect backup power."
  },
- "可以進錄音室了。": {
-  "ja": "前庭から録音室に入れる。",
-  "en": "The recording booth is accessible from the yard."
- },
  "轉水位尺旁邊的分流手輪。": {
   "ja": "水位計のそばで分流弁を回す。",
   "en": "Turn the diversion valve by the gauge."
@@ -186,10 +178,6 @@
  "在廣播站試音": {
   "en": "Verify the studio test",
   "ja": "放送局の音声テストを確認"
- },
- "試音沒問題，可以聯絡控制室。": {
-  "en": "The booth test is confirmed. The control room can now be contacted.",
-  "ja": "音声テストは確認済み。制御室に連絡できる。"
  },
  "到錄音室門外找蘇。": {
   "en": "Meet Wake outside the booth door.",
@@ -315,10 +303,6 @@
   "en": "Connect to Wick's monitor feed from the booth and decide what to do with the call.",
   "ja": "録音室から灯の監聴画面に接続し、来電をどう扱うか決める。"
  },
- "決定了電話給誰接。": {
-  "en": "Call routing saved.",
-  "ja": "来電の転送先を保存した。"
- },
  "接上控制室，看線路通不通。": {
   "en": "Connect to control and check the relay and communications.",
   "ja": "制御室に接続し、中継と通信を確認する。"
@@ -399,10 +383,6 @@
   "en": "Wick forwarded the call. Leave the relay yard for the market side street and look for the right door.",
   "ja": "灯が電話を凜につないだ。前庭から市場の外通りに出て、家の番地を探そう。"
  },
- "知道阿梨去哪裡了，可以從市集路口回來。": {
-  "en": "The porch reply is recorded. Return via the market corner.",
-  "ja": "玄関先で返事を受け取った。市場の角を通って戻れる。"
- },
  "到市集外街，跟著路標走。": {
   "en": "Read the route sign on the market side street.",
   "ja": "市場の外通りで案内板を確認する。"
@@ -424,11 +404,6 @@
   "ja": "屋上への点検はしごは上から鍵がかかっていて、局の中の人が上がれない。",
   "en": "The service ladder to the roof is locked from above, so nobody inside the station can get up there.",
   "note": "6.06 任務背景"
- },
- "檢修梯打開了，可以回廣場聽結果。": {
-  "ja": "点検はしごが開いた。広場に戻って放送を聞ける。",
-  "en": "The service ladder is open. You can go back to the plaza and hear the announcement.",
-  "note": "6.06 任務完成"
  },
  "轉給凜的那通電話還沒處理完。": {
   "ja": "凜に転送された電話の件が、まだ片づいていない。",
@@ -639,10 +614,6 @@
   "en": "The business on the roof is over. Wake is giving the broadcast result over the plaza speaker.",
   "ja": "屋上の件は片づいた。蘇が広場のスピーカーで放送の結果を伝えている。"
  },
- "知道播出去之後怎麼樣了。": {
-  "en": "The broadcast result is confirmed.",
-  "ja": "放送の結果を確認した。"
- },
  "回廣場聽蘇報結果。": {
   "en": "Return to the plaza and listen to Wake's announcement.",
   "ja": "広場に戻り、蘇の知らせを聞く。"
@@ -677,11 +648,6 @@
   "en": "Old K says the bathroom stool slips. He wants to manage by himself.",
   "note": "6.09 NE-570"
  },
- "老K換好乾衣服，先回店裡了。": {
-  "ja": "老Kは乾いた服に着替えて、先に店へ戻った。",
-  "en": "Old K has changed into dry clothes and gone back to the shop.",
-  "note": "6.09 NE-570"
- },
  "陪老K坐一會兒": {
   "ja": "老Kとしばらく座る",
   "en": "Sit with Old K",
@@ -690,11 +656,6 @@
  "老K換好衣服，先回店裡了。": {
   "ja": "老Kは着替えて、先に店へ戻った。",
   "en": "Old K has changed and gone back to the shop.",
-  "note": "6.09 NE-570"
- },
- "老K坐穩了，凜陪他坐了一會兒。": {
-  "ja": "老Kは落ち着いて座り、凜はしばらくそばにいた。",
-  "en": "Old K is sitting safely, and Rin stayed with him a while.",
   "note": "6.09 NE-570"
  },
  "照他說的幫他。": {
@@ -750,11 +711,6 @@
  "廣播站外的電話亭有訊號了。": {
   "ja": "放送局の外の電話ボックスが港区の回線につながった。",
   "en": "The booth outside the station is connected to the harbor lines.",
-  "note": "6.12 NE-572"
- },
- "死了以後，會在廣播站外的電話亭醒來。": {
-  "ja": "放送局の外の電話ボックスを登録した。",
-  "en": "The booth outside the station is registered.",
   "note": "6.12 NE-572"
  },
  "這幾位的家人還在找他們，我今天再念一次名字。": {
@@ -1014,11 +970,6 @@
   "en": "Since the broadcast, Wick has not said where his mother is sleeping tonight.",
   "note": "6.11 NE-573"
  },
- "知道燈的媽媽今晚睡哪裡。": {
-  "ja": "灯の母親が今夜どこで眠るのかが分かった。",
-  "en": "Rin knows where Wick's mother is sleeping tonight.",
-  "note": "6.11 NE-573"
- },
  "找一張今晚能睡的床": {
   "ja": "夜を越せるベッドを探す",
   "en": "Find a Bed for the Night",
@@ -1027,11 +978,6 @@
  "天穹把燈的媽媽的床位收回去了。": {
   "ja": "天穹が灯の母親のベッドを取り上げた。",
   "en": "Skydome has taken back Wick's mother's bed.",
-  "note": "6.11 NE-573"
- },
- "知道哪裡有床，也知道要多少錢。": {
-  "ja": "ベッドのある場所と費用が分かった。",
-  "en": "Rin knows where there is a bed and what it costs.",
   "note": "6.11 NE-573"
  },
  "問當班照護者，燈的媽媽要怎麼照顧。": {

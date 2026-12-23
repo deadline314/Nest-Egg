@@ -36,6 +36,7 @@ class Canvas:
         self.glow = Image.new('RGBA', (self.px, self.px), (0, 0, 0, 0))
         self.outline = outline
         self.angle = angle
+        self.relief = []   # 每一塊實心形狀的遮罩，item_icon_material 用來算厚度
 
     # --- 座標 --------------------------------------------------------------
     def p(self, x, y):
@@ -52,6 +53,8 @@ class Canvas:
         mask = Image.new('L', (self.px, self.px), 0)
         draw_fn(ImageDraw.Draw(mask))
         layer = self._layer(emit)
+        if not emit and (callable(fill) or fill[3] == 255):  # 發光的部位是平的，不隆起
+            self.relief.append(mask)
         if callable(fill):
             colored = Image.new('RGBA', (self.px, self.px))
             col = Image.new('RGBA', (1, self.px))
@@ -73,6 +76,10 @@ class Canvas:
 
     def ellipse(self, x0, y0, x1, y1, fill, emit=False):
         self._paint(lambda d: d.ellipse([self.p(x0, y0), self.p(x1, y1)], fill=255), fill, emit)
+
+    def hole(self, x0, y0, x1, y1):
+        """打一個洞（看得到後面）。"""
+        ImageDraw.Draw(self.img).ellipse([self.p(x0, y0), self.p(x1, y1)], fill=(0, 0, 0, 0))
 
     def line(self, x0, y0, x1, y1, w, fill, emit=False):
         def fn(d):

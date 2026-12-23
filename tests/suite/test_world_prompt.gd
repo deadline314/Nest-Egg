@@ -299,7 +299,7 @@ func _test_keycaps() -> void:
 	InputBindings._set_device(true, 0)
 	await frames(1)
 	var pad_caps := taught._segments.filter(func(segment: Dictionary) -> bool: return segment["cap"])
-	check(not pad_caps.is_empty() and pad_caps[0]["text"] == InputBindings.joy_label(&"reload") and pad_caps[0]["text"] != keyboard_label,
+	check(not pad_caps.is_empty() and pad_caps[0]["text"] == InputBindings.primary_label(&"reload") and pad_caps[0]["text"] != keyboard_label,
 			"picking up a gamepad switches the keycaps to gamepad buttons")
 	InputBindings._set_device(was_gamepad, device)
 	stage.queue_free()

@@ -13,7 +13,7 @@ const DEFAULTS := {
 	"shade": {"alpha": 0.78, "feather": 14.0, "menu": 0.92},
 	"keycap": {"pad_x": 3.0, "pad_y": 0.0},
 	"layout": {"margin": 12.0},
-	"type": {"strong_embolden": 0.4},
+	"type": {"strong_embolden": 0.4, "inverse_embolden": 0.65},
 	"scan": {"dark": 0.16},
 	"motion": {"snap": 0.08, "enter": 0.12, "move": 0.18, "emphasis": 0.3, "exit": 0.16, "stagger": 0.04},
 }
@@ -25,6 +25,7 @@ const SHADE_EDGE := 20
 static var _data: Dictionary = {}
 static var _colors: Dictionary = {}
 static var _strong: FontVariation
+static var _inverse: FontVariation
 static var _shade_texture: ImageTexture
 static var _shade: StyleBoxTexture
 static var _scan: ShaderMaterial
@@ -53,9 +54,31 @@ static func value(section: String, key: String) -> float:
 static func strong_font() -> Font:
 	if _strong == null:
 		_strong = FontVariation.new()
-		_strong.base_font = UiKit.font()
-	_strong.variation_embolden = 0.0 if UiKit.font_style() == "pixel" else value("type", "strong_embolden")
-	return _strong
+	return _embolden(_strong, "strong_embolden")
+
+
+## 反白塊裡的內文字：細的深色字落在亮底上會被亮部吃掉、看起來像淺色字，所以再粗一級。
+static func inverse_font() -> Font:
+	if _inverse == null:
+		_inverse = FontVariation.new()
+	return _embolden(_inverse, "inverse_embolden")
+
+
+## 反白時換成加粗的內文字，離開時換回；自己指定過字型的（像素字）不動。
+static func invert_font(control: Control, on: bool) -> void:
+	if not on:
+		if control.has_theme_font_override(&"font") and control.get_theme_font(&"font") == _inverse:
+			control.remove_theme_font_override(&"font")
+	elif not control.has_theme_font_override(&"font"):
+		control.add_theme_font_override(&"font", inverse_font())
+
+
+static func _embolden(target: FontVariation, amount: String) -> FontVariation:
+	var base := (UiKit.font() as FontVariation).base_font  # 直接用同一個字檔：隔一層會少掉備用字型，行高跟著變矮
+	if target.base_font != base:
+		target.base_font = base
+	target.variation_embolden = 0.0 if UiKit.font_style() == "pixel" else value("type", amount)
+	return target
 
 
 ## 動態的長度（snap、enter、move、emphasis、exit、stagger）。

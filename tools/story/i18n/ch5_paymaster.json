@@ -79,10 +79,6 @@
   "ja": "質屋の帳簿は照合できた。原簿の運搬料を追うため、復元館で梨に聞く。",
   "en": "The pawnshop accounts match. Ask Pear at Restoration Hall about the hauling fees in the original ledger."
  },
- "把阿梨留的日期抄進帳冊。": {
-  "ja": "梨の控えにある交代日を帳面に写す。",
-  "en": "Record Pear's shift dates in the notebook."
- },
  "到復原館吧台，問阿梨灰衣人是哪幾天來的。": {
   "ja": "復元館のカウンターで、灰色のコートの人が金を受け取った日を梨に聞く。",
   "en": "Ask Pear at the bar when the gray coat collected the fee."
@@ -167,10 +163,6 @@
   "ja": "梨の引き継ぎ記録は質屋の裏路地を指している。声紋錠には玄関先の録音が残っている。",
   "en": "Pear's shift record points to the pawnshop's back alley. The lock holds a porch recording."
  },
- "後巷的門打開，可以下地下室。": {
-  "ja": "裏路地から地下室の階段へ続いている。",
-  "en": "The back alley opens onto the basement stairs."
- },
  "到後巷，用當年的那句話回答門鎖。": {
   "ja": "裏路地でいつもの言葉を声紋錠に返す。",
   "en": "Give the familiar reply at the back-alley lock."
@@ -190,10 +182,6 @@
  "走下面要閃開他，走上面的維修架可以從他頭上過去。": {
   "en": "Dodge on the lower lane, or use the catwalk to get over the rope and the blockade.",
   "ja": "下では回避、上の足場なら縄や通せんぼを飛び越えられる。"
- },
- "知道灰衣人是誰，打開地下室的門。": {
-  "en": "Identify the man from his collar and open the basement entrance.",
-  "ja": "襟から灰色のコートの男の身元を確かめ、地下への入口を開ける。"
  },
  "躲開灰衣人，等他走了再看外套。": {
   "en": "Evade his attempts to move you. Examine the coat after he leaves.",
@@ -275,10 +263,6 @@
   "ja": "必安の襟元には受領印がある。地下室には同じ便の運搬控えと椅子の記録がある。",
   "en": "Bian's collar bears a receiving stamp. The basement holds a hauling slip and chair record from the same batch."
  },
- "把第十七批的登記抄進帳冊。": {
-  "ja": "第十七便の座椅子登録を帳面に写す。",
-  "en": "Copy the Batch Seventeen registration into the notebook."
- },
  "到地下室看錨椅上的第十七批登記。": {
   "ja": "地下室の椅子で第十七便を照合する。",
   "en": "Compare Batch Seventeen at the basement chair."
@@ -319,10 +303,6 @@
   "en": "That one doesn’t need writing down.",
   "ja": "あれは書いておかなくていい。"
  },
- "知道備份換了什麼，還有怎麼贖回來。": {
-  "en": "Record the backup deal and redemption terms, then wait for personal consent.",
-  "ja": "バックアップの取引と買い戻しの条件を記録し、本人の同意を待つ。"
- },
  "到地下室樓梯旁邊，問老K備份的事。": {
   "en": "Ask Old K about the backup deal by the basement stairs.",
   "ja": "地下の階段そばで、バックアップの取引について老Kに聞く。"
@@ -362,10 +342,6 @@
  "贖回的條件看過了。葉在當舖，帶了一份保密要約，金額一模一樣。": {
   "ja": "凛は買い戻し条項を読んだ。質屋にいる葉が、同じ額で守秘を求めている。",
   "en": "Rin has read the redemption clause. Ye is at the pawnshop, offering the same sum for silence."
- },
- "不簽的話，帳本要怎麼辦由凜自己決定。": {
-  "ja": "署名を断り、帳簿をどうするかは凛が決める。",
-  "en": "Refuse the offer and keep the decision about the ledger with Rin."
  },
  "回當舖櫃台跟葉談完，不簽保密要約。": {
   "ja": "質屋のカウンターで葉と話し、守秘の提案をはっきり断る。",
@@ -415,10 +391,6 @@
   "en": "You can choose to cover the basement handover, or take the street to the phone booth.",
   "ja": "地下室の引き継ぎ賃金は任意で引き受けられる。電話ボックスへは地上からも行ける。"
  },
- "從當舖地下室可以走灰道到電話亭。": {
-  "en": "Open the service passage between the basement and the booth.",
-  "ja": "質屋の地下室と電話ボックスを結ぶ灰道を開く。"
- },
  "看地下室的交班單，決定要不要付。": {
   "en": "Read the basement handover slip and decide whether to pay.",
   "ja": "地下室の引継ぎ票を読み、支払うか決める。"
@@ -446,10 +418,6 @@
  "請燈準備公開帳本": {
   "en": "Ask Wick to prepare the broadcast",
   "ja": "帳簿の公開準備を灯に頼む"
- },
- "燈開始想辦法讓大家看到帳本。": {
-  "en": "Wick starts preparing to share the ledger.",
-  "ja": "灯が帳簿を公開する準備を始める。"
  },
  "到電話亭巷打電話，把帳的事告訴燈。": {
   "en": "Call Wick from Phone Booth Alley and tell him about the ledger.",
@@ -803,10 +771,6 @@
   "ja": "老Kは下の階へ水漏れを見に行った。店は停電で、残っている明かりは作業台の電池ランプだけだ。",
   "en": "Old K went downstairs to check a leak. The shop has lost power, and only the battery lamp at the workbench is still on."
  },
- "看出哪兩張標籤的字不見了。": {
-  "ja": "どの二枚の札から字が消えたのか分かる。",
-  "en": "You see which two tags have lost their writing."
- },
  "拿工作檯旁邊那盞電池燈。": {
   "ja": "作業台のそばの電池ランプを取る。",
   "en": "Pick up the battery lamp by the workbench."
@@ -822,10 +786,6 @@
  "老K每晚都在櫃台後面記帳，卻從來不讓凜看那一本。": {
   "ja": "老Kは毎晩カウンターの奥で帳面をつけるが、その一冊だけは凛に見せたことがない。",
   "en": "Old K writes in a ledger behind the counter every night, and he has never let Rin see it."
- },
- "知道手續費存到哪裡去了。": {
-  "ja": "手数料がどこに積まれていたか分かる。",
-  "en": "You learn where the fees have been going."
  },
  "把燈放在櫃台上，找出他常摸的地方。": {
   "ja": "ランプをカウンターに置き、老Kがよく触る場所を探す。",

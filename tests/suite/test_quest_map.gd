@@ -282,7 +282,7 @@ func _test_story_language() -> void:
 					check(button.get_global_rect().encloses(child.get_global_rect()), "the full pinned badge fits the %s quest row" % language)
 					check(is_equal_approx(child.get_global_rect().end.y, button.get_global_rect().end.y - 2) and child.vertical_alignment == VERTICAL_ALIGNMENT_BOTTOM, "the %s pinned badge uses the caption line below the title" % language)
 		var texts := _visible_quest_text(screen)
-		for field in ["title", "background", "reward"]:
+		for field in ["title", "background", "reward"]:  # sq7_ahan_tape 真的付錢，獎勵會顯示
 			var expected := str(quest[field] if language == "zh" else quest[field + "_" + language])
 			check(texts.has(expected), "quest %s uses real %s source in detail view" % [field, language])
 		var expected_title := str(quest["title"] if language == "zh" else quest["title_" + language])
@@ -891,8 +891,10 @@ func _test_ch2_connections(catalog: QuestCatalog) -> void:
 		await frames(3)
 		check(screen._map_path == LOADING and screen.get_viewport().gui_get_focus_owner() == _find_map_marker(screen._canvas, local_key), "return restores the original exit focus")
 		screen.state.reveal(MARKET, [remote_marker["cell"]])
+		var row_height := screen._footer.size.y
 		await _key(KEY_ENTER)
 		await frames(4)
+		check(is_equal_approx(screen._footer.size.y, row_height), "switching from the pad to the keyboard keeps the key row as tall (%.1f, was %.1f)" % [screen._footer.size.y, row_height])
 		var far_end := _find_map_marker(screen._canvas, remote_key)
 		check(screen._map_path == MARKET and far_end != null and far_end.has_focus(), "a known far entrance opens centered and focused")
 		if far_end != null:
@@ -981,6 +983,13 @@ func _test_long_details(maps: QuestMapIndex) -> void:
 	await frames(4)
 	check(screen._selected == str(main["id"]), "long-detail screen selects the long task")
 	check(screen._reward != null and screen._details.is_ancestor_of(screen._reward), "reward follows the objectives inside the details")
+	var shown := catalog.find(str(main["id"]))
+	var paid := str(shown["reward"])
+	shown["reward"] = ""
+	screen._select(str(main["id"]))
+	check(screen._reward == null, "a quest that pays nothing shows no reward section")
+	shown["reward"] = paid
+	screen._select(str(main["id"]))
 	check(screen._actions.get_global_rect().end.y <= 348, "fixed actions fit inside the 640x360 design")
 	await _check_filter_groups(screen)
 	var cue := ScrollCue.of(screen._detail_scroll)
@@ -992,7 +1001,7 @@ func _test_long_details(maps: QuestMapIndex) -> void:
 	runner.get_viewport().push_input(keyboard_event)
 	await frames(2)
 	check(screen._scroll_note.is_visible_in_tree(), "long details add the scroll hint to the key row")
-	check(screen._scroll_keys.text.contains("PgUp") and screen._scroll_keys.text.contains("PgDn"),
+	check(Keycap.text_of(screen._scroll_keys).contains("PgUp") and Keycap.text_of(screen._scroll_keys).contains("PgDn"),
 		"keyboard hint shows both scroll directions")
 	screen._focus_details()
 	await frames(2)
@@ -1007,7 +1016,7 @@ func _test_long_details(maps: QuestMapIndex) -> void:
 	runner.get_viewport().push_input(motion)
 	await frames(2)
 	check(screen._detail_scroll.scroll_vertical > 0, "right stick scrolls long details")
-	check(not screen._scroll_keys.text.contains("PgUp") and not screen._scroll_keys.text.contains("PageDown"),
+	check(not Keycap.text_of(screen._scroll_keys).contains("PgUp") and not Keycap.text_of(screen._scroll_keys).contains("PageDown"),
 		"right stick input shows a controller-only scroll hint")
 	check(screen.get_viewport().gui_get_focus_owner() == focus_before, "scrolling details keeps focus on the action")
 	check(cue_ok and cue.more_above, "scrolled details show the 'more above' cue")
@@ -1018,7 +1027,7 @@ func _test_long_details(maps: QuestMapIndex) -> void:
 	runner.get_viewport().push_input(page)
 	await frames(2)
 	check(screen._detail_scroll.scroll_vertical == 0, "PageUp scrolls details back to the top")
-	check(screen._scroll_keys.text.contains("PgUp") and screen._scroll_keys.text.contains("PgDn"),
+	check(Keycap.text_of(screen._scroll_keys).contains("PgUp") and Keycap.text_of(screen._scroll_keys).contains("PgDn"),
 		"keyboard input restores the keyboard scroll hint")
 	check(screen.get_viewport().gui_get_focus_owner() == focus_before, "changing the cue keeps focus on the action")
 	screen.queue_free()

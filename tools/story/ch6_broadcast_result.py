@@ -160,7 +160,7 @@ def add_broadcast_result(source, dispatch):
     source.quests.append(Quest(
         "ch6_broadcast_result", "main", "聽播出的結果",
         "屋頂的事結束了。蘇會在廣場的喇叭報這次播出的結果。",
-        "知道播出去之後怎麼樣了。", SETTLED,
+        "", SETTLED,
         (QuestStep("回廣場聽蘇報結果。", SETTLED, INTERCOM),),
         visible_flags=(ROOF,), completion_requires_steps=True,
     ))

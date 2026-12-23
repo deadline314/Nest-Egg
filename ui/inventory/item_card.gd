@@ -80,13 +80,13 @@ func _draw() -> void:
 		draw_line(Vector2(0, 0.5), Vector2(size.x, 0.5), Color(UiStyle.color(&"line"), 0.5 + 0.5 * _flash), 1.0)
 	var ink := Color(tint, alpha)
 	var middle := size.y * 0.5
-	var font := UiKit.font()
+	var font := UiStyle.inverse_font() if selected else UiKit.font()  # 深色字在亮底上要粗一級才清楚
 	var right := size.x - PADDING
 	if not entry.amount.is_empty():
 		var baseline := middle + PixelText.cap_height(AMOUNT_SIZE) * 0.5
 		PixelText.draw(self, Vector2(right - AMOUNT_RIGHT + PADDING, baseline), entry.amount, AMOUNT_SIZE, ink, true)
 		if not entry.amount_side.is_empty():
-			PixelText.draw(self, Vector2(right, baseline), entry.amount_side, AMOUNT_SIDE_SIZE, Color(ink, alpha * 0.8), true)
+			PixelText.draw(self, Vector2(right, baseline), entry.amount_side, AMOUNT_SIDE_SIZE, ink if selected else Color(ink, alpha * 0.8), true)
 		right -= AMOUNT_RIGHT + PixelText.width(entry.amount, AMOUNT_SIZE)
 	elif not entry.subtitle.is_empty():
 		var small := UiKit.scaled_size(UiKit.FS_BODY)

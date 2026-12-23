@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """第一章道具圖示（ST-8）：背包卡片 32×32、原生詳情大圖 384×384、場景拾取小圖 24×24（另有 _glow 自發光層）。
 
-繪製工具見 item_icon_kit.py（8 倍超採樣的向量形狀，縮小後二值化邊緣並描邊）。
+繪製工具見 item_icon_kit.py（8 倍超採樣的向量形狀，縮小後二值化邊緣並描邊；MATERIAL 裡的不描邊、另外打光）。
 之後要換成手繪或 AI 圖，直接用同名檔案覆蓋 art/items/icons、art/items/world 裡的 PNG 即可，程式不需要改。
 用法：python3 tools/art/build_item_icons.py [圖示名稱…]（不給名稱就全部重畫）
 """
@@ -18,6 +18,12 @@ ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
 ICON_DIR = os.path.join(ROOT, 'art', 'items', 'icons')
 WORLD_DIR = os.path.join(ROOT, 'art', 'items', 'world')
 SIZES = {'': 32, '_hd': 384}
+# 名稱: (邊緣隆起幾個設計單位, 反光)。列在這裡的不描邊，由 item_icon_material 打成有厚度的舊材質（NE-592）；紙類幾乎是平的。
+MATERIAL = {
+    'med_injector': (5, .6), 'shield_cell': (5, .5), 'ammo_box': (4, .35), 'ch1_data_disk': (1.6, .4),
+    'ch1_grey_cloth': (2.5, .05), 'doc_log': (1.5, .2), 'boat_coin': (1.4, .7),
+    'doc_flyer': (.5, .05), 'doc_notice': (.5, .05), 'doc_news': (.5, .05), 'doc_stub': (.5, .05),
+}
 WORLD_SIZE = 24
 WORLD_HD = 96  # 敵人掉落的東西在街上最常看到，和手繪的武器、修復包同一個解析度
 DROPS = ('med_injector', 'shield_cell', 'ammo_box', 'credits_small', 'credits_large')
@@ -28,23 +34,21 @@ DROPS = ('med_injector', 'shield_cell', 'ammo_box', 'credits_small', 'credits_la
 # ---------------------------------------------------------------------------
 
 def med_injector(c):
-    """醫療針：水平畫好再整張旋轉，針頭朝右上。"""
-    glass = c.vgrad(24, 40, hexc('e6f8ff'), hexc('9cc3d6'))
-    c.rrect(14, 24, 46, 40, 3, glass)
-    fluid = c.vgrad(26, 38, hexc('ff86a6'), hexc('d93660'))
-    c.rrect(21, 27, 44, 37, 2, fluid, emit=True)
-    c.rrect(16, 26, 21, 38, 1, hexc('3b4256'))             # 活塞膠頭
-    c.rrect(5, 25, 10, 39, 2, hexc('b6c4d6'))              # 拇指墊
-    c.rrect(9, 30, 17, 34, 1, hexc('8794a8'))              # 活塞桿
-    c.rrect(12, 21, 16, 43, 1.5, hexc('d7e2ef'))           # 法蘭
-    c.poly([(46, 27), (52, 29.5), (52, 34.5), (46, 37)], hexc('c9d4e2'))
-    c.line(52, 32, 62.5, 32, 1.6, hexc('eef4fb'))          # 針
-    for x in (26, 31, 36, 41):
-        c.line(x, 24.8, x, 27 if x % 10 == 1 else 26.2, 0.9, hexc('ffffff'))
-    c.rrect(29.5, 29.5, 35.5, 34.5, 0.6, hexc('fff2f6'))   # 十字
-    c.rrect(31.6, 28, 33.4, 36, 0.4, hexc('fff2f6'))
-    c.line(22, 28.2, 43, 28.2, 1.1, hexc('ffd2de', 200))   # 液面反光
-    c.line(18, 25.2, 44, 25.2, 1.0, hexc('ffffff', 220))   # 玻璃高光
+    """醫療針：鋼製針筒，中段一截沾了污的玻璃看得到暗紅的藥水。水平畫好再整張旋轉，針頭朝右上。"""
+    c.line(52, 32, 62.5, 32, 1.1, hexc('aeb6ba'))          # 針
+    c.poly([(45, 27), (50, 29.5), (54, 30.6), (54, 33.4), (50, 34.5), (45, 37)], hexc('737b80'))
+    c.rrect(3, 25.5, 7, 38.5, 1.2, hexc('565d63'))         # 拇指墊
+    c.rrect(6, 30.4, 14, 33.6, .6, hexc('8b9296'))         # 活塞桿
+    c.rrect(13, 24.5, 47, 39.5, 2.2, hexc('5a6166'))       # 鋼套
+    c.rrect(11, 21, 14.6, 43, 1.2, hexc('757d82'))         # 法蘭
+    c.rrect(20, 26.4, 41, 37.6, 1.2, c.vgrad(26, 38, hexc('6f8380'), hexc('2c3937')))   # 玻璃窗
+    c.rrect(26, 27.6, 40, 36.4, .8, c.vgrad(27, 37, hexc('b0303a'), hexc('4a0d14')), emit=True)
+    c.rrect(22.6, 27.2, 26, 36.8, .5, hexc('1b1e22'))      # 活塞膠頭
+    for x in (28.5, 31.5, 34.5, 37.5):
+        c.line(x, 27.6, x, 30.2 if x in (31.5, 37.5) else 29.2, .45, hexc('d5dedb', 210))   # 刻度
+    c.line(21.5, 28.6, 39.5, 28.6, .7, hexc('eef8f4', 150))   # 玻璃反光
+    for x in (17, 44):
+        c.rrect(x - .8, 24.5, x + .8, 39.5, .4, hexc('3d4347'))   # 箍
 
 
 def shield_cell(c):
@@ -159,7 +163,7 @@ def doc_stub(c):
     """當票存根：奶油色的長票，左邊一排撕孔，中間是一只懷錶。"""
     c.poly([(17, 6), (47, 6), (47, 58), (17, 58)], c.vgrad(6, 58, hexc('f6ebca'), hexc('d9c48f')))
     for i in range(6):
-        c.ellipse(14.5, 9 + i * 8.5, 19.5, 14 + i * 8.5, hexc('0b0e17'))
+        c.hole(14.5, 9 + i * 8.5, 19.5, 14 + i * 8.5)
     c.rrect(23, 10, 42, 15, 1, hexc('a5301f'))
     c.ellipse(24, 20, 41, 37, hexc('d8a93a'), emit=True)
     c.ellipse(26, 22, 39, 35, hexc('f6ebca'))
@@ -256,10 +260,18 @@ ICONS = {
 
 
 def render(name, size):
+    """回傳 (本體, 自發光層)。"""
     fn, angle, _ = ICONS[name]
-    cv = Canvas(size, angle=angle)
+    if name not in MATERIAL:
+        cv = Canvas(size, angle=angle)
+        fn(cv)
+        return cv.result(), cv.glow_result()
+    from item_icon_material import finish  # 需要 numpy／scipy，只在真的重畫時載入
+    cv = Canvas(96, angle=angle)  # 固定的工作尺寸，各種輸出大小的光影才會一致
     fn(cv)
-    return cv
+    bevel, gloss = MATERIAL[name]
+    seed = sum(name.encode())
+    return finish(cv, size, seed, bevel, gloss), finish(cv, size, seed, glow=True)
 
 
 def save_changed(image, path):
@@ -346,11 +358,11 @@ def main(names):
             continue
         fn, angle, world = ICONS[name]
         for suffix, size in SIZES.items():
-            save_changed(render(name, size).result(), os.path.join(ICON_DIR, f'{name}{suffix}.png'))
+            save_changed(render(name, size)[0], os.path.join(ICON_DIR, f'{name}{suffix}.png'))
         if world:
-            cv = render(name, WORLD_HD if name in DROPS else WORLD_SIZE)
-            save_changed(cv.result(), os.path.join(WORLD_DIR, f'{name}.png'))
-            save_changed(cv.glow_result(), os.path.join(WORLD_DIR, f'{name}_glow.png'))
+            body, glow = render(name, WORLD_HD if name in DROPS else WORLD_SIZE)
+            save_changed(body, os.path.join(WORLD_DIR, f'{name}.png'))
+            save_changed(glow, os.path.join(WORLD_DIR, f'{name}_glow.png'))
         print('drew', name)
 
 

@@ -79,10 +79,6 @@
   "ja": "鷺は中二階の病棟前で待っている。凛と一緒に受領証を確認する約束だ。",
   "en": "Egret is waiting outside the mezzanine ward to check the receipt with Rin."
  },
- "可以進病房看棠。": {
-  "ja": "療養病棟に面会に入れる。",
-  "en": "Visitors can enter the care ward."
- },
  "請老K把回執裝進防水袋。": {
   "ja": "老Kに受領証を防水袋に入れてもらう。",
   "en": "Ask Old K to wrap the receipt."
@@ -102,10 +98,6 @@
  "棠答應借取件聯。櫃子怎麼開，護士留了兩段示範。": {
   "ja": "棠は公開用の受取票を貸してくれる。看護師が棚の開け方の見本を二つ残した。",
   "en": "Linden agreed to lend the public collection slip. The nurses left two demonstrations for opening the cabinet."
- },
- "從取件聯知道月報十七那一批轉到哪裡去了。": {
-  "ja": "受取票に月報十七の対象が移された先が記されている。",
-  "en": "The slip shows where batch seventeen was sent."
  },
  "看走廊桌邊的示範。": {
   "ja": "廊下で机のたたき方の見本を見る。",
@@ -175,10 +167,6 @@
   "ja": "荷さばき場で清掃範囲の境界を確認する。",
   "en": "Check where the sweep zone ends in the loading bay."
  },
- "找到廠房裡可以休息的工作臺。": {
-  "ja": "工場内の安全な作業台が分かる。",
-  "en": "Locate the safe workbench inside the factory."
- },
  "在固定地面試一次清掃線": {
   "ja": "固定床から清掃線を試運転する",
   "en": "Test the sweep line from fixed ground"
@@ -186,10 +174,6 @@
  "舊廠的清掃裝置掃過去，有標記的掩體會不見。": {
   "ja": "旧工場の清掃装置は印が付いた遮蔽物を消す。",
   "en": "The old factory's sweep removes marked cover."
- },
- "知道哪裡會被掃到，哪裡站得住。": {
-  "ja": "警告の枠と固定床の場所が分かる。",
-  "en": "Learn to distinguish the warning frame from fixed ground."
  },
  "在裝卸帶試一次清掃線。": {
   "ja": "荷さばき場で清掃線を試運転する。",
@@ -207,10 +191,6 @@
   "ja": "作業帯の手前に黄色い線がある。外側で立ち止まり、準備できる。",
   "en": "There's a yellow line before the work lane. Stop outside it to prepare."
  },
- "聽到隊長的廣播。": {
-  "ja": "黄色い境界を確認し、隊長の放送を聞く。",
-  "en": "Mark the yellow boundary and listen to the captain's announcement."
- },
  "穿過接線廊，在安全臺聽廣播。": {
   "ja": "配線通路を渡り、安全台で放送を聞く。",
   "en": "Cross the service walk and listen to the announcement at the safe platform."
@@ -222,10 +202,6 @@
  "白線會掃過測試箱和高架。可以在工作臺旁邊等，也可以換一層走。": {
   "ja": "白線は試験箱と上段を掃く。固定の作業台のそばで待つか、別の段に移る。",
   "en": "The white line sweeps the test crate and the catwalk. Wait beside a fixed workbench, or switch to the other level."
- },
- "知道怎麼走到原帳那裡。": {
-  "ja": "作業帯の反対側で、原簿への経路を確認する。",
-  "en": "Find the route to the original ledger at the far end of the work lane."
  },
  "避開白框，到工作帶另一頭看讀數。": {
   "ja": "白い枠を避け、作業帯の反対側で測定値を確認する。",
@@ -246,10 +222,6 @@
  "清理隊長守在前面的工作廊。鷺會在高處幫你看清掃線。": {
   "en": "The cleanup captain holds the gallery ahead. Egret watches the railing and the sweep line from above.",
   "ja": "前方の作業廊を清掃隊長が守っている。鷺は高い所から固定の手すりと清掃線を見張る。"
- },
- "清理隊長離開後，辦公室的門會打開。": {
-  "en": "Once the cleanup captain withdraws, the office door opens.",
-  "ja": "清掃隊長が退くと、事務室の扉が開く。"
  },
  "通過清掃工作廊，打開辦公室。": {
   "en": "Cross the cleanup gallery and open the office.",
@@ -423,10 +395,6 @@
   "ja": "原簿の事務室にある整備階段から旧工場の屋上へ。屋上のアンテナで灯の通信を受信できる。",
   "en": "The service stairs in the ledger office lead to the old factory rooftop. The antennas up there can pick up Wick's signal."
  },
- "知道電話亭那段錄音是怎麼來的。": {
-  "ja": "電話ボックスの古い録音の由来を聞く。",
-  "en": "Learn where the booth's old recording came from."
- },
  "上屋頂找天線旁的收訊箱。": {
   "ja": "屋上に上がり、アンテナ横の受信ボックスを探す。",
   "en": "Go up to the roof and find the receiver by the antennas."
@@ -438,10 +406,6 @@
  "燈想錄一段現在的聲音給媽媽。她睡在公用病房最東邊那張床。": {
   "ja": "灯は今の声で母親に伝言を残したい。母親のベッドは療養病棟の東端にある。",
   "en": "Wick wants to leave his mother a message in his present voice. Her bed is at the far east end of the care ward."
- },
- "把燈的錄音留在床邊。": {
-  "ja": "側窓のベッド脇に灯の録音を残す。",
-  "en": "Leave Wick's recording by the bed next to the side window."
  },
  "把話筒放到側窗的床邊，讓燈錄音。": {
   "ja": "病棟の側窓のベッド脇にマイクを置き、灯の伝言を録音する。",
@@ -470,10 +434,6 @@
  "工廠的原帳上，有一個簽名被遮住了。": {
   "ja": "工場の元帳には、署名を隠された記録が一件残っていた。",
   "en": "One entry in the factory ledger has its signature covered."
- },
- "老K知道凜把原帳帶回來了。": {
-  "ja": "凛が元帳を持ち帰ったと老Kに伝えた。",
-  "en": "Old K knows Rin brought the ledger back."
  },
  "回當舖，把原帳的事跟老K說。": {
   "ja": "質屋で老Kに元帳のことを伝える。",

@@ -527,10 +527,6 @@
   "ja": "ロット番号M17。回収額120、うち元本100、利息20。北棟2階へ転送。未収欄には120と記載されている。",
   "en": "Batch M17. Collection amount 120: principal 100, interest 20. Forwarded to North Building, 2nd floor. The receivable column reads 120."
  },
- "知道原帳在哪裡。": {
-  "ja": "原本の帳簿の所在を突き止める。",
-  "en": "Find where the original ledger is kept."
- },
  "把喇叭線接到標著天線的孔。": {
   "ja": "スピーカー線を「アンテナ」の穴に接続する。",
   "en": "Connect the speaker wire to the Antenna hole."

@@ -36,7 +36,7 @@ def install(source, dispatch, chapter):
     source.quests.append(Quest(
         "ch5_ledger_call", "main", "請燈準備公開帳本",
         "保密要約沒有簽。電話亭巷的電話還打得到燈那裡。",
-        "燈開始想辦法讓大家看到帳本。", CALL_REQUESTED,
+        "", CALL_REQUESTED,
         (QuestStep("到電話亭巷打電話，把帳的事告訴燈。", CALL_REQUESTED, BOOTH),),
         visible_flags=(OFFER_SETTLED,),
     ))

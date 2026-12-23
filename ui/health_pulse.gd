@@ -2,7 +2,7 @@ class_name HealthPulse
 extends Control
 ## 會跳的血量（NE-592）：一顆心和一條往左走的心電圖。顏色、波高、快慢、雜訊都由同一個比例 h 連續算出來
 ## （h=1 滿血、h=0 剩最後一格；style()），沒有分段。數字在 data/ui/health_pulse.json。
-## 取樣點放在固定大小的環狀陣列，畫的時候重用同一組點，不每格配置。畫面邊緣的紅也用這裡的 h 與心跳（edge_alpha()）。
+## 取樣點放在固定大小的環狀陣列；換算好的點連著存兩份，每格只取一段再平移，血量改變或受傷震動時才整條重算。畫面邊緣的紅也用這裡的 h 與心跳（edge_alpha()）。
 
 const PATH := "res://data/ui/health_pulse.json"
 const DEFAULTS := {
@@ -20,6 +20,7 @@ const LINE_X := 20.0
 const BASELINE := 24.0
 const PEAK := 22.0
 const SAMPLES := 284
+const SPACING := (EXTENT.x - LINE_X) / (SAMPLES - 1)
 const NOISE_STEP := 4
 ## 一格最多補幾個取樣點（卡頓之後不必補完整段）。
 const MAX_CATCH_UP := 24
@@ -43,14 +44,18 @@ var _filled_h := -1.0
 var _wobble := 0.0
 var _wobble_target := 0.0
 var _noise := RandomNumberGenerator.new()
+## 換算好的點，長度是取樣數的兩倍：從 _next 起連續取一段就是由舊到新的整條線。
 var _points := PackedVector2Array()
+## _points 與 _colors 是照哪個比例算的；_shaken 表示上一格有震動的位移。
+var _scaled_h := -1.0
+var _shaken := false
 var _colors := PackedColorArray()
 var _heart := PackedVector2Array()
 
 
 func _init() -> void:
 	_samples.resize(SAMPLES)
-	_points.resize(SAMPLES)
+	_points.resize(SAMPLES * 2)
 	_colors.resize(SAMPLES)
 	for i in 32:
 		var a := TAU * i / 32.0
@@ -141,7 +146,8 @@ func advance(delta: float, alpha: float) -> void:
 	_due -= int(_due)
 	for i in count:
 		_sample()
-	queue_redraw()
+	if count > 0 or _hit > 0.01:  # 線沒有往前走就不重畫
+		queue_redraw()
 
 
 ## 這一刻心跳的起伏（0～1）：心的縮放與畫面邊緣的紅一起用。
@@ -186,6 +192,9 @@ func _sample() -> void:
 		_wobble_target = _noise.randfn() * noise_at(h)
 	_wobble = lerpf(_wobble, _wobble_target, 0.45)
 	_samples[_next] = beat_at(_phase) + _wobble
+	var y := -_samples[_next] * PEAK * height_at(h)
+	_points[_next] = Vector2(_next * SPACING, y)
+	_points[_next + SAMPLES] = Vector2((_next + SAMPLES) * SPACING, y)
 	_next = (_next + 1) % SAMPLES
 
 
@@ -206,22 +215,32 @@ func _refill() -> void:
 
 func _draw() -> void:
 	var tint := color_at(h)
-	var height := PEAK * height_at(h)
-	var spacing := (EXTENT.x - LINE_X) / (SAMPLES - 1)
 	var shake := _hit * _number("hit_shake") * PEAK
-	var time := Time.get_ticks_msec() * 0.06
-	for i in SAMPLES:
-		var along := float(i) / (SAMPLES - 1)
-		var y := _samples[(_next + i) % SAMPLES] * height
-		if shake > 0.1:
-			y += sin(i * 0.45 + time) * shake * (0.35 + 0.65 * along)
-		_points[i] = Vector2(LINE_X + i * spacing, BASELINE - y)
-		_colors[i] = Color(tint, minf(1.0, 0.15 + along * 1.1))
-	draw_polyline_colors(_points, _colors, 1.5)
-	draw_circle(_points[SAMPLES - 1], 1.8, UiStyle.color(&"ink"))
+	if _shaken or shake > 0.1 or absf(h - _scaled_h) > 0.0005:
+		_rescale(tint, shake)
+	draw_set_transform(Vector2(LINE_X - _next * SPACING, BASELINE))
+	draw_polyline_colors(_points.slice(_next, _next + SAMPLES), _colors, 1.5)
+	draw_circle(_points[_next + SAMPLES - 1], 1.8, UiStyle.color(&"ink"))
 	draw_set_transform(HEART, 0.0, Vector2.ONE * (1.0 + 0.22 * thump()))
 	draw_colored_polygon(_heart, tint)
 	draw_set_transform(Vector2.ZERO)
+
+
+## 整條重算（血量正在變、或受傷正在震）。
+func _rescale(tint: Color, shake: float) -> void:
+	_scaled_h = h
+	_shaken = shake > 0.1
+	var height := PEAK * height_at(h)
+	var time := Time.get_ticks_msec() * 0.06
+	for i in SAMPLES:
+		var along := float(i) / (SAMPLES - 1)
+		var at := (_next + i) % SAMPLES
+		var y := -_samples[at] * height
+		if _shaken:
+			y -= sin(i * 0.45 + time) * shake * (0.35 + 0.65 * along)
+		_points[at] = Vector2(at * SPACING, y)
+		_points[at + SAMPLES] = Vector2((at + SAMPLES) * SPACING, y)
+		_colors[i] = Color(tint, minf(1.0, 0.15 + along * 1.1))
 
 
 # ---------------------------------------------------------------------------

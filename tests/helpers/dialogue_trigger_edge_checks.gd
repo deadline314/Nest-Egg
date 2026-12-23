@@ -14,7 +14,7 @@ static func run(s: TestSuite) -> void:
 	layer.start_cinematic(&"test_trigger_dialogue", lines)
 	_axis(0.9)
 	s.check(layer._text.visible_ratio == 1.0 and layer._cinematic_index == 0, "first trigger press reveals the current dialogue line")
-	s.check(InputBindings.using_gamepad and layer._skip.text.contains(InputBindings.joy_label(&"ui_cancel")), "cinematic dialogue observes its consumed controller event and refreshes the visible prompt")
+	s.check(InputBindings.using_gamepad and layer._skip.text.contains(InputBindings.primary_label(&"ui_cancel")), "cinematic dialogue observes its consumed controller event and refreshes the visible prompt")
 	_mouse_device()
 	s.check(not InputBindings.using_gamepad and layer._skip.text.contains(InputBindings.code_label(KEY_ESCAPE)) and layer._cinematic_index == 0, "moving the mouse restores keyboard hints without advancing dialogue")
 	for value: float in [InputMap.action_get_deadzone(&"shoot"), 0.92, 0.8, 1.0, 0.85]:
@@ -39,7 +39,7 @@ static func run(s: TestSuite) -> void:
 	await _process_frames(s,2)
 	_axis(0.9)
 	s.check(player._dialogue.is_complete() and player.steps_run == 0, "first trigger press reveals the animated line")
-	s.check(InputBindings.using_gamepad and player._skip_hint.text.contains(InputBindings.joy_label(&"ui_cancel")), "animated dialogue observes its consumed controller event and refreshes the visible prompt")
+	s.check(InputBindings.using_gamepad and player._skip_hint.text.contains(InputBindings.primary_label(&"ui_cancel")), "animated dialogue observes its consumed controller event and refreshes the visible prompt")
 	_mouse_device()
 	s.check(not InputBindings.using_gamepad and player._skip_hint.text.contains(InputBindings.code_label(KEY_ESCAPE)) and player.steps_run == 0, "moving the mouse restores keyboard hints without advancing the animated line")
 	for value: float in [InputMap.action_get_deadzone(&"shoot"), 0.92, 0.8, 1.0, 0.85]:

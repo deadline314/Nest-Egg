@@ -197,7 +197,7 @@ func _build_main_page() -> void:
 		notice_panel.add_child(notice)
 
 	_menu_legend = _add_legend(_main_page)
-	_menu_legend.position = Vector2(TITLE_AT.x + 2.0, 336)
+	_menu_legend.position = Vector2(TITLE_AT.x + 2.0, 332)
 	# 發行版標出收錄範圍，玩家一眼知道這份程式玩到哪一章；存檔也依此分開保存。
 	var edition := CampaignEdition.current()
 	var version_text := VERSION_TEXT if edition.development else "%s　%s" % [edition.version if not edition.version.is_empty() else VERSION_TEXT, edition.title(Story.language)]

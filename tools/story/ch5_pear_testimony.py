@@ -40,7 +40,7 @@ def add_pear_testimony(source, dispatch, chapter):
     source.quests.append(Quest(
         "ch5_pear_testimony", "main", "到復原館跟阿梨對日期",
         "當舖的帳看過了。原帳上的搬運費是誰付的，去復原館問阿梨。",
-        "把阿梨留的日期抄進帳冊。", DATES,
+        "", DATES,
         (QuestStep("到復原館吧台，問阿梨灰衣人是哪幾天來的。", DATES, "pear"),),
         visible_flags=(LEDGER_COMPARED,), completion_requires_steps=True,
     ))

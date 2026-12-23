@@ -67,16 +67,15 @@ static func _box(key: String, build: Callable) -> StyleBox:
 	return _boxes[key]
 
 
-static func keycap(text: String) -> PanelContainer:
-	var cap := Keycap.node(text)
-	cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	return cap
+static func keycap(text: String) -> Control:
+	return Keycap.node(text)
 
 
 ## 按鍵提示（底部提示列）：按鍵＋動詞（滑鼠可點，不搶手把焦點）。action 為空時只有動詞。
 static func prompt(action: StringName, verb: String, on_pressed: Callable, tooltip: String) -> HBoxContainer:
 	var box := HBoxContainer.new()
 	box.add_theme_constant_override(&"separation", 3)
+	box.custom_minimum_size.y = Keycap.GLYPH  # 換裝置時這一列不變高，整頁才不會重排、吃掉剛按下去的那一下
 	if not action.is_empty():
 		var cap := keycap(InputBindings.primary_label(action))
 		cap.set_meta(&"prompt_action", action)
@@ -98,9 +97,9 @@ static func prompt(action: StringName, verb: String, on_pressed: Callable, toolt
 
 ## 依目前裝置更新某個節點底下所有按鍵提示的按鍵名稱（裝置或改鍵變更時呼叫）。
 static func refresh_prompts(root: Node) -> void:
-	for cap in root.find_children("*", "PanelContainer", true, false):
-		if cap.has_meta(&"prompt_action") and cap.get_child_count() > 0:
-			(cap.get_child(0) as Label).text = InputBindings.primary_label(cap.get_meta(&"prompt_action"))
+	for cap: Control in root.find_children("*", "Control", true, false):
+		if cap.has_meta(&"prompt_action"):
+			Keycap.renew(cap, InputBindings.primary_label(cap.get_meta(&"prompt_action")))
 
 
 ## 一條細分隔線（橫向）。

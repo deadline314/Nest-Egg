@@ -196,6 +196,12 @@ const PAD_TERMS := {
 		"menu": "%s menu", "button": "Button %d"},
 }
 
+## 鍵盤上名字太長的鍵：按鍵塊裡寫短的。
+const SHORT_KEYS: Dictionary[int, String] = {
+	KEY_ESCAPE: "Esc", KEY_LEFT: "←", KEY_RIGHT: "→", KEY_UP: "↑", KEY_DOWN: "↓", KEY_PAGEUP: "PgUp", KEY_PAGEDOWN: "PgDn",
+}
+
+const FACE_BUTTONS: Array[int] = [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y]
 const FACE_BUTTON_POSITIONS := {
 	"zh": {JOY_BUTTON_A: "下", JOY_BUTTON_B: "右", JOY_BUTTON_X: "左", JOY_BUTTON_Y: "上"},
 	"en": {JOY_BUTTON_A: "bottom", JOY_BUTTON_B: "right", JOY_BUTTON_X: "left", JOY_BUTTON_Y: "top"},
@@ -333,21 +339,24 @@ func code_label(code: int) -> String:
 		var mapped := DisplayServer.keyboard_get_label_from_physical(code)
 		if mapped != KEY_NONE:
 			display = mapped
+	if SHORT_KEYS.has(display):
+		return SHORT_KEYS[display]
 	var text := OS.get_keycode_string(display)
 	return text if not text.is_empty() else "?"
 
 
 ## 手把欄位顯示名稱；沒有按鈕但有固定扳機時顯示扳機名稱。
-func joy_label(action: StringName) -> String:
+## spelled 為 false 時不寫位置（「A（下）」只寫「A」、「十字←」只寫「←」）：按鍵小圖示已經畫出位置。
+func joy_label(action: StringName, spelled := true) -> String:
 	if UI_ACTIONS.has(action):
-		return _button_label(UI_ACTIONS[action][1])
+		return _button_label(UI_ACTIONS[action][1], spelled)
 	var button := get_joy_button(action)
 	if button >= 0:
-		return _button_label(button)
+		return _button_label(button, spelled)
 	if FIXED_ACTIONS.has(action):
 		for spec: Array in FIXED_ACTIONS[action]:
 			if spec[0] == &"button":
-				return _button_label(spec[1])
+				return _button_label(spec[1], spelled)
 			if spec[0] == &"axis":
 				return _stick_label(spec[1], spec[2])
 	if JOY_AXES.has(action):
@@ -362,7 +371,7 @@ func joy_label(action: StringName) -> String:
 		return _stick_label(axis, JOY_AXES[action][1])
 	# 任務與地圖在暫停選單亦可完整操作，不虛構未綁定快捷鍵。
 	if action == &"quests" or action == &"map":
-		return _pad_terms(_input_language())["menu"] % joy_label(&"pause")
+		return _pad_terms(_input_language())["menu"] % joy_label(&"pause", spelled)
 	return "—"
 
 
@@ -387,11 +396,27 @@ func _stick_label(axis: int, direction: float) -> String:
 	return stick + ("↓" if direction > 0.0 else "↑")
 
 
-func _button_label(button: int) -> String:
+## 手把上的這個名稱是哪一顆（primary_label 給的短名稱）；只認四顆主按鈕與十字鍵，其他回傳 JOY_BUTTON_INVALID。
+func pad_button(label: String) -> int:
+	if using_gamepad:
+		for button: int in PAD_ARROWS:
+			if PAD_ARROWS[button] == label:
+				return button
+		for button in FACE_BUTTONS:
+			if _button_label(button, false) == label:
+				return button
+	return JOY_BUTTON_INVALID
+
+
+func pad_label(button: int) -> String:
+	return _button_label(button, false)
+
+
+func _button_label(button: int, spelled := true) -> String:
 	var language := _input_language()
 	var terms := _pad_terms(language)
 	if PAD_ARROWS.has(button):
-		return terms["direction_pad"] + PAD_ARROWS[button]
+		return (terms["direction_pad"] if spelled else "") + PAD_ARROWS[button]
 	var fallback: String = JOY_BUTTON_LABELS.get(button, "")
 	if fallback.is_empty():
 		fallback = terms["button"] % button
@@ -403,7 +428,7 @@ func _button_label(button: int) -> String:
 		var labels := {JOY_BUTTON_A: "B", JOY_BUTTON_B: "A", JOY_BUTTON_X: "Y", JOY_BUTTON_Y: "X", JOY_BUTTON_BACK: "−", JOY_BUTTON_START: "+", JOY_BUTTON_LEFT_SHOULDER: "L", JOY_BUTTON_RIGHT_SHOULDER: "R"}
 		return labels.get(button, fallback)
 	# 未知控制器附上位置，避免把 A/B 名称當作所有手把的實體標示。
-	if name.is_empty() or not (name.contains("xbox") or name.contains("xinput")):
+	if spelled and (name.is_empty() or not (name.contains("xbox") or name.contains("xinput"))):
 		var positions: Dictionary = FACE_BUTTON_POSITIONS.get(language, FACE_BUTTON_POSITIONS[StoryLocale.SOURCE_LANGUAGE])
 		if positions.has(button):
 			var layout := "%s (%s)" if language == "en" else "%s（%s）"
@@ -414,7 +439,7 @@ func _button_label(button: int) -> String:
 ## 動作目前的主要輸入名稱（第一個非空欄位）。
 func primary_label(action: StringName) -> String:
 	if using_gamepad:
-		return joy_label(action)
+		return joy_label(action, false)
 	if UI_ACTIONS.has(action):
 		return code_label(UI_ACTIONS[action][0])
 	if FIXED_ACTIONS.has(action):

@@ -31,10 +31,6 @@
   "ja": "三室とも480,000。違いは向き、日照時間、静けさだ。",
   "en": "All three cost 480,000. They differ in orientation, sunlight hours, and quietness."
  },
- "知道下個禮拜天要去哪裡。": {
-  "ja": "次の日曜にどこへ行くかが分かる。",
-  "en": "Where you're going next Sunday."
- },
  "下次想借再找芷姐。": {
   "ja": "次に借りたくなったら、芷さんに聞いてください。",
   "en": "If you want to borrow it next time, ask Sister Zhi."
@@ -747,10 +743,6 @@
   "ja": "異議受領票：三点の照合は一致。公開の3%と追跡の11%が一致せず、原発行元に回答を求めました。",
   "en": "Objection receipt: all three checks agree. The public 3% and tracked 11% don't match, and the original publisher has been asked to reply."
  },
- "風控接待收下異議。": {
-  "ja": "異議をリスク管理の受付に届ける。",
-  "en": "Deliver the objection to Risk Control reception."
- },
  "登記借出這卷錄音。": {
   "ja": "この録音を貸出として登録する。",
   "en": "Register this Recording as borrowed."
@@ -782,10 +774,6 @@
  "看一扇樣品房的窗，再跟林小姐說看完了。": {
   "ja": "展示を1つ見て、林さんに終了を伝える。",
   "en": "See an exhibit. Tell Ms. Lin you're done."
- },
- "知道他今天上來做什麼。": {
-  "ja": "彼が今日上に来た理由を知る。",
-  "en": "Learn why he came up here today."
  },
  "出門，去廣場搭貨梯。": {
   "ja": "出発して広場の貨物エレベーターへ向かうことを確認する。",

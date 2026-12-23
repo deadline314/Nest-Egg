@@ -500,8 +500,8 @@ func _test_localized_hud_help() -> void:
 		var hud := level.hud
 		check(hud._controls.text == locales[language][0] and hud._lives_label.text == locales[language][1],
 				"%s HUD presents the opening help and remaining lives in the selected language" % language)
-		var cap := hud._hint_caps[0].get_child(0) as Label
-		check(cap.text == InputBindings.primary_label(&"pause"), "%s HUD still shows the active pause binding" % language)
+		var cap := Keycap.text_of(hud._hint_caps[0])
+		check(cap == InputBindings.primary_label(&"pause"), "%s HUD still shows the active pause binding" % language)
 		var bag := level.player.consumables
 		var items := hud._items_label
 		bag.restore({})

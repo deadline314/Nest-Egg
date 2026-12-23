@@ -44,6 +44,7 @@ func _match_text() -> void:
 ## 反白時把一塊內容裡的字全部換成深色，離開時還原各自原本的顏色。
 static func invert_labels(root: Node, on: bool) -> void:
 	for label: Label in root.find_children("*", "Label", true, false):
+		UiStyle.invert_font(label, on)
 		if on:
 			if not label.has_meta(PLAIN_COLOR):
 				label.set_meta(PLAIN_COLOR, label.get_theme_color(&"font_color"))

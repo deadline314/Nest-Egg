@@ -66,7 +66,7 @@ def install(source, dispatch, chapter):
     source.quests.append(Quest(
         "ch5_gray_first_wage", "side", "付灰道第一期的工錢",
         "地下室有一張交班單，要不要付都可以。不付就走上面的街去電話亭。",
-        "從當舖地下室可以走灰道到電話亭。", UNLATCHED,
+        "", UNLATCHED,
         (QuestStep("看地下室的交班單，決定要不要付。", PAID, COUNTER),
          QuestStep("到灰道的小桌旁邊，從裡面把回口打開。", UNLATCHED, LATCH)),
         visible_flags=(DECLINED_BUYOUT,), completion_requires_steps=True,

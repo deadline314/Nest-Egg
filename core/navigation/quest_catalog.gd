@@ -46,10 +46,13 @@ func _read_source(source: Dictionary, path: String, layouts: Dictionary[String, 
 			continue
 		var quest: Dictionary = raw[i].duplicate(true)
 		var valid := true
-		for key in ["id", "title", "background", "reward", "complete_flag"]:
+		for key in ["id", "title", "background", "complete_flag"]:
 			if not quest.get(key) is String or str(quest.get(key, "")).is_empty():
 				issues.append("%s.%s: 必須是非空文字。" % [at, key])
 				valid = false
+		if not quest.get("reward", "") is String:  # 沒有實際拿到錢或物品就留空，畫面不顯示這一段
+			issues.append("%s.reward: 必須是文字。" % at)
+			valid = false
 		if quest.get("title") is String and quest["title"].length() > 16:
 			issues.append("%s.title: 標題超過一行的 16 字預算。" % at)
 			valid = false

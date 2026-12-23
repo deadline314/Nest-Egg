@@ -88,6 +88,7 @@ static func apply_font_style() -> void:
 	font()
 	_font.base_font = _load_font(font_style())
 	UiStyle.strong_font()  # 像素字不加粗
+	UiStyle.inverse_font()
 	# 像素樣式的字級要取銳利的倍數。
 	apply_text_scale()
 

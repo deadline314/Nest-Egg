@@ -160,7 +160,7 @@
    "kind": "main",
    "title": "上屋頂聽燈現在的聲音",
    "background": "辦公室的維修樓梯通到屋頂。那邊有天線，收得到燈的聲音。",
-   "reward": "知道電話亭那段錄音是怎麼來的。",
+   "reward": "",
    "complete_flag": "ch4_roof_radio_heard",
    "steps": [
     {
@@ -183,16 +183,14 @@
    "title_ja": "屋上で灯の今の声を聞く",
    "title_en": "Hear Wick's voice on the rooftop",
    "background_ja": "原簿の事務室にある整備階段から旧工場の屋上へ。屋上のアンテナで灯の通信を受信できる。",
-   "background_en": "The service stairs in the ledger office lead to the old factory rooftop. The antennas up there can pick up Wick's signal.",
-   "reward_ja": "電話ボックスの古い録音の由来を聞く。",
-   "reward_en": "Learn where the booth's old recording came from."
+   "background_en": "The service stairs in the ledger office lead to the old factory rooftop. The antennas up there can pick up Wick's signal."
   },
   {
    "id": "ch4_lamp_bedside",
    "kind": "side",
    "title": "替燈把話筒帶到母親床邊",
    "background": "燈想錄一段現在的聲音給媽媽。她睡在公用病房最東邊那張床。",
-   "reward": "把燈的錄音留在床邊。",
+   "reward": "",
    "complete_flag": "ch4_lamp_message_recorded",
    "steps": [
     {
@@ -215,16 +213,14 @@
    "title_ja": "灯のマイクを母親の枕元に届ける",
    "title_en": "Bring Wick's microphone to his mother's bedside",
    "background_ja": "灯は今の声で母親に伝言を残したい。母親のベッドは療養病棟の東端にある。",
-   "background_en": "Wick wants to leave his mother a message in his present voice. Her bed is at the far east end of the care ward.",
-   "reward_ja": "側窓のベッド脇に灯の録音を残す。",
-   "reward_en": "Leave Wick's recording by the bed next to the side window."
+   "background_en": "Wick wants to leave his mother a message in his present voice. Her bed is at the far east end of the care ward."
   },
   {
    "id": "ch4_homecoming",
    "kind": "main",
    "title": "把原帳帶回當舖",
    "background": "工廠的原帳上，有一個簽名被遮住了。",
-   "reward": "老K知道凜把原帳帶回來了。",
+   "reward": "",
    "complete_flag": "ch4_pawnshop_homecoming_seen",
    "steps": [
     {
@@ -247,16 +243,14 @@
    "title_ja": "元帳を質屋に持ち帰る",
    "title_en": "Bring the ledger back to the pawnshop",
    "background_ja": "工場の元帳には、署名を隠された記録が一件残っていた。",
-   "background_en": "One entry in the factory ledger has its signature covered.",
-   "reward_ja": "凛が元帳を持ち帰ったと老Kに伝えた。",
-   "reward_en": "Old K knows Rin brought the ledger back."
+   "background_en": "One entry in the factory ledger has its signature covered."
   },
   {
    "id": "ch4_ward_visit",
    "kind": "main",
    "title": "帶回執去病房看棠",
    "background": "鷺在夾層病房外面等，約好先看回執。",
-   "reward": "可以進病房看棠。",
+   "reward": "",
    "complete_flag": "ch4_linden_visit_confirmed",
    "steps": [
     {
@@ -302,16 +296,14 @@
    "title_ja": "療養病棟の棠を訪ねる",
    "title_en": "Visit Linden at the care ward",
    "background_ja": "鷺は中二階の病棟前で待っている。凛と一緒に受領証を確認する約束だ。",
-   "background_en": "Egret is waiting outside the mezzanine ward to check the receipt with Rin.",
-   "reward_ja": "療養病棟に面会に入れる。",
-   "reward_en": "Visitors can enter the care ward."
+   "background_en": "Egret is waiting outside the mezzanine ward to check the receipt with Rin."
   },
   {
    "id": "ch4_ward_investigation",
    "kind": "main",
    "title": "打開床頭櫃，拿公用取件聯",
    "background": "棠答應借取件聯。櫃子怎麼開，護士留了兩段示範。",
-   "reward": "從取件聯知道月報十七那一批轉到哪裡去了。",
+   "reward": "",
    "complete_flag": "ch4_collection_slip_saved",
    "steps": [
     {
@@ -361,16 +353,14 @@
    "title_ja": "枕元の棚を開けて受取票を取る",
    "title_en": "Open the cabinet and take the slip",
    "background_ja": "棠は公開用の受取票を貸してくれる。看護師が棚の開け方の見本を二つ残した。",
-   "background_en": "Linden agreed to lend the public collection slip. The nurses left two demonstrations for opening the cabinet.",
-   "reward_ja": "受取票に月報十七の対象が移された先が記されている。",
-   "reward_en": "The slip shows where batch seventeen was sent."
+   "background_en": "Linden agreed to lend the public collection slip. The nurses left two demonstrations for opening the cabinet."
   },
   {
    "id": "ch4_factory_entry",
    "kind": "main",
    "title": "帶取件聯去找舊廠的貨門",
    "background": "取件聯上寫著舊廠代收。阿梨知道換班的人從哪裡進去。",
-   "reward": "找到廠房裡可以休息的工作臺。",
+   "reward": "",
    "complete_flag": "ch4_fixed_ground_marked",
    "steps": [
     {
@@ -420,16 +410,14 @@
    "title_ja": "旧工場の搬入口を探す",
    "title_en": "Find the old factory loading door",
    "background_ja": "受取票には旧工場とある。梨は交代時に使う入口を知っている。",
-   "background_en": "The slip names the old factory. Pear knows which entrance is used at shift change.",
-   "reward_ja": "工場内の安全な作業台が分かる。",
-   "reward_en": "Locate the safe workbench inside the factory."
+   "background_en": "The slip names the old factory. Pear knows which entrance is used at shift change."
   },
   {
    "id": "ch4_sweep_demonstration",
    "kind": "main",
    "title": "在固定地面試一次清掃線",
    "background": "舊廠的清掃裝置掃過去，有標記的掩體會不見。",
-   "reward": "知道哪裡會被掃到，哪裡站得住。",
+   "reward": "",
    "complete_flag": "ch4_demo_cover_cleared",
    "steps": [
     {
@@ -452,16 +440,14 @@
    "title_ja": "固定床から清掃線を試運転する",
    "title_en": "Test the sweep line from fixed ground",
    "background_ja": "旧工場の清掃装置は印が付いた遮蔽物を消す。",
-   "background_en": "The old factory's sweep removes marked cover.",
-   "reward_ja": "警告の枠と固定床の場所が分かる。",
-   "reward_en": "Learn to distinguish the warning frame from fixed ground."
+   "background_en": "The old factory's sweep removes marked cover."
   },
   {
    "id": "ch4_safety_approach",
    "kind": "main",
    "title": "穿過接線廊，到安全臺",
    "background": "工作帶前面有一條黃線，在黃線外面可以先準備。",
-   "reward": "聽到隊長的廣播。",
+   "reward": "",
    "complete_flag": "ch4_cleaning_briefing_read",
    "steps": [
     {
@@ -484,16 +470,14 @@
    "title_ja": "配線通路を通って安全台へ",
    "title_en": "Reach the safe platform by the service walk",
    "background_ja": "作業帯の手前に黄色い線がある。外側で立ち止まり、準備できる。",
-   "background_en": "There's a yellow line before the work lane. Stop outside it to prepare.",
-   "reward_ja": "黄色い境界を確認し、隊長の放送を聞く。",
-   "reward_en": "Mark the yellow boundary and listen to the captain's announcement."
+   "background_en": "There's a yellow line before the work lane. Stop outside it to prepare."
   },
   {
    "id": "ch4_factory_work",
    "kind": "main",
    "title": "通過清理工作帶",
    "background": "白線會掃過測試箱和高架。可以在工作臺旁邊等，也可以換一層走。",
-   "reward": "知道怎麼走到原帳那裡。",
+   "reward": "",
    "complete_flag": "ch4_factory_work_crossed",
    "steps": [
     {
@@ -516,16 +500,14 @@
    "title_ja": "清掃作業帯を通過する",
    "title_en": "Cross the sweep work lane",
    "background_ja": "白線は試験箱と上段を掃く。固定の作業台のそばで待つか、別の段に移る。",
-   "background_en": "The white line sweeps the test crate and the catwalk. Wait beside a fixed workbench, or switch to the other level.",
-   "reward_ja": "作業帯の反対側で、原簿への経路を確認する。",
-   "reward_en": "Find the route to the original ledger at the far end of the work lane."
+   "background_en": "The white line sweeps the test crate and the catwalk. Wait beside a fixed workbench, or switch to the other level."
   },
   {
    "id": "ch4_cleanup_battle",
    "kind": "main",
    "title": "打開原帳辦公室",
    "background": "清理隊長守在前面的工作廊。鷺會在高處幫你看清掃線。",
-   "reward": "清理隊長離開後，辦公室的門會打開。",
+   "reward": "",
    "complete_flag": "ch4_office_access",
    "steps": [
     {
@@ -548,9 +530,7 @@
    "title_ja": "原簿の事務室を開ける",
    "title_en": "Open the original ledger office",
    "background_ja": "前方の作業廊を清掃隊長が守っている。鷺は高い所から固定の手すりと清掃線を見張る。",
-   "background_en": "The cleanup captain holds the gallery ahead. Egret watches the railing and the sweep line from above.",
-   "reward_ja": "清掃隊長が退くと、事務室の扉が開く。",
-   "reward_en": "Once the cleanup captain withdraws, the office door opens."
+   "background_en": "The cleanup captain holds the gallery ahead. Egret watches the railing and the sweep line from above."
   }
  ],
  "scenes": {

@@ -63,7 +63,7 @@ def install_loading(source):
 
 
 def quest():
-    return Quest("ch2_reconcile", "main", "查市集為什麼多收一次利息", "那筆帳少了付款附件，要去市集找單據。", "知道原帳在哪裡。",
+    return Quest("ch2_reconcile", "main", "查市集為什麼多收一次利息", "那筆帳少了付款附件，要去市集找單據。", "",
                  "ch2_market_reconciled", (
                      QuestStep("拿查核證給巡帳員看，進市集。", "ch2_gate_checked", "patroller"),
                      QuestStep("到代收處問這筆錢是怎麼算的。", "ch2_market_contact_done", "vig"),
