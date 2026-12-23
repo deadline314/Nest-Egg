@@ -222,13 +222,14 @@ func _fly(delta: float) -> void:
 
 ## 沿這一步的路徑找第一個打得到的受擊框（掃掠，不會穿過）。回傳 {fraction, hurtbox} 或空字典。
 func _sweep_targets(motion: Vector2) -> Dictionary:
-	_sweep.collision_mask = Combat.hurtbox_mask_against(team)
+	_sweep.collision_mask = Combat.bullet_mask_against(team)
 	var pose := global_transform
 	pose.origin = center_at(pose)
 	_sweep.transform = pose
 	var space := get_world_2d().direct_space_state
 	_sweep.motion = Vector2.ZERO
 	# cast_motion ignores initial overlaps, including contact caused by this step's spin.
+	var first := {}
 	for pass_index in 2:
 		var fraction := 0.0
 		if pass_index == 1:
@@ -240,20 +241,49 @@ func _sweep_targets(motion: Vector2) -> Dictionary:
 			pose.origin += motion * fraction
 			_sweep.transform = pose
 			_sweep.motion = Vector2.ZERO
-		for hit in space.intersect_shape(_sweep, 4):
+		for hit in space.intersect_shape(_sweep, 16):
 			var box := hit["collider"] as Hurtbox
 			if box == null or box.team == team or not box.can_receive():
 				continue
 			var id := box.health.get_instance_id() if box.health != null else box.get_instance_id()
 			if _hit_ids.has(id) or (hurtbox != null and box.root() == hurtbox):
 				continue
+			var at := fraction
+			if box.root().outline != null:
+				at = _reaches_body(box.root().outline, pose, motion * (1.0 - fraction))
+				if at < 0.0:
+					continue  # 只碰到框，這一步的路上碰不到身體
+				at = lerpf(fraction, 1.0, at)
 			if pass_index == 0:
 				_contact_ray.from = world_center()
 				_contact_ray.to = box.center()
 				if not space.intersect_ray(_contact_ray).is_empty():
 					continue
-			return {"fraction": fraction, "hurtbox": box}
+			if first.is_empty() or at < float(first["fraction"]):
+				first = {"fraction": at, "hurtbox": box}
+		if not first.is_empty():
+			return first
 	return {}
+
+
+## 這一步的路上走了幾成會碰到身體（中心與四個角各自往前走，飛得再快也不會從兩格之間穿過去）；碰不到是 -1。
+func _reaches_body(outline: BodyOutline, pose: Transform2D, motion: Vector2) -> float:
+	if outline.contact(pose * _sweep_corners()).is_finite():
+		return 0.0
+	var nearest := -1.0
+	var points := pose * _sweep_corners()
+	points.append(pose.origin)
+	for point in points:
+		var at := outline.enter(point, motion)
+		if at >= 0.0 and (nearest < 0.0 or at < nearest):
+			nearest = at
+	return nearest
+
+
+## 掃掠用的方塊的四個角（中心在原點）。
+func _sweep_corners() -> PackedVector2Array:
+	var half := _sweep_shape.size * 0.5
+	return PackedVector2Array([-half, Vector2(half.x, -half.y), half, Vector2(-half.x, half.y)])
 
 
 ## 打中敵人（或丟回來時打中玩家）：傷害、擊退、衝擊；之後彈開往下掉。油桶直接爆炸。

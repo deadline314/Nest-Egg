@@ -262,6 +262,22 @@ func hit_radius() -> float:
 	return _width * 0.5 + 1.0
 
 
+## 相鄰兩個關節隔多遠。
+func spacing() -> float:
+	return _spacing
+
+
+## 頭那一片圖（受擊外形用，NE-599）。
+func body_items() -> Array:
+	return [[_head, &"head"]] if _head != null else []
+
+
+## 身體的中線（世界座標，只含地面以上）填進 out，回傳半徑。
+func strand(out: PackedVector2Array) -> float:
+	fill_hit_points(1, out)
+	return _width * 0.5 * (1.0 - _taper * 0.5)
+
+
 func joint_count() -> int:
 	return _joints
 

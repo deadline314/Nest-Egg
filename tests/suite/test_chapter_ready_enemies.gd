@@ -267,8 +267,14 @@ func _test_still_corpse_stops_updating() -> void:
 	enemy.global_position = plank.position + Vector2(0.0, -4.0)
 	await physics_frames(3)
 	await _knock_down(enemy)
-	while enemy._corpse_rest._still < CorpseRest.TICKS:
+	for i in 110:
+		if not is_instance_valid(enemy) or enemy._corpse_rest._still >= CorpseRest.TICKS:
+			break
 		await physics_frames(1)
+	check(is_instance_valid(enemy) and enemy._corpse_rest._still >= CorpseRest.TICKS, "a body on a plank comes to rest")
+	if not is_instance_valid(enemy):
+		await end_level(level)
+		return
 	var lay_at := enemy.global_position.y
 	plank.free()
 	await physics_frames(4)

@@ -55,6 +55,17 @@ func _build_hurt_parts() -> void:
 		_body_parts.append(hurtbox.add_part(StringName("body_%d" % i), Vector2(9, 9), Vector2.ZERO, 1.0))
 
 
+func _fill_outline(outline: BodyOutline) -> bool:
+	if worm == null or not outline.add_items(worm.body_items(), data.id):
+		return false
+	outline.add_strand(worm.strand)
+	return true
+
+
+func _outline_reach(outline: BodyOutline) -> Rect2:
+	return super(outline).grow(worm.joint_count() * worm.spacing())
+
+
 func _setup_states() -> void:
 	collision_mask = 0  # 自己控制移動（地底穿行、拋物線躍出），不和地形碰撞
 	_ground_y = global_position.y

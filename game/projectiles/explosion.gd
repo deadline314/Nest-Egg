@@ -7,6 +7,7 @@ const DURATION := 0.3
 const MAX_TARGETS := 32
 ## 爆炸的衝擊力（重擊，打得一般敵人硬直）。
 const BLAST_IMPACT := 7.0
+const GRACE := 3.0  # 爆炸的邊緣看不出一條線，離身體這麼近還算炸到
 
 var radius := 24.0
 var damage := 1
@@ -38,7 +39,7 @@ func _apply_damage() -> void:
 	var params := PhysicsShapeQueryParameters2D.new()
 	params.shape = shape
 	params.transform = Transform2D(0.0, global_position)
-	params.collision_mask = Combat.hurtbox_mask_against(team)
+	params.collision_mask = Combat.bullet_mask_against(team)
 	params.collide_with_areas = true
 	params.collide_with_bodies = false
 	var seen: Dictionary = {}
@@ -46,6 +47,8 @@ func _apply_damage() -> void:
 		var hurtbox := hit.get("collider") as Hurtbox
 		hurtbox = hurtbox.root() if hurtbox != null else null  # 爆炸打整體，不分部位
 		if hurtbox == null or seen.has(hurtbox):
+			continue
+		if hurtbox.outline != null and hurtbox.outline.distance_to(global_position, radius + GRACE) > radius + GRACE:
 			continue
 		seen[hurtbox] = true
 		var info := DamageInfo.create(damage, team, source_id)

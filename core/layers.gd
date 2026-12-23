@@ -17,6 +17,9 @@ const SCREEN := 1 << 8
 const BACKSTOP := 1 << 9
 ## 會晃的擺設（SwayKick）：只給子彈飛過時查詢用，不擋任何東西（BG-124）。
 const SWAYING := 1 << 10
+## 敵方身上子彈打得到的範圍（NE-599）：一般的受擊框同時在這一層；有外形資料的敵人只有包住全身的大框在這一層，
+## 碰到之後再用 BodyOutline 細算有沒有真的打到身體。
+const ENEMY_BULLET_TARGET := 1 << 11
 
 ## 角色站立用的地形（實心牆 + 單向平台）。
 const SOLID := WORLD | PLATFORM

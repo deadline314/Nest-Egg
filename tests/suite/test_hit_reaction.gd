@@ -234,7 +234,12 @@ func _test_reduced_rig_flashes() -> void:
 		var face := heavy.global_position - Vector2(0.0, heavy.data.body_size.y * 0.9)
 		var shot := heavy.spark_point(face, Vector2.RIGHT, false)
 		check(shot.x < face.x and shot.y > face.y + 5.0, "body hit sparks stay on the shooter's side and below the face (%s)" % reduced)
-		check(absf(heavy.spark_point(face - Vector2(40.0, 0.0), Vector2.RIGHT, false).x - face.x) < heavy.data.body_size.x, "sparks of a fast bullet stay on the body (%s)" % reduced)
+		# 高速的子彈：命中點是牠真的碰到身體的地方，火花就在旁邊，不飄在空中。
+		var from := heavy.global_position - Vector2(200.0, heavy.data.body_size.y * 0.6)
+		var entered := heavy.hurtbox.outline.enter(from, Vector2(400.0, 0.0))
+		var touch := from + Vector2(400.0 * entered, 0.0)
+		check(entered >= 0.0 and touch.distance_to(heavy.spark_point(touch, Vector2.RIGHT, false)) <= Enemy.SPARK_CLEAR + 0.01 and absf(touch.x - face.x) < heavy.data.body_size.x,
+				"sparks of a fast bullet stay on the body (%s): %s" % [reduced, touch - face])
 		var head_shot := heavy.spark_point(face, Vector2.LEFT, true)
 		check(head_shot.x > face.x and head_shot.y == face.y, "head hit sparks only move away from the face (%s)" % reduced)
 		# Queued hitstop expires on wall time, while the rig only ticks on active physics frames.

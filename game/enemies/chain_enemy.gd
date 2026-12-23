@@ -69,6 +69,18 @@ func _build_hurt_parts() -> void:
 		_part_enabled.append(true)
 
 
+func _fill_outline(outline: BodyOutline) -> bool:
+	if chain == null or not outline.add_items(chain.body_items(), data.id):
+		return false
+	for i in _tentacle_parts.size():
+		outline.add_strand(chain.strand.bind(i), _tentacle_parts[i])
+	return true
+
+
+func _outline_reach(outline: BodyOutline) -> Rect2:
+	return super(outline).grow(chain.reach())
+
+
 # ---------------------------------------------------------------------------
 # 驅動
 # ---------------------------------------------------------------------------

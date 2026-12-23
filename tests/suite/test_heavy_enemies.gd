@@ -820,7 +820,7 @@ func _test_platform_strike_contact() -> void:
 	var player := level.player
 	player.loadout.equip(load("res://data/weapons/melee/melee_glaive.tres") as WeaponData)
 	for side: int in [1, -1]:
-		var grunt := await _still_grunt(53.0 + side * 2.3)
+		var grunt := await _still_grunt(53.0 + side * 1.7)
 		place_player(53.0, 16 * 16.0)
 		player._melee_cooldown_left = 0.0
 		player._melee_combo_left = 0.0  # 兩個面向都從第一招（平刺）開始，不接上一個面向的連段
@@ -836,8 +836,8 @@ func _test_platform_strike_contact() -> void:
 		var nominated := player.melee.targets(player._melee_attack).has(grunt.hurtbox)
 		await physics_frames(30)
 		check(nominated and flashes.is_empty() and grunt.health.current == original_hp,
-				"a platform target inside the broad rectangle but below the visible blade is not hit (side %d)" % side)
-		# At 2.3 tiles the rectangle's generous width reaches the head, but the
+				"a platform target inside the broad rectangle but below the visible blade is not hit (side %d): nominated %s, flashes %s, enemy at %s" % [side, nominated, flashes, grunt.global_position])
+		# At 1.7 tiles the rectangle's generous width reaches the head, but the
 		# visible diagonal blade passes above it. Move along the same floor until
 		# the actual blade reaches the upper body; keep aim/range/window unchanged.
 		grunt.global_position.x = player.global_position.x + float(side) * 2.8 * 16.0

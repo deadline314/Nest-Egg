@@ -1134,18 +1134,18 @@ func _query_hurtboxes(center: Vector2, size: Vector2, rotation := 0.0, radius :=
 		_query_shape.size = size
 		params.shape = _query_shape
 	params.transform = Transform2D(rotation, center)
-	params.collision_mask = Layers.ENEMY_HURTBOX
+	params.collision_mask = Layers.ENEMY_HURTBOX | Layers.ENEMY_BULLET_TARGET  # 手腳會伸到身體的長方形外面；有沒有真的碰到由 MeleeModule 檢查
 	params.collide_with_areas = true
 	params.collide_with_bodies = false
 	var by_root: Dictionary[Hurtbox, Hurtbox] = {}
-	for hit in get_world_2d().direct_space_state.intersect_shape(params, 16):
+	for hit in get_world_2d().direct_space_state.intersect_shape(params, 32):
 		var found := hit.get("collider") as Hurtbox
 		if found == null:
 			continue
 		var owner_box := found.root()
 		# 近戰打整體，不分部位；只有標了 parts_take_melee 的目標（裝甲頭目）碰到打開的部位時打部位，取 parts 排序在前的。
 		var chosen: Hurtbox = by_root.get(owner_box, owner_box)
-		if owner_box.parts_take_melee and found != owner_box and found.enabled and not found.guard.is_valid() \
+		if owner_box.parts_take_melee and owner_box.parts.has(found) and found.enabled and not found.guard.is_valid() \
 				and (chosen == owner_box or owner_box.parts.find(found) < owner_box.parts.find(chosen)):
 			chosen = found
 		by_root[owner_box] = chosen

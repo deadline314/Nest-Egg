@@ -791,7 +791,7 @@ func _test_gamepad_events() -> void:
 	await open_level(10.0)
 	var player := level.player
 	var pipe := _place(PIPE, 11.0)
-	var grunt := spawn(GRUNT_PATH, 22.0)
+	var grunt := spawn(GRUNT_PATH, 19.0)  # 照這個角度丟，22 格會先落地
 	grunt.set_physics_process(false)
 	await physics_frames(3)
 	var toasts: Array[String] = []

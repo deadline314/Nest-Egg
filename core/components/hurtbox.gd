@@ -30,6 +30,8 @@ var main: Hurtbox
 var parts: Array[Hurtbox] = []
 ## 近戰是否分部位：一般敵人近戰打整體（不吃頭部倍率）；有裝甲與弱點窗口的頭目設為 true，近戰碰到打開的部位就打那個部位。
 var parts_take_melee := false
+## 身體現在的外形（NE-599）。有值時長方形只用來粗篩，子彈、刀、爆炸有沒有碰到以它為準；沒有就只看長方形。
+var outline: BodyOutline
 ## 停用時不會被任何攻擊判定到（透過 deferred 切換，物理回呼中呼叫也安全）。
 var enabled: bool = true:
 	set(value):
@@ -54,7 +56,7 @@ func material_id() -> StringName:
 func setup(p_team: Combat.Team, p_health: HealthComponent, size: Vector2, offset := Vector2.ZERO) -> void:
 	team = p_team
 	health = p_health
-	collision_layer = Layers.PLAYER_HURTBOX if team == Combat.Team.PLAYER else Layers.ENEMY_HURTBOX
+	collision_layer = Layers.PLAYER_HURTBOX if team == Combat.Team.PLAYER else Layers.ENEMY_HURTBOX | Layers.ENEMY_BULLET_TARGET
 	collision_mask = 0
 	monitoring = false
 	monitorable = true
@@ -87,7 +89,30 @@ func add_part(id: StringName, size: Vector2, offset: Vector2, scale: float) -> H
 	part.setup(team, health, size, offset)
 	part.guard = guard
 	parts.append(part)
+	if outline != null:
+		part.collision_layer = Layers.ENEMY_HURTBOX
 	return part
+
+
+## 改用身體的外形判定。reach 是子彈要開始細算的範圍（受擊框本地座標），要包得住每個姿勢。
+func use_outline(shape: BodyOutline, reach: Rect2) -> void:
+	outline = shape
+	for box: Hurtbox in [self] + parts:
+		box.collision_layer = Layers.ENEMY_HURTBOX
+	var around := Hurtbox.new()
+	around.name = "BulletReach"
+	around.main = self
+	add_child(around)
+	around.setup(team, health, reach.size, reach.get_center())
+	around.collision_layer = Layers.ENEMY_BULLET_TARGET
+
+
+## 長方形的四個角（世界座標）。
+func corners() -> PackedVector2Array:
+	if _shape_node == null:
+		return PackedVector2Array()
+	var half := _shape.size * 0.5
+	return _shape_node.global_transform * PackedVector2Array([-half, Vector2(half.x, -half.y), half, Vector2(-half.x, half.y)])
 
 
 ## 判定形狀中心（受擊框本地座標）。
@@ -165,6 +190,10 @@ func _segment_span(origin: Vector2, motion: Vector2, margin: float) -> Vector2:
 
 ## 受擊範圍內最靠近 point 的一點（世界座標）：近戰命中回饋放在這裡，打頭就在頭、打身體就在身體，不會落在敵人腳底的原點。
 func closest_point(point: Vector2) -> Vector2:
+	if outline != null:
+		var at := outline.closest_point(point)
+		if at.is_finite():
+			return at
 	if _shape_node == null:
 		return global_position
 	var xf := _shape_node.global_transform
@@ -199,6 +228,8 @@ func entry_point(from: Vector2, direction: Vector2) -> Vector2:
 
 
 func contains_point(point: Vector2, margin := 0.0) -> bool:
+	if outline != null:
+		return outline.closest_point(point, margin + 0.01).is_finite()
 	if _shape_node == null:
 		return false
 	var local := _shape_node.global_transform.affine_inverse() * point
@@ -207,6 +238,8 @@ func contains_point(point: Vector2, margin := 0.0) -> bool:
 
 ## Conservative world bounds for a batch of weapon contacts. Empty bounds disable the prefilter.
 func contact_bounds() -> Rect2:
+	if outline != null:
+		return outline.bounds()
 	if _shape_node == null or _shape == null:
 		return Rect2()
 	var transform := _shape_node.global_transform
@@ -230,6 +263,8 @@ func triangle_contact(a: Vector2, b: Vector2, c: Vector2) -> Vector2:
 		return Vector2.INF
 	if not a.is_finite() or not b.is_finite() or not c.is_finite():
 		return Vector2.INF
+	if outline != null:
+		return outline.contact(PackedVector2Array([a, b, c]))
 	var xf := _shape_node.global_transform
 	var determinant := xf.determinant()
 	if not xf.is_finite() or not is_finite(determinant) or determinant == 0.0:

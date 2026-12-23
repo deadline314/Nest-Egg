@@ -460,6 +460,11 @@ func eye_global() -> Vector2:
 	return _eye_sprite.to_global(_eye_sprite.offset + _eye) if _eye_sprite != null else Vector2.INF
 
 
+## 每一片圖和它的零件名稱（受擊外形用，NE-599）。
+func body_items() -> Array:
+	return _parts.map(func(part: Dictionary) -> Array: return [part["sprite"], StringName(part["name"])])
+
+
 func part_names() -> PackedStringArray:
 	var names := PackedStringArray()
 	for part: Dictionary in _parts:

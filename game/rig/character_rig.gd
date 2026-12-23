@@ -1113,6 +1113,11 @@ func armor_worn() -> int:
 	return _armor_visible
 
 
+## 身上每一片圖和它掛的骨頭（受擊外形用，NE-599）；手上的槍不算。
+func body_items() -> Array:
+	return _parts.map(func(part: CanvasItem) -> Array: return [part, StringName(_host_bone(part).name)])
+
+
 ## 這個基本零件現在穿在身上（碎掉的盔甲、還沒露出來的底層不算）。
 func wears_part(part_name: String) -> bool:
 	for part in _parts:

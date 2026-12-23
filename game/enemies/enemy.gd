@@ -135,6 +135,7 @@ static var _corpses: Array[Enemy] = []
 
 ## 開發檢查：畫出所有部位受擊框的形狀（黃＝弱點、青＝一般部位）。
 static var debug_hurtboxes := false
+const OUTLINE_ROOM := 0.35  # 身體長寬的這個比例，見 _outline_reach
 
 ## 畫面外休眠的總開關（無頭測試等沒有畫面的環境會關閉）。
 static var activation_culling_enabled := true
@@ -334,6 +335,7 @@ func _build_components() -> void:
 		_build_creature()
 	_build_hurt_parts()
 	_update_hurt_parts()  # 還沒走過第一格就先歸位，頭的受擊框不會留在腳底
+	_build_outline()
 	# 自帶光源的敵人（資料的 Light 群組有設定才會有）。
 	EnemyGlow.attach(self)
 
@@ -442,6 +444,34 @@ func _build_hurt_parts() -> void:
 		var offset := Vector2(def.get("offset", Vector2.ZERO))
 		var part := hurtbox.add_part(id, size, offset, mult)
 		_parts.append({"box": part, "bone": bone, "offset": offset, "size": size, "mult": mult})
+
+
+## 受擊範圍改用看得見的身體（NE-599）；一片外形都讀不到時記錄下來，維持長方形。
+func _build_outline() -> void:
+	var outline := BodyOutline.new()
+	if not _fill_outline(outline):
+		RigLibrary.report_once("outline:" + data.id, "[Enemy] %s 沒有外形資料，受擊範圍維持長方形（重跑 tools/art/build_hit_shapes.tscn）" % data.id)
+		return
+	hurtbox.use_outline(outline, _outline_reach(outline))
+
+
+## 身體由哪些圖組成；程式畫的部位（沒有掛骨頭的）用它自己的框。
+func _fill_outline(outline: BodyOutline) -> bool:
+	if not outline.add_items(rig.body_items() if rig != null else (creature.body_items() if creature != null else []), data.id):
+		return false
+	for entry in _parts:
+		if entry["bone"] == &"":
+			outline.add_box(entry["box"])
+	return true
+
+
+## 子彈靠近到多近才開始細算：現在的外形，加上手腳伸直、蹲下、轉身會多出來的範圍（左右一樣寬）。
+func _outline_reach(outline: BodyOutline) -> Rect2:
+	var now := outline.bounds()
+	now.position -= global_position
+	var room := maxf(now.size.x, now.size.y) * OUTLINE_ROOM + 4.0
+	var side := maxf(absf(now.position.x), absf(now.end.x)) + room
+	return Rect2(-side, now.position.y - room * 0.5, side * 2.0, now.size.y + room)
 
 
 ## 部位判定每影格跟著骨頭（或固定位置）移動。
@@ -1450,8 +1480,10 @@ func _can_see_target(max_range: float, max_height_diff := 120.0) -> bool:
 
 
 ## 還沒進入戰鬥時，從蹲在門簾後的玩家身上走過去不會撞傷他（NE-426）。
-func _spares_hidden_player(hurtbox: Hurtbox) -> bool:
-	return hurtbox.team == Combat.Team.PLAYER and not is_engaged() and HidingSpot.conceals(_target())
+func _spares_hidden_player(other: Hurtbox) -> bool:
+	if hurtbox.outline != null and not hurtbox.outline.contact(other.corners()).is_finite():
+		return true  # 框碰到了，身體還沒碰到
+	return other.team == Combat.Team.PLAYER and not is_engaged() and HidingSpot.conceals(_target())
 
 
 ## 自己和目標之間有沒有蒸汽牆（NE-409）。只在地形不擋、距離也夠的時候才多打這一條射線。

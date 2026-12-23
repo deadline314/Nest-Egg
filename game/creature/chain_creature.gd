@@ -661,6 +661,25 @@ func hit_radius(index: int) -> float:
 	return (float(_chains[index]["width"]) * 0.5 + 1.5) * body_scale if index >= 0 and index < _chains.size() else 0.0
 
 
+## 本體那一片圖（受擊外形用，NE-599）。
+func body_items() -> Array:
+	return [[_body, &"body"]] if _body != null else []
+
+
+## 觸手的中線（世界座標）填進 out，回傳半徑；斷掉的沒有點。
+func strand(out: PackedVector2Array, index: int) -> float:
+	fill_hit_points(index, 1, out)
+	return float(_chains[index]["width"]) * 0.5 * body_scale
+
+
+## 觸手最長能伸多遠。
+func reach() -> float:
+	var longest := 0.0
+	for chain in _chains:
+		longest = maxf(longest, float(chain["seg_len"]) * (chain["bones"] as Array).size())
+	return longest * body_scale
+
+
 ## 簡化的受擊膠囊：觸手 55% 處與尖端（世界座標）。
 func capsule_of(index: int) -> PackedVector2Array:
 	var out := PackedVector2Array()

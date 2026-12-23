@@ -716,7 +716,7 @@ func hit_pass() -> void:
 	# 武器打到的點：揮擊方向上、攻擊距離約四分之三處；每個目標的回饋放在自己受擊範圍內最靠近這一點的位置（NE-268）。
 	var strike := _chest() + direction(def) * float(def["range"]) * 0.75
 	for candidate in targets(def):
-		var target_hurtbox: Hurtbox = _visible_contact_box(candidate, def) if visible_contact else candidate
+		var target_hurtbox: Hurtbox = _visible_contact_box(candidate, def) if visible_contact else (candidate if _contact_in_bounds(candidate, def) else null)
 		if target_hurtbox == null:
 			continue
 		var id := target_hurtbox.health.get_instance_id() if target_hurtbox.health != null else target_hurtbox.get_instance_id()

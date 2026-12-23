@@ -19,6 +19,10 @@ const SMOKE_INTERVAL := 0.045
 const HEAVY_NUMBER_IMPACT := 6.0
 const MAX_SWEEP_CONTACTS := 24
 const CONTACT_ADVANCE := 0.05
+## 有外形資料的敵人（NE-599）：子彈看起來就是一條細線，只往外放寬這麼多；看得出一顆的大子彈放寬到它的邊緣內側。
+const THIN_RADIUS := 3.0
+const THIN_REACH := 0.8
+const BALL_INSET := 1.5
 const ProjectileArt := preload("res://game/projectiles/projectile_art.gd")
 
 var spec: ProjectileSpec
@@ -39,6 +43,8 @@ var _sweep_exclude: Array[RID] = []
 var _path_ray := PhysicsRayQueryParameters2D.new()
 var _path_exclude: Array[RID] = []
 var _path_owner: Hurtbox
+## 這一格的路上會碰到誰的身體：[那個人的大框, 那時這一格還剩多少秒, 碰到的骨頭, 碰到的部位]。中間先撞到牆就輪不到他。
+var _ahead: Array[Array] = []
 ## 曳光現在多長、從槍口飛了多遠、電離痕跡從哪裡接著畫；碰到的面朝哪邊（沒有就是 ZERO）。
 var _streak := 0.0
 var _flown := 0.0
@@ -129,6 +135,7 @@ func _move_swept(delta: float) -> void:
 	var remaining := delta
 	_sweep_exclude.clear()
 	_sweep_exclude.append(get_rid())
+	_ahead.clear()
 	for contact in MAX_SWEEP_CONTACTS:
 		if not active or remaining <= 0.000001:
 			return
@@ -139,15 +146,22 @@ func _move_swept(delta: float) -> void:
 		# cast_motion intentionally ignores initial overlaps: resolve these first.
 		var hit := space.get_rest_info(_sweep)
 		if hit.is_empty():
-			var motion := velocity * remaining
+			var body := _next_body()
+			var motion := velocity * (remaining - float(body[1]) if not body.is_empty() else remaining)
 			_sweep.motion = motion
 			var fractions := space.cast_motion(_sweep)
 			if fractions.size() < 2 or fractions[0] >= 1.0:
 				global_position += motion
-				return
+				if body.is_empty():
+					return
+				remaining = float(body[1])
+				_ahead.erase(body)
+				_contact_normal = Vector2.ZERO
+				_strike(body[0], body[2], body[3])
+				continue
 			var fraction := minf(1.0, fractions[1] + CONTACT_ADVANCE / maxf(motion.length(), CONTACT_ADVANCE))
 			global_position += motion * fraction
-			remaining *= 1.0 - fraction
+			remaining -= motion.length() / maxf(velocity.length(), 0.001) * fraction
 			_sweep.transform.origin = global_position
 			_sweep.motion = Vector2.ZERO
 			hit = space.get_rest_info(_sweep)
@@ -158,12 +172,39 @@ func _move_swept(delta: float) -> void:
 		var collider := instance_from_id(int(hit["collider_id"])) as Node2D
 		_sweep_exclude.append(hit["rid"])
 		_contact_normal = hit["normal"]
-		if collider is Area2D:
+		var target := collider as Hurtbox
+		if target != null and target.root().outline != null:
+			_look_ahead(target, remaining)
+		elif collider is Area2D:
 			_on_area_entered(collider)
 		elif collider != null:
 			_on_body_entered(collider)
 	# Dense overlap cannot turn into unbounded query work or a head passing through walls.
 	deactivate()
+
+
+## 進了某個敵人的大框：算這一格剩下的路會不會真的碰到他的身體，會的話記下來，走到那裡才算命中。
+func _look_ahead(target: Hurtbox, remaining: float) -> void:
+	if target.team == team or not target.can_receive():
+		return
+	var outline := target.root().outline
+	var at := outline.enter(global_position, velocity * remaining, body_reach())
+	if at >= 0.0:
+		_ahead.append([target.root(), remaining * (1.0 - at), outline.hit_bone, outline.hit_box])
+
+
+## 最先會碰到的身體；沒有就是空的。
+func _next_body() -> Array:
+	var next: Array = []
+	for body in _ahead:
+		if next.is_empty() or float(body[1]) > float(next[1]):
+			next = body
+	return next
+
+
+## 打有外形資料的敵人時，子彈從中心往外多寬還算碰到。
+func body_reach() -> float:
+	return THIN_REACH if _shape.radius <= THIN_RADIUS else _shape.radius - BALL_INSET
 
 
 ## 這一格飛過的路上留下的東西：曳光的長度、火箭的煙、軌道砲的電離痕跡、穿過水面的水花。命中而停下的那一格也要算。
@@ -198,20 +239,22 @@ func _on_area_entered(area: Area2D) -> void:
 	if not active:
 		return
 	var hurtbox := area as Hurtbox
-	if hurtbox == null or hurtbox.team == team or not hurtbox.can_receive():
+	if hurtbox == null or hurtbox.team == team or not hurtbox.can_receive() or hurtbox.root().outline != null:
 		return
 	_strike(hurtbox)
 
 
 ## 命中受擊框：造成傷害、格擋或反彈；傷害後依貫穿數決定是否繼續飛。
-func _strike(hurtbox: Hurtbox) -> void:
+func _strike(hurtbox: Hurtbox, bone: StringName = &"", part: Hurtbox = null) -> void:
 	# 依子彈路徑選部位：身體框先被碰到時，沿著彈道在同一個目標裡找外露的核心或頭部（NE-248）。
 	_path_owner = hurtbox.root()
 	var entered := hurtbox
-	hurtbox = hurtbox.resolve_along(global_position, velocity, 3.0, _is_path_blocked)
+	hurtbox = part if part != null else hurtbox.resolve_along(global_position, velocity, 3.0, _is_path_blocked)
 	_path_owner = null
 	# 回饋的位置：選中的是身體深處的部位時，放在子彈射進那個部位的點，不停在身體邊緣（NE-268）。
-	var impact := global_position if hurtbox == entered else hurtbox.entry_point(global_position, velocity)
+	var impact := global_position if hurtbox == entered or part != null else hurtbox.entry_point(global_position, velocity)
+	if entered.outline != null and impact == global_position:
+		impact += velocity.normalized() * body_reach()  # 火花貼在身體上，不是貼在子彈邊緣
 	# 同一發子彈對同一個目標只算一次（頭與身體的受擊框重疊時也一樣）。
 	var id := hurtbox.health.get_instance_id() if hurtbox.health != null else hurtbox.get_instance_id()
 	if _hit_ids.has(id):
@@ -219,6 +262,7 @@ func _strike(hurtbox: Hurtbox) -> void:
 	_hit_ids[id] = true
 	var info := _make_damage()
 	info.contact_point = impact
+	info.bone = bone
 	match hurtbox.receive(info):
 		Hurtbox.Result.DAMAGED:
 			# 玩家的子彈多疊一層「什麼打中」（子彈、雷射、磁軌…依外觀），敵人的子彈打到玩家由玩家自己的受傷聲負責。
@@ -325,6 +369,7 @@ func _reflect(direction: Vector2) -> void:
 	team = Combat.Team.PLAYER if team == Combat.Team.ENEMY else Combat.Team.ENEMY
 	var dir := direction.normalized() if direction.length_squared() > 0.0001 else -velocity.normalized()
 	velocity = dir * maxf(velocity.length(), spec.speed) * REFLECT_SPEED_SCALE
+	_ahead.clear()
 	rotation = velocity.angle()
 	_damage_scale = REFLECT_DAMAGE_SCALE
 	_color = Palette.CYAN
@@ -343,7 +388,7 @@ func _update_mask() -> void:
 
 ## 子彈會撞到的東西：對方的受擊框、地形，以及只擋子彈的屏障（蒸汽牆）。穿牆的子彈兩者都略過。
 func _collision_mask() -> int:
-	return Combat.hurtbox_mask_against(team) | (0 if spec.passes_walls else Layers.WORLD | Layers.SCREEN)
+	return Combat.bullet_mask_against(team) | (0 if spec.passes_walls else Layers.WORLD | Layers.SCREEN)
 
 
 func _finish(impact: bool) -> void:
