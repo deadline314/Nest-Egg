@@ -564,8 +564,11 @@ func steam_jet(position: Vector2) -> void:
 func flash_light(position: Vector2, color: Color, radius: float, energy: float, duration: float, hold := 0.0) -> void:
 	if _lights.is_empty():
 		return
-	var index := _next_light
-	_next_light = (_next_light + 1) % _lights.size()
+	var scale := maxf(0.05, radius * 2.0 / LightKit.TEXTURE_SIZE)
+	var index := _lit_near(position, color, radius, scale)
+	if index < 0:
+		index = _next_light
+		_next_light = (_next_light + 1) % _lights.size()
 	var light := _lights[index]
 	if not is_instance_valid(light):
 		return
@@ -574,7 +577,7 @@ func flash_light(position: Vector2, color: Color, radius: float, energy: float, 
 		previous.kill()
 	light.global_position = position
 	light.color = color
-	light.texture_scale = maxf(0.05, radius * 2.0 / LightKit.TEXTURE_SIZE)
+	light.texture_scale = scale
 	# 貼近玩家的閃光不能把白色頭髮照成一團白（NE-213）。
 	var player := get_tree().get_first_node_in_group(&"player") as Node2D
 	var near := player != null and player.global_position.distance_to(position) < radius * 0.6
@@ -587,6 +590,17 @@ func flash_light(position: Vector2, color: Color, radius: float, energy: float, 
 	tween.tween_property(light, "energy", 0.0, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_callback(light.set.bind("enabled", false))
 	_light_tweens[index] = tween
+
+
+## 同一處還亮著的同一種閃光（-1＝沒有）：散彈一次打中五顆只用一盞。引擎每個物件最多吃 16 盞燈，
+## 多出來的會把遠處的路燈擠掉，背景就黑一下。
+func _lit_near(position: Vector2, color: Color, radius: float, scale: float) -> int:
+	for i in _lights.size():
+		var light := _lights[i]
+		if is_instance_valid(light) and light.enabled and light.color.is_equal_approx(color) and is_equal_approx(light.texture_scale, scale) \
+				and light.global_position.distance_to(position) < radius * 0.5:
+			return i
+	return -1
 
 
 ## 命中與擊殺的短暫點光：命中是小而冷的白青光，擊殺更大更暖。

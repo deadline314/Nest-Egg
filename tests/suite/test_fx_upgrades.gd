@@ -11,6 +11,7 @@ const SOURCE_DIRS: Array[String] = ["res://game", "res://autoload", "res://core"
 func run() -> void:
 	await _test_ring_surface()
 	await _test_dual_team_explosion()
+	await _test_volley_shares_one_light()
 	await _test_blast_shape()
 	_test_exposure_budget()
 	_test_source_literals()
@@ -743,6 +744,21 @@ func _test_ring_surface() -> void:
 	first.queue_free()
 	second.queue_free()
 	await frames(2)
+
+
+## 散彈五顆打在同一處只開一盞閃光燈：引擎每個物件最多吃 16 盞，多的會把路燈擠掉、背景黑一下。
+func _test_volley_shares_one_light() -> void:
+	await open_level(10.0)
+	for light: PointLight2D in Fx._lights:
+		light.enabled = false
+	var lit := func() -> int: return Fx._lights.filter(func(l: PointLight2D) -> bool: return l.enabled).size()
+	for i in 5:
+		Fx._on_hit_confirmed(Vector2(200.0, 100.0 + i * 5.0), false)
+	check(lit.call() == 1, "five pellets in one place share a light (%d)" % lit.call())
+	Fx._on_hit_confirmed(Vector2(400.0, 100.0), false)
+	Fx._on_hit_confirmed(Vector2(200.0, 100.0), true)
+	check(lit.call() == 3, "a hit elsewhere and a kill keep their own lights (%d)" % lit.call())
+	await end_level(level)
 
 
 func _test_dual_team_explosion() -> void:
