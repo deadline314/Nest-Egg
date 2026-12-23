@@ -60,6 +60,12 @@ static func protagonist_problems(stance: Dictionary, walks: Array, jogs: Array) 
 const ACTOR_WALK := 60.0
 const ACTOR_RUN := 150.0
 
+## 每秒最多換幾步（NE-615）：慢走、全速跑。超過就是碎步，看起來一頓一頓的。
+const MAX_WALK_STEP_RATE := 2.4
+const MAX_RUN_STEP_RATE := 3.5
+## 不戰鬥的人慢走的速度（腿長／秒，約是人散步的速度）；腿短的小孩用同一個比例。
+const STROLL := 1.7
+
 
 ## 外觀 id → [走路速度, 跑速]：敵人用自己資料的 move_speed（跑速 = 2 倍，和 Enemy 驅動骨架的方式一樣），
 ## 同一個外觀有多種敵人時取最慢的那個；其他角色用 ACTOR_WALK／ACTOR_RUN。

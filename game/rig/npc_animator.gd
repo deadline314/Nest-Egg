@@ -188,6 +188,9 @@ const RIDE_SETTLE := 2.5
 const START_CYCLE := 0.17  ## 起步時步態從哪裡開始：前腳踩著、後腳剛要離地
 const STEP_KEEP := 0.4  ## 踩著的腳最多離步態算出的位置多遠（腿長比例），再遠就讓它跟著步態走
 const STANCE_KEEP := 0.1  ## 停下時踩在前面的腳，離站姿不到這麼遠就留在原地（腿長比例）
+## 剛從走換成小跑時的步子（腿長的倍數）與踩地比例；逐格量過，這組換過去最不跳。
+const JOG_STRIDE := 1.75
+const JOG_DUTY := 0.54
 const GAIT_CHANGE_TIME := 0.22  ## 走和小跑互換時，前一種姿勢多久淡掉（秒）
 const ARM_EASE_TIME := 0.3
 const NPC_KNEEL_SPEED := 2.0
@@ -1419,11 +1422,24 @@ func _walk_threshold(from_data: float) -> float:
 	return from_data if _body == null else 0.0
 
 
-## 有連續身體的人一律用踩地的步伐，不看戰鬥動作資料有沒有開 grounding（多數 NPC 沒寫，走路會滑步）。
+## 剛從走路變成小跑時步子小一點，再快才放大；兩種步子差太多，換的那一格腳會跳開。
+func _fit_stride(stride: float, speed_x: float) -> float:
+	return stride if _body == null else lerpf(JOG_STRIDE * _leg_length, stride, _run_share(speed_x))
+
+
+func _fit_duty(duty: float, speed_x: float) -> float:
+	return duty if _body == null else lerpf(JOG_DUTY, duty, _run_share(speed_x))
+
+
+func _run_share(speed_x: float) -> float:
+	return smoothstep(1.0, 1.6, absf(speed_x) / (float(_walk.tune["max_speed"]) * _leg_length))
+
+
 func _has_own_walk() -> bool:
 	return true
 
 
+## 有連續身體的人一律用踩地的步伐，不看戰鬥動作資料有沒有開 grounding（多數 NPC 沒寫，走路會滑步）。
 func _has_grounded_gait() -> bool:
 	return _body != null or super._has_grounded_gait()
 

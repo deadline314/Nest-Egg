@@ -329,7 +329,8 @@ static func _measure(ctx: Dictionary, with_ground := true) -> void:
 		var depth := animator.foot_floor_depth()
 		if is_finite(depth):
 			_record(ctx, "foot_below_ground", depth, where, frame)
-			_record(ctx, "foot_floating", -depth, where, frame)
+			if not animator.in_flight():
+				_record(ctx, "foot_floating", -depth, where, frame)
 	# 手握武器
 	var weapon := rig.weapon_def()
 	if not weapon.is_empty() and rig.weapon_root().visible and rig.has_bone(&"hand_front") and not where.begins_with("action") and not (where.begins_with("after") and frame < 10):

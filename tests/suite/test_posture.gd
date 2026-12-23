@@ -149,7 +149,7 @@ func _test_feet_stay_on_the_ground() -> void:
 		input.run_speed = 120.0
 		for i in 90:
 			rig.animate(DT, input)
-			if i >= 20:  # 起跑的過渡（IK 權重漸入）不算
+			if i >= 20 and not rig.animator.in_flight():  # 起跑的過渡（IK 權重漸入）與跑步騰空不算
 				worst = maxf(worst, _foot_error(rig))
 		input.velocity = Vector2.ZERO
 		input.crouching = true

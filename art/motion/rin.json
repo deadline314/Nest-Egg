@@ -23,30 +23,30 @@
   ]
  },
  "move": {
-  "stride": 80.0,
+  "stride": 92.0,
   "swing": 0.8,
   "knee_bend": 1.2,
   "knee_base": 0.15,
   "hip_bounce": 1.4,
   "chest_lean": 0.16,
   "threshold": 0.08,
-  "duty": 0.3,
+  "duty": 0.28,
   "lift": 6.0,
   "reach": 1.0,
   "bounce": 1.2,
   "rise": 0.6,
-  "stride_exp": 1.0,
+  "stride_exp": 0.5,
   "stride_floor": 0.4,
   "level": 1.0,
   "bob_slow": 0.5,
-  "flight_from": 0.45,
-  "flight_full": 0.85,
+  "flight_from": 0.35,
+  "flight_full": 0.7,
   "swing_keys": {
    "t": [0.0, 0.25, 0.45, 0.65, 0.82, 0.92, 1.0],
    "x": [-1.0, -0.9, -0.5, -0.08, 0.62, 0.98, 1.0],
    "lift": [0.0, 0.365, 0.41, 0.28, 0.1, 0.05, 0.0]
   },
-  "walk_blend": [0.52, 0.74],
+  "walk_blend": [0.46, 0.6],
   "hip_tilt": 0.2
  },
  "crouch": {

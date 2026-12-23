@@ -33,12 +33,12 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	print("%s  L=%.1f px" % [skin, absf(rig.rest(&"hip").y)])
-	print("speed  pp(px)  pp/L   f_main  hf     vel     acc    acc/th  step   rev/s  slide(L)  head_pp  hip(L)  knee°  spread(L)  lean°")
+	print("speed  pp(px)  pp/L   f_main  hf     vel     acc    acc/th  step   rev/s  slide(L)  head_pp  hip(L)  knee°  spread(L)  lean°  steps/s")
 	for speed in speeds:
 		var r := LocomotionAudit.measure(rig, speed, run_speed, crouch, kneel)
-		print("%5.0f  %6.2f  %5.3f  %6.2f  %5.3f  %6.1f  %6.0f  %5.2f  %5.2f  %5.2f  %6.3f    %5.2f    %4.2f   %5.1f  %4.2f       %5.1f" % [
+		print("%5.0f  %6.2f  %5.3f  %6.2f  %5.3f  %6.1f  %6.0f  %5.2f  %5.2f  %5.2f  %6.3f    %5.2f    %4.2f   %5.1f  %4.2f       %5.1f  %5.2f" % [
 			speed, r["pp"], r["pp_l"], r["f_main"], r["hf"], r["peak_vel"], r["peak_acc"], r["acc_ratio"], r["frame_step"],
-			r["reversals_per_second"], r["slide_l"], r["head_pp"], r["hip_height_l"], r["stance_knee"], r["foot_spread_l"], r["back_lean"]])
+			r["reversals_per_second"], r["slide_l"], r["head_pp"], r["hip_height_l"], r["stance_knee"], r["foot_spread_l"], r["back_lean"], r["step_rate"]])
 	if crouch:
 		var handoff := LocomotionAudit.crouch_handoff(rig, 60.0, run_speed, kneel)
 		print("crouch start/stop at 60 px/s: step %.2f px  jerk %.2f px  bump %.2f px" % [handoff["step"], handoff["jerk"], handoff["bump"]])

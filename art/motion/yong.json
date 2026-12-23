@@ -16,7 +16,9 @@
   "sway_speed": 0.9
  },
  "move": {
-  "stride": 34.992,
+  "walk_blend": [0.62, 0.88],
+  "stride_exp": 0.5,
+  "stride": 86.0,
   "swing": 0.4306,
   "knee_bend": 0.616,
   "knee_base": 0.15,
@@ -119,7 +121,7 @@
   "rest_height": 4
  },
  "npc": {
-    "body": {"hands": {"sit": {"front": {"at": 0.75, "up": 0.33}, "back": {"at": 0.9, "up": 0.32}}, "stand": {"front": {"height": 0.1, "out": 0.28, "tilt": 0.6}, "back": {"height": 0.13, "out": 0.32, "tilt": 0.6}}}, "feet": {"sit": [1.1, 0.7]}},
+    "body": {"walk": {"stride": 1.55}, "hands": {"sit": {"front": {"at": 0.75, "up": 0.33}, "back": {"at": 0.9, "up": 0.32}}, "stand": {"front": {"height": 0.1, "out": 0.28, "tilt": 0.6}, "back": {"height": 0.13, "out": 0.32, "tilt": 0.6}}}, "feet": {"sit": [1.1, 0.7]}},
     "sit": {"chest": 0.1},
   "stand": {},
   "talk_speed": 1.0,

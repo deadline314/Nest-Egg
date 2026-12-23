@@ -16,6 +16,7 @@
   "sway_speed": 0.9
  },
  "move": {
+  "walk_blend": [0.62, 0.88],
   "stride": 56.0,
   "swing": 0.5,
   "knee_bend": 1.3,
@@ -28,7 +29,7 @@
   "level": 1.0,
   "bob_slow": 0.8,
   "level_from": 0.6,
-  "stride_exp": 1.0,
+  "stride_exp": 0.5,
   "stride_floor": 0.6
  },
  "crouch": {

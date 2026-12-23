@@ -155,9 +155,15 @@ const RUN_OVERLAY_BLEND := 8.0
 const FLIGHT_FROM := 0.7
 const FLIGHT_FULL := 1.0
 const WALK_DUTY := 0.55
-const SLOW_DUTY := 0.62
-const SLOW_STRIDE := 0.92  # 步子比過場的人小一點，身體起伏才小
+## 遊戲裡走得快、步子大：腳跟著地的角度大一點、後腳早一點踮起來，腳踝墊高了骨盆就不用沉下去，支撐腿接近打直（NE-615）。
+const SLOW_TUNE := {"duty": 0.56, "front": 0.42, "heel": -0.45, "toe_off": 0.8, "rise_from": 0.32, "reach": 0.995, "bob": 0.6}
+const SLOW_STRIDE := 1.1  # 遊戲裡走得比過場快，步子也大一點，不靠加快換腳（NE-615）
 const SLOW_BLEND_SPEED := 8.0  # 走路與小跑每秒換過幾成
+## 每秒最多換幾步（NE-615）：走路、全速跑。資料的步子太小時把步子放大，不讓腳碎踏。
+const MAX_WALK_STEPS := 2.35
+const MAX_RUN_STEPS := 3.4
+## 一隻腳踩在地上時最多從身下滑過多長（腿長的倍數）：慢慢走、跑、腳掌會滾動的走路。步子再大就靠騰空，腳不拖地、骨盆不用壓低。
+const STANCE_TRAVEL := Vector3(1.16, 0.92, 1.42)
 ## 揮刀時骨盆與肩膀的轉動（動作資料的 yaw_hip、yaw_chest，弧度，正＝近的一側往前）：側面看就是兩邊的髖與肩前後錯開這麼多（像素）。
 const YAW_DEPTH := Vector2(2.2, 4.1)
 const YAW_JOINTS: Array[Array] = [[&"leg_front_upper", &"leg_back_upper"], [&"arm_front_upper", &"arm_back_upper"]]
@@ -323,6 +329,7 @@ func _init(rig: CharacterRig) -> void:
 	if ((_motion["move"] as Dictionary)["walk_blend"] as Array).size() == 2 and not _has_own_walk():
 		_slow = WalkCycle.new()
 		_slow.setup(rig.skin_id)
+		_slow.tune.merge(SLOW_TUNE, true)
 	_crouch_feet = ((_motion["crouch"] as Dictionary)["feet"] as Array).duplicate()
 	for bone_name in rig.bone_order():
 		_angles[bone_name] = HAND_FOLLOWS_FOREARM if bone_name in [&"hand_front", &"hand_back"] else 0.0
@@ -555,7 +562,7 @@ func update(delta: float, input: RigInput) -> void:
 	_gait_level = false
 	_idle_on = false
 	var target := _body_pose(delta, input, local_velocity, look_angle)
-	if not _gait_on or input.crouching:
+	if input.crouching or not _gait_on and _gait_w <= 0.0:  # 停步時腳還在收，步態不能先換掉，不然鞋底會陷進地面
 		_slow_w = move_toward(_slow_w, 0.0, SLOW_BLEND_SPEED * delta)
 	if not _gait_on:
 		_stance_known = false  # 重新起跑時第一次著地不算「剛著地」，避免用舊狀態誤判
@@ -670,7 +677,8 @@ func foot_contact_depth(foot: StringName) -> float:
 	if not _global_pos.has(foot):
 		return -INF
 	if _dash_sole.is_empty():
-		return _global_pos[foot].y - _ground_y
+		# 走路時腳跟會抬起來、腳尖還踩著：量鞋底最低的地方，不是腳踝
+		return _global_pos[foot].y - _ground_y + (_slow.sole_drop(_global_angle[foot], _leg_length, -_ground_y) if _slow != null and _slow_w > 0.0 else 0.0)
 	return _global_pos[foot].y + _painted_sole_offset(_global_angle[foot]) - _dash_floor
 
 
@@ -765,9 +773,11 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 			stride *= clampf(pow(minf(speed_ratio, 1.0), stride_exp), float(move["stride_floor"]), 1.0)
 		if _slow != null:
 			var span: Array = move["walk_blend"]
-			_slow_w = move_toward(_slow_w, 1.0 - smoothstep(float(span[0]), float(span[1]), speed_ratio), SLOW_BLEND_SPEED * delta)
+			var too_fast := smoothstep(1.0, 1.25, absf(v.x) / (float(_slow.tune["max_speed"]) * _leg_length))  # 腿走不了這麼快就一定是跑
+			_slow_w = move_toward(_slow_w, 1.0 - maxf(too_fast, smoothstep(float(span[0]), float(span[1]), speed_ratio)), SLOW_BLEND_SPEED * delta)
 			stride = lerpf(stride, _slow.stride(v.x, _leg_length) * SLOW_STRIDE, _slow_w)
-			_slow_stride = stride
+		stride = _fit_stride(maxf(stride, 2.0 * absf(v.x) / lerpf(MAX_WALK_STEPS, MAX_RUN_STEPS, smoothstep(0.55, 0.95, speed_ratio))), v.x)
+		_slow_stride = stride
 		_phase += v.x * TAU / stride * delta
 		if grounded:
 			# 落腳：腳踩在地上時隨身體往後移（不滑），再抬起前擺；步伐幅度由資料的 stride 與踩地比例算出。
@@ -775,12 +785,14 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 			# 資料 move.flight_from／flight_full 可以讓騰空提早開始與提早到位（NE-481：凜的小跑段不再用走路的踩地比例把骨盆壓低）；預設等於 FLIGHT_FROM／FLIGHT_FULL。
 			var flight_full := clampf(float(move["flight_full"]), 0.1, FLIGHT_FULL)
 			var flight := smoothstep(minf(float(move["flight_from"]), flight_full - 0.05), flight_full, speed_ratio)
-			_gait_duty = clampf(lerpf(maxf(WALK_DUTY, float(move["duty"])), float(move["duty"]), flight), 0.3, 0.8)
+			_gait_duty = clampf(lerpf(maxf(WALK_DUTY, float(move["duty"])), float(move["duty"]), flight), 0.25, 0.8)
+			_gait_duty = lerpf(_gait_duty, float(SLOW_TUNE["duty"]), _slow_w)
+			var travel := lerpf(lerpf(STANCE_TRAVEL.x, STANCE_TRAVEL.y, smoothstep(0.4, 0.6, speed_ratio)), STANCE_TRAVEL.z, _slow_w)
+			_gait_duty = _fit_duty(maxf(0.25, minf(_gait_duty, travel * _leg_length / stride)), v.x)
 			if _slow_w > 0.0:
-				_gait_duty = lerpf(_gait_duty, SLOW_DUTY, _slow_w)
 				_slow.tune["duty"] = _gait_duty  # 兩種步態同一格著地、同一格離地，混在一起腳才不滑
 			_gait_amp = minf(stride * _gait_duty * 0.5, _leg_length * 0.75)
-			_gait_lift = float(move["lift"]) * (0.5 + 0.5 * minf(speed_ratio, 1.0))
+			_gait_lift = float(move["lift"]) * (0.5 + 0.5 * minf(speed_ratio, 1.0)) * clampf(stride / float(move["stride"]), 1.0, 1.5)  # 步子被放大時腳也抬高一點，才不會貼地掃過去
 			_gait_reach = clampf(float(move["reach"]), 0.7, 1.0)
 			_gait_speed_ratio = speed_ratio
 			_cycle = fposmod(_phase / TAU, 1.0)
@@ -1696,6 +1708,20 @@ func _kneel_speed() -> float:
 ## 移動多快才算走路（最高速度的比例）。
 func _walk_threshold(from_data: float) -> float:
 	return from_data
+
+
+## 跑步的步子要不要再調整（過場的人要跟自己的走路接得上）。
+func _fit_stride(stride: float, _speed_x: float) -> float:
+	return stride
+
+
+func _fit_duty(duty: float, _speed_x: float) -> float:
+	return duty
+
+
+## 跑步騰空：兩隻腳都在往前擺，本來就沒有腳踩地（停步收腳的那幾格也算）。
+func in_flight() -> bool:
+	return _gait_w > 0.0 and _has_grounded_gait() and not _was_stance[0] and not _was_stance[1]
 
 
 ## 子類別自己有走路步態（過場的人）就不用這裡的。

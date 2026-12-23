@@ -8,14 +8,14 @@ extends RefCounted
 const DEFAULTS := {"stride": 1.6, "speed_at": 1.55, "stride_exp": 0.5, "stride_range": [0.7, 2.1], "max_speed": 2.9,
 	"duty": 0.62, "front": 0.46, "reach": 0.985, "lift": 0.05, "heel": -0.3, "toe_off": 0.6,
 	"flat_from": 0.1, "rise_from": 0.42, "ball": 0.22, "pelvis": 0.035, "shoulder": 0.05, "lean": 0.03, "arm": 0.3, "elbow": 0.22,
-	"nod": 0.03, "head_keep": 0.6, "twist": 1.0, "open": 0.6, "carry_stride": 0.2, "carry_swing": 0.07, "carry_elbow": 0.27, "carry_forward": 0.1}
+	"nod": 0.03, "head_keep": 0.6, "twist": 1.0, "open": 0.6, "carry_stride": 0.2, "carry_swing": 0.07, "carry_elbow": 0.27, "carry_forward": 0.1, "bob": 0.5}
 
-const BOB := 0.5
 const SAG_SAMPLES := 24
 const SAG_SPARE := 1.03  # 取樣之間漏掉的一點點
 
 var tune: Dictionary = {}
 var _sag_stride := -1.0
+var _sag_duty := -1.0
 var _sag_deepest := 0.0
 
 
@@ -65,8 +65,10 @@ func foot(p: float, stride_length: float, leg: float, ankle: float) -> Vector3:
 ## 身體在這個相位要下沉多少（p 是前腳的相位）：像鐘擺一樣平順地起伏，任何時候兩隻腳都搆得到地；
 ## 膝蓋一直留一點彎，身體才不會一高一低。
 func sag(p: float, stride_length: float, leg: float, ankle: float) -> float:
-	if absf(stride_length - _sag_stride) > 0.01 * leg:
+	var duty: float = tune["duty"]
+	if absf(stride_length - _sag_stride) > 0.01 * leg or absf(duty - _sag_duty) > 0.002:
 		_sag_stride = stride_length
+		_sag_duty = duty
 		_sag_deepest = 0.0
 		var reach := leg * float(tune["reach"])
 		for i in SAG_SAMPLES:  # 左右腳相同，看半個週期就夠
@@ -77,14 +79,20 @@ func sag(p: float, stride_length: float, leg: float, ankle: float) -> float:
 	return _sag_deepest * SAG_SPARE * _dip(p)
 
 
-## 腳前後張開時最低（1）、一隻腳撐在身體下面時最高（1 - BOB）。
+## 腳前後張開時最低（1）、一隻腳撐在身體下面時最高（1 - bob）。
 func _dip(p: float) -> float:
-	return 1.0 - BOB * (0.5 - 0.5 * cos(TAU * 2.0 * (p - (float(tune["duty"]) - 0.5) * 0.5)))
+	return 1.0 - float(tune["bob"]) * (0.5 - 0.5 * cos(TAU * 2.0 * (p - (float(tune["duty"]) - 0.5) * 0.5)))
 
 
 ## 腳尖踩在原地、腳跟抬起 angle（正＝腳尖下壓）時腳踝的位置：x、離地高度、腳掌角度。
 func on_toe(flat_x: float, angle: float, leg: float, ankle: float) -> Vector3:
 	return _rolled(flat_x, angle, leg, ankle)
+
+
+## 腳踝不動、腳掌轉 angle 時，鞋底最低的地方（腳尖或腳跟）比放平時低多少。
+func sole_drop(angle: float, leg: float, ankle: float) -> float:
+	var ball := float(tune["ball"]) * leg
+	return maxf(Vector2(ball, ankle).rotated(angle).y, Vector2(-0.45 * ball, ankle).rotated(angle).y) - ankle
 
 
 ## 踩著的腳放平時在髖關節前方多遠（p 在踩地段）。

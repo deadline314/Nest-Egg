@@ -16,6 +16,7 @@
     "sway_speed": 0.83
   },
   "move": {
+    "walk_blend": [0.62, 0.88],
     "stride": 74,
     "swing": 0.62,
     "knee_bend": 1.0,
@@ -26,7 +27,7 @@
     "duty": 0.3,
     "lift": 8,
     "reach": 0.995,
-    "stride_exp": 1.0,
+    "stride_exp": 0.5,
     "stride_floor": 0.6,
     "bounce": 1.2,
     "rise": 0.7,

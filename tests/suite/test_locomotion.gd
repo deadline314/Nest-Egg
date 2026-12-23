@@ -31,6 +31,7 @@ func run() -> void:
 	await _test_stride_scales_with_speed()
 	await _test_grounded_characters()
 	await _test_walking_posture()
+	await _test_step_rate()
 	await _test_protagonist_jog_control()
 	await _test_crouch_walk()
 
@@ -173,6 +174,7 @@ func _test_walking_posture() -> void:
 	check(bad.setup("stalker"), "rig builds: stalker (negative control)")
 	var animator := bad.animator as HumanoidAnimator
 	animator._motion = animator._motion.duplicate(true)  # 同一個角色共用一份，不能改到別的骨架
+	animator._slow = null  # 修正前沒有另外的走路步態
 	var move: Dictionary = animator._motion["move"]
 	move["level"] = 1.0
 	move["level_from"] = 0.0
@@ -184,6 +186,64 @@ func _test_walking_posture() -> void:
 	holder.queue_free()
 	await frames(1)
 
+
+
+## 步頻（NE-615）：任何會走的外觀，慢走與全速都不踩碎步。敵人用自己的走路速度與跑速；其他人用遊戲裡那套人物動畫慢走，再跑滿速。
+func _test_step_rate() -> void:
+	var speeds := GaitLimits.walk_speeds()
+	var checked := 0
+	for file in DirAccess.get_files_at("res://art/motion"):
+		if not file.ends_with(".json"):
+			continue
+		var skin := file.get_basename()
+		var fighter: bool = speeds.has(skin) or skin == SKIN
+		var holder := Node2D.new()
+		runner.add_child(holder)
+		var rig := CharacterRig.new()
+		holder.add_child(rig)
+		if not rig.setup(skin, "" if fighter else "npc"):
+			holder.queue_free()
+			continue
+		checked += 1
+		var pace: Array = GaitLimits.pace_for(skin, speeds)
+		var stroll := float(pace[0]) if fighter else GaitLimits.STROLL * rig.animator._leg_length
+		var walk := float(LocomotionAudit.measure(rig, stroll, float(pace[1]))["step_rate"])
+		var run := float(LocomotionAudit.measure(rig, float(pace[1]), float(pace[1]))["step_rate"])
+		check(walk > 0.5 and walk <= GaitLimits.MAX_WALK_STEP_RATE, "%s walks at %.0f px/s with %.2f steps a second (limit %.1f)" % [skin, stroll, walk, GaitLimits.MAX_WALK_STEP_RATE])
+		check(run > 0.5 and run <= GaitLimits.MAX_RUN_STEP_RATE, "%s runs at %.0f px/s with %.2f steps a second (limit %.1f)" % [skin, pace[1], run, GaitLimits.MAX_RUN_STEP_RATE])
+		holder.queue_free()
+		await frames(1)
+	check(checked >= 30, "every character with motion data had its steps counted (%d)" % checked)
+	# 資料寫得太小步（修正前的敵人）也不會踩成碎步；凜慢走時左右兩步一樣久、一直有一隻腳在地上。
+	var tiny := _make()
+	tiny.animator._motion = tiny.animator._motion.duplicate(true)  # 同一個角色共用一份，不能改到別的骨架
+	(tiny.animator._motion["move"] as Dictionary)["stride"] = 20.0
+	check(float(LocomotionAudit.measure(tiny, RUN_SPEED, RUN_SPEED)["step_rate"]) <= GaitLimits.MAX_RUN_STEP_RATE, "a stride that is far too small in the data is widened instead of pattering")
+	_free(tiny)
+	var rig := _make()
+	var input := RigInput.new()
+	input.facing = 1
+	input.on_floor = true
+	input.run_speed = RUN_SPEED
+	input.velocity = Vector2(56.0, 0.0)
+	var landed: Array[int] = []
+	var airborne := 0
+	for i in 420:
+		var before: Array = rig.animator._was_stance.duplicate()
+		rig.animate(LocomotionAudit.DT, input)
+		if i < 90:
+			continue
+		var now: Array = rig.animator._was_stance
+		airborne += int(not now[0] and not now[1])
+		if now[0] and not before[0] or now[1] and not before[1]:
+			landed.append(i)
+	var gaps: Array[int] = []
+	for i in range(1, landed.size()):
+		gaps.append(landed[i] - landed[i - 1])
+	check(gaps.size() >= 8 and gaps.max() - gaps.min() <= 1, "both feet take the same time per step at a slow walk (%d to %d frames)" % [gaps.min(), gaps.max()])
+	check(airborne == 0, "a slow walk always has a foot on the ground")
+	_free(rig)
+	await frames(1)
 
 
 ## 主角（NE-481）：慢走不低於她自己的持槍站姿；90～120 的小跑骨盆不低於滿速跑。
@@ -198,15 +258,14 @@ func _protagonist_problems(rig: CharacterRig) -> PackedStringArray:
 	return GaitLimits.protagonist_problems(stance, walks, jogs)
 
 
-## 負控制（NE-481）：凜改回修正前的騰空時機（小跑段仍用走路的踩地比例），小跑段的檢查要擋下來。
+## 負控制（NE-481）：凜跑步時腿伸不直、骨盆整個壓低，小跑段的檢查要擋下來。
 func _test_protagonist_jog_control() -> void:
 	var rig := _make()
 	var animator := rig.animator as HumanoidAnimator
 	animator._motion = animator._motion.duplicate(true)  # 同一個角色共用一份，不能改到別的骨架
 	var move: Dictionary = animator._motion["move"]
-	move["flight_from"] = 0.7
-	move["flight_full"] = 1.0
-	check(not _protagonist_problems(rig).is_empty(), "the old sagging jog is rejected")
+	move["reach"] = 0.9
+	check(not _protagonist_problems(rig).is_empty(), "a sagging jog is rejected")
 	_free(rig)
 	await frames(1)
 

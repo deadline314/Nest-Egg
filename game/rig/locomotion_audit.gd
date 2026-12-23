@@ -31,6 +31,7 @@ const SMOOTH_FRAMES := 5
 ##   stance_knee   支撐中段（踩地的腳在骨盆正下方附近）膝蓋彎曲的最大角度（度；走約 15–25、跑約 40）
 ##   foot_spread_l 一個週期裡兩腳前後分開的最大距離（以 L 計；太小就是併腳碎步）
 ##   back_lean     上身往後仰的最大角度（度，胸口到頭相對垂直線；負值是前傾）
+##   step_rate  每秒換幾步（由步態的相位算，沒有上下起伏也量得到）
 ##   samples    取樣格數
 ## crouch 為真時量蹲走（NE-534）；kneel 為真時停下來是單膝跪（持槍），和遊戲的輸入一致。
 static func measure(rig: CharacterRig, speed: float, run_speed: float, crouch := false, kneel := false) -> Dictionary:
@@ -62,6 +63,7 @@ static func measure(rig: CharacterRig, speed: float, run_speed: float, crouch :=
 	var back_lean := -INF
 	var chains: Array = [[&"leg_front_upper", &"leg_front_lower", &"foot_front"], [&"leg_back_upper", &"leg_back_lower", &"foot_back"]]
 	var count := int(SECONDS / DT)
+	var phase := animator._phase
 	for i in count:
 		rig.animate(DT, input)
 		body_x += speed * DT
@@ -101,6 +103,7 @@ static func measure(rig: CharacterRig, speed: float, run_speed: float, crouch :=
 	var result := _analyse(hips, speed)
 	result["leg"] = leg
 	result["pp_l"] = float(result["pp"]) / maxf(0.001, leg)
+	result["step_rate"] = absf(animator._phase - phase) / PI / SECONDS
 	result["slide"] = slide
 	result["slide_l"] = slide / maxf(0.001, leg)
 	result["samples"] = hips.size()
