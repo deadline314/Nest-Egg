@@ -1,14 +1,12 @@
 extends Node2D
-## 淹水街道的水（ST-83）：一條會起伏的水線，前面一片蓋住腿的水身，後面一段看得到的水面。座標是舞台座標。
+## 淹水的水面（ST-83 的淹水街道、BG-141 的倉庫水坑）：一條會起伏的水線，前面一片蓋住腿的水身，後面一段看得到的水面。座標是放它的那一層的座標。
 ## 湧浪是一個往右推的浪頭。形狀在這裡算（人和漂著的東西要跟著它），厚薄、白沫、水花與倒影在 flood_water.gdshader，
 ## 後面那段水面在 flood_surface.gdshader；飛起來的水珠是少少幾顆、同一張貼圖，一次送出去。
 
-const BODY_SHADER := preload("res://game/cutscene/play/flood_water.gdshader")
-const SURFACE_SHADER := preload("res://game/cutscene/play/flood_surface.gdshader")
+const BODY_SHADER := preload("res://game/level/environment/flood_water.gdshader")
+const PLAIN_SHADER := preload("res://game/level/environment/flood_water_plain.gdshader")
+const SURFACE_SHADER := preload("res://game/level/environment/flood_surface.gdshader")
 const STEP := 6.0
-const BODY := 170.0          ## 水身往下畫多深（到畫面外）
-const ABOVE := 52.0          ## 水線上面留多高給白沫和水花
-const SURFACE := 13.0        ## 看得到的水面有多寬：從牆腳到水線
 const CREST_WIDTH := 46.0
 const CREST_HEIGHT := 32.0
 const FOAM := Color(0.84, 0.93, 0.96)
@@ -25,6 +23,14 @@ var crest_power := 1.0
 ## 站在水裡的人；四周有多亮（停電後白沫也暗）。
 var body_x := 0.0
 var daylight := 1.0
+## 水身往下畫多深（預設到畫面外）；有底的水坑寫 floor_y，不會畫到底下。
+var body := 170.0
+var floor_y := INF
+## 水線上面留多高給白沫和水花；看得到的水面有多寬（從牆腳到水線）；平常起伏多大；看得進去多深（倍）。
+var above := 52.0
+var surface := 13.0
+var swell := 1.0
+var sight := 1.0
 
 var _time := 0.0
 var _burst := 0.0
@@ -54,7 +60,8 @@ func setup(behind: Node2D, before: Node2D) -> void:
 	_speeds.resize(DROPS)
 	_lives.resize(DROPS)
 	_material = ShaderMaterial.new()
-	_material.shader = BODY_SHADER
+	set_plain(false)
+	_material.set_shader_parameter(&"sight", sight)
 	_surface = ShaderMaterial.new()
 	_surface.shader = SURFACE_SHADER
 	_back = Node2D.new()
@@ -70,6 +77,11 @@ func setup(behind: Node2D, before: Node2D) -> void:
 	_front.add_child(_air)
 
 
+## 低階顯示卡用的簡化版：不讀畫面。
+func set_plain(on: bool) -> void:
+	_material.shader = PLAIN_SHADER if on else BODY_SHADER
+
+
 func close() -> void:
 	for node: Node2D in [_back, _front]:
 		if is_instance_valid(node):
@@ -77,8 +89,8 @@ func close() -> void:
 
 
 func surface_at(x: float) -> float:
-	var swell := 0.35 if _calm else 1.0
-	var y := line_y + (sin(x * 0.021 + _time * 1.5) * 2.0 + sin(x * 0.053 - _time * 2.3) * 1.1) * swell
+	var move := swell * (0.35 if _calm else 1.0)
+	var y := line_y + (sin(x * 0.021 + _time * 1.5) * 2.0 + sin(x * 0.053 - _time * 2.3) * 1.1) * move
 	return y - crest_at(x)
 
 
@@ -139,7 +151,9 @@ func advance(delta: float, pixels_to_uv: float) -> void:
 
 
 func _shape() -> void:
-	var count := ceili((view.y - view.x) / STEP) + 1
+	var spans := ceili((view.y - view.x) / STEP)
+	var step := (view.y - view.x) / spans   # 剛好收在右緣
+	var count := spans + 1
 	if _body.size() != count * 2:
 		for points: PackedVector2Array in [_body, _uvs, _far, _far_uvs]:
 			points.resize(count * 2)
@@ -148,14 +162,15 @@ func _shape() -> void:
 			var at := i * 2
 			_strip.append_array([at, at + 1, at + 2, at + 2, at + 1, at + 3])
 	for i in count:
-		var x := view.x + i * STEP
+		var x := view.x + i * step
 		var y := surface_at(x)
-		_body[i * 2] = Vector2(x, y - ABOVE)
-		_uvs[i * 2] = Vector2(x, -ABOVE)
-		_body[i * 2 + 1] = Vector2(x, y + BODY)
-		_uvs[i * 2 + 1] = Vector2(x, BODY)
+		_body[i * 2] = Vector2(x, y - above)
+		_uvs[i * 2] = Vector2(x, -above)
+		var bottom := minf(y + body, floor_y)
+		_body[i * 2 + 1] = Vector2(x, bottom)
+		_uvs[i * 2 + 1] = Vector2(x, bottom - y)
 		# 牆腳那一側起伏小一點，浪頭在遠處也矮一點
-		_far[i * 2] = Vector2(x, minf(lerpf(line_y, y, 0.55) - SURFACE, y - 3.0))
+		_far[i * 2] = Vector2(x, minf(lerpf(line_y, y, 0.55) - surface, y - 3.0))
 		_far_uvs[i * 2] = Vector2(x, 0.0)
 		_far[i * 2 + 1] = Vector2(x, y + 1.0)
 		_far_uvs[i * 2 + 1] = Vector2(x, 1.0)

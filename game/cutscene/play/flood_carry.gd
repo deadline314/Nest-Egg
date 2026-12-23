@@ -6,7 +6,7 @@ extends CutscenePlayable
 ##       surges 走到哪些 x 會來浪、dark_at 走到哪裡停電（可省略）、
 ##       text 目標、title 倒數的名稱、prompt 抓繩子的提示、sub 托起來的提示（有寫才有這一下）、steps 路上說的話（say，at＝走到哪個 x 說）。
 
-const FloodWater := preload("res://game/cutscene/play/flood_water.gd")
+const FloodWater := preload("res://game/level/environment/flood_water.gd")
 const PASSENGER := "res://art/environment/stages/flood_memory_child.png"
 ## 她在骨架上的寬度與左上角（骨架像素，面向右時）。
 const PASSENGER_WIDTH := 18.0

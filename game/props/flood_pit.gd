@@ -2,7 +2,7 @@ class_name FloodPit
 extends Node2D
 ## 水坑（第一章水位謎，以死解謎）：站上坑底的踏板，水在 rise_time 秒內漲滿，頭頂被淹過就溺斃；
 ## 踏板一被踩下，data.channel 的閘門就打開（EventBus.mechanism_toggled）。水位與閘門在死後保留（WorldState），
-## 漲滿之後水面上浮著一排貨櫃（單向平台）讓人走過坑。原點是踏板所在格的底邊中點（坑底正中），
+## 漲滿之後水面上浮著一排棧板（單向平台）讓人走過坑。原點是踏板所在格的底邊中點（坑底正中），
 ## 坑的內部由 data.size_tiles（寬×深，格）決定，地形要在這個範圍挖空。
 ##
 ## 設計成「踩下就回不了頭」：坑深比跳躍高度大，所以進了坑只剩踏板這條路；進坑前有提示牌與踏板上的提示。
@@ -15,10 +15,16 @@ const DROWN_SOURCE := &"flood"
 ## 水面畫在所有角色之上：淹過頭頂時整個角色都在水裡，不是手臂浮在水面上。
 const WATER_Z := WorldLayers.ABOVE_CHARACTERS
 const RAFT_THICKNESS := 6.0
+## 水面那一層（人走在它前面）與浮橋：兩層棧板的圖，一塊寬 RAFT_WIDTH。
+const BACK_Z := WorldLayers.TERRAIN + 1
+const RAFT_ART := "res://art/environment/props/pallet_stack.png"
+const RAFT_REGION := Rect2(0, 248, 457, 105)
+const RAFT_WIDTH := 44.0
 const PLATE_HINT: Dictionary[String, String] = {
 	"en": "Step on the plate to open the gate. The water will rise.",
 	"ja": "踏み板で水門が開き、水位が上がる。",
 }
+const FLOOD_WATER := preload("res://game/level/environment/flood_water.gd")
 const FLOOD_WARNING: Dictionary[String, String] = {
 	"en": "The gate opened. Water is rising.",
 	"ja": "水門が開いた。水位が上昇している。",
@@ -33,6 +39,9 @@ var _tile := 16
 ## 0＝乾，1＝漲滿。
 var _water := 0.0
 var _time := 0.0
+var _surface: FLOOD_WATER
+var _screen: VisibleOnScreenNotifier2D
+var _planks: Array[Sprite2D] = []
 var _interior := Rect2()
 var _raft: StaticBody2D
 var _raft_shape: CollisionShape2D
@@ -54,7 +63,7 @@ func _ready() -> void:
 	var size := Vector2(data.size_tiles) * float(_tile)
 	_interior = Rect2(Vector2(-size.x * 0.5, -size.y), size)
 	z_index = WATER_Z
-	LightKit.mark_emissive(self)
+	_build_water()
 	_build_plate()
 	_build_raft()
 	add_to_group(WorldState.GROUP)
@@ -87,6 +96,66 @@ func _build_plate() -> void:
 	_prompt.radius = 44.0
 	_prompt.offset = Vector2(0, -PLATE_HEIGHT - 52.0)
 	add_child(_prompt)
+
+
+## 畫面上的水：和洪水那一夜同一套水面（BG-141）；低畫質用不讀畫面的簡化版。
+func _build_water() -> void:
+	var back := Node2D.new()
+	back.z_index = BACK_Z - WATER_Z
+	add_child(back)
+	var front := Node2D.new()
+	add_child(front)
+	_surface = FLOOD_WATER.new()
+	_surface.view = Vector2(_interior.position.x, _interior.end.x)
+	_surface.floor_y = _interior.end.y
+	_surface.above = 8.0
+	_surface.surface = 5.0
+	_surface.swell = 0.55
+	_surface.sight = 3.5
+	_surface.daylight = 0.6
+	_surface.setup(back, front)
+	add_child(_surface)
+	for i in roundi(_interior.size.x / RAFT_WIDTH):
+		var plank := Sprite2D.new()
+		plank.texture = RigLibrary.optional_texture(RAFT_ART)
+		plank.region_enabled = true
+		plank.region_rect = RAFT_REGION
+		plank.centered = false
+		plank.scale = Vector2.ONE * RAFT_WIDTH / RAFT_REGION.size.x
+		plank.flip_h = i % 2 == 1
+		plank.visible = false
+		back.add_child(plank)
+		_planks.append(plank)
+	_screen = VisibleOnScreenNotifier2D.new()
+	_screen.rect = _interior.grow(16.0)
+	add_child(_screen)
+	Settings.display_changed.connect(_refresh_quality)
+	_refresh_quality()
+
+
+func _refresh_quality() -> void:
+	_surface.set_plain(LightQuality.tier() == LightQuality.Tier.LOW)
+
+
+## 水面只在看得到的時候算。
+func _process(delta: float) -> void:
+	if _water > 0.0 and _screen.is_on_screen():
+		_move_water(delta)
+
+
+func _move_water(delta: float) -> void:
+	_time += delta
+	# 漲滿時水線比浮橋的面低一點，踩在上面不會泡到腳。
+	_surface.line_y = lerpf(_interior.end.y, _interior.position.y + 4.0, _water)
+	var player := get_tree().get_first_node_in_group(&"player") as Node2D
+	_surface.body_x = player.global_position.x - global_position.x if player != null and holds(player.global_position) and not is_flooded() else -9999.0   # 遠到畫不出來
+	var view := get_viewport()
+	_surface.advance(delta, view.get_canvas_transform().get_scale().y / view.get_visible_rect().size.y)
+	for i in _planks.size():
+		var plank := _planks[i]
+		plank.visible = is_flooded()
+		plank.position = Vector2(_interior.position.x + i * RAFT_WIDTH, _interior.position.y + sin(_time * 1.6 + i * 2.1) * 0.7)
+		plank.rotation = sin(_time * 1.1 + i * 1.7) * 0.008
 
 
 func _build_raft() -> void:
@@ -148,14 +217,12 @@ func water_span() -> Vector2:
 
 
 func _physics_process(delta: float) -> void:
-	_time += delta
 	if triggered and _water < 1.0:
 		_water = minf(1.0, _water + delta / data.rise_time)
 		if _water >= 1.0:
 			_set_raft(true)
 	if _water > 0.0:
 		_check_drowning()
-		queue_redraw()
 
 
 func _check_drowning() -> void:
@@ -173,32 +240,6 @@ func _check_drowning() -> void:
 
 func _set_raft(on: bool) -> void:
 	_raft_shape.set_deferred(&"disabled", not on)
-
-
-func _draw() -> void:
-	if _water <= 0.0:
-		return
-	var top := _interior.end.y - _interior.size.y * _water
-	var body := Rect2(_interior.position.x, top, _interior.size.x, _interior.end.y - top)
-	draw_rect(body, Color(0.10, 0.36, 0.52, 0.55))
-	draw_rect(Rect2(body.position.x, body.end.y - body.size.y * 0.35, body.size.x, body.size.y * 0.35), Color(0.04, 0.16, 0.30, 0.35))
-	# 水面的波紋。
-	var points := PackedVector2Array()
-	var steps := int(_interior.size.x / 8.0)
-	for i in steps + 1:
-		var x := _interior.position.x + _interior.size.x * float(i) / float(steps)
-		points.append(Vector2(x, top + sin(_time * 3.0 + float(i) * 0.9) * 1.5))
-	draw_polyline(points, LightKit.glow(Palette.CYAN, 1.3), 1.5)
-	if is_flooded():
-		# 漂浮的貨櫃：三個一排，輕輕上下晃。
-		var count := 3
-		var width := _interior.size.x / float(count)
-		for i in count:
-			var bob := sin(_time * 1.6 + float(i) * 2.1) * 1.2
-			var rect := Rect2(_interior.position.x + float(i) * width + 3.0, top - 2.0 + bob, width - 6.0, 10.0)
-			draw_rect(rect, Color(0.36, 0.22, 0.16))
-			draw_rect(rect, Palette.TERRAIN_TOP, false, 1.0)
-			draw_line(rect.position + Vector2(0, 3.0), rect.position + Vector2(rect.size.x, 3.0), Color(0.55, 0.34, 0.22), 1.0)
 
 
 # ---------------------------------------------------------------------------
@@ -219,4 +260,3 @@ func restore_state(state: Variant) -> void:
 		_prompt.enabled = false
 		_water = 1.0
 		_set_raft(true)
-		queue_redraw()

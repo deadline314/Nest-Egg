@@ -127,7 +127,7 @@ func _test_trigger_and_drown() -> void:
 	await end_level(level)
 
 
-## 漲滿後水面上的貨櫃撐得住人：站在浮橋上，頭在水面以上，不會溺斃，也不會掉進坑裡。
+## 漲滿後水面上的棧板撐得住人：站在浮橋上，頭在水面以上，不會溺斃，也不會掉進坑裡。
 func _test_raft_holds() -> void:
 	var level := await start_level(_level_data(&"test_flood_b"))
 	var pit := _find_pit(level)
@@ -137,6 +137,16 @@ func _test_raft_holds() -> void:
 	level.player.velocity = Vector2.ZERO
 	await physics_frames(40)
 	check(not level.player.is_dead(), "the raft keeps the player above the water")
+	# 水面和洪水那一夜同一套；低階顯示卡換成不讀畫面的版本（BG-141）。
+	pit._move_water(0.016)
+	check(pit._planks.size() == 4 and pit._planks[0].visible and pit._planks[0].texture != null, "the raft is drawn as floating pallets")
+	check(pit._surface._body[1].y <= pit._interior.end.y + 0.01, "the water ends at the pit's floor")
+	var tier := Settings.get_light_quality()
+	Settings.set_light_quality(LightQuality.Tier.LOW)
+	check(not pit._surface._material.shader.code.contains("hint_screen_texture") and pit._surface._material.shader == pit._surface.PLAIN_SHADER, "a weak graphics card gets the water that never reads the screen")
+	Settings.set_light_quality(LightQuality.Tier.HIGH)
+	check(pit._surface._material.shader == pit._surface.BODY_SHADER, "the full water comes back on high quality")
+	Settings.set_light_quality(tier)
 	check(level.player.global_position.y < PIT_TOP_Y + 4.0, "the player stands on the raft at the pit's top (y=%.1f)" % level.player.global_position.y)
 	await end_level(level)
 
