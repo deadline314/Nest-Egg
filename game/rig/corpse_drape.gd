@@ -22,6 +22,11 @@ const LIMBS: Array = [
 const WHOLE_LEGS := {&"leg_front_upper": [&"leg_front_upper", &"leg_front_lower", &"foot_front"], &"leg_back_upper": [&"leg_back_upper", &"leg_back_lower", &"foot_back"]}
 const SETTLE_DEPTH := 0.7  # 衣服與身體被壓扁一點：最低的地方貼到地面下這麼多像素，旁邊薄的地方才不會留縫
 const MIN_LEVER := 0.35  # 離關節不到這一段長度的這個比例，靠轉動抬不起來：硬轉會把胸口整個翹起，改由整個身體墊高
+const PRONE_LEGS: Array[StringName] = [&"leg_front_upper", &"leg_front_lower", &"foot_front", &"leg_back_upper", &"leg_back_lower", &"foot_back"]
+const PRONE_LEAN := 0.4  # 臉朝下時整個人最多傾斜幾弧度（肚子墊高上身，腳尖在下）
+const FACE_UP_LEAN := 0.15  # 仰躺時最多傾斜幾弧度（背上的氣瓶墊高肩膀，骨盆還是落地）
+const CHEST_OPEN := 0.45  # 駝背的人上身最多打直幾弧度
+const PRONE_BEND := 0.17  # 臉朝下時大腿與骨盆最多彎幾弧度（10 度），胸口最多再往下放這麼多
 const HEAD_REACH := 0.995  # 頭連頸相對胸口最多轉幾弧度（人的脖子大約 55 度）
 const KNEES: Array[StringName] = [&"leg_front_lower", &"leg_back_lower"]
 const KNEE_BENT := 0.3  # 膝蓋彎超過這麼多弧度就算屈著
@@ -68,22 +73,69 @@ static func _is_arm(bone_name: StringName) -> bool:
 	return String(bone_name).begins_with("arm_") or String(bone_name).begins_with("hand_")
 
 
-## 骨架現在擺成躺定的姿勢，算出每根骨頭還要多轉幾弧度，各部位才剛好碰到地面。每具身體只算一次（落地前），
+## 骨架現在擺成躺定的姿勢，算出每根骨頭還要多轉幾弧度。每具身體只算一次（落地前），
 ## 之後每格照倒下的進度加上去。會改骨頭的角度，forward 重算位置；呼叫的人負責把姿勢擺回來。
-## 躺在骨盆貼著的高度上，其他部位依序轉過去。有些凸起就長在關節上（肚子、掛在腰上的箱子），轉不開：
-## 第一輪找出這種最低處，第二輪大家改躺在那個高度。手臂最後放。
+## 先傾斜整個人，再放四肢：臉朝下時肚子與腳尖撐住身體，胸、骨盆、大腿接近一直線（肚子厚的人只看各部位有沒有碰地的話，會折成跪趴）；
+## 仰躺時胸口（或背上的東西）與骨盆撐住身體。手臂最後放。
 func solve(at: Dictionary, angle: Dictionary, forward: Callable) -> void:
 	_refresh()
-	if not _outline.has(&"hip"):
+	if not _outline.has(&"hip") or not _outline.has(&"chest"):
 		return
-	for limb: Array in LIMBS:
-		if _rig.has_bone(limb[0]):
-			turns[limb[0]] = -_rig.bone(limb[0]).rotation
-	_lay_on(_low(&"hip", at, angle), false, at, angle, forward)
+	for bone_name: StringName in [&"hip"] + LIMBS.map(func(limb: Array) -> StringName: return limb[0]):
+		if _rig.has_bone(bone_name):
+			turns[bone_name] = -_rig.bone(bone_name).rotation
+	var support: Array = [&"hip", &"chest"]  # 頭垂得比較低時是脖子抬起來，不是整個人墊高
+	if float(angle[&"hip"]) < 0.0:
+		_lean([&"chest"], [&"hip"], FACE_UP_LEAN, at, angle, forward)
+	else:
+		_open_chest(at, angle, forward)
+		_lay_on(_lowest_of(support, at, angle), false, at, angle, forward)  # 垂著的腿先抬到齊平，剩下的高低差才傾斜整個人
+		_lean([&"hip", &"chest"], PRONE_LEGS, PRONE_LEAN, at, angle, forward)
+		support += PRONE_LEGS
+	_lay_on(_lowest_of(support, at, angle), false, at, angle, forward)
 	_lay_on(lowest(at, angle), false, at, angle, forward)
 	_lay_on(lowest(at, angle), true, at, angle, forward)
 	for bone_name in turns:
 		turns[bone_name] += _rig.bone(bone_name).rotation
+
+
+## 駝背的人臉朝下時把上身打直，胸口與骨盆就能一起貼地。肚子太厚、打直也貼不到的人不動，免得上身往後折。
+func _open_chest(at: Dictionary, angle: Dictionary, forward: Callable) -> void:
+	var chest := _rig.bone(&"chest")
+	var before := chest.rotation
+	var turn := _turn_to(_low(&"hip", at, angle), &"chest", [&"chest"], at, angle)
+	if turn * _side >= 0.0 or absf(turn) > CHEST_OPEN:
+		return
+	chest.rotation += turn
+	forward.call()
+	if _low(&"chest", at, angle) > _low(&"hip", at, angle) + 1.0:
+		chest.rotation = before
+		forward.call()
+
+
+## 以骨盆為軸傾斜整個人，直到 front 與 back 兩組骨頭一樣低；最多 limit 弧度。
+func _lean(front: Array, back: Array, limit: float, at: Dictionary, angle: Dictionary, forward: Callable) -> void:
+	var hip := _rig.bone(&"hip")
+	var start := hip.rotation
+	var side := signf((at[&"chest"] as Vector2).x - (at[&"hip"] as Vector2).x)  # 身體往哪邊躺：往正轉是頭往下還是往上
+	var from := -limit
+	var to := limit
+	for i in 8:
+		var middle := (from + to) * 0.5
+		hip.rotation = start + middle * side
+		forward.call()
+		if _lowest_of(front, at, angle) < _lowest_of(back, at, angle):
+			from = middle
+		else:
+			to = middle
+
+
+func _lowest_of(bones: Array, at: Dictionary, angle: Dictionary) -> float:
+	var low := -INF
+	for bone_name: StringName in bones:
+		if _outline.has(bone_name):
+			low = maxf(low, _low(bone_name, at, angle))
+	return low
 
 
 func _lay_on(ground: float, arms: bool, at: Dictionary, angle: Dictionary, forward: Callable) -> void:
@@ -97,6 +149,11 @@ func _lay_on(ground: float, arms: bool, at: Dictionary, angle: Dictionary, forwa
 		var turn := _turn_to(ground, limb[0], WHOLE_LEGS[limb[0]] if face_up and bent else limb[1], at, angle)
 		if turn * _side > 0.0:  # 陷進去的一定抬起來，懸著的只放下關節轉得到的程度
 			turn = minf(absf(turn), float(limb[2])) * _side
+		if not face_up and thigh:
+			turn = clampf(turn, -PRONE_BEND - bone.rotation, PRONE_BEND - bone.rotation)
+		if not face_up and limb[0] == &"chest":  # 要不要往上打直已經先決定了，這裡只往下放；打直過的不再放
+			var lowered := bone.rotation + float(turns[&"chest"])
+			turn = clampf(turn, 0.0, PRONE_BEND - lowered) if lowered >= 0.0 else 0.0
 		if limb[0] in KNEES:
 			turn = maxf(turn, minf(0.0, KNEE_STRAIGHT - bone.rotation))
 		bone.rotation += turn

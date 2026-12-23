@@ -435,21 +435,23 @@ func _test_every_body_lies_down() -> void:
 			rig.free()
 
 
-## 躺定後頭、胸、骨盆、腳都碰到地面（NE-589）：陷下去或懸著都不超過 1 像素，骨盆被肚子或背上的箱子墊著時最多離地 3。
+## 躺定後頭、胸口或肚子、腳尖都碰到地面（NE-589）：差距不超過 1 像素，任何地方都不陷下去。肚子厚的人膝蓋可以離地，
+## 骨盆最多離地 2.5；臉朝下時大腿與骨盆接近一直線，不能為了讓每個部位都著地而折成跪趴。
 func _check_body_touches_ground(animator: HumanoidAnimator, who: String) -> void:
 	var drape := animator._drape
 	check(drape != null, "%s has body outlines" % who)
 	if drape == null:
 		return
 	check(drape.lowest(animator._global_pos, animator._global_angle) <= 1.0, "%s does not sink into the ground (%.1f px)" % [who, drape.lowest(animator._global_pos, animator._global_angle)])
-	var regions := {"head": [&"head", 1.0], "chest": [&"chest", 1.0], "hip": [&"hip", 3.0]}
+	var gap := func(bones: Array) -> float: return -drape._lowest_of(bones, animator._global_pos, animator._global_angle)
+	var regions := {"head": [[&"head"], 1.0], "chest or belly": [[&"chest", &"hip"], 1.0], "hip": [[&"hip"], 2.5], "front foot": [[&"foot_front"], 1.0], "back foot": [[&"foot_back"], 1.0]}
 	for region: String in regions:
-		var gap := -drape._low(regions[region][0], animator._global_pos, animator._global_angle)
-		check(gap <= float(regions[region][1]), "%s rests the %s on the ground (%.1f px up)" % [who, region, gap])
-	for leg: String in ["leg_front_lower", "leg_back_lower"]:
-		var foot := StringName(leg.replace("leg_", "foot_").trim_suffix("_lower"))
-		var gap := -maxf(drape._low(StringName(leg), animator._global_pos, animator._global_angle), drape._low(foot, animator._global_pos, animator._global_angle))
-		check(gap <= 1.0, "%s rests the %s on the ground (%.1f px up)" % [who, leg, gap])
+		var up: float = gap.call(regions[region][0])
+		check(up <= float(regions[region][1]), "%s rests the %s on the ground (%.1f px up)" % [who, region, up])
+	if float(animator._global_angle[&"hip"]) > 0.0:
+		for thigh: StringName in [&"leg_front_upper", &"leg_back_upper"]:
+			var bend := absf(rad_to_deg(animator._rig.bone(thigh).rotation))
+			check(bend <= 10.0, "%s lies face down with a straight hip (%s bends %.0f degrees)" % [who, thigh, bend])
 
 
 ## 輪廓資料要跟零件圖對得上：重切過零件圖卻沒重算輪廓時，這裡會說是哪一張。

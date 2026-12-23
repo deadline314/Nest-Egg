@@ -825,6 +825,72 @@
           "armor_chest"
         ]
       }
+    ],
+    "claim": [
+      {
+        "part": "arm_lower",
+        "stage": "P",
+        "note": "bare-forearm",
+        "ignore": [
+          "armor_forearm",
+          "hand",
+          "pelvis",
+          "torso",
+          "armor_chest",
+          "leg_upper",
+          "armor_shoulder"
+        ],
+        "poly": [
+          [
+            320,
+            398
+          ],
+          [
+            375,
+            398
+          ],
+          [
+            378,
+            425
+          ],
+          [
+            385,
+            453
+          ],
+          [
+            388,
+            530
+          ],
+          [
+            397,
+            571
+          ],
+          [
+            390,
+            575
+          ],
+          [
+            359,
+            575
+          ],
+          [
+            355,
+            570
+          ],
+          [
+            347,
+            521
+          ],
+          [
+            336,
+            485
+          ],
+          [
+            322,
+            439
+          ]
+        ]
+      }
     ]
   },
   "stages": [
