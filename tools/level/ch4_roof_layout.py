@@ -49,7 +49,7 @@ def build_ward_bay(kit, ground):
     area.prop("nursing_ward__ward_bed", 13)
     area.prop("nursing_ward__bed_curtain", 11)
     area.prop("nursing_ward__lamp_bedside_cabinet", 18)
-    area.prop("nursing_ward__bedside_radio", 18, y=17, dy=-1, support="prop",
+    area.prop("nursing_ward__bedside_radio", 18, y=17, dx=4, dy=11, support="prop", support_dy=12,
               support_id="nursing_ward__lamp_bedside_cabinet", support_x=18)
     area.prop("nursing_ward__visitor_chair", 24)
     area.features = {"landmark": "隔簾旁能錄留言的床頭收音機。"}

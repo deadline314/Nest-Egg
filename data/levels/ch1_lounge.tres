@@ -26,7 +26,7 @@ target_level = "res://data/levels/ch1_handoff.tres"
 target_portal = &"handoff_lounge"
 prompt = "{interact} 回館外交接櫃"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Return to the handover locker", "ja": "{interact} 引き渡しロッカーへ戻る"})
-width = 24
+width = 32
 height = 72
 style = "door"
 

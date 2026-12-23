@@ -7,5 +7,5 @@ script = ExtResource("1_prop")
 id = &"nursing_ward__visitor_chair"
 display_name = "探訪椅與探訪袋"
 texture = "res://art/environment/scene_props/nursing_ward/nursing_ward__visitor_chair.png"
-size = Vector2(11.5, 21)
+size = Vector2(19.7, 36)
 category = &"scene"

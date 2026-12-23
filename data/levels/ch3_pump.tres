@@ -39,6 +39,8 @@ locked_text = "外梯要從廣場控制箱旁放下。"
 localized_locked_text = Dictionary[String, String]({"en": "Lower the ladder from the plaza control box.", "ja": "はしごは広場の操作盤のそばから下ろす。"})
 prompt = "{interact} 走外梯回廣場貨梯"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Take the outside ladder back to the plaza", "ja": "{interact} 外はしごで広場の貨物リフトへ戻る"})
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]
@@ -51,8 +53,8 @@ locked_text = "先把水排掉，讓貨梯接通。"
 localized_locked_text = Dictionary[String, String]({"en": "Drain the water and restore the freight lift first.", "ja": "先に排水して貨物リフトをつなぐ。"})
 prompt = "{interact} 爬維修豎井到夾層"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Climb the service shaft to the mezzanine", "ja": "{interact} 保守用の縦坑を上って中二階へ"})
-width = 24
-height = 44
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_3"]

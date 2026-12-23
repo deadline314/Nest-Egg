@@ -31,8 +31,8 @@ locked_text = "器材還沒試完，試完再找老K。"
 localized_locked_text = Dictionary[String, String]({"en": "You haven't finished testing the gear. Find Old K when you're done.", "ja": "道具の試しがまだ終わっていない。終わったら老Kのところへ。"})
 prompt = "{interact} 回店裡吃晚飯"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Go back to the shop for supper", "ja": "{interact} 店に戻って夕食をとる"})
-width = 28
-height = 56
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]

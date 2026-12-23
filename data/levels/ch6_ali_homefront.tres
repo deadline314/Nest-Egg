@@ -14,8 +14,8 @@ target_level = "res://data/levels/ch6_rain_chase_alley.tres"
 target_portal = &"rain_public_porch"
 prompt = "{interact} 回市集外街"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Return to the side street", "ja": "{interact} 市場の外通りへ戻る"})
-width = 30
-height = 63
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]
@@ -28,8 +28,8 @@ locked_text = "先在亮處確認阿梨的回覆。"
 localized_locked_text = Dictionary[String, String]({"en": "Confirm Pear's reply at the lit porch first.", "ja": "まず明るい玄関先で梨の返事を確認する。"})
 prompt = "{interact} 從後門回市集路口"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Take the rear door to the market corner", "ja": "{interact} 裏口から市場の角へ"})
-width = 30
-height = 63
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]

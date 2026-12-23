@@ -99,11 +99,14 @@
     {"id": "pawnshop_kitchen__water_urn", "x": 83, "ground": true},
     {"id": "pawnshop_kitchen__dining_table", "x": 90, "ground": true},
     {"id": "pawnshop_kitchen__lunch_left_for_today", "x": 91, "dy": -24.7, "ground": true, "support": "prop", "support_id": "pawnshop_kitchen__dining_table", "support_x": 90, "dx": 4, "support_dy": 8.4},
-    {"id": "pawnshop_kitchen__hanging_pans", "x": 94, "y": 13, "support": "wall"},
+    {"id": "pawnshop_kitchen__hanging_pans", "x": 94, "y": 15, "support": "wall"},
     {"id": "pawnshop_kitchen__paper_shade_lamp", "x": 88, "y": 11, "support": "ceiling", "ceiling_row": 10},
+    {"id": "common__soot", "x": 97, "y": 17, "dy": 13, "dx": 4, "support": "wall"},
     {"id": "pawnshop_kitchen__kettle_stove", "x": 98, "ground": true},
     {"id": "pawnshop_kitchen__old_fridge", "x": 102, "ground": true},
-    {"id": "pawnshop_kitchen__tear_off_calendar", "x": 100, "y": 14, "support": "wall"}
+    {"id": "pawnshop_kitchen__tear_off_calendar", "x": 100, "y": 16, "support": "wall"},
+    {"id": "pawnshop_kitchen__bowl_shelf", "x": 83, "y": 15, "dx": -10, "dy": 8, "support": "wall"},
+    {"id": "pawnshop_kitchen__scallion_window", "x": 90, "y": 16, "dx": 14, "support": "wall"}
   ],
   "ground_section": [{"style": "masonry", "start": 14, "min_level": 0.26, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.4, "from": 0, "to": 34}, {"style": "interior", "start": 14, "min_level": 0.22, "fade_depth": 260, "fade": 0.5, "from": 34, "to": 112, "lip_shadow": 0.85}],
   "lamp_fixtures": {"3,14": "bulkhead_wall", "29,15": "bulkhead_wall"}

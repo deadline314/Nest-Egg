@@ -22,8 +22,8 @@ target_level = "res://data/levels/ch6_harbor_plaza.tres"
 target_portal = &"plaza_pawnshop"
 prompt = "{interact} 出門回港區廣場"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Head out to the harbor plaza", "ja": "{interact} 港の広場へ出る"})
-width = 30
-height = 63
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]
@@ -33,8 +33,8 @@ target_level = "res://data/levels/ch6_pawnshop_bath.tres"
 target_portal = &"bath_pawnshop"
 prompt = "{interact} 進浴室"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Go into the bathroom", "ja": "{interact} 浴室に入る"})
-width = 30
-height = 63
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]
@@ -44,8 +44,8 @@ target_level = "res://data/levels/ch5_back_alley.tres"
 target_portal = &"alley_pawnshop"
 prompt = "{interact} 前往當舖後巷"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Go to the pawnshop back alley", "ja": "{interact} 質屋の裏路地へ"})
-width = 30
-height = 63
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_3"]

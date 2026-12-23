@@ -29,7 +29,8 @@ SKIP = ("art/guides/",)
 UNIT = 18  # 讀整張：一個世界單位放大到幾像素。4K 螢幕上最近的過場大約是 20，平常玩是 6
 CLOSE = 8  # 判斷一處記號：貼圖放大幾倍
 SHEET = 1860  # 放大圖的邊長上限，再大看的時候會被縮小
-PLACES = ("data/levels", "data/cutscene", "data/story", "game", "ui", "data/environment/training_art.json")  # 圖從這些地方放進遊戲：部件寫 id，背景寫檔名
+PLACES = ("data/levels", "data/cutscene", "data/story", "game", "ui", "data/environment/training_art.json",
+          "data/environment/door_looks.json", "data/environment/prop_reactions.json", "data/environment/breakable_patches.json")  # 圖從這些地方放進遊戲：部件寫 id，背景寫檔名
 PROPS = ("data/environment/props", "data/environment/scene_props")
 
 
@@ -98,6 +99,9 @@ def placed_text(root: Path = ROOT) -> str:
     """關卡、舞台與程式的全文，加上「放進遊戲的部件用到哪些圖」：部件可以借用另一個部件的圖，只對名字會漏。"""
     files = [file for place in PLACES for file in ([root / place] if (root / place).is_file() else sorted((root / place).rglob("*")))]
     text = "\n".join(file.read_text(encoding="utf-8") for file in files if file.suffix in (".json", ".tres", ".tscn", ".gd"))
+    lamps = root / "data/environment/lamp_fixtures.json"   # 燈具寫款式不寫部件 id，光影設定也會輪流挑：有登記的款式都算用到
+    if lamps.is_file():
+        text += "\n" + "\n".join(f'"lamps__{ident}"' for ident in json.loads(lamps.read_text(encoding="utf-8"))["fixtures"])
     props = [file for place in PROPS for file in sorted((root / place).rglob("*.tres")) if f'"{file.stem}"' in text]
     return "\n".join([text] + [line for file in props for line in file.read_text(encoding="utf-8").splitlines() if "res://art/" in line])
 

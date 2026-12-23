@@ -708,11 +708,15 @@ def pawnshop_shell(a, lot=None):
     a.prop('pawnshop_kitchen__water_urn', 83)
     a.prop('pawnshop_kitchen__dining_table', 90)
     a.prop('pawnshop_kitchen__lunch_left_for_today', 91, dy=-25)
-    a.prop('pawnshop_kitchen__hanging_pans', 94, y=13)
+    a.prop('pawnshop_kitchen__hanging_pans', 94, y=15)
     a.prop('pawnshop_kitchen__paper_shade_lamp', 88, y=11)
+    a.prop('common__soot', 97, y=17, dy=13, dx=4, support='wall')
     a.prop('pawnshop_kitchen__kettle_stove', 98)
     a.prop('pawnshop_kitchen__old_fridge', 102)
-    a.prop('pawnshop_kitchen__tear_off_calendar', 100, y=14)
+    a.prop('pawnshop_kitchen__tear_off_calendar', 100, y=16)
+    # 牆上有人住的樣子（BG-140）：水缸上方是兩個人每天用的碗筷；餐桌後面的窗臺養著切剩的蔥；爐子上方的牆是多年燻黑的。
+    a.prop('pawnshop_kitchen__bowl_shelf', 83, y=15, dx=-10, dy=8, support='wall')
+    a.prop('pawnshop_kitchen__scallion_window', 90, y=16, dx=14, support='wall')
     for x in (88, 98, 106):
         a.lamp(x, 11)
     a.zone(0, 'rooftop')
@@ -1713,6 +1717,9 @@ STORY = {
 }
 
 
+DOOR_MIN = (32, 68)   # 畫出來的門：凜站著 58 像素，門要比人高一個頭、比肩寬
+
+
 def write_portal(w, p):
     """一扇門的資料（PORTALS 的一筆）；later 是某個旗標成立後改用的內容，只寫和原本不同的欄位，加上 flag。"""
     portal_script = w.ext('res://data/scripts/portal_data.gd', 'Script')
@@ -1743,10 +1750,13 @@ def write_portal(w, p):
             body.append(f'localized_prompts = Dictionary[String, String]({json.dumps(translations, ensure_ascii=False)})')
     if p.get('preview'):
         body.append(f'cinematic_preview_scene = &"{p["preview"]}"')
-    if p.get('w'):
-        body.append(f'width = {p["w"]}')
-    if p.get('h'):
-        body.append(f'height = {p["h"]}')
+    width, height = p.get('w'), p.get('h')
+    if p.get('style', 'door') == 'door':
+        width, height = max(width or 0, DOOR_MIN[0]), max(height or 0, DOOR_MIN[1])
+    if width:
+        body.append(f'width = {width}')
+    if height:
+        body.append(f'height = {height}')
     body.append(f'style = "{p.get("style", "door")}"')
     if p.get('look'):
         body.append(f'look = &"{p["look"]}"')

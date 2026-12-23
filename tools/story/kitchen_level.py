@@ -6,13 +6,17 @@
 """
 from __future__ import annotations
 
+import json
 from math import pi
+from pathlib import Path
 
 from stage_model import Stage
 from level_set import LevelSet
 
 FLOOR, SCALE = 292, 2.0
 TABLE_PROP, STOVE_PROP = "pawnshop_kitchen__dining_table", "pawnshop_kitchen__kettle_stove"
+WINDOW_PROP = "pawnshop_kitchen__scallion_window"
+ENVIRONMENT = Path(__file__).resolve().parents[2] / "data" / "environment"
 PARTS = "res://art/environment/scene_props/pawnshop_kitchen_contacts/"
 TABLE_X = 200.0
 TABLE_W, TABLE_H, TABLE_LEVEL_W = 361, 204, 58.6
@@ -73,7 +77,22 @@ class Kitchen:
                 out += [{**body, "id": "stove", "path": f"{PARTS}stove.png", "level_prop": STOVE_PROP}, {**body, "id": "stove_fire", "path": f"{PARTS}stove_fire.png", "glow": True}]
             elif name not in skip and not name.endswith("lunch_left_for_today"):   # 留飯由每一場自己的碗演
                 out.append(layer)
+                if name == WINDOW_PROP:
+                    out += self._window_rain(layer)
         return out
+
+    def _window_rain(self, layer: dict) -> list[dict]:
+        """窗上的雨：玻璃範圍和雨勢用關卡同一份資料；那一天沒下雨就不加。"""
+        weather = json.loads((ENVIRONMENT / "weather.json").read_text(encoding="utf-8"))
+        area = weather["areas"].get(self.level.plate["level"])
+        rain = {**weather["presets"][area["preset"]], **area}["rain"] if area else 0
+        if not rain:
+            return []
+        x0, y0, x1, y1 = json.loads((ENVIRONMENT / "rain_windows.json").read_text(encoding="utf-8"))["props"][WINDOW_PROP]["glass"]
+        width, height = (v * SCALE for v in self.level._size(WINDOW_PROP))
+        x, y = layer["pos"]
+        return [{"kind": "window_rain", "inside": True, "rain": rain,
+                 "windows": [[round(x + x0 * width, 2), round(y + y0 * height, 2), round((x1 - x0) * width, 2), round((y1 - y0) * height, 2)]]}]
 
     @staticmethod
     def _table(chairs: tuple[str, ...]) -> list[dict]:

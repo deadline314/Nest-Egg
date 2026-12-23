@@ -1,6 +1,7 @@
 {
  "_說明": "會畫上窗上的雨的場景擺設（BG-108，設計見 design/22-living-scenes/WEATHER.md 第 3.11 節）。鍵是擺設 id；glass 是玻璃範圍 [左, 上, 右, 下]，相對擺設圖大小的 0～1 比例（左上角是 0,0，圖左右翻轉時自動鏡像）；inside 寫 true＝從室內往外看（看得到窗外的雨與閃電、主角站在窗邊聽得到雨打窗），false＝從外面看（只有玻璃上的水）。只在天氣表上有雨的區域畫；新增窗戶擺設時看圖量出玻璃的比例填進來。霧面玻璃看不到窗外，不列。open 寫 true＝沒有玻璃的通風窗（葉片之間看得到窗外的雨與閃電，沒有水珠與水痕）。",
  "props": {
+  "pawnshop_kitchen__scallion_window": {"glass": [0.18, 0.11, 0.82, 0.85], "inside": true},
   "nursing_ward__rain_window_wide": {"glass": [0.11, 0.13, 0.89, 0.87], "inside": true},
   "factory_office__blinds_rain_window": {"glass": [0.08, 0.28, 0.88, 0.88], "inside": true},
   "ali_kitchen__window_apron": {"glass": [0.10, 0.07, 0.90, 0.90], "inside": true},

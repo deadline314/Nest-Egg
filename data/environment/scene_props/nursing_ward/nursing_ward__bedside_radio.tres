@@ -9,5 +9,5 @@ display_name = "床頭的小收音機"
 texture = "res://art/environment/scene_props/nursing_ward/nursing_ward__bedside_radio.png"
 flicker = 0.06
 has_glow = true
-size = Vector2(24.9, 18)
+size = Vector2(19.9, 14.4)
 category = &"scene"

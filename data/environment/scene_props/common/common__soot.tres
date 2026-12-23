@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"common__soot"
+display_name = "爐子上方的油煙痕"
+texture = "res://art/environment/scene_props/common/common__soot.png"
+size = Vector2(44, 62)
+category = &"scene"

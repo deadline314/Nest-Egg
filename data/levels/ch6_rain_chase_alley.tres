@@ -16,8 +16,8 @@ target_level = "res://data/levels/ch6_broadcast_outside.tres"
 target_portal = &"relay_rain"
 prompt = "{interact} 回廣播站前庭"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Return to the relay yard", "ja": "{interact} 中継所前庭に戻る"})
-width = 30
-height = 63
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]
@@ -27,8 +27,8 @@ target_level = "res://data/levels/ch6_ali_homefront.tres"
 target_portal = &"porch_public_rain"
 prompt = "{interact} 走外街到門廊"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Take the public street to the porch", "ja": "{interact} 外通りから玄関先へ"})
-width = 30
-height = 63
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]
@@ -55,8 +55,8 @@ locked_text = "後門在阿梨回覆後才開放。"
 localized_locked_text = Dictionary[String, String]({"en": "The rear door opens after Pear responds.", "ja": "梨の返事のあとで裏口が開く。"})
 prompt = "{interact} 從市集路口回門廊"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Return to the porch from the market corner", "ja": "{interact} 市場の角から玄関先へ"})
-width = 30
-height = 63
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_4"]

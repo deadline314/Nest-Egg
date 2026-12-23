@@ -14,8 +14,8 @@ target_level = "res://data/levels/ch5_harbor_street.tres"
 target_portal = &"street_back"
 prompt = "{interact} 回港區街道"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Return to Harbor Street", "ja": "{interact} 港の通りへ戻る"})
-width = 30
-height = 64
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]
@@ -28,8 +28,8 @@ locked_text = "事情還沒辦完，先不回當舖。"
 localized_locked_text = Dictionary[String, String]({"en": "There's still something left to do. The pawnshop can wait.", "ja": "まだ用が残っている。質屋に戻るのは後だ。"})
 prompt = "{interact} 回當舖"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Return to the pawnshop", "ja": "{interact} 質屋へ戻る"})
-width = 30
-height = 64
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]
@@ -39,8 +39,8 @@ target_level = "res://data/levels/ch5_pawnshop.tres"
 target_portal = &"pawnshop_back"
 prompt = "{interact} 回當舖"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Return to the pawnshop", "ja": "{interact} 質屋へ戻る"})
-width = 30
-height = 64
+width = 32
+height = 68
 style = "door"
 later_flag = &"ch5_ledger_broadcast_requested"
 later = SubResource("Resource_1")
@@ -55,8 +55,8 @@ locked_text = "先回答牆邊的聲音鎖。"
 localized_locked_text = Dictionary[String, String]({"en": "Answer the voice lock by the wall first.", "ja": "先に壁の声紋錠に答える。"})
 prompt = "{interact} 下地下室樓梯"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Go down to the basement landing", "ja": "{interact} 地下階段へ下りる"})
-width = 30
-height = 64
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_4"]

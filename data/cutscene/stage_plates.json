@@ -61,7 +61,7 @@
     216
    ],
    "path": "res://art/environment/stages/ch6_pawnshop_counter.webp",
-   "source": "640e64a2ed876737"
+   "source": "3a0865373d55fa57"
   },
   "ch6_broadcast_outside": {
    "level": "ch6_broadcast_outside",
@@ -86,7 +86,7 @@
     216
    ],
    "path": "res://art/environment/stages/ch4_pawnshop_counter.webp",
-   "source": "f65fdb5f3f3cf174"
+   "source": "87819872aef34ec2"
   },
   "ch5_pawnshop_offer": {
    "level": "ch5_pawnshop",
@@ -100,7 +100,7 @@
     216
    ],
    "path": "res://art/environment/stages/ch5_pawnshop_offer.webp",
-   "source": "c6e23e8579d0103e"
+   "source": "7293c6c0f3af8d6d"
   },
   "ch5_pawnshop_shelves": {
    "level": "ch5_pawnshop",
@@ -114,7 +114,7 @@
     252
    ],
    "path": "res://art/environment/stages/ch5_pawnshop_shelves.webp",
-   "source": "c6e23e8579d0103e"
+   "source": "7293c6c0f3af8d6d"
   },
   "ch2_pawnshop_counter": {
    "level": "ch2_pawnshop",
@@ -125,7 +125,7 @@
     216
    ],
    "path": "res://art/environment/stages/ch2_pawnshop_counter.webp",
-   "source": "e3096900a962752d"
+   "source": "14f3c271901bfd7d"
   },
   "ch1_pawnshop_shop": {
    "level": "ch1_pawnshop",
@@ -136,7 +136,7 @@
     252
    ],
    "path": "res://art/environment/stages/ch1_pawnshop_shop.webp",
-   "source": "b34732ca93248e71"
+   "source": "95bbbd46d4b847e4"
   },
   "ch1_dawn_shop": {
    "level": "ch1_pawnshop_dawn",
@@ -147,7 +147,7 @@
     252
    ],
    "path": "res://art/environment/stages/ch1_dawn_shop.webp",
-   "source": "c6a9a43eb4b1c858"
+   "source": "075ded47bfe1ec14"
   },
   "ch1_dawn_kitchen": {
    "level": "ch1_pawnshop_dawn",
@@ -158,7 +158,7 @@
     252
    ],
    "path": "res://art/environment/stages/ch1_dawn_kitchen.webp",
-   "source": "c6a9a43eb4b1c858",
+   "source": "075ded47bfe1ec14",
    "acted": {
     "pawnshop_kitchen__lunch_left_for_today": "每一場用自己的碗演留飯，桌上不再放托盤"
    }
@@ -172,7 +172,7 @@
     252
    ],
    "path": "res://art/environment/stages/ch3_kitchen.webp",
-   "source": "96123dc9d775344e",
+   "source": "73ad5321dc14c39e",
    "acted": {
     "pawnshop_kitchen__lunch_left_for_today": "每一場用自己的碗演留飯，桌上不再放托盤"
    }
@@ -186,7 +186,7 @@
     252
    ],
    "path": "res://art/environment/stages/ch4_kitchen.webp",
-   "source": "f65fdb5f3f3cf174",
+   "source": "87819872aef34ec2",
    "acted": {
     "pawnshop_kitchen__lunch_left_for_today": "每一場用自己的碗演留飯，桌上不再放托盤"
    }

@@ -122,6 +122,26 @@ def seep(c: Canvas, rng: random.Random) -> None:
         c.ellipse(x * w, y * h, 0.5 * u, 0.9 * u, tint((190, 208, 214), 170), 176)
 
 
+def soot(c: Canvas, rng: random.Random) -> None:
+    """Years of cooking on the wall above a stove: smoke that spreads as it rises, broken into upright streaks, thinning out to nothing."""
+    width, height = c.col.size
+    noise = np.random.default_rng(rng.randrange(1 << 30))
+    y, x = np.mgrid[0:height, 0:width]
+    x, y = x / width - 0.5, 1.0 - y / height   # y: 0 at the stove, 1 at the top
+
+    def grain(cols: int, rows: int) -> np.ndarray:
+        cells = Image.fromarray((noise.random((rows, cols)) * 255).astype(np.uint8))
+        return np.asarray(cells.resize((width, height), Image.Resampling.BICUBIC)) / 255.0
+
+    spread = 0.10 + 0.34 * np.sqrt(y)
+    edge = 1.0 - np.abs(x + 0.05 * (grain(1, 4) - 0.5)) / (spread * (0.7 + 0.5 * grain(9, 3)))
+    rise = np.clip(y / 0.12, 0, 1) * np.clip((1.0 - y) / (0.25 + 0.45 * grain(7, 1)), 0, 1)
+    dark = np.clip(edge * 1.6, 0, 1) * rise * (0.55 + 0.45 * grain(26, 5))
+    layer = Image.new("RGBA", c.col.size, (24, 17, 12, 0))
+    layer.putalpha(Image.fromarray((dark * 170).astype(np.uint8)))
+    c.col.alpha_composite(layer)
+
+
 def notice_frame(c: Canvas, rng: random.Random) -> None:
     """The duty frame of a room nobody runs: glass gone at one corner, torn corners of paper under the pins, one sheet left hanging."""
     u, w, h = c.u, c.w, c.h
@@ -190,6 +210,7 @@ PARTS = {
     "mark_screen": (mark_screen, 46, 42, "拆走螢幕留下的印子"),
     "mark_lockers": (mark_lockers, 48, 56, "搬走置物櫃留下的印子"),
     "seep": (seep, 26, 58, "接縫滲下來的水痕"),
+    "soot": (soot, 44, 62, "爐子上方的油煙痕"),
     "notice_frame": (notice_frame, 33, 27, "只剩紙角的公告框"),
     "conduit_cut": (conduit_cut, 27, 58, "拆掉機器後剩下的配線"),
     "vent_loose": (vent_loose, 30, 36, "掛著一顆螺絲的通風口"),

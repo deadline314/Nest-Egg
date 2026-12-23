@@ -51,6 +51,14 @@ class TextReviewTest(unittest.TestCase):
         self.assertTrue(in_use("art/environment/scene_props/room/room__locker.png", placed))
         self.assertFalse(in_use("art/environment/scene_props/room/room__lamp.png", placed))
 
+    def test_every_registered_lamp_counts_as_used(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "data/environment").mkdir(parents=True)
+            (root / "data/environment/lamp_fixtures.json").write_text('{"fixtures": {"tube": {}}}', encoding="utf-8")
+            with patch("text_review.PLACES", ()):
+                self.assertTrue(in_use("art/environment/scene_props/lamps/lamps__tube.png", placed_text(root)))
+
     def test_enlargement_does_not_depend_on_the_sheet(self) -> None:
         self.assertEqual(scan_scale(540, 600, 180), 3.0)
         self.assertGreaterEqual(scan_scale(2000, 1100, 100), 1.5)

@@ -288,7 +288,6 @@ def _build_pump_v1():
     a.stand(50, '☘', row=12)   # 護理員掉的識別證（ST-65，問過她才出現）
     a.prop('sluice_hall__drain_wheel', 29, y=12, dx=11, react='drain_wheel')   # 排水輪在上橋上、互動點旁（BG-44）
     a.prop('sluice_hall__release_console', 24)
-    a.prop('sluice_hall__gate_gear', 36)   # 帶動水閘的大齒輪，和右邊的液壓桿是同一套（BG-140）
     a.prop('sluice_hall__hydraulic_piston', 46)
     a.stand(64, 'Ⓚ')
     a.prop('sluice_hall__branch_panel_closed', 63, y=17, dx=13, support='wall', react='pump_branch_panel')   # 配電盤掛牆，關支路後換成打開的樣子（BG-44）

@@ -28,8 +28,8 @@ locked_text = "先核對原帳，側門那段鷺的回憶才看得到。"
 localized_locked_text = Dictionary[String, String]({"en": "Check the original ledger first. Then Egret's memory at the side door opens up.", "ja": "先に原簿を照合しよう。そうすれば通用口で鷺の記憶をたどれる。"})
 prompt = "{interact} 回到最後一個週日"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Revisit the last Sunday", "ja": "{interact} 最後の日曜日を追体験する"})
-width = 28
-height = 64
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]

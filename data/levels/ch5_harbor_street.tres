@@ -65,8 +65,8 @@ target_level = "res://data/levels/ch5_back_alley.tres"
 target_portal = &"alley_street"
 prompt = "{interact} 轉進當舖後巷"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Turn into the pawnshop back alley", "ja": "{interact} 質屋の裏路地に入る"})
-width = 30
-height = 64
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_5"]

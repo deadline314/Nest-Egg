@@ -19,6 +19,8 @@ locked_text = "先讓門禁工作架停下來。"
 localized_locked_text = Dictionary[String, String]({"en": "Stop the gate rig first.", "ja": "先に門の作業フレームを止めよう。"})
 prompt = "{interact} 走護理通道外段回夾層"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Take the outer care passage back to the mezzanine", "ja": "{interact} 外側の看護通路で中二階へ戻る"})
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]
@@ -28,6 +30,8 @@ target_level = "res://data/levels/ch3_clinic.tres"
 target_portal = &"clinic_gate"
 prompt = "{interact} 回診所櫃檯"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Return to the clinic desk", "ja": "{interact} 診療所の受付へ戻る"})
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]
@@ -41,7 +45,7 @@ localized_locked_text = Dictionary[String, String]({"en": "Stop the Gatekeeper t
 prompt = "{interact} 搭邊緣電梯上去"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Take the edge lift up", "ja": "{interact} 縁のエレベーターで上がる"})
 width = 32
-height = 56
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_3"]

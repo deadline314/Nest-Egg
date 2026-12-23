@@ -14,8 +14,8 @@ target_level = "res://data/levels/ch2_market.tres"
 target_portal = &"market_stairs"
 prompt = "{interact} 下後樓外梯"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Go down the rear stairs", "ja": "{interact} 裏棟の外階段を下りる"})
-width = 24
-height = 56
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]
@@ -25,8 +25,8 @@ target_level = "res://data/levels/ch2_market.tres"
 target_portal = &"market_roof"
 prompt = "{interact} 從後窗爬到雨棚上"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Climb out the back window onto the canopy", "ja": "{interact} 裏窓から雨よけに出る"})
-width = 24
-height = 44
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]

@@ -4,20 +4,20 @@
 [ext_resource type="Resource" path="res://data/props/suspended_crate.tres" id="2_suspended_crate"]
 [ext_resource type="Resource" path="res://data/props/credits_small.tres" id="3_credits_small"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="4_portal_data"]
-[ext_resource type="Resource" path="res://data/npcs/ch2_drying_desk.tres" id="5_ch2_drying_desk"]
-[ext_resource type="Resource" path="res://data/npcs/ch2_sc1_lever.tres" id="6_ch2_sc1_lever"]
-[ext_resource type="Resource" path="res://data/npcs/ch2_collection_book.tres" id="7_ch2_collection_book"]
-[ext_resource type="Resource" path="res://data/npcs/ch2_guard.tres" id="8_ch2_guard"]
-[ext_resource type="Resource" path="res://data/enemies/ch2_bill_thrower.tres" id="9_ch2_bill_thrower"]
-[ext_resource type="Resource" path="res://data/enemies/ch2_escort.tres" id="10_ch2_escort"]
-[ext_resource type="Resource" path="res://data/props/hiding_spot.tres" id="11_hiding_spot"]
-[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="12_lighting_zone"]
-[ext_resource type="Resource" path="res://data/lighting/market.tres" id="13_market"]
-[ext_resource type="Resource" path="res://data/lighting/hangar.tres" id="14_hangar"]
-[ext_resource type="Resource" path="res://data/environment/themes/ch2_loading.tres" id="15_ch2_loading"]
-[ext_resource type="Script" path="res://data/scripts/area_challenge_data.gd" id="16_area_challenge_data"]
-[ext_resource type="Resource" path="res://data/challenges/ch2_loading_unseen.tres" id="17_ch2_loading_unseen"]
-[ext_resource type="Resource" path="res://data/weapon_grants/ch2_shotgun.tres" id="18_ch2_shotgun"]
+[ext_resource type="Resource" path="res://data/weapon_grants/ch2_shotgun.tres" id="5_ch2_shotgun"]
+[ext_resource type="Resource" path="res://data/npcs/ch2_drying_desk.tres" id="6_ch2_drying_desk"]
+[ext_resource type="Resource" path="res://data/npcs/ch2_sc1_lever.tres" id="7_ch2_sc1_lever"]
+[ext_resource type="Resource" path="res://data/npcs/ch2_collection_book.tres" id="8_ch2_collection_book"]
+[ext_resource type="Resource" path="res://data/npcs/ch2_guard.tres" id="9_ch2_guard"]
+[ext_resource type="Resource" path="res://data/enemies/ch2_bill_thrower.tres" id="10_ch2_bill_thrower"]
+[ext_resource type="Resource" path="res://data/enemies/ch2_escort.tres" id="11_ch2_escort"]
+[ext_resource type="Resource" path="res://data/props/hiding_spot.tres" id="12_hiding_spot"]
+[ext_resource type="Script" path="res://data/scripts/lighting_zone.gd" id="13_lighting_zone"]
+[ext_resource type="Resource" path="res://data/lighting/market.tres" id="14_market"]
+[ext_resource type="Resource" path="res://data/lighting/hangar.tres" id="15_hangar"]
+[ext_resource type="Resource" path="res://data/environment/themes/ch2_loading.tres" id="16_ch2_loading"]
+[ext_resource type="Script" path="res://data/scripts/area_challenge_data.gd" id="17_area_challenge_data"]
+[ext_resource type="Resource" path="res://data/challenges/ch2_loading_unseen.tres" id="18_ch2_loading_unseen"]
 
 [sub_resource type="Resource" id="Resource_0"]
 script = ExtResource("4_portal_data")
@@ -54,8 +54,8 @@ locked_text = "先在作業桌對完三張卸貨單。"
 localized_locked_text = Dictionary[String, String]({"en": "Match the three unloading slips at the work table first.", "ja": "先に作業台で3枚の荷下ろし票を照合する。"})
 prompt = "{interact} 進北棟貨門"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Enter through the north building freight door", "ja": "{interact} 北棟の搬入扉から入る"})
-width = 28
-height = 56
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_3"]
@@ -73,16 +73,16 @@ height = 44
 style = "road"
 
 [sub_resource type="Resource" id="Resource_4"]
-script = ExtResource("12_lighting_zone")
+script = ExtResource("13_lighting_zone")
 start_tile = 0
 blend_tiles = 12
-profile = ExtResource("13_market")
+profile = ExtResource("14_market")
 
 [sub_resource type="Resource" id="Resource_5"]
-script = ExtResource("12_lighting_zone")
+script = ExtResource("13_lighting_zone")
 start_tile = 104
 blend_tiles = 6
-profile = ExtResource("14_hangar")
+profile = ExtResource("15_hangar")
 
 [resource]
 script = ExtResource("1_level_data")
@@ -97,24 +97,24 @@ legend = Dictionary[String, Resource]({
 "Ⅹ": SubResource("Resource_0"),
 "Ⅺ": SubResource("Resource_1"),
 "Ⅻ": SubResource("Resource_2"),
+"⇉": ExtResource("5_ch2_shotgun"),
 "⇤": SubResource("Resource_3"),
-"ⓓ": ExtResource("5_ch2_drying_desk"),
-"ⓙ": ExtResource("6_ch2_sc1_lever"),
-"ⓛ": ExtResource("7_ch2_collection_book"),
-"ⓧ": ExtResource("8_ch2_guard"),
-"♜": ExtResource("9_ch2_bill_thrower"),
-"♞": ExtResource("10_ch2_escort"),
-"⦀": ExtResource("11_hiding_spot"),
-"⇉": ExtResource("18_ch2_shotgun")
+"ⓓ": ExtResource("6_ch2_drying_desk"),
+"ⓙ": ExtResource("7_ch2_sc1_lever"),
+"ⓛ": ExtResource("8_ch2_collection_book"),
+"ⓧ": ExtResource("9_ch2_guard"),
+"♜": ExtResource("10_ch2_bill_thrower"),
+"♞": ExtResource("11_ch2_escort"),
+"⦀": ExtResource("12_hiding_spot")
 })
 hints = PackedStringArray()
 chapter = &"ch2_heron"
 persistent_world = true
 show_chapter_card = false
-environment = ExtResource("15_ch2_loading")
+environment = ExtResource("16_ch2_loading")
 layout_path = "res://data/levels/ch2_loading_map.json"
-lighting_zones = Array[ExtResource("12_lighting_zone")]([SubResource("Resource_4"), SubResource("Resource_5")])
+lighting_zones = Array[ExtResource("13_lighting_zone")]([SubResource("Resource_4"), SubResource("Resource_5")])
 story_triggers = PackedStringArray("ch2_s09_wire", "ch2_s09_hawker")
-challenges = Array[ExtResource("16_area_challenge_data")]([ExtResource("17_ch2_loading_unseen")])
+challenges = Array[ExtResource("17_area_challenge_data")]([ExtResource("18_ch2_loading_unseen")])
 shootable_lamps = true
 death_credit_cap = 250

@@ -35,6 +35,8 @@ target_level = "res://data/levels/ch3_pawnshop.tres"
 target_portal = &"pawn_front"
 prompt = "{interact} 回當舖"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Return to the pawnshop", "ja": "{interact} 質屋へ戻る"})
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]

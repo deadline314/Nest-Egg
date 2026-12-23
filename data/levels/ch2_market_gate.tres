@@ -63,8 +63,8 @@ locked_text = "家屬出口從帳房那一側鎖著。"
 localized_locked_text = Dictionary[String, String]({"en": "The family exit is locked from the accounts office side.", "ja": "家族用出口は帳場側から施錠されている。"})
 prompt = "{interact} 走家屬出口回帳房"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Take the family exit back to the accounts office", "ja": "{interact} 家族用出口から帳場へ戻る"})
-width = 28
-height = 56
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_4"]

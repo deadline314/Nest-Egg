@@ -11,7 +11,7 @@ and re-queueing the job, up to MAX_RETRIES times, then ComfyFailure is raised an
     the whole desktop to death. Loading the 20 GB model briefly drops free RAM to ~0.1 GB, so a dip alone is not a hang
 
 Before a server is started and before each job, generation waits while another program that keeps a model on the same graphics
-card is running (llama-server.exe): two models at once made the driver reset. It looks every 30 s, holds no lock meanwhile, and
+card is running (llama-server.exe), so the two do not occupy the card at the same time. It looks every 30 s, holds no lock meanwhile, and
 gives up with ComfyFailure after an hour.
 
 Settings come from environment variables so a batch can be tuned without editing code:

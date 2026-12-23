@@ -30,8 +30,8 @@ locked_text = "先拿到倉庫的資料盤。"
 localized_locked_text = Dictionary[String, String]({"en": "Get the warehouse data disk first.", "ja": "先に倉庫のデータディスクを手に入れる。"})
 prompt = "{interact} 走維修通道"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Take the maintenance passage", "ja": "{interact} 保守通路へ"})
-width = 24
-height = 56
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]

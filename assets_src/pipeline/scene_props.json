@@ -1428,7 +1428,7 @@
      25.5
     ]
    },
-   "height_m": 0.85,
+   "height_m": 0.98,
    "new": {
     "display_name": "候診椅排",
     "category": "scene"
@@ -4597,21 +4597,30 @@
   {
    "id": "revival_room__steel_locker",
    "scene": "revival_room",
-   "seed": 8345,
+   "seed": 5124,
    "fit": "meters",
    "texture_scale": 8,
-   "prompt": "A pale grey steel locker unit seen from the front with six narrow doors and small ventilation slots, numbered labels, one door slightly open showing a folded white towel inside, a coin-return slot lock, scratches and small dents, a thin teal stripe, proportions about three wide to five tall.",
+   "prompt": "A row of four narrow dented steel lockers as a perfectly flat front elevation, orthographic, only the front face is visible with no side panel and no top surface, all vertical edges exactly vertical and the base exactly horizontal: pale grey green paint with chips and rust along the bottom, three closed doors with louvre slots and small plain blank metal plates, the fourth door missing so that a hanging grey work coat and an empty shelf show inside the dark compartment, a straight dark plinth at the bottom, all plates are blank, no text, no letters, no numbers, proportions about three wide to five tall.",
    "anchor": {
     "size": [
      34.2,
      57.0
     ]
    },
-   "height_m": 1.9,
+   "height_m": 1.8,
    "new": {
     "display_name": "金屬置物櫃",
     "category": "scene"
-   }
+   },
+   "normal": {
+    "profile": "flat"
+   },
+   "crop": [
+    0,
+    0,
+    1,
+    0.943
+   ]
   },
   {
    "id": "revival_room__gown_cart",
@@ -6348,7 +6357,7 @@
      39.0
     ]
    },
-   "height_m": 1.3,
+   "height_m": 1.52,
    "new": {
     "display_name": "飲水機",
     "category": "scene"
@@ -6670,7 +6679,7 @@
      21.0
     ]
    },
-   "height_m": 0.7,
+   "height_m": 1.2,
    "new": {
     "display_name": "探訪椅與探訪袋",
     "category": "scene"
@@ -10908,6 +10917,51 @@
    }
   },
   {
+   "id": "pawnshop_kitchen__scallion_window",
+   "scene": "pawnshop_kitchen",
+   "seed": 5121,
+   "fit": "meters",
+   "texture_scale": 8,
+   "normal": {
+    "profile": "flat"
+   },
+   "prompt": "A small old kitchen window seen straight from the front: a chipped dark green wooden frame with four glass panes and four thin rusty vertical iron bars behind the glass, the two upper panes fogged grey with steam, one lower pane cracked and held with two strips of faded brown tape, plain dark blue grey night outside the glass, a narrow stained wooden sill below with two glass jars of water in which cut green scallions are growing back, no lights, all paper and labels are blank, no text, no letters, no numbers, proportions about five wide to six tall.",
+   "height_m": 1.25,
+   "new": {
+    "display_name": "養蔥的廚房窗",
+    "category": "scene"
+   },
+   "anchor": {
+    "size": [
+     16.0,
+     16.0
+    ]
+   }
+  },
+  {
+   "id": "pawnshop_kitchen__bowl_shelf",
+   "scene": "pawnshop_kitchen",
+   "seed": 5122,
+   "fit": "meters",
+   "texture_scale": 10,
+   "normal": {
+    "profile": "pillow"
+   },
+   "prompt": "A small wall mounted wooden dish rack seen straight from the front, dark worn wood with two short shelves and two iron brackets: on the lower shelf two rice bowls turned upside down side by side, one white and one faded blue, next to an enamel cup holding two pairs of wooden chopsticks; on the upper shelf one dented plain tin tea can and three plates standing in slots; a damp grey dish cloth hangs from the lower edge, all paper and labels are blank, no text, no letters, no numbers, proportions about five wide to four tall.",
+   "height_m": 0.8,
+   "new": {
+    "display_name": "兩個人的碗架",
+    "category": "scene"
+   },
+   "anchor": {
+    "size": [
+     16.0,
+     16.0
+    ]
+   },
+   "alpha_floor": 0.92
+  },
+  {
    "id": "revival_room__steel_sink",
    "scene": "revival_room",
    "seed": 5677,
@@ -10987,7 +11041,7 @@
      18.0
     ]
    },
-   "height_m": 0.6,
+   "height_m": 0.48,
    "new": {
     "display_name": "床頭的小收音機",
     "category": "scene"
@@ -12354,7 +12408,7 @@
    "scene": "clinic",
    "seed": 7701,
    "fit": "meters",
-   "height_m": 1.0,
+   "height_m": 1.5,
    "texture_scale": 8,
    "normal": {
     "profile": "pillow"

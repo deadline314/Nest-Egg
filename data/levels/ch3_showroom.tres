@@ -19,6 +19,8 @@ target_level = "res://data/levels/ch3_glass_edge.tres"
 target_portal = &"edge_show"
 prompt = "{interact} 回玻璃邊緣"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Return to Glass Edge", "ja": "{interact} ガラスの縁へ戻る"})
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]
@@ -31,6 +33,8 @@ locked_text = "先到接待桌登記看房。"
 localized_locked_text = Dictionary[String, String]({"en": "Check in at reception first.", "ja": "先に受付で見学を申し込もう。"})
 prompt = "{interact} 往候梯迴廊取回執"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Pick up the receipt in the lift corridor", "ja": "{interact} エレベーター前の回廊で控えを受け取る"})
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]

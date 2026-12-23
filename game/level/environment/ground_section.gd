@@ -60,6 +60,7 @@ const FLANGES := Vector2(54.0, 110.0)
 const RACK := 17.0
 const HANGERS := Vector2(38.0, 58.0)
 const SAG := Vector2(2.0, 6.0)
+const STRAND := 1.5
 const BOX := Vector2(13.0, 10.0)
 const PILOT := Color(0.35, 0.75, 0.9)
 const SLAB := 7.0
@@ -115,7 +116,43 @@ var _from := 0
 var _to := 0
 var _seed := 0
 ## 目前正在畫的那一塊（_draw_chunk 設定）。
-var _c: CanvasItem
+var _c: Batch
+
+
+## 一塊地面的所有圖形收成一份三角形，一次送出：逐個矩形、多邊形或有寬度的線，每一個都是一次繪製指令，
+## 地面占滿畫面時每格要多花半毫秒的 CPU。照加入的順序畫，所以疊在上面的還是在上面。
+class Batch:
+	const ROUND := 12
+	var _points := PackedVector2Array()
+	var _colors := PackedColorArray()
+	var _indices := PackedInt32Array()
+
+	func draw_polygon(points: PackedVector2Array, colors: PackedColorArray) -> void:
+		var first := _points.size()
+		_points.append_array(points)
+		_colors.append_array(colors)
+		for i in range(1, points.size() - 1):
+			_indices.append_array([first, first + i, first + i + 1])
+
+	func draw_rect(rect: Rect2, color: Color) -> void:
+		draw_polygon(PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)]),
+			PackedColorArray([color, color, color, color]))
+
+	func draw_circle(center: Vector2, radius: float, color: Color) -> void:
+		var points := PackedVector2Array()
+		var colors := PackedColorArray()
+		for i in ROUND:
+			points.append(center + Vector2.from_angle(TAU * i / ROUND) * radius)
+			colors.append(color)
+		draw_polygon(points, colors)
+
+	func draw_line(from: Vector2, to: Vector2, color: Color, width: float) -> void:
+		var side := (to - from).orthogonal().normalized() * width * 0.5
+		draw_polygon(PackedVector2Array([from + side, to + side, to - side, from - side]), PackedColorArray([color, color, color, color]))
+
+	func send(canvas: CanvasItem) -> void:
+		if not _indices.is_empty():
+			RenderingServer.canvas_item_add_triangle_array(canvas.get_canvas_item(), _indices, _points, _colors)
 
 
 ## 讀資料並找出要畫的地面（每一段：平的、下面有剖面的地面），回傳 false 代表這一區不畫。
@@ -243,22 +280,23 @@ func _find_voids(layout: LevelLayout) -> void:
 
 ## 懸空段的霧、遠處燈點與濕地面的反光（畫在 UnderDeck 子節點上，在立面後面）。
 func _draw_voids(layer: Node2D, areas: Array[Rect2], index: int) -> void:
+	var batch := Batch.new()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = _seed + 1 + index * 7919
 	# 霧從橋面下緣完全透明開始（遠景本來看得到的地方照樣看得到），往下漸濃；遠景畫到底之後的黑底就被霧蓋住。
 	var fog := Color(structure.lerp(base, 0.4), FOG_ALPHA * under_deck)
 	for area in areas:
 		var span := minf(VOID_FADE, area.size.y)
-		_fade_rect(layer, Rect2(area.position, Vector2(area.size.x, span)), fog)
+		_fade_rect(batch, Rect2(area.position, Vector2(area.size.x, span)), fog)
 		if span < area.size.y:
-			layer.draw_rect(Rect2(area.position.x, area.position.y + span, area.size.x, area.size.y - span), fog)
+			batch.draw_rect(Rect2(area.position.x, area.position.y + span, area.size.x, area.size.y - span), fog)
 		# 遠處的燈：在霧的下半部，稀疏、小、外面一圈很淡的光暈。
 		var x := area.position.x + rng.randf_range(4.0, LIGHT_SPACING)
 		while x < area.end.x - 2.0:
 			var y := area.position.y + rng.randf_range(span * 0.35, maxf(span * 0.35 + 1.0, minf(area.size.y - 4.0, span * 1.1)))
 			var color: Color = _lights[rng.randi() % _lights.size()]
-			layer.draw_circle(Vector2(x, y), 3.5, Color(color, 0.12 * under_deck))
-			layer.draw_circle(Vector2(x, y), 1.2, Color(color, 0.75 * under_deck))
+			batch.draw_circle(Vector2(x, y), 3.5, Color(color, 0.12 * under_deck))
+			batch.draw_circle(Vector2(x, y), 1.2, Color(color, 0.75 * under_deck))
 			x += rng.randf_range(LIGHT_SPACING * 0.5, LIGHT_SPACING * 1.6)
 		# 下層地面的濕反光：底部一兩道淡淡的橫向光痕（只在看得到地面的地方）。
 		if area.size.y < 400.0:
@@ -266,7 +304,8 @@ func _draw_voids(layer: Node2D, areas: Array[Rect2], index: int) -> void:
 				var streak_y := area.end.y - 3.0 - k * 4.0
 				var from := area.position.x + rng.randf_range(0.0, area.size.x * 0.3)
 				var to := minf(area.end.x, from + rng.randf_range(area.size.x * 0.3, area.size.x * 0.8))
-				_line_rect(layer, Vector2(from, streak_y), Vector2(to, streak_y), Color(_lights[k % _lights.size()], 0.14 * under_deck))
+				_line_rect(batch, Vector2(from, streak_y), Vector2(to, streak_y), Color(_lights[k % _lights.size()], 0.14 * under_deck))
+	batch.send(layer)
 
 
 ## 顏色：色調取環境光；頂端的底色至少有 min_level 的亮度（夜景不會變成黑），最暗色也有下限。
@@ -351,7 +390,7 @@ func _is_covered(column: int, row: int) -> bool:
 
 ## 畫一塊（_Chunk 的 draw 呼叫）：那一塊裡的剖面段，亂數依塊的編號固定（重畫或換塊順序都一樣）。
 func _draw_chunk(chunk: Node2D, runs: Array[Rect2], index: int) -> void:
-	_c = chunk
+	_c = Batch.new()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = _seed + index * 7919
 	for run in runs:
@@ -378,6 +417,8 @@ func _draw_chunk(chunk: Node2D, runs: Array[Rect2], index: int) -> void:
 				_interior(run, rng)
 			_:
 				_steel(run, rng)
+	_c.send(chunk)
+	_c = null
 
 
 ## 鋼構：橋面樑、基樁、偶爾一條管線。
@@ -503,8 +544,6 @@ func _conduit(run: Rect2, rng: RandomNumberGenerator) -> void:
 	for i in range(1, posts.size() - 1):
 		_line_rect(_c, Vector2(posts[i], run.position.y + SLAB), Vector2(posts[i], bottom), structure)
 	var y := run.position.y + SLAB + 8.0
-	var strands := PackedVector2Array()  # 整段的線一次畫完，只多一次繪製
-	var colors := PackedColorArray()
 	while y < bottom:
 		var strength := 1.0 - (y - run.position.y) / depth
 		var tray := deep.lerp(structure, strength)
@@ -517,17 +556,16 @@ func _conduit(run: Rect2, rng: RandomNumberGenerator) -> void:
 				var high := y + strand * 2.0
 				var left := Vector2(from + span * 0.3, high + drop)
 				var right := Vector2(from + span * 0.7, high + drop)
-				strands.append_array([Vector2(from, high), left, left, right, right, Vector2(from + span, high)])
-				for k in 3:
-					colors.append(tray.lerp(deep, 0.3 + strand * 0.3))
+				var color := tray.lerp(deep, 0.3 + strand * 0.3)
+				_c.draw_line(Vector2(from, high), left, color, STRAND)
+				_c.draw_line(left, right, color, STRAND)
+				_c.draw_line(right, Vector2(from + span, high), color, STRAND)
 			if span > BOX.x + 14.0 and rng.randf() < 0.16:
 				var box := Rect2(Vector2(from + span * 0.5 - BOX.x * 0.5, y + 1.0), BOX)
 				_c.draw_rect(box, tray)
 				_c.draw_rect(Rect2(box.position.x, box.end.y - 1.0, box.size.x, 1.0), deep)
 				_c.draw_rect(Rect2(box.position + Vector2(2.0, 2.0), Vector2(2.0, 1.0)), Color(PILOT, 0.35 + 0.4 * strength))
 		y += RACK
-	if not strands.is_empty():
-		_c.draw_multiline_colors(strands, colors, 1.5)
 
 
 ## 室內樓板：頂端一道混凝土樓板，下面有對拉孔的牆板（直縫），一條線槽與支架，偶爾一個地漏格柵。
@@ -568,8 +606,8 @@ func _detail_depth(run: Rect2) -> float:
 
 
 ## 由上往下變不透明的一塊：上緣透明、到 35% 處 0.6、底部 1.0（乘上 color 的 alpha）。用頂點顏色畫成兩段多邊形，
-## 不用貼圖：整層都是沒有貼圖的三角形，能合成很少的繪製呼叫（BG-76 量過：貼圖和純色交錯會讓呼叫多出八百多次）。
-static func _fade_rect(canvas: CanvasItem, rect: Rect2, color: Color) -> void:
+## 不用貼圖：整層都是沒有貼圖的三角形，一塊一次送完（BG-76 量過：貼圖和純色交錯會讓呼叫多出八百多次）。
+static func _fade_rect(canvas: Batch, rect: Rect2, color: Color) -> void:
 	var mid := rect.position.y + rect.size.y * 0.35
 	var top := Color(color, 0.0)
 	var middle := Color(color, color.a * 0.6)
@@ -581,14 +619,14 @@ static func _fade_rect(canvas: CanvasItem, rect: Rect2, color: Color) -> void:
 
 
 ## 由上往下變透明的一塊（頂端是 color，底部完全透明），頂點顏色畫成。
-static func _ramp_rect(canvas: CanvasItem, rect: Rect2, color: Color) -> void:
+static func _ramp_rect(canvas: Batch, rect: Rect2, color: Color) -> void:
 	var clear := Color(color, 0.0)
 	canvas.draw_polygon(PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)]),
 		PackedColorArray([color, color, clear, clear]))
 
 
-## 一條水平或垂直的 1 像素線，畫成 1 像素寬的矩形（和其他矩形一起合批）。
-static func _line_rect(canvas: CanvasItem, from: Vector2, to: Vector2, color: Color) -> void:
+## 一條水平或垂直的 1 像素線，畫成 1 像素寬的矩形。
+static func _line_rect(canvas: Batch, from: Vector2, to: Vector2, color: Color) -> void:
 	canvas.draw_rect(Rect2(minf(from.x, to.x), minf(from.y, to.y), maxf(1.0, absf(to.x - from.x)), maxf(1.0, absf(to.y - from.y))), color)
 
 

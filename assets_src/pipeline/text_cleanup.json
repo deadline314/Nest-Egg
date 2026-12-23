@@ -25240,6 +25240,207 @@
     "revival_room__vitals_monitor_glow.png": "384082b5e0a3a4a63474f8e52bc85fe6f73b28704993abed963c7c2a38d557f0",
     "revival_room__vitals_monitor_n.png": "352d289af668ec65884ac6f7ed58028c46b817262e8368b1e108eac426f0a173"
    }
+  },
+  "lamps__tube_batten": {
+   "texture": "art/environment/scene_props/lamps/lamps__tube_batten.png",
+   "source_sha256": "4514b018e11e2bbf5b8afaf74e7099eb691145460094a33bb970ded08da140c7",
+   "source_commit": "f978ac378",
+   "steps": [
+    {
+     "name": "plate",
+     "polys": [
+      [
+       [
+        217,
+        23
+       ],
+       [
+        273,
+        23
+       ],
+       [
+        273,
+        34
+       ],
+       [
+        217,
+        34
+       ]
+      ],
+      [
+       [
+        275,
+        23
+       ],
+       [
+        283,
+        23
+       ],
+       [
+        283,
+        34
+       ],
+       [
+        275,
+        34
+       ]
+      ]
+     ],
+     "fill": 60,
+     "unlit": true,
+     "record": {
+      "pixels_sha256": "1d49e0504dd1a8cc6ee454d04dabaa74f40aa3c593d5d8c0c1c1f7a2ba9b2cfd"
+     }
+    }
+   ],
+   "profile": "flat",
+   "normal_drift": true,
+   "result_sha256": {
+    "lamps__tube_batten.png": "8b2dba50fec2fbe5545546f32af1ee636c368d999f29c6d0b1368a6cfac667bf",
+    "lamps__tube_batten_glow.png": "b92b59308f1366b746a13aff3034152f548e2141d80fe7b6856d06c0a2586a34",
+    "lamps__tube_batten_n.png": "932f1d2505027d18b351f07b93851c80182336c05ae0cb8d9ce1980fb965b6fa"
+   }
+  },
+  "lamps__gooseneck_sign": {
+   "texture": "art/environment/scene_props/lamps/lamps__gooseneck_sign.png",
+   "source_sha256": "88ec76687255d0eab8496c89ef23c7cc871114679292e4f90fed1162a2cad48e",
+   "source_commit": "5ea234524",
+   "steps": [
+    {
+     "name": "graffiti",
+     "polys": [
+      [
+       [
+        215,
+        108
+       ],
+       [
+        222,
+        108
+       ],
+       [
+        222,
+        161
+       ],
+       [
+        215,
+        161
+       ]
+      ]
+     ],
+     "smooth": true,
+     "across": "down",
+     "unlit": true,
+     "record": {
+      "pixels_sha256": "fd43e635295d8625e31657b9e52bd40afe12450037d9e4f85682378f54cc7860"
+     }
+    }
+   ],
+   "profile": "dome",
+   "result_sha256": {
+    "lamps__gooseneck_sign.png": "71c0ed4ff46a24a454d632de36e810c3b460b094a2928ae8100c0b52d2478d65",
+    "lamps__gooseneck_sign_glow.png": "cdc801d81ce89b5244ad04cf1102b3e074eec3d78e6ade1abe1bc6aeec40e67f",
+    "lamps__gooseneck_sign_n.png": "4acd64ecea0c874750e1438fc48957935f7c1e69a02a6e10113ba9faeca2ac98"
+   }
+  },
+  "lamps__highbay_pendant": {
+   "texture": "art/environment/scene_props/lamps/lamps__highbay_pendant.png",
+   "source_sha256": "5248290efe2824232fa0ebd0c438204fecf08275ac85e376fe11eb4ada3bf403",
+   "source_commit": "5ea234524",
+   "steps": [
+    {
+     "name": "label",
+     "polys": [
+      [
+       [
+        106,
+        102
+       ],
+       [
+        117,
+        102
+       ],
+       [
+        117,
+        107
+       ],
+       [
+        106,
+        107
+       ]
+      ]
+     ],
+     "fill": 75,
+     "unlit": true,
+     "record": {
+      "pixels_sha256": "ed923c508c87252476c6ddab91dae336d3c8099d03145190a7bdeae9a6561861"
+     }
+    }
+   ],
+   "profile": "dome",
+   "result_sha256": {
+    "lamps__highbay_pendant.png": "723a92ca910d33150cd45de3b7954bf65a0ca849f88c1058a80eac552c50a64d",
+    "lamps__highbay_pendant_glow.png": "94aa211fbf80f4bfb7efc7ad6555981eb94ddac7413efad815c7119253b6e312",
+    "lamps__highbay_pendant_n.png": "6ca120a0f2a7dab18d8aca1a69484d230c0a62f42020fe712d389b63ef92239c"
+   }
+  },
+  "dawn_noodle_stall__noodle_table_world_empty": {
+   "texture": "art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_table_world_empty.png",
+   "source_sha256": "e86a738568074772c60d445206a4edb5e4e5bfa67d76a37192d4b04d1c6aa1df",
+   "source_commit": "449dd1463",
+   "normal_drift": true,
+   "profile": "flat",
+   "steps": [
+    {
+     "name": "label",
+     "polys": [
+      [
+       [
+        607,
+        249
+       ],
+       [
+        641,
+        249
+       ],
+       [
+        641,
+        286
+       ],
+       [
+        607,
+        286
+       ]
+      ],
+      [
+       [
+        643,
+        224
+       ],
+       [
+        660,
+        224
+       ],
+       [
+        660,
+        261
+       ],
+       [
+        643,
+        261
+       ]
+      ]
+     ],
+     "smooth": true,
+     "record": {
+      "pixels_sha256": "67a1e7245ea1c8fa00dd54f5d46fcfa86ed80b2850b26171083a7236a01dfd17"
+     }
+    }
+   ],
+   "result_sha256": {
+    "dawn_noodle_stall__noodle_table_world_empty.png": "1d2367ea9c922a99bbf9338c815251e299ab61c6fbc3c19679d517b7c71559c3",
+    "dawn_noodle_stall__noodle_table_world_empty_n.png": "d272da8f085531362e307f223e5e6093a46f2b6f74a5a65ab069abfa8c175b3e"
+   }
   }
  }
 }

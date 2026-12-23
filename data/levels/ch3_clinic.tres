@@ -23,6 +23,8 @@ target_level = "res://data/levels/ch3_mezzanine.tres"
 target_portal = &"mezz_clinic"
 prompt = "{interact} 回夾層通道"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Return to the mezzanine passage", "ja": "{interact} 中二階の通路へ戻る"})
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]
@@ -35,6 +37,8 @@ locked_text = "先在閱覽桌核對三份公開資料。"
 localized_locked_text = Dictionary[String, String]({"en": "Check the three public records at the reading desk.", "ja": "閲覧机で三つの公開資料を照合しよう。"})
 prompt = "{interact} 往門禁大廳"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Go to the Access Hall", "ja": "{interact} 入退館ホールへ"})
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]

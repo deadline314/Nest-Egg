@@ -17,7 +17,7 @@ locked_text = "先到藍燈櫃交盤，拿好回執跟摘要。"
 localized_locked_text = Dictionary[String, String]({"en": "Drop the disk at the blue locker and take the receipt and summary.", "ja": "青いロッカーにディスクを預け、受領証と要約を受け取る。"})
 prompt = "{interact} 進復原館"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Enter Restoration Hall", "ja": "{interact} 復元館に入る"})
-width = 28
+width = 32
 height = 72
 style = "door"
 

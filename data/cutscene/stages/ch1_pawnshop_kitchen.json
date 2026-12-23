@@ -95,7 +95,7 @@
    "path": "res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__hanging_pans.png",
    "pos": [
     328.0,
-    40.0
+    104.0
    ],
    "scale": 0.2501,
    "filter": "linear",
@@ -114,6 +114,18 @@
    "source_width": 194,
    "glow": true,
    "support": "吊在天花板上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/common/common__soot.png",
+   "pos": [
+    432.0,
+    130.0
+   ],
+   "scale": 0.3333,
+   "filter": "linear",
+   "source_width": 264,
+   "support": "釘在牆上，和關卡同一個位置"
   },
   {
    "kind": "sprite",
@@ -160,12 +172,49 @@
    "path": "res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar.png",
    "pos": [
     520.0,
-    106.0
+    170.0
    ],
    "scale": 0.1024,
    "filter": "linear",
    "source_width": 125,
    "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf.png",
+   "pos": [
+    -44.0,
+    132.0
+   ],
+   "scale": 0.2,
+   "filter": "linear",
+   "source_width": 224,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window.png",
+   "pos": [
+    228.0,
+    121.0
+   ],
+   "scale": 0.25,
+   "filter": "linear",
+   "source_width": 244,
+   "support": "釘在牆上，和關卡同一個位置"
+  },
+  {
+   "kind": "window_rain",
+   "inside": true,
+   "rain": 0.3,
+   "windows": [
+    [
+     238.98,
+     129.25,
+     39.04,
+     55.5
+    ]
+   ]
   },
   {
    "kind": "sprite",

@@ -174,7 +174,7 @@ def paint_plates(t: Tile, p: dict) -> None:
                 for rx, ry in ((x0 + inset, y0 + inset), (x1 - inset, y0 + inset), (x0 + inset, y1 - inset), (x1 - inset, y1 - inset)):
                     t.ellipse(rx, ry, 0.55 * u, 0.55 * u, mul(base, 0.55), 175, pal["ink"], 0.18 * u)
                     t.ellipse(rx - 0.15 * u, ry - 0.15 * u, 0.2 * u, 0.2 * u, pal["light"])
-            for _ in range(int(p.get("scratches", 3))):  # short bright scratches
+            for _ in range(int(p.get("scratches", 3))):  # short bright scratches; 0 on indoor walls, where they read as rain in the room
                 sx, sy = t.rng.uniform(x0 + 2 * u, x1 - 6 * u), t.rng.uniform(y0 + 2 * u, y1 - 2 * u)
                 ln = t.rng.uniform(1.5, 4.5) * u
                 t.line([(sx, sy), (sx + ln, sy - ln * 0.3)], mix(base, pal["light"], 0.45), 0.22 * u, 160)

@@ -33,8 +33,8 @@ target_level = "res://data/levels/ch5_basement_stair.tres"
 target_portal = &"stair_basement"
 prompt = "{interact} 上樓回梯口"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Go back up to the stairwell", "ja": "{interact} 階段口へ戻る"})
-width = 28
-height = 64
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]

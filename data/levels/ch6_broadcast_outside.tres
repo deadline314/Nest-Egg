@@ -20,8 +20,8 @@ target_level = "res://data/levels/ch6_broadcast_overpass.tres"
 target_portal = &"overpass_relay"
 prompt = "{interact} 回高架維修道"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Return to the maintenance overpass", "ja": "{interact} 高架の保守路に戻る"})
-width = 30
-height = 63
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]
@@ -48,8 +48,8 @@ locked_text = "先從錄音室接到燈轉來的電話。"
 localized_locked_text = Dictionary[String, String]({"en": "Receive the forwarded call from Wick in the booth first.", "ja": "まず録音室で灯からの転送電話を受ける。"})
 prompt = "{interact} 往市集外街"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Enter the market side street", "ja": "{interact} 市場の外通りへ"})
-width = 30
-height = 63
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_3"]
@@ -62,8 +62,8 @@ locked_text = "控制室那通來電的事還沒處理完。"
 localized_locked_text = Dictionary[String, String]({"en": "The call in the control room isn't settled yet.", "ja": "制御室にかかってきた電話の件が、まだ片づいていない。"})
 prompt = "{interact} 上屋頂"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Take the stairs to the roof", "ja": "{interact} 屋上へ上がる"})
-width = 30
-height = 63
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_4"]

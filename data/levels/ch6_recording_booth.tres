@@ -16,8 +16,8 @@ target_level = "res://data/levels/ch6_broadcast_outside.tres"
 target_portal = &"relay_recording"
 prompt = "{interact} 回廣播站前庭"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Return to the relay yard", "ja": "{interact} 中継所前庭に戻る"})
-width = 30
-height = 63
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]

@@ -362,7 +362,7 @@
     "rows": 4,
     "vent": true,
     "stripe": 2,
-    "scratches": 2
+    "scratches": 0
    }
   },
   {
@@ -486,7 +486,7 @@
     "cols": 1,
     "rows": 8,
     "rivets": false,
-    "scratches": 1,
+    "scratches": 0,
     "gap": 0.6,
     "bevel": 0.7
    },
@@ -830,7 +830,7 @@
     "cols": 2,
     "rows": 1,
     "rivets": false,
-    "scratches": 2,
+    "scratches": 0,
     "gap": 0.6,
     "bevel": 0.4
    },
@@ -866,7 +866,7 @@
     "cols": 2,
     "rows": 3,
     "stagger": true,
-    "scratches": 2,
+    "scratches": 0,
     "gap": 0.7,
     "bevel": 0.6,
     "rivet_inset": 3

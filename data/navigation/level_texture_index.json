@@ -103,7 +103,7 @@
 		},
 		"res://data/levels/ch1_handoff.tres": {
 			"layout": "res://data/levels/ch1_handoff_map.json",
-			"level_sha256": "e7becf1400c33181506a6174e142215b98e4ea3e7f3fd92bdc211bac19953550",
+			"level_sha256": "361cdc6efc85399c93a60dfc620c38d40ea5a552e22674c9fe1342237af6f002",
 			"layout_sha256": "0b21d1ebb6dd51bd2d5faebc4b1dcabe7bced2fa6c5a00ec7be97820b249e179",
 			"paths": {
 				"res://art/environment/scene_props/handoff/handoff__commission_cabinet.png": true,
@@ -185,7 +185,7 @@
 		},
 		"res://data/levels/ch1_lounge.tres": {
 			"layout": "res://data/levels/ch1_lounge_map.json",
-			"level_sha256": "68a487198e300cb3f86443ccf2ad3c587fae059f1e714c6949f2968b7513bbc0",
+			"level_sha256": "ff6a66a5663f4267f7e50f61f8809ba151b6edf3c5692b5ee3107c4c13948d08",
 			"layout_sha256": "216cbf7baaeb233322d8e95d4bf59309ecdb5406aa981d3a1bb31f0ba128ee11",
 			"paths": {
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__booth_sofa.png": true,
@@ -268,7 +268,7 @@
 		"res://data/levels/ch1_pawnshop.tres": {
 			"layout": "res://data/levels/ch1_pawnshop_map.json",
 			"level_sha256": "4f9fcf91e38fde939b2ab7bbcf4b367326409d59531b9bb98b70d9f4ffc6e211",
-			"layout_sha256": "ea650fecaadef84caee2973c1b8db9651033d4e92483079da47e39e5276e81e0",
+			"layout_sha256": "2b7d46ff923aa5123802b0915faca33d7015defec89e62568a4bac9ae7a04d80",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall_n.png": false,
@@ -330,6 +330,9 @@
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp_glow.png": false,
+				"res://art/environment/scene_props/common/common__soot.png": true,
+				"res://art/environment/scene_props/common/common__soot_n.png": false,
+				"res://art/environment/scene_props/common/common__soot_glow.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove_glow.png": false,
@@ -339,6 +342,12 @@
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_glow.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf.png": true,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf_n.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf_glow.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window.png": true,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window_n.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window_glow.png": false,
 				"res://art/environment/materials/concrete_body.png": true,
 				"res://art/environment/materials/concrete_body_n.png": false,
 				"res://art/environment/materials/concrete_body_glow.png": false,
@@ -425,7 +434,7 @@
 		"res://data/levels/ch1_pawnshop_dawn.tres": {
 			"layout": "res://data/levels/ch1_pawnshop_map.json",
 			"level_sha256": "e59bad389f482af5163c77248f165a28b94f00309448cc1a91cb4902934e6148",
-			"layout_sha256": "ea650fecaadef84caee2973c1b8db9651033d4e92483079da47e39e5276e81e0",
+			"layout_sha256": "2b7d46ff923aa5123802b0915faca33d7015defec89e62568a4bac9ae7a04d80",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall_n.png": false,
@@ -487,6 +496,9 @@
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp_glow.png": false,
+				"res://art/environment/scene_props/common/common__soot.png": true,
+				"res://art/environment/scene_props/common/common__soot_n.png": false,
+				"res://art/environment/scene_props/common/common__soot_glow.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove_glow.png": false,
@@ -496,6 +508,12 @@
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_glow.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf.png": true,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf_n.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf_glow.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window.png": true,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window_n.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window_glow.png": false,
 				"res://art/environment/materials/concrete_body.png": true,
 				"res://art/environment/materials/concrete_body_n.png": false,
 				"res://art/environment/materials/concrete_body_glow.png": false,
@@ -581,7 +599,7 @@
 		},
 		"res://data/levels/ch1_prologue.tres": {
 			"layout": "res://data/levels/ch1_prologue_map.json",
-			"level_sha256": "f7dc998c73ad2dd603903c04662cfbaaa2d0ee36e6196dd01b639f9d1c47fc5b",
+			"level_sha256": "a8e801ce4d6241520d8f25cc625f23e376927f8754ec835d717b63578129137f",
 			"layout_sha256": "c6decfabee15e3d2d78e82dfb8bc68db10f0b9666dd76655a364c1ac48717130",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand.png": true,
@@ -723,7 +741,7 @@
 		},
 		"res://data/levels/ch1_rooftop.tres": {
 			"layout": "res://data/levels/ch1_rooftop_map.json",
-			"level_sha256": "9370a22beaba9c90244afde542d168a7e6b46bef8e230b7f5fcdca65dab016d3",
+			"level_sha256": "f2e1aa5c981888782355132f3ee9d3318bbf17aa57437883c5deeeab7d0b7a51",
 			"layout_sha256": "8ae5e6167d62eef80f97f0579e823c5e96acf4a9d3c445293e28e4094dd0b011",
 			"paths": {
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut.png": true,
@@ -829,7 +847,7 @@
 		},
 		"res://data/levels/ch1_stall.tres": {
 			"layout": "res://data/levels/ch1_stall_map.json",
-			"level_sha256": "e50a2cb7302cd88db9682ecd72bf08347e95ae476732549837139824907a1349",
+			"level_sha256": "2d921c7d3ab671b92a587a42bf66392f03835fa220e7b2bc1f9dce985d962638",
 			"layout_sha256": "24bb4308c744219bba990502ed2d32d24d95e14dfcd2bd9df511f71c91152033",
 			"paths": {
 				"res://art/environment/scene_props/common/common__chipped_bowl.png": true,
@@ -923,7 +941,7 @@
 		},
 		"res://data/levels/ch1_street.tres": {
 			"layout": "res://data/levels/ch1_street_map.json",
-			"level_sha256": "29d401dfbe81e5f482d8ac0ea5808112ec8c39d46e2c468ab725622bee3fceec",
+			"level_sha256": "aa7f34dd86c5d20147fa71e97fd4838740c7222c9585c5d58218b68800517df1",
 			"layout_sha256": "63ae0c983703bd7eda6da6a7c89604e928070e8c5c9d10c869a5f67b99c8de73",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall.png": true,
@@ -1153,7 +1171,7 @@
 		},
 		"res://data/levels/ch1_vault.tres": {
 			"layout": "res://data/levels/ch1_vault_map.json",
-			"level_sha256": "27a2db5c79546d7c4ee74a9d74f9d215e553a3e14fecc6b7e7a902fd5e7bbd7e",
+			"level_sha256": "557a38cd0720366a9531b0259433bc0fef6ddd57785b82ae787d09049d0ba73a",
 			"layout_sha256": "e5166e1d3558f4d8cccc38b6c12994d599e2c36c23d5592decf1a7cfdc17b2ed",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__open_container.png": true,
@@ -1339,7 +1357,7 @@
 		},
 		"res://data/levels/ch1_warehouse.tres": {
 			"layout": "res://data/levels/ch1_warehouse_map.json",
-			"level_sha256": "bbd27413276d6a059e4c034d94dc34b3d84d13ce2c538838b4555bcace7035dd",
+			"level_sha256": "6a865c3c55598053f74a2c24df3c6db4df1b47548d92be25e53a4ea2064f2cd9",
 			"layout_sha256": "0dc33fee06e6ae825218867be7274f66a6b8127de0fe8bb89815096587137512",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock.png": true,
@@ -1508,7 +1526,7 @@
 		},
 		"res://data/levels/ch2_ali_home.tres": {
 			"layout": "res://data/levels/ch2_ali_home_map.json",
-			"level_sha256": "afcc17be922a00a813d6f0ebc543ff72ce049fbc1e95ce0af67c98d2903cfc28",
+			"level_sha256": "2d678bbfc000dbf88a06f290046a34cb8abd83d40d79db7ceb50ba83963c3fab",
 			"layout_sha256": "a6724c4d5d75ffe212e9c2a575b7a65004c3814d32dcc1c73786db82972301bb",
 			"paths": {
 				"res://art/environment/scene_props/ali_kitchen/ali_kitchen__patched_umbrella.png": true,
@@ -1708,7 +1726,7 @@
 		},
 		"res://data/levels/ch2_ledger_front.tres": {
 			"layout": "res://data/levels/ch2_ledger_front_map.json",
-			"level_sha256": "b26f0487ece6641e62f0684666f688b159f26639b610bbe3936273c895ff1575",
+			"level_sha256": "32764c90285129d9afab3cd2a55397f211f0374f47069184fd21fbb2c6e6e8fa",
 			"layout_sha256": "d2598d2d5725c4e593b5c4870b9ef3f6be60ad6b64f6041cf3d0ea4267dd42b7",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
@@ -1787,7 +1805,7 @@
 		},
 		"res://data/levels/ch2_ledger_office.tres": {
 			"layout": "res://data/levels/ch2_ledger_office_map.json",
-			"level_sha256": "55512ae855276070a406e9a1a44d7cce67685b4a8d38d737fe02b1499faa6266",
+			"level_sha256": "3b95f81a76dbd79aeeddae574d4eec6633a9c768cec6e2fcc9c1ac9ca9a9f473",
 			"layout_sha256": "06aeadd45927b2923619bff50cf7025703596dc5728781b89ee29800172feeac",
 			"paths": {
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__xiaowei_bed.png": true,
@@ -1906,7 +1924,7 @@
 		},
 		"res://data/levels/ch2_loading.tres": {
 			"layout": "res://data/levels/ch2_loading_map.json",
-			"level_sha256": "e7d2f784c594330a4508bce16faa3704843c58febb600518ba7582b66b7d2b20",
+			"level_sha256": "50816d5b7a0a5fe88de02577ed46f078299e3b4999bacb56518f62b76581513b",
 			"layout_sha256": "608c002218979584be4df3c0a2b2c747fc9dd854a35560e19c713f9bdd28ca0b",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__pole_wire_knot.png": true,
@@ -2150,7 +2168,7 @@
 		},
 		"res://data/levels/ch2_market.tres": {
 			"layout": "res://data/levels/ch2_market_map.json",
-			"level_sha256": "6336e33b390dbdccc9bb57c2b00bc44e0fef1f8f81a8d5ba78581dea62ba406c",
+			"level_sha256": "18d8e4d5e1f310a0b811e80d27a6360641ae43caf6e769bf182de14ea9529aa6",
 			"layout_sha256": "3c9742bd988d09e58ad3a1c7dadac7bb497f86ad16b17c262e3cc7533d3e8629",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk.png": true,
@@ -2220,7 +2238,7 @@
 		},
 		"res://data/levels/ch2_market_gate.tres": {
 			"layout": "res://data/levels/ch2_market_gate_map.json",
-			"level_sha256": "186aacf29a45b13761be6a62693e3ef9b8ee84802e06bede94490f55d4c44c51",
+			"level_sha256": "192f1238e34c13c0669d969f55affaa8a5283fdea40e4102b87f86418b018b94",
 			"layout_sha256": "f85f058dde5ecfece3d4d6da8c050c5d04e41e28006853d4d84c6cd1deba47b6",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__cut_lock_gate.png": true,
@@ -2327,7 +2345,7 @@
 		"res://data/levels/ch2_pawnshop.tres": {
 			"layout": "res://data/levels/ch2_pawnshop_map.json",
 			"level_sha256": "bd290f53e0a389976e80a8a93d5daae257b89d7d71a429ccce630f008b7f58f4",
-			"layout_sha256": "bc27915823d6c65cab486621282a345a111484402e7d964f7c7a9d4e4f56b5d9",
+			"layout_sha256": "4f30e05610f9301d13785a856a777d6aed91cdc6d0c24b6a27476f06706166d4",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall_n.png": false,
@@ -2389,6 +2407,9 @@
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp_glow.png": false,
+				"res://art/environment/scene_props/common/common__soot.png": true,
+				"res://art/environment/scene_props/common/common__soot_n.png": false,
+				"res://art/environment/scene_props/common/common__soot_glow.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove_glow.png": false,
@@ -2398,6 +2419,12 @@
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_glow.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf.png": true,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf_n.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf_glow.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window.png": true,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window_n.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window_glow.png": false,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe_n.png": false,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe_glow.png": false,
@@ -2613,7 +2640,7 @@
 		},
 		"res://data/levels/ch3_clinic.tres": {
 			"layout": "res://data/levels/ch3_clinic_map.json",
-			"level_sha256": "ce05be937b8cfb261b19c6f2743030eeee4111a34a7f3979e5f505cdf7e8ffdd",
+			"level_sha256": "385d82999864d7bcacadb13a452b8053357a62b234f8a497bc1dd3caee70896a",
 			"layout_sha256": "d13ab350cacc7def6ee5ae35e7a0b1a6fc5eef1c58d02bd2c095fbaa270034fa",
 			"paths": {
 				"res://art/environment/scene_props/clinic/clinic__report_cabinet.png": true,
@@ -2713,7 +2740,7 @@
 		},
 		"res://data/levels/ch3_gate_hall.tres": {
 			"layout": "res://data/levels/ch3_gate_hall_map.json",
-			"level_sha256": "8f6aea7df923ea13ede3cfff742d94a8161732ca81d684a74320408e3572e0d4",
+			"level_sha256": "3ece24c57e0226424d2308a8c1e1f06f56e12e078daf8f6c80f4aa1d5bdfb5ff",
 			"layout_sha256": "33369b1de8b2b613bb64cce60da6f6b2c63f1c214eb319b699d0cc345d5f67ca",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
@@ -2823,7 +2850,7 @@
 		},
 		"res://data/levels/ch3_glass_edge.tres": {
 			"layout": "res://data/levels/ch3_glass_edge_map.json",
-			"level_sha256": "957ce11b4acd6c0a7d7bf28cddf781e0f7ae974483e404f4f4a9c957180424d9",
+			"level_sha256": "949cecd146ec85ff28fa4bc8e6e1c23b8042cf4389276cbb2652d2e40660a4b2",
 			"layout_sha256": "e5c2ecd8382494f8469ee3700f8fa0ca37a379c27902ccdc23abe07510e26722",
 			"paths": {
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
@@ -2890,7 +2917,7 @@
 		},
 		"res://data/levels/ch3_mezzanine.tres": {
 			"layout": "res://data/levels/ch3_mezzanine_map.json",
-			"level_sha256": "6fda33a21edb48e58a6157cb220cf566a356a8f2a2d8bc0218e6c4f3896c1cf9",
+			"level_sha256": "fec615e31a930bc285934fd0421f58e08ed48a74e83efbedc6a045cae72f5072",
 			"layout_sha256": "79f044b2ffeda4a81807a9b494d86e3ce4e8589924cc4540e6d7cb18786d2c9c",
 			"paths": {
 				"res://art/environment/scene_props/mezzanine/mezzanine__pipe_manifold.png": true,
@@ -2963,7 +2990,7 @@
 		},
 		"res://data/levels/ch3_office_hall.tres": {
 			"layout": "res://data/levels/ch3_office_hall_map.json",
-			"level_sha256": "c1d480af6d5a5411e87b3d9b8bba4407af704d21ce48017f7996f628a49c3336",
+			"level_sha256": "c0b39dc7b26ad8f57100ed6ac294790d5cae49740d3b2086f2da83d485736617",
 			"layout_sha256": "21eb766c16071169f73f14f3dfa926078148de62066e89ffab8e06d35b8f309e",
 			"paths": {
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__petition_box.png": true,
@@ -3040,7 +3067,7 @@
 		"res://data/levels/ch3_pawnshop.tres": {
 			"layout": "res://data/levels/ch3_pawnshop_map.json",
 			"level_sha256": "acb958e880d64cd73b536e8d5b78ec18c8166fb6e6f019025b5c437b135258c9",
-			"layout_sha256": "5d40d06200ccfe2a2366ded477be83d987f160c4a236345567a718ae43ae0ff9",
+			"layout_sha256": "2fb0ce02c9772a1df3e3004d3149b34b1ce6fa2532f017f49b706290405b7f25",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall_n.png": false,
@@ -3102,6 +3129,9 @@
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp_glow.png": false,
+				"res://art/environment/scene_props/common/common__soot.png": true,
+				"res://art/environment/scene_props/common/common__soot_n.png": false,
+				"res://art/environment/scene_props/common/common__soot_glow.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove_glow.png": false,
@@ -3111,6 +3141,12 @@
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_glow.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf.png": true,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf_n.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf_glow.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window.png": true,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window_n.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window_glow.png": false,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe_n.png": false,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__gutter_downpipe_glow.png": false,
@@ -3208,7 +3244,7 @@
 		},
 		"res://data/levels/ch3_plaza.tres": {
 			"layout": "res://data/levels/ch3_plaza_map.json",
-			"level_sha256": "61a7017162b2b9f41e9332537b2966050d42822fee8fc09565e12c8877041d9c",
+			"level_sha256": "7ef3d1d67ec77896a2b12eb158f483cc62514b70adbaf5f1d5589535045fabb8",
 			"layout_sha256": "fa37bb9e8a368a93767e479b10e5024592c98b812972481a6d442a2f6bf371e6",
 			"paths": {
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__loudspeaker_pole.png": true,
@@ -3275,8 +3311,8 @@
 		},
 		"res://data/levels/ch3_pump.tres": {
 			"layout": "res://data/levels/ch3_pump_map.json",
-			"level_sha256": "d455ed530eae7fcbd04e576939d4f0339ca7c354d2db96f3e4e1c7edbec3b5d1",
-			"layout_sha256": "44ca37fc4c806d9191d2b64dce2576adfa82ca6baebbcda3b8110e06c4a457b0",
+			"level_sha256": "7d50b8fc2c5f7cbd093f8b72d65939e52bc111fea183ec0eb3d229de7880377d",
+			"layout_sha256": "7438b83524e444f7db37c65829c57d0dc9503289effb272d49b1334142a1743e",
 			"paths": {
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__drain_wheel.png": true,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__drain_wheel_n.png": false,
@@ -3284,9 +3320,6 @@
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__release_console.png": true,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__release_console_n.png": false,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__release_console_glow.png": false,
-				"res://art/environment/scene_props/sluice_hall/sluice_hall__gate_gear.png": true,
-				"res://art/environment/scene_props/sluice_hall/sluice_hall__gate_gear_n.png": false,
-				"res://art/environment/scene_props/sluice_hall/sluice_hall__gate_gear_glow.png": false,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__hydraulic_piston.png": true,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__hydraulic_piston_n.png": false,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__hydraulic_piston_glow.png": false,
@@ -3369,7 +3402,7 @@
 		},
 		"res://data/levels/ch3_showroom.tres": {
 			"layout": "res://data/levels/ch3_showroom_map.json",
-			"level_sha256": "229d7cb7258f0c04dc6093e8fae22e1acbead684f7dc340339a1904d52479247",
+			"level_sha256": "d4e6e208ec4830a6b373a415f46615d4adf747c7b5f47372246277f03540b318",
 			"layout_sha256": "e179e1af409920f3c066b5c7c4d68c113d0a001a70ff3767d1b834e7b498c670",
 			"paths": {
 				"res://art/environment/scene_props/clearwater/clearwater__brochure_rack.png": true,
@@ -3806,7 +3839,7 @@
 		},
 		"res://data/levels/ch4_factory_office.tres": {
 			"layout": "res://data/levels/ch4_factory_office_map.json",
-			"level_sha256": "713a842cc3569554300000b3263b66ba019f0447f1dd19ae8f4206fe6cfba580",
+			"level_sha256": "88bb177395bfc996cea445ee0105ceaae419a8ef6410b653a4850348d95ba860",
 			"layout_sha256": "2f38987e33bb07cb3192286823d71a6ecc80ce716845e627b6d6418390e95d66",
 			"paths": {
 				"res://art/environment/scene_props/factory_office/factory_office__desk_with_ledger.png": true,
@@ -4356,7 +4389,7 @@
 		"res://data/levels/ch4_pawnshop.tres": {
 			"layout": "res://data/levels/ch4_pawnshop_map.json",
 			"level_sha256": "38bc21fca9c11d5c73af921cbb3f74ee9d3fae6dd348806366d3b766e1ca9836",
-			"layout_sha256": "afa0f4f2f122011e0f3e8f31f562d34d49ba39bfcbb8dc724e8d097e1f2594a9",
+			"layout_sha256": "05d0056983d98e8c6a2366073557b3390359a9ecb7533da1f1ca01c6338dc2dc",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall_n.png": false,
@@ -4418,6 +4451,9 @@
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp_glow.png": false,
+				"res://art/environment/scene_props/common/common__soot.png": true,
+				"res://art/environment/scene_props/common/common__soot_n.png": false,
+				"res://art/environment/scene_props/common/common__soot_glow.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove_glow.png": false,
@@ -4427,6 +4463,12 @@
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_glow.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf.png": true,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf_n.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf_glow.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window.png": true,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window_n.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window_glow.png": false,
 				"res://art/environment/scene_props/clinic/clinic__fern_pot.png": true,
 				"res://art/environment/scene_props/clinic/clinic__fern_pot_n.png": false,
 				"res://art/environment/scene_props/clinic/clinic__fern_pot_glow.png": false,
@@ -4604,7 +4646,7 @@
 		"res://data/levels/ch4_ward_lamp_bay.tres": {
 			"layout": "res://data/levels/ch4_ward_lamp_bay_map.json",
 			"level_sha256": "833b7d73b8de25d4500126921e68db15e11af3789bd122624f39e9d9e50636d1",
-			"layout_sha256": "f0a323479db119c1b0c30a2d6c175b3666b316dc10ecee29949183e380f2d2e8",
+			"layout_sha256": "b63a842b845a2de0190cb8cdf788dea7cb0d5f943f8bbbeb7d20ef5942db09f5",
 			"paths": {
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__rain_window_wide.png": true,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__rain_window_wide_n.png": false,
@@ -4749,7 +4791,7 @@
 		},
 		"res://data/levels/ch5_back_alley.tres": {
 			"layout": "res://data/levels/ch5_back_alley_map.json",
-			"level_sha256": "e96b0107b231df37752a548c44c56a26e761b468fd8b29ce2ffdbc08e01dc99d",
+			"level_sha256": "ddec3ff0a037567bf39fef103332c9f5c95a6f601de591104a50cfb481c59996",
 			"layout_sha256": "2ac74c9fa74b93901bc040981cd22329cbec0ff0a72325e5554fa3b1d4043d4c",
 			"paths": {
 				"res://art/environment/scene_props/basement_door/basement_door__leaking_pipe.png": true,
@@ -4846,7 +4888,7 @@
 		},
 		"res://data/levels/ch5_basement_archive.tres": {
 			"layout": "res://data/levels/ch5_basement_archive_map.json",
-			"level_sha256": "82a1ff873e5e5cf4f700e3d5f8637bd52f840188eb779d8251d2e65826811d33",
+			"level_sha256": "4a24e4c0d428020c06ee459409b9d83bdf26f9de178bace17d82e1110226f47e",
 			"layout_sha256": "292767871754d7c726c7d7e479008748c7801670899f5e7075564262ba521fcc",
 			"paths": {
 				"res://art/environment/scene_props/basement_door/basement_door__caged_bulb.png": true,
@@ -4928,7 +4970,7 @@
 		},
 		"res://data/levels/ch5_basement_stair.tres": {
 			"layout": "res://data/levels/ch5_basement_stair_map.json",
-			"level_sha256": "28f480bf832a75acba87db075b9323654ef3d705ec01ec18fd5bb2c6261145a7",
+			"level_sha256": "f76992b8dec68aa12aa48c8ae0c7a0ee86c6ef1a689dc5e3f8abab02c8fd2140",
 			"layout_sha256": "448406ed9b414fdb0e339210c15de38ab5bd4921f73b798f3b4564343bcab15a",
 			"paths": {
 				"res://art/environment/scene_props/basement_door/basement_door__concrete_steps.png": true,
@@ -5085,7 +5127,7 @@
 		},
 		"res://data/levels/ch5_harbor_street.tres": {
 			"layout": "res://data/levels/ch5_harbor_street_map.json",
-			"level_sha256": "52e6a72cf61a11e4441f62353d561e02ad4c22c64f6d162b8afbcb5b4bb2db5f",
+			"level_sha256": "a324c34b9f8db91890a714e8fc8e7869d643f32cfab545544f2eff45d69316cc",
 			"layout_sha256": "afb9b67b1afa197efafbc80c9d0d914bc9dcb93ad42ce5e43306bed0085d6aab",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__fish_cart.png": true,
@@ -5170,8 +5212,8 @@
 		},
 		"res://data/levels/ch5_pawnshop.tres": {
 			"layout": "res://data/levels/ch5_pawnshop_map.json",
-			"level_sha256": "1ed44995f50cd2086d5c0fd7332bc56dc5fdfc65d0fef8cdbf928fa35db2c04c",
-			"layout_sha256": "5469c5e24ed0686bb5ec13cb809415318194fbd5da3d6dc8c32ddb5b3096973f",
+			"level_sha256": "3dc0174ab6663a9e6fceac495bf5b464a4a8e6b66f8afa2edce125dde72eac7b",
+			"layout_sha256": "957af9a03bccc345203a02b17fec04a90bde933f09177a5830e84310d018e92f",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall_n.png": false,
@@ -5233,6 +5275,9 @@
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp_glow.png": false,
+				"res://art/environment/scene_props/common/common__soot.png": true,
+				"res://art/environment/scene_props/common/common__soot_n.png": false,
+				"res://art/environment/scene_props/common/common__soot_glow.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove_glow.png": false,
@@ -5242,6 +5287,12 @@
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_glow.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf.png": true,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf_n.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf_glow.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window.png": true,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window_n.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window_glow.png": false,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__fee_ledger_flat.png": true,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__fee_ledger_flat_n.png": false,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__fee_ledger_flat_glow.png": false,
@@ -5494,7 +5545,7 @@
 		},
 		"res://data/levels/ch6_ali_homefront.tres": {
 			"layout": "res://data/levels/ch6_ali_homefront_map.json",
-			"level_sha256": "8da4dda275a8924d4476a72ddad1f3f1182b4cb62fb392e963c7a74f145bb83b",
+			"level_sha256": "13437ac8da84d9779eb68d382936557c790d51df54a27f215c8105d02f93dead",
 			"layout_sha256": "0ce306d057dd18aa44fb91b347b028e3042541a5656da6459056c1d9c7b25f64",
 			"paths": {
 				"res://art/environment/scene_props/rain_chase_alley/rain_chase_alley__ali_window.png": true,
@@ -5573,7 +5624,7 @@
 		},
 		"res://data/levels/ch6_broadcast_outside.tres": {
 			"layout": "res://data/levels/ch6_broadcast_outside_map.json",
-			"level_sha256": "d606d1b4fbb52c27630a736a4e27ccae3cc7bfe2fd6b103ab4766360c1ca0ba2",
+			"level_sha256": "3c109f672095fe23a7419fc06be3fe8f51deada588f1df6f5cf1fe9aeef48e58",
 			"layout_sha256": "85aadd0eb249f717eae9dc3f7fd3ca98301530f50847798c045436bd3764fe8e",
 			"paths": {
 				"res://art/environment/scene_props/broadcast_outside/broadcast_outside__antenna_tower.png": true,
@@ -5658,7 +5709,7 @@
 		},
 		"res://data/levels/ch6_broadcast_overpass.tres": {
 			"layout": "res://data/levels/ch6_broadcast_overpass_map.json",
-			"level_sha256": "1904c7d10aadd7b4fc52118bc353ec93818325f3d900406b75a38fa6e42dcf8a",
+			"level_sha256": "9ed84843c9352a6f900db2a97cedcd833fb8d84d13ddc1566e0beec5126f4e31",
 			"layout_sha256": "e56133a422c3ade1df939795891bf58fa939a5e98f5228fb5da059a9d70938cc",
 			"paths": {
 				"res://art/environment/scene_props/harbor_plaza/harbor_plaza__freight_lift.png": true,
@@ -6011,8 +6062,8 @@
 		},
 		"res://data/levels/ch6_pawnshop.tres": {
 			"layout": "res://data/levels/ch6_pawnshop_map.json",
-			"level_sha256": "9501b02a48ea55e2fca00381dc7acf7729af3f7a7e78ede1bb298a1d85b273f2",
-			"layout_sha256": "dd828486345e74a9957ac9c72dbee8e2c969c3aaa800d2129dc71a792a6b3f09",
+			"level_sha256": "2b52ffdfaa5b9df3f666e5834427e1478c2116da8febac9c3495a6f185fe11c9",
+			"layout_sha256": "9c3fcec1e7d0a9738f1d17f83eadefdb17903b35461293132817e59bff4621a3",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall.png": true,
 				"res://art/environment/scene_props/pawnshop_front/pawnshop_front__tag_wall_n.png": false,
@@ -6074,6 +6125,9 @@
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__paper_shade_lamp_glow.png": false,
+				"res://art/environment/scene_props/common/common__soot.png": true,
+				"res://art/environment/scene_props/common/common__soot_n.png": false,
+				"res://art/environment/scene_props/common/common__soot_glow.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__kettle_stove_glow.png": false,
@@ -6083,6 +6137,12 @@
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar.png": true,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_n.png": false,
 				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__tear_off_calendar_glow.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf.png": true,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf_n.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__bowl_shelf_glow.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window.png": true,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window_n.png": false,
+				"res://art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__scallion_window_glow.png": false,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__hat_coat_rack.png": true,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__hat_coat_rack_n.png": false,
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__hat_coat_rack_glow.png": false,
@@ -6183,7 +6243,7 @@
 		},
 		"res://data/levels/ch6_pawnshop_bath.tres": {
 			"layout": "res://data/levels/ch6_pawnshop_bath_map.json",
-			"level_sha256": "ed6e7eeecf88a3e18584d4175e51cfc6196b9f16c6623b074c353e16bfe46555",
+			"level_sha256": "2704f24c8dae4780f37301774b7e32eae5c5523527692c0d2d1d8bebbf0f56d0",
 			"layout_sha256": "21d76fa0784f19524499b7b5936086b38ba9ef0e58e6cd0fa63817bbbeb49fd9",
 			"paths": {
 				"res://art/environment/scene_props/pawnshop_bathroom/pawnshop_bathroom__slippers_mat.png": true,
@@ -6268,7 +6328,7 @@
 		},
 		"res://data/levels/ch6_rain_chase_alley.tres": {
 			"layout": "res://data/levels/ch6_rain_chase_alley_map.json",
-			"level_sha256": "1eaef1e0ccdc2acffbbe124030d988462efe073cd32e59aae7384571d24f0500",
+			"level_sha256": "c2f57f762e9e4694f0d6d571ad626f39c921e131dda32aec3d64739a0a6f3a28",
 			"layout_sha256": "ca24d0b3bde60484033da9d73cd1c62985d023197e891534a774b1b4926d07e4",
 			"paths": {
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__catwalk_section.png": true,
@@ -6359,7 +6419,7 @@
 		},
 		"res://data/levels/ch6_recording_booth.tres": {
 			"layout": "res://data/levels/ch6_recording_booth_map.json",
-			"level_sha256": "ab2895b634be7386e555cdd151e40ad28ebcabc9a3e1f4613c666018db527cc6",
+			"level_sha256": "502ef3f7686f21ad05075f5774edbd3fcb46b9c95f0a7c5ab0124a738929e8b6",
 			"layout_sha256": "a195cfeec37eb271a9abb55cd07fdfcb5240adf96eeb67e103d1d9533cdb1816",
 			"paths": {
 				"res://art/environment/scene_props/recording_booth/recording_booth__mixing_console.png": true,

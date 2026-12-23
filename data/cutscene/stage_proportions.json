@@ -566,6 +566,16 @@
   "pawnshop_kitchen__water_urn": {
    "kind": "crate"
   },
+  "common__soot": {
+   "kind": "wall_decor",
+   "exempt": "牆上的油煙痕，不是一件東西；從爐子往上燻到人搆不到的高度"
+  },
+  "pawnshop_kitchen__bowl_shelf": {
+   "kind": "wall_decor"
+  },
+  "pawnshop_kitchen__scallion_window": {
+   "kind": "residential_window"
+  },
   "pawnshop_kitchen__hanging_pans": {
    "kind": "wall_decor"
   },

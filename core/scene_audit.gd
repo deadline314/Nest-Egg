@@ -19,6 +19,8 @@ const EDGE_TOLERANCE := 4.0
 const BODY_CELLS := 2
 ## 門的最低高度（像素）：矮於主角的門看起來像洞。
 const MIN_DOOR_HEIGHT := 32
+## 畫出來的門要比凜（站著 58 像素）高一個頭；只有互動範圍、不畫門的出入口照上面那條。
+const MIN_DRAWN_DOOR_HEIGHT := 68
 ## 梯子頂端離天花板最多可以差幾格，再多就是「梯子沒爬到頂」。
 const LADDER_CEILING_SLACK := 1
 ## 主角的移動能力（格）：跳上、橫跨（保守值，比實際略低；與 tools/level/build_ch1.py 的可達性檢查一致）。
@@ -328,8 +330,9 @@ static func _check_portal(data: LevelData, layout: LevelLayout, portal: PortalDa
 	var where := "%s %s" % [data.id, _cell_text(cell)]
 	if portal.style == "road":
 		return
-	if portal.height < MIN_DOOR_HEIGHT:
-		_add(issues, WARN, "door_small", where, "出入口 %s 只有 %d 像素高，比主角還矮" % [portal.id, portal.height])
+	var lowest := MIN_DRAWN_DOOR_HEIGHT if portal.style == "door" else MIN_DOOR_HEIGHT
+	if portal.height < lowest:
+		_add(issues, WARN, "door_small", where, "出入口 %s 只有 %d 像素高，至少要 %d，主角才走得過去" % [portal.id, portal.height, lowest])
 	if portal.style != "ladder":
 		return
 	# 梯子：頂端要接到天花板或平台；離天花板還差好幾格，看起來就是「梯子太短、旁邊空間很高」。

@@ -95,6 +95,10 @@
 | `art/environment/scene_props/basement/basement__cash_envelopes.png` | 「給凜」保留，鈔票是色塊與線條 |
 | `art/environment/scene_props/pawnshop_kitchen/pawnshop_kitchen__lunch_left_for_today.png` | 「今天的」保留 |
 | `art/environment/scene_props/factory_office/factory_office__scattered_papers.png` | 線條 |
+| `art/environment/scene_props/lamps/lamps__tube_batten.png` | 銘牌空白 |
+| `art/environment/scene_props/lamps/lamps__gooseneck_sign.png` | 無 |
+| `art/environment/scene_props/lamps/lamps__highbay_pendant.png` | 只剩警告圖形 |
+| `art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_table_world_empty.png` | 瓶標只剩色塊 |
 | `art/characters/guest_chen/parts/arm_lower.png` | 線條 |
 | `art/characters/ye/parts/arm_lower.png` | 無 |
 | `art/characters/ye/parts/hand.png` | 線條 |
@@ -107,14 +111,11 @@
 | `art/environment/scene_props/control_room/control_room__server_rack_small.png` | 機櫃標籤一行假字 |
 | `art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_making_table.png` | 桌邊紙條八行假字 |
 | `art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_table_empty.png` | 醬油瓶標籤上像字的筆劃 |
-| `art/environment/scene_props/dawn_noodle_stall/dawn_noodle_stall__noodle_table_world_empty.png` | 醬油瓶標籤上像字的筆劃 |
 | `art/environment/scene_props/dock_warehouse/dock_warehouse__sluice_gate.png` | 刻度 1 2 6 5 (反 3) 0 7 8 不照順序又反寫 |
 | `art/environment/scene_props/ending_a_stall/ending_a_stall__half_washed_tags.png` | 泡糊的字像真字又不成字 |
 | `art/environment/scene_props/factory_office/factory_office__team_photo_frame.png` | 照片布條假字 |
 | `art/environment/scene_props/flood_street/flood_street__drowned_van.png` | 車門貼畫一行大假字 |
 | `art/environment/scene_props/guest_book_room/guest_book_room__keepsakes_tray.png` | 紙條上像真字又不成字 |
-| `art/environment/scene_props/lamps/lamps__highbay_pendant.png` | 警告貼紙下一行 |
-| `art/environment/scene_props/lamps/lamps__tube_batten.png` | 銘牌一行假字 |
 | `art/environment/scene_props/ledger_hall/ledger_hall__cell_wall.png` | 暗格裡淡淡的假數字 |
 | `art/environment/scene_props/ledger_hall/ledger_hall__floating_glass_panels.png` | 三片玻璃整片假字 |
 | `art/environment/scene_props/ledger_hall/ledger_hall__shen_notebook.png` | 「四、雙方同意。」對；內文整頁假英文草書 |
@@ -419,7 +420,6 @@
 | `art/environment/props/shop_shelf.png` | 綠色書背有黑色假字 | 假字或錯字 |
 | `art/environment/scene_props/basement_door/basement_door__fuse_box.png` | 儀表與門上標籤的假數字 | 假字或錯字 |
 | `art/environment/scene_props/harbor_plaza/harbor_plaza__plaza_lamps.png` | 布條的假字、霓虹的假字 | 假字或錯字 |
-| `art/environment/scene_props/lamps/lamps__gooseneck_sign.png` | 塗鴉像 S | 假字或錯字 |
 | `art/environment/scene_props/rain_chase_alley/rain_chase_alley__pallet_pile.png` | 圓印章裡有像 b 的字 | 假字或錯字 |
 | `art/environment/scene_props/revival_room/revival_room__vitals_monitor.png` | 畫面上有假數字 | 假字或錯字 |
 | `art/environment/scene_props/tower_floors/tower_floors__ledger_wall_white.png` | 書背下緣的假字，像 81／S1 | 假字或錯字 |

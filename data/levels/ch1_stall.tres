@@ -20,6 +20,8 @@ localized_locked_text = Dictionary[String, String]({"en": "Talk things over with
 prompt = "{interact} 回當舖"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Return to the pawnshop", "ja": "{interact} 質屋へ戻る"})
 cinematic_preview_scene = &"ch1_c14_home"
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]

@@ -34,6 +34,8 @@ locked_text = "盤還在保險箱裡，拿了再走上層通道。"
 localized_locked_text = Dictionary[String, String]({"en": "The disk is still in the safe. Take it, then use the upper passage.", "ja": "ディスクはまだ金庫の中。取ってから上の通路へ。"})
 prompt = "{interact} 上層通道：前往館外交接櫃"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Take the upper route to the handover locker", "ja": "{interact} 上層通路で引き渡しロッカーへ"})
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]
@@ -56,8 +58,8 @@ locked_text = "先拿到倉庫的資料盤。"
 localized_locked_text = Dictionary[String, String]({"en": "Get the warehouse data disk first.", "ja": "先に倉庫のデータディスクを手に入れる。"})
 prompt = "{interact} 走維修通道"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Take the maintenance passage", "ja": "{interact} 保守通路へ"})
-width = 24
-height = 56
+width = 32
+height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_3"]
