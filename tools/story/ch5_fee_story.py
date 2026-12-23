@@ -47,5 +47,5 @@ def install(source, dispatch):
         say("label", PAGE),
         wait(0.5),
         say("rin", "五萬二。……上面寫的全都是我的名字。"),
-        say("rin", "那些根本不是保費。……阿梨那裡什麼客人都有，我去問問看她。"),
+        say("rin", "那些根本不是保費。……那每次載我回來的錢，是誰付的？我去問阿梨。"),
     ), mode="animated")

@@ -34,7 +34,7 @@ def install(source, dispatch, chapter):
     notice = "ch5_t_gray_wage_menu"
     dispatch[COUNTER] = ["ch5_t_gray_wage_paid", notice, "ch5_t_gray_wage_wait"]
     source.add("ch5_t_gray_wage_wait", "5.10",
-               (("rin", "葉還在店裡等，我要先回去一趟。"),), when=negate(eligible))
+               (("rin", "這個等一下再看，我先把老K的事弄清楚。"),), when=negate(eligible))
     source.add(notice, "5.10", (
         ("label", f"這一期工錢是 {AMOUNT} 信用點。付清以後，可以從小桌旁邊走到電話亭巷。"),
         ("rin", "八百。……每次人家把我載回來，這個錢都是老K在付嗎？"),

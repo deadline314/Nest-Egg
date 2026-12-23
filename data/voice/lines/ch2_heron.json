@@ -67,7 +67,7 @@
    ["ch2_t_s02_relisten_02","我這裡還有一頂帽子，帽沿有補過。如果有人認得，請到港區電臺跟我說一聲。","帽子が一つ残っている。つばの縫い目に見覚えがある人は、港区放送局に伝言してほしい。","I still have one hat. If anyone recognizes the stitching on the brim, please leave a message at Harbor District Radio.",{"emotion":"cold","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s02_save_late": [
-   ["ch2_t_s02_save_late_01","他還在念。……林兆安，對，就是這個名字。","まだ読んでる。……林兆安、そうだ、林兆安。","Still reading them. ...Lin Zhao'an. Right. Lin Zhao'an.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch2_t_s02_save_late_01","她還在念。……林兆安，對，就是這個名字。","まだ読んでる。……林兆安、そうだ、林兆安。","Still reading them. ...Lin Zhao'an. Right. Lin Zhao'an.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s03_tea": [
    ["ch2_t_s03_tea_01","小鬼，妳坐裡面那張，只有那張椅子還沒弄濕。","お嬢、奥に座りな。その椅子、今日はまだ水浸しじゃない。","Kid, sit in here. That stool isn't soaked yet today.",{"emotion":"tease","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
@@ -298,7 +298,7 @@
    ["ch2_t_sq8_ask_04","妳付得起嗎？","払えるの？","Can you afford it?",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_sq8_ask_05","付不起也要先排啊，不然還能怎麼辦。","払えなくたって並ぶしかないでしょう。","No. I'm still standing in line. What else am I going to do?",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_sq8_ask_06","妳等一下會不會經過復原館？可以幫我帶這壺湯過去嗎？他每次醒來都說很冷。","このあと復元館のほう通る？　このスープ、持ってってくれない？　あの人、起きるといつも寒がるから。","You going past the Restoration Hall? Take this soup for me. He always wakes up cold.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_sq8_ask_07","那邊有一個叫阿梨的，妳拿給她就好。","そこに梨って子がいるから、渡してくれればいい。","There's a girl there named Pear. Just give it to her.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch2_t_sq8_ask_07","那邊外面有寄放架，妳幫我放上去就好。","外に預かり棚があるから、そこに置いてくれればいい。","There's a drop-off shelf outside. Just leave it there for me.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_sq8_waiting": [
    ["ch2_t_sq8_waiting_01","妳放在外面的寄放架上就好，阿梨會幫我看著。蓋子要記得轉緊，不然湯會漏出來。","外の預かり棚に置いといて、梨が見ててくれるから。蓋はきつく閉めてね、漏れるの。","Put it on the shelf outside, Pear'll watch it. Screw the lid on tight. It leaks.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

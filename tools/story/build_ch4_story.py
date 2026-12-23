@@ -86,6 +86,7 @@ def _opening(source, dispatch):
     ), cancel_choice_on_back=True)
     source.add("ch4_t_signed", "02", (
         ("rin", "我簽好了。……我寫字就是這樣，沒辦法再漂亮了。"),
+        ("egret", "護士說，月報十七那一批的取件聯放在她的床頭櫃裡。妳自己跟她借。"),
     ), when=negate(flag(SIGNED)), mode="animated", completion=(set_flag(SIGNED),))
     source.add("ch4_t_reception_return", "02", (
         ("egret", "進去吧，坐在窗邊摺毛巾的那個就是她。"),

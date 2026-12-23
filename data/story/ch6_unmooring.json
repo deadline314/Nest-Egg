@@ -1167,9 +1167,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……是收音機裡面那個聲音。",
-     "ja": "……ラジオの人だ。",
-     "en": "...It's the woman from the radio."
+     "text": "……這個聲音，我好像在哪裡聽過。",
+     "ja": "……この声、どこかで聞いたことある。",
+     "en": "...I've heard that voice somewhere."
     },
     {
      "do": "wait",
@@ -1865,9 +1865,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我有聽過妳的廣播。我在修收音機的那天，妳正在念名字。",
-     "ja": "聴いたことある。ラジオを直した日、名前を読んでた。",
-     "en": "I've heard you. The day I fixed the radio, you were reading names."
+     "text": "妳剛剛在廣場念的那三個名字，我有聽到。",
+     "ja": "さっき広場で読んでた三人の名前、聞いてた。",
+     "en": "Those three names you read in the plaza. I heard them."
     }
    ],
    "overlay": true,
@@ -6217,7 +6217,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "你等一下，我要先回家。",
+     "text": "妳等一下，我要先回家。",
      "ja": "待ってて。先に家に帰る。",
      "en": "You can wait. I'm going home first."
     },

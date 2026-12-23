@@ -141,7 +141,7 @@ def explain_steps(say):
     return (
         *_open(False),
         cam(**SHOT_RIN, t=0.0), wait(0.4),
-        say("rin", "你筆記的最後一頁是空的。你每天都在問我的那句，怎麼沒有寫上去？"),
+        say("rin", "桌上那本筆記，寫的都是我的事。你每天都在問我的那句，怎麼沒有寫上去？"),
         cam(**SHOT_K, t=0.0), wait(0.3),
         say("old_k", "那句我不會忘記，不用寫。"),
         wait(0.6),

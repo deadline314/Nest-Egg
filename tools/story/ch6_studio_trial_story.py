@@ -22,7 +22,7 @@ def add_studio_trial(source, dispatch, request):
     dispatch[YARD_SU] = [MEETING]
     source.add(MEETING, "6.03", steps=(
         say("su", "進來吧，這間不會漏水。門上的燈亮起來的時候，請妳不要說話。"),
-        say("rin", "我有聽過妳的廣播。我在修收音機的那天，妳正在念名字。"),
+        say("rin", "妳剛剛在廣場念的那三個名字，我有聽到。"),
     ), when=all_of(powered, negate(met)), mode="animated", completion=(set_flag(MET),),
         cancel_on_skip=True)
 

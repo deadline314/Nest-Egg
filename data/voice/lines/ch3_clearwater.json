@@ -2,7 +2,7 @@
  "_doc": "由 python tools/story/vo_script.py ch3_clearwater 產生，不要手改。每一句：[音檔名, 中文, 日文, 英文, 語氣]（design/23-dialogue-voice §3）。",
  "scenes": {
   "ch3_t_c00_breakfast": [
-   ["ch3_t_c00_breakfast_01","妳先把早餐吃完再出門。昨天晚上妳就只喝了一杯茶喔。","朝飯を食ってから出かけろ。ゆうべは茶を一杯飲んだだけだろうが。","Eat your breakfast before you go. All you had last night was a cup of tea.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c00_breakfast_01","妳先把早餐吃完再出門。昨天那碗飯，妳只吃兩口就去睡了喔。","朝飯を食ってから出かけろ。ゆうべの飯、二口で寝ちまっただろうが。","Eat your breakfast before you go. Last night you had two bites and went to bed.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c00_breakfast_02","我要去診所查一張表。","診療所に行ってくる。表を一枚見るだけ。","I'm going up to the clinic. Just to look at a sheet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c00_breakfast_03","上面那邊……有什麼好去的。妳要查什麼，叫鷺幫妳去查就好了嘛。","上なんか……見るもんもないだろう。表なら鷺に取ってこさせろ。","Up there? ...What's there to see? If you want a sheet, have Egret get it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c00_breakfast_04","她禮拜天不工作的。","日曜は休みだって。","She doesn't work Sundays.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
@@ -358,7 +358,7 @@
    ["ch3_t_c20_rest_05","妳們不要再叫她去那種會死人的地方了。……算我求妳。","もうあの子を、死ぬような場所に行かせんでくれ。……頼む。","Don't send her anywhere she'll die. Not again. ...I'm begging you.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}],
    ["ch3_t_c20_rest_06","剛剛有人送來一份月報的異議，內容寫得很仔細。是她寫的嗎？","先ほど、月報への異議が届きました。とても丁寧に書かれています。あの方が？","A dispute over the monthly report just came in. It's very thorough. Is it hers?",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"question"}],
    ["ch3_t_c20_rest_07","對，她寫字都是這樣，一筆一筆慢慢寫。……她有來過這裡？","あの子の字だ、一画ずつ書く。……ここに来たのか？","That's how she writes. One stroke at a time. ...She was here?",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"question"}],
-   ["ch3_t_c20_rest_08","下午送來的，她說不定還在樓上看房子。","午後に届きました。まだ上で、お部屋をご覧かもしれません。","It came this afternoon. She may still be upstairs, looking at rooms.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}]
+   ["ch3_t_c20_rest_08","才送來沒多久，她說不定還在樓上看房子。","届いたばかりです。まだ上で、お部屋をご覧かもしれません。","It only just came in. She may still be upstairs, looking at rooms.",{"emotion":"neutral","intensity":2,"volume":"whisper","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c20_react": [
    ["ch3_t_c20_react_01","他今天早上還叫我把蛋吃掉。","今朝、卵食えって言ってたくせに。","This morning he was telling me to eat my egg.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],

@@ -2234,7 +2234,7 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "他還在念。……林兆安，對，就是這個名字。",
+     "text": "她還在念。……林兆安，對，就是這個名字。",
      "ja": "まだ読んでる。……林兆安、そうだ、林兆安。",
      "en": "Still reading them. ...Lin Zhao'an. Right. Lin Zhao'an."
     }
@@ -6309,9 +6309,9 @@
     },
     {
      "speaker": "flyer",
-     "text": "那邊有一個叫阿梨的，妳拿給她就好。",
-     "ja": "そこに梨って子がいるから、渡してくれればいい。",
-     "en": "There's a girl there named Pear. Just give it to her."
+     "text": "那邊外面有寄放架，妳幫我放上去就好。",
+     "ja": "外に預かり棚があるから、そこに置いてくれればいい。",
+     "en": "There's a drop-off shelf outside. Just leave it there for me."
     }
    ],
    "when": {

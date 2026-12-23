@@ -15,7 +15,7 @@ def install(source, dispatch, chapter):
     ready = all_of(flag(OFFER_SETTLED), negate(flag(CALL_REQUESTED)))
     dispatch[BOOTH] = ["ch5_t_ledger_call_revisit", INTRO, "ch5_t_ledger_call_wait"]
     source.add("ch5_t_ledger_call_wait", "5.11", (
-        ("rin", "葉還在店裡，我先回去叫她走，再打電話給燈。"),
+        ("rin", "電話可以打。……可是我還不知道要跟燈講什麼。"),
     ), when=negate(flag(OFFER_SETTLED)))
     source.add(INTRO, "5.11", (
         ("rin", "電話還可以打。……我要從哪裡開始講？"),

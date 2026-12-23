@@ -4,7 +4,7 @@
   "ch6_t_offer_approach": [
    ["ch6_t_offer_approach_01","這幾位的家人還在找他們，我今天再念一次名字。","まだ返事のない名前です。今日も、もう一度読みます。","These names have had no reply. I will read them again today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_offer_approach_02","陳海生、周美蘭、林兆安，你們的家人有來找過你們。","陳海生、周美蘭、林兆安。あなたがたのご家族が訪ねてきました。","Chen Haisheng, Zhou Meilan, Lin Zhaoan. Your families came by.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_offer_approach_03","……是收音機裡面那個聲音。","……ラジオの人だ。","...It's the woman from the radio.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_offer_approach_03","……這個聲音，我好像在哪裡聽過。","……この声、どこかで聞いたことある。","...I've heard that voice somewhere.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_offer_approach_04","之前在打聽帳本的人就是她。妳說要給大家看，我就去聯絡她了。","前に帳簿のことを聞き回ってた人、この人だよ。みんなに見せたいって言うから、返事しといた。","She's the one who was asking around about the ledger. You said you wanted everyone to see it, so I got back to her.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_offer_approach_05","店裡那邊我也有幫妳聽著。老K已經睡著了，還在打呼，妳放心。","店の回線、ずっと聴いてるからね。老K、いびきかいてる。大丈夫。","I've got the shop line open the whole time. Old K's snoring. He's fine.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_offer_approach_06","我是蘇。橋頭現在積水四公分，風從東邊來。妳到橋頭等白燈亮，我會把高架放下來。","蘇です。水位四センチ、東の風。橋のたもとで白い灯を待って。高架が下ります。","This is Wake. Water at four centimeters, wind from the east. Wait for the white light.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
@@ -30,7 +30,7 @@
   ],
   "ch6_t_meet_su_studio": [
    ["ch6_t_meet_su_studio_01","進來吧，這間不會漏水。門上的燈亮起來的時候，請妳不要說話。","入って。ここは雨漏りしない。扉の灯が点いている間は、話さないこと。","Come in. This room doesn't leak. When the light over the door is on, no talking.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_meet_su_studio_02","我有聽過妳的廣播。我在修收音機的那天，妳正在念名字。","聴いたことある。ラジオを直した日、名前を読んでた。","I've heard you. The day I fixed the radio, you were reading names.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_meet_su_studio_02","妳剛剛在廣場念的那三個名字，我有聽到。","さっき広場で読んでた三人の名前、聞いてた。","Those three names you read in the plaza. I heard them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_trial_read_scope": [
    ["ch6_t_trial_read_scope_01","妳廣播說的那頂帽子，現在還在嗎？","あの帽子、まだ持ってる？","Do you still have that cap?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
@@ -129,7 +129,7 @@
   ],
   "ch6_t_shen_call": [
    ["ch6_t_shen_call_01","來找我。","会いに来て。","Come find me.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
-   ["ch6_t_shen_call_02","你等一下，我要先回家。","待ってて。先に家に帰る。","You can wait. I'm going home first.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+   ["ch6_t_shen_call_02","妳等一下，我要先回家。","待ってて。先に家に帰る。","You can wait. I'm going home first.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
   ],
   "ch6_t_shen_call_revisit": [
    ["ch6_t_shen_call_revisit_01","來電署名沈望，這通電話從舊線轉進來。","発信者の署名は沈望。この通話は旧回線から転送されています。","The caller is signed Shen Wang. This call is coming in over an old line.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],

@@ -20,7 +20,7 @@ def add_pear_testimony(source, dispatch, chapter):
     ready = all_of(flag(LEDGER_COMPARED), negate(flag(DATES)))
     dispatch["pear"] = ["ch5_t_pear_review_offer", "ch5_t_pear_question", "ch5_t_pear_wait"]
     source.add("ch5_t_pear_wait", "5.03", (
-        ("ali", "妳先把家裡那兩張單子對完，我來幫妳找日期。"),
+        ("ali", "妳先回家把帳本看完，我來幫妳找日期。"),
     ), when=negate(flag(LEDGER_COMPARED)), mode="animated")
     source.add("ch5_t_pear_question", "5.03", (
         ("rin", "有一個穿灰色外套的人，會來妳店裡嗎？"),
@@ -39,7 +39,7 @@ def add_pear_testimony(source, dispatch, chapter):
     _review(source)
     source.quests.append(Quest(
         "ch5_pear_testimony", "main", "到復原館跟阿梨對日期",
-        "當舖的帳看過了。原帳上的搬運費是誰付的，去復原館問阿梨。",
+        "老K抽的不是保費。每次載凜回來的錢是誰付的，去復原館問阿梨。",
         "", DATES,
         (QuestStep("到復原館吧台，問阿梨灰衣人是哪幾天來的。", DATES, "pear"),),
         visible_flags=(LEDGER_COMPARED,), completion_requires_steps=True,
@@ -59,7 +59,7 @@ def _review(source):
          "這是搬運費的收條。……上面沒有寫是誰收的。"),
         ("dates", "看阿梨的交班日期", "看看蓋章的日期。",
          "每次來的都是同一個人。……那是誰拿錢給他的？"),
-        ("ledger", "看舊帳裡的搬運費", "看看原帳留下的記號。",
+        ("ledger", "看舊廠的原帳", "看看原帳留下的記號。",
          "這裡也沒有寫是誰付的錢。……老K會不會知道？"),
     )
     options = []

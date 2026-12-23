@@ -421,7 +421,7 @@
    ["ch1_t_egret_sunday_07","把茶喝了啦，都要涼掉了。","茶、飲みな。冷めちまうよ。","Drink your tea. It's going cold.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"叫她喝茶"}]
   ],
   "ch1_t_egret_sunday_revisit": [
-   ["ch1_t_egret_sunday_revisit_01","就跟妳說禮拜天不行了，妳還問。快去工作啦。","日曜は日曜だよ、しつこいね。仕事しな。","Sunday's Sunday. Quit asking. Go work.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"揮手趕人"}]
+   ["ch1_t_egret_sunday_revisit_01","又怎麼啦？禮拜天我不去，妳問幾次都一樣。","今度は何？日曜は行かないよ。何回聞いても同じ。","What now? I'm not coming Sunday. Ask all you like.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"揮手趕人"}]
   ],
   "ch1_t_label_watch": [
    ["ch1_t_label_watch_01","都三年了，他不會來了啦。","もう三年だよ。来ないって。","It's been three years. He's not coming.",{"emotion":"cold","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"講得很直"}],
@@ -462,7 +462,7 @@
    ["ch1_t_lamp_voice_prompt_01","幹嘛？我還在啊。","なに？　まだいるよ。","What? I'm still here.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"隨口"}]
   ],
   "ch1_t_lamp_voice_first": [
-   ["ch1_t_lamp_voice_first_01","亭子裡那個「歡迎使用」，是不是你？","ボックスの「ようこそ」って声、お前だろ？","That \"Welcome to\" voice in the booth. Is that you?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"試探"}],
+   ["ch1_t_lamp_voice_first_01","電話亭裡面那個錄音，是不是你的聲音？","電話ボックスの録音、あれお前の声だろ？","That recording in the phone booth. Is that your voice?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"試探"}],
    ["ch1_t_lamp_voice_first_02","那個喇叭那麼爛，誰的聲音放出來都像我啦。","あんなボロいスピーカーじゃ、誰が喋っても僕に聞こえるって。","With a speaker that busted, everybody sounds like me.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"fast","contour":"statement","note":"開玩笑躲開，講得快"}],
    ["ch1_t_lamp_voice_first_03","你講話也像那個喇叭。","お前の声もあのスピーカーみたいだ。","You sound like that speaker, too.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"回嘴"}],
    ["ch1_t_lamp_voice_first_04","欸，妳這樣講很傷人。","えー、傷つくなあ。","Hey. Ouch.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"硬要接玩笑"}]
@@ -603,7 +603,7 @@
    ["ch1_p_k_after_01","飯在廚房，從旁邊那扇門進去就是了。妳吃完再上屋頂喔。","飯は台所だ、横の戸から入れ。食ってから屋上に行くんだぞ。","Food's in the kitchen, through that side door. Eat before you go up on the roof.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"像吩咐家裡人"}]
   ],
   "ch1_hub_brief": [
-   ["ch1_hub_brief_01","就跟妳說禮拜天不行了，妳還問。快去工作啦。","日曜は日曜だよ、しつこいね。仕事しな。","Sunday's Sunday. Quit asking. Go work.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"揮手趕人"}]
+   ["ch1_hub_brief_01","又怎麼啦？禮拜天我不去，妳問幾次都一樣。","今度は何？日曜は行かないよ。何回聞いても同じ。","What now? I'm not coming Sunday. Ask all you like.",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"揮手趕人"}]
   ],
   "death_sequences": [
    ["death_sequences_01","再來一次，沒關係。","もう一度でいい。大丈夫。","Try again, it's fine.",{"emotion":"warm","intensity":1,"volume":"soft","pace":"slow","contour":"statement","note":"天穹的錄音，溫柔、緩慢"}],

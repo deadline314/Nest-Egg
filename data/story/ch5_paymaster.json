@@ -161,7 +161,7 @@
    "id": "ch5_pear_testimony",
    "kind": "main",
    "title": "到復原館跟阿梨對日期",
-   "background": "當舖的帳看過了。原帳上的搬運費是誰付的，去復原館問阿梨。",
+   "background": "老K抽的不是保費。每次載凜回來的錢是誰付的，去復原館問阿梨。",
    "reward": "",
    "complete_flag": "ch5_pear_dates_confirmed",
    "steps": [
@@ -185,8 +185,8 @@
    "completion_requires_steps": true,
    "title_ja": "復元館で梨に日付を確かめる",
    "title_en": "Ask Pear about the dates at Restoration Hall",
-   "background_ja": "質屋の帳簿は照合できた。原簿の運搬料を追うため、復元館で梨に聞く。",
-   "background_en": "The pawnshop accounts match. Ask Pear at Restoration Hall about the hauling fees in the original ledger."
+   "background_ja": "老Kが抜いていたのは保険料ではなかった。凛を運んだ金を誰が払ったのか、復元館で梨に聞く。",
+   "background_en": "Old K wasn't taking insurance money. Ask Pear at the Restoration Hall who paid to have Rin carried back."
   },
   {
    "id": "ch5_voice_lock",
@@ -340,7 +340,7 @@
    "id": "ch5_ye_pawnshop_offer",
    "kind": "main",
    "title": "回當舖聽葉開什麼條件",
-   "background": "贖回的條件看過了。葉在當舖等，要你簽保密，給的錢剛好一樣多。",
+   "background": "贖回的條件看過了。葉來了，在當舖櫃台等你。",
    "reward": "",
    "complete_flag": "ch5_ye_offer_declined",
    "steps": [
@@ -364,8 +364,8 @@
    "completion_requires_steps": true,
    "title_ja": "質屋に戻って葉の条件を聞く",
    "title_en": "Hear Ye's terms at the pawnshop",
-   "background_ja": "凛は買い戻し条項を読んだ。質屋にいる葉が、同じ額で守秘を求めている。",
-   "background_en": "Rin has read the redemption clause. Ye is at the pawnshop, offering the same sum for silence."
+   "background_ja": "買い戻しの条件は読んだ。葉が来て、質屋のカウンターで待っている。",
+   "background_en": "You've read the redemption terms. Ye is here, waiting at the pawnshop counter."
   },
   {
    "id": "ch5_gray_first_wage",
@@ -1707,9 +1707,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "那些根本不是保費。……阿梨那裡什麼客人都有，我去問問看她。",
-     "ja": "保険料なんかじゃなかったんだ。……阿梨のとこにはいろんな客が来る。聞いてみよう。",
-     "en": "So it was never for the insurance. ...All kinds of people come through Pear's place. I'll go ask her."
+     "text": "那些根本不是保費。……那每次載我回來的錢，是誰付的？我去問阿梨。",
+     "ja": "保険料なんかじゃなかったんだ。……じゃあ、毎回私を運んだ金は誰が払ってた？梨に聞いてみよう。",
+     "en": "So it was never for the insurance. ...Then who paid to have me carried back every time? I'll ask Pear."
     }
    ],
    "overlay": true
@@ -1720,9 +1720,9 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "妳先把家裡那兩張單子對完，我來幫妳找日期。",
-     "ja": "先におうちの二枚を見比べてきて。日付は私が探しとくから。",
-     "en": "You go sort out those two papers at home. I'll look up the dates for you."
+     "text": "妳先回家把帳本看完，我來幫妳找日期。",
+     "ja": "先におうちの帳簿を見てきて。日付は私が探しとくから。",
+     "en": "You go finish that ledger at home. I'll look up the dates for you."
     }
    ],
    "overlay": true,
@@ -2030,11 +2030,11 @@
       },
       {
        "id": "ledger",
-       "text": "看舊帳裡的搬運費",
+       "text": "看舊廠的原帳",
        "explanation": "看看原帳留下的記號。",
        "target": "ch5_t_pear_review_ledger",
-       "ja": "古い原簿の運搬料を見る",
-       "en": "Check hauling fees in the ledger",
+       "ja": "旧工場の原簿を見る",
+       "en": "Check the factory ledger",
        "explanation_ja": "原簿に残った印を確認する。",
        "explanation_en": "Review the mark in the ledger."
       },
@@ -4065,9 +4065,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "你筆記的最後一頁是空的。你每天都在問我的那句，怎麼沒有寫上去？",
-     "ja": "ノートの最後、空だった。毎日私に聞くあれ、なんで書いてないの？",
-     "en": "The last page of your notebook's empty. That thing you ask me every day. Why isn't it in there?"
+     "text": "桌上那本筆記，寫的都是我的事。你每天都在問我的那句，怎麼沒有寫上去？",
+     "ja": "机のノート、私のことばっかりだった。毎日私に聞くあれ、なんで書いてないの？",
+     "en": "That notebook on the table. It's all about me. That thing you ask me every day. Why isn't it in there?"
     },
     {
      "do": "camera",
@@ -5158,15 +5158,8 @@
         "equals": true
        },
        {
-        "any": [
-         {
-          "flag": "sq7_ye_name_seen",
-          "equals": true
-         },
-         {
-          "item": "ch3_ahan_tape"
-         }
-        ]
+        "flag": "sq7_ye_name_seen",
+        "equals": true
        },
        {
         "not": {
@@ -5937,15 +5930,8 @@
         "equals": true
        },
        {
-        "any": [
-         {
-          "flag": "sq7_ye_name_seen",
-          "equals": true
-         },
-         {
-          "item": "ch3_ahan_tape"
-         }
-        ]
+        "flag": "sq7_ye_name_seen",
+        "equals": true
        },
        {
         "not": {
@@ -5989,9 +5975,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "妳手上寫的那個阿翰，是妳哥哥吧。",
-     "ja": "手に書いてある翰って、お兄さんだろ。",
-     "en": "Ahan, on your hand. He's your brother, isn't he."
+     "text": "妳手上寫的是阿翰。……為什麼要寫在手上？",
+     "ja": "手の、翰って名前だよね。……なんで手に書くの？",
+     "en": "That's Ahan, on your hand. ...Why write it there?"
     },
     {
      "do": "wait",
@@ -6000,9 +5986,9 @@
     {
      "do": "say",
      "speaker": "ye",
-     "text": "……對。我每天早上都要重寫一次，因為洗手就會洗掉。",
-     "ja": "……毎朝、書き直すんです。手を洗うと、消えてしまうので。",
-     "en": "...I write it again every morning. It comes off when I wash my hands."
+     "text": "他是我哥哥。我每天早上都要重寫一次，因為洗手就會洗掉。",
+     "ja": "兄です。毎朝、書き直すんです。手を洗うと、消えてしまうので。",
+     "en": "He's my brother. I write it again every morning. It comes off when I wash my hands."
     }
    ],
    "overlay": true,
@@ -6013,15 +5999,8 @@
       "equals": true
      },
      {
-      "any": [
-       {
-        "flag": "sq7_ye_name_seen",
-        "equals": true
-       },
-       {
-        "item": "ch3_ahan_tape"
-       }
-      ]
+      "flag": "sq7_ye_name_seen",
+      "equals": true
      },
      {
       "not": {
@@ -6173,9 +6152,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "葉還在店裡等，我要先回去一趟。",
-     "ja": "葉がまだ店にいる。先に戻ろう。",
-     "en": "Ye's still at the shop. I'd better go back first."
+     "text": "這個等一下再看，我先把老K的事弄清楚。",
+     "ja": "これは後で見る。先に老Kのことをはっきりさせる。",
+     "en": "I'll look at this later. First I need to get things straight about Old K."
     }
    ],
    "when": {
@@ -6462,9 +6441,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "葉還在店裡，我先回去叫她走，再打電話給燈。",
-     "ja": "先に店に戻って葉を帰す。灯に電話するのはそのあとだ。",
-     "en": "I'll go back and get rid of Ye first. Then I'll call Wick."
+     "text": "電話可以打。……可是我還不知道要跟燈講什麼。",
+     "ja": "電話は通じる。……でも、灯に何て言えばいいか、まだ分からない。",
+     "en": "The phone works. ...I just don't know what to tell Wick yet."
     }
    ],
    "when": {
@@ -7543,15 +7522,8 @@
           "equals": true
          },
          {
-          "any": [
-           {
-            "flag": "sq7_ye_name_seen",
-            "equals": true
-           },
-           {
-            "item": "ch3_ahan_tape"
-           }
-          ]
+          "flag": "sq7_ye_name_seen",
+          "equals": true
          },
          {
           "not": {
@@ -7596,15 +7568,8 @@
           "equals": true
          },
          {
-          "any": [
-           {
-            "flag": "sq7_ye_name_seen",
-            "equals": true
-           },
-           {
-            "item": "ch3_ahan_tape"
-           }
-          ]
+          "flag": "sq7_ye_name_seen",
+          "equals": true
          },
          {
           "not": {

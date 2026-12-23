@@ -742,9 +742,9 @@
   "ja": "まだ返事のない名前です。今日も、もう一度読みます。",
   "en": "These names have had no reply. I will read them again today."
  },
- "……是收音機裡面那個聲音。": {
-  "ja": "……ラジオの人だ。",
-  "en": "...It's the woman from the radio."
+ "……這個聲音，我好像在哪裡聽過。": {
+  "ja": "……この声、どこかで聞いたことある。",
+  "en": "...I've heard that voice somewhere."
  },
  "店裡那邊我也有幫妳聽著。老K已經睡著了，還在打呼，妳放心。": {
   "ja": "店の回線、ずっと聴いてるからね。老K、いびきかいてる。大丈夫。",
@@ -770,9 +770,9 @@
   "ja": "引いてきた。……もう少し。",
   "en": "It's going down. ...A little more."
  },
- "我有聽過妳的廣播。我在修收音機的那天，妳正在念名字。": {
-  "ja": "聴いたことある。ラジオを直した日、名前を読んでた。",
-  "en": "I've heard you. The day I fixed the radio, you were reading names."
+ "妳剛剛在廣場念的那三個名字，我有聽到。": {
+  "ja": "さっき広場で読んでた三人の名前、聞いてた。",
+  "en": "Those three names you read in the plaza. I heard them."
  },
  "妳廣播說的那頂帽子，現在還在嗎？": {
   "ja": "あの帽子、まだ持ってる？",
@@ -838,7 +838,7 @@
   "ja": "今の、聞いた？　……まだ並ぶの？",
   "en": "Did you hear that just now? ...You're still in line?"
  },
- "你等一下，我要先回家。": {
+ "妳等一下，我要先回家。": {
   "ja": "待ってて。先に家に帰る。",
   "en": "You can wait. I'm going home first."
  },

@@ -24,7 +24,8 @@
    ["ch4_t_reception_sign_01","妳在這邊簽個名，我們就可以進去了。寫漂亮一點，她都會拿來看。","名前を書けば入れるよ。きれいに書きな、あの人、見るから。","Sign in and we can go. Write nicely. She looks at these.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_signed": [
-   ["ch4_t_signed_01","我簽好了。……我寫字就是這樣，沒辦法再漂亮了。","書いた。……字は、これが精一杯。","Signed. ...That's just how I write.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch4_t_signed_01","我簽好了。……我寫字就是這樣，沒辦法再漂亮了。","書いた。……字は、これが精一杯。","Signed. ...That's just how I write.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_signed_02","護士說，月報十七那一批的取件聯放在她的床頭櫃裡。妳自己跟她借。","看護師が言うには、月報十七の分の受取票は棠の枕元の棚にある。自分で借りてきな。","The nurse says the slip for the report seventeen batch is in her bedside cabinet. Ask her for it yourself.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_reception_return": [
    ["ch4_t_reception_return_01","進去吧，坐在窗邊摺毛巾的那個就是她。","入りな。窓際でタオルを畳んでるのがあの人だよ。","Go on in. She's the one folding towels by the window.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

@@ -700,13 +700,13 @@
   {
    "id": "ch1_close_evening",
    "kind": "main",
-   "title": "去麵攤找阿梨",
-   "background": "盤交出去了。阿梨下班了，找你一起吃麵。",
+   "title": "忙完了，去吃點東西",
+   "background": "盤交出去了。復原館的燈還亮著，吧台有賣湯。",
    "reward": "",
    "complete_flag": "ch1_supper_done",
    "steps": [
     {
-     "title": "進復原館，到吧台找阿梨",
+     "title": "進復原館，跟吧台的人點東西",
      "complete_flag": "ch1_met_ali",
      "location": {
       "level": "res://data/levels/ch1_lounge.tres",
@@ -715,8 +715,8 @@
        19
       ]
      },
-     "title_ja": "復元館に入り、カウンターの梨と話す",
-     "title_en": "Talk to Pear at the restoration hall bar."
+     "title_ja": "復元館に入り、カウンターの人に注文する",
+     "title_en": "Go into the Restoration Hall and order from the person at the bar."
     },
     {
      "title": "問阿梨怎麼還沒回家",
@@ -753,10 +753,10 @@
    ],
    "blocked_reason": "還沒決定要不要留下來。",
    "suggestion": "到麵攤找阿梨。錢不夠可以先欠著。",
-   "title_ja": "屋台で梨に会う",
-   "title_en": "Meet Pear at the Noodle Stall",
-   "background_ja": "ディスクは渡した。仕事を終えた梨が、一緒に麺を食べようと誘っている。",
-   "background_en": "The disk is delivered. Pear is off work and wants to share her noodles.",
+   "title_ja": "一仕事終えて、腹ごしらえ",
+   "title_en": "Job's Done, Get Something to Eat",
+   "background_ja": "ディスクは渡した。復元館はまだ明るい。カウンターでスープを出している。",
+   "background_en": "The disk is handed over. The Restoration Hall is still lit, and the bar sells soup.",
    "blocked_reason_ja": "残るかどうか、まだ決めていない。",
    "blocked_reason_en": "You haven't decided whether to stay.",
    "suggestion_ja": "屋台で梨に話しかける。お金が足りなければつけにできる。",
@@ -944,7 +944,7 @@
      "title_en": "Ask Wick if that's him on the phone booth recording"
     },
     {
-     "title": "決定要不要再問一次錄音是不是他",
+     "title": "再問燈一次，錄音是不是他",
      "complete_flag": "sq5_lamp_voice_noticed",
      "location": {
       "level": "res://data/levels/ch1_booth_alley.tres",
@@ -953,8 +953,8 @@
        19
       ]
      },
-     "title_ja": "録音が彼なのかもう一度聞く。あるいは今は聞かない",
-     "title_en": "Ask again whether the recording is him, or leave it for now"
+     "title_ja": "録音が彼なのか、灯にもう一度聞く",
+     "title_en": "Ask Wick again whether the recording is him"
     }
    ],
    "visible_flags": [
@@ -2441,11 +2441,11 @@
      "options": [
       {
        "id": "save",
-       "text": "留一份摘要",
+       "text": "抄一份帶走",
        "explanation": "記下批號 M17，還有缺的那張單子。",
        "target": "ch1_t_handoff_summary",
-       "ja": "閲覧用の要約を保存する。",
-       "en": "Keep the readable summary.",
+       "ja": "写しを取って持っていく。",
+       "en": "Make a copy and take it.",
        "explanation_ja": "控え番号M17と、足りない伝票を書き留める。",
        "explanation_en": "Note down batch M17 and the slip that's missing."
       },
@@ -5033,10 +5033,10 @@
       },
       {
        "id": "return",
-       "text": "先不點",
+       "text": "先不欠",
        "explanation": "不寫欠條，也不扣錢。",
-       "ja": "いったん戻る。",
-       "en": "Go back for now.",
+       "ja": "まだ借りない。",
+       "en": "Don't put it on the tab yet.",
        "explanation_ja": "借用書は書かず、お金も引かれない。",
        "explanation_en": "No IOU, and nothing charged."
       }
@@ -7998,9 +7998,9 @@
     {
      "do": "say",
      "speaker": "egret",
-     "text": "就跟妳說禮拜天不行了，妳還問。快去工作啦。",
-     "ja": "日曜は日曜だよ、しつこいね。仕事しな。",
-     "en": "Sunday's Sunday. Quit asking. Go work."
+     "text": "又怎麼啦？禮拜天我不去，妳問幾次都一樣。",
+     "ja": "今度は何？日曜は行かないよ。何回聞いても同じ。",
+     "en": "What now? I'm not coming Sunday. Ask all you like."
     }
    ],
    "when": {
@@ -8345,9 +8345,9 @@
    "lines": [
     {
      "speaker": "rin",
-     "text": "亭子裡那個「歡迎使用」，是不是你？",
-     "ja": "ボックスの「ようこそ」って声、お前だろ？",
-     "en": "That \"Welcome to\" voice in the booth. Is that you?"
+     "text": "電話亭裡面那個錄音，是不是你的聲音？",
+     "ja": "電話ボックスの録音、あれお前の声だろ？",
+     "en": "That recording in the phone booth. Is that your voice?"
     },
     {
      "speaker": "lamp",
@@ -10233,9 +10233,9 @@
     {
      "do": "say",
      "speaker": "egret",
-     "text": "就跟妳說禮拜天不行了，妳還問。快去工作啦。",
-     "ja": "日曜は日曜だよ、しつこいね。仕事しな。",
-     "en": "Sunday's Sunday. Quit asking. Go work."
+     "text": "又怎麼啦？禮拜天我不去，妳問幾次都一樣。",
+     "ja": "今度は何？日曜は行かないよ。何回聞いても同じ。",
+     "en": "What now? I'm not coming Sunday. Ask all you like."
     },
     {
      "do": "choice",

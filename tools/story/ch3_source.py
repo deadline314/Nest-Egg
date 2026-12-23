@@ -232,7 +232,7 @@ def _morning(source: ProductionSource):
     departed = flag("ch3_departure_done")
     heard = flag("ch3_breakfast_heard")
     source.add("ch3_t_c00_breakfast", "C00", steps=ch3_kitchen.breakfast((
-        ("old_k", "妳先把早餐吃完再出門。昨天晚上妳就只喝了一杯茶喔。"),
+        ("old_k", "妳先把早餐吃完再出門。昨天那碗飯，妳只吃兩口就去睡了喔。"),
         ("rin", "我要去診所查一張表。"),
         ("old_k", "上面那邊……有什麼好去的。妳要查什麼，叫鷺幫妳去查就好了嘛。"),
         ("rin", "她禮拜天不工作的。"),
@@ -956,7 +956,7 @@ def _office(source: ProductionSource):
         stage_move("rin", OFFICE_RIN_ASIDE, OFFICE_FLOOR, t=0.8),
         stage_face("rin", 1),
         stage_pose("rin", "idle"),
-        _hear("ye", "下午送來的，她說不定還在樓上看房子。"),
+        _hear("ye", "才送來沒多久，她說不定還在樓上看房子。"),
         stage_face("old_k", -1),
         dict(stage_move("old_k", -60, OFFICE_INSIDE, t=3.0), wait=False),
         stage_wait(1.4)],

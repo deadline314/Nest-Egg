@@ -392,7 +392,7 @@ def _handoff(source):
         staging="紙捲伸出，凜取乾紙夾筆記。文件全文在背包，取紙段尾同存。")
     source.add("ch1_t_handoff_summary_prompt", "F03", (("lamp", "等一下，盤裡有一筆帳怪怪的，少了一張單子。我們要不要先抄一份？"),),
         binding="cabinet", when=all_of(flag("ch1_disk_receipt_taken"), negate(flag("ch1_market_summary_known"))),
-        options=(Option("save", "留一份摘要", "ch1_t_handoff_summary", "記下批號 M17，還有缺的那張單子。"),
+        options=(Option("save", "抄一份帶走", "ch1_t_handoff_summary", "記下批號 M17，還有缺的那張單子。"),
                  Option("return", "先退出", None, "回執在你身上，之後可以回來存摘要。")))
     source.add("ch1_t_handoff_summary", "F03", (
         ("egret", "燈跟我說了，市場修繕那筆錢找不到付款的單子。妳明天到屋頂來，我們再講。"),
@@ -532,7 +532,7 @@ def _leave(source):
     source.add("ch1_t_supper_tab_confirm", "F07", (("ali", "那兩百妳下次再拿來就好，不用算利息。"),),
         binding="ali_stall", when=unpaid_leave,
         options=(Option("confirm", "好，先欠200", "ch1_t_supper_tab", "明天的720不會自動拿來還。"),
-                 Option("return", "先不點", None, "不寫欠條，也不扣錢。")))
+                 Option("return", "先不欠", None, "不寫欠條，也不扣錢。")))
     source.add("ch1_t_supper_tab", "F07", (
         ("rin", "欠條我自己寫。"),
         ("ali", "妳的字好醜。")), binding="ali_stall", when=unpaid_leave,
@@ -691,7 +691,7 @@ def _optional(source):
         ("egret", "把茶喝了啦，都要涼掉了。")), binding="brief",
         when=all_of(flag("ch1_heard_brief"), flag("ch1_sunday_accepted"), negate(flag("asked_egret_sunday"))),
         completion=(set_flag("asked_egret_sunday"),), staging="鷺收杯看錶，用杯擋紙角，不畫私人目的地、不提棠。")
-    source.add("ch1_t_egret_sunday_revisit", "O01", (("egret", "就跟妳說禮拜天不行了，妳還問。快去工作啦。"),),
+    source.add("ch1_t_egret_sunday_revisit", "O01", (("egret", "又怎麼啦？禮拜天我不去，妳問幾次都一樣。"),),
         binding="brief", when=flag("asked_egret_sunday"))
     labels = {
         "watch": ("有個送貨員拿來當的懷錶。他說送貨遲到二十分鐘就會被罵，結果三年了都還沒來拿。", (
@@ -723,7 +723,7 @@ def _optional(source):
         options=(Option("ask", "問燈為什麼像錄音", "ch1_t_lamp_voice_first", "錄音的聲音跟他很像。", intent=(set_flag("ch1_voice_accepted"),)),
                  Option("return", "先把路走完", None, "不影響現在的主線，下次還能問。")))
     source.add("ch1_t_lamp_voice_first", "O03", (
-        ("rin", "亭子裡那個「歡迎使用」，是不是你？"),
+        ("rin", "電話亭裡面那個錄音，是不是你的聲音？"),
         ("lamp", "那個喇叭那麼爛，誰的聲音放出來都像我啦。"),
         ("rin", "你講話也像那個喇叭。"), ("lamp", "欸，妳這樣講很傷人。")), binding="voice",
         when=all_of(flag("ch1_recording_heard"), flag("ch1_voice_accepted"), negate(flag("ch1_lamp_voice_asked"))),
@@ -795,8 +795,8 @@ def _quests(source):
         Quest("ch1_handoff_disk", "main", "把資料盤交到館外交接櫃", "從倉庫上層的出口走，就會到復原館外。櫃子收了盤會給你回執，明天早上拿它領錢。", "", "ch1_handoff_done",
             (step("從樓上的出口走，把盤放進館外的交接櫃", "ch1_disk_delivered", "cabinet"), step("從交接櫃拿驗收回執", "ch1_disk_receipt_taken", "cabinet"),
              step("把 M17 那筆帳抄一份帶走", "ch1_handoff_done", "cabinet")), ("ledger_disk_obtained",), ("ledger_disk_obtained",), "還沒拿到資料盤。", "回保險箱拿盤。盤已經交了，可以到櫃子補印回執。"),
-        Quest("ch1_close_evening", "main", "去麵攤找阿梨", "盤交出去了。阿梨下班了，找你一起吃麵。", "", "ch1_supper_done",
-            (step("進復原館，到吧台找阿梨", "ch1_met_ali", "ali_lounge"), step("問阿梨怎麼還沒回家", "ch1_lounge_evening_done", "ali_lounge"),
+        Quest("ch1_close_evening", "main", "忙完了，去吃點東西", "盤交出去了。復原館的燈還亮著，吧台有賣湯。", "", "ch1_supper_done",
+            (step("進復原館，跟吧台的人點東西", "ch1_met_ali", "ali_lounge"), step("問阿梨怎麼還沒回家", "ch1_lounge_evening_done", "ali_lounge"),
              step("到麵攤，決定要不要留下來", "ch1_supper_done", "ali_stall")), ("ch1_handoff_done",), ("ch1_handoff_done",), "還沒決定要不要留下來。", "到麵攤找阿梨。錢不夠可以先欠著。"),
         Quest("ch1_go_home", "main", "回當舖，把回執收好", "很晚了，當舖的燈還亮著。", "", "ch1_complete",
             (step("從麵攤回當舖，和老K說話", "ch1_home_done", "home"), step("把回執收好，結束今晚", "ch1_complete", "home")),
@@ -808,7 +808,7 @@ def _quests(source):
         Quest("sq2_ch1_sunday", "side", "問鷺禮拜天要做什麼", "鷺今晚不一起去，也沒說要去哪裡。", "", "asked_egret_sunday",
             (step("在屋頂問鷺今晚跟禮拜天的事", "asked_egret_sunday", "brief"),), ("ch1_sunday_accepted",), ("ch1_heard_brief",), "還沒聽鷺講工作的事。", "先聽鷺講完工作的事，之後再問。"),
         Quest("sq5_ch1_voice", "side", "問燈為什麼像電話亭錄音", "電話亭的錄音，聽起來跟耳機裡的燈很像。", "", "sq5_lamp_voice_noticed",
-            (step("去問燈，電話亭的錄音是不是他", "ch1_lamp_voice_asked", "voice"), step("決定要不要再問一次錄音是不是他", "sq5_lamp_voice_noticed", "voice")),
+            (step("去問燈，電話亭的錄音是不是他", "ch1_lamp_voice_asked", "voice"), step("再問燈一次，錄音是不是他", "sq5_lamp_voice_noticed", "voice")),
             ("ch1_voice_accepted",), ("ch1_recording_heard",), "還沒聽過電話亭的錄音。", "到電話亭聽錄音，不用再死一次。"),
         Quest("sq6_ch1_cloth", "side", "看看診間茶杯邊的灰布", "送凜來的人留下熱茶，布角沒有名字。你可以收起，也可以留下。", "實際收起後保留灰布，不自動知道送來的人。", "has_grey_cloth",
             (step("初次建檔時查看托盤，選擇收布", "has_grey_cloth", "first_clinic"),), ("ch1_grey_cloth_examined",)),

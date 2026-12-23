@@ -709,6 +709,13 @@
      "text": "我簽好了。……我寫字就是這樣，沒辦法再漂亮了。",
      "ja": "書いた。……字は、これが精一杯。",
      "en": "Signed. ...That's just how I write."
+    },
+    {
+     "do": "say",
+     "speaker": "egret",
+     "text": "護士說，月報十七那一批的取件聯放在她的床頭櫃裡。妳自己跟她借。",
+     "ja": "看護師が言うには、月報十七の分の受取票は棠の枕元の棚にある。自分で借りてきな。",
+     "en": "The nurse says the slip for the report seventeen batch is in her bedside cabinet. Ask her for it yourself."
     }
    ],
    "overlay": true,

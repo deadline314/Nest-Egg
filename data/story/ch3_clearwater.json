@@ -787,9 +787,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "妳先把早餐吃完再出門。昨天晚上妳就只喝了一杯茶喔。",
-     "ja": "朝飯を食ってから出かけろ。ゆうべは茶を一杯飲んだだけだろうが。",
-     "en": "Eat your breakfast before you go. All you had last night was a cup of tea."
+     "text": "妳先把早餐吃完再出門。昨天那碗飯，妳只吃兩口就去睡了喔。",
+     "ja": "朝飯を食ってから出かけろ。ゆうべの飯、二口で寝ちまっただろうが。",
+     "en": "Eat your breakfast before you go. Last night you had two bites and went to bed."
     },
     {
      "do": "move",
@@ -7111,10 +7111,10 @@
     {
      "do": "say",
      "speaker": "ye",
-     "text": "下午送來的，她說不定還在樓上看房子。",
+     "text": "才送來沒多久，她說不定還在樓上看房子。",
      "style": "whisper",
-     "ja": "午後に届きました。まだ上で、お部屋をご覧かもしれません。",
-     "en": "It came this afternoon. She may still be upstairs, looking at rooms."
+     "ja": "届いたばかりです。まだ上で、お部屋をご覧かもしれません。",
+     "en": "It only just came in. She may still be upstairs, looking at rooms."
     },
     {
      "do": "face",

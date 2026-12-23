@@ -1,4 +1,12 @@
 {
+ "他是我哥哥。我每天早上都要重寫一次，因為洗手就會洗掉。": {
+  "ja": "兄です。毎朝、書き直すんです。手を洗うと、消えてしまうので。",
+  "en": "He's my brother. I write it again every morning. It comes off when I wash my hands."
+ },
+ "妳手上寫的是阿翰。……為什麼要寫在手上？": {
+  "ja": "手の、翰って名前だよね。……なんで手に書くの？",
+  "en": "That's Ahan, on your hand. ...Why write it there?"
+ },
  "第五章　付帳人": {
   "ja": "第五章　支払人",
   "en": "Chapter Five: The Paymaster"
@@ -55,9 +63,9 @@
   "ja": "店の印の日付を確認する。",
   "en": "Review the dates on the stamps."
  },
- "看舊帳裡的搬運費": {
-  "ja": "古い原簿の運搬料を見る",
-  "en": "Check hauling fees in the ledger"
+ "看舊廠的原帳": {
+  "ja": "旧工場の原簿を見る",
+  "en": "Check the factory ledger"
  },
  "看看原帳留下的記號。": {
   "ja": "原簿に残った印を確認する。",
@@ -75,9 +83,9 @@
   "ja": "復元館で梨に日付を確かめる",
   "en": "Ask Pear about the dates at Restoration Hall"
  },
- "當舖的帳看過了。原帳上的搬運費是誰付的，去復原館問阿梨。": {
-  "ja": "質屋の帳簿は照合できた。原簿の運搬料を追うため、復元館で梨に聞く。",
-  "en": "The pawnshop accounts match. Ask Pear at Restoration Hall about the hauling fees in the original ledger."
+ "老K抽的不是保費。每次載凜回來的錢是誰付的，去復原館問阿梨。": {
+  "ja": "老Kが抜いていたのは保険料ではなかった。凛を運んだ金を誰が払ったのか、復元館で梨に聞く。",
+  "en": "Old K wasn't taking insurance money. Ask Pear at the Restoration Hall who paid to have Rin carried back."
  },
  "到復原館吧台，問阿梨灰衣人是哪幾天來的。": {
   "ja": "復元館のカウンターで、灰色のコートの人が金を受け取った日を梨に聞く。",
@@ -339,9 +347,9 @@
   "ja": "質屋に戻って葉の条件を聞く",
   "en": "Hear Ye's terms at the pawnshop"
  },
- "贖回的條件看過了。葉在當舖等，要你簽保密，給的錢剛好一樣多。": {
-  "ja": "凛は買い戻し条項を読んだ。質屋にいる葉が、同じ額で守秘を求めている。",
-  "en": "Rin has read the redemption clause. Ye is at the pawnshop, offering the same sum for silence."
+ "贖回的條件看過了。葉來了，在當舖櫃台等你。": {
+  "ja": "買い戻しの条件は読んだ。葉が来て、質屋のカウンターで待っている。",
+  "en": "You've read the redemption terms. Ye is here, waiting at the pawnshop counter."
  },
  "回當舖櫃台跟葉談完，不簽保密要約。": {
   "ja": "質屋のカウンターで葉と話し、守秘の提案をはっきり断る。",
@@ -467,9 +475,9 @@
   "ja": "懐中時計とレインコート。この二つまで忘れるなんて。……前は、絶対忘れなかったのに。",
   "en": "The watch and the raincoat. He's even forgetting these two. ...He never used to forget."
  },
- "妳先把家裡那兩張單子對完，我來幫妳找日期。": {
-  "ja": "先におうちの二枚を見比べてきて。日付は私が探しとくから。",
-  "en": "You go sort out those two papers at home. I'll look up the dates for you."
+ "妳先回家把帳本看完，我來幫妳找日期。": {
+  "ja": "先におうちの帳簿を見てきて。日付は私が探しとくから。",
+  "en": "You go finish that ledger at home. I'll look up the dates for you."
  },
  "有一個穿灰色外套的人，會來妳店裡嗎？": {
   "ja": "灰色の上着のやつ、ここに来る？",
@@ -595,9 +603,9 @@
   "ja": "あいつの字だ。……私のこと？",
   "en": "That's his writing. ...Is this about me?"
  },
- "你筆記的最後一頁是空的。你每天都在問我的那句，怎麼沒有寫上去？": {
-  "ja": "ノートの最後、空だった。毎日私に聞くあれ、なんで書いてないの？",
-  "en": "The last page of your notebook's empty. That thing you ask me every day. Why isn't it in there?"
+ "桌上那本筆記，寫的都是我的事。你每天都在問我的那句，怎麼沒有寫上去？": {
+  "ja": "机のノート、私のことばっかりだった。毎日私に聞くあれ、なんで書いてないの？",
+  "en": "That notebook on the table. It's all about me. That thing you ask me every day. Why isn't it in there?"
  },
  "那我的備份呢？……你拿去跟他們換了什麼？": {
   "ja": "じゃあ、私のバックアップは？……あれを渡して、代わりに何をもらったの？",
@@ -667,14 +675,6 @@
   "ja": "お申し出は取り下げました。机のものは写しですので、お持ちください。",
   "en": "The offer has been withdrawn. Those are copies on the table. You may keep them."
  },
- "妳手上寫的那個阿翰，是妳哥哥吧。": {
-  "ja": "手に書いてある翰って、お兄さんだろ。",
-  "en": "Ahan, on your hand. He's your brother, isn't he."
- },
- "……對。我每天早上都要重寫一次，因為洗手就會洗掉。": {
-  "ja": "……毎朝、書き直すんです。手を洗うと、消えてしまうので。",
-  "en": "...I write it again every morning. It comes off when I wash my hands."
- },
  "剛好是早上有太陽那間的價錢。……我都還沒有問過他喜不喜歡。": {
   "ja": "朝に日が入る部屋。……本人に、聞いてもいなかった。",
   "en": "The one with the morning sun. ...I never even asked him if he wanted it."
@@ -687,9 +687,9 @@
   "ja": "午後に日が入る部屋。……本人に、聞いてもいなかった。",
   "en": "The one with the afternoon sun. ...I never even asked him if he wanted it."
  },
- "葉還在店裡等，我要先回去一趟。": {
-  "ja": "葉がまだ店にいる。先に戻ろう。",
-  "en": "Ye's still at the shop. I'd better go back first."
+ "這個等一下再看，我先把老K的事弄清楚。": {
+  "ja": "これは後で見る。先に老Kのことをはっきりさせる。",
+  "en": "I'll look at this later. First I need to get things straight about Old K."
  },
  "八百。……每次人家把我載回來，這個錢都是老K在付嗎？": {
   "ja": "八百。……私を運んで帰るたびに、あいつがこれを払ってた？",
@@ -711,9 +711,9 @@
   "ja": "うちに帰るなら、こっちが早い。",
   "en": "This way's quicker getting home."
  },
- "葉還在店裡，我先回去叫她走，再打電話給燈。": {
-  "ja": "先に店に戻って葉を帰す。灯に電話するのはそのあとだ。",
-  "en": "I'll go back and get rid of Ye first. Then I'll call Wick."
+ "電話可以打。……可是我還不知道要跟燈講什麼。": {
+  "ja": "電話は通じる。……でも、灯に何て言えばいいか、まだ分からない。",
+  "en": "The phone works. ...I just don't know what to tell Wick yet."
  },
  "電話還可以打。……我要從哪裡開始講？": {
   "ja": "電話は生きてる。……どこから話せばいい？",
@@ -735,9 +735,9 @@
   "ja": "五万二千。……全部、私の名前だ。",
   "en": "Fifty-two thousand. ...All of it under my name."
  },
- "那些根本不是保費。……阿梨那裡什麼客人都有，我去問問看她。": {
-  "ja": "保険料なんかじゃなかったんだ。……阿梨のとこにはいろんな客が来る。聞いてみよう。",
-  "en": "So it was never for the insurance. ...All kinds of people come through Pear's place. I'll go ask her."
+ "那些根本不是保費。……那每次載我回來的錢，是誰付的？我去問阿梨。": {
+  "ja": "保険料なんかじゃなかったんだ。……じゃあ、毎回私を運んだ金は誰が払ってた？梨に聞いてみよう。",
+  "en": "So it was never for the insurance. ...Then who paid to have me carried back every time? I'll ask Pear."
  },
  "每次來的都是同一個人。……那是誰拿錢給他的？": {
   "ja": "毎回あいつだ。……誰があいつに金を渡してる？",

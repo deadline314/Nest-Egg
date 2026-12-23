@@ -1,4 +1,8 @@
 {
+ "先不欠": {
+  "ja": "まだ借りない。",
+  "en": "Don't put it on the tab yet."
+ },
  "…又死了？": {
   "ja": "……また死んだのか？",
   "en": "...Dead again?"
@@ -55,9 +59,9 @@
   "ja": "「200の借用書を残して、先に帰る。」",
   "en": "Keep the 200 IOU and go home."
  },
- "留一份摘要": {
-  "ja": "閲覧用の要約を保存する。",
-  "en": "Keep the readable summary."
+ "抄一份帶走": {
+  "ja": "写しを取って持っていく。",
+  "en": "Make a copy and take it."
  },
  "把 M17 那筆帳抄一份帶走": {
   "ja": "バッチM17の市場の記録の要約を残す",
@@ -119,9 +123,9 @@
   "ja": "録音の声は本人なのかと、もう一度聞く。",
   "en": "Ask again whether the voice on the recording is him."
  },
- "決定要不要再問一次錄音是不是他": {
-  "ja": "録音が彼なのかもう一度聞く。あるいは今は聞かない",
-  "en": "Ask again whether the recording is him, or leave it for now"
+ "再問燈一次，錄音是不是他": {
+  "ja": "録音が彼なのか、灯にもう一度聞く",
+  "en": "Ask Wick again whether the recording is him"
  },
  "再問一次回程跟交接櫃。": {
   "ja": "帰り道と受け渡しロッカーをもう一度確認する。",
@@ -591,9 +595,9 @@
   "ja": "進行状況を保存しました。このバージョンは第一章の終わりまでを収録しており、第二章はまだ含まれていません。",
   "en": "Progress saved. This build covers through the end of Chapter 1. Chapter 2 is not included yet."
  },
- "進復原館，到吧台找阿梨": {
-  "ja": "復元館に入り、カウンターの梨と話す",
-  "en": "Talk to Pear at the restoration hall bar."
+ "進復原館，跟吧台的人點東西": {
+  "ja": "復元館に入り、カウンターの人に注文する",
+  "en": "Go into the Restoration Hall and order from the person at the bar."
  },
  "還想問鷺什麼？": {
   "ja": "鷺に他に何を聞きたい？",
@@ -1719,9 +1723,9 @@
   "ja": "飯は台所だ、横の戸から入れ。食ってから屋上に行くんだぞ。",
   "en": "Food's in the kitchen, through that side door. Eat before you go up on the roof."
  },
- "就跟妳說禮拜天不行了，妳還問。快去工作啦。": {
-  "ja": "日曜は日曜だよ、しつこいね。仕事しな。",
-  "en": "Sunday's Sunday. Quit asking. Go work."
+ "又怎麼啦？禮拜天我不去，妳問幾次都一樣。": {
+  "ja": "今度は何？日曜は行かないよ。何回聞いても同じ。",
+  "en": "What now? I'm not coming Sunday. Ask all you like."
  },
  "我今晚有事，沒辦法陪妳去。妳自己去可以吧？": {
   "ja": "今夜は用があってね、付き合えない。一人で平気だろ？",
@@ -1811,9 +1815,9 @@
   "ja": "なに？　まだいるよ。",
   "en": "What? I'm still here."
  },
- "亭子裡那個「歡迎使用」，是不是你？": {
-  "ja": "ボックスの「ようこそ」って声、お前だろ？",
-  "en": "That \"Welcome to\" voice in the booth. Is that you?"
+ "電話亭裡面那個錄音，是不是你的聲音？": {
+  "ja": "電話ボックスの録音、あれお前の声だろ？",
+  "en": "That recording in the phone booth. Is that your voice?"
  },
  "那個喇叭那麼爛，誰的聲音放出來都像我啦。": {
   "ja": "あんなボロいスピーカーじゃ、誰が喋っても僕に聞こえるって。",
@@ -1927,13 +1931,13 @@
   "ja": "控え番号M17と、足りない伝票を書き留める。",
   "en": "Note down batch M17 and the slip that's missing."
  },
- "去麵攤找阿梨": {
-  "ja": "屋台で梨に会う",
-  "en": "Meet Pear at the Noodle Stall"
+ "忙完了，去吃點東西": {
+  "ja": "一仕事終えて、腹ごしらえ",
+  "en": "Job's Done, Get Something to Eat"
  },
- "盤交出去了。阿梨下班了，找你一起吃麵。": {
-  "ja": "ディスクは渡した。仕事を終えた梨が、一緒に麺を食べようと誘っている。",
-  "en": "The disk is delivered. Pear is off work and wants to share her noodles."
+ "盤交出去了。復原館的燈還亮著，吧台有賣湯。": {
+  "ja": "ディスクは渡した。復元館はまだ明るい。カウンターでスープを出している。",
+  "en": "The disk is handed over. The Restoration Hall is still lit, and the bar sells soup."
  },
  "還沒決定要不要留下來。": {
   "ja": "残るかどうか、まだ決めていない。",

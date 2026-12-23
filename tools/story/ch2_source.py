@@ -259,7 +259,7 @@ def _morning(source: ProductionSource):
         when=all_of(repaired, negate(flag("sq4_clip_saved"))), options=(
             _opt("save", "這次把廣播存下來。", "ch2_t_s02_save_late", "這段會記進筆記，沒有另外的獎勵。"),
             _opt("off", "聽完就好。", None, "收音機留在工作檯，之後還能再聽。")))
-    source.add("ch2_t_s02_save_late", "S02", (("rin", "他還在念。……林兆安，對，就是這個名字。"),), mode="animated",
+    source.add("ch2_t_s02_save_late", "S02", (("rin", "她還在念。……林兆安，對，就是這個名字。"),), mode="animated",
                when=negate(flag("sq4_clip_saved")), completion=(set_flag("sq4_clip_saved"), grant("ch2_radio_clip")))
     source.add("ch2_t_s02_revisit", "S02", (("label", "收音機修好了，廣播也存在筆記裡了。"),),
                when=all_of(repaired, flag("sq4_clip_saved")))
@@ -512,7 +512,7 @@ def _collection_office(source: ProductionSource):
         ("rin", "妳付得起嗎？"),
         ("flyer", "付不起也要先排啊，不然還能怎麼辦。"),
         ("flyer", "妳等一下會不會經過復原館？可以幫我帶這壺湯過去嗎？他每次醒來都說很冷。"),
-        ("flyer", "那邊有一個叫阿梨的，妳拿給她就好。")),
+        ("flyer", "那邊外面有寄放架，妳幫我放上去就好。")),
         when=all_of(negate(taken), negate(flag("ch2_audit_submitted"))), completion=(set_flag("sq8_soup_taken"),))
     source.add("ch2_t_sq8_waiting", "S05", (("flyer", "妳放在外面的寄放架上就好，阿梨會幫我看著。蓋子要記得轉緊，不然湯會漏出來。"),),
                when=all_of(taken, negate(delivered)), mode="animated")

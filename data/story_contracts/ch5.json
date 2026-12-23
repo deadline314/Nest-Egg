@@ -759,15 +759,8 @@
               "equals": true
             },
             {
-              "any": [
-                {
-                  "flag": "sq7_ye_name_seen",
-                  "equals": true
-                },
-                {
-                  "item": "ch3_ahan_tape"
-                }
-              ]
+              "flag": "sq7_ye_name_seen",
+              "equals": true
             },
             {
               "not": {

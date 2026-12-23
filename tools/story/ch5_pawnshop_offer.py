@@ -1,6 +1,6 @@
 """Scene 5.09 quotes the offer and records only Rin's deliberate decisions."""
 
-from ch1_closure import Binding, Option, Quest, QuestStep, all_of, any_of, flag, item, negate, say, set_flag
+from ch1_closure import Binding, Option, Quest, QuestStep, all_of, flag, negate, say, set_flag
 from build_ch1_story import wait
 from ch5_offer_layout import CLAUSE_READ, PAPERS, YE
 import ch5_offer_counter
@@ -8,7 +8,6 @@ import ch5_offer_counter
 DECLINED = "ch5_ye_offer_declined"
 ASKED = "ch5_ye_ahan_asked"
 NAME_WITNESSED = "sq7_ye_name_seen"
-HELD_TAPE = "ch3_ahan_tape"
 REFUSE = "ch5_t_ye_decline"
 ASK = "ch5_t_ye_ahan"
 
@@ -31,8 +30,7 @@ OFFER_STEPS = ch5_offer_counter.offer_steps(say, OFFER_LINES)
 def _negotiation(source, dispatch):
     entered = flag(CLAUSE_READ)
     closed = flag(DECLINED)
-    known_name = any_of(flag(NAME_WITNESSED), item(HELD_TAPE))
-    can_ask = all_of(entered, known_name, negate(flag(ASKED)))
+    can_ask = all_of(entered, flag(NAME_WITNESSED), negate(flag(ASKED)))
     pending = all_of(entered, negate(closed))
 
     dispatch[YE] = ["ch5_t_ye_offer_with_ahan", "ch5_t_ye_offer",
@@ -50,9 +48,9 @@ def _negotiation(source, dispatch):
         ("ye", "正本我已經收回來了。桌上那份是影本，妳可以留著。"),
     ), when=all_of(entered, closed), mode="animated")
     source.add(ASK, "5.09", steps=(
-        say("rin", "妳手上寫的那個阿翰，是妳哥哥吧。"),
+        say("rin", "妳手上寫的是阿翰。……為什麼要寫在手上？"),
         wait(0.45),
-        say("ye", "……對。我每天早上都要重寫一次，因為洗手就會洗掉。"),
+        say("ye", "他是我哥哥。我每天早上都要重寫一次，因為洗手就會洗掉。"),
     ), when=can_ask, mode="animated", cancel_on_skip=True, completion=(set_flag(ASKED),))
 
 
@@ -83,7 +81,7 @@ def install(source, dispatch, chapter):
     _read_papers(source, dispatch)
     source.quests.append(Quest(
         "ch5_ye_pawnshop_offer", "main", "回當舖聽葉開什麼條件",
-        "贖回的條件看過了。葉在當舖等，要你簽保密，給的錢剛好一樣多。",
+        "贖回的條件看過了。葉來了，在當舖櫃台等你。",
         "", DECLINED,
         (QuestStep("回當舖櫃台跟葉談完，不簽保密要約。", DECLINED, YE),),
         visible_flags=(CLAUSE_READ,), completion_requires_steps=True,
