@@ -25,13 +25,13 @@ TRANSACTION_FILE = "ch6_lamp_bed_transfer"
 PRICE = 600
 PRICE_LINE = ("label", f"轉床費用是 {PRICE} 信用點。")
 TAKEN_LINES = (
-    ("lamp", "他們把床收走了。……今天晚上，她要睡哪裡？"),
-    ("rin", "灰道那邊有安養處，我去問。你先去吃飯。"),
+    ("lamp", "他們說要把我媽的病床收走。……今天晚上，她要睡在哪裡？"),
+    ("rin", "灰道那邊有一間安養處，我去幫你問。你先去吃點東西。"),
 )
-KEPT_LINES = (("lamp", "床還在啦，側窗那邊，線也沒人動過。"),)
+KEPT_LINES = (("lamp", "我媽的床還在啦，一樣在側窗那邊，線也沒有人去動。"),)
 # 替燈送過話筒的存檔，他先講那支話筒。
-TAKEN_SENT = ("lamp", "妳幫我放的那支話筒，剛剛沒聲音了，我還以為是線壞掉。")
-KEPT_SENT = ("lamp", "那支話筒啊……我今天有跟她講別的了。")
+TAKEN_SENT = ("lamp", "妳幫我放在我媽旁邊的話筒，剛剛突然沒有聲音，我還以為是線壞掉了。")
+KEPT_SENT = ("lamp", "妳幫我放的那支話筒啊……我今天有跟她多講一點了。")
 # 拿起、掛上話筒：音量和第五章電話亭的通話一樣。
 PICK_UP = (sfx("phone_pickup", -18), wait(0.3))
 HANG_UP = (sfx("phone_hangup", -22),)
@@ -59,27 +59,27 @@ def add_lamp_bed(source, dispatch) -> None:
     for name, state, sent_line, lines in (("taken", taken, TAKEN_SENT, TAKEN_LINES), ("kept", kept, KEPT_SENT, KEPT_LINES)):
         phone(f"ch6_t_bed_ask_{name}_sent", (sent_line, *lines), all_of(here, negate(asked), state, sent), completion=(set_flag(ASKED),))
         phone(f"ch6_t_bed_ask_{name}", lines, all_of(here, negate(asked), state, negate(sent)), completion=(set_flag(ASKED),))
-    phone("ch6_t_bed_search", (("rin", "是灰道安養處嗎？你們還有沒有空床？……晚上有人會顧嗎？……要多少錢？"), PRICE_LINE),
+    phone("ch6_t_bed_search", (("rin", "請問是灰道安養處嗎？你們還有沒有空的床？……晚上會有人顧嗎？……那要多少錢？"), PRICE_LINE),
           all_of(asked, taken, negate(found)), completion=(set_flag(FOUND),))
-    phone("ch6_t_bed_ask_caregiver", (("rin", "……先等一下。在這邊顧她的人，我還沒問過。"),),
+    phone("ch6_t_bed_ask_caregiver", (("rin", "……等一下，我要先去問在這邊照顧她的人。"),),
           all_of(asked, taken, found, negate(agreed), negate(moved)))
     ready = all_of(asked, taken, found, agreed, negate(moved))
     phone(OFFER, (("label", "燈答應了，他母親也點了頭。照護者說今晚就能搬。"), PRICE_LINE), ready, mode="bubbles", options=(
         Option("pay", f"支付 {PRICE} 信用點。", PAY, "把燈的母親轉到灰道安養處。"),
         Option("later", "先不轉床。", None, "她先睡病房外面，有人顧。"),
     ), cancel_choice_on_back=True)
-    phone(DONE, (("lamp", "安養處已經把她接過去了。……錢我晚點再還給妳啦。"),), moved, reference_items=(RECEIPT,))
-    phone("ch6_t_bed_kept_revisit", (("lamp", "還在啦，我剛剛才問過。妳去陪老K。"),), all_of(asked, kept))
+    phone(DONE, (("lamp", "安養處的人已經把我媽接過去了。……錢我一定會還給妳。"),), moved, reference_items=(RECEIPT,))
+    phone("ch6_t_bed_kept_revisit", (("lamp", "她還在啦，我剛剛才問過。妳快回去陪老K。"),), all_of(asked, kept))
     source.add(PAY, "6.11", steps=(wait(0.2),), when=ready, mode="animated",
                completion=(transaction(TRANSACTION), grant(RECEIPT), set_flag(MOVED)), next_scene=DONE)
-    source.add(INSUFFICIENT, "6.11", (("rin", "錢不夠。……先讓她睡這邊，我去湊錢。"),), when=ready, mode="animated")
+    source.add(INSUFFICIENT, "6.11", (("rin", "我錢不夠。……先讓她睡在這裡，我去想辦法。"),), when=ready, mode="animated")
 
-    source.add("ch6_t_bed_caregiver", "6.11", (("caregiver", "今晚就先睡外面，我這班沒有人會來趕她。要搬走也可以，東西我會幫她收好。"),),
+    source.add("ch6_t_bed_caregiver", "6.11", (("caregiver", "今天晚上就先讓她睡在外面這邊吧，我值班的時候不會有人來趕她。你們要接她走也可以，她的東西我都會幫忙收好。"),),
                when=all_of(taken, negate(agreed)), mode="animated", completion=(set_flag(AGREED),))
-    source.add("ch6_t_bed_caregiver_waiting", "6.11", (("caregiver", "她才剛睡著，講話小聲一點。"),),
+    source.add("ch6_t_bed_caregiver_waiting", "6.11", (("caregiver", "她才剛睡著，妳講話小聲一點。"),),
                when=all_of(taken, agreed, negate(moved)), mode="animated")
-    source.add("ch6_t_bed_caregiver_moved", "6.11", (("caregiver", "人已經接走了。外面在下雨，我多給了她一條毯子。"),), when=moved, mode="animated")
-    source.add("ch6_t_bed_caregiver_kept", "6.11", (("caregiver", "側窗那床嗎？她睡了，這個時間不能探病。"),), when=kept, mode="animated")
+    source.add("ch6_t_bed_caregiver_moved", "6.11", (("caregiver", "她已經被接走了。外面在下雨，我怕她冷，多給了她一條毯子。"),), when=moved, mode="animated")
+    source.add("ch6_t_bed_caregiver_kept", "6.11", (("caregiver", "妳要找側窗那床嗎？她已經睡了，這個時間不能探病喔。"),), when=kept, mode="animated")
     dispatch[CAREGIVER] = ["ch6_t_bed_caregiver_moved", "ch6_t_bed_caregiver", "ch6_t_bed_caregiver_waiting", "ch6_t_bed_caregiver_kept"]
 
     source.quests.append(Quest(

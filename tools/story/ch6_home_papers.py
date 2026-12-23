@@ -95,8 +95,8 @@ def add_notebook(source, dispatch) -> None:
 
 def add_seal(source, dispatch) -> None:
     printed = ("label", "封條上印著：天穹復原服務。查驗完成前，請勿開啟。")
-    source.add("ch6_t_basement_seal_early", "6.10", (printed, ("rin", "……不是說星期三才會來嗎？")), when=flag(NOTICE_READ), mode="animated")
-    source.add("ch6_t_basement_seal", "6.10", (printed, ("rin", "……有人來過了。")), mode="animated")
+    source.add("ch6_t_basement_seal_early", "6.10", (printed, ("rin", "……他們不是說星期三才會來嗎？")), when=flag(NOTICE_READ), mode="animated")
+    source.add("ch6_t_basement_seal", "6.10", (printed, ("rin", "……他們已經來過了。")), mode="animated")
     dispatch["basement_seal"] = ["ch6_t_basement_seal_early", "ch6_t_basement_seal"]
 
 

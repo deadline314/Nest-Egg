@@ -58,7 +58,7 @@ def _complete_steps() -> tuple[dict, ...]:
     """喇叭：名單念完了 → 廣播牌三頁一頁一頁亮起來 → 廣場上的隊伍沒有散。"""
     return (
         *_speaker(), letterbox(), wait(1.0),
-        say("su", "三頁都念完了。要問自己那一筆的人，到廣場來。"),
+        say("su", "三頁我都念完了。如果想知道自己的那一筆，可以到廣場來問我。"),
         _close(BOARD_STAGE, "board", 0), wait(0.6),
         *_light_page(1), wait(0.7), *_light_page(2), wait(0.7), *_light_page(3), wait(1.4),
         *plaza._shot(plaza.SHOT_WIDE, 0.8), wait(2.2),
@@ -70,10 +70,10 @@ def _interrupted_steps() -> tuple[dict, ...]:
     """喇叭：後兩頁沒播 → 廣播牌只亮第一頁，喇叭重播那一段，雜訊切斷 → 播出中斷，待續 → 隊伍沒有散。"""
     return (
         *_speaker(), letterbox(), wait(1.0),
-        say("su", "訊號斷過，後面兩頁沒有播出去。時段會再排。"),
+        say("su", "剛才訊號斷掉了，後面兩頁沒有播出去。我會再找時間重新播一次。"),
         _close(BOARD_STAGE, "board", 0), wait(0.6),
         *_light_page(1), wait(0.5),
-        say("su", "第一頁再念一次。名字、復原費，還有是誰替他付的。"),
+        say("su", "第一頁我再念一次，有名字、復原費，還有是誰幫他付的。"),
         sfx("ch2_radio_static", -6.0), wait(1.6),
         say("label", "播出中斷，待續"),
         *plaza._shot(plaza.SHOT_WIDE, 0.8), wait(2.2),
@@ -94,9 +94,9 @@ def _queue_steps() -> tuple[dict, ...]:
                 "pose_reason": "和蹲著的人平視說話", "pose_support": "雙腳踩在廣場地面"},
         *(dict(do="reach", id="rin", hand=hand, space="actor", to=[-at[0], at[1]], time=0.0, wait=True) for hand, at in plaza.KNEES.items()),
         *people, letterbox(), wait(0.8),
-        say("rin", "妳剛剛有聽到嗎？……還要排？"),
+        say("rin", "妳剛剛有聽到廣播嗎？……這樣妳還要排？"),
         dict(do="gesture", id=NURSE, name="chin_up"), wait(0.4),
-        say(WOMAN, "我知道。我還是要排。"),
+        say(WOMAN, "我有聽到。可是他還沒有回來，我還是要排。"),
         wait(1.8),
         fade(1.0, 0.8),
     )

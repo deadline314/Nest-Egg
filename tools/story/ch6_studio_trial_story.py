@@ -21,8 +21,8 @@ def add_studio_trial(source, dispatch, request):
     heard_earlier = flag("sq4_broadcast_heard")
     dispatch[YARD_SU] = [MEETING]
     source.add(MEETING, "6.03", steps=(
-        say("su", "進來，這間不漏雨。門上的燈亮著就不要說話。"),
-        say("rin", "我聽過妳。修收音機那天，妳在念名字。"),
+        say("su", "進來吧，這間不會漏水。門上的燈亮起來的時候，請妳不要說話。"),
+        say("rin", "我有聽過妳的廣播。我在修收音機的那天，妳正在念名字。"),
     ), when=all_of(powered, negate(met)), mode="animated", completion=(set_flag(MET),),
         cancel_on_skip=True)
 
@@ -34,11 +34,11 @@ def add_studio_trial(source, dispatch, request):
         say("label", "試音稿上只有本人同意公開的姓名、復原費和付錢的人。還沒問到的留在原帳裡。"),
         say("label", "播出線關著。這裡可以重看字幕。"),
         dict(do="branch", when=heard_earlier, steps=[
-            say("rin", "那頂帽子，妳還留著嗎？"),
-            say("su", "還在我這裡。……先看稿子。"),
+            say("rin", "妳廣播說的那頂帽子，現在還在嗎？"),
+            say("su", "還在，還沒有人來領。……我們先看稿子吧。"),
         ]),
         dict(do="branch", when=all_of(negate(heard_earlier), flag("ch4_voice_demo_read")), steps=[
-            say("rin", "問過本人的才能念，對吧。"),
+            say("rin", "名字要問過本人才可以念，對不對？"),
         ]),
     ), when=all_of(powered, met, negate(rehearsed)), mode="animated")
     source.add("ch6_t_trial_monitor_ready", "6.03", (
@@ -48,13 +48,13 @@ def add_studio_trial(source, dispatch, request):
 
     dispatch[BOOTH_SU] = ["ch6_t_trial_monitor_ready", CHECK, CHECK_BLANK]
     source.add(CHECK, "6.03", steps=(
-        say("su", "有些人讓我念金額，不讓我念名字。念到那幾行，我會停兩秒。要先試一次嗎？"),
+        say("su", "有些人叫我念金額就好。念到那幾行的時候我會停一下，妳要先試一次嗎？"),
     ), when=all_of(ready, original), options=(
         Option("check_line", "開始試音", TAKE, "只在室內，不會播出去。"),
         Option("leave", "先等一下", None, "可以回來試音。"),
     ), cancel_choice_on_back=True)
     source.add(CHECK_BLANK, "6.03", (
-        ("su", "帳本不在妳身上。那我們先念空白的稿子，只測麥克風跟字幕。"),
+        ("su", "妳沒有把帳本帶來啊。那我們先念空白的稿子，試一下麥克風跟字幕就好。"),
     ), when=all_of(ready, negate(original)), options=(
         Option("check_line", "用空白稿試音", TAKE, "不念名字，也不念帳。"),
         Option("leave", "先等一下", None, "可以回來試音。"),
@@ -62,7 +62,7 @@ def add_studio_trial(source, dispatch, request):
     source.add(TAKE, "6.03", steps=(
         sfx("switch", -19),
         say("su", "現在試音。港區今晚有雨，明天也有雨。"),
-        say("rin", "妳來念，我幫妳翻頁。"),
+        say("rin", "妳來念就好，我幫妳翻頁。"),
         say("label", "試音沒問題。對外播出還沒開始。"),
     ), when=ready, mode="animated", completion=(set_flag(TRIAL),), cancel_on_skip=True)
 

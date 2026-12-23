@@ -28,16 +28,16 @@ def add_roof(source, dispatch):
     source.speakers["thorn"] = {"name": "棘", "name_en": "Thorn", "name_ja": "棘", "color": "#e2a27c",
                                 "portrait": "res://art/portraits/thorn.png", "formal": True}
     source.add(OPENING, "6.06", (
-        ("thorn", "我是這裡的守衛長。請先離開樓梯，天線旁邊沒有護欄。"),
-        ("rin", "椅子上那位是誰？"),
-        ("thorn", "她是我母親。第二，請妳退到門外。"),
+        ("thorn", "我是這裡的守衛長。請先離開樓梯，天線旁邊沒有欄杆，會掉下去。"),
+        ("rin", "坐在椅子上的那位是誰？"),
+        ("thorn", "她是我母親。請妳退到門外面去。"),
     ), mode="bubbles")
-    source.add(REFUSE, "6.06", (("thorn", "媽，這次我自己按。妳先坐好。"),), mode="bubbles")
+    source.add(REFUSE, "6.06", (("thorn", "媽，這次我自己來按。妳坐著就好。"),), mode="bubbles")
     dispatch[LATCH] = []
     for end, read in ENDS.items():
         scene = f"ch6_t_roof_ladder_{end}"
         source.add(scene, "6.06", steps=(
-            say("rin", "梯子開了。你們誰上來一下，這裡有位阿姨。"), sfx("latch_bolt", -8.0), wait(0.6),
+            say("rin", "梯子放下去了。你們快點上來一個人，這裡有一個阿姨要人幫忙。"), sfx("latch_bolt", -8.0), wait(0.6),
         ), mode="animated", when=all_of(flag(END, end), negate(flag(ROOF))), completion=(
             set_flag(END, end), set_flag(THORN), set_flag(READ, read), set_flag(LADDER), set_flag(ROOF),
         ), cancel_on_skip=True)

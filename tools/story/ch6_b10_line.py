@@ -23,9 +23,9 @@ NOTICE = "delivery_notice"
 NOTICE_LINE = (NOTICE, "廣播站外的電話已接通。試打一通，就會登記進你的港區線路。")   # 公告欄用
 CLERK = "relay_clerk"
 # 氣泡一次最多 30 字
-KEPT_LINES = (("lamp", "廣播站外面那支電話通了。"), ("lamp", "不急啦，妳下次路過打一通，我就幫妳記進去。"))
-FORWARDED_LINES = ((CLERK, "港區那位？外面那支電話通了。"), (CLERK, "燈叫我跟妳說一聲，他現在不方便打。"),
-                   (CLERK, "妳路過再打一通，我幫妳登記。"))
+KEPT_LINES = (("lamp", "廣播站外面那支電話可以打了。"), ("lamp", "妳不用現在去啦，下次路過的時候打一通，我就幫妳登記。"))
+FORWARDED_LINES = ((CLERK, "妳是港區來的那位吧？外面那支電話可以打了。"), (CLERK, "燈現在不方便打電話，他請我跟妳說一聲。"),
+                   (CLERK, "妳路過的時候打一通，我就幫妳登記。"))
 
 STAGE_ID = "ch6_b10_booth"
 BOOTH_PROP = "anchor_phone_booth__phone_booth"
@@ -60,7 +60,7 @@ def _test_steps() -> tuple[dict, ...]:
         dict(actor("rin", "rin", booth.RIN_AT, booth.FLOOR, facing=-1, scale=booth.SCALE), hands_still=True),
         letterbox(), wait(0.4),
         *booth.pick_up(), *booth.dial(), wait(0.8),
-        say("rin", "我聽得到。白燈下面這支，我記住了。"), wait(0.4),
+        say("rin", "我有聽到。就是白燈下面這支，我記住了。"), wait(0.4),
         *booth.hang_up(),
         cam(**SHOT_AFTER, t=1.6, feet=booth.CALL_FEET), wait(1.6),
         fade(1.0, 0.8),
@@ -82,7 +82,7 @@ def add_b10_line(source, dispatch) -> None:
 
     source.add("ch6_t_b10_not_connected", "6.12", steps=(
         sfx("phone_pickup", -18), wait(0.3),
-        say("rin", "……沒聲音，這支還沒接上。"), sfx("phone_hangup", -22),
+        say("rin", "……沒有聲音，這支電話還沒有接好。"), sfx("phone_hangup", -22),
         say("label", "電話亭巷的那一座可以打電話。從高架回港區廣場，再走樓梯下去。"),
     ), when=negate(flag(CONNECTED)), mode="animated")
     source.add(TEST, "6.12", steps=_test_steps(), when=all_of(flag(CONNECTED), negate(flag(REGISTERED))), mode="animated",

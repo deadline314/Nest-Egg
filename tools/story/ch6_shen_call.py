@@ -39,7 +39,7 @@ def _call_steps() -> tuple[dict, ...]:
         *booth.at_the_phone(booth.SHOT_CALL, fade_in=0.0), *booth.holding(), wait(1.4),
         say(*SHEN_LINE), cam(**booth.SHOT_PUSH, t=2.0, feet=booth.CALL_FEET), wait(1.6),
         booth.move_hand(CHEST, 0.7), wait(0.5),
-        say("rin", "等一下。我先回家。"), wait(0.4),
+        say("rin", "你等一下，我要先回家。"), wait(0.4),
         cam(**booth.SHOT_CALL, t=0.0, feet=booth.CALL_FEET), *booth.hang_up(),
         cam(**SHOT_AFTER, t=1.6, feet=booth.CALL_FEET), dict(do="face", id="rin", dir=1), wait(1.8),
         fade(1.0, 0.8),
